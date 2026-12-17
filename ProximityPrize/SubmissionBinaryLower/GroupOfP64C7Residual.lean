@@ -5,32 +5,17 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfP64C6Theta
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module P64C6Coordinates
 section Merged_P64C6Coordinates
 set_option Elab.async false
-
-/-!
-# Flow coordinates for the trivariate challenge polynomials
-
-The challenge stores `F[Z][X][Y]`. The flow keeps `F[X]` as the coefficient
-ring and translates the other two variables around `(P(X), z)`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Coordinates
-
 open Polynomial P64C6Flow P64C6Theta BCHKSSubstitutionVanish
-
 section Shift
-
 variable {B:Type*} [CommRing B]
-
 noncomputable def shiftHom (u v:B):
     Polynomial (Polynomial B) →+* Polynomial (Polynomial B):=
   (Polynomial.mapRingHom (Polynomial.taylorAlgHom u).toRingHom).comp
     (Polynomial.taylorAlgHom (Polynomial.C v)).toRingHom
-
 lemma Ev_shift (x y:PowerSeries B) (u v:B) (f:Polynomial (Polynomial B)):
     Ev x y (shiftHom u v f)=Ev (x+PowerSeries.C v) (y+PowerSeries.C u) f:=by
   induction f using Polynomial.induction_on' with
@@ -38,29 +23,20 @@ lemma Ev_shift (x y:PowerSeries B) (u v:B) (f:Polynomial (Polynomial B)):
   | monomial a p=>
       simp [shiftHom,taylor_apply,Ev_apply,eval₂_comp,eval₂_pow,eval₂_add,
         eval₂_C,eval₂_X]
-
 lemma shift_mem {G:Grading B} {u v W:ℤ} {p:Polynomial (Polynomial B)} {x y:B}
     (hp:((G.poly u).poly v).mem W p) (hx:G.mem u x) (hy:G.mem v y):
     ((G.poly u).poly v).mem W (shiftHom x y p):=by
   apply Grading.map_mem (Polynomial.taylorAlgHom x).toRingHom
     (fun _ _ h=> Grading.taylor_mem h hx)
   exact Grading.taylor_mem hp (Grading.poly_C hy)
-
 end Shift
-
 section Coordinates
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
-/-- Interchange the two coefficient variables, leaving the outer `Y` variable fixed. -/
 noncomputable def reorder:Tri →+* Tri:=
   Polynomial.mapRingHom Polynomial.Bivariate.swap.toRingHom
-
 noncomputable def center (P:F[X]) (z:F):Tri →+* Tri:=
   (shiftHom (Polynomial.C z) P).comp reorder
-
 lemma coeff_swap (p:Polynomial (Polynomial F)) (a b:ℕ):
     ((Polynomial.Bivariate.swap p).coeff b).coeff a=(p.coeff a).coeff b:=by
   induction p using Polynomial.induction_on' with
@@ -72,7 +48,6 @@ lemma coeff_swap (p:Polynomial (Polynomial F)) (a b:ℕ):
           rw [Polynomial.Bivariate.swap_monomial_monomial]
           simp only [coeff_monomial,Finsupp.single_apply]
           split_ifs <;> simp_all [coeff_monomial,Finsupp.single_apply]
-
 lemma eval_swap (p:Polynomial (Polynomial F)) (z:F):
     (Polynomial.Bivariate.swap p).eval (Polynomial.C z) =
       p.map (Polynomial.evalRingHom z):=by
@@ -85,14 +60,12 @@ lemma eval_swap (p:Polynomial (Polynomial F)) (z:F):
           rw [Polynomial.Bivariate.swap_monomial_monomial]
           simp [← C_mul_X_pow_eq_monomial]
           ring
-
 lemma eval_reorder (R:Tri) (P:F[X]) (z:F):
     (reorder R).eval₂ (Polynomial.evalRingHom (Polynomial.C z)) P=triEval R z P:=by
   induction R using Polynomial.induction_on' with
   | add R S hR hS=> simp [hR,hS,triEval,specializeZ]
   | monomial a p=>
       simp [reorder,eval_swap,triEval,specializeZ,coe_evalRingHom]
-
 lemma center_coeff_zero (R:Tri) (P:F[X]) (z:F):
     (((center P z R).coeff 0).coeff 0)=triEval R z P:=by
   simp only [center,shiftHom,RingHom.comp_apply,Polynomial.coe_mapRingHom,coeff_map]
@@ -104,77 +77,50 @@ lemma center_coeff_zero (R:Tri) (P:F[X]) (z:F):
           (Polynomial.eval₂_at_apply (p:=reorder R)
             (Polynomial.evalRingHom (Polynomial.C z)) (Polynomial.C P)).symm
     _=_:=eval_reorder R P z
-
 lemma center_derivative (R:Tri) (P:F[X]) (z:F):
     center P z (Polynomial.derivative R)=Polynomial.derivative (center P z R):=by
   simp [center,shiftHom,reorder,taylor_apply,derivative_map,derivative_comp]
-
 lemma center_coeff_one (R:Tri) (P:F[X]) (z:F):
     (((center P z R).coeff 1).coeff 0)=triEval (Polynomial.derivative R) z P:=by
   rw [← center_coeff_zero,center_derivative,coeff_derivative]
   simp
-
 noncomputable def derivativeAlong (R:Tri) (P:F[X]) (z:F):F[X]:=
   triEval (Polynomial.derivative R) z P
-
-/-- The finite flow, expressed on the original challenge coordinates. -/
 noncomputable def theta (R:Tri) (P:F[X]) (z:F) (m:ℕ):
     Tri →+* PowerSeries (F[X]):=
   (jet (center P z R) (derivativeAlong R P z) m).comp (center P z)
-
 lemma theta_eq_curveEval (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
     theta R P z m H=P64C6Res.curveEval
       (PowerSeries.C P+flow (center P z R) (derivativeAlong R P z) m)
       (Polynomial.C z) ((derivativeAlong R P z)^2) (reorder H):=by
   rw [theta,RingHom.comp_apply,center,RingHom.comp_apply,jet,RingHom.comp_apply,Ev_shift]
   simp only [P64C6Res.curveEval,parameter,add_comm]
-
 lemma theta_self (R:Tri) (P:F[X]) (z:F) (m:ℕ) (hR:triEval R z P=0):
     (PowerSeries.X:PowerSeries (F[X]))^(m+1) ∣ theta R P z m R:=by
   rw [theta,RingHom.comp_apply]
   apply X_pow_dvd_jet_self
   · rwa [center_coeff_zero]
   · exact center_coeff_one R P z
-
 lemma constantCoeff_theta (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
     PowerSeries.constantCoeff (theta R P z m H)=triEval H z P:=by
   rw [theta,RingHom.comp_apply,constantCoeff_jet,center_coeff_zero]
-
 end Coordinates
-
 end P64C6Coordinates
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Coordinates
-
--- merged module P64C6Degree
 section Merged_P64C6Degree
 set_option Elab.async false
-
-/-!
-# Spatial degree bounds for the finite flow
-
-The coefficient of order `ρ` after flow evaluation has degree at most
-`W + 2ρ(w - D)`. The zero polynomial is treated separately so the bound also
-has its intended meaning when an intermediate integer bound is negative.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Degree
-
 open Polynomial P64C6Flow P64C6Theta P64C6Coordinates
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 lemma natDegree_swap_coeff_le (p:Polynomial (Polynomial F)) (b:ℕ):
     ((Polynomial.Bivariate.swap p).coeff b).natDegree≤p.natDegree:=by
   apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
   intro a ha
   rw [coeff_swap,Polynomial.coeff_eq_zero_of_natDegree_lt ha,Polynomial.coeff_zero]
-
 lemma reorder_degree (R:Tri) (D W:ℕ) (hR:wd R D≤W):
     (((degGrading F).poly 0).poly D).mem W (reorder R):=by
   intro a b
@@ -194,8 +140,6 @@ lemma reorder_degree (R:Tri) (D W:ℕ) (hR:wd R D≤W):
       (R.coeff a).natDegree:=by exact_mod_cast h1
   have h2':((R.coeff a).natDegree:ℤ)+D*a≤W:=by exact_mod_cast h2
   nlinarith
-
-/-- The Taylor coefficient of `V^a W^b` has spatial degree at most `W - aD`. -/
 lemma center_degree (R:Tri) (P:F[X]) (z:F) (D W:ℕ)
     (hR:wd R D≤W) (hP:P.natDegree≤D) (a b:ℕ):
     (degGrading F).mem ((W:ℤ) - a*D) (((center P z R).coeff a).coeff b):=by
@@ -206,15 +150,11 @@ lemma center_degree (R:Tri) (P:F[X]) (z:F) (D W:ℕ)
     · exact Or.inr (by exact_mod_cast hP)
   have h:=hc a b
   simpa [Grading.poly] using h
-
-/-- The derivative along the curve has spatial degree at most `w - D`. -/
 lemma derivativeAlong_degree (R:Tri) (P:F[X]) (z:F) (D w:ℕ)
     (hR:wd R D≤w) (hP:P.natDegree≤D):
     (degGrading F).mem ((w:ℤ) - D) (derivativeAlong R P z):=by
   rw [derivativeAlong, ← center_coeff_one]
   simpa using center_degree R P z D w hR hP 1 0
-
-/-- The complete linear degree profile of the finite flow. -/
 theorem theta_degree (R H:Tri) (P:F[X]) (z:F) (D w W m:ℕ)
     (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D):
     Prof (degGrading F) W (2*((w:ℤ) - D)) (theta R P z m H):=by
@@ -226,51 +166,30 @@ theorem theta_degree (R H:Tri) (P:F[X]) (z:F) (D w W m:ℕ)
     congr 1
     ring
   · exact center_degree H P z D W hH hP
-
 theorem coeff_theta_degree (R H:Tri) (P:F[X]) (z:F) (D w W m ρ:ℕ)
     (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D)
     (hne:PowerSeries.coeff ρ (theta R P z m H)≠0):
     ((PowerSeries.coeff ρ (theta R P z m H)).natDegree:ℤ) ≤
       W+2*((w:ℤ) - D)*ρ:=
   (theta_degree R H P z D w W m hR hH hP ρ).resolve_left hne
-
 end P64C6Degree
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Degree
-
--- merged module P64C6Count
 section Merged_P64C6Count
 set_option Elab.async false
-
-/-!
-# From coefficient orders to the resultant count
-
-This is the counting part of the finite flow argument. The local flatness
-lemmas supply the orders used here. The bounds concern the original
-trivariate representation and do not require a spatial specialization.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Count
-
 open Polynomial P64C6Coordinates P64C6Degree BCHKSSubstitutionVanish
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 lemma reorder_natDegree (R:Tri):(reorder R).natDegree=R.natDegree:=
   Polynomial.natDegree_map_eq_of_injective Polynomial.Bivariate.swap.injective R
-
 lemma reorder_ne_zero {R:Tri} (hR:R≠0):reorder R≠0:=
   (Polynomial.map_ne_zero_iff Polynomial.Bivariate.swap.injective).mpr hR
-
 lemma reorder_irreducible {R:Tri} (hR:Irreducible R):Irreducible (reorder R):=
   (MulEquiv.irreducible_iff
     (f:=(Polynomial.mapEquiv Polynomial.Bivariate.swap.toRingEquiv).toMulEquiv)).mpr hR
-
 lemma reorder_coeff_degree (R:Tri) (d:ℕ)
     (hR: ∀ j a,((R.coeff j).coeff a).natDegree≤d) (j:ℕ):
     ((reorder R).coeff j).natDegree≤d:=by
@@ -281,8 +200,6 @@ lemma reorder_coeff_degree (R:Tri) (d:ℕ)
   change ((Polynomial.Bivariate.swap (R.coeff j)).coeff b).coeff a=0
   rw [coeff_swap]
   exact Polynomial.coeff_eq_zero_of_natDegree_lt ((hR j a).trans_lt hb)
-
-/-- Local multiplicities whose sum exceeds the spatial degree force a coefficient to vanish. -/
 theorem coeff_theta_eq_zero_of_orders {ι:Type*} (R H:Tri) (P:F[X]) (z:F)
     (D w W m ρ:ℕ) (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D)
     (ω:ι ↪ F) (A:Finset ι) (orders:ι→ℕ)
@@ -301,8 +218,6 @@ theorem coeff_theta_eq_zero_of_orders {ι:Type*} (R H:Tri) (P:F[X]) (z:F)
   have hc': ∑ i∈A,(orders i:ℤ) ≤
       ((PowerSeries.coeff ρ (theta R P z m H)).natDegree:ℤ):=by exact_mod_cast hc
   omega
-
-/-- Resultant orders for the original challenge coordinates. -/
 theorem sum_theta_orders_le (R H:Tri) (hirr:Irreducible R)
     (hH:H≠0) (hsmall:H.natDegree < R.natDegree)
     (dR dH:ℕ) (hRdeg: ∀ j a,((R.coeff j).coeff a).natDegree≤dR)
@@ -335,40 +250,21 @@ theorem sum_theta_orders_le (R H:Tri) (hirr:Irreducible R)
   · dsimp only [y,zs,Function.Embedding.coeFn_mk]
     rw [← theta_eq_curveEval]
     exact PowerSeries.X_pow_dvd_iff.mpr (hvan z hz)
-
 end P64C6Count
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Count
-
--- merged module P64C6Shear
 section Merged_P64C6Shear
 set_option Elab.async false
-
-/-!
-# Comparing the flow in moving line coordinates
-
-A line displacement is a polynomial `η(W)` with zero constant coefficient.
-The finite flow is unchanged, through its truncation order, when this
-displacement is absorbed into the outer coordinate. This also applies to
-Frobenius-twisted lines, whose displacement is a higher power of `W`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Shear
-
 open Polynomial P64C6Flow P64C6Theta
-
 variable {B:Type*} [CommRing B]
-
 noncomputable def shear (η:Polynomial B):
     Polynomial (Polynomial B) →+* Polynomial (Polynomial B):=
   Polynomial.compRingHom (Polynomial.X+Polynomial.C η)
-
 lemma Ev_shear (x y:PowerSeries B) (η:Polynomial B) (f:Polynomial (Polynomial B)):
     Ev x y (shear η f)=Ev (x+η.eval₂ PowerSeries.C y) y f:=by
   simp [shear,Ev_apply,eval₂_comp,eval₂_add,eval₂_C,eval₂_X]
-
 lemma shear_coeff_zero (η:Polynomial B) (hη:η.coeff 0=0)
     (f:Polynomial (Polynomial B)):
     ((shear η f).coeff 0).coeff 0=(f.coeff 0).coeff 0:=by
@@ -378,25 +274,20 @@ lemma shear_coeff_zero (η:Polynomial B) (hη:η.coeff 0=0)
       have hη':η.eval 0=0:=by simpa only [coeff_zero_eq_eval_zero] using hη
       simp [shear,coeff_zero_eq_eval_zero,eval_comp,hη',eval_pow,Finsupp.single_apply]
       split_ifs <;> simp [*]
-
 lemma shear_derivative (η:Polynomial B) (f:Polynomial (Polynomial B)):
     shear η (Polynomial.derivative f)=Polynomial.derivative (shear η f):=by
   simp [shear,derivative_comp]
-
 lemma shear_coeff_one (η:Polynomial B) (hη:η.coeff 0=0)
     (f:Polynomial (Polynomial B)):
     ((shear η f).coeff 1).coeff 0=(f.coeff 1).coeff 0:=by
   have h:=shear_coeff_zero η hη (Polynomial.derivative f)
   rw [shear_derivative,coeff_derivative,coeff_derivative] at h
   simpa using h
-
 noncomputable def correction (η:Polynomial B) (s:B):PowerSeries B:=
   PowerSeries.C s*PowerSeries.X*η.divX.eval₂ PowerSeries.C (parameter s)
-
 lemma constantCoeff_correction (η:Polynomial B) (s:B):
     PowerSeries.constantCoeff (correction η s)=0:=by
   simp [correction]
-
 lemma correction_spec (η:Polynomial B) (hη:η.coeff 0=0) (s:B):
     PowerSeries.C s*correction η s=η.eval₂ PowerSeries.C (parameter s):=by
   have heq:Polynomial.X*η.divX=η:=by
@@ -404,23 +295,18 @@ lemma correction_spec (η:Polynomial B) (hη:η.coeff 0=0) (s:B):
   conv_rhs=> rw [← heq,eval₂_mul,eval₂_X]
   simp only [correction,parameter,pow_two,map_mul]
   ring
-
-/-- Evaluation preserves congruence in its outer argument. -/
 lemma Ev_sub_dvd (f:Polynomial (Polynomial B)) (y x x':PowerSeries B):
     x - x' ∣ Ev x y f - Ev x' y f:=by
   have h:=Polynomial.sub_dvd_eval_sub x x'
     (f.map (Polynomial.eval₂RingHom PowerSeries.C y))
   simpa [Polynomial.eval_map,Ev_apply] using h
-
 lemma Ev_correction (f:Polynomial (Polynomial B)) (η:Polynomial B)
     (hη:η.coeff 0=0) (s:B) (x:PowerSeries B):
     Ev (PowerSeries.C s*(x - correction η s)) (parameter s) (shear η f) =
       Ev (PowerSeries.C s*x) (parameter s) f:=by
   rw [Ev_shear, ← correction_spec η hη s]
   rw [mul_sub,sub_add_cancel]
-
 variable [IsDomain B]
-
 lemma X_pow_dvd_of_C_mul {c:B} (hc:c≠0) {x:PowerSeries B} {n:ℕ}
     (h:(PowerSeries.X:PowerSeries B)^n ∣ PowerSeries.C c*x):
     (PowerSeries.X:PowerSeries B)^n ∣ x:=by
@@ -429,8 +315,6 @@ lemma X_pow_dvd_of_C_mul {c:B} (hc:c≠0) {x:PowerSeries B} {n:ℕ}
   have heq:=h k hk
   rw [PowerSeries.coeff_C_mul] at heq
   exact (mul_eq_zero.mp heq).resolve_left hc
-
-/-- The corrected iterate solves the shifted equation to the same order. -/
 lemma corrected_residual (f:Polynomial (Polynomial B)) (η:Polynomial B)
     (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
     (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
@@ -445,8 +329,6 @@ lemma corrected_residual (f:Polynomial (Polynomial B)) (η:Polynomial B)
     Ev (PowerSeries.C s*(iter (red f s) m - correction η s)) (parameter s) (shear η f)
   rw [Ev_correction f η hη s]
   exact X_pow_dvd_jet_self f s m h00 h10
-
-/-- Uniqueness identifies the corrected iterate with the local one. -/
 lemma corrected_iter_congr (f:Polynomial (Polynomial B)) (η:Polynomial B)
     (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
     (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
@@ -457,7 +339,6 @@ lemma corrected_iter_congr (f:Polynomial (Polynomial B)) (η:Polynomial B)
   · exact constantCoeff_iter _ (red_coeff_zero_zero _ _) m
   · exact corrected_residual f η hη s hs m h00 h10
   · exact iter_residual _ (red_coeff_zero_zero _ _) (red_coeff_one_zero _ _) m
-
 theorem jet_shear_congr (f H:Polynomial (Polynomial B)) (η:Polynomial B)
     (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
     (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
@@ -469,7 +350,6 @@ theorem jet_shear_congr (f H:Polynomial (Polynomial B)) (η:Polynomial B)
   have he:=dvd_trans hc (Ev_sub_dvd (shear η H) (parameter s) _ _)
   rw [Ev_correction H η hη s] at he
   exact he
-
 theorem coeff_jet_shear (f H:Polynomial (Polynomial B)) (η:Polynomial B)
     (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m ρ:ℕ) (hρ:ρ≤m)
     (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
@@ -477,8 +357,6 @@ theorem coeff_jet_shear (f H:Polynomial (Polynomial B)) (η:Polynomial B)
       PowerSeries.coeff ρ (jet (shear η f) s m (shear η H)):=by
   have h:=PowerSeries.X_pow_dvd_iff.mp (jet_shear_congr f H η hη s hs m h00 h10) ρ (by omega)
   simpa only [map_sub,sub_eq_zero] using h
-
-/-- Transport a local profile back to the global flow, through its truncation order. -/
 theorem jet_order_of_shear {G:Grading B} {L N:ℤ}
     (f H:Polynomial (Polynomial B)) (η:Polynomial B) (hη:η.coeff 0=0)
     (s:B) (hs:s≠0) (m ρ:ℕ) (hρ:ρ≤m)
@@ -489,51 +367,30 @@ theorem jet_order_of_shear {G:Grading B} {L N:ℤ}
     G.mem (N+2*L*ρ) (PowerSeries.coeff ρ (jet f s m H)):=by
   rw [coeff_jet_shear f H η hη s hs m ρ hρ h00 h10]
   exact prof_jet (u:=1) hsg (by simpa using hf) (by simpa using hH) m ρ
-
 end P64C6Shear
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Shear
-
--- merged module P64C6Line
 section Merged_P64C6Line
 set_option Elab.async false
-
-/-!
-# Local order profiles in line coordinates
-
-After shifting a line to `U = V = 0`, substitute `U = X - x` and
-`V = Δ(X) + V`. If `X - x` divides `Δ`, total order at the line becomes
-a divisibility profile on the coefficients of `V`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Line
-
 open Polynomial P64C6Flow P64C6Coordinates P64C6Shear
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
-/-- Substitute `z + W` in a coefficient polynomial, retaining `F[X]` as the base ring. -/
 noncomputable def paramHom (z:F):F[X] →+* Polynomial (Polynomial F):=
   Polynomial.eval₂RingHom (Polynomial.C.comp Polynomial.C)
     (Polynomial.X+Polynomial.C (Polynomial.C z))
-
 noncomputable def lineExpand (x:F) (Δ:F[X]) (z:F):Tri →+* Tri:=
   Polynomial.eval₂RingHom (R:=Polynomial (Polynomial F)) (S:=Tri)
     (Polynomial.eval₂RingHom (R:=Polynomial F) (S:=Tri)
       (Polynomial.C.comp (paramHom z))
       (Polynomial.C (Polynomial.C ((Polynomial.X:F[X]) - Polynomial.C x))))
     (Polynomial.X+Polynomial.C (Polynomial.C Δ))
-
 lemma ord_poly_nonpos (π:F[X]) (n:ℤ) (hn:n≤0) (p:Polynomial (Polynomial F)):
     ((Grading.ord π).poly 0).mem n p:=by
   intro b
   change π^(n - b*0).toNat ∣ p.coeff b
   simp [Int.toNat_eq_zero.mpr hn]
-
 theorem lineExpand_order (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
     (hS: ∀ a b,a+b < μ→(S.coeff b).coeff a=0)
     (hΔ:Polynomial.X - Polynomial.C x ∣ Δ):
@@ -556,18 +413,14 @@ theorem lineExpand_order (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
     apply ord_poly_nonpos
     push_cast
     omega
-
 noncomputable def displacement (y:F[X]) (z:F):Polynomial (Polynomial F):=
   paramHom z y - Polynomial.C (Polynomial.C (y.eval z))
-
 lemma displacement_zero (y:F[X]) (z:F):(displacement y z).coeff 0=0:=by
   induction y using Polynomial.induction_on' with
   | add p q hp hq=> simp [displacement,map_add] at hp hq ⊢;linear_combination hp+hq
   | monomial a c=>
       simp [displacement,paramHom,coeff_zero_eq_eval_zero,eval₂_monomial,
         eval_pow,eval_mul]
-
-/-- The local expansion agrees with the moving-line shear of the curve-centred polynomial. -/
 lemma lineExpand_shift (R:Tri) (x z:F) (P y:F[X]):
     lineExpand x (P - Polynomial.C (y.eval z)) z (P64LineOrder.lineShift R x y) =
       shear (displacement y z) (center P z R):=by
@@ -590,8 +443,6 @@ lemma lineExpand_shift (R:Tri) (x z:F) (P y:F[X]):
                 Polynomial.eval₂_mul,Polynomial.eval₂_monomial]
               simp only [← C_mul_X_pow_eq_monomial,map_mul,map_pow]
               ring
-
-/-- Line order becomes the coefficient profile for the sheared, curve-centred polynomial. -/
 lemma shear_center_order (R:Tri) (x z:F) (P y:F[X]) (μ:ℕ)
     (hR:P64LineOrder.OrdGE R x y μ) (hmatch:P.eval x=y.eval z) (a b:ℕ):
     (Grading.ord (Polynomial.X - Polynomial.C x)).mem ((μ:ℤ) - a)
@@ -603,8 +454,6 @@ lemma shear_center_order (R:Tri) (x z:F) (P y:F[X]) (μ:ℕ)
     (P - Polynomial.C (y.eval z)) μ hR hΔ
   rw [lineExpand_shift] at h
   simpa [Grading.poly] using h a b
-
-/-- Vanishing along a line increases the order of every finite-flow coefficient. -/
 theorem theta_order (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
     (hμ:1≤μ) (hρ:ρ≤m)
     (hR:P64LineOrder.OrdGE R x y μ) (hH:P64LineOrder.OrdGE H x y ν)
@@ -638,8 +487,6 @@ theorem theta_order (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
     rw [hi,Int.toNat_natCast]
   rw [he] at ho
   exact ho
-
-/-- A local cofactor may be removed because the defining equation vanishes to the truncation order. -/
 theorem theta_flat_order (R H G:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
     (hμ:1≤μ) (hρ:ρ≤m)
     (hR:P64LineOrder.OrdGE R x y μ)
@@ -657,34 +504,17 @@ theorem theta_flat_order (R H G:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
     (theta R P z m).map_add H (R*G)
   rw [hev,map_add,hcoeff,add_zero] at ho
   exact ho
-
 end P64C6Line
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Line
-
--- merged module P64C6Step
 section Merged_P64C6Step
 set_option Elab.async false
-
-/-!
-# The finite Stepanov implication for a flat auxiliary polynomial
-
-Once a nonzero auxiliary polynomial of outer degree below that of `R` is
-available, line flatness forces parameter orders in its resultant with `R`.
-The dimension count that constructs the auxiliary is separate.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Step
-
 open Polynomial P64C6Coordinates P64C6Count P64C6Line BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 lemma forcing_inequality (A:Finset ι) (ν μ:ι→ℕ) (W w D ρ:ℕ)
     (hb:2*(ρ:ℤ)*((w:ℤ) - D - ∑ i∈A,((μ i - 1:ℕ):ℤ)) <
       (∑ i∈A,(ν i:ℤ)) - W):
@@ -693,8 +523,6 @@ lemma forcing_inequality (A:Finset ι) (ν μ:ι→ℕ) (W w D ρ:ℕ)
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Finset.sum_add_distrib,
     ← Finset.mul_sum]
   nlinarith
-
-/-- A flat auxiliary polynomial bounds the total order of all selected bad parameters. -/
 theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
     (hH:H≠0) (hsmall:H.natDegree < R.natDegree)
     (D w W dR e m:ℕ) (hRw:wd R D≤w) (hHw:wd H D≤W)
@@ -724,45 +552,25 @@ theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
       (hμ z hz i hi) hρm (hRord z hz i hi) (hflat z hz i hi)
       (hmatch z hz i hi) (hcurve z hz) (hderiv z hz)
   · exact forcing_inequality (A z) ν μ W w D ρ (hb z hz ρ hρ)
-
 end P64C6Step
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Step
 end
 section
 set_option Elab.async false
-
--- merged module P64C6Flat
 section Merged_P64C6Flat
 set_option Elab.async false
-
-/-!
-# The flat auxiliary kernel and uniqueness of its local cofactors
-
-The unknowns are the global auxiliary coefficients and one bounded cofactor
-per line. Cofactor uniqueness makes every nonzero kernel vector have a
-nonzero global auxiliary component.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Flat
-
 open Polynomial P64Found P64LineOrder Module
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 noncomputable def lineShiftLM (x:F) (y:F[X]):Tri →ₗ[F] Tri where
   toFun R:=lineShift R x y
   map_add' R H:=by simp [lineShift,Polynomial.Bivariate.shift]
   map_smul' a R:=by simp [lineShift,Polynomial.Bivariate.shift,Algebra.smul_def]
-
 section Kernel
-
 variable {ι:Type*} [Fintype ι]
-
 noncomputable def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
     (C T:ι→Finset (ℕ × ℕ × ℕ)) (x:ι→F) (y:ι→F[X]):
     ((B→F) × (∀ i,C i→F)) →ₗ[F] (∀ i,T i→F):=
@@ -777,8 +585,6 @@ noncomputable def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
             (LinearMap.snd F (B→F) (∀ i,C i→F))))
     (extr3 (T i)).comp
       ((first+second):((B→F) × (∀ i,C i→F)) →ₗ[F] Tri)
-
-/-- More unknowns than equations, together with cofactor uniqueness, gives a nonzero auxiliary. -/
 theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
     (C T:ι→Finset (ℕ × ℕ × ℕ)) (x:ι→F) (y:ι→F[X])
     (hcard:(∑ i,(T i).card) < B.card + ∑ i,(C i).card)
@@ -807,10 +613,7 @@ theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
       simp [lineShift,Polynomial.Bivariate.shift],zero_add] at hi
     exact hi
   exact hv0 (Prod.ext hzero hg)
-
 end Kernel
-
-/-- A supported cofactor cannot disappear in the truncated product constraints. -/
 theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
     (hSw:WtLE 0 q 1 d S) (C T:Finset (ℕ × ℕ × ℕ))
     (hCo: ∀ p∈C,p.1+p.2.1 < s - tord S)
@@ -850,35 +653,20 @@ theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
   rw [dite_eq_left p.2] at hentry
   have hz:c3 G p.1.1 p.1.2.1 p.1.2.2=0:=by simp [c3,hpair]
   exact hentry.symm.trans hz
-
 end P64C6Flat
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Flat
-
--- merged module P64C6Boxes
 section Merged_P64C6Boxes
 set_option Elab.async false
-
-/-!
-# Finite coefficient boxes for flat interpolation
-
-Exponent triples are `(a,b,l)` for `X^a Y^b Z^l`. The parameter `q` is the
-weight of `Y` in the `(Y,Z)` cap, including the Frobenius-twisted case.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Boxes
-
 private def tag (b:ℕ):ℕ × ℕ ↪ ℕ × ℕ × ℕ where
   toFun p:=(p.1,b,p.2)
   inj' p r h:=Prod.ext
     (congrArg (fun t:ℕ × ℕ × ℕ=> t.1) h)
     (congrArg (fun t:ℕ × ℕ × ℕ=> t.2.2) h)
-
 def slice (b A L:ℕ):Finset (ℕ × ℕ × ℕ):=
   (Finset.range A ×ˢ Finset.range L).map (tag b)
-
 lemma mem_slice (b A L a b' l:ℕ):
     (a,b',l)∈slice b A L↔b'=b∧a < A∧l < L:=by
   simp only [slice,Finset.mem_map,Finset.mem_product,Finset.mem_range]
@@ -889,13 +677,10 @@ lemma mem_slice (b A L a b' l:ℕ):
     exact ⟨h'.1.symm,h.1 ▸ ha,h'.2 ▸ hl⟩
   · rintro ⟨rfl,ha,hl⟩
     exact ⟨(a,l),⟨ha,hl⟩,rfl⟩
-
 lemma card_slice (b A L:ℕ):(slice b A L).card=A*L:=by
   simp [slice]
-
 def box (h:ℕ) (A L:ℕ→ℕ):Finset (ℕ × ℕ × ℕ):=
   (Finset.range h).biUnion fun b=> slice b (A b) (L b)
-
 lemma mem_box (h:ℕ) (A L:ℕ→ℕ) (a b l:ℕ):
     (a,b,l)∈box h A L↔b < h∧a < A b∧l < L b:=by
   simp only [box,Finset.mem_biUnion,Finset.mem_range,mem_slice]
@@ -905,7 +690,6 @@ lemma mem_box (h:ℕ) (A L:ℕ→ℕ) (a b l:ℕ):
     exact ⟨hb,ha,hl⟩
   · rintro ⟨hb,ha,hl⟩
     exact ⟨b,hb,rfl,ha,hl⟩
-
 theorem card_box (h:ℕ) (A L:ℕ→ℕ):
     (box h A L).card = ∑ b∈Finset.range h,A b*L b:=by
   rw [box,Finset.card_biUnion]
@@ -916,35 +700,25 @@ theorem card_box (h:ℕ) (A L:ℕ→ℕ):
     have he1:=(mem_slice b (A b) (L b) a c l).mp h1
     have he2:=(mem_slice b' (A b') (L b') a c l).mp h2
     exact hne (he1.1.symm.trans he2.1)
-
-/-- Global auxiliary: outer degree `< h`, spatial weight `≤ W`, parameter weight `≤ e`. -/
 def auxiliary (D W q e h:ℕ):Finset (ℕ × ℕ × ℕ):=
   box h (fun b=> W+1 - D*b) (fun b=> e+1 - q*b)
-
 lemma mem_auxiliary (D W q e h a b l:ℕ):
     (a,b,l)∈auxiliary D W q e h ↔
       b < h∧a+D*b≤W∧q*b+l≤e:=by
   rw [auxiliary,mem_box]
   omega
-
 theorem card_auxiliary (D W q e h:ℕ):
     (auxiliary D W q e h).card =
       ∑ b∈Finset.range h,(W+1 - D*b)*(e+1 - q*b):=card_box _ _ _
-
-/-- Line equations: total normal order `< s`, parameter weight `≤ e`. -/
 def conditions (s q e:ℕ):Finset (ℕ × ℕ × ℕ):=
   box s (fun b=> s - b) (fun b=> e+1 - q*b)
-
 lemma mem_conditions (s q e a b l:ℕ):
     (a,b,l)∈conditions s q e↔a+b < s∧q*b+l≤e:=by
   rw [conditions,mem_box]
   omega
-
 theorem card_conditions (s q e:ℕ):
     (conditions s q e).card = ∑ b∈Finset.range s,(s - b)*(e+1 - q*b):=
   card_box _ _ _
-
-/-- A rectangle inside the auxiliary box gives its leading quadratic lower bound. -/
 theorem auxiliary_lower (D W q e h:ℕ):
     h*(W - h*D)*(e - q*h)≤(auxiliary D W q e h).card:=by
   rw [card_auxiliary]
@@ -960,29 +734,16 @@ theorem auxiliary_lower (D W q e h:ℕ):
       · rw [Nat.mul_comm h D]
         omega
       · omega
-
 end P64C6Boxes
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Boxes
-
--- merged module P64C6Weights
 section Merged_P64C6Weights
 set_option Elab.async false
-
-/-!
-# Support and line-shift bounds for the flat interpolation boxes
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Weights
-
 open Polynomial P64Found P64C6Flow P64C6Coordinates P64C6Boxes
-
 variable {F:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma weight_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {α β γ k:ℕ}
     (hR:R∈supp T) (hT: ∀ p∈T,α*p.1+β*p.2.1+γ*p.2.2≤k):
     WtLE α β γ k R:=by
@@ -990,7 +751,6 @@ lemma weight_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {α β γ k:ℕ}
   apply hT (a,b,l)
   by_contra ht
   exact hn (hR a b l ht)
-
 lemma weight_add {R H:Tri} {α β γ k:ℕ}
     (hR:WtLE α β γ k R) (hH:WtLE α β γ k H):WtLE α β γ k (R+H):=by
   intro a b l hn
@@ -998,7 +758,6 @@ lemma weight_add {R H:Tri} {α β γ k:ℕ}
   · apply hH a b l
     simpa [c3_add,hr] using hn
   · exact hR a b l hr
-
 lemma parameter_weight_iff (R:Tri) (q e:ℕ):
     WtLE 0 q 1 e R↔(((degGrading F).poly 0).poly q).mem e R:=by
   constructor
@@ -1024,8 +783,6 @@ lemma parameter_weight_iff (R:Tri) (q e:ℕ):
       change (((R.coeff b).coeff a).natDegree:ℤ)≤(e:ℤ) - b*q - a*0 at hb
       nlinarith
     simpa using (show q*b+l≤e by exact_mod_cast he)
-
-/-- A line with parameter degree at most `q` preserves the weighted parameter cap. -/
 lemma lineShift_weight (R:Tri) (x:F) (y:F[X]) (q e:ℕ)
     (hR:WtLE 0 q 1 e R) (hy:y.natDegree≤q):
     WtLE 0 q 1 e (P64LineOrder.lineShift R x y):=by
@@ -1034,7 +791,6 @@ lemma lineShift_weight (R:Tri) (x:F) (y:F[X]) (q e:ℕ)
   apply shift_mem ((parameter_weight_iff R q e).mp hR)
   · exact Or.inr (by simp)
   · exact Or.inr (by exact_mod_cast hy)
-
 lemma spatial_weight (R:Tri) (D W:ℕ) (hR:WtLE 1 D 0 W R):
     P64Caps.Weighted.weightedSupportDegree R D≤W:=by
   classical
@@ -1047,7 +803,6 @@ lemma spatial_weight (R:Tri) (D W:ℕ) (hR:WtLE 1 D 0 W R):
   obtain ⟨l,hl⟩:=Polynomial.nonempty_support_iff.mpr ha0
   have h:=hR (R.coeff b).natDegree b l (Polynomial.mem_support_iff.mp hl)
   simpa using h
-
 lemma outer_degree_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {h:ℕ}
     (hne:R≠0) (hR:R∈supp T) (hT: ∀ p∈T,p.2.1 < h):R.natDegree < h:=by
   have hb0:R.coeff R.natDegree≠0:=by simpa using Polynomial.leadingCoeff_ne_zero.mpr hne
@@ -1056,7 +811,6 @@ lemma outer_degree_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {h:ℕ}
   apply hT (a,R.natDegree,l)
   by_contra ht
   exact (Polynomial.mem_support_iff.mp hl) (hR a R.natDegree l ht)
-
 lemma auxiliary_caps {R:Tri} (D W q e h:ℕ) (hne:R≠0)
     (hR:R∈supp (auxiliary D W q e h)):
     P64Caps.Weighted.weightedSupportDegree R D≤W∧R.natDegree < h∧WtLE 0 q 1 e R:=by
@@ -1068,8 +822,6 @@ lemma auxiliary_caps {R:Tri} (D W q e h:ℕ) (hne:R≠0)
     exact ((mem_auxiliary D W q e h a b l).mp hp).1
   · rintro ⟨a,b,l⟩ hp
     simpa using ((mem_auxiliary D W q e h a b l).mp hp).2.2
-
-/-- All coefficients of normal order below `s` are among the selected constraints. -/
 lemma order_of_constraints (R:Tri) (s q e:ℕ) (hR:WtLE 0 q 1 e R)
     (hc:extr3 (conditions s q e) R=0):
     ∀ a b,a+b < s→(R.coeff b).coeff a=0:=by
@@ -1081,11 +833,8 @@ lemma order_of_constraints (R:Tri) (s q e:ℕ) (hR:WtLE 0 q 1 e R)
   have hp:(a,b,l)∈conditions s q e:=
     (mem_conditions s q e a b l).mpr ⟨hab,by simpa using hwt⟩
   exact hn (congrFun hc ⟨(a,b,l),hp⟩)
-
 section Inverse
-
 variable {B:Type*} [CommRing B]
-
 lemma shiftHom_inverse (u v:B) (R:Polynomial (Polynomial B)):
     shiftHom u v (shiftHom (-u) (-v) R)=R:=by
   have hh:(shiftHom u v).comp (shiftHom (-u) (-v))=RingHom.id _:=by
@@ -1094,65 +843,43 @@ lemma shiftHom_inverse (u v:B) (R:Polynomial (Polynomial B)):
       simp [shiftHom,Polynomial.taylor_taylor]
     · simp [shiftHom,Polynomial.taylor_apply]
   exact RingHom.congr_fun hh R
-
 end Inverse
-
 end P64C6Weights
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Weights
 end
 section
 set_option Elab.async false
-
--- merged module P64C7Boxes
 section Merged_P64C7Boxes
 set_option Elab.async false
-
-/-!
-# Coefficient boxes in the bounded-pole rank comparison
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Boxes
-
 open P64C6Boxes P64Found
-
 def inputBox (s h q e:ℕ):Finset (ℕ × ℕ × ℕ):=
   box h (fun _=> s) (fun b=> e+1 - q*b)
-
 def broadBox (s h q e:ℕ):Finset (ℕ × ℕ × ℕ):=inputBox s (h+s) q (e+q*s)
-
 def multiplesBox (s q d e:ℕ):Finset (ℕ × ℕ × ℕ):=
   box s (fun _=> s) (fun b=> e+q*s+1 - (d+q*b))
-
 lemma mem_input (s h q e a b l:ℕ):
     (a,b,l)∈inputBox s h q e↔a < s∧b < h∧q*b+l≤e:=by
   rw [inputBox,mem_box]
   omega
-
 lemma mem_broad (s h q e a b l:ℕ):
     (a,b,l)∈broadBox s h q e↔a < s∧b < h+s∧q*b+l≤e+q*s:=
   mem_input s (h+s) q (e+q*s) a b l
-
 lemma mem_multiples (s q d e a b l:ℕ):
     (a,b,l)∈multiplesBox s q d e↔a < s∧b < s∧d+q*b+l≤e+q*s:=by
   rw [multiplesBox,mem_box]
   omega
-
 lemma card_input (s h q e:ℕ):
     (inputBox s h q e).card = ∑ b∈Finset.range h,s*(e+1 - q*b):=card_box _ _ _
-
 lemma card_multiples (s q d e:ℕ):
     (multiplesBox s q d e).card =
       ∑ b∈Finset.range s,s*(e+q*s+1 - (d+q*b)):=card_box _ _ _
-
 private def liftTag (p:ℕ × ℕ):ℕ ↪ ℕ × ℕ × ℕ where
   toFun l:=(p.1,p.2,l)
   inj' _ _ he:=congrArg (fun t:ℕ × ℕ × ℕ=> t.2.2) he
-
 def liftSlice (p:ℕ × ℕ) (L:ℕ):Finset (ℕ × ℕ × ℕ):=(Finset.range L).map (liftTag p)
-
 lemma mem_liftSlice (p:ℕ × ℕ) (L a b l:ℕ):
     (a,b,l)∈liftSlice p L↔(a,b)=p∧l < L:=by
   simp only [liftSlice,Finset.mem_map,Finset.mem_range]
@@ -1165,10 +892,8 @@ lemma mem_liftSlice (p:ℕ × ℕ) (L a b l:ℕ):
   · rintro ⟨he,hl⟩
     subst p
     exact ⟨l,hl,rfl⟩
-
 def lifted (Λ:Finset (ℕ × ℕ)) (q E:ℕ):Finset (ℕ × ℕ × ℕ):=
   Λ.biUnion fun p=> liftSlice p (E+1 - q*p.2)
-
 lemma mem_lifted (Λ:Finset (ℕ × ℕ)) (q E a b l:ℕ):
     (a,b,l)∈lifted Λ q E↔(a,b)∈Λ∧q*b+l≤E:=by
   simp only [lifted,Finset.mem_biUnion,mem_liftSlice]
@@ -1178,7 +903,6 @@ lemma mem_lifted (Λ:Finset (ℕ × ℕ)) (q E a b l:ℕ):
     exact ⟨hp,by change l < E+1 - q*b at hl;omega⟩
   · rintro ⟨hp,hl⟩
     exact ⟨(a,b),hp,rfl,by change l < E+1 - q*b;omega⟩
-
 theorem card_lifted (Λ:Finset (ℕ × ℕ)) (q E:ℕ):
     (lifted Λ q E).card = ∑ p∈Λ,(E+1 - q*p.2):=by
   rw [lifted,Finset.card_biUnion]
@@ -1190,7 +914,6 @@ theorem card_lifted (Λ:Finset (ℕ × ℕ)) (q E:ℕ):
     rintro ⟨a,b,l⟩ h1 h2
     exact hne (((mem_liftSlice _ _ _ _ _).mp h1).1.symm.trans
       ((mem_liftSlice _ _ _ _ _).mp h2).1)
-
 theorem lifted_lower (Λ:Finset (ℕ × ℕ)) (q E ν:ℕ)
     (hΛ: ∀ p∈Λ,p.2 < ν):
     Λ.card*(E+1 - q*(ν - 1))≤(lifted Λ q E).card:=by
@@ -1201,48 +924,28 @@ theorem lifted_lower (Λ:Finset (ℕ × ℕ)) (q E ν:ℕ)
       intro p hp
       have hmul:=Nat.mul_le_mul_left q (show p.2≤ν - 1 by have:=hΛ p hp;omega)
       omega
-
 variable {F:Type*} [Field F]
-
 lemma lifted_support (Λ:Finset (ℕ × ℕ)) (q E:ℕ)
     (R:Polynomial (Polynomial (Polynomial F))) (hR:R∈supp (lifted Λ q E))
     (a b:ℕ) (hp:(a,b) ∉ Λ):(R.coeff b).coeff a=0:=by
   ext l
   exact hR a b l (fun ht=> hp ((mem_lifted Λ q E a b l).mp ht).1)
-
 end P64C7Boxes
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Boxes
-
--- merged module P64C7Lift
 section Merged_P64C7Lift
 set_option Elab.async false
-
-/-!
-# Lifting independent monomials from the fraction field
-
-The WS/HS basis is chosen over `F(Z)`. Its independence implies that the
-bounded `F[Z]`-span of the same monomials meets `(U^s,V^s,S)` only at zero.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Lift
-
 open Polynomial P64Found P64C7 P64C7Boxes
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "Frac" => FractionRing (Polynomial F)
-
 noncomputable def toFrac:Tri →+* Polynomial (Polynomial Frac):=
   Polynomial.mapRingHom (Polynomial.mapRingHom (algebraMap (Polynomial F) Frac))
-
 lemma toFrac_mem_boxIdeal (s:ℕ) (S R:Tri) (hR:R∈boxIdeal s S):
     toFrac R∈boxIdeal s (toFrac S):=by
   classical
@@ -1256,17 +959,14 @@ lemma toFrac_mem_boxIdeal (s:ℕ) (S R:Tri) (hR:R∈boxIdeal s S):
     · simpa [toFrac] using V_pow_mem s (toFrac S)
     · exact S_mem _ _
   exact hmap (Ideal.mem_map_of_mem toFrac hR)
-
 lemma toFrac_atU0 (S:Tri):
     (toFrac S).map (Polynomial.constantCoeff (R:=Frac)) =
       (S.map (Polynomial.constantCoeff (R:=Polynomial F))).map (algebraMap (Polynomial F) Frac):=by
   ext b
   simp [toFrac,Polynomial.coeff_map]
-
 lemma toFrac_order (S:Tri) (μ:ℕ) (hS:OrdAtLeast μ S):OrdAtLeast μ (toFrac S):=by
   intro a b hab
   simp [toFrac,Polynomial.coeff_map,hS a b hab]
-
 lemma toFrac_eq_sum (R:Tri) (Λ:Finset (ℕ × ℕ))
     (hR: ∀ a b,(a,b) ∉ Λ→(R.coeff b).coeff a=0):
     toFrac R = ∑ p∈Λ,algebraMap (Polynomial F) Frac ((R.coeff p.2).coeff p.1) •
@@ -1282,7 +982,6 @@ lemma toFrac_eq_sum (R:Tri) (Λ:Finset (ℕ × ℕ))
   by_cases hp:(a,b)∈Λ
   · simp [hp]
   · simp [hp,hR a b hp]
-
 theorem exists_lifted_independent (s μ ν:ℕ) (S:Tri) (R'':Polynomial (Polynomial F))
     (hS:OrdAtLeast μ S)
     (hS0:S.map (Polynomial.constantCoeff (R:=Polynomial F))=Polynomial.X^ν*R'')
@@ -1316,32 +1015,20 @@ theorem exists_lifted_independent (s μ ν:ℕ) (S:Tri) (R'':Polynomial (Polynom
   · apply hf
     simpa using hz (a,b) hp
   · exact lifted_support Λ q E R hRT a b hp
-
 end P64C7Lift
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Lift
 end
 section
 set_option Elab.async false
-
-/-!
-# The dimension contribution of multiples of the local equation
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Multiples
-
 open Polynomial P64Found P64C7Boxes P64C7Truncation Module
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
     (hW:WtLE 0 q 1 d S) (hG:G∈supp (multiplesBox s q d e))
     (a b l:ℕ) (ha:a < s) (hne:c3 (S*G) a b l≠0):
@@ -1373,11 +1060,9 @@ lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
     rw [← hb, ← hl]
     nlinarith only [hS,hM.2.2]
   exact False.elim (hnot ht)
-
 noncomputable def quotientMap (s:ℕ) (S:Tri) (BT:Finset (ℕ × ℕ × ℕ)):
     supp (F:=F) BT →ₗ[F] (Tri ⧸ residualIdeal s S):=
   (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.domRestrict (supp BT)
-
 theorem multiples_le_kernel (S:Tri) (s h q d e:ℕ)
     (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
     (hY:S.natDegree≤h) (hW:WtLE 0 q 1 d S):
@@ -1403,7 +1088,6 @@ theorem multiples_le_kernel (S:Tri) (s h q d e:ℕ)
     _=finrank F (LinearMap.range (multipleMap S BT MT)):=
       (LinearMap.finrank_range_of_inj hinj).symm
     _≤_:=Submodule.finrank_mono hsub
-
 theorem quotient_budget (S:Tri) (s h q d e:ℕ)
     (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
     (hY:S.natDegree≤h) (hW:WtLE 0 q 1 d S):
@@ -1413,38 +1097,21 @@ theorem quotient_budget (S:Tri) (s h q d e:ℕ)
   have hr:=LinearMap.finrank_range_add_finrank_ker (quotientMap s S (broadBox s h q e))
   rw [finrank_supp] at hr
   omega
-
 end P64C7Multiples
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
--- merged module P64C7Rank
 section Merged_P64C7Rank
 set_option Elab.async false
-
-/-!
-# The bounded-pole count in rank form
-
-The image of `V^s` times the input box and the independent lifted monomials
-form disjoint subspaces of the broad-box image. Truncated multiples of `S`
-provide the complementary lower bound on its kernel.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Rank
-
 open Polynomial P64Found P64C7 P64C7Boxes P64C7Truncation P64C7Multiples P64C7Lift Module
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma Vpow_support (G:Tri) (s h q e:ℕ) (hG:G∈supp (inputBox s h q e)):
     (Polynomial.X:Tri)^s*G∈supp (broadBox s h q e):=by
   intro a b l hnot
@@ -1461,7 +1128,6 @@ lemma Vpow_support (G:Tri) (s h q e:ℕ) (hG:G∈supp (inputBox s h q e)):
       rw [← Nat.mul_add,Nat.sub_add_cancel hb]
     omega
   · simp
-
 lemma lifted_subset_broad (Λ:Finset (ℕ × ℕ)) (s h q e ν:ℕ)
     (hΛ: ∀ p∈Λ,p.1 < s∧p.2 < min ν s):
     lifted Λ q (e+q*s) ⊆ broadBox s h q e:=by
@@ -1469,7 +1135,6 @@ lemma lifted_subset_broad (Λ:Finset (ℕ × ℕ)) (s h q e ν:ℕ)
   obtain ⟨hpair,hwt⟩:=(mem_lifted Λ q (e+q*s) a b l).mp hp
   have hb:=hΛ (a,b) hpair
   exact (mem_broad s h q e a b l).mpr ⟨hb.1,by omega,hwt⟩
-
 lemma residual_le_box (s:ℕ) (S:Tri):residualIdeal s S≤boxIdeal s S:=by
   apply Ideal.span_le.mpr
   intro R hR
@@ -1477,25 +1142,21 @@ lemma residual_le_box (s:ℕ) (S:Tri):residualIdeal s S≤boxIdeal s S:=by
   rcases hR with rfl | rfl
   · simpa [U] using U_pow_mem s S
   · exact S_mem _ _
-
 noncomputable def phi (S:Tri) (s h q e:ℕ):
     supp (F:=F) (inputBox s h q e) →ₗ[F] (Tri ⧸ residualIdeal s S):=
   (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.comp
     ((LinearMap.mulLeft F ((Polynomial.X:Tri)^s)).comp (supp (inputBox s h q e)).subtype)
-
 lemma range_phi_le (S:Tri) (s h q e:ℕ):
     LinearMap.range (phi S s h q e) ≤
       LinearMap.range (quotientMap s S (broadBox s h q e)):=by
   rintro _ ⟨G,rfl⟩
   exact ⟨⟨_,Vpow_support G.1 s h q e G.2⟩,rfl⟩
-
 lemma range_lift_le (S:Tri) (Λ:Finset (ℕ × ℕ)) (s h q e ν:ℕ)
     (hΛ: ∀ p∈Λ,p.1 < s∧p.2 < min ν s):
     LinearMap.range (quotientMap s S (lifted Λ q (e+q*s))) ≤
       LinearMap.range (quotientMap s S (broadBox s h q e)):=by
   rintro _ ⟨G,rfl⟩
   exact ⟨⟨G.1,supp_mono (lifted_subset_broad Λ s h q e ν hΛ) G.2⟩,rfl⟩
-
 lemma lifted_map_injective (S:Tri) (s:ℕ) (LT:Finset (ℕ × ℕ × ℕ))
     (hind: ∀ R∈supp (F:=F) LT,R∈boxIdeal s S→R=0):
     Function.Injective (quotientMap s S LT):=by
@@ -1507,7 +1168,6 @@ lemma lifted_map_injective (S:Tri) (s:ℕ) (LT:Finset (ℕ × ℕ × ℕ))
   change Ideal.Quotient.mkₐ F _ G.1=0 at hG
   rw [Ideal.Quotient.mkₐ_eq_mk] at hG
   exact Ideal.Quotient.eq_zero_iff_mem.mp hG
-
 lemma ranges_disjoint (S:Tri) (s h q e:ℕ) (LT:Finset (ℕ × ℕ × ℕ))
     (hind: ∀ R∈supp (F:=F) LT,R∈boxIdeal s S→R=0):
     Disjoint (LinearMap.range (phi S s h q e)) (LinearMap.range (quotientMap s S LT)):=by
@@ -1528,7 +1188,6 @@ lemma ranges_disjoint (S:Tri) (s h q e:ℕ) (LT:Finset (ℕ × ℕ × ℕ))
     _=0:=by
       change Ideal.Quotient.mkₐ F _ L.1=0
       rw [hzero,map_zero]
-
 theorem rank_bound_of_independent (S:Tri) (s h q d e ν:ℕ) (Λ:Finset (ℕ × ℕ))
     (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
     (hY:S.natDegree≤h) (hW:WtLE 0 q 1 d S)
@@ -1549,8 +1208,6 @@ theorem rank_bound_of_independent (S:Tri) (s h q d e ν:ℕ) (Λ:Finset (ℕ × 
   have hm:=quotient_budget S s h q d e hS hY hW
   change finrank F V+(multiplesBox s q d e).card+(lifted Λ q (e+q*s)).card≤_
   omega
-
-/-- Theorem DLT in rank form, including the independent-monomial cardinality bound. -/
 theorem rank_bound (S:Tri) (s μ ν h q d e:ℕ) (R'':Polynomial (Polynomial F))
     (hS:OrdAtLeast μ S)
     (hS0:S.map (Polynomial.constantCoeff (R:=Polynomial F))=Polynomial.X^ν*R'')
@@ -1565,28 +1222,14 @@ theorem rank_bound (S:Tri) (s μ ν h q d e:ℕ) (R'':Polynomial (Polynomial F))
     exact mul_ne_zero (pow_ne_zero _ Polynomial.X_ne_zero) hR''
   obtain ⟨Λ,hΛ,hcard,hind⟩:=exists_lifted_independent s μ ν S R'' hS hS0 hu
   exact ⟨Λ,hΛ,hcard,rank_bound_of_independent S s h q d e ν Λ hSmap hY hW hΛ (hind q _)⟩
-
 end P64C7Rank
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Rank
-
--- merged module P64C7Counts
 section Merged_P64C7Counts
 set_option Elab.async false
-
-/-!
-# A polynomial upper bound for the bounded-pole rank
-
-The leading terms are `s(h-mu)e + (d-q*mu)s²`. The lower-order terms are
-bounded without evaluating a coefficient box or dividing a large sum.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Counts
-
 open P64Found P64C7 P64C7Boxes P64C7Rank Module
-
 lemma broad_split (s h q e:ℕ):
     (broadBox s h q e).card =
       (∑ b∈Finset.range s,s*(e+q*s+1 - q*b))+(inputBox s h q e).card:=by
@@ -1597,7 +1240,6 @@ lemma broad_split (s h q e:ℕ):
   congr 1
   rw [Nat.mul_add]
   omega
-
 theorem broad_budget (s h q d e:ℕ):
     (broadBox s h q e).card≤(multiplesBox s q d e).card +
       (inputBox s h q e).card+s*s*d:=by
@@ -1612,18 +1254,15 @@ theorem broad_budget (s h q d e:ℕ):
   simp only [Finset.sum_const,Finset.card_range,smul_eq_mul] at hs
   rw [broad_split]
   nlinarith
-
 lemma input_upper (s h q e:ℕ):(inputBox s h q e).card≤s*h*(e+1):=by
   rw [card_input]
   calc _ ≤ ∑ _∈Finset.range h,s*(e+1):=
         Finset.sum_le_sum fun _ _=> Nat.mul_le_mul_left s (Nat.sub_le _ _)
     _=_:=by simp [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
-
 lemma card_tri_sum (s:ℕ):(tri s).card = ∑ i∈Finset.range s,(i+1):=by
   have hh:=Finset.sum_range_succ' (fun i:ℕ=> i) s
   simp only [add_zero] at hh
   rw [card_tri, ← hh,Finset.sum_range_id,Nat.add_sub_cancel,Nat.mul_comm s (s+1)]
-
 lemma triangle_gap_lower (s μ:ℕ) (hμ:μ≤s):
     μ*(s - μ)≤(tri s).card - (tri (s - μ)).card:=by
   let t:=s - μ
@@ -1636,7 +1275,6 @@ lemma triangle_gap_lower (s μ:ℕ) (hμ:μ≤s):
       _≤_:=Finset.sum_le_sum fun i _=> by omega
   change μ*t≤(tri s).card - (tri t).card
   omega
-
 theorem lifted_lower_coarse (Λ:Finset (ℕ × ℕ)) (s μ ν q e:ℕ)
     (hμ:μ≤s) (hν:ν≤s) (hΛ: ∀ p∈Λ,p.2 < ν)
     (hcard:(tri s).card - (tri (s - μ)).card≤Λ.card):
@@ -1647,11 +1285,9 @@ theorem lifted_lower_coarse (Λ:Finset (ℕ × ℕ)) (s μ ν q e:ℕ)
   have hm:=Nat.mul_le_mul_left q (Nat.sub_le ν 1)
   have hw:e+q*(s - ν)≤e+q*s+1 - q*(ν - 1):=by omega
   exact (Nat.mul_le_mul hsize hw).trans hbase
-
 def upper (s h q d μ ν e:ℕ):ℕ:=
   s*(h - μ)*e+(d - q*μ)*s*s +
     s*(h+q*μ*ν+q*μ*μ)+μ*μ*e
-
 lemma upper_algebra (s h q d μ ν e r:ℕ) (hμh:μ≤h) (hμs:μ≤s)
     (hνs:ν≤s) (hqd:q*μ≤d)
     (hb:r+μ*(s - μ)*(e+q*(s - ν))≤s*h*(e+1)+s*s*d):
@@ -1668,16 +1304,11 @@ lemma upper_algebra (s h q d μ ν e r:ℕ) (hμh:μ≤h) (hμs:μ≤s)
   have hn:(0:ℤ)≤(q:ℤ)*μ*μ*ν:=by positivity
   have hr:(r:ℤ)≤upper s h q d μ ν e:=by omega
   exact_mod_cast hr
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
-/-- The leading-coefficient form of DLT, with an explicit finite remainder. -/
 theorem rank_upper (S:Tri) (s μ ν h q d e:ℕ) (R'':Polynomial (Polynomial F))
     (hS:OrdAtLeast μ S)
     (hS0:S.map (Polynomial.constantCoeff (R:=Polynomial F))=Polynomial.X^ν*R'')
@@ -1692,59 +1323,36 @@ theorem rank_upper (S:Tri) (s μ ν h q d e:ℕ) (R'':Polynomial (Polynomial F))
   have hi:=input_upper s h q e
   apply upper_algebra s h q d μ ν e _ hμh hμs hνs hqd
   omega
-
 end P64C7Counts
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Counts
-
--- merged module P64C7Auxiliary
 section Merged_P64C7Auxiliary
 set_option Elab.async false
-
-/-!
-# A global auxiliary from the residual rank bound
-
-The coefficient restriction maps a globally bounded polynomial to its local
-box. A nonzero kernel element gives residual divisibility in the original
-line coordinates.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Auxiliary
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Weights P64C6Boxes
   P64C7Truncation P64C7Boxes P64C7Rank Module
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 noncomputable def xLine (x:F):Tri:=
   Polynomial.C (Polynomial.X - Polynomial.C (Polynomial.C x))
-
 noncomputable def yLine (y:F[X]):Tri:=
   Polynomial.X - Polynomial.C (Polynomial.C y)
-
 def Residual (R H:Tri) (x:F) (y:F[X]) (s:ℕ):Prop:=
   ∃ A B:Tri,yLine y^s*H=xLine x^s*A+R*B
-
 lemma lineShift_degree_le (R:Tri) (x:F) (y:F[X]):
     (lineShift R x y).natDegree≤R.natDegree:=by
   change (Polynomial.map _ (Polynomial.taylor _ R)).natDegree≤R.natDegree
   exact Polynomial.natDegree_map_le.trans_eq (Polynomial.natDegree_taylor R _)
-
 noncomputable def restriction (x:F) (y:F[X]) (D W q e h s:ℕ):
     supp (F:=F) (auxiliary D W q e h) →ₗ[F] supp (F:=F) (inputBox s h q e):=
   LinearMap.codRestrict (supp (inputBox s h q e))
     ((cut (inputBox s h q e)).comp
       ((P64C6Flat.lineShiftLM x y).comp (supp (auxiliary D W q e h)).subtype))
     (fun H=> cut_mem _ _)
-
 lemma shift_covered (x:F) (y:F[X]) (D W q e h s:ℕ)
     (hy:y.natDegree≤q) (H:Tri) (hH:H∈supp (auxiliary D W q e h)):
     ∀ a b l,a < s→c3 (lineShift H x y) a b l≠0 →
@@ -1760,7 +1368,6 @@ lemma shift_covered (x:F) (y:F[X]) (D W q e h s:ℕ)
     simp [c3,hz] at hn
   have hb:=(Polynomial.le_natDegree_of_ne_zero hb0).trans (lineShift_degree_le H x y)
   exact (mem_input s h q e a b l).mpr ⟨ha,hb.trans_lt hc.2.1,by simpa using hw⟩
-
 lemma residual_of_mem (R H:Tri) (x:F) (y:F[X]) (s:ℕ)
     (hm:(Polynomial.X:Tri)^s*lineShift H x y∈residualIdeal s (lineShift R x y)):
     Residual R H x y s:=by
@@ -1776,8 +1383,6 @@ lemma residual_of_mem (R H:Tri) (x:F) (y:F[X]) (s:ℕ)
   have he':=congrArg inv he
   simp only [map_add,map_mul,map_pow,hi,hx,hv] at he'
   exact ⟨inv A,inv B,by simpa only [mul_comm] using he'.symm⟩
-
-/-- The finite DLT dimension inequality gives a bounded, nonzero residual auxiliary. -/
 theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
     (R'':Polynomial (Polynomial F)) (hy:y.natDegree≤q)
     (hRμ:OrdGE R x y μ)
@@ -1818,33 +1423,16 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
     exact Ideal.mul_mem_right _ _ (residual_U_mem s S)
   have ht:=add_mem (Ideal.mul_mem_left _ ((Polynomial.X:Tri)^s) hd) hm
   simpa only [mul_sub,sub_add_cancel] using ht
-
 end P64C7Auxiliary
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Auxiliary
-
--- merged module P64C7Residual
 section Merged_P64C7Residual
 set_option Elab.async false
-
-/-!
-# Residual divisibility along the finite flow
-
-At a point missing from a curve, the vertical factor has constant coefficient
-coprime to the horizontal prime. Coefficient induction cancels that factor
-without constructing an infinite implicit-function solution.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Residual
-
 open Polynomial P64C6Coordinates P64C7Auxiliary BCHKSSubstitutionVanish
-
 section Cancellation
-
 variable {B:Type*} [CommRing B] [IsDomain B]
-
 theorem cancel_coefficients (π:B) (hπ:Prime π) (s m:ℕ)
     (g h:PowerSeries B) (hunit: ¬ π ∣ PowerSeries.constantCoeff g)
     (hprod: ∀ ρ≤m,π^s ∣ PowerSeries.coeff ρ (g*h)):
@@ -1872,28 +1460,20 @@ theorem cancel_coefficients (π:B) (hπ:Prime π) (s m:ℕ)
       simpa only [add_sub_cancel_left] using dvd_sub hh hsum
     exact hπ.pow_dvd_of_dvd_mul_left s
       (by simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hunit) hc
-
 end Cancellation
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma theta_xLine (R:Tri) (P:F[X]) (x z:F) (m:ℕ):
     theta R P z m (xLine x)=PowerSeries.C (Polynomial.X - Polynomial.C x):=by
   rw [theta_eq_curveEval]
   simp [xLine,reorder,P64C6Res.curveEval,P64C6Flow.Ev,
     Polynomial.Bivariate.swap_Y,Polynomial.Bivariate.swap_C_C]
-
 lemma triEval_yLine (P y:F[X]) (z:F):
     triEval (yLine y) z P=P - Polynomial.C (y.eval z):=by
   simp [yLine,triEval,specializeZ]
-
-/-- A residual auxiliary contributes the full horizontal multiplicity at a missing point. -/
 theorem theta_residual_order (R H:Tri) (x z:F) (P y:F[X]) (s m ρ:ℕ)
     (hflat:Residual R H x y s) (hmiss:P.eval x≠y.eval z)
     (hcurve:triEval R z P=0) (hρ:ρ≤m):
@@ -1918,9 +1498,7 @@ theorem theta_residual_order (R H:Tri) (x z:F) (P y:F[X]) (s m ρ:ℕ)
   change g*theta R P z m H=_ at ht
   rw [ht,map_add,hz,add_zero, ← map_pow,PowerSeries.coeff_C_mul]
   exact dvd_mul_right _ _
-
 end P64C7Residual
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Residual
 end

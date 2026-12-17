@@ -7,9 +7,7 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (s:Coeff F) (u:F) (d:Hasse F)
-
 def q7 (s:Coeff F) (u:F):F:=y7 (plusOne s) u
-
 theorem y67chain (hu:u≠0):d.d1 (y5 s u)=0∧d.d1 (y6 s u)=d.d1 u*y7 s u:=by
   have ht:=pow_ne_zero 4 hu
   have e5:y5 s u*u^4=g1 (lower45 s) u:=div_mul_cancel₀ _ ht
@@ -20,7 +18,6 @@ theorem y67chain (hu:u≠0):d.d1 (y5 s u)=0∧d.d1 (y6 s u)=d.d1 u*y7 s u:=by
   rw [d.m1,(d.pow4 u).1,mul_zero,zero_add,(lower45chain (lower45 s) u d).1] at v
   rw [d.m1,(d.pow4 u).1,mul_zero,zero_add,(lower45chain (lower45 s) u d).2.2.1,←e7,←mul_assoc] at w
   exact ⟨(mul_eq_zero.mp v).resolve_right ht,mul_right_cancel₀ ht w⟩
-
 theorem q7_inv (y:Coeff F) (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
     q7 s u*g y u+q6 s u*g1 y u+q5 s u*g2 y u+q4 s u*g3 y u+
       g3 s u*q4 y u+g2 s u*q5 y u+g1 s u*q6 y u+g s u*q7 y u=0:=by
@@ -34,9 +31,7 @@ theorem q7_inv (y:Coeff F) (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
     zero_mul,mul_zero,add_zero,zero_add] at w
   apply mul_left_cancel₀ du
   linear_combination w
-
 variable (J e:F) (p:Place F)
-
 theorem clear7 (hu:u≠0) (he:e*u=J):
     let A:=e*d.d1 J+J*d.d1 e
     A^11*y7 s u=e^2*d.d1 (A^10*y6 s u):=by
@@ -45,7 +40,6 @@ theorem clear7 (hu:u≠0) (he:e*u=J):
   rw [d.m1,da,zero_mul,add_zero,(y67chain s u d hu).2]
   have aa:e^2*d.d1 u=A:=(ratio_chain d J e u he).1
   linear_combination -A^10*(y7 s u)*aa
-
 theorem y7tail {t:F} (hc:Coordinate d t) (ht:t≠0)
     (htv:p.ord t=1∨p.ord t= -1) (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     {k r x:ℤ} (den:p.lb e k)
@@ -60,7 +54,6 @@ theorem y7tail {t:F} (hc:Coordinate d t) (ht:t≠0)
   dsimp only
   rw [clear7 s u d J e un hu]
   exact (((den.power 2 (by decide)).mul r1).div hg).weaken (by omega)
-
 theorem y7regular {t:F} (hc:Coordinate d t) (ht:t≠0)
     (htv:p.ord t=1) (hu:e*u=J) (un:u≠0)
     (den:p.lb e 0)
@@ -71,6 +64,5 @@ theorem y7regular {t:F} (hc:Coordinate d t) (ht:t≠0)
   dsimp only
   rw [clear7 s u d J e un hu]
   exact ((den.power 2 (by decide)).mul z1).weaken (by decide)
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

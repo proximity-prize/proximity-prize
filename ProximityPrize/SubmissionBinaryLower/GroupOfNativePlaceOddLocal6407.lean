@@ -3,20 +3,12 @@ import Mathlib.Algebra.Order.Ring.Int
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
-
 variable {F:Type*} [Field F] [CharP F 2]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
-/-- In characteristic two the derivative drops a finite order by exactly one
-at odd order. At even order it retains at least the same divisibility. -/
 theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
     let m:=P.rootMultiplicity x
     (m % 2=1→P.derivative≠0∧P.derivative.rootMultiplicity x=m - 1) ∧
@@ -60,8 +52,6 @@ theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
     have cast:(m:F[X])=0:=by rw [CharP.cast_eq_mod (F[X]) 2,even,Nat.cast_zero]
     rw [form,cast,zero_mul,zero_mul,zero_add]
     exact dvd_mul_right _ _
-
-/-- Exact derivative orders of a polynomial product after translation. -/
 theorem derivative_order_at_place (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0):
     let m:=(P.rootMultiplicity x:ℤ)
     let d:=(P.derivative.rootMultiplicity x:ℤ)
@@ -74,10 +64,6 @@ theorem derivative_order_at_place (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0
   · have e:P.rootMultiplicity x % 2=0:=by omega
     have b:=(le_rootMultiplicity_iff dn).mpr (even e)
     omega
-
-/-- A constant representative of the centre can always be lifted by a flat
-term divisible by the eighth spatial power while avoiding a prescribed finite
-collection of zero rational evaluations. -/
 theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
     ∃ Y:F[X],Y.derivative=0∧(X-C x)^8 ∣ Y-C y∧B.eval (ι Y)≠0:=by
   let z:=X-C x
@@ -106,9 +92,6 @@ theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
   · change z^8 ∣ C y+z^(8*(j+1))-C y
     rw [add_sub_cancel_left]
     exact pow_dvd_pow _ (by omega)
-
-/-- Mixed derivative contacts for a rational plane with cleared denominator.
-Divisibility hypotheses also cover an identically zero differentiated row. -/
 theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
     (Un:U≠0) (δn:δ≠0) (Pn:P≠0)
     (sq:P^2=(A*C).derivative)
@@ -142,44 +125,34 @@ theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
   rw [ord_fraction x Un δn]
   dsimp only [m] at h
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 set_option autoImplicit false
-
 inductive OddChargeSite
   | exterior | zero | tangent | finite | regularTwo | exceptionalTwo | three
-
 namespace OddChargeSite
-
 def isNode:OddChargeSite→ℤ
   | exterior=> 0
   | _=> 1
-
 def contact:OddChargeSite→ℤ
   | exterior | zero=> 0
   | tangent | finite=> 1
   | regularTwo | exceptionalTwo=> 2
   | three=> 3
-
 def base:OddChargeSite→ℤ
   | exterior | zero=> 0
   | tangent | finite=> 1
   | regularTwo | exceptionalTwo=> 11
   | three=> 29
-
 def allowance:OddChargeSite→ℤ
   | exterior | regularTwo=> 0
   | zero | three=> 20
   | tangent=> -4
   | finite=> 12
   | exceptionalTwo=> 16
-
 def fibre (site:OddChargeSite) (a b c:ℤ):Prop:=
   match site with
   | exterior | zero=> True
@@ -187,27 +160,19 @@ def fibre (site:OddChargeSite) (a b c:ℤ):Prop:=
   | finite | exceptionalTwo=> 1≤a∧1≤b
   | regularTwo=> a=0
   | three=> a=1
-
 end OddChargeSite
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxRecDepth 4000
 set_option maxHeartbeats 1400000
-
 variable {F:Type*} [Field F] [CharP F 2]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
 theorem shifted_wronskian_squares (a b c p q r y:F[X])
     (p2:p^2=(a*c).derivative) (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative):
     let h:=a*y^4+b*y^2+c
@@ -229,9 +194,6 @@ theorem shifted_wronskian_squares (a b c p q r y:F[X])
     rw [e,derivative_add,derivative_add,deriv_square,derivative_mul (f:=a*b),
       deriv_fourth,mul_zero,add_zero,add_zero, ← pow_mul y]
     ring
-
-/-- Select the flat ordinate lift so the orders of the translated plane,
-quartic constant, and both translated minor square roots are finite. -/
 theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0):
     ∃ Y:F[X],Y.derivative=0∧(X-C x)^8 ∣ Y-C y ∧
       v+ι Y≠0∧a*(ι Y)^4+b*(ι Y)^2+c≠0∧p+q*ι Y≠0∧r+q*(ι Y)^2≠0:=by
@@ -265,13 +227,11 @@ theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0)
     right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul ne)),
     by simpa only [add_comm,pow_one] using right_ne_zero_of_mul (left_ne_zero_of_mul ne),
     by simpa only [add_comm] using right_ne_zero_of_mul ne⟩
-
 theorem polynomial_wronskian_relation (a b c p q r:F[X])
     (p2:p^2=(a*c).derivative) (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative):
     a*r^2+b*p^2+c*q^2=0:=by
   rw [p2,q2,r2,derivative_mul,derivative_mul,derivative_mul]
   linear_combination CharTwo.two_eq_zero (R:=F[X]) *
     (a*derivative b*c+a*b*derivative c+b*derivative a*c)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

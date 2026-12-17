@@ -1,22 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 580000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
     {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -77,5 +72,4 @@ theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzyg
     intro se
     rw [ge,se,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero] at eq
     exact mul_ne_zero me' (pow_ne_zero 4 (no_common ge)) eq
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

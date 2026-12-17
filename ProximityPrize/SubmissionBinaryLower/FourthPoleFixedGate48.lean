@@ -18,13 +18,11 @@ variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
-
 theorem samples {A:Finset K} {n:ℕ} (size:n≤ A.card):
     ∃z:Fin n ↪ K,∀i,z i∈A:=by
   let f:Fin n ↪ A:=(Fin.castLEEmb (show n≤ Fintype.card A by simpa using size)).trans
     (Fintype.equivFin A).symm.toEmbedding
   exact ⟨⟨fun i=>(f i).val,fun _ _ h=>f.injective (Subtype.ext h)⟩,fun i=>(f i).property⟩
-
 set_option maxHeartbeats 1300000 in
 theorem gate [Fintype K] (s J top d b q:ℕ)
     (lf:F.natDegree≤1) (df:contactDeriv F=0)
@@ -68,6 +66,5 @@ theorem gate [Fintype K] (s J top d b q:ℕ)
   apply Tangent.sufficient F _ _ _ d top q H (hy i) hf (ss i)
   exact funext fun r=>congrFun tk (⟨i,hi⟩,r)
 end FixedData
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

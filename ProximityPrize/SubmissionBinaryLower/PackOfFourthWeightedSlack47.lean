@@ -98,6 +98,23 @@ theorem covered (v:L) (e:¬openAt r t v) :
 
 end
 section
+def thinSite6451 (D:KerD45Data) (t:K[X]) (i:I):=
+  flag (D.k i=1 ∧ (D.gj 1).eval (BinaryIRSProfile.domain i)=0 ∧ t.eval (BinaryIRSProfile.domain i)≠0)
+
+def thinCount6451 (D:KerD45Data) (t:K[X]):=∑i,thinSite6451 D t i
+
+theorem thin_split6451 (D:KerD45Data) (t:K[X]):
+    D.n1 ≤ thinCount6451 D t + Tloss47 D t +
+      (Finset.univ.filter fun i=>D.k i=1 ∧ (D.gj 1).eval (BinaryIRSProfile.domain i)≠0).card:=by
+  have h (i:I):one D i ≤ thinSite6451 D t i +
+      flag (D.k i=1 ∧ t.eval (BinaryIRSProfile.domain i)=0) +
+      flag (D.k i=1 ∧ (D.gj 1).eval (BinaryIRSProfile.domain i)≠0):=by
+    unfold one thinSite6451 flag
+    split_ifs <;> first | omega | grind
+  have v:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>h i)
+  rw [sums1,Finset.sum_add_distrib,Finset.sum_add_distrib,flag_sum,flag_sum] at v
+  exact v
+
 def pilot (D:KerD45Data) (t:K[X]) (i:I) :=
   flag (D.k i=1 ∧ t.eval (BinaryIRSProfile.domain i)=0)
 
@@ -132,6 +149,9 @@ theorem off_grid49 (D:KerD45Data) (r t u:K[X]) (v:L):
   unfold ord ι
   omega
 
+def tipLimit51 (boost:Bool) (a b:ℕ):ℕ:=if boost then 1574094245*a+199945805*b else 0
+def tipRebate51 (boost:Bool) (a:ℕ):ℕ:=if boost then 1574094245*a else 0
+
 include a
 theorem covered_fee49 (v:L)
     (e:fee r t u g v≤ rootMultiplicity v (resultant47 D)):
@@ -145,13 +165,13 @@ theorem covered_fee49 (v:L)
   unfold ord ι at *
   omega
 
-theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
+theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (boost:Bool) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i ≤
-      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
+    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i+200000000*thinSite6451 D t i+tipRebate51 boost (pilot D t i) ≤
+      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c+tipLimit51 boost (one D i) (thinSite6451 D t i) ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧
-    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c ≤
+    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c+tipReward51 boost (one D i) (getFit D P S t j i) ≤
        d.credit j+9425*take r t u g (x i) ∧
        d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
     (∀j∈U,∀k∈U,j≠k→ d.cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)) := by
@@ -162,8 +182,18 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     obtain ⟨f0,g0,h0⟩:=a.empty (x i) ⟨rn,tt⟩
     simp only [f0,g0,h0,mul_zero,add_zero]
     simp only [show pilot D t i=0 by simp [pilot,flag,tn],mul_zero,add_zero]
-    obtain ⟨d,c,b,m,e,p⟩:=a.at_grid ct i cap tn
-    exact ⟨d,c,by have :=on_grid49 D r t u i; omega,m,e,p⟩
+    obtain ⟨d,c,b,m,e,p⟩:=a.at_grid ct i cap tn boost
+    have split:thinSite6451 D t i+middleSite6451 D i≤one D i:=by
+      unfold thinSite6451 middleSite6451 one flag
+      split_ifs <;> first | omega | grind
+    have tip:tipCost51 boost (D.k i) ((D.gj 1).eval (BinaryIRSProfile.domain i)=0)=
+        tipLimit51 boost (one D i) (thinSite6451 D t i):=by
+      simp [tipCost51,tipLimit51,one,thinSite6451,tn]
+    rw [tip] at b
+    refine ⟨d,c,?_,m,e,p⟩
+    have :=on_grid49 D r t u i
+    rw [show tipRebate51 boost 0=0 by simp [tipRebate51]]
+    omega
   · have ht:¬openAt r t (x i):=by intro hu;apply hu.2;rw [zx,not_not.mp tn,map_zero]
     have low:D.k i≤1:=Nat.le_of_not_gt fun h=>tn (a.clear i h)
     obtain ⟨fee0,cm⟩:=a.covered (x i) ht
@@ -171,7 +201,11 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     refine ⟨Slot47.blank,0,?_,?_,?_,?_⟩
     · have h:=a.covered_fee49 _ fee0
       rw [Slot47.blank_cost,th]
-      unfold zero one pilot flag
+      have thn:thinSite6451 D t i=0:=by simp [thinSite6451,flag,not_not.mp tn]
+      rw [thn]
+      have eq:pilot D t i=one D i:=by simp [pilot,one,not_not.mp tn]
+      rw [eq,show tipLimit51 boost (one D i) 0=tipRebate51 boost (one D i) by simp [tipLimit51,tipRebate51]]
+      unfold zero one flag
       have:=not_not.mp tn
       split_ifs <;> omega
     · intro reg
@@ -179,7 +213,7 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
       omega
     · intro j hj
       have get:getFit D P S t j i=0:=by simp [getFit,fitsProjective47,tn,flag]
-      rw [get,th,Slot47.blank_cnt,Slot47.blank_credit,cm j hj]
+      rw [get,th,Slot47.blank_cnt,Slot47.blank_credit,cm j hj,show tipReward51 boost (one D i) 0=0 by simp [tipReward51]]
       omega
     · intro j hj k hk ne
       rw [Slot47.blank_cnt,ord_zero rn,zero_add]
@@ -211,13 +245,13 @@ def kept50 (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) (C:Finset I) (i:I):=
 omit a in
 theorem saved50 (C:Finset I) : (∑i,flag (i∈C))=C.card:=by
   simp only [flag_sum,Finset.filter_mem_eq_inter,Finset.univ_inter]
-theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j∈C,D.k j=0) :
+theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j∈C,D.k j=0) (boost:Bool) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
-      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
+    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i+200000000*thinSite6451 D t i+tipRebate51 boost (pilot D t i)+892780000*flag (i∈C) ≤
+      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c+tipLimit51 boost (one D i) (thinSite6451 D t i) ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(kept50 D P S t j C i:ℤ)) ∧
-    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*kept50 D P S t j C i+10619*three D i+c ≤
+    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*kept50 D P S t j C i+10619*three D i+c+tipReward51 boost (one D i) (kept50 D P S t j C i) ≤
        d.credit j+9425*take r t u g (x i) ∧
        d.cnt j j+2*kept50 D P S t j C i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
     (∀j∈U,∀k∈U,j≠k→ d.cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)) := by
@@ -231,7 +265,9 @@ theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j�
     have three0:three D i=0:=by simp [three,flag,k]
     have pilot0:pilot D t i=0:=by simp [pilot,flag,k]
     have ci0:flag (i∈C)=1:=by simp [flag,ci]
-    simp only [e,zero0,one0,three0,pilot0,ci0]
+    have thn:thinSite6451 D t i=0:=by simp [thinSite6451,flag,k]
+    simp only [e,zero0,one0,three0,pilot0,ci0,thn,show tipRebate51 boost 0=0 by simp [tipRebate51],
+      show tipLimit51 boost 0 0=0 by simp [tipLimit51],show tipReward51 boost 0 0=0 by simp [tipReward51]]
     refine ⟨d,0,by omega,?_,?_,p⟩
     · intro hi
       have :=(Finset.mem_filter.mp hi).2
@@ -242,7 +278,7 @@ theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j�
   · have e:∀j,kept50 D P S t j C i=getFit D P S t j i:=by intro j;simp [kept50,getFit,ci]
     have ci0:flag (i∈C)=0:=by simp [flag,ci]
     simp only [e,ci0,mul_zero,add_zero]
-    exact a.finite_grid47 ct i cap
+    exact a.finite_grid47 ct i cap boost
 
 end
 section

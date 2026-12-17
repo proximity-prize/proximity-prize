@@ -35,7 +35,6 @@ theorem capture51
     (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
     (exactOrd: ∀ i, ∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
     (kreg: ∀ r,k (reg r)=2) (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-
     (U:Finset I') (S:Finset K') (P₀:K'→ K'[X]) (t:K'[X])
     (p:FixedData F x y k U S P₀ t H)
     (room:T+s*H+H< Fintype.card K') (tr:t.natDegree< Fintype.card K')
@@ -75,7 +74,6 @@ theorem capture51
         Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim):=by
     rw [exRows,exCols,add_zero,add_zero]
     exact surplus
-
   obtain ⟨e,law⟩:=p.sweep51 w W WF s q T J d d1 e β bonus h R mov hw slope.le inv fweight hwf hy height
     room tr size qh sj even ww ss jj lo r
   obtain ⟨u,v,n,td,pr,re,_,ez⟩:=B6407MixedTotal.interpolate47 hw hs hH (le_refl JB) x y hy k m reg
@@ -83,11 +81,9 @@ theorem capture51
     Empty.elim Empty.elim Empty.elim (fun x=> x.elim) (fun x=> x.elim)
     (fun x=> x.elim) (fun x=> x.elim) e hae
   have deg:=B6407MixedTotal.resultant_ordinate_cap F (source q T u) s J (fdeg 0) quartic.le td
-
   refine cleared51 (W:=W) hw hs x y reg R₀ extra k m b br cover marks
     fc F heq height hirr slope inv fweight hwf quartic ord kreg regF
     u v n deg pr re U S P₀ t p ww ss r ?_
-
   intro ord
   exact law u td n deg (fun i hi a b hh=>ord i a b (hh.trans_le (high i hi))) ez
 end
@@ -113,21 +109,16 @@ local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
 section
-
 theorem oddF (D:KerD45Data) (i:Fin 3):D.f0.coeff (2*i.val+1)=(D.gj i).derivative:=by
   rw [D.f0_coeff_odd,gj_derivative]
-
 theorem evenF (D:KerD45Data) (i:Fin 3):D.f0.coeff (2*i.val)=Mi D i:=D.f0_coeff_even i
-
 theorem odd_one (D:KerD45Data):D.f0.coeff 1=(D.f1.coeff 0).derivative:=by
   rw [show D.f1.coeff 0=D.gj 0 from D.f1_coeff_even 0]
   exact oddF D 0
-
 theorem drop_der (P:K[X]) (h:P.derivative≠0):P.derivative.natDegree+1≤ P.natDegree:=by
   apply natDegree_derivative_lt
   intro z
   exact h (by rw [eq_C_of_natDegree_eq_zero z,derivative_C])
-
 theorem grade_h {e:ℕ} (jet:JetRoof48 D e):
     Cap (1048575+e) (D.W_F-1048574) D.f1:=by
   intro j hj
@@ -140,7 +131,6 @@ theorem grade_h {e:ℕ} (jet:JetRoof48 D e):
   rw [ij,show wY=1048575 by rfl] at t
   rw [show D.f1.coeff j=D.gj i by rw [←ij,D.f1_coeff_even],mul_comm _ j,mul_add]
   omega
-
 theorem grade_f {e:ℕ} (jet:JetRoof48 D e) (j:ℕ) (nz:D.f0.coeff j≠0):
     (D.f0.coeff j).natDegree+(1048575+e)*j+1≤(D.W_F-1048574)+(1048575+e):=by
   have b:=(le_natDegree_of_ne_zero nz).trans D.f0_natDegree_le
@@ -156,13 +146,11 @@ theorem grade_f {e:ℕ} (jet:JetRoof48 D e) (j:ℕ) (nz:D.f0.coeff j≠0):
   have d:=drop_der _ nz
   rw [mul_comm _ (2*i.val+1),add_mul,one_mul,mul_add]
   omega
-
 theorem grade_zero (D:KerD45Data):(D.f0.coeff 0).natDegree+1≤(D.W_F-1048574)+1048575:=by
   rw [show D.f0.coeff 0=Mi D 0 from evenF D 0]
   have c:=mf_cap48 D 0
   simp only [Fin.val_zero,mul_zero,zero_mul,add_zero] at c
   omega
-
 theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
     (D.f1.coeff 0).natDegree=D.W_F-1048574∧D.f1.coeff 0≠0:=by
   have low:5242875≤ D.W_F+1:=D.hWF_lo
@@ -217,13 +205,10 @@ theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
     have t:=cap j n
     unfold N47.H at eq
     omega
-
 end
 section
 def adjust (u b:K[X]):K[X][X]:=C u.derivative*X+C b*X^2
-
 def remJet (D:KerD45Data) (u b:K[X]):=C u*D.f0+adjust u b*D.f1
-
 theorem adjust_degree (u b:K[X]) (β:ℕ) (flat:β=0→ b=0):
     (adjust u b).natDegree≤1+β:=by
   apply natDegree_add_le_of_degree_le
@@ -231,7 +216,6 @@ theorem adjust_degree (u b:K[X]) (β:ℕ) (flat:β=0→ b=0):
   by_cases z:β=0
   · rw [flat z,C_0,zero_mul,natDegree_zero];omega
   exact natDegree_mul_le.trans (by rw [natDegree_C,natDegree_X_pow];omega)
-
 theorem adjust_cost (u b:K[X]) (d:ℕ) (ud:0< u.natDegree)
     (bd:b≠0→ b.natDegree+d+1≤ u.natDegree):
     Cap d (u.natDegree+(d-1)) (adjust u b):=by
@@ -246,27 +230,22 @@ theorem adjust_cost (u b:K[X]) (d:ℕ) (ud:0< u.natDegree)
   · rw [h,C_0,zero_mul];exact Cap.zero
   have:=bd h
   exact ((Cap.const b le_rfl).mul (x.pow 2)).mono (by omega)
-
 theorem rem_form (D:KerD45Data) (u b:K[X]):
     remJet D u b=C u*D.f0+(C u.derivative*(X*D.f1)+C b*(X*(X*D.f1))):=by
   rw [remJet,adjust,add_mul,pow_two,mul_assoc,mul_assoc,mul_assoc]
-
 theorem rem_zero (D:KerD45Data) (u b:K[X]):(remJet D u b).coeff 0=u*Mi D 0:=by
   rw [rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,
     show D.f0.coeff 0=Mi D 0 from evenF D 0]
   simp [mul_coeff_zero]
-
 theorem rem_one (D:KerD45Data) (u b:K[X]):(remJet D u b).coeff 1=(u*D.gj 0).derivative:=by
   rw [rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,
     show D.f0.coeff 1=(D.gj 0).derivative from oddF D 0,coeff_X_mul,coeff_X_mul,
     show D.f1.coeff 0=D.gj 0 from D.f1_coeff_even 0,derivative_mul]
   simp [mul_coeff_zero,add_comm]
-
 theorem rem_more (D:KerD45Data) (u b:K[X]) (i:ℕ):
     (remJet D u b).coeff (i+1+1)=u*D.f0.coeff (i+1+1)+
       (u.derivative*D.f1.coeff (i+1)+b*D.f1.coeff i):=by
   rw [rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,coeff_X_mul,coeff_X_mul,coeff_X_mul]
-
 theorem rem_odd (D:KerD45Data) (u b:K[X]) (i:Fin 3):
     (remJet D u b).coeff (2*i.val+1)=(u*D.gj i).derivative:=by
   by_cases z:i=0
@@ -276,19 +255,15 @@ theorem rem_odd (D:KerD45Data) (u b:K[X]) (i:Fin 3):
     have q:i.val≠0:=by intro he;exact z (Fin.ext he)
     dsimp only [j];omega
   rw [←e,rem_more,e,oddF,D.f1_coeff_even,D.f1_coeff_odd j (by omega),mul_zero,add_zero,derivative_mul,add_comm]
-
 theorem rem_even (D:KerD45Data) (u b:K[X]) (i:Fin 3):
     (remJet D u b).coeff (2*i.val+1+1)=
       u*D.f0.coeff (2*i.val+1+1)+b*D.gj i:=by
   rw [rem_more,D.f1_coeff_odd _ (by omega),mul_zero,zero_add,D.f1_coeff_even]
-
-/-- The even residual after clearing one extra V is a sum of the two measured columns. -/
 theorem clear_even (T R V M g:K[X]):
     (T*V*M+(R*T).derivative*g)*V=
       T*(M*V^2+(R*V*g).derivative)+R*(T*V*g).derivative:=by
   simp only [derivative_mul]
   linear_combination -(R*T*(V.derivative*g+V*g.derivative))*CharTwo.two_eq_zero (R:=K[X])
-
 theorem clear_cost (T R V M g:K[X]) (W d k:ℕ)
     (tn:T≠0) (vn:V≠0) (vd:V.natDegree=T.natDegree+d) (rd:R.natDegree≤ T.natDegree)
     (c:(M*V^2+(R*V*g).derivative).natDegree+k≤2*T.natDegree+W)
@@ -304,10 +279,8 @@ theorem clear_cost (T R V M g:K[X]) (W d k:ℕ)
   rw [natDegree_mul nz vn] at a
   rw [natDegree_mul tn vn]
   omega
-
 end
 section
-/-- Measured odd and even columns from the seven specializations. -/
 structure Columns (D:KerD45Data) (T R V:K[X]) (d:ℕ):Prop where
   tn:T≠0
   vn:V≠0
@@ -319,7 +292,6 @@ structure Columns (D:KerD45Data) (T R V:K[X]) (d:ℕ):Prop where
   m1:(Mi D 1*V^2+(R*V*D.gj 0).derivative).natDegree≤2*T.natDegree+D.W_F
   m2:(Mi D 2*V^2+(R*V*D.gj 1).derivative).natDegree+2*d≤2*T.natDegree+D.W_F
   m3:(R*V*D.gj 2).derivative.natDegree+4*d≤2*T.natDegree+D.W_F
-
 variable {T R V:K[X]} {d:ℕ}
 theorem Columns.residual (a:Columns D T R V d):
     Cap d ((T*V).natDegree+D.W_F) (remJet D (T*V) (R*T).derivative):=by
@@ -369,7 +341,6 @@ theorem Columns.residual (a:Columns D T R V d):
     have h:=clear_cost T R V 0 (D.gj 2) D.W_F d (4*d) a.tn a.vn a.vd a.rd
       (by simpa using a.m3) a.p2 hj
     omega
-
 theorem Columns.correction {e β:ℕ} (a:Columns D T R V (1048575+e))
     (flat:β=0→(R*T).derivative=0):
     Nonempty (Shift D.f0 D.f1 (1048575+e) (D.W_F-1048574) e β):=by
@@ -392,7 +363,6 @@ theorem Columns.correction {e β:ℕ} (a:Columns D T R V (1048575+e))
   · apply natDegree_add_le_of_degree_le
     · exact natDegree_mul_le.trans (by rw [natDegree_C];have h:=D.f0_natDegree_le;omega)
     exact natDegree_mul_le.trans (by rw [D.f1_natDegree_eq];omega)
-
 theorem native_roof {e β:ℕ} (ep:0< e) (jet:JetRoof48 D e)
     (ct:ChartNative47 D) (sl:D.F.natDegree≤1)
     (a:Columns D T R V (1048575+e))
@@ -408,7 +378,6 @@ theorem native_roof {e β:ℕ} (ep:0< e) (jet:JetRoof48 D e)
   unfold KerD45Data.f1 at hn hd hc hy fo sh
   unfold KerD45Data.f0 at fc fz fo sh
   exact ⟨sl,hn,hd,hc,hy,fc,fz,fo,sh⟩
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
@@ -431,22 +400,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
-
 open Pole48.Infinity51
-
 theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
     {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e)
@@ -488,7 +452,6 @@ theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   rw [pin.m1 z hz] at c1
   rw [pin.m2 z hz] at b1
   exact ⟨tn,vn,by simpa only [add_assoc] using vd,rd,co,bo,ao,c1,b1,a1⟩
-
 theorem ready51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
     (M:Finset K) (ok:∀z∈M,z∈u.V∧safe v g z)
@@ -516,12 +479,9 @@ theorem ready51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   have ans:=native_roof ep jet (pin.chart z zS) sr cols b
   rw [(pin.d z zS).contact,(pin.d z zS).weight] at ans
   exact ans
-
 end Roof47
 end LinearJet.Pencil.Reduced
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

@@ -12,9 +12,7 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 open B6401Params hiding A
@@ -26,13 +24,10 @@ set_option maxRecDepth 5000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def spatialContent (D:KerD45Data):K[X]:=
   EuclideanDomain.gcd (D.gj 2) (EuclideanDomain.gcd (D.gj 1) (D.gj 0))
-
 theorem content_dvd_g2 (D:KerD45Data):spatialContent D∣D.gj 2:=
   EuclideanDomain.gcd_dvd_left _ _
-
 end
 section
 open B6401Params B6401ContactKerD B6401QuotInterp B6407Table4Common
@@ -46,9 +41,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable abbrev ι:K→+*L:=algebraMap K L
-
 theorem syzygy_derivative {D:KerD45Data} (S:KerD45Syzygy D) (j:Fin 3):
     (D.gj j*S.R).derivative=(S.p.comp (X^2))*((D.Pj j).comp (X^2)):=by
   have h:=congrArg (fun f:K[X]=> f.comp (X^2)) (S.hsyz j)
@@ -58,11 +51,9 @@ theorem syzygy_derivative {D:KerD45Data} (S:KerD45Syzygy D) (j:Fin 3):
   have two:(2:K[X])=0:=CharP.cast_eq_zero _ 2
   linear_combination h-two*((S.p.comp (X^2))*((D.Pj j).comp (X^2)))+
     two*(X*(D.Bj j).comp (X^2)*S.c.comp (X^2))
-
 theorem gj_derivative (D:KerD45Data) (j:Fin 3):
     (D.gj j).derivative=(D.Bj j).comp (X^2):=
   syzygy_numerator_derivative _ _
-
 theorem map_locator_at (x:L) (outside: ∀ i:I,ι (BinaryIRSProfile.domain i)≠x):
     (Ndom.map ι).eval x≠0:=by
   unfold Ndom
@@ -71,23 +62,17 @@ theorem map_locator_at (x:L) (outside: ∀ i:I,ι (BinaryIRSProfile.domain i)≠
   intro i _
   simp only [Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C,eval_sub,eval_X,eval_C]
   exact sub_ne_zero.mpr (Ne.symm (outside i))
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 end
 section
 set_option Elab.async false
-
-/-! The eight added inequalities come from the exceptional-fibre count
-and membership in a rectangle of the price subdivision. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402PriceCells
 open B6402PriceRows B6402RectCover B6402LinearCertificate B6402IntFarkas
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 def one (j:ℕ) (a b:ℚ):Row:=⟨[(j,a)],b⟩
 def two (i j:ℕ) (a b d:ℚ):Row:=⟨[(i,a),(j,b)],d⟩
-
 private theorem singleton {n:ℕ} (x:Fin n→ℚ) (i:ℕ) (hi:i< n) (a:ℚ):
     (∑ t:Fin n,(if i=t.val then a else 0)*x t)=a*x ⟨i,hi⟩:=by
   rw [Finset.sum_eq_single (⟨i,hi⟩:Fin n)]
@@ -96,24 +81,19 @@ private theorem singleton {n:ℕ} (x:Fin n→ℚ) (i:ℕ) (hi:i< n) (a:ℚ):
     have ne:i≠j.val:=fun hz=> h (Fin.ext hz.symm)
     simp [ne]
   · simp
-
 private theorem value_one {n:ℕ} (x:Fin n→ℚ) (i:ℕ) (a b:ℚ) (hi:i< n):
     lhs (one i a b) x=a*x ⟨i,hi⟩:=by
   simpa only [lhs,dot,one,coeff,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
     using singleton x i hi a
-
 private theorem value_two {n:ℕ} (x:Fin n→ℚ) (i j:ℕ) (a b c:ℚ) (hi:i< n) (hj:j< n):
     lhs (two i j a b c) x=a*x ⟨i,hi⟩+b*x ⟨j,hj⟩:=by
   simp only [lhs,dot,two,coeff,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero,
     add_mul,Finset.sum_add_distrib,singleton x i hi,singleton x j hj]
-
 def extra (n:ℕ) (b:Box):List Row:=
   [two 2 n (-1) 1 0,two (n-1) n (-1048575) 2097152 (1-5*1048575),
    one 2 (-1) (-b.p.lo),one 2 1 b.p.hi,one (n-1) (-1) (-b.c.lo),one (n-1) 1 b.c.hi,
    one n (-1) (-b.v.lo),one n 1 b.v.hi]
-
 def cell (ub eq:Array SparseRow) (n:ℕ) (b:Box):=baseRows ub eq ++ (extra n b).toArray
-
 theorem sat {n:ℕ} (big:2< n) (x:Fin n→ℚ) (v:ℚ) (b:Box)
     (inside:Contains b (x ⟨2,big⟩) (x ⟨n-1,by omega⟩) v)
     (order:v≤ x ⟨2,big⟩) (degree:2097152*v≤(x ⟨n-1,by omega⟩-5)*1048575+1):
@@ -134,19 +114,14 @@ theorem sat {n:ℕ} (big:2< n) (x:Fin n→ℚ) (v:ℚ) (b:Box)
     | rw [value_one _ _ _ _ hn]
   all_goals simp only [extend,dite_eq_left big,dite_eq_left hlast,dite_eq_right (lt_irrefl n),one,two,one_mul,neg_one_mul]
   all_goals linarith
-
 end ProximityPrize.SubmissionBinaryLower.B6402PriceCells
 end
 section
 set_option Elab.async false
-
-/-! Interpret the numerical target of a dual certificate as the actual
-graded budget, in the coordinates returned by the native profile theorem. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402PriceTarget
 open B6402LinearCertificate B6402PriceRows B6402EndpointBudget
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 structure Values where
   f0:ℚ
   f1:ℚ
@@ -157,42 +132,33 @@ structure Values where
   v:ℚ
   bound:ℚ
   deriving DecidableEq,Repr
-
 def Values.row (a:Values) (n:ℕ):Row:=
    ⟨[(0,a.f0),(1,a.f1),(2,a.f2),(3,a.f3),(4,a.excess),(n-1,a.c),(n,a.v)],a.bound⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6402PriceTarget
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 open B6401Params B6401ContactKerD B6402LocalMoments B6402DimensionBudget B6402OrderProfile
 open B6402ProfileBudget B6402ProfileCosts B6402EndpointBudget B6402LinearCertificate B6402PriceRows
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
-
 def weightedCost (p:Plan) (d k:ℕ) (t h:ℚ):ℚ:=
   let mk:=mult p.m d k
   let r:=(rankKerD (mk-k) (p.s-1):ℚ)
   ((rankKerD mk p.s:ℚ)-r)*(t+1)+h*r-
     (p.q:ℚ)*((localMoment mk p.s:ℚ)-localMoment (mk-k) (p.s-1))
-
 def target (p:Plan) (d:ℕ) (h:ℚ):Row:=
   let t:=(p.cap:ℚ)-p.s*h
   let f k:=weightedCost p d k t h/((p.m:ℚ)*p.m)
   ⟨[(0,f 0),(1,f 1),(2,f 2),(3,f 3),(22,-slope p*(t+1))],rhs p h⟩
-
 def holds (p:Plan) (d:ℕ) (h:ℚ) (x:Fin 23→ℚ):Prop:=
   B6402LinearCertificate.lhs (target p d h) x < (target p d h).bound
-
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 end
 section
 set_option Elab.async false
-/-! Apply the retuned ArkLib or P64 certificate to original labels. The two
-branch implications are adapted from the published 6401 integer verifier. -/
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407CapSound
 open B6401Params B6401ContactKerD B6401ResultantOrd B6407FarkasVerifier B6407HybridP64 B6407IntFarkas
@@ -306,13 +272,11 @@ private lemma checkSideP64_card_le
     dsimp only [M_B,M_W];push_cast;ring
   rw [hrew'] at hp64
   exact hp64
-
 private lemma arklib_alg (B H q₀ tNum tDen psi c0:ℚ) (htDen:tDen≠0):
     (2*B - 1)*H+(tNum/tDen)*(q₀*B+H*psi)+q₀*c0*B =
     (((2*B - 1)*tDen+tNum*psi)/tDen)*H +
     ((tNum*q₀*B+q₀*c0*B*tDen)/tDen):=by
   field_simp [htDen];ring
-
 private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
     (hB1:1≤B) (h2wY1:1≤2*wY_) (htDen:0 < A_ - wY_):
     let tNum:ℕ:=N_ - wY_
@@ -341,7 +305,6 @@ private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
     simp only [Nat.cast_add,Nat.cast_mul]
   rw [hpsiQ,hkH_cast,hk0_cast]
   exact arklib_alg (B:ℚ) (H:ℚ) (q₀:ℚ) (tNum:ℚ) (tDen:ℚ) (psi:ℚ) ((N_ - wY_ - 1:ℕ):ℚ) htDenQ.ne'
-
 private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
     (hB1:1≤B) (htDen:0 < A_ - wY_):
     let tNum:ℕ:=N_ - wY_
@@ -362,7 +325,6 @@ private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
   calc (H:ℚ)=1*(H:ℚ)+0:=by ring
     _≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=
       add_le_add (mul_le_mul_of_nonneg_right h1 hH0) h2
-
 private lemma checkArklib_card_le
     (u₀ u₁:Idx→Fld) (B H q₀:ℕ) (hq₀pos:1≤q₀) (hB1:1≤B)
     (Φ:Polynomial (Polynomial (Polynomial Fld)))
@@ -386,7 +348,6 @@ private lemma checkArklib_card_le
   have hark_eq:arklibBoundPowQ q₀ B H=_:=arklib_eq_ratio wY N B6407HybridP64.A B H q₀ hB1 h2wY1 htDen
   rw [hark_eq] at hark
   exact hark.trans (max_le (arklib_H_le_ratio wY N B6407HybridP64.A B H q₀ hB1 htDen) le_rfl)
-
 theorem priced_labels
     (u₀ u₁:Idx→Fld) (m B H W_Phi DeltaMax q₀ cap:ℕ) (w:CapWitness)
     (hq₀:q₀=1∨q₀=2)
@@ -430,13 +391,11 @@ theorem priced_labels
     have hprice:k*H+c≤ cap*den:=by
       simpa only [k,c,den,num,psi,N,wY,B6407HybridP64.A,Nat.add_assoc] using checked.2
     exact_mod_cast hprice
-
 end B6407CapSound
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
@@ -448,7 +407,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 2500000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 structure Ticket where
   plan:Plan
   d:ℕ
@@ -456,9 +414,7 @@ structure Ticket where
   B:ℕ
   D:ℕ
   witness:B6407IntFarkas.CapWitness
-
 def slotBudget (q:ℕ):=q*2100000000000000000
-
 def soundTicketBand (gapLo gapHi budget:ℕ) (t:Ticket) (q:ℕ):Bool:=
   let p:=t.plan
   let h:=1902+q
@@ -467,54 +423,37 @@ def soundTicketBand (gapLo gapHi budget:ℕ) (t:Ticket) (q:ℕ):Bool:=
     (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)) ∧
     p.W+p.s*(p.WFhi-(wY-1))≤ t.WP∧t.WP/wY≤ t.B∧p.s*gapHi≤ t.D) &&
   Binary6407NativeCaps.allowance (p.m-t.d) t.B t.WP t.D q p.cap budget t.witness
-
 def soundTicketFor (gapHi:ℕ) (t:Ticket) (q:ℕ):Bool:=
   soundTicketBand 20972 gapHi (slotBudget q) t q
-
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 end
 section
 set_option Elab.async false
-
--- merged module WeightedRowFive
 section Merged_WeightedRowFive
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryRowFive
 open BinaryWeightedMultiplicity B6402LinearCertificate B6402PriceRows
 open B6407T4Rows B6407IntFarkas
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 deriving instance DecidableEq for B6402LinearCertificate.Row
-
 def normalize (t:ℚ) (r:SparseRow):Row:=
   ⟨r.entries.map (fun e=> (e.1,t*(e.2:ℚ)/8388608)),t*(r.rhsNum:ℚ)/(r.rhsDen:ℚ)⟩
 def nativeRows:=buildT4ARows (.p0 true false false false) 5242874 1048575 28 5 1 100 3 100
 def base:Array Row:=(nativeRows.1.map (normalize 1)) ++
   ((nativeRows.2.toList.flatMap fun r=> [normalize 1 r,normalize (-1) r]).toArray)
-
 end ProximityPrize.SubmissionBinaryLower.BinaryRowFive
-
 end Merged_WeightedRowFive
-
--- merged module LargeGapCover
 section Merged_LargeGapCover
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
 open BinaryWeightedMultiplicity B6402LinearCertificate B6402PriceRows
 open B6402EndpointBudget
-
 set_option autoImplicit false
-
 end ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
-
 end Merged_LargeGapCover
-
--- merged module LargeGapLabels
 section Merged_LargeGapLabels
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
@@ -524,17 +463,13 @@ open B6401FactorBound (G_val)
 open BinaryWeightedMultiplicity B6402OrderProfile B6402ResidualGap B6402MixedDegree
 open B6402LinearCertificate B6402PriceRows
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 def fittedCount (k:I→ℕ) (S:Finset I) (j:ℕ):ℕ:=
   (S.filter fun i=> min (k i) 3=j).card
-
 theorem weighted_partition (k:I→ℕ) (S:Finset I) (v:ℕ→ℤ):
     (∑ i∈S,v (min (k i) 3)) =
       (fittedCount k S 0:ℤ)*v 0+(fittedCount k S 1:ℤ)*v 1+
@@ -551,27 +486,19 @@ theorem weighted_partition (k:I→ℕ) (S:Finset I) (v:ℕ→ℤ):
     have:=min_le_right (k i) 3
     omega
   rcases h with h | h | h | h <;> simp [h]
-
 theorem index_card:Fintype.card I=N:=by
   rw [BinaryIRSProfile.card_index]
   rfl
-
 def profileOf (sites fitted:ℕ→ℕ) (W:ℕ) (j:Fin 23):ℚ:=
   if j.val < 4 then (sites j.val:ℚ)/N
   else if 5≤j.val∧j.val≤8 then (fitted (j.val-5):ℚ)/N
   else if j.val=22 then (W:ℚ)/wY else 0
-
 noncomputable def profile (k:I→ℕ) (S:Finset I) (W:ℕ):Fin 23→ℚ:=
   profileOf (count k) (fittedCount k S) W
-
 end ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
-
 end Merged_LargeGapLabels
-
--- merged module DensityCover6407
 section Merged_DensityCover6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Density
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
@@ -579,23 +506,17 @@ open B6402OrderProfile B6402ResidualGap B6402LinearCertificate B6402PriceRows
 open BinaryWeightedMultiplicity
 open BinaryLargeGap (fittedCount profile profileOf weighted_partition index_card)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 2500
 set_option maxHeartbeats 800000
-
 local notation "I" => BinaryIRSProfile.Index
-
 noncomputable def density (k:I→ℕ) (U:Finset I):ℤ:=
   (fittedCount k U 1:ℤ)+2*fittedCount k U 2+4*fittedCount k U 3+count k 2+2*count k 3
-
-/-- The four rows actually used by the four endpoint duals. -/
 def source:Array Row:= #[
   ⟨[(0,1),(1,1),(2,1),(3,1)],1⟩,
   ⟨[(22,1)],28/5⟩,
   ⟨[(5,1),(6,-1),(7,-3),(8,-5),(22,1048575/2097152)],1069545/2097152⟩,
   ⟨[(6,1),(7,2),(8,4),(2,1),(3,2),(22,-2097150/2097152)],-6291448/2097152⟩]
-
 structure Suitable (q:ℕ) (t:Ticket):Prop where
   sound:soundTicketFor 20971 t q=true
   uniform:t.d=0
@@ -603,37 +524,26 @@ structure Suitable (q:ℕ) (t:Ticket):Prop where
   fieldRoom:t.plan.cap<2^192
   lo:t.plan.lo=5242874/1048575
   hi:t.plan.hi=28/5
-
 end ProximityPrize.SubmissionBinaryLower.B6407Density
-
 end Merged_DensityCover6407
 end
 section
 set_option Elab.async false
-
--- merged module RegularMissResultant6407
 section Merged_RegularMissResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407RegularMissResultant
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation (priority := high) "X" => Polynomial.X
-
 private def credit:Fin 7→ℕ:= ![3,4,4,5,4,5,5]
-
 noncomputable def quartic {R:Type*} [CommRing R] (a b c:R):R[X]:=
   monomial 4 a+monomial 2 b+C c
-
 noncomputable def cubic {R:Type*} [CommRing R] (d e f g:R):R[X]:=
   monomial 3 d+monomial 2 e+monomial 1 f+C g
-
 theorem padded_taylor {R:Type*} [CommRing R] (h g:R[X]) (p:R) (hd:h.natDegree=4)
     (gd:g.natDegree≤5):
     (taylor p h).resultant (taylor p g) 4 5=h.resultant g 4 5:=by
@@ -652,46 +562,33 @@ theorem padded_taylor {R:Type*} [CommRing R] (h g:R[X]) (p:R) (hd:h.natDegree=4)
   have commute:=resultant_taylor h g p
   rw [natDegree_taylor,natDegree_taylor,hd] at commute
   rw [tg,commute]
-
 end ProximityPrize.SubmissionBinaryLower.B6407RegularMissResultant
-
 end Merged_RegularMissResultant6407
-
--- merged module RegularMissNative6407
 section Merged_RegularMissNative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407RegularMissNative
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6401KerD2 B6407Table4Common
 open B6407RegularMissResultant
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def H (D:KerD45Data):BiPoly K:=taylor D.P D.f1
 noncomputable def G (D:KerD45Data):BiPoly K:=taylor D.P (D.f0+C D.P.derivative*D.f1)
 noncomputable def V (D:KerD45Data):BiPoly K:=(G D).divX
 noncomputable def R (D:KerD45Data):K[X]:=(H D).resultant (V D) 4 3
-
 end ProximityPrize.SubmissionBinaryLower.B6407RegularMissNative
-
 end Merged_RegularMissNative6407
 end
 section
 set_option Elab.async false
-
--- merged module TerminalResultant6407
 section Merged_TerminalResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
 open Polynomial
 open scoped Classical BigOperators
@@ -700,13 +597,9 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 5000
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 section Ring
 variable {R:Type*} [CommRing R]
-
-/-- An even quartic in the ordinate. -/
 noncomputable def quartic (a b c:R):R[X]:=C a*X^4+C b*X^2+C c
-
 theorem quartic_degree (a b c:R):(quartic a b c).natDegree≤4:=by
   unfold quartic
   apply (natDegree_add_le _ _).trans
@@ -714,17 +607,14 @@ theorem quartic_degree (a b c:R):(quartic a b c).natDegree≤4:=by
   · apply (natDegree_add_le _ _).trans
     exact max_le (natDegree_C_mul_X_pow_le a 4) ((natDegree_C_mul_X_pow_le b 2).trans (by decide))
   · simp
-
 private def block (a b c A B D:R):Matrix (Fin 4) (Fin 4) R:=
   Matrix.of ![![D,0,c,0],![B,D,b,c],![A,B,a,b],![0,A,0,a]]
-
 private def order8:Fin 4 ⊕ Fin 4 ≃ Fin 8 where
   toFun:=Sum.elim (fun i=> ⟨2*i.val,by omega⟩) (fun i=> ⟨2*i.val+1,by omega⟩)
   invFun i:=if i.val % 2=0 then Sum.inl ⟨i.val/2,by omega⟩
     else Sum.inr ⟨i.val/2,by omega⟩
   left_inv:=by rintro (i|i) <;> fin_cases i <;> decide
   right_inv:=by intro i;fin_cases i <;> decide
-
 private theorem block_exact (a b c A B D:R):
     Matrix.reindex order8.symm order8.symm
       (Polynomial.sylvester (quartic a b c) (quartic A B D) 4 4)=
@@ -734,9 +624,7 @@ private theorem block_exact (a b c A B D:R):
     norm_num [Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks,order8,
       Polynomial.sylvester,Fin.addCases,block,quartic,Matrix.of_apply,coeff_C_mul_X_pow,
       coeff_add,coeff_C,Set.mem_Icc]
-
 variable [CharP R 2]
-
 private theorem block_det (a b c A B D:R):
     (block a b c A B D).det=(a*D+c*A)^2+(a*B+b*A)*(b*D+c*B):=by
   rw [Matrix.det_succ_row_zero]
@@ -744,16 +632,13 @@ private theorem block_det (a b c A B D:R):
     show Fin.succAbove (2:Fin 4) (2:Fin 3)=3 by decide]
   have htwo:(2:R)=0:=CharP.cast_eq_zero R 2
   linear_combination -htwo*(a*b*B*D+2*a*c*A*D+b*c*A*B)
-
 theorem even_quartic_resultant (a b c A B D:R):
     resultant (quartic a b c) (quartic A B D) 4 4=
       ((a*D+c*A)^2+(a*B+b*A)*(b*D+c*B))^2:=by
   rw [resultant,←Matrix.det_reindex_self order8.symm,block_exact,
     Matrix.det_fromBlocks_zero₂₁,block_det]
   ring
-
 end Ring
-
 theorem quartic_X_factor {R:Type*} [CommRing R] [Nontrivial R] (h v:R[X])
     (hd:h.natDegree≤4) (vd:v.natDegree≤4):
     h.resultant (X*v) 4 5=(h.coeff 0)*(h.resultant v 4 4):=by
@@ -778,10 +663,8 @@ theorem quartic_X_factor {R:Type*} [CommRing R] [Nontrivial R] (h v:R[X])
         exact resultant_add_right_deg _ _ _ _ l le_rfl
       rw [pad,hg]
       ring
-
 section Domain
 variable {R:Type*} [CommRing R] [IsDomain R] [CharP R 2]
-
 omit [IsDomain R] in
 private theorem shifted_quartic (a b c v:R):
     taylor v (quartic a b c)=quartic a b (c+b*v^2+a*v^4):=by
@@ -792,15 +675,11 @@ private theorem shifted_quartic (a b c v:R):
   rw [f4,add_pow_char _ _ 2]
   simp only [←map_pow,map_mul]
   ring
-
 omit [IsDomain R] [CharP R 2] in
 private theorem quartic_degree_eq (a b c:R) (an:a≠0):(quartic a b c).natDegree=4:=by
   apply le_antisymm (quartic_degree _ _ _)
   apply le_natDegree_of_ne_zero
   simpa [quartic,coeff_C_mul_X_pow,coeff_add,coeff_C] using an
-
-/-- Padded resultant of the contact row after expressing its ordinate shift.
-The coefficient relations permit any derivative operation with the stated product identities. -/
 theorem contact_resultant (a b c A B D v w p q r M k:R)
     (an:a≠0)
     (pa:a*D+c*A=p^2) (qb:a*B+b*A=q^2) (rc:b*D+c*B=r^2)
@@ -852,28 +731,18 @@ theorem contact_resultant (a b c A B D v w p q r M k:R)
     linear_combination CharTwo.add_self_eq_zero (q^4*v^4)
   rw [e,keq]
   ring
-
 end Domain
-
 section Field
 variable {K:Type*} [Field K] [CharP K 2]
-
 end Field
-
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary B6407Table4Common
 open B6407ExteriorNative B6407ExteriorHasse
 local notation "K" => BinaryIRSProfile.Field
-
 end ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
-
 end Merged_TerminalResultant6407
-
--- merged module TerminalNativeResultant6407
 section Merged_TerminalNativeResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
-
 open Polynomial B6407Table4Common B6407ExteriorNative B6407ExteriorHasse
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
@@ -883,21 +752,16 @@ set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 noncomputable abbrev planeMap:K[X] →+* E:=algebraMap K[X] E
-
 noncomputable abbrev planeValue {D:KerD45Data} (S:KerD45Syzygy D):E:=
   planeMap S.R/planeMap (S.p.comp (X^2))
-
 noncomputable abbrev planeDerivative {D:KerD45Data} (S:KerD45Syzygy D):E:=
   planeMap S.R.derivative/planeMap (S.p.comp (X^2))
-
 private theorem quotient_coefficient {F:Type*} [Field F] (d r rp a ap p:F)
     (dn:d≠0) (line:ap*r+a*rp=d*p):
     p=ap*(r/d)+a*(rp/d):=by
   field_simp
   linear_combination -line
-
 theorem mapped_native_contact_forms {D:KerD45Data} (S:KerD45Syzygy D):
     D.f1.map planeMap=quartic (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0)) ∧
     D.f0.map planeMap=(X+C (planeValue S))*
@@ -922,7 +786,6 @@ theorem mapped_native_contact_forms {D:KerD45Data} (S:KerD45Syzygy D):
     map_add,map_mul]
   norm_num
   ring
-
 private theorem mapped_resultant_of_forms {F:Type*} [Field F] [CharP F 2]
     (h f:F[X]) (a b c a' b' c' v vd p q r M k:F)
     (hf:h=quartic a b c) (ff:f=(X+C v)*quartic a' b' c'+C vd*h)
@@ -933,7 +796,6 @@ private theorem mapped_resultant_of_forms {F:Type*} [Field F] [CharP F 2]
   rw [contact_resultant a b c a' b' c' v vd p q r M k an pa qb rc keq]
   simp only [quartic,eval_add,eval_mul,eval_C,eval_pow,eval_X]
   ring
-
 theorem mapped_native_resultant {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r M k:E)
     (pa:planeMap (D.gj 2*D.gj 0).derivative=p^2)
@@ -956,7 +818,6 @@ theorem mapped_native_resultant {D:KerD45Data} (S:KerD45Syzygy D)
   unfold KerD45Data.ResY
   rw [←resultant_map_map]
   exact e
-
 theorem mapped_native_terminal_factorization {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r M k lam U T₁:E)
     (pa:planeMap (D.gj 2*D.gj 0).derivative=p^2)
@@ -967,8 +828,6 @@ theorem mapped_native_terminal_factorization {D:KerD45Data} (S:KerD45Syzygy D)
     planeMap D.ResY=lam*M^11*planeMap (D.gj 2)*U*(k*T₁)^4:=by
   rw [mapped_native_resultant S p q r M k pa qb rc keq,van]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
-
 end Merged_TerminalNativeResultant6407
 end

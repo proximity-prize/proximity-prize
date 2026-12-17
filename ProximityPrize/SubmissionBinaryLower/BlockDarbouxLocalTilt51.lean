@@ -19,13 +19,11 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 structure Uniform51 (x:L) (B:ℕ) (u:K[X]):Prop where
   un:u≠0
   unit:(u.map ι).eval x=1
   eig:u.derivative=0
   jet:(X-C x)^(8*B+100)∣u.map ι-1
-
 theorem uniform51 (x:L) (B:ℕ) (V:Finset K) (Q:K→ K[X])
     (qn:∀y∈V,((Q y).map ι).eval x≠0):
     ∃u:K[X],Uniform51 x B u ∧ ∀y∈V,Q y∣u:=by
@@ -59,11 +57,9 @@ theorem uniform51 (x:L) (B:ℕ) (V:Finset K) (Q:K→ K[X])
   · rw [sq,derivative_mul,mul_comm (s*w),CharTwo.add_self_eq_zero]
   · intro j h
     exact dvd_pow (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem Q h) s) (by decide)
-
 namespace Uniform51
 variable {x:L} {B:ℕ} {u:K[X]} (a:Uniform51 x B u)
 include a
-
 theorem scale (D:KerD45Data):
     resultant (F47 D u) (H47 D u) 5 4=(u.map ι)^20*resultant47 D:=by
   have m:=S47.scaled D u 0
@@ -73,7 +69,6 @@ theorem scale (D:KerD45Data):
   unfold resultant47 f h
   rw [resultant_map_map,map_mul,map_pow]
   rfl
-
 theorem upper (D:KerD45Data):
     (F47 D u).natDegree≤5∧(H47 D u).natDegree=4:=by
   constructor
@@ -85,7 +80,6 @@ theorem upper (D:KerD45Data):
   · unfold H47 large47
     rw [S47.hsc,natDegree_map_eq_of_injective (map_injective ι ι.injective),
       natDegree_scaleRoots,D.f1_natDegree_eq]
-
 theorem res (ct:ChartNative47 D):
     resultant (F47 D u) (H47 D u) 5 4≠0 ∧
     rootMultiplicity x (resultant (F47 D u) (H47 D u) 5 4)=
@@ -96,13 +90,10 @@ theorem res (ct:ChartNative47 D):
   have t:¬IsRoot ((u.map ι)^20) x:=by simp [IsRoot,eval_pow,a.unit]
   rw [rootMultiplicity_mul w,rootMultiplicity_eq_zero t,zero_add]
   exact ⟨w,rfl⟩
-
 end Uniform51
-
 namespace Uniform51
 variable {x:L} {B:ℕ} {u:K[X]} (a:Uniform51 x B u)
 include a
-
 theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0):
     let zz:=(b*P).map ι
     (F47 D u).eval zz=(H47 D u).eval zz*zz.derivative ∧
@@ -133,7 +124,6 @@ theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0):
     Polynomial.map_pow,rootMultiplicity_mul t,rootMultiplicity_eq_zero z,zero_add]
   exact ⟨rfl,t,rfl⟩
 end Uniform51
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
@@ -153,14 +143,12 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 theorem pow_mod51 {a b:L[X]} (w:a∣b-1) (k:ℕ):a∣b^k-1:=by
   induction k with
   | zero=>simp
   | succ k ih=>
     rw [pow_succ,show b^k*b-1=(b^k-1)*b+(b-1) by ring]
     exact dvd_add (dvd_mul_of_dvd_left ih _) w
-
 namespace Uniform51
 variable {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u)
 include e
@@ -182,13 +170,11 @@ theorem close {p:BiPoly K} {d:ℕ} (k:p.natDegree≤ d) (c:L):
   rw [←t,←shiftBi_mul,←h]
   unfold shiftBi
   rw [Polynomial.map_sub,sub_comp]
-
 end Uniform51
 theorem near51 {B:ℕ} {p q:BiPoly L} (e:Jet49.bcut (p-q) (8*B+100)):Near47 p q:=by
   unfold Near47
   rw [map_pow]
   exact dvd_trans (pow_dvd_pow _ (show 8≤8*B+100 by omega)) e
-
 theorem Uniform51.parity {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (D:KerD45Data) (c:L):
     Parity47 (shiftBi x c (F47 D u)) (shiftBi x c (H47 D u)):=by
   have pow (n:ℕ):derivative (u^n)=0:=by simp [derivative_pow,e.eig]
@@ -209,7 +195,6 @@ theorem Uniform51.parity {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (D:KerD45Dat
   · rw [(Tangent47.shiftD _ _ _).1,v.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,v.2.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,(Tangent47.shiftD _ _ _).1,v.2.2]
-
 theorem Uniform51.chart {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (ct:ChartNative47 D) (y:L):
     Jet49.Shift (F47 D u) (H47 D u) x y:=by
   have p:=e.parity D y
@@ -217,7 +202,6 @@ theorem Uniform51.chart {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (ct:ChartNati
   refine ⟨k.1,k.2,(e.res ct).1,?_,p.hodd,p.fe⟩
   rw [(near51 (e.close D.f0_natDegree_le 0)).res,(near51 (e.close D.f1_natDegree_eq.le 0)).res]
   exact ct.prim x
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
@@ -237,10 +221,8 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 open Jet49
 section
-
 theorem order51_inv (P:K[X]) (x:L) (σ:L≃ₐ[K]L):
     rootMultiplicity (σ x) (P.map ι)=rootMultiplicity x (P.map ι):=by
    let f:=σ.toRingEquiv.toRingHom
@@ -248,18 +230,15 @@ theorem order51_inv (P:K[X]) (x:L) (σ:L≃ₐ[K]L):
    have e:=eq_rootMultiplicity_map (p:=P.map ι) (f:=f) σ.injective x
    rw [Polynomial.map_map,h] at e
    exact e.symm
-
 def ax51 (B:ℕ) (x:L) (P:K[X]):ℕ:=if P=0 then B else rootMultiplicity x (P.map ι)
 def der51 (D:KerD45Data) (P Q:K[X]) (k:ℕ):=Q^2*D.f0.coeff k+(Q*D.f1.coeff k*P).derivative
 def mass51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (x:L) (j:ℕ):ℕ:=if j=0 then 0 else
    min (rootMultiplicity x ((liftH D P Q).map ι))
     (min (ax51 B x (D.f1.coeff 4)+4*j) (min (ax51 B x (D.f1.coeff 2)+2*j)
      (min (ax51 B x (der51 D P Q 4)+3*j+1) (ax51 B x (der51 D P Q 2)+j+1))))
-
 theorem mass51_inv (D:KerD45Data) (P Q:K[X]) (B:ℕ) (x:L) (j:ℕ) (σ:L≃ₐ[K]L):
     mass51 D P Q B (σ x) j=mass51 D P Q B x j:=by
    simp only [mass51,ax51,order51_inv]
-
 theorem ax51_eval {x:L} (B:ℕ) (A:K[X]):
     ordB B (taylor x (A.map ι))=ax51 B x A:=by
    by_cases n:A=0
@@ -268,7 +247,6 @@ theorem ax51_eval {x:L} (B:ℕ) (A:K[X]):
    have r:taylor x (A.map ι)≠0:=fun v=>m ((taylorEquiv x).injective (by simpa using v))
    rw [ordB,if_neg r,ax51,if_neg n]
    exact Exception47.order_shift m x
-
 theorem ax51_right (B:ℕ) (x:L) (A U:K[X]) (un:(U.map ι).eval x≠0):
     ax51 B x (A*U)=ax51 B x A:=by
    by_cases n:A=0
@@ -279,12 +257,10 @@ theorem ax51_right (B:ℕ) (x:L) (A U:K[X]) (un:(U.map ι).eval x≠0):
    rw [ax51,if_neg (mul_ne_zero n n'),ax51,if_neg n,Polynomial.map_mul,
      rootMultiplicity_mul (mul_ne_zero ((Polynomial.map_ne_zero_iff ι.injective).mpr n) u),
      rootMultiplicity_eq_zero k,add_zero]
-
 theorem Uniform51.ax {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (j:ℕ) (l:j≤4):
     ordB B (taylor x ((H47 D u).coeff j))=ax51 B x (D.f1.coeff j):=by
    rw [H47,large47,coeff_map,scale_coeff47 _ D.f1_natDegree_eq.le,coe_mapRingHom,ax51_eval,
      ax51_right _ _ _ _ (by rw [Polynomial.map_pow,eval_pow,e.unit,one_pow];exact one_ne_zero)]
-
 theorem deriv51 {Q u b:K[X]} (h:u=Q*b) (ep:u.derivative=0)
    (P A V:K[X]) (k:ℕ):
    (V*u^(k+1)+(A*u^k*(b*P)).derivative)*Q^2 =
@@ -295,7 +271,6 @@ theorem deriv51 {Q u b:K[X]} (h:u=Q*b) (ep:u.derivative=0)
      derivative_mul,derivative_mul,derivative_mul,show u^k*u=u^k*(Q*b) by rw [←h]]
    have two:(2:K[X])=0:=CharP.cast_eq_zero _ 2
    linear_combination u^k*Q*A*P*d - u^k*Q*b*A*P*Q.derivative*two
-
 theorem Uniform51.ax' {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (j:ℕ) (l:j≤4)
     {P Q b:K[X]} (z:u=Q*b) (qn:(Q.map ι).eval x≠0):
     ordB B (taylor x ((F47 D u).coeff j)+(taylor x ((H47 D u).coeff j)*
@@ -309,13 +284,11 @@ theorem Uniform51.ax' {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) (j:ℕ) (l:j≤
    rfl
 end
 section
-
 theorem unshift51 {g p:BiPoly L} {x y:L} (e:g=shiftBi x y p) (j:ℕ):
     (g.comp (X+C (C y))).coeff j=taylor x (p.coeff j):=by
    rw [e,shiftBi,comp_assoc,add_comp,C_comp,X_comp,←add_assoc,add_right_comm,
      CharTwo.add_self_eq_zero,zero_add,comp_X,coeff_map]
    simp [taylor_apply,add_comm]
-
 theorem undo51 (g:Curve L) (y:L):
     (g.h.comp (X+C (C y))).coeff 4=g.a ∧
     (g.h.comp (X+C (C y))).coeff 2=g.b ∧
@@ -337,13 +310,11 @@ section
 open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
-
 theorem shift51 (p:BiPoly L) (x y:L):
     shiftBi x y p=(p.map (shifted x)).comp (C (C y)+X):=by
    have e:compRingHom (C x+X)=shifted x:=by
       ext z <;> simp [shifted,taylor_apply,add_comm]
    rw [shiftBi,e]
-
 theorem Uniform51.high {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) {P Q b:K[X]}
     (eq:u=Q*b) (qn:(Q.map ι).eval x≠0):
     high (8*B+100) (move x (liftRat K L (φ P/φ Q)) - ψ (taylor x ((b*P).map ι))):=by
@@ -366,7 +337,6 @@ section
 open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
-
 theorem Uniform51.mass {x y:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u)
     {P Q b:K[X]} (z:u=Q*b) (qn:(Q.map ι).eval x≠0)
     (g:Curve L) (gf:g.f=shiftBi x y (F47 D u)) (gh:g.h=shiftBi x y (H47 D u))
@@ -387,7 +357,6 @@ theorem Uniform51.mass {x y:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u)
         sub_eq_add_neg,CharTwo.neg_eq,add_assoc,add_comm _ (g.b.derivative*C y)]
    rw [Curve.Sect.M,mass51,sr,Curve.Sect.e,Curve.Sect.d,v4,v2,e4,e2,
      Curve.Sect.a,Curve.Sect.b,←a,←c,e.ax (D:=D) 4 (by decide),e.ax (D:=D) 2 (by decide)]
-
 theorem chart51 (ct:ChartNative47 D) (x y:L) (V:Finset K) (P Q:K→ K[X]) (B:ℕ)
     (qn:∀t∈V,((Q t).map ι).eval x≠0)
     (c:∀t∈V,liftC D (P t) (Q t)=0∧liftH D (P t) (Q t)≠0)
@@ -413,11 +382,8 @@ theorem chart51 (ct:ChartNative47 D) (x y:L) (V:Finset K) (P Q:K→ K[X]) (B:ℕ
      exact e.high z (qn t ht)
    · rw [sp,eval_sub,eval_C,taylor_eval,zero_add,sub_eq_zero,Polynomial.map_mul,eval_mul]
      rw [←mul_right_inj' (qn t ht),←mul_assoc,←eval_mul,←Polynomial.map_mul,←z,e.unit,one_mul,mul_comm _ y]
-
-#print axioms chart51
 end
 section
-
 theorem tilted51 (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I)
     (u:S.isU0 i) (g:Curve L) (gf:Near47 g.f (sf D i)) (gh:Near47 g.h (sh D i))
     (a:g.Core 4) (ha:g.a.eval 0 ≠0):
@@ -439,7 +405,6 @@ theorem tilted51 (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I)
       rw [add_sub_add_comm,←mul_sub]
       exact dvd_add nf (dvd_mul_of_dvd_right nh _)
    exact ⟨z,(n.ord (by decide:5≤8)).mpr e⟩
-#print axioms tilted51
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

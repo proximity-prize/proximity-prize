@@ -4,11 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogRoot6430
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 set_option Elab.async false
-/-!
-The fourth power comparison can be sharpened at a positive numerator
-root by removing its leading locator correction. The logarithm used
-here has support on the three factors already present in the beta sum.
--/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -25,7 +20,6 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
-
 private theorem quartic_clean42 (a b c M s R d e V:E) (dn:d≠0)
     (form:s=M*e^8+d^8)
     (quartic:c=a*V^4+b*V^2+a*M^3*s*R^4/d^8):
@@ -33,11 +27,9 @@ private theorem quartic_clean42 (a b c M s R d e V:E) (dn:d≠0)
   have frac:a*M^3*s*R^4/d^8=a*(M*R*e^2/d^2)^4+a*M^3*R^4:=by
     rw [form]
     field_simp [dn]
-
   rw [show (V+M*R*e^2/d^2)^4=V^4+(M*R*e^2/d^2)^4 from
     add_pow_char_pow V (M*R*e^2/d^2) 2 2,quartic,frac]
   linear_combination -(CharTwo.add_self_eq_zero (b*V^2)) - (CharTwo.add_self_eq_zero (a*M^3*R^4))
-
 local notation "I" => BinaryIRSProfile.Index
 private theorem locator_simple42 (i:I):
     Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
@@ -49,7 +41,6 @@ private theorem locator_simple42 (i:I):
   rw [line,rootMultiplicity_C] at d
   have p:=(rootMultiplicity_pos nn).mpr (locator_root i)
   exact ⟨nn,by omega⟩
-
 private theorem odd_plane42 (x:K) (a b c M R V W:E)
     (an:a≠0) (bn:b≠0) (Mn:M≠0) (Rn:R≠0) (vn:V≠0)
     (corr:a*W^4=c+b*V^2+a*M^3*R^4)
@@ -85,7 +76,6 @@ private theorem odd_plane42 (x:K) (a b c M R V W:E)
     exact sum.1 (by rw [w,zero_pow (by decide),mul_zero])
   rw [ord_mul _ an (pow_ne_zero _ wn),ord_pow _ wn] at sum
   omega
-
 private theorem k1_shape42 {a H ρ τ y θ γ m:ℤ}
     (B:BetaNodeOrders 1 a H ρ τ y θ γ m)
     (D:8*a+20*ρ-8*τ = -8) (lo:H≤ a):H+1=a∧m%2=1∧0< m∧(a<2*m∨a+3+4*ρ<0):=by
@@ -109,7 +99,6 @@ private theorem k1_shape42 {a H ρ τ y θ γ m:ℤ}
   clear B
   have eq:m=2*τ-ρ-1:=by rcases hmin with h|h|h <;> omega
   omega
-
 theorem NativeFlatBetaData.k1_lower42 (B:NativeFlatBetaData S p q r) (i:I)
     (liftY:K[X]) (bn:D.gj 1≠0)
     (row:BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
@@ -159,5 +148,4 @@ theorem NativeFlatBetaData.k1_lower42 (B:NativeFlatBetaData S p q r) (i:I)
   · exact vm
   · omega
   · rw [ord_algebraMap];omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

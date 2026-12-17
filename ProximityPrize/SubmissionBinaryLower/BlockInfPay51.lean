@@ -33,8 +33,26 @@ open Tangent47
 namespace Motion48
 
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
+private theorem load51 (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap:∀i,f.k i≤3)
+    (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5554181) (Az:Finset I)
+    (many:A48≤ Az.card) (forced:three f⊆Az) (joint:U⊆Az):
+    gate2Weight f U 0+5224*(Az.filter fun i=>f.k i=0).card <
+      ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7200 9761 (i∈U)
+        else 2*gate2Miss f i:=by
+  let row (d:ℕ) (i:I):ℕ:=if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) d 9761 (i∈U)
+        else 2*gate2Miss f i
+  have e (i:I):row 8400 i=row 7200 i+(if i∈Az.filter (fun j=>f.k j=0) then 2400 else 0):=by
+    by_cases hi:i∈Az <;> by_cases hz:f.k i=0 <;> simp [row,hi,hz,Pole48.fitted]
+  have a:=gate2_load f U u1 kcap wfLo (wfHi.trans (by decide)) _ Az (le_refl _) many forced joint
+  change gate2Weight f U (Az.filter fun i=>f.k i=0).card < ∑ i:I,row 8400 i at a
+  simp only [e,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,
+    Finset.univ_inter,Finset.sum_const,smul_eq_mul] at a
+  change gate2Weight f U 0+5224*(Az.filter fun i=>f.k i=0).card < ∑ i:I,row 7200 i
+  unfold gate2Weight A48 at a ⊢
+  omega
+
 section
-theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5554181)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -46,10 +64,10 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     (many:∀z∈S,A48≤(Az z).card)
     (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (forced:∀z∈S,three f⊆Az z)
-    (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤7624*((Az z).filter fun i=>f.k i=0).card+gain z)
+    (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤5224*((Az z).filter fun i=>f.k i=0).card+gain z)
     (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
     (sz:100000000000≤ S.card) (tl:Toll f t.natDegree (7624*L+B))
-    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23573000000)
+    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23580000000)
     (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (high f) S P t 2072 21825 wY (effective f U L t.natDegree B)
       (246247809*q+2072*mixed q f.F) 15392 gain):Gate2Certificate u₀ u₁ q S P Az:=by
@@ -75,7 +93,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
       unfold W workload gate2Weight A48 wY
       omega
     obtain ⟨Q,E,qn,qd,exc,zcap,wt,ord,roots⟩:=Pole48.capture51
-      (w:=wY) (W:=W) (WF:=f.WF) (s:=2072) (q:=q) (T:=T) (H:=H) (J:=13537) (d:=8400)
+      (w:=wY) (W:=W) (WF:=f.WF) (s:=2072) (q:=q) (T:=T) (H:=H) (J:=13537) (d:=7200)
       (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (gate2Depth f U) (gate2Miss f)
       (Subtype.val:R→I) (fun _=> 156) (regular f) 156
@@ -105,13 +123,13 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
 
       have hRegLo:312*2005152≤312*(regular f).card+B:=by have:=part f kcap;omega
       have rg:1500000≤(regular f).card:=by omega
-      change W+2072*(f.WF-1048574)≤23573000000 at eff
+      change W+2072*(f.WF-1048574)≤23580000000 at eff
       omega
     have hRoot: ∀z∈S,z∉E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
       intro z hz he
       refine roots z he hz (Az z) (deg z hz) (van z hz)
         (fun i=>by rw [eval_linePow];exact agree z hz i) (unitfit z hz) ?_
-      have hload:=gate2_load f U u1 kcap wfLo wfHi _ (Az z) (le_refl _) (many z hz) (forced z hz) (joint z hz)
+      have hload:=load51 f U u1 kcap wfLo wfHi (Az z) (many z hz) (forced z hz) (joint z hz)
       unfold W workload
       have hl:=low z hz
       unfold gate2Weight A48 at hload ⊢
@@ -122,7 +140,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
       omega
     have hDef: ∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-        2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤138824000:=by
+        2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤150000000:=by
       intro z hz
       have hsite (i:I) (hi:i∈Az z):
           (9176:ℤ)+2072*B6402ResidualGap.charge (f.k i) +
@@ -170,7 +188,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
 end
 section
 open B6407NativeLabelAssembly
-theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5554181)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -182,15 +200,15 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     (many:∀z∈S,A48≤(Az z).card)
     (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (forced:∀z∈S,three f⊆Az z)
-    (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤7624*((Az z).filter fun i=>f.k i=0).card+gain z)
+    (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤5224*((Az z).filter fun i=>f.k i=0).card+gain z)
     (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
     (sz:100000000000≤ S.card) (tl:Toll f t.natDegree (7624*L+B))
-    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23573000000)
-    (cap:effective f U L t.natDegree B+15392*(count f.k 0+count f.k 1+count f.k 3)≤23571000000+15392*11400)
+    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23580000000)
+    (cap:effective f U L t.natDegree B+15392*(count f.k 0+count f.k 1+count f.k 3)≤23601000000+15392*11400)
     (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤2000 ∧
-       ∃g:Pole48.Graph K q d,g.S=S ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+       ∃g:Pole48.Graph K q d,g.S=S ∧ ∃A:K[X],A≠0∧A.natDegree≤312197 ∧
          g.Passage A f.F BinaryIRSProfile.domain P t 1328 gain)):
-    FamilyPayment u₀ u₁ q S P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q S P Az (1800000000000000000*q):=by
   apply pay47 hq
   have enough (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d) (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (high f) S P t 2072 21825 wY (effective f U L t.natDegree B)
@@ -210,7 +228,7 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     unfold effective workload gate2Weight A48
     omega
   rw [←ge]
-  exact Pole48.Count.force g wY _ 21825 15392 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
+  exact Pole48.Count.force6451 g wY _ 21825 15392 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
     (by rw [BF64.card_ext3];decide) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
 

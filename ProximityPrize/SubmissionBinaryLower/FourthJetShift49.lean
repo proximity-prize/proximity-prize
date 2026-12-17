@@ -6,13 +6,11 @@ set_option maxHeartbeats 600000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 open Exception47
 variable [Infinite L]
 structure Shift (p q:BiPoly L) (x y:L):Prop where
@@ -22,7 +20,6 @@ structure Shift (p q:BiPoly L) (x y:L):Prop where
   prim:residue (shiftBi x 0 p)≠0∨residue (shiftBi x 0 q)≠0
   he:∀j,j%2=1→(shiftBi x y q).coeff j=0
   fe:∀j,(shiftBi x y p).coeff (2*j+1)=((shiftBi x y q).coeff (2*j)).derivative
-
 namespace Shift
 variable {p q:BiPoly L} {x y:L} (s:Shift p q x y)
 include s in
@@ -42,7 +39,6 @@ theorem choose:
   exact ⟨g,gf,gh,an,by rw [Curve.Prim,gf,gh];exact s.prim.imp (z p) (z q),
     by rw [v];exact fun a=>s.rn ((taylorEquiv x).injective (by simpa using a)),
     by rw [v];exact order_shift s.rn x⟩
-
 theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
     {B:ℕ} (P:L[X]) (h:q.eval P≠0) (e:p.eval P=q.eval P*P.derivative)
     (b:(q.eval P).rootMultiplicity x≤ B):
@@ -58,7 +54,6 @@ theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
   have r:(g.h.eval R).rootMultiplicity 0=(q.eval P).rootMultiplicity x:=by
     rw [eq];exact order_shift h x
   exact ⟨⟨R,un,sol,r.le.trans b⟩,rfl,r⟩
-
 include s in
 theorem base (B:ℕ):
     ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
@@ -74,7 +69,6 @@ theorem base (B:ℕ):
   obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
   rw [(m _).1,(m _).2,←r,←u]
   exact f t
-
 include s in
 theorem make (n B:ℕ) (nn:n≤5)
     (pf:OrdinaryOrder (shiftBi x y p) n) (ph:OrdinaryOrder (shiftBi x y q) n)
@@ -101,6 +95,5 @@ theorem make (n B:ℕ) (nn:n≤5)
   rw [(m _).1,(m _).2,←r,←u]
   exact z
 end Shift
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end

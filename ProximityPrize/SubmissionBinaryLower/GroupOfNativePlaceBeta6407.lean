@@ -10,9 +10,7 @@ import Mathlib.Data.Int.Basic
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroP0TowerDegrees
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6407Table4Common B6407Table4K B6407Table4Common.KerD45Syzygy
 open B6407ProfileTowerMinors B6407HighThreeProfile B6401Params B6407ExteriorNative
@@ -23,9 +21,6 @@ set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-/-- Exact degree link from the actual Table 4B factor of the leading-middle
-Wronskian. The equality is balanced to keep spatial degrees in naturals. -/
 theorem natDegree_q {D:KerD45Data} {S:KerD45Syzygy D}
     (tbl:KerD45KData S) (q:K[X]) (qn:q≠0)
     (square:q^2=(D.gj 2*D.gj 1).derivative):
@@ -42,28 +37,22 @@ theorem natDegree_q {D:KerD45Data} {S:KerD45Syzygy D}
     natDegree_pow,natDegree_pow] at B
   rw [natDegree_comp_X_sq S.p] at e ⊢
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroP0TowerDegrees
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant B6407ExteriorHasse
 open B6407HighThreeProfile B6407ZeroP0TowerDegrees B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5000
 set_option maxHeartbeats 1700000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 private theorem locator_simple (i:I):
     Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
   obtain ⟨line,mu,_⟩:=locator_structure
@@ -74,7 +63,6 @@ private theorem locator_simple (i:I):
   rw [line,rootMultiplicity_C] at d
   have p:=(rootMultiplicity_pos nn).mpr (locator_root i)
   exact ⟨nn,by omega⟩
-
 private theorem square_derivative_dvd {F:Type*} [Field F] (x:F)
     (p q:F[X]) (m:ℕ) (hs:q^2=p.derivative)
     (hd:(X-C x)^(2*m) ∣ p):(X-C x)^m ∣ q:=by
@@ -86,7 +74,6 @@ private theorem square_derivative_dvd {F:Type*} [Field F] (x:F)
   have e:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero p x d
   rw [← hs,pow_two,rootMultiplicity_mul (mul_ne_zero hq hq)] at e
   exact (le_rootMultiplicity_iff hq).mp (by omega)
-
 private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
     (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -138,9 +125,6 @@ private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
   refine dvd_add ?_ ?_
   · simpa only [← pow_mul] using pow_dvd_pow_of_dvd dp 2
   · simpa only [← pow_add] using mul_dvd_mul dq dr
-
-/-- The native order-three row remains valid when the determinant root has
-poles at other coordinates. -/
 theorem beta_order_three_rational_row {D:KerD45Data} (i:I) (three:D.k i=3)
     (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -172,6 +156,5 @@ theorem beta_order_three_rational_row {D:KerD45Data} (i:I) (three:D.k i=3)
   rw [ord_algebraMap,a1,ord_fraction _ bn Mn,M1]
   dsimp only [x] at detOrd ordK
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

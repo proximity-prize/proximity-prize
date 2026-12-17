@@ -7,12 +7,10 @@ set_option maxHeartbeats 2300000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L : Type} [Field L] [CharP L 2]
-
 structure Factors (g : Curve L) (m : Measure L) where
   θ : Fin 4 → Ext L
   V : ℝ
@@ -24,7 +22,6 @@ structure Factors (g : Curve L) (m : Measure L) where
     5*V + ∑ j, (m.val ((g.f.map (emb L)).eval (θ j)) - 5*min 0 (m.val (θ j)))
   val : ∀ P : L[X], g.h.eval P ≠ 0 →
     ((g.h.eval P).rootMultiplicity 0 : ℝ) = V + ∑ j, max 0 (m.val (emb L P + θ j))
-
 omit [CharP L 2] in
 private theorem emb_ne {p : L[X]} (hp : p ≠ 0) : emb L p ≠ 0 := by
   intro e
@@ -33,7 +30,6 @@ private theorem emb_ne {p : L[X]} (hp : p ≠ 0) : emb L p ≠ 0 := by
   apply (algebraMap (FractionRing L[X]) (Ext L)).injective
   rw [map_zero,map_zero]
   exact e
-
 theorem measure_zero_exists (L : Type) [Field L] [CharP L 2] : ∃ m : Measure L, m.val 0 = 0 := by
   obtain ⟨m⟩ := measure_exists L
   let v : Ext L → ℝ := fun u => if u = 0 then 0 else m.val u
@@ -54,7 +50,6 @@ theorem measure_zero_exists (L : Type) [Field L] [CharP L 2] : ∃ m : Measure L
       rwa [vn he] at hz
   · intro p hp
     rw [vn (emb_ne hp), m.pol hp]
-
 private theorem split4 {K : Type} [Field K] [CharP K 2] [IsAlgClosed K]
     (a b c : K) (ha : a ≠ 0) :
     ∃ x y : K, b = a * (x^2 + y^2) ∧ c = a * x^2 * y^2 := by
@@ -81,14 +76,12 @@ private theorem split4 {K : Type} [Field K] [CharP K 2] [IsAlgClosed K]
     calc
       _ = a*x^2*x^2 + x^2*(a*(b/a)) := by rw [mul_div_cancel₀ _ ha];ring
       _ = _ := by ring
-
 private theorem factor4 {K : Type} [Field K] [CharP K 2] (a b c x y : K)
     (hb : b = a * (x^2 + y^2)) (hc : c = a * x^2 * y^2) :
     C a*X^4+C b*X^2+C c = C a*((X-C x)^2*(X-C y)^2) := by
   rw [hb,hc,sub_eq_add_neg,sub_eq_add_neg,CharTwo.neg_eq,CharTwo.neg_eq,CharTwo.add_sq,CharTwo.add_sq]
   simp only [map_mul,map_add,map_pow]
   ring
-
 private theorem res4 {K : Type} [Field K] (a x y : K)
     (F : K[X]) (hf : F.natDegree ≤ 5) :
     resultant F (C a*((X-C x)^2*(X-C y)^2)) 5 4 =
@@ -98,7 +91,6 @@ private theorem res4 {K : Type} [Field K] (a x y : K)
   rw [resultant_C_mul_right, he, resultant_X_sub_C_pow_right F x 5 2 hf,
     resultant_X_sub_C_pow_right F y 5 2 hf]
   ring
-
 omit [CharP L 2] in
 private theorem emb_nonnegative (m : Measure L) (mz : m.val 0 = 0) (p : L[X]) :
     0 ≤ m.val (emb L p) := by
@@ -106,17 +98,14 @@ private theorem emb_nonnegative (m : Measure L) (mz : m.val 0 = 0) (p : L[X]) :
   · rw [z,map_zero,mz]
   rw [m.pol z]
   positivity
-
 omit [CharP L 2] in
 private theorem sq_m (m : Measure L) {x : Ext L} (h : x ≠ 0) :
     m.val (x^2) = 2 * m.val x := by rw [sq,m.prod h h,two_mul]
-
 private theorem five_m (m : Measure L) {x : Ext L} (h : x ≠ 0) :
     m.val (x^5) = 5 * m.val x := by
   have h2 := pow_ne_zero 2 h
   rw [show x^5 = x^2*x^2*x by ring,m.prod (mul_ne_zero h2 h2) h,m.prod h2 h2,sq_m m h]
   ring
-
 private theorem strict_add_m (m : Measure L)
     {x y : Ext L} (xn : x ≠ 0) (h : m.val x < m.val y) :
     x + y ≠ 0 ∧ m.val (x + y) = m.val x := by
@@ -131,7 +120,6 @@ private theorem strict_add_m (m : Measure L)
     (Or.inr (min_le_left _ _)) (Or.inr (min_le_right _ _))
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero] at d
   exact (not_le_of_gt (lt_min h' h)) (d.resolve_left xn)
-
 private theorem add_order (m : Measure L) (mz : m.val 0 = 0) (p : L[X])
     (x : Ext L) (h : emb L p + x ≠ 0) :
     m.val (emb L p + x) = min 0 (m.val x) + max 0 (m.val (emb L p + x)) := by
@@ -144,7 +132,6 @@ private theorem add_order (m : Measure L) (mz : m.val 0 = 0) (p : L[X])
       rw [he,mz] at hx
       exact lt_irrefl _ hx
     rw [add_comm, (strict_add_m m xn (hx.trans_le hp)).2, min_eq_right hx.le, max_eq_left hx.le, add_zero]
-
 private theorem mixed_nonnegative (m : Measure L) (mz : m.val 0 = 0)
     {a b : L[X]} {x y : Ext L}
     (ha : a ≠ 0) (hb : emb L b = emb L a * (x^2 + y^2))
@@ -157,7 +144,6 @@ private theorem mixed_nonnegative (m : Measure L) (mz : m.val 0 = 0)
   have hc := emb_nonnegative m mz b
   rw [hb,← CharTwo.add_sq,m.prod (emb_ne ha) (pow_ne_zero _ n),sq_m m n,d] at hc
   exact hc
-
 private theorem scale_nonnegative (m : Measure L) (mz : m.val 0 = 0)
     {a b c : L[X]} {x y : Ext L}
     (ha : a ≠ 0) (hb : emb L b = emb L a * (x^2 + y^2))
@@ -184,7 +170,6 @@ private theorem scale_nonnegative (m : Measure L) (mz : m.val 0 = 0)
     rw [hc,m.prod (mul_ne_zero (emb_ne ha) (pow_ne_zero _ xn)) (pow_ne_zero _ yn),
       m.prod (emb_ne ha) (pow_ne_zero _ xn),sq_m m xn,sq_m m yn] at h
     exact h
-
 theorem factors_exists (g : Curve L) (m : Measure L) (mz : m.val 0 = 0)
     (ha : g.a ≠ 0) (rn : resultant g.f g.h 5 4 ≠ 0) : Nonempty (Factors g m) := by
   let a := emb L g.a
@@ -245,7 +230,5 @@ theorem factors_exists (g : Curve L) (m : Measure L) (mz : m.val 0 = 0)
       sumt (fun z => max 0 (m.val (emb L p + z)))]
     unfold V
     linarith [add_order m mz p x nx,add_order m mz p y ny]
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
-

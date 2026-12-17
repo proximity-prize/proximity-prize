@@ -7,10 +7,8 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 variable {r s D u : ℤ}
-
 theorem heavy47R (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
     (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
@@ -53,7 +51,6 @@ theorem heavy47R (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ 
     rcases ss with ns|ns|ns|ns <;> by_cases yi : y=0 <;> by_cases ii : i=0 <;>
       by_cases aa : a=0 <;> first | grind (liaSteps := 1450) -ring | omega
 end
-
 theorem row47R (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -185,5 +182,4 @@ theorem row47R (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       clear * - yi cap hg right tl hm bs hi ha hy ho hθ heavy r0 br g0 pos flat even one boost fee kd rl
       by_cases it : i=0 <;> by_cases yt : y=0 <;> by_cases aa : a=0 <;>
         grind (liaSteps := 11000) -ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

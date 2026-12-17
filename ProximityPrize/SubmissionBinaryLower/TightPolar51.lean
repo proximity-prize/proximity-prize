@@ -1,17 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 4200
-
 section
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
@@ -84,9 +80,7 @@ theorem general_polar_mass_high_three51 (x : F) {p q r V M J k : E}
     omega
   · rw [max_eq_left (by omega),mul_zero]
     omega
-
 end
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -94,15 +88,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_shifted_p_order_two51 {D : KerD45Data} (i : I) (hk3 : D.k i=3)
     (bn : D.gj 1≠0) (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -125,7 +116,6 @@ theorem native_shifted_p_order_two51 {D : KerD45Data} (i : I) (hk3 : D.k i=3)
   have d := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 2*c) x dn
   rw [rootMultiplicity_mul (mul_ne_zero D.g2_ne_zero cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
   exact Or.inr (by change 2≤ r_y.rootMultiplicity x; omega)
-
 theorem native_polar_tight_site51 {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -190,7 +180,6 @@ theorem native_polar_tight_site51 {D : KerD45Data} (S : KerD45Syzygy D)
   · have none : threeSiteIndicator D x=0 := by unfold threeSiteIndicator; simp [hh]
     rw [none,mul_zero,add_zero]
     exact native_polar_mass_site S p q r bn qn p2 q2 r2 cap x
-
 theorem native_polar_tight_degree51 {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -218,6 +207,4 @@ theorem native_polar_tight_degree51 {D : KerD45Data} (S : KerD45Syzygy D)
   rw [←spatialDegree_extend jK _ (native_determinant_nonzero S p q r p2 q2 r2)]
   change 2*((ratModel J).denom.natDegree:ℤ)+2*(D.n3:ℤ)≤(ratModel k).intDegree+4*((D.n0+D.n1:ℕ):ℤ)
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-

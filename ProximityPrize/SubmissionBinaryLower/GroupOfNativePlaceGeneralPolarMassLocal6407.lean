@@ -3,19 +3,15 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareMass6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open B6407ProfileTowerMinors B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 3500
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -25,15 +21,12 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun e => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_shifted_quotient_nonzero {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (q r : K[X])
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -43,7 +36,6 @@ theorem native_shifted_quotient_nonzero {D : KerD45Data} (S : KerD45Syzygy D)
   intro zz
   simp only [zz,zero_pow (by decide : (2:ℕ)≠0),mul_zero] at z
   exact nz _ (mt (comp_X_sq_eq_zero_iff _).mp p0) z.symm
-
 theorem shifted_mixture_of_extension {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (qn : q≠0) (bn : D.gj 1≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -93,7 +85,6 @@ theorem shifted_mixture_of_extension {D : KerD45Data} (S : KerD45Syzygy D)
     by_cases z : R=0
     · exact Or.inl (by rw [z,map_zero])
     exact Or.inr (by rw [localOrd R z,localOrd V Vn]; exact l)
-
 theorem shifted_mixture_three41 {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (qn : q≠0) (bn : D.gj 1≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -143,7 +134,6 @@ theorem shifted_mixture_three41 {D : KerD45Data} (S : KerD45Syzygy D)
     by_cases z : R=0
     · exact Or.inl (by rw [z,map_zero])
     exact Or.inr (by rw [localOrd R z,localOrd V Vn]; exact l)
-
 theorem translated_sums {F : Type*} [Field F] [CharP F 2] (q p r v y : F) :
     q*(v+y)+(p+q*y)=q*v+p ∧
     (p+q*y)^2+q*(r+q*y^2)=p^2+q*r ∧
@@ -155,7 +145,6 @@ theorem translated_sums {F : Type*} [Field F] [CharP F 2] (q p r v y : F) :
     linear_combination (q^2*y^2)*CharTwo.two_eq_zero (R:=F)
   · rw [add_pow_char _ _ 2]
     linear_combination (q*y^2)*CharTwo.two_eq_zero (R:=F)
-
 private theorem low_odd_bound (x : L) (f O : G) (fn : f≠0) (On : O≠0)
     (fd : rationalDerivative f=O^2) (e : ℤ) (e01 : e=0 ∨ e=1)
     (lower : -e≤ ord x f) : -e≤ ord x O := by
@@ -164,9 +153,6 @@ private theorem low_odd_bound (x : L) (f O : G) (fn : f≠0) (On : O≠0)
   rw [fd,ord_pow x On] at d
   change -e-(-e)%2≤2*ord x O at d
   rcases e01 with z|z <;> omega
-
-/-- The geometric product D_s·E/q has finite poles only at actual low
-domain points, with at most four orders at each such point. -/
 theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -315,7 +301,6 @@ theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45
   obtain ⟨rg,three⟩ := shifted_mixture_three41 S p q r qn bn p2 q2 r2 i hi hk3 x ix
   exact general_pole_high_three x an bn' qn' Mn' gn ln kn Un g0 l0 ds lp kp kd up
     fEq qr mo a0 b1 q1 o1 rg three
-
 theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -487,17 +472,13 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
       obtain ⟨i,_,eq⟩ := Finset.mem_map.mp hx
       exact site ⟨i,eq.symm⟩
     exact off 0 (Or.inl rfl) mo allow
-
 end
 section
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 theorem general_determinant_order_off_high (x : F) {p q r v M k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (det : M^2*k=p^2+q*r)
     (p0 : 0≤ ord x p) (q0 : 0≤ ord x q) (r0 : 0≤ ord x r)
@@ -538,7 +519,6 @@ theorem general_determinant_order_off_high (x : F) {p q r v M k : E}
   rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at kmin
   change m-2*ord x M≤ ord x k
   omega
-
 theorem general_determinant_order_high (x : F) {p q r V M k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (det : M^2*k=p^2+q*r) (me : ord x M=1)
     (q0 : 0≤ ord x q) (p1 : p=0 ∨ 1≤ ord x p) (r2 : r=0 ∨ 2≤ ord x r)
@@ -565,9 +545,6 @@ theorem general_determinant_order_high (x : F) {p q r V M k : E}
   intro vn vo
   obtain ⟨pB,qB,rB⟩ := mixed vn vo
   exact cost (1-ord x V) (pB.imp_right (by omega)) (rB.imp_right (by omega))
-
-/-- Cost of the polar divisor off the high nodes, including the two
-denominator orders at low original sites. -/
 theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (line : M*J=q*v+p) (det : M^2*k=p^2+q*r)
@@ -611,8 +588,6 @@ theorem general_polar_mass_off_high (x : F) {p q r v M J k : E}
       omega
   · rw [max_eq_left (by omega),mul_zero]
     omega
-
-/-- No low-site allowance is needed at a high original point. -/
 theorem general_polar_mass_high (x : F) {p q r V M J k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (line : M*J=q*V+p) (det : M^2*k=p^2+q*r) (me : ord x M=1)
@@ -681,7 +656,6 @@ theorem general_polar_mass_high (x : F) {p q r V M J k : E}
     omega
   · rw [max_eq_left (by omega),mul_zero]
     omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

@@ -9,7 +9,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
     (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
   obtain ⟨m,rfl⟩:=hd
@@ -17,14 +16,12 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
   have hp:4≤m:=by by_contra! h;nlinarith only [h,hg,hH]
   have mm:4≤m - m%2:=by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
     (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
   by_cases hb:b≤14
   · left;nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (a48:MoveAt48 db dt kind n) (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -96,10 +93,8 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
     have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
       (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
       (by decide) (by decide) zz 0 (by decide) (by decide)
-
     simp only [Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
     linarith only [v,mul_nonneg qp qn]
-
   subst dt
   simp only [mul_zero,sub_zero,add_zero] at qh ⊢
   let r:=r₀-3*d+d%2
@@ -133,7 +128,6 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   rw [eq]
   obtain ⟨hH,h16,_,_⟩:=H_properties j hj
   obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
-
   have ⟨hr0,hK,hs⟩:=sh.basic pr.second_numerator_nonneg
   have he:e=0∨e=1:=pr.second_source_simple
   have hi:δ=0∨δ=1:=sh.low
@@ -159,7 +153,6 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
   have hm:=charge37 hH hGdiv hc hgh
   rw [ite_eq_left gp]
-
   have he':=sh.pos gp
   have ve44:v=1→e=1:=fun h=> (v1 h).elim
   have far:w≤ r→(2*G-δ≤ r∨2*G+a≤ w+r) →
@@ -176,7 +169,6 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
     exact val.far q range bc0 bci so' he' ve44 hz h16 hgh hw ca py neg
       (farP45 hH (by linarith only [hb,zz]) mg fresh)
   by_cases hcG:n.secondNumerator≤n.crossPolynomial
-
   · obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
     exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp qn')
   have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
@@ -241,5 +233,4 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
       have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.2.2.1 b7.symm
       exact .inl ⟨by rw [←b7] at ht;omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

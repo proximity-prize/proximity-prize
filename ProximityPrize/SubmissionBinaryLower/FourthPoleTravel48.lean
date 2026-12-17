@@ -19,7 +19,6 @@ def Moved (x:ι↪K) (S:Finset K) (P:K→ K[X]) (t:K[X]) (bonus:K→ℕ)
   ∀z∈S,evalContact (evalZContact F z) (P z)=0 →
     ∃R:K[X],R≠0∧bonus z≤ R.natDegree∧IsCoprime R t ∧
       (∀i,IsCoprime (X-C (x i)) R)∧R∣evalContact (evalZContact G z) (P z)
-
 def Travel (E:Type) (F:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι)
     (S:Finset K) (P:K→ K[X]) (t:K[X]) (s J w W top h:ℕ) (bonus:K→ℕ):Prop:=
   ∃T:Tri K →ₗ[K] (E→ K),
@@ -27,14 +26,12 @@ def Travel (E:Type) (F:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X]) (U:
     ∀Q:Tri K,Q=F.resultant G 1 s→Q.natDegree≤ J→(∀k i,((Q.coeff k).coeff i).natDegree≤ top) →
     (∀k,(Q.coeff k).natDegree≤ W-w*k)→(∀i∈U,OrdGE Q (x i) (y i) h) →
     T Q=0→Moved x S P t bonus F G
-
 omit [CharP K 2] in
 theorem travel_zero (F:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι)
     (S:Finset K) (P:K→ K[X]) (t:K[X]) (s J w W top h:ℕ):
     Travel Empty F x y U S P t s J w W top h 0:=
   ⟨0,fun _ _ _ _ _ _ _ _ _ _ _ _ _=>⟨1,one_ne_zero,Nat.zero_le _,isCoprime_one_left,
     fun _=>isCoprime_one_right,one_dvd _⟩⟩
-
 namespace Graph
 variable (g:Graph K q d)
 def Passage (A:K[X]) (F:ContactPoly (Polynomial K)) (x:ι↪K)
@@ -43,7 +40,6 @@ def Passage (A:K[X]) (F:ContactPoly (Polynomial K)) (x:ι↪K)
     IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z)) ∧
     g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h ∧
     bonus z≤ a*d+4*a*e.natDegree
-
 theorem travel [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:ℕ→ℕ)
     (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
     (dt:top+q*J≤ q*D) (nz:A≠0)
@@ -76,6 +72,5 @@ theorem travel [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:�
     simp only [spec_res] at all
     exact (p.cone (evalZContact G z) s).boost a al all (P z) b e h' _ br bp ch ew
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

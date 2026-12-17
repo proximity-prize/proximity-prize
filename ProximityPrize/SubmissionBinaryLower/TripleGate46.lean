@@ -2,9 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.P0Profile6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 import ProximityPrize.SubmissionBinaryLower.ZeroMiddleBootstrap6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Profile
-
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
 open B6407HomogeneousShear (reduced_coprime)
@@ -18,7 +16,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem receiverOrder46 (D:KerD45Data) (i:I):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1)∣
       D.gj 2*(C (D.y i))^4+D.gj 1*(C (D.y i))^2+D.gj 0:=by
@@ -39,10 +36,6 @@ private theorem receiverOrder46 (D:KerD45Data) (i:I):
   intro j hj
   rw [shift]
   exact (D.local_biMult_f0_f1 i).2 j 0 (by omega)
-
-/-- An order at least three supplies a common linear factor. The Hasse
-operator gains three powers of it. Dividing first leaves the four powers
-from an incident plane point available independently. -/
 private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
     (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
     (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
@@ -72,7 +65,6 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   rw [show (7:ℕ)=3+4 by decide,pow_add]
   exact mul_dvd_mul dvd_rfl (op_local_dvd A B G δ R M κ hκ flat x y dom on
     (dvd_iff_isRoot.mp mb) rc)
-
 private theorem weight_sum46 {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) (k:J→ℕ):
     (∑ i,((if i∈G then 4 else 0)+(if 3≤ k i then 3 else 0))) =
       4*G.card+3*(Finset.univ.filter fun i=> 3≤k i).card:=by
@@ -80,7 +72,6 @@ private theorem weight_sum46 {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) 
   rw [Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
     Finset.sum_const,Finset.sum_const,smul_eq_mul,smul_eq_mul]
   ring
-
 theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
     (budget:2*(D.gj 2).natDegree+
       (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree <
@@ -131,5 +122,4 @@ theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
     exact weight_sum46 G D.k
   rw [eq] at low
   exact (not_le_of_gt ((op_degree a κ H a.natDegree H.natDegree le_rfl kd le_rfl).trans_lt budget)) low
-
 end ProximityPrize.SubmissionBinaryLower.B6407P0Profile

@@ -23,7 +23,6 @@ theorem small (pd:P.natDegree≤ d):Taper t P d:=by
     exact one_dvd _
   rw [coeff_eq_zero_of_natDegree_lt (by omega:P.natDegree< k)]
   exact dvd_zero _
-
 theorem mul (p:Taper t P d) (q:Taper t Q e):Taper t (P*Q) (d+e):=by
   intro k
   rw [coeff_mul]
@@ -32,12 +31,10 @@ theorem mul (p:Taper t P d) (q:Taper t Q e):Taper t (P*Q) (d+e):=by
   have H:=mul_dvd_mul (p u.1) (q u.2)
   rw [←pow_add] at H
   exact (pow_dvd_pow _ (by omega:k-(d+e)≤ u.1-d+(u.2-e))).trans H
-
 theorem pow (n:ℕ) (p:Taper t P d):Taper t (P^n) (n*d):=by
   induction n with
   | zero=> rw [pow_zero];exact small (by simp)
   | succ n ih=> rw [pow_succ,Nat.succ_mul];exact ih.mul p
-
 theorem res (F G:ContactPoly K) (s J:ℕ) (sj:s≤ J)
     (h:Taper t (F.coeff 1) 0) (f:Taper t (F.coeff 0) 1)
     (td:∀j,(G.coeff j).natDegree≤ J-j):
@@ -51,7 +48,6 @@ theorem res (F G:ContactPoly K) (s J:ℕ) (sj:s≤ J)
   rw [show J-j+j*1+(s-j)*0=J by omega] at H
   exact H k
 end Taper
-
 open B6402MissedFibres
 theorem tests (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
     (h f Q:BiPoly K) (fl:flow f h Q=0)
@@ -73,6 +69,5 @@ theorem tests (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
   rw [coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree< k),derivative_zero,mul_zero,add_zero]
   exact dvd_zero _
 end Fixed
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

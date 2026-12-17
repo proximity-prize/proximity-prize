@@ -9,31 +9,22 @@ import Mathlib.Algebra.Polynomial.HasseDeriv
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6407ScaledShearPullback
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-
 def legal (w W s J t d:ℕ) (e:Diagonal w W s J t d):Prop:=
   grade e.val=d-cut J d∧tax w t J d≤ W∧cut J d≤ s
-
 abbrev ShearSlots (w W s J t:ℕ):=
   Σ d:Fin (W+1),{e:Diagonal w W s J t d.val // legal w W s J t d.val e}
-
 noncomputable instance (w W s J t:ℕ):Fintype (ShearSlots w W s J t):=inferInstance
-
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 end
 section
 set_option Elab.async false
-
-/-! One map imposes all added equations on all order-two fibres. The columns
-at exceptional fibres are indexed separately for each local ordinate degree. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402JointMissSystem
 open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem
@@ -42,25 +33,19 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 variable {K Reg Bad V:Type*} [Field K] [CharP K 2] [AddCommGroup V] [Module K V]
 variable {w W s q T:ℕ}
-
 abbrev Columns (Bad:Type*) (s J T H b:ℕ) (d:Bad→ℕ):=
   Σ i:Bad,Σ a:Fin b, ↥(auxBox s J T H (d i) a.val)
-
 abbrev Targets (Reg Bad:Type*) (s m b J T H:ℕ):=
   (Reg × B6402RegularSystem.Tests m s b J (T+s*H)) ⊕
     (Σ _i:Bad,Σ a:Fin b, ↥(testBox s J T H a.val))
-
 abbrev Unknowns (K Reg Bad V:Type*) (w W s q T H b J:ℕ) (d:Bad→ℕ):=
   (Global K w W s q T × V) × (Columns Bad s J T H b d→K)
-
 private noncomputable def badProj (s J T H b:ℕ) (d:Bad→ℕ) (i:Bad):
     (Columns Bad s J T H b d→K) →ₗ[K] ACols K s J T H (d i) b:=
   LinearMap.pi fun j=> LinearMap.pi fun t=> LinearMap.proj ⟨i,j,t⟩
-
 variable (F:ContactPoly (Polynomial K)) (rx:Reg→K) (ry:Reg→K[X])
 variable (bx:Bad→K) (byv:Bad→K[X]) (bf:Bad→(Fibre K)[X]) (a L:Bad→Fibre K)
 variable (m b J H:ℕ) (d:Bad→ℕ)
-
 noncomputable def joint:
     Unknowns K Reg Bad V w W s q T H b J d →ₗ[K] (Targets Reg Bad s m b J T H→K):=
   let get:=(LinearMap.fst K (Global K w W s q T) V).comp (LinearMap.fst K _ (Columns Bad s J T H b d→K))
@@ -70,20 +55,17 @@ noncomputable def joint:
     | .inr ⟨i,j,t⟩=> (LinearMap.proj t).comp <| (LinearMap.proj j).comp <|
         (tests (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp <|
           get.prod ((badProj s J T H b d i).comp (LinearMap.snd K _ _))
-
 theorem all_regular (u:Unknowns K Reg Bad V w W s q T H b J d)
     (zero:joint F rx ry bx byv bf a L m b J H d u=0) (i:Reg):
     B6402RegularSystem.equations F (rx i) (ry i) m b J (T+s*H) u.1.1=0:=by
   funext j
   exact congrFun zero (.inl (i,j))
-
 theorem all_exceptional (u:Unknowns K Reg Bad V w W s q T H b J d)
     (zero:joint F rx ry bx byv bf a L m b J H d u=0) (i:Bad):
     tests (bf i) (a i) (L i) (localSource (bx i) (byv i))
       (u.1.1,badProj s J T H b d i u.2)=0:=by
   funext j t
   exact congrFun zero (.inr ⟨i,j,t⟩)
-
 theorem no_extra_kernel (z:Columns Bad s J T H b d→K)
     (zero:joint (V:=V) (w:=w) (W:=W) (q:=q) F rx ry bx byv bf a L m b J H d ((0,0),z)=0)
     (hH:H≤ T) (hd: ∀ i,d i≤ J) (hLne: ∀ i,L i≠0)
@@ -98,14 +80,10 @@ theorem no_extra_kernel (z:Columns Bad s J T H b d→K)
   have hv:=unique_aux (bf i) (a i) (L i) g (0,badProj s J T H b d i z)
     hH (hd i) (hLne i) (hF i) (ha i) (hL i) hG hz g.map_zero
   exact congrFun (congrFun hv j) t
-
 end ProximityPrize.SubmissionBinaryLower.B6402JointMissSystem
 end
 section
 set_option Elab.async false
-
-/-! A single nonmultiple meets all primary and all missed-site equations.
-All output width counts are cardinalities of the actual coefficient spaces. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402MissedInterpolation
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -116,7 +94,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 2200000
 variable {K I R B:Type*} [Field K] [CharP K 2] [Fintype I] [Fintype R] [Fintype B]
 variable {w W WF s q T H:ℕ}
-
 theorem exists_interpolant (hw:1< w) (hs:1≤ s) (hH:H≤ T)
     (m k:I→ℕ) (x:I→K) (y:I→K[X]) (hy: ∀ i,(y i).natDegree≤ q)
     (reg:R→I) (bad:B→I)
@@ -168,24 +145,18 @@ theorem exists_interpolant (hw:1< w) (hs:1≤ s) (hH:H≤ T)
     exact detects (bf r) (a r) (L r) (localSource (bx r) (byv r)) (u,zr)
       hH (hd r) (hf r) (ha r) (hL r) hgr
       (all_exceptional F rx ry bx byv bf a L m2 b J H d ((u,v),z) hz r)
-
 end ProximityPrize.SubmissionBinaryLower.B6402MissedInterpolation
 end
 section
 set_option Elab.async false
-
-/-! Closed local grade sums for the normal-form basis, including the j≥2 tail. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402LocalMoments
 open B6401ContactKerD B6401QuotInterp B6402FilteredJets
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-
 def tri (n:ℕ):=(Finset.range n).biUnion fun a=> (Finset.range (n-a)).image fun b=> (a,b)
-
 private theorem even_sum (n:ℕ):(∑ i∈Finset.range n,2*i)=n*(n-1):=by
   rw [←Finset.mul_sum,mul_comm,Finset.sum_range_id_mul_two]
-
 private theorem cubic (n:ℕ):
     3*(∑ a∈Finset.range n, ∑ b∈Finset.range (n-a),2*b)+n=n^3:=by
   induction n with
@@ -194,7 +165,6 @@ private theorem cubic (n:ℕ):
     rw [Finset.sum_range_succ']
     simp only [Nat.add_sub_add_right,Nat.sub_zero,even_sum (n+1),Nat.add_sub_cancel]
     nlinarith only [ih]
-
 theorem tri_sum (n j:ℕ):
     (∑ p∈tri n,(j+2*p.2))=j*(n*(n+1)/2)+(n^3-n)/3:=by
   rw [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,show (tri n).card=n*(n+1)/2 from card_tri n,mul_comm _ j]
@@ -212,10 +182,8 @@ theorem tri_sum (n j:ℕ):
     obtain ⟨p,_,rfl⟩:=Finset.mem_image.mp huv
     obtain ⟨r,_,e⟩:=Finset.mem_image.mp hv
     exact h (Prod.mk.inj e).1.symm
-
 def basic (q n:ℕ):=q*(n*(n+1)/2)+(n^3-n)/3
 def high (q n k:ℕ):=n*(k*(q+2)+k*(k-1)/2)+k*(n*(n-1))
-
 theorem high_sum (q n endJ:ℕ):
     (∑ j∈Finset.Ico 2 endJ,∑ b∈Finset.range n,(q+j+2*b))=high q n (endJ-2):=by
   rw [Finset.sum_Ico_eq_sum_range]
@@ -223,14 +191,11 @@ theorem high_sum (q n endJ:ℕ):
   simp [high,Finset.sum_const,smul_eq_mul,←Finset.mul_sum,Finset.sum_range_id]
   <;> ring_nf
   rw [← Finset.mul_sum,Finset.sum_range_id]
-
 def localMoment (m s:ℕ):=
   ∑ q∈Finset.range (min (s+1) m),
     let n:=m-q
     basic q n+(if q+1≤ s then basic (q+1) n else 0) +
       (if q+2≤ s then high q n (s-q+1-2) else 0)
-
-/-- Decompose the local basis into the two triangular parts and rectangular higher-slope parts. -/
 theorem local_moment (m s:ℕ):(∑ i:LocalBasisIdx m s,localWeight i.1)=localMoment m s:=by
   rw [Finset.sum_coe_sort]
   unfold localBasisFinset localMoment
@@ -311,34 +276,25 @@ theorem local_moment (m s:ℕ):(∑ i:LocalBasisIdx m s,localWeight i.1)=localMo
       · split_ifs at h2 <;> [skip;simp at h2]
         simp only [Finset.mem_biUnion,Finset.mem_image] at h2;rcases h2 with ⟨_,_,_,_,rfl⟩;rfl
     exact hne (hq1.symm.trans hq2)
-
 end ProximityPrize.SubmissionBinaryLower.B6402LocalMoments
 end
 section
 set_option Elab.async false
-
--- merged module InterpolationPrice
 section Merged_InterpolationPrice
 set_option Elab.async false
-
-/-! Convert the actual extra row and column dimensions into the two
-charges used in the Table 4 inequalities. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402InterpolationPrice
 open B6401ContactKerD B6401QuotInterp B6402SeedCoordinates B6402PrimarySystem B6402QuotientSpace
 open B6402ExceptionalSystem B6402JointMissSystem B6402RegularSystem B6402QuotientDimension
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 def regularCost (J s m b:ℕ):=b*(J+s-2*m+1)+b*(b-1)
 def exceptionalCost (s b:ℕ):=2*b*(s+1)+3*b*(b-1)
-
 private theorem sum_charge (s b:ℕ):(∑ i∈Finset.range b,(s+3*i+1)*2)=exceptionalCost s b:=by
   calc _ = ∑ i∈Finset.range b,(2*(s+1)+3*(i*2)):=Finset.sum_congr rfl (fun i _=> by ring)
        _=_:=by
          rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,smul_eq_mul,←Finset.mul_sum,
            ←Finset.sum_mul,Finset.sum_range_id_mul_two];unfold exceptionalCost;ring
-
 theorem bad_price (J s T H b:ℕ) (hJ:2≤ J) (hT:H≤ T):
     (∑ i:Fin b,(testBox s J T H i).card) ≤
     (∑ i:Fin b,(auxBox s J T H 2 i).card)+exceptionalCost s b*(T+1+(J+16*b+2)*H):=by
@@ -354,7 +310,6 @@ theorem bad_price (J s T H b:ℕ) (hJ:2≤ J) (hT:H≤ T):
   have hsum:(∑ i:Fin b,(s+3*i.val+1)*2)=exceptionalCost s b:=
     (Fin.sum_univ_eq_sum_range (fun i=> (s+3*i+1)*2) b).trans (sum_charge s b)
   rwa [hsum] at hi
-
 theorem extra_price (R B:Type*) [Fintype R] [Fintype B] (s m b J T H:ℕ)
     (hJ:2≤ J) (hT:H≤ T) (hm:2*m≤ J+s) (hb:b≤ m):
     Fintype.card (Targets R B s m b J T H)≤Fintype.card (Columns B s J T H b (fun _=>2))+
@@ -365,35 +320,24 @@ theorem extra_price (R B:Type*) [Fintype R] [Fintype B] (s m b J T H:ℕ)
   have h:=Nat.mul_le_mul_left (Fintype.card B) (bad_price J s T H b hJ hT)
   rw [Nat.mul_add] at h
   unfold regularCost;omega
-
 end ProximityPrize.SubmissionBinaryLower.B6402InterpolationPrice
-
 end Merged_InterpolationPrice
-
--- merged module DimensionBudget
 section Merged_DimensionBudget
 set_option Elab.async false
-
-/-! Exact graded dimensions and a sufficient scalar budget for the
-combined regular and exceptional interpolation map. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402DimensionBudget
 open B6401ContactKerD B6401QuotInterp B6402QuotientSpace B6402PrimarySystem B6402Moments
 open B6402JointMissSystem B6402LocalMoments B6402InterpolationPrice
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 def gMoment (w W s:ℕ):=yWeightSumClosed w W s+globalSlope w W s
 noncomputable section
-
 def fmSumTo (f:ℕ→ℕ) (n:ℕ):ℕ:=
   Nat.rec 0 (fun k acc=> Nat.add acc (f k)) n
-
 theorem fmSum_eq (f:ℕ→ℕ) (n:ℕ): ∑ k∈Finset.range n,f k=fmSumTo f n:=by
   induction n with
   | zero=> rfl
   | succ n ih=> rw [Finset.sum_range_succ,ih];rfl
-
 theorem fm_cond_ite (a b x y:ℕ):
     (if a≤b then x else y)=cond (Nat.ble a b) x y:=by
   by_cases h:a≤b
@@ -404,8 +348,6 @@ theorem fm_cond_ite (a b x y:ℕ):
       · rfl
       · exact absurd (Nat.le_of_ble_eq_true e) h
     rw [this];rfl
-
--- varsKerDExact
 def fmE1 (wY W k r:ℕ):ℕ:=
   cond (Nat.ble (Nat.add (Nat.mul k (Nat.sub wY 1)) (Nat.mul r wY)) W)
     (Nat.sub
@@ -414,12 +356,10 @@ def fmE1 (wY W k r:ℕ):ℕ:=
       (Nat.div (Nat.mul (Nat.mul wY (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub wY 1)) (Nat.mul r wY))) (Nat.mul 2 wY)))
         (Nat.add (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub wY 1)) (Nat.mul r wY))) (Nat.mul 2 wY)) 1)) 2))
     0
-
 def fmE (wY W s:ℕ):ℕ:=
   fmSumTo (fun k=>
     Nat.add (cond (Nat.ble k s) (fmE1 wY W k 0) 0)
             (cond (Nat.ble (Nat.add k 1) s) (fmE1 wY W k 1) 0)) (Nat.add s 1)
-
 theorem fmE_eq (wY W s:ℕ):varsKerDExact wY W s=fmE wY W s:=by
   unfold varsKerDExact fmE
   rw [fmSum_eq]
@@ -427,32 +367,25 @@ theorem fmE_eq (wY W s:ℕ):varsKerDExact wY W s=fmE wY W s:=by
   simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add]
   simp only [fm_cond_ite,fmE1]
   rfl
-
 theorem fm_cond_ite_and (a b c d x:ℕ):
     (if a≤b∧c≤d then x else 0)=cond (Nat.ble a b) (cond (Nat.ble c d) x 0) 0:=by
   rw [← fm_cond_ite, ← fm_cond_ite]
   by_cases h1:a≤b <;> by_cases h2:c≤d <;> simp [h1,h2]
-
 theorem fm_min (a b:ℕ):min a b=cond (Nat.ble a b) a b:=by
   rw [← fm_cond_ite];by_cases h:a≤b <;> simp [h] <;> omega
-
--- yWeightSumClosed
 def fmYB (wY rem r:ℕ):ℕ:=
   Nat.add (Nat.mul r (Nat.sub (Nat.mul (Nat.add (Nat.div rem (Nat.mul 2 wY)) 1) (Nat.add (Nat.div rem 2) 1))
       (Nat.div (Nat.mul (Nat.mul wY (Nat.div rem (Nat.mul 2 wY))) (Nat.add (Nat.div rem (Nat.mul 2 wY)) 1)) 2)))
     (Nat.sub (Nat.mul (Nat.mul (Nat.div rem (Nat.mul 2 wY)) (Nat.add (Nat.div rem (Nat.mul 2 wY)) 1)) (Nat.add (Nat.div rem 2) 1))
       (Nat.div (Nat.mul (Nat.mul (Nat.mul wY (Nat.div rem (Nat.mul 2 wY))) (Nat.add (Nat.div rem (Nat.mul 2 wY)) 1))
         (Nat.add (Nat.mul 2 (Nat.div rem (Nat.mul 2 wY))) 1)) 3))
-
 def fmY1 (wY W k r:ℕ):ℕ:=
   cond (Nat.ble (Nat.add (Nat.mul k (Nat.sub wY 1)) (Nat.mul r wY)) W)
     (fmYB wY (Nat.sub W (Nat.add (Nat.mul k (Nat.sub wY 1)) (Nat.mul r wY))) r) 0
-
 def fmY (wY W s:ℕ):ℕ:=
   fmSumTo (fun k=>
     Nat.add (cond (Nat.ble k s) (fmY1 wY W k 0) 0)
             (cond (Nat.ble (Nat.add k 1) s) (fmY1 wY W k 1) 0)) (Nat.add s 1)
-
 theorem fmY_eq (wY W s:ℕ):yWeightSumClosed wY W s=fmY wY W s:=by
   unfold yWeightSumClosed fmY
   rw [fmSum_eq]
@@ -460,20 +393,16 @@ theorem fmY_eq (wY W s:ℕ):yWeightSumClosed wY W s=fmY wY W s:=by
   simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add]
   simp only [fm_cond_ite,fmY1,fmYB,yWeightSumBlock]
   rfl
-
--- globalSlope
 def fmS1 (w W k r:ℕ):ℕ:=
   cond (Nat.ble (Nat.add (Nat.mul k (Nat.sub w 1)) (Nat.mul r w)) W)
     (Nat.mul k (Nat.sub (Nat.mul (Nat.add (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub w 1)) (Nat.mul r w))) (Nat.mul 2 w)) 1)
         (Nat.add (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub w 1)) (Nat.mul r w))) 2) 1))
       (Nat.div (Nat.mul (Nat.mul w (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub w 1)) (Nat.mul r w))) (Nat.mul 2 w)))
         (Nat.add (Nat.div (Nat.sub W (Nat.add (Nat.mul k (Nat.sub w 1)) (Nat.mul r w))) (Nat.mul 2 w)) 1)) 2))) 0
-
 def fmS (w W s:ℕ):ℕ:=
   fmSumTo (fun k=>
     Nat.add (cond (Nat.ble k s) (fmS1 w W k 0) 0)
             (cond (Nat.ble (Nat.add k 1) s) (fmS1 w W k 1) 0)) (Nat.add s 1)
-
 theorem fmS_eq (w W s:ℕ):globalSlope w W s=fmS w W s:=by
   unfold B6402Moments.globalSlope fmS
   rw [fmSum_eq]
@@ -481,60 +410,45 @@ theorem fmS_eq (w W s:ℕ):globalSlope w W s=fmS w W s:=by
   simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add]
   simp only [fm_cond_ite_and,fm_cond_ite,fmS1]
   rfl
-
 def fmG (w W s:ℕ):ℕ:=Nat.add (fmY w W s) (fmS w W s)
-
 theorem fmG_eq (w W s:ℕ):gMoment w W s=fmG w W s:=by
   unfold gMoment fmG
   rw [fmY_eq,fmS_eq];rfl
-
--- rankKerD
 def fmR (m s:ℕ):ℕ:=
   fmSumTo (fun q=>
     Nat.add (Nat.add (Nat.div (Nat.mul (Nat.sub m q) (Nat.add (Nat.sub m q) 1)) 2)
       (cond (Nat.ble (Nat.add q 1) s) (Nat.div (Nat.mul (Nat.sub m q) (Nat.add (Nat.sub m q) 1)) 2) 0))
       (cond (Nat.ble (Nat.add q 2) s) (Nat.mul (Nat.sub (Nat.sub s 1) q) (Nat.sub m q)) 0))
     (cond (Nat.ble (Nat.add s 1) m) (Nat.add s 1) m)
-
 theorem fmR_eq (m s:ℕ):rankKerD m s=fmR m s:=by
   unfold rankKerD fmR
   rw [fm_min,fmSum_eq]
   simp only [fm_cond_ite]
   rfl
-
--- localMoment
 def fmBasic (q n:ℕ):ℕ:=
   Nat.add (Nat.mul q (Nat.div (Nat.mul n (Nat.add n 1)) 2)) (Nat.div (Nat.sub (Nat.mul (Nat.mul n n) n) n) 3)
 def fmHigh (q n k:ℕ):ℕ:=
   Nat.add (Nat.mul n (Nat.add (Nat.mul k (Nat.add q 2)) (Nat.div (Nat.mul k (Nat.sub k 1)) 2)))
     (Nat.mul k (Nat.mul n (Nat.sub n 1)))
-
 def fmL (m s:ℕ):ℕ:=
   fmSumTo (fun q=>
     Nat.add (Nat.add (fmBasic q (Nat.sub m q))
       (cond (Nat.ble (Nat.add q 1) s) (fmBasic (Nat.add q 1) (Nat.sub m q)) 0))
       (cond (Nat.ble (Nat.add q 2) s) (fmHigh q (Nat.sub m q) (Nat.sub (Nat.add (Nat.sub s q) 1) 2)) 0))
     (cond (Nat.ble (Nat.add s 1) m) (Nat.add s 1) m)
-
 theorem fmL_eq (m s:ℕ):localMoment m s=fmL m s:=by
   unfold localMoment fmL
   rw [fm_min,fmSum_eq]
   simp only [fm_cond_ite,basic,high,fmBasic,fmHigh,pow_succ,pow_zero,one_mul]
   rfl
-
 theorem fm_bridgeRL (m s A B:ℕ) (hA:fmR m s=A) (hB:fmL m s=B):
     rankKerD m s=A∧localMoment m s=B:=by
   rw [fmR_eq,fmL_eq];exact ⟨hA,hB⟩
-
--- varsKerDUpperQ at a natural-number argument, scaled by 8 * wY
-
 end
-
 def sourceSize (w W s q T:ℕ):ℤ:=
   (varsKerDExact w W s:ℤ)*(T+1)-(q:ℤ)*gMoment w W s
 def localSize (m s q T:ℕ):ℤ:=
   (rankKerD m s:ℤ)*(T+1)-(q:ℤ)*localMoment m s
-
 theorem sourceSize_eq (w W s q T:ℕ) (hw:1< w) (cap:q*(W/(w-1))≤ T+1):
     (Fintype.card (Slots w W s q T):ℤ)=sourceSize w W s q T:=by
   have h:=global_dim w W s q T hw cap
@@ -544,7 +458,6 @@ theorem sourceSize_eq (w W s q T:ℕ) (hw:1< w) (cap:q*(W/(w-1))≤ T+1):
   unfold sourceSize gMoment
   push_cast
   linarith only [he]
-
 theorem localSize_eq (m s q T:ℕ) (cap:q*(s+2*m)≤ T+1):
     (Fintype.card (Seeds m s q T):ℤ)=localSize m s q T:=by
   have h:=local_dim m s q T cap
@@ -553,7 +466,6 @@ theorem localSize_eq (m s q T:ℕ) (cap:q*(s+2*m)≤ T+1):
   push_cast at he
   unfold localSize
   linarith only [he]
-
 theorem surplus {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
     (w W WF s q T H m2 b J:ℕ) (m k:I→ℕ) (hw:1< w) (hT:H≤ T)
     (hc:q*(W/(w-1))≤ T-H+1) (hl: ∀ i,q*(s+2*m i)≤ T-H+1)
@@ -582,40 +494,29 @@ theorem surplus {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
   push_cast at hi ⊢
   push_cast at budget
   linarith only [hi,budget]
-
 end ProximityPrize.SubmissionBinaryLower.B6402DimensionBudget
-
 end Merged_DimensionBudget
-
--- merged module ProfileCosts
 section Merged_ProfileCosts
 set_option Elab.async false
-
-/-! Replace individual local orders by the four Table 4 bins and their
-total order above three, including the seed-degree terms in the local cost. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402ProfileCosts
 open B6401ContactKerD B6401QuotInterp B6402FilteredJets B6402Moments
 open B6402LocalMoments B6402DimensionBudget
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 theorem moment_mono {m n:ℕ} (hm:m≤ n) (s:ℕ):localMoment m s≤ localMoment n s:=by
   rw [←local_moment,←local_moment,Finset.sum_coe_sort,Finset.sum_coe_sort]
   apply Finset.sum_le_sum_of_subset
   rintro ⟨u,j,a,b⟩ h
   have hi:=(mem_localBasisFinset_iff m s u j a b).mp h
   exact (mem_localBasisFinset_iff n s u j a b).mpr ⟨hi.1,by omega,hi.2.2⟩
-
 def fee (m s q T H k:ℕ):ℤ:=localSize m s q T-localSize (m-k) (s-1) q (T-H)
 def inc (m s T:ℕ):ℤ:=(rankKerD (m-2) (s-1)-rankKerD (m-3) (s-1):ℕ)*(T+1:ℤ)
-
 theorem fee_formula (m s q T H k:ℕ) (ht:H≤ T):
     fee m s q T H k =
      ((rankKerD m s:ℤ)-rankKerD (m-k) (s-1))*(T+1)+(H:ℤ)*rankKerD (m-k) (s-1)-
       (q:ℤ)*((localMoment m s:ℤ)-localMoment (m-k) (s-1)):=by
   unfold fee localSize;rw [Nat.cast_sub ht];ring
-
 theorem tail (m s q T H k:ℕ) (ht:H≤ T) (hk:3≤ k):
     fee m s q T H k≤fee m s q T H 3+(k-3:ℕ)*inc m s T:=by
   let R (i:ℕ):=rankKerD (m-i) (s-1)
@@ -637,39 +538,27 @@ theorem tail (m s q T H k:ℕ) (ht:H≤ T) (hk:3≤ k):
   nlinarith only [mul_le_mul_of_nonneg_right hb hT,
     mul_le_mul_of_nonneg_left rle (Int.natCast_nonneg H),
     mul_le_mul_of_nonneg_left ml (Int.natCast_nonneg q)]
-
 end ProximityPrize.SubmissionBinaryLower.B6402ProfileCosts
-
 end Merged_ProfileCosts
-
--- merged module OrderProfile
 section Merged_OrderProfile
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6402OrderProfile
 open B6402ProfileCosts
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 variable {I:Type*} [Fintype I]
-
 noncomputable def count (k:I→ℕ) (j:ℕ):ℕ:=
   (Finset.univ.filter fun i=> min (k i) 3=j).card
 def primaryOrder (m b k:ℕ):=if k=2 then m else m-b
-
 end ProximityPrize.SubmissionBinaryLower.B6402OrderProfile
-
 end Merged_OrderProfile
 end
 section
 set_option Elab.async false
-
--- merged module MixedRegularSource6407
 section Merged_MixedRegularSource6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402MixedDegree B6402SeedCoordinates B6402QuotientSpace B6402PrimarySystem
 open B6407HomogeneousShear
@@ -677,13 +566,10 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 5000
-
 section Map
 variable {A B:Type*} [CommRing A] [CommRing B]
-
 noncomputable def mapCPoly (f:A→+*B):ContactPoly A→+*ContactPoly B:=
   mapRingHom (mapRingHom (mapRingHom f))
-
 theorem mapCPoly_contact (f:A→+*B) (P:ContactPoly A):
     mapCPoly f (contactDeriv P)=contactDeriv (mapCPoly f P):=by
   apply Polynomial.ext
@@ -701,26 +587,16 @@ theorem mapCPoly_contact (f:A→+*B) (P:ContactPoly A):
     rw [←coeff_map,Polynomial.map_mul]
     congr 2
     simp
-
 end Map
-
 section Seed
 variable {K:Type} [Field K] [CharP K 2]
-
 noncomputable abbrev constLift:ContactPoly K→+*ContactPoly (Polynomial K):=mapCPoly Polynomial.C
-
 end Seed
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 end Merged_MixedRegularSource6407
-
--- merged module MixedRegularTests6407
 section Merged_MixedRegularTests6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
 open P64Found P64LineOrder
@@ -728,22 +604,15 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 variable {K:Type} [Field K] [CharP K 2]
-
 variable {w W s:ℕ}
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 end Merged_MixedRegularTests6407
 end
 section
 set_option Elab.async false
-
--- merged module ExteriorLowList6407
 section Merged_ExteriorLowList6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402PrimarySystem B6402FibreSlice B6407HomogeneousShear B6407ScaledShearPullback
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -752,12 +621,9 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 variable {L:Type} [Field L] [CharP L 2] {E:Type*} [Fintype E]
-
 def nodes (ι:K→+*L) (ξ:E↪L) (apart: ∀ i j,ι (BinaryIRSProfile.domain i)≠ξ j):(I⊕E)↪L where
   toFun:=Sum.elim (fun i=> ι (BinaryIRSProfile.domain i)) ξ
   inj':=by
@@ -767,15 +633,10 @@ def nodes (ι:K→+*L) (ξ:E↪L) (apart: ∀ i j,ι (BinaryIRSProfile.domain i)
     · exact (apart i j e).elim
     · exact (apart j i e.symm).elim
     · exact congrArg Sum.inr (ξ.injective e)
-
 def ordinates (ι:K→+*L) (u:I→ K) (v:E→ L):I⊕E→ L:=
   Sum.elim (fun i=> ι (u i)) v
-
 def orderKinds:I⊕E→ℕ:=Sum.elim (fun _=> 2) (fun _=> 1)
 def fibrePowers:I⊕E→ℕ:=Sum.elim (fun _=> 4) (fun _=> 2)
-
-/-- The local data required over the extension field. The Laurent/common-site
-construction supplies these hypotheses separately. -/
 structure ExteriorSitesAt (ι:K→+*L) (u:I→ K) (F₀:ContactPoly K) (ξ:E↪L) (v:E→ L)
     (WF:ℕ) where
   apart: ∀ i j,ι (BinaryIRSProfile.domain i)≠ξ j
@@ -789,17 +650,11 @@ structure ExteriorSitesAt (ι:K→+*L) (u:I→ K) (F₀:ContactPoly K) (ξ:E↪L
   shape: ∀ i,ordinateHom (nodes ι ξ apart i) (C (ordinates ι u v i))
     ((constLift (mapCPoly ι F₀)).coeff 1)=monomial (fibrePowers i) (C (c i))
   cne: ∀ i,c i≠0
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-
 end Merged_ExteriorLowList6407
-
--- merged module ExteriorContactTransport6407
 section Merged_ExteriorContactTransport6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6402PrimarySystem B6402FibreSlice
 open B6407MixedRegular
 open scoped BigOperators Classical
@@ -807,38 +662,28 @@ set_option autoImplicit false
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K L:Type} [Field K] [Field L] [CharP K 2] [CharP L 2]
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 end Merged_ExteriorContactTransport6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders
 open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
-
 section Finite
 variable {K:Type*} [Field K] [CharP K 2]
-
 def OrdinaryOrder (P:BiPoly K) (m:ℕ):Prop:=
   ∀ i j,i+j< m→(P.coeff j).coeff i=0
-
 noncomputable def blow:BiPoly K→+*BiPoly K:=
   compRingHom (C (X:K[X])*X)
-
 theorem blow_coeff (P:BiPoly K) (j:ℕ):((blow P).coeff j)=(X:K[X])^j*P.coeff j:=by
   change (P.comp (C (X:K[X])*X)).coeff j=_
   rw [comp_C_mul_X_coeff,mul_comm]
-
 theorem blow_divisible (P:BiPoly K) (m:ℕ) (order:OrdinaryOrder P m):
     C (X:K[X])^m∣blow P:=by
   rw [←map_pow,C_dvd_iff_dvd_coeff]
@@ -850,11 +695,8 @@ theorem blow_divisible (P:BiPoly K) (m:ℕ) (order:OrdinaryOrder P m):
       (fun i hi=> order i j (by omega))
     rw [show m=j+(m-j) by omega,pow_add]
     exact mul_dvd_mul dvd_rfl small
-
 noncomputable def corrected (f h:BiPoly K):BiPoly K:=
   C (X:K[X])*f+X*h
-
-/-- On the spatial fibre the correction has the nonzero term of degree five. -/
 theorem corrected_exact_five (f h:BiPoly K) (a:K) (ne:a≠0)
     (regular:h.map (evalRingHom 0)=monomial 4 a)
     (order:OrdinaryOrder (corrected f h) 5):
@@ -870,7 +712,6 @@ theorem corrected_exact_five (f h:BiPoly K) (a:K) (ne:a≠0)
   simp only [coeff_map,coe_evalRingHom,coeff_monomial_same] at c
   rw [←coeff_zero_eq_eval_zero,fail 0 5 (by decide)] at c
   exact ne c.symm
-
 private theorem taylor_remainder (P:K[X]) (x:K):
     X^2∣taylor x P-C (P.eval x)+X*(taylor x P).derivative:=by
   rw [X_pow_dvd_iff]
@@ -883,9 +724,6 @@ private theorem taylor_remainder (P:K[X]) (x:K):
       simp
     rw [e]
     simp [CharTwo.add_self_eq_zero]
-
-/-- Evaluation along the Taylor graph after substitution of the first
-coefficient. The input ordinate y is the actual fit value. -/
 theorem shifted_eval (P:K[X]) (p:BiPoly K) (x y:K):
     (shiftBi x y p).eval (taylor x P-C y)=taylor x (p.eval P):=by
   unfold shiftBi
@@ -895,7 +733,6 @@ theorem shifted_eval (P:K[X]) (p:BiPoly K) (x y:K):
   simp only [taylor_apply]
   have eq:=Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (p:=p) P
   simpa only [coe_compRingHom,add_comm] using eq
-
 theorem chart_witness {f h:BiPoly K} (P:K[X]) (x y:K)
     (fit:P.eval x=y) (root:f.eval P=h.eval P*P.derivative)
     (ho:OrdinaryOrder (shiftBi x y h) 3)
@@ -942,8 +779,6 @@ theorem chart_witness {f h:BiPoly K} (P:K[X]) (x y:K)
       rw [s1,show j+3=3+j by omega,pow_add] at z
       exact (mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)).mp z
     exact ⟨h,by rw [wv];exact dvd_mul_of_dvd_left h _⟩
-
 end Finite
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

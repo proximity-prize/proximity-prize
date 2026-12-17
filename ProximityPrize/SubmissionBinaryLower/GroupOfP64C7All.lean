@@ -5,23 +5,11 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfScalarSecant6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module P64C6Counts
 section Merged_P64C6Counts
 set_option Elab.async false
-
-/-!
-# Closed counts for the flat interpolation equations
-
-All sums are proved symbolically. No finite box is enumerated by the kernel.
-Multiplying by six keeps the exact formula and its upper bound integral.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Counts
-
 open P64C6Boxes
-
 theorem six_card_conditions (s q e:ℕ) (he:q*s≤e):
     6*((conditions s q e).card:ℤ) =
       3*s*(s+1)*(e+1) - q*s*(s - 1)*(s+1):=by
@@ -37,12 +25,9 @@ theorem six_card_conditions (s q e:ℕ) (he:q*s≤e):
     ring
   rw [Finset.sum_congr rfl ht,P64Interp.six_mul_sum_range]
   ring
-
-/-- Six times the upper bound for the number of conditions after local cofactors. -/
 def netUpper6 (s q d μ e:ℕ):ℤ:=
   6*μ*s*e+3*((d:ℤ) - q*μ)*s^2 +
     6*μ*s+3*d*s+3*d*μ^2+3*q*s*μ^2
-
 theorem net_count_le (s q d μ e:ℕ) (hμ:μ≤s) (he:q*s+d≤e):
     6*((conditions s q e).card:ℤ) -
       6*((conditions (s - μ) q (e - d)).card:ℤ)≤netUpper6 s q d μ e:=by
@@ -64,33 +49,17 @@ theorem net_count_le (s q d μ e:ℕ) (hμ:μ≤s) (he:q*s+d≤e):
       (μ:ℤ)*(μ - 1)*(3*(e+1)+q*(μ+1)):=by positivity
   apply le_of_sub_nonneg
   convert hn using 1 <;> unfold netUpper6 <;> ring
-
 end P64C6Counts
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Counts
-
--- merged module P64C6Auxiliary
 section Merged_P64C6Auxiliary
 set_option Elab.async false
-
-/-!
-# Constructing a flat auxiliary with the required degree caps
-
-The exact coefficient boxes instantiate the kernel. The returned cofactors
-are in the original coordinates, using the kernel's additive convention.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Auxiliary
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Boxes P64C6Weights
   P64C6Flat P64C6Counts
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 theorem exists_auxiliary (R:Tri) (hR:R≠0) (D W q e h d:ℕ)
     (hRw:WtLE 0 q 1 d R) (hde:d≤e)
     (x:ι→F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (s:ι→ℕ)
@@ -149,34 +118,18 @@ theorem exists_auxiliary (R:Tri) (hR:R≠0) (D W q e h d:ℕ)
   intro a b hab
   rw [heq]
   exact hh a b hab
-
 end P64C6Auxiliary
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Auxiliary
-
--- merged module P64C6Finite
 section Merged_P64C6Finite
 set_option Elab.async false
-
-/-!
-# Finite Stepanov bound from the coefficient-count inequality
-
-This theorem constructs the auxiliary internally. Its remaining numerical
-hypotheses are the strict dimension inequality and the forced-order inequalities.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Finite
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Degree P64C6Boxes
   P64C6Weights P64C6Auxiliary BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 lemma coefficient_parameter_degree (R:Tri) (q e:ℕ) (hR:WtLE 0 q 1 e R) (j a:ℕ):
     ((R.coeff j).coeff a).natDegree≤e:=by
   apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
@@ -184,8 +137,6 @@ lemma coefficient_parameter_degree (R:Tri) (q e:ℕ) (hR:WtLE 0 q 1 e R) (j a:�
   by_contra hn
   have h:=hR a j l hn
   omega
-
-/-- The nonzero derivative along a bad curve pays for all its line-order defects. -/
 theorem normal_defect_nonneg (R:Tri) (P:F[X]) (z:F) (D w:ℕ)
     (hR:wd R D≤w) (hP:P.natDegree≤D) (hs:derivativeAlong R P z≠0)
     (ω:ι ↪ F) (y:ι→F[X]) (A:Finset ι) (μ:ι→ℕ)
@@ -206,9 +157,7 @@ theorem normal_defect_nonneg (R:Tri) (P:F[X]) (z:F) (D w:ℕ)
   have hn': ∑ i∈A,((μ i - 1:ℕ):ℤ)≤(derivativeAlong R P z).natDegree:=by
     exact_mod_cast hn
   omega
-
 variable [Fintype ι]
-
 theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     (D w W q e d m:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R) (hde:d≤e)
     (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (s:ι→ℕ)
@@ -233,37 +182,22 @@ theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     (fun _ _ i _=> ordGE_lineOrd R (ω i) (y i))
     (fun _ _ i _=> hflat i) hmatch hb
   exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_right d (by omega)) _)
-
 end P64C6Finite
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Finite
 end
 section
 set_option Elab.async false
-
-/-!
-# The finite count for a residual auxiliary
-
-Matched points contribute their usual flow orders. The missing point adds
-the residual order, and the resultant pays for the resulting vanishing.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Step
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Count P64C6Line
   P64C6Finite P64C6Boxes P64C7Auxiliary P64C7Residual BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
     (hH:H≠0) (hsmall:H.natDegree < R.natDegree)
     (D w W d e m s:ℕ) (hRw:wd R D≤w) (hHw:wd H D≤W)
@@ -313,7 +247,6 @@ theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
     simp only [orders,if_true]
     have hh:=hb z hz ρ hρ
     nlinarith
-
 theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     (D w W q e d m s ν:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (ω:ι ↪ F) (y:ι→F[X]) (i:ι) (hy:(y i).natDegree≤q)
@@ -345,29 +278,16 @@ theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     ω y (fun j=> lineOrd R (ω j) (y j)) i hflat S P A r hP hcurve hderiv hr hμ
     (fun _ _ j _=> ordGE_lineOrd R (ω j) (y j)) hmatch hmiss hb
   exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_right d (by omega)) _)
-
 end P64C7Step
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
--- merged module P64C6Scale
 section Merged_P64C6Scale
 set_option Elab.async false
-
-/-!
-# Integer scaling for the auxiliary count
-
-These lemmas separate the leading quadratic term from the finite lower-order
-costs. They also allow zero line weights, used for a single-line application.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Scale
-
 open P64C6Boxes P64C6Counts
-
 theorem net_count_le_all (s q d μ e:ℕ) (he:q*s+d≤e):
     6*((conditions s q e).card:ℤ) -
       6*((conditions (s - μ) q (e - d)).card:ℤ)≤netUpper6 s q d μ e:=by
@@ -386,23 +306,17 @@ theorem net_count_le_all (s q d μ e:ℕ) (he:q*s+d≤e):
       (6*s*e+3*d*(μ+s)+3*q*s*μ+6*s):=
     mul_nonneg (sub_nonneg.mpr (by exact_mod_cast hsm)) (by positivity)
   convert hp using 1 <;> unfold netUpper6 <;> ring
-
 def quadraticCost (q d E σ μ:ℕ):ℤ:=
   6*μ*σ*E+3*((d:ℤ) - q*μ)*σ^2
-
 def linearCost (q d σ μ:ℕ):ℕ:=
   6*μ*σ+3*d*σ+3*q*σ*μ^2
-
 def constantCost (d μ:ℕ):ℕ:=3*d*μ^2
-
 theorem netUpper6_scaled (T q d E σ μ:ℕ):
     netUpper6 (T*σ) q d μ (T*E) =
       (T:ℤ)^2*quadraticCost q d E σ μ+T*linearCost q d σ μ+constantCost d μ:=by
   unfold netUpper6 quadraticCost linearCost constantCost
   push_cast
   ring
-
-/-- An integral positive leading gap dominates every fixed linear and constant cost. -/
 theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A < L):
     ∃ T:ℕ,T₀≤T∧0 < T ∧
       (T:ℤ)^2*A+T*B+C < (T:ℤ)^2*L:=by
@@ -420,8 +334,6 @@ theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A < L):
   calc (T:ℤ)^2*A+T*B+C < T^2*A+T^2:=by linarith
     _=T^2*(A+1):=by ring
     _≤T^2*L:=mul_le_mul_of_nonneg_left hlead (sq_nonneg _)
-
-/-- A positive leading dimension surplus gives arbitrarily large valid integral scales. -/
 theorem exists_dimension_scale {ι:Type*} [Fintype ι]
     (D q d h U E T₀:ℕ) (σ μ:ι→ℕ) (hU:0 < U) (hE:0 < E)
     (hσ: ∀ i,q*σ i < E)
@@ -481,29 +393,15 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
         ∑ i,((conditions (T*σ i - μ i) q (T*E - d)).card:ℤ):=by
     linarith
   exact_mod_cast hx
-
 end P64C6Scale
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Scale
-
--- merged module P64C6Bessel
 section Merged_P64C6Bessel
 set_option Elab.async false
-
-/-!
-# An integral weighted order bound
-
-Clearing denominators in the line weights and forced orders turns the final
-comparison into a finite integer contradiction. No analytic limit is needed.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Bessel
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Finite P64C6Scale
   BCHKSSubstitutionVanish
-
 lemma scaled_forcing (n b:ℤ) (C T a ρ:ℕ) (hn:0≤n) (hb:0 < b)
     (hC:0 < C) (hT:0 < T) (ha:2*(a:ℤ)*n≤C*b) (hρ:ρ < T*a):
     2*(ρ:ℤ)*n < T*C*b:=by
@@ -515,19 +413,13 @@ lemma scaled_forcing (n b:ℤ) (C T a ρ:ℕ) (hn:0≤n) (hb:0 < b)
   have hm:=mul_lt_mul_of_pos_right hρ' (show 0 < 2*n by positivity)
   have hl:=mul_le_mul_of_nonneg_left ha (Nat.cast_nonneg T)
   nlinarith
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 noncomputable def normalDefect (R:Tri) (ω:ι ↪ F) (y:ι→F[X])
     (A:Finset ι) (w D:ℕ):ℤ:=
   (w:ℤ) - D - ∑ i∈A,((lineOrd R (ω i) (y i) - 1:ℕ):ℤ)
-
 def bias (σ:ι→ℕ) (A:Finset ι) (U:ℕ):ℤ:=(∑ i∈A,(σ i:ℤ)) - U
-
-/-- Integer weights whose order slopes fit the biases have bounded total weight. -/
 theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     (D w q d U E C:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (σ:ι→ℕ)
@@ -592,43 +484,26 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     rw [heq]
     exact scaled_forcing (normalDefect R ω y (A z) w D) (bias σ (A z) U)
       C T (a z) ρ (hN z hz) (hb z hz) hC hT (hslope z hz) hρ
-
 end P64C6Bessel
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Bessel
 end
 section
 set_option Elab.async false
-
--- merged module P64C7Scale
 section Merged_P64C7Scale
 set_option Elab.async false
-
-/-!
-# Integral scaling of the residual auxiliary dimension
-
-The local rank bound has an explicit quadratic leading term and a linear
-remainder. A positive leading surplus supplies arbitrarily large valid scales.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Scale
-
 open P64C6Boxes
-
 def quadraticCost (h q d μ E σ:ℕ):ℕ:=
   σ*(h - μ)*E+(d - q*μ)*σ*σ
-
 def linearCost (h q μ ν E σ:ℕ):ℕ:=
   σ*(h+q*μ*ν+q*μ*μ)+μ*μ*E
-
 theorem upper_scaled (T h q d μ ν E σ:ℕ):
     P64C7Counts.upper (T*σ) h q d μ ν (T*E) =
       T^2*quadraticCost h q d μ E σ+T*linearCost h q μ ν E σ:=by
   unfold P64C7Counts.upper quadraticCost linearCost
   ring
-
 theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
     (hU:0 < U) (hE:0 < E) (hσ:0 < σ)
     (hlead:quadraticCost h q d μ E σ < h*U*E):
@@ -667,34 +542,18 @@ theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
       (auxiliary D (T*U) q (T*E) h).card:=by
     exact_mod_cast auxiliary_lower D (T*U) q (T*E) h
   exact_mod_cast hnum.trans_le hl
-
 end P64C7Scale
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Scale
-
--- merged module P64C7Bessel
 section Merged_P64C7Bessel
 set_option Elab.async false
-
-/-!
-# An integral weighted order bound for residual auxiliaries
-
-The denominator-clearing constant is symbolic. Arbitrarily large integral
-scales remove the fixed resultant cost by a finite contradiction.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Bessel
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Finite P64C6Bessel
   P64C7Scale BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     (D w q d U E σ C ν:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (ω:ι ↪ F) (y:ι→F[X]) (i:ι) (hy:(y i).natDegree≤q)
@@ -756,36 +615,19 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     exact scaled_forcing (normalDefect R ω y (A z) w D) ((σ:ℤ) - U)
       C T (a z) ρ (hN z hz) (sub_pos.mpr (by exact_mod_cast hσU))
       hC hT (hslope z hz) hρ
-
 end P64C7Bessel
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Bessel
-
--- merged module P64C7Slice
 section Merged_P64C7Slice
 set_option Elab.async false
-
-/-!
-# The local slice at an irreducible factor
-
-The slice is nonzero at every horizontal coordinate. Removing its lowest
-power of the vertical variable gives the hypotheses used by DLT.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Slice
-
 open Polynomial P64LineOrder P64C7Auxiliary
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 theorem exists_slice (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (x:F) (y:F[X]):
     ∃ (ν:ℕ) (R'':Polynomial (Polynomial F)),ν≤R.natDegree ∧
@@ -808,44 +650,26 @@ theorem exists_slice (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     have he:=congrArg (fun G:Polynomial (Polynomial F)=> G.coeff Q.natTrailingDegree) hR''
     simp only [Polynomial.coeff_X_pow_mul',le_refl,if_true,Nat.sub_self] at he
     rwa [← he]
-
 end P64C7Slice
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Slice
-
--- merged module P64C7Parameters
 section Merged_P64C7Parameters
 set_option Elab.async false
-
-/-!
-# Integer choices for the two single-line bounds
-
-Using `d` in place of `d-q*mu` absorbs rounding and includes the zero-defect
-case. Each side costs at most `5*C*h^2*d` after clearing `2*N` denominators.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Parameters
-
 def negativeParameter (h d μ:ℕ):ℕ:=4*h*d/μ+1
-
 def positiveParameter (h q d μ:ℕ):ℕ:=2*h*d/(h - μ)+2*q*h+1
-
 lemma negative_above (h d μ:ℕ) (hμ:0 < μ):
     4*h*d < μ*negativeParameter h d μ:=by
   exact Nat.lt_mul_div_succ _ hμ
-
 lemma positive_above (h q d μ:ℕ) (hμ:μ < h):
     2*h*d < (h - μ)*positiveParameter h q d μ:=by
   have hh:=Nat.lt_mul_div_succ (2*h*d) (Nat.sub_pos_of_lt hμ)
   exact hh.trans_le (Nat.mul_le_mul_left _ (by unfold positiveParameter;omega))
-
 lemma positive_weight (h q d μ:ℕ):q*(2*h) < positiveParameter h q d μ:=by
   calc q*(2*h)=2*q*h:=by ring
     _≤2*h*d/(h - μ)+2*q*h:=Nat.le_add_left _ _
     _ < positiveParameter h q d μ:=Nat.lt_succ_self _
-
 theorem negative_leading (h q d μ:ℕ) (hh:0 < h) (hμ:0 < μ) (hμh:μ≤h):
     P64C7Scale.quadraticCost h q d μ (negativeParameter h d μ) (2*h) <
       h*(2*h - μ)*negativeParameter h d μ:=by
@@ -862,7 +686,6 @@ theorem negative_leading (h q d μ:ℕ) (hh:0 < h) (hμ:0 < μ) (hμh:μ≤h):
   have heh:=Nat.mul_lt_mul_of_pos_left he hh
   have hqh:=Nat.mul_le_mul_left (4*h*h) hq
   nlinarith
-
 theorem positive_leading (h q d μ:ℕ) (hh:0 < h) (hμ:μ < h):
     P64C6Scale.quadraticCost q d (positiveParameter h q d μ) (2*h) μ <
       6*(h:ℤ)*(h+μ)*positiveParameter h q d μ:=by
@@ -875,7 +698,6 @@ theorem positive_leading (h q d μ:ℕ) (hh:0 < h) (hμ:μ < h):
   push_cast
   have hp:(0:ℤ)≤12*h^2*q*μ:=by positivity
   nlinarith
-
 theorem negative_numerical (h d μ:ℕ) (hμh:μ≤h) (hd:1≤d):
     μ*negativeParameter h d μ≤5*h*d:=by
   have he:=Nat.mul_div_le (4*h*d) μ
@@ -883,7 +705,6 @@ theorem negative_numerical (h d μ:ℕ) (hμh:μ≤h) (hd:1≤d):
   unfold negativeParameter
   rw [Nat.mul_add,Nat.mul_one]
   nlinarith only [he,hm,hμh]
-
 theorem positive_numerical (h q d μ:ℕ) (hqh:q*h≤d) (hd:1≤d):
     (h - μ)*positiveParameter h q d μ≤5*h*d:=by
   have he:=Nat.mul_div_le (2*h*d) (h - μ)
@@ -892,34 +713,18 @@ theorem positive_numerical (h q d μ:ℕ) (hqh:q*h≤d) (hd:1≤d):
   have hd':=Nat.mul_le_mul_left h hd
   unfold positiveParameter
   nlinarith
-
 end P64C7Parameters
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Parameters
-
--- merged module P64C7SingleLine
 section Merged_P64C7SingleLine
 set_option Elab.async false
-
-/-!
-# The two single-line weighted estimates
-
-Matched curves use the flat auxiliary and missing curves use the residual
-auxiliary. The weights clear `2*N` symbolically, including all rounding costs.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7SingleLine
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Bessel
   P64C7Parameters BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 theorem missing_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D w q d C:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -960,7 +765,6 @@ theorem missing_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     have ht:=mul_le_mul_of_nonneg_right (hτ z hz) (show 0≤(μ:ℤ)^2 by positivity)
     push_cast
     nlinarith only [ht]
-
 theorem matched_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D w q d C:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1029,38 +833,21 @@ theorem matched_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
       (show 0≤((h - μ:ℕ):ℤ)^2 by positivity)
     push_cast
     nlinarith only [ht]
-
 end P64C7SingleLine
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7SingleLine
-
--- merged module P64C7Aggregate
 section Merged_P64C7Aggregate
 set_option Elab.async false
-
-/-!
-# Summing the single-line estimates
-
-The mass is the sum of squared deviations of line orders from agreement.
-Matched and missing curves partition each single-line contribution.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Aggregate
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Bessel
   P64C7SingleLine BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 noncomputable def mass (h:ℕ) (μ:ι→ℕ) (A:Finset ι):ℕ:=by
   classical
   exact ∑ i,if i∈A then (h - μ i)^2 else μ i^2
-
 theorem weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D w q d C:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1111,8 +898,6 @@ theorem weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   rw [Finset.sum_comm]
   calc _ ≤ ∑ _:ι,10*C*R.natDegree^2*d:=Finset.sum_le_sum (fun i _=> hline i)
     _=_:=by simp;ring
-
-/-- A matched nonfull line makes the normal defect strictly positive. -/
 theorem positive_defect (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D w q d:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d)
     (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1142,30 +927,15 @@ theorem positive_defect (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     nlinarith
   · have hm:=mul_nonpos_of_nonneg_of_nonpos (show 0≤2*(M:ℤ) by positivity) hn'
     omega
-
 end P64C7Aggregate
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Aggregate
-
--- merged module P64C7Mass
 section Merged_P64C7Mass
 set_option Elab.async false
-
-/-!
-# The mass identity and its lower bound
-
-The profile hypothesis is homogeneous in the factor and line orders. This
-allows the same statement to be retained through Frobenius descent.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Mass
-
 open P64C7Aggregate
-
 variable {ι:Type*} [Fintype ι]
-
 theorem mass_identity (h:ℕ) (μ:ι→ℕ) (A:Finset ι) (hμ: ∀ i,μ i≤h):
     (mass h μ A:ℤ)=(h:ℤ)^2*A.card - 2*h*(∑ i∈A,(μ i:ℤ)) +
       ∑ i,(μ i:ℤ)^2:=by
@@ -1181,7 +951,6 @@ theorem mass_identity (h:ℕ) (μ:ι→ℕ) (A:Finset ι) (hμ: ∀ i,μ i≤h):
     Finset.univ_inter,Finset.sum_const_zero,add_zero,Finset.sum_sub_distrib,
     Finset.sum_const,nsmul_eq_mul, ← Finset.mul_sum]
   ring
-
 theorem defect_identity (μ:ι→ℕ) (A:Finset ι) (w D:ℕ)
     (hμ: ∀ i∈A,1≤μ i):
     (w:ℤ) - D - ∑ i∈A,((μ i - 1:ℕ):ℤ) =
@@ -1192,8 +961,6 @@ theorem defect_identity (μ:ι→ℕ) (A:Finset ι) (w D:ℕ)
       _=_:=by simp [Finset.sum_sub_distrib]
   rw [he]
   ring
-
-/-- The protected profile bound leaves a factor of two in the mass per normal defect. -/
 theorem mass_lower (h w N:ℕ) (μ:ι→ℕ) (A:Finset ι)
     (hh:3≤h) (hμh: ∀ i,μ i≤h) (hμ: ∀ i∈A,1≤μ i)
     (hcard:1482911≤A.card) (hsupport:w < ∑ i∈A,μ i)
@@ -1219,34 +986,18 @@ theorem mass_lower (h w N:ℕ) (μ:ι→ℕ) (A:Finset ι)
     nlinarith only [hm,congrArg (fun t:ℤ=> 2*h*t) hN']
   have ht:(h:ℤ)^2*(2*N)≤4*mass h μ A:=by nlinarith only [he,h1,h2,h3,hprofile]
   exact_mod_cast ht
-
 end P64C7Mass
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Mass
-
--- merged module P64C7Retained
 section Merged_P64C7Retained
 set_option Elab.async false
-
-/-!
-# Counting retained curves from their profile
-
-Every retained curve has positive normal defect. Clearing all `2*N`
-denominators by a finite product combines the mass bounds over the field.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Retained
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Bessel
   P64C7Aggregate BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 theorem card_le (R:Tri) (hirr:Irreducible R) (hh:3≤R.natDegree)
     (w q d:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d)
     (hRw:wd R 1048575≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1309,48 +1060,30 @@ theorem card_le (R:Tri) (hirr:Irreducible R) (hh:3≤R.natDegree)
     change _≤10*C*h^2*Fintype.card ι*d at hc
     nlinarith only [hc,hs]
   exact Nat.le_of_mul_le_mul_left hf (Nat.mul_pos hC (pow_pos (by dsimp [h];omega) 2))
-
 end P64C7Retained
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C7Retained
 end
 section
 set_option Elab.async false
-
--- merged module P64C6Uniform
 section Merged_P64C6Uniform
 set_option Elab.async false
-
-/-!
-# Uniform line weights for the positive-bias class
-
-Weights `4h` and spatial coefficient `4*sum(mu)+beta` give an integral
-parameter choice. A coarse numerical bound leaves ample room in the ledger.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Uniform
-
 open P64C6Scale
-
 def parameter (h q Q β:ℕ):ℕ:=8*h*Q/β+4*q*h+1
-
 lemma parameter_pos (h q Q β:ℕ):0 < parameter h q Q β:=by
   exact Nat.succ_pos _
-
 lemma parameter_weight (h q Q β:ℕ):q*(4*h) < parameter h q Q β:=by
   calc q*(4*h)=4*q*h:=by ring
     _≤8*h*Q/β+4*q*h:=Nat.le_add_left _ _
     _ < parameter h q Q β:=Nat.lt_succ_self _
-
 lemma parameter_above (h q Q β:ℕ) (hβ:0 < β):8*h*Q < β*parameter h q Q β:=by
   have hm:=Nat.mod_lt (8*h*Q) hβ
   calc 8*h*Q=β*(8*h*Q/β)+(8*h*Q) % β:=(Nat.div_add_mod _ _).symm
     _ < β*(8*h*Q/β)+β:=Nat.add_lt_add_left hm _
     _=β*(8*h*Q/β+1):=by ring
     _≤β*parameter h q Q β:=Nat.mul_le_mul_left β (by unfold parameter;omega)
-
 theorem leading_positive {ι:Type*} [Fintype ι] (h q d Q β:ℕ) (μ:ι→ℕ)
     (hh:0 < h) (hβ:0 < β)
     (hQ:(Q:ℤ) = ∑ i,((d:ℤ) - q*μ i)):
@@ -1370,8 +1103,6 @@ theorem leading_positive {ι:Type*} [Fintype ι] (h q d Q β:ℕ) (μ:ι→ℕ)
   have hmul:=mul_lt_mul_of_pos_left hp (show 0 < 6*(h:ℤ) by positivity)
   push_cast
   nlinarith
-
-/-- The retained slopes fit a `16*n*d` charge at the protected radius. -/
 theorem retained_numerical (h q d Q β n N c:ℕ)
     (hh:0 < h) (hβ:1000*h≤β) (hd:1≤d) (hqh:q*h≤d)
     (hQ:Q≤n*d) (hn:625≤n) (hN:N≤500000)
@@ -1405,34 +1136,18 @@ theorem retained_numerical (h q d Q β n N c:ℕ)
       _≤(2*N)*(8*Q+1000*(4*q*h+1)):=Nat.mul_le_mul_left _ hE
       _≤_:=Nat.mul_le_mul (by omega) hinside
   exact le_of_mul_le_mul_left htotal (by norm_num)
-
 end P64C6Uniform
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Uniform
-
--- merged module P64C6Retained
 section Merged_P64C6Retained
 set_option Elab.async false
-
-/-!
-# Retained curves in the positive-bias class
-
-This statement allows arbitrary polynomial lines of parameter degree at most
-`q`. The excess-agreement variable accounts for the Frobenius-twisted case.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Retained
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Bessel P64C6Uniform
   BCHKSSubstitutionVanish
-
 variable {F ι:Type*} [Field F] [Fintype ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 lemma outer_weight_le (R:Tri) (hR:R≠0) (q d:ℕ) (hw:WtLE 0 q 1 d R):
     q*R.natDegree≤d:=by
   have hb:R.coeff R.natDegree≠0:=by simpa using Polynomial.leadingCoeff_ne_zero.mpr hR
@@ -1440,7 +1155,6 @@ lemma outer_weight_le (R:Tri) (hR:R≠0) (q d:ℕ) (hw:WtLE 0 q 1 d R):
   obtain ⟨l,hl⟩:=Polynomial.nonempty_support_iff.mpr (Polynomial.mem_support_iff.mp ha)
   have h:=hw a R.natDegree l (Polynomial.mem_support_iff.mp hl)
   omega
-
 theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D w q d n N β:ℕ) (hq:0 < q) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (hlines:Fintype.card ι≤n) (hn:625≤n) (hN:0 < N) (hNcap:N≤500000)
@@ -1508,34 +1222,22 @@ theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     omega
   exact retained_numerical h q d Q β n N S.card (by dsimp [h];omega) hβ hd hqh
     hQle hn hNcap hc'
-
 end P64C6Retained
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6Retained
 end
 section
 set_option Elab.async false
-
-/-!
-# Missing agreement positions for weighted polynomial lines
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Incidence
-
 open Polynomial P64Found P64LineOrder P64Incidence P64C6Weights P64C6Finite
   BCHKSSubstitutionVanish
-
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma lineEval_degree (R:Tri) (x:F) (y:F[X]) (q d:ℕ)
     (hR:WtLE 0 q 1 d R) (hy:y.natDegree≤q):(lineEval R x y).natDegree≤d:=by
   rw [lineEval_eq_coeff]
   exact coefficient_parameter_degree _ q d (lineShift_weight R x y q d hR hy) 0 0
-
 theorem card_missing_le (R:Tri) (hR:R≠0) (q d n:ℕ) (hw:WtLE 0 q 1 d R)
     (hn:Fintype.card ι≤n) (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q)
     (S:Finset F) (P:F→F[X]) (A:F→Finset ι)
@@ -1556,25 +1258,14 @@ theorem card_missing_le (R:Tri) (hR:R≠0) (q d n:ℕ) (hw:WtLE 0 q 1 d R)
       simpa [hz] using (Finset.card_pos.mpr hne:0 < (A z \ lam ω y R).card)
   have hlines:(Finset.univ \ lam ω y R).card≤n:=(Finset.card_le_univ _).trans hn
   exact hcard.trans (hsum.trans (Nat.mul_le_mul_right d hlines))
-
 end P64C6Incidence
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
-/-!
-# Integer profile identities for the positive-bias application
-
-All agreement positions retained here lie on positive-order lines. Missing
-positions will be charged separately by the incidence bound.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Geometry
-
 variable {ι:Type*} [Fintype ι]
-
 lemma sum_sub_one (μ:ι→ℕ) (A:Finset ι) (hμ: ∀ i∈A,1≤μ i):
     (∑ i∈A,((μ i - 1:ℕ):ℤ))=(∑ i∈A,(μ i:ℤ)) - A.card:=by
   have ht: ∀ i∈A,((μ i - 1:ℕ):ℤ)=(μ i:ℤ) - 1:=by
@@ -1582,7 +1273,6 @@ lemma sum_sub_one (μ:ι→ℕ) (A:Finset ι) (hμ: ∀ i∈A,1≤μ i):
     rw [Nat.cast_sub (hμ i hi),Nat.cast_one]
   rw [Finset.sum_congr rfl ht,Finset.sum_sub_distrib]
   simp
-
 lemma normal_le_excess (μ:ι→ℕ) (A:Finset ι) (w D N:ℕ)
     (hμ: ∀ i∈A,1≤μ i) (hA:D+N≤A.card) (hsupport:w < ∑ i∈A,μ i):
     (w:ℤ) - D - (∑ i∈A,((μ i - 1:ℕ):ℤ)) ≤
@@ -1591,7 +1281,6 @@ lemma normal_le_excess (μ:ι→ℕ) (A:Finset ι) (w D N:ℕ)
   have hsum:(w:ℤ) < ∑ i∈A,(μ i:ℤ):=by exact_mod_cast hsupport
   rw [Nat.cast_sub hA,Nat.cast_add]
   omega
-
 lemma bias_leading (μ:ι→ℕ) (A:Finset ι) (h D N β:ℕ)
     (hA:D+N≤A.card) (hβ:(∑ i,μ i)+β=h*(D+N)):
     (β:ℤ)+4*h*((A.card - (D+N):ℕ):ℤ) ≤
@@ -1602,8 +1291,6 @@ lemma bias_leading (μ:ι→ℕ) (A:Finset ι) (h D N β:ℕ)
   simp only [Finset.sum_const,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,
     Nat.cast_sum]
   nlinarith
-
-/-- A dangerous curve forces the total line order above the spatial weight. -/
 lemma beta_lt (μ:ι→ℕ) (A:Finset ι) (h D N w β:ℕ)
     (hw:h*D≤w) (hsupport:w < ∑ i∈A,μ i)
     (hβ:(∑ i,μ i)+β=h*(D+N)):β < h*N:=by
@@ -1611,27 +1298,17 @@ lemma beta_lt (μ:ι→ℕ) (A:Finset ι) (h D N w β:ℕ)
   have hsum:(∑ i∈A,μ i) ≤ ∑ i,μ i:=
     Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by simp)
   nlinarith
-
 end P64C6Geometry
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
-/-!
-# Curves on which the outer derivative vanishes
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Exceptional
-
 open Polynomial P64Found P64C6Coordinates P64C6Finite P64Resultant
   BCHKSSubstitutionVanish
-
 variable {F:Type} [Field F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 lemma derivative_parameter_weight (R:Tri) (q d:ℕ) (hR:WtLE 0 q 1 d R):
     WtLE 0 q 1 d (Polynomial.derivative R):=by
   intro a b l hn
@@ -1644,7 +1321,6 @@ lemma derivative_parameter_weight (R:Tri) (q d:ℕ) (hR:WtLE 0 q 1 d R):
   rw [he] at hn
   have h:=hR a (b+1) l (left_ne_zero_of_mul hn)
   nlinarith
-
 lemma derivative_X_cap (R:Tri) (w:ℕ) (hR: ∀ j,(R.coeff j).natDegree≤w) (j:ℕ):
     ((Polynomial.derivative R).coeff j).natDegree≤w:=by
   rw [Polynomial.coeff_derivative]
@@ -1657,9 +1333,7 @@ lemma derivative_X_cap (R:Tri) (w:ℕ) (hR: ∀ j,(R.coeff j).natDegree≤w) (j:
         Polynomial.C ((j:Polynomial F)+1) by simp]
       simp
     _=w:=by omega
-
 variable [Fintype F] [DecidableEq F]
-
 theorem card_derivative_zero_le (R:Tri) (hirr:Irreducible R) (hh:0 < R.natDegree)
     (hsep:Polynomial.derivative R≠0) (D w q d:ℕ)
     (hRw:P64Caps.Weighted.weightedSupportDegree R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1688,34 +1362,20 @@ theorem card_derivative_zero_le (R:Tri) (hirr:Irreducible R) (hh:0 < R.natDegree
       _ < _:=hF
   · obtain ⟨hz,hzero⟩:=Finset.mem_filter.mp hz
     exact ⟨hcurve z hz,hzero⟩
-
 end P64C6Exceptional
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
-/-!
-# Class 7 for a factor separable in the outer variable
-
-Discarding zero-order agreement positions and derivative-zero curves leaves
-exactly the hypotheses of the retained-curve estimate.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Case
-
 open Polynomial P64Found P64LineOrder P64Incidence P64C6Coordinates
   P64C6Incidence P64C6Exceptional BCHKSSubstitutionVanish
-
 variable {F ι:Type} [Field F] [Fintype F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-
 noncomputable def fullLines (R:Tri) (ω:ι ↪ F) (y:ι→F[X]):Finset ι:=
   Finset.univ.filter fun i=> lineOrd R (ω i) (y i)=R.natDegree
-
 theorem separable_card_le (R:Tri) (hirr:Irreducible R) (hh:3≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (w q d n:ℕ) (hq:0 < q)
     (hRw:wd R 1048575≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1783,30 +1443,17 @@ theorem separable_card_le (R:Tri) (hirr:Irreducible R) (hh:3≤R.natDegree)
     _≤40*n*d+n*d+2*R.natDegree*d:=
       Nat.add_le_add (Nat.add_le_add hgood hmissing) hdead
     _=_:=by ring
-
 end P64C7Case
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
-/-!
-# Positive-bias bound for an outer-separable factor
-
-Missing agreement positions cost `n*d`, derivative-zero curves cost `2h*d`,
-and the remaining curves cost `16n*d`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Case
-
 open Polynomial P64Found P64LineOrder P64Incidence P64Cofactor P64C6Coordinates
   P64C6Geometry P64C6Incidence P64C6Exceptional BCHKSSubstitutionVanish
-
 variable {F ι:Type} [Field F] [Fintype F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 theorem separable_card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (D w q d n N β:ℕ) (hq:0 < q)
     (hRw:P64Caps.Weighted.weightedSupportDegree R D≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1873,30 +1520,18 @@ theorem separable_card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
       _=_:=by ring
   · have he:S = ∅ :=Finset.not_nonempty_iff_eq_empty.mp hS
     simp [he]
-
 end P64C6Case
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
--- merged module P64C6TwistTransfer
 section Merged_P64C6TwistTransfer
 set_option Elab.async false
-
-/-!
-# Degree and line-order transfers for Frobenius descent
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6TwistTransfer
-
 open Polynomial P64Found P64LineOrder P64Cofactor
-
 section CoefficientMap
-
 variable {A B:Type*} [CommRing A] [CommRing B]
-
 lemma weighted_map (f:A →+* B) (hf:Function.Injective f)
     (R:Polynomial (Polynomial A)) (D:ℕ):
     P64Caps.Weighted.weightedSupportDegree (R.map (Polynomial.mapRingHom f)) D =
@@ -1907,7 +1542,6 @@ lemma weighted_map (f:A →+* B) (hf:Function.Injective f)
   intro j _
   rw [Polynomial.coeff_map,Polynomial.coe_mapRingHom,
     Polynomial.natDegree_map_eq_of_injective hf]
-
 lemma tord_map (f:A →+* B) (hf:Function.Injective f)
     (R:Polynomial (Polynomial A)) (hR:R≠0):
     tord (R.map (Polynomial.mapRingHom f))=tord R:=by
@@ -1924,7 +1558,6 @@ lemma tord_map (f:A →+* B) (hf:Function.Injective f)
     intro a b hab
     have hz:=(le_tord_iff hR).mp le_rfl a b hab
     simp only [Polynomial.coeff_map,Polynomial.coe_mapRingHom,hz,map_zero]
-
 lemma shift_map (f:A →+* B) (R:Polynomial (Polynomial A)) (x y:A):
     (Polynomial.Bivariate.shift R x y).map (Polynomial.mapRingHom f) =
       Polynomial.Bivariate.shift (R.map (Polynomial.mapRingHom f)) (f x) (f y):=by
@@ -1938,29 +1571,21 @@ lemma shift_map (f:A →+* B) (R:Polynomial (Polynomial A)) (x y:A):
       simpa [Polynomial.Bivariate.shift] using congrArg₂ (· + ·) hR hS
   | monomial j p=>
       simp [Polynomial.Bivariate.shift,Polynomial.monomial_comp,hp]
-
 end CoefficientMap
-
 section Frobenius
-
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 noncomputable def paramSquare:Tri →+* Tri:=
   Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.expand F 2).toRingHom)
-
 theorem paramSquare_frobLift (R:Tri):paramSquare (frobLift R)=R^2:=by
   have hh:paramSquare.comp frobLift=frobenius Tri 2:=by
     ext c <;> simp [paramSquare,frobLift,frobenius_def]
   simpa [frobenius_def] using RingHom.congr_fun hh R
-
 lemma frobLift_ne_zero {R:Tri} (hR:R≠0):frobLift R≠0:=by
   intro hz
   have h:=paramSquare_frobLift R
   rw [hz,map_zero] at h
   exact pow_ne_zero 2 hR h.symm
-
 theorem spatial_weight_frobLift (R:Tri) (hR:R≠0) (D:ℕ):
     P64Caps.Weighted.weightedSupportDegree (frobLift R) D =
       2*P64Caps.Weighted.weightedSupportDegree R D:=by
@@ -1969,7 +1594,6 @@ theorem spatial_weight_frobLift (R:Tri) (hR:R≠0) (D:ℕ):
   rw [← weighted_map (Polynomial.expand F 2).toRingHom hi (frobLift R) D]
   change P64Caps.Weighted.weightedSupportDegree (paramSquare (frobLift R)) D=_
   rw [paramSquare_frobLift,weightedSupportDegree_pow R hR D 2]
-
 theorem parameter_weight_transfer (R:Tri) (q d:ℕ)
     (hw:WtLE 0 q 1 d (frobLift R)):WtLE 0 (2*q) 1 d R:=by
   intro a b l hn
@@ -1979,7 +1603,6 @@ theorem parameter_weight_transfer (R:Tri) (q d:ℕ)
     exact fun hz=> hn (by simpa [c3] using hz)
   have h:=hw (a*2) (b*2) l hn'
   nlinarith
-
 theorem lineOrd_frobLift (R:Tri) (hR:R≠0) (x:F) (y:F[X]):
     lineOrd (frobLift R) x y=2*lineOrd R x (Polynomial.expand F 2 y):=by
   let f:F[X] →+* F[X]:=(Polynomial.expand F 2).toRingHom
@@ -1999,38 +1622,23 @@ theorem lineOrd_frobLift (R:Tri) (hR:R≠0) (x:F) (y:F[X]):
   change lineOrd (R^2) x (Polynomial.expand F 2 y)=lineOrd (frobLift R) x y at ht
   rw [lineOrd_pow hR] at ht
   exact ht.symm
-
 end Frobenius
-
 end P64C6TwistTransfer
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6TwistTransfer
-
--- merged module P64C6All
 section Merged_P64C6All
 set_option Elab.async false
-
-/-!
-# Positive-bias factors, including Frobenius descent
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6All
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Finite P64C6Retained
   P64C6TwistTransfer
-
 variable {F ι:Type} [Field F] [Fintype F] [DecidableEq F] [CharP F 2] [PerfectRing F 2]
   [Fintype ι] [DecidableEq ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "ev" => BCHKSSubstitutionVanish.triEval
-
 noncomputable def gap (R:Tri) (ω:ι ↪ F) (y:ι→F[X]) (D N:ℕ):ℕ:=
   R.natDegree*(D+N) - ∑ i,lineOrd R (ω i) (y i)
-
 lemma gap_frobLift (R:Tri) (hR:R≠0) (ω:ι ↪ F) (y:ι→F[X]) (D N:ℕ):
     gap (frobLift R) ω y D N=2*gap R ω (fun i=> Polynomial.expand F 2 (y i)) D N:=by
   unfold gap
@@ -2039,7 +1647,6 @@ lemma gap_frobLift (R:Tri) (hR:R≠0) (ω:ι ↪ F) (y:ι→F[X]) (D N:ℕ):
   rw [← Finset.mul_sum]
   rw [show R.natDegree*2*(D+N)=2*(R.natDegree*(D+N)) by ring]
   omega
-
 lemma yz_le_twice (R:Tri) (hR:R≠0) (q d:ℕ) (hq:0 < q)
     (hw:WtLE 0 q 1 d R):P64Caps.YZ.yzSupportDegree R 1≤2*d:=by
   have hqh:=outer_weight_le R hR q d hw
@@ -2056,7 +1663,6 @@ lemma yz_le_twice (R:Tri) (hR:R≠0) (q d:ℕ) (hq:0 < q)
     intro a _
     exact coefficient_parameter_degree R q d hw j a
   omega
-
 theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (D q d n N:ℕ) (hq:0 < q) (hRyz:WtLE 0 q 1 d R)
     (hn:Fintype.card ι≤n) (hnlarge:625≤n) (hN:0 < N) (hNcap:N≤500000)
@@ -2159,34 +1765,20 @@ theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
       have hc:=P64C6Case.separable_card_le R hirr hh hY D (wd R D) q d n N β hq le_rfl
         hRyz hn hnlarge hN hNcap hβ hF ω y hy hβeq S P A hP hcurve hcard hmatch hsupport
       nlinarith
-
 end P64C6All
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64C6All
 end
 section
 set_option Elab.async false
-
-/-!
-# The low-bias bound with Frobenius descent
-
-The profile inequality, low-bias condition, and full-line count are all
-preserved when the two spatial variables descend through Frobenius.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7All
-
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6TwistTransfer P64C7Case
-
 variable {F ι:Type} [Field F] [Fintype F] [DecidableEq F] [CharP F 2] [PerfectRing F 2]
   [Fintype ι] [DecidableEq ι]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "ev" => BCHKSSubstitutionVanish.triEval
-
 lemma degree_ge_three (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hn:Fintype.card ι≤2097152) (ω:ι ↪ F) (y:ι→F[X])
     (hfull:(fullLines R ω y).card < 208984)
@@ -2203,14 +1795,12 @@ lemma degree_ge_three (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     Finset.sum_ite_mem,Finset.univ_inter,Finset.sum_const_zero,add_zero,mul_one] at hs
   have hm:=Nat.mul_le_mul_right (R.natDegree - 1) hn
   omega
-
 lemma fullLines_frobLift (R:Tri) (hR:R≠0) (ω:ι ↪ F) (y:ι→F[X]):
     fullLines (frobLift R) ω y=fullLines R ω (fun i=> Polynomial.expand F 2 (y i)):=by
   ext i
   simp only [fullLines,Finset.mem_filter,Finset.mem_univ,true_and,
     natDegree_frobLift,lineOrd_frobLift R hR]
   omega
-
 theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (q d:ℕ) (hq:0 < q) (hRyz:WtLE 0 q 1 d R)
     (hn:Fintype.card ι≤2097152)
@@ -2316,7 +1906,6 @@ theorem card_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     · have hc:=separable_card_le R hirr hthree hY (wd R 1048575) q d 2097152 hq le_rfl hRyz
         hn hF ω y hy hprofile (by omega) S P A hP hcurve hcard hmatch hsupport
       nlinarith
-
 end P64C7All
 end ProximityPrize.SubmissionBinaryLower
 end

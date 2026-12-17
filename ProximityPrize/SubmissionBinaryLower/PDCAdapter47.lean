@@ -12,7 +12,6 @@ def Trial.TableC47 (m z b ν T:ℤ):Prop:=
   (m=0→0< z→2*min 0 b≤T) ∧
   (m=1→Trial.SimpleC47 b ν T) ∧
   (2≤ m→5*ν-6≤T)
-
 namespace Native
 open Trial
 variable {F:Type*} [Field F] [CharP F 2]
@@ -21,7 +20,6 @@ local notation "φ" => algebraMap F[X] E
 variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
-
 theorem global_jetC47 (p:Place E)
     (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
     (infty: ∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
@@ -55,7 +53,6 @@ theorem global_jetC47 (p:Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 theorem finite_jetC47 (p:Place E)
     (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
     (x:F) (place: ∀ a:F[X],p.ord (φ a)=(a.rootMultiplicity x:ℤ))

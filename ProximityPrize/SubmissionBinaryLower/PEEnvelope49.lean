@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option Elab.async false
 set_option autoImplicit false
-
 inductive PERows49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
   | pep0m0 (b0:4*zDen+64≤degY) (b1:degY≤15104) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
       (row0:89169374080+75888*zDen+66566*degY+473808*nThree+230652*nOne≤67710*(degK-4*db-2*dt)+161712*(degU-db-dt)+56172*(degR-db)+527784*nLow)
@@ -326,5 +324,4 @@ inductive PERows49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Pr
   | pee47m1 (b0:4*zDen+1024≤degY) (b1:3072≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
       (row0:88432005120+66468*zDen+275654*degY+435828*nThree+204924*nOne≤84166*(degK-4*db-2*dt)+128472*(degU-db-dt)+38512*(degR-db)+524024*nLow)
       (moreQ:14873540608+18108*zDen+47502*degY+0*nThree+0*nOne≤9982*(degK-4*db-2*dt)+29696*(degU-db-dt)-2464*(degR-db)+125932*nLow+2520*back):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

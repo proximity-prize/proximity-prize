@@ -16,7 +16,6 @@ def free (s a k:ℕ) := min (5*a) ((5*(4*s-k)+3)/4)
 namespace Cone
 variable {s : ℕ} {μ r:K[X]} {H Q:K[X][X]} (c:Cone s μ r H Q)
 include c
-
 theorem improve (j k p:ℕ) (cap:k<4*(s+1-j)) (room:4*s+j≤ p+k+1)
     (hi:∀i,k < i → r^p∣Q.coeff i) :
     C (r^(4*s+j))∣pull μ r Q := by
@@ -34,7 +33,6 @@ theorem improve (j k p:ℕ) (cap:k<4*(s+1-j)) (room:4*s+j≤ p+k+1)
     exact c.cop.pow
   · rw [natDegree_pow,c.deg,mul_comm]
     exact cap
-
 theorem initial (a k:ℕ) (hi:∀i,k < i → r^(5*a)∣Q.coeff i) :
     r^(free s a k)∣Q.coeff k := by
   by_cases hk : 4*s≤ k
@@ -58,11 +56,9 @@ theorem initial (a k:ℕ) (hi:∀i,k < i → r^(5*a)∣Q.coeff i) :
   have u := tail_change Q μ (r^p) k (fun i h=> (pow_dvd_pow _
     (show p≤5*a from min_le_left _ _)).trans (hi i h))
   exact (dvd_sub_right t).mp u
-
 theorem deep (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i) :
     C (r^(4*s+a))∣pull μ r Q :=
   c.improve a (4*(s-a)) (5*a) (by omega) (by omega) (fun i _=>all i)
 end Cone
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

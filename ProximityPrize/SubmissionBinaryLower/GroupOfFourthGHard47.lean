@@ -134,11 +134,11 @@ variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 section
 open Span47
 private theorem root_degree {a b c H n t p:K[X]}
-    (an:a≠0) (ad:a.natDegree+2*t.natDegree≤309000)
-    (bd:b.natDegree≤309000) (cd:c.natDegree≤4503300) (hd:H.natDegree≤2097152)
+    (an:a≠0) (ad:a.natDegree+2*t.natDegree≤312197)
+    (bd:b.natDegree≤312197) (cd:c.natDegree≤4506497) (hd:H.natDegree≤2097152)
     (pd:p.natDegree≤1048575) (e:a*n^4+H*b*n^2+c*t^2=0):
-    (a*(t*p+n)).natDegree<1465901:=by
-  have cap:a.natDegree+n.natDegree<1465901:=by
+    (a*(t*p+n)).natDegree<1462036:=by
+  have cap:a.natDegree+n.natDegree<1462036:=by
     by_cases nn:n=0
     · rw [nn,natDegree_zero];omega
     have d:a*n^4= -(H*b*n^2+c*t^2):=by linear_combination e
@@ -156,9 +156,9 @@ private theorem root_degree {a b c H n t p:K[X]}
   omega
 
 theorem no_root47 {a b c H J p:K[X]} (an:a≠0)
-    (ad:a.natDegree≤309000) (bd:b.natDegree≤309000) (cd:c.natDegree≤4503300)
+    (ad:a.natDegree≤312197) (bd:b.natDegree≤312197) (cd:c.natDegree≤4506497)
     (hd:H.natDegree≤2097152) (hs:Squarefree H) (pd:p.natDegree≤1048575)
-    (jd:1465901≤ J.natDegree) (jh:J∣H)
+    (jd:1462036≤ J.natDegree) (jh:J∣H)
     (fp:J^3∣a*p^4+H*b*p^2+c) (fn:a*p^4+H*b*p^2+c≠0)
     (N T:K[X]) (tn:T≠0) (eq:a*N^4+H*b*T^2*N^2+c*T^4=0):False:=by
   obtain ⟨g,n,t,gn,cop,e,e'⟩:=split_pair (A:=N) (B:=T) (Or.inr tn)
@@ -174,7 +174,7 @@ theorem no_root47 {a b c H J p:K[X]} (an:a≠0)
     apply mul_left_cancel₀ (pow_ne_zero 2 t0)
     rw [hA] at r
     linear_combination r
-  have dA:A.natDegree+2*t.natDegree≤309000:=by
+  have dA:A.natDegree+2*t.natDegree≤312197:=by
     rw [hA,natDegree_mul (pow_ne_zero _ t0) A0,natDegree_pow] at ad
     omega
   let W:=t*p+n
@@ -216,10 +216,10 @@ theorem jet_pack47 (D:KerD45Data) (A:Finset I) (Yp:K[X])
   rw [pow_one]
   exact dvd_iff_isRoot.mpr (native_middle_root_of_high_site i (h i hi))
 
-theorem jet_agree47 (D:KerD45Data) (A:Finset I) (Yp:K[X]) (hd:2084152≤ A.card)
+theorem jet_agree47 (D:KerD45Data) (A:Finset I) (Yp:K[X]) (hd:2080367≤ A.card)
    (high:A=nativeHighSites D) (fit: ∀i∈A,Yp.eval (BinaryIRSProfile.domain i)=D.y i):
    let J:=loc (A∩D.Az)
-   1465901≤ J.natDegree∧J∣loc A∧J∣D.P+Yp∧J^3∣D.f1.eval D.P:=by
+   1462036≤ J.natDegree∧J∣loc A∧J∣D.P+Yp∧J^3∣D.f1.eval D.P:=by
   intro J
   have sites (i:I) (hi:i∈A∩D.Az):i∈nativeHighSites D:=
     high ▸ (Finset.mem_inter.mp hi).1
@@ -227,7 +227,7 @@ theorem jet_agree47 (D:KerD45Data) (A:Finset I) (Yp:K[X]) (hd:2084152≤ A.card)
   · have u:=Finset.card_union_add_card_inter A D.Az
     have m:(A∪D.Az).card≤2097152:=
       (Finset.card_le_univ _).trans (by rw [BinaryLargeGap.index_card];decide)
-    have k:1478901≤ D.Az.card:=le_trans (by decide) D.hAz_card
+    have k:1478821≤ D.Az.card:=le_trans (by decide) D.hAz_card
     unfold J;rw [loc_deg];omega
   · rw [←pow_one J]
     apply loc_dvd_pow
@@ -246,11 +246,11 @@ theorem jet_agree47 (D:KerD45Data) (A:Finset I) (Yp:K[X]) (hd:2084152≤ A.card)
         (D.pow_dvd_f1_eval_P i (Finset.mem_inter.mp hi).2)
 
 theorem jet_degrees47 (D:KerD45Data) (A:Finset I) (b:K[X]) (hb:D.gj 1=loc A*b)
-    (high:A=nativeHighSites D) (cap:cost D+(D.n0+D.n1)≤309000):
-    (D.gj 2).natDegree≤309000∧b.natDegree≤309000∧(D.gj 0).natDegree≤4503300 ∧
-    (Mi D 0).natDegree≤5551874∧(Mi D 1).natDegree≤3454724∧(Mi D 2).natDegree≤1357574:=by
+    (high:A=nativeHighSites D) (cap:cost D+(D.n0+D.n1)≤312197):
+    (D.gj 2).natDegree≤312197∧b.natDegree≤312197∧(D.gj 0).natDegree≤4506497 ∧
+    (Mi D 0).natDegree≤5555071∧(Mi D 1).natDegree≤3457921∧(Mi D 2).natDegree≤1360771:=by
   obtain ⟨a,d,c⟩:=degABC D
-  have h:b.natDegree≤309000:=by
+  have h:b.natDegree≤312197:=by
     by_cases bn:b=0
     · simp [bn]
     have s:=D.n_sum_eq_N
@@ -267,10 +267,10 @@ theorem jet_degrees47 (D:KerD45Data) (A:Finset I) (b:K[X]) (hb:D.gj 1=loc A*b)
 end
 section
 theorem makeG47 (S:Finset K) (q:ℕ) (D:K→ KerD45Data) (A:Finset I)
-    (Y0 Y1:K[X]) (hd:2084152≤ A.card)
+    (Y0 Y1:K[X]) (hd:2080367≤ A.card)
     (high: ∀z∈S,A=nativeHighSites (D z))
     (fit: ∀z∈S,∀i∈A,(Y0+C (z^q)*Y1).eval (BinaryIRSProfile.domain i)=(D z).y i)
-    (cap: ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤309000):
+    (cap: ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤312197):
     ∃ f:Family47 S q, ∃ r:f.Rich,f.H=loc A ∧
       (∀z∈S,r.M0 z=Mi (D z) 0∧r.M1 z=Mi (D z) 1∧r.M2 z=Mi (D z) 2∧r.P z=(D z).P) ∧
       ∀z∈S,f.a z=(D z).gj 2∧f.H*f.b z=(D z).gj 1∧f.c z=(D z).gj 0:=by
@@ -294,7 +294,7 @@ theorem makeG47 (S:Finset K) (q:ℕ) (D:K→ KerD45Data) (A:Finset I)
       (D z).gj 2*(D z).P^4+loc A*b z*(D z).P^2+(D z).gj 0≠0:=by
     rw [←hb z hz,←fp_eq]
     exact (D z).f1_eval_P_ne_zero
-  have joint (z:K) (hz:z∈S):((D z).gj 0).natDegree≤2406148+(loc A).natDegree:=by
+  have joint (z:K) (hz:z∈S):((D z).gj 0).natDegree≤2409345+(loc A).natDegree:=by
     have:=cap z hz
     have c:=(degABC (D z)).2.2
     have g:=(D z).n_sum_eq_N
@@ -310,12 +310,12 @@ theorem makeG47 (S:Finset K) (q:ℕ) (D:K→ KerD45Data) (A:Finset I)
      fun z hz=> no_root47 (D z).g2_ne_zero (deg z hz).1 (deg z hz).2.1 (deg z hz).2.2.1
        ub (loc_squarefree47 _) (D z).hPdeg (agree z hz).1 (agree z hz).2.1
        (fp z hz) (fn z hz)⟩
-  have strong (z:K) (_hz:z∈S):f.H.natDegree≤(J z).natDegree+618251:=by
+  have strong (z:K) (_hz:z∈S):f.H.natDegree≤(J z).natDegree+618331:=by
     have u:=Finset.card_union_add_card_inter A (D z).Az
     have m:(A∪(D z).Az).card≤2097152:=
       (Finset.card_le_univ _).trans (by rw [BinaryLargeGap.index_card];decide)
-    have k:1478901≤(D z).Az.card:=le_trans (by decide) (D z).hAz_card
-    change (loc A).natDegree≤(loc (A∩(D z).Az)).natDegree+618251
+    have k:1478821≤(D z).Az.card:=le_trans (by decide) (D z).hAz_card
+    change (loc A).natDegree≤(loc (A∩(D z).Az)).natDegree+618331
     rw [loc_deg,loc_deg]
     omega
   let r:f.Rich:=
@@ -402,30 +402,33 @@ theorem nativeHardG47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az
   obtain ⟨z,hz⟩:=hs
   choose w s giv keep using native
   have cap (x:K) (h:x∈S):
-      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤309000:=by
+      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤312197:=by
     have e:=(giv x h).bound
     have d:=e.1
     have n:=e.2.1
     unfold cost wY
     omega
   have stronger (x:K) (h:x∈S):
-      100*cost (w x h).D+205*((w x h).D.n0+(w x h).D.n1)≤31437000:=by
-    have bound:=(giv x h).boundStrong
-    have n:=bound.2.1
-    have v:=bound.2.2.1
+      cost (w x h).D+3*((w x h).D.n0+(w x h).D.n1)≤330825 ∧
+      1000*cost (w x h).D+1310*((w x h).D.n0+(w x h).D.n1)≤302400759+1195*(w x h).D.n3 ∧
+      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤(denominator ((w x h).D.gj 2)).natDegree+48707 ∧
+      2*cost (w x h).D+3*((w x h).D.n0+(w x h).D.n1)≤2*(denominator ((w x h).D.gj 2)).natDegree+98256:=by
+    have b:=(giv x h).boundStrong
+    have gap:=(giv x h).gap6451
+    have lo:=(w x h).D.hWF_lo
     obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_⟩:=giv x h
-    unfold cost wY
-    omega
-  have small (x:K) (h:x∈S):(w x h).D.n0+(w x h).D.n1≤13000:=by have:=(giv x h).bound.2.1;omega
-  have big:=fun x h=> (giv x h).bound.2.2.2
+    norm_num [cost,wY] at lo ⊢
+    refine ⟨?_,?_,?_,?_⟩ <;> omega
+  have small (x:K) (h:x∈S):(w x h).D.n0+(w x h).D.n1≤16785:=by have:=(giv x h).bound.2.1;omega
+  have big (x:K) (h:x∈S):256600≤(denominator ((w x h).D.gj 2)).natDegree:=by have:=(giv x h).bound.2.2.2;omega
   have mid:=fun x h=> (giv x h).nonzero
   let d:=w z hz
   let D:=fun x=> if h:x∈S then (w x h).D else d.D
   have ed (x:K) (h:x∈S):D x=(w x h).D:=dite_eq_left h
   have same (x:K) (h:x∈S):(D x).k=d.D.k:=by rw [ed _ h,(w x h).orders,d.orders]
   let A:=nativeHighSites d.D
-  have hd:2084152≤ A.card:=by
-    have m:d.D.n0+d.D.n1≤13000:=small z hz
+  have hd:2080367≤ A.card:=by
+    have m:d.D.n0+d.D.n1≤16785:=small z hz
     have:=d.D.n_sum_eq_N
     unfold A
     rw [nativeHighSites_card]
@@ -443,13 +446,22 @@ theorem nativeHardG47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az
     have e1:Y1.eval (BinaryIRSProfile.domain i)=u₁ i:=
       Lagrange.eval_interpolate_at_node u₁ BinaryIRSProfile.domain.injective.injOn hi
     rw [eval_add,eval_mul,eval_C,e0,e1,ed _ h,(w x h).received]
-  have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤309000:=by
+  have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤312197:=by
     rw [ed _ h];exact cap x h
   obtain ⟨f,r,hA,Mc,rp⟩:=makeG47 S q D A Y0 Y1 hd high fit bd
   have wide:f.Wider:=by
     intro x h
     rw [(rp x h).1,ed _ h]
-    have:=big x h
+    have:=(stronger x h).2.2.1
+    have:=(degABC (w x h).D).1
+    refine ⟨big x h,by omega,?_⟩
+    intro y hy
+    rw [(rp y hy).2.2,ed _ hy]
+    have b:=(degABC (w y hy).D).2.2
+    have e:cost (w y hy).D=cost (w x h).D:=by
+      unfold cost
+      rw [(w y hy).weight,(w x h).weight]
+    unfold wY at b
     omega
   have pa:Span47.Param47 S 84 f.a:=by
     intro k
@@ -472,7 +484,7 @@ theorem nativeHardG47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az
       dsimp only
       rw [(rp x h).2.1,ed _ h,middleG47 (w x h),Polynomial.coeff_map]
       rfl
-  refine ⟨f,⟨fun x h=> le_trans (by decide:250000≤265000) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,cost d.D,?_⟩,r,?_⟩
+  refine ⟨f,⟨fun x h=> le_trans (by decide:250000≤256600) (wide x h).1,?_,r,?_⟩,wide,⟨pa,pb,r,cost d.D,?_⟩,r,?_⟩
   · intro T sub many B all x h
     rw [pa.interpolate sub (by omega) x h]
     exact Finset.dvd_sum fun y hy=> dvd_mul_of_dvd_right (all y hy) _
@@ -559,28 +571,33 @@ theorem nativeHardAb47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {A
   obtain ⟨z,hz⟩:=hs
   choose w s giv keep using native
   have cap (x:K) (h:x∈S):
-      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤309000:=by
+      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤312197:=by
     have e:=(giv x h).bound
     have d:=e.1
     have n:=e.2.1
     unfold cost wY
     omega
   have stronger (x:K) (h:x∈S):
-      100*cost (w x h).D+205*((w x h).D.n0+(w x h).D.n1)≤31437000:=by
-    have v:=(giv x h).narrow.2.2.1
-    have n:=(giv x h).narrow.2.1
+      cost (w x h).D+3*((w x h).D.n0+(w x h).D.n1)≤330825 ∧
+      1000*cost (w x h).D+1310*((w x h).D.n0+(w x h).D.n1)≤302400759+1195*(w x h).D.n3 ∧
+      cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤(denominator ((w x h).D.gj 2)).natDegree+48707 ∧
+      2*cost (w x h).D+3*((w x h).D.n0+(w x h).D.n1)≤2*(denominator ((w x h).D.gj 2)).natDegree+98256:=by
+    have b:=(giv x h).narrow
+    have high:=(giv x h).high49
+    have lo:=(w x h).D.hWF_lo
     obtain ⟨_,_,_,lower,short,_⟩:=giv x h
-    omega
-  have small:=fun x h=> (giv x h).bound.2.1
-  have big:=fun x h=> (giv x h).bound.2.2.2
+    norm_num [cost,wY] at high short lo ⊢
+    refine ⟨?_,?_,?_,?_⟩ <;> omega
+  have small (x:K) (h:x∈S):(w x h).D.n0+(w x h).D.n1≤16785:=by have:=(giv x h).bound.2.1;omega
+  have big (x:K) (h:x∈S):256600≤(denominator ((w x h).D.gj 2)).natDegree:=by have:=(giv x h).bound.2.2.2;omega
   have mid:=fun x h=> (giv x h).nonzero
   let d:=w z hz
   let D:=fun x=> if h:x∈S then (w x h).D else d.D
   have ed (x:K) (h:x∈S):D x=(w x h).D:=dite_eq_left h
   have same (x:K) (h:x∈S):(D x).k=d.D.k:=by rw [ed _ h,(w x h).orders,d.orders]
   let A:=nativeHighSites d.D
-  have hd:2084152≤ A.card:=by
-    have m:d.D.n0+d.D.n1≤13000:=small z hz
+  have hd:2080367≤ A.card:=by
+    have m:d.D.n0+d.D.n1≤16785:=small z hz
     have:=d.D.n_sum_eq_N
     unfold A
     rw [nativeHighSites_card]
@@ -598,13 +615,23 @@ theorem nativeHardAb47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {A
     have e1:Y1.eval (BinaryIRSProfile.domain i)=u₁ i:=
       Lagrange.eval_interpolate_at_node u₁ BinaryIRSProfile.domain.injective.injOn hi
     rw [eval_add,eval_mul,eval_C,e0,e1,ed _ h,(w x h).received]
-  have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤309000:=by
+  have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤312197:=by
     rw [ed _ h];exact cap x h
   obtain ⟨f,r,hA,Mc,rp⟩:=makeG47 S q D A Y0 Y1 hd high fit bd
   have wide:f.Wider:=by
     intro x h
     rw [(rp x h).1,ed _ h]
-    exact big x h
+    have:=(stronger x h).2.2.1
+    have:=(degABC (w x h).D).1
+    refine ⟨big x h,by omega,?_⟩
+    intro y hy
+    rw [(rp y hy).2.2,ed _ hy]
+    have b:=(degABC (w y hy).D).2.2
+    have e:cost (w y hy).D=cost (w x h).D:=by
+      unfold cost
+      rw [(w y hy).weight,(w x h).weight]
+    unfold wY at b
+    omega
   have pa:Span47.Param47 S 84 f.a:=by
     intro k
     refine ⟨((g.F.coeff 1).coeff 4).coeff k,?_,?_⟩
@@ -626,7 +653,7 @@ theorem nativeHardAb47 {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {A
       dsimp only
       rw [(rp x h).2.1,ed _ h,middleAb47 (w x h),Polynomial.coeff_map]
       rfl
-  refine ⟨f,⟨fun x h=> le_trans (by decide:250000≤265000) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,g.WF,?_⟩,r,?_⟩
+  refine ⟨f,⟨fun x h=> le_trans (by decide:250000≤256600) (wide x h).1,?_,r,?_⟩,wide,⟨pa,pb,r,g.WF,?_⟩,r,?_⟩
   · intro T sub many B all x h
     rw [pa.interpolate sub (by omega) x h]
     exact Finset.dvd_sum fun y hy=> dvd_mul_of_dvd_right (all y hy) _

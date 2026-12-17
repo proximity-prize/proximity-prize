@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6407HomogeneousShear B6401ResLineOrd
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -12,12 +10,9 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
 variable {R F:Type*} [CommRing R] [IsDomain R]
   [Field F] [CharP F 2] [Algebra R F] [IsFractionRing R F]
-
 private noncomputable abbrev loc:R→+*F:=algebraMap R F
-
 noncomputable def changedOrdinate (r:F) (P:PP R):PP F:=
   Polynomial.Bivariate.swap (shift r (baseChange P))
-
 private theorem swap_coefficient {R:Type*} [CommRing R] (P:Polynomial (Polynomial R)) (a b:ℕ):
     ((Polynomial.Bivariate.swap P).coeff a).coeff b=(P.coeff b).coeff a:=by
   induction P using Polynomial.induction_on' with
@@ -29,7 +24,6 @@ private theorem swap_coefficient {R:Type*} [CommRing R] (P:Polynomial (Polynomia
       rw [Polynomial.Bivariate.swap_monomial_monomial]
       simp only [coeff_monomial,Finsupp.single_apply]
       by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
-
 theorem changedOrdinate_cap (r:F) (P:PP R) (J:ℕ):
     (changedOrdinate r P).natDegree≤ J ↔ ∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J:=by
   change (Polynomial.Bivariate.swap (shift r (baseChange (F:=F) P))).natDegree≤ J↔_
@@ -44,15 +38,11 @@ theorem changedOrdinate_cap (r:F) (P:PP R) (J:ℕ):
     apply Polynomial.ext
     intro k
     rw [swap_coefficient,coeff_eq_zero_of_natDegree_lt ((wt k).trans_lt hj),coeff_zero]
-
 private theorem loc_injective:Function.Injective (loc (F:=F) (R:=R)):=IsFractionRing.injective _ _
-
 theorem baseCoeff (P:PP R) (j:ℕ):(baseChange (F:=F) P).coeff j=(P.coeff j).map loc:=by
   simp [baseChange,coeff_map]
-
 theorem baseChange_slope (P:PP R):(baseChange (F:=F) P).natDegree=P.natDegree:=
   natDegree_map_eq_of_injective (Polynomial.map_injective _ loc_injective) _
-
 theorem native_resultant_cap (r:F) (P G:PP R) (s J:ℕ)
     (lin:P.natDegree=1) (slG:G.natDegree≤ s)
     (capF:(changedOrdinate r P).natDegree≤4) (capG:(changedOrdinate r G).natDegree≤ J):
@@ -80,5 +70,4 @@ theorem native_resultant_cap (r:F) (P G:PP R) (s J:ℕ)
       ((baseChange_slope (F:=F) P).trans lin) ((baseChange_slope (F:=F) G).le.trans slG)]
     exact resultant_map_map _ _ _ _ _
   rwa [e,natDegree_map_eq_of_injective loc_injective] at bound
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear

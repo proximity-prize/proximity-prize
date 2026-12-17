@@ -34,7 +34,6 @@ theorem range_zero (E:ℕ→ K[X]) {m:ℕ} (size:d+2*m< g.S.card*d)
   rcases (show u=0∨u=1 by omega) with rfl|rfl
   · exact e.1
   · exact e.2
-
 theorem layer_head (D j:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     (hd:j≤ D) (zero:∀k< j,∀u< q,g.jet D k u P=0) (z:K):
     ∃R:K[X],g.B^D*P.map (evalRingHom z) =
@@ -59,7 +58,6 @@ theorem layer_head (D j:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
   rw [h,zero_add,add_comm]
   unfold a
   rw [mul_comm (g.layer D j P z)]
-
 theorem jet_zero (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     (pm:P.natDegree≤ m) (size:d+2*(m+D*d)< g.S.card*d) (hd:j≤ D)
     (div:∀z∈g.S,g.r z^(j+1)∣P.map (evalRingHom z)):
@@ -79,6 +77,5 @@ theorem jet_zero (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     rw [pow_succ] at e
     exact (mul_dvd_mul_iff_left (pow_ne_zero _ (g.nz z hz))).mp e
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

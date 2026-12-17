@@ -5,27 +5,20 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
-
 section
 variable {R S k:Type*} [CommRing R] [IsDomain R]
   [CommRing S] [IsDomain S] [Field k]
-
 def JetTree.map (φ:R→+*S):{h:ℕ}→ JetTree R h→ JetTree S h
   | 0,t=> (φ t.1,t.2)
   | _+1,t=> (φ t.1,t.2.1,t.2.2.map (JetTree.map φ))
-
 @[simp] theorem JetTree.map_center (φ:R→+*S) {h:ℕ} (t:JetTree R h):
     (t.map φ).center=φ t.center:=by cases h <;> rfl
-
 @[simp] theorem JetTree.map_mass (φ:R→+*S) {h:ℕ} (t:JetTree R h):
     (t.map φ).mass=t.mass:=by cases h <;> rfl
-
 @[simp] theorem JetTree.map_squareMass (φ:R→+*S) {h:ℕ} (t:JetTree R h):
     (t.map φ).squareMass=t.squareMass:=by
   induction h with
@@ -38,7 +31,6 @@ def JetTree.map (φ:R→+*S):{h:ℕ}→ JetTree R h→ JetTree S h
       exact ih c
     rw [e]
     rfl
-
 theorem JetTree.map_admissible (φ:R→+*S) (r:S→+*k) {h:ℕ} (t:JetTree R h)
     (good:t.admissible (r.comp φ)):(t.map φ).admissible r:=by
   induction h with
@@ -59,7 +51,6 @@ theorem JetTree.map_admissible (φ:R→+*S) (r:S→+*k) {h:ℕ} (t:JetTree R h)
     · intro c hc
       obtain ⟨d,hd,rfl⟩:=List.mem_map.mp hc
       exact ih d (good.2.2.2 _ hd)
-
 theorem JetTree.map_satisfies (φ:R→+*S) (π:R) {h:ℕ} (t:JetTree R h)
     (p:R[X]) (hp:t.satisfies π p):(t.map φ).satisfies (φ π) (p.map φ):=by
   induction h generalizing p with
@@ -83,13 +74,9 @@ theorem JetTree.map_satisfies (φ:R→+*S) (π:R) {h:ℕ} (t:JetTree R h)
     · intro c hc
       obtain ⟨d,hd,rfl⟩:=List.mem_map.mp hc
       exact ih d q (all d hd)
-
 end
 section
 variable {R k:Type*} [CommRing R] [IsDomain R] [Field k]
-
-/-- Adding a regular linear factor to one input has no effect on the
-valuation of the original padded resultant. -/
 theorem padded_resultant_mul_linear (f g:R[X]) (d e:ℕ) (fn:f≠0)
     (fd:f.natDegree≤ d) (gd:g.natDegree≤ e) (c:R) (l:ℕ):
     resultant (f*(X-C c)^l) g (d+l) e =
@@ -112,9 +99,6 @@ theorem padded_resultant_mul_linear (f g:R[X]) (d e:ℕ) (fn:f≠0)
     _=_:=by
       rw [←d₀,resultant_add_left_deg _ _ _ _ _ le_rfl]
       ring
-
-/-- The forest may require a higher cap on the first input than the original
-Sylvester determinant uses. Pad on a residue where the second input is a unit. -/
 theorem forest_resultant_budget_pad_left (π:R) (pn:π≠0)
     (red:R→+*k) (redπ:red π=0) (units: ∀ x,red x≠0→ IsUnit x)
     {h n:ℕ} (F:Fin n→ JetTree R h)
@@ -135,7 +119,6 @@ theorem forest_resultant_budget_pad_left (π:R) (pn:π≠0)
   change _ ∣ resultant (f*(X-C c)^e) g (d+e) e at H
   rw [padded_resultant_mul_linear f g d e fne fd gd c e] at H
   exact (IsUnit.dvd_mul_right (reg.pow e)).mp H
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

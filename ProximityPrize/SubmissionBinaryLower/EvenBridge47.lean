@@ -44,7 +44,7 @@ theorem fourth47 (data:A.TerminalData B r) (input:NativeInputs A r)
     rw [← hr,hf,ord_pow x fn]
     exact ⟨ord x f,by norm_num;ring⟩
   apply even_global47 data input 3 (by decide) J e Jn en df gPow dPow he _ _ _ _ _ _ _ _ _ (by decide) (by decide)
-  exact fun st=> by rw [zero_mul,add_zero,one_mul];exact AstraLog6430.evenAux48 (by decide) st
+  exact fun st=> by rw [one_mul];exact AstraLog6430.evenAux48 (by decide) st
 
 def EvenExtra50 (x:ℕ→ℚ) (z db dt back:ℚ):Prop:=
   EvenRow50 251 28 224 102 84 14 107 0 28 0 2 x z 0 db dt back
@@ -55,10 +55,10 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
-    (EvenRow47 1068 226 776 374 272 92 372 53 98 (terminalCoordinates A B r)
+    (ThirdRow51 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
-    EvenRows49 (terminalCoordinates A B r)
-      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree ∧
+    ChargeEven51 (terminalCoordinates A B r)
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree (rebate49 D cut pole) ∧
     EvenExtra50 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree (rebate49 D cut pole):=by
   have fn:f≠0:=by
@@ -84,8 +84,14 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
   dsimp only at fl
   by_cases sm:j≤6
   · have ps:((2^j:ℕ):ℤ)=16∨((2^j:ℕ):ℤ)=32∨((2^j:ℕ):ℤ)=64:=by interval_cases j <;> decide
-    exact .inl (row 1068 226 776 374 272 92 372 53 98
-      (by decide) (by decide) (fun st=> AstraLog6430.evenSmall47 ps st))
+    left
+    rcases ps with ps|ps|ps
+    · left
+      exact row 13 (-3) 15 6 6 2 7 1 2 (by decide) (by decide) (fun st=> by rw [one_mul];exact AstraLog6430.evenAux48 (.inr ps) st)
+    · right;left
+      exact row 74 25 45 23 15 5 22 4 6 (by decide) (by decide) (fun st=> AstraLog6430.evenSmall32 ps st)
+    · right;right
+      exact row 111 (-15) 117 55 42 15 56 7 15 (by decide) (by decide) (fun st=> AstraLog6430.evenSmall64 ps st)
   have mid:7≤ j:=by omega
   have ps:((2^j:ℕ):ℤ)=128∨((2^j:ℕ):ℤ)=256∨((2^j:ℕ):ℤ)=512 ∨
       ((2^j:ℕ):ℤ)=1024∨2048≤((2^j:ℕ):ℤ):=by
@@ -112,10 +118,19 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     simpa only [EvenExtra50,EvenRow50,Int.cast_zero,zero_mul,add_zero] using
       paid 251 28 224 102 84 14 107 0 28 0 2 (by decide) (by decide) (by decide) (by decide) (by decide)
         (fun st nn rb=>by simp only [zero_mul,add_zero];exact AstraLog6430.evenCut50 pp st nn rb)
-  refine ticket_rows49 ps ?_ ?_ ?_ cap mp my paid.old
+  refine ticket_rows49 ps ?_ ?_ ?_ cap mp my paid ?_
   · exact_mod_cast fl
   · push_cast;exact dy
   · push_cast;exact yy
+  · intro big
+    have n:11≤j:=by
+      by_contra! h
+      have hh:(2:ℕ)^j≤2^10:=Nat.pow_le_pow_right (by decide) (by omega)
+      norm_num at hh
+      omega
+    have hd:(2:ℕ)^11∣2^j:=pow_dvd_pow 2 n
+    norm_num at hd
+    exact_mod_cast hd
 
 theorem third47 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
@@ -123,10 +138,10 @@ theorem third47 (data:A.TerminalData B r) (input:NativeInputs A r)
     (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
-    (EvenRow47 1068 226 776 374 272 92 372 53 98 (terminalCoordinates A B r)
+    (ThirdRow51 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
     EvenRows49 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree:=by
-  exact Or.imp_right And.left (third50 data input cut pole cn pn moved j level J e Jn en df gPow dPow f hf hdr)
+  exact Or.imp_right (fun h=>h.1.old) (third50 data input cut pole cn pn moved j level J e Jn en df gPow dPow f hf hdr)
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

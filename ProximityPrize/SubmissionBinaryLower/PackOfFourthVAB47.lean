@@ -20,15 +20,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 variable {S : KerD45Syzygy D} (f : Twin S)
-
 noncomputable def core47 {F : Type*} [Field F] (a : F[X]) := EuclideanDomain.gcd a a.derivative
-
 theorem deggcd47 {F : Type*} [Field F] [CharP F 2] (a : F[X]) (an : a≠0) :
     (denominator a).natDegree+(core47 a).natDegree=a.natDegree := by
   have gd : core47 a∣a := EuclideanDomain.gcd_dvd_left a a.derivative
@@ -36,14 +32,13 @@ theorem deggcd47 {F : Type*} [Field F] [CharP F 2] (a : F[X]) (an : a≠0) :
   have dn := (denominator_nonzero_and_relation _ an).1
   have eq : core47 a*denominator a=a := EuclideanDomain.mul_div_cancel' g gd
   rw [←natDegree_mul dn g,mul_comm,eq]
-
 include f in
 theorem guard47 (unpaid : ¬ FourthRow47 D) :
-    271600 ≤ (denominator (D.gj 2)).natDegree ∧
-    (core47 (D.gj 2)).natDegree≤27886 ∧ f.E.natDegree≤17150 ∧
-    (loc (low D)).natDegree≤12900 ∧ D.n3≤5750 ∧ cost D≤308600 ∧ 284880≤ cost D ∧
-    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤36273 ∧
-    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤56417 := by
+    262600 ≤ (denominator (D.gj 2)).natDegree ∧
+    (core47 (D.gj 2)).natDegree≤36967 ∧ f.E.natDegree≤22359 ∧
+    (loc (low D)).natDegree≤16785 ∧ D.n3≤7453 ∧ cost D≤311307 ∧ 280411≤ cost D ∧
+    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤47903 ∧
+    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤74776 := by
   have g := deggcd47 _ D.g2_ne_zero
   have a := (degABC D).1
   have sh := f.cap.short
@@ -62,7 +57,7 @@ include f in
 theorem guard50 (unpaid : ¬ FourthRow47 D) (u:ℕ)
     (u3:3*u≤(core47 (D.gj 2)).natDegree+f.E.natDegree)
     (u4:4*u≤(core47 (D.gj 2)).natDegree+2*f.E.natDegree) :
-    u ≤ 7943 ∧ 28*u+2*f.E.natDegree ≤238273 := by
+    u ≤ 10530 ∧ 28*u+2*f.E.natDegree ≤315872 := by
   have g := deggcd47 _ D.g2_ne_zero
   have a := (degABC D).1
   have sh := f.cap.short
@@ -77,12 +72,11 @@ theorem guard50 (unpaid : ¬ FourthRow47 D) (u:ℕ)
     omega
   unfold FourthRow47 at unpaid
   constructor <;> lia
-
 include f in
 theorem weight50 :
-    cost D+2*(loc (low D)).natDegree+f.E.natDegree≤325800 ∧
-    2*cost D+3*(loc (low D)).natDegree≤617200 ∧
-    cost D+(loc (low D)).natDegree≤308600 := by
+    cost D+2*(loc (low D)).natDegree+f.E.natDegree≤333668 ∧
+    2*cost D+3*(loc (low D)).natDegree≤622615 ∧
+    cost D+(loc (low D)).natDegree≤311307 := by
   have sh:=f.cap.short
   have ec:=f.cap.high
   have sx:=f.cap.syz
@@ -91,7 +85,6 @@ theorem weight50 :
   · omega
   constructor <;> omega
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -112,18 +105,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 namespace Family47
 variable {S : Finset K} {q : ℕ}
-
 structure Bands (f:Family47 S q) (cap den mid:ℕ) where
   r : f.Rich
   ad : ∀z∈S,(f.a z).natDegree+r.l.natDegree≤ cap
@@ -131,10 +119,8 @@ structure Bands (f:Family47 S q) (cap den mid:ℕ) where
   cd : ∀z∈S,(f.c z).natDegree+r.l.natDegree≤4194300+cap
   wd : ∀z∈S,den≤(denominator (f.a z)).natDegree
   md : ∀z∈S,mid≤(f.b z).natDegree
-  ld : cap=308600 → r.l.natDegree≤12900
-
+  ld : cap=312197 → r.l.natDegree≤16785
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -155,9 +141,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -165,7 +149,6 @@ open V47
 variable {S : Finset K} {q : ℕ} {f : Family47 S q}
 namespace Duo47
 variable (a : Duo47 f)
-
 section
 theorem ht_point (p : Vec) {J : Finset K} (hq : q=1∨q=2) (hs : 4≤ J.card)
     (b:Bool) : ∃z∈J,ht p ≤ (atx p (if b then (zc47 q z)^2 else zc47 q z)).natDegree := by
@@ -182,7 +165,6 @@ theorem ht_point (p : Vec) {J : Finset K} (hq : q=1∨q=2) (hs : 4≤ J.card)
     obtain ⟨u,_,v,_⟩ := cubic47_deg hq hs d
     exact max_le u v
   omega
-
 variable {k den mid:ℕ} (p : f.Bands k den mid)
 theorem c_price (hq : q=1∨q=2) (hs : 100000000≤ S.card) :
     ∀ i j,(a.M i j).natDegree ≤ 4194300+k-p.r.l.natDegree := by
@@ -210,14 +192,12 @@ variable {k den mid:ℕ} (p : f.Bands k den mid)
 theorem den_le : (denominator a.e).natDegree ≤ a.e.natDegree := by
   simpa using (denom_add a.en (one_ne_zero : (1:K[X])≠0)
     (one_ne_zero : (1:K[X])≠0) derivative_one).1
-
 theorem atx_deg (r : Vec) {x:K[X]} (deg : x.natDegree=0) :
     (atx r x).natDegree≤ ht r := by
   apply (natDegree_add_le _ _).trans
   apply max_le (at_le _ _)
   apply natDegree_mul_le.trans
   rw [deg,zero_add];exact at_le _ _
-
 theorem pp_cost (flat : ∀i,(a.p i).derivative=0)
     (hq:q=1∨q=2) (hs:100000000≤ S.card) :
     a.e.natDegree+ht a.p+p.r.l.natDegree≤ k ∧ den+ht a.p+p.r.l.natDegree≤ k ∧
@@ -244,7 +224,6 @@ theorem pp_cost (flat : ∀i,(a.p i).derivative=0)
   have ub := md.trans natDegree_mul_le
   rw [natDegree_mul hn a.gn] at ub
   omega
-
 include p in
 theorem dd_cost (flat : ∀i,(a.p i).derivative=0)
     (hq:q=1∨q=2) (hs:100000000≤ S.card) (nz:∀z∈S,f.b z≠0) :

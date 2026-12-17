@@ -1,24 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
 set_option Elab.async false
-
--- merged module NativePlaceBetaExteriorRows6407
 section Merged_NativePlaceBetaExteriorRows6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5200
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
 structure BetaExteriorOrders (a H ρ τ yₙ θ γ m : ℤ) : Prop where
   leading_nonnegative : 0≤ a
   middle_nonnegative : 0≤ H
@@ -34,13 +26,10 @@ structure BetaExteriorOrders (a H ρ τ yₙ θ γ m : ℤ) : Prop where
   minimum_alternative : 2*τ-ρ≤ m ∨ 8*τ+H-a-yₙ-4*ρ≤2*m ∨ 8*τ≤ a+yₙ+4*ρ
   leading_parity : a< m → (a-m)%2=0
   middle_parity : H< m → (H-m)%2=0
-
 def BetaExteriorPoleClass (a H ρ yₙ : ℤ) : Prop :=
   3*(-ρ)≤ a ∨ (yₙ=0 ∧ 20*(-ρ)≤7*a-3*H) ∨ (yₙ=1 ∧ 11*(-ρ)≤4*a)
-
 def BetaExteriorPoleBound (a H ρ yₙ : ℤ) : Prop :=
   3*(-ρ)≤ a ∨ 20*(-ρ)+3*H-3*yₙ≤7*a
-
 theorem BetaExteriorPoleBound.to_class {a H ρ yₙ : ℤ}
     (h : BetaExteriorPoleBound a H ρ yₙ) (hn : 0≤ H) (pole : ρ<0) (yBound : 0≤ yₙ ∧ yₙ≤1) :
     BetaExteriorPoleClass a H ρ yₙ := by
@@ -49,7 +38,6 @@ theorem BetaExteriorPoleBound.to_class {a H ρ yₙ : ℤ}
   by_cases z : yₙ=0
   · exact Or.inr (Or.inl ⟨z,by omega⟩)
   · exact Or.inr (Or.inr ⟨by omega,beta_pole_source_one_bound _ _ (by omega) (by omega)⟩)
-
 theorem BetaExteriorOrders.simple_denominator_root {a H ρ yₙ θ γ m : ℤ}
     (B : BetaExteriorOrders a H ρ 1 yₙ θ γ m) : 2≤γ := by
   have an := B.leading_nonnegative
@@ -63,7 +51,6 @@ theorem BetaExteriorOrders.simple_denominator_root {a H ρ yₙ θ γ m : ℤ}
   have possible : a=1 ∧ m=2 := by omega
   have parity := B.leading_parity (by omega)
   omega
-
 theorem BetaExteriorOrders.level_zero_root_charge {a H ρ τ yₙ θ γ m : ℤ}
     (B : BetaExteriorOrders a H ρ τ yₙ θ γ m) (positive : 0<τ) :
     2*τ-γ≤4*(τ-1) := by
@@ -73,9 +60,6 @@ theorem BetaExteriorOrders.level_zero_root_charge {a H ρ τ yₙ θ γ m : ℤ}
     omega
   · have := B.determinant_regular
     omega
-
-/-- The unforced exterior inequalities from actual translated polynomials,
-their rational plane, and regular differentiated rows. -/
 theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
     (V W rootK third : E) (ρ τ yₙ : ℤ)
     (an : A≠0) (bn : B≠0) (cn : C≠0) (pn : P≠0) (qn : Q≠0) (rn : R≠0)
@@ -149,7 +133,6 @@ theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
       omega
   exact ⟨Int.natCast_nonneg _,Int.natCast_nonneg _,τn,yBound,yu,kShape,qShape,hm,gamma0,f2,f3,f4,
     parity A an Areg,parity B bn Breg⟩
-
 omit [PerfectRing F 2] in
 theorem exists_exterior_flat_lift (x : F) (a b c p q r v : E) (an : a≠0) (qn : q≠0) :
     ∃ liftY : F[X], liftY.derivative=0 ∧ v+ι liftY≠0 ∧ ord x (v+ι liftY)≤0 ∧
@@ -179,21 +162,15 @@ theorem exists_exterior_flat_lift (x : F) (a b c p q r v : E) (an : a≠0) (qn :
     omega
   rw [eq,(ord_add_of_lt x vn dn' lt).2]
   exact vo
-
 section Native
-
 open B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative B6407ExteriorHasse
 open B6407TerminalResultant B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "Lx" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "J" => (algebraMap L[X] Lx)
-
-/-- The basic unforced exterior type rows on the true base-changed beta
-source. The lift can be chosen regular with a nonnegative plane pole order. -/
 theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -414,7 +391,6 @@ theorem native_beta_exterior_orders_and_pole_bounds {D : KerD45Data} {S : KerD45
       pole expanded swr parity ⟨Int.natCast_nonneg _,by exact_mod_cast yBound⟩
     simpa only [BetaExteriorPoleBound,ord_algebraMap] using row
   exact ⟨liftY,flat,actual,poles⟩
-
 theorem native_beta_exterior_orders_and_poles {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -430,37 +406,25 @@ theorem native_beta_exterior_orders_and_poles {D : KerD45Data} {S : KerD45Syzygy
           (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)) := by
   obtain ⟨liftY,flat,row,poles⟩ := native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
   exact ⟨liftY,flat,row,fun t p => (poles t p).to_class row.middle_nonnegative p row.source_order⟩
-
 end Native
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceBetaExteriorRows6407
-
--- merged module NativePlaceBetaGeometricRows6407
 section Merged_NativePlaceBetaGeometricRows6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 1900000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 local notation "jK" => (algebraMap K L)
 local notation "J" => (algebraMap L[X] (FractionRing L[X]))
-
-/-- The geometric place alternatives in common actual divisor coordinates.
-In the order-zero original class the pole witness is nonnegative. -/
 theorem native_beta_geometric_rows {D : KerD45Data} {S : KerD45Syzygy D}
     {p q r : K[X]} (data : NativeFlatBetaData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -512,7 +476,5 @@ theorem native_beta_geometric_rows {D : KerD45Data} {S : KerD45Syzygy D}
   rw [ord_fraction _ bn' Mn,rootMultiplicity_eq_zero unit,Nat.cast_zero,sub_zero]
   obtain ⟨liftY,flat,row,poles⟩ := native_beta_exterior_orders_and_poles data bn qn p2 q2 r2 x outside
   exact ⟨-ord x (extend jK (planeValue S)+J liftY),row,fun ht => poles (by exact_mod_cast ht)⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceBetaGeometricRows6407

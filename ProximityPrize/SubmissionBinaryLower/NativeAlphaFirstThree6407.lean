@@ -1,24 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407HighThreeProfile B6407ExteriorHasse
 open B6407TerminalResultant ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6600
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (a:K[X]) (an:a≠0):planeMap a≠0:=
   fun z=> an ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem derivative_square_charge (x:K) (a b u:K[X]) (un:u≠0)
     (sq:u^2=(a*b).derivative) (n:ℕ)
     (h:2*n≤ a.rootMultiplicity x+b.rootMultiplicity x):n≤ u.rootMultiplicity x:=by
@@ -30,7 +24,6 @@ private theorem derivative_square_charge (x:K) (a b u:K[X]) (un:u≠0)
     (d.symm ▸ pow_ne_zero _ (nz _ un)) (2*(n:ℤ)) (by rw [ord_algebraMap,rootMultiplicity_mul (mul_ne_zero an bn)];omega)
   rw [d,ord_pow x (nz _ un),ord_algebraMap] at e
   omega
-
 private theorem weighted_orders (x:K) {a b u v:E} (an:a≠0) (bn:b≠0)
     (n m nn mm:ℤ) (aN:n≤ ord x a) (bN:m≤ ord x b)
     (uN:u=0∨nn≤ ord x u) (vN:v=0∨mm≤ ord x v)
@@ -46,9 +39,6 @@ private theorem weighted_orders (x:K) {a b u v:E} (an:a≠0) (bn:b≠0)
     rw [ord_mul x bn z]
     exact Or.inr (add_le_add bN (vN.resolve_left z))
   exact general_ord_add_lower x sum first second
-
-/-- At a three-site the three native Wronskians acquire four extra
-orders, both for a regular fit and in the translated product bounds. -/
 theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (three:D.k i=3)
     (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
@@ -155,5 +145,4 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
     rw [←qP,ord_mul x (pow_ne_zero 2 (nz _ qn)) Vn,ord_pow x (nz _ qn)] at h
     exact h
   exact ⟨Pmix,Qmix,Rmix⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

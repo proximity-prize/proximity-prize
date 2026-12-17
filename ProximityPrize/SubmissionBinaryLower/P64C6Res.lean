@@ -2,24 +2,11 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfP64C6Theta
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
 set_option Elab.async false
-
-/-!
-# Resultant orders from finite flow evaluation
-
-The resultant is counted in the parameter variable over the fraction field of
-the coefficient ring. This avoids specializing the spatial variable at a field
-element, which would impose an unnecessary field-size bound.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Res
-
 open Polynomial
-
 section Scaling
-
 variable {B:Type*} [CommRing B]
-
 lemma coeff_eval_scaled (p:B[X]) (a:B) (k:ℕ):
     PowerSeries.coeff k (p.eval₂ PowerSeries.C (PowerSeries.C a*PowerSeries.X)) =
       p.coeff k*a^k:=by
@@ -31,17 +18,13 @@ lemma coeff_eval_scaled (p:B[X]) (a:B) (k:ℕ):
       by_cases h:n=k
       · subst k;simp
       · simp [h,Ne.symm h]
-
 lemma eval_shift_scaled (p:B[X]) (z a:B):
     (taylor z p).eval₂ PowerSeries.C (PowerSeries.C a*PowerSeries.X) =
       p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X):=by
   rw [taylor_apply,eval₂_comp]
   congr 1
   simp [add_comm]
-
 variable [IsDomain B]
-
-/-- A nonzero scaling preserves the order of vanishing at the centre. -/
 theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
     (hv:(PowerSeries.X:PowerSeries B)^r ∣
       p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)):
@@ -56,25 +39,17 @@ theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
   refine ⟨taylor (-z) q, ?_⟩
   have heq:=congrArg (taylor (-z)) hq
   simpa [taylor_taylor,taylor_X,sub_eq_add_neg] using heq
-
 end Scaling
-
 section Resultant
-
 variable {B:Type*} [CommRing B] [IsDomain B]
-
-/-- Evaluating `Y` along a curve and `Z` at `z + a t`. -/
 noncomputable def curveEval (y:PowerSeries B) (z a:B):
     Polynomial (Polynomial B) →+* PowerSeries B:=
   P64C6Flow.Ev y (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)
-
 omit [IsDomain B] in
 lemma curveEval_C (p:B[X]) (y:PowerSeries B) (z a:B):
     curveEval y z a (C p) =
       p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X):=by
   simp [curveEval,P64C6Flow.Ev,coe_eval₂RingHom]
-
-/-- Bezout's identity transfers the common finite flow order to the resultant. -/
 theorem pow_sub_dvd_resultant (R H:Polynomial (Polynomial B))
     (m n:ℕ) (hR:R.natDegree≤m) (hH:H.natDegree≤n) (hmn:m≠0∨n≠0)
     (y:PowerSeries B) (z a:B) (ha:a≠0) (r:ℕ)
@@ -85,9 +60,7 @@ theorem pow_sub_dvd_resultant (R H:Polynomial (Polynomial B))
   apply pow_sub_dvd_of_scaled _ z a ha r
   rw [← curveEval_C _ y z a, ← hpq,map_add,map_mul,map_mul]
   exact dvd_add (dvd_mul_of_dvd_left hRv _) (dvd_mul_of_dvd_left hHv _)
-
 variable [UniqueFactorizationMonoid B]
-
 lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
     (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ H):
     Polynomial.resultant R H R.natDegree H.natDegree≠0:=by
@@ -109,8 +82,6 @@ lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
   apply hne
   rwa [Polynomial.natDegree_map_eq_of_injective hinj,
     Polynomial.natDegree_map_eq_of_injective hinj]
-
-/-- Sum all forced parameter orders without choosing a spatial base point. -/
 theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
     (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ H)
     (dR dH:ℕ) (hRdeg: ∀ j,(R.coeff j).natDegree≤dR)
@@ -140,8 +111,6 @@ theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
     _=res.natDegree:=Polynomial.natDegree_map_eq_of_injective hf res
     _≤H.natDegree*dR+R.natDegree*dH:=
       Polynomial.natDegree_resultant_le_of_coeff_natDegree_le R H _ _ dR dH hRdeg hHdeg
-
 end Resultant
-
 end P64C6Res
 end ProximityPrize.SubmissionBinaryLower

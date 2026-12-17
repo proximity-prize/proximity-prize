@@ -20,14 +20,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 include f
-
 theorem endContradiction (i:K →+* F) (small:(tags47 D).card≤120000)
     (nz:f.C0.derivative≠0)
     (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
@@ -50,7 +47,6 @@ theorem endContradiction (i:K →+* F) (small:(tags47 D).card≤120000)
   have c:=vSum i f.C0.derivative s
   omega
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -71,14 +67,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 190893):
-    (tags47 d.D).card≤190892:=by
+    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 194520):
+    (tags47 d.D).card≤194519:=by
   have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
     intro i hi
     obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -91,9 +85,8 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
   have:=(Finset.card_le_card sub).trans (Finset.card_union_le _ _)
   unfold B6407LabelAlphabet.charge at charge
   omega
-
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<473270)
+    (sh:cost D+2*(D.n0+D.n1)<475595)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
   by_contra hn
@@ -117,19 +110,17 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
   unfold cost at *
   norm_num [wY] at *
   omega
-
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<473270)
+    (sh:cost D+2*(D.n0+D.n1)<475595)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   unfold OpSite
   rw [mid,zero_mul,zero_add,←mul_assoc,mul_comm (Ndom*D.gj 0),
     op_mul_flat _ _ _ _ (derivative_square _) (by rw [hasse2_square,derivative_comp_square];simp),
     middle_zero_op D κ mid sh mh kd,mul_zero]
-
 theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3)
-    (plane:cost D+2*(D.n0+D.n1)<473270) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400759+1195*D.n3)
+    (plane:cost D+2*(D.n0+D.n1)<475595) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   by_cases mid:D.gj 1=0
@@ -149,6 +140,5 @@ theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
   have raw:=f.cap.raw
   rw [loc_deg,low_card] at xs raw
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.GapSelect51
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTNodeReady50
 import ProximityPrize.SubmissionBinaryLower.FourthPrOp48
 set_option Elab.async false
@@ -42,14 +43,14 @@ private theorem point50 {D:K[X]} (h:IsCoprime D Ndom) (i:I):
 
 theorem clean_fit50 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (y:K) (hy:y∈W):
-    1478901≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
+    1478821≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
         (Finset.univ.filter fun i=>g.k i=0)).card+
       Motion48.mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t:=by
   let d:=x.d y (all y hy).good.mem
   let A:=Finset.univ.filter fun i=>g.k i=0
   let H:=(Az y).filter fun i:I=>g.k i=0
   let T:=Finset.univ.filter fun i:I=>g.k i=1∧v.t.eval (BinaryIRSProfile.domain i)=0
-  have n:1478901≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+  have n:1478821≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
   have h:d.D.Az⊆(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t\A)∪(H∪T):=by
     intro i hi
     have sub:W⊆u.V:=fun z h=>(all z h).mem
@@ -77,12 +78,12 @@ theorem clean_fit50 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   exact n.trans ((Finset.card_le_card h).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add_left (Finset.card_union_le H T) _)))
 
-theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
+theorem g_small48 (boost:Bool) (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
     (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V)
     (room:(p.r u.z).natDegree+v.t.natDegree+excess v u.z≤2490)
     (low:(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t≤4000)
-    (bill:∀y∈W,Motion48.Bill u x U (excess v u.z) y):
+    (bill:∀y∈W,if boost then Motion48.boostBill51 u x U (excess v u.z) y else Motion48.Bill u x U (excess v u.z) y):
     W.card≤490000000000000000:=by
   let d:=x.d u.z u.hz.mem
   have fee:=Tloss47_n d.D v.t
@@ -95,7 +96,7 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     have cp:=x.kcap u.z u.hz.mem
     have cap:∀i,g.k i≤3:=fun i=>by rw [←d.orders];exact cp i
     exact (Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
-  have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=240+d.D.n0+Tloss47 d.D v.t)
+  have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=320+d.D.n0+Tloss47 d.D v.t)
     (fun y hy=>by have:=ls y hy;have:=lm y;lia)
   have pair:∀i∈W,∀l∈W,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
     fun _ _ _ _ ne=>u.pr_cop hq ch ne
@@ -103,13 +104,19 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   change d.D.n0+Tloss47 d.D v.t≤4000 at low
   obtain ⟨σ,_⟩:=x.route u.z u.hz.mem
   have tjet50:=u.jet50 x hq ch.rt
-  refine le_trans (shade_count49 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
-    data (u.pr_t x hq ch) (fun n=>AbForce48.t_resultant50 σ n tjet50) pair (by lia) (by unfold d at *;lia) ha hb 510 489000000000000000
-    (by decide) (.inr (.inl (.inr (.inl ⟨rfl,le_refl _⟩)))) (Finset.univ.filter fun i=>g.k i=0)
+  refine le_trans (shade_count51 boost (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
+    data (u.pr_t x hq ch) (fun n=>AbForce48.t_resultant50 σ n tjet50) pair (by lia) (by unfold d at *;lia) ha hb 516 489000000000000000
+    (by decide) (.inr (.inr ⟨(Graph47.Ledger.bad_cap (x.area u.z u.hz.mem)).trans (by decide),
+      .inl ⟨rfl,le_refl _⟩⟩)) (Finset.univ.filter fun i=>g.k i=0)
     (by unfold KerD45Data.n0;rw [(x.d u.z u.hz.mem).orders])
     (fun i hi=>by rw [(x.d u.z u.hz.mem).orders];exact (Finset.mem_filter.mp hi).2) ?_) (by decide)
   intro y hy
-  refine ⟨240+Motion48.mass g Az y+Tloss47 d.D v.t,bill y hy,by have:=lm y;lia,?_⟩
+  refine ⟨320+Motion48.mass g Az y+Tloss47 d.D v.t,?_,by have:=lm y;lia,?_⟩
+  · have b:=bill y hy
+    cases boost
+    · exact Motion48.ordinary51 b
+    · rw [←d.orders,Graph47.Ledger.hitOne51_eq _ _ _ _ _ _ (fun _ hi=>(Finset.mem_filter.mp hi).2)]
+      exact b
   have h:=u.clean_fit50 x hq ch all sz y hy
   unfold denom at h
   have:=ls y hy

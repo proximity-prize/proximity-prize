@@ -49,9 +49,9 @@ open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
 
 theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
-    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5554181)
     {U₀:K[X]} {ix:ℕ} (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
-    (safe:Bound51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree)
+    (safe:Bound51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix)
     {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t))
     (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
@@ -62,18 +62,18 @@ theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
     (pass:Pulse51 (x.d u.z u.hz.mem).D v.t B o d ix β)
     (cost:B≤7624*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
     (tl:2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242403+2*(x.d u.z u.hz.mem).D.n3)+138824000)
-    (low:∀ z∈W,B≤7624*mass g Az z+tax z)
+      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242163+2*(x.d u.z u.hz.mem).D.n3)+150000000)
+    (low:∀ z∈W,B≤5224*mass g Az z+tax z)
     (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤2000 ∧
-       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤312197 ∧
          a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)):
-    FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q W P Az (1800000000000000000*q):=by
   let a:=x.d u.z u.hz.mem
   have cap:∀ i,g.k i≤3:=by rw [←a.orders];exact x.kcap _ _
   obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
   have ex:=nascent (P:=P) (Az:=Az) a
   have js:=joint_positions (P:=P) (Az:=Az) a v.t
-  have small:=safe.marked B cost
+  have small:=safe.marked B o d β pass cost
   have high:B≤120000000:=by have:=led.small;have:=led.few;omega
   have blend:=safe.blend
   have tr:=led.small
@@ -88,7 +88,7 @@ theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
   let pick (y:K) (hy:y∈W):NativeAt g y (P y) (Az y):=x.d y (sub hy)
   refine B6430StrongFourthGates.Motion48.pay51 g hq win.lower wh (by have:=win.height;omega) (quartic_lower _ _ g.quartic) cap
     _ W P _ p0 (fun i h=>(Finset.mem_filter.mp h).2.1) ed dd 0 B o d ix β bl
-    (B6430StrongFourthGates.Motion48.charge50 g _ _ _ _ p0 ed dd bl tight) ⟨small,high⟩ ready ?_ Az
+    (B6430StrongFourthGates.Motion48.charge51 g _ _ _ _ p0 ed dd bl tight) ⟨small,high⟩ ready ?_ Az
     ?_ ?_ ?_ ?_ ?_ tax ?_ ?_ sz ?_ ?_ ?_ ?_ mode
   · rw [natDegree_normalize]
     exact pass

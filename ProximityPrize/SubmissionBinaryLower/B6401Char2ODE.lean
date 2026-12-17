@@ -2,45 +2,19 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Tactic
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Characteristic-2 Hasse derivatives, exact global ODE theorem, and unbounded STEP 0A/0B/0C bounds
-
-Proves:
-1. Exact closed-form solution of the characteristic-2 Hasse ODE `c₀ f^{[2]} + c₁ f^{[1]} = 0`
-   (`c₀ ≠ 0`) on rational functions `P / Q` over an algebraically closed char-2 field `E`:
-   every denominator root `a ∈ E` satisfies `v_{X - a}(Q) % 4 ∈ {0, 3}` (when `gcd(P, Q) = 1`).
-2. Unbounded-`ℕ` Presburger (`omega`) proofs of all 6 local valuation bounds:
-   - STEP 0A (2 bounds for `K ≠ 0`, `ODE_holds`),
-   - STEP 0B (2 bounds for `b1c1`, `ODE_holds`),
-   - STEP 0C (2 bounds for `K ≠ 0`, `ODE_fail_B1_holds`, NO ODE needed!).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401Char2ODE
-
 open Polynomial
-
-/-! ### Part 1: Unbounded-`ℕ` STEP 0A, STEP 0B, STEP 0C local valuation bounds -/
-
-/-! ### Part 2: Characteristic-2 Hasse derivatives `D^[1], D^[2]` and global ODE theorem -/
-
 section Char2Hasse
-
 variable {E : Type*} [Field E] [CharP E 2]
-
-/-- The `k`-th Hasse derivative of a univariate polynomial (coefficient of `T^k` in `p(X + T)`). -/
 noncomputable def hasse (k : ℕ) (p : E[X]) : E[X] :=
   ∑ i ∈ p.support, C ((Nat.choose i k : E) * p.coeff i) * X ^ (i - k)
-
 omit [CharP E 2] in
 private lemma coeff_finset_sum_E {ι : Type*} (s : Finset ι) (f : ι → E[X]) (n : ℕ) :
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
   simp
-
 lemma coeff_hasse (k : ℕ) (p : E[X]) (n : ℕ) :
     (hasse k p).coeff n = (Nat.choose (n + k) k : E) * p.coeff (n + k) := by
   classical
@@ -70,50 +44,30 @@ lemma coeff_hasse (k : ℕ) (p : E[X]) (n : ℕ) :
       · have hch : Nat.choose i k = 0 := Nat.choose_eq_zero_of_lt (by omega)
         simp [hch]
     · rfl
-
 lemma hasse_one_eq_derivative (p : E[X]) : hasse 1 p = p.derivative := by
   ext n; simp [coeff_hasse, coeff_derivative, Nat.choose_one_right, mul_comm]
-
 lemma hasse_add (k : ℕ) (p q : E[X]) : hasse k (p + q) = hasse k p + hasse k q := by
   ext n; simp [coeff_hasse, mul_add]
-
 end Char2Hasse
-
-/-! ### Part 3: Unbounded-`ℕ` 15-column STEP `omega` theorems (`K ≠ 0`) -/
-
-/-- The 10 local point types for the 15-column `K ≠ 0` STEP inequalities. -/
 inductive Step15Pt where
   | out | k0 | k1U | k2noU | k2U | k2U_mL | k2U_mb | k3U | k3U_mL | k3U_mb
   deriving DecidableEq
-
 namespace Step15Pt
-
 def nu : Step15Pt → ℕ
   | .out => 0 | _ => 1
-
 def m0 : Step15Pt → ℕ
   | .k0 => 1 | _ => 0
-
 def m1 : Step15Pt → ℕ
   | .k1U => 1 | _ => 0
-
 def m2 : Step15Pt → ℕ
   | .k2noU => 1 | _ => 0
-
 def k3 : Step15Pt → ℕ
   | .k3U | .k3U_mL | .k3U_mb => 1 | _ => 0
-
 def isML : Step15Pt → Bool
   | .k2U_mL | .k3U_mL => true | _ => false
-
 end Step15Pt
-
-/-! ### Part 4: Char-2 Hasse Leibniz rules, 4th-power Wronskian-ODE dichotomy, and `Z_ODE` (`ODE_fail`) -/
-
 section Char2HasseExt
-
 variable {E : Type*} [Field E] [CharP E 2]
-
 lemma hasse_two_mul (p q : E[X]) :
     hasse 2 (p * q) = hasse 2 p * q + p.derivative * q.derivative + p * hasse 2 q := by
   induction p using Polynomial.induction_on' with
@@ -203,32 +157,24 @@ lemma hasse_two_mul (p q : E[X]) :
               · simp [show a + (b - 2) ≠ n by omega]
               · have : Nat.choose b 2 = 0 := Nat.choose_eq_zero_of_lt (by omega); simp [this]
             rw [hA, hB, hC, add_zero, add_zero]
-
 lemma char2_add_self (p : E[X]) : p + p = 0 := by
   ext n; simp [CharTwo.add_self_eq_zero]
-
 lemma char2_derivative_sq (p : E[X]) : (p ^ 2).derivative = 0 := by
   rw [sq, derivative_mul, mul_comm p.derivative p, char2_add_self]
-
 lemma char2_derivative_pow_four (p : E[X]) : (p ^ 4).derivative = 0 := by
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, char2_derivative_sq]
-
 lemma char2_hasse_two_sq (p : E[X]) : hasse 2 (p ^ 2) = p.derivative ^ 2 := by
   rw [sq, hasse_two_mul]
   calc hasse 2 p * p + p.derivative * p.derivative + p * hasse 2 p
       = (p * hasse 2 p + p * hasse 2 p) + p.derivative ^ 2 := by ring
     _ = p.derivative ^ 2 := by rw [char2_add_self, zero_add]
-
 lemma char2_hasse_two_pow_four (p : E[X]) : hasse 2 (p ^ 4) = 0 := by
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, char2_hasse_two_sq, char2_derivative_sq, zero_pow (by norm_num)]
-
 lemma char2_add_pow_four (p q : E[X]) : (p + q) ^ 4 = p ^ 4 + q ^ 4 := by
   have h2 : ∀ a b : E[X], (a + b) ^ 2 = a ^ 2 + b ^ 2 := fun a b => by
     calc (a + b) ^ 2 = a ^ 2 + (a * b + a * b) + b ^ 2 := by ring
       _ = a ^ 2 + b ^ 2 := by rw [char2_add_self, add_zero]
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, h2, h2, ← pow_mul, ← pow_mul]
-
 end Char2HasseExt
-
 end B6401Char2ODE
 end ProximityPrize.SubmissionBinaryLower

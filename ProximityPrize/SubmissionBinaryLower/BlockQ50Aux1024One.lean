@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validQ50Aux512Two:ValidE50 (-512) auxSpecE45 ⟨4868,7513,0,7170,12350,3895,629,0,0,0,0,23831,4244,24700,312⟩ 342:=by
   constructor
@@ -18,7 +17,6 @@ theorem Point39.validQ50Aux512Two:ValidE50 (-512) auxSpecE45 ⟨4868,7513,0,7170
     norm_num [Range43] at range
     simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
     have ze:z=0:=hsp (by decide)
-
     have zlo:512≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -216,7 +214,6 @@ theorem Point39.validQ50Aux512Two:ValidE50 (-512) auxSpecE45 ⟨4868,7513,0,7170
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50Aux1024One:ValidE50 1024 auxSpecE45 ⟨4881,7500,0,7155,12350,3932,614,0,0,1890,0,23869,4655,19835,315⟩ 333:=by
@@ -227,7 +224,6 @@ theorem Point39.validQ50Aux1024One:ValidE50 1024 auxSpecE45 ⟨4881,7500,0,7155,
     norm_num [Range43] at range
     simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
     clear hsp
-
     have zlo:1024≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -425,7 +421,6 @@ theorem Point39.validQ50Aux1024One:ValidE50 1024 auxSpecE45 ⟨4881,7500,0,7155,
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

@@ -1,13 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
 import ProximityPrize.SubmissionBinaryLower.TiltedT36410
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410CertsT1T2
 open B6407IntSmallCerts B6410PointSurplus
 set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 65536
-
 def certsT1Block0 : List T1Cert := [
   ⟨0, 1, 1048574, 1048575, 1979, 100, 170, 12, 0, 0, 92413189, 0, 1000000000, 28269258837900, 6316867, 687454958, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨0, 2, 2, 1, 1979, 100, 30, 2, 2, 2, 59503424, 2, 1000000000, 906446918400, 488863, 232819944, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -34,14 +32,12 @@ def certsT1Block0 : List T1Cert := [
   ⟨4, 10, 10, 1, 1979, 100, 8, 6, 0, 0, 0, 18298319, 1000000000, 192392270208, 36366739, 422569931, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨4, 12, 12, 1, 1979, 100, 40, 6, 0, 0, 0, 7656250, 1000000000, 2216000000000, 10775462, 211674181, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT1Block0_ok : certsT1Block0.all B6410PointSurplus.checkT1Cert = true := by decide +kernel
-
 def certsT1Block1 : List T1Cert := [
   ⟨4, 14, 14, 1, 1979, 100, 10, 1, 0, 0, 0, 13, 10000, 1260200, 466017, 217186186, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨4, 16, 16, 1, 1979, 100, 10, 1, 0, 0, 0, 1, 1000, 129000, 4034629, 970920136, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨4, 18, 18, 1, 1979, 100, 10, 1, 0, 0, 0, 1, 1000, 127600, 6544192, 660012641, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨6, 7, 7340024, 1048575, 1979, 100, 20, 10, 0, 0, 0, 35884253, 1000000000, 796742665200, 119584, 816050239, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨6, 7, 7340024, 1048575, 1979, 100, 20, 10, 0, 0, 0, 35881465, 1000000000, 796775006000, 44060, 1000000000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 8, 8, 1, 99, 8, 9, 8, 943482260, 188696452, 0, 27777778, 1000000000, 258999999496, 519784, 751901539, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 8, 99, 8, 67, 4, 10, 8, 0, 0, 0, 22500001, 1000000000, 329999994400, 129683787, 625597318, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 8, 67, 4, 1979, 100, 10, 1, 0, 0, 0, 15, 10000, 1282000, 5799289, 801742240, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -64,9 +60,7 @@ def certsT1Block1 : List T1Cert := [
   ⟨10, 14, 14, 1, 1979, 100, 10, 8, 0, 0, 0, 10416667, 1000000000, 429416663800, 81210439, 978791024, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨10, 16, 16, 1, 1979, 100, 8, 6, 0, 0, 0, 4926717, 1000000000, 273117855232, 55889129, 724674673, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT1Block1_ok : certsT1Block1.all B6410PointSurplus.checkT1Cert = true := by decide +kernel
-
 def certsT1Block2 : List T1Cert := [
   ⟨10, 18, 18, 1, 1979, 100, 8, 2, 0, 0, 0, 13950893, 10000000000, 1376785713024, 2658650, 623889633, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨12, 13, 13631474, 1048575, 1979, 100, 10, 8, 0, 0, 0, 96, 10000, 4432400, 6368, 5533135, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -80,22 +74,17 @@ def certsT1Block2 : List T1Cert := [
   ⟨16, 18, 18, 1, 1979, 100, 8, 4, 0, 0, 0, 1, 1000, 239120, 253635, 26559991, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨18, 19, 19922924, 1048575, 1979, 100, 10, 8, 878765802, 67597370, 0, 4354839, 1000000000, 533403220900, 26663377, 293483102, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, true, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT1Block2_ok : certsT1Block2.all B6410PointSurplus.checkT1Cert = true := by decide +kernel
-
 def certsT1 : List T1Cert := certsT1Block0 ++ certsT1Block1 ++ certsT1Block2
-
 theorem certsT1_ok : certsT1.all B6410PointSurplus.checkT1Cert = true := by
   simp only [certsT1, List.all_append, certsT1Block0_ok, certsT1Block1_ok, certsT1Block2_ok, Bool.true_and]
-
 def checkT2Entry (c : T2Cert) : Bool :=
   B6410TiltedT3.t2RecoveryRow c || B6410PointSurplus.checkT2Cert c
-
 def certsT2Block0 : List T2Cert := [
   ⟨0, 0, 2097148, 1048575, 1979, 100, 14, 2, 0, 0, 0, 34, 0, 0, 1000, 386336, 448069, 667926527, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨1, 0, 2097148, 1048575, 23, 10, 100, 12, 204500001, 204500001, 0, 101200000, 0, 0, 1000000000, 20066000010000, 21561, 115834157, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨1, 0, 2097148, 1048575, 23, 10, 100, 12, 204500001, 204500001, 0, 101200000, 0, 0, 1000000000, 20066000010000, 15786, 115834157, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨1, 0, 23, 10, 11, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨1, 0, 11, 4, 2179, 200, 361, 52, 0, 0, 0, 134609925, 0, 0, 1000000000, 261968000000000, 178074, 451465381, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨1, 0, 11, 4, 2179, 200, 361, 52, 0, 0, 0, 134609925, 0, 0, 1000000000, 261968000000000, 165452, 451465381, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨1, 0, 2179, 200, 1979, 100, 8, 2, 0, 0, 0, 39062500, 0, 0, 1000000000, 132000000000, 8712749, 858681616, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨2, 0, 3145723, 1048575, 1979, 100, 100, 12, 0, 0, 0, 77576102, 62411950, 0, 1000000000, 20066000000000, 3509722, 308496517, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨4, 0, 5242873, 1048575, 1979, 100, 100, 12, 0, 0, 0, 38263051, 101200000, 0, 1000000000, 20066000000000, 22625842, 983089171, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -120,9 +109,7 @@ def certsT2Block0 : List T2Cert := [
   ⟨18, 2, 19922923, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 4, 10000, 1507264, 996298, 265048151, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨0, 4, 6291448, 1048575, 1979, 100, 10, 2, 0, 0, 0, 34, 0, 0, 1000, 201200, 8381437, 917997929, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block0_ok : certsT2Block0.all checkT2Entry = true := by decide +kernel
-
 def certsT2Block1 : List T2Cert := [
   ⟨1, 4, 6291448, 1048575, 1979, 100, 10, 2, 0, 0, 0, 34, 0, 0, 1000, 204600, 435309, 690837101, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨2, 4, 6291448, 1048575, 1979, 100, 10, 3, 0, 0, 0, 0, 0, 19166667, 1000000000, 213666666400, 7722887, 533509689, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -143,15 +130,13 @@ def certsT2Block1 : List T2Cert := [
   ⟨4, 6, 8388598, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 12518750, 1000000000, 21338875000000, 10817677, 978942288, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨5, 6, 8388598, 1048575, 1979, 100, 100, 12, 185431819, 37086364, 0, 0, 0, 9009091, 1000000000, 22291181810000, 447593, 582699965, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 6, 8388598, 1048575, 1979, 100, 100, 12, 152832300, 30566460, 0, 0, 0, 9009091, 1000000000, 22291181800000, 171140, 455283151, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨7, 6, 8388598, 1048575, 1979, 100, 100, 12, 107786845, 21557369, 0, 0, 0, 9009091, 1000000000, 22291181800000, 232763, 899128222, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨7, 6, 8388598, 1048575, 1979, 100, 100, 12, 107786845, 21557369, 0, 0, 0, 9009091, 1000000000, 22291181800000, 189471, 899128222, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨8, 6, 9437173, 1048575, 1979, 100, 100, 12, 0, 0, 0, 12285779, 0, 9009091, 1000000000, 22291181800000, 3599958, 941406319, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨10, 6, 11534323, 1048575, 1979, 100, 8, 6, 0, 0, 0, 6566641, 0, 12695313, 1000000000, 240874998656, 31755, 39641612, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨12, 6, 13631473, 1048575, 1979, 100, 100, 12, 0, 0, 0, 39313051, 0, 5447223, 1000000000, 23787166340000, 15009612, 962831287, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨14, 6, 15728623, 1048575, 1979, 100, 100, 12, 0, 0, 0, 39838051, 0, 4850000, 1000000000, 24059000000000, 19159319, 630429022, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block1_ok : certsT2Block1.all checkT2Entry = true := by decide +kernel
-
 def certsT2Block2 : List T2Cert := [
   ⟨16, 6, 17825773, 1048575, 1979, 100, 8, 3, 0, 0, 0, 0, 0, 1116618, 1000000000, 193565341952, 3567985, 830092657, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨18, 6, 19922923, 1048575, 1979, 100, 100, 12, 0, 0, 0, 39838051, 0, 3997917, 1000000000, 24458874540000, 32131591, 515947029, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -178,13 +163,11 @@ def certsT2Block2 : List T2Cert := [
   ⟨5, 10, 12582898, 1048575, 1979, 100, 10, 2, 0, 0, 0, 0, 0, 18, 10000, 2166000, 138485, 152279886, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨6, 10, 12582898, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 6128125, 1000000000, 23256062500000, 10200396, 544589885, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block2_ok : certsT2Block2.all checkT2Entry = true := by decide +kernel
-
 def certsT2Block3 : List T2Cert := [
   ⟨7, 10, 12582898, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 11290736, 1000000000, 246081860096, 15292235, 686949911, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨8, 10, 12582898, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 6128125, 1000000000, 23501187500000, 1278749, 197515583, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨9, 10, 12582898, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 3957325, 1000000000, 63481598915000, 130041, 779316205, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨9, 10, 12582898, 1048575, 1979, 100, 170, 12, 0, 0, 0, 0, 0, 3957325, 1000000000, 63481598915000, 55468, 779316205, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨10, 10, 12582898, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 6536667, 1000000000, 23329599860000, 1271731, 333031015, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨11, 10, 12582898, 1048575, 1979, 100, 100, 12, 0, 0, 0, 355551, 0, 6536667, 1000000000, 23329599860000, 170277, 47097209, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨12, 10, 13631473, 1048575, 1979, 100, 100, 12, 124269736, 13807749, 0, 0, 0, 5616151, 1000000000, 23992371510000, 2142976, 997597819, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -207,9 +190,7 @@ def certsT2Block3 : List T2Cert := [
   ⟨13, 12, 14680048, 1048575, 1979, 100, 100, 12, 0, 0, 0, 9468972, 0, 5105264, 1000000000, 24360209920000, 1109517, 480179338, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨14, 12, 15728623, 1048575, 1979, 100, 100, 12, 0, 0, 0, 4101209, 0, 5105264, 1000000000, 24360209920000, 3468449, 933408145, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block3_ok : certsT2Block3.all checkT2Entry = true := by decide +kernel
-
 def certsT2Block4 : List T2Cert := [
   ⟨16, 12, 17825773, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 3718335, 1000000000, 292876143360, 44670931, 986887108, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨18, 12, 19922923, 1048575, 1979, 100, 10, 3, 99800278, 7676947, 2, 2, 2, 1333336, 1000000000, 293199958400, 688342, 300807507, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -224,7 +205,7 @@ def certsT2Block4 : List T2Cert := [
   ⟨8, 14, 16777198, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 5521853, 1000000000, 275885371776, 8931631, 129964047, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨9, 14, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 4217392, 1000000000, 24999477760000, 15305149, 890558361, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨10, 14, 16777198, 1048575, 1979, 100, 100, 12, 0, 0, 0, 0, 0, 4619048, 1000000000, 24710285440000, 10222769, 968183330, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
-  ⟨11, 14, 16777198, 1048575, 1979, 100, 14, 3, 2390816327, 217346939, 0, 0, 38162788, 23469388, 10000000000, 5043999996240, 9722, 649900881, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
+  ⟨11, 14, 16777198, 1048575, 1979, 100, 14, 3, 117277704, 10661609, 0, 0, 0, 2929733, 1000000000, 491834959612, 408420, 1000000000, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨12, 14, 16777198, 1048575, 1979, 100, 8, 6, 315693540, 28699413, 0, 0, 0, 3580730, 1000000000, 293791660800, 17219002, 504527955, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨13, 14, 16777198, 1048575, 1979, 100, 8, 6, 231562086, 21051099, 0, 0, 0, 3736414, 1000000000, 292695645440, 9015722, 269883203, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨14, 14, 16777198, 1048575, 1979, 100, 8, 6, 191464222, 17405839, 0, 0, 0, 3736414, 1000000000, 292695645440, 14602069, 444494561, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -236,9 +217,7 @@ def certsT2Block4 : List T2Cert := [
   ⟨2, 16, 18874348, 1048575, 1979, 100, 8, 2, 0, 0, 0, 0, 0, 5, 10000, 1496000, 1271129, 301829109, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨3, 16, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 7401316, 1000000000, 244157893120, 42538641, 273778583, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block4_ok : certsT2Block4.all checkT2Entry = true := by decide +kernel
-
 def certsT2Block5 : List T2Cert := [
   ⟨4, 16, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 4338437, 1000000000, 276795684864, 131422771, 989856138, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨5, 16, 18874348, 1048575, 1979, 100, 8, 6, 0, 0, 0, 0, 0, 4145545, 1000000000, 280264027520, 103560662, 872743627, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
@@ -256,19 +235,12 @@ def certsT2Block5 : List T2Cert := [
   ⟨17, 16, 18874348, 1048575, 1979, 100, 10, 6, 120673990, 9282615, 0, 0, 0, 5248582, 1000000000, 424122120800, 39264291, 820397113, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩,
   ⟨18, 16, 19922923, 1048575, 1979, 100, 14, 3, 1850774213, 142367247, 0, 0, 0, 18896447, 10000000000, 5202222241480, 8611, 8537693, ⟨false, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 ]
-
 theorem certsT2Block5_ok : certsT2Block5.all checkT2Entry = true := by decide +kernel
-
 def certsT2 : List T2Cert := certsT2Block0 ++ certsT2Block1 ++ certsT2Block2 ++ certsT2Block3 ++ certsT2Block4 ++ certsT2Block5
-
 theorem certsT2_ok : certsT2.all checkT2Entry = true := by
   simp only [certsT2, List.all_append, certsT2Block0_ok, certsT2Block1_ok, certsT2Block2_ok, certsT2Block3_ok, certsT2Block4_ok, certsT2Block5_ok, Bool.true_and]
-
--- Table coverage and geometric routing follow.
-
 open B6401Params hiding A
 open B6401SmallAlg (checkCover exists_mem_of_checkCover)
-
 def splitLeading {α : Type*} (p : α → Bool) : List α → List α × List α
   | [] => ([], [])
   | x :: xs =>
@@ -276,7 +248,6 @@ def splitLeading {α : Type*} (p : α → Bool) : List α → List α × List α
         let pr := splitLeading p xs
         (x :: pr.1, pr.2)
       else ([], x :: xs)
-
 lemma splitLeading_spec {α : Type*} (p : α → Bool) (L : List α) :
     (∀ x ∈ (splitLeading p L).1, x ∈ L ∧ p x = true) ∧
     (∀ x ∈ (splitLeading p L).2, x ∈ L) := by
@@ -294,13 +265,10 @@ lemma splitLeading_spec {α : Type*} (p : α → Bool) (L : List α) :
       · simp only [hp, ↓reduceIte]
         exact ⟨fun _ h => (List.not_mem_nil h).elim, fun _ hx => hx⟩
 abbrev cMax : ℚ := 1979 / 100
-
-/-- An empty interval imposes no obligation on the table. -/
 def checkLiveCover {α : Type*} (lo hi : α → ℕ × ℕ)
     (startN startD endN endD : ℕ) (rows : List α) : Bool :=
   if endN * startD < startN * endD then true
   else checkCover lo hi startN startD endN endD rows
-
 theorem exists_mem_of_checkLiveCover {α : Type*} (lo hi : α → ℕ × ℕ)
     (startN startD endN endD : ℕ) (hstartD : 0 < startD) (hendD : 0 < endD)
     (L : List α) (hchk : checkLiveCover lo hi startN startD endN endD L = true)
@@ -311,30 +279,22 @@ theorem exists_mem_of_checkLiveCover {α : Type*} (lo hi : α → ℕ × ℕ)
   have hn : ¬ endN * startD < startN * endD := not_lt_of_ge (by exact_mod_cast cross)
   exact exists_mem_of_checkCover lo hi startN startD endN endD hstartD hendD L
     (by simpa only [checkLiveCover, if_neg hn] using hchk) x hlo hhi
-
 abbrev checkT1Entry := B6410PointSurplus.checkT1Cert
--- checkT2Entry defined above certsT2Block0
-
 theorem certsT1_cap2 :
     certsT1.all T1Cert.hasCap2 = true := by decide +kernel
-
 def t1ExpectedKeys : List (ℕ × ℕ) :=
   ((List.range 13).map (2 * ·)).flatMap fun d1 =>
     ((d1 + 1) :: ((List.range 13).map (2 * ·)).filter (d1 + 1 < ·)).map fun d0Eff => (d1, d0Eff)
-
 def t1StartPair (d1 d0Eff : ℕ) : ℕ × ℕ :=
   if d1 == 4 && d0Eff == 5 then (28, 5)
   else if d0Eff == d1 + 1 then (d0Eff * wY - 1, wY)
   else (d0Eff, 1)
-
 def checkT1AllCovers : Bool :=
   t1ExpectedKeys.all fun (d1, d0Eff) =>
     let (sN, sD) := t1StartPair d1 d0Eff
     checkLiveCover (fun c => (c.cLoNum, c.cLoDen)) (fun c => (c.cHiNum, c.cHiDen)) sN sD 1979 100
       (certsT1.filter fun c => c.d1 == d1 && c.d0Eff == d0Eff)
-
 theorem t1AllCovers_ok : checkT1AllCovers = true := by decide +kernel
-
 theorem exists_t1Cert (d1 d0Eff : ℕ) (hd1_le : d1 ≤ 24) (hd1_even : d1 % 2 = 0)
     (hd0 : d0Eff = d1 + 1 ∨ (d1 + 1 < d0Eff ∧ d0Eff ≤ 24 ∧ d0Eff % 2 = 0))
     (cVal : ℚ)
@@ -360,20 +320,15 @@ theorem exists_t1Cert (d1 d0Eff : ℕ) (hd1_le : d1 ≤ 24) (hd1_even : d1 % 2 =
   have ⟨hc_mem, hc_eq⟩ := List.mem_filter.mp hc_filt
   simp only [Bool.and_eq_true, beq_iff_eq] at hc_eq
   exact ⟨c, hc_mem, hc_eq.1, hc_eq.2, List.all_eq_true.mp certsT1_ok c hc_mem, hclo, hchi⟩
-
-/-- Table 2 expected `(d1, d2)` list. -/
 def t2ExpectedKeys : List (ℕ × ℕ) :=
   ((List.range 12).map (2 * ·)).flatMap fun d2 =>
     ((List.range 25).filter fun d1 => d1 ≤ d2 + 1 || d1 % 2 == 0).map fun d1 => (d1, d2)
-
 def checkT2AllCovers : Bool :=
   t2ExpectedKeys.all fun (d1, d2) =>
     checkLiveCover (fun c => (c.cLoNum, c.cLoDen)) (fun c => (c.cHiNum, c.cHiDen))
       (max (d2 + 2) (d1 + 1) * wY - 2) wY 1979 100
       (certsT2.filter fun c => c.d1 == d1 && c.d2 == d2)
-
 theorem t2AllCovers_ok : checkT2AllCovers = true := by decide +kernel
-
 theorem exists_t2Cert (d1 d2 : ℕ) (hd2_le : d2 ≤ 22) (hd2_even : d2 % 2 = 0)
     (hd1_le : d1 ≤ 24) (hd1_par : d1 ≤ d2 + 1 ∨ d1 % 2 = 0)
     (cVal : ℚ) (hlo : ((max (d2 + 2) (d1 + 1) * wY - 2 : ℕ) : ℚ) / (wY : ℚ) ≤ cVal) (hhi : cVal ≤ cMax) :
@@ -393,7 +348,6 @@ theorem exists_t2Cert (d1 d2 : ℕ) (hd2_le : d2 ≤ 22) (hd2_even : d2 % 2 = 0)
   have ⟨hc_mem, hc_eq⟩ := List.mem_filter.mp hc_filt
   simp only [Bool.and_eq_true, beq_iff_eq] at hc_eq
   exact ⟨c, hc_mem, hc_eq.1, hc_eq.2, List.all_eq_true.mp certsT2_ok c hc_mem, hclo, hchi⟩
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6401KerD2 B6407IntFarkas
 open B6401SmallAlg (wdegBiDom)
@@ -407,10 +361,8 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 open B6401FactorBound (card_evalZBiPoly_natDegree_lt_le card_evalZBiPoly_good_deg_le degZ_resultant_biPoly_le
   card_evalZ_poly_eq_zero_le wdegBiDom_coeff_le_of_wdeg wdegBiDom_le_of_wdeg_coeff wdegBiDom_ge_natDegree_mul)
-
 private lemma eval_resultant_eq_zero_of_common_root {F : Type*} [Field F]
     (f g : BiPoly F) (df dg : ℕ) (hf : f.natDegree ≤ df) (hg : g.natDegree ≤ dg)
     (P : Polynomial F) (hPf : f.eval P = 0) (hPg : g.eval P = 0) (hpos : 0 < df + dg) :
@@ -463,7 +415,6 @@ private lemma eval_resultant_eq_zero_of_common_root {F : Type*} [Field F]
         show dg = (g.map ψ).natDegree + (dg - (g.map ψ).natDegree) by omega,
         Polynomial.resultant_add_right_deg _ _ _ _ _ le_rfl, hres_nat]
       ring
-
 private lemma resYKerD1Fn_le_ord (d0 d1 k : ℕ) (hd0 : d0 ≤ max d0 (d1 + 1)) :
     resYKerD1Fn d1 (max d0 (d1 + 1)) k ≤ resYKerD1Ord d0 d1 k := by
   unfold resYKerD1Fn
@@ -478,7 +429,6 @@ private lemma resYKerD1Fn_le_ord (d0 d1 k : ℕ) (hd0 : d0 ≤ max d0 (d1 + 1)) 
     have hne : (d0 == d1 + 1) = false := beq_false_of_ne (by omega)
     simp only [hne, Bool.false_eq_true, ↓reduceIte]
     exact le_rfl
-
 theorem t1_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 1 → Fld)
     (y : Idx → Fld) (k : Idx → ℕ)
     (hvan : ∀ i : Idx, twOrdGE (∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly (BinaryIRSProfile.domain i) (y i) e.1) (k i))
@@ -587,7 +537,6 @@ theorem t1_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 1 → Fld)
   obtain ⟨c, hc_mem, hcd1, hcd0, hc_entry, hc_lo, hc_hi⟩ :=
     exists_t1Cert d1 d0Eff hd1_le24 hd1_ev hd0_eff_spec ((W_F : ℚ) / (wY : ℚ)) hlo_t1 hWF_hi
   have hchk : B6410PointSurplus.checkT1Cert c = true := hc_entry
-  -- Prove f1.eval P ≠ 0!
   have hf1_P_ne : f1.eval P ≠ 0 := by
     intro h0
     by_cases hd1_0 : d1 = 0
@@ -609,7 +558,6 @@ theorem t1_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 1 → Fld)
         rw [hFexp] at hev; unfold evalContact at hev
         simpa [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_X, h0] using hev
       exact hRes_ne hd1_2 (eval_resultant_eq_zero_of_common_root f0 f1 d0 d1 le_rfl le_rfl P hf0_P h0 (by omega))
-  -- Prove the 3 sum bounds for B6410PointSurplus.checkT1Cert_sound!
   have hbm1 : ∀ i : Idx, biMultGE (BinaryIRSProfile.domain i) (y i) f1 (2 * k i - 1) :=
     fun i => (kerD1_local_ords hwYpos (BinaryIRSProfile.domain i) (y i) f_coord (hvan i)).2
   have hf1_sum : (∑ i ∈ Az, ((2 * k i - 1 : ℕ) : ℚ)) ≤ ((W_F : ℚ) / (wY : ℚ) - 1) * (wY : ℚ) + 1 := by
@@ -716,11 +664,10 @@ theorem t1_surplus_of_point {W_F : ℕ} (f_coord : KerDIdx wY W_F 1 → Fld)
     · split_ifs at hchk <;> simp_all
   refine ⟨c,hmpos,hpars.1,hpars.2.1,hpars.2.2.1,hpars.2.2.2,hc_hi,hsurp,hcap1,?_⟩
   exact hcap2_fn (List.all_eq_true.mp certsT1_cap2 c hc_mem)
-
 theorem small_linear
     (u₀ u₁ : Idx → Fld) {W_F D_ZF q₀ : ℕ} (hq₀ : q₀ = 1 ∨ q₀ = 2)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ cMax)
-    (hDZ : D_ZF ≤ 357)
+    (hDZ : D_ZF ≤ 365)
     (f_coord : KerDIdx wY W_F 1 → Polynomial Fld)
     (hirr : Irreducible (liftCRat (∑ e : KerDIdx wY W_F 1, cC (f_coord e) * kerDBasisPoly e.1)))
     (hFdeg : (∑ e : KerDIdx wY W_F 1, cC (f_coord e) * kerDBasisPoly e.1).natDegree = 1)
@@ -750,7 +697,6 @@ theorem small_linear
     · simp [he]
     · have h1 := coord_wYZ_le_of_wYZ_ne (by norm_num [wY]) f_coord hf_wYZ e he
       omega
-  -- Global exact local orders `k i` (independent of `z`!)
   let Loc (i : Idx) : LocalPoly (Polynomial Fld) :=
     ∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly (Polynomial.C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
   have hLoc_ne : ∀ i : Idx, Loc i ≠ 0 := fun i =>
@@ -794,7 +740,6 @@ theorem small_linear
       exact_mod_cast (show (2 : ℚ) * (W_F : ℚ) ≤ 51 * (wY : ℚ) by linarith)
     rw [hwY] at hw1 h1 hWF_25
     omega
-  -- Split into Table 4 vs Table 1 globally based on `(f1.natDegree, f0.natDegree, W_F/wY)`!
   have hT4 : ¬(f1.natDegree=4 ∧ f0.natDegree≤5 ∧ (W_F:ℚ)/wY<28/5) := outside
   let S_clean : Finset Fld :=
     if hd1 : 2 ≤ f1.natDegree then
@@ -899,9 +844,8 @@ theorem small_linear
     · rw [Finset.not_nonempty_iff_eq_empty.mp hemp, Finset.card_empty, Nat.cast_zero]
       positivity
   have htot : (S.card : ℚ) ≤ (S_clean.card : ℚ) + 52 * (D_ZF : ℚ) := by exact_mod_cast hS_split
-  have hz : (D_ZF : ℚ) ≤ 357 := by exact_mod_cast hDZ
+  have hz : (D_ZF : ℚ) ≤ 365 := by exact_mod_cast hDZ
   dsimp only [priceLimit] at hcl; norm_num at hcl
   have hclQ : (S_clean.card : ℚ) ≤ 1199999999999980000 := by exact_mod_cast hcl
   linarith only [htot, hclQ, hz]
-
 end ProximityPrize.SubmissionBinaryLower.B6410CertsT1T2

@@ -5,15 +5,11 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfB6401PointSurplus
 set_option autoImplicit false
 section
 set_option Elab.async false
-
-/-! A single good seed specializes the shared auxiliary to a nonzero
-ordinary bivariate equation for every scalar witness in a family. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402ScalarEquation
 open Polynomial B6401ContactKerD BCHKSSubstitutionVanish
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 variable {K:Type*} [Field K] [Fintype K]
-
 theorem count (p:BiPoly (Polynomial K)) (hn:p≠0) (h:ℕ)
     (cap: ∀ j a,((p.coeff j).coeff a).natDegree≤ h) (E:Finset K) (room:E.card+h< Fintype.card K)
     (T:Finset (K[X])) (vanish: ∀ z∉E,∀ Q∈T,BCHKSSubstitutionVanish.triEval p z Q=0):
@@ -44,12 +40,10 @@ theorem count (p:BiPoly (Polynomial K)) (hn:p≠0) (h:ℕ)
        _≤q.roots.card:=Multiset.toFinset_card_le _
        _≤q.natDegree:=card_roots' _
        _≤p.natDegree:=natDegree_map_le
-
 end ProximityPrize.SubmissionBinaryLower.B6402ScalarEquation
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407WeightedQuadratic
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
@@ -59,16 +53,12 @@ open B6402PrimarySystem B6402QuotientSpace B6402SeedCoordinates B6402MixedDegree
 open B6402DimensionBudget B6402WitnessRootLoad P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (A linePow BadOn6407)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 500000
 set_option maxRecDepth 6000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 def mult (m lift k:ℕ):ℕ:=m-lift+(5-min k 5)*lift
-
 structure Model (u₀ u₁:I→K) where
   WF:ℕ
   fc:KerDIdx wY WF 2→K[X]
@@ -83,7 +73,6 @@ structure Model (u₀ u₁:I→K) where
   ord: ∀ i,twOrdGE (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ 1 i) fc) (k i)
   exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ 1 i) fc) a b≠0
   lower:2*(wY-1)≤ WF
-
 private theorem mult_load (m d k:ℕ) (hd:d≤ m):
     2*m+7*d≤2*mult m d k+d*(2*k-1):=by
   unfold mult
@@ -103,7 +92,6 @@ private theorem mult_load (m d k:ℕ) (hd:d≤ m):
       rw [Nat.mul_comm 9]
       exact Nat.mul_le_mul_left d (by omega)
     omega
-
 private theorem actual_dimensions {E:Type*} [Fintype E] (μ k:E→ℕ)
     (W WF s T H:ℕ)
     (cG:1*(W/(wY-1))≤ T+1) (cF:1*((W-WF)/(wY-1))≤ T-H+1)
@@ -120,7 +108,6 @@ private theorem actual_dimensions {E:Type*} [Fintype E] (μ k:E→ℕ)
   apply Int.ofNat_lt.mp
   push_cast
   omega
-
 theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
     (m s d W T WFhi:ℕ) (hd:d≤ m) (hs:2≤ s)
     (hi:f.WF≤ WFhi) (hw:WFhi≤ W)
@@ -236,6 +223,5 @@ theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
     have cap:=natDegree_evalContact_le wY W (by decide) (evalZContact G z) P deg (specialize_degree _ _ _ gW z)
     exact (not_lt_of_ge (le.trans cap)) hbudget
   exact triEval_resultant_eq_zero f.F G 2 s f.slope.le gS (by omega) z P van vanG
-
 end ProximityPrize.SubmissionBinaryLower.B6407WeightedQuadratic
 end

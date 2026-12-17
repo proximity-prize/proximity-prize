@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.TailPayer47
 import ProximityPrize.SubmissionBinaryLower.WindowCharge48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor B6402MixedDegree
@@ -20,19 +18,16 @@ set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
-
 private theorem early_row48 (t a b v e τ:ℤ)
     (an:0≤ a) (bn:0≤ b) (vn:0≤ v) (d:τ≤ t)
     (pe:0≤ e) (tg:120000 < e+v) (up:2097163+11*v≤7*t+8*(a+b)):
-    279381*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
+    280020*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
   linarith
-
 theorem early_tail48 (hq:q=1∨q=2) (window:ResidualWindow f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303021000+1142*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475594)
+    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303738428+1142*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (cap: ∀ i,f.k i≤3)
@@ -51,12 +46,12 @@ theorem early_tail48 (hq:q=1∨q=2) (window:ResidualWindow f)
   have row:=early_row48 ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3)
     (exceptionalCount f) den.natDegree (Int.natCast_nonneg _) (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (by omega) (Int.natCast_nonneg _) (by omega) (by omega)
-  have pass:=B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+  have pass:=B6447Tail.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1)
+      (count f.k 3) (exceptionalCount f) den.natDegree (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (by omega) (by omega) (by omega) (by omega) (by omega) row
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   obtain ⟨E',n,parts,bill,sub,cov,tickets,tot⟩:=
     B6447Tail.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
   refine ⟨E',n,parts,bill,sub,cov,tickets,tot.trans ?_⟩
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

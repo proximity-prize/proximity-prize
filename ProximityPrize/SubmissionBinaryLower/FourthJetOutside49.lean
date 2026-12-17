@@ -14,14 +14,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
-
 theorem scaled_parity49 {v:L} {u:K[X]} (e:u.derivative=0) (D:KerD45Data) (c:L):
     Parity47 (shiftBi v c (F47 D u)) (shiftBi v c (H47 D u)):=by
   have pow (n:ℕ):derivative (u^n)=0:=by simp [derivative_pow,e]
@@ -42,7 +39,6 @@ theorem scaled_parity49 {v:L} {u:K[X]} (e:u.derivative=0) (D:KerD45Data) (c:L):
   · rw [(Tangent47.shiftD _ _ _).1,vx.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,vx.2.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,(Tangent47.shiftD _ _ _).1,vx.2.2]
-
 open Jet49
 theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4)
@@ -63,13 +59,10 @@ theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
   rw [bonus,Nat.sub_eq_zero_of_le (le_of_not_ge big),mul_zero]
   simp only [add_zero]
   exact outside_deck47 B f h x fc hc prim rn
-
 namespace Graph47
 noncomputable section
 variable (a:Graph47 D U P S r t u g ix loss)
-
 include a
-
 theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
     ∃d:Slot47,d.d.cost+bonus (rootMultiplicity v (resultant47 D))≤9425^2*rootMultiplicity v (resultant47 D) ∧
       (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i∧d.cnt i i≤ ord v (hval D P S t i)) ∧
@@ -121,8 +114,6 @@ theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
       simp only [q,Polynomial.map_mul]
       ring
     exact a.match_bound hi hj ne cv (e0 i li) (e0 j lj) k dv
-
 end
 end Graph47
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

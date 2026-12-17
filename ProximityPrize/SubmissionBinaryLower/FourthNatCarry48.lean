@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -35,7 +31,6 @@ variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 namespace Shift
 variable {R:KerD45Data} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 include s
-
 theorem carry_h {μ V:K[X]} (vm:c*μ-b=r*V):
     C (J*c^4)*pull μ r D.f1=C (r^4)*(C j*hstar R t (C c*X+C V)):=by
   apply Polynomial.funext
@@ -44,7 +39,6 @@ theorem carry_h {μ V:K[X]} (vm:c*μ-b=r*V):
   rw [s.herr,hstar_eval _ s.tn,eval_add,eval_mul,eval_C,eval_X,eval_C,
     show c*(r*W+μ)-b=r*(c*W+V) by linear_combination vm,hscale]
   ring
-
 theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
     (lm:-(b.derivative*c+b*c.derivative)-c^2*L=r*M):
     C (J*t*c^6)*(pull μ r D.f0-C L*pull μ r D.f1)=
@@ -70,5 +64,4 @@ theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
 end Shift
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

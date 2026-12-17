@@ -1,12 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLog41
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
 set_option Elab.async false
-/-!
-In the inseparable-log case, a pole of odd order in the corrected
-quartic would have a derivative of strictly negative order. The derivative
-identity makes that impossible. This excludes the low middle order
-for type-two sites with positive R order and equality in betaD.
--/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -23,7 +17,6 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
-
 private theorem quartic_clean43 (a b c M s R d e V:E) (dn:d≠0)
     (form:s=M*e^8+d^8)
     (quartic:c=a*V^4+b*V^2+a*M^3*s*R^4/d^8):
@@ -31,11 +24,9 @@ private theorem quartic_clean43 (a b c M s R d e V:E) (dn:d≠0)
   have frac:a*M^3*s*R^4/d^8=a*(M*R*e^2/d^2)^4+a*M^3*R^4:=by
     rw [form]
     field_simp [dn]
-
   rw [show (V+M*R*e^2/d^2)^4=V^4+(M*R*e^2/d^2)^4 from
     add_pow_char_pow V (M*R*e^2/d^2) 2 2,quartic,frac]
   linear_combination -(CharTwo.add_self_eq_zero (b*V^2)) - (CharTwo.add_self_eq_zero (a*M^3*R^4))
-
 local notation "I" => BinaryIRSProfile.Index
 private theorem locator_simple43 (i:I):
     Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
@@ -47,7 +38,6 @@ private theorem locator_simple43 (i:I):
   rw [line,rootMultiplicity_C] at d
   have p:=(rootMultiplicity_pos nn).mpr (locator_root i)
   exact ⟨nn,by omega⟩
-
 private theorem regular_correction43 (x:K) (a M s R d e V:E)
     (an:a≠0) (Rn:R≠0) (dn:d≠0) (en:e≠0)
     (form:s=M*e^8+d^8)
@@ -96,7 +86,6 @@ private theorem regular_correction43 (x:K) (a M s R d e V:E)
   have hh:=hbase.resolve_left lo.1
   dsimp only [wq] at hh
   omega
-
 private theorem pole43 (x:K) (a b c M R V W:E)
     (an:a≠0) (bn:b≠0) (Mn:M≠0) (Rn:R≠0) (vn:V≠0)
     (corr:a*W^4=c+b*V^2+a*M^3*R^4)
@@ -130,7 +119,6 @@ private theorem pole43 (x:K) (a b c M R V W:E)
   refine ⟨mul_ne_zero an wn,?_⟩
   rw [ord_mul _ an wn]
   omega
-
 private theorem k2_shape43 {a H ρ τ y θ γ m:ℤ}
     (B:BetaNodeOrders 2 a H ρ τ y θ γ m)
     (hr:2≤ρ) (ht:8*a+20*ρ-8*τ=0) (lo:H≤ a+4):a+1≤ H∧m=2*a+4*ρ-1:=by
@@ -144,7 +132,6 @@ private theorem k2_shape43 {a H ρ τ y θ γ m:ℤ}
   have hy:y=1:=B.source_order.trans (ite_eq_left (by omega))
   norm_num [betaContactConstant,betaWronskianConstant] at hc hp hmin
   rcases hmin with h|h|h <;> omega
-
 theorem NativeFlatBetaData.k2_deep47 (B:NativeFlatBetaData S p q r) (i:I)
     (liftY:K[X]) (bn:D.gj 1≠0)
     (row:BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
@@ -201,6 +188,4 @@ theorem NativeFlatBetaData.k2_deep47 (B:NativeFlatBetaData S p q r) (i:I)
   · rw [native_plane_coefficient_derivative,ord_algebraMap];positivity
   · rw [ord_algebraMap];omega
   · rw [ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-

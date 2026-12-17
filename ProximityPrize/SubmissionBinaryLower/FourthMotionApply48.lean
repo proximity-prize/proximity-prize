@@ -30,7 +30,7 @@ open Tangent47
 namespace Motion48
 
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5555071)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -44,7 +44,7 @@ theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤7624*((Az z).filter fun i=>f.k i=0).card+gain z)
     (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
     (sz:100000000000≤ S.card) (tl:Toll f t.natDegree (7624*L+B))
-    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23573000000)
+    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23580000000)
     (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (high f) S P t 2072 21825 wY (effective f U L t.natDegree B)
       (246247809*q+2072*mixed q f.F) 15392 gain):Gate2Certificate u₀ u₁ q S P Az:=by
@@ -95,7 +95,7 @@ theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
 
       have hRegLo:312*2005152≤312*(regular f).card+B:=by have:=part f kcap;omega
       have rg:1500000≤(regular f).card:=by omega
-      change W+2072*(f.WF-1048574)≤23573000000 at eff
+      change W+2072*(f.WF-1048574)≤23580000000 at eff
       omega
     have hRoot: ∀z∈S,z∉E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
       intro z hz he
@@ -112,7 +112,7 @@ theorem cert (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
       omega
     have hDef: ∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
         (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-        2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤138824000:=by
+        2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤150000000:=by
       intro z hz
       have hsite (i:I) (hi:i∈Az z):
           (9176:ℤ)+2072*B6402ResidualGap.charge (f.k i) +

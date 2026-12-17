@@ -15,40 +15,14 @@ set_option autoImplicit false
 section
 set_option Elab.async false
 set_option maxHeartbeats 1600000
-
-/-!
-# Quotient-Surplus Bridge, `W < W_F` Handling, and Unified Cap Dispatch (`B6401QuotBridge`)
-
-Connects ANY strict quotient-interpolation surplus
-`(δNum / δDen) < vquotLbQ d m s (W_F / wY) - (∑ i, rankDiffQ d m s (k i)) / N`
-(including the case `W = 2 * A * m - 1 < W_F` which occurs at `m = 8` for high `W_F`)
-directly to:
-1. `exists_quotient_contact_interpolant_wtd_any`: weighted denominator-free quotient interpolation
-   for ALL `W_F : ℕ` (both `W_F ≤ W` and `W < W_F`).
-2. `choose_DZ'_surplus`: optimal `D_Z'` achieving both the exact integer surplus inequality and
-   `checkCapWitness_sound`'s `hDZ'_le` upper bound.
-3. `card_le_of_quotient_surplus`: unified cap bound `(S.card : ℚ) ≤ w.c1Bkt * D_ZF + w.c0Bkt`
-   for both `useP64 = false` (`d ∈ {1, 2}`) and `useP64 = true` (`d = 1, q₀ ∈ {1, 2}`).
-4. `card_le_of_degZ_zero_surplus`: exact scalar root-count corollary (`dy = D_ZF = D_Z' = 0`)
-   for `ScalarListBound`.
-5. `t4a_hi1_no_p64` / `t4b1_hi1_no_p64` / `t4b2_hi1_no_p64`: kernel-`decide` proofs that no
-   Table 4 bucket with `hiGNum = hiGDen` sets `useP64 = true`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401QuotBridge
-
 open Polynomial B6401Params B6401ContactKerD B6401QuotInterp B6401FarkasVerifier
 open B6401HybridP64 B6401IntFarkas B6401ResLineOrd
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Exact `W < W_F` Dimension Bounds (`varsKerDExact_zero_W`, `vquotLbQ_le_exact_any`) -/
-
-/-- For `wY ≥ 2`, the space `K_0(s)` contains only constants (`(0, 0, 0, 0)`), so `varsKerDExact wY 0 s = 1`. -/
 theorem varsKerDExact_zero_W (wY s : ℕ) (hwY : 2 ≤ wY) : varsKerDExact wY 0 s = 1 := by
   unfold varsKerDExact
   rw [Finset.sum_eq_single 0]
@@ -73,9 +47,6 @@ theorem varsKerDExact_zero_W (wY s : ℕ) (hwY : 2 ≤ wY) : varsKerDExact wY 0 
     · rfl
     · rfl
   · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos s)) h
-
-/-- `varsKerDUpperQ wY W_q s ≥ 1` for EVERY `W_q : ℚ` (even negative `W_q`!), because the
-`(k = 0, r = 0)` summand is `≥ 1` and every other summand is `≥ 0`. -/
 theorem one_le_varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) (hwY : 0 < wY) :
     (1 : ℚ) ≤ varsKerDUpperQ wY W_q s := by
   have hwQ : (0 : ℚ) < (wY : ℚ) := by exact_mod_cast hwY
@@ -118,8 +89,6 @@ theorem one_le_varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) (hwY : 0 < wY) :
           linarith
       _ ≤ _ := Finset.single_le_sum (fun r _ => hterm_nn 0 r) hr0_mem
   exact h0_ge.trans (Finset.single_le_sum (fun k _ => Finset.sum_nonneg fun r _ => hterm_nn k r) h0_mem)
-
-/-- Monotonicity of `varsKerDExact` in `W`. -/
 theorem varsKerDExact_mono_W (wY s : ℕ) (hwY : 0 < wY) {W1 W2 : ℕ} (h : W1 ≤ W2) :
     varsKerDExact wY W1 s ≤ varsKerDExact wY W2 s := by
   rw [← card_kerDIdxFinset wY W1 s hwY, ← card_kerDIdxFinset wY W2 s hwY]
@@ -127,8 +96,6 @@ theorem varsKerDExact_mono_W (wY s : ℕ) (hwY : 0 < wY) {W1 W2 : ℕ} (h : W1 �
   intro ⟨k, r, b, a⟩ he
   have hm := (mem_kerDIdxFinset_iff wY W1 s hwY k r b a).mp he
   exact (mem_kerDIdxFinset_iff wY W2 s hwY k r b a).mpr ⟨hm.1, hm.2.1, hm.2.2.trans h⟩
-
-/-- Unconditional `vquotLbQ_le_exact_any` — removes the `W_F ≤ 2 * A * m - 1` restriction! -/
 theorem vquotLbQ_le_exact_any (d m s W_F : ℕ) (hm : 0 < m)
     {c : ℚ} (hc : c * (wY : ℚ) ≤ (W_F : ℚ)) :
     vquotLbQ d m s c ≤
@@ -151,9 +118,6 @@ theorem vquotLbQ_le_exact_any (d m s W_F : ℕ) (hm : 0 < m)
     apply div_le_div_of_nonneg_right _ hNm2.le
     rw [Nat.cast_sub hv_ge1, Nat.cast_one]
     linarith
-
-/-- Since `(0, 0, 0, 0) ∈ kerDIdxFinset wY W s` contributes `0` to `yWeightSum` and every other
-basis element has `2 * b + r ≤ W / wY`, we get `yWeightSum wY W s ≤ (varsKerDExact wY W s - 1) * (W / wY)`! -/
 theorem yWeightSum_le_pred_mul (wY W s : ℕ) (hwY : 0 < wY) :
     yWeightSum wY W s ≤ (varsKerDExact wY W s - 1) * (W / wY) := by
   unfold yWeightSum
@@ -171,12 +135,6 @@ theorem yWeightSum_le_pred_mul (wY W s : ℕ) (hwY : 0 < wY) :
         rw [Finset.sum_const, smul_eq_mul]
     _ = (varsKerDExact wY W s - 1) * (W / wY) := by
         rw [Finset.card_erase_of_mem h0_mem, card_kerDIdxFinset wY W s hwY]
-
-/-! ### Part 2: `W < W_F` Weighted Quotient Interpolation & Unified `exists_quotient_contact_interpolant_wtd_any` -/
-
-/-- Weighted denominator-free 4-variable quotient interpolation in the `W < W_F` regime:
-since `wdeg wY G ≤ W < W_F = wdeg wY F`, `F ∤ G` is automatic from `wdeg_mul` with NO quotient
-complement `I0` needed (using all `varsKerDExact wY W s` variables)! -/
 theorem exists_quotient_contact_interpolant_wtd_lt {F ι : Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
     (x : ι ↪ F) (y : ι → Polynomial F) {dy wY W_F d D_ZF m s W D_Z' : ℕ}
     (hwY : 2 ≤ wY) (hd : d ≤ s) (hW : W < W_F) (hDZ : D_ZF ≤ D_Z')
@@ -604,8 +562,6 @@ theorem exists_quotient_contact_interpolant_wtd_lt {F ι : Type*} [Field F] [Cha
             · exact absurd rfl hnz
           · simp only [h01, ↓reduceIte] at hnz; exact absurd rfl hnz
     nlinarith only [hWlt, hAz, hle_deg, hE_deg]
-
-/-- Unified weighted quotient contact interpolation for ALL `W_F : ℕ` (both `W_F ≤ W` and `W < W_F`)! -/
 theorem exists_quotient_contact_interpolant_wtd_any {F ι : Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
     (x : ι ↪ F) (y : ι → Polynomial F) {dy wY W_F d D_ZF m s W D_Z' : ℕ}
     (hwY : 2 ≤ wY) (hd : d ≤ s) (hDZ : D_ZF ≤ D_Z')
@@ -651,9 +607,6 @@ theorem exists_quotient_contact_interpolant_wtd_any {F ι : Type*} [Field F] [Ch
       hFne hFdeg hFwdeg k hk_exact hsurplus
   · exact exists_quotient_contact_interpolant_wtd_lt x y hwY hd (by omega) hDZ hD_ge hy f_coord hf_wYZ
       hFne hFwdeg k hk_exact hsurplus
-
-/-! ### Part 3: Optimal `D_Z'` Selection & Unified `card_le_of_quotient_surplus` -/
-
 lemma wf_le_ceilDivNat {W_F cHiNum cHiDen : ℕ} (hcHiD : 0 < cHiDen)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ (cHiNum : ℚ) / (cHiDen : ℚ)) :
     W_F ≤ ceilDivNat (cHiNum * wY) cHiDen := by
@@ -668,8 +621,6 @@ lemma wf_le_ceilDivNat {W_F cHiNum cHiDen : ℕ} (hcHiD : 0 < cHiDen)
   have h2 : W_F ≤ (cHiNum * wY + cHiDen - 1) / cHiDen :=
     (Nat.le_div_iff_mul_le hcHiD).mpr h1
   exact h2
-
-/-- Choose optimal `D_Z'` from a strict rational surplus `δNum / δDen < vquotLbQ - avg(rankDiffQ)`! -/
 theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
     (hm : 0 < m) (hd : d ≤ s) (hcHiD : 0 < cHiDen) (hδNum : 0 < δNum) (hδDen : 0 < δDen)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ (cHiNum : ℚ) / (cHiDen : ℚ))
@@ -741,7 +692,6 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
           exact mul_le_mul_of_nonneg_left hΔQ (by positivity)
         linarith
       push_cast; linarith
-  -- Exact rational → integer surplus inequality!
   have hv_le := vquotLbQ_le_exact_any d m s W_F hm (c := (W_F : ℚ) / (wY : ℚ)) (by
     have hwQ : (wY : ℚ) ≠ 0 := by norm_num [wY]
     rw [div_mul_cancel₀ _ hwQ])
@@ -802,20 +752,12 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
     rw [hsum_diff] at h2
     linarith
   exact ⟨D_Z', hDZ_le, hqW_le, hDZ'_le, by exact_mod_cast hgoalQ⟩
-
 private lemma sum_v_cast {A : Type*} [CommRing A] {n1 n2 s : ℕ} (h : n1 = n2)
     (v : LocalBasisIdx n1 s → A) :
     ∃ v' : LocalBasisIdx n2 s → A,
       (∑ b : LocalBasisIdx n2 s, locC (v' b) * localBasisElem b.1) =
       ∑ b : LocalBasisIdx n1 s, locC (v b) * localBasisElem b.1 := by
   subst h; exact ⟨v, rfl⟩
-
-/-- **Unified Master Quotient-Surplus → Cap Theorem (`card_le_of_quotient_surplus`):**
-Given an irreducible `ker(D)` factor `F = ∑ e, cC (f_coord e) * kerDBasisPoly e.1` of `deg_R = d ∈ {1, 2}`,
-`wdeg wY F = W_F`, `wYZ q₀ F ≤ D_ZF`, exact local orders `k : Idx → ℕ`, a strict rational surplus
-`(δNum / δDen) < vquotLbQ d m s (W_F / wY) - (∑ i, rankDiffQ d m s (k i)) / N`, and a kernel-checked
-`CapWitness` `w` (plus `d = 1` & `hG_hi` only when `w.useP64 = true`), concludes:
-`(S.card : ℚ) ≤ (w.c1Bkt : ℚ) * (D_ZF : ℚ) + (w.c0Bkt : ℚ)`! -/
 theorem card_le_of_quotient_surplus
     (u₀ u₁ : Idx → Fld) {d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen hiGNum hiGDen : ℕ}
     (w : CapWitness)
@@ -849,7 +791,6 @@ theorem card_le_of_quotient_surplus
   let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1
   have hFne : Fpoly ≠ 0 := by
     intro h0; exact hirr.ne_zero (by change liftCRat Fpoly = 0; rw [h0, map_zero])
-  -- Cap k at m for interpolation (preserving exactness at k_cap < m and rankDiffQ!)
   let k_cap : Idx → ℕ := fun i => min (k i) m
   have hrk_eq : ∀ i, rankDiffQ d m s (k_cap i) = rankDiffQ d m s (k i) := by
     intro i; unfold rankDiffQ k_cap
@@ -919,9 +860,6 @@ theorem card_le_of_quotient_surplus
       (linePow u₀ u₁ q₀ i) f_coord g_coord v_i hf1_ne (hk_exact i).1 hloc_k hΦne'
     dsimp only [Φ]; rw [hG_eq]; exact hord_i
   exact hΦgap_of_g_hi u₀ u₁ q₀ W_F m s hiGNum hiGDen hhiGD Φ hWΦ_1 (by simpa using hWF_lo) k hord_k (Az z) (hG_hi z hz)
-
-/-! ### Part 4: Free Scalar Root-Count Corollary (`card_le_of_degZ_zero_surplus`) -/
-
 end B6401QuotBridge
 end ProximityPrize.SubmissionBinaryLower
 end
@@ -929,48 +867,25 @@ section
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Exact Local Orders, Global Resultant Non-Vanishing, & Single-Point Surplus (`B6401PointSurplus`)
-
-Provides the foundation for `B6401FactorBound`:
-1. Fast `decide` side-bounds on certificate tables (`certsT1_linear_caps`, `*_ms_bound`).
-2. Left-inverse local hom `invLocalHom`, unconditional `localShift_ne_zero`, and exact `(t, w)`-order `exactTwOrd`.
-3. Monotonicity of `resOrdWeighted2Fast`, `resOrdExact`, `t3Vrf0Ord`, `t3_2BVrf0Sub`.
-4. Global resultant non-vanishing over `Fld[Z][X]` (`resY_f0_f1_ne_zero_of_irred_deg1`,
-   `exists_t_resY_ne_zero_of_irred_deg2`) and `evalZ` root counting.
-5. Single-point surplus theorems `t1_surplus_of_point` (Table 1) and `t23_surplus_of_point`
-   (Tables 2, 3, 2A, and 2B).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401PointSurplus
-
 open Polynomial B6401Params B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6401KerD2 B6401FarkasVerifier B6401HybridP64 B6401IntFarkas B6401IntSmallCerts
 open B6401SmallAlg B6401ResLineOrd B6401QuotBridge B6401ListAndMCA
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Inverse Local Hom, `exactTwOrd`, & Monotonicity -/
-
 private lemma char2_inv_w {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 y0 xv yv rv : R) :
     y0 + x0 * rv + (yv + y0 + (xv + x0) * rv) = yv + xv * rv := by
   linear_combination (y0 + x0 * rv) * h2
-
 private lemma char2_inv_t {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 xv : R) :
     x0 ^ 2 + (xv ^ 2 + x0 ^ 2) = xv ^ 2 := by
   linear_combination x0 ^ 2 * h2
-
 private lemma char2_inv_u {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 y0 xv yv rv : R) :
     y0 ^ 2 + ((yv + y0 + (xv + x0) * rv) ^ 2 + (xv ^ 2 + x0 ^ 2) * rv ^ 2) = yv ^ 2 := by
   linear_combination (y0 ^ 2 + yv * y0 + (yv + y0) * (xv + x0) * rv + (xv ^ 2 + xv * x0 + x0 ^ 2) * rv ^ 2) * h2
-
-/-- Left-inverse ring hom `LocalPoly A →+* ContactPoly A` to `kerDLocalPoly x0 y0` in char 2. -/
 noncomputable def invLocalHom {A : Type*} [CommRing A] (x0 y0 : A) :
     LocalPoly A →+* ContactPoly A :=
   Polynomial.eval₂RingHom
@@ -978,11 +893,9 @@ noncomputable def invLocalHom {A : Type*} [CommRing A] (x0 y0 : A) :
       (Polynomial.eval₂RingHom (Polynomial.C.comp (Polynomial.C.comp Polynomial.C)) cR)
       (cY + cC y0 + (cX + cC x0) * cR))
     (cX ^ 2 + cC (x0 ^ 2))
-
 lemma invLocalHom_locC {A : Type*} [CommRing A] (x0 y0 c : A) :
     invLocalHom x0 y0 (locC c) = cC c := by
   simp [invLocalHom, locC, cC]
-
 lemma invLocalHom_kerDLocalPoly {A : Type*} [CommRing A] [CharP A 2] (x0 y0 : A)
     (e : ℕ × ℕ × ℕ × ℕ) :
     invLocalHom x0 y0 (kerDLocalPoly x0 y0 e) = kerDBasisPoly e := by
@@ -1009,7 +922,6 @@ lemma invLocalHom_kerDLocalPoly {A : Type*} [CommRing A] [CharP A 2] (x0 y0 : A)
     have hy : cC (y0 ^ 2) = cC y0 ^ 2 := by unfold cC; simp [map_pow]
     rw [hx, hy]; exact char2_inv_u h2C (cC x0) (cC y0) cX cY cR
   rw [hw, ht, hu]
-
 theorem localShift_ne_zero {A : Type*} [CommRing A] [CharP A 2] {wY W d : ℕ}
     (x0 y0 : A) (f_coord : KerDIdx wY W d → A)
     (hFne : (∑ e : KerDIdx wY W d, cC (f_coord e) * kerDBasisPoly e.1) ≠ 0) :
@@ -1021,12 +933,9 @@ theorem localShift_ne_zero {A : Type*} [CommRing A] [CharP A 2] {wY W d : ℕ}
   convert h1 using 1
   apply Finset.sum_congr rfl; intro e _
   rw [map_mul, invLocalHom_locC, invLocalHom_kerDLocalPoly]
-
-/-- Exact `(t, w)`-valuation of any `L : LocalPoly A` (exact whenever `L ≠ 0`). -/
 noncomputable def exactTwOrd {A : Type*} [CommRing A] (L : LocalPoly A) : ℕ := by
   classical
   exact if h : ∃ n, ∃ p q, p + q = n ∧ twCoeff L p q ≠ 0 then Nat.find h else 0
-
 lemma exists_twCoeff_ne_zero_of_ne_zero {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     ∃ n, ∃ p q, p + q = n ∧ twCoeff L p q ≠ 0 := by
   have hp : ∃ p, L.coeff p ≠ 0 := by
@@ -1036,7 +945,6 @@ lemma exists_twCoeff_ne_zero_of_ne_zero {A : Type*} [CommRing A] {L : LocalPoly 
     by_contra hall; push Not at hall; apply hp; rw [Polynomial.ext_iff]; intro q; exact hall q
   obtain ⟨q, hq⟩ := hq
   exact ⟨p + q, p, q, rfl, hq⟩
-
 theorem twOrdGE_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     twOrdGE L (exactTwOrd L) := by
   classical
@@ -1045,14 +953,12 @@ theorem twOrdGE_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L �
   intro p q hpq
   by_contra hnz
   exact Nat.find_min hex hpq ⟨p, q, rfl, hnz⟩
-
 theorem exists_twCoeff_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     ∃ p q, p + q = exactTwOrd L ∧ twCoeff L p q ≠ 0 := by
   classical
   have hex := exists_twCoeff_ne_zero_of_ne_zero hL
   unfold exactTwOrd; rw [dif_pos hex]
   exact Nat.find_spec hex
-
 lemma twOrdGE_evalZLocal_sum {F : Type*} [Field F] {wY W d k : ℕ}
     (x0 : F) (y0 : Polynomial F) (f_coord : KerDIdx wY W d → Polynomial F) (z : F)
     (h : twOrdGE (∑ e : KerDIdx wY W d, locC (f_coord e) * kerDLocalPoly (C x0) y0 e.1) k) :
@@ -1065,7 +971,6 @@ lemma twOrdGE_evalZLocal_sum {F : Type*} [Field F] {wY W d k : ℕ}
     change evalZLocal (locC (f_coord e) * kerDLocalPoly (C x0) y0 e.1) z = _
     rw [evalZLocal_mul, evalZLocal_locC, evalZLocal_kerDLocalPoly]
   rwa [hsum] at hev
-
 lemma evalZContact_sum_kerD {F : Type*} [Field F] {wY W d : ℕ}
     (f_coord : KerDIdx wY W d → Polynomial F) (z : F) :
     evalZContact (∑ e : KerDIdx wY W d, cC (f_coord e) * kerDBasisPoly e.1) z =
@@ -1077,7 +982,6 @@ lemma evalZContact_sum_kerD {F : Type*} [Field F] {wY W d : ℕ}
       evalZContact (cC (f_coord e)) z * evalZContact (kerDBasisPoly e.1) z
       from by unfold evalZContact; simp [Polynomial.map_mul],
     evalZContact_cC, evalZContact_kerDBasisPoly]
-
 lemma resOrdWeighted2Fast_mono_mg_step (df mf dg mg : ℕ) :
     resOrdWeighted2Fast df mf dg mg ≤ resOrdWeighted2Fast df mf dg (mg + 1) := by
   unfold resOrdWeighted2Fast
@@ -1147,13 +1051,11 @@ lemma resOrdWeighted2Fast_mono_mg_step (df mf dg mg : ℕ) :
         omega
   have hmul : df * (mg + 1) = df * mg + df := by ring
   rw [hmul]; omega
-
 theorem resOrdWeighted2Fast_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
     resOrdWeighted2Fast df mf dg mg1 ≤ resOrdWeighted2Fast df mf dg mg2 := by
   induction h with
   | refl => exact le_rfl
   | step _ ih => exact ih.trans (resOrdWeighted2Fast_mono_mg_step df mf dg _)
-
 theorem resOrdExact_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
     resOrdExact df mf dg mg1 ≤ resOrdExact df mf dg mg2 := by
   unfold resOrdExact
@@ -1174,7 +1076,6 @@ theorem resOrdExact_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
             have h0' : dg - (m + 1) = 0 := by omega
             rw [Nat.succ_eq_add_one, h0, h0', mul_zero, add_zero, add_zero]; nlinarith
     have := hstep mg1 mg2 h; omega
-
 private lemma foldl_min_le_foldl_min {α : Type*} (f g : α → ℕ) (l : List α)
     (hfg : ∀ x ∈ l, f x ≤ g x) (a b : ℕ) (hab : a ≤ b) :
     (l.map f).foldl Nat.min a ≤ (l.map g).foldl Nat.min b := by
@@ -1184,7 +1085,6 @@ private lemma foldl_min_le_foldl_min {α : Type*} (f g : α → ℕ) (l : List �
       simp only [List.map_cons, List.foldl_cons]
       exact ih (fun y hy => hfg y (List.mem_cons_of_mem _ hy)) _ _
         (min_le_min hab (hfg x List.mem_cons_self))
-
 private lemma foldl_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : ℕ) (x : α) (hx : x ∈ l) :
     l.foldl (fun acc y => Nat.min acc (f y)) init ≤ f x := by
   induction l generalizing init with
@@ -1198,7 +1098,6 @@ private lemma foldl_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init
           | cons b bs ih' => intro z; simp only [List.foldl_cons]; exact (ih' _).trans (Nat.min_le_left _ _)
         exact (hle t _).trans (Nat.min_le_right _ _)
       · exact ih _ ht
-
 theorem t3_2BVrf0Sub_mono (dSub k : ℕ) {r1 r2 : ℕ} (h : r1 ≤ r2) :
     t3_2BVrf0Sub dSub k r1 ≤ t3_2BVrf0Sub dSub k r2 := by
   unfold t3_2BVrf0Sub
@@ -1211,7 +1110,6 @@ theorem t3_2BVrf0Sub_mono (dSub k : ℕ) {r1 r2 : ℕ} (h : r1 ≤ r2) :
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
         _ _ (Nat.add_le_add (resOrdExact_mono_mg 0 (2 * k - 2) dSub h)
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
-
 theorem t3Vrf0Ord_mono_std (mode dg dStarEff k : ℕ) (hmode : mode ≠ 3) {r1 r2 : ℕ} (h : r1 ≤ r2) :
     t3Vrf0Ord mode dg dStarEff k r1 ≤ t3Vrf0Ord mode dg dStarEff k r2 := by
   unfold t3Vrf0Ord
@@ -1227,7 +1125,6 @@ theorem t3Vrf0Ord_mono_std (mode dg dStarEff k : ℕ) (hmode : mode ≠ 3) {r1 r
         _ _ (Nat.add_le_add (resOrdExact_mono_mg 0 (2 * k - 2) dg h)
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
   · exact Nat.sub_le_sub_right (resOrdWeighted2Fast_mono_mg dStarEff (4 * k + 4) (dg / 2) h) _
-
 theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
     t3Vrf0Ord 3 dg dStarEff k (min (2 * k) r_true) ≤ t3Vrf0Ord 3 dg dStarEff k r_true := by
   by_cases hle : r_true ≤ 2 * k
@@ -1307,9 +1204,6 @@ theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
       refine hle_init.trans ?_
       have h2 := hmono_eval (2 * k) 0 r_true 0 (by omega) le_rfl
       simpa only [add_zero] using h2
-
-/-! ### Part 2: `evalZ` Root Counting & Global Resultant Non-Vanishing -/
-
 lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) (hne : Fpoly.coeff k ≠ 0) :
     wdegBi wY (Fpoly.coeff k) + k * (wY - 1) ≤ W := by
@@ -1323,13 +1217,11 @@ lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : Contac
     have := (wdeg_le_iff wY W Fpoly).mp hW k j _ (Polynomial.leadingCoeff_ne_zero.mpr hne_j)
     omega
   omega
-
 lemma wdegBi_le_of_wdeg_coeff {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) :
     wdegBi wY (Fpoly.coeff k) ≤ W - k * (wY - 1) := by
   rw [wdegBi_le_iff]; intro j i hnz
   have := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz; omega
-
 lemma degZ_resultant_biPoly_le (f g : BiPoly (Polynomial Fld)) (df dg H : ℕ)
     (hf : ∀ j i, ((f.coeff j).coeff i).natDegree ≤ H)
     (hg : ∀ j i, ((g.coeff j).coeff i).natDegree ≤ H) :
@@ -1378,7 +1270,6 @@ lemma degZ_resultant_biPoly_le (f g : BiPoly (Polynomial Fld)) (df dg H : ℕ)
   · simp only [Fin.addCases_right]; split_ifs
     · exact hf _ i
     · simp
-
 private lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
     (pK : Polynomial (RatFunc K)) (hpK : pK ≠ 0) :
     ∃ p : BiPoly K, p.IsPrimitive ∧ p ≠ 0 ∧ p.natDegree = pK.natDegree ∧
@@ -1446,9 +1337,6 @@ private lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
       have hcι : ι q.content ≠ 0 := fun h => hc_ne (hι (by rwa [map_zero]))
       exact mul_ne_zero hDι (inv_ne_zero hcι))
   exact ⟨p, hp_prim, hp_ne, hdeg, hassoc⟩
-
-/-- If `F : ContactPoly K` is irreducible with `F.natDegree ≥ 1`, its `R`-coefficients have no
-common non-unit divisor in `(RatFunc K)[Y]`! -/
 theorem no_common_irred_factor_of_irred {K : Type*} [Field K] {F : ContactPoly K}
     (hirr : Irreducible F) (hdeg : 1 ≤ F.natDegree) :
     let ι : Polynomial K →+* RatFunc K := algebraMap (Polynomial K) (RatFunc K)
@@ -1498,7 +1386,6 @@ theorem no_common_irred_factor_of_irred {K : Type*} [Field K] {F : ContactPoly K
     have hF0 : F.natDegree = 0 := by
       rw [hF_eq, Polynomial.natDegree_C_mul hq_ne, hG0]
     omega
-
 private theorem resY_f0_f1_ne_zero_of_irred_deg1_aux {K : Type*} [Field K]
     (F : ContactPoly K) (hirr : Irreducible F) (hdeg : F.natDegree = 1)
     (hd1 : 1 ≤ (F.coeff 1).natDegree) :
@@ -1538,9 +1425,6 @@ private theorem resY_f0_f1_ne_zero_of_irred_deg1_aux {K : Type*} [Field K]
     rw [Polynomial.natDegree_map_eq_of_injective hι, Polynomial.natDegree_map_eq_of_injective hι,
       Polynomial.resultant_map_map, hres0, map_zero]
   exact Polynomial.resultant_ne_zero _ _ hcop hresL
-
-/-- For irreducible `F ∈ ContactPoly (Polynomial Fld)` of `deg_R = 1` with `1 ≤ (F.coeff 1).natDegree`:
-`f0 ≠ 0`, `f1 ≠ 0`, AND `Res_Y(f0, f1; d0, d1) ≠ 0` in `Fld[Z][X]`! -/
 theorem resY_f0_f1_ne_zero_of_irred_deg1 (Fpoly : ContactPoly (Polynomial Fld))
     (hirr : Irreducible (liftCRat Fpoly)) (hdeg : Fpoly.natDegree = 1)
     (hd1 : 1 ≤ (Fpoly.coeff 1).natDegree) :
@@ -1566,7 +1450,6 @@ theorem resY_f0_f1_ne_zero_of_irred_deg1 (Fpoly : ContactPoly (Polynomial Fld))
     fun hres0 => hres_rat ?_⟩
   rw [hcoeff 0, hcoeff 1, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
-
 private theorem exists_t_resY_ne_zero_of_irred_deg2_aux {K : Type*} [Field K]
     (cEmb0 : Fld →+* K) (hcEmb0 : Function.Injective cEmb0)
     (F : ContactPoly K) (hirr : Irreducible F) (hdeg : F.natDegree = 2)
@@ -1740,9 +1623,6 @@ private theorem exists_t_resY_ne_zero_of_irred_deg2_aux {K : Type*} [Field K]
     rw [Polynomial.natDegree_map_eq_of_injective hι, Polynomial.natDegree_map_eq_of_injective hι,
       Polynomial.resultant_map_map, hres0, map_zero]
   exact Polynomial.resultant_ne_zero _ _ hcop hresL
-
-/-- For irreducible `F ∈ ContactPoly (Polynomial Fld)` of `deg_R = 2` (`f1 ≠ 0, f2 ≠ 0, d0 ≤ 25`):
-there exists `t ∈ Fld` such that `Res_Y(f0, f1 + t * f2; d0, dh) ≠ 0` in `Fld[Z][X]`! -/
 theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld))
     (hirr : Irreducible (liftCRat Fpoly)) (hdeg : Fpoly.natDegree = 2)
     (hf1_ne : Fpoly.coeff 1 ≠ 0) (hf2_ne : Fpoly.coeff 2 ≠ 0)
@@ -1783,7 +1663,6 @@ theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld
   refine ⟨fun h0 => hht_rat (by rw [← hht_map, h0, Polynomial.map_zero]), fun hres0 => hres_rat ?_⟩
   rw [hcoeff 0, ← hht_map, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
-
 end B6401PointSurplus
 end ProximityPrize.SubmissionBinaryLower
 end

@@ -18,34 +18,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Shift51
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 section
-
 def lineD (C0 L0 H O n:K[X]):K[X]:=C0*O^2*(H*L0*n).derivative
-
 def mult (f:Twin S) (H:K[X]):=f.E*loc (low D)*H
-
 def nativeD (k:Cool f) (C0 L0 H:K[X]):=
   lineD C0 L0 H (loc (off S)) k.n
-
 end
 section
-
 end
 section
-
 structure State (u:Root v) (C0 L0 H P:K[X]):Prop where
   tn:mult f H≠0
   ae:mult f H*D.gj 2=C0*L0
@@ -56,9 +46,7 @@ structure State (u:Root v) (C0 L0 H P:K[X]):Prop where
   charge: ∃ J:K[X],Ndom^2*P^2=loc (off S)^4*
      (H^4*f.E^3*loc (low D)^4*op (D.gj 2) f.κ (Ndom*D.gj 0)+
       (f.E*loc (low D)*k.n)^2*J^2)
-
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F) (x:F)
-
 private theorem scalePoly51 {N a b c E R d P δ:K[X]}
     (eq:N*E^2+R*d=δ*P):
     δ^4*polyF a b c d P=d^4*polyF a b c δ R+a*N^4*E^8+b*d^2*δ^2*N^2*E^4:=by
@@ -66,7 +54,6 @@ private theorem scalePoly51 {N a b c E R d P δ:K[X]}
     ←eq,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
   unfold polyF
   ring
-
 omit [CharP F 2] in
 theorem highPoly51 {P d E:K[X]} (u:Root v)
     (line:Ndom*E^2+S.R*d=delta S*P) (ts:v4 i x (loc (highPlaneSites S))=1)
@@ -95,7 +82,6 @@ theorem highPoly51 {P d E:K[X]} (u:Root v)
   have h:=vx (mul_ne_zero (pow_ne_zero 4 (delta_nonzero S)) hn)
   rw [vmul i x (pow_ne_zero 4 (delta_nonzero S)) hn,vpow i x (delta_nonzero S)] at h
   omega
-
 variable {u:Root v} {C0 L0 H P:K[X]}
 omit [CharP F 2] in
 theorem n_low (k:Cool f):
@@ -110,19 +96,13 @@ theorem n_low (k:Cool f):
    rw [vpow i x (mul_ne_zero ndomN k.nn),vmul i x ndomN k.nn] at a
    have b:=vnode i x
    omega
-
 end
 section
-
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F)
-
 end
 section
-
 variable {F:Type*} [Field F] (i:K→+*F) (x:F)
-
 variable [CharP F 2]
-
 omit [CharP F 2] in
 private theorem oddDenom {a:K[X]} (an:a≠0):
     ∃Y0:ℤ,v4 i x a+v4 i x (denominator a)=2*Y0:=by
@@ -138,19 +118,14 @@ private theorem oddDenom {a:K[X]} (an:a≠0):
    refine ⟨v4 i x P,?_⟩
    rw [←vmul i x an dn,hP,vpow i x pn]
    simp
-
 end
 section
-
 end
 section
-
 end
 section
-
 end
 section
-
 structure Caps (f:Twin S) (T:K[X]):Prop where
   tn:T≠0
   tb:T.natDegree≤(loc (low D)).natDegree+f.E.natDegree+3300
@@ -158,9 +133,7 @@ structure Caps (f:Twin S) (T:K[X]):Prop where
     10315670+6*(denominator (D.gj 2)).natDegree
   unpaid: ¬ FourthRow47 D
   tail:abTail48 D
-
 variable {T:K[X]}
-
 end
 section
 structure Data51 (f:Twin S) (w4 w3 w2 w1 w0 M T:K[X]):Prop where
@@ -175,16 +148,13 @@ structure Data51 (f:Twin S) (w4 w3 w2 w1 w0 M T:K[X]):Prop where
   ordinary:M∣delta S*w2+S.R*w3
   many:2089152≤ M.natDegree+(loc (low D)).natDegree+
       (loc (off S)).natDegree+(tags47 D).card
-
 theorem sqDegree (T a:K[X]):
     (T^2*a).natDegree≤2*T.natDegree+a.natDegree:=by
    apply natDegree_mul_le.trans
    rw [natDegree_pow]
-
 theorem sqDeriv (T a b:K[X]):((T^2*a)*(T^2*b)).derivative=T^4*(a*b).derivative:=by
   rw [show (T^2*a)*(T^2*b)=T^4*(a*b) by ring,derivative_mul (f:=T^4),
       derivative_fourth,zero_mul,zero_add]
-
 end
 end
 end Twin.Cool.Link.Root.Shift51

@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ45BigExteriorJetCap1_6430
 import ProximityPrize.SubmissionBinaryLower.Z45ExteriorCommon49
 import ProximityPrize.SubmissionBinaryLower.Z45OuterExteriorPrice6433
-
 namespace ProximityPrize.SubmissionBinaryLower.B6445Outer
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor B6402LocalMoments
@@ -24,23 +22,16 @@ open BetaKernel.Table.ZeroMiddle (tax exceptional finiteOnes finiteOnes_le)
 open P64LineOrder P64Caps.Weighted
 open B6445Fast49
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 attribute [local irreducible] rankKerD localMoment
-
-/-! ### Part 4: Surplus, Capture, and Priced Certificate at `A = 1478901` -/
-
 noncomputable def spatialCap6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):ℕ:=
   2*(plan6430.base*A6430+(∑ i,missed plan6430 f i) +
     (plan6430.b+plan6430.boost)*(three f).card) - 1
-
 def NativeExteriorSurplus6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     (d:K[X][X]) (rho:K[X]):Prop:=
   let S:=plan6430.s
@@ -58,14 +49,12 @@ def NativeExteriorSurplus6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   Fintype.card (GradedSlots wY W S q T J d.natDegree (seedDegree d)) +
     (∑ i,Fintype.card (Seeds (primary plan6430 f i - f.k i) (S - 1) q (T - H))) +
     Fintype.card (ExceptionalColumns49 E S (J+S) T H (fun e=> missed plan6430 f e.val) (fun e=> tailDegree f e.val))
-
 def NativeExteriorFactor6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     (d:K[X][X]) (rho:K[X]):Prop:=
   ∀ u:Global K wY (spatialCap6430 f+2*879*rho.natDegree) plan6430.s q (q*plan6430.seed),
     (changedOrdinate (shearRatio d) (source q (q*plan6430.seed) u)).natDegree≤ plan6430.J →
     exteriorTests2 f.F rho 879 plan6430.J (q*plan6430.seed+plan6430.s*mixed q f.F) u=0 →
     spatialEmbed6411 (rho^(2*879)) ∣ resultant f.F (source q (q*plan6430.seed) u) 1 plan6430.s
-
 private theorem exterior_positive6430 (q H h:ℕ) (hq:q=1∨q=2) (hi:H≤42*q)
     (room:h+5*q≤ H) (a:Profile) (r:ℤ)
     (positive: ∀ c:Fin 3,0 < exteriorRaw6430 q (cornerH6430 q c) (cornerS6430 q c) a r):
@@ -116,14 +105,12 @@ private theorem exterior_positive6430 (q H h:ℕ) (hq:q=1∨q=2) (hi:H≤42*q)
   · have:=mul_pos e p₀;have:=mul_nonneg z₁ p₁.le;have:=mul_nonneg z₂ p₂.le;omega
   · have:=mul_nonneg z₀ p₀.le;have:=mul_pos e p₁;have:=mul_nonneg z₂ p₂.le;omega
   · have:=mul_nonneg z₀ p₀.le;have:=mul_nonneg z₁ p₁.le;have:=mul_pos e p₂;omega
-
 private theorem width_native6430 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     (cap: ∀ i,f.k i≤3):
     (spatialCap6430 f:ℤ)=planWidth6430 (fun c=> classCount f c):=by
   exact width_gen49 plan6430 (by decide) (missed plan6430 f) (pointClass f) (classCount f) (three f)
     (fun i=> (classify_site plan6430 f i (cap i)).2.1) (sum_class f (classMiss plan6430))
     (class_counts f cap).2.2.2.2.2.symm
-
 theorem surplus_of_exterior_pass6430 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (height:mixed q f.F≤42*q)
     {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
@@ -164,20 +151,20 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have cof:=(rectangle_bounds 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h (by decide) cr cs).2
   have hsrcEq:rectangleDimension 1048575 W p.s q T p.J tau h 1 =
       momentFormula sourceMoments6430 W ((q:ℤ)*p.seed) q h tau 1:=by
-    change rectangleDimension 1048575 W 1758 q (q*452740000) 6444 tau h 1 =
+    change rectangleDimension 1048575 W 1758 q (q*452740000) 6428 tau h 1 =
       momentFormula sourceMoments6430 W ((q:ℤ)*452740000) q h tau 1
     have ht:((q*452740000:ℕ):ℤ)=(q:ℤ)*452740000:=by push_cast;rfl
     rw [← ht]
-    exact (rectangle_moment_formula 1048575 W 1758 q (q*452740000) 6444 tau h 1 (by decide) (by decide)).trans
+    exact (rectangle_moment_formula 1048575 W 1758 q (q*452740000) 6428 tau h 1 (by decide) (by decide)).trans
       (congrArg (fun m=> momentFormula m W (q*452740000:ℕ) q h tau 1) source6430_receipt)
   have hcofEq:rectangleDimension 1048575 (W - f.WF) (p.s - 1) q (T - H) (p.J - 4) tau h 2 =
       momentFormula cofactorMoments6430 ((W:ℤ) - f.WF) ((q:ℤ)*p.seed - H) q h tau 2:=by
-    change rectangleDimension 1048575 (W - f.WF) 1757 q (q*452740000 - H) 6440 tau h 2 =
+    change rectangleDimension 1048575 (W - f.WF) 1757 q (q*452740000 - H) 6424 tau h 2 =
       momentFormula cofactorMoments6430 ((W:ℤ) - f.WF) ((q:ℤ)*452740000 - H) q h tau 2
     have ht:((q*452740000 - H:ℕ):ℤ)=(q:ℤ)*452740000 - H:=by
       rw [Nat.cast_sub hT,Nat.cast_mul,Nat.cast_ofNat]
     rw [← Nat.cast_sub wle, ← ht]
-    exact (rectangle_moment_formula 1048575 (W - f.WF) 1757 q (q*452740000 - H) 6440 tau h 2 (by decide) (by decide)).trans
+    exact (rectangle_moment_formula 1048575 (W - f.WF) 1757 q (q*452740000 - H) 6424 tau h 2 (by decide) (by decide)).trans
       (congrArg (fun m=> momentFormula m (W - f.WF:ℕ) (q*452740000 - H:ℕ) q h tau 2) cofactor6430_receipt)
   rw [hsrcEq] at src
   rw [hcofEq] at cof
@@ -214,5 +201,4 @@ theorem surplus_of_exterior_pass6430 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   apply Int.ofNat_lt.mp
   simp only [Nat.cast_add]
   linarith only [src,cof,debt',hpos']
-
 end ProximityPrize.SubmissionBinaryLower.B6445Outer

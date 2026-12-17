@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -41,12 +37,10 @@ open B6430StrongFourthGates.Motion48 (Pressure Toll effective workload gate2Weig
 open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
-
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
-
 theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
-    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5555071)
     {U₀:K[X]} {ix:ℕ} (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
     (safe:Bound50 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree)
     {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
@@ -57,12 +51,12 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
     (pass:Pulse48 (x.d u.z u.hz.mem).D v.t B o d)
     (cost:B≤7624*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
     (tl:2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242403+2*(x.d u.z u.hz.mem).D.n3)+138824000)
+      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242163+2*(x.d u.z u.hz.mem).D.n3)+150000000)
     (low:∀ z∈W,B≤7624*mass g Az z+tax z)
     (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤2000 ∧
-       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤312197 ∧
          a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)):
-    FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q W P Az (1800000000000000000*q):=by
   let a:=x.d u.z u.hz.mem
   have cap:∀ i,g.k i≤3:=by rw [←a.orders];exact x.kcap _ _
   obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
@@ -120,8 +114,6 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
     unfold effective workload gate2Weight A48
     rw [natDegree_normalize,te]
     omega
-
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveGlobal47
 import ProximityPrize.SubmissionBinaryLower.FourthNatPartition48
 import ProximityPrize.SubmissionBinaryLower.FourthColorCount48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -22,16 +21,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 open Anchor47 Roof47 B6430Wall1R
@@ -44,7 +40,6 @@ theorem det_id (a b:K):
     _=u.numer a*u.denom b+u.numer b*u.denom a:=by rw [add_mul,mul_assoc,mul_assoc];rfl
     _=u.denom u.z*u.det47 a b:=u.detspec a b
     _=_:=by unfold denom;ring
-
 theorem pr_deg {a:K} (ha:a∈u.V):
     (u.numer a).natDegree≤1048575+(p.r u.z).natDegree+v.t.natDegree+excess v u.z:=by
   have e:(v.u u.z a).natDegree≤ v.V.natDegree:=by
@@ -60,7 +55,6 @@ theorem pr_deg {a:K} (ha:a∈u.V):
     norm_num [wY] at *
     omega
   · norm_num [wY] at *;omega
-
 theorem pr_ha (x:Pin f w g P Az) (ch:Chosen u g B):
     let D:=(x.d u.z u.hz.mem).D
     (D.gj 2).natDegree+4*excess v u.z+5242874≤ D.W_F ∧
@@ -72,7 +66,6 @@ theorem pr_ha (x:Pin f w g P Az) (ch:Chosen u g B):
   rw [(x.d u.z u.hz.mem).weight] at t
   norm_num [wY] at *
   omega
-
 theorem pr_t (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B):
     TInput47 (x.d u.z u.hz.mem).D v.t:=by
   refine ⟨v.tn,?_,?_⟩
@@ -80,20 +73,26 @@ theorem pr_t (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B):
     exact u.tcharges47 x hq ch.rt
   · rw [(x.d u.z u.hz.mem).orders]
     exact fun i hi=>u.tclear47 x hq i hi ch.rt
-
+theorem pr_pole_degree6451 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B):
+    let D:=(x.d u.z u.hz.mem).D
+    (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree+
+      4*v.t.natDegree+4*excess v u.z+5242874≤D.W_F:=by
+  obtain ⟨_,_,a,_,eq,_⟩:=(u.pr_t x hq ch).charges
+  have div:=Pencil.move_core47 (D:=(x.d u.z u.hz.mem).D) (T₀:=v.t) ⟨a,eq⟩
+  have ha:=(u.pr_ha x ch).1
+  dsimp only at ha ⊢
+  omega
 theorem pr_cop (hq:q=1∨q=2) (ch:Chosen u g B) {a b:K} (ne:a≠b):
     IsCoprime v.t (u.numer a*p.r b+u.numer b*p.r a):=by
   rw [u.det_id,det47,denom,denom,←mul_assoc,←mul_assoc,←add_mul]
   have gu:IsUnit (gap (q:=q) a b):=(unit47 (gapn hq ne)).mpr (gapd _ _)
   have ug:IsCoprime v.t (v.u a b):=((isCoprime_zero_left.mpr gu).of_isCoprime_of_dvd_left (dvd_zero _)).mul_right v.cop
   exact ch.rt.symm.mul_right (ug.mul_add_right_right _)
-
 set_option maxHeartbeats 480000 in
-
 theorem pr_data (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
     (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V)
-    {loss:ℕ} (lostB:∀y∈W,240+(u.lost x y).card≤ loss):
+    {loss:ℕ} (lostB:∀y∈W,320+(u.lost x y).card≤ loss):
     Projective47 (x.d u.z u.hz.mem).D W u.numer p.r (p.r u.z) v.t U (excess v u.z) loss:=by
   obtain ⟨l,hl⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn u.z u.hz.mem)
@@ -116,9 +115,7 @@ theorem pr_data (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     rw [u.det_id]
     have n:u.tag47 y≠u.tag47 z:=fun eq=>ne (inj hy hz eq)
     exact ⟨mul_ne_zero u.hz.rn (u.detne (all y hy).mem (all z hz).mem n),dvd_mul_right _ _⟩
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

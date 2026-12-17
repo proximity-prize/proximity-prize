@@ -1,11 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.PEEnvelope49
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5200
-
 inductive GrowsMove49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
   | c0m0 (b0:4*zDen+32≤ degY) (b1:8*zDen+2*degK-4*degU-4*degR≤0)
       (p0:30591220416+20472*zDen+23851*degY+118064*nThree+129428*nOne≤20416*(degK-4*db-2*dt)+58092*(degU-db-dt)+28456*(degR-db)+257920*nLow):GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree
@@ -197,7 +195,5 @@ inductive GrowsMove49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ)
       (p2:29304926208-36688*zDen+87775*degY+118976*nThree-39336*nOne≤33834*(degK-4*db-2*dt)+31256*(degU-db-dt)+2468*(degR-db)+70196*nLow)
       (p3:29493737472-39520*zDen+87385*degY+118896*nThree+93788*nOne≤33246*(degK-4*db-2*dt)+32376*(degU-db-dt)+828*(degR-db)+217104*nLow+468*back)
       (p4:29512615936-39668*zDen+87363*degY+118892*nThree+56456*nOne≤33202*(degK-4*db-2*dt)+32416*(degU-db-dt)+728*(degR-db)+179420*nLow+496*back):GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree
-
   | pe (w:PERows49 db dt back degR zDen degK degU degY nLow nOne nThree):GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

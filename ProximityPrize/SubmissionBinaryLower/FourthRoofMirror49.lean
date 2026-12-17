@@ -8,21 +8,17 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-
 open B6407ExteriorHasse
-
 private theorem drop49 (x y:K[X]) (k:ℕ) (sm:(x+y).natDegree≤ k) (sy:y.natDegree≤ k):
     x.natDegree≤ k:=by
   conv_lhs=>rw [←add_sub_cancel_right x y]
   exact (natDegree_sub_le _ _).trans (max_le sm sy)
-
 private theorem shrink49 (T A:K[X]) (tn:T≠0) (k n m:ℕ) (ge:m≤ k)
     (bound:(T^n*A).natDegree+m≤ n*T.natDegree+k):A.natDegree+m≤ k:=by
   by_cases z:A=0
   · rw [z,natDegree_zero];omega
   rw [natDegree_mul (pow_ne_zero _ tn) z,natDegree_pow] at bound
   omega
-
 theorem mirror49 (T R V M₀ M₁ M₂ a b c:K[X]) (W w d:ℕ)
     (tn:T≠0) (td:T.natDegree=d) (rd:R.natDegree≤ d)
     (vn:V≠0) (vd:V.natDegree=d+w)
@@ -62,7 +58,6 @@ theorem mirror49 (T R V M₀ M₁ M₂ a b c:K[X]) (W w d:ℕ)
   · rw [z,natDegree_zero];omega
   rw [natDegree_mul (pow_ne_zero _ vn) z,natDegree_pow] at a3
   omega
-
 theorem mirror_grade49 (T R V M a b:K[X]) (W w e d L s:ℕ)
     (tn:T≠0) (td:T.natDegree=d) (rd:R.natDegree≤ d)
     (vn:V≠0) (vd:V.natDegree=d+w+e)
@@ -94,5 +89,4 @@ theorem mirror_grade49 (T R V M a b:K[X]) (W w e d L s:ℕ)
   rw [natDegree_mul (mul_ne_zero tn an) (mul_ne_zero h (pow_ne_zero _ vn)),
     natDegree_mul tn an,natDegree_mul h (pow_ne_zero _ vn),natDegree_pow] at up
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -34,7 +30,6 @@ variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-
 theorem fa {y:K} (hy:y∈u.V) (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
     (f.a y*f.a u.z).derivative=0:=by
   have E:=u.flat y hy
@@ -47,9 +42,7 @@ theorem fa {y:K} (hy:y∈u.V) (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative
     show j.h y*j.A*(j.h u.z*j.A)=j.h y*j.h u.z*j.A^2 by ring,
     derivative_mul,h,derivative_square]
   ring
-
 def gain (y:K):=6640*(p.r u.z).natDegree - 5312*(gap u y).natDegree
-
 theorem compose {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
     (clean:IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
     (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
@@ -83,5 +76,4 @@ theorem compose {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
     omega
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

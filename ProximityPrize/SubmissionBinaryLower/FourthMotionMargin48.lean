@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthMotionMoment48
 import ProximityPrize.SubmissionBinaryLower.FourthMotionLoad48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -17,28 +16,21 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
 def slot (q H n₀ M dt:ℕ):ℤ:=
   let T:=246247809*q
   (n₀:ℤ)*35284200*((T:ℤ)+18872*H+1)+
   (dt:ℤ)*71354068*((T:ℤ)+2072*H+1)+
   ((dt:ℤ)*1036^2+(M:ℤ)*(10797^2-1036^2))*((T:ℤ)+23897*H+1)
-
 def graphBill (q o d:ℕ):ℤ:=
   (q:ℤ)*(321502799245080680*o+26489497007880000*d)
-
 def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
   let T:=246247809*q
   ((W+1)*(((T:ℤ)+1)*25910913 - q*188425713308) -
@@ -48,11 +40,9 @@ def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ
   2*(gate2GroupedCost q T H n₀ n₁ n₃ nᵣ nₑ M +
     (nᵣ:ℤ)*(feeRows 4744 2072 156 13537:ℤ)*((T:ℤ)+2072*H+1) +
     slot q H n₀ M dt)-graphBill q o d
-
 def Pressure (t n₀ n₁ n₃ L M dt B o d:ℕ):Prop:=
-  30172200000000+120220000*n₃+5050000000*o+415600000*d <
+  30234100000000+120220000*n₃+5050000000*o+415600000*d <
   100000000*t+92870000*n₀+130230000*n₁+642680000*L+212460000*M+139000000*dt+84298*B
-
 theorem gate2_endpoint_positive (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ)
     (hp:0 < q) (hl:5*q≤ H) (hi:H≤42*q)
     (p0:0 < gate2ExactMargin q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d)
@@ -71,6 +61,5 @@ theorem gate2_endpoint_positive (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M
   rcases (show 0 < (H:ℤ)-5*q∨0 < 42*(q:ℤ) - H by omega) with a | a
   · have:=mul_pos a p1;have:=mul_nonneg h2 p0.le;omega
   · have:=mul_pos a p0;have:=mul_nonneg h1 p1.le;omega
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

@@ -2,45 +2,18 @@ import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic
 set_option Elab.async false
-
--- merged module Binary6407Table4CommonPart0
 section Merged_Binary6407Table4CommonPart0
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -48,34 +21,18 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: `SparseRow`, `baseT4Rows`, and `W_F ↔ c` Bridge Helpers -/
-
-/-- Exact dot product of a `SparseRow` against `x : Fin nv → ℚ`, matching `checkT4Bucket_sound`. -/
 def evalRow {nv:ℕ} (x:Fin nv→ℚ) (r:SparseRow):ℚ:=
   (r.entries.map fun e=> if hj:e.1 < nv then (e.2:ℚ)*x ⟨e.1,hj⟩ else 0).sum
-
-/-- Inequality satisfaction predicate matching `checkT4Bucket_sound`'s `hub_sat`. -/
 def RowSatLe {nv:ℕ} (x:Fin nv→ℚ) (r:SparseRow):Prop:=
   evalRow x r≤(BASE_DEN:ℚ)*(r.rhsNum:ℚ)/(r.rhsDen:ℚ)
-
-/-- Equality satisfaction predicate matching `checkT4Bucket_sound`'s `heq_sat`. -/
 def RowSatEq {nv:ℕ} (x:Fin nv→ℚ) (r:SparseRow):Prop:=
   evalRow x r=(BASE_DEN:ℚ)*(r.rhsNum:ℚ)/(r.rhsDen:ℚ)
-
-/-- Well-formedness predicate matching `checkT4Bucket_sound`'s `hubD`/`heqD` and `hubE`/`heqE`. -/
 def RowValid (nv:ℕ) (r:SparseRow):Prop:=
   0 < r.rhsDen ∧ ∀ e∈r.entries,e.1 < nv
-
-/-! ### Part 2: Exact Char-2 Polynomial Helpers (`sqrtPoly`, `evenPart`, `oddPart`, `rootMultiplicity`) -/
-
-/-- Exact square-root polynomial over the finite char-2 field `Fld`: `(sqrtPoly p)^2 = p(X^2)`. -/
 noncomputable def sqrtPoly (p:Fld[X]):Fld[X]:=
   p.map (frobEquiv Fld).symm.toRingHom
-
 lemma sqrtPoly_sq (p:Fld[X]):(sqrtPoly p)^2=p.comp (X^2):=by
   induction p using Polynomial.induction_on' with
   | add a b ha hb=>
@@ -89,15 +46,12 @@ lemma sqrtPoly_sq (p:Fld[X]):(sqrtPoly p)^2=p.comp (X^2):=by
       rw [map_monomial,monomial_comp,monomial_pow]
       change (monomial (n*2)) (((frobEquiv Fld).symm c)^2)=C c*(X^2)^n
       rw [frobEquiv_symm_sq, ← pow_mul,mul_comm 2 n,C_mul_X_pow_eq_monomial]
-
 lemma sqrtPoly_eq_zero_iff (p:Fld[X]):sqrtPoly p=0↔p=0:=by
   unfold sqrtPoly
   exact Polynomial.map_eq_zero_iff (frobEquiv Fld).symm.injective
-
 lemma natDegree_sqrtPoly (p:Fld[X]):(sqrtPoly p).natDegree=p.natDegree:=by
   unfold sqrtPoly
   exact Polynomial.natDegree_map_eq_of_injective (frobEquiv Fld).symm.injective p
-
 lemma comp_X_sq_coeff_even {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
     (p.comp (X^2)).coeff (2*n)=p.coeff n:=by
   induction p using Polynomial.induction_on' with
@@ -108,7 +62,6 @@ lemma comp_X_sq_coeff_even {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
       · subst h;simp
       · have h2:2*m≠2*n:=by omega
         simp [h,h2]
-
 lemma comp_X_sq_coeff_odd {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
     (p.comp (X^2)).coeff (2*n+1)=0:=by
   induction p using Polynomial.induction_on' with
@@ -117,7 +70,6 @@ lemma comp_X_sq_coeff_odd {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
       rw [monomial_comp, ← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial]
       have h:2*m≠2*n+1:=by omega
       simp [h]
-
 lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0:=by
   constructor
   · intro h;ext n
@@ -125,11 +77,9 @@ lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0
     rw [comp_X_sq_coeff_even,coeff_zero] at this
     exact this
   · rintro rfl;simp
-
 lemma natDegree_comp_X_sq {R:Type*} [CommRing R] [IsDomain R] (p:R[X]):
     (p.comp (X^2)).natDegree=2*p.natDegree:=by
   rw [natDegree_comp,natDegree_X_pow,mul_comm]
-
 lemma coeff_even_odd_pair {R:Type*} [CommRing R] (A B:R[X]) (n:ℕ):
     (A.comp (X^2)+X*B.comp (X^2)).coeff n =
       if n % 2=0 then A.coeff (n/2) else B.coeff (n/2):=by
@@ -148,7 +98,6 @@ lemma coeff_even_odd_pair {R:Type*} [CommRing R] (A B:R[X]) (n:ℕ):
     have hn:n=2*(n/2)+1:=by omega
     conv_lhs=> rw [hn]
     rw [comp_X_sq_coeff_odd,zero_add,coeff_X_mul,comp_X_sq_coeff_even]
-
 lemma even_odd_pair_eq_zero_iff {R:Type*} [CommRing R] (A B:R[X]):
     A.comp (X^2)+X*B.comp (X^2)=0↔A=0∧B=0:=by
   constructor
@@ -165,7 +114,6 @@ lemma even_odd_pair_eq_zero_iff {R:Type*} [CommRing R] (A B:R[X]):
       have hd:(2*n+1)/2=n:=by omega
       simpa [hm,hd] using this
   · rintro ⟨rfl,rfl⟩;simp
-
 lemma two_mul_natDegree_add_one_le_even_odd {R:Type*} [CommRing R] (A B:R[X]) (hB:B≠0):
     2*B.natDegree+1≤(A.comp (X^2)+X*B.comp (X^2)).natDegree:=by
   apply le_natDegree_of_ne_zero
@@ -174,7 +122,6 @@ lemma two_mul_natDegree_add_one_le_even_odd {R:Type*} [CommRing R] (A B:R[X]) (h
   have hd:(2*B.natDegree+1)/2=B.natDegree:=by omega
   simp only [hm,hd, ↓reduceIte]
   exact leadingCoeff_ne_zero.mpr hB
-
 open Classical in
 lemma natDegree_even_odd_le {R:Type*} [CommRing R] [IsDomain R] (A B:R[X]):
     (A.comp (X^2)+X*B.comp (X^2)).natDegree ≤
@@ -186,7 +133,6 @@ lemma natDegree_even_odd_le {R:Type*} [CommRing R] [IsDomain R] (A B:R[X]):
     · simp only [hB, ↓reduceIte]
       have hne:B.comp (X^2)≠0:=mt (comp_X_sq_eq_zero_iff B).mp hB
       rw [natDegree_X_mul hne,natDegree_comp_X_sq];exact le_max_right _ _
-
 lemma derivative_comp_X_sq_char2 {R:Type*} [CommRing R] [CharP R 2] (p:R[X]):
     (p.comp (X^2)).derivative=0:=by
   ext n
@@ -202,20 +148,14 @@ lemma derivative_comp_X_sq_char2 {R:Type*} [CommRing R] [CharP R 2] (p:R[X]):
     rw [hcast,mul_zero]
   · have hn:n+1=2*((n+1)/2)+1:=by omega
     rw [hn,comp_X_sq_coeff_odd,zero_mul]
-
 lemma derivative_even_odd_char2 {R:Type*} [CommRing R] [CharP R 2] (A B:R[X]):
     (A.comp (X^2)+X*B.comp (X^2)).derivative=B.comp (X^2):=by
   rw [derivative_add,derivative_comp_X_sq_char2,zero_add,derivative_mul,derivative_X,one_mul,
     derivative_comp_X_sq_char2,mul_zero,add_zero]
-
-/-- Even-degree half of `p : F[X]`. -/
 noncomputable def evenPart {F:Type*} [Semiring F] (p:F[X]):F[X]:=
   ∑ k∈Finset.range (p.natDegree/2+1),monomial k (p.coeff (2*k))
-
-/-- Odd-degree half of `p : F[X]`. -/
 noncomputable def oddPart {F:Type*} [Semiring F] (p:F[X]):F[X]:=
   ∑ k∈Finset.range (p.natDegree/2+1),monomial k (p.coeff (2*k+1))
-
 lemma coeff_evenPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     (evenPart p).coeff k=p.coeff (2*k):=by
   unfold evenPart;rw [finset_sum_coeff]
@@ -228,7 +168,6 @@ lemma coeff_evenPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     apply Finset.sum_eq_zero;intro m hm
     have:=Finset.mem_range.mp hm
     simp [coeff_monomial,show m≠k by omega]
-
 lemma coeff_oddPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     (oddPart p).coeff k=p.coeff (2*k+1):=by
   unfold oddPart;rw [finset_sum_coeff]
@@ -241,7 +180,6 @@ lemma coeff_oddPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     apply Finset.sum_eq_zero;intro m hm
     have:=Finset.mem_range.mp hm
     simp [coeff_monomial,show m≠k by omega]
-
 lemma evenPart_add_X_oddPart {R:Type*} [CommRing R] (p:R[X]):
     (evenPart p).comp (X^2)+X*(oddPart p).comp (X^2)=p:=by
   ext n
@@ -249,7 +187,6 @@ lemma evenPart_add_X_oddPart {R:Type*} [CommRing R] (p:R[X]):
   split_ifs with h
   · rw [show 2*(n/2)=n by omega]
   · rw [show 2*(n/2)+1=n by omega]
-
 lemma derivative_eq_zero_iff_sq (p:Fld[X]):p.derivative=0 ↔ ∃ q:Fld[X],p=q^2:=by
   constructor
   · intro hd
@@ -265,42 +202,15 @@ lemma derivative_eq_zero_iff_sq (p:Fld[X]):p.derivative=0 ↔ ∃ q:Fld[X],p=q^2
   · rintro ⟨q,rfl⟩
     rw [sq,derivative_mul,show q.derivative*q+q*q.derivative=q.derivative*q+q.derivative*q by ring]
     exact CharTwo.add_self_eq_zero _
-
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart0
-
--- merged module Binary6407Table4CommonPart1
 section Merged_Binary6407Table4CommonPart1
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -308,12 +218,8 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-- Universal divisibility-sum bound: if `(X - C (f i))^(m i) ∣ p` for an injective `f` on `S`
-and `p ≠ 0`, then `∑ i ∈ S, m i ≤ p.natDegree`. -/
 theorem sum_ord_le_natDegree_of_dvd {ι:Type*} {F:Type*} [Field F]
     (S:Finset ι) (f:ι→F) (hf:Function.Injective f)
     (p:F[X]) (hp:p≠0) (m:ι→ℕ)
@@ -335,13 +241,11 @@ theorem sum_ord_le_natDegree_of_dvd {ι:Type*} {F:Type*} [Field F]
     rw [natDegree_pow (X - C (f i)) (m i),natDegree_X_sub_C,mul_one]
   rw [← hdeg]
   exact natDegree_le_of_dvd hprod hp
-
 lemma domain_sq_injective:Function.Injective (fun i:Idx=> BinaryIRSProfile.domain i^2):=by
   intro i j h
   have hfrob:frobenius Fld 2 (BinaryIRSProfile.domain i)=frobenius Fld 2 (BinaryIRSProfile.domain j):=by
     simpa [frobenius_def] using h
   exact BinaryIRSProfile.domain.injective (frobenius_inj Fld 2 hfrob)
-
 lemma pow_dvd_comp_X_sq_iff (p:Fld[X]) (x:Fld) (m:ℕ):
     (X - C x)^(2*m) ∣ p.comp (X^2)↔(X - C (x^2))^m ∣ p:=by
   have hsq:(X - C x:Fld[X])^2=X^2 - C (x^2):=by
@@ -381,7 +285,6 @@ lemma pow_dvd_comp_X_sq_iff (p:Fld[X]) (x:Fld) (m:ℕ):
   · rintro ⟨q,rfl⟩
     refine ⟨q.comp (X^2), ?_⟩
     rw [mul_comp,pow_comp,sub_comp,X_comp,C_comp, ← hsq, ← pow_mul]
-
 lemma pow_dvd_of_shift_coeff_zero {F:Type*} [Field F] (p:F[X]) (a:F) (m:ℕ)
     (h: ∀ i < m,(p.comp (C a+X)).coeff i=0):
     (X - C a)^m ∣ p:=by
@@ -391,20 +294,14 @@ lemma pow_dvd_of_shift_coeff_zero {F:Type*} [Field F] (p:F[X]) (a:F) (m:ℕ)
   have hb:=congrArg (fun f:F[X]=> f.comp (X - C a)) hq
   simp only [comp_assoc,add_comp,mul_comp,pow_comp,X_comp,C_comp,add_sub_cancel,comp_X] at hb
   exact hb
-
 lemma shift_coeff_zero_of_pow_dvd {F:Type*} [Field F] (p:F[X]) (a:F) (m:ℕ)
     (h:(X - C a)^m ∣ p):
     ∀ i < m,(p.comp (C a+X)).coeff i=0:=by
   rcases h with ⟨q,rfl⟩
   rw [mul_comp,pow_comp,sub_comp,X_comp,C_comp,add_sub_cancel_left]
   exact X_pow_dvd_iff.mp (dvd_mul_right _ _)
-
-/-! ### Part 3: Quadratic Char-2 Resultant Identities via `AlgebraicClosure` -/
-
 section QuadResultant
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 lemma quad_splits_algClosed (g0 g1 g2:K) (hg2:g2≠0):
     let L:=AlgebraicClosure K
     let ι:K →+* L:=algebraMap K L
@@ -488,10 +385,6 @@ lemma quad_splits_algClosed (g0 g1 g2:K) (hg2:g2≠0):
         _=X^2+C (u^2):=by rw [h2p,map_pow];ring
     rw [← hα2, ← hβ2, ← hsq α, ← hsq β];ring
   exact ⟨r1,r2,α,β,hα2,hβ2,hr_sum,hr_prod,hGfac,hG2fac⟩
-
-/-- **Exact char-2 `(5, 4) ↔ (5, 2)` resultant reduction** (for weighted order bounds):
-for `G = g0 + g1 V + g2 V^2` (`g2 ≠ 0`), `deg E, deg O ≤ 2`, and ANY `s : K`:
-`s^4 * Res_Y^{(5, 4)}(E(Y^2) + Y O(Y^2), G(Y^2)) = Res_V^{(5, 2)}(s^2 E^2 + V (G + s O)^2, G)`. -/
 theorem char2_resultant_5_4_eq_5_2 (E O:K[X]) (g0 g1 g2 s:K) (hg2:g2≠0)
     (hE:E.natDegree≤2) (hO:O.natDegree≤2):
     let G:K[X]:=C g0+C g1*X+C g2*X^2
@@ -565,9 +458,6 @@ theorem char2_resultant_5_4_eq_5_2 (E O:K[X]) (g0 g1 g2 s:K) (hg2:g2≠0)
   calc ι s^4*(ι g2^5*(f0L.eval α^2*f0L.eval β^2))
       = ι g2^5*((ι s^2*f0L.eval α^2)*(ι s^2*f0L.eval β^2)):=by ring
     _=ι g2^5*(ΨL.eval r1*ΨL.eval r2):=by rw [h1,h2]
-
-/-- **Exact char-2 `det M = 0, p ≠ 0` resultant factorization** over any char-2 field `K`:
-`Res_Y^{(5, 4)}(f_0, f_1) = (p^4 g_0 + p^2 r_val^2 g_1 + r_val^4 g_2) * (M20^2 + M21 M10)^2`! -/
 theorem char2_resultant_5_4_syzygy_factor
     (P0 P1 P2 C0 C1 C2 B0 B1 B2 p c b xVar M21 M20 M10:K)
     (hp:p≠0) (hg2:C2+xVar*B2≠0)
@@ -619,7 +509,6 @@ theorem char2_resultant_5_4_syzygy_factor
     Polynomial.resultant_X_sub_C_pow_right f0L α 5 2 hf0deg,
     Polynomial.resultant_X_sub_C_pow_right f0L β 5 2 hf0deg,hneg1]
   simp only [one_pow,one_mul]
-  -- At any root u (u^2 = r) of G, p^2 * f0(u)^2 = (p^2 * r + rVal^2) * O(r)^2!
   have hroot_sq: ∀ (u r:L),u^2=r→(G.map ι).eval r=0 →
       (ι p)^2*(f0L.eval u)^2=((ι p)^2*r+(ι rVal)^2)*((O.map ι).eval r)^2:=by
     intro u r hu hr
@@ -663,13 +552,11 @@ theorem char2_resultant_5_4_syzygy_factor
   have hr2_0:(G.map ι).eval r2=0:=by rw [hGfac];simp
   have hsq1:=hroot_sq α r1 hα2 hr1_0
   have hsq2:=hroot_sq β r2 hβ2 hr2_0
-  -- Vieta part 1: g2 * (p^2 r1 + rVal^2) * (p^2 r2 + rVal^2) = p^4 g0 + p^2 rVal^2 g1 + rVal^4 g2
   have hV1:ι g2*((ι p)^2*r1+(ι rVal)^2)*((ι p)^2*r2+(ι rVal)^2) =
       (ι p)^4*ι g0+(ι p)^2*(ι rVal)^2*ι g1+(ι rVal)^4*ι g2:=by
     have h1:ι g2*(r1+r2)=ι g1:=by rw [hr_sum,mul_div_cancel₀ _ hg2L]
     have h2:ι g2*(r1*r2)=ι g0:=by rw [hr_prod,mul_div_cancel₀ _ hg2L]
     linear_combination (ι p)^4*h2+(ι p)^2*(ι rVal)^2*h1
-  -- Vieta part 2: g2^2 * O(r1) * O(r2) = p^2 * (M20^2 + M21 * M10)
   have hV2:(ι g2)^2*(O.map ι).eval r1*(O.map ι).eval r2 =
       (ι p)^2*((ι M20)^2+ι M21*ι M10):=by
     have h1:ι g2*(r1+r2)=ι g1:=by rw [hr_sum,mul_div_cancel₀ _ hg2L]
@@ -705,7 +592,6 @@ theorem char2_resultant_5_4_syzygy_factor
       have h2m: ∀ t:L,2*t=0:=fun t=> by rw [h2L,zero_mul]
       have hz1:=h2m (ι g2*ι g0*ι B0*ι B2)
       have hz2:=h2m (ι g2*ι g1*ι g0*ι B1*ι B2)
-      -- Wait: simplify using (g2 * (r1 + r2) = g1, g2 * (r1 * r2) = g0, g2^2 * (r1^2 + r2^2) = g1^2)!
       have hr12_cube:(ι g2)^2*(r1*r2*(r1+r2))=ι g0*ι g1:=by
         calc (ι g2)^2*(r1*r2*(r1+r2))=(ι g2*(r1*r2))*(ι g2*(r1+r2)):=by ring
           _=ι g0*ι g1:=by rw [h2,h1]
@@ -731,9 +617,7 @@ theorem char2_resultant_5_4_syzygy_factor
           ((ι p)^2*((ι M20)^2+ι M21*ι M10))^2:=by rw [hV1,hV2]
     _=ι p^4*(((ι p)^4*ι g0+(ι p)^2*(ι rVal)^2*ι g1+(ι rVal)^4*ι g2) *
           ((ι M20)^2+ι M21*ι M10)^2):=by ring
-
 end QuadResultant
-
 lemma res_5_4_eq_5_2_of_inj {K:Type*} [Field K] [CharP K 2]
     (ι:Fld[X] →+* K) (hι:Function.Injective ι)
     (Esh Osh A1s Gsh Ψ:BiPoly Fld)
@@ -773,7 +657,6 @@ lemma res_5_4_eq_5_2_of_inj {K:Type*} [Field K] [CharP K 2]
     rw [hΨ_eq, ← hA1map];simp [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow]
   rw [hf0map,hf1map,hΨmap,hGmap]
   exact hid
-
 lemma exists_poly_syzygy_of_det_zero {K:Type*} [Field K]
     (ι:Fld[X] →+* K) (hι:Function.Injective ι)
     (hsurj: ∀ x:K, ∃ n d:Fld[X],d≠0∧x*ι d=ι n)
@@ -825,7 +708,6 @@ lemma exists_poly_syzygy_of_det_zero {K:Type*} [Field K]
     have h2':ι b0=v 2*(ι d0*ι d1*ι d2):=by dsimp [b0];simp only [map_mul];rw [← hd2];ring
     rw [h0',h1',h2']
     linear_combination hm
-
 lemma isCoprime_of_forall_dvd_isUnit_poly {K:Type*} [Field K] [DecidableEq K]
     {a b:K[X]} (h: ∀ d:K[X],d ∣ a→d ∣ b→IsUnit d):IsCoprime a b:=by
   have hu:=h (EuclideanDomain.gcd a b) (EuclideanDomain.gcd_dvd_left a b) (EuclideanDomain.gcd_dvd_right a b)
@@ -837,42 +719,15 @@ lemma isCoprime_of_forall_dvd_isUnit_poly {K:Type*} [Field K] [DecidableEq K]
       = (a*EuclideanDomain.gcdA a b+b*EuclideanDomain.gcdB a b) * ↑u⁻¹:=by ring
     _ = ↑u * ↑u⁻¹:=by rw [← hbez]
     _=1:=Units.mul_inv u
-
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart1
-
--- merged module Binary6407Table4CommonPart2
 section Merged_Binary6407Table4CommonPart2
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -880,10 +735,8 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 lemma coprime_triple_of_nonzero_poly {K:Type*} [Field K] [DecidableEq K]
     {p0 c0 b0:K[X]} (hne0:p0≠0∨c0≠0∨b0≠0):
     ∃ g p c b:K[X],
@@ -924,7 +777,6 @@ lemma coprime_triple_of_nonzero_poly {K:Type*} [Field K] [DecidableEq K]
         _=g:=hu.symm
         _=g*1:=(mul_one g).symm)
     exact isUnit_iff_exists_inv.mpr ⟨u,hdu⟩
-
 lemma dvd_of_syzygy_coprime_poly {K:Type*} [Field K] [DecidableEq K]
     {p c b N X1 X2:K[X]} (hp:p≠0)
     (hcop: ∀ d:K[X],d ∣ p→d ∣ c→d ∣ b→IsUnit d)
@@ -968,7 +820,6 @@ lemma dvd_of_syzygy_coprime_poly {K:Type*} [Field K] [DecidableEq K]
     _=g*(↑u * ↑u⁻¹)*N':=by rw [Units.mul_inv,mul_one]
     _=(g * ↑u)*(↑u⁻¹*N'):=by ring
     _=p*(↑u⁻¹*N'):=by rw [hu, ← hp']
-
 lemma dvd_of_sq_dvd_sq_poly {K:Type*} [Field K] [DecidableEq K]
     {a b:K[X]} (h:a^2 ∣ b^2):a ∣ b:=by
   by_cases ha:a=0
@@ -1002,7 +853,6 @@ lemma dvd_of_sq_dvd_sq_poly {K:Type*} [Field K] [DecidableEq K]
       _=g*(↑u * ↑u⁻¹)*b':=by rw [Units.mul_inv,mul_one]
       _=(g * ↑u)*(↑u⁻¹*b'):=by ring
       _=a*(↑u⁻¹*b'):=by rw [hu', ← ha']
-
 lemma syzygy_res_factor_of_inj {K:Type*} [Field K] [CharP K 2]
     (ι:Fld[X] →+* K) (hι:Function.Injective ι)
     (P0 P1 P2 C0 C1 C2 B0 B1 B2 p c b M21 M20 M10:Fld[X])
@@ -1065,7 +915,6 @@ lemma syzygy_res_factor_of_inj {K:Type*} [Field K] [CharP K 2]
       Polynomial.map_C,Polynomial.map_X,map_add,map_mul]
   rw [hf0m,hf1m,hid]
   simp only [g0,g1,g2,R,add_comp,mul_comp,pow_comp,map_add,map_mul,map_pow]
-
 lemma shifted_minor_identities_ring {R:Type*} [CommRing R] [CharP R 2]
     (p c b x y y2 y4 P0 P1 P2 C0 C1 C2 B0 B1 B2 M21 M20 M10:R)
     (hp21:p*M21=C2*B1+C1*B2) (hc21:c*M21=P2*B1+P1*B2) (hb21:b*M21=P2*C1+P1*C2)
@@ -1113,12 +962,6 @@ lemma shifted_minor_identities_ring {R:Type*} [CommRing R] [CharP R 2]
       y4*(hb21+x*hc21+y*hp21) -
       (y2*P1*C1+x*y2*P1*B1+y*y2*C1*B1 +
         x*y*B1*(B0+y2*B1+y4*B2))*h2
-
-/-! ### Part 4: `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Data Structure (`KerD45Data`) & Universal Bounds -/
-
-/-- Bundled Table 4 input data for a single specialized `z`:
-`F ∈ K_{W_F}(1)` with `W_F < 6 * wY - 1`, `deg_Y(f_1) = 4`, `Res_Y^{(5, 4)}(f_0, f_1) ≠ 0`,
-and an agreement polynomial `P` (`deg P ≤ wY`) with `evalContact F P = 0` and `|A_z| ≥ A`. -/
 structure KerD45Data where
   W_F:ℕ
   hWF_lo:5*wY≤W_F+1
@@ -1138,66 +981,47 @@ structure KerD45Data where
   hRes_ne:Polynomial.resultant
       ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 0)
       ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 1) 5 4≠0
-
 namespace KerD45Data
-
 variable (D:KerD45Data)
-
 noncomputable def F:ContactPoly Fld:=
   ∑ e:KerDIdx wY D.W_F 1,cC (D.f_coord e)*kerDBasisPoly e.1
-
 noncomputable def f0:BiPoly Fld:=D.F.coeff 0
 noncomputable def f1:BiPoly Fld:=D.F.coeff 1
 noncomputable def ResY:Fld[X]:=Polynomial.resultant D.f0 D.f1 5 4
-
 lemma hwY_pos (_:KerD45Data):0 < wY:=by norm_num [wY]
-
-/-- Extracted `P_j(T)` (`j ∈ {0, 1, 2}`): coefficient of `Y^(2j)` in `f0(X, Y)` as a polynomial in `T = X^2`. -/
 noncomputable def Pj (j:Fin 3):Fld[X]:=
   ∑ e:KerDIdx wY D.W_F 1,
     if e.1.1=0∧e.1.2.1=0∧e.1.2.2.1=j.val then monomial e.1.2.2.2 (D.f_coord e) else 0
-
-/-- Extracted `C_j(T)` (`j ∈ {0, 1, 2}`): even-`X` part of `Y^(2j)` in `f1(X, Y)`. -/
 noncomputable def Cj (j:Fin 3):Fld[X]:=
   ∑ e:KerDIdx wY D.W_F 1,
     if e.1.1=1∧e.1.2.1=0∧e.1.2.2.1=j.val then monomial e.1.2.2.2 (D.f_coord e) else 0
-
-/-- Extracted `B_j(T)` (`j ∈ {0, 1, 2}`): coefficient of `Y^(2j+1)` in `f0` (and odd-`X` part of `Y^(2j)` in `f1`). -/
 noncomputable def Bj (j:Fin 3):Fld[X]:=
   ∑ e:KerDIdx wY D.W_F 1,
     if e.1.1=0∧e.1.2.1=1∧e.1.2.2.1=j.val then monomial e.1.2.2.2 (D.f_coord e) else 0
-
-/-- `g_j(X) = C_j(X^2) + X B_j(X^2)` (`j = 0, 1, 2` correspond to `g_0, g_2, g_4`). -/
 noncomputable def gj (j:Fin 3):Fld[X]:=
   (D.Cj j).comp (X^2)+X*(D.Bj j).comp (X^2)
-
 lemma e_b_lt_three (e:KerDIdx wY D.W_F 1):e.1.2.2.1 < 3:=by
   have hm:=(mem_kerDIdxFinset_iff wY D.W_F 1 D.hwY_pos e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
   have hhi:=D.hWF_hi
   have hw:1≤wY:=by norm_num [wY]
   have:2*e.1.2.2.1*wY≤D.W_F:=by omega
   nlinarith
-
 lemma coeff_Pj (j:Fin 3) (a:ℕ):
     (D.Pj j).coeff a = ∑ e:KerDIdx wY D.W_F 1,
       if e.1.1=0∧e.1.2.1=0∧e.1.2.2.1=j.val∧e.1.2.2.2=a then D.f_coord e else 0:=by
   unfold Pj;rw [finset_sum_coeff];apply Finset.sum_congr rfl;intro e _
   split_ifs with h1 h2 <;> simp_all [coeff_monomial]
-
 lemma coeff_Cj (j:Fin 3) (a:ℕ):
     (D.Cj j).coeff a = ∑ e:KerDIdx wY D.W_F 1,
       if e.1.1=1∧e.1.2.1=0∧e.1.2.2.1=j.val∧e.1.2.2.2=a then D.f_coord e else 0:=by
   unfold Cj;rw [finset_sum_coeff];apply Finset.sum_congr rfl;intro e _
   split_ifs with h1 h2 <;> simp_all [coeff_monomial]
-
 lemma coeff_Bj (j:Fin 3) (a:ℕ):
     (D.Bj j).coeff a = ∑ e:KerDIdx wY D.W_F 1,
       if e.1.1=0∧e.1.2.1=1∧e.1.2.2.1=j.val∧e.1.2.2.2=a then D.f_coord e else 0:=by
   unfold Bj;rw [finset_sum_coeff];apply Finset.sum_congr rfl;intro e _
   split_ifs with h1 h2 <;> simp_all [coeff_monomial]
-
 attribute [irreducible] Pj Cj Bj
-
 lemma two_mul_natDegree_Pj_le (j:Fin 3):2*(D.Pj j).natDegree≤D.W_F - 2*j.val*wY:=by
   by_cases h0:D.Pj j=0
   · simp [h0]
@@ -1211,7 +1035,6 @@ lemma two_mul_natDegree_Pj_le (j:Fin 3):2*(D.Pj j).natDegree≤D.W_F - 2*j.val*w
       simp only [zero_mul,zero_add] at hm
       omega
     · exact absurd rfl he
-
 lemma two_mul_natDegree_Cj_le (j:Fin 3):
     2*(D.Cj j).natDegree≤D.W_F+1 - (2*j.val+1)*wY:=by
   by_cases h0:D.Cj j=0
@@ -1229,7 +1052,6 @@ lemma two_mul_natDegree_Cj_le (j:Fin 3):
         zify [hw,h1w];ring
       omega
     · exact absurd rfl he
-
 lemma two_mul_natDegree_Bj_le (j:Fin 3):
     2*(D.Bj j).natDegree≤D.W_F - (2*j.val+1)*wY:=by
   by_cases h0:D.Bj j=0
@@ -1245,7 +1067,6 @@ lemma two_mul_natDegree_Bj_le (j:Fin 3):
       have:1*wY+2*j.val*wY=(2*j.val+1)*wY:=by ring
       omega
     · exact absurd rfl he
-
 lemma five_wY_le_of_Bj2_ne_zero (hB2:D.Bj 2≠0):5*wY≤D.W_F:=by
   have hnz:(D.Bj 2).coeff (D.Bj 2).natDegree≠0:=leadingCoeff_ne_zero.mpr hB2
   rw [coeff_Bj] at hnz
@@ -1257,7 +1078,6 @@ lemma five_wY_le_of_Bj2_ne_zero (hB2:D.Bj 2≠0):5*wY≤D.W_F:=by
     simp only [Fin.val_two,zero_mul,zero_add] at hm
     omega
   · exact absurd rfl he
-
 lemma natDegree_gj_le (j:Fin 3):
     (D.gj j).natDegree≤D.W_F+1 - (2*j.val+1)*wY:=by
   have h1:=D.two_mul_natDegree_Cj_le j
@@ -1282,7 +1102,6 @@ lemma natDegree_gj_le (j:Fin 3):
         omega
       · exact absurd rfl he
     omega
-
 lemma f0_eq_sum:
     D.f0 = ∑ j:Fin 3,(C ((D.Pj j).comp (X^2))*X^(2*j.val) +
       C ((D.Bj j).comp (X^2))*X^(2*j.val+1)):=by
@@ -1386,7 +1205,6 @@ lemma f0_eq_sum:
         · rw [show i=2*(i/2)+1 by omega,comp_X_sq_coeff_odd]
         · simp
       rw [hA,hB,add_zero]
-
 lemma f1_eq_sum:D.f1 = ∑ j:Fin 3,C (D.gj j)*X^(2*j.val):=by
   apply Polynomial.ext;intro m
   apply Polynomial.ext;intro i
@@ -1468,7 +1286,6 @@ lemma f1_eq_sum:D.f1 = ∑ j:Fin 3,C (D.gj j)*X^(2*j.val):=by
       · have hnotm: ¬ (m % 2=0∧m/2 < 3):=by omega
         rw [dif_neg hnotm]
         simp only [h01, ↓reduceIte]
-
 lemma f0_coeff_even (j:Fin 3):D.f0.coeff (2*j.val)=(D.Pj j).comp (X^2):=by
   rw [D.f0_eq_sum,finset_sum_coeff,Finset.sum_eq_single j]
   · rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_pos rfl,if_neg (by omega),add_zero]
@@ -1477,7 +1294,6 @@ lemma f0_coeff_even (j:Fin 3):D.f0.coeff (2*j.val)=(D.Pj j).comp (X^2):=by
     have h2:2*j.val≠2*m.val+1:=by omega
     rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_neg h1,if_neg h2,add_zero]
   · intro h;exact absurd (Finset.mem_univ _) h
-
 lemma f0_coeff_odd (j:Fin 3):D.f0.coeff (2*j.val+1)=(D.Bj j).comp (X^2):=by
   rw [D.f0_eq_sum,finset_sum_coeff,Finset.sum_eq_single j]
   · rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_neg (by omega),if_pos rfl,zero_add]
@@ -1486,7 +1302,6 @@ lemma f0_coeff_odd (j:Fin 3):D.f0.coeff (2*j.val+1)=(D.Bj j).comp (X^2):=by
     have h2:2*j.val+1≠2*m.val+1:=by intro h;apply hne;ext;omega
     rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_neg h1,if_neg h2,add_zero]
   · intro h;exact absurd (Finset.mem_univ _) h
-
 lemma f1_coeff_even (j:Fin 3):D.f1.coeff (2*j.val)=D.gj j:=by
   rw [D.f1_eq_sum,finset_sum_coeff,Finset.sum_eq_single j]
   · rw [coeff_C_mul_X_pow,if_pos rfl]
@@ -1494,12 +1309,10 @@ lemma f1_coeff_even (j:Fin 3):D.f1.coeff (2*j.val)=D.gj j:=by
     have h1:2*j.val≠2*m.val:=by intro h;apply hne;ext;omega
     rw [coeff_C_mul_X_pow,if_neg h1]
   · intro h;exact absurd (Finset.mem_univ _) h
-
 lemma f1_coeff_odd (m:ℕ) (hm:m % 2=1):D.f1.coeff m=0:=by
   rw [D.f1_eq_sum,finset_sum_coeff]
   apply Finset.sum_eq_zero;intro j _
   rw [coeff_C_mul_X_pow,if_neg (by omega)]
-
 lemma f0_natDegree_le:D.f0.natDegree≤5:=by
   rw [D.f0_eq_sum]
   refine (natDegree_sum_le _ _).trans (Finset.sup_le fun j _=> ?_)
@@ -1508,15 +1321,12 @@ lemma f0_natDegree_le:D.f0.natDegree≤5:=by
   refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
   · exact (natDegree_C_mul_le _ _).trans (natDegree_X_pow_le _ |>.trans (by omega))
   · exact (natDegree_C_mul_le _ _).trans (natDegree_X_pow_le _ |>.trans (by omega))
-
 lemma f1_natDegree_eq:D.f1.natDegree=4:=D.hf1_deg
-
 lemma g2_ne_zero:D.gj 2≠0:=by
   have h4:=D.f1_coeff_even 2
   change D.f1.coeff 4=D.gj 2 at h4
   rw [← h4, ← D.f1_natDegree_eq]
   exact leadingCoeff_ne_zero.mpr (by intro h0;have hd:=D.f1_natDegree_eq;rw [h0,natDegree_zero] at hd;omega)
-
 lemma f1_eval_P_ne_zero:D.f1.eval D.P≠0:=by
   intro hf10
   have hF0:D.f0.eval D.P+D.P.derivative*D.f1.eval D.P=0:=by
@@ -1568,52 +1378,22 @@ lemma f1_eval_P_ne_zero:D.f1.eval D.P≠0:=by
       (by rw [Polynomial.eval_map_apply,hF0,map_zero])
       (by rw [Polynomial.eval_map_apply,hf10,map_zero])
   exact D.hRes_ne (IsFractionRing.injective Fld[X] (RatFunc Fld) (by change ι D.ResY=ι 0;rw [hRes0',map_zero]))
-
 lemma ResY_ne_zero:D.ResY≠0:=D.hRes_ne
-
 lemma local_biMult_f0_f1 (i:Idx):
     biMultGE (BinaryIRSProfile.domain i) (D.y i) D.f0 (2*D.k i - 1) ∧
     biMultGE (BinaryIRSProfile.domain i) (D.y i) D.f1 (2*D.k i - 1):=
   kerD1_local_ords D.hwY_pos (BinaryIRSProfile.domain i) (D.y i) D.f_coord (D.hvan i)
-
 attribute [irreducible] F f0 f1
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart2
-
--- merged module Binary6407Table4CommonPart3
 section Merged_Binary6407Table4CommonPart3
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -1621,12 +1401,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 lemma natDegree_f1_eval_P_le:(D.f1.eval D.P).natDegree≤D.W_F - wY+1:=by
   have hev_sum:D.f1.eval D.P = ∑ j:Fin 3,(C (D.gj j)*X^(2*j.val)).eval D.P:=by
     rw [D.f1_eq_sum];exact map_sum (Polynomial.evalRingHom D.P) _ _
@@ -1644,14 +1422,10 @@ lemma natDegree_f1_eval_P_le:(D.f1.eval D.P).natDegree≤D.W_F - wY+1:=by
   have h5:(2*j.val+1)*wY≤5*wY:=Nat.mul_le_mul_right wY (by omega)
   have hw1:1≤wY:=by norm_num [wY]
   omega
-
-/-- **Universal Sylvester Col-1 Degree Bound (`Res_Y^{(5, 4)}`):**
-`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`. -/
 theorem natDegree_ResY_le_col1:
     D.ResY.natDegree≤8*D.W_F - 20*wY+4+(D.gj 2).natDegree:=by
   classical
   have hWF5:5*wY≤D.W_F+1:=D.hWF_lo
-  -- Degree bound for every nonzero entry of f0 and f1!
   have hf0_deg: ∀ m,D.f0.coeff m≠0→(D.f0.coeff m).natDegree+m*wY≤D.W_F:=by
     intro m hm
     have hm6:m < 6:=by
@@ -1699,7 +1473,6 @@ theorem natDegree_ResY_le_col1:
     · have:=D.f1_coeff_even 1;simp at this;rw [this];have:=D.natDegree_gj_le 1;simp at this;omega
     · exact absurd (D.f1_coeff_odd 3 rfl) hm
     · have:=D.f1_coeff_even 2;simp at this;rw [this];have:=D.natDegree_gj_le 2;simp at this;omega
-  -- Key row-8 bound: f1.coeff 4 = g2 (deg = g2.natDegree), f0.coeff 5 = B2(X^2) (deg + 1 ≤ g2.natDegree if ≠ 0)!
   have hB2_le_g2:D.f0.coeff 5≠0→(D.f0.coeff 5).natDegree+1≤(D.gj 2).natDegree:=by
     intro h5
     have h5eq:D.f0.coeff 5=(D.Bj 2).comp (X^2):=D.f0_coeff_odd 2
@@ -1763,7 +1536,6 @@ theorem natDegree_ResY_le_col1:
         apply Finset.sum_congr rfl;intro r' _;rw [(hbounds.1 r').2.2]
       · refine (natDegree_prod_le _ _).trans (le_of_eq ?_)
         apply Finset.sum_congr rfl;intro r _;rw [(hbounds.2 r).2.2]
-    -- Find j8 = σ⁻¹(8): MUST be either castAdd 4 4 (jr 4 = 4) or natAdd 5 3 (ir 3 = 5)!
     let j8:Fin (5+4):=σ.symm ⟨8,by omega⟩
     have hj8_val:(σ j8).val=8:=by simp [j8]
     have h8_cases:j8=Fin.castAdd 4 ⟨4,by omega⟩∨j8=Fin.natAdd 5 ⟨3,by omega⟩:=by
@@ -1845,36 +1617,26 @@ theorem natDegree_ResY_le_col1:
           rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (⟨3,by omega⟩:Fin 4)),hir3];omega
         rw [← Nat.add_mul];congr 1;omega
       omega
-
 theorem natDegree_ResY_le:D.ResY.natDegree≤9*D.W_F - 25*wY+5:=by
   have h1:=D.natDegree_ResY_le_col1
   have h2:=D.natDegree_gj_le 2
   have h5:=D.hWF_lo
   omega
-
-/-! ### Shifted `(A0_j, A1_j, B^{sh}_j)` at any point `(x0, y0)` -/
-
-/-- Shifted `B^{sh}_j(T)` under `Y ↦ y0 + v` (`j = 0, 1, 2`). -/
 noncomputable def Bsh (y0:Fld) (j:Fin 3):Fld[X]:=
   match j.val with
   | 0=> D.Bj 0+C (y0^2)*D.Bj 1+C (y0^4)*D.Bj 2
   | 1=> D.Bj 1
   | _=> D.Bj 2
-
-/-- Shifted `A0_j(T)` under `Y ↦ y0 + v` (`j = 0, 1, 2`). -/
 noncomputable def A0sh (y0:Fld) (j:Fin 3):Fld[X]:=
   match j.val with
   | 0=> D.Pj 0+C (y0^2)*D.Pj 1+C (y0^4)*D.Pj 2+C y0*D.Bsh y0 0
   | 1=> D.Pj 1+C y0*D.Bsh y0 1
   | _=> D.Pj 2+C y0*D.Bsh y0 2
-
-/-- Shifted `A1_j(T)` under `X ↦ x0 + s, Y ↦ y0 + v` (`j = 0, 1, 2`). -/
 noncomputable def A1sh (x0 y0:Fld) (j:Fin 3):Fld[X]:=
   match j.val with
   | 0=> D.Cj 0+C (y0^2)*D.Cj 1+C (y0^4)*D.Cj 2+C x0*D.Bsh y0 0
   | 1=> D.Cj 1+C x0*D.Bsh y0 1
   | _=> D.Cj 2+C x0*D.Bsh y0 2
-
 lemma shiftBi_f0_eq (x0 y0:Fld):
     shiftBi x0 y0 D.f0 =
       ∑ j:Fin 3,(C (((D.A0sh y0 j).comp (C (x0^2)+X)).comp (X^2))*X^(2*j.val) +
@@ -1908,7 +1670,6 @@ lemma shiftBi_f0_eq (x0 y0:Fld):
   generalize C (((D.Bj 1).comp (C (x0^2)+X)).comp (X^2))=b1
   generalize C (((D.Bj 2).comp (C (x0^2)+X)).comp (X^2))=b2
   ring
-
 lemma shiftBi_f1_eq (x0 y0:Fld):
     shiftBi x0 y0 D.f1 =
       ∑ j:Fin 3,C (((D.A1sh x0 y0 j).comp (C (x0^2)+X)).comp (X^2) +
@@ -1941,8 +1702,6 @@ lemma shiftBi_f1_eq (x0 y0:Fld):
   generalize C (((D.Bj 1).comp (C (x0^2)+X)).comp (X^2))=b1
   generalize C (((D.Bj 2).comp (C (x0^2)+X)).comp (X^2))=b2
   ring
-
-/-- Exact local `T`-divisibility of `A0_j, A1_j, B^{sh}_j` at every domain point `i : Idx`! -/
 theorem local_shifted_ords (i:Idx) (j:Fin 3):
     let t0:Fld:=BinaryIRSProfile.domain i^2
     (X - C t0)^(D.k i - j.val) ∣ D.A0sh (D.y i) j ∧
@@ -1990,7 +1749,6 @@ theorem local_shifted_ords (i:Idx) (j:Fin 3):
   · rw [← hcoeff0_ev a];exact hm0 (2*a) (2*j.val) (by omega)
   · rw [← hcoeff1_ev a];exact hm1 (2*a) (2*j.val) (by omega)
   · rw [← hcoeff0_od a];exact hm0 (2*a) (2*j.val+1) (by omega)
-
 lemma pow_dvd_g2_of_k (i:Idx):
     (X - C (BinaryIRSProfile.domain i))^(2*D.k i - 5) ∣ D.gj 2:=by
   have ⟨_,hA1,hB⟩:=D.local_shifted_ords i 2
@@ -2010,7 +1768,6 @@ lemma pow_dvd_g2_of_k (i:Idx):
       exact mul_dvd_mul dvd_rfl ((pow_dvd_comp_X_sq_iff _ x0 _).mpr hB)
     · have:2*D.k i - 5=0:=by omega
       rw [this,pow_zero];exact one_dvd _
-
 lemma pow_dvd_f1_eval_P (i:Idx) (hi:i∈D.Az):
     (X - C (BinaryIRSProfile.domain i))^(2*D.k i - 1) ∣ D.f1.eval D.P:=by
   set x0:=BinaryIRSProfile.domain i
@@ -2037,17 +1794,10 @@ lemma pow_dvd_f1_eval_P (i:Idx) (hi:i∈D.Az):
     exact (pow_dvd_pow X (show 2*D.k i - 1≤(2*D.k i - 1 - j)+j by omega)).trans
       (by rw [pow_add];exact mul_dvd_mul hcj hQj)
   exact X_pow_dvd_iff.mp hdvd_tot
-
-/-- Exact resultant local order lower bound at `U = 0` (`0, 1, 11, 29 + 18(k-3)`). -/
 def resOrdU0 (k:ℕ):ℕ:=
   if k=0 then 0 else if k=1 then 1 else if k=2 then 11 else 29+18*(k - 3)
-
-/-- Exact resultant local order lower bound at `U ≠ 0` (`0, 4, 16, 34 + 18(k-3)`). -/
 def resOrdU1 (k:ℕ):ℕ:=
   if k=0 then 0 else if k=1 then 4 else if k=2 then 16 else 34+18*(k - 3)
-
-/-- Universal local order theorem for `Res_Y^{(5, 4)}` at ANY point `i : Idx`, parameterized
-by `uBonus ∈ {0, 1}` (`uBonus = 1` when `(X - C t0)^(k - j) ∣ B^{sh}_j`)! -/
 theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
     (hB_ext: ∀ j:Fin 3,(X - C (BinaryIRSProfile.domain i^2))^(D.k i - (1 - uBonus) - j.val) ∣ D.Bsh (D.y i) j):
     (X - C (BinaryIRSProfile.domain i))^(if uBonus=0 then resOrdU0 (D.k i) else resOrdU1 (D.k i)) ∣ D.ResY:=by
@@ -2057,7 +1807,6 @@ theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
   set k:=D.k i
   by_cases hk0:k=0
   · simp [hk0,resOrdU0,resOrdU1]
-  -- Translate to s = 0 via resultant_shiftBi!
   have hshift_res:Polynomial.resultant (shiftBi x0 y0 D.f0) (shiftBi x0 y0 D.f1) 5 4 =
       D.ResY.comp (C x0+X):=
     resultant_shiftBi x0 y0 D.f0 D.f1 5 4 D.f0_natDegree_le (le_of_eq D.f1_natDegree_eq)
@@ -2138,7 +1887,6 @@ theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
     have hG_add:Gsh+C X*Osh=A1s:=by
       dsimp only [Gsh]
       rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-    -- Lift to RatFunc Fld via polymorphic helper!
     have hres_eq:X^4*Polynomial.resultant (shiftBi x0 y0 D.f0) (shiftBi x0 y0 D.f1) 5 4 =
         Polynomial.resultant Ψ Gsh 5 2:=by
       have hg2_sh_ne:Gsh.coeff 2≠0:=by
@@ -2170,7 +1918,6 @@ theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
       rw [hf0_sh,hf1_sh]
       exact res_5_4_eq_5_2_of_inj (algebraMap Fld[X] (RatFunc Fld))
         (IsFractionRing.injective Fld[X] (RatFunc Fld)) Esh Osh A1s Gsh Ψ hEdeg hOdeg hGdeg hg2_sh_ne hG_add rfl
-    -- Prove weighted order (w = 2) of Ψ ≥ 4*k + 2 and Gsh ≥ 2*k - 1 + uBonus!
     have hΨ_ord: ∀ r,X^(4*k+2 - 2*r) ∣ Ψ.coeff r:=by
       intro r
       have h2B:(2:BiPoly Fld)=0:=CharTwo.two_eq_zero
@@ -2282,7 +2029,6 @@ theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
     have hdvd_w:=pow_dvd_resultant_of_weighted_ord (X:Fld[X]) Ψ Gsh 5 (4*k+2) 2 (2*k - 1+uBonus) 2
       hΨdeg hGdeg hΨ_ord hG_ord
     rw [← hres_eq] at hdvd_w
-    -- Every gain in allGainsSorted is ≤ 2, so take 10 has sum ≤ 20!
     have htake_le:((allGainsSorted 5 (4*k+2) 2 (2*k - 1+uBonus) 2).take (5*2)).sum≤20:=by
       have hall2: ∀ x∈allGainsSorted 5 (4*k+2) 2 (2*k - 1+uBonus) 2,x≤2:=by
         intro x hx
@@ -2312,43 +2058,16 @@ theorem pow_dvd_ResY_general (i:Idx) (uBonus:ℕ) (hu:uBonus≤1)
     have hdvd2:=(pow_dvd_pow (X:Fld[X]) hge).trans hdvd_w
     rw [pow_add] at hdvd2
     exact (mul_dvd_mul_iff_left (pow_ne_zero 4 X_ne_zero)).mp hdvd2
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart3
-
--- merged module Binary6407Table4CommonPart4
 section Merged_Binary6407Table4CommonPart4
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2356,18 +2075,13 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 theorem pow_dvd_ResY_U0 (i:Idx):
     (X - C (BinaryIRSProfile.domain i))^resOrdU0 (D.k i) ∣ D.ResY:=by
   simpa using D.pow_dvd_ResY_general i 0 (by omega) fun j=> (D.local_shifted_ords i j).2.2
-
-/-! ### Part 5: Common Point Counts & `baseT4Rows` Satisfaction -/
-
 noncomputable def n0 (D:KerD45Data):ℕ:=(Finset.univ.filter fun i:Idx=> D.k i=0).card
 noncomputable def n1 (D:KerD45Data):ℕ:=(Finset.univ.filter fun i:Idx=> D.k i=1).card
 noncomputable def n2 (D:KerD45Data):ℕ:=(Finset.univ.filter fun i:Idx=> D.k i=2).card
@@ -2377,45 +2091,17 @@ noncomputable def a0 (D:KerD45Data):ℕ:=(D.Az.filter fun i:Idx=> D.k i=0).card
 noncomputable def a1 (D:KerD45Data):ℕ:=(D.Az.filter fun i:Idx=> D.k i=1).card
 noncomputable def a2 (D:KerD45Data):ℕ:=(D.Az.filter fun i:Idx=> D.k i=2).card
 noncomputable def a3 (D:KerD45Data):ℕ:=(D.Az.filter fun i:Idx=> 3≤D.k i).card
-
 attribute [irreducible] n0 n1 n2 n3 nt a0 a1 a2 a3
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart4
-
--- merged module Binary6407Table4CommonPart5
 section Merged_Binary6407Table4CommonPart5
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2423,12 +2109,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 lemma n_sum_eq_N:D.n0+D.n1+D.n2+D.n3=N:=by
   have hgen: ∀ S:Finset Idx,
       (S.filter fun i=> D.k i=0).card+(S.filter fun i=> D.k i=1).card +
@@ -2443,7 +2127,6 @@ lemma n_sum_eq_N:D.n0+D.n1+D.n2+D.n3=N:=by
     exact h1.symm
   unfold n0 n1 n2 n3
   exact (hgen Finset.univ).trans BinaryIRSProfile.card_index
-
 lemma a_sum_eq_card:D.a0+D.a1+D.a2+D.a3=D.Az.card:=by
   have h1: ∑ i∈D.Az,(1:ℕ) =
       (∑ i∈D.Az,if D.k i=0 then 1 else 0)+(∑ i∈D.Az,if D.k i=1 then 1 else 0) +
@@ -2452,14 +2135,12 @@ lemma a_sum_eq_card:D.a0+D.a1+D.a2+D.a3=D.Az.card:=by
     apply Finset.sum_congr rfl;intro i _;split_ifs <;> omega
   simp only [Finset.sum_const,smul_eq_mul,mul_one, ← Finset.card_filter] at h1
   unfold a0 a1 a2 a3;exact h1.symm
-
 lemma a_le_n:D.a0≤D.n0∧D.a1≤D.n1∧D.a2≤D.n2∧D.a3≤D.n3:=by
   unfold a0 a1 a2 a3 n0 n1 n2 n3
   refine ⟨Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _)),
           Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _)),
           Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _)),
           Finset.card_le_card (Finset.filter_subset_filter _ (Finset.subset_univ _))⟩
-
 lemma a1_3a2_5a3_le:D.a1+3*D.a2+5*D.a3≤D.W_F - wY+1:=by
   have hsum:D.a1+3*D.a2+5*D.a3 ≤ ∑ i∈D.Az,(2*D.k i - 1):=by
     have hrew:D.a1+3*D.a2+5*D.a3 =
@@ -2470,7 +2151,6 @@ lemma a1_3a2_5a3_le:D.a1+3*D.a2+5*D.a3≤D.W_F - wY+1:=by
     rw [hrew];apply Finset.sum_le_sum;intro i _;split_ifs <;> omega
   exact hsum.trans ((sum_ord_le_natDegree_of_dvd D.Az BinaryIRSProfile.domain BinaryIRSProfile.domain.injective
     (D.f1.eval D.P) D.f1_eval_P_ne_zero _ D.pow_dvd_f1_eval_P).trans D.natDegree_f1_eval_P_le)
-
 lemma n3_2nt_le:D.n3+2*D.nt≤D.W_F+1 - 5*wY:=by
   have hsum:D.n3+2*D.nt = ∑ i:Idx,(2*D.k i - 5):=by
     have hgen: ∀ S:Finset Idx,
@@ -2485,43 +2165,16 @@ lemma n3_2nt_le:D.n3+2*D.nt≤D.W_F+1 - 5*wY:=by
   rw [hsum]
   exact (sum_ord_le_natDegree_of_dvd Finset.univ BinaryIRSProfile.domain BinaryIRSProfile.domain.injective
     (D.gj 2) D.g2_ne_zero _ (fun i _=> D.pow_dvd_g2_of_k i)).trans (D.natDegree_gj_le 2)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart5
-
--- merged module Binary6407Table4CommonPart6
 section Merged_Binary6407Table4CommonPart6
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2529,56 +2182,23 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
-/-! ### Part 6: Coefficient Matrix `M`, `T4ABranch.det`, and `T4ABranch.p0Zero` -/
-
-/-- The `3 × 3` matrix `M = [[P_0, C_0, B_0], [P_1, C_1, B_1], [P_2, C_2, B_2]]` over `Fld[T]`. -/
 noncomputable def coeffMat:Matrix (Fin 3) (Fin 3) Fld[X]:=
   Matrix.of fun j c=> match c.val with | 0=> D.Pj j | 1=> D.Cj j | _=> D.Bj j
-
 noncomputable def detM:Fld[X]:=D.coeffMat.det
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart6
-
--- merged module Binary6407Table4CommonPart7
 section Merged_Binary6407Table4CommonPart7
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2586,12 +2206,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 lemma two_mul_natDegree_detM_le:2*D.detM.natDegree≤3*D.W_F - 8*wY+1:=by
   have hdet:D.detM =
       D.Pj 0*D.Cj 1*D.Bj 2+D.Cj 0*D.Bj 1*D.Pj 2+D.Bj 0*D.Pj 1*D.Cj 2 +
@@ -2646,46 +2264,18 @@ lemma two_mul_natDegree_detM_le:2*D.detM.natDegree≤3*D.W_F - 8*wY+1:=by
   · exact hterm 2 1 0 rfl
   · rw [show D.Cj 2*D.Bj 1*D.Pj 0=D.Pj 0*D.Cj 2*D.Bj 1 by ring];exact hterm 0 2 1 rfl
   · rw [show D.Bj 2*D.Pj 1*D.Cj 0=D.Pj 1*D.Cj 0*D.Bj 2 by ring];exact hterm 1 0 2 rfl
-
 def detOrd (k:ℕ):ℕ:=
   if k≤1 then 0 else if k=2 then 2 else 5+3*(k - 3)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart7
-
--- merged module Binary6407Table4CommonPart8
 section Merged_Binary6407Table4CommonPart8
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2693,12 +2283,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 lemma pow_dvd_detM (i:Idx):
     (X - C (BinaryIRSProfile.domain i^2))^detOrd (D.k i) ∣ D.detM:=by
   set x0:=BinaryIRSProfile.domain i
@@ -2767,43 +2355,16 @@ lemma pow_dvd_detM (i:Idx):
     exact hterm 0 2 1 rfl
   · rw [show D.Bsh y0 2*D.A0sh y0 1*D.A1sh x0 y0 0=D.A0sh y0 1*D.A1sh x0 y0 0*D.Bsh y0 2 by ring]
     exact hterm 1 0 2 rfl
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart8
-
--- merged module Binary6407Table4CommonPart9
 section Merged_Binary6407Table4CommonPart9
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2811,48 +2372,20 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart9
-
--- merged module Binary6407Table4CommonPart10
 section Merged_Binary6407Table4CommonPart10
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2860,48 +2393,20 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart10
-
--- merged module Binary6407Table4CommonPart11
 section Merged_Binary6407Table4CommonPart11
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2909,48 +2414,20 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart11
-
--- merged module Binary6407Table4CommonPart12
 section Merged_Binary6407Table4CommonPart12
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -2958,48 +2435,20 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart12
-
--- merged module Binary6407Table4CommonPart13
 section Merged_Binary6407Table4CommonPart13
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -3007,48 +2456,20 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart13
-
--- merged module Binary6407Table4CommonPart14
 section Merged_Binary6407Table4CommonPart14
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -3056,13 +2477,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
-/-- Primitive coprime syzygy extraction whenever `detM = 0`. -/
 lemma exists_coprime_syzygy (hdet0:D.detM=0):
     ∃ p c b:Fld[X],
       (p≠0∨c≠0∨b≠0) ∧
@@ -3084,43 +2502,16 @@ lemma exists_coprime_syzygy (hdet0:D.detM=0):
       = (g*p)*D.Pj j+(g*c)*D.Cj j+(g*b)*D.Bj j:=by ring
     _=p0*D.Pj j+c0*D.Cj j+b0*D.Bj j:=by rw [← hp, ← hc, ← hb]
     _=0:=hsyz0 j
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart14
-
--- merged module Binary6407Table4CommonPart15
 section Merged_Binary6407Table4CommonPart15
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -3128,25 +2519,16 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
-
-/-! ### Part 7: Exact `det M = 0, p ≠ 0, U(X, P) ≠ 0` Syzygy Package (`KerD45Syzygy`) -/
-
-/-- Exact escape predicate: `U(X, P(X)) = p(X^2) P(X) + b(X^2) + X c(X^2) = 0` for a coprime
-syzygy `(p, c, b)` of `M` with `p ≠ 0`. -/
 def EscapeUZero (D:KerD45Data):Prop:=
   ∃ p c b:Fld[X],
     p≠0∧(∀ d:Fld[X],d ∣ p→d ∣ c→d ∣ b→IsUnit d) ∧
     (∀ j:Fin 3,p*D.Pj j+c*D.Cj j+b*D.Bj j=0) ∧
     p.comp (X^2)*D.P+b.comp (X^2)+X*c.comp (X^2)=0
-
-/-- Full algebraic package for `det M = 0, p ≠ 0, U(X, P) ≠ 0`, shared by `P0`, `b1c1`, and `K ≠ 0`! -/
 structure KerD45Syzygy (D:KerD45Data) where
   p:Fld[X]
   c:Fld[X]
@@ -3155,20 +2537,14 @@ structure KerD45Syzygy (D:KerD45Data) where
   hcop: ∀ d:Fld[X],d ∣ p→d ∣ c→d ∣ b→IsUnit d
   hsyz: ∀ j:Fin 3,p*D.Pj j+c*D.Cj j+b*D.Bj j=0
   hUP_ne:p.comp (X^2)*D.P+b.comp (X^2)+X*c.comp (X^2)≠0
-
 namespace KerD45Syzygy
-
 variable {D:KerD45Data} (S:KerD45Syzygy D)
-
 noncomputable def R:Fld[X]:=S.b.comp (X^2)+X*S.c.comp (X^2)
 noncomputable def q:Fld[X]:=S.b^2+X*S.c^2
 noncomputable def UP:Fld[X]:=S.p.comp (X^2)*D.P+S.R
-
 lemma UP_eq:S.UP=S.p.comp (X^2)*D.P+S.b.comp (X^2)+X*S.c.comp (X^2):=by
   unfold UP R;ring
-
 lemma UP_ne_zero:S.UP≠0:=by rw [S.UP_eq];exact S.hUP_ne
-
 lemma q_comp_X_sq:S.q.comp (X^2)=S.R^2:=by
   unfold q R
   have h2:(2:Fld[X])=0:=CharTwo.two_eq_zero
@@ -3177,12 +2553,10 @@ lemma q_comp_X_sq:S.q.comp (X^2)=S.R^2:=by
       = S.b.comp (X^2)^2+2*S.b.comp (X^2)*(X*S.c.comp (X^2))+(X*S.c.comp (X^2))^2:=by
         rw [h2];ring
     _=(S.b.comp (X^2)+X*S.c.comp (X^2))^2:=by ring
-
 lemma natDegree_q_eq_R:S.q.natDegree=S.R.natDegree:=by
   have h:=congrArg Polynomial.natDegree S.q_comp_X_sq
   rw [natDegree_comp_X_sq,natDegree_pow] at h
   omega
-
 lemma natDegree_UP_le_max:S.UP.natDegree≤max (2*S.p.natDegree+wY) S.R.natDegree:=by
   unfold UP
   refine (natDegree_add_le _ _).trans (max_le_max ?_ le_rfl)
@@ -3190,9 +2564,6 @@ lemma natDegree_UP_le_max:S.UP.natDegree≤max (2*S.p.natDegree+wY) S.R.natDegre
   rw [natDegree_comp_X_sq]
   have:=D.hPdeg
   omega
-
-/-! #### Reduced minors `M21, M20, M10` and `Res_Y = H1 * Q2(X^2)^2` -/
-
 lemma minorExists (a b:Fin 3):
     ∃ M:Fld[X],
       S.p*M=D.Cj a*D.Bj b+D.Cj b*D.Bj a ∧
@@ -3223,7 +2594,6 @@ lemma minorExists (a b:Fin 3):
     have hadd':=congrArg (· + S.b*(D.Cj a*D.Bj b+D.Cj b*D.Bj a)) hadd
     rw [zero_add] at hadd'
     linear_combination hadd' - hz1 - hz2
-  -- Show S.p ∣ N using S.hcop!
   have hp_dvd:S.p ∣ N:=dvd_of_syzygy_coprime_poly S.hp S.hcop hpc hpb
   rcases hp_dvd with ⟨M,hM⟩
   refine ⟨M,hM.symm, ?_, ?_⟩
@@ -3235,23 +2605,18 @@ lemma minorExists (a b:Fin 3):
     calc S.p*(S.b*M)=S.b*(S.p*M):=by ring
       _=S.b*N:=by rw [← hM]
       _=S.p*(D.Pj a*D.Cj b+D.Pj b*D.Cj a):=hpb.symm
-
 noncomputable def M21:Fld[X]:=Classical.choose (S.minorExists 2 1)
 noncomputable def M20:Fld[X]:=Classical.choose (S.minorExists 2 0)
 noncomputable def M10:Fld[X]:=Classical.choose (S.minorExists 1 0)
-
 lemma p_mul_M21:S.p*S.M21=D.Cj 2*D.Bj 1+D.Cj 1*D.Bj 2:=(Classical.choose_spec (S.minorExists 2 1)).1
 lemma c_mul_M21:S.c*S.M21=D.Pj 2*D.Bj 1+D.Pj 1*D.Bj 2:=(Classical.choose_spec (S.minorExists 2 1)).2.1
 lemma b_mul_M21:S.b*S.M21=D.Pj 2*D.Cj 1+D.Pj 1*D.Cj 2:=(Classical.choose_spec (S.minorExists 2 1)).2.2
-
 lemma p_mul_M20:S.p*S.M20=D.Cj 2*D.Bj 0+D.Cj 0*D.Bj 2:=(Classical.choose_spec (S.minorExists 2 0)).1
 lemma c_mul_M20:S.c*S.M20=D.Pj 2*D.Bj 0+D.Pj 0*D.Bj 2:=(Classical.choose_spec (S.minorExists 2 0)).2.1
 lemma b_mul_M20:S.b*S.M20=D.Pj 2*D.Cj 0+D.Pj 0*D.Cj 2:=(Classical.choose_spec (S.minorExists 2 0)).2.2
-
 lemma p_mul_M10:S.p*S.M10=D.Cj 1*D.Bj 0+D.Cj 0*D.Bj 1:=(Classical.choose_spec (S.minorExists 1 0)).1
 lemma c_mul_M10:S.c*S.M10=D.Pj 1*D.Bj 0+D.Pj 0*D.Bj 1:=(Classical.choose_spec (S.minorExists 1 0)).2.1
 lemma b_mul_M10:S.b*S.M10=D.Pj 1*D.Cj 0+D.Pj 0*D.Cj 1:=(Classical.choose_spec (S.minorExists 1 0)).2.2
-
 lemma two_mul_natDegree_p_mul_M21_le:2*(S.p*S.M21).natDegree≤2*D.W_F - 8*wY+1:=by
   rw [S.p_mul_M21]
   have hC2:=D.two_mul_natDegree_Cj_le 2;have hB1:=D.two_mul_natDegree_Bj_le 1
@@ -3266,11 +2631,9 @@ lemma two_mul_natDegree_p_mul_M21_le:2*(S.p*S.M21).natDegree≤2*D.W_F - 8*wY+1:
       have:=natDegree_mul_le (p:=D.Cj 1) (q:=D.Bj 2);omega
   have hadd:=natDegree_add_le (D.Cj 2*D.Bj 1) (D.Cj 1*D.Bj 2)
   omega
-
 lemma natDegree_p_add_M21_le (hM:S.M21≠0):S.p.natDegree+S.M21.natDegree≤D.W_F - 4*wY:=by
   have h:=S.two_mul_natDegree_p_mul_M21_le
   rw [natDegree_mul S.hp hM] at h;omega
-
 lemma two_mul_natDegree_p_mul_M20_le:2*(S.p*S.M20).natDegree≤2*D.W_F - 6*wY+1:=by
   rw [S.p_mul_M20]
   have hC2:=D.two_mul_natDegree_Cj_le 2;have hB0:=D.two_mul_natDegree_Bj_le 0
@@ -3285,11 +2648,9 @@ lemma two_mul_natDegree_p_mul_M20_le:2*(S.p*S.M20).natDegree≤2*D.W_F - 6*wY+1:
       have:=natDegree_mul_le (p:=D.Cj 0) (q:=D.Bj 2);omega
   have hadd:=natDegree_add_le (D.Cj 2*D.Bj 0) (D.Cj 0*D.Bj 2)
   omega
-
 lemma natDegree_p_add_M20_le (hM:S.M20≠0):S.p.natDegree+S.M20.natDegree≤D.W_F - 3*wY:=by
   have h:=S.two_mul_natDegree_p_mul_M20_le
   rw [natDegree_mul S.hp hM] at h;omega
-
 lemma two_mul_natDegree_p_mul_M10_le:2*(S.p*S.M10).natDegree≤2*D.W_F - 4*wY+1:=by
   rw [S.p_mul_M10]
   have hC1:=D.two_mul_natDegree_Cj_le 1;have hB0:=D.two_mul_natDegree_Bj_le 0
@@ -3301,11 +2662,9 @@ lemma two_mul_natDegree_p_mul_M10_le:2*(S.p*S.M10).natDegree≤2*D.W_F - 4*wY+1:
   have hle:(D.Cj 1).natDegree+(D.Bj 0).natDegree≤D.W_F - 2*wY ∧
       (D.Cj 0).natDegree+(D.Bj 1).natDegree≤D.W_F - 2*wY:=by omega
   omega
-
 lemma natDegree_p_add_M10_le (hM:S.M10≠0):S.p.natDegree+S.M10.natDegree≤D.W_F - 2*wY:=by
   have h:=S.two_mul_natDegree_p_mul_M10_le
   rw [natDegree_mul S.hp hM] at h;omega
-
 lemma natDegree_R_mul_M21_le:(S.R*S.M21.comp (X^2)).natDegree≤2*D.W_F - 7*wY+1:=by
   have hrew:S.R*S.M21.comp (X^2) =
       (S.b*S.M21).comp (X^2)+X*(S.c*S.M21).comp (X^2):=by
@@ -3332,7 +2691,6 @@ lemma natDegree_R_mul_M21_le:(S.R*S.M21.comp (X^2)).natDegree≤2*D.W_F - 7*wY+1
     omega
   have hle:=natDegree_even_odd_le (S.b*S.M21) (S.c*S.M21)
   split_ifs at hle <;> omega
-
 lemma natDegree_R_mul_M20_le:(S.R*S.M20.comp (X^2)).natDegree≤2*D.W_F - 5*wY+1:=by
   have hrew:S.R*S.M20.comp (X^2) =
       (S.b*S.M20).comp (X^2)+X*(S.c*S.M20).comp (X^2):=by
@@ -3359,7 +2717,6 @@ lemma natDegree_R_mul_M20_le:(S.R*S.M20.comp (X^2)).natDegree≤2*D.W_F - 5*wY+1
     omega
   have hle:=natDegree_even_odd_le (S.b*S.M20) (S.c*S.M20)
   split_ifs at hle <;> omega
-
 lemma natDegree_R_mul_M10_le:(S.R*S.M10.comp (X^2)).natDegree≤2*D.W_F - 3*wY+1:=by
   have hrew:S.R*S.M10.comp (X^2) =
       (S.b*S.M10).comp (X^2)+X*(S.c*S.M10).comp (X^2):=by
@@ -3379,15 +2736,10 @@ lemma natDegree_R_mul_M10_le:(S.R*S.M10.comp (X^2)).natDegree≤2*D.W_F - 3*wY+1
     omega
   have hle:=natDegree_even_odd_le (S.b*S.M10) (S.c*S.M10)
   split_ifs at hle <;> omega
-
 noncomputable def H1:Fld[X]:=
   S.p.comp (X^2)^4*D.gj 0+S.p.comp (X^2)^2*S.R^2*D.gj 1+S.R^4*D.gj 2
-
 noncomputable def Q2:Fld[X]:=S.M20^2+S.M21*S.M10
-
 noncomputable def P0:Fld[X]:=S.p^4*S.M10+S.q^2*S.M21
-
-/-- Exact char-2 factorization `Res_Y^{(5, 4)} = H_1(X) * Q_2(X^2)^2`! -/
 theorem ResY_eq_H1_mul_Q2_sq:D.ResY=S.H1*(S.Q2.comp (X^2))^2:=by
   have hf0_eq:D.f0 =
       (C ((D.Pj 0).comp (X^2))+C ((D.Pj 1).comp (X^2))*X+C ((D.Pj 2).comp (X^2))*X^2).comp (X^2) +
@@ -3411,13 +2763,10 @@ theorem ResY_eq_H1_mul_Q2_sq:D.ResY=S.H1*(S.Q2.comp (X^2))^2:=by
   unfold KerD45Data.ResY H1 Q2 R
   rw [hf0_eq,hf1_eq]
   exact hid
-
 lemma H1_ne_zero:S.H1≠0:=by
   intro h0;apply D.ResY_ne_zero;rw [S.ResY_eq_H1_mul_Q2_sq,h0,zero_mul]
-
 lemma Q2_ne_zero:S.Q2≠0:=by
   intro h0;apply D.ResY_ne_zero;rw [S.ResY_eq_H1_mul_Q2_sq,h0,zero_comp,zero_pow (by norm_num),mul_zero]
-
 lemma two_mul_natDegree_p_add_Q2_le:2*S.p.natDegree+S.Q2.natDegree≤2*D.W_F - 6*wY:=by
   have heq:S.p^2*S.Q2=(S.p*S.M20)^2+(S.p*S.M21)*(S.p*S.M10):=by unfold Q2;ring
   have hdeg:(S.p^2*S.Q2).natDegree=2*S.p.natDegree+S.Q2.natDegree:=by
@@ -3428,25 +2777,18 @@ lemma two_mul_natDegree_p_add_Q2_le:2*S.p.natDegree+S.Q2.natDegree≤2*D.W_F - 6
   have h10:=S.two_mul_natDegree_p_mul_M10_le
   have h5:=D.hWF_lo;have hw:=D.hwY_pos
   refine (natDegree_add_le _ _).trans (max_le (natDegree_pow_le.trans (by omega)) (natDegree_mul_le.trans (by omega)))
-
-/-! #### Squarefree `D2 = gcd(p, q)` and `D1 = sqrtPoly D2` -/
-
 noncomputable def D2:Fld[X]:=EuclideanDomain.gcd S.p S.q
 noncomputable def D1:Fld[X]:=sqrtPoly S.D2
-
 lemma D2_dvd_p:S.D2 ∣ S.p:=EuclideanDomain.gcd_dvd_left S.p S.q
 lemma D2_dvd_q:S.D2 ∣ S.q:=EuclideanDomain.gcd_dvd_right S.p S.q
-
 lemma D2_ne_zero:S.D2≠0:=fun h0=> S.hp (EuclideanDomain.gcd_eq_zero_iff.mp h0).1
 lemma D1_ne_zero:S.D1≠0:=mt (sqrtPoly_eq_zero_iff S.D2).mp S.D2_ne_zero
 lemma D1_sq:S.D1^2=S.D2.comp (X^2):=sqrtPoly_sq S.D2
 lemma D1_natDegree:S.D1.natDegree=S.D2.natDegree:=natDegree_sqrtPoly S.D2
-
 lemma q_derivative_eq:S.q.derivative=S.c^2:=by
   unfold q
   have hsq: ∀ f:Fld[X],(f^2).derivative=0:=fun f=> (derivative_eq_zero_iff_sq (f^2)).mpr ⟨f,rfl⟩
   rw [derivative_add,hsq S.b,zero_add,derivative_mul,derivative_X,one_mul,hsq S.c,mul_zero,add_zero]
-
 lemma D2_coprime_c:IsCoprime S.D2 S.c:=by
   refine isCoprime_of_forall_dvd_isUnit_poly fun d hd_D2 hd_c=> ?_
   by_contra hnu
@@ -3462,46 +2804,18 @@ lemma D2_coprime_c:IsCoprime S.D2 S.c:=by
     exact dvd_add hπ_q (dvd_mul_of_dvd_right (dvd_pow hπ_c (by norm_num)) X)
   have hπ_b:π ∣ S.b:=hπ_irr.prime.dvd_of_dvd_pow hπ_b2
   exact hπ_irr.not_isUnit (S.hcop π hπ_p hπ_c hπ_b)
-
 lemma D2_coprime_q_derivative:IsCoprime S.D2 S.q.derivative:=by
   rw [S.q_derivative_eq];exact S.D2_coprime_c.pow_right
-
 end KerD45Syzygy
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart15
-
--- merged module Binary6407Table4CommonPart16
 section Merged_Binary6407Table4CommonPart16
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -3509,12 +2823,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Syzygy
 variable {D:KerD45Data} (S:KerD45Syzygy D)
-
 lemma D2_coprime_q_div_D2:IsCoprime S.D2 (S.q/S.D2):=by
   refine isCoprime_of_forall_dvd_isUnit_poly fun d hd_D2 hd_qdiv=> ?_
   have hd_q':d ∣ S.q.derivative:=by
@@ -3526,16 +2838,13 @@ lemma D2_coprime_q_div_D2:IsCoprime S.D2 (S.q/S.D2):=by
     rw [hw,derivative_mul,hsq,zero_mul,zero_add]
     exact dvd_mul_of_dvd_left ⟨d,sq d⟩ w.derivative
   exact S.D2_coprime_q_derivative.isUnit_of_dvd' hd_D2 hd_q'
-
 lemma dvd_of_sq_dvd_sq {a b:Fld[X]} (h:a^2 ∣ b^2):a ∣ b:=
   dvd_of_sq_dvd_sq_poly h
-
 lemma D1_dvd_R:S.D1 ∣ S.R:=by
   apply dvd_of_sq_dvd_sq
   rw [S.D1_sq, ← S.q_comp_X_sq]
   rcases S.D2_dvd_q with ⟨w,hw⟩
   exact ⟨w.comp (X^2),by rw [hw,mul_comp]⟩
-
 lemma D1_coprime_c_comp_X_sq:IsCoprime S.D1 (S.c.comp (X^2)):=by
   rcases S.D2_coprime_c with ⟨u,v,huv⟩
   refine ⟨u.comp (X^2)*S.D1,v.comp (X^2), ?_⟩
@@ -3545,35 +2854,24 @@ lemma D1_coprime_c_comp_X_sq:IsCoprime S.D1 (S.c.comp (X^2)):=by
   calc u.comp (X^2)*S.D1*S.D1+v.comp (X^2)*S.c.comp (X^2)
       = u.comp (X^2)*S.D1^2+v.comp (X^2)*S.c.comp (X^2):=by ring
     _=1:=hc
-
-/-! #### Pointwise `U(x_i, y_i)`, shifted minors, and exact `U = 0` vs `U ≠ 0` local orders -/
-
 noncomputable def U_eval (i:Idx):Fld:=
   S.p.eval (BinaryIRSProfile.domain i^2)*D.y i+S.R.eval (BinaryIRSProfile.domain i)
-
 def isU0 (i:Idx):Prop:=S.U_eval i=0
-
 lemma UP_eval_eq (i:Idx) (hi:i∈D.Az):
     S.UP.eval (BinaryIRSProfile.domain i)=S.U_eval i:=by
   unfold UP U_eval
   rw [eval_add,eval_mul,eval_comp,eval_pow,eval_X,D.hagree i hi]
-
 lemma dvd_UP_of_isU0 (i:Idx) (hi:i∈D.Az) (hU:S.isU0 i):
     X - C (BinaryIRSProfile.domain i) ∣ S.UP:=by
   rw [dvd_iff_isRoot,IsRoot,S.UP_eval_eq i hi];exact hU
-
-/-- Shifted linear combination `Ush x0 y0 = b + x0 c + y0 p` whose value at `t0 = x0^2` is `U(x0, y0)`. -/
 noncomputable def Ush (x0 y0:Fld):Fld[X]:=S.b+C x0*S.c+C y0*S.p
-
 lemma Ush_eval (x0 y0:Fld):
     (S.Ush x0 y0).eval (x0^2)=S.p.eval (x0^2)*y0+S.R.eval x0:=by
   unfold Ush R
   simp only [eval_add,eval_mul,eval_C,eval_comp,eval_pow,eval_X]
   ring
-
 noncomputable def M20sh (y0:Fld):Fld[X]:=S.M20+C (y0^2)*S.M21
 noncomputable def M10sh (y0:Fld):Fld[X]:=S.M10+C (y0^4)*S.M21
-
 lemma shifted_minor_identities (x0 y0:Fld):
     (S.p*S.M21=D.A1sh x0 y0 2*D.Bsh y0 1+D.A1sh x0 y0 1*D.Bsh y0 2 ∧
      S.c*S.M21=D.A0sh y0 2*D.Bsh y0 1+D.A0sh y0 1*D.Bsh y0 2 ∧
@@ -3588,7 +2886,6 @@ lemma shifted_minor_identities (x0 y0:Fld):
     (D.Pj 0) (D.Pj 1) (D.Pj 2) (D.Cj 0) (D.Cj 1) (D.Cj 2) (D.Bj 0) (D.Bj 1) (D.Bj 2)
     S.M21 S.M20 S.M10
     S.p_mul_M21 S.c_mul_M21 S.b_mul_M21 S.p_mul_M20 S.c_mul_M20 S.b_mul_M20 S.p_mul_M10 S.c_mul_M10 S.b_mul_M10
-
 lemma pow_dvd_of_coprime_triple {x0 y0 t0:Fld} {m:ℕ} {M:Fld[X]}
     (hp:(X - C t0)^m ∣ S.p*M) (hc:(X - C t0)^m ∣ S.c*M)
     (hu:(X - C t0)^m ∣ S.Ush x0 y0*M):(X - C t0)^m ∣ M:=by
@@ -3611,8 +2908,6 @@ lemma pow_dvd_of_coprime_triple {x0 y0 t0:Fld} {m:ℕ} {M:Fld[X]}
   · exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hp
   · exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hc
   · exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hu
-
-/-- Exact local `T`-orders of `M21`, `M20sh`, `M10sh` at EVERY point `i : Idx` (both `U = 0` and `U ≠ 0`)! -/
 theorem local_shifted_minor_ords (i:Idx):
     let t0:Fld:=BinaryIRSProfile.domain i^2
     let k:=D.k i
@@ -3664,7 +2959,6 @@ theorem local_shifted_minor_ords (i:Idx):
     · rw [hc10];exact dvd_add (hmul_ord (by split_ifs <;> omega) hloc1.1 hloc0.2.2)
         (hmul_ord (by split_ifs <;> omega) hloc0.1 hloc1.2.2)
     · exact (pow_dvd_pow (X - C t0) (by split_ifs <;> omega)).trans hu10_d
-
 lemma Q2_eq_shifted (y0:Fld):S.Q2=(S.M20sh y0)^2+S.M21*S.M10sh y0:=by
   unfold Q2 M20sh M10sh
   have h2:(2:Fld[X])=0:=CharTwo.two_eq_zero
@@ -3674,7 +2968,6 @@ lemma Q2_eq_shifted (y0:Fld):S.Q2=(S.M20sh y0)^2+S.M21*S.M10sh y0:=by
       = S.M20^2+2*S.M20*(C (y0^2)*S.M21)+C (y0^2)^2*S.M21^2 +
         S.M21*S.M10+C (y0^4)*S.M21^2:=by rw [h2,hsq];linear_combination -hz
     _=(S.M20+C (y0^2)*S.M21)^2+S.M21*(S.M10+C (y0^4)*S.M21):=by ring
-
 lemma P0_eq_shifted (y0:Fld):
     S.P0=S.p^4*S.M10sh y0+(S.q+C (y0^2)*S.p^2)^2*S.M21:=by
   unfold P0 M10sh
@@ -3686,7 +2979,6 @@ lemma P0_eq_shifted (y0:Fld):
         (S.q^2+2*S.q*(C (y0^2)*S.p^2)+C (y0^2)^2*S.p^4)*S.M21:=by
           rw [h2,hsq];linear_combination -hz
     _=S.p^4*(S.M10+C (y0^4)*S.M21)+(S.q+C (y0^2)*S.p^2)^2*S.M21:=by ring
-
 lemma pow_dvd_Q2_U0 (i:Idx):
     (X - C (BinaryIRSProfile.domain i^2))^(if D.k i≤1 then 0 else 4*D.k i - 6) ∣ S.Q2:=by
   rw [S.Q2_eq_shifted (D.y i)]
@@ -3699,7 +2991,6 @@ lemma pow_dvd_Q2_U0 (i:Idx):
   · refine (pow_dvd_pow _ (show (if D.k i≤1 then 0 else 4*D.k i - 6) ≤
         (2*D.k i - 4)+(if D.k i≤1 then 0 else 2*D.k i - 2) by split_ifs <;> omega)).trans ?_
     rw [pow_add];exact mul_dvd_mul h21 h10
-
 lemma pow_dvd_Q2_U1 (i:Idx) (hU: ¬ S.isU0 i):
     (X - C (BinaryIRSProfile.domain i^2)) ^
       (if D.k i=0 then 0 else if D.k i=1 then 1 else 4*D.k i - 4) ∣ S.Q2:=by
@@ -3714,7 +3005,6 @@ lemma pow_dvd_Q2_U1 (i:Idx) (hU: ¬ S.isU0 i):
   · refine (pow_dvd_pow _ (show (if D.k i=0 then 0 else if D.k i=1 then 1 else 4*D.k i - 4) ≤
         (if D.k i≤1 then 0 else 2*D.k i - 3)+(if D.k i=0 then 0 else 2*D.k i - 1) by split_ifs <;> omega)).trans ?_
     rw [pow_add];exact mul_dvd_mul h21 h10
-
 lemma pow_dvd_P0_U0 (i:Idx) (hU:S.isU0 i):
     (X - C (BinaryIRSProfile.domain i^2))^(if D.k i≤1 then 0 else 2*D.k i - 2) ∣ S.P0:=by
   set x0:=BinaryIRSProfile.domain i
@@ -3737,7 +3027,6 @@ lemma pow_dvd_P0_U0 (i:Idx) (hU:S.isU0 i):
   · exact dvd_mul_of_dvd_right h10 _
   · exact (pow_dvd_pow _ (show (if D.k i≤1 then 0 else 2*D.k i - 2)≤2+(2*D.k i - 4) by split_ifs <;> omega)).trans
       (by rw [pow_add];exact mul_dvd_mul (pow_dvd_pow_of_dvd hqsh 2) h21)
-
 lemma pow_dvd_P0_U1 (i:Idx) (hU: ¬ S.isU0 i):
     (X - C (BinaryIRSProfile.domain i^2))^(if D.k i≤1 then 0 else 2*D.k i - 3) ∣ S.P0:=by
   rw [S.P0_eq_shifted (D.y i)]
@@ -3745,9 +3034,6 @@ lemma pow_dvd_P0_U1 (i:Idx) (hU: ¬ S.isU0 i):
   apply dvd_add
   · exact dvd_mul_of_dvd_right ((pow_dvd_pow _ (by split_ifs <;> omega)).trans h10) _
   · exact dvd_mul_of_dvd_right h21 _
-
-/-! #### Shared `U = 0` point counts (`n1U, n2U, n3U, ntU, a1U, a2U, a3U`) and universal sum bounds -/
-
 noncomputable def n1U:ℕ:=by
   classical exact (Finset.univ.filter fun i:Idx=> D.k i=1∧S.isU0 i).card
 noncomputable def n2U:ℕ:=by
@@ -3762,9 +3048,7 @@ noncomputable def a2U:ℕ:=by
   classical exact (D.Az.filter fun i:Idx=> D.k i=2∧S.isU0 i).card
 noncomputable def a3U:ℕ:=by
   classical exact (D.Az.filter fun i:Idx=> 3≤D.k i∧S.isU0 i).card
-
 attribute [irreducible] n1U n2U n3U ntU a1U a2U a3U
-
 lemma U_counts_ineqs:
     S.n1U≤D.n1∧S.n2U≤D.n2∧S.n3U≤D.n3∧S.ntU≤D.nt ∧
     S.a1U≤S.n1U∧S.a2U≤S.n2U∧S.a3U≤S.n3U ∧
@@ -3816,43 +3100,16 @@ lemma U_counts_ineqs:
   · exact s1.2.2.2
   · exact s2.2.2.2
   · exact s3.2.2.2
-
 end KerD45Syzygy
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4CommonPart16
-
--- merged module Binary6407Table4Common
 section Merged_Binary6407Table4Common
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6407IntFarkas.checkT4Bucket_sound`
-   and `B6407T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6407HybridP64 (A)
@@ -3860,12 +3117,10 @@ open B6401KerDOrders B6407IntFarkas B6407T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45Syzygy
 variable {D:KerD45Data} (S:KerD45Syzygy D)
-
 lemma Q2_U_bound:
     (D.n1 - S.n1U)+(4*D.n2 - 2*S.n2U)+(8*D.n3 - 2*S.n3U)+4*D.nt≤S.Q2.natDegree:=by
   classical
@@ -3915,7 +3170,6 @@ lemma Q2_U_bound:
   have hi:=S.U_counts_ineqs
   have:=hi.1;have:=hi.2.1;have:=hi.2.2.1
   omega
-
 lemma P0_U_bound (hP0:S.P0≠0):
     (D.n2+S.n2U)+(3*D.n3+S.n3U)+2*D.nt≤S.P0.natDegree:=by
   classical
@@ -3949,7 +3203,6 @@ lemma P0_U_bound (hP0:S.P0≠0):
       by_cases hU:S.isU0 i <;> simp only [hU,and_true,and_false, ↓reduceIte] <;> split_ifs <;> omega
     unfold n2U n3U KerD45Data.n2 KerD45Data.n3 KerD45Data.nt;exact hgen Finset.univ
   omega
-
 lemma pM10_bound_of_M21_zero (hM21:S.M21=0) (hM10:S.M10≠0):
     2*D.n2+4*D.n3+2*D.nt≤D.W_F - 2*wY:=by
   have hdvd: ∀ i∈(Finset.univ:Finset Idx),
@@ -3976,10 +3229,7 @@ lemma pM10_bound_of_M21_zero (hM21:S.M21=0) (hM10:S.M10≠0):
   have hdeg:=S.natDegree_p_add_M10_le hM10
   rw [← natDegree_mul S.hp hM10] at hdeg
   omega
-
 end KerD45Syzygy
-
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4Common

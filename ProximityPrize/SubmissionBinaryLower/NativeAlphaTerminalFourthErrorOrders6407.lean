@@ -1,15 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrors6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 45000
 set_option maxRecDepth 5900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -17,17 +14,12 @@ local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-/-- The two local error orders before clearing the common denominator. -/
 theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
     let d:=ord z (ext (A.terminalD B))
     let g:=ord z (ext (planeMap (A.secondG B)))
@@ -93,6 +85,5 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
       ord_mul z (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn,
       ord_mul z (mul_ne_zero (div_ne_zero gn dn) sn) yn,
       ord_mul z (div_ne_zero gn dn) sn,ord_div z gn dn]
-
 end NativeAlphaData
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

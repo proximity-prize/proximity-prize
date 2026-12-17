@@ -60,36 +60,24 @@ namespace Field44
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
 
 section
-theorem quota_gen {J':Type} [Fintype J'] (k:J'→ℕ) (u:J'→ Prop) [DecidablePred u]
-   (v:J'→ℕ) (eq:∀i,v i=if u i then rateOf (k i) else 0)
-   (z:ℕ)
-   (h:1478901≤(Finset.univ.filter u).card+(Finset.univ.filter (fun i=>k i=0)).card+z):
-   let a:ℝ:=(Finset.univ.filter (fun i=>k i=0)).card
-   let b:ℝ:=(Finset.univ.filter (fun i=>k i=1)).card
-   10*(1478901-2*a-z-b)+4*b≤∑i,(v i:ℝ):=by
-   intro a b
-   have q (j:J'):
-      (if u j then (10:ℝ) else 0)≤(v j:ℝ)+
-         (if k j=0 then (10:ℝ) else 0)+(if k j=1 then (6:ℝ) else 0):=by
-      rw [eq,rateOf]
-      split_ifs<;> norm_num
-   have d:=Finset.sum_le_sum (s:=Finset.univ) fun j _=>q j
-   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.sum_filter,←Finset.sum_filter,
-       ←Finset.sum_filter] at d
-   simp only [Finset.sum_const,nsmul_eq_mul] at d
-   have l:(1478901:ℝ)≤((Finset.univ.filter u).card:ℝ)+a+z:=by
-      unfold a;exact_mod_cast h
-   change _≤(∑i,(v i:ℝ))+a*10+b*6 at d
-   linarith only [d,l]
-theorem one_quota (i:ι') (h:hasHits D T (R i) (S' i)):
-    quota D T≤∑j:I,(wage R S' (target D) (cell D) (some (point j)) i:ℝ):=by
-   unfold quota n0 n1
-   unfold hasHits countSet n0 at h
-   refine quota_gen D.k (fun j=>(R i).eval (point j)=ι (D.y j)*(S' i).eval (point j))
-     (fun j=>wage R S' (target D) (cell D) (some (point j)) i) ?_ (Tloss47 D T) h
-   intro j
-   rw [wage,target_eq,cell_eq]
-   rfl
+variable {hh:ℕ}
+theorem one_quota (i:ι') (h:hasHits D T hh (R i) (S' i)):
+    quota D T hh≤∑j:I,(wage R S' (target D) (cell D) (some (point j)) i:ℝ):=by
+   let F:=countSet D (R i) (S' i)
+   have b (j:I):(if j∈F.filter (fun j=>2≤D.k j) then (6:ℝ) else 0)+
+       (if j∈F.filter (fun j=>D.k j≠0) then (4:ℝ) else 0)=
+       (wage R S' (target D) (cell D) (some (point j)) i:ℝ):=by
+     rw [wage,target_eq,cell_eq]
+     simp only [F,countSet,Finset.mem_filter,Finset.mem_univ,true_and,rate]
+     split_ifs <;> norm_num <;> grind
+   have e:=Finset.sum_congr (rfl: (Finset.univ:Finset I)=Finset.univ) (fun j _=>b j)
+   rw [Finset.sum_add_distrib,←Finset.sum_filter,←Finset.sum_filter,Finset.filter_mem_eq_inter,
+     Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.univ_inter] at e
+   simp only [Finset.sum_const,nsmul_eq_mul] at e
+   have a:(1478821:ℝ)+hh≤((F.filter fun i=>2≤D.k i).card:ℝ)+D.n0+D.n1:=by exact_mod_cast h.1
+   have c:(1478821:ℝ)≤((F.filter fun i=>D.k i≠0).card:ℝ)+D.n0+Tloss47 D T:=by exact_mod_cast h.2
+   unfold quota
+   linarith only [a,c,e,Nat.cast_nonneg (α:=ℝ) (Tloss47 D T)]
 
 def spots:Finset L:=Finset.univ.image point
 
@@ -111,10 +99,10 @@ theorem sum_fee {W:Finset L} (inc:spots⊆W) (D:KerD45Data):
    simp_rw [wageCost,cell_eq]
    exact squares D
 theorem sum_quota [Fintype ι'] {W:Finset L} (inc:spots⊆W)
-    (hits:∀i,hasHits D T (R i) (S' i)):
-    (Fintype.card ι':ℝ)*quota D T≤ massK W (wage R S' (target D) (cell D)):=by
+    (hits:∀i,hasHits D T hh (R i) (S' i)):
+    (Fintype.card ι':ℝ)*quota D T hh≤ massK W (wage R S' (target D) (cell D)):=by
    rw [massK,Finset.sum_comm]
-   have b (i:ι'):quota D T≤∑x∈places W,(wage R S' (target D) (cell D) x i:ℝ):=by
+   have b (i:ι'):quota D T hh≤∑x∈places W,(wage R S' (target D) (cell D) x i:ℝ):=by
      rw [on_grid inc _ (by rw [wage,Nat.cast_zero]) (fun x n=>by simp [wage,off_cell D n])]
      exact one_quota i (hits i)
    have m:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b i
@@ -126,46 +114,30 @@ end
 section
 def badge (D:KerD45Data) (i:I):ℕ:=if 2≤ D.k i then 1 else 0
 def marks (D:KerD45Data):L→ℕ:=Function.extend point (badge D) (fun _=>0)
-def need (D:KerD45Data) (T:K[X]):ℝ:=1478901-2*(D.n0:ℝ)-Tloss47 D T-D.n1
+def need (D:KerD45Data) (T:K[X]) (hh:ℕ):ℝ:=1478821-2*(D.n0:ℝ)-D.n1+hh
 theorem marks_eq (D:KerD45Data) (i:I):marks D (point i)=badge D i:=point_inj.extend_apply _ _ _
 theorem off_marks (D:KerD45Data) {x:L} (no:¬∃i,point i=x):marks D x=0:=
    Function.extend_apply' _ _ _ no
-theorem need_gen {J':Type} [Fintype J'] (k:J'→ℕ) (u:J'→ Prop) [DecidablePred u]
-   (v:J'→ℕ) (eq:∀i,v i=if u i then (if 2≤ k i then 1 else 0) else 0)
-   (z:ℕ)
-   (h:1478901≤(Finset.univ.filter u).card+(Finset.univ.filter (fun i=>k i=0)).card+z):
-   let a:ℝ:=(Finset.univ.filter (fun i=>k i=0)).card
-   let b:ℝ:=(Finset.univ.filter (fun i=>k i=1)).card
-   1478901-2*a-z-b≤∑i,(v i:ℝ):=by
-   intro a b
-   have q (j:J'):
-      (if u j then (1:ℝ) else 0)≤(v j:ℝ)+
-         (if k j=0 then (1:ℝ) else 0)+(if k j=1 then (1:ℝ) else 0):=by
-      rw [eq]
-      split_ifs<;> norm_num<;> omega
-   have d:=Finset.sum_le_sum (s:=Finset.univ) fun j _=>q j
-   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.sum_filter,←Finset.sum_filter,
-       ←Finset.sum_filter] at d
-   simp only [Finset.sum_const,nsmul_eq_mul] at d
-   have l:(1478901:ℝ)≤((Finset.univ.filter u).card:ℝ)+a+z:=by
-      unfold a;exact_mod_cast h
-   change _≤(∑i,(v i:ℝ))+a*1+b*1 at d
-   linarith only [d,l]
-theorem one_need (i:ι') (h:hasHits D T (R i) (S' i)):
-    need D T≤∑j:I,(wage R S' (target D) (marks D) (some (point j)) i:ℝ):=by
-   unfold need n0 n1
-   unfold hasHits countSet n0 at h
-   refine need_gen D.k (fun j=>(R i).eval (point j)=ι (D.y j)*(S' i).eval (point j))
-     (fun j=>wage R S' (target D) (marks D) (some (point j)) i) ?_ (Tloss47 D T) h
-   intro j
-   rw [wage,target_eq,marks_eq]
-   rfl
+variable {hh:ℕ}
+theorem one_need (i:ι') (h:hasHits D T hh (R i) (S' i)):
+    need D T hh≤∑j:I,(wage R S' (target D) (marks D) (some (point j)) i:ℝ):=by
+   let F:=countSet D (R i) (S' i)
+   have b (j:I):(if j∈F.filter (fun j=>2≤D.k j) then (1:ℝ) else 0)=
+       (wage R S' (target D) (marks D) (some (point j)) i:ℝ):=by
+     rw [wage,target_eq,marks_eq,badge]
+     simp only [F,countSet,Finset.mem_filter,Finset.mem_univ,true_and]
+     split_ifs <;> norm_num <;> grind
+   simp_rw [←b]
+   rw [←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
+   have a:(1478821:ℝ)+hh≤((F.filter fun i=>2≤D.k i).card:ℝ)+D.n0+D.n1:=by exact_mod_cast h.1
+   unfold need
+   linarith only [a,Nat.cast_nonneg (α:=ℝ) D.n0]
 
 theorem sum_need [Fintype ι'] {W:Finset L} (inc:spots⊆W)
-    (hits:∀i,hasHits D T (R i) (S' i)):
-    (Fintype.card ι':ℝ)*need D T≤ massK W (wage R S' (target D) (marks D)):=by
+    (hits:∀i,hasHits D T hh (R i) (S' i)):
+    (Fintype.card ι':ℝ)*need D T hh≤ massK W (wage R S' (target D) (marks D)):=by
    rw [massK,Finset.sum_comm]
-   have b (i:ι'):need D T≤∑x∈places W,(wage R S' (target D) (marks D) x i:ℝ):=by
+   have b (i:ι'):need D T hh≤∑x∈places W,(wage R S' (target D) (marks D) x i:ℝ):=by
      rw [on_grid inc _ (by rw [wage,Nat.cast_zero]) (fun x n=>by simp [wage,off_marks D n])]
      exact one_need i (hits i)
    have m:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b i
@@ -254,13 +226,14 @@ open Field44
 section
 
 theorem vertOne44 {U:Finset K} {M:K[X]}
+    {cc hh loss:ℕ} (marks:u.Marks51 D U cc hh)
     (pr:Projective47 D U u.numer p.r (p.r u.z) v.t M
-         (Roof47.excess v u.z) (240+D.n0+Tloss47 D v.t))
+         (Roof47.excess v u.z) loss)
     (sub:U⊆u.V) {y:K} (hy:y∈U) {a:BiPoly K} (clean:IsCoprime (p.r y) (D.gj 2*a.coeff 0)):
     ∃A B:K[X],IsCoprime A B∧B≠0∧φ A=φ B*u.tag47 y ∧
        A.natDegree≤1048575+Roof47.excess v u.z+B.natDegree ∧
        B.natDegree≤(p.r u.z).natDegree+v.t.natDegree ∧
-       hasHits D v.t (A.map ι) (B.map ι) ∧
+       hasHits D v.t hh (A.map ι) (B.map ι) ∧
        SplitT (D.f1.map μ) (a.map μ) (μ v.t) (μ B):=by
    obtain ⟨A,B,c,pa,qb,cp⟩:=Sphere47.factor47 (u.numer y) (u.denom y) (u.dn (sub hy))
    have n:=u.dn (sub hy)
@@ -269,7 +242,7 @@ theorem vertOne44 {U:Finset K} {M:K[X]}
    have k:IsCoprime (p.r u.z) c:=
       (r.2.2.2.2.2.symm.mul_right pr.rt).of_isCoprime_of_dvd_right ⟨_,qb⟩
    obtain ⟨eq,bn,ad⟩:=u.cancel_eq44 (sub hy) ⟨c,left_ne_zero_of_mul n,k,pa,qb⟩
-   refine ⟨A,B,cp,bn,eq,ad,?_,shrink D pa qb r.2.2.1 (pr.many y hy),?_⟩
+   refine ⟨A,B,cp,bn,eq,ad,?_,shrink D pa qb r.2.2.1 (marks y hy).2.1 (marks y hy).2.2,?_⟩
    · have b:=u.height47 (sub hy)
      rw [qb,natDegree_mul (left_ne_zero_of_mul n) bn] at b
      omega
@@ -285,13 +258,14 @@ section
 include N NL in
 theorem vertSheet44 (x:Pin f w g P Az)
     (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X])
+    {cc hh loss:ℕ} (marks:u.Marks51 (x.d u.z u.hz.mem).D U cc hh)
     (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-         (Roof47.excess v u.z) (240+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+         (Roof47.excess v u.z) loss)
     (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:3500000≤ V.card)
     (A a:BiPoly K)
     (recov:let D:=(x.d u.z u.hz.mem).D
            Recovered d D.f1 D.f0 A a 1300 V)
-    (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤303000)
+    (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤309126)
     (ct:ChartNative47 (x.d u.z u.hz.mem).D):
     let D:=(x.d u.z u.hz.mem).D
     let W:=1048575+Roof47.excess v u.z
@@ -302,7 +276,7 @@ theorem vertSheet44 (x:Pin f w g P Az)
       (∀i,let y:=ψ (R i)/ψ (S i)
           V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y ∧
           V(y) (A.map μ)=(V(y) (a.map μ))^2*(V(y) (D.f1.map μ))^3*dL.d2 y) ∧
-      (∀i,hasHits D v.t (R i) (S i)) ∧
+      (∀i,hasHits D v.t hh (R i) (S i)) ∧
       (∀i,SplitT (D.f1.map μ) (a.map μ) (μ v.t) (S i)) ∧
       (∀i,Push.form (D.f1.map μ) 4 (R i) (S i)≠0):=by
    intro D W
@@ -316,9 +290,9 @@ theorem vertSheet44 (x:Pin f w g P Az)
    have mys:Y₀.card≥2000000:=by
      have b:=(degABC D).1
      have t:=natDegree_mul_le (p:=D.gj 2) (q:=a.coeff 0)
-     change cost D≤303000 at tu
+     change cost D≤309126 at tu
      omega
-   choose R S cop sn eq cap max hit splitT using fun i:↥Y₀=>u.vertOne44 pr sub (ys i.property)
+   choose R S cop sn eq cap max hit splitT using fun i:↥Y₀=>u.vertOne44 marks pr sub (ys i.property)
        (clean i i.property)
    let r:=fun i:↥Y₀=>μ (R i)
    let s:=fun i:↥Y₀=>μ (S i)
@@ -501,7 +475,8 @@ structure Survey (D:KerD45Data) (T:K[X]) (ix b:ℕ) (dL:Hasse (FractionRing L[X]
    eq:∀i,let y:=ψ (P i)/ψ (Q i)
          V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y ∧
          V(y) A=(V(y) a)^2*(V(y) (D.f1.map μ))^3*dL.d2 y
-   hits:∀i,hasHits D T (P i) (Q i)
+   extra51:ℕ
+   hits:∀i,hasHits D T extra51 (P i) (Q i)
    clean:∀i,SplitT (D.f1.map μ) a (μ T) (Q i)
    tn:T≠0
    ct:ChartNative47 D
@@ -514,26 +489,27 @@ open Field44
 include N NL in
 theorem survey44 (x:Pin f w g P Az)
     (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X])
+    {cc hh loss:ℕ} (marks:u.Marks51 (x.d u.z u.hz.mem).D U cc hh)
     (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-         (Roof47.excess v u.z) (240+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+         (Roof47.excess v u.z) loss)
     (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:3500000≤ V.card)
     (A a:BiPoly K)
     (recov:let D:=(x.d u.z u.hz.mem).D
            Recovered d D.f1 D.f0 A a 1300 V)
-    (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤303000)
+    (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000) (tu:cost (x.d u.z u.hz.mem).D≤309126)
     (ct:ChartNative47 (x.d u.z u.hz.mem).D) (cap:∀i,(x.d u.z u.hz.mem).D.k i≤3)
     {s:KerD45Syzygy (x.d u.z u.hz.mem).D} (t:Twin s):
-    Nonempty (Survey (x.d u.z u.hz.mem).D v.t (Roof47.excess v u.z) (p.r u.z).natDegree
-      dL (a.map μ) (A.map μ)):=by
+    ∃out:Survey (x.d u.z u.hz.mem).D v.t (Roof47.excess v u.z) (p.r u.z).natDegree
+      dL (a.map μ) (A.map μ),out.extra51=hh:=by
    obtain ⟨Y₀,n,R,S,c,sh,qd,eq,hits,clean,fn⟩:=
-       u.vertSheet44 N NL x U sub inj M pr V sv many A a recov hq ad bd sz tu ct
+       u.vertSheet44 N NL x U sub inj M marks pr V sv many A a recov hq ad bd sz tu ct
    have mi:Function.Injective μ:=Polynomial.map_injective ι (ι).injective
    have e:A.natDegree≤ c.e:=by
       rw [←natDegree_map_eq_of_injective mi]
       exact c.bd
    have rn:=hres44 t ct recov e
    have hc:=(capNative51 ct (Roof47.excess v u.z)).2.2.1
-   exact ⟨⟨Y₀,n,R,S,c,⟨sh,ct.hc,hc,rn,fn,Nat.le_add_right _ _⟩,qd,eq,hits,clean,v.tn,ct,cap⟩⟩
+   exact ⟨⟨Y₀,n,R,S,c,⟨sh,ct.hc,hc,rn,fn,Nat.le_add_right _ _⟩,qd,eq,hh,hits,clean,v.tn,ct,cap⟩,rfl⟩
 #print axioms survey44
 end LinearJet.Pencil.Reduced.Equiv
 end
@@ -647,7 +623,7 @@ theorem totalRes:(∑x∈places t.W,(varRes W₀ H₀ t.tier.J t.tier.e h₀ A x
     (t.tier.e:ℝ)*(H₀:ℕ)+4*t.tier.J-4*t.tier.e*(W₀:ℕ):=
    t.frame.totalRes t.W
 
-theorem totalP:(Fintype.card (↥t.labels):ℝ)*need D T≤
+theorem totalP:(Fintype.card (↥t.labels):ℝ)*need D T t.extra51≤
      massK t.W (wage t.P t.Q (target D) (marks D)):=sum_need t.inc t.hits
 
 theorem totalQ:(∑i,((t.Q i).natDegree:ℝ))≤

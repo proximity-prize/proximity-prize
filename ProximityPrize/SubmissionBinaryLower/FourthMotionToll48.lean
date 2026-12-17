@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthMotionSurplus48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -16,23 +15,16 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-
 noncomputable def high:=Finset.univ.filter fun i:I=>f.k i=2
-
 theorem floor (kcap:∀i,f.k i≤3):
     2097152=(high f).card+count f.k 0+count f.k 1+count f.k 3∧(high f).card≤2097152:=by
   refine ⟨?_,(Finset.card_le_univ _).trans BinaryLargeGap.index_card.le⟩
@@ -47,20 +39,17 @@ theorem floor (kcap:∀i,f.k i≤3):
   rw [show N=2097152 by decide] at h
   unfold count
   omega
-
 theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
     15392≤ resultantOrder (gate2Depth f U i) (f.k i) 2072:=by
   have h:f.k i=2:=(Finset.mem_filter.mp hi).2
   simp [gate2Depth,resultantOrder,h]
   split_ifs <;> decide
-
 def Toll (dt B:ℕ):Prop:=
   2072*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8288*dt+B ≤
-    2072*(242403+2*count f.k 3)+138824000
-
+    2072*(242163+2*count f.k 3)+150000000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
     (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-    2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤138824000:=by
+    2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤150000000:=by
   let a i:=(Az.filter fun j=>f.k j=i).card
   have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩
@@ -90,6 +79,5 @@ theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f 
   unfold a at h0 h1 a3 hpart ⊢
   rw [show wY-1=1048574 by decide]
   omega
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

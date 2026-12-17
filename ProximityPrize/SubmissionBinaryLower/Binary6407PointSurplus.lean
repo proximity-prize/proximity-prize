@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
@@ -16,65 +15,37 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407IntSmallCertsPart2
 set_option Elab.async false
-
--- merged module Binary6407SmallAlgPart0
 section Merged_Binary6407SmallAlgPart0
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Tables 1, 2, 3, and 3-2B: Contiguous Certificate Coverage, Char-2 Resultant & UFD Algebra
-
-Provides:
-1. `decide`-verified contiguous coverage theorems (`exists_t1Cert`, `exists_t2Cert`, `exists_t3Cert`)
-   over `B6407CertsT1`, `B6407CertsT2`, and `B6407CertsT3` (`O(n)` synchronized cover check for T3!).
-2. Multiplicativity of `wdegBi` (`wdegBi_mul`) and exact 2D multiplicity `biMult` (`biMult_mul`,
-   `biMult_even_of_in_F_X2_Y2`).
-3. Resultant shift/cancellation identity (`resultant_add_mul_right_deg`) and char-2 `ker(D)`
-   resultant divisibility theorems:
-   - `kerD1_resY_ord` (Table 1 `v_ker` + `v_pln`),
-   - `kerD2_resY_f0_g_ord` (Table 3 general `v_ker` + `v_pln` and 2B `q, g_1`),
-   - `kerD2_resY_f0_g_2A_ord` (Table 3 Subcase 2A `g = q(X) * g_e(X^2, Y^2)`).
-4. Char-2 `ker(D)` UFD decomposition for `deg_R = 2` (`kerD2_gcd_decomp` and `kerD2_2A_2B_dichotomy`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407SmallAlg
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6401KerD2 B6407IntFarkas B6407IntSmallCerts
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ### Part 1: Generic Contiguous Interval Coverage & `decide`-Verified Lookups -/
-
 def checkCoverGo {α : Type*} (lo hi : α → ℕ × ℕ) (endN endD : ℕ) : ℕ → ℕ → List α → Bool
   | curN, curD, [] => decide (endN * curD ≤ curN * endD)
   | curN, curD, c :: cs =>
       (lo c).2 != 0 && (hi c).2 != 0 &&
       decide ((lo c).1 * curD ≤ curN * (lo c).2) &&
       checkCoverGo lo hi endN endD (hi c).1 (hi c).2 cs
-
 def checkCover {α : Type*} (lo hi : α → ℕ × ℕ) (startN startD endN endD : ℕ) : List α → Bool
   | [] => false
   | c :: cs =>
       (lo c).2 != 0 && (hi c).2 != 0 &&
       decide ((lo c).1 * startD ≤ startN * (lo c).2) &&
       checkCoverGo lo hi endN endD (hi c).1 (hi c).2 cs
-
 lemma rat_le_of_cross {a b c d : ℕ} (hb : 0 < b) (hd : 0 < d) (h : a * d ≤ c * b) :
     (a : ℚ) / (b : ℚ) ≤ (c : ℚ) / (d : ℚ) := by
   have hbQ : (0 : ℚ) < b := by exact_mod_cast hb
   have hdQ : (0 : ℚ) < d := by exact_mod_cast hd
   rw [div_le_div_iff₀ hbQ hdQ]
   exact_mod_cast h
-
 lemma checkCoverGo_mem {α : Type*} (lo hi : α → ℕ × ℕ) (endN endD : ℕ) (hendD : 0 < endD) :
     ∀ (L : List α) (curN curD : ℕ) (_ : 0 < curD),
       checkCoverGo lo hi endN endD curN curD L = true →
@@ -100,7 +71,6 @@ lemma checkCoverGo_mem {α : Type*} (lo hi : α → ℕ × ℕ) (endN endD : ℕ
       · exact ⟨c, by simp, hlo_le, hx_le⟩
       · obtain ⟨c', hc', h1, h2⟩ := ih (hi c).1 (hi c).2 hhiD hrest x hx_gt hle
         exact ⟨c', by simp [hc'], h1, h2⟩
-
 theorem exists_mem_of_checkCover {α : Type*} (lo hi : α → ℕ × ℕ)
     (startN startD endN endD : ℕ) (hstartD : 0 < startD) (hendD : 0 < endD)
     (L : List α) (hchk : checkCover lo hi startN startD endN endD L = true)
@@ -120,17 +90,10 @@ theorem exists_mem_of_checkCover {α : Type*} (lo hi : α → ℕ × ℕ)
       · exact ⟨c, by simp, hlo_le, hx_le⟩
       · obtain ⟨c', hc', h1, h2⟩ := checkCoverGo_mem lo hi endN endD hendD cs (hi c).1 (hi c).2 hhiD hrest x hx_gt hhi
         exact ⟨c', by simp [hc'], h1, h2⟩
-
-/-! ### Part 2: `wdegBi` Multiplicativity, Exact `biMult`, and Resultant Cancellation -/
-
 section BiPolyAlgebra
-
 variable {A : Type*} [CommRing A] [IsDomain A]
-
-/-- Weighted `(1, wY)` degree over any integral domain `A` (identical to `B6401KerD2.wdegBi` on fields). -/
 noncomputable def wdegBiDom (wY : ℕ) (f : BiPoly A) : ℕ :=
   f.support.sup fun j => (f.coeff j).natDegree + j * wY
-
 lemma wdegBiDom_le_iff (wY W : ℕ) (f : BiPoly A) :
     wdegBiDom wY f ≤ W ↔ ∀ j i, (f.coeff j).coeff i ≠ 0 → i + j * wY ≤ W := by
   unfold wdegBiDom; rw [Finset.sup_le_iff]
@@ -142,13 +105,10 @@ lemma wdegBiDom_le_iff (wY W : ℕ) (f : BiPoly A) :
   · intro h j hj
     have hne : f.coeff j ≠ 0 := Polynomial.mem_support_iff.mp hj
     exact h j _ (Polynomial.leadingCoeff_ne_zero.mpr hne)
-
 lemma wdegBiDom_C (wY : ℕ) (p : Polynomial A) : wdegBiDom wY (C p) = p.natDegree := by
   by_cases hp : p = 0
   · subst hp; simp [wdegBiDom]
   · unfold wdegBiDom; rw [Polynomial.support_C hp]; simp
-
-/-- Exact additivity `wdegBiDom wY (p * q) = wdegBiDom wY p + wdegBiDom wY q` over any domain `A`! -/
 theorem wdegBiDom_mul (wY : ℕ) {p q : BiPoly A} (hp : p ≠ 0) (hq : q ≠ 0) :
     wdegBiDom wY (p * q) = wdegBiDom wY p + wdegBiDom wY q := by
   classical
@@ -246,14 +206,11 @@ theorem wdegBiDom_mul (wY : ℕ) {p q : BiPoly A} (hp : p ≠ 0) (hq : q ≠ 0) 
       calc (i1 + i2) + (j1 + j2) * wY = (i1 + j1 * wY) + (i2 + j2 * wY) := by ring
         _ = wdegBiDom wY p + wdegBiDom wY q := by rw [hj1_w, hj2_w]
     omega
-
-/-- Exact 2D multiplicity of `f : BiPoly A` at `(x0, y0)` (returns `0` if `f = 0`). -/
 noncomputable def biMult (x0 y0 : A) (f : BiPoly A) : ℕ := by
   classical
   let s := shiftBi x0 y0 f
   let degs := s.support.biUnion fun j => (s.coeff j).support.image fun i => i + j
   exact if h : degs.Nonempty then degs.min' h else 0
-
 lemma shiftBi_eq_zero_iff (x0 y0 : A) (f : BiPoly A) : shiftBi x0 y0 f = 0 ↔ f = 0 := by
   constructor
   · intro h
@@ -275,7 +232,6 @@ lemma shiftBi_eq_zero_iff (x0 y0 : A) (f : BiPoly A) : shiftBi x0 y0 f = 0 ↔ f
     have h0 : shiftBi (-x0) (-y0) (0 : BiPoly A) = 0 := by unfold shiftBi; simp
     rw [h0] at hinv; exact hinv.symm
   · rintro rfl; unfold shiftBi; simp
-
 lemma biMultGE_biMult (x0 y0 : A) (f : BiPoly A) : biMultGE x0 y0 f (biMult x0 y0 f) := by
   classical
   intro i j hij
@@ -289,7 +245,6 @@ lemma biMultGE_biMult (x0 y0 : A) (f : BiPoly A) : biMultGE x0 y0 f (biMult x0 y
   have hbm : biMult x0 y0 f = degs.min' hne := by unfold biMult; simp only [degs, s, hne, ↓reduceDIte]
   have hle : degs.min' hne ≤ i + j := Finset.min'_le degs (i + j) hmem
   omega
-
 lemma le_biMult_of_biMultGE (x0 y0 : A) {f : BiPoly A} (hf : f ≠ 0) {m : ℕ}
     (hm : biMultGE x0 y0 f m) : m ≤ biMult x0 y0 f := by
   classical
@@ -306,7 +261,6 @@ lemma le_biMult_of_biMultGE (x0 y0 : A) {f : BiPoly A} (hf : f ≠ 0) {m : ℕ}
   rcases Finset.mem_image.mp hi' with ⟨i', hi'm, rfl⟩
   by_contra hlt; push Not at hlt
   exact Polynomial.mem_support_iff.mp hi'm (hm i' j' hlt)
-
 lemma biMultGE_mul (x0 y0 : A) (f g : BiPoly A) (mf mg : ℕ)
     (hf : biMultGE x0 y0 f mf) (hg : biMultGE x0 y0 g mg) :
     biMultGE x0 y0 (f * g) (mf + mg) := by
@@ -320,39 +274,16 @@ lemma biMultGE_mul (x0 y0 : A) (f g : BiPoly A) (mf mg : ℕ)
   by_cases h1 : i1 + j1 < mf
   · rw [hf i1 j1 h1, zero_mul]
   · rw [hg i2 j2 (by omega), mul_zero]
-
 end BiPolyAlgebra
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407SmallAlgPart0
-
--- merged module Binary6407SmallAlgPart1
 section Merged_Binary6407SmallAlgPart1
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Tables 1, 2, 3, and 3-2B: Contiguous Certificate Coverage, Char-2 Resultant & UFD Algebra
-
-Provides:
-1. `decide`-verified contiguous coverage theorems (`exists_t1Cert`, `exists_t2Cert`, `exists_t3Cert`)
-   over `B6407CertsT1`, `B6407CertsT2`, and `B6407CertsT3` (`O(n)` synchronized cover check for T3!).
-2. Multiplicativity of `wdegBi` (`wdegBi_mul`) and exact 2D multiplicity `biMult` (`biMult_mul`,
-   `biMult_even_of_in_F_X2_Y2`).
-3. Resultant shift/cancellation identity (`resultant_add_mul_right_deg`) and char-2 `ker(D)`
-   resultant divisibility theorems:
-   - `kerD1_resY_ord` (Table 1 `v_ker` + `v_pln`),
-   - `kerD2_resY_f0_g_ord` (Table 3 general `v_ker` + `v_pln` and 2B `q, g_1`),
-   - `kerD2_resY_f0_g_2A_ord` (Table 3 Subcase 2A `g = q(X) * g_e(X^2, Y^2)`).
-4. Char-2 `ker(D)` UFD decomposition for `deg_R = 2` (`kerD2_gcd_decomp` and `kerD2_2A_2B_dichotomy`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407SmallAlg
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -361,8 +292,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 section BiPolyAlgebra
 variable {A : Type*} [CommRing A] [IsDomain A]
-
-/-- Exact additivity `biMult x0 y0 (f * g) = biMult x0 y0 f + biMult x0 y0 g` over any domain `A`! -/
 theorem biMult_mul (x0 y0 : A) {f g : BiPoly A} (hf : f ≠ 0) (hg : g ≠ 0) :
     biMult x0 y0 (f * g) = biMult x0 y0 f + biMult x0 y0 g := by
   classical
@@ -444,14 +373,11 @@ theorem biMult_mul (x0 y0 : A) {f g : BiPoly A} (hf : f ≠ 0) (hg : g ≠ 0) :
     exact hnz_fg (biMultGE_biMult x0 y0 (f * g) ((mf - j1) + (mg - j2)) (j1 + j2) (by omega))
   · exact le_biMult_of_biMultGE x0 y0 (mul_ne_zero hf hg)
       (biMultGE_mul x0 y0 f g _ _ (biMultGE_biMult x0 y0 f) (biMultGE_biMult x0 y0 g))
-
-/-- In characteristic 2, any polynomial `g ∈ A[X^2, Y^2]` has EVEN `biMult x0 y0 g`! -/
 lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
     (heven : ∀ j i, (g.coeff j).coeff i ≠ 0 → i % 2 = 0 ∧ j % 2 = 0) :
     biMult x0 y0 g % 2 = 0 := by
   classical
   have hsh_even : ∀ j i, ((shiftBi x0 y0 g).coeff j).coeff i ≠ 0 → i % 2 = 0 ∧ j % 2 = 0 := by
-    -- Express g as sum of monomials C(C c) * C(X^2)^a * (X^2)^b; shift preserves even (i, j) in char 2!
     have hpow2X : ∀ u v : Polynomial A, (u + v) ^ 2 = u ^ 2 + v ^ 2 := by
       intro u v
       have h2 : (2 : Polynomial A) = 0 := CharTwo.two_eq_zero
@@ -477,7 +403,6 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
       rw [hX2, hY2, add_pow, add_pow, Finset.mul_sum, Finset.mul_sum,
         finset_sum_coeff, finset_sum_coeff] at hnz
       obtain ⟨l, _, hlnz⟩ := Finset.exists_ne_zero_of_sum_ne_zero hnz
-      -- Directly check both j % 2 = 0 and i % 2 = 0 via coeff_mul!
       by_contra hnot
       have hcoeff_ev : ∀ (u : Polynomial A) (k m : ℕ),
           (∀ r, u.coeff r ≠ 0 → r % 2 = 0) →
@@ -511,7 +436,6 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
       have hzero := hcoeff_ev _ l (b - l) hu_ev
       rw [Finset.mul_sum] at hzero
       exact hlnz hzero
-    -- Sum over g.support and (g.coeff j).support
     intro j i hnz
     have hg_sum : g = ∑ b ∈ g.support, ∑ a ∈ (g.coeff b).support,
         Polynomial.monomial b (Polynomial.monomial a ((g.coeff b).coeff a)) := by
@@ -547,17 +471,8 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
     rcases Finset.mem_image.mp hi' with ⟨i', hi'm, heq⟩
     have hpar := hsh_even j' i' (Polynomial.mem_support_iff.mp hi'm)
     omega
-
 end BiPolyAlgebra
-
-/-! ### Part 3: Resultant Invariance & Char-2 `ker(D)` Resultant Divisibility (`T1`, `T3`, `T3-2A`) -/
-
 section KerDResultants
-
-/-- **Resultant reduction modulo `g`:**
-For any polynomials `f, g, q : R[X]` over an integral domain `R` with `f.natDegree ≤ df`,
-`(f + q * g).natDegree ≤ df`, and `g.natDegree = dg`:
-`Polynomial.resultant (f + q * g) g df dg = Polynomial.resultant f g df dg`! -/
 theorem resultant_add_mul_right_deg {R : Type*} [CommRing R] [IsDomain R]
     (f g q : R[X]) (df dg : ℕ)
     (hf : f.natDegree ≤ df) (hfq : (f + q * g).natDegree ≤ df) (hg : g.natDegree = dg) :
@@ -585,7 +500,6 @@ theorem resultant_add_mul_right_deg {R : Type*} [CommRing R] [IsDomain R]
     hsplits.eq_prod_roots
   have hroots_card : (g.map φ).roots.card = dg := by
     rw [← hgL_deg]; exact hsplits.natDegree_eq_card_roots.symm
-  -- Evaluate Res(p, C a * ∏ (X - C r)) = a^df * ∏ p.eval r for BOTH p = f.map φ + q.map φ * g.map φ and p = f.map φ!
   have hres_eval : ∀ (p : L[X]), p.natDegree ≤ df →
       Polynomial.resultant p (g.map φ) df dg =
         (g.map φ).leadingCoeff ^ df * (((-1 : L) ^ df) ^ dg * ((g.map φ).roots.map fun r => p.eval r).prod) := by
@@ -620,8 +534,6 @@ theorem resultant_add_mul_right_deg {R : Type*} [CommRing R] [IsDomain R]
   apply Multiset.map_congr rfl; intro r hr
   have hroot : (g.map φ).eval r = 0 := (Polynomial.mem_roots hgL_ne).mp hr
   simp [Polynomial.eval_add, Polynomial.eval_mul, hroot]
-
-/-- Nonzero resultant over a field `F` from `IsRelPrime` in `BiPoly F = (F[X])[Y]` (or `(RatFunc F)[Y]`). -/
 theorem resultant_ne_zero_of_coprime_ratFunc {F : Type*} [Field F]
     (f g : BiPoly F) (hfnz : f ≠ 0) (hgnz : g ≠ 0)
     (hcop : IsRelPrime (f.map (algebraMap (Polynomial F) (RatFunc F)))
@@ -648,8 +560,6 @@ theorem resultant_ne_zero_of_coprime_ratFunc {F : Type*} [Field F]
       _ = ↑u * ↑u⁻¹ := by rw [← hbez]
       _ = 1 := Units.mul_inv u
   exact Polynomial.resultant_ne_zero (f.map ψ) (g.map ψ) hcop' h0K
-
-/-- Helper: if `f : BiPoly F` has `f.coeff j = 0` for all odd `j`, then `f = Polynomial.expand (Polynomial F) 2 fHalf`! -/
 lemma exists_expand2_of_even_Y {R : Type*} [CommRing R] (f : R[X])
     (heven : ∀ j, j % 2 = 1 → f.coeff j = 0) :
     ∃ g : R[X], f = Polynomial.expand R 2 g ∧ 2 * g.natDegree ≤ f.natDegree ∧
@@ -677,7 +587,6 @@ lemma exists_expand2_of_even_Y {R : Type*} [CommRing R] (f : R[X])
       rw [hg_c]; exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
     omega
   exact ⟨g, hexp, hdeg, hg_c⟩
-
 lemma shiftBi_expand2 {F : Type*} [Field F] [CharP F 2] (x0 y0 : F) (g0 : BiPoly F) :
     shiftBi x0 y0 (Polynomial.expand (Polynomial F) 2 g0) =
       Polynomial.expand (Polynomial F) 2
@@ -694,7 +603,6 @@ lemma shiftBi_expand2 {F : Type*} [Field F] [CharP F 2] (x0 y0 : F) (g0 : BiPoly
         Polynomial.monomial_comp, Polynomial.monomial_comp,
         map_mul, map_pow, Polynomial.expand_C, map_add, Polynomial.expand_C, Polynomial.expand_X,
         mul_comm n 2, pow_mul, h2]
-
 lemma coeff_comp_C_add_X_top {F : Type*} [Field F] (y0 : F) (p : BiPoly F) (n : ℕ)
     (hpn : p.natDegree ≤ n) : (p.comp (C (C y0) + X)).coeff n = p.coeff n := by
   conv_lhs => rw [p.as_sum_range' (n + 1) (by omega)]
@@ -718,11 +626,6 @@ lemma coeff_comp_C_add_X_top {F : Type*} [Field F] (y0 : F) (p : BiPoly F) (n : 
         nlinarith only [this])
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt (p := (C (C y0) + X : BiPoly F) ^ m) (by omega), mul_zero]
   · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
-
-/-- **Table 1 Local Resultant Divisibility (`kerD1_resY_ord`):**
-For `Fpoly ∈ K_{W_F}(1)` over `[Field F] [CharP F 2]` with `twOrdGE (localShift F) k`,
-`d0 = (Fpoly.coeff 0).natDegree`, `d1 = (Fpoly.coeff 1).natDegree` (`2 ≤ d1`), `dp = max d0 (d1 + 1)`:
-`(X - C x0) ^ resYKerD1Ord d0 d1 k ∣ (Fpoly.coeff 1).leadingCoeff ^ (dp - d0) * Res_Y(f0, f1; d0, d1)`! -/
 theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY : 0 < wY)
     (x0 y0 : F) (f_coord : KerDIdx wY W_F 1 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k) :
@@ -741,7 +644,6 @@ theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY :
   have hdg_ne : (d1 / 2 == 0) = false := beq_false_of_ne (by omega)
   unfold resYKerD1Ord
   simp only [hk_ne, hdg_ne, Bool.false_eq_true, ↓reduceIte, resOrdWeighted2Fast_eq]
-  -- Helper: X^a ∣ R ∧ X^b ∣ R → X^(max a b) ∣ R
   have hdvd_max : ∀ (a b : ℕ) (R : Polynomial F),
       (X - C x0) ^ a ∣ R → (X - C x0) ^ b ∣ R → (X - C x0) ^ max a b ∣ R := by
     intro a b R ha hb; rcases le_total a b with h | h
@@ -751,7 +653,6 @@ theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY :
   · -- Branch 1: vKer = resOrdWeighted dp (4*k + 2) (d1 / 2) (2*k - 1) 2 - 2 * (d1 / 2)!
     obtain ⟨_, hbm1⟩ := kerD1_local_ords hwY x0 y0 f_coord hvan
     obtain ⟨Pe, Po, hdecomp, hPe_d, hPo_d, _, _, hP_ord⟩ := kerD1_weighted_decomp hwY x0 y0 f_coord hvan
-    -- Show shiftBi x0 y0 (Fpoly.coeff 1) has ONLY even Y-powers (since f_1 ∈ F[X, Y^2])!
     have hf1_ev : ∀ j, j % 2 = 1 → (shiftBi x0 y0 (Fpoly.coeff 1)).coeff j = 0 := by
       have hf1_0 : ∀ j, j % 2 = 1 → (Fpoly.coeff 1).coeff j = 0 := by
         intro j hj
@@ -904,7 +805,6 @@ theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY :
       · exact hP_ord
       · exact hg1_ord
     rw [← hres_eq1, hres_eq2] at hdvd_V
-    -- Cancel X ^ d1 = X ^ (2 * (d1 / 2))!
     have hdvd_sh : X ^ (resOrdWeighted dp (4 * k + 2) (d1 / 2) (2 * k - 1) 2 - 2 * (d1 / 2)) ∣
         (shiftBi x0 y0 (Fpoly.coeff 1)).leadingCoeff ^ (dp - d0) *
           Polynomial.resultant (shiftBi x0 y0 (Fpoly.coeff 0)) (shiftBi x0 y0 (Fpoly.coeff 1)) d0 d1 := by
@@ -917,7 +817,6 @@ theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY :
         rw [hsplit, mul_assoc] at hdvd_V
         exact (mul_dvd_mul_iff_left (pow_ne_zero d1 Polynomial.X_ne_zero)).mp hdvd_V
       · rw [Nat.sub_eq_zero_of_le (le_of_not_ge hle), pow_zero]; exact one_dvd _
-    -- Identify (shiftBi f1).leadingCoeff = (f1.leadingCoeff).comp (C x0 + X) and shift resultant!
     have hlc_sh : (shiftBi x0 y0 (Fpoly.coeff 1)).leadingCoeff =
         (Fpoly.coeff 1).leadingCoeff.comp (C x0 + X) := by
       rw [Polynomial.leadingCoeff, hsh1_deg]
@@ -939,39 +838,16 @@ theorem kerD1_resY_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY :
     have h2 := X_sub_C_pow_dvd_of_comp_shift x0 _ _ h2s
     rw [add_comm, pow_add]
     exact mul_dvd_mul h1p h2
-
 end KerDResultants
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407SmallAlgPart1
-
--- merged module Binary6407SmallAlgPart2
 section Merged_Binary6407SmallAlgPart2
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Tables 1, 2, 3, and 3-2B: Contiguous Certificate Coverage, Char-2 Resultant & UFD Algebra
-
-Provides:
-1. `decide`-verified contiguous coverage theorems (`exists_t1Cert`, `exists_t2Cert`, `exists_t3Cert`)
-   over `B6407CertsT1`, `B6407CertsT2`, and `B6407CertsT3` (`O(n)` synchronized cover check for T3!).
-2. Multiplicativity of `wdegBi` (`wdegBi_mul`) and exact 2D multiplicity `biMult` (`biMult_mul`,
-   `biMult_even_of_in_F_X2_Y2`).
-3. Resultant shift/cancellation identity (`resultant_add_mul_right_deg`) and char-2 `ker(D)`
-   resultant divisibility theorems:
-   - `kerD1_resY_ord` (Table 1 `v_ker` + `v_pln`),
-   - `kerD2_resY_f0_g_ord` (Table 3 general `v_ker` + `v_pln` and 2B `q, g_1`),
-   - `kerD2_resY_f0_g_2A_ord` (Table 3 Subcase 2A `g = q(X) * g_e(X^2, Y^2)`).
-4. Char-2 `ker(D)` UFD decomposition for `deg_R = 2` (`kerD2_gcd_decomp` and `kerD2_2A_2B_dichotomy`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407SmallAlg
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -979,14 +855,6 @@ open B6401KerDOrders B6401KerD2 B6407IntFarkas B6407IntSmallCerts
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 section KerDResultants
-
-/-- **Table 3 General Local Resultant Divisibility (`kerD2_resY_f0_g_ord`):**
-For `Fpoly ∈ K_{W_F}(2)` with `twOrdGE (localShift F) k`, ANY `g ∈ F[X, Y^2]` (`g = expand 2 gHalf`)
-dividing BOTH `Fpoly.coeff 1` and `Fpoly.coeff 2`, with `dg = g.natDegree` even, `r = biMult x0 y0 g`,
-and `dStar ≥ max (Fpoly.coeff 0).natDegree (max ((Fpoly.coeff 2).natDegree + 2) ((Fpoly.coeff 1).natDegree + 1))`:
-BOTH `v_ker = resOrdWeighted dStar (4*k + 4) (dg / 2) r 2 - 2 * dg` AND
-`v_pln = resOrdExact d0 (2*k - 2) dg r + (dStar - d0) * (r - dg)` divide
-`g.leadingCoeff ^ (dStar - d0) * Polynomial.resultant (Fpoly.coeff 0) g d0 dg`! -/
 theorem kerD2_resY_f0_g_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY : 0 < wY)
     (x0 y0 : F) (f_coord : KerDIdx wY W_F 2 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 2, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k)
@@ -1161,11 +1029,8 @@ theorem kerD2_resY_f0_g_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (
     have h2 := X_sub_C_pow_dvd_of_comp_shift x0 _ _ h2s
     rw [add_comm, pow_add]
     exact mul_dvd_mul h1p h2
-
-/-- Coefficient-wise `X`-derivative on `BiPoly F = (F[X])[Y]`. -/
 noncomputable def dXBi {F : Type*} [CommRing F] (p : BiPoly F) : BiPoly F :=
   ∑ j ∈ p.support, Polynomial.monomial j (p.coeff j).derivative
-
 lemma coeff_dXBi {F : Type*} [CommRing F] (p : BiPoly F) (j : ℕ) :
     (dXBi p).coeff j = (p.coeff j).derivative := by
   unfold dXBi; rw [finset_sum_coeff]
@@ -1176,7 +1041,6 @@ lemma coeff_dXBi {F : Type*} [CommRing F] (p : BiPoly F) (j : ℕ) :
     · intro h; exact absurd hj h
   · rw [Finset.sum_eq_zero, Polynomial.notMem_support_iff.mp hj, map_zero]
     intro k hk; simp [Polynomial.coeff_monomial, show k ≠ j by intro heq; subst heq; exact hj hk]
-
 lemma dXBi_mul {F : Type*} [CommRing F] (p q : BiPoly F) :
     dXBi (p * q) = dXBi p * q + p * dXBi q := by
   rw [Polynomial.ext_iff]; intro j
@@ -1184,7 +1048,6 @@ lemma dXBi_mul {F : Type*} [CommRing F] (p q : BiPoly F) :
     map_sum, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl; intro ⟨a, b⟩ _
   rw [Polynomial.derivative_mul, coeff_dXBi, coeff_dXBi]
-
 lemma dXBi_eq_zero_of_xev {F : Type*} [CommRing F] [CharP F 2] (p : BiPoly F)
     (hxev : ∀ j i, i % 2 = 1 → (p.coeff j).coeff i = 0) : dXBi p = 0 := by
   ext j i
@@ -1199,15 +1062,12 @@ lemma dXBi_eq_zero_of_xev {F : Type*} [CommRing F] [CharP F 2] (p : BiPoly F)
         _ = (2 : F) * (((i + 1) / 2 : ℕ) : F) := by push_cast; rfl
         _ = 0 := by rw [h2F, zero_mul]
     rw [h2, mul_zero]
-
 lemma natDegree_dXBi_le {F : Type*} [CommRing F] (p : BiPoly F) :
     (dXBi p).natDegree ≤ p.natDegree := by
   rw [Polynomial.natDegree_le_iff_coeff_eq_zero]; intro j hj
   rw [coeff_dXBi, Polynomial.coeff_eq_zero_of_natDegree_lt hj, map_zero]
-
 noncomputable def evenPartX {F : Type*} [Semiring F] (p : Polynomial F) : Polynomial F :=
   ∑ i ∈ Finset.range (p.natDegree / 2 + 1), Polynomial.monomial (2 * i) (p.coeff (2 * i))
-
 lemma coeff_evenPartX {F : Type*} [Semiring F] (p : Polynomial F) (n : ℕ) :
     (evenPartX p).coeff n = if n % 2 = 0 then p.coeff n else 0 := by
   unfold evenPartX; rw [finset_sum_coeff]
@@ -1222,7 +1082,6 @@ lemma coeff_evenPartX {F : Type*} [Semiring F] (p : Polynomial F) (n : ℕ) :
       have := Finset.mem_range.mp hk; simp [Polynomial.coeff_monomial, show 2 * k ≠ n by omega]
   · apply Finset.sum_eq_zero; intro k _
     simp [Polynomial.coeff_monomial, show 2 * k ≠ n by omega]
-
 lemma evenPartX_mul_of_xev {F : Type*} [CommRing F] (p q : Polynomial F)
     (hp : ∀ i, i % 2 = 1 → p.coeff i = 0) :
     evenPartX (p * q) = p * evenPartX q := by
@@ -1242,7 +1101,6 @@ lemma evenPartX_mul_of_xev {F : Type*} [CommRing F] (p q : Polynomial F)
     by_cases hb : b % 2 = 0
     · rw [hp a (by omega), zero_mul]
     · rw [if_neg hb, mul_zero]
-
 lemma shiftBi_in_X2_Y2 {F : Type*} [Field F] [CharP F 2] (x0 y0 : F) (p : BiPoly F)
     (hp : ∀ j i, (p.coeff j).coeff i ≠ 0 → i % 2 = 0 ∧ j % 2 = 0) :
     ∀ j i, ((shiftBi x0 y0 p).coeff j).coeff i ≠ 0 → i % 2 = 0 ∧ j % 2 = 0 := by
@@ -1315,19 +1173,12 @@ lemma shiftBi_in_X2_Y2 {F : Type*} [Field F] [CharP F 2] (x0 y0 : F) (p : BiPoly
   have ha2 : a = 2 * (a / 2) := by omega
   rw [hb2, ha2] at hanz
   exact hsh_monom _ (a / 2) (b / 2) j i hanz
-
 lemma shiftBi_zero_zero {F : Type*} [Field F] (p : BiPoly F) :
     shiftBi (0 : F) 0 p = p := by
   unfold shiftBi
   have hcomp : Polynomial.compRingHom (C (0 : F) + X) = RingHom.id (Polynomial F) := by
     ext <;> simp [Polynomial.compRingHom]
   rw [hcomp, Polynomial.map_id, map_zero, map_zero, zero_add, Polynomial.comp_X]
-
-/-- **Table 3 Subcase 2A Local Resultant Divisibility (`kerD2_resY_f0_g_2A_ord`):**
-When `g = C qX * gPrim` with `gPrim ∈ F[X^2, Y^2]` dividing `f1, f2`, let `A0` be the even-`Y` part
-of `Fpoly.coeff 0` (`f0 = expand 2 A0 + Y * expand 2 C0`). Then for any even `dStarEff = 2 * halfDs`
-with `2 * A0.natDegree ≤ dStarEff`, `(Fpoly.coeff 1).natDegree ≤ dStarEff`, and `(Fpoly.coeff 2).natDegree + 2 ≤ dStarEff`:
-`(X - C x0) ^ t3Vrf0Ord 3 g.natDegree dStarEff k (biMult x0 y0 g) ∣ g.leadingCoeff ^ (dStarEff - 2 * A0.natDegree) * Res_Y(expand 2 A0, g)`! -/
 theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ} (hwY : 0 < wY)
     (x0 y0 : F) (f_coord : KerDIdx wY W_F 2 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 2, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k)
@@ -1413,8 +1264,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
     have h1 := pow_dvd_leadingCoeff_of_biMultGE x0 y0 (C qX) 0 rq (Polynomial.natDegree_C qX) (biMultGE_biMult x0 y0 (C qX))
     simp only [Nat.sub_zero, Polynomial.leadingCoeff_C] at h1
     rw [mul_comm, pow_mul]; exact pow_dvd_pow_of_dvd h1 dStarEff
-  -- Shared setup for BOTH Branch 1 and Branch 2:
-  -- Express Fpoly.coeff 0, 1, 2 explicitly from kerDBasisPoly to extract C0 = dXBi(f1) and parities!
   have hf_terms :
       (Fpoly.coeff 0 = ∑ e : KerDIdx wY W_F 2,
         if e.1.1 = 0 ∧ e.1.2.1 = 0 then C (C (f_coord e)) * C (X ^ 2) ^ e.1.2.2.2 * (X ^ 2) ^ e.1.2.2.1
@@ -1468,7 +1317,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
             simp only [Polynomial.coeff_X_mul_zero, Polynomial.coeff_X_mul, Polynomial.coeff_C,
               one_ne_zero, zero_ne_one, show (2:ℕ) ≠ 0 by omega, show (2:ℕ) ≠ 1 by omega, ↓reduceIte,
               add_zero, zero_add])
-  -- Define C0_exp = dXBi (Fpoly.coeff 1) and C1_exp = odd-Y part of Fpoly.coeff 1 = dXBi (Fpoly.coeff 2)!
   set C0_exp : BiPoly F := dXBi (Fpoly.coeff 1)
   have hC0_sum : C0_exp = ∑ e : KerDIdx wY W_F 2,
       if e.1.1 = 0 ∧ e.1.2.1 = 1 then C (C (f_coord e)) * C (X ^ 2) ^ e.1.2.2.2 * (X ^ 2) ^ e.1.2.2.1 else 0 := by
@@ -1577,7 +1425,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
       · rw [Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz <;> [omega; exact absurd rfl henz]
       · simp at henz
     · simp at henz
-  -- Define A0_sh_eff = even-t part of shiftBi x0 y0 (Fpoly.coeff 0)!
   set A0_sh_eff : BiPoly F :=
     shiftBi x0 y0 (Polynomial.expand (Polynomial F) 2 A0) + C (C y0) * shiftBi x0 y0 C0_exp
   have hsh0_split : shiftBi x0 y0 (Fpoly.coeff 0) = A0_sh_eff + X * shiftBi x0 y0 C0_exp := by
@@ -1628,7 +1475,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
     refine (Polynomial.natDegree_add_le _ _).trans (max_le ?_ ?_)
     · exact (hsh_deg_le _).trans (by omega)
     · exact (Polynomial.natDegree_C_mul_le _ _).trans ((hsh_deg_le _).trans hC0_deg)
-  -- Key resultant invariance: Res_t(A0_sh_eff, shiftBi gPrim; dStarEff, dg) = (shiftBi gPrim).lc^(dStarEff - dA) * Res_t(shiftBi(expand 2 A0), shiftBi gPrim; dA, dg)!
   have hres_eff : Polynomial.resultant A0_sh_eff (shiftBi x0 y0 gPrim) dStarEff dg =
       (gPrim.leadingCoeff ^ (dStarEff - dA) *
         Polynomial.resultant (Polynomial.expand (Polynomial F) 2 A0) gPrim dA dg).comp (C x0 + X) := by
@@ -1657,7 +1503,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
     rw [add_comm, pow_add]; apply mul_dvd_mul hqX_dvd
     apply X_sub_C_pow_dvd_of_comp_shift x0 _ _
     rw [← hres_eff]
-    -- Write A0_sh_eff = expand 2 A0_loc and shiftBi gPrim = expand 2 g1!
     obtain ⟨A0_loc, hA0_loc_eq, hA0_loc_deg, hA0_loc_c⟩ :=
       exists_expand2_of_even_Y A0_sh_eff (fun j hj => by ext i; by_contra hnz; have := hA0sh_X2Y2 j i hnz; omega)
     have hgP_sh_X2Y2 := shiftBi_in_X2_Y2 x0 y0 gPrim hgP_X2Y2
@@ -1672,7 +1517,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
     have hg1_ord : weightedOrdGE 2 rre g1 := by
       intro j; rw [hg1_c j]
       simpa only [one_mul] using (biMultGE_iff_weightedOrdGE_one x0 y0 gPrim rre).mp (biMultGE_biMult x0 y0 gPrim) (2 * j)
-    -- Construct A2_loc = evenPartX of the even-t coefficients of shiftBi f2, and prove g1 ∣ A2_loc!
     have hf2_evY : ∀ j, j % 2 = 1 → (Fpoly.coeff 2).coeff j = 0 := by
       intro j hj; rw [hf_terms.2.2, finset_sum_coeff]
       apply Finset.sum_eq_zero; intro e _; split_ifs
@@ -1706,7 +1550,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
       rcases hdvd2 with ⟨h2, hh2⟩
       have hsh2_eq : shiftBi x0 y0 (Fpoly.coeff 2) = shiftBi x0 y0 gPrim * shiftBi x0 y0 h2 := by
         rw [hh2, shiftBi_mul]
-      -- Show shiftBi h2 also has only even Y-powers (since shiftBi gPrim ≠ 0 and shiftBi f2 have only even Y-powers)!
       have hshh2_ev : ∀ j, j % 2 = 1 → (shiftBi x0 y0 h2).coeff j = 0 := by
         by_contra hne; push Not at hne
         let oddS := (shiftBi x0 y0 h2).support.filter fun j => j % 2 = 1
@@ -1773,9 +1616,7 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
       · rw [Finset.sum_eq_zero, Polynomial.notMem_support_iff.mp hb]
         · ext n; rw [coeff_evenPartX]; split_ifs <;> simp
         · intro k hk; simp [Polynomial.coeff_monomial, show k ≠ b by intro heq; subst heq; exact hb hk]
-    -- Prove the EXACT identity Pe = C (X^2) * A0_loc + X * A2_loc directly from hdecomp!
     have hPe_exact : Pe = C (X ^ 2) * A0_loc + X * A2_loc := by
-      -- First prove the char-2 cancellation between odd-Y of f1 and odd-X of f2!
       set C1_exp : BiPoly F := dXBi (Fpoly.coeff 2)
       have hC1_sum : C1_exp = ∑ e : KerDIdx wY W_F 2,
           if e.1.1 = 1 ∧ e.1.2.1 = 1 then C (C (f_coord e)) * C (X ^ 2) ^ e.1.2.2.2 * (X ^ 2) ^ e.1.2.2.1 else 0 := by
@@ -1815,7 +1656,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
           · simp at henz
         · simp at henz
       have hshC1_X2Y2 := shiftBi_in_X2_Y2 x0 y0 C1_exp hC1_X2Y2
-      -- Odd-t part of shiftBi f1 = shiftBi C1_exp, and odd-s part of shiftBi f2 = shiftBi C1_exp!
       have hf1_odd_t : ∀ j i, ((shiftBi x0 y0 (Fpoly.coeff 1)).coeff (2 * j + 1)).coeff i =
           ((shiftBi x0 y0 C1_exp).coeff (2 * j)).coeff i := by
         intro j i
@@ -1903,7 +1743,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
         rw [hXPo, add_zero]
       rw [hRHS_Pe] at hc
       rw [← hc]
-      -- Evaluate LHS at (2 * j, i) vs (C (X^2) * A0_loc + X * A2_loc) at (j, i)!
       have hL1 : ((shiftBi x0 y0 (Fpoly.coeff 0) * C (X ^ 2)).coeff (2 * j)).coeff i =
           ((C (X ^ 2) * A0_loc).coeff j).coeff i := by
         rw [Polynomial.coeff_mul_C, Polynomial.coeff_C_mul, mul_comm _ (X ^ 2), Polynomial.coeff_X_pow_mul',
@@ -1920,7 +1759,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
         · rfl
       rw [Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add, Polynomial.coeff_add,
         Polynomial.coeff_add, Polynomial.coeff_add, hL1]
-      -- Now match (shiftBi f1 * (C X * X) + shiftBi f2 * X^2) at (2*j, i) with (X * A2_loc) at (j, i)!
       cases j with
       | zero =>
           have hz1 : ((shiftBi x0 y0 (Fpoly.coeff 1) * (C X * X)).coeff 0) = 0 := by
@@ -1952,7 +1790,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
             have hi_sub : i - 1 = 2 * m := by omega
             conv_lhs => rw [hi_sub, hi_eq, hf2_odd_s]
             rw [add_assoc, CharTwo.add_self_eq_zero, add_zero, ← hi_eq]
-    -- Now Pe = C (X^2) * A0_loc + X * A2_loc with g1 ∣ A2_loc! Compute Res_V(Pe, g1; dStarEff/2, dg/2)!
     rcases hg1_dvd_A2 with ⟨q2_loc, hq2_loc⟩
     have hPe_mod : Pe = C (X ^ 2) * A0_loc + (X * q2_loc) * g1 := by
       rw [hPe_exact, hq2_loc]; ring
@@ -1979,7 +1816,6 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
         Polynomial.resultant Pe g1 (dStarEff / 2) (dg / 2) :=
       pow_dvd_resultant_of_weighted_ord X Pe g1 (dStarEff / 2) (2 * k + 2) (dg / 2) rre 2
         hPe_d (le_of_eq hg1_deg) hPe_ord hg1_ord
-    -- Square BOTH sides and apply resultant_expand2_even!
     have hdvd_sq : X ^ (2 * resOrdWeighted (dStarEff / 2) (2 * k + 2) (dg / 2) rre 2) ∣
         X ^ (2 * dg) * Polynomial.resultant A0_sh_eff (shiftBi x0 y0 gPrim) dStarEff dg := by
       have hsq := pow_dvd_pow_of_dvd hdvd_V 2
@@ -2047,47 +1883,19 @@ theorem kerD2_resY_f0_g_2A_ord {F : Type*} [Field F] [CharP F 2] {wY W_F k : ℕ
     · have h2 := pow_dvd_resultant_of_biMultGE (0 : F) 0 A0_sh_eff (shiftBi x0 y0 gPrim) d0' (2 * k - 2) dg rre
         hA0sh_bm hgPsh_bm le_rfl (le_of_eq hshg_deg)
       rwa [shiftBi_zero_zero, shiftBi_zero_zero] at h2
-
 end KerDResultants
-
-/-! ### Part 4: Char-2 `ker(D)` PDE Parity, Primitive GCD Decomposition & `2A`/`2B` Dichotomy -/
-
 section KerD2UFD
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 end KerD2UFD
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407SmallAlgPart2
-
--- merged module Binary6407SmallAlgPart3
 section Merged_Binary6407SmallAlgPart3
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Tables 1, 2, 3, and 3-2B: Contiguous Certificate Coverage, Char-2 Resultant & UFD Algebra
-
-Provides:
-1. `decide`-verified contiguous coverage theorems (`exists_t1Cert`, `exists_t2Cert`, `exists_t3Cert`)
-   over `B6407CertsT1`, `B6407CertsT2`, and `B6407CertsT3` (`O(n)` synchronized cover check for T3!).
-2. Multiplicativity of `wdegBi` (`wdegBi_mul`) and exact 2D multiplicity `biMult` (`biMult_mul`,
-   `biMult_even_of_in_F_X2_Y2`).
-3. Resultant shift/cancellation identity (`resultant_add_mul_right_deg`) and char-2 `ker(D)`
-   resultant divisibility theorems:
-   - `kerD1_resY_ord` (Table 1 `v_ker` + `v_pln`),
-   - `kerD2_resY_f0_g_ord` (Table 3 general `v_ker` + `v_pln` and 2B `q, g_1`),
-   - `kerD2_resY_f0_g_2A_ord` (Table 3 Subcase 2A `g = q(X) * g_e(X^2, Y^2)`).
-4. Char-2 `ker(D)` UFD decomposition for `deg_R = 2` (`kerD2_gcd_decomp` and `kerD2_2A_2B_dichotomy`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407SmallAlg
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -2096,7 +1904,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 section KerD2UFD
 variable {F : Type*} [Field F] [CharP F 2]
-
 lemma deriv_eq_zero_iff_even_coeffs {A : Type*} [CommRing A] [CharP A 2] (p : Polynomial A) :
     p.derivative = 0 ↔ ∀ j, j % 2 = 1 → p.coeff j = 0 := by
   constructor
@@ -2117,7 +1924,6 @@ lemma deriv_eq_zero_iff_even_coeffs {A : Type*} [CommRing A] [CharP A 2] (p : Po
         have : n + 1 = 2 * ((n + 1) / 2) := by omega
         rw [this, Nat.cast_mul, Nat.cast_ofNat, CharTwo.two_eq_zero, zero_mul]
       rw [hev, mul_zero]
-
 lemma natDegree_even_of_deriv_eq_zero {A : Type*} [CommRing A] [CharP A 2] {p : Polynomial A}
     (hp : p.derivative = 0) : p.natDegree % 2 = 0 := by
   by_cases h0 : p = 0
@@ -2126,7 +1932,6 @@ lemma natDegree_even_of_deriv_eq_zero {A : Type*} [CommRing A] [CharP A 2] {p : 
     have hodd : p.natDegree % 2 = 1 := by omega
     have hz := (deriv_eq_zero_iff_even_coeffs p).mp hp p.natDegree hodd
     exact Polynomial.leadingCoeff_ne_zero.mpr h0 hz
-
 lemma dXBi_eq_zero_iff_even_X (g : BiPoly F) :
     B6401ContactKerD.dXBi g = 0 ↔ ∀ j i, i % 2 = 1 → (g.coeff j).coeff i = 0 := by
   constructor
@@ -2138,26 +1943,20 @@ lemma dXBi_eq_zero_iff_even_X (g : BiPoly F) :
   · intro h; rw [Polynomial.ext_iff]; intro j
     rw [B6401ContactKerD.coeff_dXBi, Polynomial.coeff_zero]
     exact (deriv_eq_zero_iff_even_coeffs (g.coeff j)).mpr (h j)
-
 lemma dXBi_sq (g : BiPoly F) : B6401ContactKerD.dXBi (g ^ 2) = 0 := by
   rw [sq, B6401ContactKerD.dXBi_mul, mul_comm g (B6401ContactKerD.dXBi g), CharTwo.add_self_eq_zero]
-
 lemma dXBi_pow_two_mul (g : BiPoly F) (k : ℕ) : B6401ContactKerD.dXBi (g ^ (2 * k)) = 0 := by
   rw [mul_comm, pow_mul]; exact dXBi_sq (g ^ k)
-
 lemma dXBi_C (p : Polynomial F) : B6401ContactKerD.dXBi (C p) = C p.derivative := by
   rw [Polynomial.ext_iff]; intro j
   rw [B6401ContactKerD.coeff_dXBi, Polynomial.coeff_C, Polynomial.coeff_C]
   split_ifs <;> simp
-
 lemma natDegree_contact_dXBi_le (g : BiPoly F) : (B6401ContactKerD.dXBi g).natDegree ≤ g.natDegree := by
   rw [Polynomial.natDegree_le_iff_coeff_eq_zero]; intro j hj
   rw [B6401ContactKerD.coeff_dXBi, Polynomial.coeff_eq_zero_of_natDegree_lt hj, Polynomial.derivative_zero]
-
 lemma deriv_pow_two_mul {A : Type*} [CommRing A] [CharP A 2] (p : Polynomial A) (k : ℕ) :
     (p ^ (2 * k)).derivative = 0 := by
   rw [mul_comm, pow_mul, sq, Polynomial.derivative_mul, mul_comm (p ^ k) _, CharTwo.add_self_eq_zero]
-
 lemma natDegree_le_or_even_of_deriv_eq_dXBi (f g : BiPoly F) (h : f.derivative = B6401ContactKerD.dXBi g) :
     f.natDegree ≤ g.natDegree + 1 ∨ f.natDegree % 2 = 0 := by
   by_cases hev : f.natDegree % 2 = 0
@@ -2178,8 +1977,6 @@ lemma natDegree_le_or_even_of_deriv_eq_dXBi (f g : BiPoly F) (h : f.derivative =
     have hle1 : f.natDegree - 1 ≤ (f.derivative).natDegree := Polynomial.le_natDegree_of_ne_zero hcoeff
     have hle2 : (f.derivative).natDegree ≤ g.natDegree := by rw [h]; exact natDegree_contact_dXBi_le g
     omega
-
-/-- **Char-2 `ker(D)` PDE & Parity Facts (`deg_R = 1`):** -/
 theorem kerD1_pde_facts {Fpoly : ContactPoly F} (hker : contactDeriv Fpoly = 0) (hdeg : Fpoly.natDegree ≤ 1) :
     (Fpoly.coeff 1).derivative = 0 ∧
     (Fpoly.coeff 1).natDegree % 2 = 0 ∧
@@ -2201,8 +1998,6 @@ theorem kerD1_pde_facts {Fpoly : ContactPoly F} (hker : contactDeriv Fpoly = 0) 
     exact h
   exact ⟨hc2, natDegree_even_of_deriv_eq_zero hc2, hf0d,
     natDegree_le_or_even_of_deriv_eq_dXBi _ _ hf0d⟩
-
-/-- **Char-2 `ker(D)` PDE & Parity Facts (`deg_R = 2`):** -/
 theorem kerD2_pde_facts {Fpoly : ContactPoly F} (hker : contactDeriv Fpoly = 0) (hdeg : Fpoly.natDegree ≤ 2) :
     (Fpoly.coeff 2).derivative = 0 ∧
     (Fpoly.coeff 2).natDegree % 2 = 0 ∧
@@ -2233,20 +2028,15 @@ theorem kerD2_pde_facts {Fpoly : ContactPoly F} (hker : contactDeriv Fpoly = 0) 
   exact ⟨hc3, natDegree_even_of_deriv_eq_zero hc3, hf1d,
     natDegree_le_or_even_of_deriv_eq_dXBi _ _ hf1d, hf0d,
     natDegree_le_or_even_of_deriv_eq_dXBi _ _ hf0d⟩
-
 lemma natDegree_pos_of_irred {K : Type*} [Field K] {p : K[X]} (hp : Irreducible p) :
     0 < p.natDegree :=
   Nat.pos_of_ne_zero fun h0 => hp.not_isUnit
     (Polynomial.isUnit_iff_degree_eq_zero.mpr (by rw [Polynomial.degree_eq_natDegree hp.ne_zero, h0]; rfl))
-
 open scoped Classical in
 lemma isPrimitive_pow_bi {p : BiPoly F} (hp : p.IsPrimitive) :
     ∀ n : ℕ, (p ^ n).IsPrimitive
   | 0 => by rw [pow_zero]; exact Polynomial.isPrimitive_one
   | n + 1 => by rw [pow_succ]; exact (isPrimitive_pow_bi hp n).mul hp
-
-/-- Over ANY char-2 field `K`, if `g.derivative ≠ 0`, then `g` has an irreducible factor `p`
-with `p.derivative ≠ 0` appearing to an ODD exact multiplicity `2k + 1`! -/
 lemma exists_odd_irred_of_deriv_ne_zero {K : Type*} [Field K] [CharP K 2] :
     ∀ n : ℕ, ∀ g : K[X], g.natDegree ≤ n → g.derivative ≠ 0 →
       ∃ (p r : K[X]) (k : ℕ), Irreducible p ∧ p.derivative ≠ 0 ∧ g = p ^ (2 * k + 1) * r ∧ ¬ p ∣ r := by
@@ -2265,7 +2055,6 @@ lemma exists_odd_irred_of_deriv_ne_zero {K : Type*} [Field K] [CharP K 2] :
     obtain ⟨p, hp_irr, hp_dvd⟩ := WfDvdMonoid.exists_irreducible_factor hgn_nu hg0
     have hp_prime : Prime p := UniqueFactorizationMonoid.irreducible_iff_prime.mp hp_irr
     have hp_pos : 0 < p.natDegree := natDegree_pos_of_irred hp_irr
-    -- Extract maximal power m ≥ 1 of p dividing g!
     have hex_max : ∃ m : ℕ, 1 ≤ m ∧ p ^ m ∣ g ∧ ¬ p ^ (m + 1) ∣ g := by
       have hfin : ∃ m : ℕ, ¬ p ^ (m + 1) ∣ g := by
         refine ⟨g.natDegree, fun hd => ?_⟩
@@ -2311,16 +2100,12 @@ lemma exists_odd_irred_of_deriv_ne_zero {K : Type*} [Field K] [CharP K 2] :
       have hndvd_prod : ¬ p' ∣ p ^ m * r' := fun h =>
         (hp'_prime.dvd_or_dvd h).elim hndvd_pm hp'_ndvd
       exact ⟨p', p ^ m * r', k', hp'_irr, hp'_d, by rw [hr_eq, hr'_eq]; ring, hndvd_prod⟩
-
-/-- Pull any nonzero `pK : (RatFunc F)[X]` back to a primitive polynomial `p : BiPoly F`
-whose image in `(RatFunc F)[X]` is associated to `pK`! -/
 lemma exists_prim_associated_ratFunc (pK : Polynomial (RatFunc F)) (hpK : pK ≠ 0) :
     ∃ p : BiPoly F, p.IsPrimitive ∧ p ≠ 0 ∧ p.natDegree = pK.natDegree ∧
       Associated (p.map (algebraMap (Polynomial F) (RatFunc F))) pK := by
   classical
   let ι : Polynomial F →+* RatFunc F := algebraMap (Polynomial F) (RatFunc F)
   have hι : Function.Injective ι := IsFractionRing.injective (Polynomial F) (RatFunc F)
-  -- Clear denominators of all coefficients j ≤ pK.natDegree!
   have hclear : ∀ j : ℕ, ∃ (n d : Polynomial F), d ≠ 0 ∧ pK.coeff j * ι d = ι n := by
     intro j
     obtain ⟨⟨n, d⟩, hd⟩ := IsLocalization.surj (nonZeroDivisors (Polynomial F)) (pK.coeff j)
@@ -2376,9 +2161,6 @@ lemma exists_prim_associated_ratFunc (pK : Polynomial (RatFunc F)) (hpK : pK ≠
       Polynomial.natDegree_C_mul (mul_ne_zero (inv_ne_zero hcont_ι) hD_ι)] at h1
     exact h1
   · rw [hp_map, ← hu_eq, mul_comm (↑u : Polynomial (RatFunc F)) pK, mul_assoc, Units.mul_inv, mul_one]
-
-/-- Exact even multiplicity of any primitive irreducible `p : BiPoly F` (`p.derivative ≠ 0`) in
-a nonzero `f : BiPoly F` with `f.derivative = 0`! -/
 lemma even_max_pow_of_deriv_eq_zero {p f : BiPoly F}
     (hp_prim : p.IsPrimitive) (hp_irrK : Irreducible (p.map (algebraMap (Polynomial F) (RatFunc F))))
     (hp_d : p.derivative ≠ 0) (hf0 : f ≠ 0) (hf_d : f.derivative = 0)
@@ -2408,7 +2190,6 @@ lemma even_max_pow_of_deriv_eq_zero {p f : BiPoly F}
     have := congrArg (· + p * r.derivative) hzero
     rw [zero_add, add_assoc, CharTwo.add_self_eq_zero, add_zero] at this
     exact this
-  -- Lift divisibility to (RatFunc F)[X] where p.map ι is prime!
   have hp_dvdK : p.map ι ∣ (p.derivative).map ι * r.map ι := by
     rcases hp_dvd_prod with ⟨q, hq⟩
     exact ⟨q.map ι, by rw [← Polynomial.map_mul, hq, Polynomial.map_mul]⟩
@@ -2421,14 +2202,6 @@ lemma even_max_pow_of_deriv_eq_zero {p f : BiPoly F}
       hp_d (by rw [Polynomial.eq_C_of_natDegree_eq_zero h0, Polynomial.derivative_C]))
     omega
   · exact hndvd (hp_prim.dvd_of_fraction_map_dvd_fraction_map hdvd_r)
-
-/-- **Master Char-2 `ker(D)` `deg_R = 2` Primitive GCD Decomposition (`kerD2_gcd_decomp`):**
-For ANY `Fpoly ∈ ker(D)` of `deg_R = 2` (`f1 ≠ 0, f2 ≠ 0`) over ANY `[Field F] [CharP F 2]`:
-extracts `qX : F[X]`, `gPrim, h1, h2 : BiPoly F` with:
-- `g = C qX * gPrim`, `f1 = g * h1`, `f2 = g * h2`,
-- `gPrim.IsPrimitive`, `IsRelPrime (h1.map ι) (h2.map ι)`,
-- `gPrim.derivative = 0`, `g.derivative = 0`, `h2.derivative = 0`, `g.natDegree % 2 = 0`,
-- `gPrim ∣ dXBi gPrim * h2`! -/
 theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
     (hker : contactDeriv Fpoly = 0) (hdeg : Fpoly.natDegree ≤ 2)
     (hf1_ne : Fpoly.coeff 1 ≠ 0) (hf2_ne : Fpoly.coeff 2 ≠ 0) :
@@ -2467,7 +2240,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
   rcases hgP_dvd2 with ⟨h2_raw, hh2_raw⟩
   have hh1r_ne : h1_raw ≠ 0 := fun h0 => hf1_ne (by rw [hh1_raw, h0, mul_zero])
   have hh2r_ne : h2_raw ≠ 0 := fun h0 => hf2_ne (by rw [hh2_raw, h0, mul_zero])
-  -- Factor out common X-content qX = gcd(h1_raw.content, h2_raw.content)!
   let qX : Polynomial F := EuclideanDomain.gcd h1_raw.content h2_raw.content
   have hqX_ne : qX ≠ 0 := fun h0 =>
     (Polynomial.content_eq_zero_iff.not.mpr hh2r_ne) (EuclideanDomain.gcd_eq_zero_iff.mp h0).2
@@ -2481,7 +2253,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
   have hf2_fac : f2 = C qX * gPrim * h2 := by rw [hh2_raw, hh2]; ring
   have hh1_ne : h1 ≠ 0 := fun h0 => hf1_ne (by rw [hf1_fac, h0, mul_zero])
   have hh2_ne : h2 ≠ 0 := fun h0 => hf2_ne (by rw [hf2_fac, h0, mul_zero])
-  -- Prove IsRelPrime (h1.map ι) (h2.map ι) in (RatFunc F)[X]!
   have hrel : IsRelPrime (h1.map ι) (h2.map ι) := by
     intro d hd1 hd2
     have hqι : ι qX ≠ 0 := fun h => hqX_ne (hι (by rwa [map_zero]))
@@ -2502,7 +2273,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
         _ = gPrim.map ι := hw.symm
         _ = gPrim.map ι * 1 := (mul_one _).symm)
     exact isUnit_iff_exists_inv.mpr ⟨w, hdw⟩
-  -- Prove gPrim.derivative = 0 using exists_odd_irred_of_deriv_ne_zero + ker(D) PDE!
   have hgP_d : gPrim.derivative = 0 := by
     by_contra hgd
     have hgPK_d : (gPrim.map ι).derivative ≠ 0 := by
@@ -2519,7 +2289,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
         rw [Polynomial.eq_C_of_natDegree_eq_zero hdu, Polynomial.derivative_C]
       rw [← hu, Polynomial.derivative_mul, Polynomial.derivative_map, h0, Polynomial.map_zero, hu_c]
       simp
-    -- Extract exact max power of p dividing f2 (must be EVEN = 2 * k2)!
     have hex_max : ∀ (q : BiPoly F), q ≠ 0 → ∃ m r, q = p ^ m * r ∧ ¬ p ∣ r := by
       intro q hq0
       have hp_pos : 0 < p.natDegree := by rw [hp_deg]; exact natDegree_pos_of_irred hpK_irr
@@ -2540,7 +2309,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
     obtain ⟨e2, q2, hf2_p, hp_ndvd_q2⟩ := hex_max f2 hf2_ne
     have he2_ev : e2 % 2 = 0 := even_max_pow_of_deriv_eq_zero hp_prim hp_irrK hp_d hf2_ne hf2_d e2 q2 hf2_p hp_ndvd_q2
     obtain ⟨e1, q1, hf1_p, hp_ndvd_q1⟩ := hex_max f1 hf1_ne
-    -- Show min(e1, e2) = 2*k + 1!
     have hp_dvd_gP : p ^ (2 * k + 1) ∣ gPrim := by
       refine (isPrimitive_pow_bi hp_prim (2 * k + 1)).dvd_of_fraction_map_dvd_fraction_map (K := RatFunc F) ?_
       rw [Polynomial.map_pow, hgK_fac]
@@ -2568,7 +2336,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
         exact hnd ⟨s, mul_left_cancel₀ (pow_ne_zero _ hp_ne) h1⟩
       exact ⟨hle_of f1 q1 e1 hf1_p hp_ndvd_q1 (hp_dvd_gP.trans (by rw [hf1_fac]; exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _)),
              hle_of f2 q2 e2 hf2_p hp_ndvd_q2 (hp_dvd_gP.trans (by rw [hf2_fac]; exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _))⟩
-    -- Since gPrim is associated to gcd(f1, f2) in K[Y], we cannot have BOTH 2*k+2 ≤ e1 and 2*k+2 ≤ e2!
     have he1_eq : e1 = 2 * k + 1 := by
       by_contra hne
       have h1 : 2 * k + 2 ≤ e1 := by omega
@@ -2581,7 +2348,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
           dsimp [f1K]; rw [hf1_p, Polynomial.map_mul, Polynomial.map_pow]; exact dvd_mul_right _ _)
       · exact (pow_dvd_pow _ h2).trans (by
           dsimp [f2K]; rw [hf2_p, Polynomial.map_mul, Polynomial.map_pow]; exact dvd_mul_right _ _)
-    -- Now e2 = 2 * (e2/2) ≥ 2*k + 2, so p^(2*k+2) ∣ dXBi f2 = f1.derivative, contradicting e1 = 2*k+1!
     have he2_ge : 2 * k + 1 ≤ e2 := hmin_ge.2
     have hpdvd_dXf2 : p ^ e2 ∣ B6401ContactKerD.dXBi f2 := by
       rw [hf2_p, B6401ContactKerD.dXBi_mul, show e2 = 2 * (e2 / 2) by omega, dXBi_pow_two_mul, zero_mul, zero_add]
@@ -2620,7 +2386,6 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
     have hd := congrArg Polynomial.derivative hf2_fac
     rw [hf2_d, Polynomial.derivative_mul, hg_d, zero_mul, zero_add] at hd
     exact (mul_eq_zero.mp hd.symm).resolve_left (mul_ne_zero (Polynomial.C_ne_zero.mpr hqX_ne) hgP_ne)
-  -- Finally prove gPrim ∣ dXBi gPrim * h2 from f1.derivative = dXBi f2!
   have hdvd_dX : gPrim ∣ B6401ContactKerD.dXBi gPrim * h2 := by
     have heq : (C qX * gPrim) * h1.derivative =
         (C qX.derivative * gPrim + C qX * B6401ContactKerD.dXBi gPrim) * h2 +
@@ -2656,39 +2421,16 @@ theorem kerD2_gcd_decomp {Fpoly : ContactPoly F}
   exact ⟨qX, gPrim, h1, h2, hqX_ne, hgP_prim, hgP_ne, hh1_ne, hh2_ne,
     hf1_fac, hf2_fac, hrel, hgP_d, hg_d, hh2_d, Polynomial.natDegree_C_mul hqX_ne,
     natDegree_even_of_deriv_eq_zero hgP_d, hdvd_dX⟩
-
 end KerD2UFD
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407SmallAlgPart3
-
--- merged module Binary6407SmallAlg
 section Merged_Binary6407SmallAlg
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Tables 1, 2, 3, and 3-2B: Contiguous Certificate Coverage, Char-2 Resultant & UFD Algebra
-
-Provides:
-1. `decide`-verified contiguous coverage theorems (`exists_t1Cert`, `exists_t2Cert`, `exists_t3Cert`)
-   over `B6407CertsT1`, `B6407CertsT2`, and `B6407CertsT3` (`O(n)` synchronized cover check for T3!).
-2. Multiplicativity of `wdegBi` (`wdegBi_mul`) and exact 2D multiplicity `biMult` (`biMult_mul`,
-   `biMult_even_of_in_F_X2_Y2`).
-3. Resultant shift/cancellation identity (`resultant_add_mul_right_deg`) and char-2 `ker(D)`
-   resultant divisibility theorems:
-   - `kerD1_resY_ord` (Table 1 `v_ker` + `v_pln`),
-   - `kerD2_resY_f0_g_ord` (Table 3 general `v_ker` + `v_pln` and 2B `q, g_1`),
-   - `kerD2_resY_f0_g_2A_ord` (Table 3 Subcase 2A `g = q(X) * g_e(X^2, Y^2)`).
-4. Char-2 `ker(D)` UFD decomposition for `deg_R = 2` (`kerD2_gcd_decomp` and `kerD2_2A_2B_dichotomy`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407SmallAlg
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -2697,8 +2439,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 section KerD2UFD
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- Helper: if `gPrim ∣ dXBi gPrim` in `BiPoly F` (`gPrim ≠ 0`), then `dXBi gPrim = 0`! -/
 lemma dXBi_eq_zero_of_dvd_dXBi {gPrim : BiPoly F} (hg : gPrim ≠ 0)
     (hdvd : gPrim ∣ B6401ContactKerD.dXBi gPrim) : B6401ContactKerD.dXBi gPrim = 0 := by
   classical
@@ -2711,7 +2451,6 @@ lemma dXBi_eq_zero_of_dvd_dXBi {gPrim : BiPoly F} (hg : gPrim ≠ 0)
       rw [hc, Polynomial.natDegree_mul hg hc0] at h1; omega
     have hcC : c = C (c.coeff 0) := Polynomial.eq_C_of_natDegree_eq_zero hc_deg
     have hc0_ne : c.coeff 0 ≠ 0 := fun h => hc0 (by rw [hcC, h, map_zero])
-    -- Pick j0 ∈ gPrim.support maximizing (gPrim.coeff j).natDegree!
     have hsupp : gPrim.support.Nonempty := Polynomial.support_nonempty.mpr hg
     obtain ⟨j0, hj0_mem, hj0_max⟩ := Finset.exists_max_image gPrim.support (fun j => (gPrim.coeff j).natDegree) hsupp
     have hj0_ne : gPrim.coeff j0 ≠ 0 := Polynomial.mem_support_iff.mp hj0_mem
@@ -2723,13 +2462,6 @@ lemma dXBi_eq_zero_of_dvd_dXBi {gPrim : BiPoly F} (hg : gPrim ≠ 0)
       hderiv_ne (by rw [Polynomial.eq_C_of_natDegree_eq_zero h0, Polynomial.derivative_C]))
     rw [hcoeff, Polynomial.natDegree_mul hj0_ne hc0_ne] at hlt
     omega
-
-/-- **Table 3 Subcase `2A` / `2B` Dichotomy (`kerD2_2A_2B_dichotomy`):**
-1. For `h2.natDegree = 0` (`(8, 8, 10, 11)`): ALWAYS Subcase `2A` (`gPrim ∈ F[X^2, Y^2]`)!
-2. For `gPrim.natDegree = 6, h2.natDegree = 2` (`(8, 6, 10, 11)`):
-   EITHER Subcase `2A` (`gPrim ∈ F[X^2, Y^2]`)
-   OR Subcase `2B` (`∃ uX q g1`, `h2 = C uX * q`, `gPrim = q * g1`, `q, g1 ∈ F[X, Y^2]`,
-   `q.natDegree = 2`, `g1.natDegree = 4`, `IsRelPrime (h1.map ι) (q.map ι)`)! -/
 theorem kerD2_2A_2B_dichotomy {gPrim h1 h2 : BiPoly F}
     (hgP_prim : gPrim.IsPrimitive) (hgP_ne : gPrim ≠ 0) (hh1_ne : h1 ≠ 0) (hh2_ne : h2 ≠ 0)
     (hgP_d : gPrim.derivative = 0) (hh2_d : h2.derivative = 0)
@@ -2782,8 +2514,6 @@ theorem kerD2_2A_2B_dichotomy {gPrim h1 h2 : BiPoly F}
       hq_prim.dvd_of_fraction_map_dvd_fraction_map (hq_assoc.dvd.trans (EuclideanDomain.gcd_dvd_left _ _))
     have hq_dvd_h2 : q ∣ h2 :=
       hq_prim.dvd_of_fraction_map_dvd_fraction_map (hq_assoc.dvd.trans (EuclideanDomain.gcd_dvd_right _ _))
-    -- Prove q.derivative = 0 (since both gPrim.derivative = 0 and h2.derivative = 0, every irreducible
-    -- with p.derivative ≠ 0 has even multiplicity in BOTH gPrim and h2, hence in q = gcd!)
     have hq_d : q.derivative = 0 := by
       by_contra hqd
       have hqK_d : (q.map ι).derivative ≠ 0 := by
@@ -2885,56 +2615,24 @@ theorem kerD2_2A_2B_dichotomy {gPrim h1 h2 : BiPoly F}
         exact hrel hd1 (hdq.trans (by rw [hu_eq, Polynomial.map_mul]; exact dvd_mul_right _ _))
       exact ⟨uPoly.coeff 0, q, g1, huX_ne, hq_prim, hq_ne, hg1_ne, hq2, hg1_deg, hq_d, hg1_d,
         by conv_lhs => rw [hu_eq, huC, mul_comm], hg1_eq, hrel_q⟩
-
 end KerD2UFD
-
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407SmallAlg
-
--- merged module Binary6407QuotBridgePart0
 section Merged_Binary6407QuotBridgePart0
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
-
-/-!
-# Quotient-Surplus Bridge, `W < W_F` Handling, and Unified Cap Dispatch (`B6407QuotBridge`)
-
-Connects ANY strict quotient-interpolation surplus
-`(δNum / δDen) < B6407SharpQuotient.vquotLbQ d m s (W_F / wY) - (∑ i, rankDiffQ d m s (k i)) / N`
-(including the case `W = 2 * A * m - 1 < W_F` which occurs at `m = 8` for high `W_F`)
-directly to:
-1. `exists_quotient_contact_interpolant_wtd_any`: weighted denominator-free quotient interpolation
-   for ALL `W_F : ℕ` (both `W_F ≤ W` and `W < W_F`).
-2. `choose_DZ'_surplus`: optimal `D_Z'` achieving both the exact integer surplus inequality and
-   `checkCapWitness_sound`'s `hDZ'_le` upper bound.
-3. `card_le_of_quotient_surplus`: unified cap bound `(S.card : ℚ) ≤ w.c1Bkt * D_ZF + w.c0Bkt`
-   for both `useP64 = false` (`d ∈ {1, 2}`) and `useP64 = true` (`d = 1, q₀ ∈ {1, 2}`).
-4. `card_le_of_degZ_zero_surplus`: exact scalar root-count corollary (`dy = D_ZF = D_Z' = 0`)
-   for `ScalarListBound`.
-5. `t4a_hi1_no_p64` / `t4b1_hi1_no_p64` / `t4b2_hi1_no_p64`: kernel-`decide` proofs that no
-   Table 4 bucket with `hiGNum = hiGDen` sets `useP64 = true`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407QuotBridge
 set_option maxRecDepth 6000
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6407FarkasVerifier
 open B6407HybridP64 B6407IntFarkas B6401ResLineOrd
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Exact `W < W_F` Dimension Bounds (`varsKerDExact_zero_W`, `vquotLbQ_le_exact_any`) -/
-
-/-- For `wY ≥ 2`, the space `K_0(s)` contains only constants (`(0, 0, 0, 0)`), so `varsKerDExact wY 0 s = 1`. -/
 theorem varsKerDExact_zero_W (wY s : ℕ) (hwY : 2 ≤ wY) : varsKerDExact wY 0 s = 1 := by
   unfold varsKerDExact
   rw [Finset.sum_eq_single 0]
@@ -2959,9 +2657,6 @@ theorem varsKerDExact_zero_W (wY s : ℕ) (hwY : 2 ≤ wY) : varsKerDExact wY 0 
     · rfl
     · rfl
   · intro h; exact absurd (Finset.mem_range.mpr (Nat.succ_pos s)) h
-
-/-- `varsKerDUpperQ wY W_q s ≥ 1` for EVERY `W_q : ℚ` (even negative `W_q`!), because the
-`(k = 0, r = 0)` summand is `≥ 1` and every other summand is `≥ 0`. -/
 theorem one_le_varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) (hwY : 0 < wY) :
     (1 : ℚ) ≤ varsKerDUpperQ wY W_q s := by
   have hwQ : (0 : ℚ) < (wY : ℚ) := by exact_mod_cast hwY
@@ -3004,8 +2699,6 @@ theorem one_le_varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) (hwY : 0 < wY) :
           linarith
       _ ≤ _ := Finset.single_le_sum (fun r _ => hterm_nn 0 r) hr0_mem
   exact h0_ge.trans (Finset.single_le_sum (fun k _ => Finset.sum_nonneg fun r _ => hterm_nn k r) h0_mem)
-
-/-- Monotonicity of `varsKerDExact` in `W`. -/
 theorem varsKerDExact_mono_W (wY s : ℕ) (hwY : 0 < wY) {W1 W2 : ℕ} (h : W1 ≤ W2) :
     varsKerDExact wY W1 s ≤ varsKerDExact wY W2 s := by
   rw [← card_kerDIdxFinset wY W1 s hwY, ← card_kerDIdxFinset wY W2 s hwY]
@@ -3013,8 +2706,6 @@ theorem varsKerDExact_mono_W (wY s : ℕ) (hwY : 0 < wY) {W1 W2 : ℕ} (h : W1 �
   intro ⟨k, r, b, a⟩ he
   have hm := (mem_kerDIdxFinset_iff wY W1 s hwY k r b a).mp he
   exact (mem_kerDIdxFinset_iff wY W2 s hwY k r b a).mpr ⟨hm.1, hm.2.1, hm.2.2.trans h⟩
-
-/-- Unconditional `vquotLbQ_le_exact_any` — removes the `W_F ≤ 2 * A * m - 1` restriction! -/
 theorem vquotLbQ_le_exact_any (d m s W_F : ℕ) (hm : 0 < m)
     {c : ℚ} (hc : c * (wY : ℚ) ≤ (W_F : ℚ)) :
     B6407SharpQuotient.vquotLbQ d m s c ≤
@@ -3044,9 +2735,6 @@ theorem vquotLbQ_le_exact_any (d m s W_F : ℕ) (hm : 0 < m)
       apply div_le_div_of_nonneg_right _ hNm2.le
       rw [Nat.cast_sub hv_ge1,Nat.cast_one]
       linarith only [h1_le]
-
-/-- Since `(0, 0, 0, 0) ∈ kerDIdxFinset wY W s` contributes `0` to `yWeightSum` and every other
-basis element has `2 * b + r ≤ W / wY`, we get `yWeightSum wY W s ≤ (varsKerDExact wY W s - 1) * (W / wY)`! -/
 theorem yWeightSum_le_pred_mul (wY W s : ℕ) (hwY : 0 < wY) :
     yWeightSum wY W s ≤ (varsKerDExact wY W s - 1) * (W / wY) := by
   unfold yWeightSum
@@ -3064,12 +2752,6 @@ theorem yWeightSum_le_pred_mul (wY W s : ℕ) (hwY : 0 < wY) :
         rw [Finset.sum_const, smul_eq_mul]
     _ = (varsKerDExact wY W s - 1) * (W / wY) := by
         rw [Finset.card_erase_of_mem h0_mem, card_kerDIdxFinset wY W s hwY]
-
-/-! ### Part 2: `W < W_F` Weighted Quotient Interpolation & Unified `exists_quotient_contact_interpolant_wtd_any` -/
-
-/-- Weighted denominator-free 4-variable quotient interpolation in the `W < W_F` regime:
-since `wdeg wY G ≤ W < W_F = wdeg wY F`, `F ∤ G` is automatic from `wdeg_mul` with NO quotient
-complement `I0` needed (using all `varsKerDExact wY W s` variables)! -/
 theorem exists_quotient_contact_interpolant_wtd_lt {F ι : Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
     (x : ι ↪ F) (y : ι → Polynomial F) {dy wY W_F d D_ZF m s W D_Z' : ℕ}
     (hwY : 2 ≤ wY) (hd : d ≤ s) (hW : W < W_F) (hDZ : D_ZF ≤ D_Z')
@@ -3497,52 +3179,23 @@ theorem exists_quotient_contact_interpolant_wtd_lt {F ι : Type*} [Field F] [Cha
             · exact absurd rfl hnz
           · simp only [h01, ↓reduceIte] at hnz; exact absurd rfl hnz
     nlinarith only [hWlt, hAz, hle_deg, hE_deg]
-
 end B6407QuotBridge
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407QuotBridgePart0
-
--- merged module Binary6407QuotBridge
 section Merged_Binary6407QuotBridge
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
-
-/-!
-# Quotient-Surplus Bridge, `W < W_F` Handling, and Unified Cap Dispatch (`B6407QuotBridge`)
-
-Connects ANY strict quotient-interpolation surplus
-`(δNum / δDen) < B6407SharpQuotient.vquotLbQ d m s (W_F / wY) - (∑ i, rankDiffQ d m s (k i)) / N`
-(including the case `W = 2 * A * m - 1 < W_F` which occurs at `m = 8` for high `W_F`)
-directly to:
-1. `exists_quotient_contact_interpolant_wtd_any`: weighted denominator-free quotient interpolation
-   for ALL `W_F : ℕ` (both `W_F ≤ W` and `W < W_F`).
-2. `choose_DZ'_surplus`: optimal `D_Z'` achieving both the exact integer surplus inequality and
-   `checkCapWitness_sound`'s `hDZ'_le` upper bound.
-3. `card_le_of_quotient_surplus`: unified cap bound `(S.card : ℚ) ≤ w.c1Bkt * D_ZF + w.c0Bkt`
-   for both `useP64 = false` (`d ∈ {1, 2}`) and `useP64 = true` (`d = 1, q₀ ∈ {1, 2}`).
-4. `card_le_of_degZ_zero_surplus`: exact scalar root-count corollary (`dy = D_ZF = D_Z' = 0`)
-   for `ScalarListBound`.
-5. `t4a_hi1_no_p64` / `t4b1_hi1_no_p64` / `t4b2_hi1_no_p64`: kernel-`decide` proofs that no
-   Table 4 bucket with `hiGNum = hiGDen` sets `useP64 = true`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407QuotBridge
 set_option maxRecDepth 6000
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6407FarkasVerifier
 open B6407HybridP64 B6407IntFarkas B6401ResLineOrd
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-- Unified weighted quotient contact interpolation for ALL `W_F : ℕ` (both `W_F ≤ W` and `W < W_F`)! -/
 theorem exists_quotient_contact_interpolant_wtd_any {F ι : Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
     (x : ι ↪ F) (y : ι → Polynomial F) {dy wY W_F d D_ZF m s W D_Z' : ℕ}
     (hwY : 2 ≤ wY) (hd : d ≤ s) (hDZ : D_ZF ≤ D_Z')
@@ -3588,9 +3241,6 @@ theorem exists_quotient_contact_interpolant_wtd_any {F ι : Type*} [Field F] [Ch
       hFne hFdeg hFwdeg k hk_exact hsurplus
   · exact exists_quotient_contact_interpolant_wtd_lt x y hwY hd (by omega) hDZ hD_ge hy f_coord hf_wYZ
       hFne hFwdeg k hk_exact hsurplus
-
-/-! ### Part 3: Optimal `D_Z'` Selection & Unified `card_le_of_quotient_surplus` -/
-
 lemma wf_le_ceilDivNat {W_F cHiNum cHiDen : ℕ} (hcHiD : 0 < cHiDen)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ (cHiNum : ℚ) / (cHiDen : ℚ)) :
     W_F ≤ ceilDivNat (cHiNum * wY) cHiDen := by
@@ -3605,8 +3255,6 @@ lemma wf_le_ceilDivNat {W_F cHiNum cHiDen : ℕ} (hcHiD : 0 < cHiDen)
   have h2 : W_F ≤ (cHiNum * wY + cHiDen - 1) / cHiDen :=
     (Nat.le_div_iff_mul_le hcHiD).mpr h1
   exact h2
-
-/-- Choose optimal `D_Z'` from a strict rational surplus `δNum / δDen < B6407SharpQuotient.vquotLbQ - avg(rankDiffQ)`! -/
 theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
     (hm : 0 < m) (hd : d ≤ s) (hcHiD : 0 < cHiDen) (hδNum : 0 < δNum) (hδDen : 0 < δDen)
     (hWF_hi : (W_F : ℚ) / (wY : ℚ) ≤ (cHiNum : ℚ) / (cHiDen : ℚ))
@@ -3678,7 +3326,6 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
           exact mul_le_mul_of_nonneg_left hΔQ (by positivity)
         linarith
       push_cast; linarith
-  -- Exact rational → integer surplus inequality!
   have hv_le := vquotLbQ_le_exact_any d m s W_F hm (c := (W_F : ℚ) / (wY : ℚ)) (by
     have hwQ : (wY : ℚ) ≠ 0 := by norm_num [wY]
     rw [div_mul_cancel₀ _ hwQ])
@@ -3739,20 +3386,12 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen : ℕ)
     rw [hsum_diff] at h2
     linarith
   exact ⟨D_Z', hDZ_le, hqW_le, hDZ'_le, by exact_mod_cast hgoalQ⟩
-
 lemma sum_v_cast {A : Type*} [CommRing A] {n1 n2 s : ℕ} (h : n1 = n2)
     (v : LocalBasisIdx n1 s → A) :
     ∃ v' : LocalBasisIdx n2 s → A,
       (∑ b : LocalBasisIdx n2 s, locC (v' b) * localBasisElem b.1) =
       ∑ b : LocalBasisIdx n1 s, locC (v b) * localBasisElem b.1 := by
   subst h; exact ⟨v, rfl⟩
-
-/-- **Unified Master Quotient-Surplus → Cap Theorem (`card_le_of_quotient_surplus`):**
-Given an irreducible `ker(D)` factor `F = ∑ e, cC (f_coord e) * kerDBasisPoly e.1` of `deg_R = d ∈ {1, 2}`,
-`wdeg wY F = W_F`, `wYZ q₀ F ≤ D_ZF`, exact local orders `k : Idx → ℕ`, a strict rational surplus
-`(δNum / δDen) < B6407SharpQuotient.vquotLbQ d m s (W_F / wY) - (∑ i, rankDiffQ d m s (k i)) / N`, and a kernel-checked
-`CapWitness` `w` (plus `d = 1` & `hG_hi` only when `w.useP64 = true`), concludes:
-`(S.card : ℚ) ≤ (w.c1Bkt : ℚ) * (D_ZF : ℚ) + (w.c0Bkt : ℚ)`! -/
 theorem gapAt6407 (u₀ u₁ : Idx → Fld) (q₀ W_F m s hiGNum hiGDen : ℕ)
     (hhiGDen : 0 < hiGDen)
     (Φ : Polynomial (Polynomial (Polynomial Fld)))
@@ -3803,7 +3442,6 @@ theorem gapAt6407 (u₀ u₁ : Idx → Fld) (q₀ W_F m s hiGNum hiGDen : ℕ)
     have hdiv : s * g ≤ (s * hiGNum * N) / hiGDen :=
       (Nat.le_div_iff_mul_le hhiGDen).mpr (by rw [mul_comm]; exact hmulN)
     exact_mod_cast hdiv
-
 theorem card_le_of_quotient_surplus
     (u₀ u₁ : Idx → Fld) {d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen hiGNum hiGDen : ℕ}
     (w : CapWitness)
@@ -3837,7 +3475,6 @@ theorem card_le_of_quotient_surplus
   let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1
   have hFne : Fpoly ≠ 0 := by
     intro h0; exact hirr.ne_zero (by change liftCRat Fpoly = 0; rw [h0, map_zero])
-  -- Cap k at m for interpolation (preserving exactness at k_cap < m and rankDiffQ!)
   let k_cap : Idx → ℕ := fun i => min (k i) m
   have hrk_eq : ∀ i, rankDiffQ d m s (k_cap i) = rankDiffQ d m s (k i) := by
     intro i; unfold rankDiffQ k_cap
@@ -3907,10 +3544,6 @@ theorem card_le_of_quotient_surplus
       (linePow u₀ u₁ q₀ i) f_coord g_coord v_i hf1_ne (hk_exact i).1 hloc_k hΦne'
     dsimp only [Φ]; rw [hG_eq]; exact hord_i
   exact gapAt6407 u₀ u₁ q₀ W_F m s hiGNum hiGDen hhiGD Φ hWΦ_1 (by simpa using hWF_lo) k hord_k (Az z) (hG_hi z hz)
-
-/-! ### Part 4: Free Scalar Root-Count Corollary (`card_le_of_degZ_zero_surplus`) -/
-
-/-- Exact scalar (`deg_Z = 0, dy = 0`) root-count bound from any positive rational surplus! -/
 theorem card_le_of_degZ_zero_surplus
     (u : Idx → Fld) {d m s W_F : ℕ}
     (hd1 : 1 ≤ d) (hds : d ≤ s) (hm : 0 < m) (hWF_lo : d * (wY - 1) ≤ W_F)
@@ -4007,35 +3640,15 @@ theorem card_le_of_degZ_zero_surplus
   intro i hi
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
   simpa [Polynomial.eval_C] using hi
-
 end B6407QuotBridge
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407QuotBridge
-
--- merged module Binary6407PointSurplusPart0
 section Merged_Binary6407PointSurplusPart0
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Exact Local Orders, Global Resultant Non-Vanishing, & Single-Point Surplus (`B6407PointSurplus`)
-
-Provides the foundation for `B6401FactorBound`:
-1. Fast `decide` side-bounds on certificate tables (`certsT1_linear_caps`, `*_ms_bound`).
-2. Left-inverse local hom `invLocalHom`, unconditional `localShift_ne_zero`, and exact `(t, w)`-order `exactTwOrd`.
-3. Monotonicity of `resOrdWeighted2Fast`, `resOrdExact`, `t3Vrf0Ord`, `t3_2BVrf0Sub`.
-4. Global resultant non-vanishing over `Fld[Z][X]` (`resY_f0_f1_ne_zero_of_irred_deg1`,
-   `exists_t_resY_ne_zero_of_irred_deg2`) and `evalZ` root counting.
-5. Single-point surplus theorems `t1_surplus_of_point` (Table 1) and `t23_surplus_of_point`
-   (Tables 2, 3, 2A, and 2B).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407PointSurplus
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -4044,26 +3657,18 @@ open B6407IntSmallCerts
 open B6407SmallAlg B6401ResLineOrd B6407QuotBridge B6401ListAndMCA
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Inverse Local Hom, `exactTwOrd`, & Monotonicity -/
-
 lemma char2_inv_w {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 y0 xv yv rv : R) :
     y0 + x0 * rv + (yv + y0 + (xv + x0) * rv) = yv + xv * rv := by
   linear_combination (y0 + x0 * rv) * h2
-
 lemma char2_inv_t {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 xv : R) :
     x0 ^ 2 + (xv ^ 2 + x0 ^ 2) = xv ^ 2 := by
   linear_combination x0 ^ 2 * h2
-
 lemma char2_inv_u {R : Type*} [CommRing R] (h2 : (2 : R) = 0) (x0 y0 xv yv rv : R) :
     y0 ^ 2 + ((yv + y0 + (xv + x0) * rv) ^ 2 + (xv ^ 2 + x0 ^ 2) * rv ^ 2) = yv ^ 2 := by
   linear_combination (y0 ^ 2 + yv * y0 + (yv + y0) * (xv + x0) * rv + (xv ^ 2 + xv * x0 + x0 ^ 2) * rv ^ 2) * h2
-
-/-- Left-inverse ring hom `LocalPoly A →+* ContactPoly A` to `kerDLocalPoly x0 y0` in char 2. -/
 noncomputable def invLocalHom {A : Type*} [CommRing A] (x0 y0 : A) :
     LocalPoly A →+* ContactPoly A :=
   Polynomial.eval₂RingHom
@@ -4071,11 +3676,9 @@ noncomputable def invLocalHom {A : Type*} [CommRing A] (x0 y0 : A) :
       (Polynomial.eval₂RingHom (Polynomial.C.comp (Polynomial.C.comp Polynomial.C)) cR)
       (cY + cC y0 + (cX + cC x0) * cR))
     (cX ^ 2 + cC (x0 ^ 2))
-
 lemma invLocalHom_locC {A : Type*} [CommRing A] (x0 y0 c : A) :
     invLocalHom x0 y0 (locC c) = cC c := by
   simp [invLocalHom, locC, cC]
-
 lemma invLocalHom_kerDLocalPoly {A : Type*} [CommRing A] [CharP A 2] (x0 y0 : A)
     (e : ℕ × ℕ × ℕ × ℕ) :
     invLocalHom x0 y0 (kerDLocalPoly x0 y0 e) = kerDBasisPoly e := by
@@ -4102,7 +3705,6 @@ lemma invLocalHom_kerDLocalPoly {A : Type*} [CommRing A] [CharP A 2] (x0 y0 : A)
     have hy : cC (y0 ^ 2) = cC y0 ^ 2 := by unfold cC; simp [map_pow]
     rw [hx, hy]; exact char2_inv_u h2C (cC x0) (cC y0) cX cY cR
   rw [hw, ht, hu]
-
 theorem localShift_ne_zero {A : Type*} [CommRing A] [CharP A 2] {wY W d : ℕ}
     (x0 y0 : A) (f_coord : KerDIdx wY W d → A)
     (hFne : (∑ e : KerDIdx wY W d, cC (f_coord e) * kerDBasisPoly e.1) ≠ 0) :
@@ -4114,12 +3716,9 @@ theorem localShift_ne_zero {A : Type*} [CommRing A] [CharP A 2] {wY W d : ℕ}
   convert h1 using 1
   apply Finset.sum_congr rfl; intro e _
   rw [map_mul, invLocalHom_locC, invLocalHom_kerDLocalPoly]
-
-/-- Exact `(t, w)`-valuation of any `L : LocalPoly A` (exact whenever `L ≠ 0`). -/
 noncomputable def exactTwOrd {A : Type*} [CommRing A] (L : LocalPoly A) : ℕ := by
   classical
   exact if h : ∃ n, ∃ p q, p + q = n ∧ twCoeff L p q ≠ 0 then Nat.find h else 0
-
 lemma exists_twCoeff_ne_zero_of_ne_zero {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     ∃ n, ∃ p q, p + q = n ∧ twCoeff L p q ≠ 0 := by
   have hp : ∃ p, L.coeff p ≠ 0 := by
@@ -4129,7 +3728,6 @@ lemma exists_twCoeff_ne_zero_of_ne_zero {A : Type*} [CommRing A] {L : LocalPoly 
     by_contra hall; push Not at hall; apply hp; rw [Polynomial.ext_iff]; intro q; exact hall q
   obtain ⟨q, hq⟩ := hq
   exact ⟨p + q, p, q, rfl, hq⟩
-
 theorem twOrdGE_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     twOrdGE L (exactTwOrd L) := by
   classical
@@ -4138,14 +3736,12 @@ theorem twOrdGE_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L �
   intro p q hpq
   by_contra hnz
   exact Nat.find_min hex hpq ⟨p, q, rfl, hnz⟩
-
 theorem exists_twCoeff_exactTwOrd {A : Type*} [CommRing A] {L : LocalPoly A} (hL : L ≠ 0) :
     ∃ p q, p + q = exactTwOrd L ∧ twCoeff L p q ≠ 0 := by
   classical
   have hex := exists_twCoeff_ne_zero_of_ne_zero hL
   unfold exactTwOrd; rw [dif_pos hex]
   exact Nat.find_spec hex
-
 lemma twOrdGE_evalZLocal_sum {F : Type*} [Field F] {wY W d k : ℕ}
     (x0 : F) (y0 : Polynomial F) (f_coord : KerDIdx wY W d → Polynomial F) (z : F)
     (h : twOrdGE (∑ e : KerDIdx wY W d, locC (f_coord e) * kerDLocalPoly (C x0) y0 e.1) k) :
@@ -4158,7 +3754,6 @@ lemma twOrdGE_evalZLocal_sum {F : Type*} [Field F] {wY W d k : ℕ}
     change evalZLocal (locC (f_coord e) * kerDLocalPoly (C x0) y0 e.1) z = _
     rw [evalZLocal_mul, evalZLocal_locC, evalZLocal_kerDLocalPoly]
   rwa [hsum] at hev
-
 lemma evalZContact_sum_kerD {F : Type*} [Field F] {wY W d : ℕ}
     (f_coord : KerDIdx wY W d → Polynomial F) (z : F) :
     evalZContact (∑ e : KerDIdx wY W d, cC (f_coord e) * kerDBasisPoly e.1) z =
@@ -4170,7 +3765,6 @@ lemma evalZContact_sum_kerD {F : Type*} [Field F] {wY W d : ℕ}
       evalZContact (cC (f_coord e)) z * evalZContact (kerDBasisPoly e.1) z
       from by unfold evalZContact; simp [Polynomial.map_mul],
     evalZContact_cC, evalZContact_kerDBasisPoly]
-
 lemma resOrdWeighted2Fast_mono_mg_step (df mf dg mg : ℕ) :
     resOrdWeighted2Fast df mf dg mg ≤ resOrdWeighted2Fast df mf dg (mg + 1) := by
   unfold resOrdWeighted2Fast
@@ -4240,13 +3834,11 @@ lemma resOrdWeighted2Fast_mono_mg_step (df mf dg mg : ℕ) :
         omega
   have hmul : df * (mg + 1) = df * mg + df := by ring
   rw [hmul]; omega
-
 theorem resOrdWeighted2Fast_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
     resOrdWeighted2Fast df mf dg mg1 ≤ resOrdWeighted2Fast df mf dg mg2 := by
   induction h with
   | refl => exact le_rfl
   | step _ ih => exact ih.trans (resOrdWeighted2Fast_mono_mg_step df mf dg _)
-
 theorem resOrdExact_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
     resOrdExact df mf dg mg1 ≤ resOrdExact df mf dg mg2 := by
   unfold resOrdExact
@@ -4267,7 +3859,6 @@ theorem resOrdExact_mono_mg (df mf dg : ℕ) {mg1 mg2 : ℕ} (h : mg1 ≤ mg2) :
             have h0' : dg - (m + 1) = 0 := by omega
             rw [Nat.succ_eq_add_one, h0, h0', mul_zero, add_zero, add_zero]; nlinarith
     have := hstep mg1 mg2 h; omega
-
 lemma foldl_min_le_foldl_min {α : Type*} (f g : α → ℕ) (l : List α)
     (hfg : ∀ x ∈ l, f x ≤ g x) (a b : ℕ) (hab : a ≤ b) :
     (l.map f).foldl Nat.min a ≤ (l.map g).foldl Nat.min b := by
@@ -4277,7 +3868,6 @@ lemma foldl_min_le_foldl_min {α : Type*} (f g : α → ℕ) (l : List α)
       simp only [List.map_cons, List.foldl_cons]
       exact ih (fun y hy => hfg y (List.mem_cons_of_mem _ hy)) _ _
         (min_le_min hab (hfg x List.mem_cons_self))
-
 lemma foldl_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : ℕ) (x : α) (hx : x ∈ l) :
     l.foldl (fun acc y => Nat.min acc (f y)) init ≤ f x := by
   induction l generalizing init with
@@ -4291,7 +3881,6 @@ lemma foldl_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : ℕ) 
           | cons b bs ih' => intro z; simp only [List.foldl_cons]; exact (ih' _).trans (Nat.min_le_left _ _)
         exact (hle t _).trans (Nat.min_le_right _ _)
       · exact ih _ ht
-
 lemma foldl_map_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : ℕ) (x : α) (hx : x ∈ l) :
     (l.map f).foldl Nat.min init ≤ f x := by
   have hrew : ∀ (l' : List α) (z : ℕ), (l'.map f).foldl Nat.min z = l'.foldl (fun acc y => Nat.min acc (f y)) z := by
@@ -4299,7 +3888,6 @@ lemma foldl_map_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : �
     | nil => intro _; rfl
     | cons a t ih => intro z; simp only [List.map_cons, List.foldl_cons]; exact ih _
   rw [hrew]; exact foldl_min_le_mem f l init x hx
-
 theorem t3_2BVrf0Sub_mono (dSub k : ℕ) {r1 r2 : ℕ} (h : r1 ≤ r2) :
     t3_2BVrf0Sub dSub k r1 ≤ t3_2BVrf0Sub dSub k r2 := by
   unfold t3_2BVrf0Sub
@@ -4312,7 +3900,6 @@ theorem t3_2BVrf0Sub_mono (dSub k : ℕ) {r1 r2 : ℕ} (h : r1 ≤ r2) :
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
         _ _ (Nat.add_le_add (resOrdExact_mono_mg 0 (2 * k - 2) dSub h)
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
-
 theorem t3Vrf0Ord_mono_std (mode dg dStarEff k : ℕ) (hmode : mode ≠ 3) {r1 r2 : ℕ} (h : r1 ≤ r2) :
     t3Vrf0Ord mode dg dStarEff k r1 ≤ t3Vrf0Ord mode dg dStarEff k r2 := by
   unfold t3Vrf0Ord
@@ -4328,7 +3915,6 @@ theorem t3Vrf0Ord_mono_std (mode dg dStarEff k : ℕ) (hmode : mode ≠ 3) {r1 r
         _ _ (Nat.add_le_add (resOrdExact_mono_mg 0 (2 * k - 2) dg h)
           (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
   · exact Nat.sub_le_sub_right (resOrdWeighted2Fast_mono_mg dStarEff (4 * k + 4) (dg / 2) h) _
-
 theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
     t3Vrf0Ord 3 dg dStarEff k (min (2 * k) r_true) ≤ t3Vrf0Ord 3 dg dStarEff k r_true := by
   by_cases hle : r_true ≤ 2 * k
@@ -4408,9 +3994,6 @@ theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
       refine hle_init.trans ?_
       have h2 := hmono_eval (2 * k) 0 r_true 0 (by omega) le_rfl
       simpa only [add_zero] using h2
-
-/-! ### Part 2: `evalZ` Root Counting & Global Resultant Non-Vanishing -/
-
 lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) (hne : Fpoly.coeff k ≠ 0) :
     wdegBi wY (Fpoly.coeff k) + k * (wY - 1) ≤ W := by
@@ -4424,13 +4007,11 @@ lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : Contac
     have := (wdeg_le_iff wY W Fpoly).mp hW k j _ (Polynomial.leadingCoeff_ne_zero.mpr hne_j)
     omega
   omega
-
 lemma wdegBi_le_of_wdeg_coeff {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) :
     wdegBi wY (Fpoly.coeff k) ≤ W - k * (wY - 1) := by
   rw [wdegBi_le_iff]; intro j i hnz
   have := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz; omega
-
 lemma degZ_resultant_biPoly_le (f g : BiPoly (Polynomial Fld)) (df dg H : ℕ)
     (hf : ∀ j i, ((f.coeff j).coeff i).natDegree ≤ H)
     (hg : ∀ j i, ((g.coeff j).coeff i).natDegree ≤ H) :
@@ -4479,35 +4060,15 @@ lemma degZ_resultant_biPoly_le (f g : BiPoly (Polynomial Fld)) (df dg H : ℕ)
   · simp only [Fin.addCases_right]; split_ifs
     · exact hf _ i
     · simp
-
 end B6407PointSurplus
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407PointSurplusPart0
-
--- merged module Binary6407PointSurplusPart1
 section Merged_Binary6407PointSurplusPart1
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
-
-/-!
-# Exact Local Orders, Global Resultant Non-Vanishing, & Single-Point Surplus (`B6407PointSurplus`)
-
-Provides the foundation for `B6401FactorBound`:
-1. Fast `decide` side-bounds on certificate tables (`certsT1_linear_caps`, `*_ms_bound`).
-2. Left-inverse local hom `invLocalHom`, unconditional `localShift_ne_zero`, and exact `(t, w)`-order `exactTwOrd`.
-3. Monotonicity of `resOrdWeighted2Fast`, `resOrdExact`, `t3Vrf0Ord`, `t3_2BVrf0Sub`.
-4. Global resultant non-vanishing over `Fld[Z][X]` (`resY_f0_f1_ne_zero_of_irred_deg1`,
-   `exists_t_resY_ne_zero_of_irred_deg2`) and `evalZ` root counting.
-5. Single-point surplus theorems `t1_surplus_of_point` (Table 1) and `t23_surplus_of_point`
-   (Tables 2, 3, 2A, and 2B).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407PointSurplus
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial  B6401ContactKerD B6401QuotInterp B6401ResultantOrd
@@ -4516,11 +4077,9 @@ open B6407IntSmallCerts
 open B6407SmallAlg B6401ResLineOrd B6407QuotBridge B6401ListAndMCA
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
     (pK : Polynomial (RatFunc K)) (hpK : pK ≠ 0) :
     ∃ p : BiPoly K, p.IsPrimitive ∧ p ≠ 0 ∧ p.natDegree = pK.natDegree ∧
@@ -4588,9 +4147,6 @@ lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
       have hcι : ι q.content ≠ 0 := fun h => hc_ne (hι (by rwa [map_zero]))
       exact mul_ne_zero hDι (inv_ne_zero hcι))
   exact ⟨p, hp_prim, hp_ne, hdeg, hassoc⟩
-
-/-- If `F : ContactPoly K` is irreducible with `F.natDegree ≥ 1`, its `R`-coefficients have no
-common non-unit divisor in `(RatFunc K)[Y]`! -/
 theorem no_common_irred_factor_of_irred {K : Type*} [Field K] {F : ContactPoly K}
     (hirr : Irreducible F) (hdeg : 1 ≤ F.natDegree) :
     let ι : Polynomial K →+* RatFunc K := algebraMap (Polynomial K) (RatFunc K)
@@ -4640,7 +4196,6 @@ theorem no_common_irred_factor_of_irred {K : Type*} [Field K] {F : ContactPoly K
     have hF0 : F.natDegree = 0 := by
       rw [hF_eq, Polynomial.natDegree_C_mul hq_ne, hG0]
     omega
-
 theorem resY_f0_f1_ne_zero_of_irred_deg1_aux {K : Type*} [Field K]
     (F : ContactPoly K) (hirr : Irreducible F) (hdeg : F.natDegree = 1)
     (hd1 : 1 ≤ (F.coeff 1).natDegree) :
@@ -4680,9 +4235,6 @@ theorem resY_f0_f1_ne_zero_of_irred_deg1_aux {K : Type*} [Field K]
     rw [Polynomial.natDegree_map_eq_of_injective hι, Polynomial.natDegree_map_eq_of_injective hι,
       Polynomial.resultant_map_map, hres0, map_zero]
   exact Polynomial.resultant_ne_zero _ _ hcop hresL
-
-/-- For irreducible `F ∈ ContactPoly (Polynomial Fld)` of `deg_R = 1` with `1 ≤ (F.coeff 1).natDegree`:
-`f0 ≠ 0`, `f1 ≠ 0`, AND `Res_Y(f0, f1; d0, d1) ≠ 0` in `Fld[Z][X]`! -/
 theorem resY_f0_f1_ne_zero_of_irred_deg1 (Fpoly : ContactPoly (Polynomial Fld))
     (hirr : Irreducible (liftCRat Fpoly)) (hdeg : Fpoly.natDegree = 1)
     (hd1 : 1 ≤ (Fpoly.coeff 1).natDegree) :
@@ -4708,7 +4260,6 @@ theorem resY_f0_f1_ne_zero_of_irred_deg1 (Fpoly : ContactPoly (Polynomial Fld))
     fun hres0 => hres_rat ?_⟩
   rw [hcoeff 0, hcoeff 1, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
-
 theorem exists_t_resY_ne_zero_of_irred_deg2_aux {K : Type*} [Field K]
     (cEmb0 : Fld →+* K) (hcEmb0 : Function.Injective cEmb0)
     (F : ContactPoly K) (hirr : Irreducible F) (hdeg : F.natDegree = 2)
@@ -4882,9 +4433,6 @@ theorem exists_t_resY_ne_zero_of_irred_deg2_aux {K : Type*} [Field K]
     rw [Polynomial.natDegree_map_eq_of_injective hι, Polynomial.natDegree_map_eq_of_injective hι,
       Polynomial.resultant_map_map, hres0, map_zero]
   exact Polynomial.resultant_ne_zero _ _ hcop hresL
-
-/-- For irreducible `F ∈ ContactPoly (Polynomial Fld)` of `deg_R = 2` (`f1 ≠ 0, f2 ≠ 0, d0 ≤ 25`):
-there exists `t ∈ Fld` such that `Res_Y(f0, f1 + t * f2; d0, dh) ≠ 0` in `Fld[Z][X]`! -/
 theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld))
     (hirr : Irreducible (liftCRat Fpoly)) (hdeg : Fpoly.natDegree = 2)
     (hf1_ne : Fpoly.coeff 1 ≠ 0) (hf2_ne : Fpoly.coeff 2 ≠ 0)
@@ -4925,8 +4473,6 @@ theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld
   refine ⟨fun h0 => hht_rat (by rw [← hht_map, h0, Polynomial.map_zero]), fun hres0 => hres_rat ?_⟩
   rw [hcoeff 0, ← hht_map, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
-
 end B6407PointSurplus
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407PointSurplusPart1

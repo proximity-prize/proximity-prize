@@ -7,8 +7,6 @@ open Polynomial
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 set_option autoImplicit false
 set_option maxHeartbeats 900000
-
-/-- All but at most one retained seed per distinct pole use exactly the whole reduced pencil denominator. -/
 theorem seed_pencil_generic_denominator6411 {L : Type*} [Field L] [IsAlgClosed L]
     {κ : Type*} [DecidableEq κ] (S : Finset κ) (t : κ → L) (inj : Function.Injective t)
     (D U V : L[X]) (dn : D≠0) (primitive : ∀ x:L,D.eval x=0 → U.eval x≠0 ∨ V.eval x≠0)
@@ -44,7 +42,6 @@ theorem seed_pencil_generic_denominator6411 {L : Type*} [Field L] [IsAlgClosed L
     · exact Or.inl root
   refine ⟨cop,cop.dvd_of_dvd_mul_left ?_⟩
   exact ⟨c z,identity z hz⟩
-
 private theorem remove_common_factors {L : Type*} [Field L] [IsAlgClosed L]
     (D U V : L[X]) (dn : D≠0) : ∃ g d u v : L[X],g≠0 ∧ d≠0 ∧ D=g*d ∧ U=g*u ∧ V=g*v ∧
       ∀ x:L,d.eval x=0 → u.eval x≠0 ∨ v.eval x≠0 := by
@@ -67,8 +64,6 @@ private theorem remove_common_factors {L : Type*} [Field L] [IsAlgClosed L]
   let n := elim1.resolve_left (not_not_intro dx)
   rw [eval_mul,eval_mul]
   exact elim2.imp (mul_ne_zero n) (mul_ne_zero n)
-
-/-- A large family carrying a rational pencil of bounded degree admits a seed-independent reduced denominator of the original one-label degree. -/
 theorem seed_pencil_primitive_cap6411 {L : Type*} [Field L] [IsAlgClosed L]
     {κ : Type*} [DecidableEq κ] (S : Finset κ) (t : κ → L) (inj : Function.Injective t)
     (D U V : L[X]) (dn : D≠0) (max : ℕ) (many : D.natDegree< S.card)
@@ -93,31 +88,23 @@ theorem seed_pencil_primitive_cap6411 {L : Type*} [Field L] [IsAlgClosed L]
   obtain ⟨z,hz,keep⟩ := alive
   exact ⟨d,u,v,E,dn',(natDegree_le_of_dvd (good z hz keep).2 (an z hz)).trans
     (bound z hz),sub,card,rep,good⟩
-
-#print axioms seed_pencil_primitive_cap6411
-#print axioms seed_pencil_generic_denominator6411
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 open Polynomial
 namespace ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
-
 variable {K : Type*} [Field K] [CharP K 2]
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
-
 private lemma dFrob4 (p : K[X]) : (p^4).derivative=0 := by
   rw [derivative_pow]
   have h2 : (2 : K)=0 := CharP.cast_eq_zero _ 2
   have h4 : (4 : K)=0 := by linear_combination 2*h2
   simp [h4]
-
 private lemma expandReceiver (a c b t N : K[X]) (μ : K) (h : C μ*b^4=(a^3*(N*c)).derivative) :
     C μ*(b*t)^4=((a*t)^3*(N*(c*t))).derivative := by
   rw [show (a*t)^3*(N*(c*t))=t^4*(a^3*(N*c)) by ring,derivative_mul,dFrob4,zero_mul,zero_add,←h]
   ring
-
-/-- The rational receiver itself is affine in the unfrobenized seed coordinate. -/
 theorem receiver_secant (a b c u v w x y z N : K[X]) (l m n μ : K) (hn : μ≠0)
     (r0 : C μ*x^4=(a^3*(N*u)).derivative)
     (r1 : C μ*y^4=(b^3*(N*v)).derivative)
@@ -142,8 +129,6 @@ theorem receiver_secant (a b c u v w x y z N : K[X]) (l m n μ : K) (hn : μ≠0
     simp only [frob,mul_pow]
     linear_combination df
   exact (pow_eq_zero_iff (by decide : 4≠0)).mp ((mul_eq_zero.mp hpow).resolve_left (C_ne_zero.mpr hn))
-
-/-- Clearing a representation whose numerator and denominator are coprime strengthens one divisibility order to two. -/
 theorem coprime_den_square {L : Type*} [Field L] (a b u d : L[X]) (an : a≠0)
     (q : a∣b^2) (cop : IsCoprime d u) (div : d∣a) (rep : u*a=d*b) : d^2∣a := by
   obtain ⟨g,ag⟩:=div
@@ -165,7 +150,6 @@ theorem coprime_den_square {L : Type*} [Field L] (a b u d : L[X]) (an : a≠0)
       _=g*(d*k) := by rw [ag]; ring
   obtain ⟨l,hg⟩:=(cop.pow_right (n:=2)).dvd_of_dvd_mul_right raw
   exact ⟨l,by rw [ag,hg]; ring⟩
-
 theorem raw_den_dvd_receiver_square (a c b N : K[X]) (μ : K) (hm : μ≠0)
     (h : C μ*b^4=(a^3*(N*c)).derivative) : a∣b^2 := by
   classical
@@ -178,8 +162,6 @@ theorem raw_den_dvd_receiver_square (a c b N : K[X]) (μ : K) (hm : μ≠0)
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp
   rw [←pow_mul]
   exact unit.dvd_mul_left.mp d2
-
-/-- Every reduced denominator of the receiver has its square dividing the original leading form. -/
 theorem reduced_den_square (a c b N : K[X]) (μ : K) (ha : a ≠ 0) (hm : μ ≠ 0)
     (h : C μ*b^4 = (a^3*(N*c)).derivative) :
     ∃ d u : K[X], d≠0 ∧ IsCoprime d u ∧ b*d=a*u ∧ d^2 ∣ a ∧ 2*d.natDegree ≤ a.natDegree := by
@@ -219,9 +201,6 @@ theorem reduced_den_square (a c b N : K[X]) (μ : K) (ha : a ≠ 0) (hm : μ ≠
     b*d=(g*u)*d := congrArg (fun v : K[X] => v*d) bu
     _=(g*d)*u := by ring
     _=a*u := congrArg (fun t : K[X] => t*u) ad.symm
-
-/-- Removing the square common factor in characteristic two preserves the receiver derivative identity.
-The remaining leading form still contains the reduced denominator once. -/
 theorem coprime_den_cube (a b u d c N : K[X]) (μ : K) (hm : μ≠0) (an : a≠0)
     (h : C μ*b^4=(a^3*(N*c)).derivative)
     (cop : IsCoprime d u) (div : d∣a) (rep : u*a=d*b) : d^3 ∣ a := by
@@ -265,9 +244,5 @@ theorem coprime_den_cube (a b u d c N : K[X]) (μ : K) (hm : μ≠0) (an : a≠0
   have du := (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp divide
   obtain ⟨l,el⟩ := (cop.pow_right (n:=2)).dvd_of_dvd_mul_right du
   exact ⟨l, by rw [ae,el]; ring⟩
-
-#print axioms coprime_den_cube
-#print axioms receiver_secant
-#print axioms reduced_den_square
 end ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
 end

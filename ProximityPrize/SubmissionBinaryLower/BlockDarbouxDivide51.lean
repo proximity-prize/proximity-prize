@@ -20,10 +20,8 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open Polynomial
 open scoped Classical BigOperators
-
 def form {R:Type} [CommRing R] (p:R[X]) (n:ℕ) (u v:R):R:=
   ∑i∈Finset.range (n+1),p.coeff i*u^i*v^(n-i)
-
 theorem form_map {R S:Type} [CommRing R] [CommRing S] (f:R→+*S)
     (p:R[X]) (n:ℕ) (u v:R):
     f (form p n u v)=form (p.map f) n (f u) (f v):=by
@@ -41,33 +39,25 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 private theorem dd (P:K[X]):P.derivative.derivative=0:=by
   ext n
   rw [coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 private theorem dsq (P:K[X]):(P^2).derivative=0:=by
   rw [derivative_sq,CharTwo.two_eq_zero (R:=K),map_zero,zero_mul,zero_mul]
-
 private theorem wr (A p r:K[X]):
     (A*p).derivative*r+(A*r).derivative*p=A*(p*r).derivative:=by
   rw [derivative_mul,derivative_mul,derivative_mul]
   linear_combination (A.derivative*p*r)*CharTwo.two_eq_zero (R:=K[X])
-
-/-- Four coefficients of (N h K_Y)' = δ K². -/
 structure System (N a b c δ p q r s:K[X]):Prop where
   e3:(N*a*p).derivative=δ*p^2
   e2:(N*(a*r+b*p)).derivative=δ*q^2
   e1:(N*(b*r+c*p)).derivative=δ*r^2
   e0:(N*c*r).derivative=δ*s^2
-
 namespace System
-
 variable {N a b c δ p q r s:K[X]}
-
 theorem determinant (e:System N a b c δ p q r s):
     N*(a*r^2+b*(p*r)+c*p^2)*(p*r).derivative=δ*p*(p*s+q*r)^2:=by
   have e2:=e.e2
@@ -78,7 +68,6 @@ theorem determinant (e:System N a b c δ p q r s):
     -(r^2)*wr (N*a) p r - (r*p)*wr (N*b) p r - (p^2)*wr (N*c) p r +
     (r^3)*e.e3+(r^2*p)*e2+(r*p^2)*e1+(p^3)*e.e0 +
     (δ*p^2*r^3)*CharTwo.two_eq_zero (R:=K[X])
-
 private theorem derivative_cancel {H T J:K[X]}
     (hf:N*H*T=δ*p*J^2) (tf:T.derivative=0)
     (δf:δ.derivative=0) (tn:T≠0) (pn:p≠0)
@@ -95,7 +84,6 @@ private theorem derivative_cancel {H T J:K[X]}
   apply mul_left_cancel₀ pn
   rw [derivative_mul]
   linear_combination H*e3+a*log - (a*H*p*N.derivative)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem divisibility (e:System N a b c δ p q r s)
     (δf:δ.derivative=0) (ab:δ∣(a*b).derivative) (ac:δ∣(a*c).derivative)
     (pn:p≠0) (tn:(p*r).derivative≠0):
@@ -108,9 +96,6 @@ theorem divisibility (e:System N a b c δ p q r s)
       derivative_mul (f:=a*c),hv,dsq] at f
   refine ⟨a*r^2+b*(p*r)+c*p^2-N*(u*r+v*p),?_⟩
   linear_combination f
-
-/-- The locator M covers only the regular sites used for the degree bound.
-G may be any nonzero Bézout combination of δp and N M³. -/
 theorem obstruction (e:System N a b c δ p q r s)
     (δf:δ.derivative=0) (ab:δ∣(a*b).derivative) (ac:δ∣(a*c).derivative)
     (pn:p≠0) (δn:δ≠0) (an:a≠0) (bn:b≠0)
@@ -148,7 +133,6 @@ theorem obstruction (e:System N a b c δ p q r s)
   have z:=e.determinant
   rw [flat,mul_zero] at z
   exact eq_zero_of_pow_eq_zero ((mul_eq_zero.mp z.symm).resolve_left (mul_ne_zero δn pn))
-
 theorem sites {M R:K[X]} (md:IsCoprime M δ) (mb:M∣b)
     (contact:M^2 ∣ p*R^2+δ^2*r):
     M^3 ∣ b*(p*r).derivative:=by
@@ -161,7 +145,6 @@ theorem sites {M R:K[X]} (md:IsCoprime M δ) (mb:M∣b)
   have dv:M^2 ∣ (p*r).derivative:=(show IsCoprime (M^2) (δ^2) from md.pow).dvd_of_dvd_mul_left ⟨_,d⟩
   rw [show (3:ℕ)=1+2 by decide,pow_add,pow_one]
   exact mul_dvd_mul mb dv
-
 theorem cover {M E α:K[X]} (mn:M∣N)
     (comb: ∃ U V:K[X],E=U*a+V*N) (lead:δ*p=a+N*α):
     ∃ U V:K[X],E^4=U*(δ*p)+V*(N*M^3):=by
@@ -172,7 +155,6 @@ theorem cover {M E α:K[X]} (mn:M∣N)
     linear_combination comb-U*lead
   rw [c,show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,hw]
   ring
-
 theorem full (e:System N a b c δ p q r s)
     (δf:δ.derivative=0) (ab:δ∣(a*b).derivative) (ac:δ∣(a*c).derivative)
     (δn:δ≠0) (an:a≠0) (bn:b≠0) (small:a.natDegree< N.natDegree)
@@ -189,9 +171,7 @@ theorem full (e:System N a b c δ p q r s)
   apply e.obstruction δf ab ac pn δn an bn (pow_ne_zero 4 en)
     (sites md mb contact) (cover mn comb lead)
   rwa [natDegree_pow]
-
 end System
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -204,16 +184,11 @@ set_option maxHeartbeats 1300000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open scoped Classical BigOperators
-
 variable {I:Type} [Fintype I]
-
 def potential (D:I→ I→ℝ) (v:I→ℝ) (i:I):= ∑ j,D i j*v j
-
 def energy (D:I→ I→ℝ) (r v:I→ℝ):=
   ∑ i,(2*r i - potential D v i)*v i
-
 def move (v:I→ℝ) (i:I) (u:ℝ):=fun j=> v j+if i=j then u else 0
-
 theorem variation {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
     (r v:I→ℝ) (i:I) (u:ℝ):
     energy D r (move v i u) =
@@ -228,7 +203,6 @@ theorem variation {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
   simp only [mul_right_comm (D i _) u,←Finset.sum_mul]
   unfold potential
   ring
-
 theorem pivot {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
     (diag: ∀ i,0< D i i) (nn: ∀i j,0≤ D i j)
     (r:I→ℝ) (rn: ∀i,0≤ r i):
@@ -279,19 +253,16 @@ theorem pivot {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
   have q:=step i (-u) (by linarith [show u≤ v i from min_le_left _ _])
     (le_trans (by linarith) (hv.2 i))
   exact (not_lt.mpr q) (mul_pos_of_neg_of_neg (neg_neg_of_pos hu) (by linarith))
-
 structure Paths (Γ:Type) where
   d:Γ→Γ→ℝ
   self: ∀u,0< d u u
   nn: ∀u v,0≤ d u v
   sym: ∀u v,d u v=d v u
   tree: ∀u v w,min (d u v) (d v w)≤ d u w
-
 variable {Γ:Type}
 namespace Paths
 variable (p:Paths Γ) (y:I→Γ)
 def run (v:I→ℝ) (u:Γ):= ∑i,p.d u (y i)*v i
-
 theorem closest (v:I→ℝ) (vn:∀i,0≤ v i) (u:Γ) (h:0< p.run y v u):
     ∃i,0< v i∧p.run y v u≤p.run y v (y i) ∧
        p.run y v u≤p.d u (y i)*(∑j,v j):=by
@@ -318,7 +289,6 @@ theorem closest (v:I→ℝ) (vn:∀i,0≤ v i) (u:Γ) (h:0< p.run y v u):
     rcases (vn j).eq_or_lt with q|q
     · simp [←q]
     exact mul_le_mul_of_nonneg_right (m j (Finset.mem_filter.mpr ⟨Finset.mem_univ _,q⟩)) q.le
-
 theorem vertical:
     ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
       ∀u,p.run y v u≤1:=by
@@ -329,7 +299,6 @@ theorem vertical:
     obtain ⟨i,hi,ru,_⟩:=p.closest y v vn u (zero_lt_one.trans h)
     exact (not_lt.mpr (ru.trans (ve i hi).le)) h
   exact ⟨v,vn,fun i=>le_antisymm (ub _) (vl _),ub⟩
-
 theorem root (a:Γ):
     ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a) ∧
       (∀u,p.run y v u≤ p.d u a)∧(∑i,v i)≤1:=by
@@ -382,23 +351,17 @@ set_option maxHeartbeats 1300000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
 open scoped Classical BigOperators
-
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 variable (p:Paths Γ) (y:I→Γ)
-
 def near (u:Γ) (v:Γ):ℝ:=if 0< p.d u v then 1 else 0
 def count (u:Γ) (β:F→Γ):ℝ:=∑ l,p.near u (β l)
-
 theorem residue {u z v:Γ} (l:0< p.d u z) (r:0< p.d v z):
     0< p.d u v:=
   (lt_min l ((p.sym v z) ▸ r:0 < p.d z v)).trans_le (p.tree u z v)
-
 def asks (q:I→ℝ) (u:Γ) (b:ℝ) (β:F→Γ):Prop:=
   ∀i,0< p.d u (y i)→q i≤b + ∑ l,p.d (y i) (β l)
-
 def basal (q:I→ℝ) (β:F→Γ):Prop:=
   ∀ u, ∃β':F→Γ,p.asks y q u 0 β'∧p.count u β'≤ p.count u β
-
 def hit (q:I→ℝ) (u:Γ) (price:ℝ) (F:Type) [Fintype F]:Prop:=
   ∃ (b:ℝ) (β:F→Γ),0≤ b∧p.asks y q u b β∧b+∑l,p.d u (β l)≤ price
 theorem absorb {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
@@ -459,7 +422,6 @@ theorem absorbAt {q v:I→ℝ} {β:F→Γ}
           exact le_antisymm (le_of_not_gt (fun e=>hn (p.residue (same i hi) e))) (p.nn _ _)
         rw [eq,zero_mul]
     _≤_:=le
-
 def around (T:Finset I) (a:Γ):ℝ:=if ∃i∈T,0< p.d (y i) a then 1 else 0
 theorem absorbAny {q v:I→ℝ} {β:F→Γ}
     (h:p.basal y q β) (vn:∀i,0≤ v i) (ub:∀u,p.run y v u≤1)
@@ -493,7 +455,6 @@ theorem absorbAny {q v:I→ℝ} {β:F→Γ}
       obtain ⟨i,hi,lt⟩:=ht
       rw [if_pos (show ∃i∈T,0< p.d (y i) (β l) from ⟨i,ss.1 hi,lt⟩)]
     · split <;> norm_num
-
 theorem absorbZero {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
     ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
        ∑i,q i*v i≤(Fintype.card F:ℝ):=by
@@ -504,7 +465,6 @@ theorem absorbZero {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
   intro i _
   unfold around
   split <;> norm_num
-
 theorem project (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
     (ae:∀i,a i=u+∑j,p.d (y i) (α j))
     (hf:∀j,p.hit y q (α j) (price j) F)
@@ -548,12 +508,9 @@ set_option maxHeartbeats 1300000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open scoped Classical BigOperators
-
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
-
 def Cover (D:I→ I→ℝ) (k:I→ℝ) (b:ℝ):Prop:=
   ∀ c:I→ℝ,0≤ b+2*(∑i,c i*k i)+∑i,c i*(∑j,D i j*c j)
-
 theorem bill {D:I→ I→ℝ} {a k:I→ℝ} {b res:ℝ}
     (sym:∀i j,D i j=D j i)
     (v:I→ℝ) (a₀:∀i,potential D v i=a i)
@@ -582,7 +539,6 @@ theorem bill {D:I→ I→ℝ} {a k:I→ℝ} {b res:ℝ}
     ring
   rw [av,sub_self,mul_zero,sub_zero] at e
   linarith [cov c]
-
 theorem Paths.price (p:Paths Γ) (y:I→Γ) {k a:I→ℝ} {b res:ℝ}
     (α:A→Γ) (u:ℝ) (cost:A→ℝ) (un:0≤ u)
     (ae:∀i,a i=u+∑j,p.d (y i) (α j))
@@ -604,10 +560,8 @@ set_option maxHeartbeats 1300000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
 open scoped Classical BigOperators
-
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 variable (p:Paths Γ) (y:I→Γ)
-
 theorem absorbPlus {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
     ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a) ∧
        (∀s,p.run y v s≤ p.d s a) ∧ ∑i,q i*v i≤ price:=by
@@ -644,7 +598,6 @@ theorem absorbZeroPlus {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
   intro i _
   unfold around
   split <;> norm_num
-
 theorem projectPlus (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
     (ae:∀i,a i=u+∑j,p.d (y i) (α j))
     (hf:∀j,p.hit y q (α j) (price j) F)
@@ -700,7 +653,6 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 omit [CharP K 2] in
 private theorem peel {R δ A B:K[X]} {n:ℕ} (co:IsCoprime δ R) (dn:δ≠0)
     (eq:R^n*A+δ*B=0):
@@ -710,11 +662,9 @@ private theorem peel {R δ A B:K[X]} {n:ℕ} (co:IsCoprime δ R) (dn:δ≠0)
   refine ⟨p,hp,?_⟩
   apply mul_left_cancel₀ dn
   linear_combination eq - R^n*hp
-
 omit [CharP K 2] in
 private theorem dmul {A B:K[X]} {i j:ℕ} (a:A.natDegree≤ i) (b:B.natDegree≤ j):
     (A*B).natDegree≤ i+j:=natDegree_mul_le.trans (Nat.add_le_add a b)
-
 omit [CharP K 2] in
 private theorem degree_top {δ p A:K[X]} {t:ℕ}
     (dn:δ≠0) (dt:δ.natDegree≤ t)
@@ -724,7 +674,6 @@ private theorem degree_top {δ p A:K[X]} {t:ℕ}
   · rw [pn,natDegree_zero,add_zero]
     exact dt
   rwa [←natDegree_mul dn pn,←e]
-
 omit [CharP K 2] in
 private theorem degree_step {δ R p q A:K[X]} {t w:ℕ}
     (dn:δ≠0) (dr:R.natDegree≤ w+δ.natDegree)
@@ -734,7 +683,6 @@ private theorem degree_step {δ R p q A:K[X]} {t w:ℕ}
   apply degree_top (A:=A-R*p) dn (by omega) _ (by rw [e,add_sub_cancel_left])
   have d:=dmul dr (le_refl p.natDegree)
   exact (natDegree_sub_le _ _).trans (max_le a (by omega))
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end

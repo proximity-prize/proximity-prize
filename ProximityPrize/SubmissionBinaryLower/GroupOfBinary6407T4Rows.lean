@@ -7,35 +7,15 @@ import Mathlib.Tactic
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module Binary6407IntFarkas
 section Merged_Binary6407IntFarkas
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8192
-
-/-!
-# Fast Pure-`Int` Kernel-Decidable Certificate Verifiers & Soundness Theorems (Binary 64.01)
-
-Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, ZERO `native_decide`)
-and 100% formal soundness proofs connecting directly to:
-- `B6401ContactKerD.varsKerDUpperQ` & `B6407FarkasVerifier.vquotLbQ`,
-- `B6407HybridP64.card_le_of_biPoly_pow` & `B6407HybridP64.hybrid_p64_card_le`,
-- Sparse integer Farkas duality for ALL 116 Table 4 branches (both infeasibility and single-`(m, s)` surplus),
-- Compact integer-weight dual certificates for Tables 1, 2, and 3!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntFarkas
-
 open B6401Params B6401ContactKerD B6401ResultantOrd B6407FarkasVerifier B6407HybridP64
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary BCHKSSubstitutionVanish P64Cofactor P64LineOrder
 open scoped BigOperators
-
-/-! ### Part 1: Exact `Int` Numerator/Denominator for `varsKerDUpperQ` and `vquotLbQ` -/
-
-/-- Exact integer numerator of `varsKerDUpperQ wY (Wnum / Wden) s` over denominator `8 * wY * Wden^2`. -/
 def varsKerDUpperNum (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
   (List.range (s+1)).foldl (fun acc k=>
     (List.range 2).foldl (fun acc2 r=>
@@ -45,7 +25,6 @@ def varsKerDUpperNum (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
         let u0N:ℤ:=max 0 uN
         acc2+(u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden)
       else acc2) acc) 0
-
 private lemma list_foldl_add {α:Type*} (l:List α) (f:α→ℤ) (init:ℤ):
     l.foldl (fun acc x=> acc+f x) init=init+(l.map f).sum:=by
   induction l generalizing init with
@@ -53,7 +32,6 @@ private lemma list_foldl_add {α:Type*} (l:List α) (f:α→ℤ) (init:ℤ):
   | cons a t ih=>
       simp only [List.foldl_cons,List.map_cons,List.sum_cons,ih]
       ring
-
 private lemma list_sum_range_eq_finset_sum (n:ℕ) (f:ℕ→ℤ):
     ((List.range n).map f).sum = ∑ i∈Finset.range n,f i:=by
   induction n with
@@ -61,13 +39,11 @@ private lemma list_sum_range_eq_finset_sum (n:ℕ) (f:ℕ→ℤ):
   | succ k ih=>
       rw [List.range_succ,List.map_append,List.sum_append,ih,Finset.sum_range_succ]
       simp
-
 lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0 < wY) (Wnum Wden:ℤ) (hden:0 < Wden):
     (varsKerDUpperNum wY s Wnum Wden:ℚ)/((8*(wY:ℤ)*Wden*Wden:ℤ):ℚ) =
       varsKerDUpperQ wY ((Wnum:ℚ)/(Wden:ℚ)) s:=by
   have hwQ:(0:ℚ) < (wY:ℚ):=by exact_mod_cast hwY
   have hdQ:(0:ℚ) < (Wden:ℚ):=by exact_mod_cast hden
-  -- Rewrite nested foldl to Finset double sum!
   let term (k r:ℕ):ℤ:=
     if k+r≤s then
       let uN:ℤ:=Wnum - ((k*(wY - 1)+r*wY:ℕ):ℤ)*Wden
@@ -139,17 +115,12 @@ lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0 < wY) (Wnum Wden:ℤ) (hden:0 < Wden
     field_simp [hwQ.ne',hdQ.ne']
     ring
   · simp
-
-/-- Exact integer numerator of `vquotLbQ d m s (cNum / cDen)` over `vquotDen m cDen`. -/
 def vquotNum (d m s:ℕ) (cNum cDen:ℤ):ℤ:=
   let W:ℕ:=2*B6407HybridP64.A*m - 1
   (varsKerDExact wY W s:ℤ)*(8*(wY:ℤ)*cDen*cDen) -
     varsKerDUpperNum wY (s - d) ((W:ℤ)*cDen - cNum*(wY:ℤ)) cDen
-
-/-- Exact positive denominator of `vquotLbQ d m s (cNum / cDen)`. -/
 def vquotDen (m:ℕ) (cDen:ℤ):ℤ:=
   (N:ℤ)*(m:ℤ)*(m:ℤ)*(8*(wY:ℤ)*cDen*cDen)
-
 lemma vquotNum_div_eq (d m s:ℕ) (hm:0 < m) (cNum cDen:ℤ) (hden:0 < cDen):
     (vquotNum d m s cNum cDen:ℚ)/(vquotDen m cDen:ℚ) =
       vquotLbQ d m s ((cNum:ℚ)/(cDen:ℚ)):=by
@@ -170,18 +141,7 @@ lemma vquotNum_div_eq (d m s:ℕ) (hm:0 < m) (cNum cDen:ℤ) (hden:0 < cDen):
   rw [hW, ← varsKerDUpperNum_eq wY (s - d) hwY _ cDen hden]
   push_cast
   field_simp [hNm2.ne',hwQ.ne',hdQ.ne']
-
-/-! ### Part 2: Pure-`Int` Affine Cap Checker (`card_le_of_biPoly_pow` & `hybrid_p64_card_le`) -/
-
-/-- Exact integer ceiling `⌈p / q⌉` for `p : ℕ`, `q : ℕ` (`q > 0`). -/
 def ceilDivNat (p q:ℕ):ℕ:=(p+q - 1)/q
-
-/-- Pure-`ℕ`/`ℤ` checker verifying that the affine ArkLib or Hybrid-P64 bound for a single `(m, s)`
-with surplus `≥ δNum / δDen`, weight upper bound `cHiNum / cHiDen`, gap upper bound `hiGNum / hiGDen`,
-power `q₀ ∈ {1, 2}`, satisfies:
-  `∀ D_ZF, |S| ≤ c1Bkt * D_ZF + c0Bkt`!
-When `useP64 = true`, ALSO verifies all 17 side conditions of `B6407HybridP64.hybrid_p64_card_le`
-with explicit integer witnesses `(h0, q_aux, slack, P0, M0, Cd, Ch)`! -/
 structure CapWitness where
   useP64:Bool
   h0:ℕ
@@ -194,15 +154,12 @@ structure CapWitness where
   c1Bkt:ℕ
   c0Bkt:ℕ
   deriving Repr
-
-/-- Helper: pure-`ℕ` check of the 4 affine linear-cap inequalities. -/
 def checkLinearCap (d m s W I0 rkSd δNum δDen q₀ c1Bkt c0Bkt kHNum kHDen k0Num k0Den:ℕ):Bool:=
   decide (kHNum*(d+s)≤c1Bkt*kHDen) &&
   decide (kHNum*(d*rkSd*δDen+s*m*m*δNum)≤c1Bkt*kHDen*m*m*δNum) &&
   decide (kHNum*(d*q₀*(W/wY))*k0Den+k0Num*kHDen≤c0Bkt*kHDen*k0Den) &&
   decide (kHNum*d*(q₀*(W/wY)*I0*δDen+N*m*m*δNum)*k0Den +
     k0Num*kHDen*N*m*m*δNum≤c0Bkt*kHDen*k0Den*N*m*m*δNum)
-
 private lemma checkLinearCap_mp {d m s W I0 rkSd δNum δDen q₀ c1Bkt c0Bkt kHNum kHDen k0Num k0Den:ℕ}
     (h:checkLinearCap d m s W I0 rkSd δNum δDen q₀ c1Bkt c0Bkt kHNum kHDen k0Num k0Den=true):
     (kHNum*(d+s)≤c1Bkt*kHDen) ∧
@@ -213,8 +170,6 @@ private lemma checkLinearCap_mp {d m s W I0 rkSd δNum δDen q₀ c1Bkt c0Bkt kH
   unfold checkLinearCap at h
   simp only [Bool.and_eq_true,decide_eq_true_eq] at h
   exact ⟨h.1.1.1,h.1.1.2,h.1.2,h.2⟩
-
-/-- Helper: pure-`ℕ` check of all 22 side conditions of `B6407HybridP64.hybrid_p64_card_le`! -/
 def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
   let M_W:ℕ:=(4*W_Phi)/wY
   let N_eff:ℕ:=(B6407HybridP64.A - wY)+DeltaMax
@@ -243,9 +198,6 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
   (q₀*(tNum+(N - wY - 1)*tDen)≤w.Ch*tDen) &&
   (2*N_eff*N*(2*q₀+2)≤w.Ch*w.M0) &&
   (2*N_eff*(4*q₀+1)≤w.Ch*10000)
-
-/-- Exact `ℕ` check of the linear coefficient `kH` and constant `k0` from `CapWitness`,
-plus affine verification `kH * aH ≤ c1Bkt` and `kH * bH + k0 ≤ c0Bkt`! -/
 def checkCapWitness (d m s cHiNum cHiDen δNum δDen hiGNum hiGDen q₀:ℕ) (w:CapWitness):Bool:=
   if m == 0 || s < d || cHiDen == 0 || δNum == 0 || δDen == 0 || hiGDen == 0 then false
   else
@@ -271,7 +223,6 @@ def checkCapWitness (d m s cHiNum cHiDen δNum δDen hiGNum hiGDen q₀:ℕ) (w:
       let k0:ℕ:=(w.Cd+M_B+B)*q₀*B+w.Ch*B
       checkSideP64 d m B W_Phi DeltaMax q₀ w &&
         checkLinearCap d m s W I0 rkSd δNum δDen q₀ w.c1Bkt w.c0Bkt kH 1 k0 1
-
 private lemma checkSideP64_card_le
     (u₀ u₁:Idx→Fld) (d m B H W_Phi DeltaMax q₀:ℕ) (w:CapWitness)
     (hq₀:q₀=1∨q₀=2)
@@ -379,7 +330,6 @@ private lemma checkSideP64_card_le
     dsimp only [M_B,M_W];push_cast;ring
   rw [hrew'] at hp64
   exact hp64
-
 private lemma checkLinBridge
     (d m s W I0 rkSd δNum δDen q₀ D_ZF D_Z' c1Bkt c0Bkt kHNum kHDen k0Num k0Den:ℕ)
     (hm:0 < m) (hδNum:0 < δNum) (hδDen:0 < δDen) (hkHD:0 < kHDen) (hk0D:0 < k0Den)
@@ -480,13 +430,11 @@ private lemma checkLinBridge
           (((m:ℚ)*(m:ℚ))*((δNum:ℚ)/(δDen:ℚ)))+1):=by
       rw [hH_cast];nlinarith
     nlinarith [mul_le_mul_of_nonneg_left hH_le hkH_nn,mul_le_mul_of_nonneg_right h1bQ hDZF_nn]
-
 private lemma arklib_alg (B H q₀ tNum tDen psi c0:ℚ) (htDen:tDen≠0):
     (2*B - 1)*H+(tNum/tDen)*(q₀*B+H*psi)+q₀*c0*B =
     (((2*B - 1)*tDen+tNum*psi)/tDen)*H +
     ((tNum*q₀*B+q₀*c0*B*tDen)/tDen):=by
   field_simp [htDen];ring
-
 private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
     (hB1:1≤B) (h2wY1:1≤2*wY_) (htDen:0 < A_ - wY_):
     let tNum:ℕ:=N_ - wY_
@@ -515,7 +463,6 @@ private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
     simp only [Nat.cast_add,Nat.cast_mul]
   rw [hpsiQ,hkH_cast,hk0_cast]
   exact arklib_alg (B:ℚ) (H:ℚ) (q₀:ℚ) (tNum:ℚ) (tDen:ℚ) (psi:ℚ) ((N_ - wY_ - 1:ℕ):ℚ) htDenQ.ne'
-
 private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
     (hB1:1≤B) (htDen:0 < A_ - wY_):
     let tNum:ℕ:=N_ - wY_
@@ -536,7 +483,6 @@ private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
   calc (H:ℚ)=1*(H:ℚ)+0:=by ring
     _≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=
       add_le_add (mul_le_mul_of_nonneg_right h1 hH0) h2
-
 private lemma checkArklib_card_le
     (u₀ u₁:Idx→Fld) (B H q₀:ℕ) (hq₀pos:1≤q₀) (hB1:1≤B)
     (Φ:Polynomial (Polynomial (Polynomial Fld)))
@@ -560,12 +506,6 @@ private lemma checkArklib_card_le
   have hark_eq:arklibBoundPowQ q₀ B H=_:=arklib_eq_ratio wY N B6407HybridP64.A B H q₀ hB1 h2wY1 htDen
   rw [hark_eq] at hark
   exact hark.trans (max_le (arklib_H_le_ratio wY N B6407HybridP64.A B H q₀ hB1 htDen) le_rfl)
-
-/-- **Soundness of `checkCapWitness` (ArkLib or Hybrid-P64):**
-Whenever `checkCapWitness ... w = true`, for ANY `D_ZF : ℕ` and `D_Z' = max (D_ZF + q₀*(W/wY))
-(⌊(rk(m,s-d)*D_ZF + q₀*(W/wY)*I0/N) / (m^2 * δ)⌋ + 1)` and `H = d * D_Z' + s * D_ZF`,
-every nonzero `Φ : Tri` of `deg_Y ≤ B`, `deg_Z ≤ H`, `wd Φ wY ≤ W_Phi` (with `hΦgap` when `useP64 = true`)
-has `(S.card : ℚ) ≤ w.c1Bkt * D_ZF + w.c0Bkt`! -/
 theorem checkCapWitness_sound
     (u₀ u₁:Idx→Fld) (d m s cHiNum cHiDen δNum δDen hiGNum hiGDen q₀ D_ZF D_Z':ℕ)
     (w:CapWitness)
@@ -626,29 +566,17 @@ theorem checkCapWitness_sound
       hside_chk Φ hΦ hWΦ hB hH S P Az hP hcurve hcard hmatch hbad (hΦgap huse)
     exact hp64.trans (checkLinBridge d m s _ _ _ δNum δDen q₀ D_ZF D_Z' w.c1Bkt w.c0Bkt _ 1 _ 1
       hm hδNum hδDen (by norm_num) (by norm_num) hDZ'_le h1a h1b h2a h2b)
-
-/-! ### Part 3: Universal Sparse-`Int` Table 4 Farkas Verifier & Soundness Theorem -/
-
-/-- Exact static scale denominator `BASE_DEN = 4 * N = 8,388,608` (clears ALL denominators in ALL Table 4 rows!). -/
 def BASE_DEN:ℤ:=4*(N:ℤ)
-
-/-- One sparse inequality or equality row: `∑ (j, a_j) * x_j ≤ rhsNum / rhsDen` (with LHS entries scaled by `BASE_DEN`!). -/
 structure SparseRow where
   entries:List (Nat × Int)
   rhsNum:Int
   rhsDen:Int
   deriving Repr
-
-/-- Exact rational `ker(D)` rank difference `(rankKerD m s - rankKerD (m - k) (s - d)) / m^2`. -/
 def rankDiffQ (d m s k:ℕ):ℚ:=
   ((rankKerD m s - rankKerD (m - k) (s - d):ℕ):ℚ)/((m:ℚ)*(m:ℚ))
-
 end B6407IntFarkas
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407IntFarkas
-
--- merged module Native6407Caps
 section Merged_Native6407Caps
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6407IntFarkas
@@ -659,65 +587,32 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
     checkSideP64 1 m B W D q c &&
     decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
   else
-    let den:=1478901-1048575
+    let den:=1478821-1048575
     let num:=2097152-1048575
     let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
     decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))
-
 end Binary6407NativeCaps
-
 end Merged_Native6407Caps
 end
 section
 set_option Elab.async false
-
-/-!
-# Shared Exact Sparse-Row Builders for Table 4A (32 non-`K` branches) and Table 4B (84 `K ≠ 0` branches)
-
-Both the kernel-`decide` certificate modules (`B6401CertsT4a`, `B6401CertsT4b1`, `B6401CertsT4b2`)
-and the algebraic soundness module (`B6401Table4Alg`) import this file so that the `Array SparseRow`
-checked by `checkT4Bucket` and the `Array SparseRow` proved satisfied by algebraic `ker(D)` bounds
-are **definitionally identical**!
-
-All LHS entries are exact integers scaled by `BASE_DEN = 4 * N = 8,388,608`.
-All static RHS fractions share denominator `BASE_DEN` so `dualRhsFrac` merges them in `O(1)` with
-zero denominator blowup.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407T4Rows
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open B6407IntFarkas
-
-/-! ### Exact coefficient & RHS constructors -/
-
-/-- Scale an integer coefficient `k` by `BASE_DEN = 4 * N`. -/
 @[inline] def cI (k:ℤ):ℤ:=k*BASE_DEN
-
-/-- Scale a half-integer `k / 2` by `BASE_DEN = 4 * N`. -/
 @[inline] def cH (k:ℤ):ℤ:=k*(2*(N:ℤ))
-
-/-- Scale a quarter-integer `k / 4` by `BASE_DEN = 4 * N`. -/
 @[inline] def cQ (k:ℤ):ℤ:=k*(N:ℤ)
-
-/-- Scale `k * (wY / N)` by `BASE_DEN = 4 * N`. -/
 @[inline] def cW (k:ℤ):ℤ:=k*(4*(wY:ℤ))
-
-/-- Static inequality row with RHS `num4 / 4 + (if eps then 30 / N else 0)` over `BASE_DEN = 4 * N`. -/
 @[inline] def mkStat (entries:List (Nat × Int)) (num4:ℤ) (eps:Bool:=true):SparseRow:=
   { entries:=entries
     rhsNum:=num4*(N:ℤ)+if eps then 120 else 0
     rhsDen:=BASE_DEN }
-
-/-- Static equality row with RHS `num4 / 4` over `BASE_DEN = 4 * N`. -/
 @[inline] def mkEq (entries:List (Nat × Int)) (num4:ℤ:=0):SparseRow:=
   { entries:=entries
     rhsNum:=num4*(N:ℤ)
     rhsDen:=BASE_DEN }
-
-/-- Common prefix of `ubRows` and `eqRows` shared by ALL 116 Table 4 branches! -/
 def baseT4Rows (ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     List SparseRow × List SparseRow:=
   let eq0:SparseRow:=mkEq [(0,cI 1),(1,cI 1),(2,cI 1),(3,cI 1)] 4
@@ -748,29 +643,17 @@ def baseT4Rows (ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
          rhsDen:=(N:ℤ)*(hiGDen:ℤ) }]
     else []
   (ubCore ++ ubLoG ++ ubHiG,[eq0])
-
-/-! ### Part 1: Table 4A (32 non-`K` branches) -/
-
-/-- Branch tag for Table 4A (`36` total branches):
-- `det` (1), `p0_zero` (1)
-- `P0(m21Nz, rGt, p0M10D4, q2M21M10)` (2 + 8 = 10 valid combos)
-- `b1c1(rGt, r4g4, bCase)` (2 × 2 × 6 = 24 combos; `bCase ∈ 0..5`:
-  `0=B1_D2_holds, 1=B1_D2_fail, 2=B2_ODE_holds, 3=B2_ODE_fail, 4=B2_W2b_ODE_holds, 5=B2_W2b_ODE_fail`) -/
 inductive T4ABranch where
   | det
   | p0Zero
   | p0 (m21Nz rGt p0M10D4 q2M21M10:Bool)
   | b1c1 (rGt r4g4:Bool) (bCase:Nat)
   deriving Repr,DecidableEq
-
 def t4aNumVars:T4ABranch→Nat
   | .det=> 10
   | .p0Zero=> 10
   | .p0 .. => 23
   | .b1c1 .. => 21
-
-/-- Static `(ubExtra, eqExtra)` rows for each of the 32 Table 4A branches, matching
-`gen_exact_master_6401.build_nonK_branch_specs` row-for-row! -/
 def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
   | .det=>
     let ic:=9
@@ -860,9 +743,7 @@ def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
       if !r4g4 then [mkStat [(17,cI 1),(9,cI (-4)),(ic,cH (-1))] (-2)]
       else [mkStat [(17,cI 1),(10,cI (-1)),(12,cI (-4))] 0]
     let b1Rows:List SparseRow:=[
-      -- (an0=1, am1=0, ae1=4, ae2=8, aerem=7, ad=0, aL=3/2)
       mkStat [(10,cI 1),(17,cI (-1)),(1,cI 1),(2,cI 3),(4,cI (-3)),(0,cI (-1)),(14,cI (-5)),(15,cI (-11)),(16,cI (-7))] 0,
-      -- (an0=1, am1=0, ae1=4, ae2=5, aerem=3, ad=0, aL=2)
       mkStat [(10,cI 1),(17,cI (-1)),(1,cI 1),(2,cI 3),(3,cI (-1)),(4,cI (-4)),(0,cI (-1)),(14,cI (-5)),(15,cI (-8)),(16,cI (-3))] 0
     ]
     let rB:List SparseRow:=
@@ -892,38 +773,22 @@ def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
          mkStat [(17,cI (-1)),(10,cI (-1)),(1,cI 2),(2,cI 4),(3,cI 4),(14,cI (-2)),(15,cI (-4))] 0,
          mkStat [(9,cI 4),(0,cI (-8)),(1,cI (-3)),(14,cI (-5)),(15,cI (-11)),(16,cI (-8)),(10,cI (-2)),(17,cI (-1)),(2,cI 3),(3,cI 3)] 0]
     (rCore ++ rR ++ rT ++ rB,eq0 ++ eqR)
-
 def buildT4ARows (br:T4ABranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     Array SparseRow × Array SparseRow:=
   let ic:=t4aNumVars br - 1
   let (ubB,eqB):=baseT4Rows ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen
   let (ubS,eqS):=t4aStaticRows br
   ((ubB ++ ubS).toArray,(eqB ++ eqS).toArray)
-
-/-! ### Part 2: Table 4B (84 `K ≠ 0` branches, `nv = 49, ic = 48`) -/
-
-/-- Branch tag for Table 4B (`2 × 2 × 3 × 7 = 84` branches):
-- `rGt`: `false = "r<=d+0.5"`, `true = "r> d+0.5"`
-- `vCancel`: `false = "V_no_cancel"`, `true = "V_cancel"`
-- `q1Case`: `0 = "D8g0"`, `1 = "D4r2g2"`, `2 = "r4g4"`
-- `odeCase`:
-  `0 = "ODE_holds_B1h"`, `1 = "ODE_holds_W2a1"`, `2 = "ODE_holds_W2a2"`, `3 = "ODE_holds_W2b"`,
-  `4 = "ODE_fail_B1h"`, `5 = "ODE_fail_W2a"`, `6 = "ODE_fail_W2b"` -/
 structure T4BBranch where
   rGt:Bool
   vCancel:Bool
   q1Case:Nat
   odeCase:Nat
   deriving Repr,DecidableEq
-
-/-- Exact STEP15 row constructor (inputs scaled by 2 to stay pure `ℤ`!), matching
-`gen_exact_master_6401.add_r15` bit-for-bit!
-`mode`: `0 = "diff"`, `1 = "c04_w2a1"`, `2 = "c04_w2a2"`. -/
 def mkR15 (r2:Array ℤ) (mode:Nat):SparseRow:=
   let am0:=r2[0]! ;let amb:=r2[1]! ;let am1:=r2[2]! ;let am2:=r2[3]! ;let ak3:=r2[4]!
   let amL0:=r2[5]! ;let amu1:=r2[6]! ;let amuO:=r2[7]! ;let alam:=r2[8]! ;let adin:=r2[9]!
   let admL:=r2[10]!;let adoth:=r2[11]!;let aL0:=r2[12]!;let aa1:=r2[13]!;let aLnoU:=r2[14]!
-  -- Each raw coefficient is (value / 2), except col 9 which is -(1/2)*aa1 = -(aa1_2 / 4)!
   let base:List (Nat × Int):=[
     (0,cH (-am0)),(1,cH (-am0)),(18,cH (am0 - am1)),(26,cH (-amb)),
     (2,cH (-am2)),(19,cH am2),(3,cH (-am2)),(20,cH (am2 - ak3)),
@@ -936,16 +801,11 @@ def mkR15 (r2:Array ℤ) (mode:Nat):SparseRow:=
     if mode == 0 then ([(11,cI 1),(30,cI (-1))],0)
     else if mode == 1 then ([(11,cI 2),(13,cI (-2)),(16,cI (-2)),(9,cI (-5)),(17,cI 4)], -12)
     else ([(11,cI 1),(12,cI (-1)),(10,cI 2),(13,cI (-2))], -16)
-  -- Note: accumDualCols sums duplicate keys identically to merging them, and 16/9/17 only appear twice in mode 1!
   mkStat ((base ++ extra.1).filter fun p=> p.2 != 0) extra.2 true
-
 def row0A_2:Array ℤ:= #[2,4,0, -11, -4, -10,0,11,6,6, -4,1, -2,0, -2]
 def row0C0_2:Array ℤ:= #[2,7,0, -8, -10, -13,2,10,9,2, -16,2, -5,0, -5]
 def row0C1_2:Array ℤ:= #[2,3,0, -8, -2, -9,2,10,5,10, -16,2, -1,0, -1]
 def rowC04_2:Array ℤ:= #[8,8,0, -8, -8, -8,0,8,8,8,0,8, -4,0, -4]
-
-/-- Static `(ubExtra, eqExtra)` rows for each of the 84 Table 4B branches, matching
-`gen_exact_master_6401.build_exact_K_rows` row-for-row! -/
 def t4bStaticRows (br:T4BBranch):List SparseRow × List SparseRow:=
   let ic:=48
   let eqCore:List SparseRow:=[
@@ -1060,15 +920,11 @@ def t4bStaticRows (br:T4BBranch):List SparseRow × List SparseRow:=
         (u0 ++ [mkStat [(37,cI (-1)),(11,cI (-1)),(30,cI (-1))] (-4),
                 mkStat [(37,cI 1),(16,cI 2),(9,cI 5),(17,cI (-4)),(11,cI (-1)),(30,cI (-1))] 4],[])
   (ubCore ++ ubR ++ ubV ++ ubQ1 ++ ubODE,eqCore ++ eqR ++ eqV ++ eqODE)
-
 def buildT4BRows (br:T4BBranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     Array SparseRow × Array SparseRow:=
   let (ubB,eqB):=baseT4Rows 48 cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen
   let (ubS,eqS):=t4bStaticRows br
   ((ubB ++ ubS).toArray,(eqB ++ eqS).toArray)
-
-/-! ### Part 3: Bin-level bucket-ladder checker (`checkT4Bin`) -/
-
 end B6407T4Rows
 end ProximityPrize.SubmissionBinaryLower
 end

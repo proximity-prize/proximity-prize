@@ -3,30 +3,23 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixResultantPadding6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 section
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 private abbrev red:PowerSeries K →+* K:=PowerSeries.constantCoeff
 private abbrev φ:K[X] →+* PowerSeries K:=coeToPowerSeries.ringHom
-
 private theorem red_phi:(red:PowerSeries K→+*K).comp φ=evalRingHom 0:=by
   apply RingHom.ext
   intro a
   simp only [RingHom.comp_apply,coeToPowerSeries.ringHom_apply,Polynomial.constantCoeff_coe,
     coe_evalRingHom,coeff_zero_eq_eval_zero]
-
 private theorem ps_unit (a:PowerSeries K) (h:red a≠0):IsUnit a:=
   PowerSeries.isUnit_iff_constantCoeff.mpr h.isUnit
-
 theorem localForest_resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
     (trees:List (JetTree K[X] B))
     (adm: ∀ t∈trees,t.admissible (evalRingHom 0:K[X]→+*K))
@@ -85,7 +78,6 @@ theorem localForest_resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   intro j hj
   simpa only [coeToPowerSeries.ringHom_apply,Polynomial.coeff_coe] using
     (PowerSeries.X_pow_dvd_iff.mp H) j hj
-
 theorem Extraction.resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
     (E:Extraction B p q e) (dp:0< d) (ep:0< e)
     (pd:p.natDegree≤ d) (qd:q.natDegree≤ e) (pn:p≠0)
@@ -93,7 +85,6 @@ theorem Extraction.resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
     (X:K[X])^((E.trees.map JetTree.squareMass).sum)∣resultant p q d e:=
   localForest_resultant_budget_left E.trees E.admissible E.distinct E.mass E.left E.right
     dp ep pd qd pn c reg
-
 theorem Extraction.resultant_budget_right {B:ℕ} {p q:BiPoly K} {d e:ℕ}
     (E:Extraction B p q d) (dp:0< d) (ep:0< e)
     (pd:p.natDegree≤ d) (qd:q.natDegree≤ e) (qn:q≠0)
@@ -103,7 +94,6 @@ theorem Extraction.resultant_budget_right {B:ℕ} {p q:BiPoly K} {d e:ℕ}
     ep dp qd pd qn c reg
   rw [resultant_comm q p e d] at H
   exact (IsUnit.dvd_mul_left (isUnit_one.neg.pow _)).mp H
-
 theorem extract_local_budget_roots [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
     (dp:0< d) (ep:0< e) (pd:p.natDegree≤ d) (qd:q.natDegree≤ e)
     (pn:p≠0) (qn:q≠0) (prim:residue p≠0∨residue q≠0):
@@ -119,28 +109,21 @@ theorem extract_local_budget_roots [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
   · let E:=extractForestRoots B p q e pn qn (Or.inr ⟨h,natDegree_map_le.trans qd⟩)
     obtain ⟨c,reg⟩:=site (residue q) h
     exact ⟨e,le_max_right _ _,E,E.core.resultant_budget_left dp ep pd qd pn c reg⟩
-
 end
 section
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 abbrev Event (K:Type*):=List K × ℕ
-
 noncomputable def JetTree.entries:{h:ℕ}→ JetTree K[X] h→ List (Event K)
   | 0,t=> [([t.1.eval 0],t.2)]
   | _+1,t=>
     ([t.1.eval 0],t.2.1)::
       t.2.2.flatMap (fun child=> child.entries.map (fun e=> (t.1.eval 0::e.1,e.2)))
-
 def keyMatches (c:List K) (s:K[X]):Prop:=
   ∀ i:Fin c.length,s.coeff i.val=c.get i
-
 theorem sectionTail_coeff (s:K[X]) (i:ℕ):
     (sectionTail s).coeff i=s.coeff (i+1):=by
   conv_rhs=> rw [sectionTail_eq s]
   simp [coeff_add,coeff_X_mul]
-
 theorem matches_cons (y:K) (c:List K) (s:K[X]):
     keyMatches (y::c) s↔y=s.eval 0∧keyMatches c (sectionTail s):=by
   constructor
@@ -154,14 +137,11 @@ theorem matches_cons (y:K) (c:List K) (s:K[X]):
     induction i using Fin.cases with
     | zero=> simpa [coeff_zero_eq_eval_zero] using hy.symm
     | succ i=> simpa [sectionTail_coeff] using h i
-
 private theorem list_sum_map_flatMap {A B:Type*} (f:A→ List B) (g:B→ℕ) (L:List A):
     ((L.flatMap f).map g).sum=(L.map (fun a=> ((f a).map g).sum)).sum:=by
   induction L with
   | nil=> rfl
   | cons x xs ih=> simp [List.flatMap_cons,List.map_append,List.sum_append,ih]
-
-/-- Flattening the tree preserves the square cost of every node. -/
 theorem JetTree.entries_squareMass {h:ℕ} (t:JetTree K[X] h):
     (t.entries.map (fun e=> e.2^2)).sum=t.squareMass:=by
   induction h with
@@ -174,8 +154,6 @@ theorem JetTree.entries_squareMass {h:ℕ} (t:JetTree K[X] h):
     intro c _
     rw [List.map_map]
     exact ih c
-
-/-- The total weight of matched flattened keys is the recursive reward. -/
 theorem JetTree.entries_reward {h:ℕ} (t:JetTree K[X] h) (s:K[X]):
     (t.entries.map (fun e=> if keyMatches e.1 s then e.2 else 0)).sum=t.reward s:=by
   classical
@@ -209,7 +187,6 @@ theorem JetTree.entries_reward {h:ℕ} (t:JetTree K[X] h) (s:K[X]):
         funext v
         simp [g,matches_cons,e]
       simp [ge]
-
 theorem JetTree.entries_nonempty_key {h:ℕ} (t:JetTree K[X] h):
     ∀ e∈t.entries,e.1≠[]:=by
   cases h
@@ -221,7 +198,6 @@ theorem JetTree.entries_nonempty_key {h:ℕ} (t:JetTree K[X] h):
     · obtain ⟨c,_,hc⟩:=List.mem_flatMap.mp he
       obtain ⟨v,_,rfl⟩:=List.mem_map.mp hc
       simp
-
 theorem JetTree.entries_head {h:ℕ} (t:JetTree K[X] h) (e:Event K)
     (he:e∈t.entries): ∃ rest,e.1=t.center.eval 0::rest:=by
   cases h with
@@ -236,7 +212,6 @@ theorem JetTree.entries_head {h:ℕ} (t:JetTree K[X] h) (e:Event K)
     · obtain ⟨c,_,hc⟩:=List.mem_flatMap.mp he
       obtain ⟨v,_,rfl⟩:=List.mem_map.mp hc
       exact ⟨v.1,rfl⟩
-
 theorem JetTree.entries_pos {h:ℕ} (t:JetTree K[X] h)
     (good:t.admissible (evalRingHom 0:K[X]→+*K)):
     ∀ e∈t.entries,0< e.2:=by
@@ -254,7 +229,6 @@ theorem JetTree.entries_pos {h:ℕ} (t:JetTree K[X] h)
     · obtain ⟨c,ct,hc⟩:=List.mem_flatMap.mp he
       obtain ⟨v,vc,rfl⟩:=List.mem_map.mp hc
       exact ih c (good.2.2.2 _ ct) v vc
-
 private theorem pairwise_concat {A B:Type*} (rel:B→ B→ Prop)
     (L:List A) (f:A→ List B) (inner: ∀ a∈L,(f a).Pairwise rel)
     (cross:L.Pairwise (fun a b=> ∀ x∈f a,∀ y∈f b,rel x y)):
@@ -267,7 +241,6 @@ private theorem pairwise_concat {A B:Type*} (rel:B→ B→ Prop)
     intro x hx y hy
     obtain ⟨c,cl,cy⟩:=List.mem_flatMap.mp hy
     exact (List.pairwise_cons.mp cross).1 c cl x hx y cy
-
 private theorem different_heads {h:ℕ} (t u:JetTree K[X] h)
     (d:t.center.eval 0≠u.center.eval 0) (e:Event K) (ee:e∈t.entries)
     (f:Event K) (ff:f∈u.entries):e.1≠f.1:=by
@@ -276,7 +249,6 @@ private theorem different_heads {h:ℕ} (t u:JetTree K[X] h)
   rw [eL,fM]
   intro es
   exact d (List.cons.inj es).1
-
 theorem JetTree.entries_distinct {h:ℕ} (t:JetTree K[X] h)
     (good:t.admissible (evalRingHom 0:K[X]→+*K)):
     t.entries.Pairwise (fun a b=> a.1≠b.1):=by
@@ -303,7 +275,6 @@ theorem JetTree.entries_distinct {h:ℕ} (t:JetTree K[X] h)
         obtain ⟨w,hw,rfl⟩:=List.mem_map.mp hf
         intro eq
         exact different_heads c d ne v hv w hw (List.cons.inj eq).2
-
 theorem forest_entries_distinct {h:ℕ} (L:List (JetTree K[X] h))
     (good: ∀ t∈L,t.admissible (evalRingHom 0:K[X]→+*K))
     (distinct:L.Pairwise (fun t u=> t.center.eval 0≠u.center.eval 0)):
@@ -311,7 +282,6 @@ theorem forest_entries_distinct {h:ℕ} (L:List (JetTree K[X] h))
   apply pairwise_concat
   · exact fun t ht=> t.entries_distinct (good t ht)
   · exact List.Pairwise.imp (fun {t u} d=> different_heads t u d) distinct
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

@@ -2,60 +2,50 @@ import ProximityPrize.SubmissionBinaryLower.EvenRefund50
 import ProximityPrize.SubmissionBinaryLower.EvenSweep49
 import ProximityPrize.SubmissionBinaryLower.EvenShape48
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend (algebraMap K L)
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 def Ticket49 (P:ℤ) (db dt:ℚ) (x : ℕ → ℚ) (z m : ℚ) : Prop :=
   ∀ (A0 A1 V D0 U F W AA C0 JT : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W →
     (∀ {i b v k t y w a G c : ℤ},
         AstraLog6430.EvenReal48 P i b v k t y w a G c →
           V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)) →
     EvenRow49 A0 A1 V D0 U F W AA C0 JT x z m db dt
-
 def EvenRow50 (A0 A1 V D0 U F W AA C0 JT Q : ℤ) (x : ℕ → ℚ) (z m db dt back : ℚ) : Prop :=
   2*(V*x 6 - A0*(x 4+x 5) + A1*x 5) + 2*(2*D0+U+W)*db + (2*D0+3*U-W)*dt ≤
     2*(D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
     F*yDegree x + AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m+Q*back)
-
 def Ticket50 (P:ℤ) (db dt:ℚ) (x : ℕ → ℚ) (z m back : ℚ) : Prop :=
   ∀ (A0 A1 V D0 U F W AA C0 JT Q : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W → 0≤ Q →
     (∀ {i b v k t y w a G c u : ℤ},
         AstraLog6430.EvenReal48 P i b v k t y w a G c → 0≤ u → 8*k-4*w-34-31*i≤ u →
           V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*u) →
     EvenRow50 A0 A1 V D0 U F W AA C0 JT Q x z m db dt back
-
 theorem Ticket50.old {P:ℤ} {db dt:ℚ} {x:ℕ→ℚ} {z m back:ℚ} (h:Ticket50 P db dt x z m back) :
     Ticket49 P db dt x z m := by
   intro A0 A1 V D0 U F W AA C0 JT hA hC hAA hW pay
   simpa only [EvenRow50,EvenRow49,Int.cast_zero,zero_mul,add_zero] using
     h A0 A1 V D0 U F W AA C0 JT 0 hA hC hAA hW le_rfl (fun st _ _=>by simpa only [zero_mul,add_zero] using pay st)
-
 theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
     (j : ℕ) (level : 16≤((2^j:ℕ):ℤ))
     (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J*e).derivative ≠ 0)
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (hpower : EvenPowers47 data j)
-
     : ∃ m : ℤ,
         B6444Jet.Caps48 ((2^j:ℕ):ℤ) B.den.natDegree (alphaY (C A.eta) B.num B.den).natDegree m ∧
         m≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
@@ -74,7 +64,6 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     ((((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
       (terminalSupport y ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪ terminalSupport (ext lead)) ∪
       ((D.gj 2).map jK).roots.toFinset) ∪ terminalSupport db) ∪ terminalSupport dt
-
   let joint:=B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites
   have num43 : 2^j * J.natDegree = 524288+B.den.natDegree := by
     have d := (A.second_G_degree B input.bn input.width).2
@@ -199,5 +188,4 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
   simp only [terminalCoordinates] at qRow ⊢
   push_cast
   linarith only [qRow]
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -2,15 +2,12 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 4800
-
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 private theorem cross_budget (p : Rows)
     (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P) :
@@ -22,9 +19,6 @@ private theorem cross_budget (p : Rows)
   have hq := p.wronskian
   have hd := p.second_factor
   omega
-
-/-- When the derivative of R*T is nonzero its order recovers the
-    contribution from the second denominator. -/
 theorem product (p : Rows) (te : T+k+3*i ≥ 0)
     (ke : k%2=0) (pe : (P+d)%2=0)
     (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P)
@@ -35,9 +29,6 @@ theorem product (p : Rows) (te : T+k+3*i ≥ 0)
   have hj := p.second_source
   have hd := p.second_factor
   omega
-
-/-- The two square conditions force the missing unit when the leading
-    multiplicity is odd. -/
 theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     (pn : 0≤ P+d) (pe : (P+d)%2=0)
     (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P)
@@ -73,7 +64,6 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     specialize pol (by omega)
     clear * - strong pol hm mt hk hd hj hi h pe pn an
     omega
-
 end
 section
 private theorem short (a i m θ k l Z j T R b o V : ℤ)
@@ -93,7 +83,6 @@ private theorem short (a i m θ k l Z j T R b o V : ℤ)
     omega
   have pr : R≥1-i ∧ T≥1-i := by omega
   omega
-
 private theorem medium (a i m θ k l Z j T R b V : ℤ)
     (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (ht : θ%2=j) (hk : 2*((m+1)/2)-2*i≤ k)
     (tt : T+k+3*i≥0) (flat : (R+T)%2=0) (hb : b ≤ i) (ord : -((θ+T-a)%2) ≤ V)
@@ -112,7 +101,6 @@ private theorem medium (a i m θ k l Z j T R b V : ℤ)
     rcases cap with ca|ca|ca <;> omega
   have ve : 0 ≤ V := by clear * - eq a0 ht j0 pol0 flat ord; omega
   rcases cap with ca|ca|ca <;> omega
-
 private theorem near (a i m θ k l Z j T R b o V : ℤ)
     (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (mt : m≤2*θ)
     (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : o≤θ) (hk : 2*((m+1)/2)-2*i≤ k)
@@ -132,7 +120,6 @@ private theorem near (a i m θ k l Z j T R b o V : ℤ)
   have bound : -1-i ≤ T := by clear * - hit tt par range; omega
   clear * - hit range bound low
   omega
-
 private theorem far (a i m θ k l Z j T R b o V g G : ℤ)
     (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (mt : m≤2*θ)
     (ht : θ%2=j) (lo : a≤2*o+1+i) (hg : θ=o+2*g) (hk : 2*((m+1)/2)-2*i≤ k)
@@ -194,9 +181,6 @@ private theorem far (a i m θ k l Z j T R b o V g G : ℤ)
       omega
     clear * - hg pol aeq oo' de tight
     omega
-
-/-- Logarithmic order of the tilted quotient, summed on the branch
-    where R*T is a square and q*T/a is not. -/
 private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
     (te : T+k+3*i ≥ 0) (bs : 0 ≤ b ∧ b ≤ i)
     (boost : b=1 → a=0 → m+1≤ k+2*i)
@@ -251,9 +235,6 @@ private theorem initial_logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke :
     omega
   exact far _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ha hi mt ht lo hg hk te bs.2 boost ord pol
     strong (by omega) far0 pay ke gp
-
-/-- Logarithmic order of the tilted quotient, summed on the branch
-    where R*T is a square and q*T/a is not. -/
 theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
     (te : T+k+3*i ≥ 0) (bs : 0 ≤ b ∧ b ≤ i)
     (boost : b=1 → a=0 → m+1≤ k+2*i)
@@ -319,7 +300,6 @@ theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
       omega
   clear * - bound
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 end

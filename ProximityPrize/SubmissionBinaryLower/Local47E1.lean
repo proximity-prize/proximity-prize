@@ -7,7 +7,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row47E1 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -88,5 +87,4 @@ theorem row47E1 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     grind (liaSteps := 4000) -ring
   clear * - bad base bound zz need small hi hy fee dd ha hm kd even pe hθ hq ho po pl ft heavy sharp zt g0
   grind (liaSteps := 8500) (splits := 40) -ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

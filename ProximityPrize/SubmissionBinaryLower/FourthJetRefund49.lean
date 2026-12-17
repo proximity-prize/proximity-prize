@@ -11,15 +11,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 noncomputable section
-
 def refund49 (D:KerD45Data) (r pole:K[X]) (v:L):=
   rootMultiplicity v (D.ResY.map jK) -
     (34+11*rootMultiplicity v (Ndom.map jK)+31*(squarePolarAllowance D v).toNat+
       20*rootMultiplicity v (r.map jK)+8*rootMultiplicity v (pole.map jK))
-
 def rebate49 (D:KerD45Data) (r pole:K[X]):=
   ∑v∈(D.ResY.map jK).roots.toFinset,refund49 D r pole v
-
 theorem refund49_sum (D:KerD45Data) (r pole:K[X]) (S:Finset L):
     (∑v∈S,refund49 D r pole v)≤ rebate49 D r pole:=by
   let V:=(D.ResY.map jK).roots.toFinset
@@ -32,9 +29,7 @@ theorem refund49_sum (D:KerD45Data) (r pole:K[X]) (S:Finset L):
       exact Multiset.count_eq_zero.mpr fun m=>h (Multiset.mem_toFinset.mpr m)
     simp [refund49,e]
   exact (Finset.sum_le_sum_of_subset Finset.subset_union_right).trans_eq eq
-
 def back49 (D:KerD45Data) (r t u:K[X]):=
   rebate49 D r (t^2*u) - (u.natDegree+9*t.natDegree)
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

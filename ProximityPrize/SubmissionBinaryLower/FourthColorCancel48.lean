@@ -12,14 +12,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
-
 theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
     (res50:∀n:Projective47.Normal D t,t^19*n.G^6∣D.ResY)
     (b:Projective47 D U P S r t u ix loss)
@@ -88,7 +85,6 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
       ring
     rw [eq] at nz v
     exact ⟨right_ne_zero_of_mul nz,((cr i hi).mul_left (cr j hj)).symm.dvd_of_dvd_mul_left v⟩
-
   · intro i hi
     constructor
     · have h:EuclideanDomain.gcd (S i) (P i)∣d i:=by
@@ -108,5 +104,4 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
       apply mul_left_cancel₀ (grid_unit47 h k)
       rw [e]
       ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

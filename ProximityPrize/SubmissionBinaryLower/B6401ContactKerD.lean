@@ -2,41 +2,17 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic
-
 set_option Elab.async false
-
-/-!
-# Characteristic-2 contact polynomials, `ker(D)` basis `K_W(s)`, `varsKerD_exact`, and `rankKerD`
-
-Formalizes the exact 3- and 4-variable characteristic-2 contact derivation `D = ∂_X + R ∂_Y`
-on `ContactPoly A := A[X][Y][R]`:
-1. `contactDeriv` is a derivation (`D(P · Q) = D(P) Q + P D(Q)`), so `ker(D)` is a subring.
-2. Weighted degree `wdeg wY` with `W(X) = 1, W(Y) = wY, W(R) = wY - 1`:
-   - `wdeg wY (contactDeriv F) + 1 ≤ wdeg wY F` whenever `contactDeriv F ≠ 0`,
-   - hence over any domain, for `F ≠ 0`, `F ∣ contactDeriv F ↔ contactDeriv F = 0`!
-3. Exact parity-disjoint direct-sum characterization of
-   `K_W(s) = { Q ∈ ker(D) : deg_R(Q) ≤ s ∧ wdeg wY Q ≤ W }`
-   with exact cardinality `varsKerDExact wY W s` and convex rational upper bound `varsKerDUpperQ`.
-4. Exact local vanishing rank `rankKerD m s` and concavity of `rankKerD m s - rankKerD (m - k) (s - d)` in `k`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ContactKerD
-
 open Polynomial
 open scoped BigOperators
-
-/-! ### Exact combinatorial dimension and rank formulas -/
-
-/-- Exact rank of `Φ_m : K(s) → F[t, w, R] / (t, w)^m` at one point. -/
 def rankKerD (m s : ℕ) : ℕ :=
   ∑ q ∈ Finset.range (min (s + 1) m),
     let mq := m - q
     mq * (mq + 1) / 2
       + (if q + 1 ≤ s then mq * (mq + 1) / 2 else 0)
       + (if q + 2 ≤ s then (s - 1 - q) * mq else 0)
-
-/-- Exact dimension of `K_W(s) = { Q ∈ ker(D) : deg_R(Q) ≤ s ∧ W(Q) ≤ W }`. -/
 def varsKerDExact (wY W s : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (s + 1),
     ∑ r ∈ Finset.range 2,
@@ -49,8 +25,6 @@ def varsKerDExact (wY W s : ℕ) : ℕ :=
           (bmax + 1) * c0 - wY * bmax * (bmax + 1) / 2
         else 0
       else 0
-
-/-- Exact rational upper bound on `varsKerDExact wY ⌊W_q⌋ s`, convex and monotone in `W_q`. -/
 def varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) : ℚ :=
   ∑ k ∈ Finset.range (s + 1),
     ∑ r ∈ Finset.range 2,
@@ -60,9 +34,6 @@ def varsKerDUpperQ (wY : ℕ) (W_q : ℚ) (s : ℕ) : ℚ :=
         let u0 := max 0 u
         u1 * u1 / (8 * (wY : ℚ)) + u0 / (2 * (wY : ℚ)) + 1
       else 0
-
-/-- Exact arithmetic sum for one `(k, r)` parity block of `K_W(s)`:
-`∑_{b=0}^{⌊rem/(2 wY)⌋} (⌊(rem - 2 b wY)/2⌋ + 1) = (bmax + 1)(⌊rem/2⌋ + 1) - wY·bmax(bmax + 1)/2`. -/
 lemma sum_parity_block_eq (wY rem : ℕ) (hwY : 0 < wY) :
     let bmax := rem / (2 * wY)
     let c0 := rem / 2 + 1
@@ -86,7 +57,6 @@ lemma sum_parity_block_eq (wY rem : ℕ) (hwY : 0 < wY) :
       omega
     dsimp [c0]; omega
   rw [Finset.sum_congr rfl hterm]
-  -- Cast to ℤ to avoid Nat subtraction pain!
   have hle_tot : wY * bmax * (bmax + 1) / 2 ≤ (bmax + 1) * c0 := by
     have h1 : bmax * wY ≤ rem / 2 := by
       have h0 : 2 * (bmax * wY) ≤ rem := by
@@ -139,9 +109,6 @@ lemma sum_parity_block_eq (wY rem : ℕ) (hwY : 0 < wY) :
     rw [Nat.cast_sum, hsum_int (bmax + 1) le_rfl, Nat.add_sub_cancel, Nat.cast_sub hle_tot, hdiv_eq]
     push_cast; ring
   exact_mod_cast hZ
-
-/-- Algebraic upper bound for a single parity block:
-`varsKerDExact_block(rem) ≤ (rem + wY)^2 / (8 wY) + rem / (2 wY) + 1` for all `rem ∈ ℕ`! -/
 lemma parity_block_le_upperQ (wY rem : ℕ) (hwY : 0 < wY) :
     let bmax := rem / (2 * wY)
     let c0 := rem / 2 + 1
@@ -179,7 +146,6 @@ lemma parity_block_le_upperQ (wY rem : ℕ) (hwY : 0 < wY) :
       linarith
     rw [hdivQ]; push_cast; ring
   rw [hcast]
-  -- Let r = rem - 2 * wY * bmax ∈ [0, 2 wY); note c0 ≤ rem / 2 + 1 and bmax ≤ rem / (2 wY).
   set r : ℚ := (rem : ℚ) - 2 * (wY : ℚ) * (bmax : ℚ)
   have hr_lo : 0 ≤ r := by
     have : (2 * wY * bmax : ℕ) ≤ rem := by omega
@@ -194,9 +160,6 @@ lemma parity_block_le_upperQ (wY rem : ℕ) (hwY : 0 < wY) :
     have : (2 * wY * bmax : ℕ) ≤ rem := by omega
     have hQ : (2 : ℚ) * wY * bmax ≤ rem := by exact_mod_cast this
     linarith
-  -- Key quadratic identity:
-  --   ((rem + wY)^2 / (8 wY) + rem / (2 wY) + 1) - ((bmax + 1)(rem/2 + 1) - wY bmax (bmax + 1) / 2)
-  --   = (r - wY)^2 / (8 wY) + (rem / (2 wY) - bmax) ≥ 0!!
   have hident :
       ((rem : ℚ) + wY) ^ 2 / (8 * wY) + (rem : ℚ) / (2 * wY) + 1 -
         (((bmax : ℚ) + 1) * ((rem : ℚ) / 2 + 1) - (wY : ℚ) * (bmax : ℚ) * ((bmax : ℚ) + 1) / 2) =
@@ -208,9 +171,6 @@ lemma parity_block_le_upperQ (wY rem : ℕ) (hwY : 0 < wY) :
     mul_le_mul_of_nonneg_left hc0_le (by positivity)
   have hsq : 0 ≤ (r - (wY : ℚ)) ^ 2 / (8 * (wY : ℚ)) := by positivity
   linarith
-
-/-- Global upper bound: for any `W : ℕ` and `W_q : ℚ` with `(W : ℚ) ≤ W_q`,
-`(varsKerDExact wY W s : ℚ) ≤ varsKerDUpperQ wY W_q s`. -/
 theorem varsKerDExact_le_upperQ (wY W s : ℕ) (W_q : ℚ) (hwY : 0 < wY) (hW : (W : ℚ) ≤ W_q) :
     (varsKerDExact wY W s : ℚ) ≤ varsKerDUpperQ wY W_q s := by
   unfold varsKerDExact varsKerDUpperQ
@@ -249,7 +209,6 @@ theorem varsKerDExact_le_upperQ (wY W s : ℕ) (W_q : ℚ) (hwY : 0 < wY) (hW : 
       have h2 : 0 ≤ max (0 : ℚ) (W_q - ((k * (wY - 1) + r * wY : ℕ) : ℚ)) / (2 * wY) := by positivity
       linarith
   · simp
-
 theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     varsKerDUpperQ wY ((1 - t) * a + t * b) s ≤
       (1 - t) * varsKerDUpperQ wY a s + t * varsKerDUpperQ wY b s := by
@@ -306,19 +265,15 @@ theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0
           t1 * (max 0 (a - c) / (2 * wY)) + t * (max 0 (b - c) / (2 * wY)) by ring]
     nlinarith [ht12]
   · simp
-
-/-- Single summand of `rankKerD m s` at index `q` (automatically `0` for `q ≥ m`). -/
 def rankKerDTerm (m s q : ℕ) : ℕ :=
   let mq := m - q
   mq * (mq + 1) / 2
     + (if q + 1 ≤ s then mq * (mq + 1) / 2 else 0)
     + (if q + 2 ≤ s then (s - 1 - q) * mq else 0)
-
 lemma rankKerDTerm_eq_zero_of_le {m s q : ℕ} (hq : m ≤ q) : rankKerDTerm m s q = 0 := by
   unfold rankKerDTerm
   have : m - q = 0 := Nat.sub_eq_zero_of_le hq
   simp [this]
-
 lemma rankKerD_eq_sum_range_succ (m s : ℕ) :
     rankKerD m s = ∑ q ∈ Finset.range (s + 1), rankKerDTerm m s q := by
   unfold rankKerD
@@ -328,7 +283,6 @@ lemma rankKerD_eq_sum_range_succ (m s : ℕ) :
     rw [Finset.mem_range] at hq hnot
     omega
   exact rankKerDTerm_eq_zero_of_le hm
-
 lemma rankKerDTerm_succ (n s q : ℕ) :
     rankKerDTerm (n + 1) s q = rankKerDTerm n s q +
       if q ≤ n then
@@ -350,9 +304,6 @@ lemma rankKerDTerm_succ (n s q : ℕ) :
   · have h1 : n + 1 - q = 0 := by omega
     have h2 : n - q = 0 := by omega
     simp [hq, h1, h2]
-
-/-- `rankKerD m s` is convex in `m` (non-decreasing first differences in `m`), so
-`rankKerD m s - rankKerD (m - k) (s - d)` is CONCAVE in `k`! -/
 lemma rankKerD_diff_mono (s : ℕ) {n1 n2 : ℕ} (h : n1 ≤ n2) :
     rankKerD (n1 + 1) s - rankKerD n1 s ≤ rankKerD (n2 + 1) s - rankKerD n2 s := by
   have hstep : ∀ n : ℕ, rankKerD (n + 1) s - rankKerD n s =
@@ -368,7 +319,6 @@ lemma rankKerD_diff_mono (s : ℕ) {n1 n2 : ℕ} (h : n1 ≤ n2) :
   apply Finset.sum_le_sum
   intro q _
   split_ifs <;> omega
-
 lemma rankKerD_mono_left (s : ℕ) {n1 n2 : ℕ} (h : n1 ≤ n2) :
     rankKerD n1 s ≤ rankKerD n2 s := by
   rw [rankKerD_eq_sum_range_succ n1, rankKerD_eq_sum_range_succ n2]
@@ -381,7 +331,6 @@ lemma rankKerD_mono_left (s : ℕ) {n1 n2 : ℕ} (h : n1 ≤ n2) :
     Nat.div_le_div_right (Nat.mul_le_mul hsub (Nat.add_le_add_right hsub 1))
   have hlin : (s - 1 - q) * (n1 - q) ≤ (s - 1 - q) * (n2 - q) := Nat.mul_le_mul_left _ hsub
   split_ifs <;> omega
-
 lemma rankKerD_mono_right (m : ℕ) {s1 s2 : ℕ} (h : s1 ≤ s2) :
     rankKerD m s1 ≤ rankKerD m s2 := by
   rw [rankKerD_eq_sum_range_succ m s1, rankKerD_eq_sum_range_succ m s2]
@@ -397,9 +346,6 @@ lemma rankKerD_mono_right (m : ℕ) {s1 s2 : ℕ} (h : s1 ≤ s2) :
           omega
     _ ≤ ∑ q ∈ Finset.range (s2 + 1), rankKerDTerm m s2 q :=
         Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
-
-/-- Concavity of `rankDiff m s d k := rankKerD m s - rankKerD (m - k) (s - d)`:
-for all `k ≥ K0 ≥ 1`, `rankDiff(k) ≤ rankDiff(K0) + (k - K0) * (rankDiff(K0) - rankDiff(K0 - 1))`! -/
 theorem rankKerD_diff_le_linear_tail (m s d K0 k : ℕ) (hK0 : 1 ≤ K0) (hk : K0 ≤ k) :
     (rankKerD m s - rankKerD (m - k) (s - d) : ℕ) ≤
       (rankKerD m s - rankKerD (m - K0) (s - d)) +
@@ -449,31 +395,18 @@ theorem rankKerD_diff_le_linear_tail (m s d K0 k : ℕ) (hK0 : 1 ≤ K0) (hk : K
       rankKerD (m - (K0 - 1)) (s - d) - rankKerD (m - K0) (s - d) := by omega
   rw [hdiff_eq]
   omega
-
-/-! ### Contact polynomials `A[X][Y][R]`, derivation `D = ∂_X + R ∂_Y`, and weighted degree -/
-
 section ContactRing
-
 variable {A : Type*} [CommRing A]
-
-/-- Bivariate polynomials `A[X][Y]` (outer `Y`, inner `X`). -/
 abbrev BiPoly (A : Type*) [CommRing A] := Polynomial (Polynomial A)
-
-/-- Contact polynomials `A[X][Y][R]` (outer `R`, middle `Y`, inner `X`). -/
 abbrev ContactPoly (A : Type*) [CommRing A] := Polynomial (BiPoly A)
-
-/-- Partial derivative `∂_X` on `A[X][Y]`. -/
 noncomputable def dXBi (g : BiPoly A) : BiPoly A :=
   ∑ j ∈ g.support, monomial j (g.coeff j).derivative
-
 lemma coeff_finset_sum {ι : Type*} {R : Type*} [Semiring R] (s : Finset ι) (f : ι → R[X]) (n : ℕ) :
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
   simpa using map_sum (Polynomial.lcoeff R n) f s
-
 lemma finset_sum_coeff {ι : Type*} {R : Type*} [Semiring R] (s : Finset ι) (f : ι → R[X]) (n : ℕ) :
     (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n :=
   coeff_finset_sum s f n
-
 lemma coeff_dXBi (g : BiPoly A) (j : ℕ) : (dXBi g).coeff j = (g.coeff j).derivative := by
   classical
   unfold dXBi
@@ -489,20 +422,15 @@ lemma coeff_dXBi (g : BiPoly A) (j : ℕ) : (dXBi g).coeff j = (g.coeff j).deriv
     intro k hk
     have hne : k ≠ j := fun h => hj (h ▸ hk)
     simp [hne]
-
 lemma dXBi_add (f g : BiPoly A) : dXBi (f + g) = dXBi f + dXBi g := by
   ext j i; simp [coeff_dXBi]
-
 lemma dXBi_mul (f g : BiPoly A) : dXBi (f * g) = dXBi f * g + f * dXBi g := by
   apply Polynomial.ext; intro j
   simp only [coeff_dXBi, coeff_add, coeff_mul, derivative_sum, derivative_mul]
   rw [Finset.sum_add_distrib]
-
-/-- Contact derivation `D = ∂_X + R ∂_Y` on `A[X][Y][R]`. -/
 noncomputable def contactDeriv (Q : ContactPoly A) : ContactPoly A :=
   (∑ k ∈ Q.support, monomial k (dXBi (Q.coeff k))) +
   (∑ k ∈ Q.support, monomial (k + 1) (Q.coeff k).derivative)
-
 lemma coeff_contactDeriv (Q : ContactPoly A) (k : ℕ) :
     (contactDeriv Q).coeff k =
       dXBi (Q.coeff k) + (if k = 0 then 0 else (Q.coeff (k - 1)).derivative) := by
@@ -539,18 +467,15 @@ lemma coeff_contactDeriv (Q : ContactPoly A) (k : ℕ) :
           intro j hj
           have hne : j ≠ k' := fun h => hk (h ▸ hj)
           simp [hne]
-
 lemma contactDeriv_add (P Q : ContactPoly A) :
     contactDeriv (P + Q) = contactDeriv P + contactDeriv Q := by
   ext k j i
   simp only [coeff_contactDeriv, coeff_add, dXBi_add, derivative_add]
   split_ifs <;> (simp; try ring)
-
 lemma contactDeriv_mul (P Q : ContactPoly A) :
     contactDeriv (P * Q) = contactDeriv P * Q + P * contactDeriv Q := by
   apply Polynomial.ext; intro k
   simp only [coeff_contactDeriv, coeff_add, coeff_mul]
-  -- Split dXBi(∑ P_a Q_b) = ∑ (dXBi P_a Q_b + P_a dXBi Q_b)
   have hdX : dXBi (∑ x ∈ Finset.antidiagonal k, P.coeff x.1 * Q.coeff x.2) =
       (∑ x ∈ Finset.antidiagonal k, dXBi (P.coeff x.1) * Q.coeff x.2) +
       (∑ x ∈ Finset.antidiagonal k, P.coeff x.1 * dXBi (Q.coeff x.2)) := by
@@ -565,7 +490,6 @@ lemma contactDeriv_mul (P Q : ContactPoly A) :
     simp_rw [dXBi_mul]
     rw [Finset.sum_add_distrib]
   rw [hdX]
-  -- Handle the k = 0 vs k = k' + 1 derivative sum
   cases k with
   | zero =>
       simp [Finset.Nat.antidiagonal_zero]
@@ -592,14 +516,11 @@ lemma contactDeriv_mul (P Q : ContactPoly A) :
         simp
       rw [h1, h2]
       ring
-
-/-- Weighted degree of `Q ∈ A[X][Y][R]` with weights `W(X) = 1, W(Y) = wY, W(R) = wY - 1`. -/
 noncomputable def wdeg (wY : ℕ) (Q : ContactPoly A) : ℕ :=
   Q.support.sup fun k =>
     (Q.coeff k).support.sup fun j =>
       ((Q.coeff k).coeff j).support.sup fun i =>
         i + j * wY + k * (wY - 1)
-
 lemma wdeg_le_iff (wY W : ℕ) (Q : ContactPoly A) :
     wdeg wY Q ≤ W ↔
       ∀ k j i, ((Q.coeff k).coeff j).coeff i ≠ 0 → i + j * wY + k * (wY - 1) ≤ W := by
@@ -612,13 +533,9 @@ lemma wdeg_le_iff (wY W : ℕ) (Q : ContactPoly A) :
     exact h k hk j hj i hi
   · intro h k _ j _ i hi
     exact h k j i hi
-
-/-- **Key 1-line degree drop of `D = ∂_X + R ∂_Y`:**
-Every nonzero monomial of `D(Q)` drops weighted degree by at least `1`! -/
 theorem wdeg_contactDeriv_add_one_le (wY : ℕ) (hwY : 1 ≤ wY) (Q : ContactPoly A)
     (hDQ : contactDeriv Q ≠ 0) :
     wdeg wY (contactDeriv Q) + 1 ≤ wdeg wY Q := by
-  -- Show every nonzero monomial (k, j, i) of D(Q) has weight + 1 ≤ wdeg wY Q
   have hle : wdeg wY (contactDeriv Q) ≤ wdeg wY Q - 1 := by
     rw [wdeg_le_iff]
     intro k j i hne
@@ -636,11 +553,9 @@ theorem wdeg_contactDeriv_add_one_le (wY : ℕ) (hwY : 1 ≤ wY) (Q : ContactPol
           rw [show ((j : Polynomial A) + 1) = C ((j : A) + 1) by simp, coeff_mul_C] at hne
           have hnz : ((Q.coeff k').coeff (j + 1)).coeff i ≠ 0 := left_ne_zero_of_mul hne
           have hw := (wdeg_le_iff wY (wdeg wY Q) Q).mp le_rfl k' (j + 1) i hnz
-          -- Check: i + (j + 1) * wY + k' * (wY - 1) = (i + j * wY + (k' + 1) * (wY - 1)) + 1!
           have : i + (j + 1) * wY + k' * (wY - 1) = i + j * wY + (k' + 1) * (wY - 1) + 1 := by
             zify [hwY]; ring
           omega
-  -- Also wdeg wY Q ≥ 1 since D(Q) ≠ 0 has some nonzero monomial of weight ≤ wdeg wY Q - 1 coming from weight ≥ 1
   have hpos : 1 ≤ wdeg wY Q := by
     by_contra h0
     have hw0 : wdeg wY Q = 0 := by omega
@@ -663,11 +578,8 @@ theorem wdeg_contactDeriv_add_one_le (wY : ℕ) (hwY : 1 ≤ wY) (Q : ContactPol
         have hB : ((Q.coeff k').coeff (j + 1)).coeff i = 0 := hzero_ge1 k' (j + 1) i (by nlinarith)
         rw [hB, zero_mul, coeff_zero, coeff_zero]
   omega
-
-/-- Over an integral domain `A`, `wdeg` is additive on nonzero products! -/
 theorem wdeg_mul [IsDomain A] (wY : ℕ) {P Q : ContactPoly A} (hP : P ≠ 0) (hQ : Q ≠ 0) :
     wdeg wY (P * Q) = wdeg wY P + wdeg wY Q := by
-  -- Upper bound is immediate from coeff_mul; lower bound picks the lex-maximal top-weight monomial!
   apply le_antisymm
   · rw [wdeg_le_iff]
     intro k j i hne
@@ -723,7 +635,6 @@ theorem wdeg_mul [IsDomain A] (wY : ℕ) {P Q : ContactPoly A} (hP : P ≠ 0) (h
       obtain ⟨hw, rfl, rfl⟩ := h
       have : i1 = i2 := by omega
       subst this; rfl
-    -- Note Prod uses Lex order? Use Prod.Lex explicitly via a linear order on ℕ × ℕ × ℕ!
     let score (p : ℕ × ℕ × ℕ) : ℕ ×ₗ ℕ ×ₗ ℕ :=
       toLex (p.2.2 + p.2.1 * wY + p.1 * (wY - 1), toLex (p.1, p.2.1))
     have hscore_add : ∀ p q : ℕ × ℕ × ℕ,
@@ -733,7 +644,6 @@ theorem wdeg_mul [IsDomain A] (wY : ℕ) {P Q : ContactPoly A} (hP : P ≠ 0) (h
       rintro ⟨k1, j1, i1⟩ ⟨k2, j2, i2⟩; dsimp; ring
     obtain ⟨pM, hpM_mem, hpM_max⟩ := Finset.exists_max_image (supp3 P) score (hne3 P hP)
     obtain ⟨qM, hqM_mem, hqM_max⟩ := Finset.exists_max_image (supp3 Q) score (hne3 Q hQ)
-    -- Show wdeg P = wt(pM) and wdeg Q = wt(qM)
     have hwtP : wdeg wY P = pM.2.2 + pM.2.1 * wY + pM.1 * (wY - 1) := by
       apply le_antisymm
       · rw [wdeg_le_iff]
@@ -748,7 +658,6 @@ theorem wdeg_mul [IsDomain A] (wY : ℕ) {P Q : ContactPoly A} (hP : P ≠ 0) (h
         have hle := hqM_max (k, j, i) ((hmem3 Q k j i).mpr hne)
         exact (Prod.Lex.le_iff.mp hle).elim (fun h => le_of_lt h) (fun h => h.1.le)
       · exact (wdeg_le_iff wY (wdeg wY Q) Q).mp le_rfl qM.1 qM.2.1 qM.2.2 ((hmem3 Q _ _ _).mp hqM_mem)
-    -- The coefficient of (pM + qM) in P * Q is the single nonzero product P[pM] * Q[qM]!
     have hcoeff_ne : (((P * Q).coeff (pM.1 + qM.1)).coeff (pM.2.1 + qM.2.1)).coeff (pM.2.2 + qM.2.2) ≠ 0 := by
       have huniq : ∀ k1 k2 j1 j2 i1 i2,
           k1 + k2 = pM.1 + qM.1 → j1 + j2 = pM.2.1 + qM.2.1 → i1 + i2 = pM.2.2 + qM.2.2 →
@@ -834,12 +743,6 @@ theorem wdeg_mul [IsDomain A] (wY : ℕ) {P Q : ContactPoly A} (hP : P ≠ 0) (h
     have := hscore_add pM qM
     dsimp at this
     omega
-
-/-- **1-line `D(F) ≠ 0` elimination theorem:**
-Over any integral domain `A`, for `F ≠ 0` and `1 ≤ wY`:
-`F ∣ contactDeriv F ↔ contactDeriv F = 0`!
-Hence whenever `contactDeriv F ≠ 0` and `F` is irreducible, `F ∤ contactDeriv F` and
-`Res_R(F, contactDeriv F) ≠ 0` immediately eliminates `R`! -/
 theorem dvd_contactDeriv_iff [IsDomain A] (wY : ℕ) (hwY : 1 ≤ wY) {F : ContactPoly A} (hF : F ≠ 0) :
     F ∣ contactDeriv F ↔ contactDeriv F = 0 := by
   constructor
@@ -851,8 +754,6 @@ theorem dvd_contactDeriv_iff [IsDomain A] (wY : ℕ) (hwY : 1 ≤ wY) {F : Conta
     rw [hG, wdeg_mul wY hF hGne] at h1
     omega
   · intro h0; rw [h0]; exact dvd_zero F
-
 end ContactRing
-
 end B6401ContactKerD
 end ProximityPrize.SubmissionBinaryLower

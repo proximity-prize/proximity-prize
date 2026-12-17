@@ -14,7 +14,6 @@ private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
     (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
   obtain ⟨m,rfl⟩:=hd
@@ -22,14 +21,12 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
   have hp:4≤m:=by by_contra! h;nlinarith only [h,hg,hH]
   have mm:4≤m - m%2:=by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
     (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
   by_cases hb:b≤14
   · left;nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hg:n.secondNumerator=0) (he:n.finalSource=1):
     n.secondNumerator-n.firstDirection < 2*n.terminalDenominator+n.finalSource:=by
@@ -53,7 +50,6 @@ private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have en:=pr.effective_pole_nonneg
   unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
   omega
-
 theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -231,5 +227,4 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       exact .inl ⟨by rw [←b7] at ht;omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

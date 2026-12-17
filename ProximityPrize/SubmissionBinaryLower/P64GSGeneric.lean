@@ -1,79 +1,32 @@
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ProximityPrize.Benchmark.BinaryTargetLower
 set_option Elab.async false
-
--- merged module P64SurfInterface
 section Merged_P64SurfInterface
 set_option Elab.async false
-
-/-!
-# The surface interface (formal-plan.md section 3, I1)
-
-The surface-theory steps of PROOF.md (Theorems N1, B', F, Lemmas N2 and TW) are not formalised.
-They are isolated behind one `Prop`, `SurfaceInterface K1 K2 K3`: a per-factor bound on the
-dangerous slopes of an F-irreducible factor (or of its Frobenius twist at scale `e`) that is
-neither S_4-good nor AF-light. Every theorem that uses it takes it as a hypothesis.
-
-Parameters (PROOF.md 1.5): `n = 2^21`, `D = 1048575`, `A = 1482911`, `m = 249292`,
-`J = 352553`, `DZ = 58589180686`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Surf
-
 open Polynomial P64LineOrder BCHKSSubstitutionVanish
 open ProximityPrize.Benchmark
-
 local notation "Fld" => ProximityPrize.Benchmark.BinaryIRSProfile.Field
 local notation "Idx" => ProximityPrize.Benchmark.BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
-
-/-- Line `i` at scale `e`: `Y = u0(x_i) + V^(2^e)·u1(x_i)`. `e = 0` is PROOF.md's `l_i`. -/
 noncomputable def lineY (U:Fin 2→Idx→Fld) (e:ℕ) (i:Idx):Fld[X]:=
   (Polynomial.C (U 0 i):Polynomial Fld)+Polynomial.X^(2^e)*Polynomial.C (U 1 i)
-
-/-- Order of `T` along line `i` at scale `e`. -/
 noncomputable def lineOrdS (U:Fin 2→Idx→Fld) (e:ℕ) (T:Tri) (i:Idx):ℕ:=
   lineOrd T (BinaryIRSProfile.domain i) (lineY U e i)
-
-/-- `h` of the original factor `R` with twist `T` at scale `e`. -/
 noncomputable def hS (e:ℕ) (T:Tri):ℕ:=2^e*T.natDegree
-
-/-- The full lines. -/
 noncomputable def fullLines (U:Fin 2→Idx→Fld) (e:ℕ) (T:Tri):Finset Idx:=
   Finset.univ.filter fun i=> lineOrdS U e T i=T.natDegree
-
-/-- `M(W) = #{(a, j) ∈ ℕ² : a + D·j ≤ W}`, in closed form per `j`. -/
 def Mbox (W:ℕ):ℕ:= ∑ j∈Finset.range (W/1048575+1),(W - 1048575*j+1)
-
 end P64Surf
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64SurfInterface
-
--- merged module P64GSGeneric
 section Merged_P64GSGeneric
 set_option Elab.async false
-
-/-!
-# Generic Guruswami-Sudan interpolation (PROOF.md Lemma E, generic half)
-
-Copied from `BCHKSConcreteGS.lean` lines 1-473 (63.99 submission), without its concrete
-parameters, the `decide +kernel` cardinalities and the raised heartbeat budget, and generalised
-to a multiplicity `m i` per line (used by Lemma S_t).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
-
 open scoped BigOperators
-
 namespace P64GS
-
 set_option linter.constructorNameAsVariable false
-
-/-- The integer parameters of the interpolation step.  All structural lemmas
-are stated for an arbitrary parameter record, so the kernel never has to look
-inside the concrete (very large) index types. -/
 structure GSParams where
   n:ℕ
   k:ℕ
@@ -84,39 +37,28 @@ structure GSParams where
   hmDZ: ∀ i,m i≤DZ
   hDYDZ:DY≤DZ
   hDZpos:0 < DZ
-
 section Generic
-
 variable (p:GSParams)
-
-/-- Coefficients of `X^a Y^j Z^h`. -/
 abbrev VarIndex:=Σ j:Fin p.DY,Fin (p.DX - p.k*(j:ℕ)) × Fin (p.DZ - (j:ℕ))
-
-/-- The coefficient constraints, ordered as point, Y order, X order, Z order. -/
 abbrev ConIndex:=Σ i:Fin p.n,Σ t:Fin (p.m i),Fin (p.m i - (t:ℕ)) × Fin (p.DZ - (t:ℕ))
-
 variable {p}
-
 private noncomputable def evalConstraint {F:Type} [Field F]
     (x y:Polynomial F) (s t d:ℕ):
     Polynomial (Polynomial (Polynomial F)) →ₗ[F] F where
   toFun Q:=((((Polynomial.Bivariate.shift Q x y).coeff t).coeff s).coeff d)
   map_add' Q R:=by simp [Polynomial.Bivariate.shift]
   map_smul' a Q:=by simp [Polynomial.Bivariate.shift]
-
 private theorem prod_heq {α α' β β':Type} {a:α} {a':α'} {b:β} {b':β'}
     (ha:a ≍ a') (hb:b ≍ b'):(a,b) ≍ (a',b'):=by
   cases ha
   cases hb
   rfl
-
 noncomputable def polyMap {F:Type} [Field F]:
     ((VarIndex p)→F) →ₗ[F] Polynomial (Polynomial (Polynomial F)):=
   Finsupp.linearCombination F (fun q:(VarIndex p)=>
     Polynomial.monomial (q.1:ℕ)
       (Polynomial.monomial (q.2.1:ℕ) (Polynomial.monomial (q.2.2:ℕ) 1))) ∘ₗ
     (Finsupp.linearEquivFunOnFinite F F (VarIndex p)).symm.toLinearMap
-
 noncomputable def constraintMap {F:Type} [Field F]
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):
     ((VarIndex p)→F) →ₗ[F] ((ConIndex p)→F):=
@@ -125,7 +67,6 @@ noncomputable def constraintMap {F:Type} [Field F]
       (Polynomial.C (ω q.1))
       (Polynomial.C (u₀ q.1)+Polynomial.X*Polynomial.C (u₁ q.1))
       (q.2.2.1:ℕ) (q.2.1:ℕ) (q.2.2.2:ℕ) ∘ₗ polyMap)
-
 open scoped BigOperators in
 theorem polyMap_eq_sum {F:Type} [Field F] (c:(VarIndex p)→F):
     polyMap c = ∑ q:(VarIndex p),c q •
@@ -134,7 +75,6 @@ theorem polyMap_eq_sum {F:Type} [Field F] (c:(VarIndex p)→F):
   unfold polyMap
   rw [Finsupp.linearCombination_eq_fintype_linearCombination,
     Fintype.linearCombination_apply]
-
 open scoped BigOperators in
 theorem polyMap_coeff_pair {F:Type} [Field F] (c:(VarIndex p)→F) (a j:ℕ):
     ((polyMap c).coeff j).coeff a =
@@ -149,7 +89,6 @@ theorem polyMap_coeff_pair {F:Type} [Field F] (c:(VarIndex p)→F) (a j:ℕ):
     · simp [hj,ha,Polynomial.smul_monomial]
     · simp [hj,ha,Polynomial.coeff_smul,Polynomial.coeff_monomial,Finsupp.single_apply]
   · simp [hj,Polynomial.coeff_smul,Polynomial.coeff_monomial,Finsupp.single_apply]
-
 open scoped BigOperators in
 theorem polyMap_coeff_index {F:Type} [Field F] (c:(VarIndex p)→F) (q:(VarIndex p)):
     ((((polyMap c).coeff (q.1:ℕ)).coeff (q.2.1:ℕ)).coeff (q.2.2:ℕ))=c q:=by
@@ -177,7 +116,6 @@ theorem polyMap_coeff_index {F:Type} [Field F] (c:(VarIndex p)→F) (q:(VarIndex
       simp only [Polynomial.coeff_monomial,Finsupp.single_apply,if_neg hh]
     · simp [he]
   · simp
-
 theorem polyMap_ne_zero {F:Type} [Field F] (c:(VarIndex p)→F) (hc:c≠0):
     polyMap c≠0:=by
   intro hQ
@@ -186,13 +124,11 @@ theorem polyMap_ne_zero {F:Type} [Field F] (c:(VarIndex p)→F) (hc:c≠0):
   have h:=polyMap_coeff_index c q
   rw [hQ] at h
   simpa using h.symm
-
 structure KernelWitness {F:Type} [Field F]
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F) where
   c:(VarIndex p)→F
   c_ne_zero:c≠0
   constraints:constraintMap ω u₀ u₁ c=0
-
 theorem exists_kernelWitness {F:Type} [Field F]
     (hcard:Fintype.card (ConIndex p) < Fintype.card (VarIndex p))
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):Nonempty (KernelWitness ω u₀ u₁):=by
@@ -202,7 +138,6 @@ theorem exists_kernelWitness {F:Type} [Field F]
     LinearMap.ker_ne_bot_of_finrank_lt hfinrank
   obtain ⟨c,hc,hc0⟩:=Submodule.exists_mem_ne_zero_of_ne_bot hker
   exact ⟨{ c:=c,c_ne_zero:=hc0,constraints:=hc }⟩
-
 private theorem innerMonomial_shift_coeff {F:Type} [Field F]
     (a h:ℕ) (x:F) (s:ℕ):
     (((Polynomial.monomial a (Polynomial.monomial h 1):
@@ -213,7 +148,6 @@ private theorem innerMonomial_shift_coeff {F:Type} [Field F]
     Polynomial.coeff_X_add_C_pow]
   rw [← Polynomial.C_eq_natCast]
   rw [← map_pow, ← map_mul,Polynomial.monomial_mul_C,one_mul]
-
 private theorem outerAffine_map {F:Type} [Field F]
     (x y₀ y₁:F):
     Polynomial.map
@@ -223,7 +157,6 @@ private theorem outerAffine_map {F:Type} [Field F]
       Polynomial.X+Polynomial.C
         (Polynomial.C (Polynomial.C y₀+Polynomial.X*Polynomial.C y₁)):=by
   simp [Polynomial.coe_compRingHom_apply]
-
 private theorem basis_shift_coeff_formula {F:Type} [Field F] (q:(VarIndex p))
     (x y₀ y₁:F) (s t:ℕ):
     ((Polynomial.Bivariate.shift
@@ -254,7 +187,6 @@ private theorem basis_shift_coeff_formula {F:Type} [Field F] (q:(VarIndex p))
           Polynomial.C ((q.1:ℕ).choose t:F)) *
         (Polynomial.C y₀+Polynomial.X*Polynomial.C y₁)^((q.1:ℕ) - t):=by ring
     _=_:=by rw [Polynomial.monomial_mul_C]
-
 private theorem basis_shift_coeff_natDegree_le {F:Type} [Field F] (q:(VarIndex p))
     (x y₀ y₁:F) (s t:ℕ):
     (((Polynomial.Bivariate.shift
@@ -280,7 +212,6 @@ private theorem basis_shift_coeff_natDegree_le {F:Type} [Field F] (q:(VarIndex p
       Polynomial.natDegree_mul_le
     _≤(q.2.2:ℕ)+((q.1:ℕ) - t):=by
       exact add_le_add hmono (by simpa only [mul_one] using hpow)
-
 open scoped BigOperators in
 private theorem shift_coeff_eq_sum {F:Type} [Field F] (c:(VarIndex p)→F)
     (x y:Polynomial F) (s t:ℕ):
@@ -299,11 +230,9 @@ private theorem shift_coeff_eq_sum {F:Type} [Field F] (c:(VarIndex p)→F)
         (Polynomial.monomial (q.2.1:ℕ) (Polynomial.monomial (q.2.2:ℕ) 1))))=_
   rw [Polynomial.finsetSum_coeff]
   rfl
-
 private theorem index_yz_lt (q:(VarIndex p)):(q.2.2:ℕ)+(q.1:ℕ) < p.DZ:=by
   have h:=q.2.2.isLt
   omega
-
 private theorem shift_coeff_natDegree_lt {F:Type} [Field F] (c:(VarIndex p)→F)
     (x y₀ y₁:F) (s t:ℕ) (ht:t < p.DZ):
     (((Polynomial.Bivariate.shift (polyMap c)
@@ -342,7 +271,6 @@ private theorem shift_coeff_natDegree_lt {F:Type} [Field F] (c:(VarIndex p)→F)
       rw [hchoose]
       simp
   · omega
-
 theorem constraintMap_apply {F:Type} [Field F]
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F) (c:(VarIndex p)→F) (q:(ConIndex p)):
     constraintMap ω u₀ u₁ c q =
@@ -351,7 +279,6 @@ theorem constraintMap_apply {F:Type} [Field F]
         (Polynomial.C (u₀ q.1)+Polynomial.X*Polynomial.C (u₁ q.1))).coeff
           (q.2.1:ℕ)).coeff (q.2.2.1:ℕ)).coeff (q.2.2.2:ℕ)):=by
   rfl
-
 private theorem witness_shift_vanish {F:Type} [Field F]
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F) (w:KernelWitness ω u₀ u₁):
     ∀ i s t,s+t < p.m i →
@@ -375,9 +302,6 @@ private theorem witness_shift_vanish {F:Type} [Field F]
   · have hdeg:=shift_coeff_natDegree_lt w.c (ω i) (u₀ i) (u₁ i) s t
         (by have:=p.hmDZ i;omega)
     exact Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_lt_of_le hdeg (by omega))
-
-/-- The concrete BCHKS interpolation polynomial. Besides nonzeroness and all
-multiplicity equations, its support satisfies the three strict integer caps. -/
 theorem exists_interpolant_gen {F:Type} [Field F]
     (hcard:Fintype.card (ConIndex p) < Fintype.card (VarIndex p))
     (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):
@@ -424,13 +348,11 @@ theorem exists_interpolant_gen {F:Type} [Field F]
       simp only [Polynomial.natDegree_zero]
       omega
   omega
-
 theorem card_varIndex (p:GSParams):
     Fintype.card (VarIndex p) = ∑ j∈Finset.range p.DY,(p.DX - p.k*j)*(p.DZ - j):=by
   rw [Fintype.card_sigma]
   simp only [Fintype.card_prod,Fintype.card_fin]
   exact Fin.sum_univ_eq_sum_range (fun j=> (p.DX - p.k*j)*(p.DZ - j)) p.DY
-
 theorem card_conIndex (p:GSParams):
     Fintype.card (ConIndex p) =
       ∑ i:Fin p.n, ∑ t∈Finset.range (p.m i),(p.m i - t)*(p.DZ - t):=by
@@ -439,10 +361,7 @@ theorem card_conIndex (p:GSParams):
   rw [Fintype.card_sigma]
   simp only [Fintype.card_prod,Fintype.card_fin]
   exact Fin.sum_univ_eq_sum_range (fun t=> (p.m i - t)*(p.DZ - t)) (p.m i)
-
 end Generic
-
 end P64GS
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64GSGeneric

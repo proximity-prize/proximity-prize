@@ -8,7 +8,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-
 include K in
 theorem evenSix49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
     (a b c d e f g:K[X])
@@ -43,7 +42,6 @@ theorem evenSix49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
   have h5:=atj 6
   norm_num [p,coeff_add,coeff_C_mul,coeff_X_pow] at h1 h3 h5
   exact ⟨h1,h3,h5⟩
-
 open B6407ExteriorHasse
 private theorem splitE49 (M₀ M₁ M₂ a b c P Q:K[X]):
     class49 M₀ M₁ M₂ a b c P Q =
@@ -56,14 +54,12 @@ private theorem splitE49 (M₀ M₁ M₂ a b c P Q:K[X]):
       derivative_mul (f:=Q*P*b),derivative_mul (f:=Q*P*c),
       derivative_square,derivative_fourth,derivative_fourth]
   ring
-
 private theorem splitE49d (T R V a:K[X]) (z:K):
     ((T+C z*R)*(C z*V)*a).derivative=
     C z*(T*V*a).derivative+C z^2*(R*V*a).derivative:=by
   rw [show (T+C z*R)*(C z*V)*a=C z*(T*V*a)+C (z^2)*(R*V*a) by rw [map_pow];ring,
       derivative_add,derivative_mul (f:=C z),derivative_mul (f:=C (z^2)),derivative_C,derivative_C,map_pow]
   ring
-
 theorem even49 (U:Finset K) (card:7≤ U.card)
     (M₀ M₁ M₂ a b c T R V:K[X]) (H:ℕ)
     (small:∀z∈U,(class49 M₀ M₁ M₂ a b c (C z*V) (T+C z*R)).natDegree≤ H):
@@ -87,5 +83,4 @@ theorem even49 (U:Finset K) (card:7≤ U.card)
   unfold W₀ W₁ W₂ W₃
   simp only [map_pow]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

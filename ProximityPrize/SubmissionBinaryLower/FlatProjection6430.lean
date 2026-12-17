@@ -1,16 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 4900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -18,18 +14,14 @@ local notation "G" => FractionRing L[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private noncomputable def support (u:G):Finset L:=
   (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-
 private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s):
     (∑ x∈s,ord x (ext u))=spatialDegree u:=by
   rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
 private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
     (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
     (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
@@ -37,9 +29,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
     (pole:2*a+4*ρ≤ max k e)
     (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
     (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a):
-    286762*1000000≤1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z:=by
+    287465*1000000≤1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z:=by
   rcases le_max_iff.mp pole with h|h <;> rcases cmp with h'|h' <;> linarith
-
 theorem flat_objective6430 {D:KerD45Data}
     (s:KerD45Syzygy D) (p0:s.P0≠0)
     (p q r:K[X]) (qn:q≠0)
@@ -49,7 +40,7 @@ theorem flat_objective6430 {D:KerD45Data}
     (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
     (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
@@ -169,5 +160,4 @@ theorem flat_objective6430 {D:KerD45Data}
   exact flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ (by simp [l])
     (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
     aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -5,16 +5,13 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B:ℕ} (p:Forest g B) (f:Factors g m)
-
 theorem one (m:Measure L) (θ:Ext L) (t:g.Sect B) (j:ℕ)
     (best:∀s∈p.S j,m.dist s.P θ≤ m.dist t.P θ):
     p.root m θ j≤(t.m j:ℝ)*frac j (m.dist t.P θ):=by
@@ -37,7 +34,6 @@ theorem one (m:Measure L) (θ:Ext L) (t:g.Sect B) (j:ℕ)
   unfold root
   rw [Finset.sum_eq_zero (fun s hs=>by rw [frac_eq (z s hs),mul_zero])]
   exact mul_nonneg (by positivity) (frac_nn _ _)
-
 theorem root_le (i:Fin 4):
     5*(∑j∈Finset.range B,p.root m (f.θ i) j)≤4*f.F i+5:=by
   let A:=(Finset.range B).biUnion p.S
@@ -53,7 +49,6 @@ theorem root_le (i:Fin 4):
     exact z ⟨s,Finset.mem_biUnion.mpr ⟨j,hj,hs⟩⟩
   rw [Finset.sum_eq_zero (fun j hj=>by simp [root,empty j hj])]
   linarith [f.F_nn i]
-
 theorem total_roots:
     5*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤4*(∑i,f.F i)+20:=by
   rw [Finset.sum_comm,Finset.mul_sum (a:=4)]
@@ -61,7 +56,6 @@ theorem total_roots:
   rw [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
   norm_num at z
   exact z
-
 theorem total_price:
     5*(∑j∈Finset.range B,p.price f j)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
   have t:=f.plusV p.hp (p.S 0) (p.row 0).inj
@@ -74,7 +68,6 @@ theorem total_price:
   have u:=p.total_roots f
   unfold Factors.F at u
   linarith
-
 include f in
 theorem budget [Infinite L]:
     5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by

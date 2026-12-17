@@ -27,11 +27,9 @@ theorem Cap.mul {P Q:K[X][X]} {m n:ℕ} (p:Cap P m) (q:Cap Q n):Cap (P*Q) (m+n):
 theorem Cap.pow {P:K[X][X]} {m:ℕ} (p:Cap P m) (n:ℕ):Cap (P^n) (n*m):=by
   rw [Cap.iff,map_pow,natDegree_pow]
   exact Nat.mul_le_mul_left _ ((Cap.iff _ _).mp p)
-
 def twist (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J k:ℕ):=
   ∑i∈Finset.range (J+1),(i.choose k:K[X][X])*
     (Q.coeff i*B^(J-i))*A^(i-k)
-
 theorem twist_cap (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J k top H:ℕ)
     (qc:∀i,Cap (Q.coeff i) top) (ac:Cap A H) (bc:Cap B H):
     Cap (twist Q A B J k) (top+J*H):=by
@@ -45,7 +43,6 @@ theorem twist_cap (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J k top H:ℕ)
   apply e.trans
   rw [zero_add,add_assoc,←Nat.add_mul]
   exact Nat.add_le_add (le_refl _) (Nat.mul_le_mul_right _ (by omega))
-
 theorem twist_eval (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J k:ℕ) (z:K)
     (qd:Q.natDegree≤ J):
     (twist Q A B J k).map (evalRingHom z) =
@@ -58,7 +55,6 @@ theorem twist_eval (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J k:ℕ) (z:K)
   intro i _
   rw [scale_coeff _ _ _ _ qs,spec_coeff]
   simp only [Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_natCast]
-
 theorem mix {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K)) (A B:K[X][X]) (J n top H:ℕ)
     (qc:∀i,Cap (Q.coeff i) top) (ac:Cap A H) (bc:Cap B H)
     (qd:Q.natDegree≤ J) (size:top+J*H< Fintype.card ι)
@@ -89,6 +85,5 @@ theorem mix {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K)) (A B:K[
   rw [e,Polynomial.map_id]
   exact dvd_mul_right _ _
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -7,10 +7,8 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 variable {r s D u : ℤ}
-
 theorem heavy48F (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → 0< D)
     (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
@@ -19,7 +17,6 @@ theorem heavy48F (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ 
     (pm : a+e-i< r+4*s → (a+e-i-r)%2=0)
     (node : e=1 → y=0 → s=0 ∧ 0< r)
     (hH : 0 ≤ H ∧ H+i≤1) (angle : (3*r+D+4*H-4*d-2*y)%8=0)
-
     (loss : 24*D-9*r+30*u+7*a+12*d-y-4*(a%2)-3*i-24*b+2*s+2*H<0) :
     False := by
   have blo : -i≤ d := by clear * - ha fee hy hi; omega

@@ -1,10 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
 import ProximityPrize.SubmissionBinaryLower.Radius6410
 set_option Elab.async false
-
-/-! The final protocol bridge at the 64.50-bit radius `79,136,168 / 2^28`,
-following PR 694's scalar projection argument. The two hypotheses are the
-line exact-agreement bound and the scalar-list bound at `A = 1,478,901`. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410Protocol
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon CoreDefinitions ProximityGap ToyProblem
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -19,13 +15,11 @@ private abbrev A:ℕ:=B6410Radius.agreement
 private abbrev radNum:ℕ:=B6410Radius.numerator
 private abbrev radDen:ℕ:=B6410Radius.denominator
 private noncomputable abbrev radius:ℝ≥0:=B6410Radius.radius
-
 def ScalarListBound (L:ℕ):Prop:=
   ∀ (u:Idx→Fld) (T:Finset (Polynomial Fld)),
     (∀ p∈T,p.natDegree≤wY ∧
       A≤(Finset.univ.filter fun i:Idx=> p.eval (BinaryIRSProfile.domain i)=u i).card) →
     T.card≤L
-
 private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
     [Fintype ι] [Nonempty ι] (T':Finset α) (P:α→ι→Polynomial F)
     (hsep: ∀ c1∈T', ∀ c2∈T',c1≠c2 → ∃ ab:ι,P c1 ab≠P c2 ab)
@@ -119,7 +113,6 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
   apply hw
   exact Finset.mem_biUnion.mpr ⟨(c1,c2),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hc1,hc2⟩,hne⟩,
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,heq⟩⟩
-
 theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
     (hLsmall:(L+1)*L < Fintype.card Fld):
     Code.Lambda SquaredCode (radius:ℝ)≤(L:ℕ∞):=by
@@ -191,10 +184,10 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
           rw [div_le_iff₀ (by norm_num)] at hdist
           rw [show ((2097152:ℕ):ℝ)=(N:ℝ) by norm_num [N],mul_comm] at hdist
           exact hdist
-        have hd_nat:hammingDist received c≤618251:=by
-          have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ)) < 618252:=by
+        have hd_nat:hammingDist received c≤618331:=by
+          have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ)) < 618332:=by
             norm_num [N,radNum,radDen]
-          have:hammingDist received c < 618252:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
+          have:hammingDist received c < 618332:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
           omega
         have hcard_ag:(Finset.univ.filter fun i:Idx=> c i=received i).card =
             2097152 - hammingDist received c:=by
@@ -216,13 +209,12 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
       rw [Polynomial.eval_mul,Polynomial.eval_C,(hPspec c hcT' ab).2 i,hi]
   have hle:=hScalar u_w Qset hQok
   omega
-
 theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
     (hpos:0 < mcaCap+listCap)
     (hbudget:mcaCap+listCap≤2^64)
     (hLine:LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ))
     (hList:ScalarListBound listCap):
-    ProtocolClaim 6450 radNum radDen where
+    ProtocolClaim 6451 radNum radDen where
   admissible:=B6410Radius.admissible
   reduction:=by
     have hLsmall:(listCap+1)*listCap < Fintype.card Fld:=by
@@ -278,5 +270,4 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
     rw [ToyProblem.Impl.IRS.certifiedGammaError,hr,hc]
     exact hred
   score:=B6410Radius.score
-
 end ProximityPrize.SubmissionBinaryLower.B6410Protocol

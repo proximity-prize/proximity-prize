@@ -9,20 +9,15 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 namespace Quintic47
 noncomputable section
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
 def fee (b c:J) (x:ℝ):ℝ:=x^2+2*(if b=c then 0 else x^2)
-
 theorem fee_nonneg (b c:J) (x:ℝ):0≤ fee b c x:=by
   unfold fee
   split_ifs <;> positivity
-
 theorem row (b:J) (z:J→ℝ) (T:Finset J) (count:T.card≤2097152):
     3*(∑c∈T,z c)^2≤2097154*∑c∈T,fee b c (z c):=by
   let ys:=∑c∈T,z c
@@ -40,7 +35,6 @@ theorem row (b:J) (z:J→ℝ) (T:Finset J) (count:T.card≤2097152):
   have extra:(if b∈T then 6*ys^2 else 0)≤6*ys^2:=by split_ifs <;> first | exact le_rfl | positivity
   unfold ys at *
   linarith only [sum,extra,mul_le_mul_of_nonneg_right ct (sq_nonneg (∑c∈T,z c))]
-
 theorem triples (F:J→ J→ J→ℝ) (ab:∀b c d,F b c d=F c b d)
     (ac:∀b c d,F b c d=F d c b):
     (∑b∈Q,∑c∈Q,fee b c (F b c c)) ≤ ∑b∈Q,∑c∈Q,∑d∈Q,F b c d^2:=by
@@ -76,11 +70,9 @@ theorem triples (F:J→ J→ J→ℝ) (ab:∀b c d,F b c d=F c b d)
   simp only [fee,Finset.sum_add_distrib,←Finset.mul_sum]
   unfold zs at both
   linarith only [both]
-
 end
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
 theorem spread (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D:ℝ) (diag:∀i∈S,dot T f i i=D):
     Pos S (fun i j=>2097154*dot Q f i j^3-3*D^2*dot Q f i j):=by
@@ -106,11 +98,9 @@ theorem spread (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   have both:=Finset.sum_le_sum (s:=Q) fun b _=>row_bound b
   simp only [←Finset.mul_sum] at both
   exact sub_nonneg.mpr (both.trans (mul_le_mul_of_nonneg_left (triples Q F ab ac) (by norm_num)))
-
 end
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
 theorem square (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D:ℝ) (diag:∀i∈S,dot T f i i=D):
     (S.card:ℝ)^2*D^2≤2097152*(∑i∈S,∑j∈S,dot Q f i j^2):=by
@@ -141,13 +131,10 @@ theorem square (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     _ ≤ ∑a∈Q,d a^2:=Finset.sum_le_sum_of_subset_of_nonneg sub fun _ _ _=>sq_nonneg _
     _≤_:=Finset.sum_le_sum fun a ha=>Finset.single_le_sum (f:=fun b=>(∑i∈S,f i a*f i b)^2)
       (fun _ _=>sq_nonneg _) ha
-
 end
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
 def phi (s x:ℝ):=x^2*(x-s)*(x+s)^2
-
 theorem upper (s:ℝ) (sn:0≤ s) (sl:s≤600)
     (diag:∀i∈S,dot Q f i i≤725000)
     (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s):
@@ -172,7 +159,6 @@ theorem upper (s:ℝ) (sn:0≤ s) (sl:s≤600)
             (sq_nonneg _)
       _=_:=by simp [hi]
   simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum hp
-
 theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D:ℝ) (diag:∀i∈S,dot T f i i=D)
     (s:ℝ) (sn:0≤ s) (sq:0≤3*D^2-2097154*s^2):
@@ -203,16 +189,13 @@ theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   change e*s*_≤2097152*2097154*(∑i∈S,∑j∈S,phi s (G i j))
   unfold G at *
   linarith only [bound,slice]
-
 end
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J)
-
 def level (B:ℕ) (D s:ℝ):Prop:=
   0< D∧0≤ s∧s≤600∧0≤3*D^2-2097154*s^2 ∧
   2097152*2097154*(725000^3*725600^2) <
     (3*D^2-2097154*s^2)*s*D^2*B
-
 theorem size (f:I→ J→ℝ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D s:ℝ) (B:ℕ) (hl:level B D s)
     (diag:∀i∈S,dot T f i i=D)
@@ -231,7 +214,6 @@ theorem size (f:I→ J→ℝ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   have above:=mul_le_mul_of_nonneg_left cap.le (show 0≤(3*D^2-2097154*s^2)*s*D^2*S.card
     from mul_nonneg (mul_nonneg (mul_nonneg qp sn) (sq_nonneg _)) (by positivity))
   linarith only [ub,lb,below,above]
-
 theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D s:ℤ) (B:ℕ) (hl:level B ((D:ℝ)/10000000000) ((s:ℝ)/10000000000))
     (diag:∀i∈S,D≤ Sphere47.gram T f i i)
@@ -278,11 +260,9 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     apply scaled _ _ _ _ hi hj hl.2.1
     rw [div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
     exact_mod_cast pair i hi j hj ne
-
 end
 section
 variable {I J:Type*} (S:Finset I) (Q:Finset J)
-
 private theorem num (D s u b k:ℝ) (B:ℕ)
     (du:D=435500-0.5*u) (su:s=b-0.0007*u) (n:0≤ u) (l:u≤57222)
     (lo:380≤ b) (hi:b≤530)
@@ -301,7 +281,6 @@ private theorem num (D s u b k:ℝ) (B:ℕ)
   have p:=mul_le_mul c hbs hb (by linarith)
   have q:=mul_le_mul p (pow_le_pow_left₀ (by norm_num) a 2) (by positivity) (le_trans (mul_nonneg cn hb) p)
   exact lt_of_lt_of_le big (mul_le_mul_of_nonneg_right q (by positivity))
-
 def Tier (s:ℤ) (B:ℕ):Prop:=
   (s=516∧1600000000000000000≤ B) ∨
   (s=510∧489000000000000000≤ B) ∨
@@ -309,7 +288,6 @@ def Tier (s:ℤ) (B:ℕ):Prop:=
   (s=486∧164000000000000000≤ B) ∨
   (s=452∧93000000000000000≤ B) ∨
   (s=397∧66000000000000000≤ B)
-
 private theorem level_num (u s:ℤ) (B:ℕ) (n:0≤ u) (l:u≤57222) (t:Tier s B):
     level B (((4355000000000000-5000000000*u:ℤ):ℝ)/10000000000)
       (((s*10000000000-7000000*u:ℤ):ℝ)/10000000000):=by
@@ -328,7 +306,6 @@ private theorem level_num (u s:ℤ) (B:ℕ) (n:0≤ u) (l:u≤57222) (t:Tier s B
     apply num _ _ u 452 140500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
   · have c:(66000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
     apply num _ _ u 397 229400000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
-
 theorem cardinal (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (s:ℤ) (B:ℕ) (tier:Tier s B) (u:ℤ) (n:0≤ u) (l:u≤57222)
     (diag:∀i∈S,4355000000000000-5000000000*u≤ Sphere47.gram T f i i)
@@ -336,7 +313,6 @@ theorem cardinal (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤20971
     (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s*10000000000-7000000*u):
     S.card≤ B:=by
   exact scale S Q f T sub count _ _ _ (level_num u s B n l tier) diag top pair
-
 theorem high (f:I→ J→ℤ)
     (top:∀i∈S,Sphere47.gram Q f i i≤7250000000000000)
     (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤-1000000000000):
@@ -364,7 +340,6 @@ theorem high (f:I→ J→ℤ)
   rw [Finset.sum_const,nsmul_eq_mul] at h
   by_contra fail
   exact not_lt.mpr h (mul_neg_of_pos_of_neg (by omega) (by omega))
-
 end
 end
 end Quintic47

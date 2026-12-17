@@ -1,25 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofJet48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
 open B6407TerminalResultant B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6400
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
-
 theorem roofheight48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
     (D.gj i).natDegree+(2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1 ∧
     (Mi D i).natDegree+2*i.val*wY+2*i.val*ix≤ D.W_F+ix:=by
@@ -34,12 +27,10 @@ theorem roofheight48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
     lia
   · simp [wY] at *
     lia
-
 theorem roofheight_int48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
     ((D.gj i).natDegree:ℤ)+ (2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1 ∧
     ((Mi D i).natDegree:ℤ)+2*i.val*wY+2*i.val*ix≤ D.W_F+ix:=by
   exact_mod_cast roofheight48 H i
-
 theorem native_wronskian_ax49 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix)
     (i j:Fin 3) (u:K[X]) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):
     2*(u.natDegree:ℤ)+2*(i.val:ℤ)*ix+2*(j.val:ℤ)*ix+2*ix≤
@@ -73,7 +64,6 @@ theorem native_wronskian_ax49 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix)
     (max_le_max natDegree_mul_le natDegree_mul_le))
   rw [natDegree_mul un0 (pow_ne_zero _ un),natDegree_pow] at b
   omega
-
 theorem native_wronskian_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
     (i j:Fin 3) (u:K[X]) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):
     2*(u.natDegree:ℤ)+2*(i.val:ℤ)*ix+2*(j.val:ℤ)*ix+max 0 (spatialDegree (planeValue S)-wY)≤
@@ -126,12 +116,10 @@ theorem native_wronskian_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:Jet
     omega
   · rw [max_eq_left (by omega),add_zero]
     omega
-
 theorem native_wronskian_mx49 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
     (i j:Fin 3) (u:K[X]) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):
     2*(u.natDegree:ℤ)+2*(i.val:ℤ)*ix+2*(j.val:ℤ)*ix+max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))≤
       2*(D.W_F:ℤ)+1-2*(i.val:ℤ)*wY-2*(j.val:ℤ)*wY-2*wY+ix:=by
   rw [←max_add_add_left]
   exact max_le (native_wronskian_ax49 H i j u un sq) (native_wronskian_cap48 S H i j u un sq)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

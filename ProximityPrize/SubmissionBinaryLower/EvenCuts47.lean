@@ -9,9 +9,9 @@ set_option maxRecDepth 8000
 
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
     (hz:z≤x 8)
-    (short39:1000*x 1+1310*(2*x 4+x 5)≤301747000+1195*x 6)
-    (tight42:1000*x 1+1317*(x 4+x 5)≤303021000+1142*x 6)
-    (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenRow47 1068 226 776 374 272 92 372 53 98 x z) ∨
+    (short39:1000*x 1+1310*(2*x 4+x 5)≤302400759+1195*x 6)
+    (tight42:1000*x 1+1317*(x 4+x 5)≤303738428+1142*x 6)
+    (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧ThirdRow51 x z) ∨
       (wall1Fourth x∧wall1Correction x∧tsA x∧FourthRow47 x z)):
     terminalPrices x z:=by
   have disj:=cut_disjunction row
@@ -41,12 +41,10 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
     push Not at fail
     obtain ⟨objD,objL,objE⟩:=fail
     rcases disj with cc | ⟨c,p,bb⟩
-    · unfold EvenRow47 qDegree uDegree yDegree at row
-      linarith
+    · rcases row with row|row|row <;> unfold EvenRow47 qDegree uDegree yDegree at row <;> linarith
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
-      unfold EvenRow47 qDegree uDegree yDegree at row
-      linarith
+      rcases row with row|row|row <;> unfold EvenRow47 qDegree uDegree yDegree at row <;> linarith
   · by_contra fail
     push Not at fail
     obtain ⟨objD,objL,objE⟩:=fail

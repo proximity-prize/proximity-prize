@@ -6,31 +6,23 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6401Params B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 750000
 set_option maxRecDepth 4200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
-
 private noncomputable def geometricNode:I ↪ L:=
   ⟨fun i=> jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-
 noncomputable def terminalMarkedSites (mark:I→ Prop):Finset L:=
   (Finset.univ.filter mark).map geometricNode
-
 noncomputable def terminalSiteCredit (mark:I→ Prop) (x:L):ℤ:=
   if x∈terminalMarkedSites mark then 1 else 0
-
 theorem terminalSiteCredit_at (mark:I→ Prop) (i:I) (x:L)
     (ix:x=jK (BinaryIRSProfile.domain i)):
     terminalSiteCredit mark x=(if mark i then 1 else 0):=by
@@ -46,7 +38,6 @@ theorem terminalSiteCredit_at (mark:I→ Prop) (i:I) (x:L)
     · intro h
       exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
   simp only [terminalSiteCredit,e]
-
 theorem terminalSiteCredit_exterior (mark:I→ Prop) (x:L)
     (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
     terminalSiteCredit mark x=0:=by
@@ -55,7 +46,6 @@ theorem terminalSiteCredit_exterior (mark:I→ Prop) (x:L)
   intro h
   obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
   exact outside ⟨i,e.symm⟩
-
 theorem sum_terminalSiteCredit (mark:I→ Prop) (s:Finset L) (h:terminalMarkedSites mark⊆s):
     (∑ x∈s,terminalSiteCredit mark x)=((Finset.univ.filter mark).card:ℤ):=by
   unfold terminalSiteCredit
@@ -65,33 +55,25 @@ theorem sum_terminalSiteCredit (mark:I→ Prop) (s:Finset L) (h:terminalMarkedSi
     simp only [Finset.mem_filter]
     exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
   rw [eq,Finset.sum_const,nsmul_eq_mul,mul_one,terminalMarkedSites,Finset.card_map]
-
 def terminalExceptional (D:KerD45Data) (i:I):Prop:=
   D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 625000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 theorem terminal_order_triangle {F:Type*} [Field F]
     (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
     min (ord x a) (ord x b)≤ ord x c ∧
@@ -106,42 +88,29 @@ theorem terminal_order_triangle {F:Type*} [Field F]
   rw [e₁,ord_neg x an,min_comm] at b
   rw [e₂,ord_neg x bn,min_comm] at c
   exact ⟨a,b,c⟩
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-
 noncomputable def terminalPolar (A:NativeAlphaData s p q R T):E:=
   (planeMap (C A.gamma))^2*planeMap (D.gj 2)*R^2
-
 theorem TerminalData.terminalV_ne (data:TerminalData A B r):A.terminalV B≠0:=
   div_ne_zero data.root_ne (pow_ne_zero 2 data.den_ne)
-
 theorem TerminalData.terminalZ_ne (data:TerminalData A B r):A.terminalZ B≠0:=
   div_ne_zero (nz _ data.secondG_ne) (pow_ne_zero 3 data.den_ne)
-
 theorem TerminalData.terminalCross_ne (data:TerminalData A B r):A.terminalCross B≠0:=
   mul_ne_zero (nz _ (C_ne_zero.mpr A.gamma_ne)) (nz _ data.cross_ne)
-
 theorem TerminalData.R_ne (data:TerminalData A B r):R≠0:=
   data.R_eq.symm ▸ mul_ne_zero (nz _ data.secondG_ne) data.direction_ne
-
 theorem TerminalData.terminalPhi_ne (data:TerminalData A B r):A.phi≠0:=
   data.phi_eq.symm ▸ mul_ne_zero data.terminalCross_ne data.direction_ne
-
 theorem TerminalData.polar_ne (data:TerminalData A B r):A.terminalPolar≠0:=
   mul_ne_zero (mul_ne_zero (pow_ne_zero 2 (nz _ (C_ne_zero.mpr A.gamma_ne))) (nz _ D.g2_ne_zero))
     (pow_ne_zero 2 data.R_ne)
-
 theorem TerminalData.terminalPolar_sum (data:TerminalData A B r):
     A.terminalK+A.terminalPolar=A.layer.next*planeMap A.G*A.phi:=by
   unfold terminalK terminalPolar
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-
-/-- Finite orders of the true terminal functions. This computation is shared by
-the contact, denominator, and logarithmic estimates. -/
 theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
     (p0:s.P0≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (x:L):
@@ -249,7 +218,6 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
     linarith only [e,qr]
   · exact tri
   · linarith only [rw₁,rw₂]
-
 end NativeAlphaData
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

@@ -1,23 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5500
-
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ## Section 1: Characteristic-2 Hasse derivative algebra -/
-
 section CharTwoHasse
-
 variable {F:Type*} [Field F] [CharP F 2]
-
 theorem order43_cap (M J E source:F[X]) (i:ℕ)
     (hlin: ∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2^r)
     (hloc:J=M*E+source) (b:ℕ)
@@ -70,9 +62,6 @@ theorem order43_cap (M J E source:F[X]) (i:ℕ)
     have hden:ℓ*E.natDegree≤b:=by simpa [ℓ] using e
     exact max_le (ha.trans (by omega)) (hdeg3.trans (by omega))
   simpa [ℓ] using htot
-
-/-- Multiplication by a Frobenius power is scalar through the first q-1 orders,
-then yields exactly the derivative of its base at order q. -/
 theorem order43_frob (P U:F[X]) (k i:ℕ) (hi:i≤2^k):
     hasseDeriv i (P^(2^k)*U) =
       P^(2^k)*hasseDeriv i U +
@@ -97,7 +86,6 @@ theorem order43_frob (P U:F[X]) (k i:ℕ) (hi:i≤2^k):
     have hh:=Finset.mem_range.mp ha
     rw [hasseDeriv_pow_two_pow_of_not_dvd k (a+1)
       (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)),zero_mul]
-
 theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
     (k:ℕ) (hd:2^k ∣ J.rootMultiplicity x) (hz:hasseD (2^k) J E=0):
     2^(k+1) ∣ J.rootMultiplicity x:=by
@@ -143,14 +131,12 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
   have hp:2^k≠0:=by positivity
   have hx:=congrArg (eval x) hcancel
   simp [T,eval_mul,eval_pow,eval_add,eval_sub,zero_pow hp,hu,hu'] at hx
-
 theorem order43_div (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
     (k:ℕ) (hz: ∀ i:ℕ,i < k→hasseD (2^i) J E=0):
     2^k ∣ J.rootMultiplicity x:=by
   induction k with
   | zero=> simp
   | succ k ih=> exact order43_step x J E hn hu k (ih fun i hi=> hz i (by omega)) (hz k (by omega))
-
 theorem order43_loss (x:F) (U:F[X]) (n i:ℕ):
     (X-C x)^(n-i) ∣ hasseDeriv i ((X-C x)^n*U):=by
   induction n generalizing i with
@@ -176,7 +162,6 @@ theorem order43_loss (x:F) (U:F[X]) (n i:ℕ):
         exact dvd_mul_of_dvd_right (ih _) _
       · rw [map_sub,hasseDeriv_X _ (by omega),hasseDeriv_C _ _ (by omega)]
         simp
-
 theorem order43_R (x:F) (J E:F[X]) (i:ℕ) (hn:hasseD i J E≠0):
     J.rootMultiplicity x≤(hasseD i J E).rootMultiplicity x+i:=by
   apply Nat.sub_le_iff_le_add.mp
@@ -189,4 +174,3 @@ theorem order43_R (x:F) (J E:F[X]) (i:ℕ) (hn:hasseD i J E≠0):
   · exact dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.sub_le _ _)).trans (pow_rootMultiplicity_dvd J x)) _
 end CharTwoHasse
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-

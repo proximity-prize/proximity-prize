@@ -1,34 +1,25 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBetaKernelGroupedTail
 import ProximityPrize.SubmissionBinaryLower.GradedTailPrice6407
 set_option Elab.async false
-
 open Lean Elab Command
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GroupedAlphabet
-
 open B6407GradedTailInterpolation B6407GroupedTail
 open B6407GradedTailPrice (sum6)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 6200
 set_option maxHeartbeats 2400000
-
 abbrev mG:ℕ:=10000
 abbrev sG:ℕ:=1400
 abbrev dG:ℕ:=14179
 abbrev WG:ℕ:=14868469999
 abbrev seedG (q:ℕ):ℕ:=500000000*q
-
 def ordinaryG (q k:ℕ):ℕ:=
   ∑ j∈Finset.range k,(k - j)*(seedG q+1 - q*j)
-
 def colsG (q:ℕ):ℕ:=
   ∑ j∈Finset.range (dG+1),(WG+1 - 1048575*j)*(seedG q+1 - q*j)
-
 def tailFeeG (q:ℕ):ℕ:=
   980700*(2*(seedG q+1)+120*q*(dG+1))
-
 theorem select {I:Type*} [DecidableEq I] (E₀ F₀ B₀:Finset I)
     (big:65400≤2*E₀.card+F₀.card+6*B₀.card):
     ∃ (E F B:Finset I) (half:ℕ),E⊆E₀∧F⊆F₀∧B⊆B₀ ∧
@@ -46,20 +37,14 @@ theorem select {I:Type*} [DecidableEq I] (E₀ F₀ B₀:Finset I)
   rw [ec,bc]
   unfold h e b
   omega
-
 def tailDepth {I:Type*} [DecidableEq I] (E:Finset I) (i:I):ℕ:=
   if i∈E then 1400 else 700
-
 def degreeCap {I:Type*} [DecidableEq I] (E:Finset I) (i:I):ℕ:=
   if i∈E then 2 else 4
-
 def primary {I:Type*} [DecidableEq I] (E F B:Finset I) (i:I):ℕ:=
   mG+(if i∈E∪F then tailDepth E i else 0)+(if i∈B then 4200 else 0)
-
 private theorem full_sum:(∑ l:Fin 1400,(1400-l.val))=980700:=by decide +kernel
-
 private theorem half_sum:(∑ l:Fin 700,(700-l.val))=245350:=by decide +kernel
-
 private theorem ord_exact (q k:ℕ) (hq:q=1∨q=2) (hk:k≤20000) (val:ℤ)
     (hval:6*val=6*(k:ℤ)*(k:ℤ)*((seedG q+1:ℕ):ℤ) -
         3*(k:ℤ)*((k:ℤ) - 1)*((k:ℤ)*(q:ℤ)+((seedG q+1:ℕ):ℤ)) +
@@ -74,7 +59,6 @@ private theorem ord_exact (q k:ℕ) (hq:q=1∨q=2) (hk:k≤20000) (val:ℤ)
     rw [a,hval]
     ring
   omega
-
 private theorem cols_exact (q:ℕ) (hq:q=1∨q=2):
     (colsG q:ℤ)=52710798394822213399000*(q:ℤ)-105422593081750*(q-1):=by
   have w (j:ℕ) (h:j< dG+1):1048575*j≤ WG+1:=by unfold dG WG at *;omega
@@ -83,28 +67,22 @@ private theorem cols_exact (q:ℕ) (hq:q=1∨q=2):
   change 6*(colsG q:ℤ)=_ at a
   generalize (colsG q:ℤ)=v at a ⊢
   rcases hq with rfl|rfl <;> norm_num [dG,WG,seedG] at a ⊢ <;> omega
-
 private theorem base_order (q:ℕ) (hq:q=1∨q=2):
     (ordinaryG q mG:ℤ)=25002333383340000*(q:ℤ)-50005000*(q-1):=
   ord_exact q mG hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,seedG])
-
 private theorem middle_order (q:ℕ) (hq:q=1∨q=2):
     (ordinaryG q 10700:ℤ)=28624970883418800*(q:ℤ)-57250350*(q-1):=
   ord_exact q 10700 hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [seedG])
-
 private theorem exc_order (q:ℕ) (hq:q=1∨q=2):
     (ordinaryG q (mG+sG):ℤ)=32492603140987600*(q:ℤ)-64985700*(q-1):=
   ord_exact q (mG+sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
-
 private theorem forced_order (q:ℕ) (hq:q=1∨q=2):
     (ordinaryG q (mG+3*sG):ℤ)=50413072886162800*(q:ℤ)-100827100*(q-1):=
   ord_exact q (mG+3*sG) hq (by decide) _ (by rcases hq with rfl|rfl <;> norm_num [mG,sG,seedG])
-
 private theorem original_fee (q:ℕ):
     tailCost (seedG q) dG (120*q) 2 1400=tailFeeG q:=by
   unfold tailCost tailFeeG
   rw [full_sum]
-
 theorem paired_cost (q:ℕ) (hq:q=1∨q=2):
     2*(ordinaryG q 10700+tailCost (seedG q) dG (120*q) 4 700) ≤
       ordinaryG q (mG+sG)+tailFeeG q+ordinaryG q mG:=by
@@ -117,7 +95,6 @@ theorem paired_cost (q:ℕ) (hq:q=1∨q=2):
   unfold tailCost
   rw [half_sum]
   rcases hq with rfl|rfl <;> norm_num [seedG,dG,tailFeeG]
-
 theorem surplusG (q e b:ℕ) (hq:q=1∨q=2) (both:e+b≤2097152) (charge:e+3*b=32700):
     (2097152-e-b)*ordinaryG q mG+e*(ordinaryG q (mG+sG)+tailFeeG q)+b*ordinaryG q (mG+3*sG) < colsG q:=by
   apply Int.ofNat_lt.mp
@@ -129,7 +106,6 @@ theorem surplusG (q e b:ℕ) (hq:q=1∨q=2) (both:e+b≤2097152) (charge:e+3*b=3
   rw [hsub,base_order q hq,exc_order q hq,forced_order q hq,cols_exact q hq]
   unfold tailFeeG
   rcases hq with rfl|rfl <;> norm_num [seedG,dG] <;> linarith only [hch,hb0,he0]
-
 theorem source_size (q:ℕ):
     Fintype.card (B6407GradedTailSource.Columns 1048575 q WG (seedG q) dG)=colsG q:=by
   rw [B6407GradedTailSource.column_count,colsG]
@@ -143,7 +119,6 @@ theorem source_size (q:ℕ):
     exact Nat.mul_le_mul_left q (by omega)
   rw [show WG-1048575*j+1=WG+1-1048575*j by omega,
     show seedG q-q*j+1=seedG q+1-q*j by omega]
-
 private theorem primary_fee {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card I=2097152)
     (q:ℕ) (E F B:Finset I) (ef:Disjoint E F) (eb:Disjoint E B) (fb:Disjoint F B):
     Fintype.card (OrdRows (primary E F B) q (seedG q))=
@@ -204,7 +179,6 @@ private theorem primary_fee {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintyp
     simp [primary,hi,n,sG]
   rw [ar,ae,af,ab,rc]
   ring
-
 theorem dimension {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card I=2097152)
     (q:ℕ) (hq:q=1∨q=2) (E F B:Finset I)
     (ef:Disjoint E F) (eb:Disjoint E B) (fb:Disjoint F B)
@@ -241,5 +215,4 @@ theorem dimension {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card I=2
   rw [halves] at orig
   apply lt_of_le_of_lt ?_ orig
   nlinarith only [paired]
-
 end ProximityPrize.SubmissionBinaryLower.B6407GroupedAlphabet

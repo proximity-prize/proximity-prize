@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
@@ -7,7 +6,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e P:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem pole_far48 (gp:0≤ G) (g0:0≤ g)
     (hm:0≤ m) (mt:m≤2*θ) (wk:θ=o+2*g)
     (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a) (hh: -i≤ h) (hj:j=0∨j=1)

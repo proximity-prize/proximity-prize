@@ -4,30 +4,16 @@ set_option autoImplicit false
 section
 set_option Elab.async false
 set_option autoImplicit false
-
-/-!
-For the missing-line interpolation, retain only the strip a+b≥ s.
-The power V^s already lies there. Multiplication by the equation of order μ
-takes the strip a+b≥ s−μ to the required strip, even after truncation modulo U^s.
-This cuts the quadratic d·s² error to d·s²/2.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower.P64Strip41
 open Polynomial P64Found P64C7 P64C7Boxes P64C6Boxes P64C7Rank P64C7Truncation P64C7Multiples Module
-
 variable {F:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 def flipA (s:ℕ) (u:ℕ × ℕ × ℕ):=(s - 1 - u.1,u.2)
-
 def strip (s B μ:ℕ) (L:ℕ→ℕ):=
   (box B (fun b=> min s (b+μ)) L).image (flipA s)
-
 theorem mem_strip (s B μ:ℕ) (L:ℕ→ℕ) (a b l:ℕ):
     (a,b,l)∈strip s B μ L↔a< s∧b< B∧l< L b∧s≤ a+b+μ:=by
   rw [strip,Finset.mem_image]
@@ -43,7 +29,6 @@ theorem mem_strip (s B μ:ℕ) (L:ℕ→ℕ) (a b l:ℕ):
       omega
     · simp only [flipA,Prod.mk.injEq]
       exact ⟨by omega,trivial⟩
-
 theorem card_strip (s B μ:ℕ) (L:ℕ→ℕ):
     (strip s B μ L).card = ∑ b∈Finset.range B,min s (b+μ)*L b:=by
   rw [strip,Finset.card_image_of_injOn,card_box]
@@ -51,20 +36,16 @@ theorem card_strip (s B μ:ℕ) (L:ℕ→ℕ):
   simp only [flipA,Prod.mk.injEq] at he ⊢
   simp only [Finset.mem_coe,mem_box] at ha hb
   omega
-
 def wide (s h q e:ℕ):=strip s (s+h) 0 (fun b=> e+q*s+1-q*b)
 def mult (s μ q d e:ℕ):=strip s s μ (fun b=> e+q*s+1-(d+q*b))
-
 theorem mem_wide (s h q e a b l:ℕ):
     (a,b,l)∈wide s h q e↔(a,b,l)∈broadBox s h q e∧s≤ a+b:=by
   rw [wide,mem_strip,mem_broad]
   omega
-
 theorem mem_mult (s μ q d e a b l:ℕ):
     (a,b,l)∈mult s μ q d e↔(a,b,l)∈multiplesBox s q d e∧s≤ a+b+μ:=by
   rw [mult,mem_strip,mem_multiples]
   omega
-
 theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
     (h0:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
     (hY:S.natDegree≤h) (hW:WtLE 0 q 1 d S):
@@ -111,7 +92,6 @@ theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   have hw:=LinearMap.finrank_range_add_finrank_ker (quotientMap s S BT)
   rw [finrank_supp] at hw
   exact (Nat.add_le_add (Submodule.finrank_mono hi) hk).trans hw.le
-
 theorem split_wide (s h q e:ℕ):
     (wide s h q e).card =
       (∑ b∈Finset.range s,b*(e+q*s+1-q*b))+(inputBox s h q e).card:=by
@@ -125,7 +105,6 @@ theorem split_wide (s h q e:ℕ):
     rw [add_zero,min_eq_left (by omega:s≤ s+b),Nat.mul_add]
     congr 1
     omega
-
 theorem strip_budget (s μ h q d e:ℕ) (hm:μ≤ s):
     (wide s h q e).card+(s-μ)*(μ*e) ≤
       (mult s μ q d e).card+(inputBox s h q e).card+s*(μ*d)+(s*s/2)*d:=by
@@ -158,10 +137,8 @@ theorem strip_budget (s μ h q d e:ℕ) (hm:μ≤ s):
   rw [← Finset.sum_mul] at hs
   rw [split_wide,mult,card_strip,← Nat.mul_assoc (s-μ)]
   omega
-
 def upper (s h d μ e:ℕ):=
   s*(h-μ)*e+s*(h+μ*d)+μ*μ*e+(s*s/2)*d
-
 theorem rank_upper (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
     (h0:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
     (hY:S.natDegree≤h) (hW:WtLE 0 q 1 d S) (hμh:μ≤h) (hμs:μ≤ s):
@@ -176,31 +153,19 @@ theorem rank_upper (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
     have hs:=congrArg (fun x=> x*μ*e) (Nat.sub_add_cancel hμs)
     nlinarith only [hh,hs]
   omega
-
 end ProximityPrize.SubmissionBinaryLower.P64Strip41
 end
 section
 set_option Elab.async false
 set_option autoImplicit false
-
-/-!
-The strip proof supplies the only changed local input, namely the missing-line
-dimension estimate. This file carries the bound through the existing C7
-residual, forcing and scaling arguments. The ordinary matched-line estimate
-uses the original interpolation.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower.P64Strip41
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Count P64C6Line
   P64C6Finite P64C6Boxes P64C7Auxiliary P64C7Residual BCHKSSubstitutionVanish
   P64C7Truncation P64C7Boxes P64C7Rank Module P64C6Weights P64C6Bessel
-
 variable {F ι:Type*} [Field F]
-
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
@@ -243,7 +208,6 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
     exact Ideal.mul_mem_right _ _ (residual_U_mem s S)
   have ht:=add_mem (Ideal.mul_mem_left _ ((Polynomial.X:Tri)^s) hd) hm
   simpa only [mul_sub,sub_add_cancel] using ht
-
 theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     (D w W q e d m s ν:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (ω:ι ↪ F) (y:ι→F[X]) (i:ι) (hy:(y i).natDegree≤q)
@@ -275,16 +239,13 @@ theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
     ω y (fun j=> lineOrd R (ω j) (y j)) i hflat S P A r hP hcurve hderiv hr hμ
     (fun _ _ j _=> ordGE_lineOrd R (ω j) (y j)) hmatch hmiss hb
   exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_right d (by omega)) _)
-
 def quad (h d μ E σ:ℕ):=2*σ*(h-μ)*E+d*σ*σ
 def linear (h d μ E σ:ℕ):=2*(σ*(h+μ*d)+μ*μ*E)
-
 theorem upper_scaled (T h d μ E σ:ℕ):
     2*upper (T*σ) h d μ (T*E)≤T^2*quad h d μ E σ+T*linear h d μ E σ:=by
   have he:=Nat.mul_le_mul_right d (Nat.mul_div_le ((T*σ)*(T*σ)) 2)
   unfold upper quad linear
   nlinarith only [he]
-
 theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
     (hU:0 < U) (hE:0 < E) (hσ:0 < σ)
     (hlead:quad h d μ E σ < 2*h*U*E):
@@ -323,7 +284,6 @@ theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
       (auxiliary D (T*U) q (T*E) h).card:=by
     exact_mod_cast auxiliary_lower D (T*U) q (T*E) h
   exact_mod_cast hnum.trans_le hl
-
 theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     (D w q d U E σ C ν:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
     (ω:ι ↪ F) (y:ι→F[X]) (i:ι) (hy:(y i).natDegree≤q)
@@ -385,9 +345,7 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     exact scaled_forcing (normalDefect R ω y (A z) w D) ((σ:ℤ) - U)
       C T (a z) ρ (hN z hz) (sub_pos.mpr (by exact_mod_cast hσU))
       hC hT (hslope z hz) hρ
-
 def missingE (h d μ:ℕ):=2*h*d/μ+1
-
 theorem leading (h d μ:ℕ) (hh:0 < h) (hμ:0 < μ) (hμh:μ≤h):
     quad h d μ (missingE h d μ) (2*h) < 2*h*(2*h-μ)*missingE h d μ:=by
   have he:2*h*d < μ*missingE h d μ:=Nat.lt_mul_div_succ _ hμ
@@ -396,6 +354,5 @@ theorem leading (h d μ:ℕ) (hh:0 < h) (hμ:0 < μ) (hμh:μ≤h):
   have hu:=congrArg (fun x=> h*x*missingE h d μ) (Nat.sub_add_cancel (by omega:μ≤2*h))
   unfold quad
   nlinarith only [hm,ht,hu]
-
 end ProximityPrize.SubmissionBinaryLower.P64Strip41
 end

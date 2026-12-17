@@ -9,25 +9,19 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module GradedShearFactor6407
 section Merged_GradedShearFactor6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
-
 section General
 variable {R F:Type*} [CommRing R] [IsDomain R]
   [Field F] [CharP F 2] [Algebra R F] [IsFractionRing R F]
 private noncomputable abbrev loc:R→+*F:=algebraMap R F
-
 theorem factor_cap (r:F) (P:PP R) (lin:P.natDegree=1)
     (f0:(P.coeff 0).natDegree≤5) (f1:(P.coeff 1).natDegree=4)
     (cancel:loc ((P.coeff 0).coeff 5)+r*loc ((P.coeff 1).coeff 4)=0):
@@ -88,12 +82,9 @@ theorem factor_cap (r:F) (P:PP R) (lin:P.natDegree=1)
   · have le:=(changedOrdinate_cap r P _).mp le_rfl 1
     change (Q.coeff 1).natDegree≤_ at le
     simpa only [eq1] using le
-
 end General
-
 section Native
 variable {K:Type*} [Field K] [CharP K 2]
-
 theorem contact_coefficients (F:ContactPoly (Polynomial K)) (linear:F.natDegree≤1)
     (inv:contactDeriv F=0):
     (F.coeff 1).derivative=0∧(F.coeff 0).derivative=dXPoly (F.coeff 1):=by
@@ -116,7 +107,6 @@ theorem contact_coefficients (F:ContactPoly (Polynomial K)) (linear:F.natDegree�
   calc
     (F.coeff 0).derivative = -dXPoly (F.coeff 1):=by linear_combination one
     _=dXPoly (F.coeff 1):=neg_two _
-
 theorem contact_leading (P:ContactPoly (Polynomial K)) (sl:P.natDegree≤1)
     (inv:contactDeriv P=0):(P.coeff 0).coeff 5=((P.coeff 1).coeff 4).derivative:=by
   have e:=congrArg (fun p:BiPoly (Polynomial K)=> p.coeff 4) (contact_coefficients P sl inv).2
@@ -127,36 +117,25 @@ theorem contact_leading (P:ContactPoly (Polynomial K)) (sl:P.natDegree≤1)
   norm_num at e
   rw [five,mul_one] at e
   exact e
-
 end Native
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearFactor6407
-
--- merged module GradedShearNativeFactor6407
 section Merged_GradedShearNativeFactor6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6402MixedDegree
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 local notation "R" K => Polynomial (Polynomial K)
 local notation "CP" K => ContactPoly (Polynomial K)
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 noncomputable def shearRatio (d:R K):FractionRing (R K):=
   algebraMap (R K) (FractionRing (R K)) d.derivative /
   algebraMap (R K) (FractionRing (R K)) d
-
 def IsReduced (a d:R K):Prop:=
   d≠0∧(line d d.derivative).IsPrimitive ∧
     ∃ g:R K,g≠0∧a=g*d∧a.derivative=g*d.derivative
-
 theorem factor_shear_of_reduction (P:CP K) (q w:ℕ)
     (sl:P.natDegree=1) (inv:contactDeriv P=0)
     (f0:(P.coeff 0).natDegree≤5) (f1:(P.coeff 1).natDegree=4)
@@ -201,38 +180,29 @@ theorem factor_shear_of_reduction (P:CP K) (q w:ℕ)
         omega
     rw [ad,seedDegree_mul gn dn] at bd
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearNativeFactor6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407UniformEscape
 open Polynomial B6401Params B6407Table4Common
 open B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 2500
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 end ProximityPrize.SubmissionBinaryLower.B6407UniformEscape
 end
 section
 set_option Elab.async false
-
--- merged module ZeroMiddleNative6407
 section Merged_ZeroMiddleNative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401ResLineOrd B6401KerDOrders B6401QuotInterp B6402PrimarySystem B6402HardFactor
@@ -248,10 +218,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "R" => Polynomial K
 local notation (priority := high) "X" => Polynomial.X
-
 def ZeroMiddle {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop:=
   (f.F.coeff 1).coeff 2=0
-
 theorem slope_form {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (mid:ZeroMiddle f):
     f.F.coeff 1=monomial 4 ((f.F.coeff 1).coeff 4)+C ((f.F.coeff 1).coeff 0):=by
   have hf2:f.F.coeff 2=0:=coeff_eq_zero_of_natDegree_lt (by rw [f.slope];decide)
@@ -276,14 +244,12 @@ theorem slope_form {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (mid:ZeroMid
     rw [hz,coeff_add,coeff_monomial,Finsupp.single_apply,if_neg (by omega:4≠j),
       coeff_C,if_neg (by omega:j≠0),zero_add]
   · interval_cases j <;> simp [odd₁,odd₃,mid']
-
 private theorem shifted_constant {L:Type*} [Field L] (p:BiPoly (Polynomial L))
     (x:L) (y:L[X]):
     (p.eval (C y)).comp (X+C (C x))=(lineShift p x y).coeff 0:=by
   change _=((p.comp (X+C (C y))).map (compRingHom (X+C (C x)))).coeff 0
   rw [coeff_map,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_X,eval_C,zero_add]
   rfl
-
 private theorem cube_from_shift (p:R[X]) (x:K)
     (h: ∀ i<3,(p.comp (X+C (C x))).coeff i=0):
     (X-C (C x))^3∣p:=by
@@ -292,7 +258,6 @@ private theorem cube_from_shift (p:R[X]) (x:K)
   have hb:=congrArg (fun f:R[X]=> f.comp (X-C (C x))) hQ
   simp only [comp_assoc,add_comp,mul_comp,pow_comp,X_comp,C_comp,sub_add_cancel,comp_X] at hb
   exact hb
-
 theorem local_cube {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (mid:ZeroMiddle f)
     (uniform: ∀ i,f.k i=2) (i:I):
     (X-C (C (BinaryIRSProfile.domain i)))^3∣
@@ -310,17 +275,11 @@ theorem local_cube {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (mid:ZeroMid
   have o:twOrdGE (localized x y f.fc) 2:=by rw [←uniform i];exact f.ord i
   have e:=(biOrdGE_sf0_sf1_of_twOrdGE (k:=2) (by decide:0< wY) x y f.fc o).2 j 0 (by omega)
   rwa [←f.eq] at e
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-
 end Merged_ZeroMiddleNative6407
-
--- merged module ZeroMiddleWitness6407
 section Merged_ZeroMiddleWitness6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401ResLineOrd B6401KerDOrders B6401QuotInterp B6402PrimarySystem B6402HardFactor
@@ -336,7 +295,6 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def retained_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
     (lo:5242874≤ f.WF) (hi:f.WF≤5872020)
     (z:K) (P:K[X]) (Az:Finset I)
@@ -373,8 +331,6 @@ noncomputable def retained_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   refine ⟨D,rfl,rfl,?_,rfl,rfl⟩
   unfold KerD45Data.f1 KerD45Data.F
   exact coeff 1
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-
 end Merged_ZeroMiddleWitness6407
 end

@@ -4,9 +4,7 @@ set_option Elab.async false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 theorem alpha_companion_exterior_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h≥0))
@@ -703,7 +701,6 @@ theorem alpha_companion_exterior_nonzero (o g a h yy m k P Q loss R T th ep pb p
       · rw [max_eq_left (le_of_not_ge branch132)] at h8
         clear * - branch33 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1 h0
         omega
-
 theorem alpha_companion_high_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h≥0))
@@ -1455,7 +1452,6 @@ theorem alpha_companion_high_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1
       · rw [max_eq_left (le_of_not_ge branch143)] at h8
         clear * - branch33 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1 h0
         omega
-
 theorem alpha_companion_low_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h ≥ -1))
@@ -2132,5 +2128,4 @@ theorem alpha_companion_low_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 
       · rw [max_eq_left (le_of_not_ge branch128)] at h8
         clear * - branch33 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1 h0
         omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

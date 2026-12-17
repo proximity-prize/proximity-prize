@@ -15,12 +15,10 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type}
-
 def Seal (g B:L[X][X]) (d e:ℕ) (P Q:I→ L[X]) (a k:I→ℕ):Prop:=
   ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧B'.map (evalRingHom 0)=B.map (evalRingHom 0)∧(g.natDegree< d→B'.coeff e=B.coeff e) ∧
     ∀j:I,(P i*Q j-Q i*P j).eval 0=0 →
       X^(2*a j+k j)∣form B' e (P j) (Q j)
-
 namespace Inputs
 variable {I:Type} {g B:L[X][X]} {d e:ℕ}
   {P Q:I→ L[X]} {a k M:I→ℕ}
@@ -46,7 +44,6 @@ theorem chargedPlus (sealV:Seal g B d e P Q a k) [Infinite L] {R:ℝ} (rp:0< R)
     push_cast at w
     exact w
   · exact ⟨B,v.bd,by simp,rfl,fun _=>rfl,fun _ i hi=>(ex ⟨i,hi⟩).elim⟩
-
 theorem chargeExtra [Infinite L] (sealV:Seal g B d e P Q a k) {R:ℝ} (rp:0< R)
     (mr:∀i,(M i:ℝ)≤ R) (bn:B.map (evalRingHom 0)≠0):
     ∃β:Fin e→ Point m,(Point.paths m).basal (v.tag m pos) (fun i=>2*(a i:ℝ)+k i) β:=by
@@ -59,7 +56,6 @@ theorem chargeExtra [Infinite L] (sealV:Seal g B d e P Q a k) {R:ℝ} (rp:0< R)
   refine ⟨f'.points R rp,?_,(f.same f' v.bd qd bn eq u R rp).le⟩
   rw [←f'.noCost qd qn]
   exact all f'
-
 end Inputs
 variable {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ}
 theorem Seal.restrict (v:Seal g B d e P Q a k) (t:I→ Prop):
@@ -183,9 +179,7 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {h B:L[X][X]} {e:ℕ} {P Q:I→ L[X]}
     {a p k M:I→ℕ} {w V c u:ℕ}
-
 def demand (a p:I→ℕ) (V c:ℕ):I→ℕ:=fun i=>a i+V+c*p i
-
 structure Repair (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (w V c u:ℕ):Prop where
   trial:Trial h 4 P Q p w
   hdeg:h.natDegree=4
@@ -200,7 +194,6 @@ structure Repair (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (w V c u:�
   raw: ∀i,X^(3*a i+V)∣form B e (P i) (Q i)
   fix:0< c → ∃ A:L[X][X],(0< V→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e ∧
     ∀i,0< p i→ X^(3*a i+V+c)∣form (C (X^u)*B+h*A) e (P i) (Q i)
-
 namespace Repair
 variable (r:Repair h B e P Q a p w V c u)
 include r
@@ -210,7 +203,6 @@ theorem raw' (i:I):X^(3*a i+V)∣form (C (X^u)*B) e (P i) (Q i):=by
   have eq:form (C (X^u)*B) e (P i) (Q i)=X^u*form B e (P i) (Q i):=by
     simp only [form,coeff_C_mul,Finset.mul_sum,mul_assoc]
   rw [eq];exact dvd_mul_of_dvd_right (r.raw i) _
-
 theorem same {i j:I} (meet:(P i*Q j-Q i*P j).eval 0=0):p i=p j:=by
   rcases r.trial with h0|⟨T,_,_,hp⟩
   · rw [h0,h0]
@@ -319,7 +311,6 @@ theorem tariff [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i
   rw [ct] at pay
   push_cast at pay
   exact pay
-#print axioms tariff
 end Repair
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -345,7 +336,6 @@ theorem sum_by (rs:∀i,r i∈s) (v:I→ℝ):
     (∑i,v i)=∑l∈s,∑i,if r i=l then v i else 0:=by
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _=>by simp [rs i]
-
 theorem palette (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
     (pos:∀i,0< M i) (rs:∀i,r i∈s)
     (same:∀i j,r i=r j↔(P i*Q j-Q i*P j).eval 0=0)
@@ -442,7 +432,6 @@ structure Cluster (P Q:I→ L[X]) (p:I→ℕ) (n:ℕ) where
   mem: ∀i,y i∈cols
   match': ∀i,p i=if y i=root then 1 else 0
   same: ∀i j,y i=y j↔(P i*Q j-Q i*P j).eval 0=0
-
 theorem Cluster.gram {n:ℕ} (u:Cluster P Q p n)
     (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
     (pos:∀i,0< M i) (η ζ:ℝ) (v:I→ℝ):
@@ -570,7 +559,6 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
     {a p k M:I→ℕ} {w c u b:ℕ}
-
 structure Wall (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ):Prop where
   hd:h.natDegree=4
   bd:B.natDegree≤ e
@@ -580,11 +568,9 @@ structure Wall (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ):Prop where
   fn: ∀i,form h 4 (P i) (Q i)≠0
   eq: ∀i,a i=(form h 4 (P i) (Q i)).rootMultiplicity 0
 def shade (a:I→ℕ) (d:ℕ):I→ℕ:=fun i=>a i-d
-
 theorem form_Cmul51 (Q:L[X][X]) (n:ℕ) (u v t:L[X]):
     form (C t*Q) n u v=t*form Q n u v:=by
   simp only [form,coeff_C_mul,Finset.mul_sum,mul_assoc]
-
 theorem ord_add51 {u:L[X]} (un:u≠0) (n:ℕ):
     (X^n*u).rootMultiplicity 0=u.rootMultiplicity 0+n:=by
   simpa [mul_comm u] using rootMultiplicity_mul_X_sub_C_pow (a:=(0:L)) (n:=n) un

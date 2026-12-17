@@ -15,16 +15,13 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 variable {I:Type*}
 def siteLoc (x:I↪K) (U:Finset I) (h k:ℕ):K[X]:=
   (∏i∈U,(X-C (x i)))^(h-k)
-
 theorem siteLoc_nz (x:I↪K) (U:Finset I) (h k:ℕ):
     siteLoc x U h k≠0:=
   pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr (fun i _=>X_sub_C_ne_zero _))
-
 theorem siteLoc_deg (x:I↪K) (U:Finset I) (h k:ℕ):
     (siteLoc x U h k).natDegree=(h-k)*U.card:=by
   rw [siteLoc,natDegree_pow,natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero _)]
   simp
-
 namespace Graph
 variable {q d:ℕ} (g:Graph K q d)
 theorem site_clip (Q:BiPoly (Polynomial K)) (D J W top h k j u:ℕ)
@@ -50,6 +47,5 @@ theorem site_clip (Q:BiPoly (Polynomial K)) (D J W top h k j u:ℕ)
   rw [shiftSpec,←spec_coeff]
   exact dvd_sub_comm.mp (tail_change (specialize Q z) _ _ _ (fun l hl=>hi l hl z hz))
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

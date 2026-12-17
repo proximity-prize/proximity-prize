@@ -17,27 +17,23 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 open LinearJet.Pencil.Reduced
-
 theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:LinearJet.Pencil.Funding48)
     (hq:q=1∨q=2) (win:ResidualWindow g) (rate cap:ℕ)
     (W:Finset K) (large:10000000000000000≤ W.card)
     (stable49:∃nn:ℕ,∀ z∈W,∀ d:NativeAt g z (P z) (Az z),
       (B6407ScaledShearPullback.denominator (d.D.gj 2)).natDegree=nn)
     (side:((∀z∈W,Labels47 g P Az (@GTame47) z) ∧
-        rate=1700000000000000000∧cap=3700000000000000000) ∨
-      ((∀z∈W,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000∧cap=3700000000000000000)):
+        rate=1700000000000000000∧cap=4999000000000000000) ∨
+      ((∀z∈W,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000∧cap=4999000000000000000)):
     FamilyPayment u₀ u₁ q W P Az (cap*q):=by
   obtain ⟨A,card,clean⟩:=N47.clean47 g win.lower win.weightCap
   let T:=W \ A
@@ -67,7 +63,6 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
   obtain ⟨v⟩:=p.reduced
   obtain ⟨B,hb,hside⟩:=reserve a p rate
     (al.imp (fun g=>⟨fun z h=>g.1 z (sub h),g.2⟩) (fun g=>⟨fun z h=>g.1 z (sub h),g.2⟩))
-
   have pa:Span47.Param47 U 84 (f.restrict sub).a:=
     l.elim (fun h=>(h.restrict sub).1) (fun h=>(h.restrict sub).1)
   obtain ⟨r,ch⟩:=v.choose_anchor47 _ wd hq u a pa B hb
@@ -88,8 +83,8 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
     rw [←a.eq z (wu (sb hz))]
     exact c z (subm (sb hz)) ((r.tags (subm (sb hz)) (subm (sb hy))).mp h)
   rcases hside with ⟨gs,rg⟩|⟨az,ra⟩
-  · have bc:cap=3700000000000000000:=by rcases side with h|h <;> omega
-    rw [bc,show 3700000000000000000*q=1650000000000000000*q+2050000000000000000*q by omega]
+  · have bc:cap=4999000000000000000:=by rcases side with h|h <;> omega
+    rw [bc,show 4999000000000000000*q=1800000000000000000*q+3199000000000000000*q by omega]
     by_cases sz:6≤ M.card
     case neg=>
       apply small_payment47
@@ -100,12 +95,12 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
       intro z hz
       obtain ⟨s,t⟩:=Finset.mem_sdiff.mp (sb hz)
       exact Finset.mem_sdiff.mpr ⟨ws s,t⟩
-    refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) df 1450000000000000000
-      2050000000000000000 (by decide) ?_ pool)
+    refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) df 2599000000000000000
+      3199000000000000000 (by decide) ?_ pool)
     have:=Finset.card_sdiff_add_card_eq_card ew
     omega
-  · have bc:cap=3700000000000000000:=by rcases side with h|h <;> omega
-    rw [bc,show 3700000000000000000*q=1650000000000000000*q+2050000000000000000*q by omega]
+  · have bc:cap=4999000000000000000:=by rcases side with h|h <;> omega
+    rw [bc,show 4999000000000000000*q=1800000000000000000*q+3199000000000000000*q by omega]
     by_cases sz:6≤ M.card
     case neg=>
       apply small_payment47
@@ -116,13 +111,10 @@ theorem close_side48 (price:Equiv.LayerPrice48) (credits:CreditLaw48) (finance:L
       intro z hz
       obtain ⟨s,t⟩:=Finset.mem_sdiff.mp (sb hz)
       exact Finset.mem_sdiff.mpr ⟨ws s,t⟩
-    refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) df 1450000000000000000
-      2050000000000000000 (by decide) ?_ pool)
+    refine combine47 ew pE (pay (sb.trans Finset.sdiff_subset) df 2599000000000000000
+      3199000000000000000 (by decide) ?_ pool)
     have:=Finset.card_sdiff_add_card_eq_card ew
     omega
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-

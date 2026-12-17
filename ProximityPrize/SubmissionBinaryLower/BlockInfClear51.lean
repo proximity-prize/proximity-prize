@@ -15,18 +15,11 @@ variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 section
-
-/-- Number of x-degree tests at ordinate k. Extra is zero in the flat case,
-    or 2072 when the rational quadratic shift is needed. -/
 def height (e extra k:ℕ):ℕ:=
   if k≤13537 then 5180*e else ((109125+extra-5*k)*e+4)/8
-
 def index (E H k j:ℕ):=(E-1048575*k)+1+((E-1048575*k+1+H*k)%2)+2*j
-
 abbrev Rows (e extra top:ℕ):=(Σk:Fin 21826,Fin (height e extra k)) × Fin (top+1)
-
 private def ant (e extra k:ℤ):=(2*(109129+extra)-5*(k-1))*k*e
-
 theorem height_sum (e extra:ℕ):
     2*(∑k∈Finset.range 21826,height e extra k)≤(183188628+2072*extra)*e:=by
   have p: ∑k∈Finset.range 13538,height e extra k=13538*(5180*e):=by
@@ -56,14 +49,12 @@ theorem height_sum (e extra:ℕ):
   unfold ant at t
   push_cast at t
   linarith only [t]
-
 theorem card_bound (e extra top:ℕ):
     2*Fintype.card (Rows e extra top)≤((183188628+2072*extra)*e)*(top+1):=by
   rw [Fintype.card_prod,Fintype.card_sigma,Fintype.card_fin,←mul_assoc]
   simp only [Fintype.card_fin]
   rw [Fin.sum_univ_eq_sum_range (fun k=>height e extra k)]
   exact Nat.mul_le_mul_right _ (height_sum e extra)
-
 theorem index_mem (e extra E H k a:ℕ)
     (lo:1048575*k≤ E)
     (nz:E< a+1048575*k)
@@ -80,19 +71,14 @@ theorem index_mem (e extra E H k a:ℕ)
   · unfold index
     simp only
     omega
-
 end
 section
 open B6402MissedFibres
-
-/-- At the earliest maximal bad D-weight, all smaller Y-indices lose D-weight
-    and all larger Y-indices lose w-weight. -/
 structure Corner (Q:K[X][X]) (w D k a:ℕ):Prop where
   nz:Q.coeff k≠0
   deg:(Q.coeff k).natDegree=a
   left: ∀j,j< k→Q.coeff j≠0→(Q.coeff j).natDegree+D*j< a+D*k
   right: ∀j,k< j→Q.coeff j≠0→(Q.coeff j).natDegree+w*j< a+w*k
-
 omit [CharP K 2] in
 theorem top_product (P R:K[X]) (m n:ℕ) (pc:P.natDegree≤ m) (rc:R.natDegree≤ n):
     (P*R).coeff (m+n)=P.coeff m*R.coeff n:=by
@@ -104,19 +90,16 @@ theorem top_product (P R:K[X]) (m n:ℕ) (pc:P.natDegree≤ m) (rc:R.natDegree�
     rw [coeff_eq_zero_of_natDegree_lt (rc.trans_lt (show n< x.2 by
       by_contra! h2
       exact ne (Prod.ext (by omega) (by omega)))),mul_zero]
-
 omit [CharP K 2] in
 theorem euler (R:K[X]) (j:ℕ):(X*R.derivative).coeff j=R.coeff j*j:=by
   cases j with
   | zero=>simp
   | succ j=>rw [coeff_X_mul,coeff_derivative,Nat.cast_succ]
-
 omit [CharP K 2] in
 theorem euler_cap (R:K[X]):(X*R.derivative).natDegree≤ R.natDegree:=by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
   rw [euler,coeff_eq_zero_of_natDegree_lt hj,zero_mul]
-
 theorem parity (f h Q:K[X][X]) (w D H k a:ℕ)
     (corner:Corner Q w D k a)
     (hn:h.coeff 0≠0) (hd:(h.coeff 0).natDegree=H)
@@ -204,7 +187,6 @@ theorem parity (f h Q:K[X][X]) (w D H k a:ℕ)
   exact Nat.mod_eq_zero_of_dvd ((CharP.cast_eq_zero_iff K 2 _).mp
     ((mul_eq_zero.mp mul).resolve_left (mul_ne_zero (leadingCoeff_ne_zero.mpr hn)
       (leadingCoeff_ne_zero.mpr corner.nz))))
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
@@ -246,55 +228,43 @@ theorem front (Q:K[X][X]) (D:ℕ) (_nz:Q≠0) (good:ℕ→ Prop)
   · intro l lt n g
     have e:l∈S:=Finset.mem_filter.mpr ⟨mem_support_iff.mpr n,g⟩
     exact lt_of_le_of_ne ((mj l e).trans km.2.ge) (fun eq=>Nat.find_min ex lt ⟨e,eq.trans km.2⟩)
-
 def Cap (D B:ℕ) (Q:K[X][X]):Prop:=
   ∀ j,Q.coeff j≠0→(Q.coeff j).natDegree+D*j≤ B
-
 namespace Cap
 omit [CharP K 2]
 variable {D B E a:ℕ} {P Q:K[X][X]}
-
 theorem weight (c:Cap D B Q):weightedSupportDegree Q D≤ B:=by
   unfold weightedSupportDegree
   apply Finset.sup_le
   intro i hi
   exact c i (mem_support_iff.mp hi)
-
 theorem of_weight (h:weightedSupportDegree Q D≤ B):Cap D B Q:=
   fun i hi=> (coeffWeight_le_of_ne Q D i hi).trans h
-
 theorem at_coeff (c:Cap D B Q) {i j:ℕ} (h:(Q.coeff i).coeff j≠0):j+D*i≤ B:=by
   have nz:Q.coeff i≠0:=by intro he;simp [he] at h
   exact (Nat.add_le_add_right (le_natDegree_of_ne_zero h) _).trans (c i nz)
-
 theorem of_coeff (c:∀i j,(Q.coeff i).coeff j≠0→ j+D*i≤ B):Cap D B Q:=by
   intro i hi
   exact c i _ (by rw [coeff_natDegree];exact leadingCoeff_ne_zero.mpr hi)
-
 theorem mono (c:Cap D B Q) (h:B≤ E):Cap D E Q:=fun i hi=>(c i hi).trans h
-
 theorem zero:Cap D B (0:K[X][X]):=by simp [Cap]
 theorem const (p:K[X]) (h:p.natDegree≤ B):Cap D B (C p):=by
   intro i hi
   by_cases z:i=0
   · simpa only [z,coeff_C_zero,mul_zero,add_zero] using h
   · exact (hi (by simp [coeff_C,z])).elim
-
 theorem one:Cap D 0 (1:K[X][X]):=by
   simpa only [C_1] using (const (D:=D) (1:K[X]) (show (1:K[X]).natDegree≤0 by simp))
-
 theorem mul (p:Cap D B P) (q:Cap D E Q):Cap D (B+E) (P*Q):=by
   by_cases h:P=0
   · rw [h,zero_mul];exact zero
   by_cases g:Q=0
   · rw [g,mul_zero];exact zero
   exact of_weight ((weightedSupportDegree_mul_le _ _ _ h g).trans (Nat.add_le_add p.weight q.weight))
-
 theorem pow (p:Cap D B P) (m:ℕ):Cap D (m*B) (P^m):=by
   induction m with
   | zero=>rw [pow_zero,zero_mul];exact one
   | succ m ih=>rw [pow_succ,Nat.succ_mul];exact ih.mul p
-
 theorem add (p:Cap D B P) (q:Cap D B Q):Cap D B (P+Q):=by
   apply of_coeff
   intro i j h
@@ -302,7 +272,6 @@ theorem add (p:Cap D B P) (q:Cap D B Q):Cap D B (P+Q):=by
   have z:(P.coeff i).coeff j=0:=by by_contra hz;exact (not_le_of_gt hi) (p.at_coeff hz)
   have w:(Q.coeff i).coeff j=0:=by by_contra hz;exact (not_le_of_gt hi) (q.at_coeff hz)
   simp [z,w] at h
-
 theorem sum {I:Type} {S:Finset I} {f:I→ K[X][X]} (c:∀i∈S,Cap D B (f i)):
     Cap D B (∑i∈S,f i):=by
   apply of_coeff
@@ -313,9 +282,7 @@ theorem sum {I:Type} {S:Finset I} {f:I→ K[X][X]} (c:∀i∈S,Cap D B (f i)):
   refine Finset.sum_eq_zero fun l hl=>?_
   by_contra hz
   exact (not_le_of_gt hi) ((c l hl).at_coeff hz)
-
 end Cap
-
 omit [CharP K 2] in
 theorem bad_corner (Q:K[X][X]) (w e E:ℕ) (ep:0< e) (bad:¬Cap w E Q):
     ∃ k a,Corner Q w (w+e) k a∧E< a+w*k ∧
@@ -339,7 +306,6 @@ theorem bad_corner (Q:K[X][X]) (w e E:ℕ) (ep:0< e) (bad:¬Cap w E Q):
       rw [add_mul,add_mul] at max
       omega
     omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -379,7 +345,6 @@ theorem first_product (h P:K[X][X]) (H D j:ℕ)
     have q:=l i.2 jl r
     rw [show D*j=D*i.1+D*i.2 by rw [←mul_add,hi]] at q
     exact coeff_eq_zero_of_natDegree_lt (natDegree_mul_le.trans_lt (by omega))
-
 theorem first_quotient (h P Q R:K[X][X]) (u:K[X]) (w D H B k a:ℕ)
     (corner:Corner Q w D k a)
     (hn:h.coeff 0≠0) (hd:(h.coeff 0).natDegree=H) (hc:Cap D H h)
@@ -411,14 +376,10 @@ theorem first_quotient (h P Q R:K[X][X]) (u:K[X]) (w D H B k a:ℕ)
   by_contra! lo
   have r:=corner.left j ((le_natDegree_of_ne_zero pj).trans_lt lo) q
   omega
-
-/-- After clearing denominators the source is divisible by a power of h,
-    up to a weighted tail. The quotient has a controlled Y degree. -/
 def Truncation (h Q:K[X][X]) (D E e extra:ℕ):Prop:=
   ∀ L:ℕ,L<2072 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0 ∧
     C u*Q=h^(2072-L)*P+R∧P.natDegree≤13537+extra+4*L ∧
     Cap D B R∧B+(L+1)*e≤ u.natDegree+E+23897*e
-
 theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
     (ep:0< e) (corner:Corner Q w (w+e) k a)
     (hn:h.coeff 0≠0) (hd:(h.coeff 0).natDegree=H) (hc:Cap (w+e) H h)
@@ -455,7 +416,6 @@ theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
     omega
   rw [Nat.sub_mul,show 5*k*e=5*(k*e) by ring,add_mul 109125,add_mul 13537] at *
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -473,8 +433,6 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
-/-- A rational affine or quadratic correction of the slope variable.
-    The numerator A has Y-degree ≤1+β and the residual loses e in D-weight. -/
 structure Shift (f h:K[X][X]) (D H e β:ℕ) where
   u:K[X]
   A:K[X][X]
@@ -485,15 +443,12 @@ structure Shift (f h:K[X][X]) (D H e β:ℕ) where
   dc:Cap D (u.natDegree+H+(D-1-e)) δ
   ad:A.natDegree≤1+β
   dd:δ.natDegree≤5+β
-
 private def Part (h:K[X][X]) (D s J B β L:ℕ) (Q:K[X][X]):Prop:=
   ∃P R:K[X][X],Q=h^(s-L)*P+R∧P.natDegree≤ J+β*s+4*L∧Cap D B R
-
 section
 omit [CharP K 2]
 private theorem emptyPart {h:K[X][X]} {D s J B β L:ℕ}:Part h D s J B β L 0:=
   ⟨0,0,by simp,by simp,Cap.zero⟩
-
 private theorem sumPart {h:K[X][X]} {D s J B β L:ℕ}
     {I:Type} {S:Finset I} {f:I→ K[X][X]}
     (p:∀i∈S,Part h D s J B β L (f i)):Part h D s J B β L (∑i∈S,f i):=by
@@ -504,15 +459,12 @@ private theorem sumPart {h:K[X][X]} {D s J B β L:ℕ}
     obtain ⟨P',R',eq',pd',rc'⟩:=ih (fun l hl=>p l (Finset.mem_insert_of_mem hl))
     refine ⟨P+P',R+R',?_,natDegree_add_le_of_degree_le pd pd',rc.add rc'⟩
     rw [Finset.sum_insert hn,eq,eq',mul_add,add_add_add_comm]
-
 private theorem castcap (D m:ℕ):Cap D 0 (m:K[X][X]):=by
   rw [← C_eq_natCast]
   apply Cap.const
   rw [← C_eq_natCast,natDegree_C]
-
 private theorem castdeg (m:ℕ):(m:K[X][X]).natDegree=0:=by
   rw [← C_eq_natCast,natDegree_C]
-
 private theorem lowDegree {g δ A h:K[X][X]} {u:K[X]} {s j l L J β n:ℕ}
     (gs:g.natDegree+j≤ J) (dd:δ.natDegree≤5+β) (ad:A.natDegree≤1+β)
     (hd:h.natDegree≤4) (js:j≤ s) (lj:l≤ j) (ll:l≤ L):
@@ -529,7 +481,6 @@ private theorem lowDegree {g δ A h:K[X][X]} {u:K[X]} {s j l L J β n:ℕ}
   have βb:=Nat.mul_le_mul_right β js
   zify [lj,ll] at gs βb ⊢
   linarith only [gs,βb]
-
 private theorem highCost {W D B H U e s j l L:ℕ}
     (de:e≤ D-1) (js:j≤ s) (lj:l≤ j) (ll:L< l) (gb:B+j*(D-1)≤ W):
     (s-j)*U+B+(l*(U+H+(D-1-e))+(j-l)*(U+(D-1)+H)+0)+(s-j)*H ≤
@@ -538,7 +489,6 @@ private theorem highCost {W D B H U e s j l L:ℕ}
   have b:=Nat.mul_le_mul_right e ll
   zify [js,lj,de] at b gb ⊢
   linarith only [b,gb]
-
 private theorem termPart {f h g:K[X][X]} {W D H e s j J β L:ℕ}
     (t:Shift f h D H e β)
     (hc:Cap D H h) (hd:h.natDegree≤4) (de:e≤ D-1) (js:j≤ s) (ls:L≤ s)
@@ -568,7 +518,6 @@ private theorem termPart {f h g:K[X][X]} {W D H e s j J β L:ℕ}
     have z:=((((Cap.const t.u le_rfl).pow (s-j)).mul gc).mul
       (((t.dc.pow l).mul ((t.ac.mul hc).pow (j-l))).mul (castcap D (j.choose l)))).mul (hc.pow (s-j))
     exact z.mono (highCost de js lj (by omega) (by omega))
-
 end
 theorem truncate (F G:K[X][X][X]) (W H e β:ℕ)
     (t:Shift (F.coeff 0) (F.coeff 1) (1048575+e) H e β)
@@ -596,7 +545,6 @@ theorem truncate (F G:K[X][X][X]) (W H e β:ℕ)
   rw [natDegree_pow]
   unfold B
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -615,8 +563,6 @@ variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 open B6402MissedFibres
-
-/-- Conditions needed at each good label. -/
 structure Roof (F:K[X][X][X]) (H e β:ℕ):Prop where
   slope:F.natDegree≤1
   hn:(F.coeff 1).coeff 0≠0
@@ -628,7 +574,6 @@ structure Roof (F:K[X][X][X]) (H e β:ℕ):Prop where
   f0:((F.coeff 0).coeff 0).natDegree+1≤ H+1048575
   f1:(F.coeff 0).coeff 1=((F.coeff 1).coeff 0).derivative
   shift:Nonempty (Shift (F.coeff 0) (F.coeff 1) (1048575+e) H e β)
-
 omit [CharP K 2] in
 theorem Roof.fw {F:K[X][X][X]} {H e β:ℕ} (p:Roof F H e β):
     wdeg (1048575+e) F≤ H+(1048575+e-1):=by
@@ -644,7 +589,6 @@ theorem Roof.fw {F:K[X][X][X]} {H e β:ℕ} (p:Roof F H e β):
     omega
   · have c:=p.hc j nz
     omega
-
 omit [CharP K 2] in
 theorem raising (G:K[X][X][X]) (W e:ℕ)
     (gw:wdeg 1048575 G≤ W+10360*e) (gt:totalDegree G≤13537):
@@ -666,7 +610,6 @@ theorem raising (G:K[X][X][X]) (W e:ℕ)
   rw [add_assoc W,←add_mul 10360] at h
   convert h using 1
   ac_rfl
-
 private theorem clip_abstract (F:K[X][X][X]) (R:K[X][X]) (W H e β:ℕ)
     (lo:1048575*21825≤ W+2072*H) (ep:0< e)
     (p:Roof F H e β)
@@ -690,7 +633,6 @@ private theorem clip_abstract (F:K[X][X][X]) (R:K[X][X]) (W H e β:ℕ)
   have zz:(R.coeff k).coeff (index (W+2072*H) H k j)=0:=z ⟨k,by omega⟩ j
   rw [eq,←c.deg,coeff_natDegree] at zz
   exact leadingCoeff_ne_zero.mpr c.nz zz
-
 theorem label_clip (F G:K[X][X][X]) (W H e β:ℕ)
     (lo:1048575*21825≤ W+2072*H) (ep:0< e)
     (p:Roof F H e β) (R:K[X][X]) (eq:R=F.resultant G 1 2072)
@@ -712,7 +654,6 @@ theorem label_clip (F G:K[X][X][X]) (W H e β:ℕ)
   refine clip_abstract F R W H e β lo ep p old qd flow0 z fresh ?_
   rw [eq]
   exact truncate F G W H e β t p.hc p.hy w gt
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -731,16 +672,12 @@ variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 open B6402MissedFibres
-
-/-- Extra restrictions on the same polynomial jointly constrained by Travel. -/
 def many (F:ContactPoly (Polynomial K)) (H e β top:ℕ):Prop:=
   e=0 ∨ ∃S:Finset K,top< S.card ∧ ∀z∈S,Roof (evalZContact F z) H e β
-
 def check (E H e β top:ℕ):Tri K →ₗ[K] (Rows e (β*2072) top→ K) where
   toFun Q r:=((Q.coeff r.1.1).coeff (index E H r.1.1 r.1.2)).coeff r.2
   map_add' _ _:=by funext r;simp
   map_smul' _ _:=by funext r;simp only [AddMonoidAlgebra.coeff_smul_apply,RingHom.id_apply,Pi.smul_apply]
-
 section
 theorem row_zero (Q:Tri K) (E H e β top:ℕ)
     (test:check E H e β top Q=0)
@@ -757,7 +694,6 @@ theorem row_zero (Q:Tri K) (E H e β top:ℕ)
     · exact congrFun test (⟨k,j⟩,⟨l,by omega⟩)
     exact coeff_eq_zero_of_natDegree_lt ((zz _ _).trans_lt (by omega))
   rw [spec_coeff,coeff_map,t,map_zero]
-
 theorem cap_global (Q:Tri K) (S:Finset K) (w E top:ℕ)
     (size:top< S.card) (zz:∀k i,((Q.coeff k).coeff i).natDegree≤ top)
     (c:∀z∈S,Cap w E (specialize Q z)):
@@ -776,14 +712,12 @@ theorem cap_global (Q:Tri K) (S:Finset K) (w E top:ℕ)
     exact (not_le_of_gt h) ((c z z.property).at_coeff e)
   · rw [Fintype.card_coe]
     exact (zz _ _).trans_lt size
-
 theorem spec_cap (Q:Tri K) (z:K) (w E:ℕ)
     (cap:weightedSupportDegree Q w≤ E):Cap w E (specialize Q z):=by
   intro k h
   rw [spec_coeff] at h ⊢
   have n:Q.coeff k≠0:=by intro he;rw [he,Polynomial.map_zero] at h;exact h rfl
   exact (Nat.add_le_add_right natDegree_map_le _).trans ((coeffWeight_le_of_ne Q w k n).trans cap)
-
 omit [CharP K 2] in
 theorem spec_total (G:ContactPoly (Polynomial K)) (z:K) (J:ℕ)
     (c:totalDegree G≤ J):totalDegree (evalZContact G z)≤ J:=by
@@ -791,7 +725,6 @@ theorem spec_total (G:ContactPoly (Polynomial K)) (z:K) (J:ℕ)
   intro k j h
   simp [evalZContact,coeff_map,(totalDegree_le.mp c) k j h]
 end
-
 theorem clipRaw (F G:ContactPoly (Polynomial K)) (W H e β top:ℕ)
     (lo:1048575*21825≤ W+2072*H) (m:many F H e β top)
     (lf:F.natDegree≤1) (df:contactDeriv F=0)
@@ -816,7 +749,6 @@ theorem clipRaw (F G:ContactPoly (Polynomial K)) (W H e β top:ℕ)
   exact label_clip (evalZContact F z) (evalZContact G z) W H e β lo (by omega) (g z hz)
     (specialize Q z) (by rw [eq,spec_res])
     (B6402WitnessRootLoad.specialize_degree _ _ _ gw z) (spec_total G z _ gt) c b f t
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -837,21 +769,18 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 open B6402MissedFibres
 def Ready (F:ContactPoly (Polynomial K)) (S:Finset K) (H e β:ℕ):Prop:=
   ∀z∈S,0< e→Roof (evalZContact F z) H e β
-
 omit [CharP K 2] in
 theorem Ready.many {F:ContactPoly (Polynomial K)} {S:Finset K} {H e β top:ℕ}
     (r:Ready F S H e β) (sz:top< S.card):many F H e β top:=by
   by_cases z:e=0
   · exact .inl z
   exact .inr ⟨S,sz,fun i hi=>r i hi (by omega)⟩
-
 omit [CharP K 2] in
 theorem cap_eval (Q:K[X][X]) (P:K[X]) (w E:ℕ)
     (pc:P.natDegree≤ w) (c:Cap w E Q):(Q.eval P).natDegree≤ E:=by
   apply B6407Prefix.eval_degree_le_of_cap _ _ _ _ pc
   intro i hi
   rw [mul_comm i];exact c i hi
-
 omit [CharP K 2] in
 theorem eval_lead (h:K[X][X]) (P:K[X]) (w H e:ℕ) (pc:P.natDegree≤ w) (ep:0< e)
     (hn:h.coeff 0≠0) (hd:(h.coeff 0).natDegree=H) (c:Cap (w+e) H h):
@@ -872,7 +801,6 @@ theorem eval_lead (h:K[X][X]) (P:K[X]) (w H e:ℕ) (pc:P.natDegree≤ w) (ep:0< 
         ((Nat.add_le_add_left (natDegree_pow_le_of_le j pc) _).trans_lt (by omega)))
   exact ⟨fun z=>peak (by rw [z,coeff_zero]),le_antisymm
     (cap_eval h P _ _ (pc.trans (Nat.le_add_right w e)) c) (le_natDegree_of_ne_zero peak)⟩
-
 theorem clipLoad (F G:ContactPoly (Polynomial K)) (S:Finset K) (W H e β:ℕ)
     (r:Ready F S H e β)
     (gs:G.natDegree≤2072) (gw:wdeg 1048575 G≤ W+10360*e)
@@ -895,7 +823,6 @@ theorem clipLoad (F G:ContactPoly (Polynomial K)) (S:Finset K) (W H e β:ℕ)
   rw [resultant_on_witness (evalZContact F z) (evalZContact G z) P 2072 p.slope (natDegree_map_le.trans gs) onF,
     natDegree_mul (pow_ne_zero _ hn) n,natDegree_pow,hd] at d
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
 end
@@ -918,7 +845,6 @@ open B6402MissedFibres B6402LocatorDivision BCHKSSubstitutionVanish Tangent47
 variable {ι:Type} [Fintype ι] [DecidableEq ι]
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
-
 open B6402QuotientSpace
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
@@ -970,14 +896,12 @@ theorem sweep51 [Fintype K] {E:Type} (w W WF s q T J d b e β:ℕ) (bonus:K→�
   · simp [hj]
   exact Nat.le_sub_of_add_le ((coeffWeight_le_of_ne Q w j hj).trans h)
 end FixedData
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
-
 open Infinity51
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
@@ -988,10 +912,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407MixedGradedShear P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type} [Fintype I] [DecidableEq I] [Fintype R]
-
 theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
     (hw:1< w) (hs:1≤ s)
     (x:I↪K) (y:I→ K[X]) (reg:R→ I)
@@ -1015,7 +937,6 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
     (regTests: ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j→j≤ J+4*s →
       ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-
     (U:Finset I) (S:Finset K) (P₀:K→ K[X]) (t:K[X])
     (p:FixedData F x y k U S P₀ t H)
     (ww:w=1048575) (ss:s=2072) (r:Ready F S (WF-(w-1)) e β)
@@ -1078,7 +999,6 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
     have h:=B6402RegularSystem.resultant_weight F G q H T s height Gz a j n ne
     simp only [Nat.zero_mul,Nat.zero_add,Nat.one_mul] at h
     omega
-
   have loss:excluded.card≤ Fintype.card R*H:=by simpa only [Finset.card_univ] using count
   obtain ⟨Q',qn,eq⟩:=factored x regularSites depth Q proper loc
   have ln:=loc_ne x regularSites depth
@@ -1091,12 +1011,10 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
     rw [eq,weightedSupportDegree_mul _ _ _ ln qn,weighted_locator,add_comm] at h
     exact h
   refine ⟨Q',excluded,qn,qp,loss,quotient_seed Q _ Q' proper eq _ zcap,weight,?_,?_⟩
-
   · intro i fhn
     have hr:=residual_line x regularSites depth i (y i) Q Q' qn eq
     have ho:bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i):=by
       apply (ordGE_iff proper _ _ _).mp
-
       exact p.line s d d1 G fp i (m i) fhn (ordR i)
     omega
   · intro z hz zS fits pd onF agree unitfit load
@@ -1119,7 +1037,6 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
     have dG:(evalContact (evalZContact G z) P).natDegree≤ W:=by
       subst w s
       exact clipLoad F G S W (WF-(1048575-1)) e β r Gs Gw wc z zS P pd onF
-
     have miss (i:I) (hk:k i=0):b i=0:=by
       by_contra hb
       obtain ⟨r,hr,_⟩:=mark i hb
@@ -1131,6 +1048,5 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
       triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
     rw [eq,P64Cofactor.triEval_mul] at root
     exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
-
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end

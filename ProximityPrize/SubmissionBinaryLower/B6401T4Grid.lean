@@ -1,56 +1,22 @@
 import ProximityPrize.SubmissionBinaryLower.B6401IntFarkas
 set_option Elab.async false
-
--- merged module B6401T4Rows
 section Merged_B6401T4Rows
-
 set_option Elab.async false
-
-/-!
-# Shared Exact Sparse-Row Builders for Table 4A (32 non-`K` branches) and Table 4B (84 `K ≠ 0` branches)
-
-Both the kernel-`decide` certificate modules (`B6401CertsT4a`, `B6401CertsT4b1`, `B6401CertsT4b2`)
-and the algebraic soundness module (`B6401Table4Alg`) import this file so that the `Array SparseRow`
-checked by `checkT4Bucket` and the `Array SparseRow` proved satisfied by algebraic `ker(D)` bounds
-are **definitionally identical**!
-
-All LHS entries are exact integers scaled by `BASE_DEN = 4 * N = 8,388,608`.
-All static RHS fractions share denominator `BASE_DEN` so `dualRhsFrac` merges them in `O(1)` with
-zero denominator blowup.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401T4Rows
-
 open B6401Params B6401IntFarkas
-
-/-! ### Exact coefficient & RHS constructors -/
-
-/-- Scale an integer coefficient `k` by `BASE_DEN = 4 * N`. -/
 @[inline] def cI (k:ℤ):ℤ:=k*BASE_DEN
-
-/-- Scale a half-integer `k / 2` by `BASE_DEN = 4 * N`. -/
 @[inline] def cH (k:ℤ):ℤ:=k*(2*(N:ℤ))
-
-/-- Scale a quarter-integer `k / 4` by `BASE_DEN = 4 * N`. -/
 @[inline] def cQ (k:ℤ):ℤ:=k*(N:ℤ)
-
-/-- Scale `k * (wY / N)` by `BASE_DEN = 4 * N`. -/
 @[inline] def cW (k:ℤ):ℤ:=k*(4*(wY:ℤ))
-
-/-- Static inequality row with RHS `num4 / 4 + (if eps then 30 / N else 0)` over `BASE_DEN = 4 * N`. -/
 @[inline] def mkStat (entries:List (Nat × Int)) (num4:ℤ) (eps:Bool:=true):SparseRow:=
   { entries:=entries
     rhsNum:=num4*(N:ℤ)+if eps then 120 else 0
     rhsDen:=BASE_DEN }
-
-/-- Static equality row with RHS `num4 / 4` over `BASE_DEN = 4 * N`. -/
 @[inline] def mkEq (entries:List (Nat × Int)) (num4:ℤ:=0):SparseRow:=
   { entries:=entries
     rhsNum:=num4*(N:ℤ)
     rhsDen:=BASE_DEN }
-
-/-- Common prefix of `ubRows` and `eqRows` shared by ALL 116 Table 4 branches! -/
 def baseT4Rows (ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     List SparseRow × List SparseRow:=
   let eq0:SparseRow:=mkEq [(0,cI 1),(1,cI 1),(2,cI 1),(3,cI 1)] 4
@@ -81,29 +47,17 @@ def baseT4Rows (ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
          rhsDen:=(N:ℤ)*(hiGDen:ℤ) }]
     else []
   (ubCore ++ ubLoG ++ ubHiG,[eq0])
-
-/-! ### Part 1: Table 4A (32 non-`K` branches) -/
-
-/-- Branch tag for Table 4A (`36` total branches):
-- `det` (1), `p0_zero` (1)
-- `P0(m21Nz, rGt, p0M10D4, q2M21M10)` (2 + 8 = 10 valid combos)
-- `b1c1(rGt, r4g4, bCase)` (2 × 2 × 6 = 24 combos; `bCase ∈ 0..5`:
-  `0=B1_D2_holds, 1=B1_D2_fail, 2=B2_ODE_holds, 3=B2_ODE_fail, 4=B2_W2b_ODE_holds, 5=B2_W2b_ODE_fail`) -/
 inductive T4ABranch where
   | det
   | p0Zero
   | p0 (m21Nz rGt p0M10D4 q2M21M10:Bool)
   | b1c1 (rGt r4g4:Bool) (bCase:Nat)
   deriving Repr,DecidableEq
-
 def t4aNumVars:T4ABranch→Nat
   | .det=> 10
   | .p0Zero=> 10
   | .p0 .. => 23
   | .b1c1 .. => 21
-
-/-- Static `(ubExtra, eqExtra)` rows for each of the 32 Table 4A branches, matching
-`gen_exact_master_6401.build_nonK_branch_specs` row-for-row! -/
 def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
   | .det=>
     let ic:=9
@@ -193,9 +147,7 @@ def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
       if !r4g4 then [mkStat [(17,cI 1),(9,cI (-4)),(ic,cH (-1))] (-2)]
       else [mkStat [(17,cI 1),(10,cI (-1)),(12,cI (-4))] 0]
     let b1Rows:List SparseRow:=[
-      -- (an0=1, am1=0, ae1=4, ae2=8, aerem=7, ad=0, aL=3/2)
       mkStat [(10,cI 1),(17,cI (-1)),(1,cI 1),(2,cI 3),(4,cI (-3)),(0,cI (-1)),(14,cI (-5)),(15,cI (-11)),(16,cI (-7))] 0,
-      -- (an0=1, am1=0, ae1=4, ae2=5, aerem=3, ad=0, aL=2)
       mkStat [(10,cI 1),(17,cI (-1)),(1,cI 1),(2,cI 3),(3,cI (-1)),(4,cI (-4)),(0,cI (-1)),(14,cI (-5)),(15,cI (-8)),(16,cI (-3))] 0
     ]
     let rB:List SparseRow:=
@@ -225,38 +177,22 @@ def t4aStaticRows:T4ABranch→List SparseRow × List SparseRow
          mkStat [(17,cI (-1)),(10,cI (-1)),(1,cI 2),(2,cI 4),(3,cI 4),(14,cI (-2)),(15,cI (-4))] 0,
          mkStat [(9,cI 4),(0,cI (-8)),(1,cI (-3)),(14,cI (-5)),(15,cI (-11)),(16,cI (-8)),(10,cI (-2)),(17,cI (-1)),(2,cI 3),(3,cI 3)] 0]
     (rCore ++ rR ++ rT ++ rB,eq0 ++ eqR)
-
 def buildT4ARows (br:T4ABranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     Array SparseRow × Array SparseRow:=
   let ic:=t4aNumVars br - 1
   let (ubB,eqB):=baseT4Rows ic cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen
   let (ubS,eqS):=t4aStaticRows br
   ((ubB ++ ubS).toArray,(eqB ++ eqS).toArray)
-
-/-! ### Part 2: Table 4B (84 `K ≠ 0` branches, `nv = 49, ic = 48`) -/
-
-/-- Branch tag for Table 4B (`2 × 2 × 3 × 7 = 84` branches):
-- `rGt`: `false = "r<=d+0.5"`, `true = "r> d+0.5"`
-- `vCancel`: `false = "V_no_cancel"`, `true = "V_cancel"`
-- `q1Case`: `0 = "D8g0"`, `1 = "D4r2g2"`, `2 = "r4g4"`
-- `odeCase`:
-  `0 = "ODE_holds_B1h"`, `1 = "ODE_holds_W2a1"`, `2 = "ODE_holds_W2a2"`, `3 = "ODE_holds_W2b"`,
-  `4 = "ODE_fail_B1h"`, `5 = "ODE_fail_W2a"`, `6 = "ODE_fail_W2b"` -/
 structure T4BBranch where
   rGt:Bool
   vCancel:Bool
   q1Case:Nat
   odeCase:Nat
   deriving Repr,DecidableEq
-
-/-- Exact STEP15 row constructor (inputs scaled by 2 to stay pure `ℤ`!), matching
-`gen_exact_master_6401.add_r15` bit-for-bit!
-`mode`: `0 = "diff"`, `1 = "c04_w2a1"`, `2 = "c04_w2a2"`. -/
 def mkR15 (r2:Array ℤ) (mode:Nat):SparseRow:=
   let am0:=r2[0]! ;let amb:=r2[1]! ;let am1:=r2[2]! ;let am2:=r2[3]! ;let ak3:=r2[4]!
   let amL0:=r2[5]! ;let amu1:=r2[6]! ;let amuO:=r2[7]! ;let alam:=r2[8]! ;let adin:=r2[9]!
   let admL:=r2[10]!;let adoth:=r2[11]!;let aL0:=r2[12]!;let aa1:=r2[13]!;let aLnoU:=r2[14]!
-  -- Each raw coefficient is (value / 2), except col 9 which is -(1/2)*aa1 = -(aa1_2 / 4)!
   let base:List (Nat × Int):=[
     (0,cH (-am0)),(1,cH (-am0)),(18,cH (am0 - am1)),(26,cH (-amb)),
     (2,cH (-am2)),(19,cH am2),(3,cH (-am2)),(20,cH (am2 - ak3)),
@@ -269,16 +205,11 @@ def mkR15 (r2:Array ℤ) (mode:Nat):SparseRow:=
     if mode == 0 then ([(11,cI 1),(30,cI (-1))],0)
     else if mode == 1 then ([(11,cI 2),(13,cI (-2)),(16,cI (-2)),(9,cI (-5)),(17,cI 4)], -12)
     else ([(11,cI 1),(12,cI (-1)),(10,cI 2),(13,cI (-2))], -16)
-  -- Note: accumDualCols sums duplicate keys identically to merging them, and 16/9/17 only appear twice in mode 1!
   mkStat ((base ++ extra.1).filter fun p=> p.2 != 0) extra.2 true
-
 def row0A_2:Array ℤ:= #[2,4,0, -11, -4, -10,0,11,6,6, -4,1, -2,0, -2]
 def row0C0_2:Array ℤ:= #[2,7,0, -8, -10, -13,2,10,9,2, -16,2, -5,0, -5]
 def row0C1_2:Array ℤ:= #[2,3,0, -8, -2, -9,2,10,5,10, -16,2, -1,0, -1]
 def rowC04_2:Array ℤ:= #[8,8,0, -8, -8, -8,0,8,8,8,0,8, -4,0, -4]
-
-/-- Static `(ubExtra, eqExtra)` rows for each of the 84 Table 4B branches, matching
-`gen_exact_master_6401.build_exact_K_rows` row-for-row! -/
 def t4bStaticRows (br:T4BBranch):List SparseRow × List SparseRow:=
   let ic:=48
   let eqCore:List SparseRow:=[
@@ -393,16 +324,11 @@ def t4bStaticRows (br:T4BBranch):List SparseRow × List SparseRow:=
         (u0 ++ [mkStat [(37,cI (-1)),(11,cI (-1)),(30,cI (-1))] (-4),
                 mkStat [(37,cI 1),(16,cI 2),(9,cI 5),(17,cI (-4)),(11,cI (-1)),(30,cI (-1))] 4],[])
   (ubCore ++ ubR ++ ubV ++ ubQ1 ++ ubODE,eqCore ++ eqR ++ eqV ++ eqODE)
-
 def buildT4BRows (br:T4BBranch) (cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen:Nat):
     Array SparseRow × Array SparseRow:=
   let (ubB,eqB):=baseT4Rows 48 cLoNum cLoDen cHiNum cHiDen loGNum loGDen hiGNum hiGDen
   let (ubS,eqS):=t4bStaticRows br
   ((ubB ++ ubS).toArray,(eqB ++ eqS).toArray)
-
-/-! ### Part 3: Bin-level bucket-ladder checker (`checkT4Bin`) -/
-
-/-- One bin `[cLo, cHi]` covered by a contiguous partition of `g ∈ [0, 1]` into buckets! -/
 structure T4BinCert where
   cLoNum:Nat
   cLoDen:Nat
@@ -410,58 +336,28 @@ structure T4BinCert where
   cHiDen:Nat
   buckets:List T4BucketCert
   deriving Repr
-
 end B6401T4Rows
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_B6401T4Rows
-
--- merged module B6401T4Grid
 section Merged_B6401T4Grid
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Universal Standardized 5-Bucket Table 4 Grid Checker & Soundness (`B6401T4Grid`)
-
-Every bin across ALL 120 Table 4 branches (`B6401CertsT4a`, `B6401CertsT4b1`, `B6401CertsT4b2`)
-strictly uses either:
-1. The single trivial bucket `[0/1, 1/1]` (`SINGLE`), OR
-2. The universal 5-bucket grid `STD5 = [(0, 1/100), (1/100, 3/100), (3/100, 3/50), (3/50, 1/10), (1/10, 1)]`.
-
-Because every branch's bucket at slot `r ∈ Fin 5` is bounded by the uniform per-slot cap
-`(STD5_C1 r, STD5_C0 r, STD5_Q2 r)` whose sum across `r = 0..4` is `< 2^64` even for two `(1+1)`
-Table 4 factors (`c1 * 3850 + 2 * c0 < 1.826e19 < 1.844e19`), `B6401FactorBound` can mix ANY
-combination of the 120 branches across `z ∈ S_clean` with zero algebraic `Z`-specialization proofs!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401T4Grid
-
 open B6401Params B6401IntFarkas B6401T4Rows
-
 def SINGLE_C1:Nat:=568181562293398
 def SINGLE_C0:Nat:=14826852660816514
 def SINGLE_Q2:Nat:=2217152712661728740
-
-/-- Exact universal 5-bucket grid `(loGNum, loGDen, hiGNum, hiGDen)` for `r ∈ Fin 5`. -/
 def std5Bounds:Fin 5→Nat × Nat × Nat × Nat
   | ⟨0,_⟩=> (0,1,1,100)
   | ⟨1,_⟩=> (1,100,3,100)
   | ⟨2,_⟩=> (3,100,3,50)
   | ⟨3,_⟩=> (3,50,1,10)
   | ⟨4,_⟩=> (1,10,1,1)
-
 def T4_C1_SUM:Nat:=4631716022060967
 def T4_C0_SUM:Nat:=212836707711687225
 def T4_Q2_SUM:Nat:=18257780095188334552
-
 lemma single_le_sum:SINGLE_C1≤T4_C1_SUM∧SINGLE_C0≤T4_C0_SUM∧SINGLE_Q2≤T4_Q2_SUM:=by decide +kernel
-
-/-! ### Soundness Lemmas -/
-
 end B6401T4Grid
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_B6401T4Grid

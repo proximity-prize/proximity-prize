@@ -2,15 +2,11 @@ import ProximityPrize.SubmissionBinaryLower.FourthForm47
 import ProximityPrize.SubmissionBinaryLower.NativePlaceFourth6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaSource6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407ExteriorHasse
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
-
 private theorem cleared_fourth_normalization {F:Type*} [Field F] [CharP F 2]
     (a b c p q M v R T d γ:F[X])
     (pd:p^2=(a*c).derivative) (qd:q^2=(a*b).derivative) (md:M.derivative=γ^4)
@@ -30,17 +26,12 @@ private theorem cleared_fourth_normalization {F:Type*} [Field F] [CharP F 2]
     rw [add_pow_char _ _ 2]
     linear_combination e
   exact (sq_eq_sq_iff_eq_or_eq_neg.mp sq).elim id (fun h=> h.trans (CharTwo.neg_eq _))
-
 open B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResultant B6407ExteriorNative
 open B6407ProfileTowerMinors B6401Params B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
-/-- Differentiate the cleared native fourth-power equation to recover the
-normalized determinant factor in the true rational function field. -/
 theorem native_normalized_plane_fourth {D:KerD45Data} (S:KerD45Syzygy D)
     (p q:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (R T:E) (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
@@ -104,9 +95,6 @@ theorem native_normalized_plane_fourth {D:KerD45Data} (S:KerD45Syzygy D)
   rw [hv,hR]
   field_simp
   linear_combination e'
-
-/-- The native zero-P₀ branch supplies a nonzero normalized determinant root
-from the fourth-power form and the native minor identities. -/
 theorem native_beta_determinant_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (gate:FourthForm47 D)
     (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative)
@@ -155,5 +143,4 @@ theorem native_beta_determinant_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
     exact mul_ne_zero (pow_ne_zero 2 dn) qn k4.symm
   have Un:U≠0:=fun h=> kn (by simp [rootK,h])
   exact ⟨U,rootK,Un,kn,rfl,det⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

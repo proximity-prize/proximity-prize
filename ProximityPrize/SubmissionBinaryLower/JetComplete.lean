@@ -1,16 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.JetInterface
-
-/-!
-The degree-eight decomposition of g=f/u in the separating coordinate u.
-These lemmas are purely algebraic, independent of global degree estimates.
--/
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- Coefficients in a basis of eighth powers times 1,u,...,u^7. -/
 structure Coeff (F : Type*) where
   a : F
   b : F
@@ -20,34 +12,27 @@ structure Coeff (F : Type*) where
   h : F
   i : F
   j : F
-
 variable (s : Coeff F) (u : F)
-
 def c0 : F := s.a ^ 8 + u ^ 4 * s.e ^ 8
 def c1 : F := s.b ^ 8 + u ^ 4 * s.h ^ 8
 def c2 : F := s.c ^ 8 + u ^ 4 * s.i ^ 8
 def c3 : F := s.d ^ 8 + u ^ 4 * s.j ^ 8
-
 def g : F := c0 s u + u * c1 s u + u ^ 2 * c2 s u + u ^ 3 * c3 s u
 def g1 : F := c1 s u + u ^ 2 * c3 s u
 def g2 : F := c2 s u + u * c3 s u
 def g3 : F := c3 s u
 def g4 : F := s.e ^ 8 + u * s.h ^ 8 + u ^ 2 * s.i ^ 8 + u ^ 3 * s.j ^ 8
 def g5 : F := s.h ^ 8 + u ^ 2 * s.j ^ 8
-
 def determinant : F := g s u * g3 s u + g1 s u * g2 s u
 def detector : F := g s u * g5 s u + g1 s u * g4 s u
 def middle : F := s.a * s.j + s.b * s.i + s.c * s.h + s.d * s.e
-
 private theorem add8 (x y : F) : (x+y)^8 = x^8+y^8 := by
   simpa only [show (2 : ℕ)^3 = 8 by decide] using add_pow_char_pow x y 2 3
-
 theorem determinant_eq :
     determinant s u = c0 s u * c3 s u + c1 s u * c2 s u := by
   unfold determinant g g1 g2 g3
   linear_combination CharTwo.two_eq_zero (R := F) *
     (u * c1 s u * c3 s u + u ^ 2 * c2 s u * c3 s u + u ^ 3 * c3 s u ^ 2)
-
 theorem determinant_expansion :
     determinant s u =
       (s.a * s.d + s.b * s.c + u * (s.e * s.j + s.h * s.i)) ^ 8 +
@@ -56,7 +41,6 @@ theorem determinant_expansion :
   unfold c0 c1 c2 c3 middle
   simp only [add8, mul_pow]
   ring
-
 theorem detector_expansion :
     detector s u =
       (s.a * s.h + s.b * s.e) ^ 8 + u ^ 2 * middle s ^ 8 +
@@ -67,7 +51,6 @@ theorem detector_expansion :
     ((u * s.b^8 + u^3 * s.d^8) * (s.h^8 + u^2 * s.j^8) +
       u^4 * (s.e^8 + u*s.h^8 + u^2*s.i^8 + u^3*s.j^8) *
         (s.h^8 + u^2*s.j^8))
-
 theorem middle_zero_of_three_terms {x m y u : F} (hu : ∀ z : F, z^2 ≠ u)
     (h : x^8 + u^2 * m^8 + u^4 * y^8 = 0) : m = 0 := by
   have hs : (x^4 + u * m^4 + u^2 * y^4)^2 = 0 := by
@@ -81,9 +64,6 @@ theorem middle_zero_of_three_terms {x m y u : F} (hu : ∀ z : F, z^2 ≠ u)
   rw [div_pow, add_pow_char _ _ 2]
   apply (div_eq_iff (pow_ne_zero 2 (pow_ne_zero 2 hm))).mpr
   linear_combination he - CharTwo.two_eq_zero (R := F) * (u * m^4)
-
-/-- The correct zero case is an eighth-power conclusion on the determinant.
-It does not exclude order six at a simple zero of u. -/
 theorem determinant_eighth_of_detector_zero
     (hu : ∀ z : F, z^2 ≠ u) (h : detector s u = 0) :
     ∃ z : F, determinant s u = z ^ 8 := by
@@ -91,24 +71,16 @@ theorem determinant_eighth_of_detector_zero
     ((detector_expansion s u).symm.trans h)
   refine ⟨s.a * s.d + s.b * s.c + u * (s.e * s.j + s.h * s.i), ?_⟩
   rw [determinant_expansion, hm, zero_pow (by decide : 8 ≠ 0), mul_zero, add_zero]
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 private theorem split4 (u x y : F) : x ^ 8 + u ^ 4 * y ^ 8 = (x ^ 2 + u * y ^ 2)^4 := by
   rw [show (x ^ 2 + u * y ^ 2)^4 = (x ^ 2)^4 + (u * y ^ 2)^4 from
     add_pow_char_pow _ _ 2 2]
   ring
-
 variable (s : Coeff F) (u : F)
-
-/-- If both determinants vanish, the ratio of the even and odd parts of g
-is a fourth power. The formula only needs the second determinant. -/
 theorem even_over_odd_fourth (hd : determinant s u = 0) (hn : g1 s u ≠ 0) :
     ∃ z : F, (g s u + u * g1 s u) / g1 s u = z ^ 4 := by
   rw [determinant_eq] at hd
@@ -139,8 +111,6 @@ theorem even_over_odd_fourth (hd : determinant s u = 0) (hn : g1 s u ≠ 0) :
     unfold g1
     linear_combination u^2 * hd -
       CharTwo.two_eq_zero (R := F) * (u^2 * c0 s u * c3 s u)
-
-/-- Normalized logarithmic derivative with respect to the coordinate u. -/
 theorem log_fourth (hd : determinant s u = 0) (hn : g1 s u ≠ 0) :
     ∃ z : F, (g s u + u * g1 s u) / (u * g s u) = z ^ 4 / (u * (u + z ^ 4)) := by
   obtain ⟨z,hz⟩ := even_over_odd_fourth s u hd hn
@@ -150,24 +120,15 @@ theorem log_fourth (hd : determinant s u = 0) (hn : g1 s u ≠ 0) :
     linear_combination u * eq1 - CharTwo.two_eq_zero (R := F) * (u ^ 2 * g1 s u)
   rw [eq1, eq2]
   exact mul_div_mul_right _ _ hn
-
-/-- At a simple u-zero, ord(u+z^4)=min(1,4 ord z) since 4 ord z ≠ 1.
-An even logarithmic order is at least 2, and the near case gains two more
-units beyond the ordinary lower bound 4. -/
 theorem log_charge (m L : ℤ)
     (h : L = 4*m - (1 + min 1 (4*m))) :
     (0 ≤ L → 2 ≤ L) ∧ (4 ≤ L → 6 ≤ L) := by
   omega
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- Change from the initial separating coordinate X to any nonsquare u. -/
 theorem move_coordinate {x u : F}
     (source : ∀ f : F, ∃ a b : F, f = a^2 + x*b^2)
     (hu : ∀ z : F, z^2 ≠ u) (f : F) :
@@ -183,7 +144,6 @@ theorem move_coordinate {x u : F}
   refine ⟨a+c*z,z,?_⟩
   rw [hf, he, add_pow_char _ _ 2, ← hz]
   linear_combination -CharTwo.two_eq_zero (R := F) * (c^2 * z^2)
-
 theorem quartic_coordinates {u : F}
     (src : ∀ f : F, ∃ a b : F, f = a^2 + u*b^2) (f : F) :
     ∃ a b c d : F, f = a^4 + u*b^4 + u^2*c^4 + u^3*d^4 := by
@@ -193,7 +153,6 @@ theorem quartic_coordinates {u : F}
   refine ⟨a,b,c,d,?_⟩
   rw [h,hx,hy,add_pow_char _ _ 2,add_pow_char _ _ 2]
   ring
-
 theorem eighth_coordinates {u : F}
     (src : ∀ f : F, ∃ a b : F, f = a^2 + u*b^2) (f : F) :
     ∃ s : Coeff F, f = g s u := by
@@ -204,7 +163,6 @@ theorem eighth_coordinates {u : F}
   rw [h,hx,hy]
   simp only [add_pow_char _ _ 2, g, c0, c1, c2, c3]
   ring
-
 theorem quotient_coordinates {x u : F}
     (source : ∀ f : F, ∃ a b : F, f = a^2 + x*b^2)
     (hu : ∀ z : F, z^2 ≠ u) (f : F) :
@@ -215,65 +173,45 @@ theorem quotient_coordinates {x u : F}
     simp [h]
   obtain ⟨s,hs⟩ := eighth_coordinates (move_coordinate source hu) (f/u)
   exact ⟨s, by rw [← hs, mul_div_cancel₀ _ hn]⟩
-
-/-- Write g as A+u^4 B. At a simple u-zero the orders of A and u^4 B
-are in different halves of their residue classes modulo eight. -/
 def lowPart (s : Coeff F) (u : F) : F :=
   s.a^8 + u*s.b^8 + u^2*s.c^8 + u^3*s.d^8
-
 def lowOdd (s : Coeff F) (u : F) : F := s.b^8 + u^2*s.d^8
-
 omit [CharP F 2] in
 theorem g_split (s : Coeff F) (u : F) :
     g s u = lowPart s u + u^4*g4 s u := by
   unfold g lowPart g4 c0 c1 c2 c3
   ring
-
 omit [CharP F 2] in
 theorem g1_split (s : Coeff F) (u : F) :
     g1 s u = lowOdd s u + u^4*g5 s u := by
   unfold g1 lowOdd g5 c1 c3
   ring
-
 theorem detector_split (s : Coeff F) (u : F) :
     detector s u = lowPart s u * g5 s u + lowOdd s u * g4 s u := by
   unfold detector
   rw [g_split, g1_split]
   linear_combination CharTwo.two_eq_zero (R := F) * (u^4 * g4 s u * g5 s u)
-
 theorem detector_square (s : Coeff F) (u : F) : ∃ z : F, detector s u = z ^ 2 := by
   refine ⟨(s.a*s.h+s.b*s.e)^4 + u * middle s ^ 4 +
     u^2 * (s.c*s.j+s.d*s.i)^4, ?_⟩
   rw [detector_expansion, add_pow_char _ _ 2, add_pow_char _ _ 2]
   ring
-
-/-- At a simple u-zero, g=f/u has order b-1. When D is an eighth power,
-the valuation d of A^4 D/g² is fixed modulo eight. -/
 theorem determinant_charge (b r d : ℤ)
     (hd : d = 8*r - 2*(b-1)) (h : -2 ≤ d) :
     (b%4=0 → 2 ≤ d) ∧ (b%4=1 → 0 ≤ d) ∧ (b%4=2 → -2 ≤ d) ∧
       (b%4=3 → 4 ≤ d) := by
   omega
-
-/-- The two blocks have distinct valuations. Their odd parts lose at most
-one degree. The detector is a square, so the final bound is even. -/
 theorem simple_detector_charge (b a h r : ℤ)
     (ha : a%8 ≤ 3) (hh : 4 ≤ h%8) (hb : b-1 = min a h)
     (hr : a+h-5-2*(b-1) ≤ 2*r) :
     (b%4=0 → -4 ≤ 2*r) ∧ (b%4=1 → 0 ≤ 2*r) ∧
     (b%4=2 → -2 ≤ 2*r) ∧ (b%4=3 → -2 ≤ 2*r) := by
   omega
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- These fields are the existing finite-place lemmas in NativePlaceDegree6407.
-The value assigned to zero is never constrained. -/
 structure Place (F : Type*) [Field F] where
   ord : F → ℤ
   mul : ∀ {x y : F}, x ≠ 0 → y ≠ 0 → ord (x*y) = ord x + ord y
@@ -283,7 +221,6 @@ structure Place (F : Type*) [Field F] where
     min (ord x) (ord y) ≤ ord (x+y)
   lt : ∀ {x y : F}, x ≠ 0 → y ≠ 0 → ord x < ord y →
     x+y ≠ 0 ∧ ord (x+y) = ord x
-
 variable (p : Place F) (s : Coeff F) (u : F)
 omit [CharP F 2] in
 theorem Place.distinct {x y : F} (hx : x ≠ 0) (hy : y ≠ 0)
@@ -293,9 +230,6 @@ theorem Place.distinct {x y : F} (hx : x ≠ 0) (hy : y ≠ 0)
     exact p.lt hx hy h
   · rw [min_eq_right h.le, add_comm x y]
     exact p.lt hy hx h
-
-/-- At a simple u-zero the degenerate determinant forces an improved
-logarithmic charge. Multiplication by the derivative of u costs nothing. -/
 theorem zero_local {du : F}
     (hu : u ≠ 0) (hdu : du ≠ 0) (h1 : p.ord u = 1) (h0 : p.ord du = 0)
     (hg : g s u ≠ 0) (hd : determinant s u = 0)
@@ -318,8 +252,6 @@ theorem zero_local {du : F}
   rw [hz,p.div (pow_ne_zero 4 zh) (mul_ne_zero hu hs.1), p.mul hu hs.1,
     hs.2, pz, h1]
   exact log_charge (p.ord z) _ rfl
-
-/-- Simple-point bound for the nonzero determinant, with f=u g. -/
 theorem determinant_local {A : F}
     (ns : ∀ z : F, z^2 ≠ u) (hu : u ≠ 0) (hA : A ≠ 0)
     (h1 : p.ord u = 1) (h0 : p.ord A = 0) (hg : g s u ≠ 0)
@@ -340,26 +272,18 @@ theorem determinant_local {A : F}
       p.mul (pow_ne_zero 4 hA) hd,p.pow hA,p.pow hg,hz,p.pow zh,p.mul hu hg,h1,h0]
     norm_num
   exact determinant_charge _ _ _ heq (by omega)
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- These four rules coincide with rationalDerivative_add, _mul, _square and
-_div in the native field. -/
 structure Rules (F : Type*) [Field F] where
   dx : F → F
   add : ∀ a b, dx (a+b) = dx a + dx b
   mul : ∀ a b, dx (a*b) = dx a*b + a*dx b
   sq : ∀ a, dx (a^2) = 0
   div : ∀ a b, b ≠ 0 → dx (a/b) = (dx a*b+a*dx b)/b^2
-
 variable (d : Rules F) (s : Coeff F) (u : F)
-
 omit [CharP F 2] in
 theorem Rules.four (x : F) : d.dx (x^4) = 0 := by
   rw [show (4:ℕ)=2*2 by decide, pow_mul,d.sq]
@@ -369,35 +293,30 @@ theorem Rules.eight (x : F) : d.dx (x^8) = 0 := by
 omit [CharP F 2] in
 theorem Rules.three (x : F) : d.dx (x^3) = x^2 * d.dx x := by
   rw [pow_succ,d.mul,d.sq,zero_mul,zero_add]
-
 omit [CharP F 2] in
 theorem Rules.g_derivative :
     d.dx (g s u) = d.dx u * g1 s u := by
   unfold g g1 c0 c1 c2 c3
   simp only [d.add,d.mul,d.three,d.sq,d.four,d.eight]
   ring
-
 omit [CharP F 2] in
 theorem Rules.g4_derivative :
     d.dx (g4 s u) = d.dx u * g5 s u := by
   unfold g4 g5
   simp only [d.add,d.mul,d.three,d.sq,d.eight]
   ring
-
 omit [CharP F 2] in
 theorem Rules.normalized_log :
     d.dx (u * g s u) / (u * g s u) =
     d.dx u * ((g s u + u * g1 s u) / (u * g s u)) := by
   rw [d.mul,d.g_derivative]
   ring
-
 omit [CharP F 2] in
 theorem Rules.detect (hg : g s u ≠ 0) :
     d.dx (g4 s u / g s u) = d.dx u * detector s u / (g s u)^2 := by
   rw [d.div _ _ hg, d.g4_derivative,d.g_derivative]
   unfold detector
   ring
-
 omit [CharP F 2] in
 theorem Rules.cleared_detector {A e : F} (hg : g s u ≠ 0) (he : e ≠ 0)
     (du : d.dx u = A/e^2) (dA : d.dx A = 0) :
@@ -408,10 +327,6 @@ theorem Rules.cleared_detector {A e : F} (hg : g s u ≠ 0) (he : e ≠ 0)
     ring
   rw [d.mul,ha,zero_mul,zero_add,d.detect _ _ hg,du]
   field_simp
-
-/-- This is the denominator clearing identity used for the determinant.
-Here x₁,x₂,x₃ are the first three ordinary Hasse coefficients of g and
-U₂,U₃ are those of u. -/
 theorem clear_determinant {A e x₁ x₂ x₃ U₂ U₃ : F} (he : e ≠ 0)
     (h1 : x₁ = A/e^2 * g1 s u)
     (h2 : x₂ = U₂ * g1 s u + (A/e^2)^2 * g2 s u)
@@ -431,17 +346,11 @@ theorem clear_determinant {A e x₁ x₂ x₃ U₂ U₃ : F} (he : e ≠ 0)
       A^4 * (g s u * g3 s u + g1 s u * g2 s u) := by
     field_simp
   linear_combination -z-eq
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- Multiplied-through consequences of the Hasse chain rule, where
-U₁=A/e², U₂=B/e³, U₃=C/e⁴ and U₄=D/e⁵. -/
 theorem clear_fourth (s : Coeff F) (u : F)
     {A B C D e x₁ x₂ x₃ x₄ : F}
     (h1 : e^2*x₁ = A*g1 s u)
@@ -456,22 +365,15 @@ theorem clear_fourth (s : Coeff F) (u : F)
     e^3*(A^2*D+B^3+A*B*C)*h1 - CharTwo.two_eq_zero (R := F) *
     (A^5*e*B*g3 s u + A^3*e^2*B^2*g2 s u +
       A*e^3*(A^2*D+B^3+A*B*C)*g1 s u)
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 namespace Place
-
 variable (p : Place F)
 omit [CharP F 2]
-
 def lb (x : F) (n : ℤ) := x = 0 ∨ n ≤ p.ord x
-
 theorem lb.add {p : Place F} {x y : F} {n : ℤ}
     (a : p.lb x n) (b : p.lb y n) : p.lb (x+y) n := by
   by_cases hx : x=0
@@ -481,7 +383,6 @@ theorem lb.add {p : Place F} {x y : F} {n : ℤ}
   by_cases h : x+y=0
   · exact Or.inl h
   exact Or.inr ((le_min (a.resolve_left hx) (b.resolve_left hy)).trans (p.add hx hy h))
-
 theorem lb.mul {p : Place F} {x y : F} {n m : ℤ}
     (a : p.lb x n) (b : p.lb y m) : p.lb (x*y) (n+m) := by
   by_cases hx : x=0
@@ -489,13 +390,10 @@ theorem lb.mul {p : Place F} {x y : F} {n m : ℤ}
   by_cases hy : y=0
   · exact Or.inl (by rw [hy,mul_zero])
   exact Or.inr (by rw [p.mul hx hy]; exact add_le_add (a.resolve_left hx) (b.resolve_left hy))
-
 theorem lb.weaken {p : Place F} {x : F} {n m : ℤ} (a : p.lb x n) (le : m ≤ n) : p.lb x m :=
   a.imp_right (le.trans ·)
-
 def pair (u a b : F) : F := a^8 + u^2*b^8
 def block (u a b c d : F) : F := pair u a c + u * pair u b d
-
 theorem pair_mod {u : F} (hu : u ≠ 0) (h1 : p.ord u = 1) (a b : F)
     (hn : pair u a b ≠ 0) :
     p.ord (pair u a b) % 8 = 0 ∨ p.ord (pair u a b) % 8 = 2 := by
@@ -516,7 +414,6 @@ theorem pair_mod {u : F} (hu : u ≠ 0) (h1 : p.ord u = 1) (a b : F)
     (by omega)
   rw [ex.2]
   omega
-
 theorem block_info {u : F} (hu : u ≠ 0) (h1 : p.ord u = 1) (a b c d : F) :
     let v := block u a b c d
     (v=0 ∧ pair u a c=0 ∧ pair u b d=0) ∨
@@ -538,11 +435,8 @@ theorem block_info {u : F} (hu : u ≠ 0) (h1 : p.ord u = 1) (a b c d : F) :
   have hw := p.mul hu ho
   have hs := p.distinct he (mul_ne_zero hu ho) (by omega)
   exact Or.inr ⟨hs.1,by omega,Or.inr (by omega),Or.inr (by omega)⟩
-
 end Place
-
 variable (p : Place F) (s : Coeff F) (u : F)
-
 omit [CharP F 2] in
 theorem low_block : lowPart s u = Place.block u s.a s.b s.c s.d := by
   unfold lowPart Place.block Place.pair
@@ -551,7 +445,6 @@ omit [CharP F 2] in
 theorem high_block : g4 s u = Place.block u s.e s.h s.i s.j := by
   unfold g4 Place.block Place.pair
   ring
-
 theorem detector_blocks (hu : u ≠ 0) (h1 : p.ord u = 1)
     (he : detector s u ≠ 0) :
     let a := p.ord (lowPart s u)
@@ -584,7 +477,6 @@ theorem detector_blocks (hu : u ≠ 0) (h1 : p.ord u = 1)
       (p.ord (lowPart s u) + p.ord (g4 s u)-1) :=
     ((xl.mul oh).weaken (by omega)).add ((ol.mul xh).weaken (by omega))
   exact sum.resolve_left he
-
 theorem detector_local {A : F}
     (hu : u ≠ 0) (hA : A ≠ 0) (h1 : p.ord u = 1) (h0 : p.ord A = 0)
     (hg : g s u ≠ 0) (he : detector s u ≠ 0) :
@@ -605,16 +497,12 @@ theorem detector_local {A : F}
   rw [hD,p.mul hu hg,h1]
   apply simple_detector_charge _ (p.ord (lowPart s u)) (4+p.ord (g4 s u)) _ ma
   all_goals omega
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 variable {F : Type*} [Field F] [CharP F 2]
 variable (p : Place F) (s : Coeff F) (u : F)
-
 theorem detector_even_odd :
     detector s u = Place.pair u s.a s.c * g5 s u +
       lowOdd s u * Place.pair u s.e s.i := by
@@ -623,7 +511,6 @@ theorem detector_even_odd :
   change (Place.pair u s.a s.c + u * lowOdd s u)*g5 s u +
       lowOdd s u*(Place.pair u s.e s.i + u*g5 s u) = _
   linear_combination CharTwo.two_eq_zero (R := F) * (u * lowOdd s u * g5 s u)
-
 theorem shifted_blocks (hu : u ≠ 0) :
     u*g s u + 1 = u*lowPart s u +
       u^5 * Place.block u s.e s.h s.i (s.j + u⁻¹) := by
@@ -631,7 +518,6 @@ theorem shifted_blocks (hu : u ≠ 0) :
   unfold Place.block Place.pair
   rw [add8]
   field_simp; ring
-
 theorem near_low (hu : u ≠ 0) (h1 : p.ord u = 1)
     (he : detector s u ≠ 0) :
     p.ord (u * g s u + 1) ≤ 1 + p.ord (lowPart s u) := by
@@ -656,7 +542,6 @@ theorem near_low (hu : u ≠ 0) (h1 : p.ord u = 1)
   have hdistinct := p.distinct (mul_ne_zero hu hn) (mul_ne_zero (pow_ne_zero 5 hu) h) (by omega)
   rw [hdistinct.2,hp,h1]
   exact min_le_left _ _
-
 theorem near_detector_order (hu : u ≠ 0) (h1 : p.ord u = 1)
     (hg : g s u ≠ 0) (he : detector s u ≠ 0) (hf : p.ord (u * g s u) = 0) :
     let ν := p.ord (u * g s u + 1)
@@ -706,7 +591,6 @@ theorem near_detector_order (hu : u ≠ 0) (h1 : p.ord u = 1)
     have hsum : p.lb (Place.pair u s.a s.c * g5 s u + lowOdd s u * Place.pair u s.e s.i) 2 :=
       ((el8.mul oh0).weaken (by decide)).add ((ol.mul eh0).weaken (by omega))
     exact hsum.resolve_left he
-
 theorem near_detector_local {A : F}
     (hu : u ≠ 0) (hA : A ≠ 0) (h1 : p.ord u = 1) (h0 : p.ord A = 0)
     (hg : g s u ≠ 0) (he : detector s u ≠ 0) (hf : p.ord (u * g s u) = 0) :
@@ -719,16 +603,12 @@ theorem near_detector_local {A : F}
   rw [p.div (mul_ne_zero (pow_ne_zero 8 hA) he) (pow_ne_zero 2 hg),
     p.mul (pow_ne_zero 8 hA) he,p.pow hA,p.pow hg,h0]
   omega
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
-
-/-- Order-four Hasse product laws with no assumptions about an ambient coordinate. -/
 structure Hasse (F : Type*) [CommRing F] where
   d1 : F →+ F
   d2 : F →+ F
@@ -738,10 +618,8 @@ structure Hasse (F : Type*) [CommRing F] where
   m2 : ∀ a b, d2 (a*b) = a*d2 b+d1 a*d1 b+d2 a*b
   m3 : ∀ a b, d3 (a*b) = a*d3 b+d1 a*d2 b+d2 a*d1 b+d3 a*b
   m4 : ∀ a b, d4 (a*b) = a*d4 b+d1 a*d3 b+d2 a*d2 b+d3 a*d1 b+d4 a*b
-
 namespace Hasse
 variable {F : Type*} [CommRing F] [CharP F 2] (d : Hasse F)
-
 theorem sq1 (a : F) : d.d1 (a^2) = 0 := by
   rw [sq,d.m1,mul_comm a (d.d1 a),CharTwo.add_self_eq_zero]
 theorem sq2 (a : F) : d.d2 (a^2) = d.d1 a ^ 2 := by
@@ -753,17 +631,14 @@ theorem sq3 (a : F) : d.d3 (a^2) = 0 := by
 theorem sq4 (a : F) : d.d4 (a^2) = d.d2 a ^ 2 := by
   rw [sq,d.m4]
   linear_combination CharTwo.two_eq_zero (R:=F)*(a*d.d4 a+d.d1 a*d.d3 a)
-
 theorem pow4 (a : F) : d.d1 (a^4) = 0 ∧ d.d2 (a^4) = 0 ∧
     d.d3 (a^4) = 0 ∧ d.d4 (a^4) = d.d1 a ^ 4 := by
   rw [show (4:ℕ)=2*2 by decide]
   simp only [pow_mul,d.sq1,d.sq2,d.sq3,d.sq4,zero_pow (by decide : 2 ≠ 0),and_self]
-
 theorem pow8 (a : F) : d.d1 (a^8) = 0 ∧ d.d2 (a^8) = 0 ∧
     d.d3 (a^8) = 0 ∧ d.d4 (a^8) = 0 := by
   rw [show (8:ℕ)=4*2 by decide]
   simp only [pow_mul,d.sq1,d.sq2,d.sq3,d.sq4,(d.pow4 a).1,(d.pow4 a).2.1,zero_pow (by decide : 2 ≠ 0),and_self]
-
 theorem cu1 (a : F) : d.d1 (a^3) = a^2*d.d1 a := by
   rw [pow_succ,d.m1,d.sq1,zero_mul,add_zero]
 theorem cu2 (a : F) : d.d2 (a^3) = a^2*d.d2 a+d.d1 a^2*a := by
@@ -772,18 +647,15 @@ theorem cu3 (a : F) : d.d3 (a^3) = a^2*d.d3 a+d.d1 a^3 := by
   rw [pow_succ,d.m3,d.sq1,d.sq2,d.sq3,zero_mul,add_zero,zero_mul,add_zero,pow_succ (d.d1 a) 2]
 theorem cu4 (a : F) : d.d4 (a^3) = a^2*d.d4 a+d.d1 a^2*d.d2 a+d.d2 a^2*a := by
   rw [pow_succ,d.m4,d.sq1,d.sq2,d.sq3,d.sq4,zero_mul,add_zero,zero_mul,add_zero]
-
 end Hasse
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
 namespace Hasse
-
 def polynomial (F : Type*) [Field F] : Hasse F[X] where
   d1 := (hasseDeriv 1).toAddMonoidHom
   d2 := (hasseDeriv 2).toAddMonoidHom
@@ -804,11 +676,9 @@ def polynomial (F : Type*) [Field F] : Hasse F[X] where
     simp only [LinearMap.toAddMonoidHom_coe, hasseDeriv_mul, Finset.Nat.sum_antidiagonal_succ,
       Finset.Nat.antidiagonal_zero, Finset.sum_singleton, hasseDeriv_zero, LinearMap.id_apply]
     ring
-
 variable {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
 variable (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 local notation "φ" => algebraMap R K
-
 omit [CharP R 2] in
 theorem eighth_repr (x : K) :
     ∃ a b : R, φ b ≠ 0 ∧ x = φ a / (φ b)^8 := by
@@ -818,7 +688,6 @@ theorem eighth_repr (x : K) :
   refine ⟨a*b^7,b,hn,?_⟩
   rw [← e,map_mul,map_pow]
   field_simp
-
 omit [CharP R 2] in
 theorem lift_exists (D : R →+ R) (law : ∀ a b : R, D (a * b^8) = D a * b^8) :
     ∃ f : K →+ K, ∀ a b : R, φ b ≠ 0 → f (φ a / (φ b)^8) = φ (D a) / (φ b)^8 := by
@@ -848,29 +717,23 @@ theorem lift_exists (D : R →+ R) (law : ∀ a b : R, D (a * b^8) = D a * b^8) 
       map_mul,map_mul,map_mul,map_pow,map_pow,mul_pow]
     field_simp
   exact ⟨⟨⟨L,hz⟩,ha⟩,hl⟩
-
 variable (d : Hasse R)
-
 omit [IsDomain R] in
 theorem eighth1 (a b : R) : d.d1 (a*b^8) = d.d1 a * b^8 := by
   obtain ⟨h1,h2,h3,h4⟩ := d.pow8 b
   simp only [d.m1,h1,mul_zero,zero_add]
-
 omit [IsDomain R] in
 theorem eighth2 (a b : R) : d.d2 (a*b^8) = d.d2 a * b^8 := by
   obtain ⟨h1,h2,h3,h4⟩ := d.pow8 b
   simp only [d.m2,h1,h2,mul_zero,add_zero,zero_add]
-
 omit [IsDomain R] in
 theorem eighth3 (a b : R) : d.d3 (a*b^8) = d.d3 a * b^8 := by
   obtain ⟨h1,h2,h3,h4⟩ := d.pow8 b
   simp only [d.m3,h1,h2,h3,mul_zero,add_zero,zero_add]
-
 omit [IsDomain R] in
 theorem eighth4 (a b : R) : d.d4 (a*b^8) = d.d4 a * b^8 := by
   obtain ⟨h1,h2,h3,h4⟩ := d.pow8 b
   simp only [d.m4,h1,h2,h3,h4,mul_zero,add_zero,zero_add]
-
 theorem extension_exists :
     ∃ h : Hasse K, ∀ a b : R, φ b ≠ 0 →
       h.d1 (φ a / (φ b)^8) = φ (d.d1 a) / (φ b)^8 ∧
@@ -881,7 +744,6 @@ theorem extension_exists :
   obtain ⟨f2,h2⟩ := lift_exists K d.d2 d.eighth2
   obtain ⟨f3,h3⟩ := lift_exists K d.d3 d.eighth3
   obtain ⟨f4,h4⟩ := lift_exists K d.d4 d.eighth4
-
   refine ⟨⟨f1,f2,f3,f4,?_,?_,?_,?_⟩,fun a b hb => ⟨h1 a b hb,h2 a b hb,h3 a b hb,h4 a b hb⟩⟩
   all_goals
     intro x y
@@ -903,11 +765,9 @@ theorem extension_exists :
   · rw [h4 _ _ hn]
     simp only [d.m4,h1 a b hb,h1 c e he,h2 a b hb,h2 c e he,h3 a b hb,h3 c e he,h4 a b hb,h4 c e he,map_add,map_mul,mul_pow]
     field_simp
-
 end Hasse
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -935,18 +795,14 @@ theorem chain :
   simp only [map_add,d.m1,d.m2,d.m3,d.m4,d.cu1,d.cu2,d.cu3,d.cu4,d.sq1,d.sq2,d.sq3,d.sq4,
     a1,a2,a3,a4,b1,b2,b3,b4,c1',c2',c3',c4',d1',d2',d3',d4',zero_mul,mul_zero,add_zero,zero_add]
   exact ⟨by ring,by ring,by ring,by ring⟩
-
 end Hasse
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 namespace Place
 variable {F : Type*} [Field F] (p : Place F)
-
 def divisible (x : F) (m : ℤ) := x ≠ 0 → p.ord x % m = 0
-
 theorem node {x y u : F} {m n : ℤ} {k : ℕ} (hu : u ≠ 0)
     (huv : p.ord u = 1 ∨ p.ord u = -1)
     (hk : k=1 ∨ k=2 ∨ k=4) (hm : m = (k:ℤ))
@@ -984,20 +840,17 @@ theorem node {x y u : F} {m n : ℤ} {k : ℕ} (hu : u ≠ 0)
     have low := h.resolve_left res.1
     rw [res.2] at low
     exact ⟨Or.inr (by omega),Or.inr (by omega)⟩
-
 theorem eighth_divisible (x : F) : p.divisible (x^8) 8 := by
   intro hn
   have hx : x ≠ 0 := by intro h; simp [h] at hn
   rw [p.pow hx]
   omega
-
 theorem cross_split (u : F) (hu : u ≠ 0)
     (huv : p.ord u = 1 ∨ p.ord u = -1) (a b : F) (n : ℤ) :
     p.divisible (a^8+u^4*b^8) 4 ∧
     (p.lb (a^8+u^4*b^8) n → p.lb (a^8) n ∧ p.lb (b^8) (n-4*p.ord u)) := by
   exact p.node (k:=4) (m:=4) hu huv (Or.inr (Or.inr rfl)) (by decide)
     (p.eighth_divisible a) (p.eighth_divisible b)
-
 theorem weight_lower (s : Coeff F) (u : F) (hu : u ≠ 0)
     (huv : p.ord u = 1 ∨ p.ord u = -1) (n : ℤ) (hg : p.lb (g s u) n) :
     p.lb (s.a^8) n ∧ p.lb (s.b^8) (n-p.ord u) ∧
@@ -1024,10 +877,8 @@ theorem weight_lower (s : Coeff F) (u : F) (hu : u ≠ 0)
   obtain ⟨d1,j1⟩ := (p.cross_split u hu huv s.d s.j _).2 dd
   exact ⟨a1,b1,c1',d1.weaken (by omega),e1,h1.weaken (by omega),
     i1.weaken (by omega),j1.weaken (by omega)⟩
-
 theorem power_lb {u : F} (hu : u ≠ 0) (k : ℕ) :
     p.lb (u^k) ((k:ℤ)*p.ord u) := Or.inr ((p.pow hu k).symm.le)
-
 theorem coeff_bounds (s : Coeff F) (u : F) (hu : u ≠ 0) (n : ℤ)
     (b : p.lb (s.b^8) (n-p.ord u))
     (c : p.lb (s.c^8) (n-2*p.ord u)) (d : p.lb (s.d^8) (n-3*p.ord u))
@@ -1045,7 +896,6 @@ theorem coeff_bounds (s : Coeff F) (u : F) (hu : u ≠ 0) (n : ℤ)
   exact ⟨bh.add ((hu2.mul dj).weaken (by omega)),ci.add ((hu1.mul dj).weaken (by omega)),
     dj,((e.add ((hu1.mul h).weaken (by omega))).add
       ((hu2.mul i).weaken (by omega))).add ((hu3.mul j).weaken (by omega))⟩
-
 theorem regular_eighth (x : F) (n : ℤ) (low : -7 ≤ n) (h : p.lb (x^8) n) :
     p.lb (x^8) 0 := by
   by_cases z : x^8 = 0
@@ -1053,7 +903,6 @@ theorem regular_eighth (x : F) (n : ℤ) (low : -7 ≤ n) (h : p.lb (x^8) n) :
   have hd := p.eighth_divisible x z
   have hn := h.resolve_left z
   exact Or.inr (by omega)
-
 theorem regular_coeffs (s : Coeff F) (u : F) (hu : u ≠ 0) (h1 : p.ord u = 1)
     (hg : p.lb (g s u) 0) :
     p.lb (g1 s u) 0 ∧ p.lb (g2 s u) 0 ∧ p.lb (g3 s u) 0 ∧ p.lb (g4 s u) 0 := by
@@ -1075,25 +924,20 @@ theorem regular_coeffs (s : Coeff F) (u : F) (hu : u ≠ 0) (h1 : p.ord u = 1)
   exact ⟨bh.add ((hu2.mul dj).weaken (by decide)),ci.add ((hu1.mul dj).weaken (by decide)),
     dj,((he.add ((hu1.mul hh).weaken (by decide))).add
       ((hu2.mul hi).weaken (by decide))).add ((hu3.mul hj).weaken (by decide))⟩
-
 end Place
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 variable {F : Type*} [Field F] [CharP F 2]
-
 structure Coordinate (d : Hasse F) (t : F) : Prop where
   d1 : d.d1 t = 1
   d2 : d.d2 t = 0
   d3 : d.d3 t = 0
   d4 : d.d4 t = 0
   split : ∀ x : F, ∃ a b : F, x = a^2 + t*b^2
-
 namespace Place
 variable (p : Place F) (d : Hasse F)
-
 theorem jet_bounds {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     (htv : p.ord t = 1 ∨ p.ord t = -1) (x : F) (n : ℤ)
     (h : p.lb x n) :
@@ -1105,7 +949,6 @@ theorem jet_bounds {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
   rw [q1,q2,q3,q4,hc.d1,hc.d2,hc.d3,hc.d4]
   simp only [one_pow,one_mul,zero_pow (by decide : 2 ≠ 0),zero_mul,mul_zero,zero_add]
   exact p.coeff_bounds s t ht n b c g' e h' i j
-
 theorem regular_jets {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     (htv : p.ord t = 1) (x : F) (h : p.lb x 0) :
     p.lb (d.d1 x) 0 ∧ p.lb (d.d2 x) 0 ∧ p.lb (d.d3 x) 0 ∧ p.lb (d.d4 x) 0 := by
@@ -1115,9 +958,6 @@ theorem regular_jets {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
   simp only [one_pow,one_mul,zero_pow (by decide : 2 ≠ 0),zero_mul,mul_zero,zero_add]
   exact p.regular_coeffs s t ht htv h
 end Place
-
-/-- B,C,D are the cleared second, third and fourth Hasse numerators for
-u=J/e. Their degree bounds use only the upstream Dᵢ polynomials. -/
 def num2 (d : Hasse F) (J e : F) : F :=
     e * (e*d.d2 J + J*d.d2 e) + d.d1 e * (e*d.d1 J + J*d.d1 e)
 def num3 (d : Hasse F) (J e : F) : F :=
@@ -1126,7 +966,6 @@ def num3 (d : Hasse F) (J e : F) : F :=
 def num4 (d : Hasse F) (J e : F) : F :=
     e^3 * (e*d.d4 J + J*d.d4 e) + e^2*d.d3 e * (e*d.d1 J + J*d.d1 e) +
       e*d.d2 e * num2 d J e + d.d1 e * num3 d J e
-
 theorem ratio_chain (d : Hasse F) (J e u : F) (hu : e*u=J) :
     e^2*d.d1 u = e*d.d1 J + J*d.d1 e ∧
     e^3*d.d2 u = num2 d J e ∧ e^4*d.d3 u = num3 d J e ∧
@@ -1149,7 +988,6 @@ theorem ratio_chain (d : Hasse F) (J e u : F) (hu : e*u=J) :
   rw [←a,←b,←c,d.m4]
   linear_combination -CharTwo.two_eq_zero (R:=F) *
     (e^4*u*d.d4 e+e^4*d.d3 e*d.d1 u+e^4*d.d2 e*d.d2 u+e^4*d.d1 e*d.d3 u)
-
 theorem fourth_chain (d : Hasse F) (J e u : F) (hu : e*u=J) (s : Coeff F) :
     let A := e*d.d1 J + J*d.d1 e
     let B := num2 d J e
@@ -1167,7 +1005,6 @@ theorem fourth_chain (d : Hasse F) (J e u : F) (hu : e*u=J) (s : Coeff F) :
   · rw [←a,←b,x2]; ring
   · rw [←a,←c,x3]; ring
   · rw [←a,←b,←r,x4]; ring
-
 theorem determinant_chain (d : Hasse F) (J e u : F) (hu : e*u=J) (he : e ≠ 0) (s : Coeff F) :
     let A := e*d.d1 J + J*d.d1 e
     let B := num2 d J e
@@ -1182,23 +1019,19 @@ theorem determinant_chain (d : Hasse F) (J e u : F) (hu : e*u=J) (he : e ≠ 0) 
   rw [eq] at x1 x2 x3
   rw [clear_determinant s u he x1 x2 x3,←b,←c]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 namespace Place
 variable {F : Type*} [Field F] [CharP F 2]
 variable (p : Place F) (d : Hasse F)
-
 omit [CharP F 2] in
 theorem lb.power {p : Place F} {x : F} {m : ℤ} (h : p.lb x m) (k : ℕ) (hk : k ≠ 0) :
     p.lb (x^k) (k*m) := by
   by_cases hn : x = 0
   · exact Or.inl (by rw [hn,zero_pow hk])
   exact Or.inr (by rw [p.pow hn]; exact mul_le_mul_of_nonneg_left (h.resolve_left hn) (by positivity))
-
 omit [CharP F 2] in
 theorem coeff_lb {J e : F} {P t : ℤ}
     (ht : p.lb e t) (h1 : p.lb (d.d1 e) t) (h2 : p.lb (d.d2 e) t) (h3 : p.lb (d.d3 e) t)
@@ -1213,7 +1046,6 @@ theorem coeff_lb {J e : F} {P t : ℤ}
   exact ⟨B,C,(((((ht.power 3 (by decide)).mul f).weaken (by omega)).add
       ((((ht.power 2 (by decide)).mul h3).mul a).weaken (by omega))).add
       (((ht.mul h2).mul B).weaken (by omega))).add ((h1.mul C).weaken (by omega))⟩
-
 theorem fourth_lb (s : Coeff F) (J e u : F) (hu : e*u=J)
     {a b c r t n₁ n₂ n₃ n₄ k : ℤ}
     (ha : p.lb (e*d.d1 J+J*d.d1 e) a) (hb : p.lb (num2 d J e) b)
@@ -1233,7 +1065,6 @@ theorem fourth_lb (s : Coeff F) (J e u : F) (hu : e*u=J)
   · exact (((((ha.power 2 (by decide)).mul (ht.power 7 (by decide))).mul hb).mul h3).weaken (by omega))
   · exact ((((ha.mul (ht.power 6 (by decide))).mul (hb.power 2 (by decide))).mul h2).weaken (by omega))
   · exact ((((ht.power 5 (by decide)).mul low).mul h1).weaken (by omega))
-
 theorem determinant_lb (s : Coeff F) (J e u : F) (hu : e*u=J) (he : e ≠ 0)
     {a b c t n n₁ n₂ n₃ k : ℤ}
     (ha : p.lb (e*d.d1 J+J*d.d1 e) a) (hb : p.lb (num2 d J e) b)
@@ -1249,18 +1080,14 @@ theorem determinant_lb (s : Coeff F) (J e u : F) (hu : e*u=J) (he : e ≠ 0)
   · exact ((((ht.power 6 (by decide)).mul ha).mul low).weaken (by omega))
   · exact (((((ht.power 4 (by decide)).mul hc).mul hg).mul h1).weaken (by omega))
   · exact ((((ht.power 5 (by decide)).mul hb).mul (h1.power 2 (by decide))).weaken (by omega))
-
 end Place
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 variable {F : Type*} [Field F] [CharP F 2]
-
 namespace Hasse
 variable (d : Hasse F)
-
 def rules : Rules F where
   dx := d.d1
   add := map_add _
@@ -1273,11 +1100,9 @@ def rules : Rules F where
     rw [h]
     have eq : a/b * d.d1 b * b = a * d.d1 b := by field_simp
     linear_combination -eq - CharTwo.two_eq_zero (R:=F)*(a*d.d1 b)
-
 theorem second_zero {t : F} (hc : Coordinate d t) (x : F) : d.d1 (d.d1 x) = 0 := by
   obtain ⟨a,b,rfl⟩ := hc.split x
   rw [map_add,d.sq1,d.m1,d.sq1,hc.d1,mul_zero,one_mul,zero_add,zero_add,d.sq1]
-
 theorem normalized {t : F} (hc : Coordinate d t) (J e u : F) (hu : e*u=J)
     (he : e ≠ 0) (s : Coeff F) (hg : g s u ≠ 0) :
     let A := e*d.d1 J+J*d.d1 e
@@ -1291,9 +1116,7 @@ theorem normalized {t : F} (hc : Coordinate d t) (J e u : F) (hu : e*u=J)
   dsimp only
   rw [mul_div_assoc]
   exact d.rules.cleared_detector s u hg he du da
-
 end Hasse
-
 namespace Place
 variable (p : Place F) (d : Hasse F)
 omit [CharP F 2] in
@@ -1305,9 +1128,6 @@ theorem lb.div {p : Place F} {x y : F} {m : ℤ} (h : p.lb x m) (hy : y ≠ 0) :
   rw [p.div hx hy]
   have := h.resolve_left hx
   omega
-
-/-- At infinity take ord = minus spatial degree. The four input bounds
-are exactly the upstream degree estimates for e·Jᵢ + J·eᵢ. -/
 theorem global_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     (htv : p.ord t = -1) (s : Coeff F) (J e u : F) (hu : e*u=J)
     (he : e ≠ 0) (hg : g s u ≠ 0) {P z : ℤ} (hz : 2*z ≤ P)
@@ -1332,9 +1152,6 @@ theorem global_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
   · have m := p.determinant_lb d s J e u hu he a B C den g0 g1' g2' g3'
       (k:=2*p.ord (g s u)-4*P) (by omega)
     exact (m.div (pow_ne_zero 2 hg)).weaken (by rw [p.pow hg]; omega)
-
-/-- Universal bounds, with the improved regular and multiple-root cases.
-The multiple-root case uses a positive order of the Wronskian A. -/
 theorem local_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     (htv : p.ord t = 1) (s : Coeff F) (J e u : F) (hu : e*u=J)
     (he : e ≠ 0) (hg : g s u ≠ 0) {a z : ℤ} (ha : 0 ≤ a) (hz : 0 ≤ z)
@@ -1397,27 +1214,21 @@ theorem local_caps {t : F} (hc : Coordinate d t) (ht : t ≠ 0)
     apply lift (-2) (by decide)
     have n := p.fourth_lb d s J e u hu A0 B C D den r1 r2 r3 r4 (k:=0) (by omega)
     exact (n.div hg).weaken (by unfold f at hi; omega)
-
 end Place
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
-
 variable {F : Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
-
-/-- A rational Hasse jet extending the polynomial one. -/
 structure Native (d : Hasse E) : Prop where
   map1 : ∀ a : F[X], d.d1 (φ a) = φ (hasseDeriv 1 a)
   map2 : ∀ a : F[X], d.d2 (φ a) = φ (hasseDeriv 2 a)
   map3 : ∀ a : F[X], d.d3 (φ a) = φ (hasseDeriv 3 a)
   map4 : ∀ a : F[X], d.d4 (φ a) = φ (hasseDeriv 4 a)
-
 theorem native_exists (F : Type*) [Field F] [CharP F 2] :
     ∃ d : Hasse (FractionRing F[X]), Native d := by
   obtain ⟨d,h⟩ := Hasse.extension_exists (FractionRing F[X]) (Hasse.polynomial F)
@@ -1426,12 +1237,10 @@ theorem native_exists (F : Type*) [Field F] [CharP F 2] :
   simp only [map_one,one_pow,div_one] at he
   exact ⟨fun a => (he a).1,fun a => (he a).2.1,fun a => (he a).2.2.1,
     fun a => (he a).2.2.2⟩
-
 namespace Native
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem translated_coordinate
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2) (x : F) :
     Coordinate d (φ (X-C x)) := by
@@ -1445,24 +1254,20 @@ theorem translated_coordinate
     have hz := congrArg d.d1 h
     rw [d.sq1,N.map1,hasseDeriv_one,derivative_X_sub_C,map_one] at hz
     exact zero_ne_one hz
-
 theorem x_coordinate (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2) :
     Coordinate d (φ X) := by
   simpa only [map_zero,sub_zero] using N.translated_coordinate src 0
-
 theorem d1_eq (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (D : Rules E) (dx : D.dx (φ X) = 1) (f : E) : d.d1 f = D.dx f := by
   obtain ⟨a,b,rfl⟩ := src f
   rw [map_add,d.sq1,d.m1,d.sq1,N.map1,hasseDeriv_one,derivative_X,map_one,
     D.add,D.sq,D.mul,D.sq,dx]
   ring
-
 omit [CharP F 2] in
 theorem Wronskian (J e : F[X]) :
     φ e*d.d1 (φ J)+φ J*d.d1 (φ e) = φ ((J*e).derivative) := by
   rw [N.map1,N.map1,hasseDeriv_one,derivative_mul,map_add,map_mul,map_mul]
   ring
-
 theorem ratio_nonzero (J e : F[X]) (he : φ e ≠ 0) (hn : (J*e).derivative ≠ 0) :
     d.d1 (φ J / φ e) ≠ 0 ∧ ∀ z : E, z^2 ≠ φ J / φ e := by
   have ha : φ ((J*e).derivative) ≠ 0 :=
@@ -1474,7 +1279,6 @@ theorem ratio_nonzero (J e : F[X]) (he : φ e ≠ 0) (hn : (J*e).derivative ≠ 
     rw [h,mul_zero] at hu
     exact ha hu.symm
   exact ⟨hh,fun z eq => hh (by rw [← eq, d.sq1])⟩
-
 theorem global_jet_cap (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (infty : ∀ a : F[X], p.ord (φ a) = -(a.natDegree:ℤ))
@@ -1506,20 +1310,16 @@ theorem global_jet_cap (p : Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
-
 namespace Place
 variable {F : Type*} [Field F] [CharP F 2] (p : Place F) (d : Hasse F)
-
 theorem odd_derivative {t x : F} (hc : Coordinate d t) (ht : t ≠ 0)
     (htv : p.ord t = 1) (hx : x ≠ 0) (ho : p.ord x % 2 = 1) :
     d.d1 x ≠ 0 ∧ p.ord (d.d1 x) = p.ord x - 1 := by
@@ -1540,9 +1340,7 @@ theorem odd_derivative {t x : F} (hc : Coordinate d t) (ht : t ≠ 0)
   have hv := p.pow ha 2
   have hm := p.distinct (pow_ne_zero 2 ha) (mul_ne_zero ht (pow_ne_zero 2 hn)) (by omega)
   omega
-
 end Place
-
 variable {F : Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
@@ -1550,7 +1348,6 @@ namespace Native
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem finite_jet_cap (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
@@ -1622,17 +1419,14 @@ theorem finite_jet_cap (p : Place E)
     refine ⟨j1,by omega,?_⟩
     rw [eq,p.div ha (pow_ne_zero 2 he),p.pow he,h0,j1]
     ring
-
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
-
 variable {F : Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
@@ -1640,7 +1434,6 @@ namespace Native
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet

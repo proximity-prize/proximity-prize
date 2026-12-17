@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.BlockZ50Interpolation
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6402HardFactor B6402MixedDegree B6402PrimarySystem
 open B6402LocalMoments B6402ExceptionalSystem B6407MixedGradedShear
@@ -16,17 +15,13 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 def tailBillZ50 (s J T H depth d:ℕ):ℤ:=
   ∑ i∈Finset.range depth,(((s:ℤ)+2*i+1)*(d*((T:ℤ)+i*H+1)+((J:ℤ)+5*i+1)*H))
-
 def tailDebtZ50 (p:Plan) (q H:ℕ) (c:Fin 6):ℤ:=
   if c=2 then tailBillZ50 p.s (p.J+p.s) (q*p.seed) H p.u 4 else
   if c=4 then tailBillZ50 p.s (p.J+p.s) (q*p.seed) H p.v 1 else 0
-
 def classDebtZ50 (p:Plan) (q H:ℕ) (n:Fin 6→ℕ):ℤ:=
   ∑ c,(n c:ℤ)*(primaryDebt p q H c+regularDebt p q H c+tailDebtZ50 p q H c)
-
 theorem tail_bill_boundZ50 (s J T H depth d:ℕ) (hT:H≤ T) (hJ:d≤ J):
     (∑ i:Fin depth,(((testBox49 s J T H i.val).card:ℤ)-(auxBox49 s J T H d i.val).card))≤
       tailBillZ50 s J T H depth d:=by
@@ -41,15 +36,12 @@ theorem tail_bill_boundZ50 (s J T H depth d:ℕ) (hT:H≤ T) (hJ:d≤ J):
   push_cast [Nat.cast_sub h,Nat.cast_sub j]
   have nn:0≤((s:ℤ)+2*(i:ℕ)+1)*((d:ℤ)*H):=by positivity
   nlinarith only [nn]
-
 private theorem class_regular {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (cap:f.k i≤3):
     i∈regularSites f↔pointClass f i=1∨pointClass f i=3:=by
   interval_cases k:f.k i <;> by_cases ex:exceptional f i <;> simp [regularSites,pointClass,k,ex]
-
 private theorem class_exceptional {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (cap:f.k i≤3):
     i∈exceptionalSites f↔pointClass f i=2∨pointClass f i=4:=by
   interval_cases k:f.k i <;> by_cases ex:exceptional f i <;> simp [exceptionalSites,pointClass,k,ex]
-
 private theorem class_tail_values {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (cap:f.k i≤3) (ex:i∈exceptionalSites f):
     (pointClass f i=2∧tailDegree f i=4)∨(pointClass f i=4∧tailDegree f i=1):=by
@@ -57,11 +49,9 @@ private theorem class_tail_values {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ 
   rcases h.1 with one|two
   · exact Or.inl ⟨by simp [pointClass,one,h.2],by simp [tailDegree,one]⟩
   · exact Or.inr ⟨by simp [pointClass,two,h.2],by simp [tailDegree,two]⟩
-
 private theorem cast_sum_sub {J:Type*} [Fintype J] (a b:J→ℕ):
     ((∑ i,a i:ℕ):ℤ)-(∑ i,b i:ℕ)=∑ i,((a i:ℤ)-b i):=by
   simp only [Nat.cast_sum,Finset.sum_sub_distrib]
-
 theorem native_debt_leZ50 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q)
     (cap: ∀ i,f.k i≤3) (H:ℕ) (hT:H≤ q*p.seed) (Jroom:4≤ p.J+p.s)
     (roomA: ∀ i,q*(p.s+2*primary p f i)≤ q*p.seed+1)
@@ -148,12 +138,10 @@ theorem native_debt_leZ50 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁
   rw [←sum_class f (fun c=> primaryDebt p q H c+regularDebt p q H c+tailDebtZ50 p q H c)]
   simp only [Finset.sum_add_distrib]
   linarith only [exLe]
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6419ExteriorBreaker
-
 open Polynomial
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6401Params
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
@@ -164,7 +152,6 @@ open B6407NativeLabelAssembly B6407NativePlace B6407Table4Common B6407ZeroMiddle
 open ReceiverExteriorJets6411 P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 8000
@@ -173,7 +160,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => algebraMap K L
 local notation "I" => BinaryIRSProfile.Index
-
 private theorem exterior_generic_power6419 {K₀:Type} [Field K₀] [CharP K₀ 2] (n:ℕ) (h:n≤5):
     Bounds ((X:Fibre K₀)^n) 0 5 0:=by
   have o:B6402LocalSupport.Series (locW:LocalPoly (Polynomial K₀)) 0 1 0:=
@@ -182,8 +168,6 @@ private theorem exterior_generic_power6419 {K₀:Type} [Field K₀] [CharP K₀ 
   change Bounds (((Polynomial.C (X:Fibre K₀))^n).coeff 0) _ _ _ at b
   rw [← map_pow,coeff_C_zero] at b
   exact b.mono (by simp) (by simpa using h) (by simp)
-
-/-- Cleared exterior interpolation using `ExteriorTests2` (`2*h` slope from `JetCap1`). -/
 theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀ 2]
     {I₀ R E:Type*} [Fintype I₀] [DecidableEq I₀] [Fintype R] [Fintype E]
     {w W WF s q T H J JB:ℕ}
@@ -248,6 +232,5 @@ theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀
   exact cleared_from_exterior6411 hw hs x y reg ex regularSites depth k m b br be er cover mark
     fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v rho pn away (2*depthE) old wide
     (jetFactor u capG paid) proper bound primary rtests L₀ exForm etests
-
 end ProximityPrize.SubmissionBinaryLower.B6419ExteriorBreaker
 end

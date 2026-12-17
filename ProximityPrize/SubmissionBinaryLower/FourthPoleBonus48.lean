@@ -15,7 +15,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Cone
 variable {s : ℕ} {μ r:K[X]} {H Q:K[X][X]} (c:Cone s μ r H Q)
 include c
-
 theorem clip_eval (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i)
     (P b:K[X]) (br:b∣r) (bp:b∣P-μ) :
     r^(5*a)*b^(4*(s-a))∣Q.eval P := by
@@ -37,7 +36,6 @@ theorem clip_eval (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i)
     ←mul_assoc]
   exact mul_dvd_mul ((mul_dvd_mul (dvd_refl _) (pow_dvd_pow_of_dvd br _)).trans t)
     (pow_dvd_pow_of_dvd bp _)
-
 theorem boost (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i)
     (P b e h G:K[X]) (br:r=b*e) (bp:b∣P-μ)
     (ch:IsCoprime r h) (eq:Q.eval P=(b^4*h)^s*G) :
@@ -56,6 +54,5 @@ theorem boost (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i)
     ch.pow.mul_left (ch.of_isCoprime_of_dvd_left re).pow
   exact cop.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left (pow_ne_zero _ bn)).mp t)
 end Cone
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -45,7 +45,6 @@ theorem clip_zero (a L P:K[X]) (flat:(a*P).derivative=0)
   rw [Finset.prod_pow,natDegree_pow,natDegree_prod _ _ (fun x _=> X_sub_C_ne_zero x)] at cap
   simp only [natDegree_X_sub_C,Finset.sum_const,nsmul_eq_mul,mul_one,Nat.cast_id] at cap
   omega
-
 theorem clip_tests [Fintype K] (a L:K[X]) (nz:a*L≠0) (n:ℕ)
     (room:(a*L).natDegree+n≤ Fintype.card K):
     ∃T:K[X] →ₗ[K] (Fin n→ K), ∀P:K[X],(a*P).derivative=0→L∣P →
@@ -70,6 +69,5 @@ theorem clip_tests [Fintype K] (a L:K[X]) (nz:a*L≠0) (n:ℕ)
   change aeval (J.symm (J ⟨x,hx⟩)).val P=0 at h
   rw [J.symm_apply_apply,coe_aeval_eq_eval] at h
   exact h
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

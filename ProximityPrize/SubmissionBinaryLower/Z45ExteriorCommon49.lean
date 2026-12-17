@@ -1,18 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.BlockZ50Capture
-import ProximityPrize.SubmissionBinaryLower.BlockZ50Capture
-import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridDebt6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorPlanDefs6412
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridDebt6407
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
 import ProximityPrize.SubmissionBinaryLower.NativePlaceZeroMiddleSimple6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridDebt6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridDebt6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-
 namespace ProximityPrize.SubmissionBinaryLower.B6445Fast49
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor B6402LocalMoments
@@ -32,17 +25,13 @@ open B6430StrongFourthGates (A6430 allowance6430)
 open BetaKernel.Table.ZeroMiddle (tax exceptional finiteOnes finiteOnes_le)
 open P64LineOrder P64Caps.Weighted
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 attribute [local irreducible] rankKerD localMoment
-
 theorem moments_line6430 (M:Fin 8→ℕ) (q H h W T tau a k:ℤ):
     37*q*momentFormula M W (T - k*H) q h tau a =
       (42*q - H)*momentFormula M W (T - k*(5*q)) q 0 tau a +
@@ -50,7 +39,6 @@ theorem moments_line6430 (M:Fin 8→ℕ) (q H h W T tau a k:ℤ):
       h*momentFormula M W (T - k*(42*q)) q (37*q) tau a:=by
   unfold momentFormula
   ring
-
 private theorem ext_tail_at6430 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
     (height:mixed q f.F≤ H) (mid:(f.F.coeff 1).coeff 2=0) (i:I) (hi:i∈exceptionalSites f):
     ∃ L:Fibre K,L≠0∧Bounds L 0 (tailDegree f i) H ∧
@@ -70,7 +58,6 @@ private theorem ext_tail_at6430 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q
     rw [h1] at cap
     rw [h2] at eq
     exact ⟨L,n,cap,eq⟩
-
 private theorem ext_regular_sum_gen {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0)
     (f:Model u₀ u₁ q) (T H:ℕ):
     (∑ r: ↥(regular f),Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J (T+p.s*H))) =
@@ -95,7 +82,6 @@ private theorem ext_regular_sum_gen {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0
       · have hm:missed p f i=0:=by simp [missed,h1,hreg,hr]
         rw [hm];simp [B6402RegularSystem.Tests,B6402RegularSystem.Slice]
       · exact (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩)).elim
-
 theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
     (p:Plan) (hr:p.r=0) (hs:1≤ p.s) (room:4≤ p.J+p.s) (old depthE:ℕ)
     (f:Model u₀ u₁ q)
@@ -172,7 +158,6 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
     rw [Fintype.card_coe]
     exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
   exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
-
 theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset J)
     (b extra A:ℕ) (hsub:(Finset.univ.filter fun i=> k i=3) ⊆ Az) (hbase:0 < b*A) (agreement:A≤ Az.card):
     2*(b*A+(∑ i,m i)+extra*(Finset.univ.filter fun i=> k i=3).card) - 1 <
@@ -194,7 +179,6 @@ theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset
     Nat.mul_left_comm (Finset.univ.filter fun i=> k i=3).card 2 extra,
     Nat.mul_comm (Finset.univ.filter fun i=> k i=3).card extra]
   omega
-
 theorem width_gen49 (p:Plan) (hb:1≤ p.base*A6430) {J:Type} [Fintype J] (m:J→ℕ) (point:J→Fin 6)
     (cnt:Fin 6→ℕ) (e:Finset J)
     (hclass: ∀ i,classMiss p (point i)=m i)
@@ -212,11 +196,9 @@ theorem width_gen49 (p:Plan) (hb:1≤ p.base*A6430) {J:Type} [Fintype J] (m:J→
       (Nat.add_pos_left (Nat.add_pos_left hb _) _))
   rw [Nat.cast_sub hpos,hmiss,h3]
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_sum,Nat.cast_ofNat,Nat.cast_one]
-
 private theorem count_le49 {α:Type} [Fintype α] (k:α→ℕ) (p:α→Prop) [DecidablePred p]:
     (Finset.univ.filter (fun i=> k i=2 ∧ ¬ p i)).card≤(Finset.univ.filter fun i=> k i=2).card:=by
   exact Finset.card_le_card (fun i hi=> Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩)
-
 private theorem counts_gen49 (cnt:Fin 6→ℕ) (n0 n1 n2 n3 e1 e2 reg:ℕ)
     (all:n0+n1+n2+n3=2097152) (fin:e1≤ n1) (regular:reg≤ n2)
     (ex:n2 - reg=e2) (c0:cnt 0=n0) (c1:cnt 1=n1 - e1)
@@ -230,7 +212,6 @@ private theorem counts_gen49 (cnt:Fin 6→ℕ) (n0 n1 n2 n3 e1 e2 reg:ℕ)
   · change (cnt 3:ℤ)=2097152-(n0:ℤ)-n1-n3-e2;omega
   · change (cnt 4:ℤ)=(e2:ℤ);omega
   · change (cnt 5:ℤ)=(n3:ℤ);omega
-
 theorem counts_native6430 {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az) (cap: ∀ i,f.k i≤3) (tau:ℕ):
     (fun c=> (classCount f c:ℤ))=(nativeProfile d tau).counts:=by
@@ -250,5 +231,4 @@ theorem counts_native6430 {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q}
     (regLe.trans (le_of_eq a₂.symm)) ((congrArg (fun n:ℕ=> n - (regular f).card) a₂).trans exc)
     (c₀.trans a₀.symm) (cOne.trans (congrArg₂ Nat.sub a₁.symm fin)) (c₂.trans fin) c₃
     (c₄.trans exc) (c₅.trans a₃.symm)
-
 end ProximityPrize.SubmissionBinaryLower.B6445Fast49

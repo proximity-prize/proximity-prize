@@ -7,50 +7,24 @@ import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import Mathlib.Tactic
 set_option Elab.async false
-
--- merged module Binary6407Hybrid1
 section Merged_Binary6407Hybrid1
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     (q₀ d:ℕ) (hq₀:q₀=1∨q₀=2) (hRyz:WtLE 0 q₀ 1 d R)
     (u₀ u₁:Idx→Fld) (Vs:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset Idx)
@@ -60,12 +34,12 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     (hmatch: ∀ z∈Vs, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
     (hbad: ∀ z∈Vs,BadOn6407 u₀ u₁ (Az z))
     (m_j B_j H_j count_j:ℕ)
-    (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1864120 815543 1245869 m_j B_j H_j)
-    (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1864120 815543 1245869 B_j H_j≤count_j)
-    (hB_j:B_j≤2*815543+1)
-    (hlight:233032≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-              (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤233031):
-    Vs.card≤233032*d+count_j:=by
+    (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1863152 814575 1244821 m_j B_j H_j)
+    (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1863152 814575 1244821 B_j H_j≤count_j)
+    (hB_j:B_j≤2*814575+1)
+    (hlight:234000≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+              (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤233999):
+    Vs.card≤234000*d+count_j:=by
   classical
   have h1d:yzd R 1≤d:=by
     unfold P64Caps.YZ.yzSupportDegree
@@ -105,12 +79,12 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
       exact (card_filter_not_mem_le_of_full BinaryIRSProfile.domain (linePow u₀ u₁ q₀) hirr hpos i
         hfull Vs P Az hcurve (fun z hz h=> (hmatch z hz i).mpr (by rwa [eval_linePow] at h))).trans h1d
     have hfilt:(Vs.filter fun z=> Λs ⊆ Az z).card≤count_j:=by
-      have hn':(Finset.univ \ Λs).card=1864120:=by
+      have hn':(Finset.univ \ Λs).card=1863152:=by
         rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,
           BinaryIRSProfile.card_index,hΛcard]
       rcases hq₀ with rfl | rfl
       · have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-          1864120 815543 1245869 m_j B_j H_j hn' (by norm_num [wY,hΛcard]) (by norm_num [A,hΛcard])
+          1863152 814575 1244821 m_j B_j H_j hn' (by norm_num [wY,hΛcard]) (by norm_num [A,hΛcard])
           hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs P Az hP hcard
           (fun z hz i hi=> by simpa using (hmatch z hz i).mp hi) hbad
         exact_mod_cast hsh.trans hcnt
@@ -128,7 +102,7 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
           obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hw
           exact ⟨by simpa [sq,hsqrt_sq] using hz,by simp [sq,sqrtF_sq]⟩
         have hsh:=P64Shorten.card_filter_subset_le BinaryIRSProfile.domain u₀ u₁ Λs wY A
-          1864120 815543 1245869 m_j B_j H_j hn' (by norm_num [wY,hΛcard]) (by norm_num [A,hΛcard])
+          1863152 814575 1244821 m_j B_j H_j hn' (by norm_num [wY,hΛcard]) (by norm_num [A,hΛcard])
           hcert (by norm_num) (by norm_num) (by norm_num) hB_j Vs' P' Az'
           (fun w hw=> hP _ (hmem_sq w hw).1)
           (fun w hw=> hcard _ (hmem_sq w hw).1)
@@ -153,8 +127,8 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
       _≤(∑ i∈Λs,(Vs.filter fun z=> i ∉ Az z).card)+count_j:=
             Nat.add_le_add Finset.card_biUnion_le hfilt
       _≤(∑ _i∈Λs,d)+count_j:=Nat.add_le_add_right (Finset.sum_le_sum hline) _
-      _=233032*d+count_j:=by rw [Finset.sum_const,smul_eq_mul,hΛcard]
-  · -- Few lines: |lam| ≤ 233031 ⇒ |Az z \ lam| ≥ A - 233031 = 1245870, total ≤ N * d ⇒ |Vs| ≤ 2 * d
+      _=234000*d+count_j:=by rw [Finset.sum_const,smul_eq_mul,hΛcard]
+  · -- Few lines: |lam| ≤ 233999 ⇒ |Az z \ lam| ≥ A - 233999 = 1244822, total ≤ N * d ⇒ |Vs| ≤ 2 * d
     have hO:=sum_card_sdiff_le_of_degree BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R hirr.ne_zero d
       (fun i=> lineEval_degree R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) q₀ d hRyz
         (linePow_natDegree_le u₀ u₁ q₀ i))
@@ -162,13 +136,13 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     have hcompl:(Finset.univ \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤N:=by
       have:Fintype.card Idx=N:=BinaryIRSProfile.card_index
       rw [← this];exact Finset.card_le_univ _
-    have hlow: ∀ z∈Vs,1245870≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+    have hlow: ∀ z∈Vs,1244822≤(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
       intro z hz
       have h1:=Finset.le_card_sdiff (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R) (Az z)
       have h2:=hcard z hz
       dsimp only [A] at h2
       omega
-    have hsum:Vs.card*1245870 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
+    have hsum:Vs.card*1244822 ≤ ∑ z∈Vs,(Az z \ lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card:=by
       rw [← smul_eq_mul, ← Finset.sum_const]
       exact Finset.sum_le_sum hlow
     have hN:N=2097152:=rfl
@@ -176,49 +150,23 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     nlinarith only [hO,hsum,hN,this]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid1
-
--- merged module Binary6407Hybrid2
 section Merged_Binary6407Hybrid2
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
     (hh:h_top≤h) (h_top_pos:1≤h_top) (hΔ:0≤Δ) (hβ0_nn:0≤β₀)
     (hS₁:h*(A - β₀)≤S₁)
@@ -244,7 +192,6 @@ theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
     have hS1':16*D*(h*(A - β₀))≤16*D*S₁:=
       mul_le_mul_of_nonneg_left hS₁ (by positivity)
     nlinarith only [hid,hsq,h4,hC0eq,hS1']
-  -- Scale hP₀ by h² / h_top² using h_top ≤ h:
   have hht_pos:0 < h_top:=by omega
   have hh_pos:0 < h:=by omega
   have hscale1:h_top*h≤h^2:=by nlinarith
@@ -272,7 +219,6 @@ theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
   have hfin:64*D*(2*h*w - h^2*D - S₂)≤64*D*(P₀*h^2+2*Δ*h):=by
     nlinarith only [hstep1,hP0_h]
   exact le_of_mul_le_mul_left hfin (by positivity)
-
 lemma count_slack_gen (h J c m q_aux slack:ℕ) (hqpos:0 < q_aux)
     (hJc:J*c≤q_aux*(slack*h^2))
     (hcrit:q_aux*m≤(q_aux+J)*c):m≤c+slack*h^2:=by
@@ -282,49 +228,23 @@ lemma count_slack_gen (h J c m q_aux slack:ℕ) (hqpos:0 < q_aux)
   nlinarith only [hcrit,hJc,hm',hqpos]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid2
-
--- merged module Binary6407Hybrid3
 section Merged_Binary6407Hybrid3
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     {Vs:Finset Fld} {P:Fld→Fld[X]} {Az:Fld→Finset Idx}
@@ -366,7 +286,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
   obtain ⟨Ψ₀,hΨ₀0,hvan₀,hcaps₀⟩:=P64GS.exists_interpolant_gen hcard_gs BinaryIRSProfile.domain u₀ u₁
   change ∀ j a,((Ψ₀.coeff j).coeff a)≠0 →
     j < J+1∧a+wY*j < W+1∧((Ψ₀.coeff j).coeff a).natDegree+j < q_aux+J at hcaps₀
-  -- Define Ψ = Ψ₀ (for q₀ = 1) or Ψ = paramSquare Ψ₀ (for q₀ = 2)!
   let Ψ:Tri:=if q₀=1 then Ψ₀ else paramSquare Ψ₀
   have hexp_inj:Function.Injective ((Polynomial.expand Fld 2).toRingHom:Fld[X]→Fld[X]):=
     Polynomial.expand_injective (by norm_num)
@@ -437,7 +356,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
       · rw [Polynomial.natDegree_expand]
         have:=(hcaps₀ j a h0).2.2
         omega
-  -- Cofactor Ψ = R^a * Ψ'
   obtain ⟨a,Ψ',hndvd,hΨeq⟩:=WfDvdMonoid.max_power_factor (α:=Tri) hΨ0 hirr
   have hRa:R^a≠0:=pow_ne_zero a hR0
   have hΨ'0:Ψ'≠0:=by rintro rfl;exact hΨ0 (by rw [hΨeq,mul_zero])
@@ -453,7 +371,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     have:Ψ.natDegree=(R^a).natDegree+Ψ'.natDegree:=by rw [hΨeq,natDegree_mul hRa hΨ'0]
     omega
   have hyz': ∀ j a_idx,((Ψ'.coeff j).coeff a_idx).natDegree≤q₀*(q_aux+J - 1):=by
-    -- Use yzSupportDegree Ψ 0 (pure Z-degree) which is additive over products!
     have hΨ0cap:yzd Ψ 0≤q₀*(q_aux+J - 1):=by
       unfold P64Caps.YZ.yzSupportDegree
       apply Finset.sup_le
@@ -471,7 +388,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     · have h1:=Polynomial.Bivariate.coeff_natDegree_le_degreeX (Ψ'.coeff j) a_idx
       have h2:=P64Caps.YZ.coeffWeight_le_of_ne Ψ' 0 j hj
       omega
-  -- Every z ∈ Vs kills Ψ'!
   have hkill: ∀ z∈Vs,triEval Ψ' z (P z)=0:=by
     intro z hz
     by_contra hne
@@ -519,49 +435,23 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     _≤J*yzd R 1+R.natDegree*(q₀*(q_aux+J - 1)):=by gcongr
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid3
-
--- merged module Binary6407Hybrid4
 section Merged_Binary6407Hybrid4
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem tight_single_line_missing (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -605,7 +495,6 @@ theorem tight_single_line_missing (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegr
     rw [he]
     have ht:=mul_le_mul_of_nonneg_right (hτ z hz) (show 0≤(μ:ℤ)^2 by positivity)
     push_cast;nlinarith only [ht]
-
 theorem tight_single_line_matched (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -670,7 +559,6 @@ theorem tight_single_line_matched (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegr
     have ht:=mul_le_mul_of_nonneg_right (hτ z hz)
       (show 0≤((h - μ:ℕ):ℤ)^2 by positivity)
     push_cast;nlinarith only [ht]
-
 theorem tight_weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -722,49 +610,23 @@ theorem tight_weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
         change 2097152*_=_;dsimp only [N];ring
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid4
-
--- merged module Binary6407Hybrid5
 section Merged_Binary6407Hybrid5
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem mass_lower_frob_exact (h w Nz Δ P₀ M₀ N_eff:ℕ) (μ:Idx→ℕ) (Aset:Finset Idx)
     (hμh: ∀ i,μ i≤h) (hμ: ∀ i∈Aset,1≤μ i)
     (hcard:A≤Aset.card)
@@ -827,49 +689,23 @@ theorem mass_lower_frob_exact (h w Nz Δ P₀ M₀ N_eff:ℕ) (μ:Idx→ℕ) (As
   exact_mod_cast hgoal
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid5
-
--- merged module Binary6407Hybrid6
 section Merged_Binary6407Hybrid6
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem tight_c7_separable (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (w q d Δ P₀ M₀ N_eff:ℕ) (hq:0 < q)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -973,49 +809,23 @@ theorem tight_c7_separable (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   nlinarith only [hScard,hgood,hmissing,hdead]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid6
-
--- merged module Binary6407Hybrid7
 section Merged_Binary6407Hybrid7
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem c6_separable_general (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (w q d Δ N_eff β:ℕ) (hq:0 < q)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1175,49 +985,23 @@ theorem c6_separable_general (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   · rw [Finset.not_nonempty_iff_eq_empty.mp hS];simp
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid7
-
--- merged module Binary6407Hybrid8
 section Merged_Binary6407Hybrid8
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem card_le_of_factor_frob_c7
     (u₀ u₁:Idx→Fld) (q₀ h_orig h₀ d Δ P₀ M₀ N_eff:ℕ)
     (hq₀:1≤q₀) (hh₀:1≤h₀) (hM0pos:0 < M₀)
@@ -1345,25 +1129,10 @@ theorem card_le_of_factor_frob_c7
               normalDefect T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)) (A' t) (wd T wY) wY≤N_eff:=by
             intro t ht
             have htS:=hSq t ht
-            -- Compare w_T - ∑ μ_T vs w_R - ∑ μ_R (exact factor of 2!):
             let sT:ℤ:= ∑ i∈A' t,(lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i):ℤ)
             let sR:ℤ:= ∑ i∈Aset (t^2),(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)
             have hs_eq:sR=2*sT:=by
               dsimp [sR,sT,A'];simp_rw [hm,Nat.cast_mul,Nat.cast_ofNat];rw [← Finset.mul_sum]
-            -- Express normalDefect via ∑ (μ_i - 1) ≤ ∑ μ_i - |A| (or exact if μ_i ≥ 1; wait: use raw def!)
-            -- Even simpler: normalDefect T = w_T - wY - ∑_{A'} (μ_T - 1).
-            -- If w_T ≤ ∑_{A'} (μ_T - 1) + |A'|, i.e., if w_T - ∑ (μ_T - 1) ≤ |A'|, left branch holds!
-            -- Notice for ANY m : ℕ: 2 * (m - 1 : ℕ) ≤ (2 * m - 1 : ℕ) AND (2 * m - 1 : ℕ) ≤ 2 * (m - 1 : ℕ) + 1!
-            -- Wait: if μ_T i = 0, then μ_R i = 0, so (μ_T - 1) = 0 and (μ_R - 1) = 0!
-            -- If μ_T i ≥ 1, then (μ_R i - 1) = 2 * μ_T i - 1 = 2 * (μ_T i - 1) + 1!
-            -- Let S_pos = ∑_{i ∈ A'} (if μ_T i ≥ 1 then 1 else 0) ≤ |A'|!
-            -- Then ∑ (μ_R - 1) = 2 * ∑ (μ_T - 1) + S_pos!
-            -- Hence w_R - ∑ (μ_R - 1) = 2 * (w_T - ∑ (μ_T - 1)) - S_pos!
-            -- Case A: w_T - ∑ (μ_T - 1) ≤ |A'| ⇒ normalDefect T ≤ |A'| - wY (left branch!)
-            -- Case B: w_T - ∑ (μ_T - 1) > |A'| ≥ S_pos ⇒
-            --   w_R - ∑ (μ_R - 1) = 2 * (w_T - ∑ (μ_T - 1)) - S_pos ≥ w_T - ∑ (μ_T - 1)
-            --   ⇒ normalDefect T ≤ normalDefect R! And if normalDefect R ≤ |A'| - wY, contradiction with Case B;
-            --   else normalDefect R ≤ N_eff ⇒ normalDefect T ≤ N_eff (right branch!)!
             let sumT:ℤ:= ∑ i∈A' t,((lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i) - 1:ℕ):ℤ)
             let sumR:ℤ:= ∑ i∈A' t,((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) - 1:ℕ):ℤ)
             have hsum_rel:sumR≤2*sumT+(A' t).card:=by
@@ -1431,49 +1200,23 @@ theorem card_le_of_factor_frob_c7
         nlinarith only [hdiv,hCd_c7,hCh_c7,hRle_q,hd_nn,hh_nn]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid8
-
--- merged module Binary6407Hybrid9
 section Merged_Binary6407Hybrid9
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem card_le_of_factor_frob_c6
     (u₀ u₁:Idx→Fld) (q₀ h_orig h₀ d Δ N_eff:ℕ)
     (hq₀:1≤q₀) (hh₀:1≤h₀)
@@ -1646,49 +1389,23 @@ theorem card_le_of_factor_frob_c6
         nlinarith only [hdiv,hCd_c6,hCh_c6,hRle_q,hd_nn,hh_nn]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid9
-
--- merged module Binary6407Hybrid10
 section Merged_Binary6407Hybrid10
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 lemma card_caseY0_le (Φ:Tri) (hΦ:Φ≠0) (H:ℕ)
     (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree≤H) (S:Finset Fld):
     (caseY0 Φ S).card≤H:=by
@@ -1707,7 +1424,6 @@ lemma card_caseY0_le (Φ:Tri) (hΦ:Φ≠0) (H:ℕ)
     _≤((Φ.coeff j).coeff a).roots.card:=Multiset.toFinset_card_le _
     _≤((Φ.coeff j).coeff a).natDegree:=card_roots' _
     _≤H:=hH j a
-
 lemma wtLE_of_yzSupportDegree (R:Tri) (q₀:ℕ):WtLE 0 q₀ 1 (yzd R q₀) R:=by
   intro a b l hl
   have hb0:R.coeff b≠0:=fun h=> hl (by simp [c3,h])
@@ -1719,49 +1435,23 @@ lemma wtLE_of_yzSupportDegree (R:Tri) (q₀:ℕ):WtLE 0 q₀ 1 (yzd R q₀) R:=b
   omega
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid10
-
--- merged module Binary6407Hybrid11
 section Merged_Binary6407Hybrid11
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem cofactor_defect_of_single_factor
     (Φ R:Tri) (hΦ:Φ≠0) (hR:R∈factors Φ) (q₀:ℕ) (u₀ u₁:Idx→Fld)
     (m Δ_max:ℕ) (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset Idx)
@@ -1835,49 +1525,23 @@ theorem cofactor_defect_of_single_factor
   nlinarith only [hterm,haZ1,hΔnn]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid11
-
--- merged module Binary6407Hybrid12
 section Merged_Binary6407Hybrid12
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478901`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `4 d + 2 q h + 2` (saving 60% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
 theorem hybrid_p64_card_le
     (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     (Φ:Tri) (B H W_Φ m Δ_max:ℕ)
@@ -1895,12 +1559,10 @@ theorem hybrid_p64_card_le
     (hΦgap: ∀ z∈S,
       (wd Φ wY:ℤ) - (∑ i∈Az z,(lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
         (2*m:ℤ)*((Az z).card - (A:ℤ))≤Δ_max)
-    -- Shortening Johnson cert at A = 1478901 (λ* = 233032)
     (m_j B_j H_j count_j:ℕ)
-    (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1864120 815543 1245869 m_j B_j H_j)
-    (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1864120 815543 1245869 B_j H_j≤count_j)
-    (hB_j:B_j≤2*815543+1)
-    -- Hybrid P64 tuning parameters (checked by norm_num / exact arithmetic!)
+    (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1863152 814575 1244821 m_j B_j H_j)
+    (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1863152 814575 1244821 B_j H_j≤count_j)
+    (hB_j:B_j≤2*814575+1)
     (h₀ q_aux slack P₀ M₀ N_eff:ℕ)
     (hh₀:1≤h₀) (hq_aux:1≤q_aux) (hM0pos:0 < M₀)
     (hB_mul:B≤2*m*(h₀+1))
@@ -1956,7 +1618,6 @@ theorem hybrid_p64_card_le
     exact (P64Resultant.card_casePair_le Φ hΦ wY hF' S P).trans
       (Nat.mul_le_mul hB hΦ_yz1)
   let M_B:ℕ:=max (4*W_Φ/wY) (4*B)
-  -- Per-factor bound for every R ∈ factors Φ!
   have hfac: ∀ R∈factors Φ,
       ((caseSingle Φ S P R).card:ℚ) ≤
         C_per_d*(yzd R q₀:ℚ)+(M_B:ℚ)*(yzd R q₀:ℚ)+C_per_h*(R.natDegree:ℚ):=by
@@ -2018,14 +1679,13 @@ theorem hybrid_p64_card_le
           show (0:ℚ)≤(M_B:ℚ)*(yzd R q₀:ℚ) by positivity]
     · -- High-degree factor: R.natDegree ≥ h₀ + 1!
       have hbig:h₀+1≤R.natDegree:=by omega
-      -- First check afLight (Section 2):
-      by_cases hlight:233032≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
-          (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤233031
+      by_cases hlight:234000≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
+          (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤233999
       · have hl:=fullLines_subset_eq hirr hRpos q₀ (yzd R q₀) hq₀ hRyz u₀ u₁ Vs P Az
           (fun z hz=> hP z (hVsS z hz)) hVsR (fun z hz=> hcard z (hVsS z hz))
           (fun z hz=> hmatch z (hVsS z hz)) (fun z hz=> hbad z (hVsS z hz))
           m_j B_j H_j count_j hcert hcnt hB_j hlight
-        have hlQ:(Vs.card:ℚ)≤233032*(yzd R q₀:ℚ)+(count_j:ℚ):=by exact_mod_cast hl
+        have hlQ:(Vs.card:ℚ)≤234000*(yzd R q₀:ℚ)+(count_j:ℚ):=by exact_mod_cast hl
         have hcnt_le:(count_j:ℚ)≤C_per_h*(R.natDegree:ℚ):=by
           have h1:((h₀+1:ℕ):ℚ)≤(R.natDegree:ℚ):=by exact_mod_cast hbig
           have hpos:(0:ℚ) < ((h₀+1:ℕ):ℚ):=by positivity
@@ -2033,14 +1693,13 @@ theorem hybrid_p64_card_le
           have hCh_nn:(0:ℚ)≤C_per_h:=le_trans (by positivity) hCh_light
           nlinarith only [h1,h2,hCh_nn]
         have:(0:ℚ)≤(M_B:ℚ)*(yzd R q₀:ℚ):=by positivity
-        have shortPrice:(233032:ℚ)≤C_per_d:=
-          le_trans (by decide:(233032:ℚ)≤(N:ℚ))
+        have shortPrice:(234000:ℚ)≤C_per_d:=
+          le_trans (by decide:(234000:ℚ)≤(N:ℚ))
             ((le_add_of_nonneg_left (by positivity)).trans hCd_c7)
         nlinarith only [hlQ,shortPrice,hcnt_le,this,show (0:ℚ)≤(yzd R q₀:ℚ) by positivity]
       · push_neg at hlight
         have hfull_lt:(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card < A:=
           lt_of_lt_of_le hlight.1 (by norm_num [A])
-        -- Prove cofactor defect bound for every z ∈ Vs!
         have hdef_R: ∀ z∈Vs,
             ((wd R wY:ℤ) - ∑ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
               ((Az z).card - (A:ℤ))≤Δ_max:=
@@ -2058,8 +1717,6 @@ theorem hybrid_p64_card_le
             normalDefect R BinaryIRSProfile.domain (linePow u₀ u₁ q₀) (Az z) (wd R wY) wY≤N_eff:=by
           intro z hz
           right
-          -- normalDefect = w - wY - ∑ (μ - 1) ≤ w - wY - (∑ μ - |A_z|) = (w - ∑ μ) + (|A_z| - wY)
-          -- = (A - wY) + (w - ∑ μ) + (|A_z| - A) ≤ (A - wY) + Δ_max = N_eff!
           have hsum_ge: ∑ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ) - (Az z).card ≤
               ∑ i∈Az z,((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) - 1:ℕ):ℤ):=by
             have hpt: ∀ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ) - 1 ≤
@@ -2072,7 +1729,6 @@ theorem hybrid_p64_card_le
           linarith only [hsum_ge,hd0,hNeff]
         have hFR:2*R.natDegree*wd R wY < Fintype.card Fld:=
           (Nat.mul_le_mul (Nat.mul_le_mul_left 2 hRleB) hRw_le).trans_lt hFΦ
-        -- Split on positive bias vs low bias!
         by_cases hbias:10000*R.natDegree ≤
             R.natDegree*A - ∑ i,lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i)
         · -- Positive bias C6 with Frobenius descent & ArkLib cutoff!
@@ -2178,7 +1834,6 @@ theorem hybrid_p64_card_le
             have h4le:(4*R.natDegree:ℚ)≤(M_B:ℚ):=by
               exact_mod_cast (Nat.mul_le_mul_left 4 hRleB).trans (le_max_right _ _)
             nlinarith only [hc7,h4le,show (0:ℚ)≤(yzd R q₀:ℚ) by positivity]
-  -- Sum over all normalized factors of Φ!
   have hsum_d: ∑ R∈factors Φ,yzd R q₀≤H+q₀*B:=
     (sum_yz_le Φ hΦ q₀).trans hΦ_yz
   have hsum_h: ∑ R∈factors Φ,R.natDegree≤B:=(sum_natDegree_le Φ hΦ).trans hB
@@ -2207,5 +1862,4 @@ theorem hybrid_p64_card_le
   nlinarith only [hcovQ,hY0Q,hpairQ,hsum_fac,hM_B_cast]
 end B6407HybridP64
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Hybrid12

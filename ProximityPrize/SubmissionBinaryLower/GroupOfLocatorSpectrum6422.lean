@@ -1031,7 +1031,7 @@ variable {S : Source F} {P D : ℕ} {h l p : F[X]} [CharP F 2]
 
 omit [CharP F 2] in
 theorem normalize (f : Frame S P D h l p) (e0 : S.e.natDegree=0) :
-    ∃ q : F[X], q.natDegree≤ p.natDegree ∧
+    ∃ q : F[X], q.natDegree≤ p.natDegree ∧ (Sparse p → Sparse q) ∧
       (h+q).natDegree=S.J.natDegree ∧ (l+q^P).natDegree=S.U.natDegree ∧
       Universal S 1 (h+q) ∧ Universal S 1 (l+q^P) := by
   obtain ⟨z,hz⟩ := natDegree_eq_zero.mp e0
@@ -1051,8 +1051,12 @@ theorem normalize (f : Frame S P D h l p) (e0 : S.e.natDegree=0) :
     apply ((isUnit_iff_ne_zero.mpr tn).map ((eval₂RingHom σ (x+y)).comp C)).mul_right_inj.mp
     rw [mul_zero]
     exact z
-  refine ⟨q,natDegree_C_mul_le _ _,by rw [←aa,natDegree_C_mul zn],
+  refine ⟨q,natDegree_C_mul_le _ _,?_,by rw [←aa,natDegree_C_mul zn],
     by rw [←bb,natDegree_C_mul (pow_ne_zero _ zn)],zero zn aa ?_,zero (pow_ne_zero _ zn) bb ?_⟩
+  · intro sp i hi nz
+    unfold q at nz
+    rw [coeff_C_mul] at nz
+    exact sp i hi (right_ne_zero_of_mul nz)
   · intro R _ _ σ x y nil hJ hU he
     rw [pow_one] at nil
     rw [nil,add_zero]
@@ -1072,7 +1076,7 @@ def labels (a b : ℕ) (lo hi : List BF64) : Fin (a+1) ⊕ Fin (b+1) → List BF
 
 theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
     (a b k m s j : ℕ) (f : Frame S (2^j) D (linear η hi) (linear η lo) p)
-    (e0 : S.e.natDegree=0) (dp : p.natDegree≤2)
+    (e0 : S.e.natDegree=0) (dp : Sparse p)
     (small : 2^b*p.natDegree < 2^s)
     (top1 : 2^a*S.U.natDegree ≤ 2^(k+m)) (top2 : 2^b*S.J.natDegree ≤ 2^(k+m))
     (dim : m < (a+1)+(b+1))
@@ -1080,13 +1084,13 @@ theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
     (len : ∀ i,s+(w i).length ≤ j)
     (inv : ∀ i t,dot s (w i) (labels a b lo hi t) = if i=t then 1 else 0) :
     Cut S (2^k) := by
-  obtain ⟨q,dq,dv,du,zv,zu⟩ := normalize f e0
+  obtain ⟨q,dq,sp,dv,du,zv,zu⟩ := normalize f e0
   let u := linear η lo + q^(2^j)
   let v := linear η hi + q
   apply sparse_cut S (orbit a b u v) k m
   · rintro (i|i)
-    · exact ((sparse_linear η lo).add ((sparse_small (dq.trans dp)).twist j)).twist _
-    · exact ((sparse_linear η hi).add (sparse_small (dq.trans dp))).twist _
+    · exact ((sparse_linear η lo).add ((sp dp).twist j)).twist _
+    · exact ((sparse_linear η hi).add (sp dp)).twist _
   · rintro (i|i)
     · change (u^(2^i.val)).natDegree ≤ _
       rw [natDegree_pow,show u.natDegree=S.U.natDegree from du]

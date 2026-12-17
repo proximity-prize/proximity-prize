@@ -6,17 +6,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrder
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallCredit6435
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -25,15 +21,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : Ndom≠0 := fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem node_source_order (x : L) (γ : K) (γn : γ≠0) (d source G₀ : K[X])
     (sep : source.Separable) (Gn : G₀≠0)
     (loc : Ndom*d^4=(C γ)^4*source+G₀^4) (node : ord x (ext (planeMap Ndom))=1) :
@@ -64,7 +57,6 @@ private theorem node_source_order (x : L) (γ : K) (γn : γ≠0) (d source G₀
     omega
   · have yp : yy≠0 := fun e => pow_ne_zero 4 z (by rw [e,mul_zero,zero_add] at h; exact h.symm)
     rw [rootMultiplicity_eq_zero yp,rootMultiplicity_eq_zero z,Nat.cast_zero,if_neg (by decide)]
-
 private theorem slope_eval_shifted {D : KerD45Data} (s : KerD45Syzygy D) (y : K) :
     let v := planeValue s+planeMap (C y)
     (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
@@ -72,7 +64,6 @@ private theorem slope_eval_shifted {D : KerD45Data} (s : KerD45Syzygy D) (y : K)
   rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
-
 private theorem coprime_orders (x : L) (p q : K[X]) (pn : p≠0) (qn : q≠0)
     (h : IsCoprime p q) : ord x (ext (planeMap p))=0 ∨ ord x (ext (planeMap q))=0 := by
   rw [extended_polynomial_order,extended_polynomial_order]
@@ -86,14 +77,12 @@ private theorem coprime_orders (x : L) (p q : K[X]) (pn : p≠0) (qn : q≠0)
   simp only [Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
     eval_mul,eval_one,pr,qr,mul_zero,add_zero] at eq
   exact zero_ne_one eq
-
 private theorem source_coprime_den {F : Type*} [Field F] (c n d : F[X])
     (cop : IsCoprime n d) : IsCoprime (alphaY c n d) d := by
   obtain ⟨u,v,h⟩ : IsCoprime (n^4) d := cop.pow_left
   refine ⟨u,v-u*d^3*(Polynomial.X+c^2*Polynomial.X^2),?_⟩
   unfold alphaY
   linear_combination h
-
 private theorem left_of_three_terms (x : L) {a b c v : G}
     (an : a≠0) (bn : b≠0) (cn : c≠0)
     (eq : v=a+b+c) (n : ℤ) (vv : v=0 ∨ n≤ ord x v) :
@@ -108,13 +97,9 @@ private theorem left_of_three_terms (x : L) {a b c v : G}
       · exact Or.inl h
       · exact Or.inr (min_le_ord_add x bn cn h))
   rwa [←same] at tot
-
 private theorem cast_small_power (H : ℕ) (h : H=1 ∨ H=2 ∨ H=4) :
     (H:ℤ)=1 ∨ (H:ℤ)=2 ∨ (H:ℤ)=4 := by
   rcases h with rfl|rfl|rfl <;> decide
-
-/-- Actual per-place terminal estimate at reduced powers one, two, and
-four, with the local derivative weight represented by the reduced numerator. -/
 theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -124,7 +109,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -366,5 +351,4 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     (A.cross_order_nonnegative bn x Pn)
   dsimp only at res ⊢
   linarith only [res]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

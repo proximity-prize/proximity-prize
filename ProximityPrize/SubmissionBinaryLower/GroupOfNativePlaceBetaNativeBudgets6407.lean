@@ -8,35 +8,28 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407P0Profile B6407ExteriorNative
 open B6407ScaledShearPullback B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 5000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "ι" => (algebraMap K L)
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative
 open B6407ExteriorHasse B6407TerminalResultant B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 2300000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -45,7 +38,6 @@ local notation "E" => FractionRing K[X]
 local notation "F" => FractionRing L[X]
 local notation "embedK" => (algebraMap K L)
 local notation "J" => (algebraMap L[X] F)
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407HighThreeProfile
@@ -53,15 +45,12 @@ open B6407OrderOneProfile B6407TerminalResultant B6407P0Profile B6407ScaledShear
 open B6401ContactKerD
 open B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5200
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 theorem slope_fibre_zero_iff_of_positive {D:KerD45Data} (i:I) (pos:1≤ D.k i) (small:D.k i≤4):
     let x:=BinaryIRSProfile.domain i
     D.f1.map (evalRingHom x)=0↔(D.gj 2).eval x=0∧(D.gj 1).eval x=0:=by
@@ -95,13 +84,10 @@ theorem slope_fibre_zero_iff_of_positive {D:KerD45Data} (i:I) (pos:1≤ D.k i) (
     rw [D.f1_eq_sum,Fin.sum_univ_three]
     simp [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X,
       Polynomial.map_C,Polynomial.coe_evalRingHom,az,bz,e]
-
 noncomputable def nativeFiniteOneSites (D:KerD45Data):Finset I:=
   Finset.univ.filter (fun i=> D.k i=1∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0)
-
 noncomputable def nativeExceptionalTwoSites (D:KerD45Data):Finset I:=
   Finset.univ.filter (fun i=> D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0)
-
 theorem nativeExceptionalTwoSites_fibre (D:KerD45Data):nativeExceptionalTwoSites D=
     Finset.univ.filter (fun i=> D.k i=2∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0):=by
   ext i
@@ -112,30 +98,22 @@ theorem nativeExceptionalTwoSites_fibre (D:KerD45Data):nativeExceptionalTwoSites
     exact ⟨two,(slope_fibre_zero_iff_of_positive (D:=D) i (by omega) (by omega)).mpr ⟨a,b⟩⟩
   · rintro ⟨two,fibre⟩
     exact ⟨two,((slope_fibre_zero_iff_of_positive (D:=D) i (by omega) (by omega)).mp fibre).1⟩
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative
 open B6407HighThreeProfile B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 1900000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation (priority := high) "X" => Polynomial.X
 local notation "J" => (algebraMap L[X] (FractionRing L[X]))
-
 noncomputable def nativeDomainEmbedding:I ↪ L:=⟨fun i=> jK (BinaryIRSProfile.domain i),
   (jK).injective.comp BinaryIRSProfile.domain.injective⟩
-
-/-- Exact geometric source-root partition for the native beta numerator and
-its squarefree source. An original source root is exactly an original root
-of the numerator, while exterior source roots are disjoint from it. -/
 theorem native_beta_source_root_partition {D:KerD45Data} {S:KerD45Syzygy D}
     {p q r:K[X]} (data:NativeFlatBetaData S p q r):
     let dom:=(Finset.univ:Finset I).map nativeDomainEmbedding
@@ -198,7 +176,6 @@ theorem native_beta_source_root_partition {D:KerD45Data} {S:KerD45Syzygy D}
     rw [sum_multiplicities_eq_degree d dr Finset.Subset.rfl]
     exact natDegree_map_eq_of_injective (jK).injective _
   exact ⟨c,inter,apart,deg⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

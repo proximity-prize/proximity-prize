@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AlphaSmall46
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open AlphaTerminalLog6430 B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -11,7 +9,6 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
-
 private theorem su47 {i b v k r e w g a charge : ℤ}
     (st : AstraLog6430.Site i b v k r e w)
     (an : 0 ≤ a) (gn : 0 ≤ g)
@@ -50,7 +47,6 @@ private theorem su47 {i b v k r e w g a charge : ℤ}
       have wo : 0 ≤ w := by omega
       have wu : w ≤ 17 := by omega
       rcases hg with h|h|h <;> interval_cases r <;> first | omega | interval_cases i <;> first | omega | interval_cases w <;> omega
-
 private theorem s47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (b : ℤ)
@@ -134,7 +130,6 @@ private theorem s47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have det := pr.det_eq
   dsimp only [r,w,c] at id loss h
   omega
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -142,18 +137,14 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => algebraMap K L
 local notation "ext" => (extend jK)
-
 private theorem nz47 (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private noncomputable def supportSmall47 (u : G) : Finset L :=
   (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-
 private theorem sum_extended47 (u : E) (un : u≠0) (sites : Finset L) (h : supportSmall47 (ext u)⊆sites) :
     (∑ x∈sites,ord x (ext u))=spatialDegree u := by
   rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
 theorem native_alpha_small_power_degree47 {D : KerD45Data} {s : KerD45Syzygy D}    {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0) (r : K[X])
@@ -162,14 +153,13 @@ theorem native_alpha_small_power_degree47 {D : KerD45Data} {s : KerD45Syzygy D} 
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (normal : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     (data : A.TerminalData B r) (input : NativeInputs A r)
     (j : ℕ) (js : j≤2) (a e : K[X]) (an : a≠0) (en : e≠0) (df : (a*e).derivative≠0)
     (gd : A.secondG B=a^(2^j)) (ed : B.den=e^(2^j)) :
-
     32*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
        spatialDegree (planeMap q*nativeShiftedQuotient s q r)) +
       12*spatialDegree A.P+16*spatialDegree A.layer.next+
@@ -246,7 +236,6 @@ theorem native_alpha_small_power_degree47 {D : KerD45Data} {s : KerD45Syzygy D} 
     simpa only [extended_polynomial_order, terminalDerivativeCharge, ← Finset.mul_sum, mul_assoc] using ep
   rw [Finset.sum_sub_distrib] at em
   have low := sum_allowance_le D sites
-
   have on : rationalOdd (nativeBetaCoefficient D)≠0 := by
     rw [A.layer.odd_eq]
     exact mul_ne_zero A.layer.next_ne (pow_ne_zero _ (nz47 _ A.layer.den_ne))
@@ -254,5 +243,4 @@ theorem native_alpha_small_power_degree47 {D : KerD45Data} {s : KerD45Syzygy D} 
     native_nonsquare_q_degree bn q qn q2 width on]
   dsimp only [u,k,f₂] at sum
   linarith only [sum,low,em]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

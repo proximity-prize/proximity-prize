@@ -1,17 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 set_option Elab.async false
-
--- merged module GradedTailDimension6407
 section Merged_GradedTailDimension6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailDimension
-
 open B6401QuotInterp
 set_option autoImplicit false
-
-/-- Count a tail constraint by adding free multiplier columns. Injective
-multiplication rules out a nonzero kernel vector with zero source. -/
 theorem exists_source_with_multipliers {K I J B:Type*} [Field K] [Fintype I] [Fintype J] [Fintype B]
     (source:(I→ K)→ₗ[K](J→ K)) (multipliers:(B→ K)→ₗ[K](J→ K))
     (injective:Function.Injective multipliers)
@@ -43,28 +36,18 @@ theorem exists_source_with_multipliers {K I J B:Type*} [Field K] [Fintype I] [Fi
   cases i with
   | inl j=> exact congrFun zero j
   | inr b=> exact congrFun ze b
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailDimension
-
 end Merged_GradedTailDimension6407
-
--- merged module GradedTailBox6407
 section Merged_GradedTailBox6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailBox
-
 open Polynomial
 open scoped BigOperators
 set_option autoImplicit false
-
 variable {K:Type*} [Field K]
-
 def InBox (P:Polynomial K[X]) (D H:ℕ):Prop:=
   P.natDegree≤ D ∧ ∀ j,(P.coeff j).natDegree≤ H
-
 abbrev Box (D H:ℕ):=Fin (D+1) × Fin (H+1)
-
 theorem box_mul {P Q:Polynomial K[X]} {D H d h:ℕ}
     (p:InBox P D H) (q:InBox Q d h):InBox (P*Q) (D+d) (H+h):=by
   refine ⟨natDegree_mul_le.trans (Nat.add_le_add p.1 q.1),?_⟩
@@ -73,7 +56,6 @@ theorem box_mul {P Q:Polynomial K[X]} {D H d h:ℕ}
   apply natDegree_sum_le_of_forall_le
   intro i _
   exact natDegree_mul_le.trans (Nat.add_le_add (p.2 i.1) (q.2 i.2))
-
 theorem box_pow {P:Polynomial K[X]} {D H:ℕ} (p:InBox P D H) (e:ℕ):
     InBox (P^e) (e*D) (e*H):=by
   induction e with
@@ -84,10 +66,8 @@ theorem box_pow {P:Polynomial K[X]} {D H:ℕ} (p:InBox P D H) (e:ℕ):
     by_cases zj:j=0 <;> simp [coeff_one,zj]
   | succ e ih=>
     simpa only [pow_succ,Nat.succ_mul] using box_mul ih p
-
 noncomputable def decode {D H:ℕ} (v:Box D H→ K):Polynomial K[X]:=
   ∑ j:Fin (D+1),monomial j.val (∑ a:Fin (H+1),monomial a.val (v (j,a)))
-
 private theorem decode_coeff {D H:ℕ} (v:Box D H→ K) (j:Fin (D+1)) (a:Fin (H+1)):
     ((decode v).coeff j.val).coeff a.val=v (j,a):=by
   classical
@@ -103,7 +83,6 @@ private theorem decode_coeff {D H:ℕ} (v:Box D H→ K) (j:Fin (D+1)) (a:Fin (H+
     have h:i.val≠j.val:=fun e=> ne (Fin.ext e)
     simp [coeff_monomial,Finsupp.single_apply,h]
   · exact fun n=> (n (Finset.mem_univ _)).elim
-
 theorem decode_box {D H:ℕ} (v:Box D H→ K):InBox (decode v) D H:=by
   constructor
   · unfold decode
@@ -121,7 +100,6 @@ theorem decode_box {D H:ℕ} (v:Box D H→ K):InBox (decode v) D H:=by
       intro a _
       exact (natDegree_monomial_le _).trans (by have:=a.isLt;omega)
     · simp
-
 private theorem boxed_ext {D H:ℕ} {P Q:Polynomial K[X]}
     (p:InBox P D H) (q:InBox Q D H)
     (same: ∀ j:Fin (D+1),∀ a:Fin (H+1),(P.coeff j.val).coeff a.val=(Q.coeff j.val).coeff a.val):
@@ -135,13 +113,11 @@ private theorem boxed_ext {D H:ℕ} {P Q:Polynomial K[X]}
   by_cases h:H< a
   · rw [coeff_eq_zero_of_natDegree_lt ((p.2 j).trans_lt h),coeff_eq_zero_of_natDegree_lt ((q.2 j).trans_lt h)]
   exact same ⟨j,by omega⟩ ⟨a,by omega⟩
-
 theorem decode_injective (D H:ℕ):Function.Injective (decode (K:=K) (D:=D) (H:=H)):=by
   intro a b equal
   funext u
   rcases u with ⟨j,i⟩
   rw [←decode_coeff a j i,←decode_coeff b j i,equal]
-
 noncomputable def mulRows (T:Polynomial K[X]) (D H d h:ℕ):
     (Box D H→ K)→ₗ[K](Box (D+d) (H+h)→ K) where
   toFun v i:=((decode v*T).coeff i.1.val).coeff i.2.val
@@ -157,9 +133,6 @@ noncomputable def mulRows (T:Polynomial K[X]) (D H d h:ℕ):
       simp only [Pi.smul_apply,Finset.smul_sum,smul_monomial]
     funext i
     simp only [eq,smul_mul_assoc,Polynomial.coeff_smul,Pi.smul_apply,RingHom.id_apply]
-
-/-- Tail multiplication gives injective multiplier columns in the enlarged
-rectangle. -/
 theorem mulRows_injective (T:Polynomial K[X]) (D H d h:ℕ) (nz:T≠0) (cap:InBox T d h):
     Function.Injective (mulRows T D H d h):=by
   intro a b same
@@ -168,16 +141,12 @@ theorem mulRows_injective (T:Polynomial K[X]) (D H d h:ℕ) (nz:T≠0) (cap:InBo
   apply boxed_ext (box_mul (decode_box a) cap) (box_mul (decode_box b) cap)
   intro j i
   exact congrFun same (j,i)
-
-/-- Row count minus the number of free multiplier columns is at most
-the sum of the ordinate and seed strips. -/
 theorem rectangle_deficit (D H d h:ℕ) (dd:d≤ D) (hh:h≤ H):
     (D+1)*(H+1)≤((D-d+1)*(H-h+1))+d*(H+1)+h*(D+1):=by
   obtain ⟨a,rfl⟩:=Nat.exists_eq_add_of_le dd
   obtain ⟨b,rfl⟩:=Nat.exists_eq_add_of_le hh
   rw [Nat.add_sub_cancel_left,Nat.add_sub_cancel_left]
   nlinarith only [Nat.zero_le (d*h)]
-
 theorem exists_interpolant_with_tail_boxes {I J L:Type*} [Fintype I] [Fintype J] [Fintype L]
     (ord:(I→ K)→ₗ[K](J→ K)) (jet:L→(I→ K)→ₗ[K]Polynomial K[X])
     (tail:L→ Polynomial K[X]) (D H d h:L→ℕ)
@@ -242,7 +211,5 @@ theorem exists_interpolant_with_tail_boxes {I J L:Type*} [Fintype I] [Fintype J]
       exact congrFun eq (.inr ⟨j,k,a⟩)
     refine ⟨decode b,?_⟩
     rw [equal,mul_comm]
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailBox
-
 end Merged_GradedTailBox6407

@@ -1,10 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.TailSlope49
 import ProximityPrize.SubmissionBinaryLower.TailGraded49
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
-
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402ExceptionalSupport
@@ -18,17 +16,10 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R] [Fintype B]
-
-/-- Separate dependent fibres allow different missed-coordinate depths at
-order-one and exceptional order-two sites in the same interpolation. -/
 abbrev ExceptionalColumns49 (B : Type*) (s JB T H : ℕ) (depth degree : B→ℕ) :=
   Σ i : B,Σ j : Fin (depth i),↥(auxBox49 s JB T H (degree i) j.val)
-
 abbrev ExceptionalRows49 (B : Type*) (s JB T H : ℕ) (depth : B→ℕ) :=
   Σ i : B,Σ j : Fin (depth i),↥(testBox49 s JB T H j.val)
-
-/-- Native shear slots with arbitrary primary contact orders and independently
-selected regular and exceptional missed-coordinate rows. -/
 theorem interpolate_with_regular_depths49 {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -151,7 +142,6 @@ theorem interpolate_with_regular_depths49 {w W WF s q T H J JB : ℕ}
       · exact (shifted_graded_native49 dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
     exact B6402ExceptionalInterpolation.detects49 (bf i) (a i) (L i) g (U',zread i z)
       hH (hd i) (hf i) (ha i) (hL i) gr e
-
 theorem interpolate_with_support49 {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -187,6 +177,4 @@ theorem interpolate_with_support49 {w W WF s q T H J JB : ℕ}
   interpolate_with_regular_depths49 hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
     (fun r => primaryOrder (reg r)) exceptionalDepth fc F heq height hirr slope inv hirrK d dn dp
     cap fdeg ord exactOrd a L db hd hLne ha hL bad0 surplus
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-

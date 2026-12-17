@@ -11,12 +11,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfCubicCaseS36410
 import ProximityPrize.SubmissionBinaryLower.FactorAssemblyS36410
 set_option autoImplicit false
 section
-/-! Scalar list assembly based on the 64.19 scalar proof. The quartic branch
-uses the 64.30 alphabet and gap payments, with jet pricing as an argument. -/
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410ScalarListComplete
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6401KerD2 B6402HardFactor B6402MixedDegree
@@ -27,21 +23,15 @@ open B6407HardScalarResidual (fits)
 open B6407MixedTotal (three)
 open B6410ScalarListHelpers
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 8000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem fits_eq (u:I→K) (P:K[X]) [DecidablePred fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i]:
     fits u P=Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i:=by
   ext i;simp [fits]
-
-/-! ### Part 1: Hard linear scalar factor (`d = 1`, hard quartic, `LowFits6410`) -/
-
 private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStabilizedPricing)
     {u:I→K} {F₀:ContactPoly K}
     (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
@@ -53,9 +43,9 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
     (shell: ∀ P∈S,LowFits6410 u P):
     S.card≤6_000_000_000_000:=by
   classical
-  by_cases bigCharge:381786≤ B6410GroupedAlphabet.twiceCharge f
+  by_cases bigCharge:389040≤ B6410GroupedAlphabet.twiceCharge f
   · exact (B6412ScalarAlphabet.grouped_alphabet_scalar_6412 f lift bigCharge S deg many roots).trans (by decide)
-  have charge:B6407LabelAlphabet.charge f < 190893:=by
+  have charge:B6407LabelAlphabet.charge f < 194520:=by
     unfold B6407LabelAlphabet.charge B6410GroupedAlphabet.twiceCharge at *
     omega
   have hi:f.WF < 5872020:=by
@@ -67,8 +57,8 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
     omega
   let very:Prop:=464900≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
   let ultra:Prop:=429000≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1
-  let threshold:ℤ:=if ultra then ((if very then 34800 else 43100) - (B6407GateOrdinary.count f.k 3:ℤ)/3) else (if f.WF < 5534675 then 64601 else 67801)
-  have gt:threshold≤(if f.WF < 5534675 then 64601 else 67801):=by unfold threshold;split_ifs <;> omega
+  let threshold:ℤ:=if ultra then ((if very then 30000 else 41000) - (B6407GateOrdinary.count f.k 3:ℤ)/3) else (if f.WF < 5536991 then 64601 else 67801)
+  have gt:threshold≤(if f.WF < 5536991 then 64601 else 67801):=by unfold threshold;split_ifs <;> omega
   let large:=S.filter fun P=> threshold≤ G_val f.WF f.k (fits u P)
   let small:=S.filter fun P=> G_val f.WF f.k (fits u P) < threshold
   have largeBound:large.card≤16000:=by
@@ -82,18 +72,22 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
           (fun P hP=> many P (Finset.mem_filter.mp hP).1)
           (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
           (by omega) (by omega) profile (fun P hP=> by simpa only [threshold,if_pos hu,if_pos hv,B6407GateOrdinary.count,BUltra0X42.orderCount] using (Finset.mem_filter.mp hP).2)).trans (by decide)
-      · have profile:429000+0*BUltra1X42.orderCount f.k 3 ≤
+      · have upper : f.WF < 5707774 := by
+          change ¬ 464900 ≤ f.WF - 5242874 + 4 * B6407GateOrdinary.count f.k 0 + 2 * B6407GateOrdinary.count f.k 1 at hv
+          omega
+        have profile:429000+0*BUltra1X42.orderCount f.k 3 ≤
             f.WF - 5242874+4*BUltra1X42.orderCount f.k 0+2*BUltra1X42.orderCount f.k 1:=by
           simpa only [ultra,B6407GateOrdinary.count,BUltra1X42.orderCount,zero_mul,Nat.add_zero] using hu
         exact (BUltra1X42.scalar_card_le_ordinate f lift lo hi large
           (fun P hP=> deg P (Finset.mem_filter.mp hP).1)
           (fun P hP=> many P (Finset.mem_filter.mp hP).1)
           (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
-          (by omega) (by omega) profile (fun P hP=> by simpa only [threshold,if_pos hu,if_neg hv,B6407GateOrdinary.count,BUltra1X42.orderCount] using (Finset.mem_filter.mp hP).2)).trans (by decide)
+          (by omega) upper profile (fun P hP=> by simpa only [threshold,if_pos hu,if_neg hv,B6407GateOrdinary.count,BUltra1X42.orderCount] using (Finset.mem_filter.mp hP).2)).trans (by decide)
     exact (B6430Large.scalar_card_le_ordinate f lift lo hi large
         (fun P hP=> deg P (Finset.mem_filter.mp hP).1)
         (fun P hP=> many P (Finset.mem_filter.mp hP).1)
         (fun P hP=> roots P (Finset.mem_filter.mp hP).1)
+        charge (by have z:=lt_of_not_ge hu;change _ < 429000 at z;unfold BLarge0X42.orderCount;unfold B6407GateOrdinary.count at z;omega)
         (fun P hP=> by simpa only [threshold,if_neg hu] using (Finset.mem_filter.mp hP).2)).trans (by decide)
   have smallBound:small.card≤5_400_000_000_000:=
     small_gap_scalar_6430 core f lift lo hi charge small
@@ -112,10 +106,9 @@ private theorem hard_quartic_scalar_model (core:B6407NativeLabelAssembly.JetStab
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hP,gap⟩)
   exact (Finset.card_le_card cover).trans
     ((Finset.card_union_le _ _).trans ((Nat.add_le_add largeBound smallBound).trans (by decide)))
-
 private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing) (u:I→K) (F₀:ContactPoly K)
     (hirr:Irreducible F₀) (hD:contactDeriv F₀=0)
-    (hdeg:F₀.natDegree=1) (hW:wdeg wY F₀≤20704613)
+    (hdeg:F₀.natDegree=1) (hW:wdeg wY F₀≤20703493)
     (T:Finset (K[X]))
     (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card∧evalContact F₀ P=0)
     (shell: ∀ P∈T,LowFits6410 u P):
@@ -124,7 +117,7 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
   let W_F:=wdeg wY F₀
   have hWF_hi:(W_F:ℚ)/(wY:ℚ)≤ B6410CertsT1T2.cMax:=by
     rw [div_le_iff₀ (by decide:(0:ℚ) < wY)]
-    have h:(W_F:ℚ)≤20704613:=by exact_mod_cast hW
+    have h:(W_F:ℚ)≤20703493:=by exact_mod_cast hW
     norm_num [wY,B6410CertsT1T2.cMax];linarith
   obtain ⟨f_coord,hF0_eq,_⟩:=
     (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W_F) (s:=1) (by norm_num [wY]) F₀).mp ⟨hD,le_of_eq hdeg,le_rfl⟩
@@ -210,7 +203,7 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
         intro e _
         have grade:=B6402Moments.global_grade_le wY W_F 1 (by decide) e
         unfold B6402SeedCoordinates.grade at grade
-        have room:W_F/(wY - 1)≤194:=(Nat.div_le_div_right hW).trans (by decide:20704613/(wY - 1)≤194)
+        have room:W_F/(wY - 1)≤194:=(Nat.div_le_div_right hW).trans (by decide:20703493/(wY - 1)≤194)
         simp only [fc,Polynomial.natDegree_C,zero_add,one_mul]
         clear * - grade room;omega
       exact h2.trans (by decide)
@@ -248,12 +241,9 @@ private theorem linear_scalar_6410 (core:B6407NativeLabelAssembly.JetStabilizedP
         (hpos.trans hsurp) T (fun P hP=> ⟨(hT P hP).1,(hT P hP).2.1,by rw [← hF0_eq];exact (hT P hP).2.2⟩)).trans
         (by decide)
     · rw [Finset.not_nonempty_iff_eq_empty.mp hemp,Finset.card_empty];omega
-
-/-! ### Part 2: Nonzero contact derivative scalar roots (`≤ 140`) & Full `scalar_list_6410` -/
-
 private theorem card_roots_contactDeriv_ne_zero {F₀:ContactPoly K}
     (hirr:Irreducible F₀) (hd1:1≤ F₀.natDegree) (hd3:F₀.natDegree≤3)
-    (hW:wdeg wY F₀≤20704613) (hDne:contactDeriv F₀≠0)
+    (hW:wdeg wY F₀≤20703493) (hDne:contactDeriv F₀≠0)
     (T:Finset (K[X])) (hT: ∀ P∈T,evalContact F₀ P=0):
     T.card≤140:=by
   classical
@@ -315,9 +305,9 @@ private theorem card_roots_contactDeriv_ne_zero {F₀:ContactPoly K}
         unfold evalContact ψ;rw [← Polynomial.map_map,Polynomial.eval_map_apply]
       simpa [hDP] using hcomm
   have hRel_deg:R_el.natDegree≤140:=by
-    have hW_D:wdeg wY (contactDeriv F₀)≤20704613:=by
+    have hW_D:wdeg wY (contactDeriv F₀)≤20703493:=by
       have h1:=wdeg_contactDeriv_add_one_le wY hwY1 F₀ hDne;omega
-    have hdeg_coeff: ∀ (Q:ContactPoly K),wdeg wY Q≤20704613 → ∀ k,(Q.coeff k).natDegree≤19:=by
+    have hdeg_coeff: ∀ (Q:ContactPoly K),wdeg wY Q≤20703493 → ∀ k,(Q.coeff k).natDegree≤19:=by
       intro Q hWQ k
       by_cases hk:Q.coeff k=0
       · simp [hk]
@@ -346,7 +336,6 @@ private theorem card_roots_contactDeriv_ne_zero {F₀:ContactPoly K}
       _=(dF+dD)*19:=by simp
       _≤140:=by omega
   exact (card_roots_biPoly_le hRel_ne T hRel_eval).trans hRel_deg
-
 private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing) (u:I→K) (T:Finset (K[X]))
     (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card)
     (shell: ∀ P∈T,LowFits6410 u P):
@@ -391,7 +380,7 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
       simpa only [Polynomial.coeff_C_zero,i,Polynomial.coeff_natDegree] using
         Polynomial.leadingCoeff_ne_zero.mpr hlead
     have hle:=(wdeg_le_iff wY B6430ScalarFirst.weight (Polynomial.C G0)).mp hwG 0 G0.natDegree i hmon
-    change i+G0.natDegree*1048575+0*(1048575 - 1)≤20704613 at hle;omega
+    change i+G0.natDegree*1048575+0*(1048575 - 1)≤20703493 at hle;omega
   have hdegrees: ∑ F∈facs1.toFinset,F.natDegree≤3:=by
     have hsum: ∀ m:Multiset (ContactPoly K),(∀ F∈m,Irreducible F) →
         (∑ F∈m.toFinset,F.natDegree)≤ m.prod.natDegree:=by
@@ -454,9 +443,9 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
     have hQ'_ne:Q'≠0:=fun h0=> hQ0_ne (by rw [hQ',h0,mul_zero])
     have hd3:F0.natDegree≤3:=by
       have h:=Polynomial.natDegree_mul hirr.ne_zero hQ'_ne;rw [← hQ'] at h;omega
-    have hWF:wdeg wY F0≤20704613:=by
+    have hWF:wdeg wY F0≤20703493:=by
       have h:=wdeg_mul wY hirr.ne_zero hQ'_ne;rw [← hQ'] at h
-      change wdeg wY Q0≤20704613 at hQ0_wdeg;omega
+      change wdeg wY Q0≤20703493 at hQ0_wdeg;omega
     let U:=T.filter fun P=> evalContact F0 P=0
     have hU: ∀ P∈U,P.natDegree≤ wY∧A≤(fits u P).card∧evalContact F0 P=0:=fun P hP=>
       ⟨(hT P (Finset.mem_filter.mp hP).1).1,(hT P (Finset.mem_filter.mp hP).1).2,(Finset.mem_filter.mp hP).2⟩
@@ -484,7 +473,6 @@ private theorem low_scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilize
       _≤6_000_000_000_000*3:=Nat.mul_le_mul_left _ hdegrees
   exact (Finset.card_le_card hT_cover).trans
     ((Finset.card_union_le _ _).trans ((Nat.add_le_add hconst hpositive).trans (by norm_num)))
-
 theorem scalar_list_at_1480504 (core:B6407NativeLabelAssembly.JetStabilizedPricing):
     B6430ScalarFirst.ScalarListBound 25_000_000_000_000:=by
   intro u S agrees
@@ -505,8 +493,6 @@ theorem scalar_list_at_1480504 (core:B6407NativeLabelAssembly.JetStabilizedPrici
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hP,h⟩)
   have tot:=(Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add lower upper))
   omega
-
-/-- The scalar-list bound consumed by the protocol bridge. -/
 theorem scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing):
     B6410Protocol.ScalarListBound 25_000_000_000_000:=by
   intro u S agrees
@@ -514,20 +500,15 @@ theorem scalar_list_6410 (core:B6407NativeLabelAssembly.JetStabilizedPricing):
   intro P hP
   exact ⟨(agrees P hP).1,
     (show B6430ScalarFirst.agreement≤ B6410Radius.agreement by decide).trans (agrees P hP).2⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6410ScalarListComplete
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete
-
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
-
-theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6450 79136168 268435456:=by
+theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolClaim 6451 79146418 268435456:=by
   have core:B6407NativeLabelAssembly.JetStabilizedPricing:=B6407NativeLabelAssembly.native_pricing6430 cls
   have hquad:B6410FactorCases.QuadraticCount 5_000_000_000_000_000_000:=by
     intro u₀ u₁ F hirr hD hdeg hf1 hW hZ S P Az hP hmatch hvan
@@ -542,6 +523,5 @@ theorem protocol_with_closure47 (cls:B6407NativeLabelAssembly.Close47):ProtocolC
   exact B6410Protocol.protocolClaim6410_of_lineAndList
     (mcaCap:=mcaCap) (listCap:=25_000_000_000_000)
     (by omega) hbudget hLine (B6410ScalarListComplete.scalar_list_6410 core)
-
 end ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete
 end

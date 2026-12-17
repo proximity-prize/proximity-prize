@@ -25,7 +25,6 @@ theorem hit (Q:Tri K) (R:K[X]) (P:K[X]) (x z:K) (y:K[X]) (n:ℕ)
   intro k
   rw [shiftSpec]
   exact e k
-
 theorem clip_ord (Q:Tri K) (x:K) (y:K[X]) (n:ℕ)
     (div:∀k,((X-C x)^(n-k)).map C∣shiftCol Q y k):OrdGE Q x y n:=by
   intro i k hi
@@ -38,7 +37,6 @@ theorem clip_ord (Q:Tri K) (x:K) (y:K[X]) (n:ℕ)
   rw [hu,Polynomial.map_pow,Polynomial.map_sub,map_X,map_C,mul_comp,pow_comp,sub_comp,X_comp,C_comp,
     add_sub_cancel_right]
   exact dvd_mul_right _ _
-
 theorem hit_mixed {ι:Type*} [Fintype ι] (z:ι↪K) (Q:Tri K) (R:K[X]) (P:ι→ K[X])
     (x:K) (y:K[X]) (n top J q:ℕ)
     (xr:X-C x∣R) (fit:∀i,(P i).eval x=y.eval (z i))
@@ -61,7 +59,6 @@ theorem hit_mixed {ι:Type*} [Fintype ι] (z:ι↪K) (Q:Tri K) (R:K[X]) (P:ι→
   obtain ⟨V,h⟩:=hit Q R (P i) x (z i) y n xr (fit i) (ord i) k
   rw [h,Polynomial.map_mul]
   exact dvd_mul_right _ _
-
 theorem multiple_order (Q R:Tri K) (L:K[X][X]) (x:K) (y:K[X]) (n:ℕ)
     (eq:Q=C L*R) (ord:OrdGE R x y n):OrdGE Q x y n:=by
   apply clip_ord
@@ -69,6 +66,5 @@ theorem multiple_order (Q R:Tri K) (L:K[X][X]) (x:K) (y:K[X]) (n:ℕ)
   rw [eq,shiftCol,taylor_mul,taylor_C,coeff_C_mul]
   exact dvd_mul_of_dvd_right (shiftClip _ x y k n ord) _
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

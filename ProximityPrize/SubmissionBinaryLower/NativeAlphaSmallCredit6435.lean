@@ -1,11 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallRows6407
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxRecDepth 4000
 set_option maxHeartbeats 1800000
-
 private theorem small_unit
     (o g a h m k P loss R θ g₁ z d₂ wp charge : ℤ)
     (an : 0 ≤ a) (ol : -1 ≤ o) (hl : -1 ≤ h)
@@ -48,7 +46,6 @@ private theorem small_unit
     specialize boost zero
     omega
   · omega
-
 theorem alpha_small_credit6435
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e H nr : ℤ)
     (B : AlphaSmallRows o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e)
@@ -77,5 +74,4 @@ theorem alpha_small_credit6435
     an ol hl qt mn mt kl ul zo gn fact polar wfac pn pay (boost rfl) hm tr charge.1 charge.2.1 charge.2.2
   clear * - paid
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

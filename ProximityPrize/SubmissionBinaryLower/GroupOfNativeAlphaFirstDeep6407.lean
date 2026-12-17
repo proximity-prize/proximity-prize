@@ -5,18 +5,14 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative B6407TerminalCompanion
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 180000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -25,15 +21,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
     let v:=planeValue s+planeMap (C y)
     (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
@@ -41,15 +34,12 @@ private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
   rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
-
 private theorem terminal_ordinary_payer (a e i p:ℤ) (a0:0≤ a)
     (site:(e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1))
     (bound:(a+3*(e-i))/2≤ p):a/2+2*(e-i)≤2*p:=by
   rcases site with s|s|s <;> omega
-
 private theorem terminal_ordinary_pole (m i c k:ℤ) (c0:0≤ c)
     (bound:2*((m+1)/2)-2*i+4*c≤ k):m≤ k+2*i:=by omega
-
 theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -177,18 +167,14 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Sy
   change -3*i≤ ord x (ext ((nativeDeterminantValue p q r)*data.direction))
   rw [map_mul,ord_mul x dn Un]
   exact lower
-
 end
 section
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 2900000
 set_option maxRecDepth 6600
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 private theorem half_lower (offset value:ℤ):
     offset-(max 0 (-value)+1)/2≤(2*offset+value)/2:=by
   rcases le_total 0 (-value) with h|h
@@ -196,7 +182,6 @@ private theorem half_lower (offset value:ℤ):
     omega
   · rw [max_eq_left h]
     omega
-
 private theorem odd_scaled_quotient (x:F) {a p q:E}
     (an:a≠0) (qn:q≠0) {v:ℤ}
     (pad:p=0∨v≤ ord x p):
@@ -206,7 +191,6 @@ private theorem odd_scaled_quotient (x:F) {a p q:E}
   · exact Or.inl (by rw [pz,mul_zero,zero_div])
   rw [ord_div x (mul_ne_zero an pz) qn,ord_mul x an pz]
   exact Or.inr (by have h:=pad.resolve_left pz;omega)
-
 private theorem odd_contact (x:F) (u:E) (h:ℤ)
     (reg:rationalDerivative u=0∨2*h≤ ord x (rationalDerivative u)):
     rationalOdd u=0∨h≤ ord x (rationalOdd u):=by
@@ -218,7 +202,6 @@ private theorem odd_contact (x:F) (u:E) (h:ℤ)
   rw [ord_pow x z] at e
   change 2*h≤2*ord x (rationalOdd u) at e
   exact Or.inr (by omega)
-
 theorem alpha_middle_payer_order (x:F) {b p q v M g R gamma P:E}
     (bn:b≠0) (qn:q≠0) (Mn:M≠0) (gn:g≠0) (γn:gamma≠0)
     (Rn:R≠0) (pn:P≠0) (γ0:ord x gamma=0)
@@ -253,7 +236,6 @@ theorem alpha_middle_payer_order (x:F) {b p q v M g R gamma P:E}
     ord_mul x (mul_ne_zero γn Mn) Rn,ord_mul x γn Mn,γ0,zero_add,me] at L
   change ord x g-i-ord x R-d≤ ord x P
   omega
-
 theorem alpha_leading_payer_order (x:F) {a p q v g R gamma f Q:E}
     (an:a≠0) (qn:q≠0) (gn:g≠0) (γn:gamma≠0) (fn:f≠0)
     (Rn:R≠0) (Qn:Q≠0) (γ0:ord x gamma=0)
@@ -288,9 +270,6 @@ theorem alpha_leading_payer_order (x:F) {a p q v g R gamma f Q:E}
     ord_mul x (mul_ne_zero γn an) Rn,ord_mul x γn an,ord_mul x fn gn,γ0,zero_add] at L
   change ord x f+ord x g-ord x a-ord x R-d≤ ord x Q
   omega
-
-/-- Both deep-pole payer inequalities for the first discriminant. The
-high-node shift is expressed by the effective pole order m. -/
 theorem alpha_deep_payer_orders (x:F) {a b p q v M g R gamma f P Q:E}
     (an:a≠0) (bn:b≠0) (qn:q≠0) (vn:v≠0)
     (mn:M≠0) (gn:g≠0) (γn:gamma≠0) (fn:f≠0) (pn:P≠0) (Qn:Q≠0)
@@ -314,7 +293,6 @@ theorem alpha_deep_payer_orders (x:F) {a b p q v M g R gamma f P Q:E}
   refine ⟨by omega,?_,?_⟩
   · exact alpha_middle_payer_order x bn qn mn gn γn Rn pn γ0 bEq e i m me pOrd bD
   · exact alpha_leading_payer_order x an qn gn γn fn Rn Qn γ0 aEq e i m shift pOrd aD
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

@@ -3,11 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogRoot6430
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 set_option Elab.async false
-/-!
-The fourth power comparison can be sharpened at a positive numerator
-root by removing its leading locator correction. The logarithm used
-here has support on the three factors already present in the beta sum.
--/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -24,10 +19,8 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
-
 section
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
 omit [PerfectRing F 2] in
 private theorem quartic_clean41 (a b c M s R d e V:FractionRing F[X]) (dn:d≠0)
     (form:s=M*e^8+d^8)
@@ -36,11 +29,9 @@ private theorem quartic_clean41 (a b c M s R d e V:FractionRing F[X]) (dn:d≠0)
   have frac:a*M^3*s*R^4/d^8=a*(M*R*e^2/d^2)^4+a*M^3*R^4:=by
     rw [form]
     field_simp [dn]
-
   rw [show (V+M*R*e^2/d^2)^4=V^4+(M*R*e^2/d^2)^4 from
     add_pow_char_pow V (M*R*e^2/d^2) 2 2,quartic,frac]
   linear_combination -(CharTwo.add_self_eq_zero (b*V^2)) - (CharTwo.add_self_eq_zero (a*M^3*R^4))
-
 private theorem quartic_log41 (x:F) (a b c M s R d e V:FractionRing F[X])
     (an:a≠0) (Mn:M≠0) (sn:s≠0) (Rn:R≠0) (dn:d≠0) (en:e≠0)
     (form:s=M*e^8+d^8) (quartic:c=a*V^4+b*V^2+a*M^3*s*R^4/d^8)
@@ -141,15 +132,11 @@ private theorem quartic_log41 (x:F) (a b c M s R d e V:FractionRing F[X])
       ord_mul _ (pow_ne_zero _ en) dn,ord_pow _ en]
     omega
   omega
-
 end
-
 noncomputable def NativeFlatBetaData.logBase41 (B:NativeFlatBetaData S p q r):E:=
   planeMap (D.gj 2)*planeMap B.source*B.R
-
 private theorem nzMap41 (f:K[X]) (h:f≠0):planeMap f≠0:=
   fun y=> h ((IsFractionRing.injective K[X] E) (by simpa using y))
-
 theorem NativeFlatBetaData.logBase41_ne (B:NativeFlatBetaData S p q r):
     B.logBase41≠0:=by
   have sn:B.source≠0:=by
@@ -158,7 +145,6 @@ theorem NativeFlatBetaData.logBase41_ne (B:NativeFlatBetaData S p q r):
     rw [z,natDegree_zero] at d
     omega
   exact mul_ne_zero (mul_ne_zero (nzMap41 _ D.g2_ne_zero) (nzMap41 _ sn)) B.R_ne
-
 theorem NativeFlatBetaData.logBase41_ord (B:NativeFlatBetaData S p q r) (x:L):
     ord x (ext B.logBase41)=(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
       ((B.source.map jK).rootMultiplicity x:ℤ)+ord x (ext B.R):=by
@@ -172,7 +158,6 @@ theorem NativeFlatBetaData.logBase41_ord (B:NativeFlatBetaData S p q r) (x:L):
   have r:=(_root_.map_ne_zero ext).mpr B.R_ne
   rw [logBase41,map_mul,map_mul,ord_mul _ (mul_ne_zero a s) r,ord_mul _ a s,
     extend_algebraMap,extend_algebraMap,ord_algebraMap,ord_algebraMap]
-
 theorem NativeFlatBetaData.logBase41_local (B:NativeFlatBetaData S p q r) (x:K)
     (liftY:K[X])
     (dl: ∂ B.logBase41≠0)
@@ -215,7 +200,6 @@ theorem NativeFlatBetaData.logBase41_local (B:NativeFlatBetaData S p q r) (x:K)
   · rwa [ord_algebraMap]
   · rw [ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
   all_goals rw [ord_algebraMap];positivity
-
 theorem NativeFlatBetaData.logBase46_outside (B:NativeFlatBetaData S p q r) (x:L)
     (liftY:L[X])
     (dl: ∂ B.logBase41≠0)
@@ -279,7 +263,6 @@ theorem NativeFlatBetaData.logBase46_outside (B:NativeFlatBetaData S p q r) (x:L
     · rw [extend_algebraMap,ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
     all_goals rw [extend_algebraMap,ord_algebraMap];positivity
   omega
-
 theorem log_base_sum41 (f:E) (fn:f≠0) (df: ∂ f≠0) (baseq:Finset L)
     (support: ∀ x∉baseq,ord x (ext f)=0):
     (∑ x∈baseq,ord x (ext (∂ f/f)))≤0:=by
@@ -300,6 +283,4 @@ theorem log_base_sum41 (f:E) (fn:f≠0) (df: ∂ f≠0) (baseq:Finset L)
   rw [eq]
   exact (Finset.sum_le_sum_of_subset_of_nonneg (s:=baseq) (t:=V) Finset.subset_union_left point).trans
     (h.trans (by decide))
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-

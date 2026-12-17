@@ -29,14 +29,12 @@ theorem divider (t:K[X]) (tn:t≠0):
   have E:=LinearMap.congr_fun e V
   change f (C (t.map C)*V)=V at E
   rw [E]
-
 theorem spec_multiple (Q R:Tri K) (z:K) (t:K[X])
     (e:Q=C (t.map C)*R):specialize Q z=C t*specialize R z:=by
   rw [e,specialize,Polynomial.map_mul,map_C,Polynomial.coe_mapRingHom,Polynomial.map_map]
   have h:(evalRingHom z).comp C=RingHom.id K:=by ext x;simp
   rw [h,Polynomial.map_id]
   rfl
-
 theorem subflow (h f Q:BiPoly K) (t:K[X]) (tn:t≠0) (td:t.derivative=0)
     (fl:flow f h (C t*Q)=0):flow f h Q=0:=by
   rw [flow,dXBi_mul,dxC,td,map_zero,zero_mul,zero_add,derivative_C_mul] at fl
@@ -44,7 +42,6 @@ theorem subflow (h f Q:BiPoly K) (t:K[X]) (tn:t≠0) (td:t.derivative=0)
   apply mul_left_cancel₀ (C_ne_zero.mpr tn)
   rw [mul_zero]
   linear_combination fl
-
 theorem reduced_flow (F G:ContactPoly (Polynomial K)) (s:ℕ)
     (hF:F.natDegree≤1) (hG:G.natDegree≤ s)
     (dF:contactDeriv F=0) (dG:contactDeriv G=0) (even:s%2=0)
@@ -54,6 +51,5 @@ theorem reduced_flow (F G:ContactPoly (Polynomial K)) (s:ℕ)
   rw [spec_multiple _ R z _ e] at E
   exact subflow _ _ _ _ (pow_ne_zero _ tn)
     (by rw [show 4*s=2*(2*s) by omega];exact Fixed.even_pow _ _) E
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

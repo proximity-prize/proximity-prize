@@ -17,20 +17,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 theorem joint_jet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t):
     Jet50 (x.d a₀ (u.good a₀ h₀).mem).D v.t:=by
   let d:=x.d a₀ (u.good a₀ h₀).mem
@@ -55,9 +51,7 @@ theorem joint_jet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2)
     (mul_dvd_mul_iff_left v.tn).mp (by rwa [←pow_two])
   exact ⟨A,B,M,E,_,_,(x.a a₀ (u.good a₀ h₀).mem).symm.trans pa,(x.b a₀ (u.good a₀ h₀).mem).symm.trans pb,
     pm,pe,rt.symm.mul_right v.cop,sols 5,sols 3,sols 1,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -18,21 +18,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s:f.Span47)
 namespace Six47
 variable {n:ℕ}
-
 theorem unit_vander (x:Fin n→ K[X]) (dist:∀i j,i≠j→IsUnit (x i-x j)):
     IsUnit (vandermonde x).det:=by
   rw [det_vandermonde]
@@ -41,7 +37,6 @@ theorem unit_vander (x:Fin n→ K[X]) (dist:∀i j,i≠j→IsUnit (x i-x j)):
   apply IsUnit.prod_iff.mpr
   intro j hj
   exact dist j i (ne_of_gt (Finset.mem_Ioi.mp hj))
-
 theorem vander_dvd {x:Fin n→ K[X]} (dist:∀i j,i≠j→IsUnit (x i-x j))
     (p:Fin n→ K[X]) (T G:K[X])
     (h:∀i,T∣G*((vandermonde x) i ⬝ᵥ p)) (j:Fin n):T∣G*p j:=by
@@ -60,25 +55,19 @@ theorem vander_dvd {x:Fin n→ K[X]} (dist:∀i j,i≠j→IsUnit (x i-x j))
     Matrix.one_mulVec,Matrix.mulVec_smul] at w
   have dvd:T∣M.det*(G*p j):=⟨_,congrFun w j⟩
   exact (unit_vander x dist).dvd_mul_left.mp dvd
-
 def pick (i:Fin 3):Fin 6:=⟨i.val,by omega⟩
 def sq (x:Fin 6→ K[X]) (i:Fin 3):=x (pick i)^2
 def mass (l:Fin 6→ K[X]):= ∏i:Fin 3,l (pick i)^2
 def pivot (x l:Fin 6→ K[X]):=mass l*(vandermonde (sq x)).det
-
 def vec (x l m:Fin 6→ K[X]) (i:Fin 6):Fin 4→K[X]:=
   ![m i,l i^2,x i^2*l i^2,x i^4*l i^2]
-
 def table (x l m:Fin 6→ K[X]):Matrix (Fin 4) (Fin 4) K[X]:=
   Matrix.of ![![1,0,0,0],vec x l m 0,vec x l m 1,vec x l m 2]
-
 def co (x l m:Fin 6→ K[X]):=(table x l m).transpose.adjugate 0
-
 private theorem update_eq (A:Matrix (Fin 4) (Fin 4) K[X]) (i:Fin 4) (r:Fin 4→K[X]):
     (A.updateRow i r).det=(A.transpose.adjugate i) ⬝ᵥ r:=by
   rw [←cramer_transpose_apply,cramer_eq_adjugate_mulVec]
   rfl
-
 theorem pivot_eq (x l m:Fin 6→ K[X]):co x l m 0=pivot x l:=by
   let A:=table x l m
   have a:A.det=co x l m 0:=by
@@ -99,12 +88,10 @@ theorem pivot_eq (x l m:Fin 6→ K[X]):co x l m 0=pivot x l:=by
   have e3:A 0 3=0:=rfl
   rw [e0,e1,e2,e3,s,Matrix.det_mul,Matrix.det_diagonal]
   simp [pivot,mass]
-
 def trial (i:Fin 6):Fin 4→ Fin 6:= ![i,0,1,2]
 def eval3 (c:Fin 4→ K[X]) (x:K[X]):=c 1+c 2*x^2+c 3*x^4
 def value (x l m:Fin 6→ K[X]) (i:Fin 6):=
   pivot x l*m i+l i^2*eval3 (co x l m) (x i)
-
 theorem value_eq (x l m:Fin 6→ K[X]) (i:Fin 6):
     (Matrix.of fun k:Fin 4=>vec x l m (trial i k)).det=value x l m i:=by
   have eq:(Matrix.of fun k:Fin 4=>vec x l m (trial i k))=
@@ -115,7 +102,6 @@ theorem value_eq (x l m:Fin 6→ K[X]) (i:Fin 6):
   change co x l m ⬝ᵥ vec x l m i=_
   simp [dotProduct,Fin.sum_univ_four,vec,value,eval3,pivot_eq]
   ring
-
 theorem value_zero (x l m:Fin 6→ K[X]) (i:Fin 6) (h:i.val<3):
     value x l m i=0:=by
   rw [←value_eq]
@@ -124,11 +110,9 @@ theorem value_zero (x l m:Fin 6→ K[X]) (i:Fin 6) (h:i.val<3):
   · exact Matrix.det_zero_of_row_eq (i:=0) (j:=2) (by decide) rfl
   · exact Matrix.det_zero_of_row_eq (i:=0) (j:=3) (by decide) rfl
 end Six47
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -149,32 +133,26 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s:f.Span47)
 namespace Six47
-
 def tail (l:Fin 6→ K[X]):=l 3^2*l 4^2*l 5^2
 def poly (x l m:Fin 6→ K[X]):Fin 6→K[X]:=
   let a:=co x l m
   let b:=co x l (fun i=>x i*m i)
   ![-b 1,a 1,-b 2,a 2,-b 3,a 3]
-
 theorem combine (x l m:Fin 6→ K[X]) (i:Fin 6):
     (l i)^2*((vandermonde x) i ⬝ᵥ poly x l m)=
       x i*value x l m i - value x l (fun k=>x k*m k) i:=by
   simp [poly,vandermonde_apply,dotProduct,Fin.sum_univ_succ,value,eval3]
   ring
-
 theorem interpolate (x l m:Fin 6→ K[X]) (T G R:K[X]) (rv: ∀j,l j^2∣l 0^2*R)
     (dist:∀i j,i≠j→IsUnit (x i-x j)) (ln:∀i,l i≠0)
     (h0:∀i,T∣G*value x l m i)
@@ -208,7 +186,6 @@ theorem interpolate (x l m:Fin 6→ K[X]) (T G R:K[X]) (rv: ∀j,l j^2∣l 0^2*R
   ring
 end Six47
 open Six47
-
 theorem ab_six47 (hq:q=1∨q=2) (z:Fin 6→ K) (inj:Function.Injective z)
     (m l:Fin 6→ K[X]) (T G R:K[X]) (rv: ∀j,l j^2∣l 0^2*R) (ln:∀j,l j≠0)
     (d0:∀w:Fin 4→ Fin 6,T∣G*(Matrix.of fun i:Fin 4=>
@@ -237,10 +214,8 @@ theorem ab_six47 (hq:q=1∨q=2) (z:Fin 6→ K) (inj:Function.Injective z)
   rw [show (vandermonde (sq x)).det*(G*m 0*(mass l*R))=
     G*R*(pivot x l*m 0) by unfold pivot;ring]
   exact interpolate x l m T G R rv dist ln h0 h1
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

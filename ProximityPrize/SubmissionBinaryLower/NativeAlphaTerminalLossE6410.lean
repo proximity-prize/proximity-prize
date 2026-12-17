@@ -1,19 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6000
 set_option linter.unusedVariables false
-
 def TerminalSiteKind.lossEBonus6410:TerminalSiteKind→ℤ
   | .three=> -13
   | .one=> 28
   | .zero=> 30
   | _=> 0
-
 private theorem lossE6410_exterior_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -434,7 +430,6 @@ private theorem lossE6410_exterior_int
             linarith only [hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem lossE6410_high_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:a=0) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -814,7 +809,6 @@ private theorem lossE6410_high_int
             linarith only [hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
           · have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
-
 private theorem lossE6410_exception_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:1≤a) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -1201,7 +1195,6 @@ private theorem lossE6410_exception_int
             linarith only [hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem lossE6410_three_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:a=1) (hh:2≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -1552,7 +1545,6 @@ private theorem lossE6410_three_int
             linarith only [hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem lossE6410_one_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:(-1)≤h) (ho:(-1)≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -1904,7 +1896,6 @@ private theorem lossE6410_one_int
             linarith only [hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem lossE6410_zero_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:(-1)≤h) (ho:(-1)≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -2256,7 +2247,6 @@ private theorem lossE6410_zero_int
             linarith only [hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
             linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem hcr_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (n.crossPolynomial=n.firstNumerator+n.secondDenominator ∧
@@ -2269,11 +2259,9 @@ private theorem hcr_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
   have h2:=data.cross_upper_first
   have h3:=data.cross_upper_second
   omega
-
 private theorem hep_of (n:TerminalPointNumbers):
     2*n.halfPole - n.effectivePole=0∨2*n.halfPole - n.effectivePole=1:=by
   unfold TerminalPointNumbers.halfPole;omega
-
 private theorem hsc_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (2*n.effectivePole≤n.wronskianOrder∧n.shiftedLoss≤2*k.lowAllowance) ∨
@@ -2283,7 +2271,6 @@ private theorem hsc_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
   rcases le_total (2*n.effectivePole) n.wronskianOrder with hle | hle
   · left;exact ⟨hle,by rw [max_eq_left (by omega)] at h;omega⟩
   · right;exact ⟨hle,by rw [max_eq_right (by omega)] at h;omega⟩
-
 private theorem hpe_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (n.halfPole≤n.wronskianOrder - n.effectivePole ∧
@@ -2296,7 +2283,6 @@ private theorem hpe_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
     have hp:=data.polar_lower
     rw [min_eq_left hle] at hp
     exact ⟨hle,hp⟩
-
 private theorem hpb_of {k:TerminalSiteKind} {n:TerminalPointNumbers}:
     let rem:=n.wronskianOrder - n.halfPole - n.middle - k.lowAllowance
     (rem≤0∧n.middlePayment k.lowAllowance=0) ∨
@@ -2309,7 +2295,6 @@ private theorem hpb_of {k:TerminalSiteKind} {n:TerminalPointNumbers}:
   · right
     rw [max_eq_right hle]
     omega
-
 theorem TerminalPointRows.loss_E_6410 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n) (az orderH charge:ℤ) (hH:16≤orderH)
     (ratioOrder:4*az=n.secondDenominator+4*n.terminalDenominator +
@@ -2479,5 +2464,4 @@ theorem TerminalPointRows.loss_E_6410 {k:TerminalSiteKind} {n:TerminalPointNumbe
       (by have:=data.zero_resultant rfl;omega)
       charge orderH az hH chargeNonnegative chargeLower ratioOrder (hg1_node rfl) ratioGap
     simpa [TerminalPointNumbers.signedCost] using hgoal
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

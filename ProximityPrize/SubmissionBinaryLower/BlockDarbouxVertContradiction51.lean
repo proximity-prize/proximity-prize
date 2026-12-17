@@ -747,22 +747,20 @@ theorem markedSum51 (z:ℝ) (f:Twin s)
    (single:∀j:I,2≤ D.k j→ t.excess44 z (some (point j)) ≤
       2*(if j∈tags47 D then (1:ℝ) else 0)+
       16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
-        11*(if 3≤ D.k j then 1 else 0)+(if j∈off s then 1 else 0))+
+        11*(if 3≤ D.k j then 1 else 0))+
       28*(if 3≤ D.k j then 1 else 0)):
    (∑x∈(places t.W).filter (fun x=>token D x=1), t.excess44 z x)≤
    2*((tags47 D).card:ℝ)+16*(((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-     -11*D.n3+(off s).card)+28*D.n3:=by
+     -11*D.n3)+28*D.n3:=by
    rw [t.mark_sum_grid z]
    have b:=Finset.sum_le_sum (s:=nativeHighSites D) fun i hi=>single i (Finset.mem_filter.mp hi).2
    simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,high_mass,←Nat.cast_sum] at b
    have p:=hit_mass (nativeHighSites D) (tags47 D)
-   have q:=hit_mass (nativeHighSites D) (off s)
    apply b.trans
    refine add_le_add ?_ le_rfl
    · apply add_le_add
      · exact mul_le_mul_of_nonneg_left p (by norm_num)
-     · apply mul_le_mul_of_nonneg_left _ (by norm_num)
-       exact add_le_add le_rfl q
+     · exact le_rfl
 #print axioms markedSum51
 end
 section
@@ -782,14 +780,14 @@ theorem priced44 (z:ℝ) (ze:z=13/2 ∨ z=7)
    (single:∀j:I,2≤ D.k j→ t.excess44 z (some (point j)) ≤
       2*(if j∈tags47 D then (1:ℝ) else 0)+
       16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
-        11*(if 3≤ D.k j then 1 else 0)+(if j∈off s then 1 else 0))+
+        11*(if 3≤ D.k j then 1 else 0))+
       28*(if 3≤ D.k j then 1 else 0)):
     (∑x∈places t.W,t.excess44 z x)
      ≤29*((U.natDegree:ℝ)+5*ix+T.natDegree)+13*T.natDegree+
       16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
         (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
          5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-      2*(tags47 D).card+16*(off s).card+28*D.n3:=by
+      2*(tags47 D).card+28*D.n3:=by
    have a:=t.unmarked44 NL z ze f fc tp jet nodes rn un ur rt cp d H M aux
    have b:=t.markedSum51 z f single
    have c:=Finset.sum_filter_add_sum_filter_not (s:=places t.W)
@@ -811,15 +809,15 @@ theorem solve44
     (rn:r≠0) (un:U≠0) (ur:U∣r^84573) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
     (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
-    (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-    (price:2400*cost D+62400*D.n0+13320*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<808397425)
-    (quota520:98000*cost D+217438*D.n0+155720*D.n1+2000*(tags47 D).card+16000*(off s).card <
-         29673347000+148000*D.n3+94500*r.natDegree+148500*T.natDegree+120250*ix+19000*U.natDegree+18282*Tloss47 D T)
-    (quota521:101385*cost D+246478*D.n0+165208*D.n1+2000*(tags47 D).card+16000*(off s).card+1270*Tloss47 D T <
-         30713686000+148000*D.n3+66000*r.natDegree+120000*T.natDegree+113795*ix+19000*U.natDegree)
+    (fund:PoleFunds44 (cost D) r.natDegree T.natDegree ix)
+    (size:D.n0+D.n1≤16785) (mh:t.extra51≤D.n1)
+    (jg:Tloss47 D T≤(EuclideanDomain.gcd T (D.gj 0)).natDegree)
+    (quota520:98000*cost D+217438*D.n0+155720*D.n1+2000*(tags47 D).card <
+         29668409600+148000*D.n3+94500*r.natDegree+148500*T.natDegree+120250*ix+19000*U.natDegree+160000*Tloss47 D T+61700*t.extra51)
+    (quota521:101385*cost D+246478*D.n0+165208*D.n1+2000*(tags47 D).card <
+         30707184400+148000*D.n3+66000*r.natDegree+120000*T.natDegree+113795*ix+19000*U.natDegree+160000*Tloss47 D T+81270*t.extra51)
    :False:=by
-   apply t.impossible44 (s:=s) (U:=U) fund price quota520 quota521
+   apply t.impossible44 (U:=U) fund size mh jg quota520 quota521
    intro z hz
    exact t.priced44 NL z hz f fc tp jet nodes rn un ur rt cp d H M aux (t.single44 NL tp.clear z hz f)
 #print axioms solve44

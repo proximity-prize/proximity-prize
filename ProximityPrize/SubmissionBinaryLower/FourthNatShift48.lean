@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -47,7 +43,6 @@ structure Shift (D R:KerD45Data) (r t c b J j:K[X]):Prop where
   h: ∀W:K[X],J*liftH D (W+b) c=j*liftH R W (r*t)
   f: ∀W:K[X],J*(r*t*c)*liftF D (W+b) c=j*(r*t*c)*liftF R W (r*t)+
       j*liftH R W (r*t)*(error47 (r*t) b c).eval W
-
 namespace Shift
 variable {R:KerD45Data} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 def eps (t c b:K[X]) (Y₁:K[X][X]):=
@@ -62,7 +57,6 @@ theorem hstar_eval (R:KerD45Data) {t:K[X]} (tn:t≠0) (B:K[X][X]) (x:K[X]):
     (hstar R t B).eval x=liftH R (B.eval x) t:=by rw [hstar,eval_comp,hval _ tn]
 theorem fstar_eval (R:KerD45Data) {t:K[X]} (tn:t≠0) (B:K[X][X]) (x:K[X]):
     (fstar R t B).eval x=liftF R (B.eval x) t:=by rw [fstar,eval_comp,fval _ tn]
-
 include s
 theorem herr (w:K[X]):J*c^4*D.f1.eval w=j*liftH R (c*w-b) (r*t):=by
   have E:=s.h (c*w-b)
@@ -82,7 +76,6 @@ theorem ferr (w:K[X]):
   rw [et] at E
   apply mul_left_cancel₀ s.rn
   linear_combination E
-
 theorem hbase:C (J*c^4)*D.f1=C j*hstar R (r*t) (C c*X-C b):=by
   apply Polynomial.funext
   intro W
@@ -98,5 +91,4 @@ theorem fbase:C (J*t*c^6)*D.f0=C j*(C (t*c)*fstar R (r*t) (C c*X-C b)+
 end Shift
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -1,44 +1,33 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 set_option autoImplicit false
 set_option maxHeartbeats 600000
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
 local notation "Xf" => (ι (X : F[X]))
-
 private theorem sq_inj {u v:E} (h:u^2=v^2):u=v:=
   (sq_eq_sq_iff_eq_or_eq_neg.mp h).elim id (fun e=> e.trans (CharTwo.neg_eq _))
-
 theorem odd_add (u v:E):rationalOdd (u+v)=rationalOdd u+rationalOdd v:=by
   apply sq_inj
   rw [add_pow_char _ _ 2]
   exact rationalDerivative_add u v
-
 theorem odd_square_mul (l f:E):rationalOdd (l^2*f)=l*rationalOdd f:=by
   apply sq_inj
   rw [mul_pow]
   change rationalDerivative (l^2*f)=l^2*rationalDerivative f
   rw [rationalDerivative_mul,(rational_derivative_eq_zero_iff_square _).2 ⟨l,rfl⟩,zero_mul,zero_add]
-
 theorem odd_product (u v:E):
     rationalOdd (u*v)=rationalEven u*rationalOdd v+rationalOdd u*rationalEven v:=by
   refine (rational_parts_of_form (a:=rationalEven u*rationalEven v+Xf*rationalOdd u*rationalOdd v) ?_).2
   conv_lhs=> rw [rational_even_add_odd u,rational_even_add_odd v]
   rw [add_pow_char _ _ 2,add_pow_char _ _ 2]
   ring
-
 noncomputable def alphaY (c yn yd:F[X]):F[X]:=
   yn^4+yd^4*(X+c^2*X^2)
-
 noncomputable def alphaG (l ν yn yd:F[X]):F[X]:=ν*yd+l*yn
-
-/-- One reduced layer of the alpha tower. -/
 structure AlphaLayer (c l ν M:F[X]) (f q:E) where
   num:F[X]
   den:F[X]
@@ -51,7 +40,6 @@ structure AlphaLayer (c l ν M:F[X]) (f q:E) where
   factor:f=next^2*ι (alphaY c num den)
   wronskian:q=next*(ι (alphaG l ν num den))^2
   locator:M*den^4=l^4*alphaY c num den+(alphaG l ν num den)^4
-
 theorem alpha_layer {c l ν M:F[X]} (f q:E) (ln:l≠0)
     (loc:M=ν^4+l^4*(X+c^2*X^2)) (on:rationalOdd f≠0)
     (qform:q=(ι l)^2*(rationalEven f+ι c*Xf*rationalOdd f)+(ι ν)^2*rationalOdd f)
@@ -96,7 +84,6 @@ theorem alpha_layer {c l ν M:F[X]} (f q:E) (ln:l≠0)
       simp only [show 4=2*2 by decide,pow_mul,add_pow_char _ _ 2]
     simp only [alphaG,alphaY,four]
     linear_combination -(l^4*yn^4)*CharTwo.two_eq_zero (R:=F[X])
-
 theorem alpha_locator_odd {c l ν M:F[X]}
     (loc:M=ν^4+l^4*(X+c^2*X^2)) (f:E):
     rationalOdd (ι M*f)=(ι l)^2*(rationalEven f+ι c*Xf*rationalOdd f)+(ι ν)^2*rationalOdd f:=by
@@ -107,8 +94,6 @@ theorem alpha_locator_odd {c l ν M:F[X]}
   obtain ⟨ev,od⟩:=rational_parts_of_form m
   rw [odd_product,ev,od]
   ring
-
-/-- A vanishing first discriminant gives the second reduced layer. -/
 theorem alpha_second {c l ν M:F[X]} {f q:E} (A:AlphaLayer c l ν M f q)
     (ln:l≠0) (loc:M=ν^4+l^4*(X+c^2*X^2))
     (un:rationalOdd A.next≠0)
@@ -125,7 +110,6 @@ theorem alpha_second {c l ν M:F[X]} {f q:E} (A:AlphaLayer c l ν M f q)
     (rational_derivative_eq_zero_iff_square _).2 ⟨ι ν*U,rfl⟩,
     rationalDerivative_mul,(rational_derivative_eq_zero_iff_square _).2 ⟨ι l,rfl⟩,
     z,zero_mul,mul_zero,add_zero,add_zero]
-
 theorem odd_mul_alphaY (c yn yd:F[X]) (f:E):
     rationalOdd (f*ι (alphaY c yn yd)) =
       rationalOdd f*(ι yn)^2+(rationalEven f+ι c*Xf*rationalOdd f)*(ι yd)^2:=by
@@ -135,7 +119,6 @@ theorem odd_mul_alphaY (c yn yd:F[X]) (f:E):
   obtain ⟨ev,od⟩:=rational_parts_of_form m
   rw [odd_product,ev,od]
   ring
-
 theorem alpha_second_cross {c l ν M:F[X]} {f q:E}
     (A:AlphaLayer c l ν M f q)
     (B:AlphaLayer c l ν M A.next (rationalOdd (ι M*A.next))):
@@ -143,7 +126,6 @@ theorem alpha_second_cross {c l ν M:F[X]} {f q:E}
       B.next*(ι (A.num*B.den+B.num*A.den))^2:=by
   rw [odd_mul_alphaY,B.even_eq,B.odd_eq,map_add,map_mul,map_mul,add_pow_char _ _ 2]
   ring
-
 theorem alpha_next_odd_ne {c l ν M:F[X]} {f q:E}
     (A:AlphaLayer c l ν M f q) (dn:rationalDerivative q≠0):
     rationalOdd A.next≠0:=by
@@ -151,7 +133,6 @@ theorem alpha_next_odd_ne {c l ν M:F[X]} {f q:E}
   apply dn
   change (rationalOdd q)^2=0
   rw [A.wronskian,mul_comm A.next,odd_square_mul,h,mul_zero,zero_pow (by decide)]
-
 theorem alpha_plane_odd {c l ν M:F[X]} {f q:E}
     (A:AlphaLayer c l ν M f q) (a b v v₀ R:E)
     (ab:a*b=ι M*f) (qn:q≠0)
@@ -173,7 +154,6 @@ theorem alpha_plane_odd {c l ν M:F[X]} {f q:E}
   constructor
   · rw [line,mul_add,odd_add,wb,odd_square_mul]
   · rw [line,mul_add,odd_add,wa,odd_square_mul]
-
 omit [PerfectRing F 2] in
 theorem alphaY_separable {c yn yd:F[X]} (cop:IsCoprime yn yd):
     Separable (alphaY c yn yd):=by
@@ -192,12 +172,10 @@ theorem alphaY_separable {c yn yd:F[X]} (cop:IsCoprime yn yd):
     linear_combination h
   rw [separable_def,der]
   exact cop'
-
 omit [PerfectRing F 2] in
 theorem alphaY_squarefree {c yn yd:F[X]} (cop:IsCoprime yn yd):
     Squarefree (alphaY c yn yd):=
   (alphaY_separable cop).squarefree
-
 theorem discriminant_zero_of_cross_zero (c yn yd:F[X]) (ydn:yd≠0) (f₁:E)
     (Pzero:rationalOdd (f₁*ι (alphaY c yn yd))=0):
     rationalOdd ((rationalEven f₁+ι c*Xf*rationalOdd f₁)*rationalOdd f₁)=0:=by
@@ -213,7 +191,6 @@ theorem discriminant_zero_of_cross_zero (c yn yd:F[X]) (ydn:yd≠0) (f₁:E)
     apply (eq_div_iff (pow_ne_zero 2 nd)).mpr
     linear_combination U*h
   exact (rational_parts_of_form (u:=V*U) (a:=U*ι yn/ι yd) (b:=0) (by simpa using s)).2
-
 omit [PerfectRing F 2] in
 theorem alpha_phi_fourth {c l ν M yn yd:F[X]}
     (loc:M*yd^4=l^4*alphaY c yn yd+(alphaG l ν yn yd)^4)
@@ -226,5 +203,4 @@ theorem alpha_phi_fourth {c l ν M yn yd:F[X]}
   simp only [map_add,map_mul,map_pow] at h
   rw [four,mul_pow,mul_pow]
   linear_combination -T^4*h
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

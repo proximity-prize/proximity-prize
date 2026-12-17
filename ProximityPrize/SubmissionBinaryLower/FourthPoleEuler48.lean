@@ -22,7 +22,6 @@ theorem count (n d:ℕ) : Fintype.card (Box n d)=n^2*d := by
   induction n with
   | zero => simp
   | succ n ih =>rw [Finset.sum_range_succ,ih];ring
-
 def record (R:K[X]) (n:ℕ) : BiPoly K →ₗ[K] (Box n R.natDegree→ K) where
   toFun Q a := (Q.coeff (2*a.1.1.val-a.1.2.val)%ₘ(R^(a.1.2.val+1))).coeff
     (a.1.2.val*R.natDegree+a.2.val)
@@ -30,7 +29,6 @@ def record (R:K[X]) (n:ℕ) : BiPoly K →ₗ[K] (Box n R.natDegree→ K) where
   map_smul' c Q:=by
     funext i
     simp only [Polynomial.coeff_smul,smul_modByMonic,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
-
 theorem even_step (R:K[X]) (n j k:ℕ) (Q:BiPoly K) (m:Monic R)
     (test:record R n Q=0) (jk:j+k<2*n) (e:j%2=k%2)
     (div:R^j∣Q.coeff k) : R^(j+1)∣Q.coeff k := by
@@ -56,7 +54,6 @@ theorem even_step (R:K[X]) (n j k:ℕ) (Q:BiPoly K) (m:Monic R)
   have ld:=natDegree_le_of_dvd prior vn
   rw [natDegree_pow] at ld
   exact leadingCoeff_ne_zero.mpr vn (vs _ ld hd)
-
 theorem euler (H F V:BiPoly K) (R:K[X]) (n:ℕ)
     (fl:H*dXBi V=F*V.derivative) (fz:F.coeff 0=0)
     (F1:F.coeff 1=(H.coeff 0).derivative)
@@ -78,6 +75,5 @@ theorem euler (H F V:BiPoly K) (R:K[X]) (n:ℕ)
         exact odd_step R B _ j k m.ne_zero cop ((pow_dvd_pow _ hj).trans foc) prev e
     exact go _ le_rfl
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

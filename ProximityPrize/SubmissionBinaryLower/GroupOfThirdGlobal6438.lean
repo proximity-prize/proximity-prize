@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogRoot6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogArithmetic6430
@@ -83,7 +84,7 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data : A.TerminalData B r)
     (bn : D.gj 1≠0) (qn : q≠0) (p0 : s.P0≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595) :
     TerminalHighDegrees (terminalCoordinates A B r)
       (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
       (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -188,7 +189,7 @@ structure NativeInputs (A : NativeAlphaData s p q R T) (r : K[X]) : Prop where
   Tn : T ≠ 0
   norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
     (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4
-  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 473270
+  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 475595
   cap : ∀ i, D.k i ≤ 3
   primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0
@@ -313,7 +314,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     0 ≤ AstraLog6430.gain j l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
       (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
       (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
-      (ord x (ext (planeMap (A.secondG B)))) (((2^l : ℕ) : ℤ)*ord x (rationalDerivative f/f)) := by
+      (ord x (ext (planeMap (A.secondG B)))) (((2^l : ℕ) : ℤ)*ord x (rationalDerivative f/f)) (ord x (ext (planeMap (D.gj 2)))) := by
   obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
   obtain ⟨m, pr⟩ := data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
     input.Tn input.norm input.width input.cap input.primitive x atSite
@@ -369,11 +370,11 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
   have hS := sI.so
   rw [ai, av]
   change 0 ≤ AstraLog6430.gain j l kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
-    n.finalSource w n.secondNumerator (h*d)
+    n.finalSource w n.secondNumerator (h*d) n.leading
   by_cases g0 : n.secondNumerator = 0
   · obtain ⟨_, _, _, hw, hneg, hthree⟩ := wall1_caseA_bounds pr g0
     rw [g0]
-    exact AstraLog6430.zero sI hw hneg hthree
+    exact AstraLog6430.zero sI pr.leading_nonneg hw hneg hthree
       (AstraLog6430.away_log_bound hh (h2.trans zdiv) (by linarith only [hord]) lo) sep par (by rw [g0] at depth;exact depth)
   have gpos : 0 < n.secondNumerator := lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm g0)
   have G8 := hg8.trans (Int.le_of_dvd gpos gdiv)
@@ -409,7 +410,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       · obtain ⟨one,_, eq,_⟩ := corner
         unfold w rX at *
         omega
-    exact AstraLog6430.far sI G8 far.1 (by linarith only [hLo, hG4]) g8div wu sep depth j16 far.2
+    exact AstraLog6430.far sI pr.leading_nonneg (by omega) G8 far.1 (by linarith only [hLo, hG4]) g8div wu sep depth j16 far.2
   have far0 : 4*rX<5*n.secondNumerator := by
     by_contra! h
     exact far ⟨by omega, fun _ _ => Or.inl h⟩
@@ -420,7 +421,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       (hF : 0 < n.leading+2*n.secondNumerator-w-rX)
       (wBound : Kx = rX-w → w-n.secondNumerator+h ≤ kind.lowAllowance) :
       0 ≤ AstraLog6430.gain j l kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
-        n.finalSource w n.secondNumerator (h*d) := by
+        n.finalSource w n.secondNumerator (h*d) n.leading := by
     obtain ⟨_, _, _, hLS, hthree⟩ := wall1_caseB_lt pr gpos hC
     obtain ⟨unit, h1, hn⟩ := rho_near data x df hf pr hz hF hLS
     have hK : Kx=rX-w := by rw [unit, hz, mul_zero, zero_add] at hord; omega
@@ -430,7 +431,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       have hl := pr.source_lower
       linarith only [hp, hl]
     have hlog' := mul_le_mul_of_nonneg_left hlog hh.le
-    exact AstraLog6430.near sI hthree hK
+    exact AstraLog6430.near sI pr.leading_nonneg hthree hK
       (AstraLog6430.near_log_bound hh (h2.trans gdiv) hc pr.cross_polynomial_nonneg
         pr.first_denominator_nonneg pr.leading_nonneg (wBound hK) hlog' hn) G8 g8div ve j16
   by_cases hwr : w ≤ rX
@@ -455,7 +456,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
   · obtain ⟨hC, _, _, _, main | corner⟩ := wall1_caseC_dichotomy pr G8 (lt_of_not_ge hwr)
     · obtain ⟨we, _, wu, _, pay, _⟩ := main
       refine AstraLog6430.mainCase sI G8 pr.leading_nonneg (fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1)
-        we wu pay ?_ sep g8div depth (by omega) j16
+        we wu pay ?_ sep g8div depth (by omega) j16 par
       intro bad
       have bad' := AstraLog6430.bad_log_of_powers j l n.secondNumerator h (ord x f) d
         j3 hl he gdivInt G8 lo bad
@@ -516,16 +517,18 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
     (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
     (df₂ : (J*e).derivative ≠ 0)
     (f : EL) (df : rationalDerivative f ≠ 0) (hf : rho data = f^(2^l)) :
-    logRow (terminalCoordinates A B r) := by
+    logRow (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) := by
   let g := ext (planeMap (A.secondG B))
   let rv := ext R
   let k := ext A.terminalK
   let d := ext (A.terminalD B)
   let y := ext (A.terminalY B)
   let log := rationalDerivative f/f
+  let lead:=planeMap (D.gj 2)
   let sites : Finset L :=
-    ((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
-    ((terminalSupport y ∪ terminalSupport log) ∪ (alphaThreeSites D ∪ orderOneSites D))
+    ((((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
+      ((terminalSupport y ∪ terminalSupport log) ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪
+      terminalSupport (ext lead)) ∪ ((D.gj 2).map (algebraMap K L)).roots.toFinset
   have sg : terminalSupport g ⊆ sites := by intro x hx; simp [sites, hx]
   have sr : terminalSupport rv ⊆ sites := by intro x hx; simp [sites, hx]
   have sk : terminalSupport k ⊆ sites := by intro x hx; simp [sites, hx]
@@ -540,9 +543,21 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
     exact rho_ne data (by rw [hf, z, zero_pow (by positivity)])
   have lh : h*spatialDegree log ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos (by dsimp [h]; positivity) ((terminal_log_degree fN df).trans (by decide))
+  have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx;simp [sites,hx]
+  have osum:(∑ x∈sites,ord x (ext lead)%2)=
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
+    rw [reduced_leading_degree_eq_odd_sum (algebraMap K L) (D.gj 2) D.g2_ne_zero sites Finset.subset_union_right,Nat.cast_sum]
+    apply Finset.sum_congr rfl
+    intro x _
+    dsimp only [lead]
+    rw [extended_polynomial_order]
+    omega
+  have asum:(∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ):=by
+    rw [terminal_sum_degree (ext lead) sites sa,spatialDegree_extend (algebraMap K L) lead (plane_ne D.g2_ne_zero)]
+    exact spatialDegree_algebraMap _
   have hpoint (x : L) (_ : x ∈ sites) :
       0 ≤ AstraLog6430.gain j l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
-        (ord x k) (2*ord x d+ord x y) (ord x y) (ord x g-ord x rv) (ord x g) (h*ord x log) :=
+        (ord x k) (2*ord x d+ord x y) (ord x y) (ord x g-ord x rv) (ord x g) (h*ord x log) (ord x (ext lead)) :=
     pointwise_gain data input j l j3 hl J e Jn en gPow dPow f df hf x
   have sum := Finset.sum_le_sum hpoint
   have av := sum_allowance_le D sites
@@ -593,13 +608,14 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
-      have iSum : 148*(524288 + (B.den.natDegree:ℤ))-72*spatialDegree R-
-          78*spatialDegree (nativeDeterminantValue p q r)-
-          92*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          21*(alphaY (C A.eta) B.num B.den).natDegree-492*(D.n0:ℤ)-240*(D.n1:ℤ)+232*(D.n3:ℤ)-
-          12*(B.den.natDegree:ℤ) ≤ 0 := by
+      have iSum : 348*(524288 + (B.den.natDegree:ℤ))-200*spatialDegree R-
+          198*spatialDegree (nativeDeterminantValue p q r)-
+          188*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          30*(alphaY (C A.eta) B.num B.den).natDegree-1200*(D.n0:ℤ)-804*(D.n1:ℤ)+568*(D.n3:ℤ)-
+          40*(B.den.natDegree:ℤ)-16*(((D.gj 2).natDegree:ℤ)-
+            ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)) ≤ 0 := by
         push_cast at av
-        linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge]
+        linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge,osum,asum]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
       push_cast at qSum
       rw [denominator_coordinate (A := A) (B := B) (r := r),
@@ -608,7 +624,8 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
       right
       left
       unfold qDegree
-      rw [add_sub_cancel_left]
+      have co8:terminalCoordinates A B r 8=((D.gj 2).natDegree:ℚ):=Int.cast_natCast _
+      rw [add_sub_cancel_left,co8]
       exact qSum
     · simp only [AstraLog6430.gain, ite_eq_right hl0, ite_eq_right hl1, Finset.sum_const_zero, Finset.sum_sub_distrib,
         Finset.sum_add_distrib, ← Finset.mul_sum,
@@ -1407,7 +1424,7 @@ theorem native_terminal_wall1_III_global_6438
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475595)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)

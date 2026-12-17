@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthScalar47
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -21,24 +20,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 section
-
 noncomputable def low (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=> D.k i < 2)
 noncomputable def off (S:KerD45Syzygy D):Finset I:=
   Finset.univ.filter (fun i=> 2≤D.k i∧i ∉ planeIndices S)
 noncomputable def loc (A:Finset I):K[X]:= ∏ i∈A,(X-C (BinaryIRSProfile.domain i))
-
 theorem loc_nonzero (A:Finset I):loc A≠0:=
   Finset.prod_ne_zero_iff.mpr fun _ _=> X_sub_C_ne_zero _
-
 theorem loc_deg (A:Finset I):(loc A).natDegree=A.card:=by
   unfold loc
   rw [natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero (BinaryIRSProfile.domain i))]
   simp
-
 private theorem pair_count {J:Type*} [Fintype J] [DecidableEq J] (k:J→ℕ):
     (Finset.univ.filter fun i=> k i < 2).card =
       (Finset.univ.filter fun i=> k i=0).card+(Finset.univ.filter fun i=> k i=1).card:=by
@@ -52,11 +45,9 @@ private theorem pair_count {J:Type*} [Fintype J] [DecidableEq J] (k:J→ℕ):
     have:=(Finset.mem_filter.mp hj).2
     omega
   rw [he];exact Finset.card_union_of_disjoint hd
-
 theorem low_card (D:KerD45Data):(low D).card=D.n0+D.n1:=by
   unfold low KerD45Data.n0 KerD45Data.n1
   exact pair_count D.k
-
 theorem loc_split (S:KerD45Syzygy D):
     Ndom=loc (low D)*loc (off S)*loc (highPlaneSites S):=by
   have hd:Disjoint (low D) (off S):=by
@@ -76,14 +67,12 @@ theorem loc_split (S:KerD45Syzygy D):
       simp [highPlaneSites,low,off,h,q] <;> omega
   unfold Ndom loc
   rw [he,Finset.prod_union hf,Finset.prod_union hd]
-
 theorem loc_sum (S:KerD45Syzygy D):
     (low D).card+(off S).card+(highPlaneSites S).card=2097152:=by
   have h:=locator_degree
   rw [loc_split S,natDegree_mul (mul_ne_zero (loc_nonzero _) (loc_nonzero _)) (loc_nonzero _),
     natDegree_mul (loc_nonzero _) (loc_nonzero _),loc_deg,loc_deg,loc_deg] at h
   exact h
-
 theorem loc_dvd_pow {P:K[X]} (A:Finset I) (k:ℕ)
     (div: ∀ i∈A,(X-C (BinaryIRSProfile.domain i))^k ∣ P):(loc A)^k ∣ P:=by
   unfold loc
@@ -100,11 +89,9 @@ theorem loc_dvd_pow {P:K[X]} (A:Finset I) (k:ℕ)
       _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
       _=1:=by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
   · exact div
-
 theorem loc_factor (i:I) (A:Finset I) (hi:i∈A):
     X-C (BinaryIRSProfile.domain i) ∣ loc A:=
   Finset.dvd_prod_of_mem _ hi
-
 theorem middle_m (D:KerD45Data):
     ∃ m:K[X],D.gj 1*(loc (low D))^2=Ndom*m:=by
   have eq:Ndom=loc Finset.univ:=rfl
@@ -119,10 +106,8 @@ theorem middle_m (D:KerD45Data):
   · apply dvd_mul_of_dvd_left
     simpa only [pow_one] using (pow_dvd_pow (X-C (BinaryIRSProfile.domain i)) (by omega:1≤2*D.k i-3)).trans
       (B6407HighThreeProfile.native_middle_contact (D:=D) i)
-
 end
 section
-
 theorem recv47 (D:KerD45Data) (i:I):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1)∣
       D.gj 2*(C (D.y i))^4+D.gj 1*(C (D.y i))^2+D.gj 0:=by
@@ -143,10 +128,6 @@ theorem recv47 (D:KerD45Data) (i:I):
   intro j hj
   rw [shift]
   exact (D.local_biMult_f0_f1 i).2 j 0 (by omega)
-
-/-- An order at least three supplies a common linear factor. The Hasse
-operator gains three powers of it. Dividing first leaves the four powers
-from an incident plane point available independently. -/
 private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
     (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
     (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
@@ -176,7 +157,6 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   rw [show (7:ℕ)=3+4 by decide,pow_add]
   exact mul_dvd_mul dvd_rfl (op_local_dvd A B G δ R M κ hκ flat x y dom on
     (dvd_iff_isRoot.mp mb) rc)
-
 private theorem weight_sum46 {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) (k:J→ℕ):
     (∑ i,((if i∈G then 4 else 0)+(if 3≤ k i then 3 else 0))) =
       4*G.card+3*(Finset.univ.filter fun i=> 3≤k i).card:=by
@@ -184,10 +164,8 @@ private theorem weight_sum46 {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) 
   rw [Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
     Finset.sum_const,Finset.sum_const,smul_eq_mul,smul_eq_mul]
   ring
-
 noncomputable def OpSite (S:KerD45Syzygy D) (κ:K[X]):K[X]:=
   op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))
-
 theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
     (hκ:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (pn:OpSite S κ≠0): ∃ E:K[X],E≠0 ∧
@@ -246,7 +224,6 @@ theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
   refine ⟨E,en,he,?_⟩
   rw [he,natDegree_mul (pow_ne_zero _ (loc_nonzero _)) en,natDegree_pow,loc_deg] at low
   exact Nat.le_of_add_le_add_left low
-
 end
 section
 private theorem card_plane47 {D:KerD45Data} (S:KerD45Syzygy D):
@@ -282,15 +259,12 @@ private theorem card_plane47 {D:KerD45Data} (S:KerD45Syzygy D):
     ext i
     simp only [t,Finset.mem_filter]
   rw [s_card,t_card]
-
 noncomputable def cost (D:KerD45Data):ℕ:=D.W_F+1 - 5*wY
 noncomputable def delta (S:KerD45Syzygy D):=S.p.comp (X^2)
 noncomputable def over47 (S:KerD45Syzygy D):ℕ:=
   S.R.natDegree - (delta S).natDegree - wY
-
 theorem delta_nonzero (S:KerD45Syzygy D):delta S≠0:=
   fun h=> S.hp ((comp_X_sq_eq_zero_iff _).mp h)
-
 theorem degABC (D:KerD45Data):
     (D.gj 2).natDegree≤cost D∧(D.gj 1).natDegree≤cost D+2*wY ∧
     (D.gj 0).natDegree≤cost D+4*wY:=by
@@ -300,7 +274,6 @@ theorem degABC (D:KerD45Data):
   norm_num at a b c
   unfold cost
   omega
-
 theorem syz_degree (S:KerD45Syzygy D):
     (delta S).natDegree+over47 S+S.Q2.natDegree+1≤4*wY+2*cost D:=by
   have lo:=D.hWF_lo
@@ -309,16 +282,14 @@ theorem syz_degree (S:KerD45Syzygy D):
   unfold cost over47 delta
   rw [natDegree_comp_X_sq]
   omega
-
 theorem Q2_lower47 (S:KerD45Syzygy D):
     4*(D.n2+2*D.n3)≤S.Q2.natDegree+2*(highPlaneSites S).card:=by
   rw [card_plane47]
   have eq:=S.Q2_U_bound
   omega
-
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
     (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3):
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400759+1195*D.n3):
     Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
       (loc (off S)).natDegree (over47 S) E.natDegree ∧
     (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -351,10 +322,8 @@ theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   norm_num [wY] at sd dj
   unfold e at dj
   exact ⟨⟨by omega,by omega,by omega,by omega,by omega,by omega,by omega,by omega,by omega,by omega⟩,by omega⟩
-
 end
 section
-
 theorem syz_num (S:KerD45Syzygy D) (p q r:K[X])
     (pn:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -400,9 +369,7 @@ theorem syz_num (S:KerD45Syzygy D) (p q r:K[X])
     exact v (by rw [← dp4,hp,zero_pow (by decide)])
   refine ⟨P,v0,dp,dp4,z,?_⟩
   rw [hu,show P+p=U from by unfold P;rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]]
-
 noncomputable def polyF (a b c δ R:K[X]):K[X]:=a*R^4+b*δ^2*R^2+c*δ^4
-
 theorem polyF_id (a b c δ R p q r P:K[X]) (p2:p^2=(a*c).derivative)
     (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative)
     (z:r*δ^2=q*R^2) (dp:P^2=p^2+q*r):
@@ -416,24 +383,25 @@ theorem polyF_id (a b c δ R p q r P:K[X]) (p2:p^2=(a*c).derivative)
     _=a*(q*R^2)^2+b*δ^2*q*(q*R^2)+c*q^2*δ^4:=by ring
     _=(a*r^2+c*q^2)*δ^4+b*δ^4*q*r:=by rw [←z];ring
     _=_:=by rw [syz];ring
-
 end
 section
-
-theorem loc_nonlow (S:KerD45Syzygy D):
-    (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4 ∣ S.Q2.comp (X^2):=by
+noncomputable def triples6451 (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=>3≤D.k i)
+theorem loc_nonlow_triple (S:KerD45Syzygy D):
+    (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4*loc (triples6451 D)^8 ∣ S.Q2.comp (X^2):=by
   let G:=highPlaneSites S
   let O:=off S
-  let w (i:I):=(if i∈O then 8 else 0)+(if i∈G then 4 else 0)
+  let V:=triples6451 D
+  let w (i:I):=(if i∈O then 8 else 0)+(if i∈G then 4 else 0)+(if i∈V then 8 else 0)
   have he:(∏ i:I,(X-C (BinaryIRSProfile.domain i))^w i) =
-      (loc O*loc G)^4*(loc O)^4:=by
+      (loc O*loc G)^4*(loc O)^4*(loc V)^8:=by
     have ofil:Finset.univ.filter (fun i=> i∈O)=O:=by ext;simp
     have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
+    have vfil:Finset.univ.filter (fun i=> i∈V)=V:=by ext;simp
     simp only [w,pow_add,Finset.prod_mul_distrib]
     have pi (x:K[X]) (h:Prop) [Decidable h] (k:ℕ):
         x^(if h then k else 0)=(if h then x^k else 1):=by split <;> simp
     simp only [pi]
-    rw [← Finset.prod_filter, ← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow]
+    rw [← Finset.prod_filter, ← Finset.prod_filter,← Finset.prod_filter,ofil,gfil,vfil,Finset.prod_pow,Finset.prod_pow,Finset.prod_pow]
     unfold loc;ring
   rw [←he]
   apply Finset.prod_dvd_of_coprime
@@ -454,16 +422,24 @@ theorem loc_nonlow (S:KerD45Syzygy D):
     have no: ¬S.isU0 i:=fun h=> hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
     have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U1 i no)
     apply (pow_dvd_pow _ _).trans d
-    simp [w,out,ng]
+    simp [w,out,ng,V,triples6451]
     split_ifs <;> omega
   by_cases inn:i∈G
   · have hi:=(Finset.mem_filter.mp inn).2
     have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U0 i)
     apply (pow_dvd_pow _ _).trans d
-    simp [w,out,inn]
+    simp [w,out,inn,V,triples6451]
     split_ifs <;> omega
-  simp [w,out,inn]
-
+  have nv:i∉V:=by
+    intro h
+    have hi:2≤D.k i:=le_trans (by decide:2≤3) (Finset.mem_filter.mp h).2
+    by_cases on:i∈planeIndices S
+    · exact inn (Finset.mem_filter.mpr ⟨on,hi⟩)
+    exact out (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,on⟩)
+  simp [w,out,inn,nv]
+theorem loc_nonlow (S:KerD45Syzygy D):
+    (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4 ∣ S.Q2.comp (X^2):=by
+  exact (dvd_mul_right _ _).trans (loc_nonlow_triple S)
 theorem split_num (S:KerD45Syzygy D) (P:K[X]) (np:P≠0)
     (dp:P^4=(delta S)^2*(S.Q2.comp (X^2))):
     ∃ B:K[X],B≠0∧P=loc (off S)*loc (highPlaneSites S)*B ∧
@@ -498,7 +474,6 @@ theorem split_num (S:KerD45Syzygy D) (P:K[X]) (np:P≠0)
     norm_num [wY] at sf
     have ls:=loc_sum S
     rw [loc_deg];omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
@@ -520,9 +495,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 theorem loc_nonlow_P47 (S:KerD45Syzygy D):
     (loc (highPlaneSites S))^4*(loc (off S))^2 ∣ S.P0.comp (X^2):=by
   let G:=highPlaneSites S
@@ -566,12 +539,12 @@ theorem loc_nonlow_P47 (S:KerD45Syzygy D):
     simp [w,out,inn]
     split_ifs <;> omega
   simp [w,out,inn]
-
 theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (r2:r^2=(D.gj 1*D.gj 0).derivative):
     ∃ C0:K[X],C0≠0∧p^2+q*r=delta S*loc (highPlaneSites S)^2*loc (off S)^4*C0 ∧
+      loc (triples6451 D)^4∣C0 ∧
       C0.natDegree+(delta S).natDegree+2*(loc (off S)).natDegree+over47 S+5 ≤
           2*cost D+2*(loc (low D)).natDegree:=by
   obtain ⟨ab,ac,bc⟩:=native_Wronskians S
@@ -586,15 +559,17 @@ theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
     intro h
     rw [h,zero_pow (by decide:2≠0)] at hh
     exact mul_ne_zero (pow_ne_zero _ dn) Qn hh.symm
-  obtain ⟨B,hb⟩:=loc_nonlow S
-  have div:delta S*loc (highPlaneSites S)^2*loc (off S)^4 ∣ p^2+q*r:=by
+  obtain ⟨B,hb⟩:=loc_nonlow_triple S
+  have div:delta S*loc (highPlaneSites S)^2*loc (off S)^4*loc (triples6451 D)^4 ∣ p^2+q*r:=by
     apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
     use B
     rw [hh,hb]
     ring
-  obtain ⟨C0,hc⟩:=div
+  obtain ⟨E,e⟩:=div
+  let C0:=loc (triples6451 D)^4*E
+  have hc:p^2+q*r=delta S*loc (highPlaneSites S)^2*loc (off S)^4*C0:=e.trans (mul_assoc _ _ _)
   have cn:=right_ne_zero_of_mul (hc ▸ kn:delta S*loc (highPlaneSites S)^2*loc (off S)^4*C0≠0)
-  refine ⟨C0,cn,hc,?_⟩
+  refine ⟨C0,cn,hc,dvd_mul_right _ _,?_⟩
   have h:=congrArg natDegree hh
   have g:=loc_nonzero (highPlaneSites S)
   have o:=loc_nonzero (off S)
@@ -606,7 +581,6 @@ theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
   have sf:=syz_degree S
   norm_num [wY] at sf
   rw [loc_deg,loc_deg];omega
-
 theorem upper_R47 (S:KerD45Syzygy D) (q:K[X]) (q2:q^2=(D.gj 2*D.gj 1).derivative):
     (q^2*S.R).natDegree≤(delta S).natDegree+3*wY+2*cost D:=by
   have h1:=syzygy_derivative S 1
@@ -626,7 +600,6 @@ theorem upper_R47 (S:KerD45Syzygy D) (q:K[X]) (q2:q^2=(D.gj 2*D.gj 1).derivative
   refine Nat.add_le_add le_rfl ?_
   apply (natDegree_add_le _ _).trans
   apply max_le <;> apply natDegree_mul_le.trans <;> rw [natDegree_comp_X_sq] <;> unfold cost at * <;> omega
-
 theorem split_A47 (S:KerD45Syzygy D) (q r Δ:K[X]) (p0:S.P0≠0)
     (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -682,12 +655,10 @@ theorem split_A47 (S:KerD45Syzygy D) (q r Δ:K[X]) (p0:S.P0≠0)
   have ls:=loc_sum S
   norm_num [wY] at a1 a2
   rw [loc_deg,loc_deg];omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -704,23 +675,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 private theorem L_cube47 (a κ J:K[X]):
     L κ (a^3*J)=a*op a κ J:=by
   unfold L op
   rw [show a^3=a^2*a by ring]
   simp only [hasse2_mul,hasse2_square,derivative_mul,derivative_square,zero_mul,zero_add]
   ring
-
 theorem L_sq47 (κ M f g:K[X]) (mh:hasseDeriv 2 M=κ*M.derivative):
     L κ (f^2+M*g^2)=f.derivative^2+M*g.derivative^2:=by
   unfold L
   simp only [map_add,hasse2_mul,hasse2_square,derivative_mul,derivative_square,mh,
     zero_mul,mul_zero,zero_add,add_zero]
   linear_combination κ*M.derivative*g^2*CharTwo.two_eq_zero (R:=K[X])
-
 theorem L_left47 (κ M a b c δ R Q:K[X]) (μ:K)
     (mh:hasseDeriv 2 M=κ*M.derivative) (dd:δ.derivative=0):
     L κ (C μ*a^3*M*polyF a b c δ R*Q^4) =
@@ -732,7 +699,6 @@ theorem L_left47 (κ M a b c δ R Q:K[X]) (μ:K)
     op_add,op_mul_flat _ _ _ _ (derivative_square _) (by rw [hasse2_square,dd];simp),
     op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),op_aM _ _ _ mh]
   ring
-
 theorem middle_g47 (M a b q m lo:K[X]) (μ:K) (md:M.derivative=C μ)
     (mm:b*lo^2=M*m) (q2:q^2=(a*b).derivative):
     ∃ g:K[X],g^2=(a*m).derivative∧(q*lo)^2=C μ*a*m+M*g^2:=by
@@ -741,7 +707,6 @@ theorem middle_g47 (M a b q m lo:K[X]) (μ:K) (md:M.derivative=C μ)
   have eq:=congrArg derivative (show a*b*lo^2=M*(a*m) by rw [mul_assoc,mm];ring)
   rw [derivative_mul,derivative_square,mul_zero,add_zero,←q2,derivative_mul,md,hg] at eq
   rw [mul_pow,eq,mul_assoc (C μ)]
-
 theorem norm_id47 (a M m Q g G O lo δ B b c R:K[X]) (μ:K)
     (sm:M=lo*O*G) (qq:Q^2=C μ*a*m+M*g^2)
     (ff:Q^2*polyF a b c δ R=M*m*δ^4*(O*G*B)^2):
@@ -752,10 +717,8 @@ theorem norm_id47 (a M m Q g G O lo δ B b c R:K[X]) (μ:K)
     _=C μ*a^3*M*Q^2*(Q^2*polyF a b c δ R):=by ring
     _=(C μ*a*m)*a^2*M^2*δ^4*(O*G*B)^2*Q^2:=by rw [ff];ring
     _=_:=by rw [qt,sm];ring
-
 noncomputable def flatH (δ O a lo B:K[X]):K[X]:=δ*O^2*(a*lo*B).derivative
 noncomputable def flatJ (δ O a lo B g Q:K[X]):K[X]:=δ*O^2*(a*lo*B*g*Q).derivative
-
 theorem h_order47 (κ M a b c δ R Q E G O lo B g m:K[X]) (μ:K)
     (mh:hasseDeriv 2 M=κ*M.derivative) (dd:δ.derivative=0)
     (dn:δ≠0) (gn:G≠0) (sm:M=lo*O*G) (qq:Q^2=C μ*a*m+M*g^2)
@@ -771,13 +734,11 @@ theorem h_order47 (κ M a b c δ R Q E G O lo B g m:K[X]) (μ:K)
   apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 dn) (pow_ne_zero 4 gn))
   unfold flatH flatJ
   linear_combination v
-
 theorem flatH_flat (δ O a lo B:K[X]) (dd:δ.derivative=0):
     (flatH δ O a lo B).derivative=0:=by
   unfold flatH
   rw [derivative_mul,derivative_twice_zero,derivative_mul,dd,derivative_square]
   simp
-
 theorem get_flatJ (M a Q H Jy E:K[X]) (μ:K) (mn:μ≠0)
     (md:M.derivative=C μ) (qn:Q≠0)
     (eq:C μ*a*E*Q^4=Q^4*H^2+M*Jy^2) (yd:Jy.derivative=0):
@@ -802,7 +763,6 @@ theorem get_flatJ (M a Q H Jy E:K[X]) (μ:K) (mn:μ≠0)
   apply mul_right_cancel₀ (pow_ne_zero 4 qn)
   rw [eq,hj]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -823,12 +783,9 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 section
 attribute [local irreducible] Ndom
-
 theorem polyFt (a b c δ R p q r:K[X]) (p2:p^2=(a*c).derivative)
     (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative):
     q^2*polyF a b c δ R=a*(r*δ^2+q*R^2)^2+b*δ^2*(p*δ+q*R)^2:=by
@@ -838,13 +795,11 @@ theorem polyFt (a b c δ R p q r:K[X]) (p2:p^2=(a*c).derivative)
   unfold polyF
   rw [add_pow_char _ _ 2,add_pow_char _ _ 2]
   linear_combination δ^4*syz - a*r^2*δ^4*CharTwo.two_eq_zero (R:=K[X])
-
 theorem delta_qq (S:KerD45Syzygy D) (q Δ:K[X])
     (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative):Δ ∣ q:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
   rw [dd,q2,(native_Wronskians S).1]
   exact dvd_mul_right _ _
-
 theorem loc_sq (A:Finset I) (P:K[X]) (h:loc A ∣ P^2):loc A ∣ P:=by
   rw [←pow_one (loc A)]
   apply loc_dvd_pow
@@ -853,7 +808,6 @@ theorem loc_sq (A:Finset I) (P:K[X]) (h:loc A ∣ P^2):loc A ∣ P:=by
   have v:=dvd_iff_isRoot.mp ((loc_factor i A hi).trans h)
   rw [IsRoot,eval_pow] at v
   exact dvd_iff_isRoot.mpr (sq_eq_zero_iff.mp v)
-
 theorem split_B47 (Δ δ G p q q1 r R C0 Z0:K[X]) (A:Finset I)
     (dn:Δ≠0) (gn:G≠0) (dd:Δ^2=δ) (dq:q=Δ*q1)
     (kz:p^2+q*r=δ*G^2*loc A^4*C0)
@@ -874,7 +828,6 @@ theorem split_B47 (Δ δ G p q q1 r R C0 Z0:K[X]) (A:Finset I)
   refine ⟨B,by rw [hv,hb];ring,?_⟩
   apply mul_left_cancel₀ (loc_nonzero A)
   rw [←tv,hb];ring
-
 theorem split_C47 (Δ δ G p q q1 r R C0 Z0:K[X]) (A:Finset I)
     (dn:Δ≠0) (gn:G≠0) (dd:Δ^2=δ) (dq:q=Δ*q1)
     (kz:p^2+q*r=δ*G^2*loc A^4*C0)
@@ -887,11 +840,8 @@ theorem split_C47 (Δ δ G p q q1 r R C0 Z0:K[X]) (A:Finset I)
     linear_combination -Δ^2*L^2*loc A*eq-Δ^6*L^2*loc A^4*C0*CharTwo.two_eq_zero (R:=K[X])
   rw [hv,map_add,derivative_square,derivative_mul,derivative_square,←dd]
   ring
-
 end
 section
-/-- Pair the plane and determinant factorizations before the second Hasse operation.
-The first square of the shifted minor drops out when differentiated. -/
 theorem twin_norm_id47 (M a b c δ R q Q q1 G O lo B g m Δ C0 Z0:K[X]) (μ γ:K)
     (mg:γ^2=μ) (dd:Δ^2=δ) (sm:M=lo*O*G) (mm:b*lo^2=M*m)
     (ql:Q=q*lo) (qd:q=Δ*q1) (qq:Q^2=C μ*a*m+M*g^2)
@@ -920,7 +870,6 @@ theorem twin_norm_id47 (M a b c δ R q Q q1 G O lo B g m Δ C0 Z0:K[X]) (μ γ:K
     _=M*(C μ*a^4*lo^2*(Δ*G^2*O*Z0)^2*Q^2) +
       (C μ*a*m)*a^2*M^2*Q^2*δ^2*(Δ*G*O*B)^2:=by rw [eq];ring
     _=_:=by rw [split,qt,sm];ring
-
 theorem twin_flat47 (κ M a b c δ R q Q q1 E G O lo B g m Δ C0 Z0:K[X]) (μ γ:K)
     (mn:μ≠0) (md:M.derivative=C μ) (mh:hasseDeriv 2 M=κ*M.derivative)
     (mg:γ^2=μ) (dd:Δ^2=δ) (dn:δ≠0) (gn:G≠0) (qn:Q≠0) (sm:M=lo*O*G)
@@ -953,7 +902,6 @@ theorem twin_flat47 (κ M a b c δ R q Q q1 E G O lo B g m Δ C0 Z0:K[X]) (μ γ
   apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 dn) (pow_ne_zero 4 gn))
   unfold V
   linear_combination v
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
@@ -975,9 +923,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
   μ:K
@@ -1033,10 +979,8 @@ structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
       (loc (off S)).natDegree (over47 S) E.natDegree
   slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
       2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
-
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
 noncomputable def Q:=f.q*loc (low D)
 noncomputable def K0:=(f.g*f.Q).derivative
@@ -1044,7 +988,6 @@ noncomputable def P:=f.g*f.H+f.Q*f.J
 noncomputable def «Y» :=f.Δ*loc (low D)*loc (off S)*f.Z0
 noncomputable def L0:=(f.g*f.Y).derivative
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -1065,23 +1008,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 theorem nQ:f.Q≠0:=mul_ne_zero f.qn (loc_nonzero _)
-
 theorem Qsq:f.Q^2=C f.μ*D.gj 2*f.m+Ndom*f.g^2:=f.qq
-
 theorem Hsq:C f.μ*D.gj 2*f.E=f.H^2+Ndom*f.J^2:=f.hj
-
 theorem Hflat:f.H.derivative=0:=by
   rw [H,derivative_mul,derivative_square,derivative_twice_zero]
   ring
-
 theorem PQ:f.Q*f.P=D.gj 2*loc (off S)^2*f.Δ*loc (low D)*f.B*f.K0+
       C f.γ*(D.gj 2)^2*(delta S)^2*loc (low D)^2*loc (off S)^4*f.C0.derivative:=by
   let W:=D.gj 2*f.Δ*loc (low D)*f.B
@@ -1095,15 +1031,12 @@ theorem PQ:f.Q*f.P=D.gj 2*loc (off S)^2*f.Δ*loc (low D)*f.B*f.K0+
   unfold W at v ⊢
   linear_combination -v+loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative*
     (f.g*f.Q)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem YQ:(f.Q*f.Y).derivative=(delta S)^3*loc (low D)^2*loc (off S)^4*f.C0.derivative:=by
   rw [show f.Q*f.Y=f.q*loc (low D)*f.Δ*loc (low D)*loc (off S)*f.Z0 by unfold Q «Y»;ring]
   exact split_C47 _ _ _ _ _ _ _ _ _ _ _ f.dn (loc_nonzero _) f.dd f.qd f.ck f.za _ _ rfl
-
 theorem YK:f.K0*f.Y+f.Q*f.L0=f.g*(f.Q*f.Y).derivative:=by
   rw [K0,L0,derivative_mul,derivative_mul,derivative_mul]
   linear_combination f.g.derivative*f.Q*f.Y*CharTwo.two_eq_zero (R:=K[X])
-
 theorem Psq:f.P^2=C f.μ*(D.gj 2)^2*(f.m*f.E).derivative:=by
   rw [P,add_pow_char _ _ 2,mul_pow,mul_pow,f.Qsq]
   have z:f.g^2*f.E+f.m*f.J^2=D.gj 2*(f.m*f.E).derivative:=by
@@ -1111,12 +1044,10 @@ theorem Psq:f.P^2=C f.μ*(D.gj 2)^2*(f.m*f.E).derivative:=by
     linear_combination (D.gj 2).derivative*f.m*f.E*CharTwo.two_eq_zero (R:=K[X])
   linear_combination -f.g^2*f.Hsq+C f.μ*D.gj 2*z
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -1133,9 +1064,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
   μ:K
   κ:K[X]
@@ -1166,11 +1095,10 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
       (loc (off S)).natDegree (over47 S) E.natDegree
   slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
       2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
-
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
     (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400759+1195*D.n3)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
     (ne:OpSite S κ≠0):Nonempty (Frame S):=by
   obtain ⟨md,mn,_⟩:=locator_structure
@@ -1179,26 +1107,20 @@ theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   obtain ⟨P,pn,pz,dp,rz,qz⟩:=syz_num S p q r p0 p2 q2 r2
   obtain ⟨B,bn,pe,bd,bh⟩:=split_num S P pn dp
   exact ⟨⟨_,κ,E,P,B,p,q,r,mn,md,mh,kd,en,oe,q2,p2,r2,pn,pz,rz,qz,bn,pe,bd,bh,cap,slack⟩⟩
-
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-
 noncomputable def H:=flatH (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B
 noncomputable def Q:=f.q*loc (low D)
 noncomputable def Yj (g:K[X]):=
   flatJ (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B g f.Q
-
 theorem hdiv:delta S*(loc (off S))^2 ∣ f.H:=dvd_mul_right _ _
-
 theorem hflat:f.H.derivative=0:=
   flatH_flat _ _ _ _ _ (derivative_comp_square _)
-
 theorem yflat (g:K[X]):(f.Yj g).derivative=0:=by
   unfold Yj flatJ
   rw [derivative_mul,derivative_twice_zero,derivative_mul,derivative_square]
   unfold delta
   simp [derivative_comp_square]
-
 theorem Pbd:2*f.P.natDegree+5+over47 S≤2*cost D+2*2097152:=by
   have b:=f.bh
   rw [loc_deg] at b
@@ -1206,14 +1128,11 @@ theorem Pbd:2*f.P.natDegree+5+over47 S≤2*cost D+2*2097152:=by
     natDegree_mul (loc_nonzero _) (loc_nonzero _),loc_deg,loc_deg]
   have h:=loc_sum S
   omega
-
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -1230,9 +1149,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 theorem polyF_deg (a b c δ R:K[X]) (t T:ℕ)
     (an:a≠0) (db:b.natDegree≤ t+2*wY) (dc:c.natDegree≤ t+4*wY)
     (dr:R.natDegree=δ.natDegree+wY+T) (large:t< a.natDegree+2*T):
@@ -1256,10 +1173,8 @@ theorem polyF_deg (a b c δ R:K[X]) (t T:ℕ)
   unfold polyF
   rw [natDegree_add_eq_left_of_natDegree_lt (by rwa [natDegree_add_eq_left_of_natDegree_lt dl]),
     natDegree_add_eq_left_of_natDegree_lt dl,dh]
-
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-
 theorem high_lost (hh:C f.μ*D.gj 2*f.E=f.H^2):
     0 < over47 S∧cost D < (D.gj 2).natDegree+2*over47 S ∧
     3*2097152+2*cost D < 2*(D.gj 2).natDegree+4*wY+5*over47 S+5:=by
@@ -1275,7 +1190,6 @@ theorem high_lost (hh:C f.μ*D.gj 2*f.E=f.H^2):
     (by exact_mod_cast (degABC D).1) f.slack (by omega) (by omega)
   norm_num [wY]
   omega
-
 theorem gzero_drop (hh:C f.μ*D.gj 2*f.E=f.H^2)
     (ff:C f.μ*D.gj 2*polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R =
       Ndom*(delta S)^4*f.P^2):False:=by
@@ -1297,14 +1211,11 @@ theorem gzero_drop (hh:C f.μ*D.gj 2*f.E=f.H^2)
   have ub:=f.Pbd
   unfold Fp at eq
   omega
-
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -1321,9 +1232,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 structure Panel {S:KerD45Syzygy D} (f:Frame S) where
   m:K[X]
   g:K[X]
@@ -1339,10 +1248,8 @@ structure Panel {S:KerD45Syzygy D} (f:Frame S) where
   js:J^2=(D.gj 2*f.E).derivative
   jd:J.derivative=0
   hj:C f.μ*D.gj 2*f.E=f.H^2+Ndom*J^2
-
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-
 theorem panel_nonzero (b1:D.gj 1≠0) (qn:f.q≠0):Nonempty (Panel f):=by
   obtain ⟨m,mm⟩:=middle_m D
   have mn:m≠0:=by
@@ -1374,6 +1281,5 @@ theorem panel_nonzero (b1:D.gj 1≠0) (qn:f.q≠0):Nonempty (Panel f):=by
     linear_combination ff
   exact ⟨⟨m,g,J,qn,mn,gn,mm,gg,qq,ff,jy,js,jd,hj⟩⟩
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

@@ -11,7 +11,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : Prop where
   low : kind.lowAllowance=0
   three : kind.threeCredit=0
@@ -20,7 +19,6 @@ structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : P
   wr : n.wronskianOrder=n.leading+d
   cross : 2*n.crossOrder=n.leading+d
   noG : n.secondNumerator=0
-
 theorem MoveRaw47.paid {d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (raw:MoveRaw47 d kind n) (pr:TerminalPointRows kind n) :
     n.determinantRoot-2*d=n.leading ∧
@@ -42,7 +40,6 @@ theorem MoveRaw47.paid {d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have a13:=pr.shift_triangle
   have a14:=pr.D_eq
   omega
-
 theorem Point39.move47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (db:ℤ) (raw:MoveRaw47 db kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -73,7 +70,6 @@ theorem Point39.move47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
     0 ≤ P.score (K-2*db) (r-db) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear
-
   obtain ⟨dK,dr,dw,de⟩:=raw.paid pr
   change K-2*db=_ at dK
   change r-db=_ at dr
@@ -105,7 +101,6 @@ theorem Point39.move47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have z:=mul_nonneg plus.2 x
   simp only [Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add] at v ⊢
   linarith only [v,y,z]
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -118,7 +113,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 def MovePrice47 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : Prop := ∀
     (j : ℕ) (hj : 4 ≤ j)
     (b Λ h c : ℤ) (t : ℤ) (bc : ℤ) (V : ℤ)
@@ -147,31 +141,25 @@ def MovePrice47 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : P
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
     0 ≤ P.score (K-2*(db+dt)) (r-db-2*dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)
-
 theorem MoveRaw47.price {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n) : MovePrice47 db 0 kind n := by
   intro j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
   simpa only [add_zero,mul_zero,sub_zero] using
     Point39.move47 pr db raw j hj b Λ h c t bc V S P pzero val ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp
-
 theorem MovePrice47.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) : MovePrice47 0 0 kind n := by
   intro j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
   simpa only [mul_zero,sub_zero,add_zero] using
     Point39.apply45 pr j hj b Λ h c t bc V S P pzero val range bc0 bci so hsp
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 set_option maxRecDepth 4000
-
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -179,11 +167,9 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero) : orderOneCredit D x=0 := by
   cases site with
   | zero i hx hi =>
@@ -208,7 +194,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 structure TShape47 (i a h u y g G e p m K w r : ℤ) : Prop where
   low : i=0 ∨ i=1
   lead : 0≤ a
@@ -233,13 +218,9 @@ structure TShape47 (i a h u y g G e p m K w r : ℤ) : Prop where
   triP : min K (u+g+p-w)≤ a+2*G-2*w
   triK : min (a+2*G-2*w) (u+g+p-w)≤ K
   triS : min K (a+2*G-2*w)≤ u+g+p-w
-
 namespace TShape47
-
 variable {i a h u y g G e p m K w r : ℤ} (s:TShape47 i a h u y g G e p m K w r)
-
 include s
-
 theorem basic (gn : 0≤ G) : 0≤ r ∧ -i≤ K ∧ 2*w-r-6*i≤4*K := by
   have i0:=s.low
   have m0:=s.nonneg
@@ -261,7 +242,6 @@ theorem basic (gn : 0≤ G) : 0≤ r ∧ -i≤ K ∧ 2*w-r-6*i≤4*K := by
       omega
     omega
   omega
-
 theorem atZero (z:G=0) :
     w≤ r+i ∧ (e=1 → w< r) ∧ (w<0 → -w≤ K) := by
   have h0 := s.basic z.ge
@@ -290,7 +270,6 @@ theorem atZero (z:G=0) :
   · intro he
     omega
   · omega
-
 theorem atFar (pos : 0< G) (pg:G≤ p) : 2*G-i≤ r ∧ w≤ r := by
   have h0:=s.basic pos.le
   have gg:=(s.cross pos).2 pg
@@ -302,7 +281,6 @@ theorem atFar (pos : 0< G) (pg:G≤ p) : 2*G-i≤ r ∧ w≤ r := by
   have ur:=s.pay
   have t:=s.triP
   omega
-
 theorem atNear (pos : 0< G) (pg:p< G) (kw:K=r-w) : 3*w≤2*r+3*i := by
   have gg:=(s.cross pos).1 pg
   have ur:=s.pay
@@ -311,7 +289,6 @@ theorem atNear (pos : 0< G) (pg:p< G) (kw:K=r-w) : 3*w≤2*r+3*i := by
   have nn:=s.nonneg
   have i0:=s.low
   omega
-
 theorem atMain (pos : 16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
     w=2*G+a-r ∧ w≤2*r+i ∧ 5*w≤4*G+4*r-2*e+5*i+2 := by
   have gg:=(s.cross (by omega)).1 pg
@@ -331,9 +308,7 @@ theorem atMain (pos : 16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
   refine ⟨eq,by omega,?_⟩
   have mp4 : 4*((max 0 (u+2*g-(m+1)/2-h-i)+1)/2)≤2*r-m+2 := by omega
   omega
-
 end TShape47
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -346,7 +321,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 theorem t_s47 (d L i B a b u y wr m K w e : ℤ)
     (l0:0 ≤ L) (l1:L ≤ 1) (i0:0 ≤ i) (i1:i ≤ 1) (bc:0 ≤ B) (bi:B ≤ i)
     (al:4*d+L ≤ a) (bl:2*d+L ≤ b+i)
@@ -377,7 +351,6 @@ theorem t_s47 (d L i B a b u y wr m K w e : ℤ)
   rw [max_eq_right h] at qw
   clear * - qw ak k0 km bl i1 i0 bc bi e1 l0 l1
   omega
-
 structure TPoint47 (d : ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) (B m : ℤ) : Prop where
   low : kind.isNode=kind.lowAllowance
   three : kind.threeCredit=0
@@ -401,14 +374,10 @@ structure TPoint47 (d : ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) (B
   middle : n.firstNumerator-kind.lowAllowance-n.firstDirection+
     min ((d+1)/2) ((n.middle+kind.lowAllowance+max (2*d) ((m+3*d+2*(d%2)+1)/2)-n.wronskianOrder)/2)
        ≤ n.crossOrder
-
 namespace TPoint47
-
 variable {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
     (raw:TPoint47 d kind n B m) (pr:TerminalPointRows kind n)
-
 include raw pr
-
 theorem so (bc:ℤ) (bci:bc ≤ kind.lowAllowance) (bcz:kind=.zero → bc=0) :
     4*kind.threeCredit-3*kind.lowAllowance+bc ≤ 
     2*(n.determinantRoot-2*d)-(n.secondNumerator-n.firstDirection-d+d%2) := by
@@ -434,9 +403,7 @@ theorem so (bc:ℤ) (bci:bc ≤ kind.lowAllowance) (bcz:kind=.zero → bc=0) :
       split_ifs at z <;> omega) (by omega) (by omega) (by omega) raw.det raw.detm raw.deta raw.slope
   rw [raw.three]
   omega
-
 end TPoint47
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -449,14 +416,10 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 namespace TPoint47
-
 variable {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
     (raw:TPoint47 d kind n B m) (pr:TerminalPointRows kind n)
-
 include raw pr
-
 theorem normalize :
     TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
       (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
@@ -503,8 +466,6 @@ theorem normalize :
     | have t:=pr.polar_triangle; clear * - x y z t; omega
     | have t:=pr.root_triangle; clear * - x y z t; omega
     | have t:=pr.shift_triangle; clear * - x y z t; omega
-
 end TPoint47
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

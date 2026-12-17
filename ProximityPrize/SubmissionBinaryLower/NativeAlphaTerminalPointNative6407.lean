@@ -4,21 +4,15 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalCost6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
 set_option Elab.async false
-
--- merged module NativeAlphaTerminalPointShape6407
 section Merged_NativeAlphaTerminalPointShape6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 750000
 set_option maxRecDepth 5200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -26,22 +20,17 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 inductive TerminalSiteKind
   | exterior | high | exception | three | one | zero
-
 def TerminalSiteKind.isNode:TerminalSiteKind→ℤ
   | .exterior=> 0
   | _=> 1
-
 def TerminalSiteKind.lowAllowance:TerminalSiteKind→ℤ
   | .one | .zero=> 1
   | _=> 0
-
 def TerminalSiteKind.threeCredit:TerminalSiteKind→ℤ
   | .three=> 1
   | _=> 0
-
 inductive TerminalSiteAt (D:KerD45Data) (x:L):TerminalSiteKind→Prop
   | exterior (away: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):TerminalSiteAt D x .exterior
   | high (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (two:D.k i=2)
@@ -51,7 +40,6 @@ inductive TerminalSiteAt (D:KerD45Data) (x:L):TerminalSiteKind→Prop
   | three (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (three:D.k i=3):TerminalSiteAt D x .three
   | one (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (one:D.k i=1):TerminalSiteAt D x .one
   | zero (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (zero:D.k i=0):TerminalSiteAt D x .zero
-
 theorem exists_terminalSiteAt (D:KerD45Data) (cap: ∀ j,D.k j≤3) (site:L):
     ∃ kind,TerminalSiteAt D site kind:=by
   by_cases n: ∃ j:I,site=jK (BinaryIRSProfile.domain j)
@@ -66,7 +54,6 @@ theorem exists_terminalSiteAt (D:KerD45Data) (cap: ∀ j,D.k j≤3) (site:L):
       · exact ⟨.high,.high j jx k ex⟩
     · exact ⟨.three,.three j jx k⟩
   · exact ⟨.exterior,.exterior n⟩
-
 theorem terminal_allowance_at {D:KerD45Data} {j:I} {x:L}
     (jx:x=jK (BinaryIRSProfile.domain j)):
     squarePolarAllowance D x=(if D.k j<2 then 1 else 0):=by
@@ -83,7 +70,6 @@ theorem terminal_allowance_at {D:KerD45Data} {j:I} {x:L}
     · intro l
       exact Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,l⟩,jx.symm⟩
   simp only [e]
-
 theorem TerminalSiteAt.site_values {D:KerD45Data} {x:L} {kind:TerminalSiteKind}
     (site:TerminalSiteAt D x kind):
     ord x (ext (planeMap Ndom))=kind.isNode ∧
@@ -112,7 +98,6 @@ theorem TerminalSiteAt.site_values {D:KerD45Data} {x:L} {kind:TerminalSiteKind}
   | zero j jx n=>
     exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw [terminal_allowance_at jx,n];decide,
       by rw [alphaThreeCredit_at D j x jx,n];decide⟩
-
 structure TerminalPointNumbers where
   leading:ℤ
   middle:ℤ
@@ -138,24 +123,15 @@ structure TerminalPointNumbers where
   terminalDenominator:ℤ
   terminalVOrder:ℤ
   resultantDirection:ℤ
-
 namespace TerminalPointNumbers
-
 def halfPole (n:TerminalPointNumbers):ℤ:=(n.effectivePole+1)/2
-
 def middlePayment (n:TerminalPointNumbers) (allowance:ℤ):ℤ:=
   (max 0 (n.wronskianOrder-n.halfPole-n.middle-allowance)+1)/2
-
 def signedCost (n:TerminalPointNumbers):ℤ:=n.shiftedLoss-n.determinant
-
 end TerminalPointNumbers
-
 namespace TerminalPointNumbers
-
 def logSecond (n:TerminalPointNumbers):ℤ:=n.secondNumerator+n.firstDenominator-n.crossPolynomial
-
 end TerminalPointNumbers
-
 structure TerminalPointRows (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop where
   leading_nonneg:0≤ n.leading
   middle_lower: -kind.lowAllowance≤ n.middle
@@ -223,7 +199,6 @@ structure TerminalPointRows (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pro
   three_resultant:kind=.three→29≤11+n.leading+n.finalSource+4*n.resultantDirection
   one_resultant:kind=.one→1≤11+n.leading+n.finalSource+4*n.resultantDirection
   three_effective_pole_cap:kind=.three→n.effectivePole+4≤2*n.wronskianOrder
-
 noncomputable def NativeAlphaData.TerminalData.pointNumbers
     {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
@@ -253,26 +228,18 @@ noncomputable def NativeAlphaData.TerminalData.pointNumbers
   terminalDenominator:=ord x (ext (A.terminalD B))
   terminalVOrder:=ord x (ext (A.terminalV B))
   resultantDirection:=ord x (ext data.S)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaTerminalPointShape6407
-
--- merged module NativeAlphaTerminalPointNative6407
 section Merged_NativeAlphaTerminalPointNative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 5800
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -280,13 +247,10 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private theorem nz (p:K[X]) (h:p≠0):planeMap p≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 private theorem le_drop_credit (m i c k:ℤ) (c0:0≤ c)
     (h:2*m-2*i+4*c≤ k):2*m-2*i≤ k:=by omega
-
 theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
     {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -295,7 +259,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -559,7 +523,5 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
       change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
       rw [tc] at mθ
       linarith only [mθ]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaTerminalPointNative6407

@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -10,12 +9,9 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 namespace Point39
-
 def Range43 (t H : ℤ) : Prop :=
   if t=0 then H=512 ∨ 1024≤ H else if t= -512 then H=512 else if t= -1 then 32≤ H else H=t
-
 structure Valid43 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -41,8 +37,5 @@ structure Valid43 (t : ℤ) (d : Spec) (P : Weight) : Prop where
     (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ xT) ∨ 17*H≤4*(K-r+w)) →
     (G=H → Main d H (K-r+w) L xT yT) →
     0≤ P.localPrice K r w G e c L xT yT z v i b e
-
 end Point39
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-

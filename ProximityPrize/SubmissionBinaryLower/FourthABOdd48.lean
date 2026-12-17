@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthABHigh48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -17,18 +16,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 open B6407Prefix.Sphere47
-
 theorem loc_coprime (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.domain i)≠0):
     IsCoprime g (loc A):=by
   apply IsCoprime.prod_right
@@ -42,7 +37,6 @@ theorem loc_coprime (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.
   calc
     _=C (g.eval x)⁻¹*C (g.eval x):=by linear_combination -C (g.eval x)⁻¹*e
     _=1:=by rw [←map_mul,inv_mul_cancel₀ n,map_one]
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

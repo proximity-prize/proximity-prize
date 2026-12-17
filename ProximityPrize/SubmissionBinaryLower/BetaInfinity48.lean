@@ -1,36 +1,26 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKTwo43
 import ProximityPrize.SubmissionBinaryLower.PackOfBetaSmall42
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
-import ProximityPrize.SubmissionBinaryLower.PackOfBetaSmall42
-import ProximityPrize.SubmissionBinaryLower.PackOfBetaSmall42
 import ProximityPrize.SubmissionBinaryLower.PackOfBetaKernelPositiveThree6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceOddDegree6407
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
 open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
 open B6407HighThreeProfile B6407ScaledShearPullback
 open BetaKernel.NativeTypes
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 3200000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing Fld[X]
 local notation "jK" => algebraMap Fld L
-
 set_option Elab.async false
 attribute [local irreducible] Ndom
-
-/-- At infinity the derivative for r controls the mixed term, even if the
-leading coefficient and the constant term of the quartic cancel. -/
 theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
     (data:NativeFlatBetaData S p q r) (G:PlaceInputs D p q r):
     ((D.gj 2).natDegree:ℤ)+4*spatialDegree data.R≤(D.W_F:ℤ)-5242874-4 ∨
@@ -97,5 +87,4 @@ theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
     · left;omega
     · right;omega
   · left;omega
-
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430

@@ -47,7 +47,6 @@ theorem top_kill (A P R:K[X][X]) (r:K[X]) (k:ℕ)
   apply (C_dvd_iff_dvd_coeff _ _).mpr
   intro i
   rw [←rhs,←coeff_map,target,coeff_zero]
-
 theorem tail_change {R:Type} [CommRing R] (P:R[X]) (z r:R) (k:ℕ)
     (high:∀i,k < i → r∣P.coeff i) :
     r∣(taylor z P).coeff k-P.coeff k := by
@@ -69,6 +68,5 @@ theorem tail_change {R:Type} [CommRing R] (P:R[X]) (z r:R) (k:ℕ)
   · exact h
   rw [taylor_coeff,hasseDeriv_monomial,eval_monomial,coeff_monomial,Finsupp.single_eq_of_ne (by omega : k≠i),sub_zero]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (high i h) _) _
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

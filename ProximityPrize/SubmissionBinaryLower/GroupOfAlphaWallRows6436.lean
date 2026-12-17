@@ -8,11 +8,9 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 open Polynomial B6407NativePlace
 noncomputable section
-
 variable {F : Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
-
 def finite (x : F) : Place E where
   ord := B6407NativePlace.ord x
   mul := fun hx hy => ord_mul x hx hy
@@ -20,7 +18,6 @@ def finite (x : F) : Place E where
   div := fun hx hy => ord_div x hx hy
   add := fun hx hy hs => min_le_ord_add x hx hy hs
   lt := fun hx hy h => ord_add_of_lt x hx hy h
-
 def infinity (F : Type*) [Field F] : Place (FractionRing F[X]) where
   ord := fun x => -spatialDegree x
   mul := fun hx hy => by rw [spatialDegree_mul hx hy]; ring
@@ -34,9 +31,7 @@ def infinity (F : Type*) [Field F] : Place (FractionRing F[X]) where
     obtain ⟨hn,he⟩ := spatialDegree_add_of_lt hy hx (by omega)
     rw [add_comm]
     exact ⟨hn,congrArg Neg.neg he⟩
-
 variable [CharP F 2] [PerfectRing F 2]
-
 def nativeDerivative (F : Type*) [Field F] [CharP F 2] [PerfectRing F 2] :
     Rules (FractionRing F[X]) where
   dx := rationalDerivative
@@ -44,7 +39,6 @@ def nativeDerivative (F : Type*) [Field F] [CharP F 2] [PerfectRing F 2] :
   mul := rationalDerivative_mul
   sq := rationalDerivative_square
   div := rationalDerivative_div
-
 theorem Local.forget {k : Branch} {m b ν L V : ℤ}
     (h : Local k m b ν L V) : Local k m b 0 L V := by
   cases k <;> simp only [Local] at h ⊢
@@ -53,7 +47,6 @@ theorem Local.forget {k : Branch} {m b ν L V : ℤ}
         fun _ h => by omega,fun _ h => by omega⟩⟩
   · exact h
   · exact h
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
@@ -61,12 +54,10 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
-
 inductive Trial where
   | psi
   | aux
   | skip
-
 def Trial.Local (d : Trial) (m b ν T : ℤ) : Prop :=
   match d with
   | .psi => min 0 b - 6 ≤ T ∧ (2 ≤ m → min 0 b - 2 ≤ T) ∧
@@ -77,7 +68,6 @@ def Trial.Local (d : Trial) (m b ν T : ℤ) : Prop :=
       (m=0 → (b=0 → 0 ≤ T) ∧ (b= -1 → -2 ≤ T) ∧ (b=1 → -2 ≤ T)) ∧
       (m=1 → (b=3 → 2 ≤ T) ∧ (b=4 → 4 ≤ T) ∧ (b=5 → -2 ≤ T) ∧ (b=0 → (1 ≤ ν → 0 ≤ T) ∧ (4 ≤ ν → 12 ≤ T)))
   | .skip => T=0 ∧ (m=1 → b≠6)
-
 theorem Trial.Local.forget {k : Trial} {m b ν T : ℤ}
     (h : Trial.Local k m b ν T) : Trial.Local k m b 0 T := by
   cases k <;> simp only [Trial.Local] at h ⊢
@@ -86,7 +76,6 @@ theorem Trial.Local.forget {k : Trial} {m b ν T : ℤ}
   · exact ⟨h.1,h.2.1,h.2.2.1,fun p => ⟨(h.2.2.2 p).1,(h.2.2.2 p).2.1,
       (h.2.2.2 p).2.2.1,fun _ => by omega⟩⟩
   · exact h
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
 section
@@ -95,7 +84,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 open Polynomial
 noncomputable section
-
 variable {F : Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
@@ -103,7 +91,6 @@ namespace Native
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem certificatePole
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (ip : Place E) (infty : ∀ a : F[X], ip.ord (φ a) = -(a.natDegree:ℤ))
@@ -199,24 +186,19 @@ theorem certificatePole
     obtain ⟨_,u1,u2,u3⟩ := detector_local (fp x) s u un hn us au hg ee
     exact ⟨u1,u2,u3,fun hb => (near_detector_local (fp x) s u un hn us au hg ee hb).1,
       fun hb => (near_detector_local (fp x) s u un hn us au hg ee hb).2⟩
-
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 open Polynomial B6407NativePlace
 noncomputable section
-
 variable {F : Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
-
 variable [CharP F 2] [PerfectRing F 2]
-
 theorem native_certificate39 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
     (ha : (J*e).derivative ≠ 0)
     (cop : ∀ x : F, (J.rootMultiplicity x : ℤ)=1 → (e.rootMultiplicity x : ℤ)=0)
@@ -248,7 +230,6 @@ theorem native_certificate39 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
     have L := localBounds x
     rw [ep,heq,ep] at L
     exact L
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
@@ -258,16 +239,13 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 noncomputable section
-
 namespace Trial
 variable {F : Type*} [Field F] [CharP F 2]
 variable (s : Coeff F) (u : F)
-
 def raw : F := u^4*(g3 s u)^2 + g2 s u*(lowPart s u+u)
 def alt : F := c0 s u*c2 s u+u^4*(c3 s u)^2
 def psiV (A : F) : F := A^10*raw s u / (u^4*(g s u)^2)
 def auxV (A : F) : F := A^6*alt s u / (u^2*(g s u)^2)
-
 theorem low_eq : lowPart s u + u = (g s u+u) + u^4*g4 s u := by
   rw [g_split]
   linear_combination -CharTwo.two_eq_zero (R:=F)*(u^4*g4 s u)
@@ -277,7 +255,6 @@ theorem alt_eq : alt s u = (g s u+u*g1 s u)*(g2 s u+u*g3 s u)+u^2*(g2 s u)^2 := 
   linear_combination -CharTwo.two_eq_zero (R:=F)*(
     u*(c1 s u*c2 s u+c0 s u*c3 s u)+
     u^2*(2*c1 s u*c3 s u+(c2 s u)^2)+2*u^3*c2 s u*c3 s u+2*u^4*(c3 s u)^2)
-
 private theorem pair_zero {u a b : F} (ns : ∀ z : F, z^2 ≠ u) (h : a^2+u*b^2=0) : a = 0 := by
   by_cases z : b = 0
   · rw [z,zero_pow (by decide : 2≠0),mul_zero,add_zero] at h
@@ -294,10 +271,8 @@ private theorem four_zero {u a b c d : F} (ns : ∀ z : F, z^2 ≠ u)
   rw [add_pow_char _ _ 2, add_pow_char _ _ 2]
   convert h using 1
   ring
-
 private theorem fourth (x y : F) : (x+y)^4=x^4+y^4 := by
   simpa using add_pow_char_pow x y 2 2
-
 theorem alt_reduced (ns : ∀ z : F, z^2≠u) (zero : raw s u=0) :
     alt s u=u^4*(s.e^8*c2 s u+s.d^8*c3 s u) := by
   let L := s.c^2+u*s.i^2
@@ -319,7 +294,6 @@ theorem alt_reduced (ns : ∀ z : F, z^2≠u) (zero : raw s u=0) :
   unfold alt c0
   rw [l4,r4]
   linear_combination h4-CharTwo.two_eq_zero (R:=F)*(u^4*R^4*s.d^8)
-
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
@@ -345,7 +319,6 @@ theorem one_zero : p.ord (1:F)=0 := by
   have a := p.mul (one_ne_zero : (1:F)≠0) one_ne_zero
   rw [mul_one] at a
   omega
-
 theorem standard (hu : u≠0) (us : p.ord u=1) (n : ℤ)
     (h : p.lb (g s u) n) :
     p.lb (raw s u) (n-2+min n 1) ∧ p.lb (alt s u) (2*n-2) := by
@@ -364,7 +337,6 @@ theorem standard (hu : u≠0) (us : p.ord u=1) (n : ℤ)
   have N : p.lb (g2 s u) (n-2) := C.add ((u1.mul D).weaken (by omega))
   have J := u4.mul (D.power 2 (by decide))
   exact ⟨(J.weaken (by omega)).add (N.mul L),((Z.mul C).weaken (by omega)).add (J.weaken (by omega))⟩
-
 theorem principal (hu : u≠0) (us : p.ord u=1) (n : ℤ)
     (h : p.lb (g s u) n) (n0 : -4 ≤ n) (n1 : n ≤ -2) :
     p.lb (raw s u) (-4) ∧
@@ -394,7 +366,6 @@ theorem principal (hu : u≠0) (us : p.ord u=1) (n : ℤ)
     exact (u4.mul ((e0.mul C).add ((d0.mul D).weaken (by omega)))).weaken (by omega)
   · have e0 := improve p (b:=0) e (by omega)
     exact (u4.mul ((e0.mul C).add ((d0.mul D).weaken (by omega)))).weaken (by omega)
-
 theorem sixth (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0) (h : p.ord (g s u)= -5) :
     p.lb (raw s u) (-9) ∧ alt s u≠0 := by
   obtain ⟨a,b,c,d,e,t,i,j⟩ := p.weight_lower s u hu (Or.inl us) (-5) (Or.inr h.ge)
@@ -452,12 +423,10 @@ end
 section
 variable (p : Place F) (s : Coeff F) (u : F)
 def plusOne : Coeff F := {s with b:=s.b+1}
-
 theorem shift_g : g (plusOne s) u = g s u +u := by
   unfold g plusOne c0 c1 c2 c3
   simp only [show (s.b+1)^8 = s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
   ring
-
 theorem near (hu : u≠0) (us : p.ord u=1) (ν : ℤ)
     (h : p.lb (g s u+u) (1+ν)) (v : 1≤ν) :
     p.lb (raw s u) 2 ∧ (2≤ν → p.lb (raw s u) 6) ∧
@@ -529,7 +498,6 @@ theorem near (hu : u≠0) (us : p.ord u=1) (ν : ℤ)
     intro z ns
     rw [alt_reduced s u ns z]
     exact (u4.mul ((e8.mul C4).add (d8.mul D4))).weaken (by omega)
-
 theorem simple_all {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
     (hf : g s u=u/f) (ns : ∀ z : F, z^2≠u) :
@@ -599,7 +567,6 @@ def t1 : F := A*g1 s u/g s u
 def t2 : F := A^3*g2 s u/g s u
 def t3 : F := A^4*g3 s u/g s u
 def t4 : F := A^7*g4 s u/g s u
-
 theorem cleared (hu : u ≠ 0) (hg : g s u ≠ 0) :
     psiV s u A = A^2*(t3 s u A)^2+t2 s u A*t4 s u A+
       t2 s u A*A^3*(A/u)^4*(1+u/g s u) ∧
@@ -607,9 +574,7 @@ theorem cleared (hu : u ≠ 0) (hg : g s u ≠ 0) :
   unfold psiV auxV raw t1 t2 t3 t4
   rw [low_eq,alt_eq]
   constructor <;> field_simp <;> ring
-
 variable (d : Hasse F) (J e : F)
-
 theorem first_chain (he : e*u=J) :
     let A := e*d.d1 J+J*d.d1 e
     let B := num2 d J e
@@ -625,7 +590,6 @@ theorem first_chain (he : e*u=J) :
   refine ⟨by ring,?_,?_⟩
   · linear_combination -CharTwo.two_eq_zero (R:=F)*(e^6*d.d1 u*d.d2 u*g1 s u)
   · linear_combination -CharTwo.two_eq_zero (R:=F)*(e^8*d.d1 u*d.d3 u*g1 s u)
-
 variable (p : Place F)
 theorem jet_lowers (h : e*u=J) (hg : g s u ≠ 0)
     {a b c r t n₁ n₂ n₃ n₄ j₁ j₂ j₃ j₄ : ℤ}
@@ -653,7 +617,6 @@ theorem jet_lowers (h : e*u=J) (hg : g s u ≠ 0)
     exact (((a1.weaken (m:=j₃+p.ord (g s u)) (by omega)).add (a2.weaken (by omega))).div hg).weaken (by omega)
   · exact ((p.fourth_lb d s J e u h ha hb hc hr ht h1 h2 h3 h4 (k:=j₄+p.ord (g s u))
       (by omega)).div hg).weaken (by omega)
-
 theorem normalized_lowers (hu : u≠0) (hg : g s u≠0)
     {a l b j₁ j₂ j₃ j₄ v w : ℤ} (ha : p.lb A a) (hl : p.lb (A/u) l) (hf : p.lb (u/g s u) b)
     (h1 : p.lb (t1 s u A) j₁) (h2 : p.lb (t2 s u A) j₂) (h3 : p.lb (t3 s u A) j₃)
@@ -672,7 +635,6 @@ theorem normalized_lowers (hu : u≠0) (hg : g s u≠0)
     ((h2.mul h4).weaken (by omega))).add
       ((((h2.mul (ha.power 3 (by decide))).mul (hl.power 4 (by decide))).mul f).weaken (by omega))),
     (((ha.mul P).mul Q).weaken (by omega)).add ((h2.power 2 (by decide)).weaken (by omega))⟩
-
 theorem global39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0) (u0 : p.ord u ≤ 0) {P z : ℤ}
     (hz : 2*z≤ P) (z0 : 0≤ z) (den : p.lb e (-z))
@@ -692,7 +654,6 @@ theorem global39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
 end
 section
 variable (s y : Coeff F) (u : F) (d : Hasse F)
-
 theorem inv_jets (du : d.d1 u≠0) (inv : g s u*g y u=1) :
     g1 s u*g y u+g s u*g1 y u=0 ∧
     g2 s u*g y u+g1 s u*g1 y u+g s u*g2 y u=0 ∧
@@ -718,7 +679,6 @@ theorem inv_jets (du : d.d1 u≠0) (inv : g s u*g y u=1) :
   apply mul_left_cancel₀ (pow_ne_zero 4 du)
   linear_combination o-d.d4 u*v1-d.d2 u^2*v2-d.d1 u^2*d.d2 u*v3-
     CharTwo.two_eq_zero (R:=F)*(d.d1 u*d.d3 u*g1 s u*g1 y u)
-
 private theorem inv_terms (a b c d P Q R S : F)
     (l : a+P=0) (m : b+a*P+Q=0) (n : c+b*P+a*Q+R=0)
     (o : d+c*P+b*Q+a*R+S=0) :
@@ -730,7 +690,6 @@ private theorem inv_terms (a b c d P Q R S : F)
   have c1 : c=P^3+R := by linear_combination n-CharTwo.two_eq_zero (R:=F)*(P^3+P*Q+R)
   subst c
   exact ⟨rfl,rfl,rfl,by linear_combination o-CharTwo.two_eq_zero (R:=F)*(P^4+P^2*Q+Q^2+S+P*R)⟩
-
 theorem inv_normal (du : d.d1 u≠0) (inv : g s u*g y u=1) (hs : g s u≠0) (hy : g y u≠0) :
     let a := g1 s u/g s u
     let b := g2 s u/g s u
@@ -748,7 +707,6 @@ theorem inv_normal (du : d.d1 u≠0) (inv : g s u*g y u=1) (hs : g s u≠0) (hy 
   · field_simp; linear_combination m
   · field_simp; linear_combination n
   · field_simp; linear_combination o
-
 theorem inv_algebra (du : d.d1 u≠0) (inv : g s u*g y u=1) (hs : g s u≠0) (hy : g y u≠0)
     (un : u≠0) (A : F) :
     let P := g1 y u/g y u
@@ -774,7 +732,6 @@ theorem inv_algebra (du : d.d1 u≠0) (inv : g s u*g y u=1) (hs : g s u≠0) (hy
 end
 section
 variable (s : Coeff F) (u : F) (d : Hasse F) (J e : F) (p : Place F)
-
 theorem inv_finite (du : d.d1 u≠0) (un : u≠0) (us : p.ord u=0)
     (hg : g s u ≠ 0) {A : F} (z : p.lb A 0)
     (y : Coeff F) (inv : g s u*g y u=1)
@@ -802,7 +759,6 @@ theorem inv_finite (du : d.d1 u≠0) (un : u≠0) (us : p.ord u=0)
       ((P.mul R).weaken (by decide))
   exact ⟨((z.power 10 (by decide)).mul (low.add (K.weaken (by omega)))).weaken (by decide),
     ((z.power 6 (by decide)).mul (lo2.add ((Q.power 2 (by decide)).weaken (by decide)))).weaken (by decide)⟩
-
 theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (du : d.d1 u≠0) (hg : g s u≠0)
     {f : F} (hf : u/g s u=f) (ns : ∀ z : F, z^2≠u)
@@ -925,7 +881,6 @@ local notation "φ" => algebraMap F[X] E
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem global_jet39 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (infty : ∀ a : F[X], p.ord (φ a) = -(a.natDegree:ℤ))
@@ -957,7 +912,6 @@ theorem global_jet39 (p : Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 theorem finite_jet39 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
@@ -1027,9 +981,7 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
 section
@@ -1052,14 +1004,11 @@ structure Weight where
   N : ℤ
   J : ℤ
   S : ℤ
-
 def Weight.score (t : Weight) (K r w G e c Λ X V z v i b joint S : ℤ) : ℤ :=
   t.A*K+t.B*r-t.C*w-t.D*G-t.F*e+t.E*c+t.L*Λ+t.X*X+t.V*V+
     t.T*z-t.P*v+t.I*i-t.N*b+t.J*joint+t.S*S
-
 inductive Window where
   | h16 | h32 | h64 | h128 | h512 | sp
-
 def Window.bound (t : Window) (H : ℤ) : Prop :=
   match t with
   | .h16 => H=16
@@ -1068,10 +1017,8 @@ def Window.bound (t : Window) (H : ℤ) : Prop :=
   | .h128 => H=128 ∨ H=256
   | .h512 => 512≤ H
   | .sp => H=512
-
 inductive Method where
   | simple | psi0 | psi1 | aux | skip
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
@@ -1082,7 +1029,6 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
 open Point39
 namespace Point39
-
 def table (t : Window) (d : FifthJet.Branch) (m : Method) : Weight :=
   match t,d,m with
   | .h16,.e,.simple => ⟨120,129,73,72,48,14,10,8,2,0,291,652,331,0,0⟩
@@ -1128,16 +1074,12 @@ def table (t : Window) (d : FifthJet.Branch) (m : Method) : Weight :=
   | .sp,.d,.aux => ⟨109691,137315,36611,103378,247000,64537,6485,0,0,652015,292942,649122,324558,347357,5163⟩
   | .sp,.d,.skip => ⟨868,861,653,321,1729,114,0,107,0,0,2038,4588,2299,3458,0⟩
   | _,_,_ => ⟨0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩
-
 end Point39
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option autoImplicit false
-
 def Point39.Window.row (t : Point39.Window) (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop :=
   match t with
   | .h16 =>
@@ -1197,7 +1139,6 @@ def Point39.Window.row (t : Point39.Window) (degR zDen degK degU degY nLow nOne 
       (572*524288-32*zDen+300*degY+1164*nThree+0*nOne ≤
        194*degK+600*degU+444*degR+1312*nLow+0*256) ∨
       (1096*524288+760*zDen+373*degY+2308*nThree+0*nOne ≤ 492*degK+948*degU+376*degR+2104*nLow+0*256)
-
 inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
   | low0 (b0 : 4*zDen+32 ≤ degY)
       (row : 580*524288+332*zDen+154*degY+1164*nThree+1324*nOne ≤ 240*degK+516*degU+292*degR+2608*nLow) : Outcome43 degR zDen degK degU degY nLow nOne nThree
@@ -1303,6 +1244,5 @@ inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop whe
       (row : 205118956428+139184*zDen+638637*degY+826460*nThree+905996*nOne ≤ 200600*degK+290500*degU+110560*degR+1812088*nLow) : Outcome43 degR zDen degK degU degY nLow nOne nThree
   | P441024AuxOnem0 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0)
       (row : 293412639772+10432*zDen+871434*degY+1180660*nThree+1294280*nOne ≤ 217872*degK+552348*degU+144664*degR+2588648*nLow) : Outcome43 degR zDen degK degU degY nLow nOne nThree
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

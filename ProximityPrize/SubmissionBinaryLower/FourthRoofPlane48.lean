@@ -1,37 +1,29 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofShift48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6600
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRoof48 D ix)
     (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (On:rationalOdd (nativeBetaCoefficient D)≠0):
     let dp:=spatialDegree A.P
     let dy:ℤ:=A.layer.den.natDegree
@@ -124,7 +116,5 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
       2*((((D.gj 1).natDegree:ℤ)-2097152)+((D.W_F:ℤ)-5242874)-
           spatialDegree (rationalOdd (nativeBetaCoefficient D)))-max 0 (spatialDegree v-wY)-7
     omega
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

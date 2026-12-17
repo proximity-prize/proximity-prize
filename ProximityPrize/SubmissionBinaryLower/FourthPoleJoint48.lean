@@ -28,7 +28,6 @@ theorem joint_cancel (D I t L H V W:K[X]) (s b:ℕ)
   have nd:D*I≠0:=left_ne_zero_of_mul (fac ▸ hn)
   have lift:IsCoprime (t^(4*s)*I^(2*b)) (L^s):=free.pow.mul_left (free.of_isCoprime_of_dvd_left it).pow
   exact lift.dvd_of_dvd_mul_left ⟨P,(mul_left_cancel₀ (pow_ne_zero _ nd) E).symm⟩
-
 theorem raw_pay (z:K) (P D I t L:K[X]) (F G:ContactPoly (Polynomial K)) (s b:ℕ) (Q:Tri K)
     (fd:F.natDegree≤1) (gd:G.natDegree≤ s)
     (onF:evalContact (evalZContact F z) P=0)
@@ -45,7 +44,6 @@ theorem raw_pay (z:K) (P D I t L:K[X]) (F G:ContactPoly (Polynomial K)) (s b:ℕ
   exact joint_cancel D I t L _ _ _ s b it cop hn e fac free
     (Order.dvd _ _ _ _ dD) (Order.dvd _ _ _ _ dI)
 end Mandatory
-
 theorem shift_cap (Q R M:Tri K) (x:K) (y:K[X]) {q h:ℕ}
     (hy:y.natDegree≤ q) (hp:WtLE 0 q 1 h Q)
     (qn:Q≠0) (eq:Q=M*R):
@@ -60,6 +58,5 @@ theorem shift_cap (Q R M:Tri K) (x:K) (y:K[X]) {q h:ℕ}
   have hh:=P64C6Weights.lineShift_weight Q x y q h hp hy i j l hn
   simp only [zero_mul,zero_add,one_mul] at hh
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

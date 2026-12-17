@@ -10,7 +10,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
-
 section
 def low5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369]
 def high5:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881,elt 16764069514853605424,elt 15602645750351760181,elt 10193398186043413672,elt 11578650651619446560,elt 11082109901165224450,elt 644677884509234062,elt 4824954489184847634,1]
@@ -19,7 +18,6 @@ theorem split5:Ndom=linear emb low5+(linear emb high5)^(2^7):=by
   have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
   rw [tower_row,row_eq5,lplus,lshift,subDomPoly_21] at t
   simpa only [linear,eval₂_C_X] using t.symm
-
 end
 section
 def low6:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]
@@ -29,7 +27,6 @@ theorem split6:Ndom=linear emb low6+(linear emb high6)^(2^8):=by
   have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
   rw [tower_row,row_eq6,lplus,lshift,subDomPoly_21] at t
   simpa only [linear,eval₂_C_X] using t.symm
-
 end
 section
 def low10:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859,elt 92055202510182831]
@@ -77,7 +74,6 @@ private def gcd10_17:List BF64:=[elt 3317653127565298790,elt 1203778215382984911
 private theorem certgcd10_17:combine 1 (elt 3966628451040187303) (elt 1113633499674186179) gcd10_14 gcd10_16=gcd10_17 ++ List.replicate 1 0:=by decide +kernel
 private def gcd10_18:List BF64:=[elt 2627299341764893037]
 private theorem certgcd10_18:combine 0 (elt 3596471797603527668) (elt 12037782153829849111) gcd10_17 gcd10_16=gcd10_18 ++ List.replicate 1 0:=by decide +kernel
-
 theorem inject10 {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
     (x:E) (xlow10:leval ι low10 x=0) (xhigh10:leval ι high10 x=0):x=0:=by
   have xgcd10_0:=lcombine ι 2 1 (elt 1) (elt 92055202510182831) gcd10_0 certgcd10_0 xlow10 xhigh10
@@ -102,7 +98,6 @@ theorem inject10 {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
   have nz:ι (elt 2627299341764893037)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
   change ι (elt 2627299341764893037)*x+0=0 at xgcd10_18
   exact (mul_eq_zero.mp (by simpa using xgcd10_18:ι (elt 2627299341764893037)*x=0)).resolve_left nz
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end

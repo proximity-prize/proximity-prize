@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthMotionCost48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -16,21 +15,16 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5555071)
     (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
     :
     gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 8400 (9761) (i∈U) else 2*gate2Miss f i:=by
@@ -62,12 +56,10 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     simp only [hsplit,Finset.sum_add_distrib, ← Finset.sum_filter,
       Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
     ring
-
   apply Int.ofNat_lt.mp
   rw [hsum]
   unfold gate2Weight A48 at *
   omega
-
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
   ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤21825 ∧
     E.card≤2097152*(42*q) ∧
@@ -76,31 +68,28 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
     (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
     (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
       (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-      2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤138824000)
-
+      2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤150000000)
 def gateWitness (q:ℕ):CapWitness:=
-  ⟨true,647,7443547423,200,196,B6407HybridP64.A-wY-196,6607400602,(if q=1 then 7443636157 else 14887272314),0,0⟩
-
+  ⟨true,699,4962364949,300,195,430051,7140181723,5868607980*q,0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
     (paid:Gate2Certificate u₀ u₁ q S P Az):
-    FamilyPayment u₀ u₁ q S P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q S P Az (1800000000000000000*q):=by
   obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
-  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (1649999999900000000*q):=
-    SliceTicket.lineOrder Q 4588 21825 (246334833*q) 23261160000 138824000
+  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (1799999999900000000*q):=
+    SliceTicket.lineOrder Q 4588 21825 (246334833*q) 23261160000 150000000
       (gateWitness q) (by rcases hq with rfl|rfl <;> decide +kernel) qn qd ht wt
       (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
       (fun z hz=> by
         have h:=deficit z (Finset.mem_sdiff.mp hz).1
         have ha:A48≤ B6407HybridP64.A:=by decide
         omega)
-  refine ⟨E,1,fun _=> S \ E,fun _=> 1649999999900000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
+  refine ⟨E,1,fun _=> S \ E,fun _=> 1799999999900000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
   · intro z hz
     by_cases he:z∈E
     · exact Finset.mem_union_left _ he
     · exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
   · rw [Fin.sum_univ_one];omega
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

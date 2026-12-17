@@ -5,18 +5,14 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3100000
 set_option maxRecDepth 6900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -24,10 +20,8 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 theorem NativeAlphaData.shifted_odd_plane_equations {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T) (qn : q≠0) (y : K) :
     let a := planeMap (D.gj 2)
@@ -70,7 +64,6 @@ theorem NativeAlphaData.shifted_odd_plane_equations {D : KerD45Data} {s : KerD45
   · change rationalOdd (a*(v+yy))=rationalOdd (a*(py/Q))+_
     rw [vo,mul_add,mul_add,odd_add,odd_add,e₂]
     ring
-
 theorem alpha_high_contact_extension {D : KerD45Data} (s : KerD45Syzygy D)
     (i : I) (hi : 2≤ D.k i) (cap : D.k i≤3)
     (primitive : D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
@@ -143,14 +136,11 @@ theorem alpha_high_contact_extension {D : KerD45Data} (s : KerD45Syzygy D)
   · by_cases rn : R=0
     · exact Or.inl (by rw [rn,map_zero])
     exact Or.inr (by rw [bOrd R rn,bOrd V vn₀]; exact mr.resolve_left rn)
-
 noncomputable def alphaThreeSites (D : KerD45Data) : Finset L :=
   ((Finset.univ : Finset I).filter fun i => D.k i=3).map
     ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h => BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-
 noncomputable def alphaThreeCredit (D : KerD45Data) (x : L) : ℤ :=
   if x∈alphaThreeSites D then 1 else 0
-
 theorem alphaThreeCredit_at (D : KerD45Data) (i : I) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
     alphaThreeCredit D x=(if D.k i=3 then 1 else 0) := by
   unfold alphaThreeCredit
@@ -166,7 +156,6 @@ theorem alphaThreeCredit_at (D : KerD45Data) (i : I) (x : L) (ix : x=jK (BinaryI
   by_cases z : x∈alphaThreeSites D
   · rw [if_pos z,if_pos (h.mp z)]
   · rw [if_neg z,if_neg (fun e => z (h.mpr e))]
-
 theorem alphaThreeCredit_exterior (D : KerD45Data) (x : L)
     (away : ¬∃ i : I, x=jK (BinaryIRSProfile.domain i)) : alphaThreeCredit D x=0 := by
   unfold alphaThreeCredit
@@ -174,7 +163,6 @@ theorem alphaThreeCredit_exterior (D : KerD45Data) (x : L)
   intro h
   obtain ⟨i,_,e⟩ := Finset.mem_map.mp h
   exact away ⟨i,e.symm⟩
-
 theorem alphaThreeSites_card (D : KerD45Data) (cap : ∀ i,D.k i≤3) :
     (alphaThreeSites D).card=D.n3 := by
   unfold alphaThreeSites KerD45Data.n3
@@ -184,18 +172,14 @@ theorem alphaThreeSites_card (D : KerD45Data) (cap : ∀ i,D.k i≤3) :
   simp only [Finset.mem_filter,Finset.mem_univ,true_and]
   have h := cap i
   omega
-
 end
 section
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6650
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 private theorem off_square_contact (x : F) {p V : E}
     (p0 : 0≤ ord x p) (pV : 0≤ ord x (p^2*V)) :
     p=0 ∨ (max 0 (-ord x V)+1)/2≤ ord x p := by
@@ -208,7 +192,6 @@ private theorem off_square_contact (x : F) {p V : E}
     exact Or.inr (by omega)
   · rw [max_eq_left (by omega)]
     exact Or.inr (by omega)
-
 private theorem determinant_even_budget (x : F) {p q r M k : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0)
     (det : M^2*k=p^2+q*r) (s : ℤ)
@@ -227,8 +210,6 @@ private theorem determinant_even_budget (x : F) {p q r M k : E}
   have m := general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pb qb
   rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at m
   omega
-
-/-- Exterior and low original places, with the pole convention m=max(0,−ord V). -/
 theorem alpha_plane_off_high_full (x : F) {p q r V M k U : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (Un : U≠0)
     (det : M^2*k=p^2+q*r) (quot : M^2*U=r+q*V^2)
@@ -271,7 +252,6 @@ theorem alpha_plane_off_high_full (x : F) {p q r V M k U : E}
       rw [max_eq_right (by omega),neg_neg]
     have vn : V≠0 := fun z => by rw [z,general_ord_zero] at vo; omega
     exact ⟨vn,vo⟩
-
 theorem alpha_plane_off_high (x : F) {p q r V M k U : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (Un : U≠0)
     (det : M^2*k=p^2+q*r) (quot : M^2*U=r+q*V^2)
@@ -287,9 +267,6 @@ theorem alpha_plane_off_high (x : F) {p q r V M k U : E}
   intro deep
   obtain ⟨vn,vo⟩ := vC (lt_of_le_of_lt q0 deep)
   exact ⟨vn,vo,pC⟩
-
-/-- At a high site the effective pole is one larger than the translated
-pole order. The actual three-site Wronskians pay four extra orders of k. -/
 theorem alpha_plane_high_full (x : F) {p q r V M k U : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (Un : U≠0)
     (det : M^2*k=p^2+q*r) (quot : M^2*U=r+q*V^2) (me : ord x M=1)
@@ -337,7 +314,6 @@ theorem alpha_plane_high_full (x : F) {p q r V M k U : E}
   · rw [min_eq_right z] at u
     rw [max_eq_right (by omega)]
     omega
-
 theorem alpha_plane_high (x : F) {p q r V M k U : E}
     (qn : q≠0) (Mn : M≠0) (kn : k≠0) (Un : U≠0)
     (det : M^2*k=p^2+q*r) (quot : M^2*U=r+q*V^2) (me : ord x M=1)
@@ -356,7 +332,6 @@ theorem alpha_plane_high (x : F) {p q r V M k U : E}
   have qn : 0≤ ord x q := by omega
   obtain ⟨vn,vo⟩ := vC (lt_of_le_of_lt qn deep)
   exact ⟨vn,vo,pC⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

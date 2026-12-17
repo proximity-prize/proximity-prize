@@ -23,22 +23,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 namespace Twin.Cool.Link.Root
 noncomputable section
 section
 open Family47.Span47 Family47.Span47.Square
-
 end
 section
 open Family47.Span47
-
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F)
-
 end
 end
 end Twin.Cool.Link.Root
@@ -62,16 +57,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 open Family47.Span47.Square
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f}
-
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -94,26 +85,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 namespace Twin.Cool.Link.Root
 noncomputable section
 section
-
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 end
 section
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F) (x:F)
-
 end
 section
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 end
 end
 end Twin.Cool.Link.Root
@@ -137,15 +122,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 namespace Twin.Cool.Link.Root
 noncomputable section
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -168,25 +150,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
 section
 open Family47.Span47.Square
 set_option maxHeartbeats 640000
-
 variable {s:KerD45Syzygy D} {f:Twin s} {k:Cool f} {v:Link k}
-
 end
 section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw)
 open Family47 (Mi)
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 structure Data51 (f:Twin S) (w4 w3 w2 w1 w0 M:K[X]):Prop where
   d4:w4.natDegree≤ cost D
   d3:w3.natDegree≤1048575+cost D
@@ -199,27 +175,23 @@ structure Data51 (f:Twin S) (w4 w3 w2 w1 w0 M:K[X]):Prop where
   ordinary:M∣delta S*w2+S.R*w3
   many:2079302≤ M.natDegree+(loc (low D)).natDegree+
       (loc (off S)).natDegree+(tags47 D).card
-
 set_option maxHeartbeats 260000 in
 theorem nativeQuartic51 (D:KerD45Data):
     D.f1=Darboux51.quartic (D.gj 2) (D.gj 1) (D.gj 0):=by
   rw [D.f1_eq_sum,Fin.sum_univ_three]
   norm_num [Darboux51.quartic]
   ring
-
 set_option maxHeartbeats 260000 in
 theorem nativeQuintic51 (D:KerD45Data):
     D.f0=dXBi D.f1*X+Darboux51.quartic (Mi D 2) (Mi D 1) (Mi D 0):=by
   rw [nativeQuartic51,Darboux51.quartic_dx,D.f0_eq_sum,Fin.sum_univ_three]
   norm_num [Darboux51.quartic,Mi,gj_derivative]
   ring
-
 set_option maxHeartbeats 260000 in
 theorem nativeDifferential51 (D:KerD45Data):D.f0.derivative=dXBi D.f1:=by
   rw [nativeQuintic51,map_add,derivative_mul,Darboux51.quartic_derivative,derivative_X,
     mul_one,add_zero,nativeQuartic51,Darboux51.quartic_dx,Darboux51.quartic_derivative,
     zero_mul,zero_add]
-
 set_option maxHeartbeats 260000 in
 theorem nativeSyzygy51 (S:KerD45Syzygy D):
     D.f1*dXBi (Darboux51.line (delta S) S.R)+D.f0*(Darboux51.line (delta S) S.R).derivative=
@@ -241,7 +213,6 @@ theorem nativeSyzygy51 (S:KerD45Syzygy D):
     Darboux51.line]
   unfold Darboux51.quartic
   linear_combination X^4*r 2+X^2*r 1+r 0
-
 end
 end
 end Twin.Cool.Link.Root
@@ -265,19 +236,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Shift51
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 set_option maxHeartbeats 370000 in
 theorem clear51 {a c κ n R E l O M p δ σ L0 Q C0 z q H χ:K[X]} {μ:K}
     (nd:Ndom.derivative=C μ) (mz:μ≠0)
@@ -343,7 +310,6 @@ theorem clear51 {a c κ n R E l O M p δ σ L0 Q C0 z q H χ:K[X]} {μ:K}
     rw [ht,hB]
     ring
   exact (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:(2:ℕ)≠0)).mp ⟨B,t⟩
-
 end
 end Twin.Cool.Link.Root.Shift51
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

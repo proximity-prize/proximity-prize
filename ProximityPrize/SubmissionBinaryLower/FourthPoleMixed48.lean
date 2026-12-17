@@ -30,16 +30,13 @@ theorem spec_flow (F G:ContactPoly (Polynomial K)) (s:ℕ) (hF:F.natDegree≤1)
   unfold flow evalZContact
   rw [coeff_map,coeff_map]
   exact e
-
 def rows (s a J q:ℕ) (n:ℕ→ℕ):=
   Σ k:Fin (J+1),Fin (5*a-free s a k) × Fin q × Fin (n k)
 instance (s a J q:ℕ) (n:ℕ→ℕ):Fintype (rows s a J q n):=by unfold rows;infer_instance
-
 def coeffAt (k:ℕ):BiPoly (Polynomial K) →ₗ[K] K[X][X] where
   toFun P:=P.coeff k
   map_add' _ _:=coeff_add _ _ _
   map_smul' _ _:=AddMonoidAlgebra.coeff_smul_apply _ _ _
-
 namespace Graph
 variable {q d:ℕ} (g:Graph K q d)
 theorem mixed [Fintype K] (D s a J:ℕ) (A:K[X]) (L:ℕ→ K[X]) (m n:ℕ→ℕ)
@@ -83,6 +80,5 @@ theorem mixed [Fintype K] (D s a J:ℕ) (A:K[X]) (L:ℕ→ K[X]) (m n:ℕ→ℕ)
   · ext v
     exact congrFun zero ⟨i,v⟩
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

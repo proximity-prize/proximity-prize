@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -10,13 +9,11 @@ open Point39
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hx:kind.threeCredit=1):
     n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
     (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
   obtain ⟨m,rfl⟩:=hd
@@ -24,14 +21,12 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
   have hp:4≤m:=by by_contra! h;nlinarith only [h,hg,hH]
   have mm:4≤m - m%2:=by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
     (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
   by_cases hb:b≤14
   · left;nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 def Point39.Ready (t:Point39.Window) (d:FifthJet.Branch) (m:Method)
     (k:FifthJet.Trial):Prop:=
   let P:=table t d m
@@ -41,7 +36,6 @@ def Point39.Ready (t:Point39.Window) (d:FifthJet.Branch) (m:Method)
        P.localPrice K r w G e c L χ (H*y) z v i bc J) ∧
     ∀ ν:ℤ,FifthJet.Local d (G/H) b ν (L/H) V →
       FifthJet.Trial.Higher42 k (G/H) b ν S→Info q (G/H) b ν y z
-
 theorem Point39.apply39 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -202,5 +196,4 @@ theorem Point39.apply39 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
       (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq)
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

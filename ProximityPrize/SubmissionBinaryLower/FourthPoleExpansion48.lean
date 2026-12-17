@@ -21,7 +21,6 @@ theorem range_blocks (n q:ℕ) (f:ℕ→ K[X]):
   | zero=> simp
   | succ n ih=>
     rw [Nat.mul_succ,Finset.sum_range_add,Finset.sum_range_succ,ih]
-
 theorem tile_expand (D k:ℕ) (hk:k≤ D) (z:K):
     ∑j∈Finset.range (D+1),g.tile D j k*g.r z^j=g.B^D*C z^(q*k):=by
   have sub:Finset.range (k+1) ⊆ Finset.range (D+1):=Finset.range_mono (by omega)
@@ -40,10 +39,8 @@ theorem tile_expand (D k:ℕ) (hk:k≤ D) (z:K):
       ring
     _=_:=by
       rw [H,mul_pow,←pow_mul,mul_assoc,←pow_add,Nat.add_sub_of_le hk,mul_comm]
-
 def layer (D j:ℕ) (P:K[X][X]) (z:K):=
   ∑u∈Finset.range q,g.jet D j u P*C z^u
-
 theorem layer_expand (D:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D) (z:K):
     g.B^D*P.map (evalRingHom z) =
       ∑j∈Finset.range (D+1),g.layer D j P z *g.r z^j:=by
@@ -75,6 +72,5 @@ theorem layer_expand (D:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D) 
       intro j _
       ring
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

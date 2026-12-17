@@ -43,7 +43,6 @@ theorem gate [Fintype K] (t:K[X]) (F:ContactPoly (Polynomial K)) (s J top:ℕ)
     omega
   · ext v
     exact congrFun zero (i,v)
-
 theorem twos50 (n:ℕ):(∑k∈Finset.range (2*n),(k+1)/2)=n*n:=by
   induction n with
   | zero=>simp
@@ -62,7 +61,6 @@ theorem eights50 (n:ℕ):(∑k∈Finset.range (8*n),(k+1)/8)+3*n=4*n*n:=by
       omega
     rw [v]
     nlinarith only [ih]
-
 theorem col_count (d:ℕ):Fintype.card (Col50 2072 13537 d)=71354068*d:=by
   unfold Col50
   rw [Fintype.card_sigma]

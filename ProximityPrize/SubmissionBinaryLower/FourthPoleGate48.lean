@@ -52,6 +52,5 @@ theorem gate [Fintype K] (D s a J w W top h:ℕ) (A:K[X]) (n:ℕ→ℕ)
     (fun i=>(xm i).trans (Nat.sub_le _ _)) zm dt (by omega) (by omega) hu ?_
   exact fun i hh z hz=>(pow_dvd_pow _ (by omega:j+1≤5*a)).trans (hi i hh z hz)
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

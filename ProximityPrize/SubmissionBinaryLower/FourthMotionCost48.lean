@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthJointNearProof47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -19,37 +18,27 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
-def A48:ℕ:=1478901
-
+def A48:ℕ:=1478821
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
   9176*A48+312*(regular f).card+7624*L+2556*(three f).card+10346*(U).card - 1
-
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
   if f.k i=0 then 0
   else if f.k i=1 then (if i∈U then 0 else 4588)
   else if f.k i=2 then (if i∈regular f then 4744 else 4588)
   else 5866
-
 noncomputable def gate2Miss {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
   if i∈regular f then 156 else 0
-
 def gate2LocalCost (q T H m k:ℕ):ℤ:=
   (rankKerD m 2072:ℤ)*(T+1) - q*localMoment m 2072 -
     ((rankKerD (m - k) 2071:ℤ)*((T:ℤ) - H+1) - q*localMoment (m - k) 2071)
-
 def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ M:ℕ):ℤ:=
   (n₀:ℤ)*gate2LocalCost q T H 0 0 +
   (n₁:ℤ)*gate2LocalCost q T H 4588 1 +
@@ -57,7 +46,6 @@ def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ M:ℕ):ℤ:=
   (nᵣ:ℤ)*gate2LocalCost q T H 4744 2 +
   (n₃:ℤ)*gate2LocalCost q T H 5866 3 +
   (M:ℤ)*(gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1)
-
 theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
     (f:Model u₀ u₁ q) (U:Finset I) (u1:∀i∈U,f.k i=1) (T H:ℕ) (kcap: ∀ i,f.k i≤3):
     let exc2:=Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f
@@ -92,6 +80,5 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
   simp only [hpart,Finset.sum_add_distrib, ← Finset.sum_filter,
     Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
   rfl
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

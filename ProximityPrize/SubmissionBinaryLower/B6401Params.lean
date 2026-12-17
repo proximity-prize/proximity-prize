@@ -1,45 +1,20 @@
 import ProximityPrize.Benchmark.BinaryTargetLower
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Tactic
-
 set_option Elab.async false
-
-/-!
-# Concrete 64.01-bit parameters and linearized domain vanishing polynomial
-
-Defines the 64.01-bit challenge parameters:
-- `radius := 78633206 / 268435456` (`δ ≈ 0.292931535...`),
-- `A := 1482831` (`⌈2^21 · (1 - δ)⌉ = 1482831`),
-- `D := 1048575` (`baseDimension - 1`),
-- `N := 2097152` (`2^21`),
-- `score := 6401` (`(1 - δ)^128 ≤ 2^(-64.01)`),
-
-and proves that the domain vanishing polynomial `N_dom = ∏ i, (X - C (domain i))`
-is `𝔽₂`-linearized with nonzero linear coefficient `c₀ ≠ 0`, so every term above `X^2`
-has exponent divisible by `4`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401Params
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped NNReal BigOperators
-
 abbrev Fld:=BinaryIRSProfile.Field
 abbrev Idx:=BinaryIRSProfile.Index
-
 def radNum:ℕ:=78633206
 def radDen:ℕ:=268435456
 def N:ℕ:=2097152
 def D:ℕ:=1048575
 def wY:ℕ:=1048575
 def A:ℕ:=1482831
-
-/-- The exact 64.01-bit radius `δ = 78633206 / 2^28`. -/
 noncomputable def radius:ℝ≥0:=claimedRadius radNum radDen
-
-/-! ### Linearized vanishing polynomial of the additive binary domain -/
-
 lemma baseDomain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
     BinaryIRSProfile.baseDomain ⟨a ^^^ b,Nat.xor_lt_two_pow ha hb⟩ =
       BinaryIRSProfile.baseDomain ⟨a,ha⟩+BinaryIRSProfile.baseDomain ⟨b,hb⟩:=by
@@ -51,7 +26,6 @@ lemma baseDomain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
   have hab64:a ^^^ b < 2^64:=lt_trans (Nat.xor_lt_two_pow ha hb) (by norm_num)
   simp only [BitVec.toNat_ofNat,BitVec.toNat_xor,
     Nat.mod_eq_of_lt ha64,Nat.mod_eq_of_lt hb64,Nat.mod_eq_of_lt hab64]
-
 lemma domain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
     BinaryIRSProfile.domain ⟨a ^^^ b,Nat.xor_lt_two_pow ha hb⟩ =
       BinaryIRSProfile.domain ⟨a,ha⟩+BinaryIRSProfile.domain ⟨b,hb⟩:=by
@@ -60,22 +34,16 @@ lemma domain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
       CompPoly.Extension.Ext.ofBase (BinaryIRSProfile.baseDomain ⟨b,hb⟩)
   rw [baseDomain_xor ha hb]
   exact (CompPoly.Extension.Ext.ofBaseRingHom _).map_add _ _
-
-/-- The vanishing polynomial on the first `2^k` domain points (`k ≤ 21`). -/
 noncomputable def subDomPoly (k:ℕ) (hk:k≤21):Fld[X]:=
   ∏ i:Fin (2^k),((Polynomial.X:Fld[X]) - C (BinaryIRSProfile.domain ⟨i.val,
     lt_of_lt_of_le i.isLt (Nat.pow_le_pow_right (by norm_num) hk)⟩))
-
-/-- The full domain vanishing polynomial `N_dom(X) = ∏_{i : Idx} (X - domain i)`. -/
 noncomputable def Ndom:Fld[X]:=
   ∏ i:Idx,((Polynomial.X:Fld[X]) - C (BinaryIRSProfile.domain i))
-
 lemma subDomPoly_21:subDomPoly 21 le_rfl=Ndom:=by
   unfold subDomPoly Ndom
   apply Finset.prod_congr rfl
   intro i _
   rfl
-
 lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
     let vk:Fld:=BinaryIRSProfile.domain ⟨2^k,
       lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k < 21)) le_rfl⟩
@@ -140,11 +108,8 @@ lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
     have hneg: ∀ x:Fld[X], -x=x:=CharTwo.neg_eq
     simp only [sub_eq_add_neg,hneg]
     ring
-
-/-- A polynomial over a char-2 field is `𝔽₂`-linearized if every nonzero term has degree `2^j`. -/
 def IsLinearized (p:Fld[X]):Prop:=
   ∀ n,p.coeff n≠0 → ∃ j:ℕ,n=2^j
-
 lemma linearized_comp_add (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
     p.comp ((Polynomial.X:Fld[X])+C a)=p+C (p.eval a):=by
   have:Fact (Nat.Prime 2):=⟨Nat.prime_two⟩
@@ -166,7 +131,6 @@ lemma linearized_comp_add (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
     _=p+C (p.eval a):=by
           rw [← as_sum_support_C_mul_X_pow, ← map_sum,Polynomial.eval_eq_sum]
           rfl
-
 lemma linearized_sq (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
   intro n hn
   have hfr: ∀ s:Finset ℕ, ∀ f:ℕ→Fld[X],
@@ -190,7 +154,6 @@ lemma linearized_sq (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
   split_ifs at hkn with h
   · exact ⟨j+1,by rw [h,pow_succ']⟩
   · exact absurd rfl hkn
-
 lemma linearized_add {p q:Fld[X]} (hp:IsLinearized p) (hq:IsLinearized q):
     IsLinearized (p+q):=by
   intro n hn
@@ -198,14 +161,11 @@ lemma linearized_add {p q:Fld[X]} (hp:IsLinearized p) (hq:IsLinearized q):
   by_cases h1:p.coeff n=0
   · rw [h1,zero_add] at hn;exact hq n hn
   · exact hp n h1
-
 lemma linearized_C_mul {p:Fld[X]} (hp:IsLinearized p) (c:Fld):
     IsLinearized (C c*p):=by
   intro n hn
   rw [Polynomial.coeff_C_mul] at hn
   exact hp n (right_ne_zero_of_mul hn)
-
-/-- Every partial vanishing polynomial `subDomPoly k` is `𝔽₂`-linearized with nonzero linear coeff. -/
 theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
     IsLinearized (subDomPoly k hk)∧(subDomPoly k hk).coeff 1≠0:=by
   induction k with
@@ -268,7 +228,6 @@ theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
           exact CharTwo.add_self_eq_zero _
         rw [hsq1,zero_add]
         exact mul_ne_zero hvk_ne hc1
-
 private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.coeff 1≠0):
     ∃ c0 c1:Fld,c0≠0 ∧
       ∀ n,(P - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4 ∣ n:=by
@@ -299,15 +258,11 @@ private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.c
     · exact h2 rfl
   refine ⟨2^(j - 2), ?_⟩
   rw [show (4:ℕ)=2^2 from rfl, ← pow_add,Nat.add_sub_of_le hj]
-
-/-- Main domain theorem: `Ndom(X) = c₀ X + c₁ X² + tail(X)` with `c₀ ≠ 0` and every nonzero
-coefficient of `tail` at degree divisible by `4`. -/
 theorem Ndom_structure:
     ∃ c0 c1:Fld,c0≠0 ∧
       ∀ n,(Ndom - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4 ∣ n:=by
   have ⟨hlin,hc1⟩:=subDomPoly_linearized_and_coeff1 21 le_rfl
   rw [subDomPoly_21] at hlin hc1
   exact linearized_tail_dvd_four Ndom hlin hc1
-
 end B6401Params
 end ProximityPrize.SubmissionBinaryLower

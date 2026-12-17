@@ -24,10 +24,8 @@ private theorem slice_weight {F:ContactPoly (Polynomial K)} {q h:ℕ}
   have hi:=(mixed_le_iff q h F).mp hf k b a hp
   change p.natDegree+q*(b+k)≤_ at hi
   simp only [zero_mul,zero_add,one_mul];rw [Nat.mul_add] at hi;omega
-
 def fibre (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (k:ℕ):K[X]:=
   ((lineShiftHom x y (F.coeff k)).coeff 0).coeff 0
-
 private theorem seedW {P:BiPoly (Polynomial K)} {q h:ℕ} (x:K) (y:K[X])
     (hy:y.natDegree≤ q) (hp:WtLE 0 q 1 h P) (i j:ℕ):
     (((lineShiftHom x y P).coeff j).coeff i).natDegree≤ h:=by
@@ -37,20 +35,14 @@ private theorem seedW {P:BiPoly (Polynomial K)} {q h:ℕ} (x:K) (y:K[X])
   have hh:=P64C6Weights.lineShift_weight P x y q h hp hy i j l hn
   simp only [zero_mul,zero_add,one_mul] at hh
   omega
-
 theorem fibre_cap {F:ContactPoly (Polynomial K)} {q h:ℕ} (x:K) (y:K[X])
     (hy:y.natDegree≤ q) (hf:mixed q F≤ h) (k:ℕ):(fibre F x y k).natDegree≤ h:=
   seedW x y hy (slice_weight hf k) 0 0
-
 variable {w W s q T H:ℕ}
-
 end
 section
-
 variable {w W s q T H:ℕ}
-
 abbrev Box (d cap:ℕ):=(Σ p:Fin d,Fin (p.val+1)) × Fin (cap+1)
-
 theorem box_card (d cap:ℕ):Fintype.card (Box d cap)=d*(d+1)/2*(cap+1):=by
   rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_sigma]
   congr 1
@@ -63,14 +55,12 @@ theorem box_card (d cap:ℕ):Fintype.card (Box d cap)=d*(d+1)/2*(cap+1):=by
   rw [Nat.add_sub_cancel]
   have h:(n+1)*(n+1+1)=(n+1)*n+2*(n+1):=by ring
   omega
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Tangent47
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.Tangent47
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
@@ -80,10 +70,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407MixedGradedShear P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R]
-
 end ProximityPrize.SubmissionBinaryLower.Tangent47
 end
 section
@@ -100,7 +88,6 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
-
 end
 end ProximityPrize.SubmissionBinaryLower.Tangent47
 end

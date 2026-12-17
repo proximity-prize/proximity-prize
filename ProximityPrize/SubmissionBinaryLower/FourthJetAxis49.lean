@@ -5,13 +5,11 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 def bcut (q:BiPoly L) (n:ℕ):Prop:=C (X:L[X])^n∣q
 lemma bcut.add {p q:BiPoly L} {n:ℕ} (a:bcut p n) (b:bcut q n):bcut (p+q) n:=dvd_add a b
 lemma bcut.mul {p q:BiPoly L} {n j:ℕ} (a:bcut p n) (b:bcut q j):bcut (p*q) (n+j):=by
@@ -22,23 +20,19 @@ lemma bcut.down {p:BiPoly L} {n j:ℕ} (a:bcut p n) (le:j≤ n):bcut p j:=
   dvd_trans (pow_dvd_pow _ le) a
 lemma cut.lift {p:L[X]} {n:ℕ} (q:cut p n):bcut (C p) n:=by
   unfold bcut;rw [←map_pow];exact map_dvd C q
-
 lemma bcut.comp {p:BiPoly L} {n:ℕ} (a:bcut p n) (q:BiPoly L):bcut (p.comp q) n:=by
   obtain ⟨r,h⟩:=a
   rw [h,mul_comp,pow_comp,C_comp];exact dvd_mul_right _ _
-
 lemma bcut.see {p:BiPoly L} {n:ℕ} (a:bcut p n) (j:ℕ):cut (p.coeff j) n:=by
   unfold bcut at a
   rw [←map_pow,C_dvd_iff_dvd_coeff] at a
   exact a j
-
 lemma bcut.ord {p:BiPoly L} {n:ℕ} (a:bcut (blow p) n):OrdinaryOrder p n:=by
   intro i j ij
   have v:=a.see j
   rw [blow_coeff] at v
   have u:=X_pow_dvd_iff.mp v (i+j) (by omega)
   rwa [coeff_X_pow_mul] at u
-
 lemma bcut.offset (p:BiPoly L) (r:L[X]) (n:ℕ):
     bcut (p.comp (C (X*r)+C (X:L[X])*X)) n↔bcut (blow p) n:=by
   constructor
@@ -53,12 +47,9 @@ lemma bcut.offset (p:BiPoly L) (r:L[X]) (n:ℕ):
   rw [comp_assoc,mul_comp,C_comp,X_comp] at e
   rw [map_mul,←show C (X:L[X])*(X+C r)=C X*C r+C X*X by ring]
   exact e
-
 lemma xcut {P:L[X]} (f:P.eval 0=0):X∣P:=X_dvd_iff.mpr (by rw [coeff_zero_eq_eval_zero];exact f)
-
 namespace Curve.Sect
 variable {g:Curve L} {B:ℕ} (s:g.Sect B)
-
 theorem h_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
     bcut (g.h.comp (C s.P+Z')) (s.M j):=by
   have h:=congrArg (fun p:BiPoly L=>p.comp Z') s.shift_h
@@ -67,7 +58,6 @@ theorem h_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
   exact ((s.cutR.lift.down (s.leR j)).add
     (((cutB g.a B).lift.mul (sz.pow 4)).down (s.ca j))).add
       (((cutB g.b B).lift.mul (sz.pow 2)).down (s.cb j))
-
 theorem f_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
     bcut (g.f.comp (C s.P+Z')+g.h.comp (C s.P+Z')*C s.P.derivative) (s.M j+j-1):=by
   have h:=congrArg (fun p:BiPoly L=>p.comp Z') s.shift_f
@@ -83,7 +73,6 @@ theorem f_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
     ((B'.deriv.lift.mul (sz.pow 3)).down (by omega))).add
     ((E.lift.mul (sz.pow 4)).down (by omega))).add
     ((A.deriv.lift.mul (sz.pow 5)).down (by omega))
-
 theorem head_exact {n:ℕ} (fit:s.P.eval 0=0)
     (ex:¬OrdinaryOrder g.f (n+1) ∨ ¬OrdinaryOrder g.h (n+1)):s.m 0≤ n:=by
   by_contra! h

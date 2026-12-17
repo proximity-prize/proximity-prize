@@ -1,26 +1,20 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofPlane48
 import ProximityPrize.SubmissionBinaryLower.FourthRoofCuts48
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1R BetaKernel.Table B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
-
 theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r) (input:NativeInputs A r):
     RoofRows48 (terminalCoordinates A B r) ix:=by
   obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
@@ -116,5 +110,4 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
   · change 2*(φ:ℚ)+7*ix+3≤2*(t:ℚ)
     have h:2*φ+7*ix+3≤2*t:=by omega
     exact_mod_cast h
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

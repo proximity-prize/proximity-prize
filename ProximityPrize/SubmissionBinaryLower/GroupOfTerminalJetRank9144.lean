@@ -368,237 +368,6 @@ set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial B6444Field
-variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
-local notation "Lo" => (linear η low7)
-local notation "Hi" => (linear η high7)
-section
-private def w7:List BF64:=[elt 3749696054181710260,elt 7573532065838105382,elt 12873321131225831073]
-private theorem wH7:readVec η 6 w7 Hi=1:=by
-  rw [read_linear,show dot 6 w7 high7=1 by decide +kernel,map_one]
-private theorem wL7_0:readVec η 6 w7 (Lo^(2^0))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w7 (shift 0 low7)=0 by decide +kernel,map_zero]
-private theorem wL7_1:readVec η 6 w7 (Lo^(2^1))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
-
-theorem extra7_2048 (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):
-    ∃ V:ℕ,64≤ V∧(V≤1984∨2112≤ V∧V≤3584)∧Axis S 1 (2*512) c (d+2*(512*d)) V:=by
-  have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
-  have st:=f.start (sparse_linear η high7) hd (wH7 η) 2
-  have st1:=f.reduce (sparse_linear η low7) dt 1 (by decide)
-    (wL7_1 η) 3584 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
-  by_cases sm:Offset S 512 2 Hi η w7 2048
-  · have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
-        (wL7_0 η) 1984 sm (by decide) (by decide) (by
-          intro m lo hi
-          exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
-    obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-    exact ⟨V,l,Or.inl u,a⟩
-  obtain ⟨V,l,u,off,a⟩:=f.finish ed cc pd (by decide) st1
-  refine ⟨V,l,Or.inr ⟨?_,u⟩,a⟩
-  by_contra! hV
-  exact sm (off.skip 2048 hV (by
-    intro m lo hi
-    exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
-
-theorem extra7_4096 (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=512*S.e.natDegree+4096):
-    ∃ V:ℕ,64≤ V∧V≤4032∧Axis S 1 (1*512) c (d+1*(512*d)) V:=by
-  have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
-  have st:=f.start (sparse_linear η high7) hd (wH7 η) 1
-  have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
-    (wL7_0 η) 4032 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
-  obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-  exact ⟨V,l,by omega,a⟩
-end
-section
-
-private theorem block7_256 (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
-    (dt:S.U.natDegree=512*S.e.natDegree+256):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 255 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_512 (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
-    (dt:S.U.natDegree=512*S.e.natDegree+512):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤15:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_1024 (f:Frame S 512 4096 Hi Lo p)
-    (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤6)
-    (dt:S.U.natDegree=512*S.e.natDegree+1024):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_1536 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤5)
-    (dt:S.U.natDegree=512*S.e.natDegree+1536):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤13:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_2048a (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤6:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra7_2048 η f rfl cc (by omega) dt
-  apply grid u v w 1 1 1 63 6 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_2048b (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤4)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤12:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 8 1 0 2047 17 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_2560 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤3)
-    (dt:S.U.natDegree=512*S.e.natDegree+2560):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤11:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_3072 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤2)
-    (dt:S.U.natDegree=512*S.e.natDegree+3072):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 1023 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_3584 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=512*S.e.natDegree+3584):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤9:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 2 0 511 5 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem block7_4096 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤0)
-    (dt:S.U.natDegree=512*S.e.natDegree+4096):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤8:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra7_4096 η f rfl cc (by omega) dt
-  apply grid u v w 1 0 1 63 3 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-theorem cap128 (f:Frame S 512 4096 Hi Lo p) (le:S.U.natDegree≤4096):
-    Cut S (430+59*S.U.natDegree/100):=by
-  by_cases sm:S.U.natDegree≤1024
-  · exact f.direct _ (by omega)
-  have:=f.top
-  have options:S.U.natDegree=512*S.e.natDegree+256 ∨
-      S.U.natDegree=512*S.e.natDegree+512∨S.U.natDegree=512*S.e.natDegree+1024 ∨
-      S.U.natDegree=512*S.e.natDegree+1536∨S.U.natDegree=512*S.e.natDegree+2048 ∨
-      S.U.natDegree=512*S.e.natDegree+2560∨S.U.natDegree=512*S.e.natDegree+3072 ∨
-      S.U.natDegree=512*S.e.natDegree+3584∨S.U.natDegree=512*S.e.natDegree+4096:=by omega
-  rcases options with a|a|a|a|a|a|a|a|a
-  · exact block7_256 η f (by omega) (by omega) a
-  · exact block7_512 η f (by omega) (by omega) a
-  · exact block7_1024 η f (by omega) (by omega) a
-  · exact block7_1536 η f (by omega) (by omega) a
-  · by_cases s:S.e.natDegree≤1
-    · exact block7_2048a η f (by omega) s a
-    exact block7_2048b η f (by omega) (by omega) a
-  · exact block7_2560 η f (by omega) (by omega) a
-  · exact block7_3072 η f (by omega) (by omega) a
-  · exact block7_3584 η f (by omega) (by omega) a
-  · exact block7_4096 η f (by omega) (by omega) a
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end
-section
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
@@ -837,7 +606,7 @@ theorem rank81 (η:BF64 →+* F)
     (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
   have t:=f.top
   have d:=f.jd
-  apply affine_rank η low8 high8 3 2 7 6 3 10 f e0 (by omega)
+  apply affine_rank η low8 high8 3 2 7 6 3 10 f e0 (sparse_small (by omega))
     (by omega) (by omega) (by omega) (by decide) decoder81
   · rintro (i|i) <;> fin_cases i <;> decide
   rintro (i|i) <;> fin_cases i
@@ -899,7 +668,7 @@ theorem rank82 (η:BF64 →+* F)
     (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 512:=by
   have t:=f.top
   have d:=f.jd
-  apply affine_rank η low8 high8 1 1 9 3 3 10 f e0 (by omega)
+  apply affine_rank η low8 high8 1 1 9 3 3 10 f e0 (sparse_small (by omega))
     (by omega) (by omega) (by omega) (by decide) decoder82
   · rintro (i|i) <;> fin_cases i <;> decide
   rintro (i|i) <;> fin_cases i
@@ -933,7 +702,7 @@ private theorem block8_512a (f:Frame S 1024 2048 Hi Lo p)
 
 private theorem block8_1024 (f:Frame S 1024 2048 Hi Lo p)
     (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=1024*S.e.natDegree+1024):Cut S 880:=by
+    (dt:S.U.natDegree=1024*S.e.natDegree+1024):Cut S 829:=by
   have t:=f.top
   have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤3:=by omega
   obtain ⟨u,v⟩:=f.axes rfl dt cc
@@ -951,11 +720,11 @@ private theorem block8_1024 (f:Frame S 1024 2048 Hi Lo p)
 
 private theorem block8_512b (f:Frame S 1024 2048 Hi Lo p)
     (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤2)
-    (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 1600:=by
+    (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 720:=by
   have t:=f.top
   have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by omega
   obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
+  apply grid u v (flat S) 9 3 0 511 37 _ (by decide)
     (by rw [f.len];decide)
   · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
@@ -969,7 +738,7 @@ theorem cap256a (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=1536):
   exact ⟨by omega,block8_512a η f (by omega) (by omega) (by omega)⟩
 
 theorem cap256b (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2048):
-    Cut S 880:=by
+    Cut S 829:=by
   have:=f.top
   by_cases ed:S.e.natDegree=0
   · obtain ⟨r,hr,q,hq,dq,uq⟩:=rank82 η f ed (by omega)
@@ -977,7 +746,7 @@ theorem cap256b (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2048):
   exact block8_1024 η f (by omega) (by omega) (by omega)
 
 theorem cap256c (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2560):
-    S.e.natDegree=2∧Cut S 1600:=by
+    S.e.natDegree=2∧Cut S 720:=by
   have:=f.top
   exact ⟨by omega,block8_512b η f (by omega) (by omega) (by omega)⟩
 end
@@ -1137,7 +906,7 @@ theorem rank91 (η:BF64 →+* F)
     (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 256:=by
   have t:=f.top
   have d:=f.jd
-  apply affine_rank η low9 high9 1 2 8 4 3 11 f e0 (by omega)
+  apply affine_rank η low9 high9 1 2 8 4 3 11 f e0 (sparse_small (by omega))
     (by omega) (by omega) (by omega) (by decide) decoder91
   · rintro (i|i) <;> fin_cases i <;> decide
   rintro (i|i) <;> fin_cases i

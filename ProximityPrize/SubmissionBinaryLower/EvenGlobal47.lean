@@ -63,7 +63,12 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z:ℚ):Prop:=
   V*x 6 - A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
     F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
 
-abbrev FourthRow47:=EvenRow47 15 0 14 6 6 2 7 1 2
+abbrev FourthRow47:=EvenRow47 13 (-3) 15 6 6 2 7 1 2
+
+abbrev ThirdRow51 (x:ℕ→ℚ) (z:ℚ):Prop:=
+  EvenRow47 13 (-3) 15 6 6 2 7 1 2 x z ∨
+  EvenRow47 74 25 45 23 15 5 22 4 6 x z ∨
+  EvenRow47 111 (-15) 117 55 42 15 56 7 15 x z
 
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):

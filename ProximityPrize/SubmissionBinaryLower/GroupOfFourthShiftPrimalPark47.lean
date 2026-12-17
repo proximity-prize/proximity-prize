@@ -19,19 +19,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 450000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
-
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -52,16 +47,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -82,18 +73,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 320000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -114,14 +101,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 320000
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 theorem off_bound:(loc (off S)).natDegree≤ f.E.natDegree:=by
   let i:=algebraMap K (AlgebraicClosure K)
   apply natDegree_le_of_dvd _ f.en
@@ -144,14 +128,11 @@ theorem off_bound:(loc (off S)).natDegree≤ f.E.natDegree:=by
   have r:=(((b.pow 2).weaken (by norm_num:(1:ℤ)≤(2:ℕ)*(1:ℤ))).add c) n
   rw [vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
   omega
-
 namespace Cool.Link.Root
 variable {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
-
 end Cool.Link.Root
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -172,17 +153,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 560000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -203,9 +180,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 480000
 namespace Twin.Cool.Link.Root
@@ -214,16 +189,13 @@ structure Primal (v:Link p) where
   rc:K[X]
   rs:rc^2=(f.E*D.gj 0).derivative
   c4:v.r^4=C f.μ*D.gj 0*f.E+Ndom*rc^2
-
 theorem primal:Nonempty (Primal v):=by
   obtain ⟨rc,rs⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (f.E*D.gj 0))
   refine ⟨⟨rc,rs.symm,?_⟩⟩
   rw [←v.mec,mul_assoc Ndom f.E,derivative_mul,f.md,rs]
   ring
-
 namespace Primal
 variable {v:Link p} (z:Primal v)
-
 theorem wr:
    C f.γ*f.E*f.p=p.α^2*z.rc+p.β^2*v.r^2:=by
   have x:(C f.μ*f.E)^2*(D.gj 2*D.gj 0)=(p.α^2*v.r^2)^2+
@@ -242,7 +214,6 @@ theorem wr:
   apply mul_left_cancel₀ (C_ne_zero.mpr f.mn)
   rw [mul_pow,mul_pow,←map_pow,f.mg]
   linear_combination dx
-
 theorem det:
    C f.γ*f.E*f.Δ*Ndom*loc (off S)*p.c =
      loc (low D)*(p.α^2*z.rc+p.β^2*v.r^2)+C f.γ*p.n*p.α*v.r:=by
@@ -257,7 +228,6 @@ theorem det:
     C f.γ^2*f.r*loc (low D)*f.E*qh+C f.γ^2*p.n*p.α^2*v.rs
 end Primal
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -278,9 +248,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 540000
 namespace Twin.Cool.Link.Root
@@ -293,9 +261,7 @@ theorem mf:
 theorem mv:
    Ndom*s.V=loc (low D)*loc (off S)*(p.α*S.R+delta S*v.r):=by
   rw [loc_split S,mul_assoc (loc (low D)*loc (off S)),s.mvr]
-
 variable {s:Root v} (j:Jet s) (z:Primal v)
-
 theorem Primal.form_aux:
    Ndom*(Ndom*j.ZZ)^2=(loc (low D)*loc (off S))^4*
       (Ndom*(p.β^4*S.R^4+z.rc^2*(delta S)^4)+C f.μ*f.E*D.gj 1*(S.R*delta S)^2):=by
@@ -309,7 +275,6 @@ theorem Primal.form_aux:
   unfold ph polyF at g
   linear_combination h+g+(loc (low D)*loc (off S))^4*C f.μ*f.E*
     (D.gj 2*S.R^4+D.gj 0*(delta S)^4)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem Primal.form:
   Ndom*j.ZZ=loc (low D)*loc (off S)^2*
     (loc (low D)*(p.β^2*S.R^2+z.rc*(delta S)^2)+C f.γ*p.n*delta S*S.R):=by
@@ -320,7 +285,6 @@ theorem Primal.form:
       mul_pow (C f.γ*p.n*delta S),mul_pow (C f.γ*p.n),mul_pow (C f.γ),←map_pow,f.mg]
   linear_combination z.form_aux j+
     C f.μ*(loc (low D)*delta S*S.R)^2*loc (off S)^4*bm
-
 theorem Primal.form_d:
    C f.μ*j.Rr^2=delta S*(C f.γ*loc (off S)^2*(p.n*loc (low D)*S.R).derivative+
        (loc (low D)*loc (off S))^2*delta S*z.rc.derivative):=by
@@ -340,9 +304,7 @@ theorem Primal.form_d:
        derivative_C,derivative_square,mul_zero,zero_mul,zero_add,zero_mul,zero_add,
        mul_pow (loc (off S)) f.Δ,f.dd] at t
    linear_combination t
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -363,9 +325,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 450000
 namespace Twin.Cool.Link.Root
@@ -373,7 +333,6 @@ variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} (j:Jet s) (z:Primal v) (b:Bridge v)
 theorem unitGamma (f:Twin S):IsUnit (C f.γ):=
   Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr (C_ne_zero.mp f.γn))
-
 include z in
 theorem Primal.quot:f.Δ∣j.Rr:=by
    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
@@ -381,7 +340,6 @@ theorem Primal.quot:f.Δ∣j.Rr:=by
    apply (IsUnit.dvd_mul_left ((unitGamma f).pow 2)).mp
    rw [←map_pow,f.mg,z.form_d j]
    exact dvd_mul_right _ _
-
 theorem Jet.div (t:K[X]) (rt:j.Rr=f.Δ*t):
     C f.γ*D.gj 2*f.E*t^2=p.α^2*T f+Ndom*f.E^2:=by
   obtain ⟨y,qy⟩:=j.q_dvd
@@ -402,7 +360,6 @@ theorem Jet.div (t:K[X]) (rt:j.Rr=f.Δ*t):
   have g:C f.γ*C f.γ=C f.μ:=by rw [←pow_two,←map_pow,f.mg]
   linear_combination p.α^2*zz-Ndom*q-t^2*p.a4+D.gj 2*f.E*t^2*g-
        (Ndom*(p.α*y)^2+Ndom*(p.β^2*t)^2)*CharTwo.two_eq_zero (R:=K[X])
-
 include z in
 theorem Primal.qhdr (t:K[X]) (rt:j.Rr=f.Δ*t):
    delta S∣C f.γ*D.gj 2*t^2+loc (off S)^2*b.H^2*S.R:=by
@@ -423,7 +380,6 @@ theorem Primal.qhdr (t:K[X]) (rt:j.Rr=f.Δ*t):
    have g:C f.γ*C f.γ=C f.μ:=by rw [←pow_two,←map_pow,f.mg]
    linear_combination D.gj 2*d0+D.gj 2*t^2*g+C f.γ*loc (off S)^2*e+
       C f.γ*loc (off S)^2*b.H^2*S.R*CharTwo.two_eq_zero (R:=K[X])
-
 include z j in
 theorem Primal.yield:
    delta S∣Ndom*f.E^2+f.E*loc (off S)^2*b.H^2*S.R+p.α^2*T f:=by
@@ -432,7 +388,6 @@ theorem Primal.yield:
    refine ⟨f.E*W,?_⟩
    linear_combination f.E*hw-j.div _ rt
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -453,9 +408,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 420000
 namespace Twin.Cool.Link.Root
@@ -468,7 +421,6 @@ theorem polarStage:
   unfold stag at e
   rw [loc_split S] at e ⊢
   linear_combination (loc (low D)*loc (off S))^2*e
-
 namespace Small
 variable {s:Root v} {b:Bridge v} (h:Small s b)
 include h in
@@ -492,7 +444,6 @@ theorem polarB:
   rw [←f.dd]
   unfold polar
   linear_combination de
-
 include h in
 theorem polarU:
   Ndom^2*b.U^2=(loc (low D)*loc (off S))^2*
@@ -502,7 +453,6 @@ theorem polarU:
   linear_combination Ndom^2*h.polarB+s.polarStage
 end Small
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -523,15 +473,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 440000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} {b:Bridge v} (h:Small s b) (z:Primal v)
-
 theorem Primal.det_d:
    C f.γ*(f.E*Ndom)^2*(p.n*loc (off S)*f.Δ*p.c).derivative =
      p.α^2*(Ndom*f.E*p.n*loc (low D)*z.rc).derivative+
@@ -549,7 +496,6 @@ theorem Primal.det_d:
      derivative_mul (f:=C f.γ*p.n^2),derivative_mul (f:=C f.γ),derivative_C,derivative_square,
      mul_zero,zero_mul,zero_add,zero_mul,zero_add] at d
    exact d
-
 theorem hE:
   C f.μ*f.E^2*b.H^2=p.α^4*(f.E*p.n*loc (low D)).derivative+
      p.β^4*(Ndom*f.E*p.n*loc (low D)).derivative:=by
@@ -562,7 +508,6 @@ theorem hE:
       ←b.HH,derivative_add,derivative_mul (f:=p.α^4),derivative_fourth,zero_mul,zero_add,
       derivative_mul (f:=p.β^4),derivative_fourth,zero_mul,zero_add] at d
   exact d
-
 include h in
 theorem Primal.Ur:
   C f.γ*Ndom^2*b.U^2=(loc (low D)*loc (off S))^2*
@@ -571,7 +516,6 @@ theorem Primal.Ur:
   linear_combination C f.γ*h.polarU+(loc (low D)*loc (off S))^2*z.det_d+
      (loc (low D)*loc (off S))^2*C f.γ*p.n^2*(Ndom*f.E*p.α*v.r).derivative*
        CharTwo.two_eq_zero (R:=K[X])
-
 include h z in
 theorem Primal.hr (θ:K[X]) (ht:θ^2=C f.γ):
    p.α∣Ndom*p.β*b.U+θ*f.E*loc (low D)*loc (off S)*b.H*v.r:=by
@@ -587,9 +531,7 @@ theorem Primal.hr (θ:K[X]) (ht:θ^2=C f.γ):
      (f.E*loc (low D)*loc (off S)*b.H*v.r)^2*gm+
      (loc (low D)*loc (off S)*v.r)^2*p.β^4*(Ndom*f.E*p.n*loc (low D)).derivative*
        CharTwo.two_eq_zero (R:=K[X])
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -610,17 +552,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 540000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} {b:Bridge v} (h:Small s b) (y:b.Fuse)
-
 noncomputable def chi:=C y.θ*f.E*loc (low D)*y.g+loc (off S)*b.H*y.h
-
 include h in
 theorem h_cong:delta S∣f.E*(Ndom*y.h+C y.θ*y.g*b.H*loc (low D)*loc (off S)*S.R):=by
    obtain ⟨z⟩:=primal v
@@ -629,7 +567,6 @@ theorem h_cong:delta S∣f.E*(Ndom*y.h+C y.θ*y.g*b.H*loc (low D)*loc (off S)*S.
    apply mul_left_cancel₀ p.an
    linear_combination y.mh+
      y.g*delta S*hw
-
 include h in
 theorem h_chi:
     delta S∣Ndom*f.E*chi y+C y.θ*y.g*loc (low D)*p.α^2*T f:=by
@@ -641,7 +578,6 @@ theorem h_chi:
    unfold chi
    linear_combination loc (off S)*b.H*hw+C y.θ*y.g*loc (low D)*hu-
       loc (off S)^2*b.H^2*C y.θ*y.g*loc (low D)*f.E*S.R*CharTwo.two_eq_zero (R:=K[X])
-
 include h in
 theorem chi_dvd:delta S∣Ndom*f.E*p.n*chi y:=by
   obtain ⟨w,hw⟩:=h_chi h y
@@ -655,7 +591,6 @@ theorem chi_dvd:delta S∣Ndom*f.E*p.n*chi y:=by
   linear_combination p.n*hw+C y.θ*y.g*loc (low D)*f.E*loc (low D)*loc (off S)^2*f.Δ*f.B*q-
      C y.θ*y.g*loc (low D)*f.q1*loc (low D)*f.E*
        (f.E*loc (low D)*loc (off S)^2*f.B)*f.Δ^2*CharTwo.two_eq_zero (R:=K[X])
-
 theorem chi_a:
    p.α*f.E*chi y=C y.θ*y.g*f.Δ*h.Z1+y.g*loc (off S)*b.H*p.β*delta S*b.U:=by
    have a:y.g*(C y.θ*f.E*b.H*s.V+p.β*delta S*b.U)=f.E*p.α*y.h:=by
@@ -666,7 +601,6 @@ theorem chi_a:
    unfold chi
    linear_combination C y.θ*y.g*h.aZ-loc (off S)*b.H*a
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -687,29 +621,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 440000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} {b:Bridge v} (h:Small s b) (y:b.Fuse)
-
 noncomputable def nod (S:KerD45Syzygy D):=EuclideanDomain.gcd Ndom (delta S)
-
 theorem nod_dvd {R:K[X]} (d:delta S∣Ndom*R):delta S∣nod S*R:=by
    rw [nod,EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm Ndom]
    exact dvd_add (dvd_mul_of_dvd_left d _) (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
-
 include h in
 theorem pull_chi:delta S∣nod S*f.E*p.n*chi y:=by
    rw [mul_assoc,mul_assoc]
    apply nod_dvd
    simpa only [mul_assoc] using chi_dvd h y
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -730,19 +657,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 480000
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} {b:Bridge v} (h:Small s b) (y:b.Fuse)
-
 theorem da:f.Δ∣p.n*p.α^2:=by
    rw [←p.qh,Q,f.qd]
    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_mul_right _ _) _) _
-
 theorem dr:f.Δ∣p.n*v.r^2:=by
    have dv:f.Δ∣f.r:=by
      apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
@@ -750,7 +673,6 @@ theorem dr:f.Δ∣p.n*v.r^2:=by
      exact dvd_mul_right _ _
    rw [←v.rs]
    exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left dv _) _
-
 include h in
 theorem du:f.Δ∣p.n*(Ndom*b.U)^2:=by
    obtain ⟨z⟩:=primal v
@@ -765,7 +687,6 @@ theorem du:f.Δ∣p.n*(Ndom*b.U)^2:=by
      exact dvd_mul_of_dvd_left da _
    · rw [mul_pow,←mul_assoc p.n,mul_left_comm p.n]
      exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right dr _) _
-
 include h in
 theorem du_nod:f.Δ∣p.n*(nod S*b.U)^2:=by
    rw [nod,EuclideanDomain.gcd_eq_gcd_ab,add_mul,add_pow_char _ _ 2,mul_add]
@@ -774,16 +695,13 @@ theorem du_nod:f.Δ∣p.n*(nod S*b.U)^2:=by
      exact dvd_mul_of_dvd_left (du h) _
    · have dd:f.Δ∣delta S:=by rw [←f.dd];exact dvd_pow_self _ (by decide)
      exact dvd_mul_of_dvd_right (dvd_pow (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left dd _) _) (by decide:2≠0)) _
-
 noncomputable def weight:=nod S*y.g
-
 structure Scale (h:Small s b) (y:b.Fuse) where
   l:K[X]
   z:K[X]
   ell:nod S*f.E*p.n*chi y=delta S*l
   zz:f.Δ*z=C y.θ*weight y*p.n*h.Z1
   al:p.α*l=z+weight y*p.n*loc (off S)*b.H*p.β*b.U
-
 theorem scale:Nonempty (Scale h y):=by
   obtain ⟨l,ell⟩:=pull_chi h y
   let V:=weight y*p.n*loc (off S)*b.H*p.β*b.U
@@ -797,7 +715,6 @@ theorem scale:Nonempty (Scale h y):=by
       f.Δ^2*nod S*p.n*y.g*loc (off S)*b.H*p.β*b.U*CharTwo.two_eq_zero (R:=K[X])
   · rw [add_assoc,show weight y*p.n*loc (off S)*b.H*p.β*b.U=V from rfl,CharTwo.add_self_eq_zero,add_zero]
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -818,15 +735,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 480000
 namespace Twin.Cool.Link.Root.Scale
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} {b:Bridge v} {h:Small s b} {y:b.Fuse} (w:Scale h y)
-
 theorem dz:f.Δ∣p.n*w.z^2:=by
    obtain ⟨P,hP⟩:=da (p:=p)
    obtain ⟨B,hB⟩:=du_nod h
@@ -836,11 +750,9 @@ theorem dz:f.Δ∣p.n*w.z^2:=by
      linear_combination -(nod S*y.g*p.n*loc (off S)*b.H*p.β*b.U)*CharTwo.two_eq_zero (R:=K[X])
    rw [r,add_pow_char _ _ 2]
    linear_combination w.l^2*hP+(y.g*p.n*loc (off S)*b.H*p.β)^2*hB
-
 theorem vz:s.V*w.z=C y.θ*weight y*(h.C1+lp p):=by
    apply mul_left_cancel₀ f.dn
    linear_combination s.V*w.zz+C y.θ*weight y*h.nVZ
-
 structure Park (w:Scale h y) where
    P:K[X]
    Q:K[X]
@@ -849,11 +761,9 @@ structure Park (w:Scale h y) where
    qq:C y.θ*weight y*p.n*h.C1=f.Δ*Q
    xx:p.n*s.V*w.z=f.Δ*X0
    qx:Q=X0+C y.θ*weight y*p.n*loc (low D)^2*f.E^3*loc (off S)^2*p.c
-
 namespace Park
 variable {w:Scale h y} (r:Park w)
 noncomputable def tensor:=C y.θ*weight y*loc (low D)*loc (off S)*r.P*r.Q
-
 theorem cleared:
   delta S*(a f*r.tensor)=C f.μ*(C y.θ*weight y*p.n*w.z)^2*
      (D.gj 2*f.E*loc (low D)*loc (off S)*h.C1):=by
@@ -861,7 +771,6 @@ theorem cleared:
    rw [←f.dd]
    linear_combination -(C f.μ*D.gj 2*f.E*loc (low D)*loc (off S)*C y.θ*weight y)*
       (f.Δ*r.P*r.qq+C y.θ*weight y*p.n*h.C1*r.pp)
-
 theorem det:(a f*r.tensor).derivative=C f.μ*w.z^4:=by
   have g:=congrArg derivative r.cleared
   rw [derivative_mul,←f.dd,derivative_square,zero_mul,zero_add,
@@ -873,6 +782,5 @@ theorem det:(a f*r.tensor).derivative=C f.μ*w.z^4:=by
   linear_combination g-C f.μ*w.z^2*e
 end Park
 end Twin.Cool.Link.Root.Scale
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

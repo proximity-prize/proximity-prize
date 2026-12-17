@@ -259,7 +259,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
 
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
 
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4503302:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4506499:=by
   apply (natDegree_add_le _ _).trans
   refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
   · apply natDegree_mul_le.trans
@@ -313,7 +313,11 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
     obtain ⟨bn,bd⟩:=ok y gh
     obtain ⟨V,st,k,l⟩:=p.clean hq L _ (mul_ne_zero (mul_ne_zero xn fn) bn)
     rw [natDegree_mul (mul_ne_zero xn fn) bn,natDegree_mul xn fn] at k
-    have:=p.xhd gh
+    have dx:(p.xh y).natDegree≤185500:=by
+      apply natDegree_mul_le.trans
+      have:=gh.hw
+      have:=gh.rg
+      omega
     have:=Anchor47.deg w y gh.mem
     exact ⟨V,st,by omega,l⟩
   obtain ⟨z,hzL,V,sv,szv,gv⟩:=Anchor47.swap L (Finset.card_pos.mp (by omega)) 44700000

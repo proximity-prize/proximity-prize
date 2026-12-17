@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -41,15 +37,13 @@ open B6430StrongFourthGates.Motion48 (Pressure Toll effective workload gate2Weig
 open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
-
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3200000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
-
 include led in
-theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5555071)
     (ok:∀y∈U,u.Admit B g y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
@@ -57,7 +51,7 @@ theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
     {o d:ℕ} {tax:K→ℕ} (plan:Plan u x V o d tax) (us:U⊆V)
     (no:∀y∈U,¬Bill u x U₀ ix y):
-    FamilyPayment u₀ u₁ q U P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q U P Az (1800000000000000000*q):=by
   obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>7624*mass g Az y+tax y)
     (Finset.card_pos.mp (by omega))
   have a:=plan.1 y (us hy)
@@ -85,8 +79,6 @@ theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
   · exact .inl ⟨rfl,rfl,rfl⟩
   exact .inr ⟨rfl,ge,(Nat.le_add_right _ _).trans led.small,route u x hq (by omega) m n ok
     (fun z hz=>cl z (us hz))⟩
-
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

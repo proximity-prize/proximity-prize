@@ -10,9 +10,7 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaSecondPlane6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
@@ -20,16 +18,10 @@ set_option maxHeartbeats 400000
 set_option maxRecDepth 5200
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 private theorem mapped_nonzero (a:K[X]) (h:a≠0):planeMap a≠0:=
   fun z=> h ((IsFractionRing.injective K[X] E) (by simpa using z))
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
-/-- Cross-zero identifies the two reduced parameters up to one nonzero
-constant. This gives the same local orders for their source and locator. -/
 theorem cross_zero_proportional (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Pzero:A.P=0):
@@ -76,7 +68,6 @@ theorem cross_zero_proportional (A:NativeAlphaData s p q R T)
     rw [sd,sn]
     simp only [map_add,map_mul]
     ring
-
 theorem second_phi_cross_zero (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Pzero:A.P=0) (PhiZ:A.secondPhi B≠0):
@@ -95,14 +86,13 @@ theorem second_phi_cross_zero (A:NativeAlphaData s p q R T)
   rw [spatialDegree_mul B.next_ne (pow_ne_zero 2 bn),spatialDegree_pow bn,spatialDegree_algebraMap,deg] at u
   refine ⟨deg,ph,pd,?_⟩
   omega
-
 theorem second_phi_cross_zero_infinity (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Pzero:A.P=0) (PhiZ:A.secondPhi B≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (r2:r^2=(D.gj 1*D.gj 0).derivative)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
     -2*spatialDegree (A.secondPhi B)=
@@ -120,24 +110,18 @@ theorem second_phi_cross_zero_infinity (A:NativeAlphaData s p q R T)
     spatialDegree_algebraMap,A.G_degree bn qn q2 width,yd]
   push_cast
   ring
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -146,15 +130,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
     (sep:source.Separable) (Gn:G₀≠0)
     (loc:Ndom*d^4=(C γ)^4*source+G₀^4) (node:ord x (ext (planeMap Ndom))=1):
@@ -185,7 +166,6 @@ private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
     omega
   · have yp:yy≠0:=fun e=> pow_ne_zero 4 z (by rw [e,mul_zero,zero_add] at h;exact h.symm)
     rw [rootMultiplicity_eq_zero yp,rootMultiplicity_eq_zero z,Nat.cast_zero,if_neg (by decide)]
-
 private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
     let v:=planeValue s+planeMap (C y)
     (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
@@ -193,8 +173,6 @@ private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
   rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
-
-/-- The genuine local integer row data for the second-layer companion. -/
 theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -204,7 +182,7 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -358,7 +336,6 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
     rw [mul_div_assoc b P Q₀]
     simpa only [b,V,P,Q₀,γ,M,R₀,g,map_add,map_mul,map_div₀] using e
   have pay:=alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad e i m sh pO' aD
-  -- The complete shifted order also pays the leading term at high nodes.
   have hard:=alpha_leading_payer_order x aN Q₀n gn γN fN Rne Qn γ0 ad i i (m+2*(e-i))
       le_rfl (pO'.imp_right (by intro hp;clear * - hp;omega)) aD
   rw [show (m+2*(e-i)+1)/2=(m+1)/2+(e-i) by omega,
@@ -448,7 +425,6 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
       (fun z=> gn (by dsimp only [g];rw [z,map_zero,map_zero])) loc₀ order,
       node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
   · exact one_determinant48 s p q r qn p2 q2 r2 R T norm x y e m me m0 mθ positive
-
 theorem native_alpha_companion_order_rows {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -458,7 +434,7 @@ theorem native_alpha_companion_order_rows {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -484,8 +460,6 @@ theorem native_alpha_companion_order_rows {D:KerD45Data} {s:KerD45Syzygy D}
   obtain ⟨e,m,piBound,rows,_,_,_,me,pay,node,boost⟩:=native_alpha_companion_order_rows40 A B p0 bn qn r
     p2 q2 r2 Rn Tn Φn norm width cap primitive x
   exact ⟨e,m,piBound,rows,me,pay,node,fun b z=> boost b (.inl z)⟩
-
-/-- The exceptional odd leading order cannot realize determinant order zero. -/
 theorem tiny_determinant6430 {D:KerD45Data} (s:KerD45Syzygy D)
     (p0:s.P0≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -523,7 +497,6 @@ theorem tiny_determinant6430 {D:KerD45Data} (s:KerD45Syzygy D)
   rw [ord_mul x qn' un,ord_mul x (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn),
     ord_mul x zn (pow_ne_zero 2 an),ord_pow x an,ord_pow x rn,extended_constant_order] at h
   omega
-
 theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -533,7 +506,7 @@ theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -606,6 +579,5 @@ theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
         apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> omega)
     try dsimp only
     linarith only [h]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

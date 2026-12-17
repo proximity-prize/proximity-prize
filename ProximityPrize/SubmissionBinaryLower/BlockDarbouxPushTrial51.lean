@@ -17,7 +17,6 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-
 namespace Sheet
 variable {w G J d e:ℕ} {g B:L[X][X]} {P Q:I→ L[X]}
 variable (h:Sheet w G J d e g B P Q)
@@ -33,9 +32,7 @@ theorem global_bill (V:Finset L) (inc:∀i,(form g d (P i) (Q i)).roots.toFinset
    apply h.combine V inc k b s
    intro x hx
    exact (h.inputs x (c x hx)).bill (o x hx) s
-#print axioms global_bill
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -52,14 +49,11 @@ open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
 variable {w G J H e:ℕ} {g h B:L[X][X]} {P Q:I→ L[X]}
-
 def varG (w G:ℕ) (g:L[X][X]) (x:Option L):ℕ:=
    ((chart w G g x).coeff 0).rootMultiplicity 0
 def varRes (w H J e:ℕ) (h B:L[X][X]) (x:Option L):ℕ:=
    (resultant (chart w H h x) (chart w J B x) 4 e).rootMultiplicity 0
-
 def capV (a p:I→ℕ) (u:ℕ):I→ℕ:=fun i=>3*a i+2*u+2*p i
-
 def metric (w G H:ℕ) (g h:L[X][X]) (P Q:I→ L[X]) (p:Option L→ I→ℕ) (x:Option L):=
    kernel (up w P Q x) (dn Q x) (capV (valueG w H 4 h P Q x) (p x) (varG w G g x))
 structure Frame (w G H J e:ℕ) (g h B:L[X][X]) (P Q:I→ L[X]):Prop where
@@ -69,7 +63,6 @@ structure Frame (w G H J e:ℕ) (g h B:L[X][X]) (P Q:I→ L[X]):Prop where
   rn:resultant h B 4 e ≠0
   fn:∀i,form h 4 (P i) (Q i)≠0
   ht:4*w≤ H
-
 namespace Frame
 variable (v:Frame w G H J e g h B P Q)
 include v
@@ -90,16 +83,12 @@ omit [CharP L 2] in
 theorem var_eq (x:Option L) (i:I):
     valueG w G 0 g P Q x i=varG w G g x:=by
    simp [valueG,varG,form]
-
 theorem totalG [IsAlgClosed L] (V:Finset L) (inc:(g.coeff 0).roots.toFinset⊆V):
     (∑x∈places V,(varG w G g x:ℝ))=(G:ℝ):=by
    have le:(g.coeff 0).natDegree≤ G:=by simpa using v.sheet.gc 0 v.nz
    simp_rw [varG,coeChart,zero_mul,tsub_zero]
    exact_mod_cast sumUni V v.nz le inc
-#print axioms hSheet
-#print axioms totalG
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -138,7 +127,6 @@ omit [CharP L 2] in
 theorem chart_rn (x:Option L):
     resultant (chart w H h x) (chart w J B x) 4 e ≠0:=by
    rw [v.localResult];exact uni_ne v.rn _ _
-
 theorem totalRes [IsAlgClosed L] (V:Finset L):
     (∑x∈places V,(varRes w H J e h B x:ℝ))≤(e:ℝ)*H+4*J-4*e*w:=by
    have u:=Nat.mul_le_mul_right e v.ht
@@ -149,9 +137,7 @@ theorem totalRes [IsAlgClosed L] (V:Finset L):
    have b:=Nat.cast_le (α:=ℝ) |>.mpr (boundUni V v.rn d)
    rw [Nat.cast_sub m,Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul] at b
    simpa only [Nat.cast_ofNat,Nat.cast_sum,varRes,v.localResult] using b
-#print axioms totalRes
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -172,9 +158,7 @@ namespace Frame
 variable (v:Frame w G H J e g h B P Q)
 include v
 variable [Fintype I] [IsAlgClosed L]
-
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -199,7 +183,6 @@ namespace Frame
 variable (v:Frame w G H J e g h B P Q)
 include v
 variable [Fintype I] [IsAlgClosed L]
-
 theorem totalMetricW (V:Finset L) (ig:(g.coeff 0).roots.toFinset⊆V)
     (ih:∀i,(form h 4 (P i) (Q i)).roots.toFinset⊆V) (p:Option L→ I→ℕ) (mark:Option L→ℕ):
     (∑x∈places V,∑i,∑j,metricW w G H g h P Q p mark x i j)≤
@@ -220,9 +203,7 @@ theorem totalMetricW (V:Finset L) (ig:(g.coeff 0).roots.toFinset⊆V)
          Finset.sum_const,Finset.card_univ,nsmul_eq_mul,←Finset.mul_sum,v.hSheet.totalV V ih,v.totalG V ig]
    rw [mk]
    exact le_of_eq (by ring)
-#print axioms totalMetricW
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -262,8 +243,6 @@ theorem primitiveFactor {h:L[X][X]} (hn:h≠0):
        natDegree_X] at d
      obtain ⟨c,H,e,v⟩:=ih u.leadingCoeff.natDegree (by omega) u un rfl
      exact ⟨c+1,H,by rw [pow_succ',map_mul,mul_assoc,e],v⟩
-#print axioms primitiveFactor
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -283,13 +262,10 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 section
 variable {I:Type} [Fintype I]
-
 def row (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ) (i:I):ℝ:=
   ∑j,if r i j then c j else 0
-
 def fee (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ) (s:Finset I):ℝ:=
   ∑i∈s,c i*row r c i
-
 theorem detach (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ)
     (sy:∀{i j},r i j→ r j i) (tr:∀{i j k},r i j→ r j k→ r i k)
     (s:Finset I) (cl:∀i∈s,∀j,r i j→ j∈s) (x:I) (hx:x∈s):
@@ -312,7 +288,6 @@ theorem detach (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ)
   apply Finset.sum_congr rfl
   intro j _
   simp [show r i j↔r x j by rw [e]]
-
 theorem retained (r:I→ I→ Prop) [DecidableRel r] (tr:∀{i j k},r i j→ r j k→ r i k)
     (sy:∀{i j},r i j→ r j i) (x:I)
     (s:Finset I) (cl:∀i∈s,∀j,r i j→ j∈s):
@@ -320,7 +295,6 @@ theorem retained (r:I→ I→ Prop) [DecidableRel r] (tr:∀{i j k},r i j→ r j
   intro i hi j ij
   obtain ⟨inc,ne⟩:=Finset.mem_filter.mp hi
   exact Finset.mem_filter.mpr ⟨cl i inc _ ij,fun e=>ne (tr e (sy ij))⟩
-
 theorem nn_fee (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ)
     (sy:∀{i j},r i j→ r j i) (tr:∀{i j k},r i j→ r j k→ r i k)
     (s:Finset I) (cl:∀i∈s,∀j,r i j→ j∈s):0≤ fee r c s:=by
@@ -337,16 +311,13 @@ theorem nn_fee (r:I→ I→ Prop) [DecidableRel r] (c:I→ℝ)
     intro i hi
     have e (j:I):¬r i j:=fun h=>split ⟨i,hi,tr h (sy h)⟩
     simp [row,e]
-
 variable (P Q:I→ L[X]) (M:I→ℕ)
 def tie (n:ℕ) (i j:I):Prop:=
   n< M i∧n< M j∧X^(n+1)∣P i*Q j-Q i*P j
-
 theorem swap (n:ℕ) {i j:I} (h:tie P Q M n i j):tie P Q M n j i:=by
   refine ⟨h.2.1,h.1,?_⟩
   rw [show P j*Q i-Q j*P i=-(P i*Q j-Q i*P j) by ring]
   exact dvd_neg.mpr h.2.2
-
 theorem merge (n:ℕ) (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0) {i j k:I}
     (l:tie P Q M n i j) (r:tie P Q M n j k):tie P Q M n i k:=by
   refine ⟨l.1,r.2.1,?_⟩
@@ -363,7 +334,6 @@ theorem merge (n:ℕ) (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0) {i j k:I}
     convert dvd_add (dvd_mul_of_dvd_left l.2.2 (Q k))
       (dvd_mul_of_dvd_left r.2.2 (Q i)) using 1
     ring
-
 theorem decompose (i j:I) (b:ℕ) (hb:M i≤ b):
     kernel P Q M i j = ∑n∈Finset.range b,if tie P Q M n i j then (1:ℝ) else 0:=by
   let p:=P i*Q j-Q i*P j
@@ -386,7 +356,6 @@ theorem decompose (i j:I) (b:ℕ) (hb:M i≤ b):
   change ((if p=0 then (min (M i) (M j):ℕ) else (min (min (M i) (M j))
     (p.rootMultiplicity 0):ℕ)):ℝ)=_
   unfold d;split <;> rfl
-
 set_option maxHeartbeats 270000 in
 theorem initial (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
     (c:I→ℝ):fee (tie P Q M 0) c Finset.univ ≤
@@ -413,7 +382,6 @@ theorem initial (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
 end
 section
 variable {I:Type} [Fintype I] {P Q:I→ L[X]} {M k:I→ℕ}
-
 theorem cover51 (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
     (mk:∀i,k i≤ M i) (x:L) (a:ℕ)
     (ke:∀i,k i=if (P i).eval 0=x*(Q i).eval 0 then a else 0):
@@ -461,7 +429,6 @@ theorem cover51 (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
 end
 section
 variable {I:Type} [Fintype I] {D:I→ I→ℝ} {p a v:I→ℝ}
-
 theorem Cover.scaled (cov:Cover D p 1) (η:ℝ) (nz:η≠0) (t:I→ℝ):
     0≤η^2+2*η*(∑i,t i*p i)+∑i,t i*(∑j,D i j*t j):=by
   have h:=mul_nonneg (sq_nonneg η) (cov (fun i=>t i/η))
@@ -534,7 +501,6 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ}
-
 def Trial (g:L[X][X]) (d:ℕ) (P Q:I→ L[X]) (p:I→ℕ) (w:ℕ):Prop:=
   (∀i,p i=0) ∨ ∃T:L[X],form g d T 1≠0∧(form g d T 1).rootMultiplicity 0≤ w ∧
     ∀i,p i=if (P i).eval 0=T.eval 0*(Q i).eval 0 then 1 else 0
@@ -545,7 +511,6 @@ theorem restrict (t:Trial g d P Q p w) (r:I→ Prop):
   rcases t with h|⟨T,tn,td,eq⟩
   · exact Or.inl fun i=>h i
   exact Or.inr ⟨T,tn,td,fun i=>eq i⟩
-
 theorem upper [Fintype I] [Infinite L] (t:Trial g d P Q p w)
     (v:Inputs g B d e P Q a k M) (m:Measure L) (pos:∀i,0< M i)
     (h:Fac m g d) {R:ℝ} (rp:0< R)
@@ -574,7 +539,6 @@ theorem upper [Fintype I] [Infinite L] (t:Trial g d P Q p w)
   rename_i e
   have one:(1:ℝ)≤(M i:ℝ):=by exact_mod_cast pos i
   rw [Nat.cast_one]
-
   apply (Point.spec _ _ _).mpr
   refine ⟨le_rfl,one,?_⟩
   change richV m (ι T*ι (Q i) - ι 1*ι (P i)) 1
@@ -583,7 +547,6 @@ theorem upper [Fintype I] [Infinite L] (t:Trial g d P Q p w)
     rw [pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,one_mul]
     exact sub_eq_zero.mpr e.symm
   simpa using atLeast m dvd
-
 theorem covered [Fintype I] (t:Trial g d P Q p w)
     (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
     (pm:∀i,p i≤ M i) (η:ℝ) (u:I→ℝ):

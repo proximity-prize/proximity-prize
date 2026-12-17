@@ -7,7 +7,6 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F) (p:Place F)
-
 theorem ordinaryC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (du:d.d1 u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (us:p.ord u=0)
@@ -72,6 +71,5 @@ theorem ordinaryC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   exact inverseC47 s y u d du inv un hg yn p A an us aa (by omega) go l1 l2 l3
     ((Z.div yn).weaken (by omega)) ((Y5.div yn).weaken (by omega))
     ((Y6.div yn).weaken (by omega)) ((Y7.div yn).weaken (by omega))
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

@@ -13,7 +13,6 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem first_wronskian41 (A:NativeAlphaData s p q R T):
     planeMap Ndom*A.P^2+planeMap A.Y*A.Q^2=A.layer.next*(planeMap A.G)^4:=by
   have der₄ (p:K[X]):(p^4).derivative=0:=by
@@ -35,7 +34,6 @@ theorem first_wronskian41 (A:NativeAlphaData s p q R T):
       rationalDerivative_algebraMap,der,locator_structure.1,←A.gamma_eq,C_pow,map_pow,map_pow]
   linear_combination A.layer.next*loc+(planeMap Ndom*planeMap A.Y*rationalDerivative A.layer.next+
     A.layer.next*planeMap A.Y*(planeMap (C A.gamma))^4)*CharTwo.two_eq_zero (R:=E)
-
 theorem first_min41 (A:NativeAlphaData s p q R T) (x:L)
     (fn:ext A.layer.next≠0) (gn:ext (planeMap A.G)≠0)
     (mn:ext (planeMap Ndom)≠0) (yn:ext (planeMap A.Y)≠0)

@@ -5,7 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthABForce48
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -22,16 +21,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s : KerD45Syzygy D} {t:K[X]}
-
 theorem reduce50 {t h H M:K[X]} (tn:t≠0) (ht:h∣t) (cp:IsCoprime t H) (F:K[X])
     (pm:t∣H*M+h*F) : ∀v:K[X],t=h*v → ∃m:K[X],M=h*m ∧ v∣H*m+F := by
   intro v hv
@@ -42,10 +38,8 @@ theorem reduce50 {t h H M:K[X]} (tn:t≠0) (ht:h∣t) (cp:IsCoprime t H) (F:K[X]
   refine ⟨m,e,(mul_dvd_mul_iff_left hn).mp ?_⟩
   rw [←hv,mul_add,mul_left_comm h H m,←e]
   exact pm
-
 theorem mix_scale50 (A B F l h v m n:K[X]) :
     mix A B F (h*v*l) (h*m) (h*n)=h^2*mix A B F (v*l) m n:=by unfold mix;ring
-
 theorem main_pow50 (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
     (cp:IsCoprime t H)
     (pa:t^2∣(t*H*(h*A)).derivative) (pb:t^2∣(t*H*(h*B)).derivative)
@@ -88,10 +82,8 @@ theorem main_pow50 (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
       (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)) _
   obtain ⟨W,hw⟩:=jet_op50 κ vn cv (cut A pa) dv
   exact ⟨W, by rw [je,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),hw,hv];ring⟩
-
 open B6407Prefix.Sphere47
 open Projective47 B6407Prefix B6430Wall1Hasse2
-
 theorem g_factor50 (tp:TInput47 D t) (ct:ChartNative47 D) :
     ∃r:K[X], r=EuclideanDomain.gcd t (D.gj 0) ∧ r∣t ∧ Tloss47 D t ≤ r.natDegree ∧ r∣D.gj 0 ∧
       ∀x:K[X],t∣(x*D.gj 0).derivative → r∣x := by
@@ -135,7 +127,6 @@ theorem g_factor50 (tp:TInput47 D t) (ct:ChartNative47 D) :
     rw [derivative_mul] at dx
     apply cop.dvd_of_dvd_mul_right
     exact (dvd_add_right (dvd_mul_of_dvd_right rc x.derivative)).mp (rt.trans dx)
-
 theorem clear_move50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:ChartNative47 D) :
     ∃r:K[X], r=EuclideanDomain.gcd t (D.gj 0) ∧ r∣t ∧ Tloss47 D t ≤ r.natDegree ∧
       t^18*r^5∣f.E*f.C0^2 := by
@@ -161,7 +152,6 @@ theorem clear_move50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Je
   rw [h2] at pb pn
   rw [h3] at pc pm
   exact main_pow50 _ _ _ _ _ _ _ _ _ _ _ _ tp.tn rt cH pa pb pc pm pn pz
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -184,20 +174,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace T47
 open Matrix
-
 section
 def lossTail (D:KerD45Data) (t R V S A B m e y0:K[X]) : Fin 7→ K[X] :=
   let H:=R*V
@@ -205,7 +191,6 @@ def lossTail (D:KerD45Data) (t R V S A B m e y0:K[X]) : Fin 7→ K[X] :=
   let c:=D.gj 0
   ![t^2*H*(Mi D 0+c.derivative*y0),(t*H*c).derivative,t*(H*(m+t*B.derivative*y0)+L*c),
     (t*H*B).derivative,t*(H*(e+t*A.derivative*y0)+L*B),(t*H*A).derivative,t*(L*A)]
-
 theorem lossRow (D:KerD45Data) (t R V S A B m e y0:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7) :
     let H:=R*V
     let u:=a i
@@ -215,19 +200,16 @@ theorem lossRow (D:KerD45Data) (t R V S A B m e y0:K[X]) (a b:Fin 7→ K[X]) (i:
       t^2*H*n^2*(Mi D 0*n^4+y0*ph50 A.derivative B.derivative (D.gj 0).derivative u n) := by
   norm_num [lossTail,tail50,dotProduct,Fin.sum_univ_succ,projVandermonde_apply,Fin.rev,ph50]
   <;> ring
-
 def plain (D:KerD45Data) (t A B m e u n:K[X]) :=
     Mi D 0*t^2*n^6+t*n^4*m*u^2+t*n^2*e*u^4+
     t*n*u*(ph50 A.derivative B.derivative (D.gj 0).derivative u n)+
       (t.derivative*n*u+t*(n.derivative*u+n*u.derivative))*ph50 A B (D.gj 0) u n
-
 theorem plain_lift (D:KerD45Data) (t A B m e u n:K[X])
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e) :
     liftC D u (n*t) = t^4*plain D t A B m e u n := by
   simp only [plain,liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,derivative_fourth,derivative_square]
   unfold ph50
   ring
-
 theorem lossDiv (D:KerD45Data) (t R V S A B m e y0 h:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
     (tn:t≠0) (graph:t^6*h∣liftC D (a i) (b i*t))
@@ -328,23 +310,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 section
 def localRecv (u:v.Equiv w) (i:I) (y:K) (a b:I→ K) := p.r u.z*v.t*C (a i+y^q*b i)+v.u u.z y
-
 theorem nodeMany (pa:Span47.Param47 S 84 f.a) (α:K) :
     ∃T:Finset K,T⊆u.V ∧ 7≤ T.card ∧
       ∀y∈T,¬(X-C α)^(rootMultiplicity α (j.h u.z)+1) ∣j.h y := by
@@ -369,7 +346,6 @@ theorem nodeMany (pa:Span47.Param47 S 84 f.a) (α:K) :
     omega
   · intro y hy z
     exact (Finset.mem_sdiff.mp hy).2 (Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp hy).1,z⟩)
-
 theorem nodeSplit (Z₁ F₁ h r l t P₀:K[X]) (α:K)
     (xn:h≠0) (rn:r≠0) (ln:l≠0) (tn:t≠0)
     (eq:h^2*((r*t*(l*t))^6*F₁)=h*r*(P₀*l)*l^4*t^6*Z₁)
@@ -389,7 +365,6 @@ theorem nodeSplit (Z₁ F₁ h r l t P₀:K[X]) (α:K)
   apply mul_dvd_mul (dvd_refl _)
   by_contra ng
   exact lo (((irreducible_X_sub_C _).coprime_iff_not_dvd.mpr ng).pow_left.dvd_of_dvd_mul_right div)
-
 theorem nodeChange (D:KerD45Data) (t A B m e u n r:K[X])
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
     (tn:t≠0) (g:liftC D u (n*t)=0)
@@ -425,7 +400,6 @@ theorem recvnode50 (x:Pin f w g P Az) (y:K) (hy:y∈S) (i:I) (hk:g.k i=1) :
   have h:=B6407HighThreeProfile.native_even_ordinate_contact (D:=d.D) i 0 (Or.inl rfl)
   rw [d.orders,hk,coeff_zero_eq_eval_zero,taylor_eval,zero_add] at h
   exact (dvd_pow_self _ (by decide:2*1-0≠0)).trans h
-
 theorem nodegraph50 (x:Pin f w g P Az) (rt:IsCoprime (p.r u.z) v.t) (hq:q=1∨q=2)
     (i:I) (hk:g.k i=1) {y:K} (hy:y∈u.V)
     (lo:¬(X-C (BinaryIRSProfile.domain i))^(rootMultiplicity (BinaryIRSProfile.domain i) (j.h u.z)+1) ∣j.h y) :
@@ -444,7 +418,6 @@ theorem nodegraph50 (x:Pin f w g P Az) (rt:IsCoprime (p.r u.z) v.t) (hq:q=1∨q=
   rw [show u.localRecv i y u₀ u₁ = u.numer y+v.t*(p.r u.z*(T-w.P y)) by rw [d,numer];ring]
   exact nodeChange _ _ _ _ _ _ _ _ _ ((x.a u.z u.hz.mem).symm.trans pa) ((x.b u.z u.hz.mem).symm.trans pb)
     pm pe v.tn ((x.cform p u.z u.hz.mem _ _).symm.trans (u.imagecon x hy)) da db dc
-
 theorem nodecop50 (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
     (i:I) (a b:I→ K) {y z:K} (ne:y≠z) :
     IsCoprime v.t (u.localRecv i y a b*p.r z-u.localRecv i z a b*p.r y) :=by
@@ -454,7 +427,6 @@ theorem nodecop50 (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
     simp only [localRecv,numer];ring
   rw [e]
   exact (u.ncomp hq rt ne).add_mul_left_right _
-
 theorem nodeexpand50 (i:I) (a b:I→ K) (y:K) :
     u.localRecv i y a b=(C (u.z^q)+C (y^q))*(v.V+
       v.t*(p.r u.z*C (b i)+p.r₁*C (a i+u.z^q*b i)))+v.t*(p.r y*C (a i+u.z^q*b i)) :=by
@@ -484,9 +456,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
@@ -513,16 +483,13 @@ structure Node50 (D:KerD45Data) (t h:K[X]) where
   pm:t*h∣H*(m+t*B.derivative*y)+L0*D.gj 0
   pn:t*h∣H*(n+t*A.derivative*y)+L0*B
   pz:t*h∣L0*A
-
 namespace Family47
 variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 open AbForce48
-
 theorem nodeInput (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t) (pa:Span47.Param47 S 84 f.a)
     (tp:TInput47 (x.d u.z u.hz.mem).D v.t) (i:I) (hk:g.k i=1) (ht:v.t.eval (BinaryIRSProfile.domain i)=0) :
     Nonempty (Node50 (x.d u.z u.hz.mem).D v.t (X-C (BinaryIRSProfile.domain i))) :=by
@@ -574,7 +541,6 @@ theorem nodeInput (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
     rw [←add_comm (R.derivative*p.r₁),←derivative_mul,derivative_twice_zero]
   exact ⟨⟨A,B,M,E,R*W,_,y,ea,eb,pm,pe,WC,ld,derivative_C,
     sols 5,sols 3,sols 1,zero,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩⟩
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
@@ -582,7 +548,6 @@ end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -599,16 +564,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s : KerD45Syzygy D} {t:K[X]}
-
 section
 theorem tnode_diff {τ H a b:K[X]} (cp:IsCoprime τ H)
     (pa:τ∣(H*a).derivative) (pb:τ∣(H*b).derivative) : τ∣(a*b).derivative := by
@@ -618,13 +580,11 @@ theorem tnode_diff {τ H a b:K[X]} (cp:IsCoprime τ H)
     simp only [derivative_mul]
     linear_combination -(H.derivative*a*b)*CharTwo.two_eq_zero (R:=K[X])]
   exact dvd_add (dvd_mul_of_dvd_right pa _) (dvd_mul_of_dvd_right pb _)
-
 theorem tnode_base {τ H a b c:K[X]} (cp:IsCoprime τ H)
     (pa:τ∣(H*a).derivative) (pb:τ∣(H*b).derivative) (pc:τ∣(H*c).derivative) :
     τ^2∣base a b c := by
   exact dvd_add (pow_dvd_pow_of_dvd (tnode_diff cp pa pc) 2)
     (by rw [pow_two];exact mul_dvd_mul (tnode_diff cp pa pb) (tnode_diff cp pb pc))
-
 theorem tnode_first {τ H a J:K[X]} (cp:IsCoprime τ H)
     (pa:τ∣(H*a).derivative) (pj:τ^2∣a*J) : τ^2∣a.derivative^2*J := by
   have cy:IsCoprime (τ^2) (H^2):=cp.pow_left.pow_right
@@ -633,7 +593,6 @@ theorem tnode_first {τ H a J:K[X]} (cp:IsCoprime τ H)
     rw [derivative_mul,add_pow_char _ _ 2]
     linear_combination -(H.derivative^2*a^2*J)*CharTwo.two_eq_zero (R:=K[X])]
   exact dvd_add (dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd pa 2) _) (dvd_mul_of_dvd_right pj _)
-
 theorem tnode_op {τ H a h M κ J:K[X]} (tn:τ≠0) (td:τ.derivative=0)
     (mh:hasseDeriv 2 M=κ*M.derivative) (mn:h∣M) (cp:IsCoprime τ H)
     (pa:τ∣(H*a).derivative) (pj:τ^2∣a*J) (dj:τ^2*h∣a*(a*J).derivative) :
@@ -657,7 +616,6 @@ theorem tnode_op {τ H a h M κ J:K[X]} (tn:τ≠0) (td:τ.derivative=0)
     ring
   convert mul_dvd_mul f mn using 1
   ring
-
 theorem tnode_finish {a b c τ M H h κ Z₀:K[X]} (tn:τ≠0) (td:τ.derivative=0)
     (hm:h∣M) (ht:h∣τ) (mh:hasseDeriv 2 M=κ*M.derivative) (cp:IsCoprime τ H)
     (pa:τ∣(H*a).derivative) (pb:τ∣(H*b).derivative) (pc:τ∣(H*c).derivative)
@@ -677,14 +635,12 @@ theorem tnode_finish {a b c τ M H h κ Z₀:K[X]} (tn:τ≠0) (td:τ.derivative
     exact mul_dvd_mul zm (ht.trans (tnode_diff cp pa pb))
   rw [mul_left_comm a,mul_comm (a*c).derivative]
   exact mul_dvd_mul (dvd_mul_of_dvd_right v _) (ht.trans (tnode_diff cp pa pc))
-
 end
 section
 theorem tnode_shift (s:KerD45Syzygy D) (y:K[X]) (i j:Fin 3) :
     (D.gj i*D.gj j).derivative*(s.R+delta s*y)=delta s*(D.gj i*(Mi D j+(D.gj j).derivative*y)+
       D.gj j*(Mi D i+(D.gj i).derivative*y)) := by
   rw [mul_add,jet s i j,derivative_mul]; ring
-
 theorem tnode_mixed (f:Twin s) (y:K[X]) :
     mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0+(D.gj 0).derivative*y)
         (Mi D 1+(D.gj 1).derivative*y) (Mi D 2+(D.gj 2).derivative*y)=
@@ -700,7 +656,6 @@ theorem tnode_mixed (f:Twin s) (y:K[X]) :
   apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero s))
   rw [←e,base_wit,mix_wit f,add_pow_char _ _ 2]
   ring
-
 theorem tnode_mixscaled (f:Twin s) (y g v A B F l m n:K[X])
     (tn:t≠0) (gn:g≠0) (tv:t=g*v)
     (pa:D.gj 2=t^4*(g*A)) (pb:D.gj 1=t^2*(g*B)) (pc:D.gj 0=g*F)
@@ -728,7 +683,6 @@ theorem tnode_mixscaled (f:Twin s) (y g v A B F l m n:K[X])
       (pow_ne_zero 2 gn)))).resolve_left (pow_ne_zero 2 gn)
   apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (pow_ne_zero 6 tn) (pow_ne_zero 2 gn)) (pow_ne_zero 2 gn))
   linear_combination d
-
 end
 section
 theorem tnode_flat {v h U:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.derivative=1)
@@ -738,7 +692,6 @@ theorem tnode_flat {v h U:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.derivative=
   have d:=(mul_dvd_mul_iff_left vn).mp ud
   obtain ⟨J,ej⟩:=(dvd_add_left (dvd_mul_right h D₀.derivative)).mp d
   exact ⟨J,by rw [e,ej];ring⟩
-
 theorem tnode_cut {F A t g v H h:K[X]} (gn:g≠0) (vn:v≠0)
     (tv:t=g*v) (cp:IsCoprime v (H*F))
     (hf:t^2*h∣(t*H*(g*F)).derivative) (ha:t^2*h∣(t*H*(g*A)).derivative)
@@ -762,7 +715,6 @@ theorem tnode_cut {F A t g v H h:K[X]} (gn:g≠0) (vn:v≠0)
   refine ⟨vd,tnode_flat vn vd hd ((mul_dvd_mul_iff_left vn).mp f) ?_⟩
   rw [derivative_twice_zero]
   exact dvd_zero _
-
 theorem tnode_step {v H L₀ h m F:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.derivative=1)
     (cp:IsCoprime (v*h^2) H) (ld:L₀.derivative=0) (md:m.derivative=0)
     (fc:v*h^2∣(H*F).derivative)
@@ -776,7 +728,6 @@ theorem tnode_step {v H L₀ h m F:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.de
     derivative_mul (f:=L₀),ld,zero_mul,zero_add]
   apply dvd_mul_of_dvd_right
   exact (mul_dvd_mul (dvd_refl v) (dvd_pow_self _ (by decide:2≠0))).trans fc
-
 theorem tnode_mov {t g v y A m:K[X]} (tn:t≠0) (gn:g≠0) (tv:t=g*v)
     (vd:v.derivative=0) (yd:y.derivative=0) (md:(t*(g*m)).derivative=0) :
     (m+v*(g*A).derivative*y).derivative=0 := by
@@ -786,7 +737,6 @@ theorem tnode_mov {t g v y A m:K[X]} (tn:t≠0) (gn:g≠0) (tv:t=g*v)
   have m0:=(mul_eq_zero.mp md).resolve_left (mul_ne_zero tn gn)
   simp only [map_add,m0,derivative_mul (f:=v*(g*A).derivative),derivative_mul (f:=v),vd,
     derivative_twice_zero,yd,mul_zero,zero_mul,add_zero]
-
 theorem tnode_coprime {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
     (ge:g=EuclideanDomain.gcd t c) : IsCoprime v F:=by
   refine ⟨EuclideanDomain.gcdA t c,EuclideanDomain.gcdB t c,?_⟩
@@ -796,7 +746,6 @@ theorem tnode_coprime {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
     _ = t*EuclideanDomain.gcdA t c + c*EuclideanDomain.gcdB t c := by
       linear_combination -(EuclideanDomain.gcdA t c)*tv - (EuclideanDomain.gcdB t c)*gc
     _ = g := by rw [←EuclideanDomain.gcd_eq_gcd_ab,←ge]
-
 end
 section
 theorem tnode_core (f:Twin s) (h g v A B F l m n H L₀ y:K[X])
@@ -856,7 +805,6 @@ theorem tnode_core (f:Twin s) (h g v A B F l m n H L₀ y:K[X])
   rw [eo,←mul_assoc v] at zm
   rw [zm,mul_add] at dc
   exact (dvd_add_left (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)).mp dc
-
 end
 end
 end AbForce48

@@ -174,9 +174,9 @@ section
 noncomputable abbrev err (D:KerD45Data) := ∑i,exceptional D i
 
 structure Area (D:KerD45Data) : Prop where
-  low : D.n0+D.n1≤13000
-  high : D.n3≤6100
-  exc : D.n0+D.n1+D.n3≤15000
+  low : D.n0+D.n1≤16785
+  high : D.n3≤8197
+  exc : D.n0+D.n1+D.n3≤16785
   cap : H D≤4510000
   ok : 325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-
      1214000000*(D.n1:ℤ)+1302626789*(D.n3:ℤ)+7000000*(D.n0+D.n1+D.n3)+8451200000*240≤2770000000000
@@ -215,7 +215,7 @@ theorem sumsR (D:KerD45Data) :
       split_ifs <;> omega
     _ = _ := by simp [BinaryIRSProfile.card_index]
 
-theorem reg_card (ar:Area D) : 2082152 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
+theorem reg_card (ar:Area D) : 2080367 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
   have := sumsR D
   obtain ⟨l,h,e,_⟩:=ar
   omega

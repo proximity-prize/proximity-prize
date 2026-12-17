@@ -49,5 +49,4 @@ structure NativeRows (x:ℕ→ℚ):Prop where
   row27:Predicate27 x
   row28:Predicate28 x
 def FirstPlaneUpper (x:ℕ→ℚ):Prop:=Predicate19 x∨Predicate20 x
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalTransportLoss

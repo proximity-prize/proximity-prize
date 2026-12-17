@@ -17,24 +17,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 open Anchor47 Roof47 B6430Wall1R Sphere47
 variable (u:v.Equiv w)
-
 open Projective47
 local notation "L₀" => AlgebraicClosure K
-
 theorem primitive50 (ct:ChartNative47 D) (E:K[X])
     (div:∀B:K[X],E∣liftC D B 1):IsUnit E:=by
   apply isCoprime_zero_right.mp
@@ -68,9 +63,8 @@ theorem primitive50 (ct:ChartNative47 D) (E:K[X])
     exact c
   · exact lt_of_le_of_lt (natDegree_map_le.trans D.f1_natDegree_eq.le)
       (by rw [BF64.card_ext3];decide)
-
 theorem u_dvd50 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
-    {y:K} (a:u.Admit B g y) {U V:K[X]} (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573):
+    {y:K} (a:u.Admit B g y) {U V:K[X]} {k:ℕ} (hu:j.h u.z=U*V) (ur:U∣p.r u.z^k):
     U∣p.r u.z:=by
   obtain ⟨c,E,R,cn,hU,hR,cp⟩:=reduce47 U (p.r u.z) (.inr u.hz.rn)
   have pr:IsCoprime U (p.xh y*p.r y^4*v.t^6):=
@@ -93,7 +87,6 @@ theorem u_dvd50 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     exact cp.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left cn).mp d)
   rw [hU,hR]
   exact mul_dvd_mul_left _ im.dvd
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47

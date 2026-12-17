@@ -17,13 +17,11 @@ open Point39
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
     n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : 4*H ≤ G) : 4*H ≤ c := by
   obtain ⟨m,rfl⟩ := hd
@@ -31,14 +29,12 @@ private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
   have hp : 4 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
   have mm : 4 ≤ m - m%2 := by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t : ℤ} (hH : 16 ≤ H) (ht : H*b = 4*t)
     (le : 4*t ≤ 15*H) : 4*t ≤ 14*H ∨ 4*t = 15*H := by
   by_cases hb : b ≤ 14
   · left; nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 theorem Point39.apply41 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -200,18 +196,12 @@ theorem Point39.apply41 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
       (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq)
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-
 open Polynomial B6407NativePlace B6407TerminalResultant B6407Table4Common
-
 set_option autoImplicit false
-
-/-- At a simple pole of P/Q with J a unit, neither factor of the
-denominator of the Hasse expression vanishes. -/
 theorem hasse_h_simple_pole {F : Type*} [Field F] (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Rn : hasseR J E P Q ≠ 0) (hj0 : J.rootMultiplicity x = 0)
@@ -233,24 +223,19 @@ theorem hasse_h_simple_pole {F : Type*} [Field F] (x : F) {J E P Q : F[X]}
   rw [← map_mul, ord_fraction x hnum (mul_ne_zero Jn Pn),
     rootMultiplicity_mul (mul_ne_zero Jn Pn), hb, hj0, hp0]
   norm_num <;> omega
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 set_option maxRecDepth 4000
-
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -258,24 +243,20 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 local notation "SL48" => Finset.subset_union_left
 local notation "SR48" => Finset.subset_union_right
-
 private lemma nzK (f : K[X]) (h : f ≠ 0) : planeMap f ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem native_terminal_wall1_window_global_G45
     (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475595)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -764,8 +745,6 @@ theorem native_terminal_wall1_window_global_G45
   unfold U at paid
   push_cast at paid ⊢
   exact paid
-
 end GlobalBridge
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

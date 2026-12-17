@@ -7,26 +7,22 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve
 structure Core (g:Curve L) (n:ℕ):Prop where
   pf:OrdinaryOrder g.f n
   ph:OrdinaryOrder g.h n
   ex:¬OrdinaryOrder g.f (n+1) ∨ ¬OrdinaryOrder g.h (n+1)
   top:n≤5
-
 namespace Core
 variable {g:Curve L} {n B:ℕ} (a:Core g n)
 include a in
 theorem first (s:g.Sect B) (v:s.P.eval 0=0):s.m 0=n:=
   le_antisymm (s.head_exact v a.ex) (head_low a.pf a.ph s v)
-
 include a in
 theorem key_head (p:Forest g B) (h:[0]∈p.deck.keys):
     p.deck.wt [0]=9425*n:=by
@@ -35,7 +31,6 @@ theorem key_head (p:Forest g B) (h:[0]∈p.deck.keys):
   subst j
   have v:s.P.eval 0=0:=by simpa [Sect.key0] using k
   rw [←k,p.weight _ _ hs,a.first s v]
-
 include a in
 theorem head_mem (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
     [0]∈p.deck.keys:=by
@@ -45,10 +40,8 @@ theorem head_mem (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
     rw [Sect.m,s.zero,Nat.sub_zero,zero_add] at l;omega
   exact Finset.mem_biUnion.mpr ⟨0,Finset.mem_range.mpr b,
     Finset.mem_image.mpr ⟨t,mt,k.trans (by rw [s.key0,v])⟩⟩
-
 theorem single (P:L[X]):keyMatches [0] P↔P.eval 0=0:=by
   simp [keyMatches,coeff_zero_eq_eval_zero]
-
 include a in
 theorem head_count (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
     p.deck.count s.P+n≤ s.r+1:=by

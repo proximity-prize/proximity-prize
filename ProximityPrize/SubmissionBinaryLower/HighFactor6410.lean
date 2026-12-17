@@ -1,26 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 import ProximityPrize.SubmissionBinaryLower.Binary6407Hybrid12
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
-
-/-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
-resultant ticket. Re-exports the `A = 1478901` ArkLib/P64 pricing machinery from
-`Binary6407Hybrid12` and `B6407CapSound`. -/
-
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
-
 namespace B6410HybridP64
 abbrev A:ℕ:=B6407HybridP64.A
 abbrev arklibBoundPowQ:=B6407HybridP64.arklibBoundPowQ
 abbrev card_le_of_biPoly_pow:= @B6407HybridP64.card_le_of_biPoly_pow
 end B6410HybridP64
-
 namespace B6410CapSound
 abbrev checkSideP64:=B6407IntFarkas.checkSideP64
 abbrev allowance:=Binary6407NativeCaps.allowance
 abbrev priced_labels:= @B6407CapSound.priced_labels
 end B6410CapSound
-
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.BinaryHighFactor6410
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -31,23 +23,19 @@ open B6402HardFactor BinaryWeightedMultiplicity BCHKSSubstitutionVanish P64Caps.
 open B6410HybridP64 (A)
 open B6407HybridP64 (BadOn6407 linePow)
 open scoped BigOperators
-
 set_option autoImplicit false
-set_option maxHeartbeats 500000
-set_option maxRecDepth 3000
-
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-private abbrev m:ℕ:=966
-private abbrev s:ℕ:=675
+private abbrev m:ℕ:=2400
+private abbrev s:ℕ:=1692
 private abbrev W:ℕ:=2*m*A-1
 private abbrev minWF:ℕ:=5*wY-1
 private abbrev maxWF:ℕ:=5872020
 private abbrev delay (q:ℕ):ℕ:=q*max (W/(wY-1)) (s+2*m)
 private abbrev B:ℕ:=(W+s*(maxWF-(wY-1)))/wY
 private abbrev seedCap (q:ℕ):ℕ:=(s+1)*(1902+q)+delay q
-
 theorem source_mono {w xWt yWt d q T:ℕ} (hw:1< w) (hXY:xWt≤ yWt)
     (cap:q*(yWt/(w-1))≤ T+1):
     sourceSize w xWt d q T≤sourceSize w yWt d q T:=by
@@ -65,15 +53,12 @@ theorem source_mono {w xWt yWt d q T:ℕ} (hw:1< w) (hXY:xWt≤ yWt)
   have ef:e=f:=Subtype.ext (congrArg (fun z:Slots w yWt d q T=> z.1.val) h)
   subst f
   exact congrArg (Sigma.mk e) (Fin.ext (congrArg (fun z:Slots w yWt d q T=> z.2.val) h))
-
 private theorem local_cofactor {q k:ℕ} (hq:q=1∨q=2) (hk:k≤3):
     localSize (m-3) (s-1) q (delay q)≤localSize (m-k) (s-1) q (delay q):=by
   rcases hq with rfl | rfl <;> interval_cases k <;> decide +kernel
-
 private def surplus (q H:ℕ):ℤ:=
   sourceSize wY W s q (H+delay q) - sourceSize wY (W-minWF) (s-1) q (delay q)
     - (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
-
 private theorem scalar {q H:ℕ} (hq:q=1∨q=2) (hH:114*q+1≤ H):0< surplus q H:=by
   have start:0< surplus q (114*q+1):=by
     rcases hq with rfl | rfl <;> decide +kernel
@@ -86,7 +71,6 @@ private theorem scalar {q H:ℕ} (hq:q=1∨q=2) (hH:114*q+1≤ H):0< surplus q H
   rw [step]
   have h:(0:ℤ)≤(H:ℤ)-(114*q+1:ℕ):=sub_nonneg.mpr (by exact_mod_cast hH)
   exact add_pos_of_pos_of_nonneg start (mul_nonneg slope_nonneg h)
-
 private theorem interpolation_budget {q H WF:ℕ} (hq:q=1∨q=2) (high:114*q+1≤ H)
     (wf:minWF≤ WF) (k:I→ℕ) (hk: ∀ i,k i≤3):
     (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q) -
@@ -107,7 +91,6 @@ private theorem interpolation_budget {q H WF:ℕ} (hq:q=1∨q=2) (high:114*q+1�
   have bound:=scalar hq high
   change 0 < _ - _ - _ at bound
   linarith only [cf,cost,bound]
-
 theorem charge_window (k:I→ℕ) (S:Finset I):
     (-5*(N:ℤ)≤0-∑ i∈S,charge (k i))∧(0-∑ i∈S,charge (k i)≤(N:ℤ)):=by
   have low (i:I) (_:i∈S):(-1:ℤ)≤ charge (k i):=by unfold charge;omega
@@ -118,12 +101,10 @@ theorem charge_window (k:I→ℕ) (S:Finset I):
   have count:S.card≤ N:=card ▸ Finset.card_le_univ S
   simp only [Finset.sum_const,nsmul_eq_mul] at a b
   omega
-
 private theorem ark_ceiling {q:ℕ} (hq:q=1∨q=2):
     max (seedCap q:ℚ) (B6410HybridP64.arklibBoundPowQ q B (seedCap q)) ≤
       if q=1 then 3000000000000000000 else 3000000000000000000:=by
   rcases hq with rfl | rfl <;> decide +kernel
-
 attribute [local irreducible] Polynomial.resultant in
 private theorem resultant_seed_bound {L:Type} [Field L] [CharP L 2]
     (F G:ContactPoly (Polynomial L)) (d q H U D:ℕ)
@@ -144,11 +125,9 @@ private theorem resultant_seed_bound {L:Type} [Field L] [CharP L 2]
     clear * - hh
     omega
   exact hb.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hu) _)
-
 private theorem ark_below_limit {q:ℕ} (hq:q=1∨q=2):
     (if q=1 then (3000000000000000000:ℚ) else 3000000000000000000) < 3001000000000000000:=by
   rcases hq with rfl | rfl <;> decide +kernel
-
 attribute [local irreducible] B6407HybridP64.arklibBoundPowQ Polynomial.resultant in
 private theorem ark_from_uniform_budget {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
     (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
@@ -205,9 +184,6 @@ private theorem ark_from_uniform_budget {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
       (onF z hz) low upper).1
   exact B6410HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos R _ _ proper rb capR
     S P Az deg van many agree bad
-
-/-- A high mixed-height factor has fewer than two quadrillion bad original
-labels at the 6410 agreement threshold, uniformly over the fitted gaps. -/
 theorem high_factor {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
     (lo:5242874≤ f.WF) (hi:f.WF≤5872020) (high:114*q+1≤ mixed q f.F)
@@ -229,12 +205,10 @@ theorem high_factor {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   refine le_trans ?_ (ark_ceiling hq)
   exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
     (by decide +kernel) budget S P Az deg many agree onF bad
-
 def bandSurplus (v₀ w₀ q H:ℕ):ℤ:=
   sourceSize wY W s q (H+delay q)-sourceSize wY (W-w₀) (s-1) q (delay q)-
     ((N:ℤ)-(v₀:ℤ))*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
     (v₀:ℤ)*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
-
 private theorem sparse_scalar43 {q H:ℕ} (v₀ w₀ h₀:ℕ) (start:0 < bandSurplus v₀ w₀ q ((h₀*q+1)))
     (hq:q=1∨q=2) (high:(h₀*q+1)≤ H):
     0< bandSurplus v₀ w₀ q H:=by
@@ -247,11 +221,9 @@ private theorem sparse_scalar43 {q H:ℕ} (v₀ w₀ h₀:ℕ) (start:0 < bandSu
   rw [changeH]
   exact add_pos_of_pos_of_nonneg start
     (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
-
 private theorem local_cofactor_le243 {q j:ℕ} (hq:q=1∨q=2) (hj:j≤2):
     localSize (m-2) (s-1) q (delay q)≤localSize (m-j) (s-1) q (delay q):=by
   rcases hq with rfl|rfl <;> interval_cases j <;> decide +kernel
-
 private theorem sparse_interpolation_budget43 {q H WF:ℕ} (v₀ w₀ h₀:ℕ) (start:0 < bandSurplus v₀ w₀ q ((h₀*q+1)))
     (hq:q=1∨q=2)
     (high:(h₀*q+1)≤ H) (wf:w₀≤ WF) (k:I→ℕ) (hk: ∀ i,k i≤3)
@@ -306,8 +278,6 @@ private theorem sparse_interpolation_budget43 {q H WF:ℕ} (v₀ w₀ h₀:ℕ) 
       sourceSize wY W s q (H+delay q) - sourceSize wY (W-w₀) (s-1) q (delay q):=by
     exact sub_pos.mp (by rw [← sub_sub];exact surplus)
   exact lt_of_le_of_lt bound (lt_of_lt_of_le h2 h1)
-
-/-- Sharper height cut after the grouped alphabet bound caps order-three sites. -/
 theorem high_factor_of_order_three_cap43 {u₀ u₁:I→K} {q:ℕ} (v₀ w₀ h₀:ℕ) (start:0 < bandSurplus v₀ w₀ q ((h₀*q+1)))
     (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
@@ -331,5 +301,4 @@ theorem high_factor_of_order_three_cap43 {u₀ u₁:I→K} {q:ℕ} (v₀ w₀ h�
   refine le_trans ?_ (ark_ceiling hq)
   exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
     (by decide +kernel) budget S P Az deg many agree onF bad
-
 end ProximityPrize.SubmissionBinaryLower.BinaryHighFactor6410

@@ -16,22 +16,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
-
-/-- A contact equation evaluated at a section of height w+ix gives
-one upper bound on the top two even coefficients. -/
 theorem contact48 {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
     (pn:P₀≠0) (qn:Q₀≠0) (pd:P₀.natDegree=d+w+ix) (qd:Q₀.natDegree=d)
     (md:M₀.natDegree≤ W)
@@ -87,11 +81,8 @@ theorem contact48 {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
     natDegree_mul (pow_ne_zero 2 qn) (pow_ne_zero 2 pn),natDegree_pow,natDegree_pow] at lp
   change L.natDegree+_+_≤_
   lia
-
 end Roof47
 end LinearJet.Pencil.Reduced
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

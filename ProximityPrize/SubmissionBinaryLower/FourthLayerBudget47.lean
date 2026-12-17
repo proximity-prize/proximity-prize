@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthWeightedSlack47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthExpMiss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 set_option Elab.async false
@@ -39,6 +40,7 @@ def LayerCap47 (m:ℕ):ℤ:=
 def LayerBudget47 (D:KerD45Data) (m loss drop:ℕ):Prop:=
   325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+
-      (D.n1:ℤ)+(D.n3:ℤ))+8451200000*(loss:ℤ)≤ LayerCap47 m*10000000000+892780000*(drop:ℤ)
+      (D.n1:ℤ)+(D.n3:ℤ))+8451200000*(loss:ℤ)≤ LayerCap47 m*10000000000+892780000*(drop:ℤ)+
+      200000000*(Graph47.thinCount6451 D 1:ℤ)+17766125*(back49 D 1 1 1:ℤ)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

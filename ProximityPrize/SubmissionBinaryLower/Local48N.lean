@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Local48NNear
 import ProximityPrize.SubmissionBinaryLower.Local48NFar
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
@@ -9,7 +8,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e P:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem location48 (p:Rows) (g0:0≤ g) (gp:0≤ G)
     (te:T+k+3*i≥0) (pd:d≤ P) (ps:0≤ P+d) (pq:(P+d)%2=0)
     (pp:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
@@ -37,7 +35,6 @@ theorem location48 (p:Rows) (g0:0≤ g) (gp:0≤ G)
     have hs:=p.site
     clear * - q qt den tt hs hj hm hh
     omega
-
   by_cases nr:Z≤-R
   · exact pole_near48 lo ha hm hi mt wk g0 hd hj hk p.polar_lower pd cl cap ps nr hh pp pq par (by omega)
   have far0:Z≤-G-T:=by
@@ -63,5 +60,4 @@ theorem location48 (p:Rows) (g0:0≤ g) (gp:0≤ G)
     clear * - hit n;split at n <;> omega
   exact pole_far48 gp g0 hm mt wk hi ha hh hj hd hk far0 te (by omega)
     ps pd pp (by have:=p.factor;have hy:=p.source;omega) pq par (p.polar active) pa sharp p.factor nd active
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

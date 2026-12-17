@@ -1,15 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
-
 variable {F:Type*} [Field F] [CharP F 2]
-
-/-- The zero-P₀ companion equation already determines a square ratio
-before any flat-ratio or Frobenius assumption. -/
 theorem zero_P0_companion_fourth (a b c p q r v M f O R T lam:F)
     (an:a≠0) (Mn₀:M≠0) (prod:a*b=M*f) (qSq:q^2=lam*f+M*O^2)
     (centre:r=q*v^2) (wr:a*r^2+b*p^2+c*q^2=0)
@@ -28,7 +22,6 @@ theorem zero_P0_companion_fourth (a b c p q r v M f O R T lam:F)
   have k:a*M^4*(T^4*q^2-R^4*O^2)=0:=by
     linear_combination hq - a*M^3*R^4*qSq - CharTwo.two_eq_zero (R:=F)*a*M^4*R^4*O^2
   exact sub_eq_zero.mp ((mul_eq_zero.mp k).resolve_left (mul_ne_zero an (pow_ne_zero 4 Mn₀)))
-
 theorem beta_value_of_companion (a b c q v M Mn O d e R T:F)
     (an:a≠0) (qn:q≠0) (dn:d≠0) (en:e≠0) (on:O≠0)
     (qT:T^4*q^2=R^4*O^2) (ratio:q/O=(d/e)^4)
@@ -60,5 +53,4 @@ theorem beta_value_of_companion (a b c q v M Mn O d e R T:F)
     ring
   dsimp only [hv] at h'
   linear_combination h' - CharTwo.two_eq_zero (R:=F)*(a*v^4+b*v^2)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

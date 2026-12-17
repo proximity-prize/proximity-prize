@@ -268,7 +268,7 @@ theorem node8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (h3:k=3→6≤betaNodeL k a ρ τ)
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (one:k=1→betaD a ρ τ= -8→a+1≤ H)
-    (credit:ℤ) (nc:0≤credit)
+    (simple:k=3→a=1) (credit:ℤ) (nc:0≤credit)
     (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
     (more:(bonus=constant8 a H ρ τ y∧(a+y+ρ)%2=0∧(k=2→2≤ρ→8*a+20*ρ-8*τ=0→ a+5≤ H)) ∨
       ∃ φ:ℤ,bonus=active8 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
@@ -276,7 +276,7 @@ theorem node8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
   rcases more with zero | row
   · rcases zero with ⟨rfl,even,deep⟩
-    exact node_flat48_8 B hk hd hL h0 h3 ho one credit nc gain even deep
+    exact node_flat48_8 B hk hd hL h0 h3 ho one simple credit nc gain even deep
   exact node_legacy8 B hk hd hL h0 h3 ho one credit nc gain row
 
 theorem ext8 {a H ρ τ y θ γ m bonus:ℤ}
@@ -311,7 +311,7 @@ private theorem node_legacy16 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
   have hy:=B.source_order
   have hh:=B.middle_lower
   have lo:0≤ y:=by split_ifs at hy <;> omega
-  have soft:497950*betaD a ρ τ-95000≤ bonus:=by
+  have soft:497950*betaD a ρ τ-105000≤ bonus:=by
     unfold active16 at more
     rcases more with ⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
@@ -405,6 +405,10 @@ private theorem ext_legacy16 {a H ρ τ y θ γ m bonus:ℤ}
       by_cases ct:τ≤32
       · have cases:τ=16∨τ=32:=by omega
         rcases cases with rfl|rfl <;> omega
+      by_cases sh:τ=48
+      · have low:2≤a:=by omega
+        omega
+      have big:64≤τ:=by omega
       omega
     unfold betaD at *
     rcases more with eq|⟨φ,eq,low,hard46⟩ <;> omega

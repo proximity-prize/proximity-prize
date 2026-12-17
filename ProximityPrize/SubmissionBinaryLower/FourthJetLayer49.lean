@@ -5,13 +5,11 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve
 variable {g:Curve L} {B:ℕ} {j:ℕ}
 structure Layer (g:Curve L) (B j:ℕ) where
@@ -22,7 +20,6 @@ structure Layer (g:Curve L) (B j:ℕ) where
 namespace Layer
 variable (p:Layer g B j)
 def children (j:ℕ) (S:Finset (g.Sect B)) (a:g.Sect B):=S.filter (fun s=>s.key j=a.key j)
-
 theorem sibling (S:Finset (g.Sect B))
     (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B)
     {s t:g.Sect B} (hs:s∈children j S a) (ht:t∈children j S a) (ne:s≠t):
@@ -30,7 +27,6 @@ theorem sibling (S:Finset (g.Sect B))
   obtain ⟨sm,se⟩:=Finset.mem_filter.mp hs
   obtain ⟨tm,te⟩:=Finset.mem_filter.mp ht
   exact ⟨(s.keyeq t j).mp (se.trans te.symm),fun h=>ne (inj sm tm ((s.keyeq t _).mpr h))⟩
-
 theorem childBound (S:Finset (g.Sect B))
     (pos:∀s∈S,0< s.m (j+1))
     (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B):
@@ -63,7 +59,6 @@ theorem childBound (S:Finset (g.Sect B))
     rw [one,Finset.sum_singleton]
     simpa using s.conc (j+1) (Nat.succ_pos j)
   simp [Finset.not_nonempty_iff_eq_empty.mp q]
-
 theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
     (pos:∀s∈S,0< s.m (j+1)) (F:g.Sect B→ M):
     (∑a∈p.S,∑s∈children j S a,F s)=∑s∈S,F s:=by
@@ -75,13 +70,11 @@ theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
   have a:=Finset.sum_fiberwise_of_maps_to H F
   rw [Finset.sum_image p.inj] at a
   exact a
-
 theorem next_bound (S:Finset (g.Sect B)) (pos:∀s∈S,0< s.m (j+1))
     (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S):
     (∑s∈S,s.m (j+1))≤∑a∈p.S,a.m j:=by
   rw [←p.group S pos]
   exact Finset.sum_le_sum (fun a _=>childBound S pos inj a)
-
 theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
     Set.InjOn (fun s:g.Sect B=>s.key j) ↑S→(∑s∈S,s.m j)≤5):
     ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
@@ -115,7 +108,6 @@ theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
     ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le le),_,jp,ji,rfl⟩)
   rw [Finset.card_insert_of_notMem fresh] at upper
   omega
-
 theorem exists_layer (g:Curve L) (hp:g.Prim) (B j:ℕ):
     ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
   induction j with

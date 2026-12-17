@@ -1,24 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFirstOrderBonus46
 import ProximityPrize.SubmissionBinaryLower.FirstOrder41
-import ProximityPrize.SubmissionBinaryLower.GroupOfFirstOrderBonus46
 import ProximityPrize.SubmissionBinaryLower.FirstScalarTen6434
 import ProximityPrize.SubmissionBinaryLower.FirstScalar6430
 import ProximityPrize.SubmissionBinaryLower.FirstShallow6430
 set_option Elab.async false
-
-/- Based on the local and all-place 3/11 proofs in AlphaDiscBreaker6419. -/
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6500
 section NativeGlobal311
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -28,18 +22,14 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p ≠ 0) : planeMap p ≠ 0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom ≠ 0 := nz _ (fun z => by
   have h := locator_degree
   rw [z, natDegree_zero] at h
   omega)
-
 private noncomputable def support311 (u : G) : Finset L :=
   (ratModel u).num.roots.toFinset ∪ (ratModel u).denom.roots.toFinset
-
 private theorem sum_extension311 (u : E) (un : u ≠ 0) (s : Finset L) (h : support311 (ext u) ⊆ s) :
     (∑ x ∈ s, ord x (ext u)) = spatialDegree u := by
   rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
@@ -287,6 +277,5 @@ theorem first_places6430 {D : KerD45Data} {s : KerD45Syzygy D}
       obtain ⟨i, _, e⟩ := Finset.mem_map.mp h
       exact loc ⟨i, e.symm⟩
     exact off 0 me low (Or.inl rfl) (alphaThreeCredit_exterior D x loc)
-
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

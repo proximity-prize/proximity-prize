@@ -1,19 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.FlatProjection6430
 set_option Elab.async false
-/- The translated contacts follow the native first-discriminant place proof.
-   In the square case the middle derivative rules out a saturated pole at an odd leading root. -/
 namespace ProximityPrize.SubmissionBinaryLower.Square6430
-
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6500
 section NativeGlobal311
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -23,15 +18,12 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p ≠ 0) : planeMap p ≠ 0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom ≠ 0 := nz _ (fun z => by
   have h := locator_degree
   rw [z, natDegree_zero] at h
   omega)
-
 private theorem square_local {a b Q M k u V : G} (x : L) (e m i c : ℤ)
     (bn : b ≠ 0) (me : ord x M=e) (site : i=0 ∨ i=1) (cs : c=0 ∨ c=1)
     (a0 : 0≤ ord x a) (bH : -i≤ ord x b-e)
@@ -62,7 +54,6 @@ private theorem square_local {a b Q M k u V : G} (x : L) (e m i c : ℤ)
   refine ⟨h,?_,h₃,?_⟩
   · clear * - mC kC uC m0 cs site h ab me a0 bH outside; omega
   · clear * - mC uC m0 cs site h₃ ab me a0 bH outside; omega
-
 theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
     (d : NativeNonzeroSquareData s p q r) (p0 : s.P0≠0) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
@@ -205,7 +196,5 @@ theorem square_places {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]}
       obtain ⟨i, _, e⟩ := Finset.mem_map.mp h
       exact loc ⟨i, e.symm⟩
     exact off 0 me low (Or.inl rfl) (alphaThreeCredit_exterior D x loc)
-
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.Square6430
-

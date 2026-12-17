@@ -8,18 +8,14 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalOrderOne6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 4900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -27,7 +23,6 @@ local notation "G" => FractionRing L[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 theorem sum_three_credit (D:KerD45Data) (cap: ∀ i,D.k i≤3)
     (s:Finset L) (h:alphaThreeSites D⊆s):
     (∑ x∈s,alphaThreeCredit D x)=(D.n3:ℤ):=by
@@ -38,18 +33,15 @@ theorem sum_three_credit (D:KerD45Data) (cap: ∀ i,D.k i≤3)
     simp only [Finset.mem_filter]
     exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
   rw [eq,Finset.sum_const,nsmul_eq_mul,mul_one,alphaThreeSites_card D cap]
-
 end
 section
 open scoped Classical
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative B6407TerminalCompanion
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 400000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -58,15 +50,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 noncomputable def orderOneSites (D:KerD45Data):Finset L:=
   (Finset.univ.filter fun i:I=> D.k i=1).map
     (⟨fun i=> jK (BinaryIRSProfile.domain i),
       (jK).injective.comp BinaryIRSProfile.domain.injective⟩)
-
 noncomputable def orderOneCredit (D:KerD45Data) (x:L):ℤ:=
   if x∈orderOneSites D then 1 else 0
-
 theorem sum_one_credit (D:KerD45Data) (s:Finset L) (h:orderOneSites D⊆s):
     (∑ x∈s,orderOneCredit D x)=(D.n1:ℤ):=by
   unfold orderOneCredit
@@ -96,7 +85,6 @@ private theorem credit_at_node (D:KerD45Data) (j:I) (x:L)
     · intro k
       exact ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,k⟩,ix.symm⟩
   simp only [iff]
-
 theorem NativeAlphaData.TerminalData.S_order_lower {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -139,7 +127,6 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D:KerD45Data} {s:KerD45Syzyg
       exact node ⟨j,h.symm⟩
     rw [zero]
     omega
-
 theorem NativeAlphaData.TerminalData.S_order_lower_basic {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -157,7 +144,6 @@ theorem NativeAlphaData.TerminalData.S_order_lower_basic {D:KerD45Data} {s:KerD4
   have h:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
   have z:0≤ orderOneCredit D x:=by unfold orderOneCredit;split <;> decide
   linarith only [h,z]
-
 theorem NativeAlphaData.TerminalData.S_degree_lower {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -188,20 +174,17 @@ theorem NativeAlphaData.TerminalData.S_degree_lower {D:KerD45Data} {s:KerD45Syzy
   have allowance:=sum_allowance_le D s
   push_cast at allowance
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4800
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -210,11 +193,9 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem extended_ne6430 (p:K[X]) (pn:p≠0):ext (planeMap p)≠0:=
   (_root_.map_ne_zero ext).mpr (fun z=>
     pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)))
-
 theorem one_allowance6430 (D:KerD45Data) (x:L):
     0≤orderOneCredit D x∧orderOneCredit D x≤squarePolarAllowance D x:=by
   unfold orderOneCredit squarePolarAllowance
@@ -226,8 +207,6 @@ theorem one_allowance6430 (D:KerD45Data) (x:L):
       Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix⟩
     rw [if_pos mem];decide
   · split <;> decide
-
-/-- A shift by a constant preserves the pole and its exact order. -/
 private theorem change_shift6430 (v:E) (x:L) (y z:K) (m:ℤ) (pos:0 < m)
     (vn:ext (v+planeMap (C y))≠0) (vo:ord x (ext (v+planeMap (C y))) = -m):
     ext (v+planeMap (C z))≠0∧ord x (ext (v+planeMap (C z))) = -m:=by
@@ -238,8 +217,6 @@ private theorem change_shift6430 (v:E) (x:L) (y z:K) (m:ℤ) (pos:0 < m)
   · rw [h,add_zero];exact ⟨vn,vo⟩
   obtain ⟨n,o⟩:=ord_add_of_lt x vn h (by rw [vo,extended_constant_order];omega)
   exact ⟨n,o.trans vo⟩
-
-/-- Differentiating a multiple of the square leaves a root even for the zero multiple. -/
 private theorem double_shift6430 (x:L) (u:K) (ix:x=jK u) (a c w:K[X])
     (hc:(X-C u)^2 ∣ c) (hw:w^2=(a*c).derivative):
     ext (planeMap w)=0∨1≤ord x (ext (planeMap w)):=by
@@ -255,8 +232,6 @@ private theorem double_shift6430 (x:L) (u:K) (ix:x=jK u) (a c w:K[X])
   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   have hv:0 < w.rootMultiplicity u:=(rootMultiplicity_pos wz).mpr vanish
   omega
-
--- Use the determinant budget of NativeAlphaFirstPlaneOrders6407 at an arbitrary integer.
 private theorem determinant_budget6430 (x:L) {p q r M k:FractionRing L[X]}
     (qn:q≠0) (Mn:M≠0) (kn:k≠0)
     (det:M^2*k=p^2+q*r) (s:ℤ)
@@ -275,9 +250,6 @@ private theorem determinant_budget6430 (x:L) {p q r M k:FractionRing L[X]}
   have m:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pb qb
   rw [min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at m
   omega
-
-/-- At a one-site with regular leading coefficient the determinant pays one more than
-the pole order. The shift used in the pole witness need not be the node value. -/
 theorem one_determinant48 {D:KerD45Data} (s:KerD45Syzygy D)
     (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -337,7 +309,6 @@ theorem one_determinant48 {D:KerD45Data} (s:KerD45Syzygy D)
     (native_terminal_shifted_determinant p q r z) (m+1) both.1 both.2
   rw [cc,ic]
   omega
-
 theorem one_determinant6430 {D:KerD45Data} (s:KerD45Syzygy D)
     (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -353,9 +324,6 @@ theorem one_determinant6430 {D:KerD45Data} (s:KerD45Syzygy D)
     m+1≤ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x+
       2*squarePolarAllowance D x:=by
   exact one_determinant48 s p q r qn p2 q2 r2 R T norm x y e m me m0 mq positive b (.inl a)
-
-/-- A one-site at the lowest determinant order forces the shifted plane to fit.
-The polar equation then rules out a pole of R at a simple leading root. -/
 theorem one_regular39 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
     (A:NativeAlphaData s p q R T) (qn:q≠0) (r:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -429,6 +397,5 @@ theorem one_regular39 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
     ord_pow x (mul_ne_zero gn rn),ord_mul x gn rn] at w
   clear * - w a go loc
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

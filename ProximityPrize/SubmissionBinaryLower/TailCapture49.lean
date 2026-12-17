@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.TailInterp49
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
@@ -13,11 +11,9 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
 open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
-
 private theorem generic_power49 (n:ℕ) (h:n≤5):
     Bounds ((X:Fibre K)^n) 0 5 0:=by
   have o:B6402LocalSupport.Series (locW:LocalPoly (Polynomial K)) 0 1 0:=
@@ -26,7 +22,6 @@ private theorem generic_power49 (n:ℕ) (h:n≤5):
   change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
   rw [←map_pow,coeff_C_zero] at b
   exact b.mono (by simp) (by simpa using h) (by simp)
-
 theorem interpolate_cleared49 {w W WF s q T H J JB:ℕ}
     (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
     (x:I↪K) (y:I→ K[X]) (reg:R→ I) (ex:E→ I)
@@ -81,6 +76,4 @@ theorem interpolate_cleared49 {w W WF s q T H J JB:ℕ}
       (shearRatio d) F (source q T u) s J slope gs cap.le capG
   exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
     fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-

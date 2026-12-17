@@ -31,7 +31,6 @@ theorem capture48
     (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
     (exactOrd: ∀ i, ∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
     (kreg: ∀ r,k (reg r)=2) (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-
     (U:Finset I') (S:Finset K') (P₀:K'→ K'[X]) (t:K'[X])
     (p:FixedData F x y k U S P₀ t H)
     (room:T+s*H+H< Fintype.card K') (tr:t.natDegree< Fintype.card K')
@@ -69,7 +68,6 @@ theorem capture48
         Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim):=by
     rw [exRows,exCols,add_zero,add_zero]
     exact surplus
-
   obtain ⟨e,law⟩:=p.sweep w W WF s q T J d d1 bonus h R mov hw slope.le inv fweight hwf hy height
     room tr size qh sj even
   obtain ⟨u,v,n,td,pr,re,_,ez⟩:=B6407MixedTotal.interpolate47 hw hs hH (le_refl JB) x y hy k m reg
@@ -77,11 +75,9 @@ theorem capture48
     Empty.elim Empty.elim Empty.elim (fun x=> x.elim) (fun x=> x.elim)
     (fun x=> x.elim) (fun x=> x.elim) e hae
   have deg:=B6407MixedTotal.resultant_ordinate_cap F (source q T u) s J (fdeg 0) quartic.le td
-
   refine cleared48 hw hs x y reg R₀ extra k m b br cover marks
     fc F heq height hirr slope inv fweight hwf quartic ord kreg regF
     u v n deg pr re U S P₀ t p ?_
-
   intro ord
   exact law u td n deg (fun i hi a b hh=>ord i a b (hh.trans_le (high i hi))) ez
 end

@@ -29,13 +29,11 @@ theorem head_dvd (P Q:K[X][X]) (d k:ℕ) (r:K[X]) (pd:P.natDegree≤ d)
   apply hi
   by_contra! h2
   exact ne (Prod.ext (by omega) (by omega))
-
 theorem euler_Y (Q:K[X][X]) (k:ℕ) :
     (X*Q.derivative).coeff k=Q.coeff k*k := by
   cases k with
   | zero => simp
   | succ k => rw [coeff_X_mul,coeff_derivative,Nat.cast_succ]
-
 theorem div_flow (f h Q:K[X][X]) (r:K[X]) (k:ℕ) (flow0:flow f h Q=0)
     (hd:h.natDegree≤4) (fd:f.natDegree≤5) (dr:r.derivative=0)
     (hi:∀i,k < i → r∣Q.coeff i) :
@@ -54,7 +52,6 @@ theorem div_flow (f h Q:K[X][X]) (r:K[X]) (k:ℕ) (flow0:flow f h Q=0)
   rw [sub_add_sub_comm,←coeff_add,show h*dXBi Q+f*Q.derivative=0 from flow0,
     coeff_zero,zero_sub,CharTwo.neg_eq] at e
   exact e
-
 theorem transport_flat (A a V r:K[X]) (k:ℕ) (cp:IsCoprime r a)
     (da:(a*A).derivative=0)
     (div:r∣a*V.derivative+a.derivative*(V*k)) :
@@ -73,11 +70,9 @@ theorem transport_flat (A a V r:K[X]) (k:ℕ) (cp:IsCoprime r a)
     (a*V.derivative+a.derivative*V)*A by
       linear_combination V*da-(A*a.derivative*V)*(CharTwo.two_eq_zero (R:=K[X]))]
   exact h
-
 theorem even_flow (F G:K[X][X][X]) (s:ℕ) (hF:F.natDegree≤1)
     (hG:G.natDegree≤ s) (dF:contactDeriv F=0) (dG:contactDeriv G=0) (even:s%2=0) :
     flow (F.coeff 0) (F.coeff 1) (F.resultant G 1 s)=0 := by
   rw [resultant_flow _ _ s hF hG dF dG,CharTwo.natCast_eq_mod,even,Nat.cast_zero,zero_mul,zero_mul]
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

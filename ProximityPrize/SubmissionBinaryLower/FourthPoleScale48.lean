@@ -15,14 +15,12 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Mandatory
 def scale (Q:BiPoly K) (B:K[X]) (J:ℕ):BiPoly K:=
   C (B^(J-Q.natDegree))*Q.scaleRoots B
-
 theorem scale_coeff (Q:BiPoly K) (B:K[X]) (J k:ℕ) (qd:Q.natDegree≤ J):
     (scale Q B J).coeff k=Q.coeff k*B^(J-k):=by
   rw [scale,coeff_C_mul,coeff_scaleRoots]
   by_cases h:k≤ Q.natDegree
   · rw [mul_left_comm,←pow_add,show J-Q.natDegree+(Q.natDegree-k)=J-k by omega]
   rw [coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree< k),zero_mul,mul_zero,zero_mul]
-
 theorem scale_shift (Q:BiPoly K) (B P:K[X]) (J:ℕ) (qd:Q.natDegree≤ J) (bn:B≠0):
     scale (taylor P Q) B J=taylor (B*P) (scale Q B J):=by
   apply eq_of_infinite_eval_eq
@@ -34,7 +32,6 @@ theorem scale_shift (Q:BiPoly K) (B P:K[X]) (J:ℕ) (qd:Q.natDegree≤ J) (bn:B�
     scale,scale,eval_mul,eval_mul,eval_C,eval_C,
     scaleRoots_eval_mul,scaleRoots_eval_mul,natDegree_taylor,
     taylor_apply,eval_comp,eval_add,eval_X,eval_C]
-
 theorem translate_sum (Q:BiPoly K) (A:K[X]) (J k:ℕ) (qd:Q.natDegree≤ J):
     (taylor A Q).coeff k=∑i∈Finset.range (J+1),(i.choose k:K[X])*Q.coeff i*A^(i-k):=by
   conv_lhs=> rw [Q.as_sum_range_C_mul_X_pow' (Nat.lt_succ_of_le qd)]
@@ -42,7 +39,6 @@ theorem translate_sum (Q:BiPoly K) (A:K[X]) (J k:ℕ) (qd:Q.natDegree≤ J):
   apply Finset.sum_congr rfl
   intro i _
   rw [C_mul_X_pow_eq_monomial,taylor_coeff,hasseDeriv_monomial,eval_monomial]
-
 theorem translate (Q:BiPoly K) (A R:K[X]) (n:ℕ) (dv:R∣A) (ord:Order R Q n):
     Order R (taylor A Q) n:=by
   intro k
@@ -51,7 +47,6 @@ theorem translate (Q:BiPoly K) (A R:K[X]) (n:ℕ) (dv:R∣A) (ord:Order R Q n):
   have h:=mul_dvd_mul (dvd_mul_of_dvd_right (ord i) (i.choose k:K[X])) (pow_dvd_pow_of_dvd dv (i-k))
   rw [←pow_add] at h
   exact (pow_dvd_pow _ (by omega:n-k≤ n-i+(i-k))).trans h
-
 theorem transport (Q:BiPoly K) (A B R P:K[X]) (J n:ℕ) (qd:Q.natDegree≤ J)
     (cop:IsCoprime R B) (dv:R∣A-B*P):
     Order R (taylor P Q) n↔Order R (taylor A (scale Q B J)) n:=by
@@ -75,6 +70,5 @@ theorem transport (Q:BiPoly K) (A B R P:K[X]) (J n:ℕ) (qd:Q.natDegree≤ J)
   rw [scale_coeff _ _ _ _ cap] at e
   exact cop.pow.dvd_of_dvd_mul_right e
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

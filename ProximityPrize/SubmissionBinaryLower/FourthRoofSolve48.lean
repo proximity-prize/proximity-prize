@@ -16,21 +16,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
-
-/-- Distinct affine sections give a nonsingular two by two system at infinity. -/
 theorem solve48 {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
     (b:4*(w+ix)≤ W) (pd₁:P₁.natDegree=d+w+ix) (qd₁:Q₁.natDegree=d)
     (pd₂:P₂.natDegree=d+w+ix) (qd₂:Q₂.natDegree=d)
@@ -67,11 +62,8 @@ theorem solve48 {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
       linear_combination Q₁^2*Q₂^2*M₁*CharTwo.two_eq_zero (R:=K[X])
     rw [e,natDegree_mul (pow_ne_zero 2 dn) n,natDegree_pow,dd] at h
     lia
-
 end Roof47
 end LinearJet.Pencil.Reduced
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

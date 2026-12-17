@@ -7,16 +7,12 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 namespace Cubic49
 open Quintic47
 noncomputable section
 variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
-
 def phi (s x:ℝ):=(x-s)*(x+340)^2
-
 theorem upper (s:ℝ) (sn:0≤ s)
     (diag:∀i∈S,dot Q f i i≤725000)
     (pair:∀i∈S,∀j∈S,i≠j→ dot Q f i j≤ s):
@@ -36,11 +32,9 @@ theorem upper (s:ℝ) (sn:0≤ s)
         · exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (pair _ hi _ hj h)) (sq_nonneg _)
       _=_:=by simp [hi]
   simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum hp
-
 def level (B:ℕ) (D s:ℝ):Prop:=
   0< D∧0≤ s∧s≤680∧0≤3*D^2+2097154*(340^2-680*s) ∧
   2097152*(725000*725340^2) < ((680-s)*D^2-2097152*340^2*s)*B
-
 theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D:ℝ) (diag:∀i∈S,dot T f i i=D)
     (s:ℝ) (sl:s≤680) (sq:0≤3*D^2+2097154*(340^2-680*s)):
@@ -66,7 +60,6 @@ theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   have z:=mul_nonneg (show 0≤ e from sq) dp
   unfold V G at *
   linarith only [bound,sum,aa,z]
-
 theorem size (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D s:ℝ) (B:ℕ) (hl:level B D s)
     (diag:∀i∈S,dot T f i i=D)
@@ -85,7 +78,6 @@ theorem size (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     linarith only [crit,mul_nonpos_of_nonpos_of_nonneg h.le (Nat.cast_nonneg B)]
   have above:=mul_le_mul_of_nonneg_left cap.le (mul_nonneg hp pz.le)
   linarith only [ub,lb,below,above]
-
 theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (D s:ℤ) (B:ℕ) (hl:level B ((D:ℝ)/10000000000) ((s:ℝ)/10000000000))
     (diag:∀i∈S,D≤ Sphere47.gram T f i i)
@@ -132,7 +124,6 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     apply scaled _ _ _ _ hi hj hl.2.1
     rw [div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
     exact_mod_cast pair i hi j hj ne
-
 theorem cardinal (g:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
     (u:ℤ) (n:0≤ u) (l:u≤90000)
     (diag:∀i∈S,4355000000000000-5000000000*u≤ Sphere47.gram T g i i)
@@ -148,8 +139,6 @@ theorem cardinal (g:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤20971
   · linarith only [p,q,sq_nonneg (u:ℝ)]
   · push_cast
     linarith only [p,mul_nonneg p (sub_nonneg.mpr q),pow_nonneg p 3]
-
 end
 end Cubic49
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix

@@ -1,23 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407ScaledShearPullback
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
-
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
-
 variable {F L:Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]
-
-/-- Base change of the reduced logarithmic denominator has one copy of each
-odd-multiplicity root of the original leading coefficient. -/
 theorem reduced_leading_root_order (f:F →+* L) (p:F[X]) (pn:p≠0) (x:L):
     ((denominator p).map f).rootMultiplicity x=(p.map f).rootMultiplicity x % 2:=by
   classical
@@ -64,7 +55,6 @@ theorem reduced_leading_root_order (f:F →+* L) (p:F[X]) (pn:p≠0) (x:L):
       ((le_rootMultiplicity_iff an).mp (by change m-1≤m;omega))
       ((le_rootMultiplicity_iff adn).mp (by rw [adm])))
     omega
-
 open scoped Classical in
 theorem reduced_leading_degree_eq_odd_sum [IsAlgClosed L] (f:F →+* L) (p:F[X]) (pn:p≠0)
     (s:Finset L) (cover:(p.map f).roots.toFinset ⊆ s):
@@ -81,5 +71,4 @@ theorem reduced_leading_degree_eq_odd_sum [IsAlgClosed L] (f:F →+* L) (p:F[X])
   rw [← natDegree_map_eq_of_injective f.injective (denominator p),
     ← sum_multiplicities_eq_degree _ _ sub]
   exact Finset.sum_congr rfl (fun x _=> reduced_leading_root_order f p pn x)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

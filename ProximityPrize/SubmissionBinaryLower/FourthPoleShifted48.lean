@@ -21,7 +21,6 @@ def translated (P:K[X]):BiPoly K →ₗ[K] BiPoly K where
     simp only [taylor_apply,RingHom.id_apply,Algebra.smul_def]
     change (C (C c)*Q).comp _=C (C c)*_
     rw [mul_comp,C_comp]
-
 theorem local_order (R P:K[X]) (F:ContactPoly K) (Q:BiPoly K) (n:ℕ)
     (lf:F.natDegree≤1) (df:contactDeriv F=0)
     (onF:(F.coeff 0).eval P=(F.coeff 1).eval P*P.derivative)
@@ -64,6 +63,5 @@ theorem local_order (R P:K[X]) (F:ContactPoly K) (Q:BiPoly K) (n:ℕ)
   · have hh:=congrArg (fun W:BiPoly K=>W.coeff 0) gen
     simpa only [coeff_dXBi,coeff_derivative,Nat.cast_zero,zero_add,mul_one] using hh
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

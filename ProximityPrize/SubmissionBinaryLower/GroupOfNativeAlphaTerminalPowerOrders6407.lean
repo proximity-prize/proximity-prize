@@ -8,17 +8,13 @@ import Mathlib.Data.Nat.Find
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -27,15 +23,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
     (sep:source.Separable) (Gn:G₀≠0)
     (loc:Ndom*d^4=(C γ)^4*source+G₀^4) (node:ord x (ext (planeMap Ndom))=1):
@@ -66,7 +59,6 @@ private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
     omega
   · have yp:yy≠0:=fun e=> pow_ne_zero 4 z (by rw [e,mul_zero,zero_add] at h;exact h.symm)
     rw [rootMultiplicity_eq_zero yp,rootMultiplicity_eq_zero z,Nat.cast_zero,if_neg (by decide)]
-
 theorem native_alpha_terminal_shifted_slope_eq {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
     let v:=planeValue s+planeMap (C y)
     (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
@@ -74,7 +66,6 @@ theorem native_alpha_terminal_shifted_slope_eq {D:KerD45Data} (s:KerD45Syzygy D)
   rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
-
 theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -84,7 +75,7 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
     (Rn:R≠0) (Tn:T≠0) (data:A.TerminalData B r)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -251,22 +242,17 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
   exact ⟨node_source_order x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
     (fun z=> gn (by dsimp only [g];rw [z,map_zero,map_zero])) loc₀ order,
     node_source_order x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 500000
 set_option maxRecDepth 5200
-
-/-- Sum the largest even integer at most each true numerator multiplicity. -/
 theorem even_root_mass_le_derivative {F:Type*} [Field F] [CharP F 2]
     (a b:F[X]) (an:a≠0) (bn:b≠0) (dn:(a*b).derivative≠0) (S:Finset F):
     (∑ x∈S,((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2))≤(a*b).derivative.natDegree:=by
@@ -280,24 +266,17 @@ theorem even_root_mass_le_derivative {F:Type*} [Field F] [CharP F 2]
   have d:=sum_multiplicities_le_degree (a*b).derivative S
   have e:(∑ x∈S,((a*b).derivative.rootMultiplicity x:ℤ))≤(a*b).derivative.natDegree:=by exact_mod_cast d
   exact (Finset.sum_le_sum point).trans e
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
@@ -306,9 +285,7 @@ set_option maxHeartbeats 500000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem second_G_reduced (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
     IsCoprime (A.secondG B) B.den:=by
@@ -322,13 +299,9 @@ theorem second_G_reduced (A:NativeAlphaData s p q R T)
   calc
     _=u*(inv*C A.gamma)*B.num+v*B.den:=by ring
     _=_:=by rw [unit,mul_one,h]
-
-/-- The maximal power of the actual second ratio. The degree difference
-gives the finite bound on the exponent, and the terminal derivative is
-nonzero by maximality. -/
 theorem second_exact_level (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595):
     ∃ j:ℕ, ∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
       A.secondG B=a^(2^j)∧B.den=e^(2^j)∧(a*e).derivative≠0:=by
   obtain ⟨gn,gd⟩:=A.second_G_degree B bn width
@@ -364,36 +337,28 @@ theorem second_exact_level (A:NativeAlphaData s p q R T)
   have h:=Nat.le_findGreatest (bound _ next) next
   change j+1≤ j at h
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 580000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 noncomputable def terminalDerivativeCharge (j:ℕ) (a:K[X]) (x:L):ℤ:=
   ((2^j:ℕ):ℤ)*(((a.map jK).rootMultiplicity x:ℤ)-((a.map jK).rootMultiplicity x:ℤ)%2)
-
 private theorem pow_ord_extended (a:K[X]) (an:a≠0) (j:ℕ) (x:L):
     ord x (ext (planeMap (a^(2^j))))=((2^j:ℕ):ℤ)*(ord x (ext (planeMap a))):=by
   have non:ext (planeMap a)≠0:=(_root_.map_ne_zero ext).mpr
     ((_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr an)
   rw [map_pow,map_pow,ord_pow x non]
-
 theorem terminal_power_order (j:ℕ) (a:K[X]) (an:a≠0) (x:L):
     let H:=((2^j:ℕ):ℤ)
     let g:=ord x (ext (planeMap (a^(2^j))))
@@ -433,7 +398,6 @@ theorem terminal_power_order (j:ℕ) (a:K[X]) (an:a≠0) (x:L):
     · right
       have e:2≤ n:=by omega
       simpa only [mul_comm H (2:ℤ)] using mul_le_mul_of_nonneg_left e hp.le
-
 theorem terminal_power_ratio_gap (j:ℕ) (level:4≤ j) (az z:ℤ)
     (p:az=((2^(j-4):ℕ):ℤ)*z):
     16*az≤5*((2^j:ℕ):ℤ)∨6*((2^j:ℕ):ℤ)≤16*az:=by
@@ -454,6 +418,5 @@ theorem terminal_power_ratio_gap (j:ℕ) (level:4≤ j) (az z:ℤ)
       _=(16*((2^(j-4):ℕ):ℤ))*6:=by ring
       _≤(16*((2^(j-4):ℕ):ℤ))*z:=mul_le_mul_of_nonneg_left (by omega) pos
       _=_:=by ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

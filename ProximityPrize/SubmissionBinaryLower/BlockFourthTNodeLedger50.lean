@@ -5,7 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthABRoof48
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -22,16 +21,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 section
 theorem tnode_up (h g v A B F l m n N κ:K[X])
     (tv:t=g*v)
@@ -51,7 +47,6 @@ theorem tnode_up (h g v A B F l m n N κ:K[X])
     unfold J;rw [tv,mix_scale50];ring
   obtain ⟨W,hw⟩:=a
   exact ⟨W,by rw [ej,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),hw,tv];ring⟩
-
 theorem tnode_move {H m t g h J F L₀ v:K[X]}
     (cp:IsCoprime t H) (gn:g≠0) (tv:t=g*v)
     (pm:t*h∣H*(m+t*J)+L₀*(g*F)):
@@ -64,7 +59,6 @@ theorem tnode_move {H m t g h J F L₀ v:K[X]}
   refine ⟨a,ma,(mul_dvd_mul_iff_left gn).mp ?_⟩
   rw [tv,ma] at pm
   convert pm using 1 <;> ring
-
 open B6407Prefix
 theorem tnode_price (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (ct:ChartNative47 D)
     (h g:K[X]) (hd:h.derivative=1) (hm:h∣Ndom) (ht:h∣t) (hf:h∣D.gj 0) (ge:g=EuclideanDomain.gcd t (D.gj 0))
@@ -112,17 +106,14 @@ theorem tnode_price (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (ct:Char
   apply ((cc.pow_left.mul_left cr.pow_left).mul_left (cc.of_isCoprime_of_dvd_left ht).pow_left).dvd_of_dvd_mul_left
   rw [←site_low f fc,ea,eb,ec,em,en]
   exact tnode_up h g v A B F _ _ _ _ _ tv core
-
 end
 section
 open B6407Prefix.Sphere47 Family47.LinearJet.Pencil.Reduced.Roof47
 attribute [local irreducible] HeightSlack47
-
 end
 section
 open B6407Prefix.Sphere47 Family47.LinearJet.Pencil.Reduced.Roof47
 attribute [local irreducible] HeightSlack47
-
 theorem nodeSummed (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i)))):
     ∃A:Finset I,loc A∣t∧A.card=Tloss47 D t∧t^18*(EuclideanDomain.gcd t (D.gj 0))^5*(loc A)^5∣f.E*f.C0^2:=by
@@ -155,7 +146,6 @@ theorem nodeSummed (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet5
   have charge:=tnode_price f fc tp ct _ g hd (dvd_iff_isRoot.mpr (locator_root i)) (dvd_iff_isRoot.mpr hx) hf ge p
   rw [hw] at charge
   exact (mul_dvd_mul_iff_left nn).mp charge
-
 theorem nodeWeighted50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
     {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^84573)
@@ -189,7 +179,6 @@ theorem nodeWeighted50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:
   rw [pe,ae] at fee
   unfold h at fee
   omega
-
 theorem nodeLimit50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
     {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^84573)
@@ -200,7 +189,6 @@ theorem nodeLimit50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet
   have a:=nodeWeighted50 f fc tp jet ct nodes rn un ur rt cp d
   have b:=roof_sum49 f H M
   omega
-
 end
 end
 end AbForce48

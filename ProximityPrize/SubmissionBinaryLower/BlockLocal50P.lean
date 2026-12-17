@@ -9,7 +9,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row50T (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -57,7 +56,6 @@ theorem row50T (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     by_cases hz : 0< Z
     · exact h4 hz
     · clear * - hz hp hy ha hi;omega
-
   by_contra! bad
   have special : i=1 ∧ e=1 ∧ b=1 ∧ y=1 ∧ zd=0 ∧ a%2=0 ∧ 3*k+a+7=l+2*Z := by
     clear * - even bad prior ho hi hy hz par bs
@@ -88,7 +86,6 @@ theorem row50T (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   have eq := po low
   clear * - low eq sharp hθ hq ho gm hm ha e1 i1 y1 opos high
   by_cases pos : 0≤θ-(m+1)/2-a-e+i <;> omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -99,7 +96,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row50E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -147,7 +143,6 @@ theorem row50E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     by_cases hz : 0< Z
     · exact h4 hz
     · clear * - hz hp hy ha hi;omega
-
   have sq : π₀≤2*m+a+3*i ∨ π₀=4*m+4*i-e := by clear * - hm hh hp;omega
   have vv : -π₀-1≤4*v := by
     clear * - ft ro eq hi pay
@@ -295,7 +290,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row50P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -342,7 +336,6 @@ theorem row50P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     by_cases hz : 0< Z
     · exact h4 hz
     · clear * - hz hp hy ha hi;omega
-
   have sq : π₀≤2*m+a+3*i ∨ π₀=4*m+4*i-e := by clear * - hm hh hp;omega
   rcases sq with light|heavy
   · have vv : -2*π₀-2 ≤ 4*v := by clear * - ft ro hi pay;omega
@@ -367,6 +360,5 @@ theorem row50P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   have st : θ=1 := by clear * - pl hu key mm;omega
   clear * - bo key st hθ hq g0 ho hy mm fee
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end

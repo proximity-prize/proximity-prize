@@ -1,17 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -19,19 +15,13 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private noncomputable def support (u:G):Finset L:=
   (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-
 private theorem support_sum (u:G) (A:Finset L) (h:support u⊆A):
     (∑ x∈A,ord x u)=spatialDegree u:=
   sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
-/-- Summation of the actual companion and fourth-component finite
-pole charges over the full geometric supports. -/
 theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -90,7 +80,6 @@ theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
     change 2*((ratModel t).denom.natDegree:ℤ)≤
       2*spatialDegree (nativeDeterminantValue p q r)+((D.gj 2).natDegree:ℤ)+6*((D.n0+D.n1:ℕ):ℤ)
     omega
-
 theorem native_T_degree_lower {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -105,7 +94,6 @@ theorem native_T_degree_lower {D:KerD45Data} (S:KerD45Syzygy D)
   change -2*(((ratModel (ext T)).num.natDegree:ℤ)-(ratModel (ext T)).denom.natDegree)≤_
   have n:0≤((ratModel (ext T)).num.natDegree:ℤ):=by positivity
   omega
-
 theorem native_T_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -137,5 +125,4 @@ theorem native_T_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
   change -(((ratModel t).num.natDegree:ℤ)-(ratModel t).denom.natDegree)+4*(D.n3:ℤ)≤_
   have n:0≤((ratModel t).num.natDegree:ℤ):=by positivity
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

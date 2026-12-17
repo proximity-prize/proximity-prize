@@ -1,17 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeColumns6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-
 open B6401QuotInterp B6402SeedCoordinates
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 def spatialWidth (w W s J k r i:ℕ):ℕ:=
   let charge:=k*(w-1)+r*w+2*i*w
   if k+r≤ s∧k+r+2*i≤ J∧charge≤ W then (W-charge)/2+1 else 0
-
 theorem spatialWidth_iff (w W s J k r i x:ℕ):
     x< spatialWidth w W s J k r i ↔
       k+r≤ s∧k+r+2*i≤ J∧k*(w-1)+r*w+2*i*w+2*x≤ W:=by
@@ -26,11 +22,9 @@ theorem spatialWidth_iff (w W s J k r i x:ℕ):
       omega
     · rintro ⟨hs,hj,hw⟩
       exact (h ⟨hs,hj,by omega⟩).elim
-
 abbrev Book (w W s q T J:ℕ):=
   Σ k:Fin (s+1),Σ r:Fin 2,Σ i:Fin (J/2+1),
     Fin (spatialWidth w W s J k.val r.val i.val) × Fin (T+1-q*(k.val+r.val+2*i.val))
-
 noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
     TotalSlots w W s q T J ≃ Book w W s q T J where
   toFun a:=by
@@ -60,5 +54,4 @@ noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
   right_inv a:=by
     obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
     rfl
-
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree

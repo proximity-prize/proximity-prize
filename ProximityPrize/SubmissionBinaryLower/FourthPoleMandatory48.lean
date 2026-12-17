@@ -20,7 +20,6 @@ structure Center (R:K[X]) (A B:K[X][X]) (F:ContactPoly (Polynomial K)) (z:K) (P:
   hf:R∣((evalZContact F z).coeff 1).eval P
   unit:IsCoprime R (((evalZContact F z).coeff 1).eval P).derivative
   contact:((evalZContact F z).coeff 0).eval P=((evalZContact F z).coeff 1).eval P*P.derivative
-
 theorem gate (R:K[X]) (F:ContactPoly (Polynomial K)) (A B:K[X][X])
     (n J top H:ℕ)
     (mon:Monic R) (ac:Cap A H) (bc:Cap B H)
@@ -44,12 +43,10 @@ theorem gate (R:K[X]) (F:ContactPoly (Polynomial K)) (A B:K[X][X])
   exact local_order R (P i) (evalZContact F (z i)) _ _
     (natDegree_map_le.trans fd) (sd_d _ _ df) (Cn i).contact (fl _) mon
     (Cn i).hf (Cn i).unit (funext fun b=>congrFun zero (i,b))
-
 theorem Order.dvd (R:K[X]) (P:K[X]) (Q:BiPoly K) (m:ℕ)
     (ord:Order R (taylor P Q) m):R^m∣Q.eval P:=by
   simpa only [Nat.sub_zero,taylor_apply,coeff_zero_eq_eval_zero,eval_comp,
     eval_add,eval_X,eval_C,zero_add] using ord 0
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

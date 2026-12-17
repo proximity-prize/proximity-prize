@@ -9,14 +9,8 @@ import Mathlib.Tactic
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module GridProfile6407
 section Merged_GridProfile6407
 set_option Elab.async false
-
-/-! The 237 published Table 4 parameter regions are independent of the
-choice of surplus witness. A cover selects a region in one of the five
-gap intervals, or the single interval that covers all gaps. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407GridProfile
 open B6407T4Rows B6407IntFarkas
 set_option autoImplicit false
@@ -29,21 +23,17 @@ structure Key where
   cHiDen:ℕ
   gap:ℕ×ℕ×ℕ×ℕ
   deriving DecidableEq
-
 def lo (k:Key):ℚ:=k.cLoNum/k.cLoDen
 def hi (k:Key):ℚ:=k.cHiNum/k.cHiDen
 def single:ℕ×ℕ×ℕ×ℕ:=(0,1,1,1)
 def coversGap (k:Key) (r:Fin 5):Prop:=k.gap=B6401T4Grid.std5Bounds r∨k.gap=single
-
 instance (k:Key) (r:Fin 5):Decidable (coversGap k r):=inferInstanceAs (Decidable (_∨_))
-
 def covered {n:ℕ} (key:Fin n→Key) (tag:Branch) (r:Fin 5) (finish:ℚ):
     (current:ℚ)→List (Fin n)→Bool
   | t,[]=> decide (finish≤ t)
   | t,i::is=> decide ((key i).branch=tag∧coversGap (key i) r ∧
       0<(key i).cLoDen∧0<(key i).cHiDen∧lo (key i)≤ t∧t≤ hi (key i)) &&
       covered key tag r finish (hi (key i)) is
-
 theorem sound {n:ℕ} (key:Fin n→Key) (tag:Branch) (r:Fin 5) (finish start c:ℚ)
     (ids:List (Fin n)) (h:covered key tag r finish start ids=true) (valid:c≤ finish) (inRange:start< c):
     ∃ i:Fin n,(key i).branch=tag∧coversGap (key i) r∧0<(key i).cLoDen∧0<(key i).cHiDen ∧
@@ -55,12 +45,8 @@ theorem sound {n:ℕ} (key:Fin n→Key) (tag:Branch) (r:Fin 5) (finish start c:�
     by_cases hit:c≤ hi (key i)
     · exact ⟨i,h.1.1,h.1.2.1,h.1.2.2.1,h.1.2.2.2.1,h.1.2.2.2.2.1.trans inRange.le,hit⟩
     · exact ih (hi (key i)) h.2 (lt_of_not_ge hit)
-
 end ProximityPrize.SubmissionBinaryLower.B6407GridProfile
-
 end Merged_GridProfile6407
-
--- merged module Native6407Grid
 section Merged_Native6407Grid
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6407GridProfile B6407T4Rows
@@ -189,25 +175,19 @@ def tag (i:Fin 120):Branch:=match i.val with
   | 117=> .inr ⟨true,true,2,4⟩
   | 118=> .inr ⟨true,true,2,5⟩
   | _=> .inr ⟨true,true,2,6⟩
-
 end Native6407Grid
-
 end Merged_Native6407Grid
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ParityT3
 open Polynomial B6401ContactKerD B6401KerDOrders B6401KerD2 B6401SmallAlg
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 600000
 local notation (priority := high) "X" => Polynomial.X
-
-/-- Strengthen the leading-coefficient charge in the degree-eight gcd branch. -/
 def charge (d₂ dg d₁ r:ℕ):ℕ:=
   if d₂=8∧dg=8∧d₁=9 then max (r-dg) (r%2) else r-dg
-
 theorem charge_eq_sub_of_ge (d₂ dg d₁ r:ℕ) (h:dg≤ r):
     charge d₂ dg d₁ r=r-dg:=by
   unfold charge
@@ -218,7 +198,6 @@ theorem charge_eq_sub_of_ge (d₂ dg d₁ r:ℕ) (h:dg≤ r):
     · omega
     · omega
   · rfl
-
 theorem charge_grows (d₂ dg d₁ r₀ r₁ step:ℕ) (hr:r₀≤ r₁) (hc:step=r₁-r₀)
     (hinge:0< step→dg≤ r₀):
     charge d₂ dg d₁ r₀+step≤ charge d₂ dg d₁ r₁:=by
@@ -228,7 +207,6 @@ theorem charge_grows (d₂ dg d₁ r₀ r₁ step:ℕ) (hr:r₀≤ r₁) (hc:ste
   · have lo:=hinge (Nat.pos_of_ne_zero zero)
     rw [charge_eq_sub_of_ge _ _ _ _ lo,charge_eq_sub_of_ge _ _ _ _ (lo.trans hr)]
     omega
-
 private theorem content_zero_order {F:Type*} [Field F] (x y:F) (p:F[X])
     (nonroot:p.eval x≠0):
     biMult x y (C p:BiPoly F)=0:=by
@@ -242,8 +220,6 @@ private theorem content_zero_order {F:Type*} [Field F] (x y:F) (p:F[X])
     rw [Polynomial.coeff_zero_eq_eval_zero,Polynomial.eval_comp]
     simp
   exact nonroot (eq ▸ h)
-
-/-- The same leading coefficient pays for the excess order and for odd fitted multiplicities. -/
 theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableEq J]
     (w:ℕ) (x:J ↪ F) (y:J→F) (k:J→ℕ) (p:F[X]) (g₀:BiPoly F)
     (hp:p≠0) (hg₀:g₀≠0)
@@ -286,29 +262,22 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
     have h:=(wdegBi_le_iff w _ g).mp le_rfl g.natDegree _ hnz
     omega
   exact (sum_ord_univariate_le x Finset.univ g.leadingCoeff lc _ point).trans wd
-
 end ProximityPrize.SubmissionBinaryLower.B6407ParityT3
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407SharpQuotient
 open B6401ContactKerD
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-
-/-- A convex cofactor dimension majorant retaining the individual parity blocks.
-The global weight bounds the range of even ordinate indices. -/
 def upper (w cap s:ℕ) (z:ℚ):ℚ:=
   ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
     if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
       max 0 ((z-((k*(w-1)+r*w+2*b*w:ℕ):ℚ))/2+1)
     else 0
-
 theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
     (hc:W≤ cap) (hz:(W:ℚ)≤ z):(varsKerDExact w W s:ℚ)≤ upper w cap s z:=by
   unfold varsKerDExact upper
@@ -343,7 +312,6 @@ theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
     · simp only [h, ↓reduceIte,Nat.cast_zero]
       exact Finset.sum_nonneg (fun _ _=> le_max_left _ _)
   · simp
-
 private theorem hinge_convex (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
     max 0 ((((1-t)*x+t*y)-c)/2+1) ≤
       (1-t)*max 0 ((x-c)/2+1)+t*max 0 ((y-c)/2+1):=by
@@ -353,7 +321,6 @@ private theorem hinge_convex (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   · have hx:=mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) ((x-c)/2+1)) nh
     have hy:=mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) ((y-c)/2+1)) h0
     nlinarith only [hx,hy]
-
 theorem upper_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
     upper w cap s ((1-t)*x+t*y)≤(1-t)*upper w cap s x+t*upper w cap s y:=by
   unfold upper
@@ -366,13 +333,11 @@ theorem upper_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   · simp only [Finset.mul_sum,←Finset.sum_add_distrib]
     exact Finset.sum_le_sum (fun _ _=> hinge_convex _ x y t h0 h1)
   · simp
-
 def upperNum (w cap s:ℕ) (z den:ℤ):ℤ:=
   4*w*den*(∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
     if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
       max 0 (z-((k*(w-1)+r*w+2*b*w:ℕ):ℤ)*den+2*den)
     else 0)
-
 theorem upperNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
     (upperNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ)=upper w cap s ((z:ℚ)/den):=by
   have hq:(0:ℚ)< den:=by exact_mod_cast hd
@@ -397,12 +362,9 @@ theorem upperNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
     field_simp [hq.ne']
     <;> ring
   · simp
-
 def upperSafe (w cap s:ℕ) (z:ℚ):=max 1 (upper w cap s z)
-
 def upperSafeNum (w cap s:ℕ) (z den:ℤ):=
   max (8*(w:ℤ)*den*den) (upperNum w cap s z den)
-
 theorem upperSafe_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
     upperSafe w cap s ((1-t)*x+t*y)≤(1-t)*upperSafe w cap s x+t*upperSafe w cap s y:=by
   unfold upperSafe
@@ -414,28 +376,23 @@ theorem upperSafe_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   · have a:=mul_le_mul_of_nonneg_left (le_max_right (1:ℚ) (upper w cap s x)) hn
     have b:=mul_le_mul_of_nonneg_left (le_max_right (1:ℚ) (upper w cap s y)) h0
     linarith only [upper_convex w cap s x y t h0 h1,a,b]
-
 theorem upperSafeNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
     (upperSafeNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ)=upperSafe w cap s ((z:ℚ)/den):=by
   have pos:0<((8*(w:ℤ)*den*den:ℤ):ℚ):=by positivity
   unfold upperSafeNum upperSafe
   rw [Int.cast_max,←max_div_div_right pos.le,div_self pos.ne',upperNum_eq w cap s z den hw hd]
-
 def enabled (d m s:ℕ):Bool:=decide (d=2∧m=8∧s=6)
-
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
   if enabled d m s then
     let W:=2*A*m-1
     ((varsKerDExact wY W s:ℚ)-upperSafe wY W (s-d) ((W:ℚ)-c*wY))/((N:ℚ)*m*m)
   else B6407FarkasVerifier.vquotLbQ d m s c
-
 def vquotNum (d m s:ℕ) (cNum cDen:ℤ):ℤ:=
   if enabled d m s then
     let W:=2*A*m-1
     (varsKerDExact wY W s:ℤ)*(8*(wY:ℤ)*cDen*cDen)-
       upperSafeNum wY W (s-d) ((W:ℤ)*cDen-cNum*wY) cDen
   else B6407IntFarkas.vquotNum d m s cNum cDen
-
 theorem vquotLbQ_ge_secant (d m s:ℕ) (hm:0< m) {lo hi c:ℚ}
     (hlo:lo≤ c) (hhi:c≤ hi) (hlt:lo< hi):
     let t:=(c-lo)/(hi-lo)
@@ -463,7 +420,6 @@ theorem vquotLbQ_ge_secant (d m s:ℕ) (hm:0< m) {lo hi c:ℚ}
       fun _ _ _=> by ring]
     exact div_le_div_of_nonneg_right (sub_le_sub_left hconv _) dpos.le
   · exact B6407FarkasVerifier.vquotLbQ_ge_secant d m s hm hlo hhi hlt
-
 theorem vquotLbQ_le_exact (d m s WF:ℕ) (hm:0< m) (hW:WF≤2*A*m-1)
     {c:ℚ} (hc:c*wY≤ WF):
     vquotLbQ d m s c ≤
@@ -482,7 +438,6 @@ theorem vquotLbQ_le_exact (d m s WF:ℕ) (hm:0< m) (hW:WF≤2*A*m-1)
         exact sub_nonpos_of_le (by exact_mod_cast le_of_not_ge h)
     exact div_le_div_of_nonneg_right ((sub_le_sub_left (hup.trans (le_max_right (1:ℚ) _)) _).trans exact_cast) (by positivity)
   · exact B6407FarkasVerifier.vquotLbQ_le_exact d m s WF hm hW hc
-
 theorem vquotNum_div_eq (d m s:ℕ) (hm:0< m) (cNum cDen:ℤ) (hDen:0< cDen):
     (vquotNum d m s cNum cDen:ℚ)/(B6407IntFarkas.vquotDen m cDen:ℚ)=
       vquotLbQ d m s ((cNum:ℚ)/cDen):=by
@@ -505,44 +460,21 @@ theorem vquotNum_div_eq (d m s:ℕ) (hm:0< m) (cNum cDen:ℤ) (hDen:0< cDen):
     field_simp [den.ne',wm.ne',nm.ne',mm.ne']
     ring
   · exact B6407IntFarkas.vquotNum_div_eq d m s hm cNum cDen hDen
-
 end ProximityPrize.SubmissionBinaryLower.B6407SharpQuotient
 end
 section
 set_option Elab.async false
-
--- merged module Binary6407IntSmallCertsPart0
 section Merged_Binary6407IntSmallCertsPart0
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-
-/-!
-# Pure-`Int` Kernel-`decide` Verifiers for Tables 1, 2, 3, and 3-2B (`B6407IntSmallCerts`)
-
-Every checker in this module uses ONLY exact `Int`/`Nat` arithmetic (ZERO `ℚ`, ZERO `Nat.gcd`)
-so that all 2,088 certificates across Tables 1, 2, 3, and 3-2B verify instantaneously via kernel
-`decide` (zero `native_decide`, standard axioms only!).
-
-Soundness theorems bridge directly to:
-- `B6407SharpQuotient.vquotLbQ d m s c` (via `B6407SharpQuotient.vquotNum`/`vquotDen` and `B6407SharpQuotient.vquotLbQ_ge_secant`),
-- `rankDiffQ d m s k` (with proved global convexity `rankKerD_convex` handling ALL unbounded `k : ℕ`!),
-- `checkCapWitness` (already proved sound in `B6407IntFarkas`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntSmallCerts
-
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
-
-/-! ### Part 0: Global convexity of `rankKerD` in `m` and exact `resOrdWeighted` large-`mf` closed form -/
-
 lemma linear_interp_eq {a b x:ℚ} (h:a < b):
     x=(1 - (x - a)/(b - a))*a+((x - a)/(b - a))*b:=by
   have hne:b - a≠0:=(sub_pos.mpr h).ne'
   field_simp [hne];ring
-
 lemma resOrdExact_4_2_grow (a0 d0 p q2 r:ℕ)
     (ha:0 < p+r→5≤a0) (hd:0 < q2+r→2≤d0):
     resOrdExact 4 (a0 - 1) 2 d0+2*p+4*q2+6*r ≤
@@ -566,7 +498,6 @@ lemma resOrdExact_4_2_grow (a0 d0 p q2 r:ℕ)
     · have hd2:=hd (Nat.pos_of_ne_zero hqr)
       rw [show 4 - (a0 - 1)=0 by omega,show 4 - (a0+p+r - 1)=0 by omega]
       simp only [zero_mul,add_zero];omega
-
 lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a < B) (hb:b < B):
     (1 - t)*a+t*b < B:=by
   by_cases ht:t=0
@@ -575,7 +506,6 @@ lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a < B) (hb:b < B)
     have h1:(1 - t)*a≤(1 - t)*B:=mul_le_mul_of_nonneg_left ha.le (by linarith)
     have h2:t*b < t*B:=mul_lt_mul_of_pos_left hb htpos
     linarith
-
 lemma rankKerD_mono_s {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKerD m s₂:=by
   unfold rankKerD
   have hsub:Finset.range (min (s₁+1) m) ⊆ Finset.range (min (s₂+1) m):=
@@ -598,13 +528,10 @@ lemma rankKerD_mono_s {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKe
           · rw [if_neg h2];exact Nat.zero_le _
     _ ≤ ∑ q∈Finset.range (min (s₂+1) m),_:=
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=> Nat.zero_le _)
-
-/-- Exact first difference `rankKerD (m + 1) s - rankKerD m s` in `ℕ`. -/
 def rankKerDStep (m s:ℕ):ℕ:=
   ∑ q∈Finset.range (min (s+1) (m+1)),
     ((m+1 - q)+(if q+1≤s then (m+1 - q) else 0) +
       (if q+2≤s then (s - 1 - q) else 0))
-
 lemma rankKerD_succ_eq (m s:ℕ):
     rankKerD (m+1) s=rankKerD m s+rankKerDStep m s:=by
   unfold rankKerD rankKerDStep
@@ -656,7 +583,6 @@ lemma rankKerD_succ_eq (m s:ℕ):
     have hm1:m+1 - m=1:=by omega
     simp only [hm1,Nat.mul_one,show 1*(1+1)/2=1 by rfl]
     split_ifs <;> omega
-
 lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
   unfold rankKerDStep
   have hsub:Finset.range (min (s+1) (m+1)) ⊆ Finset.range (min (s+1) (m+2)):=
@@ -669,16 +595,12 @@ lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
         split_ifs <;> omega
     _ ≤ ∑ q∈Finset.range (min (s+1) (m+2)),_:=
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=> Nat.zero_le _)
-
-/-- Monotonicity of `rankKerD m s` in `m`. -/
 lemma rankKerD_mono_m {m₁ m₂ s:ℕ} (h:m₁≤m₂):rankKerD m₁ s≤rankKerD m₂ s:=by
   induction h with
   | refl=> exact le_rfl
   | @step n _ ih=>
     rw [rankKerD_succ_eq]
     omega
-
-/-- Global discrete convexity of `m ↦ rankKerD m s`: second difference is `≥ 0`! -/
 lemma rankKerD_second_diff (m s:ℕ):
     2*rankKerD (m+1) s≤rankKerD m s+rankKerD (m+2) s:=by
   have h1:=rankKerD_succ_eq m s
@@ -686,8 +608,6 @@ lemma rankKerD_second_diff (m s:ℕ):
   have h3:=rankKerDStep_mono m s
   rw [show m+2=(m+1)+1 from rfl,h2,h1]
   omega
-
-/-- Global concavity of `k ↦ rankDiffQ d m s k` for all `k ≥ K0 ≥ 1`! -/
 theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
     rankDiffQ d m s k ≤
       rankDiffQ d m s K0+(rankDiffQ d m s K0 - rankDiffQ d m s (K0 - 1))*((k - K0:ℕ):ℚ):=by
@@ -712,7 +632,6 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
         have h1:m - (j+1)=0:=by omega
         have h2:m - j=0:=by omega
         rw [h0,h1,h2]
-  -- By induction on t = k - K0, rankKerD(m - (K0 + t)) ≥ rankKerD(m - K0) - t * (rankKerD(m - (K0-1)) - rankKerD(m - K0))
   have hstep_le: ∀ t:ℕ,
       (rankKerD (m - (K0+t)) (s - d):ℤ) - (rankKerD (m - (K0+t+1)) (s - d):ℤ) ≤
       (rankKerD (m - (K0 - 1)) (s - d):ℤ) - (rankKerD (m - K0) (s - d):ℤ):=by
@@ -764,10 +683,6 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
           ((rankKerD (m - (K0 - 1)) (s - d):ℚ) - (rankKerD (m - K0) (s - d):ℚ))*((k - K0:ℕ):ℚ)) /
         ((m:ℚ)*(m:ℚ)) by ring]
     exact div_le_div_of_nonneg_right (by linarith) hm2.le
-
-/-- Exact closed form of `resOrdWeighted df mf dg mg 2` whenever `0 < df`, `0 < dg`, and `2 * df ≤ mf`!
-All `df * dg` gains from `f` equal `2`, and EVERY gain in `allGainsSorted` is `≤ 2`, so the top
-`df * dg` gains sum to `2 * df * dg`! -/
 theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_pos:0 < dg)
     (hmf:2*df≤mf):
     resOrdWeighted df mf dg mg 2=dg*mf+df*mg - 2*df*dg:=by
@@ -807,7 +722,6 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_
     omega
   have htake_len:(L.take (df*dg)).length=df*dg:=by
     rw [List.length_take];omega
-  -- Upper bound: every element of L.take (df * dg) is ≤ 2, so sum ≤ 2 * df * dg
   have hup:(L.take (df*dg)).sum≤2*df*dg:=by
     have hall: ∀ x∈L.take (df*dg),x≤2:=fun x hx=> hle2_all x (List.mem_of_mem_take hx)
     have hsum_le: ∀ (l:List ℕ),(∀ x∈l,x≤2)→l.sum≤2*l.length:=by
@@ -821,7 +735,6 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_
         omega
     have:=hsum_le (L.take (df*dg)) hall
     rw [htake_len] at this;linarith
-  -- Lower bound: `List.replicate (df * dg) 2` is a sublist of the unsorted list, so by `sum_sublist_le_sum_take_sorted`!
   have hsub:(List.replicate (df*dg) 2).Sublist
       ((List.range df).flatMap (fun i=> List.replicate dg (stepGain mf 2 i)) ++
         (List.range dg).flatMap (fun j=> List.replicate df (stepGain mg 2 j))):=by
@@ -831,24 +744,17 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_
   rw [List.length_replicate,List.sum_replicate,smul_eq_mul] at hlo
   change df*dg*2≤(L.take (df*dg)).sum at hlo
   linarith
-
-/-- `O(1)` pure-`ℕ` closed form of `rankKerD m s` (zero `Finset.sum`), so kernel `decide` reduces
-Table 3's double loops in milliseconds instead of expanding `Finset.sum` 1M+ times! -/
 def sumTri (n:ℕ):ℕ:=n*(n+1)*(n+2)/6
-
 def sumProd (a b n:ℕ):ℕ:=
   a*b*n+n*(n - 1)*(2*n - 1)/6 - (a+b)*(n*(n - 1)/2)
-
 def rankKerDFast (m s:ℕ):ℕ:=
   let n0:=min (s+1) m
   let n1:=min s m
   let n2:=min (s - 1) m
   (sumTri m - sumTri (m - n0))+(sumTri m - sumTri (m - n1))+sumProd (s - 1) m n2
-
 lemma two_dvd_mul_succ (n:ℕ):2 ∣ n*(n+1):=by
   obtain ⟨k,hk⟩:=Nat.even_mul_succ_self n
   exact ⟨k,by omega⟩
-
 lemma six_dvd_tri (n:ℕ):6 ∣ n*(n+1)*(n+2):=by
   induction n with
   | zero=> exact ⟨0,rfl⟩
@@ -858,17 +764,14 @@ lemma six_dvd_tri (n:ℕ):6 ∣ n*(n+1)*(n+2):=by
     refine ⟨a+b, ?_⟩
     have h1:(n+1)*(n+2)*(n+3)=n*(n+1)*(n+2)+3*((n+1)*(n+2)):=by ring
     linarith
-
 lemma six_mul_sumTri (n:ℕ):6*sumTri n=n*(n+1)*(n+2):=
   Nat.mul_div_cancel' (six_dvd_tri n)
-
 lemma sumTri_mono {a b:ℕ} (h:a≤b):sumTri a≤sumTri b:=by
   have ha:=six_mul_sumTri a
   have hb:=six_mul_sumTri b
   have hle:a*(a+1)*(a+2)≤b*(b+1)*(b+2):=
     Nat.mul_le_mul (Nat.mul_le_mul h (by omega)) (by omega)
   omega
-
 lemma sumTri_succ (n:ℕ):sumTri (n+1)=sumTri n+(n+1)*(n+2)/2:=by
   have h1:=six_mul_sumTri n
   have h2:6*sumTri (n+1)=(n+1)*(n+2)*(n+3):=by
@@ -877,7 +780,6 @@ lemma sumTri_succ (n:ℕ):sumTri (n+1)=sumTri n+(n+1)*(n+2)/2:=by
     simpa [add_assoc] using Nat.mul_div_cancel' (two_dvd_mul_succ (n+1))
   have hid:(n+1)*(n+2)*(n+3)=n*(n+1)*(n+2)+3*((n+1)*(n+2)):=by ring
   linarith
-
 lemma sum_tri_range (m n:ℕ) (hn:n≤m):
     (∑ q∈Finset.range n,(m - q)*(m - q+1)/2)=sumTri m - sumTri (m - n):=by
   induction n with
@@ -892,7 +794,6 @@ lemma sum_tri_range (m n:ℕ) (hn:n≤m):
     have hmono1:sumTri (m - n)≤sumTri m:=sumTri_mono (by omega)
     have hmono2:sumTri (m - (n+1))≤sumTri m:=sumTri_mono (by omega)
     omega
-
 lemma six_dvd_sqsum (n:ℕ):6 ∣ n*(n - 1)*(2*n - 1):=by
   induction n with
   | zero=> exact ⟨0,rfl⟩
@@ -909,7 +810,6 @@ lemma six_dvd_sqsum (n:ℕ):6 ∣ n*(n - 1)*(2*n - 1):=by
       rw [h2b] at ha
       have hid:(k+2)*(k+1)*(2*k+3)=(k+1)*k*(2*k+1)+6*((k+1)*(k+1)):=by ring
       linarith
-
 lemma two_dvd_linsum (n:ℕ):2 ∣ n*(n - 1):=by
   cases n with
   | zero=> exact ⟨0,rfl⟩
@@ -917,7 +817,6 @@ lemma two_dvd_linsum (n:ℕ):2 ∣ n*(n - 1):=by
     simp only [Nat.add_sub_cancel]
     rw [mul_comm]
     exact two_dvd_mul_succ k
-
 lemma sum_prod_range (a b n:ℕ) (ha:n≤a) (hb:n≤b):
     (∑ q∈Finset.range n,(a - q)*(b - q))=sumProd a b n:=by
   have hZ:((∑ q∈Finset.range n,(a - q)*(b - q):ℕ):ℤ) =
@@ -966,7 +865,6 @@ lemma sum_prod_range (a b n:ℕ) (ha:n≤a) (hb:n≤b):
       ((a*b*n+n*(n - 1)*(2*n - 1)/6 - (a+b)*(n*(n - 1)/2):ℕ):ℤ):=by
     rw [Nat.cast_sub hle];exact hZ
   exact_mod_cast hZ'
-
 theorem rankKerDFast_eq (m s:ℕ):rankKerDFast m s=rankKerD m s:=by
   unfold rankKerDFast rankKerD
   simp only [Finset.sum_add_distrib]
@@ -1001,41 +899,18 @@ theorem rankKerDFast_eq (m s:ℕ):rankKerDFast m s=rankKerD m s:=by
       have hge:min (s - 1) m≤q:=by by_contra hlt;exact hnot (Finset.mem_range.mpr (by omega))
       rw [if_neg (by omega)]
   rw [h1,h2,h3]
-
 end B6407IntSmallCerts
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407IntSmallCertsPart0
-
--- merged module Binary6407IntSmallCertsPart1
 section Merged_Binary6407IntSmallCertsPart1
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-
-/-!
-# Pure-`Int` Kernel-`decide` Verifiers for Tables 1, 2, 3, and 3-2B (`B6407IntSmallCerts`)
-
-Every checker in this module uses ONLY exact `Int`/`Nat` arithmetic (ZERO `ℚ`, ZERO `Nat.gcd`)
-so that all 2,088 certificates across Tables 1, 2, 3, and 3-2B verify instantaneously via kernel
-`decide` (zero `native_decide`, standard axioms only!).
-
-Soundness theorems bridge directly to:
-- `B6407SharpQuotient.vquotLbQ d m s c` (via `B6407SharpQuotient.vquotNum`/`vquotDen` and `B6407SharpQuotient.vquotLbQ_ge_secant`),
-- `rankDiffQ d m s k` (with proved global convexity `rankKerD_convex` handling ALL unbounded `k : ℕ`!),
-- `checkCapWitness` (already proved sound in `B6407IntFarkas`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntSmallCerts
-
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
-
-/-- Exact integer numerator of `rankDiffQ d m s k` over `mDen = if m == 0 then 1 else m * m`. -/
 def rankDiffNum (d m s k:ℕ):ℤ:=
   if m == 0 then 0 else (rankKerDFast m s:ℤ) - (rankKerDFast (m - k) (s - d):ℤ)
-
 lemma rankDiffNum_div_eq (d m s k:ℕ) (hm:0 < m):
     (rankDiffNum d m s k:ℚ)/((m:ℚ)*(m:ℚ))=rankDiffQ d m s k:=by
   have hmne:(m == 0)=false:=by simp [Nat.ne_of_gt hm]
@@ -1043,9 +918,6 @@ lemma rankDiffNum_div_eq (d m s k:ℕ) (hm:0 < m):
     (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
   unfold rankDiffNum rankDiffQ
   simp only [hmne,Bool.false_eq_true, ↓reduceIte,rankKerDFast_eq,Int.cast_sub,Int.cast_natCast,Nat.cast_sub hle]
-
-/-- Exact `O(1)` pure-`ℕ` equivalent of `resOrdWeighted df mf dg mg 2` (zero `List.mergeSort`),
-so kernel `decide` reduces all Table 1 and Table 3 certificates in milliseconds! -/
 def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
   if df == 0 then dg*mf
   else if dg == 0 then df*mg
@@ -1057,11 +929,9 @@ def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
     let t2:=min k c2
     let t1:=min (k - t2) c1
     dg*mf+df*mg - (2*t2+t1)
-
 lemma stepGain_two_eq (m i:ℕ):
     stepGain m 2 i=if i < m/2 then 2 else if i=m/2∧m % 2=1 then 1 else 0:=by
   unfold stepGain;split_ifs <;> omega
-
 lemma flatMap_stepGain2_counts (d m r:ℕ):
     let L:=(List.range d).flatMap fun i=> List.replicate r (stepGain m 2 i)
     L.length=d*r ∧
@@ -1111,7 +981,6 @@ lemma flatMap_stepGain2_counts (d m r:ℕ):
       · by_cases heq:d=m/2∧m % 2=1
         · simp [hlt,heq,h1]
         · simp [hlt,heq,h0]
-
 theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
     resOrdWeighted2Fast df mf dg mg=resOrdWeighted df mf dg mg 2:=by
   unfold resOrdWeighted2Fast resOrdWeighted
@@ -1177,9 +1046,6 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
   simp only [smul_eq_mul,mul_zero,add_zero,mul_one]
   have hsub:df*dg - c2=df*dg - min (df*dg) c2:=by omega
   rw [hsub];ring
-
-/-! ### Part 1: Exact `resYKerD1` helper matching `gen_exact_master_6401.py` bit-for-bit -/
-
 def resYKerD1Ord (d0 d1 k:ℕ):ℕ:=
   if k == 0 then 0
   else
@@ -1190,13 +1056,10 @@ def resYKerD1Ord (d0 d1 k:ℕ):ℕ:=
       let vKer:=resOrdWeighted2Fast dp (4*k+2) dg (2*k - 1) - 2*dg
       let vPln:=resOrdExact d0 (2*k - 1) d1 (2*k - 1)+(dp - d0)*(2*k - 1 - d1)
       max vKer vPln
-
 def resYKerD1MinLe (d1 k:ℕ):ℕ:=
   ((List.range (d1+2)).map (fun d0=> resYKerD1Ord d0 d1 k)).foldl Nat.min (resYKerD1Ord 0 d1 k)
-
 def resYKerD1Fn (d1 d0Eff k:ℕ):ℕ:=
   if d0Eff == d1+1 then resYKerD1MinLe d1 k else resYKerD1Ord d0Eff d1 k
-
 lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
     resYKerD1Ord d0 d1 k =
       max (d1/2*(4*k+2)+max d0 (d1+1)*(2*k - 1) - 2*max d0 (d1+1)*(d1/2) - 2*(d1/2))
@@ -1239,7 +1102,6 @@ lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
       zify [hsub1,hd0_le_dp,hsub3,hsub4]
       ring
   rw [hker,hpln]
-
 lemma resYKerD1Ord_ge_tail (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
     resYKerD1Ord d0 d1 (max d0 (d1+1)+3)+2*(d1+max d0 (d1+1))*(k - (max d0 (d1+1)+3)) ≤
       resYKerD1Ord d0 d1 k:=by
@@ -1294,7 +1156,6 @@ lemma resYKerD1Ord_ge_tail (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
     have hle2:dp*d1≤(d1+dp)*(2*k - 1):=by nlinarith
     have hK0_le:K0≤k:=hk
     zify [hle1,hle2,hK0_le,show 1≤2*K0 by omega,show 1≤2*k by omega];ring_nf;linarith
-
 lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3≤k):
     resYKerD1Fn d1 d0Eff (max d0Eff (d1+1)+3) +
       2*(d1+max d0Eff (d1+1))*(k - (max d0Eff (d1+1)+3)) ≤
@@ -1331,12 +1192,6 @@ lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3�
   · have hne:(d0Eff == d1+1)=false:=beq_false_of_ne heq
     simp only [hne,Bool.false_eq_true, ↓reduceIte]
     exact resYKerD1Ord_ge_tail d0Eff d1 k hd1 hk
-
-/-! ### Part 2: Table 1 (`deg_R = 1` outside Table 4) pure-`Int` checker & soundness -/
-
-/-- Exact integer certificate for one Table 1 bin `[cLo, cHi]` at `(d1, d0Eff)`.
-`m = 0` means the bin is infeasible (contradiction); `m > 0` proves surplus `> δNum / δDen`
-and attaches `CapWitness` `cap1` (`q₀ = 1`) and, when `cLo < 13`, `cap2` (`q₀ = 2`). -/
 structure T1Cert where
   d1:ℕ
   d0Eff:ℕ
@@ -1358,17 +1213,10 @@ structure T1Cert where
   hasCap2:Bool
   cap2:CapWitness
   deriving Repr
-
-/-- Pure-`Int` endpoint check for Table 1 at `c = cNum / cDen`:
-Verifies `un_req - ua * B6407HybridP64.A/N + vf1 * ((c-1)*wY + 1)/N + vlc1 * ((c-1-d1)*wY + 1)/N +
-  (if d1 ≥ 2 then vres * ((d1*c + dp*(c-1-d1))*wY + dp)/N else 0) - vx * B6407SharpQuotient.vquotLbQ(1, m, s, c)
-  ≤ -vx * δNum / δDen` (strict `< 0` when `m = 0`). -/
 def checkT1Endpoint (c:T1Cert) (cNum cDen:ℕ):Bool:=
   let dp:ℕ:=max c.d0Eff (c.d1+1)
   let hasRes:Bool:=decide (2≤c.d1)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-  -- Common denominator without vquot: N * mDen * cDen
-  -- Linear numerator over N * cDen (independent of m):
   let cZ:ℤ:=(cNum:ℤ)
   let dZ:ℤ:=(cDen:ℤ)
   let linNum:ℤ:=
@@ -1379,19 +1227,14 @@ def checkT1Endpoint (c:T1Cert) (cNum cDen:ℕ):Bool:=
       (c.vres:ℤ)*(((c.d1:ℤ)*cZ+(dp:ℤ)*(cZ - (1+(c.d1:ℤ))*dZ))*(wY:ℤ)+(dp:ℤ)*dZ)
     else 0
   if c.m == 0 then
-    -- mDen = 1, vx = 0: check unNum * N * cDen + linNum < 0
     c.unNum*(N:ℤ)*dZ+linNum < 0
   else
-    -- B6407SharpQuotient.vquotLbQ = vN / (N * mDen * 8 * wY * cDen^2)
     let vN:ℤ:=B6407SharpQuotient.vquotNum 1 c.m c.s cZ dZ
     let scale:ℤ:=8*(wY:ℤ)*dZ
-    -- objNum over D = N * mDen * 8 * wY * dZ^2:
     let objNum:ℤ:=
       (c.unNum*(N:ℤ)*dZ+linNum*mDen)*scale - (c.vx:ℤ)*vN
     let D:ℤ:=(N:ℤ)*mDen*scale*dZ
-    -- Strict: objNum * δDen < -(vx * δNum) * D
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT1Cert (c:T1Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -1402,12 +1245,10 @@ def checkT1Cert (c:T1Cert):Bool:=
     let K0:ℕ:=dp+3
     let hasRes:Bool:=decide (2≤c.d1)
     let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-    -- Slope check: -vx * (rks[K0] - rks[K0-1]) + 2*vlc1 + (if hasRes then 2*(d1+dp)*vres else 0) ≥ 0
     let slopeNum:ℤ:=rankDiffNum 1 c.m c.s K0 - rankDiffNum 1 c.m c.s (K0 - 1)
     let slopeOk:Bool:=
       (c.vx:ℤ)*slopeNum ≤
         (2*(c.vlc1:ℤ)+if hasRes then 2*((c.d1:ℤ)+(dp:ℤ))*(c.vres:ℤ) else 0)*mDen
-    -- Pointwise check for all k ∈ 0..K0:
     let ptOk:Bool:=
       (List.range (K0+1)).all fun k=>
         let rkN:ℤ:=rankDiffNum 1 c.m c.s k
@@ -1424,11 +1265,6 @@ def checkT1Cert (c:T1Cert):Bool:=
         checkCapWitness 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1 1 1 c.cap1 &&
         (!c.hasCap2 || checkCapWitness 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1 1 2 c.cap2)
     slopeOk && ptOk && epOk && capOk
-
-/-- Soundness of `checkT1Cert`: for ANY point-order profile `k : Idx → ℕ` and bad set `Az ⊆ univ`
-with `B6407HybridP64.A ≤ Az.card` satisfying the three Table 1 algebraic sum bounds at `c ∈ [cLo, cHi]`:
-- if `c.m = 0`, derives `False`;
-- if `0 < c.m`, proves exact quotient-interpolation surplus `> δNum / δDen` AND `checkCapWitness`! -/
 theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
     (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
@@ -1487,7 +1323,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
   have hcardIdx:(Fintype.card Idx:ℚ)=(N:ℚ):=by
     have:Fintype.card Idx=N:=by simp [Idx,N]
     exact_mod_cast this
-  -- Step 1: Pointwise bound for EVERY k0 : ℕ (both k0 ≤ K0 and k0 > K0)!
   have hrk_eq: ∀ k0:ℕ,(c.vx:ℚ)*((rankDiffNum 1 c.m c.s k0:ℚ)/(mDen:ℚ)) =
       (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0:=by
     intro k0
@@ -1592,7 +1427,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
       have hlc1_mul:=mul_le_mul_of_nonneg_left hlc1_tail hvlc1_nn
       split_ifs at hbase hres_tail hsl_mul ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hsl_mul,hlc1_mul,hres_tail]
-  -- Step 2: Sum hpt_all over all i : Idx and divide by N!
   have hsum_all:(c.vx:ℚ)*((∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)) ≤
       (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((B6407HybridP64.A:ℚ)/(N:ℚ)) +
       (c.vf1:ℚ)*(((cVal - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -1635,7 +1469,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     rw [mul_div_assoc] at hdiv
     refine hdiv.trans ?_
     split_ifs <;> (field_simp [hNQ.ne'];linarith)
-  -- Step 3: Decode BOTH endpoint checks + affine/concave interpolation to cVal!
   let L (x:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((B6407HybridP64.A:ℚ)/(N:ℚ)) +
     (c.vf1:ℚ)*(((x - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -1745,39 +1578,16 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     rcases hcap.2 with hno | hok
     · rw [h2] at hno;cases hno
     · exact hok
-
 end B6407IntSmallCerts
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407IntSmallCertsPart1
-
--- merged module Binary6407IntSmallCertsPart2
 section Merged_Binary6407IntSmallCertsPart2
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-
-/-!
-# Pure-`Int` Kernel-`decide` Verifiers for Tables 1, 2, 3, and 3-2B (`B6407IntSmallCerts`)
-
-Every checker in this module uses ONLY exact `Int`/`Nat` arithmetic (ZERO `ℚ`, ZERO `Nat.gcd`)
-so that all 2,088 certificates across Tables 1, 2, 3, and 3-2B verify instantaneously via kernel
-`decide` (zero `native_decide`, standard axioms only!).
-
-Soundness theorems bridge directly to:
-- `B6407SharpQuotient.vquotLbQ d m s c` (via `B6407SharpQuotient.vquotNum`/`vquotDen` and `B6407SharpQuotient.vquotLbQ_ge_secant`),
-- `rankDiffQ d m s k` (with proved global convexity `rankKerD_convex` handling ALL unbounded `k : ℕ`!),
-- `checkCapWitness` (already proved sound in `B6407IntFarkas`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntSmallCerts
-
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
-
-/-! ### Part 3: Table 2 (`deg_R = 2`, `gcd(f_1, f_2) = 1`) pure-`Int` checker & soundness -/
-
 structure T2Cert where
   d1:ℕ
   d2:ℕ
@@ -1799,7 +1609,6 @@ structure T2Cert where
   δDen:ℕ
   cap:CapWitness
   deriving Repr
-
 def checkT2Endpoint (c:T2Cert) (cNum cDen:ℕ):Bool:=
   let hasRes:Bool:=decide (1≤c.d1∧2≤c.d2)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
@@ -1824,7 +1633,6 @@ def checkT2Endpoint (c:T2Cert) (cNum cDen:ℕ):Bool:=
     let objNum:ℤ:=(c.unNum*(N:ℤ)*dZ+linNum*mDen)*scale - (c.vx:ℤ)*vN
     let D:ℤ:=(N:ℤ)*mDen*scale*dZ
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT2Cert (c:T2Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -1855,7 +1663,6 @@ def checkT2Cert (c:T2Cert):Bool:=
       if c.m == 0 then true
       else checkCapWitness 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1 1 1 c.cap
     slopeOk && ptOk && epOk && capOk
-
 theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
     (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
     (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
@@ -2051,7 +1858,6 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
       have hlc2_mul:=mul_le_mul_of_nonneg_left hlc2_t hvlc2_nn
       split_ifs at hbase hres_t hsl_mul ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hsl_mul,hlc1_mul,hlc2_mul,hres_t]
-  -- Sum over i : Idx and divide by N!
   let L (x:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((B6407HybridP64.A:ℚ)/(N:ℚ)) +
     (c.vf1:ℚ)*(((x - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -2207,11 +2013,6 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
         (c.vx:ℚ)*(B6407SharpQuotient.vquotLbQ 2 c.m c.s cVal - (∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ)):=by
       linarith only [hL_lt,hsum_all]
     exact lt_of_mul_lt_mul_left h1 hvxQ.le
-
-/-! ### Part 4: Table 3 (`deg_R = 2`, `gcd(f_1, f_2) = g` non-constant) pure-`Int` checker & soundness -/
-
-/-- Mode tag for Table 3 certificates:
-- `0` = `"std"`, `1` = `"vpln"`, `2` = `"h11"`, `3` = `"2A"`. -/
 def t3Vrf0Ord (mode dg dStarEff k rr:ℕ):ℕ:=
   if k == 0 then 0
   else if mode == 3 then
@@ -2234,9 +2035,7 @@ def t3Vrf0Ord (mode dg dStarEff k rr:ℕ):ℕ:=
     max vk vp
   else
     resOrdWeighted2Fast dStarEff (4*k+4) (dg/2) rr - 2*dg
-
 end B6407IntSmallCerts
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407IntSmallCertsPart2
 end

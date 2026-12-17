@@ -4,26 +4,19 @@ import ProximityPrize.SubmissionBinaryLower.PriceNearZ49
 import ProximityPrize.SubmissionBinaryLower.PriceMainZ49
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hx:kind.threeCredit=1):
     n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 theorem local_z49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -153,5 +146,4 @@ theorem local_z49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
         (fun hq=> costMain37_z hH ht ht0 hL0 hh4 (hh1 hq) lp hq) vl
   have:=bad.2.2.2.2.2.1
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

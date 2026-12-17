@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthRoofLift49
 import ProximityPrize.SubmissionBinaryLower.FourthABHigh48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -19,18 +18,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 open Family47.LinearJet.Pencil.Reduced.Roof47 B6407Prefix.Sphere47
-
 private theorem area_num49 (W e L l R O G d P Q R0 A B C x y z C0 E:ℕ)
     (mm:5242874≤ W)
     (k:G+O+l=2097152)
@@ -59,13 +54,11 @@ private theorem area_num49 (W e L l R O G d P Q R0 A B C x y z C0 E:ℕ)
     omega
   clear * - a b c h hr he k mm hu
   omega
-
 private def flip49 (D:KerD45Data) (i j:Fin 3):=D.gj i*Mi D j+D.gj j*Mi D i
 private theorem flipdeg49 (D:KerD45Data) (i j:Fin 3):
     (flip49 D i j).natDegree≤ max ((D.gj i).natDegree+(Mi D j).natDegree)
       ((D.gj j).natDegree+(Mi D i).natDegree):=
   (natDegree_add_le _ _).trans (max_le_max natDegree_mul_le natDegree_mul_le)
-
 private theorem flip_id49 (s:KerD45Syzygy D) (i j:Fin 3) (z:K[X])
     (h:z^2=(D.gj i*D.gj j).derivative):z^2*s.R=delta s*flip49 D i j:=by
   have g:(D.gj i*s.R).derivative=delta s*Mi D i:=syzygy_derivative s i
@@ -74,7 +67,6 @@ private theorem flip_id49 (s:KerD45Syzygy D) (i j:Fin 3) (z:K[X])
   rw [derivative_mul] at g t
   unfold flip49
   linear_combination D.gj j*g+D.gj i*t-D.gj i*D.gj j*s.R.derivative*CharTwo.two_eq_zero (R:=K[X])
-
 private theorem roof_det49 (f:Twin s):
     s.R.natDegree=0∨2*((delta s).natDegree+2*(highPlaneSites s).card+4*(off s).card+f.C0.natDegree)+
       2*s.R.natDegree≤2*(delta s).natDegree+
@@ -112,7 +104,6 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
     natDegree_mul (mul_ne_zero (delta_nonzero s) (pow_ne_zero _ (loc_nonzero _)))
     (pow_ne_zero _ (loc_nonzero _)),natDegree_mul (delta_nonzero s)
     (pow_ne_zero _ (loc_nonzero _)),natDegree_pow,natDegree_pow,loc_deg,loc_deg] at h
-
   have ls:=loc_sum s
   rw [low_card] at ls
   let J:=Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
@@ -149,7 +140,6 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
   unfold cost wY
   unfold L at v
   omega
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

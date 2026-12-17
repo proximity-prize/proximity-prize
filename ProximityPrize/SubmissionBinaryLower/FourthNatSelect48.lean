@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthNatCenter48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGClose47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -19,15 +18,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -41,10 +36,8 @@ theorem cp (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g):
   (joint_param47 hq win 1 0 S).congr fun z hz=>by
     rw [x.c z hz]
     exact (joint_special47 (x.d z hz) 0).1.symm
-
 def GCD (t h A:K[X]):Prop:=
   A∣t∧A∣h ∧ ∀b:K[X],b∣t→b∣h→b∣A
-
 theorem cohort (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
     {V:Finset K} (sub:V⊆S) (t:K[X]) (tn:t≠0) (large:t.natDegree*84< V.card):
     ∃U⊆V,V.card≤ U.card+t.natDegree*84 ∧ ∃A:K[X],A.Monic ∧ ∀z∈U,GCD t (f.c z) A:=by
@@ -55,21 +48,18 @@ theorem cohort (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   obtain ⟨ca,l⟩:=gc z hz
   exact ⟨normalize_dvd_iff.mpr at₁,normalize_dvd_iff.mpr ca,
     fun b bt bc=>dvd_normalize_iff.mpr (l b bt bc)⟩
-
 namespace GCD
 variable {t h A:K[X]} (f0:GCD t h A)
 include f0
 theorem dual {R:K[X]} (th:t∣R-h):GCD t R A:=by
   refine ⟨f0.1,(dvd_sub_left f0.2.1).mp (f0.1.trans th),?_⟩
   exact fun b bt br=>f0.2.2 b bt ((dvd_sub_right br).mp (bt.trans th))
-
 theorem vanish (x:L₀) (tx:zmap x t=0) (hx:zmap x h=0):zmap x A=0:=by
   have a:EuclideanDomain.gcd t h∣A:=f0.2.2 _ (EuclideanDomain.gcd_dvd_left _ _) (EuclideanDomain.gcd_dvd_right _ _)
   have e:EuclideanDomain.gcd t h=t*EuclideanDomain.gcdA t h+h*EuclideanDomain.gcdB t h:=
     EuclideanDomain.gcd_eq_gcd_ab _ _
   apply van_dvd _ a
   rw [e,map_add,map_mul,map_mul,tx,hx,zero_mul,zero_mul,zero_add]
-
 theorem split (unit:IsCoprime A h.derivative):
     ∃L:K[X],h=A*L∧IsCoprime t L:=by
   obtain ⟨L,eq⟩:=f0.2.1
@@ -83,5 +73,4 @@ theorem split (unit:IsCoprime A h.derivative):
 end GCD
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

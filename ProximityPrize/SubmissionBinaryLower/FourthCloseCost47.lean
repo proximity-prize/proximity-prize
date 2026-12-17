@@ -12,16 +12,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407NativeLabelAssembly BCHKSSubstitutionVanish
 open B6407HybridP64 (arklibBoundPowQ)
 namespace Pay47
-
 private theorem cost {q:ℕ} (hq:q=1∨q=2):
     max (q:ℚ) (arklibBoundPowQ q 1 q)≤((6200000*q:ℕ):ℚ):=by
   rcases hq with rfl|rfl <;>
     norm_num [max_le_iff,arklibBoundPowQ,B6401Params.N,B6401Params.wY,B6407HybridP64.A]
-
 private theorem ordinary47 {u₀ u₁:I→ K} {q:ℕ} {S:Finset K}
     {P:K→ K[X]} {Az:K→ Finset I} (hq:q=1∨q=2)
     (R D E:K[X]) (rn:R≠0)
@@ -59,7 +56,6 @@ private theorem ordinary47 {u₀ u₁:I→ K} {q:ℕ} {S:Finset K}
       ext k
       simp
     simp [triEval,specializeZ,Q,T,Polynomial.map_map,comp,fits z hz]
-
 theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁:I→ K} {q:ℕ} {S V:Finset K}
     {P:K→ K[X]} {Az:K→ Finset I} (hq:q=1∨q=2)
     (sub:V⊆S) (rate cap:ℕ) (hcap:rate+600000000000000000≤ cap) (loss:S.card≤ V.card+rate+30000000000000000)
@@ -92,11 +88,8 @@ theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁:I→ K} {q:ℕ} 
     have sz:Fintype.card (↥J)≤90000010000:=by simpa using size
     simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
     rcases hq with rfl|rfl <;> omega
-
 end Pay47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -113,16 +106,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
     (clean: ∀z∈S,N47.Clean g z)
     (rate:ℕ)
@@ -163,9 +153,6 @@ theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
   · intro z hz i
     rw [(d z hz).orders]
     exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
-
   · exact side.imp (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩) (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩)
-
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

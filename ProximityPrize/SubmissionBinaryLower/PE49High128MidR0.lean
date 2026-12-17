@@ -1,13 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 5000
 open Point39
-
 theorem Point39.validPE49High128MidR0:ValidED47 128 3 (dSpec47 3) ⟨33157,41004,26959,15481,74100,5621,75,146,0,0,89277,119037,32678,89310,176⟩:=by
   constructor
   · intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
@@ -16,7 +14,6 @@ theorem Point39.validPE49High128MidR0:ValidED47 128 3 (dSpec47 3) ⟨33157,41004
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:128≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -257,5 +254,4 @@ theorem Point39.validPE49High128MidR0:ValidED47 128 3 (dSpec47 3) ⟨33157,41004
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

@@ -15,34 +15,27 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 namespace Grove
 variable (x:K)
 section
-
 def shifted (x:K):K[X]→+*K[X]:=(taylorAlgHom x).toRingHom
-
 def move (x:K):FractionRing K[X]→+*FractionRing K[X]:=
   IsFractionRing.lift (g:=(φ).comp (shifted x)) (by
      intro a b h;exact (taylorEquiv x).injective ((IsFractionRing.injective K[X] E) h))
-
 omit [CharP K 2] in
 theorem move_map (a:K[X]):move x (φ a)=φ (taylor x a):=by
     unfold move
     exact IsFractionRing.lift_algebraMap (K:=FractionRing K[X]) (g:=(φ).comp (shifted x))
       (by intro a b h;exact (taylorEquiv x).injective ((IsFractionRing.injective K[X] E) h)) a
-
 omit [CharP K 2] in
 theorem hasse_taylor (A:K[X]) (k:ℕ):hasseDeriv k (taylor x A)=taylor x (hasseDeriv k A):=by
   apply Polynomial.ext
@@ -75,7 +68,6 @@ theorem move_d12 (y:E):
   rw [d.m2,N.map2,N.map1,N.map2] at h4
   simp only [hasse_taylor] at h4
   exact mul_left_cancel₀ n' (add_right_cancel (add_right_cancel (h3.trans h4.symm)))
-
 theorem high_power {g:K[X]} {n:ℕ} (h:high n (move x (φ g))):
      (X-C x)^n∣g:=by
    rw [move_map] at h
@@ -84,7 +76,6 @@ theorem high_power {g:K[X]} {n:ℕ} (h:high n (move x (φ g))):
    have e':b*taylor x g=X^n*a:=IsFractionRing.injective _ _ e
    have c:IsCoprime X b:=irreducible_X.coprime_iff_not_dvd.mpr (by rw [X_dvd_iff,coeff_zero_eq_eval_zero];exact bn)
    exact (B6407Prefix.taylor_power_dvd _ _ _).mp (c.pow_left.dvd_of_dvd_mul_left ⟨a,e'⟩)
-
 theorem high_dvd [IsAlgClosed K] {T g:K[X]} (tn:T≠0)
     (h:∀x:K,T.eval x=0→ high (2*rootMultiplicity x T) (move x (φ g))):
     T^2∣g:=by
@@ -97,7 +88,6 @@ theorem high_dvd [IsAlgClosed K] {T g:K[X]} (tn:T≠0)
    by_cases z:T.eval a=0
    · rw [←two_mul,le_rootMultiplicity_iff gn];exact high_power _ (h a z)
    · rw [rootMultiplicity_eq_zero z];simp
-
 open Move51
 theorem contact_of_high [IsAlgClosed K] {r b T G:K[X]} {mr mb:ℕ} {v:FractionRing K[X]}
     (tn:T≠0) (cop:IsCoprime T r)
@@ -110,14 +100,10 @@ theorem contact_of_high [IsAlgClosed K] {r b T G:K[X]} {mr mb:ℕ} {v:FractionRi
    intro x hx
    rw [map_mul,map_pow,eq,map_mul,←map_pow,move_map]
    simpa only [zero_add] using (high.basic (taylor x (b^(2*mb)))).mul (hh x hx)
-
-#print axioms contact_of_high
-#print axioms move_d12
 end
 section
 local notation "V("y")" => eval₂RingHom φ y
 local notation "χ" => shifted x
-
 omit [CharP K 2] in
 theorem move_eval (y:E) (A:BiPoly K):
     move x (V(y) A)=V(move x y) (A.map χ):=by
@@ -127,24 +113,20 @@ theorem move_eval (y:E) (A:BiPoly K):
       rw [←C_mul_X_pow_eq_monomial,map_mul,map_pow,evC,evX,map_mul,map_pow,move_map,
           Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,map_mul,map_pow,evC,evX]
       rfl
-
 omit [CharP K 2] in
 theorem moveDx (A:BiPoly K):(dXBi A).map χ=dXBi (A.map χ):=by
    apply Polynomial.ext
    intro i
    rw [coeff_map,coeff_dXBi,coeff_dXBi,coeff_map]
    exact (taylor_derivative _ _).symm.symm
-
 omit [CharP K 2] in
 theorem moveHxx (A:BiPoly K):(Hxx51 A).map χ=Hxx51 (A.map χ):=by
    apply Polynomial.ext
    intro i
    rw [coeff_map,coeff_Hxx51,coeff_Hxx51,coeff_map]
    exact (hasse_taylor x _ _).symm
-
 def mShift (h f:BiPoly K):=f+X*dXBi h
 def vShift (h f A:BiPoly K):=J51 h f A+(dXBi h)^2*A
-
 omit [CharP K 2] in
 theorem moveR_poly (h f:BiPoly K):
     (R51 h f).map χ =
@@ -152,7 +134,6 @@ theorem moveR_poly (h f:BiPoly K):
    have e:χ X=X+C x:=taylor_X _
    simp only [R51,mShift,Polynomial.map_mul,Polynomial.map_add,map_C,map_X,e,map_add,moveDx]
    ring
-
 theorem moveS_poly (h f:BiPoly K):
     (S51 h f).map χ =
     S51 (h.map χ) (f.map χ)+vShift (h.map χ) (f.map χ)
@@ -162,39 +143,32 @@ theorem moveS_poly (h f:BiPoly K):
         moveDx,moveHxx,←derivative_map,←hasseDeriv_map]
   rw [a,moveR_poly]
   simp only [vShift,S51,jadd,mul_add];ring
-
 theorem moveR (h f:BiPoly K) (y:E):
     move x (V(y) (R51 h f))=V(move x y) (R51 (h.map χ) (f.map χ))+
       V(move x y) (C (C x)*mShift (h.map χ) (f.map χ)):=by
    rw [move_eval,moveR_poly,map_add]
-
 include N in
 theorem moveValue (h f:BiPoly K) (y:E):
     move x (value51 h f d y)=value51 (h.map χ) (f.map χ) d (move x y)+
       V(move x y) (vShift (h.map χ) (f.map χ)
        (C (C x)*mShift (h.map χ) (f.map χ))):=by
    simp only [value51,«Z»,map_add,map_mul,map_pow,(move_d12 N x y).2,move_eval,moveS_poly,add_assoc]
-
 theorem movePlane {h f:BiPoly K} (p:Plane51 h f):Plane51 (h.map χ) (f.map χ):=by
    constructor
    · rw [derivative_map,p.hy,Polynomial.map_zero]
    · rw [←moveDx,p.fx,Polynomial.map_zero]
    · rw [derivative_map,p.fy,moveDx]
-
 theorem m_clean {h f:BiPoly K} (p:Plane51 h f):
    dXBi (C (C x)*mShift h f)=0∧(C (C x)*mShift h f).derivative=0:=by
    have q:(dXBi h).derivative=0:=by rw [←dxy,p.hy,dxzero]
    simp only [mShift,dXBi_mul,dXBi_add,dxC,dxX,p.fx,dx2,derivative_mul,derivative_add,
       derivative_C,p.fy,derivative_X,q,map_zero,mul_zero,zero_mul,add_zero,zero_add,one_mul,
       CharTwo.add_self_eq_zero,and_self]
-
 theorem v_clean {A:BiPoly K} (h f:BiPoly K) (hp:dXBi A=0∧A.derivative=0):
     dXBi (vShift h f A)=0∧(vShift h f A).derivative=0:=by
   simp only [vShift,J51,hp.2,dxzero,mul_zero,add_zero]
   simp only [dXBi_add,derivative_add,dXBi_mul,derivative_mul,sqdx,sqdy,xx_dx,xx_dy,yy_dx,hcomm,
      hp.1,hp.2,xx_zero,map_zero,zero_mul,mul_zero,add_zero,and_self]
-#print axioms moveR
-#print axioms moveValue
 end
 end Grove
 end Sections51
@@ -211,16 +185,13 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 namespace Move51
@@ -244,18 +215,13 @@ theorem Travel51.extend51 (u:Travel51 d h f r m b y D ws R W):
    · simpa only [map_mul,map_add,liftRat_map] using congrArg (σ) u.ae
    · simpa only [map_mul,map_pow,liftRat_map,liftRat_eval,mapR] using congrArg (σ) u.er
    · simpa only [map_mul,map_pow,liftRat_map,liftRat_value N NL] using congrArg (σ) u.gw
-
 open Grove
 namespace Layout
-
 def highAt (T:K[X]) (v:E):= ∀x:K,T.eval x=0→ high (2*rootMultiplicity x T) (move x v)
-
 def impact (q:Layout) (h f:BiPoly K) (r m T₀ T₁ T₂:K[X]) (y z:E) (a:q.space K):=
   let F:=q.family h f r m
   highAt T₀ (F.out y z a)∧highAt T₁ (F.one y z a)∧highAt T₂ (F.two y z a)
-
 variable {q:Layout} {T₀ T₁ T₂:K[X]}
-
 theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
     (n₀:T₀≠0) (n₁:T₁≠0) (n₂:T₂≠0)
     (c₀:IsCoprime T₀ r) (c₁:IsCoprime T₁ r) (c₂:IsCoprime T₂ r) (a:q.space K)
@@ -265,7 +231,6 @@ theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
    obtain ⟨J,_,ej⟩:=q.one tt a
    obtain ⟨S,_,es⟩:=q.two tt a
    exact ⟨contact_of_high n₀ c₀ eg hig.1,contact_of_high n₁ c₁ ej hig.2.1,contact_of_high n₂ c₂ es hig.2.2⟩
-
 theorem clip {k j:ℕ} (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
     (rn:r≠0) (bn:b≠0)
     (n₀:T₀≠0) (n₁:T₁≠0) (n₂:T₂≠0)
@@ -281,7 +246,6 @@ theorem clip {k j:ℕ} (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
    exact ⟨fun a=>(q.out tt a.val).vanish rn bn n₀ p₀ (ok _ a.property).1,
       Bounded.pay (fun a:U=>q.one tt a.val) rn bn n₁ (by omega) (fun a=>(ok _ a.property).2.1),
       Bounded.pay (fun a:U=>q.two tt a.val) rn bn n₂ p₂ (fun a=>(ok _ a.property).2.2)⟩
-
 include N NL in
 theorem clip_over [IsAlgClosed L] {k j:ℕ} (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
     (rn:r≠0) (bn:b≠0)
@@ -305,11 +269,9 @@ theorem clip_over [IsAlgClosed L] {k j:ℕ} (tt:Travel51 d h f r m b y q.D q.ws 
    rw [liftRat_value N NL]
    exact constrain tl (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
        (Polynomial.map_ne_zero n₂) (c₀.map μ) (c₁.map μ) (c₂.map μ) a (ok a ha)
-#print axioms clip_over
 end Layout
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -323,16 +285,13 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 namespace Move51
@@ -346,7 +305,6 @@ local notation "φ("y")" => eval₂RingHom (algebraMap K[X] E) y
 local notation "ψ("y")" => eval₂RingHom (algebraMap L[X] EL) y
 local notation "σ" => liftRat K L
 variable [CharP L 2]
-
 omit [CharP K 2] [CharP L 2] in
 theorem liftFixed [IsGalois K L] (P:L[X])
     (fixed:∀s:L≃ₐ[K]L,P.map s.toRingEquiv.toRingHom=P):
@@ -359,19 +317,15 @@ theorem liftFixed [IsGalois K L] (P:L[X])
    have e:=congrArg (fun q:L[X]=>q.coeff i) (fixed s)
    rw [coeff_map] at e
    exact e
-
 def makeLoc (V:Finset L) (w:L→ℕ):L[X]:= ∏x∈V,(X-C x)^w x
-
 omit [CharP L 2] in
 theorem loc_nonzero (V:Finset L) (w:L→ℕ):makeLoc V w≠0:=
   Finset.prod_ne_zero_iff.mpr (fun x _=> pow_ne_zero _ (X_sub_C_ne_zero x))
-
 omit [CharP L 2] in
 theorem loc_deg (V:Finset L) (w:L→ℕ):
     (makeLoc V w).natDegree=∑x∈V,w x:=by
    rw [makeLoc,natDegree_prod V (fun x=>(X-C x)^w x) (fun x _=>pow_ne_zero _ (X_sub_C_ne_zero x))]
    simp only [natDegree_pow,natDegree_X_sub_C,mul_one]
-
 omit [CharP L 2] in
 theorem loc_order (V:Finset L) (w:L→ℕ) (x:L):
     rootMultiplicity x (makeLoc V w)=if x∈V then w x else 0:=by
@@ -386,7 +340,6 @@ theorem loc_order (V:Finset L) (w:L→ℕ) (x:L):
      · have z:¬IsRoot ((X-C a)^w a) x:=by
          rw [IsRoot,eval_pow,eval_sub,eval_X,eval_C];exact pow_ne_zero _ (sub_ne_zero.mpr ne)
        rw [rootMultiplicity_eq_zero z,zero_add];simp [ne]
-
 omit [CharP K 2] [CharP L 2] in
 theorem loc_fixed (V:Finset L) (w:L→ℕ)
     (inv:∀s:L≃ₐ[K]L,∀x∈V,s x∈V∧w (s x)=w x)
@@ -402,7 +355,6 @@ theorem loc_fixed (V:Finset L) (w:L→ℕ)
    · intro x hx
      rw [(inv s x hx).2,Polynomial.map_pow,Polynomial.map_sub,map_X,map_C]
      rfl
-
 omit [CharP K 2] [CharP L 2] in
 theorem locator [IsGalois K L] (V:Finset L) (w:L→ℕ)
     (inv:∀s:L≃ₐ[K]L,∀x∈V,s x∈V∧w (s x)=w x):
@@ -413,7 +365,6 @@ theorem locator [IsGalois K L] (V:Finset L) (w:L→ℕ)
    · intro z;rw [z,Polynomial.map_zero] at eq
      exact loc_nonzero V w eq.symm
    · rw [←natDegree_map_eq_of_injective (ι).injective,eq,loc_deg]
-
 open Grove
 theorem toll [IsGalois K L] [IsAlgClosed L] (r:K[X]) (V:Finset L) (w:L→ℕ)
     (inv:∀s:L≃ₐ[K]L,∀x∈V,s x∈V∧w (s x)=w x)
@@ -436,10 +387,8 @@ theorem toll [IsGalois K L] [IsAlgClosed L] (r:K[X]) (V:Finset L) (w:L→ℕ)
      have ok:=sub x hx
      rw [coe_mapRingHom,am,if_pos ok]
      exact hz x ok
-#print axioms toll
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -453,16 +402,13 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 namespace Move51
@@ -476,26 +422,20 @@ local notation "φ("y")" => eval₂RingHom (algebraMap K[X] E) y
 local notation "ψ("y")" => eval₂RingHom (algebraMap L[X] EL) y
 local notation "σ" => liftRat K L
 variable [CharP L 2]
-
 open Grove
 structure Bill (K L:Type) [Field K] [Field L] [Algebra K L] where
   sites:Finset L
   mass:L→ℕ
   rate:L→ℕ
   invariant: ∀s:L≃ₐ[K]L,∀x∈sites,s x∈sites∧mass (s x)=mass x∧rate (s x)=rate x
-
 namespace Bill
 variable (b:Bill K L)
-
 def scale (i:ℕ) (x:L):=b.mass x - i*b.rate x
-
 def funded (r:K[X]) (S T:ℕ):=
   (∀x∈b.sites,(μ r).eval x≠0)∧S≤∑x∈b.sites,b.mass x ∧
   ∑x∈b.sites,b.rate x≤ T
-
 def enforces (i:ℕ) (z:EL):=
   ∀x∈b.sites,high (2*(b.scale i x)) (move x z)
-
 theorem realize [IsGalois K L] [IsAlgClosed L] {r:K[X]} {S T:ℕ}
     (fee:b.funded r S T) (i:ℕ):
     ∃A:K[X],A≠0∧IsCoprime A r∧S-i*T≤ A.natDegree ∧
@@ -514,12 +454,9 @@ theorem realize [IsGalois K L] [IsAlgClosed L] {r:K[X]} {S T:ℕ}
    intro x _
    unfold scale
    omega
-
 variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-
 def localOrders {q:Layout} (F:Four L (q.space L)) (U:Submodule L (q.space L)) (y z:EL):=
    ∀a∈U,b.enforces 0 (F.out y z a)∧b.enforces 1 (F.one y z a)∧b.enforces 2 (F.two y z a)
-
 include N NL in
 theorem pay [IsGalois K L] [IsAlgClosed L] {q:Layout} {h f:BiPoly K} {r m B:K[X]}
     {y:E} {k j S T:ℕ} (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
@@ -543,12 +480,9 @@ theorem pay [IsGalois K L] [IsAlgClosed L] {q:Layout} {h f:BiPoly K} {r m B:K[X]
    intro a ha
    have e:=ok a ha
    exact ⟨av _ e.1,bv _ e.2.1,cv _ e.2.2⟩
-
-#print axioms pay
 end Bill
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -562,40 +496,31 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 local notation "V("y")" => eval₂RingHom φ y
 namespace Move51
 open Grove
-
 structure Planting (L:Type) [Field L] (I J:Type) where
   rows:Finset J
   site:J→ L
   plot:J→ Garden L I
-
 namespace Planting
 variable {I J:Type} (P:Planting K I J)
-
 def cost:= ∑i∈P.rows,(P.plot i).cost
-
 def provides (h f:BiPoly K) (d:Hasse E) (y:E) (x:K) (m t:ℕ):=
    let h':=h.map (shifted x)
    let f':=f.map (shifted x)
    ∃i∈P.rows,P.site i=x∧(P.plot i).serves (R51 h' f') (move x y)
       (value51 h' f' d (move x y)) m t
-
 end Planting
-
 theorem root51 [IsAlgClosed K] (P:K[X]) (h:P.derivative=0): ∃Q,P=Q^2:=by
    have term: ∀n,∃Q:K[X],monomial n (P.coeff n)=Q^2:=by
      intro n
@@ -615,11 +540,8 @@ theorem root51 [IsAlgClosed K] (P:K[X]) (h:P.derivative=0): ∃Q,P=Q^2:=by
        obtain ⟨b,be⟩:=ih
        exact ⟨a+b,by rw [Finset.sum_insert hn,ae,be,CharTwo.add_sq]⟩
    simpa only [←as_sum_support] using all P.support
-
 namespace Layout
-
 variable (q:Layout) (r m:K[X]) (h f:BiPoly K) (x:K)
-
 def shiftedBox (q:Layout) (r m:K[X]) (x:K):Box K (q.space K):=fun j k=>{
   toFun:=fun u=>(q.pol r m j k u).map (shifted x)
   map_add':=by intro u v;rw [map_add,Polynomial.map_add]
@@ -628,14 +550,12 @@ def shiftedBox (q:Layout) (r m:K[X]) (x:K):Box K (q.space K):=fun j k=>{
     have e:shifted x (C a)=C a:=taylor_C _ _
     rw [map_smul,Move51.mulScalar,RingHom.id_apply,Move51.mulScalar,Polynomial.map_mul,map_C,e]
 }
-
 def WBox (h f:BiPoly K) (x:K):=
    C (C x)* mShift (h.map (shifted x)) (f.map (shifted x))
 def GBox (h f:BiPoly K) (x:K):=
    vShift (h.map (shifted x)) (f.map (shifted x)) (WBox h f x)
 def translated (q:Layout) (r m:K[X]) (h f:BiPoly K) (x:K):=
    center (q.shiftedBox r m x) (GBox h f x) (WBox h f x)
-
 theorem shiftedSmooth [IsAlgClosed K]:
     Grove.smooth (q.shiftedBox r m x):=by
    intro j k a
@@ -643,7 +563,6 @@ theorem shiftedSmooth [IsAlgClosed K]:
    exact ⟨A.map (shifted x),by
       change (q.pol r m j k a).map (shifted x)=_
       rw [e,Polynomial.map_pow]⟩
-
 theorem translatedSmooth [IsAlgClosed K] (p:Plane51 h f):
     Grove.smooth (q.translated r m h f x):=by
    have w:=m_clean x (movePlane x p)
@@ -651,7 +570,6 @@ theorem translatedSmooth [IsAlgClosed K] (p:Plane51 h f):
    apply (q.shiftedSmooth r m x).center
    · exact square_of_flat root51 _ g.2 g.1
    · exact square_of_flat root51 _ w.2 w.1
-
 theorem rowShift (a:q.space K) (y:E) (j:Fin 4):
    row (q.shiftedBox r m x) a (move x y) (move x (V(y) (R51 h f))) j =
        move x (V(y) (q.combined h f r m j a)):=by
@@ -659,7 +577,6 @@ theorem rowShift (a:q.space K) (y:E) (j:Fin 4):
           V(move x y) ((q.pol r m j 1 a).map (shifted x))*move x (V(y) (R51 h f)) =
           move x (V(y) (q.pol r m j 0 a+R51 h f*q.pol r m j 1 a))
    rw [map_add,map_mul,map_add,map_mul,←move_eval,←move_eval,mul_comm _ (move x _)]
-
 include N in
 theorem valsShift (a:q.space K) (y:E):
     let F:=q.family h f r m
@@ -685,12 +602,9 @@ theorem valsShift (a:q.space K) (y:E):
    simp only [rowShift,Four.out,Four.one,Four.two,family,F,map_add,map_mul,map_pow]
    funext i;fin_cases i <;> simp
    all_goals ring
-
 end Layout
-#print axioms Layout.valsShift
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -704,16 +618,13 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 local notation "V("y")" => eval₂RingHom φ y
@@ -722,7 +633,6 @@ open Grove
 namespace Planting
 variable {I J:Type} (P:Planting K I J)
 variable (q:Layout) (r m:K[X]) (h f:BiPoly K) (x:K)
-
 def collects (d:Hasse E) (i:J) (a:q.space K):=
    let x:=P.site i
    let h':=h.map (shifted x)
@@ -730,7 +640,6 @@ def collects (d:Hasse E) (i:J) (a:q.space K):=
    let R:=R51 h' f'
    ∀(y z:E) (m₀ t:ℕ),(P.plot i).serves R y z m₀ t →
       ∀j:Fin 3,high (2*(m₀-j.val*t)) (vals (q.translated r m h f x) a y (V(y) R) z j)
-
 theorem reserve [IsAlgClosed K] (p:Plane51 h f) (d:Hasse E):
     Budget K P.cost (fun a=>∀i∈P.rows,P.collects q r m h f d i a):=by
    apply Budget.all P.rows
@@ -738,7 +647,6 @@ theorem reserve [IsAlgClosed K] (p:Plane51 h f) (d:Hasse E):
    exact (P.plot i).reserve (q.translated r m h f (P.site i))
      (q.translatedSmooth r m h f (P.site i) p)
      (R51 (h.map (shifted (P.site i))) (f.map (shifted (P.site i))))
-
 include N in
 theorem yield51 (a:q.space K) (all:∀i∈P.rows,P.collects q r m h f d i a) (y:E)
     (M t:ℕ) (g:P.provides h f d y x M t):
@@ -756,14 +664,9 @@ theorem yield51 (a:q.space K) (all:∀i∈P.rows,P.collects q r m h f d i a) (y:
    have C:=e 2
    norm_num at A B C
    exact ⟨A,B,C⟩
-
 end Planting
-#print axioms Planting.reserve
-#print axioms Planting.yield51
-
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -777,16 +680,13 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 local notation (priority := high) "X" => Polynomial.X
 local notation "V("y")" => eval₂RingHom φ y
@@ -801,16 +701,12 @@ local notation "EL" => FractionRing L[X]
 local notation "σ" => liftRat K L
 variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 variable {I J:Type}
-
 namespace Planting
 variable (P:Planting L I J)
-
 def provided (h f:BiPoly K) (r:K[X]) (dL:Hasse EL) (y:E) (S T:ℕ):=
    ∃b:Bill K L,b.funded r S T ∧
      ∀x∈b.sites,P.provides (h.map μ) (f.map μ) dL (σ y) x (b.mass x) (b.rate x)
-
 variable [IsAlgClosed L] [IsGalois K L]
-
 include N NL in
 theorem genericPay {q:Layout} {h f:BiPoly K} {r m B:K[X]} {y:E} {k j S T:ℕ}
     (tt:Travel51 d h f r m B y q.D q.ws q.R q.W) (rn:r≠0) (bn:B≠0)
@@ -834,10 +730,8 @@ theorem genericPay {q:Layout} {h f:BiPoly K} {r m B:K[X]} {y:E} {k j S T:ℕ}
    · intro x hx;simpa only [Bill.scale,one_mul] using (e x hx).2.1
    · exact fun x hx=>(e x hx).2.2
 end Planting
-#print axioms Planting.genericPay
 end Move51
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end

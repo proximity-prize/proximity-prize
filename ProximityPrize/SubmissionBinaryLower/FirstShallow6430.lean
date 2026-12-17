@@ -2,17 +2,14 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 import ProximityPrize.SubmissionBinaryLower.FlatProjection6430
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6500
 section NativeGlobal311
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -22,17 +19,12 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p ≠ 0) : planeMap p ≠ 0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom ≠ 0 := nz _ (fun z => by
   have h := locator_degree
   rw [z, natDegree_zero] at h
   omega)
-
-/-- The sole zero-loss exceptions in the stronger discriminant estimate are
-excluded by the main polar equation and the shifted companion, respectively. -/
 theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0) (r : K[X])
@@ -140,7 +132,6 @@ theorem first_shallow {D : KerD45Data} {s : KerD45Syzygy D}
     have final := general_ord_add_lower x (cmp ▸ un) (Or.inr oo1) (Or.inr oo2)
     rw [←cmp] at final
     clear * - lu final; omega
-
 theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0) (r : K[X])
@@ -210,6 +201,5 @@ theorem first_order_one46 {D : KerD45Data} {s : KerD45Syzygy D}
   have wr : 0 ≤ ord x w := one_regular39 A qn r p2 q2 r2 Rn x b eq k2
   clear * - k2 eq zc oo ordPol wr
   omega
-
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

@@ -17,19 +17,14 @@ open Point39
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem chargeV (P:Point39.Weight) (h:P.S=0) (V S H G L z K r w e c χ v i bc J:ℤ):
     P.score K r w G e c L χ (H*V) z v i bc J (H*S) =
     P.localPrice K r w G e c L χ (H*V) z v i bc J:=by
   simp [Weight.score,Weight.localPrice,h]
-
 namespace Point39
-
 def Retained43 (t:Window) (d:FifthJet.Branch) (_k:FifthJet.Trial):Prop:=
   d≠.z∧t=.h16
-
 def selected43 (_t:Window):Method:= .simple
-
 theorem ready43 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     (ret:Retained43 t d k):Ready t d (selected43 t) k:=by
   obtain ⟨nz,low⟩:=ret
@@ -46,9 +41,7 @@ theorem ready43 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
       exact ⟨V,chargeV (table .h16 .d .simple) rfl V S H G L z,
         fun _ h _=> dInfo h pole⟩
     · exact (nz rfl).elim
-
 end Point39
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -57,7 +50,6 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 14000000
 set_option maxRecDepth 8000
-
 structure PriceBook43:Prop where
   P4432PsiMid:Valid43 32 psiSpec ⟨5772,6587,3440,3765,8489,519,444,0,0,0,14758,32365,16178,15294,333⟩
   P4432PsiBig:Valid43 32 psiSpec ⟨11336,13377,6865,6688,24700,147,569,108,0,0,29516,64726,32357,0,683⟩
@@ -83,7 +75,6 @@ structure PriceBook43:Prop where
   P44512AuxOne:Valid43 (-512) auxSpec ⟨327564,413449,108096,312033,741000,193971,19819,0,0,93108,885495,1941432,970710,1032165,15518⟩
   P44512AuxBig:Valid43 0 auxSpec ⟨90680,82231,31038,66521,172900,26095,4864,4377,0,13578,206615,453008,226499,0,2263⟩
   P441024AuxOne:Valid43 1024 auxSpec ⟨108936,138087,36166,103732,247000,64756,6510,0,0,31086,295165,647162,323570,348921,5181⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
@@ -93,7 +84,6 @@ set_option Elab.async false
 set_option maxHeartbeats 11500000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validG4532Mid:Valid45 32 gSpec45 ⟨54350,69211,33744,39658,123500,6658,5220,0,0,0,147582,323630,161785,245980,2091⟩:=by
   constructor
@@ -104,7 +94,6 @@ theorem Point39.validG4532Mid:Valid45 32 gSpec45 ⟨54350,69211,33744,39658,1235
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -333,7 +322,6 @@ theorem Point39.validG4532Mid:Valid45 32 gSpec45 ⟨54350,69211,33744,39658,1235
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG4564Mid:Valid45 64 gSpec45 ⟨10541,14190,7127,7063,17266,912,662,0,0,0,49400,50428,32357,24314,493⟩:=by
@@ -345,7 +333,6 @@ theorem Point39.validG4564Mid:Valid45 64 gSpec45 ⟨10541,14190,7127,7063,17266,
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -571,7 +558,6 @@ theorem Point39.validG4564Mid:Valid45 64 gSpec45 ⟨10541,14190,7127,7063,17266,
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG4564Big:Valid45 64 gSpec45 ⟨10445,14316,6811,6974,24700,412,656,0,0,0,49400,50458,32357,0,488⟩:=by
@@ -583,7 +569,6 @@ theorem Point39.validG4564Big:Valid45 64 gSpec45 ⟨10445,14316,6811,6974,24700,
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -807,7 +792,6 @@ theorem Point39.validG4564Big:Valid45 64 gSpec45 ⟨10445,14316,6811,6974,24700,
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

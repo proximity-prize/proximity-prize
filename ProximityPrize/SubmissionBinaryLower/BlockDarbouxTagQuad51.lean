@@ -21,9 +21,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
@@ -36,7 +34,6 @@ noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
 variable {d:Hasse RatK} (N:Native (F:=K) d)
-
 include N in
 theorem ratio51 (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
     (φ b)^2*d.d1 y=φ (a.derivative*b+a*b.derivative) ∧
@@ -52,13 +49,11 @@ theorem ratio51 (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
   · linear_combination -(φ b)^2*d2+φ b*φ b.derivative*d1-
       ((φ b)^2*y*φ (hasseDeriv 2 b)+φ b*φ a.derivative*φ b.derivative)*
         CharTwo.two_eq_zero (R:=RatK)
-
 theorem hom51 (D:KerD45Data) (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
     φ (liftH D a b)=φ b^4*E(y) D.f1∧φ (liftF D a b)=φ b^5*E(y) D.f0:=by
   rw [nativeQuintic51,nativeQuartic51,quartic_dx]
   simp only [Darboux51.quartic,liftH,liftF,map_add,map_mul,map_pow,evC,evX,eq]
   constructor <;> ring
-
 include N in
 theorem homogeneousD51 (D:KerD45Data) {a b:K[X]} (bn:b≠0) (y:RatK)
     (eq:φ a=φ b*y) (z:liftC D a b=0):
@@ -69,14 +64,11 @@ theorem homogeneousD51 (D:KerD45Data) {a b:K[X]} (bn:b≠0) (y:RatK)
   have f:=congrArg φ z
   rw [liftC,map_add,map_mul,map_mul,eh,ef,←(ratio51 N a b y eq).1,map_zero] at f
   linear_combination f-(φ b^6*E(y) D.f1*d.d1 y)*CharTwo.two_eq_zero (R:=RatK)
-
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 theorem tagEq51 {y:K} (hy:y∈u.V):φ (u.numer y)=φ (u.denom y)*u.tag47 y:=by
   have hn:φ (u.denom y)≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] RatK)).mpr (u.dn hy)
   rw [tag47,mul_div_cancel₀ _ hn]
-
 include N in
 theorem tagD51 (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
     let D:=(x.d u.z u.hz.mem).D
@@ -84,9 +76,7 @@ theorem tagD51 (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
   have e:=u.imagecon x hy
   rw [x.cform p u.z u.hz.mem] at e
   exact homogeneousD51 N _ (u.dn hy) (u.tag47 y) (u.tagEq51 hy) e
-
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -109,9 +99,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
@@ -124,12 +112,9 @@ noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
 variable {d:Hasse RatK} (N:Native (F:=K) d)
-
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -1,29 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.EvenMotion49
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend (algebraMap K L)
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 open AstraLog6430
-
 theorem sweep49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     {bc c P db dt A0 A1 V D0 U F W AA C0 JT Q ρ:ℤ}
     (pr:TerminalPointRows kind n)
@@ -59,5 +53,4 @@ theorem sweep49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have aa:=mul_le_mul_of_nonneg_left (show n.leading-4*d+2*(d%2)-(n.leading-4*d+2*(d%2))%2≤ n.leading-n.leading%2 by
     have:=h.pos;omega) hAA
   linarith only [z,ss,aa]
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

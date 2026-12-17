@@ -5,13 +5,11 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Measure
 variable (m:Measure L) (θ:Ext L)
 def depth (m:Measure L) (θ:Ext L):ℝ:=if θ=0 then 1 else min 1 (m.dist 0 θ)
@@ -53,7 +51,6 @@ lemma depth_price {n:ℕ} (p:BiPoly L) (h:OrdinaryOrder p n) (v:0< m.depth θ):
   have c:=mul_le_mul_of_nonneg_left (m.depth_hi θ) (show (0:ℝ)≤(n-j:ℕ) by positivity)
   linarith
 end Measure
-
 variable {g:Curve L} {m:Measure L} {B n:ℕ}
 namespace Factors
 variable (f:Factors g m)
@@ -76,7 +73,6 @@ theorem h_shadow [Infinite L] (hn:g.h≠0) (h:OrdinaryOrder g.h n):
   have t:=m.dist_symm hp (f.θ i) (by rwa [map_zero,zero_add])
   rw [Nat.cast_one,min_eq_right hi] at t
   exact t
-
 theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
     5*(n*m.depth (f.θ i))≤4*f.F i+5:=by
   by_cases z:0< m.depth (f.θ i)
@@ -89,6 +85,5 @@ theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
   rw [e,mul_zero,mul_zero]
   linarith [f.F_nn i]
 end Factors
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end

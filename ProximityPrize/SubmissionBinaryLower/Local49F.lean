@@ -7,7 +7,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 private theorem low49F (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤ e ∧ e≤1)
     (hy : 0≤ y ∧ y≤1) (hm : 0≤ m) (hn : 0≤ H)
     (kk : m-2*i≤ k) (even : (k+2*a)%4=0)
@@ -25,7 +24,6 @@ private theorem low49F (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤ e ∧ e≤1)
     omega
   have hh : a≤4*d+i := by clear * - fee hy tt;omega
   clear * - ba b1 aa hh hn mz;omega
-
 private theorem medium49F (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤ e ∧ e≤1)
     (hy : 0≤ y ∧ y≤1) (hm : 0≤ m) (hn : 0≤ H)
     (kk : m-2*i≤ k) (even : (k+2*a)%4=0)
@@ -40,7 +38,6 @@ private theorem medium49F (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i
   have eq : d=0 ∧ a%2=1 ∧ i=0 ∧ H=0 ∧ k=m := by clear * - cap kk hi hn dn;omega
   have km : m=2 ∧ a=3 := by clear * - eq kk even ba fee hy hm ha zr rl;omega
   clear * - eq km angle ba zr rl;omega
-
 private theorem upper49F (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤ e ∧ e≤1)
     (hy : 0≤ y ∧ y≤1) (hm : 0≤ m) (hn : 0≤ H)
     (kk : m-2*i≤ k) (even : (k+2*a)%4=0)
@@ -62,7 +59,6 @@ private theorem upper49F (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i�
     have mm : 2≤ m := by clear * - hm eq1 even;omega
     have := pe (by omega) (by omega)
     clear * - this eq1 even;omega
-
 theorem row49F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -112,7 +108,6 @@ theorem row49F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     by_cases hz : 0< Z
     · exact h4 hz
     · clear * - hz hp hy ha hi;omega
-
   by_contra! bad
   have ba : 9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H < 0 := by
     clear * - bad rel; omega
@@ -145,5 +140,4 @@ theorem row49F (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       clear * - this yy;split at this <;> omega
     clear * - eg hi hy ho hθ g0 q
     by_cases ee : e=1 <;> by_cases yy : y=1 <;> omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

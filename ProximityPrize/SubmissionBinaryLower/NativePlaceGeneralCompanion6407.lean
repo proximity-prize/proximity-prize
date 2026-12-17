@@ -1,36 +1,26 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareContacts6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
 open B6407TerminalResultant B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 noncomputable def nativeDifferentiatedProduct (D:KerD45Data) (q:K[X]):E:=
   rationalDerivative (planeMap q*rationalOdd (nativeBetaCoefficient D))
-
 noncomputable def nativeShiftedQuotient {D:KerD45Data} (S:KerD45Syzygy D) (q r:K[X]):E:=
   (planeMap r+planeMap q*(planeValue S)^2)/(planeMap Ndom)^2
-
 noncomputable def nativeDeterminantValue (p q r:K[X]):E:=
   ((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun e=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-
 private theorem mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_determinant_nonzero {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -45,13 +35,11 @@ theorem native_determinant_nonzero {D:KerD45Data} (S:KerD45Syzygy D)
   simp only [h,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at z
   exact mul_ne_zero (pow_ne_zero 2 (nz _ (mt (comp_X_sq_eq_zero_iff _).mp S.hp)))
     (nz _ (mt (comp_X_sq_eq_zero_iff _).mp S.Q2_ne_zero)) z.symm
-
 private theorem fifth_derivative {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
     (M:FractionRing F[X]):
     rationalDerivative (M^5)=M^4*rationalDerivative M:=by
   rw [show (5:ℕ)=4+1 by decide,pow_add,pow_one,rationalDerivative_mul,
     rationalDerivative_fourth,zero_mul,zero_add]
-
 private theorem rational_quartic_companion {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
     (a b c M f O lam q r v R T:FractionRing F[X])
     (ab:a*b=M*f) (Mf:rationalDerivative f=O^2)
@@ -85,9 +73,6 @@ private theorem rational_quartic_companion {F:Type*} [Field F] [CharP F 2] [Perf
     ring
   exact (sq_eq_sq_iff_eq_or_eq_neg.mp (e₁.symm.trans e₂)).elim id
     (fun h=> h.trans (CharTwo.neg_eq _))
-
-/-- The general companion, determinant, and derivative identities in the
-actual fraction field. This uses the given fourth form and true Wronskians. -/
 theorem native_general_companion {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -154,7 +139,6 @@ theorem native_general_companion {D:KerD45Data} (S:KerD45Syzygy D)
     rw [←mul_pow,rationalDerivative_square]
   rw [rhs,rationalDerivative_add,rationalDerivative_add,h₁,h₂,zero_add,add_zero,
     rationalDerivative_mul,rationalDerivative_square,mul_zero,add_zero]
-
 theorem native_shifted_main_polar_relation {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -174,5 +158,4 @@ theorem native_shifted_main_polar_relation {D:KerD45Data} (S:KerD45Syzygy D)
   change nativeDeterminantValue p q r=b+qM*rationalOdd (nativeBetaCoefficient D)*R^2+qM^2*T^2 at k
   rw [bQ,k]
   linear_combination -b*CharTwo.two_eq_zero (R:=E)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

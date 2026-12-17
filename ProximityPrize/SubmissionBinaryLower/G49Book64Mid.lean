@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
+import ProximityPrize.SubmissionBinaryLower.G51Charge
+import ProximityPrize.SubmissionBinaryLower.G51LocalG
 import ProximityPrize.SubmissionBinaryLower.G49Envelope
 import ProximityPrize.SubmissionBinaryLower.FourthJetPrice49
 import ProximityPrize.SubmissionBinaryLower.GroupOfG45128Mid
@@ -5,67 +8,76 @@ import ProximityPrize.SubmissionBinaryLower.G4864MidK3
 import ProximityPrize.SubmissionBinaryLower.G4964MidK4
 import ProximityPrize.SubmissionBinaryLower.Net4964MidK0
 import ProximityPrize.SubmissionBinaryLower.BlockG50128MidU0
-import ProximityPrize.SubmissionBinaryLower.BlockG50128MidU0
 
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option Elab.async false
+open ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 set_option autoImplicit false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 7500000
 set_option maxRecDepth 5200
 
-theorem branchNet4964Mid {db dt back H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S:ℤ}
-    (hk:2*K=degK)
-    (hc:4*c≤4*zDen+degY)
+theorem branchNet4964Mid {db dt bk H dR zD dK dU dY nl no nt K c Λ xT V low jt S:ℤ}
+    (caps:B6444Jet.Caps46 H zD dY jt) (hx:4*xT≤8*zD+dY)
+    (hk:2*K=dK)
+    (hc:4*c≤4*zD+dY)
     (hl:Λ ≤ -H)
-    (hi:low≤nLow)
-    (hs41:4*S≤21*(8*zDen+(degY-4*zDen))+12*max 0 (8*zDen+2*degK-4*degU-4*degR))
-    (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
-      Valid49 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back)
-    (minY:4*zDen+2*H≤ degY)
-    (hh:H=64) (b1:degY≤8576) (cm:3*joint≤8448+degY):
-    GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree:=by
-  have paid0:=all 64 ⟨10541,14190,7127,7063,17266,912,662,0,0,0,49400,50428,32357,24314,493⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG4564Mid.fee49
-  simp only [Weight.score] at paid0
-  have paid1:=all 64 ⟨108515,138516,69676,72641,172322,9018,6644,0,0,0,297174,551762,252416,241147,5121⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG4864MidK3.fee49
-  simp only [Weight.score] at paid1
-  have paid2:=all 64 ⟨10537,14172,7123,7078,17265,912,662,0,0,0,29760,18028,-7696,24309,493⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG4964MidK4.fee49
-  simp only [Weight.score] at paid2
-  have paid3:=all 64 ⟨10486,14217,6791,7491,17965,909,693,0,0,0,29724,54243,23424,25391,525⟩ 117 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validNet4964MidK0
-  simp only [Weight.score] at paid3
-  have paid4:=all 64 ⟨104607,142396,67796,75069,180130,9085,6940,0,0,0,297154,489762,264192,254729,5257⟩ 1237 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG5064MidU0
-  simp only [Weight.score] at paid4
-  have paid5:=all 64 ⟨1059,1442,676,737,1806,91,70,0,0,0,2972,4528,2076,2556,53⟩ 14 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG5064MidU1
-  simp only [Weight.score] at paid5
-  have level:64≤ H:=by clear * - hh;omega
-  have b0:4*zDen+128≤ degY:=by linarith only [minY,level]
-  rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
+    (hi:low≤nl)
+    (hs41:4*S≤21*(8*zD+(dY-4*zD))+12*max 0 (8*zD+2*dK-4*dU-4*dR))
+    (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zD=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
+      Valid49 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (dU-db-dt) (524288+zD-dR+db) (524288+zD) dY c Λ xT V zD nt low no jt S+Q*bk)
+    (minY:4*zD+2*H≤ dY)
+    (hh:H=64) (b1:dY≤8576) (cm:3*jt≤8448+dY):
+    GrowsMove49 db dt bk dR zD dK dU dY nl no nt ∧ Charge51 db dt bk dR zD dK dU dY nl no nt:=by
+  have p0:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validG4564Mid.fee49
+  simp only [Weight.score] at p0
+  have p1:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validG4864MidK3.fee49
+  simp only [Weight.score] at p1
+  have p2:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validG4964MidK4.fee49
+  simp only [Weight.score] at p2
+  have p3:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validNet4964MidK0
+  simp only [Weight.score] at p3
+  have p4:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validG5064MidU0
+  simp only [Weight.score] at p4
+  have p5:=all 64 _ _ (by decide) (by simpa [Range43] using hh) (fun h=> by omega) (by rfl) (by decide) validG5064MidU1
+  simp only [Weight.score] at p5
+  have lv:64≤ H:=by clear * - hh;omega
+  have b0:4*zD+128≤ dY:=by linarith only [minY,lv]
+  have z12:=all 64 _ _ (by decide) (by norm_num [Range43];omega) (fun h=>by omega) (by rfl) (by decide) validRate51_12
+  simp only [Weight.score] at z12
+  rcases le_total (8*zD+2*dK-4*dU-4*dR) 0 with cut|cut
   · rw [max_eq_left cut] at hs41
-    have q0:88454650368+35100*zDen+76141*degY+592800*nThree+388284*nOne≤63246*(degK-4*db-2*dt)+170280*(degU-db-dt)+85524*(degR-db)+605136*nLow:=by
-      linarith only [hk,hc,hl,hi,paid0,hs41,level,cm]
-    have q1:887237406720+309096*zDen+753599*degY+3566088*nThree+3028992*nOne≤651090*(degK-4*db-2*dt)+1662192*(degU-db-dt)+836112*(degR-db)+6621144*nLow:=by
-      linarith only [hk,hc,hl,hi,paid1,hs41,level,cm]
-    have q2:29508008448+11744*zDen+25383*degY+119040*nThree-30784*nOne≤21074*(degK-4*db-2*dt)+56688*(degU-db-dt)+28492*(degR-db)+72112*nLow:=by
-      linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
-    have q3:44498547072+14088*zDen+39107*degY+178344*nThree+140544*nOne≤31458*(degK-4*db-2*dt)+85302*(degU-db-dt)+40746*(degR-db)+325458*nLow+702*back:=by
-      linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
-    have q4:445113194496+140298*zDen+392099*degY+1782924*nThree+1585152*nOne≤313821*(degK-4*db-2*dt)+854376*(degU-db-dt)+406776*(degR-db)+2938572*nLow+7422*back:=by
-      linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have q5:1467251456+418*zDen+1306*degY+5944*nThree+4152*nOne≤1059*(degK-4*db-2*dt)+2884*(degU-db-dt)+1352*(degR-db)+9056*nLow+28*back:=by
-      linarith only [hk,hc,hl,hi,paid5,hs41,level,cm]
-    exact .c3m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast q5)
+    have q0:88454650368+35100*zD+76141*dY+592800*nt+388284*no≤63246*(dK-4*db-2*dt)+170280*(dU-db-dt)+85524*(dR-db)+605136*nl:=by
+      linarith only [hk,hc,hl,hi,p0,hs41,lv,cm]
+    have q1:887237406720+309096*zD+753599*dY+3566088*nt+3028992*no≤651090*(dK-4*db-2*dt)+1662192*(dU-db-dt)+836112*(dR-db)+6621144*nl:=by
+      linarith only [hk,hc,hl,hi,p1,hs41,lv,cm]
+    have q2:29508008448+11744*zD+25383*dY+119040*nt-30784*no≤21074*(dK-4*db-2*dt)+56688*(dU-db-dt)+28492*(dR-db)+72112*nl:=by
+      linarith only [hk,hc,hl,hi,p2,hs41,lv,cm]
+    have q3:44498547072+14088*zD+39107*dY+178344*nt+140544*no≤31458*(dK-4*db-2*dt)+85302*(dU-db-dt)+40746*(dR-db)+325458*nl+702*bk:=by
+      linarith only [hk,hc,hl,hi,p3,hs41,lv,cm]
+    have q4:445113194496+140298*zD+392099*dY+1782924*nt+1585152*no≤313821*(dK-4*db-2*dt)+854376*(dU-db-dt)+406776*(dR-db)+2938572*nl+7422*bk:=by
+      linarith only [hk,hc,hl,hi,p4,hs41,lv,cm]
+    have q5:1467251456+418*zD+1306*dY+5944*nt+4152*no≤1059*(dK-4*db-2*dt)+2884*(dU-db-dt)+1352*(dR-db)+9056*nl+28*bk:=by
+      linarith only [hk,hc,hl,hi,p5,hs41,lv,cm]
+    refine ⟨.c3m0 (mod_cast b0) (mod_cast b1) (mod_cast cut) (mod_cast q0) (mod_cast q1) (mod_cast q2) (mod_cast q3) (mod_cast q4) (mod_cast q5),?_⟩
+    rcases le_total dY 9344 with small|big
+    · refine .c3m0p0 (m:=(jt:ℚ)) (mod_cast b0) (mod_cast b1) (mod_cast q0) (mod_cast q1) (mod_cast (show 0≤ -21139416576-118768*db-69760*dt+284*bk+19248*dR-6756*zD+14880*dK+40000*dU-61370*dY+94400*nl-33252*no-92600*nt+90448*jt by linarith only [hk,hc,hl,hx,hi,hs41,lv,z12])) (mod_cast (caps.level64G hh small))
+    · refine .c3m0p1 (mod_cast b1) (mod_cast big)
   · rw [max_eq_right cut] at hs41
-    have q0:88454650368-106884*zDen+76141*degY+592800*nThree+388284*nOne≤98742*(degK-4*db-2*dt)+99288*(degU-db-dt)+14532*(degR-db)+605136*nLow:=by
-      linarith only [hk,hc,hl,hi,paid0,hs41,level,cm]
-    have q1:887237406720-1165752*zDen+753599*degY+3566088*nThree+3028992*nOne≤1019802*(degK-4*db-2*dt)+924768*(degU-db-dt)+98688*(degR-db)+6621144*nLow:=by
-      linarith only [hk,hc,hl,hi,paid1,hs41,level,cm]
-    have q2:29508008448-35584*zDen+25383*degY+119040*nThree-30784*nOne≤32906*(degK-4*db-2*dt)+33024*(degU-db-dt)+4828*(degR-db)+72112*nLow:=by
-      linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
-    have q3:44498547072-61512*zDen+39107*degY+178344*nThree+140544*nOne≤50358*(degK-4*db-2*dt)+47502*(degU-db-dt)+2946*(degR-db)+325458*nLow+702*back:=by
-      linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
-    have q4:445113194496-616710*zDen+392099*degY+1782924*nThree+1585152*nOne≤503073*(degK-4*db-2*dt)+475872*(degU-db-dt)+28272*(degR-db)+2938572*nLow+7422*back:=by
-      linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have q5:1467251456-2126*zDen+1306*degY+5944*nThree+4152*nOne≤1695*(degK-4*db-2*dt)+1612*(degU-db-dt)+80*(degR-db)+9056*nLow+28*back:=by
-      linarith only [hk,hc,hl,hi,paid5,hs41,level,cm]
-    exact .c3m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast q5)
+    have q0:88454650368-106884*zD+76141*dY+592800*nt+388284*no≤98742*(dK-4*db-2*dt)+99288*(dU-db-dt)+14532*(dR-db)+605136*nl:=by
+      linarith only [hk,hc,hl,hi,p0,hs41,lv,cm]
+    have q1:887237406720-1165752*zD+753599*dY+3566088*nt+3028992*no≤1019802*(dK-4*db-2*dt)+924768*(dU-db-dt)+98688*(dR-db)+6621144*nl:=by
+      linarith only [hk,hc,hl,hi,p1,hs41,lv,cm]
+    have q2:29508008448-35584*zD+25383*dY+119040*nt-30784*no≤32906*(dK-4*db-2*dt)+33024*(dU-db-dt)+4828*(dR-db)+72112*nl:=by
+      linarith only [hk,hc,hl,hi,p2,hs41,lv,cm]
+    have q3:44498547072-61512*zD+39107*dY+178344*nt+140544*no≤50358*(dK-4*db-2*dt)+47502*(dU-db-dt)+2946*(dR-db)+325458*nl+702*bk:=by
+      linarith only [hk,hc,hl,hi,p3,hs41,lv,cm]
+    have q4:445113194496-616710*zD+392099*dY+1782924*nt+1585152*no≤503073*(dK-4*db-2*dt)+475872*(dU-db-dt)+28272*(dR-db)+2938572*nl+7422*bk:=by
+      linarith only [hk,hc,hl,hi,p4,hs41,lv,cm]
+    have q5:1467251456-2126*zD+1306*dY+5944*nt+4152*no≤1695*(dK-4*db-2*dt)+1612*(dU-db-dt)+80*(dR-db)+9056*nl+28*bk:=by
+      linarith only [hk,hc,hl,hi,p5,hs41,lv,cm]
+    refine ⟨.c3m1 (mod_cast b0) (mod_cast b1) (mod_cast cut) (mod_cast q0) (mod_cast q1) (mod_cast q2) (mod_cast q3) (mod_cast q4) (mod_cast q5),?_⟩
+    rcases le_total dY 9344 with small|big
+    · refine .c3m1p0 (m:=(jt:ℚ)) (mod_cast b0) (mod_cast b1) (mod_cast cut) (mod_cast q0) (mod_cast q1) (mod_cast (show 0≤ -21139416576-118768*db-69760*dt+284*bk+1536*dR+28668*zD+23736*dK+22288*dU-61370*dY+94400*nl-33252*no-92600*nt+90448*jt by linarith only [hk,hc,hl,hx,hi,hs41,lv,z12])) (mod_cast (caps.level64G hh small))
+    · refine .c3m0p1 (mod_cast b1) (mod_cast big)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

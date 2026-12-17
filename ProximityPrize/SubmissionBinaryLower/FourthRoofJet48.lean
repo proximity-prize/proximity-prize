@@ -16,20 +16,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
-
 theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
     {z:K} (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
@@ -76,11 +72,9 @@ theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     lia
   exact solve48 lo (ud _ _ zx) (cap _ hx) (ud _ _ zy) (cap _ hy)
     (dc.symm ▸ mul_ne_zero hn vn) (by rw [dc];exact dd) a b
-
 def Axis49 (D:KerD45Data) (e:ℕ):Prop:=
   e=0 ∨ ∃U:K[X],U≠0 ∧ ∀i:Fin 3,
     (U*D.gj i).derivative.natDegree+(wY+e)+2*i.val*(wY+e)≤ D.W_F+U.natDegree
-
 theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
     {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
@@ -123,12 +117,10 @@ theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     omega
   · change (T*v.V*(pin.d z hz).D.gj 2).derivative.natDegree+(wY+e)+4*(wY+e)≤_
     omega
-
 def JetRoof48 (D:KerD45Data) (e:ℕ):Prop:=
   (D.gj 2).natDegree+4*e+5242874≤ D.W_F ∧
   (D.gj 1).natDegree+2*e+2+5242874≤2097152+D.W_F ∧
   (Mi D 1).natDegree+2*wY+e≤ D.W_F∧(Mi D 2).natDegree+4*wY+3*e≤ D.W_F∧Axis49 D e
-
 theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
     {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
@@ -140,11 +132,8 @@ theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   refine ⟨?_,?_,?_,?_,axis49 u pin hq pa hz h0 h de⟩
   all_goals simp only [←pin.a,←pin.b,←pin.m1,←pin.m2,(pin.d z hz).weight]
   all_goals obtain ⟨a,b⟩:=h;simp only [wY] at *;lia
-
 end Roof47
 end LinearJet.Pencil.Reduced
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

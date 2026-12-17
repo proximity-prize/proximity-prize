@@ -2,24 +2,19 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonflatRatioCost6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative
 open B6407TerminalResultant B6401Params
 open B6407NativeLabelAssembly B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5400
 set_option maxHeartbeats 2400000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem plane_agreement_count {D:KerD45Data} (S:KerD45Syzygy D) (n d:K[X])
     (dn:d≠0) (rep:planeValue S=planeMap n/planeMap d):
     (D.Az.card:ℤ)≤(d.natDegree:ℤ)+1048575+max 0 (spatialDegree (planeValue S)-1048575)+
@@ -98,12 +93,9 @@ private theorem plane_agreement_count {D:KerD45Data} (S:KerD45Syzygy D) (n d:K[X
   change D.P.natDegree≤1048575 at cap
   change diff.natDegree≤ max (d*D.P).natDegree n.natDegree at p
   omega
-
-/-- The genuine nonflat zero-P₀ ratio would make the native witness equal
-the plane on too many original sites, contradicting nonescape. -/
 theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D)
-    (p0:S.P0=0) (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
-    (gap:B6401FactorBound.G_val D.W_F D.k D.Az < 64601) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az < ((if 464900≤D.W_F+1-5242875+2*(D.n0+D.n1) then 34800 else 43100) - (D.n3:ℤ)/3)) (cap3:D.n3≤63631) (few:D.Az.card≤1482999)
+    (p0:S.P0=0) (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
+    (gap:B6401FactorBound.G_val D.W_F D.k D.Az < 64601) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az < ((if 464900≤D.W_F+1-5242875+2*(D.n0+D.n1) then 30000 else 41000) - (D.n3:ℤ)/3)) (cap3:D.n3≤64840) (few:D.Az.card≤1482999)
     (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (ratioRoot:E) (ratio:ratioRoot^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -115,7 +107,7 @@ theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D
     apply nonflat
     rw [h]
     exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
-  have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270:=by omega
+  have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595:=by omega
   obtain ⟨data⟩:=native_nonflat_ratio_data S p0 bn width74 q r qn q2 r2 On ratioRoot ratio nonflat
   obtain ⟨n,d,dn,cop,rep⟩:=common_fraction_representation (planeValue S)
   have nz (P:K[X]) (pn:P≠0):planeMap P≠0:=fun z=> pn
@@ -126,50 +118,48 @@ theorem native_zero_P0_nonflat_ratio_impossible {D:KerD45Data} (S:KerD45Syzygy D
   have cost:=native_nonflat_plane_cost S q data bn qn p r n d dn cop rep p2 q2 r2 centre small
   have count:=plane_agreement_count S n d dn rep
   have fit:=D.hAz_card
-  change 1478901≤ D.Az.card at fit
+  change 1478821≤ D.Az.card at fit
   have lo:=D.hWF_lo
   change 5242875≤ D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<473270 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<475595 at width
   rw [gap_native] at gap strong
   have sum:=D.a_sum_eq_card
   obtain ⟨a0,a1,_,a3⟩:=D.a_le_n
   split_ifs at strong <;> omega
-
 theorem native_zero_P0_square_or_flat_beta {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (bn:D.gj 1≠0)
     (high:FourthForm47 D)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
-    (gap:B6401FactorBound.G_val D.W_F D.k D.Az < 64601) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az < ((if 464900≤D.W_F+1-5242875+2*(D.n0+D.n1) then 34800 else 43100) - (D.n3:ℤ)/3)) (cap3:D.n3≤63631) (few:D.Az.card≤1482999)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
+    (gap:B6401FactorBound.G_val D.W_F D.k D.Az < 64601) (strong:429000≤D.W_F+1-5242875+2*(D.n0+D.n1)→B6401FactorBound.G_val D.W_F D.k D.Az < ((if 464900≤D.W_F+1-5242875+2*(D.n0+D.n1) then 30000 else 41000) - (D.n3:ℤ)/3)) (cap3:D.n3≤64840) (few:D.Az.card≤1482999)
     (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (small: ∀ i,D.k i≤3):(∃ u:E,nativeBetaCoefficient D=u^2)∨Nonempty (NativeFlatBetaData S p q r):=by
-  have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270:=by omega
+  have width74:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595:=by omega
   rcases native_zero_P0_beta_trichotomy S p0 bn high width74 p q r p2 q2 r2 with sq|⟨L,eq,nf⟩|data
   · exact Or.inl sq
   · exact (native_zero_P0_nonflat_ratio_impossible S p0 bn width gap strong cap3 few p q r qn p2 q2 r2 L eq nf small).elim
   · exact Or.inr data
-
 theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ} {f:Model u₀ u₁ seedPower}
     {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
     (low:LowRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f)
-    (plane6410:f.WF - 5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1) < 473270)
+    (plane6410:f.WF - 5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1) < 475595)
     (gap:B6401FactorBound.G_val f.WF f.k Az < 64601) (window:ResidualWindow f)
     (gap49:429000≤f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-      B6401FactorBound.G_val f.WF f.k Az < ((if 464900≤f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then 34800 else 43100) - (B6407GateOrdinary.count f.k 3:ℤ)/3))
+      B6401FactorBound.G_val f.WF f.k Az < ((if 464900≤f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then 30000 else 41000) - (B6407GateOrdinary.count f.k 3:ℤ)/3))
     (S:KerD45Syzygy native.D) (p0:S.P0=0) (bn:native.D.gj 1≠0):
     let D:=native.D
     ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative ∧
       ((∃ u:E,nativeBetaCoefficient D=u^2)∨Nonempty (NativeFlatBetaData S p q r)):=by
   obtain ⟨high,width74⟩:=native_representative_beta_gates native low geometry
-  have width:native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<473270:=by
+  have width:native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<475595:=by
     have tight:=geometry.plane6408
     have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
     have hs:=B6407GateOrdinary.same_counts native cap
     rw [native.weight,hs.1,hs.2.1]
     norm_num [wY]
     omega
-  have cap3:native.D.n3≤63631:=by
+  have cap3:native.D.n3≤64840:=by
     have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
     rw [(B6407GateOrdinary.same_counts native cap).2.2.2]
     have hc:=window.charge
@@ -180,7 +170,7 @@ theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ
     rw [native.weight,native.orders,native.fitSet]
     exact gap
   have strong:429000≤native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1) →
-      B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az < ((if 464900≤native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1) then 34800 else 43100) - (native.D.n3:ℤ)/3):=by
+      B6401FactorBound.G_val native.D.W_F native.D.k native.D.Az < ((if 464900≤native.D.W_F+1-5242875+2*(native.D.n0+native.D.n1) then 30000 else 41000) - (native.D.n3:ℤ)/3):=by
     have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
     have hs:=B6407GateOrdinary.same_counts native cap
     rw [native.weight,native.orders,native.fitSet,hs.1,hs.2.1,hs.2.2.2]
@@ -189,5 +179,4 @@ theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ
     split_ifs at sub ⊢ <;> omega
   obtain ⟨p,q,r,qn,p2,q2,r2⟩:=native_wronskian_square_roots bn width74
   exact ⟨p,q,r,qn,p2,q2,r2,native_zero_P0_square_or_flat_beta S p0 bn high width gapD strong cap3 low.shell p q r qn p2 q2 r2 low.orderCap⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

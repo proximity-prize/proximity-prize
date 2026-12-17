@@ -974,19 +974,19 @@ def jointIndicator42 (k:ℕ):ℤ:=
 
 def penalty47 (k:ℕ) (a:ℤ):=if k=2∧1≤ a then (20716:ℤ) else 0
 
-def smallFour47 (h a H ρ τ y:ℤ):=440700*betaD a ρ τ+648700*H-174300*a+
-   302600*y-457500*τ+632000*max 0 (τ-h)
+def smallFour47 (h a H ρ τ y:ℤ):=443868*betaD a ρ τ+670990*H-221934*a+
+   294829*y-436552*τ+600487*max 0 (τ-h)
 def smallTwo47 (h a H ρ τ y:ℤ):=407100*betaD a ρ τ+743200*H+
    267300*y-735700*τ+922200*max 0 (τ-h)
 def small42 (h a H ρ τ y:ℤ):=if h=4 then smallFour47 h a H ρ τ y else smallTwo47 h a H ρ τ y
 def legacy8 (a H ρ τ y:ℤ):=480650*betaD a ρ τ+154800*H+452550*y-137000*τ+180900*max 0 (τ-8)
 def active8 (a H ρ τ y φ:ℤ):=494000*betaD a ρ τ+48000*H+487000*y-35500*τ+44500*max 0 (τ-8)+43000*φ
 def legacy16 (a H ρ τ y:ℤ):=499550*betaD a ρ τ+3600*H+497750*y+20800*τ
-def active16 (a H ρ τ y φ:ℤ):=497950*betaD a ρ τ+16400*H+496500*y-2500*τ+4200*max 0 (τ-16)+26200*φ
+def active16 (a H ρ τ y φ:ℤ):=497950*betaD a ρ τ+16400*H+496500*y-3900*τ+5800*max 0 (τ-16)+26200*φ
 def active32 (a H ρ τ y φ:ℤ):=498975*betaD a ρ τ+8200*H+498300*y+4300*τ+16000*φ
 
-def constant8 (a H ρ τ y:ℤ):=476900*betaD a ρ τ+327700*H-142900*a+399400*y-169100*τ+222200*max 0 (τ-8)
-def constant16 (a H ρ τ y:ℤ):=499900*betaD a ρ τ+141300*H-140500*a+452100*y+15700*τ
+def constant8 (a H ρ τ y:ℤ):=477500*betaD a ρ τ+363000*H-183000*a+388500*y-167500*τ+221000*max 0 (τ-8)
+def constant16 (a H ρ τ y:ℤ):=500000*betaD a ρ τ+235000*H-235000*a+421500*y+12500*τ
 
 theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
     (B:BetaNodeOrders k a H ρ τ y θ γ m):
@@ -1105,7 +1105,7 @@ private theorem k2_mid47 {a H ρ τ y θ γ m:ℤ} (B:BetaNodeOrders 2 a H ρ τ
 
 theorem first_contact49 {a H ρ τ y θ γ m:ℤ}
     (B:BetaNodeOrders 1 a H ρ τ y θ γ m) (hard:betaD a ρ τ = -4):
-    (τ=0→a=7→0≤ H)∧(τ=4→a=1→1≤ H):=by
+    (τ=0→a=7→9≤ H)∧(τ=4→a=1→1≤ H):=by
   have wr:=B.wronskian_order
   have hc:=B.middle_wronskian_contact
   have hm:=B.third_term_alternative
@@ -1199,7 +1199,11 @@ theorem small_node_four47 {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
           intro te de he
           have a4:a≤4:=by omega
           interval_cases a <;> omega
-        rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> omega
+        by_cases sm:a≤8
+        · interval_cases a <;> rcases cases with rfl|rfl|rfl <;> norm_num at hy ⊢ <;> omega
+        have nextD : 8*a+20*ρ-8*τ≤8 ∨ 12≤8*a+20*ρ-8*τ := by omega
+        rcases nextD with dn|dn <;> rcases cases with rfl|rfl|rfl <;>
+          split_ifs at hy ⊢ <;> omega
       split_ifs at hy ⊢ <;> omega
   · have high:=B.middle_high (by decide)
     have at3:=simple rfl
@@ -1245,6 +1249,9 @@ theorem small_ext_four47 {a H ρ τ y θ γ m h:ℤ}
       have hc:=B.middle_wronskian_contact
       have alt:=B.minimum_alternative
       rcases level with h|h|h <;> subst h <;> omega
+    have hw:=B.wronskian_order
+    by_cases sm:a≤8
+    · interval_cases a <;> omega
     omega
   have hw:=B.wronskian_order
   have hc:=B.middle_wronskian_contact

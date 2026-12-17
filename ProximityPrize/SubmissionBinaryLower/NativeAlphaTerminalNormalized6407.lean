@@ -1,17 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNormal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 set_option autoImplicit false
 set_option maxHeartbeats 500000
-
 variable {F:Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
-
-/-- Normalize the fourth-power companion identity by its nonzero root. -/
 theorem terminal_normalized_fourth (D V S Y zd z a Z G yd f W C₄:E)
     (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (fn:f≠0) (Wn:W≠0)
     (zp:z^4=zd) (cp:C₄^4=V*S*Y) (dw:D=f*W)
@@ -28,7 +23,6 @@ theorem terminal_normalized_fourth (D V S Y zd z a Z G yd f W C₄:E)
       rw [dw]
       field_simp
       <;> ring
-
 omit [CharP F 2] in
 theorem terminal_normalized_order (x:F) (D V S Y zd z C₄:E)
     (Dn:D≠0) (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (zn:z≠0) (cn:C₄≠0)
@@ -42,5 +36,4 @@ theorem terminal_normalized_order (x:F) (D V S Y zd z C₄:E)
     ord_mul x zn (mul_ne_zero Dn Vn),ord_mul x Dn Vn]
   push_cast at oz oc
   linarith only [oz,oc]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

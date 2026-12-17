@@ -1,9 +1,10 @@
-import ProximityPrize.SubmissionBinaryLower.FourthPoleFixed48
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Algebra.Polynomial.Degree.Domain
+import Mathlib.Algebra.CharP.Two
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
-open P64Found P64LineOrder
+open Polynomial
 open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 520000
@@ -11,12 +12,16 @@ set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Fixed
+theorem dd (P:K[X]):P.derivative.derivative=0:=by
+  ext n
+  rw [coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
+  rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
+  · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
+  · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
 theorem even_pow (t:K[X]) (n:ℕ):(t^(2*n)).derivative=0:=by
   rw [derivative_pow,Nat.cast_mul,Nat.cast_ofNat,CharTwo.two_eq_zero (R:=K),zero_mul,
     map_zero,zero_mul,zero_mul]
-
 theorem mod_flat (P T:K[X]) (monic:Monic T) (pd:P.derivative=0) (td:T.derivative=0):
     (P%ₘT).derivative=0:=by
   by_contra rn
@@ -28,17 +33,13 @@ theorem mod_flat (P T:K[X]) (monic:Monic T) (pd:P.derivative=0) (td:T.derivative
   rw [degree_eq_natDegree dn,degree_eq_natDegree monic.ne_zero,Nat.cast_lt] at ord
   exact ord.not_ge ((natDegree_le_of_dvd E rn).trans
     ((natDegree_derivative_le _).trans (Nat.sub_le _ _)))
-
 def span (e:K[X]) (P:K[X]):=P+e*P.derivative
-
 theorem span_flat (e P:K[X]) (de:e.derivative=1):(span e P).derivative=0:=by
   rw [span,derivative_add,derivative_mul,dd,de,one_mul,mul_zero,add_zero,CharTwo.add_self_eq_zero]
-
 theorem span_dvd (e P t:K[X]) (l:ℕ) (d:t^(2*l)∣P):t^(2*l)∣span e P:=by
   obtain ⟨Q,rfl⟩:=d
   rw [span,derivative_mul,even_pow,zero_mul,zero_add]
   exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
-
 theorem slice_cancel (e P t:K[X]) (l n:ℕ) (de:e.derivative=1)
     (dl:t^(2*l)∣P) (monic:Monic t)
     (test:∀i:Fin ((n-l)*t.natDegree),
@@ -75,6 +76,5 @@ theorem slice_cancel (e P t:K[X]) (l n:ℕ) (de:e.derivative=1)
       rwa [hm]
   exact leadingCoeff_ne_zero.mpr rn eq
 end Fixed
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -19,19 +19,16 @@ structure Point (m:Measure L) where
   pt:Pair m
   cap:ℝ
   pos:0< cap
-
 variable {m:Measure L}
 namespace Point
 def depth (a b:Point m):ℝ:=
   if a.pt.det b.pt=0 then min a.cap b.cap
     else min (min a.cap b.cap) (m.val (a.pt.det b.pt))
-
 theorem spec (a b:Point m) (t:ℝ):t≤ a.depth b ↔
     t≤ a.cap∧t≤ b.cap∧richV m (a.pt.det b.pt) t:=by
   by_cases e:a.pt.det b.pt=0
   · simp [depth,e,richV,le_min_iff]
   simp [depth,e,richV,le_min_iff,and_assoc]
-
 theorem self (a:Point m):a.depth a=a.cap:=by simp [depth,a.pt.self]
 theorem sym (a b:Point m):a.depth b=b.depth a:=by
   unfold depth
@@ -50,7 +47,6 @@ def paths (m:Measure L):Paths (Point m) where
     apply (a.spec c _).mpr
     exact ⟨(min_le_left _ _).trans l.1,(min_le_right _ _).trans r.2.1,
       a.pt.cross b.pt c.pt (l.2.2.mono (min_le_left _ _)) (r.2.2.mono (min_le_right _ _))⟩
-
 theorem near (a b:Point m):0< a.depth b ↔
     a.pt.det b.pt=0∨0< m.val (a.pt.det b.pt):=by
   by_cases e:a.pt.det b.pt=0
@@ -79,15 +75,12 @@ theorem indexed {F:Type} {n:ℕ} (s:Multiset F) (e:s.card=n):
   have eq:n=s.toList.length:=by rw [Multiset.length_toList,e]
   rw [eq]
   exact ⟨s.toList.get,by rw [List.ofFn_get,Multiset.coe_toList]⟩
-
 theorem multiset_prod {F M:Type} [CommMonoid M] {n:ℕ} {s:Multiset F}
     {r:Fin n→ F} (eq:s=↑(List.ofFn r)) (f:F→ M):
     (s.map f).prod=∏i,f (r i):=by
   rw [eq,Multiset.map_coe,Multiset.prod_coe,List.map_ofFn,List.prod_ofFn]
   rfl
-
 variable (m:Measure L)
-
 theorem normal (x:E): ∃ r:Pair m,r.y≠0∧r.x=r.y*x:=by
   by_cases hx:richV m x 0
   · exact ⟨⟨x,1,hx,Or.inr (richV.one m).ge,Or.inr ⟨one_ne_zero,richV.one m⟩⟩,
@@ -100,21 +93,17 @@ theorem normal (x:E): ∃ r:Pair m,r.y≠0∧r.x=r.y*x:=by
     linarith
   exact ⟨⟨1,x⁻¹,Or.inr (richV.one m).ge,Or.inr ip,Or.inl ⟨one_ne_zero,richV.one m⟩⟩,
     inv_ne_zero xn,(inv_mul_cancel₀ xn).symm⟩
-
 structure Fac (m:Measure L) (p:L[X][X]) (d:ℕ) where
   α:Fin d→ Pair m
   z:E
   nz:z≠0
   val: ∀u v:E,v≠0→form (p.map ι) d u v=z*∏i,(u*(α i).y-v*(α i).x)
-
 variable {m} {p:L[X][X]} {d:ℕ}
-
 structure Resolves (h:Fac m p d):Prop where
   fin: ∀i,(h.α i).y≠0
   zero: ∀i,(p.map ι).eval ((h.α i).x/(h.α i).y)=0
   res: ∀(q:L[X][X]) (e:ℕ),q.natDegree≤ e →
     ι (resultant p q d e)=h.z^e*∏i,form (q.map ι) e (h.α i).x (h.α i).y
-
 theorem fac_exact (m:Measure L) (ne:p≠0) (pd:p.natDegree=d):
     ∃h:Fac m p d,Resolves h:=by
   let f:=p.map ι
@@ -159,10 +148,8 @@ theorem fac_exact (m:Measure L) (ne:p≠0) (pd:p.natDegree=d):
       Finset.prod_mul_distrib,Finset.prod_pow]
     change _=(_/D)^e*(D^e*_)
     rw [div_pow];field_simp
-
 def far (m:Measure L):Pair m:=
   ⟨1,0,Or.inr (richV.one m).ge,Or.inl rfl,Or.inl ⟨one_ne_zero,richV.one m⟩⟩
-
 theorem fac_any (m:Measure L) (ne:p≠0) (pd:p.natDegree≤ d):
     Nonempty (Fac m p d):=by
   obtain ⟨h,_⟩:=fac_exact m ne (rfl:p.natDegree=_)
@@ -196,7 +183,6 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 def seed (m:Measure L) (x:L):Pair m:=
   ⟨ι (C x),1,richV.pol m _,Or.inr (richV.one m).ge,Or.inr ⟨one_ne_zero,richV.one m⟩⟩
-
 theorem seed_sep (m:Measure L) {x y:L} (hn:x≠y):
     (seed m x).det (seed m y)≠0∧m.val ((seed m x).det (seed m y))=0:=by
   have d:(seed m x).det (seed m y)=ι (C (x-y)):=by
@@ -207,7 +193,6 @@ theorem seed_sep (m:Measure L) {x y:L} (hn:x≠y):
   have ne: ¬(C (x-y):L[X]).IsRoot 0:=by
     simp only [IsRoot,eval_C];exact sub_ne_zero.mpr hn
   rw [m.pol n,rootMultiplicity_eq_zero ne,Nat.cast_zero]
-
 variable {m:Measure L} {d:ℕ} {p:L[X][X]}
 theorem outside [Infinite L] {A:Type} [Fintype A] (α:A→ Pair m):
     ∃x:L, ∀i,(seed m x).det (α i)≠0∧m.val ((seed m x).det (α i))=0:=by
@@ -231,10 +216,8 @@ theorem outside [Infinite L] {A:Type} [Fintype A] (α:A→ Pair m):
   exact ⟨ne,le_antisymm (le_of_not_gt (fun e=>h (Or.inr e))) (((seed m x).ok _).val ne)⟩
 namespace Fac
 variable (h:Fac m p d)
-
 theorem valPair (u:Pair m) (un:u.y≠0):
     form (p.map ι) d u.x u.y=h.z*∏i,u.det (h.α i):=h.val _ _ un
-
 theorem pointValue (u:Pair m) (un:u.y≠0)
     (fn:form (p.map ι) d u.x u.y≠0):
     (∀i,u.det (h.α i)≠0)∧m.val (form (p.map ι) d u.x u.y)=
@@ -244,7 +227,6 @@ theorem pointValue (u:Pair m) (un:u.y≠0)
   have sn:=Finset.prod_ne_zero_iff.mp pn
   exact ⟨fun i=>sn i (Finset.mem_univ _),
     (m.prod h.nz pn).trans (congrArg (m.val h.z+·) (richV.prod_val _ _ sn))⟩
-
 theorem nn [Infinite L]:0≤ m.val h.z:=by
   obtain ⟨x,hx⟩:=outside h.α
   have n:(seed m x).y≠0:=one_ne_zero
@@ -259,7 +241,6 @@ theorem nn [Infinite L]:0≤ m.val h.z:=by
   have e:=r.val vn
   rw [(h.pointValue _ n vn).2] at e
   simpa only [fun i=>(hx i).2,Finset.sum_const_zero,add_zero] using e
-
 theorem overAt (u:Pair m) (un:u.y≠0):
     richV m (form (p.map ι) d u.x u.y) (m.val h.z):=by
   by_cases e:form (p.map ι) d u.x u.y=0
@@ -269,7 +250,6 @@ theorem overAt (u:Pair m) (un:u.y≠0):
   obtain ⟨pn,w⟩:=h.pointValue u un e
   rw [w]
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _=>(u.ok _).val (pn i))
-
 theorem vanish [Infinite L] (pd:p.natDegree≤ d) (v:0< m.val h.z):
     p.map (evalRingHom 0)=0:=by
   apply eq_of_infinite_eval_eq
@@ -328,7 +308,6 @@ theorem shallow (m:Measure L) {A:Type} [Fintype A] (r:A→ℝ) (rn:∀i,0< r i):
   rw [v]
   exact (inv_lt_iff_one_lt_mul₀ (rn i)).mp iw
 variable {m:Measure L}
-
 theorem probed (u v:Point m) (t w:E) (tn:t≠0) (tp:0< m.val t)
     (lt:m.val t< u.depth v∨u.depth v≤0)
     (wn:w≠0) (we:m.val w=0):
@@ -346,7 +325,6 @@ theorem probed (u v:Point m) (t w:E) (tn:t≠0) (tp:0< m.val t)
     rw [if_neg (not_lt.mpr no),zero_mul]
     have e:=richV.strict m ne (show richV m (t*w) (m.val t) from Or.inr tw.ge) (by rwa [ev])
     exact ⟨e.1,e.2.trans ev⟩
-
 theorem probe [Infinite L] (u:Point m) {A:Type} [Fintype A] (β:A→ Point m) (e:ℕ):
     ∃ (x y:E) (t:ℝ),y≠0∧richV m x 0∧richV m y 0∧0< t∧e*t<1 ∧
       ∀i,(x*(β i).pt.y-y*(β i).pt.x)≠0 ∧
@@ -400,7 +378,6 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 variable {m:Measure L} {e:ℕ} {p q:L[X][X]}
-
 theorem congr_one (eq:p.map (evalRingHom 0)=q.map (evalRingHom 0)) {x y:E}
     (xo:richV m x 0) (yo:richV m y 0) (n:ℕ):
     richV m (form (p.map ι) n x y - form (q.map ι) n x y) 1:=by
@@ -421,9 +398,7 @@ theorem congr_one (eq:p.map (evalRingHom 0)=q.map (evalRingHom 0)) {x y:E}
   exact ((v.mul (xo.pow i)).mul (yo.pow (n-i))).mono (by simp)
 namespace Fac
 variable (h:Fac m p e)
-
 def points (h:Fac m p e) (R:ℝ) (rp:0< R) (i:Fin e):Point m:=⟨h.α i,R,rp⟩
-
 theorem measure (u:Point m) (R:ℝ) (rp:0< R) {x y:E} (yn:y≠0) {t:ℝ}
     (w:∀i,(x*(h.α i).y-y*(h.α i).x)≠0 ∧
         m.val (x*(h.α i).y-y*(h.α i).x)=(Point.paths m).near u (h.points R rp i)*t):
@@ -435,7 +410,6 @@ theorem measure (u:Point m) (R:ℝ) (rp:0< R) {x y:E} (yn:y≠0) {t:ℝ}
   refine ⟨mul_ne_zero h.nz np,?_⟩
   rw [m.prod h.nz np,richV.prod_val _ _ (Finset.prod_ne_zero_iff.mp np)]
   simp only [Paths.count,Finset.sum_mul,fun i=>(w i).2]
-
 theorem noCost [Infinite L] (pd:p.natDegree≤ e) (pn:p.map (evalRingHom 0)≠0):
     m.val h.z=0:=
   le_antisymm (le_of_not_gt (fun e=>pn (h.vanish pd e))) h.nn
@@ -488,9 +462,7 @@ theorem form_far {R:Type} [CommRing R] (p:R[X]) (e:ℕ):
   intro i hi ne
   have:=Finset.mem_range.mp hi
   rw [zero_pow (by omega:e-i≠0),mul_zero]
-
 variable {m:Measure L} {e:ℕ} {p q:L[X][X]}
-
 theorem Fac.anyValue (h:Fac m p e) (u v:E):
     form (p.map ι) e u v=h.z*∏i,(u*(h.α i).y-v*(h.α i).x):=by
   let f:E[X]:=form ((p.map ι).map C) e (C u) X
@@ -507,13 +479,11 @@ theorem Fac.anyValue (h:Fac m p e) (u v:E):
     exact (fe x).trans ((h.val _ _ xn).trans (be x).symm)
   exact (fe v).symm.trans ((congrArg (eval v) eq).trans (be v))
 variable {d:ℕ} {g:L[X][X]}
-
 structure Covers (h:Fac m g d):Prop where
   roots: ∀i,((h.α i).y≠0∧(g.map ι).eval ((h.α i).x/(h.α i).y)=0) ∨
     (g.natDegree< d∧h.α i=far m)
   res: ∀(q:L[X][X]) (e:ℕ),q.natDegree≤ e →
     ι (resultant g q d e)=h.z^e*∏i,form (q.map ι) e (h.α i).x (h.α i).y
-
 theorem fac_pad (m:Measure L) (ne:g≠0) (gd:g.natDegree≤ d):
     ∃ h:Fac m g d,Covers h:=by
   obtain ⟨h,t⟩:=fac_exact m ne (rfl:g.natDegree=_)
@@ -565,7 +535,6 @@ local notation "ι" => emb L
 variable {m:Measure L} {e:ℕ} {p q:L[X][X]}
 namespace Fac
 variable (h:Fac m p e)
-
 theorem upper (u:Point m) (R:ℝ) (rp:0< R)
     (fn:form (p.map ι) e u.pt.x u.pt.y≠0):
     m.val h.z+∑i,u.depth (h.points R rp i)≤m.val (form (p.map ι) e u.pt.x u.pt.y):=by
@@ -575,7 +544,6 @@ theorem upper (u:Point m) (R:ℝ) (rp:0< R)
   have pn (i:Fin e):=Finset.prod_ne_zero_iff.mp ne i (Finset.mem_univ _)
   rw [m.prod h.nz ne,richV.prod_val _ _ (Finset.prod_ne_zero_iff.mp ne)]
   exact add_le_add_right (Finset.sum_le_sum (fun i _=>(u.enough (h.points R rp i)).val (pn i))) _
-
 theorem lower [Infinite L] (u:Point m) (un:u.pt.y≠0) (R:ℝ) (rp:0< R)
     {t:ℝ} (uc:t≤ u.cap) (rc:t≤ R)
     (good:richV m (form (p.map ι) e u.pt.x u.pt.y) t):
@@ -606,7 +574,6 @@ theorem lower [Infinite L] (u:Point m) (un:u.pt.y≠0) (R:ℝ) (rp:0< R)
   simp only [fun i=>(all i).2] at g
   exact not_lt.mpr g no
 end Fac
-
 theorem credit {g:L[X][X]} {d:ℕ} (h:Fac m g d) (r:Covers h)
     (pq:p.natDegree≤ e)
     (rn:resultant g p d e ≠0):
@@ -620,7 +587,6 @@ theorem credit {g:L[X][X]} {d:ℕ} (h:Fac m g d) (r:Covers h)
   refine ⟨fun i=>ns i (Finset.mem_univ _),?_⟩
   rw [←m.pol rn,r.res p e pq,m.prod (pow_ne_zero _ h.nz) ne,richV.prod_val _ _ ns,
     richV.pow_val m h.nz,Fintype.card_fin,mul_comm (e:ℝ)]
-
 theorem amend {g:L[X][X]} {d:ℕ} (h:Fac m g d) (r:Covers h)
     (pd:p.natDegree≤ e) (qd:q.natDegree≤ e) (dv:g∣q-p) (top:g.natDegree< d→ q.coeff e=p.coeff e) (i:Fin d):
     form (q.map ι) e (h.α i).x (h.α i).y =
@@ -655,7 +621,6 @@ theorem normalized (m:Measure L) {p:L[X]} (pn:p.eval 0≠0):
     ι p≠0∧m.val (ι p)=0:=by
   have n:p≠0:=by intro e;simp [e] at pn
   exact ⟨inj0 n,by rw [m.pol n,rootMultiplicity_eq_zero pn,Nat.cast_zero]⟩
-
 theorem atLeast (m:Measure L) {p:L[X]} {n:ℕ} (dv:X^n∣p):
     richV m (ι p) (n:ℝ):=by
   obtain ⟨q,rfl⟩:=dv
@@ -667,7 +632,6 @@ theorem atLeast (m:Measure L) {p:L[X]} {n:ℕ} (dv:X^n∣p):
     rw [z,Nat.cast_one]
   rw [map_mul,map_pow]
   exact ((v.pow n).mul (richV.pol m q)).mono (by simp)
-
 namespace Inputs
 variable {I:Type} {g B:L[X][X]} {d e:ℕ}
   {P Q:I→ L[X]} {a k M:I→ℕ}
@@ -675,11 +639,9 @@ variable (v:Inputs g B d e P Q a k M) (m:Measure L) (pos:∀i,0< M i)
 def tag (v:Inputs g B d e P Q a k M) (m:Measure L) (pos:∀i,0< M i) (i:I):Point m:=
   ⟨⟨ι (P i),ι (Q i),richV.pol m _,richV.pol m _,
       (v.pq i).imp (normalized m) (normalized m)⟩,(M i:ℝ),by exact_mod_cast pos i⟩
-
 theorem det (i j:I):
     (v.tag m pos i).pt.det (v.tag m pos j).pt=ι (P i*Q j - Q i*P j):=by
   simp [tag,Pair.det]
-
 theorem depth (i j:I):
     (v.tag m pos i).depth (v.tag m pos j)=kernel P Q M i j:=by
   unfold Point.depth kernel
@@ -688,13 +650,11 @@ theorem depth (i j:I):
   by_cases n:P i*Q j-Q i*P j=0
   · simp [n]
   rw [if_neg (inj0 n),if_neg n,m.pol n];simp [min_assoc]
-
 theorem meet (i j:I) (h:0<(v.tag m pos i).depth (v.tag m pos j)):
     (P i*Q j-Q i*P j).eval 0=0:=by
   rw [Point.near,v.det] at h
   by_contra n
   exact (not_lt.mpr (normalized m n).2.le) (h.resolve_left (normalized m n).1)
-
 theorem fn' (i:I):
     form (g.map ι) d (v.tag m pos i).pt.x (v.tag m pos i).pt.y ≠0:=by
   simpa only [form_map,tag] using inj0 (v.fn i)
@@ -702,7 +662,6 @@ theorem value (i:I):
     m.val (form (g.map ι) d (v.tag m pos i).pt.x (v.tag m pos i).pt.y)=(a i:ℝ):=by
   change m.val (form (g.map ι) d (ι (P i)) (ι (Q i)))=_
   rw [←form_map,m.pol (v.fn i),v.eq i]
-
 theorem exacts [Infinite L] (h:Fac m g d) {R:ℝ} (rp:0< R)
     (mr:∀i,(M i:ℝ)≤ R) (i:I):
     (a i:ℝ)=m.val h.z+∑j,(v.tag m pos i).depth (h.points R rp j):=by
@@ -710,7 +669,6 @@ theorem exacts [Infinite L] (h:Fac m g d) {R:ℝ} (rp:0< R)
   have un:(v.tag m pos i).pt.y≠0:=inj0 (v.qn i)
   apply le_antisymm (h.lower _ un _ rp uc (uc.trans (mr i)) (Or.inr (v.value m pos i).ge))
   exact (h.upper _ _ rp (v.fn' m pos i)).trans (v.value m pos i).le
-
 theorem charged [Infinite L] {R:ℝ} (rp:0< R)
     (mr:∀i,(M i:ℝ)≤ R) (u:Point m):
     ∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→ B'.coeff e=B.coeff e) ∧
@@ -754,7 +712,6 @@ namespace Inputs
 variable {I:Type} {g B:L[X][X]} {d e:ℕ}
   {P Q:I→ L[X]} {a k M:I→ℕ}
 variable (v:Inputs g B d e P Q a k M) (m:Measure L) (pos:∀i,0< M i)
-
 theorem chargeVert [Infinite L] (h:Fac m g d) {R:ℝ} (rp:0< R)
     (mr:∀i,(M i:ℝ)≤ R) (up:0< m.val h.z):
     ∃β:Fin e→ Point m,(Point.paths m).basal (v.tag m pos) (fun i=>2*(a i:ℝ)+k i) β:=by
@@ -772,7 +729,6 @@ theorem chargeVert [Infinite L] (h:Fac m g d) {R:ℝ} (rp:0< R)
   refine ⟨f'.points R rp,?_,(f.same f' v.bd qd bn eq u R rp).le⟩
   rw [←f'.noCost qd qn]
   exact all f'
-
 theorem chargeRoot [Infinite L] (h:Fac m g d) (r:Covers h) {R:ℝ} (rp:0< R)
     (mr:∀i,(M i:ℝ)≤ R) (j:Fin d):
     (Point.paths m).hit (v.tag m pos) (fun i=>2*(a i:ℝ)+k i) (h.points R rp j)
@@ -783,7 +739,6 @@ theorem chargeRoot [Infinite L] (h:Fac m g d) (r:Covers h) {R:ℝ} (rp:0< R)
   rw [←change] at n ⊢
   obtain ⟨f⟩:=fac_any m (show q≠0 by intro en;simp [en,form] at n) qd
   exact ⟨m.val f.z,f.points R rp,f.nn,all f,f.upper (h.points R rp j) R rp n⟩
-
 theorem positive [Infinite L] [Fintype I] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
     {β:ℝ} (cov:Cover (kernel P Q M) (fun i=>(k i:ℝ)) β) (s:ℝ):
     2*s*(∑i,(4*(a i:ℝ)+k i)) ≤
@@ -823,12 +778,10 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
-
 theorem trim (p:I→ Prop) [DecidablePred p] (f:I→ℝ) (van:∀i,¬p i→ f i=0):
     (∑i,f i)=∑i:Subtype p,f i:=by
   rw [←Fintype.sum_subtype_add_sum_subtype p f]
   simp only [fun i:{i//¬p i}=>van i i.property,Finset.sum_const_zero,add_zero]
-
 theorem Cover.restrict {D:I→ I→ℝ} {k:I→ℝ} {b:ℝ} (h:Cover D k b) (p:I→ Prop)
     [DecidablePred p]:
     Cover (fun i j:Subtype p=>D i j) (fun i=>k i) b:=by
@@ -843,7 +796,6 @@ theorem Cover.restrict {D:I→ I→ℝ} {k:I→ℝ} {b:ℝ} (h:Cover D k b) (p:I
   rw [trim p (fun i=>v i*k i) (fun i hi=>by simp [z i hi]),
       trim p (fun i=>v i*(∑j,D i j*v j)) (fun i hi=>by simp [z i hi])] at hc
   simpa only [inner,vi] using hc
-
 namespace Inputs
 variable {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a k M:I→ℕ}
 theorem restrict (v:Inputs g B d e P Q a k M) (p:I→ Prop):
@@ -854,7 +806,6 @@ theorem restrict (v:Inputs g B d e P Q a k M) (p:I→ Prop):
   intro i
   obtain ⟨z,zd,zg,top,ze⟩:=v.charge i
   exact ⟨z,zd,zg,top,fun j=>ze j⟩
-
 theorem bill [Infinite L] (v:Inputs g B d e P Q a k M)
     {β:ℝ} (cov:Cover (kernel P Q M) (fun i=>(k i:ℝ)) β) (s:ℝ):
     2*s*(∑i,(4*(a i:ℝ)+k i)) ≤
@@ -873,8 +824,6 @@ theorem bill [Infinite L] (v:Inputs g B d e P Q a k M)
   rw [trim p _ sm,trim p _ sn]
   simp only [se]
   exact (v.restrict p).positive (fun i=>i.property) (cov.restrict p) s
-
-#print axioms bill
 end Inputs
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

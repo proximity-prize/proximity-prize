@@ -4,7 +4,6 @@ set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open B6430ZeroMiddleDirect B6430Wall1Hasse2
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders
@@ -13,21 +12,15 @@ open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors B6407Zer
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 open B6407H16Total (nativeExceptional)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 section
-/-- If the left side has smaller local order than the first summand, it
-must have precisely the order of the second, even if a cancellation
-elsewhere made the order of the full right hand side large. -/
 theorem z43_second {F:Type*} [Field F] [CharP F 2] (x:F) (A B D:F[X])
     (An:A≠0) (eq:A=B+D)
     (lt:A.rootMultiplicity x < B.rootMultiplicity x):
@@ -43,7 +36,6 @@ theorem z43_second {F:Type*} [Field F] [CharP F 2] (x:F) (A B D:F[X])
   have h2:=rootMultiplicity_add (p:=A) (q:=B) x (by rw [←eq2];exact dn)
   rw [←eq2] at h2
   exact ⟨dn,by omega⟩
-
 theorem z43_fourth {F:Type*} [Field F] [CharP F 2] (x μ:F) (a c d v W M:F[X])
     (hn:μ≠0) (an:a≠0) (cn:c≠0) (dn:d≠0) (wn:W≠0) (mn:M≠0)
     (eq:C μ*(a*c*d^4)=W*M*d^4+C μ*(a^2*v^4))
@@ -66,18 +58,14 @@ theorem z43_fourth {F:Type*} [Field F] [CharP F 2] (x μ:F) (a c d v W M:F[X])
     rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 an) (pow_ne_zero 4 vn)),
     rootMultiplicity_pow_eq _ an,rootMultiplicity_pow_eq _ vn] at hv
   omega
-
 noncomputable def z43_poly {F:Type*} [Field F] (s:Finset F):F[X]:=
   ∏ x∈s,(X-C x)
-
 theorem z43_poly_n {F:Type*} [Field F] (s:Finset F):
     z43_poly s≠0:=
   Finset.prod_ne_zero_iff.mpr fun _ _=> X_sub_C_ne_zero _
-
 theorem z43_poly_deg {F:Type*} [Field F] (s:Finset F):
     (z43_poly s).natDegree=s.card:=
   natDegree_finsetProd_X_sub_C_eq_card s (fun a=> a)
-
 theorem z43_poly_ord {F:Type*} [Field F] (s:Finset F) (x:F):
     (z43_poly s).rootMultiplicity x=if x∈s then 1 else 0:=by
   induction s using Finset.induction_on with
@@ -89,7 +77,6 @@ theorem z43_poly_ord {F:Type*} [Field F] (s:Finset F) (x:F):
     by_cases he:x=a
     · simp [he,ha]
     · simp [he]
-
 theorem z43_dvd {F:Type*} [Field F] [IsAlgClosed F] {p q:F[X]} (pn:p≠0)
     (qn:q≠0) (hh: ∀ x:F,p.rootMultiplicity x≤q.rootMultiplicity x):p ∣ q:=by
   apply ((IsAlgClosed.splits p).dvd_iff_roots_le_roots pn qn).mpr
@@ -97,7 +84,6 @@ theorem z43_dvd {F:Type*} [Field F] [IsAlgClosed F] {p q:F[X]} (pn:p≠0)
   intro x
   rw [count_roots,count_roots]
   exact hh x
-
 theorem z43_gradient {F:Type*} [Field F] [CharP F 2] (a c M W P₀ V Z₀ U₀ H:F[X])
     (fr:P₀=a*V^4+c*W^4) (grad:(a*c).derivative=W)
     (factor:P₀*Z₀^12*U₀^7=a*M^11*H):
@@ -119,22 +105,16 @@ theorem z43_gradient {F:Type*} [Field F] [CharP F 2] (a c M W P₀ V Z₀ U₀ H
   rw [derivative_mul,derivative_mul,char2_derivative_sq,dm] at d
   conv_rhs at d=> rw [derivative_mul,derivative_mul,g,dz,du]
   simpa only [zero_mul,mul_zero,zero_add,add_zero] using d
-
 end
 section
-/-- Local arithmetic at a simple k=1 root outside the residual factor. -/
 def z43clean (A m:ℕ):Prop:=
   0 < A ∧ ∃ w:ℕ,A≤w∧m+2*A+2=5*w ∧
     w % 4=(2*A+2) % 4∧(A < w→A % 4=1)
-
-/-- Local arithmetic outside the roots of the k=1 and residual factors. -/
 def z43other (A m:ℕ):Prop:=
   m≤3*A∨(4 ∣ A ∧ ∃ q:ℕ,m=3*A+20*q)
-
 theorem z43_clean_32 (A m:ℕ) (h:z43clean A m) (dv:32 ∣ m):64≤m:=by
   obtain ⟨_,w,_,_,_,_⟩:=h
   omega
-
 theorem z43_clean_64 (A m:ℕ) (h:z43clean A m) (dv:64 ∣ m):464≤3*m+16*A:=by
   obtain ⟨_,w,_,_,_,_⟩:=h
   by_cases h64:m=64
@@ -144,7 +124,6 @@ theorem z43_clean_64 (A m:ℕ) (h:z43clean A m) (dv:64 ∣ m):464≤3*m+16*A:=by
   · have hb:5≤A:=by omega
     omega
   omega
-
 theorem z43_exterior_loss (A m k r:ℕ) (h:z43other A m) (hk:k < 5)
     (dv:2^k ∣ m) (loss:m≤r+2^k):4*m≤12*A+5*r:=by
   rcases h with hu | ⟨ha,q,hq⟩
@@ -153,9 +132,6 @@ theorem z43_exterior_loss (A m k r:ℕ) (h:z43other A m) (hk:k < 5)
   by_cases z:A=0
   · interval_cases k <;> norm_num at dv loss <;> omega
   · omega
-
-/-- Only use the first nonzero test. The vanishing tests of lower order
-force divisibility at unit roots by precisely the needed power of two. -/
 theorem z43_loc {F:Type*} [Field F] [CharP F 2]
     (x:F) (J D₀:F[X]) (k A e:ℕ) (p:Prop) [Decidable p]
     (jn:J≠0) (hk:k < 5) (lt: ∀ i,i < k→hasseD (2^i) J D₀=0)
@@ -178,7 +154,6 @@ theorem z43_loc {F:Type*} [Field F] [CharP F 2]
         omega
       · omega
   · omega
-
 theorem z43_unit1 {F:Type*} [Field F] (p:F[X]) (x:F)
     (hp:p≠0) (h1:p.rootMultiplicity x=1):
     p.derivative.eval x≠0:=by
@@ -198,7 +173,6 @@ theorem z43_unit1 {F:Type*} [Field F] (p:F[X]) (x:F)
       eval_add,eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul,add_zero]
     exact hqn
   exact hev
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
 end

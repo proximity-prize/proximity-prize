@@ -151,7 +151,7 @@ theorem toll {i:Fin 3} {d g t c:ℕ}
     (cd:d+c=q.D)
     (e:g+2*(q.M-6*i.val)*b+i.val*jWt w H δ+t ≤
       full q z δ+2*i.val+2*(q.M-8*i.val)*d):
-    g+i.val*(q.W+3*q.D)+64*c+t≤
+    g+i.val*(q.W+3*q.D)+98*c+t≤
         2*q.L+12*q.D+10*δ+2*z+4:=by
    have eq:=(a.caps 0 0).2.2.1
    obtain ⟨wt,me,de,ws,wr,wv,bw,ev⟩:=a
@@ -169,7 +169,7 @@ theorem loss {P B:K[X]} {c n:ℕ} (md:m.natDegree≤ w)
     (hi:high n (vals (upper q w H z δ r m h' f') u (revTag w y)
       (V(revTag w y) (R51 h' f')) (value51 h' f' d (revTag w y)) i))
     (pn:P≠0):
-    P.natDegree+i.val*(q.W+3*q.D)+64*c+n≤
+    P.natDegree+i.val*(q.W+3*q.D)+98*c+n≤
         2*q.L+12*q.D+10*δ+2*z+4:=by
    have e:=transfer N a v md rd.le u y dy i
    rw [←pow_mul'] at e
@@ -227,7 +227,7 @@ variable {q:Layout} {w H b z δ:ℕ} {r m:K[X]} {h' f':BiPoly K}
 variable (a:Span q w H b z δ) (v:View w (H+δ) h f h' f')
 
 def tilt44 (q:Layout) (z δ:ℕ):=2*q.L+12*q.D+10*δ+2*z+4
-def cut44 (q:Layout) (c S T:ℕ) (i:Fin 3):=i.val*(q.W+3*q.D)+64*c+2*(S-i.val*T)
+def cut44 (q:Layout) (c S T:ℕ) (i:Fin 3):=i.val*(q.W+3*q.D)+98*c+2*(S-i.val*T)
 def orders44 (F:Box K M) (h' f':BiPoly K) (d:Hasse E) (u:M) (x:E) (S T:ℕ):=
    ∀i:Fin 3,high (2*(S-i.val*T))
       (vals F u x (V(x) (R51 h' f')) (value51 h' f' d x) i)
@@ -301,6 +301,38 @@ def equiv44 (h f:BiPoly K) (y:E) (dL:Hasse EL):=
    eval₂RingHom ψ (σ y) (f.map μ) =eval₂RingHom ψ (σ y) (h.map μ)*dL.d1 (σ y)
 
 include N NL a v in
+theorem clipTallConstraints {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
+    (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b) (bd:B.natDegree+c=q.D)
+    (dy:equiv44 h f y dL)
+    (n₁:T₁≠0) (n₂:T₂≠0)
+    (p₀:tilt44 q z δ<2*T₀.natDegree+cut44 q c S T 0)
+    (p₁:tilt44 q z δ<2*(k+T₁.natDegree)+cut44 q c S T 1)
+    (p₂:tilt44 q z δ<2*(j+T₂.natDegree)+cut44 q c S T 2)
+    (U:Submodule L (q.space L))
+    (ok:∀a∈U,q.constraints (h.map μ) (f.map μ) (μ r) (μ m) (μ B) (μ T₀) (μ T₁) (μ T₂)
+       (σ y) (value51 (h.map μ) (f.map μ) dL (σ y)) a)
+    (hi:∀u∈U,orders44 (upper q w H z δ (μ r) (μ m) h' f') h' f' dL u (revTag w (σ y)) S T):
+    let F:=q.family h f r m
+    let z:=value51 h f d y
+    let V:=q.projSub (K:=K) U
+    (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
+        paid j (fun a:V=>F.two y z a.val):=by
+   have sub: ∀u∈q.projSub U,q.tallConstraints (tilt44 q z δ) (cut44 q c S T)
+       h f r m B T₀ T₁ T₂ y (value51 h f d y) u:=by
+     apply Layout.projSub_tall _ _ _ _ _ _ _ _ _ _ _ _ _ rn U
+     intro u hu
+     rw [liftRat_value N NL]
+     refine stretch NL a v (natDegree_map_le.trans md) (Polynomial.map_ne_zero rn) ?_ ?_ u _ dy ?_ (hi u hu)
+     · change (r.map ι).natDegree=b
+       rw [natDegree_map,rd]
+     · change (B.map ι).natDegree+c=q.D
+       rw [natDegree_map,bd]
+     exact ok u hu
+   exact ⟨fun u=>(sub _ u.property).1.vanish bn p₀,
+       Tall.pay rn bn n₁ kp p₁ (fun u=>(sub _ u.property).2.1),
+       Tall.pay rn bn n₂ jp p₂ (fun u=>(sub _ u.property).2.2)⟩
+
+include N NL a v in
 theorem clipTall {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
     (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
     (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b) (bd:B.natDegree+c=q.D)
@@ -318,23 +350,11 @@ theorem clipTall {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
     let z:=value51 h f d y
     let V:=q.projSub (K:=K) U
     (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
-        paid j (fun a:V=>F.two y z a.val):=by
-   have sub: ∀u∈q.projSub U,q.tallConstraints (tilt44 q z δ) (cut44 q c S T)
-       h f r m B T₀ T₁ T₂ y (value51 h f d y) u:=by
-     apply Layout.projSub_tall _ _ _ _ _ _ _ _ _ _ _ _ _ rn U
-     obtain ⟨tl⟩:=tt.extend51 N NL
-     intro u hu
-     rw [liftRat_value N NL]
-     refine stretch NL a v (natDegree_map_le.trans md) (Polynomial.map_ne_zero rn) ?_ ?_ u _ dy ?_ (hi u hu)
-     · change (r.map ι).natDegree=b
-       rw [natDegree_map,rd]
-     · change (B.map ι).natDegree+c=q.D
-       rw [natDegree_map,bd]
-     exact Layout.constrain tl (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
+        paid j (fun a:V=>F.two y z a.val) :=by
+   refine clipTallConstraints N NL a v kp jp md rn bn rd bd dy n₁ n₂ p₀ p₁ p₂ U ?_ hi
+   obtain ⟨tl⟩:=tt.extend51 N NL
+   exact fun u hu => Layout.constrain tl (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
        (Polynomial.map_ne_zero n₂) (c₀.map μ) (c₁.map μ) (c₂.map μ) u (ok u hu)
-   exact ⟨fun u=>(sub _ u.property).1.vanish bn p₀,
-       Tall.pay rn bn n₁ kp p₁ (fun u=>(sub _ u.property).2.1),
-       Tall.pay rn bn n₂ jp p₂ (fun u=>(sub _ u.property).2.2)⟩
 #print axioms clipTall
 
 end Mirror51

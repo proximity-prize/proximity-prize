@@ -5,17 +5,14 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
 def Empty (p:Forest g B):= ∀s:g.Sect B,s.P.eval 0≠0
-
 theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
     (∑s∈p.S 0,s.m 0)+n≤ g.firstCap:=by
   obtain ⟨q,qn,hc,v,h⟩:=g.head_poly_plus p.hp
@@ -48,7 +45,6 @@ theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
   rw [natDegree_mul (Finset.prod_ne_zero_iff.mpr (fun _ _=>pow_ne_zero _ (X_sub_C_ne_zero _)))
     (pow_ne_zero _ X_ne_zero),natDegree_prod _ _ (fun s _=>pow_ne_zero _ (X_sub_C_ne_zero _))] at d
   simpa only [natDegree_pow,natDegree_X_sub_C,natDegree_X,mul_one] using d
-
 theorem aug_vert (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
     (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V≤4*f.V+1:=by
   have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)≤(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
@@ -62,7 +58,6 @@ theorem aug_vert (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
     · norm_num
     exact_mod_cast le_of_not_gt high)
   norm_num;linarith
-
 theorem aug_one (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
     5*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))≤4*f.F i+5:=by
   rcases (m.depth_lo (f.θ i)).eq_or_lt with z|h
@@ -73,7 +68,6 @@ theorem aug_one (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
     rw [frac_eq ((m.depth_null _ h _ (e s)).trans (by positivity)),mul_zero]
   simp only [zero,Finset.sum_const_zero,zero_add]
   exact f.f_shadow pf t i
-
 theorem aug_total (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5):
     5*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))≤4*(∑i,f.F i)+20:=by
   rw [Finset.sum_comm,Finset.mul_sum (a:=4),Finset.mul_sum (a:=(n:ℝ)),←Finset.sum_add_distrib]
@@ -81,7 +75,6 @@ theorem aug_total (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5):
   rw [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
   norm_num at z
   exact z
-
 include f in
 theorem budget_empty [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
     (ph:OrdinaryOrder g.h n) (t:n≤5):

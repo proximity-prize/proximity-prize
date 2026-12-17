@@ -10,52 +10,39 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 structure Block (K:Type) [Field K] where
   a : BiPoly K
   b : BiPoly K
   c : BiPoly K
   e : BiPoly K
-
 namespace Block
 variable {s : Finset (FractionRing K[X])} {C:BiPoly K} {n i j:ℕ} (p:Block K)
-
 def holds (p:Block K) (h:BiPoly K) (d:Hasse E) (s:Finset E) :=
   ∀ y∈s,V(y) p.e=V(y) p.a*Z h d y^3+V(y) p.b*Z h d y^2+V(y) p.c*Z h d y
-
 def cap (p:Block K) (n:ℕ) :=
   p.a.natDegree≤ n ∧ p.b.natDegree≤ n ∧ p.c.natDegree≤ n ∧ p.e.natDegree≤ n
-
 def d₁ (p:Block K) (h:BiPoly K) (d:Hasse E) (y:E) :=
   V(y) p.c+V(y) p.a*Z h d y^2
-
 def d₂ (p:Block K) (h:BiPoly K) (d:Hasse E) (y:E) :=
   V(y) p.b+V(y) p.a*Z h d y
-
 def discr (p:Block K) := p.a*p.e+p.b*p.c
-
 omit [CharP K 2] in
 theorem dde (q:p.holds h d s) {y:E} (ys:y∈s) :
     V(y) p.discr=p.d₁ h d y*p.d₂ h d y := by
   simp only [discr,d₁,d₂,map_add,map_mul,q y ys]
   ring
-
 omit [CharP K 2] in
 theorem dm {u v:BiPoly K} (hu:u.natDegree≤ i) (hv:v.natDegree≤ j) :
     (u*v).natDegree≤ i+j := natDegree_mul_le.trans (Nat.add_le_add hu hv)
@@ -65,23 +52,18 @@ theorem da {u v:BiPoly K} (hu:u.natDegree≤ i) (hv:v.natDegree≤ i) :
 omit [CharP K 2] in
 theorem ds {u v:BiPoly K} (hu:u.natDegree≤ i) (hv:v.natDegree≤ i) :
     (u-v).natDegree≤ i := (natDegree_sub_le _ _).trans (max_le hu hv)
-
 omit [CharP K 2] in
 theorem dc (pc:p.cap n) : p.discr.natDegree≤ n+n :=
   da (dm pc.1 pc.2.2.2) (dm pc.2.1 pc.2.2.1)
-
 def rest (p:Block K) (A B C:BiPoly K) :=
   A*A*p.c-A*B*p.b+(B*B+A*C)*p.a
-
 def tail (p:Block K) (A B C:BiPoly K) :=
   A*A*p.e-A*C*p.b+B*C*p.a
-
 omit [CharP K 2] in
 theorem short (q:p.holds h d s) (r:common h d s A B C) (y:E) (ys:y∈s) :
     V(y) (p.tail A B C)=V(y) (p.rest A B C)*Z h d y := by
   simp only [tail,rest,map_add,map_sub,map_mul,r y ys,q y ys]
   ring
-
 omit [CharP K 2] in
 theorem costs (pc:p.cap n) (ac:A.natDegree≤2*n) (bc:B.natDegree≤2*n) (cc:C.natDegree≤2*n) :
     (p.rest A B C).natDegree≤5*n ∧ (p.tail A B C).natDegree≤5*n := by
@@ -89,7 +71,6 @@ theorem costs (pc:p.cap n) (ac:A.natDegree≤2*n) (bc:B.natDegree≤2*n) (cc:C.n
   exact ⟨da (ds (dm (dm ac ac) pc.2.2.1) (dm (dm ac bc) pc.2.1))
             (dm (da (dm bc bc) (dm ac cc)) pc.1),
          da (ds (dm (dm ac ac) pc.2.2.2) (dm (dm ac cc) pc.2.1)) (dm (dm bc cc) pc.1)⟩
-
 theorem test (r:common h d s A B C) (z:p.rest A B C=0) {y:E} (ys:y∈s)
     (an:V(y) A≠0) (bn:V(y) B≠0) (d1:p.d₁ h d y=0) :
     (p.d₂ h d y=0→ V(y) p.a=0) ∧ (V(y) p.a=0→ V(y) p.b=0) := by
@@ -108,9 +89,7 @@ theorem test (r:common h d s A B C) (z:p.rest A B C=0) {y:E} (ys:y∈s)
     simp only [d₂,j,mul_zero,zero_mul,add_zero] at g
     exact (mul_eq_zero.mp g.symm).resolve_left (mul_ne_zero an bn)
 end Block
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -124,35 +103,27 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Block
 variable {s : Finset (FractionRing K[X])} {C:BiPoly K} {n i j:ℕ} (p:Block K)
-
 def lock (h:BiPoly K) (d:Hasse E) (s:Finset E) (n:ℕ) :=
   ∀ t:Finset E, t⊆s → s.card≤2*t.card →
     ∀ A B C:BiPoly K, common h d t A B C → A.natDegree≤5*n → B.natDegree≤5*n →
       C.natDegree≤5*n → (A=0 ↔ B=0)
-
 def quad (h:BiPoly K) (d:Hasse E) (s:Finset E) (n:ℕ) :=
   ∃ A B C:BiPoly K, A≠0 ∧ B≠0 ∧ common h d s A B C ∧ A.natDegree≤2*n ∧
     B.natDegree≤2*n ∧ C.natDegree≤2*n
-
 theorem clearFirst (guard:lock h d s n) (q:p.holds h d s) (pc:p.cap n) (pa:p.a≠0) :
     p.discr≠0 := by
   intro z
@@ -182,7 +153,6 @@ theorem clearFirst (guard:lock h d s n) (q:p.holds h d s) (pc:p.cap n) (pa:p.a�
       linear_combination r - V(y) p.a*Z h d y*CharTwo.two_eq_zero (R:=E)
     exact pa ((guard _ Finset.sdiff_subset big2 0 p.a p.b u
       (by simp) (pc.1.trans (by omega)) (pc.2.1.trans (by omega))).mp rfl)
-
 omit [CharP K 2] in
 theorem noRest (guard:lock h d s n) (q:p.holds h d s) (pc:p.cap n)
     (r:common h d s A B C) (ac:A.natDegree≤2*n) (bc:B.natDegree≤2*n)
@@ -192,7 +162,6 @@ theorem noRest (guard:lock h d s n) (q:p.holds h d s) (pc:p.cap n)
     rw [map_zero,zero_mul,zero_add,p.short q r y ys]
   have co:=p.costs pc ac bc cc
   exact (guard s (Finset.Subset.refl _) (by omega) _ _ _ jo (by simp) co.1 co.2).mp rfl
-
 omit [CharP K 2] in
 theorem noQuad (guard:lock h d s n) (none:¬quad h d s n)
     (r:common h d s A B C) (ac:A.natDegree≤2*n) (bc:B.natDegree≤2*n)
@@ -203,13 +172,11 @@ theorem noQuad (guard:lock h d s n) (none:¬quad h d s n)
     by_contra v
     exact none ⟨A,B,C,v,fun t=>v (e.mpr t),r,ac,bc,cc⟩
   exact ⟨z,e.mp z⟩
-
 omit [CharP K 2] in
 theorem drop (q:p.holds h d s) (pa:p.a=0) :
     common h d s p.b p.c p.e := by
   intro y ys
   rw [q y ys,pa,map_zero,zero_mul,zero_add]
-
 omit [CharP K 2] in
 theorem matching (guard:lock h d s n) (none:¬quad h d s n)
     (q:p.holds h d s) (pc:p.cap n) (t:Block K) (u:t.holds h d s) (tc:t.cap n) :
@@ -223,7 +190,6 @@ theorem matching (guard:lock h d s n) (none:¬quad h d s n)
     ((ds (dm pc.1 tc.2.2.1) (dm tc.1 pc.2.2.1)).trans (by omega))
     ((ds (dm pc.1 tc.2.2.2) (dm tc.1 pc.2.2.2)).trans (by omega))
   exact ⟨sub_eq_zero.mp w.1,sub_eq_zero.mp w.2⟩
-
 omit [CharP K 2] in
 theorem single (guard:lock h d s n) (none:¬quad h d s n)
     (q:p.holds h d s) (pc:p.cap n) (t:Block K) (u:t.holds h d s) (tc:t.cap n)
@@ -243,11 +209,8 @@ theorem single (guard:lock h d s n) (none:¬quad h d s n)
   have g:=congrArg (V(y)) w.1
   rw [map_mul,map_mul,d0,zero_mul] at g
   exact ⟨d0,(mul_eq_zero.mp g).resolve_left an⟩
-
 end Block
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -261,27 +224,21 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 section
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 open Block
 variable {s : Finset (FractionRing K[X])} {n m k j i l : ℕ}
-
 theorem twoRankWitness (t r:Finset E) (p:∀y:E,y∈t→ Packet K M k)
     (q:∀y:E,y∈r→ Packet K M j)
     (room:t.card*k+r.card*j< finrank K M) :
@@ -297,7 +254,6 @@ theorem twoRankWitness (t r:Finset E) (p:∀y:E,y∈t→ Packet K M k)
   have b:R u=0:=congrArg Prod.snd (LinearMap.mem_ker.mp hu)
   exact ⟨u,un,fun y hy=>(p y hy).zero (congrFun a (⟨y,hy⟩:t)),
     fun y hy=>(q y hy).zero (congrFun b (⟨y,hy⟩:r))⟩
-
 omit [CharP K 2] in
 theorem blockZero (guard:lock h d s n) (many : n< s.card) (t:Block K)
     (q:t.holds h d s) (tc:t.cap n) (a:t.a=0) (b:t.b=0) :
@@ -307,7 +263,6 @@ theorem blockZero (guard:lock h d s n) (many : n< s.card) (t:Block K)
   refine ⟨c,sep (tc.2.2.2.trans_lt many) ?_⟩
   intro y ys
   simp only [q y ys,a,b,c,map_zero,zero_mul,add_zero]
-
 theorem guardTests (guard:lock h d s n) (many : n< s.card) (P:M→ Block K)
     (inj : ∀u,(P u).a=0→(P u).b=0→(P u).c=0→(P u).e=0→ u=0)
     (q:∀u,(P u).holds h d s) (tc:∀u,(P u).cap n) (room:0< finrank K M) :
@@ -335,15 +290,12 @@ theorem guardTests (guard:lock h d s n) (many : n< s.card) (P:M→ Block K)
   intro y ys j u d1
   have z:=(P w).single guard yes (q w) (tc w) (P u) (q u) (tc u) ys j d1
   exact ⟨fun _=>z.1,fun _=>z.2⟩
-
 end
 section
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 open Block
 variable {s : Finset (FractionRing K[X])} {n m k j i l : ℕ}
-
 include N in
 theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     (root : ∀ a : K[X],a.derivative=0 → ∃ z,a=z^2)
@@ -400,13 +352,11 @@ theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     exact (both y hy).2 (by rw [a,map_zero])
   have z:=blockZero guard (by omega) (P u) (q u) (tc u) a b
   exact nn (inj u a b z.1 z.2)
-
 end
 section
 def R51 (h f:BiPoly K) := C X*(f+X*dXBi h)+X*h
 def S51 (h f:BiPoly K) := J51 h f (R51 h f)+(dXBi h)^2*R51 h f
 def value51 (h f:BiPoly K) (d:Hasse E) (y:E) := Z h d y+V(y) (S51 h f)
-
 theorem grad (p:Plane51 h f) : dXBi (R51 h f)=f ∧ (R51 h f).derivative=h := by
   constructor
   · simp only [R51,dXBi_add,dXBi_mul,dxC,derivative_X,dxX,p.fx,dx2,map_one,
@@ -415,15 +365,12 @@ theorem grad (p:Plane51 h f) : dXBi (R51 h f)=f ∧ (R51 h f).derivative=h := by
   · have e : (dXBi h).derivative=0:=by rw [←dxy,p.hy,dxzero]
     simp only [R51,derivative_C,map_add,derivative_mul,p.fy,e,derivative_X,p.hy,zero_mul,
       mul_zero,zero_add,one_mul,add_zero,CharTwo.add_self_eq_zero]
-
 theorem closed (p:Plane51 h f) : D51 h f (R51 h f)=0 := by
   rw [D51,(grad p).1,(grad p).2,mul_comm f h,CharTwo.add_self_eq_zero]
-
 include N in
 theorem evFirst (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
     d.d1 (V(y) (R51 h f))=0 := by
   rw [(chain N y _).1,(grad p).1,(grad p).2,dy,mul_comm,CharTwo.add_self_eq_zero]
-
 include N in
 theorem evSecond (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
     value51 h f d y =
@@ -432,13 +379,11 @@ theorem evSecond (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
   rw [(grad p).2] at e
   rw [value51,S51,Z,map_add,map_mul,map_pow]
   linear_combination e
-
 include N in
 theorem evFlat (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
     d.d1 (value51 h f d y)=0 := by
   rw [evSecond N p y dy,map_add,d.m1,d.m1,(iter N _).2.2,evFirst N p y dy,
     d.sq1,d.sq1,map_zero,mul_zero,zero_mul,mul_zero,zero_mul,add_zero,add_zero]
-
 end
 section
 open Module
@@ -447,7 +392,6 @@ omit [CharP K 2] in
 theorem mulScalar (a:K) (B:BiPoly K) : a • B = C (C a)*B := by
   apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro i
   rw [AddMonoidAlgebra.coeff_smul_apply,coeff_C_mul,smul_eq_C_mul]
-
 include N in
 theorem pack {k:ℕ} (y z:E) (zn:z≠0)
     (B:M→ₗ[K] BiPoly K)
@@ -480,7 +424,6 @@ theorem pack {k:ℕ} (y z:E) (zn:z≠0)
   have e:=eq u
   rw [hu,map_zero] at e
   exact (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero 2 zn)
-
 end
 section
 open Module
@@ -517,7 +460,6 @@ theorem packValue {k:ℕ} (z:E) (zn:z≠0)
   have e:=eq u
   rw [hu,map_zero] at e
   exact (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero 2 zn)
-
 include N in
 theorem packetValue {k:ℕ} (kp:0< k) (B:M→ E)
     (add:∀u v,B (u+v)=B u+B v) (sm:∀(a:K) u,B (a•u)=φ (C a)*B u)
@@ -543,11 +485,9 @@ theorem packetValue {k:ℕ} (kp:0< k) (B:M→ E)
     rw [map_mul,map_pow] at eq
     rw [div_pow,div_mul_eq_mul_div,eq_div_iff (pow_ne_zero 2 tt),mul_comm]
     exact eq
-
 def paid {M:Type} (k:ℕ) (Q:M→ FractionRing K[X]) :=
   ∃P T:K[X],P≠0 ∧ T≠0 ∧ ∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree) ∧
     T^2∣G ∧ φ G=φ P^2*Q u
-
 include N in
 theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
     (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0) (dz:d.d1 z=0)
@@ -565,7 +505,6 @@ theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
       apply mul_left_cancel₀ ny
       rw [←evD N y dy,en,map_zero,mul_zero]
     rw [map_add,d.m1,e _ (da u),e _ (db u),dz,zero_mul,mul_zero,add_zero,add_zero]
-
 end
 end Sections51
 end
@@ -581,41 +520,32 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 open Block
 variable {s : Finset (FractionRing K[X])} {n m k j i l : ℕ}
-
 structure Four (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M] where
   a : M→ₗ[K] BiPoly K
   b : M→ₗ[K] BiPoly K
   c : M→ₗ[K] BiPoly K
   e : M→ₗ[K] BiPoly K
-
 namespace Four
 variable (F:Four K M)
 def shift (S:BiPoly K) (u:M) : Block K :=
   ⟨F.a u,F.b u+F.a u*S,F.c u+F.a u*S^2,F.e u+F.c u*S+F.b u*S^2+F.a u*S^3⟩
-
 def out (y X:E) (u:M) := V(y) (F.a u)*X^3+V(y) (F.b u)*X^2+V(y) (F.c u)*X+V(y) (F.e u)
 def one (y X:E) (u:M) := V(y) (F.c u)+V(y) (F.a u)*X^2
 def two (y X:E) (u:M) := V(y) (F.b u)+V(y) (F.a u)*X
-
 omit [FiniteDimensional K M] in
 theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
     (F.shift (S51 h f) u).holds h d s := by
@@ -630,20 +560,16 @@ theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
   generalize V(y) (F.c u)=c at *
   linear_combination e - (a*z^3+2*a*S*z^2+2*a*S^2*z+b*z^2+b*S*z+c*z)*
     CharTwo.two_eq_zero (R:=E)
-
 omit [FiniteDimensional K M] in
 theorem dOne (y:E) (u:M) :
     (F.shift (S51 h f) u).d₁ h d y=F.one y (value51 h f d y) u := by
   simp only [shift,Block.d₁,value51,one,map_add,map_mul,map_pow,CharTwo.add_sq];ring
-
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem dTwo (y:E) (u:M) :
     (F.shift (S51 h f) u).d₂ h d y=F.two y (value51 h f d y) u := by
   simp only [shift,Block.d₂,value51,two,map_add,map_mul];ring
-
 def faithful := ∀u,F.a u=0→ F.b u=0→ F.c u=0→ F.e u=0→ u=0
 def flat (h f:BiPoly K) := ∀u,D51 h f (F.a u)=0 ∧ D51 h f (F.b u)=0 ∧ D51 h f (F.c u)=0
-
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem shiftInj (S:BiPoly K) (inj:F.faithful) (u:M)
     (a:(F.shift S u).a=0) (b:(F.shift S u).b=0) (c:(F.shift S u).c=0)
@@ -652,11 +578,8 @@ theorem shiftInj (S:BiPoly K) (inj:F.faithful) (u:M)
   simp only [shift,a,zero_mul,add_zero] at b c
   simp only [shift,a,b,c,zero_mul,add_zero] at e
   exact inj u a b c e
-
 end Four
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -670,39 +593,30 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Grove
-
 def Budget (K:Type) [Field K] {M:Type} [AddCommGroup M] [Module K M] (n:ℕ) (P:M→ Prop) :=
   ∃ U:Submodule K M, finrank K M≤ finrank K U+n ∧ ∀ u∈U,P u
-
 namespace Budget
 variable {i j:ℕ} {P Q:M→ Prop}
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem map (p:Budget K i P) (h:∀u,P u→ Q u) : Budget K i Q := by
   obtain ⟨U,a,b⟩:=p
   exact ⟨U,a,fun u hu=>h u (b u hu)⟩
-
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem free (h:∀u,P u) : Budget K 0 P := by
   exact ⟨⊤,by simp,fun u _=>h u⟩
-
 omit [CharP K 2] in
 theorem add (p:Budget K i P) (q:Budget K j Q) :
     Budget K (i+j) (fun u=>P u ∧ Q u) := by
@@ -711,7 +625,6 @@ theorem add (p:Budget K i P) (q:Budget K j Q) :
   have:=Submodule.finrank_sup_add_finrank_inf_eq U W
   have h:=(U⊔W).finrank_le
   exact ⟨U⊓W,by omega,fun u hu=>⟨b u hu.1,e u hu.2⟩⟩
-
 omit [CharP K 2] in
 theorem all {I:Type} {p:I→ M→ Prop} {n:I→ℕ} (s:Finset I) (h:∀i∈s,Budget K (n i) (p i)) :
     Budget K (∑i∈s,n i) (fun u=>∀i∈s,p i u) := by
@@ -724,7 +637,6 @@ theorem all {I:Type} {p:I→ M→ Prop} {n:I→ℕ} (s:Finset I) (h:∀i∈s,Bud
     rcases Finset.mem_insert.mp hj with rfl|v
     · exact hu.1
     exact hu.2 j v
-
 omit [CharP K 2] in
 theorem tests (J:Type) [Fintype J] (f:J→ M→ₗ[K] K) :
     Budget K (Fintype.card J) (fun u=>∀j,f j u=0) := by
@@ -734,9 +646,7 @@ theorem tests (J:Type) [Fintype J] (f:J→ M→ₗ[K] K) :
   have e:=L.finrank_range_add_finrank_ker
   exact ⟨L.ker,by omega,fun u hu j=>congrFun (LinearMap.mem_ker.mp hu) j⟩
 end Budget
-
 def tri (d:ℕ) := d*(d+1)/2
-
 theorem triEq (d:ℕ) : (∑i∈Finset.range d,(d-i))=tri d := by
   have z : (∑i∈Finset.range d,(d-i))+(∑i∈Finset.range d,i)=d*d:=by
     rw [←Finset.sum_add_distrib,Finset.sum_congr rfl
@@ -751,11 +661,8 @@ theorem triEq (d:ℕ) : (∑i∈Finset.range d,(d-i))=tri d := by
   unfold tri
   rw [mul_add,mul_one]
   omega
-
 end Grove
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -769,30 +676,23 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d : Hasse (FractionRing K[X])}
 variable (N : Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R : BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Grove
-
 def chart (P:K[X]) (k:ℕ) : BiPoly K→ₗ[K] BiPoly K where
   toFun :=fun A=>A.comp (C P+C (X^k)*X)
   map_add':=fun _ _=>add_comp
   map_smul':=fun a b=>smul_comp a b _
-
 omit [CharP K 2] in
 theorem chartApply (P:K[X]) (k:ℕ) (A:BiPoly K) :
     chart P k A=A.comp (C P+C (X^k)*X) := rfl
@@ -802,7 +702,6 @@ theorem chartMul (P:K[X]) (k:ℕ) (A B:BiPoly K) :
 omit [CharP K 2] in
 theorem chartPow (P:K[X]) (k:ℕ) (A:BiPoly K) (n:ℕ) :
     chart P k (A^n)=(chart P k A)^n := pow_comp _ _ _
-
 omit [CharP K 2] in
 theorem scaled (A:BiPoly K) (p:K[X]) (i:ℕ) :
     (A.comp (C p*X)).coeff i=p^i*A.coeff i := by
@@ -814,20 +713,16 @@ theorem scaled (A:BiPoly K) (p:K[X]) (i:ℕ) :
     split_ifs with h
     · subst j;ring
     · rw [mul_zero]
-
 omit [CharP K 2] in
 theorem chartStep (A:BiPoly K) (P:K[X]) (k i:ℕ) :
     (chart P (k+1) A).coeff i=X^i*(chart P k A).coeff i := by
   rw [←scaled,chartApply,chartApply,comp_assoc,add_comp,C_comp,mul_comp,C_comp,X_comp,
     pow_succ,map_mul,mul_assoc]
-
 def order (P:K[X]) (k d:ℕ) (A:BiPoly K) := C (X^d)∣chart P k A
 def sees (P:K[X]) (k d:ℕ) (A:BiPoly K) := order P k (2*d) A
-
 omit [CharP K 2] in
 theorem order_iff (P:K[X]) (k d:ℕ) (A:BiPoly K) :
     order P k d A ↔ ∀i,X^d∣(chart P k A).coeff i := C_dvd_iff_dvd_coeff _ _
-
 omit [CharP K 2] in
 theorem rebase (P Q:K[X]) (k d:ℕ) (A:BiPoly K) (share:X^k∣Q-P) :
     order P k d A → order Q k d A := by
@@ -838,11 +733,8 @@ theorem rebase (P Q:K[X]) (k d:ℕ) (A:BiPoly K) (share:X^k∣Q-P) :
   rw [mul_comp,C_comp,chartApply,comp_assoc,add_comp,C_comp,mul_comp,C_comp,X_comp,
     mul_add,←add_assoc,←map_mul,←map_add,←eq,add_sub_cancel] at t
   exact t
-
 end Grove
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end

@@ -5,7 +5,6 @@ set_option maxHeartbeats 4200000
 set_option maxRecDepth 6300
 namespace AstraLog6430
 variable {P i b v kd r e w a G c:ℤ}
-
 theorem evenCut50 (wide:P=128∨130≤ P) (st:EvenReal48 P i b v kd r e w a G c)
     {ρ:ℤ} (nn:0≤ρ) (rb:8*kd-4*w-34-31*i≤ρ):
     224*v-251*i+28*b≤102*kd+84*r-107*w-14*e+28*c+2*ρ:=by

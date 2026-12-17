@@ -19,21 +19,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 end LinearJet.Pencil.Reduced
 end
 end Family47
@@ -57,38 +53,31 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 namespace Equiv
 variable (u:v.Equiv w) {U:Finset K}
 open B6407Prefix.Sphere47
-
 section
 theorem collision_det47 {y a:K} (hy:y∈u.V) (ha:a∈u.V)
     (e:u.tag47 y=u.tag47 a):u.det47 y a=0:=by
   apply (mul_eq_zero.mp (show u.denom u.z*u.det47 y a=0 by
     rw [←u.detspec,(u.tags hy ha).mp e,CharTwo.add_self_eq_zero])).resolve_left u.dn0
-
 theorem collision_char47 (hq:q=1∨q=2) {y a:K} (ne:y≠a):IsUnit (C (y^q)+C (a^q)):=by
   have one:=zc47_unit hq ne
   have e:(C (y^q)+C (a^q))^2=zc47 q y-zc47 q a:=by
     rw [sub_eq_add_neg,CharTwo.neg_eq,add_pow_char _ _ 2];rfl
   rw [←e,sq] at one
   exact isUnit_of_mul_isUnit_left one
-
 theorem collision_cap47 (hq:q=1∨q=2) {y a:K} (hy:y∈u.V) (ha:a∈u.V)
     (e:u.tag47 y=u.tag47 a) (ne:y≠a):
     v.t.natDegree=0∧v.V.natDegree≤1048575+(p.r u.z).natDegree:=by
@@ -98,7 +87,6 @@ theorem collision_cap47 (hq:q=1∨q=2) {y a:K} (hy:y∈u.V) (ha:a∈u.V)
   have iu:=collision_char47 hq ne
   have dv:v.t∣v.V:=by
     obtain ⟨b,hb⟩:=isUnit_iff_exists_inv.mp iu
-
     have ht:v.t∣(C (y^q)+C (a^q))*v.V:=by
       rw [h]
       exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_left _ _) _) (dvd_mul_of_dvd_right (dvd_mul_left _ _) _)
@@ -118,11 +106,9 @@ theorem collision_cap47 (hq:q=1∨q=2) {y a:K} (hy:y∈u.V) (ha:a∈u.V)
   refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
   · exact natDegree_mul_le.trans (Nat.add_le_add (w.pd _ (u.good y hy).mem) (by omega))
   · exact natDegree_mul_le.trans (Nat.add_le_add (w.pd _ (u.good a ha).mem) (by omega))
-
 end
 section
 def shift47 (a y:K):=u.denom a*w.P y+v.u a y
-
 theorem shift_cross47 (a y b:K):
     u.shift47 a y*u.denom b+u.shift47 a b*u.denom y=u.denom a*u.det47 y b:=by
   let c:=fun r:K=>C (r^q)
@@ -130,7 +116,6 @@ theorem shift_cross47 (a y b:K):
       ((p.r₀+c a*p.r₁)*v.t*w.P b+(c a+c b)*v.V)*((p.r₀+c y*p.r₁)*v.t)=
       (p.r₀+c a*p.r₁)*v.t*(w.P y*((p.r₀+c b*p.r₁)*v.t)+w.P b*((p.r₀+c y*p.r₁)*v.t)+(c y+c b)*v.V)
   linear_combination (p.r₀*c a+p.r₁*c y*c b)*v.V*v.t*CharTwo.two_eq_zero (R:=K[X])
-
 theorem shift_compose47 (a y:K):
     p.r a*v.t*u.numer y+v.u u.z a*u.denom y=u.denom u.z*u.shift47 a y:=by
   let c:=fun r:K=>C (r^q)
@@ -138,7 +123,6 @@ theorem shift_compose47 (a y:K):
       (c u.z+c a)*v.V*((p.r₀+c y*p.r₁)*v.t)=
       (p.r₀+c u.z*p.r₁)*v.t*((p.r₀+c a*p.r₁)*v.t*w.P y+(c a+c y)*v.V)
   linear_combination (p.r₀*c u.z+p.r₁*c a*c y)*v.V*v.t*CharTwo.two_eq_zero (R:=K[X])
-
 theorem shift_exists47 (hq:q=1∨q=2) {y b:K} (hy:y∈u.V) (hb:b∈u.V)
     (e:u.tag47 y=u.tag47 b) (ne:y≠b) (a:K):
     ∃A:K[X],u.shift47 a y=u.denom y*A:=by
@@ -153,7 +137,6 @@ theorem shift_exists47 (hq:q=1∨q=2) {y b:K} (hy:y∈u.V) (hb:b∈u.V)
   apply cop.dvd_of_dvd_mul_right
   rw [(eq_neg_of_add_eq_zero_left z).trans (CharTwo.neg_eq _)]
   exact dvd_mul_left _ _
-
 end
 end Equiv
 end LinearJet.Pencil.Reduced
@@ -179,27 +162,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 namespace Layer47
 variable {T:Type*} [DecidableEq T] (tag:K→ T) (U:Finset K)
 def group (a:T):=U.filter (fun y=>tag y=a)
 def hits (m:ℕ):=(U.image tag).filter (fun a=>m≤(group tag U a).card)
 def keep (m:ℕ):=(hits tag U m).biUnion (group tag U)
-
 theorem select (m:ℕ) (tilt:K→ℕ):
     ∃W⊆U,Set.InjOn tag W∧W.card=(hits tag U m).card ∧
       ∀y∈W,m≤(group tag U (tag y)).card ∧ ∀b∈group tag U (tag y),tilt y≤ tilt b:=by
@@ -214,7 +192,6 @@ theorem select (m:ℕ) (tilt:K→ℕ):
   · intro y h
     obtain ⟨a,ha,rfl⟩:=Finset.mem_image.mp h
     exact (Finset.mem_filter.mp (hrep a ha)).1
-
   · intro y hy z hz e
     obtain ⟨a,ha,rfl⟩:=Finset.mem_image.mp hy
     obtain ⟨b,hb,rfl⟩:=Finset.mem_image.mp hz
@@ -227,7 +204,6 @@ theorem select (m:ℕ) (tilt:K→ℕ):
     obtain ⟨a,ha,rfl⟩:=Finset.mem_image.mp h
     rw [eq a ha]
     exact ⟨(Finset.mem_filter.mp ha).2,minrep a ha⟩
-
 theorem keep_spec (m:ℕ):
     keep tag U m⊆U∧(keep tag U m).image tag ⊆ hits tag U m ∧
     (keep tag U m).card=∑a∈hits tag U m,(group tag U a).card:=by
@@ -244,13 +220,11 @@ theorem keep_spec (m:ℕ):
     apply Finset.disjoint_left.mpr
     intro y h1 h2
     exact ne ((Finset.mem_filter.mp h1).2.symm.trans (Finset.mem_filter.mp h2).2)
-
 theorem sizes:
     ∑a∈U.image tag,(group tag U a).card=U.card:=by
   simpa [group] using Finset.sum_fiberwise_of_maps_to
     (s:=U) (t:=U.image tag) (g:=tag) (fun y hy=>Finset.mem_image_of_mem tag hy) (fun _=>1:K→ℕ)
 end Layer47
-
 end LinearJet.Pencil.Reduced
 end
 end Family47

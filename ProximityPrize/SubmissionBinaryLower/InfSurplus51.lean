@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.BlockInfGain51
 import ProximityPrize.SubmissionBinaryLower.FourthMotionSurplus48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -17,11 +16,9 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 private theorem fixed_tests_sum48 {R:Type} [Fintype R] (m s b J T:ℕ)
     (lo:2*m≤ J+s) (hi:b≤ m) (n:ℕ) (g:R→ℕ)
     (cnt:Fintype.card R=n) (eq: ∀j,g j=m):
@@ -30,32 +27,25 @@ private theorem fixed_tests_sum48 {R:Type} [Fintype R] (m s b J T:ℕ)
   simp only [eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,cnt,
     B6402RegularSystem.card_tests m s b J T lo hi]
   rfl
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
 open Pole48.Infinity51
-
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-
 private theorem finalize51 {x y u v W R C cheap paid tests:ℕ} {ct dt cost discount:ℤ}
     (h1:u≤2*x) (h2:2*y≤ v) (h3:2*(cheap:ℤ)≤ ct) (h4:(paid:ℤ)+discount≤ dt)
     (h5:2*(tests:ℤ)≤ cost)
     (p:(v:ℤ)+2*(((W:ℤ)-R)+C+dt)+ct+cost-2*discount<(u:ℤ)):
     W+C+(tests+(cheap+paid))+y< x+R:=by omega
-
 theorem tester_cap (q H e β:ℕ):
     2*(Fintype.card (Rows e (β*2072) (246247809*q+2072*H)):ℤ)≤ tester51 q H e β:=by
   have t:=card_bound e (β*2072) (246247809*q+2072*H)
   zify at t
   unfold tester51
   linarith only [t]
-
-theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5554181)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -66,10 +56,9 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     let T:=246247809*q
     let W:=workload f U L t.natDegree B+10360*e
     let R:=↥(regular f);
-
         (∑ i,Fintype.card (Seeds (gate2Depth f U i) 2072 q T)) +
           (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2072 156 13537 (T+2072*H))) +
-          Fintype.card (Rows e (β*2072) (T+2072*H)⊕E⊕p.Charge 2072 13537 (T+2072*H) 8400 9761) +
+          Fintype.card (Rows e (β*2072) (T+2072*H)⊕E⊕p.Charge 2072 13537 (T+2072*H) 7200 9761) +
           Fintype.card (TotalSlots wY (W - wdeg wY f.F) 2071 q (T - H) 13532) <
         Fintype.card (TotalSlots wY W 2072 q T 13537) +
           ∑ i,Fintype.card (Seeds (gate2Depth f U i - f.k i) 2071 q (T - H)):=by
@@ -118,7 +107,7 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     have hlin:(linearDimension wY (W - f.WF) 2071 q (T - H) 13532 2:ℤ) +
           2*((∑ i,gate2LocalCost q T H (gate2Depth f U i) (f.k i)) +
             ((regular f).card:ℤ)*(feeRows 4744 2072 156 13537:ℤ)*((T:ℤ)+2072*H+1) +
-            slot q H (count f.k 0) U.card t.natDegree)+graphBill q o d+
+            slot51 q H (count f.k 0) U.card t.natDegree)+graphBill q o d+
               tester51 q H e β-2*taper51 q H U.card t.natDegree β <
           (linearDimension wY W 2072 q T 13537 1:ℤ):=by
         rw [gate2_local_cost_grouped f U u1 T H kcap]
@@ -133,9 +122,7 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     have hcast:(((regular f).card*(feeRows 4744 2072 156 13537*(T+2072*H+1)):ℕ):ℤ) =
           ((regular f).card:ℤ)*(feeRows 4744 2072 156 13537:ℤ)*((T:ℤ)+2072*H+1):=by
         push_cast;ring
-
     rw [←hcast] at hlin
     exact finalize51 hlow hhigh cheap rule (tester_cap q H e β) hlin
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

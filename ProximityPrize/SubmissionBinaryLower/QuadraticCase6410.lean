@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT3Part3
 import ProximityPrize.SubmissionBinaryLower.GroupOfCubicCaseS36410
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410QuadraticCase
 open B6401Params hiding A
 open B6407IntSmallCerts
@@ -20,10 +19,8 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 open B6401FactorBound (card_evalZBiPoly_natDegree_lt_le card_evalZBiPoly_good_deg_le degZ_resultant_biPoly_le
   card_evalZ_poly_eq_zero_le wdegBiDom_coeff_le_of_wdeg wdegBiDom_le_of_wdeg_coeff wdegBiDom_ge_natDegree_mul)
-
 private lemma X_sub_C_pow_dvd_resultant_of_biMultGE {F:Type*} [Field F]
     (x0 y0:F) (f g:BiPoly F) (df mf dg mg:ℕ)
     (hf:biMultGE x0 y0 f mf) (hg:biMultGE x0 y0 g mg)
@@ -32,11 +29,9 @@ private lemma X_sub_C_pow_dvd_resultant_of_biMultGE {F:Type*} [Field F]
   have h:=pow_dvd_resultant_of_biMultGE x0 y0 f g df mf dg mg hf hg hdf hdg
   rw [resultant_shiftBi x0 y0 f g df dg hdf hdg] at h
   exact X_sub_C_pow_dvd_of_comp_shift x0 _ _ h
-
 private lemma biMultGE_mono {F:Type*} [Field F] {x0 y0:F} {f:BiPoly F} {m1 m2:ℕ}
     (hle:m1≤ m2) (h:biMultGE x0 y0 f m2):biMultGE x0 y0 f m1:=
   fun i j hij=> h i j (lt_of_lt_of_le hij hle)
-
 private lemma char2_biPoly_eq_expand2_add_X_deriv {F:Type*} [Field F] [CharP F 2] (f0:BiPoly F):
     let A0:BiPoly F:= ∑ j∈Finset.range (f0.natDegree/2+1),Polynomial.monomial j (f0.coeff (2*j))
     (∀ j,A0.coeff j=f0.coeff (2*j)) ∧
@@ -71,7 +66,6 @@ private lemma char2_biPoly_eq_expand2_add_X_deriv {F:Type*} [Field F] [CharP F 2
         rw [hm1,mul_one]
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 65536
-
 theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     (y:Idx→Fld) (k:Idx→ℕ)
     (hvan: ∀ i:Idx,twOrdGE (∑ e:KerDIdx wY W_F 2,locC (f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (y i) e.1) (k i))
@@ -163,7 +157,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     dsimp [d1];rw [hf1_fac,Polynomial.natDegree_mul hg_ne hh1_ne,hdg_g]
   have hd2_eq:d2=dg+h2.natDegree:=by
     dsimp [d2];rw [hf2_fac,Polynomial.natDegree_mul hg_ne hh2_ne,hdg_g]
-  -- Helper: sum of lc orders for any nonzero h : BiPoly Fld
   have hsum_lc: ∀ (h:BiPoly Fld) (hne:h≠0) (W_h:ℕ) (hWh:wdegBi wY h≤ W_h) (r:Idx→ℕ),
       (∀ i,biMultGE (BinaryIRSProfile.domain i) (y i) h (r i)) →
       ∑ i:Idx,(r i - h.natDegree)≤ W_h - h.natDegree*wY:=by
@@ -349,7 +342,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           · rw [Nat.max_eq_left h'];exact h1
         · rw [show dStar=d0 from Nat.max_eq_left hle];exact h0
       exact_mod_cast h3
-    -- Shared T3 weight & order facts!
     set W_g:ℕ:=wdegBi wY g
     set cgVal:ℚ:=(W_g:ℚ)/(wY:ℚ)
     have hg_P_ne:g.eval P≠0:=by
@@ -514,7 +506,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           ((d1 - dg:ℕ):ℚ)*((W_F:ℚ) - 2*((wY:ℚ) - 1) - (W_g:ℚ)) -
           ((d1 - dg:ℕ):ℚ)*((d2 - dg:ℕ):ℚ)*(wY:ℚ):=by field_simp [hwYQ.ne'];ring
       linarith [hQ,heq]
-    -- Shared helper for mode ∈ {0, 1} hrf0 bound!
     have hrf0_std: ∀ (mode:ℕ),mode=0∨mode=1 →
         (∑ i:Idx,(t3Vrf0Ord mode dg dStar (k i) (rr i):ℚ)) ≤
           ((dg:ℚ)*((W_F:ℚ)/(wY:ℚ) - (dStar:ℚ))+(dStar:ℚ)*cgVal)*(wY:ℚ):=by
@@ -589,7 +580,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           (dg:ℚ)*(W_F:ℚ)+(dStar:ℚ)*(W_g:ℚ) - (dg:ℚ)*(dStar:ℚ)*(wY:ℚ):=by
         field_simp [hwYQ.ne'];ring
       linarith
-    -- Shared helper for mode = 3 (Subcase 2A, dStar = 11, dStarEff = 10)!
     have hrf0_2A:(∀ j i,(gPrim.coeff j).coeff i≠0→i % 2=0∧j % 2=0) →
         dStar=11 →
         (∑ i:Idx,(t3Vrf0Ord 3 dg 10 (k i) (rr i):ℚ)) ≤
@@ -696,7 +686,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           (dg:ℚ)*(W_F:ℚ)+10*(W_g:ℚ) - (dg:ℚ)*10*(wY:ℚ):=by
         field_simp [hwYQ.ne'];ring
       linarith
-    -- Shared helper to conclude from any T3Cert `c ∈ certsT3All` with `checkT3Entry c = true`!
     have hfinish_t3: ∀ c∈certsT3All,c.d2=d2→ c.dg=dg→ c.d1=d1→ checkT3Entry c=true →
         (c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤(W_F:ℚ)/(wY:ℚ) →
         (W_F:ℚ)/(wY:ℚ)≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ) →
@@ -746,7 +735,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           · split_ifs at hchk <;> simp_all
         exact Or.inl ⟨c.m,c.s,c.cHiNum,c.cHiDen,c.δNum,c.δDen,hmpos,hpars.1,
           hpars.2.1,hpars.2.2.1,hpars.2.2.2,hc_hi,hsurp,hcap⟩
-    -- Dispatch via `exists_t3Cert`!
     rcases exists_t3Cert d2 dg d1 dStar (by omega) hd2_le22 hd2_ev hdg_lo (by omega) hdg_ev
         (by omega) hd1_le24 hd1_par hdStar_spec ((W_F:ℚ)/(wY:ℚ)) hlo_t3 hWF_hi with
       ⟨c,hc_mem,hcd2,hcdg,hcd1,hc_entry,hmode_cases,hc_lo,hc_hi⟩ |
@@ -928,7 +916,6 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
                 2*((W_F:ℚ) - ((wY:ℚ) - 1) - (W_g:ℚ))+4*(W_q:ℚ) - 4*2*(wY:ℚ):=by
               field_simp [hwYQ.ne'];ring
             linarith [hQ,heq]
-          -- Shared helper for Res_Y(f0, sub) with sub ∈ {q, g1'}!
           have hrf0_sub: ∀ (sub:BiPoly Fld) (dSub W_sub:ℕ) (rSub:Idx→ℕ),
               sub≠0→sub.natDegree=dSub→sub.derivative=0→sub ∣ g→wdegBi wY sub=W_sub →
               (∀ i,rSub i≤ biMult (BinaryIRSProfile.domain i) (y i) sub) →
@@ -1043,28 +1030,26 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
           dsimp only;rw [hS_m,hS_ds,hSg, ← hdg_6, ← hdStar_11]
           simp only [show (0 == 3)=false by decide,Bool.false_eq_true, ↓reduceIte]
           exact hrf0_std 0 (Or.inl rfl)
-
-lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF:ℕ} (hB:B≤24) (hDZ:D_ZF≤357):
+lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF:ℕ} (hB:B≤24) (hDZ:D_ZF≤365):
     max (D_ZF:ℚ) (B6410ArkLib.arklibBoundPowQ 1 B D_ZF)≤(4000000000000:ℚ):=by
   have hBQ:(B:ℚ)≤24:=by exact_mod_cast hB
   have hB0:(0:ℚ)≤(B:ℚ):=Nat.cast_nonneg B
-  have hDZQ:(D_ZF:ℚ)≤357:=by exact_mod_cast hDZ
+  have hDZQ:(D_ZF:ℚ)≤365:=by exact_mod_cast hDZ
   have hDZ0:(0:ℚ)≤(D_ZF:ℚ):=Nat.cast_nonneg D_ZF
   apply max_le
   · linarith
   · unfold B6410ArkLib.arklibBoundPowQ
     have hsub0:B - (2*wY+1)=0:=by norm_num [wY];omega
     rw [hsub0,Nat.cast_zero]
-    have hmul:(B:ℚ)*(D_ZF:ℚ)≤24*357:=
+    have hmul:(B:ℚ)*(D_ZF:ℚ)≤24*365:=
       mul_le_mul hBQ hDZQ hDZ0 (by norm_num)
     norm_num [N,wY,A]
     ring_nf at hmul ⊢
     linarith [hmul,hBQ,hDZ0]
-
 theorem deg2_factor_card_le
     (u₀ u₁:Idx→Fld) {W_F D_ZF:ℕ}
-    (hWF_bound:W_F≤20704613)
-    (hDZ_le:D_ZF≤357)
+    (hWF_bound:W_F≤20703493)
+    (hDZ_le:D_ZF≤365)
     (f_coord:KerDIdx wY W_F 2→Polynomial Fld)
     (sourceIrred:Irreducible (∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1))
     (sourceInvariant:contactDeriv (∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1)=0)
@@ -1083,7 +1068,7 @@ theorem deg2_factor_card_le
   classical
   have hWF_hi:(W_F:ℚ)/(wY:ℚ)≤ cMax:=by
     apply (div_le_iff₀ (by decide:(0:ℚ)< wY)).mpr
-    have hw:(W_F:ℚ)≤20704613:=by exact_mod_cast hWF_bound
+    have hw:(W_F:ℚ)≤20703493:=by exact_mod_cast hWF_bound
     exact hw.trans (by norm_num [cMax,wY])
   let Fpoly:ContactPoly (Polynomial Fld):= ∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1
   have hFne:Fpoly≠0:=fun h0=> hirr.ne_zero (by change liftCRat Fpoly=0;rw [h0,map_zero])
@@ -1132,7 +1117,6 @@ theorem deg2_factor_card_le
     refine (Polynomial.natDegree_add_le _ _).trans (max_le (hZ_F 1 j a) ?_)
     exact (Polynomial.natDegree_C_mul_le _ _).trans (hZ_F 2 j a)
   let R:Polynomial (Polynomial Fld):=Polynomial.resultant f0 ht f0.natDegree ht.natDegree
-  -- Peel off `f1(z, P z) = 0`, `f2(z, P z) = 0`, `f0_z deg drop`, `ht_z deg drop`, `R(z) = 0`!
   let S_f1:=S.filter fun z=> triEval f1 z (P z)=0
   let S_f2:=S.filter fun z=> triEval f2 z (P z)=0
   let S_d0:=S.filter fun z=> ¬ (evalZBiPoly f0 z≠0∧(evalZBiPoly f0 z).natDegree=f0.natDegree)
@@ -1181,7 +1165,6 @@ theorem deg2_factor_card_le
           (Nat.add_le_add_left ((Finset.card_union_le _ _).trans
             (Nat.add_le_add_left (Finset.card_union_le _ _) _)) _)) _)) _))
     omega
-  -- Global exact local orders `k i`!
   let Loc (i:Idx):LocalPoly (Polynomial Fld):=
     ∑ e:KerDIdx wY W_F 2,locC (f_coord e)*kerDLocalPoly (Polynomial.C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ 1 i) e.1
   have hLoc_ne: ∀ i:Idx,Loc i≠0:=fun i=>
@@ -1272,7 +1255,7 @@ theorem deg2_factor_card_le
           invariant:=sourceInvariant,irreducible:=sourceIrred,lifted:=hirr,k:=k,
           ord:=fun i=> (hk_exact i).1,
           exactOrd:=fun i=> exists_twCoeff_exactTwOrd (hLoc_ne i),lower:=hWF_lo }
-        have seed:B6402MixedDegree.mixed 1 Fpoly≤359:=by
+        have seed:B6402MixedDegree.mixed 1 Fpoly≤367:=by
           apply (B6402MixedDegree.at_most_input 1 Fpoly).trans
           rw [hFdeg,one_mul]
           exact Nat.add_le_add_right (hf_wYZ.trans hDZ_le) _
@@ -1302,19 +1285,17 @@ theorem deg2_factor_card_le
     · rw [Finset.not_nonempty_iff_eq_empty.mp hemp,Finset.card_empty,Nat.cast_zero];positivity
   have hsplitQ:(S.card:ℚ)≤(S_clean.card:ℚ)+(S_f1.card:ℚ)+(S_f2.card:ℚ) +
       (S_d0.card:ℚ)+(S_dh.card:ℚ)+(S_R.card:ℚ):=by exact_mod_cast hS_split
-  have hd0Q:(S_d0.card:ℚ)≤357:=by exact_mod_cast (hSd0_card.trans hDZ_le)
-  have hdhQ:(S_dh.card:ℚ)≤357:=by exact_mod_cast (hSdh_card.trans hDZ_le)
-  have hRQ:(S_R.card:ℚ)≤49*357:=by exact_mod_cast (hSR_card.trans (Nat.mul_le_mul_left 49 hDZ_le))
+  have hd0Q:(S_d0.card:ℚ)≤365:=by exact_mod_cast (hSd0_card.trans hDZ_le)
+  have hdhQ:(S_dh.card:ℚ)≤365:=by exact_mod_cast (hSdh_card.trans hDZ_le)
+  have hRQ:(S_R.card:ℚ)≤49*365:=by exact_mod_cast (hSR_card.trans (Nat.mul_le_mul_left 49 hDZ_le))
   dsimp only [priceLimit] at hS_clean_card;norm_num at hS_clean_card
   have hS_cleanQ:(S_clean.card:ℚ)≤4999990000000000000:=by exact_mod_cast hS_clean_card
   linarith
-
-/-- Separable quadratic factor count in the form used by the slope-three dispatcher. -/
 theorem quadratic
     (u₀ u₁:Idx→Fld) (F:ContactPoly (Polynomial Fld))
     (hirr:Irreducible F) (hD:contactDeriv F=0)
     (hdeg:F.natDegree=2) (hsep:F.coeff 1≠0)
-    (hweight:wdeg wY F≤20704613) (hheight:wYZ 1 F≤357)
+    (hweight:wdeg wY F≤20703493) (hheight:wYZ 1 F≤365)
     (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
     (hP: ∀ z∈S,(P z).natDegree≤ wY∧A≤(Az z).card∧BadOn6407 u₀ u₁ (Az z))
     (hmatch: ∀ z∈S, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i)
@@ -1324,12 +1305,11 @@ theorem quadratic
   obtain ⟨c,eq,_⟩:=
     (mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=2) (by decide) F).mp
       ⟨hD,hdeg.le,le_rfl⟩
-  have hW:W≤20704613:=hweight
-  have count:=deg2_factor_card_le (D_ZF:=357) u₀ u₁ hW le_rfl c (eq ▸ hirr) (eq ▸ hD)
+  have hW:W≤20703493:=hweight
+  have count:=deg2_factor_card_le (D_ZF:=365) u₀ u₁ hW le_rfl c (eq ▸ hirr) (eq ▸ hD)
     (eq ▸ B6401Main.irreducible_liftCRat_of_irred hirr (by omega)) (eq ▸ hdeg)
     (eq ▸ hsep) (by rw [← eq]) (eq ▸ hheight) S P Az
     (fun z hz=> (hP z hz).1) (eq ▸ onF)
     (fun z hz=> (hP z hz).2.1) hmatch (fun z hz=> (hP z hz).2.2)
   exact_mod_cast count
-
 end ProximityPrize.SubmissionBinaryLower.B6410QuadraticCase

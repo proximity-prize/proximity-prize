@@ -6,18 +6,14 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-
 def y7 (s:Coeff F) (u:F):F:=g3 (lower45 s) u/u^4
-
 def weightA47 (u P Q R:F):=Q/u+R+P^2*(u⁻¹+P)
 def weightB47 (u P Q:F):=P*(u⁻¹+P)+Q
 def weightC47 (u P:F):=u⁻¹+P
-
 def Bound47 (p:Place F) (A u P Q R S T U V:F) (n:ℤ):Prop:=
   p.lb (A^24*((Q*S+R^2)*(weightA47 u P Q R)^3)) n ∧
   p.lb (A^24*((Q*V+R*U)*(weightB47 u P Q)^3)) n ∧
   p.lb (A^24*((T*V+U^2)*(weightC47 u P)^3)) n
-
 private theorem eqs47 (u g G H I:F) (hu:u≠0) (hg:g≠0):
     g^2*(g+u*G+u^2*H+u^3*I)+(g+u*G)^3 =
       u^3*g^3*weightA47 u (G/g) (H/g) (I/g) ∧
@@ -28,7 +24,6 @@ private theorem eqs47 (u g G H I:F) (hu:u≠0) (hg:g≠0):
   refine ⟨?_,?_,?_⟩ <;> field_simp
   · linear_combination CharTwo.two_eq_zero (R:=F)*(g^3+2*g^2*u*G+g*u^2*G^2)
   · linear_combination CharTwo.two_eq_zero (R:=F)*(g^2+g*u*G)
-
 private theorem from_bound47 (p:Place F)
     (u g A a b c d e t G H I S T U V:F)
     (hu:u≠0) (hg:g≠0)
@@ -51,7 +46,6 @@ private theorem from_bound47 (p:Place F)
   · rw [hd,he,ht,(eqs47 u g G H I hu hg).2.2]
     convert h.2.2 using 1
     field_simp
-
 theorem directC47 (p:Place F) (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0)
     {n:ℤ} (h:Bound47 p A u (g1 s u/g s u) (g2 s u/g s u) (g3 s u/g s u)
@@ -88,6 +82,5 @@ theorem directC47 (p:Place F) (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0)
   · rw [show u^7=u^3*u^4 by ring,mul_assoc (u^3) (u^4),y7,mul_div_cancel₀ _ (pow_ne_zero 4 hu)]
     unfold g3 lower45 c3
     simp only [zero_pow (by decide:8≠0),mul_zero,add_zero]
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

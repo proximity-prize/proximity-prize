@@ -19,7 +19,6 @@ theorem two49_main (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6
   simp only [Weight.localPrice,two49,zero_mul,add_zero,zero_add,sub_zero]
   clear range
   simp only [Main,twoSpec] at hmt ht
-
   let s := 2*K-w+3*i-4*v-b
   let y := 3*r-2*G
   have hs0 : 0 ≤ s := by unfold s; linarith
@@ -103,7 +102,6 @@ theorem two49_main (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6
     · linarith
   all_goals have m:=hmt (by linarith)
   all_goals linarith
-
 theorem validTwo49 (t:ℤ):Valid43 t twoSpec two49 :=
   ⟨two49_zero t,two49_far t,two49_near t,two49_main t⟩
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

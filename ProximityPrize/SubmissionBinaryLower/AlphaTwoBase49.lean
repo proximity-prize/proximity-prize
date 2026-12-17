@@ -30,7 +30,6 @@ theorem two49_zero (t:ℤ) : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point643
       omega
     omega
   rcases cost with h|h|h|h|h|h|h|h <;> linarith
-
 theorem two49_far (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
     (2*G-i≤ r ∨ 2*G+a≤ w+r) →
@@ -44,7 +43,6 @@ theorem two49_far (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point64
   obtain ⟨ve0,ve1⟩:=he
   simp only [twoSpec,zero_mul,add_zero] at hY
   rcases hcase with h|h <;> rcases parity with u|u|u <;> linarith
-
 theorem two49_near (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
     (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c)) →
@@ -72,5 +70,4 @@ theorem two49_near (t:ℤ) : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6
   · have hY:=hY0 (by clear * - h hH; omega)
     clear hY1 hY0 hhi
     rcases hM with hm|hm <;> linarith
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

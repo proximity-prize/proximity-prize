@@ -868,19 +868,19 @@ theorem grid_hit (i:I) (j:K) (ht:t.eval (BinaryIRSProfile.domain i)≠0)
       rw [f,h,map_mul]
   simp [hit,getFit,fitsProjective47,ht,iff1,d]
 
-theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRSProfile.domain i)≠0) :
+theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRSProfile.domain i)≠0) (boost:Bool) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1214000000*one D i ≤
-      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
+    d.d.cost+Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1414000000*one D i ≤
+      9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c+200000000*middleSite6451 D i+tipCost51 boost (D.k i) ((D.gj 1).eval (BinaryIRSProfile.domain i)=0) ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧
-    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c ≤ d.credit j ∧
+    (∀j∈U,9425*ord (x i) (hval D P S t j)+42256*getFit D P S t j i+10619*three D i+c+tipReward51 boost (one D i) (getFit D P S t j i) ≤ d.credit j ∧
        d.cnt j j+2*getFit D P S t j i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
     (∀j∈U,∀k∈U,j≠k→ d.cnt j k≤ ord (x i) (dif P S j k)) := by
   have qn (j:K) (hj:j∈U) : (q t S j).eval (BinaryIRSProfile.domain i)≠0 := by
     rw [q,eval_mul]
     exact mul_ne_zero (grid_unit47 (a.base _ hj).2.2.1 i) ht
-  obtain ⟨d,c,b,z,un,cost,mark,earn⟩:=projective_cell49 ct i cap U P (q t S) qn a.graph
+  obtain ⟨d,c,b,z,un,cost,mark,earn⟩:=projective_cell49 ct i cap U P (q t S) qn a.graph boost
   let w:Slot47:=⟨d,fun _=>True,fun j=>taylor (x i) (z j)⟩
   refine ⟨w,c,cost,?_,?_,?_⟩
   · intro reg

@@ -7,25 +7,18 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module GradedShearDiagonal6407
 section Merged_GradedShearDiagonal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402Cofactor
 open B6407HomogeneousShear hiding grade
 open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 abbrev DiagonalSlots (w W s q T d : ℕ) :=
   {i : Slots w W s q T // grade i.1.val=d}
-
 variable {K : Type*} [Field K]
-
 noncomputable def extend (w W s q T d : ℕ) :
     (DiagonalSlots w W s q T d→ K)→ₗ[K](Slots w W s q T→ K) where
   toFun u i := if h : grade i.1.val=d then u ⟨i,h⟩ else 0
@@ -41,19 +34,16 @@ noncomputable def extend (w W s q T d : ℕ) :
     change (if h : pos then (a • u) ⟨i,h⟩ else 0) =
       a • (if h : pos then u ⟨i,h⟩ else 0)
     by_cases h : pos <;> simp [h]
-
 noncomputable def restrict (w W s q T d : ℕ) :
     (Slots w W s q T→ K)→ₗ[K](DiagonalSlots w W s q T d→ K) where
   toFun u i := u i.val
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
 theorem restrict_extend (w W s q T d : ℕ) (u : DiagonalSlots w W s q T d→ K) :
     restrict w W s q T d (extend w W s q T d u)=u := by
   funext ⟨i,hi⟩
   change (if h : grade i.1.val=d then u ⟨i,h⟩ else 0)=u ⟨i,hi⟩
   rw [dif_pos hi]
-
 private theorem decode_zero {w W s q T d : ℕ} (u : DiagonalSlots w W s q T d→ K)
     (e : KerDIdx w W s) (h : ¬grade e.val=d) :
     decode (width q T) (extend w W s q T d u) e=0 := by
@@ -64,7 +54,6 @@ private theorem decode_zero {w W s q T d : ℕ} (u : DiagonalSlots w W s q T d�
     rw [dif_neg h]
   rw [ex,map_zero]
   rfl
-
 private theorem basis_diagonal {R : Type*} [CommRing R] (e : ℕ×ℕ×ℕ×ℕ) (hr : e.2.1<2) :
     Homogeneous (grade e) (kerDBasisPoly (A:=R) e) := by
   rcases e with ⟨k,r,b,a⟩
@@ -86,7 +75,6 @@ private theorem basis_diagonal {R : Type*} [CommRing R] (e : ℕ×ℕ×ℕ×ℕ)
         (l=k+1 ∧ j=2*b ∧ i=2*a+1)) := by
       rintro (⟨lh,jh,_⟩|⟨lh,jh,_⟩) <;> omega
     rw [if_neg e]
-
 theorem diagonal_source {w W s q T d : ℕ} (hw : 0< w) (u : DiagonalSlots w W s q T d→ K) :
     Homogeneous d (source q T (extend w W s q T d u)) := by
   intro k j large
@@ -100,7 +88,6 @@ theorem diagonal_source {w W s q T d : ℕ} (hw : 0< w) (u : DiagonalSlots w W s
     rw [basis_diagonal e.val r k j (fun g => large (g.trans h)),mul_zero]
   · rw [decode_zero u e h]
     simp [cC]
-
 theorem span_diagonal [CharP K 2] {w W s q T d : ℕ} (hw : 0< w)
     (P : ContactPoly (Polynomial K)) (inv : contactDeriv P=0) (sp : P.natDegree≤ s)
     (wg : wdeg w P≤ W) (seed : mixed q P≤ T) (yc : Homogeneous d P) :
@@ -123,17 +110,11 @@ theorem span_diagonal [CharP K 2] {w W s q T d : ℕ} (hw : 0< w)
       rw [e]
       simp
   exact ⟨u,by rw [e]; exact hv⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearDiagonal6407
-
--- merged module GradedShearSource6407
 section Merged_GradedShearSource6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6407HomogeneousShear
 open scoped Classical BigOperators
@@ -143,28 +124,23 @@ set_option Elab.async false
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
 variable {K : Type*} [Field K] [CharP K 2]
-
 abbrev Grades (w W s q T J t h : ℕ) :=
   {d : Fin (W+1) // tax w t J d.val≤ W ∧ cut J d.val≤ s ∧ cut J d.val*(q+h)≤ T}
-
 abbrev GradedSlots (w W s q T J t h : ℕ) :=
   (d : Grades w W s q T J t h) ×
     DiagonalSlots w (W-tax w t J d.val.val) (s-cut J d.val.val) q
       (T-cut J d.val.val*(q+h)) (d.val.val-cut J d.val.val)
-
 noncomputable def seedSourceLM (w W s q T : ℕ) :
     (B6402QuotientSpace.Slots w W s q T→ K) →ₗ[K] CP K where
   toFun := source q T
   map_add' := source_add
   map_smul' b u := by rw [source_smul, Algebra.smul_def]; rfl
-
 noncomputable def gradedSlice (a : R K) (w W s q T J : ℕ)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K)
     (d : Grades w W s q T J a.natDegree (seedDegree a)) : CP K :=
   source q (T-cut J d.val.val*(q+seedDegree a))
     (extend w (W-tax w a.natDegree J d.val.val) (s-cut J d.val.val) q
       (T-cut J d.val.val*(q+seedDegree a)) (d.val.val-cut J d.val.val) (fun i => u ⟨d,i⟩))
-
 noncomputable def gradedSource (a : R K) (w W s q T J : ℕ) :
     (GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) →ₗ[K] CP K where
   toFun u := ∑ d : Grades w W s q T J a.natDegree (seedDegree a),
@@ -190,7 +166,6 @@ noncomputable def gradedSource (a : R K) (w W s q T J : ℕ) :
       map_smul]
     rw [show source q _ (b • _) = b • source q _ _ from (seedSourceLM _ _ _ _ _).map_smul b _]
     exact mul_smul_comm _ _ _
-
 theorem grade_term (a : R K) (w W s q T J : ℕ) (hw : 0< w)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K)
     (d : Grades w W s q T J a.natDegree (seedDegree a)) :
@@ -202,7 +177,6 @@ theorem grade_term (a : R K) (w W s q T J : ℕ) (hw : 0< w)
   simp only [Nat.mul_one] at h
   rw [show cut J d.val.val + (d.val.val - cut J d.val.val) = d.val.val from by unfold cut; omega] at h
   exact h
-
 theorem grade_term_piece (a : R K) (w W s q T J : ℕ) (hw : 0< w)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K)
     (d : Grades w W s q T J a.natDegree (seedDegree a)) :
@@ -216,7 +190,6 @@ theorem grade_term_piece (a : R K) (w W s q T J : ℕ) (hw : 0< w)
     rw [piece_homogeneous_eq (grade_term a w W s q T J hw u e),if_neg]
     exact fun h => ne (Subtype.ext (Fin.ext h.symm))
   · simp
-
 theorem gradedSource_injective {a : R K} (an : a≠0) (w W s q T J : ℕ) (hw : 0< w) :
     Function.Injective (gradedSource a w W s q T J) := by
   have lin := linear_slope (b:=a.derivative) an
@@ -239,7 +212,6 @@ theorem gradedSource_injective {a : R K} (an : a≠0) (w W s q T J : ℕ) (hw : 
     (d.val.val-cut J d.val.val)) readE
   rw [restrict_extend,restrict_extend] at re
   exact congrFun re i
-
 theorem gradedSource_complete {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w) (P : CP K) (inv : contactDeriv P=0)
     (wt : wdeg w P≤ W) (sl : P.natDegree≤ s) (md : mixed q P≤ T)
@@ -276,20 +248,14 @@ theorem gradedSource_complete {a : R K} (an : a≠0) (ab : (line a a.derivative)
   change (∑ d : Fin (W+1),nativeLinear a a.derivative^(cut J d.val)*Q d.val)=P
   rw [Fin.sum_univ_eq_sum_range (fun d => nativeLinear a a.derivative^(cut J d)*Q d)]
   exact total
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearSource6407
 end
 section
 set_option Elab.async false
-
--- merged module GradedShearSourceBounds6407
 section Merged_GradedShearSourceBounds6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6407HomogeneousShear
 open scoped Classical BigOperators
@@ -299,13 +265,11 @@ set_option Elab.async false
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
 variable {K : Type*} [Field K] [CharP K 2]
-
 private theorem line_ne {a : R K} (an : a≠0) : nativeLinear a a.derivative≠0 := by
   intro z
   have h := linear_slope (b:=a.derivative) an
   rw [z,natDegree_zero] at h
   contradiction
-
 theorem weight_power {a : R K} (an : a≠0) (w : ℕ) (hw : 1≤ w) (n : ℕ) :
     wdeg w (nativeLinear a a.derivative^n)=n*(w-1+a.natDegree) := by
   have Ln := line_ne an
@@ -323,7 +287,6 @@ theorem weight_power {a : R K} (an : a≠0) (w : ℕ) (hw : 1≤ w) (n : ℕ) :
     simp [iz]
   | succ n ih =>
     rw [pow_succ,wdeg_mul w (pow_ne_zero _ Ln) Ln,ih,linear_weight w hw an,Nat.succ_mul]
-
 theorem mixed_power {a : R K} (an : a≠0) (q n : ℕ) :
     mixed q (nativeLinear a a.derivative^n)=n*(q+seedDegree a) := by
   have Ln := line_ne an
@@ -341,7 +304,6 @@ theorem mixed_power {a : R K} (an : a≠0) (q n : ℕ) :
     subst i
     simp
   | succ n ih => rw [pow_succ,mixed_mul q (pow_ne_zero _ Ln) Ln,ih,linear_mixed q an,Nat.succ_mul]
-
 theorem gradedSource_bounds {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) :
@@ -428,17 +390,11 @@ theorem gradedSource_bounds {a : R K} (an : a≠0) (ab : (line a a.derivative).I
     intro k
     rw [map_sum,map_sum,finsetSum_coeff]
     exact natDegree_sum_le_of_forall_le _ _ fun d _ => jet d k
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearSourceBounds6407
-
--- merged module GradedShearRank6407
 section Merged_GradedShearRank6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402Cofactor B6407HomogeneousShear
 open scoped Classical BigOperators
@@ -448,17 +404,14 @@ set_option Elab.async false
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
 variable {K : Type*} [Field K] [CharP K 2]
-
 noncomputable def gradedBad (a : R K) (w W s q T J : ℕ) (F : CP K) :
     Submodule K (GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) :=
   (LinearMap.range (LinearMap.mulLeft K F)).comap (gradedSource a w W s q T J)
-
 theorem changedOrdinate_mul (a : R K) (F G : CP K) :
     changedOrdinate (shearRatio a) (F*G)=
       changedOrdinate (shearRatio a) F * changedOrdinate (shearRatio a) G := by
   unfold changedOrdinate
   simp only [map_mul]
-
 theorem changedOrdinate_ne_zero (a : R K) {F : CP K} (fn : F≠0) :
     changedOrdinate (shearRatio a) F≠0 := by
   intro eq
@@ -477,9 +430,7 @@ theorem changedOrdinate_ne_zero (a : R K) {F : CP K} (fn : F≠0) :
     (algebraMap (R K) (FractionRing (R K)))
     (IsFractionRing.injective (R K) (FractionRing (R K)))) (by simpa using e)
   simp [ee]
-
 attribute [local irreducible] gradedSource changedOrdinate
-
 theorem gradedBad_inj {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w) (F : CP K)
     (fn : F≠0) (lin : F.natDegree=1) (inv : contactDeriv F=0)
@@ -528,7 +479,6 @@ theorem gradedBad_inj {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimi
   have seq : src u.val=src v.val := by rw [e u,e v,underlying]
   have si : Function.Injective src := gradedSource_injective an w W s q T J (by omega)
   exact Subtype.ext (si seq)
-
 theorem graded_proper {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w) (F : CP K)
     (hirr : Irreducible F) (hLift : Irreducible (liftCRat F))
@@ -547,34 +497,27 @@ theorem graded_proper {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimi
   rintro ⟨c,h⟩
   obtain ⟨P,e,_,_,_,_⟩ := bounded_cofactor hirr (by omega) Gne inv gi q T w W s gs gw gm ⟨c,h⟩
   exact outside ⟨P,e.symm⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 end Merged_GradedShearRank6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407RectangularRegular
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402RegularSystem B6402FibreSlice
 open B6407RectangularOrdinate P64LineOrder
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
 local notation (priority := high) "X" => Polynomial.X
-
 section
 def Surplus (F : ContactPoly (Polynomial K)) (w W s q T H m b J : ℕ) : Prop :=
   Fintype.card I*(Fintype.card (Seeds m s q T)+Fintype.card (Tests m s b J (T+s*H)))+
       Fintype.card (CappedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-ydeg F)) <
       Fintype.card (CappedSlots w W s q T J)+Fintype.card I*Fintype.card (Seeds (m-2) (s-1) q (T-H))
-
 theorem interpolate {w W WF s q T H m b J : ℕ}
     (hw : 0< w) (hs : 1≤ s) (hH : H≤ T)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -629,7 +572,6 @@ theorem interpolate {w W WF s q T H m b J : ℕ}
     intro i l hl j lo hi
     have hu : equations F (x i) (y i) m b J (T+s*H) a=0 := congrFun he i
     exact tests_zero F (x i) (y i) m b J H hw (hy i) height a hu l j hl lo hi
-
 end
 section
 end
@@ -637,28 +579,22 @@ end ProximityPrize.SubmissionBinaryLower.B6407RectangularRegular
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402RegularSystem B6402FibreSlice
 open P64LineOrder
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
 local notation (priority := high) "X" => Polynomial.X
-
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402RegularSystem B6402FibreSlice
@@ -668,6 +604,5 @@ set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5000
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end

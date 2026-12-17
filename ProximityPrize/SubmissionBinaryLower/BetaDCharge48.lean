@@ -28,7 +28,7 @@ theorem node_flat48_8 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
     (h3:k=3→6≤betaNodeL k a ρ τ)
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (one:k=1→betaD a ρ τ= -8→a+1≤ H)
-    (credit:ℤ) (nc:0≤credit)
+    (simple:k=3→a=1) (credit:ℤ) (nc:0≤credit)
     (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
     (even:(a+y+ρ)%2=0)
     (deep:k=2→2≤ρ→8*a+20*ρ-8*τ=0→a+5≤ H):
@@ -85,7 +85,8 @@ theorem node_flat48_8 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
     · interval_cases a <;> split_ifs at hy ⊢ <;> omega
     split_ifs at hy ⊢ <;> omega
   · have hi:=B.middle_high (by decide)
-    clear * - pol hi hy h3 nc ha ht hd
+    have aa:=simple rfl
+    clear * - pol hi hy h3 nc ha ht hd aa
     unfold betaD at *
     split_ifs at hy <;> omega
 
@@ -159,6 +160,14 @@ theorem node_flat48_16 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
     have imp:=first_contact49 B
     clear * - nc hard hL pol hh hy ht hd ha imp
     unfold betaD at *
+    by_cases neg:8*a+20*ρ-8*τ<0
+    · have eq:8*a+20*ρ-8*τ= -4:=by omega
+      by_cases pos:0<τ
+      · rw [ite_eq_left pos] at hy
+        omega
+      rw [ite_eq_right pos] at hy
+      have low:a≤7:=by omega
+      interval_cases a <;> omega
     split_ifs at hy <;> omega
   · have hi:=B.middle_high (by decide)
     by_cases hard:betaD a ρ τ=0
@@ -179,7 +188,14 @@ theorem node_flat48_16 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
   · have hi:=B.middle_high (by decide)
     clear * - pol hi hy h3 nc ha ht hd
     unfold betaD at *
-    split_ifs at hy <;> omega
+    by_cases pos:0<τ
+    · rw [ite_eq_left pos] at hy
+      omega
+    rw [ite_eq_right pos] at hy
+    by_cases sm:a≤16
+    · interval_cases a <;> omega
+    have big:20≤8*a+20*ρ-8*τ:=by omega
+    omega
 
 theorem ext_flat48_16 {a H ρ τ y θ γ m:ℤ}
     (B:BetaExteriorOrders a H ρ τ y θ γ m) (hd:16 ∣ τ)

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthMotionLocal48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -16,19 +15,14 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
 theorem ep_2_5
     (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d:ℕ)
     (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -48,7 +42,6 @@ theorem ep_2_5
       local_5866_2072.1,local_5866_2072.2,
       local_5863_2071.1,local_5863_2071.2,nr]
   omega
-
 theorem ep_2_42
     (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d:ℕ)
     (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
@@ -68,6 +61,5 @@ theorem ep_2_42
       local_5866_2072.1,local_5866_2072.2,
       local_5863_2071.1,local_5863_2071.2,nr]
   omega
-
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

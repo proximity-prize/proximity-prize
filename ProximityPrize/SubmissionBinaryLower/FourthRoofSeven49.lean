@@ -8,7 +8,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-
 include K in
 theorem six49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
     (a b c d e f g:K[X])
@@ -43,5 +42,4 @@ theorem six49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
   have h5:=atj 5
   norm_num [p,coeff_add,coeff_C_mul,coeff_X_pow] at h1 h3 h5
   exact ⟨h1,h3,h5⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

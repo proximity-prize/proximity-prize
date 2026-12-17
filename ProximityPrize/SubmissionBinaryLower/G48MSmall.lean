@@ -1,13 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.G48MRoom
 import ProximityPrize.SubmissionBinaryLower.G48Move
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R BetaKernel.Table
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
-
 theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back):
     db+dt≤2000:=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
@@ -52,5 +50,4 @@ theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z 
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
     cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

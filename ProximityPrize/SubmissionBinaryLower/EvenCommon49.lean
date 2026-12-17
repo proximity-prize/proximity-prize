@@ -4,9 +4,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 6300
 namespace AstraLog6430
-
 variable {P i b v kd r e w a G c:ℤ}
-
 theorem evenCommon49 (hP:128≤ P) (mP:P%3≠0) (st:EvenReal48 P i b v kd r e w a G c):
     (12*v-10*i+2*b≤4*kd+3*r-4*w-e+c) ∧
     (9*v-8*i+6*b≤4*kd+3*r-4*w+c+5*(if 0< G then e else 0)):=by
@@ -67,5 +65,4 @@ theorem evenCommon49 (hP:128≤ P) (mP:P%3≠0) (st:EvenReal48 P i b v kd r e w 
   have h2:3*(9*v-8*i+6*b)≤5*y-6*a-18*i+24*v+6*b+15*e:=by clear * - low;omega
   unfold y at h1 h2
   constructor <;> linarith only [h1,h2,we,so,gc]
-
 end AstraLog6430

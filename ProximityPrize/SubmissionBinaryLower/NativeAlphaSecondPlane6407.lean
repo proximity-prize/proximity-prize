@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -14,19 +12,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595):
     A.Q≠0∧spatialDegree A.Q=1048576+spatialDegree (rationalOdd A.layer.next):=by
   let M:=planeMap Ndom
   let lam:=planeMap (C (Ndom.coeff 1))
@@ -56,7 +50,7 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
   have lo:=D.hWF_lo
   change 5242875≤ D.W_F+1 at lo
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<473270 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<475595 at width
   have step:spatialDegree (lam*f)< spatialDegree (M*u^2):=by
     rw [ed,ud]
     omega
@@ -67,10 +61,9 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   refine ⟨qn,?_⟩
   change spatialDegree A.Q=1048576+spatialDegree u
   omega
-
 theorem second_G_degree (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595):
     A.secondG B≠0∧(A.secondG B).natDegree=524288+B.den.natDegree:=by
   obtain ⟨qn,eq⟩:=A.second_Q_degree bn width
   have e:A.Q=B.next*(planeMap (A.secondG B))^2:=B.wronskian
@@ -82,11 +75,10 @@ theorem second_G_degree (A:NativeAlphaData s p q R T)
   rw [spatialDegree_mul B.next_ne (pow_ne_zero _ (nz _ B.den_ne)),
     spatialDegree_pow (nz _ B.den_ne),spatialDegree_algebraMap] at od
   exact ⟨gn,by omega⟩
-
 theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
     (bn:D.gj 1≠0) (qn:q≠0) (Rn:R≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595):
     let a:ℤ:=(D.gj 2).natDegree
     let t:ℤ:=(D.W_F:ℤ)-5242874
     let d1:=spatialDegree A.layer.next
@@ -175,5 +167,4 @@ theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
     have qd:=native_nonsquare_q_degree bn q qn q2 width On
     have rb:=rightB rn
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData

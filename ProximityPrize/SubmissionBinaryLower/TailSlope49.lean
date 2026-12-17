@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import Mathlib.Algebra.Polynomial.Expand
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 650000
@@ -17,18 +16,13 @@ local instance:CommRing ((Fibre K)[X]):=AddMonoidAlgebra.commRing
 local notation (priority := high) "X" => Polynomial.X
 local notation "A" => Polynomial K
 local notation "U" => LocalPoly (Polynomial K)
-
-/-- In the ordinary spatial coordinate, one power of slope is paid by
-one power of the spatial displacement. -/
 def Paid (p:U):Prop:= ∀ j,WtLE 1 0 0 j (p.coeff j)
-
 lemma Paid.add {p q:U} (a:Paid p) (b:Paid q):Paid (p+q):=by
   intro j u v l h
   rw [coeff_add,c3_add] at h
   by_cases z:c3 (p.coeff j) u v l=0
   · rw [z,zero_add] at h;exact b j u v l h
   exact a j u v l z
-
 lemma Paid.mul {p q:U} (a:Paid p) (b:Paid q):Paid (p*q):=by
   intro j u v l h
   rw [coeff_mul,c3_sum] at h
@@ -39,7 +33,6 @@ lemma Paid.mul {p q:U} (a:Paid p) (b:Paid q):Paid (p*q):=by
   have ht':=Finset.HasAntidiagonal.mem_antidiagonal.mp hr
   by_contra hn
   exact ht (((a r.1).mul (b r.2) u v l hn).trans ht'.le)
-
 lemma paidC (a:A):Paid (locC a):=by
   intro j u v l h
   by_cases hz:u=0
@@ -47,7 +40,6 @@ lemma paidC (a:A):Paid (locC a):=by
   exfalso
   apply h
   by_cases hj:j=0 <;> by_cases hv:v=0 <;> simp [locC,c3,coeff_C,hj,hv,hz]
-
 lemma paidW:Paid (locW:U):=by
   intro j u v l h
   by_cases hz:u=0
@@ -55,7 +47,6 @@ lemma paidW:Paid (locW:U):=by
   exfalso
   apply h
   by_cases hj:j=0 <;> by_cases hv:1=v <;> simp [locW,c3,coeff_C,coeff_X,coeff_one,hj,hv,hz]
-
 lemma paidX:Paid (X:U):=by
   intro j u v l h
   by_cases hz:u=0
@@ -63,7 +54,6 @@ lemma paidX:Paid (X:U):=by
   exfalso
   apply h
   by_cases hj:1=j <;> by_cases hv:v=0 <;> simp [c3,coeff_one,coeff_X,hj,hv,hz]
-
 lemma paidXR:Paid (X*locR:U):=by
   intro j u v l h
   have eq:(X*locR:U).coeff j=if j=1 then C X else 0:=by
@@ -76,12 +66,10 @@ lemma paidXR:Paid (X*locR:U):=by
       simp [c3,coeff_C,coeff_X,hv,hu] at h
     simp [c3,coeff_C,hv] at h
   simp [c3] at h
-
 lemma Paid.pow {p:U} (a:Paid p) (n:ℕ):Paid (p^n):=by
   induction n with
   | zero=> simpa [locC] using paidC (1:A)
   | succ n ih=> rw [pow_succ];exact ih.mul a
-
 lemma paid_poly {R:Type*} [CommRing R] (f:R →+* U) (x:U)
     (h: ∀u,Paid (f u)) (hx:Paid x) (g:R[X]):
     Paid (eval₂RingHom f x g):=by
@@ -91,12 +79,10 @@ lemma paid_poly {R:Type*} [CommRing R] (f:R →+* U) (x:U)
   | monomial n a _=>
     rw [map_mul,map_pow]
     simpa using (h a).mul (hx.pow (n+1))
-
 def bi (x:K) (y:A):BiPoly A →+* U:=
   eval₂RingHom (eval₂RingHom ((C.comp C).comp C) (locC (C x)+X)) (locC y+locW+X*locR)
 def contact (x:K) (y:A):ContactPoly A →+* U:=
   eval₂RingHom (bi x y) locR
-
 lemma paid_bi (x:K) (y:A) (p:BiPoly A):Paid (bi x y p):=by
   unfold bi
   apply paid_poly
@@ -106,7 +92,6 @@ lemma paid_bi (x:K) (y:A) (p:BiPoly A):Paid (bi x y p):=by
       exact paidC v
     exact (paidC (C x)).add paidX
   exact ((paidC y).add paidW).add paidXR
-
 lemma paid_contact (x:K) (y:A) (F:ContactPoly A)
     (slope:F.natDegree=1) (bad:evalXAt (F.coeff 1) x=0):
     Paid (contact x y F):=by
@@ -127,7 +112,6 @@ lemma paid_contact (x:K) (y:A) (F:ContactPoly A)
     ring
   rw [eq]
   exact (paid_bi _ _ _).add ((paid_bi _ _ _).mul paidXR)
-
 lemma expand_basis (x:K) (y:A) (e:ℕ×ℕ×ℕ×ℕ):
     expand (Fibre K) 2 (kerDLocalPoly (C x) y e)=contact x y (kerDBasisPoly e):=by
   have xc:contact x y cX=locC (C x)+X:=by simp [contact,bi,cX]
@@ -149,7 +133,6 @@ lemma expand_basis (x:K) (y:A) (e:ℕ×ℕ×ℕ×ℕ):
   unfold kerDBasisPoly kerDLocalPoly
   conv_rhs=> rw [map_mul,map_mul,map_mul,map_pow,rc,map_pow,h1,map_pow,h2,map_pow,h3]
   simp only [localU,locT,locR,locW,locC,map_add,map_mul,map_pow,expand_C,expand_X]
-
 lemma expanded {w WF:ℕ} (x:K) (y:A) (fc:KerDIdx w WF 1→ A):
     expand (Fibre K) 2 (localized x y fc)=contact x y (∑ e,cC (fc e)*kerDBasisPoly e.1):=by
   unfold localized
@@ -158,7 +141,6 @@ lemma expanded {w WF:ℕ} (x:K) (y:A) (fc:KerDIdx w WF 1→ A):
   intro e _
   rw [map_mul,map_mul,expand_basis]
   simp [locC,cC,contact,bi]
-
 theorem shifted_factor49 {w WF q H:ℕ} (hw:0< w) (x:K) (y:A) (hy:y.natDegree≤ q)
     (fc:KerDIdx w WF 1→A) (F:ContactPoly A)
     (heq:F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
@@ -170,6 +152,5 @@ theorem shifted_factor49 {w WF q H:ℕ} (hw:0< w) (x:K) (y:A) (hy:y.natDegree≤
   have hh:=paid_contact x y F slope bad (2*(j+1))
   rw [heq,←expanded,coeff_expand_mul' (by decide:0<2)] at hh
   exact hh
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6402LocalInput.Sharp

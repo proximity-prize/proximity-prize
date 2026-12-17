@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.JointRoutes51
+import ProximityPrize.SubmissionBinaryLower.JointBot51
+import ProximityPrize.SubmissionBinaryLower.JointEnd51
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalFieldSplit1044
@@ -30,6 +33,8 @@ structure Caps (H z y m:ℤ):Prop where
     (y=512∧z=0∧m≤1)∨(y=1024∧z=0∧m≤128) ∨
     (y=1536∧z=256∧m≤480)∨(y=2048∧m≤880) ∨
     (y=2560∧z=512∧m≤1600)∨3072≤ y
+  level256G4:H=256→y=2048→m≤830
+  level256G5:H=256→y=2560→m≤721
   level512:H=512 →
     (y=1024∧z=0∧m≤1)∨(y=2048∧z=0∧m≤256)∨3072≤ y
   level1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤ y
@@ -76,13 +81,13 @@ theorem caps (A:NativeAlphaData s p q R T)
   · intro hh
     have h7:j=7:=pow_eq _ 7 hh
     subst j
-    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+    obtain ⟨S,a,f,dy,dz,many,bound⟩:=prepare51 A B 7 J e jn en gd ed num sites low7 high7 4096
       (by decide) (linear_degree emb low7 8 (by decide) (by decide +kernel)) split7
     change S.U.natDegree=U.natDegree at dy
     change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
     have shape:=f.top
     by_cases h:S.U.natDegree≤4096
-    · have:=bound _ (f.witness (cap128 emb f h))
+    · have:=bound _ (route128 mixed_ne51 bot7 f many (by omega))
       exact Or.inl (by omega)
     exact Or.inr (by omega)
   · intro hh
@@ -115,6 +120,27 @@ theorem caps (A:NativeAlphaData s p q R T)
       have:=bound _ (f.witness cut)
       exact Or.inl (by omega)
     exact Or.inr (by omega)
+  · intro hh hy
+    have h8:j=8:=pow_eq _ 8 hh
+    subst j
+    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 8 J e jn en gd ed num sites low8 high8 2048
+      (by decide) (linear_degree emb low8 9 (by decide) (by decide +kernel)) split8
+    change S.U.natDegree=U.natDegree at dy
+    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+    have shape:=f.top
+    have:=bound _ (f.witness (cap256b emb f (by omega)))
+    omega
+  · intro hh hy
+    have h8:j=8:=pow_eq _ 8 hh
+    subst j
+    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 8 J e jn en gd ed num sites low8 high8 2048
+      (by decide) (linear_degree emb low8 9 (by decide) (by decide +kernel)) split8
+    change S.U.natDegree=U.natDegree at dy
+    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+    have shape:=f.top
+    obtain ⟨_,cut⟩:=cap256c emb f (by omega)
+    have:=bound _ (f.witness cut)
+    omega
   · intro hh
     have h9:j=9:=pow_eq _ 9 hh
     subst j
@@ -172,128 +198,6 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 noncomputable section
 
-section NewGrid
-variable {F:Type} [Field F] {S:Source F} {a b p:F[X]}
-
-/-- The two axes have steps 8192 and 128. A rectangular grid can use
-    a much shorter third coordinate than the four-term square. -/
-private theorem short46 (f:Frame S 256 8192 a b p)
-    (dd:S.e.natDegree≤32) (dt:S.U.natDegree=256*S.e.natDegree+128):
-    Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤64:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 3 31 0 127 51 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem long46 (f:Frame S 256 8192 a b p)
-    (lt:7808< S.U.natDegree)
-    (upper:8*S.U.natDegree < 65536+64*S.e.natDegree)
-    (dt:S.U.natDegree=256*p.natDegree):
-    Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  let T:=S.U.natDegree-256*S.e.natDegree
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤63:=by omega
-  have low:256≤ T:=by unfold T;omega
-  have high:T≤7936:=by unfold T;omega
-  have step:S.U.natDegree=256*S.e.natDegree+T:=by unfold T;omega
-  obtain ⟨u,v⟩:=f.axes rfl step cc
-  apply grid u v (flat S) 1 1 0 192 3 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hj:j.val=0∨j.val=1:=by omega
-    have hj':j'.val=0∨j'.val=1:=by omega
-    rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-      simp only [hj,hj',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem cap64_46 (f:Frame S 256 8192 a b p)
-    (upper:8*S.U.natDegree < 65536+64*S.e.natDegree):
-    S.U.natDegree≤8320∧Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  refine ⟨by omega,?_⟩
-  by_cases sm:S.U.natDegree≤7808
-  · exact f.cap64 sm
-  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
-  · exact short46 f (by omega) dt
-  exact long46 f (by omega) upper (by omega)
-
-private theorem cap128_46 (f:Frame S 512 4096 a b p)
-    (dt:S.U.natDegree=4352):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤16:=by omega
-  have step:S.U.natDegree=512*S.e.natDegree+256:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl step cc
-  apply grid u v (flat S) 1 3 0 127 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-private theorem cap32_50 (f:Frame S 128 16384 a b p) (y:S.U.natDegree≤15744):
-    Cut S ((17408+S.U.natDegree)/3):=by
-  by_cases sm:S.U.natDegree≤15104
-  · exact f.cap32 sm
-  have t:=f.top
-  have j:=f.jd
-  exact f.smallSquare (S.e.natDegree+123) (3*(S.e.natDegree+123)) _
-    (by omega) (by omega) (by omega) (by decide) (by omega) (by omega)
-
-private theorem short50 (f:Frame S 256 8192 a b p)
-    (dd:S.e.natDegree≤33) (dt:S.U.natDegree=256*S.e.natDegree+128):
-    Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤66:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 7 63 0 127 111 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem long50 (f:Frame S 256 8192 a b p)
-    (dt:S.U.natDegree=8448) (lo:2≤S.e.natDegree):
-    Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  let T:=S.U.natDegree-256*S.e.natDegree
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤65:=by omega
-  have low:256≤ T:=by unfold T;omega
-  have high:T≤7936:=by unfold T;omega
-  have step:S.U.natDegree=256*S.e.natDegree+T:=by unfold T;omega
-  obtain ⟨u,v⟩:=f.axes rfl step cc
-  apply grid u v (flat S) 1 1 0 198 3 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hj:j.val=0∨j.val=1:=by omega
-    have hj':j'.val=0∨j'.val=1:=by omega
-    rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-      simp only [hj,hj',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
-private theorem cap64_50 (f:Frame S 256 8192 a b p)
-    (small:67*S.U.natDegree < 548864+16*(64*S.e.natDegree)):
-    S.U.natDegree≤8576∧Cut S ((8448+S.U.natDegree)/3):=by
-  have t:=f.top
-  refine ⟨by omega,?_⟩
-  by_cases upper:8*S.U.natDegree < 65536+64*S.e.natDegree
-  · exact (cap64_46 f upper).2
-  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
-  · exact short50 f (by omega) dt
-  exact long50 f (by omega) (by omega)
-
-end NewGrid
 
 structure Caps46 (H z y m:ℤ):Prop extends Caps H z y m where
   level64_46:H=64→(y≤8320∧3*m≤8448+y)∨65536+z≤8*y
@@ -301,6 +205,11 @@ structure Caps46 (H z y m:ℤ):Prop extends Caps H z y m where
 
   level32_50:H=32→(y≤15744∧3*m≤17408+y)∨15808≤ y
   level64_50:H=64→(y≤8576∧3*m≤8448+y)∨548864+16*z≤67*y
+  mass_le:m≤y
+  level32E:H=32→y≤18752→5*m≤21504+2*y
+  level32G:H=32→y≤18752→3*m≤17408+y
+  level64G:H=64→y≤9344→2*m≤y+400
+  level128G:H=128→y≤6400→2*m≤y+200
 
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq46 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
@@ -317,60 +226,66 @@ theorem caps46 (A:NativeAlphaData s p q R T)
     Caps46 ((2^j:ℕ):ℤ) (B.den.natDegree:ℤ) (U.natDegree:ℤ)
       (Mass (A.secondG B) U sites):=by
   intro U
-  refine ⟨caps A B j J e jn en gd ed num sites,?_,?_,?_,?_⟩
-  · intro hh
-    have h6:j=6:=pow_eq46 _ 6 hh
+  let H:ℤ:=((2^j:ℕ):ℤ)
+  let y:ℤ:=U.natDegree
+  let z:ℤ:=B.den.natDegree
+  let m:=Mass (A.secondG B) U sites
+  have h5:H=32→(y≤18752→5*m≤21504+2*y) ∧ ((y≤15744∧3*m≤17408+y)∨15808≤ y):=by
+    intro hh
+    have h:j=5:=pow_eq46 _ 5 hh
     subst j
-    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
-      (by decide) (linear_degree emb low6 7 (by decide) (by decide +kernel)) split6
-    change S.U.natDegree=U.natDegree at dy
-    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-    by_cases large:65536+B.den.natDegree≤8*U.natDegree
-    · exact .inr (by omega)
-    obtain ⟨upper,cut⟩:=cap64_46 f (by omega)
-    have:=bound _ (f.witness cut)
-    exact .inl (by omega)
-  · intro hh
-    have h7:j=7:=pow_eq46 _ 7 hh
-    subst j
-    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
-      (by decide) (linear_degree emb low7 8 (by decide) (by decide +kernel)) split7
-    change S.U.natDegree=U.natDegree at dy
-    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-    have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
-    by_cases h:S.U.natDegree≤4096
-    · have:=bound _ (f.witness (cap128 emb f h))
-      exact .inl (by omega)
-    by_cases h1:S.U.natDegree=4352
-    · have:=bound _ (f.witness (cap128_46 f h1))
-      exact .inl (by omega)
-    exact .inr (by omega)
-
-  · intro hh
-    have h5:j=5:=pow_eq46 _ 5 hh
-    subst j
-    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+    have b:y≤18752→5*m≤21504+2*y:=fun hy=>level32E51 mixed_ne51 A B J e jn en gd ed num sites
+      (show U.natDegree≤18752 by omega)
+    refine ⟨b,?_⟩
+    obtain ⟨S,a,f,dy,_⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
       (by decide) (linear_degree emb low5 6 (by decide) (by decide +kernel)) split5
     change S.U.natDegree=U.natDegree at dy
-    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-    have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
-    by_cases sm:S.U.natDegree≤15744
-    · have:=bound _ (f.witness (cap32_50 f sm))
+    have t:=f.top
+    by_cases sm:y≤15744
+    · have:=b (by omega)
       exact .inl (by omega)
     exact .inr (by omega)
-  · intro hh
-    have h6:j=6:=pow_eq46 _ 6 hh
+  have h6:H=64→(y≤9344→2*m≤y+400) ∧ ((y≤8320∧3*m≤8448+y)∨65536+z≤8*y) ∧
+      ((y≤8576∧3*m≤8448+y)∨548864+16*z≤67*y):=by
+    intro hh
+    have h:j=6:=pow_eq46 _ 6 hh
     subst j
-    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
+    obtain ⟨S,a,f,dy,dz,many,bound⟩:=prepare51 A B 6 J e jn en gd ed num sites low6 high6 8192
       (by decide) (linear_degree emb low6 7 (by decide) (by decide +kernel)) split6
     change S.U.natDegree=U.natDegree at dy
     change B.den.natDegree=64*S.e.natDegree at dz
-    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-    by_cases large:548864+16*B.den.natDegree≤67*U.natDegree
-    · exact .inr (by omega)
-    obtain ⟨upper,cut⟩:=cap64_50 f (by omega)
-    have:=bound _ (f.witness cut)
-    exact .inl (by omega)
+    change ∀ M:ℕ,Witness S M→m≤(M:ℤ) at bound
+    have b:y≤9344→2*m≤y+400:=by
+      intro sm
+      have:=bound _ (route64 mixed_ne51 bot6 f many (by omega))
+      omega
+    have t:=f.top
+    refine ⟨b,?_,?_⟩ <;> by_cases sm:y≤9344
+    all_goals first | (have:=b sm;omega) | omega
+  have h7:H=128→(y≤6400→2*m≤y+200) ∧ ((y≤4352∧100*m≤43000+59*y)∨4608≤y):=by
+    intro hh
+    have h:j=7:=pow_eq46 _ 7 hh
+    subst j
+    obtain ⟨S,a,f,dy,dz,many,bound⟩:=prepare51 A B 7 J e jn en gd ed num sites low7 high7 4096
+      (by decide) (linear_degree emb low7 8 (by decide) (by decide +kernel)) split7
+    change S.U.natDegree=U.natDegree at dy
+    change ∀ M:ℕ,Witness S M→m≤(M:ℤ) at bound
+    have b:y≤6400→2*m≤y+200:=by
+      intro sm
+      have:=bound _ (route128 mixed_ne51 bot7 f many (by omega))
+      omega
+    refine ⟨b,?_⟩
+    have t:=f.top
+    by_cases sm:y≤4352
+    · have:=b (by omega)
+      exact .inl (by omega)
+    exact .inr (by omega)
+  refine ⟨caps A B j J e jn en gd ed num sites,fun h=>(h6 h).2.1,fun h=>(h7 h).2,
+    fun h=>(h5 h).2,fun h=>(h6 h).2.2,mass_le51 _ _ _,fun h=>(h5 h).1,?_,
+    fun h=>(h6 h).1,fun h=>(h7 h).1⟩
+  intro hh hy
+  have:=(h5 hh).1 hy
+  omega
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet

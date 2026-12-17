@@ -4,7 +4,6 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1800000
 variable {K r w e v i a H G c L X b : ℤ}
-
 theorem numOpt50 (he:0≤ e ∧ e≤1) (hi:0≤ i) (hv:0≤ v ∧ i+v≤1) (b0:0≤ b) (bi:b≤ i) (ie:i+v≤ e) (va:v=1 → a=1) :
   (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
   (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
@@ -12,10 +11,8 @@ theorem numOpt50 (he:0≤ e ∧ e≤1) (hi:0≤ i) (hv:0≤ v ∧ i+v≤1) (b0:0
   · have := va vv
     omega
   omega
-
 theorem numA4 (ha:0≤ a) : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
 theorem numA7 (ha:0≤ a) : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-
 theorem numZero50 (q:Point6435 K r w e v i a H G c L X)
   (hw:w≤ r+i) (gap:e=1 → w< r) (hn:w<0 → -w≤ K) (hv3:v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) :
   (e+2*v≤ r) ∧ (e+2*v-i≤ r-w) ∧ (2*v-i≤ K) ∧ (-i≤ K+w) := by
@@ -25,7 +22,6 @@ theorem numZero50 (q:Point6435 K r w e v i a H G c L X)
     have vk : 2*v-i ≤ K := by clear * - hi hK hv hv1 hv3; omega
     have vw : -i ≤ K+w := by clear * - hi hK hn; omega
     exact ⟨vre,vrw,vk,vw⟩
-
 theorem numFar50 (q:Point6435 K r w e v i a H G c L X)
   (b0:0≤ b) (bi:b≤ i) (so:4*v-3*i+b≤2*K-w) (evenH:16∣H) (hG:H≤ G) (hw:w≤ r) (hcase:2*G-i≤ r ∨ 2*G+a≤ w+r) :
   (v≤ a) ∧ (e≤2*K-w+4*i-4*v-b+r-w) ∧ (G≤ r) ∧ (H+e≤ r) := by
@@ -45,7 +41,6 @@ theorem numFar50 (q:Point6435 K r w e v i a H G c L X)
       obtain ⟨l,hl⟩ := evenH
       omega
     exact ⟨va,residual,rG,re⟩
-
 theorem numNear50 (q:Point6435 K r w e v i a H G c L X)
   (src:i=1 → e=1) (hs3:3*w≤2*r+3*i-4*v) (hv3:16∣H ∧ (v=1 → 2≤ r ∧ e=1)) :
   (e≤ r) ∧ (i≤ r) ∧ (2*v≤ r) ∧ (r=1 → w≤ i) := by
@@ -55,7 +50,6 @@ theorem numNear50 (q:Point6435 K r w e v i a H G c L X)
     have hrv : 2*v ≤ r := by clear * - hv hi hr hv3; omega
     have hw1 : r=1 → w ≤ i := by clear * - hs3 hv; omega
     exact ⟨hre,hir,hrv,hw1⟩
-
 theorem numMain50 (q:Point6435 K r w e v i a H G c L X)
   (b0:0≤ b) (bi:b≤ i) (so:4*v-3*i+b≤2*K-w) (src:i=1 → e=1) (sv:v=1 → e=1) (hwr:w=2*G+a-r) (h2r:w≤2*r+i-4*v) (h5:5*w≤4*G+4*r-2*e+5*i+2) (s y:ℤ) (se:s=2*K-w+3*i-4*v-b) (ye:y=3*r-2*G) :
   (0≤ s) ∧ (a-i+4*v≤ y) ∧ (5*a+2*e-5*i-2≤3*y) ∧ ((y-e)%2=0) ∧ (3*(a-i)+e≤2*y) ∧ (e+b≤ s+a+i) ∧ (v=1 → a=1) ∧ ((s-e-a-i-b)%2=0) ∧ ((y+2*G)%3=0) ∧ (i+v≤ e) := by
@@ -92,5 +86,4 @@ theorem numMain50 (q:Point6435 K r w e v i a H G c L X)
       · have := src ii; omega
       omega
     exact ⟨hs0,hy,hy',py,hy3,ext,va,sy,yi,ie⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

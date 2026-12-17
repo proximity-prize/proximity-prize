@@ -20,9 +20,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -30,7 +28,6 @@ open V47
 variable {S : Finset K} {q : ℕ} {f : Family47 S q}
 namespace Duo47
 variable (a : Duo47 f)
-
 noncomputable def χ : K[X] := det (V47.sq a.p) a.d
 noncomputable def Δ : K[X] := a.g^3*a.χ
 noncomputable def T : K[X] := a.g^2*a.χ
@@ -51,14 +48,12 @@ theorem xjet (j:Bool) :
   linear_combination a.p true^2*h + a.p false^2*k -
     (a.p true^2*(a.e*a.p j*(msg47 f false)^4+f.H*(a.g*a.d false)*(msg47 f j)^2)
     +a.p false^2*(a.e*a.p j*(msg47 f true)^4+f.H*(a.g*a.d true)*(msg47 f j)^2))*CharTwo.two_eq_zero (R:=K[X])
-
 structure Project (l : a.Link) where
   A : Vec
   zz : Vec
   high : ∀j,f.H*A j=a.g^2*a.F j+a.e*a.p j*l.L^2
   low : ∀j,A j=a.Δ*(msg47 f j)^2+f.H^2*zz j
   z : ∀j,∃ v : K[X], zz j=a.g^2*v+f.H*a.e*a.p j*l.err^2
-
 namespace Link
 variable {a} (l : a.Link)
 theorem project : Nonempty (a.Project l) := by
@@ -73,7 +68,6 @@ theorem project : Nonempty (a.Project l) := by
 end Link
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -94,9 +88,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -104,7 +96,6 @@ open V47
 variable {S : Finset K} {q : ℕ} {f : Family47 S q}
 namespace Duo47
 variable (a : Duo47 f)
-
 namespace Project
 variable {a} {l : a.Link} (b : a.Project l)
 section
@@ -119,10 +110,8 @@ theorem crossed : det a.p b.A = a.T*l.L := by
   unfold det T χ det V47.sq
   linear_combination a.p true*x + a.p false*y + a.g^2*a.p true^2*h + a.g^2*a.p false^2*k
     + a.e*a.p false*a.p true*l.L^2*CharTwo.two_eq_zero (R:=K[X])
-
 noncomputable def err : Mat := fun i j =>
     a.Δ^2*a.M i j+a.e*a.p j*(b.A i)^2+f.H*a.g*a.d i*a.Δ*b.A j
-
 theorem row_zero (i:Bool) : det a.p (b.err i)=0 := by
   have h := l.rel i
   have k := b.crossed
@@ -131,7 +120,6 @@ theorem row_zero (i:Bool) : det a.p (b.err i)=0 := by
   unfold det err Δ
   linear_combination (a.g^3*a.χ)^2*h + f.H*a.g*a.d i*(a.g^3*a.χ)*k +
     (a.p true*a.e*a.p false*b.A i^2 + f.H*a.d i*l.L*(a.g^3*a.χ)^2)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem col_zero (j:Bool) : det (V47.sq a.p) (col b.err j)=0 := by
   have s := congrArg (fun x : K[X] => x^2) b.crossed
   have h := b.high j
@@ -143,7 +131,6 @@ theorem col_zero (j:Bool) : det (V47.sq a.p) (col b.err j)=0 := by
   have t : a.p true^2*a.d false+a.p false^2*a.d true=a.χ := rfl
   linear_combination - (a.g^2*a.χ)^2*h+a.e*a.p j*s+ f.H*a.g^4*a.χ*b.A j*t+
     f.H*(a.g^2*a.χ)^2*b.A j*CharTwo.two_eq_zero (R:=K[X])
-
 theorem extend (i j : Bool) :
     ∃v : K[X], b.err i j = f.H^3*(a.Δ^2*v+f.H*a.e*a.p j*(b.zz i)^2+a.g*a.d i*a.Δ*b.zz j) := by
   obtain ⟨v,h⟩ := a.jet i j
@@ -177,14 +164,12 @@ theorem weave : ∃ w:K[X],∀i j, b.err i j=f.H^3*a.p j*(a.p i)^2*w := by
   obtain ⟨w,hw⟩ := a.pp.squared.factor con
   refine ⟨w,fun i j => ?_⟩
   rw [h,hw];unfold V47.sq;ring
-
 theorem entry {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (i j : Bool) :
     ∃v : K[X],a.p j*(a.p i)^2*w=a.Δ^2*v+f.H*a.e*a.p j*(b.zz i)^2+a.g*a.d i*a.Δ*b.zz j := by
   obtain ⟨v,h⟩ := b.extend i j
   refine ⟨v,?_⟩
   apply mul_left_cancel₀ (pow_ne_zero 3 f.hn)
   rw [←h,e];ring
-
 theorem nonzero (hs : 100000000≤ S.card) {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (s : ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2) : w≠0 := by
   intro z
@@ -208,7 +193,6 @@ theorem costL {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c) :
     (det_deg _ _).trans (Nat.add_le_add_left (le_ht (cc i)) _)
   rw [l.rel, natDegree_mul (mul_ne_zero f.hn ni) n,natDegree_mul f.hn ni,hi] at u
   left;omega
-
 theorem costA {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c) :
     ht b.A+f.H.natDegree≤ max (2*a.g.natDegree+2*ht a.p+c)
       (a.e.natDegree+ht a.p+2*l.L.natDegree) ∨ ht b.A=0 := by
@@ -229,7 +213,6 @@ theorem costA {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c) :
   · apply natDegree_mul_le.trans
     rw [natDegree_pow]
     exact Nat.add_le_add_right (natDegree_mul_le.trans (Nat.add_le_add_left (at_le _ _) _)) _
-
 theorem costW {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c)
     {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (wn : w≠0) :
     w.natDegree+3*f.H.natDegree+3*ht a.p ≤
@@ -268,7 +251,7 @@ theorem costW {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c)
     omega
 end
 section
-theorem sqA (sm : ht a.p ≤ 44000) (i:Bool) :
+theorem sqA (sm : ht a.p ≤ 48707) (i:Bool) :
     ∃n:K[X],a.g*a.χ*b.A i=n^2 := by
   apply (derivative_eq_zero_iff_sq _).mp
   have dv : f.H^2 ∣ (a.g*a.χ*b.A i).derivative := by
@@ -312,7 +295,6 @@ private theorem remove_fourth {p : Vec} (cp : prim p)
   convert k using 1
   rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2]
   linear_combination -U*ep
-
 theorem fourth_div (fl : ∀ i,(a.p i).derivative=0)
     {w:K[X]} (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (s : ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2)
@@ -354,21 +336,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 namespace Family47
 open V47
 variable {S : Finset K} {q : ℕ} {f : Family47 S q}
 namespace Duo47
 variable (a : Duo47 f)
-
 private theorem alive (x : L₀) :
     ∃i,a.p i≠0 ∧ v4 ι₀ x (a.p i)=0 := by
   have some : ∃i,((a.p i).map ι₀).eval x ≠ 0 := by
@@ -380,10 +357,8 @@ private theorem alive (x : L₀) :
   refine ⟨i,?_,vunit ι₀ x h⟩
   intro hi
   simp [hi] at h
-
 namespace Project
 variable {a} {l : a.Link} (b : a.Project l) {w:K[X]}
-
 private theorem paid_entry (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (wn : w≠0) (x:L₀) (m:ℤ) (sm : m≤1)
     (gg:At4 ι₀ x a.g 1) (hh:At4 ι₀ x f.H m) (zz:∀i,At4 ι₀ x (b.zz i) 1) :
@@ -403,7 +378,6 @@ private theorem paid_entry (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   rw [vmul ι₀ x (mul_ne_zero pn (pow_ne_zero _ pn)) wn,
     vmul ι₀ x pn (pow_ne_zero _ pn),vpow ι₀ x pn,pu] at o
   simpa using o
-
 theorem shared (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (wn : w≠0) (x:L₀) (gg:0< rootMultiplicity x (a.g.map ι₀))
     (hh:0< rootMultiplicity x (f.H.map ι₀)) :
@@ -420,7 +394,6 @@ theorem shared (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   have pay:=b.paid_entry e wn x 1 (by decide) g h z
   unfold v4 mult at pay
   omega
-
 theorem sharedC (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (wn : w≠0) (x:L₀) (gg:0< rootMultiplicity x (a.χ.map ι₀))
     (hh:0< rootMultiplicity x (f.H.map ι₀)) :
@@ -442,7 +415,6 @@ theorem sharedC (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   simp only [zero_mul,add_zero,zero_add,mul_zero] at o
   unfold v4 mult at o
   omega
-
 theorem odd (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (s : ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2) (wn : w≠0)
     (x:L₀) (gg:rootMultiplicity x (a.g.map ι₀)%2=1)
@@ -478,11 +450,9 @@ theorem odd (e : ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   have pay:=b.paid_entry e wn x 0 (by decide) g (a40 ι₀ x f.H) z
   unfold v4 mult at pay
   omega
-
 end Project
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -503,19 +473,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 theorem cubic_delta (κ M P : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative) :
     M*L κ (M^3*P)+M.derivative*(M^3*P).derivative=M^4*L κ P := by
   rw [show M^3=M^2*M by ring]
@@ -523,22 +489,20 @@ theorem cubic_delta (κ M P : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative) :
   simp only [hasse2_mul,hasse2_square,mh,derivative_mul,derivative_square,zero_mul,zero_add]
   linear_combination (M^2*M.derivative^2*P + M^3*M.derivative*P.derivative +
       κ*M^3*M.derivative*P)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem cubic_flat (κ M P t V e n : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative)
     (h : M^3*P=n^4+t^2*e^4*V) :
     M^4*L κ P=M*L κ (t^2*e^4*V)+M.derivative*(t^2*e^4*V).derivative := by
   rw [←cubic_delta κ M P mh,h,L,map_add,hasse2_fourth,derivative_add,derivative_fourth,
       zero_add,zero_add]
   rfl
-
 theorem cubic_deg (κ P t V e n : K[X]) (kd : κ.natDegree≤0)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5430300) (ed : e.natDegree≤13000)
-    (pn : L κ P≠0) : (L κ P).natDegree+809156≤2*t.natDegree := by
+    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5443088) (ed : e.natDegree≤16785)
+    (pn : L κ P≠0) : (L κ P).natDegree+781228≤2*t.natDegree := by
   have E := congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
   rw [natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,locator_degree] at E
   let R := t^2*e^4*V
-  have rd : R.natDegree≤2*t.natDegree+5482300 := by
+  have rd : R.natDegree≤2*t.natDegree+5510228 := by
     have d := natDegree_mul_le (p:=t^2*e^4) (q:=V)
     have d' := natDegree_mul_le (p:=t^2) (q:=e^4)
     rw [natDegree_pow,natDegree_pow] at d'
@@ -557,18 +521,15 @@ theorem cubic_deg (κ P t V e n : K[X]) (kd : κ.natDegree≤0)
   rw [locator_degree] at dn a
   change 4*2097152+(L κ P).natDegree=(Ndom*L κ R+Ndom.derivative*R.derivative).natDegree at E
   omega
-
 theorem delta_row (κ M e h t v : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative) :
     L κ (M*h^4+t^2*(e*v))=t.derivative^2*e*v+t^2*L κ (e*v) := by
   unfold L
   simp only [map_add,hasse2_mul,hasse2_square,hasse2_fourth,mh,derivative_mul,
     derivative_fourth,derivative_square,mul_zero,zero_mul,add_zero,zero_add]
   linear_combination κ*M.derivative*h^4*CharTwo.two_eq_zero (R:=K[X])
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -589,27 +550,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 namespace Rank3
 section
 variable {F:Type*} [Field F] [CharP F 2]
-
 theorem L_four (κ P Q : F[X]) : L κ (P^4*Q)=P^4*L κ Q := by
   rw [L,L,hasse2_mul,hasse2_fourth,derivative_mul,derivative_fourth]
   ring
-
 theorem L_map (i : K→+*F) (κ P : K[X]) :
     (L κ P).map i=L (κ.map i) (P.map i) := by
   rw [L,L,Polynomial.map_add,Polynomial.map_mul,hasseDeriv_map,derivative_map]
-
 theorem L_third (κ : F[X]) (x : F) (R : F[X])
     (zero : L κ ((X-C x)^3*R)=0) : (X-C x)∣R := by
   let z := X-C x
@@ -625,7 +579,6 @@ theorem L_third (κ : F[X]) (x : F) (R : F[X])
     ⟨-L κ (z*R),by rw [mul_neg];exact eq_neg_of_add_eq_zero_left eq⟩
   rw [pow_two,mul_dvd_mul_iff_left zn] at div
   exact div
-
 theorem L_residue (κ P : F[X]) (x : F) (pn : P≠0) (zero : L κ P=0) :
     rootMultiplicity x P%4≠3 := by
   intro o
@@ -644,7 +597,6 @@ theorem L_residue (κ P : F[X]) (x : F) (pn : P≠0) (zero : L κ P=0) :
     rw [e,eq,pow_add,mul_comm 4 r,pow_mul]
     ring
   omega
-
 theorem at4_four (i : K→+*F) (x : F) {κ P : K[X]} {n : ℤ}
     (h : At4 i x P n) (hn : 0≤ n) (hd : n%4=0) :
     At4 i x (L κ P) n ∧ At4 i x P.derivative n := by
@@ -669,17 +621,14 @@ theorem at4_four (i : K→+*F) (x : F) {κ P : K[X]} {n : ℤ}
     apply (le_rootMultiplicity_iff (mapN i dn)).mpr
     rw [←derivative_map,e,derivative_mul,derivative_fourth,zero_mul,zero_add,pow_mul]
     exact dvd_mul_right _ _
-
 end
 section
 open Family47.Span47
 variable {F:Type*} [Field F] [CharP F 2] (i : K→+*F) (x : F)
-
 theorem atL (κ P:K[X]) {d:ℤ} (h:At4 i x P d) : At4 i x (L κ P) (d-2) := by
   apply At4.add
   · exact (h.hasse 2).weaken (by omega)
   · exact ((a40 i x κ).mul h.deriv).weaken (by omega)
-
 theorem delta4 {κ E y:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (n:L κ E≠0) {k:ℤ} (h:At4 i x (Ndom^3*E+y^4) k) :
     k-2≤4*v4 i x Ndom+v4 i x (L κ E) ∧
@@ -702,7 +651,6 @@ theorem delta4 {κ E y:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
   intro hn hd
   obtain ⟨l,r⟩ := at4_four i x (κ:=κ) h hn hd
   exact lift _ l r
-
 private theorem delta_arith (h l g e w c n b : ℤ)
     (h0:0≤ h) (h1:h≤1) (g0:0≤ g) (l0:0≤ l) (e0:0≤ e) (w0:0≤ w) (c0:0≤ c) (b0:0≤ b)
     (node:n=h+l)
@@ -733,7 +681,6 @@ private theorem delta_arith (h l g e w c n b : ℤ)
     simp
   have := strong mod
   omega
-
 theorem delta_value {H l g e w c y κ:K[X]} (hl:H*l=Ndom)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
@@ -783,18 +730,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1000000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 namespace Rank3
 variable {F:Type*} [Field F] [CharP F 2] (i : K→+*F)
-
 theorem denom_le_one (x:F) (e:K[X]) (en:e≠0) : v4 i x (denominator e)≤1 := by
   by_contra! h
   obtain ⟨a,b⟩ := (vtwo i x (denominator_nonzero_and_relation e en).1).mp h
@@ -803,14 +745,12 @@ theorem denom_le_one (x:F) (e:K[X]) (en:e≠0) : v4 i x (denominator e)≤1 := b
   simp only [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_one,eval_add,eval_mul,
     a,b,mul_zero,add_zero,eval_one] at t
   exact zero_ne_one t
-
 private theorem denom_dvd {A:Type*} [Field A] [CharP A 2] (e:A[X]) (en:e≠0) :
     denominator e∣e := by
   let r := EuclideanDomain.gcd e e.derivative
   have re : r∣e := EuclideanDomain.gcd_dvd_left _ _
   have rn := ne_zero_of_dvd_ne_zero en re
   exact ⟨r,by rw [mul_comm];exact (EuclideanDomain.mul_div_cancel' rn re).symm⟩
-
 theorem denom_cost (x:F) {l g e w c κ:K[X]}
     (ln:l≠0) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (zero:L κ ((g*c)^2*e^3*l*w)=0)
@@ -843,7 +783,6 @@ theorem denom_cost (x:F) {l g e w c κ:K[X]}
     omega
   unfold v4 mult at m ne
   omega
-
 theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (cap:L κ ((g*c)^2*e^3*l*w)≠0 →
@@ -866,7 +805,6 @@ theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
   have := cap ne
   unfold E at kl
   omega
-
 theorem rank3_impossible [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
@@ -889,7 +827,6 @@ theorem rank3_impossible [IsAlgClosed F] {H l g e w c y κ:K[X]}
   have hw := vSum i w S
   omega
 end Rank3
-
 theorem rank3_value47 (H l g e w c y κ : K[X])
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
@@ -916,7 +853,6 @@ theorem rank3_value47 (H l g e w c y κ : K[X])
     have := odd x
     unfold v4 mult
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -937,9 +873,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -947,14 +881,12 @@ open V47
 variable {S : Finset K} {q : ℕ} {f : Family47 S q}
 namespace Duo47
 variable (a : Duo47 f)
-
 structure Tangent (l : a.Link) where
   s : K[X]
   n : Vec
   sn : s≠0
   deriv : (a.p false*a.p true).derivative=s^2
   nd : ∀ i,(a.g*a.p i*l.L).derivative=n i^2
-
 namespace Link
 variable {a} (l : a.Link)
 theorem tangent (nz : (a.p false*a.p true).derivative≠0) : Nonempty (a.Tangent l) := by
@@ -967,33 +899,27 @@ theorem tangent (nz : (a.p false*a.p true).derivative≠0) : Nonempty (a.Tangent
 end Link
 namespace Tangent
 variable {a} {l : a.Link} (b : a.Tangent l)
-
 noncomputable def T := a.g*b.s
 theorem tn : b.T≠0 := mul_ne_zero a.gn b.sn
-
 theorem sd : b.s.natDegree ≤ ht a.p := by
   have u := (natDegree_derivative_le (a.p false*a.p true)).trans ((Nat.sub_le _ 1).trans natDegree_mul_le)
   rw [b.deriv,natDegree_pow] at u
   have := at_le a.p false
   have := at_le a.p true
   omega
-
 theorem td : b.T.natDegree ≤ a.g.natDegree+ht a.p :=
   natDegree_mul_le.trans (Nat.add_le_add_left b.sd _)
-
 theorem ns (i : Bool) :
     2*(b.n i).natDegree ≤ a.g.natDegree+ht a.p+l.L.natDegree := by
   have u := (natDegree_derivative_le (a.g*a.p i*l.L)).trans ((Nat.sub_le _ 1).trans natDegree_mul_le)
   rw [b.nd,natDegree_pow] at u
   exact u.trans (Nat.add_le_add_right
     (natDegree_mul_le.trans (Nat.add_le_add_left (at_le _ _) _)) _)
-
 theorem sumD (p : Vec) (z : K[X]) :
     det p (fun i => (p i*z).derivative)=(p false*p true).derivative*z := by
   unfold det
   simp only [derivative_mul]
   linear_combination p false*p true*z.derivative * CharTwo.two_eq_zero (R:=K[X])
-
 theorem nsum : det a.p (V47.sq b.n)=a.g*b.s^2*l.L := by
   have e : V47.sq b.n = (fun i => (a.p i*(a.g*l.L)).derivative) := by
     funext i
@@ -1001,21 +927,17 @@ theorem nsum : det a.p (V47.sq b.n)=a.g*b.s^2*l.L := by
     rw [←b.nd,mul_right_comm,mul_comm (a.g*l.L)]
   rw [e,sumD,b.deriv]
   ring
-
 noncomputable def R (l : a.Link) : Vec := fun i => (a.g*a.p i*l.err).derivative
-
 theorem rsum : det a.p (R l) = b.T*b.s*l.err := by
   have e : R l = (fun i => (a.p i*(a.g*l.err)).derivative) := by
     funext i
     rw [R,mul_right_comm,mul_comm (a.g*l.err)]
   rw [e,sumD,b.deriv,T]
   ring
-
 theorem prodB (i : Bool) : a.p i*a.B=
     (a.p false*a.p true)*(msg47 f i)^2+(a.p i*msg47 f (!i))^2 := by
   unfold B det V47.sq
   cases i <;> simp only [Bool.not_true, Bool.not_false] <;> ring
-
 theorem shift (i : Bool) :
     b.n i^2=b.T^2*(msg47 f i)^2+f.H^2*R l i := by
   have e : a.g*a.p i*l.L=a.g^2*(a.p i*a.B)+(a.g*a.p i*l.err)*f.H^2 := by
@@ -1028,7 +950,6 @@ theorem shift (i : Bool) :
 end Tangent
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -1049,9 +970,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -1064,7 +983,6 @@ variable {a} {l : a.Link} (b : a.Tangent l)
 section
 noncomputable def A : Mat := fun i j =>
     b.T^4*a.M i j+a.e*a.p j*(b.n i)^4+f.H*(a.g*a.d i)*b.T^2*(b.n j)^2
-
 theorem row_zero (i : Bool) : det a.p (b.A i)=0 := by
   have h : det a.p (a.M i)=f.H*a.d i*l.L := l.rel i
   have k := b.nsum
@@ -1075,11 +993,9 @@ theorem row_zero (i : Bool) : det a.p (b.A i)=0 := by
   linear_combination
     (a.g*b.s)^4*h + f.H*(a.g*a.d i)*(a.g*b.s)^2*k +
     (a.p true*a.e*a.p false*b.n i^4 + f.H*a.d i*l.L*(a.g*b.s)^4) * CharTwo.two_eq_zero (R:=K[X])
-
 theorem shift4 (i : Bool) :
     b.n i^4=b.T^4*(msg47 f i)^4+f.H^4*(R l i)^2 := by
   rw [show b.n i^4=(b.n i^2)^2 by ring,b.shift,add_pow_char _ _ 2];ring
-
 theorem project (i j : Bool) : ∃ z : K[X],
     b.A i j=f.H^3*(b.T^4*z+f.H*a.e*a.p j*(R l i)^2+a.g*a.d i*b.T^2*R l j) := by
   obtain ⟨z,eq⟩ := a.jet i j
@@ -1087,7 +1003,6 @@ theorem project (i j : Bool) : ∃ z : K[X],
   unfold A M
   rw [b.shift4,b.shift]
   linear_combination b.T^4*eq
-
 theorem extract : ∃ W:Vec,∀i j, b.A i j=f.H^3*a.p j*W i := by
   have single (i:Bool) : ∃r:K[X],∀j, b.A i j=f.H^3*a.p j*r := by
     obtain ⟨k,hk⟩ := a.pp.factor (b.row_zero i)
@@ -1102,7 +1017,6 @@ theorem extract : ∃ W:Vec,∀i j, b.A i j=f.H^3*a.p j*W i := by
     exact ⟨r,fun j => by rw [hk,hr];ring⟩
   choose W h using single
   exact ⟨W,h⟩
-
 theorem reduceW {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i)
     (i j : Bool) : b.T^2 ∣ a.p j*W i-f.H*a.e*a.p j*(R l i)^2 := by
   obtain ⟨z,h⟩ := b.project i j
@@ -1110,7 +1024,6 @@ theorem reduceW {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i)
   have k := mul_left_cancel₀ (pow_ne_zero _ f.hn) h
   refine ⟨b.T^2*z+a.g*a.d i*R l j,?_⟩
   linear_combination k
-
 theorem divW {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i) :
     b.T^2 ∣ det (V47.sq a.p) W := by
   apply a.pp.remove
@@ -1140,17 +1053,14 @@ theorem contracted {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i)
   unfold col
   unfold T at h k hu ⊢
   linear_combination -(a.p true)^2*h-(a.p false)^2*k-f.H^3*a.p j*hu+a.e*a.p j*nd
-
 private theorem three_lt {x y z : K[X]} {n : ℕ}
     (a : x.natDegree< n) (b : y.natDegree< n) (c : z.natDegree< n) :
     (x+y+z).natDegree< n :=
   (natDegree_add_le _ _).trans_lt (max_lt ((natDegree_add_le _ _).trans_lt (max_lt a b)) c)
-
 private theorem mult4 (x y z w : K[X]) :
     (x*y*z*w).natDegree≤ x.natDegree+y.natDegree+z.natDegree+w.natDegree :=
   natDegree_mul_le.trans (Nat.add_le_add_right
     (natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)) _)
-
 theorem low_cross (j:Bool) :
     (b.T^2*det (V47.sq a.p) (col a.M j)+a.e*a.p j*b.s^2*l.L^2+
       f.H*a.g*det (V47.sq a.p) a.d*(b.n j)^2).natDegree <
@@ -1163,7 +1073,7 @@ theorem low_cross (j:Bool) :
   have ld := l.ld
   have pj := at_le a.p j
   apply three_lt
-  · have c : ht (col a.M j) ≤ 4503300 := le_ht (fun i => a.cd i j)
+  · have c : ht (col a.M j) ≤ 4506497 := le_ht (fun i => a.cd i j)
     have u := det_deg (V47.sq a.p) (col a.M j)
     rw [ht_sq] at u
     apply natDegree_mul_le.trans_lt
@@ -1178,7 +1088,6 @@ theorem low_cross (j:Bool) :
     apply (mult4 _ _ _ _).trans_lt
     rw [natDegree_pow]
     omega
-
 theorem low_A (i j : Bool) :
     (b.A i j).natDegree < 3*f.H.natDegree+3*ht a.p := by
   have h := f.hd
@@ -1203,7 +1112,6 @@ theorem low_A (i j : Bool) :
     apply (mult4 _ _ _ _).trans_lt
     rw [natDegree_pow,natDegree_pow]
     omega
-
 include b in
 theorem impossible (hs : 100000000≤ S.card) : False := by
   obtain ⟨W,e⟩ := b.extract

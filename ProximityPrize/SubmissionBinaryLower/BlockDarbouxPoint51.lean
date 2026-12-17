@@ -14,7 +14,6 @@ set_option maxHeartbeats 2100000
 set_option maxRecDepth 6300
 variable {K : Type} [Field K] [CharP K 2]
 noncomputable section
-
 theorem sq_coeff51 {R : Type} [CommRing R] [CharP R 2] (A : R[X]) (k : ℕ) :
     (A^2).coeff (k+k)=(A.coeff k)^2 := by
   induction A using Polynomial.induction_on' with
@@ -24,12 +23,10 @@ theorem sq_coeff51 {R : Type} [CommRing R] [CharP R 2] (A : R[X]) (k : ℕ) :
     by_cases h : n=k
     · simp [h,pow_two]
     · simp [h,show n+n≠k+k by omega]
-
 namespace Jet51
 section
 omit [CharP K 2]
 variable {p q : BiPoly K} {w m n : ℕ}
-
 theorem weight_add (a : WeightedCap w m p) (b : WeightedCap w m q) :
     WeightedCap w m (p+q) := by
   intro j hj
@@ -44,7 +41,6 @@ theorem weight_add (a : WeightedCap w m p) (b : WeightedCap w m q) :
   have := b j hq
   have := natDegree_add_le (p.coeff j) (q.coeff j)
   omega
-
 theorem weight_mul (a : WeightedCap w m p) (b : WeightedCap w n q) :
     WeightedCap w (m+n) (p*q) := by
   intro j hj
@@ -66,14 +62,12 @@ theorem weight_mul (a : WeightedCap w m p) (b : WeightedCap w n q) :
   · rw [hn,natDegree_zero];exact Nat.zero_le _
   have := each k hk hn
   omega
-
 theorem weight_x (a : WeightedCap w m p) : WeightedCap w m (dXBi p) := by
   intro j hj
   rw [coeff_dXBi] at hj ⊢
   have := a j (fun e => hj (by rw [e,derivative_zero]))
   have := natDegree_derivative_le (p.coeff j)
   omega
-
 theorem weight_y (a : WeightedCap w m p) : WeightedCap w (m-w) p.derivative := by
   intro j hj
   rw [coeff_derivative] at hj ⊢
@@ -82,10 +76,8 @@ theorem weight_y (a : WeightedCap w m p) : WeightedCap w (m-w) p.derivative := b
   rw [add_mul,one_mul] at hp
   rw [natDegree_mul ip iq,←Nat.cast_succ,natDegree_natCast,add_zero]
   omega
-
 end
 variable {h f W : BiPoly K} {w t : ℕ}
-
 theorem weight51 (hh : WeightedCap w (4*w+t) h) (fh : WeightedCap w (5*w+t) f)
     (wn : h*dXBi W+f*W.derivative=dXBi h*W+W^2) : WeightedCap w (4*w+t) W := by
   let R := W.support.sup (fun i => (W.coeff i).natDegree+i*w)
@@ -141,7 +133,6 @@ noncomputable section
 namespace Jet51
 open B6401KerDOrders
 variable {p q : BiPoly K} {m n i j : ℕ}
-
 theorem lower (a : OrdinaryOrder p m) (b : n≤ m) : OrdinaryOrder p n :=
   fun i j h => a i j (by omega)
 end Jet51
@@ -164,7 +155,6 @@ open B6401KerDOrders
 section
 omit [CharP K 2]
 variable (x y : K)
-
 end
 variable {h f B g W : BiPoly K} (x y : K)
 end Jet51
@@ -186,9 +176,7 @@ namespace Jet51
 open B6401KerDOrders
 section
 variable {L P Q A B h f W : BiPoly K}
-
 end
-
 structure Ratio51 (P Q : K[X]) where
   H : K[X]
   d : K[X]
@@ -197,7 +185,6 @@ structure Ratio51 (P Q : K[X]) where
   hp : P=d*H
   hq : Q=d*H.derivative
   rel : IsCoprime H H.derivative
-
 theorem Ratio51.minimal {P Q U : K[X]} (z : Ratio51 P Q) (t : P∣U*Q) :
     z.H ∣ U := by
   obtain ⟨H,d,hn,dn,hp,hq,rel⟩:=z
@@ -230,14 +217,12 @@ theorem Ratio51.squarefree {P Q : K[X]} (z : Ratio51 P Q) : Squarefree z.H := by
     zero_mul,zero_add] at t
   rw [t,pow_two]
   exact dvd_mul_of_dvd_left (dvd_mul_right _ _) _
-
 theorem Ratio51.restrict {P Q A R : K[X]} (z : Ratio51 P Q)
     (pa : P=A*R) (qa : A∣Q) : z.H ∣ R := by
   apply z.minimal
   obtain ⟨u,eu⟩:=qa
   rw [pa,eu,mul_left_comm R,←mul_assoc]
   exact dvd_mul_right _ _
-
 theorem Ratio51.support {A B N M V Ω J U : K[X]}
     (z : Ratio51 (N*A) ((N*A).derivative+N*B))
     (n : N=Ω*(M*V)) (a : A=(M*V)^3*(J*U)) (b : M^3∣B)
@@ -266,7 +251,6 @@ end
 section
 variable {L : Type} [Field L] [CharP L 2] (i : K →+* L)
 omit [CharP L 2] [CharP K 2]
-
 theorem form_map (w4 w3 w2 w1 w0 : K[X]) :
     Wform (w4.map i) (w3.map i) (w2.map i) (w1.map i) (w0.map i)=
       (Wform w4 w3 w2 w1 w0).map (mapRingHom i) := by
@@ -274,11 +258,9 @@ theorem form_map (w4 w3 w2 w1 w0 : K[X]) :
 end
 section
 variable {L : Type} [Field L] [CharP L 2] (i : K →+* L)
-
 def GoodJet (B g : BiPoly K) (m : ℕ) (x y : K) :=
   ∃ r : ℕ, r%2=0 ∧ OrdinaryOrder (shiftBi x y g) r ∧ ¬OrdinaryOrder (shiftBi x y g) (r+1) ∧
     OrdinaryOrder (shiftBi x y B) (3*m+2*r)
-
 def GoodFactor (B g : BiPoly K) (a b c δ R J : K[X]) :=
   ∀ x : L, (J.map i).eval x=0 →
     ((heval a b c δ R).map i).derivative.eval x≠0 ∧
@@ -289,7 +271,6 @@ end
 section
 end
 section
-
 def GoodPoint (h f B g : BiPoly K) (x y : K) :=
   ∃ (m r : ℕ), 3≤ m ∧
     OrdinaryOrder (shiftBi x y h) m ∧ ¬OrdinaryOrder (shiftBi x y h) (m+1) ∧

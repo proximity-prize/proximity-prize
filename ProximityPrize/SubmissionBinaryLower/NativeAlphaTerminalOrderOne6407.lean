@@ -1,17 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open B6401Params B6407ExteriorNative
 open Polynomial B6407Table4Common B6407HighThreeProfile B6407ExteriorHasse B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5800
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -19,10 +15,8 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 theorem shifted_wronskian_product_regular {D:KerD45Data} (s:KerD45Syzygy D)
     (i j:Fin 3) (p:K[X]) (pd:p^2=(D.gj i*D.gj j).derivative)
     (y:K[X]) (x:L):
@@ -36,7 +30,6 @@ theorem shifted_wronskian_product_regular {D:KerD45Data} (s:KerD45Syzygy D)
   simp only [Function.comp_apply,map_pow,map_mul,extended_polynomial_order] at m
   rw [m]
   positivity
-
 theorem shifted_square_derivatives {D:KerD45Data} (p q r liftY:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -56,13 +49,11 @@ theorem shifted_square_derivatives {D:KerD45Data} (p q r liftY:K[X])
   constructor
   · rw [←map_mul,←map_mul,rationalDerivative_extend,rationalDerivative_algebraMap,←q2,map_pow,map_pow]
   · rw [←map_mul,←map_mul,rationalDerivative_extend,rationalDerivative_algebraMap,←rA,map_pow,map_pow]
-
 theorem terminal_shifted_determinant {F:Type*} [Field F] [CharP F 2]
     (M k p q r y:F) (eq:M^2*k=p^2+q*r):
     M^2*k=(p+q*y)^2+q*(r+q*y^2):=by
   rw [add_pow_char _ _ 2]
   linear_combination eq - (q^2*y^2)*CharTwo.two_eq_zero (R:=F)
-
 theorem native_terminal_shifted_determinant (p q r y:K[X]):
     (ext (planeMap Ndom))^2*ext (nativeDeterminantValue p q r)=
       (ext (planeMap (p+q*y)))^2+ext (planeMap q)*ext (planeMap (r+q*y^2)):=by
@@ -76,7 +67,6 @@ theorem native_terminal_shifted_determinant (p q r y:K[X]):
   have extH:=congrArg ext h
   simp only [map_add,map_mul,map_pow] at extH ⊢
   exact terminal_shifted_determinant _ _ _ _ _ _ extH
-
 private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (one:D.k i=1)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -119,7 +109,6 @@ private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (on
     exact (le_min (by omega) (by omega)).trans h
   exact ⟨both _ _ (native_shifted_wronskians p q r y p2 q2 r2).1 _ da,
     both _ _ (native_shifted_wronskians p q r y p2 q2 r2).2 _ db⟩
-
 theorem native_order_one_mixed_extension {D:KerD45Data} (s:KerD45Syzygy D)
     (i:I) (one:D.k i=1) (p q r:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -142,5 +131,4 @@ theorem native_order_one_mixed_extension {D:KerD45Data} (s:KerD45Syzygy D)
   · by_cases z:planeMap (r+q*(C (D.y i))^2)=0
     · exact Or.inl (by rw [z,map_zero])
     exact Or.inr (by rw [ord_extend jK _ _ z];exact ra.resolve_left z)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

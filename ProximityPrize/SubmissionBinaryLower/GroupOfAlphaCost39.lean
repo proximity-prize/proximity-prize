@@ -11,14 +11,10 @@ noncomputable section
 namespace Trial
 variable {F : Type*} [Field F] [CharP F 2]
 variable (p : Place F) (s : Coeff F) (u : F)
-
-/-- A second derivative still has a useful price when the two older
-higher-order tests vanish. -/
 def Skip41 (m b ν T : ℤ) : Prop :=
   -2 ≤ T ∧ (m=0 → b=0 → 0≤ T) ∧
   (m=1 → (b=4 → -1≤ T) ∧ (b=5 → 1≤ T) ∧
     (b=0 → (2≤ν → 0≤ T) ∧ (4≤ν → 3≤ T)))
-
 theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
     (hf : g s u=u/f) (alt0 : alt s u=0) (tw : t2 s u A ≠ 0) :
@@ -96,7 +92,6 @@ theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
         ((z4.mul (improve p (b:=0) j (by omega))).weaken (by omega))
       have := pay (ch.add ((z1.mul dh).weaken (by omega)))
       omega
-
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
@@ -135,7 +130,6 @@ local notation "φ" => algebraMap F[X] E
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem global_jet41 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (infty : ∀ a : F[X], p.ord (φ a) = -(a.natDegree:ℤ))
@@ -167,7 +161,6 @@ theorem global_jet41 (p : Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 theorem finite_jet41 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
@@ -241,8 +234,6 @@ noncomputable section
 namespace Trial
 variable {F : Type*} [Field F] [CharP F 2]
 variable (s : Coeff F) (u A : F)
-
-/-- Relative to g+u both numerator expressions are quadratic. -/
 theorem shifted42 (hu : u ≠ 0) (hg : g s u ≠ 0) (hr : g (plusOne s) u ≠ 0) :
     let r := plusOne s
     let ratio := g r u/g s u
@@ -261,9 +252,7 @@ theorem shifted42 (hu : u ≠ 0) (hg : g s u ≠ 0) (hr : g (plusOne s) u ≠ 0)
   · unfold auxV
     change A^6*alt (plusOne s) u/(u^2*g s u^2) = _
     field_simp
-
 variable (d : Hasse F) (J e : F) (p : Place F)
-
 theorem multiple42 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
     (hu : e*u=J) (un : u≠0) (hg : g s u≠0)
     {f : F} (hf : u/g s u=f) (hp : f+1≠0)
@@ -301,7 +290,6 @@ theorem multiple42 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
   rw [x,y]
   have hs := hratio.power 2 (by decide)
   exact ⟨(hψ.mul hs).weaken (by omega),(ha.mul hs).weaken (by omega)⟩
-
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
@@ -315,13 +303,10 @@ noncomputable section
 namespace Trial
 variable {F : Type*} [Field F] [CharP F 2]
 variable (p : Place F) (s : Coeff F) (u : F)
-
-/-- Unconditional local certificate for the second relative Hasse coefficient. -/
 def Second42 (m b ν T : ℤ) : Prop :=
   -2 ≤ T ∧ (m=0 → b=0 → 0≤ T) ∧
   (m=1 → (b=4 → -1≤ T) ∧ (b=5 → 0≤ T) ∧
     (b=0 → (2≤ν → 0≤ T) ∧ (3≤ν → 3≤ T)))
-
 theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
     (hn : A≠0) (az : p.ord A=0) (fn : f≠0) (fp : f+1≠0)
     (hf : g s u=u/f) (tw : t2 s u A ≠ 0) :
@@ -384,14 +369,12 @@ theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
         ((z4.mul (improve p (b:=0) j (by omega))).weaken (by omega))
       have := pay (ch.add ((z1.mul dh).weaken (by omega)))
       omega
-
 def Higher42 (d : Trial) (m b ν T : ℤ) : Prop :=
   match d with
   | .psi => Trial.Local .psi m b ν T ∧ (2≤ m → 0<ν → 2*ν-2≤ T)
   | .aux => ∃ a c : ℤ, T=a+c ∧ Trial.Local .aux m b ν a ∧
         (2≤ m → 0<ν → 2*ν-2≤ a) ∧ Second42 m b ν c
   | .skip => Trial.Local .skip m b ν T
-
 theorem Higher42.forget {k : Trial} {m b ν T : ℤ}
     (h : Higher42 k m b ν T) : Higher42 k m b 0 T := by
   cases k
@@ -400,13 +383,11 @@ theorem Higher42.forget {k : Trial} {m b ν T : ℤ}
     refine ⟨a,c,w,Trial.Local.forget x,fun _ n => by omega,y.1,y.2.1,?_⟩
     exact fun m1 => ⟨(y.2.2 m1).1,(y.2.2 m1).2.1,fun _ => by omega⟩
   · exact Trial.Local.forget (k:=.skip) (m:=m) (b:=b) (ν:=ν) (T:=T) h
-
 def price42 (d : Trial) (Z Y δ : ℤ) : ℤ :=
   match d with
   | .psi => 28*Z+5*Y+2*max 0 δ
   | .aux => 36*Z+5*Y
   | .skip => 0
-
 end Trial
 open Polynomial B6407NativePlace
 namespace Native
@@ -417,7 +398,6 @@ local notation "φ" => algebraMap F[X] E
 variable {d : Hasse (FractionRing F[X])}
 variable (N : Native (F:=F) d)
 include N
-
 theorem finite_two42 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
@@ -536,10 +516,7 @@ section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 650000
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
-/-- The shared integer hypotheses for the improved Hasse divisor estimate. -/
 structure Point6435 (K r w e v i a H G c L X : ℤ) : Prop where
   hH : 16 ≤ H
   hc : 0 ≤ c
@@ -555,12 +532,9 @@ structure Point6435 (K r w e v i a H G c L X : ℤ) : Prop where
   hv1 : v = 1 → a = 1 ∧ w+4 ≤ 2*K ∧ 1 ≤ r
   he1 : i = 0 → e ≤ r
   hp : (r-e)%2 = 0
-
 variable {K r w e v i a H G c L X : ℤ}
-
 def cost6435 (K r w e v i G c L X : ℤ) :=
   104*K+95*r-57*w-54*G-38*e+15*c+6*L+10*X+260*i-260*v
-
 theorem Point6435.zero (q : Point6435 K r w e v i a H 0 c L X) (z : ℤ)
     (hz : 0 ≤ z) (hw : w ≤ r+i) (hn : w < 0 → -w ≤ K)
     (hv3 : v = 1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1-w ≤ K))
@@ -586,7 +560,6 @@ theorem Point6435.zero (q : Point6435 K r w e v i a H 0 c L X) (z : ℤ)
     · have := hn hw0
       omega
     omega
-
 theorem Point6435.far (q : Point6435 K r w e v i a H G c L X)
     (hG : H ≤ G) (hw : w ≤ r)
     (hcase : 2*G-i ≤ r ∨ (2*G+a ≤ w+r ∧ (w ≤ 2*K+3*i ∨ 2*w ≤ r+2*i))) :
@@ -597,7 +570,6 @@ theorem Point6435.far (q : Point6435 K r w e v i a H G c L X)
   · have := hv1 h3
     rcases hcase with h|h <;> omega
   rcases hcase with h|h <;> omega
-
 theorem Point6435.near (q : Point6435 K r w e v i a H G c L X)
     (hH2 : H%2=0) (hG : G = H ∨ (2*H ≤ G ∧ 2*G ≤ 3*c)) (hkw : K = r-w)
     (hs3 : 3*w ≤ 2*r+3*i-4*v) (hv3 : v = 1 → 2 ≤ r)
@@ -628,7 +600,6 @@ theorem Point6435.near (q : Point6435 K r w e v i a H G c L X)
     · omega
     have low : 4*G-2*(r+i) ≤ M := by omega
     omega
-
 theorem Point6435.main (q : Point6435 K r w e v i a H G c L X)
     (hmc : G = H ∨ (G = 2*H ∧ c = G) ∨ (3*H ≤ G ∧ 2*G ≤ 3*c))
     (hw : r < w) (hwr : w = 2*G+a-r) (h2r : w ≤ 2*r+i-4*v)
@@ -688,28 +659,23 @@ theorem Point6435.main (q : Point6435 K r w e v i a H G c L X)
     · linarith only [halt,hz3,gh,b,hL,hX,hc,hH]
   · linarith only [hS,hwr,h5,gh.1,gh.2,hH,hL,hX,he.2,hi,hv.2,ha]
   · linarith only [hS,hwr,h5,gh.1,gh.2,hH,hL,hX,he.2,hi,hv.2,ha]
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1250000
 set_option maxRecDepth 5000
-
 inductive Window6436 where
   | low
   | high
   | special
-
 def Window6436.bound (t : Window6436) (H : ℤ) : Prop :=
   match t with
   | .low => H = 16 ∨ H = 32 ∨ H = 64 ∨ H = 128 ∨ H = 256
   | .high => 512 ≤ H
   | .special => H = 512
-
 def Window6436.score (t : Window6436) (K r w G e c L X z v i b joint : ℤ) : ℤ :=
   match t with
   | .low =>
@@ -718,17 +684,14 @@ def Window6436.score (t : Window6436) (K r w G e c L X z v i b joint : ℤ) : �
     95*K+85*r-53*w-47*G-178*e+10*c+5*L+9*X+2*z-212*v+202*i
   | .special =>
     381*K+344*r-209*w-196*G-725*e+38*c+22*L+36*X-854*v+590*i+1169*joint
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -737,20 +700,17 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 5000
-
 def Lower37 (d : FifthJet.Branch) (H V : ℤ) : Prop :=
   match d with
   | .e => -4*H ≤ V
   | .d => -2*H ≤ V
   | .z => V=0
-
 theorem lower37 {d : FifthJet.Branch} {H m b ν L V : ℤ}
     (hH : 16 ≤ H) (p : FifthJet.Local d m b ν L V) : Lower37 d H (H*V) := by
   cases d <;> simp only [FifthJet.Local, Lower37] at p ⊢
   · nlinarith only [p.1,hH]
   · nlinarith only [p.1,hH]
   · rw [p.1,mul_zero]
-
 theorem multiLower37 {d : FifthJet.Branch} {H G b ν L V : ℤ}
     (hH : 16 ≤ H) (p : FifthJet.Local d (G/H) b ν L V)
     (hg : 2*H ≤ G) : -2*H ≤ H*V := by
@@ -761,7 +721,6 @@ theorem multiLower37 {d : FifthJet.Branch} {H G b ν L V : ℤ}
     · exact p.1
     · omega
   nlinarith only [hv,hH]
-
 theorem zlog37 {H G b ν L V : ℤ} (hH : 16 ≤ H)
     (p : FifthJet.Local .z (G/H) b ν (L/H) V) (hg : G=H) :
     (0≤ L → 2*H ≤ L) ∧ (4*H ≤ L → 6*H ≤ L) := by
@@ -773,7 +732,6 @@ theorem zlog37 {H G b ν L V : ℤ} (hH : 16 ≤ H)
     exact (Int.le_ediv_iff_mul_le hpos).mp (h.1 ((Int.le_ediv_iff_mul_le hpos).mpr (by omega)))
   · intro l
     exact (Int.le_ediv_iff_mul_le hpos).mp (h.2 ((Int.le_ediv_iff_mul_le hpos).mpr l))
-
 theorem charge37 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : H ≤ G) :
     G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*G≤5*c) := by
@@ -789,7 +747,6 @@ theorem charge37 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
   have rem : m%2 ≤ 1 := by omega
   right; right; right
   constructor <;> nlinarith only [hH,hm,rem,hc]
-
 theorem costZero37 (H b L h z t V : ℤ) (d : FifthJet.Branch)
     (hH : 16 ≤ H) (hz : 0 ≤ z) (hd : H ∣ z) (hb : H*b = 4*(z+t))
     (hL0 : b%2=0 → 0 ≤ L)
@@ -845,17 +802,14 @@ theorem costZero37 (H b L h z t V : ℤ) (d : FifthJet.Branch)
     omega
   · have : 2*H≤4*t := by nlinarith only [hu,h',hH]
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
-
 theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t)
     (hL0 : b%2=0 → 0 ≤ L)
@@ -874,7 +828,6 @@ theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
     · exact .inr (.inl ⟨by linarith only [hb], hL0 (by decide),
         by nlinarith only [hH,hh4 (by decide)]⟩)
     · right; right; nlinarith only [hb,high,hH]
-
 theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
@@ -901,7 +854,6 @@ theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), by rw [p.1,mul_zero]⟩)))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hl (hL0 (by decide)), by rw [p.1,mul_zero]⟩))))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -910,20 +862,17 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 850000
 set_option maxRecDepth 5000
-
 def last37 (d : FifthJet.Branch) (H : ℤ) : ℤ :=
   match d with
   | .e => 4*H
   | .d => 2*H
   | .z => 0
-
 theorem detNear37 {H G b L V ν : ℤ} (hH : 16 ≤ H)
     (p : FifthJet.Local .d (G/H) b ν (L/H) V)
     (hb : b=0) (hg : G=H) : 2*H ≤ H*V := by
   have hh : G/H=1 := by rw [hg,Int.ediv_self (by omega : H≠0)]
   have hv := (p.2.2 hh).1 (by omega)
   nlinarith only [hv,hH]
-
 theorem costNear37 {H G b L V h ν a w r i : ℤ} {d : FifthJet.Branch}
     (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤ G)
     (p : FifthJet.Local d (G/H) b ν (L/H) V) (hb : b=0)
@@ -982,15 +931,12 @@ theorem costNear37 {H G b L V h ν a w r i : ℤ} {d : FifthJet.Branch}
   · have hp : 4≤ν-ν%2 := by omega
     exact .inr (.inr (.inr ⟨by nlinarith only [hL,hp,hH],
       by nlinarith only [hH,hx4 h4],hv h4⟩))
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 set_option Elab.async false
 set_option autoImplicit false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 theorem far_parity6438 {H b K r w L : ℤ} (pos : 16 ≤ H)
     (hb : H*b = 4*(K-r+w)) (hL : b%2=0 → 0≤ L) :
     4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w) := by
@@ -1005,7 +951,6 @@ theorem far_parity6438 {H b K r w L : ℤ} (pos : 16 ≤ H)
     right
     rw [← hb]
     nlinarith only [pos,show 3≤ b by omega]
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -1015,7 +960,6 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 section
-
 structure Spec where
   low : ℤ
   penalty : ℤ
@@ -1037,13 +981,11 @@ structure Spec where
   skip : Bool
   near3 : ℤ
   multi : ℤ
-
 def eSpec : Spec := ⟨-4,0,0,-4,-2,-4,-2,4,-4,0,-2,-2,-4,0,-2,-4,-2,false,-2,0⟩
 def dSpec : Spec := ⟨-2,0,0,-2,-2,2,2,2,2,0,-2,4,2,0,-2,-2,-2,false,2,0⟩
 def psiSpec : Spec := ⟨-6,1,0,-2,-3,-4,0,6,-6,-6,-6,-4,-2,0,-3,-6,-2,false,0,2⟩
 def auxSpec : Spec := ⟨-6,0,-6,-4,-4,-2,0,15,-6,-6,-6,0,3,-2,-6,-6,-4,false,3,2⟩
 def skipSpec : Spec := ⟨0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,true,0,0⟩
-
 structure Info (d : Spec) (m b ν y z : ℤ) : Prop where
   floor : d.low + d.penalty * min 0 b ≤ y
   mult : 2≤ m → 0≤ b → d.rest ≤ y
@@ -1065,9 +1007,7 @@ structure Info (d : Spec) (m b ν y z : ℤ) : Prop where
   pos : d.penalty=0 ∨ d.penalty=1
   mn : 2≤ m → b=0 → 0<ν → d.rest+d.multi*ν≤ y
   n3 : m=1 → b=0 → 3≤ν → d.near3≤ y
-
 variable {m b ν y z l : ℤ}
-
 theorem eInfo (h : FifthJet.Local .e m b ν l y) (p : 0< z → 0≤ y) : Info eSpec m b ν y z := by
   refine ⟨?_,fun a _ => h.2.1 a,h.2.2.1,?_,fun _ _ => h.1,?_,fun _ _ _ => h.1,
     fun a => (h.2.2.2.2 a).2.2.2.1,fun a => (h.2.2.2.2 a).2.2.2.2,fun _ _ => h.1,
@@ -1081,7 +1021,6 @@ theorem eInfo (h : FifthJet.Local .e m b ν l y) (p : 0< z → 0≤ y) : Info eS
   · intro a h1; exact (h.2.2.2.2 a).2.2.1 (by omega)
   · intro a h1; exact (h.2.2.2.2 a).1 (by omega)
   · intro a h1; exact ⟨(h.2.2.2.2 a).2.1 (by omega),rfl⟩
-
 theorem dInfo (h : FifthJet.Local .d m b ν l y) (p : 0< z → 0≤ y) : Info dSpec m b ν y z := by
   have b0 (a : m=1) (c : b=0) := (h.2.2 a).1 (by omega)
   refine ⟨?_,fun _ _ => h.1,h.2.1,?_,fun _ _ => h.1,fun _ _ => h.1,
@@ -1094,7 +1033,6 @@ theorem dInfo (h : FifthJet.Local .d m b ν l y) (p : 0< z → 0≤ y) : Info dS
   · intro a h1; exact (h.2.2 a).2.2 (by omega)
   · intro a h1; exact (h.2.2 a).1 (by omega)
   · intro a h1; exact (h.2.2 a).2.1 (by omega)
-
 theorem psiInfo (h42 : FifthJet.Trial.Higher42 .psi m b ν y) (pole : m=0 → 0< z → min 0 b≤ y) : Info psiSpec m b ν y z := by
   have h := h42.1
   have lo (x : 0≤ b) : -6≤ y := by have v:=h.1; omega
@@ -1109,7 +1047,6 @@ theorem psiInfo (h42 : FifthJet.Trial.Higher42 .psi m b ν y) (pole : m=0 → 0<
   · simp [psiSpec]; have := h.1; omega
   · intro a x; have := h.2.1 a; change -2≤ y; omega
   · intro hm hz; simpa [psiSpec] using pole hm hz
-
 theorem auxInfo (h : FifthJet.Trial.Higher42 .aux m b ν y) : Info auxSpec m b ν y z := by
   obtain ⟨a,c,rfl,hr,mr,hq⟩ := h
   simp only [FifthJet.Trial.Local,FifthJet.Trial.Second42] at hr hq
@@ -1118,15 +1055,12 @@ theorem auxInfo (h : FifthJet.Trial.Higher42 .aux m b ν y) : Info auxSpec m b �
 theorem skipInfo (h : FifthJet.Trial.Higher42 .skip m b ν y) : Info skipSpec m b ν y z := by
   simp only [FifthJet.Trial.Higher42,FifthJet.Trial.Local] at h
   constructor <;> simp [skipSpec,h.1] <;> exact h.2
-
 variable {H G L h K r w a i : ℤ} {d : Spec}
-
 def Zero (d : Spec) (H t z L X Y : ℤ) : Prop :=
   (t=0 ∧ 0≤ L ∧ 0≤ X ∧ 0≤ Y) ∨ (t=0 ∧ 0≤ L ∧ 0≤ X ∧ H≤ z ∧ d.zero*H≤ Y) ∨
   (4*t=H ∧ d.one*H≤ Y) ∨ (4*t=H ∧ H≤ z ∧ d.zero*H≤ Y) ∨ (2*H≤4*t ∧ d.low*H≤ Y) ∨
   (4*t= -H ∧ -H≤ X ∧ d.minus*H≤ Y) ∨ (4*t= -H ∧ H≤ z ∧ d.zero*H≤ Y) ∨
   (4*t≤ -2*H ∧ d.low*H+d.penalty*(4*t)≤ Y)
-
 theorem zeroCost (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
     (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h) (hp : b= -1 → -1≤ h)
     (p : Info d (0/H) b 0 y z) : Zero d H t z L (H*h) (H*y) := by
@@ -1188,11 +1122,9 @@ theorem zeroCost (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4
   · have := m0 (by unfold u at hu'; omega)
     have : 2*H≤4*t := by nlinarith only [hu,hu',hH]
     omega
-
 end
 section
 variable {m b ν y z H G L h K r w a i : ℤ} {d : Spec}
-
 def Near (d : Spec) (G H a r w i L X Y : ℤ) : Prop :=
   ∃ M : ℤ, (4*(a+2*G-w-r) ≤ M ∨ 4*G-2*(r+i) ≤ M) ∧
   M-H ≤ L ∧ M-2*H ≤ X ∧ (4*G-H < M → 4*G ≤ L ∧ 4*G ≤ M) ∧ (G≠H → d.rest*H+d.multi*M ≤ Y) ∧
@@ -1200,7 +1132,6 @@ def Near (d : Spec) (G H a r w i L X Y : ℤ) : Prop :=
       (M ≤ 2*H ∧ 2*H ≤ L ∧ 0 ≤ X ∧ d.near2*H ≤ Y) ∨
       (M ≤ 3*H ∧ 2*H ≤ L ∧ H ≤ X ∧ d.near3*H ≤ Y) ∨
       (4*H ≤ L ∧ 3*H ≤ X ∧ d.near4*H ≤ Y)))
-
 theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤ G)
     (p : Info d (G/H) b ν y z) (hb : b=0) (hν : 0 < ν)
     (hM : 4*(a+2*G-w-r) ≤ H*ν ∨ 4*G-2*(r+i) ≤ H*ν)
@@ -1236,7 +1167,6 @@ theorem nearCost (hH : 16 ≤ H) (hdiv : H ∣ G) (hg : G=H ∨ 2*H≤ G)
   · have hp : 4≤ν-ν%2 := by omega
     exact .inr (.inr (.inr ⟨by nlinarith only [hL,hp,hH],
       by nlinarith only [hH,hx4 h4],by nlinarith only [hH,p.n4 one hb h4]⟩))
-
 def Main (d : Spec) (H t L X Y : ℤ) : Prop :=
   (4*t=0*H ∧ 0≤ L ∧ -H≤ X ∧ d.main0*H≤ Y) ∨
   (4*t=1*H ∧ 0≤ X ∧ d.main1*H≤ Y) ∨
@@ -1246,7 +1176,6 @@ def Main (d : Spec) (H t L X Y : ℤ) : Prop :=
   (4*t=5*H ∧ 0≤ X ∧ d.main5*H≤ Y) ∨
   (4*t=6*H ∧ 0≤ L ∧ d.main6*H≤ Y ∧ d.skip=false) ∨
   (7*H≤4*t ∧ d.main7*H≤ Y)
-
 theorem mainCost {t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t) (ht : 0≤ t)
     (hL0 : b%2=0 → 0 ≤ L)
@@ -1266,7 +1195,6 @@ theorem mainCost {t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], mul_nonneg (by omega) (hh1 (by decide) (by decide)), by nlinarith only [hH,p.m5 hp rfl]⟩)))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hL0 (by decide), by nlinarith only [hH,(p.m6 hp rfl).1],(p.m6 hp rfl).2⟩))))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hi,hb],by nlinarith only [hH,p.m7 hp hi]⟩))))))
-
 theorem farCost (hH : 16≤ H) (hb : H*b=4*(K-r+w)) (p : Info d m b 0 y z) :
     d.low*H+d.penalty*min 0 (4*(K-r+w))≤ H*y := by
   have := p.floor
@@ -1277,11 +1205,9 @@ theorem farCost (hH : 16≤ H) (hb : H*b=4*(K-r+w)) (p : Info d m b 0 y z) :
     · rw [min_eq_left l,min_eq_left (mul_nonneg (by omega) l),mul_zero]
   rw [h]
   nlinarith only [this,hH]
-
 def Weight.localPrice (t : Weight) (K r w G e c L X Y z v i b joint : ℤ) : ℤ :=
   t.A*K+t.B*r-t.C*w-t.D*G-t.F*e+t.E*c+t.L*L+t.X*X+(t.V+t.S)*Y+
     t.T*z-t.P*v+t.I*i-t.N*b+t.J*joint
-
 structure Valid (t : Window) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L X Y b z : ℤ}, Point6435 K r w e v i a H 0 c L X →
     t.bound H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t=.sp → z=0) →
@@ -1307,7 +1233,6 @@ structure Valid (t : Window) (d : Spec) (P : Weight) : Prop where
     (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ X) ∨ 17*H≤4*(K-r+w)) →
     (G=H → Main d H (K-r+w) L X Y) →
     0≤ P.localPrice K r w G e c L X Y z v i b e
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end

@@ -93,7 +93,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
 theorem locator_height_le_6422 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
     j ≤ 19 := by
   have dg := (A.second_G_degree B bn width).2
@@ -248,7 +248,7 @@ theorem Frame.single {xs ys : List BF64}
   let common (x : L) := (S.J.map jK).eval x=0 ∧ (S.U.map jK).eval x=0
   by_cases hn : ∃ x : L, common x
   · obtain ⟨x,hx⟩ := hn
-    obtain ⟨q,dq,_,_,hv,hu⟩ := normalize f dx
+    obtain ⟨q,dq,_,_,_,hv,hu⟩ := normalize f dx
     obtain ⟨b,hb⟩ := natDegree_eq_zero.mp (show q.natDegree=0 by omega)
     rw [←hb] at hv hu
     have unit (y : L) (hy : common y) : IsUnit (S.e.eval₂ jK y) := by
@@ -327,7 +327,7 @@ section
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
-theorem prepare (A : NativeAlphaData s p q R T)
+theorem prepare51 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j : ℕ) (J e : K[X]) (jn : J≠0) (en : e≠0)
     (gd : A.secondG B=J^(2^j)) (ed : B.den=e^(2^j))
@@ -340,6 +340,7 @@ theorem prepare (A : NativeAlphaData s p q R T)
     ∃ (S : Source K) (a : K[X]),
      Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
      S.U.natDegree=U.natDegree ∧ B.den.natDegree=2^j*S.e.natDegree ∧
+     (∃ roots51:Finset L,roots51.card=S.U.natDegree ∧ ∀x∈roots51,(S.U.map jK).eval x=0) ∧
      ∀ M : ℕ, Witness S M → Mass (A.secondG B) U sites≤(M:ℤ) := by
   intro U
   let a := J+linear emb hi*e
@@ -386,10 +387,37 @@ theorem prepare (A : NativeAlphaData s p q R T)
       Nat.add_comm]
   have frame : Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a :=
     ⟨rfl,⟨j+2,rfl⟩,jn,en,un,red,redU,add_linear _ _,add_linear _ _,ej,eu,jd,du⟩
-  refine ⟨S,a,frame,vd,de,?_⟩
+  refine ⟨S,a,frame,vd,de,?_,?_⟩
+  · refine ⟨(U.map jK).roots.toFinset,?_,?_⟩
+    · change _=V.natDegree
+      rw [vd,Multiset.toFinset_card_of_nodup (nodup_roots (ys.map (f:=jK))),
+        IsAlgClosed.card_roots_eq_natDegree]
+      exact natDegree_map_eq_of_injective (jK).injective _
+    intro x hx
+    have zx:(U.map jK).eval x=0:=(mem_roots (ys.map (f:=jK)).ne_zero).mp
+      (Multiset.mem_toFinset.mp hx)
+    change (V.map jK).eval x=0
+    simp [V,zx]
   intro M hm
   rw [gd]
   exact frame.bound j U ys g rfl hm sites
+
+theorem prepare (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (j : ℕ) (J e : K[X]) (jn : J≠0) (en : e≠0)
+    (gd : A.secondG B=J^(2^j)) (ed : B.den=e^(2^j))
+    (num : 2^j * J.natDegree = 524288+B.den.natDegree)
+    (sites : Finset L)
+    (lo hi : List BF64) (D0 : ℕ) (hD : 2^j*D0=524288)
+    (ld : (linear emb lo).natDegree=2^(j+1))
+    (split : Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
+    let U := alphaY (C A.eta) B.num B.den
+    ∃ (S : Source K) (a : K[X]),
+     Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
+     S.U.natDegree=U.natDegree ∧ B.den.natDegree=2^j*S.e.natDegree ∧
+     ∀ M : ℕ, Witness S M → Mass (A.secondG B) U sites≤(M:ℤ) := by
+  obtain ⟨S,a,f,d,z,_,b⟩:=prepare51 A B j J e jn en gd ed num sites lo hi D0 hD ld split
+  exact ⟨S,a,f,d,z,b⟩
 
 end
 end

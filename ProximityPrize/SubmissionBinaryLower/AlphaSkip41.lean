@@ -5,16 +5,13 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 5000
-
 def twoSpec:Spec:=⟨-2,0,-2,-2,-2,-2,0,3,-2,-2,-2,-2,-1,1,-2,-2,-2,true,0,0⟩
 def twoWeight:Weight:=⟨97,150,111,32,99,63,0,0,0,22,291,328,0,0,11⟩
-
 theorem twoInfo {m b ν y z:ℤ} (h:FifthJet.Trial.Skip41 m b ν y) (no:m=1→b≠6):
     Info twoSpec m b ν y z:=by
   obtain ⟨lo,p,q⟩:=h
   constructor <;> try simp [twoSpec]
   all_goals grind
-
 theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec twoWeight:=by
   constructor
   · intro K r w e v i a H c L X Y b z q range b0 bi so src hz hsp mod16 hw hn hv3 cost
@@ -98,5 +95,4 @@ theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec tw
     all_goals
       have hY:=hmt (by clear * - h hH;omega)
       linarith
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

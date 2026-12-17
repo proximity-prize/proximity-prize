@@ -429,6 +429,7 @@ include N N' in
 theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     (U:Finset K) (sub:U⊆u.V) (many:10648<(U.image u.tag47).card)
     (A E':K→ K[X]) (divs:∀y∈U,u.cancel44 y (A y) (E' y))
+    (den:∀y∈U,v.t∣E' y)
     (δ:ℕ) (h' f':BiPoly L)
     (view:let D:=(x.d u.z u.hz.mem).D
           let a:=mapRingHom (algebraMap K L)
@@ -436,10 +437,10 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
              (D.f1.map a) (D.f0.map a) h' f')
     (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
     (F:Planting L I₀ J₀) (R:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (S₀ T:ℕ) (st:2*T≤ S₀)
-    (offer:Offer44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree
+    (offer:PoleOffer44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree
       v.t.natDegree (Roof47.excess v u.z) S₀ T (F.cost+R.cost))
     (ok:let D:=(x.d u.z u.hz.mem).D
-          ∀y∈U,earns44 F R D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
+          ∀y∈U,earns44 F R D.f1 D.f0 h' f' (p.r u.z*v.t) (E' y) dL (u.tag47 y)
               (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ S₀ T):
     let D:=(x.d u.z u.hz.mem).D
     ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
@@ -452,10 +453,14 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
    have span:Span Q (1048575+Roof47.excess v u.z) (4*1048575+cost D)
           (p.r u.z).natDegree v.t.natDegree δ:=
      ⟨by omega,mm,dd,by omega,rr,ww,bw,view.even⟩
-   obtain ⟨W,wd,valid⟩:=reserve44' N' span view F R (p.r u.z) m
+   have fee:=reserve44' N' span view F R (p.r u.z) m
+   have pole:=Q.reservePoleOfNe (a v.t) (Polynomial.map_ne_zero v.tn) 65
+   obtain ⟨W,wd,valid⟩:=fee.add pole
+   have zd:(a v.t).natDegree=v.t.natDegree:=natDegree_map _
    let V:Submodule K (Q.space K):=Q.projSub W
    have le:finrank L W≤ finrank K V:=Q.projSub_bound W
-   rw [Layout.dim] at wd
+   rw [Layout.dim,zd] at wd
+   dsimp only at rk
    have rank:(Q.l+1)*k+(Q.i+1)*j< finrank K V:=by omega
    have extra:Q.l+4*Q.ceiling<(U.image u.tag47).card:=by omega
    rw [show 1300=10*Q.ceiling+60 by omega]
@@ -473,8 +478,8 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
    have hd:=u.cancel_eq44 (sub hy) (divs y hy)
    have plan:=ok y hy
    rw [←dd] at plan
-   exact pay44 N N' span view F R kp jp trav (md.trans bw) u.hz.rn hd.2.1 rfl dy st
-      p₀ p₁ p₂ plan W valid
+   exact payPole44 N N' span view F R kp jp v.t 65 v.tn (den y hy) trav (md.trans bw) u.hz.rn hd.2.1 rfl dy st
+      p₀ p₁ p₂ plan W (fun a ha=>(valid a ha).1) (fun a ha=>(valid a ha).2)
 #print axioms tagOffer44
 end
 section
@@ -482,31 +487,33 @@ include N N' in
 theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     (U:Finset K) (sub:U⊆u.V) (many:10648<(U.image u.tag47).card)
     (A E':K→ K[X]) (divs:∀y∈U,u.cancel44 y (A y) (E' y))
+    (den:∀y∈U,v.t∣E' y)
     (δ:ℕ) (h' f':BiPoly L)
     (view:let D:=(x.d u.z u.hz.mem).D
           let a:=mapRingHom (algebraMap K L)
           View (1048575+Roof47.excess v u.z) (4*1048575+cost D+δ)
              (D.f1.map a) (D.f0.map a) h' f')
     (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
-    (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
-    (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-    (e:E₀+3*1478901=4*1048575+cost (x.d u.z u.hz.mem).D)
-    (s:S₀+Debt=44*1478901+8*E₀) (sd:Debt≤20000)
-    (tr:5*1478901+2*E₀+Debt≤ T+120000) (tmax:T≤12000000)
-    (tax:145*(P₀.cost+R₀.cost)+263*(P₁.cost+R₁.cost)+408*408*Debt≤408*(foldBill44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree+
-      reserve44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z)))
+    (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt gapB:ℕ)
+    (funds:PoleFunds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
+    (e:E₀+3*1478821=4*1048575+cost (x.d u.z u.hz.mem).D)
+    (s:S₀+Debt=44*1478821+8*E₀+17*gapB) (sd:Debt≤40000)
+    (tr:5*1478821+2*E₀+Debt≤ T+120000) (tmax:T≤12000000)
+    (tax:2*(145*(P₀.cost+R₀.cost)+263*(P₁.cost+R₁.cost)+408*408*Debt)+
+      408*poleDebit44 (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z)≤
+      408*(2*foldBill44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree+poleGain44 (cost (x.d u.z u.hz.mem).D) v.t.natDegree+13872*gapB))
     (pay₀:let D:=(x.d u.z u.hz.mem).D
-          ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
+          ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (p.r u.z*v.t) (E' y) dL (u.tag47 y)
               (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ S₀ T)
     (pay₁:let D:=(x.d u.z u.hz.mem).D
-          ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
-              (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478901+2*E₀)) T):
+          ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z*v.t) (E' y) dL (u.tag47 y)
+              (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478821+2*E₀)) T):
     let D:=(x.d u.z u.hz.mem).D
     ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by
-   rcases funds.offers e s sd tr tax with a|b
-   · exact u.tagOffer44 N N' x ch U sub many A E' divs δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
-   · exact u.tagOffer44 N N' x ch U sub many A E' divs δ h' f' view bw P₁ R₁ _ _ (by omega) b pay₁
+   rcases Funds44.poleOffers funds.toLayoutRange44 e s sd tr tax with a|b
+   · exact u.tagOffer44 N N' x ch U sub many A E' divs den δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
+   · exact u.tagOffer44 N N' x ch U sub many A E' divs den δ h' f' view bw P₁ R₁ _ _ (by omega) b pay₁
 #print axioms tagPlans44
 end
 end LinearJet.Pencil.Reduced.Equiv

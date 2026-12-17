@@ -6,7 +6,6 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-
 theorem shiftVP47 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
     (zt:oddG47 x0 x1 x2 x3 x6 x7=0):
     let a:=x2+x3+x6+x7
@@ -57,7 +56,6 @@ theorem shiftVP47 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   change m*(f^2*(f+P+a+b)+(f+P)^3)+k*(f^2*(f+P+a)+f*(f+P)^2)+l*f^2*(f+P)=_
   rw [sum,a0,a1,mul_assoc l,a2]
   linear_combination P^2*gp+R^2*gr
-
 omit [CharP F 2] in
 theorem triple47 (p:Place F) (L m a b c x y z u v w:F) (q:ℤ)
     (a3:a^3=m^2*u) (b3:b^3=m^2*v) (c3:c^3=m^2*w)
@@ -89,16 +87,12 @@ theorem triple47 (p:Place F) (L m a b c x y z u v w:F) (q:ℤ)
     p.div (pow_ne_zero 3 h) (pow_ne_zero 2 hn),p.pow h,p.pow hn]
   have:=s.resolve_left h
   omega
-
 def rawM47 (s:Coeff F) (u:F):F:=
     (u^2*s.c^8+u^3*s.d^8+u^6*s.i^8+u^7*s.j^8)*(s.a^8+u*(s.b+1)^8+u^2*s.c^8+u^3*s.d^8)
       +(u^3*s.d^8+u^7*s.j^8)^2
-
 def scale47 (s:Coeff F) (u A:F):F:=A^24/(u^15*g s u^11)
-
 def jetC47 (s:Coeff F) (u A:F):F:=
     scale47 s u A*((rawP45 s u)^3/(rawM47 s u)^2)
-
 theorem jetC47_nonzero (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0) (an:A≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (nz:rawP45 s u≠0):
     jetC47 s u A≠0:=by
@@ -117,6 +111,5 @@ theorem jetC47_nonzero (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0) (an:A≠0)
   exact mul_ne_zero (div_ne_zero (pow_ne_zero 24 an)
     (mul_ne_zero (pow_ne_zero 15 hu) (pow_ne_zero 11 hg)))
     (div_ne_zero (pow_ne_zero 3 nz) (pow_ne_zero 2 mn))
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

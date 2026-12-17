@@ -1,28 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.FlatProjection6430
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
 set_option Elab.async false
-
-/- The odd-order argument and 3/11 bound are retained from AlphaDiscBreaker6419.
-   The second estimate below uses a different combination of the same two payers. -/
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-
 open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
 open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6500
-
 section GenericOddOrder
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => (algebraMap F[X] E)
-
-/-- In characteristic 2 over a perfect field, if `ord x f` is odd then `rationalOdd f ≠ 0`
-and `ord x (rationalOdd f) = ord x f / 2` exactly. -/
 theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
     rationalOdd f≠0∧ord x (rationalOdd f)=ord x f/2:=by
   let U:=rationalOdd f
@@ -84,9 +74,6 @@ theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
     · have ha:=(ord_add_of_lt x hT₁_ne hE2_ne hgt).2
       rw [add_comm, ← hf_eq,hT₁_ord] at ha
       omega
-
-/-- Exact characteristic-2 identity `γ² P + yd² Q = U G²` yields
-`min (ord x P) (ord x Q) ≤ ord x f / 2 + 2 * ord x G` whenever `ord x f` is odd. -/
 theorem alpha_odd_order_min_le (x:F) {f V P Q yn yd nu gamma G:E}
     (fn:f≠0) (pn:P≠0) (qn:Q≠0) (gn:gamma≠0) (Gn:G≠0)
     (g0:ord x gamma=0) (dy:0≤ord x yd)
@@ -113,21 +100,15 @@ theorem alpha_odd_order_min_le (x:F) {f V P Q yn yd nu gamma G:E}
   have hlo:=general_ord_add_lower x (hid ▸ hUG_ne) h1 h2
   rw [← hid,ord_mul x un (pow_ne_zero 2 Gn),ord_pow x Gn,hu] at hlo
   exact hlo
-
 end GenericOddOrder
-
 section Scalar311
-
 private theorem penalty_bound_311 (x h:ℤ) (hx:0≤x) (hh:0≤h):
     (max 0 (x - h)+1)/2≤x:=by
   rcases le_total 0 (x - h) with h₁ | h₁
   · rw [max_eq_right h₁];omega
   · rw [max_eq_left h₁];omega
-
 end Scalar311
-
 section NativeGlobal311
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -137,26 +118,18 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 private noncomputable def support311 (u:G):Finset L:=
   (ratModel u).num.roots.toFinset ∪ (ratModel u).denom.roots.toFinset
-
 private theorem sum_extension311 (u:E) (un:u≠0) (s:Finset L) (h:support311 (ext u) ⊆ s):
     (∑ x∈s,ord x (ext u))=spatialDegree u:=by
   rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
-/-- Native odd-order minimum bound on `NativeAlphaData`:
-when `ord x (ext A.layer.next)` is odd,
-`min (ord x (ext A.P)) (ord x (ext A.Q)) ≤ ord x (ext A.layer.next)/2 + 2 * ord x (ext (planeMap A.G))`. -/
 theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (qn:q≠0) (Cn:A.discriminant≠0) (x:L)
@@ -201,6 +174,5 @@ theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
   have Geq:g=γ*y+nu*d:=by
     simpa only [g,γ,y,nu,d,map_add,map_mul] using congrArg (fun u=> ext (planeMap u)) hGdef
   exact alpha_odd_order_min_le x fn pn Qn gn Gn go dy Peq Qeq Geq hodd
-
 end NativeGlobal311
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

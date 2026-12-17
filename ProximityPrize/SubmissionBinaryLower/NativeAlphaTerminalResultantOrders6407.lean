@@ -2,27 +2,21 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative B6407HighThreeProfile
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 750000
 set_option maxRecDepth 5000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 theorem NativeAlphaData.TerminalData.resultant_order {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
     {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -58,13 +52,11 @@ theorem NativeAlphaData.TerminalData.resultant_order {D:KerD45Data} {s:KerD45Syz
     ord_mul x (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn),ord_pow x gamman,ord_pow x mn,
     ord_pow x sn,ga] at v
   simpa only [Nat.cast_ofNat,mul_zero,zero_add] using v
-
 theorem terminal_resultant_lower {D:KerD45Data} (i:I) (x:L)
     (ix:x=jK (BinaryIRSProfile.domain i)):
     ((KerD45Data.resOrdU0 (D.k i):ℕ):ℤ)≤ ord x (ext (planeMap D.ResY)):=by
   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 i)
-
 theorem terminal_leading_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
     (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -72,7 +64,6 @@ theorem terminal_leading_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
     ord x (ext (planeMap (D.gj 2)))=1:=by
   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (order_three_fibre i three primitive).2.2.2
-
 theorem terminal_middle_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
     (bn:D.gj 1≠0) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
     2≤ ord x (ext (planeMap (D.gj 1)))-1:=by
@@ -82,7 +73,6 @@ theorem terminal_middle_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
     rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
     exact_mod_cast h
   linarith only [e]
-
 theorem terminal_middle_charge_at_two {D:KerD45Data} (i:I) (two:D.k i=2) (x:L)
     (ix:x=jK (BinaryIRSProfile.domain i)):
     if terminalExceptional D i then 1≤ ord x (ext (planeMap (D.gj 2)))
@@ -94,5 +84,4 @@ theorem terminal_middle_charge_at_two {D:KerD45Data} (i:I) (two:D.k i=2) (x:L)
   · rw [if_pos ⟨rfl,h⟩]
     exact_mod_cast (rootMultiplicity_pos D.g2_ne_zero).mpr h
   · rw [if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

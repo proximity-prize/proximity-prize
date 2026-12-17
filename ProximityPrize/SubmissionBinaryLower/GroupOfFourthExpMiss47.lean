@@ -24,86 +24,44 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 noncomputable def target (D:KerD45Data) (i:I):Coord L:=⟨stamp i,[y D i]⟩
 noncomputable def targets (D:KerD45Data):=(regular D).image (target D)
-
 theorem target_inj (D:KerD45Data):Function.Injective (target D):=
     fun i j h=>stamp_inj (congrArg Sigma.fst h)
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1R B6430Wall1Cuts BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 open B6407ScaledShearPullback (denominator)
 set_option maxHeartbeats 42000000
-
 theorem g_billed48 (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
-    D.n0+D.n1≤7200∧D.n3≤6100∧D.n0+D.n1+D.n3≤15000 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+5772860000*(D.n0:ℤ)≤3*4270000000000 ∧
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 280020000000):
+    D.n0+D.n1≤9715∧D.n3≤8197∧D.n0+D.n1+D.n3≤15000 ∧
+    4*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320)+4880080000*(D.n0:ℤ)≤4*4270000000000 ∧
     8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+1308960000*(D.n0:ℤ)≤8*2770000000000 ∧
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320)+1308960000*(D.n0:ℤ)≤8*3420000000000 ∧
     ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
-  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
-  by_cases zero:A.secondPhi B=0
-  swap
-  · exfalso
-    apply bad
-    have hComp:=native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
-      On R T input.Tn input.norm A B zero input.width gate short39 input.cap input.primitive
-    unfold CrossObjective6430
-    exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
-      (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
-
-  have no: ¬ terminalPrices (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree:ℚ):=by
-    intro obj
-    apply bad
-    unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
-    simp only [terminalCoordinates] at obj
-    unfold CrossObjective6430
-    rcases obj with h₁ | h₂ | h₃
-    · left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₁ ⊢
-      linarith only [h₁]
-    · right;left
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₂ ⊢
-      linarith only [h₂]
-    · right;right;right;right;right;right;right;right;right;right
-      apply (Int.cast_le (R:=ℚ)).mp
-      push_cast at h₃ ⊢
-      linarith only [h₃]
-
-  obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
+  obtain ⟨p,q,r,R,T,A,B,input,zero,core,ar⟩:=unpaid.rows6451
   have lo:=core.Low ar
   have hi:=core.High ar
   have de:=core.Area ar
@@ -118,34 +76,30 @@ theorem g_billed48 (unpaid:GInput47 s)
   · apply (Int.cast_le (R:=ℚ)).mp
     push_cast at l8 ⊢
     linarith only [l8]
-
   · apply (Int.cast_le (R:=ℚ)).mp
     push_cast at db ⊢
     linarith only [db]
-
 theorem g_layers_cap48 (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
-    D.n0+D.n1≤7200∧D.n3≤6100∧D.n0+D.n1+D.n3≤15000 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+5772860000*(D.n0:ℤ)≤3*4270000000000 ∧
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 280020000000):
+    D.n0+D.n1≤9715∧D.n3≤8197∧D.n0+D.n1+D.n3≤15000 ∧
+    4*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320)+4880080000*(D.n0:ℤ)≤4*4270000000000 ∧
     8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+1308960000*(D.n0:ℤ)≤8*2770000000000:=by
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320)+1308960000*(D.n0:ℤ)≤8*3420000000000:=by
   obtain ⟨l,h,d,aa,b,_⟩:=g_billed48 unpaid tail
   exact ⟨l,h,d,aa,b⟩
-
 theorem g_area_cap47 (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 280020000000):
     D.n0+D.n1+D.n3≤15000 ∧
     325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
       1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240≤2770000000000 ∧
     ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
   obtain ⟨_,_,cap,_,l8,db⟩:=g_billed48 unpaid tail
   exact ⟨cap,by omega,db⟩
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 section
@@ -162,12 +116,9 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 section
 open B6407NativePlace B6407NativePlace.Fourth47 B6407H16Total
-
 theorem err_eq (D:KerD45Data):err D=nativeExceptional D:=by
   unfold nativeExceptional
   rw [←nativeExceptionalTwoSites_fibre]
@@ -178,7 +129,6 @@ theorem err_eq (D:KerD45Data):err D=nativeExceptional D:=by
   have ea:a D i=0↔(D.gj 2).eval (BinaryIRSProfile.domain i)=0:=
     (map_eq_zero_iff ι ι.injective)
   simp only [flag,ea]
-
 theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
   rw [err_eq]
   unfold nativeExceptional
@@ -187,34 +137,30 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
   intro i hi
   obtain ⟨_,two,no⟩:=Finset.mem_filter.mp hi
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,two.ge,no⟩
-
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):Area D:=by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 280020000000):Area D:=by
   obtain ⟨u,l,r,_⟩:=unpaid.bound
   obtain ⟨en,ee,db⟩:=AlphaTerminalLog6430.g_area_cap47 unpaid tail
-  exact ⟨by omega,by omega,en,by unfold H;omega,ee,by unfold H;omega⟩
-
+  exact ⟨by omega,by omega,by omega,by unfold H;omega,ee,by unfold H;omega⟩
 private theorem ab_bound (t n m r:ℤ)
     (pn:0≤ n) (pm:0≤ m) (pr:0≤ r)
-    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤13000):
+    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤16785):
     325223020740072-1085524375*t-3104700318*n-1214000000*m+
       1302626789*r+7000000*(n+m+r)+8451200000*240≤2770000000000:=by
   linarith
-
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
+  have sharp:=unpaid.high49
   obtain ⟨u,l,r,_⟩:=unpaid.narrow
   obtain ⟨_,_,_,high,short,_,small⟩:=unpaid
   have lo:=D.hWF_lo
-  unfold cost at high short
-  norm_num [wY] at high lo short
+  unfold cost at high short sharp
+  norm_num [wY] at high lo short sharp
   refine ⟨by omega,by omega,by omega,by unfold H;omega,?_,by unfold H;omega⟩
   apply ab_bound _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega)
-
 end
 section
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
@@ -227,12 +173,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 structure Trunk (B:ℕ) (p q:BiPoly L) (m n:ℕ) where
   kids:List (JetTree L[X] B)
   mass:(kids.map JetTree.mass).sum≤ n
@@ -241,7 +184,6 @@ structure Trunk (B:ℕ) (p q:BiPoly L) (m n:ℕ) where
   right:JetTree.satisfies (X:L[X]) (h:=B+1) (0,m,kids) q
   pay: ∀P:L[X],P.eval 0=0→ p.eval P≠0→ commonEvalOrder p q P≤ B →
     JetTree.reward (h:=B+1) (0,m,kids) P=commonEvalOrder p q P
-
 theorem shift00 (a:BiPoly L):shiftBi 0 0 a=a:=by
   have z:compRingHom (C (0:L)+X)=RingHom.id (L[X]):=by
     apply RingHom.ext
@@ -251,7 +193,6 @@ theorem shift00 (a:BiPoly L):shiftBi 0 0 a=a:=by
   unfold shiftBi
   rw [z,Polynomial.map_id]
   simp
-
 theorem trunk (B:ℕ) {p q V W:BiPoly L} {m n:ℕ} (hm:0< m) (hn:n≤ m)
     (v:blow p=C (X:L[X])^m*V) (w:blow q=C (X:L[X])^m*W)
     (vn:V≠0) (wn:W≠0)
@@ -271,14 +212,10 @@ theorem trunk (B:ℕ) {p q V W:BiPoly L} {m n:ℕ} (hm:0< m) (hn:n≤ m)
     m+(e.trees.map (fun t=>t.reward (sectionTail P))).sum else 0)=_
   rw [if_pos (by simp [hit]),e.earns _ eq.1 (by have:=eq.2;omega)]
   exact eq.2.symm
-
 namespace Trunk
 variable {B m n:ℕ} {p q:BiPoly L} (t:Trunk B p q m n)
-
 def tree:JetTree L[X] (B+1):=(0,m,t.kids)
-
 theorem cc:t.tree.center.eval 0=0:=eval_zero
-
 theorem raw:
     ∃ d:Deck L,d.cost=9425^2*t.tree.squareMass ∧
     (∀P:L[X],d.reward P=9425*t.tree.reward P∧d.count P≤ t.tree.reward P) ∧
@@ -299,9 +236,7 @@ theorem raw:
   obtain ⟨v,hv⟩:=(key _).mp hk
   exact ⟨v,hv,wt _ hv⟩
 end Trunk
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -314,12 +249,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 structure Pack (B:ℕ) (p q:BiPoly L) where
   ts:List (JetTree L[X] (B+1))
   adm: ∀t∈ts,t.admissible (evalRingHom 0:L[X]→+*L)
@@ -338,7 +270,6 @@ def one {t:JetTree L[X] (B+1)}
 def mass (a:Pack B p q):=(a.ts.map JetTree.mass).sum
 def sq (a:Pack B p q):=(a.ts.map JetTree.squareMass).sum
 end Pack
-
 namespace Trunk
 variable {B m n:ℕ} {p q:BiPoly L} (t:Trunk B p q m n)
 theorem budget [Infinite L] (a:Pack B p q) (d e:ℕ)
@@ -366,14 +297,11 @@ theorem budget [Infinite L] (a:Pack B p q) (d e:ℕ)
   · have nz:p≠0:=by intro h;apply rn;rw [h,resultant_zero_left];simp [ne_of_gt ep]
     obtain ⟨x,xx⟩:=site _ qn
     exact localForest_resultant_budget_left (d:=d) (e:=e) ts ad dist c ls rs dp ep pd qd nz x xx
-
 theorem absent (P:L[X]) (h:P.eval 0≠0):t.tree.reward P=0:=by
   change (if (0:L[X]).eval 0=P.eval 0 then m+(t.kids.map (fun v=>v.reward (sectionTail P))).sum else 0)=0
   exact if_neg (by rw [eval_zero];exact h.symm)
 end Trunk
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -386,17 +314,13 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 section
 set_option maxHeartbeats 260000
 def Meets (P:L[X]) (m:ℕ) (p:BiPoly L):=
   ∃U V:BiPoly L,p=(X-C P)^2*U+C ((X:L[X])^m)*V
-
 theorem meets {P:L[X]} {m:ℕ} (p:BiPoly L)
     (e:X^m∣p.eval P) (d:X^m∣p.derivative.eval P):Meets P m p:=by
   obtain ⟨U,eu⟩:=X_sub_C_dvd_sub_C_eval (p:=p) (a:=P)
@@ -410,7 +334,6 @@ theorem meets {P:L[X]} {m:ℕ} (p:BiPoly L)
   rw [ea,map_mul] at eu
   rw [eb,map_mul] at ev
   exact ⟨V,C a+(X-C P)*C b,by linear_combination eu+(X-C P)*ev⟩
-
 theorem Meets.step {P:L[X]} {m:ℕ} {p:BiPoly L} (h:Meets P (m+2) p):
     ∃q:BiPoly L,p.comp (C P+C X*X)=C ((X:L[X])^2)*q∧Meets 0 m q:=by
   obtain ⟨U,V,rfl⟩:=h
@@ -420,7 +343,6 @@ theorem Meets.step {P:L[X]} {m:ℕ} {p:BiPoly L} (h:Meets P (m+2) p):
   unfold z
   simp only [map_pow]
   ring
-
 theorem Meets.small {P:L[X]} {m:ℕ} {p:BiPoly L} (h:Meets P m p) (le:m≤2):
     C ((X:L[X])^m)∣p.comp (C P+C X*X):=by
   obtain ⟨U,V,rfl⟩:=h
@@ -429,7 +351,6 @@ theorem Meets.small {P:L[X]} {m:ℕ} {p:BiPoly L} (h:Meets P m p) (le:m≤2):
   have dv:C ((X:L[X])^m)∣(C ((X:L[X])^2):BiPoly L):=by
     rw [map_pow,map_pow];exact pow_dvd_pow _ le
   exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left dv _) _) (dvd_mul_right _ _)
-
 theorem tower (B:ℕ) (P:L[X]) (m:ℕ) (pos:0< m) (le:m≤2*(B+1)):
     ∃t:JetTree L[X] B,t.center=P∧t.mass≤2 ∧
       t.squareMass+m%2=2*m∧t.admissible (evalRingHom 0:L[X]→+*L) ∧
@@ -459,13 +380,10 @@ theorem tower (B:ℕ) (P:L[X]) (m:ℕ) (pos:0< m) (le:m≤2*(B+1)):
     intro p h
     obtain ⟨q,x,l⟩:=h.step
     exact ⟨q,x,by simpa using r q l⟩
-
 end
 section
 def key (P:L[X]) (n:ℕ):=List.ofFn (fun j:Fin n=>P.coeff j.val)
-
 theorem key_len (P:L[X]) (n:ℕ):(key P n).length=n:=by simp [key]
-
 theorem key_iff (P Q:L[X]) (n:ℕ):
     keyMatches (key P n) Q↔X^n∣Q-P:=by
   rw [X_pow_dvd_iff]
@@ -477,7 +395,6 @@ theorem key_iff (P Q:L[X]) (n:ℕ):
   have e:=h i.val (by simpa only [key_len] using i.isLt)
   rw [coeff_sub,sub_eq_zero] at e
   exact e.trans (List.get_ofFn (fun j:Fin n=>P.coeff j.val) i).symm
-
 theorem rope (P:L[X]) (n:ℕ):
     ∃E:List (Event L),E.Pairwise (fun a b=>a.1≠b.1) ∧
     (∀e∈E,0< e.2 ∧ ∃j,0< j∧j≤(n+1)/2∧e.1=key P j) ∧
@@ -531,7 +448,6 @@ theorem rope (P:L[X]) (n:ℕ):
       exact sub_ne_zero.mpr h a
     change (if keyMatches (key P j) Q then 2 else 0)+eventReward E Q=_
     rw [if_neg d,z Q h,zero_add]
-
 theorem rope_deck (P:L[X]) (n:ℕ):
     ∃d:Deck L,d.cost+9425^2*(n%2)=9425^2*(2*n) ∧
     (∀k∈d.keys,∃r,k=P.eval 0::r) ∧
@@ -560,7 +476,6 @@ theorem rope_deck (P:L[X]) (n:ℕ):
   obtain ⟨x,y⟩:=eq Q
   rw [z Q h] at x y
   exact ⟨by simpa using x,by omega⟩
-
 end
 section
 structure Site (f h:BiPoly L) where
@@ -579,7 +494,6 @@ structure Site (f h:BiPoly L) where
   fr:residue f≠0
   rn:resultant f h 5 4≠0
   ex: ¬OrdinaryOrder f 5 ∨ ¬OrdinaryOrder h 5
-
 theorem site (f h:BiPoly L) (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultant f h 5 4≠0)
     (hr:residue h=0) (fr:residue f≠0)
     (fo:OrdinaryOrder f 3) (ho:OrdinaryOrder h 3)
@@ -628,7 +542,6 @@ theorem site (f h:BiPoly L) (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultan
   rw [coeff_eq_zero_of_natDegree_lt (by omega:f.natDegree< j)]
   simp [show 1≠j by omega,show j≠0 by omega,show j≠2 by omega,show j≠3 by omega,
     show j≠4 by omega,show j≠5 by omega]
-
 end
 end Exception47
 end
@@ -643,24 +556,18 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 theorem derivative_square (u:L[X]):derivative (u^2)=0:=by
   rw [sq,derivative_mul,mul_comm u,CharTwo.add_self_eq_zero]
 theorem derivative_fourth (u:L[X]):derivative (u^4)=0:=by
   rw [show (4:ℕ)=2*2 from rfl,pow_mul,derivative_square]
 def ord (P:L[X]):=rootMultiplicity 0 P
-
 theorem ord_iff {p:L[X]} (pn:p≠0) (n:ℕ):n≤ ord p↔X^n∣p:=by
   rw [ord,le_rootMultiplicity_iff pn,map_zero,sub_zero]
-
 theorem ord_mul {p q:L[X]} (pn:p≠0) (qn:q≠0):ord (p*q)=ord p+ord q:=
   rootMultiplicity_mul (mul_ne_zero pn qn)
-
 theorem ord_X:ord (X:L[X])=1:=by simpa [ord] using (rootMultiplicity_X_sub_C_self (x:=(0:L)))
 theorem ord_unit {p:L[X]} (h:p.eval 0≠0):ord p=0:=by
   by_contra x
@@ -668,35 +575,28 @@ theorem ord_unit {p:L[X]} (h:p.eval 0≠0):ord p=0:=by
   have d:=(ord_iff n 1).mp (by omega)
   rw [pow_one,X_dvd_iff,coeff_zero_eq_eval_zero] at d
   exact h d
-
 theorem ord_pow {p:L[X]} (pn:p≠0) (n:ℕ):ord (p^n)=n*ord p:=
   by
     induction n with
     | zero=> simp [ord]
     | succ n ih=> rw [pow_succ,ord_mul (pow_ne_zero _ pn) pn,ih,Nat.succ_mul]
-
 structure Sol (B:ℕ) (f h:BiPoly L) (P:L[X]):Prop where
   hn:h.eval P≠0
   contact:f.eval P=h.eval P*P.derivative
   cap:ord (h.eval P)≤ B
-
 namespace Site
 variable {f h:BiPoly L} (s:Site f h)
-
 def A:BiPoly L:=C s.a*X^4+C s.b*X^2+C (X^2*s.c)
 def Kb:BiPoly L:=f+X*s.A
-
 theorem hA:h=C (X:L[X])*s.A:=by
   refine s.hh.trans ?_
   rw [A]
   simp only [map_mul,map_pow]
   ring
-
 include s in
 theorem hr:residue h=0:=by
   rw [s.hA,residue,Polynomial.map_mul,Polynomial.map_C]
   simp
-
 theorem an:s.a≠0:=by
   intro e
   have h4:=s.hh
@@ -707,17 +607,14 @@ theorem an:s.a≠0:=by
   apply leadingCoeff_ne_zero.mpr nz
   rw [leadingCoeff,n]
   simpa using h0
-
 theorem Adeg:s.A.natDegree=4:=by
   have a:=s.hd
   have ne:s.A≠0:=by intro e;rw [s.hA,e,mul_zero,natDegree_zero] at a;contradiction
   rw [s.hA,natDegree_mul (C_ne_zero.mpr X_ne_zero) ne,natDegree_C,zero_add] at a
   exact a
-
 theorem kd:s.Kb.natDegree≤5:=by
   apply (natDegree_add_le _ _).trans
   exact max_le s.fd (natDegree_mul_le.trans (by rw [natDegree_X,s.Adeg]))
-
 theorem explicit:
     s.Kb=C (X*s.a.derivative)*X^5+C s.d*X^4+C (X*s.b.derivative)*X^3+
       C (X^2*s.e)*X^2+C (X^3*s.c.derivative)*X+C (X^4*s.g):=by
@@ -730,28 +627,21 @@ theorem explicit:
   simp only [map_add,map_mul,map_pow]
   linear_combination X*(C s.a*X^4+C s.b*X^2+(C (X:L[X]))^2*C s.c)*
     CharTwo.two_eq_zero (R:=BiPoly L)
-
 theorem correction:corrected f h=C (X:L[X])*s.Kb:=by
   refine (congrArg (fun u:BiPoly L=>C X*f+X*u) s.hA).trans ?_
   dsimp only [Kb];ring
-
 theorem res_k:resultant s.A s.Kb 4 5=resultant s.A f 4 5:=by
   rw [Kb,mul_comm X s.A,resultant_add_mul_right _ _ _ _ _ (by simp) s.Adeg.le]
-
 theorem res_kh:resultant h s.Kb 4 5=resultant f h 5 4:=by
   refine (congrArg (fun z:BiPoly L=>resultant z s.Kb 4 5) s.hA).trans ?_
   rw [resultant_C_mul_left,s.res_k,←resultant_C_mul_left]
   exact (congrArg (fun z:BiPoly L=>resultant z f 4 5) s.hA.symm).trans
     (by simpa [CharTwo.neg_eq] using resultant_comm h f 4 5)
-
 theorem res_A:(X:L[X])^5*resultant s.A s.Kb 4 5=resultant f h 5 4:=by
   have e:=(congrArg (fun z:BiPoly L=>resultant z s.Kb 4 5) s.hA.symm).trans s.res_kh
   rwa [resultant_C_mul_left] at e
-
 end Site
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -764,48 +654,37 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 namespace Site
 variable {f h:BiPoly L} (s:Site f h)
-
 def V:BiPoly L:=C (X^2*s.a)*X^4+C s.b*X^2+C s.c
 def W:BiPoly L:=C (X^2*s.a.derivative)*X^5+C s.d*X^4+C s.b.derivative*X^3+
    C s.e*X^2+C s.c.derivative*X+C s.g
-
 theorem Vb:blow s.A=C (X:L[X])^2*s.V:=by
   simp only [A,V,blow,coe_compRingHom,mul_comp,add_comp,pow_comp,C_comp,X_comp,map_mul,map_pow]
   ring
-
 theorem Wb:blow s.Kb=C (X:L[X])^4*s.W:=by
   rw [s.explicit]
   simp only [W,blow,coe_compRingHom,mul_comp,add_comp,pow_comp,C_comp,X_comp,map_mul,map_pow]
   ring
-
 theorem V0:residue s.V=C (s.b.eval 0)*X^2+C (s.c.eval 0):=by
   simp [V,residue]
-
 theorem W0:residue s.W=C (s.d.eval 0)*X^4+C (s.b.derivative.eval 0)*X^3+
     C (s.e.eval 0)*X^2+C (s.c.derivative.eval 0)*X+C (s.g.eval 0):=by
   simp [W,residue]
-
 theorem hb:blow h=C (X:L[X])^3*s.V:=by
   have e:=congrArg blow s.hA
   rw [e,map_mul,s.Vb]
   have z:blow (C (X:L[X]))=C X:=by simp [blow]
   rw [z];ring
-
 theorem wh (J:L[X]):
     h.eval (X*J)=X^3*s.V.eval J∧s.Kb.eval (X*J)=X^4*s.W.eval J:=by
   have v:=congrArg (fun q:BiPoly L=>q.eval J) s.hb
   have w:=congrArg (fun q:BiPoly L=>q.eval J) s.Wb
   simp only [blow,coe_compRingHom,eval_comp,eval_mul,eval_C,eval_X,eval_pow] at v w
   exact ⟨v,w⟩
-
 theorem slope {B:ℕ} (J:L[X]) (sol:Sol B f h (X*J)):
     s.V.eval J≠0∧s.W.eval J=s.V.eval J*J.derivative ∧
     ord (h.eval (X*J))=3+ord (s.V.eval J):=by
@@ -823,7 +702,6 @@ theorem slope {B:ℕ} (J:L[X]) (sol:Sol B f h (X*J)):
     apply mul_left_cancel₀ (pow_ne_zero 4 (X_ne_zero (R:=L)))
     linear_combination -w+c-J*u+J*v+X^3*J*s.V.eval J*CharTwo.two_eq_zero (R:=L[X])
   · rw [v,ord_mul (pow_ne_zero _ X_ne_zero) nv,ord_pow X_ne_zero,ord_X,mul_one]
-
 theorem hsol {B:ℕ} {P:L[X]} (sol:Sol B f h P):
     s.A.eval P≠0∧h.eval P=X*s.A.eval P∧ord (h.eval P)=1+ord (s.A.eval P):=by
   have e:=congrArg (fun p:BiPoly L=>p.eval P) s.hA
@@ -832,16 +710,12 @@ theorem hsol {B:ℕ} {P:L[X]} (sol:Sol B f h P):
   rw [e] at n
   have a:=right_ne_zero_of_mul n
   exact ⟨a,e,by rw [e,ord_mul X_ne_zero a,ord_X]⟩
-
 theorem ksol {B:ℕ} {P:L[X]} (sol:Sol B f h P):
     s.Kb.eval P=s.A.eval P*(P+X*P.derivative):=by
   rw [Kb,eval_add,eval_mul,eval_X,sol.contact,(s.hsol sol).2.1]
   ring
-
 end Site
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -854,18 +728,14 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 theorem blown_eval {m:ℕ} {a b:BiPoly L} (e:blow a=C (X:L[X])^m*b) (J:L[X]):
     a.eval (X*J)=X^m*b.eval J:=by
   have v:=congrArg (fun q:BiPoly L=>q.eval J) e
   simp only [blow,coe_compRingHom,eval_comp,eval_mul,eval_C,eval_X,eval_pow] at v
   exact v
-
 theorem clip_order {a b V W:BiPoly L} {m:ℕ} {α:L}
     (va:blow a=C (X:L[X])^m*(V*(X-C (C α))))
     (wb:blow b=C (X:L[X])^m*W) (unit:(residue W).eval α≠0)
@@ -893,10 +763,8 @@ theorem clip_order {a b V W:BiPoly L} {m:ℕ} {α:L}
   · have d:=(ord_iff vn (ord (V.eval J))).mp le_rfl
     rw [commonEvalOrder_powers _ _ _ an,pow_add,av,bw]
     exact ⟨mul_dvd_mul dvd_rfl (dvd_mul_of_dvd_left d _),mul_dvd_mul dvd_rfl (d.trans dv)⟩
-
 namespace Site
 variable {f h:BiPoly L} (s:Site f h)
-
 theorem clip {m:ℕ} {α:L} {p q H:BiPoly L} (mp:0< m) (small:m≤4)
     (dv:blow p=C (X:L[X])^m*(s.V*(X-C (C α))))
     (dw:blow q=C (X:L[X])^m*H)
@@ -926,11 +794,8 @@ theorem clip {m:ℕ} {α:L} {p q H:BiPoly L} (mp:0< m) (small:m≤4)
   have pay:=t.pay _ fit an (by omega)
   change t.tree.reward _=_ at pay
   omega
-
 end Site
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -943,26 +808,20 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 theorem boost_ok₀:9000≤9425:=by norm_num
 theorem boost_ok₁:9000≤42256:=by norm_num
 theorem boost_ok₂:9000≤32831:=by norm_num
-
 def Goal (B:ℕ) (f h:BiPoly L):Prop:=
   ∃d:Deck L,d.cost+2*9425^2≤9425^2*ord (resultant f h 5 4)+42256^2+6*42256*9425 ∧
   [0]∈d.keys∧d.wt [0]=70531 ∧
   ∀P:L[X],Sol B f h P→9425*ord (h.eval P)+(if P.eval 0=0 then 42256 else 0)≤ d.reward P ∧
     d.count P+(if P.eval 0=0 then 2 else 0)≤ ord (h.eval P)
-
 def Off (B:ℕ) (f h:BiPoly L) (d:Deck L):Prop:=
   (∀k∈d.keys,∀r,k≠0::r) ∧
   ∀P:L[X],Sol B f h P→ P.eval 0≠0→9425*ord (h.eval P)≤ d.reward P∧d.count P≤ ord (h.eval P)
-
 theorem Off.zero {B:ℕ} {f h:BiPoly L} {e:Deck L} (o:Off B f h e)
     (P:L[X]) (hit:P.eval 0=0):e.count P=0:=by
   apply Finset.sum_eq_zero
@@ -974,7 +833,6 @@ theorem Off.zero {B:ℕ} {f h:BiPoly L} {e:Deck L} (o:Off B f h e)
   | cons x r=>
     have u:=(matches_cons _ _ _).mp h
     exact o.1 _ hk r (congrArg (fun y=>y::r) (u.1.trans hit))
-
 theorem bare (U:Finset L) (nz:0∉U):
     ∃d:Deck L,d.cost=9425^2*U.card ∧
       (∀k∈d.keys,∀r,k≠0::r) ∧
@@ -999,7 +857,6 @@ theorem bare (U:Finset L) (nz:0∉U):
   intro k hk r e
   obtain ⟨x,hx,rfl⟩:=Finset.mem_image.mp hk
   exact nz ((List.cons.inj e).1 ▸ hx)
-
 namespace Trunk
 variable {B m n:ℕ} {p q:BiPoly L} (t:Trunk B p q m n)
 theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000≤ w)
@@ -1064,7 +921,6 @@ theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000
   rw [t.absent P hit] at obs
   rw [if_neg hit,if_neg hit,if_neg hit]
   omega
-
 theorem cover {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (mm:m=3∨m=4)
     (fit:∀P:L[X],Sol N f h P→ P.eval 0=0→ t.tree.reward P+3=m+ord (h.eval P))
     (cost:9425^2*(t.tree.squareMass+2)+e.cost≤
@@ -1077,9 +933,7 @@ theorem cover {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (mm:m=3∨m=4)
   rw [if_neg (show (4:ℕ)≠3 by decide)] at cost
   omega
 end Trunk
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -1092,18 +946,13 @@ set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable section
 namespace Exception47
-
 namespace Site
 variable {f h:BiPoly L} (s:Site f h)
-
 theorem ar:residue s.A=C (s.a.eval 0)*X^4+C (s.b.eval 0)*X^2:=by simp [A,residue]
 theorem kr:residue s.Kb=C (s.d.eval 0)*X^4:=by rw [s.explicit];simp [residue]
-
 theorem miss {B:ℕ} {P:L[X]} (sol:Sol B f h P) (nz:P.eval 0≠0):
     (s.A.eval P).eval 0=s.d.eval 0*P.eval 0^3 ∧
     s.a.eval 0*P.eval 0^2+s.d.eval 0*P.eval 0+s.b.eval 0=0:=by
@@ -1118,7 +967,6 @@ theorem miss {B:ℕ} {P:L[X]} (sol:Sol B f h P) (nz:P.eval 0≠0):
   rw [eval_residue,s.ar,eval_add,eval_mul,eval_mul,eval_C,eval_C,eval_pow,eval_pow,eval_X] at u
   apply mul_right_cancel₀ (pow_ne_zero 2 nz)
   linear_combination u+s.d.eval 0*P.eval 0^3*CharTwo.two_eq_zero (R:=L)
-
 theorem prim (d:s.d.eval 0=0):residue s.A≠0:=by
   intro z
   have e:=s.kr
@@ -1127,7 +975,6 @@ theorem prim (d:s.d.eval 0=0):residue s.A≠0:=by
   change residue f+_*residue s.A=0 at e
   rw [z,mul_zero,add_zero] at e
   exact s.fr e
-
 theorem bad {B:ℕ} {P:L[X]} (d:s.d.eval 0=0) (sol:Sol B f h P) (nz:P.eval 0≠0):
     s.a.eval 0≠0∧s.b.eval 0≠0∧2≤ ord (h.eval P):=by
   obtain ⟨u,e⟩:=s.miss sol nz
@@ -1143,7 +990,6 @@ theorem bad {B:ℕ} {P:L[X]} (d:s.d.eval 0=0) (sol:Sol B f h P) (nz:P.eval 0≠0
   obtain ⟨n,_,v⟩:=s.hsol sol
   exact ⟨an,bn,by rw [v];exact Nat.add_le_add_left ((ord_iff n 1).mpr
     (by rw [pow_one,X_dvd_iff,coeff_zero_eq_eval_zero];exact u)) 1⟩
-
 theorem simple (B:ℕ) (d:s.d.eval 0≠0):
     ∃e:Deck L,Off B f h e∧e.cost≤9425^2*(if s.a.eval 0=0 then 1 else 2):=by
   let g:=C (s.a.eval 0)*X^2+C (s.d.eval 0)*X+C (s.b.eval 0)
@@ -1173,11 +1019,8 @@ theorem simple (B:ℕ) (d:s.d.eval 0≠0):
   obtain ⟨r,j⟩:=p P hu
   rw [(s.hsol sol).2.2,ord_unit e0,r,j]
   norm_num
-
 end Site
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

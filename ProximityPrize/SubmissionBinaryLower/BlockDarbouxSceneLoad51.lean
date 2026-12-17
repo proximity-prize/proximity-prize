@@ -655,7 +655,7 @@ private theorem finish51 {hd₀ hd₁ t₀ t₁ s E v r u P:ℕ}
    (h:145*hd₀+263*hd₁=1892812)
    (b:145*t₀+263*t₁+s≤117504*P+58752*v)
    (k:E≤5*r)
-   (extra:P≤4 ∨(P=5∧(u=1400∨E+8≤5*r∨(E+5≤5*r∧26000≤ s)∨(E+2≤5*r∧55000≤ s)∨(E+1≤5*r∧58850≤ s)))):
+   (extra:P≤4 ∨(P=5∧(u=168∨E+8≤5*r∨(E+5≤5*r∧26000≤ s)∨(E+2≤5*r∧55000≤ s)∨(E+1≤5*r∧58850≤ s)))):
    145*(hd₀+t₀)+263*(hd₁+t₁)+9792*E≤408*(3992+120*16+u)+58752*v+48960*r:=by omega
 
 include p f in
@@ -667,7 +667,7 @@ theorem fourCharge51 [Infinite L] (a:g.Core 4) (off:Bool)
     145*(fee 0 0 0 44 6 3+∑s∈S,limb51 false (s.m 1))+
     263*(fee 0 0 0 43 6 3+∑s∈S,limb51 true (s.m 1))+
     9792*(∑j∈Finset.range B,pay51 1 j*∑s∈p.S j,(s.m j)^2) ≤
-      408*(3992+120*16+(if off then 1400 else 0))+
+      408*(3992+120*16+(if off then 168 else 0))+
       58752*(∑s∈S,(s.m 1)^2)+48960*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
    have h:=limbCost51 a S z inj
    have head:=faceBound51
@@ -927,7 +927,7 @@ theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
     rfl
   obtain ⟨fst0,fst1⟩:=w.lit s hs
   have k:w.premiumCost 0=145*fee 0 0 0 44 6 3+263*fee 0 0 0 43 6 3:=by rw [fst0];rfl
-  rw [balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=3992+(if off then 1400 else 0)
+  rw [balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=3992+(if off then 168 else 0)
      by cases off<;> rfl]
   omega
 

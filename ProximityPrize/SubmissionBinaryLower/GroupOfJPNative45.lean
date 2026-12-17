@@ -9,8 +9,6 @@ set_option maxHeartbeats 1500000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F) (s:Coeff F) (u:F)
-
-/-- Near the shifted unit, the higher two coordinates raise both margins. -/
 theorem improved_near45 (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
     (h:p.lb (g s u+u) (1+ν)) (v:1≤ν):
     (2≤ν→p.lb (raw s u) 7)∧(3≤ν→p.lb (raw s u) 12∧p.lb (alt s u) 8):=by
@@ -68,7 +66,6 @@ theorem improved_near45 (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
         (((C4.add ((u1.mul D4).weaken (by omega))).mul L).weaken (by omega))
     have C0:p.lb (c0 s u) 4:=(a8.weaken (by omega)).add ((u4.mul e0).weaken (by omega))
     exact (C0.mul C4).add ((u4.mul (D4.power 2 (by decide))).weaken (by omega))
-
 theorem improved_simple45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (hn:A≠0) (az:p.ord A=0) (fn:f≠0) (fp:f+1≠0)
     (hf:g s u=u/f) (unit:p.ord f=0):
@@ -112,7 +109,6 @@ variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F)
 private theorem remove45 {x y:F} {n:ℤ} (a:p.lb (x+y) n) (b:p.lb y n):p.lb x n:=by
   simpa only [add_assoc,CharTwo.add_self_eq_zero,add_zero] using a.add b
-
 omit [CharP F 2] in
 private theorem peel45 {x y:F} {n:ℤ} (a:p.lb (x^2*y) n)
     (b: ¬ p.lb x (-4)):p.lb y (n+10):=by
@@ -124,13 +120,10 @@ private theorem peel45 {x y:F} {n:ℤ} (a:p.lb (x^2*y) n)
   rw [p.mul (pow_ne_zero 2 xn) z,p.pow xn] at hh
   right
   omega
-
 def pH45 (x0 x1 x2 x3 x6 x7:F):F:=
   x0*x0*x0+x0*x0*x1+x0*x0*x2+x0*x0*x3+x0*x1*x1+x0*x2*x6+x0*x2*x7+x0*x3*x6+x0*x3*x7+x1*x1*x1+x1*x1*x6+x1*x1*x7+x1*x2*x6+x1*x2*x7+x1*x3*x6+x1*x3*x7+x2*x2*x6+x2*x2*x7+x2*x7*x7+x3*x7*x7
-
 def pM45 (x0 x1 x2 x3 x6 x7:F):F:=
   x0*x2+x0*x3+x0*x6+x0*x7+x1*x2+x1*x3+x1*x6+x1*x7+x2*x2+x2*x6+x2*x7+x3*x6+x3*x7+x7*x7
-
 private theorem raise45 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
     (h0:p.lb x0 0) (h1:p.lb x1 1) (h2:p.lb x2 2) (h3:p.lb x3 (-5))
     (h4:p.lb x4 (-4)) (h5:p.lb x5 (-3)) (h6:p.lb x6 (-2)) (h7:p.lb x7 (-1))
@@ -246,18 +239,15 @@ private theorem raise45 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
       ((h3.mul h6).weaken (m:=(-4)) (by decide))).add
       ((h3.mul h7).weaken (m:=(-4)) (by decide))).add
       ((h7.mul h7).weaken (m:=(-4)) (by decide)))
-
 private theorem Hexp45 (x0 x1 x2 x3 x6 x7:F):
     (x2+x3+x6+x7)*(x0+x1+x2+x3)*(x2+x3)+(x2+x3+x6+x7)*(x1+x3)^2+
       (x3+x7)^2*(x2+x3)+(x0+x1+x2+x3)^3=pH45 x0 x1 x2 x3 x6 x7:=by
   unfold pH45
   linear_combination CharTwo.two_eq_zero (R:=F)*(2*x1*x1*x2+2*x1*x1*x3+2*x1*x2*x2+5*x1*x2*x3+3*x1*x3*x3+x1*x3*x6+x1*x3*x7+x2*x2*x2+3*x2*x2*x3+4*x2*x3*x3+x2*x3*x6+2*x2*x3*x7+2*x3*x3*x3+x3*x3*x6+2*x3*x3*x7+2*x0*x2*x2+4*x0*x2*x3+2*x0*x3*x3+x0*x0*x1+x0*x0*x2+x0*x0*x3+x0*x1*x1+3*x0*x1*x2+3*x0*x1*x3)
-
 private theorem Mexp45 (x0 x1 x2 x3 x6 x7:F):
     (x2+x3+x6+x7)*(x0+x1+x2+x3)+(x3+x7)^2=pM45 x0 x1 x2 x3 x6 x7:=by
   unfold pM45
   linear_combination CharTwo.two_eq_zero (R:=F)*(x2*x3+x3*x3+x3*x7)
-
 variable (s:Coeff F) (u:F)
 private theorem components45 (hu:u≠0):
     pH45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
@@ -274,8 +264,6 @@ private theorem components45 (hu:u≠0):
     unfold raw g2 g3 c2 c3 lowPart
     rw [show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
     ring
-
-/-- Simultaneous vanishing forces extra divisibility at a simple sixth-order site. -/
 theorem six45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (hn:A≠0) (az:p.ord A=0) (fn:f≠0)
     (hf:g s u=u/f) (unit:p.ord f=6)
@@ -331,7 +319,6 @@ theorem six45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   rw [p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,us,gp,az] at d0
   unfold psiV
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 end
@@ -346,7 +333,6 @@ variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F)
 private theorem remove46 {x y:F} {n:ℤ} (a:p.lb (x+y) n) (b:p.lb y n):p.lb x n:=by
   simpa only [add_assoc,CharTwo.add_self_eq_zero,add_zero] using a.add b
-
 omit [CharP F 2] in
 private theorem peel46 {x y:F} {n:ℤ} (a:p.lb (x*y) n)
     (b: ¬ p.lb x (-1)):p.lb y (n+2):=by
@@ -358,7 +344,6 @@ private theorem peel46 {x y:F} {n:ℤ} (a:p.lb (x*y) n)
   rw [p.mul xn z] at hh
   right
   omega
-
 private theorem raise46 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
     (h0:p.lb x0 0) (h1:p.lb x1 1) (h2:p.lb x2 2) (h3:p.lb x3 3)
     (h4:p.lb x4 4) (h5:p.lb x5 5) (h6:p.lb x6 (-2)) (h7:p.lb x7 (-1))
@@ -440,12 +425,10 @@ private theorem raise46 (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
       ((h2.mul h7).weaken (m:=(-1)) (by decide))).add
       ((h3.mul h6).weaken (m:=(-1)) (by decide))).add
       ((h3.mul h7).weaken (m:=(-1)) (by decide)))
-
 private theorem Mexp46 (x0 x1 x2 x3 x6 x7:F):
     (x2+x3+x6+x7)*(x0+x1+x2+x3)+(x3+x7)^2=pM45 x0 x1 x2 x3 x6 x7:=by
   unfold pM45
   linear_combination CharTwo.two_eq_zero (R:=F)*(x2*x3+x3*x3+x3*x7)
-
 variable (s:Coeff F) (u:F)
 private theorem components46:
     pM45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
@@ -454,9 +437,6 @@ private theorem components46:
   unfold raw g2 g3 c2 c3 lowPart
   rw [show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
   ring
-
-/-- At a simple third-order site, the leading term of the degree-five expression
-   would be the product of the sixth coordinate cubed and the leading minor. -/
 theorem three46 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (hn:A≠0) (az:p.ord A=0) (fn:f≠0)
     (hf:g s u=u/f) (unit:p.ord f=3)
@@ -494,7 +474,6 @@ theorem three46 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   rw [p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,us,gp,az] at d0
   unfold psiV
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 end
@@ -506,24 +485,18 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
-
-/-- Both exceptional identities refer to the same eighth-power decomposition. -/
 def Trial.ZeroE45 (J e:F[X]) (f:E):Prop:=
   ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
     jet45 s (φ J/φ e) (φ ((J*e).derivative))=0 ∧
     jetP45 s (φ J/φ e) (φ ((J*e).derivative))=0
-
 def Trial.HigherE45 (k:Trial) (m b ν T:ℤ):Prop:=
   Higher42 k m b ν T ∧
   (k=.psi→m=1→(b=6→0≤ T)∧(b=3 → -3≤ T)) ∧
   (k=.psi→m=1→b=0→(2≤ν→1≤ T)∧(3≤ν→6≤ T)) ∧
   (k=.aux→m=1→b=0→3≤ν→7≤ T)
-
 theorem Trial.HigherE45.forget {k:Trial} {m b ν T:ℤ}
     (h:HigherE45 k m b ν T):HigherE45 k m b 0 T:=
   ⟨Higher42.forget h.1,h.2.1,fun _ _ _=> by omega,fun _ _ _=> by omega⟩
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end

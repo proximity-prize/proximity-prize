@@ -8,7 +8,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-
 theorem power49 (T R V a b c:K[X]) (W w e d:ℕ)
     (tn:T≠0) (td:T.natDegree=d) (rd:R.natDegree≤ d)
     (vn:V≠0) (vd:V.natDegree=d+w+e)
@@ -48,5 +47,4 @@ theorem power49 (T R V a b c:K[X]) (W w e d:ℕ)
   · rw [h,natDegree_zero];omega
   rw [natDegree_mul (pow_ne_zero _ vn) h,natDegree_pow] at last
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

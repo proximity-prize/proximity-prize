@@ -4,50 +4,24 @@ import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Ag
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module P64Resultant
 section Merged_P64Resultant
 set_option Elab.async false
-
-/-!
-# Lemma R (resultant) and the pair case of Lemma 3.1 (PROOF.md 2.5, 3.1)
-
-Lemma R: if `R` is irreducible with `deg_Y R ≥ 1` and `G ≠ 0` is not divisible by `R`, the
-slopes whose bad curves lie on both are roots of one nonzero polynomial of degree at most
-`deg_Y G · d_R + deg_Y R · d_G`. The proof follows `dead_factor_card_le`
-(`BCHKSInseparable.lean`, 63.99 submission) with `∂_X R` replaced by `G`: the `Y`-resultant is
-nonzero by Gauss's lemma, a base point `X = x₁` keeps it nonzero, and every such slope is a root of
-the specialised resultant. The helpers are copied from `BCHKSFactorPigeon.lean`,
-`BCHKSConcreteGoodSpecialization.lean` and `BCHKSInseparable.lean`.
-
-The pair case: `|(P)| ≤ (Σ h)(Σ d)`, by double counting over ordered pairs of distinct factors.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Resultant
-
 open Polynomial BCHKSSubstitutionVanish P64Charging
-
 section Helpers
-
 variable {F:Type} [Field F]
-
-/-- Substitute `X = x₀` in `F[Z][X][Y]`, leaving `F[Z][Y]`. -/
 noncomputable def triSpecializeX (Q:Polynomial (Polynomial (Polynomial F))) (x₀:F):
     Polynomial (Polynomial F):=
   Polynomial.map (Polynomial.evalRingHom (Polynomial.C x₀)) Q
-
-/-- Evaluate an `F[Z][Y]` polynomial at `(Y, Z) = (y, z)`. -/
 noncomputable def biEval (H:Polynomial (Polynomial F)) (y z:F):F:=
   Polynomial.eval y (Polynomial.map (Polynomial.evalRingHom z) H)
-
 lemma eval_map_eval_eq_eval_eval_C (A:Polynomial (Polynomial F)) (x z:F):
     Polynomial.eval x (Polynomial.map (Polynomial.evalRingHom z) A) =
       Polynomial.eval z (Polynomial.eval (Polynomial.C x) A):=by
   induction A using Polynomial.induction_on' with
   | add A B hA hB=> simp [hA,hB]
   | monomial n a=> simp [Polynomial.map_monomial,Polynomial.eval_monomial]
-
 lemma eval_triEval_eq_biEval_triSpecializeX (Q:Polynomial (Polynomial (Polynomial F)))
     (P:Polynomial F) (x₀ z:F):
     Polynomial.eval x₀ (triEval Q z P) =
@@ -65,8 +39,6 @@ lemma eval_triEval_eq_biEval_triSpecializeX (Q:Polynomial (Polynomial (Polynomia
   | monomial n A=>
       simp [triEval,specializeZ,triSpecializeX,biEval,Polynomial.map_monomial,
         Polynomial.eval_monomial,eval_map_eval_eq_eval_eval_C]
-
-/-- Evaluating the middle variable at a constant does not raise the `Z`-degree. -/
 theorem natDegree_eval_C_le_of_coeff (c:Polynomial (Polynomial F)) (x:F) (D:ℕ)
     (h: ∀ a,(c.coeff a).natDegree≤D):(c.eval (Polynomial.C x)).natDegree≤D:=by
   rw [Polynomial.eval_eq_sum,Polynomial.sum_def]
@@ -74,8 +46,6 @@ theorem natDegree_eval_C_le_of_coeff (c:Polynomial (Polynomial F)) (x:F) (D:ℕ)
   intro a _
   rw [← Polynomial.C_pow]
   exact (Polynomial.natDegree_mul_le).trans (by simpa using h a)
-
-/-- Root counting restricted to the embedded constants. -/
 theorem exists_base_point_avoiding [Fintype F] (p:Polynomial (RatFunc F)) (hne:p≠0)
     (hdeg:p.natDegree < Fintype.card F):
     ∃ x₀:F,Polynomial.eval (algebraMap F (RatFunc F) x₀) p≠0:=by
@@ -83,8 +53,6 @@ theorem exists_base_point_avoiding [Fintype F] (p:Polynomial (RatFunc F)) (hne:p
   push Not at hgood
   exact hne (Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero
     p (FaithfulSMul.algebraMap_injective F (RatFunc F)) hgood hdeg)
-
-/-- Fixed-degree common-root vanishing of a padded resultant. -/
 theorem fixed_resultant_eq_zero_of_common_root {P H:F[X]} {m n:ℕ} {y:F}
     (hPdeg:P.natDegree≤m) (hHdeg:H.natDegree≤n)
     (hsize:0 < m+n) (hP:P.eval y=0) (hH:H.eval y=0):
@@ -106,14 +74,9 @@ theorem fixed_resultant_eq_zero_of_common_root {P H:F[X]} {m n:ℕ} {y:F}
   · push Not at hne
     rcases hne with ⟨rfl,rfl⟩
     rcases m with _ | m <;> rcases n with _ | n <;> simp_all
-
 end Helpers
-
 section LemmaR
-
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
-
-/-- **Lemma R.** -/
 theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
     (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ G)
     (DZR DZG DX:ℕ)
@@ -204,17 +167,11 @@ theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
     _≤Res₁.roots.card:=Multiset.toFinset_card_le _
     _≤Res₁.natDegree:=Polynomial.card_roots' _
     _≤n*DZR+m*DZG:=hRes₁deg
-
 end LemmaR
-
 section Pairs
-
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F] [NormalizationMonoid F]
-
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-
 omit [Fintype F] in
-/-- A `Y`-free factor through a bad curve puts the slope in `(Y0)`. -/
 theorem specializeZ_eq_zero_of_natDegree_eq_zero (Q R:Tri) (hR:R∈factors Q)
     (h0:R.natDegree=0) (z:F) (P:F[X]) (hRz:triEval R z P=0):
     specializeZ Q z=0:=by
@@ -229,9 +186,7 @@ theorem specializeZ_eq_zero_of_natDegree_eq_zero (Q R:Tri) (hR:R∈factors Q)
   obtain ⟨c,hc⟩:=UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors (α:=Tri)
     (Multiset.mem_toFinset.mp hR)
   rw [hc, ← specializeZHom_apply,map_mul,specializeZHom_apply,hspec,zero_mul]
-
 omit [Fintype F] in
-/-- Distinct normalized factors do not divide each other. -/
 theorem not_dvd_of_ne (Q R G:Tri) (hR:R∈factors Q) (hG:G∈factors Q) (hne:R≠G):
     ¬ R ∣ G:=by
   intro hdvd
@@ -243,7 +198,6 @@ theorem not_dvd_of_ne (Q R G:Tri) (hR:R∈factors Q) (hG:G∈factors Q) (hne:R�
   rw [UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) R hR',
     UniqueFactorizationMonoid.normalize_normalized_factor (α:=Tri) G hG'] at h
   exact hne h
-
 omit [Fintype F] [DecidableEq F] [NormalizationMonoid F] in
 lemma coeff_natDegree_le_yz (R:Tri) (j a:ℕ):
     ((R.coeff j).coeff a).natDegree≤P64Caps.YZ.yzSupportDegree R 1:=by
@@ -252,7 +206,6 @@ lemma coeff_natDegree_le_yz (R:Tri) (j a:ℕ):
   · have h1:=P64Caps.YZ.coeffWeight_le_of_ne R 1 j hj
     have h2:=Polynomial.Bivariate.coeff_natDegree_le_degreeX (R.coeff j) a
     omega
-
 omit [Fintype F] [DecidableEq F] [NormalizationMonoid F] in
 lemma coeff_natDegree_le_weighted (R:Tri) (k j:ℕ):
     (R.coeff j).natDegree≤P64Caps.Weighted.weightedSupportDegree R k:=by
@@ -260,12 +213,8 @@ lemma coeff_natDegree_le_weighted (R:Tri) (k j:ℕ):
   · simp [hj]
   · have:=P64Caps.Weighted.coeffWeight_le_of_ne R k j hj
     omega
-
-/-- Slopes of `(P)` through the ordered pair `(R, G)`. -/
 noncomputable def pairSet (Q:Tri) (S:Finset F) (P:F→F[X]) (e:Tri × Tri):Finset F:=
   (casePair Q S P).filter fun z=> triEval e.1 z (P z)=0∧triEval e.2 z (P z)=0
-
-/-- **Lemma 3.1, case (P).** `|(P)| ≤ (Σ h)(Σ d) ≤ deg_Y Q · d_Q`. -/
 theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
     (hF:2*Q.natDegree*P64Caps.Weighted.weightedSupportDegree Q k < Fintype.card F)
     (S:Finset F) (P:F→F[X]):
@@ -280,7 +229,6 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
   have hwle: ∀ R∈s,P64Caps.Weighted.weightedSupportDegree R k≤wQ:=fun R hR'=>
     (Finset.single_le_sum (f:=fun R=> P64Caps.Weighted.weightedSupportDegree R k)
       (fun _ _=> Nat.zero_le _) hR').trans (sum_weighted_le Q hQ k)
-  -- each ordered pair
   have hpair: ∀ e∈s.offDiag,(pairSet Q S P e).card≤hR e.2*dR e.1+hR e.1*dR e.2:=by
     rintro ⟨R,G⟩ he
     rw [Finset.mem_offDiag] at he
@@ -306,7 +254,6 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
     · intro z hz
       simp only [pairSet,Finset.mem_filter] at hz
       exact hz.2
-  -- double counting
   have hdouble:2*(casePair Q S P).card ≤ ∑ e∈s.offDiag,(pairSet Q S P e).card:=by
     have hcount: ∀ e∈s.offDiag,(pairSet Q S P e).card =
         ∑ z∈casePair Q S P,
@@ -336,7 +283,6 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
       exact hne (Prod.ext_iff.mp h).1
     rw [← hcard]
     exact Finset.card_le_card hsub
-  -- symmetric sum
   have hsym: ∑ e∈s.offDiag,(hR e.2*dR e.1+hR e.1*dR e.2) =
       2 * ∑ e∈s.offDiag,hR e.2*dR e.1:=by
     rw [Finset.sum_add_distrib,two_mul]
@@ -364,63 +310,31 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
     Nat.mul_le_mul (sum_natDegree_le Q hQ) (sum_yz_le Q hQ 1)
   rw [hsym] at hb
   omega
-
 end Pairs
-
 end P64Resultant
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64Resultant
-
--- merged module P64Incidence
 section Merged_P64Incidence
 set_option Elab.async false
-
-/-!
-# Incidences: Lemma O, Lemma U, Lemma AF(2) and inseparable factors (PROOF.md 2.5, 4.10)
-
-Generic over a field `F`, points `ω : ι ↪ F` and lines `y i ∈ F[Z]` of degree at most one.
-For a factor `R`, `g_i(Z) = R(x_i, y_i(Z), Z)` is `lineEval R (ω i) (y i)`; it vanishes exactly on
-the lines on `R` (`0 < lineOrd`). Degrees in `Z` are bounded by `d = yzSupportDegree R 1`
-(formal-plan.md section 5 item 4).
-
-- Lemma O: `Σ_z |A_z \ Λ| ≤ (n - λ)·d`.
-- Lemma AF(2): if `λ ≤ 208983`, at most `2d` bad slopes lie on `R`.
-- Lemma U: a full line misses at most `d` agreement sets (with `A_z` the full agreement set).
-- Section 4.10.2: if `∂_Y R = 0 ≠ ∂_X R`, at most `2h·d` bad slopes lie on `R`. The `X`-derivative
-  helpers are copied from `BCHKSInseparable.lean` (63.99 submission).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Incidence
-
 open Polynomial BCHKSSubstitutionVanish P64LineOrder P64Resultant
-
 section Line
-
 variable {F:Type} [Field F]
-
-/-- `R(x, y(Z), Z)`. -/
 noncomputable def lineEval (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
     F[X]:=
   (triSpecializeX G x).eval y
-
 lemma eval_lineEval (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]) (z:F):
     (lineEval G x y).eval z=biEval (triSpecializeX G x) (y.eval z) z:=by
   unfold lineEval biEval
   rw [eval_map, ← coe_evalRingHom, ← Polynomial.eval₂_hom]
-
-/-- A bad curve through the point `(x, y(z))` makes `g(z) = 0`. -/
 lemma lineEval_eval_eq_zero (G:Polynomial (Polynomial (Polynomial F))) (x z:F) (y P:F[X])
     (h0:triEval G z P=0) (hmatch:P.eval x=y.eval z):(lineEval G x y).eval z=0:=by
   rw [eval_lineEval, ← hmatch, ← eval_triEval_eq_biEval_triSpecializeX,h0,eval_zero]
-
 lemma lineEval_eq_coeff (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
     lineEval G x y=((lineShift G x y).coeff 0).coeff 0:=by
   rw [lineShift_coeff_zero,coeff_zero_eq_eval_zero,eval_comp]
   simp [lineEval,evalXAt,triSpecializeX]
-
-/-- `g_i = 0` exactly on the lines on `G`. -/
 lemma lineEval_eq_zero_iff {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
     (y:F[X]):lineEval G x y=0↔0 < lineOrd G x y:=by
   rw [lineEval_eq_coeff, ← Nat.one_le_iff_ne_zero.trans (Nat.pos_iff_ne_zero.symm),
@@ -433,19 +347,12 @@ lemma lineEval_eq_zero_iff {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0)
     exact h
   · intro h
     exact h 0 0 (by omega)
-
 end Line
-
 section Counts
-
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
-/-- The lines on `R`. -/
 noncomputable def lam (ω:ι ↪ F) (y:ι→F[X]) (R:Polynomial (Polynomial (Polynomial F))):
     Finset ι:=
   Finset.univ.filter fun i=> 0 < lineOrd R (ω i) (y i)
-
-/-- Incidence count from a bound on the parameter degree of each line evaluation. -/
 theorem sum_card_sdiff_le_of_degree (ω:ι ↪ F) (y:ι→F[X])
     (R:Polynomial (Polynomial (Polynomial F))) (hR:R≠0) (d:ℕ)
     (hdeg: ∀ i,(lineEval R (ω i) (y i)).natDegree≤d) (Vs:Finset F) (P:F→F[X])
@@ -482,14 +389,9 @@ theorem sum_card_sdiff_le_of_degree (ω:ι ↪ F) (y:ι→F[X])
     _≤(lineEval R (ω i) (y i)).roots.card:=Multiset.toFinset_card_le _
     _≤(lineEval R (ω i) (y i)).natDegree:=card_roots' _
     _≤_:=hdeg i
-
 end Counts
-
 section FullLine
-
 variable {F:Type} [Field F] [DecidableEq F]
-
-/-- A full line: `R(x, Y, Z) = r(Z)·(Y - y(Z))^h` with `r ≠ 0` of `Z`-degree at most `d`. -/
 theorem evalXAt_eq_of_full {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irreducible R)
     (hpos:1≤R.natDegree) (x:F) (y:F[X]) (hfull:lineOrd R x y=R.natDegree):
     ∃ c:F[X],c≠0∧c.natDegree≤P64Caps.YZ.yzSupportDegree R 1 ∧
@@ -541,9 +443,6 @@ theorem evalXAt_eq_of_full {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irre
           · simp [hj,Polynomial.Bivariate.degreeX]
           · have:=P64Caps.YZ.coeffWeight_le_of_ne R 1 h hj
             omega
-
-/-- **Lemma U.** A full line lies in every agreement set of a bad curve on `R`, except where
-`r(z) = 0`: so it is missing from at most `d` full agreement sets. -/
 theorem card_filter_not_mem_le_of_full {ι:Type} [DecidableEq ι] (ω:ι ↪ F) (y:ι→F[X])
     {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     (i:ι) (hfull:lineOrd R (ω i) (y i)=R.natDegree) (Vs:Finset F) (P:F→F[X])
@@ -571,17 +470,11 @@ theorem card_filter_not_mem_le_of_full {ι:Type} [DecidableEq ι] (ω:ι ↪ F) 
     _≤c.roots.card:=Multiset.toFinset_card_le _
     _≤c.natDegree:=card_roots' _
     _≤_:=hcdeg
-
 end FullLine
-
 section DerivX
-
 variable {A:Type*} [CommRing A]
-
-/-- Differentiate every `Y`-coefficient in its own variable (the middle `X`). -/
 noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A):=
   ∑ j∈f.support,Polynomial.monomial j (Polynomial.derivative (f.coeff j))
-
 @[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A)) (j:ℕ):
     (dXPoly f).coeff j=Polynomial.derivative (f.coeff j):=by
   classical
@@ -598,22 +491,17 @@ noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A)
     · intro b hb
       have:b≠j:=fun h=> hj (h ▸ hb)
       simp [this]
-
 theorem natDegree_dXPoly_le (f:Polynomial (Polynomial A)):
     (dXPoly f).natDegree≤f.natDegree:=by
   rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
   intro j hj
   rw [coeff_dXPoly,Polynomial.coeff_eq_zero_of_natDegree_lt (by exact_mod_cast hj),
     Polynomial.derivative_zero]
-
 theorem dXPoly_map {B:Type*} [CommRing B] (φ:A →+* B) (f:Polynomial (Polynomial A)):
     (dXPoly f).map (Polynomial.mapRingHom φ) =
       dXPoly (f.map (Polynomial.mapRingHom φ)):=by
   refine Polynomial.ext_iff.2 fun j=> ?_
   simp [Polynomial.coeff_map,Polynomial.derivative_map]
-
-/-- Chain rule along an inseparable polynomial: if `∂f/∂Y = 0` then
-`d/dX f(X, P(X)) = (∂f/∂X)(X, P(X))`. -/
 theorem derivative_eval_of_derivative_eq_zero
     (f:Polynomial (Polynomial A)) (P:Polynomial A) (hf:f.derivative=0):
     Polynomial.derivative (f.eval P)=(dXPoly f).eval P:=by
@@ -639,13 +527,9 @@ theorem derivative_eval_of_derivative_eq_zero
             ring
         _=0:=by rw [h,zero_mul]
   rw [hzero,add_zero]
-
 end DerivX
-
 section Dead
-
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
-
 theorem degreeX_dXPoly_lt (R:Polynomial (Polynomial (Polynomial F)))
     (hX:dXPoly R≠0):
     Polynomial.Bivariate.degreeX (dXPoly R) < Polynomial.Bivariate.degreeX R:=by
@@ -675,8 +559,6 @@ theorem degreeX_dXPoly_lt (R:Polynomial (Polynomial (Polynomial F)))
     omega
   unfold Polynomial.Bivariate.degreeX
   exact (Finset.sup_lt_iff (by exact hpos)).mpr hlt
-
-/-- An irreducible `R` does not divide its nonzero `X`-derivative. -/
 theorem not_dvd_dXPoly (R:Polynomial (Polynomial (Polynomial F)))
     (hX:dXPoly R≠0): ¬ R ∣ dXPoly R:=by
   rintro ⟨M,hM⟩
@@ -692,8 +574,6 @@ theorem not_dvd_dXPoly (R:Polynomial (Polynomial (Polynomial F)))
   rw [← hM] at hdeg
   have:=degreeX_dXPoly_lt R hX
   omega
-
-/-- **Section 4.10.2.** A factor with `∂_Y R = 0 ≠ ∂_X R` carries at most `2h·d` bad slopes. -/
 theorem card_le_of_inseparable (R:Polynomial (Polynomial (Polynomial F)))
     (hirr:Irreducible R) (hpos:0 < R.natDegree) (hY:R.derivative=0)
     (hX:dXPoly R≠0) (DX:ℕ) (hXcap: ∀ j,(R.coeff j).natDegree≤DX)
@@ -734,38 +614,19 @@ theorem card_le_of_inseparable (R:Polynomial (Polynomial (Polynomial F)))
     hXcap hXD (by nlinarith) S P (fun z hz=> ⟨hvan z hz,hvanD z hz⟩)
   have:=Nat.mul_le_mul_right (P64Caps.YZ.yzSupportDegree R 1) hnm
   nlinarith
-
 end Dead
-
 end P64Incidence
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64Incidence
 end
 section
 set_option Elab.async false
-
--- merged module P64Shorten
 section Merged_P64Shorten
 set_option Elab.async false
-
-/-!
-# Lemma SH (shortening) and A2 (PROOF.md 2.6)
-
-Bad slopes whose agreement sets contain a fixed set `Λ*` of `λ*` lines are MCA-bad slopes of a
-shortened Reed-Solomon code on `L \ Λ*` of degree `D - λ*` at agreement `A - λ*`. ArkLib's weighted
-Johnson exact correlated agreement (A2, `exists_weightedJohnson_line_exactCorrelatedPair`) bounds
-them by `johnsonWeightedRefinedExceptionCount`. The two instances of PROOF.md (2.6) follow.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Shorten
-
 open Polynomial ReedSolomon ReedSolomon.HiddenDerivative
-
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
-/-- A polynomial vanishing on the nodes of `s` is a multiple of the nodal polynomial. -/
 lemma nodal_mul_divByMonic (s:Finset ι) (ω:ι ↪ F) (f:F[X])
     (hf: ∀ i∈s,f.eval (ω i)=0):
     Lagrange.nodal s ω*(f /ₘ Lagrange.nodal s ω)=f:=by
@@ -783,7 +644,6 @@ lemma nodal_mul_divByMonic (s:Finset ι) (ω:ι ↪ F) (f:F[X])
   have h:=modByMonic_add_div f (Lagrange.nodal s ω)
   rw [hr,zero_add] at h
   exact h
-
 omit [DecidableEq F] [Fintype ι] [DecidableEq ι] in
 lemma natDegree_le_of_degree_lt_nat {p:F[X]} {c D:ℕ} (h:p.degree < c) (hc:c≤D+1):
     p.natDegree≤D:=by
@@ -791,8 +651,6 @@ lemma natDegree_le_of_degree_lt_nat {p:F[X]} {c D:ℕ} (h:p.degree < c) (hc:c≤
   · simp [hp]
   · have:=(natDegree_lt_iff_degree_lt hp).mpr h
     omega
-
-/-- **Lemma SH with A2.** -/
 theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
     (D A n' D' A' m B H:ℕ) (hn':(Finset.univ \ Λs).card=n') (hD':D'+Λs.card=D)
     (hA':A'+Λs.card≤A)
@@ -930,46 +788,18 @@ theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
         simp only [eval_add,eval_mul,hk.1,hk.2]
         constructor <;> field_simp <;> ring
   exact_mod_cast Finset.card_le_card hsub
-
-/-! ### The two instances of PROOF.md (2.6) -/
-
 end P64Shorten
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64Shorten
-
--- merged module P64Light
 section Merged_P64Light
 set_option Elab.async false
-
-/-!
-# Full lines: Lemma AF and Theorem Q2 (PROOF.md 4.4, 4.10.4)
-
-`BadData` packages the facts about the bad slopes on a factor `R` used by the class bounds:
-witnesses of degree at most `D` through the curve, full agreement sets of size at least `A`, and
-badness of the pair on each agreement set.
-
-- `card_le_of_full_subset`: `L` full lines in every agreement set but `d` per line, so
-  `|Vs| ≤ L·d + |B(Λ*)|` (Theorem Q2(b), Corollary S3, Lemma AF(1)).
-- `card_le_of_afLight`: Lemma AF(1), (2): at least 208984 full lines, or at most 208983 lines,
-  gives `|Vs| ≤ 208984·d + 117013736431`.
-- `not_dangerous_of_quadric`: Theorem Q2(a) in the form "fewer than 208984 full lines": a quadric
-  then has no dangerous slope.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Light
-
 open Polynomial BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Shorten P64Cofactor
-
 variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
-
-/-- The line `Y = u0 i + Z·u1 i`. -/
 noncomputable def lineOf (u₀ u₁:ι→F) (i:ι):F[X]:=
   (Polynomial.C (u₀ i):F[X])+Polynomial.X*Polynomial.C (u₁ i)
-
 end P64Light
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_P64Light
 end

@@ -5,7 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalNativeResultant6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -22,42 +21,31 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 noncomputable def v4 (P:K[X]):ℤ:=mult x (P.map i)
 theorem mapN {p:K[X]} (pn:p≠0):p.map i≠0:=
   (Polynomial.map_ne_zero_iff i.injective).mpr pn
-
 theorem vnn (p:K[X]):0≤v4 i x p:=mult_nonneg _ _
-
 theorem vmul {p q:K[X]} (pn:p≠0) (qn:q≠0):
     v4 i x (p*q)=v4 i x p+v4 i x q:=by
   unfold v4;rw [Polynomial.map_mul,mult_mul x (mapN i pn) (mapN i qn)]
-
 theorem vpow {p:K[X]} (pn:p≠0) (n:ℕ):
     v4 i x (p^n)=n*v4 i x p:=by
   unfold v4;rw [Polynomial.map_pow,mult_pow x (mapN i pn)]
-
 theorem vconst (a:K):v4 i x (C a)=0:=by
   unfold v4;rw [Polynomial.map_C,mult_C]
-
 theorem vroot {p:K[X]} (pn:p≠0):
     0 < v4 i x p↔(p.map i).eval x=0:=by
   unfold v4 mult
   rw [Int.natCast_pos,rootMultiplicity_pos (mapN i pn)]
   rfl
-
 theorem veval (p:K[X]) (a:K):(p.map i).eval (i a)=i (p.eval a):=by
   rw [eval_map,eval₂_at_apply]
-
 theorem vunit {p:K[X]} (u:(p.map i).eval x≠0):v4 i x p=0:=by
   have pn:p≠0:=by intro z;rw [z,Polynomial.map_zero,eval_zero] at u;contradiction
   exact le_antisymm (not_lt.mp (mt (vroot i x pn).mp u)) (vnn i x p)
-
 theorem vtwo {p:K[X]} (pn:p≠0):
     1 < v4 i x p↔(p.map i).eval x=0∧(p.derivative.map i).eval x=0:=by
   unfold v4 mult
@@ -65,37 +53,29 @@ theorem vtwo {p:K[X]} (pn:p≠0):
   change _↔(p.map i).IsRoot x∧((p.map i).derivative).IsRoot x
   rw [← one_lt_rootMultiplicity_iff_isRoot (mapN i pn)]
   omega
-
 theorem vdvd {p q:K[X]} (qn:q≠0) (dv:p∣q):
     v4 i x p≤v4 i x q:=by
   obtain ⟨r,h⟩:=dv
   have nr:p*r≠0:=h ▸ qn
   rw [h,vmul i x (left_ne_zero_of_mul nr) (right_ne_zero_of_mul nr)]
   exact le_add_of_nonneg_right (vnn i x r)
-
 theorem vtri {p q r:K[X]} (pn:p≠0) (qn:q≠0) (rn:r≠0) (e:p=q+r):
     min (v4 i x q) (v4 i x r)≤v4 i x p ∧
     (v4 i x q≠v4 i x r→v4 i x p=min (v4 i x q) (v4 i x r)):=
   mult_triangle x (mapN i pn) (mapN i qn) (mapN i rn) (by rw [e,Polynomial.map_add])
-
 def At4 (p:K[X]) (n:ℤ):=p≠0→n≤ v4 i x p
-
 theorem a4 (p:K[X]):At4 i x p (v4 i x p):=fun _=> le_rfl
 theorem a40 (p:K[X]):At4 i x p 0:=fun _=> vnn i x p
-
 namespace At4
 variable {i:K →+* F} {x:F} {p q:K[X]} {n m:ℤ}
-
 theorem weaken (h:At4 i x p n) (le:m≤ n):At4 i x p m:=
   fun nz=> le.trans (h nz)
-
 theorem mul (h:At4 i x p n) (g:At4 i x q m):At4 i x (p*q) (n+m):=by
   intro nz
   have pn:=left_ne_zero_of_mul nz
   have qn:=right_ne_zero_of_mul nz
   rw [vmul i x pn qn]
   exact add_le_add (h pn) (g qn)
-
 theorem pow (h:At4 i x p n) (k:ℕ):At4 i x (p^k) (k*n):=by
   cases k with
   | zero=> simpa [At4] using a40 i x (1:K[X])
@@ -104,7 +84,6 @@ theorem pow (h:At4 i x p n) (k:ℕ):At4 i x (p^k) (k*n):=by
     have pn:p≠0:=by intro z;simp [z] at nz
     rw [vpow i x pn]
     exact mul_le_mul_of_nonneg_left (h pn) (by positivity)
-
 theorem add (h:At4 i x p n) (g:At4 i x q n):At4 i x (p+q) n:=by
   intro nz
   by_cases pn:p=0
@@ -112,7 +91,6 @@ theorem add (h:At4 i x p n) (g:At4 i x q n):At4 i x (p+q) n:=by
   by_cases qn:q=0
   · rw [qn,add_zero] at nz ⊢;exact h nz
   exact (le_min (h pn) (g qn)).trans (vtri i x nz pn qn rfl).1
-
 theorem deriv (h:At4 i x p n):At4 i x p.derivative (n-1):=by
   intro nz
   have pn:p≠0:=by intro z;simp [z] at nz
@@ -122,7 +100,6 @@ theorem deriv (h:At4 i x p n):At4 i x p.derivative (n-1):=by
   rw [derivative_map] at e
   unfold v4 mult at v ⊢
   omega
-
 theorem hasse [CharP F 2] (h:At4 i x p n) (k:ℕ):
     At4 i x (hasseDeriv k p) (n-k):=by
   intro nz
@@ -138,12 +115,10 @@ theorem hasse [CharP F 2] (h:At4 i x p n) (k:ℕ):
   unfold v4 mult at v ⊢
   omega
 end At4
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -160,18 +135,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 theorem vnode:v4 i x Ndom≤1:=by
   by_contra! h
   have v:=((vtwo i x ndomN).mp h).2
   rw [locator_structure.1,Polynomial.map_C,eval_C] at v
   exact (_root_.map_ne_zero i).mpr locator_structure.2.1 v
-
 theorem vloc {A:Finset I} (h:0 < v4 i x (loc A)):
     ∃ j∈A,x=i (BinaryIRSProfile.domain j):=by
   have z:=(vroot i x (loc_nonzero A)).mp h
@@ -179,12 +150,10 @@ theorem vloc {A:Finset I} (h:0 < v4 i x (loc A)):
   obtain ⟨j,hj,e⟩:=z
   rw [Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C,eval_sub,eval_X,eval_C,sub_eq_zero] at e
   exact ⟨j,hj,e⟩
-
 theorem vsplit (S:KerD45Syzygy D):
     v4 i x Ndom=v4 i x (loc (low D))+v4 i x (loc (off S))+v4 i x (loc (highPlaneSites S)):=by
   rw [loc_split S,vmul i x (mul_ne_zero (loc_nonzero _) (loc_nonzero _)) (loc_nonzero _),
       vmul i x (loc_nonzero _) (loc_nonzero _)]
-
 theorem voff (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))):
     v4 i x (loc (off S))=1∧v4 i x (loc (low D))=0∧v4 i x (loc (highPlaneSites S))=0 ∧
     v4 i x Ndom=1:=by
@@ -193,13 +162,11 @@ theorem voff (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))):
   have c:=vnn i x (loc (low D))
   have d:=vnn i x (loc (highPlaneSites S))
   omega
-
 theorem veven (S:KerD45Syzygy D):v4 i x (delta S)%2=0:=by
   obtain ⟨a,h⟩:=(derivative_eq_zero_iff_sq _).mp (show (delta S).derivative=0 from derivative_comp_square _)
   have an:a≠0:=by intro z;have v:=delta_nonzero S;simp [h,z] at v
   rw [h,vpow i x an]
   norm_num
-
 theorem dR (S:KerD45Syzygy D) (h:0< v4 i x (delta S)):
     (S.R.map i).eval x=0→(S.R.derivative.map i).eval x≠0:=by
   intro r dr
@@ -217,7 +184,6 @@ theorem dR (S:KerD45Syzygy D) (h:0< v4 i x (delta S)):
   obtain ⟨u,v,eq⟩:=S.D2_coprime_c
   have:=congrArg e eq
   simp [hg,hc] at this
-
 theorem dR_mul (S:KerD45Syzygy D) (h:0< v4 i x (delta S)):
     S.R≠0∧v4 i x S.R≤1:=by
   have z:=dR i x S h
@@ -225,13 +191,11 @@ theorem dR_mul (S:KerD45Syzygy D) (h:0< v4 i x (delta S)):
   refine ⟨n,not_lt.mp ?_⟩
   intro b
   exact (vtwo i x n).mp b |>.elim z
-
 theorem voffroot (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))):
     ∃ j:I,x=i (BinaryIRSProfile.domain j)∧2≤ D.k j∧S.U_eval j≠0:=by
   obtain ⟨j,hj,eq⟩:=vloc i x u
   obtain ⟨hk,no⟩:=(Finset.mem_filter.mp hj).2
   exact ⟨j,eq,hk,fun hz=> no (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hz⟩)⟩
-
 theorem dR_off (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))) (h:0< v4 i x (delta S)):
     v4 i x S.R=0:=by
   obtain ⟨j,eq,_,no⟩:=voffroot i x S u
@@ -243,12 +207,10 @@ theorem dR_off (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))) (h:0< v4 i x (delt
   have rz:=i.injective (z.trans (map_zero i).symm)
   rw [delta,eval_comp,eval_pow,eval_X] at dz
   exact no (by rw [U_eval,dz,rz,zero_mul,zero_add])
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -265,14 +227,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 variable [CharP F 2]
-
 theorem vop (a κ J:K[X]):
     At4 i x (op a κ J) (2*v4 i x a-2+v4 i x J):=by
   let A:=a4 i x a
@@ -285,10 +243,8 @@ theorem vop (a κ J:K[X]):
       (((C₀.mul A).mul A.deriv).weaken (by omega))
   exact ((((A.pow 2).mul (B.hasse 2)).weaken (by omega)).add
     ((t.mul B.deriv).weaken (by omega))).add (s.mul B)
-
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-
 theorem ve_bound:
     2*v4 i x (D.gj 2)-2+v4 i x Ndom-4*(v4 i x Ndom-v4 i x (loc (off S))-v4 i x (loc (low D))) ≤
       v4 i x f.E:=by
@@ -310,11 +266,9 @@ theorem ve_bound:
   have locs:=vsplit i x S
   omega
 end Frame
-
 namespace Panel
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 include p
-
 theorem off_E (u:0< v4 i x (loc (off S))):0< v4 i x f.E:=by
   have o:=voff i x S u
   by_contra! h
@@ -333,7 +287,6 @@ theorem off_E (u:0< v4 i x (loc (off S))):0< v4 i x f.E:=by
   have r:=(((b.pow 2).weaken (by norm_num:(1:ℤ)≤(2:ℕ)*(1:ℤ))).add c) n
   rw [vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
   omega
-
 theorem q_cover:
     v4 i x (delta S)+2*v4 i x (loc (off S))≤v4 i x f.Q+2*v4 i x f.E:=by
   rw [Frame.Q,vmul i x p.qn (loc_nonzero _)]
@@ -361,7 +314,6 @@ theorem q_cover:
     have z:=p.off_E i x u
     omega
   omega
-
 theorem wr_cover (wn:p.wr ≠0):
     v4 i x (delta S)+2*v4 i x (loc (off S))≤v4 i x p.wr+2*v4 i x f.E:=by
   have b:At4 i x f.H (v4 i x (delta S)+2*v4 i x (loc (off S))):=by
@@ -375,12 +327,10 @@ theorem wr_cover (wn:p.wr ≠0):
   exact ((((a40 i x p.g).mul b).weaken (by omega)).add
     (((a4 i x f.Q).mul (a40 i x p.J)).weaken (by omega))) wn
 end Panel
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -397,33 +347,26 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 variable [IsAlgClosed F]
 omit [IsAlgClosed F] in
 theorem mapD47 (P:K[X]):(P.map i).natDegree=P.natDegree:=
   natDegree_map_eq_of_injective i.injective _
-
 omit [IsAlgClosed F] in
 theorem vSum (P:K[X]) (s:Finset F):
     (∑ x∈s,v4 i x P)≤(P.natDegree:ℤ):=by
   have b:=Int.ofNat_le.mpr (sum_multiplicities_le_degree (P.map i) s)
   rw [mapD47] at b
   simpa only [v4,mult,Nat.cast_sum] using b
-
 theorem vFull (P:K[X]) (s:Finset F) (ss:(P.map i).roots.toFinset ⊆ s):
     (∑ x∈s,v4 i x P)=(P.natDegree:ℤ):=by
   have b:=congrArg (fun n:ℕ=> (n:ℤ)) (sum_multiplicities_eq_degree (P.map i) s ss)
   rw [mapD47] at b
   simpa only [v4,mult,Nat.cast_sum] using b
-
 namespace Panel
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
-
 theorem wr_zero [CharP F 2] (i:K →+* F):p.wr=0:=by
   by_contra wn
   let s:=((delta S).map i).roots.toFinset ∪ ((loc (off S)).map i).roots.toFinset
@@ -435,9 +378,7 @@ theorem wr_zero [CharP F 2] (i:K →+* F):p.wr=0:=by
   have w:=vSum i p.wr s
   have t:=vSum i f.E s
   omega
-
 end Panel
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -458,15 +399,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 theorem vΔ:v4 i x (delta S)=2*v4 i x f.Δ:=by rw [←f.dd,vpow i x f.dn];norm_num
-
 theorem vR (d:0< v4 i x f.Δ):At4 i x S.R (v4 i x (loc (highPlaneSites S))):=by
   intro rn
   have g:v4 i x (loc (highPlaneSites S))≤1:=by
@@ -487,11 +424,9 @@ theorem vR (d:0< v4 i x f.Δ):At4 i x S.R (v4 i x (loc (highPlaneSites S))):=by
     omega
   have:=vnn i x S.R
   omega
-
 theorem vk:At4 i x f.K0 (v4 i x f.Δ+v4 i x f.q1 - 1):=by
   rw [K0,Q,f.qd]
   exact ((a40 i x _).mul (((a4 i x _).mul (a4 i x _)).mul (a40 i x _))).deriv.weaken (by omega)
-
 theorem vz:
     min (4*v4 i x f.Δ - 2*v4 i x (loc (highPlaneSites S))) (v4 i x f.q1) ≤
       v4 i x f.Z0+v4 i x (loc (off S)):=by
@@ -520,7 +455,6 @@ theorem vz:
     vmul i x (mul_ne_zero f.dn gn) (loc_nonzero _),vmul i x f.dn gn,vpow i x (loc_nonzero _)] at ii
   unfold k at ii
   omega
-
 theorem vb:
     min (v4 i x f.q1+v4 i x f.Z0) (4*v4 i x f.Δ+3*v4 i x (loc (off S))) ≤
       v4 i x (loc (off S))+2*v4 i x f.B:=by
@@ -535,7 +469,6 @@ theorem vb:
   have:=vnn i x f.C0
   omega
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -556,9 +489,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 private theorem v_price {h o d r z b p:ℤ} (hg:0≤ h) (oo:0≤ o) (dd:0≤ d)
     (rr:0≤ r) (ze:0≤ z) (bb:0≤ b) (pp:0≤ p) (s:h+o≤1)
@@ -570,10 +501,8 @@ private theorem v_price {h o d r z b p:ℤ} (hg:0≤ h) (oo:0≤ o) (dd:0≤ d)
   by_cases q:r≤2*d
   · omega
   omega
-
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 theorem vlocal (vn:f.V≠0):2*v4 i x f.q1≤2*v4 i x f.V+v4 i x f.Z0+6*v4 i x (loc (off S)):=by
   have g:=vnn i x (loc (highPlaneSites S))
   have o:=vnn i x (loc (off S))
@@ -603,7 +532,6 @@ theorem vlocal (vn:f.V≠0):2*v4 i x f.q1≤2*v4 i x f.V+v4 i x f.Z0+6*v4 i x (l
         vmul i x (pow_ne_zero _ f.dn) (pow_ne_zero _ (loc_nonzero _)),
         vpow i x f.dn,vpow i x (loc_nonzero _)] at n
     omega
-
 theorem Vlo [IsAlgClosed F] (i:K →+* F) (vn:f.V≠0):
     2*f.q1.natDegree≤2*f.V.natDegree+f.Z0.natDegree+6*(loc (off S)).natDegree:=by
   let s:=(f.q1.map i).roots.toFinset
@@ -615,7 +543,6 @@ theorem Vlo [IsAlgClosed F] (i:K →+* F) (vn:f.V≠0):
   have o:=vSum i (loc (off S)) s
   omega
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -636,9 +563,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 private theorem V_arith {t l v d u T e c z b g q r R k p y h:ℕ}
     (cap:Caps t l v (2*d:ℕ) u T e)
@@ -657,10 +582,8 @@ private theorem V_arith {t l v d u T e c z b g q r R k p y h:ℕ}
     omega
   clear kk
   rcases le_max_iff.mp za with r1|r2 <;> rcases le_max_iff.mp bb with b1|b2 <;> omega
-
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 theorem degV:
     f.V.natDegree≤ max (f.Δ.natDegree+f.C0.natDegree+f.K0.natDegree)
      (cost D+(loc (low D)).natDegree+f.B.natDegree+f.C0.natDegree):=by
@@ -675,7 +598,6 @@ theorem degV:
     refine natDegree_mul_le.trans (Nat.add_le_add ?_ (c.trans (Nat.sub_le _ _)))
     apply natDegree_mul_le.trans
     exact Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add (a.trans (by omega)) le_rfl)) le_rfl
-
 theorem degB:
     (loc (off S)).natDegree+2*f.B.natDegree≤
      max (f.q1.natDegree+f.Z0.natDegree) (2*(delta S).natDegree+3*(loc (off S)).natDegree+f.C0.natDegree):=by
@@ -686,7 +608,6 @@ theorem degB:
   rw [natDegree_mul f.q1n f.zn,natDegree_mul (mul_ne_zero d o) f.cn,natDegree_mul d o,
     natDegree_pow,natDegree_pow] at v
   exact v
-
 theorem Vcost (nz:f.C0.derivative≠0):
     2*f.V.natDegree+f.Z0.natDegree+6*(loc (off S)).natDegree<2*f.q1.natDegree:=by
   have qq:f.Q.natDegree=f.q.natDegree+(loc (low D)).natDegree:=by
@@ -718,7 +639,6 @@ theorem Vcost (nz:f.C0.derivative≠0):
   rw [show 2*(2*f.Δ.natDegree)=4*f.Δ.natDegree by ring] at z b
   exact V_arith ca dc dz (qq.symm.trans (f.deg_Q f.gn)) qr r f.degK0 rd h z v b f.degV
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -739,27 +659,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 theorem Vzero (nz:f.C0.derivative≠0):f.V=0:=by
   by_contra v
   exact not_lt.mpr (f.Vlo (algebraMap K (AlgebraicClosure K)) v) (f.Vcost nz)
-
 theorem KC (nz:f.C0.derivative≠0):
     f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative:=
   (eq_neg_of_add_eq_zero_left (show _+_=0 from f.Vzero nz)).trans (CharTwo.neg_eq _)
-
 theorem Kn (nz:f.C0.derivative≠0):f.K0≠0:=by
   intro z
   have v:=f.KC nz
   rw [z,mul_zero] at v
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero f.γn D.g2_ne_zero) (loc_nonzero _)) f.Bn) nz v.symm
-
 theorem HK (nz:f.C0.derivative≠0):
     C f.γ*f.H=loc (off S)^2*delta S*f.K0:=by
   have eq:delta S*f.C0*f.K0=C f.γ*(D.gj 2*f.Δ*loc (low D)*f.B)*f.C0.derivative:=by
@@ -772,17 +686,14 @@ theorem HK (nz:f.C0.derivative≠0):
   apply mul_right_cancel₀ nz
   unfold H
   linear_combination -loc (off S)^2*hd
-
 theorem BW (nz:f.C0.derivative≠0):f.B*f.W=loc (off S)*f.Z0*f.K0:=by
   have v:=f.price
   rw [f.Vzero nz,mul_zero] at v
   exact (eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp v.symm).resolve_left f.q1n)).trans (CharTwo.neg_eq _)
-
 theorem WZ (nz:f.C0.derivative≠0):
     f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative:=by
   apply mul_right_cancel₀ (f.Kn nz)
   linear_combination f.W*f.KC nz+C f.γ*D.gj 2*loc (low D)*f.C0.derivative*f.BW nz
-
 theorem Pn (nz:f.C0.derivative≠0):f.P≠0:=by
   rw [f.PW]
   apply mul_ne_zero D.g2_ne_zero
@@ -791,7 +702,6 @@ theorem Pn (nz:f.C0.derivative≠0):f.P≠0:=by
   rw [z,mul_zero] at v
   exact mul_ne_zero (mul_ne_zero (loc_nonzero _) f.zn) (f.Kn nz) v.symm
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -812,15 +722,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
     (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (mid:D.gj 1≠0) (qn:q≠0)
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400759+1195*D.n3)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
     (ne:OpSite S κ≠0):Nonempty (Twin S):=by
   obtain ⟨md,mn,_⟩:=locator_structure
@@ -830,7 +738,7 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   have dd:Δ^2=delta S:=de.symm
   have dn:Δ≠0:=by intro z;apply delta_nonzero S;rw [←dd,z,zero_pow (by decide:2≠0)]
   obtain ⟨q1,qd⟩:=delta_qq S q Δ dd q2
-  obtain ⟨C0,cn,ck,cd⟩:=split_Q47 S p q r p2 q2 r2
+  obtain ⟨C0,cn,ck,_,cd⟩:=split_Q47 S p q r p2 q2 r2
   obtain ⟨Z0,zn,za,zd⟩:=split_A47 S q r Δ p0 dd q2 r2
   obtain ⟨B,by0,bz⟩:=split_B47 _ _ _ _ _ _ _ _ _ _ _ dn (loc_nonzero _) dd qd ck za
   obtain ⟨m,mm⟩:=middle_m D
@@ -847,12 +755,10 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
     (loc_split S) mm rfl qd qq bz ff oe
   exact ⟨⟨μ,γ,κ,E,B,p,q,r,m,g,J,Δ,q1,C0,Z0,mn,mg,md,mh,kd,en,oe,q2,p2,r2,
     p0,qn,m0,mm,gg,qq,dd,dn,qd,cn,ck,cd,zn,za,zd,by0,bz,jq,js,jd,hj,cap,slack⟩⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -869,15 +775,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 noncomputable def ph (S:KerD45Syzygy D):=
     polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R
-
 theorem ph_at (S:KerD45Syzygy D) (j:I) (h:2≤ D.k j):
     (ph S).eval (BinaryIRSProfile.domain j) =
        (D.gj 2).eval (BinaryIRSProfile.domain j)*(S.U_eval j)^4:=by
@@ -902,7 +804,6 @@ theorem ph_at (S:KerD45Syzygy D) (j:I) (h:2≤ D.k j):
   simp only [eval_add,eval_mul,eval_pow,←show z=BinaryIRSProfile.domain j from rfl,
     c,b,zero_mul,add_zero,show (2:ℕ)^2=4 from rfl]
   ring
-
 theorem vout (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))) (a:v4 i x (D.gj 2)=0):
     v4 i x (ph S)=0:=by
   obtain ⟨j,eq,k,no⟩:=voffroot i x S u
@@ -912,7 +813,6 @@ theorem vout (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))) (a:v4 i x (D.gj 2)=0
   rw [eq,veval] at hz ⊢
   rw [ph_at S j k,map_mul,map_pow]
   exact mul_ne_zero hz (pow_ne_zero _ ((_root_.map_ne_zero i).mpr no))
-
 theorem vpole (S:KerD45Syzygy D) (fn:ph S≠0) (d:0< v4 i x (delta S))
     (le:v4 i x (D.gj 2)<2*(v4 i x (delta S)-v4 i x S.R)):
     v4 i x (ph S)=v4 i x (D.gj 2)+4*v4 i x S.R:=by
@@ -935,7 +835,6 @@ theorem vpole (S:KerD45Syzygy D) (fn:ph S≠0) (d:0< v4 i x (delta S))
   have b:=bv z
   have t:=(vtri i x fn (mul_ne_zero D.g2_ne_zero (pow_ne_zero 4 r)) z eq).2 (by omega)
   exact t.trans ((min_eq_left (by omega)).trans av)
-
 theorem vparity (S:KerD45Syzygy D) (d:0< v4 i x (delta S)):
     v4 i x (D.gj 2)+v4 i x S.R≠1:=by
   have rn:=(dR_mul i x S d).1
@@ -949,12 +848,10 @@ theorem vparity (S:KerD45Syzygy D) (d:0< v4 i x (delta S)):
     rw [syzygy_derivative S 2,Polynomial.map_mul,eval_mul,z,zero_mul]
   have:=(vtwo i x n).mpr ⟨g,dg⟩
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -971,21 +868,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 theorem v_univ47:Ndom=loc Finset.univ:=rfl
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 noncomputable def tags47 (D:KerD45Data):=Finset.univ.filter
     (fun j=> 2≤ D.k j∧(D.gj 2).eval (BinaryIRSProfile.domain j)=0)
 noncomputable def marked47 (D:KerD45Data):=
     (tags47 D).image (fun j=> i (BinaryIRSProfile.domain j))
-
 theorem marked_card (h:(tags47 D).card≤120000):(marked47 i D).card≤120000:=
   Finset.card_image_le.trans h
-
 theorem marked_site (n:v4 i x Ndom=1) (l:v4 i x (loc (low D))=0)
     (a:1≤ v4 i x (D.gj 2)):x∈marked47 i D:=by
   obtain ⟨j,_,eq⟩:=vloc i x (A:=Finset.univ) (by rw [←v_univ47];omega)
@@ -999,16 +891,13 @@ theorem marked_site (n:v4 i x Ndom=1) (l:v4 i x (loc (low D))=0)
   · have z:=(vroot i x D.g2_ne_zero).mp (by omega)
     rw [eq,veval] at z
     exact i.injective (z.trans (map_zero i).symm)
-
 namespace Panel
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 include p
-
 theorem ph_nz:ph S≠0:=by
   have t:=mul_ne_zero (mul_ne_zero (mul_ne_zero ndomN p.mn) (pow_ne_zero 4 (delta_nonzero S))) (pow_ne_zero 2 f.pn)
   rw [←p.ff] at t
   exact right_ne_zero_of_mul t
-
 theorem vPhi (rel:f.Q^2*f.E=p.m*f.H^2) (hn:f.H≠0):
     2*v4 i x f.H=v4 i x f.E+3*v4 i x Ndom+2*(v4 i x f.B-v4 i x (loc (low D)))-
       (v4 i x (ph S)-4*v4 i x (delta S)):=by
@@ -1024,12 +913,9 @@ theorem vPhi (rel:f.Q^2*f.E=p.m*f.H^2) (hn:f.H≠0):
   rw [vmul i x (mul_ne_zero (loc_nonzero _) (loc_nonzero _)) f.bn,vmul i x (loc_nonzero _) (loc_nonzero _)] at c
   have d:=vsplit i x S
   omega
-
 end Panel
-
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-
 theorem vdiff (hn:f.H≠0):
     v4 i x (delta S)+2*(v4 i x (loc (off S))+v4 i x (loc (low D)))+
     v4 i x (D.gj 2)+(v4 i x f.B-v4 i x (loc (low D)))-1≤v4 i x f.H:=by
@@ -1038,7 +924,6 @@ theorem vdiff (hn:f.H≠0):
   have h:=(a.mul b.deriv) hn
   change _≤v4 i x f.H at h
   omega
-
 theorem vh:
     v4 i x (delta S)+2*v4 i x (loc (off S))-2*v4 i x (loc (low D)) ≤
       2*(v4 i x f.B-v4 i x (loc (low D))):=by
@@ -1046,14 +931,11 @@ theorem vh:
   rw [vmul i x (delta_nonzero _) (pow_ne_zero _ (loc_nonzero _)),
     vpow i x (loc_nonzero _),vpow i x f.bn] at h
   omega
-
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -1070,16 +952,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 namespace Panel
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 include p
-
 theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
     (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2):
     ∃ b r y:ℤ,Site (v4 i x (delta S)) b (v4 i x f.E) (v4 i x Ndom)
@@ -1112,7 +990,6 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
   · split <;> omega
   · intro n l a
     rw [if_pos (marked_site i x n l a)]
-
 theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:(tags47 D).card≤120000):
     False:=by
   obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i)
@@ -1138,9 +1015,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:(tags47 D).card
     omega
   · have less:(marked47 i D).card≤(tags47 D).card:=Finset.card_image_le
     exact less.trans small
-
 end Panel
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -1161,13 +1036,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
 section
-
 theorem kc_num {d z n g u l a k b q cd s e j:ℤ}
     (d0:0≤ d) (n0:0≤ n) (n1:n≤1) (g0:0≤ g) (u0:0≤ u) (l0:0≤ l)
     (n2:n=l+u+g) (a0:0≤ a) (e0:0≤ e) (cd0:0≤ cd)
@@ -1185,7 +1057,6 @@ theorem kc_num {d z n g u l a k b q cd s e j:ℤ}
     · exact Or.inr (Or.inr (Or.inr (mark v.1 v.2.1 v.2.2)))
     · omega
   rcases step with v|v|v|v <;> rcases pell with h|h <;> omega
-
 private theorem kg_num {t l v D u T e a h w z c r:ℤ}
     (cap:Caps t l v D u T e)
     (_ad:a≤ t)
@@ -1197,10 +1068,8 @@ private theorem kg_num {t l v D u T e a h w z c r:ℤ}
     (wz:2*w+D+2*c=2*(a+l+u+z+r)):False:=by
   rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
   omega
-
 variable {S:KerD45Syzygy D} (f:Twin S)
 include f
-
 theorem Hhigh:1048576≤ f.H.natDegree:=by
   have b:Ndom*f.J^2=C f.μ*D.gj 2*f.E-f.H^2:=by rw [f.Hsq,add_sub_cancel_left]
   have v:=natDegree_sub_le (C f.μ*D.gj 2*f.E) (f.H^2)
@@ -1211,7 +1080,6 @@ theorem Hhigh:1048576≤ f.H.natDegree:=by
   rcases c with ⟨_,_,_,_,_,_,_,_,_,_⟩
   have a:=(degABC D).1
   omega
-
 theorem smallW:2*f.W.natDegree≤cost D+2*(loc (low D)).natDegree+f.E.natDegree:=by
   have eq:f.W^2=C f.μ*(f.m*f.E).derivative:=by
     apply mul_left_cancel₀ (pow_ne_zero 2 D.g2_ne_zero)
@@ -1224,7 +1092,6 @@ theorem smallW:2*f.W.natDegree≤cost D+2*(loc (low D)).natDegree+f.E.natDegree:
   have a:=prodD47 f.m f.E
   have m:=f.deg_m
   omega
-
 theorem endDeg (nz:f.C0.derivative≠0)
     (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
     (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative)
@@ -1268,7 +1135,6 @@ end
 section
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
 include f
-
 theorem ve_bound [CharP F 2]:
     2*v4 i x (D.gj 2)-2+v4 i x Ndom-4*(v4 i x Ndom-v4 i x (loc (off S))-v4 i x (loc (low D))) ≤
       v4 i x f.E:=by
@@ -1289,7 +1155,6 @@ theorem ve_bound [CharP F 2]:
   rw [vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at b
   have locs:=vsplit i x S
   omega
-
 theorem k_pell (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0):
     4*v4 i x f.Δ+4*v4 i x (loc (off S))≤v4 i x (D.gj 2)+v4 i x f.E ∨
     v4 i x (D.gj 2)+v4 i x f.E=v4 i x Ndom+2*v4 i x f.J:=by
@@ -1312,7 +1177,6 @@ theorem k_pell (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0):
   · omega
   · have:=t.2 (by omega)
     omega
-
 theorem kprice (nz:f.C0.derivative≠0)
     (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative):
     v4 i x f.Δ+v4 i x f.K0≤v4 i x (D.gj 2)+v4 i x (loc (low D))+v4 i x f.B+
@@ -1328,7 +1192,6 @@ theorem kprice (nz:f.C0.derivative≠0)
     vmul i x f.γn D.g2_ne_zero,vconst] at h
   have c:=vnn i x f.C0
   omega
-
 theorem zb_cost:
     min (v4 i x (loc (off S))+2*v4 i x f.B) (4*v4 i x f.Δ+3*v4 i x (loc (off S))) ≤
       v4 i x f.q1+v4 i x f.Z0:=by
@@ -1344,7 +1207,6 @@ theorem zb_cost:
     vpow i x od,f.vΔ] at v
   have c:=vnn i x f.C0
   omega
-
 theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
     (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
     (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative):

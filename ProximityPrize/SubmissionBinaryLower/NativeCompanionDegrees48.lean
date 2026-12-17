@@ -1,23 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaCompanionPlaces6407
-
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 850000
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 private theorem map_ne48 (v:K[X]) (vn:v≠0):planeMap v≠0:=
   fun z=> vn ((IsFractionRing.injective K[X] E) (by simpa using z))
-
-/-- The two sources are scalar multiples. Eliminate their common degree to
-obtain a linear identity involving both successive signed degrees. -/
 theorem source_balance48 (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (bn:D.gj 1≠0) (hp:A.P=0):
@@ -42,6 +35,4 @@ theorem source_balance48 (A:NativeAlphaData s p q R T)
     spatialDegree_mul (pow_ne_zero 4 cn) yn,spatialDegree_pow B.next_ne,
     spatialDegree_pow cn,spatialDegree_algebraMap,natDegree_C] at sec
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-

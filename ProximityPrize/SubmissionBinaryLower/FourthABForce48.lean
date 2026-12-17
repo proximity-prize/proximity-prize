@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthABOdd48
 import ProximityPrize.SubmissionBinaryLower.FourthABPole48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -18,22 +17,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 open B6407Prefix.Sphere47
-
 theorem clear_high (tp:TInput47 D t):
     IsCoprime t (loc (nativeHighSites D)):=
   loc_coprime t _ (fun i hi=>tp.clear i (Finset.mem_filter.mp hi).2)
-
 theorem clear_peak (a:K[X]) (cp:IsCoprime a (loc (nativeHighSites D))):
     IsCoprime a (loc (peaks D)):=by
   apply cp.of_isCoprime_of_dvd_right
@@ -43,7 +37,6 @@ theorem clear_peak (a:K[X]) (cp:IsCoprime a (loc (nativeHighSites D))):
   rw [pow_one]
   exact loc_factor i _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,le_trans (by decide:2≤3)
     (Finset.mem_filter.mp hi).2⟩)
-
 theorem site_low (f:Twin s) (fc:f.C0.derivative=0):
     op (D.gj 2) f.κ (Ndom*(D.gj 1*mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)
       +D.gj 0*base (D.gj 2) (D.gj 1) (D.gj 0))) =
@@ -56,7 +49,6 @@ theorem site_low (f:Twin s) (fc:f.C0.derivative=0):
   rw [f.oe]
   unfold cap
   ring
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

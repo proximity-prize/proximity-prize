@@ -4,16 +4,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4000
-
 private theorem cost_zero (H b L h z t : ℤ)
     (hH : 16 ≤ H) (hz : 0 ≤ z) (hd : H ∣ z) (hb : H*b = 4*(z+t))
     (hL : -H ≤ L) (hL0 : b%2 = 0 → 0 ≤ L)
@@ -49,7 +46,6 @@ private theorem cost_zero (H b L h z t : ℤ)
   · have : H ≤ 4*t := by nlinarith only [htu,hn,hH]
     left
     omega
-
 private theorem cost_main (H b L h t : ℤ)
     (hH : 16 ≤ H) (hb : H*b = 4*t)
     (hL0 : b%2 = 0 → 0 ≤ L) (hh4 : 4 ∣ b → -1 ≤ h)
@@ -65,7 +61,6 @@ private theorem cost_main (H b L h t : ℤ)
       mul_nonneg (by omega) (hh1 (by decide) (by decide))⟩))
   · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only [hb],hL0 (by decide)⟩)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr (by nlinarith only [hH,hb,hb']))))
-
 private theorem cost_charge (H G c : ℤ) (hh : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : G = H ∨ 2*H ≤ G)
     (h2 : 2*H ≤ G → 2*G ≤ 3*c) :
@@ -83,7 +78,6 @@ private theorem cost_charge (H G c : ℤ) (hh : 16 ≤ H) (hd : H ∣ G)
     norm_num at hc
     exact Or.inl ⟨by rw [hs,← h,mul_comm],hc⟩
   exact Or.inr ⟨by nlinarith only [hh,hs,h], h2 hh'⟩
-
 theorem local_wall1_I_6435 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -201,27 +195,21 @@ theorem local_wall1_I_6435 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     omega
   unfold cost6435 at hcost
   linarith only [hcost,hz]
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4000
-
 def Wall1PoleRow6435 (degR zDen degK degU degY nLow nThree : ℚ) : Prop :=
   4*(111*524288 - 57*degR + 66*zDen - 52*degK - 95*degU - 260*nLow + 260*nThree) + 127*degY ≤ 0
-
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -229,21 +217,18 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 private lemma nzK (f : K[X]) (h : f ≠ 0) : planeMap f ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem native_terminal_wall1_pole_global_6435
     (data : A.TerminalData B r) (p0 : s.P0 ≠ 0) (bn : D.gj 1 ≠ 0) (qn : q ≠ 0)
     (p2 : p ^ 2 = (D.gj 2 * D.gj 0).derivative)
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475595)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -440,8 +425,6 @@ theorem native_terminal_wall1_pole_global_6435
   unfold Wall1PoleRow6435
   push_cast
   linarith only [hQ]
-
 end GlobalBridge
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

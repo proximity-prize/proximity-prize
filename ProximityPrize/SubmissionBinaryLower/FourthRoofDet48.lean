@@ -1,28 +1,21 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
 open B6407TerminalResultant B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6400
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem mn:planeMap Ndom≠0:=nz _ (fun e=> by
   have d:=locator_degree
   rw [e,natDegree_zero] at d
   omega)
-
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 theorem native_wronskian_sum_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
     {p q r:K[X]} (det_ne:p^2+q*r≠0)
@@ -67,7 +60,6 @@ theorem native_wronskian_sum_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H
       rw [←max_add_add_right] at le
       exact le.trans (max_le h k)
   exact sumBound
-
 theorem native_wronskian_quotient_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
     {p q r:K[X]} (nonzero:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -83,5 +75,4 @@ theorem native_wronskian_quotient_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:�
   have w:(2:ℤ)*wY+2=2097152:=by decide
   push_cast
   linarith only [cap,w]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -40,7 +40,7 @@ def bonus (r:ℕ):=17766125*(r-25)
 
 theorem rate_cap (d:Deck L) (r k n:ℕ) (rate:Rate d n r) (cap:45+31*(if k≤1 then 1 else 0)≤ r)
     (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5):
-    d.cost+bump r k+3104700318*(if k=0 then 1 else 0)+1214000000*(if k=1 then 1 else 0)≤
+    d.cost+bump r k+3104700318*(if k=0 then 1 else 0)+1414000000*(if k=1 then 1 else 0)≤
       9425^2*r+3997485086+3426426789*(if 3≤ k then 1 else 0):=by
   have a:(n=0)↔k=0:=by omega
   have b:(n=1∨n=2)↔k=1:=by omega
@@ -67,12 +67,38 @@ theorem earn_cap (r d c k n:ℕ) (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5)
   simp only [z,ite_false] at *
   split_ifs at *<;> omega
 
+open Exception47 in
+theorem Shift.strong51 [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B n:ℕ)
+    (a:At (shiftBi x y p) (shiftBi x y q) 1 n)
+    (cap:76≤(resultant p q 5 4).rootMultiplicity x):
+    ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x) 1≤
+      9425^2*(resultant p q 5 4).rootMultiplicity x+4357525136 ∧
+      ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
+        (q.eval P).rootMultiplicity x≤ B→
+        d.reward (taylor x P)=9425*(q.eval P).rootMultiplicity x+(if P.eval x=y then 57256 else 0) ∧
+        d.count (taylor x P)+(if P.eval x=y then 2 else 0)≤(q.eval P).rootMultiplicity x+4:=by
+  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
+  have core:g.Core n:=⟨by rw [gf];exact a.fp,by rw [gh];exact a.fq,by rw [gf,gh];exact a.ex,a.cap⟩
+  obtain ⟨d,v,f⟩:=Curve.ink51 core a.shape hp B an rn
+  obtain ⟨b,c,_,_,m⟩:=translate d y
+  refine ⟨b,?_,?_⟩
+  · rw [c,←h]
+    norm_num [bump]
+    omega
+  intro P qn e z
+  obtain ⟨t,r,u⟩:=Shift.shift_sol g gf gh P qn e z
+  have y0:t.P.eval 0=0↔P.eval x=y:=by simp [r,taylor_apply,eval_comp,sub_eq_zero]
+  have z':=f t
+  rw [if_congr y0 rfl rfl,if_congr y0 rfl rfl] at z'
+  rw [(m _).1,(m _).2,←r,←u]
+  exact z'
+
 theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k n:ℕ)
     (a:At (shiftBi x y p) (shiftBi x y q) k n) (low:k≤3)
     (cap:45+31*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x)
     (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y):
     ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x) k+
-      3104700318*(if k=0 then 1 else 0)+1214000000*(if k=1 then 1 else 0)≤
+      3104700318*(if k=0 then 1 else 0)+1414000000*(if k=1 then 1 else 0)≤
       9425^2*(resultant p q 5 4).rootMultiplicity x+3997485086+3426426789*(if 3≤ k then 1 else 0) ∧
       (k=2→ [y]∈d.keys∧d.wt [y]=70531) ∧
       ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→

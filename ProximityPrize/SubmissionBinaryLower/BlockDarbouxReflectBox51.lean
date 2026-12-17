@@ -11,37 +11,28 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 section
-
 omit [CharP K 2] in
 theorem xin:(φ (X:K[X]))≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr X_ne_zero
-
 def recP (K:Type) [Field K]:K[X]→+*FractionRing K[X]:=
   eval₂RingHom ((algebraMap K[X] _).comp C) ((algebraMap K[X] _) X)⁻¹
-
 omit [CharP K 2] in
 theorem invRefl (p:K[X]) {n:ℕ} (pc:p.natDegree≤ n):
     φ (reflect n p)=ξ^n*recP K p:=by
@@ -61,31 +52,24 @@ theorem recInj:Function.Injective (recP K):=by
   rw [map_sub,eq,sub_self,mul_zero] at f
   exact sub_eq_zero.mp (reflect_eq_zero_iff.mp
     (IsFractionRing.injective K[X] E (f.trans (map_zero φ).symm)))
-
 def rev (K:Type) [Field K]:FractionRing K[X]→+*FractionRing K[X]:=
   IsFractionRing.lift (g:=recP K) recInj
-
 omit [CharP K 2] in
 theorem revMap (p:K[X]):rev K (φ p)=recP K p:=
   IsFractionRing.lift_algebraMap (K:=FractionRing K[X]) (g:=recP K) recInj p
-
 omit [CharP K 2] in
 theorem revC (x:K):rev K (φ (C x))=φ (C x):=by
   rw [revMap,recP,coe_eval₂RingHom,eval₂_C];rfl
-
 omit [CharP K 2] in
 theorem revX:rev K ξ=ξ⁻¹:=by
   rw [revMap,recP,coe_eval₂RingHom,eval₂_X]
-
 end
 section
 local notation "ρ" => rev K
-
 include N in
 theorem dx:d.d1 ξ=1∧d.d2 ξ=0:=by
   rw [N.map1,N.map2,hasseDeriv_one,derivative_X,hasseDeriv_X 2 (by decide),map_zero,map_one]
   trivial
-
 include N in
 theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2∧d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
   obtain ⟨a,b⟩:=dx N
@@ -103,7 +87,6 @@ theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2∧d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
   refine ⟨e,mul_left_cancel₀ n ?_⟩
   rw [pow_succ',←mul_assoc,mul_inv_cancel₀ n,one_mul]
   exact (add_eq_zero_iff_eq_neg.mp g).trans (CharTwo.neg_eq _)
-
 include N in
 theorem revPoly (p:K[X]):
     d.d1 (ρ (φ p))=(ξ⁻¹)^2*ρ (d.d1 (φ p)) ∧
@@ -122,7 +105,6 @@ theorem revPoly (p:K[X]):
       obtain ⟨l,r⟩:=invdx N
       simp only [map_mul,map_add,revX,d.m1,d.m2,l,r,h.1,h.2,u,v,map_one,map_zero]
       constructor <;> ring
-
 end
 section
 local notation "ρ" => rev K
@@ -157,7 +139,6 @@ theorem euler (n:ℕ) (y:E):
    rw [d.m1,(revRat N y).1,mul_add,←mul_assoc ξ (d.d1 (ξ^n)),b]
    field_simp
    <;> ring
-
 include N in
 theorem euler2 (n:ℕ) (y:E) (dy:d.d1 y=0):
     ξ^2*d.d2 (ξ^(2*n)*ρ y)=
@@ -170,7 +151,6 @@ theorem euler2 (n:ℕ) (y:E) (dy:d.d1 y=0):
      mul_zero,add_zero]
    field_simp
    <;> linear_combination ξ^2*ρ y*congrArg (fun z=>z^2) b
-
 end
 end Mirror51
 end Sections51
@@ -187,31 +167,24 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 def revTag (w:ℕ) (y:E):=ξ^w*ρ y
-
 omit [CharP K 2] in
 theorem revChart {w t:ℕ} (p:BiPoly K) (y:E) (cap:WeightedCap w t p):
     V(revTag w y) (infinityChart w t p)=ξ^t*ρ (V(y) p):=by
@@ -228,7 +201,6 @@ theorem revChart {w t:ℕ} (p:BiPoly K) (y:E) (cap:WeightedCap w t p):
    rw [invRefl _ (by omega),map_mul,map_pow,revMap,revTag,mul_pow,←pow_mul,
        show ξ^t=ξ^(t-i*w)*ξ^(w*i) by rw [←pow_add,mul_comm w,Nat.sub_add_cancel (by omega)]]
    ring
-
 structure View (w t:ℕ) (h f h' f':BiPoly K):Prop where
   pos:2≤ t
   even:Even (t+w)
@@ -240,7 +212,6 @@ structure View (w t:ℕ) (h f h' f':BiPoly K):Prop where
   pl':Plane51 h' f'
 namespace View
 variable {w t:ℕ} {h' f':BiPoly K} (v:View w t h f h' f')
-
 include v in
 theorem hEq (y:E):V(revTag w y) h'=ξ^t*ρ (V(y) h):=by
    rw [v.he,revChart h y v.hc]
@@ -254,11 +225,8 @@ theorem fEq (y:E):ξ*V(revTag w y) f'=
      rw [←pow_add,show ξ^(t+w)=ξ^(t+w-1)*ξ by rw [←pow_succ,Nat.sub_add_cancel (by have:=v.pos;omega)],
        mul_assoc,mul_inv_cancel₀ n,mul_one]]
 end View
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -272,32 +240,25 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 namespace View
 variable {w t:ℕ} {h' f':BiPoly K} (v:View w t h f h' f')
-
 include N v in
 theorem dir (y:E) (dy:V(y) f=V(y) h*d.d1 y):
     V(revTag w y) f'=V(revTag w y) h'*d.d1 (revTag w y):=by
@@ -305,7 +266,6 @@ theorem dir (y:E) (dy:V(y) f=V(y) h*d.d1 y):
    rw [v.fEq,dy,map_mul,mul_left_comm ξ (V(revTag w y) h'),v.hEq]
    unfold revTag
    rw [euler N];ring
-
 include N v in
 theorem dh (y:E):
     ξ*V(revTag w y) (dXBi h')=
@@ -326,20 +286,15 @@ theorem rVal (y:E):
    unfold revTag
    rw [pow_add]
    linear_combination ξ^t*ξ^w*(w:E)*ρ y*ρ (V(y) h)*CharTwo.two_eq_zero (R:=E)
-
 include N in
 theorem hess (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y):
     value51 h f d y=d.d2 ((V(y) h)^2*V(y) (R51 h f)):=by
    have b:=(chain N y h).1
    rw [p.hy,map_zero,mul_zero,add_zero] at b
    rw [evSecond N p y dy,d.m2,d.sq1,d.sq2,b,zero_mul,add_zero]
-
 end View
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -353,35 +308,27 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 def shaft (w t:ℕ) (h:BiPoly K):=
   (C (C (((3*t+w)/2:ℕ):K))*h)^2
-
 namespace View
 variable {w t:ℕ} {h' f':BiPoly K} (v:View w t h f h' f')
-
 include N v in
 theorem vVal (y:E) (dy:V(y) f=V(y) h*d.d1 y):
     ξ^2*value51 h' f' d (revTag w y)+
@@ -413,11 +360,8 @@ theorem vVal (y:E) (dy:V(y) f=V(y) h*d.d1 y):
    change _=ξ^(3*t+w)*(ξ⁻¹)^2*ρ (d.d2 a)
    linear_combination ξ^(3*t+w)*(k:E)^2*ρ a*CharTwo.two_eq_zero (R:=E)
 end View
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -431,28 +375,22 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 open Move51
 structure Span (q:Layout) (w H b z δ:ℕ):Prop where
@@ -464,13 +402,11 @@ structure Span (q:Layout) (w H b z δ:ℕ):Prop where
   wv:q.W=q.ws+3*(H+4*z)-2
   bw:b≤ w
   even:Even (H+δ+w)
-
 def jWt (w H δ:ℕ):=3*(H+δ)+w-2
 def kWt (w H δ:ℕ):=H+δ+w
 def full (q:Layout) (z δ:ℕ):=2*q.L+12*q.D+10*δ-2*q.M*z
 def bill (q:Layout) (w H z δ:ℕ) (j:Fin 4) (k:Fin 2):=
    full q z δ-j.val*jWt w H δ-k.val*kWt w H δ
-
 namespace Span
 variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
@@ -489,7 +425,6 @@ theorem allowance (j:Fin 4) (k:Fin 2):
    have extra:=Nat.mul_le_mul_right δ (show 3*j.val+k.val≤10 by omega)
    zify [d,e,m₀,m₁] at p extra ⊢
    nlinarith only [p,extra,Int.natCast_nonneg (j.val*z),Int.natCast_nonneg (k.val*z)]
-
 include a in
 theorem caps (j:Fin 4) (k:Fin 2):
    bill q w H z δ j k+j.val*jWt w H δ+k.val*kWt w H δ=full q z δ ∧
@@ -507,11 +442,8 @@ theorem caps (j:Fin 4) (k:Fin 2):
    rw [Nat.even_iff] at ei ek ez ⊢
    omega
 end Span
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -525,28 +457,22 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 open Move51
 omit [CharP K 2] in
@@ -557,7 +483,6 @@ theorem turnLinear (w t:ℕ): ∃F:BiPoly K→ₗ[K] BiPoly K,∀a,F a=infinityC
    · intro c a;rw [RingHom.id_apply,Move51.mulScalar,Move51.mulScalar]
      apply Polynomial.ext;intro i
      rw [infinity_coeff,coeff_C_mul,coeff_C_mul,infinity_coeff,reflect_C_mul]
-
 theorem oddCoeff {R:Type} [CommRing R] [CharP R 2] (a:R[X]) (da:a.derivative=0) (i:ℕ)
     (e:i%2=1):a.coeff i=0:=by
    have h:=congrArg (·.coeff (i-1)) da
@@ -571,7 +496,6 @@ theorem evenFlat {R:Type} [CommRing R] [CharP R 2] (a:R[X])
    rcases (show i.succ%2=0∨i.succ%2=1 by omega) with u|u
    · rw [u,Nat.cast_zero,mul_zero]
    rw [odd _ u,zero_mul]
-
 theorem revFlat {w t:ℕ} (a:BiPoly K) (da:dXBi a=0) (ad:a.derivative=0)
     (te:Even t):
     dXBi (infinityChart w t a)=0∧(infinityChart w t a).derivative=0:=by
@@ -594,11 +518,8 @@ theorem revFlat {w t:ℕ} (a:BiPoly K) (da:dXBi a=0) (ad:a.derivative=0)
    rcases le_or_gt j (t-i*w) with u|u
    · rw [revAt_le u];omega
    rw [revAt_eq_self_of_lt u];omega
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -612,28 +533,22 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 open Move51
 omit [CharP K 2] in
@@ -646,7 +561,6 @@ theorem capAdd {w t:ℕ} (a:WeightedCap w t A) (b:WeightedCap w t B):
    by_cases f:B.coeff i=0
    · rw [f,add_zero];exact a i e
    have:=a i e;have:=b i f;have:=natDegree_add_le (A.coeff i) (B.coeff i);omega
-
 omit [CharP K 2] in
 theorem capSum {w t:ℕ} {I:Type} (s:Finset I) (P:I→ BiPoly K) (h:∀i∈s,WeightedCap w t (P i)):
     WeightedCap w t (∑i∈s,P i):=by
@@ -656,7 +570,6 @@ theorem capSum {w t:ℕ} {I:Type} (s:Finset I) (P:I→ BiPoly K) (h:∀i∈s,Wei
     rw [Finset.sum_insert hi]
     exact capAdd (h i (Finset.mem_insert_self _ _))
       (ih fun l hl=>h l (Finset.mem_insert_of_mem hl))
-
 omit [CharP K 2] in
 theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree≤ w) (rd:r.natDegree≤ b)
     (bw:b≤ w) (nm:n≤ m)
@@ -684,7 +597,6 @@ theorem capTurn {w t b P n m:ℕ} {r μ:K[X]} (md:μ.natDegree≤ w) (rd:r.natDe
    have wm:=Nat.mul_le_mul_left (2*l-i) md
    zify [li,lm,bw] at a c h wr wm limit ⊢
    linear_combination a+c+h+wr+wm+limit
-
 namespace Span
 variable {q:Layout} {w H b z δ:ℕ} (a:Span q w H b z δ)
 include a in
@@ -706,11 +618,8 @@ theorem cap (j:Fin 4) (k:Fin 2) (u:q.space K) {r μ:K[X]}
    rw [mul_assoc 2]
    omega
 end Span
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -724,39 +633,30 @@ set_option maxHeartbeats 320000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 open FifthJet
 namespace Sections51
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
-
 open Jet51
 variable {h f A B g Γ R:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-
 open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-
 namespace Mirror51
 open B6407Prefix Grove
 local notation (priority := high) "X" => Polynomial.X
 local notation "ξ" => (φ (X:K[X]))
-
 local notation "ρ" => rev K
 open Move51
 def core (q:Layout) (w H z δ:ℕ) (r m:K[X]):Box K (q.space K):=
    fun j k=>(turnLinear w (bill q w H z δ j k)).choose.comp (q.pol r m j k)
-
 def amplify (F:Box K M):Box K M:=
    fun j k=>scale ((C (X^j.val))^2) (F j k)
-
 def upper (q:Layout) (w H z δ:ℕ) (r m:K[X]) (h f:BiPoly K):Box K (q.space K):=
    amplify (tilt (core q w H z δ r m) (shaft w (H+δ) h) (R51 h f))
-
 variable {q:Layout} {w H b z δ:ℕ}
 theorem Span.pure [IsAlgClosed K] (a:Span q w H b z δ) (r m:K[X]) (h f:BiPoly K):
     smooth (upper q w H z δ r m h f):=by
@@ -776,18 +676,14 @@ theorem amplify_val (F:Box K M) (u:M) (y R z:E) (i:Fin 3):
    rw [vals,vals]
    simp only [e]
    fin_cases i <;> simp<;> ring
-
 theorem Span.read (a:Span q w H b z δ) {r m:K[X]} (md:m.natDegree≤ w) (rd:r.natDegree≤ b)
     (u:q.space K) (j:Fin 4) (k:Fin 2) (y:E):
     V(revTag w y) (core q w H z δ r m j k u)=
       ξ^(bill q w H z δ j k)*ρ (V(y) (q.pol r m j k u)):=by
    rw [core,LinearMap.comp_apply,(turnLinear w (bill q w H z δ j k)).choose_spec]
    exact revChart _ _ (a.cap j k u md rd)
-
 end Mirror51
-
 end Sections51
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end

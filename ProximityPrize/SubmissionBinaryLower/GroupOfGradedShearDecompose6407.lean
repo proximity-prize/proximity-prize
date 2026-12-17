@@ -19,19 +19,15 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
-
 section General
 variable {R F : Type*} [CommRing R] [IsDomain R] [IsGCDMonoid R] [Field F] [CharP F 2] [Algebra R F] [IsFractionRing R F]
-
 theorem shift_piece {P : PP R} (r : F) (e T : ℕ) (le : e≤ T)
     (support : ∀ k j,k+j> T → (P.coeff k).coeff j=0) :
     shift r (baseChange (F:=F) (piece e P))=piece e (shift r (baseChange (F:=F) P)) := by
@@ -44,7 +40,6 @@ theorem shift_piece {P : PP R} (r : F) (e T : ℕ) (le : e≤ T)
     rw [piece_homogeneous_eq (homogeneous_shift (homogeneous_baseChange (piece_homogeneous d P)) r),
       if_neg (Ne.symm ne)]
   · exact fun hn => False.elim (hn (Finset.mem_range.mpr (by omega)))
-
 theorem sheared_piece_cap {P : PP R} (r : F) (J e T : ℕ) (le : e≤ T)
     (support : ∀ k j,k+j> T → (P.coeff k).coeff j=0)
     (cap : ∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J) :
@@ -55,14 +50,11 @@ theorem sheared_piece_cap {P : PP R} (r : F) (J e T : ℕ) (le : e≤ T)
   intro j hj
   rw [piece_coeff,coeff_eq_zero_of_natDegree_lt ((cap k).trans_lt hj)]
   simp
-
 end General
-
 section Native
 variable {K : Type*} [Field K] [CharP K 2]
 local notation "CP" => ContactPoly (Polynomial K)
 local notation "R" => Polynomial (Polynomial K)
-
 theorem piece_mixed (q : ℕ) (P : CP) (d : ℕ) : mixed q (piece d P)≤ mixed q P := by
   apply (mixed_le_iff _ _ _).mpr
   intro k j i ne
@@ -71,9 +63,6 @@ theorem piece_mixed (q : ℕ) (P : CP) (d : ℕ) : mixed q (piece d P)≤ mixed 
   split_ifs at ne ⊢ with h
   · exact (mixed_le_iff _ _ _).mp le_rfl k j i ne
   · simp at ne
-
-/-- A nonzero homogeneous part of a sheared invariant factors into the
-specified power of the line and an invariant of the smaller native bounds. -/
 theorem graded_piece_quotient {a : R} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     {P : CP} (d J w W s q T : ℕ) (hw : 1≤ w) (H : Homogeneous d P)
     (ne : P≠0) (inv : contactDeriv P=0) (wt : wdeg w P≤ W) (sl : P.natDegree≤ s) (md : mixed q P≤ T)
@@ -133,15 +122,12 @@ theorem graded_piece_quotient {a : R} (an : a≠0) (ab : (line a a.derivative).I
     rw [e,contactDeriv_mul,LI,zero_mul,zero_add] at inv
     exact (mul_eq_zero.mp inv).resolve_left Ln'
   exact ⟨Q,hQ,qi,by omega,by omega,by omega,by omega,by omega,by omega,e⟩
-
 end Native
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -149,7 +135,6 @@ set_option maxHeartbeats 2000000
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
 variable {K : Type*} [Field K] [CharP K 2]
-
 theorem weighted_support (w W : ℕ) (hw : 1< w) {P : CP K} (wt : wdeg w P≤ W) :
     ∀ k j,k+j> W → (P.coeff k).coeff j=0 := by
   intro k j gt
@@ -161,7 +146,6 @@ theorem weighted_support (w W : ℕ) (hw : 1< w) {P : CP K} (wt : wdeg w P≤ W)
   have h1 := Nat.mul_le_mul_left k (show 1≤ w-1 by omega)
   have h2 := Nat.mul_le_mul_left j (show 1≤ w by omega)
   omega
-
 theorem graded_decomposition {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w) {P : CP K} (inv : contactDeriv P=0)
     (wt : wdeg w P≤ W) (sl : P.natDegree≤ s) (md : mixed q P≤ T)
@@ -211,14 +195,11 @@ theorem graded_decomposition {a : R K} (an : a≠0) (ab : (line a a.derivative).
   apply Finset.sum_congr rfl
   intro d hd
   exact (props d (Nat.lt_succ_iff.mp (Finset.mem_range.mp hd))).2.2.2.2.2.2.symm
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GateOrdinary
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor
@@ -234,16 +215,12 @@ set_option maxRecDepth 5600
 set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 noncomputable def count (k : I→ℕ) (j : ℕ) : ℕ :=
   (Finset.univ.filter fun i => k i=j).card
-
 def DeterminantGate {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   3*f.WF-8*wY+1<2*(∑ i : I,KerD45Data.detOrd (f.k i))
-
 def FourthGate {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   7*f.WF+2097152+8<8*(count f.k 2+2*count f.k 3)+23*wY
-
 theorem sum_by_k {I₀ : Type*} [DecidableEq I₀] (s : Finset I₀) (k : I₀→ℕ)
     (cap : ∀ i,k i≤3) (p : ℕ→ℕ) :
     (∑ i∈s,p (k i))=
@@ -256,14 +233,12 @@ theorem sum_by_k {I₀ : Type*} [DecidableEq I₀] (s : Finset I₀) (k : I₀�
     rcases vv with h|h|h|h <;> simp [h]
   simp only [split,Finset.sum_add_distrib]
   simp [Finset.sum_ite,nsmul_eq_mul]
-
 private theorem filter_card {J₀ : Type*} (s : Finset J₀) (p q : J₀→ Prop)
     [DecidablePred p] [DecidablePred q] (h : ∀ i,p i↔q i) :
     (s.filter p).card=(s.filter q).card := by
   apply congrArg Finset.card
   ext i
   simp only [Finset.mem_filter,h i]
-
 theorem same_counts {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (kcap : ∀ i,f.k i≤3) :
     d.D.n0=count f.k 0 ∧ d.D.n1=count f.k 1 ∧ d.D.n2=count f.k 2 ∧ d.D.n3=count f.k 3 := by
@@ -272,7 +247,6 @@ theorem same_counts {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
   refine ⟨filter_card _ _ _ (fun i => by rw [fx i]),
     filter_card _ _ _ (fun i => by rw [fx i]),filter_card _ _ _ (fun i => by rw [fx i]),
     filter_card _ _ _ (fun i => by rw [fx i]; have h := kcap i; omega)⟩
-
 theorem forced_a3 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (kcap : ∀ i,f.k i≤3) :
     d.D.a3=d.D.n3 := by
@@ -282,7 +256,6 @@ theorem forced_a3 {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
   ext i
   simp only [Finset.mem_filter,Finset.mem_univ,true_and]
   exact ⟨And.right,fun h => ⟨d.forcedFits i (by have e := cap i; omega),h⟩⟩
-
 theorem fit_counts_sum {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (kcap : ∀ i,f.k i≤3)
     (m : ℕ→ℕ) :
@@ -304,7 +277,6 @@ theorem fit_counts_sum {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     unfold KerD45Data.a2
     exact filter_card _ _ _ (fun _ => Iff.rfl)
   rw [e,sum_by_k d.D.Az d.D.k cap m,eq0,eq1,eq2,eq3,z3]
-
 theorem determinant_sum (k : I→ℕ) (cap : ∀ i,k i≤3) :
     (∑ i : I,KerD45Data.detOrd (k i))=count k 2*2+count k 3*5 := by
   have h := sum_by_k (Finset.univ : Finset I) k cap KerD45Data.detOrd
@@ -313,14 +285,11 @@ theorem determinant_sum (k : I→ℕ) (cap : ∀ i,k i≤3) :
   have e2 : KerD45Data.detOrd 2=2 := by decide
   have e3 : KerD45Data.detOrd 3=5 := by decide
   simpa only [count,e0,e1,e2,e3,Nat.mul_zero,Nat.zero_add] using h
-
 end ProximityPrize.SubmissionBinaryLower.B6407GateOrdinary
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor
@@ -336,31 +305,24 @@ set_option maxRecDepth 6000
 set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-/-- Native geometric region left by the short-degree ordinary ticket. -/
 structure Geometry {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop where
   determinant : DeterminantGate f
   fourth : ∀ {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az),
     (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
-  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<473270
-  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<473270
-  middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 309281000+1051*count f.k 3
-  short39 : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 301747000+1195*count f.k 3
-  tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 303021000+1142*count f.k 3
+  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<475595
+  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<475595
+  middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 310221502+1051*count f.k 3
+  short39 : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 302400759+1195*count f.k 3
+  tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 303738428+1142*count f.k 3
   height : (f.WF-5242874)+(count f.k 0+count f.k 1)<524288
   ramification : 5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
-
-/-- The sharper low-order gate used in the native determinant comparison. -/
 def DerivativeGate {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop :=
   3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
-
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6402HardFactor B6402MixedDegree
 open B6401ListAndMCA (evalZBiPoly)
@@ -373,10 +335,8 @@ set_option maxRecDepth 5400
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def seedJet (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (k j a : ℕ) :
     K[X] := ((lineShift (F.coeff k) x y).coeff j).coeff a
-
 theorem seedJet_degree (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (q H k j a : ℕ)
     (hf : mixed q F≤ H) (hy : y.natDegree≤ q) :
     (seedJet F x y k j a).natDegree≤ H := by
@@ -396,45 +356,30 @@ theorem seedJet_degree (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (q H 
   have cap := P64C6Weights.lineShift_weight (F.coeff k) x y q H slice hy a j n nz
   simp only [zero_mul,zero_add,one_mul] at cap
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 end
 section
 set_option Elab.async false
-
--- merged module NativePlaceBetaNodeRows6407
 section Merged_NativePlaceBetaNodeRows6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResultant
 open B6407ExteriorNative B6407ExteriorHasse B6407HighThreeProfile B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 2800000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 def betaContactConstant (k : ℕ) : ℤ := if 2≤ k then 3 else if 1≤ k then 1 else 0
-
 def betaDerivativeConstant (k : ℕ) : ℕ := if 2≤ k then 4 else if 1≤ k then 2 else 0
-
 def betaWronskianConstant (k : ℕ) : ℤ := if 2≤ k then 5 else if 1≤ k then 1 else 0
-
 def betaNodePoleAllowance (k : ℕ) : ℤ := if 2≤ k then 0 else if 1≤ k then 11 else 13
-
 def betaLevelZeroNodeAllowance (k : ℕ) : ℤ := if 2≤ k then 1 else if 1≤ k then 2 else 3
-
 def betaUniqueMinimum (u a b c : ℤ) : Prop :=
   (u=a ∧ a< b ∧ a< c) ∨ (u=b ∧ b< a ∧ b< c) ∨ (u=c ∧ c< a ∧ c< b)
-
-/-- Order conditions used in the unforced beta node types. -/
 structure BetaNodeOrders (k : ℕ) (a H ρ τ yₙ θ γ m : ℤ) : Prop where
   leading_nonnegative : 0≤ a
   middle_lower : -1≤ H
@@ -456,7 +401,6 @@ structure BetaNodeOrders (k : ℕ) (a H ρ τ yₙ θ γ m : ℤ) : Prop where
     betaUniqueMinimum u (a-4*m) (1+H-2*m) (a+3+yₙ+4*ρ-8*τ) →
       betaContactConstant k≤ u ∧ ((u-m)%2=1 → (betaDerivativeConstant k : ℤ)≤ u-m-1)
   off_numerator_pole : τ=0 → ρ<0 → 20*(-ρ)≤7*a+betaNodePoleAllowance k
-
 theorem BetaNodeOrders.zero_contact_truncate {a H ρ τ yₙ θ γ m : ℤ}
     (B : BetaNodeOrders 0 a H ρ τ yₙ θ γ m) : BetaNodeOrders 0 a H ρ τ yₙ θ γ (max 0 m) := by
   by_cases hm : 0≤ m
@@ -483,7 +427,6 @@ theorem BetaNodeOrders.zero_contact_truncate {a H ρ τ yₙ θ γ m : ℤ}
     unfold betaUniqueMinimum at hu
     simp [betaContactConstant,betaDerivativeConstant] at hu ⊢
     omega
-
 theorem BetaNodeOrders.zero_contact_root_shape_truncate {a H ρ τ yₙ θ γ m : ℤ}
     (B : BetaNodeOrders 0 a H ρ τ yₙ θ γ m) (positive : 0<τ)
     (shape : BetaNodeRootOrder a H ρ τ m 0) : BetaNodeRootOrder a H ρ τ (max 0 m) 0 := by
@@ -503,7 +446,6 @@ theorem BetaNodeOrders.zero_contact_root_shape_truncate {a H ρ τ yₙ θ γ m 
   · refine ⟨a,Or.inl ⟨by omega,by omega⟩,Or.inl ⟨a0,by omega⟩⟩
   · refine ⟨a+4+4*ρ-8*τ,Or.inr (Or.inr ⟨by omega,le_rfl,by omega⟩),Or.inl ⟨c,by omega⟩⟩
   · refine ⟨a+4+4*ρ-8*τ,Or.inr (Or.inl ⟨by omega,rfl⟩),Or.inl ⟨c,by omega⟩⟩
-
 theorem BetaNodeOrders.third_term_alternative {k : ℕ} {a H ρ τ yₙ θ γ m : ℤ}
     (B : BetaNodeOrders k a H ρ τ yₙ θ γ m) :
     a-4*m≤ a+3+yₙ+4*ρ-8*τ ∨ 1+H-2*m≤ a+3+yₙ+4*ρ-8*τ ∨
@@ -511,7 +453,6 @@ theorem BetaNodeOrders.third_term_alternative {k : ℕ} {a H ρ τ yₙ θ γ m 
   by_contra! bad
   have h := (B.unique_minimum_contact _ (Or.inr (Or.inr ⟨rfl,bad.1,bad.2.1⟩))).1
   omega
-
 theorem BetaNodeOrders.high_simple_denominator_root {k : ℕ} {a H ρ yₙ θ γ m : ℤ}
     (B : BetaNodeOrders k a H ρ 1 yₙ θ γ m) (hi : 2≤ k) :
     2≤γ ∨ (a=1 ∧ ρ=0 ∧ m=1 ∧ 2≤ H ∧ H%2=0) := by
@@ -538,7 +479,6 @@ theorem BetaNodeOrders.high_simple_denominator_root {k : ℕ} {a H ρ yₙ θ γ
   have pol := B.plane_pole m0
   rw [c0] at pol
   exact Or.inr (by omega)
-
 theorem BetaNodeOrders.level_zero_root_charge {k : ℕ} {a H ρ τ yₙ θ γ m : ℤ}
     (B : BetaNodeOrders k a H ρ τ yₙ θ γ m) (positive : 0<τ) :
     2*τ-γ-betaLevelZeroNodeAllowance k≤4*(τ-1) := by
@@ -556,7 +496,6 @@ theorem BetaNodeOrders.level_zero_root_charge {k : ℕ} {a H ρ τ yₙ θ γ m 
   · have h := B.determinant_regular_high one
     omega
   · omega
-
 private theorem determinant_node_bounds (k : ℕ) (a H ρ τ yₙ θ γ m p : ℤ)
     (an : 0≤ a) (Hn : -1≤ H) (Hhigh : 2≤ k → 0≤ H) (τn : 0≤τ)
     (yn : yₙ=(if 0<τ then 1 else 0)) (det : γ=a+2*ρ)
@@ -600,9 +539,6 @@ private theorem determinant_node_bounds (k : ℕ) (a H ρ τ yₙ θ γ m p : �
     · have h := neg_m (by omega)
       unfold betaContactConstant at h
       split_ifs at h <;> split_ifs at yn <;> omega
-
-/-- Local node orders attached to genuine flat beta data. The raw signed
-plane order is retained, including regular matches. -/
 theorem native_beta_node_orders_and_root_shape {D : KerD45Data} {S : KerD45Syzygy D}
     {p q r : K[X]} (B : NativeFlatBetaData S p q r) (i : I) (small : D.k i≤4)
     (bn : D.gj 1≠0) (qn : q≠0)
@@ -912,26 +848,17 @@ theorem native_beta_node_orders_and_root_shape {D : KerD45Data} {S : KerD45Syzyg
     exact e
   exact ⟨liftY,flat,jets,Ve,⟨aaNon,hlo,Hhigh,τNon,
     srcEq,θNon,orderSum,gammaEq,bounds.1,bounds.2.1,bounds.2.2,signed,rContact,ap,bp,bh,unique,offRoot⟩,rootShape⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceBetaNodeRows6407
-
--- merged module NativePlacePureSquareOrders6407
 section Merged_NativePlacePureSquareOrders6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 set_option autoImplicit false
 set_option maxRecDepth 4400
 set_option maxHeartbeats 1800000
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "E" => FractionRing F[X]
-
 private theorem third_low_requires_first_or_middle (x : F) (A B C u : E)
     (an : A≠0) (bn : B≠0) (cn : C≠0) (form : u=A+B+C) (low : ord x C< ord x u) :
     ord x B≤ ord x C ∨ ord x A=ord x C := by
@@ -946,10 +873,6 @@ private theorem third_low_requires_first_or_middle (x : F) (A B C u : E)
   · have e := ord_sum_three_unique_least x cn an bn h₁ (by omega)
     rw [show C+A+B=A+B+C by ring,←form] at e
     omega
-
-/-- At all exterior places, the pure fourth-power quartic forces the
-three-times-leading charge. At poles the locator derivative bounds the
-possible cancellation of the first and last terms. -/
 theorem pure_square_exterior_order (x : F) (a b c v M R lam : E) (γ θ : ℤ)
     (an : a≠0) (bn : b≠0) (mn : M≠0) (rn : R≠0) (ln : lam≠0)
     (mu : ord x M=0) (lu : ord x lam=0) (md : rationalDerivative M=lam)
@@ -1008,9 +931,7 @@ theorem pure_square_exterior_order (x : F) (a b c v M R lam : E) (γ θ : ℤ)
     (mul_ne_zero bn (pow_ne_zero 2 vn)) lt).2
   rw [←expr,aa] at ee
   omega
-
 def pureSquareSiteAllowance (k : ℕ) : ℤ := if 2≤ k then 0 else if 1≤ k then 9 else 13
-
 private theorem pure_square_node_arithmetic (k : ℕ) (a H ρ γ θ m : ℤ)
     (an : 0≤ a) (Hn : -1≤ H) (Hhi : 2≤ k→0≤ H) (γlow : -1≤γ) (γhi : 1≤ k→0≤γ)
     (gForm : γ=a+2*ρ) (qOrder : 2*θ=a+H)
@@ -1041,10 +962,6 @@ private theorem pure_square_node_arithmetic (k : ℕ) (a H ρ γ θ m : ℤ)
   · omega
   have mid := third (by omega)
   omega
-
-/-- At an original point the first and last summands have distinct orders
-modulo four. This forces the middle-order bound whenever the last summand
-would violate its native contact. -/
 theorem pure_square_original_order (x : F) (k : ℕ) (a b c V M R : E) (γ θ : ℤ)
     (an : a≠0) (bn : b≠0) (vn : V≠0) (mn : M≠0) (rn : R≠0)
     (mu : ord x M=1) (nonnegA : 0≤ ord x a) (nonnegB : 0≤ ord x b)
@@ -1083,26 +1000,20 @@ theorem pure_square_original_order (x : F) (k : ℕ) (a b c V M R : E) (γ θ : 
   exact pure_square_node_arithmetic k (ord x a) (ord x b-1) (ord x R) γ θ (-ord x V)
     nonnegA (by omega) (fun h => by have := highB h; omega) γlow γhi gForm (by omega)
     wr (fun h => unit (by omega)) third
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlacePureSquareOrders6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse B6407HighThreeProfile B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 2500000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -1111,12 +1022,10 @@ local notation "Lx" => FractionRing L[X]
 local notation "J" => (algebraMap L[X] Lx)
 local notation "jK" => (algebraMap K L)
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem locator_not_zero : Ndom≠0 := fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem locator_order_one (i : I) : Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1 := by
   obtain ⟨line,mu,_⟩ := locator_structure
   have dn : Ndom.derivative≠0 := by rw [line]; exact C_ne_zero.mpr mu
@@ -1124,10 +1033,8 @@ private theorem locator_order_one (i : I) : Ndom.rootMultiplicity (BinaryIRSProf
   rw [line,rootMultiplicity_C] at d
   have p := (rootMultiplicity_pos locator_not_zero).mpr (locator_root i)
   omega
-
 private theorem field_map_nonzero (f : K[X]) (hn : f≠0) : planeMap f≠0 := fun z =>
   hn ((IsFractionRing.injective K[X] E) (by simpa using z))
-
 private theorem native_pure_square_original_charge {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -1272,7 +1179,6 @@ private theorem native_pure_square_original_charge {D : KerD45Data} {S : KerD45S
     qo c0 wr unit form
   rw [ord_algebraMap] at e
   exact e
-
 private theorem pure_square_allowance_sum (D : KerD45Data) (small : ∀ i, D.k i≤3) :
     (∑ i : I, (pureSquareSiteAllowance (D.k i)-(if D.k i=3 then 27 else 0)))=
       9*((D.n0+D.n1:ℕ):ℤ)+4*D.n0-27*D.n3 := by
@@ -1285,7 +1191,6 @@ private theorem pure_square_allowance_sum (D : KerD45Data) (small : ∀ i, D.k i
     add_zero,Finset.sum_const,nsmul_eq_mul,Nat.cast_add]
   unfold n0 n1 n3
   ring
-
 private theorem native_pure_square_exterior_charge {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative) (x : L)
@@ -1359,10 +1264,6 @@ private theorem native_pure_square_exterior_charge {D : KerD45Data} {S : KerD45S
     g0 gForm qOrder poleContact cForm
   rw [ord_algebraMap] at e
   exact e
-
-/-- Genuine pure-square finite-place estimate. It charges order-one and
-order-zero sites separately and saves 27 at every primitive order-three
-site. All degrees are the signed degrees of the actual native functions. -/
 theorem NativePureSquareData.finite_degree_bound {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -1416,9 +1317,6 @@ theorem NativePureSquareData.finite_degree_bound {D : KerD45Data} {S : KerD45Syz
   have am : A.natDegree=(D.gj 2).natDegree := natDegree_map_eq_of_injective (jK).injective _
   simp only [cost,Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum,aDeg,am,Kdeg,km] at spent
   omega
-
-/-- Integrality makes the allowance nine too small to fund a pole at a simple
-    site. Only a zero site can fund one pole of the determinant square root. -/
 theorem NativePureSquareData.root_degree_lower6430 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -1460,7 +1358,6 @@ theorem NativePureSquareData.root_degree_lower6430 {D : KerD45Data} {S : KerD45S
   rw [←spatialDegree_extend jK _ data.rootK_ne,←deg,
     ←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
   exact le_add_of_nonneg_of_le sumExtra sumOrig
-
 theorem NativePureSquareData.odd_degree_budget6434 {D : KerD45Data} {S : KerD45Syzygy D} {p q r : K[X]}
     (data : NativePureSquareData S p q r) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -1534,7 +1431,6 @@ theorem NativePureSquareData.odd_degree_budget6434 {D : KerD45Data} {S : KerD45S
   rw [←spatialDegree_extend jK _ data.rootK_ne]
   change _ ≤ spatialDegree K₀ + _
   omega
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
@@ -1542,20 +1438,17 @@ open B6407NativeLabelAssembly B6407P0Profile B6407ScaledShearPullback B6407Termi
 open B6401Params B6401FactorBound B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 1700000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 theorem native_representative_beta_gates {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
     FourthForm47 native.D ∧
-      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<473270 := by
+      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<475595 := by
   have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   constructor
@@ -1564,7 +1457,6 @@ theorem native_representative_beta_gates {u₀ u₁ : I→ K} {q : ℕ} {f : Mod
     have pl := geometry.plane
     norm_num [wY]
     omega
-
 theorem native_representative_marker_sites {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az) :
     nativeFiniteOneSites native.D =
@@ -1577,7 +1469,6 @@ theorem native_representative_marker_sites {u₀ u₁ : I→ K} {q : ℕ} {f : M
   · rw [nativeExceptionalTwoSites_fibre]
     ext i
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,native.orders,native.slopeFibre]
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407Table4Common.KerD45Syzygy
@@ -1585,18 +1476,13 @@ open B6407P0Profile B6407ScaledShearPullback B6407ExteriorNative B6407NativeLabe
 open B6401Params B6401FactorBound B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5400
 set_option maxHeartbeats 2000000
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
-/-- The genuine pure-square branch at a low representative supplies the
-finite-place charge and all actual square-root inputs to the Table 4B rows. -/
 theorem low_representative_pure_square_rows {u₀ u₁ : I→ K} {seedPower : ℕ} {f : Model u₀ u₁ seedPower}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : LowRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f)
@@ -1614,7 +1500,6 @@ theorem low_representative_pure_square_rows {u₀ u₁ : I→ K} {seedPower : �
   obtain ⟨data⟩ := native_pure_square_data S p0 hi p q r qn p2 q2 r2 flat
   exact ⟨p,q,r,data,qn,native_M21_nonzero_of_middle S bn width,p2,q2,r2,data.q_degree bn qn,
     data.finite_degree_bound bn qn p2 q2 r2 low.orderCap native.primitiveFibre⟩
-
 theorem native_pure_square_derivative_gate {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native) (gate : B6407SmallGateOrdinary.DerivativeGate f) :
@@ -1622,30 +1507,24 @@ theorem native_pure_square_derivative_gate {u₀ u₁ : I→ K} {q : ℕ} {f : M
   obtain ⟨e0,e1,_,e3⟩ := B6407GateOrdinary.same_counts native (native.orders ▸ low.orderCap)
   rw [native.weight,e0,e1,e3]
   exact gate
-
 end
 section
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407NativeLabelAssembly B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 private theorem differentiated_degree_contradiction (t l a φ d k ε r b v : ℤ)
     (strict : 3*t+4*l<1048576+2*v) (finite : 1048576+2*v+φ≤ b+d+4*l)
     (acap : a≤ t) (φcap : φ≤ t) (dcap : d≤ t+φ) (kcap : k+ε+5≤2*t) (ε0 : 0≤ε)
@@ -1656,7 +1535,6 @@ private theorem differentiated_degree_contradiction (t l a φ d k ε r b v : ℤ
   rcases degree with e|e
   · omega
   · omega
-
 theorem native_shifted_degree_max {D : KerD45Data} (S : KerD45Syzygy D)
     (q r : K[X]) (qn : q≠0) (un : nativeShiftedQuotient S q r≠0)
     (degq : (q.natDegree:ℤ)=1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)))
@@ -1698,7 +1576,6 @@ theorem native_shifted_degree_max {D : KerD45Data} (S : KerD45Syzygy D)
       2*spatialDegree (rationalOdd (nativeBetaCoefficient D))+
         2*max 0 (spatialDegree v-wY)-2
     linarith only [second,h,degq,nn]
-
 theorem native_r_wronskian_degree_cap {D : KerD45Data} (S : KerD45Syzygy D)
     (r : K[X]) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
     (r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1 := by
@@ -1713,16 +1590,13 @@ theorem native_r_wronskian_degree_cap {D : KerD45Data} (S : KerD45Syzygy D)
     2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY at h
   have e := le_max_left (0:ℤ) (spatialDegree (planeValue S)-wY)
   omega
-
-/-- The native derivative gate eliminates every genuine nonzero-P₀
-specialization for which the differentiated product is nonzero. -/
 theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative) (q2 : q^2=(D.gj 2*D.gj 1).derivative)
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
     (ds : nativeDifferentiatedProduct D q≠0) : False := by
   let t : ℤ := (D.W_F:ℤ)-5242874
@@ -1795,20 +1669,14 @@ theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy
         exact h
   exact differentiated_degree_contradiction t l a φ d (spatialDegree k) ε (spatialDegree R)
     (spatialDegree E₀) (D.n3:ℤ) gate Efinite acap phicap dcap kcap (le_max_left _ _) Emax polar
-
 end
 section
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 6300
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
-/-- The three translated contact orders give the polar denominator charge
-and the lower order used for the p-row derivative. -/
 theorem flat_wronskian_contact_thresholds (x : F) {q p M j v : E}
     (qn : q≠0) (Mn : M≠0) (jn : j≠0) (line : q*v+p=M*j)
     (e low : ℤ) (me : ord x M=e) (ec : (e=0 ∧ low=0) ∨ e=1 ∧ (low=0 ∨ low=1))
@@ -1830,18 +1698,14 @@ theorem flat_wronskian_contact_thresholds (x : F) {q p M j v : E}
   obtain ⟨qv,pv⟩ := rows vn nonpos
   have qbound : -ord x j≤ ord x q+low := by omega
   exact ⟨qbound,fun _ => pv.imp_right (by omega)⟩
-
 end
 section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 1900000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

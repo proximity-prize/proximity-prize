@@ -10,7 +10,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 theorem row46P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
@@ -101,7 +100,6 @@ theorem row46P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     have rr : 2*R≥(m+1)/2-i-a ∨ 2*R≥2*d+y+2*g-m-i-a := by clear * - pl hθ ho; omega
     have qlo : -m-i ≤ R := by clear * - heavy ro hi;omega
     have hu' : m≤4*d+2*y+4*g := by clear * - hu hθ ho;omega
-
     have pos : 0< Z := by clear * - bad top ne boost4 bs bound price qlo pay az z0 hm hi;omega
     have gzero : g=0 := by clear * - alt pos qlo g0 boost4;omega
     have narrow : 0≤ d ∧ d≤2 := by clear * - hu' gzero d1 hm hy ha;omega
@@ -109,7 +107,6 @@ theorem row46P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     subst g
     obtain ⟨dl,dh⟩ := narrow
     interval_cases d <;> grind (liaSteps := 6500) -ring
-
 end
 section
 theorem row46E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
@@ -201,7 +198,6 @@ theorem row46E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     have rr : 2*R≥(m+1)/2-i-a ∨ 2*R≥2*d+y+2*g-m-i-a := by clear * - pl hθ ho; omega
     have qlo : -m-i ≤ R := by clear * - heavy ro hi;omega
     have hu' : m≤4*d+2*y+4*g := by clear * - hu hθ ho;omega
-
     have rr4 : 4*R+m+2*i+2*a=0 ∨ 4*R+m+2*i+2*a=4 := by clear * - top even rem rl;omega
     have rare : a=1 → i=0 → m≥2 → 1≤ Ex := by
       intro one io big
@@ -212,7 +208,6 @@ theorem row46E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     clear * - bad top zz tz rl price az hi bs ex0 d1 kk2 ne hm fee ha hy rem boost4
       alt gg rr pay eq even g0 qlo hu' rr4 rare
     rcases rr4 with r|r <;> rcases alt with a0|a0|a0 <;> grind (liaSteps := 4200) -ring
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
@@ -224,7 +219,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -235,7 +229,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row46FA (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -283,7 +276,6 @@ theorem row46FA (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     clear * - this ft hz hy; omega
   clear * - hi hy ha hh hm kd hl hz ho hf hθ hq po bo ft pc hp angle pole fac fee dd kk az h4
   grind (liaSteps := 48000) (splits := 65) -ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -294,7 +286,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem row46FC (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -388,7 +379,6 @@ theorem row46FC (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       omega
     · clear * - case2 near fe kk apos nz hi
       omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -399,12 +389,9 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 variable {r s D u : ℤ}
-
 end
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -415,10 +402,8 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 section
 variable {r s D u : ℤ}
-
 theorem heavy46RB (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
     (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
@@ -460,7 +445,6 @@ theorem heavy46RB (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤
     rcases ss with ns|ns|ns|ns <;> by_cases yi : y=0 <;> by_cases ii : i=0 <;>
       first | grind (liaSteps := 2400) -ring | rcases de with de|de|de|de|de <;> grind (liaSteps := 4200) -ring
 end
-
 theorem row46RB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -588,7 +572,6 @@ theorem row46RB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       clear * - cap hg right tl hm bs hi ha hy ho hθ heavy r0 br g0 pos flat even one boost fee kd rl
       by_cases it : i=0 <;> by_cases yt : y=0 <;> by_cases aa : a=0 <;>
         grind (liaSteps := 11000) -ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -599,7 +582,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -610,7 +592,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 private theorem tiltB_heavy46 {D u : ℤ}
     (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
@@ -657,7 +638,6 @@ private theorem tiltB_heavy46 {D u : ℤ}
   obtain ⟨dh,aa,gg,uz⟩ := sm
   clear * - dh aa gg uz blo i1 y1 e1 cut he D1 dd even flat bad bs fee hz go boost
   rcases aa with a0|a0|a0 <;> rcases gg with g1|g1 <;> omega
-
 private theorem tiltB_midCore46 {z t D u : ℤ}
     (ha : 0≤ a) (dd : 0≤ D) (tt : 4*ξ≤ D) (ul : 0≤ u)
     (hi : 0≤ i ∧ i≤1) (hy : 0≤ y ∧ y≤1) (bs : 0≤ b ∧ b≤ i)
@@ -682,7 +662,6 @@ private theorem tiltB_midCore46 {z t D u : ℤ}
       omega
     clear * - hu hi hy bs ah dd ul; omega
   interval_cases z <;> interval_cases a <;> grind (liaSteps := 900) -ring
-
 private theorem tiltB_middle46 {D u t : ℤ}
     (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
@@ -713,7 +692,6 @@ private theorem tiltB_middle46 {D u t : ℤ}
     have gz : g=0 := by clear * - g0 nd yt; split at nd <;> omega
     clear * - gs hz gz mz; omega
   · clear * - bad mz gs xe hz; omega
-
 private theorem tiltB_shallowCore46 {x r n D u h q' : ℤ}
     (ha : 0≤ a) (hz : 0≤ zd) (dd : 0≤ D) (ul : 0≤ u) (hh : 0≤ h)
     (hi : 0≤ i ∧ i≤1) (hy : 0≤ y ∧ y≤1) (bs : 0≤ b ∧ b≤ i)
@@ -747,7 +725,6 @@ private theorem tiltB_shallowCore46 {x r n D u h q' : ℤ}
   interval_cases r <;> interval_cases x <;>
     first | grind (liaSteps := 1200) -ring |
       by_cases it : i=0 <;> by_cases b0 : b=0 <;> grind (liaSteps := 1800) -ring
-
 private theorem tiltB_shallow46
     (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤1)
     (hy : 0≤ y ∧ y≤1) (bs : 0≤ b ∧ b≤ i)
@@ -807,7 +784,6 @@ private theorem tiltB_shallow46
   · rw [pe] at bad
     clear * - bad kx Tu lh Rr de
     omega
-
 theorem row46TB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -907,20 +883,16 @@ theorem row46TB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     apply tiltB_middle46 ha fee hi' hy bs bt m2 hz go D0 t0 u0 he xi0 fl nd g0
     clear * - v0 le vl Rt Tu kD th
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (g0 : 0≤ g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
@@ -929,7 +901,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
     (even : (k+2*a)%4=0) :
     0 ≤ 18*k-24*Z+4*a+6*d+o-a%2+57*i := by
-
   subst G j
   have hm := p.plane
   have hu := p.plane_upper
@@ -942,7 +913,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
   have ho := p.second_factor
   have hf := p.factor
   have hθ := p.wronskian
-
   have low : 2*m≤2*k+4*i := by clear * - kd; omega
   have hard (heavy : θ-m < (m+1)/2) :
       θ-m-i-a=2*R ∧ (y+m+i-a≤4*g ∨ m+i+(m+1)/2-2*d-1≤6*g) := by
@@ -960,7 +930,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
       have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
       rw [c] at lead
       omega
-
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
   have dd : -2*i ≤ 2*d := by clear * - fee ha hi hy; omega
@@ -982,7 +951,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
     · have ht : -m-i ≤ T := by omega
       right; left; omega
     · right; right; omega
-
   by_cases pos : 0< Z
   · rcases split pos with aa|⟨hz,hr|hg⟩|cc
     · clear * - aa hm kk fee ha hy hi even tiny fac ho
@@ -1008,7 +976,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
         by_cases h : k+2*i=0 <;> omega
       omega
   · clear * - pos hm kk ha dd hi even ho hy; omega
-
 set_option maxHeartbeats 3200000 in
 theorem cutEven38 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (prior : 0 ≤ 18*k-24*Z+4*a+6*d+o-a%2+57*i)
@@ -1059,7 +1026,6 @@ theorem cutEven38 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     omega
   clear * - heavy pol odd ht ho yy yv iv av
   omega
-
 set_option maxHeartbeats 1300000 in
 theorem noDebt40 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (node : e=1 → y=(if 0< g then 1 else 0))
@@ -1113,7 +1079,6 @@ theorem noDebt40 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     by_cases pos : 0 < θ-(m+1)/2-a-e+i <;> omega
   clear * - hg zm km zk dv
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -1124,7 +1089,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem tiltplus45 (p : Rows) (yy : y=j) (gg : G=g) (g0 : 0≤ g)
     (rel : l ≤ 2*Z-o) (par : l%2=y) (even : (k+2*a)%4=0) (tp : 0≤ T+k+3*i)
     (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)
@@ -1233,7 +1197,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem product45 (p : Rows) (yy : y=j) (bs : 0≤ b ∧ b≤ i) (even : k%2=0)
     (prior : 0 ≤ 6*k+3*a-a%2+20*i-2*b+4*v) :
     0 ≤ 6*k+4*a+2*d-4*(a%2)+22*i-2*b+4*v := by
@@ -1245,7 +1208,6 @@ theorem product45 (p : Rows) (yy : y=j) (bs : 0≤ b ∧ b≤ i) (even : k%2=0)
   have ho := p.second_factor
   have fee : -i≤ d := by clear * - hh hf ha hy hi ho yy; omega
   by_cases odd : a%2=1 <;> by_cases it : i=0 <;> omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -1255,7 +1217,6 @@ set_option maxHeartbeats 600000
 set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {a d b i e y r s : ℤ}
-
 theorem root_heavy41 (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
     (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a ≠ 0)
     (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
@@ -1276,7 +1237,6 @@ theorem root_heavy41 (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i 
       by_cases it : i=0 <;> by_cases a0 : a=0 <;> omega
     rcases eq with ⟨ea,dp,dl,er⟩
     rcases ea with ea|ea <;> rcases er with er|er <;> by_cases it : i=0 <;> grind (liaSteps := 1200) -ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
 section
@@ -1287,7 +1247,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 private theorem heavyC45 {N : ℤ}
     (hi : 0≤ i ∧ i≤ e ∧ e≤1) (hy : 0≤ y ∧ y≤1) (ha : 0≤ a) (fee : a≤4*d+3*y+i)
     (bs : 0≤ b ∧ b≤ i) (bt : a=0→ b≤0)
@@ -1322,7 +1281,6 @@ private theorem heavyC45 {N : ℤ}
       by_cases it : i=0 <;> by_cases yt : y=0 <;> omega
     interval_cases a <;> rcases it with rfl|rfl <;> rcases yt with rfl|rfl <;>
       first | omega | grind (liaSteps := 3000) -ring
-
 theorem cutC45 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (even : (k+2*a)%4=0) (node : e=1 → y=(if 0< g then 1 else 0))
     (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)

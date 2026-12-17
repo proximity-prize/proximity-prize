@@ -3,13 +3,9 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module P0Derivative6407
 section Merged_P0Derivative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Derivative
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4Common.KerD45Syzygy B6407ExteriorHasse
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -18,17 +14,11 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation (priority := high) "X" => Polynomial.X
-
 end ProximityPrize.SubmissionBinaryLower.B6407P0Derivative
-
 end Merged_P0Derivative6407
-
--- merged module ExteriorDegenerateFactor6407
 section Merged_ExteriorDegenerateFactor6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorDegenerateHits
-
 open Polynomial B6401Params B6401ContactKerD B6401KerDOrders
 open B6407Table4Common B6407Table4Common.KerD45Data
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -39,17 +29,11 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorDegenerateHits
-
 end Merged_ExteriorDegenerateFactor6407
-
--- merged module P0Resultant6407
 section Merged_P0Resultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Resultant
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4Common.KerD45Syzygy B6407ExteriorHasse B6407ExteriorNative B6407MixedRegular
 open B6407ExteriorDegenerateHits
@@ -63,17 +47,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 end ProximityPrize.SubmissionBinaryLower.B6407P0Resultant
-
 end Merged_P0Resultant6407
-
--- merged module P0Content6407
 section Merged_P0Content6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Resultant
-
 open Polynomial B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4Common.KerD45Syzygy B6407ExteriorNative B6407ExteriorDegenerateHits
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -87,16 +65,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 end ProximityPrize.SubmissionBinaryLower.B6407P0Resultant
-
 end Merged_P0Content6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407OrderOneProfile
-
 open Polynomial B6407Table4Common B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Prefix
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -107,7 +81,6 @@ set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 private theorem shifted_constant (f:BiPoly K) (x y:K):
     (f.eval (C y)).comp (C x+X)=(shiftBi x y f).coeff 0:=by
   rw [coeff_zero_eq_eval_zero]
@@ -115,10 +88,8 @@ private theorem shifted_constant (f:BiPoly K) (x y:K):
   rw [eval_comp,eval_add,eval_C,eval_X,add_zero]
   have e:=(Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (p:=f) (C y)).symm
   simpa only [coe_compRingHom,C_comp] using e
-
 section Field
 variable {F:Type*} [Field F] [CharP F 2]
-
 private theorem derivative_odd_order (p:F[X]) (x:F) (pn:p≠0)
     (odd:p.rootMultiplicity x%2=1):
     p.derivative≠0∧p.derivative.rootMultiplicity x+1=p.rootMultiplicity x:=by
@@ -151,9 +122,6 @@ private theorem derivative_odd_order (p:F[X]) (x:F) (pn:p≠0)
     rootMultiplicity_eq_zero Hx]
   change ((X-C x)^(m-1)).rootMultiplicity x+0+1=m
   rw [rootMultiplicity_X_sub_C_pow,add_zero,mp]
-
-/-- At a simple horizontal root, the native two derivative contacts force
-the rational displacement to vanish, rather than allowing a pole or a wrong value. -/
 theorem matched_order_of_simple_contact (a c δ U f:F[X]) (x:F)
     (ax:a.eval x≠0) (cn:c≠0) (cx:c.rootMultiplicity x=1) (dn:δ≠0)
     (origin:f.eval x=0) (linear:δ∣(a*U).derivative)
@@ -179,11 +147,8 @@ theorem matched_order_of_simple_contact (a c δ U f:F[X]) (x:F)
   have fpos:0< f.rootMultiplicity x:=(rootMultiplicity_pos fn).mpr origin
   rw [constant,rootMultiplicity_mul (mul_ne_zero dn fn),cU] at ord
   omega
-
 end Field
-
 open B6407ExteriorNative B6407ExteriorHasse
-
 theorem native_horizontal_derivative_contact {D:KerD45Data} (S:KerD45Syzygy D) (y:K):
     ((D.f1.eval (C y))*(S.R+(S.p.comp (X^2))*C y)).derivative=
       (S.p.comp (X^2))*(D.f0.eval (C y)):=by
@@ -210,7 +175,6 @@ theorem native_horizontal_derivative_contact {D:KerD45Data} (S:KerD45Syzygy D) (
     derivative_mul (f:=D.gj 2*U) (g:=(C y)^4),de0,de1,de2]
   simp only [derivative_square,derivative_fourth,mul_zero,add_zero]
   ring
-
 theorem native_matched_order_of_simple_contact_at_unit {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (one:D.k i=1) (j:Fin 3) (reg:(D.gj j).eval (BinaryIRSProfile.domain i)≠0)
     (cn:D.f1.eval (C (D.y i))≠0)
@@ -239,7 +203,6 @@ theorem native_matched_order_of_simple_contact_at_unit {D:KerD45Data} (S:KerD45S
     exact dvd_mul_right _ _
   exact matched_order_of_simple_contact a (D.f1.eval (C y)) δ U (D.f0.eval (C y)) x
     reg cn simple dn v d (native_horizontal_derivative_contact S y)
-
 theorem native_matched_order_of_simple_contact {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (one:D.k i=1) (reg:(D.gj 2).eval (BinaryIRSProfile.domain i)≠0)
     (cn:D.f1.eval (C (D.y i))≠0)
@@ -248,17 +211,14 @@ theorem native_matched_order_of_simple_contact {D:KerD45Data} (S:KerD45Syzygy D)
     let U:=S.R+δ*C (D.y i)
     U=0∨δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i):=
   native_matched_order_of_simple_contact_at_unit S i one 2 reg cn simple
-
 section NormalForm
 variable {F:Type*} [Field F] [CharP F 2]
-
 private theorem root_pow (p:F[X]) (pn:p≠0) (x:F) (n:ℕ):
     (p^n).rootMultiplicity x=n*p.rootMultiplicity x:=by
   induction n with
   | zero=> simp
   | succ n ih=>
     rw [pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ pn) pn),ih,Nat.succ_mul]
-
 private theorem sum_order_of_dvd_above (p q:F[X]) (x:F) (pn:p≠0)
     (d:(X-C x)^(p.rootMultiplicity x+1)∣q):
     p+q≠0∧(p+q).rootMultiplicity x=p.rootMultiplicity x:=by
@@ -269,7 +229,6 @@ private theorem sum_order_of_dvd_above (p q:F[X]) (x:F) (pn:p≠0)
   refine ⟨hn,le_antisymm ((rootMultiplicity_le_iff hn _ _).mpr (fun e=> h (sub _ e d))) ?_⟩
   apply (le_rootMultiplicity_iff hn).mpr
   exact dvd_add (pow_rootMultiplicity_dvd _ _) ((pow_dvd_pow _ (Nat.le_succ _)).trans d)
-
 private theorem normal_form_order_mod_four (M A B:F[X]) (x:F)
     (M1:M.rootMultiplicity x=1) (Mn:M≠0)
     (nz:M^3*A^4+M^4*B^4≠0):
@@ -309,7 +268,6 @@ private theorem normal_form_order_mod_four (M A B:F[X]) (x:F)
     change (p+q).rootMultiplicity x%4=0
     rw [add_comm,e,mq]
     omega
-
 theorem matched_contact_numerator_order (a b c δ U:F[X]) (x:F)
     (cn:c≠0) (dn:δ≠0)
     (matched:U=0∨δ.rootMultiplicity x< U.rootMultiplicity x)
@@ -342,9 +300,6 @@ theorem matched_contact_numerator_order (a b c δ U:F[X]) (x:F)
     have h₁:=sum_order_of_dvd_above p (b*δ^2*U^2+a*U^4) x pn (dvd_add d1 d2)
     simpa only [p,h,add_assoc] using h₁
   exact ⟨hd.1,hd.2.trans pm⟩
-
-/-- The normal form, written with a common denominator cleared, cannot
-give a simple horizontal zero when the plane displacement vanishes. -/
 theorem normal_form_excludes_simple_contact
     (a b c δ U M A B Q:F[X]) (x:F) (ax:a.eval x≠0)
     (cn:c≠0) (dn:δ≠0) (Qn:Q≠0) (Mn:M≠0) (M1:M.rootMultiplicity x=1)
@@ -366,11 +321,8 @@ theorem normal_form_excludes_simple_contact
     rootMultiplicity_mul (mul_ne_zero an (pow_ne_zero _ dn)),rootMultiplicity_eq_zero ax,
     zero_add,root_pow δ dn] at e
   rcases normal_form_order_mod_four M A B x M1 Mn nonzero with e₀|e₃ <;> omega
-
 end NormalForm
-
 open B6401Params
-
 private theorem native_locator_simple (i:I):
     Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
   let x:=BinaryIRSProfile.domain i
@@ -384,9 +336,6 @@ private theorem native_locator_simple (i:I):
   refine ⟨nn,?_⟩
   change Ndom.rootMultiplicity x=1
   omega
-
-/-- Native order-one contact bootstrap from a cleared fourth-power normal
-form. The plane can be rational and its denominator can vanish at the node. -/
 theorem order_one_double_of_cleared_normal_form {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (one:D.k i=1) (reg:(D.gj 2).eval (BinaryIRSProfile.domain i)≠0)
     (A B Q:K[X]) (Qn:Q≠0)
@@ -419,10 +368,8 @@ theorem order_one_double_of_cleared_normal_form {D:KerD45Data} (S:KerD45Syzygy D
   have dn:δ≠0:=fun z=> S.hp ((comp_X_sq_eq_zero_iff _).mp z)
   exact normal_form_excludes_simple_contact (D.gj 2) (D.gj 1) c δ U Ndom A B Q x
     reg cn dn Qn Mn M1 (native_matched_order_of_simple_contact S i one reg cn simple) simple form
-
 open B6407TerminalResultant
 local notation "E" => FractionRing K[X]
-
 private theorem rational_clearing {F:Type*} [Field F] [CharP F 2] (d r a b c y M A B Q:F)
     (dn:d≠0) (an:a≠0) (qn:Q≠0)
     (normal:(a*(r/d)^4+b*(r/d)^2+c)/a=M^3*(A/Q)^4+M^4*(B/Q)^4):
@@ -438,8 +385,6 @@ private theorem rational_clearing {F:Type*} [Field F] [CharP F 2] (d r a b c y M
   calc
     _=Q^4*d^4*a*((a*(r/d)^4+b*(r/d)^2+c)/a):=by field_simp <;> ring
     _=_:=by rw [normal];field_simp <;> ring
-
-/-- The same order-one statement formulated in the true fraction-field plane. -/
 theorem order_one_double_of_fourth_normal_form {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (one:D.k i=1) (reg:(D.gj 2).eval (BinaryIRSProfile.domain i)≠0)
     (R T:E)
@@ -488,17 +433,13 @@ theorem order_one_double_of_fourth_normal_form {D:KerD45Data} (S:KerD45Syzygy D)
   simpa only [map_mul] using rational_clearing (planeMap δ) (planeMap S.R) (planeMap a) (planeMap b) (planeMap c)
     (planeMap (C y)) (planeMap Ndom) (planeMap (A*Q₂)) (planeMap (B*Q₁)) (planeMap Q)
     dn an (nz Q Qn) normal
-
 open B6407ScaledShearPullback
 open B6407HomogeneousShear (reduced_coprime)
-
 end ProximityPrize.SubmissionBinaryLower.B6407OrderOneProfile
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HighThreeProfile
-
 open Polynomial B6407Table4Common B6401ContactKerD B6401KerDOrders B6407Prefix
 open B6407ExteriorNative B6407ExteriorHasse
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -510,7 +451,6 @@ set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 theorem order_three_fibre {D:KerD45Data} (i:I) (three:D.k i=3)
     (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -583,7 +523,6 @@ theorem order_three_fibre {D:KerD45Data} (i:I) (three:D.k i=3)
   refine ⟨zr,e,dn,?_⟩
   change (D.gj 2).rootMultiplicity x=1
   omega
-
 private theorem spatial_shift_coeff {F:Type*} [Field F] (f:BiPoly F) (x y:F) (j:ℕ):
     ((taylor (C y) f).coeff j).comp (C x+X)=(shiftBi x y f).coeff j:=by
   let j₀:=compRingHom (C x+X)
@@ -597,7 +536,6 @@ private theorem spatial_shift_coeff {F:Type*} [Field F] (f:BiPoly F) (x y:F) (j:
   have h:=congrArg (fun p:BiPoly F=> p.coeff j) e
   rw [coeff_map] at h
   exact h
-
 private theorem horizontal_shift_odd_zero (D:KerD45Data) (x y:K) (j n:ℕ):
     ((shiftBi x y D.f0).coeff j).coeff (2*n+1)=0:=by
   rw [D.shiftBi_f0_eq,finsetSum_coeff,finsetSum_coeff]
@@ -606,7 +544,6 @@ private theorem horizontal_shift_odd_zero (D:KerD45Data) (x y:K) (j n:ℕ):
   rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow]
   split_ifs <;> simp only [coeff_add,coeff_zero,zero_add,add_zero] <;>
     first | exact comp_X_sq_coeff_odd _ n | rw [comp_X_sq_coeff_odd,comp_X_sq_coeff_odd,add_zero]
-
 private theorem order_three_even_ordinate_coefficient {D:KerD45Data}
     (i:I) (three:D.k i=3) (j:ℕ) (j₀:j=0∨j=2∨j=4):
     (X-C (BinaryIRSProfile.domain i))^(6-j)∣(taylor (C (D.y i)) D.f0).coeff j:=by
@@ -618,7 +555,6 @@ private theorem order_three_even_ordinate_coefficient {D:KerD45Data}
   · have e:n=2*(n/2)+1:=by omega
     rw [e]
     exact horizontal_shift_odd_zero D _ _ j (n/2)
-
 theorem native_even_ordinate_contact {D:KerD45Data} (i:I) (j:ℕ)
     (hj:j=0∨j=2∨j=4):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j) ∣ (taylor (C (D.y i)) D.f0).coeff j:=by
@@ -630,7 +566,6 @@ theorem native_even_ordinate_contact {D:KerD45Data} (i:I) (j:ℕ)
   · have e:n=2*(n/2)+1:=by rcases hj with rfl|rfl|rfl <;> omega
     rw [e]
     exact horizontal_shift_odd_zero D _ _ j (n/2)
-
 private theorem taylor_coeff_congr_dvd {R:Type*} [CommRing R] (P:R[X])
     (liftY y z:R) (j:ℕ) (divides:z ∣ liftY-y) (h:z ∣ (taylor y P).coeff j):
     z ∣ (taylor liftY P).coeff j:=by
@@ -642,16 +577,12 @@ private theorem taylor_coeff_congr_dvd {R:Type*} [CommRing R] (P:R[X])
     simpa only [map_sub,coe_evalRingHom,eval_X,eval_C] using d
   have e':=dvd_add (divides.trans e) h
   simpa only [sub_add_cancel] using e'
-
-/-- Any ordinate lift congruent to the received ordinate through order eight
-preserves the even Taylor contacts of the native free row. -/
 theorem native_even_ordinate_contact_flat_lift {D:KerD45Data} (i:I) (j:ℕ)
     (hj:j=0∨j=2∨j=4) (small:D.k i≤4) (liftY:K[X])
     (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j) ∣ (taylor liftY D.f0).coeff j:=by
   exact taylor_coeff_congr_dvd D.f0 liftY (C (D.y i)) _ j
     ((pow_dvd_pow _ (by omega)).trans lift) (native_even_ordinate_contact i j hj)
-
 theorem order_three_horizontal_orders {D:KerD45Data} (i:I) (three:D.k i=3):
     let x:=BinaryIRSProfile.domain i
     let y:=D.y i
@@ -672,7 +603,6 @@ theorem order_three_horizontal_orders {D:KerD45Data} (i:I) (three:D.k i=3):
     exact order_three_even_ordinate_coefficient i three 0 (Or.inl rfl)
   · exact order_three_even_ordinate_coefficient i three 2 (Or.inr (Or.inl rfl))
   · exact order_three_even_ordinate_coefficient i three 4 (Or.inr (Or.inr rfl))
-
 theorem native_middle_contact {D:KerD45Data} (i:I):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-3) ∣ D.gj 1:=by
   let y:=D.y i
@@ -694,13 +624,11 @@ theorem native_middle_contact {D:KerD45Data} (i:I):
   intro n hn
   rw [spatial_shift_coeff]
   exact (D.local_biMult_f0_f1 i).2 n 2 (by omega)
-
 theorem order_three_middle_dvd {D:KerD45Data} (i:I) (three:D.k i=3):
     (X-C (BinaryIRSProfile.domain i))^3 ∣ D.gj 1:=by
   have h:=native_middle_contact (D:=D) i
   rw [three] at h
   exact h
-
 theorem native_horizontal_slope_contact_flat_lift {D:KerD45Data} (i:I)
     (small:D.k i≤4) (liftY:K[X])
     (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
@@ -711,7 +639,6 @@ theorem native_horizontal_slope_contact_flat_lift {D:KerD45Data} (i:I)
   intro n hn
   rw [spatial_shift_coeff]
   exact (D.local_biMult_f0_f1 i).2 n 0 (by omega)
-
 private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
     (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
     (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
@@ -722,9 +649,6 @@ private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
   constructor <;>
     simp only [Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow] <;>
     norm_num [gj_derivative,KerD45Data.A0sh,KerD45Data.Bsh,add_comp,mul_comp,C_comp] <;> ring
-
-/-- Preserve all three differentiated contact bounds while substituting a
-flat polynomial ordinate. The plane denominator may vanish at the node. -/
 theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (small:D.k i≤4) (liftY:K[X]) (flat:liftY.derivative=0)
     (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
@@ -778,16 +702,11 @@ theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D
     apply dm 2 _ (by omega)
     rw [← h2]
     exact native_even_ordinate_contact i 4 (Or.inr (Or.inr rfl))
-
 section Chart
 variable {F:Type*} [Field F] [CharP F 2]
-
 end Chart
-
 section OriginalChart
 variable {F:Type*} [Field F] [CharP F 2]
-
 end OriginalChart
-
 end ProximityPrize.SubmissionBinaryLower.B6407HighThreeProfile
 end

@@ -33,13 +33,13 @@ set_option maxHeartbeats 850000
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
-theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
+theorem data_gcd {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     (d:∀z∈V,NativeAt g z (P z) (Az z))
     (ch:∀z h,Charges (d z h).D t) (A:K[X]) (am:A.Monic) (ga:∀z h,GCD t ((d z h).D.gj 0) A)
     (tight:Bool) (duo:tight=true→∀z hz,loc (sites g t)∣t→loc (sites g t)∣(d z hz).D.gj 0 →
        Fixed.DuoIn50 t (loc (sites g t)) (d z hz).D.F):
     ∃p:B6430StrongFourthGates.Motion48.Data g (sites g t) V P t,
-      p.E.natDegree=(sites g t).card∧p.D.natDegree+p.E.natDegree≤ t.natDegree∧p.tight=tight:=by
+      p.E.natDegree=(sites g t).card∧p.D.natDegree+p.E.natDegree≤ t.natDegree∧p.tight=tight∧p.D.natDegree+p.E.natDegree=A.natDegree:=by
   obtain ⟨z,hz⟩:=Finset.card_pos.mp (show 0< V.card by omega)
   obtain ⟨R,eq,rm,cop⟩:=et (d z hz) (ch z hz) (ga z hz) am V sz
   let E:=loc (sites g t)
@@ -52,12 +52,14 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     obtain ⟨e0,e1⟩:=coords (d y hy)
     rw [←(d y hy).message]
     exact (ch y hy).center e0 e1 (d y hy).contact.symm (ba.trans at₁) (ba.trans (ga y hy).2.1)
+  have deq:R.natDegree+E.natDegree=A.natDegree:=by
+    rw [eq,natDegree_mul rm.ne_zero em.ne_zero]
   have bd:R.natDegree+E.natDegree≤ t.natDegree:=by
     have:=natDegree_le_of_dvd at₁ tm.ne_zero
     rwa [eq,natDegree_mul rm.ne_zero em.ne_zero] at this
   refine ⟨⟨R,E,ca g.F,cb g.F,rm,em,tm,ea.trans at₁,cop,coeff_cap g.F q 0,coeff_cap g.F q 1,
     ?_,ce R ra,ce E ea,?_,?_,fun i hi=>loc_factor i (sites g t) hi,?_,tight,?_,
-    fun i hk hi=>free_sites (d z hz) (ch z hz) i hk hi V sz⟩,?_,?_,rfl⟩
+    fun i hk hi=>free_sites (d z hz) (ch z hz) i hk hi V sz⟩,?_,?_,rfl,?_⟩
   · intro y hy
     rw [←(d y hy).contact]
     exact (ch y hy).shape
@@ -84,6 +86,18 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     exact loc_deg (sites g t)
   · dsimp only
     exact bd
+  · dsimp only
+    exact deq
+
+theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
+    (d:∀z∈V,NativeAt g z (P z) (Az z))
+    (ch:∀z h,Charges (d z h).D t) (A:K[X]) (am:A.Monic) (ga:∀z h,GCD t ((d z h).D.gj 0) A)
+    (tight:Bool) (duo:tight=true→∀z hz,loc (sites g t)∣t→loc (sites g t)∣(d z hz).D.gj 0 →
+       Fixed.DuoIn50 t (loc (sites g t)) (d z hz).D.F):
+    ∃p:B6430StrongFourthGates.Motion48.Data g (sites g t) V P t,
+      p.E.natDegree=(sites g t).card∧p.D.natDegree+p.E.natDegree≤ t.natDegree∧p.tight=tight:=by
+  obtain ⟨p,ed,dd,zt,_⟩:=data_gcd sz t tm d ch A am ga tight duo
+  exact ⟨p,ed,dd,zt⟩
 
 end
 end Motion48

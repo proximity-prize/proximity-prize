@@ -1,21 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaCompanionFinite6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.CrossObjective6430
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -24,15 +18,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem companion_three6430 {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -99,7 +90,6 @@ theorem companion_three6430 {D : KerD45Data} (S : KerD45Syzygy D)
     have e := (general_polar_quotient_order x qN vn mN line' (pp.imp_right (by omega))).2
     omega
   · omega
-
 theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
     (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -260,5 +250,4 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
       obtain ⟨i,_,eq⟩ := Finset.mem_map.mp hx
       exact loc ⟨i,eq.symm⟩
     exact off me lc (Or.inl ⟨rfl,lc⟩)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

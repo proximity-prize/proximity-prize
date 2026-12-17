@@ -9,54 +9,39 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open B6401Params B6407IntFarkas B6407Table4Common B6407Table4NonK
 open NonzeroP0
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 8500
-
 attribute [local irreducible] pointA
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 end
 section
 set_option Elab.async false
-
--- merged module BetaKernelNonzeroFields
 section Merged_BetaKernelNonzeroFields
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6407Table4Common B6407Table4NonK B6407NativePlace
 open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors
-
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6400
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "E" => FractionRing Fld[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem poly_nonzero (p:Fld[X]) (h:p≠0):planeMap p≠0:=
   fun e=> h ((IsFractionRing.injective Fld[X] E) (by simpa using e))
-
 private theorem locator_nonzero:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 noncomputable def Evalue {D:KerD45Data} (S:KerD45Syzygy D) (q r:Fld[X]):E:=
   planeMap q*((planeMap r+planeMap q*(planeValue S)^2)/(planeMap Ndom)^2)
-
 noncomputable def kval (p q r:Fld[X]):E:=
   ((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2
-
 noncomputable def polarValue {D:KerD45Data} (R:E) (scale:Fld):E:=
   planeMap (C scale)*(planeMap (D.gj 2))^2*R^4
-
 theorem nonzero_E {D:KerD45Data} (S:KerD45Syzygy D) (hP0:S.P0≠0)
     (q r:Fld[X]) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -72,7 +57,6 @@ theorem nonzero_E {D:KerD45Data} (S:KerD45Syzygy D) (hP0:S.P0≠0)
   intro bad
   have z:e=0:=(mul_eq_zero.mp bad).resolve_left (poly_nonzero _ qn)
   exact pt (by simpa [z] using val.symm)
-
 theorem nonzero_k {D:KerD45Data} (S:KerD45Syzygy D) (p q r:Fld[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -88,9 +72,6 @@ theorem nonzero_k {D:KerD45Data} (S:KerD45Syzygy D) (p q r:Fld[X])
   have qn:=poly_nonzero _ (mt (comp_X_sq_eq_zero_iff _).mp S.Q2_ne_zero)
   intro e
   exact (mul_ne_zero (pow_ne_zero 2 pn) qn) (by simpa [e] using vol.symm)
-
-/-- The signed degree of the native shifted minor. This preserves denominator
-degree even when the rational shifted Wronskian has finite poles. -/
 theorem shifted_degree {D:KerD45Data} (S:KerD45Syzygy D) (Pnonzero:S.P0≠0)
     (q r:Fld[X]) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -114,8 +95,6 @@ theorem shifted_degree {D:KerD45Data} (S:KerD45Syzygy D) (Pnonzero:S.P0≠0)
     rw [spatialDegree_mul (poly_nonzero _ qn) en,spatialDegree_algebraMap]
   push_cast at degrees
   omega
-
-/-- Signed determinant degree from the true native discriminant identity. -/
 theorem determinant_degree {D:KerD45Data} (S:KerD45Syzygy D) (p q r:Fld[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -138,30 +117,21 @@ theorem determinant_degree {D:KerD45Data} (S:KerD45Syzygy D) (p q r:Fld[X])
     natDegree_comp_X_sq S.p,natDegree_comp_X_sq S.Q2,locator_degree] at degrees
   push_cast at degrees
   omega
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
-
 end Merged_BetaKernelNonzeroFields
-
--- merged module BetaKernelNonzeroBoundRows
 section Merged_BetaKernelNonzeroBoundRows
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6407Table4Common B6407Table4NonK B6407NativePlace
 open B6407ExteriorNative B6407TerminalResultant
 open BetaKernel.NonzeroP0
-
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8500
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "E" => FractionRing Fld[X]
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] pointA
-
 structure Geometry {D:KerD45Data} (S:KerD45Syzygy D) where
   p:Fld[X]
   q:Fld[X]
@@ -176,7 +146,6 @@ structure Geometry {D:KerD45Data} (S:KerD45Syzygy D) where
   scaleNonzero:scale≠0
   fourth:(planeMap q*planeValue S+planeMap p)^2 =
     (planeMap Ndom)^2*polarValue (D:=D) R scale
-
 structure VerifiedFieldRows (x:Assignment):Prop where
   h59:x.eps=max 0 (2097152*(x.z10-x.z9)-1048575)
   h60:1048576+x.ph=2097152*(x.z9/2+x.z12)
@@ -192,25 +161,19 @@ structure VerifiedFieldRows (x:Assignment):Prop where
     (4194304+x.k)-2097152*x.z9
   h66:x.k≤max x.«E» (2*x.a+4*x.r)
   h67:2*x.a+4*x.r≤max x.k x.«E»
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.NonzeroFields
-
 end Merged_BetaKernelNonzeroBoundRows
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 3400000
 set_option maxRecDepth 7300
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -219,31 +182,24 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private noncomputable def polarSupport41 (u:FractionRing L[X]):Finset L:=
   (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-
 private theorem polarSupport41_sum (u:FractionRing L[X]) (A:Finset L) (h:polarSupport41 u⊆A):
     (∑ x∈A,ord x u)=spatialDegree u:=
   sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
-
 private theorem nz (a:K[X]) (an:a≠0):planeMap a≠0:=
   fun z=> an ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem mn₀:Ndom≠0:=fun z=> by
   have d:=locator_degree
   rw [z,natDegree_zero] at d
   omega
-
 private theorem mn:planeMap Ndom≠0:=nz _ mn₀
-
 private theorem pure_polar_arithmetic (t l a φ ρ k Δ v:ℤ)
     (strict:3*t+4*l<1048576+2*v) (v0:0≤ v) (l0:0≤ l) (aCap:a≤ t)
     (φMin:v-l≤φ) (kMin:4*v-2*l≤ k) (Jmin: -Δ≤ a+2*ρ)
     (mass:2*Δ+2*v≤ k+4*l) (res:a+4*ρ+4*k+2097152≤9*t-24)
     (degree:1048576+2*φ+2*ρ≤ k∨1048576+2*φ+2*ρ≤2*a+4*ρ):False:=by
   rcases degree with h|h <;> omega
-
 theorem native_odd_degree_lower41 {D:KerD45Data}
     (bn:D.gj 1≠0) (cap: ∀ i,D.k i≤3) (O₀:rationalOdd (nativeBetaCoefficient D)≠0):
     (D.n3:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd (nativeBetaCoefficient D)):=by
@@ -319,7 +275,6 @@ theorem native_odd_degree_lower41 {D:KerD45Data}
   have lo:=sum_allowance_le D A
   rw [spatialDegree_extend jK _ O₀] at res
   omega
-
 theorem native_determinant_degree_lower51 {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -332,7 +287,6 @@ theorem native_determinant_degree_lower51 {D:KerD45Data} (S:KerD45Syzygy D)
   have s₂:=S.U_counts_ineqs.2.1
   have s₃:=S.U_counts_ineqs.2.2.1
   omega
-
 theorem native_determinant_degree_lower {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -345,9 +299,6 @@ theorem native_determinant_degree_lower {D:KerD45Data} (S:KerD45Syzygy D)
   have s₂:=S.U_counts_ineqs.2.1
   have s₃:=S.U_counts_ineqs.2.2.1
   omega
-
-/-- The nonsquare, nonzero-P₀ branch cannot have a pure M³ plane value.
-The true resultant degree and the summed native polar mass suffice. -/
 theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
     (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -355,7 +306,7 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
     (R:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4)
     (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
-    (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ)):False:=by
   let a:=planeMap (D.gj 2)
   let M:=planeMap Ndom
@@ -454,6 +405,5 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
     simpa only [Nat.cast_zero,Nat.cast_ofNat,zero_add] using b
   exact pure_polar_arithmetic t l _ _ _ _ Δ (D.n3:ℤ) gate (by positivity) (by unfold l;positivity) aCap
     φMin kMin Jlower mass resCap (le_max_iff.mp castb)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

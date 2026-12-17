@@ -25,18 +25,14 @@ structure Graph (K:Type) [Field K] (q d:ℕ) where
   rd: ∀z∈S,(A+C (z^q)*B).natDegree=d
   pr: ∀z∈S,IsCoprime (A+C (z^q)*B) B
   cp: ∀z∈S,∀y∈S,z≠y→IsCoprime (A+C (z^q)*B) (A+C (y^q)*B)
-
 namespace Graph
 variable {q d:ℕ} (g:Graph K q d)
 def r (z:K):=g.A+C (z^q)*g.B
-
 theorem dr (z:K):(g.r z).derivative=0:=by
   rw [r,derivative_add,derivative_C_mul,g.da,g.db,mul_zero,add_zero]
-
 theorem nz (z:K) (hz:z∈g.S):g.r z≠0:=by
   have hh:0<(g.r z).natDegree:=(g.rd z hz).symm ▸ g.hd
   exact fun e=> by simp [e] at hh
-
 theorem poly_zero (P:K[X]) (pd:P.natDegree< g.S.card*d)
     (div:∀z∈g.S,g.r z∣P):P=0:=by
   by_contra pn
@@ -49,7 +45,6 @@ theorem poly_zero (P:K[X]) (pd:P.natDegree< g.S.card*d)
     (f:=fun _=> d) (g:=fun z=> (g.r z).natDegree) (fun z hz=> (g.rd z hz).symm.le)).trans cap
   simp only [Finset.sum_const,nsmul_eq_mul] at size
   exact pd.not_ge size
-
 theorem linear_zero (P Q:K[X]) {e:ℕ} (size:d+2*e< g.S.card*d)
     (pd:P.natDegree≤ e) (qd:Q.natDegree≤ e) (q1:q=1→Q=0)
     (div:∀z∈g.S,g.r z∣P+C z*Q):P=0∧Q=0:=by
@@ -93,6 +88,5 @@ theorem linear_zero (P Q:K[X]) {e:ℕ} (size:d+2*e< g.S.card*d)
     exact (mul_dvd_mul_iff_left (g.nz z hz)).mp dv
   exact red (eq_zero_of_pow_eq_zero V)
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

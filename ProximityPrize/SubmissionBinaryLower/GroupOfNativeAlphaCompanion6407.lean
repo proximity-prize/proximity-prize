@@ -6,44 +6,34 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 200000
 set_option maxRecDepth 5600
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
-
 noncomputable def secondG (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
   alphaG (C A.gamma) A.nu B.num B.den
-
 noncomputable def cross (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : K[X] :=
   A.layer.num*B.den+B.num*A.layer.den
-
 noncomputable def secondPhi (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : E :=
   planeMap B.den*R+planeMap (A.secondG B)*T
-
 theorem cross_locator (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
     C A.gamma*A.cross B=A.G*B.den+A.secondG B*A.layer.den := by
   unfold cross G secondG alphaG
   linear_combination -(A.nu*A.layer.den*B.den)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem cross_eq (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :
     A.P=B.next*(planeMap (A.cross B))^2 :=
   alpha_second_cross A.layer B
-
 theorem phi_ne (A : NativeAlphaData s p q R T) (r : K[X]) (p0 : s.P0≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative)
@@ -53,7 +43,6 @@ theorem phi_ne (A : NativeAlphaData s p q R T) (r : K[X]) (p0 : s.P0≠0)
   intro zero
   apply native_shifted_quotient_nonzero s p0 q r q2 r2
   rw [A.shifted_eq r p2 q2 r2 normal,zero,zero_pow (by decide),mul_zero]
-
 theorem common_companion_of_secondPhi_zero (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (h : A.secondPhi B=0) :
@@ -74,7 +63,6 @@ theorem common_companion_of_secondPhi_zero (A : NativeAlphaData s p q R T)
   refine ⟨U,rr,t,?_⟩
   unfold phi
   linear_combination planeMap A.layer.den*rr+planeMap A.G*t-U*eq
-
 theorem cross_ne_of_secondPhi_zero (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (h : A.secondPhi B=0) (ph : A.phi≠0) : A.P≠0 := by
@@ -85,23 +73,18 @@ theorem cross_ne_of_secondPhi_zero (A : NativeAlphaData s p q R T)
     sq_eq_zero_iff.mp ((mul_eq_zero.mp pz).resolve_left B.next_ne)
   apply ph
   rw [eq,w,mul_zero,zero_mul]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open B6407ExteriorNative ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 4350
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -109,17 +92,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
-/-- Native shifted plane information used by the second alpha layer.
-The integer m is its effective local pole order. -/
 theorem native_alpha_shifted_plane_geometry_credit {D : KerD45Data} (s : KerD45Syzygy D)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -299,7 +277,6 @@ theorem native_alpha_shifted_plane_geometry_credit {D : KerD45Data} (s : KerD45S
       exact loc ⟨j,e.symm⟩
     obtain ⟨m,h⟩ := off 0 me ic (Or.inl rfl) (alphaThreeCredit_exterior D x loc)
     exact ⟨0,0,m,by simpa only [C_0,map_zero,add_zero,mul_zero] using h⟩
-
 theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D)
     (p0 : s.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -332,16 +309,10 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
     native_alpha_shifted_plane_geometry_credit s p0 bn p q r qn p2 q2 r2 cap primitive x
   have c0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
   exact ⟨y,e,m,site,me,bh,m0,by linarith only [mθ,c0],rest⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-/-!
-Second-order constraint supplied by the square root of the corrected
-quartic. We keep the pole order of the translated representative and
-differentiate only after clearing the leading coefficient.
--/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -356,7 +327,6 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 attribute [local irreducible] Ndom
-
 private theorem polar_square41 (a b c M γ R T q p V g y d f : G)
     (an : a≠0)
     (ab : a*b=M*(f^2*y))
@@ -383,7 +353,6 @@ private theorem polar_square41 (a b c M γ R T q p V g y d f : G)
   calc
     _ = γ^4*a^2*(V+M*T)^4+((M*f)^2*d^4)*V^2 := by ring
     _ = _ := by rw [sh]; exact out
-
 private theorem nonnegative_derivative41 (x : L) {u : G} (h : 0≤ ord x u) :
     0≤ ord x (∂ u) := by
   by_cases z : u=0
@@ -408,7 +377,6 @@ private theorem nonnegative_add41 (x : L) {a b : G}
 private theorem nonnegative_square41 (x : L) {a : G} (ha : 0≤ ord x a) : 0≤ ord x (a^2) := by
   rw [pow_two]
   exact nonnegative_mul41 x ha ha
-
 theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
     (an : a≠0) (Mn : M≠0) (fn : f≠0) (dn : d≠0) (qn : Q≠0)
     (ab : a*b=M*(f^2*y))
@@ -454,7 +422,6 @@ theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
   rw [← id,ord_mul _ (mul_ne_zero (pow_ne_zero _ qn) (pow_ne_zero _ dn)) (mul_ne_zero an vn),
     ord_mul _ (pow_ne_zero _ qn) (pow_ne_zero _ dn),ord_pow _ qn,ord_pow _ dn,ord_mul _ an vn] at h
   omega
-
 theorem polar_den_unit41 (x : L) (M γ y d g : G)
     (Mn : M≠0) (cn : γ≠0) (yn : y≠0) (dn : d≠0) (gn : g≠0)
     (locator : M*d^4=γ^4*y+g^4)
@@ -467,7 +434,6 @@ theorem polar_den_unit41 (x : L) (M γ y d g : G)
   rw [←locator,ord_mul _ Mn (pow_ne_zero _ dn),ord_pow _ dn,
       ord_mul _ (pow_ne_zero _ cn) yn,ord_pow _ cn] at h
   omega
-
 theorem right_quartic_order41 (x : L) (M R T : G)
     (Mn : M≠0) (Rn : R≠0) (Tn : T≠0) (e piBound : ℤ)
     (me : ord x M=e) (eh : e≤1) (wn : R^4+M*T^4≠0)
@@ -478,6 +444,5 @@ theorem right_quartic_order41 (x : L) (M R T : G)
     (show R^4+M*T^4+M*T^4≠0 from eq.symm ▸ pow_ne_zero _ Rn)
   rw [eq,ord_mul _ Mn (pow_ne_zero _ Tn),ord_pow _ Tn,ord_pow _ Rn] at low
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

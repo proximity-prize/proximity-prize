@@ -18,25 +18,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 namespace Equiv
 variable (u:v.Equiv w) {U:Finset K}
 open B6407Prefix.Sphere47
-
 section
 theorem shift_graph47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     {A:K[X]} (move:u.shift47 a y=u.denom y*A):
@@ -59,14 +54,12 @@ theorem shift_graph47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     rw [formGraph p w (u.good y hy).mem] at nn
     have n:=(mul_ne_zero (mul_ne_zero (pow_ne_zero 4 (u.good a ha).rn) (pow_ne_zero 4 v.tn))
       (right_ne_zero_of_mul nn))
-
     have e:v.u y a=v.u a y:=by unfold LinearJet.Pencil.Reduced.u;rw [add_comm]
     rw [←v.form_pull y a _ _,e,mul_one,
       show p.r a*v.t*w.P y+v.u a y=u.denom y*A from move,
       show p.r y*v.t*1=u.denom y*1 from rfl,form_scale] at n
     rw [←hOne,←x.hform p a (u.good a ha).mem]
     exact mul_ne_zero (j.hn a (u.good a ha).mem) (right_ne_zero_of_mul n)
-
 theorem shift_degree47 {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree) {A:K[X]} (move:u.shift47 a y=u.denom y*A):
     A.natDegree≤1048575:=by
@@ -86,16 +79,13 @@ theorem shift_degree47 {a y:K} (ha:a∈u.V) (hy:y∈u.V)
       omega
   rw [move,natDegree_mul (u.dn hy) n] at bd
   omega
-
 end
 section
 def deviation47 (_u:v.Equiv w) (_g:Model u₀ u₁ q) (i:I):=
   let c:=BinaryIRSProfile.domain i
   (p.r₀.eval c*u₁ i+p.r₁.eval c*u₀ i)*v.t.eval c+v.V.eval c
-
 def bad47 (_x:Pin f w g P Az) (y:K):Finset I:=
   (Az y).filter (fun i=>u.deviation47 g i≠0)
-
 theorem deviation_formula47 (g:Model u₀ u₁ q) (a y:K) (i:I):
     let c:=BinaryIRSProfile.domain i
     (u.denom a).eval c*(u₀ i+y^q*u₁ i)+(v.u a y).eval c+
@@ -106,13 +96,11 @@ theorem deviation_formula47 (g:Model u₀ u₁ q) (a y:K) (i:I):
   simp only [eval_add,eval_mul,eval_C,deviation47]
   change _=(a^q+y^q)*((p.r₀.eval c*u₁ i+p.r₁.eval c*u₀ i)*v.t.eval c+v.V.eval c)
   linear_combination (p.r₀.eval c*u₀ i+p.r₁.eval c*a^q*y^q*u₁ i)*v.t.eval c*CharTwo.two_eq_zero (R:=K)
-
 theorem power_ne47 (hq:q=1∨q=2) {y a:K} (ne:y≠a):y^q+a^q≠0:=by
   intro e
   have n:=(collision_char47 hq ne).ne_zero
   rw [←map_add,e,map_zero] at n
   exact n rfl
-
 theorem denom_eval47 (td:v.t.natDegree=0) {y:K} (sn:IsCoprime (p.r y) Ndom)
     (i:I):(u.denom y).eval (BinaryIRSProfile.domain i)≠0:=by
   rw [denom,eval_mul]
@@ -125,7 +113,6 @@ theorem denom_eval47 (td:v.t.natDegree=0) {y:K} (sn:IsCoprime (p.r y) Ndom)
     intro e
     have t:=congrArg (fun p:K[X]=>p.eval (BinaryIRSProfile.domain i)) b
     simp only [eval_mul,e,zero_mul,eval_one,zero_ne_one] at t
-
 theorem deviation_vanish47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
     (i:I) (hk:1≤ g.k i):u.deviation47 g i=0:=by
@@ -138,14 +125,12 @@ theorem deviation_vanish47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   dsimp only at e
   rw [sw,z,mul_comm (u₀ i+a^q*u₁ i),CharTwo.add_self_eq_zero] at e
   exact (mul_eq_zero.mp e.symm).resolve_left (power_ne47 hq ne)
-
 end
 section
 theorem msg_receiver47 (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I) (h:i∈Az y):
     (w.P y).eval (BinaryIRSProfile.domain i)=u₀ i+y^q*u₁ i:=by
   let d:=x.d y (u.good y hy).mem
   rw [x.msg y (u.good y hy).mem,d.D.hagree i (by rwa [d.fitSet]),d.received]
-
 theorem bad_disjoint47 (x:Pin f w g P Az) (hq:q=1∨q=2)
     {a y:K} (ha:a∈u.V) (hy:y∈u.V) (e:u.tag47 a=u.tag47 y) (ne:a≠y):
     Disjoint (u.bad47 x a) (u.bad47 x y):=by
@@ -159,15 +144,13 @@ theorem bad_disjoint47 (x:Pin f w g P Az) (hq:q=1∨q=2)
   dsimp only at eq
   have z:(a^q+y^q)*u.deviation47 g i=0:=by linear_combination E-eq
   exact n ((mul_eq_zero.mp z).resolve_left (power_ne47 hq ne))
-
 noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.deviation47 g i≠0
-
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
     {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-    1478901≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+    1478821≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
   let d:=x.d y (u.good y hy).mem
-  have n:1478901≤(Az y).card:=by rw [←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+  have n:1478821≤(Az y).card:=by rw [←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
   have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
     intro i hi
     by_cases t:u.deviation47 g i=0
@@ -181,7 +164,6 @@ theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
       exact (eq_neg_of_add_eq_zero_left eq).trans (CharTwo.neg_eq _)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hi,t⟩)
   exact n.trans ((Finset.card_le_card sub).trans (Finset.card_union_le _ _))
-
 end
 section
 open Layer47
@@ -199,7 +181,6 @@ private theorem count_mass {D:Type*} [DecidableEq D] (T:Finset K) (A:K→ Finset
     _ ≤ ∑b∈T,(A b).card:=Finset.sum_le_sum mn
     _=(T.biUnion A).card:=(Finset.card_biUnion pd).symm
     _≤ G.card:=Finset.card_le_card sub
-
 theorem bad_pair47 (x:Pin f w g P Az) (hq:q=1∨q=2) (all:∀y∈U,u.Admit B g y) (y:K):
     ((group u.tag47 U (u.tag47 y)):Set K).PairwiseDisjoint (u.bad47 x):=by
   intro b hb c hc ne
@@ -208,7 +189,6 @@ theorem bad_pair47 (x:Pin f w g P Az) (hq:q=1∨q=2) (all:∀y∈U,u.Admit B g y
   obtain ⟨mb,eb⟩:=Finset.mem_filter.mp hb
   obtain ⟨mc,ec⟩:=Finset.mem_filter.mp hc
   exact u.bad_disjoint47 x hq (all b mb).mem (all c mc).mem (eb.trans ec.symm) ne
-
 theorem bad_mass47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
     {a y:K} (ha:a∈u.V) (m:ℕ)
@@ -232,7 +212,6 @@ theorem bad_mass47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   intro i hi
   rw [(x.d a (u.good a ha).mem).orders]
   exact (Finset.mem_filter.mp (g0 hi)).2
-
 end
 section
 theorem shift_injective47 (a:K) (ha:a∈u.V) (Q:K→ K[X])
@@ -245,7 +224,6 @@ theorem shift_injective47 (a:K) (ha:a∈u.V) (Q:K→ K[X])
   rw [move y hy,move b hb,e,mul_right_comm (u.denom y),
     mul_right_comm (u.denom b) (Q b),mul_comm (u.denom b) (u.denom y),CharTwo.add_self_eq_zero] at E
   exact mul_ne_zero (u.dn ha) (u.detne (all y hy) (all b hb) n) E.symm
-
 end
 end Equiv
 end LinearJet.Pencil.Reduced

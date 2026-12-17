@@ -6,17 +6,14 @@ set_option Elab.async false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8000
 open FifthJet.Trial
-
 def Rate47 (a : ℤ) : Prop := a=0 ∨ a=2 ∨ a=3
 def oneED47 (a : ℤ) : ℤ := if a=0 then -28 else -42-a
 def dSpec47 (a : ℤ) : Spec :=
   ⟨-84,0,0,-28,oneED47 a,-56,14-a,84,-84,-84,-84,-42-a,-28,0,0,-84,-28,false,84,28⟩
-
 def Blend47 (a m z b ν y : ℤ) : Prop :=
   ∃ w d : ℤ, y=(14-a)*w+a*d ∧ HigherE45 .psi m b ν w ∧
    (m=0 → 0< z → min 0 b≤ w) ∧ w-w%2≤ d ∧ (a=0 → w%2=0) ∧ (a≠0 → m=1 → b=7 → 0≤ d)
 variable {a m b ν y z H G L h K r w : ℤ}
-
 private theorem normalize47 (ra : Rate47 a) (ed : Blend47 a m z b ν y) :
     (-84+14*min 0 b-a ≤ y) ∧ (0≤ b → -84≤ y) ∧
     (m=0 → 0< z → 0≤ b → 0≤ y) ∧ (m=0 → b=0 → 0≤ y) ∧
@@ -33,10 +30,8 @@ private theorem normalize47 (ra : Rate47 a) (ed : Blend47 a m z b ν y) :
   rcases ra with rfl|rfl|rfl <;> simp only [oneED47, ite_true, ite_false, zero_ne_one,
     ne_eq, not_true_eq_false, zero_mul, mul_zero] <;> refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
   all_goals first | omega | (intro x; intro t; have := pole x t; omega) | (intro n; omega)
-
 theorem sevenED47 (ra : Rate47 a) (ed : Blend47 a m z b ν y)
     (mm : m=1) (bb : b=7) : -84+6*a ≤ y := (normalize47 ra ed).2.2.2.2.2.2.2 mm bb
-
 theorem edInfo47 (ra : Rate47 a) (hm : 1≤ m) (hb : 0≤ b)
     (p : Blend47 a m z b ν y) : Info (dSpec47 a) m b ν y z := by
   have floor := (normalize47 ra p).2.1 hb
@@ -80,13 +75,11 @@ theorem edInfo47 (ra : Rate47 a) (hm : 1≤ m) (hb : 0≤ b)
     unfold y at this
     linarith only [this]
   · exact E 6 (n3 a b c) (by decide)
-
 def ZeroED47 (a H t L xT yT : ℤ) : Prop :=
   (t=0 ∧ 0≤ L ∧ 0≤ xT ∧ 0≤ yT) ∨ (4*t=H ∧ oneED47 a*H≤ yT) ∨
   (2*H≤4*t ∧ -84*H≤ yT) ∨
   (4*t= -H ∧ -H≤ xT ∧ -28*H≤ yT) ∨ (4*t= -H ∧ 0≤ yT) ∨
   (4*t≤ -2*H ∧ (14+a)*(4*t)-(84-2*a)*H≤ yT)
-
 theorem zeroED47 (a t : ℤ) (ra : Rate47 a) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
     (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h) (hp : b= -1 → -1≤ h)
     (p : Blend47 a (0/H) z b 0 y) : ZeroED47 a H t L (H*h) (H*y) := by
@@ -135,10 +128,8 @@ theorem zeroED47 (a t : ℤ) (ra : Rate47 a) (hH : 16≤ H) (hz : 0≤ z) (hd : 
     have : -84*H≤ H*y := by nlinarith only [this,nn]
     have : 2*H≤4*t := by nlinarith only [hu,hu',hH]
     omega
-
 def FarED47 (a H t yT : ℤ) : Prop :=
   (4*t≤ -H ∧ 14*(4*t)-(84+a)*H≤ yT) ∨ (0≤4*t ∧ -84*H≤ yT)
-
 theorem farED47 {t : ℤ} (ra : Rate47 a) (hH : 16≤ H) (hb : H*b=4*t)
     (p : Blend47 a m z b 0 y) : FarED47 a H t (H*y) := by
   obtain ⟨lo,hi,_⟩ := normalize47 ra p
@@ -147,5 +138,4 @@ theorem farED47 {t : ℤ} (ra : Rate47 a) (hH : 16≤ H) (hb : H*b=4*t)
     exact .inl ⟨by nlinarith only [hH,hb,hn],by nlinarith only [hH,hb,lo]⟩
   · have hh := hi (by omega)
     exact .inr ⟨by nlinarith only [hH,hb,show 0≤ b by omega],by nlinarith only [hH,hh]⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

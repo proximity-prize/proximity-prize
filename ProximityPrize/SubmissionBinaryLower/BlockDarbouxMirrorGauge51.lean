@@ -44,7 +44,7 @@ def weight51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool) :=
   Darboux51.Sections51.Grove.earned plan (hit51 D P Q v) (r51 D P Q v) (speed51 D P Q B v)
 def area51 (S:KerD45Syzygy D) (i:I):ℕ :=
   (if D.k i=0 then 1706 else if D.k i=1 then 3412 else
-    if D.k i=3 then 6392 else if i∈off S then 5392 else 3992)
+    if D.k i=3 then 6392 else if i∈off S then 4160 else 3992)
 def bounty51 (S:KerD45Syzygy D) (v:L):ℕ :=
   if e:∃i:I,x i=v then area51 S e.choose else 0
 theorem bounty_grid (S:KerD45Syzygy D) (i:I):bounty51 S (x i)=area51 S i:=by

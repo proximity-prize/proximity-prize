@@ -24,11 +24,9 @@ structure Relief50 (t:K[X]) (f h H:BiPoly K):Prop where
   cop:IsCoprime t (H.coeff 0)
   lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=A+Z₀*H ∧
         Taper t A 0∧A.natDegree≤6∧Taper t Z₀ 1∧Z₀.natDegree≤2
-
 def Part50 (t:K[X]) (H:BiPoly K) (m U D:ℕ) (Q:BiPoly K):Prop:=
   ∃P R:BiPoly K,Q=H^m*P+R∧P.natDegree≤ U∧Taper t R D
 variable {t:K[X]} {H f h:BiPoly K} {s n J m U D:ℕ}
-
 theorem Part50.sum {ι:Type} {I:Finset ι} (F:ι→ BiPoly K)
     (all:∀i∈I,Part50 t H m U D (F i)):Part50 t H m U D (∑i∈I,F i):=by
   classical
@@ -40,7 +38,6 @@ theorem Part50.sum {ι:Type} {I:Finset ι} (F:ι→ BiPoly K)
     refine ⟨P₁+P₂,R₁+R₂,?_,(natDegree_add_le _ _).trans (max_le d₁ d₂),?_⟩
     · rw [Finset.sum_insert ha,p₁,p₂];ring
     · intro k;rw [coeff_add];exact dvd_add (t₁ k) (t₂ k)
-
 theorem Relief50.slab (p:Relief50 t f h H) (ns:n≤ s) (sj:s≤ J)
     (j:ℕ) (js:j≤ s) (W:BiPoly K) (wd:W.natDegree≤ J-j):
     Part50 t H (s-n) (J+s+4*n) (J-n) (W*f^j*h^(s-j)):=by
@@ -70,7 +67,6 @@ theorem Relief50.slab (p:Relief50 t f h H) (ns:n≤ s) (sj:s≤ J)
     have tap:=(p.td.pow (s-i)).mul ((((Taper.small (t:=t) wd).mul (at₀.pow i)).mul (zt.pow (j-i))).mul tn |>.mul (tg.pow (s-j)))
     intro k
     exact (pow_dvd_pow _ (by omega)).trans (tap k)
-
 theorem Relief50.res {F G:ContactPoly K} (p:Relief50 t (F.coeff 0) (F.coeff 1) H)
     (ns:n≤ s) (sj:s≤ J) (gd:∀j,(G.coeff j).natDegree≤ J-j):
     Part50 t H (s-n) (J+s+4*n) (J-n) (F.resultant G 1 s):=by
@@ -100,15 +96,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48 Pole48.Fixed
 namespace Motion48
@@ -116,7 +108,6 @@ noncomputable section
 section
 set_option maxHeartbeats 3700000
 variable {t:K[X]}
-
 structure PoleJet50 (D:KerD45Data) (t:K[X]) where
   g:K[X]
   A:K[X]
@@ -134,7 +125,6 @@ structure PoleJet50 (D:KerD45Data) (t:K[X]) where
   da:t∣(g*A).derivative-ρ*A
   db:t∣(g*B).derivative-ρ*B
   dc:t∣(g*C₀).derivative-ρ*C₀
-
 theorem pole_reduce50 (tn:t≠0) (jet:Jet50 D t)
     (simple:∀x:L₀,zmap x t=0→zmap x (D.gj 0)=0→zmap x (D.gj 0).derivative≠0):
     Nonempty (PoleJet50 D t):=by
@@ -193,7 +183,6 @@ theorem pole_reduce50 (tn:t≠0) (jet:Jet50 D t)
     exact inv _ _ pn
   · rw [mul_assoc (-V),mul_assoc W]
     exact dvd_mul_of_dvd_right pk _
-
 end
 section
 set_option maxHeartbeats 700000
@@ -207,19 +196,15 @@ theorem taper_mono50 {d i:ℕ} {u:K[X]} (h:t^(i-d)∣u):
   split_ifs with e
   · subst k;exact h
   · exact dvd_zero _
-
 theorem taper_gen50 (t:K[X]) (k:ℕ) (u:K[X]):Taper t (C (t^k*u)*X^k) 0:=by
   apply taper_mono50
   rw [Nat.sub_zero]
   exact dvd_mul_right _ _
-
 theorem tap_const50 (u t:K[X]):Taper t (C u) 0:=Taper.small (by simp)
-
 theorem deg_mono50 (d:ℕ) (u:K[X]) {i:ℕ} (id:i≤ d):
     (C u*X^i).natDegree≤ d:=by
   apply natDegree_mul_le.trans
   simpa using id
-
 theorem pole_expand50 (p:PoleJet50 D t):
     ∃H,Relief50 t D.f0 D.f1 H:=by
   obtain ⟨m,hm,α₂,hα₂⟩:=p.m
@@ -261,7 +246,6 @@ theorem pole_expand50 (p:PoleJet50 D t):
     · exact taper_mono50 (i:=2) (u:=t*p.κ) (by change t^1∣t*p.κ;rw [pow_one];exact dvd_mul_right _ _)
   · unfold W
     exact (natDegree_add_le _ _).trans (max_le (deg_mono50 _ _ (by decide)) (deg_mono50 _ _ (by decide)))
-
 theorem relief_down50 {F G H:BiPoly K} (h:Relief50 t F G H) {u:K[X]} (ut:u∣t):Relief50 u F G H:=by
   have act {q:ℕ} {A:BiPoly K} (v:Taper t A q):Taper u A q:=fun k=>(pow_dvd_pow_of_dvd ut _).trans (v k)
   obtain ⟨g,A,Z₀,hm,fm,at₀,ad,zt,zd⟩:=h.lift
@@ -288,7 +272,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Fixed
 section
 variable {t:K[X]} {H f h P Q R:BiPoly K} {s n J m U D:ℕ}
-
 theorem Taper.pull50 (tap:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
     (pd:P.natDegree≤ U)
     (part:∀l≤ U,t^(l-D)∣(H*P).coeff l):Taper t P D:=by
@@ -311,13 +294,11 @@ theorem Taper.pull50 (tap:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
       exact (pow_dvd_pow _ (by omega)).trans a
     · rw [coeff_eq_zero_of_natDegree_lt (by omega:P.natDegree< l)]
       exact dvd_zero _
-
 theorem proj_taper50 (e:K[X]) (rt:Taper t R D):Taper t (projection e R) (D+1):=by
   intro k
   rw [proj_coeff]
   have dp:=span_dvd e _ t ((k-D)/2) ((pow_dvd_pow _ (by omega:2*((k-D)/2)≤ k-D)).trans (rt k))
   exact (pow_dvd_pow _ (by omega:k-(D+1)≤2*((k-D)/2))).trans dp
-
 theorem part_order50 (e:K[X]) (part:Part50 t H m U D Q) (even:m%2=0)
     (ht:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
     (low:∀l≤ U,t^(l-(D+1))∣(projection e Q).coeff l):
@@ -352,7 +333,6 @@ def steps50 (s J k:ℕ):=(k-J)/2+bonus50 s J k
 def Col50 (s J d:ℕ):=
   Σ k:Fin (J+4*s+1),Fin ((2*s-steps50 s J k.val)*d)
 instance (s J d:ℕ):Fintype (Col50 s J d):=by unfold Col50;infer_instance
-
 def equations50 (e t:K[X]) (s J:ℕ):
     BiPoly K →ₗ[K] (Col50 s J t.natDegree→ K) where
   toFun Q k:=((span e (Q.coeff k.1))%ₘ(t^(4*s))).coeff
@@ -365,7 +345,6 @@ def equations50 (e t:K[X]) (s J:ℕ):
     funext k
     simp only [Polynomial.coeff_smul,span,derivative_smul,mul_smul_comm,←smul_add,
       smul_modByMonic,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
-
 open B6402MissedFibres
 theorem span50 (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
     (Q:BiPoly K) (qd:Q.natDegree≤ J+4*s)
@@ -392,7 +371,6 @@ theorem span50 (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
       exact pp
     · rw [proj_coeff,coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree< k),derivative_zero,mul_zero,zero_add]
       exact dvd_zero _
-
 theorem tests50 (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
     (h f H Q:BiPoly K) (fl:flow f h Q=0)
     (fx:dXBi f=0) (cop:IsCoprime (C t) (projection e h))
@@ -416,7 +394,6 @@ theorem tests50 (e t:K[X]) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
     intro l hl
     exact (pow_dvd_pow _ (by omega:l-(J-n+1)≤4*s)).trans (ih l (by omega)))
   exact (pow_dvd_pow _ (by unfold steps50;unfold n;omega:2*steps50 s J k≤ k-(J-n+1))).trans (ep k)
-
 end
 section
 structure Duo50 (t e:K[X]) (f h H:BiPoly K):Prop where
@@ -425,11 +402,9 @@ structure Duo50 (t e:K[X]) (f h H:BiPoly K):Prop where
   cop:IsCoprime t (H.coeff 0)
   lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=C (e^2)*A+Z₀*H ∧
         Taper t A 0∧A.natDegree≤5∧Taper t Z₀ 1∧Z₀.natDegree≤1
-
 def Pair50 (t e:K[X]) (H:BiPoly K) (m U D n:ℕ) (Q:BiPoly K):Prop:=
   ∃P R:BiPoly K,Q=H^m*P+C (e^(2*n))*R∧P.natDegree≤ U∧Taper t R D
 variable {t e:K[X]} {H f h:BiPoly K} {s n J m U D:ℕ}
-
 theorem Pair50.sum {ι:Type} {I:Finset ι} (F:ι→ BiPoly K)
     (all:∀i∈I,Pair50 t e H m U D n (F i)):Pair50 t e H m U D n (∑i∈I,F i):=by
   classical
@@ -441,7 +416,6 @@ theorem Pair50.sum {ι:Type} {I:Finset ι} (F:ι→ BiPoly K)
     refine ⟨P₁+P₂,R₁+R₂,?_,(natDegree_add_le _ _).trans (max_le d₁ d₂),?_⟩
     · rw [Finset.sum_insert ha,p₁,p₂];ring
     · intro k;rw [coeff_add];exact dvd_add (t₁ k) (t₂ k)
-
 theorem Duo50.slab (p:Duo50 t e f h H) (ns:n≤ s) (sj:s≤ J)
     (j:ℕ) (js:j≤ s) (W:BiPoly K) (wd:W.natDegree≤ J-j):
     Pair50 t e H (s-n) (J+4*n) (J-n) n (W*f^j*h^(s-j)):=by
@@ -477,7 +451,6 @@ theorem Duo50.slab (p:Duo50 t e f h H) (ns:n≤ s) (sj:s≤ J)
     have ta:Taper t ((C (e^2))^(i-n)) 0:=Taper.small (by simp [natDegree_pow])
     intro k
     exact (pow_dvd_pow _ (by omega)).trans ((tap.mul ta) k)
-
 theorem Duo50.res {F G:ContactPoly K} (p:Duo50 t e (F.coeff 0) (F.coeff 1) H)
     (ns:n≤ s) (sj:s≤ J) (gd:∀j,(G.coeff j).natDegree≤ J-j):
     Pair50 t e H (s-n) (J+4*n) (J-n) n (F.resultant G 1 s):=by
@@ -488,7 +461,6 @@ theorem Duo50.res {F G:ContactPoly K} (p:Duo50 t e (F.coeff 0) (F.coeff 1) H)
 end
 section
 variable {t T E:K[X]} {H f h P Q R:BiPoly K} {s n J m U D:ℕ}
-
 theorem Taper.pullDuo (tap:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
     (et:E∣t) (d:ℕ) (pd:P.natDegree≤ U)
     (part:∀l≤ U,t^(l-D)*E^d∣(H*P).coeff l): ∀l,t^(l-D)*E^d∣P.coeff l:=by
@@ -511,7 +483,6 @@ theorem Taper.pullDuo (tap:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
       exact (mul_dvd_mul (pow_dvd_pow _ (by omega)) (dvd_refl _)).trans a
     · rw [coeff_eq_zero_of_natDegree_lt (by omega:P.natDegree< l)]
       exact dvd_zero _
-
 theorem pair_order50 (e:K[X]) (part:Pair50 t E H m U D n Q) (et:E∣t) {r:ℕ} (rn:r≤ n) (even:m%2=0)
     (ht:Taper t H 0) (cp:IsCoprime t (H.coeff 0))
     (low:∀l≤ U,t^(l-(D+1))*E^(2*r)∣(projection e Q).coeff l):
@@ -590,17 +561,14 @@ theorem slice_duo (e P t a:K[X]) (n:ℕ) (de:e.derivative=1)
         CharTwo.two_eq_zero (R:=K),zero_mul,zero_add,mul_one] at h
       rwa [hm]
   exact leadingCoeff_ne_zero.mpr rn eq
-
 def unit50 (s J k:ℕ):=min (2*s/5) ((k-J)/8-1)
 def lo50 (s J k:ℕ):=5*unit50 s J k
 def hi50 (s J k:ℕ):=min (2*s) (7*unit50 s J k)
-
 def debit50 (s J k d l:ℕ):=lo50 s J k*d+(hi50 s J k-lo50 s J k)*l
 def Price50 (s J d l:ℕ):=
   Σ k:Fin (J+4*s+1),Fin (2*s*d-debit50 s J k.val d l)
 instance (s J d l:ℕ):Fintype (Price50 s J d l):=by unfold Price50;infer_instance
 def bar50 (t E:K[X]) (s J k:ℕ):=t^(lo50 s J k)*E^(hi50 s J k-lo50 s J k)
-
 theorem bound50 (t E:K[X]) (et:E∣t) (s J k:ℕ):
     bar50 t E s J k∣t^(2*s):=by
   refine (mul_dvd_mul (dvd_refl _) (pow_dvd_pow_of_dvd et _)).trans ?_
@@ -608,7 +576,6 @@ theorem bound50 (t E:K[X]) (et:E∣t) (s J k:ℕ):
   apply pow_dvd_pow
   unfold lo50 hi50 unit50
   omega
-
 def equationsDuo (e t E:K[X]) (s J:ℕ):
     BiPoly K →ₗ[K] (Price50 s J t.natDegree E.natDegree→ K) where
   toFun Q k:=((span e (Q.coeff k.1))%ₘ(t^(4*s))).coeff
@@ -621,7 +588,6 @@ def equationsDuo (e t E:K[X]) (s J:ℕ):
     funext k
     simp only [Polynomial.coeff_smul,span,derivative_smul,mul_smul_comm,←smul_add,
       smul_modByMonic,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
-
 open B6402MissedFibres
 theorem spanDuo (e t E:K[X]) (et:E∣t) (s J:ℕ) (monic:Monic t) (de:e.derivative=1)
     (Q:BiPoly K) (qd:Q.natDegree≤ J+4*s)
@@ -655,7 +621,6 @@ theorem spanDuo (e t E:K[X]) (et:E∣t) (s J:ℕ) (monic:Monic t) (de:e.derivati
       exact pp
     · rw [proj_coeff,coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree< k),derivative_zero,mul_zero,zero_add]
       exact dvd_zero _
-
 end
 section
 open B6402MissedFibres
@@ -686,7 +651,6 @@ theorem testDuo (e t E:K[X]) (et:E∣t) (s J:ℕ) (monic:Monic t) (de:e.derivati
     exact pow_dvd_pow _ (by omega))
   rw [bar50,mul_pow,←pow_mul,←pow_mul]
   exact (mul_dvd_mul (pow_dvd_pow _ (by omega)) (pow_dvd_pow _ (by unfold d;omega))).trans (ep k)
-
 end
 section
 theorem batches50 (n:ℕ):(∑k∈Finset.range (8*n),(k/8+1))=4*n*(n+1):=by
@@ -701,7 +665,6 @@ theorem batches50 (n:ℕ):(∑k∈Finset.range (8*n),(k/8+1))=4*n*(n+1):=by
           intro k hk;replace hk:=Finset.mem_range.mp hk;omega
         _=_:=by simp
     rw [v];ring
-
 theorem block50 (f:ℕ→ℕ) (n k r a:ℕ) (size:8*n+k=8273) (bound:∀j∈Finset.range 21826,f j≤4144)
     (start:∀i<13553,f i=0)
     (mid:∀i<8*n,f (13553+i)=r*(i/8+1))
@@ -721,7 +684,6 @@ theorem block50 (f:ℕ→ℕ) (n k r a:ℕ) (size:8*n+k=8273) (bound:∀j∈Fins
   calc
     _ = ∑_∈Finset.range 21826,(4144:ℕ):=Finset.sum_congr rfl (fun j hj=>Nat.sub_add_cancel (bound j hj))
     _=_:=by simp
-
 theorem prices50 (d l:ℕ) (le:l≤ d):
     Fintype.card (Price50 2072 13537 d l)=69891844*(d-l)+65960048*l:=by
   have lo:(∑i∈Finset.range 21826,(4144-lo50 2072 13537 i))=69891844:=by
@@ -750,7 +712,6 @@ theorem prices50 (d l:ℕ) (le:l≤ d):
   rw [show 2*2072=4144 by decide]
   zify [le,E.1,E.2,E.1.trans E.2]
   ring
-
 end
 end Fixed
 end

@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 11500000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validG50128BigU0:Valid49 128 gSpec45 ⟨103520,143489,64303,75802,247000,4129,7298,0,0,0,297238,448326,140960,0,5180⟩ 1233:=by
   constructor
@@ -19,7 +18,6 @@ theorem Point39.validG50128BigU0:Valid49 128 gSpec45 ⟨103520,143489,64303,7580
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:128≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -277,7 +275,6 @@ theorem Point39.validG50128BigU0:Valid49 128 gSpec45 ⟨103520,143489,64303,7580
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG50256OneU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24700,583,724,0,0,0,29716,48835,26595,33145,524⟩ 125:=by
@@ -289,7 +286,6 @@ theorem Point39.validG50256OneU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -559,7 +555,6 @@ theorem Point39.validG50256OneU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG50256TwoU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24700,583,724,0,0,0,29716,48835,26595,33145,524⟩ 125:=by
@@ -571,7 +566,6 @@ theorem Point39.validG50256TwoU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -841,7 +835,6 @@ theorem Point39.validG50256TwoU0:Valid49 256 gSpec45 ⟨10350,14351,6540,7610,24
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG50256ThreeU0:Valid49 256 gSpec45 ⟨10336,14373,6529,7612,24700,565,733,0,0,0,29716,48837,26617,27189,521⟩ 125:=by
@@ -853,7 +846,6 @@ theorem Point39.validG50256ThreeU0:Valid49 256 gSpec45 ⟨10336,14373,6529,7612,
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1114,7 +1106,6 @@ theorem Point39.validG50256ThreeU0:Valid49 256 gSpec45 ⟨10336,14373,6529,7612,
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG50256FourU0:Valid49 256 gSpec45 ⟨30953,43156,19524,22883,74100,1600,2245,0,0,0,89170,134707,42484,55987,1546⟩ 370:=by
@@ -1126,7 +1117,6 @@ theorem Point39.validG50256FourU0:Valid49 256 gSpec45 ⟨30953,43156,19524,22883
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1373,7 +1363,6 @@ theorem Point39.validG50256FourU0:Valid49 256 gSpec45 ⟨30953,43156,19524,22883
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG50256FiveU0:Valid49 256 gSpec45 ⟨10312,14389,6494,7626,24700,502,748,0,0,0,29723,44885,14146,13332,515⟩ 124:=by
@@ -1385,7 +1374,6 @@ theorem Point39.validG50256FiveU0:Valid49 256 gSpec45 ⟨10312,14389,6494,7626,2
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1631,7 +1619,6 @@ theorem Point39.validG50256FiveU0:Valid49 256 gSpec45 ⟨10312,14389,6494,7626,2
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

@@ -7,23 +7,17 @@ open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
-
 structure Deck (L : Type*) where
   keys : Finset (List L)
   wt : List L → ℕ
   pos : ∀e∈keys,e≠[]
   unit : ∀e∈keys,9000≤ wt e
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 noncomputable def Deck.cost (d : Deck L) : ℕ := ∑k∈d.keys,(d.wt k)^2
-
 noncomputable def Deck.reward (d : Deck L) (P : L[X]) : ℕ :=
   ∑k∈d.keys,if keyMatches k P then d.wt k else 0
-
 noncomputable def Deck.count (d : Deck L) (P : L[X]) : ℕ :=
   ∑k∈d.keys,if keyMatches k P then 1 else 0
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
 section
@@ -39,7 +33,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 namespace N47
 noncomputable abbrev ι : K →+* L := algebraMap K L
 noncomputable abbrev x (i:I) := ι (BinaryIRSProfile.domain i)
@@ -49,12 +42,10 @@ noncomputable abbrev f (D:KerD45Data) : BiPoly L := D.f0.map (mapRingHom ι)
 noncomputable abbrev h (D:KerD45Data) : BiPoly L := D.f1.map (mapRingHom ι)
 abbrev H (D:KerD45Data) := D.W_F-1048574
 abbrev R (D:KerD45Data) := 4*D.W_F+5*H D-20*1048575
-
 noncomputable abbrev sf (D:KerD45Data) (i:I) := shiftBi (x i) (y D i) (f D)
 noncomputable abbrev sh (D:KerD45Data) (i:I) := shiftBi (x i) (y D i) (h D)
 end N47
 open N47
-
 structure ChartNative47 (D:KerD45Data) : Prop where
   fc : (f D).natDegree≤5
   hc : (h D).natDegree=4
@@ -80,7 +71,6 @@ structure ChartNative47 (D:KerD45Data) : Prop where
     OrdinaryOrder (corrected (sf D i) (sh D i)) 7
   force : ∀i:I, D.k i=3 → ∀P:L[X], (f D).eval P=(h D).eval P*P.derivative →
     P.eval (x i)=y D i
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
 section
@@ -91,9 +81,7 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
     (pos:∀e∈E,0< e.2) (nonempty:∀e∈E,e.1≠[]) :
     ∃ d:Deck L, d.cost=9425^2*eventCost E ∧
@@ -167,7 +155,6 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
       rcases List.mem_cons.mp hj with rfl | hj
       · exact new
       · exact (old _ ((key j.1).mpr ⟨j.2,hj⟩)).trans (wt _ hj)
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
 section
@@ -178,11 +165,8 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 namespace Deck
-
 noncomputable def overlay (d e:Deck L) : Deck L where
   keys := d.keys ∪ e.keys
   wt := fun k => (if k∈d.keys then d.wt k else 0)+(if k∈e.keys then e.wt k else 0)
@@ -198,7 +182,6 @@ noncomputable def overlay (d e:Deck L) : Deck L where
       exact (d.unit _ h).trans (Nat.le_add_right _ _)
     · rw [if_pos h]
       exact (e.unit _ h).trans (Nat.le_add_left _ _)
-
 theorem sum_extend {J:Type*} {s t:Finset J} (h:s⊆t) (f:J→ℕ) :
     (∑k∈t,if k∈s then f k else 0)=∑k∈s,f k := by
   rw [← Finset.sum_filter]
@@ -206,7 +189,6 @@ theorem sum_extend {J:Type*} {s t:Finset J} (h:s⊆t) (f:J→ℕ) :
     ext k
     exact Finset.mem_filter.trans (and_iff_right_of_imp fun x=>h x)
   rw [u]
-
 theorem overlay_cost (d e:Deck L) :
     (d.overlay e).cost=d.cost+e.cost+2*(∑ k∈e.keys, if k∈d.keys then d.wt k*e.wt k else 0) := by
   unfold cost
@@ -221,7 +203,6 @@ theorem overlay_cost (d e:Deck L) :
   intro k _
   simp only [overlay]
   split_ifs <;> ring
-
 theorem overlay_reward (d e:Deck L) (P:L[X]) :
     (d.overlay e).reward P=d.reward P+e.reward P := by
   unfold reward
@@ -235,7 +216,6 @@ theorem overlay_reward (d e:Deck L) (P:L[X]) :
   intro k _
   simp only [overlay]
   split_ifs <;> ring
-
 theorem overlay_count (d e:Deck L) (P:L[X]) :
     (d.overlay e).count P≤ d.count P+e.count P := by
   unfold count
@@ -252,8 +232,6 @@ theorem overlay_count (d e:Deck L) (P:L[X]) :
     exact Nat.le_add_right _ _
   · rw [if_pos h]
     exact Nat.le_add_left _ _
-
 end Deck
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

@@ -4,33 +4,24 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T} {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem TerminalData.det_ne (d : TerminalData A B r) :
     nativeDeterminantValue p q r≠0 :=
   d.det.symm ▸ pow_ne_zero _ d.root_ne
-
 theorem TerminalData.S_ne (d : TerminalData A B r) : d.S≠0 := mul_ne_zero d.det_ne d.direction_ne
-
 theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let fo := spatialDegree (rationalOdd A.layer.next)
     let d₂ := spatialDegree B.next
@@ -53,11 +44,8 @@ theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0
   change 2*(spatialDegree k+spatialDegree d.direction)=
     2*spatialDegree k+2*spatialDegree R-1048576-spatialDegree (rationalOdd A.layer.next)+spatialDegree B.next
   linarith only [rDegree,foEq]
-
-/-- Exact signed infinity degrees of the actual terminal determinant,
-denominator factor and shifted resultant. -/
 theorem TerminalData.signed_degree_rows (d : TerminalData A B r) (bn : D.gj 1≠0) (qn : q≠0)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475595) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let e := spatialDegree (planeMap q*nativeShiftedQuotient s q r)
     let φ := spatialDegree (rationalOdd (nativeBetaCoefficient D))
@@ -114,7 +102,6 @@ theorem TerminalData.signed_degree_rows (d : TerminalData A B r) (bn : D.gj 1≠
     linarith only [pdeg]
   · push_cast at kdeg
     exact kdeg
-
 theorem TerminalData.resultant_degree_cap (d : TerminalData A B r)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -151,24 +138,18 @@ theorem TerminalData.resultant_degree_cap (d : TerminalData A B r)
   change D.ResY.natDegree≤9*D.W_F-26214375+5 at rp
   push_cast at yd eq
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5700
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 private theorem three_orders (x : F) {u v w : E} (n : ℤ) (hn : u+v+w≠0)
     (a : u=0 ∨ n ≤ ord x u) (b : v=0 ∨ n ≤ ord x v) (c : w=0 ∨ n ≤ ord x w) :
     n ≤ ord x (u+v+w) := by
@@ -178,9 +159,6 @@ private theorem three_orders (x : F) {u v w : E} (n : ℤ) (hn : u+v+w≠0)
   have h := general_ord_add_lower x z a b
   rw [min_self] at h
   simpa only [min_self] using general_ord_add_lower x hn (Or.inr h) c
-
-/-- Finite quartic bound for the second-layer companion. The shift
-e−i is one at high nodes and zero at exterior or low points. -/
 theorem alpha_second_quartic_orders (x : F) {a b c V H M R T : E}
     (an : a≠0) (bn : b≠0) (Mn : M≠0) (Tn : T≠0)
     (Md : rationalDerivative M≠0) (Md0 : ord x (rationalDerivative M)=0)
@@ -240,9 +218,6 @@ theorem alpha_second_quartic_orders (x : F) {a b c V H M R T : E}
     change ord x H-α ≤ 3*e+4*ord x T+1 at TH
     unfold n at low
     linarith only [TH,low]
-
-/-- Both local upper bounds on the pole of Φz, from its linear
-presentation and its fourth-power companion identity. -/
 theorem alpha_second_companion_pole_local (x : F) {R T W d num source lam Φ : E}
     (Rn : R≠0) (Tn : T≠0) (Wn : W≠0) (dn : d≠0) (Gn : num≠0)
     (Yn : source≠0) (ln : lam≠0) (Φn : Φ≠0)
@@ -281,7 +256,6 @@ theorem alpha_second_companion_pole_local (x : F) {R T W d num source lam Φ : E
       exact (by omega : 4*(-ord x Φ) ≤ piBound-4*ord x d).trans (le_max_left _ _)
     · rw [min_eq_right h] at termOrd
       exact (by omega : 4*(-ord x Φ) ≤ -ord x source-4*ord x T).trans (le_max_right _ _)
-
 theorem alpha_polar_order_rows (x : F) {a p q v M gamma R : E}
     (an : a≠0) (qn : q≠0) (Mn : M≠0) (γn : gamma≠0) (Rn : R≠0)
     (γ0 : ord x gamma=0) (line : q*v+p=M*a*(gamma*R)^2)
@@ -315,15 +289,12 @@ theorem alpha_polar_order_rows (x : F) {a p q v M gamma R : E}
     have eq := (general_ord_polar x qn vn Mn an γn γ0 line t).2
     rw [vo,me] at eq
     omega
-
 end
 section
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 4700
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 theorem terminal_wronskian_order_bound (x : F) {u p : E} (sq : rationalDerivative u=p^2)
     (n : ℤ) (lower : u=0 ∨ n≤ ord x u) : p=0 ∨ n/2≤ ord x p := by
   by_cases pn : p=0
@@ -333,7 +304,6 @@ theorem terminal_wronskian_order_bound (x : F) {u p : E} (sq : rationalDerivativ
   have bound := rational_derivative_lower_of_bound x un dn n (lower.resolve_left un)
   rw [sq,ord_pow x pn] at bound
   exact Or.inr (by omega)
-
 theorem terminal_determinant_order_lower (x : F) {p q r M k : E}
     (qn : q≠0) (mn : M≠0) (kn : k≠0) (eq : M^2*k=p^2+q*r)
     (a : ℤ) (pc : p=0 ∨ a≤2*ord x p) (qc : r=0 ∨ a≤ ord x q+ord x r) :
@@ -351,9 +321,6 @@ theorem terminal_determinant_order_lower (x : F) {p q r M k : E}
   have s := general_ord_add_lower x (eq ▸ mul_ne_zero (pow_ne_zero _ mn) kn) one two
   rw [min_self,←eq,ord_mul x (pow_ne_zero _ mn) kn,ord_pow x mn] at s
   omega
-
-/-- General bound for S, using the ordinary quartic and determinant.
-For a low site the allowance i is one. -/
 theorem terminal_S_ordinary_budget (a h m k u z e i : ℤ)
     (low : i=0 ∨ i=1) (e0 : 0≤ e) (m0 : 0 ≤ m) (hl : -i≤ h)
     (mk : m≤ k+2*i) (ak : a/2≤ k+2*i) (z1 : z≤1)
@@ -367,10 +334,6 @@ theorem terminal_S_ordinary_budget (a h m k u z e i : ℤ)
     · rcases low with z|z <;> omega
     · omega
   rcases low with z|z <;> omega
-
-/-- At order one a translated nonfit raises the determinant by an order.
-A fit needs only the free-row contact and the exclusion of the sole
-small exceptional determinant configuration. -/
 theorem terminal_S_order_one_budget (a h m k u z : ℤ)
     (m0 : 0 ≤ m) (h0 : -1≤ h) (z1 : z≤1)
     (mk : m≤ k+2) (ak : a/2≤ k+2)
@@ -387,7 +350,6 @@ theorem terminal_S_order_one_budget (a h m k u z : ℤ)
     · have h := except low
       omega
     · omega
-
 private theorem terminal_slope_order_lower (x : F) {a b c v H : E}
     (an : a≠0) (bn : b≠0) (hn : H≠0) (form : H=a*v^4+b*v^2+c)
     (n minV : ℤ) (vO : v=0 ∨ minV≤ ord x v)
@@ -412,8 +374,6 @@ private theorem terminal_slope_order_lower (x : F) {a b c v H : E}
   rw [min_self] at left
   have low := general_ord_add_lower x (form ▸ hn) (Or.inr left) cB
   rwa [min_self,←form] at low
-
-/-- The order-one S bound on the actual translated quartic data. -/
 theorem terminal_S_at_order_one (x : F) {a b c v p q r M k U H : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (mn : M≠0) (kn : k≠0)
     (hn : H≠0) (form : H=a*v^4+b*v^2+c)
@@ -500,7 +460,6 @@ theorem terminal_S_at_order_one (x : F) {a b c v p q r M k U H : E}
   have uC : -P≤ z+4*ord x U := by change α+3-P≤α+3+z+4*ord x U at wO; omega
   exact terminal_S_order_one_budget α h m (ord x k) (ord x U) z m0
     (by unfold h; omega) z1 (by omega) (by omega) (Or.inl ⟨by omega,uC⟩)
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

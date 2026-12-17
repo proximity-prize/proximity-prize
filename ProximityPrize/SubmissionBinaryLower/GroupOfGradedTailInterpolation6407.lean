@@ -10,33 +10,25 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7Residual
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module LabelFibre6407
 section Merged_LabelFibre6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407LabelFibre
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor B6402MixedDegree
 open B6402FibreSlice P64LineOrder BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow eval_linePow)
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def exceptional {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):Prop:=
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)=0
-
 noncomputable def leading {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):K[X]:=
   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).leadingCoeff
-
 private theorem lower {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (j:ℕ)
     (small:j<2*f.k i-1):
     (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)).coeff j=0 ∧
@@ -47,7 +39,6 @@ private theorem lower {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (j:
   rw [←f.eq] at h
   rw [ordinate_coeff,ordinate_coeff]
   exact ⟨h.1 0 j (by simpa using small),h.2 0 j (by simpa using small)⟩
-
 theorem order_three_exceptional {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (three:f.k i=3):exceptional f i:=by
   let x:=BinaryIRSProfile.domain i
@@ -65,14 +56,12 @@ theorem order_three_exceptional {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
     · exact (lower f i j (by simpa [three] using small)).2
     · exact coeff_eq_zero_of_natDegree_lt (degree.trans_lt (by omega))
   exact (taylor_eq_zero _ _).mp zg
-
 theorem leading_ne {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (exception:exceptional f i):leading f i≠0:=by
   have h:=nonzero_slice (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
     f.F f.irreducible f.slope exception
   apply leadingCoeff_ne_zero.mpr
   exact fun z=> h ((taylor_eq_zero _ _).mpr z)
-
 theorem leading_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
     (height:mixed q f.F≤ H) (i:I):(leading f i).natDegree≤ H:=by
   let x:=BinaryIRSProfile.domain i
@@ -92,7 +81,6 @@ theorem leading_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   by_cases n:b.coeff j=0
   · simp [n]
   exact ((mixed_le_iff q H f.F).mp height 0 g.natDegree j n).trans' (Nat.le_add_right _ _)
-
 private theorem map_fibre {E:Type*} [Field E] (g:BiPoly (Polynomial E)) (x z:E):
     (evalXAt g x).map (evalRingHom z)=(specializeZ g z).map (evalRingHom x):=by
   apply Polynomial.ext
@@ -100,10 +88,8 @@ private theorem map_fibre {E:Type*} [Field E] (g:BiPoly (Polynomial E)) (x z:E):
   simpa only [evalXAt,specializeZ,Polynomial.coeff_map,Polynomial.coe_mapRingHom,
     Polynomial.coe_evalRingHom,eval_C] using
     (Polynomial.eval_map_apply (p:=g.coeff j) (evalRingHom z) (C x)).symm
-
 private theorem slope_cap (F:ContactPoly (Polynomial K)) (z:K):
     (evalZContact F z).natDegree≤ F.natDegree:=natDegree_map_le
-
 private theorem root_shift {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (exception:exceptional f i) (z:K) (P:K[X])
     (van:evalContact (evalZContact f.F z) P=0):
@@ -125,7 +111,6 @@ private theorem root_shift {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I
   rw [ex,Polynomial.map_zero,eval_zero,zero_mul,add_zero] at h
   change ((taylor y (evalXAt (f.F.coeff 0) x)).map (evalRingHom z)).eval (P.eval x-y.eval z)=0
   simpa only [map_taylor,Polynomial.coe_evalRingHom,taylor_eval_sub] using h
-
 theorem tail_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (exception:exceptional f i):
     ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i ∧
@@ -154,7 +139,6 @@ theorem tail_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     rw [eq,leadingCoeff_mul,leadingCoeff_X_pow,one_mul] at gl
     exact gl
   exact ⟨T,td,tL,eq⟩
-
 theorem tail_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q) (i:I)
     (height:mixed q f.F≤ H) (exception:exceptional f i) (T:Polynomial K[X])
     (tail:ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)
@@ -182,9 +166,6 @@ theorem tail_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q) (i:I)
   have sz:=support.seed 0 (j+n) a h3
   simp only [one_mul,zero_mul,zero_add] at sz
   omega
-
-/-- Outside roots of the nonzero leading fibre coefficient, specialization
-gives a nonzero ordinate equation of degree at most 5 minus the local power. -/
 theorem ordinate_alternative {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (exception:exceptional f i):
     ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i ∧
@@ -216,7 +197,6 @@ theorem ordinate_alternative {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i
     exact (by
       simpa only [y,eval_linePow] using
         (mul_eq_zero.mp root).resolve_left (pow_ne_zero _ (sub_ne_zero.mpr fit)))
-
 theorem order_three_fits {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
     (three:f.k i=3) (z:K) (good:(leading f i).eval z≠0)
     (P:K[X]) (root:evalContact (evalZContact f.F z) P=0):
@@ -230,7 +210,6 @@ theorem order_three_fits {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
   have identity:=eq_C_of_natDegree_eq_zero d
   rw [identity,eval_C] at bad
   exact False.elim (nz (by rw [identity,bad,Polynomial.C_0]))
-
 theorem seed_union_bound {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
     (height:mixed q f.F≤ H) (sites:Finset I) (ex: ∀ i∈sites,exceptional f i)
     (labels:Finset K):
@@ -247,27 +226,16 @@ theorem seed_union_bound {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
       exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans
         ((card_roots' _).trans (leading_seed_cap f height i)))
     _=_:=by simp
-
 end ProximityPrize.SubmissionBinaryLower.B6407LabelFibre
-
 end Merged_LabelFibre6407
-
--- merged module GradedTailRoot6407
 section Merged_GradedTailRoot6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailRoot
-
 open Polynomial B6401ContactKerD BCHKSSubstitutionVanish
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 local notation (priority := high) "X" => Polynomial.X
-
-/-- The spatial jet condition at a tail site implies a power of the spatial
-parameter divides the substituted polynomial. The coefficient ring can
-include the ordinate and the seed. -/
 theorem local_tail_root {A R:Type*} [CommSemiring A] [CommSemiring R]
     (Q:Polynomial A) (phi:A→+*R) (x:R) (tail:A) (s:ℕ)
     (root:x∣phi tail) (jet: ∀ l< s,tail^(s-l)∣Q.coeff l):
@@ -283,7 +251,6 @@ theorem local_tail_root {A R:Type*} [CommSemiring A] [CommSemiring R]
     rw [←pow_add,show s-l+l=s by omega] at m
     exact m
   · exact dvd_mul_of_dvd_right (pow_dvd_pow _ (Nat.le_of_not_gt low)) _
-
 private theorem swapped_eval {K:Type*} [Field K] (G:BiPoly (Polynomial K))
     (z:K) (P:K[X]):
     (Polynomial.Bivariate.swap G).eval₂
@@ -303,9 +270,6 @@ private theorem swapped_eval {K:Type*} [Field K] (G:BiPoly (Polynomial K))
         Polynomial.eval_monomial,Polynomial.eval₂_monomial,Polynomial.coe_eval₂RingHom,RingHom.comp_apply]
       rw [←C_mul_X_pow_eq_monomial]
       ac_rfl
-
-/-- Tail divisibility of the translated spatial jets gives the desired
-root multiplicity under specialization and substitution. -/
 theorem root_of_shifted_tail {K:Type*} [Field K] (G:BiPoly (Polynomial K)) (x z:K)
     (y P:K[X]) (T:Polynomial K[X]) (s:ℕ)
     (root:(T.map (evalRingHom z)).eval (P.eval x-y.eval z)=0)
@@ -341,14 +305,10 @@ theorem root_of_shifted_tail {K:Type*} [Field K] (G:BiPoly (Polynomial K)) (x z:
   have d:=_root_.map_dvd ψ hs
   change (X^s).comp (X-C x)∣((triEval G z P).comp (X+C x)).comp (X-C x) at d
   simpa only [pow_comp,X_comp,comp_assoc,add_comp,C_comp,sub_add_cancel,comp_X] using d
-
 private theorem sum_on {I:Type*} [Fintype I] [DecidableEq I] (S:Finset I) (a:ℕ):
     (∑ i:I,if i∈S then a else 0)=S.card*a:=by
   rw [←Finset.sum_filter,show Finset.univ.filter (·∈S)=S by ext i;simp,Finset.sum_const]
   simp
-
-/-- An interpolant with ordinary multiplicity at fits and tail multiplicity
-at the other exceptional sites captures every witness at the specified load. -/
 theorem capture {K I:Type*} [Field K] [Fintype I] [DecidableEq I]
     (x:I↪K) (y:I→ K[X]) (G:BiPoly (Polynomial K)) (z:K) (P:K[X])
     (m s W:ℕ) (fit tailSites forcedSites:Finset I) (forced:forcedSites⊆fit)
@@ -388,43 +348,31 @@ theorem capture {K I:Type*} [Field K] [Fintype I] [DecidableEq I]
     ring
   rw [tall] at cap
   exact (not_le_of_gt load) cap
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailRoot
-
 end Merged_GradedTailRoot6407
 end
 section
 set_option Elab.async false
-
--- merged module GradedTailSource6407
 section Merged_GradedTailSource6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailSource
-
 open Polynomial B6401ContactKerD B6401ResLineOrd BCHKSSubstitutionVanish
 open B6407GradedTailBox (Box InBox)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 local notation (priority := high) "X" => Polynomial.X
-
 abbrev Columns (w q W T d:ℕ):=
   Σ j:Fin (d+1),Box (W-w*j.val) (T-q*j.val)
-
 theorem column_count (w q W T d:ℕ):
     Fintype.card (Columns w q W T d)=
       ∑ j∈Finset.range (d+1),(W-w*j+1)*(T-q*j+1):=by
   simp only [Columns,Fintype.card_sigma,Box,Fintype.card_prod,Fintype.card_fin]
   exact Fin.sum_univ_eq_sum_range (fun j=> (W-w*j+1)*(T-q*j+1)) (d+1)
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 noncomputable def poly {w q W T d:ℕ} (v:Columns w q W T d→ K):BiPoly (Polynomial K):=
   ∑ j:Fin (d+1),monomial j.val (B6407GradedTailBox.decode
     (D:=W-w*j.val) (H:=T-q*j.val) (fun i=> v ⟨j,i⟩))
-
 private theorem poly_coeff {w q W T d:ℕ} (v:Columns w q W T d→ K) (j:Fin (d+1)):
     (poly v).coeff j.val=B6407GradedTailBox.decode (fun i=> v ⟨j,i⟩):=by
   classical
@@ -435,20 +383,17 @@ private theorem poly_coeff {w q W T d:ℕ} (v:Columns w q W T d→ K) (j:Fin (d+
     have n:i.val≠j.val:=fun e=> ne (Fin.ext e)
     simp [coeff_monomial,Finsupp.single_apply,n]
   · exact fun h=> (h (Finset.mem_univ _)).elim
-
 theorem poly_injective (w q W T d:ℕ):Function.Injective (poly (K:=K) (w:=w) (q:=q) (W:=W) (T:=T) (d:=d)):=by
   intro a b eq
   funext ⟨j,i⟩
   have e:=congrArg (fun p:BiPoly (Polynomial K)=> p.coeff j.val) eq
   rw [poly_coeff,poly_coeff] at e
   exact congrFun (B6407GradedTailBox.decode_injective _ _ e) i
-
 theorem poly_degree {w q W T d:ℕ} (v:Columns w q W T d→ K):(poly v).natDegree≤ d:=by
   unfold poly
   apply natDegree_sum_le_of_forall_le
   intro j _
   exact (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp j.isLt)
-
 theorem poly_solve_degrees {w q W T d:ℕ} (v:Columns w q W T d→ K) (spatial:w*d≤ W):
     (∀ y x,(((poly v).coeff y).coeff x).natDegree≤ T) ∧
       (∀ y x,((poly v).coeff y).coeff x≠0→x+w*y≤ W):=by
@@ -470,7 +415,6 @@ theorem poly_solve_degrees {w q W T d:ℕ} (v:Columns w q W T d→ K) (spatial:w
     have weight:w*y≤ W:=(Nat.mul_le_mul_left w h).trans spatial
     have hd:=(le_natDegree_of_ne_zero ne).trans (small y x h).1
     omega
-
 noncomputable def polyLinear (w q W T d:ℕ):
     (Columns w q W T d→ K)→ₗ[K]BiPoly (Polynomial K) where
   toFun:=poly
@@ -478,7 +422,6 @@ noncomputable def polyLinear (w q W T d:ℕ):
     simp only [poly,B6407GradedTailBox.decode,Pi.add_apply,map_add,Finset.sum_add_distrib]
   map_smul' a b:=by
     simp only [poly,B6407GradedTailBox.decode,Pi.smul_apply,Finset.smul_sum,smul_monomial,RingHom.id_apply]
-
 private theorem shift_spatial_seed {D H:ℕ} (p:Polynomial K[X]) (b:InBox p D H) (x:K) (i:ℕ):
     ((p.comp (X+C (C x))).coeff i).natDegree≤ H:=by
   change ((taylor (C x) p).coeff i).natDegree≤ H
@@ -490,7 +433,6 @@ private theorem shift_spatial_seed {D H:ℕ} (p:Polynomial K[X]) (b:InBox p D H)
   have r:(C (x^(j-i))*(j.choose i:K[X])).natDegree=0:=by
     rw [←map_natCast (Polynomial.C:K→+*K[X]),←C_mul,natDegree_C]
   exact natDegree_mul_le.trans (by rw [r,add_zero];exact b.2 j)
-
 private theorem shift_term_seed {w q W T d:ℕ} (v:Columns w q W T d→ K)
     (x:K) (y:K[X]) (hy:y.natDegree≤ q) (seed:q*d≤ T) (j:Fin (d+1)) (l i:ℕ):
     (((lineShiftHom x y) (monomial j.val (B6407GradedTailBox.decode
@@ -517,41 +459,30 @@ private theorem shift_term_seed {w q W T d:ℕ} (v:Columns w q W T d→ K)
     have h:=Nat.mul_le_mul_left q (Nat.le_of_not_gt high)
     omega
   exact sub.trans eq.le
-
 theorem shifted_seed_cap {w q W T d:ℕ} (v:Columns w q W T d→ K)
     (x:K) (y:K[X]) (hy:y.natDegree≤ q) (seed:q*d≤ T) (l i:ℕ):
     ((((P64LineOrder.lineShift (poly v) x y).coeff l).coeff i)).natDegree≤ T-q*l:=by
   rw [←lineShiftHom_apply,poly,map_sum,Polynomial.finsetSum_coeff,Polynomial.finsetSum_coeff]
   exact natDegree_sum_le_of_forall_le _ _ (fun j _=> shift_term_seed v x y hy seed j l i)
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailSource
-
 end Merged_GradedTailSource6407
-
--- merged module GradedTailInterpolation6407
 section Merged_GradedTailInterpolation6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailInterpolation
-
 open Polynomial B6401ContactKerD B6407GradedTailSource
 open B6407GradedTailBox (InBox box_pow exists_interpolant_with_tail_boxes rectangle_deficit)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 local notation (priority := high) "X" => Polynomial.X
-
 abbrev OrdRows {I:Type*} (r:I→ℕ) (q T:ℕ):=
   Σ i:I,Σ j:Fin (r i),Fin (r i-j.val) × Fin (T-q*j.val+1)
-
 theorem ord_row_count {I:Type*} [Fintype I] (r:I→ℕ) (q T:ℕ):
     Fintype.card (OrdRows r q T)=∑ i,∑ j∈Finset.range (r i),(r i-j)*(T-q*j+1):=by
   simp only [OrdRows,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
   apply Finset.sum_congr rfl
   intro i _
   exact Fin.sum_univ_eq_sum_range (fun j=> (r i-j)*(T-q*j+1)) (r i)
-
 private theorem coeff_swap {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ):
     ((Polynomial.Bivariate.swap P).coeff a).coeff b=(P.coeff b).coeff a:=by
   induction P using Polynomial.induction_on' with
@@ -563,16 +494,13 @@ private theorem coeff_swap {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ):
       rw [Polynomial.Bivariate.swap_monomial_monomial]
       simp only [coeff_monomial,Finsupp.single_apply]
       by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 private theorem shifted_degree {w q W T d:ℕ} (v:Columns w q W T d→ K)
     (x:K) (y:K[X]):(P64LineOrder.lineShift (poly v) x y).natDegree≤ d:=by
   change (((taylor (C y) (poly v)).map (Polynomial.compRingHom (X+C (C x))))).natDegree≤ d
   apply natDegree_map_le.trans
   rw [natDegree_taylor]
   exact poly_degree v
-
 theorem jet_box {w q W T d:ℕ} (v:Columns w q W T d→ K)
     (x:K) (y:K[X]) (hy:y.natDegree≤ q) (hseed:q*d≤ T) (l:ℕ):
     InBox ((Polynomial.Bivariate.swap (P64LineOrder.lineShift (poly v) x y)).coeff l) d T:=by
@@ -583,12 +511,10 @@ theorem jet_box {w q W T d:ℕ} (v:Columns w q W T d→ K)
   · intro j
     rw [coeff_swap]
     exact (shifted_seed_cap v x y hy hseed j l).trans (Nat.sub_le _ _)
-
 noncomputable def swappedShift (x:K) (y:K[X]):
     BiPoly (Polynomial K)→ₗ[K]BiPoly (Polynomial K):=
   ((Polynomial.Bivariate.swap (R:=Polynomial K)).toLinearMap.restrictScalars K).comp
     (P64C6Flat.lineShiftLM x y)
-
 theorem order_from_rows {w q W T d r:ℕ} (v:Columns w q W T d→ K)
     (x:K) (y:K[X]) (hy:y.natDegree≤ q) (seed:q*d≤ T)
     (zero: ∀ (j:Fin r) (i:Fin (r-j.val)) (a:Fin (T-q*j.val+1)),
@@ -604,10 +530,6 @@ theorem order_from_rows {w q W T d r:ℕ} (v:Columns w q W T d→ K)
     have in':i< r-j:=by omega
     have an:a< T-q*j+1:=by omega
     exact zero ⟨j,jn⟩ ⟨i,in'⟩ ⟨a,an⟩
-
-/-- Existence of the graded ordinary interpolant with selected tail sites.
-The multiplicity function already includes the increases at exceptional
-fit sites and forced sites. -/
 theorem interpolate {I:Type*} [Fintype I] {w q W T d s H:ℕ}
     (x:I→ K) (y:I→ K[X]) (hy: ∀ i,(y i).natDegree≤ q) (r:I→ℕ)
     (E:Finset I) (tail:I→ Polynomial K[X])
@@ -689,8 +611,6 @@ theorem interpolate {I:Type*} [Fintype I] {w q W T d s H:ℕ}
     exact congrFun vord ⟨i,j,k,l⟩
   · intro i hi l ls
     exact vjets (⟨i,hi⟩,⟨l,ls⟩)
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailInterpolation
-
 end Merged_GradedTailInterpolation6407
 end

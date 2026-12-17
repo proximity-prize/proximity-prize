@@ -17,9 +17,7 @@ set_option maxRecDepth 4600
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 namespace B6407Table4NonK
-
 def p0Vec (n0 n1 n2 n3 nt a0 a1 a2 a3 pDeg RDeg UPDeg M21Deg M20Deg M10Deg
     n1U n2U n3U ntU a1U a2U a3U WF:ℕ):Fin 23→ℚ:=fun j=>
   match j.val with
@@ -35,8 +33,5 @@ def p0Vec (n0 n1 n2 n3 nt a0 a1 a2 a3 pDeg RDeg UPDeg M21Deg M20Deg M10Deg
   | 18=> (ntU:ℚ)/(N:ℚ) | 19=> (a1U:ℚ)/(N:ℚ)
   | 20=> (a2U:ℚ)/(N:ℚ) | 21=> (a3U:ℚ)/(N:ℚ)
   | _=> (WF:ℚ)/(wY:ℚ)
-
-/-! ### Part 3: `T4ABranch.b1c1` (24 branches, `bCase ∈ 0..5`, `nv = 21`) -/
-
 end B6407Table4NonK
 end ProximityPrize.SubmissionBinaryLower

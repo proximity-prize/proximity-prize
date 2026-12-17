@@ -1,17 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import ProximityPrize.SubmissionBinaryLower.P64Aux
 set_option Elab.async false
-
-/-!
-# The coefficient-count inequality behind the low-bias profile
-
-All constants are integers. The interpolation count is evaluated by a closed
-sum, and its remainder is bounded symbolically.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7ProfileArithmetic
-
 theorem twice_mbox (W:ℕ):
     2*(P64Surf.Mbox W:ℤ) =
       ((W/1048575:ℕ)+1:ℤ)*(2*W+2 - 1048575*(W/1048575:ℕ)):=by
@@ -34,7 +25,6 @@ theorem twice_mbox (W:ℕ):
   change 2*(P64Surf.Mbox W:ℤ)=((J:ℤ)+1)*(2*W+2 - 1048575*J)
   rw [he]
   nlinarith only [hs]
-
 theorem mbox_quadratic_lower (W:ℕ):
     (W:ℤ)^2+1048577*W≤2097150*(P64Surf.Mbox W:ℤ):=by
   let J:=W/1048575
@@ -47,7 +37,6 @@ theorem mbox_quadratic_lower (W:ℕ):
   change 2*(P64Surf.Mbox W:ℤ)=((J:ℤ)+1)*(2*W+2 - 1048575*J) at hs
   rw [he] at hs ⊢
   nlinarith only [hs,hp]
-
 theorem con_term (μ:ℕ):
     (((4*μ - 1)*(4*μ - 1+1)/2:ℕ):ℤ)=8*(μ:ℤ)^2 - 2*μ:=by
   by_cases hμ:μ=0
@@ -62,6 +51,5 @@ theorem con_term (μ:ℕ):
   rw [Nat.cast_sub hsub]
   push_cast
   ring
-
 end P64C7ProfileArithmetic
 end ProximityPrize.SubmissionBinaryLower

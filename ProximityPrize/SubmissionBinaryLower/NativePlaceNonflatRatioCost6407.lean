@@ -2,27 +2,20 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareConta
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaAuxiliary6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 set_option Elab.async false
-
--- merged module NativePlaceNonflatRatioData6407
 section Merged_NativePlaceNonflatRatioData6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative
 open B6407TerminalResultant B6407ExteriorHasse B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 5300
 set_option maxHeartbeats 2600000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) where
   num:K[X]
   den:K[X]
@@ -41,11 +34,8 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
   odd_degree:spatialDegree (rationalOdd (nativeBetaCoefficient D))≤(D.W_F:ℤ)-5242874
   plane_excess:5*max 0 (spatialDegree (planeValue S)-1048575)≤
     2*((D.W_F:ℤ)-5242874-spatialDegree (rationalOdd (nativeBetaCoefficient D)))
-
-/-- The actual nonflat ratio produces the polynomial derivative payer and
-the native degree at infinity bound. -/
 theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
-    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (q r:K[X]) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -110,7 +100,7 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     have dom:spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2):=by
       rw [spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
         spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<473270 at width
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<475595 at width
       have lo:=D.hWF_lo
       change 5242875≤ D.W_F+1 at lo
       dsimp only [ell,t] at lower fw
@@ -211,26 +201,18 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     omega
   exact ⟨⟨d,e,A,dne,en,An,cop,diff,by rw [qform,←Af],highRoots,by rw [←Af];exact O₀deg,
     degBound,phiUpper,planeBound⟩⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceNonflatRatioData6407
-
--- merged module NativePlaceNonflatRatioCost6407
 section Merged_NativePlaceNonflatRatioCost6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative B6407HighThreeProfile
 open B6407TerminalResultant B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 2800000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -239,7 +221,6 @@ local notation "Lx" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "J" => (algebraMap L[X] Lx)
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem eval_ne_zero_of_coprime {F:Type*} [Field F] {a b:F[X]}
     (cop:IsCoprime a b) {x:F} (hb:b.eval x=0):a.eval x≠0:=by
   intro ha
@@ -247,7 +228,6 @@ private theorem eval_ne_zero_of_coprime {F:Type*} [Field F] {a b:F[X]}
   have e:=congrArg (eval x) h
   rw [eval_add,eval_mul,eval_mul,eval_one,ha,hb,mul_zero,mul_zero,add_zero] at e
   exact zero_ne_one e
-
 private theorem locator_order_one_for_ratio (i:I):Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
   obtain ⟨line,mu,_⟩:=locator_structure
   have dn:Ndom.derivative≠0:=by rw [line];exact C_ne_zero.mpr mu
@@ -256,10 +236,8 @@ private theorem locator_order_one_for_ratio (i:I):Ndom.rootMultiplicity (BinaryI
   have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom (BinaryIRSProfile.domain i) dn
   rw [line,rootMultiplicity_C] at d
   omega
-
 noncomputable def nativeHighMiss (D:KerD45Data) (n d:K[X]):Finset I:=
   (nativeHighSites D).filter fun i=> n.eval (BinaryIRSProfile.domain i)≠D.y i*d.eval (BinaryIRSProfile.domain i)
-
 private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X])
     (bn:D.gj 1≠0) (qn:q≠0) (dn:d≠0) (vRep:planeValue S=planeMap n/planeMap d)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -324,7 +302,6 @@ private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X
   rw [ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 V₀n),ord_pow _ V₀n,ord_algebraMap,V₀ord] at ro
   change 5*((d.rootMultiplicity x:ℤ)+1)≤2*(q.rootMultiplicity x:ℤ)
   omega
-
 private theorem pole_price {D:KerD45Data} (S:KerD45Syzygy D) (q r n d:K[X])
     (qn:q≠0) (dn:d≠0) (cop:IsCoprime n d)
     (vRep:planeValue S=planeMap n/planeMap d) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -362,7 +339,6 @@ private theorem pole_price {D:KerD45Data} (S:KerD45Syzygy D) (q r n d:K[X])
   rw [ord_mul _ (pow_ne_zero 2 rNe) vn,ord_pow _ rNe,rForm,ord_mul _ qNe (pow_ne_zero 2 vn),
     ord_pow _ vn,ord_algebraMap,ord_algebraMap,vOrd] at ordEq
   omega
-
 private theorem divisor_price (cost theta aux tau der:ℤ) (tau0:0≤ tau) (der0:0≤ der)
     (qForm:theta=aux+2*tau) (costBound:5*cost≤2*theta) (contact:0< tau→ tau-1≤ der):
     cost≤ max 0 aux+der:=by
@@ -370,9 +346,6 @@ private theorem divisor_price (cost theta aux tau der:ℤ) (tau0:0≤ tau) (der0
   · have:=contact h
     omega
   · omega
-
-/-- The reduced nonflat ratio pays the actual plane denominator and the
-number of original high sites at which the plane misses. -/
 theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
     (data:NativeNonflatRatioData S dataq) (bn:D.gj 1≠0) (qn:dataq≠0)
     (p r n d:K[X]) (dn:d≠0) (cop:IsCoprime n d) (vRep:planeValue S=planeMap n/planeMap d)
@@ -504,7 +477,5 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
   have ph:=data.odd_degree
   have pc:=data.plane_excess
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceNonflatRatioCost6407

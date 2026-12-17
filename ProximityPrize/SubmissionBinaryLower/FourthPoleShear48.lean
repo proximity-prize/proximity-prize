@@ -29,10 +29,8 @@ def equations (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
     funext r
     simp only [e,powerShear,Polynomial.coeff_smul,mul_smul_comm,smul_mul_assoc,
       ←Finset.smul_sum,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
-
 def Sheared (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (Q:Tri K) (d:ℕ):Prop:=
   ∀a b:ℕ,a+b< d→ powerShear (fibre F x y 0) (fibre F x y 1) (lineShiftHom x y Q) (2*a) b=0
-
 theorem sufficient (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (Q:Tri K) (d top q H:ℕ)
     (hy:y.natDegree≤ q) (hf:mixed q F≤ H)
     (zz:∀j i,(((lineShiftHom x y Q).coeff j).coeff i).natDegree≤ top)
@@ -60,6 +58,5 @@ theorem sufficient (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (Q:Tri K) (d to
   rw [zero_add,add_assoc,←Nat.add_mul]
   exact Nat.add_le_add (le_refl _) (Nat.mul_le_mul_right _ (by omega))
 end Tangent
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

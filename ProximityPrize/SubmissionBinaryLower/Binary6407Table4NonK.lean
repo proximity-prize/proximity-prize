@@ -1,45 +1,24 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.B6401Char2ODE
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-
-/-!
-# Table 4A Non-`K` Branches (`P0` and `b1c1`)
-
-Proves exact satisfaction of `B6407T4Rows.buildT4ARows` for all 34 remaining Table 4A branches:
-- `T4ABranch.p0 m21Nz rGt p0M10D4 q2M21M10` (10 valid branches, `nv = 23`),
-- `T4ABranch.b1c1 rGt r4g4 bCase` (`bCase ∈ 0..5`, 24 branches, `nv = 21`),
-
-plus reusable `AlgebraicClosure Fld`, squarefree decomposition, and `N_dom` char-2 ODE
-helpers shared with `B6401Table4K`.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4NonK
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Shared `AlgebraicClosure Fld`, Squarefree Decomposition, and `N_dom` ODE Helpers -/
-
 lemma rootMultiplicity_pow_eq {E:Type*} [Field E] (f:E[X]) (hf:f≠0) (n:ℕ) (a:E):
     (f^n).rootMultiplicity a=n*f.rootMultiplicity a:=by
   induction n with
   | zero=> simp
   | succ k ih=>
       rw [pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero k hf) hf),ih];ring
-
-/-- Any polynomial in `Fld[X]` whose nonzero coefficients occur only at indices divisible by 4
-is a fourth power `L ^ 4`! Kept abstract in `tail` so the kernel never unfolds `Ndom`. -/
 lemma exists_fourth_root_poly (tail:Fld[X]) (h4dvd: ∀ n,tail.coeff n≠0→4 ∣ n):
     ∃ L:Fld[X],L^4=tail:=by
   let rt4:Fld→Fld:=fun a=> (frobEquiv Fld).symm ((frobEquiv Fld).symm a)
@@ -73,8 +52,6 @@ lemma exists_fourth_root_poly (tail:Fld[X]) (h4dvd: ∀ n,tail.coeff n≠0→4 �
     rw [h0]
     apply Finset.sum_eq_zero;intro k _
     rw [coeff_monomial,Finsupp.single_eq_of_ne (by omega)]
-
-/-- Exact structural decomposition of `Ndom` for char-2 ODE applications! -/
 theorem Ndom_decomp:
     ∃ (c0 c1:Fld) (L:Fld[X]),
       c0≠0 ∧
@@ -148,10 +125,5 @@ theorem Ndom_decomp:
     rw [Polynomial.map_prod,eval_prod,Finset.prod_eq_zero_iff]
     simp [sub_eq_zero]
   exact ⟨c0,c1,L,hc0,hNdom_eq,hNdom_deg,hL4_deg,hNdom_ne,hd1,hd2,hmult1,heval_iff⟩
-
-/-! ### Part 2: `T4ABranch.p0` (10 valid branches, `nv = 23`) -/
-
-/-! ### Part 3: `T4ABranch.b1c1` (24 branches, `bCase ∈ 0..5`, `nv = 21`) -/
-
 end B6407Table4NonK
 end ProximityPrize.SubmissionBinaryLower

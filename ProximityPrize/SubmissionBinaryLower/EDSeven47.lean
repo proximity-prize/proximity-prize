@@ -9,7 +9,6 @@ variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F)
 private theorem subseven {x y:F} {n:ℤ} (a:p.lb (x+y) n) (b:p.lb y n):p.lb x n:=by
   simpa only [add_assoc,CharTwo.add_self_eq_zero,add_zero] using a.add b
-
 private theorem sumseven (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
     (h0:p.lb x0 0) (h1:p.lb x1 1) (h2:p.lb x2 (-6)) (h3:p.lb x3 (-5))
     (h4:p.lb x4 (-4)) (h5:p.lb x5 (-3)) (h6:p.lb x6 (-2)) (h7:p.lb x7 (-1))
@@ -42,18 +41,15 @@ private theorem sumseven (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
     (((h1.mul h3).mul h7).weaken (m:=-8) (by decide))).add
     (((h2.mul h7).mul h7).weaken (m:=-8) (by decide))).add
     (((h3.mul h7).mul h7).weaken (m:=-8) (by decide))))
-
   by_cases zn:x6+x7=0
   · exact Or.inl zn
   right
   have ll:=prod.resolve_left (mul_ne_zero (pow_ne_zero 2 xn) zn)
   rw [p.mul (pow_ne_zero 2 xn) zn,p.pow xn] at ll
   omega
-
 variable (s:Coeff F) (u:F)
 def sevenK:F:=pK45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) 0 0
     (u^6*s.i^8) (u^7*s.j^8)
-
 theorem klower47 {f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (fn:f≠0) (hf:g s u=u/f) (unit:p.ord f=7)
     (hG:tri45 s u=0):p.lb (sevenK s u) (-5):=by
@@ -73,7 +69,6 @@ theorem klower47 {f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
       rw [show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
       linear_combination u*CharTwo.two_eq_zero (R:=F)
     rw [id];intro h;have:=h.resolve_left hg;omega
-
   have h0:=improve p (b:=0) a (by omega)
   have h1:p.lb (u*(s.b+1)^8) 1:=
       (u1.mul (improve p (b:=0) b (by omega))).weaken (by decide)
@@ -100,13 +95,11 @@ theorem klower47 {f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     ((h0.mul h7b).weaken (by decide))).add ((h1.mul h2).weaken (by decide))).add
     ((h1.mul h6).weaken (by decide))).add ((h2.mul h7b).weaken (by decide))).add
     ((h3.mul h6).weaken (by decide))
-
 private theorem kexp47 (x0 x1 x2 x3 x6 x7:F):
     pK45 x0 x1 x2 x3 0 0 x6 x7 =
       (x3+x7)*(x0+x1+x2+x3)+(x2+x3+x6+x7)*(x1+x3):=by
   unfold pK45
   linear_combination -CharTwo.two_eq_zero (R:=F)*(x1*x3+x1*x7+x2*x3+x3*x3+x3*x7)
-
 theorem psi_dx47 (d:Rules F) {A e:F} (hu:u≠0) (hg:g s u≠0) (he:e≠0):
     d.dx (psiV s u A/e^6)=A^10*d.dx u*sevenK s u/(u^7*g s u^2*e^6):=by
   have raw':u^3*d.dx (raw s u)=d.dx u*sevenK s u:=by
@@ -123,7 +116,6 @@ theorem psi_dx47 (d:Rules F) {A e:F} (hu:u≠0) (hg:g s u≠0) (he:e≠0):
       d.mul (A^10) (raw s u),d.mul (u^4) (g s u^2),d.four,d.sq,e6,A10,mul_assoc (A^10) (d.dx u),←raw']
   field_simp
   ring
-
 theorem seven47 (d:Rules F) {A e f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (he:e≠0) (az:p.ord A=0) (ez:p.ord e=0) (du:p.lb (d.dx u) 0)
     (fn:f≠0) (hf:g s u=u/f) (unit:p.ord f=7)
@@ -137,6 +129,5 @@ theorem seven47 (d:Rules F) {A e f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   rw [p.mul (mul_ne_zero (pow_ne_zero 7 hu) (pow_ne_zero 2 hg)) (pow_ne_zero 6 he),
     p.mul (pow_ne_zero 7 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,p.pow he,us,gp,ez] at z
   exact z.weaken (by decide)
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

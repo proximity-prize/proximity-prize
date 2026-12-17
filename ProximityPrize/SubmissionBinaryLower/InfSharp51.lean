@@ -15,10 +15,7 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 open B6401KerD2 (wdegBi natDegree_resultant_le_wdegBi)
-
-/-- Evaluating the native equation rules out a sole top term of ordinate degree zero. -/
 theorem native_top51 (D:KerD45Data)
     (tail:WeightedCap 1048575 (D.W_F-1048576) D.f0.divX)
     (slope:WeightedCap 1048575 (D.W_F-1048575) D.f1):
@@ -39,7 +36,6 @@ theorem native_top51 (D:KerD45Data)
   have f:=natDegree_mul_le (p:=D.f0.divX.eval D.P) (q:=D.P)
   have h:=natDegree_mul_le (p:=D.P.derivative) (q:=D.f1.eval D.P)
   omega
-
 theorem weighted_slack51 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix v:ℕ)
     (wf:v+wdegBi (1048575+ix+u.natDegree) (F47 D u)≤ D.W_F+5*(ix+u.natDegree))
     (wh:v+wdegBi (1048575+ix+u.natDegree) (H47 D u)≤ H D+4*(ix+u.natDegree)):
@@ -82,6 +78,5 @@ theorem weighted_slack51 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix v:ℕ)
     have lw:=large_lower47 u D.f1_natDegree_eq.le un ix 1048575 j jn
     unfold h at eq
     omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

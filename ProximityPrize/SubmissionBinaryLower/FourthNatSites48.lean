@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -35,7 +31,6 @@ variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 def sites (g:Model u₀ u₁ q) (t:K[X]):=
   Finset.univ.filter fun i:I=> g.k i=1∧t.eval (BinaryIRSProfile.domain i)=0
-
 theorem at_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t)
     (i:I) (hi:i∈sites g t) (T:Finset K) (sz:6≤ T.card):
     i∈Az z∧X-C (BinaryIRSProfile.domain i) ∣ d.D.gj 0:=by
@@ -49,7 +44,6 @@ theorem at_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t)
   have h:=tdiv.trans ((dvd_pow_self _ (by decide:2≠0)).trans (c.germ (C (d.D.y i))))
   rw [hOne] at e
   exact (dvd_sub_right (dvd_iff_isRoot.mpr e)).mp h
-
 theorem et {t A:K[X]} {z:K} (d:NativeAt g z (P z) (Az z)) (c:Charges d.D t)
     (ga:GCD t (d.D.gj 0) A) (am:A.Monic) (T:Finset K) (sz:6≤ T.card):
     ∃R:K[X],A=R*loc (sites g t)∧R.Monic∧IsCoprime R (loc (sites g t)):=by
@@ -76,7 +70,6 @@ theorem et {t A:K[X]} {z:K} (d:NativeAt g z (P z) (Az z)) (c:Charges d.D t)
   apply nz
   rw [hl,derivative_mul,map_add,map_mul,map_mul,ax,zero_mul,add_zero,eq,derivative_mul,
     map_add,map_mul,map_mul,h.1,h.2,zero_mul,mul_zero,zero_add,zero_mul]
-
 theorem free_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t)
     (i:I) (hk:g.k i≠0) (hi:i∉sites g t) (T:Finset K) (sz:6≤ T.card):
     IsCoprime (X-C (BinaryIRSProfile.domain i)) t:=by
@@ -86,8 +79,6 @@ theorem free_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t
   have hi1:g.k i≠1:=fun e=>hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _,e,hx⟩)
   exact Fibre47.thole d.D i (by rw [d.orders];omega) _ c.m1 c.m2 c.a c.b
     (Fibre47.witness d i T sz) hx
-
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

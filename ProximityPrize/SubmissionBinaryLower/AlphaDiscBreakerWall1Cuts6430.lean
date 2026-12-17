@@ -3,29 +3,18 @@ import ProximityPrize.SubmissionBinaryLower.AlphaWallHeight6436
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallGlobal6434
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogArithmetic6430
 import ProximityPrize.SubmissionBinaryLower.BetaKernelTerminalTransportLossRows
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Cuts
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R
 open ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
-
-/-! ## Section 1: Self-contained Branch III companion row (`Wall1RowLossEven72_6430`) -/
-
-/-- Branch III companion row (from `rationalDerivative root = 0`, i.e., `b % 2 = 0` everywhere):
-`40 L - 40 degR + 28 zDen ≤ 12 degK + 50 degU - 15 degY + 72 nLow - 120 nThree`. -/
 def Wall1RowLossEven72_6430 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
   40*524288 - 40*degR+28*zDen ≤
     12*degK+50*degU - 15*degY+72*nLow - 120*nThree
-
-/-- Local inequality for `Wall1RowLossEven72_6430` (×2 exact integers):
-`60*v - 36*δ ≤ 12*K + 25*r - 20*w - 9*e + 6*c`. -/
 theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -174,9 +163,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
         have he1':=hGpos_δ1 hGpos hδ1
         have hr1:r=1:=by dsimp only [r] at hr0 hr_le1 ⊢;omega
         linarith only [hc0,hδ1,hv0,hw_r1,hK_m1,hr1,he1']
-
 section GlobalBridgeCuts
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -184,22 +171,18 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 private lemma nzK_c (f:K[X]) (h:f≠0):planeMap f≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-/-- Global Branch III companion theorem (`rationalDerivative root = 0`). -/
 theorem native_terminal_wall1_lossEven72_global_6430
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -294,14 +277,13 @@ theorem native_terminal_wall1_lossEven72_global_6430
   unfold Wall1RowLossEven72_6430
   push_cast
   linarith only [hQ]
-
 theorem native_terminal_wall1_complete_global_6436
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -337,30 +319,17 @@ theorem native_terminal_wall1_complete_global_6436
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR,
         native_terminal_wall1_rows_global_6436 data p0 bn qn p2 q2 r2 Tn norm
           width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hR⟩
-
 end GlobalBridgeCuts
-
 def Wall1RowI_x34 (x:ℕ→ℚ):Prop:=
   Wall1RowI6434 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6)
-
 def Wall1RowMass_x35 (x:ℕ→ℚ):Prop:=
   Wall1RowMass6435 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6)
-
-/-- `Wall1RowII6434` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowII_x34 (x:ℕ→ℚ):Prop:=
   Wall1RowII6434 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6)
-
-/-! ## Section 2: `terminalCoordinates` LP Bridge & Exact LP-Dual Lower Bounds -/
-
-/-- `Wall1RowIII6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowIII_x38 (x:ℕ→ℚ):Prop:=
   Wall1RowIII6438 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6) (x 5)
-
-/-- `Wall1RowLossEven72_6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowLossEven72_x (x:ℕ→ℚ):Prop:=
   Wall1RowLossEven72_6430 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6)
-
-/-- Reduced terminal LP base (only the clean rows from `BetaKernelTerminalSmallRows` + `LossE`). -/
 structure Wall1LPBase (x:ℕ→ℚ):Prop where
   p0:terminalSmall.Predicate0 x
   p1:terminalSmall.Predicate1 x
@@ -383,7 +352,4 @@ structure Wall1LPBase (x:ℕ→ℚ):Prop where
   first:terminalSmall.FirstPlaneUpper x
   shifted:terminalSmall.ShiftedUpper x
   polar:terminalSmall.PolarUpper x
-
-/-! ## Section 3: Direct Exclusion of All 8 Shifted `H16Joint` and `H16Extended` Endpoints Through `64.30` -/
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Cuts

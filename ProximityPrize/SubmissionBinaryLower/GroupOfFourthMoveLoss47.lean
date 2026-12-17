@@ -251,10 +251,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-    1478901≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+    1478821≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
       (u.lost x y).card := by
   let d:=x.d y (u.good y hy).mem
-  have n:1478901≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+  have n:1478821≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
   have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y := by
     intro i hi
     by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0 ∨ ¬u.aligned g y i
@@ -987,19 +987,56 @@ theorem Uniform47.force {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
 end
 section
 set_option maxRecDepth 18000
-structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ) : Prop where
-  spend : d.cost+3104700318*zero D i+1214000000*one D i ≤
+noncomputable def middleSite6451 (D:KerD45Data) (i:I):ℕ:=
+  flag (D.k i=1 ∧ (D.gj 1).eval (BinaryIRSProfile.domain i)≠0)
+
+theorem Uniform47.thin6451 {i:I} {u:K[X]} (e:Uniform47 i u) (D:KerD45Data)
+    (zero:(D.gj 1).eval (BinaryIRSProfile.domain i)=0):
+    ((shiftBi (x i) (y D i) (H47 D u)).coeff 2).eval 0=0:=by
+  have h:((shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).coeff 2).eval 0=
+      (D.gj 1).eval (BinaryIRSProfile.domain i):=by
+    rw [D.shiftBi_f1_eq,Fin.sum_univ_three]
+    simp only [Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow]
+    norm_num
+    simp [KerD45Data.A1sh,KerD45Data.Bsh,KerD45Data.gj,eval_comp]
+  suffices eq:(residue (shiftBi (x i) (y D i) (H47 D u))).coeff 2=0 by
+    rw [coeff_map,coe_evalRingHom] at eq
+    exact eq
+  rw [(e.near D (y D i)).2.res]
+  change (residue (sh D i)).coeff 2=0
+  rw [shMap,resMap47,coeff_map,coeff_map,coe_evalRingHom,h,zero,map_zero]
+
+noncomputable def tipCost51 (boost:Bool) (k:ℕ) (thin:Prop):ℕ:=
+  if boost then 1574094245*flag (k=1)+199945805*flag (k=1 ∧ thin) else 0
+def tipReward51 (boost:Bool) (a h:ℕ):ℕ:=if boost then 15000*(a*h) else 0
+
+structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ) (boost:Bool:=false) : Prop where
+  spend : d.cost+3104700318*zero D i+1414000000*one D i ≤
     9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+
-      200000*c
+      200000*c+200000000*middleSite6451 D i+tipCost51 boost (D.k i) ((D.gj 1).eval (BinaryIRSProfile.domain i)=0)
   mark : i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531
   earn : ∀ P:L[X], (H47 D u).eval P≠0 → (F47 D u).eval P=(H47 D u).eval P*P.derivative → rootMultiplicity (x i) ((H47 D u).eval P) ≤ B →
-    9425*rootMultiplicity (x i) ((H47 D u).eval P)+42256*hit D P i+10619*three D i+c ≤
+    9425*rootMultiplicity (x i) ((H47 D u).eval P)+42256*hit D P i+10619*three D i+c+tipReward51 boost (one D i) (hit D P i) ≤
       d.reward (taylor (x i) P) ∧
     d.count (taylor (x i) P)+2*hit D P i ≤
       rootMultiplicity (x i) ((H47 D u).eval P)+4*(zero D i+one D i)
 
-theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i≤3) (B:ℕ) (lo:D.k i≤1) :
-    ∃d c,ScaledCell47 D i u B d c := by
+private theorem addCosts51 {C R n a b e f g h i:ℕ}
+    (c:C≤R+n) (ok:n+a+b≤e+f+g+h+i):C+a+b≤R+e+f+g+h+i:=by omega
+
+private theorem lowSpend6451 (boost:Bool) (k R C:ℕ) (thin:Prop) [Decidable thin] (lo:k≤1)
+    (c:C≤R+(if k=0 then 42256^2/2 else if boost then 4357525136 else if (if thin then 2 else 3 : ℕ)=2
+      then 2583485086 else 2783430891)):
+    C+3104700318*flag (k=0)+1414000000*flag (k=1) ≤
+      R+3997485086+3426426789*flag (3≤k)+200000*0+
+      200000000*flag (k=1 ∧ ¬thin)+tipCost51 boost k thin:=by
+  apply addCosts51 c
+  rcases (show k=0 ∨ k=1 by omega) with hk|hk <;>
+    cases boost <;> by_cases hg:thin <;>
+    simp [tipCost51,flag,hk,hg] <;> decide
+
+theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i≤3) (B:ℕ) (lo:D.k i≤1) (boost:Bool:=false) :
+    ∃d c,ScaledCell47 D i u B d c boost := by
   obtain ⟨fc,hc⟩:=e.upper D
   obtain ⟨rn,rr⟩:=e.res ct
   have p:=e.parity D (y D i)
@@ -1011,18 +1048,22 @@ theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
     obtain ⟨d,c,r⟩:=finite_low_deck47 B _ _ _ _ fc hc prim rn (D.k i) m lo shape
       ((nf.ord (by omega:m≤8)).mpr fo) ((nh.ord (by omega:m≤8)).mpr ho)
       (exactm.imp (fun t o=>t ((nf.ord (by omega)).mp o)) (fun t o=>t ((nh.ord (by omega)).mp o)))
-      p.hodd p.fodd
+      p.hodd (if (D.gj 1).eval (BinaryIRSProfile.domain i)=0 then 2 else 3)
+      (by split <;> decide) (by split <;> decide)
+      (by
+        split <;> intro ll
+        · exact e.thin6451 D (by assumption)
+        · omega) p.fodd boost
     rw [rr] at c
     have k2:D.k i≠2:=by omega
     have k3:¬3≤ D.k i:=by omega
     refine ⟨d,0,?_,?_,?_⟩
-    · simp only [zero,one,three,flag,k3,if_false]
-      split_ifs at * <;> omega
+    · exact lowSpend6451 boost (D.k i) _ d.cost ((D.gj 1).eval (BinaryIRSProfile.domain i)=0) lo c
     · exact fun b=>False.elim (k2 (Finset.mem_filter.mp b).2)
     · intro P pn eq cap
       obtain ⟨g,b⟩:=r P pn eq cap
-      simp only [hit,zero,one,three,exceptional,flag,k2,k3,false_and,if_false]
-      split_ifs at * <;> omega
+      simp only [tipReward51,hit,zero,one,three,exceptional,flag,k2,k3,false_and,if_false]
+      split_ifs at g ⊢ <;> norm_num <;> omega
 
 theorem Uniform47.cell1 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i≤3) (B:ℕ) (k2:D.k i=2) :
     ∃d c,ScaledCell47 D i u B d c := by
@@ -1045,27 +1086,27 @@ theorem Uniform47.cell1 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
         p.hodd p.fe p.ec
       rw [rr] at sp
       refine ⟨d,c,?_,?_,?_⟩
-      · simp only [zero,one,three,flag,k2]
+      · simp only [tipCost51,Bool.false_eq_true,ite_false,add_zero,zero,one,three,middleSite6451,flag,k2]
         split_ifs at * <;> omega
       · exact fun _=>⟨key,wt⟩
       · intro P pn eq cap
         obtain ⟨g,b⟩:=r P pn eq cap
         have eh:exceptional D i=1:=if_pos ⟨k2,v⟩
-        simp only [hit,zero,one,three,eh,flag,k2]
+        simp only [tipReward51,Bool.false_eq_true,ite_false,add_zero,hit,zero,one,three,eh,flag,k2]
         split_ifs at * <;> omega
     · obtain ⟨d,c,key,wt,r⟩:=regular_deck47 B _ _ _ _ _ fc hc v rn H3 K5 (nh.res.trans fib)
       rw [rr] at c
       refine ⟨d,0,?_,fun _=>⟨key,wt⟩,?_⟩
-      · simp only [zero,one,three,flag,k2]
+      · simp only [tipCost51,Bool.false_eq_true,ite_false,add_zero,zero,one,three,middleSite6451,flag,k2]
         split_ifs at * <;> omega
       · intro P pn eq cap
         obtain ⟨g,b⟩:=r P pn eq cap
         have eh:exceptional D i=0:=if_neg (fun m=>v m.2)
-        simp only [hit,zero,one,three,eh,flag,k2]
+        simp only [tipReward51,Bool.false_eq_true,ite_false,add_zero,hit,zero,one,three,eh,flag,k2]
         split_ifs at * <;> omega
 
 private theorem third_cost47X (d n:ℕ) (c:d≤9425^2*n+7423911875) :
-  d+3104700318*0+1214000000*0 ≤ 9425^2*n+3997485086+3426426789*1+200000*0 := by
+  d+3104700318*0+1414000000*0 ≤ 9425^2*n+3997485086+3426426789*1+200000*0 := by
     simp only [Nat.mul_zero,Nat.add_zero,Nat.mul_one,Nat.add_assoc]
     exact c
 private theorem third_reward47X (n r b:ℕ) (r0:9425*n+42256+10619≤ r) (k:b+2≤ n) :
@@ -1090,7 +1131,8 @@ theorem Uniform47.cell2 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
     · have zz:zero D i=0:=if_neg (by omega)
       have oo:one D i=0:=if_neg (by omega)
       have tt:three D i=1:=if_pos k3.ge
-      rw [zz,oo,tt]
+      simp only [tipCost51,Bool.false_eq_true,ite_false,add_zero,zz,oo,tt]
+      apply le_trans _ (Nat.le_add_right _ _)
       exact third_cost47X _ _ c
     · exact fun b=>False.elim (k2 (Finset.mem_filter.mp b).2)
     · intro P pn eq cap

@@ -1,30 +1,21 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportBonuses6407
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
-
-/-! ## Section 1: Power-of-two and even-root charge helpers -/
-
 private lemma two_pow_mod_three_ne_zero (j:ℕ):((2^j:ℕ):ℤ) % 3≠0:=by
   induction j with
   | zero=> decide
   | succ j ih=>
     rw [pow_succ,Nat.cast_mul,Nat.cast_ofNat]
     omega
-
 lemma sub_mul_three_mod_three_ne_zero (r H:ℤ) (hH3:H % 3≠0):
     (3*r - 2*H) % 3≠0:=by omega
-
 lemma H_properties (j:ℕ) (hj:4≤j):
     let H:ℤ:=((2^j:ℕ):ℤ)
     16≤H∧16 ∣ H∧H % 3≠0∧(H=16∨H=32∨64≤H):=by
@@ -43,7 +34,6 @@ lemma H_properties (j:ℕ) (hj:4≤j):
   · right;right
     have h64:(64:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0 < 2) h6
     dsimp only [H];exact_mod_cast h64
-
 lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
     (hGdiv:H ∣ G) (hc:c=G - H*((G/H) % 2)):
     0≤c∧(G=0∨G=H∨2*H≤G) ∧
@@ -71,9 +61,6 @@ lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
     · rw [hc];norm_num;constructor <;> linarith only [hHpos]
     · rw [hc];norm_num;constructor <;> linarith only [hHpos]
     · rcases hqmod with h | h <;> rw [hc,h] <;> constructor <;> nlinarith only [hHpos,h4]
-
-/-! ## Section 2: `TerminalPointRows` structural lemmas (Cases A, B, C) -/
-
 lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n):
     let r:=2*n.terminalDenominator+n.finalSource
@@ -153,7 +140,6 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     rw [ite_eq_left hGpos] at hy1
     exact hy1
   exact ⟨hr,hθ0,hK_lo,hshift,hshift_gt,he1,hδ01,hv01,hv1,hGpos_δ1⟩
-
 lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hG:n.secondNumerator=0):
     let r:=2*n.terminalDenominator+n.finalSource
@@ -275,7 +261,6 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       omega
     exact ⟨hr2,hw0,hw_neg3⟩
   exact ⟨ho0,hr0,hδ1_e0,hw_le,hw_neg,hv1_A⟩
-
 lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hG:0 < n.secondNumerator)
     (hC:n.secondNumerator≤n.crossPolynomial):
@@ -312,7 +297,6 @@ lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     dsimp only [δ] at hδ01 hK_lo hr2G ⊢
     omega
   exact ⟨huG,hr2G,hw_le⟩
-
 lemma wall1_caseB_lt {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hG:0 < n.secondNumerator)
     (hC:n.crossPolynomial < n.secondNumerator):
@@ -338,7 +322,6 @@ lemma wall1_caseB_lt {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     have hm0:=pr.effective_pole_nonneg
     omega
   exact ⟨huC,hθr,by omega,by omega,hv2⟩
-
 lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hG8:8≤n.secondNumerator)
     (hwr:2*n.terminalDenominator+n.finalSource < n.secondNumerator - n.firstDirection):
@@ -462,13 +445,7 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       dsimp only [δ] at hδ1
       omega
     exact ⟨hδ1,hv0,hw_r1,hK_m1,hr_le1,hLF_pos,hLS⟩
-
-/-! ## Section 3: Local integer inequalities I, II, III (Cases A, B, C) -/
-
-/-! ## Section 4: Global Wall 1 rows I, II, III and unified `j ≥ 4` theorem -/
-
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -476,21 +453,15 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-/-- Normalized fourth-root ratio (same formula as `terminalNormalizedV`, without `H16FlatPrice6412`). -/
 noncomputable def wall1NormalizedV (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j:ℕ) (e:K[X]) (C₄:EL):EL:=
   (ext (planeMap e))^(2^(j - 2))*(ext (A.terminalD B)*ext (A.terminalV B))/C₄
-
-/-- Helper: connect the fourth-error identity to `b = 0` and `H * ν ≥ 4 * min(L_F, L_S)`. -/
 lemma wall1_fourth_error_near
     (data:A.TerminalData B r)
     (j:ℕ) (level:4≤j) (e:K[X]) (en:e≠0)
@@ -617,12 +588,10 @@ lemma wall1_fourth_error_near
   rw [hν_eq] at hord_u4 hpos_r1
   rw [hordA,hordB] at hmin_le
   exact ⟨hb0,by omega,by linarith only [hmin_le,hord_u4]⟩
-
-/-- Shared global summation bridge: extracts all spatial degrees cleanly. -/
 lemma wall1_global_degrees (data:A.TerminalData B r)
     (bn:D.gj 1≠0) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270):
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595):
     spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
     2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
     spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
@@ -644,8 +613,6 @@ lemma wall1_global_degrees (data:A.TerminalData B r)
   have hD':2*spatialDegree (ext (A.terminalD B))=spatialDegree A.P+spatialDegree B.next:=by
     rw [spatialDegree_extend _ _ data.den_ne];exact hD
   exact ⟨hG,hK',hY,hR,hD'⟩
-
-/-- Shared local order relation `H * ord x root = 4 * (z + K - r + w)`. -/
 lemma wall1_local_b_eq
     (data:A.TerminalData B r)
     (j:ℕ) (level:4≤j) (e:K[X]) (en:e≠0)
@@ -685,7 +652,5 @@ lemma wall1_local_b_eq
   rw [hord_rat] at hno
   dsimp only [NativeAlphaData.TerminalData.pointNumbers,NativeAlphaData.terminalY] at hno hV hS hdet ⊢
   linarith only [hpow16,hno,hV,hS,hdet]
-
 end GlobalBridge
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

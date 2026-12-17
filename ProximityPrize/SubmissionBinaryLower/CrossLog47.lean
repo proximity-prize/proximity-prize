@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
@@ -7,9 +6,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
-/-- The nonflat logarithm further discounts a pole of the second companion.
-This form keeps the cross term so the low-plane and parity credits survive. -/
 theorem logarithm47 (p : Rows) (ke : k%2=0) (g0 : 0 ≤ g) (gp : 0 ≤ G)
     (te : T+k+3*i ≥ 0)
     (ps : 0 ≤ P+d) (pp : d ≤ P) (pe : (P+d)%2=0)
@@ -125,6 +121,4 @@ theorem logarithm47 (p : Rows) (ke : k%2=0) (g0 : 0 ≤ g) (gp : 0 ≤ G)
   rcases slope with va|vb
   · linarith only [hi,ha,mk,ps,xm,B,te,ff,high,wap,yes,va,kcut,joint,hd,wk,negD]
   · linarith only [hi,mk,xm,A,B,C,te,ff,high,phi,vb,joint,hd,wk,negD]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-

@@ -7,7 +7,6 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F) (p:Place F)
-
 theorem poleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0)
@@ -37,7 +36,6 @@ theorem poleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   have b0:=globalOrd47 p s u A un an (P:=0) (d:=l) (by simpa using a.resolve_left an)
     (by omega) hl q1 q2 q3 (by simpa using z4) (by simpa using y5) (by simpa using y6) (by simpa using y7)
   simpa only [mul_zero,zero_add] using b0
-
 theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0) (u0:p.ord u≤0) {P z:ℤ}
@@ -68,7 +66,6 @@ theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   have y7:=y7tail s u d J e p hc ht (Or.inr htv) hu un hg den y6 (x:= -11*P+l) (by omega)
   apply directC47 p s u A un hg ns zero
   exact globalOrd47 p s u A un an (P:=P) (d:=l) (a.resolve_left an) u0 hl q1 q2 q3 z4 y5 y6 y7
-
 theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0)
@@ -139,6 +136,5 @@ theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     exact (((invLower47 p un (q:= -p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
   apply directC47 p s u A un hg ns zero
   exact multipleOrd47 p s u A un an am hm (by omega) t1s t2s t3s z4 y5 y6 y7 cc
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

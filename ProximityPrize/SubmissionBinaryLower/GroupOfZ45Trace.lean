@@ -7,7 +7,6 @@ set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open B6430ZeroMiddleDirect B6430Wall1Hasse2
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders
@@ -16,17 +15,14 @@ open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors B6407Zer
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 open B6407H16Total (nativeExceptional)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 section
 theorem z43_local {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
@@ -103,7 +99,6 @@ theorem z43_local {D : KerD45Data} (S : KerD45Syzygy D)
       (rootMultiplicity_pos (hmap_ne _ D.g2_ne_zero)).mpr hAz
     have ha := arith_k3 _ _ _ hAge (by omega) hm_ge hmod
     omega
-
 end
 section
 theorem z43_away_not_mem {x : L} (away : ∀ i, z43_node i ≠ x) (D : KerD45Data) (k : ℕ) :
@@ -111,15 +106,12 @@ theorem z43_away_not_mem {x : L} (away : ∀ i, z43_node i ≠ x) (D : KerD45Dat
   intro hx
   obtain ⟨i,_,e⟩ := Finset.mem_map.mp hx
   exact away i e
-
 theorem z43_order0 (D : KerD45Data) (k : ℕ) (i : I) :
     (z43_poly (z43_sites D k)).rootMultiplicity (z43_node i) = if D.k i = k then 1 else 0 := by
   simp only [z43_poly_ord, z43_site]
-
 noncomputable abbrev z43_lhs (D : KerD45Data) := (D.gj 2).map ι * (Ndom.map ι)^11
 noncomputable abbrev z43_rhs (D : KerD45Data) := (D.ResY.map ι) *
   (z43_poly (z43_sites D 0))^12 * (z43_poly (z43_sites D 1))^7
-
 theorem z43_an (D : KerD45Data) : (D.gj 2).map ι ≠ 0 :=
   (Polynomial.map_ne_zero_iff ι.injective).mpr D.g2_ne_zero
 theorem z43_mn : Ndom.map ι ≠ 0 :=
@@ -130,13 +122,11 @@ theorem z43_ln (D : KerD45Data) : z43_lhs D ≠ 0 :=
   mul_ne_zero (z43_an D) (pow_ne_zero _ z43_mn)
 theorem z43_rn (D : KerD45Data) : z43_rhs D ≠ 0 :=
   mul_ne_zero (mul_ne_zero (z43_fn D) (pow_ne_zero _ (z43_poly_n _))) (pow_ne_zero _ (z43_poly_n _))
-
 theorem z43_left (D : KerD45Data) (x : L) :
     (z43_lhs D).rootMultiplicity x = ((D.gj 2).map ι).rootMultiplicity x +
       11 * (Ndom.map ι).rootMultiplicity x := by
   unfold z43_lhs
   rw [rootMultiplicity_mul (z43_ln D),rootMultiplicity_pow_eq _ z43_mn]
-
 theorem z43_right (D : KerD45Data) (x : L) :
     (z43_rhs D).rootMultiplicity x = (D.ResY.map ι).rootMultiplicity x +
       (if x ∈ z43_sites D 0 then 12 else 0) + (if x ∈ z43_sites D 1 then 7 else 0) := by
@@ -145,7 +135,6 @@ theorem z43_right (D : KerD45Data) (x : L) :
     (pow_ne_zero _ (z43_poly_n _))),rootMultiplicity_pow_eq _ (z43_poly_n _),
     rootMultiplicity_pow_eq _ (z43_poly_n _),z43_poly_ord,z43_poly_ord]
   split_ifs <;> omega
-
 theorem z43_construct {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
     (R T : E)
@@ -169,7 +158,6 @@ theorem z43_construct {D : KerD45Data} (S : KerD45Syzygy D)
       exact (z43_out S mid R T normal x h).1
   obtain ⟨H,eq⟩ := dv
   exact ⟨H,fun hn => z43_rn D (by rw [eq,hn,mul_zero]),eq⟩
-
 theorem z43_factor_deg (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
     (eq : z43_rhs D = z43_lhs D * H) :
     H.natDegree + 2097176 ≤ 8*(D.W_F - 5242874) + 12*D.n0 + 7*D.n1 := by
@@ -185,7 +173,6 @@ theorem z43_factor_deg (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
   change 5 * 1048575 ≤ D.W_F + 1 at hlo
   change D.ResY.natDegree ≤ 8 * D.W_F - 20 * 1048575 + 4 + (D.gj 2).natDegree at hRes
   omega
-
 theorem z43_eqord (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
     (eq : z43_rhs D = z43_lhs D * H) (x : L) :
     (D.ResY.map ι).rootMultiplicity x +
@@ -193,7 +180,6 @@ theorem z43_eqord (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
     ((D.gj 2).map ι).rootMultiplicity x + 11 * (Ndom.map ι).rootMultiplicity x +
       H.rootMultiplicity x := by
   rw [←z43_right,←z43_left,eq,rootMultiplicity_mul (mul_ne_zero (z43_ln D) hn)]
-
 theorem z43_eqnode (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
     (eq : z43_rhs D = z43_lhs D * H) (i : I) :
     (D.ResY.map ι).rootMultiplicity (z43_node i) +
@@ -202,13 +188,10 @@ theorem z43_eqnode (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
   have h := z43_eqord D hn eq (z43_node i)
   simpa only [z43_site,show (Ndom.map ι).rootMultiplicity (z43_node i) = 1 from
      rootMultiplicity_Ndom_node i,mul_one] using h
-
 noncomputable abbrev z43J (D : KerD45Data) (H : L[X]) :=
   (Ndom.map ι * (H * z43_poly (z43_sites D 1))).derivative
-
 noncomputable abbrev z43W (D : KerD45Data) :=
   (D.gj 2 * D.gj 0).derivative.map ι
-
 theorem z43_gradient_native {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0) {H : L[X]} (fac : z43_rhs D = z43_lhs D * H) :
     (z43J D H ≠ 0) ∧ (∀ x : L,
@@ -255,7 +238,6 @@ theorem z43_t (D : KerD45Data) : ((D.gj 2).map ι).natDegree ≤ D.W_F - 5242874
   rw [hw5] at h
   have hsub : D.W_F + 1 - 5242875 = D.W_F - 5242874 := Nat.succ_sub_succ D.W_F 5242874
   exact hsub ▸ h
-
 theorem z43_good {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
     (R T : E)
@@ -271,7 +253,6 @@ theorem z43_good {D : KerD45Data} (S : KerD45Syzygy D)
   have hm : (Ndom.map ι).rootMultiplicity (z43_node i) = 1 := rootMultiplicity_Ndom_node i
   simp only [z43_site,hk,one_ne_zero,↓reduceIte,hm,mul_one,add_zero] at r g
   exact (z43_local S mid cap R T normal i).2 hk (by omega) _ g
-
 theorem z43_rest {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0)
     (R T : E)
@@ -294,7 +275,6 @@ theorem z43_rest {D : KerD45Data} (S : KerD45Syzygy D)
     have r := z43_eqord D hn eq x
     simp only [rootMultiplicity_Ndom_outside x hit,n0,hx,he,↓reduceIte,mul_zero,add_zero] at g r
     exact (z43_out S mid R T normal x hit).2 r.symm _ g
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
 end
@@ -308,17 +288,14 @@ open Polynomial B6430Wall1Hasse2
 open scoped BigOperators Classical
 noncomputable section
 variable {F : Type} [Field F] [CharP F 2]
-
 section
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 open B6443Zero
-
 theorem exterior_64 (A m r : ℕ) (h : z43other A m)
     (div : 64 ∣ m) (loss : m ≤ r + 64) : 2*m ≤ 16*A+5*r := by
   by_cases z : m=64
   · rcases h with ha|⟨a,q,t⟩ <;> omega
   omega
-
 theorem local_64 (x : F) (J D : F[X]) (A e : ℕ) (p : Prop) [Decidable p]
     (jn : J≠0) (lo : ∀ i, i < 6 → hasseD (2^i) J D=0)
     (nr : hasseD 64 J D≠0)
@@ -347,7 +324,6 @@ theorem local_64 (x : F) (J D : F[X]) (A e : ℕ) (p : Prop) [Decidable p]
   · exact (he (clean hp)).elim
   rw [ite_eq_right hp]
   omega
-
 theorem test_64 [IsAlgClosed F] (a J D H : F[X]) (s : Finset F) (b : ℕ)
     (jn : J≠0) (lo : ∀ i, i < 6 → hasseD (2^i) J D=0)
     (nr : hasseD 64 J D≠0)
@@ -374,11 +350,9 @@ theorem test_64 [IsAlgClosed F] (a J D H : F[X]) (s : Finset F) (b : ℕ)
   have hh := sum_multiplicities_le_degree H roots
   have hr := (sum_multiplicities_le_degree (hasseD 64 J D) roots).trans (cap _)
   omega
-
 end
 section
 open B6443Zero B6407NativePlace
-
 theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (a J D₀ H : F[X]) (s : Finset F) (b : ℕ) (jn : J ≠ 0)
     (ex : ℕ) (excap : (∑ x∈s,a.rootMultiplicity x)+ex≤ a.natDegree)
@@ -392,7 +366,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) (J.rootMultiplicity x))
     (unit : ∀ x, H.rootMultiplicity x = 0 → 0 < J.rootMultiplicity x → D₀.eval x ≠ 0) :
-    4 * J.natDegree + 12 * ex + 325 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
+    4 * J.natDegree + 12 * ex + 400 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
     32 * s.card ≤ 2*b ∨
     (128 * s.card ≤ J.natDegree ∧ ∀ i, i < 7 → hasseD (2^i) J D₀=0) ∨
     (272 * s.card + 16 * ex ≤ 16 * a.natDegree + 6*b ∧
@@ -408,7 +382,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     let roots := J.roots.toFinset ∪ exc ∪ triples
     have pt (x : F) (_ : x ∈ roots) :
         4 * J.rootMultiplicity x + (if x ∈ exc then 12 else 0) +
-          (if x ∈ triples then 325 else 0) ≤
+          (if x ∈ triples then 400 else 0) ≤
           12 * a.rootMultiplicity x + (if x ∈ s then 52 else 0) +
           64 * H.rootMultiplicity x + 5 * (hasseD (2^k) J D₀).rootMultiplicity x := by
       have loss := order43_R x J D₀ _ nr
@@ -429,7 +403,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     have exsum : (∑ x ∈ roots, if x ∈ exc then (12:ℕ) else 0) = ex*12 := by
       have eq : roots.filter (fun x => x ∈ exc)=exc := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul,eCount]
-    have trsum : (∑ x ∈ roots, if x ∈ triples then (325:ℕ) else 0) = triples.card*325 := by
+    have trsum : (∑ x ∈ roots, if x ∈ triples then (400:ℕ) else 0) = triples.card*400 := by
       have eq : roots.filter (fun x => x ∈ triples)=triples := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul]
     have hcard : (∑ x ∈ roots, if x ∈ s then (52:ℕ) else 0) ≤ s.card * 52 := by
@@ -492,7 +466,6 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
         ((sum_multiplicities_le_degree _ s).trans (cap 32))
       rw [Finset.sum_const,smul_eq_mul,mul_comm] at h
       omega
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
@@ -508,7 +481,6 @@ open scoped BigOperators Classical
 noncomputable section
 variable {F : Type} [Field F] [CharP F 2]
 section
-
 omit [CharP F 2] in
 theorem tail_split (p q : F[X]) (k : ℕ) (hk : 0< k)
     (lo : ∀ i, 0 < i → i < k → hasseDeriv i p=0) :
@@ -520,7 +492,6 @@ theorem tail_split (p q : F[X]) (k : ℕ) (hk : 0< k)
   · simp
   intro i hi h
   rw [lo i (by omega) (Finset.mem_range.mp hi),zero_mul]
-
 omit [CharP F 2] in
 theorem proper_factor {p : F[X]} (k : ℕ) (hk : 0< k)
     (dv : p ∣ hasseDeriv k p) : hasseDeriv k p=0 := by
@@ -528,7 +499,6 @@ theorem proper_factor {p : F[X]} (k : ℕ) (hk : 0< k)
   have sm := Polynomial.natDegree_hasseDeriv_le p k
   have ge := natDegree_le_of_dvd dv ne
   exact ne (hasseDeriv_eq_zero_of_lt_natDegree _ _ (by omega))
-
 omit [CharP F 2] in
 theorem no_short_ratio (p q u v : F[X]) (qn : q ≠ 0)
     (cop : IsCoprime u v)
@@ -560,7 +530,6 @@ theorem no_short_ratio (p q u v : F[X]) (qn : q ≠ 0)
     have z' := sub_eq_zero.mp z
     exact ⟨proper_factor k hk (cop.dvd_of_dvd_mul_left ⟨_,z'⟩),
       proper_factor k hk (cop.symm.dvd_of_dvd_mul_left ⟨_,z'.symm⟩)⟩
-
 theorem pure_mult (p : F[X]) (pn : p ≠ 0)
     (a : ∀ k, 0< k → k<128 → hasseDeriv k p=0) (x : F) :
     128 ∣ p.rootMultiplicity x := by
@@ -570,7 +539,6 @@ theorem pure_mult (p : F[X]) (pn : p ≠ 0)
   have hp : 0<2^j := by positivity
   unfold hasseD
   rw [a _ hp ht,hasseDeriv_apply_one _ hp,mul_zero,mul_zero,add_zero]
-
 omit [CharP F 2] in
 theorem mult_pow (p : F[X]) (pn : p≠0) (x : F) (k : ℕ) :
     (p^k).rootMultiplicity x=k*p.rootMultiplicity x := by
@@ -578,7 +546,6 @@ theorem mult_pow (p : F[X]) (pn : p≠0) (x : F) (k : ℕ) :
   | zero => simp
   | succ k ih =>
     rw [pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ pn) pn),ih,Nat.succ_mul]
-
 omit [CharP F 2] in
 theorem root_of_large [IsAlgClosed F] {p : F[X]} (pd : p.natDegree≠0) :
     ∃ x : F, p.IsRoot x := by
@@ -586,10 +553,8 @@ theorem root_of_large [IsAlgClosed F] {p : F[X]} (pd : p.natDegree≠0) :
   intro eq
   apply pd
   simp [natDegree,eq]
-
 end
 section
-
 private def A (i : ℕ) := atIndex high5 (i+7)
 private def B (i : ℕ) := (atIndex low5 i)^(2^7)
 private def D (i : ℕ) := (atIndex high5 i)^(2^7)
@@ -597,20 +562,17 @@ private theorem rank3 :
     A 1 * (B 2 * D 3 - B 3 * D 2) +
     A 2 * (B 3 * D 1 - B 1 * D 3) +
     A 3 * (B 1 * D 2 - B 2 * D 1) ≠ 0 := by decide +kernel
-
 theorem coeff_pow_128 (p : F[X]) (k : ℕ) :
     (p^(2^7)).coeff (k*2^7)=(p.coeff k)^(2^7) := by
   have t := congrArg (eval 0) (hasseDeriv_pow_two_pow_mul 7 k p)
   rw [eval_pow,←coeff_zero_eq_eval_zero,←coeff_zero_eq_eval_zero,hasseDeriv_coeff,hasseDeriv_coeff] at t
   simpa using t
-
 theorem coeff_small (p : F[X]) (k : ℕ) (kp : 0< k) (ks : k<128) :
     (p^(2^7)).coeff k=0 := by
   have t := congrArg (eval 0)
     (hasseDeriv_pow_two_pow_of_not_dvd 7 k (Nat.not_dvd_of_pos_of_lt kp ks) p)
   rw [←coeff_zero_eq_eval_zero,hasseDeriv_coeff,eval_zero] at t
   simpa using t
-
 theorem no_scalar (η : BF64 →+* F) (q : F[X]) (qd : q.natDegree<256) (z : F)
     (eq : linear η high5 + q = C z*(linear η low5 + q^(2^7))) : False := by
   have rel (i : ℕ) (lo : 1 ≤ i) (hi : i≤3) :
@@ -636,10 +598,8 @@ theorem no_scalar (η : BF64 →+* F) (q : F[X]) (qd : q.natDegree<256) (z : F)
   simp only [map_add,map_sub,map_mul]
   rw [rel 1 (by decide) (by decide),rel 2 (by decide) (by decide),rel 3 (by decide) (by decide)]
   ring
-
 end
 section
-
 omit [CharP F 2] in
 theorem cop_zero {a b : F[X]} (cop : IsCoprime a b) {x : F} (hb : b.IsRoot x) :
     a.rootMultiplicity x=0 := by
@@ -650,17 +610,14 @@ theorem cop_zero {a b : F[X]} (cop : IsCoprime a b) {x : F} (hb : b.IsRoot x) :
   change a.eval x=0 at ha
   change b.eval x=0 at hb
   simp [eval_mul,eval_add,ha,hb] at t
-
 omit [CharP F 2] in
 theorem mult_bound (p : F[X]) (pn : p≠0) (x : F) :
     p.rootMultiplicity x ≤ p.natDegree := by
   have t := natDegree_le_of_dvd (pow_rootMultiplicity_dvd p x) pn
   rwa [natDegree_pow,natDegree_X_sub_C,mul_one] at t
-
 variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 abbrev Split (S : Source F) (η : BF64 →+* F) (p : F[X]) :=
   Frame S 128 16384 (linear η high5) (linear η low5) p
-
 theorem pure_e [IsAlgClosed F] (f : Split S η p) (u v : F[X]) (un : u≠0) (vn : v≠0)
     (eq : u*(S.J*S.e^127)=v*S.U)
     (small : S.e.natDegree≤15)
@@ -681,7 +638,6 @@ theorem pure_e [IsAlgClosed F] (f : Split S η p) (u v : F[X]) (un : u≠0) (vn 
   have hi := mult_bound S.e f.en x
   have hp := (rootMultiplicity_pos f.en).mpr hx
   omega
-
 theorem test_low (f : Split S η p) (small : S.e.natDegree≤15) (pd : p.natDegree≤160)
     (i : ℕ) (ip : 0 < i) (hi : i < 128) :
     (hasseDeriv i (S.J*S.e^127)).natDegree ≤ 4000 ∧
@@ -707,7 +663,6 @@ theorem test_low (f : Split S η p) (small : S.e.natDegree≤15) (pd : p.natDegr
   · rw [f.eu,f.len,show (128:ℕ)=2^7 by decide,mul_comm (linear η low5)]
     rw [map_add,sub,hasseDeriv_pow_two_pow_of_not_dvd 7 i (Nat.not_dvd_of_pos_of_lt ip hi),add_zero]
     exact natDegree_mul_le.trans ((Nat.add_le_add dp dl).trans (by decide))
-
 theorem ratio_low [IsAlgClosed F] (f : Split S η p) (u v : F[X]) (un : u≠0) (vn : v≠0)
     (eq : u*(S.J*S.e^127)=v*S.U) (cop : IsCoprime u v)
     (du : u.natDegree≤2000) (dv : v.natDegree≤2000) :
@@ -733,10 +688,8 @@ theorem ratio_low [IsAlgClosed F] (f : Split S η p) (u v : F[X]) (un : u≠0) (
     (fun i ip hi => (test_low f small pd i ip hi).1)
     (fun i ip hi => (test_low f small pd i ip hi).2)
   exact ⟨pure_e f u v un vn eq small pur,pd,pur⟩
-
 end
 section
-
 omit [CharP F 2] in
 theorem extract [IsAlgClosed F] (p : F[X]) (k : ℕ) (kp : 0< k)
     (pn : p≠0) (h : ∀ x : F, k ∣ p.rootMultiplicity x) : ∃ q : F[X], p=q^k := by
@@ -760,7 +713,6 @@ theorem extract [IsAlgClosed F] (p : F[X]) (k : ℕ) (kp : 0< k)
   obtain ⟨s,hs⟩ := extract r k kp rn rh
   exact ⟨(Polynomial.X-C x)*s,by rw [mul_pow,←hs,hr]⟩
 termination_by p.natDegree
-
 omit [CharP F 2] in
 theorem reduce_pair (a b : F[X]) (an : a≠0) :
     ∃ (g u v : F[X]), g≠0 ∧ u≠0 ∧ IsCoprime u v ∧ a=g*u ∧ b=g*v := by
@@ -772,7 +724,6 @@ theorem reduce_pair (a b : F[X]) (an : a≠0) :
   have eb : b=g*v := (EuclideanDomain.mul_div_cancel' ng (gcd_dvd_left b a)).symm
   have gn := (mul_ne_zero_iff.mp (show g*u≠0 by rwa [←ea]))
   exact ⟨g,u,v,gn.1,gn.2,(isCoprime_div_gcd_div_gcd an).symm,ea,eb⟩
-
 omit [CharP F 2] in
 theorem strip (g u v : F[X]) (gn : g≠0) (cop : IsCoprime u v)
     (n : ℕ) (h : ∀ k, 0< k → k< n →
@@ -790,7 +741,6 @@ theorem strip (g u v : F[X]) (gn : g≠0) (cop : IsCoprime u v)
       linear_combination t
     exact ⟨proper_factor k kp (cop.dvd_of_dvd_mul_left ⟨_,z⟩),
       proper_factor k kp (cop.symm.dvd_of_dvd_mul_left ⟨_,z.symm⟩)⟩
-
 theorem pair_root [IsAlgClosed F] (a b : F[X]) (an : a≠0)
     (h : ∀ k, 0< k → k<128 → hasseDeriv k a*b=hasseDeriv k b*a) :
     ∃ (g d w : F[X]), g≠0 ∧ d≠0 ∧ IsCoprime d w ∧
@@ -808,10 +758,8 @@ theorem pair_root [IsAlgClosed F] (a b : F[X]) (an : a≠0)
   rw [hd,hw] at cop
   exact ⟨g,d,w,gn,dn,(IsCoprime.pow_iff (by decide) (by decide)).mp cop,
     by rw [ea,hd],by rw [eb,hw]⟩
-
 def PowerPair (a b : F[X]) : Prop :=
   ∃ (g d w : F[X]), g≠0 ∧ d≠0 ∧ IsCoprime d w ∧ a=g*d^128 ∧ b=g*w^128
-
 theorem mod_pair [IsAlgClosed F] (a b p e r : F[X]) (an : a≠0)
     (eq : b=a*p^(2^7)+r*e^(2^7))
     (large : 100≤ e.natDegree) (ad : a.natDegree≤4000) (bd : b.natDegree≤4000) :
@@ -841,7 +789,6 @@ theorem mod_pair [IsAlgClosed F] (a b p e r : F[X]) (an : a≠0)
     exact ⟨z,sub_eq_zero.mp ((mul_eq_zero.mp dv.symm).resolve_left (pow_ne_zero _ en))⟩
   exact ⟨pair_root _ _ an (fun k kp ks => (hz k kp ks).1),
     pair_root _ _ an (fun k kp ks => (hz k kp ks).2)⟩
-
 omit [CharP F 2] in
 theorem PowerPair.orders {a b : F[X]} (h : PowerPair a b) (bn : b≠0) (x : F) :
     a.rootMultiplicity x % 128 = b.rootMultiplicity x % 128 := by
@@ -850,10 +797,8 @@ theorem PowerPair.orders {a b : F[X]} (h : PowerPair a b) (bn : b≠0) (x : F) :
   rw [ha,hb,rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ dn)),
     rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ wn)),mult_pow _ dn,mult_pow _ wn]
   omega
-
 end
 section
-
 theorem pair_square [IsAlgClosed F] (u v : F[X]) (un : u≠0) (vn : v≠0)
     (cop : IsCoprime u v) (eq : v*u.derivative+u*v.derivative=0) :
     ∃ r s : F[X], u=r^2 ∧ v=s^2 := by
@@ -877,7 +822,6 @@ theorem pair_square [IsAlgClosed F] (u v : F[X]) (un : u≠0) (vn : v≠0)
   obtain ⟨r,hr⟩ := sq u un up
   obtain ⟨s,hs⟩ := sq v vn vp
   exact ⟨r,s,hr,hs⟩
-
 theorem pair_frob [IsAlgClosed F] (J D : F[X]) (jn : J≠0) (dn : D≠0)
     (k : ℕ) (hz : ∀ i, i < k → hasseD (2^i) J D=0) :
     ∃ g u v : F[X], g≠0 ∧ u≠0 ∧ v≠0 ∧ IsCoprime u v ∧
@@ -905,21 +849,17 @@ theorem pair_frob [IsAlgClosed F] (J D : F[X]) (jn : J≠0) (dn : D≠0)
     refine ⟨g,r,s,gn,rn,sn,(IsCoprime.pow_iff (by decide) (by decide)).mp cop,?_,?_⟩
     · rw [hj,hr,←pow_mul,pow_succ']
     · rw [hd,hs,←pow_mul,pow_succ']
-
 end
 section
-
 def left5 : List BF64 := [elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881]
 def right5 : List BF64 := [elt 5350820038331330747,elt 8613978429838502255,elt 14261670969345297925,elt 12254737762656960975,elt 10182419844843396460,elt 17961042017278059423,elt 17727181491632236913,1]
 private theorem split : high5 = plus left5 (shift 7 right5) := by decide +kernel
 private theorem contrast :
     atIndex right5 5 * atIndex low5 6 - atIndex right5 6 * atIndex low5 5 ≠ 0 := by decide +kernel
-
 theorem upper5 (η : BF64 →+* F) :
     linear η high5=linear η left5+(linear η right5)^(2^7) := by
   unfold linear
   rw [split,lplus,lshift]
-
 theorem skewer (η : BF64 →+* F) (z : F) (zn : z≠0) (w : F[X]) (wd : w.natDegree=1) :
     let a := (w.coeff 1)^(2^7)
     let B := linear η low5 * C z + w^(2^7)
@@ -971,11 +911,9 @@ theorem skewer (η : BF64 →+* F) (z : F) (zn : z≠0) (w : F[X]) (wd : w.natDe
     · have r : 128≤2^i := Nat.pow_le_pow_right (by decide : (0:ℕ)<2) (show 7 ≤ i by omega)
       omega
   rw [miss,zero_mul,mul_zero,sub_zero]
-
 end
 section
 variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
-
 structure Link (S : Source F) (a b c Zp W : F[X]) : Prop where
   an : a≠0
   bn : b≠0
@@ -991,9 +929,7 @@ structure Link (S : Source F) (a b c Zp W : F[X]) : Prop where
   eqW : W*S.U= -(b*S.J)
   eqP : Zp*W=b*c*S.e
   large : 15104≤ S.U.natDegree
-
 variable {a b c Zp W : F[X]}
-
 omit [CharP F 2] in
 theorem build_link (f : Split S η p) (an : a≠0) (bn : b≠0) (cn : c≠0)
     (da : a.natDegree≤900) (db : b.natDegree≤900) (dc : c.natDegree≤900)
@@ -1025,7 +961,6 @@ theorem build_link (f : Split S η p) (an : a≠0) (bn : b≠0) (cn : c≠0)
     apply mul_right_cancel₀ f.jn
     linear_combination W*eqZ-c*S.e*eqW
   exact ⟨Zp,W,an,bn,cn,zn,wn,da,db,dc,rfl,bw,eqZ,eqW,eqP,large⟩
-
 omit [CharP F 2] in
 theorem sizes (f : Split S η p) (t : Link S a b c Zp W) :
     110≤ S.e.natDegree ∧ S.e.natDegree≤137 ∧ p.natDegree≤150 ∧ Zp.natDegree≤4000 := by
@@ -1051,7 +986,6 @@ theorem sizes (f : Split S η p) (t : Link S a b c Zp W) :
   have top := f.top
   norm_num at wg zg
   omega
-
 theorem form [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) :
     PowerPair a Zp ∧ PowerPair a (a*linear η low5+b) ∧
     PowerPair (a*S.e) (a*S.e*linear η left5+a*p+c*S.e) ∧ PowerPair (a*S.e) W := by
@@ -1077,10 +1011,8 @@ theorem form [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) :
         (natDegree_mul_le.trans ((Nat.add_le_add da pd).trans (by decide)))))
       (natDegree_mul_le.trans ((Nat.add_le_add dc hi).trans (by decide))))
   exact ⟨m,n,mod_pair _ _ _ _ _ (mul_ne_zero t.an f.en) r ll (small.trans (by decide)) vd⟩
-
 end
 section
-
 theorem power_sum (η : BF64 →+* F) (d w : F[X]) (dn : d≠0) (cop : IsCoprime d w) :
     let B := linear η low5*d^(2^7)+w^(2^7)
     B≠0 ∧ B.natDegree=max (64+128*d.natDegree) (128*w.natDegree) ∧
@@ -1130,7 +1062,6 @@ theorem power_sum (η : BF64 →+* F) (d w : F[X]) (dn : d≠0) (cop : IsCoprime
     rw [rootMultiplicity_eq_zero (show ¬B.derivative.IsRoot x from nz)] at dz
     omega
   · rw [rootMultiplicity_eq_zero root];decide
-
 omit [CharP F 2] in
 theorem tiny_add {q r s : F[X]} (qn : q≠0) (rn : r≠0) (sn : s≠0)
     (id : r=q+s) (x : F) (n : ℕ) (h1 : n≤ q.rootMultiplicity x) (h2 : n≤ r.rootMultiplicity x) :
@@ -1138,13 +1069,11 @@ theorem tiny_add {q r s : F[X]} (qn : q≠0) (rn : r≠0) (sn : s≠0)
   apply (le_rootMultiplicity_iff sn).mpr
   rw [show s=r-q by rw [id,add_sub_cancel_left]]
   exact dvd_sub ((le_rootMultiplicity_iff rn).mp h2) ((le_rootMultiplicity_iff qn).mp h1)
-
 end
 section
 variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 variable {a b c Zp W : F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 omit [CharP F 2] in
 theorem on_e (f : Split S η p) (t : Link S a b c Zp W) (x : F) (hx : S.e.IsRoot x) :
     W.rootMultiplicity x=b.rootMultiplicity x := by
@@ -1157,7 +1086,6 @@ theorem on_e (f : Split S η p) (t : Link S a b c Zp W) (x : F) (hx : S.e.IsRoot
     rootMultiplicity_mul (mul_ne_zero (neg_ne_zero.mpr one_ne_zero) (mul_ne_zero t.bn f.jn)),
     rootMultiplicity_mul (mul_ne_zero t.bn f.jn),cop_zero f.redU hv,cop_zero f.red hx,hn] at r
   omega
-
 omit [CharP F 2] in
 theorem excess (f : Split S η p) (t : Link S a b c Zp W)
     (az : PowerPair a Zp) (aw : PowerPair (a*S.e) W)
@@ -1181,7 +1109,6 @@ theorem excess (f : Split S η p) (t : Link S a b c Zp W)
     (by rw [rootMultiplicity_mul aw'];omega)
   rw [rootMultiplicity_mul (mul_ne_zero t.cn f.en)] at hc
   omega
-
 omit [CharP F 2] in
 theorem trace_bound (f : Split S η p) (t : Link S a b c Zp W)
     (az : PowerPair a Zp) (aw : PowerPair (a*S.e) W)
@@ -1205,7 +1132,6 @@ theorem trace_bound (f : Split S η p) (t : Link S a b c Zp W)
     have hc := excess f t az aw x hx (by omega)
     omega
   omega
-
 omit [CharP F 2] in
 theorem trace_sum [IsAlgClosed F] (e B c : F[X]) (lo : 110≤ e.natDegree) (hi : e.natDegree≤137)
     (cost : c.natDegree≤900) (large : 64≤ B.natDegree)
@@ -1232,7 +1158,6 @@ theorem trace_sum [IsAlgClosed F] (e B c : F[X]) (lo : 110≤ e.natDegree) (hi :
   have hn : x∉e.roots.toFinset := fun t => hx (Finset.mem_union_left _ t)
   rw [←count_roots,Multiset.count_eq_zero.mpr (fun z => hn (Multiset.mem_toFinset.mpr z))]
   omega
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero

@@ -20,20 +20,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace T47
 open Matrix
-
 theorem solve {n:ℕ} (a b p:Fin n→ K[X]) (t:K[X])
     (cop:∀i j,i≠j→IsCoprime t (a j*b i-a i*b j))
     (h:∀i,t∣(projVandermonde a b i ⬝ᵥ p)) (j:Fin n):t∣p j:=by
@@ -48,10 +44,8 @@ theorem solve {n:ℕ} (a b p:Fin n→ K[X]) (t:K[X])
   rw [Matrix.mulVec_mulVec,Matrix.adjugate_mul,Matrix.smul_mulVec,
     Matrix.one_mulVec,Matrix.mulVec_smul] at w
   exact d.dvd_of_dvd_mul_left ⟨_,congrFun w j⟩
-
 def row (t A B c M₁ M₂:K[X]):Fin 7→ K[X]:=
   ![0,t^4*(t.derivative*c),t^4*M₁,t^4*(t.derivative*B),t^2*M₂,t^4*(t.derivative*A),0]
-
 theorem divis (D:KerD45Data) (t A B:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (graph:liftC D (a i) (b i*t)=0):
     t^5 ∣ (projVandermonde a b i ⬝ᵥ row t A B (D.gj 0) (Mi D 1) (Mi D 2)):=by
@@ -67,12 +61,9 @@ theorem divis (D:KerD45Data) (t A B:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
     ((a i).derivative*b i+a i*(b i).derivative)*(A*(a i)^4+B*(a i)^2*(b i)^2+D.gj 0*(b i)^4)),?_⟩
   simp only [liftC,liftF,liftH,pa,pb,derivative_mul,derivative_fourth,derivative_square] at graph
   linear_combination graph
-
 end T47
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -93,16 +84,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
@@ -157,10 +145,8 @@ theorem tcharges47 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t
   · rw [x.c u.z u.hz.mem]
     exact one _ (sols 1)
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -181,19 +167,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace Fibre47
-
 theorem thole (D:KerD45Data) (i:I) (hk:2≤ D.k i) (t:K[X])
     (m1:t∣Mi D 1) (m2:t^3∣Mi D 2)
     (pa:t^4∣D.gj 2) (pb:t^2∣D.gj 1)
@@ -223,7 +205,6 @@ theorem thole (D:KerD45Data) (i:I) (hk:2≤ D.k i) (t:K[X])
   apply h
   rw [s,←s (C (D.y i))]
   exact (characterize D i _).mp (receiver D i (by omega)) _ eval_C
-
 end Fibre47
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
@@ -237,10 +218,8 @@ theorem tclear47 (x:Pin f w g P Az) (hq:q=1∨q=2) (i:I) (hk:2≤ g.k i)
     ⟨A,(x.a u.z u.hz.mem).symm.trans pa⟩ ⟨B,(x.b u.z u.hz.mem).symm.trans pb⟩
     (Fibre47.witness d i u.V (le_trans (by decide) u.size))
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -257,7 +236,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "ext" => extend (algebraMap K L)
 local notation "ii" => algebraMap K L
-
 private theorem meven (x:L) {p:K[X]} (f:p.derivative=0):v4 ii x p%2=0:=by
   by_cases z:p=0
   · simp [v4,mult,z]
@@ -265,11 +243,9 @@ private theorem meven (x:L) {p:K[X]} (f:p.derivative=0):v4 ii x p%2=0:=by
   have n:a≠0:=by intro u;simp [e,u] at z
   rw [e,vpow ii x n]
   norm_num
-
 theorem miEven47 (D:KerD45Data) (x:L) (i:Fin 3):ord x (ext (planeMap (Mi D i)))%2=0:=by
   rw [extended_polynomial_order]
   exact meven x (p:=Mi D i) (derivative_comp_square _)
-
 private theorem paid (x:L) {t a:K[X]} (tn:t≠0) (an:a≠0) (h:t∣t.derivative*a):
     v4 ii x t %2≤ v4 ii x a:=by
   by_cases ev:v4 ii x t%2=0
@@ -287,7 +263,6 @@ private theorem paid (x:L) {t a:K[X]} (tn:t≠0) (an:a≠0) (h:t∣t.derivative*
   unfold v4 mult at pay ev lo ⊢
   rw [←derivative_map] at pay
   omega
-
 theorem tval47 (x:L) {t a b c m2 m1:K[X]} (tn:t≠0) (an:a≠0) (bn:b≠0)
     (m2ev:ord x (ext (planeMap m2))%2=0) (m1ev:ord x (ext (planeMap m1))%2=0)
     (charges:t^3∣m2∧t∣m1 ∧ ∃A B:K[X],a=t^4*A∧b=t^2*B∧t∣t.derivative*A ∧

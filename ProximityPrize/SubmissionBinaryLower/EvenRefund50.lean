@@ -11,11 +11,9 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 noncomputable section
-
 open B6407ExteriorNative
 local notation "E" => FractionRing K[X]
 local notation "ext" => (extend jK)
-
 theorem NativeAlphaData.TerminalData.paypoint50 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
     {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -44,6 +42,5 @@ theorem NativeAlphaData.TerminalData.paypoint50 {D:KerD45Data} {s:KerD45Syzygy D
   rw [extended_polynomial_order,extended_polynomial_order,low]
   unfold n at *
   omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

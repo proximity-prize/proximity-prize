@@ -6,84 +6,48 @@ import ProximityPrize.SubmissionBinaryLower.P64Aux
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 import Mathlib.Tactic
-
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
-
-Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
-including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1482831`, and cofactor defect budget `Δ_max`).
-
-Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
-   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
-2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
-   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-   valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
-   invariant under Frobenius descent!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401HybridP64
-
 open Polynomial ReedSolomon B6401Params B6401ListAndMCA
 open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open P64C6Coordinates P64C6TwistTransfer P64C6Incidence P64C6Exceptional P64Found
 open P64C6Bessel P64C6Finite PolynomialDifferential
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-
-/-- Pair `(u₀, u₁)` has no simultaneous degree-`≤ wY` agreement on `Az`. -/
 def BadOn6401 (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
   ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
     ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧
       p₁.eval (BinaryIRSProfile.domain i)=u₁ i
-
-/-- Polynomial line `y_i(Z) = u₀ i + Z^q · u₁ i`. -/
 noncomputable def linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx):Fld[X]:=
   Polynomial.C (u₀ i)+Polynomial.X^q*Polynomial.C (u₁ i)
-
 lemma linePow_natDegree_le (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx):
     (linePow u₀ u₁ q i).natDegree≤q:=by
   unfold linePow
   refine natDegree_add_le_of_degree_le (by simp) ?_
   exact natDegree_mul_le.trans (by simp)
-
 lemma eval_linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx) (z:Fld):
     (linePow u₀ u₁ q i).eval z=u₀ i+z^q*u₁ i:=by
   simp [linePow];ring
-
 lemma expand_linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx):
     Polynomial.expand Fld 2 (linePow u₀ u₁ q i)=linePow u₀ u₁ (2*q) i:=by
   unfold linePow
   simp only [map_add,map_mul,map_pow,Polynomial.expand_C,Polynomial.expand_X, ← pow_mul]
-
 lemma linePow_one_eq_lineOf (u₀ u₁:Idx→Fld) (i:Idx):
     linePow u₀ u₁ 1 i=P64Light.lineOf u₀ u₁ i:=by
   simp [linePow,P64Light.lineOf]
-
-/-! ### Section 1: Generalized ArkLib power-equation bridge for arbitrary `q ≥ 1` -/
-
-/-- Exact ArkLib rational exception bound at power degree `q ≥ 1`, `Y`-degree `B`, `Z`-height `H`. -/
 def arklibBoundPowQ (q B H:ℕ):ℚ:=
   let theta:ℚ:=((N - wY:ℕ):ℚ)/((A - wY:ℕ):ℚ)
   let psi:ℚ:=1+(2*(wY:ℚ) - 1)*(2*(B:ℚ) - 1)+2*((B - (2*wY+1):ℕ):ℚ)
   (2*(B:ℚ) - 1)*(H:ℚ)+theta*((q:ℚ)*(B:ℚ)+(H:ℚ)*psi) +
     (q:ℚ)*((N - wY - 1:ℕ):ℚ)*(B:ℚ)
-
 lemma ordinaryUnifiedPowerFactorAtOrHeight_le_pow (q B H:ℕ):
     ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1) ≤
       max (H:ℚ) (arklibBoundPowQ q B H):=by
@@ -105,9 +69,6 @@ lemma ordinaryUnifiedPowerFactorAtOrHeight_le_pow (q B H:ℕ):
       ring
     rw [heq]
     exact le_max_right _ _
-
-/-- **Section 1 theorem**: For ANY `q ≥ 1` and ANY nonzero `R : Tri` with `deg_Y R ≤ B` and
-`deg_Z ≤ H`, the number of bad slopes on `R` for `u₀ + z^q u₁` is at most `max H (arklibBoundPowQ q B H)`. -/
 theorem card_le_of_biPoly_pow
     (u₀ u₁:Idx→Fld) (q:ℕ) (hq:1≤q)
     (R:Tri) (B H:ℕ) (hR:R≠0) (hB:R.natDegree≤B)
@@ -189,9 +150,6 @@ theorem card_le_of_biPoly_pow
   have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by
     simpa only [show BinaryIRSProfile.domainSize=N from rfl] using hexcard
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
-
-/-! ### Section 2: Generalized `afLight` (shortening + few-lines) for `q₀ ∈ {1, 2}` at `A = 1482831` -/
-
 theorem cert208984_6401:
     ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1888168 839591 1273847 20 30 488:=by
   refine ⟨by norm_num,by norm_num,by norm_num, ?_, ?_⟩
@@ -211,13 +169,11 @@ theorem cert208984_6401:
       ReedSolomon.HiddenDerivative.johnsonWeightedT,
       Finset.sum_range_succ,Finset.sum_range_zero]
     norm_num
-
 theorem count208984_6401:
     ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1888168 839591 1273847 30 488 ≤
       116772604471:=by
   simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
   norm_num
-
 lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     (q₀ d:ℕ) (hq₀:q₀=1∨q₀=2) (hRyz:WtLE 0 q₀ 1 d R)
     (u₀ u₁:Idx→Fld) (Vs:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset Idx)
@@ -341,10 +297,6 @@ lemma fullLines_subset_eq {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     have hN:N=2097152:=rfl
     have:=Nat.mul_le_mul_right d hcompl
     nlinarith only [hO,hsum,hN,this]
-
-/-! ### Section 3: Generalized `S_4` auxiliary (`q₀ ∈ {1, 2}`) + exact completed-square profile bound -/
-
-/-- Exact completed-square profile inequality with zero `Δ²` loss! -/
 theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
     (hh:h_top≤h) (h_top_pos:1≤h_top) (hΔ:0≤Δ) (hβ0_nn:0≤β₀)
     (hS₁:h*(A - β₀)≤S₁)
@@ -370,7 +322,6 @@ theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
     have hS1':16*D*(h*(A - β₀))≤16*D*S₁:=
       mul_le_mul_of_nonneg_left hS₁ (by positivity)
     nlinarith only [hid,hsq,h4,hC0eq,hS1']
-  -- Scale hP₀ by h² / h_top² using h_top ≤ h:
   have hht_pos:0 < h_top:=by omega
   have hh_pos:0 < h:=by omega
   have hscale1:h_top*h≤h^2:=by nlinarith
@@ -398,7 +349,6 @@ theorem profile_algebra_delta (h w S₁ S₂ Δ slack β₀ h_top P₀:ℤ)
   have hfin:64*D*(2*h*w - h^2*D - S₂)≤64*D*(P₀*h^2+2*Δ*h):=by
     nlinarith only [hstep1,hP0_h]
   exact le_of_mul_le_mul_left hfin (by positivity)
-
 lemma count_slack_gen (h J c m q_aux slack:ℕ) (hqpos:0 < q_aux)
     (hJc:J*c≤q_aux*(slack*h^2))
     (hcrit:q_aux*m≤(q_aux+J)*c):m≤c+slack*h^2:=by
@@ -406,8 +356,6 @@ lemma count_slack_gen (h J c m q_aux slack:ℕ) (hqpos:0 < q_aux)
   have hm:c+slack*h^2+1≤m:=by omega
   have hm':=Nat.mul_le_mul_left q_aux hm
   nlinarith only [hcrit,hJc,hm',hqpos]
-
-/-- Generalized `S_4` auxiliary for `q₀ ∈ {1, 2}` and defect budget `Δ_max`. -/
 theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     {R:Tri} (hirr:Irreducible R) (hpos:1≤R.natDegree)
     {Vs:Finset Fld} {P:Fld→Fld[X]} {Az:Fld→Finset Idx}
@@ -449,7 +397,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
   obtain ⟨Ψ₀,hΨ₀0,hvan₀,hcaps₀⟩:=P64GS.exists_interpolant_gen hcard_gs BinaryIRSProfile.domain u₀ u₁
   change ∀ j a,((Ψ₀.coeff j).coeff a)≠0 →
     j < J+1∧a+wY*j < W+1∧((Ψ₀.coeff j).coeff a).natDegree+j < q_aux+J at hcaps₀
-  -- Define Ψ = Ψ₀ (for q₀ = 1) or Ψ = paramSquare Ψ₀ (for q₀ = 2)!
   let Ψ:Tri:=if q₀=1 then Ψ₀ else paramSquare Ψ₀
   have hexp_inj:Function.Injective ((Polynomial.expand Fld 2).toRingHom:Fld[X]→Fld[X]):=
     Polynomial.expand_injective (by norm_num)
@@ -520,7 +467,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
       · rw [Polynomial.natDegree_expand]
         have:=(hcaps₀ j a h0).2.2
         omega
-  -- Cofactor Ψ = R^a * Ψ'
   obtain ⟨a,Ψ',hndvd,hΨeq⟩:=WfDvdMonoid.max_power_factor (α:=Tri) hΨ0 hirr
   have hRa:R^a≠0:=pow_ne_zero a hR0
   have hΨ'0:Ψ'≠0:=by rintro rfl;exact hΨ0 (by rw [hΨeq,mul_zero])
@@ -536,7 +482,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     have:Ψ.natDegree=(R^a).natDegree+Ψ'.natDegree:=by rw [hΨeq,natDegree_mul hRa hΨ'0]
     omega
   have hyz': ∀ j a_idx,((Ψ'.coeff j).coeff a_idx).natDegree≤q₀*(q_aux+J - 1):=by
-    -- Use yzSupportDegree Ψ 0 (pure Z-degree) which is additive over products!
     have hΨ0cap:yzd Ψ 0≤q₀*(q_aux+J - 1):=by
       unfold P64Caps.YZ.yzSupportDegree
       apply Finset.sup_le
@@ -554,7 +499,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     · have h1:=Polynomial.Bivariate.coeff_natDegree_le_degreeX (Ψ'.coeff j) a_idx
       have h2:=P64Caps.YZ.coeffWeight_le_of_ne Ψ' 0 j hj
       omega
-  -- Every z ∈ Vs kills Ψ'!
   have hkill: ∀ z∈Vs,triEval Ψ' z (P z)=0:=by
     intro z hz
     by_contra hne
@@ -600,9 +544,6 @@ theorem aux_card_le_pow (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     (fun z hz=> ⟨hcurve z hz,hkill z hz⟩)
   calc Vs.card≤Ψ'.natDegree*yzd R 1+R.natDegree*(q₀*(q_aux+J - 1)):=hRes
     _≤J*yzd R 1+R.natDegree*(q₀*(q_aux+J - 1)):=by gcongr
-
-/-! ### Section 4: Tight C7 retained & separable bound (Frobenius-descent-exact!) -/
-
 theorem tight_single_line_missing (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -646,7 +587,6 @@ theorem tight_single_line_missing (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegr
     rw [he]
     have ht:=mul_le_mul_of_nonneg_right (hτ z hz) (show 0≤(μ:ℤ)^2 by positivity)
     push_cast;nlinarith only [ht]
-
 theorem tight_single_line_matched (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -711,7 +651,6 @@ theorem tight_single_line_matched (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegr
     have ht:=mul_le_mul_of_nonneg_right (hτ z hz)
       (show 0≤((h - μ:ℕ):ℤ)^2 by positivity)
     push_cast;nlinarith only [ht]
-
 theorem tight_weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0 < C)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -761,8 +700,6 @@ theorem tight_weighted_mass_le (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     _=C*R.natDegree^2*N*(6*d+2*q*R.natDegree+2):=by
         rw [Finset.sum_const,Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul]
         change 2097152*_=_;dsimp only [N];ring
-
-/-- Frobenius-descent-EXACT mass lower bound keeping `+ 2 h N_z`! -/
 theorem mass_lower_frob_exact (h w Nz Δ P₀ M₀ N_eff:ℕ) (μ:Idx→ℕ) (Aset:Finset Idx)
     (hμh: ∀ i,μ i≤h) (hμ: ∀ i∈Aset,1≤μ i)
     (hcard:A≤Aset.card)
@@ -823,8 +760,6 @@ theorem mass_lower_frob_exact (h w Nz Δ P₀ M₀ N_eff:ℕ) (μ:Idx→ℕ) (As
         rw [hP0,hNeff];ring
       linarith
   exact_mod_cast hgoal
-
-/-- **Section 4 theorem**: Tight C7 separable bound at arbitrary `M₀, N_eff, Δ`. -/
 theorem tight_c7_separable (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (w q d Δ P₀ M₀ N_eff:ℕ) (hq:0 < q)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -926,9 +861,6 @@ theorem tight_c7_separable (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (Finset.card_le_card hcover).trans ((Finset.card_union_le _ _).trans
       (Nat.add_le_add_right (Finset.card_union_le _ _) _))
   nlinarith only [hScard,hgood,hmissing,hdead]
-
-/-! ### Section 5: Generalized positive-bias C6 bound at `β₀ = 10000` and arbitrary `N_eff` -/
-
 theorem c6_separable_general (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (hsep:Polynomial.derivative R≠0) (w q d Δ N_eff β:ℕ) (hq:0 < q)
     (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
@@ -1085,12 +1017,6 @@ theorem c6_separable_general (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
         (Nat.add_le_add_right (Finset.card_union_le _ _) _))
     nlinarith only [hScard,hgood,hmissing,hdead]
   · rw [Finset.not_nonempty_iff_eq_empty.mp hS];simp
-
-/-! ### Section 6: Strong-induction Frobenius descent with ArkLib cutoff `h_T ≤ h_0` -/
-
-/-- Main per-factor Frobenius descent bound (used for BOTH low-bias C7 and positive-bias C6!).
-When descent hits `R.natDegree ≤ h_0`, exits directly to ArkLib (`Section 1`) using the
-exact Frobenius invariant `q * R.natDegree = q₀ * h_orig`! -/
 theorem card_le_of_factor_frob_c7
     (u₀ u₁:Idx→Fld) (q₀ h_orig h₀ d Δ P₀ M₀ N_eff:ℕ)
     (hq₀:1≤q₀) (hh₀:1≤h₀) (hM0pos:0 < M₀)
@@ -1218,25 +1144,10 @@ theorem card_le_of_factor_frob_c7
               normalDefect T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)) (A' t) (wd T wY) wY≤N_eff:=by
             intro t ht
             have htS:=hSq t ht
-            -- Compare w_T - ∑ μ_T vs w_R - ∑ μ_R (exact factor of 2!):
             let sT:ℤ:= ∑ i∈A' t,(lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i):ℤ)
             let sR:ℤ:= ∑ i∈Aset (t^2),(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)
             have hs_eq:sR=2*sT:=by
               dsimp [sR,sT,A'];simp_rw [hm,Nat.cast_mul,Nat.cast_ofNat];rw [← Finset.mul_sum]
-            -- Express normalDefect via ∑ (μ_i - 1) ≤ ∑ μ_i - |A| (or exact if μ_i ≥ 1; wait: use raw def!)
-            -- Even simpler: normalDefect T = w_T - wY - ∑_{A'} (μ_T - 1).
-            -- If w_T ≤ ∑_{A'} (μ_T - 1) + |A'|, i.e., if w_T - ∑ (μ_T - 1) ≤ |A'|, left branch holds!
-            -- Notice for ANY m : ℕ: 2 * (m - 1 : ℕ) ≤ (2 * m - 1 : ℕ) AND (2 * m - 1 : ℕ) ≤ 2 * (m - 1 : ℕ) + 1!
-            -- Wait: if μ_T i = 0, then μ_R i = 0, so (μ_T - 1) = 0 and (μ_R - 1) = 0!
-            -- If μ_T i ≥ 1, then (μ_R i - 1) = 2 * μ_T i - 1 = 2 * (μ_T i - 1) + 1!
-            -- Let S_pos = ∑_{i ∈ A'} (if μ_T i ≥ 1 then 1 else 0) ≤ |A'|!
-            -- Then ∑ (μ_R - 1) = 2 * ∑ (μ_T - 1) + S_pos!
-            -- Hence w_R - ∑ (μ_R - 1) = 2 * (w_T - ∑ (μ_T - 1)) - S_pos!
-            -- Case A: w_T - ∑ (μ_T - 1) ≤ |A'| ⇒ normalDefect T ≤ |A'| - wY (left branch!)
-            -- Case B: w_T - ∑ (μ_T - 1) > |A'| ≥ S_pos ⇒
-            --   w_R - ∑ (μ_R - 1) = 2 * (w_T - ∑ (μ_T - 1)) - S_pos ≥ w_T - ∑ (μ_T - 1)
-            --   ⇒ normalDefect T ≤ normalDefect R! And if normalDefect R ≤ |A'| - wY, contradiction with Case B;
-            --   else normalDefect R ≤ N_eff ⇒ normalDefect T ≤ N_eff (right branch!)!
             let sumT:ℤ:= ∑ i∈A' t,((lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i) - 1:ℕ):ℤ)
             let sumR:ℤ:= ∑ i∈A' t,((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) - 1:ℕ):ℤ)
             have hsum_rel:sumR≤2*sumT+(A' t).card:=by
@@ -1302,8 +1213,6 @@ theorem card_le_of_factor_frob_c7
         have hd_nn:(0:ℚ)≤(d:ℚ):=Nat.cast_nonneg d
         have hh_nn:(0:ℚ)≤(h_orig:ℚ):=Nat.cast_nonneg h_orig
         nlinarith only [hdiv,hCd_c7,hCh_c7,hRle_q,hd_nn,hh_nn]
-
-/-- Same Frobenius descent with ArkLib cutoff `h_T ≤ h_0` for positive-bias C6 (`β ≥ 10000 * h`)! -/
 theorem card_le_of_factor_frob_c6
     (u₀ u₁:Idx→Fld) (q₀ h_orig h₀ d Δ N_eff:ℕ)
     (hq₀:1≤q₀) (hh₀:1≤h₀)
@@ -1474,10 +1383,6 @@ theorem card_le_of_factor_frob_c6
         have hd_nn:(0:ℚ)≤(d:ℚ):=Nat.cast_nonneg d
         have hh_nn:(0:ℚ)≤(h_orig:ℚ):=Nat.cast_nonneg h_orig
         nlinarith only [hdiv,hCd_c6,hCh_c6,hRle_q,hd_nn,hh_nn]
-
-/-! ### Section 7: Top-level charging over `Φ` (`hybrid_p64_card_le`) -/
-
-/-- `(caseY0 Φ S).card ≤ H` whenever `Φ ≠ 0` has all `Z`-coefficients of degree `≤ H`. -/
 lemma card_caseY0_le (Φ:Tri) (hΦ:Φ≠0) (H:ℕ)
     (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree≤H) (S:Finset Fld):
     (caseY0 Φ S).card≤H:=by
@@ -1496,8 +1401,6 @@ lemma card_caseY0_le (Φ:Tri) (hΦ:Φ≠0) (H:ℕ)
     _≤((Φ.coeff j).coeff a).roots.card:=Multiset.toFinset_card_le _
     _≤((Φ.coeff j).coeff a).natDegree:=card_roots' _
     _≤H:=hH j a
-
-/-- `WtLE 0 q₀ 1 (yzd R q₀) R` holds tautologically for every `R : Tri`! -/
 lemma wtLE_of_yzSupportDegree (R:Tri) (q₀:ℕ):WtLE 0 q₀ 1 (yzd R q₀) R:=by
   intro a b l hl
   have hb0:R.coeff b≠0:=fun h=> hl (by simp [c3,h])
@@ -1507,10 +1410,6 @@ lemma wtLE_of_yzSupportDegree (R:Tri) (q₀:ℕ):WtLE 0 q₀ 1 (yzd R q₀) R:=b
     Polynomial.Bivariate.coeff_natDegree_le_degreeX _ a
   have h3:=P64Caps.YZ.coeffWeight_le_of_ne R q₀ b hb0
   omega
-
-/-- Cofactor defect bound for `Φ = R^a * Q''` on `caseSingle Φ S P R`:
-if `w_Φ - ∑_{A_z} μ_Φ + 2*m*(|A_z| - A) ≤ Δ_max` and `a ≤ 2 * m`, then
-`(w_R - ∑_{A_z} μ_R) + (|A_z| - A) ≤ Δ_max`! -/
 theorem cofactor_defect_of_single_factor
     (Φ R:Tri) (hΦ:Φ≠0) (hR:R∈factors Φ) (q₀:ℕ) (u₀ u₁:Idx→Fld)
     (m Δ_max:ℕ) (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset Idx)
@@ -1582,10 +1481,6 @@ theorem cofactor_defect_of_single_factor
     nlinarith only [hgap,hwZ,hQ''Z,hAcard,haZ2]
   have hΔnn:(0:ℤ)≤Δ_max:=Nat.cast_nonneg Δ_max
   nlinarith only [hterm,haZ1,hΔnn]
-
-/-- **Section 7 Master Theorem**: Complete Hybrid ArkLib + Generalized P64 exception bound
-for ANY nonzero trivariate `Φ : Tri` (`deg_Y ≤ B`, `deg_Z ≤ H`, `wdeg Φ wY ≤ W_Φ`, `q₀ ∈ {1, 2}`),
-given verified parameters `(h₀, slack, P₀, M₀, N_eff, C_per_d, C_per_h)`! -/
 theorem hybrid_p64_card_le
     (u₀ u₁:Idx→Fld) (q₀:ℕ) (hq₀:q₀=1∨q₀=2)
     (Φ:Tri) (B H W_Φ m Δ_max:ℕ)
@@ -1603,12 +1498,10 @@ theorem hybrid_p64_card_le
     (hΦgap: ∀ z∈S,
       (wd Φ wY:ℤ) - (∑ i∈Az z,(lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
         (2*m:ℤ)*((Az z).card - (A:ℤ))≤Δ_max)
-    -- Shortening Johnson cert at A = 1482831 (λ* = 208984)
     (m_j B_j H_j count_j:ℕ)
     (hcert:ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1888168 839591 1273847 m_j B_j H_j)
     (hcnt:ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1888168 839591 1273847 B_j H_j≤count_j)
     (hB_j:B_j≤2*839591+1)
-    -- Hybrid P64 tuning parameters (checked by norm_num / exact arithmetic!)
     (h₀ q_aux slack P₀ M₀ N_eff:ℕ)
     (hh₀:1≤h₀) (hq_aux:1≤q_aux) (hM0pos:0 < M₀)
     (hB_mul:B≤2*m*(h₀+1))
@@ -1664,7 +1557,6 @@ theorem hybrid_p64_card_le
     exact (P64Resultant.card_casePair_le Φ hΦ wY hF' S P).trans
       (Nat.mul_le_mul hB hΦ_yz1)
   let M_B:ℕ:=max (4*W_Φ/wY) (4*B)
-  -- Per-factor bound for every R ∈ factors Φ!
   have hfac: ∀ R∈factors Φ,
       ((caseSingle Φ S P R).card:ℚ) ≤
         C_per_d*(yzd R q₀:ℚ)+(M_B:ℚ)*(yzd R q₀:ℚ)+C_per_h*(R.natDegree:ℚ):=by
@@ -1726,7 +1618,6 @@ theorem hybrid_p64_card_le
           show (0:ℚ)≤(M_B:ℚ)*(yzd R q₀:ℚ) by positivity]
     · -- High-degree factor: R.natDegree ≥ h₀ + 1!
       have hbig:h₀+1≤R.natDegree:=by omega
-      -- First check afLight (Section 2):
       by_cases hlight:208984≤(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card ∨
           (lam BinaryIRSProfile.domain (linePow u₀ u₁ q₀) R).card≤208983
       · have hl:=fullLines_subset_eq hirr hRpos q₀ (yzd R q₀) hq₀ hRyz u₀ u₁ Vs P Az
@@ -1745,7 +1636,6 @@ theorem hybrid_p64_card_le
       · push_neg at hlight
         have hfull_lt:(P64C7Case.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q₀)).card < A:=
           lt_of_lt_of_le hlight.1 (by norm_num [A])
-        -- Prove cofactor defect bound for every z ∈ Vs!
         have hdef_R: ∀ z∈Vs,
             ((wd R wY:ℤ) - ∑ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
               ((Az z).card - (A:ℤ))≤Δ_max:=
@@ -1763,8 +1653,6 @@ theorem hybrid_p64_card_le
             normalDefect R BinaryIRSProfile.domain (linePow u₀ u₁ q₀) (Az z) (wd R wY) wY≤N_eff:=by
           intro z hz
           right
-          -- normalDefect = w - wY - ∑ (μ - 1) ≤ w - wY - (∑ μ - |A_z|) = (w - ∑ μ) + (|A_z| - wY)
-          -- = (A - wY) + (w - ∑ μ) + (|A_z| - A) ≤ (A - wY) + Δ_max = N_eff!
           have hsum_ge: ∑ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ) - (Az z).card ≤
               ∑ i∈Az z,((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i) - 1:ℕ):ℤ):=by
             have hpt: ∀ i∈Az z,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ) - 1 ≤
@@ -1777,7 +1665,6 @@ theorem hybrid_p64_card_le
           linarith only [hsum_ge,hd0,hNeff]
         have hFR:2*R.natDegree*wd R wY < Fintype.card Fld:=
           (Nat.mul_le_mul (Nat.mul_le_mul_left 2 hRleB) hRw_le).trans_lt hFΦ
-        -- Split on positive bias vs low bias!
         by_cases hbias:10000*R.natDegree ≤
             R.natDegree*A - ∑ i,lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i)
         · -- Positive bias C6 with Frobenius descent & ArkLib cutoff!
@@ -1883,7 +1770,6 @@ theorem hybrid_p64_card_le
             have h4le:(4*R.natDegree:ℚ)≤(M_B:ℚ):=by
               exact_mod_cast (Nat.mul_le_mul_left 4 hRleB).trans (le_max_right _ _)
             nlinarith only [hc7,h4le,show (0:ℚ)≤(yzd R q₀:ℚ) by positivity]
-  -- Sum over all normalized factors of Φ!
   have hsum_d: ∑ R∈factors Φ,yzd R q₀≤H+q₀*B:=
     (sum_yz_le Φ hΦ q₀).trans hΦ_yz
   have hsum_h: ∑ R∈factors Φ,R.natDegree≤B:=(sum_natDegree_le Φ hΦ).trans hB
@@ -1910,6 +1796,5 @@ theorem hybrid_p64_card_le
   have hM_B_cast:(M_B:ℚ)=max ((4*W_Φ/wY:ℕ):ℚ) (4*(B:ℚ)):=by
     dsimp only [M_B];rw [Nat.cast_max];push_cast;rfl
   nlinarith only [hcovQ,hY0Q,hpairQ,hsum_fac,hM_B_cast]
-
 end B6401HybridP64
 end ProximityPrize.SubmissionBinaryLower

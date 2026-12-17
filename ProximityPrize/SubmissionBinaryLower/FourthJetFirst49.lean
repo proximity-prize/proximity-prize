@@ -5,23 +5,19 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve
 variable {g:Curve L} {B:ℕ}
 namespace Sect
 variable (s:g.Sect B)
-
 theorem shift_h:
     g.h.comp (C s.P+X)=C (g.h.eval s.P)+C g.a*X^4+C g.b*X^2:=by
   apply Polynomial.funext;intro z
   simp only [eval_comp,eval_add,eval_C,eval_X,eval_mul,eval_pow,g.h_add]
-
 theorem shift_f:
     g.f.comp (C s.P+X)+g.h.comp (C s.P+X)*C s.P.derivative=
       C (g.h.eval s.P).derivative*X+C (g.D s.P)*X^2+C g.b.derivative*X^3+
@@ -29,12 +25,10 @@ theorem shift_f:
   apply Polynomial.funext;intro z
   simp only [eval_comp,eval_add,eval_C,eval_X,eval_mul,eval_pow]
   exact g.f_shift s.P z s.eq
-
 private theorem residue_eq (p:BiPoly L) (y:L[X]):
     residue (p.comp (C y+X))=taylor (y.eval 0) (residue p):=by
   simp only [residue,Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,
     coe_evalRingHom,taylor_apply,add_comm]
-
 private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j):
     (X:L[X])^r∣C (p.eval 0)*X^j:=by
   by_cases z:r≤ j
@@ -44,7 +38,6 @@ private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j):
     obtain ⟨a,h⟩:=q
     rw[h,eval_mul,eval_pow,eval_X,pow_one,zero_mul]
   simp[e]
-
 theorem first_h:(X-C (s.P.eval 0))^s.m 0∣residue g.h:=by
   have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1
   have h0:s.m 0=s.M 1:=by simp[m]
@@ -54,7 +47,6 @@ theorem first_h:(X-C (s.P.eval 0))^s.m 0∣residue g.h:=by
   refine dvd_add (dvd_add ?_ (at_zero (cutB _ B) (by change s.M 1≤ a g B+4;omega)))
     (at_zero (cutB _ B) (by change s.M 1≤ b g B+2;omega))
   simpa using at_zero (j:=0) s.cutR (by simpa using r)
-
 theorem first_f:(X-C (s.P.eval 0))^s.m 0∣residue g.f:=by
   have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1;have e0:=s.ce 1;have d0:=s.cd 1
   have h0:s.m 0=s.M 1:=by simp[m]

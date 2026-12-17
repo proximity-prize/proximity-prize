@@ -7,7 +7,6 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-
 def PayC47 (n o r a b c q:ℤ):Prop:=
   let t0:=n+(0-n)%8
   let t1:=n+(1-n)%8
@@ -23,7 +22,6 @@ def PayC47 (n o r a b c q:ℤ):Prop:=
   c≤2*o+t2∧c≤2*r+t4 ∧
   q≤ t6+t0+3*a∧q≤2*t7+3*a∧q≤ t6+t3+3*b∧q≤ t7+t2+3*b ∧
   q≤ t1+t3+3*c∧q≤2*t2+3*c
-
 theorem lowerTerm47 (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
     (zt:oddG47 x0 x1 x2 x3 x6 x7=0)
     {n o r a b c q h:ℤ} (pay:PayC47 n o r a b c q)
@@ -66,12 +64,10 @@ theorem lowerTerm47 (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x
   · have m:=((h1.mul h3).weaken (m:=q-3*c) (by omega)).add
       ((h2.power 2 (by decide)).weaken (by omega))
     exact l0.mul ((m.mul (C.power 3 (by decide))).weaken (by omega))
-
 def SimpleC47 (b ν T:ℤ):Prop:=
   (-15+11*min 0 b≤T)∧(b=0 → -10≤ T)∧(b=1 → -3≤ T)∧(b=2→0≤ T) ∧
   (b=3 → -13≤ T)∧(b=4 → -2≤ T)∧(b=5 → -3≤ T)∧(b=6 → -12≤ T)∧(b=7 → -9≤ T) ∧
   (b=0→(1≤ν → -10≤T)∧(2≤ν → -2≤T)∧(3≤ν→6≤T)∧(4≤ν→30≤T))
-
 theorem simpleC47 (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (an:A≠0) (ao:p.ord A=0) (nn:jetC47 s u A≠0)
     (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) {f:F}
@@ -157,6 +153,5 @@ theorem simpleC47 (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:
     have pr:PayC47 (5) (1) (6) (14) (13) (12) (56):=by unfold PayC47;decide
     have h:=pay (near b (by omega)) pr
     omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

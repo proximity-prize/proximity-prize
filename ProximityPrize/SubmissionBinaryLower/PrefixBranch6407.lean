@@ -1,13 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 set_option Elab.async false
-
--- merged module PrefixTreeLocal6407
 section Merged_PrefixTreeLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -15,15 +11,12 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K] [CharP K 2]
-
 noncomputable abbrev residue (P : BiPoly K) : K[X] := P.map (evalRingHom 0)
-
 private theorem divide_coefficient_after_blow (P Q : BiPoly K) (m j : ℕ)
     (divided : blow P=C (X:K[X])^m*Q) :
     (X:K[X])^j*P.coeff j=(X:K[X])^m*Q.coeff j := by
   have h := congrArg (fun T : BiPoly K=>T.coeff j) divided
   simpa only [blow_coeff,←C_pow,coeff_C_mul] using h
-
 theorem reduced_degree_le (P Q : BiPoly K) (m : ℕ)
     (divided : blow P=C (X:K[X])^m*Q) : (residue Q).natDegree≤ m := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -36,7 +29,6 @@ theorem reduced_degree_le (P Q : BiPoly K) (m : ℕ)
   rw [coeff_map]
   change (Q.coeff j).eval 0=0
   rw [←e,eval_mul,eval_pow,eval_X,zero_pow (by omega),zero_mul]
-
 theorem reduced_nonzero_of_exact (P Q : BiPoly K) (m : ℕ)
     (cap : OrdinaryOrder P m) (precise : ¬OrdinaryOrder P (m+1))
     (divided : blow P=C (X:K[X])^m*Q) : residue Q≠0 := by
@@ -57,7 +49,6 @@ theorem reduced_nonzero_of_exact (P Q : BiPoly K) (m : ℕ)
   simp only [residue,coeff_map,coe_evalRingHom,coeff_zero] at e'
   rw [coeff_zero_eq_eval_zero,e'] at h
   exact nz h
-
 theorem taylor_power_dvd (x : K) (P : K[X]) (n : ℕ) :
     X^n∣taylor x P ↔ (X-C x)^n∣P := by
   let e := taylorEquiv x
@@ -67,7 +58,6 @@ theorem taylor_power_dvd (x : K) (P : K[X]) (n : ℕ) :
     change (taylor x (X-C x))^n=X^n
     rw [taylor_X_sub_C]
   rw [←q,map_dvd_iff]
-
 theorem child_fibre_power (Q : BiPoly K) (y : K) (m : ℕ)
     (h : OrdinaryOrder (shiftBi 0 y Q) m) : (X-C y)^m∣residue Q := by
   apply (taylor_power_dvd y _ _).mp
@@ -86,27 +76,17 @@ theorem child_fibre_power (Q : BiPoly K) (y : K) (m : ℕ)
   rw [coeff_map]
   change ((shiftBi 0 y Q).coeff j).eval 0=0
   rw [←coeff_zero_eq_eval_zero,h 0 j (by omega)]
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixTreeLocal6407
-
--- merged module PrefixStep6407
 section Merged_PrefixStep6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K : Type*} [Field K] [CharP K 2]
-
-/-- A nonzero polynomial has a finite exact order in the ordinary
-two-variable expansion. -/
 theorem ordinaryOrder_exists (p : BiPoly K) (pn : p≠0) :
     ∃ m,OrdinaryOrder p m ∧ ¬OrdinaryOrder p (m+1) := by
   classical
@@ -124,13 +104,9 @@ theorem ordinaryOrder_exists (p : BiPoly K) (pn : p≠0) :
   by_contra ne
   have h : ¬OrdinaryOrder p (u+v+1) := fun h => ne (h u v (by omega))
   exact (not_le_of_gt small) (Nat.find_min' ex h)
-
 theorem ordinaryOrder_mono (p : BiPoly K) {m n : ℕ} (le : m≤ n)
     (h : OrdinaryOrder p n) : OrdinaryOrder p m :=
   fun i j lt => h i j (lt.trans_le le)
-
-/-- The common positive multiplicity can always be divided out, and one
-normalized polynomial has nonzero reduction. -/
 theorem common_order_step (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
     (hp : OrdinaryOrder p 1) (hq : OrdinaryOrder q 1) :
     ∃ (m : ℕ) (v w : BiPoly K),0< m ∧
@@ -164,8 +140,6 @@ theorem common_order_step (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
   exact exact₀.elim (fun t => Or.inl
       ⟨reduced_nonzero_of_exact p v m ma t ev,reduced_degree_le p v m ev⟩)
     (fun t => Or.inr ⟨reduced_nonzero_of_exact q w m mb t ew,reduced_degree_le q w m ew⟩)
-
-/-- The same single-step identity tracks a polynomial graph section. -/
 theorem step_section_eval (p q : BiPoly K) (m : ℕ) (y : K)
     (P U : K[X]) (sec : P=C y+X*U)
     (e : blow (shiftBi 0 y p)=C (X:K[X])^m*q) :
@@ -184,7 +158,6 @@ theorem step_section_eval (p q : BiPoly K) (m : ℕ) (y : K)
   have v := congrArg (fun p : BiPoly K => p.eval U) e
   rw [eval_comp,eval_mul,eval_C,eval_X,eval_mul,eval_pow,eval_C,comp] at v
   exact v
-
 theorem sum_root_weights (p : BiPoly K) (pure : residue p≠0)
     (sites : Finset K) (weight : K→ℕ)
     (order : ∀ y∈sites,OrdinaryOrder (shiftBi 0 y p) (weight y)) :
@@ -198,29 +171,20 @@ theorem sum_root_weights (p : BiPoly K) (pure : residue p≠0)
   have d := natDegree_le_of_dvd dvd pure
   rw [natDegree_prod _ _ (fun _ _ => pow_ne_zero _ (X_sub_C_ne_zero _))] at d
   simpa only [natDegree_pow,natDegree_X_sub_C,mul_one] using d
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixStep6407
-
--- merged module PrefixBranch6407
 section Merged_PrefixBranch6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K : Type*} [Field K] [CharP K 2]
-
 noncomputable def commonEvalOrder (p q : BiPoly K) (s : K[X]) : ℕ :=
   if q.eval s=0 then rootMultiplicity 0 (p.eval s)
   else min (rootMultiplicity 0 (p.eval s)) (rootMultiplicity 0 (q.eval s))
-
 theorem evaluation_order_step (p q v w : BiPoly K) (s u : K[X]) (m : ℕ)
     (y : K) (sec : s=C y+X*u) (nonzero : p.eval s≠0)
     (left : blow (shiftBi 0 y p)=C (X:K[X])^m*v)
@@ -247,12 +211,10 @@ theorem evaluation_order_step (p q v w : BiPoly K) (s u : K[X]) (m : ℕ)
     exact e
   · rw [if_neg (by intro z; exact h (mulzero.mp z)),if_neg h,e,r,orders _ h]
     omega
-
 theorem eval_residue (p : BiPoly K) (s : K[X]) :
     (p.eval s).eval 0=(residue p).eval (s.eval 0) := by
   rw [residue,eval_map]
   exact (eval₂_at_apply (p := p) (evalRingHom 0) s).symm
-
 theorem common_eval_positive (p q : BiPoly K) (s : K[X]) (nz : p.eval s≠0) :
     0< commonEvalOrder p q s ↔
       (residue p).eval (s.eval 0)=0 ∧ (residue q).eval (s.eval 0)=0 := by
@@ -265,7 +227,6 @@ theorem common_eval_positive (p q : BiPoly K) (s : K[X]) (nz : p.eval s≠0) :
   by_cases z : q.eval s=0
   · rw [if_pos z, e _ nz, z, eval_zero]; simp
   · rw [if_neg z,lt_min_iff,e _ nz,e _ z]
-
 theorem shift_order_one_iff (p : BiPoly K) (y : K) :
     OrdinaryOrder (shiftBi 0 y p) 1 ↔ (residue p).eval y=0 := by
   have s : ((shiftBi 0 y p).coeff 0).eval 0=(residue p).eval y := by
@@ -287,7 +248,6 @@ theorem shift_order_one_iff (p : BiPoly K) (y : K) :
     subst i
     subst j
     rwa [coeff_zero_eq_eval_zero,s]
-
 private theorem blow_ne_zero (p : BiPoly K) (pn : p≠0) : blow p≠0 := by
   intro e
   apply pn
@@ -296,7 +256,6 @@ private theorem blow_ne_zero (p : BiPoly K) (pn : p≠0) : blow p≠0 := by
   have v := congrArg (fun p : BiPoly K => p.coeff j) e
   rw [blow_coeff,coeff_zero,mul_eq_zero] at v
   exact v.resolve_left (pow_ne_zero _ X_ne_zero)
-
 private theorem shift_vertical_ne_zero (p : BiPoly K) (pn : p≠0) (y : K) :
     shiftBi 0 y p≠0 := by
   have zx : compRingHom (C (0:K)+X)=RingHom.id (K[X]) := by
@@ -309,9 +268,6 @@ private theorem shift_vertical_ne_zero (p : BiPoly K) (pn : p≠0) (y : K) :
   have e : C (C y : K[X])+X = X+C (C y) := add_comm _ _
   rw [e,←taylor_apply]
   exact fun v => pn ((taylorEquiv (C y)).injective (by simpa using v))
-
-/-- At each common residue, division uses the same positive multiplicity
-for all the witness sections passing through that residue. -/
 theorem normalize_common_residue (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
     (y : K) (hy : (residue p).eval y=0) (ky : (residue q).eval y=0) :
     ∃ (m : ℕ) (v w : BiPoly K), 0< m ∧
@@ -336,7 +292,5 @@ theorem normalize_common_residue (p q : BiPoly K) (pn : p≠0) (qn : q≠0)
   refine ⟨m,v,w,pos,op,oq,ex,eqp,eqq,vn,wn,?_⟩
   intro s u eq sn
   exact evaluation_order_step p q v w s u m y eq sn eqp eqq
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixBranch6407

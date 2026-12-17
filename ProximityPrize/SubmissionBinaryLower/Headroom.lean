@@ -1,20 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 set_option Elab.async false
-
--- merged module Headroom
 section Merged_Headroom
 set_option Elab.async false
-
-/-! Reusable bounds for the next binary score. -/
 namespace ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 open Polynomial B6401ContactKerD B6401QuotInterp B6402MixedDegree B6402SeedCoordinates
 open B6402QuotientSpace B6402PrimarySystem B6402DimensionBudget
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
-/-- Use the submitted mixed global and local coordinate maps for the first interpolation. -/
 theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
     (x:I ↪ K) (y:I→K[X]) (hy: ∀ i,(y i).natDegree≤1)
     (w W m s A T:ℕ) (hw:1< w) (load:W<2*A*m)
@@ -62,7 +56,5 @@ theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   refine ⟨G,ne,dg,gs,gw,seed,?_⟩
   intro z P S hP hS fit
   exact evalContact_eq_zero_of_global_coords x y (by omega) load (decode (width 1 T) u) ord z P hP S hS fit
-
 end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
-
 end Merged_Headroom

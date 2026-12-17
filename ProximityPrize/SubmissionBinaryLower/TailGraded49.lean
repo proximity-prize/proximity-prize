@@ -1,16 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
 import ProximityPrize.SubmissionBinaryLower.TailSupport49
-
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates B6402QuotientSpace
 open B6402MixedDegree B6402ExceptionalSupport B6402ExceptionalInterpolation B6407HomogeneousShear
 open B6402ExceptionalSystem
 open scoped BigOperators
 set_option autoImplicit false
 variable {K:Type} [Field K] [CharP K 2]
-
 theorem shifted_graded_native49 {a:K[X][X]} (an:a≠0) (ab:(line a a.derivative).IsPrimitive)
     {w W s q T J:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree≤ q)
     (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) (j:ℕ):
@@ -37,6 +34,4 @@ theorem shifted_graded_native49 {a:K[X][X]} (an:a≠0) (ab:(line a a.derivative)
     unfold coord
     rw [graded_ordinate_zero a w W s q T J hw0 u _ _ he,coeff_zero]
   exact (h wt wy j).mono (by omega) le_rfl le_rfl
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-

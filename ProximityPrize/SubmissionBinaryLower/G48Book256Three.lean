@@ -3,13 +3,11 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfG45512Two
 import ProximityPrize.SubmissionBinaryLower.G45256Three
 import ProximityPrize.SubmissionBinaryLower.G48256ThreeK2
 import ProximityPrize.SubmissionBinaryLower.G48256ThreeK3
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5200
-
 theorem branch256Three {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S:ℤ}
     (hk:2*K=degK)
     (hc:4*c≤4*zDen+degY)
@@ -46,5 +44,4 @@ theorem branch256Three {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ
     have q2:7363743968-9130*zDen+21917*degY+29743*nThree-9757*nOne≤8434*(degK-4*db-2*dt)+7849*(degU-db-dt)+742*(degR-db)+17618*nLow:=by
       linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
     exact .c9m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

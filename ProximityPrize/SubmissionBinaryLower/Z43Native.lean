@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfGateMiddle41
 import ProximityPrize.SubmissionBinaryLower.GroupOfZ43Test
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open B6430ZeroMiddleDirect B6430Wall1Hasse2
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders
@@ -11,17 +10,14 @@ open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors B6407Zer
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 open B6407H16Total (nativeExceptional)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
 theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
     (mid:D.gj 1=0)
     (R T:E)
@@ -98,32 +94,26 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
   exact z43_fourth x _ _ _ _ _ _ _ hnμ (hmap_ne _ D.g2_ne_zero)
     (hmap_ne _ (zero_middle_resultant_identity S mid y).2.2.2.1)
     (hmap_ne _ dn) (hmap_ne _ hWn) (hmap_ne _ Ndom_ne_zero) em
-
 noncomputable def z43_node:I ↪ L:=⟨fun i=> ι (BinaryIRSProfile.domain i),
     fun _ _ e=> BinaryIRSProfile.domain.injective (ι.injective e)⟩
-
 noncomputable def z43_sites (D:KerD45Data) (k:ℕ):Finset L:=
   (Finset.univ.filter fun i=> D.k i=k).map z43_node
-
 theorem z43_site (D:KerD45Data) (k:ℕ) (i:I):
     z43_node i∈z43_sites D k↔D.k i=k:=by
   simp only [z43_sites,Finset.mem_map,Finset.mem_filter,Finset.mem_univ,true_and,
     z43_node.injective.eq_iff,exists_eq_right]
-
 theorem z43_zero (D:KerD45Data):(z43_sites D 0).card=D.n0:=by
   unfold z43_sites KerD45Data.n0
   rw [Finset.card_map]
 theorem z43_first (D:KerD45Data):(z43_sites D 1).card=D.n1:=by
   unfold z43_sites KerD45Data.n1
   rw [Finset.card_map]
-
 theorem z43_M:(Ndom.map ι).natDegree=2097152:=by
   rw [natDegree_map_eq_of_injective ι.injective]
   unfold Ndom
   rw [natDegree_prod_of_monic _ _ (fun i _=> monic_X_sub_C _)]
   simp only [natDegree_X_sub_C,Finset.sum_const,Finset.card_univ,smul_eq_mul,mul_one,
     BinaryIRSProfile.card_index]
-
 theorem z43_linear: ∀ i,(Ndom.map ι).coeff i≠0 → ∃ k:ℕ,i=2^k:=by
   intro i hi
   have ⟨h,_⟩:=B6401Params.subDomPoly_linearized_and_coeff1 21 le_rfl
@@ -131,7 +121,6 @@ theorem z43_linear: ∀ i,(Ndom.map ι).coeff i≠0 → ∃ k:ℕ,i=2^k:=by
   apply h
   intro z
   exact hi (by rw [coeff_map,z,map_zero])
-
 theorem z43_out_num (A c w f:ℕ) (hmod:w % 4=(2*A) % 4)
     (hlo:A+c-1≤w) (h1:A+c=1→w=0)
     (hc:A+c < w→c % 4=A % 4)
@@ -149,7 +138,6 @@ theorem z43_out_num (A c w f:ℕ) (hmod:w % 4=(2*A) % 4)
     have hh:=hc (by omega)
     omega
   exact ⟨ha,(w-A)/4,by omega⟩
-
 theorem z43_out {D:KerD45Data} (S:KerD45Syzygy D)
     (mid:D.gj 1=0)
     (R T:E)
@@ -166,7 +154,6 @@ theorem z43_out {D:KerD45Data} (S:KerD45Syzygy D)
   have l:=ord_ResY_lower_bound S mid 0 x 0 0 (by simp) (by simp)
   simp only [mul_zero,add_zero] at l
   exact z43_out_num _ _ _ _ u.1 u.2.1 u.2.2.1 u.2.2.2 l
-
 theorem z43_in_num (A c w f m:ℕ) (hmod:w % 4=(2*A+2) % 4)
     (hlo:A+c-1≤w) (h1:A+c=1→w=0)
     (hc:A+c < w+1→c % 4=A % 4) (hC:1≤c)
@@ -178,8 +165,6 @@ theorem z43_in_num (A c w f m:ℕ) (hmod:w % 4=(2*A+2) % 4)
   intro hgt
   have hu:=hc (by omega)
   omega
-
 noncomputable def z43bonus (D:KerD45Data) (i:I):ℕ:=
   (if D.k i=2∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 then 1 else 0) +
   (if 3≤D.k i then 16 else 0)
-

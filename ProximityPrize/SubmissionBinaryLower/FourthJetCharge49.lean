@@ -40,13 +40,11 @@ def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pr
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
     ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
     0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ
-
 theorem MoveCharge49.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n):MoveCharge49 0 0 kind n:=by
   intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
   simpa only [mul_zero,sub_zero,add_zero] using
     Point39.apply49 pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp
-
 theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (db:ℤ) (raw:MoveRaw47 db kind n)
     (j:ℕ) (hj:4≤j)
@@ -78,7 +76,6 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     ∀ρ:ℤ,0≤ρ→8*(K-2*db-n.leading)-4*(w+db)-34-31*δ≤ρ →
     0≤P.score (K-2*db-n.leading) (r-db-n.leading) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ n0 n1
-
   obtain ⟨dK,dr,dw,de⟩:=raw.paid pr
   change K-2*db=_ at dK
   change r-db=_ at dr
@@ -105,14 +102,11 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
     (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
     (by decide) (by decide) zz ρ n0 (by omega)
-
   simp only [Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
   linarith only [v]
-
 theorem MoveRaw47.charge49 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):MoveCharge49 db n.leading kind n:=by
   intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
   exact Point39.move_full49 pr db raw j hj b Λ h c t bc V S P pzero Q qp val
     ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

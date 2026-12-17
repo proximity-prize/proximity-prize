@@ -1,18 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.G48NLayer3
 import ProximityPrize.SubmissionBinaryLower.G48NVolume
 import ProximityPrize.SubmissionBinaryLower.G48Core
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R BetaKernel.Table
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
-
 theorem Core48.Layer8 {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z)
 :
     8*(325223020740072-1085524375*x 1-3104700318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*240)+1308960000*x 4≤8*2770000000000:=by
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*320)+1308960000*x 4≤8*3420000000000:=by
   unfold Core48.still Grows48 at ar
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1
@@ -54,5 +52,4 @@ theorem Core48.Layer8 {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
     cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

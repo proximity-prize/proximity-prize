@@ -17,22 +17,18 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 open Jet49
 namespace Mirror51
-
 section
 def At (D:KerD45Data) (W T:ℕ):Prop:=
   (T+W)%2=0 ∧
   (∀j,(h D).coeff (2*j)≠0→((h D).coeff (2*j)).natDegree+2*j*W≤ T) ∧
   (∀j,(f D).coeff (2*j)≠0→((f D).coeff (2*j)).natDegree+2*j*W+2≤ T+W)
-
 theorem native (D:KerD45Data) (j:ℕ):
     (f D).coeff (2*j+1)=((h D).coeff (2*j)).derivative ∧
     ((f D).coeff (2*j)).derivative=0∧(h D).coeff (2*j+1)=0:=by
    simp only [N47.h,N47.f,coeff_map,coe_mapRingHom,derivative_map,(Native_eq47 D j).1,
      (Native_eq47 D j).2.1,(Native_eq47 D j).2.2,Polynomial.map_zero,and_self]
-
 variable {W T:ℕ}
 theorem At.caps (s:At D W T):
     WeightedCap W T (h D)∧WeightedCap W (T+W-1) (f D):=by
@@ -56,13 +52,11 @@ theorem At.caps (s:At D W T):
    have a:=(s.2.1 k (fun v=>n (by rw [v,natDegree_zero])))
    rw [add_mul,one_mul]
    omega
-
 theorem At.large (s:At D W T) (ct:ChartNative47 D):4*W≤ T:=by
    have hn:(h D).coeff 4≠0:=by
      rw [←ct.hc]
      exact leadingCoeff_ne_zero.mpr (fun z=>by have:=ct.hc;rw[z,natDegree_zero] at this;omega)
    exact (Nat.le_add_left _ _).trans (s.2.1 2 hn)
-
 theorem At.floor (s:At D W T) (ct:ChartNative47 D) (hw:1048575≤ W):H D≤ T:=by
    obtain ⟨a,b⟩:=s.caps
    have low:5242875≤ D.W_F+1:=D.hWF_lo
@@ -99,7 +93,6 @@ theorem At.floor (s:At D W T) (ct:ChartNative47 D) (hw:1048575≤ W):H D≤ T:=b
      have k:=a j jn
      have:=Nat.mul_le_mul_left j hw
      omega
-
 theorem upper (ct:ChartNative47 D) (ix:ℕ):
     ∃ T:ℕ,At D (1048575+ix) T∧T≤ H D+4*ix+2:=by
    let T:=H D+4*ix+1+(H D+4*ix+1+(1048575+ix))%2
@@ -121,7 +114,6 @@ theorem upper (ct:ChartNative47 D) (ix:ℕ):
    rw [Nat.mul_add (2*j) 1048575 ix]
    unfold H at *
    omega
-
 end
 section
 variable {W T:ℕ}
@@ -130,7 +122,6 @@ theorem atcast (n W:ℕ) (s:(n+W)%2=0):(n:L)=(W:L):=by
    have u:=congrArg (fun a:ℕ=>(a:L)) e
    simp only [Nat.cast_add,CharTwo.add_self_eq_zero] at u
    exact (eq_neg_of_add_eq_zero_left u).trans (CharTwo.neg_eq _)
-
 theorem flip (a:L[X]) (n W:ℕ) (s:(n+W)%2=0) (k:a.natDegree≤ n):
    X*(reflect n a).derivative=reflect (n-1) a.derivative+C (W:L)*reflect n a:=by
    by_cases n0:n=0
@@ -142,20 +133,17 @@ theorem flip (a:L[X]) (n W:ℕ) (s:(n+W)%2=0) (k:a.natDegree≤ n):
      simp
    rw [derivative_at_infinity a n (by omega) k,atcast n W s]
    linear_combination -(reflect n a)*CharTwo.add_self_eq_zero (C (W:L))
-
 theorem bump (a:L[X]) (n:ℕ) (k:a.natDegree≤ n):
    X*reflect n a=reflect (n+1) a:=by
    have z:=reflect_mul a (1:L[X]) k (show (1:L[X]).natDegree≤1 by simp)
    rw [mul_one,reflect_one,pow_one,mul_comm (reflect n a)] at z
    exact z.symm
-
 def top (D:KerD45Data) (W T j:ℕ):=
    reflect (T-2*j*W) ((h D).coeff (2*j))
 def bot (D:KerD45Data) (W T j:ℕ):=
    reflect (T+W-2*j*W-2) ((f D).coeff (2*j))
 def curve (D:KerD45Data) (W T:ℕ):Curve L:=
    ⟨top D W T 2,top D W T 1,top D W T 0,bot D W T 2,bot D W T 1,bot D W T 0⟩
-
 theorem top_rev (s:At D W T) (j:ℕ):
    X*(top D W T j).derivative=reflect (T+W-1-(2*j+1)*W) ((f D).coeff (2*j+1))+
      C (W:L)*top D W T j:=by
@@ -169,7 +157,6 @@ theorem top_rev (s:At D W T) (j:ℕ):
    · rw [mul_assoc] at b ⊢
      omega
    omega
-
 theorem bot_rev (s:At D W T) (j:ℕ):
    X*bot D W T j=reflect (T+W-1-2*j*W) ((f D).coeff (2*j)):=by
    unfold bot
@@ -177,7 +164,6 @@ theorem bot_rev (s:At D W T) (j:ℕ):
    · simp [n]
    have b:=s.2.2 j n
    rw [bump _ _ (by omega),show T+W-2*j*W-2+1=T+W-1-2*j*W by omega]
-
 end
 section
 theorem spare (a:L[X]) (n:ℕ) (k:a.natDegree≤ n) (nz:a≠0)
@@ -195,13 +181,11 @@ theorem spare (a:L[X]) (n:ℕ) (k:a.natDegree≤ n) (nz:a≠0)
    rw [coeff_derivative,Nat.zero_add,Nat.cast_zero,zero_add,mul_one,coeff_reflect,
      revAt_le (by omega:1≤ n),show n-1=a.natDegree by omega] at u
    exact u
-
 theorem rev_even (a:L[X]) (n:ℕ) (k:a.natDegree≤ n) (e:n%2=0) (d:a.derivative=0):
    (reflect n a).derivative=0:=by
    have r:=flip a n 0 (by omega) k
    rw [d,reflect_zero,Nat.cast_zero,map_zero,zero_mul,add_zero] at r
    exact (mul_eq_zero.mp r).resolve_left X_ne_zero
-
 end
 section
 variable {W T:ℕ}
@@ -212,11 +196,9 @@ theorem coeff_h (ct:ChartNative47 D) (j:ℕ):
    · have k:(h D).natDegree<2*j:=by have:=ct.hc;omega
      simp [Curve.h,coeff_C,top,coeff_eq_zero_of_natDegree_lt k,
        show j≠0 by omega,show j≠1 by omega,show 2*j≠4 by omega]
-
 theorem coeff_hz (D:KerD45Data) (j:ℕ):
    ((curve D W T).h).coeff (2*j+1)=0:=by
    simp [Curve.h,coeff_C,show 2*j≠3 by omega,show 2*j≠1 by omega]
-
 theorem coeff_f (ct:ChartNative47 D) (j:ℕ):
    ((curve D W T).f).coeff (2*j)=bot D W T j ∧
    ((curve D W T).f).coeff (2*j+1)=(top D W T j).derivative:=by
@@ -229,7 +211,6 @@ theorem coeff_f (ct:ChartNative47 D) (j:ℕ):
      simp [Curve.f,coeff_C,coeff_X,show 1≠2*j by omega,show j≠0 by omega,show j≠1 by omega,
        show 2*j≠0 by omega,show 2*j≠1 by omega,show 2*j≠3 by omega,
        show 2*j≠4 by omega,show 2*j≠5 by omega]
-
 end
 section
 variable {W T:ℕ}
@@ -242,7 +223,6 @@ theorem mirror_h (ct:ChartNative47 D) (W T:ℕ):
    · rw [←two_mul] at e
      rw [e,coeff_h ct,top]
    rw [e,coeff_hz,(native D j).2.2,reflect_zero]
-
 theorem mirror_f (ct:ChartNative47 D) (s:At D W T):
    C X*(curve D W T).f=infinityChart W (T+W-1) (f D)+C (C (W:L))*X*(curve D W T).h:=by
    apply Polynomial.ext
@@ -257,12 +237,10 @@ theorem mirror_f (ct:ChartNative47 D) (s:At D W T):
        | succ j=>rw [show 2*(j+1)=2*j+1+1 by omega,coeff_X_mul,coeff_hz]
      rw [z,mul_zero,add_zero]
    rw [e,(coeff_f ct j).2,coeff_X_mul,coeff_h ct,top_rev s]
-
 theorem mirror_a (ct:ChartNative47 D) (W T:ℕ):(curve D W T).a≠0:=by
    change top D W T 2≠0
    rw [top,Ne,reflect_eq_zero_iff,show 2*2=4 by decide,←ct.hc]
    exact leadingCoeff_ne_zero.mpr (fun z=>by have:=ct.hc;rw[z,natDegree_zero] at this;omega)
-
 end
 section
 variable {W T:ℕ}
@@ -289,7 +267,6 @@ theorem decrease (ct:ChartNative47 D) (s:At D W T)
    have b:=rev_even _ (T+W-2*j*W-2) (by omega) (by rw [mul_assoc] at k ⊢;omega) (native D j).2.1
    have u:=spare _ (T+W-2*j*W-2) (by omega) n a (by rw [b,eval_zero])
    omega
-
 theorem least (ct:ChartNative47 D) (ix:ℕ):
    let W:=1048575+ix
    ∃T:ℕ,At D W T∧T≤ H D+4*ix+2∧(curve D W T).Prim:=by
@@ -303,7 +280,6 @@ theorem least (ct:ChartNative47 D) (ix:ℕ):
    have b:=u.large ct
    unfold W at b
    omega
-
 end
 section
 variable {W T:ℕ}
@@ -345,7 +321,6 @@ theorem mirror_res (ct:ChartNative47 D) (s:At D W T)
    rw [eq,reflection_order _ _ ct.rn cap,p] at t
    unfold d resultant47 at *
    exact ⟨right_ne_zero_of_mul n,by omega⟩
-
 end
 end Mirror51
 end
@@ -367,13 +342,10 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
-
 open Jet49
 namespace Mirror51
-
 end Mirror51
 open Mirror51
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end

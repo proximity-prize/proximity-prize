@@ -34,8 +34,6 @@ theorem quartic_bez (a b c u v z:L[X]) (p:u^2=(a*c).derivative)
    unfold T quartic
    rw [p',q',r']
    ring
-#print axioms quartic_bez
-
 end
 section
 theorem quartic_mid (a b c:L[X]):
@@ -45,8 +43,6 @@ theorem quartic_mid (a b c:L[X]):
        CharTwo.natCast_eq_mod (Nat.choose 4 2),show Nat.choose 4 2%2=0 by decide,
        Nat.cast_zero,zero_mul,monomial_zero_right,zero_add,add_zero,show Nat.choose 2 2=1 by decide,Nat.cast_one,one_mul]
    rfl
-#print axioms quartic_mid
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

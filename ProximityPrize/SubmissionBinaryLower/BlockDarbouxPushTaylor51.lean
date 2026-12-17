@@ -34,7 +34,6 @@ namespace Paint
 variable {H B:L[X][X]} {x:L} {d e:ℕ} (u:Paint P Q p H x d)
 theorem agree (i:I):p i=if u.y i=x then 1 else 0:=by
   rw [u.hit,(u.pt i).1,mul_left_inj' (u.pt i).2.1]
-
 theorem same (i j:I):u.y i=u.y j↔(P i*Q j-Q i*P j).eval 0=0:=by
   rw [eval_sub,eval_mul,eval_mul,sub_eq_zero,(u.pt i).1,(u.pt j).1,mul_assoc,
      mul_left_comm ((Q i).eval 0),mul_left_inj' (mul_ne_zero (u.pt i).2.1 (u.pt j).2.1)]
@@ -70,7 +69,6 @@ theorem nonscalar (fd:d=1) (v:Wall H B e P Q a) (i:I) (nz:u.f.derivative.eval (u
   rw [←coe_evalRingHom,form_map,coe_evalRingHom,form_eval _ _ _ _ q (natDegree_map_le.trans v.hd.le),
     (u.pt i).1,mul_div_cancel_right₀ _ q]
   exact mul_ne_zero (pow_ne_zero _ q) nz
-
 include u
 theorem classes (v:Wall H B e P Q a):
     (d=1∧(Nonempty (Cluster P Q p 1)∨(Nonempty (Cluster P Q p 2) ∧ ∀i,p i=0→ a i=0))) ∨
@@ -115,14 +113,12 @@ local notation "ι" => emb L
 section
 variable {I:Type} {P Q:I→ L[X]} {a p:I→ℕ}
 variable {h H:L[X][X]} {A B D:L[X]} {w d:ℕ} {x:L}
-
 theorem walk51 (src:h=C A*X^4+C B*X^2+C D) (u v:L[X]):
     h.eval (u+v)=h.eval u+(A*v^4+B*v^2):=by
   simp only [src,eval_add,eval_mul,eval_C,eval_pow,eval_X]
   have ep:(u+v)^4=u^4+v^4:=by
     rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,pow_mul,pow_mul]
   rw [ep,add_pow_char _ _ 2];ring
-
 theorem slope3 (src:h=C A*X^4+C B*X^2+C D)
     (thin:X^2∣B→¬X^4∣h.eval (C x)):
     ∃T:L[X],T.eval 0=x ∧ ¬X^4∣h.eval T:=by
@@ -134,7 +130,6 @@ theorem slope3 (src:h=C A*X^4+C B*X^2+C D)
     exact (dvd_add_right (dvd_mul_of_dvd_right (dvd_refl _) A)).mp ((dvd_add_right bad).mp dvd)
   rw [show (4:ℕ)=2+2 by decide,pow_add] at q
   exact (mul_dvd_mul_iff_right (pow_ne_zero _ X_ne_zero)).mp q
-
 theorem split51 (src:h=C A*X^4+C B*X^2+C D) (fac:h=C (X^d)*H):
     H=C (H.coeff 4)*X^4+C (H.coeff 2)*X^2+C (H.coeff 0):=by
   apply mul_left_cancel₀ (C_ne_zero.mpr (pow_ne_zero d (X_ne_zero (R:=L))))
@@ -143,7 +138,6 @@ theorem split51 (src:h=C A*X^4+C B*X^2+C D) (fac:h=C (X^d)*H):
   rw [←fac,src,mul_add,mul_add,←mul_assoc,←mul_assoc (C (X^d)) (C (H.coeff 2)),
     ←map_mul,←map_mul,←map_mul,e,e,e]
   simp [coeff_C_mul,coeff_X_pow,coeff_C]
-
 theorem slope4 [Infinite L] (src:h=C A*X^4+C B*X^2+C D)
     (pr:h.map (evalRingHom 0)≠0) (x:L):
     ∃T:L[X],T.eval 0=x ∧ ¬X^5∣h.eval T:=by
@@ -178,7 +172,6 @@ theorem slope4 [Infinite L] (src:h=C A*X^4+C B*X^2+C D)
   simp [IsRoot,src,a0,b0] at c0
   apply pr
   simp [src,a0,b0,c0]
-
 theorem makeTrial (hd:h.natDegree=4)
     (pm:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
     (input:∃T:L[X],T.eval 0=x ∧ ¬X^(w+1)∣h.eval T):Trial h 4 P Q p w:=by
@@ -194,7 +187,6 @@ end
 section
 variable {I:Type} [Fintype I] {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
     {a p k M:I→ℕ} {w c u b:ℕ}
-
 def scope (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ) (z:ℝ):ℝ:=
   let n:ℝ:=Fintype.card I
   let η:=z*141/200-3
@@ -203,7 +195,6 @@ def scope (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ) (z:ℝ):�
   (38/3+4*z*(1-141/200)-2*(e:ℝ)/3)*(g:ℝ)-
   ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
   3*(z/n)^2*(∑i,∑j,kernel P Q (capW a p g 1) i j)
-
 def quotaV (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ):Prop:=
   ∀x:L,∃A:L[X][X],(B+h*A).natDegree≤ e ∧
      ∀i,(P i).eval 0=x*(Q i).eval 0→ X^(3*a i+1)∣form (B+h*A) e (P i) (Q i)
@@ -263,7 +254,6 @@ section
 variable {I:Type} [Fintype I] [Nonempty I] [Infinite L]
     {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
     {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ}
-
 theorem repaired (r:Repair h B e P Q a p w (2*g) c u)
     (hc:c≤2) (hz:z=13/2∨z=7):
     scope h B e P Q a p g z ≤
@@ -282,14 +272,12 @@ theorem repaired (r:Repair h B e P Q a p w (2*g) c u)
   have n:(Fintype.card I:ℝ)≠0:=by positivity
   linarith only [v,congrArg (fun t:ℝ=>t*g) (div_mul_cancel₀ z n)]
 def debt (d:ℕ):ℝ:=if d=0 then 16 else if d=1 then 28 else if d=2 then 48 else 48*(d:ℝ)-64
-
 theorem plainScope (r:Repair h B e P Q a p 3 (2*g) (u+1) u)
     (hu:u≤1) (hz:z=13/2∨z=7):
     scope h B e P Q a p g z≤0:=by
   refine (repaired r (by omega) hz).trans ?_
   rcases show u=0∨u=1 by omega with rfl|rfl <;> norm_num <;>
     linarith only [Nat.cast_nonneg (α:=ℝ) g]
-
 theorem plainFour (r:Repair h B e P Q a p (4+d) (2*g) c 0)
     (hu:c≤1) (sg:c=0→ g≤1∧d=0) (hz:z=13/2∨z=7):
     scope h B e P Q a p g z≤ debt d:=by
@@ -368,7 +356,6 @@ local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
 section
 variable {K:Type} [Field K] {g B:K[X][X]} {d e:ℕ}
-
 theorem sylv_zero (gd:g.natDegree≤ d) (bd:B.natDegree≤ e)
     (z:resultant g B d e=0):
     ∃p q:K[X][X],p.degree< d∧q.degree< e∧g*q+B*p=0∧(p=0→ q≠0):=by
@@ -388,7 +375,6 @@ theorem sylv_zero (gd:g.natDegree≤ d) (bd:B.natDegree≤ e)
    intro a b'
    have h:u=0:=Prod.ext (Subtype.ext a) (Subtype.ext b')
    exact vn (by rw [h,map_zero])
-
 theorem res_rel (gn:g≠0) (gd:g.natDegree≤ d) (bd:B.natDegree≤ e)
     (top:g.natDegree=d∨B.natDegree=e∧B≠0) (cp:IsRelPrime B g):
     resultant g B d e≠0:=by
@@ -411,8 +397,6 @@ theorem res_rel (gn:g≠0) (gd:g.natDegree≤ d) (bd:B.natDegree≤ e)
      exact (mul_eq_zero.mp h).resolve_left b
    rw [p0,mul_zero,add_zero] at h
    exact nz p0 ((mul_eq_zero.mp h).resolve_left gn)
-#print axioms res_rel
-
 end
 section
 variable {K:Type} [Field K] [Algebra K L] [Algebra.IsAlgebraic K L]
@@ -435,7 +419,6 @@ theorem prim_rel (cp:IsRelPrime B g) (x:L):
    have u:=isUnit_C.mp (cp (div B h.2) (div g h.1))
    letI:Algebra.IsIntegral K L:=Algebra.IsAlgebraic.isIntegral
    exact (minpoly.natDegree_pos (Algebra.IsIntegral.isIntegral (R:=K) x)).ne' (natDegree_eq_zero_of_isUnit u)
-
 omit [CharP L 2] [Algebra.IsAlgebraic K L] in
 theorem res_lift (gn:g≠0) (cp:IsRelPrime B g)
     {d e:ℕ} (gd:(g.map μ).natDegree≤ d) (bd:(B.map μ).natDegree≤ e)
@@ -448,9 +431,6 @@ theorem res_lift (gn:g≠0) (cp:IsRelPrime B g)
    apply res_rel gn gd bd _ cp
    rw [natDegree_map_eq_of_injective mi,natDegree_map_eq_of_injective mi] at top
    exact top.imp_right fun h=>⟨h.1,fun e=>h.2 (by rw [e,Polynomial.map_zero])⟩
-#print axioms prim_rel
-#print axioms res_lift
-
 end
 section
 local notation "F" => FractionRing L[X]
@@ -460,7 +440,6 @@ variable {K:Type} [Field K] [Algebra K L] [Algebra.IsAlgebraic K L]
 local notation "ι" => algebraMap K L
 local notation "μ" => mapRingHom ι
 variable {g B:K[X][X]} {w t:ℕ} {P Q:I→ L[X]}
-
 omit [CharP L 2] in
 theorem Tier.assemble (a:Tier w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPrime B (g^2))
     (qn:∀i,Q i≠0) (pq:∀i,IsCoprime (P i) (Q i))
@@ -473,8 +452,6 @@ theorem Tier.assemble (a:Tier w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPri
    exact ⟨a.gd,a.lead,n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd a.bd a.top,
      prim_rel r,qn,fun i=>pair_good (pq i),pd,fun i=>form_nz (qn i) a.gd (an i),
      fun i j ne=>pair_nz (qn i) (qn j) (fun e=>ne (sep e))⟩
-#print axioms Tier.assemble
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -495,13 +472,11 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 theorem frmRat (p:BiPoly L) (n:ℕ) (pn:p.natDegree≤ n) (hn:Q≠0) (ye:φ Q*y=φ P):
     φ (form p n P Q)=φ Q^n*V(y) p:=by
   have q:φ Q≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr hn
   rw [form_map,form_eval _ _ _ _ q ((natDegree_map_le).trans pn),←ye,mul_div_cancel_left₀ _ q,eval_map]
   rfl
-
 include N in
 theorem clear14 (hd:h.natDegree≤4) (fd:f.natDegree≤5)
     (hn:Q≠0) (ye:φ Q*y=φ P) (slope:V(y) h*d.d1 y=V(y) f):
@@ -534,7 +509,6 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 include N in
 theorem basePay (hd:h.natDegree≤4) (fd:f.natDegree≤5) (gd:g.natDegree≤ m)
     (bd:B.natDegree≤ e) (room:2*m+14≤ e)
@@ -550,7 +524,6 @@ theorem basePay (hd:h.natDegree≤4) (fd:f.natDegree≤5) (gd:g.natDegree≤ m)
     ring
   rw [mul_comm 2,pow_mul]
   exact dvd_trans (pow_dvd_pow_of_dvd ag 2) act
-
 theorem hpoly {P:L[X]} {i:ℕ} (dv:X^i∣P):high i (φ P):=by
   obtain ⟨p,rfl⟩:=dv
   exact ⟨p,1,by simp,by simp⟩
@@ -563,7 +536,6 @@ theorem divreg {y:FractionRing L[X]} (rn:Q.eval 0≠0) {i:ℕ} (hy:high i (φ Q*
     high i y:=by
   obtain ⟨a,b,bn,e⟩:=hy
   exact ⟨a,b*Q,by rw [eval_mul];exact mul_ne_zero bn rn,by rw [map_mul,mul_assoc,e]⟩
-
 include N in
 theorem regular12 (hy:high 0 y):high 0 (d.d1 y)∧high 0 (d.d2 y):=by
   have orig:=hy
@@ -589,7 +561,6 @@ theorem regular12 (hy:high 0 y):high 0 (d.d1 y)∧high 0 (d.d2 y):=by
   have r1:=high.mul (high.basic (hasseDeriv 2 q)) orig
   have r2:=high.mul (high.basic (hasseDeriv 1 q)) h1
   exact high.add (high.basic (hasseDeriv 2 p)) (high.add r1 r2)
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

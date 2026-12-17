@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthAbFibre47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -18,23 +17,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
-
 namespace LinearJet.Pencil.Reduced.Equiv
 open Twin
 variable (u:v.Equiv w)
 variable {U V:K[X]}
-
 theorem op_reverse48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ):
     (delta σ*p.r y*v.t)^4*ph σ₀ =
@@ -44,7 +38,6 @@ theorem op_reverse48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
   rw [form_ph p u.hz.mem a]
   apply mul_left_cancel₀ (j.hn y (u.good y hy).mem)
   linear_combination -(j.h u.z)*pm
-
 theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
     (d:Twin σ₀) (h:f.H=loc (nativeHighSites D₀))
@@ -65,7 +58,6 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
       Span47.Square.op_scale47]
   rw [p0] at e
   have c:IsCoprime U (delta σ*p.r y*v.t):=cop.pow_left.of_isCoprime_of_dvd_left ur
-
   have div:p.r u.z^4*U^3*(delta σ₀)^2∣OpSite σ₀ κ*(delta σ*p.r y*v.t)^4:=by
     refine ⟨v.t^4*op (V*j.A) κ J,?_⟩
     apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero σ₀))
@@ -97,5 +89,4 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

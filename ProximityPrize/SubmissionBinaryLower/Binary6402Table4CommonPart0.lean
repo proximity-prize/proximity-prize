@@ -2,41 +2,16 @@ import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6402T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6402T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Tactic
-
 set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4 Common `ker(D)` `(d₁ = 4, d₀ ≤ 5)` Algebra, Resultant Bounds, `det`, and `p0_zero`
-
-Provides the shared algebraic foundation for all 120 Table 4 branches (`B6401Table4NonK` and
-`B6401Table4K`), plus complete proofs for `T4ABranch.det` and `T4ABranch.p0Zero`:
-1. `SparseRow` / `baseT4Rows` satisfaction bridge matching `B6402IntFarkas.checkT4Bucket_sound`
-   and `B6402T4Rows.buildT4ARows` / `buildT4BRows` definitionally.
-2. Exact char-2 polynomial helpers (`sqrtPoly`, `evenPart`, `oddPart`, `sum_ord_le_natDegree`).
-3. Extraction of `P_j, C_j, B_j, g_j` (`j : Fin 3`) from `f_coord : KerDIdx wY W_F 1 → Fld`
-   (`W_F < 6 * wY - 1`), exact degree bounds, and shifted `(A0_j, A1_j, B^{sh}_j)` local orders.
-4. Universal formal `(5, 4)` Sylvester resultant theorems:
-   - `f1_eval_P_ne_zero`,
-   - `natDegree_resultant_5_4_le_sylvester` (`deg_X(Res_Y) ≤ 8 W_F - 20 wY + 4 + deg_X(g_4)`),
-   - `pow_dvd_resultant_5_4_U0` (`1, 11, 29 + 18(k - 3)`) and `_U1` (`4, 16, 34 + 18(k - 3)`).
-5. `T4ABranch.det` (`det M ≠ 0`) and `T4ABranch.p0Zero` (`det M = 0, p = 0`) satisfaction proofs.
-6. `KerD45Syzygy` (`det M = 0, p ≠ 0, U(X, P) ≠ 0`): exact coprime `(p, c, b)`, reduced minors
-   `M21, M20, M10`, `Res_Y = H1 * Q2(X^2)^2`, squarefree `D2 = gcd(p, q)` & `D1 = sqrtPoly D2`,
-   `D1 ∣ g_j, R, U_P`, `D1^5 ∣ H1`, all shifted local order bounds, and all degree bounds.
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6402Table4Common
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401Params hiding A D
 open B6402HybridP64 (A)
@@ -44,22 +19,12 @@ open B6401KerDOrders B6402IntFarkas B6402T4Rows
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: `SparseRow`, `baseT4Rows`, and `W_F ↔ c` Bridge Helpers -/
-
-/-- Exact dot product of a `SparseRow` against `x : Fin nv → ℚ`, matching `checkT4Bucket_sound`. -/
 def evalRow {nv:ℕ} (x:Fin nv→ℚ) (r:SparseRow):ℚ:=
   (r.entries.map fun e=> if hj:e.1 < nv then (e.2:ℚ)*x ⟨e.1,hj⟩ else 0).sum
-
-/-! ### Part 2: Exact Char-2 Polynomial Helpers (`sqrtPoly`, `evenPart`, `oddPart`, `rootMultiplicity`) -/
-
-/-- Exact square-root polynomial over the finite char-2 field `Fld`: `(sqrtPoly p)^2 = p(X^2)`. -/
 noncomputable def sqrtPoly (p:Fld[X]):Fld[X]:=
   p.map (frobEquiv Fld).symm.toRingHom
-
 lemma sqrtPoly_sq (p:Fld[X]):(sqrtPoly p)^2=p.comp (X^2):=by
   induction p using Polynomial.induction_on' with
   | add a b ha hb=>
@@ -73,7 +38,6 @@ lemma sqrtPoly_sq (p:Fld[X]):(sqrtPoly p)^2=p.comp (X^2):=by
       rw [map_monomial,monomial_comp,monomial_pow]
       change (monomial (n*2)) (((frobEquiv Fld).symm c)^2)=C c*(X^2)^n
       rw [frobEquiv_symm_sq, ← pow_mul,mul_comm 2 n,C_mul_X_pow_eq_monomial]
-
 lemma comp_X_sq_coeff_even {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
     (p.comp (X^2)).coeff (2*n)=p.coeff n:=by
   induction p using Polynomial.induction_on' with
@@ -84,7 +48,6 @@ lemma comp_X_sq_coeff_even {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
       · subst h;simp
       · have h2:2*m≠2*n:=by omega
         simp [h,h2]
-
 lemma comp_X_sq_coeff_odd {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
     (p.comp (X^2)).coeff (2*n+1)=0:=by
   induction p using Polynomial.induction_on' with
@@ -93,7 +56,6 @@ lemma comp_X_sq_coeff_odd {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
       rw [monomial_comp, ← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial]
       have h:2*m≠2*n+1:=by omega
       simp [h]
-
 lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0:=by
   constructor
   · intro h;ext n
@@ -101,11 +63,9 @@ lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0
     rw [comp_X_sq_coeff_even,coeff_zero] at this
     exact this
   · rintro rfl;simp
-
 lemma natDegree_comp_X_sq {R:Type*} [CommRing R] [IsDomain R] (p:R[X]):
     (p.comp (X^2)).natDegree=2*p.natDegree:=by
   rw [natDegree_comp,natDegree_X_pow,mul_comm]
-
 lemma coeff_even_odd_pair {R:Type*} [CommRing R] (A B:R[X]) (n:ℕ):
     (A.comp (X^2)+X*B.comp (X^2)).coeff n =
       if n % 2=0 then A.coeff (n/2) else B.coeff (n/2):=by
@@ -124,7 +84,6 @@ lemma coeff_even_odd_pair {R:Type*} [CommRing R] (A B:R[X]) (n:ℕ):
     have hn:n=2*(n/2)+1:=by omega
     conv_lhs=> rw [hn]
     rw [comp_X_sq_coeff_odd,zero_add,coeff_X_mul,comp_X_sq_coeff_even]
-
 lemma even_odd_pair_eq_zero_iff {R:Type*} [CommRing R] (A B:R[X]):
     A.comp (X^2)+X*B.comp (X^2)=0↔A=0∧B=0:=by
   constructor
@@ -141,7 +100,6 @@ lemma even_odd_pair_eq_zero_iff {R:Type*} [CommRing R] (A B:R[X]):
       have hd:(2*n+1)/2=n:=by omega
       simpa [hm,hd] using this
   · rintro ⟨rfl,rfl⟩;simp
-
 open Classical in
 lemma natDegree_even_odd_le {R:Type*} [CommRing R] [IsDomain R] (A B:R[X]):
     (A.comp (X^2)+X*B.comp (X^2)).natDegree ≤
@@ -153,7 +111,6 @@ lemma natDegree_even_odd_le {R:Type*} [CommRing R] [IsDomain R] (A B:R[X]):
     · simp only [hB, ↓reduceIte]
       have hne:B.comp (X^2)≠0:=mt (comp_X_sq_eq_zero_iff B).mp hB
       rw [natDegree_X_mul hne,natDegree_comp_X_sq];exact le_max_right _ _
-
 lemma derivative_comp_X_sq_char2 {R:Type*} [CommRing R] [CharP R 2] (p:R[X]):
     (p.comp (X^2)).derivative=0:=by
   ext n
@@ -169,20 +126,14 @@ lemma derivative_comp_X_sq_char2 {R:Type*} [CommRing R] [CharP R 2] (p:R[X]):
     rw [hcast,mul_zero]
   · have hn:n+1=2*((n+1)/2)+1:=by omega
     rw [hn,comp_X_sq_coeff_odd,zero_mul]
-
 lemma derivative_even_odd_char2 {R:Type*} [CommRing R] [CharP R 2] (A B:R[X]):
     (A.comp (X^2)+X*B.comp (X^2)).derivative=B.comp (X^2):=by
   rw [derivative_add,derivative_comp_X_sq_char2,zero_add,derivative_mul,derivative_X,one_mul,
     derivative_comp_X_sq_char2,mul_zero,add_zero]
-
-/-- Even-degree half of `p : F[X]`. -/
 noncomputable def evenPart {F:Type*} [Semiring F] (p:F[X]):F[X]:=
   ∑ k∈Finset.range (p.natDegree/2+1),monomial k (p.coeff (2*k))
-
-/-- Odd-degree half of `p : F[X]`. -/
 noncomputable def oddPart {F:Type*} [Semiring F] (p:F[X]):F[X]:=
   ∑ k∈Finset.range (p.natDegree/2+1),monomial k (p.coeff (2*k+1))
-
 lemma coeff_evenPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     (evenPart p).coeff k=p.coeff (2*k):=by
   unfold evenPart;rw [finset_sum_coeff]
@@ -195,7 +146,6 @@ lemma coeff_evenPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     apply Finset.sum_eq_zero;intro m hm
     have:=Finset.mem_range.mp hm
     simp [coeff_monomial,show m≠k by omega]
-
 lemma coeff_oddPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     (oddPart p).coeff k=p.coeff (2*k+1):=by
   unfold oddPart;rw [finset_sum_coeff]
@@ -208,7 +158,6 @@ lemma coeff_oddPart {F:Type*} [Semiring F] (p:F[X]) (k:ℕ):
     apply Finset.sum_eq_zero;intro m hm
     have:=Finset.mem_range.mp hm
     simp [coeff_monomial,show m≠k by omega]
-
 lemma evenPart_add_X_oddPart {R:Type*} [CommRing R] (p:R[X]):
     (evenPart p).comp (X^2)+X*(oddPart p).comp (X^2)=p:=by
   ext n
@@ -216,7 +165,6 @@ lemma evenPart_add_X_oddPart {R:Type*} [CommRing R] (p:R[X]):
   split_ifs with h
   · rw [show 2*(n/2)=n by omega]
   · rw [show 2*(n/2)+1=n by omega]
-
 lemma derivative_eq_zero_iff_sq (p:Fld[X]):p.derivative=0 ↔ ∃ q:Fld[X],p=q^2:=by
   constructor
   · intro hd
@@ -232,6 +180,5 @@ lemma derivative_eq_zero_iff_sq (p:Fld[X]):p.derivative=0 ↔ ∃ q:Fld[X],p=q^2
   · rintro ⟨q,rfl⟩
     rw [sq,derivative_mul,show q.derivative*q+q*q.derivative=q.derivative*q+q.derivative*q by ring]
     exact CharTwo.add_self_eq_zero _
-
 end B6402Table4Common
 end ProximityPrize.SubmissionBinaryLower

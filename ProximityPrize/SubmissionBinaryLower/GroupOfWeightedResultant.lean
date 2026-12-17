@@ -13,10 +13,6 @@ import Mathlib.Algebra.Polynomial.Expand
 set_option autoImplicit false
 section
 set_option Elab.async false
-
-/-! The actual order-two profile of a slope-linear invariant factor supplies
-both types of local equations. Every retained original label is handled by
-the same properly intersecting auxiliary, regardless of its agreement set. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402HardAuxiliary
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402PrimarySystem B6402MixedDegree B6402RegularSystem
@@ -26,15 +22,12 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I] [DecidableEq I]
-
 noncomputable def marked (k : I → ℕ) := Finset.univ.filter fun i => k i=2
 noncomputable def regular (k : I → ℕ) (x : I ↪ K) (F : ContactPoly (Polynomial K)) :=
   (marked k).filter fun i => evalXAt (F.coeff 1) (x i)≠0
 noncomputable def exceptional (k : I → ℕ) (x : I ↪ K) (F : ContactPoly (Polynomial K)) :=
   (marked k).filter fun i => evalXAt (F.coeff 1) (x i)=0
-
 def mi (m b : ℕ) (k : ℕ) := if k=2 then m else m-b
-
 theorem auxiliary {w W WF s q T H m b J : ℕ} (hw : 1< w) (hs : 1≤ s) (hH : H≤ T)
     (hJ : W/(w-1)≤ J) (hJ2 : 2≤ J) (hmJ : 2*m≤ J+s) (hb : b≤ m)
     (globalCap : q*(W/(w-1))≤ T-H+1) (localCap : q*(s+2*m)≤ T-H+1)
@@ -121,18 +114,12 @@ theorem auxiliary {w W WF s q T H m b J : ℕ} (hw : 1< w) (hs : 1≤ s) (hH : H
   · let r : B := ⟨i,Finset.mem_filter.mpr ⟨hi,not_ne_iff.mp hgood⟩⟩
     exact B6402MissWitness.exceptional_miss (x i) (y i) z P fc (decode (width q T) u) 3 b (L r)
       (bl r).1 (badTests r) (heq ▸ onF) miss
-
 end ProximityPrize.SubmissionBinaryLower.B6402HardAuxiliary
 end
 section
 set_option Elab.async false
-
--- merged module LocatorDivision
 section Merged_LocatorDivision
 set_option Elab.async false
-
-/-! Divide by the simultaneous regular-fibre locator and account for
-the exact weight removed, line orders and original-label specializations. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402LocatorDivision
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402MixedDegree
 open P64Caps.Weighted P64LineOrder BCHKSSubstitutionVanish
@@ -141,14 +128,11 @@ set_option autoImplicit false
 set_option maxHeartbeats 2000000
 variable {K I : Type*} [Field K] [CharP K 2] [DecidableEq I]
 local notation "Tri" => BiPoly (Polynomial K)
-
 noncomputable def fibre (x : K) : Tri := C (Polynomial.X-C (C x))
 noncomputable def locator (x : I ↪ K) (S : Finset I) (b : ℕ) : Tri := ∏ i∈S,(fibre (x i))^(2*b)
-
 theorem fibre_ne (x : K) : fibre x≠0 := C_ne_zero.mpr (X_sub_C_ne_zero _)
 theorem loc_ne (x : I ↪ K) (S : Finset I) (b : ℕ) : locator x S b≠0 :=
   Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (fibre_ne (x i))
-
 theorem factored (x : I ↪ K) (S : Finset I) (b : ℕ) (p : Tri) (hp : p≠0)
     (hd : ∀ i∈S, fibre (x i)^(2*b) ∣ p) :
     ∃ q : Tri, q≠0 ∧ p=locator x S b*q := by
@@ -161,19 +145,15 @@ theorem factored (x : I ↪ K) (S : Finset I) (b : ℕ) (p : Tri) (hp : p≠0)
     · exact hd
   obtain ⟨q,eq⟩ := h
   exact ⟨q,fun hz => hp (by rw [eq,hz,mul_zero]),eq⟩
-
 theorem weight_C (w : ℕ) (p : (Polynomial K)[X]) (hn : p≠0) :
     weightedSupportDegree (C p) w=p.natDegree := by
   unfold weightedSupportDegree
   rw [support_C hn]
   simp
-
 private theorem weight_one (w : ℕ) : weightedSupportDegree (1 : Tri) w=0 := by
   rw [show (1:Tri)=C (1 : (Polynomial K)[X]) by simp,weight_C _ _ one_ne_zero,natDegree_one]
-
 theorem weighted_fibre (x : K) (w : ℕ) : weightedSupportDegree (fibre x) w=1 := by
   unfold fibre; rw [weight_C _ _ (X_sub_C_ne_zero _),natDegree_X_sub_C]
-
 theorem weighted_locator (x : I ↪ K) (S : Finset I) (b w : ℕ) :
     weightedSupportDegree (locator x S b) w=2*b*S.card := by
   classical
@@ -191,18 +171,15 @@ theorem weighted_locator (x : I ↪ K) (S : Finset I) (b w : ℕ) :
       | succ n h => rw [pow_succ,weightedSupportDegree_mul _ _ _ (pow_ne_zero _ (fibre_ne _)) (fibre_ne _),h,weighted_fibre]
     rw [hpow]; change 2*b+weightedSupportDegree (locator x S b) w=_
     rw [ih,add_comm]
-
 theorem fibre_curve (x z : K) (P : K[X]) : BCHKSSubstitutionVanish.triEval (fibre x) z P=Polynomial.X-C x := by
   rw [←P64Cofactor.triEvalHom_apply]
   simp [fibre,P64Cofactor.triEvalHom]
-
 theorem curve_ne (x : I ↪ K) (S : Finset I) (b : ℕ) (z : K) (P : K[X]) :
     BCHKSSubstitutionVanish.triEval (locator x S b) z P≠0 := by
   rw [←P64Cofactor.triEvalHom_apply]
   simp only [locator,map_prod,map_pow]
   exact Finset.prod_ne_zero_iff.mpr (fun i _ => pow_ne_zero _ (by
     rw [P64Cofactor.triEvalHom_apply,fibre_curve]; exact X_sub_C_ne_zero _))
-
 theorem quotient_seed (p l r : Tri) (hp : p≠0) (eq : p=l*r) (H : ℕ)
     (hcap : ∀ j a, ((p.coeff j).coeff a).natDegree≤ H) :
     ∀ j a, ((r.coeff j).coeff a).natDegree≤ H := by
@@ -220,22 +197,16 @@ theorem quotient_seed (p l r : Tri) (hp : p≠0) (eq : p=l*r) (H : ℕ)
   · simp [hz]
   · have hn : (((C r : ContactPoly (Polynomial K)).coeff 0).coeff j).coeff a≠0 := by simpa using hz
     simpa using (mixed_le_iff 0 H (C r)).mp hCr 0 j a hn
-
 end ProximityPrize.SubmissionBinaryLower.B6402LocatorDivision
-
 end Merged_LocatorDivision
-
--- merged module LocatorOrder
 section Merged_LocatorOrder
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6402LocatorOrder
 open Polynomial B6401ContactKerD B6401ResLineOrd B6402LocatorDivision P64LineOrder
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 variable {K I : Type*} [Field K] [CharP K 2] [DecidableEq I]
-
 theorem fibre_ord (a x : K) (y : K[X]) : lineOrd (fibre a) x y ≤ (if a=x then 1 else 0) := by
   by_cases h : a=x
   · subst a; rw [if_pos rfl]
@@ -251,7 +222,6 @@ theorem fibre_ord (a x : K) (y : K[X]) : lineOrd (fibre a) x y ≤ (if a=x then 
       have hx : x-a≠0 := sub_ne_zero.mpr (Ne.symm h)
       simpa [fibre,evalXAt,←map_sub] using hx
     exact (lineOrd_le_natDegree x y ne).trans_eq (natDegree_C _)
-
 theorem ord_le (x : I ↪ K) (S : Finset I) (b : ℕ) (i : I) (y : K[X]) :
     lineOrd (locator x S b) (x i) y ≤ if i∈S then 2*b else 0 := by
   classical
@@ -274,22 +244,16 @@ theorem ord_le (x : I ↪ K) (S : Finset I) (b : ℕ) (i : I) (y : K[X]) :
       rw [if_neg hne] at h
       rw [show lineOrd (fibre (x j)) (x i) y=0 by omega,Nat.mul_zero,Nat.zero_add]
       simpa [Finset.mem_insert,Ne.symm hji] using ih
-
 theorem residual_line (x : I ↪ K) (S : Finset I) (b : ℕ) (i : I) (y : K[X])
     (p r : BiPoly (Polynomial K)) (hr : r≠0) (eq : p=locator x S b*r) :
     lineOrd p (x i) y ≤ (if i∈S then 2*b else 0)+lineOrd r (x i) y := by
   rw [eq,lineOrd_mul (loc_ne x S b) hr]
   exact Nat.add_le_add_right (ord_le x S b i y) _
-
 end ProximityPrize.SubmissionBinaryLower.B6402LocatorOrder
-
 end Merged_LocatorOrder
 end
 section
 set_option Elab.async false
-
-/-! Removing the regular-site locator gives the gap charged to the native
-P64 label theorem. The remaining debit is only 2b per exceptional site. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402ResidualGap
 open Polynomial B6401ContactKerD P64LineOrder P64Caps.Weighted
 open B6402HardAuxiliary B6402LocatorDivision B6402LocatorOrder
@@ -297,9 +261,7 @@ open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [DecidableEq I] [Fintype I]
-
 def charge (k : ℕ) : ℤ := 2*(min k 3:ℕ)-1
-
 theorem point (m b s k : ℕ) (hb : b≤ m) (good : Prop) [Decidable good] (hk : good → k=2)
     (before after : ℕ)
     (h1 : (if k=0 then 2*mi m b k-s else 2*mi m b k+s*(2*k-1))≤ before)
@@ -324,16 +286,12 @@ theorem point (m b s k : ℕ) (hb : b≤ m) (good : Prop) [Decidable good] (hk :
       have lower : m-b≤ mi m b k := by unfold mi; split <;> omega
       have h : 2*(m-b)+s*(2*min k 3-1)≤ after := by omega
       rw [←ec]; exact_mod_cast h
-
 end ProximityPrize.SubmissionBinaryLower.B6402ResidualGap
 end
 section
 set_option Elab.async false
-
--- merged module WeightedMultiplicity
 section Merged_WeightedMultiplicity
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402ResidualGap
 open B6402PrimarySystem B6402SeedCoordinates B6402MixedDegree B6402QuotientSpace
@@ -341,18 +299,13 @@ open B6402DimensionBudget B6402WitnessRootLoad BCHKSSubstitutionVanish P64LineOr
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
-
 def mult (m d k : ℕ) := (m-d)+(3-min k 3)*d
-
 theorem point (m d k : ℕ) (hd : d≤ m) :
     2*(mult m d k:ℤ)+(d:ℤ)*charge k=2*(m:ℤ)+3*d := by
   have h : min k 3≤3 := Nat.min_le_right _ _
   unfold mult charge
   push_cast [Nat.cast_sub hd,Nat.cast_sub h]
   ring
-
-/-- The lower endpoint on the gap pays for the roots of every witness in
-the slot, including witnesses with more agreements than the threshold. -/
 theorem root_load {I : Type*} (S : Finset I) (k : I → ℕ) (m d A W : ℕ) (a lo : ℤ)
     (hd : d≤ m) (fits : A≤ S.card) (gap : lo≤ a-∑ i∈S,charge (k i))
     (budget : (W:ℤ)<(2*(m:ℤ)+3*d)*A-d*(a-lo)) :
@@ -364,8 +317,6 @@ theorem root_load {I : Type*} (S : Finset I) (k : I → ℕ) (m d A W : ℕ) (a 
   rw [Nat.cast_sub hd]
   rw [←Finset.mul_sum]
   nlinarith only [all,budget,mul_le_mul_of_nonneg_left gap hd0,mul_nonneg hd0 extra]
-
-/-- The same root load leaves the original upper gap available for pricing. -/
 theorem residual {I : Type*} (S : Finset I) (k : I → ℕ) (m d s A W : ℕ) (a lo hi : ℤ)
     (hd : d≤ m) (fits : A≤ S.card) (lg : lo≤ a-∑ i∈S,charge (k i))
     (ug : a-∑ i∈S,charge (k i)≤ hi)
@@ -376,7 +327,6 @@ theorem residual {I : Type*} (S : Finset I) (k : I → ℕ) (m d s A W : ℕ) (a
   have total := Finset.sum_le_sum ord
   simp only [Finset.sum_add_distrib,←Finset.mul_sum] at total paid
   nlinarith only [total,paid,mul_le_mul_of_nonneg_left ug (Int.natCast_nonneg s)]
-
 theorem roots_vanish {K I : Type*} [Field K] (x : I ↪ K)
     (S : Finset I) (k : I → ℕ) (m d A W : ℕ) (a lo : ℤ)
     (hd : d≤ m) (fits : A≤ S.card) (lg : lo≤ a-∑ i∈S,charge (k i))
@@ -398,15 +348,10 @@ theorem roots_vanish {K I : Type*} [Field K] (x : I ↪ K)
   have e : (0:ℤ)≤(S.card:ℤ)-A := sub_nonneg.mpr (by exact_mod_cast fits)
   have hn : (∑ i∈S,2*(mult m d (k i):ℤ))≤ W := by exact_mod_cast h
   nlinarith only [hn,paid,mul_nonneg (Int.natCast_nonneg (m-d)) e]
-
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
-
 end Merged_WeightedMultiplicity
-
--- merged module WeightedResultant
 section Merged_WeightedResultant
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402ResidualGap
 open B6402PrimarySystem B6402SeedCoordinates B6402MixedDegree B6402QuotientSpace
@@ -414,7 +359,6 @@ open B6402DimensionBudget B6402WitnessRootLoad BCHKSSubstitutionVanish P64LineOr
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
-
 theorem resultant_for_slot {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
     {w W WF s q H T m d A : ℕ} (hw : 1< w) (hs : 1≤ s) (height : H≤ T) (hd : d≤ m)
     (x : I ↪ K) (y : I → K[X]) (hy : ∀ i,(y i).natDegree≤ q) (k : I → ℕ)
@@ -478,16 +422,12 @@ theorem resultant_for_slot {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype
     fitted (x i) (y i) z P fc (decode (width q T) u) _ _ (primary i) (repr ▸ onF) (agree i mem))
   exact ⟨triEval_resultant_eq_zero F G 1 s sl.le gS (by omega) z P onF zero,
     residual S k m d s A W a lo hi hd count lower upper load _ (fun i _ => hline i)⟩
-
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
-
 end Merged_WeightedResultant
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6401KerDOrders B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorHasse
@@ -498,10 +438,8 @@ set_option maxRecDepth 5000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 noncomputable def planeIndices {D : KerD45Data} (S : KerD45Syzygy D) : Finset I :=
   Finset.univ.filter S.isU0
-
 theorem R_degree_plus_Q2_native {D : KerD45Data} (S : KerD45Syzygy D) :
     S.R.natDegree+S.Q2.natDegree≤2*D.W_F-5*wY+1 := by
   have lo := D.hWF_lo
@@ -525,7 +463,6 @@ theorem R_degree_plus_Q2_native {D : KerD45Data} (S : KerD45Syzygy D) :
   have qn : S.Q2.comp (X^2)≠0 := fun z => S.Q2_ne_zero ((comp_X_sq_eq_zero_iff _).mp z)
   rw [natDegree_mul (pow_ne_zero _ hz) qn,natDegree_pow,natDegree_comp_X_sq] at deg
   omega
-
 theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
     (hi : i∈planeIndices S) :
     S.R.eval (BinaryIRSProfile.domain i)=
@@ -535,14 +472,11 @@ theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
   rw [eval_comp,eval_pow,eval_X]
   have e := CharTwo.add_self_eq_zero (S.p.eval (BinaryIRSProfile.domain i^2)*D.y i)
   linear_combination h-e
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders B6401ResLineOrd P64LineOrder
 open B6407MixedRegular (mapCPoly)
@@ -556,7 +490,6 @@ set_option maxRecDepth 5000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem lifted_local_shift {w W s : ℕ} (x y : K) (fc : KerDIdx w W s→ K) :
     mapCPoly Polynomial.C (∑ e,locC (fc e)*kerDLocalPoly x y e.val)=
       ∑ e,locC (C (fc e))*kerDLocalPoly (C x) (C y) e.val := by
@@ -565,7 +498,6 @@ private theorem lifted_local_shift {w W s : ℕ} (x y : K) (fc : KerDIdx w W s�
   intro e _
   simp [mapCPoly,kerDLocalPoly,locC,locT,locW,locR,localU,
     Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X]
-
 private theorem lifted_order {w W s m : ℕ} (x y : K) (fc : KerDIdx w W s→ K)
     (h : twOrdGE (∑ e,locC (fc e)*kerDLocalPoly x y e.val) m) :
     twOrdGE (∑ e,locC (C (fc e))*kerDLocalPoly (C x) (C y) e.val) m := by
@@ -576,7 +508,6 @@ private theorem lifted_order {w W s m : ℕ} (x y : K) (fc : KerDIdx w W s→ K)
   have e := h i j ij
   unfold twCoeff at e
   rw [e,Polynomial.map_zero]
-
 theorem map_shiftBi {R S : Type*} [CommRing R] [CommRing S]
     (ι : R→+*S) (x y : R) (p : BiPoly R) :
     (shiftBi x y p).map (mapRingHom ι)=shiftBi (ι x) (ι y) (p.map (mapRingHom ι)) := by
@@ -590,7 +521,6 @@ theorem map_shiftBi {R S : Type*} [CommRing R] [CommRing S]
     change (q.comp (C x+X)).map ι=(q.map ι).comp (C (ι x)+X)
     rw [Polynomial.map_comp,Polynomial.map_add,Polynomial.map_C,Polynomial.map_X]
   rw [coh]
-
 private theorem lineShift_lifted (p : BiPoly K) (x y : K) :
     lineShift (p.map (mapRingHom Polynomial.C)) x (C y)=
       (shiftBi x y p).map (mapRingHom Polynomial.C) := by
@@ -599,7 +529,6 @@ private theorem lineShift_lifted (p : BiPoly K) (x y : K) :
   simp only [RingHom.comp_apply,coe_mapRingHom,coe_compRingHom]
   rw [Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C]
   simp only [coe_compRingHom,C_comp,add_comm]
-
 theorem corrected_order_of_native_at (D : KerD45Data) (i : I) :
     OrdinaryOrder (corrected (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0)
       (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1)) (2*D.k i+1) := by
@@ -629,12 +558,10 @@ theorem corrected_order_of_native_at (D : KerD45Data) (i : I) :
   have h := q a b (by simpa using ab)
   rw [←e,coeff_map,Polynomial.coe_mapRingHom,coeff_map] at h
   exact C_injective (h.trans C_0.symm)
-
 theorem corrected_order_of_native (D : KerD45Data) (i : I) (two : D.k i=2) :
     OrdinaryOrder (corrected (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0)
       (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1)) 5 := by
   simpa only [two,show (2*2+1:ℕ)=5 by decide] using corrected_order_of_native_at D i
-
 theorem shift_degree {R : Type*} [CommRing R] (p : BiPoly R) (x y : R) :
     (shiftBi x y p).natDegree=p.natDegree := by
   let f : R[X]→+*R[X] := compRingHom (C x+X)
@@ -647,7 +574,6 @@ theorem shift_degree {R : Type*} [CommRing R] (p : BiPoly R) (x y : R) :
   change ((p.map f).comp (C (C y)+X)).natDegree=p.natDegree
   rw [add_comm]
   exact (natDegree_taylor (p.map f) (C y)).trans (natDegree_map_eq_of_injective injective _)
-
 theorem shift_resultant_exact_left {R : Type*} [CommRing R] (f g : BiPoly R)
     (x y : R) (m n : ℕ) (fd : f.natDegree=m) (gd : g.natDegree≤ n) :
     resultant (shiftBi x y f) (shiftBi x y g) m n=(resultant f g m n).comp (C x+X) := by
@@ -667,7 +593,6 @@ theorem shift_resultant_exact_left {R : Type*} [CommRing R] (f g : BiPoly R)
   change resultant (taylor (C y) (f.map mapX)) (taylor (C y) (g.map mapX)) m n=_
   rw [e,resultant_map_map]
   rfl
-
 theorem native_slope_fibre (D : KerD45Data) (i : I) (two : D.k i=2) :
     (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).map (evalRingHom 0)=
       monomial 4 ((D.gj 2).eval (BinaryIRSProfile.domain i)) := by
@@ -701,7 +626,6 @@ theorem native_slope_fibre (D : KerD45Data) (i : I) (two : D.k i=2) :
   by_cases e : j=3
   · rw [e,odd,eval_zero]
   · rw [coeff_eq_zero_of_natDegree_lt (by omega),eval_zero]
-
 theorem open_regular_at {L : Type*} [Field L] [CharP L 2]
     (f h : BiPoly L) (x y a : L) (fd : f.natDegree≤5) (hd : h.natDegree=4) (regular : a≠0)
     (ho : OrdinaryOrder (shiftBi x y h) 3)
@@ -725,7 +649,6 @@ theorem open_regular_at {L : Type*} [Field L] [CharP L 2]
   exact (regular_opening_resultant sf sh V W degree.le hv hw).trans
     ((shift_resultant_exact_left h f x y 4 5 hd fd).trans
       (congrArg (fun q : L[X] => q.comp (C x+X)) swap))
-
 end
 section
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -733,9 +656,7 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K : Type*} [Field K] [CharP K 2]
-
 end
 section
 open Polynomial B6401ContactKerD
@@ -745,29 +666,23 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K : Type*} [Field K]
-
 private noncomputable abbrev loc : K[X]→+* RatFunc K := algebraMap _ _
 private noncomputable abbrev xrat : RatFunc K := loc (X : K[X])
 private theorem xrat_ne : (xrat : RatFunc K)≠0 :=
   fun e => X_ne_zero ((IsFractionRing.injective K[X] (RatFunc K)) (e.trans (map_zero _).symm))
-
 noncomputable local instance : Invertible (xrat : RatFunc K) := invertibleOfNonzero xrat_ne
-
 private noncomputable def reciprocal : K[X]→+*RatFunc K :=
   eval₂RingHom (loc.comp Polynomial.C) (⅟(xrat : RatFunc K))
-
 private theorem inverse_ne : (⅟(xrat : RatFunc K))≠0 := by
   intro h
   have e := invOf_mul_self (xrat : RatFunc K)
   rw [h,zero_mul] at e
   exact zero_ne_one e
-
 private theorem evaluate_formal_X (p : K[X]) :
     p.eval₂ (loc.comp (Polynomial.C : K→+*K[X])) (xrat : RatFunc K)=loc p := by
   have e : eval₂RingHom (loc.comp (Polynomial.C : K→+*K[X])) (xrat : RatFunc K)=loc := by
     apply ringHom_ext <;> simp [xrat]
   exact DFunLike.congr_fun e p
-
 private theorem loc_reflect (p : K[X]) (d : ℕ) (cap : p.natDegree≤ d) :
     loc (p.reflect d)=(xrat : RatFunc K)^d*reciprocal p := by
   have cap' : (p.reflect d).natDegree≤ d :=
@@ -777,11 +692,9 @@ private theorem loc_reflect (p : K[X]) (d : ℕ) (cap : p.natDegree≤ d) :
   rw [reflect_reflect,evaluate_formal_X] at e
   rw [←e,mul_comm]
   rfl
-
 private theorem cancel_pow (n k : ℕ) (h : k≤ n) :
     (xrat : RatFunc K)^n*(⅟(xrat : RatFunc K))^k=(xrat : RatFunc K)^(n-k) := by
   conv_lhs => rw [←Nat.sub_add_cancel h,pow_add,mul_assoc,←mul_pow,mul_invOf_self,one_pow,mul_one]
-
 private theorem infinity_mapped (p : BiPoly K) (w W : ℕ) (pW : WeightedCap w W p) :
     (infinityChart w W p).map loc=C ((xrat : RatFunc K)^W)*
       (p.map reciprocal).comp (C ((⅟(xrat : RatFunc K))^w)*X) := by
@@ -796,10 +709,6 @@ private theorem infinity_mapped (p : BiPoly K) (w W : ℕ) (pW : WeightedCap w W
     _ = (xrat : RatFunc K)^W*(⅟(xrat : RatFunc K))^(w*j)*reciprocal (p.coeff j) := by
       rw [show w*j=j*w by ring,cancel_pow _ _ (by omega)]
     _ = _ := by ring
-
-/-- Exact padded resultant transformation under the polynomial infinity
-charts. Using the declared degree caps accommodates a drop in actual
-ordinate degree in either chart. -/
 theorem infinity_resultant (f h : BiPoly K) (w W H m n D : ℕ)
     (fW : WeightedCap w W f) (hW : WeightedCap w H h)
     (degree : (resultant f h m n).natDegree≤ D)
@@ -814,7 +723,6 @@ theorem infinity_resultant (f h : BiPoly K) (w W H m n D : ℕ)
   simp only [←pow_mul,←mul_assoc,←pow_add]
   rw [show w*m*n=w*(m*n) by ring,balance,cancel_pow _ _ (by omega)]
   simp only [Nat.add_sub_cancel]
-
 end
 section
 open Polynomial
@@ -823,30 +731,22 @@ set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K : Type*} [Field K] [CharP K 2]
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
 section
 set_option Elab.async false
-
--- merged module PrefixChartReceipts6407
 section Merged_PrefixChartReceipts6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L : Type*} [Field L] [CharP L 2] [Infinite L]
-
 structure ChartEvents (r : L[X]) (initial : ℕ) where
   entries : List (Event L)
   distinct : entries.Pairwise (fun x y => x.1≠y.1)
@@ -854,11 +754,9 @@ structure ChartEvents (r : L[X]) (initial : ℕ) where
   nonemptyKey : ∀ e∈entries,e.1≠[]
   spend : X^(initial+eventCost entries)∣r
   weight_le : ∀ j∈entries,j.2≤5
-
 private theorem resultant_swapped (f h : BiPoly L) : resultant h f 4 5=resultant f h 5 4 := by
   simpa only [show (-1 : L[X])^(4*5:ℕ)=1 by norm_num,one_mul] using
     (resultant_comm h f 4 5)
-
 private theorem nonzero_of_resultant (f h : BiPoly L) (hz : resultant f h 5 4≠0) :
     f≠0 ∧ h≠0 := by
   constructor
@@ -870,7 +768,6 @@ private theorem nonzero_of_resultant (f h : BiPoly L) (hz : resultant f h 5 4≠
     apply hz
     rw [e,resultant_zero_right]
     simp
-
 theorem infinity_cap_primitive (w H : ℕ) (q : BiPoly L)
     (hit : ∃ j,(q.coeff j)≠0 ∧ (q.coeff j).natDegree+j*w=H) :
     residue (infinityChart w H q)≠0 := by
@@ -884,7 +781,6 @@ theorem infinity_cap_primitive (w H : ℕ) (q : BiPoly L)
   rw [←coeff_zero_eq_eval_zero,coeff_reflect,revAt_le (by omega : 0≤ H-j*w),Nat.sub_zero,
     show H-j*w=(q.coeff j).natDegree by omega,coeff_natDegree] at key
   exact hj (leadingCoeff_eq_zero.mp key)
-
 theorem infinity_raw_chart (B w W H D : ℕ) (f h : BiPoly L)
     (wpos : 0< w) (balanceW : W=H+(w-1)) (balance : W*4+H*5=D+w*(5*4))
     (fc : f.natDegree≤5) (hc : h.natDegree≤4)
@@ -923,7 +819,6 @@ theorem infinity_raw_chart (B w W H D : ℕ) (f h : BiPoly L)
       rw [graph_reward hInf fInf _ _ hn' eq,he]
       exact reflection_order _ _ hn (eval_degree_le_of_cap _ _ _ _ pd hw)
     exact (E.earn _ hn' (by rw [er]; exact b)).trans er
-
 theorem finite_regular_chart (B : ℕ) (f h : BiPoly L) (x y a : L)
     (fc : f.natDegree≤5) (hc : h.natDegree=4) (regular : a≠0)
     (rn : resultant f h 5 4≠0)
@@ -1008,28 +903,18 @@ theorem finite_regular_chart (B : ℕ) (f h : BiPoly L) (x y a : L)
       rw [eval_residue,fibre,eval_monomial,eval_sub,eval_C,taylor_eval,zero_add,taylor_eval,zero_add] at H
       rw [show (h.eval P).eval x=0 from root] at H
       exact (mul_ne_zero regular (pow_ne_zero _ (sub_ne_zero.mpr fit))) H
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixChartReceipts6407
-
--- merged module PrefixThirdChart6407
 section Merged_PrefixThirdChart6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L : Type*} [Field L] [CharP L 2]
-
-/-- The order-three opening is the same padded determinant scaling with
-total exponents five and seven. -/
 theorem third_opening_resultant (f h V W : BiPoly L) (hd : h.natDegree≤4)
     (hv : blow h=C (X:L[X])^5*V)
     (hw : blow (corrected f h)=C (X:L[X])^7*W) :
@@ -1044,9 +929,6 @@ theorem third_opening_resultant (f h V W : BiPoly L) (hd : h.natDegree≤4)
   have eq : (X:L[X])^24*(X^29*resultant V W 4 5)=X^24*resultant h f 4 5 := by
     simpa only [l,rr,pow_add,mul_assoc] using r
   exact mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) eq
-
-/-- An arbitrary pure opening of exponents m and m+2 leaves one
-slope evaluation and a multiple of it on every fitting graph. -/
 theorem pure_opening_evaluation (m : ℕ) (f h V W : BiPoly L) (P : L[X]) (x y : L)
     (fit : P.eval x=y) (root : f.eval P=h.eval P*P.derivative)
     (dv : blow (shiftBi x y h)=C (X:L[X])^m*V)
@@ -1083,7 +965,6 @@ theorem pure_opening_evaluation (m : ℕ) (f h V W : BiPoly L) (P : L[X]) (x y :
       _ = taylor x (h.eval P)*(taylor x P-C y+X*(taylor x P).derivative) := by ring
       _ = _ := by rw [s1,d,pow_add]; ring
   exact ⟨U,u.symm,s1.symm,⟨D,mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) w⟩⟩
-
 theorem pure_opening_reward (m : ℕ) (f h V W : BiPoly L) (P : L[X]) (x y : L)
     (fit : P.eval x=y) (root : f.eval P=h.eval P*P.derivative) (nz : h.eval P≠0)
     (dv : blow (shiftBi x y h)=C (X:L[X])^m*V)
@@ -1105,7 +986,6 @@ theorem pure_opening_reward (m : ℕ) (f h V W : BiPoly L) (P : L[X]) (x y : L)
     by_contra! g
     exact (Nat.not_succ_le_self _) ((er (commonEvalOrder V W U+1)).mpr (by omega))
   exact ⟨U,sec,vn,by omega⟩
-
 theorem finite_third_chart [Infinite L] (B : ℕ) (f h : BiPoly L) (x y : L)
     (fc : f.natDegree≤5) (hc : h.natDegree=4)
     (rn : resultant f h 5 4≠0)
@@ -1196,25 +1076,17 @@ theorem finite_third_chart [Infinite L] (B : ℕ) (f h : BiPoly L) (x y : L)
     change eventReward entries (taylor x P)+_ = _
     rw [prepended_event_reward _ _ _ _ pp,R.earn _ un cut]
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixThirdChart6407
-
--- merged module PrefixTangent6407
 section Merged_PrefixTangent6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L : Type*} [Field L] [CharP L 2]
-
 theorem residual_coefficient (p q : BiPoly L) (m j : ℕ) (jm : j≤ m)
     (eq : blow p=C (X:L[X])^m*q) :
     (residue q).coeff j=(p.coeff j).coeff (m-j) := by
@@ -1230,7 +1102,6 @@ theorem residual_coefficient (p q : BiPoly L) (m j : ℕ) (jm : j≤ m)
   rw [ec] at ce
   rw [residue,coeff_map]
   exact (coeff_zero_eq_eval_zero _).symm.trans ce.symm
-
 theorem residual_even (p q : BiPoly L) (m : ℕ)
     (zero : ∀ j,j%2=1 → j≤ m → (p.coeff j).coeff (m-j)=0)
     (eq : blow p=C (X:L[X])^m*q) :
@@ -1239,17 +1110,11 @@ theorem residual_even (p q : BiPoly L) (m : ℕ)
   by_cases h : j≤ m
   · rw [residual_coefficient p q m j h eq,zero j e h]
   · exact coeff_eq_zero_of_natDegree_lt ((reduced_degree_le _ _ _ eq).trans_lt (by omega))
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixTangent6407
-
--- merged module PrefixNativeTangent6407
 section Merged_PrefixNativeTangent6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6407Table4Common B6401ContactKerD B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -1258,14 +1123,12 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 theorem native_shift_slope_parity (D : KerD45Data) (i : I) (j : ℕ) (odd : j%2=1) :
     (shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).coeff j=0 := by
   rw [D.shiftBi_f1_eq,finsetSum_coeff]
   apply Finset.sum_eq_zero
   intro k _
   rw [coeff_C_mul_X_pow,if_neg (by omega)]
-
 theorem native_shift_constant_parity (D : KerD45Data) (i : I) (a b : ℕ)
     (oa : a%2=1) (ob : b%2=1) :
     ((shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0).coeff b).coeff a=0 := by
@@ -1281,17 +1144,11 @@ theorem native_shift_constant_parity (D : KerD45Data) (i : I) (a b : ℕ)
       omega
     rw [if_neg no]
   · simp
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixNativeTangent6407
-
--- merged module PrefixExactOrder6407
 section Merged_PrefixExactOrder6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Table4Common
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -1299,19 +1156,14 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 section Common
 variable {L : Type*} [CommRing L] [CharP L 2]
-
 private def weighed (Q : LocalPoly L) (m : ℕ) : Prop :=
   ∀ i j,i+2*j< m → twCoeff Q i j=0
-
 private theorem weighed_zero (Q : LocalPoly L) : weighed Q 0 :=
   fun _ _ h => False.elim (by omega)
-
 private theorem weighed_mono {Q : LocalPoly L} {m n : ℕ} (le : m≤ n) (h : weighed Q n) :
     weighed Q m := fun _ _ k => h _ _ (k.trans_le le)
-
 private theorem weighed_add {f g : LocalPoly L} {m : ℕ} (hf : weighed f m) (hg : weighed g m) :
     weighed (f+g) m := by
   intro i j q
@@ -1319,7 +1171,6 @@ private theorem weighed_add {f g : LocalPoly L} {m : ℕ} (hf : weighed f m) (hg
   have b := hg i j q
   unfold twCoeff at a b ⊢
   simp [a,b]
-
 private theorem weighed_mul {f g : LocalPoly L} {m n : ℕ} (hf : weighed f m) (hg : weighed g n) :
     weighed (f*g) (m+n) := by
   intro i j q
@@ -1339,32 +1190,25 @@ private theorem weighed_mul {f g : LocalPoly L} {m n : ℕ} (hf : weighed f m) (
   · have z := hg a.2 b.2 (by omega)
     unfold twCoeff at z
     rw [z,mul_zero]
-
 private theorem weighed_pow {f : LocalPoly L} {n : ℕ} (h : weighed f n) (m : ℕ) :
     weighed (f^m) (n*m) := by
   induction m with
   | zero => simpa using weighed_zero (1:LocalPoly L)
   | succ m ih => simpa only [pow_succ,Nat.mul_succ] using weighed_mul ih h
-
 private theorem weighed_sum {J : Type*} (s : Finset J) (m : ℕ) (f : J→ LocalPoly L)
     (each : ∀ j∈s,weighed (f j) m) : weighed (∑ j∈s,f j) m := by
   intro i j ij
   unfold twCoeff
   rw [finsetSum_coeff,finsetSum_coeff]
   exact Finset.sum_eq_zero fun r hr => each r hr i j ij
-
 private noncomputable def locScalar : L→+*LocalPoly L :=
   Polynomial.C.comp (Polynomial.C.comp Polynomial.C)
-
 private noncomputable def locBase (x : L) : L[X]→+*LocalPoly L :=
   eval₂RingHom locScalar (locC x+locT)
-
 private noncomputable def locBi (x y : L) : BiPoly L→+*LocalPoly L :=
   eval₂RingHom (locBase x) (locC y+(locW+locT*locR))
-
 private noncomputable def locContact (x y : L) : ContactPoly L→+*LocalPoly L :=
   eval₂RingHom (locBi x y) locR
-
 private theorem local_expansion (x y : L) {w W : ℕ} (fc : KerDIdx w W 1→ L) :
     expand _ 2 (∑ e,locC (fc e)*kerDLocalPoly x y e.val)=
       locContact x y (∑ e,cC (fc e)*kerDBasisPoly e.val) := by
@@ -1391,7 +1235,6 @@ private theorem local_expansion (x y : L) {w W : ℕ} (fc : KerDIdx w W 1→ L) 
   ring_nf
   simp [CharTwo.two_eq_zero]
   ring
-
 private theorem locBi_shift (x y : L) (p : BiPoly L) :
     locBi x y p=locBi 0 0 (shiftBi x y p) := by
   have e₀ : locBase x=(locBase 0).comp (compRingHom (C x+X)) := by
@@ -1402,12 +1245,9 @@ private theorem locBi_shift (x y : L) (p : BiPoly L) :
     ext <;> simp [locBi,locBase,locScalar,locC,locW,locT,locR,m,Dvd.dvd]
   change locBi x y p=(locBi 0 0).comp m p
   rw [e]
-
 end Common
-
 section Field
 variable {L : Type*} [Field L] [CharP L 2]
-
 private theorem locBi_order (p : BiPoly L) (m : ℕ)
     (low : OrdinaryOrder p m) : weighed (locBi 0 0 p) m := by
   have wtT : weighed (locT : LocalPoly L) 1 := by
@@ -1448,9 +1288,6 @@ private theorem locBi_order (p : BiPoly L) (m : ℕ)
   · have zero : (p.coeff j).coeff i=0 := low i j (by omega)
     rw [zero]
     simp [locC,zero_mul,weighed,twCoeff]
-
-/-- Ordinary coefficient vanishing on both shifted inputs upgrades the
-native contact order. This detects the exact raw common multiplicity. -/
 theorem native_order_converse (x y : L) {w W k : ℕ} (fc : KerDIdx w W 1→ L)
     (f h : BiPoly L)
     (shape : (∑ e,cC (fc e)*kerDBasisPoly e.val)=(C f+C h*X : ContactPoly L))
@@ -1472,17 +1309,13 @@ theorem native_order_converse (x y : L) {w W k : ℕ} (fc : KerDIdx w W 1→ L)
   change ((expand (L[X][X]) 2 A).coeff (2*i)).coeff j=0 at z
   rw [coeff_expand_mul' (by decide : 0<2)] at z
   exact z
-
 end Field
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixExactOrder6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 section
 open Polynomial B6407Table4Common B6401ContactKerD B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -1493,10 +1326,6 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
-/-- The two odd coefficient positions share the same native kernel-D
-coefficient. At order three this is the top coefficient of the nonzero
-slope-free fibre. -/
 theorem native_pure_third_coefficient (D : KerD45Data) (i : I) :
     ((shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).coeff 4).coeff 1 =
       ((shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0).coeff 5).coeff 0 := by
@@ -1509,7 +1338,6 @@ theorem native_pure_third_coefficient (D : KerD45Data) (i : I) :
     rw [←expand_eq_comp_X_pow,coeff_expand (by decide : 0<2)]
     simp
   exact even _
-
 theorem native_third_orders (D : KerD45Data) (i : I) (three : D.k i=3)
     (nz : ((shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0).coeff 5).coeff 0≠0) :
     let f := shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0
@@ -1521,7 +1349,6 @@ theorem native_third_orders (D : KerD45Data) (i : I) (three : D.k i=3)
   · intro ord
     exact nz ((native_pure_third_coefficient D i).symm.trans (ord 1 4 (by decide)))
   · simpa only [three,show (2*3+1:ℕ)=7 by decide] using corrected_order_of_native_at D i
-
 end
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Table4Common
@@ -1535,7 +1362,6 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 theorem shifted_fibre {M : Type*} [Field M] [CharP M 2] (p : BiPoly M) (x y : M) :
     residue (shiftBi x y p)=taylor y (p.map (evalRingHom x)) := by
   unfold residue shiftBi
@@ -1547,9 +1373,6 @@ theorem shifted_fibre {M : Type*} [Field M] [CharP M 2] (p : BiPoly M) (x y : M)
     simp [eval_comp]
   rw [eq]
   simp [taylor_apply,add_comm]
-
-/-- At a positive native order the actual raw root has one of exactly
-the two multiplicities used by the elementary nonuniform proof. -/
 theorem raw_common_order (D : KerD45Data) (i : I)
     (shape : D.F=(C D.f0+C D.f1*X : ContactPoly K))
     (exactContact : ¬twOrdGE
@@ -1574,7 +1397,6 @@ theorem raw_common_order (D : KerD45Data) (i : I)
   · refine ⟨2*D.k i-1,Or.inl rfl,ff,hh,?_⟩
     have e : 2*D.k i-1+1=2*D.k i := by omega
     rwa [e,←not_and_or]
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

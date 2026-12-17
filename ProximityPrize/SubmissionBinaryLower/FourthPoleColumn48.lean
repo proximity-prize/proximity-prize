@@ -46,6 +46,5 @@ theorem column [Fintype K] (D s a k m n:ℕ) (A L:K[X])
       exact congrFun zero (i,v)
   simpa only [len,Nat.add_sub_of_le pos] using loop len (le_refl _)
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

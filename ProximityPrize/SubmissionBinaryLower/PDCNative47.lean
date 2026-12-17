@@ -8,14 +8,11 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
-
 def Trial.ExtraC47 (J e:F[X]) (f:E) (H Z Y δ:ℤ):Prop:=
   ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y)+8*max 0 δ ∧
     ∀ x:F,TableC47 (J.rootMultiplicity x:ℤ) (e.rootMultiplicity x:ℤ)
       (ord x f) (ord x (f+1)) (ord x v)
-
 theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     (ha:(J*e).derivative≠0)
     (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
@@ -86,5 +83,4 @@ theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     exact N.finite_jetC47 (finite x) rational_square_parity x (ep x)
       s J e (hx J hJ) (hx e he) hn du ns hg (fun t=> by rw [ep];rw [ep] at t;exact cop x t)
       f fn f1 hs.symm tzero cn
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet

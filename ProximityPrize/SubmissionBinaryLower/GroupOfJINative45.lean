@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
 theorem Trial.native_certificate41 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     (ha:(J*e).derivative≠0)
@@ -190,7 +189,6 @@ theorem Trial.native_certificate41 (J e:F[X]) (hJ:J≠0) (he:e≠0)
       refine ⟨⟨((localcap x).1 wn).1,?_⟩,fun _=> ((localcap x).1 wn).2⟩
       intro hm _
       exact le_sub_iff_add_le.mpr ((multi42 x hm).1.resolve_left wn)
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
 section
@@ -203,29 +201,23 @@ noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 section
 variable (s:Coeff F) (u A:F)
-
-/-- Relative coefficients from the lower four eighth-power coordinates. -/
 def lower45:Coeff F:=⟨s.a,s.b+1,s.c,s.d,0,0,0,0⟩
 def y4:F:=g (lower45 s) u/u^4
 def y5:F:=g1 (lower45 s) u/u^4
 def y6:F:=g2 (lower45 s) u/u^4
-
 theorem lower_ident:g (lower45 s) u=lowPart s u+u:=by
   unfold g lower45 c0 c1 c2 c3 lowPart
   simp only [show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3,
     zero_pow (by decide:8≠0)]
   ring
-
 theorem y4_eq (hu:u≠0):y4 s u=g4 s u+(g s u+u)/u^4:=by
   unfold y4
   rw [lower_ident,low_eq]
   field_simp
   ring
-
 def tri45:F:=
     g2 s u*y4 s u*y6 s u+g2 s u*(y5 s u)^2+(g3 s u)^2*y6 s u+(y4 s u)^3
 def jet45:F:=A^21*tri45 s u/(g s u)^3
-
 omit [CharP F 2] in
 theorem reduced45 (hg:g s u≠0):
     jet45 s u A=A*t2 s u A*(A^7*y4 s u/g s u)*(A^10*y6 s u/g s u)+
@@ -233,15 +225,12 @@ theorem reduced45 (hg:g s u≠0):
       (A^7*y4 s u/g s u)^3:=by
   unfold jet45 tri45 t2 t3
   field_simp
-
 theorem fourth45 (hu:u≠0) (hg:g s u≠0):
     A^7*y4 s u/g s u=t4 s u A+A^3*(A/u)^4*(1+u/g s u):=by
   rw [y4_eq s u hu]
   unfold t4
   field_simp
-
 variable (d:Hasse F) (J e:F)
-
 theorem clear45 (hu:u≠0) (he:e*u=J) {t:F} (hc:Coordinate d t):
     let a:=e*d.d1 J+J*d.d1 e
     let B:=num2 d J e
@@ -277,11 +266,9 @@ theorem clear45 (hu:u≠0) (he:e*u=J) {t:F} (hc:Coordinate d t):
   constructor
   · linear_combination a^7*a1
   · linear_combination a^7*a2-CharTwo.two_eq_zero (R:=F)*(e^4*d.d2 a*a^7*y4 s u)
-
 end
 section
 variable (s:Coeff F) (u A:F)
-
 def Gpoly (x0 x1 x2 x3 x6 x7:F):F:=
   x0*x0*x0+x0*x0*x1+x0*x0*x2+x0*x0*x3+x0*x1*x1+x0*x2*x6+x0*x2*x7+x0*x3*x6+x0*x3*x7+x1*x1*x1+x1*x1*x6+x1*x1*x7+x1*x2*x6+x1*x2*x7+x1*x3*x6+x1*x3*x7+x2*x2*x6+x2*x2*x7+x2*x7*x7+x3*x7*x7
 private theorem gpoly_eq (x0 x1 x2 x3 x6 x7:F):
@@ -289,7 +276,6 @@ private theorem gpoly_eq (x0 x1 x2 x3 x6 x7:F):
   (x3+x7)^2*(x2+x3)+(x0+x1+x2+x3)^3=Gpoly x0 x1 x2 x3 x6 x7:=by
   unfold Gpoly
   linear_combination CharTwo.two_eq_zero (R:=F)*(2*x1*x1*x2+2*x1*x1*x3+2*x1*x2*x2+5*x1*x2*x3+3*x1*x3*x3+x1*x3*x6+x1*x3*x7+x2*x2*x2+3*x2*x2*x3+4*x2*x3*x3+x2*x3*x6+2*x2*x3*x7+2*x3*x3*x3+x3*x3*x6+2*x3*x3*x7+2*x0*x2*x2+4*x0*x2*x3+2*x0*x3*x3+x0*x0*x1+x0*x0*x2+x0*x0*x3+x0*x1*x1+3*x0*x1*x2+3*x0*x1*x3)
-
 theorem gpoly_expansion (hu:u≠0):
   u^12*tri45 s u=Gpoly (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8):=by
   rw [← gpoly_eq]
@@ -297,7 +283,6 @@ theorem gpoly_expansion (hu:u≠0):
   simp only [zero_pow (by decide:8≠0),mul_zero,add_zero]
   field_simp
   ring
-
 omit [CharP F 2] in
 private theorem many (p:Place F) {x0 x1 x2 x3 x6 x7:F} {n0 n1 n2 n3 n6 n7 q:ℤ}
    (b0:p.lb x0 n0) (b1:p.lb x1 n1) (b2:p.lb x2 n2) (b3:p.lb x3 n3) (b6:p.lb x6 n6) (b7:p.lb x7 n7)
@@ -343,7 +328,6 @@ private theorem many (p:Place F) {x0 x1 x2 x3 x6 x7:F} {n0 n1 n2 n3 n6 n7 q:ℤ}
     (((b2.mul b2).mul b7).weaken v227)).add
     (((b2.mul b7).mul b7).weaken v277)).add
     (((b3.mul b7).mul b7).weaken v377))
-
 variable (p:Place F)
 def Floor45 (n q:ℤ):Prop:=
   q≤(n+(0-n)%8)+(n+(0-n)%8)+(n+(0-n)%8) ∧
@@ -366,7 +350,6 @@ def Floor45 (n q:ℤ):Prop:=
   q≤(n+(2-n)%8)+(n+(2-n)%8)+(n+(7-n)%8) ∧
   q≤(n+(2-n)%8)+(n+(7-n)%8)+(n+(7-n)%8) ∧
   q≤(n+(3-n)%8)+(n+(7-n)%8)+(n+(7-n)%8)
-
 theorem gpoly_lower (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (an:A≠0) (ao:p.ord A=0) (nn:jet45 s u A≠0) {n q:ℤ}
     (gp:p.lb (g s u+u) n) (price:Floor45 n q):
@@ -411,19 +394,15 @@ theorem gpoly_lower (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   rw [p.mul (pow_ne_zero 12 hu) tn,p.pow hu,us] at h
   rw [p.div (mul_ne_zero (pow_ne_zero 21 an) tn) (pow_ne_zero 3 hg),p.mul (pow_ne_zero 21 an) tn,p.pow an,ao,p.pow hg]
   omega
-
 end
 section
 variable (s:Coeff F) (u A:F)
-
 variable (p:Place F)
-
 def Simple45 (b ν T:ℤ):Prop:=
   -12+3*min 0 b≤ T ∧
   (b=2 → -9≤ T)∧(b=3 → -6≤ T)∧(b=4 → -3≤ T)∧(b=5→0≤ T) ∧
   (b=6 → -4≤ T)∧(b=7 → -8≤ T) ∧
   (b=0→(1≤ν → -5≤ T)∧(2≤ν→2≤ T)∧(3≤ν→9≤ T))
-
 theorem simple45 (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
     (an:A≠0) (ao:p.ord A=0) (nn:jet45 s u A≠0) {f:F}
     (fn:f≠0) (fp:f+1≠0) (hf:g s u=u/f):
@@ -477,19 +456,15 @@ theorem simple45 (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
 end
 section
 variable (s y:Coeff F) (u:F) (d:Hasse F)
-
 def q4 (s:Coeff F) (u:F):=y4 (plusOne s) u
 def q5 (s:Coeff F) (u:F):=y5 (plusOne s) u
 def q6 (s:Coeff F) (u:F):=y6 (plusOne s) u
-
 theorem shift_twice:plusOne (plusOne s)=s:=by
   unfold plusOne
   simp only [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-
 theorem q4_eq (hu:u≠0):q4 s u=g4 s u+g s u/u^4:=by
   rw [q4,y4_eq _ _ hu,shift_g,add_assoc,CharTwo.add_self_eq_zero,add_zero]
   rfl
-
 theorem q45chain (hu:u≠0):
     d.d1 (q4 s u)=d.d1 u*q5 s u ∧
     d.d2 (q4 s u)=d.d2 u*q5 s u+d.d1 u^2*q6 s u:=by
@@ -505,7 +480,6 @@ theorem q45chain (hu:u≠0):
     rw [v,mul_assoc,q5,y5,div_mul_cancel₀ _ ht]
   · apply mul_right_cancel₀ ht
     rw [w,add_mul,mul_assoc _ (q5 s u),mul_assoc _ (q6 s u),q5,q6,y5,y6,div_mul_cancel₀ _ ht,div_mul_cancel₀ _ ht]
-
 theorem lower45chain:
     d.d1 (g1 s u)=0∧d.d2 (g1 s u)=d.d1 u^2*g3 s u ∧
     d.d1 (g2 s u)=d.d1 u*g3 s u∧d.d2 (g2 s u)=d.d2 u*g3 s u ∧
@@ -519,7 +493,6 @@ theorem lower45chain:
   have z:d.d1 (c3 s u)=0∧d.d2 (c3 s u)=0:=law _ _
   simp only [g1,g2,g3,map_add,d.m1,d.m2,x.1,x.2,y0.1,y0.2,z.1,z.2,
     d.sq1,d.sq2,mul_zero,zero_mul,add_zero,zero_add,and_self]
-
 theorem inverse_high45 (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
     q5 s u*g y u+q4 s u*g1 y u+g3 s u*g2 y u+g2 s u*g3 y u+g1 s u*q4 y u+g s u*q5 y u=0 ∧
     q6 s u*g y u+q5 s u*g1 y u+q4 s u*g2 y u+g3 s u*g3 y u+g2 s u*q4 y u+g1 s u*q5 y u+g s u*q6 y u=0:=by
@@ -540,13 +513,10 @@ theorem inverse_high45 (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
     linear_combination a
   · apply mul_left_cancel₀ (pow_ne_zero 3 du)
     linear_combination d.d1 u*b-d.d2 u*a-CharTwo.two_eq_zero (R:=F)*(d.d1 u^3*g3 s u*g3 y u)
-
 end
 section
-
 def inversePoly45 (P Q R S T U:F):F:=
   Q*R^2*S+Q^3*U+P^2*S*U+Q*S*U+P^2*T^2+Q*T^2+R^4+R^2*U+Q^2*S^2+S^3
-
 private theorem inverse_low45 (a b c d e f P Q R S T U:F)
     (a1:a=P) (a2:b=P^2+Q) (a3:c=P^3+R)
     (a4:d=P^4+P^2*Q+Q^2+S)
@@ -562,9 +532,7 @@ private theorem inverse_low45 (a b c d e f P Q R S T U:F)
   subst f
   unfold inversePoly45
   linear_combination CharTwo.two_eq_zero (R:=F)*(2*P^12+4*P^10*Q+6*P^8*Q^2+7*P^6*Q^3+3*P^8*S+5*P^6*Q*S+5*P^4*Q^4+6*P^4*Q^2*S+3*P^2*Q^5+Q^6+4*P^2*Q^3*S+2*Q^4*S+2*P^6*R^2+2*P^4*Q*R^2+P^2*Q^2*R^2+Q^3*R^2+P^2*R^2*S+2*P^4*S^2+2*P^2*Q*S^2+P^6*U+P^4*Q*U+P^2*Q^2*U+2*P^9*R+2*P^7*Q*R+P^7*T+P^5*Q*T+P^5*Q^2*R+2*P^3*Q^3*R+P^3*Q^2*T+P*Q^3*T+P^4*R*T+P^2*Q*R*T+P^3*R^3+P^5*R*S+P^3*R*U+Q^2*S^2)
-
 variable (s y:Coeff F) (u:F) (d:Hasse F)
-
 theorem inverse_norm45 (du:d.d1 u≠0) (inv:g s u*g y u=1)
     (hu:u≠0) (hs:g s u≠0) (hy:g y u≠0):
     (g2 s u/g s u)*(q4 s u/g s u)*(q6 s u/g s u)+
@@ -582,7 +550,6 @@ theorem inverse_norm45 (du:d.d1 u≠0) (inv:g s u*g y u=1)
     linear_combination p
   · field_simp
     linear_combination q
-
 theorem inverse45 (du:d.d1 u≠0) (inv:g (plusOne s) u*g y u=1)
     (hu:u≠0) (hs:g s u≠0) (hs':g (plusOne s) u≠0) (hy:g y u≠0) (A:F):
     jet45 s u A=(g (plusOne s) u/g s u)^3 *
@@ -593,10 +560,8 @@ theorem inverse45 (du:d.d1 u≠0) (inv:g (plusOne s) u*g y u=1)
   have h3:g3 (plusOne s) u=g3 s u:=rfl
   rw [h2,h3,jet45,tri45]
   field_simp
-
 end
 section
-
 variable (p:Place F)
 omit [CharP F 2] in
 theorem inversePoly45_lb {A P Q R S T U:F} {l:ℤ} (hl:0≤ l)
@@ -631,9 +596,7 @@ theorem inversePoly45_lb {A P Q R S T U:F} {l:ℤ} (hl:0≤ l)
   have t8:=((a.mul (hQ.power 2 (by decide))).mul (hS.power 2 (by decide))).weaken (m:= -4*l) (by omega)
   have t9:=(hS.power 3 (by decide)).weaken (m:= -4*l) (by omega)
   exact (((((((((t0.add t1).add t2).add t3).add t4).add t5).add t6).add t7).add t8).add t9)
-
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F)
-
 theorem tail45_regular {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0)
     (a:p.lb (e*d.d1 J+J*d.d1 e) 0) (b:p.lb (num2 d J e) 0) (den:p.lb e 0)
@@ -650,7 +613,6 @@ theorem tail45_regular {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   have z3:=(((den.power 4 (by decide)).mul a2).mul z).weaken (m:=0) (by decide)
   have z4:=(((den.power 3 (by decide)).mul b).mul r1).weaken (m:=0) (by decide)
   exact ⟨z1,(z2.add z3).add z4⟩
-
 omit [CharP F 2] in
 theorem undo45 {x y:F} {l:ℤ} (hy:y≠0) (hv:p.ord y=l)
     (h:p.lb (x/y) (-l)):p.lb x 0:=by
@@ -658,12 +620,9 @@ theorem undo45 {x y:F} {l:ℤ} (hy:y≠0) (hv:p.ord y=l)
   have h0:=h.mul yh
   rw [div_mul_cancel₀ _ hy] at h0
   exact h0.weaken (by omega)
-
 end
 section
-
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F) (p:Place F)
-
 omit [CharP F 2] in
 theorem jet_lowers45 {A:F} (hg:g s u≠0)
     {a b c r x y m:ℤ} (ha:p.lb A a)
@@ -678,7 +637,6 @@ theorem jet_lowers45 {A:F} (hg:g s u≠0)
   have z2:=(((ha.power 2 (by decide)).mul hb).mul (hx.power 2 (by decide))).weaken (m:=m) (by omega)
   have z3:=(((ha.power 3 (by decide)).mul (hc.power 2 (by decide))).mul hy).weaken (m:=m) (by omega)
   exact ((z1.add z2).add z3).add ((hr.power 3 (by decide)).weaken (by omega))
-
 theorem ordinary45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (du:d.d1 u≠0) (hg:g s u≠0)
     (ns: ∀ z:F,z^2≠u) (us:p.ord u=0)
@@ -735,12 +693,9 @@ theorem ordinary45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     · rw [←mul_div_assoc];exact (Y5.div yn).weaken (by omega)
     · rw [←mul_div_assoc];exact (Y6.div yn).weaken (by omega)
   exact ((ratio.power 3 (by decide)).mul x).weaken (by omega)
-
 end
 section
-
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F) (p:Place F)
-
 theorem tail45 {t:F} (hc:Coordinate d t) (ht:t≠0)
     (htv:p.ord t=1∨p.ord t= -1) (hu:e*u=J) (un:u≠0)
     (hg:g s u≠0) {a b k r x y:ℤ}
@@ -764,7 +719,6 @@ theorem tail45 {t:F} (hc:Coordinate d t) (ht:t≠0)
   have z3:=(((den.power 4 (by decide)).mul a2).mul zg).weaken (m:=y+p.ord (g s u)) (by omega)
   have z4:=(((den.power 3 (by decide)).mul hb).mul r1).weaken (m:=y+p.ord (g s u)) (by omega)
   exact ⟨z1.weaken (by omega),(((z2.add z3).add z4).div hg).weaken (by omega)⟩
-
 theorem multiple45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     {f:F} (hf:u/g s u=f) (hp:f+1≠0)
@@ -814,12 +768,9 @@ theorem multiple45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inl htv) hu un hg ac b den z4
     (x:=p.ord (f+1)-2) (y:=p.ord (f+1)-2) (by omega)
   exact jet_lowers45 s u p hg ac t2s t3s z4 y5 y6 (by omega)
-
 end
 section
-
 variable (s:Coeff F) (u:F) (d:Hasse F) (J e:F) (p:Place F)
-
 theorem pole45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
     {z:ℤ} (hz:1≤ z) (eo:p.ord e=z) (uo:p.ord u= -z)
@@ -844,7 +795,6 @@ theorem pole45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inl htv) hu un hg a b den z4
     (x:=l) (y:=l) (by omega)
   exact jet_lowers45 s u p hg a q2 q3 z4 y5 y6 (by omega)
-
 theorem global45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
     (hu:e*u=J) (un:u≠0) (hg:g s u≠0) (u0:p.ord u≤0) {P z:ℤ}
     (hz:2*z≤ P) (_z0:0≤ z) (den:p.lb e (-z))
@@ -872,7 +822,6 @@ theorem global45 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inr htv) hu un hg a B den z4
     (x:= -8*P+l) (y:= -10*P+l) (by omega)
   exact jet_lowers45 s u p hg a q2 q3 z4 y5 y6 (by omega)
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
@@ -889,7 +838,6 @@ def Trial.Table45 (m z b ν T:ℤ):Prop:=
   (m=0→0< z→3*min 0 b≤T) ∧
   (m=1→Trial.Simple45 b ν T) ∧
   (2≤ m→3*ν-3≤T)
-
 namespace Native
 open Trial
 variable {F:Type*} [Field F] [CharP F 2]
@@ -898,7 +846,6 @@ local notation "φ" => algebraMap F[X] E
 variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
-
 theorem global_jet45 (p:Place E)
     (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
     (infty: ∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
@@ -930,7 +877,6 @@ theorem global_jet45 (p:Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 theorem finite_jet45 (p:Place E)
     (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
     (x:F) (place: ∀ a:F[X],p.ord (φ a)=(a.rootMultiplicity x:ℤ))
@@ -1034,18 +980,14 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
-
 def Trial.Zero45 (J e:F[X]) (f:E):Prop:=
   ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
     jet45 s (φ J/φ e) (φ ((J*e).derivative))=0
-
 def Trial.Extra45 (J e:F[X]) (f:E) (H Z Y δ:ℤ):Prop:=
   ∃ v:E,v≠0∧4*H*spatialDegree v≤21*(8*Z+Y)+12*max 0 δ ∧
     ∀ x:F,Table45 (J.rootMultiplicity x:ℤ) (e.rootMultiplicity x:ℤ)
       (ord x f) (ord x (f+1)) (ord x v)
-
 theorem Trial.native_certificate45 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     (ha:(J*e).derivative≠0)
     (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
@@ -1106,6 +1048,5 @@ theorem Trial.native_certificate45 (J e:F[X]) (hJ:J≠0) (he:e≠0)
     exact N.finite_jet45 (finite x) rational_square_parity x (ep x)
       s J e (hx J hJ) (hx e he) hn du ns hg (fun t=> by rw [ep];rw [ep] at t;exact cop x t)
       f fn f1 hs.symm z
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end

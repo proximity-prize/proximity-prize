@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorRootCount6407
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary B6401Params
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -11,14 +9,12 @@ set_option maxHeartbeats 1500000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem choose_two_even_of_four (n:ℕ) (h:4∣n):2∣n.choose 2:=by
   obtain ⟨u,rfl⟩:=h
   rw [Nat.choose_two_right]
   have e:(4*u)*(4*u-1)=2*(2*(u*(4*u-1))):=by ring
   rw [e,Nat.mul_div_cancel_left _ (by decide)]
   exact dvd_mul_right _ _
-
 theorem locator_structure:
     Ndom.derivative=C (Ndom.coeff 1)∧Ndom.coeff 1≠0 ∧
       hasseDeriv 2 Ndom=C (Ndom.coeff 2):=by
@@ -62,21 +58,17 @@ theorem locator_structure:
         exact pow_dvd_pow (2:ℕ) dp
       rw [(CharP.cast_eq_zero_iff K 2 _).mpr (choose_two_even_of_four _ dd),zero_mul]
     simpa [hasseDeriv_coeff,coeff_C,zero] using bound
-
 theorem locator_operator_coefficient:
     ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative:=by
   obtain ⟨d,nd,h⟩:=locator_structure
   refine ⟨C (Ndom.coeff 2/Ndom.coeff 1),(natDegree_C _).le,?_⟩
   rw [d,h,←C_mul,div_mul_cancel₀ _ nd]
-
 theorem locator_degree:Ndom.natDegree=2097152:=by
   unfold Ndom
   rw [natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero (BinaryIRSProfile.domain i))]
   simp [BinaryIRSProfile.card_index]
-
 theorem locator_root (i:I):Ndom.eval (BinaryIRSProfile.domain i)=0:=by
   unfold Ndom
   simp only [eval_prod,eval_sub,eval_X,eval_C]
   exact Finset.prod_eq_zero (Finset.mem_univ i) (sub_self _)
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative

@@ -10,7 +10,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
     (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
   obtain ⟨m,rfl⟩:=hd
@@ -18,14 +17,12 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
   have hp:4≤m:=by by_contra! h;nlinarith only [h,hg,hH]
   have mm:4≤m - m%2:=by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
     (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
   by_cases hb:b≤14
   · left;nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
     (raw:TPoint47 d kind n B m) (pr:TerminalPointRows kind n):MovePrice47 0 d kind n:=by
   intro j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
@@ -57,7 +54,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
   rw [eq]
   obtain ⟨hH,h16,_,_⟩:=H_properties j hj
   obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
-
   have ⟨hr0,hK,hs⟩:=sh.basic pr.second_numerator_nonneg
   have he:e=0∨e=1:=pr.second_source_simple
   have hi:δ=0∨δ=1:=sh.low
@@ -76,7 +72,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
     have zz:=zero45 (K-r+w) hH hz hzdiv
       (by linarith only [hb]) hL0 (hh0 h0) fresh
     have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
-
     exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz
   have gp:0 < G:=by clear * - hH hg;omega
   have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
@@ -84,7 +79,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
   have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
   have hm:=charge37 hH hGdiv hc hgh
   rw [ite_eq_left gp]
-
   have he':=sh.pos gp
   have ve44:v=1→e=1:=fun h=> (v1 h).elim
   have far:w≤ r→(2*G-δ≤ r∨2*G+a≤ w+r) →
@@ -94,7 +88,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
     exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
       (far45 hH (by linarith only [hb,zz]) mg fresh)
   by_cases hcG:n.secondNumerator≤n.crossPolynomial
-
   · obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
     exact far hw (Or.inl h2g)
   have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
@@ -124,7 +117,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
       · exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
       · exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
     have nw:=nearCost hH hGdiv hg (gInfo45 mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
-
     exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> (v1 h).elim⟩ hhL hhX nw
   by_cases hw:w≤r
   · exact far hw (Or.inr (by clear * - hLf;omega))
@@ -160,7 +152,6 @@ theorem TPoint47.price {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:�
       have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
       exact .inl ⟨by rw [←b7] at ht;omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -173,7 +164,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 def MoveCharge47 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:= ∀
     (j:ℕ) (hj:4≤j)
     (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
@@ -202,13 +192,11 @@ def MoveCharge47 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pr
         H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
     0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)
-
 theorem MovePrice47.charge {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:MovePrice47 db dt kind n):MoveCharge47 db (2*dt) kind n:=by
   intro j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
   simpa only [mul_add,sub_add_eq_sub_sub] using
     pr j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
-
 theorem Point39.move_full47 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (db:ℤ) (raw:MoveRaw47 db kind n)
     (j:ℕ) (hj:4≤j)
@@ -239,7 +227,6 @@ theorem Point39.move_full47 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
         FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
     0≤P.score (K-2*db-n.leading) (r-db-n.leading) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S):=by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear
-
   obtain ⟨dK,dr,dw,de⟩:=raw.paid pr
   change K-2*db=_ at dK
   change r-db=_ at dr
@@ -266,28 +253,22 @@ theorem Point39.move_full47 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
     (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
     (by decide) (by decide) zz
-
   simp only [Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
   linarith only [v]
-
 theorem MoveRaw47.charge {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):MoveCharge47 db n.leading kind n:=by
   intro j hj b Λ h c t bc V S P pzero val plus range bc0 bci bcz so hsp
   exact Point39.move_full47 pr db raw j hj b Λ h c t bc V S P pzero val
     ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 set_option maxRecDepth 4000
-
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -295,33 +276,27 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 def MoveAt48 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
   (db=0∧dt=0)∨(dt=n.leading∧MoveRaw47 db kind n) ∨
     (db=0 ∧ ∃d B m:ℤ,dt=2*d∧TPoint47 d kind n B m)
-
 theorem MoveAt48.charge {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (a:MoveAt48 db dt kind n) (pr:TerminalPointRows kind n):MoveCharge47 db dt kind n:=by
   rcases a with ⟨rfl,rfl⟩|⟨rfl,h⟩|⟨rfl,d,B,m,rfl,h⟩
   · simpa only [mul_zero] using (MovePrice47.free pr).charge
   · exact h.charge pr
   · exact (h.price pr).charge
-
 def ChargeSupport47 (data:A.TerminalData B r) (cut pole:K[X]):Prop:=
   ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind →
     TerminalPointRows kind (data.pointNumbers x m) →
     MoveAt48 (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) kind (data.pointNumbers x m)
-
 theorem freeSupport48 (data:A.TerminalData B r):ChargeSupport47 data 1 1:=by
   intro x m kind _ _
   left
   rw [map_one,map_one,ord_one]
   exact ⟨rfl,rfl⟩
-
 end GlobalBridge
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

@@ -43,7 +43,7 @@ theorem rowMove49_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     (zscore:d=.z→0≤411*K+578*degU-145*(524288+zDen-degR)-422*(524288+zDen)-299*degY+169*c+60*Λ+21*xT-1171*nThree+2597*low-1298*nOne)
     (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
       Valid49 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back):
-    GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree:=by
+    GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree ∧ AlphaTerminalLog6430.Charge51 db dt back degR zDen degK degU degY nLow nOne nThree:=by
   have sizes:H=16∨H=32∨H=64∨H=128∨H=256∨H=512∨1024≤ H:=by
     clear * - range hrange
     cases t <;> simp [Window.bound] at range hrange <;> omega
@@ -61,27 +61,27 @@ theorem rowMove49_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     have:=caps.pow (by omega)
     omega
   rcases sizes with hh|hh|hh|hh|hh|hg
-  · exact branchNet4916Big hk hc hl hi hs41 all minY hh
+  · exact branchNet4916Big caps hx hk hc hl hi hs41 all minY hh
   · rcases caps.level32_50 hh with ⟨dy,cm⟩|dy
-    · exact branchNet4932Mid hk hc hl hi hs41 all minY hh dy cm
-    · exact branchNet4932Big hk hc hl hi hs41 all minY hh dy
+    · exact branchNet4932Mid caps hx hk hc hl hi hs41 all minY hh dy cm
+    · exact branchNet4932Big caps hx hk hc hl hi hs41 all minY hh dy
   · rcases caps.level64_50 hh with ⟨dy,cm⟩|dy
-    · exact branchNet4964Mid hk hc hl hi hs41 all minY hh dy cm
-    · exact branchNet4964Big hk hc hl hi hs41 all minY hh dy
+    · exact branchNet4964Mid caps hx hk hc hl hi hs41 all minY hh dy cm
+    · exact branchNet4964Big caps hx hk hc hl hi hs41 all minY hh dy
   · rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-    · exact branchNet49128Mid hk hc hl hi hs41 all minY hh dy cm
-    · exact branchNet49128Big hk hc hl hi hs41 all minY hh dy
+    · exact branchNet49128Mid caps hx hk hc hl hi hs41 all minY hh dy cm
+    · exact branchNet49128Big caps hx hk hc hl hi hs41 all minY hh dy
   · rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
-    · exact branchNet49256One hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49256Two hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49256Three hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49256Four hk hc hl hi hs41 all minY hh dy cm
-    · exact branchNet49256Five hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49256Big hk hc hl hi hs41 all minY hh dy
+    · exact branchNet49256One caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49256Two caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49256Three caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49256Four caps hx hk hc hl hi hs41 all minY hh dy cm
+    · exact branchNet49256Five caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49256Big caps hx hk hc hl hi hs41 all minY hh dy
   · rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
-    · exact branchNet49512One hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49512Two hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet491024One hk hc hl hi hs41 all minY hh dy zz cm
-    · exact branchNet49512Big hk hc hl hi hs41 all minY hg dy
+    · exact branchNet49512One caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49512Two caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet491024One caps hx hk hc hl hi hs41 all minY hh dy zz cm
+    · exact branchNet49512Big caps hx hk hc hl hi hs41 all minY hg dy
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

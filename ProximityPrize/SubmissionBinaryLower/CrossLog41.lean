@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -7,7 +6,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e P:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 private theorem pole_left41 (lo:a≤2*o+1+i) (hm:0≤ m) (hi:0≤ i)
     (tq:m≤2*θ) (wk:θ=o+2*g) (g0:0≤ g) (hd:o=2*d+j)
     (hj:j=0∨j=1) (hk:2*((m+1)/2)-2*i≤ k)
@@ -27,7 +25,6 @@ private theorem pole_left41 (lo:a≤2*o+1+i) (hm:0≤ m) (hi:0≤ i)
     · clear * - hm tq lo hi wk g0 hd hj hk pl ps nr eq pq cl small
       omega
   · clear * - a0 cl light hm;omega
-
 private theorem pole_far41 (gp:0≤ G) (g0:0≤ g)
     (hm:0≤ m) (mt:m≤2*θ) (wk:θ=o+2*g)
     (hi:0≤ i) (he:e≤1) (ha:0≤ a) (hh: -i≤ h) (hj:j=0∨j=1)
@@ -79,7 +76,6 @@ private theorem pole_far41 (gp:0≤ G) (g0:0≤ g)
     omega
   clear * - force aim alt m0
   omega
-
 theorem logarithm41 (p:Rows) (g0:0≤ g) (gp:0≤ G)
     (te:T+k+3*i≥0) (pd:d≤ P) (ps:0≤ P+d) (pq:(P+d)%2=0)
     (pp:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
@@ -121,5 +117,4 @@ theorem logarithm41 (p:Rows) (g0:0≤ g) (gp:0≤ G)
   rw [p.second_wronskian] at pa sharp
   exact pole_far41 gp g0 hm mt wk hi.1 hi.2 p.leading hh hj hd hk far0 te (by omega)
     (by omega) pd pp (by have:=p.factor;have hy:=p.source;omega) pq par (p.polar active) pa sharp
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

@@ -5,13 +5,11 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve
 variable {g:Curve L} {n B:ℕ} (a:Core g n) (p:Forest g B)
 def mark (p:Forest g B) (n w:ℕ):ℕ:=if [0]∈p.deck.keys then w else 9425*n+w
@@ -19,22 +17,18 @@ def singleton (L:Type) [Field L] (v:ℕ) (h:9000≤ v):Deck L:=
   ⟨{[0]},fun _=>v,by simp,fun _ _=>h⟩
 def boost (p:Forest g B) (n w:ℕ) (hw:9000≤ w):Deck L:=
   p.deck.overlay (singleton L (mark p n w) (by unfold mark;split_ifs<;> omega))
-
 variable (w:ℕ) (hw:9000≤ w)
 theorem boost_key:[0]∈(boost p n w hw).keys:=
   Finset.mem_union.mpr (Or.inr (Finset.mem_singleton_self _))
-
 include a in
 theorem boost_wt:(boost p n w hw).wt [0]=9425*n+w:=by
   by_cases z:[0]∈p.deck.keys
   · simp [boost,Deck.overlay,singleton,mark,z,a.key_head p z]
   simp [boost,Deck.overlay,singleton,mark,z]
-
 theorem boost_higher (z:L) (v:[0,z]∈(boost p n w hw).keys):
     [0,z]∈p.deck.keys∧(boost p n w hw).wt [0,z]=p.deck.wt [0,z]:=by
   have h:[0,z]∈p.deck.keys:=by simpa [boost,Deck.overlay,singleton] using v
   exact ⟨h,by simp [boost,Deck.overlay,singleton,h]⟩
-
 include a in
 theorem boost_earn (s:g.Sect B):
     (boost p n w hw).reward s.P=9425*s.r+(if s.P.eval 0=0 then w else 0) ∧
@@ -65,7 +59,6 @@ theorem boost_earn (s:g.Sect B):
   apply le_trans (Nat.add_le_add_right (Deck.overlay_count _ _ _) _)
   simp only [singleton,Deck.count,Finset.sum_singleton,Core.single,ite_eq_right v,add_zero]
   exact k
-
 include a in
 theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m):
     5*(boost p n w hw).cost ≤

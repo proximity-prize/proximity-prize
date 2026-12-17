@@ -5,7 +5,6 @@ set_option maxHeartbeats 5500000
 set_option maxRecDepth 7000
 namespace AstraLog6430
 variable {P i b v kd r e w a G c:ℤ}
-
 theorem pay2048Big48 (pp:2048≤ P) (st:EvenReal48 P i b v kd r e w a G c):
     590*v-1295*i+647*b≤283*kd+212*r-282*w-353*e+0*(a-a%2)+74*c+0*(if 0< G then e else 0):=by
   rcases st with ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,hm,hg,cases⟩,gn,zi,zneg,zv,ze,sg⟩
@@ -67,5 +66,4 @@ theorem pay2048Big48 (pp:2048≤ P) (st:EvenReal48 P i b v kd r e w a G c):
       unfold y at cut
       linarith only [cut,we,cn,big]
   linarith only [pp,gg,gc,ii,bi,bn,vn,iv,en,eu,src,so,an,ae,emod,we,wu,wp]
-
 end AstraLog6430

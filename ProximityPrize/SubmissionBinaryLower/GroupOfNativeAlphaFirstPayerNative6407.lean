@@ -3,16 +3,13 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareMass6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 280000
 set_option maxRecDepth 5200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -20,15 +17,12 @@ local notation "E" => FractionRing K[X]
 local notation "jK" => algebraMap K L
 local notation "ext" => extend jK
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun e=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-
 private theorem mn:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 theorem native_alpha_source_order_lower (D:KerD45Data) (bn:D.gj 1≠0) (x:L):
     -squarePolarAllowance D x≤ ord x (ext (nativeBetaCoefficient D)):=by
   have an:ext (planeMap (D.gj 2))≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
@@ -54,11 +48,8 @@ theorem native_alpha_source_order_lower (D:KerD45Data) (bn:D.gj 1≠0) (x:L):
       omega
   · rw [square_polar_order_locator_exterior x loc]
     omega
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem factor_orders (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
     -squarePolarAllowance D x≤ ord x (ext A.layer.next) ∧
     0≤ ord x (ext (A.layer.next*planeMap A.Y)):=by
@@ -82,7 +73,6 @@ theorem factor_orders (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
   refine ⟨by omega,?_⟩
   rw [map_mul,ord_mul x fne yne]
   omega
-
 theorem cross_order_nonnegative (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
     (x:L) (pn:A.P≠0):0≤ ord x (ext A.P):=by
   let f:=ext (A.layer.next*planeMap A.Y)
@@ -102,7 +92,6 @@ theorem cross_order_nonnegative (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   have flo:=(A.factor_orders bn x).2
   change 0≤ ord x f at flo
   omega
-
 theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
     -squarePolarAllowance D x≤ ord x (ext (rationalOdd A.layer.next)):=by
   let u:=ext (rationalOdd A.layer.next)
@@ -121,10 +110,9 @@ theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:
   change -squarePolarAllowance D x≤ ord x u
   have n:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split <;> omega
   omega
-
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
     (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595):
     A.G.natDegree=524288+A.layer.den.natDegree:=by
   have on:rationalOdd (nativeBetaCoefficient D)≠0:=by
     rw [A.layer.odd_eq]
@@ -143,7 +131,6 @@ theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   rw [spatialDegree_mul A.layer.next_ne (pow_ne_zero 2 (nz _ A.layer.den_ne)),
     spatialDegree_pow (nz _ A.layer.den_ne),spatialDegree_algebraMap] at eo
   omega
-
 private theorem degree_ge_minus_low (D:KerD45Data) (v:E) (vn:v≠0)
     (h: ∀ x:L,-squarePolarAllowance D x≤ ord x (ext v)):
     -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree v:=by
@@ -162,32 +149,23 @@ private theorem degree_ge_minus_low (D:KerD45Data) (v:E) (vn:v≠0)
   rw [←spatialDegree_extend jK v vn]
   change -((D.n0+D.n1:ℕ):ℤ)≤((ratModel V).num.natDegree:ℤ)-(ratModel V).denom.natDegree
   omega
-
 theorem odd_source_degree_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
     -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd A.layer.next):=
   degree_ge_minus_low D _ A.nextOdd_ne (A.odd_source_order_lower bn)
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 4800
-
 section Extension
-
 variable {F L:Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]
 variable [PerfectRing F 2] [PerfectRing L 2]
-
 theorem rationalOdd_extend (j:F→+*L) (v:FractionRing F[X]):
     rationalOdd (extend j v)=extend j (rationalOdd v):=by
   have h:(rationalOdd (extend j v))^2=(extend j (rationalOdd v))^2:=by
@@ -195,7 +173,6 @@ theorem rationalOdd_extend (j:F→+*L) (v:FractionRing F[X]):
     rw [rationalDerivative_extend,←map_pow]
     rfl
   exact (sq_eq_sq_iff_eq_or_eq_neg.mp h).elim id (fun e=> e.trans (CharTwo.neg_eq _))
-
 theorem rationalEven_extend (j:F→+*L) (v:FractionRing F[X]):
     rationalEven (extend j v)=extend j (rationalEven v):=by
   have h:=congrArg (extend j) (rational_even_add_odd v)
@@ -205,9 +182,7 @@ theorem rationalEven_extend (j:F→+*L) (v:FractionRing F[X]):
       (extend j (rationalOdd v))^2 at h
   rw [extend_algebraMap,Polynomial.map_X] at h
   exact (rational_parts_of_form h).1
-
 end Extension
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -216,7 +191,6 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "ι" => (algebraMap L[X] G)
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime a b):
     (ext (planeMap b)≠0∧ord x (ext (planeMap b))=0) ∨
     (ext (planeMap a)≠0∧ord x (ext (planeMap a))=0):=by
@@ -235,11 +209,8 @@ private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime
   simp only [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_one,eval_add,eval_mul,
     eval_one,z,not_not.mp h,mul_zero,add_zero] at hh
   exact zero_ne_one hh
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0) (x:L):
     ext A.P≠0∧ext A.Q≠0 ∧
     let d:=ord x (ext A.layer.next)/2
@@ -283,8 +254,6 @@ theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discrimina
     x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) ((_root_.map_ne_zero ext).mpr Cn) gn go
     (pol _) (pol _) (pol _) (pol _) (extend_polynomials_coprime_order x A.layer.coprime)
     vrepr Peq Qeq Ceq
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

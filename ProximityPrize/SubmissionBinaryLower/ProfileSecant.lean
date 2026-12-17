@@ -1,15 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.B6401FarkasVerifier
 set_option Elab.async false
-
-/-! The secant bound with the actual missed-site spatial weight W. Adapted
-from the quotient concavity argument in the promoted 6401 proof. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402ProfileSecant
 open B6401Params B6401ContactKerD
 open scoped BigOperators
 def vquotLbQ (W d m s:ℕ) (c:ℚ):ℚ:=
   ((varsKerDExact wY W s:ℚ) - varsKerDUpperQ wY ((W:ℚ) - c*(wY:ℚ)) (s - d)) /
     ((N:ℚ)*(m:ℚ)*(m:ℚ))
-
 theorem vquotLbQ_ge_secant (W d m s:ℕ) (hm:0 < m) {cLo cHi c:ℚ}
     (hlo:cLo≤c) (hhi:c≤cHi) (hlt:cLo < cHi):
     let t:=(c - cLo)/(cHi - cLo)
@@ -45,7 +41,6 @@ theorem vquotLbQ_ge_secant (W d m s:ℕ) (hm:0 < m) {cLo cHi c:ℚ}
          t*varsKerDUpperQ wY (((W:ℕ):ℚ) - cHi*(wY:ℚ)) (s - d))) /
         ((N:ℚ)*(m:ℚ)*(m:ℚ)) by ring]
   exact div_le_div_of_nonneg_right (by linarith) hNm2.le
-
 theorem vquotLbQ_le_exact (W d m s W_F:ℕ) (hm:0 < m) (hW:W_F≤W)
     {c:ℚ} (hc:c*(wY:ℚ)≤(W_F:ℚ)):
     vquotLbQ W d m s c ≤
@@ -64,5 +59,4 @@ theorem vquotLbQ_le_exact (W d m s W_F:ℕ) (hm:0 < m) (hW:W_F≤W)
       (((W:ℕ):ℚ) - c*(wY:ℚ)) hwYpos hsub_le
   unfold vquotLbQ
   exact div_le_div_of_nonneg_right (sub_le_sub_left hup _) hNm2.le
-
 end ProximityPrize.SubmissionBinaryLower.B6402ProfileSecant

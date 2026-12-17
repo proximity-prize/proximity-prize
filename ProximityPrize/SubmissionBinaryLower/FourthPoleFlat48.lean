@@ -22,7 +22,6 @@ theorem jet_step (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
   g.layer_head D j P hP hd (fun k hk=>
     g.jet_zero D k m P hP pm size (by omega)
       (fun y hy=> (pow_dvd_pow _ (by omega:k+1≤ j)).trans (div y hy))) z
-
 theorem jet_flat (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     (pm:P.natDegree≤ m) (a:K[X]) (size:d+2*(a.natDegree+(m+D*d))< g.S.card*d) (hd:j≤ D)
     (div:∀z∈g.S,g.r z^j∣P.map (evalRingHom z))
@@ -54,7 +53,6 @@ theorem jet_flat (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     intro u _
     rw [←mul_assoc,derivative_mul,←map_pow,derivative_C,mul_zero,add_zero]
   rwa [h] at e'
-
 theorem jet_lift (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
     (pm:P.natDegree≤ m) (size:d+2*(m+D*d)< g.S.card*d) (hd:j≤ D)
     (div:∀z∈g.S,g.r z^j∣P.map (evalRingHom z)) (zero:∀u< q,g.jet D j u P=0):
@@ -68,6 +66,5 @@ theorem jet_lift (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
   have cp:IsCoprime (g.r z^(j+1)) (g.B^D):=(g.pr z hz).pow_left.pow_right
   exact cp.dvd_of_dvd_mul_left ⟨R,eq⟩
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

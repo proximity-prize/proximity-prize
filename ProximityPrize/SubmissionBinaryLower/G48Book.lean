@@ -17,13 +17,11 @@ import ProximityPrize.SubmissionBinaryLower.G48Book512One
 import ProximityPrize.SubmissionBinaryLower.G48Book512Two
 import ProximityPrize.SubmissionBinaryLower.G48Book1024One
 import ProximityPrize.SubmissionBinaryLower.G48Book512Big
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5200
-
 theorem rowMove48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     (db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S Sold:ℤ)
     (hk:2*K=degK)
@@ -85,7 +83,6 @@ theorem rowMove48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     · exact branch512Two hk hc hl hi hs41 all minY hh dy zz cm
     · exact branch1024One hk hc hl hi hs41 all minY hh dy zz cm
     · exact branch512Big hk hc hl hi hs41 all minY hg dy
-
 theorem row48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     (H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S Sold:ℤ)
     (hk:2*K=degK)
@@ -110,5 +107,4 @@ theorem row48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     hk hc hl hx hv hi hzz hs41 h skip41 range hrange minY caps zscore ?_
   intro t' P rg zr nv _ val
   simpa only [mul_zero,sub_zero,add_zero] using all t' P rg zr nv val
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

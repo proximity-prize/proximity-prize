@@ -12,22 +12,17 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 set_option autoImplicit false
 section
 set_option Elab.async false
--- merged module ZeroP0Specialization6407
 section Merged_ZeroP0Specialization6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroP0P64
-
 open Polynomial B6407GradedShear B6407ScaledShearPullback B6407HomogeneousShear
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 5200
 set_option Elab.async false
-
 section Specialization
 variable {K : Type*} [Field K] [CharP K 2]
-
 private theorem primitive_coprime_fraction {d : K[X][X]}
     (dn : d≠0) (prim : (line d d.derivative).IsPrimitive) :
     IsCoprime (d.map (algebraMap K[X] (FractionRing K[X])))
@@ -61,7 +56,6 @@ private theorem primitive_coprime_fraction {d : K[X][X]}
     exact dvd_add (dvd_mul_of_dvd_left h₀ _) h₁
   have u : IsUnit P := (isPrimitive_iff_isUnit_of_C_dvd.mp prim) P PL
   exact hp (isUnit_or_eq_zero_of_isUnit_integerNormalization_primPart (R:=K[X]) pn u)
-
 private theorem specialization_resultant_ne_zero {d : K[X][X]}
     (dn : d≠0) (prim : (line d d.derivative).IsPrimitive) :
     resultant d d.derivative d.natDegree d.derivative.natDegree≠0 := by
@@ -72,7 +66,6 @@ private theorem specialization_resultant_ne_zero {d : K[X][X]}
   rw [map_zero,←resultant_map_map] at e
   rw [←natDegree_map_eq_of_injective ji d,←natDegree_map_eq_of_injective ji d.derivative] at e
   exact (resultant_eq_zero_iff.mp e).2 (primitive_coprime_fraction dn prim)
-
 private theorem natDegree_reduced_specialization (a d : K[X][X]) (red : IsReduced a d)
     (z : K) (an : a.leadingCoeff.eval z≠0) (dn : d.leadingCoeff.eval z≠0)
     (en : d.derivative.leadingCoeff.eval z≠0)
@@ -111,9 +104,6 @@ private theorem natDegree_reduced_specialization (a d : K[X][X]) (red : IsReduce
     exact dvd_mul_right _ _
   have pd : denominator a'∣d' := pc.dvd_of_dvd_mul_left divis
   exact (le_antisymm (natDegree_le_of_dvd pd dN) (natDegree_le_of_dvd dp pN)).trans dd
-
-/-- Keep the spatial degree of a reduced logarithmic denominator under all
-seed specializations except the zeros of a single polynomial. -/
 theorem reduced_denominator_stable (a d : K[X][X]) (an : a≠0) (red : IsReduced a d)
     (h : ℕ) (ha : ∀ i,(a.coeff i).natDegree≤ h) (hd : ∀ i,(d.coeff i).natDegree≤ h) :
     ∃ E : Finset K,E.card≤(2*d.natDegree+3)*h ∧
@@ -191,22 +181,15 @@ theorem reduced_denominator_stable (a d : K[X][X]) (an : a≠0) (red : IsReduced
   have az : a.map (evalRingHom z)≠0 := leadingCoeff_ne_zero.mp
     (by rw [leadingCoeff_map_of_leadingCoeff_ne_zero _ ne.1.1.1]; exact ne.1.1.1)
   exact ⟨az,natDegree_reduced_specialization a d red z ne.1.1.1 ne.1.1.2 ne.1.2 ne.2⟩
-
 end Specialization
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroP0P64
-
 end Merged_ZeroP0Specialization6407
 end
 section
 set_option Elab.async false
-
--- merged module NativeDenominator6407
 section Merged_NativeDenominator6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor B6402MixedDegree
@@ -218,7 +201,6 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 theorem NativeAt.leading_specialization {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) :
     n.D.gj 2=((f.F.coeff 1).coeff 4).map (evalRingHom z) := by
@@ -229,21 +211,16 @@ theorem NativeAt.leading_specialization {u₀ u₁ : I→ K} {q : ℕ} {f : Mode
     rfl
   rw [←even,eq]
   simp only [evalZContact,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
-
 theorem coefficient_mixed_height (F : ContactPoly (Polynomial K)) (q H k j a : ℕ)
     (height : mixed q F≤ H) : (((F.coeff k).coeff j).coeff a).natDegree≤ H := by
   by_cases zero : ((F.coeff k).coeff j).coeff a=0
   · simp [zero]
   · have h := (mixed_le_iff q H F).mp height k j a zero
     exact (Nat.le_add_right _ _).trans h
-
 private theorem exception_bound (t q : ℕ) (ht : t≤373126) :
     (2*t+3)*(106*q)≤100000000*q := by
   rw [←Nat.mul_assoc]
   exact Nat.mul_le_mul_right q (by omega : (2*t+3)*106≤100000000)
-
-/-- The native degree of the logarithmic denominator is constant across the
-remaining seeds after excluding a finite set of at most one hundred million per power. -/
 theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (weightHi : f.WF≤5616000) (height : mixed q f.F<106*q) :
     ∃ (den : K[X][X]) (E : Finset K), IsReduced ((f.F.coeff 1).coeff 4) den ∧
@@ -275,7 +252,6 @@ theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ 
   intro z hz P Az n
   rw [n.leading_specialization]
   exact (keep z hz).2
-
 theorem NativeAt.middle_specialization {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) :
     n.D.gj 1=((f.F.coeff 1).coeff 2).map (evalRingHom z) := by
@@ -286,10 +262,8 @@ theorem NativeAt.middle_specialization {u₀ u₁ : I→ K} {q : ℕ} {f : Model
     rfl
   rw [←even,eq]
   simp only [evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
-
 def MiddleStable {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (z : K) : Prop :=
   (((f.F.coeff 1).coeff 2).map (evalRingHom z)=0) → (f.F.coeff 1).coeff 2=0
-
 theorem stable_middle {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤106*q) :
     ∃ E : Finset K,E.card≤106*q ∧ ∀ z∉E,MiddleStable f z := by
@@ -309,23 +283,16 @@ theorem stable_middle {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     exact nz
   change b.map (evalRingHom z)=0 at vanish
   exact (lead (by rw [vanish,leadingCoeff_zero])).elim
-
 theorem NativeAt.generic_middle_zero {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az)
     (clean : MiddleStable f z) (zero : n.D.gj 1=0) :
     (f.F.coeff 1).coeff 2=0 :=
   clean (n.middle_specialization.symm.trans zero)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 end Merged_NativeDenominator6407
-
--- merged module NativeDenominatorProtocol6407
 section Merged_NativeDenominatorProtocol6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6407TerminalResultant (planeMap planeValue)
@@ -340,18 +307,13 @@ set_option maxRecDepth 5700
 set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 abbrev denominatorReserve (q : ℕ) := 2000000000*q
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 end Merged_NativeDenominatorProtocol6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
 open B6402SeedCoordinates B6402PrimarySystem B6402MixedDegree B6402FibreSlice
@@ -366,7 +328,6 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem derivative_free_shape (F : ContactPoly (Polynomial K)) (slope : F.natDegree=1)
     (inv : contactDeriv F=0) :
     (F.coeff 1).derivative=0 ∧ (F.coeff 0).derivative=dXBi (F.coeff 1) := by
@@ -378,7 +339,6 @@ private theorem derivative_free_shape (F : ContactPoly (Polynomial K)) (slope : 
   · have h := congrArg (fun g : ContactPoly (Polynomial K) => g.coeff 1) inv
     simp only [coeff_contactDeriv,one_ne_zero,ite_false,Nat.sub_self,coeff_zero] at h
     linear_combination h-CharTwo.add_self_eq_zero (dXBi (F.coeff 1))
-
 private theorem quartic_shape {R : Type*} [CommRing R] [CharP R 2]
     (p : R[X]) (dg : p.natDegree≤4) (even : p.derivative=0) (middle : p.coeff 2=0) :
     p=C (p.coeff 0)+C (p.coeff 4)*X^4 := by
@@ -395,7 +355,6 @@ private theorem quartic_shape {R : Type*} [CommRing R] [CharP R 2]
   · interval_cases n <;> simp [first,third,middle,coeff_monomial]
   · simp [coeff_eq_zero_of_natDegree_lt (dg.trans_lt (by omega : 4< n)),coeff_monomial,coeff_C,
       show n≠0 by omega,show n≠4 by omega,show 4≠n by omega]
-
 private theorem shifted_quartic (x : K) (y : K[X]) (p : BiPoly (Polynomial K))
     (form : p=C (p.coeff 0)+C (p.coeff 4)*X^4) :
     ordinateHom x y p=
@@ -412,7 +371,6 @@ private theorem shifted_quartic (x : K) (y : K[X]) (p : BiPoly (Polynomial K))
         Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,
         Polynomial.coe_evalRingHom,add_comp,mul_comp,C_comp,pow_comp,X_comp,t,map_mul,map_pow,map_add]
       ring
-
 private theorem shifted_free_cubic (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
     (slope : F.natDegree=1) (inv : contactDeriv F=0)
     (deg : (F.coeff 1).natDegree≤4) (mid : (F.coeff 1).coeff 2=0) :
@@ -443,9 +401,6 @@ private theorem shifted_free_cubic (F : ContactPoly (Polynomial K)) (x : K) (y :
       ite_eq_right (by decide : (2:ℕ)≠4),zero_add]
   have e := (congrArg (fun p : K[X][X] => p.coeff 2) ds).trans (h _ _)
   simpa [coeff_derivative,CharTwo.two_eq_zero] using e
-
-/-- At an exceptional order-two node, the cubic coefficient of the free
-fibre also vanishes, leaving a nonzero tail of degree at most one. -/
 theorem exceptional_two_of_zero_middle {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤ H) (mid : (f.F.coeff 1).coeff 2=0) (i : I)
     (two : f.k i=2) (exception : exceptional f i) :
@@ -494,12 +449,10 @@ theorem exceptional_two_of_zero_middle {u₀ u₁ : I→ K} {q H : ℕ} (f : Mod
       fun a j l e => by simpa using (support a j l e).2.2⟩
   · change (localized x y f.fc).coeff 0=_
     rw [hp,eq,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6402HardFactor B6407NativeLabelAssembly
@@ -512,24 +465,20 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 noncomputable def finiteOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (marks : Bool := true) : Finset I :=
   if marks then Finset.univ.filter (fun i => f.k i=1 ∧ exceptional f i) else ∅
-
 theorem finiteOnes_spec {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q} {marks : Bool}
     {i : I} (hit : i∈finiteOnes f marks) : f.k i=1 ∧ exceptional f i := by
   unfold finiteOnes at hit
   split_ifs at hit
   · exact (Finset.mem_filter.mp hit).2
   · simp at hit
-
 theorem all_three_fits {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
     three f⊆Az := by
   intro i hi
   rw [←d.fitSet]
   exact d.forcedFits i (d.orders ▸ (Finset.mem_filter.mp hi).2)
-
 theorem charge_identity {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) :
     G_val f.WF f.k Az=(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1)) := by
@@ -544,7 +493,6 @@ theorem charge_identity {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
   push_cast
   have h3 := forced_a3 d cap
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
 end
 section
@@ -555,10 +503,8 @@ open scoped Classical
 set_option autoImplicit false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 noncomputable def regularOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
-
 theorem regular_one_count {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) :
     (regularOnes f).card=B6407GateOrdinary.count f.k 1-(B6407BetaMarked.finiteOnes f).card := by
   classical
@@ -571,14 +517,11 @@ theorem regular_one_count {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
   rw [e₀,e₁] at h
   change (B6407BetaMarked.finiteOnes f).card+(regularOnes f).card=B6407GateOrdinary.count f.k 1 at h
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6402HardFactor B6407NativeLabelAssembly
 open B6407LabelFibre (exceptional)
@@ -590,7 +533,6 @@ set_option autoImplicit false
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 structure Plan where
   m : ℕ
   s : ℕ
@@ -601,37 +543,26 @@ structure Plan where
   r : ℕ
   u : ℕ
   v : ℕ
-
 def Plan.base (p : Plan) : ℕ := p.m-p.b
-
 noncomputable def regularSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ ¬exceptional f i
-
 noncomputable def exceptionalSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ exceptional f i
-
 noncomputable def ex1 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=1 ∧ exceptional f i
-
 noncomputable def ex2 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
   Finset.univ.filter fun i => f.k i=2 ∧ exceptional f i
-
 noncomputable def missed {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if f.k i=1 then (if exceptional f i then p.u else p.r)
   else if f.k i=2 then (if exceptional f i then p.v else p.b) else 0
-
 noncomputable def primary {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
   p.base+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
-
 noncomputable def primaryTest {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
   primary p f i-(if f.k i=1 then p.s else 0)
-
 noncomputable def tailDegree {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if f.k i=1 then 4 else 1
-
 noncomputable def tailPower {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
   if f.k i=1 then 1 else 4
-
 theorem missed_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
     (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
   have possible : f.k i=1 ∨ f.k i=2 := by
@@ -641,7 +572,6 @@ theorem missed_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u�
   by_cases a : exceptional f i
   · exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
   · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
-
 private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
     (subset : B⊆A) (fit : 1481948≤ A.card) (base boost : ℕ) (pos : 0< base) (miss : J→ℕ) :
     2*(base*1481948+(∑ i,miss i)+boost*B.card)-1 <
@@ -665,12 +595,10 @@ private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
     _ = _ := by
       simp only [←Finset.mul_sum]
       ring
-
 private theorem sum_ite_card {J : Type} [Fintype J] [DecidableEq J] (s : Finset J) (c : ℕ) :
     (∑ i : J, if i ∈ s then c else 0) = c * s.card := by
   classical
   rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const, smul_eq_mul, mul_comm]
-
 theorem missed_sum_r0 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
     (cap : ∀ i,f.k i≤3) :
     (∑ i,missed p f i)=p.b*(regular f).card+p.u*(ex1 f).card+p.v*(ex2 f).card := by
@@ -697,7 +625,6 @@ theorem missed_sum_r0 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f 
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
     _ = p.b * (regular f).card + p.u * (ex1 f).card + p.v * (ex2 f).card := by
         rw [sum_ite_card, sum_ite_card, sum_ite_card]
-
 theorem primary_r0_eq {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (hb : p.boost=0)
     (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) (i : I) :
     primary p f i=p.base+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
@@ -716,18 +643,15 @@ theorem primary_r0_eq {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (hb
   · by_cases h2 : f.k i = 2
     · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, h2, e, Nat.add_assoc]
     · by_cases h3 : f.k i = 3 <;> simp [primary, missed, hr, hb, h1, h2, h3, Nat.add_assoc]
-
 private theorem order_at_zm (base s k r t e l : ℕ) (hk : k≤3)
     (eq : resultantOrder (base+r+t+e) k s≤ l+2*r) :
     (2*(base:ℤ))+2*t+(s:ℤ)*(2*(k:ℤ)-1)≤ l := by
   interval_cases k <;> simp [resultantOrder] at eq <;> omega
-
 private theorem sum_ite_inter_card {J : Type} [DecidableEq J] (A B : Finset J) (hBA : B ⊆ A) (c : ℤ) :
     (∑ i ∈ A, if i ∈ B then c else 0) = c * (B.card : ℤ) := by
   classical
   rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr hBA,
     Finset.sum_const, nsmul_eq_mul, mul_comm]
-
 theorem order_sum_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
     (hboost : p.boost=0) (hr : p.r=0)
     {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
@@ -749,14 +673,12 @@ theorem order_sum_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
     sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*(p.b:ℤ)),
     ← Finset.mul_sum] at h
   linarith only [h]
-
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 end
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 section
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402ExceptionalSupport
@@ -770,7 +692,6 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R] [Fintype B]
-
 theorem interpolate_with_exterior_rows6411 {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -895,8 +816,6 @@ theorem interpolate_with_exterior_rows6411 {w W WF s q T H J JB : ℕ}
       · exact (shifted_graded_native dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
     exact B6402ExceptionalInterpolation.detects (bf i) (a i) (L i) g (U',zread i z)
       hH (hd i) (hf i) (ha i) (hL i) gr e
-
-#print axioms interpolate_with_exterior_rows6411
 end
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -905,10 +824,8 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 variable {K : Type} [Field K] [CharP K 2]
 variable {w W s q T : ℕ}
-
 abbrev ExteriorTests (b J s cap deg : ℕ) :=
   Σ h : Fin b, Fin (J+3*s+4*h.val+1) × Fin (cap+1) × Fin deg
-
 noncomputable def nativeResMap6411 (F : ContactPoly (Polynomial K)) :
     Global K w W s q T →ₗ[K] BiPoly (Polynomial K) where
   toFun u := resultant F (source q T u) 1 s
@@ -918,14 +835,12 @@ noncomputable def nativeResMap6411 (F : ContactPoly (Polynomial K)) :
     rw [source_smul]
     simp only [resultant_deg1_char2,cC,coeff_C_mul,mul_assoc,←Finset.mul_sum]
     rw [Algebra.smul_def]; rfl
-
 noncomputable def exteriorTests6411 (F : ContactPoly (Polynomial K)) (rho : K[X]) (b J cap : ℕ) :
     Global K w W s q T →ₗ[K] (ExteriorTests b J s cap rho.natDegree → K) :=
   LinearMap.pi fun ⟨h,j,l,i⟩ =>
     (lcoeff K i.val).comp ((modByMonicHom rho).comp ((hasseDeriv (2*h.val)).comp
       (((lcoeff (Polynomial K) l.val).restrictScalars K).comp (Polynomial.Bivariate.swap.toLinearMap.comp
         (((lcoeff (Polynomial (Polynomial K)) j.val).restrictScalars K).comp (nativeResMap6411 F))))))
-
 theorem exteriorTests_dvd6411 (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm : rho.Monic)
     (b J cap : ℕ) (u : Global K w W s q T) (hu : exteriorTests6411 F rho b J cap u=0)
     {h j l : ℕ} (hh : h< b) (hj : j≤ J+3*s+4*h) (hl : l≤ cap) :
@@ -938,7 +853,6 @@ theorem exteriorTests_dvd6411 (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm 
   by_cases hi : i< rho.natDegree
   · exact congrFun hu ⟨⟨h,hh⟩,⟨j,Nat.lt_succ_of_le hj⟩,⟨l,by omega⟩,⟨i,hi⟩⟩
   · exact coeff_eq_zero_of_natDegree_lt ((natDegree_modByMonic_lt _ hm one).trans_le (by omega))
-
 theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
     (F : ContactPoly (Polynomial K)) (rho : K[X]) (hm : rho.Monic) (b J cap : ℕ)
     (u : Global K w W s q T) (hu : exteriorTests6411 F rho b J cap u=0)
@@ -947,11 +861,8 @@ theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
     (taylor x ((((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l)).map e)).coeff (2*h)=0 := by
   obtain ⟨v,hv⟩ := exteriorTests_dvd6411 F rho hm b J cap u hu hh hj hl
   rw [taylor_coeff,hasseDeriv_map,hv,Polynomial.map_mul,eval_mul,hx,zero_mul]
-
-#print axioms exteriorTests_root6411
 end
 section
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
@@ -961,10 +872,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R]
-
 theorem cleared_from_exterior6411 {w W WF s q T H J : ℕ}
     (hw : 1< w) (hs : 1≤ s)
     (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
@@ -1054,7 +963,6 @@ theorem cleared_from_exterior6411 {w W WF s q T H J : ℕ}
       · simp only [ite_eq_left h,ite_eq_left ((agree i).mp h),le_refl]
       · simp only [ite_eq_right h,ite_eq_right (fun e => h ((agree i).mpr e)),le_refl]
     exact drop z P (captures z hz P pd onF cop (by omega))
-
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback B6402ExceptionalSupport
 variable [Fintype E]
 private theorem exterior_generic_power6411 (n : ℕ) (h : n≤5) :
@@ -1065,7 +973,6 @@ private theorem exterior_generic_power6411 (n : ℕ) (h : n≤5) :
   change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
   rw [←map_pow,coeff_C_zero] at b
   exact b.mono (by simp) (by simpa using h) (by simp)
-
 theorem interpolate_cleared_exterior6411 {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I↪K) (y : I→ K[X]) (reg : R→ I) (ex : E→ I)
@@ -1125,8 +1032,6 @@ theorem interpolate_cleared_exterior6411 {w W WF s q T H J JB : ℕ}
       (shearRatio d) F (source q T u) s J slope gs cap.le capG
   exact cleared_from_exterior6411 hw hs x y reg ex regularSites depth k m b br be er cover mark
     fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v rho pn away (2*depthE) old wide (jetFactor u capG paid) proper bound primary rtests L exForm etests
-
-#print axioms interpolate_cleared_exterior6411
 end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 end

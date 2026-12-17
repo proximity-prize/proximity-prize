@@ -12,7 +12,9 @@ set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
-abbrev GrowsMove47 := GrowsMove49
+abbrev GrowsMove47 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ) :=
+  GrowsMove49 db dt back degR zDen degK degU degY nLow nOne nThree ∧
+  AlphaTerminalLog6430.Charge51 db dt back degR zDen degK degU degY nLow nOne nThree
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -61,7 +63,7 @@ theorem native_terminal_window_move47
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475595)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)

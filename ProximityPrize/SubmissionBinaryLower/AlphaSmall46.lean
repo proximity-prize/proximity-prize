@@ -3,9 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportB
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaSmallNative6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open AlphaTerminalLog6430 B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -13,7 +11,6 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -21,20 +18,14 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => algebraMap K L
 local notation "ext" => (extend jK)
-
 private theorem nz46 (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private noncomputable def supportSmall46 (u:G):Finset L:=
   (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-
 private theorem sum_extended46 (u:E) (un:u≠0) (sites:Finset L) (h:supportSmall46 (ext u)⊆sites):
     (∑ x∈sites,ord x (ext u))=spatialDegree u:=by
   rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
-/-- The extra triple credit comes from summing the signed losses, including
-the orders at zeroes of the shifted quotient. -/
 private theorem smallTriple46 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (hv:kind.threeCredit=1)
     (c:ℤ) (hc:0≤c) (cg:n.secondNumerator-4≤c):
@@ -96,7 +87,6 @@ private theorem smallTriple46 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     omega
   change w+4≤2*n.determinantRoot at hW
   omega
-
 theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -106,7 +96,7 @@ theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -150,9 +140,6 @@ theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
   rw [hz] at h ⊢
   dsimp only [nr]
   omega
-
-/-- Actual finite-pole bound in the three lower terminal power cases.
-All signed contributions are summed on a common complete support. -/
 theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -162,7 +149,7 @@ theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
     (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -207,8 +194,6 @@ theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
   have deg:=A.second_layer_degree_eq B
   change spatialDegree A.layer.next=2*spatialDegree f₂+_ at deg
   linarith only [sum,em,low,deg]
-
-/-- The form of the terminal bound used by the rational projection. -/
 theorem native_alpha_small_power_degree46 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -218,7 +203,7 @@ theorem native_alpha_small_power_degree46 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
     (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -242,6 +227,4 @@ theorem native_alpha_small_power_degree46 {D:KerD45Data} {s:KerD45Syzygy D}
   change 8*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
     (1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+spatialDegree u))+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤_
   linarith only [places]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-

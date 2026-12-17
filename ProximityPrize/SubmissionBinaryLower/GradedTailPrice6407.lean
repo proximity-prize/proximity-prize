@@ -1,27 +1,20 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailPrice
-
 open scoped BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
-
 abbrev m:ℕ:=9000
 abbrev s:ℕ:=1250
 abbrev W:ℕ:=13381670999
 abbrev d:ℕ:=12761
 abbrev seed (q:ℕ):ℕ:=350000000*q
-
 def cols (q:ℕ):ℕ:=
   ∑ j∈Finset.range (d+1),(W+1-1048575*j)*(seed q+1-q*j)
-
 def ordinary (q r:ℕ):ℕ:=
   ∑ j∈Finset.range r,(r-j)*(seed q+1-q*j)
-
 abbrev tailFee (q:ℕ):ℕ:=781875*(2*(seed q+1)+120*q*(d+1))
-
 private theorem affine_sum (n:ℕ) (A B C D:ℤ):
     6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
       6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D:=by
@@ -31,7 +24,6 @@ private theorem affine_sum (n:ℕ) (A B C D:ℤ):
     rw [Finset.sum_range_succ,mul_add,ih]
     push_cast
     ring
-
 theorem sum6 (n A B C D:ℕ) (hB: ∀ j< n,B*j≤ A) (hD: ∀ j< n,D*j≤ C):
     6*((∑ j∈Finset.range n,(A-B*j)*(C-D*j):ℕ):ℤ)=
       6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D:=by
@@ -43,7 +35,6 @@ theorem sum6 (n A B C D:ℕ) (hB: ∀ j< n,B*j≤ A) (hD: ∀ j< n,D*j≤ C):
     have jn:=Finset.mem_range.mp hj
     rw [Nat.cast_mul,Nat.cast_sub (hB j jn),Nat.cast_sub (hD j jn),Nat.cast_mul,Nat.cast_mul]
   rw [eq,affine_sum]
-
 theorem numeric (q:ℕ) (hq:q=1∨q=2):
     (cols q:ℤ)=(29887390579933477089000:ℤ)*q-85393582067925*(q-1) ∧
     (ordinary q m:ℤ)=14176453540506000*(q:ℤ)-40504500*(q-1) ∧
@@ -72,9 +63,6 @@ theorem numeric (q:ℕ) (hq:q=1∨q=2):
   generalize (ordinary q (m+s):ℤ)=r₁ at m₁ ⊢
   generalize (ordinary q (m+3*s):ℤ)=r₃ at m₃ ⊢
   rcases hq with rfl|rfl <;> norm_num [m,s,W,d,seed] at c m₀ m₁ m₃ ⊢ <;> omega
-
-/-- The exact finite-dimensional surplus for every selected profile with
-33,000 units of exceptional charge. -/
 theorem surplus (q E F:ℕ) (hq:q=1∨q=2) (_sites:E+F≤2097152) (charge:E+3*F=33000):
     (2097152-E-F)*ordinary q m+E*ordinary q (m+s)+F*ordinary q (m+3*s)+E*tailFee q< cols q:=by
   obtain ⟨c,a,b,f⟩:=numeric q hq
@@ -87,5 +75,4 @@ theorem surplus (q E F:ℕ) (hq:q=1∨q=2) (_sites:E+F≤2097152) (charge:E+3*F=
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub eN,Nat.cast_sub ef,Nat.cast_ofNat]
   rw [c,a,b,f]
   rcases hq with rfl|rfl <;> norm_num [tailFee,seed] <;> omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407GradedTailPrice

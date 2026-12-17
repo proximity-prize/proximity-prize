@@ -4,28 +4,21 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstDegrees6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6800
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_slope_spatial_cap {D:KerD45Data} (S:KerD45Syzygy D)
     (hn:(D.f1.map planeMap).eval (planeValue S)≠0):
     spatialDegree ((D.f1.map planeMap).eval (planeValue S))≤
@@ -79,7 +72,6 @@ theorem native_slope_spatial_cap {D:KerD45Data} (S:KerD45Syzygy D)
     simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,a,b,c,v]
   rw [form] at hn ⊢
   exact (three_term_degree p₁ p₂ p₃ hn).trans (by rw [max_self,max_self])
-
 theorem native_R_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -169,7 +161,6 @@ theorem native_R_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
   refine ⟨Rn,?_⟩
   change 524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree k+3*l
   omega
-
 theorem native_polar_degree_comparison {D:KerD45Data} (S:KerD45Syzygy D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -194,30 +185,23 @@ theorem native_polar_degree_comparison {D:KerD45Data} (S:KerD45Syzygy D)
   dsimp only [a,lam] at d
   rw [spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C] at d
   simpa only [Nat.cast_zero,Nat.cast_ofNat,zero_add,k,u] using d
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5800
-
 local notation (priority := high) "X" => Polynomial.X
-
 universe u
 variable {F:Type u} [Field F] [CharP F 2]
 local notation "EF" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] EF
-
 private theorem mapped_nonzero (a:F[X]) (h:a≠0):ι a≠0:=
   fun z=> h ((IsFractionRing.injective F[X] EF) (by simpa using z))
-
 private theorem low_degree (c:F[X]) (hc:c.natDegree=0):
     (X+c^2*X^2:F[X]).natDegree=1∨(X+c^2*X^2:F[X]).natDegree=2:=by
   by_cases z:c=0
@@ -227,14 +211,11 @@ private theorem low_degree (c:F[X]) (hc:c.natDegree=0):
     have d:(c^2*(X:F[X])^2).natDegree=2:=by
       rw [natDegree_mul (pow_ne_zero _ z) (pow_ne_zero _ X_ne_zero),natDegree_pow,natDegree_pow,hc,natDegree_X]
     rw [natDegree_add_eq_right_of_natDegree_lt (by rw [d,natDegree_X];decide),d]
-
 private theorem low_nonzero (c:F[X]) (hc:c.natDegree=0):(X+c^2*X^2:F[X])≠0:=by
   intro z
   have h:=low_degree c hc
   rw [z,natDegree_zero] at h
   omega
-
-/-- Distinct residues of degrees modulo four preclude cancellation. -/
 private theorem fourth_degree_separation (u v L:EF) (vn:v≠0) (Ln:L≠0)
     (ldeg:spatialDegree L=1∨spatialDegree L=2):
     u^4+L*v^4≠0 ∧
@@ -258,7 +239,6 @@ private theorem fourth_degree_separation (u v L:EF) (vn:v≠0) (Ln:L≠0)
   · obtain ⟨n,eq⟩:=spatialDegree_add_of_lt lv uu large
     rw [add_comm] at n eq
     exact ⟨n,by omega,Or.inr (by omega)⟩
-
 theorem alphaY_degree_lower (c n d:F[X]) (hc:c.natDegree=0) (dn:d≠0):
     4*max n.natDegree d.natDegree≤(alphaY c n d).natDegree:=by
   have e:=fourth_degree_separation (ι n) (ι d) (ι (X+c^2*X^2))
@@ -283,15 +263,11 @@ theorem alphaY_degree_lower (c n d:F[X]) (hc:c.natDegree=0) (dn:d≠0):
     exact_mod_cast a
   · rw [max_eq_left h]
     exact_mod_cast bd
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem second_layer_degree_eq (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
     spatialDegree A.layer.next=2*spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree:=by
@@ -300,7 +276,6 @@ theorem second_layer_degree_eq (A:NativeAlphaData s p q R T)
   rw [spatialDegree_mul (pow_ne_zero 2 B.next_ne) nn,spatialDegree_pow B.next_ne,
     spatialDegree_algebraMap] at eq
   omega
-
 theorem second_layer_degree_lower (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
     4*(max B.num.natDegree B.den.natDegree:ℤ)+2*spatialDegree B.next≤
@@ -310,14 +285,12 @@ theorem second_layer_degree_lower (A:NativeAlphaData s p q R T)
     exact_mod_cast b
   have eq:=A.second_layer_degree_eq B
   omega
-
 noncomputable def bound4 (D:KerD45Data) (s:KerD45Syzygy D):ℤ:=
   let t:=(D.W_F:ℤ)-5242874
   let a:=((D.gj 2).natDegree:ℤ)
   let h:=((D.gj 1).natDegree:ℤ)-2097152
   let e:=max 0 (spatialDegree (planeValue s)-wY)
   max (t-a-4) (max (4*e-4) (h-a+2*e-2))
-
 private theorem quartic_split_degree (A:NativeAlphaData s p q R T) (Tn:T≠0):
     let V:=R^4+planeMap Ndom*T^4
     V≠0∧4*spatialDegree T≤ spatialDegree V ∧
@@ -349,7 +322,6 @@ private theorem quartic_split_degree (A:NativeAlphaData s p q R T) (Tn:T≠0):
   have sep:=fourth_degree_separation u T (γ^4*planeMap L) Tn (mul_ne_zero (pow_ne_zero _ gn) Ln) ld
   rw [←split] at sep
   exact sep
-
 private theorem quartic_spatial_cap (V:E) (Vn:V≠0)
     (factored:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*V):
@@ -424,7 +396,6 @@ private theorem quartic_spatial_cap (V:E) (Vn:V≠0)
       omega
   · have q:=le_max_left (t-ad-4) (max (4*e-4) (h-ad+2*e-2))
     omega
-
 theorem quartic_infinity (A:NativeAlphaData s p q R T) (Tn:T≠0)
     (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
@@ -438,7 +409,6 @@ theorem quartic_infinity (A:NativeAlphaData s p q R T) (Tn:T≠0)
     ring
   have vc:=quartic_spatial_cap V vn factored
   exact ⟨tc.trans vc,uc.imp_right (fun b=> b.trans vc)⟩
-
 theorem second_phi_infinity (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Tn:T≠0) (phi:A.secondPhi B≠0)
@@ -489,8 +459,6 @@ theorem second_phi_infinity (A:NativeAlphaData s p q R T)
       omega
   rw [←eq] at b
   omega
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

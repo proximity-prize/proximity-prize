@@ -2,33 +2,24 @@ import ProximityPrize.SubmissionBinaryLower.Ultra1X42Arithmetic6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-
-/-! Fit-profile identities for the Large depths from the Astra 4
-round-three analysis, using the pinned definition of `G_val`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BUltra1X42
-
 open B6401Params (wY)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401FactorBound (G_val)
 open B6402ResidualGap (charge)
 open B6407MixedGradedShear (resultantOrder)
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 6500
-
 local notation "I" => BinaryIRSProfile.Index
-
 private theorem sum_indicator (k:I→ℕ) (Az:Finset I) (j:ℕ) (c:ℤ):
     (∑ i∈Az,if k i=j then c else 0)=((Az.filter fun i=> k i=j).card:ℤ)*c:=by
   rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul]
-
 private theorem third_filter (k:I→ℕ) (Az:Finset I) (forced: ∀ i,k i=3→i∈Az):
     Az.filter (fun i=> k i=3)=Finset.univ.filter (fun i=> k i=3):=by
   ext i
   simp only [Finset.mem_filter,Finset.mem_univ,true_and]
   exact ⟨And.right,fun h=> ⟨forced i h,h⟩⟩
-
 theorem gap_eq_charge (WF:ℕ) (k:I→ℕ) (Az:Finset I):
     G_val WF k Az=(WF:ℤ) - 1048574 - ∑ i∈Az,charge (k i):=by
   have hsum:(∑ i∈Az,charge (k i)) =
@@ -46,12 +37,10 @@ theorem gap_eq_charge (WF:ℕ) (k:I→ℕ) (Az:Finset I):
   unfold G_val
   rw [hsum,show ((wY - 1:ℕ):ℤ)=1048574 by decide]
   ring
-
-/-- The interpolation weight is strictly below the available primary load. -/
 theorem fit_load (WF:ℕ) (lo:5242874≤WF) (hi:WF < 5872020)
     (k:I→ℕ) (cap: ∀ i,k i≤3)
-    (Az:Finset I) (many:1478901≤Az.card) (forced: ∀ i,k i=3→i∈Az)
-    (gap:(43100 - (orderCount k 3:ℤ)/3)≤G_val WF k Az):
+    (Az:Finset I) (many:1478821≤Az.card) (forced: ∀ i,k i=3→i∈Az)
+    (gap:(41000 - (orderCount k 3:ℤ)/3)≤G_val WF k Az):
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i∈Az,2*depth (k i):=by
   have term (i:I):((2*depth (k i):ℕ):ℤ) =
       3264 - 204*charge (k i)+(if k i=3 then 1026 else 0):=by
@@ -66,7 +55,6 @@ theorem fit_load (WF:ℕ) (lo:5242874≤WF) (hi:WF < 5872020)
   have hW:=sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)
   rw [gap_eq_charge] at gap
   omega
-
 private theorem gap_le (WF:ℕ) (hi:WF < 5872020) (k:I→ℕ) (Az:Finset I):
     G_val WF k Az≤5872020 - 1048574+2097152:=by
   have h:=Finset.sum_le_sum (s:=Az) (fun i (_:i∈Az)=> show -1≤charge (k i) by
@@ -76,8 +64,6 @@ private theorem gap_le (WF:ℕ) (hi:WF < 5872020) (k:I→ℕ) (Az:Finset I):
   rw [Finset.card_univ,BinaryIRSProfile.card_index] at hc
   rw [gap_eq_charge]
   omega
-
-/-- Order surplus at the four Large depths, summed on an actual fit set. -/
 theorem fit_order (k:I→ℕ) (cap: ∀ i,k i≤3)
     (Az:Finset I) (forced: ∀ i,k i=3→i∈Az) (ord:I→ℕ)
     (hord: ∀ i,resultantOrder (depth (k i)) (k i) 406≤ord i):
@@ -94,25 +80,22 @@ theorem fit_order (k:I→ℕ) (cap: ∀ i,k i≤3)
     sum_indicator,third_filter k Az forced] at h
   rw [orderCount,mul_comm 3264 (Az.card:ℤ),mul_comm 1026]
   exact h
-
-theorem weight_cap (WF v W:ℕ) (hi:WF < 5872020) (hv:v≤63631)
+theorem weight_cap (WF v W:ℕ) (hi:WF < 5872020) (hv:v≤64840)
     (hW:W≤sourceWeight (WF - 5242874) v+406*(WF - (wY - 1))):
-    W≤5871220000:=by
+    W≤6000000000:=by
   change W≤sourceWeight (WF - 5242874) v+406*(WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
-
 theorem deficit (WF W:ℕ) (lo:5242874≤WF) (hi:WF < 5872020)
     (k:I→ℕ) (Az:Finset I) (ord:I→ℕ)
     (hW:W≤sourceWeight (WF - 5242874) (orderCount k 3)+406*(WF - (wY - 1)))
     (hord:3264*(Az.card:ℤ)+202*(∑ i∈Az,charge (k i))+1026*(orderCount k 3:ℤ) ≤
       ∑ i∈Az,(ord i:ℤ)):
-    (W:ℤ) - (∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ) - 1478901) ≤
-      1406753196:=by
+    (W:ℤ) - (∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ) - 1478821) ≤
+      1600000000:=by
   have hg:=gap_le WF hi k Az
   rw [gap_eq_charge] at hg
   have hWs:=sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)
   change W≤_+406*(WF - 1048574) at hW
   omega
-
 end ProximityPrize.SubmissionBinaryLower.BUltra1X42

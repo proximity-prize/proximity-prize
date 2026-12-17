@@ -4,13 +4,9 @@ import Mathlib.Algebra.Polynomial.Taylor
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module PrefixOneRootBasis6407
 section Merged_PrefixOneRootBasis6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -18,25 +14,20 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {R : Type*} [CommRing R] [IsDomain R]
-
 def ClusterCondition (π y : R) (s m : ℕ) (p : R[X]) : Prop :=
   C (π^m)∣p.comp (C y+C (π^s)*X)
-
 theorem clusters_add (π y : R) (s m : ℕ) {p q : R[X]}
     (hp : ClusterCondition π y s m p) (hq : ClusterCondition π y s m q) :
     ClusterCondition π y s m (p+q) := by
   unfold ClusterCondition at *
   rw [add_comp]
   exact dvd_add hp hq
-
 theorem clusters_product (π y : R) (s m n : ℕ) {p q : R[X]}
     (hp : ClusterCondition π y s m p) (hq : ClusterCondition π y s n q) :
     ClusterCondition π y s (m+n) (p*q) := by
   unfold ClusterCondition at *
   rw [mul_comp,pow_add,C_mul]
   exact mul_dvd_mul hp hq
-
-/-- A single node imposes just a diagonal power condition in its Taylor basis. -/
 theorem one_root_condition (π y : R) (pn : π≠0) (m : ℕ) (p : R[X]) :
     ClusterCondition π y 1 m p ↔ ∀ j,π^(m-j)∣(taylor y p).coeff j := by
   unfold ClusterCondition
@@ -58,10 +49,8 @@ theorem one_root_condition (π y : R) (pn : π≠0) (m : ℕ) (p : R[X]) :
     · rw [show m=j+(m-j) by omega,pow_add,mul_comm ((taylor y p).coeff j)]
       exact mul_dvd_mul dvd_rfl (h j)
     · exact dvd_mul_of_dvd_right (pow_dvd_pow _ (by omega : m≤ j)) _
-
 noncomputable def oneRootBasis (π y : R) (m D : ℕ) : Matrix (Fin D) (Fin D) R :=
   Matrix.of fun i j => π^(m-j.val)*(((X-C y)^j.val).coeff i.val)
-
 private theorem diagonal_sum (m D : ℕ) (mD : m≤ D) :
     (∑ j : Fin D,(m-j.val))=triangle m := by
   rw [Fin.sum_univ_eq_sum_range (fun j : ℕ => m-j)]
@@ -81,7 +70,6 @@ private theorem diagonal_sum (m D : ℕ) (mD : m≤ D) :
     have u := two_triangle m
     have v := two_triangle (m+1)
     nlinarith
-
 theorem oneRootBasis_det (π y : R) (m D : ℕ) (mD : m≤ D) :
     (oneRootBasis π y m D).det=π^(triangle m) := by
   have upper : (oneRootBasis π y m D).IsUpperTriangular := by
@@ -111,7 +99,6 @@ theorem oneRootBasis_det (π y : R) (m D : ℕ) (mD : m≤ D) :
       | @insert x s h ih => rw [Finset.prod_insert h,Finset.sum_insert h,ih,pow_add]
     exact gen _
   rw [powers,diagonal_sum m D mD]
-
 theorem oneRootBasis_span (π y : R) (pn : π≠0) (m D : ℕ)
     (p : R[X]) (degree : p.natDegree< D) (cap : ClusterCondition π y 1 m p) :
     ∃ v : Fin D→ R,∀ i : Fin D,p.coeff i.val=
@@ -136,52 +123,37 @@ theorem oneRootBasis_span (π y : R) (pn : π≠0) (m D : ℕ)
   rw [taylor_mul,taylor_C,taylor_X_pow,yy,coeff_C_mul,hv]
   simp only [oneRootBasis,Matrix.of_apply]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixOneRootBasis6407
-
--- merged module PrefixTreeAnnihilator6407
 section Merged_PrefixTreeAnnihilator6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- Finite Taylor trees of bounded height. Residues are represented by
-chosen lifts in the coefficient ring. -/
 def JetTree (R : Type*) : ℕ→ Type _
   | 0 => R × ℕ
   | h+1 => R × ℕ × List (JetTree R h)
-
 def JetTree.center : {h : ℕ}→ JetTree R h→ R
   | 0,node => node.1
   | _+1,node => node.1
-
 def JetTree.mass : {h : ℕ}→ JetTree R h→ℕ
   | 0,node => node.2
   | _+1,node => node.2.1
-
 def JetTree.consistent : {h : ℕ}→ JetTree R h→ Prop
   | 0,_ => True
   | _+1,node =>
       (node.2.2.map JetTree.mass).sum≤ node.2.1 ∧
         ∀ child∈node.2.2,JetTree.consistent child
-
 noncomputable def JetTree.satisfies (π : R) : {h : ℕ}→ JetTree R h→ R[X]→ Prop
   | 0,node,p => ClusterCondition π node.1 1 node.2 p
   | _+1,node,p =>
       ∃ q : R[X],p.comp (C node.1+C π*X)=C (π^node.2.1)*q ∧
         ∀ child∈node.2.2,JetTree.satisfies π child q
-
 theorem JetTree.mul_right (π : R) {h : ℕ} (node : JetTree R h) (p q : R[X])
     (hp : node.satisfies π p) : node.satisfies π (p*q) := by
   induction h generalizing p q with
@@ -201,7 +173,6 @@ theorem JetTree.mul_right (π : R) {h : ℕ} (node : JetTree R h) (p q : R[X])
     · rw [mul_comp,e,mul_assoc]
     · intro c hc
       exact ih c _ _ (child c hc)
-
 theorem JetTree.add (π : R) {h : ℕ} (node : JetTree R h) (p q : R[X])
     (hp : node.satisfies π p) (hq : node.satisfies π q) : node.satisfies π (p+q) := by
   induction h generalizing p q with
@@ -218,7 +189,6 @@ theorem JetTree.add (π : R) {h : ℕ} (node : JetTree R h) (p q : R[X])
     · rw [add_comp,ev,ew,mul_add]
     · intro c hc
       exact ih c _ _ (cv c hc) (cw c hc)
-
 theorem JetTree.remainder_iff (π : R) {h : ℕ} (node : JetTree R h) (T p : R[X])
     (hT : node.satisfies π T) :
     node.satisfies π (p %ₘ T) ↔ node.satisfies π p := by
@@ -232,27 +202,22 @@ theorem JetTree.remainder_iff (π : R) {h : ℕ} (node : JetTree R h) (T p : R[X
     apply JetTree.add π node _ _ hp
     rw [←mul_neg]
     exact JetTree.mul_right π node T _ hT
-
 noncomputable def linearProduct (roots : List R) : R[X] :=
   (roots.map fun x => X-C x).prod
-
 theorem linearProduct_append (a b : List R) :
     linearProduct (a++b)=linearProduct a*linearProduct b := by
   simp [linearProduct,List.map_append,List.prod_append]
-
 theorem linearProduct_monic (roots : List R) : (linearProduct roots).Monic := by
   induction roots with
   | nil => simp [linearProduct]
   | cons x xs ih =>
     exact (monic_X_sub_C x).mul ih
-
 theorem linearProduct_degree (roots : List R) : (linearProduct roots).natDegree=roots.length := by
   induction roots with
   | nil => simp [linearProduct]
   | cons x xs ih =>
     change ((X-C x)*linearProduct xs).natDegree=xs.length+1
     rw [natDegree_mul (X_sub_C_ne_zero _) (linearProduct_monic xs).ne_zero, natDegree_X_sub_C,ih,Nat.add_comm]
-
 theorem linearProduct_chart (π y : R) (roots : List R) :
     (linearProduct (roots.map fun x => y+π*x)).comp (C y+C π*X)=
       C (π^roots.length)*linearProduct roots := by
@@ -266,7 +231,6 @@ theorem linearProduct_chart (π y : R) (roots : List R) :
       ring
     rw [mul_comp,one,ih,pow_succ,map_mul]
     ring
-
 private theorem linearProduct_child_dvd {T : Type*} (roots : T→ List R) (children : List T) (c : T)
     (here : c∈children) : linearProduct (roots c)∣linearProduct (children.flatMap roots) := by
   induction children with
@@ -276,10 +240,6 @@ private theorem linearProduct_child_dvd {T : Type*} (roots : T→ List R) (child
     rcases List.mem_cons.mp here with rfl | stay
     · exact dvd_mul_right _ _
     · exact dvd_mul_of_dvd_right (ih stay) _
-
-/-- The consistent tree admits a monic polynomial of exactly its root mass
-satisfying all subtree constraints. The roots are realized by extending
-children's sections and padding with copies of the initial residue. -/
 theorem JetTree.monic_annihilator_chart (π : R) {h : ℕ} (T : JetTree R h)
     (good : T.consistent) :
     ∃ roots : List R,roots.length=T.mass ∧ T.satisfies π (linearProduct roots) ∧
@@ -338,25 +298,15 @@ theorem JetTree.monic_annihilator_chart (π : R) {h : ℕ} (T : JetTree R h)
       obtain ⟨p,e⟩ := d
       rw [e]
       exact JetTree.mul_right π c _ p (props c hc).2
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixTreeAnnihilator6407
-
--- merged module PrefixCRT6407
 section Merged_PrefixCRT6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
-
 variable {R I : Type*} [CommRing R] [IsDomain R] [Fintype I]
-
-/-- Recombine prescribed polynomial remainders with a single polynomial
-below the degree of the product of the monic moduli. -/
 theorem monic_crt (T r : I→ R[X]) (mono : ∀ i,(T i).Monic)
     (cop : Pairwise (fun i j => IsCoprime (T i) (T j)))
     (small : ∀ i,(r i).natDegree<(T i).natDegree)
@@ -411,9 +361,6 @@ theorem monic_crt (T r : I→ R[X]) (mono : ∀ i,(T i).Monic)
   have le := natDegree_le_of_dvd d nz
   have lt' := (natDegree_sub_le z p).trans_lt (max_lt hz.1 lt)
   exact (not_lt_of_ge le) lt'
-
-/-- Products of linear sections with pairwise distinct residue classes
-give coprime moduli in the local coefficient ring. -/
 theorem linearProduct_coprime (a b : List R)
     (units : ∀ x∈a,∀ y∈b,IsUnit (x-y)) :
     IsCoprime (linearProduct a) (linearProduct b) := by
@@ -431,39 +378,30 @@ theorem linearProduct_coprime (a b : List R)
     change IsCoprime ((X-C x)*linearProduct xs) (linearProduct b)
     exact (one x b (units x (by simp))).mul_left
       (ih (fun z hz => units z (by simp [hz])))
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixCRT6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
 section
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 5500
-
 variable {R I : Type*} [CommRing R] [IsDomain R]
-
 noncomputable def vecPoly {d : ℕ} (v : Fin d→ R) : R[X] :=
   ∑ j : Fin d,monomial j.val (v j)
-
 theorem vecPoly_zero (d : ℕ) : vecPoly (0 : Fin d→ R)=0 := by
   unfold vecPoly
   simp
-
 theorem vecPoly_lt {d : ℕ} (v : Fin d→ R) (pos : 0< d) :
     (vecPoly v).natDegree< d := by
   apply (show (vecPoly v).natDegree≤ d-1 from ?_).trans_lt (by omega)
   apply natDegree_sum_le_of_forall_le
   intro i _
   exact (natDegree_monomial_le _).trans (Nat.le_sub_one_of_lt i.isLt)
-
 private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→ R) (i : ℕ) :
     (vecPoly v*p).coeff i=
       ∑ j : Fin d,if j.val ≤ i then p.coeff (i-j.val)*v j else 0 := by
@@ -476,7 +414,6 @@ private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→ R) (i : ℕ
     conv_lhs => rw [←Nat.sub_add_cancel h]
     rw [coeff_monomial_mul,mul_comm]
   · rw [if_neg h,←C_mul_X_pow_eq_monomial,mul_assoc,coeff_C_mul,coeff_X_pow_mul',if_neg h,mul_zero]
-
 theorem sylvester_coeff (f g : R[X]) (d e : ℕ)
     (fd : f.natDegree≤ d) (gd : g.natDegree≤ e)
     (u : Fin d→ R) (v : Fin e→ R) (i : Fin (d+e)) :
@@ -509,7 +446,6 @@ theorem sylvester_coeff (f g : R[X]) (d e : ℕ)
       · rw [if_neg (fun h => within h.2),zero_mul]
         rw [coeff_eq_zero_of_natDegree_lt (by omega : f.natDegree < i.val-j.val),zero_mul]
     · rw [if_neg past,if_neg (fun h => past h.1),zero_mul]
-
 structure PolynomialBasisCertificate (π : R) (P : R[X]→ Prop) (d idx : ℕ) where
   matrix : Matrix (Fin d) (Fin d) R
   columns : ∀ j,P (vecPoly (fun i => matrix i j))
@@ -518,7 +454,6 @@ structure PolynomialBasisCertificate (π : R) (P : R[X]→ Prop) (d idx : ℕ) w
   unit : R
   unit_isUnit : IsUnit unit
   det_eq : matrix.det=π^idx*unit
-
 theorem budget_from_polynomial_bases (π : R) (pn : π≠0)
     (P Q : R[X]→ Prop) (pzero : P 0)
     (pq : ∀ a b : R[X],P a→ P b→ Q (a*b))
@@ -591,13 +526,10 @@ theorem budget_from_polynomial_bases (π : R) (pn : π≠0)
     ring
   exact lattice_budget_indices π pn (2*cost) gain (sylvester f g d e) B out.matrix D _ _
     (left.unit_isUnit.mul right.unit_isUnit) det out.det_eq eq
-
 end
 section
 local notation (priority := high) "X" => Polynomial.X
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
 theorem vecPoly_coeff {d : ℕ} (v : Fin d→ R) (i : Fin d) :
     (vecPoly v).coeff i.val=v i := by
   classical
@@ -609,7 +541,6 @@ theorem vecPoly_coeff {d : ℕ} (v : Fin d→ R) (i : Fin d) :
     have ne : i.val ≠ j.val := fun eq => not (Fin.ext eq.symm)
     simp [ne,Ne.symm ne]
   · simp
-
 theorem vecPoly_recover {d : ℕ} (p : R[X]) (lt : p.natDegree< d) :
     vecPoly (fun j : Fin d => p.coeff j.val)=p := by
   classical
@@ -624,9 +555,6 @@ theorem vecPoly_recover {d : ℕ} (p : R[X]) (lt : p.natDegree< d) :
     intro i _
     have ne : i.val≠j := by omega
     simp [coeff_monomial,Finsupp.single_apply,ne,Ne.symm ne]
-
-/-- Normalize the constraints below a single root of mass m.
-This identity gives a polynomial inverse for the normalized quotient. -/
 theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→ R) :
     (vecPoly ((oneRootBasis π y m m).mulVec v)).comp (C y+C π*X)=
       C (π^m)*vecPoly v := by
@@ -661,9 +589,6 @@ theorem oneRootBasis_substitution (π y : R) (m : ℕ) (v : Fin m→ R) :
     ←mul_assoc,←C_mul]
   congr 2
   rw [mul_right_comm,←pow_add,Nat.sub_add_cancel j.isLt.le]
-
-/-- Span coordinates are equivalent to membership in the child conditions
-after the normalized Taylor substitution. -/
 theorem oneRootBasis_transfer (π y : R) (pn : π≠0) (m : ℕ) (children : R[X]→ Prop)
     (p : R[X]) (degree : p.natDegree< m) :
     (∃ q : R[X],p.comp (C y+C π*X)=C (π^m)*q ∧ children q) ↔
@@ -688,12 +613,9 @@ theorem oneRootBasis_transfer (π y : R) (pn : π≠0) (m : ℕ) (children : R[X
     exact ⟨v,e,qeq ▸ child⟩
   · rintro ⟨v,rfl,child⟩
     exact ⟨vecPoly v,oneRootBasis_substitution π y m v,child⟩
-
 end
 section
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
 noncomputable def vecPolyLinear (d : ℕ) : (Fin d→ R) →ₗ[R] R[X] where
   toFun := vecPoly
   map_add' u v := by
@@ -705,22 +627,17 @@ noncomputable def vecPolyLinear (d : ℕ) : (Fin d→ R) →ₗ[R] R[X] where
     apply Finset.sum_congr rfl
     intro i _
     simp only [Pi.smul_apply,smul_eq_mul,smul_monomial,RingHom.id_apply]
-
-/-- Full-rank CRT coordinate change, with individual polynomial
-remainders in the output blocks. -/
 noncomputable def crtCoordinates {n : ℕ} (T : Fin n→ R[X]) :
     (Fin (∑ i,(T i).natDegree)→ R) →ₗ[R] (Fin (∑ i,(T i).natDegree)→ R) :=
   LinearMap.pi fun j =>
     let k := (finSigmaFinEquiv (n := fun i => (T i).natDegree)).symm j
     (lcoeff R k.2.val).comp ((modByMonicHom (T k.1)).comp (vecPolyLinear _))
-
 theorem crtCoordinates_apply {n : ℕ} (T : Fin n→ R[X])
     (v : Fin (∑ i,(T i).natDegree)→ R) (i : Fin n) (j : Fin (T i).natDegree) :
     crtCoordinates T v (finSigmaFinEquiv ⟨i,j⟩) = ((vecPoly v) %ₘ T i).coeff j.val := by
   change ((vecPoly v) %ₘ T ((finSigmaFinEquiv (n := fun i => (T i).natDegree)).symm
     (finSigmaFinEquiv ⟨i,j⟩)).1).coeff _ = _
   rw [Equiv.symm_apply_apply]
-
 theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→ R[X])
     (mon : ∀ i,(T i).Monic) (cop : Pairwise fun i j => IsCoprime (T i) (T j))
     (pos : ∀ i,0<(T i).natDegree) (np : 0< n) :
@@ -762,20 +679,14 @@ theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→ R[X])
     obtain ⟨⟨i,k⟩,rfl⟩ := (finSigmaFinEquiv (n := fun i => (T i).natDegree)).surjective j
     rw [crtCoordinates_apply,vecPoly_recover _ lt,prop.2]
     exact vecPoly_coeff _ k
-
 end
 section
 local notation (priority := high) "X" => Polynomial.X
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- The unconstrained directions above `deg T` are multiples of a monic
-annihilator T. The associated coordinate change has determinant one. -/
 noncomputable def monicExtensionMatrix (T : R[X]) (d e : ℕ) :
     Matrix (Fin (d+e)) (Fin (d+e)) R :=
   Matrix.of fun i j => if j.val< d then if j.val=i.val then 1 else 0
     else (T*X^(j.val-d)).coeff i.val
-
 theorem monicExtensionMatrix_det (T : R[X]) (mon : T.Monic)
     (d e : ℕ) (deg : T.natDegree=d) :
     (monicExtensionMatrix T d e).det=1 := by
@@ -801,7 +712,6 @@ theorem monicExtensionMatrix_det (T : R[X]) (mon : T.Monic)
       rw [←coeff_natDegree,degcol j h] at lc
       exact lc
   simp [diag]
-
 theorem monicExtension_decompose (T p : R[X]) (mon : T.Monic)
     (d e : ℕ) (deg : T.natDegree=d) (pd : p.natDegree< d+e) (dpos : 0< d) :
     ∃ r v : R[X], r.natDegree< d ∧ (v=0 ∨ v.natDegree< e) ∧ p=r+T*v := by
@@ -816,34 +726,24 @@ theorem monicExtension_decompose (T p : R[X]) (mon : T.Monic)
     · right
       rw [natDegree_divByMonic p mon,deg]
       omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
 section
 set_option Elab.async false
-
--- merged module PrefixCoordinateBasis6407
 section Merged_PrefixCoordinateBasis6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- A determinant certificate phrased in coordinates, to compose independent
-CRT blocks and the weighted Taylor-coordinate change. -/
 structure CoordinateBasis (π : R) {d : ℕ} (P : (Fin d→ R)→ Prop) (total : ℕ) where
   M : Matrix (Fin d) (Fin d) R
   image : ∀ v,P v ↔ ∃ u,M.mulVec u=v
   unit : R
   isUnit_unit : IsUnit unit
   determinant : M.det=π^total*unit
-
 noncomputable def CoordinateBasis.transport {π : R} {d total : ℕ}
     {P Q : (Fin d→ R)→ Prop} (old : CoordinateBasis π P total)
     (A : Matrix (Fin d) (Fin d) R) (a : ℕ) (u : R) (uu : IsUnit u)
@@ -864,7 +764,6 @@ noncomputable def CoordinateBasis.transport {π : R} {d total : ℕ}
   determinant := by
     rw [Matrix.det_mul,ad,old.determinant,pow_add]
     ring
-
 noncomputable def CoordinateBasis.root {π y : R} (pn : π≠0) {m total : ℕ} (pos : 0< m)
     (C₀ : R[X]→ Prop) (b : CoordinateBasis π (fun v : Fin m→ R => C₀ (vecPoly v)) total) :
     CoordinateBasis π
@@ -882,7 +781,6 @@ noncomputable def CoordinateBasis.root {π y : R} (pn : π≠0) {m total : ℕ} 
         ((congrArg (fun p : R[X] => p.coeff i.val) eq.symm).trans (vecPoly_coeff _ i))
     · rintro ⟨k,cond,rfl⟩
       exact ⟨k,rfl,cond⟩
-
 private theorem sigmaBlock_det {n : ℕ} {d : Fin n→ℕ}
     (M : ∀ i,Matrix (Fin (d i)) (Fin (d i)) R) :
     (Matrix.blockDiagonal' M).det=∏ i,(M i).det := by
@@ -899,7 +797,6 @@ private theorem sigmaBlock_det {n : ℕ} {d : Fin n→ℕ}
   congr 1
   ext a b
   exact Matrix.blockDiagonal'_apply_eq M i a b
-
 private theorem sigmaBlock_vec {n : ℕ} {d : Fin n→ℕ}
     (M : ∀ i,Matrix (Fin (d i)) (Fin (d i)) R)
     (v : ((i : Fin n) × Fin (d i))→ R) (i : Fin n) (j : Fin (d i)) :
@@ -915,7 +812,6 @@ private theorem sigmaBlock_vec {n : ℕ} {d : Fin n→ℕ}
     change Matrix.blockDiagonal' M ⟨i,j⟩ ⟨k,l⟩ * v ⟨k,l⟩=0
     rw [Matrix.blockDiagonal'_apply_ne _ _ _ (Ne.symm ne),zero_mul]
   · simp
-
 noncomputable def CoordinateBasis.blocks {π : R} {n : ℕ} {d : Fin n→ℕ}
     {P : ∀ i, (Fin (d i)→ R)→ Prop} {num : Fin n→ℕ}
     (b : ∀ i,CoordinateBasis π (P i) (num i)) :
@@ -963,7 +859,6 @@ noncomputable def CoordinateBasis.blocks {π : R} {n : ℕ} {d : Fin n→ℕ}
   · exact IsUnit.prod_univ_iff.mpr fun i => (b i).isUnit_unit
   · rw [Matrix.det_reindex_self,sigmaBlock_det]
     simp only [CoordinateBasis.determinant,Finset.prod_mul_distrib,Finset.prod_pow_eq_pow_sum]
-
 noncomputable def CoordinateBasis.crt {π : R} {n : ℕ}
     (T : Fin n→ R[X]) (mon : ∀ i,(T i).Monic) (cop : Pairwise fun i j => IsCoprime (T i) (T j))
     (pos : ∀ i,0<(T i).natDegree) (np : 0< n)
@@ -1002,23 +897,15 @@ noncomputable def CoordinateBasis.crt {π : R} {n : ℕ}
         rw [mv] at h
         rwa [←h,e.apply_symm_apply])
   simpa only [zero_add] using h
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixCoordinateBasis6407
-
--- merged module PrefixExtensionBasis6407
 section Merged_PrefixExtensionBasis6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
-
 variable {R : Type*} [CommRing R] [IsDomain R]
-
 private theorem monicExtension_coeff (T : R[X]) (d e : ℕ)
     (u : Fin d→ R) (v : Fin e→ R) (i : Fin (d+e)) :
     ((monicExtensionMatrix T d e).mulVec (fun j => j.addCases u v)) i
@@ -1043,7 +930,6 @@ private theorem monicExtension_coeff (T : R[X]) (d e : ℕ)
     rw [←C_mul_X_pow_eq_monomial]
     have eq : T*(C (v j)*Polynomial.X^j.val)=C (v j)*(T*Polynomial.X^j.val) := by ring
     rw [eq,coeff_C_mul,mul_comm]
-
 private theorem monicExtension_vec (T : R[X]) (d e : ℕ)
     (mon : T.Monic) (deg : T.natDegree=d) (pos : 0< d)
     (u : Fin d→ R) (v : Fin e→ R) :
@@ -1064,7 +950,6 @@ private theorem monicExtension_vec (T : R[X]) (d e : ℕ)
   congr 1
   funext i
   exact monicExtension_coeff T d e u v i
-
 noncomputable def CoordinateBasis.extend {π : R} {d total : ℕ}
     (T : R[X]) (mono : T.Monic) (deg : T.natDegree=d) (pos : 0< d) (e : ℕ)
     (P : R[X]→ Prop) (b : CoordinateBasis π (fun v : Fin d→ R => P (vecPoly v)) total)
@@ -1131,48 +1016,36 @@ noncomputable def CoordinateBasis.extend {π : R} {d total : ℕ}
       rw [bx,monicExtension_vec T d e mono deg pos,stable]
       exact (b.image _).mpr ⟨u,rfl⟩
   · rw [Matrix.det_mul,monicExtensionMatrix_det T mono d e deg,one_mul,detB]
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixExtensionBasis6407
-
--- merged module PrefixForestBasis6407
 section Merged_PrefixForestBasis6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
-
 variable {R k : Type*} [CommRing R] [IsDomain R] [Field k]
-
 def JetTree.cost : {h : ℕ}→ JetTree R h→ℕ
   | 0,node => triangle node.2
   | _+1,node => triangle node.2.1+(node.2.2.map JetTree.cost).sum
-
 def JetTree.admissible (red : R→+*k) : {h : ℕ}→ JetTree R h→ Prop
   | 0,node => 0< node.2
   | _+1,node =>
     0< node.2.1 ∧ (node.2.2.map JetTree.mass).sum≤ node.2.1 ∧
       node.2.2.Pairwise (fun a b => red a.center≠red b.center) ∧
       ∀ child∈node.2.2,JetTree.admissible red child
-
 theorem JetTree.admissible_mass (red : R→+*k) {h : ℕ} {T : JetTree R h}
     (good : T.admissible red) : 0< T.mass := by
   cases h with
   | zero => exact good
   | succ _ => exact good.1
-
 theorem JetTree.admissible_consistent (red : R→+*k) {h : ℕ} {T : JetTree R h}
     (good : T.admissible red) : T.consistent := by
   induction h with
   | zero => trivial
   | succ h ih =>
     exact ⟨good.2.1,fun c hc => ih (good.2.2.2 c hc)⟩
-
 noncomputable def CoordinateBasis.free (π : R) (d : ℕ) :
     CoordinateBasis π (fun _ : Fin d→ R => True) 0 where
   M := 1
@@ -1180,7 +1053,6 @@ noncomputable def CoordinateBasis.free (π : R) (d : ℕ) :
   unit := 1
   isUnit_unit := isUnit_one
   determinant := by simp
-
 private theorem JetTree.add_mul_iff (π : R) {h : ℕ} (node : JetTree R h)
     {T p q : R[X]} (ht : node.satisfies π T) :
     node.satisfies π (p+T*q)↔node.satisfies π p := by
@@ -1190,14 +1062,12 @@ private theorem JetTree.add_mul_iff (π : R) {h : ℕ} (node : JetTree R h)
     simpa only [mul_neg,add_neg_cancel_right] using e
   · intro h
     exact JetTree.add π node _ _ h (JetTree.mul_right π node _ _ ht)
-
 private noncomputable def CoordinateBasis.resize {π : R} {d e idx : ℕ}
     (P : R[X]→ Prop) (eq : d=e)
     (b : CoordinateBasis π (fun v : Fin d→ R => P (vecPoly v)) idx) :
     CoordinateBasis π (fun v : Fin e→ R => P (vecPoly v)) idx := by
   subst e
   exact b
-
 private noncomputable def forest_of_basis (π : R) (red : R→+*k) (redπ : red π=0)
     (units : ∀ x,red x≠0→ IsUnit x) {h n : ℕ} (F : Fin n→ JetTree R h)
     (good : ∀ i,(F i).admissible red)
@@ -1264,7 +1134,6 @@ private noncomputable def forest_of_basis (π : R) (red : R→+*k) (redπ : red 
   · have eq : n=0 := by omega
     subst n
     simpa using CoordinateBasis.free π D
-
 noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : red π=0)
     (units : ∀ x,red x≠0→ IsUnit x) {h n : ℕ} (F : Fin n→ JetTree R h)
     (good : ∀ i,(F i).admissible red)
@@ -1333,43 +1202,30 @@ noncomputable def forestBasis (π : R) (pn : π≠0) (red : R→+*k) (redπ : re
     change b.M.det=π^(triangle m+(kids.map JetTree.cost).sum)*b.unit
     rw [←sum_eq]
     exact b.determinant
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixForestBasis6407
-
--- merged module PrefixForestResultant6407
 section Merged_PrefixForestResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
-
 variable {R k : Type*} [CommRing R] [IsDomain R] [Field k]
-
 def JetTree.squareMass : {h : ℕ}→ JetTree R h→ℕ
   | 0,t => t.2^2
   | _+1,t => t.2.1^2+(t.2.2.map JetTree.squareMass).sum
-
 def JetTree.double : {h : ℕ}→ JetTree R h→ JetTree R h
   | 0,t => (t.1,2*t.2)
   | _+1,t => (t.1,2*t.2.1,t.2.2.map JetTree.double)
-
 @[simp] theorem JetTree.double_center {h : ℕ} (t : JetTree R h) :
     t.double.center=t.center := by cases h <;> rfl
-
 @[simp] theorem JetTree.double_mass {h : ℕ} (t : JetTree R h) :
     t.double.mass=2*t.mass := by cases h <;> rfl
-
 private theorem triangle_double (m : ℕ) : triangle (2*m)=2*triangle m+m^2 := by
   have a := two_triangle m
   have b := two_triangle (2*m)
   nlinarith
-
 theorem JetTree.double_cost {h : ℕ} (t : JetTree R h) :
     t.double.cost=2*t.cost+t.squareMass := by
   induction h with
@@ -1387,7 +1243,6 @@ theorem JetTree.double_cost {h : ℕ} (t : JetTree R h) :
     | cons s k step =>
       simp only [List.map_cons,List.sum_cons,Function.comp_apply,ih]
       omega
-
 theorem JetTree.double_admissible (red : R→+*k) {h : ℕ} (t : JetTree R h)
     (ad : t.admissible red) : t.double.admissible red := by
   induction h with
@@ -1414,14 +1269,12 @@ theorem JetTree.double_admissible (red : R→+*k) {h : ℕ} (t : JetTree R h)
     · intro c hc
       obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hc
       exact ih s (ad.2.2.2 _ hs)
-
 theorem JetTree.satisfies_zero (π : R) {h : ℕ} (t : JetTree R h) :
     t.satisfies π 0 := by
   induction h with
   | zero => simp [JetTree.satisfies,ClusterCondition]
   | succ h ih =>
     exact ⟨0,by simp,fun c _ => ih c⟩
-
 theorem JetTree.satisfies_double_product (π : R) {h : ℕ} (t : JetTree R h) (p q : R[X])
     (hp : t.satisfies π p) (hq : t.satisfies π q) : t.double.satisfies π (p*q) := by
   induction h generalizing p q with
@@ -1439,7 +1292,6 @@ theorem JetTree.satisfies_double_product (π : R) {h : ℕ} (t : JetTree R h) (p
     · intro c hc
       obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hc
       exact ih s _ _ (hu s hs) (hv s hs)
-
 noncomputable def CoordinateBasis.polynomial {π : R} {n idx : ℕ}
     (P : R[X]→ Prop) (B : CoordinateBasis π (fun v : Fin n→ R => P (vecPoly v)) idx) :
     PolynomialBasisCertificate π P n idx where
@@ -1454,9 +1306,6 @@ noncomputable def CoordinateBasis.polynomial {π : R} {n idx : ℕ}
   unit := B.unit
   unit_isUnit := B.isUnit_unit
   det_eq := B.determinant
-
-/-- The resultant spends the sum of squared weights of every finite
-admissible forest whose constraints are obeyed by both inputs. -/
 theorem forest_resultant_budget (π : R) (pn : π≠0)
     (red : R→+*k) (redπ : red π=0) (units : ∀ x,red x≠0→ IsUnit x)
     {h n : ℕ} (F : Fin n→ JetTree R h)
@@ -1485,8 +1334,6 @@ theorem forest_resultant_budget (π : R) (pn : π≠0)
     (fun a b ha hb i => JetTree.satisfies_double_product _ _ a b (ha i) (hb i))
     (fun a b ha hb i => JetTree.add _ _ a b (ha i) (hb i)) f g d e dp ep fd gd hf hg _ _ b₁ b₂
   rwa [←sum₂]
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 end Merged_PrefixForestResultant6407
 end

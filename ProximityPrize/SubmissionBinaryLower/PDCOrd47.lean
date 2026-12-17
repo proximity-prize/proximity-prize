@@ -8,18 +8,15 @@ noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F)
 omit [CharP F 2]
-
 theorem unscale47 {A x y:F} {m k:ℤ} {i:ℕ} (a:A≠0)
     (h:p.lb (A^i*x/y) m) (cost:k≤ m-i*p.ord A):p.lb (x/y) k:=by
   have g:(A^i*x/y)/A^i=x/y:=by field_simp
   have r:=h.div (pow_ne_zero i a)
   rw [g,p.pow a] at r
   exact r.weaken cost
-
 theorem unscaleOne47 {A x y:F} {m k:ℤ} (a:A≠0)
     (h:p.lb (A*x/y) m) (cost:k≤ m-p.ord A):p.lb (x/y) k:=
   unscale47 p a (i:=1) (m:=m) (by rwa [pow_one]) (by omega)
-
 theorem directOrd47 {A u P Q R S T U V:F} {x y z a b c e f g h w:ℤ}
     (hu:u≠0) (p1:p.lb P x) (q:p.lb Q y) (r:p.lb R z)
     (s:p.lb S a) (t:p.lb T b) (u6:p.lb U c) (u7:p.lb V e)
@@ -42,12 +39,10 @@ theorem directOrd47 {A u P Q R S T U V:F} {x y z a b c e f g h w:ℤ}
     exact (al.mul (m.mul (fb.power 3 (by decide)))).weaken (by omega)
   · have m:=((t.mul u7).weaken (m:=w-24*p.ord A-3*f) (by omega)).add ((u6.power 2 (by decide)).weaken (by omega))
     exact (al.mul (m.mul (fc.power 3 (by decide)))).weaken (by omega)
-
 theorem invLower47 {u:F} (un:u≠0) {q:ℤ} (c:q≤ -p.ord u):p.lb u⁻¹ q:=by
   rw [←one_div]
   have h:p.lb (1:F) 0:=Or.inr (one_zero p).ge
   exact (h.div un).weaken (by omega)
-
 variable (s:Coeff F) (u A:F)
 theorem globalOrd47 (hu:u≠0) (an:A≠0)
     {P d:ℤ} (a: -P≤ p.ord A) (uo:p.ord u≤0) (de:d≤0)
@@ -72,7 +67,6 @@ theorem globalOrd47 (hu:u≠0) (an:A≠0)
     ((invLower47 p hu (q:= -k) (by omega)).add x)
   unfold k
   omega
-
 theorem multipleOrd47 (hu:u≠0) (an:A≠0)
     {m d:ℤ} (a:m-1≤ p.ord A) (hm:2≤ m) (uo:p.ord u≤ m)
     (h1:p.lb (t1 s u A) (-1)) (h2:p.lb (t2 s u A) (d-1)) (h3:p.lb (t3 s u A) (d-2))

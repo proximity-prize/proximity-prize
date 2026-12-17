@@ -2,37 +2,29 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative64
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6600
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem rationalOdd_spatial_cap (v:E) (on:rationalOdd v≠0):
     2*spatialDegree (rationalOdd v)+1≤ spatialDegree v:=by
   have c:=rational_derivative_spatial_degree_le v (pow_ne_zero 2 on)
   change spatialDegree ((rationalOdd v)^2)≤_ at c
   rw [spatialDegree_pow on] at c
   omega
-
 private theorem even_spatial_cap (v:E) (on:rationalOdd v≠0) (en:rationalEven v≠0)
     (vn:v≠0):2*spatialDegree (rationalEven v)≤ spatialDegree v:=by
   let X₀:=planeMap (X:K[X])
@@ -48,11 +40,8 @@ private theorem even_spatial_cap (v:E) (on:rationalOdd v≠0) (en:rationalEven v
   have q:1+2*spatialDegree (rationalOdd v)≤ spatialDegree v:=by omega
   rw [max_eq_left q] at f
   exact f
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem first_cross_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (Pn:A.P≠0):
     2*spatialDegree A.P≤((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-2097152-
       spatialDegree A.layer.next-1:=by
@@ -79,7 +68,6 @@ theorem first_cross_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (Pn:A.P
   rw [fdeg] at d
   change 2*spatialDegree (rationalOdd (A.layer.next*planeMap A.Y))≤_
   omega
-
 theorem discriminant_degree_cap (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0):
     4*spatialDegree A.discriminant≤ spatialDegree A.layer.next+
       2*spatialDegree (rationalOdd A.layer.next):=by
@@ -133,11 +121,10 @@ theorem discriminant_degree_cap (A:NativeAlphaData s p q R T) (Cn:A.discriminant
   rw [←same,spatialDegree_pow Cn] at compare
   change 4*spatialDegree A.discriminant≤ spatialDegree f+2*spatialDegree U
   omega
-
 theorem first_plane_degree_cap (A:NativeAlphaData s p q R T)
     (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (On:rationalOdd (nativeBetaCoefficient D)≠0):
     let dp:=spatialDegree A.P
     let dy:ℤ:=A.layer.den.natDegree
@@ -229,7 +216,5 @@ theorem first_plane_degree_cap (A:NativeAlphaData s p q R T)
       2*((((D.gj 1).natDegree:ℤ)-2097152)+((D.W_F:ℤ)-5242874)-
           spatialDegree (rationalOdd (nativeBetaCoefficient D)))-max 0 (spatialDegree v-wY)-7
     omega
-
 end NativeAlphaData
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validQ50P32Mid:ValidP50 32 pSpec45 ⟨3185,9276,0,7482,12350,2164,984,0,0,0,0,62049,0,18759,121⟩ 1368:=by
   constructor
@@ -18,7 +17,6 @@ theorem Point39.validQ50P32Mid:ValidP50 32 pSpec45 ⟨3185,9276,0,7482,12350,216
     norm_num [Range43] at range
     unfold Point39.ZeroP45 at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -380,7 +378,6 @@ theorem Point39.validQ50P32Mid:ValidP50 32 pSpec45 ⟨3185,9276,0,7482,12350,216
           by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
         unfold s y at cut
         linarith
-
 end
 section
 theorem Point39.validQ50P32Big:ValidP50 32 pSpec45 ⟨10174,14541,4232,9499,24700,4371,556,0,0,0,29175,34638,0,0,243⟩ 213:=by
@@ -391,7 +388,6 @@ theorem Point39.validQ50P32Big:ValidP50 32 pSpec45 ⟨10174,14541,4232,9499,2470
     norm_num [Range43] at range
     unfold Point39.ZeroP45 at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -753,7 +749,6 @@ theorem Point39.validQ50P32Big:ValidP50 32 pSpec45 ⟨10174,14541,4232,9499,2470
           by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
         unfold s y at cut
         linarith
-
 end
 section
 theorem Point39.validQ50P64Mid:ValidP50 64 pSpec45 ⟨3168,9293,0,7359,12350,2344,877,0,0,0,0,40427,0,21588,131⟩ 866:=by
@@ -764,7 +759,6 @@ theorem Point39.validQ50P64Mid:ValidP50 64 pSpec45 ⟨3168,9293,0,7359,12350,234
     norm_num [Range43] at range
     unfold Point39.ZeroP45 at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1126,7 +1120,6 @@ theorem Point39.validQ50P64Mid:ValidP50 64 pSpec45 ⟨3168,9293,0,7359,12350,234
           by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
         unfold s y at cut
         linarith
-
 end
 section
 theorem Point39.validQ50P64Big:ValidP50 64 pSpec45 ⟨9138,15593,2036,12024,24700,4549,1115,0,0,0,0,43640,0,0,253⟩ 755:=by
@@ -1137,7 +1130,6 @@ theorem Point39.validQ50P64Big:ValidP50 64 pSpec45 ⟨9138,15593,2036,12024,2470
     norm_num [Range43] at range
     unfold Point39.ZeroP45 at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1499,7 +1491,6 @@ theorem Point39.validQ50P64Big:ValidP50 64 pSpec45 ⟨9138,15593,2036,12024,2470
           by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
         unfold s y at cut
         linarith
-
 end
 section
 theorem Point39.validQ50P128Mid:ValidP50 128 pSpec45 ⟨17163,32348,3521,25237,19927,9001,2573,0,0,0,29472,90067,0,0,501⟩ 1613:=by
@@ -1510,7 +1501,6 @@ theorem Point39.validQ50P128Mid:ValidP50 128 pSpec45 ⟨17163,32348,3521,25237,1
     norm_num [Range43] at range
     unfold Point39.ZeroP45 at cost
     clear hsp
-
     have zlo:128≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1876,7 +1866,6 @@ theorem Point39.validQ50P128Mid:ValidP50 128 pSpec45 ⟨17163,32348,3521,25237,1
           by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
         unfold s y at cut
         linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

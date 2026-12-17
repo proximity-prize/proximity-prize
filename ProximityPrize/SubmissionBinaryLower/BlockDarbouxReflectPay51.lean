@@ -645,7 +645,7 @@ def earns44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
      (r B:K[X]) (dL:Hasse EL) (y:E) (w D z δ S T:ℕ):=
    ∃ c A F C G:ℕ,B.natDegree+c=D ∧
      P.provided h f r dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
-     S+5*δ+z+2≤A+C+32*c∧F+G≤ T
+     S+5*δ+z+2≤A+C+49*c∧F+G≤ T
 
 def work44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
      (r m:K[X]) (dL:Hasse EL) (q:Layout) (w H z δ:ℕ) (u:q.space L):=
@@ -690,6 +690,55 @@ theorem pay44 (P:Planting L I J) (R:Rack L) {k j S T:ℕ} (kp:0< k) (jp:0< j)
    · intro x hx;simpa only [Bill.scale,zero_mul,Nat.sub_zero] using (e x hx).1
    · intro x hx;simpa only [Bill.scale,one_mul] using (e x hx).2.1
    · exact fun x hx=>(e x hx).2.2
+include N NL a v in
+theorem payPole44 (P:Planting L I J) (R:Rack L) {k j S T:ℕ} (kp:0< k) (jp:0< j)
+    (t:K[X]) (g:ℕ) (tn:t≠0) (tb:t∣B)
+   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
+    (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
+    (dy:equiv44 h f y dL) (st:2*T≤ S)
+    (p₀:2*q.L+12*q.D<2*(S+g*t.natDegree))
+    (p₁:2*q.L+12*q.D<2*(k+(S+g*t.natDegree-T))+q.W+3*q.D)
+    (p₂:2*q.L+12*q.D<2*(j+(S+g*t.natDegree-2*T))+2*(q.W+3*q.D))
+    (ok:earns44 P R h f h' f' (r*t) B dL y w q.D z δ S T)
+    (U:Submodule L (q.space L)) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u)
+    (cols:∀u∈U,q.poleColumns (μ t) g u):
+    let F:=q.family h f r m
+    let z:=value51 h f d y
+    let V:=q.projSub (K:=K) U
+    (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
+        paid j (fun a:V=>F.two y z a.val):=by
+   obtain ⟨c,X₀,Y₀,X₁,Y₁,bd,⟨B',fee,sc⟩,up,lower,cap⟩:=ok
+   obtain ⟨A₀,n₀,c₀,d₀,v₀⟩:=B'.realize fee 0
+   obtain ⟨A₁,n₁,c₁,d₁,v₁⟩:=B'.realize fee 1
+   obtain ⟨A₂,n₂,c₂,d₂,v₂⟩:=B'.realize fee 2
+   have gn:=pow_ne_zero g tn
+   refine clipTallConstraints N NL a v kp jp md rn bn rd bd dy
+        (mul_ne_zero n₁ gn) (mul_ne_zero n₂ gn) (T₀:=A₀*t^g)
+        (S:=X₁) (T:=Y₁) ?_ ?_ ?_ U ?_ (fun u hu=>(all u hu).2 _ _ _ up)
+   · rw [natDegree_mul n₀ gn,natDegree_pow]
+     norm_num [tilt44,cut44];omega
+   · rw [natDegree_mul n₁ gn,natDegree_pow]
+     norm_num [tilt44,cut44];omega
+   · rw [natDegree_mul n₂ gn,natDegree_pow]
+     norm_num [tilt44,cut44];omega
+   intro u hu
+   obtain ⟨tl⟩:=tt.extend51 N NL
+   have p:=Layout.poleConstraints tl (map_dvd μ tb) u (cols u hu)
+   have finite:q.impact (h.map μ) (f.map μ) (μ r) (μ m) (μ A₀) (μ A₁) (μ A₂)
+       (σ y) (value51 (h.map μ) (f.map μ) dL (σ y)) u:=by
+     have e (x:L) (hx:x∈B'.sites):=P.yield51 NL q (μ r) (μ m) (h.map μ) (f.map μ)
+          x u (all _ hu).1 (σ y) _ _ (sc x hx)
+     refine ⟨v₀ _ ?_,v₁ _ ?_,v₂ _ ?_⟩
+     · intro x hx;simpa only [Bill.scale,zero_mul,Nat.sub_zero] using (e x hx).1
+     · intro x hx;simpa only [Bill.scale,one_mul] using (e x hx).2.1
+     · exact fun x hx=>(e x hx).2.2
+   have c:=Layout.constrain tl (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
+     (Polynomial.map_ne_zero n₂) (c₀.of_mul_right_left.map μ)
+     (c₁.of_mul_right_left.map μ) (c₂.of_mul_right_left.map μ) u finite
+   simp only [map_mul,map_pow]
+   exact ⟨c.1.combineFactors p.1 (Polynomial.map_ne_zero rn) (c₀.of_mul_right_right.map μ).pow_right,
+       c.2.1.combineFactors p.2.1 (Polynomial.map_ne_zero rn) (c₁.of_mul_right_right.map μ).pow_right,
+       c.2.2.combineFactors p.2.2 (Polynomial.map_ne_zero rn) (c₂.of_mul_right_right.map μ).pow_right⟩
 #print axioms pay44
 
 end Mirror51

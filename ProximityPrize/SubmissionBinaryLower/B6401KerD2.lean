@@ -2,47 +2,17 @@ import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.FieldTheory.SplittingField.Construction
 import Mathlib.Tactic
-
 set_option Elab.async false
 set_option maxHeartbeats 4000000
-
-/-!
-# Characteristic-2 `ker(D)` Resultant Identities, `deg_R = 2` Local Orders, and Univariate/Bivariate Sum Bounds
-
-Provides the algebraic engine behind Tables 1, 2, and 3:
-1. `resultant_expand2` & `resultant_expand2_even`: exact char-2 identity
-   `Res_Y^{(df, 2*dg2)}(Pe(Y^2) + Y * Po(Y^2), G(Y^2)) = Res_V^{(df, dg2)}(Pe(V)^2 + V * Po(V)^2, G(V))`
-   and its even specialization `Res_Y^{(2*df2, 2*dg2)}(Pe(Y^2), G(Y^2)) = (Res_V^{(df2, dg2)}(Pe, G))^2`.
-2. `kerD1_weighted_decomp` & `kerD1_resY_ord`: exact `(4k + 2)`-weighted decomposition of `deg_R = 1`
-   elements of `ker(D)` yielding `(X - C x0) ^ (resOrdWeighted dp (4k+2) (d1/2) (2k-1) 2 - d1)` divisibility
-   of `lc_Y(f1)^(dp - deg_Y f0) * Res_Y(f0, f1)`.
-3. `kerD2_local_ords`: for `deg_R = 2` `F = f_0 + f_1 R + f_2 R^2 ∈ K_{W_F}(2)` with `twOrdGE (localShift F) k`:
-   - `biMultGE x0 y0 f_0 (2 * k - 2)`, `biMultGE x0 y0 f_1 (2 * k - 1)`, `biMultGE x0 y0 f_2 (2 * k - 2)`,
-   - exact `(4k + 4)`-weighted decomposition `s^2 f_0 + s v f_1 + v^2 f_2 = Pe(s, v^2) + v * Po(s, v^2)`
-     with `weightedOrdGE 2 (2 * k + 2) Pe`, `weightedOrdGE 2 (2 * k + 1) Po`, and
-     `weightedOrdGE 2 (4 * k + 4) (Pe^2 + V * Po^2)`!
-4. `kerD2_resY_f0_g_ord` & `kerD2_resY_f0_g_2A_ord`: exact `v_ker` and `v_pln` divisibility of
-   `lc_Y(g)^(dStar - deg_Y f0) * Res_Y(f0, g)` for ANY divisor `g ∈ F[X, Y^2]` of `(f1, f2)` (both general
-   and char-2 `2A` `g = q(X) * g_e(X^2, Y^2)`!).
-5. Global sum-of-orders and degree bounds (`sum_ord_univariate_le`, `sum_biMultGE_eval_le`,
-   `pow_dvd_leadingCoeff_of_biMultGE`, `natDegree_leadingCoeff_le_wdegBi`, `natDegree_resultant_le_wdegBi`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401KerD2
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401KerDOrders
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ### Part 1: Exact Char-2 Resultant `expand 2` Identities -/
-
 section ResultantExpand2
-
 private lemma expand_two_X_sub_C_sq {L : Type*} [Field L] [CharP L 2] (r : L) :
     Polynomial.expand L 2 (X - C (r ^ 2)) = (X - C r) ^ 2 := by
   have h2 : (2 : Polynomial L) = 0 := by
@@ -53,13 +23,11 @@ private lemma expand_two_X_sub_C_sq {L : Type*} [Field L] [CharP L 2] (r : L) :
   calc X ^ 2 - C (r ^ 2) = X ^ 2 - 2 * X * C r + C (r ^ 2) := by
         rw [h2, zero_mul, zero_mul, sub_zero, CharTwo.sub_eq_add]
     _ = (X - C r) ^ 2 := by rw [map_pow]; ring
-
 private lemma sq_add_char2 {R : Type*} [CommRing R] [CharP R 2] (a b : R) :
     (a + b) ^ 2 = a ^ 2 + b ^ 2 := by
   have h2 : (2 : R) = 0 := CharTwo.two_eq_zero
   calc (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring
     _ = a ^ 2 + b ^ 2 := by rw [h2]; ring
-
 private lemma natDegree_expand_two_le {R : Type*} [CommRing R] (p : R[X]) :
     (Polynomial.expand R 2 p).natDegree ≤ 2 * p.natDegree := by
   rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
@@ -68,17 +36,11 @@ private lemma natDegree_expand_two_le {R : Type*} [CommRing R] (p : R[X]) :
   split_ifs with hdiv
   · exact Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
   · rfl
-
 private lemma natDegree_expand_two_eq {R : Type*} [CommRing R] [IsDomain R] (p : R[X]) :
     (Polynomial.expand R 2 p).natDegree = 2 * p.natDegree := by
   by_cases hp : p = 0
   · simp [hp]
   · rw [Polynomial.natDegree_expand, mul_comm]
-
-/-- **Exact Char-2 `expand 2` Resultant Identity:**
-Over ANY integral domain `R` of characteristic 2, for `Pe, Po, G ∈ R[X]` with
-`2 * Pe.natDegree ≤ df`, `2 * Po.natDegree + 1 ≤ df`, `G.natDegree = dg2`:
-`Res_Y^{(df, 2*dg2)}(Pe(Y^2) + Y * Po(Y^2), G(Y^2)) = Res_V^{(df, dg2)}(Pe(V)^2 + V * Po(V)^2, G(V))`! -/
 theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     (Pe Po G : R[X]) (df dg2 : ℕ)
     (hPe : 2 * Pe.natDegree ≤ df) (hPo : 2 * Po.natDegree + 1 ≤ df) (hG : G.natDegree = dg2) :
@@ -131,7 +93,6 @@ theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
         have h1 : (X : L[X]).natDegree = 1 := Polynomial.natDegree_X
         have h2 : (po ^ 2).natDegree ≤ 2 * po.natDegree := Polynomial.natDegree_pow_le
         omega
-  -- Both g and expand L 2 g split over L!
   have hprod_splits : (g * Polynomial.expand L 2 g).Splits := by
     have hs := Polynomial.SplittingField.splits (GK * Polynomial.expand K 2 GK)
     have heq : (GK * Polynomial.expand K 2 GK).map (algebraMap K L) = g * Polynomial.expand L 2 g := by
@@ -141,7 +102,6 @@ theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     intro h0; exact hg_ne (Polynomial.expand_injective (by norm_num : 0 < 2) (by simpa using h0)))) (dvd_mul_right _ _)
   have hg2_splits : (Polynomial.expand L 2 g).Splits := hprod_splits.of_dvd (mul_ne_zero hg_ne (by
     intro h0; exact hg_ne (Polynomial.expand_injective (by norm_num : 0 < 2) (by simpa using h0)))) (dvd_mul_left _ _)
-  -- Every root α of g has a square root r ∈ L!
   have hsqrt : ∀ α ∈ g.roots, ∃ r : L, r ^ 2 = α := by
     intro α hα
     have hdvd1 : X - C α ∣ g := Polynomial.dvd_iff_isRoot.mpr (Polynomial.isRoot_of_mem_roots hα)
@@ -162,7 +122,6 @@ theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C,
       sub_eq_zero] at hr
     exact hr
-  -- Induction on any multiset M of roots admitting square roots in L!
   have hmult : ∀ (M : Multiset L), (∀ α ∈ M, ∃ r : L, r ^ 2 = α) →
       Polynomial.resultant f (Polynomial.expand L 2 (M.map fun α => X - C α).prod) df (2 * M.card) =
         Polynomial.resultant H (M.map fun α => X - C α).prod df M.card := by
@@ -193,14 +152,12 @@ theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
         rw [h2card, Polynomial.resultant_mul_right f _ _ df hf_deg, hL2_deg, hQ2_deg,
           h1card, Polynomial.resultant_mul_right H _ _ df hH_deg, hL1_deg, hQ_deg, ih hM']
         congr 1
-        -- 1-factor identity: Res_Y^{(df, 2)}(f, (Y - r)^2) = Res_V^{(df, 1)}(H, V - r^2)!
         rw [← hr, expand_two_X_sub_C_sq r,
           Polynomial.resultant_X_sub_C_pow_right f r df 2 hf_deg,
           Polynomial.resultant_X_sub_C_right H df (r ^ 2) hH_deg]
         dsimp [f, H]
         simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_pow,
           Polynomial.expand_eval, sq_add_char2, mul_pow, CharTwo.neg_eq, one_pow, one_mul]
-  -- Factor g = C g.leadingCoeff * ∏ (X - C α) and finish!
   set S := g.roots
   have hg_fac : g = C g.leadingCoeff * (S.map fun α => X - C α).prod := hg_splits.eq_prod_roots
   have hg_card : S.card = dg2 := by rw [← hg_deg]; exact hg_splits.natDegree_eq_card_roots.symm
@@ -208,9 +165,6 @@ theorem resultant_expand2 {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
   conv_lhs => rw [hg_fac, map_mul, Polynomial.expand_C]
   conv_rhs => rw [hg_fac]
   rw [Polynomial.resultant_C_mul_right, Polynomial.resultant_C_mul_right, hmult S hsqrt]
-
-/-- **Even Char-2 `expand 2` Resultant Identity (for Table 3 `2A`):**
-`Res_Y^{(2*df2, 2*dg2)}(Pe(Y^2), G(Y^2)) = (Res_V^{(df2, dg2)}(Pe, G))^2`! -/
 theorem resultant_expand2_even {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
     (Pe G : R[X]) (df2 dg2 : ℕ)
     (hPe : Pe.natDegree ≤ df2) (hG : G.natDegree = dg2) :
@@ -235,33 +189,23 @@ theorem resultant_expand2_even {R : Type*} [CommRing R] [IsDomain R] [CharP R 2]
       Polynomial.resultant_mul_left Pe Pe G dg2 (le_of_eq hG),
       hc, Polynomial.resultant_add_left_deg Pe G Pe.natDegree dg2 c le_rfl]
     ring
-
 end ResultantExpand2
-
-/-! ### Part 2: Weighted `ker(D)` Decompositions (`deg_R = 1` & `deg_R = 2`) -/
-
 section KerDLocalDecomp
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 private lemma h2_poly : (2 : Polynomial F) = 0 := by
   rw [show (2 : Polynomial F) = C (2 : F) by
     rw [show (2 : Polynomial F) = 1 + 1 by ring, show (2 : F) = 1 + 1 by ring, map_add, map_one],
     CharTwo.two_eq_zero, map_zero]
-
 private lemma h2_bi : (2 : BiPoly F) = 0 := by
   rw [show (2 : BiPoly F) = C (2 : Polynomial F) by
     rw [show (2 : BiPoly F) = 1 + 1 by ring, show (2 : Polynomial F) = 1 + 1 by ring, map_add, map_one],
     h2_poly, map_zero]
-
 private lemma add_sq_poly (a b : Polynomial F) : (a + b) ^ 2 = a ^ 2 + b ^ 2 := by
   calc (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring
     _ = a ^ 2 + b ^ 2 := by rw [h2_poly]; ring
-
 private lemma add_sq_bi (a b : BiPoly F) : (a + b) ^ 2 = a ^ 2 + b ^ 2 := by
   calc (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by ring
     _ = a ^ 2 + b ^ 2 := by rw [h2_bi]; ring
-
 private lemma shift_even_X (c : F) (n : ℕ) :
     ((C c + X : Polynomial F) ^ 2) ^ n =
       ∑ l ∈ Finset.range (n + 1), C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l)) * X ^ (2 * l) := by
@@ -272,7 +216,6 @@ private lemma shift_even_X (c : F) (n : ℕ) :
   rw [← pow_mul, ← map_pow, mul_assoc,
     show C ((c ^ 2) ^ (n - l)) * (Nat.choose n l : Polynomial F) =
       C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l)) by simp [mul_comm], mul_comm]
-
 private lemma shift_even_Y (c : F) (n : ℕ) :
     ((C (C c) + X : BiPoly F) ^ 2) ^ n =
       ∑ l ∈ Finset.range (n + 1), C (C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l))) * X ^ (2 * l) := by
@@ -283,12 +226,9 @@ private lemma shift_even_Y (c : F) (n : ℕ) :
   rw [← pow_mul, ← map_pow, ← map_pow, mul_assoc,
     show C (C ((c ^ 2) ^ (n - l))) * (Nat.choose n l : BiPoly F) =
       C (C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l))) by simp [mul_comm], mul_comm]
-
-/-- Helper: build `BiPoly F` from an explicit bounded coefficient table `tbl : ℕ → ℕ → F`. -/
 private noncomputable def mkEvenBi (B A : ℕ) (tbl : ℕ → ℕ → F) : BiPoly F :=
   ∑ b ∈ Finset.range (B + 1),
     C (∑ a ∈ Finset.range (A + 1), C (tbl a b) * X ^ (2 * a)) * X ^ b
-
 private lemma coeff_mkEvenBi (B A : ℕ) (tbl : ℕ → ℕ → F) (j i : ℕ) :
     ((mkEvenBi B A tbl).coeff j).coeff i =
       if j ≤ B ∧ i % 2 = 0 ∧ i / 2 ≤ A then tbl (i / 2) j else 0 := by
@@ -314,7 +254,6 @@ private lemma coeff_mkEvenBi (B A : ℕ) (tbl : ℕ → ℕ → F) (j i : ℕ) :
     apply Finset.sum_eq_zero; intro b hb
     have := Finset.mem_range.mp hb
     rw [if_neg (by omega), coeff_zero]
-
 private lemma coeff_expand_two_bi (P : BiPoly F) (j : ℕ) :
     (Polynomial.expand (Polynomial F) 2 P).coeff j =
       if j % 2 = 0 then P.coeff (j / 2) else 0 := by
@@ -324,10 +263,6 @@ private lemma coeff_expand_two_bi (P : BiPoly F) (j : ℕ) :
     rw [if_pos h, if_pos h0]
   · have h0 : ¬ j % 2 = 0 := fun hm => h (Nat.dvd_of_mod_eq_zero hm)
     rw [if_neg h, if_neg h0]
-
-/-- Helper: squaring + `V * sq` preserves `(1, 2)`-weighted order!
-If `weightedOrdGE 2 m1 Pe` and `weightedOrdGE 2 m2 Po` with `2 * m1 ≥ M` and `2 * m2 + 2 ≥ M`,
-then `weightedOrdGE 2 M (Pe ^ 2 + X * Po ^ 2)`! -/
 theorem weightedOrdGE_sq_add_X_mul_sq (Pe Po : BiPoly F) (m1 m2 M : ℕ)
     (hPe : weightedOrdGE 2 m1 Pe) (hPo : weightedOrdGE 2 m2 Po)
     (hm1 : M ≤ 2 * m1) (hm2 : M ≤ 2 * m2 + 2) :
@@ -368,9 +303,6 @@ theorem weightedOrdGE_sq_add_X_mul_sq (Pe Po : BiPoly F) (m1 m2 M : ℕ)
             rw [pow_mul']; exact pow_dvd_pow_of_dvd h1 2
           exact (pow_dvd_pow X (by omega : M - 2 * (j' + 1) ≤ 2 * (m2 - 2 * (j' / 2)))).trans h2
         · exact dvd_zero _
-
-/-- Helper: `weightedOrdGE 2 m (C (X ^ 2) * P)` from `weightedOrdGE 2 (m - 2) P`, etc., and
-exact `shiftBi` expansion of ANY `kerDBasisPoly (k, r, b, a)`! -/
 private lemma shiftBi_monom_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     ((shiftBi x0 y0 (C (C c) * C (X ^ 2) ^ a1 * (X ^ 2) ^ b1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then
@@ -411,7 +343,6 @@ private lemma shiftBi_monom_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     by_cases hmj : j = 2 * m
     · rw [if_pos hmj, finset_sum_coeff]; apply Finset.sum_eq_zero; intro l _; rw [coeff_C_mul_X_pow, if_neg (by omega)]
     · rw [if_neg hmj, coeff_zero]
-
 private lemma shiftBi_monom_Y_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     ((shiftBi x0 y0 (C (C c) * X * C (X ^ 2) ^ a1 * (X ^ 2) ^ b1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then
@@ -442,7 +373,6 @@ private lemma shiftBi_monom_Y_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
           have hd : j' / 2 = (j' + 1) / 2 := by omega
           simp only [hi, hj, hj1, hj', one_ne_zero, true_and, and_self, and_false, ↓reduceIte, mul_zero, zero_add, hd]
       · simp only [hi, false_and, ↓reduceIte, mul_zero, add_zero]
-
 private lemma shiftBi_monom_X_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     ((shiftBi x0 y0 (C (C c) * C X * C (X ^ 2) ^ a1 * (X ^ 2) ^ b1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then
@@ -472,19 +402,12 @@ private lemma shiftBi_monom_X_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
           have hd : i' / 2 = (i' + 1) / 2 := by omega
           simp only [hi, hi1, hi', hj, one_ne_zero, and_true, and_self, false_and, ↓reduceIte, mul_zero, zero_add, hd]
       · simp only [hj, and_false, ↓reduceIte, mul_zero, add_zero]
-
 private lemma shiftBi_sum {ι : Type*} (S : Finset ι) (x0 y0 : F) (g : ι → BiPoly F) :
     shiftBi x0 y0 (∑ e ∈ S, g e) = ∑ e ∈ S, shiftBi x0 y0 (g e) := by
   classical
   induction S using Finset.induction_on with
   | empty => unfold shiftBi; simp
   | insert a S ha ih => rw [Finset.sum_insert ha, shiftBi_add, ih, Finset.sum_insert ha]
-
-/-- **Helper: `kerD1_weighted_decomp` (`deg_R = 1` exact `(4k + 2)`-weighted decomposition):**
-For `F = f_0 + f_1 R ∈ K_{W_F}(1)` with `twOrdGE (localShift F) k`:
-`s * f_0(x0 + s, y0 + v) + v * f_1(x0 + s, y0 + v) = Pe(s, v^2) + v * Po(s, v^2)`
-where `Pe = s A0(s^2, V)`, `Po = A1(s^2, V)`, `2 * Pe.natDegree ≤ f_0.natDegree`,
-`2 * Po.natDegree + 1 ≤ f_1.natDegree + 1`, and `weightedOrdGE 2 (4 * k + 2) (Pe^2 + V * Po^2)`! -/
 theorem kerD1_weighted_decomp {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     (f_coord : KerDIdx wY W_F 1 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k) :
@@ -498,7 +421,6 @@ theorem kerD1_weighted_decomp {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       weightedOrdGE 2 (2 * k) Po ∧
       weightedOrdGE 2 (4 * k + 2) (Pe ^ 2 + X * Po ^ 2) := by
   intro Fpoly
-  -- Reuse the exact same A0, A1, C0 tables as kerD1_local_ords!
   let A0 (a' b' : ℕ) : F :=
     ∑ e : KerDIdx wY W_F 1,
       if e.1.1 = 0 ∧ e.1.2.1 = 0 then
@@ -670,7 +592,6 @@ theorem kerD1_weighted_decomp {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       · rw [Nat.choose_eq_zero_of_lt (n := a1) (k := a') (by omega)]; simp only [Nat.cast_zero, zero_mul, mul_zero]
         symm; rw [mul_eq_zero]; right; apply Finset.sum_eq_zero; intro a'' ha''; apply Finset.sum_eq_zero; intro b'' _
         have := Finset.mem_range.mp ha''; simp [show a' ≠ a'' by omega]
-  -- Read off shiftBi(f0) and shiftBi(f1) coefficients cleanly via shiftBi_monom_*!
   have hshift_f0 : ∀ i j, ((shiftBi x0 y0 (Fpoly.coeff 0)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then A0 (i / 2) (j / 2)
       else if i % 2 = 0 ∧ j % 2 = 1 then C0 (i / 2) (j / 2)
@@ -775,7 +696,6 @@ theorem kerD1_weighted_decomp {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       · simp only [he1, he2, ↓reduceIte]
         exact shiftBi_monom_X_mul_even x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
       · simp only [he1, he2, ↓reduceIte]; unfold shiftBi; simp
-  -- Bound supports of A0, A1 cleanly from natDegree of Fpoly.coeff 0 and Fpoly.coeff 1!
   have hshift_deg : ∀ g : BiPoly F, (shiftBi x0 y0 g).natDegree ≤ g.natDegree := by
     intro g; unfold shiftBi
     refine natDegree_comp_le.trans ?_
@@ -930,14 +850,6 @@ theorem kerD1_weighted_decomp {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     · rfl
   exact ⟨Pe, Po, hPe_eq, hPe_deg, hPo_deg, hPe_ord, hPo_ord,
     weightedOrdGE_sq_add_X_mul_sq Pe Po (2 * k + 1) (2 * k) (4 * k + 2) hPe_ord hPo_ord (by omega) (by omega)⟩
-
-/-- **Main `deg_R = 2` Local Order & `(4k + 4)`-Weighted Decomposition Theorem (`kerD2_local_ords`):**
-If `F = f_0 + f_1 R + f_2 R^2 ∈ K_{W_F}(2)` has `twOrdGE (localShift x0 y0 F) k`, then:
-1. `biMultGE x0 y0 f_0 (2 * k - 2)`, `biMultGE x0 y0 f_1 (2 * k - 1)`, `biMultGE x0 y0 f_2 (2 * k - 2)`;
-2. `s^2 f_0(x0 + s, y0 + v) + s v f_1(x0 + s, y0 + v) + v^2 f_2(x0 + s, y0 + v) = Pe(s, v^2) + v * Po(s, v^2)`
-   where `2 * Pe.natDegree ≤ max (deg_Y f_0) (deg_Y f_2 + 2)`, `2 * Po.natDegree ≤ deg_Y f_1`,
-   `weightedOrdGE 2 (2 * k + 2) Pe`, `weightedOrdGE 2 (2 * k + 1) Po`, AND
-   `weightedOrdGE 2 (4 * k + 4) (Pe^2 + V * Po^2)`! -/
 theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     (f_coord : KerDIdx wY W_F 2 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 2, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k) :
@@ -956,7 +868,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       weightedOrdGE 2 (2 * k + 1) Po ∧
       weightedOrdGE 2 (4 * k + 4) (Pe ^ 2 + X * Po ^ 2) := by
   intro Fpoly
-  -- 5 shifted tables A0, A1, A2, C0, C1 for the 5 (k1, r1) pairs with k1 + r1 ≤ 2!
   let binomWt (e : KerDIdx wY W_F 2) (a' b' : ℕ) : F :=
     f_coord e * (Nat.choose e.1.2.2.2 a' : F) * (x0 ^ 2) ^ (e.1.2.2.2 - a') *
       ((Nat.choose e.1.2.2.1 b' : F) * (y0 ^ 2) ^ (e.1.2.2.1 - b'))
@@ -974,7 +885,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     if e.1.1 = 0 ∧ e.1.2.1 = 1 then binomWt e a' b' else 0
   let C1 (a' b' : ℕ) : F := ∑ e : KerDIdx wY W_F 2,
     if e.1.1 = 1 ∧ e.1.2.1 = 1 then binomWt e a' b' else 0
-  -- Step 1: NF vanishes on every idx : LocalBasisIdx k 2!
   have hNF0 : ∀ idx : LocalBasisIdx k 2,
       (∑ e : KerDIdx wY W_F 2, f_coord e * kerDLocalNF k 2 x0 y0 e.1 idx) = 0 := by
     apply localBasis_linearIndependent_mod k 2
@@ -1010,7 +920,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         (twOrdGE_kerDLocalPoly_sub_NF k 2 x0 y0 e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2 hmem.1 hmem.2.1)
     have hcomb := twOrdGE_sub hvan hdiff
     rwa [sub_sub_cancel (G := LocalPoly F)] at hcomb
-  -- Exact closed form of reduceMonomialCoords k 2 for ALL j ≤ 2!
   have hred_lt2 : ∀ (q j a' b' : ℕ) (idx : LocalBasisIdx k 2), j < 2 →
       reduceMonomialCoords k 2 q j a' b' idx = if idx.1 = (q, j, a', b') then 1 else 0 := by
     intro q j a' b' idx hj
@@ -1048,7 +957,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         · rw [if_neg (by omega), if_neg (by omega), hred_lt2 0 0 a'' (b' + 1) idx (by omega),
             hred_lt2 2 0 a'' b' idx (by omega), if_pos hlt]
         · rw [if_pos (by omega), if_neg hlt]
-  -- Helper to extract one exact binomial sum at (a0, b0):
   have hsum_single_ab : ∀ (a1 b1 a0 b0 : ℕ) (c : F),
       (∑ a' ∈ Finset.range (a1 + 1), ∑ b' ∈ Finset.range (b1 + 1),
         (Nat.choose a1 a' : F) * (x0 ^ 2) ^ (a1 - a') *
@@ -1073,8 +981,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     · rw [Nat.choose_eq_zero_of_lt (n := a1) (k := a0) (by omega)]; simp only [Nat.cast_zero, zero_mul, mul_zero]
       apply Finset.sum_eq_zero; intro a' ha'; apply Finset.sum_eq_zero; intro b' _
       have := Finset.mem_range.mp ha'; simp [show a0 ≠ a' by omega]
-  -- Evaluate NF at all 7 index families!
-  -- (1) idx = (0, 1, a0, b0) (a0 + b0 < k) => A1 a0 b0 = 0
   have hA1_zero : ∀ a0 b0, a0 + b0 < k → A1 a0 b0 = 0 := by
     intro a0 b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(0, 1, a0, b0),
@@ -1110,7 +1016,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       have hrew : ∀ a' b', y0 * (if a0 = a' ∧ b0 = b' then (1 : F) else 0) =
           if a0 = a' ∧ b0 = b' then y0 else 0 := fun a' b' => by split_ifs <;> ring
       simp_rw [hrew]; rw [h1]; ring
-  -- (2) idx = (1, 0, a0, b0) (1 + a0 + b0 < k) => C0 a0 b0 = 0
   have hC0_zero : ∀ a0 b0, a0 + b0 + 1 < k → C0 a0 b0 = 0 := by
     intro a0 b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(1, 0, a0, b0),
@@ -1134,7 +1039,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       symm; rw [mul_eq_zero]; right; apply Finset.sum_eq_zero; intro a' _; apply Finset.sum_eq_zero; intro b' _
       have h0 : reduceMonomialCoords k 2 0 2 a' b' idx = 0 := by rw [hred_j2]; cases a' <;> simp [idx]
       rw [hred_lt2 0 1 _ _ idx (by omega), h0, hred_lt2 1 1 _ _ idx (by omega)]; simp [idx]
-  -- (3) idx = (1, 1, a0, b0) (1 + a0 + b0 < k) => C1 a0 b0 = 0
   have hC1_zero : ∀ a0 b0, a0 + b0 + 1 < k → C1 a0 b0 = 0 := by
     intro a0 b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(1, 1, a0, b0),
@@ -1158,7 +1062,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         Nat.cast_zero, mul_zero, zero_add, Nat.cast_ite, Nat.cast_one]
       have h1 := hsum_single_ab a1 b1 a0 b0 (1 : F)
       simp only [one_mul] at h1; rw [h1]; ring
-  -- (4) idx = (0, 2, 0, b0) (b0 < k) => A2 0 b0 = 0
   have hA2_0_zero : ∀ b0, b0 < k → A2 0 b0 = 0 := by
     intro b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(0, 2, 0, b0),
@@ -1199,7 +1102,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       have hrew : ∀ a' b', x0 * (if 0 = a' ∧ b0 = b' then (1 : F) else 0) =
           if 0 = a' ∧ b0 = b' then x0 else 0 := fun a' b' => by split_ifs <;> ring
       simp_rw [hrew]; rw [hsum_single_ab a1 b1 0 b0 x0]; simp only [Nat.choose_zero_right, Nat.sub_zero, ← pow_mul, mul_comm 2 _]; ring
-  -- (5) idx = (2, 0, a0, b0) (2 + a0 + b0 < k) => A2 (a0 + 1) b0 = 0
   have hA2_succ_zero : ∀ a0 b0, a0 + b0 + 2 < k → A2 (a0 + 1) b0 = 0 := by
     intro a0 b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(2, 0, a0, b0),
@@ -1243,7 +1145,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       have hrew : ∀ a' b', x0 * (if a0 + 1 = a' ∧ b0 = b' then (1 : F) else 0) =
           if a0 + 1 = a' ∧ b0 = b' then x0 else 0 := fun a' b' => by split_ifs <;> ring
       simp_rw [hrew]; rw [hsum_single_ab a1 b1 (a0 + 1) b0 x0]; ring
-  -- (6) idx = (0, 0, a0, 0) (a0 < k) => A0 a0 0 = 0
   have hA0_0_zero : ∀ a0, a0 < k → A0 a0 0 = 0 := by
     intro a0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(0, 0, a0, 0),
@@ -1284,7 +1185,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
               false_and, and_false, ↓reduceIte]
             split_ifs <;> simp
       rw [hred_lt2 0 1 _ _ idx (by omega), h2, hred_lt2 1 1 _ _ idx (by omega)]; simp [idx]
-  -- (7) idx = (0, 0, a0, b0 + 1) (a0 + b0 + 1 < k) => A0 a0 (b0 + 1) + A2 (a0 + 1) b0 = 0!!
   have hA0A2_zero : ∀ a0 b0, a0 + b0 + 1 < k → A0 a0 (b0 + 1) + A2 (a0 + 1) b0 = 0 := by
     intro a0 b0 hlt
     let idx : LocalBasisIdx k 2 := ⟨(0, 0, a0, b0 + 1),
@@ -1324,7 +1224,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       have hrew : ∀ a' b', x0 * (if a0 + 1 = a' ∧ b0 = b' then (1 : F) else 0) =
           if a0 + 1 = a' ∧ b0 = b' then x0 else 0 := fun a' b' => by split_ifs <;> ring
       simp_rw [hrew]; rw [hsum_single_ab a1 b1 (a0 + 1) b0 x0]; ring
-  -- Consequence: A0 a0 b0 = 0 for a0 + b0 + 1 < k!
   have hA0_zero : ∀ a0 b0, a0 + b0 + 1 < k → A0 a0 b0 = 0 := by
     intro a0 b0 hlt
     cases b0 with
@@ -1333,7 +1232,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         have hsum := hA0A2_zero a0 b0' (by omega)
         have hA2 := hA2_succ_zero a0 b0' (by omega)
         rw [hA2, add_zero] at hsum; exact hsum
-  -- Step 2: Explicit shiftBi formulas for f0, f1, f2!
   have hshift_f0 : ∀ i j, ((shiftBi x0 y0 (Fpoly.coeff 0)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then A0 (i / 2) (j / 2)
       else if i % 2 = 0 ∧ j % 2 = 1 then C0 (i / 2) (j / 2) else 0 := by
@@ -1523,7 +1421,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     · simp only [h1, h2, show (0:ℕ) ≠ 2 by omega, zero_ne_one, false_and, ↓reduceIte]; unfold shiftBi; simp
     · simp only [h1, h2, show (1:ℕ) ≠ 2 by omega, false_and, true_and, ↓reduceIte]
       rw [shiftBi_monom_X_mul_even]; dsimp [binomWt]; split_ifs <;> ring
-  -- Step 3: Read off the three biMultGE bounds!
   have hbm0 : biMultGE x0 y0 (Fpoly.coeff 0) (2 * k - 2) := by
     intro i j hij; rw [hshift_f0]; split_ifs with h1 h2
     · exact hA0_zero (i / 2) (j / 2) (by omega)
@@ -1542,7 +1439,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       | succ a'' => exact hA2_succ_zero a'' (j / 2) (by omega)
     · exact hC1_zero (i / 2) (j / 2) (by omega)
     · rfl
-  -- Step 4: Construct Pe = C (X^2) * A0_poly + X * A2_poly and Po = C X * A1_poly!
   have hshift_deg : ∀ g : BiPoly F, (shiftBi x0 y0 g).natDegree ≤ g.natDegree := by
     intro g; unfold shiftBi
     refine natDegree_comp_le.trans ?_
@@ -1631,7 +1527,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         cases j with | zero => rw [coeff_X_mul_zero]; rfl | succ j' => rw [coeff_X_mul]; simp
       rw [coeff_add, coeff_add, coeff_add, coeff_add, hL1, hL2, hL3, coeff_add, coeff_add,
         hRHS_X, coeff_expand_two_bi]
-      -- Compute RHS coefficients explicitly for Pe and Po!
       have hPe_c : ∀ j0 i0, (Pe.coeff j0).coeff i0 =
           (if i0 % 2 = 0 ∧ 2 ≤ i0 then A0 (i0 / 2 - 1) j0 else 0) +
           (if i0 % 2 = 0 ∧ 1 ≤ j0 then A2 (i0 / 2) (j0 - 1) else 0) := by
@@ -1682,7 +1577,6 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
                 · rw [if_neg (by tauto), hA1_b _ _ (by omega)]
               · rw [if_neg (by tauto), (hA_a _ _ (by omega)).2.1]
             · rw [if_neg hi0, if_neg (by omega)]
-      -- Case split on parities of (i, j) (4 tiny cases, all C0/C1 pairs cancel in char 2!)
       rcases (show (i % 2 = 0 ∧ j % 2 = 0) ∨ (i % 2 = 1 ∧ j % 2 = 0) ∨
           (i % 2 = 0 ∧ j % 2 = 1) ∨ (i % 2 = 1 ∧ j % 2 = 1) by omega) with
         ⟨hi, hj⟩ | ⟨hi, hj⟩ | ⟨hi, hj⟩ | ⟨hi, hj⟩
@@ -1844,19 +1738,11 @@ theorem kerD2_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
   obtain ⟨Pe, Po, h1, h2, h3, h4, h5, h6⟩ := hstep4 A0 A1 A2 C0 C1
     hshift_f0 hshift_f1 hshift_f2 hA0_b hA1_b hA2_b hA_a hA0_0_zero hA2_0_zero hA0A2_zero hA1_zero
   exact ⟨hbm0, hbm1, hbm2, Pe, Po, h1, h2, h3, h4, h5, h6⟩
-
 end KerDLocalDecomp
-
-/-! ### Part 3: Global Degree, Leading-Coeff, Resultant, and Sum-of-Orders Bounds -/
-
 section GlobalBounds
-
 variable {F : Type*} [Field F]
-
-/-- Weighted `(1, wY)` degree of a bivariate polynomial `f : BiPoly F`. -/
 noncomputable def wdegBi (wY : ℕ) (f : BiPoly F) : ℕ :=
   f.support.sup fun j => (f.coeff j).natDegree + j * wY
-
 lemma wdegBi_le_iff (wY W : ℕ) (f : BiPoly F) :
     wdegBi wY f ≤ W ↔ ∀ j i, ((f.coeff j).coeff i ≠ 0) → i + j * wY ≤ W := by
   unfold wdegBi; rw [Finset.sup_le_iff]
@@ -1869,15 +1755,11 @@ lemma wdegBi_le_iff (wY W : ℕ) (f : BiPoly F) :
     have hne : f.coeff j ≠ 0 := Polynomial.mem_support_iff.mp hj
     have hnz : (f.coeff j).coeff (f.coeff j).natDegree ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hne
     exact h j _ hnz
-
 lemma wdegBi_coeff_le {wY W : ℕ} {Fpoly : ContactPoly F} (hW : wdeg wY Fpoly ≤ W) (k : ℕ) :
     wdegBi wY (Fpoly.coeff k) ≤ W - k * (wY - 1) := by
   rw [wdegBi_le_iff]; intro j i hnz
   have hle := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz
   omega
-
-/-- For any `f : BiPoly F` with `f.natDegree = df` and `biMultGE x0 y0 f m`,
-`(X - C x0) ^ (m - df) ∣ f.leadingCoeff`! -/
 theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0 : F) (f : BiPoly F) (df m : ℕ)
     (hd : f.natDegree = df) (hm : biMultGE x0 y0 f m) :
     (X - C x0) ^ (m - df) ∣ f.leadingCoeff := by
@@ -1920,8 +1802,6 @@ theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0 : F) (f : BiPoly F) (df m : ℕ)
   have h1 : C x0 + (X - C x0) = X := by ring
   rw [h1, Polynomial.comp_X] at hcomp
   exact hcomp
-
-/-- **Univariate `X - C x0` divisibility from `X ^ m ∣ p.comp (C x0 + X)`:** -/
 lemma X_sub_C_pow_dvd_of_comp_shift (x0 : F) (p : Polynomial F) (m : ℕ)
     (h : X ^ m ∣ p.comp (C x0 + X)) : (X - C x0) ^ m ∣ p := by
   rcases h with ⟨q, hq⟩
@@ -1931,9 +1811,6 @@ lemma X_sub_C_pow_dvd_of_comp_shift (x0 : F) (p : Polynomial F) (m : ℕ)
     Polynomial.mul_comp, Polynomial.pow_comp] at hc
   rw [show C x0 + (X - C x0) = X by ring, Polynomial.comp_X] at hc
   exact hc
-
-/-- **Global `X`-degree bound for `Polynomial.resultant f g df dg` from `wdegBi`:**
-`(Polynomial.resultant f g df dg).natDegree ≤ dg * W_f + df * W_g - df * dg * wY`! -/
 theorem natDegree_resultant_le_wdegBi (wY W_f W_g df dg : ℕ) (f g : BiPoly F)
     (hWf : wdegBi wY f ≤ W_f) (hWg : wdegBi wY g ≤ W_g)
     (hdf : f.natDegree ≤ df) (hdg : g.natDegree ≤ dg) :
@@ -2010,10 +1887,6 @@ theorem natDegree_resultant_le_wdegBi (wY W_f W_g df dg : ℕ) (f g : BiPoly F)
     have hsumW : (∑ r : Fin dg, ir r) * wY + (∑ r' : Fin df, jr r') * wY = df * dg * wY := by
       rw [← add_mul, hsum]
     omega
-
-/-- **Univariate Sum-of-Orders Bound:**
-For any nonzero `R : Polynomial F` and injective points `x : ι ↪ F`,
-`(∀ i ∈ S, (X - C (x i)) ^ m i ∣ R) → ∑ i ∈ S, m i ≤ R.natDegree`! -/
 theorem sum_ord_univariate_le {ι : Type*} [DecidableEq ι] (x : ι ↪ F) (S : Finset ι)
     (R : Polynomial F) (hR : R ≠ 0) (m : ι → ℕ)
     (hdvd : ∀ i ∈ S, (X - C (x i)) ^ m i ∣ R) :
@@ -2033,10 +1906,6 @@ theorem sum_ord_univariate_le {ι : Type*} [DecidableEq ι] (x : ι ↪ F) (S : 
     simp [Polynomial.natDegree_pow, Polynomial.natDegree_X_sub_C]
   rw [← hdeg]
   exact Polynomial.natDegree_le_of_dvd hprod hR
-
-/-- **Bivariate Evaluation `evalBi` Sum-of-Orders Bound:**
-If `h : BiPoly F` has `wdegBi wY h ≤ W_h`, `P : Polynomial F` has `P.natDegree ≤ wY`, `h.eval P ≠ 0`,
-and `∀ i ∈ Az, biMultGE (x i) (P.eval (x i)) h (m i)`, then `∑ i ∈ Az, m i ≤ W_h`! -/
 theorem sum_biMultGE_eval_le {ι : Type*} [DecidableEq ι] (x : ι ↪ F) (Az : Finset ι)
     (wY W_h : ℕ) (h : BiPoly F) (P : Polynomial F) (m : ι → ℕ)
     (hP : P.natDegree ≤ wY) (hWh : wdegBi wY h ≤ W_h)
@@ -2046,7 +1915,6 @@ theorem sum_biMultGE_eval_le {ι : Type*} [DecidableEq ι] (x : ι ↪ F) (Az : 
   have hdvd : ∀ i ∈ Az, (X - C (x i)) ^ m i ∣ h.eval P := by
     intro i hi
     apply X_sub_C_pow_dvd_of_comp_shift (x i) (h.eval P) (m i)
-    -- (h.eval P).comp (C (x i) + X) = (shiftBi (x i) (P.eval (x i)) h).eval (P.comp (C (x i) + X) - C (P.eval (x i)))!
     set Q : Polynomial F := P.comp (C (x i) + X) - C (P.eval (x i))
     have hXQ : X ∣ Q := by
       rw [Polynomial.X_dvd_iff, Polynomial.coeff_sub, Polynomial.coeff_C_zero,
@@ -2077,8 +1945,6 @@ theorem sum_biMultGE_eval_le {ι : Type*} [DecidableEq ι] (x : ι ↪ F) (Az : 
       have hpj : (P ^ j).natDegree ≤ j * wY := Polynomial.natDegree_pow_le.trans (Nat.mul_le_mul_left j hP)
       omega
   exact (sum_ord_univariate_le x Az (h.eval P) hne m hdvd).trans hdeg
-
 end GlobalBounds
-
 end B6401KerD2
 end ProximityPrize.SubmissionBinaryLower

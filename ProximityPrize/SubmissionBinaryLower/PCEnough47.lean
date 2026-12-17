@@ -1,16 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaTerminalLogArithmetic6430
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open BetaKernel.Table B6430Wall1R
 set_option autoImplicit false
 set_option maxHeartbeats 41000000
 set_option maxRecDepth 8000
-
-/-- The final projection for the P branch. -/
 theorem pc_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
     (hz:z≤x 8)
-    (short39:1000*x 1+1310*(2*x 4+x 5)≤301747000+1195*x 6)
-    (tight42:1000*x 1+1317*(x 4+x 5)≤303021000+1142*x 6)
+    (short39:1000*x 1+1310*(2*x 4+x 5)≤302400759+1195*x 6)
+    (tight42:1000*x 1+1317*(x 4+x 5)≤303738428+1142*x 6)
     (ri:wall1RowI x) (cor:wall1Correction x) (le:lossE x)
     (ar:Prows45 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19)
       (x 4+x 5) (x 5) (x 6)):False:=by
@@ -40,5 +37,4 @@ theorem pc_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
     cases ar <;> linarith
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

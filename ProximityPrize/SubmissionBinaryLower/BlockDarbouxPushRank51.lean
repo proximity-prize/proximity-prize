@@ -20,7 +20,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
 theorem m4_discr51 (a b c y l:K[X])
     (mb:l^2∣b) (mc:l^4∣a*y^4+b*y^2+c):
@@ -154,12 +153,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin
 variable {s:KerD45Syzygy D} (f:Twin s)
-
 theorem rootCancel51 {u a:ℕ} (x:K) {M P:K[X]} (md:M.derivative=C f.μ)
     (div:(X-C x)^(u+a)∣ M^u*P) (z:M.eval x=0):(X-C x)^a∣P:=by
   obtain ⟨G,eq⟩:=dvd_iff_isRoot.mpr (show IsRoot M x from z)
@@ -228,7 +225,6 @@ end Twin
 def markFour51 (D:KerD45Data) (i:I):Prop:=
     (X-C (BinaryIRSProfile.domain i))^2∣D.gj 1 ∧
     (X-C (BinaryIRSProfile.domain i))^4∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
-
 noncomputable def baseFour51 {D:KerD45Data} (s:KerD45Syzygy D):Finset I:=
     (highPlaneSites s).filter fun i=> D.k i<3∧markFour51 D i
 theorem Twin.baseFour51_dvd {s:KerD45Syzygy D} (f:Twin s):
@@ -287,7 +283,6 @@ private theorem weightRaiseF (W j b i:ℕ)
    simp only [Nat.mul_add,show j*1048575=1048575*j from Nat.mul_comm _ _] at e ⊢
    norm_num at e ⊢
    omega
-
 theorem capNative51 (ct:ChartNative47 D) (ix:ℕ):
     let w:=1048575+ix
     let H:=4*w+cost D
@@ -303,8 +298,6 @@ theorem capNative51 (ct:ChartNative47 D) (ix:ℕ):
      have e:=ct.fw j ne
      have a:j≤5:=(le_natDegree_of_ne_zero ne).trans ct.fc
      exact weightRaiseF D.W_F j _ ix a e
-#print axioms capNative51
-#print axioms rankNative51
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

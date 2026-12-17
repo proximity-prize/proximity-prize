@@ -16,25 +16,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F) (x:F)
 noncomputable def triple49 (D:KerD45Data):=Finset.univ.filter fun j=> 3≤ D.k j
-
 theorem triple_degree49:(loc (triple49 D)).natDegree=D.n3:=by
   unfold triple49 KerD45Data.n3
   exact loc_deg (Finset.univ.filter fun j:I=> 3≤ D.k j)
-
 omit [CharP F 2] in
 theorem vtriple49 (h:0< v4 i x (loc (triple49 D))):
     v4 i x Ndom=1∧v4 i x (loc (triple49 D))=1:=by
@@ -44,7 +37,6 @@ theorem vtriple49 (h:0< v4 i x (loc (triple49 D))):
   have:=vdvd i x ndomN dvd
   have:=vnode i x
   omega
-
 theorem op_shift49 (y:K):
     op (D.gj 2) f.κ (Ndom*(D.gj 1*(S.R+delta S*C y)^2+
       (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2)) =
@@ -59,7 +51,6 @@ theorem op_shift49 (y:K):
            linear_combination Ndom*D.gj 1*(C y)^2*f.Δ^4*CharTwo.two_eq_zero (R:=K[X]),
       op_add,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
       op_aM _ _ _ f.mh,mul_zero,add_zero]
-
 include f in
 theorem v_shift49 (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
     At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (highPlaneSites S))) ∧
@@ -97,7 +88,6 @@ theorem v_shift49 (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
   have:=vnn i x (loc (low D))
   have:=vnn i x (loc (off S))
   omega
-
 theorem v_bound49 (h:0< v4 i x (loc (triple49 D))):
     1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1) ∧
     2*v4 i x (D.gj 2)-1+min (v4 i x (D.gj 1)+2*v4 i x (loc (highPlaneSites S)))
@@ -120,7 +110,6 @@ theorem v_bound49 (h:0< v4 i x (loc (triple49 D))):
   unfold J at ov
   norm_num at jv ov
   omega
-
 theorem price_triple49 (p:Cool f) (h:0< v4 i x (loc (triple49 D))):
     3+v4 i x (loc (off S))≤ v4 i x f.E ∧
     (v4 i x f.E=3→v4 i x (delta S)≤4∧3≤ v4 i x p.n):=by
@@ -153,6 +142,5 @@ theorem price_triple49 (p:Cool f) (h:0< v4 i x (loc (triple49 D))):
   have de:=f.vΔ i x
   norm_num at me qe
   omega
-
 end Twin
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

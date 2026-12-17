@@ -1,39 +1,28 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossE6410
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5500
 attribute [local irreducible] Ndom
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-
-/-! The TS_A local proof and the stronger LossE sum are ported from
-    AlphaDiscBreakerTerminalLocal6419 and NativeAlphaTerminalPointTransport6407.
-    Their native hypotheses are independent of the legacy comparison tables. -/
-
 def tsABonus6419:TerminalSiteKind→ℤ
   | .three=> -36
   | .one=> 24
   | .zero=> 33
   | _=> 0
-
 private theorem hep_of_6419 (n:TerminalPointNumbers):
     2*n.halfPole - n.effectivePole=0∨2*n.halfPole - n.effectivePole=1:=by
   dsimp only [TerminalPointNumbers.halfPole];omega
-
 private theorem hcr_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (n.crossPolynomial=n.firstNumerator+n.secondDenominator ∧
@@ -46,7 +35,6 @@ private theorem hcr_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
   have h2:=data.cross_upper_first
   have h3:=data.cross_upper_second
   omega
-
 private theorem hsc_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (2*n.effectivePole≤n.wronskianOrder∧n.shiftedLoss≤2*k.lowAllowance) ∨
@@ -56,7 +44,6 @@ private theorem hsc_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
   rcases le_total (2*n.effectivePole) n.wronskianOrder with hle | hle
   · left;exact ⟨hle,by rw [max_eq_left (by omega)] at h;omega⟩
   · right;exact ⟨hle,by rw [max_eq_right (by omega)] at h;omega⟩
-
 private theorem hpe_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n):
     (n.halfPole≤n.wronskianOrder - n.effectivePole ∧
@@ -69,7 +56,6 @@ private theorem hpe_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     have hp:=data.polar_lower
     rw [min_eq_left hle] at hp
     exact ⟨hle,hp⟩
-
 private theorem hpb_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}:
     let rem:=n.wronskianOrder - n.halfPole - n.middle - k.lowAllowance
     (rem≤0∧n.middlePayment k.lowAllowance=0) ∨
@@ -82,7 +68,6 @@ private theorem hpb_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}:
   · right
     rw [max_eq_right hle]
     omega
-
 private theorem horigY_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n) (hk:k.isNode=1):
     (n.firstNumerator=0∧n.initialSource=0)∨(1≤n.firstNumerator∧n.initialSource=1):=by
@@ -91,7 +76,6 @@ private theorem horigY_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
   by_cases h:0 < n.firstNumerator
   · right;rw [if_pos h] at hy;exact ⟨by omega,hy⟩
   · left;rw [if_neg h] at hy;exact ⟨by omega,hy⟩
-
 private theorem tsA6419_exterior_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -160,7 +144,6 @@ private theorem tsA6419_exterior_int
         · linarith only [hDeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmcap,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzz]
         · have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
           linarith only [hDeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzz]
-
 private theorem tsA6419_high_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:a=0) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -214,7 +197,6 @@ private theorem tsA6419_high_int
         · linarith only [hDeq,ha,hcf,hchgLo,hdl,he2_lo,hep0,hff,hg1,hloss,hmp,hp,hpb1,hpb2,hpeq,hsc2,hsf,hwr,hyy0,hzz]
         · have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
           linarith only [hDeq,ha,hcf,hchgLo,hdl,he2_lo,hep0,hff,hg1,hloss,hmp,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hyy0,hzz]
-
 private theorem tsA6419_exception_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:1≤a) (hh:0≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -276,7 +258,6 @@ private theorem tsA6419_exception_int
         · linarith only [hDeq,hSeq,hcf,hchgLo,hdl,he2_lo,hep0,hff,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hyy0,hzz]
         · have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
           linarith only [hDeq,hcf,hchgLo,hdl,he2_lo,hep0,hff,hg1,hh,hloss,hmp,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hyy0,hzz]
-
 private theorem tsA6419_three_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:a=1) (hh:2≤h) (ho:0≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -403,7 +384,6 @@ private theorem tsA6419_three_int
           · linarith only [hDeq,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
           · linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hloss,hp,hpeq,hsf,hwr,hyd,hyy1,hzd0,hzz]
           · linarith only [hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hloss,hp,hpeq,hsf,hwr,hyd,hyy1,hzd0,hzz]
-
 private theorem tsA6419_one_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:(-1)≤h) (ho:(-1)≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -489,7 +469,6 @@ private theorem tsA6419_one_int
         · linarith only [hDeq,hSeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
         · have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
           linarith only [hDeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzz]
-
 private theorem tsA6419_zero_int
     (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
     (ha:0≤a) (hh:(-1)≤h) (ho:(-1)≤o) (hg:0≤g) (hg1_0:0≤g1)
@@ -538,7 +517,6 @@ private theorem tsA6419_zero_int
         · linarith only [hDeq,hSeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
         · have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
           linarith only [hDeq,ha,hcf,hchgLo,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzz]
-
 private theorem tsA_place_row {k:TerminalSiteKind} {n:TerminalPointNumbers}
     (data:TerminalPointRows k n) (charge:ℤ)
     (chargeNonnegative:0≤charge) (chargeLower:n.secondNumerator - 8≤charge)
@@ -700,19 +678,15 @@ private theorem tsA_place_row {k:TerminalSiteKind} {n:TerminalPointNumbers}
       data.phi_eq data.det_eq data.loss data.D_eq data.V_eq data.S_eq
       (by have:=data.zero_resultant rfl;omega) (horigY_of_6419 data rfl) charge 8 rfl chargeNonnegative chargeLower (hg1_node rfl)
     linarith only [hgoal]
-
 noncomputable def terminalTsABonus6419 (D:KerD45Data) (x:L):ℤ:=
   -36*alphaThreeCredit D x+24*terminalSiteCredit (fun i=> D.k i=1) x +
     33*terminalSiteCredit (fun i=> D.k i=0) x
-
 private theorem one_card_6419 (D:KerD45Data):
     (@Finset.filter I (fun i:I=> D.k i=1) (fun _=> Classical.propDecidable _) Finset.univ).card=D.n1:=by
   unfold KerD45Data.n1;apply congrArg Finset.card;ext i;simp only [Finset.mem_filter]
-
 private theorem zero_card_6419 (D:KerD45Data):
     (@Finset.filter I (fun i:I=> D.k i=0) (fun _=> Classical.propDecidable _) Finset.univ).card=D.n0:=by
   unfold KerD45Data.n0;apply congrArg Finset.card;ext i;simp only [Finset.mem_filter]
-
 theorem terminalTsABonus6419_sum (D:KerD45Data) (cap: ∀ i,D.k i≤3) (s:Finset L)
     (ht:alphaThreeSites D ⊆ s)
     (ho:terminalMarkedSites (fun i=> D.k i=1) ⊆ s)
@@ -722,7 +696,6 @@ theorem terminalTsABonus6419_sum (D:KerD45Data) (cap: ∀ i,D.k i≤3) (s:Finset
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
   rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,
     one_card_6419,zero_card_6419]
-
 theorem site_tsABonus6419 {D:KerD45Data} {z:L} {k:TerminalSiteKind}
     (atSite:TerminalSiteAt D z k):tsABonus6419 k=terminalTsABonus6419 D z:=by
   have t:=atSite.site_values.2.2;unfold terminalTsABonus6419;rw [t]
@@ -733,7 +706,6 @@ theorem site_tsABonus6419 {D:KerD45Data} {z:L} {k:TerminalSiteKind}
   | three j jj eq=> simp only [terminalSiteCredit_at _ _ _ jj,eq,show (3:ℕ)≠0 by decide,show (3:ℕ)≠1 by decide,ite_false];decide
   | one j jj eq=> simp only [terminalSiteCredit_at _ _ _ jj,eq,show (1:ℕ)≠0 by decide,ite_true,ite_false];decide
   | zero j jj eq=> simp only [terminalSiteCredit_at _ _ _ jj,eq,show (0:ℕ)≠1 by decide,ite_true,ite_false];decide
-
 private theorem site_lossEBonus6410 {D:KerD45Data} {z:L} {k:TerminalSiteKind}
     (atSite:TerminalSiteAt D z k):
     k.lossEBonus6410=terminalLossEBonus6410 D z:=by
@@ -759,11 +731,9 @@ private theorem site_lossEBonus6410 {D:KerD45Data} {z:L} {k:TerminalSiteKind}
   | zero j jj eq=>
     simp only [terminalSiteCredit_at _ _ _ jj,eq,show (0:ℕ)≠1 by decide,ite_true,ite_false]
     decide
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 private theorem line100_mass_eq:
     4*(B.den.natDegree:ℚ)+(spatialDegree (A.terminalY B):ℚ) =
       terminalCoordinates A B r 15+2*terminalCoordinates A B r 18 - 4*terminalCoordinates A B r 19:=by
@@ -774,7 +744,6 @@ private theorem line100_mass_eq:
     exact_mod_cast src
   rw [h,yDegree]
   ring
-
 private theorem rootMass_tight_of (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
@@ -783,14 +752,13 @@ private theorem rootMass_tight_of (A:NativeAlphaData s p q R T)
       4*(B.den.natDegree:ℤ)+spatialDegree (A.terminalY B):=by
   rw [NativeAlphaData.terminalY,spatialDegree_algebraMap]
   exact second_ratio_even_root_cap_tight A B j J e Jn en df gPow dPow places
-
 private theorem native_terminal_tsA_place_6430
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -819,14 +787,13 @@ private theorem native_terminal_tsA_place_6430
     · exact Or.inl h
     · exact Or.inr (by omega)
   exact tsA_place_row pr (terminalDerivativeCharge 3 J x) nativeCharge.2.2.2.1 hchgLo h1 h2
-
 theorem native_terminal_tsA_global_6430
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -881,14 +848,13 @@ theorem native_terminal_tsA_global_6430
   have hn1:terminalCoordinates A B r 5=(D.n1:ℚ):=rfl
   have hn3:terminalCoordinates A B r 6=(D.n3:ℚ):=rfl
   linarith only [hb,U,V,YD,M,hn0,hn1,hn3]
-
 private theorem native_terminal_loss_E_place_6430
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -945,14 +911,13 @@ private theorem native_terminal_loss_E_place_6430
     rw [extended_polynomial_order]
     ring
   rwa [charge] at h
-
 theorem native_terminal_lossE_global_6430
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1028,5 +993,4 @@ theorem native_terminal_lossE_global_6430
   have hn1:terminalCoordinates A B r 5=(D.n1:ℚ):=rfl
   have hn3:terminalCoordinates A B r 6=(D.n3:ℚ):=rfl
   linarith only [hb,hG,V,YD,M,hR,hK,hn0,hn1,hn3]
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

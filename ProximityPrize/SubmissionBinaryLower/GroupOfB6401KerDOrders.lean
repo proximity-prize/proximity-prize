@@ -8,30 +8,12 @@ set_option autoImplicit false
 section
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Exact weighted Sylvester resultant order bounds (`res_ord_exact` and `res_ord_weighted`)
-
-Proves the universal Sylvester determinant valuation lower bound over any commutative ring `R`
-(applied to `R = K[s]` at `s = 0`) using only the Leibniz expansion of `Polynomial.sylvester`:
-
-If `f(s, V) = ∑_{i=0}^{d_f} a_i(s) V^i` satisfies `s^{max(0, m_f - w·i)} ∣ a_i(s)` and
-`g(s, V) = ∑_{j=0}^{d_g} b_j(s) V^j` satisfies `s^{max(0, m_g - w·j)} ∣ b_j(s)`, then
-`s^{resOrdWeighted d_f m_f d_g m_g w} ∣ Polynomial.resultant f g d_f d_g`.
-
-Zero Puiseux series or Newton polygons required!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ResultantOrd
-
 open Polynomial Matrix
 open scoped BigOperators
-
-/-- Step gain `max(0, m - w·i) - max(0, m - w·(i + 1))` in `ℕ`. -/
 def stepGain (m w i : ℕ) : ℕ :=
   (m - w * i) - (m - w * (i + 1))
-
 lemma stepGain_sum (m w k : ℕ) :
     ∑ i ∈ Finset.range k, stepGain m w i = m - (m - w * k) := by
   induction k with
@@ -42,32 +24,23 @@ lemma stepGain_sum (m w k : ℕ) :
       have h1 : m - w * (k + 1) ≤ m - w * k := Nat.sub_le_sub_left (Nat.mul_le_mul_left w (Nat.le_succ k)) m
       have h2 : m - w * k ≤ m := Nat.sub_le m (w * k)
       omega
-
 lemma max_sub_eq_sub_sum_stepGain (m w k : ℕ) :
     m - w * k + ∑ i ∈ Finset.range k, stepGain m w i = m := by
   rw [stepGain_sum]
   have : m - w * k ≤ m := Nat.sub_le m (w * k)
   omega
-
-/-- List of all `2 * d_f * d_g` gains sorted in descending order. -/
 def allGainsSorted (df mf dg mg w : ℕ) : List ℕ :=
   let gf : List ℕ := (List.range df).flatMap fun i => List.replicate dg (stepGain mf w i)
   let gg : List ℕ := (List.range dg).flatMap fun j => List.replicate df (stepGain mg w j)
   (gf ++ gg).mergeSort (· ≥ ·)
-
-/-- Exact weighted resultant order lower bound `d_g·m_f + d_f·m_g - sum(top d_f·d_g gains)`. -/
 def resOrdWeighted (df mf dg mg w : ℕ) : ℕ :=
   if df = 0 then dg * mf
   else if dg = 0 then df * mg
   else dg * mf + df * mg - ((allGainsSorted df mf dg mg w).take (df * dg)).sum
-
-/-- Exact unweighted (`w = 1`) resultant order lower bound in closed form.
-Note: add `(df - mf) * (dg - mg)` BEFORE subtracting `df * dg` so `ℕ` subtraction never truncates! -/
 def resOrdExact (df mf dg mg : ℕ) : ℕ :=
   if df = 0 then dg * mf
   else if dg = 0 then df * mg
   else dg * mf + df * mg + (df - mf) * (dg - mg) - df * dg
-
 private lemma list_flatMap_sublist {α β : Type*} {l : List α} {f g : α → List β}
     (h : ∀ x ∈ l, (f x).Sublist (g x)) : (l.flatMap f).Sublist (l.flatMap g) := by
   induction l with
@@ -75,7 +48,6 @@ private lemma list_flatMap_sublist {α β : Type*} {l : List α} {f g : α → L
   | cons x xs ih =>
       simp only [List.flatMap_cons]
       exact (h x (by simp)).append (ih fun y hy => h y (by simp [hy]))
-
 private lemma list_sum_map_range (n : ℕ) (f : ℕ → ℕ) :
     ((List.range n).map f).sum = ∑ i ∈ Finset.range n, f i := by
   induction n with
@@ -83,16 +55,12 @@ private lemma list_sum_map_range (n : ℕ) (f : ℕ → ℕ) :
   | succ n ih =>
       rw [List.range_succ, List.map_append, List.sum_append, ih, Finset.sum_range_succ]
       simp
-
 private lemma list_sum_flatMap {α : Type*} (l : List α) (f : α → List ℕ) :
     (l.flatMap f).sum = (l.map fun x => (f x).sum).sum := by
   induction l with
   | nil => simp
   | cons x xs ih =>
       simp [List.flatMap_cons, List.sum_append, ih]
-
-/-- The sum of any `k`-element sub-multiset of `l` is at most the sum of the top `k` elements of
-`l.mergeSort (· ≥ ·)`. -/
 lemma sum_sublist_le_sum_take_sorted {s l : List ℕ} (hsub : s.Sublist l) :
     s.sum ≤ ((l.mergeSort (· ≥ ·)).take s.length).sum := by
   have hperm : (l.mergeSort (· ≥ ·)).Perm l := List.mergeSort_perm l (· ≥ ·)
@@ -146,10 +114,6 @@ lemma sum_sublist_le_sum_take_sorted {s l : List ℕ} (hsub : s.Sublist l) :
     rw [Multiset.coe_eq_coe.mpr hperm]
     exact Multiset.coe_le.mpr hsub.subperm
   simpa using haux (l.mergeSort (· ≥ ·)) hsorted (s : Multiset ℕ) hle
-
-/-- Every valid Sylvester permutation tuple `(i_r, j_{r'})` with `0 ≤ i_r ≤ d_f`, `0 ≤ j_{r'} ≤ d_g`,
-and `∑ i_r + ∑ j_{r'} = d_f · d_g` satisfies
-`∑ (m_f - w·i_r) + ∑ (m_g - w·j_{r'}) ≥ resOrdWeighted d_f m_f d_g m_g w`. -/
 theorem sylvester_tuple_val_ge (df mf dg mg w : ℕ)
     (ir : Fin dg → ℕ) (jr : Fin df → ℕ)
     (hi : ∀ r, ir r ≤ df) (hj : ∀ r', jr r' ≤ dg)
@@ -279,10 +243,6 @@ theorem sylvester_tuple_val_ge (df mf dg mg w : ℕ)
       (∑ r' : Fin df, ∑ v ∈ Finset.range (jr r'), stepGain mg w v) ≤
       ((allGainsSorted df mf dg mg w).take (df * dg)).sum at hbound
   omega
-
-/-- **Main Sylvester Resultant Valuation Theorem (over any commutative ring `R` and any `t ∈ R`):**
-If `f, g ∈ R[V]` satisfy `t^{m_f - w·i} ∣ f.coeff i` and `t^{m_g - w·j} ∣ g.coeff j`, then
-`t^{resOrdWeighted d_f m_f d_g m_g w} ∣ Polynomial.resultant f g d_f d_g`! -/
 theorem pow_dvd_resultant_of_weighted_ord {R : Type*} [CommRing R] (t : R)
     (f g : R[X]) (df mf dg mg w : ℕ)
     (hfd : f.natDegree ≤ df) (hgd : g.natDegree ≤ dg)
@@ -362,11 +322,6 @@ theorem pow_dvd_resultant_of_weighted_ord {R : Type*} [CommRing R] (t : R)
         intro r _
         simpa [(hbounds.2 r).2.2] using hf (ir r)
     exact (pow_dvd_pow t (sylvester_tuple_val_ge df mf dg mg w ir jr hi hj hsum)).trans hdvd_prod
-
-/-- **Exact unweighted (`w = 1`) Sylvester Resultant Valuation Theorem (with `+(df - mf)*(dg - mg)`!):**
-If `t^{mf - i} ∣ f.coeff i` and `t^{mg - j} ∣ g.coeff j`, then
-`t^{resOrdExact df mf dg mg} ∣ Polynomial.resultant f g df dg`!
-Uses the exact Sylvester permutation identity `(k - a)^2 + a*b ≥ a*b` on the top `a + b` rows! -/
 theorem pow_dvd_resultant_exact {R : Type*} [CommRing R] (t : R)
     (f g : R[X]) (df mf dg mg : ℕ)
     (hfd : f.natDegree ≤ df) (hgd : g.natDegree ≤ dg)
@@ -664,59 +619,24 @@ theorem pow_dvd_resultant_exact {R : Type*} [CommRing R] (t : R)
           exact_mod_cast hgoalZ
         · rw [Nat.sub_eq_zero_of_le (le_of_not_ge hsub)]; exact Nat.zero_le _
     exact (pow_dvd_pow t hexp).trans hdvd_prod
-
 end B6401ResultantOrd
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
 set_option maxHeartbeats 800000
-
-/-!
-# Exact local order theorems for `ker(D)` polynomials (Tables 1, 2, 3, 4) & Frobenius `f_1 = 0` descent
-
-Proves the algebraic local vanishing / resultant order bounds for `F ∈ K_{W_F}(d)` (`d ∈ {1, 2}`):
-1. `kerD1_local_ords`: If `F ∈ K(1)` has `twOrdGE (localShift x0 y0 F) k`, then
-   - `ord_{(t, u)}(A_0) ≥ k`, `ord_{(t, u)}(A_1) ≥ k`, `ord_{(t, u)}(C_0) ≥ k - 1`,
-   - hence `mult_{(x0, y0)}(f_0) ≥ 2k - 1` and `mult_{(x0, y0)}(f_1) ≥ 2k - 1`,
-   - and `(s, V)`-weighted order (`w = 2`) of `s^2 A_0(s^2, V)^2 + V A_1(s^2, V)^2` is `≥ 4k + 2`!
-2. `kerD2_local_ords`: If `F ∈ K(2)` has `twOrdGE (localShift x0 y0 F) k`, then
-   - `ord_{(t, u)}(A_0 + u B_2) ≥ k`, `ord_u(A_2(0, u)) ≥ k`, `ord_{(t, u)}(B_2) ≥ k - 2`,
-   - `ord_{(t, u)}(A_1) ≥ k`, `ord_{(t, u)}(C_0) ≥ k - 1`, `ord_{(t, u)}(C_1) ≥ k - 1`,
-   - hence `mult(f_0) ≥ 2k - 2`, `mult(f_1) ≥ 2k - 1`, `mult(f_2) ≥ 2k - 2`,
-   - and `(s, V)`-weighted order (`w = 2`) of `s^4 f_0^2 + V^2 f_2^2 + s^2 V f_1^2` is `≥ 4k + 4`!
-3. Exact resultant identities (Tables 1, 3, 4) combining with `pow_dvd_resultant_of_weighted_ord`
-   to give `v_ker` and `v_pln` (hence `max(v_ker, v_pln)`)!
-4. `frobenius_descent_f1_zero`: Over any finite field `F` of char 2, if `F ∈ K_{W_F}(2)[Z]` has
-   `F.coeff 1 = 0`, then `F(X, Y, R, w^2) = H(X, Y, R, w)^2` with `H.natDegree ≤ 1`, `2 * wdeg wY H = wdeg wY F`,
-   and `deg_w(H) ≤ deg_Z(F)`!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401KerDOrders
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open scoped BigOperators
-
-/-! ### Part 1: 2D shifted multiplicity & `(s, V)`-weighted order on `BiPoly A = A[X][Y]` -/
-
 section BivarOrd
-
 variable {A : Type*} [CommRing A]
-
-/-- Shifted bivariate polynomial `f(x0 + s, y0 + v)` in `A[s][v]`. -/
 noncomputable def shiftBi (x0 y0 : A) (f : BiPoly A) : BiPoly A :=
   (f.map (Polynomial.compRingHom (C x0 + X))).comp (C (C y0) + X)
-
-/-- Total 2D multiplicity at `(x0, y0)` is at least `m`: every `s^i v^j` with `i + j < m` vanishes. -/
 def biMultGE (x0 y0 : A) (f : BiPoly A) (m : ℕ) : Prop :=
   ∀ i j, i + j < m → ((shiftBi x0 y0 f).coeff j).coeff i = 0
-
-/-- Weighted `(s, V)`-order of `P(s, V) ∈ A[s][V]` (with `w(s) = 1, w(V) = w`) is at least `m`:
-for every `j`, `s^{m - w * j} ∣ P.coeff j`! -/
 def weightedOrdGE (w m : ℕ) (P : BiPoly A) : Prop :=
   ∀ j, X ^ (m - w * j) ∣ P.coeff j
-
 lemma biMultGE_iff_weightedOrdGE_one (x0 y0 : A) (f : BiPoly A) (m : ℕ) :
     biMultGE x0 y0 f m ↔ weightedOrdGE 1 m (shiftBi x0 y0 f) := by
   constructor
@@ -727,28 +647,21 @@ lemma biMultGE_iff_weightedOrdGE_one (x0 y0 : A) (f : BiPoly A) (m : ℕ) :
   · intro h i j hij
     have hd := (X_pow_dvd_iff).mp (h j)
     exact hd i (by omega)
-
 lemma shiftBi_add (x0 y0 : A) (f g : BiPoly A) :
     shiftBi x0 y0 (f + g) = shiftBi x0 y0 f + shiftBi x0 y0 g := by
   unfold shiftBi; simp [Polynomial.map_add, add_comp]
-
 lemma shiftBi_mul (x0 y0 : A) (f g : BiPoly A) :
     shiftBi x0 y0 (f * g) = shiftBi x0 y0 f * shiftBi x0 y0 g := by
   unfold shiftBi; simp [Polynomial.map_mul, mul_comp]
-
 lemma shiftBi_C (x0 y0 : A) (p : Polynomial A) :
     shiftBi x0 y0 (C p) = C (p.comp (C x0 + X)) := by
   unfold shiftBi; simp [map_C, C_comp]
-
 lemma shiftBi_X (x0 y0 : A) :
     shiftBi x0 y0 (X : BiPoly A) = C (C y0) + X := by
   unfold shiftBi; simp
-
 lemma shiftBi_pow (x0 y0 : A) (f : BiPoly A) (n : ℕ) :
     shiftBi x0 y0 (f ^ n) = (shiftBi x0 y0 f) ^ n := by
   unfold shiftBi; simp [Polynomial.map_pow, pow_comp]
-
-/-- Exact `resOrdExact` lower bound for `Res_Y(f, g)` from 2D multiplicities at `(x0, y0)`! -/
 theorem pow_dvd_resultant_of_biMultGE (x0 y0 : A) (f g : BiPoly A) (df mf dg mg : ℕ)
     (hf : biMultGE x0 y0 f mf) (hg : biMultGE x0 y0 g mg)
     (hdegf : f.natDegree ≤ df) (hdegg : g.natDegree ≤ dg) :
@@ -770,9 +683,6 @@ theorem pow_dvd_resultant_of_biMultGE (x0 y0 : A) (f g : BiPoly A) (df mf dg mg 
     nlinarith only [hmap, hX]
   exact pow_dvd_resultant_exact (X : Polynomial A) (shiftBi x0 y0 f) (shiftBi x0 y0 g)
     df mf dg mg hdeg1 hdeg2 (fun i => by simpa using h1 i) (fun j => by simpa using h2 j)
-
-/-- Exact `X - C x0` divisibility of `Res_Y(f, g)` (invariance of resultant under `Y ↦ Y + y0`
-and functoriality under `X ↦ X + x0`)! -/
 lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
     (hdegf : f.natDegree ≤ df) (hdegg : g.natDegree ≤ dg) :
     Polynomial.resultant (shiftBi x0 y0 f) (shiftBi x0 y0 g) df dg =
@@ -786,7 +696,6 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
       Polynomial.resultant (p.comp (C c + X)) (q.comp (C c + X)) df dg =
         Polynomial.resultant p q df dg := by
     intro p q c hp hq
-    -- Unipotent upper-triangular matrix M k : Matrix (Fin k) (Fin k) (Polynomial A) of `h ↦ h.comp (C c + X)`!
     let M (k : ℕ) : Matrix (Fin k) (Fin k) (Polynomial A) :=
       Matrix.of fun i j =>
         if i.val ≤ j.val then ((Nat.choose j.val i.val : ℕ) : Polynomial A) * c ^ (j.val - i.val)
@@ -798,7 +707,6 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
       rw [Matrix.det_of_upperTriangular htri]
       apply Finset.prod_eq_one; intro i _
       dsimp [M]; simp [Nat.choose_self]
-    -- Show coeff i (h.comp (C c + X)) = ∑ j : Fin k, M k i j * h.coeff j for any h with natDegree < k (or coeff ≥ k = 0)!
     have hcomp_coeff : ∀ (k : ℕ) (h : BiPoly A), (∀ d ≥ k, h.coeff d = 0) →
         ∀ i : Fin k, (h.comp (C c + X)).coeff i.val = ∑ j : Fin k, M k i j * h.coeff j.val := by
       intro k h hh i
@@ -839,8 +747,6 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
             C (((Nat.choose j.val l : ℕ) : Polynomial A) * c ^ (j.val - l)) * X ^ l by
           rw [← C_pow, ← C_eq_natCast, map_mul]; ring]
         rw [coeff_C_mul_X_pow, if_neg hne.symm]
-    -- Block-diagonal matrix B = reindex (M df ⊕ M dg) on Fin (df + dg) has det = 1 and satisfies
-    --   M (df + dg) * sylvester p q df dg = sylvester (p.comp (C c + X)) (q.comp (C c + X)) df dg * B!
     let B : Matrix (Fin (df + dg)) (Fin (df + dg)) (Polynomial A) :=
       (Matrix.fromBlocks (M df) 0 0 (M dg)).reindex finSumFinEquiv finSumFinEquiv
     have hdetB : B.det = 1 := by
@@ -849,7 +755,6 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
     have hSylMul : M (df + dg) * Polynomial.sylvester p q df dg =
         Polynomial.sylvester (p.comp (C c + X)) (q.comp (C c + X)) df dg * B := by
       apply Matrix.ext; intro i j
-      -- Notice (sylvester p q df dg) column j = coeffs of X^j₁ * q (for j = castAdd j₁) or X^j₂ * p (for j = natAdd j₂)!
       have hcol_g : ∀ (r' : Fin df) (k : Fin (df + dg)),
           Polynomial.sylvester p q df dg k (Fin.castAdd dg r') = (X ^ r'.val * q).coeff k.val := by
         intro r' k
@@ -921,7 +826,6 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
             rw [hcol_gc]
             simp [B, Matrix.reindex_apply, Matrix.submatrix_apply]
           rw [hLHS, hRHS, mul_comp, pow_comp, X_comp]
-          -- Expand (C c + X)^r' = ∑ l : Fin df, C (M df l r') * X^l!
           have hpow_r : (C c + X : BiPoly A) ^ r'.val = ∑ l : Fin df, C (M df l r') * X ^ l.val := by
             apply Polynomial.ext; intro d; rw [finset_sum_coeff]
             have h := hcomp_coeff df (X ^ r'.val) (fun d' hd' => by
@@ -1003,34 +907,16 @@ lemma resultant_shiftBi (x0 y0 : A) (f g : BiPoly A) (df dg : ℕ)
     exact hdet.symm
   rw [htrans (f.map φ) (g.map φ) (C y0) (natDegree_map_le.trans hdegf) (natDegree_map_le.trans hdegg), hmap]
   rfl
-
 end BivarOrd
-
-/-! ### Part 2: Exact char-2 local order extraction for `deg_R = 1` and `deg_R = 2` in `ker(D)` -/
-
 section KerDLocalOrders
-
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- Extract the 3 shifted `(t, u)` bivariate parts `(A0, A1, C0)` of a `deg_R ≤ 1` element of `ker(D)`:
-`localShift(F) = A0(t, u) + R * A1(t, u) + w * C0(t, u)`!
-By `localBasis_linearIndependent_mod`, `twOrdGE (localShift F) k` IMMEDIATELY forces
-`ord(A0) ≥ k`, `ord(A1) ≥ k`, and `ord(C0) ≥ k - 1`! -/
 theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     (f_coord : KerDIdx wY W_F 1 → F)
     (hvan : twOrdGE (∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) k) :
     let Fpoly : ContactPoly F := ∑ e : KerDIdx wY W_F 1, cC (f_coord e) * kerDBasisPoly e.1
     biMultGE x0 y0 (Fpoly.coeff 0) (2 * k - 1) ∧
     biMultGE x0 y0 (Fpoly.coeff 1) (2 * k - 1) := by
-  -- Express localShift(F) directly in the free basis LocalBasisIdx k 1!
-  -- Because s = 1, every (k1, r1, b1, a1) ∈ KerDIdx wY W_F 1 has k1 + r1 ≤ 1, so:
-  --   (k1, r1) ∈ {(0, 0), (1, 0), (0, 1)}!
-  -- Therefore kerDLocalPoly x0 y0 e ALREADY has q + j ≤ 1, meaning j < 2 AUTOMATICALLY — NO t R^2 reduction ever occurs!
-  -- Every monomial t^a' u^b' (q=0, j=0), R t^a' u^b' (q=0, j=1), w t^a' u^b' (q=1, j=0) with q + a' + b' < k
-  -- is ALREADY an element of LocalBasisIdx k 1!!
-  -- Hence by `localBasis_linearIndependent_mod`, ALL coefficients with a' + b' < k (for A0, A1) and a' + b' < k - 1 (for C0) are ZERO!
   intro Fpoly
-  -- Define shifted coefficients A0(a', b'), A1(a', b'), C0(a', b')!
   let A0 (a' b' : ℕ) : F :=
     ∑ e : KerDIdx wY W_F 1,
       if e.1.1 = 0 ∧ e.1.2.1 = 0 then
@@ -1055,11 +941,9 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         f_coord e * (Nat.choose e.1.2.2.2 a' : F) * (x0 ^ 2) ^ (e.1.2.2.2 - a') *
           ((Nat.choose e.1.2.2.1 b' : F) * (y0 ^ 2) ^ (e.1.2.2.1 - b'))
       else 0
-  -- Note: for every idx : LocalBasisIdx k 1, kerDLocalNF k 1 x0 y0 e idx equals the exact coefficient of A0, A1, C0!
   have hNF0 : ∀ idx : LocalBasisIdx k 1,
       (∑ e : KerDIdx wY W_F 1, f_coord e * kerDLocalNF k 1 x0 y0 e.1 idx) = 0 := by
     apply localBasis_linearIndependent_mod k 1
-    -- localShift F - ∑ idx, NF * basis ∈ (t, w)^k, and localShift F ∈ (t, w)^k, so ∑ idx, NF * basis ∈ (t, w)^k!
     have hdiff : twOrdGE ((∑ e : KerDIdx wY W_F 1, locC (f_coord e) * kerDLocalPoly x0 y0 e.1) -
         ∑ idx : LocalBasisIdx k 1, locC (∑ e : KerDIdx wY W_F 1, f_coord e * kerDLocalNF k 1 x0 y0 e.1 idx) *
           localBasisElem idx.1) k := by
@@ -1095,7 +979,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     have hcomb := twOrdGE_sub hvan hdiff
     rw [sub_sub_cancel (G := LocalPoly F)] at hcomb
     exact hcomb
-  -- Evaluate hNF0 at (0, 0, a', b'), (0, 1, a', b'), (1, 0, a', b') to show A0=0, A1=0 (a'+b' < k), C0=0 (a'+b'+1 < k)!
   have hred_self : ∀ (q j a' b' : ℕ) (idx : LocalBasisIdx k 1),
       j < 2 → q + a' + b' < k →
       reduceMonomialCoords k 1 q j a' b' idx = if idx.1 = (q, j, a', b') then 1 else 0 := by
@@ -1146,7 +1029,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     rcases e with ⟨⟨k1, r1, b1, a1⟩, he⟩
     have hmem := (mem_kerDIdxFinset_iff wY W_F 1 hwY k1 r1 b1 a1).mp he
     unfold kerDLocalNF
-    -- Only (k1, r1) ∈ {(0, 0), (1, 0), (0, 1)} are possible!
     have hcases : (k1 = 0 ∧ r1 = 0) ∨ (k1 = 1 ∧ r1 = 0) ∨ (k1 = 0 ∧ r1 = 1) := by omega
     rcases hcases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
     · simp only [true_and, ↓reduceIte, hred_any 0 0 _ _ idx (by omega), idx, Prod.mk.injEq,
@@ -1287,14 +1169,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
         apply Finset.sum_eq_zero; intro a'' ha''; apply Finset.sum_eq_zero; intro b'' _
         have hne : a' ≠ a'' := by have := Finset.mem_range.mp ha''; omega
         simp [hne]
-  -- Now read off shiftBi x0 y0 (Fpoly.coeff 0) and shiftBi x0 y0 (Fpoly.coeff 1) in terms of A0, A1, C0!
-  -- Specifically:
-  --   coeff (2*b') (2*a') of shiftBi(f0) = A0 a' b'
-  --   coeff (2*b'+1) (2*a') of shiftBi(f0) = C0 a' b'
-  --   all odd-s coefficients of shiftBi(f0) = 0!
-  --   coeff (2*b') (2*a') of shiftBi(f1) = A1 a' b'
-  --   coeff (2*b') (2*a'+1) of shiftBi(f1) = C0 a' b'
-  --   all odd-v coefficients of shiftBi(f1) = 0!
   have hpow_even : ∀ (c : F) (n : ℕ), ((C c + X : Polynomial F) ^ 2) ^ n =
       ∑ l ∈ Finset.range (n + 1), C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l)) * X ^ (2 * l) := by
     intro c n
@@ -1329,7 +1203,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       else if i % 2 = 0 ∧ j % 2 = 1 then C0 (i / 2) (j / 2)
       else 0 := by
     intro i j
-    -- Expand Fpoly.coeff 0 = ∑ e, C (C (f_coord e)) * (kerDBasisPoly e.1).coeff 0
     have hf0 : Fpoly.coeff 0 =
         ∑ e : KerDIdx wY W_F 1,
           if e.1.1 = 0 ∧ e.1.2.1 = 0 then
@@ -1539,7 +1412,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     · -- k1 = 1, r1 = 0: term is 0!
       simp only [true_and, false_and, zero_ne_one, one_ne_zero, and_false, ↓reduceIte]
       unfold shiftBi; simp
-  -- Similarly for f1 = Fpoly.coeff 1!
   have hshift_f1 : ∀ i j, ((shiftBi x0 y0 (Fpoly.coeff 1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then A1 (i / 2) (j / 2)
       else if i % 2 = 1 ∧ j % 2 = 0 then C0 (i / 2) (j / 2)
@@ -1722,7 +1594,6 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
       · apply Finset.sum_eq_zero; intro m _; rw [if_neg (by omega), coeff_zero]
     · simp only [true_and, false_and, zero_ne_one, one_ne_zero, and_false, ↓reduceIte]
       unfold shiftBi; simp
-  -- Finally read off biMultGE (2*k - 1) for both f0 and f1!
   constructor
   · intro i j hij
     rw [hshift_f0]
@@ -1736,24 +1607,16 @@ theorem kerD1_local_ords {wY W_F k : ℕ} (hwY : 0 < wY) (x0 y0 : F)
     · exact hA1_zero (i / 2) (j / 2) (by omega)
     · exact hC0_zero (i / 2) (j / 2) (by omega)
     · rfl
-
-/-! ### Part 3: Frobenius `f_1 = 0` descent for `deg_R = 2` over a finite field of char 2 -/
-
-/-- Over any finite field `F` of characteristic 2, the Frobenius map `x ↦ x^2` is a ring equivalence,
-giving an exact square-root ring homomorphism `frobSqrt : F →+* F` with `(frobSqrt a)^2 = a`! -/
 noncomputable def frobEquiv (F : Type*) [Field F] [Fintype F] [CharP F 2] : F ≃+* F :=
   RingEquiv.ofBijective (frobenius F 2)
     ((Fintype.bijective_iff_injective_and_card (frobenius F 2)).mpr
       ⟨frobenius_inj F 2, rfl⟩)
-
 lemma frobEquiv_symm_sq {F : Type*} [Field F] [Fintype F] [CharP F 2] (a : F) :
     ((frobEquiv F).symm a) ^ 2 = a := by
   have h := (frobEquiv F).apply_symm_apply a
   change frobenius F 2 ((frobEquiv F).symm a) = a at h
   rwa [frobenius_def] at h
-
 end KerDLocalOrders
-
 end B6401KerDOrders
 end ProximityPrize.SubmissionBinaryLower
 end

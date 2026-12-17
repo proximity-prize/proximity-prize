@@ -354,8 +354,8 @@ variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 
 theorem normLinear (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
     ∃ U⊆S,S.card≤ U.card+30000000 ∧ ∃ A B0 B1 C0 C1 C2 C3:K[X],
-      A≠0∧A.natDegree≤309000∧B0.natDegree≤309000∧B1.natDegree≤309000 ∧
-      C0.natDegree≤4503300∧C1.natDegree≤4503300∧C2.natDegree≤4503300∧C3.natDegree≤4503300 ∧
+      A≠0∧A.natDegree≤312197∧B0.natDegree≤312197∧B1.natDegree≤312197 ∧
+      C0.natDegree≤4506497∧C1.natDegree≤4506497∧C2.natDegree≤4506497∧C3.natDegree≤4506497 ∧
       ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1) ∧
         f.c z=h*cubic47 (zc47 q z) C0 C1 C2 C3) ∧
         f.H^3 ∣ cubic47 (zc47 q z) C0 C1 C2 C3+A*(f.Y0+C (z^q)*f.Y1)^4+
@@ -415,12 +415,12 @@ structure LinearJet where
   P:K[X]
   h:K→K[X]
   an:A≠0
-  ad:A.natDegree≤309000
-  b0d:B₀.natDegree≤309000
-  b1d:B₁.natDegree≤309000
-  c0d:C₀.natDegree≤4503300
-  c1d:C₁.natDegree≤4503300
-  pd:P.natDegree≤2419148
+  ad:A.natDegree≤312197
+  b0d:B₀.natDegree≤312197
+  b1d:B₁.natDegree≤312197
+  c0d:C₀.natDegree≤4506497
+  c1d:C₁.natDegree≤4506497
+  pd:P.natDegree≤2426130
   ea: ∀z∈S,f.a z=h z*A
   eb: ∀z∈S,f.b z=h z*(B₀+zc47 q z*B₁)
   ec: ∀z∈S,f.c z=h z*(C₀+zc47 q z*f.H*P+zc47 q z^2*C₁)
@@ -453,7 +453,7 @@ theorem linearJet (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
     rw [show D1-f.H*(B0*f.Y1^2+B1*f.Y0^2)=C1 by unfold D1;ring] at dv
     exact dv
   obtain ⟨P,ep⟩:=hp
-  have pd:P.natDegree≤2419148:=by
+  have pd:P.natDegree≤2426130:=by
     by_cases pn:P=0
     · simp [pn]
     rw [ep,natDegree_mul f.hn pn] at e1

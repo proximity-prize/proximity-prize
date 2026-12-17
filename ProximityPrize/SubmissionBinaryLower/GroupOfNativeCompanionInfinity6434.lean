@@ -9,9 +9,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -25,18 +23,14 @@ set_option Elab.async false
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I]
-
 noncomputable def nativeRead (w W s q T : ℕ) : (CP K)→ₗ[K]Global K w W s q T where
   toFun := B6402QuotientSpace.read w W s q T
   map_add' _ _ := by funext i; simp [B6402QuotientSpace.read,coord]
   map_smul' _ _ := by funext i; simp [B6402QuotientSpace.read,coord,Polynomial.coeff_smul]
-
 noncomputable def gradedNative (a : R K) (w W s q T J : ℕ) :
     (GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) →ₗ[K] Global K w W s q T :=
   (nativeRead w W s q T).comp (gradedSource a w W s q T J)
-
 attribute [local irreducible] gradedSource
-
 theorem reconstructed_native {a : R K} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     (w W s q T J : ℕ) (hw : 1< w)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) :
@@ -46,9 +40,7 @@ theorem reconstructed_native {a : R K} (an : a≠0) (ab : (line a a.derivative).
   change source q T (B6402QuotientSpace.read w W s q T
     (gradedSource a w W s q T J u))=_
   rw [←e,read_source (by omega)]
-
 attribute [local irreducible] gradedNative
-
 end
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates B6402QuotientSpace
@@ -57,7 +49,6 @@ open B6402ExceptionalSystem
 open scoped BigOperators
 set_option autoImplicit false
 variable {K : Type} [Field K] [CharP K 2]
-
 theorem graded_ordinate_zero (a : K[X][X]) (w W s q T J : ℕ) (hw : 0< w)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K)
     (k j : ℕ) (hj : J+s< j) : ((gradedSource a w W s q T J u).coeff k).coeff j=0 := by
@@ -70,7 +61,6 @@ theorem graded_ordinate_zero (a : K[X][X]) (w W s q T J : ℕ) (hw : 0< w)
   have h := d.property.2.1
   unfold cut at h
   omega
-
 theorem shifted_graded_native {a : K[X][X]} (an : a≠0) (ab : (line a a.derivative).IsPrimitive)
     {w W s q T J : ℕ} (hw : 1< w) (x : K) (y : K[X]) (hy : y.natDegree≤ q)
     (u : GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) (j : ℕ) :
@@ -97,19 +87,14 @@ theorem shifted_graded_native {a : K[X][X]} (an : a≠0) (ab : (line a a.derivat
     unfold coord
     rw [graded_ordinate_zero a w W s q T J hw0 u _ _ he,coeff_zero]
   exact (h wt wy j).mono (by omega) le_rfl le_rfl
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end
 section
 set_option Elab.async false
-
--- merged module TotalDegreeMixedMiss6407
 section Merged_TotalDegreeMixedMiss6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402ExceptionalSupport
@@ -122,20 +107,13 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R] [Fintype B]
-
 noncomputable abbrev BadRows (B : Type*) (s m b J T H : ℕ) :=
   Targets Empty B s m b J T H
-
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-
 end Merged_TotalDegreeMixedMiss6407
-
--- merged module MixedP64Capture6407
 section Merged_MixedP64Capture6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedP64
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402PrimarySystem B6402MixedDegree B6402RegularSystem
 open B6402ExceptionalSystem B6402ExceptionalQuartic B6402InterpolationPrice B6402HardAuxiliary
@@ -147,20 +125,14 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I] [DecidableEq I]
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedP64
-
 end Merged_MixedP64Capture6407
 end
 section
 set_option Elab.async false
-
--- merged module MixedGradedShear6407
 section Merged_MixedGradedShear6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402ExceptionalSupport
@@ -174,17 +146,10 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R] [Fintype B]
-
-/-- Separate dependent fibres allow different missed-coordinate depths at
-order-one and exceptional order-two sites in the same interpolation. -/
 abbrev ExceptionalColumns (B : Type*) (s JB T H : ℕ) (depth degree : B→ℕ) :=
   Σ i : B,Σ j : Fin (depth i),↥(auxBox s JB T H (degree i) j.val)
-
 abbrev ExceptionalRows (B : Type*) (s JB T H : ℕ) (depth : B→ℕ) :=
   Σ i : B,Σ j : Fin (depth i),↥(testBox s JB T H j.val)
-
-/-- Native shear slots with arbitrary primary contact orders and independently
-selected regular and exceptional missed-coordinate rows. -/
 theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -306,7 +271,6 @@ theorem interpolate_with_regular_depths {w W WF s q T H J JB : ℕ}
       · exact (shifted_graded_native dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
     exact B6402ExceptionalInterpolation.detects (bf i) (a i) (L i) g (U',zread i z)
       hH (hd i) (hf i) (ha i) (hL i) gr e
-
 theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB ∨ J+s≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -341,7 +305,6 @@ theorem interpolate_with_support {w W WF s q T H J JB : ℕ}
   interpolate_with_regular_depths hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
     (fun r => primaryOrder (reg r)) exceptionalDepth fc F heq height hirr slope inv hirrK d dn dp
     cap fdeg ord exactOrd a L db hd hLne ha hL surplus
-
 theorem interpolate {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -375,17 +338,11 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
         (localSource (x (bad r)) (y (bad r)) u)) :=
   interpolate_with_support hw hs hH (Or.inl hJB) x y hy orders primaryOrder reg bad regularDepth exceptionalDepth
     fc F heq height hirr slope inv hirrK d dn dp cap fdeg ord exactOrd a L db hd hLne ha hL surplus
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
 end Merged_MixedGradedShear6407
-
--- merged module MixedTotalInterpolation6407
 section Merged_MixedTotalInterpolation6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402ExceptionalSupport
@@ -399,8 +356,6 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R] [Fintype B]
-
-/-- Total-degree columns with variable primary contact and missed-site depths. -/
 theorem interpolate {w W WF s q T H J JB : ℕ}
     (hw : 1< w) (hs : 1≤ s) (hH : H≤ T) (hJB : W/(w-1)≤ JB)
     (x : I→ K) (y : I→ K[X]) (hy : ∀ i,(y i).natDegree≤ q)
@@ -523,24 +478,18 @@ theorem interpolate {w W WF s q T H J JB : ℕ}
       (shifted_source hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl hJB le_rfl
     exact B6402ExceptionalInterpolation.detects (bf i) (a i) (L i) g (U',zread i z)
       hH (hd i) (hf i) (ha i) (hL i) gr e
-
-/-- Total degree controls the ordinate cap needed by mixed native capture. -/
 theorem resultant_ordinate_cap (F G : ContactPoly (Polynomial K)) (s J : ℕ)
     (f0 : (F.coeff 0).natDegree≤5) (f1 : (F.coeff 1).natDegree≤4)
     (cap : totalDegree G≤ J) : (resultant F G 1 s).natDegree≤ J+4*s := by
   apply B6402MissedFibres.resultant_ordinate_degree F G s J f0 f1
   intro j _ ne
   exact totalCap_coeff (totalDegree_le.mp cap) j ne
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
-
 end Merged_MixedTotalInterpolation6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6402HardFactor
 open B6402MixedDegree B6402PrimarySystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalSupport P64Found P64LineOrder
@@ -553,10 +502,6 @@ set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-/-- The native local zero-slope fibre, with its ordinary root removed.
-For orders one and two, the remaining ordinate degrees are at most four
-and two respectively. -/
 theorem exceptional_fibre {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤ H) (i : I) (bad : B6407LabelFibre.exceptional f i) :
     ∃ L : Fibre K,L≠0 ∧ Bounds L 0 (5-(2*f.k i-1)) H ∧
@@ -596,14 +541,11 @@ theorem exceptional_fibre {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ 
       simpa using (support a b j nz).2.2
   · change p=_
     rw [ep,show g=X^(2*f.k i-1)*L from form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6402HardFactor B6402MixedDegree
 open B6401ListAndMCA (evalZBiPoly)
@@ -616,15 +558,12 @@ set_option maxRecDepth 5400
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407Table4Common B6402PrimarySystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalSupport P64Found
 open B6407HybridP64 (linePow)
-
 def CubicJetsStable {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (z : K) : Prop :=
   ∀ i : I, (seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0).eval z=0 →
     seedJet f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 0 3 0=0
-
 private theorem drop40 {J : Type} [Fintype J] (p : J→ K[X]) (H : ℕ)
     (cap : ∀ j,(p j).natDegree≤ H) :
     ∃ E : Finset K,E.card≤ Fintype.card J*H ∧ ∀ z∉E,∀ j,(p j).eval z=0 → p j=0 := by
@@ -641,7 +580,6 @@ private theorem drop40 {J : Type} [Fintype J] (p : J→ K[X]) (H : ℕ)
     apply hz
     apply Finset.mem_biUnion.mpr
     exact ⟨j,Finset.mem_univ _,Multiset.mem_toFinset.mpr ((mem_roots n).mpr root)⟩
-
 theorem stable_cubic_jets {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤106*q) :
     ∃ E : Finset K,E.card≤1400000000*q ∧ ∀ z∉E,CubicJetsStable f z := by
@@ -652,34 +590,25 @@ theorem stable_cubic_jets {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
   refine ⟨E,loss.trans ?_,prop⟩
   rw [BinaryLargeGap.index_card,B6401Params.N]
   omega
-
 noncomputable def nativeDegreeOne (D : KerD45Data) : ℕ :=
   (Finset.univ.filter fun i : I => D.k i=2 ∧
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
     (D.gj 1).derivative.eval (BinaryIRSProfile.domain i)=0).card
-
 end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 set_option autoImplicit false
 set_option maxHeartbeats 850000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 private theorem nz38 (v : K[X]) (vn : v≠0) : planeMap v≠0 :=
   fun z => vn ((IsFractionRing.injective K[X] E) (by simpa using z))
-
-/-- If the second numerator is too tall for the first source, its product with
-the first denominator is the unique leading term of the cross polynomial. -/
 theorem cross_degree_split6438 {D : KerD45Data} {s : KerD45Syzygy D}
     {p q : K[X]} {R T : E} (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -738,19 +667,15 @@ theorem cross_degree_split6438 {D : KerD45Data} {s : KerD45Syzygy D}
   unfold NativeAlphaData.cross at pc
   rw [natDegree_add_eq_right_of_natDegree_lt lt,hi] at pc
   omega
-
 end
 section
-
 set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 5200
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 attribute [local irreducible] Ndom
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
-
 private theorem high_degree (A : NativeAlphaData s p q R T) : 524288 ≤ A.nu.natDegree := by
   let L := ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
   have right : ((C A.gamma)^4*L).natDegree ≤ 2 := by
@@ -766,7 +691,6 @@ private theorem high_degree (A : NativeAlphaData s p q R T) : 524288 ≤ A.nu.na
   have d := natDegree_add_le (A.nu^4) ((C A.gamma)^4*L)
   rw [←form,locator_degree,natDegree_pow] at d
   omega
-
 theorem companion_T_degree39 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Rn : R ≠ 0) (Tn : T ≠ 0) (phi : A.secondPhi B≠0)
@@ -820,9 +744,6 @@ theorem companion_T_degree39 (A : NativeAlphaData s p q R T)
     omega
   have tb := pair.1
   omega
-
-/-- Treat the denominator and numerator contributions separately in the second
-companion. The latter is controlled by the signed degree of R. -/
 theorem split_infinity_6434 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (Rn : R ≠ 0) (Tn : T ≠ 0) (phi : A.secondPhi B≠0)
@@ -885,7 +806,6 @@ theorem split_infinity_6434 (A : NativeAlphaData s p q R T)
   · have hb := second r
     change _ ∨ 524288-spatialDegree R-dz ≤ _
     omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 end

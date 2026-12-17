@@ -1,22 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResultant
 open B6407ExteriorNative B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 1900000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 local notation "I" => BinaryIRSProfile.Index
-
-/-- The quotient auxiliary polynomial uses the original locator as denominator, with numerator vanishing at all high sites. -/
 theorem native_auxiliary_denominator_of_ratio {D:KerD45Data} (q d e:K[X]) (m:ℕ)
     (d_ne:d≠0) (e_ne:e≠0) (coprime:IsCoprime d e)
     (odd_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -96,5 +90,4 @@ theorem native_auxiliary_denominator_of_ratio {D:KerD45Data} (q d e:K[X]) (m:ℕ
   have eq:=D.n_sum_eq_N
   change D.n0+D.n1+D.n2+D.n3=2097152 at eq
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

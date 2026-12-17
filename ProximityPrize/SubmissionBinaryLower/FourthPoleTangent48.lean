@@ -18,7 +18,6 @@ theorem shifted (Q:Tri K) (x:K) (y:K[X]) (z:K):
     sd47 x y z Q=shiftBi x (y.eval z) (specialize Q z):=by
   rw [sd47,lineShiftHom_apply]
   exact seed_line_shift Q x y z
-
 theorem solved (F:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (d:ℕ)
     (lf:F.natDegree≤1) (df:contactDeriv F=0) (test:Sheared F x y Q d)
     (z:K) (hn:(fibre F x y 1).eval z≠0)
@@ -57,6 +56,5 @@ theorem solved (F:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (d:ℕ)
       add_sub_cancel,comp_X] at ts
   exact ts
 end Tangent
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -16,7 +16,6 @@ open B6402MissedFibres B6402LocatorDivision BCHKSSubstitutionVanish Tangent47
 variable {ι:Type} [Fintype ι] [DecidableEq ι]
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
-
 open B6402QuotientSpace
 def raw (F:ContactPoly (Polynomial K)) (w W s q T:ℕ):Global K w W s q T →ₗ[K] Tri K where
   toFun u:=F.resultant (source q T u) 1 s
@@ -25,7 +24,6 @@ def raw (F:ContactPoly (Polynomial K)) (w W s q T:ℕ):Global K w W s q T →ₗ
   map_smul' c u:=by
     simp only [source_smul,resultant_deg1_char2,cC,coeff_C_mul,mul_assoc,← Finset.mul_sum]
     rw [RingHom.id_apply,Algebra.smul_def];rfl
-
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
 set_option maxHeartbeats 1300000 in
@@ -65,6 +63,5 @@ theorem sweep [Fintype K] {E:Type} (w W WF s q T J d b:ℕ) (bonus:K→ℕ) (h:�
     simpa only [one_mul] using weightedSupportDegree_resultant_le F G w WF W 1 s fweight gw (by simpa using hwf)
   exact Nat.le_sub_of_add_le ((coeffWeight_le_of_ne Q w j hj).trans h)
 end FixedData
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

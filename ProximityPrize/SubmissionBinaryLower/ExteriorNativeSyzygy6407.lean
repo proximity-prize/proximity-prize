@@ -3,9 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6407Table4Common B6402HardFactor
@@ -22,7 +20,6 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 theorem det_zero (D:KerD45Data) (wf:D.W_F=5510000) (uniform: ∀ i,D.k i=2):
     D.detM=0:=by
   by_contra nd
@@ -35,5 +32,4 @@ theorem det_zero (D:KerD45Data) (wf:D.W_F=5510000) (uniform: ∀ i,D.k i=2):
   rw [wf] at p
   norm_num [wY] at p
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative

@@ -30,7 +30,6 @@ theorem jet_via_shift (D j m:ℕ) (P Q:K[X][X]) (L:K[X])
   rw [map_sub,sub_eq_zero] at E
   rw [E]
   exact g.jet_dvd D j u Q L clip
-
 theorem horizontal [Fintype K] (D j m n:ℕ) (a L:K[X])
     (nz:a*L≠0) (room:(a*L).natDegree+n≤ Fintype.card K)
     (size:d+2*(a.natDegree+(m+D*d))< g.S.card*d) (hd:j≤ D)
@@ -53,6 +52,5 @@ theorem horizontal [Fintype K] (D j m n:ℕ) (a L:K[X])
   ext i
   exact congrFun zero (⟨u,hu⟩,i)
 end Graph
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

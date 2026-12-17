@@ -18,26 +18,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace T47
 open Matrix
-
 def tail50 (t R V S A B c m n:K[X]):Fin 7→ K[X]:=
   let H:=R*V
   let L:=R*S.derivative+R.derivative*S
   ![0,(t*H*c).derivative,t*(H*m+L*c),(t*H*B).derivative,
       t*(H*n+L*B),(t*H*A).derivative,t*(L*A)]
-
 theorem elim50 (t R V S W xx u n:K[X])
     (sl:xx.derivative=0) (ue:u=xx*V+t*W) (ne:n=R+xx*S):
     let H:=R*V
@@ -57,9 +52,7 @@ theorem elim50 (t R V S W xx u n:K[X])
   rw [derivative_mul,derivative_mul]
   linear_combination t*V*u*en+t*R*n*eu+t*u*(R*S.derivative+R.derivative*S)*dn-
     t*n*u*(R.derivative*V+R*V.derivative)*CharTwo.two_eq_zero (R:=K[X])
-
 def ph50 (A B c u n:K[X]):=A*u^4+B*u^2*n^2+c*n^4
-
 theorem raw50 (D:KerD45Data) (t A B m e u n:K[X])
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
     (tn:t≠0) (graph:liftC D u (n*t)=0):
@@ -70,7 +63,6 @@ theorem raw50 (D:KerD45Data) (t A B m e u n:K[X])
   simp only [liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,derivative_fourth,derivative_square] at graph
   unfold ph50
   linear_combination graph
-
 theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7):
     let H:=R*V
     let L:=R*S.derivative+R.derivative*S
@@ -81,7 +73,6 @@ theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7):
       ((t*H).derivative*n*u+t*L*u^2)*ph50 A B c u n:=by
   norm_num [tail50,dotProduct,Fin.sum_univ_succ,projVandermonde_apply,Fin.rev,ph50,derivative_mul]
   <;> ring
-
 theorem divis50 (D:KerD45Data) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
     (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
     (tn:t≠0) (graph:liftC D (a i) (b i*t)=0)
@@ -106,7 +97,6 @@ theorem divis50 (D:KerD45Data) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin
 end T47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -127,9 +117,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
@@ -137,15 +125,12 @@ def Jet50 (D:KerD45Data) (t:K[X]):Prop:=
   ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧Family47.Mi D 1=t*m∧Family47.Mi D 2=t^3*n ∧
   IsCoprime t H∧t^2∣(t*H*A).derivative∧t^2∣(t*H*B).derivative∧t^2∣(t*H*D.gj 0).derivative ∧
   t∣H*m+L*D.gj 0∧t∣H*n+L*B∧t∣L*A
-
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
     Jet50 (x.d u.z u.hz.mem).D v.t:=by
   let d:=x.d u.z u.hz.mem
@@ -170,10 +155,8 @@ theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
     (mul_dvd_mul_iff_left v.tn).mp (by rwa [←pow_two])
   exact ⟨A,B,M,E,_,_,(x.a u.z u.hz.mem).symm.trans pa,(x.b u.z u.hz.mem).symm.trans pb,
     pm,pe,rt.symm.mul_right v.cop,sols 5,sols 3,sols 1,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthRoofDet48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveGlobal47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -21,9 +20,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
@@ -59,9 +56,7 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   rw [show (7:ℕ)=3+4 by decide,pow_add]
   exact mul_dvd_mul dvd_rfl (op_local_dvd A B G δ R M κ hκ flat x y dom on
     (dvd_iff_isRoot.mp mb) rc)
-
 def peaks (D:KerD45Data):=Finset.univ.filter fun i:I=>3≤ D.k i
-
 theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
   let S:=s
   let κ:=f.κ
@@ -99,7 +94,6 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
         (BinaryIRSProfile.domain i) (D.y i) (locator_root i) (in_plane_value S on)
         (dvd_iff_isRoot.mp bd) ((pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans rb)
     · simp [w,good,three]
-
   have he:(∏ i:I,(X-C (BinaryIRSProfile.domain i))^w i) =
       (loc G)^4*(loc (peaks D))^3:=by
     have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
@@ -170,7 +164,6 @@ theorem peaks_Q (S:KerD45Syzygy D):
     by_contra! h
     exact out (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h,fun hi=>inn (Finset.mem_filter.mpr ⟨hi,h⟩)⟩)
   simp [w,out,inn,show ¬3≤ D.k i by omega]
-
 theorem peaks_C (f:Twin s):loc (peaks D)^8 ∣ f.C0^2:=by
   obtain ⟨ab,ac,bc⟩:=native_Wronskians s
   have hh:(f.p^2+f.q*f.r)^2=(delta s)^2*s.Q2.comp (X^2):=by
@@ -186,10 +179,8 @@ theorem peaks_C (f:Twin s):loc (peaks D)^8 ∣ f.C0^2:=by
     (pow_ne_zero 4 (loc_nonzero (off s)))))
   rw [←mul_pow,hh]
   ring
-
 theorem peaks_both (f:Twin s):loc (peaks D)^11 ∣ f.E*f.C0^2:=
   by rw [show (11:ℕ)=3+8 by decide,pow_add];exact mul_dvd_mul (peaks_E f) (peaks_C f)
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

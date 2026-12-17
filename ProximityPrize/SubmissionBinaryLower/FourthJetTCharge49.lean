@@ -9,7 +9,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
     (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
   obtain ⟨m,rfl⟩:=hd
@@ -17,14 +16,12 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
   have hp:4≤m:=by by_contra! h;nlinarith only [h,hg,hH]
   have mm:4≤m - m%2:=by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
     (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
   by_cases hb:b≤14
   · left;nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
     (raw:TPoint47 d kind n B m) (pr:TerminalPointRows kind n):MoveCharge49 0 (2*d) kind n:=by
   intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
@@ -61,7 +58,6 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
   rw [eq]
   obtain ⟨hH,h16,_,_⟩:=H_properties j hj
   obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
-
   have ⟨hr0,hK,hs⟩:=sh.basic pr.second_numerator_nonneg
   have he:e=0∨e=1:=pr.second_source_simple
   have hi:δ=0∨δ=1:=sh.low
@@ -80,7 +76,6 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
     have zz:=zero45 (K-r+w) hH hz hzdiv
       (by linarith only [hb]) hL0 (hh0 h0) fresh
     have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
-
     exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz ρ n0 n1
   have gp:0 < G:=by clear * - hH hg;omega
   have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
@@ -88,7 +83,6 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
   have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
   have hm:=charge37 hH hGdiv hc hgh
   rw [ite_eq_left gp]
-
   have he':=sh.pos gp
   have ve44:v=1→e=1:=fun h=> (v1 h).elim
   have far:w≤ r→(2*G-δ≤ r∨2*G+a≤ w+r) →
@@ -98,7 +92,6 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
     exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
       (far45 hH (by linarith only [hb,zz]) mg fresh)
   by_cases hcG:n.secondNumerator≤n.crossPolynomial
-
   · obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
     exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp n0)
   have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
@@ -128,7 +121,6 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
       · exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
       · exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
     have nw:=nearCost hH hGdiv hg (gInfo45 mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
-
     exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> (v1 h).elim⟩ hhL hhX nw) (mul_nonneg qp n0)
   by_cases hw:w≤r
   · exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp n0)
@@ -164,12 +156,10 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
       have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
       exact .inl ⟨by rw [←b7] at ht;omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
-
 theorem MoveAt48.charge49 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (a:MoveAt48 db dt kind n) (pr:TerminalPointRows kind n):MoveCharge49 db dt kind n:=by
   rcases a with ⟨rfl,rfl⟩|⟨rfl,h⟩|⟨rfl,d,B,m,rfl,h⟩
   · exact MoveCharge49.free pr
   · exact h.charge49 pr
   · exact h.price49 pr
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

@@ -21,21 +21,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 section
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f}
-
 end
 section
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Raw proportional Wform)
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 private theorem content51 (f:Twin S) {C0:K[X]}
     (ca:C0∣D.gj 2) (cb:C0∣D.gj 1) (cc:C0∣D.gj 0):
     C0^3 ∣ loc (highPlaneSites S)^4*f.E:=by
@@ -46,7 +41,6 @@ private theorem content51 (f:Twin S) {C0:K[X]}
        (dvd_mul_of_dvd_left cc ((S.p.comp (X^2))^2))) Ndom
   rw [a,j,B6407ZeroMiddle.op_common_factor]
   exact dvd_mul_right _ _
-
 private theorem localContent51 {F:Type*} [Field F] (i:K →+* F) (x:F)
     (f:Twin S) {C0:K[X]}
     (ca:C0∣D.gj 2) (cb:C0∣D.gj 1) (cc:C0∣D.gj 0):
@@ -65,7 +59,6 @@ private theorem localContent51 {F:Type*} [Field F] (i:K →+* F) (x:F)
   · split <;> omega
   rw [ite_eq_left (marked_site i x (by omega) (by omega) (by omega))]
   omega
-
 theorem contentHeight51 (f:Twin S) {C0:K[X]}
     (ca:C0∣D.gj 2) (cb:C0∣D.gj 1) (cc:C0∣D.gj 0):
     3*C0.natDegree≤4*(tags47 D).card+f.E.natDegree:=by
@@ -80,7 +73,6 @@ theorem contentHeight51 (f:Twin S) {C0:K[X]}
       fun _ h=> (Finset.mem_filter.mp h).2)).trans Finset.card_image_le)
   have:=vSum i f.E G
   omega
-
 end
 end
 end Twin.Cool.Link.Root

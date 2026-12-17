@@ -1,44 +1,21 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4NonK
 set_option Elab.async false
-
--- merged module Binary6407Table4KPart0
 section Merged_Binary6407Table4KPart0
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
-/-! ### Part 1: Shared Local Helpers (`rootMultiplicity_comp_X_sq_map`, `minimal_fourth_pow_denom`, `mbad` STEP, Wronskian & Triangle) -/
-
-/-! ### Part 2: Exact `K ≠ 0` Structural Package (`KerD45KData`) -/
-
-/-- Exact algebraic decomposition for `S.P0 = 0 ∧ S.M21 ≠ 0` (works for BOTH `S.R ≠ 0` and `S.R = 0`). -/
 structure KerD45KData {D:KerD45Data} (S:KerD45Syzygy D) where
   p1:Fld[X]
   q1:Fld[X]
@@ -90,8 +67,6 @@ structure KerD45KData {D:KerD45Data} (S:KerD45Syzygy D) where
   hLam1_d2_id: ∀ y0:Fld,
       S.c*(q1+C (y0^2)*S.D2*p1^2)^2*Lam1 =
         D.A0sh y0 0*B1s+(P1s+C y0*B1s)*D.Bsh y0 0
-
-/-- Construct `KerD45KData S` from `S.P0 = 0` and `S.M21 ≠ 0`! -/
 noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     (hP0:S.P0=0) (hM21:S.M21≠0):KerD45KData S:=by
   let p1:Fld[X]:=S.p/S.D2
@@ -497,69 +472,39 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     hr21_p,hplucker,hH1_fac,hg2t_ne,hg1_ne,hResY_fac,
     hD1_dvd_g2t,hwr_g2t_g2,h4term_y0,hLam1_d2_id
   }
-
 namespace KerD45KData
-
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart0
-
--- merged module Binary6407Table4KPart1
 section Merged_Binary6407Table4KPart1
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
-/-! #### Local orders, domain subset partition, and all `ubCore` / `eqCore` bounds -/
-
-/-! #### Domain subsets and exact counts (`col 0..47`) -/
-
 noncomputable def isMbad (i:Idx):Prop:=
   2≤D.k i∧S.isU0 i∧K.g2t.eval (BinaryIRSProfile.domain i)≠0
-
 noncomputable def isML (i:Idx):Prop:=
   2≤D.k i∧S.isU0 i∧K.g2t.eval (BinaryIRSProfile.domain i)=0 ∧
     K.M0s.eval (BinaryIRSProfile.domain i^2)≠0
-
 noncomputable def isNorm (i:Idx):Prop:=
   2≤D.k i∧S.isU0 i∧K.g2t.eval (BinaryIRSProfile.domain i)=0 ∧
     K.M0s.eval (BinaryIRSProfile.domain i^2)=0
-
 omit K in
 noncomputable def isD1 (_K:KerD45KData S) (i:Idx):Prop:=S.D1.eval (BinaryIRSProfile.domain i)=0
-
 noncomputable def mbadCnt:ℕ:=by classical exact (Finset.univ.filter K.isMbad).card
 noncomputable def mLCnt:ℕ:=by classical exact (Finset.univ.filter K.isML).card
 noncomputable def din2Cnt:ℕ:=by classical exact (Finset.univ.filter fun i=> D.k i=2∧K.isNorm i∧K.isD1 i).card
@@ -576,92 +521,50 @@ noncomputable def mu1Cnt:ℕ:=by
 noncomputable def ntUNorm:ℕ:=by classical exact ∑ i:Idx,if K.isNorm i then D.k i - 3 else 0
 noncomputable def ntUMbad:ℕ:=by classical exact ∑ i:Idx,if K.isMbad i then D.k i - 3 else 0
 noncomputable def ntUML:ℕ:=by classical exact ∑ i:Idx,if K.isML i then D.k i - 3 else 0
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart1
-
--- merged module Binary6407Table4KPart2
 section Merged_Binary6407Table4KPart2
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart2
-
--- merged module Binary6407Table4KPart3
 section Merged_Binary6407Table4KPart3
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
-/-! #### Degree identities and Sylvester / minor degree bounds -/
-
 lemma natDegree_g1_eq:(D.gj 1).natDegree=2*K.K1.natDegree+K.g2t.natDegree:=by
   rw [K.hg1_fac,natDegree_mul (mt (comp_X_sq_eq_zero_iff K.K1).mp K.hK1_ne) K.hg2t_ne,natDegree_comp_X_sq]
-
 lemma natDegree_ResY_eq:
     D.ResY.natDegree=4*S.D1.natDegree+8*K.Lam1.natDegree+10*K.M0s.natDegree+K.g2t.natDegree:=by
   have hL_ne:=mt (comp_X_sq_eq_zero_iff K.Lam1).mp K.hLam1_ne
@@ -672,111 +575,57 @@ lemma natDegree_ResY_eq:
     natDegree_mul (pow_ne_zero 4 S.D1_ne_zero) (pow_ne_zero 4 hL_ne),
     natDegree_pow,natDegree_pow,natDegree_pow,natDegree_comp_X_sq,natDegree_comp_X_sq]
   ring
-
-/-! #### Domain polynomials `M_0, N_1, S_hit3, H_rem, Q, S_g2, g2_rem, M_0_eff, S_K, H_K` -/
-
 noncomputable def linProd (s:Finset Idx):Fld[X]:= ∏ i∈s,(X - C (BinaryIRSProfile.domain i))
-
 omit K in
 noncomputable def I_M0 (_K:KerD45KData S):Finset Idx:=by
   classical exact Finset.univ.filter fun i=> D.k i=0 ∨ ¬ S.isU0 i
-
 noncomputable def M0:Fld[X]:=linProd K.I_M0
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart3
-
--- merged module Binary6407Table4KPart4
 section Merged_Binary6407Table4KPart4
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
 end KerD45KData
-
-/-! ### Part 3: Pointwise 15-Column `Step15Pt` Bridge, `B1_0C`, `ODE_holds`, and `ODE_fail` -/
-
 namespace KerD45KData
-
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
--- Local 15-column parameter tuple at `a ∈ AlgebraicClosure Fld`.
-
--- Universal finite-sum bridge for ALL 15-column `Step15Pt` sums over a large enough `S_fin`!
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart4
-
--- merged module Binary6407Table4KPart5
 section Merged_Binary6407Table4KPart5
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 1024
-
-/-!
-# Table 4B (`K ≠ 0`, 84 branches) and Top-Level Table 4 Exhaustive Algebra Dichotomy
-
-Proves:
-1. `table4_K_sat`: for any `S : KerD45Syzygy D` with `S.P0 = 0` and `S.M21 ≠ 0`, `D` produces an
-   exact `T4BBranch` (`rGt ∈ Bool`, `vCancel ∈ Bool`, `q1Case < 3`, `odeCase < 7`) and an explicit
-   nonnegative `x : Fin 49 → ℚ` satisfying ALL rows of `B6407T4Rows.buildT4BRows br`!
-2. `table4_algebra_dichotomy`: for ANY `D : KerD45Data`, EITHER `EscapeUZero D`, OR `D` satisfies
-   one of the 36 Table 4A branches (`T4ABranch`) OR one of the 84 Table 4B branches (`T4BBranch`)!
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407Table4K
-
 open B6401Params hiding A
 open B6407HybridP64 (A)
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd
 open B6401KerDOrders B6407IntFarkas B6407T4Rows B6401Char2ODE B6407Table4Common B6407Table4NonK
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-
 end KerD45KData
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
-
 end Merged_Binary6407Table4KPart5

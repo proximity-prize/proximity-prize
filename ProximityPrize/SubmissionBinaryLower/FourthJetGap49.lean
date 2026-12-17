@@ -6,13 +6,11 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Factors
 variable {g:Curve L} {m:Measure L} {B:ℕ} (f:Factors g m) (s:g.Sect B)
 theorem away (i:Fin 4):emb L s.P+f.θ i≠0:=by
@@ -22,7 +20,6 @@ theorem away (i:Fin 4):emb L s.P+f.θ i≠0:=by
   have q:emb L (g.h.eval s.P)=0:=by
     rw [←eval_map_apply,e,f.root]
   exact s.good (Measure.injective (by rwa [map_zero]))
-
 def H (f:Factors g m) (s:g.Sect B) (j:ℕ):ℝ:=
   (if j=0 then 0 else f.V) + ∑i,min (j:ℝ) (m.dist s.P (f.θ i))
 def gap (f:Factors g m) (s:g.Sect B) (j:ℕ):ℝ:=f.H s j - s.M j
@@ -31,7 +28,6 @@ theorem head:f.H s 0=0:=by
   simp only [Nat.cast_zero,↓reduceIte,zero_add]
   exact Finset.sum_eq_zero (fun i _=>min_eq_left (m.dist_nn _ _))
 @[simp] theorem start:f.gap s 0=0:=by rw [gap,f.head,s.zero,Nat.cast_zero,sub_zero]
-
 theorem same {t:g.Sect B} {j:ℕ} (q:cut (s.P+t.P) j):f.gap s j=f.gap t j:=by
   rw [gap,gap,s.same t j q,H,H]
   congr 2
@@ -39,7 +35,6 @@ theorem same {t:g.Sect B} {j:ℕ} (q:cut (s.P+t.P) j):f.gap s j=f.gap t j:=by
   intro i _
   exact le_antisymm (le_min (min_le_left _ _) (m.dist_symm (by rwa [add_comm]) _ (f.away t i)))
     (le_min (min_le_left _ _) (m.dist_symm q _ (f.away s i)))
-
 theorem nonneg [Infinite L] (j:ℕ):0≤ f.gap s j:=by
   by_cases z:j=0
   · rw[z,f.start]
@@ -60,7 +55,6 @@ theorem nonneg [Infinite L] (j:ℕ):0≤ f.gap s j:=by
   have w:=m.dist_symm hp (f.θ i) (f.away s i)
   rw [min_eq_right (h i)] at w
   exact w
-
 theorem plusV (hp:g.Prim) (S:Finset (g.Sect B))
     (inj:Set.InjOn (fun s:g.Sect B=>s.key 0) ↑S):
     (∑t∈S,(t.m 0:ℝ)*f.V)≤4*f.V+1:=by

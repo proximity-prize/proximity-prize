@@ -15,45 +15,35 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 section
 noncomputable def points (D:KerD45Data) (S:Finset L[X]):Finset L:=
   ((Finset.univ.image x) ∪ (resultant47 D).roots.toFinset) ∪
     (S.biUnion fun P=>((h D).eval P).roots.toFinset)
-
 noncomputable def pool (D:KerD45Data) (S:Finset L[X]):Finset (Option L):=
   insert none ((points D S).image some)
-
 noncomputable def stamp (i:I):=some (x i)
 noncomputable def grid:Finset (Option L):=Finset.univ.image stamp
 noncomputable def rest (D:KerD45Data) (S:Finset L[X]):=pool D S \ grid
-
 theorem x_inj:Function.Injective x:=ι.injective.comp BinaryIRSProfile.domain.injective
 theorem stamp_inj:Function.Injective stamp:=fun _ _ h=>x_inj (Option.some.inj h)
-
 theorem stamp_mem (D:KerD45Data) (S:Finset L[X]) (i:I):stamp i∈pool D S:=by
   refine Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ ?_)
   exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr
     (Or.inl (Finset.mem_image_of_mem _ (Finset.mem_univ _)))))
-
 theorem grid_sub (D:KerD45Data) (S:Finset L[X]):grid ⊆ pool D S:=by
   intro u hu
   obtain ⟨i,_,rfl⟩:=Finset.mem_image.mp hu
   exact stamp_mem _ _ i
-
 theorem split_sum (D:KerD45Data) (S:Finset L[X]) (g:Option L→ℕ):
     (∑k∈pool D S,g k)=(∑i,g (stamp i))+(∑k∈rest D S,g k):=by
   have eg:(∑k∈grid,g k)=∑i,g (stamp i):=
     Finset.sum_image stamp_inj.injOn
   rw [←eg,rest,add_comm,Finset.sum_sdiff (grid_sub D S)]
-
 noncomputable def mass (p:L[X]) (cap:ℕ) (k:Option L):ℕ:=
   match k with
   | none=> cap-p.natDegree
   | some z=> rootMultiplicity z p
-
 theorem mass_sum (D:KerD45Data) (S:Finset L[X]) (p:L[X]) (cap:ℕ)
     (bound:p.natDegree≤ cap) (inc:p.roots.toFinset⊆points D S):
     (∑k∈pool D S,mass p cap k)=cap:=by
@@ -69,7 +59,6 @@ theorem mass_sum (D:KerD45Data) (S:Finset L[X]) (p:L[X]) (cap:ℕ)
       exact Multiset.count_eq_zero.mpr (fun hm=>hz (Multiset.mem_toFinset.mpr hm))
   rw [total]
   exact Nat.sub_add_cancel bound
-
 theorem mass_r (ct:ChartNative47 D) (S:Finset L[X]):
     (∑i,rootMultiplicity (x i) (resultant47 D))+
       (∑k∈rest D S,mass (resultant47 D) (R D) k)=R D:=by
@@ -77,7 +66,6 @@ theorem mass_r (ct:ChartNative47 D) (S:Finset L[X]):
     Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr hz))))
   rw [split_sum] at h0
   exact h0
-
 theorem mass_h (ct:ChartNative47 D) (S:Finset L[X]) (P:L[X]) (m:Member D P) (hp:P∈S):
     (∑i,rootMultiplicity (x i) ((h D).eval P))+
       (∑k∈rest D S,mass ((h D).eval P) (H D) k)=H D:=by
@@ -85,10 +73,8 @@ theorem mass_h (ct:ChartNative47 D) (S:Finset L[X]) (P:L[X]) (m:Member D P) (hp:
     Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr ⟨P,hp,hz⟩)))
   rw [split_sum] at h0
   exact h0
-
 end
 section
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
@@ -106,27 +92,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 structure Outside (D:KerD45Data) (k:Option L) (d:Deck L):Prop where
   spend:d.cost≤9425^2*mass (resultant47 D) (R D) k
   earn: ∀P:L[X],Member D P →
     9425*mass ((h D).eval P) (H D) k≤ d.reward (read P k) ∧
     d.count (read P k)≤ mass ((h D).eval P) (H D) k
-
 structure Bundle (D:KerD45Data) where
   d:Option L→ Deck L
   c:Option L→ℕ
   cell: ∀i,Cell D i (d (stamp i)) (c (stamp i))
   outside: ∀k∉grid,Outside D k (d k)
-
 namespace Bundle
-
 variable (b:Bundle D) (S:Finset L[X])
-
 noncomputable def fee:= ∑i,b.c (stamp i)
-
 theorem spend (ct:ChartNative47 D):
     bank (pool D S) b.d+3104700318*D.n0+1214000000*D.n1 ≤
     9425^2*R D+3997485086*2097152+3426426789*D.n3+200000*b.fee:=by
@@ -137,7 +116,6 @@ theorem spend (ct:ChartNative47 D):
   unfold bank fee
   rw [split_sum]
   omega
-
 theorem earn (ct:ChartNative47 D) (P:L[X]) (m:Member D P) (hp:P∈S):
     9425*H D+42256*(fits D P).card+10619*D.n3+b.fee≤ gain (pool D S) b.d P ∧
     hits (pool D S) b.d P+2*(fits D P).card≤ H D+4*(D.n0+D.n1):=by
@@ -151,9 +129,7 @@ theorem earn (ct:ChartNative47 D) (P:L[X]) (m:Member D P) (hp:P∈S):
   rw [split_sum,split_sum]
   simp only [stamp,read] at g c og oc ⊢
   omega
-
 end Bundle
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
@@ -169,17 +145,14 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 open B6401QuotInterp B6402HardFactor B6407NativeLabelAssembly
 open B6401Params (wY)
 namespace N47
 variable {u₀ u₁:I→ K} {q:ℕ} {g:Model u₀ u₁ q}
 variable {z:K} {P:K[X]} {A:Finset I} (d:NativeAt g z P A)
-
 theorem slope47:d.D.F.natDegree≤1:=by
   rw [d.contact]
   exact natDegree_map_le.trans g.slope.le
-
 theorem shape47:d.D.F=C d.D.f0+C d.D.f1*X:=by
   apply Polynomial.ext
   intro j
@@ -189,14 +162,12 @@ theorem shape47:d.D.F=C d.D.f0+C d.D.f1*X:=by
   · simp [KerD45Data.f0,KerD45Data.f1,coeff_mul_X]
   rw [coeff_eq_zero_of_natDegree_lt ((slope47 d).trans_lt (by omega))]
   simp [coeff_mul_X]
-
 theorem mapped47 (k j:ℕ):
     (((g.F.coeff k).coeff j).map (spec47 z)) =
       ((d.D.F.coeff k).coeff j).map ι:=by
   rw [d.contact]
   simp only [evalZContact,coeff_map,coe_mapRingHom,Polynomial.map_map]
   rfl
-
 theorem allPrim47 (clean:Clean g z) (v:L):
     residue (shiftBi v 0 (f d.D))≠0∨residue (shiftBi v 0 (h d.D))≠0:=by
   by_contra! e
@@ -217,7 +188,6 @@ theorem allPrim47 (clean:Clean g z) (v:L):
   · simpa only [KerD45Data.f1] using zero _ e.2 j
   rw [coeff_eq_zero_of_natDegree_lt ((slope47 d).trans_lt (by omega))]
   simp
-
 theorem primitive47 {D:KerD45Data}
     (prim:∀v:L,residue (shiftBi v 0 (f D))≠0∨residue (shiftBi v 0 (h D))≠0)
     (i:I) (hv:residue (sh D i)=0):residue (sf D i)≠0:=by
@@ -230,7 +200,6 @@ theorem primitive47 {D:KerD45Data}
   have ze:=(taylorEquiv (y D i)).injective (by simpa using fv)
   have zh:=(taylorEquiv (y D i)).injective (by simpa using hv)
   exact both.elim (fun v=> v (by simp [ze])) (fun v=> v (by simp [zh]))
-
 theorem capped47 (clean:Clean g z):
     WeightedCap 1048575 d.D.W_F (f d.D)∧WeightedCap 1048575 (H d.D) (h d.D) ∧
     (residue (infinityChart 1048575 d.D.W_F (f d.D))≠0∨residue (infinityChart 1048575 (H d.D) (h d.D))≠0):=by
@@ -288,7 +257,6 @@ theorem capped47 (clean:Clean g z):
     · simpa only [h,KerD45Data.f1,coeff_map,coe_mapRingHom,Polynomial.map_ne_zero_iff ι.injective] using nz
     · simp only [h,KerD45Data.f1,coeff_map,coe_mapRingHom,natDegree_map_eq_of_injective ι.injective,H]
       omega
-
 theorem sizeMap47 (D:KerD45Data):
     (f D).natDegree≤5∧(h D).natDegree=4∧resultant (f D) (h D) 5 4≠0 ∧
     (resultant (f D) (h D) 5 4).natDegree≤ R D:=by
@@ -303,7 +271,6 @@ theorem sizeMap47 (D:KerD45Data):
   unfold R H
   unfold wY at *
   omega
-
 end N47
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -320,10 +287,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 namespace N47
 variable (D:KerD45Data) (i:I)
-
 theorem shiftDerivative47 (v w:K) (j:ℕ):
     (shiftBi v w D.f0).coeff (2*j+1)=((shiftBi v w D.f1).coeff (2*j)).derivative ∧
     ((shiftBi v w D.f0).coeff (2*j)).derivative=0:=by
@@ -342,35 +307,27 @@ theorem shiftDerivative47 (v w:K) (j:ℕ):
     intro k _
     rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_neg (by omega:2*j≠2*k.val+1),add_zero]
     split <;> simp [derivative_comp_X_sq_char2]
-
 theorem sfMap:sf D i=(shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0).map (mapRingHom ι):=
   (map_shiftBi _ _ _ _).symm
-
 theorem shMap:sh D i=(shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).map (mapRingHom ι):=
   (map_shiftBi _ _ _ _).symm
-
 theorem hParity47 (j:ℕ) (odd:j%2=1):(sh D i).coeff j=0:=by
   rw [shMap,coeff_map,native_shift_slope_parity D i j odd,map_zero]
-
 theorem fParity47 (a b:ℕ) (oa:a%2=1) (ob:b%2=1):
     ((sf D i).coeff b).coeff a=0:=by
   rw [sfMap,coeff_map,coe_mapRingHom,coeff_map,native_shift_constant_parity D i a b oa ob,map_zero]
-
 theorem fDerivative47 (j:ℕ):(sf D i).coeff (2*j+1)=((sh D i).coeff (2*j)).derivative ∧
     ((sf D i).coeff (2*j)).derivative=0:=by
   have t:=shiftDerivative47 D (BinaryIRSProfile.domain i) (D.y i) j
   rw [sfMap,shMap]
   simp only [coeff_map,coe_mapRingHom,derivative_map,t.1,t.2,Polynomial.map_zero,and_self]
-
 theorem ordLift47 (p:BiPoly K) (m:ℕ):
     OrdinaryOrder (p.map (mapRingHom ι)) m↔OrdinaryOrder p m:=by
   simp only [OrdinaryOrder,coeff_map,coe_mapRingHom,map_eq_zero_iff ι ι.injective]
-
 theorem correctedMap47 (p q:BiPoly K):
     corrected (p.map (mapRingHom ι)) (q.map (mapRingHom ι))=
       (corrected p q).map (mapRingHom ι):=by
   simp [corrected]
-
 theorem resMap47 (p:BiPoly K):
     residue (p.map (mapRingHom ι))=(residue p).map ι:=by
   unfold residue
@@ -380,7 +337,6 @@ theorem resMap47 (p:BiPoly K):
   intro t
   change (t.map ι).eval 0=ι (t.eval 0)
   rw [←Polynomial.eval_map_apply,map_zero]
-
 theorem thirdBase47 (D:KerD45Data) (i:I) (three:D.k i=3)
     (both:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -436,7 +392,6 @@ theorem thirdBase47 (D:KerD45Data) (i:I) (three:D.k i=3)
   · by_cases under:j<5
     · exact f0 0 j (by omega)
     rw [coeff_eq_zero_of_natDegree_lt (by omega:sf.natDegree< j),coeff_zero]
-
 theorem thirds47 (three:D.k i=3)
     (both:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -465,7 +420,6 @@ theorem thirds47 (three:D.k i=3)
   apply sub_eq_zero.mp
   have vr:r.eval 0=0:=by by_contra hn;exact pow_ne_zero 5 hn v
   simpa [r,taylor_eval] using vr
-
 end N47
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -482,19 +436,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-
 open B6401QuotInterp B6402HardFactor B6407NativeLabelAssembly
 namespace N47
 variable {u₀ u₁:I→ K} {q:ℕ} {g:Model u₀ u₁ q}
 variable {z:K} {P:K[X]} {A:Finset I} (d:NativeAt g z P A) (i:I)
-
 theorem lowEnds47:
     ¬OrdinaryOrder (sf d.D i) (2*d.D.k i+1) ∨ ¬OrdinaryOrder (sh d.D i) (2*d.D.k i+1):=by
   rw [sfMap,shMap,ordLift47,ordLift47]
   by_contra! h
   apply d.exactOrder i
   exact native_order_converse _ _ d.D.f_coord _ _ (by simpa only [KerD45Data.F] using shape47 d) h.1 h.2
-
 theorem lowSite47:
     ∃m:ℕ,(m=2*d.D.k i-1∨m=2*d.D.k i) ∧
     OrdinaryOrder (sf d.D i) m∧OrdinaryOrder (sh d.D i) m ∧
@@ -509,7 +460,6 @@ theorem lowSite47:
   refine ⟨m,shape,?_⟩
   rw [sfMap,shMap,ordLift47,ordLift47,ordLift47,ordLift47]
   exact ⟨fo,ho,exactm⟩
-
 theorem twoSite47 (two:d.D.k i=2):residue (sh d.D i)=monomial 4 (a d.D i) ∧
     OrdinaryOrder (sf d.D i) 3∧OrdinaryOrder (sh d.D i) 3 ∧
     OrdinaryOrder (corrected (sf d.D i) (sh d.D i)) 5 ∧
@@ -524,7 +474,6 @@ theorem twoSite47 (two:d.D.k i=2):residue (sh d.D i)=monomial 4 (a d.D i) ∧
     exact fun a b lt=> (d.D.local_biMult_f0_f1 i).2 a b (by rw [two];exact lt)
   · rw [sfMap,shMap,correctedMap47,ordLift47]
     exact corrected_order_of_native d.D i two
-
 theorem chart47 (clean:Clean g z):ChartNative47 d.D:=by
   obtain ⟨fc,hc,rn,rd⟩:=sizeMap47 d.D
   obtain ⟨fw,hw,infi⟩:=capped47 d clean
@@ -535,6 +484,5 @@ theorem chart47 (clean:Clean g z):ChartNative47 d.D:=by
     fun i hi=> (thirds47 d.D i hi (d.primitiveFibre i)).1,
     fun i hi=> (thirds47 d.D i hi (d.primitiveFibre i)).2⟩
 end N47
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

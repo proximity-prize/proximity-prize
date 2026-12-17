@@ -5,12 +5,10 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 6200
-
 def EvenRow49 (A0 A1 V D0 U F W AA C0 JT:ℤ) (x:ℕ→ℚ) (z m db dt:ℚ):Prop:=
   2*(V*x 6 - A0*(x 4+x 5)+A1*x 5)+2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
     2*(D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
     F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m)
-
 inductive EvenRows49 (x:ℕ→ℚ) (z db dt:ℚ):Prop where
   | s128Lower {m:ℚ} (h0:256+4*(qDegree x - 524288)≤ yDegree x) (h1:yDegree x≤2048) (h2:5*m≤4100+yDegree x)
       (pay:EvenRow49 19330 9666 8900 4407 3003 3375 4267 605 1130 11889 x z m db dt)
@@ -80,5 +78,4 @@ inductive EvenRows49 (x:ℕ→ℚ) (z db dt:ℚ):Prop where
       (pay:EvenRow49 1295 647 590 283 212 353 282 0 74 0 x z m db dt)
       (basic:EvenRow49 10 2 12 4 3 1 4 0 1 0 x z m db dt)
       (help:EvenRow49 8 6 9 4 3 0 4 0 1 5 x z m db dt) (ym:m≤ yDegree x):EvenRows49 x z db dt
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

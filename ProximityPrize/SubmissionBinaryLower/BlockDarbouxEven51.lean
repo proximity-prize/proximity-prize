@@ -12,9 +12,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 private theorem dy2 (P:BiPoly K):P.derivative.derivative=0:=by
   apply AddMonoidAlgebra.ext
   apply Finsupp.ext
@@ -23,7 +21,6 @@ private theorem dy2 (P:BiPoly K):P.derivative.derivative=0:=by
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 private theorem dx2 (P:BiPoly K):dXBi (dXBi P)=0:=by
   apply AddMonoidAlgebra.ext
   apply Finsupp.ext
@@ -34,7 +31,6 @@ private theorem dx2 (P:BiPoly K):dXBi (dXBi P)=0:=by
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 omit [CharP K 2] in
 private theorem dxy (Q:BiPoly K):dXBi Q.derivative=(dXBi Q).derivative:=by
   apply AddMonoidAlgebra.ext
@@ -42,7 +38,6 @@ private theorem dxy (Q:BiPoly K):dXBi Q.derivative=(dXBi Q).derivative:=by
   intro k
   rw [coeff_dXBi,coeff_derivative,coeff_derivative,coeff_dXBi,
     derivative_mul,←Nat.cast_succ,derivative_natCast,mul_zero,add_zero]
-
 omit [CharP K 2] in
 private theorem dxC (e:K[X]):dXBi (C e)=C e.derivative:=by
   apply AddMonoidAlgebra.ext
@@ -51,16 +46,12 @@ private theorem dxC (e:K[X]):dXBi (C e)=C e.derivative:=by
   by_cases hk:k=0
   · rw [hk,coeff_dXBi,coeff_C_zero,coeff_C_zero]
   · rw [coeff_dXBi,coeff_C_of_ne_zero hk,derivative_zero,coeff_C_of_ne_zero hk]
-
 omit [CharP K 2] in
 private theorem dxzero:dXBi (0:BiPoly K)=0:=by
   apply AddMonoidAlgebra.ext
   apply Finsupp.ext
   intro k
   rw [coeff_dXBi,coeff_zero,derivative_zero]
-
-/-- The factor left after cancelling the projective line in a Darboux cofactor
-satisfies a second first-order equation, without division in a function field. -/
 theorem cofactor {N:K[X]} {h f W L F:BiPoly K}
     (nd:N.derivative=1) (hy:h.derivative=0)
     (wn:h*dXBi W+f*W.derivative=dXBi h*W+W^2)
@@ -77,8 +68,6 @@ theorem cofactor {N:K[X]} {h f W L F:BiPoly K}
   linear_combination
     h*x+f*y - F*ln+C N*wn - W*fac +
     (h*dXBi h-dXBi h*L*F)*CharTwo.two_eq_zero (R:=BiPoly K)
-
-/-- From the nonlinear Darboux identity to a derivative-square equation. -/
 theorem derivative_square {N:K[X]} {h f W L F:BiPoly K}
     (nd:N.derivative=1) (hy:h.derivative=0) (fy:f.derivative=dXBi h)
     (wn:h*dXBi W+f*W.derivative=dXBi h*W+W^2)
@@ -96,10 +85,8 @@ theorem derivative_square {N:K[X]} {h f W L F:BiPoly K}
   linear_combination
     C N*t - F*y - F.derivative*fac +
     (L*F*F.derivative)*CharTwo.two_eq_zero (R:=BiPoly K)
-
 def cubic (p q r s:K[X]):BiPoly K:=C p*X^3+C q*X^2+C r*X+C s
 def quartic (a b c:K[X]):BiPoly K:=C a*X^4+C b*X^2+C c
-
 theorem cubic_derivative (p q r s:K[X]):
     (cubic p q r s).derivative=C p*X^2+C r:=by
   have t:derivative (X^2:BiPoly K)=0:=by
@@ -108,7 +95,6 @@ theorem cubic_derivative (p q r s:K[X]):
       map_add,map_add,map_add,derivative_C_mul,derivative_mul,t,
       derivative_C_mul,derivative_C_mul,derivative_X,derivative_C,t]
   ring
-
 theorem extract {N a b c δ p q r s:K[X]}
     (e:dXBi (C N*quartic a b c*(cubic p q r s).derivative)=C δ*(cubic p q r s)^2):
     System N a b c δ p q r s:=by
@@ -137,31 +123,25 @@ theorem extract {N a b c δ p q r s:K[X]}
   · have v:=ev 0
     norm_num only [coeff_dXBi,coeff_add,coeff_C_mul_X_pow,coeff_C,↓reduceIte,zero_add,add_zero] at v
     exact v
-
 def Wform (w4 w3 w2 w1 w0:K[X]):BiPoly K:=
   C w4*X^4+C w3*X^3+C w2*X^2+C w1*X+C w0
-
 def line (δ R:K[X]):BiPoly K:=C δ*X+C R
-
 theorem quartic_derivative (a b c:K[X]):
     (quartic a b c).derivative=0:=by
   have t (P:BiPoly K):derivative (P^2)=0:=by
     rw [derivative_sq,CharTwo.two_eq_zero (R:=K[X]),map_zero,zero_mul,zero_mul]
   rw [quartic,show (X^4:BiPoly K)=(X^2)^2 by ring,map_add,map_add,
       derivative_C_mul,derivative_C_mul,t,t,derivative_C,mul_zero,mul_zero,zero_add,zero_add]
-
 omit [CharP K 2] in
 theorem line_derivative (δ R:K[X]):
     (line δ R).derivative=C δ:=by
   rw [line,map_add,derivative_C_mul,derivative_X,derivative_C,mul_one,add_zero]
-
 omit [CharP K 2] in
 theorem line_ne {δ:K[X]} (δn:δ≠0) (R:K[X]):line δ R≠0:=by
   intro l
   have t:=line_derivative δ R
   rw [l,derivative_zero] at t
   exact δn (C_injective (t.symm.trans (map_zero C).symm))
-
 omit [CharP K 2] in
 theorem quartic_dx (a b c:K[X]):
     dXBi (quartic a b c)=quartic a.derivative b.derivative c.derivative:=by
@@ -172,7 +152,6 @@ theorem quartic_dx (a b c:K[X]):
     rw [coeff_dXBi,coeff_X_pow,coeff_zero]
     split <;> simp
   simp only [quartic,dXBi_add,dXBi_mul,dxC,powdx,mul_zero,add_zero]
-
 omit [CharP K 2] in
 theorem factor {N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]}
     (c4:a+N*(w4+a.derivative)=δ*p)
@@ -190,7 +169,6 @@ theorem factor {N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]}
   simp only [map_add,map_mul] at f4 f3 f2 f1 f0
   rw [quartic_dx,line,cubic,quartic,Wform,quartic]
   linear_combination -(X^4)*f4 - (X^3)*f3 - (X^2)*f2 - X*f1 - f0
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -204,22 +182,16 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 def Hxx51 (g:BiPoly K):BiPoly K:=
   ∑ j∈g.support,monomial j (hasseDeriv 2 (g.coeff j))
-
 def D51 (h f A:BiPoly K):=h*dXBi A+f*A.derivative
-
 def J51 (h f A:BiPoly K):=
   h^2*Hxx51 A+h*f*dXBi A.derivative+f^2*hasseDeriv 2 A
-
 def μ51 (h f:BiPoly K):=f*J51 h f h+h*J51 h f f
-
 structure Plane51 (h f:BiPoly K):Prop where
   hy:h.derivative=0
   fx:dXBi f=0
   fy:f.derivative=dXBi h
-
 structure Jet51 (h f B g:BiPoly K):Prop extends Plane51 h f where
   hn:h≠0
   gn:g≠0
@@ -227,7 +199,6 @@ structure Jet51 (h f B g:BiPoly K):Prop extends Plane51 h f where
   db:D51 h f B=g^2*μ51 h f
   fit:B*(B.derivative+g^2*J51 h f h+h*(D51 h f g)^2) +
     h*g^2*(J51 h f B+dXBi h*g^2*μ51 h f)=0
-
 namespace Jet51
 theorem dy2 (P:BiPoly K):P.derivative.derivative=0:=by
   apply AddMonoidAlgebra.ext
@@ -237,7 +208,6 @@ theorem dy2 (P:BiPoly K):P.derivative.derivative=0:=by
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 theorem dx2 (P:BiPoly K):dXBi (dXBi P)=0:=by
   apply AddMonoidAlgebra.ext
   apply Finsupp.ext
@@ -248,7 +218,6 @@ theorem dx2 (P:BiPoly K):dXBi (dXBi P)=0:=by
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 omit [CharP K 2] in
 theorem dxy (Q:BiPoly K):dXBi Q.derivative=(dXBi Q).derivative:=by
   apply AddMonoidAlgebra.ext
@@ -256,7 +225,6 @@ theorem dxy (Q:BiPoly K):dXBi Q.derivative=(dXBi Q).derivative:=by
   intro k
   rw [coeff_dXBi,coeff_derivative,coeff_derivative,coeff_dXBi,
     derivative_mul,←Nat.cast_succ,derivative_natCast,mul_zero,add_zero]
-
 omit [CharP K 2] in
 theorem dxzero:dXBi (0:BiPoly K)=0:=by
   apply AddMonoidAlgebra.ext
@@ -279,7 +247,6 @@ lemma coeff_Hxx51 (g:BiPoly K) (j:ℕ):
     intro k hk
     have hne:k≠j:=fun h=> hj (h ▸ hk)
     simp [hne]
-
 omit [CharP K 2] in
 theorem hmul {R:Type} [CommRing R] (P Q:R[X]):
     hasseDeriv 2 (P*Q)=hasseDeriv 2 P*Q+P.derivative*Q.derivative+P*hasseDeriv 2 Q:=by
@@ -287,100 +254,81 @@ theorem hmul {R:Type} [CommRing R] (P Q:R[X]):
   have e:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
   rw [e]
   simp [hasseDeriv_zero,hasseDeriv_one] <;> ring
-
 omit [CharP K 2] in
 theorem xxmul (P Q:BiPoly K):
     Hxx51 (P*Q)=Hxx51 P*Q+dXBi P*dXBi Q+P*Hxx51 Q:=by
   apply Polynomial.ext;intro j
   simp only [coeff_Hxx51,coeff_add,coeff_mul,coeff_dXBi,map_sum,hmul,Finset.sum_add_distrib]
-
 omit [CharP K 2] in
 theorem xxadd (P Q:BiPoly K):
     Hxx51 (P+Q)=Hxx51 P+Hxx51 Q:=by
   apply Polynomial.ext;intro j
   rw [coeff_Hxx51,coeff_add,map_add,coeff_add,coeff_Hxx51,coeff_Hxx51]
-
 omit [CharP K 2] in
 theorem hcomm {R:Type} [CommRing R] (P:R[X]):
     (hasseDeriv 2 P).derivative=hasseDeriv 2 P.derivative:=by
   change (derivative.comp (hasseDeriv 2)) P=((hasseDeriv 2).comp derivative) P
   rw [←hasseDeriv_one,hasseDeriv_comp,hasseDeriv_comp]
   rfl
-
 omit [CharP K 2] in
 theorem xx_dx (P:BiPoly K):dXBi (Hxx51 P)=Hxx51 (dXBi P):=by
   apply Polynomial.ext;intro j
   rw [coeff_dXBi,coeff_Hxx51,coeff_Hxx51,coeff_dXBi,hcomm]
-
 omit [CharP K 2] in
 theorem xx_dy (P:BiPoly K):(Hxx51 P).derivative=Hxx51 P.derivative:=by
   apply Polynomial.ext;intro j
   rw [coeff_derivative,coeff_Hxx51,coeff_Hxx51,coeff_derivative,←Nat.cast_succ,mul_comm _ (↑j.succ:K[X]),mul_comm (P.coeff _) (↑j.succ:K[X]),←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
-
 omit [CharP K 2] in
 theorem yy_dx (P:BiPoly K):dXBi (hasseDeriv 2 P)=hasseDeriv 2 (dXBi P):=by
   apply Polynomial.ext;intro j
   rw [coeff_dXBi,hasseDeriv_coeff,hasseDeriv_coeff,coeff_dXBi,
     derivative_mul,derivative_natCast,zero_mul,zero_add]
-
 omit [CharP K 2] in
 theorem xx_yy (P:BiPoly K):Hxx51 (hasseDeriv 2 P)=hasseDeriv 2 (Hxx51 P):=by
   apply Polynomial.ext;intro j
   rw [coeff_Hxx51,hasseDeriv_coeff,hasseDeriv_coeff,coeff_Hxx51,←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
-
 omit [CharP K 2] in
 theorem xx_zero:Hxx51 (0:BiPoly K)=0:=by
   apply Polynomial.ext;intro j
   rw [coeff_Hxx51,coeff_zero,map_zero]
-
 theorem yy2 {R:Type} [CommRing R] [CharP R 2] (P:R[X]):
     hasseDeriv 2 (hasseDeriv 2 P)=0:=by
   change ((hasseDeriv 2).comp (hasseDeriv 2)) P=0
   rw [hasseDeriv_comp,LinearMap.smul_apply,nsmul_eq_mul,CharTwo.natCast_eq_mod,
     show Nat.choose (2+2) 2 % 2=0 by decide,Nat.cast_zero,zero_mul]
-
 theorem xx2 (P:BiPoly K):Hxx51 (Hxx51 P)=0:=by
   apply Polynomial.ext;intro j
   rw [coeff_Hxx51,coeff_Hxx51,coeff_zero,yy2]
-
 theorem sqdx (A:BiPoly K):dXBi (A^2)=0:=by
   rw [pow_two,dXBi_mul,mul_comm _ A]
   exact CharTwo.add_self_eq_zero _
-
 theorem sqdy (A:BiPoly K):(A^2).derivative=0:=by
   rw [pow_two,derivative_mul,mul_comm _ A]
   exact CharTwo.add_self_eq_zero _
-
 theorem sqxx (A:BiPoly K):Hxx51 (A^2)=(dXBi A)^2:=by
   rw [pow_two,xxmul]
   linear_combination A*Hxx51 A*CharTwo.two_eq_zero (R:=BiPoly K)
-
 theorem sqyy (A:BiPoly K):hasseDeriv 2 (A^2)=A.derivative^2:=by
   rw [pow_two,hmul]
   linear_combination A*hasseDeriv 2 A*CharTwo.two_eq_zero (R:=BiPoly K)
-
 omit [CharP K 2] in
 theorem jadd (h f A B:BiPoly K):J51 h f (A+B)=J51 h f A+J51 h f B:=by
   unfold J51
   rw [xxadd,map_add,dXBi_add,map_add]
   ring
-
 theorem jsq (h f A B:BiPoly K):J51 h f (A^2*B)=A^2*J51 h f B+(D51 h f A)^2*B:=by
   unfold J51 D51
   rw [xxmul,sqdx,sqxx,derivative_mul,sqdy,zero_mul,zero_mul,zero_add,dXBi_mul,sqdx,
     hmul,sqyy,sqdy,CharTwo.add_sq]
   ring
-
 theorem Dadd (h f A B:BiPoly K):D51 h f (A+B)=D51 h f A+D51 h f B:=by
   unfold D51
   rw [dXBi_add,map_add]
   ring
-
 theorem Dmul (h f A B:BiPoly K):D51 h f (A*B)=D51 h f A*B+A*D51 h f B:=by
   unfold D51
   rw [dXBi_mul,derivative_mul]
   ring
-
 end Jet51
 namespace Plane51
 open Jet51
@@ -391,25 +339,21 @@ theorem D2 (A:BiPoly K):D51 h f (D51 h f A)=dXBi h*D51 h f A:=by
   rw [dXBi_add,dXBi_mul,dXBi_mul,dx2,u.fx,map_add,derivative_mul,derivative_mul,
     u.hy,u.fy,dy2,dxy]
   linear_combination h*f*(dXBi A).derivative*CharTwo.two_eq_zero (R:=BiPoly K)
-
 theorem py:(J51 h f h).derivative=0:=by
   unfold J51
   rw [u.hy,dxzero,mul_zero,add_zero,map_add,derivative_mul,derivative_mul,
     sqdy,sqdy,xx_dy,hcomm,u.hy,xx_zero,map_zero]
   ring
-
 theorem qy:(J51 h f f).derivative=dXBi (J51 h f h):=by
   unfold J51
   rw [u.hy,dxzero,u.fy,dx2,mul_zero,add_zero,add_zero,
     map_add,derivative_mul,derivative_mul,sqdy,sqdy,xx_dy,hcomm,u.fy,
     dXBi_add,dXBi_mul,dXBi_mul,sqdx,sqdx,xx_dx,yy_dx]
   ring
-
 theorem muy:(μ51 h f).derivative=dXBi h*J51 h f h+h*dXBi (J51 h f h):=by
   unfold μ51
   rw [map_add,derivative_mul,derivative_mul,u.fy,u.hy,u.py,u.qy]
   ring
-
 theorem jjp:J51 h f (J51 h f h)=(dXBi h)^2*J51 h f h:=by
   have hh:J51 h f h=h^2*Hxx51 h+f^2*hasseDeriv 2 h:=by
     unfold J51
@@ -426,14 +370,12 @@ theorem jjp:J51 h f (J51 h f h)=(dXBi h)^2*J51 h f h:=by
   unfold D51
   rw [u.hy,u.fy,u.fx]
   linear_combination h^2*f^2*hasseDeriv 2 (Hxx51 h)*CharTwo.two_eq_zero (R:=BiPoly K)
-
 theorem jy (A:BiPoly K):
     (J51 h f A).derivative=J51 h f A.derivative+h*dXBi h*dXBi A.derivative:=by
   unfold J51
   rw [map_add,map_add,derivative_mul,derivative_mul,derivative_mul,derivative_mul,
     sqdy,sqdy,xx_dy,hcomm,u.hy,u.fy,←dxy,dy2,dxzero]
   ring
-
 end Plane51
 namespace Jet51
 variable {h f B g:BiPoly K}
@@ -444,7 +386,6 @@ theorem old (hn:h≠0) (gn:g≠0) (hy:h.derivative=0) (fx:dXBi f=0) (fy:f.deriva
   refine ⟨⟨hy,fx,fy⟩,hn,gn,rel.symm.dvd_of_dvd_mul_left ?_,db,fit⟩
   rw [CharTwo.add_eq_zero.mp fit]
   exact dvd_mul_right _ _
-
 variable (u:Jet51 h f B g)
 include u
 theorem extract:
@@ -473,7 +414,6 @@ theorem extract:
   · rw [hu,mul_left_comm _ (h*g^2)] at eq
     have ef:=mul_left_cancel₀ nz eq
     linear_combination -ef - (dXBi h*g^2*μ51 h f)*CharTwo.two_eq_zero (R:=BiPoly K)
-
 omit u in
 theorem square_of_flat (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
     (A:BiPoly K) (ay:A.derivative=0) (ax:dXBi A=0): ∃ U,A=U^2:=by
@@ -497,14 +437,12 @@ theorem square_of_flat (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
       obtain ⟨v,ev⟩:=ih
       exact ⟨u+v,by rw [Finset.sum_insert hn,eu,ev,CharTwo.add_sq]⟩
   simpa only [←as_sum_support] using sum A.support
-
 omit u in
 theorem r_inj {A B:BiPoly K} (eq:A^2=B^2):A=B:=by
   have t:A+B=0:=by
     apply (pow_eq_zero_iff (by decide:(2:ℕ)≠0)).mp
     rw [CharTwo.add_sq,eq,CharTwo.add_self_eq_zero]
   linear_combination t - B*CharTwo.two_eq_zero (R:=BiPoly K)
-
 theorem flip {W:BiPoly K} (e:D51 h f W=dXBi h*W+W^2):
     D51 h f (W+dXBi h)=dXBi h*(W+dXBi h)+(W+dXBi h)^2:=by
   have hh:D51 h f (dXBi h)=0:=by
@@ -526,12 +464,9 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 section
 def heval (a b c δ R:K[X]):=a*R^4+b*R^2*δ^2+c*δ^4
-
 structure Witness (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]):Prop where
   system:System N a b c δ p q r s
   c4:a+N*(w4+a.derivative)=δ*p
@@ -539,7 +474,6 @@ structure Witness (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]):Prop where
   c2:b+N*(w2+b.derivative)=R*q+δ*r
   c1:N*w1=R*r+δ*s
   c0:c+N*(w0+c.derivative)=R*s
-
 end
 section
 omit [CharP K 2] in
@@ -557,7 +491,6 @@ theorem System.scale {N a b c δ p q r s:K[X]}
     ring
   · rw [show C μ*N*c*(C μ*r)=C (μ^2)*(N*c*r) by rw [map_pow];ring,derivative_C_mul,e.e0,map_pow]
     ring
-
 structure Raw (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]) (μ:K):Prop where
   system:System N a b c δ p q r s
   c4:C μ*a+N*(w4+a.derivative)=δ*p
@@ -568,7 +501,6 @@ structure Raw (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]) (μ:K):Prop where
   nz:p≠0
   flat:(p*r).derivative=0
   pair:p*s+q*r=0
-
 omit [CharP K 2] in
 theorem Witness.raw {N N₀ a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]} {μ:K}
     (u:Witness N a b c δ R w4 w3 w2 w1 w0 p q r s)
@@ -585,11 +517,9 @@ theorem Witness.raw {N N₀ a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]} {μ:K}
   · rw [show C μ*p*(C μ*r)=C (μ^2)*(p*r) by rw [map_pow];ring,derivative_C_mul,
       h.2.1,mul_zero]
   · linear_combination (C μ)^2*h.2.2
-
 omit [CharP K 2] in
 private theorem dmul {A B:K[X]} {i j:ℕ} (a:A.natDegree≤ i) (b:B.natDegree≤ j):
     (A*B).natDegree≤ i+j:=natDegree_mul_le.trans (Nat.add_le_add a b)
-
 omit [CharP K 2] in
 private theorem proj {N A B:K[X]} {μ:K} {t:ℕ}
     (a:A.natDegree≤ t) (b:B.natDegree≤ t):
@@ -600,7 +530,6 @@ private theorem proj {N A B:K[X]} {μ:K} {t:ℕ}
     omega
   apply dmul le_rfl
   exact natDegree_add_le_of_degree_le b ((natDegree_derivative_le A).trans (by omega))
-
 omit [CharP K 2] in
 private theorem down {R p A:K[X]} {t w:ℕ}
     (rn:R≠0) (dr:w≤ R.natDegree) (dw:R.natDegree≤ w+t)
@@ -611,7 +540,6 @@ private theorem down {R p A:K[X]} {t w:ℕ}
     · simpa [pn] using dw
     rwa [←natDegree_mul rn pn,←e]
   exact ⟨sm,by omega⟩
-
 omit [CharP K 2] in
 private theorem down_step {R δ p q A:K[X]} {t w:ℕ}
     (rn:R≠0) (dr:w+δ.natDegree≤ R.natDegree) (dw:R.natDegree≤ w+t)
@@ -621,7 +549,6 @@ private theorem down_step {R δ p q A:K[X]} {t w:ℕ}
   have d:=(natDegree_sub_le A (δ*q)).trans
     (max_le a ((natDegree_mul_le (p:=δ) (q:=q)).trans dq))
   exact (down rn (show w≤ R.natDegree by omega) dw d (by rw [e,add_sub_cancel_right])).1
-
 omit [CharP K 2] in
 theorem Raw.pheight {N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]} {μ:K}
     (u:Raw N a b c δ R w4 w3 w2 w1 w0 p q r s μ)
@@ -646,7 +573,6 @@ theorem Raw.pheight {N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]} {μ:K}
   have c3:=dmul (le_refl N.natDegree) d3
   have dP:=down_step (t:=N.natDegree+t) rn hi (by omega) (by omega) (c3.trans (by omega)) u.c3
   omega
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -661,9 +587,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 structure Draft (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]) (μ:K):Prop where
   system:System N a b c δ p q r s
   c4:C μ*a+N*(w4+a.derivative)=δ*p
@@ -671,24 +595,18 @@ structure Draft (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]) (μ:K):Prop where
   c2:C μ*b+N*(w2+b.derivative)=R*q+δ*r
   c1:N*w1=R*r+δ*s
   c0:C μ*c+N*(w0+c.derivative)=R*s
-
 namespace Draft
 variable {N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]} {μ:K}
-
 def U (a w4 r:K[X]):=w4*r+a*r.derivative
-
 private theorem sqd (p:K[X]):(p^2).derivative=0:=by
   rw [derivative_sq,CharTwo.two_eq_zero (R:=K),map_zero,zero_mul,zero_mul]
-
 private theorem dd (P:K[X]):P.derivative.derivative=0:=by
   ext n
   rw [coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
   rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
   · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
   · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 variable (d:Draft N a b c δ R w4 w3 w2 w1 w0 p q r s μ)
-
 include d in
 omit [CharP K 2] in
 theorem nz (an:a≠0) (sm:a.natDegree< N.natDegree) (mz:μ≠0):p≠0:=by
@@ -699,7 +617,6 @@ theorem nz (an:a≠0) (sm:a.natDegree< N.natDegree) (mz:μ≠0):p≠0:=by
   have le:=natDegree_le_of_dvd dv (mul_ne_zero (C_ne_zero.mpr mz) an)
   rw [natDegree_mul (C_ne_zero.mpr mz) an,natDegree_C,zero_add] at le
   exact (not_le_of_gt sm) le
-
 include d in
 omit [CharP K 2] in
 theorem logp (nd:N.derivative=C μ) (nn:N≠0):a*p.derivative=p*w4:=by
@@ -707,7 +624,6 @@ theorem logp (nd:N.derivative=C μ) (nn:N≠0):a*p.derivative=p*w4:=by
   rw [derivative_mul,derivative_mul,nd] at e3
   apply mul_left_cancel₀ nn
   linear_combination e3-p*d.c4
-
 include d in
 omit [CharP K 2] in
 theorem clear (nd:N.derivative=C μ) (nn:N≠0):
@@ -715,7 +631,6 @@ theorem clear (nd:N.derivative=C μ) (nn:N≠0):
   unfold U
   rw [derivative_mul]
   linear_combination -r*d.logp nd nn
-
 include d in
 theorem derivative_U (nd:N.derivative=C μ) (δf:δ.derivative=0):
     (N*U a w4 r).derivative=δ*(p*r).derivative:=by
@@ -724,7 +639,6 @@ theorem derivative_U (nd:N.derivative=C μ) (δf:δ.derivative=0):
     rw [derivative_mul,derivative_mul,nd]
     linear_combination r*d.c4-(C μ*a*r+N*a.derivative*r)*CharTwo.two_eq_zero (R:=K[X])
   rw [e,map_add,dd,add_zero,derivative_mul,δf,zero_mul,zero_add]
-
 include d in
 theorem regular_U {M:K[X]} (nd:N.derivative=C μ) (nn:N≠0)
     (mn:M∣N) (mb:M∣b) (md:IsCoprime M δ) (ordinary:M∣δ*w2+R*w3):
@@ -749,7 +663,6 @@ theorem regular_U {M:K[X]} (nd:N.derivative=C μ) (nn:N≠0)
   obtain ⟨B,hB⟩:=contact
   rw [hB,derivative_mul,sqd,zero_mul,zero_add]
   exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
-
 include d in
 theorem divide_U {n E l:K[X]} (nd:N.derivative=C μ) (nn:N≠0) (mz:μ≠0)
     (δf:δ.derivative=0) (ab:δ∣(a*b).derivative) (ac:δ∣(a*c).derivative)
@@ -770,7 +683,6 @@ theorem divide_U {n E l:K[X]} (nd:N.derivative=C μ) (nn:N≠0) (mz:μ≠0)
   have cp:IsCoprime δ (C μ):=⟨0,C μ⁻¹,by rw [zero_mul,zero_add,←map_mul,
     inv_mul_cancel₀ mz,map_one]⟩
   exact cp.dvd_of_dvd_mul_left d2
-
 include d in
 theorem raw {n E l M A:K[X]} (nd:N.derivative=C μ) (nn:N≠0) (mz:μ≠0)
     (δf:δ.derivative=0) (ab:δ∣(a*b).derivative) (ac:δ∣(a*c).derivative)
@@ -803,9 +715,7 @@ theorem raw {n E l M A:K[X]} (nd:N.derivative=C μ) (nn:N≠0) (mz:μ≠0)
   rw [flat,mul_zero] at det
   exact ⟨d.system,d.c4,d.c3,d.c2,d.c1,d.c0,pn,flat,
     eq_zero_of_pow_eq_zero ((mul_eq_zero.mp det.symm).resolve_left (mul_ne_zero dn pn))⟩
-
 end Draft
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -819,15 +729,11 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 namespace Draft
-
 omit [CharP K 2] in
 private theorem dmul {A B:K[X]} {i j:ℕ} (a:A.natDegree≤ i) (b:B.natDegree≤ j):
     (A*B).natDegree≤ i+j:=natDegree_mul_le.trans (Nat.add_le_add a b)
-
 omit [CharP K 2] in
 private theorem proj {N A B:K[X]} {μ:K} {t:ℕ}
     (a:A.natDegree≤ t) (b:B.natDegree≤ t):
@@ -838,7 +744,6 @@ private theorem proj {N A B:K[X]} {μ:K} {t:ℕ}
     omega
   apply dmul le_rfl
   exact natDegree_add_le_of_degree_le b ((natDegree_derivative_le A).trans (by omega))
-
 omit [CharP K 2] in
 private theorem down {R p A:K[X]} {t w:ℕ}
     (rn:R≠0) (dr:w≤ R.natDegree) (dw:R.natDegree≤ w+t)
@@ -849,7 +754,6 @@ private theorem down {R p A:K[X]} {t w:ℕ}
     · simpa [pn] using dw
     rwa [←natDegree_mul rn pn,←e]
   exact ⟨sm,by omega⟩
-
 omit [CharP K 2] in
 private theorem down_step {R δ p q A:K[X]} {t w:ℕ}
     (rn:R≠0) (dr:w+δ.natDegree≤ R.natDegree) (dw:R.natDegree≤ w+t)
@@ -868,7 +772,6 @@ private theorem degree_top {δ p A:K[X]} {t:ℕ}
   · rw [pn,natDegree_zero,add_zero]
     exact dt
   rwa [←natDegree_mul dn pn,←e]
-
 omit [CharP K 2] in
 private theorem degree_step {δ R p q A:K[X]} {t w:ℕ}
     (dn:δ≠0) (dr:R.natDegree≤ w+δ.natDegree)
@@ -878,9 +781,7 @@ private theorem degree_step {δ R p q A:K[X]} {t w:ℕ}
   apply degree_top (A:=A-R*p) dn (by omega) _ (by rw [e,add_sub_cancel_left])
   have d:=dmul dr (le_refl p.natDegree)
   exact (natDegree_sub_le _ _).trans (max_le a (by omega))
-
 end Draft
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
@@ -894,9 +795,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 open B6401ContactKerD
-
 theorem Raw.even_of_zero {N a b c δ R w4 w2 w1 w0 p q r s:K[X]} {μ:K}
     (u:Raw N a b c δ R w4 0 w2 w1 w0 p q r s μ)
     (nn:N≠0):w1=0:=by
@@ -905,7 +804,6 @@ theorem Raw.even_of_zero {N a b c δ R w4 w2 w1 w0 p q r s:K[X]} {μ:K}
   have e:=u.c3
   rw [mul_zero] at e
   linear_combination p*u.c1 - r*e+δ*u.pair - (r*δ*q)*CharTwo.two_eq_zero (R:=K[X])
-
 theorem even_equations {a b c w4 w2 w0:K[X]} {f:BiPoly K}
     (wn:quartic a b c*dXBi (Wform w4 0 w2 0 w0)+f*(Wform w4 0 w2 0 w0).derivative=
       dXBi (quartic a b c)*Wform w4 0 w2 0 w0+(Wform w4 0 w2 0 w0)^2):
@@ -942,10 +840,8 @@ theorem even_equations {a b c w4 w2 w0:K[X]} {f:BiPoly K}
   · have v:=ev 2
     norm_num only [coeff_dXBi,coeff_add,coeff_C_mul_X_pow,coeff_C,↓reduceIte,zero_add,add_zero] at v
     exact v
-
 private theorem sqd (p:K[X]):(p^2).derivative=0:=by
   rw [derivative_sq,CharTwo.two_eq_zero (R:=K),map_zero,zero_mul,zero_mul]
-
 private theorem vanish {M N U:K[X]} {μ:K} (mn:M∣N) (mu:M∣U)
     (nd:N.derivative=C μ) (mz:μ≠0) (du:U.derivative=0)
     (small:U.natDegree<2*M.natDegree):U=0:=by
@@ -958,7 +854,6 @@ private theorem vanish {M N U:K[X]} {μ:K} (mn:M∣N) (mu:M∣U)
     (mul_ne_zero (C_ne_zero.mpr mz) un)
   rw [natDegree_pow,natDegree_mul (C_ne_zero.mpr mz) un,natDegree_C,zero_add] at h
   exact (not_le_of_gt small) h
-
 theorem proportional {N M a b c w4 w2 w0:K[X]} {f:BiPoly K} {μ:K}
     (nd:N.derivative=C μ) (mz:μ≠0) (an:a≠0) (ab:(a*b).derivative≠0)
     (wn:quartic a b c*dXBi (Wform w4 0 w2 0 w0)+f*(Wform w4 0 w2 0 w0).derivative=
@@ -988,7 +883,6 @@ theorem proportional {N M a b c w4 w2 w0:K[X]} {f:BiPoly K} {μ:K}
     mul_zero,zero_add] at z
   exact ⟨aw,(eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp z).resolve_left ab)).trans
     (CharTwo.neg_eq _)⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end

@@ -10,18 +10,14 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 variable [Infinite L]
 section
-
 theorem chart_cap47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor x r) n) :
     n+eventCost E.entries≤ rootMultiplicity x r := by
   have tn : taylor x r≠0 := fun z => rn ((taylorEquiv x).injective (by simpa using z))
   rw [←rootMultiplicity_taylorLow47 _ _ rn,le_rootMultiplicity_iff tn,C_0,sub_zero]
   exact E.spend
-
 theorem chart_single47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor x r) n)
     (long:∀e∈E.entries,1< e.1.length) (y:L) (v:ℕ) (large:9000≤ v) :
     ∃d:Deck L,d.cost+9425^2*n≤9425^2*rootMultiplicity x r+v^2 ∧
@@ -50,7 +46,6 @@ theorem chart_single47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor 
     · rw [Deck.overlay_reward,r]
       simp only [e,Deck.reward,Finset.sum_singleton,h]
     · simp only [e,Deck.count,Finset.sum_singleton,h,le_refl]
-
 theorem regular_deck47 (B:ℕ) (f h:BiPoly L) (x y a:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4) (regular:a≠0) (rn:resultant f h 5 4≠0)
     (ho:OrdinaryOrder (shiftBi x y h) 3)
@@ -68,7 +63,6 @@ theorem regular_deck47 (B:ℕ) (f h:BiPoly L) (x y a:L)
   obtain ⟨r,k⟩:=e P
   have := rwd P hn eq cap
   split_ifs at * <;> omega
-
 theorem third_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultant f h 5 4≠0)
     (ho:OrdinaryOrder (shiftBi x y h) 5)
@@ -87,13 +81,11 @@ theorem third_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
   have := rwd P fit hn eq cap
   simp only [if_pos fit] at r k
   omega
-
 end
 section
 private theorem resultant_swappedOutside47 (f h : BiPoly L) : resultant h f 4 5=resultant f h 5 4 := by
   simpa only [show (-1 : L[X])^(4*5:ℕ)=1 by norm_num,one_mul] using
     (resultant_comm h f 4 5)
-
 private theorem nonzero_of_resultantOutside47 (f h : BiPoly L) (hz : resultant f h 5 4≠0) :
     f≠0 ∧ h≠0 := by
   constructor
@@ -105,7 +97,6 @@ private theorem nonzero_of_resultantOutside47 (f h : BiPoly L) (hz : resultant f
     apply hz
     rw [e,resultant_zero_right]
     simp
-
 theorem outside_chart47 (B : ℕ) (f h : BiPoly L) (x : L)
     (fc : f.natDegree≤5) (hc : h.natDegree=4)
     (prim : residue (shiftBi x 0 f) ≠ 0 ∨ residue (shiftBi x 0 h) ≠ 0) (rn : resultant f h 5 4≠0)
@@ -144,7 +135,6 @@ theorem outside_chart47 (B : ℕ) (f h : BiPoly L) (x : L)
       rw [graph_reward hₓ fₓ _ _ hn' eq,he]
       exact rootMultiplicity_taylorLow47 _ _ hn
     exact (E.earn _ hn' (by rw [er]; exact bound)).trans er
-
 theorem outside_deck47 (B:ℕ) (f h:BiPoly L) (x:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4)
     (prim:residue (shiftBi x 0 f) ≠ 0 ∨ residue (shiftBi x 0 h) ≠ 0)
@@ -162,7 +152,6 @@ theorem outside_deck47 (B:ℕ) (f h:BiPoly L) (x:L)
   obtain ⟨r,k⟩:=rwds (taylor x P)
   rw [earn P hn eq bound] at r k
   exact ⟨r.ge,k⟩
-
 theorem infinity_deck47 (B w W H D : ℕ) (f h:BiPoly L)
     (wpos:0< w) (balanceW:W=H+(w-1)) (balance:W*4+H*5=D+w*(5*4))
     (fc:f.natDegree≤5) (hc:h.natDegree≤4)
@@ -185,7 +174,6 @@ theorem infinity_deck47 (B w W H D : ℕ) (f h:BiPoly L)
   obtain ⟨r,k⟩:=rwds (reflect w P)
   rw [earn P pd hn eq bound] at r k
   exact ⟨r.ge,k⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end
@@ -197,16 +185,11 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
-
 variable {L:Type*} [Field L] [CharP L 2]
-
 namespace Sphere47
-
 variable {I J R:Type*} (S:Finset I) (Q:Finset J) (V:Finset R)
 variable (f:I→ J→ℤ) (g:I→ R→ℤ)
-
 def gram (Q:Finset J) (f:I→ J→ℤ) (s t:I) : ℤ := ∑k∈Q,f s k*f t k
-
 theorem mixed :
     (∑i∈S,∑j∈S,gram Q f i j*gram V g i j) =
     ∑k∈Q,∑l∈V,(∑i∈S,f i k*g i l)^2 := by
@@ -226,7 +209,6 @@ theorem mixed :
       rw [Finset.sum_product,pow_two,Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _=>?_
       rw [Finset.mul_sum]
-
 theorem cube : 0 ≤ ∑i∈S,∑j∈S,gram Q f i j^3 := by
   let h (i:I) (p:J×J) := f i p.1*f i p.2
   have eq (i j:I) : gram Q f i j^3 = gram Q f i j*gram (Q×ˢQ) h i j := by
@@ -242,10 +224,8 @@ theorem cube : 0 ≤ ∑i∈S,∑j∈S,gram Q f i j^3 := by
   simp_rw [eq]
   rw [mixed]
   exact Finset.sum_nonneg fun _ _=>Finset.sum_nonneg fun _ _=>sq_nonneg _
-
 theorem gram_nonneg (i:I) : 0 ≤ gram Q f i i :=
   Finset.sum_nonneg fun _ _=>mul_self_nonneg _
-
 theorem square (T:Finset J) (sub:T⊆Q) (size:T.card≤2097152)
     (diag:∀i∈S,4000000000000000≤ gram T f i i) :
     ((S.card:ℤ)*4000000000000000)^2 ≤ 2097152*(∑i∈S,∑j∈S,gram Q f i j^2) := by
@@ -270,8 +250,6 @@ theorem square (T:Finset J) (sub:T⊆Q) (size:T.card≤2097152)
   apply cs.trans
   exact mul_le_mul (by exact_mod_cast size) bound
     (Finset.sum_nonneg fun _ _=>sq_nonneg _) (by decide)
-
 end Sphere47
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 end

@@ -3,22 +3,17 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 import ProximityPrize.SubmissionBinaryLower.P0Profile6407
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407ExteriorNative B6407ExteriorHasse B6407Table4Common.KerD45Data
 open B6407Table4Common.KerD45Syzygy
 open B6407HasseEliminant B6407TerminalResultant B6401Params B6407P0Profile
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxRecDepth 5000
 set_option maxHeartbeats 1700000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem hasse2_derivative_eq_hasse3 (P:K[X]):
     hasseDeriv 2 P.derivative=hasseDeriv 3 P:=by
   have e:=LinearMap.congr_fun (hasseDeriv_comp (R:=K) 2 1) P
@@ -28,22 +23,18 @@ private theorem hasse2_derivative_eq_hasse3 (P:K[X]):
     have two:(2:K[X])=0:=CharP.cast_eq_zero _ 2
     norm_cast at two ⊢
   simpa only [nsmul_eq_mul,h,one_mul] using e
-
 private theorem fourth_of_flat (P:K[X]) (hd:P.derivative=0)
     (h₂:hasseDeriv 2 P=0): ∃ U:K[X],P=U^4:=by
   obtain ⟨Q,hq⟩:=(derivative_eq_zero_iff_sq P).mp hd
   rw [hq,hasse2_square] at h₂
   obtain ⟨U,hu⟩:=(derivative_eq_zero_iff_sq Q).mp (sq_eq_zero_iff.mp h₂)
   exact ⟨U,by rw [hq,hu, ← pow_mul]⟩
-
 private theorem L_mul_cube (a κ J:K[X]):
     L κ (a^3*J)=a*op a κ J:=by
   unfold L op
   rw [show a^3=a^2*a by ring]
   simp only [hasse2_mul,hasse2_square,derivative_mul,derivative_square,zero_mul,zero_add]
   ring
-
-/-- The Hasse equation determines the two fourth-power components polynomially. -/
 theorem polynomial_fourth_components (P M κ:K[X]) (μ:K) (μn:μ≠0)
     (md:M.derivative=C μ) (kd:κ.derivative=0)
     (mh:hasseDeriv 2 M=κ*M.derivative) (flat:L κ P=0):
@@ -77,8 +68,6 @@ theorem polynomial_fourth_components (P M κ:K[X]) (μ:K) (μn:μ≠0)
       ← p₂,sub_self]
   obtain ⟨A,hA⟩:=fourth_of_flat J jd j₂
   exact ⟨A,B,by exact sub_eq_iff_eq_add.mp hA⟩
-
-/-- Clear the plane denominator once, then apply the polynomial Hasse equation. -/
 theorem native_fourth_normal_form_of_hasse_gate {D:KerD45Data} (S:KerD45Syzygy D)
     (κ:K[X]) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (gate:op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0):
@@ -128,7 +117,6 @@ theorem native_fourth_normal_form_of_hasse_gate {D:KerD45Data} (S:KerD45Syzygy D
       field_simp
       dsimp only [M]
       ring
-
 private theorem card_highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):
     (highPlaneSites S).card=S.n2U+S.n3U:=by
   classical
@@ -162,8 +150,6 @@ private theorem card_highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):
     ext i
     simp only [t,Finset.mem_filter]
   rw [s_card,t_card]
-
-/-- The native raw-coordinate degree bound pays for the missing off-plane sites. -/
 theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
     (gate:7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY):
     2*(D.gj 2).natDegree +
@@ -204,5 +190,4 @@ theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
     exact Nat.add_le_add_left ((natDegree_add_le _ _).trans (max_le t₁ t₂)) _
   change 2*(D.gj 2).natDegree+(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree < _
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

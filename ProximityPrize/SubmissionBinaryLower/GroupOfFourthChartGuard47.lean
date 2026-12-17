@@ -115,10 +115,10 @@ theorem tip_spend [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (m:ℕ)
     (key:∀k,k∈d.keys ↔ ∃ n,(k,n)∈E.entries)
     (wt:∀e∈E.entries,d.wt e.1=9425*e.2)
     (a:ℕ) (U:Finset L) (b:ℕ) (ha:9000≤ a) (hb:9000≤ b)
-    (rich : m=2 → 3≤ U.card → 2*b≤ a ∧ ∀z∈U,∃P:L[X],
+    (limit:ℕ) (pl:2≤limit) (rich : m=2 → limit≤ U.card → 2*b≤ a ∧ ∀z∈U,∃P:L[X],
         P.eval 0=y ∧ P.coeff 1=z ∧ d.reward P≤2*9425) :
     (d.overlay (tip y a U b ha hb)).cost≤9425^2*eventCost E.entries+
-      (a^2+U.card*b^2+2*(9425*m*a+(if U=∅ ∨ m=2 ∧ 3≤ U.card then 0 else 9425*m*b))) := by
+      (a^2+U.card*b^2+2*(9425*m*a+(if U=∅ ∨ m=2 ∧ limit≤ U.card then 0 else 9425*m*b))) := by
   let V := U.image fun z=>[y,z]
   have no : [y]∉V := by simp [V]
   let F (k:List L) := if k∈d.keys then d.wt k*(if k=[y] then a else b) else 0
@@ -161,7 +161,7 @@ theorem tip_spend [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (m:ℕ)
   apply Nat.mul_le_mul_left
   change (∑k∈insert [y] V,F k)≤_
   rw [Finset.sum_insert no]
-  by_cases c:m=2 ∧ 3≤ U.card
+  by_cases c:m=2 ∧ limit≤ U.card
   · rw [if_pos (Or.inr c),c.1,add_zero]
     obtain ⟨hb2,contact⟩:=rich c.1 c.2
     have ne:U≠∅:=Finset.nonempty_iff_ne_empty.mp (Finset.card_pos.mp (by omega))
@@ -224,32 +224,34 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
     (first:∀e∈E.entries,e.1=[y]→ e.2≤ m)
     (second:(E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m)
     (U:Finset L) (size:U.card≤ m+1)
-    (rich : m=2 → 3≤ U.card → ∀z∈U,∃P:L[X],
-        P.eval 0=y ∧ P.coeff 1=z ∧ eventReward E.entries P≤2) :
-    ∃ d:Deck L,d.cost ≤ 9425^2*eventCost E.entries+(if k=0 then 42256^2/2 else 2783430891) ∧
+    (limit:ℕ) (pl:2≤limit) (pu:limit≤3) (rich : m=2 → limit≤ U.card → ∀z∈U,∃P:L[X],
+        P.eval 0=y ∧ P.coeff 1=z ∧ eventReward E.entries P≤2) (boost:Bool:=false) :
+    ∃ d:Deck L,d.cost ≤ 9425^2*eventCost E.entries+(if k=0 then 42256^2/2 else if boost then 4357525136 else if limit=2 then 2583485086 else 2783430891) ∧
     ∀ P:L[X], (m≠1 → P.eval 0=y→ P.coeff 1∈U) →
-      9425*eventReward E.entries P+(if P.eval 0=y then 42256 else 0)≤ d.reward P ∧ d.count P ≤ eventReward E.entries P+2 := by
+      9425*eventReward E.entries P+(if P.eval 0=y then (if k=0 then 42256 else if boost then 57256 else 42256) else 0)≤ d.reward P ∧ d.count P ≤ eventReward E.entries P+2 := by
   obtain ⟨d,c,rwds,keys,wts⟩:=raw_deck47 E.entries E.distinct E.positive E.nonemptyKey
-  let a := if m=0 then 21128 else if m=1 then 42256 else 28171
-  let b := if m=0 then 21128 else 14085
+  let a := if m=0 then 21128 else if m=1 then (if boost then 57256 else 42256)
+    else if boost then 38171 else if U.card≤1 then 21128 else 28171
+  let b := if m=0 then 21128 else if boost then 19085 else if U.card≤1 then 21128 else 14085
   let V := if m=1 then ∅ else U
   have ha : 9000≤ a := by unfold a;split_ifs <;> decide
   have hb : 9000≤ b := by unfold b;split_ifs <;> decide
   refine ⟨d.overlay (Deck.tip y a V b ha hb),?_,?_⟩
-  · have hx : m=2 → 3≤ V.card → 2*b≤ a ∧ ∀z∈V,∃P:L[X],
+  · have hx : m=2 → limit≤ V.card → 2*b≤ a ∧ ∀z∈V,∃P:L[X],
         P.eval 0=y ∧ P.coeff 1=z ∧ d.reward P≤2*9425:=by
       intro mm q
       have vu : V=U:=by simp [V,mm]
       rw [vu] at q ⊢
-      refine ⟨by simp [a,b,mm],?_⟩
+      have large:¬U.card≤1:=by omega
+      refine ⟨by cases boost <;> simp [a,b,mm,large],?_⟩
       intro z hz
       obtain ⟨P,py,pz,pr⟩:=rich mm q z hz
       exact ⟨P,py,pz,by rw [(rwds P).1];omega⟩
-    refine (Deck.tip_spend E y m first second d c keys wts a V b ha hb hx).trans ?_
+    refine (Deck.tip_spend E y m first second d c keys wts a V b ha hb limit pl hx).trans ?_
     apply Nat.add_le_add_left
     have choices : (k=0 ∧ m=0) ∨ (k=1 ∧ m=1) ∨ (k=1 ∧ m=2) := by omega
     rcases choices with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-      norm_num [V,a,b] <;> (try split_ifs) <;> omega
+      cases boost <;> norm_num [V,a,b] <;> (try split_ifs) <;> norm_num <;> omega
   · intro P sl
     have z := Deck.tip_earn y a V b ha hb P
     obtain ⟨earn,count⟩ := rwds P
@@ -258,7 +260,7 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
     apply Nat.add_le_add_left
     by_cases h : P.eval 0=y
     · by_cases j : m=1
-      · simp [a,j,h]
+      · simp [a,j,h,show k=1 by omega]
       · have mem : P.coeff 1 ∈ V := by simpa [V,j] using sl j h
         simp only [h,mem,true_and,if_true]
         unfold a b
@@ -464,11 +466,13 @@ private theorem slope_simple49 (m : ℕ) (f h v w : BiPoly L) (x y : L)
     (dw : blow (shiftBi x y h)=C (X:L[X])^m*w)
     (ve : ∀ i,i%2=1 → (residue v).coeff i=0)
     (we : ∀ i,i%2=1 → (residue w).coeff i=0)
-    (primitive : residue v≠0 ∨ residue w≠0) :
+    (primitive : residue v≠0 ∨ residue w≠0)
+    (limit:ℕ) (pl:2≤limit)
+    (thin:limit<3→((shiftBi x y h).coeff 2).eval 0=0) :
     ∃ G : L[X],G≠0 ∧ G.natDegree≤ m+1 ∧ ∀ P : L[X],
       P.eval x=y → f.eval P=h.eval P*P.derivative →
       G.eval ((taylor x P).coeff 1)=0 ∧
-      (m=2 → 3≤ G.roots.toFinset.card → h.eval P≠0 → rootMultiplicity x (h.eval P)≤ m) := by
+      (m=2 → limit≤ G.roots.toFinset.card → h.eval P≠0 → rootMultiplicity x (h.eval P)≤ m) := by
   have deriv (a:L[X]) (ha:∀ i,i%2=1→ a.coeff i=0) : a.derivative=0 := by
     ext j
     rw [coeff_derivative,coeff_zero]
@@ -523,9 +527,31 @@ private theorem slope_simple49 (m : ℕ) (f h v w : BiPoly L) (x y : L)
         CharTwo.add_self_eq_zero]
     refine ⟨gx,?_⟩
     intro me card hn
+    have small:G.natDegree≤limit:=by
+      by_cases u:3≤limit
+      · omega
+      have wt:(residue w).coeff 2=0:=by
+        have rel:=congrArg (fun T:BiPoly L=>T.coeff 2) dw
+        have rel':(X:L[X])^2*(shiftBi x y h).coeff 2=(X:L[X])^2*w.coeff 2:=by
+          simpa only [blow_coeff,←C_pow,coeff_C_mul,me] using rel
+        have q:=mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) rel'
+        rw [coeff_map,←q,coe_evalRingHom]
+        exact thin (by omega)
+      have wd:(residue w).natDegree≤1:=by
+        apply natDegree_le_iff_coeff_eq_zero.mpr
+        intro j hj
+        by_cases v:j=2
+        · exact v.symm ▸ wt
+        have d:=reduced_degree_le _ _ _ dw
+        exact coeff_eq_zero_of_natDegree_lt (by omega)
+      apply (natDegree_add_le _ _).trans
+      have h1:=reduced_degree_le _ _ _ dv
+      have h2:=natDegree_mul_le (p:=(X:L[X])) (q:=residue w)
+      rw [natDegree_X] at h2
+      exact max_le (by omega) (by omega)
     have gr : G.roots.Nodup:=by
       apply Multiset.toFinset_card_eq_card_iff_nodup.mp
-      exact le_antisymm (Multiset.toFinset_card_le _) ((card_roots' _).trans (gd.trans (by omega)))
+      exact le_antisymm (Multiset.toFinset_card_le _) ((card_roots' _).trans (small.trans card))
     have n : (w.eval U).eval 0≠0:=by
       rw [eval_residue w U,first]
       intro t
@@ -546,10 +572,11 @@ theorem low_slopes47 (f h : BiPoly L) (x y : L)
     (fo : OrdinaryOrder (shiftBi x y f) m) (ho : OrdinaryOrder (shiftBi x y h) m)
     (exactm : ¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1))
     (hodd : ∀j:ℕ,j%2=1→ (shiftBi x y h).coeff j=0)
+    (limit:ℕ) (pl:2≤limit) (pu:limit≤3) (thin:limit<3→((shiftBi x y h).coeff 2).eval 0=0)
     (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
     ∃ U:Finset L, U.card≤ m+1 ∧ ∀ P : L[X], f.eval P=h.eval P*P.derivative →
       m≠1 → (taylor x P).eval 0=y → (taylor x P).coeff 1∈U ∧
-       (m=2 → 3≤ U.card → h.eval P≠0 → rootMultiplicity x (h.eval P)≤ m) := by
+       (m=2 → limit≤ U.card → h.eval P≠0 → rootMultiplicity x (h.eval P)≤ m) := by
   classical
   by_cases one : m=1
   · exact ⟨∅,by simp,fun _ _ h => (h one).elim⟩
@@ -561,7 +588,7 @@ theorem low_slopes47 (f h : BiPoly L) (x y : L)
   have prim : residue v≠0 ∨ residue w≠0 := exactm.imp
     (fun p => reduced_nonzero_of_exact _ _ _ fo p dv)
     (fun p => reduced_nonzero_of_exact _ _ _ ho p dw)
-  obtain ⟨G,gn,gd,hit⟩ := slope_simple49 m f h v w x y dv dw ve we prim
+  obtain ⟨G,gn,gd,hit⟩ := slope_simple49 m f h v w x y dv dw ve we prim limit pl thin
   refine ⟨G.roots.toFinset, (Multiset.toFinset_card_le _).trans ((card_roots' _).trans gd),?_⟩
   intro P graph _ atzero
   obtain ⟨g,b⟩:=hit P (by simpa [taylor_apply] using atzero) graph
@@ -581,26 +608,27 @@ theorem finite_low_deck47 (B : ℕ) (f h : BiPoly L) (x y : L)
     (fo : OrdinaryOrder (shiftBi x y f) m) (ho : OrdinaryOrder (shiftBi x y h) m)
     (exactm : ¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1))
     (hodd : ∀j:ℕ,j%2=1→ (shiftBi x y h).coeff j=0)
-    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
+    (limit:ℕ) (pl:2≤limit) (pu:limit≤3) (thin:limit<3→((shiftBi x y h).coeff 2).eval 0=0)
+    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) (boost:Bool:=false) :
     ∃ d:Deck L, d.cost ≤ 9425^2*(rootMultiplicity x (resultant f h 5 4)) +
-      (if k=0 then 42256^2/2 else 2783430891) ∧
+      (if k=0 then 42256^2/2 else if boost then 4357525136 else if limit=2 then 2583485086 else 2783430891) ∧
     ∀ P : L[X], h.eval P≠0 → f.eval P=h.eval P*P.derivative →
       rootMultiplicity x (h.eval P)≤ B →
-      9425*rootMultiplicity x (h.eval P)+(if P.eval x=y then 42256 else 0)≤ d.reward (taylor x P) ∧
+      9425*rootMultiplicity x (h.eval P)+(if P.eval x=y then (if k=0 then 42256 else if boost then 57256 else 42256) else 0)≤ d.reward (taylor x P) ∧
         d.count (taylor x P)≤ rootMultiplicity x (h.eval P)+2 := by
   obtain ⟨E,one,two,earn⟩ := low_chart47 B f h x fc hc prim rn y m exactm
-  obtain ⟨U,sz,slope⟩ := low_slopes47 f h x y k m low shape fo ho exactm hodd fodd
+  obtain ⟨U,sz,slope⟩ := low_slopes47 f h x y k m low shape fo ho exactm hodd limit pl pu thin fodd
   let V:=U.filter fun z=>∃P:L[X], (taylor x P).eval 0=y ∧ (taylor x P).coeff 1=z ∧
         h.eval P≠0 ∧ f.eval P=h.eval P*P.derivative ∧ rootMultiplicity x (h.eval P)≤ B
   have vu : V.card≤ U.card:=Finset.card_filter_le _ _
-  have rich : m=2 → 3≤ V.card → ∀z∈V,∃P:L[X],
+  have rich : m=2 → limit≤ V.card → ∀z∈V,∃P:L[X],
         P.eval 0=y ∧ P.coeff 1=z ∧ eventReward E.entries P≤2:=by
     intro mm cnt z hz
     obtain ⟨_,P,py,pz,hn,gr,le⟩:=Finset.mem_filter.mp hz
     refine ⟨taylor x P,py,pz,?_⟩
     rw [earn P hn gr le]
     exact ((slope P gr (by omega) py).2 mm (cnt.trans vu) hn).trans mm.le
-  obtain ⟨d,cost,reward⟩ := low_boost47 E y k m low shape one two V (vu.trans sz) rich
+  obtain ⟨d,cost,reward⟩ := low_boost47 E y k m low shape one two V (vu.trans sz) limit pl pu rich boost
   refine ⟨d,?_,?_⟩
   · have tn : taylor x (resultant f h 5 4)≠0 :=
       fun z => rn ((taylorEquiv x).injective (by simpa using z))

@@ -55,14 +55,12 @@ theorem choose_shift [Fintype K] (t c:K[X]) (tn:t≠0) (room:t.natDegree< Fintyp
     exact room.not_ge count
   obtain ⟨z,hz⟩:=H
   exact ⟨X+C z,by simp,hz⟩
-
 structure Shape (t:K[X]) (F:ContactPoly K):Prop where
   relief50: ∃H,Relief50 t (F.coeff 0) (F.coeff 1) H
   th:Taper t (F.coeff 1) 0
   tf:Taper t (F.coeff 0) 1
   high: ∀k:ℕ,k≠0→ t^2∣(F.coeff 1).coeff k
   pr: ∀g:K[X],g∣t→ g∣(F.coeff 1).coeff 0→ g∣((F.coeff 1).coeff 0).derivative→IsUnit g
-
 theorem point [Fintype K] (t:K[X]) (F:ContactPoly K) (s J:ℕ)
     (mon:Monic t) (room:t.natDegree< Fintype.card K) (shape:Shape t F):
     ∃T:BiPoly K →ₗ[K] (Col50 s J t.natDegree→ K), ∀G:ContactPoly K,
@@ -81,6 +79,5 @@ theorem point [Fintype K] (t:K[X]) (F:ContactPoly K) (s J:ℕ)
     (by rw [eq];exact Taper.res _ _ _ _ sj shape.th shape.tf td) even sj hs
       (fun n hn=>by rw [eq];exact hs.res hn sj td) zero
 end Fixed
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

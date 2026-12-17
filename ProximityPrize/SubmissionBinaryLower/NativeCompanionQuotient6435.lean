@@ -1,14 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 6400
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
@@ -19,37 +16,28 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 inductive Case where
   | product
   | flat
   | logarithm
-
 def Case.cap (route:Case) (n:ℤ):ℤ:=
   match route with
   | .product=> n/2
   | _=> 0
-
 def Case.point (route:Case) (k θ a g R T V:ℤ):Prop:=
   match route with
   | .product=> R+T-(R+T)%2≤V
   | .flat=> (R+T)%2=0∧(θ+T-a)%2=0
   | .logarithm=> (R+T)%2=0 ∧ -((θ+T-a)%2)≤V ∧
       min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a)≤V
-
 private def evenPart (x:ℤ):=x-x%2
-
 private theorem bound (x:L) (v:G) (vn:v≠0):
     ∂ v=0∨evenPart (ord x v)≤ord x (∂ v):=by
   by_cases flat: ∂ v=0
   · exact Or.inl flat
   exact Or.inr (rational_derivative_lower_order x vn flat)
-
-/-- Differentiating the two nonsquare summands of the normalized
-    determinant controls the logarithmic derivative of q*T/a. -/
 theorem log_bound (w c u v:G) (wn:w≠0) (un:u≠0) (vn:v≠0)
     (du: ∂ u≠0) (eq:w=c^2+(u+v)) (x:L):
     -(ord x u%2)≤ord x (∂ u/u) ∧
@@ -62,7 +50,6 @@ theorem log_bound (w c u v:G) (wn:w≠0) (un:u≠0) (vn:v≠0)
   have self:=rational_derivative_lower_order x un du
   rw [ord_div x du un]
   exact ⟨by omega,by omega⟩
-
 theorem normalized35
     {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -120,7 +107,6 @@ theorem normalized35
     right
     rw [spatialDegree_extend jK _ zero]
     exact rd.resolve_left zero
-
   let u:=planeMap q*T/a
   let y:=f*e*d*R/a
   have uu:u≠0:=div_ne_zero (mul_ne_zero (nz _ qn) Tn) an
@@ -192,5 +178,4 @@ theorem normalized35
     have h:=rational_derivative_lower_order x (mul_ne_zero (ne _ Rn) (ne _ Tn)) prod
     rw [ord_mul x (ne _ Rn) (ne _ Tn)] at h
     exact ⟨ke x,h⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

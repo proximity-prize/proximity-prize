@@ -34,7 +34,6 @@ theorem lift [Fintype K] (F:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X])
     simp only [sd47,coeff_map,coe_mapRingHom,coe_evalRingHom] at o
     exact mul_eq_zero_of_left o _
   exact natDegree_mul_le.trans_lt ((Nat.add_le_add (zz j i) (fibre_cap x y hy hf 1)).trans_lt room)
-
 theorem slope_unit (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
     (z:K) (P:K[X]) (fit:P.eval x=y.eval z) (hn:(fibre F x y 1).eval z≠0):
     IsCoprime (X-C x) (((evalZContact F z).coeff 1).eval P):=by
@@ -52,7 +51,6 @@ theorem slope_unit (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
   unfold A at r ⊢
   rw [←r,←sd_F,sd_coeff]
   exact hn
-
 theorem fitted (F G:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (z:K)
     (s d:ℕ) (P W t:K[X]) (lf:F.natDegree≤1) (lg:G.natDegree≤ s)
     (df:contactDeriv F=0) (test:Sheared F x y Q d)
@@ -69,6 +67,5 @@ theorem fitted (F G:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (z:K)
   rw [q] at ord
   exact (slope_unit F x y z P hit hn).pow.dvd_of_dvd_mul_left ord
 end Tangent
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

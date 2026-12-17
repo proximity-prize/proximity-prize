@@ -18,7 +18,6 @@ variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
-
 include p
 theorem prize [Fintype K] (s J top d b q:ℕ) (G:ContactPoly (Polynomial K)) (Q:Tri K)
     (lf:F.natDegree≤1) (df:contactDeriv F=0) (lg:G.natDegree≤ s)
@@ -55,6 +54,5 @@ theorem prize [Fintype K] (s J top d b q:ℕ) (G:ContactPoly (Polynomial K)) (Q:
   · intro i hi
     exact dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd (p.te i hi) _) _
 end FixedData
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

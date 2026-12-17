@@ -1,8 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
 import ProximityPrize.SubmissionBinaryLower.FourthBandValues47
 set_option Elab.async false
@@ -22,9 +18,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -32,10 +26,8 @@ open V47
 variable {S:Finset K} {q:ℕ} {f:Family47 S q}
 namespace Duo47
 variable (a:Duo47 f)
-
 namespace Project
 variable {a} {l:a.Link} (b:a.Project l)
-
 private theorem compression (κ p E W₀ R:K[X])
     (pn:p≠0) (dp:p.derivative=0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
@@ -73,7 +65,6 @@ private theorem compression (κ p E W₀ R:K[X])
   change p*V=R at eq
   rw [←eq,natDegree_mul pn vn]
   omega
-
 theorem compressed50 {w:K[X]} (fl: ∀ i,(a.p i).derivative=0)
     (e: ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
     (s: ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2)
@@ -113,5 +104,4 @@ theorem compressed50 {w:K[X]} (fl: ∀ i,(a.p i).derivative=0)
 end Project
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

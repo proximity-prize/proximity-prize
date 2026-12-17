@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleFinish48
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres P64LineOrder BCHKSSubstitutionVanish
@@ -10,10 +9,8 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
 set_option Elab.async false
 local notation (priority := high) "X" => Polynomial.X
-
 open B6407MixedGradedShear P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type} [Fintype I] [DecidableEq I] [Fintype R]
-
 theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
     (hw:1< w) (hs:1≤ s)
     (x:I↪K) (y:I→ K[X]) (reg:R→ I)
@@ -37,7 +34,6 @@ theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
         localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))
     (regTests: ∀ r,∀ l< br r,∀ j,2*m (reg r)+3*s≤2*l+j→j≤ J+4*s →
       ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)
-
     (U:Finset I) (S:Finset K) (P₀:K→ K[X]) (t:K[X])
     (p:FixedData F x y k U S P₀ t H)
     (law:(∀i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) →
@@ -98,7 +94,6 @@ theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
     have h:=B6402RegularSystem.resultant_weight F G q H T s height Gz a j n ne
     simp only [Nat.zero_mul,Nat.zero_add,Nat.one_mul] at h
     omega
-
   have loss:excluded.card≤ Fintype.card R*H:=by simpa only [Finset.card_univ] using count
   obtain ⟨Q',qn,eq⟩:=factored x regularSites depth Q proper loc
   have ln:=loc_ne x regularSites depth
@@ -113,12 +108,10 @@ theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
     rw [eq,weightedSupportDegree_mul _ _ _ ln qn,weighted_locator,add_comm] at h
     exact h
   refine ⟨Q',excluded,qn,qp,loss,quotient_seed Q _ Q' proper eq _ zcap,weight,?_,?_⟩
-
   · intro i fhn
     have hr:=residual_line x regularSites depth i (y i) Q Q' qn eq
     have ho:bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i):=by
       apply (ordGE_iff proper _ _ _).mp
-
       exact p.line s d d1 G fp i (m i) fhn (ordR i)
     omega
   · intro z hz zS fits pd onF agree unitfit load
@@ -140,7 +133,6 @@ theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
         slope.le Gs onF (regForm r) (safe z hz r (Finset.mem_univ _)) (hr.symm ▸ hh) (locAll r)
     have dG:=natDegree_evalContact_le w W hw.le (evalZContact G z) P pd
       (B6402WitnessRootLoad.specialize_degree w W G Gw z)
-
     have miss (i:I) (hk:k i=0):b i=0:=by
       by_contra hb
       obtain ⟨r,hr,_⟩:=mark i hb
@@ -152,5 +144,4 @@ theorem cleared48 {w W WF s q T H J d d1:ℕ} {bonus:K→ℕ}
       triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
     rw [eq,P64Cofactor.triEval_mul] at root
     exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
-
 end ProximityPrize.SubmissionBinaryLower.Pole48

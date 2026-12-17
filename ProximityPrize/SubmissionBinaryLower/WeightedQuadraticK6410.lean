@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401PointSurplus
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410WeightedQuadratic
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params hiding A
@@ -14,22 +12,15 @@ open B6402DimensionBudget B6402WitnessRootLoad P64Caps.Weighted BCHKSSubstitutio
 open B6407HybridP64 (linePow BadOn6407)
 open B6407WeightedQuadratic (Model)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 500000
 set_option maxRecDepth 6000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-def A:ℕ:=1478901
-def W0:ℕ:=20704613
-
-/-- The lifted multiplicity with a configurable knee. At the two smallest
-knees the flat multiplicity already satisfies the load inequality. -/
+def A:ℕ:=1478821
+def W0:ℕ:=20703493
 def mult (m d knee k:ℕ):ℕ:=
   if knee < 2 then m else m - d+(knee - min k knee)*d
-
 theorem mult_le (m d knee k:ℕ) (hd:d≤m):
     mult m d knee k≤m+(knee - 1)*d:=by
   unfold mult
@@ -41,7 +32,6 @@ theorem mult_le (m d knee k:ℕ) (hd:d≤m):
         _=(knee - 1)*d+d:=by rw [Nat.add_mul,one_mul]
     have hm:=Nat.mul_le_mul_right d (Nat.sub_le knee (min k knee))
     omega
-
 theorem mult_load (m d knee k:ℕ) (hd:d≤m):
     2*m+(2*knee - 3)*d≤2*mult m d knee k+d*(2*k - 1):=by
   unfold mult
@@ -67,7 +57,6 @@ theorem mult_load (m d knee k:ℕ) (hd:d≤m):
       have hm:=Nat.mul_le_mul_right d (show 2*knee - 1≤2*k - 1 by omega)
       rw [Nat.mul_comm d (2*k - 1)]
       omega
-
 private theorem actual_dimensions {E:Type*} [Fintype E] (μ k:E→ℕ)
     (W WF s T H:ℕ)
     (cG:1*(W/(wY-1))≤ T+1) (cF:1*((W-WF)/(wY-1))≤ T-H+1)
@@ -84,7 +73,6 @@ private theorem actual_dimensions {E:Type*} [Fintype E] (μ k:E→ℕ)
   apply Int.ofNat_lt.mp
   push_cast
   omega
-
 theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
     {seedCap:ℕ} (m s d knee W T WFhi:ℕ) (hd:d≤ m) (hs:2≤ s)
     (hi:f.WF≤ WFhi) (hw:WFhi≤ W)
@@ -197,9 +185,7 @@ theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
     have cap:=natDegree_evalContact_le wY W (by decide) (evalZContact G z) P deg (specialize_degree _ _ _ gW z)
     exact (not_lt_of_ge (le.trans cap)) hbudget
   exact triEval_resultant_eq_zero f.F G 2 s f.slope.le gS (by omega) z P van vanG
-
 end ProximityPrize.SubmissionBinaryLower.B6410WeightedQuadratic
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410ArkLib
 open Polynomial PolynomialDifferential ReedSolomon B6401ListAndMCA
 open B6401Params hiding A
@@ -208,17 +194,14 @@ open BCHKSSubstitutionVanish P64LineOrder P64Incidence P64Cofactor P64Charging
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6407HybridP64 (BadOn6407)
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
-
 def arklibBoundPowQ (q B H:ℕ):ℚ:=
   let theta:ℚ:=((N - wY:ℕ):ℚ)/((A - wY:ℕ):ℚ)
   let psi:ℚ:=1+(2*(wY:ℚ) - 1)*(2*(B:ℚ) - 1)+2*((B - (2*wY+1):ℕ):ℚ)
   (2*(B:ℚ) - 1)*(H:ℚ)+theta*((q:ℚ)*(B:ℚ)+(H:ℚ)*psi) +
     (q:ℚ)*((N - wY - 1:ℕ):ℚ)*(B:ℚ)
-
 lemma ordinaryUnifiedPowerFactorAtOrHeight_le_pow (q B H:ℕ):
     ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1) ≤
       max (H:ℚ) (arklibBoundPowQ q B H):=by
@@ -240,7 +223,6 @@ lemma ordinaryUnifiedPowerFactorAtOrHeight_le_pow (q B H:ℕ):
       ring
     rw [heq]
     exact le_max_right _ _
-
 theorem card_le_of_biPoly_pow
     (u₀ u₁:Idx→Fld) (q:ℕ) (hq:1≤q)
     (R:Tri) (B H:ℕ) (hR:R≠0) (hB:R.natDegree≤B)
@@ -322,5 +304,4 @@ theorem card_le_of_biPoly_pow
   have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by
     simpa only [show BinaryIRSProfile.domainSize=N from rfl] using hexcard
   exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
-
 end ProximityPrize.SubmissionBinaryLower.B6410ArkLib

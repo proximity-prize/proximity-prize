@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushRank51
 import ProximityPrize.SubmissionBinaryLower.FourthABHigh48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
@@ -87,7 +88,7 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
     (if 0< d then (2:ℝ) else 0)+(if markFour51 D i then debt d else 0) ≤
      2*(if i∈tags47 D then (1:ℝ) else 0)+
       16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
-        11*(if 3≤ D.k i then 1 else 0)+(if i∈off s then 1 else 0))+
+        11*(if 3≤ D.k i then 1 else 0))+
        28*(if 3≤ D.k i then 1 else 0):=by
    let x:=BinaryIRSProfile.domain i
    let l:=X-C x
@@ -115,12 +116,16 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
    by_cases m:markFour51 D i
    case neg=>
      rw [if_neg m]
-     split_ifs <;> norm_num <;> positivity
+     norm_num <;> positivity
    rw [if_pos m]
    by_cases hd:d=0
    · by_cases os:i∈off s
-     · rw [if_pos os,hd]
+     · have hq:1≤ q:=f.paid51 i 1 (by
+         rw [pow_one]
+         exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Cool.Link.Root.Route51.off_dvd f)) _)
+       rw [hd]
        norm_num [debt]
+       exact hq
      have hq:1≤ q:=by
        refine f.paid51 i 1 ?_
        rw [pow_one]
@@ -131,7 +136,7 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
        exact (loc_factor _ _ inc).trans f.baseFour51_dvd
      have hq':(1:ℝ)≤ q:=by exact_mod_cast hq
      dsimp only [q,x] at hq'
-     rw [if_neg os,hd]
+     rw [hd]
      norm_num [debt]
      linarith
    have hh:3≤ q:=f.m4Triple i hi m ((dvd_pow_self _ hd).trans (div 2))

@@ -6,28 +6,23 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Measure
 variable (m:Measure L)
 def low (m:Measure L) (x:Ext L) (r:ℝ):Prop:=x=0∨r≤ m.val x
-
 lemma injective:Function.Injective (emb L):=
   (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
     (IsFractionRing.injective L[X] (FractionRing L[X]))
-
 theorem low_poly {p:L[X]} {j:ℕ} (d:cut p j):m.low (emb L p) j:=by
   by_cases z:p=0
   · exact Or.inl (by rw [z,map_zero])
   right
   rw [m.pol z]
   exact_mod_cast (cut_ord z).mp d
-
 variable {m:Measure L} {x y:Ext L} {a b:ℝ}
 lemma low.weaken (h:m.low x a) (le:b≤ a):m.low x b:=h.imp_right (le.trans ·)
 lemma low.plus (h:m.low x a) (k:m.low y a):m.low (x+y) a:=m.add h k
@@ -46,7 +41,6 @@ lemma low.pow (h:m.low x a) (j:ℕ):m.low (x^j) (j*a):=by
     rw [pow_succ,Nat.cast_succ,add_mul,one_mul]
     exact ih.mul h
 lemma low.bound (h:m.low x a) (n:x≠0):a≤ m.val x:=h.resolve_left n
-
 variable (m:Measure L)
 def dist (m:Measure L) (p:L[X]) (θ:Ext L):ℝ:=max 0 (m.val (emb L p+θ))
 theorem dist_nn (p:L[X]) (θ:Ext L):0≤ m.dist p θ:=le_max_left _ _
@@ -60,7 +54,6 @@ theorem dist_symm {p q:L[X]} {j:ℕ} (d:cut (p+q) j)
   have l:=((m.low_poly d).weaken (min_le_left _ _)).plus (h.weaken (min_le_right (j:ℝ) _))
   rw [map_add,add_assoc,←add_assoc (emb L q),CharTwo.add_self_eq_zero,zero_add] at l
   exact (l.bound n).trans (le_max_right _ _)
-
 lemma dist_share {p q:L[X]} {j:ℕ} {θ:Ext L}
     (a:(j:ℝ)< m.dist p θ) (b:(j:ℝ)< m.dist q θ):cut (p+q) (j+1):=by
   let t:=min (m.dist p θ) (m.dist q θ)
@@ -78,14 +71,12 @@ lemma dist_share {p q:L[X]} {j:ℕ} {θ:Ext L}
   have h:=t0.trans_le (w.bound (fun h=>z (injective (by rwa [map_zero]))))
   rw [m.pol z] at h
   exact (cut_ord z).mpr (Nat.succ_le_of_lt (by exact_mod_cast h))
-
 theorem test {c:L} (cn:c≠0) (j:ℕ):
     m.val (emb L (C c*X^j))=j:=by
   have n:C c≠(0:L[X]):=C_ne_zero.mpr cn
   rw [m.pol (mul_ne_zero n (pow_ne_zero _ X_ne_zero))]
   conv_lhs=> rw [←sub_zero (X:L[X]),←C_0]
   simp only [rootMultiplicity_mul_X_sub_C_pow n,rootMultiplicity_C,zero_add,add_zero]
-
 theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→ Ext L):
     ∃q:L[X],cut (p+q) j∧H.eval q≠0 ∧ ∀i,m.dist q (θ i)≤ j:=by
   let u:=fun c:L=>p+C c*X^j

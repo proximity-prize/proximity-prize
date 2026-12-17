@@ -1,9 +1,7 @@
 import Mathlib.Tactic
 set_option Elab.async false
-
 set_option maxHeartbeats 30000000
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NonzeroP0
-
 structure Assignment where
   «t» :ℚ
   «l» :ℚ
@@ -54,5 +52,4 @@ structure Assignment where
   «z20» :ℚ
   «z21» :ℚ
   «z22» :ℚ
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NonzeroP0

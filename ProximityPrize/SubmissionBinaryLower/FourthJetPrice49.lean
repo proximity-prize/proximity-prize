@@ -9,7 +9,6 @@ open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 namespace Point39
-
 structure Valid49 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -36,14 +35,11 @@ structure Valid49 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
-
 theorem Valid45.fee49 {t : ℤ} {d : Spec} {P : Weight} (v:Valid45 t d P):Valid49 t d P 0:=by
   refine ⟨?_,v.far,v.near,?_⟩
   · intro K r w e v0 i a H c L xT yT b z q rg b0 bi so src hz hsp mo hw gap hn h3 cost ρ _ _
     simpa using v.zero q rg b0 bi so src hz hsp mo hw gap hn h3 cost
   · intro K r w G e v0 i a H c L xT yT b z q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 y6 ρ _ _
     simpa using v.main q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 y6
-
 end Point39
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

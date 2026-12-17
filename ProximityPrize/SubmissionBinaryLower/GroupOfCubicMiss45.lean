@@ -7,9 +7,7 @@ open scoped BigOperators
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 4000
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 theorem even_natDegree_of_derivative_zero {R : Type*} [CommRing R] [CharP R 2]
     {p : Polynomial R} (hp : p ≠ 0) (hd : p.derivative = 0) : Even p.natDegree := by
   let n := p.natDegree
@@ -22,13 +20,10 @@ theorem even_natDegree_of_derivative_zero {R : Type*} [CommRing R] [CharP R 2]
     have h := congrArg (fun q : Polynomial R => q.coeff (n - 1)) hd
     rw [coeff_derivative, coeff_zero, hcast, zero_add, mul_one, ← hn'] at h
     exact (leadingCoeff_ne_zero.mpr hp h).elim
-
 private lemma add_sq_poly (a b : Polynomial F) : (a + b)^2 = a^2 + b^2 := by
   linear_combination (a*b) * (CharTwo.two_eq_zero : (2 : Polynomial F) = 0)
-
 private lemma add_sq_bi (a b : BiPoly F) : (a + b)^2 = a^2 + b^2 := by
   linear_combination (a*b) * (CharTwo.two_eq_zero : (2 : BiPoly F) = 0)
-
 private lemma shift_even_X (c : F) (n : ℕ) :
     ((C c + X : Polynomial F) ^ 2) ^ n =
       ∑ l ∈ Finset.range (n + 1), C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l)) * X ^ (2 * l) := by
@@ -39,7 +34,6 @@ private lemma shift_even_X (c : F) (n : ℕ) :
   rw [← pow_mul, ← map_pow, mul_assoc,
     show C ((c ^ 2) ^ (n - l)) * (Nat.choose n l : Polynomial F) =
       C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l)) by simp [mul_comm], mul_comm]
-
 private lemma shift_even_Y (c : F) (n : ℕ) :
     ((C (C c) + X : BiPoly F) ^ 2) ^ n =
       ∑ l ∈ Finset.range (n + 1), C (C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l))) * X ^ (2 * l) := by
@@ -50,7 +44,6 @@ private lemma shift_even_Y (c : F) (n : ℕ) :
   rw [← pow_mul, ← map_pow, ← map_pow, mul_assoc,
     show C (C ((c ^ 2) ^ (n - l))) * (Nat.choose n l : BiPoly F) =
       C (C ((Nat.choose n l : F) * (c ^ 2) ^ (n - l))) by simp [mul_comm], mul_comm]
-
 private lemma shiftBi_monom_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     ((shiftBi x0 y0 (C (C c) * C (X ^ 2) ^ a1 * (X ^ 2) ^ b1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then
@@ -91,7 +84,6 @@ private lemma shiftBi_monom_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     by_cases hmj : j = 2 * m
     · rw [if_pos hmj, finset_sum_coeff]; apply Finset.sum_eq_zero; intro l _; rw [coeff_C_mul_X_pow, if_neg (by omega)]
     · rw [if_neg hmj, coeff_zero]
-
 private lemma shiftBi_monom_X_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
     ((shiftBi x0 y0 (C (C c) * C X * C (X ^ 2) ^ a1 * (X ^ 2) ^ b1)).coeff j).coeff i =
       if i % 2 = 0 ∧ j % 2 = 0 then
@@ -121,28 +113,21 @@ private lemma shiftBi_monom_X_mul_even (x0 y0 c : F) (a1 b1 : ℕ) (i j : ℕ) :
           have hd : i' / 2 = (i' + 1) / 2 := by omega
           simp only [hi, hi1, hi', hj, one_ne_zero, and_true, and_self, false_and, ↓reduceIte, mul_zero, zero_add, hd]
       · simp only [hj, and_false, ↓reduceIte, mul_zero, add_zero]
-
 private lemma shiftBi_sum {ι : Type*} (S : Finset ι) (x0 y0 : F) (g : ι → BiPoly F) :
     shiftBi x0 y0 (∑ e ∈ S, g e) = ∑ e ∈ S, shiftBi x0 y0 (g e) := by
   classical
   induction S using Finset.induction_on with
   | empty => unfold shiftBi; simp
   | insert a S ha ih => rw [Finset.sum_insert ha, shiftBi_add, ih, Finset.sum_insert ha]
-
-/-- A coefficient in the reduction associated with one of the top cubic
-sectors. Normal monomials with slope exponent 2 or 3 have no (t) factor.
-Reducing (tR^2) supplies the (w^2) component. -/
 private def topIndex (q a b : ℕ) : ℕ × ℕ × ℕ × ℕ :=
   match a with
   | 0 => (q, 3 - q, 0, b)
   | a + 1 => (q + 2, 1 - q, a, b)
-
 private lemma topIndex_mem {k q a b : ℕ} (hq : q ≤ 1)
     (h : q + a + b + (if a = 0 then 0 else 1) < k) :
     topIndex q a b ∈ localBasisFinset k 3 := by
   cases a <;> simp only [topIndex] <;>
     rw [mem_localBasisFinset_iff] <;> simp_all <;> omega
-
 private lemma red_low {m : ℕ} (Q J A B : ℕ) (hJ : J < 2)
     (i : LocalBasisIdx m 3) :
     reduceMonomialCoords m 3 Q J A B i = if i.1 = (Q,J,A,B) then 1 else 0 := by
@@ -157,7 +142,6 @@ private lemma red_low {m : ℕ} (Q J A B : ℕ) (hJ : J < 2)
         omega
       rw [reduceMonomialCoords, if_pos h, if_neg hne]
     · simp [reduceMonomialCoords, h, hJ]
-
 private lemma red_top {m q a b : ℕ} (hq : q ≤ 1)
     (h : q + a + b + (if a = 0 then 0 else 1) < m)
     (Q J A B : ℕ) (hQ : Q ≤ 1) (hJ : Q + J ≤ 3) :
@@ -194,11 +178,9 @@ private lemma red_top {m q a b : ℕ} (hq : q ≤ 1)
             omega
           simp only [topIndex, he]
           split_ifs <;> simp_all
-
 private def binomialWeight (x y : F) (A B a b : ℕ) : F :=
   (Nat.choose A a : F) * (x ^ 2) ^ (A - a) *
     ((Nat.choose B b : F) * (y ^ 2) ^ (B - b))
-
 private lemma sum_binomialWeight (x y c : F) (A B a b : ℕ) :
     (∑ a' ∈ Finset.range (A + 1), ∑ b' ∈ Finset.range (B + 1),
       binomialWeight x y A B a' b' * (if a' = a ∧ b' = b then c else 0)) =
@@ -228,16 +210,13 @@ private lemma sum_binomialWeight (x y c : F) (A B a b : ℕ) :
     exact Finset.sum_eq_zero fun a' ha' => Finset.sum_eq_zero fun b' _ => by
       have := Finset.mem_range.mp ha'
       simp [show a' ≠ a by omega]
-
 noncomputable def A3 {w W : ℕ} (x y : F) (c : KerDIdx w W 3 → F) (a b : ℕ) : F :=
   ∑ e : KerDIdx w W 3, c e * binomialWeight x y e.1.2.2.2 e.1.2.2.1 a b *
     (if e.1.1 = 3 ∧ e.1.2.1 = 0 then 1
      else if e.1.1 = 2 ∧ e.1.2.1 = 1 then x else 0)
-
 noncomputable def C2 {w W : ℕ} (x y : F) (c : KerDIdx w W 3 → F) (a b : ℕ) : F :=
   ∑ e : KerDIdx w W 3, c e * binomialWeight x y e.1.2.2.2 e.1.2.2.1 a b *
     (if e.1.1 = 2 ∧ e.1.2.1 = 1 then 1 else 0)
-
 private lemma top_nf {w W k q a b : ℕ} (hw : 0 < w) (hq : q ≤ 1)
     (h : q + a + b + (if a = 0 then 0 else 1) < k)
     (x y : F) (c : KerDIdx w W 3 → F)
@@ -313,7 +292,6 @@ private lemma top_nf {w W k q a b : ℕ} (hw : 0 < w) (hq : q ≤ 1)
          else if e.1.1 = 2 ∧ e.1.2.1 = 1 then 1 else 0)) from
     Finset.sum_congr rfl fun e _ => by rw [term e]]
   split_ifs <;> simp [A3, C2, mul_assoc]
-
 private lemma top_coeff_basis (c : F) (j r b a : ℕ) (h : j + r ≤ 3) (hr : r < 2) :
     (cC c * kerDBasisPoly (j,r,b,a)).coeff 3 =
       if j = 3 ∧ r = 0 then C (C c) * C (X^2)^a * (X^2)^b
@@ -333,10 +311,8 @@ private lemma top_coeff_basis (c : F) (j r b a : ℕ) (h : j + r ≤ 3) (hr : r 
     have hj : j ≠ 3 := by omega
     rw [heq, coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X_pow]
     simp [hj, show 3 ≠ j by omega, show 3 = j+1 ↔ j = 2 by omega]
-
 private lemma shiftBi_zero (x y : F) : shiftBi x y (0 : BiPoly F) = 0 := by
   simp [shiftBi]
-
 theorem shift_coeff_three {w W : ℕ} (hw : 0 < w) (x y : F) (c : KerDIdx w W 3 → F)
     (i j : ℕ) :
     let G : ContactPoly F := ∑ e : KerDIdx w W 3, cC (c e) * kerDBasisPoly e.1
@@ -376,8 +352,6 @@ theorem shift_coeff_three {w W : ℕ} (hw : 0 < w) (x y : F) (c : KerDIdx w W 3 
     split_ifs <;>
       first | rw [shiftBi_monom_even] | rw [shiftBi_monom_X_mul_even] | rw [shiftBi_zero]
     all_goals simp [hp]
-
-/-- Orders of the two sectors giving the physical leading coefficient in (R). -/
 theorem kerD3_local_ords {w W k : ℕ} (hw : 0 < w) (x y : F)
     (c : KerDIdx w W 3 → F)
     (hv : twOrdGE (∑ e : KerDIdx w W 3, locC (c e) * kerDLocalPoly x y e.1) k) :
@@ -388,13 +362,10 @@ theorem kerD3_local_ords {w W k : ℕ} (hw : 0 < w) (x y : F)
     simpa using top_nf hw (q := 0) (by decide) (by simpa using h) x y c hv
   · intro a b h
     simpa using top_nf hw (q := 1) (by decide) h x y c hv
-
 def cubicMultiplicity (k : ℕ) : ℕ := max k (2*k-3)
-
 def leadingMultiplicity (b k : ℕ) : ℕ :=
   min (2 * max (if b < k then 1 else 0) (k - 1 - b))
     (1 + 2 * max (if b + 1 < k then 1 else 0) (k - 2 - b))
-
 theorem cubic_biMultGE {w W k : ℕ} (hw : 0 < w) (x y : F)
     (c : KerDIdx w W 3 → F)
     (hv : twOrdGE (∑ e : KerDIdx w W 3, locC (c e) * kerDLocalPoly x y e.1) k) :
@@ -409,7 +380,6 @@ theorem cubic_biMultGE {w W k : ℕ} (hw : 0 < w) (x y : F)
     by_cases hz : i/2 = 0 <;> simp [hz] <;> omega
   · apply hc
     by_cases hz : i/2 = 0 <;> simp [hz] <;> omega
-
 private theorem shift_top_coeff (x y : F) (f : BiPoly F) :
     (shiftBi x y f).coeff f.natDegree = f.leadingCoeff.comp (C x + X) := by
   unfold shiftBi
@@ -428,7 +398,6 @@ private theorem shift_top_coeff (x y : F) (f : BiPoly F) :
   have hylc : (C (C y) + X : BiPoly F).leadingCoeff = 1 := by
     rw [add_comm, leadingCoeff_X_add_C]
   rw [hylc, one_pow, mul_one, leadingCoeff_map_of_injective hu] <;> rfl
-
 private lemma unshift_pow_dvd (x0 : F) (p : Polynomial F) (m : ℕ)
     (h : X ^ m ∣ p.comp (C x0 + X)) : (X - C x0) ^ m ∣ p := by
   rcases h with ⟨q, hq⟩
@@ -438,7 +407,6 @@ private lemma unshift_pow_dvd (x0 : F) (p : Polynomial F) (m : ℕ)
     Polynomial.mul_comp, Polynomial.pow_comp] at hc
   rw [show C x0 + (X - C x0) = X by ring, Polynomial.comp_X] at hc
   exact hc
-
 theorem leadingCoeff_pow_dvd {w W k b : ℕ} (hw : 0 < w) (x y : F)
     (c : KerDIdx w W 3 → F)
     (hv : twOrdGE (∑ e : KerDIdx w W 3, locC (c e) * kerDLocalPoly x y e.1) k)
@@ -487,15 +455,11 @@ theorem leadingCoeff_pow_dvd {w W k b : ℕ} (hw : 0 < w) (x y : F)
         omega
       simp only [if_neg hz]
       omega
-
 end
 section
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 variable {F : Type*} [Field F] [CharP F 2]
-
-/-- At order greater than half the leading slope's degree, the entire
-specialized leading slope is zero on this fibre, including at a missed value. -/
 theorem cubicMiss45 {w W k b : ℕ} (hw : 0 < w) (x y v : F)
     (c : KerDIdx w W 3 → F)
     (hv : twOrdGE (∑ e : KerDIdx w W 3, locC (c e) * kerDLocalPoly x y e.1) k)

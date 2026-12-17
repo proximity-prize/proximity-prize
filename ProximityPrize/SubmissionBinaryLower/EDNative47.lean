@@ -6,9 +6,7 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 local notation "φ" => algebraMap F[X] E
-
 theorem Trial.native_certificateED47 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
     (ha : (J*e).derivative ≠ 0)
     (cop : ∀ x : F, (J.rootMultiplicity x : ℤ)=1 → (e.rootMultiplicity x : ℤ)=0)
@@ -224,7 +222,6 @@ theorem Trial.native_certificateED47 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
         obtain ⟨ao,us,ev⟩ := good x hm
         rw [ev,mul_zero,sub_zero]
         exact (improved_simple45 (finite x) s u un us hg hn ao fn f1 hs.symm hb).1 wn
-
     · intro _ x hxJ hf nz
       rw [←ep x J] at hxJ
       obtain ⟨ao,us,ev⟩ := good x hxJ
@@ -236,5 +233,4 @@ theorem Trial.native_certificateED47 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
         exact ao.ge
       exact (seven47 (finite x) s u (nativeDerivative F) un us hg (hx _ he) ao ev du' fn
         hs.symm hf hG).resolve_left nz
-
 end ProximityPrize.SubmissionBinaryLower.FifthJet

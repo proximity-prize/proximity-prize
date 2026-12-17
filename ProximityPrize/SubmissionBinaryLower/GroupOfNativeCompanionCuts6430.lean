@@ -7,9 +7,7 @@ set_option Elab.async false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 theorem alpha_companion_exterior_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h≥0))
@@ -422,7 +420,6 @@ theorem alpha_companion_exterior_zero (o g a h yy m k Q loss R T th ep pa g1 zz 
       · rw [max_eq_left (le_of_not_ge branch71)] at h7
         clear * - branch18 h17 h10 h8 h7 h6 h5 h4 h2 h1 h0
         omega
-
 theorem alpha_companion_high_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h≥0))
@@ -826,7 +823,6 @@ theorem alpha_companion_high_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z
       · rw [max_eq_left (le_of_not_ge branch74)] at h7
         clear * - branch18 h11 h9 h8 h7 h6 h5 h4 h2 h1 h0
         omega
-
 theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
     (h0:(a≥0))
     (h1:(h ≥ -1))
@@ -1465,17 +1461,13 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
           · rw [max_eq_left (le_of_not_ge branch121)] at h7
             clear * - branch33 h16 h15 h9 h7 h6 h5 h4 h2 h1 h0
             omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e:ℤ):Prop where
   site:(e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1)
   parity37:0 < m→a+e-i < m→(a+e-i-m)%2=0
@@ -1499,11 +1491,8 @@ structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piB
   fourth: -(piBound+1)≤4*T
   second_companion:0 < Z →
     Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-z-4*T)
-
 namespace AlphaCompanionOrderRows
-
 variable {o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e:ℤ}
-
 theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e)
     (P wp:ℤ) (wp0:0≤wp) (cross:P=d₂+2*wp)
     (middle_odd:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P):
@@ -1532,7 +1521,6 @@ theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ 
       data.leading data.middle data.factor data.wronskian data.plane data.plane_upper rfl
       data.determinant data.companion data.source data.second_source data.denominator data.second_factor
       data.second_wronskian rfl rfl data.polar data.leading_odd wp0 cross middle_odd pi data.fourth ZB
-
 theorem zero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e)
     (G_eq:g=g₁) (Y_eq:y=z)
     (at_node:e=1→y=(if 0< g then 1 else 0)∧z=(if 0< g₁ then 1 else 0)):
@@ -1561,20 +1549,16 @@ theorem zero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g�
       data.leading data.middle data.factor data.wronskian data.plane rfl data.determinant data.companion
       data.denominator data.second_factor data.second_wronskian rfl data.polar data.polar_lower
       data.leading_odd hy hz G_eq pi data.fourth ZB
-
 end AlphaCompanionOrderRows
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6800
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaCompanionOrderRows
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 private theorem split6430 (p:Rows) (z:0 < Z):
     4*(Z-i)≤a-i+1-j ∨
     ((Z-i≤m)∧(Z ≤ -R∨Z-i≤m-G)) ∨
@@ -1592,12 +1576,10 @@ private theorem split6430 (p:Rows) (z:0 < Z):
   · have ht: -m-i≤T:=by omega
     right;left;omega
   · right;right;omega
-
 private theorem polar6430 (p:Rows) (low:θ-m < (m+1)/2):
     θ-m-i-a=2*R∧j+m+i-a-2*((max 0 (θ-(m+1)/2-a)+1)/2)≤4*G:=by
   have hr:=p.polar low
   exact ⟨hr,by linarith only [hr,p.wronskian,p.second_factor,p.second_wronskian,p.leading_odd]⟩
-
 theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
     l+2*Z+j≤3*k+10*i+a-a%2:=by
   have si:=p.site
@@ -1646,7 +1628,6 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
         dsimp [r];by_cases tiny:a≤1 <;> omega
       dsimp [r] at c4 strict;omega
   · omega
-
 theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
     (g0:0≤ g) (gg:g=G) (yy:y=j)
     (at_node:e=1→y=(if 0< g then 1 else 0)∧j=(if 0< G then 1 else 0))

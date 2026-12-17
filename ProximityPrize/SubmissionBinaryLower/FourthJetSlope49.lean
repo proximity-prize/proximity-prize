@@ -13,12 +13,13 @@ variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 
 namespace Curve
-variable {g:Curve L} {B:ℕ} (a:Core g 4)
-include a in
+variable {g:Curve L} {B:ℕ} {n:ℕ} (a:Core g n) (cap:n≤4)
+    (prec:¬OrdinaryOrder (corrected g.f g.h) (n+1+1))
+include a cap prec in
 theorem slope_poly:
     ∃q:L[X],q≠0∧q.natDegree≤5 ∧
       ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
-  have t:OrdinaryOrder (corrected g.f g.h) 5:=by
+  have t:OrdinaryOrder (corrected g.f g.h) (n+1):=by
     intro i j ij
     rw [corrected,coeff_add,coeff_C_mul,coeff_add]
     have w:(X*(g.f.coeff j)).coeff i=0:=by
@@ -30,8 +31,8 @@ theorem slope_poly:
     | zero=>simp
     | succ j=>rw [coeff_X_mul];exact a.ph i j (by omega)
   obtain ⟨w,h⟩:=blow_divisible _ _ t
-  have n:=reduced_nonzero_of_exact _ _ _ t (tangent_exact a.pf a.ph a.ex) h
-  exact ⟨_,n,reduced_degree_le _ _ _ h,fun s v=>slope_order s v (a.first s v) h⟩
+  have nz:=reduced_nonzero_of_exact _ _ _ t prec h
+  exact ⟨_,nz,(reduced_degree_le _ _ _ h).trans (by omega),fun s v=>slope_order s v (a.first s v) h⟩
 
 def twig (U:Finset L):Deck L:=⟨U.image (fun z=>[0,z]),fun _=>9425,by
     intro k hk
@@ -87,12 +88,12 @@ theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
   omega
 
 variable (p:Forest g B)
-include a in
+include a cap prec in
 theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
     [0,z]∈p.deck.keys∧d.wt [0,z]=p.deck.wt [0,z]):
     ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0→ s.P.coeff 1∈U) ∧
       (d.overlay (twig U)).cost≤ d.cost+9425^2*9:=by
-  obtain ⟨q,qn,hq,h⟩:=slope_poly (B:=B) a
+  obtain ⟨q,qn,hq,h⟩:=slope_poly (B:=B) a cap prec
   let U:=q.roots.toFinset
   let w:L→ℕ:=fun z=>if [0,z]∈d.keys then p.units [0,z] else 0
   have dvd (z:L) (v:z∈U):(X-C z)^(w z+1)∣q:=by

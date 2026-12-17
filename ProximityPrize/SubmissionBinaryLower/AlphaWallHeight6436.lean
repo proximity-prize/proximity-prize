@@ -39,7 +39,7 @@ theorem native_terminal_wall1_rows_global_6436
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -77,12 +77,12 @@ theorem native_terminal_wall1_rows_global_6436
           data 1 1 one_ne_zero one_ne_zero (freeSupport48 data) p0 bn qn p2 q2 r2 Tn norm width cap primitive j level J e Jn en df gPow dPow
           C₄ root cPow ratioPow hdr hRn t range tnsp hrange s45 with hp48|hg48
         · exact Or.inr (Or.inr hp48)
-        · left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48)
+        · left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48.1)
       rcases native_terminal_wall1_window_global_P45 data 1 1 one_ne_zero one_ne_zero (freeSupport48 data) p0 bn qn p2 q2 r2 Tn norm
         width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
         t range tnsp hrange g45 s45 with hp48|hg48
       · exact Or.inr (Or.inl hp48)
-      · left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48)
+      · left;simpa only [Polynomial.natDegree_one,Nat.cast_zero] using (GrowsMove48.pe hg48.1)
     exact Or.inl (native_terminal_wall1_window_global_G45 data p0 bn qn p2 q2 r2 Tn norm
       width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn
       t range tnsp hrange g45)

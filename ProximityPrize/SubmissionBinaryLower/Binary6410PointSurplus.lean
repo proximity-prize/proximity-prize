@@ -4,9 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.WeightedQuadraticK6410
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410PointSurplus
-
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401ResLineOrd
 open B6401Params hiding A
 open B6410WeightedQuadratic (A)
@@ -19,20 +17,16 @@ open B6407HybridP64 (linePow BadOn6407)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open BCHKSSubstitutionVanish P64Cofactor P64LineOrder
 open scoped BigOperators
-
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
-
 private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=2∧m=170∧s=12)
-
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
   if pointEnabled d m s then
     let W:=2*A*m-1
     ((varsKerDExact wY W s:ℚ)-upperSafe wY W (s-d) ((W:ℚ)-c*wY))/((N:ℚ)*m*m)
   else B6402ProfileSecant.vquotLbQ (2*A*m-1) d m s c
-
 def vquotNum (d m s:ℕ) (cNum cDen:ℤ):ℤ:=
   if pointEnabled d m s then
     let W:=2*A*m-1
@@ -42,7 +36,6 @@ def vquotNum (d m s:ℕ) (cNum cDen:ℤ):ℤ:=
     let W:=2*A*m-1
     (varsKerDExact wY W s:ℤ)*(8*(wY:ℤ)*cDen*cDen)-
       B6407IntFarkas.varsKerDUpperNum wY (s-d) ((W:ℤ)*cDen-cNum*wY) cDen
-
 theorem vquotLbQ_ge_secant (d m s:ℕ) (hm:0< m) {lo hi c:ℚ}
     (hlo:lo≤ c) (hhi:c≤ hi) (hlt:lo< hi):
     let t:=(c-lo)/(hi-lo)
@@ -70,7 +63,6 @@ theorem vquotLbQ_ge_secant (d m s:ℕ) (hm:0< m) {lo hi c:ℚ}
       fun _ _ _=> by ring]
     exact div_le_div_of_nonneg_right (sub_le_sub_left hconv _) dpos.le
   · exact B6402ProfileSecant.vquotLbQ_ge_secant _ d m s hm hlo hhi hlt
-
 theorem vquotLbQ_le_exact (d m s WF:ℕ) (hm:0< m) (hW:WF≤2*A*m-1)
     {c:ℚ} (hc:c*wY≤ WF):
     vquotLbQ d m s c ≤
@@ -94,7 +86,6 @@ theorem vquotLbQ_le_exact (d m s WF:ℕ) (hm:0< m) (hW:WF≤2*A*m-1)
       · rw [Nat.cast_sub h]
       · rw [Nat.sub_eq_zero_of_le (le_of_not_ge h),Nat.cast_zero]
         exact sub_nonpos_of_le (by exact_mod_cast le_of_not_ge h)) (by positivity))
-
 theorem vquotNum_div_eq (d m s:ℕ) (hm:0< m) (cNum cDen:ℤ) (hDen:0< cDen):
     (vquotNum d m s cNum cDen:ℚ)/(B6407IntFarkas.vquotDen m cDen:ℚ)=
       vquotLbQ d m s ((cNum:ℚ)/cDen):=by
@@ -132,7 +123,6 @@ theorem vquotNum_div_eq (d m s:ℕ) (hm:0< m) (cNum cDen:ℤ) (hDen:0< cDen):
     push_cast
     field_simp [den.ne',wm.ne',nm.ne',mm.ne']
     ring
-
 theorem vquotLbQ_le_exact_any (d m s W_F:ℕ) (hm:0 < m)
     {c:ℚ} (hc:c*(wY:ℚ)≤(W_F:ℚ)):
     vquotLbQ d m s c ≤
@@ -162,40 +152,27 @@ theorem vquotLbQ_le_exact_any (d m s W_F:ℕ) (hm:0 < m)
       apply div_le_div_of_nonneg_right _ hNm2.le
       rw [Nat.cast_sub hv_ge1,Nat.cast_one]
       linarith only [h1_le]
-
-/-- The resultant degree and an upper bound on the auxiliary coefficient height. -/
 def interpolationWeight (m:ℕ):ℕ:=2*A*m - 1
-
 def resultantDegree (d m s cHiNum cHiDen:ℕ):ℕ:=
   (d*interpolationWeight m+s*(ceilDivNat (cHiNum*wY) cHiDen - d*(wY - 1)))/wY
-
 def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
   let W:=interpolationWeight m
   let V:=varsKerDExact wY W s -
     varsKerDExact wY (W - ceilDivNat (cHiNum*wY) cHiDen) (s - d)
-  max (357+q*(W/wY))
-    ⌈(((rankKerD m (s - d):ℚ)*357+(q:ℚ)*(W/wY:ℕ)*V/(N:ℚ)) /
+  max (365+q*(W/wY))
+    ⌈(((rankKerD m (s - d):ℚ)*365+(q:ℚ)*(W/wY:ℕ)*V/(N:ℚ)) /
         ((m:ℚ)*m*((δNum:ℚ)/δDen)))+1⌉₊
-
 def priceLimit (d:ℕ):ℕ:=
   if d=1 then 1199999999999980000 else 4999990000000000000
-
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
-  let height:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*357
+  let height:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*365
   decide (max (height:ℚ)
     (B6410ArkLib.arklibBoundPowQ q (resultantDegree d m s cHiNum cHiDen) height)
       ≤ (priceLimit d:ℚ)∧resultantDegree d m s cHiNum cHiDen≤1_500_000_000_000)
-
-/-- Pure-`Int` endpoint check for Table 1 at `c = cNum / cDen`:
-Verifies `un_req - ua * A/N + vf1 * ((c-1)*wY + 1)/N + vlc1 * ((c-1-d1)*wY + 1)/N +
-  (if d1 ≥ 2 then vres * ((d1*c + dp*(c-1-d1))*wY + dp)/N else 0) - vx * vquotLbQ(1, m, s, c)
-  ≤ -vx * δNum / δDen` (strict `< 0` when `m = 0`). -/
 def checkT1Endpoint (c:T1Cert) (cNum cDen:ℕ):Bool:=
   let dp:ℕ:=max c.d0Eff (c.d1+1)
   let hasRes:Bool:=decide (2≤c.d1)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-  -- Common denominator without vquot: N * mDen * cDen
-  -- Linear numerator over N * cDen (independent of m):
   let cZ:ℤ:=(cNum:ℤ)
   let dZ:ℤ:=(cDen:ℤ)
   let linNum:ℤ:=
@@ -206,19 +183,14 @@ def checkT1Endpoint (c:T1Cert) (cNum cDen:ℕ):Bool:=
       (c.vres:ℤ)*(((c.d1:ℤ)*cZ+(dp:ℤ)*(cZ - (1+(c.d1:ℤ))*dZ))*(wY:ℤ)+(dp:ℤ)*dZ)
     else 0
   if c.m == 0 then
-    -- mDen = 1, vx = 0: check unNum * N * cDen + linNum < 0
     c.unNum*(N:ℤ)*dZ+linNum < 0
   else
-    -- vquotLbQ = vN / (N * mDen * 8 * wY * cDen^2)
     let vN:ℤ:=vquotNum 1 c.m c.s cZ dZ
     let scale:ℤ:=8*(wY:ℤ)*dZ
-    -- objNum over D = N * mDen * 8 * wY * dZ^2:
     let objNum:ℤ:=
       (c.unNum*(N:ℤ)*dZ+linNum*mDen)*scale - (c.vx:ℤ)*vN
     let D:ℤ:=(N:ℤ)*mDen*scale*dZ
-    -- Strict: objNum * δDen < -(vx * δNum) * D
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT1Cert (c:T1Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -229,12 +201,10 @@ def checkT1Cert (c:T1Cert):Bool:=
     let K0:ℕ:=dp+3
     let hasRes:Bool:=decide (2≤c.d1)
     let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-    -- Slope check: -vx * (rks[K0] - rks[K0-1]) + 2*vlc1 + (if hasRes then 2*(d1+dp)*vres else 0) ≥ 0
     let slopeNum:ℤ:=rankDiffNum 1 c.m c.s K0 - rankDiffNum 1 c.m c.s (K0 - 1)
     let slopeOk:Bool:=
       (c.vx:ℤ)*slopeNum ≤
         (2*(c.vlc1:ℤ)+if hasRes then 2*((c.d1:ℤ)+(dp:ℤ))*(c.vres:ℤ) else 0)*mDen
-    -- Pointwise check for all k ∈ 0..K0:
     let ptOk:Bool:=
       (List.range (K0+1)).all fun k=>
         let rkN:ℤ:=rankDiffNum 1 c.m c.s k
@@ -251,11 +221,6 @@ def checkT1Cert (c:T1Cert):Bool:=
         checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1 &&
         (!c.hasCap2 || checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 2)
     slopeOk && ptOk && epOk && capOk
-
-/-- Soundness of `checkT1Cert`: for ANY point-order profile `k : Idx → ℕ` and bad set `Az ⊆ univ`
-with `A ≤ Az.card` satisfying the three Table 1 algebraic sum bounds at `c ∈ [cLo, cHi]`:
-- if `c.m = 0`, derives `False`;
-- if `0 < c.m`, proves exact quotient-interpolation surplus `> δNum / δDen` and the resultant price bound. -/
 theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
     (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
@@ -314,7 +279,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
   have hcardIdx:(Fintype.card Idx:ℚ)=(N:ℚ):=by
     have:Fintype.card Idx=N:=by rw [BinaryIRSProfile.card_index];rfl
     exact_mod_cast this
-  -- Step 1: Pointwise bound for EVERY k0 : ℕ (both k0 ≤ K0 and k0 > K0)!
   have hrk_eq: ∀ k0:ℕ,(c.vx:ℚ)*((rankDiffNum 1 c.m c.s k0:ℚ)/(mDen:ℚ)) =
       (c.vx:ℚ)*rankDiffQ 1 c.m c.s k0:=by
     intro k0
@@ -419,7 +383,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
       have hlc1_mul:=mul_le_mul_of_nonneg_left hlc1_tail hvlc1_nn
       split_ifs at hbase hres_tail hsl_mul ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hsl_mul,hlc1_mul,hres_tail]
-  -- Step 2: Sum hpt_all over all i : Idx and divide by N!
   have hsum_all:(c.vx:ℚ)*((∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)) ≤
       (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
       (c.vf1:ℚ)*(((cVal - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -462,7 +425,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     rw [mul_div_assoc] at hdiv
     refine hdiv.trans ?_
     split_ifs <;> (field_simp [hNQ.ne'];linarith)
-  -- Step 3: Decode BOTH endpoint checks + affine/concave interpolation to cVal!
   let L (x:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
     (c.vf1:ℚ)*(((x - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -572,7 +534,6 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
     rcases hcap.2 with hno | hok
     · rw [h2] at hno;cases hno
     · exact hok
-
 def checkT2Endpoint (c:T2Cert) (cNum cDen:ℕ):Bool:=
   let hasRes:Bool:=decide (1≤c.d1∧2≤c.d2)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
@@ -597,7 +558,6 @@ def checkT2Endpoint (c:T2Cert) (cNum cDen:ℕ):Bool:=
     let objNum:ℤ:=(c.unNum*(N:ℤ)*dZ+linNum*mDen)*scale - (c.vx:ℤ)*vN
     let D:ℤ:=(N:ℤ)*mDen*scale*dZ
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT2Cert (c:T2Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -628,7 +588,6 @@ def checkT2Cert (c:T2Cert):Bool:=
       if c.m == 0 then true
       else checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1
     slopeOk && ptOk && epOk && capOk
-
 theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
     (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
     (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
@@ -824,7 +783,6 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
       have hlc2_mul:=mul_le_mul_of_nonneg_left hlc2_t hvlc2_nn
       split_ifs at hbase hres_t hsl_mul ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hsl_mul,hlc1_mul,hlc2_mul,hres_t]
-  -- Sum over i : Idx and divide by N!
   let L (x:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
     (c.vf1:ℚ)*(((x - 1)*(wY:ℚ)+1)/(N:ℚ)) +
@@ -980,8 +938,6 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
         (c.vx:ℚ)*(vquotLbQ 2 c.m c.s cVal - (∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ)):=by
       linarith only [hL_lt,hsum_all]
     exact lt_of_mul_lt_mul_left h1 hvxQ.le
-
-/-- Check one corner `(c, cg) = (cNum / cDen, cgNum / cgDen)` of a Table 3 certificate in pure `Int`! -/
 def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
   let dh2:ℤ:=(c.d2 - c.dg:ℕ)
   let dh1:ℤ:=(c.d1 - c.dg:ℕ)
@@ -989,7 +945,6 @@ def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
   let hasH11:Bool:=(c.mode == 2)
   let dStarEff:ℤ:=if c.mode == 3 then ((c.dStar - 1:ℕ):ℤ) else (c.dStar:ℤ)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-  -- Express everything over common denominator `D_lin = N * cDen * cgDen`:
   let cZ:ℤ:=(cNum:ℤ)*(cgDen:ℤ)
   let cgZ:ℤ:=(cgNum:ℤ)*(cDen:ℤ)
   let uZ:ℤ:=(cDen:ℤ)*(cgDen:ℤ)
@@ -1012,13 +967,10 @@ def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
     c.unNum*(N:ℤ)*uZ+linNum < 0
   else
     let vN:ℤ:=vquotNum 2 c.m c.s (cNum:ℤ) (cDen:ℤ)
-    -- vquotLbQ = vN / (N * mDen * 8 * wY * cDen^2)
-    -- Put both over D = N * mDen * 8 * wY * cDen^2 * cgDen:
     let scale:ℤ:=8*(wY:ℤ)*(cDen:ℤ)
     let objNum:ℤ:=(c.unNum*(N:ℤ)*uZ+linNum*mDen)*scale - (c.vx:ℤ)*vN*(cgDen:ℤ)
     let D:ℤ:=(N:ℤ)*mDen*scale*uZ
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT3Cert (c:T3Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 || c.dg == 0 || c.dg > c.d1 || c.dg > c.d2 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -1073,10 +1025,8 @@ def checkT3Cert (c:T3Cert):Bool:=
                 else t3Vrf0Ord c.mode c.dg dStarEff k rr
               Nat.ble (c.vx*rkN+h1*mDenNat) (unNat+(baseSub+c.vrf0*rf0)*mDenNat)
             else false
-    -- Exact 4 corners of `(c, cg)`: at `cLo` and `cHi`, `cg_min = dg` and `cg_max = max(dg, c - capCg + 2/wY)`!
     let capCg:ℕ:=max (2+dh2) (1+dh1)
     let cgHiPair (cNum cDen:ℕ):ℕ × ℕ:=
-      -- c - capCg + 2/wY = (cNum * wY + 2 * cDen - capCg * cDen * wY) / (cDen * wY)
       let den:=cDen*wY
       let lhs:=cNum*wY+2*cDen
       let rhs:=(c.dg+capCg)*den
@@ -1093,8 +1043,6 @@ def checkT3Cert (c:T3Cert):Bool:=
       if c.m == 0 then true
       else checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1
     slopeAOk && slopeBOk && ptOk && epOk && capOk
-
-/-- Soundness of `checkT3Cert` for ALL unbounded `(k i, rr i)` with `rr i ≤ 2 * k i`! -/
 theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     (cVal cgVal:ℚ)
     (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
@@ -1217,7 +1165,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hmne:(c.m == 0)=false:=beq_false_of_ne hm0
       have hmDen_eq:(mDen:ℚ)=(c.m:ℚ)*(c.m:ℚ):=by rw [hmDen_eq_orig];simp [hmne]
       rw [hmDen_eq,rankDiffNum_div_eq 2 c.m c.s k0 hmpos]
-  -- Pointwise bound for ALL (k0, rr0) with rr0 ≤ 2 * k0!
   have hpt_le: ∀ k0≤K0, ∀ rr0≤2*k0,
       (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0 +
       max (0:ℚ) ((c.ua:ℚ) - (c.vg:ℚ)*(rr0:ℚ) -
@@ -1347,7 +1294,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     have hdiv:=div_le_div_of_nonneg_right hQ hmDenQ.le
     rw [add_div,mul_div_assoc,mul_div_cancel_right₀ _ hmDenQ.ne'] at hdiv
     linarith
-  -- Slope inequalities in ℚ!
   have hslA:(c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0 - rankDiffQ 2 c.m c.s (K0 - 1)) ≤
       2*(c.vlch1:ℚ)+2*(c.vlch2:ℚ) +
       (if 1≤dh1∧2≤dh2 then 2*((dh1:ℚ)+(dh2:ℚ))*(c.vrh:ℚ) else 0) +
@@ -1386,7 +1332,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
         (c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0 - rankDiffQ 2 c.m c.s (K0 - 1)):=by
       rw [mul_sub,sub_div,mul_div_assoc,mul_div_assoc,hrk_eq K0,hrk_eq (K0 - 1), ← mul_sub]
     linarith
-  -- Extend pointwise bound to ALL (k0, rr0) with rr0 ≤ 2*k0 via the exact 2-ray decomposition!
   have hpt_all: ∀ (k0 rr0:ℕ) (hrr0:rr0≤2*k0) (α:ℚ),(α=0∨α=1) →
       (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0+(c.ua:ℚ)*α ≤
       (c.unNum:ℚ)/(mDen:ℚ) +
@@ -1410,7 +1355,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     · have hgt:K0≤k0:=by omega
       set M:ℕ:=max (dh1+1) (dh2+2)
       have hdgM:c.dg+M≤2*K0:=by dsimp [M,K0,dh1,dh2];omega
-      -- Choose base point rB ≤ 2 * K0 so every growing coordinate is already past its hinge!
       set rB:ℕ:=
         if rr0≤c.dg then rr0
         else if 2*k0 - rr0≤M then 2*K0 - (2*k0 - rr0)
@@ -1441,7 +1385,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hstep_split:((k0 - K0:ℕ):ℚ)=(p:ℚ)/2+(q:ℚ)/2:=by
         have:(p:ℚ)+(q:ℚ)=2*((k0 - K0:ℕ):ℚ):=by exact_mod_cast hpq
         linarith
-      -- Check growth of every single term along (p, q)!
       have hlcg_g:(B6407ParityT3.charge c.d2 c.dg c.d1 rB:ℚ)+(q:ℚ) ≤
           (B6407ParityT3.charge c.d2 c.dg c.d1 rr0:ℚ):=by
         exact_mod_cast B6407ParityT3.charge_grows c.d2 c.dg c.d1 rB rr0 q hrB_le_rr rfl hq_hinge
@@ -1555,7 +1498,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
         · exact le_rfl
       split_ifs at hbase hcomb_sl h4 hrh_g hrf0_g ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hcomb_sl,h1,h2,h3,h4,hrh_g,hrf0_g]
-  -- Step 2: Sum over i : Idx and divide by N!
   let L (x y:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
     (c.vg:ℚ)*(y*(wY:ℚ)/(N:ℚ)) +
@@ -1645,7 +1587,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       linarith only [hsum,ha,h1,h2,h3,h4,h5,h6,hrh_s,hrf0_s,hh11_s]
     rw [← mul_div_assoc,div_le_iff₀' hNQ]
     exact hcomb
-  -- Step 3: Decode 4 corners + bilinear interpolation!
   have hL_corner: ∀ (cNum cDen cgNum cgDen:ℕ) (hcD:0 < cDen) (hcgD:0 < cgDen),
       checkT3Corner c cNum cDen cgNum cgDen=true →
       (c.m=0→L ((cNum:ℚ)/(cDen:ℚ)) ((cgNum:ℚ)/(cgDen:ℚ)) < 0) ∧
@@ -1790,10 +1731,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
           -((c.vx:ℚ)*(c.δNum:ℚ)*((N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ))):=by
         exact_mod_cast hZ'
       linarith
-  -- Convex combination over the trapezoid `(cVal, cgVal)`!
-  -- Notice `cg_max(x) = max(dg, x - capCg + 2/wY)` is CONVEX in `x`, so on `[cLo, cHi]` with `cVal = (1-t)*cLo + t*cHi`:
-  -- `cgVal ≤ cg_max(cVal) ≤ (1-t)*cg_max(cLo) + t*cg_max(cHi)`!
-  -- Hence `(cVal, cgVal)` lies in the convex hull of the 4 corners `(cLo, dg), (cLo, cg_max(cLo)), (cHi, dg), (cHi, cg_max(cHi))`!
   set capCg:ℕ:=max (2+dh2) (1+dh1)
   set cLoQ:ℚ:=(c.cLoNum:ℚ)/(c.cLoDen:ℚ)
   set cHiQ:ℚ:=(c.cHiNum:ℚ)/(c.cHiDen:ℚ)
@@ -1841,7 +1778,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   rw [Nat.cast_one,div_one] at hC0 hC2
   rw [hprLo.2] at hC1
   rw [hprHi.2] at hC3
-  -- Express (cVal, cgVal) as convex combination of (cLo, yLo) and (cHi, yHi)!
   set t:ℚ:=(cVal - cLoQ)/(cHiQ - cLoQ)
   have ht0:0≤t:=div_nonneg (sub_nonneg.mpr hlo) (sub_pos.mpr hcltQ).le
   have ht1:t≤1:=(div_le_one (sub_pos.mpr hcltQ)).mpr (sub_le_sub_right hhi _)
@@ -1861,7 +1797,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hm1:=mul_le_mul_of_nonneg_left h1 (by linarith only [ht1]:(0:ℚ)≤1 - t)
       have hm2:=mul_le_mul_of_nonneg_left h2 ht0
       rw [hcVal_eq];linarith only [hm1,hm2]
-  -- L is affine in (x, y)!
   have hL_aff: ∀ x₁ y₁ x₂ y₂ s:ℚ,L ((1 - s)*x₁+s*x₂) ((1 - s)*y₁+s*y₂) =
       (1 - s)*L x₁ y₁+s*L x₂ y₂:=by
     intro x₁ y₁ x₂ y₂ s
@@ -1968,7 +1903,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     have hvxpos:0 < c.vx:=by by_contra h;simp [Nat.ne_of_gt hmpos,show c.vx=0 by omega] at h6
     have hvxQ:(0:ℚ) < (c.vx:ℚ):=by exact_mod_cast hvxpos
     have hsec:=vquotLbQ_ge_secant 2 c.m c.s hmpos hlo hhi hcltQ
-    -- Subtract the secant linear function `S(x) = vx * ((1 - (x-cLo)/(cHi-cLo))*vqLo + ((x-cLo)/(cHi-cLo))*vqHi)`!
     set vLo:ℚ:=vquotLbQ 2 c.m c.s cLoQ
     set vHi:ℚ:=vquotLbQ 2 c.m c.s cHiQ
     set B:ℚ:= -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))
@@ -2005,8 +1939,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hsm:=mul_le_mul_of_nonneg_left hsec hvxQ.le
       linarith only [hL_lt,hsum_all,hsm]
     exact lt_of_mul_lt_mul_left h1 hvxQ.le
-
-/-- Check one 2B corner `(c, cg, cq) = (cNum/cDen, cgNum/cgDen, cqNum/cqDen)` in pure `Int`! -/
 def checkT3_2BCorner (c:T3_2BCert) (cNum cDen cgNum cgDen cqNum cqDen:ℕ):Bool:=
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
   let uZ:ℤ:=(cDen:ℤ)*(cgDen:ℤ)*(cqDen:ℤ)
@@ -2034,7 +1966,6 @@ def checkT3_2BCorner (c:T3_2BCert) (cNum cDen cgNum cgDen cqNum cqDen:ℕ):Bool:
       (c.vx:ℤ)*vN*((cgDen:ℤ)*(cqDen:ℤ))
     let D:ℤ:=(N:ℤ)*mDen*scale*uZ
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
 def checkT3_2BTri (c:T3_2BCert) (cNum cDen:ℕ):Bool:=
   let dW:=cDen*wY
   let cPlus2:=cNum*wY+2*cDen
@@ -2042,7 +1973,6 @@ def checkT3_2BTri (c:T3_2BCert) (cNum cDen:ℕ):Bool:=
   checkT3_2BCorner c cNum cDen 6 1 2 1 &&
   checkT3_2BCorner c cNum cDen (cPlus2 - 5*dW) dW 2 1 &&
   checkT3_2BCorner c cNum cDen (cPlus2 - 5*dW) dW (cPlus2 - 9*dW) dW
-
 def checkT3_2BCert (c:T3_2BCert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -2088,8 +2018,6 @@ def checkT3_2BCert (c:T3_2BCert):Bool:=
       if c.m == 0 then true
       else checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1
     sA && sB && sC && sD && ptOk && epOk && capOk
-
-/-- Soundness of `checkT3_2BCert` for `(8, 6, 10, 11)` Subcase 2B (`h2 = u(X)*q, g = q*g1, deg_Y q = 2, deg_Y g1 = 4`)! -/
 theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
     (cVal cgVal cqVal:ℚ)
     (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
@@ -2295,7 +2223,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
   have hslD:(c.vx:ℚ)*(rankDiffQ 2 c.m c.s 14 - rankDiffQ 2 c.m c.s 13) ≤
       (c.vlcq:ℚ)+(c.vlch1:ℚ)+6*(c.vrq:ℚ)+15*(c.vrf0q:ℚ)+8*(c.vrf0g1:ℚ):=by
     simpa using hsl_mk _ (decide_eq_true_eq.mp hsD)
-  -- Exact 4-ray decomposition for ALL unbounded k0 ≥ 14!
   have hpt_all: ∀ (k0 rr0 rq0:ℕ) (hrr0:rr0≤2*k0) (hrq0:rq0≤rr0) (α:ℚ),(α=0∨α=1) →
       (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0+(c.ua:ℚ)*α ≤
       (c.unNum:ℚ)/(mDen:ℚ) +
@@ -2323,11 +2250,9 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       set d:ℕ:=rq0
       have habd:a+b+d=2*k0:=by omega
       set Δ:ℕ:=2*k0 - 28
-      -- Step 1: reduce b down to at most 4
       set q1:ℕ:=min (b - 4) Δ
       set b0:ℕ:=b - q1
       set Δ1:ℕ:=Δ - q1
-      -- Step 2: decompose Δ1 into (p, q2, r) with a = a0 + p + r, d = d0 + q2 + r, p + q2 + 2*r = Δ1
       have hdecomp: ∃ (a0 d0 p q2 r:ℕ),
           a0+b0+d0=28 ∧
           a=a0+p+r∧d=d0+q2+r ∧
@@ -2387,7 +2312,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       have hstep_split:((k0 - 14:ℕ):ℚ)=(p:ℚ)/2+(q1:ℚ)/2+(q2:ℚ)/2+(r:ℚ):=by
         have:(p:ℚ)+(q1:ℚ)+(q2:ℚ)+2*(r:ℚ)=2*((k0 - 14:ℕ):ℚ):=by exact_mod_cast hstep_eq
         linarith
-      -- Check growth of every term!
       have hvu_g:((2*14 - 2 - rrB - d0:ℕ):ℚ)+(p:ℚ)≤((2*k0 - 2 - rr0 - rq0:ℕ):ℚ):=by
         have hvu_eq1:2*14 - 2 - rrB - d0=a0 - 2 - d0:=by clear * - ha0_eq hrrB_le;omega
         have hvu_eq2:2*k0 - 2 - rr0 - rq0=a - 2 - d:=by clear * - hrr0;dsimp [a,d];omega
@@ -2466,7 +2390,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       have hm6:=mul_le_mul_of_nonneg_left hrf0q_g (show (0:ℚ)≤(c.vrf0q:ℚ) by positivity)
       have hm7:=mul_le_mul_of_nonneg_left hrf0g1_g (show (0:ℚ)≤(c.vrf0g1:ℚ) by positivity)
       linarith only [hα_max,hbase,hmax_mono,hrk_mul,hcomb_sl,hm1,hm2,hm3,hm4,hm5,hm6,hm7]
-  -- Step 2: Sum over i : Idx and divide by N!
   let L (x y z:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((A:ℚ)/(N:ℚ)) +
     (c.vq:ℚ)*(z*(wY:ℚ)/(N:ℚ)) +
@@ -2540,7 +2463,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       linarith only [hsum,ha,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10]
     rw [← mul_div_assoc,div_le_iff₀' hNQ]
     exact hcomb
-  -- Step 3: Decode triangle vertices at cLo & cHi + barycentric convex combination!
   have hL_corner: ∀ (cNum cDen cgNum cgDen cqNum cqDen:ℕ)
       (hcD:0 < cDen) (hcgD:0 < cgDen) (hcqD:0 < cqDen),
       checkT3_2BCorner c cNum cDen cgNum cgDen cqNum cqDen=true →
@@ -2671,7 +2593,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
           -((c.vx:ℚ)*(c.δNum:ℚ)*((N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ))):=by
         exact_mod_cast hZ'
       linarith
-  -- Unpack triangle checks at cLo and cHi!
   have hTri: ∀ (cNum cDen:ℕ) (hcD:0 < cDen) (hT:checkT3_2BTri c cNum cDen=true),
       let x:ℚ:=(cNum:ℚ)/(cDen:ℚ)
       11≤x+2/(wY:ℚ) ∧
@@ -2777,13 +2698,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       rw [t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10]
       rw [hlmul,hlmul,hlmul,hlmul,hlmul,hlmul,hlmul,hlmul,hlmul,hlmul]
       rw [hadd,hadd,hadd,hadd,hadd,hadd,hadd,hadd,hadd,hadd]
-  -- Barycentric combination inside triangle `V1=(6,2), V2=(c-5+2/wY, 2), V3=(c-5+2/wY, c-9+2/wY)`!
-  -- Let s := cVal - 11 + 2/wY ≥ 0:
-  --   w1 = (cVal - 5 + 2/wY - cgVal) / s ≥ 0,
-  --   w2 = (cgVal - cqVal - 4) / s ≥ 0,
-  --   w3 = (cqVal - 2) / s ≥ 0,
-  --   w1 + w2 + w3 = 1,
-  --   w1 * (6, 2) + w2 * (cVal - 5 + 2/wY, 2) + w3 * (cVal - 5 + 2/wY, cVal - 9 + 2/wY) = (cgVal, cqVal)!!
   have hL_tri_bound: ∀ (B:ℚ),
       L cVal 6 2 < B→L cVal (cVal - 5+2/(wY:ℚ)) 2 < B →
       L cVal (cVal - 5+2/(wY:ℚ)) (cVal - 9+2/(wY:ℚ)) < B →
@@ -2840,7 +2754,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
       have h2:w2*L cVal (cVal - 5+2/(wY:ℚ)) 2≤w2*B:=mul_le_mul_of_nonneg_left hb2.le hw2
       have h3:w3*L cVal (cVal - 5+2/(wY:ℚ)) (cVal - 9+2/(wY:ℚ))≤w3*B:=mul_le_mul_of_nonneg_left hb3.le hw3
       have hdist:(w1+w2+w3)*B=w1*B+w2*B+w3*B:=by ring
-      -- At least one of w1, w2, w3 is > 0 since w1 + w2 + w3 = 1!
       have hstrict:w1*L cVal 6 2+w2*L cVal (cVal - 5+2/(wY:ℚ)) 2 +
           w3*L cVal (cVal - 5+2/(wY:ℚ)) (cVal - 9+2/(wY:ℚ)) < (w1+w2+w3)*B:=by
         by_cases hw1p:0 < w1
@@ -2850,7 +2763,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
           · have hw3p:0 < w3:=by linarith only [hw1,hw2,hw1p,hw2p,hsum_w]
             have h3':=mul_lt_mul_of_pos_left hb3 hw3p;linarith only [h1,h2,h3',hdist]
       rw [hsum_w,one_mul] at hstrict;exact hstrict
-  -- Interpolate each of the 3 vertices linearly in c from cLo to cHi!
   have hv1_eq:L cVal 6 2=(1 - t)*L cLoQ 6 2+t*L cHiQ 6 2:=by
     have h6:(6:ℚ)=(1 - t)*6+t*6:=by ring
     have h2:(2:ℚ)=(1 - t)*2+t*2:=by ring
@@ -2907,7 +2819,6 @@ theorem checkT3_2BCert_sound (c:T3_2BCert) (hchk:checkT3_2BCert c=true)
           (c.vx:ℚ)*vquotLbQ 2 c.m c.s cVal - (c.vx:ℚ)*((∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ)):=by ring
       linarith only [hL_lt,hms,hsum_all,hdist]
     exact lt_of_mul_lt_mul_left h1 hvxQ.le
-
 theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen:ℕ)
     (hm:0 < m) (hd:d≤s) (hcHiD:0 < cHiDen) (hδNum:0 < δNum) (hδDen:0 < δDen)
     (hWF_hi:(W_F:ℚ)/(wY:ℚ)≤(cHiNum:ℚ)/(cHiDen:ℚ))
@@ -2979,7 +2890,6 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen:ℕ)
           exact mul_le_mul_of_nonneg_left hΔQ (by positivity)
         linarith
       push_cast;linarith
-  -- Exact rational → integer surplus inequality!
   have hv_le:=vquotLbQ_le_exact_any d m s W_F hm (c:=(W_F:ℚ)/(wY:ℚ)) (by
     have hwQ:(wY:ℚ)≠0:=by norm_num [wY]
     rw [div_mul_cancel₀ _ hwQ])
@@ -3040,7 +2950,6 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen:ℕ)
     rw [hsum_diff] at h2
     linarith
   exact ⟨D_Z',hDZ_le,hqW_le,hDZ'_le,by exact_mod_cast hgoalQ⟩
-
 theorem card_le_of_quotient_surplus
     (u₀ u₁:Idx→Fld) {d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen:ℕ}
     (hchk:checkPrice d m s cHiNum cHiDen δNum δDen q₀=true)
@@ -3066,12 +2975,11 @@ theorem card_le_of_quotient_surplus
     (hcard: ∀ z∈S,A≤(Az z).card)
     (hmatch: ∀ z∈S, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
     (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (hDZ:D_ZF≤357):
+    (hDZ:D_ZF≤365):
     (S.card:ℚ)≤(priceLimit d:ℚ):=by
   let Fpoly:ContactPoly (Polynomial Fld):= ∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1
   have hFne:Fpoly≠0:=by
     intro h0;exact hirr.ne_zero (by change liftCRat Fpoly=0;rw [h0,map_zero])
-  -- Cap k at m for interpolation (preserving exactness at k_cap < m and rankDiffQ!)
   let k_cap:Idx→ℕ:=fun i=> min (k i) m
   have hrk_eq: ∀ i,rankDiffQ d m s (k_cap i)=rankDiffQ d m s (k i):=by
     intro i;unfold rankDiffQ k_cap
@@ -3118,7 +3026,7 @@ theorem card_le_of_quotient_surplus
       rw [(hmatch z hz i).mp hi]
       simp [linePow];ring
     exact triEval_resultant_eq_zero Fpoly G d s (le_of_eq hFdeg) hGdeg (by omega) z (P z) (hFvan z hz) hGz
-  have hDZQ:(D_ZF:ℚ)≤357:=by exact_mod_cast hDZ
+  have hDZQ:(D_ZF:ℚ)≤365:=by exact_mod_cast hDZ
   have ht:(D_Z':ℚ)≤(auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀:ℚ):=by
     refine hDZ'_le.trans ?_
     unfold auxiliaryHeight interpolationWeight
@@ -3132,11 +3040,10 @@ theorem card_le_of_quotient_surplus
       exact add_le_add (mul_le_mul_of_nonneg_left hDZQ (Nat.cast_nonneg _)) le_rfl
   have htN:D_Z'≤auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀:=by exact_mod_cast ht
   have hHZ: ∀ j a,((Φ.coeff j).coeff a).natDegree ≤
-      d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀+s*357:=by
+      d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀+s*365:=by
     intro j a
     exact (hH j a).trans (Nat.add_le_add (Nat.mul_le_mul_left d htN) (Nat.mul_le_mul_left s hDZ))
   have hq:1≤q₀:=by rcases hq₀ with rfl | rfl <;> decide
   exact (B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ q₀ hq Φ _ _ hΦne hB hHZ S P Az
     hP hcurve hcard (fun z hz i hi=> (hmatch z hz i).mp hi) hbad).trans (of_decide_eq_true hchk).1
-
 end ProximityPrize.SubmissionBinaryLower.B6410PointSurplus

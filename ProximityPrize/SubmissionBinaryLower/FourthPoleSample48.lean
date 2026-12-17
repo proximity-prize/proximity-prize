@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FourthPoleEven48
+import ProximityPrize.SubmissionBinaryLower.FourthPoleFixed48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -23,7 +23,6 @@ def specL (z:K):BiPoly (Polynomial K) →ₗ[K] BiPoly K where
     apply Polynomial.ext
     intro j
     simp only [coeff_map,Polynomial.coeff_smul,coe_evalRingHom,eval_smul,smul_eq_mul]
-
 theorem reconstruction {ι:Type*} [Fintype ι] (z:ι↪K) (P:K[X][X])
     (size:∀i,(P.coeff i).natDegree< Fintype.card ι):
     P=∑j:ι,((P.map (evalRingHom (z j))).map C)*C (Lagrange.basis Finset.univ z j):=by
@@ -34,7 +33,6 @@ theorem reconstruction {ι:Type*} [Fintype ι] (z:ι↪K) (P:K[X][X])
   rw [Lagrange.interpolate_apply] at H
   simp only [finset_sum_coeff,coeff_mul_C,coeff_map,coe_evalRingHom]
   exact H
-
 theorem interpolate {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K)) (t:K[X])
     (size:∀k i,((Q.coeff k).coeff i).natDegree< Fintype.card ι)
     (div:∀i:ι,C t∣specialize Q (z i)):
@@ -48,11 +46,9 @@ theorem interpolate {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K))
   obtain ⟨U,hu⟩:=h
   rw [hu,Polynomial.map_mul]
   exact dvd_mul_right _ _
-
 def Col (s J d:ℕ):=
   Σ k:Fin (J+4*s+1),Fin ((2*s-(k.val-J)/2)*d)
 instance (s J d:ℕ):Fintype (Col s J d):=by unfold Col;infer_instance
-
 def equations (e t:K[X]) (s J:ℕ):
     BiPoly K →ₗ[K] (Col s J t.natDegree→ K) where
   toFun Q k:=((span e (Q.coeff k.1))%ₘ(t^(4*s))).coeff
@@ -66,6 +62,5 @@ def equations (e t:K[X]) (s J:ℕ):
     simp only [Polynomial.coeff_smul,span,derivative_smul,mul_smul_comm,←smul_add,
       smul_modByMonic,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
 end Fixed
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionLayout51
+import ProximityPrize.SubmissionBinaryLower.FourthPoleEven48
 set_option autoImplicit false
 section
 set_option Elab.async false
@@ -904,3 +905,123 @@ end Sections51
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
+
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51
+open Polynomial B6401ContactKerD FifthJet Jet51
+open scoped Classical BigOperators
+noncomputable section
+variable {K : Type} [Field K] [CharP K 2]
+local notation "E" => FractionRing K[X]
+local notation "φ" => algebraMap K[X] E
+local notation "V("y")" => eval₂RingHom φ y
+
+theorem Contact.combineFactors {r b T t : K[X]} {v : E} {mr mb : ℕ}
+    (u : Contact r b T mr mb v) (w : Contact r b t mr mb v)
+    (rn : r ≠ 0) (cp : IsCoprime T t) : Contact r b (T*t) mr mb v := by
+  obtain ⟨G,gd,ge⟩ := u
+  obtain ⟨H,hd,he⟩ := w
+  have kn : φ r ≠ 0 := (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr rn
+  have eq : G = H := IsFractionRing.injective _ _ (mul_right_cancel₀ (pow_ne_zero _ kn) (ge.trans he.symm))
+  refine ⟨G,?_,ge⟩
+  rw [mul_pow]
+  exact cp.pow_left.pow_right.mul_dvd gd (eq.symm ▸ hd)
+
+namespace Layout
+variable (q : Layout)
+
+def poleOrder (v : ℕ) (j : Fin 4) (k : Fin 2) (l : ℕ) : ℕ :=
+  v - (q.M-l-3*k.val-8*j.val)
+
+def poleBudget (v : ℕ) : ℕ :=
+  ∑ j, ∑ k, ∑ l : Fin (q.n j k+1), q.poleOrder v j k l.val
+
+def poleColumns (t : K[X]) (v : ℕ) (u : q.space K) : Prop :=
+  ∀ j k (l : Fin (q.n j k+1)), t^(2*q.poleOrder v j k l.val) ∣ (q.base j k u).coeff (2*l.val)
+
+theorem reservePole (t : K[X]) (mt : t.Monic) (v : ℕ) :
+    Grove.Budget K (q.poleBudget v*t.natDegree) (q.poleColumns t v) := by
+  classical
+  have single (j : Fin 4) (k : Fin 2) (l : Fin (q.n j k+1)) :
+      Grove.Budget K (q.poleOrder v j k l.val*t.natDegree)
+        (fun u : q.space K => t^(2*q.poleOrder v j k l.val) ∣ (q.base j k u).coeff (2*l.val)) := by
+    let a := q.poleOrder v j k l.val
+    let P : q.space K →ₗ[K] K[X] := ((lcoeff K[X] (2*l.val)).restrictScalars K).comp (q.base j k)
+    let test (i : Fin (a*t.natDegree)) := (lcoeff K (2*i.val)).comp ((modByMonicHom (t^(2*a))).comp P)
+    have b := Grove.Budget.tests (Fin (a*t.natDegree)) test
+    rw [Fintype.card_fin] at b
+    apply b.map
+    intro u hu
+    have flat : (P u).derivative = 0 := by
+      change ((q.base j k u).coeff (2*l.val)).derivative=0
+      rw [show (q.base j k u).coeff (2*l.val)=stream (u j k l) from stream_coeff _ l,stream_flat]
+    have sp : Pole48.Fixed.span X (P u)=P u := by simp [Pole48.Fixed.span,flat]
+    have div := Pole48.Fixed.slice_cancel X (P u) t 0 a derivative_X (by simp) mt
+    rw [sp] at div
+    apply div
+    simp only [Nat.sub_zero,Nat.zero_mul,Nat.zero_add]
+    exact hu
+  have atK (j : Fin 4) (k : Fin 2) :=
+    Grove.Budget.all (s:=Finset.univ) (fun (l : Fin (q.n j k+1)) _ => single j k l)
+  have atJ (j : Fin 4) := Grove.Budget.all (s:=Finset.univ) (fun (k : Fin 2) _ => atK j k)
+  have all := Grove.Budget.all (s:=Finset.univ) (fun (j : Fin 4) _ => atJ j)
+  simp only [poleBudget,Finset.sum_mul]
+  apply all.map
+  intro u h j k l
+  exact h j (Finset.mem_univ _) k (Finset.mem_univ _) l (Finset.mem_univ _)
+
+theorem reservePoleOfNe (t : K[X]) (tn : t ≠ 0) (v : ℕ) :
+    Grove.Budget K (q.poleBudget v*t.natDegree) (q.poleColumns t v) := by
+  have p:=q.reservePole (normalize t) (monic_normalize tn) v
+  rw [natDegree_normalize] at p
+  apply p.map
+  intro u col j k l
+  exact (pow_dvd_pow_of_dvd (normalize_associated t).symm.dvd _).trans (col j k l)
+
+variable {q} {d : Hasse (FractionRing K[X])} {h f : BiPoly K} {r m b t : K[X]} {y : FractionRing K[X]} {v : ℕ}
+variable (u : Travel51 d h f r m b y q.D q.ws q.R q.W) (tb : t ∣ b)
+variable (a : q.space K) (cols : q.poleColumns t v a)
+
+include u tb cols in
+theorem poleMono (j : Fin 4) (k : Fin 2) {i : ℕ} (hi : i ≤ j.val) :
+    Contact r b (t^v) (q.M-6*i) (q.M-8*i)
+      (V(y) (q.pol r m j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(j.val-i)) := by
+  have ii : i ≤ 3 := by have := j.isLt; omega
+  obtain ⟨G,gd,_,ge⟩ := u.clearWithFactor (q.n j k) q.M j.val k.val q.L i (q.base j k a) hi
+      ((Nat.mul_le_mul_right _ ii).trans q.room) (q.base_price j k a) t v tb
+      (fun l hl => cols j k ⟨l,Nat.lt_succ_of_le hl⟩)
+  refine ⟨G,?_,?_⟩
+  · simpa only [←pow_mul,Nat.mul_comm v 2] using gd
+  · simpa only [pol,LinearMap.comp_apply,mul_assoc] using ge
+
+include u tb cols in
+theorem polePart (j : Fin 4) {i : ℕ} (hi : i ≤ j.val) :
+    Contact r b (t^v) (q.M-6*i) (q.M-8*i)
+      (V(y) (q.combined h f r m j a)*(value51 h f d y)^(j.val-i)) := by
+  have e := (poleMono u tb a cols j 0 hi).add (poleMono u tb a cols j 1 hi)
+  change Contact _ _ _ _ _ (V(y) (q.pol r m j 0 a+R51 h f*q.pol r m j 1 a)*(value51 h f d y)^(j.val-i))
+  rw [map_add,map_mul,add_mul,mul_comm (V(y) (R51 h f))]
+  simpa only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one] using e
+
+include u tb cols in
+theorem poleConstraints :
+    q.constraints h f r m b (t^v) (t^v) (t^v) y (value51 h f d y) a := by
+  have out (j : Fin 4) := polePart u tb a cols j (Nat.zero_le _)
+  have all : Contact r b (t^v) q.M q.M (V(y) (q.combined h f r m 3 a)*value51 h f d y^3+
+      V(y) (q.combined h f r m 2 a)*value51 h f d y^2+
+      V(y) (q.combined h f r m 1 a)*value51 h f d y^1+
+      V(y) (q.combined h f r m 0 a)*value51 h f d y^0) :=
+    (((out 3).add (out 2)).add (out 1)).add (out 0)
+  rw [pow_one,pow_zero,mul_one] at all
+  have one : Contact r b (t^v) (q.M-6) (q.M-8) (V(y) (q.combined h f r m 1 a)*value51 h f d y^0+
+      V(y) (q.combined h f r m 3 a)*value51 h f d y^2) :=
+    (polePart u tb a cols 1 (i:=1) (by decide)).add (polePart u tb a cols 3 (i:=1) (by decide))
+  rw [pow_zero,mul_one] at one
+  have two : Contact r b (t^v) (q.M-12) (q.M-16) (V(y) (q.combined h f r m 2 a)*value51 h f d y^0+
+      V(y) (q.combined h f r m 3 a)*value51 h f d y^1) :=
+    (polePart u tb a cols 2 (i:=2) (by decide)).add (polePart u tb a cols 3 (i:=2) (by decide))
+  rw [pow_zero,pow_one,mul_one] at two
+  exact ⟨all, one, two⟩
+
+end Layout
+end
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51

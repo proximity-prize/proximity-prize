@@ -7,7 +7,6 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (s y:Coeff F) (u:F) (d:Hasse F)
-
 private theorem y45q47:
     y4 s u=q4 s u+u/u^4∧y5 s u=q5 s u+1/u^4:=by
   unfold q4 q5 y4 y5 lower45 plusOne g g1 c0 c1 c2 c3
@@ -15,7 +14,6 @@ private theorem y45q47:
     show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3,
     zero_pow (by decide:8≠0),mul_zero,add_zero]
   constructor <;> ring
-
 theorem inverseC47 (du:d.d1 u≠0) (inv:g s u*g y u=1)
     (hu:u≠0) (hs:g s u≠0) (hy:g y u≠0)
     (p:Place F) (A:F) (an:A≠0)
@@ -65,6 +63,5 @@ theorem inverseC47 (du:d.d1 u≠0) (inv:g s u*g y u=1)
     (unscale47 p an h3 (by omega)) (unscale47 p an h4 (by omega))
     (unscale47 p an h5 (by omega)) (unscale47 p an h6 (by omega))
     (unscale47 p an h7 (by omega)) xy yy
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

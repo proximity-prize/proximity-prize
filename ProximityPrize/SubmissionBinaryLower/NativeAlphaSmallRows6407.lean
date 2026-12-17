@@ -1,14 +1,10 @@
 import Mathlib.Tactic
 set_option Elab.async false
-
--- merged module NativeAlphaSmallLocal6407
 section Merged_NativeAlphaSmallLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaSmallLocal
 set_option maxRecDepth 5500
 set_option maxHeartbeats 3500000
-
 theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -604,7 +600,6 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
           · rw [max_eq_left (le_of_not_ge branch62)] at h8
             clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
             omega
-
 theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -1168,7 +1163,6 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
           · rw [max_eq_left (le_of_not_ge branch62)] at h8
             clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
             omega
-
 theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -1991,7 +1985,6 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
           · rw [max_eq_left (le_of_not_ge branch62)] at h8
             clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
             omega
-
 theorem low_1 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
     (h0:(a≥0))
     (h1:(h ≥ -1))
@@ -2136,7 +2129,6 @@ theorem low_1 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
         · rw [max_eq_left (le_of_not_ge branch22)] at h8
           clear * - branch22 branch20 h20 h16 h15 h11 h9 h8 h7 h6 h4 h3
           omega
-
 theorem low_2 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
     (h0:(a≥0))
     (h1:(h ≥ -1))
@@ -2281,7 +2273,6 @@ theorem low_2 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
         · rw [max_eq_left (le_of_not_ge branch22)] at h8
           clear * - branch22 branch20 h20 h16 h15 h11 h9 h8 h7 h6 h4 h3
           omega
-
 theorem low_4 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
     (h0:(a≥0))
     (h1:(h ≥ -1))
@@ -3024,7 +3015,6 @@ theorem low_4 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
         · rw [max_eq_left (le_of_not_ge branch22)] at h8
           clear * - branch22 branch20 h20 h16 h15 h11 h9 h8 h7 h6 h4 h3
           omega
-
 theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -3348,7 +3338,6 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
         · rw [max_eq_left (le_of_not_ge branch56)] at h8
           clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
           omega
-
 theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -3672,7 +3661,6 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
         · rw [max_eq_left (le_of_not_ge branch56)] at h8
           clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
           omega
-
 theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:ℤ)
     (h0:(a≥0))
     (h1:(o≥0))
@@ -5392,22 +5380,14 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
         · rw [max_eq_left (le_of_not_ge branch56)] at h8
           clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
           omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaSmallLocal
-
 end Merged_NativeAlphaSmallLocal6407
-
--- merged module NativeAlphaSmallRows6407
 section Merged_NativeAlphaSmallRows6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open AlphaSmallLocal
 set_option autoImplicit false
 set_option maxHeartbeats 900000
-
-/-- The signed orders required by the small-power terminal row. -/
 structure AlphaSmallRows
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e:ℤ):Prop where
   site:(e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1)
@@ -5438,7 +5418,6 @@ structure AlphaSmallRows
      (-cutoff≤4*R ∧ -cutoff≤ e+4*T))
   minimum:0< m →
     min (3*(e-i)) (min (e+2*(e-i)+h-2*m) (a+3*e+z+4*(R-g₁)))≤ a+4*(e-i)-4*m
-
 theorem alpha_small_scalar
     (o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e H nr:ℤ)
     (B:AlphaSmallRows o g a h y m k P loss R T θ g₁ z d₂ wp zd yd i e)
@@ -5549,7 +5528,5 @@ theorem alpha_small_scalar
         (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) hm gmod c0 c1
       dsimp only [charge] at row
       omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaSmallRows6407

@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -37,7 +33,6 @@ variable {t:K[X]} (c:Charges D t)
 theorem hf (D:KerD45Data):D.f0.eval D.P=D.f1.eval D.P*D.P.derivative:=by
   rw [mul_comm]
   exact (eq_neg_of_add_eq_zero_left (at_real47 D)).trans (CharTwo.neg_eq _)
-
 include c
 theorem center {z:K} {A B:K[X][X]} {F:ContactPoly (Polynomial K)}
     (ae:A.map (evalRingHom z)=Mi D 0) (be:B.map (evalRingHom z)=(D.gj 0).derivative)
@@ -57,7 +52,6 @@ theorem center {z:K} {A B:K[X][X]} {F:ContactPoly (Polynomial K)}
   · rw [fe,←KerD45Data.f1];exact c.simple_h rt rc _
   · rw [fe,←KerD45Data.f1,←KerD45Data.f0];exact hf D
 end Charges
-
 noncomputable def ca (F:ContactPoly (Polynomial K)):=(F.coeff 0).coeff 0
 noncomputable def cb (F:ContactPoly (Polynomial K)):=(F.coeff 0).coeff 1
 theorem coeff_cap (F:ContactPoly (Polynomial K)) (q j:ℕ):
@@ -66,7 +60,6 @@ theorem coeff_cap (F:ContactPoly (Polynomial K)) (q j:ℕ):
   by_cases h:((F.coeff 0).coeff j).coeff i=0
   · simp [h]
   exact (Nat.le_add_right _ _).trans ((mixed_le_iff q _ F).mp (le_refl _) 0 j i h)
-
 theorem coords {z:K} (d:NativeAt g z (P z) (Az z)):
     (ca g.F).map (evalRingHom z)=Mi d.D 0 ∧
     (cb g.F).map (evalRingHom z)=(d.D.gj 0).derivative:=by
@@ -77,7 +70,6 @@ theorem coords {z:K} (d:NativeAt g z (P z) (Az z)):
   rw [e,e,Projective47.f0]
   simp only [coeff_add,coeff_C_mul_X_pow,coeff_C,coeff_mul_X]
   norm_num
-
 theorem charges (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
     {z:K} (h:z∈u.V) (rt:IsCoprime (p.r z) v.t):
     Charges (x.d z (u.good z h).mem).D (normalize v.t):=by
@@ -91,8 +83,6 @@ theorem charges (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
   exact ⟨(pow_dvd_pow_of_dvd n 4).trans ⟨_,pa⟩,(pow_dvd_pow_of_dvd n 2).trans ⟨_,pb⟩,
     n.trans m1,(pow_dvd_pow_of_dvd n 3).trans m2,x.chart z hz,
     ⟨v.t,n,(normalize_associated _).symm.dvd,v.tn,u.joint_jet50 x h hq rt⟩⟩
-
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

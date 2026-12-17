@@ -20,19 +20,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 theorem LL_zero (κ P : K[X]) (kd : κ.natDegree≤0) :
     L κ (L κ P)=0 := by
   have hd : κ.derivative=0 := derivative_of_natDegree_zero (by omega)
@@ -56,13 +52,11 @@ theorem LL_zero (κ P : K[X]) (kd : κ.natDegree≤0) :
   simp only [map_add,hasse2_mul,hd,h₂,e,f,derivative_hasse2,derivative_mul,
     derivative_twice_zero,mul_zero,zero_mul,zero_add,add_zero]
   exact CharTwo.add_self_eq_zero _
-
 theorem delta_product (κ S P : K[X]) :
     L κ (S*P)=S*L κ P+S.derivative*P.derivative+L κ S*P := by
   unfold L
   rw [hasse2_mul,derivative_mul]
   ring
-
 theorem inverse_delta (κ S M x : K[X]) (mn : M≠0) (flat : L κ M=0)
     (id : S*M=x^4) :
     S*L κ S+S.derivative^2=0 := by
@@ -73,7 +67,6 @@ theorem inverse_delta (κ S M x : K[X]) (mn : M≠0) (flat : L κ M=0)
   rw [derivative_mul,derivative_fourth] at b
   apply mul_right_cancel₀ mn
   linear_combination S*a+S.derivative*b-S*S.derivative*M.derivative*CharTwo.two_eq_zero (R:=K[X])
-
 theorem double_support (κ A P : K[X]) (an : A≠0)
     (cop : IsCoprime A A.derivative)
     (id : A*P*L κ (A*P)+(A*P).derivative^2=0) :
@@ -102,11 +95,9 @@ theorem double_support (κ A P : K[X]) (an : A≠0)
   have aq := (sf.dvd_pow_iff_dvd (by decide : 2≠0)).mp (show A∣(A.derivative*Q)^2 from ⟨_,h⟩)
   obtain ⟨v,vh⟩ := cop.dvd_of_dvd_mul_left aq
   exact ⟨v,by rw [e,vh];ring⟩
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -127,29 +118,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 private theorem factorDen47 {F : Type*} [Field F] [CharP F 2] (a : F[X]) (an : a≠0) :
     ∃ c : F[X], c≠0 ∧ c*denominator a=a := by
   let c := EuclideanDomain.gcd a a.derivative
   have ca : c∣a := EuclideanDomain.gcd_dvd_left _ _
   have cn : c≠0 := by intro n;rw [n] at ca;exact an (zero_dvd_iff.mp ca)
   exact ⟨c,cn,EuclideanDomain.mul_div_cancel' cn ca⟩
-
 private theorem wide_deg (a b l c A : K[X]) (cn : c≠0) (dn : A≠0) (bn : b≠0) (ln : l≠0)
-    (ad : a.natDegree≤309000) (bd : b.natDegree≤309000)
-    (ld : l.natDegree≤13000) (wide : 250000≤ A.natDegree)
+    (ad : a.natDegree≤312197) (bd : b.natDegree≤312197)
+    (ld : l.natDegree≤16785) (wide : 250000≤ A.natDegree)
     (f : c*A=a) (d : A^2∣c*b*l^3) :
     False := by
   have deg := natDegree_le_of_dvd d (mul_ne_zero (mul_ne_zero cn bn) (pow_ne_zero _ ln))
@@ -158,17 +144,15 @@ private theorem wide_deg (a b l c A : K[X]) (cn : c≠0) (dn : A≠0) (bn : b≠
   have dc := congrArg natDegree f
   rw [natDegree_mul cn dn] at dc
   omega
-
 private theorem prod_aux47 (a d c b l r M : K[X])
     (f : c*d=a) (e : a*b*M=l*(r^2)^2) :
     d*(c*b*l^3)*M=(l*r)^4 := by
   linear_combination l^3*e+b*l^3*M*f
-
 theorem wide_zero47 (κ a b l Q R : K[X]) (kd : κ.natDegree≤0)
     (an : a≠0) (bn : b≠0) (ln : l≠0) (flat : R.derivative=0)
     (eq : a*b*L κ Q=l*R^2)
-    (ad : a.natDegree≤309000) (bd : b.natDegree≤309000)
-    (ld : l.natDegree≤13000) (wide : 250000≤(denominator a).natDegree) :
+    (ad : a.natDegree≤312197) (bd : b.natDegree≤312197)
+    (ld : l.natDegree≤16785) (wide : 250000≤(denominator a).natDegree) :
     L κ Q=0 := by
   by_contra mn
   obtain ⟨r,re⟩ := (derivative_eq_zero_iff_sq _).mp flat
@@ -179,11 +163,10 @@ theorem wide_zero47 (κ a b l Q R : K[X]) (kd : κ.natDegree≤0)
   have e := inverse_delta κ (denominator a*(c*b*l^3)) (L κ Q) (l*r) mn (LL_zero κ Q kd) prod
   have d := double_support κ (denominator a) (c*b*l^3) dn (reduced_coprime a an) e
   exact wide_deg a b l c _ cn dn bn ln ad bd ld wide f d
-
 theorem wide_op47 (κ a b l : K[X])
     (an : a≠0) (bn : b≠0) (ln : l≠0)
-    (ad : a.natDegree≤309000) (bd : b.natDegree≤309000)
-    (ld : l.natDegree≤13000) (wide : 250000≤(denominator a).natDegree) :
+    (ad : a.natDegree≤312197) (bd : b.natDegree≤312197)
+    (ld : l.natDegree≤16785) (wide : 250000≤(denominator a).natDegree) :
     op a κ (l*b^3)≠0 := by
   intro hn
   have flat : L κ (a^3*(l*b^3))=0 := by
@@ -203,7 +186,6 @@ theorem wide_op47 (κ a b l : K[X])
   have e := inverse_delta κ _ _ _ mn flat prod
   exact wide_deg a b l c _ cn dn bn ln ad bd ld wide f
     (double_support κ (denominator a) (c*b*l^3) dn (reduced_coprime a an) e)
-
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 theorem zero_label (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0) :
@@ -211,7 +193,6 @@ theorem zero_label (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0) :
   have ln : r.l≠0 := by intro e; exact ndomN (by rw [←r.hl,e,mul_zero])
   obtain ⟨R,rf,_,eq⟩ := g.coeff_square r z hz
   exact wide_zero47 _ _ _ _ _ _ g.kd (f.an z hz) bn ln rf eq (f.ad z hz) (f.bd z hz) r.ld (w z hz)
-
 def M (i : Fin 2) := L g.κ (r.l*s.W i)
 theorem m_part (z : K) :
     g.Mz r z=g.M r 0+zc47 q z^2*g.M r 1 := by
@@ -220,7 +201,6 @@ theorem m_part (z : K) :
   simp only [map_add,hasse2_mul,zc47_const,hasse2_square,derivative_mul,
     derivative_square,derivative_C,zero_mul,zero_add,zero_pow (by decide : 2≠0)]
   ring
-
 theorem zero_both (w : f.Wide) (hq : q=1∨q=2)
     {x y : K} (hx : x∈S) (hy : y∈S) (bx : f.b x≠0) (byy : f.b y≠0) (ne : x≠y) :
     ∀i,g.M r i=0 := by
@@ -236,11 +216,9 @@ theorem zero_both (w : f.Wide) (hq : q=1∨q=2)
   · exact X₀
   exact e
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -261,32 +239,26 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 structure Parts where
   A : Fin 2 → K[X]
   B : Fin 2 → K[X]
   eq : ∀ i, r.l*s.W i=A i^4+Ndom*B i^4
-
 theorem parts (zero : ∀i,L g.κ (r.l*s.W i)=0) : Nonempty (Parts (s:=s) r) := by
   obtain ⟨md,mn,_⟩ := locator_structure
   choose A B eq using fun i => polynomial_fourth_components _ _ g.κ _ mn md
     (derivative_of_natDegree_zero (Nat.eq_zero_of_le_zero g.kd)) g.mh (zero i)
   exact ⟨⟨A,B,eq⟩⟩
-
 theorem wp (i : Fin 2) :
     Ndom^3*(r.l*s.W i)=(r.l*(g.t*f.recv i+f.H*g.h i))^4 + g.t^2*r.l^4*s.V i := by
   have e := s.W_eq i
@@ -296,9 +268,8 @@ theorem wp (i : Fin 2) :
   rw [e2,←pow_mul] at e
   rw [←r.hl]
   linear_combination r.l^4*e
-
 theorem ab_small (A B W : K[X]) (e : W=A^4+Ndom*B^4)
-    (wd : W.natDegree≤426844) (bn : B≠0) :
+    (wd : W.natDegree≤467560) (bn : B≠0) :
     A≠0 ∧ 4*A.natDegree=2097152+4*B.natDegree := by
   have d2 : Ndom*B^4=W+A^4 := by
     rw [e,add_comm (A^4),add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -312,7 +283,6 @@ theorem ab_small (A B W : K[X]) (e : W=A^4+Ndom*B^4)
   intro z
   rw [z,natDegree_zero] at low
   omega
-
 namespace Parts
 variable {r} (p : Parts (s:=s) r)
 theorem adiv (i : Fin 2) : g.t∣(p.A i)^2 := by
@@ -339,11 +309,9 @@ theorem adiv (i : Fin 2) : g.t∣(p.A i)^2 := by
   exact (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 2≠0)).mp d4
 end Parts
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -364,26 +332,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 namespace Parts
 variable {r} (p : Parts (s:=s) r)
 include g
 theorem degree_A (i : Fin 2) (an : p.A i≠0) :
-    2*2097152+4*(p.A i).natDegree ≤ 2*g.t.natDegree + 5482300 := by
+    2*2097152+4*(p.A i).natDegree ≤ 2*g.t.natDegree + 5510228 := by
   have E := g.wp r i
   rw [p.eq,show Ndom^3*(p.A i^4+Ndom*p.B i^4)=
       (Ndom^2*Ndom)*p.A i^4+(Ndom*p.B i)^4 by ring] at E
@@ -404,12 +368,11 @@ theorem degree_A (i : Fin 2) (an : p.A i≠0) :
   have v := s.vd i
   omega
 theorem degree_B (i : Fin 2) (bn : p.B i≠0) :
-    4*(p.B i).natDegree + 809156 ≤ 2*g.t.natDegree := by
+    4*(p.B i).natDegree + 781228 ≤ 2*g.t.natDegree := by
   have wd := natDegree_mul_le.trans (Nat.add_le_add r.ld (s.W_deg i))
   have h := ab_small _ _ _ (p.eq i) wd bn
   have e := p.degree_A g i h.1
   omega
-
 theorem pair_AB (i j : Fin 2) : p.A i*p.B j=p.A j*p.B i := by
   have E : (p.A i*p.B j+p.A j*p.B i)^4 =
       r.l*s.W i*p.B j^4+r.l*s.W j*p.B i^4 := by
@@ -446,11 +409,9 @@ theorem pair_AB (i j : Fin 2) : p.A i*p.B j=p.A j*p.B i := by
   exact (eq_neg_of_add_eq_zero_left de).trans (CharTwo.neg_eq _)
 end Parts
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -471,23 +432,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 theorem op_quad (a κ Q : K[X]) (flat : L κ Q=0) : op a κ (a*Q)=0 := by
   apply op_aM
   exact (eq_neg_of_add_eq_zero_left flat).trans (CharTwo.neg_eq _)
-
 theorem shift_op (κ a b c H l t n W R δ : K[X])
     (flat : δ.derivative=0)
     (mh : hasseDeriv 2 (H*l)=κ*(H*l).derivative)
@@ -511,7 +467,6 @@ theorem shift_op (κ a b c H l t n W R δ : K[X])
       op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
       op_aM _ _ _ mh,op_quad _ _ _ wf,mul_zero,mul_zero,zero_add,mul_zero,add_zero] at u
   exact u
-
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 theorem m1_equality (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0) :
@@ -522,7 +477,6 @@ theorem m1_equality (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0) :
   have n := sq_eq_zero_iff.mp ((mul_eq_zero.mp eq.symm).resolve_left ln)
   rw [n,mul_zero] at main
   exact (eq_neg_of_add_eq_zero_right main.symm).trans (CharTwo.neg_eq _)
-
 theorem row_actual (z : K) (hz : z∈S) :
     f.a z*(g.nz z)^4+f.H*f.b z*g.t^2*(g.nz z)^2+f.c z*g.t^4=
       f.H^3*f.a z*s.wz z := by
@@ -530,7 +484,6 @@ theorem row_actual (z : K) (hz : z∈S) :
   rw [g.dn,g.nz_sq] at e
   linear_combination g.t^2*e - f.a z*g.wz_main z +
     (g.t^4*f.c z - f.a z*g.t^2*part s.V (C (z^q)^4))*CharTwo.two_eq_zero (R:=K[X])
-
 def twist (z : K) (σ : KerD45Syzygy D) := f.H*f.b z*g.t*(σ.R*g.t+delta σ*g.nz z)
 theorem twist_flat (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
     (σ : KerD45Syzygy D) (b : f.H*f.b z=D.gj 1)
@@ -546,7 +499,6 @@ theorem twist_flat (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
       derivative_mul (f:=delta σ),show (delta σ).derivative=0 from derivative_comp_square _,
       zero_mul,zero_add,e]
   linear_combination g.t^2*delta σ*Mi D 1*CharTwo.two_eq_zero (R:=K[X])
-
 theorem op_eq (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
     (σ : KerD45Syzygy D) (a : f.a z=D.gj 2) (b : f.H*f.b z=D.gj 1)
     (c : f.c z=D.gj 0) (m1 : r.M1 z=Mi D 1) :
@@ -558,11 +510,9 @@ theorem op_eq (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
   rw [←a,←b,←c,←r.hl]
   exact h
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -583,15 +533,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
@@ -608,18 +555,15 @@ theorem plane_eq (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
   have j := sq_eq_zero_iff.mp ((mul_eq_zero.mp e.symm).resolve_right no)
   have d := (mul_eq_zero.mp j).resolve_left (mul_ne_zero (mul_ne_zero f.hn bn) g.tn)
   exact (eq_neg_of_add_eq_zero_left d).trans (CharTwo.neg_eq _)
-
 theorem row_actual_v (z : K) (hz : z∈S) :
     f.a z*part s.V (C (z^q)^4)+f.H*f.b z*(g.nz z)^2=g.t^2*f.c z := by
   have e := (s.eq_row z hz).1
   rw [g.dn,g.nz_sq] at e
   exact e
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -640,21 +584,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
 open AlphaTerminalLog6430
 local notation "E" => FractionRing K[X]
-
 theorem clear_normal47 (S : KerD45Syzygy D)
     (κ : K[X]) (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (R T : E) (normal : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
@@ -702,7 +642,6 @@ theorem clear_normal47 (S : KerD45Syzygy D)
       planeMap c)/planeMap a = _ at normal
     field_simp at normal
     linear_combination normal
-
   let Q := Dr*Dt
   have clear : (Q^4)*(δ^2*(Ndom*(b*S.R^2+c*δ^2))+S.R^4*(a*Ndom))=
       (Ndom*r)^4*(a*1)+(Ndom*t)^4*(a*Ndom) := by
@@ -722,11 +661,9 @@ theorem clear_normal47 (S : KerD45Syzygy D)
       op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
       op_aM _ _ _ mh,op1,mul_zero,mul_zero,zero_add] at kill
   exact (mul_eq_zero.mp ((mul_eq_zero.mp kill).resolve_left (pow_ne_zero _ dnQ))).resolve_left (pow_ne_zero _ dnδ)
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -747,27 +684,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 open AlphaTerminalLog6430
-
 theorem fourth_inj47 {F : Type*} [Field F] [CharP F 2] {a b : F} (h : a^4=b^4) : a=b := by
   have E : (a+b)^4=0 := by
     rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,show (2:ℕ)^2=4 from rfl,h,CharTwo.add_self_eq_zero]
   have z : a+b=0 := by by_contra n;exact pow_ne_zero 4 n E
   exact (eq_neg_of_add_eq_zero_left z).trans (CharTwo.neg_eq _)
-
 theorem polar_inj47 (a b c d : RatK)
     (e : a^4+planeMap Ndom*b^4=c^4+planeMap Ndom*d^4) :
     a=c ∧ b=d := by
@@ -781,7 +712,6 @@ theorem polar_inj47 (a b c d : RatK)
   have n : planeMap (C (Ndom.coeff 1))≠0 := plane_ne (C_ne_zero.mpr locator_structure.2.1)
   have f := mul_left_cancel₀ n eq
   exact ⟨fourth_inj47 (add_right_cancel (by rw [f] at e;exact e)),fourth_inj47 f⟩
-
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 namespace Parts
@@ -789,7 +719,6 @@ variable {r} (p : Parts (s:=s) r)
 def aa (z : K) := part p.A (C (z^q))
 def bb (z : K) := part p.B (C (z^q))
 include g
-
 omit g in
 theorem split_w (z : K) :
     r.l*s.wz z=p.aa z^4+Ndom*p.bb z^4 := by
@@ -797,12 +726,10 @@ theorem split_w (z : K) :
   rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char_pow _ _ 2 2]
   unfold part
   linear_combination p.eq 0 + (C (z^q))^4*p.eq 1
-
 theorem aadv (z : K) : g.t∣(p.aa z)^2 := by
   rw [aa,part,add_pow_char _ _ 2,mul_pow]
   exact dvd_add (p.adiv g 0) (dvd_mul_of_dvd_right (p.adiv g 1) _)
 end Parts
-
 theorem normalized (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
     (σ : KerD45Syzygy D) (a : f.a z=D.gj 2) (b : f.H*f.b z=D.gj 1)
     (c : f.c z=D.gj 0) (m1 : r.M1 z=Mi D 1) (v : GRecord47 σ) :
@@ -831,11 +758,9 @@ theorem normalized (w : f.Wide) (z : K) (hz : z∈S) (bn : f.b z≠0)
   apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 3 hn) an)
   linear_combination -planeMap r.l*row + planeMap r.l*normal
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -856,19 +781,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 open AlphaTerminalLog6430
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
@@ -879,7 +800,6 @@ structure Prepared where
       cost D=κ ∧ f.a z=D.gj 2 ∧ f.H*f.b z=D.gj 1 ∧ f.c z=D.gj 0 ∧ r.l.natDegree=D.n0+D.n1 ∧
       planeMap (p.aa z)=planeMap (g.t*r.l)*v.R ∧
       planeMap (p.bb z)=planeMap (g.t*r.l)*v.T
-
 theorem prepared (wide : f.Wide) (h : f.GHard47) (hq : q=1∨q=2) (hs : 2≤ S.card) :
     ∃r : f.Rich,Nonempty (g.Prepared r) := by
   obtain ⟨_,_,r,κ,w⟩ := h
@@ -896,13 +816,11 @@ theorem prepared (wide : f.Wide) (h : f.GHard47) (hq : q=1∨q=2) (hs : 2≤ S.c
   have n := g.normalized r wide z hz (bn z hz) σ a b c m v
   rw [p.split_w,map_add,map_pow,map_mul,map_pow] at n
   exact ⟨D,σ,v,ke,a,b,c,ld,polar_inj47 _ _ _ _ n⟩
-
 namespace Prepared
 variable {g r} (l : g.Prepared r)
 theorem ln : r.l≠0 := by intro z; exact ndomN (by rw [←r.hl,z,mul_zero])
 include l
 def cap := l.κ+r.l.natDegree
-
 theorem limits (z:K) (hz:z∈S) :
     (f.a z).natDegree≤ l.cap ∧ (f.b z).natDegree≤ l.cap := by
   obtain ⟨D,σ,v,ke,a,b,_,ld,_⟩ := l.rows z hz
@@ -916,13 +834,12 @@ theorem limits (z:K) (hz:z∈S) :
   unfold cap
   rw [a]
   omega
-
 theorem bbn (z : K) (hz : z∈S) : l.p.bb z≠0 := by
   obtain ⟨D,σ,v,_,_,_,_,_,_,b⟩ := l.rows z hz
   intro h
   have n := mul_ne_zero (plane_ne (mul_ne_zero g.tn (ln (r:=r)))) v.input.Tn
   exact n (by rw [←b,h,map_zero])
-theorem bd (i : Fin 2) : (l.p.B i).natDegree≤106711 := by
+theorem bd (i : Fin 2) : (l.p.B i).natDegree≤116890 := by
   by_cases n : l.p.B i=0
   · simp [n]
   have a := l.p.degree_B g i n
@@ -940,12 +857,11 @@ theorem ratio (z : K) {D : KerD45Data} {σ : KerD45Syzygy D} (v : GRecord47 σ)
       planeMap (g.t*r.l)*v.T*planeMap (v.A.secondG v.B)
   linear_combination planeMap (g.t*r.l)*planeMap v.B.den*er-
     planeMap (g.t*r.l)*planeMap (v.A.secondG v.B)*et
-
 theorem basis (z : K) (hz : z∈S) {D : KerD45Data} {σ : KerD45Syzygy D} (v : GRecord47 σ)
     (a : planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
     (b : planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
     ∃m : Fin 2→ K[X], (∀i,l.p.A i=v.A.secondG v.B*m i) ∧
-      (∀i,l.p.B i=v.B.den*m i) ∧ (∀i,(m i).natDegree≤106711) := by
+      (∀i,l.p.B i=v.B.den*m i) ∧ (∀i,(m i).natDegree≤116890) := by
   let G := v.A.secondG v.B
   let e := v.B.den
   have eq := l.ratio z v a b
@@ -974,11 +890,9 @@ theorem basis (z : K) (hz : z∈S) {D : KerD45Data} {σ : KerD45Syzygy D} (v : G
     omega
 end Prepared
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -999,28 +913,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
 open AlphaTerminalLog6430
 namespace Square
 variable {s} {g : s.Square} {r : f.Rich} (l : g.Prepared r)
-
 def peak49 (f:Family47 S q) : ℕ := S.sup fun z => (f.a z).natDegree-(denominator (f.a z)).natDegree
 structure Frame where
   G : K[X]
   e : K[X]
   m : Fin 2 → K[X]
-  mdeg : ∀ i,(m i).natDegree≤106711
+  mdeg : ∀ i,(m i).natDegree≤116890
   ac : ∀ i,l.p.A i=G*m i
   bc : ∀ i,l.p.B i=e*m i
   gn : G≠0
@@ -1028,10 +938,9 @@ structure Frame where
   gd : G.natDegree=524288+e.natDegree
   yn : G^4+Ndom*e^4≠0
   volume : ∃ z∈S, 3*(G^4+Ndom*e^4).natDegree+1048576+
-    2*(part m (C (z^q))).natDegree ≤ 59000+2*g.t.natDegree ∧
-    5*l.cap+3*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
-    8*(part m (C (z^q))).natDegree ≤ 1722303+8*g.t.natDegree
-
+    2*(part m (C (z^q))).natDegree ≤ 63022+2*g.t.natDegree ∧
+    13*l.cap+3*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
+    8*(part m (C (z^q))).natDegree ≤ 4194303+8*g.t.natDegree
 namespace Frame
 variable {l} (j : Frame l)
 def ys := j.G^4+Ndom*j.e^4
@@ -1045,14 +954,14 @@ theorem bz (z : K) : l.p.bb z=j.e*j.mz z := by
 theorem mz_ne (z : K) (hz : z∈S) : j.mz z≠0 := by
   intro n
   exact l.bbn z hz (by rw [j.bz,n,mul_zero])
-theorem mz_deg (z : K) : (j.mz z).natDegree≤106711 := by
+theorem mz_deg (z : K) : (j.mz z).natDegree≤116890 := by
   simpa only [mz,pow_one] using part_deg j.mdeg (z^q) 1
 theorem mw (z : K) :
     r.l*s.wz z=j.ys*(j.mz z)^4 := by
   rw [l.p.split_w,j.az,j.bz,ys,mul_pow,mul_pow];ring
-theorem ed (hs : S.Nonempty) : j.e.natDegree≤106711 := by
+theorem ed (hs : S.Nonempty) : j.e.natDegree≤116890 := by
   obtain ⟨z,hz⟩ := hs
-  have b : (l.p.bb z).natDegree≤106711 := by
+  have b : (l.p.bb z).natDegree≤116890 := by
     simpa only [Parts.bb,pow_one] using part_deg l.bd (z^q) 1
   rw [j.bz,natDegree_mul j.en (j.mz_ne z hz)] at b
   omega
@@ -1086,11 +995,9 @@ theorem rescale (z : K) (hz : z∈S) {D : KerD45Data} {σ : KerD45Syzygy D} (v :
     linear_combination b + planeMap (g.t*r.l)*e
 end Frame
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -1111,23 +1018,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 open AlphaTerminalLog6430
 namespace Square
 variable {s} {g : s.Square} {r : f.Rich} (l : g.Prepared r)
-
 private theorem den49_le {F:Type*} [Field F] [CharP F 2] (a:F[X]) (an:a≠0) :
     (denominator a).natDegree≤ a.natDegree:=by
   let h:=EuclideanDomain.gcd a a.derivative
@@ -1176,53 +1078,43 @@ theorem frame (hs : S.Nonempty) : Nonempty (Frame l) := by
   clear * - v0 v1 deg dd eq hw
   constructor <;> omega
 end Square
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 noncomputable def lift47 : K[X] →+* EL := (extend (algebraMap K L)).comp planeMap
-
 theorem lift47_inj : Function.Injective lift47 :=
   (ext).injective.comp (IsFractionRing.injective K[X] E)
 theorem lift47_ne {p : K[X]} (pn : p≠0) : lift47 p≠0 := by
   intro t
   exact pn (lift47_inj (t.trans (map_zero lift47).symm))
-
 theorem lift47_degree (p : K[X]) (pn : p≠0) :
     spatialDegree (lift47 p)=(p.natDegree:ℤ) := by
   change spatialDegree (ext (planeMap p))=_
   rw [spatialDegree_extend _ _ (plane_ne pn),spatialDegree_algebraMap]
-
 theorem lift47_ord (x : L) (p : K[X]) :
     ord x (lift47 p)=(rootMultiplicity x (p.map (algebraMap K L)):ℤ) := by
   change ord x (ext (planeMap p))=_
   rw [extend_algebraMap,ord_algebraMap]
-
 theorem Profit47.mult {P : EL} {F G : K[X]} (p : Profit47 F P)
     (fn : F≠0) (gn : G≠0) : Profit47 (F*G) P := by
   refine ⟨p.1,?_⟩
@@ -1240,7 +1132,6 @@ theorem Profit47.mult {P : EL} {F G : K[X]} (p : Profit47 F P)
   · exact (neg_nonpos.mpr (abs_nonneg _)).trans (le_max_left _ _)
   · exact (h1 (a h3)).elim
   · exact le_rfl
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 section
@@ -1261,30 +1152,23 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 def roots47 (p : K[X]) : Finset L₀ := (p.map ι₀).roots.toFinset
-
 theorem roots47_count (p : K[X]) : (roots47 p).card≤ p.natDegree := by
   apply (Multiset.toFinset_card_le _).trans
   exact (card_roots' _).trans (natDegree_map ι₀).le
-
 namespace Param47
 variable {u : K→ K[X]} {i : ℕ} {T : Finset K}
-
 theorem select_nonzero (hu : Param47 S i u) (sub : T⊆S) (n : ∃z∈S,u z≠0) :
     ∃ U⊆T, T.card≤ U.card+i ∧ ∀z∈U,u z≠0 := by
   let V := T.filter (fun z => u z=0)
@@ -1299,7 +1183,6 @@ theorem select_nonzero (hu : Param47 S i u) (sub : T⊆S) (n : ∃z∈S,u z≠0)
        (Nat.add_le_add_left bd _),?_⟩
   intro z hz n0
   exact (Finset.mem_sdiff.mp hz).2 (Finset.mem_filter.mpr ⟨(Finset.mem_sdiff.mp hz).1,n0⟩)
-
 theorem select_degree (hu : Param47 S i u) (sub : T⊆S) (ne : T.Nonempty) :
     ∃ U⊆T, T.card≤ U.card+i ∧ ∀z∈U,∀w∈U,(u z).natDegree=(u w).natDegree := by
   obtain ⟨z,hz,mx⟩ := Finset.exists_max_image T (fun z => (u z).natDegree) ne
@@ -1322,7 +1205,6 @@ theorem select_degree (hu : Param47 S i u) (sub : T⊆S) (ne : T.Nonempty) :
     exact le_antisymm (mx w hw) (le_of_not_gt fun t=>n (Finset.mem_filter.mpr ⟨hw,t⟩))
   exact ⟨T\V,Finset.sdiff_subset,Finset.card_le_card_sdiff_add_card.trans
      (Nat.add_le_add_left bd _),fun w hw t ht => (eq w hw).trans (eq t ht).symm⟩
-
 theorem select_roots (hu : Param47 S i u) (sub : T⊆S) (ne : T.Nonempty)
     (n : ∀z∈T,u z≠0) (p : K[X]) :
     ∃ U⊆T, T.card≤ U.card+p.natDegree*i ∧ ∀z∈U,∀w∈U,∀x∈roots47 p,
@@ -1354,11 +1236,9 @@ theorem select_roots (hu : Param47 S i u) (sub : T⊆S) (ne : T.Nonempty)
   exact ⟨T\A,Finset.sdiff_subset,Finset.card_le_card_sdiff_add_card.trans
     (Nat.add_le_add_left cap _),fun z hz w hw x hx => (eq z hz x hx).trans (eq w hw x hx).symm⟩
 end Param47
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -1379,19 +1259,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 350000
 namespace Family47
 open Matrix
 variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-
 noncomputable section
 namespace Span47
 variable {f} (s : f.Span47)
-
 open AlphaTerminalLog6430
 namespace Square.Frame
 local notation "L₀" => AlgebraicClosure K
@@ -1400,7 +1276,6 @@ variable {s} {g : s.Square} {r : f.Rich} {l : g.Prepared r} (j : Frame l)
 def num (z : K) := qnum47 (f.a z) (f.H*f.b z) j.G j.e f.H g.t (j.mz z)
 def den (z : K) := qden47 (f.a z) (f.H*f.b z) j.G j.e g.t
 def pi (z : K) : EL := AlphaTerminalLog6430.lift47 (j.num z)/AlphaTerminalLog6430.lift47 (j.den z)
-
 theorem weight (z : K) (hz : z∈S) :
     j.den z≠0 ∧ Profit47 j.G (j.pi z) ∧ ∃v : RatK,planeMap (j.num z)=v^4*planeMap (j.den z) := by
   obtain ⟨D,σ,v,_,ha,hb,_,_,a,b⟩ := l.rows z hz
@@ -1416,13 +1291,10 @@ theorem weight (z : K) (hz : z∈S) :
   · have eq := wh.2
     rw [rho_native47,←map_pow,←map_mul] at eq
     exact ⟨_,(extend (algebraMap K L₀)).injective eq⟩
-
 theorem num_ne (z : K) (hz : z∈S) : j.num z≠0 := by
   intro t
   exact (j.weight z hz).2.1.1 (by rw [pi,t,map_zero,zero_div])
-
 theorem den_ne (z : K) (hz : z∈S) : j.den z≠0 := (j.weight z hz).1
-
 theorem param (h : f.GHard47) (hq : q=1∨q=2) :
     Param47 S 344 j.num ∧ Param47 S 344 j.den := by
   have a := h.1
@@ -1441,12 +1313,9 @@ theorem param (h : f.GHard47) (hq : q=1∨q=2) :
   have nr := ((dx.mul d).mul (Param47.const (Ndom^2))).mul (Param47.const (g.t^4))
   have nn := (Param47.const (j.e^4)).mul (nw.add nr)
   exact ⟨nn.mono (by omega),dn.mono (by decide)⟩
-
 end Square.Frame
-
 end Span47
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

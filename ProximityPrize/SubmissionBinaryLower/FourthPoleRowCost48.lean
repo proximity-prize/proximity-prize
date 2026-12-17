@@ -27,11 +27,11 @@ theorem price (q d:ℕ) (lo:36≤ d):
   unfold charge at h
   linarith only [h]
 
-theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
+theorem force6451 [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
     (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤309000)
+    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤312197)
     (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-    (hd:W+15392*2097152≤23571000000+15392*11400+15392*U.card) (low:2000000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23573000000)
+    (hd:W+15392*2097152≤23601000000+15392*11400+15392*U.card) (low:2000000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23580000000)
     (hw:w=1048575) (jh:j=21825) (hh:h=15392)
     (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
     (fd:F.natDegree≤1) (df:contactDeriv F=0)
@@ -49,22 +49,36 @@ theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   · have:=Nat.mul_le_mul_right d sz
     omega
   intro k hk
-  have q:2087200*(15392-k)+W≤23600000000+(15392-k)*U.card:=by
-    rcases le_total U.card 2087200 with l|l
+  have q:2084200*(15392-k)+W≤23580000000+(15392-k)*U.card:=by
+    rcases le_total U.card 2084200 with l|l
     · have h:=Nat.mul_le_mul_left (15392-(15392-k)) l
-      rw [Nat.sub_mul 15392 (15392-k) U.card,Nat.sub_mul 15392 (15392-k) 2087200] at h
-      rw [mul_comm _ 2087200] at h
+      rw [Nat.sub_mul 15392 (15392-k) U.card,Nat.sub_mul 15392 (15392-k) 2084200] at h
+      rw [mul_comm _ 2084200] at h
       have u:=Nat.mul_le_mul_left (15392-k) l
-      rw [mul_comm _ 2087200] at u
+      rw [mul_comm _ 2084200] at u
       norm_num at h
       have n:=Nat.mul_le_mul (Nat.sub_le 15392 k) (le_refl U.card)
       omega
     · have m:=Nat.mul_le_mul_left (15392-k) l
-      rw [mul_comm _ 2087200] at m
+      rw [mul_comm _ 2084200] at m
       omega
   have n:=Nat.mul_le_mul_left (15392-k) low
   unfold height
   omega
+
+theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
+    (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
+    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤312197)
+    (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
+    (hd:W+15392*2097152≤23571000000+15392*11400+15392*U.card) (low:2000000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23573000000)
+    (hw:w=1048575) (jh:j=21825) (hh:h=15392)
+    (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
+    (fd:F.natDegree≤1) (df:contactDeriv F=0)
+    (pa:g.Passage A F x P t 1328 B)
+    (top:ℕ) (tt:top≤246334833*q):
+    Travel (Rows q d) F x y U g.S P t 2072 j w W top h B:=by
+  exact force6451 g w W j h B A x y U yd lo hi nz ad sz room (by omega) low hiU
+    (by omega) hw jh hh F P t fd df pa top tt
 end Count
 
 end

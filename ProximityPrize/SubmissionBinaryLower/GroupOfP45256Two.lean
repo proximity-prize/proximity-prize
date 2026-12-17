@@ -9,17 +9,14 @@ set_option Elab.async false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8000
 open FifthJet.Trial
-
 def pSpec45 : Spec := ⟨-15,0,0,-11,-9,-10,-2,30,-10,-3,0,-13,-2,-3,-12,-15,-6,false,6,5⟩
 variable {m b ν y z H G L h K r w a i : ℤ}
-
 theorem condenseP45 (tab : TableC47 m z b ν y) (lo : min 0 b≤ν) :
     TableC47 m z b (min 0 b) y := by
   obtain ⟨a,b0,c,d⟩ := tab
   refine ⟨a,b0,fun h => ?_,fun h => by have := d h; omega⟩
   obtain ⟨l,r,s,t,u,v,w,f,g,_⟩ := c h
   exact ⟨l,r,s,t,u,v,w,f,g,by omega⟩
-
 theorem pInfo45 (hm : 1≤ m) (hb : 0≤ b) (hn : 0≤ν)
     (p : TableC47 m z b ν y) : Info pSpec45 m b ν y z := by
   obtain ⟨_,_,simple,multi⟩ := p
@@ -34,10 +31,8 @@ theorem pInfo45 (hm : 1≤ m) (hb : 0≤ b) (hn : 0≤ν)
     intro h
     obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,hZ⟩ := simple h
     first | omega | (intro hh; exact ⟨h7 hh,trivial⟩)
-
 def ZeroP45 (H t L xT yT : ℤ) : Prop :=
   (t=0 ∧ 0≤ L ∧ 0≤ xT ∧ 0≤ yT) ∨ (H≤4*t ∧ -9*(4*t)≤ yT) ∨ ((4*t= -H ∨ 4*t≤ -2*H) ∧ 11*(4*t)≤ yT)
-
 theorem zeroP45 (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
     (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h)
     (p : TableC47 (0/H) (z/H) b (min 0 b) y) : ZeroP45 H t L (H*h) (H*y) := by
@@ -70,10 +65,8 @@ theorem zeroP45 (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*
       · left; rw [vv] at hv; omega
       right; nlinarith only [hv,hH, (show v≤ -2 by omega)]
     exact .inr (.inr ⟨d,by nlinarith only [hH,big,hv]⟩)
-
 def FarP45 (H t yT : ℤ) : Prop :=
   (4*t≤ -H ∧ 11*(4*t)-15*H≤ yT) ∨ (0≤4*t ∧ -15*H≤ yT)
-
 theorem farP45 {t : ℤ} (hH : 16≤ H) (hb : H*b=4*t)
     (hm : 1≤ m) (p : TableC47 m z b (min 0 b) y) : FarP45 H t (H*y) := by
   have h : -15+11*min 0 b≤ y := by
@@ -97,13 +90,11 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
     n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : 4*H ≤ G) : 4*H ≤ c := by
   obtain ⟨m,rfl⟩ := hd
@@ -111,14 +102,12 @@ private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
   have hp : 4 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
   have mm : 4 ≤ m - m%2 := by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t : ℤ} (hH : 16 ≤ H) (ht : H*b = 4*t)
     (le : 4*t ≤ 15*H) : 4*t ≤ 14*H ∨ 4*t = 15*H := by
   by_cases hb : b ≤ 14
   · left; nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hg : n.secondNumerator=0) (he : n.finalSource=1) :
     n.secondNumerator-n.firstDirection < 2*n.terminalDenominator+n.finalSource := by
@@ -142,9 +131,7 @@ private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have en := pr.effective_pole_nonneg
   unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
   omega
-
 namespace Point39
-
 structure ValidP45 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -172,7 +159,6 @@ structure ValidP45 (t : ℤ) (d : Spec) (P : Weight) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -9*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     0≤ P.localPrice K r w G e c L xT yT z v i b e
-
 structure ValidP50 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -200,16 +186,13 @@ structure ValidP50 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -9*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
-
 theorem ValidP45.fee50 {t:ℤ} {d:Spec} {P:Weight} (v:ValidP45 t d P):ValidP50 t d P 0:=by
   refine ⟨?_,v.far,v.near,?_⟩
   · intro K r w e v0 i a H c L xT yT b z q rg b0 bi so src hz hsp mo hw gap hn h3 cost ρ _ _
     simpa using v.zero q rg b0 bi so src hz hsp mo hw gap hn h3 cost
   · intro K r w G e v0 i a H c L xT yT b z q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9 ρ _ _
     simpa using v.main q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9
-
 end Point39
-
 theorem Point39.applyP45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -388,6 +371,5 @@ theorem Point39.applyP45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       exact .inl ⟨by rw [←b7] at ht; omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

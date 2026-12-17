@@ -17,9 +17,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
 namespace Family47
@@ -30,16 +28,12 @@ namespace Span47
 variable {s:f.Span47}
 namespace Square
 variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-
 open B6407NativeLabelAssembly
-
 namespace Batch
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
-
 namespace Pen
 variable {b:Batch g p i} (l:Pen b)
-
 theorem pierce (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
     (vy:y≠v) (vz:v≠z) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
     (m n:K[X]) (o:Orth g p m n):
@@ -56,7 +50,6 @@ theorem pierce (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
     convert dvd_mul_of_dvd_right (c _ hv) ((C (y^q)-C (z^q))*l.L y) using 1
     rw [l.cross_formula hz hy,l.cross_formula hz hv]
     ring
-
 theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
     (vy:y≠v) (vz:v≠z) (Q:K[X]) (ok:Q=p.FF z∨Q=p.dd g z)
     (w:Fin 6→ K) (hw:∀j,w j∈l.V) (inj:Function.Injective w)
@@ -69,15 +62,13 @@ theorem six (hq:q=1∨q=2) {z y v:K} (hz:z∈l.V) (hy:y∈l.V) (hv:v∈l.V)
     (fun k=>(e k).2) (fun k=>(e k).1)
   convert s using 1
   unfold G;ring
-
 def e49 (y:K):=if hy:y∈l.V then (b.row y (l.sub hy)).E else 0
-def flux49 (x:F) (w:K):ℤ:=28*v4 i x (l.L w)+2*v4 i x (l.e49 w)
+def flux49 (x:F) (w:K):ℤ:=9*v4 i x (l.e49 w)
 theorem flux_nn (x:F) (w:K):0≤ l.flux49 x w:=by
   have:=vnn i x (l.L w)
   have:=vnn i x (l.e49 w)
   unfold flux49
   omega
-
 theorem cheap49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
     (x:F) (ht:0< v4 i x b.T):
@@ -111,6 +102,7 @@ theorem cheap49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
   have c1:=b.bv (w 0) (l.sub (hw 0)) x ht
   have m:=(b.row _ (l.sub (hw 0))).vmb i x
   rw [←b.me (l.sub (hw 0))] at m
+  have fv:=l.fixed _ (hw 0) x ht
   rw [flux49,e49,dif_pos (hw 0)] at pay
   unfold L at *
   norm_num

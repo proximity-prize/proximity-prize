@@ -28,13 +28,11 @@ structure Frame (r A μ:K[X]) (F:ContactPoly K) where
   deg : H.natDegree=4
   h : pull μ r (F.coeff 1)=C r^4*H
   f : pull μ r (F.coeff 0)=C r^4*(C r*J+H*L)
-
 namespace Frame
 variable {r A μ:K[X]} {F:ContactPoly K} (x:Frame r A μ F)
 theorem cone (G:ContactPoly K) (s:ℕ) :
     Cone s μ r x.H (F.resultant G 1 s) :=
   from_shape _ _ _ _ _ _ _ _ x.rn x.cop x.deg x.h x.f
-
 include x
 theorem pay (Q:K[X][X]) (p k:ℕ)
     (fl:flow (F.coeff 0) (F.coeff 1) Q=0)
@@ -44,14 +42,11 @@ theorem pay (Q:K[X][X]) (p k:ℕ)
   rw [←x.slope]
   exact div_flow _ _ _ _ _ fl x.hd x.fd (by rw [derivative_pow,x.dr,mul_zero]) hi
 end Frame
-
 def specialize (Q:BiPoly (Polynomial K)) (z:K) : BiPoly K :=
   Q.map (Polynomial.mapRingHom (evalRingHom z))
-
 theorem spec_coeff (Q:BiPoly (Polynomial K)) (z:K) (k:ℕ) :
     (specialize Q z).coeff k=(Q.coeff k).map (evalRingHom z) := by
   rw [specialize,coeff_map];rfl
-
 theorem spec_res (F G:ContactPoly (Polynomial K)) (s:ℕ) (z:K) :
     specialize (F.resultant G 1 s) z =
       (evalZContact F z).resultant (evalZContact G z) 1 s := by
@@ -62,7 +57,6 @@ theorem spec_res (F G:ContactPoly (Polynomial K)) (s:ℕ) (z:K) :
   intro i _
   simp only [Polynomial.map_mul,Polynomial.map_pow,coeff_map]
   rfl
-
 theorem pole_down (Q:BiPoly (Polynomial K)) (J:ℕ) (Qd:Q.natDegree≤ J)
     (r:K→ K[X]) (S:Finset K) (p:ℕ)
     (step:∀k≤ J,(∀i,k < i → ∀z∈S,r z^p∣(specialize Q z).coeff i) →
@@ -79,6 +73,5 @@ theorem pole_down (Q:BiPoly (Polynomial K)) (J:ℕ) (Qd:Q.natDegree≤ J)
       · exact step k h (fun i hi=>ih i (by omega))
       exact ih k (by omega)
   exact fun z hz k => H (J+1) k (by omega) z hz
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

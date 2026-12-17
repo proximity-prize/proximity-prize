@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.BlockFourthTNodeLedger50
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -21,16 +20,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 theorem formula50 (s:KerD45Syzygy D):
     let a:=D.gj 2
     let b:=D.gj 1
@@ -66,7 +62,6 @@ theorem formula50 (s:KerD45Syzygy D):
   simp only [map_add,map_mul,map_pow,em,eL] at res ⊢
   rw [res]
   ring
-
 theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
     (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
     t∣mix A B F (t*l) m n:=by
@@ -84,7 +79,6 @@ theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
   refine ⟨t*((A*H*l+F*V)^2+(A*U+B*V+Z₀*F)*(B*H*l+F*U))+
     L*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
   linear_combination F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
-
 theorem res_power50 (t h A B F l m n H L₀:K[X]) (tn:t≠0) (ht:h∣t)
     (cp:IsCoprime t H)
     (pa:t^2∣(t*H*(h*A)).derivative) (pb:t^2∣(t*H*(h*B)).derivative)
@@ -129,7 +123,6 @@ theorem res_power50 (t h A B F l m n H L₀:K[X]) (tn:t≠0) (ht:h∣t)
   rw [hm,hn₀,hv,mix_scale50]
   unfold M L₁ at hw
   linear_combination h^25*v^16*hw
-
 theorem t_resultant50 (s:KerD45Syzygy D) (n:Projective47.Normal D t) (jet:Jet50 D t):
     t^19*n.G^6∣D.ResY:=by
   obtain ⟨A,B,m,N,H,L₀,ha,hb,em,en,cH,pa,pb,pc,pm,pn,pz⟩:=jet
@@ -141,7 +134,6 @@ theorem t_resultant50 (s:KerD45Syzygy D) (n:Projective47.Normal D t) (jet:Jet50 
   rw [h2] at pb pn
   rw [n.c] at pc pm
   exact res_power50 _ _ _ _ _ _ _ _ _ _ n.tn n.gt cH pa pb pc pm pn pz
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -164,16 +156,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)

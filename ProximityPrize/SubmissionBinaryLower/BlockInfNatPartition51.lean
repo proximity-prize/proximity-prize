@@ -56,7 +56,7 @@ def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d β:ℕ) (tax:K→�
    (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u∧β=0 ∧
     ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
 
-theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5552000) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5554181) {U:Finset K} {B:K→ K[X]}
     (ok:∀y∈U,u.Admit B g y):
     ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x V o d β tax:=by
   by_cases z:(p.r₀*p.r₁).derivative=0
@@ -83,9 +83,14 @@ variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
+def keptGap51 (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K):Prop:=
+  (gap u y).natDegree<(p.r u.z).natDegree →
+  ¬Pulse51 (x.d u.z u.hz.mem).D v.t (5224*mass g Az y+gain u y) 1 (p.r u.z).natDegree ix 0 →
+  Bill u x U₀ ix y
+
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
-    (ok:∀y∈U,u.Admit B g y)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5554181)
+    (ok:∀y∈U,u.Admit B g y) (keep:∀y∈U,36≤(p.r u.z).natDegree→keptGap51 u x U₀ ix y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
     (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
@@ -94,8 +99,8 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
     {o d β:ℕ} {tax:K→ℕ} (plan:Plan51 u x V o d β tax) (us:U⊆V)
     (no:∀y∈U,¬Bill u x U₀ ix y):
-    FamilyPayment u₀ u₁ q U P Az (1650000000000000000*q):=by
-  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>7624*mass g Az y+tax y)
+    FamilyPayment u₀ u₁ q U P Az (1800000000000000000*q):=by
+  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>5224*mass g Az y+tax y)
     (Finset.card_pos.mp (by omega))
   obtain ⟨bl,flat,price,plan⟩:=plan
   have a:=price y (us hy)
@@ -103,21 +108,26 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw [←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
     rw [e]
     exact mass_low Az
-  have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (7624*mass g Az y+tax y) o d ix β:=by
+  have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (5224*mass g Az y+tax y) o d ix β:=by
     by_contra ng
     apply no y hy
-    refine led.offer _ _ lm ?_
     rcases plan with ⟨rfl,rfl,rfl,det⟩|⟨rfl,rfl,ge,rfl,rfl,_⟩
-    · rcases det with ⟨rfl,sm⟩|⟨rfl,fg⟩
+    · refine led.offer _ _ lm ?_
+      rcases det with ⟨rfl,sm⟩|⟨rfl,fg⟩
       · exact .inl ⟨by simpa using ng,sm⟩
       · exact .inr (.inl ⟨by simpa using ng,fg y (us hy)⟩)
-    · exact .inr (.inr ⟨ge,ng⟩)
+    · have b:(gap u y).natDegree≤(p.r u.z).natDegree:=
+        (natDegree_le_of_dvd (EuclideanDomain.gcd_dvd_left _ _) (u.good y (ok _ hy).mem).rn).trans_eq
+          (u.same y (ok _ hy).mem).symm
+      rcases b.eq_or_lt with e|e
+      · exact led.offer _ _ lm (.inr (.inr ⟨ge,e,ng⟩))
+      exact keep y hy ge e ng
   have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤6640*d:=by
     rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
     · simp
     · exact ⟨le_rfl,le_rfl,a⟩
-  have bd:7624*mass g Az y+tax y≤7624*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
-  have safe:=led.active _ _ lm (no y hy)
+  have bd:5224*mass g Az y+tax y≤7624*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
+  have safe:=led.active _ _ lm (no y hy) _ _ _ _ pass (by omega)
   obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass bd ck.1 ck.2.1
   have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
     rw [idx]
@@ -138,11 +148,11 @@ variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
-    (ok:∀y∈U,u.Admit B g y)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5554181)
+    (ok:∀y∈U,u.Admit B g y) (keep:∀y∈U,36≤(p.r u.z).natDegree→keptGap51 u x U₀ ix y)
     (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
     : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-        FamilyPayment u₀ u₁ q E P Az (1650000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
+        FamilyPayment u₀ u₁ q E P Az (1800000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
   by_cases large:110000000000≤ U.card
   case neg=>
     exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
@@ -164,9 +174,30 @@ theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
   by_cases big:100000000000≤ E.card
   case neg=> exact small_payment47 (by rcases hq with rfl|rfl <;> omega)
   obtain ⟨p0,ed,dd,tight⟩:=good E es (by omega)
-  refine escape51 u x led hq win wh (fun y h=>ok _ (sub (es h))) big p0 ed dd tight pa idx plan (es.trans sy) ?_
+  refine escape51 u x led hq win wh (fun y h=>ok _ (sub (es h))) (fun y h=>keep _ (sub (es h))) big p0 ed dd tight pa idx plan (es.trans sy) ?_
   intro y h b
   exact (Finset.mem_sdiff.mp h).2 (Finset.mem_filter.mpr ⟨es h,b⟩)
+
+theorem sliceG51
+    (fund:GLedger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (ok:∀y∈U,u.Admit B g y)
+    (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
+    : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
+        FamilyPayment u₀ u₁ q E P Az (1800000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
+  have lm (y:K):mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
+    obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw [←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
+    rw [e]
+    exact mass_low Az
+  by_cases wh:g.WF≤5554181
+  · refine slice51 u x fund.led hq win wh ok ?_ pa idx
+    intro y _ ge _ ng
+    exact fund.fold _ (gap u y).natDegree (lm y) ge ng
+  refine ⟨∅,Finset.empty_subset _,U,by simp,by simp,small_payment47 (by simp),?_⟩
+  intro y _
+  by_contra no
+  apply wh
+  rw [←(x.d u.z u.hz.mem).weight]
+  exact fund.height _ (gap u y).natDegree (lm y) no
 
 end
 end

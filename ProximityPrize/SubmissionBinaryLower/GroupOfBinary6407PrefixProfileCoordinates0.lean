@@ -7,41 +7,31 @@ import ProximityPrize.SubmissionBinaryLower.Binary6407Table4NonK
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module UniformExclusion6407
 section Merged_UniformExclusion6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
 open Polynomial B6401Params B6407Table4Common B6407Table4NonK B6407Table4K
 open B6407T4Rows B6407IntFarkas B6407GridProfile B6407GridRouting
 open B6402LinearCertificate
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 3500
 local notation (priority := high) "X" => Polynomial.X
-
 def NonP0:Branch→Prop
   | .inl (.det) | .inl (.p0Zero)=> True
   | .inl (.p0 ..)=> False
   | .inl (.b1c1 _ _ i)=> i<6
   | .inr b=> b.q1Case<3∧b.odeCase<7
-
 def nativeRows:Branch→Array SparseRow × Array SparseRow
   | .inl a=> buildT4ARows a 5242874 1048575 28 5 0 1 1 1
   | .inr b=> buildT4BRows b 5242874 1048575 28 5 0 1 1 1
-
 def normalize (t:ℚ) (r:SparseRow):Row:=
   ⟨r.entries.map (fun e=> (e.1,t*(e.2:ℚ)/(BASE_DEN:ℚ))),t*(r.rhsNum:ℚ)/r.rhsDen⟩
-
 def base (b:Branch):Array Row:=
   let r:=nativeRows b
   r.1.map (normalize 1) ++ ((r.2.toList.flatMap fun a=> [normalize 1 a,normalize (-1) a]).toArray)
-
 def source (b:Branch):Array Row:=base b ++ #[⟨[(2,-1)],-1⟩]
 def target (b:Branch):Row:=⟨[(arity b-1,-1)],-5504992/1048575⟩
-
 private theorem normalized {n:ℕ} (x:Fin n→ℚ) (r:SparseRow) (t:ℚ):
     lhs (normalize t r) x=t*evalRow x r/(BASE_DEN:ℚ):=by
   unfold normalize
@@ -58,15 +48,10 @@ private theorem normalized {n:ℕ} (x:Fin n→ℚ) (r:SparseRow) (t:ℚ):
       ring
     · simp only [List.map_cons,List.sum_cons,Function.comp_apply,dite_eq_right hp,zero_add]
       exact ih
-
 def Bank:Prop:=
   ∀ b:Branch,NonP0 b → ∃ w:Weights,certifies (arity b) (source b) w (target b) true=true
-
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_UniformExclusion6407
-
--- merged module Binary6407UniformDuals
 section Merged_Binary6407UniformDuals
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -158,10 +143,7 @@ def dual80:Weights:=[(29,(200383902247566/316835142048425)),(48,(133589268165044
 def dual81:Weights:=[(29,(105551929279607/131939885385000)),(44,(7009309032529/32984971346250)),(48,(26387956105393/131939885385000)),(49,(4947735216134/16492485673125)),(55,(2473867608067/16492485673125)),(58,(2473867608067/13193988538500)),(61,(26387956105393/65969942692500)),(65,(26387956105393/65969942692500)),(79,(21675817341643/9424277527500)),(81,(26387956105393/65969942692500)),(93,(435401223309967/131939885385000))]
 def dual82:Weights:=[(11,(53875550714959/91477789814840)),(48,(53875550714959/74845464393960)),(50,(39681279777491/46778415246225)),(52,(53875550714959/102912513541695)),(55,(53875550714959/171520855902825)),(60,(53875550714959/411650054166780)),(74,(53875550714959/411650054166780)),(76,(53875550714959/63330777564120)),(78,(53875550714959/102912513541695)),(88,(53875550714959/34304171180565)),(90,(53875550714959/158326943910300)),(92,(215502202859836/102912513541695))]
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformDuals
-
--- merged module Binary6407UniformCases0
 section Merged_Binary6407UniformCases0
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -182,10 +164,7 @@ theorem branch9: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 false true 1)))
 theorem branch10: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 false true 2))) w (target (.inl (.b1c1 false true 2))) true=true:=⟨dual4,by decide +kernel⟩
 theorem branch11: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 false true 3))) w (target (.inl (.b1c1 false true 3))) true=true:=⟨dual10,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases0
-
--- merged module Binary6407UniformCases12
 section Merged_Binary6407UniformCases12
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -206,10 +185,7 @@ theorem branch21: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 true true 1)))
 theorem branch22: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 true true 2))) w (target (.inl (.b1c1 true true 2))) true=true:=⟨dual15,by decide +kernel⟩
 theorem branch23: ∃ w:Weights,certifies 21 (source (.inl (.b1c1 true true 3))) w (target (.inl (.b1c1 true true 3))) true=true:=⟨dual21,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases12
-
--- merged module Binary6407UniformCases24
 section Merged_Binary6407UniformCases24
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -230,10 +206,7 @@ theorem branch33: ∃ w:Weights,certifies 49 (source (.inr ⟨false,false,1,0⟩
 theorem branch34: ∃ w:Weights,certifies 49 (source (.inr ⟨false,false,1,1⟩)) w (target (.inr ⟨false,false,1,1⟩)) true=true:=⟨dual32,by decide +kernel⟩
 theorem branch35: ∃ w:Weights,certifies 49 (source (.inr ⟨false,false,1,2⟩)) w (target (.inr ⟨false,false,1,2⟩)) true=true:=⟨dual26,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases24
-
--- merged module Binary6407UniformCases36
 section Merged_Binary6407UniformCases36
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -254,10 +227,7 @@ theorem branch45: ∃ w:Weights,certifies 49 (source (.inr ⟨false,false,2,5⟩
 theorem branch46: ∃ w:Weights,certifies 49 (source (.inr ⟨false,false,2,6⟩)) w (target (.inr ⟨false,false,2,6⟩)) true=true:=⟨dual30,by decide +kernel⟩
 theorem branch47: ∃ w:Weights,certifies 49 (source (.inr ⟨false,true,0,0⟩)) w (target (.inr ⟨false,true,0,0⟩)) true=true:=⟨dual39,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases36
-
--- merged module Binary6407UniformCases48
 section Merged_Binary6407UniformCases48
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -278,10 +248,7 @@ theorem branch57: ∃ w:Weights,certifies 49 (source (.inr ⟨false,true,1,3⟩)
 theorem branch58: ∃ w:Weights,certifies 49 (source (.inr ⟨false,true,1,4⟩)) w (target (.inr ⟨false,true,1,4⟩)) true=true:=⟨dual48,by decide +kernel⟩
 theorem branch59: ∃ w:Weights,certifies 49 (source (.inr ⟨false,true,1,5⟩)) w (target (.inr ⟨false,true,1,5⟩)) true=true:=⟨dual49,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases48
-
--- merged module Binary6407UniformCases60
 section Merged_Binary6407UniformCases60
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -302,10 +269,7 @@ theorem branch69: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,0,1⟩)
 theorem branch70: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,0,2⟩)) w (target (.inr ⟨true,false,0,2⟩)) true=true:=⟨dual55,by decide +kernel⟩
 theorem branch71: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,0,3⟩)) w (target (.inr ⟨true,false,0,3⟩)) true=true:=⟨dual56,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases60
-
--- merged module Binary6407UniformCases72
 section Merged_Binary6407UniformCases72
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -326,10 +290,7 @@ theorem branch81: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,1,6⟩)
 theorem branch82: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,2,0⟩)) w (target (.inr ⟨true,false,2,0⟩)) true=true:=⟨dual64,by decide +kernel⟩
 theorem branch83: ∃ w:Weights,certifies 49 (source (.inr ⟨true,false,2,1⟩)) w (target (.inr ⟨true,false,2,1⟩)) true=true:=⟨dual65,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases72
-
--- merged module Binary6407UniformCases84
 section Merged_Binary6407UniformCases84
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -350,10 +311,7 @@ theorem branch93: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,0,4⟩))
 theorem branch94: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,0,5⟩)) w (target (.inr ⟨true,true,0,5⟩)) true=true:=⟨dual74,by decide +kernel⟩
 theorem branch95: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,0,6⟩)) w (target (.inr ⟨true,true,0,6⟩)) true=true:=⟨dual75,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases84
-
--- merged module Binary6407UniformCases96
 section Merged_Binary6407UniformCases96
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -374,10 +332,7 @@ theorem branch105: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,2,2⟩)
 theorem branch106: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,2,3⟩)) w (target (.inr ⟨true,true,2,3⟩)) true=true:=⟨dual72,by decide +kernel⟩
 theorem branch107: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,2,4⟩)) w (target (.inr ⟨true,true,2,4⟩)) true=true:=⟨dual82,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases96
-
--- merged module Binary6407UniformCases108
 section Merged_Binary6407UniformCases108
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -388,10 +343,7 @@ attribute [local irreducible] certifies source target
 theorem branch108: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,2,5⟩)) w (target (.inr ⟨true,true,2,5⟩)) true=true:=⟨dual79,by decide +kernel⟩
 theorem branch109: ∃ w:Weights,certifies 49 (source (.inr ⟨true,true,2,6⟩)) w (target (.inr ⟨true,true,2,6⟩)) true=true:=⟨dual75,by decide +kernel⟩
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformCases108
-
--- merged module Binary6407UniformBank
 section Merged_Binary6407UniformBank
 set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower B6402LinearCertificate B6407GridRouting
@@ -522,59 +474,40 @@ theorem bank:Bank:=by
     · exact branch108
     · exact branch109
 end ProximityPrize.SubmissionBinaryLower.B6407UniformExclusion
-
 end Merged_Binary6407UniformBank
 end
 section
 set_option Elab.async false
-
--- merged module BetaKernelTableTransport
 section Merged_BetaKernelTableTransport
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
-
 open B6407IntFarkas B6407Table4Common
-
-/-- The row position and orientation in a native Table 4 system. Mode zero
-uses an upper bound, one uses an equality and two negates an equality. -/
 abbrev Pick:=ℕ × ℕ
-
 def signed (s:ℤ) (r:SparseRow):SparseRow:=
   ⟨r.entries.map (fun e=> (e.1,s*e.2)),s*r.rhsNum,r.rhsDen⟩
-
 def compareRow (target src:SparseRow):Bool:=
   decide (target.entries=src.entries) &&
   decide (0 < target.rhsDen∧0 < src.rhsDen) &&
   decide (src.rhsNum*target.rhsDen≤target.rhsNum*src.rhsDen)
-
 def checkPick (rows:Array SparseRow × Array SparseRow) (target:SparseRow) (p:Pick):Bool:=
   if p.1=0 then
     (rows.1[p.2]?).any (compareRow target)
   else
     (rows.2[p.2]?).any (fun r=> compareRow target (signed (if p.1=1 then 1 else -1) r))
-
 def checkPicks (rows:Array SparseRow × Array SparseRow):
     List SparseRow→List Pick→Bool
   | [],[]=> true
   | r::rs,p::ps=> checkPick rows r p && checkPicks rows rs ps
   | _,_=> false
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
-
 end Merged_BetaKernelTableTransport
-
--- merged module BetaKernelTableRowsA
 section Merged_BetaKernelTableRowsA
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
 open B6407IntFarkas B6407T4Rows B6407Table4Common B6407UniformExclusion
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 8500
-
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table
-
 end Merged_BetaKernelTableRowsA
 end
 section
@@ -593,11 +526,9 @@ set_option maxRecDepth 4600
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 namespace B6407Table4Common
 namespace KerD45Data
 variable (D:KerD45Data)
-
 end KerD45Data
 end B6407Table4Common
 end ProximityPrize.SubmissionBinaryLower

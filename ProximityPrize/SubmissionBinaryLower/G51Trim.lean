@@ -1,22 +1,21 @@
-import ProximityPrize.SubmissionBinaryLower.G48MEff
-import ProximityPrize.SubmissionBinaryLower.G48Move
-
+import ProximityPrize.SubmissionBinaryLower.G51Rates
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R BetaKernel.Table
-set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 42000000
-set_option maxRecDepth 6300
+set_option maxHeartbeats 100000000
+set_option maxRecDepth 8400
 
-theorem Move48.Trim {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
+theorem Move48.Trim51 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
+    (pr:Rates51 x z db (2*dt+du) back)
     {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
     {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4) (sm:db≤36)
-    (gate:Move48.limit x dt j (7624*loss) 0 0):
+    (gate:100000000*x 1+165490000*x 4+130230000*x 5+150200000*dt+241260000*j+165600000*ix +84298*(5224*loss)≤
+      30234100000000+120220000*x 6):
     325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*240+
-      8223387500*db+9665000000*dt+8580000000*ix+1086000000*(sl+du)+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5100000000000:=by
-  unfold Move48.limit at gate
-  obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*320+
+      8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5160000000000:=by
+  obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,_⟩:=m
+  unfold Rates51 at pr
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
@@ -39,25 +38,21 @@ theorem Move48.Trim {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
   unfold terminalSmall.Predicate17 at p17
   unfold sRow qDegree at s
   unfold wall1Correction qDegree uDegree yDegree at cor
-  rcases ar with ⟨ri,le,ar⟩|⟨ri,le,ar,new⟩
+  rcases pr with ⟨ri,le,ar⟩|⟨ri,le,ar,new⟩
   · unfold wall1RowI qDegree uDegree yDegree at ri
     unfold lossE at le
     rcases disj with cc | ⟨c,p,bb⟩
-    · cases ar
-      case pe hh=> cases hh <;> linarith
-      all_goals linarith
+    · cases ar <;> linarith
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
-      cases ar
-      case pe hh=> cases hh <;> linarith
-      all_goals linarith
+      cases ar <;> linarith
   unfold EvenExtra50 EvenRow50 qDegree uDegree yDegree at new
   unfold wall1RowIII qDegree uDegree yDegree at ri
   unfold lossEven72 qDegree uDegree yDegree at le
   rcases disj with cc | ⟨c,p,bb⟩
-  · cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
+  · cases ar <;> simp only [EvenRow49,EvenRow50,qDegree,uDegree,yDegree] at * <;> linarith
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
-    cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
+    cases ar <;> simp only [EvenRow49,EvenRow50,qDegree,uDegree,yDegree] at * <;> linarith
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

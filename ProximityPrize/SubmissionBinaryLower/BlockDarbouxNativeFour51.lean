@@ -23,24 +23,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Shift51
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S : KerD45Syzygy D} {f : Twin S} {k : Cool f} {v : Link k}
-
 section
-
 end
 section
-
 end
 section
 end
@@ -66,25 +60,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open Jet51
 variable {S : KerD45Syzygy D} {B g : BiPoly K}
-
 def height51 (D:KerD45Data) := cost D < 1048575 ∧
   B6407Prefix.WeightedCap 1048575 (4*1048575+cost D) D.f1 ∧
   B6407Prefix.WeightedCap 1048575 (5*1048575+cost D) D.f0
-
 def residual51 (S : KerD45Syzygy D) (B g : BiPoly K) (J : K[X]) :=
   GoodFactor (algebraMap K (AlgebraicClosure K)) B g (D.gj 2) (D.gj 1)
     (D.gj 0) (delta S) S.R J
-
 structure Route51 (S : KerD45Syzygy D) (B g : BiPoly K) where
   jet : Jet51 D.f1 D.f0 B g
   height : height51 D
@@ -97,10 +85,8 @@ structure Route51 (S : KerD45Syzygy D) (B g : BiPoly K) where
   rel : IsCoprime (loc T) J
   fact : ph S=loc (highPlaneSites S)^3*(J*U)
   res : residual51 S B g J
-
 def Route51.extra (v : Route51 S B g) :=
   loc (low D)*loc (off S)*loc (highPlaneSites S \ v.T)*v.U
-
 theorem Route51.eqH (v : Route51 S B g) :
     loc (highPlaneSites S)=loc v.T*loc (highPlaneSites S \ v.T) := by
   unfold loc
@@ -127,28 +113,21 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open Jet51
 variable {S : KerD45Syzygy D} {B g : BiPoly K}
-
 namespace Route51
 variable (v : Route51 S B g)
-
 def badU := v.T.filter (fun i=>v.U.eval (BinaryIRSProfile.domain i)=0)
 def goodT := v.T \ (tags47 D ∪ v.badU)
 def M := loc v.goodT
 def fee := loc (highPlaneSites S \ v.T)*v.U
-
 theorem feeDeg : v.fee.natDegree=(highPlaneSites S \ v.T).card+v.U.natDegree := by
   rw [fee,natDegree_mul (loc_nonzero _) (right_ne_zero_of_mul v.nz),loc_deg]
-
 theorem many : 2097152≤ v.M.natDegree+(loc (low D)).natDegree+
     (loc (off S)).natDegree+(tags47 D).card+v.fee.natDegree := by
   have bu : loc v.badU∣v.U := by
@@ -164,7 +143,6 @@ theorem many : 2097152≤ v.M.natDegree+(loc (low D)).natDegree+
   have := loc_sum S
   rw [M,goodT,loc_deg,loc_deg,loc_deg,feeDeg,Finset.card_sdiff_of_subset v.sub]
   omega
-
 theorem clean_loc (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.domain i)≠0) :
     IsCoprime g (loc A) := by
   apply IsCoprime.prod_right
@@ -199,7 +177,6 @@ theorem off_dvd (f : Twin S) : loc (off S)∣f.E := by
   have r := (((b.pow 2).weaken (by norm_num : (1:ℤ) ≤ (2:ℕ)*(1:ℤ))).add c) n
   rw [vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
   omega
-
 theorem md : IsCoprime v.M (delta S) := by
   apply IsCoprime.symm
   apply clean_loc
@@ -216,18 +193,15 @@ theorem md : IsCoprime v.M (delta S) := by
     EuclideanDomain.dvd_gcd (dvd_iff_isRoot.mpr dz) (dvd_iff_isRoot.mpr e0)
   have z := dvd_iff_isRoot.mp (dd.trans (Shift51.baseCoeff S 2))
   exact ht (Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,q,z⟩)))
-
 theorem mt : v.M∣loc v.T := by
   rw [M,←pow_one (loc _)]
   apply loc_dvd_pow
   intro i hi
   rw [pow_one]
   exact loc_factor i _ (Finset.mem_sdiff.mp hi).1
-
 theorem mn : v.M∣Ndom := by
   rw [loc_split S,v.eqH]
   exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left v.mt _) _
-
 theorem clean (f : Twin S) : IsCoprime v.M v.extra := by
   apply IsCoprime.symm
   apply clean_loc
@@ -267,9 +241,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
@@ -295,25 +267,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S : KerD45Syzygy D} {B g:BiPoly K}
-
 namespace Route51
 variable (v:Route51 S B g)
 def excess := (highPlaneSites S \ v.T) \ tags47 D
-
 end Route51
-
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -336,21 +302,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S : KerD45Syzygy D} {B g:BiPoly K}
-
 open FifthJet Sections51
-
 theorem nativePlane51 (D:KerD45Data) : Plane51 D.f1 D.f0 := by
   refine ⟨?_,?_,nativeDifferential51 D⟩
   · rw [nativeQuartic51,quartic_derivative]
@@ -365,10 +326,8 @@ theorem nativePlane51 (D:KerD45Data) : Plane51 D.f1 D.f0 := by
     · have eq := D.f0_coeff_odd 1; norm_num at eq; rw [eq,derivative_comp_square]
     · have eq := D.f0_coeff_even 2; norm_num at eq; rw [eq,derivative_comp_square]
     · have eq := D.f0_coeff_odd 2; norm_num at eq; rw [eq,derivative_comp_square]
-
 local notation "φ" => algebraMap K[X] RatK
 local notation "V("y")" => eval₂RingHom φ y
-
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -391,14 +350,12 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D : KerD45Data}
 open B6407Prefix B6407Prefix.Jet49 B6407Prefix.N47
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 namespace Twin.Cool.Link.Root
 local notation "L" => AlgebraicClosure K
 noncomputable section
-
 theorem plainSyzygy51 (S : KerD45Syzygy D) :
     C (delta S)*D.f0+C S.R.derivative*D.f1=(C (delta S)*X+C S.R)*D.f0.derivative:=by
   have x : dXBi (line (delta S) S.R)=C S.R.derivative := by
@@ -411,11 +368,9 @@ theorem plainSyzygy51 (S : KerD45Syzygy D) :
   rw [x,line_derivative,line] at e
   rw [nativeDifferential51]
   linear_combination e
-
 theorem shiftedDiffFour51 (p:BiPoly L) (x y:L) : shiftBi x y p.derivative=(shiftBi x y p).derivative:=by
   simp only [shiftBi,derivative_comp,derivative_add,derivative_C,derivative_X,zero_add,one_mul,
     derivative_map]
-
 theorem nativeTiltFour51 (S : KerD45Syzygy D) (i:I)
     (u:S.isU0 i) (g:Curve L) (gf:g.f=sf D i) (gh:g.h=sh D i)
     (a:g.Core 4) (ha:g.a.eval 0 ≠0) :
@@ -441,7 +396,6 @@ theorem nativeTiltFour51 (S : KerD45Syzygy D) (i:I)
      unfold U ζ sf sh N47.f N47.h
      simp only [map_add,map_mul]
      linear_combination lineeq
-#print axioms nativeTiltFour51
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

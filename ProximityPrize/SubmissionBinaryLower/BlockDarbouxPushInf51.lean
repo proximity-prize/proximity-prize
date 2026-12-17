@@ -13,7 +13,6 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open Polynomial
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
-
 theorem form_eval {R:Type} [Field R] (p:R[X]) (n:ℕ) (u v:R) (vn:v≠0)
     (pn:p.natDegree≤ n):form p n u v=v^n*p.eval (u/v):=by
   rw [eval_eq_sum_range' (by exact Nat.lt_succ_of_le pn),Finset.mul_sum]
@@ -22,7 +21,6 @@ theorem form_eval {R:Type} [Field R] (p:R[X]) (n:ℕ) (u v:R) (vn:v≠0)
   have le:i≤ n:=Nat.le_of_lt_succ (Finset.mem_range.mp hi)
   rw [div_pow,show v^n=v^(n-i)*v^i by rw [←pow_add,Nat.sub_add_cancel le]]
   field_simp
-
 theorem form_one {R:Type} [CommRing R] (p:R[X]) (n:ℕ) (u:R)
     (pn:p.natDegree≤ n):form p n u 1=p.eval u:=by
   rw [eval_eq_sum_range' (Nat.lt_succ_of_le pn)]
@@ -46,16 +44,13 @@ section
 def chart (w t:ℕ) (g:L[X][X]):Option L→ L[X][X]
   | some x=>g.map (shifted x)
   | none=>infinityChart w t g
-
 def uni (t:ℕ) (p:L[X]):Option L→ L[X]
   | some x=>taylor x p
   | none=>reflect t p
-
 def up (w:ℕ) (P Q:I→ L[X]) (x:Option L) (i:I):=uni (w+(Q i).natDegree) (P i) x
 def dn (Q:I→ L[X]) (x:Option L) (i:I):=uni (Q i).natDegree (Q i) x
 def valueG (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) (x:Option L) (i:I):=
    (form (chart w G g x) d (up w P Q x i) (dn Q x i)).rootMultiplicity 0
-
 structure Sheet (w G J d e:ℕ) (g B:L[X][X]) (P Q:I→ L[X]):Prop where
    gd:g.natDegree≤ d
    lead:d*w≤ G
@@ -71,9 +66,7 @@ structure Sheet (w G J d e:ℕ) (g B:L[X][X]) (P Q:I→ L[X]):Prop where
    pd:∀i,(P i).natDegree≤ w+(Q i).natDegree
    fn:∀i,form g d (P i) (Q i)≠0
    sep:∀i j,i≠j→ P i*Q j-Q i*P j≠0
-
 def places (V:Finset L):=insert none (V.image some)
-
 end
 section
 omit [CharP L 2] in
@@ -83,7 +76,6 @@ private theorem flipSum {I:Type*} (s:Finset I) (W:ℕ) (f:I→ L[X]):
   | empty=> simp only [Finset.sum_empty,reflect_zero]
   | @insert a s h ih=>
     rw [Finset.sum_insert h,reflect_add,ih,Finset.sum_insert h]
-
 omit [CharP L 2] in
 private theorem flipPow (p:L[X]) (w n:ℕ) (hp:p.natDegree≤ w):
     reflect (n*w) (p^n)=(reflect w p)^n:=by
@@ -91,9 +83,7 @@ private theorem flipPow (p:L[X]) (w n:ℕ) (hp:p.natDegree≤ w):
   | zero=> simp [reflect_C]
   | succ n ih=>
     rw [Nat.succ_mul,pow_succ,reflect_mul _ _ (natDegree_pow_le_of_le _ hp) hp,ih,pow_succ]
-
 variable {w G d:ℕ} {g:L[X][X]} {p q:L[X]}
-
 omit [CharP L 2] in
 theorem form_deg (cap:WeightedCap w G g) (pd:p.natDegree≤ w+q.natDegree):
     (form g d p q).natDegree≤ G+d*q.natDegree:=by
@@ -133,7 +123,6 @@ theorem form_inf (d:ℕ) (cap:WeightedCap w G g) (pd:p.natDegree≤ w+q.natDegre
        (Nat.add_le_add a (natDegree_pow_le_of_le i pd))
    rw [balance,reflect_mul _ _ z (natDegree_pow_le_of_le _ le_rfl),
        reflect_mul _ _ a (natDegree_pow_le_of_le _ pd),flipPow _ _ _ pd,flipPow _ _ _ le_rfl]
-
 omit [CharP L 2] in
 theorem form_place (d:ℕ) (cap:WeightedCap w G g) (pd:p.natDegree≤ w+q.natDegree) (x:Option L):
     form (chart w G g x) d (uni (w+q.natDegree) p x) (uni q.natDegree q x)=
@@ -141,30 +130,24 @@ theorem form_place (d:ℕ) (cap:WeightedCap w G g) (pd:p.natDegree≤ w+q.natDeg
    cases x with
    | some x=>exact (form_map (shifted x) g d p q).symm
    | none=>exact form_inf d cap pd
-#print axioms form_place
-
 end
 section
-
 omit [CharP L 2] in
 theorem uni_ne {p:L[X]} (pn:p≠0) (t:ℕ) (x:Option L):uni t p x≠0:=by
    cases x
    · exact mt reflect_eq_zero_iff.mp pn
    · exact mt (taylor_eq_zero _ _).mp pn
-
 theorem orderSome {p:L[X]} (pn:p≠0) (t:ℕ) (x:L):
     rootMultiplicity 0 (uni t p (some x))=rootMultiplicity x p:=by
    have e (m:ℕ):m≤ rootMultiplicity 0 (uni t p (some x))↔m≤ rootMultiplicity x p:=by
      rw [le_rootMultiplicity_iff (uni_ne pn _ _),le_rootMultiplicity_iff pn,C_0,sub_zero]
      exact taylor_power_dvd _ _ _
    exact le_antisymm ((e _).mp le_rfl) ((e _).mpr le_rfl)
-
 omit [CharP L 2] in
 theorem splitPlaces (V:Finset L) (f:Option L→ℕ):
     (∑x∈places V,f x)=f none+∑x∈V,f (some x):=by
    rw [places,Finset.sum_insert (by simp),Finset.sum_image
       (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn]
-
 omit [CharP L 2] in
 theorem sumRoot [IsAlgClosed L] (V:Finset L) (p:L[X]) (inc:p.roots.toFinset⊆V):
     (∑x∈V,rootMultiplicity x p)=p.natDegree:=by
@@ -173,20 +156,17 @@ theorem sumRoot [IsAlgClosed L] (V:Finset L) (p:L[X]) (inc:p.roots.toFinset⊆V)
    · rw [Multiset.toFinset_sum_count_eq,(IsAlgClosed.splits p).natDegree_eq_card_roots]
    · intro x _ hx
      exact Multiset.count_eq_zero.mpr (fun hm=>hx (Multiset.mem_toFinset.mpr hm))
-
 theorem sumUni [IsAlgClosed L] (V:Finset L) {p:L[X]} {t:ℕ} (pn:p≠0)
     (pd:p.natDegree≤ t) (inc:p.roots.toFinset⊆V):
     (∑x∈places V,rootMultiplicity 0 (uni t p x))=t:=by
    rw [splitPlaces,uni,reflection_order _ _ pn pd]
    simp_rw [orderSome pn]
    rw [sumRoot V p inc,Nat.sub_add_cancel pd]
-
 theorem boundUni [IsAlgClosed L] (V:Finset L) {p:L[X]} {t:ℕ} (pn:p≠0)
     (pd:p.natDegree≤ t):(∑x∈places V,rootMultiplicity 0 (uni t p x))≤ t:=by
    apply le_trans _ (sumUni (V∪p.roots.toFinset) pn pd Finset.subset_union_right).le
    apply Finset.sum_le_sum_of_subset
    exact Finset.insert_subset_insert _ (Finset.image_mono _ Finset.subset_union_left)
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -209,7 +189,6 @@ theorem coeChart (g:L[X][X]) (w G:ℕ) (x:Option L) (i:ℕ):
    cases x
    · exact infinity_coeff _ _ _ _
    · rw [chart,coeff_map];rfl
-
 omit [CharP L 2] in
 theorem chart_ne {g:L[X][X]} (gn:g≠0) (w G:ℕ) (x:Option L):
     chart w G g x≠0∧(chart w G g x).natDegree=g.natDegree:=by
@@ -223,7 +202,6 @@ omit [CharP L 2] in
 theorem reflectedUnit {p:L[X]} (pn:p≠0):(reflect p.natDegree p).eval 0≠0:=by
    rw [←coeff_zero_eq_eval_zero,coeff_reflect,revAt_le (Nat.zero_le _),Nat.sub_zero,coeff_natDegree]
    exact leadingCoeff_ne_zero.mpr pn
-
 namespace Sheet
 variable {w G J d e:ℕ} {g B:L[X][X]} {P Q:I→ L[X]}
 variable (h:Sheet w G J d e g B P Q)
@@ -249,7 +227,6 @@ theorem local_prim (x:Option L):
         rw [coeff_map,coeChart,uni,coe_evalRingHom,coeff_zero,show t-j*w=(p.coeff j).natDegree by omega] at a
         exact reflectedUnit n a
       exact h.reach.imp cap cap
-
 omit [CharP L 2] in
 theorem local_pair (x:Option L) (i:I):
     (up w P Q x i).eval 0≠0∨(dn Q x i).eval 0≠0:=by
@@ -258,9 +235,7 @@ theorem local_pair (x:Option L) (i:I):
    | some x=>
      rw [up,dn,uni,uni,taylor_eval,taylor_eval,zero_add]
      exact h.pq i x
-#print axioms local_prim
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -283,7 +258,6 @@ theorem cross_deg (pd:p.natDegree≤ w+q.natDegree) (rd:r.natDegree≤ w+s.natDe
    have a:=natDegree_mul_le (p:=p) (q:=s)
    have b:=natDegree_mul_le (p:=q) (q:=r)
    exact (natDegree_sub_le _ _).trans (max_le (by omega) (by omega))
-
 omit [CharP L 2] in
 theorem cross_place (pd:p.natDegree≤ w+q.natDegree) (rd:r.natDegree≤ w+s.natDegree) (x:Option L):
     uni (w+q.natDegree) p x*uni s.natDegree s x-uni q.natDegree q x*uni (w+s.natDegree) r x=
@@ -294,7 +268,6 @@ theorem cross_place (pd:p.natDegree≤ w+q.natDegree) (rd:r.natDegree≤ w+s.nat
       rw [uni,uni,uni,uni,uni,reflect_sub,reflect_mul _ _ pd le_rfl]
       rw [show w+q.natDegree+s.natDegree=q.natDegree+(w+s.natDegree) by omega,
           reflect_mul _ _ le_rfl rd]
-
 namespace Sheet
 variable {w G J d e:ℕ} {g B:L[X][X]} {P Q:I→ L[X]}
 variable (h:Sheet w G J d e g B P Q)
@@ -303,18 +276,15 @@ omit [CharP L 2] in
 theorem cap_w {p:L[X][X]} (a:WeightedCap w G p):wdegBi w p≤ G:=by
    unfold wdegBi
    exact Finset.sup_le fun i hi=>a i (mem_support_iff.mp hi)
-
 include h
 omit [CharP L 2] in
 theorem lower:d*w≤ G:=h.lead
-
 omit [CharP L 2] in
 theorem balance:G*e+J*d=(e*G+d*J-d*e*w)+w*(d*e):=by
    have a:=Nat.mul_le_mul_right e h.lower
    rw [show d*w*e=d*e*w by ring,mul_comm G e] at a
    rw [show w*(d*e)=d*e*w by ring,Nat.sub_add_cancel (by omega)]
    ring
-
 omit [CharP L 2] in
 theorem res_deg:(resultant g B d e).natDegree≤ e*G+d*J-d*e*w:=
    natDegree_resultant_le_wdegBi _ _ _ _ _ g B (cap_w h.gc) (cap_w h.bc) h.gd h.bd
@@ -324,9 +294,7 @@ theorem res_place (x:Option L):resultant (chart w G g x) (chart w J B x) d e=
    cases x with
    | some x=>rw [chart,chart,resultant_map_map];rfl
    | none=>exact infinity_resultant _ _ _ _ _ _ _ _ h.gc h.bc h.res_deg h.balance
-#print axioms res_place
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -342,7 +310,6 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-
 namespace Sheet
 variable {w G J d e:ℕ} {g B:L[X][X]} {P Q:I→ L[X]}
 variable (h:Sheet w G J d e g B P Q)
@@ -353,13 +320,11 @@ theorem sum_resultant (V:Finset L):
      ≤ e*G+d*J-d*e*w:=by
    simp_rw [h.res_place]
    exact boundUni V h.rn h.res_deg
-
 theorem sum_value (V:Finset L) (i:I)
     (inc:(form g d (P i) (Q i)).roots.toFinset⊆V):
     (∑x∈places V,valueG w G d g P Q x i)=G+d*(Q i).natDegree:=by
    simp_rw [valueG,up,dn,form_place d h.gc (h.pd i)]
    exact sumUni V (h.fn i) (form_deg h.gc (h.pd i)) inc
-
 theorem sum_pair (V:Finset L) {i j:I} (n:i≠j):
    (∑x∈places V,(up w P Q x i*dn Q x j-dn Q x i*up w P Q x j).rootMultiplicity 0)
       ≤ w+(Q i).natDegree+(Q j).natDegree:=by
@@ -370,10 +335,7 @@ theorem pair_ne (x:Option L) {i j:I} (n:i≠j):
    up w P Q x i*dn Q x j-dn Q x i*up w P Q x j≠0:=by
    rw [up,dn,dn,up,cross_place (h.pd i) (h.pd j)]
    exact uni_ne (h.sep i j n) _ _
-#print axioms sum_value
-#print axioms sum_pair
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -392,16 +354,13 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type}
-
 def Corrections (g B:L[X][X]) (d e:ℕ) (P Q:I→ L[X]) (a k:I→ℕ):Prop:=
   ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→B'.coeff e=B.coeff e) ∧
     ∀j:I,(P i*Q j-Q i*P j).eval 0=0 →
       X^(2*a j+k j)∣form B' e (P j) (Q j)
-
 def kernel (P Q:I→ L[X]) (M:I→ℕ) (i j:I):ℝ:=
   if P i*Q j-Q i*P j=0 then (min (M i) (M j):ℕ)
   else (min (min (M i) (M j)) ((P i*Q j-Q i*P j).rootMultiplicity 0):ℕ)
-
 structure Inputs (g B:L[X][X]) (d e:ℕ) (P Q:I→ L[X]) (a k M:I→ℕ):Prop where
   gd:g.natDegree≤ d
   gn:g≠0
@@ -431,19 +390,15 @@ local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
 def capM (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) (k:Option L→ I→ℕ) (x:Option L) (i:I):=
    2*valueG w G d g P Q x i+k x i
-
 def depth (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) (k:Option L→ I→ℕ) (x:Option L):=
    kernel (up w P Q x) (dn Q x) (capM w G d g P Q k x)
-
 def covers (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) [Fintype I]
     (k:Option L→ I→ℕ) (x:Option L) (b:ℝ):Prop:=
    Cover (depth w G d g P Q k x) (fun i=>(k x i:ℝ)) b
-
 def fixes (w G J d e:ℕ) (g B:L[X][X]) (P Q:I→ L[X])
     (k:Option L→ I→ℕ) (x:Option L):Prop:=
    Corrections (chart w G g x) (chart w J B x) d e (up w P Q x) (dn Q x)
        (valueG w G d g P Q x) (k x)
-
 namespace Sheet
 variable {w G J d e:ℕ} {g B:L[X][X]} {P Q:I→ L[X]}
 variable (h:Sheet w G J d e g B P Q)
@@ -467,9 +422,7 @@ theorem inputs (x:Option L) (c:fixes w G J d e g B P Q k x):
    intro i
    rw [up,dn,form_place d h.gc (h.pd i)]
    exact uni_ne (h.fn i) _ _
-#print axioms inputs
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -487,14 +440,11 @@ variable {L:Type} [Field L] [CharP L 2] {I:Type}
 local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E
 local notation "V("p")" => eval₂RingHom φ p
-
 def ratio2 (P Q:L[X]):=
   hasseDeriv 2 P*Q^2 -
   hasseDeriv 1 P*hasseDeriv 1 Q*Q +
   P*(hasseDeriv 1 Q)^2 - P*hasseDeriv 2 Q*Q
-
 variable {dL:Hasse (FractionRing L[X])}
-
 theorem ratio2_eq (N:Native (F:=L) dL) (P Q:L[X]) (qn:Q≠0):
     φ (ratio2 P Q)=(φ Q)^3*dL.d2 (φ P/φ Q):=by
   let y:=φ P/φ Q
@@ -509,7 +459,6 @@ theorem ratio2_eq (N:Native (F:=L) dL) (P Q:L[X]) (qn:Q≠0):
   simp only [map_mul,map_pow,←N.map1,←N.map2,a,b]
   rw [←e]
   ring
-
 theorem ratio2_bound (P Q:L[X]) (nz:ratio2 P Q≠0):
     (ratio2 P Q).natDegree+2≤ P.natDegree+2*Q.natDegree:=by
   let D:=P.natDegree+2*Q.natDegree
@@ -548,21 +497,18 @@ theorem ratio2_bound (P Q:L[X]) (nz:ratio2 P Q≠0):
         ((natDegree_sub_le _ _).trans (max_le p q)) r)) s)
   unfold D at *
   omega
-
 theorem formFrac (f:L[X][X]) (p q:L[X]) {n:ℕ} (qn:q≠0) (fd:f.natDegree≤ n):
     φ (form f n p q)=(φ q)^n*V(φ p/φ q) f:=by
   have n0:φ q≠0:=IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero qn)
   rw [form_map,form_eval _ _ _ _ n0 (natDegree_map_le.trans fd),eval_map]
   rfl
-
 namespace Sheet
 variable {w G J d e H:ℕ} {g B h:L[X][X]} {P Q:I→ L[X]}
     (v:Sheet w G J d e g B P Q) (N:Native (F:=L) dL)
     (hd:h.natDegree≤4)
     (eq:∀i,let y:=(algebraMap L[X] (FractionRing L[X])) (P i)/(algebraMap L[X] (FractionRing L[X])) (Q i);
             eval₂RingHom (algebraMap L[X] (FractionRing L[X])) y B=(eval₂RingHom (algebraMap L[X] (FractionRing L[X])) y g)^2*(eval₂RingHom (algebraMap L[X] (FractionRing L[X])) y h)^3*dL.d2 y)
-
 include v N hd eq in
 theorem cleared (i:I):
     form B e (P i) (Q i)*Q i^(2*d+15)=
@@ -571,7 +517,6 @@ theorem cleared (i:I):
   simp only [map_mul,map_pow,formFrac _ _ _ (v.qn i) v.gd,formFrac _ _ _ (v.qn i) v.bd,
     formFrac _ _ _ (v.qn i) hd,ratio2_eq N _ _ (v.qn i),eq i]
   ring
-
 include v N hd eq in
 theorem excess (i:I) (hc:WeightedCap w H h)
     (bj:2*G+3*H+w≤ J+2)
@@ -594,7 +539,6 @@ theorem excess (i:I) (hc:WeightedCap w H h)
   have f2:=ratio2_bound _ _ (right_ne_zero_of_mul nz')
   have f3:=v.pd i
   omega
-
 include v N hd eq in
 theorem infFix {k:Option L→ I→ℕ} (hc:WeightedCap w H h)
     (bj:2*G+3*H+w≤ J+2) (kn:∀i,k none i=0):
@@ -615,7 +559,6 @@ theorem infFix {k:Option L→ I→ℕ} (hc:WeightedCap w H h)
     reflection_order _ _ bn (form_deg v.bc (v.pd j))]
   have de:=v.excess N hd eq j hc bj bn
   omega
-#print axioms infFix
 end Sheet
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

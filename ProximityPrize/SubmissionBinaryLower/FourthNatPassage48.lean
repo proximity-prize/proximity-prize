@@ -18,15 +18,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -43,7 +39,6 @@ open B6430StrongFourthGates.Motion48 (exceptional)
 open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
-
 theorem nascent {z:K} (d:NativeAt g z (P z) (Az z)):
     nativeExceptional d.D=B6430StrongFourthGates.Motion48.exceptional g:=by
   let B:=Finset.univ.filter fun i:I=>g.k i=2
@@ -59,7 +54,6 @@ theorem nascent {z:K} (d:NativeAt g z (P z) (Az z)):
   unfold B6407H16Total.exceptionalCount B6430StrongFourthGates.Motion48.exceptional
   change B.card-_=_
   omega
-
 theorem joint_positions {z:K} (d:NativeAt g z (P z) (Az z)) (t:K[X]):
     Tloss47 d.D t=(sites g (normalize t)).card:=by
   unfold Tloss47 sites
@@ -71,18 +65,13 @@ theorem joint_positions {z:K} (d:NativeAt g z (P z) (Az z)) (t:K[X]):
   intro _
   change t.IsRoot _↔(normalize t).IsRoot _
   rw [Polynomial.dvd_iff_isRoot.symm,Polynomial.dvd_iff_isRoot.symm,dvd_normalize_iff]
-
 def mass (g:Model u₀ u₁ q) (Az:K→ Finset I) (y:K):=
   ((Az y).filter fun i=>g.k i=0).card
-
 theorem mass_eq {y:K} (d:NativeAt g y (P y) (Az y)):d.D.a0=mass g Az y:=by
   unfold KerD45Data.a0 mass
   rw [d.fitSet,d.orders]
-
 theorem mass_low {y:K} (Az:K→ Finset I):mass g Az y≤ count g.k 0:=by
   exact Finset.card_le_card fun i hi=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
-
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

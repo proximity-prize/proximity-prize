@@ -5,19 +5,16 @@ set_option maxHeartbeats 2800000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-
 namespace Curve.Sect
 variable {g:Curve L} {B:ℕ}
 variable (s t:g.Sect B) {j:ℕ} (jp:0< j)
     (same:Exact (s.P+t.P) j) (hs:0< s.m j) (ht:0< t.m j)
 include jp same hs ht
-
 theorem active:
     (s.M j=a g B+4*j∧s.M j=b g B+2*j) ∨
     (s.M j< a g B+4*j∧s.M j< b g B+2*j∧s.M j=s.e+3*j+1∧s.M j=s.d+j+1):=by
@@ -38,7 +35,6 @@ theorem active:
       ite_eq_right jp.ne'
     right;omega
   left;omega
-
 theorem fork:s.m j+t.m j≤ s.m (j-1):=by
   have H:=s.same t j same.low
   have ss:=s.step j;have tt:=t.step j;have low:=s.step (j-1)
@@ -50,7 +46,6 @@ theorem fork:s.m j+t.m j≤ s.m (j-1):=by
     have ta:=t.active s jp sw ht hs
     have le:=s.ce (j-1);have ds:=s.cd (j+1);have dt:=t.cd (j+1)
     omega
-
 theorem two (u:g.Sect B) (su:Exact (s.P+u.P) j) (tu:Exact (t.P+u.P) j)
     (hu:0< u.m j):False:=by
   have h:(s.P+t.P)+(s.P+u.P)=t.P+u.P:=by
@@ -65,8 +60,6 @@ theorem two (u:g.Sect B) (su:Exact (s.P+u.P) j) (tu:Exact (t.P+u.P) j)
       (s.fsquare u su hs hu av bv)
     change s.M j+j≤ s.e+4*j at r
     omega
-
 end Curve.Sect
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end

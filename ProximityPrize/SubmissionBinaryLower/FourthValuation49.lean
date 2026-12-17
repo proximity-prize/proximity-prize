@@ -7,28 +7,21 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial
-
 abbrev Ext (L:Type) [Field L]:=AlgebraicClosure (FractionRing L[X])
-
 def emb (L:Type) [Field L]:L[X] →+* Ext L:=
   (algebraMap (FractionRing L[X]) (Ext L)).comp (algebraMap L[X] (FractionRing L[X]))
-
 structure Measure (L:Type) [Field L] where
   val:Ext L→ℝ
   prod: ∀ {u v:Ext L},u≠0→v≠0→val (u*v)=val u+val v
   add: ∀ {u v:Ext L} {s:ℝ},(u=0∨s≤val u)→(v=0∨s≤val v) →
     (u+v=0∨s≤val (u+v))
   pol: ∀ {p:L[X]},p≠0→val (emb L p)=(p.rootMultiplicity 0:ℝ)
-
 private theorem emb_inj (L:Type) [Field L]:Function.Injective (emb L):=
   (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
     (IsFractionRing.injective L[X] (FractionRing L[X]))
-
 private theorem valuation_of_X (L:Type) [Field L]:
     ∃ B:ValuationSubring (Ext L),B.valuation (emb L X) < 1 ∧
       ∀ p:L[X],B.valuation (emb L p)≤1:=by
@@ -45,11 +38,9 @@ private theorem valuation_of_X (L:Type) [Field L]:
   obtain ⟨B,hA,hB⟩:=I.image_subset_nonunits_valuationSubring (Ideal.span_singleton_ne_top hn)
   refine ⟨B,(B.mem_nonunits_iff).mp (hB ⟨f X,Ideal.subset_span (by simp),rfl⟩), ?_⟩
   exact fun p=> (B.valuation_le_one_iff _).mpr (hA ⟨p,rfl⟩)
-
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
-
 private theorem valuation_of_poly (h:v (emb L X) < 1)
     (bd: ∀ p:L[X],v (emb L p)≤1) (p:L[X]) (hp:p≠0):
     v (emb L p)=v (emb L X)^p.rootMultiplicity 0:=by
@@ -74,14 +65,11 @@ private theorem valuation_of_poly (h:v (emb L X) < 1)
       _=v (emb L (X^(p.rootMultiplicity 0)*q)):=congrArg (fun p=> v (emb L p)) e
       _=_:=by rw [map_mul,map_pow,map_mul,map_pow,hq,mul_one]
 end
-
 private def Represents {Γ:Type*} [LinearOrderedCommGroupWithZero Γ] (g u:Γ) (r:ℝ):Prop:=
   ∃ (m:ℕ) (z:ℤ),0 < m∧u^m=g^z∧r*m=z
-
 section
 variable {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable {g u v:Γ} {r s:ℝ}
-
 private theorem Represents.compare (hg:0 < g) (ht:g < 1)
     (hu:Represents g u r) (hv:Represents g v s) (h:u≤v):s≤r:=by
   obtain ⟨m,z,hm,hu,hr⟩:=hu
@@ -95,7 +83,6 @@ private theorem Represents.compare (hg:0 < g) (ht:g < 1)
   apply le_of_mul_le_mul_right _ (show (0:ℝ) < m*(n:ℝ) by positivity)
   rw [← hs, ← hr] at hz
   linarith
-
 private theorem Represents.product (hg:0 < g)
     (hu:Represents g u r) (hv:Represents g v s):Represents g (u*v) (r+s):=by
   obtain ⟨m,z,hm,hu,hr⟩:=hu
@@ -107,11 +94,9 @@ private theorem Represents.product (hg:0 < g)
     rw [← hr, ← hs]
     ring
 end
-
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
-
 private theorem valuation_fraction (h:v (emb L X) < 1)
     (bd: ∀ p:L[X],v (emb L p)≤1) (u:Ext L) (hu:u≠0):
     ∃ r:ℝ,Represents (v (emb L X)) (v u) r:=by
@@ -133,7 +118,6 @@ private theorem valuation_fraction (h:v (emb L X) < 1)
   intro hx
   exact X_ne_zero (emb_inj L (hx.trans (map_zero _).symm))
 end
-
 theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
   classical
   obtain ⟨B,h,bd⟩:=valuation_of_X L
@@ -184,7 +168,5 @@ theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
     · rw [pow_one,zpow_natCast]
       exact valuation_of_poly v h bd p hp
     · simp
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
-

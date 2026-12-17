@@ -4,16 +4,13 @@ import Mathlib.Tactic.IntervalCases
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
 set_option autoImplicit false
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem rowBase (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (g0 : 0≤ g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
@@ -45,14 +42,12 @@ theorem rowBase (p : Rows) (bs : 0≤ b ∧ b≤ i)
   subst G j
   clear hj par rel hl
   grind (splits := 35) -ring
-
 end
 section
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 set_option maxHeartbeats 6500000 in
 theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
     (g0 : 0  ≤  g) (gg : g=G) (yy : y=j)
@@ -90,7 +85,6 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
       have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
       rw [c] at lead
       omega
-
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a  ≤  4*d+3*y+i := by clear * - fac hh; omega
   have dd : -2*i  ≤  2*d := by clear * - fee ha hi hy; omega
@@ -106,7 +100,6 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
       clear * - ll ft hz hy; omega
     · clear * - z hp ha hi hy; omega
   have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by clear * - hp; omega
-
   have he : i  ≤  e ∧ e  ≤  1 := by have := p.site; omega
   have P : 0  ≤  117*k-130*Z+36*a+52*d-18*(a%2)+390*i-18*b+13*v := by
     by_contra! bad
@@ -244,14 +237,12 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
       clear * - small lo q extra hi ha bs kd
       by_cases aa : a=0 <;> by_cases it : i=0 <;> omega
   linarith only [P]
-
 end
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (g0 : 0≤ g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
@@ -260,7 +251,6 @@ theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
     0 ≤ k-2*Z+a+2*d-a%2+6*i-2*b+4*zd+2*v := by
-
   subst G j
   have hm := p.plane
   have hu := p.plane_upper
@@ -289,7 +279,6 @@ theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
       have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
       rw [c] at lead
       omega
-
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
   have dd : -2*i ≤ 2*d := by clear * - fee ha hi hy; omega
@@ -305,7 +294,6 @@ theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
       clear * - ll ft hz hy; omega
     · clear * - z hp ha hi hy; omega
   have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by clear * - hp; omega
-
   have weak : 0≤4*zd+2*v := by
     have hz := p.denominator
     clear * - gd g0 hz
@@ -366,7 +354,6 @@ theorem shortBound41 (p : Rows) (bs : 0≤ b ∧ b≤ i)
   · rw [eq] at lower
     clear * - lower hi hy ha fee fac kk ke bs weak
     omega
-
 theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (g0 : 0≤ g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
@@ -375,7 +362,6 @@ theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2≤ k)
     (ke : k%2=0) (v : ℤ) (prod : (R+T)%2=0) (gd : g-zd-(g-zd)%2 ≤ v) :
     0 ≤ 8*k-12*Z+3*a+6*d+o-2*(a%2)+31*i-4*b+8*zd+4*v := by
-
   have sharp := shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny ke v prod gd
   subst G j
   have hm := p.plane
@@ -405,7 +391,6 @@ theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
       have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
       rw [c] at lead
       omega
-
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
   have dd : -2*i ≤ 2*d := by clear * - fee ha hi hy; omega
@@ -421,7 +406,6 @@ theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
       clear * - ll ft hz hy; omega
     · clear * - z hp ha hi hy; omega
   have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by clear * - hp; omega
-
   have weak : 0≤4*zd+2*v := by
     have hz := p.denominator
     clear * - gd g0 hz
@@ -480,7 +464,6 @@ theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
   · rw [eq] at lower
     clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm
     omega
-
 set_option maxHeartbeats 6500000 in
 theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
@@ -519,7 +502,6 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
       have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
       rw [c] at lead
       omega
-
   have fac : a+h=4*d+3*y := by clear * - hf ho; omega
   have fee : a  ≤  4*d+3*y+i := by clear * - fac hh; omega
   have dd : -2*i  ≤  2*d := by clear * - fee ha hi hy; omega
@@ -535,7 +517,6 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
       clear * - ll ft hz hy; omega
     · clear * - z hp ha hi hy; omega
   have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by clear * - hp; omega
-
   have weak : 0 ≤ 4*zd+2*v := by
     have hz := p.denominator
     clear * - gd g0 hz
@@ -594,14 +575,12 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
   · rw [eq] at lower
     clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm rel
     omega
-
 end
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem rowLog (p : Rows) (bs : 0≤ b ∧ b≤ i)
     (g0 : 0≤ g) (gg : g=G) (yy : y=j)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
@@ -662,14 +641,12 @@ theorem rowLog (p : Rows) (bs : 0≤ b ∧ b≤ i)
     have low : m ≤ k+2*i := by omega
     have eq : m=k+2*i := by omega
     omega
-
 end
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 theorem rowNonzero (p : Rows) (bs : 0≤ b ∧ b≤ i) (g0 : 0≤ g) (G0 : 0≤ G)
     (at_node : e=1 → y=(if 0< g then 1 else 0) ∧ j=(if 0< G then 1 else 0))
     (par : l%2=j) (z0 : 0≤ Z) (boost : b=1 → a=0 → m+1≤ k+2*i)
@@ -698,7 +675,6 @@ theorem rowNonzero (p : Rows) (bs : 0≤ b ∧ b≤ i) (g0 : 0≤ g) (G0 : 0≤ 
   have zz := p.second_companion
   clear p
   grind (splits := 35) (liaSteps := 50000) -ring
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end

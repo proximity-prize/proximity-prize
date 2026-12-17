@@ -20,25 +20,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
-
 namespace S47
-
 def sc (p:K[X][X]) (a:K[X]) (d:ℕ):K[X][X]:=C (a^(d-p.natDegree))*p.scaleRoots a
-
 theorem hsc (D:KerD45Data) (a:K[X]):sc D.f1 a 4=D.f1.scaleRoots a:=by
   simp [sc,D.f1_natDegree_eq]
-
 theorem unique (p q:K[X][X]) (a:K[X]) (n:a≠0) (d:ℕ) (k:p.natDegree≤ d)
     (e:∀b:K[X],q.eval (a*b)=a^d*p.eval b):sc p a d=q:=by
   apply eq_of_infinite_eval_eq
@@ -47,7 +40,6 @@ theorem unique (p q:K[X][X]) (a:K[X]) (n:a≠0) (d:ℕ) (k:p.natDegree≤ d)
   rintro _ ⟨b,rfl⟩
   change (sc p a d).eval (a*b)=q.eval (a*b)
   rw [e,sc,eval_mul,eval_C,scaleRoots_eval_mul,←mul_assoc,←pow_add,Nat.sub_add_cancel k]
-
 theorem scaled (D:KerD45Data) (a b:K[X]):
     resultant (taylor b (sc D.f0 a 5)) (taylor b (sc D.f1 a 4)) 5 4 =
       a^20*resultant D.f0 D.f1 5 4:=by
@@ -70,12 +62,9 @@ theorem scaled (D:KerD45Data) (a b:K[X]):
   have z:a^(k*4)*a^(D.f0.natDegree*4)=a^20:=by rw [←pow_add];congr 1;omega
   rw [←z]
   ring
-
 end S47
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -96,24 +85,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
-
 namespace Fibre47
-
 def val (D:KerD45Data) (i:I) (b:K):Prop:=
   (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).eval b=0 ∧
   (D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).eval b=0
-
 theorem few {z:K} {B:K[X]} {A:Finset I} (d:NativeAt g z B A) (i:I):
     ∃R:Finset K,R.card≤5∧∀b:K,val d.D i b→b∈R:=by
   let e:=evalRingHom (BinaryIRSProfile.domain i)
@@ -124,11 +107,9 @@ theorem few {z:K} {B:K[X]} {A:Finset I} (d:NativeAt g z B A) (i:I):
   · exact ⟨(d.D.f1.map e).roots.toFinset,(Multiset.toFinset_card_le _).trans
       ((card_roots' _).trans ((natDegree_map_le).trans (d.D.f1_natDegree_eq.le.trans (by decide)))),
       fun b h=>Multiset.mem_toFinset.mpr ((mem_roots hn).mpr h.2)⟩
-
 theorem evalbi (F:BiPoly K) (B:K[X]) (a:K):
     (F.eval B).eval a=(F.map (evalRingHom a)).eval (B.eval a):=
     (Polynomial.eval_map_apply (f:=evalRingHom a) (p:=F) B).symm
-
 theorem receiver (D:KerD45Data) (i:I) (hk:1≤ D.k i):val D i (D.y i):=by
   let a:=BinaryIRSProfile.domain i
   let b:=D.y i
@@ -144,7 +125,6 @@ theorem receiver (D:KerD45Data) (i:I) (hk:1≤ D.k i):val D i (D.y i):=by
     rw [←e,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero,evalbi,eval_C] at t
     exact t
   exact ⟨eq _ (D.local_biMult_f0_f1 i).1,eq _ (D.local_biMult_f0_f1 i).2⟩
-
 theorem characterize (D:KerD45Data) (i:I) (b:K):
     val D i b ↔ ∀B:K[X],B.eval (BinaryIRSProfile.domain i)=b →
       (liftC D B 1).eval (BinaryIRSProfile.domain i)=0:=by
@@ -160,7 +140,6 @@ theorem characterize (D:KerD45Data) (i:I) (b:K):
     rw [cOne,eval_add,evalbi,t,e,zero_add,eval_mul,evalbi,t,derivative_add,derivative_C,
       derivative_sub,derivative_X,derivative_C,sub_zero,zero_add,eval_one,one_mul] at w
     exact ⟨e,w⟩
-
 theorem witness {z:K} {B:K[X]} {A:Finset I} (d:NativeAt g z B A) (i:I) (T:Finset K) (sz:6≤ T.card):
     ∃R:K[X],(liftC d.D R 1).eval (BinaryIRSProfile.domain i)≠0:=by
   by_contra! h
@@ -168,12 +147,9 @@ theorem witness {z:K} {B:K[X]} {A:Finset I} (d:NativeAt g z B A) (i:I) (T:Finset
   have t:T⊆R:=fun b _=> l b ((characterize _ _ _).mpr (fun B _=>h B))
   have:=Finset.card_le_card t
   omega
-
 end Fibre47
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -194,19 +170,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace Fibre47
-
 theorem homog47 {D:KerD45Data} {i:I} {b:K} (r:val D i b)
     (B Q:K[X]) (e:B.eval (BinaryIRSProfile.domain i)=b*Q.eval (BinaryIRSProfile.domain i)):
     (liftC D B Q).eval (BinaryIRSProfile.domain i)=0:=by
@@ -224,9 +196,7 @@ theorem homog47 {D:KerD45Data} {i:I} {b:K} (r:val D i b)
   change (liftC D B Q).eval a=0
   rw [liftC,eval_add,eval_mul,eval_mul,f,h,t,s]
   ring
-
 end Fibre47
-
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 theorem tilt {y:K} (hy:y∈u.V) (B T:K[X]):
@@ -242,7 +212,6 @@ theorem tilt {y:K} (hy:y∈u.V) (B T:K[X]):
   rw [mul_left_comm _ (p.con w u.z B 1),E,mul_left_comm _ (p.con w u.z _ _),show
     u.denom u.z=p.r u.z*v.t from rfl,F]
   ring
-
 open Fibre47
 theorem transfer (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I)
     (hk:1≤ g.k i) (yn:(u.denom y).eval (BinaryIRSProfile.domain i)≠0)
@@ -258,7 +227,6 @@ theorem transfer (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I)
   apply (characterize _ _ _).mpr
   intro B eb
   have e:=congrArg (fun r:K[X]=>r.eval a) (u.tilt hy B T)
-
   have eh:(p.con w y (p.r y*v.t*B+v.u u.z y) (u.denom u.z)).eval a=0:=by
     rw [x.cform p y yh]
     apply homog47 (receiver d.D i kt)
@@ -268,10 +236,8 @@ theorem transfer (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I)
      x.cform p y yh,x.cform p u.z u.hz.mem] at e
   exact (mul_eq_zero.mp e).resolve_right (mul_ne_zero (pow_ne_zero 6 (mul_ne_zero zn yn)) tn)
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -292,16 +258,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
@@ -317,7 +280,6 @@ private theorem two_units (hq:q=1∨q=2) {y r:K} (ne:y≠r)
   have e:(y^q-r^q)*B=0:=by linear_combination s-t
   have b:=(mul_eq_zero.mp e).resolve_left n
   simpa [b] using s
-
 open Fibre47
 theorem rigid (x:Pin f w g P Az) (hq:q=1∨q=2)
     {U:Finset K} (sub:U⊆u.V) (large:6≤ U.card)
@@ -369,10 +331,8 @@ end
 section
 def det47 (a b:K):=
   w.P a*u.denom b+w.P b*u.denom a+v.u a b
-
 def tag47 (a:K):RatK:=
   (algebraMap K[X] RatK) (u.numer a)/(algebraMap K[X] RatK) (u.denom a)
-
 theorem detspec (a b:K):
     u.numer a*u.denom b+u.numer b*u.denom a=u.denom u.z*u.det47 a b:=by
   let c:=fun r:K=>C (r^q)
@@ -380,7 +340,6 @@ theorem detspec (a b:K):
       ((p.r₀+c u.z*p.r₁)*v.t*w.P b+(c u.z+c b)*v.V)*((p.r₀+c a*p.r₁)*v.t)=
       (p.r₀+c u.z*p.r₁)*v.t*(w.P a*((p.r₀+c b*p.r₁)*v.t)+w.P b*((p.r₀+c a*p.r₁)*v.t)+(c a+c b)*v.V)
   linear_combination (p.r₀*c u.z+p.r₁*c a*c b)*v.V*v.t*CharTwo.two_eq_zero (R:=K[X])
-
 theorem tags {a b:K} (ha:a∈u.V) (hb:b∈u.V):
     u.tag47 a=u.tag47 b↔u.numer a*u.denom b=u.numer b*u.denom a:=by
   let i:=algebraMap K[X] RatK
@@ -389,17 +348,14 @@ theorem tags {a b:K} (ha:a∈u.V) (hb:b∈u.V):
   rw [div_eq_div_iff ((map_ne_zero_iff i inj).mpr (u.dn ha)) ((map_ne_zero_iff i inj).mpr (u.dn hb)),
     ←map_mul,←map_mul]
   exact inj.eq_iff
-
 theorem detne {a b:K} (ha:a∈u.V) (hb:b∈u.V) (e:u.tag47 a≠u.tag47 b):u.det47 a b≠0:=by
   intro eq
   have t:=u.detspec a b
   rw [eq,mul_zero] at t
   exact e ((u.tags ha hb).mpr ((eq_neg_of_add_eq_zero_left t).trans (CharTwo.neg_eq _)))
-
 theorem height47 {a:K} (ha:a∈u.V):
     (u.denom a).natDegree=(p.r u.z).natDegree+v.t.natDegree:=by
   rw [denom,natDegree_mul (u.good a ha).rn v.tn,u.same a ha]
-
 end
 end LinearJet.Pencil.Reduced.Equiv
 end
@@ -424,16 +380,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace S47
 theorem hval (D:KerD45Data) {a:K[X]} (n:a≠0) (b:K[X]):
@@ -443,7 +396,6 @@ theorem hval (D:KerD45Data) {a:K[X]} (n:a≠0) (b:K[X]):
     simp [L,liftH]
     <;> ring
   rw [unique _ L a n 4 D.f1_natDegree_eq.le (fun x=>by rw [e,←hOne];unfold liftH;ring),e]
-
 theorem fval (D:KerD45Data) {a:K[X]} (n:a≠0) (b:K[X]):
     (sc D.f0 a 5).eval b=liftF D b a:=by
   let L:K[X][X]:=C (Mi D 0*a^5)+C (Mi D 1*a^3)*X^2+C (Mi D 2*a)*X^4+
@@ -453,7 +405,6 @@ theorem fval (D:KerD45Data) {a:K[X]} (n:a≠0) (b:K[X]):
     <;> ring
   rw [unique _ L a n 5 D.f0_natDegree_le (fun x=>by rw [e,←fOne];unfold liftF;ring),e]
 end S47
-
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 theorem homshift {y:K} (hy:y∈u.V) (B:K[X]):
@@ -470,7 +421,6 @@ theorem homshift {y:K} (hy:y∈u.V) (B:K[X]):
   apply mul_left_cancel₀ n
   change j.h u.z*a^5*(j.h u.z*a*_)=j.h u.z*a^5*(j.h y*c*_)
   linear_combination E
-
 theorem hshift {y:K} (hy:y∈u.V) (B:K[X]):
     p.form y (B+v.u u.z y) (u.denom u.z)=p.form u.z B (u.denom y):=by
   let a:=u.denom y
@@ -480,13 +430,11 @@ theorem hshift {y:K} (hy:y∈u.V) (B:K[X]):
     show p.form y (a*(B+v.u u.z y)) (a*u.denom u.z)=a^4*p.form y (B+v.u u.z y) (u.denom u.z)
       by unfold LinearJet.Pencil.form;ring,←mul_pow] at E
   exact mul_left_cancel₀ (pow_ne_zero 4 (u.dn hy)) E
-
 theorem hbridge (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (B:K[X]):
     j.h u.z*liftH (x.d y (u.good y hy).mem).D (B+v.u u.z y) (u.denom u.z)=
       j.h y*liftH (x.d u.z u.hz.mem).D B (u.denom y):=by
   rw [←x.hform p,←x.hform p,u.hshift hy]
   ring
-
 def error47 (a b c:K[X]):K[X][X]:=
   X*C (a.derivative*c)-C (a*b.derivative*c)-C (a*c.derivative)*(X+C b)
 theorem fbridge (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (B:K[X]):
@@ -500,10 +448,8 @@ theorem fbridge (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (B:K[X]):
   linear_combination E-u.denom y*((B.derivative+(v.u u.z y).derivative)*u.denom u.z+
     (B+v.u u.z y)*(u.denom u.z).derivative)*u.hbridge x hy B
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -524,21 +470,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 open S47
-
 private theorem errd (a b c:K[X]):(error47 a b c).natDegree≤1:=by
   apply (natDegree_sub_le _ _).trans
   apply max_le
@@ -547,7 +489,6 @@ private theorem errd (a b c:K[X]):(error47 a b c).natDegree≤1:=by
   · apply natDegree_mul_le.trans
     rw [natDegree_C,zero_add]
     exact (natDegree_add_le _ _).trans (by simp)
-
 theorem resmove (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
     (j.h u.z)^9*(p.r u.z)^20*(x.d y (u.good y hy).mem).D.ResY =
       (j.h y)^9*(p.r y)^20*(x.d u.z u.hz.mem).D.ResY:=by
@@ -597,12 +538,9 @@ theorem resmove (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
   change T^4*v.t^20*(J^9*p.r u.z^20*d.ResY)=T^4*v.t^20*(I₁^9*p.r y^20*e.ResY)
   unfold a c denom at R
   linear_combination R
-
 end LinearJet.Pencil.Reduced.Equiv
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
@@ -623,29 +561,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 2150000
 namespace Family47
 open Matrix
 variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-
 noncomputable section
 namespace LinearJet
 variable {f} (j:f.LinearJet)
-
 namespace Pencil
 variable {j} (p:j.Pencil)
-
 open Twin
 namespace Reduced
 variable {p} (v:p.Reduced)
-
 namespace Equiv
 variable {v} {w:f.Rich} (u:v.Equiv w)
-
 section
 structure Agree (w:f.Rich) (z:K) {D:KerD45Data} (σ:KerD45Syzygy D):Prop where
   a:f.a z=D.gj 2
@@ -653,10 +584,8 @@ structure Agree (w:f.Rich) (z:K) {D:KerD45Data} (σ:KerD45Syzygy D):Prop where
   c:f.c z=D.gj 0
   m1:w.M1 z=Mi D 1
   m2:w.M2 z=Mi D 2
-
 def net (p:j.Pencil) (w:f.Rich) (z:K):=
   j.A*w.M1 z+f.H*p.g*(p.r z)^2*w.M2 z
-
 theorem cramer (p:j.Pencil) {z:K} (hz:z∈S) {σ:KerD45Syzygy D} (ok:Agree w z σ):
     delta σ*net p w z=j.h z*(p.r z)^2*p.q0*σ.R:=by
   let m:=j.h z*σ.R
@@ -674,7 +603,6 @@ theorem cramer (p:j.Pencil) {z:K} (hz:z∈S) {σ:KerD45Syzygy D} (ok:Agree w z �
   rw [id,ea,eb,net,ok.m1,ok.m2]
   unfold delta Mi
   ring
-
 theorem dcore (v:p.Reduced) (z y:K):
     j.A*v.t^2*(f.H*j.h y*p.r z*p.ofs z y).derivative+
     f.H*p.g*(v.pc z y*j.A).derivative=p.q0*v.pc z y:=by
@@ -686,7 +614,6 @@ theorem dcore (v:p.Reduced) (z y:K):
   rw [mul_assoc j.A (v.t^2),←d,q0]
   simp only [derivative_mul]
   linear_combination j.A*f.H*p.g*(v.pc z y).derivative*CharTwo.two_eq_zero (R:=K[X])
-
 theorem motion {y:K} (hy:y∈u.V):
     j.h u.z^2*p.r u.z^4*v.t^2*net p w y+
     p.xh u.z*p.xh y*p.r y^2*v.t^2*net p w u.z+
@@ -698,7 +625,6 @@ theorem motion {y:K} (hy:y∈u.V):
   unfold net xh
   linear_combination j.A*v.t^2*b+f.H*p.g*p.r u.z^2*p.r y^2*a-
     j.h u.z^2*p.r u.z^2*p.r y^2*dcore v u.z y
-
 theorem move_plane {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ):
     delta σ₀*(p.r u.z*v.t*σ.R+delta σ*v.u u.z y)=delta σ*p.r y*v.t*σ₀.R:=by
@@ -719,13 +645,11 @@ end
 section
 theorem form_scale (p:j.Pencil) (y:K) (b c d:K[X]):
     p.form y (d*b) (d*c)=d^4*p.form y b c:=by unfold form;ring
-
 theorem form_ph (p:j.Pencil) {σ:KerD45Syzygy D} {y:K} (hy:y∈S) (b:Agree w y σ):
     ph σ=j.h y*p.form y σ.R (delta σ):=by
   rw [ph,polyF,←b.a,←b.b,←b.c,j.ea _ hy,p.br _ hy,
     show f.c y=j.h y*j.Pz y from j.ec y hy,form]
   ring
-
 theorem move_ph {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ):
     (delta σ₀*p.r u.z*v.t)^4*ph σ=
@@ -739,7 +663,6 @@ theorem move_ph {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀
       form_scale,form_scale] at v0
   rw [form_ph p (u.good y hy).mem b]
   linear_combination j.h y*v0
-
 theorem ph_op (σ:KerD45Syzygy D) (κ:K[X]) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative):
     op (D.gj 2) κ (Ndom*ph σ)=delta σ^2*OpSite σ κ:=by
   have e:Ndom*ph σ=σ.R^4*(D.gj 2*Ndom)+
@@ -751,30 +674,24 @@ theorem ph_op (σ:KerD45Syzygy D) (κ:K[X]) (mh:hasseDeriv 2 Ndom=κ*Ndom.deriva
   rw [e,op_add,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
       op_mul_flat _ _ _ _ (derivative_square _) dh,op_aM _ _ _ mh,mul_zero,zero_add]
   rfl
-
 end
 section
 theorem op_power (t A κ M:K[X]):op (t^4*A) κ M=t^8*op A κ M:=by
   unfold op
   simp only [hasse2_mul,derivative_mul,derivative_fourth,hasse2_fourth]
   ring
-
 end
 section
 theorem g_dvd (v:p.Reduced):v.t^2∣p.g:=by
   apply (show IsCoprime (v.t^2) (v.V^2) from v.cop.pow).dvd_of_dvd_mul_right
   exact ⟨j.P,v.tp.symm⟩
-
 end
 section
-
 structure Head (p:j.Pencil) (z:K) (k:ℕ):Prop where
   mid:f.H.natDegree+p.g.natDegree+2*(p.r z).natDegree≤ j.A.natDegree+2*wY+2*k+1
   low:(j.Pz z).natDegree≤ j.A.natDegree+4*wY+2*k+1
-
 end
 section
-
 end
 end Equiv
 end Reduced

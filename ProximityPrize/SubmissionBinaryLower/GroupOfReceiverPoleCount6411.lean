@@ -20,18 +20,15 @@ set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1500000
 set_option linter.unusedSimpArgs false
-
 private theorem fourth_add (a b:K):(a+b)^4=a^4+b^4:=by
   rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,
     ← pow_mul, ← pow_mul]
-
 private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4567426)
     (ha:a.natDegree≤373126) (hb:b.natDegree≤373126):(C l*c*a*b).natDegree≤5313678:=by
   have t:=natDegree_mul_le (p:=C l*c*a) (q:=b)
   have u:=natDegree_mul_le (p:=C l*c) (q:=a)
   have v:=natDegree_C_mul_le l c
   omega
-
 private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
     (degA:A.natDegree≤4567426) (degB:B.natDegree≤4567426) (degC:C₀.natDegree≤4567426)
     (dega:a.natDegree≤373126) (degb:b.natDegree≤373126) (degc:c.natDegree≤373126)
@@ -62,7 +59,6 @@ private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
     Q bad (fun _=> 3) van
   have exactCount:T.card*3≤ Q.natDegree:=by simpa using h
   omega
-
 private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5616000):
     (D.gj 0).natDegree≤4567426∧(D.gj 2).natDegree≤373126:=by
   have c:=D.natDegree_gj_le 0
@@ -70,7 +66,6 @@ private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5616000):
   change (D.gj 0).natDegree≤ D.W_F+1-1048575 at c
   change (D.gj 2).natDegree≤ D.W_F+1-5242875 at a
   omega
-
 private theorem high_count {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
     (T.filter fun i=> 2≤ k i).card=(T.filter fun i=> k i=2).card+(T.filter fun i=> 3≤ k i).card:=by
   rw [←Finset.card_union_of_disjoint (s:=T.filter fun i=> k i=2)
@@ -84,14 +79,11 @@ private theorem high_count {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
     have a:=(Finset.mem_filter.mp x).2
     have b:=(Finset.mem_filter.mp y).2
     omega
-
 private theorem local_cube {D:KerD45Data} (mid:D.gj 1=0) (i:I) (hi:2≤ D.k i):
     (X-C (BinaryIRSProfile.domain i))^3 ∣ D.gj 0+D.gj 2*C ((D.y i)^4):=by
   have h:=native_receiver_power D mid i
   rw [add_comm,←map_pow] at h
   exact (pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans h
-
-/-- Three evaluations of a zero-middle native family share one affine pencil after raising the seed to the fourth power. -/
 theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z₀ z₁ z₂:K} {P₀ P₁ P₂:K[X]} {A₀ A₁ A₂:Finset I}
     (d₀:NativeAt f z₀ P₀ A₀) (d₁:NativeAt f z₁ P₁ A₁) (d₂:NativeAt f z₂ P₂ A₂)
@@ -106,7 +98,7 @@ theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
     unfold T KerD45Data.n2 KerD45Data.n3
     exact high_count Finset.univ d₀.D.k
   have plane:=(native_representative_beta_gates d₀ low geom).2
-  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<473270 at plane
+  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<475595 at plane
   have part:=d₀.D.n_sum_eq_N
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have lo:=d₀.D.hWF_lo
@@ -129,8 +121,6 @@ theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
   rw [d₀.received,d₁.received,d₂.received]
   simp only [fourth_add,mul_pow]
   ring
-
-#print axioms zero_middle_seed_secant6411
 end
 section
 open B6407ExteriorNative B6407ExteriorHasse B6407HasseEliminant B6407Table4Common.KerD45Data
@@ -140,16 +130,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
-
 private theorem cube_flat (a κ J:K[X]):
     L κ (a^3*J)=a*op a κ J:=by
   unfold L op
   rw [show a^3=a^2*a by ring]
   simp only [hasse2_mul,hasse2_square,derivative_mul,derivative_square,zero_mul,zero_add]
   ring
-
-/-- The Hasse equation of the native unshifted quartic gives a true rational interpolation of
-    the full positive-order received word. Its numerator fourth power is determined by the spatial derivative. -/
 theorem zero_middle_unshifted_receiver6411 (D:KerD45Data) (mid:D.gj 1=0)
     (κ:K[X]) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
     (kill:op (D.gj 2) κ (Ndom*D.gj 0)=0): ∃ B:K[X],
@@ -196,8 +182,6 @@ theorem zero_middle_unshifted_receiver6411 (D:KerD45Data) (mid:D.gj 1=0)
     change 4*B.natDegree≤3*a.natDegree+Ndom.natDegree+c.natDegree
     change Q.natDegree≤3*a.natDegree+(Ndom*c).natDegree at qd
     omega
-
-#print axioms zero_middle_unshifted_receiver6411
 end
 section
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -208,15 +192,12 @@ local notation "jK" => algebraMap K L
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 9000
-
 open B6407ExteriorNative B6407ExteriorHasse B6407HasseEliminant
 open ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
-
 private lemma q_injective (q:ℕ) (hq:q=1∨q=2):Function.Injective (fun z:K=> z^q):=by
   rcases hq with rfl|rfl
   · intro z w h;simpa using h
   · exact frobenius_inj K 2
-
 private theorem countHigh {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
     (T.filter fun i=> 2≤ k i).card=(T.filter fun i=> k i=2).card+(T.filter fun i=> 3≤ k i).card:=by
   rw [←Finset.card_union_of_disjoint (s:=T.filter fun i=> k i=2)
@@ -230,8 +211,6 @@ private theorem countHigh {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
     have a:=(Finset.mem_filter.mp x).2
     have b:=(Finset.mem_filter.mp y).2
     omega
-
-/-- Construct the actual rational receiver simultaneously for any retained seed of this factor. -/
 theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z z₀:K} {p p₀:K[X]} {A A₀:Finset I} (d₀:NativeAt f z₀ p₀ A₀)
     (low:LowRepresentative d₀) (geom:B6407SmallGateOrdinary.Geometry f)
@@ -247,7 +226,7 @@ theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     unfold KerD45Data.n2 KerD45Data.n3
     exact countHigh _ _
   have plane:=(native_representative_beta_gates d₀ low geom).2
-  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<473270 at plane
+  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<475595 at plane
   have part:=d₀.D.n_sum_eq_N
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have wf:d.D.W_F=d₀.D.W_F:=d.weight.trans d₀.weight.symm
@@ -262,8 +241,6 @@ theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   have der:Ndom.derivative≠0:=by rw [md];exact C_ne_zero.mpr μn
   have eq:k=κ:=mul_right_cancel₀ der (mh.symm.trans krel)
   exact zero_middle_unshifted_receiver6411 d.D m k (by rw [eq];exact kd) mh kill
-
-/-- One reduced spatial denominator for all retained seeds, with its cube dividing each nonexceptional leading form. -/
 theorem native_receiver_pencil_third6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     (hq:q=1∨q=2) (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
     (native: ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁:K} (h₀:z₀∈S) (h₁:z₁∈S)
@@ -363,9 +340,6 @@ theorem native_receiver_pencil_third6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u�
   refine ⟨recv,d,u,v,E,dn',boundSq.trans (bound z (Finset.mem_univ z)),exc,?_,?_,sq⟩
   · intro label;exact (make label).choose_spec.2.1
   · intro label;exact rep label (Finset.mem_univ _)
-
-#print axioms receiver_at_seed
-#print axioms native_receiver_pencil_third6411
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
@@ -377,8 +351,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 7000
 variable {F T:Type*} [Field F] [Field T]
-
-/-- A common X-divisor observed on enough labels persists at every label, including exceptional labels. -/
 theorem divisor_interpolate (ι:F →+* T) (A:F[X][X]) (g:T[X]) (s:Finset F)
     (short: ∀ n:ℕ,(A.coeff n).natDegree< s.card)
     (good: ∀ z∈s,g ∣ (A.map (evalRingHom z)).map ι) (t:F):
@@ -397,8 +369,6 @@ theorem divisor_interpolate (ι:F →+* T) (A:F[X][X]) (g:T[X]) (s:Finset F)
   apply Finset.dvd_sum
   intro z hz
   exact dvd_mul_of_dvd_right (good z hz) _
-
-/-- A cubical divisor excludes two copies from the degree available to the logarithmic denominator. -/
 theorem cubic_den_log_budget [CharP F 2] [CharP T 2] (ι:F →+* T) (a:F[X])
     (an:a≠0) (d:T[X]) (cube:d^3∣a.map ι):
     2*d.natDegree+(B6407ScaledShearPullback.denominator a).natDegree≤ a.natDegree:=by
@@ -423,9 +393,6 @@ theorem cubic_den_log_budget [CharP F 2] [CharP T 2] (ι:F →+* T) (a:F[X])
   have gs:=congrArg natDegree dg
   rw [natDegree_mul gn τn] at gs
   omega
-
-#print axioms divisor_interpolate
-#print axioms cubic_den_log_budget
 end ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
 end
 section
@@ -441,9 +408,6 @@ local notation "jK" => algebraMap K L
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 7000
-
-/-- The common divisor persists through all exceptional and unseen labels. Each native logarithmic
-degree and the fixed rational receiver denominator spend against the same leading degree. -/
 theorem native_receiver_global6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     (hq:q=1∨q=2) (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
     (native: ∀ z∈S,NativeAt f z (P z) (Az z)) {z₀ z₁:K} (h₀:z₀∈S) (h₁:z₁∈S)
@@ -481,8 +445,6 @@ theorem native_receiver_global6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁
   apply cubic_den_log_budget jK (nt.D.gj 2) nt.D.g2_ne_zero
   rw [nt.leading_specialization]
   exact allDiv t
-
-#print axioms native_receiver_global6411
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
@@ -495,13 +457,9 @@ set_option maxRecDepth 6000
 variable {K:Type*} [CommRing K]
 local notation "B" => K[X][X]
 local notation (priority := high) "Y" => (Polynomial.X : B)
-
-/-- Maximum ordinate degree of each spatial coefficient in coordinates centered at a fixed root. -/
 def JetCap (p:B) (n:ℕ):Prop:= ∀ (i j:ℕ),n+4*i< j→(p.coeff j).coeff i=0
-
 theorem jet_add {p q:B} {n:ℕ} (hp:JetCap p n) (hq:JetCap q n):JetCap (p+q) n:=by
   intro i j e;simp only [coeff_add,hp i j e,hq i j e,zero_add]
-
 theorem jet_mul {p q:B} {m n:ℕ} (hp:JetCap p m) (hq:JetCap q n):JetCap (p*q) (m+n):=by
   intro i j e
   rw [coeff_mul,finsetSum_coeff]
@@ -515,7 +473,6 @@ theorem jet_mul {p q:B} {m n:ℕ} (hp:JetCap p m) (hq:JetCap q n):JetCap (p*q) (
   by_cases h:m+4*xy.1< ab.1
   · rw [hp _ _ h,zero_mul]
   · rw [hq _ _ (by omega),mul_zero]
-
 theorem jet_pow {p:B} {n:ℕ} (hp:JetCap p n) (k:ℕ):JetCap (p^k) (k*n):=by
   induction k with
   | zero=>
@@ -524,30 +481,22 @@ theorem jet_pow {p:B} {n:ℕ} (hp:JetCap p n) (k:ℕ):JetCap (p^k) (k*n):=by
     have e:(1:B).coeff j=0:=coeff_eq_zero_of_natDegree_lt (by simpa using Nat.pos_of_ne_zero pos)
     rw [pow_zero,e,coeff_zero]
   | succ k ih=> rw [pow_succ,Nat.succ_mul];exact jet_mul ih hp
-
 theorem jet_mono {p:B} {m n:ℕ} (hp:JetCap p m) (h:m≤ n):JetCap p n:=by
   intro i j e;exact hp _ _ (by omega)
-
 theorem jet_constant (p:K[X]):JetCap (C p) 0:=by
   intro i j h
   have e:j≠0:=by omega
   simp [coeff_C,e]
-
 theorem jet_Y:JetCap (Y:B) 1:=by
   intro i j h
   have e:j≠1:=by omega
   simp [coeff_X,Ne.symm e]
-
-/-- A degree drop in just the constant spatial layer bounds all higher Taylor layers. -/
 theorem jet_band (p:B) (m:ℕ) (upper:p.natDegree≤ m+4)
     (first: ∀ j,m < j→(p.coeff j).coeff 0=0):JetCap p m:=by
   intro i j e
   by_cases z:i=0
   · subst i;exact first j (by omega)
   · rw [coeff_eq_zero_of_natDegree_lt (upper.trans_lt (by omega)),coeff_zero]
-
-/-- The native linear shear produces this homogeneous resolved block. Both algebraic order
-and the ordinate cap are explicit, independent of the number of exterior points. -/
 theorem jet_scored_block (A B₁ lin:B) (c:K[X]) (J s d e k:ℕ)
     (free:JetCap A 4) (slope:JetCap B₁ 0) (shear:JetCap lin 1)
     (edge:e=d - J) (grade:d≤ J+s) (kr:k+e≤ s) (kn:k+e≤ d):
@@ -557,9 +506,6 @@ theorem jet_scored_block (A B₁ lin:B) (c:K[X]) (J s d e k:ℕ)
   apply jet_mono h
   simp only [zero_add,Nat.mul_one,Nat.mul_zero,add_zero]
   omega
-
-/-- Generic exterior slope and free forms, specialized at the centre, and their homogeneous shear.
-All bounds are on actual coefficients of arbitrary spatial degree. -/
 theorem native_jet_inputs (A B₁:B) (den dd:K[X])
     (Amax:A.natDegree≤5) (Bmax:B₁.natDegree≤4) (den0:den.coeff 0=0)
     (A0: ∀ j,4< j→(A.coeff j).coeff 0=0) (B0: ∀ j,0< j→(B₁.coeff j).coeff 0=0):
@@ -573,9 +519,6 @@ theorem native_jet_inputs (A B₁:B) (den dd:K[X])
     rw [coeff_C_mul,mul_coeff_zero,den0,zero_mul]
   · have h:=jet_mul (jet_mul (jet_constant dd) jet_Y) capB
     simpa using h
-
-#print axioms jet_scored_block
-#print axioms native_jet_inputs
 end
 section
 open B6402SeedCoordinates B6401ResLineOrd B6407HomogeneousShear B6407GradedShear B6402QuotientSpace
@@ -583,13 +526,11 @@ set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 9000
 local notation (priority := high) "X" => Polynomial.X
-
 theorem jet_sum {K ι:Type*} [CommRing K] (s:Finset ι) (p:ι→ K[X][X]) (n:ℕ)
     (h:∀ a∈s,JetCap (p a) n):JetCap (∑ a∈s,p a) n:=by
   intro i j b
   rw [finsetSum_coeff,finsetSum_coeff]
   exact Finset.sum_eq_zero (fun a ha=> h a ha i j b)
-
 private theorem padded_mul {R:Type*} [CommRing R] (F G H:R[X]) (n m:ℕ)
     (hn:G.natDegree≤ n) (hm:H.natDegree≤ m) (hf:F.natDegree≤1):
     resultant F (G*H) 1 (n+m)=resultant F G 1 n*resultant F H 1 m:=by
@@ -604,7 +545,6 @@ private theorem padded_mul {R:Type*} [CommRing R] (F G H:R[X]) (n m:ℕ)
   rw [mr,resultant_add_right_deg _ _ _ _ _ (by rfl:H.natDegree≤ h)]
   simp only [←nr,←mr,pow_add]
   ring
-
 private theorem padded_pow {R:Type*} [CommRing R] (F H:R[X]) (n:ℕ)
     (hH:H.natDegree≤1) (hf:F.natDegree≤1):
     resultant F (H^n) 1 n=(resultant F H 1 1)^n:=by
@@ -613,7 +553,6 @@ private theorem padded_pow {R:Type*} [CommRing R] (F H:R[X]) (n:ℕ)
   | succ n ih=>
     rw [pow_succ,padded_mul F (H^n) H n 1 ((natDegree_pow_le_of_le n hH).trans (by simp)) hH hf,
       ih,pow_succ]
-
 private theorem diagonal_coeff {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ) (h:Homogeneous d G):
     G.coeff k=C ((G.coeff k).coeff (d-k))*X^(d-k):=by
   rw [C_mul_X_pow_eq_monomial]
@@ -622,24 +561,19 @@ private theorem diagonal_coeff {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ) (h:H
   by_cases e:j=d-k
   · subst j;simp
   · rw [coeff_monomial,Finsupp.single_apply,if_neg (Ne.symm e),h _ _ (by omega)]
-
 private theorem diagonal_vanish {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ)
     (h:Homogeneous d G) (dk:d< k):G.coeff k=0:=by
   apply Polynomial.ext
   intro j
   rw [h _ _ (by omega),coeff_zero]
-
 private theorem mapped_homogeneous {R B:Type*} [CommRing R] [CommRing B] (φ:R→+*B)
     (G:R[X][X]) (d:ℕ) (h:Homogeneous d G):Homogeneous d (G.map (Polynomial.mapRingHom φ)):=by
   intro k j e
   simp only [coeff_map,Polynomial.coe_mapRingHom,h k j e,map_zero]
-
 private theorem res_mapped_shear {K:Type*} [CommRing K] [CharP K 2] (F:K[X][X][X])
     (a b:K[X]):resultant F (nativeLinear a b) 1 1=C a*F.coeff 0+C b*X*F.coeff 1:=by
   rw [resultant_deg1_char2]
   simp [Finset.sum_range_succ,nativeLinear,coeff_mul_X,add_comm]
-
-/-- Evaluate any one grade of the actual shear basis in the chart around a fixed spatial centre. -/
 theorem resolved_graded_jets6411 {K:Type*} [CommRing K] [CharP K 2]
     (F G:K[X][X][X]) (a b:K[X]) (J s d e:ℕ)
     (linear:F.natDegree≤1) (gdeg:G.natDegree≤ s-e) (graded:Homogeneous (d-e) G)
@@ -671,14 +605,10 @@ theorem resolved_graded_jets6411 {K:Type*} [CommRing K] [CharP K 2]
     convert ej using 1 <;> ring
   · rw [diagonal_vanish G _ _ graded (by omega),zero_mul,zero_mul,mul_zero]
     intro i j _;simp
-
 private theorem mapped_line {R B:Type*} [CommRing R] [CommRing B] (φ:R→+*B) (a b:R):
     (nativeLinear a b).map (Polynomial.mapRingHom φ)=nativeLinear (φ a) (φ b):=by
   simp only [nativeLinear,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
     Polynomial.coe_mapRingHom]
-
-/-- The same bound for the entire graded source after an arbitrary spatial coordinate
-homomorphism (in particular after Taylor expansion at a constant algebraic root). -/
 theorem native_graded_jet_cap6411 {K F:Type*} [CommRing K] [CharP K 2] [Field F] [CharP F 2]
     (φ:F[X][X]→+*K[X]) (f:K[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0< w)
     (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→ F)
@@ -711,9 +641,6 @@ theorem native_graded_jet_cap6411 {K F:Type*} [CommRing K] [CharP K 2] [Field F]
     rw [Finset.sum_comm]
   rw [addRes]
   exact jet_sum _ _ _ (fun d _=> term d)
-
-#print axioms native_graded_jet_cap6411
-#print axioms resolved_graded_jets6411
 end
 end ProximityPrize.SubmissionBinaryLower.ReceiverExteriorJets6411
 end
@@ -724,9 +651,6 @@ local notation (priority := high) "X" => Polynomial.X
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 7000
-
-/-- Spatial divisibility at enough distinct labels over F descends to the polynomial family itself,
-with the seed an indeterminate over L. -/
 theorem generic_divisor_interpolate6411 {F L:Type*} [Field F] [Field L]
     (ι:F→+*L) (A:F[X][X]) (g:L[X]) (s:Finset F)
     (short: ∀ i:ℕ,(A.coeff i).natDegree< s.card)
@@ -749,9 +673,6 @@ theorem generic_divisor_interpolate6411 {F L:Type*} [Field F] [Field L]
   apply Finset.dvd_sum
   intro z hz
   exact dvd_mul_of_dvd_right (_root_.map_dvd (Polynomial.mapRingHom (C:L→+*L[X])) (good z hz)) _
-
-/-- An odd unreduced multiplicity of a polynomial family forces every logarithmic denominator
-satisfying the derivative relation to vanish at that spatial point. -/
 theorem log_relation_at_odd6411 {R:Type*} [CommRing R] [IsDomain R] [CharP R 2]
     (a d r:R[X]) (x:R) (m:ℕ) (odd:m%2=1)
     (ar:a=(X-C x)^m*r) (rx:r.eval x≠0)
@@ -774,9 +695,6 @@ theorem log_relation_at_odd6411 {R:Type*} [CommRing R] [IsDomain R] [CharP R 2]
   have e:=congrArg (Polynomial.eval x) short
   simp only [eval_mul,eval_add,tz,zero_mul,add_zero,mul_zero] at e
   exact (mul_eq_zero.mp e).resolve_right rx
-
-#print axioms generic_divisor_interpolate6411
-#print axioms log_relation_at_odd6411
 end ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
 end
 section
@@ -792,9 +710,6 @@ local notation (priority := high) "X" => Polynomial.X
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 7000
-
-/-- At a fixed cubic divisor of the slope leading form, the native syzygy makes both free
-coefficients above degree one vanish modulo the square after clearing its spatial denominator. -/
 theorem free_quartic_square_cost (D:KerD45Data) (S:KerD45Syzygy D) (mid:D.gj 1=0)
     (d:L[X]) (multi:d^3 ∣ (D.gj 2).map jK):
     ∀ j:ℕ,2≤ j→d^2∣(S.p.comp (X^2)).map jK*(D.f0.coeff j).map jK:=by
@@ -828,24 +743,18 @@ theorem free_quartic_square_cost (D:KerD45Data) (S:KerD45Syzygy D) (mid:D.gj 1=0
   · have hc:D.f0.coeff 5=(D.Bj 2).comp (X^2):=D.f0_coeff_odd 2
     rw [hc,←gj_derivative,←derivative_map]
     exact dvd_mul_of_dvd_right ad _
-
-#print axioms free_quartic_square_cost
 end
 section
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 7000
 variable {L:Type*} [Field L] [CharP L 2]
-
 private theorem ordPower (x:L) (p:L[X]) (pn:p≠0) (k:ℕ):
     (p^k).rootMultiplicity x=k*(p.rootMultiplicity x):=by
   induction k with
   | zero=> simp
   | succ k ih=>
     rw [pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero k pn) pn),ih,Nat.succ_mul]
-
-/-- Every odd exterior pole with nonvanishing slope constant is a pole of the shared receiver.
-The exact order of the unreduced receiver numerator is also determined. -/
 theorem receiver_odd_exterior_pole (a c N b d u:L[X]) (μ x:L) (hn:μ≠0)
     (an:a≠0) (dn:d≠0) (hx:N.eval x≠0) (cx:c.eval x≠0)
     (odd:a.rootMultiplicity x%2=1)
@@ -876,8 +785,6 @@ theorem receiver_odd_exterior_pole (a c N b d u:L[X]) (μ x:L) (hn:μ≠0)
     rw [rootMultiplicity_eq_zero none] at count
     omega
   · omega
-
-#print axioms receiver_odd_exterior_pole
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

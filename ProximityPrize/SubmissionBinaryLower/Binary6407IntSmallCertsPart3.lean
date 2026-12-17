@@ -1,34 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407IntSmallCertsPart2
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407IntSmallCertsPart2
-import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407IntSmallCertsPart2
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import Mathlib.Tactic
-
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-
-/-!
-# Pure-`Int` Kernel-`decide` Verifiers for Tables 1, 2, 3, and 3-2B (`B6407IntSmallCerts`)
-
-Every checker in this module uses ONLY exact `Int`/`Nat` arithmetic (ZERO `ℚ`, ZERO `Nat.gcd`)
-so that all 2,088 certificates across Tables 1, 2, 3, and 3-2B verify instantaneously via kernel
-`decide` (zero `native_decide`, standard axioms only!).
-
-Soundness theorems bridge directly to:
-- `B6407SharpQuotient.vquotLbQ d m s c` (via `B6407SharpQuotient.vquotNum`/`vquotDen` and `B6407SharpQuotient.vquotLbQ_ge_secant`),
-- `rankDiffQ d m s k` (with proved global convexity `rankKerD_convex` handling ALL unbounded `k : ℕ`!),
-- `checkCapWitness` (already proved sound in `B6407IntFarkas`).
--/
-
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntSmallCerts
-
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
-
-/-- Exact closed form of `t3Vrf0Ord` whenever `k ≥ dStarEff + 3` and `dg` is even (and `dStarEff` even for mode 3):
-`t3Vrf0Ord mode dg dStarEff k rr = 2 * dg * k + dStarEff * rr - dStarEff * dg`! -/
 lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
     (hdg_pos:0 < dg) (hds_pos:0 < dStarEff)
     (hdg_even:2*(dg/2)=dg) (hds_even:mode=3→2*(dStarEff/2)=dStarEff)
@@ -137,8 +116,6 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
     split_ifs
     · rw [hvk_std];exact Nat.max_eq_left (hvp_le rr)
     · exact hvk_std
-
-/-- Table 3 certificate (`mode ∈ {0: std, 1: vpln, 2: h11, 3: 2A}`). -/
 structure T3Cert where
   d2:ℕ
   dg:ℕ
@@ -168,8 +145,6 @@ structure T3Cert where
   δDen:ℕ
   cap:CapWitness
   deriving Repr
-
-/-- Check one corner `(c, cg) = (cNum / cDen, cgNum / cgDen)` of a Table 3 certificate in pure `Int`! -/
 def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
   let dh2:ℤ:=(c.d2 - c.dg:ℕ)
   let dh1:ℤ:=(c.d1 - c.dg:ℕ)
@@ -177,7 +152,6 @@ def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
   let hasH11:Bool:=(c.mode == 2)
   let dStarEff:ℤ:=if c.mode == 3 then ((c.dStar - 1:ℕ):ℤ) else (c.dStar:ℤ)
   let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
-  -- Express everything over common denominator `D_lin = N * cDen * cgDen`:
   let cZ:ℤ:=(cNum:ℤ)*(cgDen:ℤ)
   let cgZ:ℤ:=(cgNum:ℤ)*(cDen:ℤ)
   let uZ:ℤ:=(cDen:ℤ)*(cgDen:ℤ)
@@ -200,18 +174,13 @@ def checkT3Corner (c:T3Cert) (cNum cDen cgNum cgDen:ℕ):Bool:=
     c.unNum*(N:ℤ)*uZ+linNum < 0
   else
     let vN:ℤ:=B6407SharpQuotient.vquotNum 2 c.m c.s (cNum:ℤ) (cDen:ℤ)
-    -- B6407SharpQuotient.vquotLbQ = vN / (N * mDen * 8 * wY * cDen^2)
-    -- Put both over D = N * mDen * 8 * wY * cDen^2 * cgDen:
     let scale:ℤ:=8*(wY:ℤ)*(cDen:ℤ)
     let objNum:ℤ:=(c.unNum*(N:ℤ)*uZ+linNum*mDen)*scale - (c.vx:ℤ)*vN*(cgDen:ℤ)
     let D:ℤ:=(N:ℤ)*mDen*scale*uZ
     objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-
-/-- Tail-recursive pure-`ℕ` universal boolean quantifier over `0 .. n-1` (zero `List` allocation). -/
 def allNat:ℕ→(ℕ→Bool)→Bool
   | 0,_=> true
   | n+1,p=> p n && allNat n p
-
 lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
     allNat n p=true ↔ ∀ i < n,p i=true:=by
   induction n with
@@ -225,11 +194,8 @@ lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
       · exact hn
     · intro h
       exact ⟨h n (Nat.lt_succ_self n),fun i hi=> h i (Nat.lt_succ_of_lt hi)⟩
-
-/-- Pure-`ℕ` version of `rankDiffNum` using `rankKerDFast`. -/
 def rkDiffNat (d m s k:ℕ):ℕ:=
   if m == 0 then 0 else rankKerDFast m s - rankKerDFast (m - k) (s - d)
-
 lemma rkDiffNat_cast (d m s k:ℕ):
     (rkDiffNat d m s k:ℤ)=rankDiffNum d m s k:=by
   unfold rkDiffNat rankDiffNum
@@ -241,13 +207,11 @@ lemma rkDiffNat_cast (d m s k:ℕ):
       rw [rankKerDFast_eq,rankKerDFast_eq]
       exact (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
     exact Nat.cast_sub hle
-
 lemma nat_sub_cast_eq_max_zero (a b:ℕ):
     ((a - b:ℕ):ℤ)=max (0:ℤ) ((a:ℤ) - (b:ℤ)):=by
   by_cases h:b≤a
   · rw [Nat.cast_sub h,max_eq_right (by omega)]
   · rw [Nat.sub_eq_zero_of_le (by omega),Nat.cast_zero,max_eq_left (by omega)]
-
 lemma h1U_ge_h1 (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
     ua - (vg*rr+vh1*(2*k - 1 - rr)+vh2*(2*k - 2 - rr)) ≤
       ua - max (min vg vh1*(2*k - 1)) (min vg (vh1+vh2)*(2*k - 2)):=by
@@ -285,7 +249,6 @@ lemma h1U_ge_h1 (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
       vg*rr+vh1*(2*k - 1 - rr)+vh2*(2*k - 2 - rr):=
     max_le (h1.trans (Nat.le_add_right _ _)) h2
   exact Nat.sub_le_sub_left hmax ua
-
 def checkT3Cert (c:T3Cert):Bool:=
   if c.cLoDen == 0 || c.cHiDen == 0 || c.dg == 0 || c.dg > c.d1 || c.dg > c.d2 then false
   else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ) < (c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
@@ -340,10 +303,8 @@ def checkT3Cert (c:T3Cert):Bool:=
                 else t3Vrf0Ord c.mode c.dg dStarEff k rr
               Nat.ble (c.vx*rkN+h1*mDenNat) (unNat+(baseSub+c.vrf0*rf0)*mDenNat)
             else false
-    -- Exact 4 corners of `(c, cg)`: at `cLo` and `cHi`, `cg_min = dg` and `cg_max = max(dg, c - capCg + 2/wY)`!
     let capCg:ℕ:=max (2+dh2) (1+dh1)
     let cgHiPair (cNum cDen:ℕ):ℕ × ℕ:=
-      -- c - capCg + 2/wY = (cNum * wY + 2 * cDen - capCg * cDen * wY) / (cDen * wY)
       let den:=cDen*wY
       let lhs:=cNum*wY+2*cDen
       let rhs:=(c.dg+capCg)*den
@@ -360,8 +321,6 @@ def checkT3Cert (c:T3Cert):Bool:=
       if c.m == 0 then true
       else checkCapWitness 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1 1 1 c.cap
     slopeAOk && slopeBOk && ptOk && epOk && capOk
-
-/-- Soundness of `checkT3Cert` for ALL unbounded `(k i, rr i)` with `rr i ≤ 2 * k i`! -/
 theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     (cVal cgVal:ℚ)
     (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
@@ -484,7 +443,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hmne:(c.m == 0)=false:=beq_false_of_ne hm0
       have hmDen_eq:(mDen:ℚ)=(c.m:ℚ)*(c.m:ℚ):=by rw [hmDen_eq_orig];simp [hmne]
       rw [hmDen_eq,rankDiffNum_div_eq 2 c.m c.s k0 hmpos]
-  -- Pointwise bound for ALL (k0, rr0) with rr0 ≤ 2 * k0!
   have hpt_le: ∀ k0≤K0, ∀ rr0≤2*k0,
       (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0 +
       max (0:ℚ) ((c.ua:ℚ) - (c.vg:ℚ)*(rr0:ℚ) -
@@ -614,7 +572,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     have hdiv:=div_le_div_of_nonneg_right hQ hmDenQ.le
     rw [add_div,mul_div_assoc,mul_div_cancel_right₀ _ hmDenQ.ne'] at hdiv
     linarith
-  -- Slope inequalities in ℚ!
   have hslA:(c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0 - rankDiffQ 2 c.m c.s (K0 - 1)) ≤
       2*(c.vlch1:ℚ)+2*(c.vlch2:ℚ) +
       (if 1≤dh1∧2≤dh2 then 2*((dh1:ℚ)+(dh2:ℚ))*(c.vrh:ℚ) else 0) +
@@ -653,7 +610,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
         (c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0 - rankDiffQ 2 c.m c.s (K0 - 1)):=by
       rw [mul_sub,sub_div,mul_div_assoc,mul_div_assoc,hrk_eq K0,hrk_eq (K0 - 1), ← mul_sub]
     linarith
-  -- Extend pointwise bound to ALL (k0, rr0) with rr0 ≤ 2*k0 via the exact 2-ray decomposition!
   have hpt_all: ∀ (k0 rr0:ℕ) (hrr0:rr0≤2*k0) (α:ℚ),(α=0∨α=1) →
       (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0+(c.ua:ℚ)*α ≤
       (c.unNum:ℚ)/(mDen:ℚ) +
@@ -677,7 +633,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     · have hgt:K0≤k0:=by omega
       set M:ℕ:=max (dh1+1) (dh2+2)
       have hdgM:c.dg+M≤2*K0:=by dsimp [M,K0,dh1,dh2];omega
-      -- Choose base point rB ≤ 2 * K0 so every growing coordinate is already past its hinge!
       set rB:ℕ:=
         if rr0≤c.dg then rr0
         else if 2*k0 - rr0≤M then 2*K0 - (2*k0 - rr0)
@@ -708,7 +663,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hstep_split:((k0 - K0:ℕ):ℚ)=(p:ℚ)/2+(q:ℚ)/2:=by
         have:(p:ℚ)+(q:ℚ)=2*((k0 - K0:ℕ):ℚ):=by exact_mod_cast hpq
         linarith
-      -- Check growth of every single term along (p, q)!
       have hlcg_g:(B6407ParityT3.charge c.d2 c.dg c.d1 rB:ℚ)+(q:ℚ) ≤
           (B6407ParityT3.charge c.d2 c.dg c.d1 rr0:ℚ):=by
         exact_mod_cast B6407ParityT3.charge_grows c.d2 c.dg c.d1 rB rr0 q hrB_le_rr rfl hq_hinge
@@ -822,7 +776,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
         · exact le_rfl
       split_ifs at hbase hcomb_sl h4 hrh_g hrf0_g ⊢ <;>
         linarith only [hα_max,hbase,hmax_mono,hrk_mul,hcomb_sl,h1,h2,h3,h4,hrh_g,hrf0_g]
-  -- Step 2: Sum over i : Idx and divide by N!
   let L (x y:ℚ):ℚ:=
     (c.unNum:ℚ)/(mDen:ℚ) - (c.ua:ℚ)*((B6407HybridP64.A:ℚ)/(N:ℚ)) +
     (c.vg:ℚ)*(y*(wY:ℚ)/(N:ℚ)) +
@@ -912,7 +865,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       linarith only [hsum,ha,h1,h2,h3,h4,h5,h6,hrh_s,hrf0_s,hh11_s]
     rw [← mul_div_assoc,div_le_iff₀' hNQ]
     exact hcomb
-  -- Step 3: Decode 4 corners + bilinear interpolation!
   have hL_corner: ∀ (cNum cDen cgNum cgDen:ℕ) (hcD:0 < cDen) (hcgD:0 < cgDen),
       checkT3Corner c cNum cDen cgNum cgDen=true →
       (c.m=0→L ((cNum:ℚ)/(cDen:ℚ)) ((cgNum:ℚ)/(cgDen:ℚ)) < 0) ∧
@@ -1057,10 +1009,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
           -((c.vx:ℚ)*(c.δNum:ℚ)*((N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ))):=by
         exact_mod_cast hZ'
       linarith
-  -- Convex combination over the trapezoid `(cVal, cgVal)`!
-  -- Notice `cg_max(x) = max(dg, x - capCg + 2/wY)` is CONVEX in `x`, so on `[cLo, cHi]` with `cVal = (1-t)*cLo + t*cHi`:
-  -- `cgVal ≤ cg_max(cVal) ≤ (1-t)*cg_max(cLo) + t*cg_max(cHi)`!
-  -- Hence `(cVal, cgVal)` lies in the convex hull of the 4 corners `(cLo, dg), (cLo, cg_max(cLo)), (cHi, dg), (cHi, cg_max(cHi))`!
   set capCg:ℕ:=max (2+dh2) (1+dh1)
   set cLoQ:ℚ:=(c.cLoNum:ℚ)/(c.cLoDen:ℚ)
   set cHiQ:ℚ:=(c.cHiNum:ℚ)/(c.cHiDen:ℚ)
@@ -1108,7 +1056,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   rw [Nat.cast_one,div_one] at hC0 hC2
   rw [hprLo.2] at hC1
   rw [hprHi.2] at hC3
-  -- Express (cVal, cgVal) as convex combination of (cLo, yLo) and (cHi, yHi)!
   set t:ℚ:=(cVal - cLoQ)/(cHiQ - cLoQ)
   have ht0:0≤t:=div_nonneg (sub_nonneg.mpr hlo) (sub_pos.mpr hcltQ).le
   have ht1:t≤1:=(div_le_one (sub_pos.mpr hcltQ)).mpr (sub_le_sub_right hhi _)
@@ -1128,7 +1075,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hm1:=mul_le_mul_of_nonneg_left h1 (by linarith only [ht1]:(0:ℚ)≤1 - t)
       have hm2:=mul_le_mul_of_nonneg_left h2 ht0
       rw [hcVal_eq];linarith only [hm1,hm2]
-  -- L is affine in (x, y)!
   have hL_aff: ∀ x₁ y₁ x₂ y₂ s:ℚ,L ((1 - s)*x₁+s*x₂) ((1 - s)*y₁+s*y₂) =
       (1 - s)*L x₁ y₁+s*L x₂ y₂:=by
     intro x₁ y₁ x₂ y₂ s
@@ -1235,7 +1181,6 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     have hvxpos:0 < c.vx:=by by_contra h;simp [Nat.ne_of_gt hmpos,show c.vx=0 by omega] at h6
     have hvxQ:(0:ℚ) < (c.vx:ℚ):=by exact_mod_cast hvxpos
     have hsec:=B6407SharpQuotient.vquotLbQ_ge_secant 2 c.m c.s hmpos hlo hhi hcltQ
-    -- Subtract the secant linear function `S(x) = vx * ((1 - (x-cLo)/(cHi-cLo))*vqLo + ((x-cLo)/(cHi-cLo))*vqHi)`!
     set vLo:ℚ:=B6407SharpQuotient.vquotLbQ 2 c.m c.s cLoQ
     set vHi:ℚ:=B6407SharpQuotient.vquotLbQ 2 c.m c.s cHiQ
     set B:ℚ:= -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))
@@ -1272,6 +1217,5 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
       have hsm:=mul_le_mul_of_nonneg_left hsec hvxQ.le
       linarith only [hL_lt,hsum_all,hsm]
     exact lt_of_mul_lt_mul_left h1 hvxQ.le
-
 end B6407IntSmallCerts
 end ProximityPrize.SubmissionBinaryLower

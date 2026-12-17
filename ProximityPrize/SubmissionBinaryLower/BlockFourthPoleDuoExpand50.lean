@@ -22,16 +22,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace T47
 open Matrix
@@ -52,7 +49,6 @@ theorem duoLift50 (A:Finset I) (y:I→ K):
   have v:Yu.eval (BinaryIRSProfile.domain i)=h i:=
     Lagrange.eval_interpolate_at_node h BinaryIRSProfile.domain.injective.injOn hi
   rw [eval_pow,v];exact he i
-
 theorem duoLabel50 (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
     {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t) (sz:7≤ V.card)
     (a₀:K):
@@ -88,7 +84,6 @@ theorem duoLabel50 (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
   unfold W Yu LinearJet.Pencil.Reduced.Equiv.denom LinearJet.Pencil.Reduced.u LinearJet.x
   linear_combination -(C (a₀^q)+C (z^q))*p.r₁*v.t*(Yu₀+C (a₀^q)*Yu₁)*CharTwo.two_eq_zero (R:=K[X]) -
     C (a₀^q)*p.r a₀*v.t*Yu₁*CharTwo.two_eq_zero (R:=K[X])
-
 end T47
 end
 end Family47
@@ -112,20 +107,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-
 open Motion48 AbForce48
 theorem duoJet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t)
     {V:Finset K} (sub:V⊆u.V) (rtV:∀z∈V,IsCoprime (p.r z) v.t) (sz:7≤ V.card)
@@ -148,7 +139,6 @@ theorem duoJet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (r
     apply (cH.mul_left (cH.of_isCoprime_of_dvd_left th)).dvd_of_dvd_mul_left
     exact (dvd_add_right (dvd_mul_of_dvd_right (mul_dvd_mul (dvd_refl _) k) H.derivative)).mp
       ((show v.t*h∣v.t^2 by rw [pow_two];exact mul_dvd_mul (dvd_refl _) th).trans q)
-
   have tr₀ (Q:K[X]) (k:h∣Q) (q:v.t^2∣(v.t*H*Q).derivative):v.t∣v.t.derivative*Q:=by
     have dr:=(dvd_mul_right v.t h).trans (tr Q k q)
     rw [derivative_mul] at dr
@@ -188,7 +178,6 @@ theorem duoJet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (r
     sols 5,sols 3,sols 1,zero,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩,?_⟩
   change R*p.r₁.derivative+R.derivative*p.r₁=0
   simp only [R,Pencil.r,LinearJet.x,map_add,derivative_mul,m₀,m₁,derivative_C,zero_mul,mul_zero,zero_add]
-
 end LinearJet.Pencil.Reduced.Equiv
 end
 end Family47
@@ -212,15 +201,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48 Pole48.Fixed
 namespace Motion48
@@ -228,7 +213,6 @@ noncomputable section
 section
 set_option maxHeartbeats 1100000
 variable {t:K[X]}
-
 theorem dupSq50 {W:Finset I} {P:K[X]} (fl:P.derivative=0) (dv:loc W∣P):
     loc W^2∣P:=by
   apply loc_dvd_pow
@@ -237,7 +221,6 @@ theorem dupSq50 {W:Finset I} {P:K[X]} (fl:P.derivative=0) (dv:loc W∣P):
   rw [hq,derivative_mul,map_sub,derivative_X,derivative_C,sub_zero,one_mul] at fl
   rw [hq,pow_two]
   exact mul_dvd_mul (dvd_refl _) ⟨-Q.derivative,by rw [mul_neg];exact eq_neg_of_add_eq_zero_left fl⟩
-
 theorem dupSqLift50 {W:Finset I} {P ZZ:K[X]} (fl:P.derivative=0) (zd:ZZ.derivative=0) (nz:ZZ≠0)
     (dv:ZZ*loc W∣P):ZZ*loc W^2∣P:=by
   obtain ⟨Q,hq⟩:=(dvd_mul_right _ _).trans dv
@@ -245,7 +228,6 @@ theorem dupSqLift50 {W:Finset I} {P ZZ:K[X]} (fl:P.derivative=0) (zd:ZZ.derivati
   rw [hq] at dv ⊢
   exact mul_dvd_mul (dvd_refl _) (dupSq50 ((mul_eq_zero.mp fl).resolve_left nz)
     ((mul_dvd_mul_iff_left nz).mp dv))
-
 structure DuoPoleJet50 (D:KerD45Data) (t E:K[X]) where
   g:K[X]
   A:K[X]
@@ -263,7 +245,6 @@ structure DuoPoleJet50 (D:KerD45Data) (t E:K[X]) where
   da:t*E^2∣(g*A).derivative-ρ*A
   db:t*E^2∣(g*B).derivative-ρ*B
   dc:t*E^2∣(g*C₀).derivative-ρ*C₀
-
 theorem duo_reduce50 {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0=0) (et:loc U∣t)
     (simple:∀x:L₀,zmap x t=0→zmap x (D.gj 0)=0→zmap x (D.gj 0).derivative≠0):
     Nonempty (DuoPoleJet50 D t (loc U)):=by
@@ -302,7 +283,6 @@ theorem duo_reduce50 {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0
     apply simple x h.1 cn
     rw [hc,derivative_mul,map_add,map_mul,map_mul,h.2,gn]
     ring
-
   rw [hc] at dc pl
   have dh:t∣(t*H).derivative*g:=by
     apply cg.dvd_of_dvd_mul_right
@@ -349,7 +329,6 @@ end
 section
 set_option maxHeartbeats 700000
 variable {t:K[X]}
-
 theorem duo_expand50 {E:K[X]} (p:DuoPoleJet50 D t E):
     ∃H,Duo50 t E D.f0 D.f1 H:=by
   obtain ⟨α₀,hα₀⟩:=p.l
@@ -383,7 +362,6 @@ theorem duo_expand50 {E:K[X]} (p:DuoPoleJet50 D t E):
   · exact taper_sum50 (taper_sum50 (taper_sum50 (taper_sum50 (taper_sum50 (tap_const50 α₀ t) (taper_gen50 t 1 α₁)) (taper_gen50 t 2 α₂)) (taper_gen50 t 3 α₃)) (taper_gen50 t 4 α₄)) (taper_gen50 t 5 α₅)
   · have plus {u v:BiPoly K}:u.natDegree≤5→v.natDegree≤5→(u+v).natDegree≤5:=fun a b=>(natDegree_add_le _ _).trans (max_le a b)
     exact plus (plus (plus (plus (plus (show (C α₀:BiPoly K).natDegree≤5 by simp) (deg_mono50 5 (t^1*α₁) (i:=1) (by decide))) (deg_mono50 5 (t^2*α₂) (i:=2) (by decide))) (deg_mono50 5 (t^3*α₃) (i:=3) (by decide))) (deg_mono50 5 (t^4*α₄) (i:=4) (by decide))) (deg_mono50 5 (t^5*α₅) (i:=5) (by decide))
-
   · apply Taper.small
     unfold W
     exact (natDegree_add_le _ _).trans (max_le (deg_mono50 _ _ (by decide)) (by rw [natDegree_C];decide))

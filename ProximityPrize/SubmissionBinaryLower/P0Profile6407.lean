@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407P0Profile
-
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
 open B6407HomogeneousShear (reduced_coprime)
@@ -17,7 +15,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem count_mixed_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function.Injective j)
     (R:F[X]) (rn:R≠0) (inside:I→ℕ) (outside:Finset F) (r:F→ℕ)
     (apart: ∀ x∈outside,∀ i:I,j (BinaryIRSProfile.domain i)≠x)
@@ -44,7 +41,6 @@ private theorem count_mixed_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function
   rw [Fintype.sum_sum_type] at b
   simp only [Nodes,ord,Sum.elim_inl,Sum.elim_inr,Finset.sum_coe_sort] at b
   exact b
-
 private theorem count_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function.Injective j)
     (R:F[X]) (rn:R≠0) (inside:I→ℕ) (outside:Finset F) (r:ℕ)
     (apart: ∀ x∈outside,∀ i:I,j (BinaryIRSProfile.domain i)≠x)
@@ -53,15 +49,10 @@ private theorem count_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function.Injec
     (∑ i,inside i)+r*outside.card≤ R.natDegree:=by
   have b:=count_mixed_orders j inj R rn inside outside (fun _=> r) apart original exterior
   simpa only [Finset.sum_const,nsmul_eq_mul,Nat.cast_id,Nat.mul_comm r] using b
-
 noncomputable def exceptionalSites (D:KerD45Data):Finset I:=
   Finset.univ.filter (fun i=> (D.gj 2).eval (BinaryIRSProfile.domain i)=0)
-
 noncomputable def fitLoad (D:KerD45Data):ℕ:=
   ∑ i∈D.Az,(2*D.k i-1)
-
-/-- Spatial content roots outside the evaluation domain share a degree budget
-with the original fit orders, even at native exceptional fibres. -/
 theorem exterior_content_card_le {D:KerD45Data} (T:Finset L)
     (away: ∀ x∈T,∀ i:I,ι (BinaryIRSProfile.domain i)≠x)
     (roots: ∀ x∈T,((spatialContent D).map ι).eval x=0):
@@ -102,8 +93,6 @@ theorem exterior_content_card_le {D:KerD45Data} (T:Finset L)
   rw [sum_eq,one_mul,natDegree_map_eq_of_injective ι.injective] at q
   have d:=q.trans D.natDegree_f1_eval_P_le
   omega
-
 noncomputable def highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):Finset I:=
   (planeIndices S).filter (fun i=> 2≤ D.k i)
-
 end ProximityPrize.SubmissionBinaryLower.B6407P0Profile

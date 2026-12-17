@@ -1,24 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 380000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-
 private theorem nz (u:K[X]) (h:u≠0):planeMap u≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 theorem NativeAlphaData.TerminalData.slope_order {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
     {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -63,9 +57,6 @@ theorem NativeAlphaData.TerminalData.slope_order {D:KerD45Data} {s:KerD45Syzygy 
   change ord x (ext ((D.f1.map planeMap).eval (planeValue s)))=ord x a+3*ord x M+ord x Y₀+
     4*(ord x (ext R)-ord x (ext (planeMap (A.secondG B))))
   linarith only [h,rh]
-
-/-- The first quartic term cannot be uniquely minimal below the available
-vertical contact. The constant term may vanish identically. -/
 theorem terminal_quartic_first_bound
     {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2] (x:F)
     {a b c V H:FractionRing F[X]} (an:a≠0) (bn:b≠0) (vn:V≠0) (hn:H≠0)
@@ -86,7 +77,6 @@ theorem terminal_quartic_first_bound
     exact bound
   simpa only [ord_mul x an (pow_ne_zero 4 vn),ord_mul x bn (pow_ne_zero 2 vn),ord_pow x vn,
     Nat.cast_ofNat] using low
-
 theorem terminal_node_quartic_R_bound
     {F:Type*} [Field F] (x:F) {R T M:FractionRing F[X]}
     (Rn:R≠0) (Tn:T≠0) (Mn:M≠0) (me:ord x M=1)
@@ -108,5 +98,4 @@ theorem terminal_node_quartic_R_bound
     rw [e] at lower
     rw [lhs] at hi
     exact lower.trans hi.le
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -19,19 +19,15 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Shift51
 noncomputable section
-
 open ProximityPrize.SubmissionBinaryLower.Darboux51 (Wform Draft Raw proportional)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51 hiding derivative_square
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-
 section
 theorem scaledContent (f:Twin S) {T C0:K[X]} (tn:T≠0)
     (ca:C0∣T^2*D.gj 2) (cb:C0∣T^2*D.gj 1) (cc:C0∣T^2*D.gj 0):
@@ -53,7 +49,6 @@ theorem scaledContent (f:Twin S) {T C0:K[X]} (tn:T≠0)
    rw [h]
    have:=natDegree_mul_le (p:=G) (q:=B)
    omega
-
 theorem odd (f:Twin S) {w4 w3 w2 w1 w0 p q r s M T C0:K[X]} {F:BiPoly K}
     (d:Raw Ndom (T^2*D.gj 2) (T^2*D.gj 1) (T^2*D.gj 0) (delta S) S.R w4 w3 w2 w1 w0 p q r s f.μ)
     (wn:Darboux51.quartic (T^2*D.gj 2) (T^2*D.gj 1) (T^2*D.gj 0)*dXBi (Wform w4 w3 w2 w1 w0)+
@@ -85,40 +80,29 @@ theorem odd (f:Twin S) {w4 w3 w2 w1 w0 p q r s M T C0:K[X]} {F:BiPoly K}
   obtain ⟨mb',mc'⟩:=proportional f.md f.mn (mul_ne_zero (pow_ne_zero 2 tn) D.g2_ne_zero) ab wn b.mn
     (dvd_mul_of_dvd_right b.mb _) mw (by omega) (by omega)
   exact (not_le_of_gt lower) (scaledContent f tn ca (all _ _ mb') (all _ _ mc'))
-
 end
 section
-
 variable (u:Root v)
-
 end
 section
-
 end
 section
-
 variable {F:Type*} [Field F] (i:K→+*F) (x:F)
-
 end
 section
 end
 section
-
 def twist (T ψ a w:K[X]):=T^2*w+T*ψ*a
-
 theorem form (T ψ a b c w4 w3 w2 w1 w0:K[X]):
    Wform (twist T ψ a w4) (T^2*w3) (twist T ψ b w2) (T^2*w1) (twist T ψ c w0) =
    C (T^2)*Wform w4 w3 w2 w1 w0+C (T*ψ)*Darboux51.quartic a b c:=by
    simp only [Wform,Darboux51.quartic,twist,map_mul,map_add]
    ring
-
 end
 section
 def base (S:KerD45Syzygy D):=EuclideanDomain.gcd (delta S) S.R
-
 theorem baseN (S:KerD45Syzygy D):base S≠0:=
    ne_zero_of_dvd_ne_zero (delta_nonzero S) (EuclideanDomain.gcd_dvd_left _ _)
-
 theorem baseCoeff (S:KerD45Syzygy D) (j:Fin 3):base S∣D.gj j:=by
    let i:=algebraMap K (AlgebraicClosure K)
    apply at4_dvd47 i (baseN S)
@@ -141,16 +125,12 @@ theorem baseCoeff (S:KerD45Syzygy D) (j:Fin 3):base S∣D.gj j:=by
    have g:=(mul_eq_zero.mp a).resolve_right dr
    have t:=(vroot i x gjn).mpr g
    omega
-
 end
 section
-
 end
 section
-
 end
 section
-
 end
 end
 end Twin.Cool.Link.Root.Shift51

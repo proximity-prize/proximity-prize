@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validQ50Flat128Mid:ValidD50 128 0 (dSpec47 0) ⟨276691,341290,96801,258761,186766,5343,36681,7931,0,0,430733,1178000,373252,0,1054⟩ 7453:=by
   constructor
@@ -19,7 +18,6 @@ theorem Point39.validQ50Flat128Mid:ValidD50 128 0 (dSpec47 0) ⟨276691,341290,9
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:128≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -240,7 +238,6 @@ theorem Point39.validQ50Flat128Mid:ValidD50 128 0 (dSpec47 0) ⟨276691,341290,9
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50Flat128Big:ValidD50 128 0 (dSpec47 0) ⟨8913,16028,0,14184,24700,0,2582,698,0,0,0,73350,4634,0,23⟩ 1388:=by
@@ -252,7 +249,6 @@ theorem Point39.validQ50Flat128Big:ValidD50 128 0 (dSpec47 0) ⟨8913,16028,0,14
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:128≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -438,7 +434,6 @@ theorem Point39.validQ50Flat128Big:ValidD50 128 0 (dSpec47 0) ⟨8913,16028,0,14
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50Flat256Two:ValidD50 256 0 (dSpec47 0) ⟨114262,132979,51211,90450,247000,4667,10690,4273,0,0,297282,449203,201962,494000,417⟩ 1267:=by
@@ -450,7 +445,6 @@ theorem Point39.validQ50Flat256Two:ValidD50 256 0 (dSpec47 0) ⟨114262,132979,5
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -675,7 +669,6 @@ theorem Point39.validQ50Flat256Two:ValidD50 256 0 (dSpec47 0) ⟨114262,132979,5
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50Flat512Big:ValidD50 0 0 (dSpec47 0) ⟨4375,8040,0,7091,12350,0,1287,358,0,0,0,31483,0,0,11⟩ 630:=by
@@ -687,7 +680,6 @@ theorem Point39.validQ50Flat512Big:ValidD50 0 0 (dSpec47 0) ⟨4375,8040,0,7091,
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:512≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -870,7 +862,6 @@ theorem Point39.validQ50Flat512Big:ValidD50 0 0 (dSpec47 0) ⟨4375,8040,0,7091,
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50High32Mid:ValidD50 32 3 (dSpec47 3) ⟨57005,66736,44003,29571,111798,12911,1624,1834,0,0,148633,222881,96530,235299,211⟩ 587:=by
@@ -882,7 +873,6 @@ theorem Point39.validQ50High32Mid:ValidD50 32 3 (dSpec47 3) ⟨57005,66736,44003
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1121,7 +1111,6 @@ theorem Point39.validQ50High32Mid:ValidD50 32 3 (dSpec47 3) ⟨57005,66736,44003
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50High32Big:ValidD50 32 3 (dSpec47 3) ⟨296867,321114,207187,133818,617500,21930,0,14918,0,0,682293,1206489,540703,0,1064⟩ 3756:=by
@@ -1133,7 +1122,6 @@ theorem Point39.validQ50High32Big:ValidD50 32 3 (dSpec47 3) ⟨296867,321114,207
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1392,7 +1380,6 @@ theorem Point39.validQ50High32Big:ValidD50 32 3 (dSpec47 3) ⟨296867,321114,207
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50High64Mid:ValidD50 64 2 (dSpec47 2) ⟨282303,335438,219015,137083,596143,48184,1531,10892,0,0,742994,1238100,610341,712446,1172⟩ 2938:=by
@@ -1404,7 +1391,6 @@ theorem Point39.validQ50High64Mid:ValidD50 64 2 (dSpec47 2) ⟨282303,335438,219
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1625,7 +1611,6 @@ theorem Point39.validQ50High64Mid:ValidD50 64 2 (dSpec47 2) ⟨282303,335438,219
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validQ50High64Big:ValidD50 64 2 (dSpec47 2) ⟨44143,79598,0,70583,123500,0,12139,3865,0,0,0,533793,68194,0,126⟩ 9799:=by
@@ -1637,7 +1622,6 @@ theorem Point39.validQ50High64Big:ValidD50 64 2 (dSpec47 2) ⟨44143,79598,0,705
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1837,7 +1821,6 @@ theorem Point39.validQ50High64Big:ValidD50 64 2 (dSpec47 2) ⟨44143,79598,0,705
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

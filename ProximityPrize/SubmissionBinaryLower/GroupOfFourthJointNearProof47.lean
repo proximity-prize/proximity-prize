@@ -17,14 +17,10 @@ set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 section
-
 open B6407Prefix
-
 end
 section
-
 end
 section
 open B6401KerDOrders B6407Prefix
@@ -39,7 +35,6 @@ theorem zero_site (x:K) (P:K[X]) (f:BiPoly K):
   rw [b,q,←coeff_zero_eq_eval_zero,
     coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at r
   exact r
-
 open B6402HardFactor B6407NativeLabelAssembly B6407Table4Common
 open B6407HybridP64 (linePow eval_linePow)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -50,7 +45,6 @@ variable {z:F} {P:F[X]} {A:Finset I} (d:NativeAt g z P A)
 private theorem slope47:d.D.F.natDegree≤1:=by
   rw [d.contact]
   exact natDegree_map_le.trans g.slope.le
-
 private theorem shape47:d.D.F=C d.D.f0+C d.D.f1*X:=by
   apply Polynomial.ext
   intro j
@@ -60,7 +54,6 @@ private theorem shape47:d.D.F=C d.D.f0+C d.D.f1*X:=by
   · simp [KerD45Data.f0,KerD45Data.f1,coeff_mul_X]
   rw [coeff_eq_zero_of_natDegree_lt ((slope47 d).trans_lt (by omega))]
   simp [coeff_mul_X]
-
 set_option maxHeartbeats 270000 in
 include d in
 theorem fit_unit (i:I) (hk:g.k i=0) (hit:i∈A):
@@ -89,7 +82,6 @@ theorem fit_unit (i:I) (hk:g.k i=0) (hit:i∈A):
   · intro j k jk
     rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
     exact hn
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Tangent47

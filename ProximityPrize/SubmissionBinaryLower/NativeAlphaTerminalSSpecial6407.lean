@@ -1,17 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalSLowerLocal6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalOrderOne6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407HighThreeProfile B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative B6407TerminalCompanion
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 190000
 set_option maxRecDepth 4200
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -20,15 +16,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:Ndom≠0:=fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega
-
 private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
     let v:=planeValue s+planeMap (C y)
     (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
@@ -36,7 +29,6 @@ private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
   rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
   simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
   exact (quartic_translate_unchanged _ _ _ _ _).symm
-
 theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -166,12 +158,10 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
     o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only [abO]) qOrd hOrd'
   change -2≤ ord x (ext ((nativeDeterminantValue p q r)*data.direction))
   rwa [map_mul,ord_mul x dn Un]
-
 theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     {r:K[X]} (data:A.TerminalData B r)
-
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (j:I) (three:D.k j=3)
@@ -220,5 +210,4 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD4
   have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29≤ rv) (hi:z≤1):4≤ sv:=by
     omega
   exact scalar _ _ _ v lb y1
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -2,18 +2,15 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407TiltedT3
 open B6401Params hiding A
 open B6401ContactKerD B6407IntSmallCerts
 open B6407HybridP64 (A)
 open B6407WeightedQuadratic (mult)
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
-
 structure Weights where
   ua:ℕ
   vg:ℕ
@@ -23,7 +20,6 @@ structure Weights where
   vlch1:ℕ
   vlch2:ℕ
   vrf0:ℕ
-
 structure Plan where
   lo:ℚ
   hi:ℚ
@@ -35,31 +31,23 @@ structure Plan where
   offset:ℕ
   delta:ℚ
   dual:Weights
-
 def rankFee (d k:ℕ):ℕ:=
   rankKerD (mult 40 d k) 8-rankKerD (mult 40 d k-k) 6
-
 def fit (hit:Bool) (a:ℕ):=if hit then a else 0
-
 def rhs (p:Plan) (k r:ℕ) (hit:Bool):ℕ:=
   p.dual.vg*fit hit r+p.dual.vh1*fit hit (2*k-1-r)+p.dual.vh2*fit hit (2*k-2-r)+
     p.dual.vlcg*(r-8)+p.dual.vlch1*(2*k-2-r)+p.dual.vlch2*(2*k-2-r)+
     p.dual.vrf0*t3Vrf0Ord 1 8 10 k r
-
 def point (p:Plan) (k r:ℕ) (hit:Bool):Prop:=
   p.scale*rankFee p.d k+1600*fit hit p.dual.ua≤p.offset+1600*rhs p k r hit
-
 instance (p:Plan) (k r:ℕ) (hit:Bool):Decidable (point p k r hit):=
   inferInstanceAs (Decidable (_≤_))
-
 def checkPoints (p:Plan):Bool:=(List.range 41).all fun k=>
   (List.range (2*k+1)).all fun r=> decide (point p k r false) && decide (point p k r true)
-
 private theorem fee_constant (d k:ℕ) (h:40≤ k):rankFee d k=rankKerD (40-d) 8:=by
   unfold rankFee mult
   rw [Nat.min_eq_right (by omega),Nat.sub_self,zero_mul,add_zero,Nat.sub_eq_zero_of_le ((Nat.sub_le _ _).trans h)]
   simp [rankKerD]
-
 theorem point_sound (p:Plan) (checked:checkPoints p=true) (k r:ℕ) (hr:r≤2*k)
     (hit:Bool):point p k r hit:=by
   have bounded (a b:ℕ) (ha:a≤40) (hb:b≤2*a):point p a b hit:=by
@@ -91,29 +79,22 @@ theorem point_sound (p:Plan) (checked:checkPoints p=true) (k r:ℕ) (hr:r≤2*k)
     unfold point at h ⊢
     rw [fee_constant p.d k (by omega),←fee_constant p.d 40 le_rfl]
     exact h.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ growth) _)
-
 def rawLinear (p:Plan) (c g:ℚ):ℚ:=
   -(p.dual.ua:ℚ)*A+
   p.dual.vg*(g*wY)+p.dual.vh1*((c-1-g)*wY+1)+p.dual.vh2*((c-2-g)*wY+2)+
   p.dual.vlcg*((g-8)*wY)+p.dual.vlch1*((c-2-g)*wY+1)+p.dual.vlch2*((c-2-g)*wY+2)+
   p.dual.vrf0*((8*(c-10)+10*g)*wY)
-
 def objective (p:Plan) (c g:ℚ):ℚ:=
   p.delta+(p.offset:ℚ)/(1600*p.scale)+rawLinear p c g/((N:ℚ)*p.scale)
-
 def top (c:ℚ):ℚ:=max 8 (c-2+2/(wY:ℚ))
-
 def quotient (p:Plan) (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ p.W 2 40 8 c
-
 def Corners (p:Plan):Prop:=
   objective p p.lo 8< quotient p p.lo∧objective p p.lo (top p.lo)< quotient p p.lo ∧
   objective p p.hi 8< quotient p p.hi∧objective p p.hi (top p.hi)< quotient p p.hi
-
 private theorem affine (p:Plan) (x y a b t:ℚ):
     objective p ((1-t)*x+t*y) ((1-t)*a+t*b)=(1-t)*objective p x a+t*objective p y b:=by
   unfold objective rawLinear
   ring
-
 private theorem between {a b c d t:ℚ} (h₀:0≤ t) (h₁:t≤1) (hl:a< c) (hr:b< d):
     (1-t)*a+t*b<(1-t)*c+t*d:=by
   by_cases h:t=0
@@ -122,7 +103,6 @@ private theorem between {a b c d t:ℚ} (h₀:0≤ t) (h₁:t≤1) (hl:a< c) (hr
   have hm:=mul_lt_mul_of_pos_left hr pos
   have he:=mul_le_mul_of_nonneg_left hl.le (sub_nonneg.mpr h₁)
   linarith
-
 theorem trapezoid (p:Plan) (ok:Corners p) (span:p.lo< p.hi) (c g:ℚ)
     (low:p.lo≤ c) (high:c≤ p.hi) (gl:8≤ g) (gu:g≤ top c):
     objective p c g< quotient p c:=by
@@ -173,7 +153,6 @@ theorem trapezoid (p:Plan) (ok:Corners p) (span:p.lo< p.hi) (c g:ℚ)
     rw [show (1-u)*c+u*c=c by ring,←ge] at ax
     rw [ax,←show (1-u)*quotient p c+u*quotient p c=quotient p c by ring]
     exact between u₀ u₁ bot cap
-
 structure Profile {I:Type*} [Fintype I] (k r:I→ℕ) (S:Finset I) (c g:ℚ):Prop where
   rcap: ∀ i,r i≤2*k i
   many:A≤ S.card
@@ -183,12 +162,10 @@ structure Profile {I:Type*} [Fintype I] (k r:I→ℕ) (S:Finset I) (c g:ℚ):Pro
   gLead:(∑ i,((r i-8:ℕ):ℚ))≤(g-8)*wY
   h1Lead:(∑ i,((2*k i-2-r i:ℕ):ℚ))≤(c-2-g)*wY+1
   rf:(∑ i,(t3Vrf0Ord 1 8 10 (k i) (r i):ℚ))≤(8*(c-10)+10*g)*wY
-
 private theorem sum_fit_eq {I:Type*} [Fintype I] [DecidableEq I] (S:Finset I) (f:I→ℕ):
     (∑ i,fit (decide (i∈S)) (f i))=∑ i∈S,f i:=by
   rw [show S=Finset.univ.filter (·∈S) by ext i;simp,Finset.sum_filter]
   simp [fit]
-
 theorem spatial {I:Type*} [Fintype I] [DecidableEq I] (n:Fintype.card I=N)
     (p:Plan) (points:checkPoints p=true) (ok:Corners p)
     (span:p.lo< p.hi) (scale:0< p.scale)
@@ -245,14 +222,11 @@ theorem spatial {I:Type*} [Fintype I] [DecidableEq I] (n:Fintype.card I=N)
   have h:=trapezoid p ok span c g low high gl gu
   unfold objective at h
   linarith only [h,un]
-
 def recoveryRow (c:T3Cert):Bool:=
   c.d2==8 && c.dg==8 && c.d1==9 && c.hasDStar && c.dStar==10 && c.mode==1 &&
     c.cLoNum==10485748 && c.cLoDen==1048575 && c.cHiNum==74448821 && c.cHiDen==4194300
-
 def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
   ∃ r:E→ℕ, ∃ g:ℚ,
     (10485748:ℚ)/1048575≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤74448821/4194300 ∧
     8≤ g∧g≤ top ((WF:ℚ)/wY)∧Profile k r fits ((WF:ℚ)/wY) g
-
 end ProximityPrize.SubmissionBinaryLower.B6407TiltedT3

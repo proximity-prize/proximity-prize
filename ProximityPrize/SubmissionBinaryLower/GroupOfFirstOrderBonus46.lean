@@ -3,19 +3,16 @@ import Mathlib.Tactic.Ring
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 set_option autoImplicit false
 section
 set_option maxHeartbeats 350000
 set_option maxRecDepth 4600
-
 private theorem penalty_bound_311 (x h : ℤ) (hx : 0 ≤ x) (hh : 0 ≤ h) :
     (max 0 (x - h) + 1) / 2 ≤ x := by
   rcases le_total 0 (x - h) with h₁ | h₁
   · rw [max_eq_right h₁]; omega
   · rw [max_eq_left h₁]; omega
-
 theorem first_six6441 (i o g a h y m k P Q C loss R : ℤ)
     (site : i = 0 ∨ i = 1)
     (orders : -i ≤ o ∧ 0 ≤ g ∧ 0 ≤ a ∧ -i ≤ h ∧
@@ -115,18 +112,15 @@ theorem first_six6441 (i o g a h y m k P Q C loss R : ℤ)
       all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep; omega
     · apply neg oo aa
       all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
-
 end
 section
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4600
-
 private theorem penalty46 (x h : ℤ) (hx : 0 ≤ x) (hh : 0 ≤ h) :
     (max 0 (x - h) + 1) / 2 ≤ x := by
   rcases le_total 0 (x - h) with h₁ | h₁
   · rw [max_eq_right h₁]; omega
   · rw [max_eq_left h₁]; omega
-
 theorem first_order_bonus46 (i o g a h y m k P Q C loss R : ℤ)
     (site : i = 0 ∨ i = 1)
     (orders : -i ≤ o ∧ 0 ≤ g ∧ 0 ≤ a ∧ -i ≤ h ∧
@@ -219,7 +213,6 @@ theorem first_order_bonus46 (i o g a h y m k P Q C loss R : ℤ)
       omega
     · apply neg oo aa
       all_goals clear * - b1 oo aa bad ha hm hk hl hp hc deep; omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 end

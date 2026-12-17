@@ -1,29 +1,22 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofDet48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407NativeLabelAssembly B6402HardFactor
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6900
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
   have h:=locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 theorem native_shifted_degree_max48 {D:KerD45Data} (S:KerD45Syzygy D) (ix:ℕ)
     (q r:K[X]) (qn:q≠0) (un:nativeShiftedQuotient S q r≠0)
@@ -66,7 +59,6 @@ theorem native_shifted_degree_max48 {D:KerD45Data} (S:KerD45Syzygy D) (ix:ℕ)
       2*spatialDegree (rationalOdd (nativeBetaCoefficient D))+
         2*max 0 (spatialDegree v-wY)-2
     linarith only [second,h,degq,nn]
-
 theorem roof_r_cap48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (r:K[X])
     (r2:r^2=(D.gj 1*D.gj 0).derivative):(r.natDegree:ℤ)+ix≤(D.W_F:ℤ)-5242874+3*wY-1:=by
   have b:=(roofheight48 H 1).1
@@ -83,7 +75,6 @@ theorem roof_r_cap48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (r:K[X])
   rw [←r2,natDegree_pow] at d
   have l:=natDegree_mul_le (p:=D.gj 1) (q:=D.gj 0)
   lia
-
 theorem roof_q_cap48 {D:KerD45Data} (q:K[X]) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative):
     2*(q.natDegree:ℤ)+1≤(D.gj 2).natDegree+((D.gj 1).natDegree:ℤ):=by
@@ -93,5 +84,4 @@ theorem roof_q_cap48 {D:KerD45Data} (q:K[X]) (qn:q≠0)
   rw [←q2,natDegree_pow] at d
   have l:=natDegree_mul_le (p:=D.gj 2) (q:=D.gj 1)
   lia
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

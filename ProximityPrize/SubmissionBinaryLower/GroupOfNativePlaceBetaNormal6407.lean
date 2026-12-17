@@ -5,36 +5,22 @@ import Mathlib.FieldTheory.Separable
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module NativePlaceOrder6407
 section Merged_NativePlaceOrder6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 open scoped BigOperators
-
 set_option autoImplicit false
-
 variable {F:Type*} [Field F]
-
 noncomputable section
-
-/-- The rational function field viewed in its reduced numerator/denominator model. -/
 abbrev ratModel:FractionRing F[X] ≃ₐ[F[X]] RatFunc F:=
   FractionRing.algEquiv F[X] (RatFunc F)
-
 private theorem ratModel_ne_zero {v:FractionRing F[X]} (hv:v≠0):ratModel v≠0:=
   (_root_.map_ne_zero ratModel).mpr hv
-
 private theorem one_mult (x:F):(1:F[X]).rootMultiplicity x=0:=by
   rw [← C_1,rootMultiplicity_C]
-
-/-- Signed finite order on nonzero rational functions, with an auxiliary value of zero at zero. -/
 def ord (x:F) (v:FractionRing F[X]):ℤ:=
   ((ratModel v).num.rootMultiplicity x:ℤ) - (ratModel v).denom.rootMultiplicity x
-
 theorem ord_eq_of_fraction {x:F} {v:FractionRing F[X]} {p q:F[X]}
     (hp:p≠0) (hq:q≠0)
     (hv:v=algebraMap F[X] _ p/algebraMap F[X] _ q):
@@ -52,22 +38,18 @@ theorem ord_eq_of_fraction {x:F} {v:FractionRing F[X]} {p q:F[X]}
     rootMultiplicity_mul (mul_ne_zero hp R.denom_ne_zero)] at h
   change (R.num.rootMultiplicity x:ℤ) - R.denom.rootMultiplicity x=_
   omega
-
 theorem ord_fraction (x:F) {p q:F[X]} (hp:p≠0) (hq:q≠0):
     ord x (algebraMap F[X] _ p/algebraMap F[X] _ q) =
       (p.rootMultiplicity x:ℤ) - q.rootMultiplicity x:=
   ord_eq_of_fraction hp hq rfl
-
 @[simp] theorem ord_algebraMap (x:F) (p:F[X]):
     ord x (algebraMap F[X] _ p)=p.rootMultiplicity x:=by
   unfold ord
   rw [AlgEquiv.commutes,RatFunc.num_algebraMap,RatFunc.denom_algebraMap,one_mult]
   simp
-
 @[simp] theorem ord_one (x:F):ord x (1:FractionRing F[X])=0:=by
   rw [← map_one (algebraMap F[X] (FractionRing F[X])),ord_algebraMap]
   rw [one_mult,Nat.cast_zero]
-
 theorem ord_mul (x:F) {v w:FractionRing F[X]} (hv:v≠0) (hw:w≠0):
     ord x (v*w)=ord x v+ord x w:=by
   let V:=ratModel v
@@ -89,20 +71,17 @@ theorem ord_mul (x:F) {v w:FractionRing F[X]} (hv:v≠0) (hw:w≠0):
     ((W.num.rootMultiplicity x:ℤ) - W.denom.rootMultiplicity x)
   dsimp only [V,W] at e ⊢
   omega
-
 theorem ord_pow (x:F) {v:FractionRing F[X]} (hv:v≠0) (n:ℕ):
     ord x (v^n)=n*ord x v:=by
   induction n with
   | zero=> simp
   | succ n ih=>
       rw [pow_succ,ord_mul x (pow_ne_zero n hv) hv,ih,Nat.cast_succ,add_mul,one_mul]
-
 theorem ord_div (x:F) {v w:FractionRing F[X]} (hv:v≠0) (hw:w≠0):
     ord x (v/w)=ord x v - ord x w:=by
   have e:=ord_mul x (div_ne_zero hv hw) hw
   rw [div_mul_cancel₀ v hw] at e
   omega
-
 theorem min_le_ord_add (x:F) {v w:FractionRing F[X]}
     (hv:v≠0) (hw:w≠0) (hs:v+w≠0):
     min (ord x v) (ord x w)≤ord x (v+w):=by
@@ -130,7 +109,6 @@ theorem min_le_ord_add (x:F) {v w:FractionRing F[X]}
     ((W.num.rootMultiplicity x:ℤ) - W.denom.rootMultiplicity x) ≤
     ((V+W).num.rootMultiplicity x:ℤ) - (V+W).denom.rootMultiplicity x
   omega
-
 theorem ord_neg (x:F) {v:FractionRing F[X]} (hv:v≠0):
     ord x (-v)=ord x v:=by
   obtain ⟨p,q,hq,hvq⟩:=IsFractionRing.div_surjective F[X] v
@@ -142,7 +120,6 @@ theorem ord_neg (x:F) {v:FractionRing F[X]} (hv:v≠0):
   rw [ord_eq_of_fraction (neg_ne_zero.mpr hp) hn e,ord_eq_of_fraction hp hn hvq.symm,
     show -p=C (-1:F)*p by simp,rootMultiplicity_mul (mul_ne_zero un hp),
     rootMultiplicity_C,zero_add]
-
 theorem ord_add_of_lt (x:F) {v w:FractionRing F[X]}
     (hv:v≠0) (hw:w≠0) (h:ord x v < ord x w):
     v+w≠0∧ord x (v+w)=ord x v:=by
@@ -156,7 +133,6 @@ theorem ord_add_of_lt (x:F) {v w:FractionRing F[X]}
     (show v+w + -w≠0 by simpa using hv)
   rw [ord_neg x hw,add_neg_cancel_right] at e
   omega
-
 theorem ord_triangle_of_add (x:F) {u v w:FractionRing F[X]}
     (hu:u≠0) (hv:v≠0) (hw:w≠0) (e:u+v=w):
     min (ord x u) (ord x v)≤ord x w∧min (ord x u) (ord x w)≤ord x v ∧
@@ -169,27 +145,20 @@ theorem ord_triangle_of_add (x:F) {u v w:FractionRing F[X]}
       min_le_ord_add x hw (neg_ne_zero.mpr hu) (e₁.symm ▸ hv)
   · simpa only [e₂,ord_neg x hv,min_comm] using
       min_le_ord_add x hw (neg_ne_zero.mpr hv) (e₂.symm ▸ hu)
-
 section Extension
-
 variable {L:Type*} [Field L] (f:F →+* L)
-
-/-- Extend the coefficient field while retaining the same spatial variable. -/
 def extend:FractionRing F[X] →+* FractionRing L[X]:=
   IsFractionRing.lift (g:=(algebraMap L[X] (FractionRing L[X])).comp (mapRingHom f))
     ((IsFractionRing.injective L[X] (FractionRing L[X])).comp
     (Polynomial.map_injective f f.injective))
-
 @[simp] theorem extend_algebraMap (p:F[X]):
     extend f (algebraMap F[X] _ p)=algebraMap L[X] _ (p.map f):=by
   unfold extend
   rw [IsFractionRing.lift_algebraMap]
   rfl
-
 @[simp] theorem ord_extend_algebraMap (x:F) (p:F[X]):
     ord (f x) (extend f (algebraMap F[X] _ p))=p.rootMultiplicity x:=by
   rw [extend_algebraMap,ord_algebraMap, ← eq_rootMultiplicity_map f.injective]
-
 theorem ord_extend (x:F) (v:FractionRing F[X]) (hv:v≠0):
     ord (f x) (extend f v)=ord x v:=by
   obtain ⟨p,q,hq,hvq⟩:=IsFractionRing.div_surjective F[X] v
@@ -199,9 +168,7 @@ theorem ord_extend (x:F) (v:FractionRing F[X]) (hv:v≠0):
   have qL:q.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr hn
   rw [← hvq,map_div₀,extend_algebraMap,extend_algebraMap,ord_fraction _ pL qL,
     ord_fraction _ hp hn, ← eq_rootMultiplicity_map f.injective, ← eq_rootMultiplicity_map f.injective]
-
 end Extension
-
 open scoped Classical in
 theorem sum_multiplicities_le_degree (p:F[X]) (s:Finset F):
     (∑ x∈s,p.rootMultiplicity x)≤p.natDegree:=by
@@ -213,30 +180,25 @@ theorem sum_multiplicities_le_degree (p:F[X]) (s:Finset F):
       exact Multiset.sum_count_eq_card (fun x hx=>
         Finset.mem_union_right _ (Multiset.mem_toFinset.mpr hx))
     _≤p.natDegree:=card_roots' p
-
 open scoped Classical in
 theorem sum_multiplicities_eq_degree [IsAlgClosed F] (p:F[X]) (s:Finset F)
     (hs:p.roots.toFinset ⊆ s):(∑ x∈s,p.rootMultiplicity x)=p.natDegree:=by
   simp only [← count_roots]
   rw [Multiset.sum_count_eq_card (fun x hx=> hs (Multiset.mem_toFinset.mpr hx)),
     IsAlgClosed.card_roots_eq_natDegree]
-
 open scoped Classical in
-/-- Any set containing the zeros and poles accounts for the whole finite divisor. -/
 theorem sum_ord_eq_intDegree [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
     (hn:(ratModel v).num.roots.toFinset ⊆ s)
     (hd:(ratModel v).denom.roots.toFinset ⊆ s):
     (∑ x∈s,ord x v)=(ratModel v).intDegree:=by
   simp only [ord,Finset.sum_sub_distrib, ← Nat.cast_sum,
     sum_multiplicities_eq_degree _ _ hn,sum_multiplicities_eq_degree _ _ hd,RatFunc.intDegree]
-
 theorem sum_pos_ord_le_num_degree (v:FractionRing F[X]) (s:Finset F):
     (∑ x∈s,(ord x v).toNat)≤(ratModel v).num.natDegree:=by
   refine (Finset.sum_le_sum ?_).trans (sum_multiplicities_le_degree _ _)
   intro x _
   unfold ord
   omega
-
 private theorem reduced_orders (x:F) (v:FractionRing F[X]):
     (ratModel v).num.rootMultiplicity x=0∨(ratModel v).denom.rootMultiplicity x=0:=by
   by_cases h:v=0
@@ -251,72 +213,50 @@ private theorem reduced_orders (x:F) (v:FractionRing F[X]):
     rw [← pow_one (X - C x), ← le_rootMultiplicity_iff R.denom_ne_zero]
     exact Nat.pos_of_ne_zero pos.2
   exact (irreducible_X_sub_C x).not_isUnit (R.isCoprime_num_denom.isUnit_of_dvd' hn hd)
-
 theorem neg_ord_eq_denom_mult (x:F) (v:FractionRing F[X]):
     (-ord x v).toNat=(ratModel v).denom.rootMultiplicity x:=by
   have h:=reduced_orders x v
   unfold ord
   omega
-
 open scoped Classical in
 theorem sum_neg_ord_eq_denom_degree [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
     (hd:(ratModel v).denom.roots.toFinset ⊆ s):
     (∑ x∈s,(-ord x v).toNat)=(ratModel v).denom.natDegree:=by
   simpa only [neg_ord_eq_denom_mult] using sum_multiplicities_eq_degree (ratModel v).denom s hd
-
 end
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceOrder6407
-
--- merged module NativePlaceDegree6407
 section Merged_NativePlaceDegree6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 open scoped BigOperators
-
 set_option autoImplicit false
-
 variable {F:Type*} [Field F]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
-/-- Degree at infinity with the same sign as numerator degree minus
-denominator degree. The finite signed orders sum to this degree. -/
 noncomputable abbrev spatialDegree (v:E):ℤ:=(ratModel v).intDegree
-
 @[simp] theorem spatialDegree_algebraMap (p:F[X]):spatialDegree (ι p)=p.natDegree:=by
   rw [spatialDegree,AlgEquiv.commutes,RatFunc.intDegree_polynomial]
-
 theorem spatialDegree_mul {u v:E} (un:u≠0) (vn:v≠0):
     spatialDegree (u*v)=spatialDegree u+spatialDegree v:=by
   rw [spatialDegree,map_mul,RatFunc.intDegree_mul ((_root_.map_ne_zero ratModel).mpr un)
     ((_root_.map_ne_zero ratModel).mpr vn)]
-
 theorem spatialDegree_div {u v:E} (un:u≠0) (vn:v≠0):
     spatialDegree (u/v)=spatialDegree u-spatialDegree v:=by
   rw [spatialDegree,map_div₀,RatFunc.intDegree_div ((_root_.map_ne_zero ratModel).mpr un)
     ((_root_.map_ne_zero ratModel).mpr vn)]
-
 theorem spatialDegree_pow {u:E} (un:u≠0) (n:ℕ):
     spatialDegree (u^n)=n*spatialDegree u:=by
   induction n with
   | zero=> simp [spatialDegree]
   | succ n ih=>
       rw [pow_succ,spatialDegree_mul (pow_ne_zero n un) un,ih,Nat.cast_succ,add_mul,one_mul]
-
 theorem spatialDegree_add_le {u v:E} (hn:u+v≠0):
     spatialDegree (u+v)≤ max (spatialDegree u) (spatialDegree v):=by
   have h:=(_root_.map_ne_zero ratModel).mpr hn
   rw [map_add] at h
   simpa only [spatialDegree,map_add] using RatFunc.intDegree_add_le h
-
-/-- At infinity the strictly larger degree cannot cancel. -/
 theorem spatialDegree_add_of_lt {u v:E} (_un:u≠0) (vn:v≠0)
     (h:spatialDegree u < spatialDegree v):
     u+v≠0∧spatialDegree (u+v)=spatialDegree v:=by
@@ -331,7 +271,6 @@ theorem spatialDegree_add_of_lt {u v:E} (_un:u≠0) (vn:v≠0)
     have m:=spatialDegree_add_le (e.symm ▸ vn)
     rw [e,neg] at m
     omega
-
 theorem spatialDegree_extend {L:Type*} [Field L] (f:F →+* L) (u:E) (un:u≠0):
     spatialDegree (extend f u)=spatialDegree u:=by
   obtain ⟨p,q,qn,repr⟩:=IsFractionRing.div_surjective F[X] u
@@ -347,28 +286,20 @@ theorem spatialDegree_extend {L:Type*} [Field L] (f:F →+* L) (u:E) (un:u≠0):
     spatialDegree_div (nz₂ _ pn') (nz₂ _ qn'),spatialDegree_div (nz₁ _ pne) (nz₁ _ qne),
     spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
     natDegree_map_eq_of_injective f.injective,natDegree_map_eq_of_injective f.injective]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceDegree6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 section
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
 local notation "Xf" => (ι (X : F[X]))
-
 theorem polynomial_square_parity (P:F[X]): ∃ A B:F[X],P=A^2+X*B^2:=by
   induction P using Polynomial.induction_on' with
   | add P Q hp hq=>
@@ -387,7 +318,6 @@ theorem polynomial_square_parity (P:F[X]): ∃ A B:F[X],P=A^2+X*B^2:=by
     · refine ⟨0,monomial (n/2) α,?_⟩
       rw [zero_pow (by decide:2≠0),zero_add,monomial_pow,e,← monomial_one_one_eq_X,monomial_mul_monomial,one_mul]
       exact congrArg (fun k=> monomial k c) (by omega:n=1+n/2*2)
-
 theorem rational_square_parity (u:E): ∃ A B:E,u=A^2+Xf*B^2:=by
   obtain ⟨p,q,hq,repr⟩:=IsFractionRing.div_surjective F[X] u
   obtain ⟨a,b,form⟩:=polynomial_square_parity (p*q)
@@ -399,12 +329,10 @@ theorem rational_square_parity (u:E): ∃ A B:E,u=A^2+Xf*B^2:=by
   rw [←repr]
   field_simp
   linear_combination fieldForm
-
 private theorem ord_Xf:ord (0:F) Xf=1:=by
   rw [ord_algebraMap]
   have e:=rootMultiplicity_X_sub_C_self (x:=(0:F))
   simpa only [map_zero,sub_zero,Nat.cast_one] using congrArg (fun n:ℕ=> (n:ℤ)) e
-
 theorem rational_square_parity_unique {a b c d:E} (h:a^2+Xf*b^2=c^2+Xf*d^2):
     a=c∧b=d:=by
   have two:(2:E)=0:=CharTwo.two_eq_zero
@@ -420,22 +348,14 @@ theorem rational_square_parity_unique {a b c d:E} (h:a^2+Xf*b^2=c^2+Xf*d^2):
   have eo:=congrArg (ord (0:F)) e
   rw [ord_pow _ hn,ord_mul _ hx (pow_ne_zero 2 hd),ord_pow _ hd,ord_Xf] at eo
   omega
-
 noncomputable def rationalEven (u:E):E:=(rational_square_parity u).choose
-
 noncomputable def rationalOdd (u:E):E:=(rational_square_parity u).choose_spec.choose
-
 theorem rational_even_add_odd (u:E):u=(rationalEven u)^2+Xf*(rationalOdd u)^2:=
   (rational_square_parity u).choose_spec.choose_spec
-
 theorem rational_parts_of_form {u a b:E} (form:u=a^2+Xf*b^2):
     rationalEven u=a∧rationalOdd u=b:=
   rational_square_parity_unique ((rational_even_add_odd u).symm.trans form)
-
-/-- Spatial derivative of the actual rational function, represented as the
-square of its odd part in characteristic two. -/
 noncomputable def rationalDerivative (u:E):E:=(rationalOdd u)^2
-
 theorem rational_derivative_eq_zero_iff_square (u:E):
     rationalDerivative u=0 ↔ ∃ v:E,u=v^2:=by
   constructor
@@ -446,7 +366,6 @@ theorem rational_derivative_eq_zero_iff_square (u:E):
   · rintro ⟨v,e⟩
     have parts:=rational_parts_of_form (a:=v) (b:=0) (by simpa using e)
     simp [rationalDerivative,parts.2]
-
 theorem rationalDerivative_algebraMap (P:F[X]):rationalDerivative (ι P)=ι P.derivative:=by
   obtain ⟨a,b,e⟩:=polynomial_square_parity P
   have form:=congrArg ι e
@@ -459,7 +378,6 @@ theorem rationalDerivative_algebraMap (P:F[X]):rationalDerivative (ι P)=ι P.de
     exact CharTwo.add_self_eq_zero _
   rw [sq,sq,mul_zero,one_mul,add_zero,zero_add] at h
   rw [rationalDerivative,parts.2,h,map_pow]
-
 theorem rationalDerivative_add (u v:E):
     rationalDerivative (u+v)=rationalDerivative u+rationalDerivative v:=by
   have form:u+v=(rationalEven u+rationalEven v)^2+Xf*(rationalOdd u+rationalOdd v)^2:=by
@@ -468,7 +386,6 @@ theorem rationalDerivative_add (u v:E):
     ring
   unfold rationalDerivative
   rw [(rational_parts_of_form form).2,add_pow_char _ _ 2]
-
 theorem rationalDerivative_mul (u v:E):
     rationalDerivative (u*v)=rationalDerivative u*v+u*rationalDerivative v:=by
   let a:=rationalEven u
@@ -487,7 +404,6 @@ theorem rationalDerivative_mul (u v:E):
   have ev:v=c^2+Xf*d^2:=rational_even_add_odd v
   rw [eu,ev]
   linear_combination -CharTwo.two_eq_zero (R:=E)*Xf*b^2*d^2
-
 theorem rationalDerivative_div (u v:E) (vn:v≠0):
     rationalDerivative (u/v)=(rationalDerivative u*v+u*rationalDerivative v)/v^2:=by
   have h:=rationalDerivative_mul (u/v) v
@@ -498,35 +414,26 @@ theorem rationalDerivative_div (u v:E) (vn:v≠0):
       _=_:=by field_simp
   apply (eq_div_iff (pow_ne_zero 2 vn)).mpr
   linear_combination -eq - CharTwo.two_eq_zero (R:=E)*u*rationalDerivative v
-
 end
 section
 open scoped BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
 theorem ratio_square_of_flat_product (q O:E) (On:O≠0)
     (flat:rationalDerivative (q*O)=0): ∃ L:E,L^2=q/O:=by
   obtain ⟨Z,h⟩:=(rational_derivative_eq_zero_iff_square (q*O)).mp flat
   refine ⟨Z/O,?_⟩
   rw [div_pow,← h]
   field_simp
-
 theorem common_fraction_representation (v:E):
     ∃ d e:F[X],e≠0∧IsCoprime d e∧v=ι d/ι e:=by
   refine ⟨(ratModel v).num,(ratModel v).denom,(ratModel v).denom_ne_zero,
     (ratModel v).isCoprime_num_denom,?_⟩
   apply ratModel.injective
   rw [map_div₀,AlgEquiv.commutes,AlgEquiv.commutes,RatFunc.num_div_denom]
-
-/-- The beta flat ratio produces the reduced denominator and the squarefree
-polynomial controlling its admissible site types. -/
 theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
     (q O f L:E) (On:O≠0) (qne:q≠0)
     (md:M.derivative=C lam)
@@ -584,9 +491,6 @@ theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
     rw [add_comm (ι M*(ι e)^8)]
     linear_combination qF+ι M*O2 - CharTwo.two_eq_zero (R:=E)*ι M*f₁^2*(ι e)^8
   exact ⟨d,e,Mn,dn,en,cop,le,rfl,derivative_Mn,squarefree,d1,src⟩
-
-/-- The beta root degree follows by comparing the two terms of `(M f)'` at
-infinity. Only the actual dominance inequality is needed. -/
 theorem beta_denominator_degree_links (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
     (q O f:E) (qn:q≠0) (on:O≠0) (fn:f≠0) (dn:d≠0) (en:e≠0) (mn:M≠0)
     (qId:q^2=ι (C lam)*f+ι M*O^2) (ratio:q/O=(ι d/ι e)^4)
@@ -613,9 +517,6 @@ theorem beta_denominator_degree_links (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
   rw [Md,natDegree_mul (C_ne_zero.mpr lam_ne) (pow_ne_zero 8 en),natDegree_C,natDegree_pow,zero_add] at dv
   norm_num at qDeg de ⊢
   omega
-
-/-- The derivative square root of a quotient uses the original denominator
-and a polynomial numerator, regardless of cancellation in the quotient. -/
 theorem quotient_derivative_square_root_polynomial (p M:F[X]) (Mn:M≠0)
     (g:E) (gn:g≠0) (der:rationalDerivative (ι p/ι M)=g^2):
     ∃ b:F[X],b≠0∧(p*M).derivative=b^2∧g=ι b/ι M:=by
@@ -634,9 +535,6 @@ theorem quotient_derivative_square_root_polynomial (p M:F[X]) (Mn:M≠0)
   have id:g=ι b/ι M:=(sq_eq_sq_iff_eq_or_eq_neg.mp e).elim id (fun h=> h.trans (CharTwo.neg_eq _))
   have bn:b≠0:=fun e=> gn (by rw [id,e,map_zero,zero_div])
   exact ⟨b,bn,sd,id⟩
-
-/-- Common numerator and locator roots survive in the numerator of a
-derivative square root, giving a lower degree bound at infinity. -/
 theorem degree_of_quotient_derivative_square_root (p M:F[X]) (Mn:M≠0)
     (g:E) (gn:g≠0) (der:rationalDerivative (ι p/ι M)=g^2)
     (s:Finset F) (hp: ∀ x∈s,p.eval x=0) (hm: ∀ x∈s,M.eval x=0):
@@ -654,11 +552,7 @@ theorem degree_of_quotient_derivative_square_root (p M:F[X]) (Mn:M≠0)
     exact e.trans (sum_multiplicities_le_degree b s)
   rw [id,spatialDegree_div bn' mn,spatialDegree_algebraMap,spatialDegree_algebraMap]
   omega
-
 omit [CharP F 2] [PerfectRing F 2] in
-/-- A root of the reduced beta numerator meets the squarefree source
-polynomial exactly when it lies on the original locator. A root of the
-denominator remains disjoint from the source. -/
 theorem beta_source_root_classification (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
     (cop:IsCoprime d e) (form:Mn=M*e^8+d^8) (der:Mn.derivative=C lam*e^8) (x:F):
     (d.eval x=0→e.eval x≠0∧Mn.eval x=M.eval x*(e.eval x)^8 ∧
@@ -690,7 +584,6 @@ theorem beta_source_root_classification (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
     have hd:d.eval x≠0:=fun d=> sep ⟨d,he⟩
     rw [form,eval_add,eval_mul,eval_pow,eval_pow,he,zero_pow (by decide:8≠0),mul_zero,zero_add]
     exact pow_ne_zero 8 hd
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

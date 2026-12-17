@@ -16,34 +16,22 @@ import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower
-
-/-- Substitute `Z = z` and then `Y = P(X)` in a polynomial represented as
-`F[Z][X][Y]`. -/
 noncomputable def triEval {F:Type*} [Field F]
     (Q:Polynomial (Polynomial (Polynomial F))) (z:F) (P:Polynomial F):
     Polynomial F:=
   Polynomial.eval P
     (Polynomial.map (Polynomial.mapRingHom (Polynomial.evalRingHom z)) Q)
-
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower
-
 open Polynomial
-
 section DerivX
-
 variable {A:Type*} [CommRing A]
-
-/-- Differentiate every `Y`-coefficient in its own variable (the middle `X`). -/
 noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A):=
   ∑ j∈f.support,Polynomial.monomial j (Polynomial.derivative (f.coeff j))
-
 @[simp] theorem coeff_dXPoly (f:Polynomial (Polynomial A)) (j:ℕ):
     (dXPoly f).coeff j=Polynomial.derivative (f.coeff j):=by
   classical
@@ -60,39 +48,19 @@ noncomputable def dXPoly (f:Polynomial (Polynomial A)):Polynomial (Polynomial A)
     · intro b hb
       have:b≠j:=fun h=> hj (h ▸ hb)
       simp [this]
-
 end DerivX
-
 section Twist
-
-/-!
-## Frobenius twist
-
-If `∂R/∂Y = 0` and `∂R/∂X = 0` then `R ∈ F[Z][X²][Y²]`.  Taking square roots of
-the scalar coefficients and halving the `X`, `Y` exponents gives `T` with
-`R(X, Y, t²) = T(X, Y, t)²` (`triEval_frobLift`).  A root `P` of `R` at `z = t²`
-is then a root of `T` at `t`, and the line `U₀ + z^q U₁` becomes
-`U₀ + t^{2q} U₁`.  `T` is irreducible with half the `Y`-degree.
--/
-
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
-/-- The Frobenius square root on scalars. -/
 noncomputable def sqrtF:F →+* F:=((frobeniusEquiv F 2).symm:F ≃+* F).toRingHom
-
 @[simp] theorem sqrtF_sq (x:F):sqrtF x^2=x:=by
   have h:=frobenius_apply_frobeniusEquiv_symm F 2 x
   rw [frobenius_def] at h
   exact h
-
 theorem sqrtF_injective:Function.Injective (sqrtF:F→F):=
   (frobeniusEquiv F 2).symm.injective
-
-/-- Apply a coefficient map that preserves zero to every `Y`-coefficient. -/
 noncomputable def mapYCoeffs {A:Type*} [CommRing A] (g:A→A)
     (f:Polynomial A):Polynomial A:=
   ∑ j∈f.support,Polynomial.monomial j (g (f.coeff j))
-
 theorem coeff_mapYCoeffs {A:Type*} [CommRing A] (g:A→A) (hg:g 0=0)
     (f:Polynomial A) (j:ℕ):(mapYCoeffs g f).coeff j=g (f.coeff j):=by
   classical
@@ -109,27 +77,21 @@ theorem coeff_mapYCoeffs {A:Type*} [CommRing A] (g:A→A) (hg:g 0=0)
     · intro b hb
       have:b≠j:=fun h=> hj (h ▸ hb)
       simp [this]
-
-/-- Scalar Frobenius on all coefficients, then `X ↦ X²`, then `Y ↦ Y²`. -/
 noncomputable def frobLift:
     Polynomial (Polynomial (Polynomial F)) →+* Polynomial (Polynomial (Polynomial F)):=
   (Polynomial.expand (Polynomial (Polynomial F)) 2).toRingHom.comp
     ((Polynomial.mapRingHom (Polynomial.expand (Polynomial F) 2).toRingHom).comp
       (Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.mapRingHom (frobenius F 2)))))
-
-/-- The Frobenius twist of a polynomial in `F[Z][X²][Y²]`. -/
 noncomputable def twistPoly (R:Polynomial (Polynomial (Polynomial F))):
     Polynomial (Polynomial (Polynomial F)):=
   (mapYCoeffs (Polynomial.contract 2) (Polynomial.contract 2 R)).map
     (Polynomial.mapRingHom (Polynomial.mapRingHom sqrtF))
-
 theorem frobLift_eq (A:Polynomial (Polynomial (Polynomial F))):
     frobLift A=Polynomial.expand (Polynomial (Polynomial F)) 2
       ((A.map (Polynomial.mapRingHom (Polynomial.mapRingHom (frobenius F 2)))).map
         (Polynomial.expand (Polynomial F) 2).toRingHom):=by
   simp only [frobLift,RingHom.comp_apply,Polynomial.coe_mapRingHom]
   rfl
-
 theorem frobLift_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
     (hY:R.derivative=0) (hX:dXPoly R=0):
     frobLift (twistPoly R)=R:=by
@@ -160,8 +122,6 @@ theorem frobLift_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
   unfold twistPoly
   rw [hback,hR1]
   exact Polynomial.expand_contract 2 hY (by norm_num)
-
-/-- Squaring a value of `B(X, Q)` is evaluating the Frobenius-twisted `B` at `Q²`. -/
 theorem eval_map_frobenius_sq (B:Polynomial (Polynomial F)) (Q:Polynomial F):
     (B.map (frobenius (Polynomial F) 2)).eval (Q^2)=(B.eval Q)^2:=by
   calc (B.map (frobenius (Polynomial F) 2)).eval (Q^2) =
@@ -174,8 +134,6 @@ theorem eval_map_frobenius_sq (B:Polynomial (Polynomial F)) (Q:Polynomial F):
     _=(B.eval Q)^2:=by
         rw [frobenius_def]
         rfl
-
-/-- The key identity `R(X, Y, t²) = T(X, Y, t)²`. -/
 theorem triEval_frobLift (A:Polynomial (Polynomial (Polynomial F))) (t:F)
     (P:Polynomial F):
     triEval (frobLift A) (t^2) P=(triEval A t P)^2:=by
@@ -200,7 +158,6 @@ theorem triEval_frobLift (A:Polynomial (Polynomial (Polynomial F))) (t:F)
   rw [frobLift_eq,Polynomial.map_expand,Polynomial.expand_eval,Polynomial.map_map,
     Polynomial.map_map,hhom, ← Polynomial.map_map]
   exact eval_map_frobenius_sq _ P
-
 theorem natDegree_frobLift (A:Polynomial (Polynomial (Polynomial F))):
     (frobLift A).natDegree=A.natDegree*2:=by
   rw [frobLift_eq,Polynomial.natDegree_expand]
@@ -208,7 +165,6 @@ theorem natDegree_frobLift (A:Polynomial (Polynomial (Polynomial F))):
   rw [Polynomial.natDegree_map_eq_of_injective,Polynomial.natDegree_map_eq_of_injective]
   · exact Polynomial.map_injective _ (Polynomial.map_injective _ (frobenius_inj F 2))
   · exact Polynomial.expand_injective (by norm_num)
-
 theorem coeff_coeff_frobLift (A:Polynomial (Polynomial (Polynomial F))) (j a:ℕ):
     ((frobLift A).coeff (j*2)).coeff (a*2) =
       ((A.coeff j).coeff a).map (frobenius F 2):=by
@@ -218,7 +174,6 @@ theorem coeff_coeff_frobLift (A:Polynomial (Polynomial (Polynomial F))) (j a:ℕ
   rw [Polynomial.coeff_expand_mul (by norm_num),Polynomial.coe_mapRingHom,
     Polynomial.coeff_map]
   rfl
-
 theorem isUnit_of_isUnit_frobLift (A:Polynomial (Polynomial (Polynomial F)))
     (h:IsUnit (frobLift A)):IsUnit A:=by
   have h0:A.natDegree=0:=by
@@ -252,7 +207,6 @@ theorem isUnit_of_isUnit_frobLift (A:Polynomial (Polynomial (Polynomial F)))
   intro hz
   apply h2
   rw [hz,map_zero]
-
 theorem irreducible_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
     (hirr:Irreducible R) (hY:R.derivative=0) (hX:dXPoly R=0):
     Irreducible (twistPoly R):=by
@@ -268,23 +222,16 @@ theorem irreducible_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
     rcases h with h | h
     · exact Or.inl (isUnit_of_isUnit_frobLift a h)
     · exact Or.inr (isUnit_of_isUnit_frobLift b h)
-
 end Twist
-
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ScalarSecant
-
 open Polynomial B6401ContactKerD B6401QuotInterp
-
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 theorem eval_linear (F:ContactPoly K) (linear:F.natDegree≤1) (P:K[X]):
     evalContact F P=(F.coeff 0).eval P+(F.coeff 1).eval P*P.derivative:=by
   have e:F=C (F.coeff 0)+C (F.coeff 1)*(Polynomial.X:ContactPoly K):=by
@@ -296,7 +243,6 @@ theorem eval_linear (F:ContactPoly K) (linear:F.natDegree≤1) (P:K[X]):
       simp [coeff_mul_X]
   conv=> lhs;rw [e]
   simp [evalContact]
-
 theorem contact_coefficients (F:ContactPoly K) (linear:F.natDegree≤1)
     (inv:contactDeriv F=0):
     (F.coeff 1).derivative=0∧(F.coeff 0).derivative=dXPoly (F.coeff 1):=by
@@ -319,6 +265,5 @@ theorem contact_coefficients (F:ContactPoly K) (linear:F.natDegree≤1)
   calc
     (F.coeff 0).derivative = -dXPoly (F.coeff 1):=by linear_combination one
     _=dXPoly (F.coeff 1):=neg_two _
-
 end ProximityPrize.SubmissionBinaryLower.B6407ScalarSecant
 end

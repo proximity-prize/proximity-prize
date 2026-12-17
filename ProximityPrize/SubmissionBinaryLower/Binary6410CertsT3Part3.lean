@@ -1,11 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part2
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410CertsT3
 open B6407IntSmallCerts B6410PointSurplus
 set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 65536
-
 def certsT3_3Block0:List T3Cert:=[
   ⟨12,10,14,true,15,0,15728623,1048575,1979,100,10,8,2211,201,201,0,0,0,0,170,68,10000,0,5076000,1990519,668813671,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨12,10,14,true,16,0,16777198,1048575,1979,100,10,6,495000000,45000000,45000000,0,0,0,0,13333334,5000000,1000000000,0,427999999600,7168229,450152800,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -33,9 +31,7 @@ def certsT3_3Block0:List T3Cert:=[
   ⟨14,2,7,false,0,0,16777198,1048575,1979,100,40,6,73169442,36584721,0,0,95312501,0,0,5606618,0,1000000000,0,4040588220800,17948387,699898839,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,2,8,false,0,0,16777198,1048575,1979,100,40,6,78794442,39397221,0,0,92500000,0,0,5138889,0,1000000000,0,4139333328000,5913489,434657542,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block0_ok:certsT3_3Block0.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block1:List T3Cert:=[
   ⟨14,2,9,false,0,0,16777198,1048575,1979,100,14,5,118281830,59140915,0,0,127551021,0,0,6713212,0,1000000000,0,651736838584,12436211,995588917,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,2,10,false,0,0,16777198,1048575,1979,100,10,6,149971640,74985820,0,0,130000000,0,0,6500000,0,1000000000,0,430600000000,18535036,996448493,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -62,9 +58,7 @@ def certsT3_3Block1:List T3Cert:=[
   ⟨14,4,13,true,16,0,16777198,1048575,1979,100,10,6,546550721,57176343,46877712,0,14054055,0,0,7027028,6148649,1000000000,0,420972968300,2219974,111835091,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,4,13,true,18,0,18874348,1048575,1979,100,10,3,2,2,2,2,2,2,2,2214560,2337591,1000000000,2,284964658400,9299,4697836,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block1_ok:certsT3_3Block1.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block2:List T3Cert:=[
   ⟨14,4,14,true,16,0,16777198,1048575,1979,100,10,6,538844018,48985820,48985820,0,0,0,0,6500000,6500000,1000000000,0,422800000000,17441148,905432087,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,4,14,true,18,0,18874348,1048575,1979,100,8,6,21692185,7230729,0,0,0,0,0,3615365,3615365,1000000000,0,300382929920,5856079,135328825,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -91,9 +85,7 @@ def certsT3_3Block2:List T3Cert:=[
   ⟨14,6,15,true,18,0,18874348,1048575,1979,100,8,6,579943071,47119367,43043280,0,2038044,0,0,2038044,1585145,1000000000,0,315999998208,11690085,292709492,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,6,16,false,0,0,17825773,1048575,1979,100,8,6,1028525230,85937500,67405582,0,18531919,13237085,0,1323709,0,1000000000,0,329069784576,5027876,241663635,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block2_ok:certsT3_3Block2.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block3:List T3Cert:=[
   ⟨14,6,18,false,0,0,19922923,1048575,1979,100,8,6,986871531,69903580,69903580,0,0,0,0,0,0,1000000000,0,335000000000,22975517,729672707,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,8,8,false,0,0,16777198,1048575,1979,100,10,6,1119886558,114985820,0,0,90000001,130000000,0,0,0,1000000000,0,460999999800,24714233,586867877,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -120,9 +112,7 @@ def certsT3_3Block3:List T3Cert:=[
   ⟨14,10,12,true,16,0,16777198,1048575,1979,100,10,6,495000001,45000001,45000000,0,0,0,0,13333334,5000000,1000000000,0,425333333200,3323513,147118857,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,10,12,true,18,0,18874348,1048575,1979,100,20,4,0,0,0,0,0,0,0,8973214,2991071,1000000000,0,1086785741600,3173764,428926525,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block3_ok:certsT3_3Block3.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block4:List T3Cert:=[
   ⟨14,10,13,true,16,0,16777198,1048575,1979,100,10,6,495000000,45000000,45000001,0,0,0,0,11428572,5000000,1000000000,0,429142856800,9845847,753498227,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,10,13,true,18,0,18874348,1048575,1979,100,10,3,2,2,2,2,2,2,2,4722885,1836679,1000000000,2,285452779500,735454,968861601,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -149,12 +139,10 @@ def certsT3_3Block4:List T3Cert:=[
   ⟨14,14,16,false,0,0,17825773,1048575,1979,100,8,6,1195312500,85937500,85937500,0,0,18531919,0,0,0,1000000000,0,335000000000,15105589,902477565,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨14,14,18,false,0,0,19922923,1048575,1979,100,8,6,986871531,69903580,69903580,0,0,0,0,0,0,1000000000,0,335000000000,22975517,729672707,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block4_ok:certsT3_3Block4.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block5:List T3Cert:=[
   ⟨16,2,2,false,0,0,18874348,1048575,1979,100,8,2,0,0,0,0,8,8,0,0,0,1000,0,150368,1501586,679015709,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
-  ⟨16,2,3,false,0,0,18874348,1048575,1979,100,8,2,0,0,0,0,8,8,0,0,0,1000,0,150880,129101,610655520,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
+  ⟨16,2,3,false,0,0,18874348,1048575,1979,100,8,2,0,0,0,0,8,8,0,0,0,1000,0,150880,103192,610655520,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,2,4,false,0,0,18874348,1048575,1979,100,8,6,0,0,0,0,87152939,0,0,5447059,0,1000000000,0,279258259776,100122662,817983035,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,2,5,false,0,0,18874348,1048575,1979,100,40,6,75981942,37990971,0,0,92500000,0,0,5441177,0,1000000000,0,3889764700800,71569099,985265749,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,2,6,false,0,0,18874348,1048575,1979,100,8,2,5569198,2784599,0,0,15625000,0,0,868056,0,1000000000,0,148333332992,2300222,758397383,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -178,9 +166,7 @@ def certsT3_3Block5:List T3Cert:=[
   ⟨16,4,9,false,0,0,18874348,1048575,1979,100,8,6,173633377,43408345,0,0,43408345,0,0,2553433,0,1000000000,0,315619069440,30656219,718205995,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,4,10,false,0,0,18874348,1048575,1979,100,8,3,272847874,31805606,16180606,0,15625000,0,0,868056,0,1000000000,0,201333332480,12911,3102638,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block5_ok:certsT3_3Block5.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block6:List T3Cert:=[
   ⟨16,4,11,false,0,0,18874348,1048575,1979,100,8,4,10866953,2716740,2,2,23437503,2,2,1233555,2,1000000000,2,244684203776,1666665,826552709,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,4,12,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,26154240,2,2,2,2,2,2,1000000000,2,253999998720,616271,414190049,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -207,9 +193,7 @@ def certsT3_3Block6:List T3Cert:=[
   ⟨16,8,9,false,0,0,18874348,1048575,1979,100,8,3,189894800,23736850,0,0,23736850,23736850,0,0,0,1000000000,0,199923366400,6584296,715088557,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,8,10,false,0,0,18874348,1048575,1979,100,8,4,332545339,23437502,20720765,2,2716740,2,2,271676,2,1000000000,2,253095868672,1859094,859972355,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block6_ok:certsT3_3Block6.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block7:List T3Cert:=[
   ⟨16,8,11,false,0,0,18874348,1048575,1979,100,8,4,332545339,23437503,20720765,2,2716740,2,2,246979,2,1000000000,2,253209674624,1317911,767458056,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,8,12,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,26154240,2,2,2,2,2,2,1000000000,2,253999999232,1043561,701348858,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -236,9 +220,7 @@ def certsT3_3Block7:List T3Cert:=[
   ⟨16,12,17,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,26154240,2,2,2,2,2,2,1000000000,2,253999999744,496099,333408656,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,12,18,false,0,0,19922923,1048575,1979,100,8,6,986871531,69903580,69903580,0,0,0,0,0,0,1000000000,0,335000000000,22975517,729672707,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block7_ok:certsT3_3Block7.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3Block8:List T3Cert:=[
   ⟨16,14,14,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,2,2,2,26154240,2,2,2,1000000000,2,253999999872,1352014,908630325,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,14,15,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,26154240,2,2,2,2,2,2,1000000000,2,254000000000,689943,463682038,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -249,37 +231,26 @@ def certsT3_3Block8:List T3Cert:=[
   ⟨16,16,17,false,0,0,18874348,1048575,1979,100,8,4,386880091,26154240,26154240,2,2,2,2,2,2,1000000000,2,254000000000,587033,394519175,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
   ⟨16,16,18,false,0,0,19922923,1048575,1979,100,8,6,986871531,69903580,69903580,0,0,0,0,0,0,1000000000,0,335000000000,22975517,729672707,⟨false,0,0,0,0,0,0,0,0,0⟩⟩
 ]
-
 theorem certsT3_3Block8_ok:certsT3_3Block8.all checkT3Entry=true:=by decide +kernel
-
 def certsT3_3:List T3Cert:=certsT3_3Block0 ++ certsT3_3Block1 ++ certsT3_3Block2 ++ certsT3_3Block3 ++ certsT3_3Block4 ++ certsT3_3Block5 ++ certsT3_3Block6 ++ certsT3_3Block7 ++ certsT3_3Block8
-
 theorem certsT3_3_ok:certsT3_3.all checkT3Entry=true:=by
   simp only [certsT3_3,List.all_append,certsT3_3Block0_ok,certsT3_3Block1_ok,certsT3_3Block2_ok,certsT3_3Block3_ok,certsT3_3Block4_ok,certsT3_3Block5_ok,certsT3_3Block6_ok,certsT3_3Block7_ok,certsT3_3Block8_ok,Bool.true_and]
-
 def certsT3All:List T3Cert:=certsT3_0 ++ certsT3_1 ++ certsT3_2 ++ certsT3_3
-
 theorem certsT3All_ok (c:T3Cert) (hc:c∈certsT3All):checkT3Entry c=true:=by
   have checked:certsT3All.all checkT3Entry=true:=by
     simp only [certsT3All,List.all_append,certsT3_0_ok,certsT3_1_ok,
       certsT3_2_ok,certsT3_3_ok,Bool.true_and]
   exact List.all_eq_true.mp checked c hc
-
--- Table coverage follows.
-
 open B6401Params hiding A
 open B6410CertsT1T2 (splitLeading splitLeading_spec)
 open B6410CertsT1T2 (cMax checkLiveCover exists_mem_of_checkLiveCover)
 abbrev checkT3_2BEntry:=B6410PointSurplus.checkT3_2BCert
-
 def t3ExpectedTriples:List (ℕ × ℕ × ℕ):=
   ((List.range 11).map fun i=> 2*(i+1)).flatMap fun d2=>
     (((List.range 11).map fun j=> 2*(j+1)).filter (· ≤ d2)).flatMap fun dg=>
       ((List.range 25).filter fun d1=> dg≤ d1 && (d1≤ d2+1 || d1 % 2 == 0)).map fun d1=> (d2,dg,d1)
-
 def t3ExpectedDStars (m0:ℕ):List ℕ:=
   m0::((List.range 13).map (2 * ·)).filter (m0 < ·)
-
 def checkT3Run (d2 dg d1:ℕ) (run:List T3Cert):Bool:=
   let m0:=max (d2+2) (d1+1)
   let noDs:=run.filter fun c=> !c.hasDStar && c.mode == 0
@@ -299,15 +270,12 @@ def checkT3Run (d2 dg d1:ℕ) (run:List T3Cert):Bool:=
           c.hasDStar && c.dStar == ds &&
           (c.mode == 0 || c.mode == 1 || (d2 == 8 && dg == 8 && d1 == 10 && ds == 11 && c.mode == 3))
         checkLiveCover (fun c=> (c.cLoNum,c.cLoDen)) (fun c=> (c.cHiNum,c.cHiDen)) (ds*wY - 2) wY 1979 100 runDs
-
 def checkT3Sync:List (ℕ × ℕ × ℕ)→List T3Cert→Bool
   | [],_=> true
   | (d2,dg,d1)::ts,rem=>
       let pr:=splitLeading (fun c=> c.d2 == d2 && c.dg == dg && c.d1 == d1) rem
       checkT3Run d2 dg d1 pr.1 && checkT3Sync ts pr.2
-
 theorem t3Sync_ok:checkT3Sync t3ExpectedTriples certsT3All=true:=by decide +kernel
-
 lemma checkT3Sync_mem: ∀ (ts:List (ℕ × ℕ × ℕ)) (rem:List T3Cert),
     checkT3Sync ts rem=true →
     ∀ t∈ts, ∃ run:List T3Cert,
@@ -330,14 +298,6 @@ lemma checkT3Sync_mem: ∀ (ts:List (ℕ × ℕ × ℕ)) (rem:List T3Cert),
         exact ⟨hmem,hpred.1.1,hpred.1.2,hpred.2⟩
       · obtain ⟨run,hrun_m,hrun_ok⟩:=ih _ hchk.2 t htas
         exact ⟨run,fun c hc=> ⟨hsp.2 c (hrun_m c hc).1,(hrun_m c hc).2⟩,hrun_ok⟩
-
-/-- **Exhaustive Table 3 Certificate Lookup Theorem:**
-For EVERY valid `(d2, dg, d1, dStar)` and EVERY `cVal ∈ [dStar - 2/wY, 51/2]`:
-- Either there exists `c ∈ certsT3All` with `checkT3Entry c = true` covering `cVal` with
-  `(c.hasDStar = false ∧ c.mode = 0) ∨ (c.hasDStar = true ∧ c.dStar = dStar ∧ (c.mode = 0 ∨ c.mode = 1 ∨ (d2 = 8 ∧ dg = 8 ∧ d1 = 10 ∧ dStar = 11 ∧ c.mode = 3)))`,
-- Or `(d2, dg, d1, dStar) = (8, 6, 10, 11)` AND BOTH:
-  - (2A cover) `∃ c ∈ certsT3All` covering `cVal` with `c.hasDStar = true ∧ c.dStar = 11 ∧ (c.mode = 3 ∨ c.mode = 0)`,
-  - (2B cover) `(∃ b ∈ certsT3_2B, checkT3_2BEntry b = true ∧ b covers cVal) ∨ (∃ c ∈ certsT3All, c.hasDStar = true ∧ c.dStar = 11 ∧ c.mode = 0 ∧ c covers cVal)`! -/
 theorem exists_t3Cert (d2 dg d1 dStar:ℕ)
     (hd2_lo:2≤ d2) (hd2_hi:d2≤22) (hd2_ev:d2 % 2=0)
     (hdg_lo:2≤ dg) (hdg_hi:dg≤ d2) (hdg_ev:dg % 2=0)
@@ -430,5 +390,4 @@ theorem exists_t3Cert (d2 dg d1 dStar:ℕ)
       · exact Or.inl hm0
       · exact Or.inr (Or.inl hm1)
       · exact Or.inr (Or.inr ⟨rfl,rfl,rfl,rfl,hm3⟩)
-
 end ProximityPrize.SubmissionBinaryLower.B6410CertsT3

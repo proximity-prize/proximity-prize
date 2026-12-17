@@ -14,7 +14,6 @@ section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem low_roots [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):
     ∃ (z:F) (w:F[X]),z≠0∧w.natDegree=1 ∧
       ∀ x:F,S.e.IsRoot x →
@@ -63,7 +62,6 @@ theorem low_roots [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):
     rootMultiplicity_mul (mul_ne_zero gn (pow_ne_zero _ dn)),mult_pow _ dn,cheap x hB]
   have one:B.rootMultiplicity x=1:=by omega
   rw [one,mul_zero,add_zero]
-
 theorem high_roots [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):
     ∃ (d w:F[X]),d≠0∧d.natDegree≤10∧w.natDegree≤10 ∧
       ∀ x:F,S.e.IsRoot x→W.rootMultiplicity x=a.rootMultiplicity x+1 →
@@ -112,12 +110,9 @@ theorem high_roots [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):
   norm_num at atx
   have xp:=(rootMultiplicity_pos f.en).mpr hx
   exact (rootMultiplicity_pos nr).mp (by omega)
-
 end
 section
-
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
-
 omit [CharP F 2] in
 theorem scale_eq (f:Split S η p) (e0:S.e.natDegree=0)
     (u v:F[X]) (eq:u*(S.J*S.e^127)=v*S.U):
@@ -137,7 +132,6 @@ theorem scale_eq (f:Split S η p) (e0:S.e.natDegree=0)
   rw [←aa,←bb,←hz] at eq
   rw [show (2:ℕ)^7=127+1 by decide,pow_succ] at eq ⊢
   linear_combination eq
-
 theorem scalar_eq (η:BF64 →+* F) (q:F[X]) (qd:q.natDegree≤160)
     (u v:F[X]) (un:u≠0) (vn:v≠0)
     (eq:u*(linear η high5+q)=v*(linear η low5+q^(2^7))) (cop:IsCoprime u v)
@@ -179,20 +173,17 @@ theorem scalar_eq (η:BF64 →+* F) (q:F[X]) (qd:q.natDegree≤160)
   have an:a≠0:=fun z=> un (by rw [←ha,z,map_zero])
   apply no_scalar η q (by omega) (a⁻¹*b)
   rw [map_mul,hb,mul_assoc,←eq,←ha,←mul_assoc,←map_mul,inv_mul_cancel₀ an,map_one,one_mul]
-
 theorem independent [IsAlgClosed F] (f:Split S η p) (u v:F[X]) (un:u≠0) (vn:v≠0)
     (eq:u*(S.J*S.e^127)=v*S.U) (cop:IsCoprime u v)
     (du:u.natDegree≤2000) (dv:v.natDegree≤2000):False:=by
   obtain ⟨ed,pd,pur⟩:=ratio_low f u v un vn eq cop du dv
   obtain ⟨q,qd,hq⟩:=scale_eq f ed u v eq
   exact scalar_eq η q (qd.trans pd) u v un vn hq cop pur
-
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem no_link [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):False:=by
   obtain ⟨z,w,zn,wd,hlo⟩:=low_roots f t
   obtain ⟨d,r,dn,dd,rd,hhi⟩:=high_roots f t
@@ -226,13 +217,11 @@ theorem no_link [IsAlgClosed F] (f:Split S η p) (t:Link S a b c Zp W):False:=by
   have es:=sum_multiplicities_eq_degree S.e R (by exact Finset.Subset.refl _)
   have cut:=(Finset.sum_le_sum pt).trans (sum_multiplicities_le_degree U R)
   omega
-
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem three_terms [IsAlgClosed F] (f:Split S η p) (ad:a.natDegree≤900)
     (bd:b.natDegree≤900) (cd:c.natDegree≤900)
     (large:15104≤ S.U.natDegree)
@@ -281,10 +270,8 @@ theorem three_terms [IsAlgClosed F] (f:Split S η p) (ad:a.natDegree≤900)
     omega
   obtain ⟨Zp,W,t⟩:=build_link f az bn cn ad bd cd large eq
   exact no_link f t
-
 def Joint (S:Source F) (R:Finset F):Prop:=
   ∀ x∈R,S.J.eval x=0∧S.U.eval x=0∧S.e.eval x≠0
-
 omit [CharP F 2] in
 theorem vanish_on (r:F[X]) (R:Finset F)
     (small:r.natDegree < R.card) (z: ∀ x∈R,r.eval x=0):r=0:=by
@@ -295,7 +282,6 @@ theorem vanish_on (r:F[X]) (R:Finset F)
   have cut:=(Finset.card_le_card sub).trans
     ((Multiset.toFinset_card_le _).trans (card_roots' r))
   omega
-
 theorem four_terms [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
     (m:900< R.card) (large:15104≤ S.U.natDegree)
     (d:F[X]) (ad:a.natDegree≤900) (bd:b.natDegree≤900)
@@ -312,13 +298,11 @@ theorem four_terms [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
   rw [dz,zero_mul,zero_mul,add_zero] at eq
   obtain ⟨ha,hb,hc⟩:=three_terms f ad bd cd large eq
   exact ⟨ha,hb,hc,dz⟩
-
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem full_square [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
     (k:ℕ) (hk:k≤900) (m:900< R.card) (large:15104≤ S.U.natDegree)
     (w:Bool × Bool × Fin (k+1)→F) (hn:w≠0):
@@ -357,7 +341,6 @@ theorem full_square [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
     · exact bb
     · exact aa
   exact row_zero _ zr t
-
 omit [CharP F 2] in
 theorem reversed_square (f:Split S η p) (k:ℕ)
     (sm:k< S.J.natDegree) (gap:S.J.natDegree+k< S.U.natDegree)
@@ -384,7 +367,6 @@ theorem reversed_square (f:Split S η p) (k:ℕ)
     ring
   rw [eq]
   exact ind
-
 omit [CharP F 2] in
 theorem new_square_cut (S:Source F) (c k M:ℕ)
     (pj:Packed S 1 0 c S.J) (pe:Packed S 1 0 c S.e)
@@ -413,13 +395,11 @@ theorem new_square_cut (S:Source F) (c k M:ℕ)
   obtain ⟨p,hp,dp,cut⟩:=interpolateWith S P 1 S.ℓ (c+k) 3 _ pk top
     ind low count'
   exact ⟨3,by decide,p,hp,dp.trans_lt high,cut⟩
-
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem cut_card {M:ℕ} (a:Cut S M) {R:Finset F} (rt:Joint S R):R.card≤ M:=by
   obtain ⟨r,rp,q,qn,qd,eq⟩:=a
   have cut (x:F) (hx:x∈R):r≤q.rootMultiplicity x:=by
@@ -431,7 +411,6 @@ theorem cut_card {M:ℕ} (a:Cut S M) {R:Finset F} (rt:Joint S R):R.card≤ M:=by
   have a:=(Finset.sum_le_sum cut).trans (sum_multiplicities_le_degree q R)
   rw [Finset.sum_const,smul_eq_mul] at a
   exact Nat.le_of_lt_succ (Nat.lt_of_mul_lt_mul_right (a.trans_lt qd))
-
 theorem joint_128 [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
     (bound:S.U.natDegree≤32000):3*R.card≤18600+S.U.natDegree:=by
   by_cases sm:S.U.natDegree≤15104
@@ -454,13 +433,11 @@ theorem joint_128 [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
     (by rw [f.len];decide) (by omega) (by decide)
   have c:=cut_card a rt
   omega
-
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-
 theorem finish_joint [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R):
     3*R.card≤18600+S.U.natDegree:=by
   by_cases small:S.U.natDegree≤32000
@@ -471,7 +448,6 @@ theorem finish_joint [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R
   have top:=f.top
   rw [f.jd] at high
   omega
-
 theorem make_split (η:BF64 →+* F) (u v M:F[X])
     (un:u≠0) (vn:v≠0) (red:IsCoprime u v)
     (sm:u.natDegree=v.natDegree+16384)
@@ -511,7 +487,6 @@ theorem make_split (η:BF64 →+* F) (u v M:F[X])
     linear_combination t
   exact ⟨S,p,⟨rfl,⟨7,rfl⟩,un,vn,nz,red,cop,add_linear _ _,add_linear _ _,ej,eu,sm,top⟩,
     rfl,rfl,rfl⟩
-
 theorem make_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
     (eq:M=linear η low5+(linear η high5)^(2^7))
     (deg:M.natDegree=2097152) (dn:D≠0) (jn:J≠0)
@@ -538,7 +513,6 @@ theorem make_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   have degs:=congrArg natDegree src
   rw [natDegree_mul f.un gn,natDegree_C_mul nn] at degs
   exact ⟨S,p,g,f,gn,by rw [us,hj],by rw [vs,hd],degs⟩
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero

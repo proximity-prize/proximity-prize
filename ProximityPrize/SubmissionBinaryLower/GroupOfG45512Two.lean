@@ -10,18 +10,14 @@ set_option Elab.async false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8000
 open FifthJet.Trial
-
 def gSpec45 : Spec := ⟨-12,0,0,-3,-4,-5,2,9,-12,-12,-9,-6,-3,0,-4,-12,-3,false,9,3⟩
-
 variable {m b ν y z H G L h K r w a i : ℤ}
-
 theorem condense45 (tab : Table45 m z b ν y) (lo : min 0 b≤ν) :
     Table45 m z b (min 0 b) y := by
   obtain ⟨a,b0,c,d⟩ := tab
   refine ⟨a,b0,fun h => ?_,fun h => by have := d h; omega⟩
   obtain ⟨l,r,s,t,u,v,w,_⟩ := c h
   exact ⟨l,r,s,t,u,v,w,by omega⟩
-
 theorem gInfo45 (hm : 1≤ m) (hb : 0≤ b) (hn : 0≤ν)
     (p : Table45 m z b ν y) : Info gSpec45 m b ν y z := by
   obtain ⟨_,_,simple,multi⟩ := p
@@ -36,12 +32,10 @@ theorem gInfo45 (hm : 1≤ m) (hb : 0≤ b) (hn : 0≤ν)
     intro h
     obtain ⟨h0,h2,h3,h4,h5,h6,h7,hZ⟩ := simple h
     first | omega | (intro hh; exact ⟨h6 hh,trivial⟩)
-
 def Zero45 (H t L xT yT : ℤ) : Prop :=
   (t=0 ∧ 0≤ L ∧ 0≤ xT ∧ 0≤ yT) ∨ (4*t=H ∧ -4*H≤ yT) ∨
   (4*t=2*H ∧ -8*H≤ yT) ∨ (3*H≤4*t ∧ -12*H≤ yT) ∨
   (4*t≤ -H ∧ 3*(4*t)≤ yT)
-
 theorem zero45 (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(z+t))
     (hL0 : b%2=0 → 0 ≤ L) (hh4 : 4∣b → 0≤ h)
     (p : Table45 (0/H) (z/H) b (min 0 b) y) : Zero45 H t L (H*h) (H*y) := by
@@ -71,12 +65,10 @@ theorem zero45 (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4*(
     exact .inr (.inr (.inr (.inl ⟨by nlinarith only [hH,hv,x],by nlinarith only [hH,hy]⟩)))
   have hy : 3*v≤ y := by split at big <;> omega
   exact .inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hv,x],by nlinarith only [hH,hy,hv]⟩)))
-
 def Far45 (H t yT : ℤ) : Prop :=
   (4*t≤0 ∧ -12*H+3*(4*t)≤ yT) ∨ (4*t=H ∧ -12*H≤ yT) ∨
   (2*H≤4*t ∧ 4*t≤4*H ∧ 3*(4*t)-15*H≤ yT) ∨
   (5*H≤4*t ∧ 4*t≤6*H ∧ -4*H≤ yT) ∨ (7*H≤4*t ∧ -12*H≤ yT)
-
 theorem far45 {t : ℤ} (hH : 16≤ H) (hb : H*b=4*t)
     (hm : 1≤ m) (p : Table45 m z b (min 0 b) y) : Far45 H t (H*y) := by
   have h : -12+3*min 0 b≤ y ∧ (2≤ b → b≤4 → 3*b-15≤ y) ∧ (5≤ b → b≤6 → -4≤ y) := by
@@ -96,7 +88,6 @@ theorem far45 {t : ℤ} (hH : 16≤ H) (hb : H*b=4*t)
       by nlinarith only [hH,hy]⟩)))
   have hy : -12≤ y := by omega
   exact .inr (.inr (.inr (.inr ⟨by nlinarith only [hH,hb,x],by nlinarith only [hH,hy]⟩)))
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
@@ -109,13 +100,11 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
     n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : 4*H ≤ G) : 4*H ≤ c := by
   obtain ⟨m,rfl⟩ := hd
@@ -123,14 +112,12 @@ private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
   have hp : 4 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
   have mm : 4 ≤ m - m%2 := by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t : ℤ} (hH : 16 ≤ H) (ht : H*b = 4*t)
     (le : 4*t ≤ 15*H) : 4*t ≤ 14*H ∨ 4*t = 15*H := by
   by_cases hb : b ≤ 14
   · left; nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hg : n.secondNumerator=0) (he : n.finalSource=1) :
     n.secondNumerator-n.firstDirection < 2*n.terminalDenominator+n.finalSource := by
@@ -154,9 +141,7 @@ private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have en := pr.effective_pole_nonneg
   unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
   omega
-
 namespace Point39
-
 structure Valid45 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -183,9 +168,7 @@ structure Valid45 (t : ℤ) (d : Spec) (P : Weight) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     0≤ P.localPrice K r w G e c L xT yT z v i b e
-
 end Point39
-
 theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -362,7 +345,6 @@ theorem Point39.apply45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       exact .inl ⟨by rw [←b7] at ht; omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
@@ -372,7 +354,6 @@ set_option Elab.async false
 set_option maxHeartbeats 11500000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24700,568,696,0,0,0,49400,50428,32357,49400,506⟩ := by
   constructor
@@ -383,7 +364,6 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo : 256 ≤ H := by clear * - range; omega
     obtain ⟨vre,vrw,vk,vw⟩ := numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -633,7 +613,6 @@ theorem Point39.validG45256One : Valid45 256 gSpec45 ⟨10884,13847,6756,7316,24
     · have vm := hmt (by linarith)
       by_cases lg : G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24700,569,696,0,0,0,49400,50414,32357,31799,503⟩ := by
@@ -645,7 +624,6 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo : 256 ≤ H := by clear * - range; omega
     obtain ⟨vre,vrw,vk,vw⟩ := numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -883,7 +861,6 @@ theorem Point39.validG45256Two : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24
     · have vm := hmt (by linarith)
       by_cases lg : G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24700,569,696,0,0,0,49400,50414,32357,31799,503⟩ := by
@@ -895,7 +872,6 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo : 256 ≤ H := by clear * - range; omega
     obtain ⟨vre,vrw,vk,vw⟩ := numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1124,7 +1100,6 @@ theorem Point39.validG45256Four : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     · have vm := hmt (by linarith)
       by_cases lg : G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,24700,569,696,0,0,0,49400,50414,32357,31799,503⟩ := by
@@ -1136,7 +1111,6 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo : 256 ≤ H := by clear * - range; omega
     obtain ⟨vre,vrw,vk,vw⟩ := numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1365,7 +1339,6 @@ theorem Point39.validG45256Five : Valid45 256 gSpec45 ⟨10832,13885,6778,7296,2
     · have vm := hmt (by linarith)
       by_cases lg : G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373,24700,508,726,0,0,0,49400,50414,32357,49400,498⟩ := by
@@ -1377,7 +1350,6 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
-
     have zlo : 512 ≤ H := by clear * - range; omega
     obtain ⟨vre,vrw,vk,vw⟩ := numZero50 qn50 hw gap hn hv3
     clear qn50
@@ -1588,7 +1560,6 @@ theorem Point39.validG45512Two : Valid45 (-512) gSpec45 ⟨10874,13843,6694,7373
     · have vm := hmt (by linarith)
       by_cases lg : G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -34,7 +30,6 @@ variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-
 theorem flat_side {a b:K[X]} (cp:IsCoprime a b) (h:(a*b).derivative=0):
     a.derivative=0:=by
   rw [derivative_mul] at h
@@ -46,11 +41,9 @@ theorem flat_side {a b:K[X]} (cp:IsCoprime a b) (h:(a*b).derivative=0):
     by_contra! p
     have hm:a.natDegree=0:=by omega
     exact n (by rw [eq_C_of_natDegree_eq_zero hm,derivative_C])))
-
 theorem split_flat (h:(p.r₀*p.r₁).derivative=0):
     p.r₀.derivative=0∧p.r₁.derivative=0:=
   ⟨flat_side p.cop h,flat_side p.cop.symm (by rw [mul_comm];exact h)⟩
-
 theorem point_flat {R:KerD45Data} {n e t:K[X]} (cn:IsCoprime n e)
     (an:IsCoprime e (R.gj 2)) (tn:IsCoprime e t)
     (c:liftC R n (e*t)=0) {ξ:L₀} (rt:zmap ξ e=0):zmap ξ e.derivative=0:=by
@@ -63,7 +56,6 @@ theorem point_flat {R:KerD45Data} {n e t:K[X]} (cn:IsCoprime n e)
     zero_pow (by decide:4≠0),mul_zero,add_zero,zero_add,map_zero] at h
   by_contra ne
   exact mul_ne_zero (mul_ne_zero nz (mul_ne_zero ne tz)) (mul_ne_zero az (pow_ne_zero _ nz)) h
-
 include x in
 theorem full_gap {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
     (cop:IsCoprime (p.r y) (p.r₀*p.r₁).derivative):
@@ -95,5 +87,4 @@ theorem full_gap {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
   rw [u.same y hy.mem,re,natDegree_mul gn (right_ne_zero_of_mul hn),ed,add_zero]
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -1,11 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.QuotientDimension
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
 set_option autoImplicit false
-
-/-- Dimension bound for a bad source submodule when its cofactors can be
-injected into the cleared, capped cofactor space. -/
 theorem exists_outside_bad {K U E Z C:Type*} [Field K]
     [AddCommGroup U] [Module K U] [FiniteDimensional K U]
     [AddCommGroup E] [Module K E] [FiniteDimensional K E]
@@ -22,5 +18,4 @@ theorem exists_outside_bad {K U E Z C:Type*} [Field K]
   refine ⟨u,rowsZero,?_⟩
   intro hu
   exact notRange ⟨⟨source u,hu⟩,rfl⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback

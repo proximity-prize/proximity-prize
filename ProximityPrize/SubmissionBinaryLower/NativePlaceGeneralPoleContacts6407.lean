@@ -2,20 +2,12 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanion6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareMass6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareContacts6407
 set_option Elab.async false
-
--- merged module NativePlaceGeneralPoleArithmetic6407
 section Merged_NativePlaceGeneralPoleArithmetic6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
-
-/-- Scalar summation at an exterior or low point. The local derivative
-arguments below distinguish the diagonal θ=m, where the parity matters. -/
 theorem general_pole_low_arithmetic (e m θ d h : ℤ)
     (e01 : e=0 ∨ e=1) (m0 : 0≤ m) (q0 : 0≤θ)
     (quot : min (-2*e) (θ-2*m-2*e)≤ h)
@@ -46,8 +38,6 @@ theorem general_pole_low_arithmetic (e m θ d h : ℤ)
       omega
     · rw [min_eq_right h₁] at quot
       omega
-
-/-- The two high-site Wronskian alternatives give regularity with no loss. -/
 theorem general_pole_high_arithmetic (m θ d h : ℤ) (m0 : 0≤ m) (q0 : 0≤θ)
     (quot : min 0 (θ-2*m-2)≤ h)
     (fast : θ≤ m → 2*m+2-θ≤ d)
@@ -63,20 +53,13 @@ theorem general_pole_high_arithmetic (m θ d h : ℤ) (m0 : 0≤ m) (q0 : 0≤θ
     omega
   · rw [min_eq_right h₁] at quot
     omega
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
-/-- A derivative with a finite lower order still has a lower order
-when the leading exponent is even. -/
 theorem rational_derivative_lower_of_bound (x : F) {f : E}
     (fn : f≠0) (dn : rationalDerivative f≠0) (m : ℤ) (h : m≤ ord x f) :
     m-m%2≤ ord x (rationalDerivative f) := by
   have d := rational_derivative_lower_order x fn dn
   omega
-
-/-- A regular product derivative detects a zero of its polynomial
-coefficient at an odd pole of the rational factor. -/
 theorem odd_pole_forces_positive_order (x : F) {a v : E}
     (an : a≠0) (vn : v≠0) (a0 : 0≤ ord x a)
     {m : ℤ} (mpos : 0< m) (odd : m%2=1) (vord : ord x v= -m)
@@ -90,9 +73,6 @@ theorem odd_pole_forces_positive_order (x : F) {a v : E}
   have regD := reg.resolve_left dn
   rw [ordD,ord_mul x an vn,aeq,vord] at regD
   omega
-
-/-- At an exterior odd pole, the two native regular derivatives force the
-odd part of the leading-middle product divided by the locator to vanish. -/
 theorem general_exterior_odd_part (x : F) {a b v M f O : E}
     (an : a≠0) (bn : b≠0) (vn : v≠0) (Mn : M≠0) (On : O≠0)
     (a0 : 0≤ ord x a) (b0 : 0≤ ord x b)
@@ -111,33 +91,21 @@ theorem general_exterior_odd_part (x : F) {a b v M f O : E}
   have d := rational_derivative_lower_of_bound x fn fd 2 h
   rw [of,ord_pow x On] at d
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralPoleArithmetic6407
-
--- merged module NativePlaceGeneralPoleLow6407
 section Merged_NativePlaceGeneralPoleLow6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6600
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 theorem general_ord_zero (x : F) : ord x (0:E)=0 :=
   square_polar_ord_zero x
-
 theorem general_derivative_zero : rationalDerivative (0:E)=0 := by
   rw [←map_zero (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_zero,map_zero]
-
-/-- Additive finite-order bounds with arbitrary zero summands. -/
 theorem general_ord_add_lower (x : F) {a b : E} (hn : a+b≠0) {u v : ℤ}
     (au : a=0 ∨ u≤ ord x a) (bv : b=0 ∨ v≤ ord x b) :
     min u v≤ ord x (a+b) := by
@@ -148,7 +116,6 @@ theorem general_ord_add_lower (x : F) {a b : E} (hn : a+b≠0) {u v : ℤ}
   · rw [bz,add_zero] at hn ⊢
     exact (min_le_left _ _).trans (au.resolve_left hn)
   exact (min_le_min (au.resolve_left az) (bv.resolve_left bz)).trans (min_le_ord_add x az bz hn)
-
 theorem general_ord_polar (x : F) {q v p M a g R : E}
     (qn : q≠0) (vn : v≠0) (Mn : M≠0) (an : a≠0) (gn : g≠0)
     (gu : ord x g=0) (line : q*v+p=M*a*(g*R)^2)
@@ -169,7 +136,6 @@ theorem general_ord_polar (x : F) {q v p M a g R : E}
   rw [h.2,ord_mul x (mul_ne_zero Mn an) (pow_ne_zero _ (mul_ne_zero gn Rn)),
     ord_mul x Mn an,ord_pow x (mul_ne_zero gn Rn),ord_mul x gn Rn,gu,zero_add] at e
   exact ⟨Rn,by simpa only [Nat.cast_ofNat] using e⟩
-
 theorem general_quotient_order (x : F) {q v r M U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0) (rep : M^2*U=r+q*v^2)
     (valuation : -ord x v≤ max 0 (-ord x v)) (rmin : r=0 ∨ 0≤ ord x r) :
@@ -183,9 +149,6 @@ theorem general_quotient_order (x : F) {q v r M U : E}
   have lower := general_ord_add_lower x n rmin qv
   rw [←rep,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn] at lower
   omega
-
-/-- At every exterior point and at every order-zero/one original point,
-the actual differentiated Wronskians bound the nonsquare polar price. -/
 theorem general_pole_off_high (x : F) {a b p q r v M f O g R k U : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0)
     (kn : k≠0) (Un : U≠0) (gu : ord x g=0)
@@ -286,28 +249,17 @@ theorem general_pole_off_high (x : F) {a b p q r v M f O g R k U : E}
       omega
   rw [ord_mul x ds Un]
   exact general_pole_low_arithmetic e m θ d h e01 m0 q0 hb fast slow diag
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralPoleLow6407
-
--- merged module NativePlaceGeneralPoleHigh6407
 section Merged_NativePlaceGeneralPoleHigh6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6900
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
-/-- The high-site diagonal forces a single zero of f from the two-term
-Wronskian identity. -/
 private theorem diagonal_coefficient_order (x : F) {a b q M f O lam : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (On : O≠0) (ln : lam≠0)
     (mO : ord x M=1) (o0 : ord x O=0) (l0 : ord x lam=0)
@@ -328,9 +280,6 @@ private theorem diagonal_coefficient_order (x : F) {a b q M f O lam : E}
   rw [←e,ord_mul x ln lFn,l0,zero_add,frep,ord_div x (mul_ne_zero an bn) Mn,
     ord_mul x an bn,mO,oe] at zz
   omega
-
-/-- All translated high-site cases clear the finite differentiated pole,
-including coincidence, finite mismatch, and a pole of the plane itself. -/
 theorem general_pole_high (x : F) {a b p q r V M f O g R k U lam : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0) (ln : lam≠0)
     (kn : k≠0) (Un : U≠0) (gu : ord x g=0) (l0 : ord x lam=0)
@@ -451,7 +400,6 @@ theorem general_pole_high (x : F) {a b p q r V M f O g R k U lam : E}
     have k := kd Rn
     omega
   exact general_pole_high_arithmetic m θ d h m0 q0 hb fast slow
-
 theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0) (ln : lam≠0)
     (kn : k≠0) (Un : U≠0) (gu : ord x g=0) (l0 : ord x lam=0)
@@ -547,32 +495,22 @@ theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
     have k1 := kd Rn
     omega
   · omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralPoleHigh6407
-
--- merged module NativePlaceGeneralPoleContacts6407
 section Merged_NativePlaceGeneralPoleContacts6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407ExteriorHasse B6407TerminalResultant
 open B6407HighThreeProfile B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem bound_on_product (x : K) (a b : E) (an : a≠0)
     (n m : ℤ) (h : n≤ ord x a) (k : b=0 ∨ m≤ ord x b) :
     a*b=0 ∨ n+m≤ ord x (a*b) := by
@@ -580,7 +518,6 @@ private theorem bound_on_product (x : K) (a b : E) (an : a≠0)
   · exact Or.inl (by rw [bn,mul_zero])
   rw [ord_mul x an bn]
   exact Or.inr (add_le_add h (k.resolve_left bn))
-
 theorem native_high_shifted_r_order_two {D : KerD45Data} (i : I) (hi : 2≤ D.k i)
     (bn : D.gj 1≠0) (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -603,9 +540,6 @@ theorem native_high_shifted_r_order_two {D : KerD45Data} (i : I) (hi : 2≤ D.k 
   have d := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
   rw [rootMultiplicity_mul (mul_ne_zero bn cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
   exact Or.inr (by change 2≤ r_y.rootMultiplicity x; omega)
-
-/-- The genuine ordinary mixed derivatives give all three high-site
-orders used by the differentiated pole estimate. -/
 theorem native_high_shifted_three_wronskians {D : KerD45Data} (S : KerD45Syzygy D)
     (i : I) (hi : 2≤ D.k i) (cap : D.k i≤3) (bn : D.gj 1≠0)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -689,7 +623,6 @@ theorem native_high_shifted_three_wronskians {D : KerD45Data} (S : KerD45Syzygy 
     rw [←eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
     exact cost
   exact ⟨pCost,qCost,rCost⟩
-
 theorem native_high_shifted_r_order_four_three {D : KerD45Data} (i : I) (hk3 : D.k i=3)
     (bn : D.gj 1≠0) (p q r : K[X]) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative) :
@@ -716,7 +649,6 @@ theorem native_high_shifted_r_order_four_three {D : KerD45Data} (i : I) (hk3 : D
   have d := rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
   rw [rootMultiplicity_mul (mul_ne_zero bn cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
   exact Or.inr (by change 4≤ r_y.rootMultiplicity x; omega)
-
 theorem native_high_shifted_three_wronskians_three {D : KerD45Data} (S : KerD45Syzygy D)
     (i : I) (hk3 : D.k i=3) (bn : D.gj 1≠0)
     (p q r : K[X]) (qn : q≠0) (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -809,7 +741,5 @@ theorem native_high_shifted_three_wronskians_three {D : KerD45Data} (S : KerD45S
     rw [←eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
     exact cost
   exact ⟨pCost,qCost,rCost⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralPoleContacts6407

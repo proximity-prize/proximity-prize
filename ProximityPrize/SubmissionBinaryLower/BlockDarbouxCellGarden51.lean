@@ -171,7 +171,7 @@ section
 def bounty (grid:Bool) (n:ℕ) (off:Bool) :=
   if grid then
     if n=0 then 1706 else if n≤2 then 3412 else
-    if n=5 then 6392 else if n=4 ∧ off then 5392 else 3992
+    if n=5 then 6392 else if n=4 ∧ off then 4160 else 3992
   else 0
 
 def fit51 (grid:Bool) (p:K[X]) : Bool := grid && decide (p.eval 0=0)

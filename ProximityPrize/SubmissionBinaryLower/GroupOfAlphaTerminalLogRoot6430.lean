@@ -5,25 +5,17 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrorOrders
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module NativeAlphaTerminalLogDerivative6407
 section Merged_NativeAlphaTerminalLogDerivative6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 350000
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => (algebraMap F[X] E)
-
 private theorem nz (p:F[X]) (pn:p≠0):ι p≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] E)).mpr pn
-
 theorem terminal_power_or_derivative (A:E) (j:ℕ):
     (∃ B:E,A=B^(2^j)) ∨
       ∃ i< j, ∃ B:E,rationalDerivative B≠0∧A=B^(2^i):=by
@@ -39,7 +31,6 @@ theorem terminal_power_or_derivative (A:E) (j:ℕ):
         exact ⟨i+1,by omega,C,hC,by rw [e,eC,←pow_mul,Nat.pow_succ]⟩
     · right
       exact ⟨0,Nat.zero_lt_succ _,A,h,by simp⟩
-
 theorem terminal_log_degree {B:E} (Bn:B≠0) (dB:rationalDerivative B≠0):
     spatialDegree (rationalDerivative B/B)≤ -1:=by
   obtain ⟨p,q,qn,repr⟩:=IsFractionRing.div_surjective F[X] B
@@ -54,111 +45,80 @@ theorem terminal_log_degree {B:E} (Bn:B≠0) (dB:rationalDerivative B≠0):
   rw [eq,spatialDegree_div (nz _ pd) (nz _ (mul_ne_zero pne qne)),spatialDegree_algebraMap,
     spatialDegree_algebraMap]
   omega
-
 theorem terminal_log_lower (x:F) {B:E} (Bn:B≠0) (dB:rationalDerivative B≠0):
     -(ord x B%2)≤ ord x (rationalDerivative B/B):=by
   rw [ord_div x dB Bn]
   have h:=rational_derivative_lower_order x Bn dB
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaTerminalLogDerivative6407
-
--- merged module NativeAlphaTerminalGlobalLog6407
 section Merged_NativeAlphaTerminalGlobalLog6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 650000
 set_option maxRecDepth 5500
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-
 noncomputable def terminalSupport (v:E):Finset F:=
   (ratModel v).num.roots.toFinset ∪ (ratModel v).denom.roots.toFinset
-
 omit [CharP F 2] [PerfectRing F 2] in
-
 theorem terminal_sum_degree [IsAlgClosed F] (v:E) (S:Finset F)
     (cover:terminalSupport v⊆S):
     (∑ x∈S,ord x v)=spatialDegree v:=
   sum_ord_eq_intDegree v S (Finset.subset_union_left.trans cover) (Finset.subset_union_right.trans cover)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaTerminalGlobalLog6407
-
--- merged module NativeAlphaTerminalGlobalSums6407
 section Merged_NativeAlphaTerminalGlobalSums6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 open scoped BigOperators Classical
 set_option autoImplicit false
 set_option maxHeartbeats 550000
-
 variable {F:Type*} [Field F] [IsAlgClosed F]
 local notation "E" => FractionRing F[X]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativeAlphaTerminalGlobalSums6407
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 650000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem extend_ne {u:E} (hn:u≠0):ext u≠0:=
   (_root_.map_ne_zero ext).mpr hn
-
 theorem plane_ne {f:K[X]} (hn:f≠0):planeMap f≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr hn
-
 noncomputable def rhoErrorA (data:A.TerminalData B r):E:=
   planeMap B.den*((planeMap (C A.gamma))^2*planeMap (D.gj 2))*
     (A.terminalZ B)^2*data.S/((A.terminalV B)^2*A.terminalY B)
-
 noncomputable def rhoErrorB (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):E:=
   planeMap (A.secondG B)*planeMap A.layer.den/(A.terminalCross B)
-
 noncomputable def rho (data:A.TerminalData B r):EL:=
   ext (planeMap B.den)*(ext (A.terminalD B)*ext (A.terminalV B))^4 /
     (ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-
 theorem rho_ne (data:A.TerminalData B r):rho data≠0:=
   div_ne_zero
     (mul_ne_zero (extend_ne (plane_ne B.den_ne))
       (pow_ne_zero _ (mul_ne_zero (extend_ne data.den_ne) (extend_ne data.terminalV_ne))))
     (mul_ne_zero (mul_ne_zero (extend_ne data.terminalV_ne) (extend_ne data.S_ne))
       (extend_ne (A.terminalY_ne B)))
-
 theorem rho_add_one (data:A.TerminalData B r):
     rho data+1=ext (rhoErrorA data)+ext (rhoErrorB A B):=by
   let v:=ext (A.terminalV B)
@@ -185,7 +145,6 @@ theorem rho_add_one (data:A.TerminalData B r):
     _=(ext data.fourthErrA+ext data.fourthErrB)/(v*f*y):=by
       rw [show v*f*y+ext (planeMap B.den)*(ext (A.terminalD B)*v)^4=_ from core]
     _=_:=by simp only [a,b,map_div₀,map_mul,add_div,v,f,y]
-
 theorem rho_error_orders (data:A.TerminalData B r) (z:L):
     let d:=ord z (ext (A.terminalD B))
     let g:=ord z (ext (planeMap (A.secondG B)))
@@ -215,7 +174,6 @@ theorem rho_error_orders (data:A.TerminalData B r) (z:L):
     rw [map_div₀,map_mul,ord_div z
       (mul_ne_zero (lift _ (plane_ne data.secondG_ne)) (lift _ (plane_ne A.layer.den_ne)))
       (lift _ data.terminalCross_ne),ord_mul z (lift _ (plane_ne data.secondG_ne)) (lift _ (plane_ne A.layer.den_ne))]
-
 theorem rho_order (data:A.TerminalData B r) (x:L) (m:ℤ)
     {kind:TerminalSiteKind} (pr:TerminalPointRows kind (data.pointNumbers x m)):
     let n:=data.pointNumbers x m
@@ -235,7 +193,6 @@ theorem rho_order (data:A.TerminalData B r) (x:L) (m:ℤ)
   change n.secondDenominator+(4:ℤ)*(n.terminalDenominator+n.terminalVOrder) -
     (n.terminalVOrder+n.resultantDirection+n.finalSource)=_
   linarith only [pr.V_eq,pr.S_eq,pr.det_eq]
-
 theorem rho_power_split (data:A.TerminalData B r) (j:ℕ) (j3:3≤j):
     (j=3 ∧ ∃ f:EL,rho data=f^4) ∨
     (4≤j ∧ ∃ f:EL,rho data=f^(2^(j-2))) ∨
@@ -249,7 +206,6 @@ theorem rho_power_split (data:A.TerminalData B r) (j:ℕ) (j3:3≤j):
   · rcases terminal_power_or_derivative (rho data) (j-2) with ⟨f,he⟩ | ⟨l,hl,f,df,he⟩
     · exact Or.inr (Or.inl ⟨by omega,f,he⟩)
     · exact Or.inr (Or.inr ⟨l,Or.inl (by omega),f,df,he⟩)
-
 theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
     (e:K[X]) (dPow:B.den=e^(2^j)) (f:EL) (he:rho data=f^(2^(j-2))):
     ∃ C₄:EL,C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B) ∧
@@ -287,6 +243,5 @@ theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
     field_simp [rho_ne data]
   · change t/(t/root)=root
     field_simp
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end

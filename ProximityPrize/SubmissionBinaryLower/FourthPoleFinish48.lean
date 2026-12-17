@@ -16,12 +16,10 @@ open B6402MissedFibres B6402LocatorDivision BCHKSSubstitutionVanish Tangent47
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
-
 def bill (k m s d b:ℕ) (u:Prop) [Decidable u] : ℕ :=
   if k=0 then d else if u then s+2*b else resultantOrder m k s
 def fitted (k m d b:ℕ) (u:Prop) [Decidable u] : ℕ :=
   if k=0 then d else if u then b else m
-
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
 include p
@@ -38,7 +36,6 @@ theorem line (s d b:ℕ) (G:ContactPoly (Polynomial K))
   split
   · exact fp.2.1 i (by assumption)
   · exact ordinary
-
 set_option maxHeartbeats 1300000 in
 theorem vanish (s d b W:ℕ) (bonus:K→ℕ) (G:ContactPoly (Polynomial K))
     (fp:FixedPrize F G x y k U S P t s d b) (mv:Moved x S P t bonus F G)
@@ -79,6 +76,5 @@ theorem vanish (s d b W:ℕ) (bonus:K→ℕ) (G:ContactPoly (Polynomial K))
   change W<(∑i,n i)+_+_ at load
   exact False.elim (ln (B6407MixedRegular.zero_of_root_orders x L n div (by omega)))
 end FixedData
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

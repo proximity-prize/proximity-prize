@@ -4,32 +4,24 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4NonK B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option autoImplicit false
 set_option maxHeartbeats 500000
 set_option maxRecDepth 5000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nsq_inj {u v:E} (h:u^2=v^2):u=v:=
   (sq_eq_sq_iff_eq_or_eq_neg.mp h).elim id (fun e=> e.trans (CharTwo.neg_eq _))
-
 private theorem nz (a:K[X]) (an:a≠0):planeMap a≠0:=
   fun h=> an ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using h))
-
 private theorem coefficient_of_constant_derivative {F:Type*} [Field F] (M:F[X]) (c:F)
     (h:M.derivative=C c):M.coeff 1=c:=by
   have e:=congrArg (fun P:F[X]=> P.coeff 0) h
   simpa only [coeff_derivative,zero_add,Nat.cast_zero,mul_one,coeff_C_zero] using e
-
 attribute [local irreducible] Ndom
-
 structure NativeAlphaData {D:KerD45Data} (s:KerD45Syzygy D) (p q:K[X]) (R T:E) where
   gamma:K
   eta:K
@@ -41,7 +33,6 @@ structure NativeAlphaData {D:KerD45Data} (s:KerD45Syzygy D) (p q:K[X]) (R T:E) w
   line:planeValue s=planeMap p/planeMap q+
     (planeMap (C gamma))^2*planeMap Ndom*planeMap (D.gj 2)*R^2/planeMap q
   nextOdd_ne:rationalOdd layer.next≠0
-
 theorem native_first_alpha {D:KerD45Data} (s:KerD45Syzygy D) (p q:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -82,33 +73,23 @@ theorem native_first_alpha {D:KerD45Data} (s:KerD45Syzygy D) (p q:K[X])
     apply (eq_div_iff qn).mpr
     linear_combination polar-(planeMap p)*CharTwo.two_eq_zero (R:=E)
   exact ⟨⟨gamma,η,ν,gn,gamma4,loc,L,line,alpha_next_odd_ne L qdn⟩⟩
-
 namespace NativeAlphaData
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 noncomputable def G (A:NativeAlphaData s p q R T):K[X]:=
   alphaG (C A.gamma) A.nu A.layer.num A.layer.den
-
 noncomputable def «Y» (A:NativeAlphaData s p q R T):K[X]:=
   alphaY (C A.eta) A.layer.num A.layer.den
-
 noncomputable def P (A:NativeAlphaData s p q R T):E:=
   rationalOdd (A.layer.next*planeMap A.Y)
-
 noncomputable def Q (A:NativeAlphaData s p q R T):E:=
   rationalOdd (planeMap Ndom*A.layer.next)
-
 noncomputable def discriminant (A:NativeAlphaData s p q R T):E:=
   let U:=rationalOdd A.layer.next
   rationalOdd ((rationalEven A.layer.next+planeMap (C A.eta)*planeMap (X:K[X])*U)*U)
-
 noncomputable def phi (A:NativeAlphaData s p q R T):E:=
   planeMap A.layer.den*R+planeMap A.G*T
-
 theorem P_ne_of_discriminant_ne (A:NativeAlphaData s p q R T) (h:A.discriminant≠0):
     A.P≠0:=fun z=> h (discriminant_zero_of_cross_zero _ _ _ A.layer.den_ne _ z)
-
 theorem plane_equations (A:NativeAlphaData s p q R T) (qn:q≠0):
     let a:=planeMap (D.gj 2)
     let b:=planeMap (D.gj 1)
@@ -123,7 +104,6 @@ theorem plane_equations (A:NativeAlphaData s p q R T) (qn:q≠0):
     unfold nativeBetaCoefficient
     rw [mul_comm (planeMap Ndom),div_mul_cancel₀ _ (nz _ Mne),map_mul]
   exact alpha_plane_odd A.layer _ _ _ _ R ab (nz _ qn) A.line
-
 theorem shifted_eq (A:NativeAlphaData s p q R T) (r:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -138,20 +118,13 @@ theorem shifted_eq (A:NativeAlphaData s p q R T) (r:K[X])
   rw [phi,add_pow_char _ _ 2]
   have qeq:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
   linear_combination R^2*A.layer.odd_eq+T^2*qeq
-
-/-- The actual second layer after vanishing of the first discriminant. -/
 theorem second_layer (A:NativeAlphaData s p q R T) (flat:A.discriminant=0):
     ∃ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q,
       A.P=B.next*(planeMap (A.layer.num*B.den+B.num*A.layer.den))^2 ∧
       Squarefree (alphaY (C A.eta) B.num B.den):=by
   obtain ⟨B⟩:=alpha_second A.layer (C_ne_zero.mpr A.gamma_ne) A.loc A.nextOdd_ne flat
   exact ⟨B,alpha_second_cross A.layer B,alphaY_squarefree B.coprime⟩
-
 end NativeAlphaData
-
-/-- Native algebraic alternatives before the place-by-place bounds.
-The vanishing branch comes with reduced coordinates, rather than a
-formal square test. -/
 theorem native_alpha_discriminant_split {D:KerD45Data} (s:KerD45Syzygy D) (p q:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -177,30 +150,22 @@ theorem native_alpha_discriminant_split {D:KerD45Data} (s:KerD45Syzygy D) (p q:K
   · obtain ⟨B,Peq,Ysf⟩:=A.second_layer hz
     exact Or.inr ⟨B,hz,Peq,Ysf,alpha_phi_fourth B.locator R T⟩
   · exact Or.inl ⟨hz,A.P_ne_of_discriminant_ne hz⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6100
-
 section Generic
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => (algebraMap F[X] E)
-
 theorem alpha_odd_zero_of_flat {u:E} (h:rationalDerivative u=0):rationalOdd u=0:=by
   by_contra z
   exact pow_ne_zero 2 z h
-
 theorem alpha_odd_order_of_lower (x:F) (u:E) (n:ℤ) (h:n≤ ord x u)
     (hn:rationalOdd u≠0):n/2≤ ord x (rationalOdd u):=by
   have dn:rationalDerivative u≠0:=pow_ne_zero _ hn
@@ -210,14 +175,12 @@ theorem alpha_odd_order_of_lower (x:F) (u:E) (n:ℤ) (h:n≤ ord x u)
   rw [ord_pow x hn] at e
   change n-n%2≤2*ord x (rationalOdd u) at e
   omega
-
 theorem alpha_odd_order_regular (x:F) (u:E) (n:ℤ) (h:u=0∨n≤ ord x u):
     rationalOdd u=0∨n/2≤ ord x (rationalOdd u):=by
   by_cases zn:rationalOdd u=0
   · exact Or.inl zn
   have un:u≠0:=fun z=> zn (alpha_odd_zero_of_flat (by rw [z,general_derivative_zero]))
   exact Or.inr (alpha_odd_order_of_lower x u n (h.resolve_left un) zn)
-
 private theorem alpha_coefficient_times_square (x:F) (u v:E) (n:ℤ)
     (h:n≤ ord x u) (v0:0≤ ord x v):
     u*v^2=0∨n≤ ord x (u*v^2):=by
@@ -227,9 +190,6 @@ private theorem alpha_coefficient_times_square (x:F) (u v:E) (n:ℤ)
   · exact Or.inl (by rw [vn,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
   rw [ord_mul x un (pow_ne_zero _ vn),ord_pow x vn]
   exact Or.inr (by omega)
-
-/-- The first determinant is controlled by the odd parts of UP and UQ
-and, at a zero of yd, by the odd part of VP. -/
 theorem alpha_payer_local_orders (x:F) {f V P Q C yn yd nu gamma eta:E}
     (fN:f≠0) (Cn:C≠0) (gn:gamma≠0)
     (g0:ord x gamma=0) (eta0:0≤ ord x eta)
@@ -323,8 +283,6 @@ theorem alpha_payer_local_orders (x:F) {f V P Q C yn yd nu gamma eta:E}
     rw [qU,ord_mul x gn Cn,g0,zero_add] at c
     omega
   exact ⟨pn,qn,pBound,qBound,cP,cQ⟩
-
 end Generic
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

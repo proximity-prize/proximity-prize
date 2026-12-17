@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthABOdd48
 import ProximityPrize.SubmissionBinaryLower.FourthABPole48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -18,16 +17,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
-
 theorem jet_deriv50 {A B H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
     (pa:t^2∣(t*H*A).derivative) (pb:t^2∣(t*H*B).derivative):t∣(A*B).derivative:=by
   apply cp.dvd_of_dvd_mul_left
@@ -37,13 +33,11 @@ theorem jet_deriv50 {A B H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
     simp only [derivative_mul]
     linear_combination -(t.derivative*H+t*H.derivative)*A*B*CharTwo.two_eq_zero (R:=K[X])]
   exact dvd_add (dvd_mul_of_dvd_right pa _) (dvd_mul_of_dvd_right pb _)
-
 theorem jet_base50 {A B F H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
     (pa:t^2∣(t*H*A).derivative) (pb:t^2∣(t*H*B).derivative) (pc:t^2∣(t*H*F).derivative):
     t^2∣base A B F:=by
   exact dvd_add (pow_dvd_pow_of_dvd (jet_deriv50 tn cp pa pc) 2)
     (by rw [pow_two];exact mul_dvd_mul (jet_deriv50 tn cp pa pb) (jet_deriv50 tn cp pb pc))
-
 theorem jet_mix50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
     (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
     t^2∣A*mix A B F (t*l) m n:=by
@@ -62,7 +56,6 @@ theorem jet_mix50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
     Z₀*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
   linear_combination t*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U))*hz +
     A*F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
-
 theorem jet_op50 {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
     (pa:t^2∣(t*H*A).derivative) (pj:t^2∣A*J):t^2∣op A κ J:=by
   obtain ⟨W,hw⟩:=pa
@@ -77,7 +70,6 @@ theorem jet_op50 {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
   refine ⟨H^2*A*L κ Z₀+J*W^2+A*H.derivative^2*Z₀,?_⟩
   linear_combination J*h2-A*(t.derivative^2*H^2+t^2*H.derivative^2)*hz-
     t^4*A*H.derivative^2*Z₀*CharTwo.two_eq_zero (R:=K[X])
-
 end
 end AbForce48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

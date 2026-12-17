@@ -5,16 +5,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalTransportB
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 theorem local_z43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j)
@@ -139,32 +136,20 @@ theorem local_z43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
         (fun hq=> costMain37_z hH ht ht0 hL0 hh4 (hh1 hq) lp hq) vl
   have:=bad.2.2.2.2.2.1
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5500
-
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ## Section 1: Characteristic-2 Hasse derivative algebra -/
-
 section CharTwoHasse
-
 variable {F:Type*} [Field F] [CharP F 2]
-
-/- The first two terms of the locator identity cost ℓ deg E + deg source each.
-The third costs only 2 ℓ deg E, which fits the same budget when the source
-contains the locator's low part. The degree of a sum costs the maximum. -/
 theorem hasseD_degree_cap41 (M J E source:F[X]) (j i:ℕ)
     (hlin: ∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2^r)
     (hloc:J^(2^(j+2))=M*E^(2^(j+2))+source)
@@ -223,7 +208,6 @@ theorem hasseD_degree_cap41 (M J E source:F[X]) (j i:ℕ)
   exact htot
 end CharTwoHasse
 section NativeSpecializations
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -231,9 +215,7 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 attribute [local irreducible] Ndom
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-
 theorem second_ratio_hasseD_cap41 (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
@@ -264,7 +246,6 @@ theorem second_ratio_hasseD_cap41 (A:NativeAlphaData s p q R T)
   rw [sd]
   rw [hden] at lower
   exact lower
-
 end NativeSpecializations
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 end

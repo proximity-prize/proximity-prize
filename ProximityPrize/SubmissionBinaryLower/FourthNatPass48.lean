@@ -16,15 +16,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-
 open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
 open Family47 Projective47 Pole48
 namespace Motion48
@@ -35,13 +31,11 @@ variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 namespace Shift
 variable {R:KerD45Data} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 include s
-
 omit s in
 theorem cscale (R:KerD45Data) (d n t:K[X]):
     liftC R (d*n) (d*t)=d^6*liftC R n t:=by
   rw [liftC,liftC,hscale,fscale,derivative_mul,derivative_mul]
   linear_combination d^5*n*t*liftH R n t*d.derivative*(CharTwo.two_eq_zero (R:=K[X]))
-
 theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:liftC R N (T*t)=0):
     IsCoprime r (liftH R N (T*t)):=by
   apply (zcop _ _).mpr
@@ -54,7 +48,6 @@ theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:liftC R N (T*t)=0):
     rw [map_mul]
     exact mul_ne_zero z (u s.rt)
   exact Or.inl h
-
 theorem journey {μ V n e d:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime n e)
     (re:r=d*e) (de:c*D.P-b=d*n) (ce:liftC R (c*D.P-b) (r*t)=0):
     d∣D.P-μ ∧ ∃h:K[X],IsCoprime r h∧D.f1.eval D.P=d^4*h:=by
@@ -77,5 +70,4 @@ theorem journey {μ V n e d:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime n e)
 end Shift
 end
 end Motion48
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

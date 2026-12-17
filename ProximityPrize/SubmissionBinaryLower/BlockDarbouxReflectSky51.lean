@@ -211,30 +211,49 @@ section
 
 open Crop51
 open Darboux51.Sections51.Grove
-theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
-    (∑v∈strip44 D r t,bounty51 s v) ≤
-        3992*2097152+2400*D.n3+1400*(off s).card:=by
+set_option maxRecDepth 16000
+/-- Low sites use the two smaller grid patches. A pole at a one-site
+    removes that site from the strip altogether. -/
+theorem strip_bounty44_low (s:KerD45Syzygy D) (r t:K[X]):
+    (∑v∈strip44 D r t,bounty51 s v)+2286*D.n0+580*D.n1+3412*Tloss47 D t ≤
+        3992*2097152+2400*D.n3+168*(off s).card:=by
    let M:=Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset
-   have e:strip44 D r t⊆M:=Finset.filter_subset _ _
-   apply (Finset.sum_le_sum_of_subset e).trans
-   rw [split_fin M Finset.subset_union_left]
-   have p0 (v:L) (hv:v∈away M):bounty51 s v=0:=by
+   let f (v:L):=if openAt r t v then bounty51 s v else 0
+   have eq:(∑v∈strip44 D r t,bounty51 s v)=∑v∈M,f v:=by
+     simp only [strip44,M,f,Finset.sum_filter]
+   rw [eq,split_fin M Finset.subset_union_left]
+   have p0 (v:L) (hv:v∈away M):f v=0:=by
      have no:¬∃i:I,x i=v:=by
        rintro ⟨i,rfl⟩
        exact (Finset.mem_sdiff.mp hv).2 (Finset.mem_image_of_mem _ (Finset.mem_univ _))
-     unfold bounty51;split
-     · contradiction
-     · rfl
+     have bv:bounty51 s v=0:=by
+       unfold bounty51
+       split
+       · contradiction
+       · rfl
+     simp only [f,bv,ite_self]
    rw [Finset.sum_eq_zero p0,add_zero]
-   have p (i:I):bounty51 s (x i)≤3992+2400*three D i+1400*flag (i∈off s):=by
-     rw [bounty_grid]
-     unfold area51 three flag
-     split_ifs <;> omega
+   have p (i:I):f (x i)+2286*zero D i+580*one D i+3412*pilot D t i ≤
+       3992+2400*three D i+168*flag (i∈off s):=by
+     have zx:zmap (x i) t=ι (t.eval (BinaryIRSProfile.domain i)):=eval_map_apply ι _
+     by_cases h:openAt r t (x i)
+     · have tn:t.eval (BinaryIRSProfile.domain i)≠0:=by
+         intro he
+         exact h.2 (by rw [zx,he,map_zero])
+       simp only [f,if_pos h,bounty_grid]
+       have pl:pilot D t i=0:=by simp [pilot,flag,tn]
+       rw [pl]
+       unfold area51 zero one three flag
+       split_ifs <;> omega
+     · simp only [f,if_neg h]
+       unfold zero one three pilot flag
+       split_ifs <;> first | omega | grind
    have c:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>p i
-   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums3,flag_sum,
-      Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,
-      Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul] at c
+   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,pilot_sum,flag_sum,
+     Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,
+     Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul] at c
    exact c
+
 include a in
 theorem strip_hit44 {j:K} (hj:j∈U) {i:I}
     (hi:i∈fitsProjective47 D (P j) (S j*t) t):
@@ -381,7 +400,7 @@ def Base44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X])
       R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
             (liftH D (P j) (S j*t)).natDegree ∧
       T j≤2*R∧R+2*1479141≤ T j+2*(loss+D.n0+D.n1) ∧
-      ∀plan:Bool,(F plan).provided D.f1 D.f0 r dL (y j)
+      ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
            ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 
 include a N NL in
@@ -391,8 +410,9 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
     (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
     ∃ (F:Bool→ Patch51) (T:K→ℕ),
       145*(F false).cost+263*(F true).cost+
-           408*120*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
-        408*(3992*2097152+2400*D.n3+1400*(off s).card+120*D.ResY.natDegree) ∧
+           408*120*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree)+
+           408*(2286*D.n0+580*D.n1+3412*Tloss47 D t) ≤
+        408*(3992*2097152+2400*D.n3+168*(off s).card+120*D.ResY.natDegree) ∧
        Base44 D U P S r t u g loss F dL y T:=by
    let W:=Graph47.strip44 D r t
    let Q:=fun j=>S j*t
@@ -405,13 +425,16 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
      have bn:φ (Q j)≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] EK)).mpr (a.qn hj)
      rw [eq j hj]
      exact mul_div_cancel_left₀ _ bn
-   obtain ⟨F,cost,work,paid⟩:=fill NL N ct s k B U P Q r W
-     (Graph47.strip_inv44 D r t) (fun _ hv=>(Finset.mem_filter.mp hv).2.1)
+   obtain ⟨F,cost,work,paid⟩:=fill NL N ct s k B U P Q (r*t) W
+     (Graph47.strip_inv44 D r t) (fun x hv=>by
+       change B6407NativePlace.Fourth47.Projective47.zmap x (r*t)≠0
+       rw [map_mul]
+       exact mul_ne_zero (Finset.mem_filter.mp hv).2.1 (Finset.mem_filter.mp hv).2.2)
      (fun _ hv j hj=>a.strip_ne44 clean hv j hj) a.graph cap
      (fun j hj=>by rw [ev j hj];exact dy j hj) (Scene.load NL)
    refine ⟨F,(fun j=>∑v∈W,speed51 D (P j) (Q j) B v),?_,?_⟩
    · rw [Finset.sum_add_distrib,←Finset.mul_sum] at cost
-     have b:=Graph47.strip_bounty44 s r t
+     have b:=Graph47.strip_bounty44_low s r t
      have p:=a.strip_spend44
      unfold W at cost
      omega

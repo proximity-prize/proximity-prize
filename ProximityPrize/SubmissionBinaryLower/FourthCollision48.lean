@@ -16,29 +16,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 open B6407Prefix.Sphere47
-
 theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     (u:v.Equiv w) (ch:Chosen u g B) (U:Finset K) (all:∀y∈U,u.Admit B g y)
     (m k n rate cost:ℕ) (lo:2≤ m) (hi:m< k)
     (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤ rate)
-    (scarce:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D n (l+240) (m*l))
-    (many:∀a h l,k*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D 12 (l+240) (k*l))
+    (scarce:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D n (l+320) (m*l))
+    (many:∀a h l,k*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D 12 (l+320) (k*l))
     (fee:(m-1)*rate+(k-m)*LayerBound47 n≤ cost):
     ∃D⊆U,U.card≤ D.card+cost∧(D.image u.tag47).card≤90000010000:=by
   by_cases coll:Set.InjOn u.tag47 U
@@ -56,7 +51,6 @@ theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1�
   exact Layer47.dispose48 u.tag47 U m k n rate cost lo hi first
     (u.collision_layer48 price x hq ch all sz td cap m n lo scarce)
     (u.collision_layer48 price x hq ch all sz td cap k 12 (by omega) many) fee
-
 end LinearJet.Pencil.Reduced
 end
 end Family47

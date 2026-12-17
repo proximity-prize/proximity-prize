@@ -27,7 +27,7 @@ variable (a:Graph47 D U P S r t u g ix loss)
 variable {M:Finset L}
 
 namespace Ledger
-variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
+variable {C:Finset I} {boost:Bool} (b:Ledger U D P S r t u g ix C boost) (w:Ground M U D P S r t u g)
 
 include a b w
 theorem mass48 (ct:ChartNative47 D) (ar:Area D)
@@ -35,7 +35,7 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
     (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
     (fm:∀j∈U,1479141≤ good D P S t j C+loss)
     (ok:∀j∈U,∃l c:ℕ,
-    shade49 D r t u ix l c s ∧
+    shade51 D r t u ix l c s boost (hitOne51 D P S t j C) ∧
     c+(S j).natDegree≤ r.natDegree∧1479141≤ good D P S t j C+l):
     U.card≤ B+7251:=by
   let V:=U.filter fun j=>good D P S t j C≤1480000

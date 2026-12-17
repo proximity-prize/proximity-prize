@@ -1,23 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 set_option Elab.async false
-
--- merged module HomogeneousShearSlots6407
 section Merged_HomogeneousShearSlots6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 open B6401QuotInterp
 open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
-
 def flatCharge (w t J:ℕ) (e:ℕ×ℕ×ℕ×ℕ):ℕ:=
   e.1*(w-1)+e.2.1*w+2*e.2.2.1*w+2*e.2.2.2+t*cut J (grade e)
-
 abbrev FlatSlots (w W s J t:ℕ):=
   {e:KerDIdx w W s // 2*e.val.2.2.1+e.val.2.1≤ J∧flatCharge w t J e.val≤ W}
-
 private theorem flatten_charge (w t J d k r i x:ℕ)
     (gd:k+(2*i+r)=d-cut J d):
     flatCharge w t J (k+cut J d,r,i,x) =
@@ -25,7 +18,6 @@ private theorem flatten_charge (w t J d k r i x:ℕ)
   have dt:k+cut J d+(2*i+r)=d:=by unfold cut at *;omega
   simp only [flatCharge,grade,dt,tax]
   ring
-
 private theorem sigma_raw_ext {w W s J t:ℕ} {x y:ShearSlots w W s J t}
     (d:x.1.val=y.1.val) (e:x.2.val.val=y.2.val.val):x=y:=by
   obtain ⟨u,x⟩:=x
@@ -33,7 +25,6 @@ private theorem sigma_raw_ext {w W s J t:ℕ} {x y:ShearSlots w W s J t}
   have eq:u=v:=Fin.ext d
   subst v
   exact congrArg (Sigma.mk u) (Subtype.ext (Subtype.ext e))
-
 noncomputable def flatSlotsEquiv (w W s J t:ℕ) (hw:1< w):
     ShearSlots w W s J t ≃ FlatSlots w W s J t where
   toFun z:=by
@@ -103,27 +94,19 @@ noncomputable def flatSlotsEquiv (w W s J t:ℕ) (hw:1< w):
       unfold cut
       omega
     rw [Nat.sub_add_cancel ek]
-
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 end Merged_HomogeneousShearSlots6407
-
--- merged module HomogeneousShearCount6407
 section Merged_HomogeneousShearCount6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 open B6401QuotInterp
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 def flatWidth (w W s J t k r i:ℕ):ℕ:=
   if k+r≤ s∧2*i+r≤ J∧flatCharge w t J (k,r,i,0)≤ W then
     (W-flatCharge w t J (k,r,i,0))/2+1
   else 0
-
 theorem flatWidth_iff (w W s J t k r i x:ℕ):
     x< flatWidth w W s J t k r i ↔
       k+r≤ s∧2*i+r≤ J∧flatCharge w t J (k,r,i,x)≤ W:=by
@@ -141,11 +124,9 @@ theorem flatWidth_iff (w W s J t k r i x:ℕ):
       omega
     · rintro ⟨hs,hj,hw⟩
       exact (h ⟨hs,hj,by omega⟩).elim
-
 abbrev NestedSlots (w W s J t:ℕ):=
   Σ k:Fin (s+1),Σ r:Fin 2,Σ i:Fin (J/2+1),
     Fin (flatWidth w W s J t k.val r.val i.val)
-
 noncomputable def flatToNested (w W s J t:ℕ) (hw:1< w):
     FlatSlots w W s J t ≃ NestedSlots w W s J t where
   toFun e:=by
@@ -171,34 +152,21 @@ noncomputable def flatToNested (w W s J t:ℕ) (hw:1< w):
   right_inv:=by
     rintro ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩⟩
     rfl
-
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 end Merged_HomogeneousShearCount6407
-
--- merged module HomogeneousShearMonotone6407
 section Merged_HomogeneousShearMonotone6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
-
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 end Merged_HomogeneousShearMonotone6407
-
--- merged module HomogeneousShearFast6407
 section Merged_HomogeneousShearFast6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
-
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-
 end Merged_HomogeneousShearFast6407

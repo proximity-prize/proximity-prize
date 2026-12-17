@@ -24,13 +24,11 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 theorem peel {r:FractionRing L[X]} {i:ℕ} (u:high (i+1) (φ X*r)):high i r:=by
    obtain ⟨p,q,hn,u⟩:=u
    have n:φ X≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr X_ne_zero
    refine ⟨p,q,hn,mul_left_cancel₀ n ?_⟩
    rw [mul_left_comm,u,pow_succ',mul_assoc,map_mul]
-
 def splitH (h:BiPoly L):=h.map ((C (R:=L)).comp (evalRingHom 0))
 theorem splitH_degree (hd:h.natDegree≤4):(splitH h).natDegree≤4:=natDegree_map_le.trans hd
 theorem splitH_fact (hd:h.natDegree≤4):
@@ -47,10 +45,8 @@ theorem splitH_fact (hd:h.natDegree≤4):
    have b:=(natDegree_sub_le h (splitH h)).trans (max_le hd (splitH_degree hd))
    rw [u,natDegree_mul (C_ne_zero.mpr X_ne_zero) e,natDegree_C,zero_add] at b
    exact b
-
 def modQ (A f h:BiPoly L) (c:L):=
     A^2*(C X*f+(X+C (C c))*h)
-
 theorem modQ_degree (c:L) (ad:A.natDegree≤4) (fd:f.natDegree≤5) (hd:h.natDegree≤4):
     (modQ A f h c).natDegree≤13:=by
    have p:(A^2).natDegree≤8:=by rw [natDegree_pow];omega
@@ -58,7 +54,6 @@ theorem modQ_degree (c:L) (ad:A.natDegree≤4) (fd:f.natDegree≤5) (hd:h.natDeg
    have u:(C (X:L[X])*f).natDegree≤5:=natDegree_mul_le.trans (by rw [natDegree_C];omega)
    have v:(((X:BiPoly L)+C (C c))*h).natDegree≤5:=natDegree_mul_le.trans (by omega)
    exact natDegree_mul_le.trans (Nat.add_le_add p ((natDegree_add_le _ _).trans (max_le u v)))
-
 include N in
 theorem jetHit (s:ℕ) (c:L) (ah:h=C X*A+splitH h)
     (yy:high 0 y) (hit:high 1 (y+φ (C c)))
@@ -103,7 +98,6 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 theorem chargeBound (gd:g.natDegree≤ m) (bd:B.natDegree≤ e) (room:2*m+14≤ e)
     (an:A.natDegree≤13) (hn:Q≠0) (ye:φ Q*y=φ P)
     (recov:V(y) B=V(y) g^2*(V(y) h^3*d.d2 y)) (ag:X^a∣form g m P Q)
@@ -123,7 +117,6 @@ theorem chargeBound (gd:g.natDegree≤ m) (bd:B.natDegree≤ e) (room:2*m+14≤ 
    convert g3 using 1
    rw [pow_add,pow_mul]
    ring
-
 theorem finiteHit {c:L} (pn:P.eval 0≠0∨Q.eval 0≠0)
     (eq:P.eval 0=c*Q.eval 0) (ye:φ Q*y=φ P):
     high 0 y∧high 1 (y+φ (C c)):=by
@@ -136,7 +129,6 @@ theorem finiteHit {c:L} (pn:P.eval 0≠0∨Q.eval 0≠0)
    apply hpoly
    rw [pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,eval_add,eval_mul,eval_C,eq,mul_comm c,
      CharTwo.add_self_eq_zero]
-
 theorem sameHit {c:L} {p q:L[X]} (pn:p.eval 0≠0∨q.eval 0≠0)
     (eq:p.eval 0=c*q.eval 0) (cr:(p*Q-q*P).eval 0=0):
     P.eval 0=c*Q.eval 0:=by
@@ -146,7 +138,6 @@ theorem sameHit {c:L} {p q:L[X]} (pn:p.eval 0≠0∨q.eval 0≠0)
      exact pn.elim (fun h=>h eq) (fun h=>h z)
    rw [eval_sub,eval_mul,eval_mul,sub_eq_zero,eq,mul_comm c,mul_assoc] at cr
    exact (mul_left_cancel₀ yn cr).symm
-
 theorem patchSize (gd:g.natDegree≤ m) (bd:B.natDegree≤ e) (room:2*m+14≤ e)
     (an:A.natDegree≤13):
     (B+g^2*A).natDegree≤ e∧g∣(B+g^2*A)-B∧(g.natDegree< m→(B+g^2*A).coeff e=B.coeff e):=by
@@ -175,7 +166,6 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 open B6401KerDOrders B6407Prefix
 theorem peelShift (x:L):compRingHom (C x+X)=shifted x:=by
   ext z <;> simp [shifted,taylor_apply,add_comm]
@@ -194,7 +184,6 @@ theorem splitShift (x c:L) (p:BiPoly L):
     (splitH (p.map (shifted x))).comp (C (C c)+X)=splitH (shiftBi x c p):=by
    rw [shiftBi,peelShift,splitH,splitH,map_comp,Polynomial.map_add,map_C,map_X,RingHom.comp_apply,
      coe_evalRingHom,eval_C]
-
 theorem gridResidue (x c:L) {s:ℕ} (u:high 1 (y+φ (C c))) (ev:s%2=0)
     (ord:OrdinaryOrder (shiftBi x c h) (s+1))
     (odd:∀j:ℕ,j%2=1→(shiftBi x c h).coeff j=0):
@@ -233,14 +222,11 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
-
 open B6401KerDOrders B6407Prefix
 variable {I:Type}
-
 def RankGrid (x α:L) (c:ℕ) (h:BiPoly L):Prop:=
   c=0 ∨ ∃s:ℕ,s%2=0∧c=3*s+4∧OrdinaryOrder (shiftBi x α h) (s+1) ∧
        ∀j:ℕ,j%2=1→(shiftBi x α h).coeff j=0
-
 include N in
 theorem finiteCorr (x α:L) (c:ℕ) (P Q:I→ L[X]) (k:I→ℕ)
     (hd:h.natDegree≤4) (fd:f.natDegree≤5) (gd:g.natDegree≤ m)
@@ -305,8 +291,6 @@ theorem finiteCorr (x α:L) (c:ℕ) (P Q:I→ L[X]) (k:I→ℕ)
        · rfl
      rw [ku,Nat.add_zero]
      exact basePay N hh fh gh bh room (qn j) (zy j) (zs j) (zr j) (ag j)
-
-#print axioms finiteCorr
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -322,25 +306,20 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-
 open FifthJet
 local notation "FracL" => FractionRing L[X]
 local notation "ψ" => algebraMap L[X] FracL
 local notation "V("y")" => eval₂RingHom ψ y
-
 def wage (P Q:I→ L[X]) (α:L→ L) (c:L→ℕ):Option L→ I→ℕ
   | none,_=>0
   | some x,i=>if (P i).eval x=α x*(Q i).eval x then c x else 0
-
 def wageCost (c:L→ℕ):Option L→ℝ
   | none=>0
   | some x=>(c x:ℝ)^2
-
 namespace Sheet
 variable {w G J d e H:ℕ} {g B h f:L[X][X]} {P Q:I→ L[X]}
 variable (z:Sheet w G J d e g B P Q) {σ:Hasse (FractionRing L[X])} (N:Native (F:=L) σ)
 include z
-
 theorem cover_all [Fintype I] (α:L→ L) (c:L→ℕ) (x:Option L):
     covers w G d g P Q (wage P Q α c) x (wageCost c x):=by
    have le (i:I):wage P Q α c x i≤ capM w G d g P Q (wage P Q α c) x i:=Nat.le_add_left _ _
@@ -353,7 +332,6 @@ theorem cover_all [Fintype I] (α:L→ L) (c:L→ℕ) (x:Option L):
       apply cover51 (z.local_pair (some x)) le (α x) (c x)
       intro i
       simp only [wage,up,dn,uni,taylor_eval,zero_add,add_zero]
-
 include N in
 theorem pay_all (α:L→ L) (c:L→ℕ)
     (hd:h.natDegree≤4) (fd:f.natDegree≤5) (room:2*d+14≤ e)
@@ -372,10 +350,7 @@ theorem pay_all (α:L→ L) (c:L→ℕ)
         exact mul_div_cancel₀ _ n
      exact finiteCorr N x (α x) (c x) P Q _ hd fd z.gd z.bd room z.qn (fun i=>z.pq i x)
         (fun i=>ψ (P i)/ψ (Q i)) yes (fun i=>(eq i).1) (fun i=>(eq i).2) (rank x) (fun _=>rfl)
-#print axioms pay_all
-#print axioms cover_all
 end Sheet
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -396,7 +371,6 @@ local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {dL:Hasse (FractionRing L[X])}
-
 structure Vert (w t:ℕ) (g B:L[X][X]) where
    G:ℕ
    J:ℕ
@@ -415,7 +389,7 @@ open B6401KerD2
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
     (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-    (wl:1048575≤ w) (tu:t≤303000):Nonempty (Vert w t g B):=by
+    (wl:1048575≤ w) (tu:t≤309126):Nonempty (Vert w t g B):=by
    obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤124) wl tu
    let e:=max 13 B.natDegree
    refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_⟩⟩
@@ -426,7 +400,6 @@ variable {K:Type} [Field K] [Algebra K L] [Algebra.IsAlgebraic K L]
 local notation "ι" => algebraMap K L
 local notation "μ" => mapRingHom ι
 variable {g B:K[X][X]} {w t:ℕ} {P Q:I→ L[X]}
-
 omit [CharP L 2] in
 theorem Vert.assemble (a:Vert w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPrime B (g^2))
     (qn:∀i,Q i≠0) (pq:∀i,IsCoprime (P i) (Q i))
@@ -439,8 +412,6 @@ theorem Vert.assemble (a:Vert w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPri
    exact ⟨a.gd.le,by omega,n,a.bd,a.gc,a.bc,a.reach,res_lift gn r a.gd.le a.bd (Or.inl a.gd),
      prim_rel r,qn,fun i=>pair_good (pq i),pd,fun i=>form_nz (qn i) a.gd.le (an i),
      fun i j ne=>pair_nz (qn i) (qn j) (fun e=>ne (sep e))⟩
-#print axioms Vert.assemble
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -483,8 +454,6 @@ theorem res_by_flat {d e:ℕ} (hd:h.natDegree=d) (pos:0< d) (bd:B.natDegree≤ e
    have l:=natDegree_le_of_dvd ((mul_dvd_mul_iff_left bn).mp k) (mul_ne_zero rn pn)
    rw [natDegree_mul rn pn,rg,zero_add,hd] at l
    exact (not_lt.mpr l) ((natDegree_lt_iff_degree_lt pn).mpr pd)
-#print axioms res_by_flat
-
 end
 section
 omit [CharP L 2] in
@@ -525,8 +494,6 @@ theorem common_part (ag:h*g^2∣B.derivative+g^2*J51 h f h+h*(D51 h f g)^2)
       exact ⟨g^2*(p*r^2*Hxx51 (p*r)+r*f*dXBi (p*r).derivative),by ring⟩
    rw [J51,mul_add] at u
    exact (dvd_add_right v).mp u
-#print axioms common_part
-
 end
 section
 theorem jet_res {e:ℕ} (j:Jet51 h f B g) (cp:IsRelPrime B (g^2))
@@ -549,8 +516,6 @@ theorem jet_res {e:ℕ} (j:Jet51 h f B g) (cp:IsRelPrime B (g^2))
    rw [←map_pow,←map_mul] at b'
    exact Nat.eq_zero_of_le_zero ((natDegree_le_of_dvd b' (C_ne_zero.mpr
       (mul_ne_zero (pow_ne_zero 2 rn) bn))).trans_eq (natDegree_C _))
-#print axioms jet_res
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -594,7 +559,6 @@ theorem repair (pr:g=0→ h.map (evalRingHom 0)≠0)
   intro hc
   obtain ⟨A,b,d,q⟩:=fix hc
   exact ⟨A,b,d,fun i hi=>q i (by by_contra ne;rw [v.hit,if_neg ne] at hi;omega)⟩
-
 theorem plain [Infinite L] [Fintype I] [Nonempty I]
     (hz:z=13/2∨z=7)
     (pr:g=0→ h.map (evalRingHom 0)≠0)

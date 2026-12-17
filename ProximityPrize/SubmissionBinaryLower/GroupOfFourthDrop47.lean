@@ -1,21 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.FourthLocal51
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 open Polynomial B6401Params B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5500
 set_option Elab.async false
-
 attribute [local irreducible] Ndom
-
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 local notation "K" => BinaryIRSProfile.Field
-
 private theorem caps {t l v D u T e A B:ℤ}
     (b:Caps t l v D u T e) (top:2*T≤ t+l)
     (da:2*A≤ D+2*(l+u)+2*t)
@@ -27,22 +21,18 @@ private theorem caps {t l v D u T e A B:ℤ}
     13*A+12*B < 16*(D+2*u):=by
   obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩:=b
   refine ⟨?_,?_,?_,?_,?_⟩ <;> linarith
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem ldeg (i:K →+* F):(Ndom.map i).natDegree=2097152:=by
   rw [natDegree_map,locator_degree]
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem map_lin (i:K →+* F) (M:K[X]) (lin:IsLinearized M)
     (n:ℕ) (nz:(M.map i).coeff n≠0): ∃ r:ℕ,n=2^r:=
   lin n (fun he=> nz (by rw [coeff_map,he,map_zero]))
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem llin (i:K →+* F) (n:ℕ) (nz:(Ndom.map i).coeff n≠0):
     ∃ r:ℕ,n=2^r:=
   map_lin i Ndom (Eq.mp (congrArg IsLinearized subDomPoly_21)
     (subDomPoly_linearized_and_coeff1 21 le_rfl).1) n nz
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem lower (i:K →+* F) (a E A B:F[X]) (μ:F) (bn:B≠0)
     (pell:C μ*a*E=A^4+Ndom.map i*B^4)
@@ -62,7 +52,6 @@ private theorem lower (i:K →+* F) (a E A B:F[X]) (μ:F) (bn:B≠0)
   rw [natDegree_C] at pd
   obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩:=cap
   omega
-
 omit [IsAlgClosed F] in
 private theorem cost (i:K →+* F) (a E A B:F[X]) (μ:F)
     (pell:C μ*a*E=A^4+Ndom.map i*B^4)
@@ -76,19 +65,16 @@ private theorem cost (i:K →+* F) (a E A B:F[X]) (μ:F)
   have pd:=natDegree_mul_le (p:=C μ) (q:=a)
   rw [natDegree_C] at pd
   omega
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem sum_bound (P:F[X]) (s:Finset F):
     (∑ x∈s,mult x P)≤(P.natDegree:ℤ):=by
   simpa only [mult,Nat.cast_sum] using
     (Int.ofNat_le.mpr (sum_multiplicities_le_degree P s))
-
 omit [CharP F 2] in
 private theorem sum_exact (P:F[X]) (s:Finset F) (ss:P.roots.toFinset ⊆ s):
     (∑ x∈s,mult x P)=(P.natDegree:ℤ):=by
   simpa only [mult,Nat.cast_sum] using
     congrArg (fun n:ℕ=> (n:ℤ)) (sum_multiplicities_eq_degree P s ss)
-
 omit [Field F] [CharP F 2] [IsAlgClosed F] in
 private theorem sum_mark (marked s:Finset F):
     (∑ x∈s,(if x∈marked then 1 else 0:ℤ))≤(marked.card:ℤ):=by
@@ -96,7 +82,6 @@ private theorem sum_mark (marked s:Finset F):
   have ss:(s.filter fun x=> x∈marked) ⊆ marked:=fun x hx=> (Finset.mem_filter.mp hx).2
   have sm':=Finset.card_le_card ss
   omega
-
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
     (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
@@ -114,7 +99,6 @@ private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
     mult_pow x an,mult_mul x ln (pow_ne_zero 4 bn),mult_pow x bn] at hh
   norm_num only [Nat.cast_ofNat] at hh
   exact hh
-
 set_option maxHeartbeats 2800000 in
 theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
     (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
@@ -218,6 +202,4 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   have h:=Finset.sum_le_sum est
   simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-

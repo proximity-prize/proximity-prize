@@ -1,27 +1,20 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixBranch6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 local notation (priority := high) "X" => Polynomial.X
-
 variable {K:Type*} [Field K] [CharP K 2]
-
 noncomputable def sectionTail (s:K[X]):K[X]:=s /ₘ X
-
 theorem sectionTail_eq (s:K[X]):s=C (s.eval 0)+X*sectionTail s:=by
   simpa [sectionTail,modByMonic_X] using (modByMonic_add_div s X).symm
-
 noncomputable def JetTree.reward:{h:ℕ}→ JetTree K[X] h→ K[X]→ℕ
   | 0,t,s=> if t.1.eval 0=s.eval 0 then t.2 else 0
   | _+1,t,s=> if t.1.eval 0=s.eval 0 then
       t.2.1+(t.2.2.map (fun child=> child.reward (sectionTail s))).sum else 0
-
 private theorem native_blow_eq (p:BiPoly K) (y:K):
     blow (shiftBi 0 y p)=p.comp (C (C y)+C (X:K[X])*X):=by
   have z:compRingHom (C (0:K)+X)=RingHom.id (K[X]):=by
@@ -32,9 +25,7 @@ private theorem native_blow_eq (p:BiPoly K) (y:K):
   change (shiftBi 0 y p).comp (C (X:K[X])*X)=_
   unfold shiftBi
   rw [z,Polynomial.map_id,comp_assoc,add_comp,C_comp,X_comp]
-
 private abbrev baseRed:K[X] →+* K:=evalRingHom 0
-
 structure Extraction (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
   trees:List (JetTree K[X] B)
   admissible: ∀ t∈trees,t.admissible baseRed
@@ -44,7 +35,6 @@ structure Extraction (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
   right: ∀ t∈trees,t.satisfies X q
   earns: ∀ s:K[X],p.eval s≠0→commonEvalOrder p q s≤ B →
     (trees.map (fun t=> t.reward s)).sum=commonEvalOrder p q s
-
 structure ExtractionRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
   core:Extraction B p q cap
   roots: ∀ y:K,0< B→(residue p).eval y=0→(residue q).eval y=0 →
@@ -52,13 +42,9 @@ structure ExtractionRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
   exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y ∧
     OrdinaryOrder (shiftBi 0 y p) t.mass∧OrdinaryOrder (shiftBi 0 y q) t.mass ∧
     (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1) ∨ ¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
-
 private theorem sum_list_map {A:Type*} (T:Finset A) (f:A→ℕ):
     (T.toList.map f).sum=∑ a∈T,f a:=
   Multiset.sum_map_toList _ _
-
-/-- A primitive local pair has a finite forest accounting for every
-section with common evaluation order at most B. -/
 noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
     (pn:p≠0) (qn:q≠0)
     (primitive:(residue p≠0∧(residue p).natDegree≤ cap) ∨
@@ -164,7 +150,6 @@ noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
           change (if (C y.val:K[X]).eval 0=s.eval 0 then _ else 0)=0
           rw [if_neg (by intro eq;have e:y.val=s.eval 0:=by simpa using eq
                          exact sr (e ▸ y.property))]
-
     · intro y _ hp hq
       have ys:y∈S:=(root y).mpr ⟨hp,hq⟩
       refine ⟨T ⟨y,ys⟩,?_,rfl⟩
@@ -172,5 +157,4 @@ noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
     · intro t ht
       obtain ⟨y,rfl⟩:=site t ht
       exact ⟨y.val,rfl,(props y).2.1,(props y).2.2.1,(props y).2.2.2.1⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix

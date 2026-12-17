@@ -17,9 +17,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
 namespace Family47
@@ -30,16 +28,12 @@ namespace Span47
 variable {s:f.Span47}
 namespace Square
 variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-
 open B6407NativeLabelAssembly
-
 namespace Batch
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
-
 namespace Pen
 variable {b:Batch g p i} (l:Pen b)
-
 private theorem one_scale49 (i:K→+*F) (x:F) {U V:K[X]} (un:U≠0) (vn:V≠0)
     (low:v4 i x U≤ v4 i x V):
     ∃R:K[X],R≠0∧v4 i x R=0∧U^2∣V^2*R:=by
@@ -58,7 +52,6 @@ private theorem one_scale49 (i:K→+*F) (x:F) {U V:K[X]} (un:U≠0) (vn:V≠0)
   refine ⟨a^2,pow_ne_zero _ an,by rw [vpow i x an,au,mul_zero],b^2,?_⟩
   rw [he,hf]
   ring
-
 theorem scale49 (i:K→+*F) (x:F) (L:Fin 6→ K[X])
     (ln:∀j,L j≠0) (le:∀j,v4 i x (L j)≤ v4 i x (L 0)):
     ∃R:K[X],R≠0∧v4 i x R=0 ∧ ∀j,L j^2∣L 0^2*R:=by
@@ -74,7 +67,6 @@ theorem scale49 (i:K→+*F) (x:F) (L:Fin 6→ K[X])
       rw [Finset.prod_insert ha,vmul i x (rn a) u0,ih,rv,zero_add]
   refine ⟨R,n,h Finset.univ,fun j=> (rd j).trans (mul_dvd_mul_left _ ?_)⟩
   exact Finset.dvd_prod_of_mem _ (Finset.mem_univ _)
-
 theorem choose_six49 (U:Finset K) (card:U.card=100) (cost val:K→ℤ) (nn:∀y,0≤ cost y):
     ∃w:Fin 6→ K,Function.Injective w∧(∀j,w j∈U)∧(∀j,val (w j)≤ val (w 0)) ∧
       95*cost (w 0)≤∑y∈U,cost y:=by
@@ -106,7 +98,6 @@ theorem choose_six49 (U:Finset K) (card:U.card=100) (cost val:K→ℤ) (nn:∀y,
     fun a=>sub (j (Equiv.swap 0 k a)).prop,?_,?_⟩
   · intro a;rw [e];exact maxv _ (Finset.mem_univ _)
   · rw [e];exact (Finset.mem_filter.mp (j k).prop).2
-
 end Pen
 end Batch
 end Square

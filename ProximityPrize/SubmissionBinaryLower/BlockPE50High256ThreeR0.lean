@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validPE50High32MidR0:ValidED47 32 3 (dSpec47 3) ⟨34190,40111,27099,16950,68045,7967,826,844,0,0,124228,131952,57651,142146,134⟩:=by
   constructor
@@ -18,7 +17,6 @@ theorem Point39.validPE50High32MidR0:ValidED47 32 3 (dSpec47 3) ⟨34190,40111,2
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -272,7 +270,6 @@ theorem Point39.validPE50High32MidR0:ValidED47 32 3 (dSpec47 3) ⟨34190,40111,2
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High32BigR0:ValidED47 32 3 (dSpec47 3) ⟨318403,422698,259063,149164,741000,25615,306,0,0,0,1157992,1317741,576640,0,1762⟩:=by
@@ -283,7 +280,6 @@ theorem Point39.validPE50High32BigR0:ValidED47 32 3 (dSpec47 3) ⟨318403,422698
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:32≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -505,7 +501,6 @@ theorem Point39.validPE50High32BigR0:ValidED47 32 3 (dSpec47 3) ⟨318403,422698
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High64MidR0:ValidED47 64 2 (dSpec47 2) ⟨338821,402480,272116,154124,709664,60357,0,9000,0,0,1184587,1317841,576540,839878,1516⟩:=by
@@ -516,7 +511,6 @@ theorem Point39.validPE50High64MidR0:ValidED47 64 2 (dSpec47 2) ⟨338821,402480
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -753,7 +747,6 @@ theorem Point39.validPE50High64MidR0:ValidED47 64 2 (dSpec47 2) ⟨338821,402480
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High64BigR0:ValidED47 64 2 (dSpec47 2) ⟨34263,39870,25887,15721,74100,3886,28,814,0,0,118453,131797,57664,0,157⟩:=by
@@ -764,7 +757,6 @@ theorem Point39.validPE50High64BigR0:ValidED47 64 2 (dSpec47 2) ⟨34263,39870,2
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:64≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1042,7 +1034,6 @@ theorem Point39.validPE50High64BigR0:ValidED47 64 2 (dSpec47 2) ⟨34263,39870,2
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High256OneR0:ValidED47 256 3 (dSpec47 3) ⟨329470,411731,269700,153369,741000,54182,0,323,0,0,1184539,1317841,576640,882931,1816⟩:=by
@@ -1053,7 +1044,6 @@ theorem Point39.validPE50High256OneR0:ValidED47 256 3 (dSpec47 3) ⟨329470,4117
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1290,7 +1280,6 @@ theorem Point39.validPE50High256OneR0:ValidED47 256 3 (dSpec47 3) ⟨329470,4117
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High256TwoR0:ValidED47 256 3 (dSpec47 3) ⟨32986,41147,26967,15333,74100,5416,0,50,0,0,118732,131797,57664,83111,181⟩:=by
@@ -1301,7 +1290,6 @@ theorem Point39.validPE50High256TwoR0:ValidED47 256 3 (dSpec47 3) ⟨32986,41147
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1538,7 +1526,6 @@ theorem Point39.validPE50High256TwoR0:ValidED47 256 3 (dSpec47 3) ⟨32986,41147
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 section
 theorem Point39.validPE50High256ThreeR0:ValidED47 256 3 (dSpec47 3) ⟨110046,137155,89569,51367,247000,17845,111,104,0,0,394846,439414,192213,247000,604⟩:=by
@@ -1549,7 +1536,6 @@ theorem Point39.validPE50High256ThreeR0:ValidED47 256 3 (dSpec47 3) ⟨110046,13
     norm_num [Range43] at range
     norm_num [ZeroED47,oneED47] at cost
     clear hsp
-
     have zlo:256≤H:=by clear * - range;omega
     have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
     have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
@@ -1788,7 +1774,6 @@ theorem Point39.validPE50High256ThreeR0:ValidED47 256 3 (dSpec47 3) ⟨110046,13
     · have vm:=hmt (by linarith)
       by_cases lg:G≤5*H
       all_goals linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

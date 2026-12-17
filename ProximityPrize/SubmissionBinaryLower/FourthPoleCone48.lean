@@ -13,7 +13,6 @@ variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 def Span2 {A:Type} [CommRing A] (a b p:A):= ∃u:A,a∣p-b*u
-
 namespace Span2
 variable {A:Type} [CommRing A] {a b p:A}
 theorem sum {ι:Type} (s:Finset ι) (f:ι→ A)
@@ -27,12 +26,10 @@ theorem sum {ι:Type} (s:Finset ι) (f:ι→ A)
     refine ⟨u+v,?_⟩
     rw [Finset.sum_insert hi,mul_add,add_sub_add_comm]
     exact dvd_add hu hv
-
 theorem either (h:a∣p∨b∣p):Span2 a b p:=by
   rcases h with d|⟨u,h⟩
   · exact ⟨0,by simpa using d⟩
   exact ⟨u,by rw [h,sub_self];exact dvd_zero _⟩
-
 theorem power (r H J L W:A) (i s j:ℕ) (hi:i≤ s):
     Span2 (r^(4*s+j)) (H^(s+1-j)) (W*(r^4*(r*J+H*L))^i*(r^4*H)^(s-i)):=by
   rw [mul_pow,mul_pow,add_pow,Finset.mul_sum,Finset.mul_sum,Finset.sum_mul]
@@ -55,16 +52,13 @@ theorem power (r H J L W:A) (i s j:ℕ) (hi:i≤ s):
   apply d.trans
   exact ⟨W*r^(4*i)*r^k*J^k*L^(i-k)*(i.choose k:A)*r^(4*(s-i)),by ring⟩
 end Span2
-
 def pull (μ r:K[X]) (P:K[X][X]):=(taylor μ P).comp (C r*X)
-
 structure Cone (s:ℕ) (μ r:K[X]) (H Q:K[X][X]):Prop where
   rn:r≠0
   cop:IsCoprime H.leadingCoeff r
   deg:H.natDegree=4
   base:C (r^(4*s))∣pull μ r Q
   all: ∀j:ℕ,Span2 (C (r^(4*s+j))) (H^(s+1-j)) (pull μ r Q)
-
 theorem from_shape (s:ℕ) (μ r:K[X]) (H J L:K[X][X]) (F G:K[X][X][X])
     (rn:r≠0) (cop:IsCoprime H.leadingCoeff r) (deg:H.natDegree=4)
     (h:pull μ r (F.coeff 1)=C r^4*H)
@@ -91,6 +85,5 @@ theorem from_shape (s:ℕ) (μ r:K[X]) (H J L:K[X][X]) (F G:K[X][X][X])
   change Span2 _ _ (pull μ r (G.coeff i)*(pull μ r (F.coeff 0))^i*(pull μ r (F.coeff 1))^(s-i))
   rw [h,f]
   exact Span2.power _ _ _ _ _ _ _ _ (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

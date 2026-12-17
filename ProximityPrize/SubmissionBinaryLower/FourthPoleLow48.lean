@@ -14,7 +14,6 @@ noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Mandatory
 def Order (R:K[X]) (P:BiPoly K) (n:ℕ) := ∀k,R^(n-k)∣P.coeff k
-
 theorem low_dvd (P Q:K[X][X]) (d k:ℕ) (r:K[X]) (pl:∀i,i < d → P.coeff i=0)
     (lo:∀i,i < k → r∣Q.coeff i) :
     r∣(P*Q).coeff (d+k)-P.coeff d*Q.coeff k := by
@@ -31,7 +30,6 @@ theorem low_dvd (P Q:K[X][X]) (d k:ℕ) (r:K[X]) (pl:∀i,i < d → P.coeff i=0)
   apply lo
   by_contra! h2
   exact ne (Prod.ext (by omega) (by omega))
-
 theorem flow_order (H F V:BiPoly K) (R:K[X]) (n k:ℕ)
     (fl:H*dXBi V=F*V.derivative) (fz:F.coeff 0=0)
     (F1:F.coeff 1=(H.coeff 0).derivative)
@@ -54,7 +52,6 @@ theorem flow_order (H F V:BiPoly K) (R:K[X]) (n k:ℕ)
   have e:=dvd_sub ff hh
   rw [sub_sub_sub_cancel_left] at e
   exact e
-
 theorem odd_step (R B v:K[X]) (j k:ℕ) (rn:R≠0)
     (cop:IsCoprime R (R*B).derivative)
     (fl:R^(j+1)∣(R*B)*v.derivative-(R*B).derivative*(v*k))
@@ -82,6 +79,5 @@ theorem odd_step (R B v:K[X]) (j k:ℕ) (rn:R≠0)
   rw [pow_succ]
   exact mul_dvd_mul (dvd_refl _) (cop.dvd_of_dvd_mul_left d)
 end Mandatory
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

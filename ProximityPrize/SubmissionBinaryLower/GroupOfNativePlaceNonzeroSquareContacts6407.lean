@@ -5,25 +5,20 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
 open B6407Table4Common.KerD45Syzygy B6407Table4K B6407ZeroP0TowerDegrees
 open B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse B6407ProfileTowerMinors B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 1900000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 structure NativePureSquareData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X]) where
   R:E
   rootK:E
@@ -37,7 +32,6 @@ structure NativePureSquareData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X]) wh
     planeMap (D.gj 2)*(planeMap Ndom)^3*R^4
   resultant_eq:planeMap D.ResY*planeMap (D.gj 2)*planeMap (C (Ndom.coeff 1))=
     (planeMap Ndom)^11*rootK^10
-
 theorem native_pure_square_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     (gate:FourthForm47 D)
     (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -61,7 +55,6 @@ theorem native_pure_square_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   simp only [quartic,eval_add,eval_mul,eval_X,eval_C,eval_pow] at h
   linear_combination h - CharTwo.two_eq_zero (R:=E)*
     (planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2)
-
 theorem NativePureSquareData.q_degree {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
     (data:NativePureSquareData S p q r) (bn:D.gj 1≠0) (qn:q≠0):
     2*(q.natDegree:ℤ)=((D.gj 2).natDegree:ℤ)+(D.gj 1).natDegree-2097152:=by
@@ -77,7 +70,6 @@ theorem NativePureSquareData.q_degree {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K
     natDegree_mul D.g2_ne_zero bn,locator_degree] at p
   norm_num only [Nat.cast_ofNat,Nat.cast_zero,zero_add,Nat.cast_add] at p
   exact p
-
 theorem native_plane_coefficient_derivative {D:KerD45Data} (S:KerD45Syzygy D) (j:Fin 3):
     rationalDerivative (planeMap (D.gj j)*planeValue S)=planeMap ((D.Pj j).comp (X^2)):=by
   let δ:=S.p.comp (X^2)
@@ -88,7 +80,6 @@ theorem native_plane_coefficient_derivative {D:KerD45Data} (S:KerD45Syzygy D) (j
     rationalDerivative_algebraMap,show δ.derivative=0 from derivative_comp_square S.p,
     map_zero,mul_zero,add_zero,syzygy_derivative S j,map_mul]
   field_simp <;> ring
-
 theorem native_plane_wronskian_product {D:KerD45Data} (S:KerD45Syzygy D) (i j:Fin 3):
     planeMap (D.gj i*D.gj j).derivative*planeValue S =
       planeMap (D.gj i*(D.Pj j).comp (X^2)+D.gj j*(D.Pj i).comp (X^2)):=by
@@ -100,7 +91,6 @@ theorem native_plane_wronskian_product {D:KerD45Data} (S:KerD45Syzygy D) (i j:Fi
   rw [derivative_mul,map_add,map_add,map_mul,map_mul,map_mul,map_mul]
   linear_combination (planeMap (D.gj j))*h i+(planeMap (D.gj i))*h j-
     CharTwo.two_eq_zero (R:=E)*planeMap (D.gj i)*planeMap (D.gj j)*rationalDerivative (planeValue S)
-
 theorem NativePureSquareData.resultant_orders {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
     (data:NativePureSquareData S p q r) (x:L):
     let j:=algebraMap K L
@@ -129,42 +119,30 @@ theorem NativePureSquareData.resultant_orders {D:KerD45Data} {S:KerD45Syzygy D} 
     ord_mul _ (pow_ne_zero 11 (nz _ mn)) (pow_ne_zero 10 Kn),ord_pow _ (nz _ mn),ord_pow _ Kn] at u
   simp only [castP,ord_algebraMap,Polynomial.map_C,rootMultiplicity_C,Nat.cast_ofNat,Nat.cast_zero,add_zero] at u
   exact u
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
--- merged module NativePlaceNonzeroSquareData6407
 section Merged_NativePlaceNonzeroSquareData6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open B6407ProfileTowerMinors B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 6300
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem planeMap_ne_zero (a:K[X]) (an:a≠0):planeMap a≠0:=
   fun e=> an ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-
 private theorem map_locator_ne_zero:planeMap Ndom≠0:=by
   apply planeMap_ne_zero
   intro e
   have d:=locator_degree
   rw [e,natDegree_zero] at d
   omega
-
-/-- The square coefficient branch has the actual Wronskian relation
-`lamab=Mq²`, including when the derivative of the Wronskian itself vanishes. -/
 theorem native_square_middle_wronskian {D:KerD45Data} (q:K[X])
     (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (flat:rationalDerivative (nativeBetaCoefficient D)=0):
@@ -187,7 +165,6 @@ theorem native_square_middle_wronskian {D:KerD45Data} (q:K[X])
   change planeMap (C (Ndom.coeff 1))*(planeMap Ndom*f)=
     planeMap Ndom*(planeMap (C (Ndom.coeff 1))*f)
   ring
-
 structure NativeNonzeroSquareData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X]) where
   R:E
   T:E
@@ -204,7 +181,6 @@ structure NativeNonzeroSquareData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X])
   determinant_eq:determinant=planeMap q*T+polar
   determinant_sq:(planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*determinant^2
   centre:planeMap q*(planeValue S)^2+planeMap r=planeMap q*(planeMap Ndom)^2*T^2
-
 private theorem square_quartic_companion {F:Type*} [Field F] [CharP F 2]
     (a b c M lam p q r v R T:F) (an:a≠0)
     (middle:lam*(a*b)=M*q^2) (wr:a*r^2+b*p^2+c*q^2=0)
@@ -223,9 +199,6 @@ private theorem square_quartic_companion {F:Type*} [Field F] [CharP F 2]
   rw [z] at e
   apply mul_left_cancel₀ an
   linear_combination e+(a*q^2*M^3*R^4)*CharTwo.two_eq_zero (R:=F)
-
-/-- Obtain the genuine fourth-power plane and polar functions on the
-nonzero-P₀ square coefficient branch. -/
 theorem native_nonzero_square_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0≠0)
     (gate:FourthForm47 D)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -288,34 +261,21 @@ theorem native_nonzero_square_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0≠
     rw [add_pow_char _ _ 2,mul_pow]
     linear_combination cl+e-((planeMap q)^2*v^2)*CharTwo.two_eq_zero (R:=E)
   exact ⟨⟨R,T,J,κ,γ,hγ,Tn,middleP,norm,rfl,line,rfl,det,ctr⟩⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceNonzeroSquareData6407
-
--- merged module NativePlaceNonzeroSquareLocal6407
 section Merged_NativePlaceNonzeroSquareLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 6200
-
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-
 local notation "E" => FractionRing F[X]
-
 private theorem derivative_zero_rat:rationalDerivative (0:E)=0:=by
   rw [←map_zero (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_zero,map_zero]
-
 private theorem add_right_twice (a b:E):a+b+b=a:=by
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-
-/-- For a flat middle Wronskian, the leading derivative controls any pole
-whose translate term has strictly larger order. -/
 theorem square_polar_leading_order (x:F) {a q py M J V:E}
     (an:a≠0) (qn:q≠0) (jn:J≠0)
     (line:q*V+py=M*J) (flat:rationalDerivative (a*J/q)=0)
@@ -351,7 +311,6 @@ theorem square_polar_leading_order (x:F) {a q py M J V:E}
   have min:=ord_add_of_lt x zon h order
   rw [ed,add_comm] at contact
   simpa only [min.2,zo] using contact.resolve_left min.1
-
 theorem polar_line_order (x:F) {q py M J V:E}
     (qn:q≠0) (mn:M≠0) (jn:J≠0) (line:q*V+py=M*J)
     (higher:py=0∨ord x M+ord x J< ord x py):
@@ -370,38 +329,27 @@ theorem polar_line_order (x:F) {q py M J V:E}
   have e:=main.2
   rw [ord_mul x qn vn] at e
   exact ⟨vn,by omega⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceNonzeroSquareLocal6407
-
--- merged module NativePlaceNonzeroSquareContacts6407
 section Merged_NativePlaceNonzeroSquareContacts6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open B6407Table4NonK B6407HighThreeProfile B6407ExteriorHasse B6401Params
 open B6401ContactKerD B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 6300
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 theorem square_polar_ord_zero {F:Type*} [Field F] (x:F):
     ord x (0:FractionRing F[X])=0:=by
   rw [←map_zero (algebraMap F[X] (FractionRing F[X])),ord_algebraMap,rootMultiplicity_zero,Nat.cast_zero]
-
 theorem rationalDerivative_extend {F L:Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]
     [PerfectRing F 2] [PerfectRing L 2] (j:F→+*L) (v:FractionRing F[X]):
     rationalDerivative (extend j v)=extend j (rationalDerivative v):=by
@@ -415,7 +363,6 @@ theorem rationalDerivative_extend {F L:Type*} [Field F] [Field L] [CharP F 2] [C
   rw [←e,map_div₀,extend_algebraMap,extend_algebraMap,
     rationalDerivative_fraction _ _ md,rationalDerivative_fraction _ _ mon,
     map_div₀,map_pow,extend_algebraMap,extend_algebraMap,←Polynomial.map_mul,←derivative_map]
-
 theorem native_square_plane_q_product {D:KerD45Data} (S:KerD45Syzygy D)
     (q:K[X]) (q2:q^2=(D.gj 2*D.gj 1).derivative) (y:K):
     let v:=planeValue S+planeMap (C y)
@@ -429,7 +376,6 @@ theorem native_square_plane_q_product {D:KerD45Data} (S:KerD45Syzygy D)
   linear_combination
     -(planeMap (D.gj 2)*planeMap (D.gj 1)*rationalDerivative (planeValue S+planeMap (C y)))*
       CharTwo.two_eq_zero (R:=E)
-
 theorem native_high_shifted_contacts {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (small:D.k i≤3):
     let x:=BinaryIRSProfile.domain i
@@ -464,7 +410,6 @@ theorem native_high_shifted_contacts {D:KerD45Data} (S:KerD45Syzygy D)
       (2*D.k i-2:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 1)*V))
     rw [v,←mul_div_assoc,←map_mul]
     exact rational_derivative_contact_of_dvd x (D.gj 1*U) δ dn (derivative_comp_square _) _ db
-
 theorem native_shifted_slope_contact {D:KerD45Data} (i:I):
     (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1)∣D.f1.eval (C (D.y i)):=by
   let x:=BinaryIRSProfile.domain i
@@ -479,7 +424,6 @@ theorem native_shifted_slope_contact {D:KerD45Data} (i:I):
   intro n hn
   rw [shift]
   exact (D.local_biMult_f0_f1 i).2 n 0 (by omega)
-
 theorem native_high_shifted_wronskian_orders {D:KerD45Data} (i:I) (hi:2≤ D.k i)
     (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -507,8 +451,6 @@ theorem native_high_shifted_wronskian_orders {D:KerD45Data} (i:I) (hi:2≤ D.k i
     rw [←u2,pow_two,rootMultiplicity_mul (mul_ne_zero un un)] at lower
     exact Or.inr (by omega)
   exact ⟨cost (D.gj 2) P pe,cost (D.gj 1) R re⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceNonzeroSquareContacts6407
 end

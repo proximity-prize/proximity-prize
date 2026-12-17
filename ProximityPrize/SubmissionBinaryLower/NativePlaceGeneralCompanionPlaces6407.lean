@@ -1,19 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
 open B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 3500
 set_option Elab.async false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -21,30 +16,23 @@ local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_quartic_at_scalar (D : KerD45Data) (y : K) :
     D.f1.eval (C y)=D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0 := by
   rw [D.f1_eq_sum,Fin.sum_univ_three]
   simp [eval_add,eval_mul,eval_C,eval_pow,eval_X]
   ring
-
 theorem quartic_translate_unchanged {F : Type*} [Field F] [CharP F 2] (a b c v y : F) :
     a*(v+y)^4+b*(v+y)^2+(a*y^4+b*y^2+c)=a*v^4+b*v^2+c := by
   have fourth : (v+y)^4=v^4+y^4 := by
     rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
   rw [fourth,add_pow_char _ _ 2]
   linear_combination (a*y^4+b*y^2)*CharTwo.two_eq_zero (R:=F)
-
-/-- The companion and fourth-power pole budgets at every geometric point
-of the actual quartic. -/
 theorem native_general_companion_places {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -208,7 +196,6 @@ theorem native_general_companion_places {D : KerD45Data} (S : KerD45Syzygy D)
       obtain ⟨i,_,eq⟩ := Finset.mem_map.mp h
       exact site ⟨i,eq.symm⟩
     exact off 0 (Or.inl rfl) me lo
-
 private theorem char2_poly_deriv_rootMultiplicity (x : L) (u : L[X]) (un : u.derivative ≠ 0) :
     2 * (u.rootMultiplicity x / 2) ≤ u.derivative.rootMultiplicity x := by
   set d := u.rootMultiplicity x
@@ -231,7 +218,6 @@ private theorem char2_poly_deriv_rootMultiplicity (x : L) (u : L[X]) (un : u.der
       · have hle : d - 1 ≤ d := by omega
         exact dvd_mul_of_dvd_left (pow_dvd_pow _ hle) _
   exact (le_rootMultiplicity_iff un).mpr hdvd
-
 private theorem char2_sq_deriv_order (x : L) (z u w : K[X]) (sq : z ^ 2 = (u * w).derivative) :
     ext (planeMap z) = 0 ∨
       (ord x (ext (planeMap u)) + ord x (ext (planeMap w))) / 2 ≤ ord x (ext (planeMap z)) := by
@@ -255,7 +241,6 @@ private theorem char2_sq_deriv_order (x : L) (z u w : K[X]) (sq : z ^ 2 = (u * w
     rootMultiplicity_mul (mul_ne_zero umap_nz wmap_nz)] at hrm
   rw [extended_polynomial_order, extended_polynomial_order, extended_polynomial_order]
   omega
-
 private theorem char2_shifted_P0_sq (a b c p q : K[X]) (y : K)
     (p2 : p ^ 2 = (a * c).derivative) (q2 : q ^ 2 = (a * b).derivative) :
     (p + q * C y) ^ 2 = (a * (a * (C y) ^ 4 + b * (C y) ^ 2 + c)).derivative := by
@@ -267,7 +252,6 @@ private theorem char2_shifted_P0_sq (a b c p q : K[X]) (y : K)
   have hcy : ((C y : K[X]) ^ 2).derivative = 0 := by
     rw [← map_pow, derivative_C]
   rw [h1, h2, derivative_add, derivative_add, hsq, zero_add, derivative_mul, hcy, mul_zero, add_zero, p2, q2, add_comm]
-
 theorem native_general_T_place_no_a {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -468,7 +452,6 @@ theorem native_general_T_place_no_a {D : KerD45Data} (S : KerD45Syzygy D)
       obtain ⟨i,_,eq⟩ := Finset.mem_map.mp h
       exact site ⟨i,eq.symm⟩
     exact off 0 (Or.inl rfl) me lo
-
 theorem native_general_companion_place_low_neg_J {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -526,15 +509,12 @@ theorem native_general_companion_place_low_neg_J {D : KerD45Data} (S : KerD45Syz
     rw [me] at h
     omega
   exact general_companion_pole_off_high_neg_J x qN mN uN line quot me P0 Q0 B0 kBound jneg
-
 noncomputable def threePolarNodes (D : KerD45Data) : Finset L :=
   ((Finset.univ : Finset I).filter fun i => D.k i=3).map
     ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h =>
       BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-
 noncomputable def threeSiteIndicator (D : KerD45Data) (x : L) : ℤ :=
   if x∈threePolarNodes D then 1 else 0
-
 theorem threePolarNodes_card (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3) : (threePolarNodes D).card=D.n3 := by
   unfold threePolarNodes KerD45Data.n3
   rw [Finset.card_map]
@@ -543,7 +523,6 @@ theorem threePolarNodes_card (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3) : (thre
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     have h := cap i
     omega)
-
 theorem sum_threeSiteIndicator_eq (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3)
     (S : Finset L) (h : threePolarNodes D⊆S) :
     (∑ x∈S,threeSiteIndicator D x)=(D.n3:ℤ) := by
@@ -555,7 +534,6 @@ theorem sum_threeSiteIndicator_eq (D : KerD45Data) (cap : ∀ i, D.k i ≤ 3)
     simp only [Finset.mem_filter,and_iff_right_iff_imp]
     exact fun hx => h hx
   rw [eq,threePolarNodes_card D cap]
-
 theorem native_general_T_place_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
     (p0 : S.P0≠0) (bn : D.gj 1≠0) (p q r : K[X]) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -752,5 +730,4 @@ theorem native_general_T_place_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
     dsimp only at h ⊢
     rw [ind0]
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

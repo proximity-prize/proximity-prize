@@ -17,46 +17,38 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 namespace Equiv
 variable (u:v.Equiv w) {U:Finset K}
 open B6407Prefix.Sphere47
-
 open Layer47
-
 def LayerPrice48:Prop:=
   ∀{D:KerD45Data},ChartNative47 D→(∀i,D.k i≤3)→Area D →
     ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
     (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
     ∀(m loss drop:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→drop≤ C.card →
       (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+loss) →
-      2*loss≤ D.n0+480→LayerBudget47 D m loss drop→U.card≤ LayerBound47 m
-
+      2*loss≤ D.n0+640→LayerBudget47 D m loss drop→U.card≤ LayerBound47 m
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
     (td:v.t.natDegree=0) (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree)
     (m k:ℕ) (lo:2≤ m)
-    (side:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D k (l+240) (m*l)):
+    (side:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D k (l+320) (m*l)):
     (hits u.tag47 U m).card≤ LayerBound47 k:=by
   obtain ⟨W,sub,inj,eq,pick⟩:=Layer47.select u.tag47 U m (fun y=>(u.bad47 x y).card)
   rw [←eq]
   by_cases ne:W.Nonempty
   case neg=> simp [Finset.not_nonempty_iff_eq_empty.mp ne]
-
   obtain ⟨a,ma,mx⟩:=Finset.exists_max_image W (fun y=>(u.bad47 x y).card) ne
   have sv:W⊆u.V:=fun y hy=>(all y (sub hy)).mem
   have ha:=sv ma
@@ -73,21 +65,18 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
     fun y h=>u.shift_graph47 x ha (sv h) (move y h)
   let loss:=(u.bad47 x a).card
-  have fits:∀y∈W,1478901≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+  have fits:∀y∈W,1478821≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
     intro y hy
     refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
       (Nat.add_le_add_left (mx y hy) _))
     decide
-
   obtain ⟨cm,smC,c0⟩:=u.bad_mass47 x hq ch all sz td ha m (pick a ma).1 (pick a ma).2
   have lm:m*loss≤ d.n0:=cm.trans smC
   have sm:loss≤ d.n0:=(Nat.le_mul_of_pos_left _ (by omega:0< m)).trans lm
-  apply price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph k (loss+240) (m*loss) (u.drop50 g) c0 cm
-    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 240) (by change 2*(loss+240)≤ d.n0+480;have mm:2*loss≤ d.n0:=(Nat.mul_le_mul_right _ lo).trans lm;omega)
+  apply price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph k (loss+320) (m*loss) (u.drop50 g) c0 cm
+    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 320) (by change 2*(loss+320)≤ d.n0+640;have mm:2*loss≤ d.n0:=(Nat.mul_le_mul_right _ lo).trans lm;omega)
   exact side a hm loss lm
-
 end Equiv
-
 end LinearJet.Pencil.Reduced
 end
 end Family47

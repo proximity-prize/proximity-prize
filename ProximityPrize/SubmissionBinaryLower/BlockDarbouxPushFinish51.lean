@@ -26,12 +26,10 @@ theorem pull {b:L[X]} {a:ℕ}
    rw [←pow_add,←mul_assoc,←pow_add,show 2*min v t+(3*a+2*(v-t))=3*a+2*v by omega,
       show 2*min v t+2*(t-v)=2*t by omega]
    exact r
-
 omit [CharP L 2] in
 theorem formC (B:L[X][X]) (e:ℕ) (u v t:L[X]):
     form (C t*B) e u v=t*form B e u v:=by
    simp only [form,coeff_C_mul,Finset.mul_sum,mul_assoc]
-
 omit [CharP L 2] in
 theorem charge (h:L[X][X]) (e:ℕ) (u v:L[X]) (c:ℕ)
     (fn:form (C (X^c)*h) e u v≠0):
@@ -42,7 +40,6 @@ theorem charge (h:L[X][X]) (e:ℕ) (u v:L[X]) (c:ℕ)
    refine ⟨n,?_⟩
    rw [mul_comm]
    simpa using rootMultiplicity_mul_X_sub_C_pow (a:=(0:L)) (n:=c) n
-
 omit [CharP L 2] in
 theorem costs (rn:resultant (C (X^c)*h) B 4 e ≠0) (k:ℕ):
     resultant h (C (X^k)*B) 4 e≠0 ∧
@@ -57,8 +54,6 @@ theorem costs (rn:resultant (C (X^c)*h) B 4 e ≠0) (k:ℕ):
       rw [mul_comm]
       simpa using rootMultiplicity_mul_X_sub_C_pow (a:=(0:L)) (n:=m) n
    rw [eq,eq];omega
-#print axioms costs
-#print axioms pull
 end
 section
 theorem build (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
@@ -84,7 +79,6 @@ theorem build (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
    have b:=pull (raw i)
    rw [(charge h _ _ _ _ (fn i)).2] at b
    exact (pow_dvd_pow _ (by omega)).trans b
-#print axioms build
 end
 section
 theorem fee {n z:ℝ} (pos:0< n) (ze:z=13/2∨z=7)
@@ -117,7 +111,6 @@ theorem fee {n z:ℝ} (pos:0< n) (ze:z=13/2∨z=7)
    rw [Nat.cast_sub (le_of_not_ge u)] at p
    rw [Nat.sub_eq_zero_of_le (le_of_not_ge u),Nat.cast_zero] at rt
    rcases ze with rfl|rfl <;> linarith only [p,rt,re,ce,cp,vp,vu,tp]
-#print axioms fee
 end
 section
 theorem billed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
@@ -152,7 +145,6 @@ theorem billed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
    simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_zero,
       mul_zero,zero_mul,zero_pow (by decide:(2:ℕ)≠0),sub_zero,add_zero] at q
    exact q
-#print axioms billed
 end
 end Outside
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -187,7 +179,6 @@ theorem posPrim (x:Option L) (pos:0< varG w G g x):
    have b:=f.sheet.gd
    have d:=(chart_ne f.sheet.gn w G x).2
    rw [coeff_eq_zero_of_natDegree_lt (p:=chart w G g x) (by omega),eval_zero]
-
 theorem unmarked [Fintype I] [Infinite L] {z:ℝ}
    (pos:0< Fintype.card I) (ze:z=13/2∨z=7)
    (lo:13≤ e) (hi:e≤15) (x:Option L) (T:L[X])
@@ -223,9 +214,7 @@ theorem unmarked [Fintype I] [Infinite L] {z:ℝ}
    have pay:=Outside.billed (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x) (v:=varG w G g x) (t:=tord T x) pos ze lo hi hd bd rn pr (f.posPrim x)
       (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn raw
    exact pay
-#print axioms unmarked
 end Frame
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -236,9 +225,8 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-
 theorem scale514 (w G L β n b k:ℝ)
-    (wl:0≤ w) (wu:w≤1049075) (bl:0≤ b) (bu:b≤ n*1800)
+    (wl:0≤ w) (wu:w≤1049575) (bl:0≤ b) (bu:b≤ n*1800)
     (ll:14700000≤ L) (lu:L≤14789010) (be:β≤209715200)
     (nn:3498600≤ n) (gl:0≤ G) (kk:n*L≤ k)
     (bill:2*(18/n)*(4*(n*G)+k) ≤
@@ -258,7 +246,6 @@ theorem scale514 (w G L β n b k:ℝ)
       linarith only [r]
    have d:324/n≤1/10000:=(div_le_iff₀ n0).mpr (by linarith)
    linarith only [s,wu,ll,lu,be,mul_le_mul_of_nonneg_right d (show 0≤2*G+L by linarith)]
-#print axioms scale514
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -269,10 +256,9 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-
 theorem scale501 (N d z r G w k L budget:ℝ)
     (n:3498600≤ N) (dl:1≤ d) (du:d≤55) (sl:0≤ z) (su:z≤4*d+16)
-    (rl:0≤ r) (ru:r≤1800) (wl:0≤ w) (wu:w≤1049075)
+    (rl:0≤ r) (ru:r≤1800) (wl:0≤ w) (wu:w≤1049575)
     (gl:0≤ G-d*w) (ll:0≤ L) (lu:L≤14789010) (kl:N*L≤ k)
     (win:2*(z/N)*(4*(N*G+d*(N*r))+k) ≤
        budget+(z/N)^2*(2*(N*G+d*(N*r))+k+(N-1)*(N*w+2*(N*r)))):
@@ -298,10 +284,9 @@ theorem scale501 (N d z r G w k L budget:ℝ)
     linarith only [q,h,mul_le_mul_of_nonneg_right n dn,dn]
   have prod:=mul_le_mul_of_nonneg_right dec (show 0≤2*(G+d*r)+L by positivity)
   have bot:2*(G+d*r)+L≤2*(G-d*w)+132000000:=by
-    linarith only [lu,mul_le_mul_of_nonneg_left (show w+r≤1050875 by linarith) dn,du]
+    linarith only [lu,mul_le_mul_of_nonneg_left (show w+r≤1051375 by linarith) dn,du]
   have end1:=mul_le_mul_of_nonneg_left bot (show 0≤ d/3000 by positivity)
   linarith only [norm,prod,end1,mul_le_mul_of_nonneg_right du gl,gl]
-#print axioms scale501
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -312,13 +297,12 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-
 theorem finish502 (t w r G J d e L β n b k:ℝ)
-    (tl:t≤303000) (wl:0≤ w) (wu:w≤1049075)
+    (tl:t≤309126) (wl:0≤ w) (wu:w≤1049575)
     (rl:0≤ r) (ru:r≤1800) (ll:14700000≤ L) (lu:L≤14789010)
     (price:30281*w+2400*t+51042*r+100*β+4399200<3620*L)
     (nn:3498600≤ n) (dl:1≤ d) (du:d≤55)
-    (em:e=2*d+14∨(e=2*d+15∧d*w+593000≤ G))
+    (em:e=2*d+14∨(e=2*d+15∧d*w+584800≤ G))
     (gl:d*w≤ G) (ju:J+1≤2*G+3*(4*w+t)+w)
     (bl:0≤ b) (bu:b≤ n*r) (kk:n*L≤ k)
     (bill:∀s:ℝ,2*s*(4*(n*G+d*b)+k) ≤
@@ -344,7 +328,6 @@ theorem finish502 (t w r G J d e L β n b k:ℝ)
      linarith only [a,bj,zn,price,gl,fr,fl,mul_nonneg (sub_nonneg.mpr dl) fl]
    · have a:=small (4*d+16) (by linarith) (by linarith)
      linarith only [a,bj,zn,price,x,fr,wu,ru,ll]
-#print axioms finish502
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

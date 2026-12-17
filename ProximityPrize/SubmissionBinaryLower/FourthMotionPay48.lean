@@ -31,7 +31,7 @@ namespace Motion48
 
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 open B6407NativeLabelAssembly
-theorem pay (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem pay (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5555071)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -45,12 +45,12 @@ theorem pay (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     (gain:K→ℕ) (low:∀ z∈S,7624*L+B≤7624*((Az z).filter fun i=>f.k i=0).card+gain z)
     (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
     (sz:100000000000≤ S.card) (tl:Toll f t.natDegree (7624*L+B))
-    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23573000000)
-    (cap:effective f U L t.natDegree B+15392*(count f.k 0+count f.k 1+count f.k 3)≤23571000000+15392*11400)
+    (tr:t.natDegree≤2000) (eff:effective f U L t.natDegree B≤23580000000)
+    (cap:effective f U L t.natDegree B+15392*(count f.k 0+count f.k 1+count f.k 3)≤23601000000+15392*11400)
     (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤2000 ∧
-       ∃g:Pole48.Graph K q d,g.S=S ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+       ∃g:Pole48.Graph K q d,g.S=S ∧ ∃A:K[X],A≠0∧A.natDegree≤312197 ∧
          g.Passage A f.F BinaryIRSProfile.domain P t 1328 gain)):
-    FamilyPayment u₀ u₁ q S P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q S P Az (1800000000000000000*q):=by
   apply pay47 hq
   have enough (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d) (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
       (high f) S P t 2072 21825 wY (effective f U L t.natDegree B)
@@ -70,7 +70,7 @@ theorem pay (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     unfold effective workload gate2Weight A48
     omega
   rw [←ge]
-  exact Pole48.Count.force g wY _ 21825 15392 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
+  exact Pole48.Count.force6451 g wY _ 21825 15392 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
     (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
     (by rw [BF64.card_ext3];decide) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
 

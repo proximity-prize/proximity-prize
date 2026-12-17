@@ -1,10 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Ultra1X42Capture6430
 import ProximityPrize.SubmissionBinaryLower.Ultra1X42Price6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-
 namespace ProximityPrize.SubmissionBinaryLower.BUltra1X42
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor B6402MixedDegree
@@ -14,25 +11,21 @@ open B6407NativeLabelAssembly
 open P64LineOrder BCHKSSubstitutionVanish
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 3000000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-/-- Large-gap payment for retained native labels at agreement 1,478,901. -/
 theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (lo:5242874≤f.WF) (hi:f.WF < 5872020)
-    (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f < 190893)
+    (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f < 194520)
     (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (hl:5242874≤f.WF) (hu:f.WF < 5872020)
+    (hl:5242874≤f.WF) (hu:f.WF < 5707774)
     (profile:429000+0*orderCount f.k 3 ≤
       f.WF - 5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-    (gap: ∀ z∈S,(43100 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (Az z)):
+    (gap: ∀ z∈S,(41000 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (Az z)):
     S.card≤495000000000000000*q:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨z₀,hz₀⟩:=nonempty
@@ -51,8 +44,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     have forced (z:K) (hz:z∈S) (i:I) (h:f.k i=3):i∈Az z:=by
       rw [← (d z hz).fitSet]
       exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-    have hv:orderCount f.k 3≤63631:=by
-      change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3 < 190893 at charge
+    have hv:orderCount f.k 3≤64840:=by
+      change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3 < 194520 at charge
       omega
     have cap:=model_order_cap f
     obtain ⟨Q,cert⟩:=capture hq f lo hi hl hu height profile
@@ -62,14 +55,13 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     have defBound (z:K) (hz:z∈S):
         (weightedSupportDegree Q wY:ℤ) -
           (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-          2*(1632:ℤ)*((Az z).card - (A:ℤ))≤1406753196:=
+          2*(1632:ℤ)*((Az z).card - (A:ℤ))≤1600000000:=
       deficit f.WF _ lo hi f.k (Az z) _ cert.spatial (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
     have ticket:SliceTicket u₀ u₁ q S P Az (495000000000000000*q):=
-      .lineOrder Q 1632 5296 (9145552*q) 5871220000 1406753196 priceWitness
+      .lineOrder Q 1632 5324 (9096306*q) 6000000000 1600000000 priceWitness
         (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
         (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
     exact ticket.card_le hq deg many agree bad
   · rw [Finset.not_nonempty_iff_eq_empty.mp nonempty,Finset.card_empty]
     exact Nat.zero_le _
-
 end ProximityPrize.SubmissionBinaryLower.BUltra1X42

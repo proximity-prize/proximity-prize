@@ -7,23 +7,15 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5500
-
 local notation (priority := high) "X" => Polynomial.X
-
-/-! ## Section 1: Characteristic-2 Hasse derivative algebra -/
-
 section CharTwoHasse
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
     (∑ ij ∈ Finset.antidiagonal n, f ij.1 * f ij.2) =
       if n % 2 = 0 then (f (n / 2)) ^ 2 else 0 := by
@@ -98,7 +90,6 @@ private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
       rintro ⟨h1, h2⟩
       omega
     rw [heq_empty, Finset.sum_empty]
-
 theorem hasseDeriv_sq_even (k : ℕ) (p : F[X]) :
     hasseDeriv (2 * k) (p ^ 2) = (hasseDeriv k p) ^ 2 := by
   rw [sq, hasseDeriv_mul]
@@ -106,7 +97,6 @@ theorem hasseDeriv_sq_even (k : ℕ) (p : F[X]) :
   rw [h]
   have hev : (2 * k) % 2 = 0 := by omega
   rw [ite_eq_left hev, Nat.mul_div_cancel_left k (by decide : 0 < 2)]
-
 theorem hasseDeriv_sq_odd (k : ℕ) (p : F[X]) :
     hasseDeriv (2 * k + 1) (p ^ 2) = 0 := by
   rw [sq, hasseDeriv_mul]
@@ -114,7 +104,6 @@ theorem hasseDeriv_sq_odd (k : ℕ) (p : F[X]) :
   rw [h]
   have hodd : (2 * k + 1) % 2 ≠ 0 := by omega
   rw [ite_eq_right hodd]
-
 theorem hasseDeriv_pow_two_pow_mul (m k : ℕ) (p : F[X]) :
     hasseDeriv (k * 2 ^ m) (p ^ (2 ^ m)) = (hasseDeriv k p) ^ (2 ^ m) := by
   induction m generalizing k with
@@ -125,7 +114,6 @@ theorem hasseDeriv_pow_two_pow_mul (m k : ℕ) (p : F[X]) :
       rw [← pow_mul, mul_comm, hpow]
     have hidx : k * 2 ^ (m + 1) = 2 * (k * 2 ^ m) := by ring
     rw [hpow', hidx, hasseDeriv_sq_even, ih k, ← pow_mul, mul_comm (2 ^ m) 2, ← hpow]
-
 theorem hasseDeriv_pow_two_pow_of_not_dvd (m n : ℕ) (h : ¬ (2 ^ m ∣ n)) (p : F[X]) :
     hasseDeriv n (p ^ (2 ^ m)) = 0 := by
   induction m generalizing n with
@@ -145,7 +133,6 @@ theorem hasseDeriv_pow_two_pow_of_not_dvd (m n : ℕ) (h : ¬ (2 ^ m ∣ n)) (p 
       rw [ih k hnd, zero_pow (by decide)]
     · obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k + 1 := ⟨n / 2, by omega⟩
       exact hasseDeriv_sq_odd k _
-
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le_sub (k : ℕ) (p : F[X]) :
     (hasseDeriv k p).natDegree ≤ p.natDegree - k := by
@@ -154,12 +141,10 @@ theorem natDegree_hasseDeriv_le_sub (k : ℕ) (p : F[X]) :
   rw [hasseDeriv_coeff]
   have hgt : p.natDegree < n + k := by omega
   rw [coeff_eq_zero_of_natDegree_lt hgt, mul_zero]
-
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le (k : ℕ) (p : F[X]) :
     (hasseDeriv k p).natDegree ≤ p.natDegree :=
   (natDegree_hasseDeriv_le_sub k p).trans (Nat.sub_le _ _)
-
 theorem hasseDeriv_X_pow_two_pow (r m : ℕ) (hm : 0 < m) :
     hasseDeriv m ((X : F[X]) ^ (2 ^ r)) = if m = 2 ^ r then 1 else 0 := by
   by_cases heq : m = 2 ^ r
@@ -178,7 +163,6 @@ theorem hasseDeriv_X_pow_two_pow (r m : ℕ) (hm : 0 < m) :
         rw [natDegree_X_pow]
         omega
       exact hasseDeriv_eq_zero_of_lt_natDegree _ _ hgt
-
 theorem hasseDeriv_linearized_eq_C (M : F[X])
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r) (m : ℕ) (hm : 0 < m) :
     hasseDeriv m M = C (M.coeff m) := by
@@ -203,17 +187,12 @@ theorem hasseDeriv_linearized_eq_C (M : F[X])
     · intro n hn
       have hne : m ≠ n := fun h => hmem (h ▸ hn)
       simp [hne]
-
 theorem hasseDeriv_linearized_natDegree_le_zero (M : F[X])
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r) (m : ℕ) (hm : 0 < m) :
     (hasseDeriv m M).natDegree ≤ 0 := by
   rw [hasseDeriv_linearized_eq_C M hlin m hm, natDegree_C]
-
-/-! ## Section 2: `D_i` degree bound `4 * H * deg D_i ≤ 8 * Z + Y` -/
-
 noncomputable def hasseD (i : ℕ) (J E : F[X]) : F[X] :=
   E * hasseDeriv i J + J * hasseDeriv i E
-
 theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
     let ℓ := 2 ^ m
     J ^ ℓ = M * E ^ ℓ + source →
@@ -298,7 +277,6 @@ theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
   rw [hDpow, h1, hloc]
   linear_combination
     CharTwo.two_eq_zero (R := F[X]) * (M * E ^ ℓ * (hasseDeriv i E) ^ ℓ)
-
 theorem hasseD_degree_cap (M J E source : F[X]) (j i : ℕ)
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r)
     (hloc : J ^ (2 ^ (j + 2)) = M * E ^ (2 ^ (j + 2)) + source) :
@@ -353,9 +331,6 @@ theorem hasseD_degree_cap (M J E source : F[X]) (j i : ℕ)
   have hl1 : 4 * (2 ^ j * (hasseD i J E).natDegree) = 4 * 2 ^ j * (hasseD i J E).natDegree := by ring
   have hl2 : 8 * (2 ^ j * E.natDegree) = 2 * (4 * 2 ^ j * E.natDegree) := by ring
   omega
-
-/-! ## Section 3: Local polynomial expansions at `X - C x` in characteristic 2 -/
-
 private lemma derivative_X_sub_C_pow_four_mul (x : F) (k : ℕ) (u : F[X]) :
     ((X - C x) ^ (4 * k) * u).derivative = (X - C x) ^ (4 * k) * u.derivative := by
   rw [derivative_mul, derivative_pow]
@@ -363,7 +338,6 @@ private lemma derivative_X_sub_C_pow_four_mul (x : F) (k : ℕ) (u : F[X]) :
     rw [CharP.cast_eq_zero_iff F[X] 2]
     exact ⟨2 * k, by ring⟩
   rw [map_natCast, h4, zero_mul, zero_mul, zero_mul, zero_add]
-
 private lemma hasseDeriv_two_X_sub_C_pow_four_mul (x : F) (k : ℕ) (u : F[X]) :
     hasseDeriv 2 ((X - C x) ^ (4 * k) * u) = (X - C x) ^ (4 * k) * hasseDeriv 2 u := by
   have h4 : (X - C x) ^ (4 * k) = ((X - C x) ^ k) ^ (2 ^ 2) := by
@@ -379,13 +353,11 @@ private lemma hasseDeriv_two_X_sub_C_pow_four_mul (x : F) (k : ℕ) (u : F[X]) :
   have hz2 : hasseDeriv 2 ((X - C x) ^ (4 * k)) = 0 := by
     rw [h4]; exact hasseDeriv_pow_two_pow_of_not_dvd 2 2 (by decide) _
   rw [hz1, hz2, zero_mul, zero_mul, add_zero, add_zero]
-
 omit [CharP F 2] in
 private lemma hasseDeriv_two_X_sub_C (x : F) : hasseDeriv 2 (X - C x : F[X]) = 0 := by
   apply hasseDeriv_eq_zero_of_lt_natDegree
   rw [natDegree_X_sub_C]
   decide
-
 omit [CharP F 2] in
 private lemma hasseDeriv_two_X_sub_C_mul (x : F) (u : F[X]) :
     hasseDeriv 2 ((X - C x) * u) = u.derivative + (X - C x) * hasseDeriv 2 u := by
@@ -396,11 +368,9 @@ private lemma hasseDeriv_two_X_sub_C_mul (x : F) (u : F[X]) :
     Nat.reduceEqDiff, and_false, or_self, not_false_eq_true, Finset.sum_singleton,
     hasseDeriv_zero, LinearMap.id_apply, hasseDeriv_one, derivative_X_sub_C, one_mul,
     hasseDeriv_two_X_sub_C, zero_mul, zero_add, add_comm]
-
 private lemma hasseDeriv_two_X_sub_C_sq (x : F) : hasseDeriv 2 ((X - C x : F[X]) ^ 2) = 1 := by
   have h := hasseDeriv_sq_even 1 (X - C x : F[X])
   simpa only [mul_one, hasseDeriv_one, derivative_X_sub_C, one_pow] using h
-
 private lemma hasseDeriv_two_X_sub_C_sq_mul (x : F) (u : F[X]) :
     hasseDeriv 2 ((X - C x) ^ 2 * u) = u + (X - C x) ^ 2 * hasseDeriv 2 u := by
   rw [hasseDeriv_mul]
@@ -414,14 +384,12 @@ private lemma hasseDeriv_two_X_sub_C_sq_mul (x : F) (u : F[X]) :
     have h2 : ((2 : ℕ) : F[X]) = 0 := CharP.cast_eq_zero F[X] 2
     rw [h2, zero_mul]
   rw [hd, zero_mul, zero_add, add_comm]
-
 private lemma hasseDeriv_two_X_sub_C_cube_mul (x : F) (u : F[X]) :
     hasseDeriv 2 ((X - C x) ^ 3 * u) =
       (X - C x) * u + (X - C x) ^ 2 * u.derivative + (X - C x) ^ 3 * hasseDeriv 2 u := by
   have h3 : (X - C x) ^ 3 * u = (X - C x) ^ 2 * ((X - C x) * u) := by ring
   rw [h3, hasseDeriv_two_X_sub_C_sq_mul, hasseDeriv_two_X_sub_C_mul]
   ring
-
 omit [CharP F 2] in
 private lemma dvd_derivative_of_pow_dvd (x : F) (m : ℕ) (p : F[X])
     (h : (X - C x) ^ m ∣ p) : (X - C x) ^ (m - 1) ∣ p.derivative := by
@@ -430,7 +398,6 @@ private lemma dvd_derivative_of_pow_dvd (x : F) (m : ℕ) (p : F[X])
   refine dvd_add ?_ ?_
   · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right dvd_rfl _) _
   · exact dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega)) _
-
 omit [CharP F 2] in
 private lemma dvd_hasseDeriv_two_of_pow_dvd (x : F) (m : ℕ) (p : F[X])
     (h : (X - C x) ^ m ∣ p) : (X - C x) ^ (m - 2) ∣ hasseDeriv 2 p := by
@@ -451,26 +418,18 @@ private lemma dvd_hasseDeriv_two_of_pow_dvd (x : F) (m : ℕ) (p : F[X])
           rw [← pow_succ']
           exact pow_dvd_pow _ (by omega)
         exact hpow.trans hstep
-
-/-! ## Section 4: The 2nd-order Hasse expression `R` and local rules -/
-
 noncomputable def hasseW (P Q : F[X]) : F[X] := (P * Q).derivative
-
 noncomputable def hasseT (P Q : F[X]) : F[X] := hasseDeriv 2 P * Q + P * hasseDeriv 2 Q
-
 noncomputable def hasseRNum (J E P Q : F[X]) : F[X] :=
   hasseD 1 J E * (hasseT P Q * J * P + hasseW P Q * (J.derivative * P + J * P.derivative)) +
     hasseD 2 J E * hasseW P Q * J * P
-
 noncomputable def hasseR (J E P Q : F[X]) : FractionRing F[X] :=
   algebraMap F[X] (FractionRing F[X]) (hasseRNum J E P Q) /
     (algebraMap F[X] (FractionRing F[X]) J * algebraMap F[X] (FractionRing F[X]) P)
-
 omit [CharP F 2] in
 private lemma ι_ne_zero {p : F[X]} (hp : p ≠ 0) :
     (algebraMap F[X] (FractionRing F[X]) p) ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr hp
-
 omit [CharP F 2] in
 theorem hasseR_ne_zero_iff (J E P Q : F[X]) (Jn : J ≠ 0) (Pn : P ≠ 0) :
     hasseR J E P Q ≠ 0 ↔ hasseRNum J E P Q ≠ 0 := by
@@ -483,7 +442,6 @@ theorem hasseR_ne_zero_iff (J E P Q : F[X]) (Jn : J ≠ 0) (Pn : P ≠ 0) :
     exact h (by rw [hz, map_zero])
   · intro h
     exact ⟨ι_ne_zero h, hden⟩
-
 theorem hasseW_even_mult (x : F) (P Q : F[X]) (Wn : hasseW P Q ≠ 0) :
     (hasseW P Q).rootMultiplicity x % 2 = 0 := by
   have hd : (hasseW P Q).derivative = 0 := by
@@ -500,7 +458,6 @@ theorem hasseW_even_mult (x : F) (P Q : F[X]) (Wn : hasseW P Q ≠ 0) :
   by_contra hne
   have hodd : (hasseW P Q).rootMultiplicity x % 2 = 1 := by omega
   exact ((derivative_local_orders x (hasseW P Q) Wn).1 hodd).1 hd
-
 omit [CharP F 2] in
 private lemma abs_sub_of_coprime (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠ 0)
     (cop : IsCoprime P Q) :
@@ -512,7 +469,6 @@ private lemma abs_sub_of_coprime (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠
   have hQ : X - C x ∣ Q := by
     rw [← pow_one (X - C x), ← le_rootMultiplicity_iff Qn]; omega
   exact (irreducible_X_sub_C x).not_isUnit (cop.isUnit_of_dvd' hP hQ)
-
 omit [CharP F 2] in
 private lemma abs_b_eq_add (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠ 0)
     (cop : IsCoprime P Q) :
@@ -521,8 +477,6 @@ private lemma abs_b_eq_add (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠ 0)
   rcases abs_sub_of_coprime x Pn Qn cop with h | h
   · rw [h]; simp
   · rw [h]; simp
-
-/-- Always `ord W - |b| ≥ -1`, and if `b` is even then `ord W - |b| ≥ 0`. -/
 theorem hasse_log_local_bounds (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠ 0)
     (cop : IsCoprime P Q) (Wn : hasseW P Q ≠ 0) :
     let b : ℤ := (P.rootMultiplicity x : ℤ) - (Q.rootMultiplicity x : ℤ)
@@ -542,8 +496,6 @@ theorem hasse_log_local_bounds (x : F) {P Q : F[X]} (Pn : P ≠ 0) (Qn : Q ≠ 0
   intro hev
   have hev2 : ((P.rootMultiplicity x : ℤ) + (Q.rootMultiplicity x : ℤ)) % 2 = 0 := by omega
   omega
-
-/-- Near-unit logarithmic bound (`terminal_log_near_even_6417`): at `b = 0`, `ord W ≥ ν - ν % 2`. -/
 theorem hasse_log_near_even (x : F) {P Q : F[X]} (Wn : hasseW P Q ≠ 0) :
     let ν : ℤ := ((P + Q).rootMultiplicity x : ℤ)
     ν - ν % 2 ≤ ((hasseW P Q).rootMultiplicity x : ℤ) := by
@@ -563,9 +515,7 @@ theorem hasse_log_near_even (x : F) {P Q : F[X]} (Wn : hasseW P Q ≠ 0) :
   have hev := hasseW_even_mult x P Q Wn
   dsimp only [ν]
   omega
-
 omit [CharP F 2] in
-/-- Always `h = ord R - |b| ≥ -2`. -/
 theorem hasse_h_always (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Rn : hasseR J E P Q ≠ 0) :
@@ -622,8 +572,6 @@ theorem hasse_h_always (x : F) {J E P Q : F[X]}
   rw [hord, habs]
   dsimp only [μ, p, q] at hle
   omega
-
-/-- When `4 ∣ b`, `h ≥ -1`, and if `J(x) ≠ 0` (`J.rootMultiplicity x = 0`), then `h ≥ 0`. -/
 theorem hasse_h_four_dvd (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Rn : hasseR J E P Q ≠ 0)
@@ -721,10 +669,6 @@ theorem hasse_h_four_dvd (x : F) {J E P Q : F[X]}
     rw [hord, habs]
     dsimp only [μ, p, q] at hle0 hμ0 ⊢
     omega
-
-/-- **Crown-jewel multiplicity-five cancellation**:
-At a simple zero of `J` (`μ = 1`), for `b > 0` with `b ≡ 1 mod 4`,
-the leading coefficient at order `b - 1` cancels in characteristic 2, giving `h ≥ 0`. -/
 theorem hasse_h_simple_J_mod1 (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Rn : hasseR J E P Q ≠ 0)
@@ -808,8 +752,6 @@ theorem hasse_h_simple_J_mod1 (x : F) {J E P Q : F[X]}
   have habs := abs_b_eq_add x Pn Qn cop
   rw [hord, habs, hJ1, hq0, hp_eq]
   omega
-
-/-- At a simple zero of `J` (`μ = 1`, `E(x) ≠ 0`), positive `b ≡ 2, 3 mod 4` forces `R ≠ 0`. -/
 theorem hasse_R_ne_zero_simple_J_mod23 (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (En : E ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (hJ1 : J.rootMultiplicity x = 1) (hE0 : E.rootMultiplicity x = 0)
@@ -934,10 +876,6 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x : F) {J E P Q : F[X]}
     have hev := congrArg (Polynomial.eval x) hfac
     rw [eval_add, eval_mul (p := π), hπ_eval, zero_mul, add_zero, eval_zero] at hev
     exact hlead_ne hev
-
-/-- Near-unit rules for `h` at `b = 0` (`P(x) ≠ 0`, `Q(x) ≠ 0`) with `ν = (P + Q).rootMultiplicity x`:
-* If `ν ≥ 1`, then `h ≥ ν - 2`.
-* If `ν ≥ 4`, then `π^4 ∣ W` and `π^4 ∣ T`, so `h ≥ 3`. -/
 theorem hasse_h_near_nu (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Rn : hasseR J E P Q ≠ 0)
@@ -1031,10 +969,6 @@ theorem hasse_h_near_nu (x : F) {J E P Q : F[X]}
         exact (pow_dvd_pow _ (by omega)).trans h4
     have hle := (le_rootMultiplicity_iff hnum_ne).mpr hdvd
     rw [hord]; dsimp only [μ] at hle ⊢; omega
-
-/-- Branch II (`R = 0`) at a simple zero of `J` (`μ = 1`, `E(x) ≠ 0`) with `b = 0`:
-* If `ν ≥ 1`, then `ord W ≥ 2`.
-* If `ν ≥ 4`, then `ord W ≥ 6`. -/
 theorem hasse_zero_R_simple_J_near (x : F) {J E P Q : F[X]}
     (Jn : J ≠ 0) (En : E ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
     (Wn : hasseW P Q ≠ 0) (Rz : hasseR J E P Q = 0)
@@ -1134,9 +1068,6 @@ theorem hasse_zero_R_simple_J_near (x : F) {J E P Q : F[X]}
     have h5 : π ^ 5 ∣ hasseW P Q := hstep 4 hT4 hW4
     have hle : 5 ≤ (hasseW P Q).rootMultiplicity x := (le_rootMultiplicity_iff Wn).mpr h5
     omega
-
-/-! ## Section 5: Global degree bound & divisor sum for `hasseR` -/
-
 omit [CharP F 2] in
 theorem spatialDegree_hasseR_le (J E P Q : F[X])
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Rn : hasseR J E P Q ≠ 0) :
@@ -1188,7 +1119,6 @@ theorem spatialDegree_hasseR_le (J E P Q : F[X])
   have hdD_cast : (dD : ℤ) = max ((hasseD 1 J E).natDegree : ℤ) ((hasseD 2 J E).natDegree : ℤ) := by
     dsimp only [dD]; push_cast; rfl
   linarith only [hcast, hdD_cast]
-
 omit [CharP F 2] in
 theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q : F[X])
     (Jn : J ≠ 0) (Pn : P ≠ 0) (Qn : Q ≠ 0) (cop : IsCoprime P Q)
@@ -1211,9 +1141,6 @@ theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q : F[X])
   rw [hsum_abs]
   have hdeg := spatialDegree_hasseR_le J E P Q Jn Pn Rn
   linarith only [hdeg]
-
-/-! ## Section 6: Bridges to `ratModel root`, `rationalDerivative`, and `NativeAlphaData` -/
-
 theorem ratModel_root_relations [PerfectRing F 2] (root : FractionRing F[X]) (rn : root ≠ 0) :
     let P := (ratModel root).num
     let Q := (ratModel root).denom
@@ -1290,13 +1217,8 @@ theorem ratModel_root_relations [PerfectRing F 2] (root : FractionRing F[X]) (rn
       · rw [hord x] at h0; omega
       · exact hq0
     rw [hadd_eq, ord_fraction x hPQ_ne hQ, hq0, Nat.cast_zero, sub_zero]
-
 end CharTwoHasse
-
-/-! ## Section 7: NativeAlphaData specializations (`D_i` cap, tight even-root cap, global `R` divisor sum) -/
-
 section NativeSpecializations
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -1304,9 +1226,7 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 attribute [local irreducible] Ndom
-
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
-
 theorem second_ratio_hasseD_cap (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j : ℕ) (J e : K[X]) (gd : A.secondG B = J ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j))
@@ -1333,8 +1253,6 @@ theorem second_ratio_hasseD_cap (A : NativeAlphaData s p q R T)
   have hden : B.den.natDegree = 2 ^ j * e.natDegree := by rw [ed, natDegree_pow]
   rw [hden, ← sd]
   exact hcap
-
-/-- Tighter even-root charge cap: `4 * ∑ c ≤ 4 * Z + Y`, where `Z = B.den.natDegree` and `Y = Y₁.natDegree`. -/
 theorem second_ratio_even_root_cap_tight (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j : ℕ) (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J * e).derivative ≠ 0)
@@ -1395,14 +1313,10 @@ theorem second_ratio_even_root_cap_tight (A : NativeAlphaData s p q R T)
     have h := mul_le_mul_of_nonneg_left hmass h4H
     linarith only [h]
   exact hstep.trans h4capZ
-
 theorem hasseD_map (i : ℕ) (J e : K[X]) :
     hasseD i (J.map jK) (e.map jK) = (hasseD i J e).map jK := by
   unfold hasseD
   rw [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_mul, hasseDeriv_map, hasseDeriv_map]
-
-/-- Global divisor sum for `hasseR` over `AlgebraicClosure K`:
-When `hasseR (J.map jK) (e.map jK) P Q ≠ 0`, `4 * H * ∑ h ≤ 8 * Z + Y`. -/
 theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
     (j : ℕ) (J e : K[X]) (Jn : J ≠ 0)
@@ -1448,45 +1362,36 @@ theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
     · rw [max_eq_right h, mul_assoc]; exact_mod_cast hcap2
     · rw [max_eq_left h, mul_assoc]; exact_mod_cast hcap1
   exact hmul.trans hmax
-
 end NativeSpecializations
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6401Params B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 400000
 set_option maxRecDepth 5500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
-
 private theorem one_card (D : KerD45Data) :
     (@Finset.filter I (fun i : I => D.k i=1) (fun _ => Classical.propDecidable _) Finset.univ).card=D.n1 := by
   unfold KerD45Data.n1
   apply congrArg Finset.card
   ext i
   simp only [Finset.mem_filter]
-
 private theorem zero_card (D : KerD45Data) :
     (@Finset.filter I (fun i : I => D.k i=0) (fun _ => Classical.propDecidable _) Finset.univ).card=D.n0 := by
   unfold KerD45Data.n0
   apply congrArg Finset.card
   ext i
   simp only [Finset.mem_filter]
-
 noncomputable def terminalLossEBonus6410 (D : KerD45Data) (x : L) : ℤ :=
   -13*alphaThreeCredit D x+28*terminalSiteCredit (fun i => D.k i=1) x+
     30*terminalSiteCredit (fun i => D.k i=0) x
-
 theorem terminalLossEBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s : Finset L)
     (ht : alphaThreeSites D⊆s)
     (ho : terminalMarkedSites (fun i => D.k i=1)⊆s)
@@ -1496,6 +1401,5 @@ theorem terminalLossEBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s :
   unfold terminalLossEBonus6410
   simp only [Finset.sum_add_distrib,←Finset.mul_sum]
   rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

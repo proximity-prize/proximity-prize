@@ -5,16 +5,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallGlobal6435
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2000000
-
 private lemma wall_point {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n) (H b:ℤ) (hH:16≤H) (hdiv:16 ∣ H)
     (hg:H ∣ n.secondNumerator) (hz:H ∣ n.secondDenominator):
@@ -53,7 +50,6 @@ private lemma wall_point {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     linarith only [hh]
   exact ⟨hH,pr.leading_nonneg,by omega,by omega,by omega,hr,by unfold r;omega,hK,hshift,
     fun h=> ⟨(hv1 h).2.2.1,(hv1 h).2.1,(hv1 h).2.2.2.1⟩,hm,hg'⟩
-
 theorem local_wall1_I_mass {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j) (b:ℤ):
@@ -78,7 +74,6 @@ theorem local_wall1_I_mass {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     rcases hmain with h|h
     · exact Or.inl ⟨h.2.2.1,h.2.2.2.1⟩
     · exact Or.inr ⟨h.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩
-
 theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (pr:TerminalPointRows kind n)
     (j:ℕ) (hj:4≤j) (b Λ c:ℤ)
@@ -100,7 +95,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       b=0 ∧ ∃ ν:ℤ,0 < ν ∧
         4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
         H*(ν - ν % 2)≤Λ∧(G=H→2*H≤Λ)∧(G=H→4≤ν→6*H≤Λ)) →
-    52*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
+    54*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
   intro H r w δ v G K e hg hz hc hb hlo hev hno near
   obtain ⟨hH,hd,_,hsize⟩:=H_properties j hj
   have q:=wall_point pr H b hH hd hg hz hb
@@ -142,7 +137,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     exact (pr.originY1 nd).trans (if_pos hp)
   have close:0 < n.leading+2*G - w - r →
       0 < G+n.firstDenominator - n.crossPolynomial→(v=1→2≤r) →
-      52*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
+      54*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
     intro lf ls vr
     obtain ⟨hb0,ν,hn,hmin,hl,hl2,hl6⟩:=near hp lf ls
     have kr:K=r-w:=by rw [hb0,mul_zero] at hb;omega
@@ -200,34 +195,26 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     have hb8:8≤b:=by omega
     exact Or.inr (Or.inr (Or.inr (by nlinarith only [hb,hb8,hH,gh])))
   · exact close lf ls (by intro hv';omega)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
-
 def Wall1RowMass6435 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
   524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
-
 def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
   Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
   524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
-
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
   104*524288 - 8*degR+44*zDen ≤
-    32*degK+116*degU - 57*degY+212*nLow - 208*nThree
-
+    32*degK+116*degU - 57*degY+212*nLow - 216*nThree
 section GlobalBridge
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
@@ -235,21 +222,18 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-
 private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0:=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem native_terminal_wall1_mass_global_6435
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -329,14 +313,13 @@ theorem native_terminal_wall1_mass_global_6435
   dsimp only [Wall1RowMass6435]
   push_cast
   linarith only [hQ]
-
 theorem native_terminal_wall1_I_global_6434
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -359,14 +342,13 @@ theorem native_terminal_wall1_I_global_6434
     width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn, ?_⟩
   exact native_terminal_wall1_mass_global_6435 data p0 bn qn p2 q2 r2 Tn norm
     width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow
-
 theorem native_terminal_wall1_II_global_6434
     (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 473270)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475595)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -418,7 +400,7 @@ theorem native_terminal_wall1_II_global_6434
   have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx;simp [sites,hx]
   have hHpos:(0:ℤ) < H:=by dsimp only [H];positivity
   have hpoint: ∀ x∈sites,
-      52*alphaThreeCredit D x - 53*squarePolarAllowance D x ≤
+      54*alphaThreeCredit D x - 53*squarePolarAllowance D x ≤
         16*ord x kV+29*(2*ord x dV+ord x yV) -
         2*(ord x gV - ord x rV) - 24*ord x gV - 18*ord x yV +
         15*terminalDerivativeCharge j J x+4*(H*ord x log):=by
@@ -532,7 +514,7 @@ theorem native_terminal_wall1_II_global_6434
         32*spatialDegree (nativeDeterminantValue p q r) +
         116*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) -
         57*((alphaY (C A.eta) B.num B.den).natDegree:ℤ) +
-        212*((D.n0+D.n1:ℕ):ℤ) - 208*(D.n3:ℤ):=by
+        212*((D.n0+D.n1:ℕ):ℤ) - 216*(D.n3:ℤ):=by
     rw [hth_sum,hdG,hdY,hdR] at hsum
     linarith only [hsum,hlow_sum,hc_cap,hlog_le0,hdK,hdD]
   have hQ:=Int.cast_le (R:=ℚ).mpr hInt
@@ -540,7 +522,6 @@ theorem native_terminal_wall1_II_global_6434
   unfold Wall1RowII6434
   push_cast
   linarith only [hQ]
-
 end GlobalBridge
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

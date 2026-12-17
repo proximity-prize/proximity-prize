@@ -9,10 +9,8 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 open B6407ExteriorHasse
-
 noncomputable def class49 (M₀ M₁ M₂ a b c P Q:K[X]):=
     Q^6*M₀+Q^4*M₁*P^2+Q^2*M₂*P^4+(Q*P*(a*P^4+b*P^2*Q^2+c*Q^4)).derivative
-
 private theorem split49 (M₀ M₁ M₂ a b c P Q:K[X]):
     class49 M₀ M₁ M₂ a b c P Q =
     Q^4*(Q^2*M₀+M₁*P^2+(Q*P*c).derivative)+
@@ -24,14 +22,12 @@ private theorem split49 (M₀ M₁ M₂ a b c P Q:K[X]):
       derivative_mul (f:=Q*P*b),derivative_mul (f:=Q*P*c),
       derivative_square,derivative_fourth,derivative_fourth]
   ring
-
 private theorem split49d (T R V a:K[X]) (z:K):
     ((T+C z*R)*(C z*V)*a).derivative=
     C z*(T*V*a).derivative+C z^2*(R*V*a).derivative:=by
   rw [show (T+C z*R)*(C z*V)*a=C z*(T*V*a)+C (z^2)*(R*V*a) by rw [map_pow];ring,
       derivative_add,derivative_mul (f:=C z),derivative_mul (f:=C (z^2)),derivative_C,derivative_C,map_pow]
   ring
-
 theorem odd49 (U:Finset K) (card:7≤ U.card)
     (M₀ M₁ M₂ a b c T R V:K[X]) (H:ℕ)
     (small:∀z∈U,(class49 M₀ M₁ M₂ a b c (C z*V) (T+C z*R)).natDegree≤ H):
@@ -52,5 +48,4 @@ theorem odd49 (U:Finset K) (card:7≤ U.card)
   unfold W₀ W₁ W₂ W₃
   simp only [map_pow]
   ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

@@ -16,20 +16,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
-
 theorem enough48 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
     ∃ x∈u.V,∃ y∈u.V,z≠x∧z≠y∧x≠y∧(j.h z).natDegree≤(j.h x).natDegree ∧
        (j.h z).natDegree≤(j.h y).natDegree:=by
@@ -70,16 +66,12 @@ theorem enough48 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
   obtain ⟨yz,ly⟩:=Finset.mem_erase.mp hy
   obtain ⟨xz,lx⟩:=Finset.mem_erase.mp hx
   exact ⟨x,(Finset.mem_sdiff.mp lx).1,y,(Finset.mem_sdiff.mp ly).1,xz.symm,yz.symm,yx.symm,low x lx,low y ly⟩
-
 theorem ugap_degree48 (hq:q=1∨q=2) (vn:v.V≠0) {x y:K} (ne:x≠y):
     v.u x y≠0∧(v.u x y).natDegree=v.V.natDegree:=by
   change gap (q:=q) x y*v.V≠0∧(gap (q:=q) x y*v.V).natDegree=_
   exact ⟨mul_ne_zero (gapn hq ne) vn,by rw [natDegree_mul (gapn hq ne) vn,gapd,zero_add]⟩
-
 end Roof47
 end LinearJet.Pencil.Reduced
-
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

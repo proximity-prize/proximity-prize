@@ -8,35 +8,26 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceNormalize6407
 set_option autoImplicit false
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative B6407P0Resultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
-
 local notation "K" => BinaryIRSProfile.Field
 local notation (priority := high) "X" => Polynomial.X
-
 variable {L:Type*} [Field L]
-
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407ExteriorNative
 open B6407ExteriorHasse B6407TerminalResultant B6407ProfileTowerMinors B6407HighThreeProfile
 open B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxRecDepth 5000
 set_option maxHeartbeats 1700000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
 theorem native_zero_P0_centre {D:KerD45Data} (S:KerD45Syzygy D)
     (zero:S.P0=0) (q r M:E) (Mn:M≠0)
     (q2:q^2=planeMap (D.gj 2*D.gj 1).derivative)
@@ -52,7 +43,6 @@ theorem native_zero_P0_centre {D:KerD45Data} (S:KerD45Syzygy D)
     (mul_ne_zero (pow_ne_zero 3 dn) (pow_ne_zero 4 Mn)))
   have h:=(div_eq_zero_iff.mp divz).resolve_right (pow_ne_zero 2 Mn)
   exact (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-
 theorem native_shifted_wronskians {D:KerD45Data} (p q r liftY:K[X])
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -80,9 +70,6 @@ theorem native_shifted_wronskians {D:KerD45Data} (p q r liftY:K[X])
     rw [e,derivative_add,derivative_add,derivative_square,derivative_mul (f:=a*b),
       derivative_fourth,mul_zero,add_zero,add_zero, ← pow_mul liftY]
     ring
-
-/-- The two mixed order lower bounds at original coordinates are consequences
-of the actual differentiated free-row contacts, even for a plane with poles. -/
 theorem native_mixed_wronskian_contacts {D:KerD45Data} (S:KerD45Syzygy D)
     (i:I) (small:D.k i≤4) (p q r liftY:K[X]) (flat:liftY.derivative=0)
     (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i))
@@ -119,32 +106,23 @@ theorem native_mixed_wronskian_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   rw [V]
   dsimp only [x,planeMap] at mixP mixR ⊢
   constructor <;> omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 section
 set_option Elab.async false
-
--- merged module NativePlaceBetaTower6407
 section Merged_NativePlaceBetaTower6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResultant
 open B6407ExteriorNative B6407ProfileTowerMinors B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 2300000
-
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-
-/-- The actual zero-P₀ fourth-power companion equation. -/
 theorem native_zero_P0_companion {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     (gate:FourthForm47 D)
     (p q r:K[X])
@@ -220,8 +198,6 @@ theorem native_zero_P0_companion {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   exact ⟨R,T,rootK,Rn,kn,det,⟨gamma,gamma4,rfl⟩,form',
     zero_P0_companion_fourth a b c (planeMap p) (planeMap q) (planeMap r) v M f O R T lam
       an Mn₀ pForm qForm centre wr norm form'⟩
-
-/-- The native beta quartic identity from the actual plane and determinant. -/
 theorem native_beta_quartic_value {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     (gate:FourthForm47 D)
     (p q r d e Mn:K[X]) (qn:q≠0) (dn:d≠0) (en:e≠0)
@@ -244,8 +220,6 @@ theorem native_beta_quartic_value {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     (rationalOdd (nativeBetaCoefficient D)) (planeMap d) (planeMap e) R T
     (nz _ D.g2_ne_zero) (nz _ qn) (nz _ dn) (nz _ en) oddNe companion ratio form src
   exact ⟨R,T,rootK,Rn,kn,Tf,det,shape,constant⟩
-
-/-- Native beta data from one retained syzygy and its actual Wronskians. -/
 structure NativeFlatBetaData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X]) where
   odd_ne:rationalOdd (nativeBetaCoefficient D)≠0
   ratioRoot:E
@@ -279,7 +253,6 @@ structure NativeFlatBetaData {D:KerD45Data} (S:KerD45Syzygy D) (p q r:K[X]) wher
   centre:planeMap r=planeMap q*(planeValue S)^2
   quartic_value:planeMap (D.gj 0)=planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+
     planeMap (D.gj 2)*(planeMap Ndom)^3*planeMap source*R^4/(planeMap d)^8
-
 theorem NativeFlatBetaData.degree_rootK {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
     (data:NativeFlatBetaData S p q r):
     spatialDegree data.rootK=((D.gj 2).natDegree:ℤ)+2*spatialDegree data.R:=by
@@ -291,7 +264,6 @@ theorem NativeFlatBetaData.degree_rootK {D:KerD45Data} {S:KerD45Syzygy D} {p q r
   rw [shape,spatialDegree_mul (nz _ D.g2_ne_zero) (pow_ne_zero 2 (mul_ne_zero g data.R_ne)),
     spatialDegree_pow (mul_ne_zero g data.R_ne),spatialDegree_mul g data.R_ne,
     spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add,Nat.cast_ofNat]
-
 theorem NativeFlatBetaData.degree_coefficient_source {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
     (data:NativeFlatBetaData S p q r) (bn:D.gj 1≠0):
     ((D.gj 2).natDegree:ℤ)+(D.gj 1).natDegree-2097152=
@@ -320,9 +292,6 @@ theorem NativeFlatBetaData.degree_coefficient_source {D:KerD45Data} {S:KerD45Syz
   change _=2*spatialDegree f₁+data.source.natDegree
   norm_num only [Nat.cast_add,Nat.cast_ofNat] at e
   exact e
-
-/-- Signed form of the native Table 4B determinant degree link. It allows
-the native determinant square root to have a finite pole at a low site. -/
 theorem native_rootK_degree_Q2 {D:KerD45Data} (S:KerD45Syzygy D) {p q r:K[X]}
     (rootK:E) (kn:rootK≠0)
     (det:(planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2)
@@ -345,20 +314,16 @@ theorem native_rootK_degree_Q2 {D:KerD45Data} (S:KerD45Syzygy D) {p q r:K[X]}
   rw [natDegree_comp_X_sq S.p]
   norm_num only [Nat.cast_ofNat,Nat.cast_mul] at d
   omega
-
 theorem NativeFlatBetaData.degree_rootK_Q2 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
     (data:NativeFlatBetaData S p q r)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
     (r2:r^2=(D.gj 1*D.gj 0).derivative):
     2*spatialDegree data.rootK+2*2097152=((S.p.comp (X^2)).natDegree:ℤ)+S.Q2.natDegree:=
   native_rootK_degree_Q2 S data.rootK data.rootK_ne data.determinant p2 q2 r2
-
-/-- The native branch split constructs a bona fide flat ratio and its
-squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (bn:D.gj 1≠0)
     (highGate:FourthForm47 D)
-    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (rd:r^2=(D.gj 1*D.gj 0).derivative):
     (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -390,13 +355,10 @@ theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
         srcDer,srcSF,dd,sd,qf,ff,degreeq,R,T,rootK,Rn,Kn,TForm,det,kForm,centre,ceq⟩⟩))
     · exact Or.inr (Or.inr (Or.inl ⟨L,ratio,flat⟩))
   · exact Or.inr (Or.inl flatProd)
-
-/-- The zero-P₀ companion supplies the actual square root of `q/O` as `R/T`.
-This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (bn:D.gj 1≠0)
     (highGate:FourthForm47 D)
-    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<475595)
     (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (rd:r^2=(D.gj 1*D.gj 0).derivative):
     (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -435,32 +397,20 @@ theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
       exact (nonflat (e.symm ▸ flatL)).elim
     · exact data
   · exact Or.inr (Or.inl ⟨L,ratio,flatL⟩)
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceBetaTower6407
-
--- merged module NativePlaceSquareBranch6407
 section Merged_NativePlaceSquareBranch6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
 open B6407TerminalResultant B6407ExteriorNative B6407ProfileTowerMinors B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 set_option autoImplicit false
 set_option maxRecDepth 5200
 set_option maxHeartbeats 1800000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
-
-/-- In the native zero-P₀ square-coefficient branch the fourth-power
-companion vanishes. The remaining component is nonzero and gives the pure
-quartic value at the genuine rational plane. -/
 theorem native_zero_P0_square_normal_form {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     (gate:FourthForm47 D)
     (p q r:K[X]) (qn:q≠0)
@@ -539,8 +489,6 @@ theorem native_zero_P0_square_normal_form {D:KerD45Data} (S:KerD45Syzygy D) (p0:
   change (a*v^4+b*v^2+c)/a=M^3*R^4
   rw [eq]
   field_simp [an]
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceSquareBranch6407
 end

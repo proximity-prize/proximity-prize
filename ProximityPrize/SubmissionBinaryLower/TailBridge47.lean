@@ -2,9 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.TailPayer47
 import ProximityPrize.SubmissionBinaryLower.FourthAb47
 import ProximityPrize.SubmissionBinaryLower.WindowCharge48
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6401ContactKerD B6401QuotInterp B6402HardFactor B6402MixedDegree
@@ -21,10 +19,8 @@ set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
-
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
-
 open B6407NativePlace.Fourth47 B6407ExteriorNative B6407Table4Common.KerD45Syzygy B6401KerDOrders
 theorem tags_tight47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
@@ -52,21 +48,18 @@ theorem tags_tight47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
   have he:exceptionalCount f=B.card - (regular f).card:=rfl
   change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
   omega
-
 private theorem tag_row47 (t a b v e τ:ℤ)
     (an:0≤ a) (bn:0≤ b) (vn:0≤ v) (d:τ≤ t)
     (tg:120001≤ e+v) (up:2097163+11*v≤7*t+8*(a+b)):
-    279381*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
+    280020*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
   linarith
-
 def AbProto48 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
   ∃f:Twin s, ¬ CrossObjective6430 D ∧
   2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
-  1000*cost D+1310*(2*D.n0+D.n1)≤301747000+1195*D.n3∧D.gj 1≠0
-
+  1000*cost D+1310*(2*D.n0+D.n1)≤302400759+1195*D.n3∧D.gj 1≠0
 theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303021000+1142*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475594)
+    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303738428+1142*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -101,15 +94,15 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
   left
   unfold abTail48 at sm
   rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
-  have row:279381*1000000≤1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
+  have row:280020*1000000≤1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
       -1109437*(count f.k 3:ℤ)-74473*(den.natDegree:ℤ)+23848*(exceptionalCount f:ℤ):=by omega
-  have pass:=B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
+  have pass:=B6447Tail.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1)
+      (count f.k 3) (exceptionalCount f) den.natDegree (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (by omega) (by omega) (by omega) (by omega) (by omega) row
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   obtain ⟨E',n,parts,bill,sub,cov,tickets,tot⟩:=
     B6447Tail.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
   refine ⟨E',n,parts,bill,sub,cov,tickets,tot.trans ?_⟩
   unfold coreBudget6430 escapeReserve denominatorReserve
   omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

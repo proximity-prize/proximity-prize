@@ -2,22 +2,15 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLo
 set_option autoImplicit false
 section
 set_option Elab.async false
-
--- merged module NativePlaceGeneralQuotientLocal6407
 section Merged_NativePlaceGeneralQuotientLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 5800
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 theorem general_polar_quotient_order (x : F) {q v p M J : E}
     (qn : q≠0) (vn : v≠0) (Mn : M≠0) (line : M*J=q*v+p)
     (dominates : p=0 ∨ ord x q+ord x v< ord x p) :
@@ -35,7 +28,6 @@ theorem general_polar_quotient_order (x : F) {q v p M J : E}
   have o := low.2
   rw [←line,ord_mul x Mn Jn] at o
   exact ⟨Jn,by omega⟩
-
 theorem general_quotient_at_high_fit (x : F) {q v r M U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0) (M1 : ord x M=1)
     (q0 : 0≤ ord x q) (r2 : r=0 ∨ 2≤ ord x r) (fit : v=0 ∨ 1≤ ord x v)
@@ -48,7 +40,6 @@ theorem general_quotient_at_high_fit (x : F) {q v r M U : E}
   have h := general_ord_add_lower x (quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un) r2 qv
   rw [min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,M1] at h
   omega
-
 theorem general_quotient_at_high_mismatch (x : F) {q v r M U : E}
     (qn : q≠0) (vn : v≠0) (Mn : M≠0) (Un : U≠0) (M1 : ord x M=1)
     (r2 : r=0 ∨ 2≤ ord x r) (quot : M^2*U=r+q*v^2) :
@@ -65,7 +56,6 @@ theorem general_quotient_at_high_mismatch (x : F) {q v r M U : E}
   · rw [min_eq_right a] at h
     rw [min_eq_right (by omega)]
     omega
-
 theorem general_companion_pole_off_high (x : F) {p q r v M J k U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0)
     (line : M*J=q*v+p) (quot : M^2*U=r+q*v^2)
@@ -102,7 +92,6 @@ theorem general_companion_pole_off_high (x : F) {p q r v M J k U : E}
       omega
     · rw [min_eq_right g] at eU
       omega
-
 theorem general_companion_pole_off_high_neg_J (x : F) {p q r v M J k U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0)
     (line : M*J=q*v+p) (quot : M^2*U=r+q*v^2)
@@ -138,7 +127,6 @@ theorem general_companion_pole_off_high_neg_J (x : F) {p q r v M J k U : E}
       omega
     · rw [min_eq_right g] at eU
       omega
-
 theorem general_companion_pole_high (x : F) {p q r V M J k U : E}
     (qn : q≠0) (Mn : M≠0) (Un : U≠0)
     (line : M*J=q*V+p) (quot : M^2*U=r+q*V^2) (M1 : ord x M=1)
@@ -164,26 +152,17 @@ theorem general_companion_pole_high (x : F) {p q r V M J k U : E}
       omega
     · rw [min_eq_right e] at oo
       omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralQuotientLocal6407
-
--- merged module NativePlaceGeneralTPoleLocal6407
 section Merged_NativePlaceGeneralTPoleLocal6407
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial
-
 set_option autoImplicit false
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6300
-
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-
 private theorem sum_three_lower (x : F) {u v w : E} {s : ℤ} (nz : u+v+w≠0)
     (a : u=0 ∨ s≤ ord x u) (b : v=0 ∨ s≤ ord x v) (c : w=0 ∨ s≤ ord x w) :
     s≤ ord x (u+v+w) := by
@@ -193,9 +172,6 @@ private theorem sum_three_lower (x : F) {u v w : E} {s : ℤ} (nz : u+v+w≠0)
   have h := general_ord_add_lower x e a b
   rw [min_self] at h
   simpa only [min_self] using general_ord_add_lower x nz (Or.inr h) c
-
-/-- The normalized quartic has at most one order of cancellation after
-division by the fourth power of T, by the unit derivative of the locator. -/
 theorem general_quartic_T_upper_order (x : F) {a H M R T : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0)
     (Md : rationalDerivative M≠0) (unit : ord x (rationalDerivative M)=0)
@@ -223,7 +199,6 @@ theorem general_quartic_T_upper_order (x : F) {a H M R T : E}
   rw [ord_div x hN an,ord_mul x (mul_ne_zero (pow_ne_zero _ Mn) (pow_ne_zero _ Tn)) wn,
     ord_mul x (pow_ne_zero _ Mn) (pow_ne_zero _ Tn),ord_pow x Mn,ord_pow x Tn] at o
   exact ⟨hN,by omega⟩
-
 private theorem quartic_lower_at_plane (x : F) {a b c v H : E}
     (an : a≠0) (Hn : H≠0) (Hform : H=a*v^4+b*v^2+c)
     (b0 : 0≤ ord x b) (c0 : 0≤ ord x c) :
@@ -253,7 +228,6 @@ private theorem quartic_lower_at_plane (x : F) {a b c v H : E}
   change s≤ ord x H
   rw [Hform]
   exact sum_three_lower x (Hform ▸ Hn) aV bV cB
-
 theorem general_T_pole_off_high (x : F) {a b c v H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
     (unit : ord x (rationalDerivative M)=0)
@@ -278,7 +252,6 @@ theorem general_T_pole_off_high (x : F) {a b c v H M R T k : E}
       rcases e01 with rfl|rfl <;> omega
   · rw [max_eq_left (by omega),mul_zero]
     rcases e01 with rfl|rfl <;> omega
-
 theorem general_T_pole_high (x : F) {a b c V H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
     (unit : ord x (rationalDerivative M)=0)
@@ -323,7 +296,6 @@ theorem general_T_pole_high (x : F) {a b c V H M R T k : E}
         omega
   · rw [max_eq_left (by omega),mul_zero]
     omega
-
 theorem general_companion_T_poles_off_high (x : F) {a b c p q r v H M J k U R T : E}
     (an : a≠0) (qn : q≠0) (Mn : M≠0) (Tn : T≠0) (Un : U≠0)
     (Md : rationalDerivative M≠0) (unit : ord x (rationalDerivative M)=0)
@@ -339,7 +311,6 @@ theorem general_companion_T_poles_off_high (x : F) {a b c p q r v H M J k U R T 
   have nn : 0≤ e := by rcases e01 with h|h <;> omega
   exact ⟨general_companion_pole_off_high x qn Mn Un line quot e nn me p0 q0 r0 kmin,
     general_T_pole_off_high x an Mn Tn Md unit normal Hform a0 b0 c0 e e01 me kmin⟩
-
 theorem general_T_pole_off_high_no_a (x : F) {a b c v H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
     (unit : ord x (rationalDerivative M)=0)
@@ -365,7 +336,6 @@ theorem general_T_pole_off_high_no_a (x : F) {a b c v H M R T k : E}
       rcases e01 with rfl|rfl <;> omega
   · rw [max_eq_left (by omega)]
     rcases e01 with rfl|rfl <;> omega
-
 theorem general_T_pole_high_no_a (x : F) {a b c V H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
     (unit : ord x (rationalDerivative M)=0)
@@ -411,7 +381,6 @@ theorem general_T_pole_high_no_a (x : F) {a b c V H M R T k : E}
         omega
   · rw [max_eq_left (by omega)]
     omega
-
 theorem general_T_pole_high_no_a_three (x : F) {a b c V H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
     (unit : ord x (rationalDerivative M)=0)
@@ -468,24 +437,18 @@ theorem general_T_pole_high_no_a_three (x : F) {a b c V H M R T k : E}
         omega
   · rw [max_eq_left (by omega)]
     omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 end Merged_NativePlaceGeneralTPoleLocal6407
 end
 section
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 4200
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -493,21 +456,16 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 noncomputable def nativePolarQuotient {D : KerD45Data} (S : KerD45Syzygy D) (p q : K[X]) : E :=
   (planeMap q*planeValue S+planeMap p)/planeMap Ndom
-
 noncomputable def nativePolarDenDegree {D : KerD45Data} (S : KerD45Syzygy D) (p q : K[X]) : ℕ :=
   (ratModel (ext (nativePolarQuotient S p q))).denom.natDegree
-
 private theorem nz (p : K[X]) (pn : p≠0) : planeMap p≠0 :=
   fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem Mn : planeMap Ndom≠0 := nz _ (fun z => by
   have h := locator_degree
   rw [z,natDegree_zero] at h
   omega)
-
 theorem native_polar_mass_site {D : KerD45Data} (S : KerD45Syzygy D)
     (p q r : K[X]) (bn : D.gj 1≠0) (qn : q≠0)
     (p2 : p^2=(D.gj 2*D.gj 0).derivative)
@@ -593,6 +551,5 @@ theorem native_polar_mass_site {D : KerD45Data} (S : KerD45Syzygy D)
       obtain ⟨n,_,eq⟩ := Finset.mem_map.mp h
       exact loc ⟨n,eq.symm⟩
     exact off 0 (by decide) Mo al
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end

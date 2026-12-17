@@ -18,26 +18,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-
 namespace Equiv
 variable {U:Finset K}
-
 open Span47
-
 private theorem split_hasse49 {k:ℕ} {u:K→ K[X]} (h:Param47 S k u):
     Param47 S k (fun z=>hasseDeriv 2 (u z)):=by
   intro n
@@ -45,10 +39,8 @@ private theorem split_hasse49 {k:ℕ} {u:K→ K[X]} (h:Param47 S k u):
   refine ⟨C (((n+2).choose 2:ℕ):K)*p,natDegree_mul_le.trans (by simpa using hp),?_⟩
   intro z hz
   simp only [hasseDeriv_coeff,eval_mul,eval_C,e z hz]
-
 private noncomputable def split_row49 (κ a b c r s:K[X]):=
   op a κ (Ndom*(b*(a*r+b*s)^2+c*((a*b).derivative)^2))
-
 private theorem split_param49 {a b c r s:K→ K[X]} (κ:K[X])
     (ha:Param47 S 84 a) (hb:Param47 S 84 b) (hc:Param47 S 84 c)
     (hr:Param47 S 84 r) (hs:Param47 S 84 s):
@@ -61,7 +53,6 @@ private theorem split_param49 {a b c r s:K→ K[X]} (κ:K[X])
   exact (((ha.pow 2).mul (split_hasse49 w)).add
     (((ha.mul ha.deriv).add (K0.mul (ha.pow 2))).mul w.deriv)).add
     ((((ha.mul (split_hasse49 ha)).add (ha.deriv.pow 2)).add ((K0.mul ha).mul ha.deriv)).mul w)
-
 private theorem split_num49 (σ:KerD45Syzygy D):
     (D.gj 2*D.gj 1).derivative*σ.R =
       (σ.p.comp (X^2))*(D.gj 2*Mi D 1+D.gj 1*Mi D 2):=by
@@ -71,7 +62,6 @@ private theorem split_num49 (σ:KerD45Syzygy D):
   rw [derivative_mul] at a b ⊢
   unfold Mi
   linear_combination D.gj 2*a+D.gj 1*b-two*(D.gj 1*D.gj 2*σ.R.derivative)
-
 private theorem split_shift49 (σ:KerD45Syzygy D) (κ:K[X]):
     ((σ.p.comp (X^2))^2)*split_row49 κ (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 1) (Mi D 2) =
       ((D.gj 2*D.gj 1).derivative)^2*OpSite σ κ:=by
@@ -83,14 +73,12 @@ private theorem split_shift49 (σ:KerD45Syzygy D) (κ:K[X]):
   apply congrArg (op _ _)
   have he:=congrArg (fun x:K[X]=>x^2) (split_num49 σ)
   linear_combination -Ndom*(D.gj 1)*he
-
 private noncomputable def split_poly49 (g:Model u₀ u₁ q) (κ:K[X]) (t:K):=
   split_row49 κ (((g.F.coeff 1).coeff 4).map (evalRingHom t))
     (((g.F.coeff 1).coeff 2).map (evalRingHom t))
     (((g.F.coeff 1).coeff 0).map (evalRingHom t))
     (((g.F.coeff 0).coeff 2).map (evalRingHom t))
     (((g.F.coeff 0).coeff 4).map (evalRingHom t))
-
 private theorem split_spec49 {z:K} {V:K[X]} {A:Finset I} (d:NativeAt g z V A)
     (σ:KerD45Syzygy d.D) (κ:K[X]):
     ((σ.p.comp (X^2))^2)*split_poly49 g κ z =
@@ -100,7 +88,6 @@ private theorem split_spec49 {z:K} {V:K[X]} {A:Finset I} (d:NativeAt g z V A)
     (joint_special47 d 1).2,(joint_special47 d 2).2] at E
   rw [(joint_special47 d 2).1,(joint_special47 d 1).1]
   exact E
-
 theorem split_ab49 (hq:q=1∨q=2) (win:ResidualWindow g) (many:1000≤ U.card)
     (gs:∀y∈U,Labels47 g P Az (@GTame47) y) (z:K):
     ¬ Labels47 g P Az (@AbInput47) z:=by
@@ -121,11 +108,8 @@ theorem split_ab49 (hq:q=1∨q=2) (win:ResidualWindow g) (many:1000≤ U.card)
   rw [ez,mul_zero,←f.q2,f.oe] at e
   exact mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ f.qn))
     (mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) f.en) e.symm
-
 end Equiv
-
 end LinearJet.Pencil.Reduced
 end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-

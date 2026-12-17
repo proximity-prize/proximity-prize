@@ -7,16 +7,13 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Curve.Sect
-
 theorem marked51.stable {s t:g.Sect B} (q:s.marked51) (e:s.key 0=t.key 0):t.marked51:=by
   have l:cut (s.P+t.P) 1:=(s.keyeq t 0).mp e
   have b1:cut g.b 1:=(cutB _ B).down q.bds.2.1
@@ -32,7 +29,6 @@ theorem marked51.stable {s t:g.Sect B} (q:s.marked51) (e:s.key 0=t.key 0):t.mark
 end Curve.Sect
 namespace Factors
 variable (f:Factors g m) (s:g.Sect B)
-
 theorem exact51 [Infinite L] (q:s.marked51):
     f.gap s 1=0∧f.gap s 2=0:=by
   obtain ⟨eq,d⟩:=q
@@ -50,7 +46,6 @@ theorem exact51 [Infinite L] (q:s.marked51):
   have:=f.slack51 s (show 0<2 by decide) pos
   omega
 end Factors
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
@@ -61,20 +56,16 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m) (s:g.Sect B)
-
 def cohort51:=Layer.children 0 (p.S 1) s
 def refund51 (i:Fin 4):= ∑t∈p.cohort51 s,(t.m 1:ℝ)*frac 1 (m.dist t.P (f.θ i))
-
 theorem refundAll51 [Infinite L] (q:s.marked51):
     (∑i,p.refund51 f s i)=∑t∈p.cohort51 s,(t.m 1:ℝ)^2:=by
   unfold refund51
@@ -89,10 +80,8 @@ theorem refundAll51 [Infinite L] (q:s.marked51):
   simp only [Factors.H,Nat.succ_ne_zero,ite_false,add_sub_add_left_eq_sub,
     ←Finset.sum_sub_distrib,mul_zero,add_zero] at c
   exact c.symm
-
 theorem refundNN51 (i:Fin 4):0≤ p.refund51 f s i:=
   Finset.sum_nonneg fun _ _=>mul_nonneg (by positivity) (frac_nn _ _)
-
 theorem refundLimit51 (i:Fin 4) (t:g.Sect B) (e:t.key 0=s.key 0):
     (t.m 1:ℝ)*frac 1 (m.dist t.P (f.θ i))≤ p.refund51 f s i:=by
   by_cases z:t.m 1=0
@@ -111,9 +100,7 @@ theorem refundLimit51 (i:Fin 4) (t:g.Sect B) (e:t.key 0=s.key 0):
     (by rw [add_comm];exact cut2.down (by omega))) _ (f.away t i)
   unfold frac
   exact sub_le_sub (le_min (min_le_left _ _) a) (le_min (min_le_left _ _) b)
-
 end Curve.Forest
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
@@ -124,17 +111,14 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Factors
 variable (f:Factors g m) (s:g.Sect B)
-
 theorem valBound51 [Infinite L] (q:s.marked51) (be:Exact g.b 1):f.V≤1:=by
   by_contra! h
   have K:3≤ B:=le_trans q.bds.1 s.rc
@@ -164,7 +148,6 @@ theorem valBound51 [Infinite L] (q:s.marked51) (be:Exact g.b 1):f.V≤1:=by
   rw [z.crit (B:=B) (by omega),z.crit (B:=B) (by omega)] at eq
   have l:=eq.mp a
   exact be.strict ((cutB _ B).down (by omega))
-
 theorem far51 (q:s.marked51) (ac:cut g.a 1) (be:Exact g.b 1) (i:Fin 4)
     (a:0< m.dist s.P (f.θ i)):1≤ m.dist s.P (f.θ i):=by
   by_contra! h
@@ -200,7 +183,6 @@ theorem far51 (q:s.marked51) (ac:cut g.a 1) (be:Exact g.b 1) (i:Fin 4)
   norm_num at h
   rcases h with lo|hi <;> linarith
 end Factors
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
@@ -211,17 +193,14 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m) (s:g.Sect B)
-
 section
 theorem part51 (q:s.marked51) (a:s∈p.S 0) (i:Fin 4) (x:ℝ)
     (low:x≤2*min 1 (m.dist s.P (f.θ i))-1∨(x=0∧m.dist s.P (f.θ i)=0)):
@@ -240,7 +219,6 @@ theorem part51 (q:s.marked51) (a:s∈p.S 0) (i:Fin 4) (x:ℝ)
     have h:=min_le_min (le_refl (1:ℝ)) (best s sa)
     linarith [p.refundLimit51 f s i t key.symm]
   linarith
-
 include f in
 theorem offset51 [Infinite L] (q:s.marked51) (a:s∈p.S 0) (x:Fin 4→ℝ)
     (low:∀i,x i≤2*min 1 (m.dist s.P (f.θ i))-1∨(x i=0∧m.dist s.P (f.θ i)=0))
@@ -259,7 +237,6 @@ theorem offset51 [Infinite L] (q:s.marked51) (a:s∈p.S 0) (x:Fin 4→ℝ)
     linarith
   unfold E at t
   exact_mod_cast t
-
 end
 section
 include f in
@@ -286,7 +263,6 @@ theorem marked51 [Infinite L] (q:s.marked51) (a:s∈p.S 0)
     have v:(∑t∈p.S 0,t.m 0)≤5:=by unfold firstCap at u;split_ifs at u <;> omega
     exact_mod_cast v
   linarith [f.valBound51 s q bc,mul_le_mul_of_nonneg_right h f.zero]
-
 end
 end Curve.Forest
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -299,17 +275,14 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Curve
 variable (p:Forest g B) (s:g.Sect B)
-
 theorem Forest.alone51 (q:s.marked51) (a:s∈p.S 0) (fit:s.P.eval 0=0)
     (fo:OrdinaryOrder g.f 3) (ho:OrdinaryOrder g.h 3)
      :
@@ -370,9 +343,7 @@ theorem Forest.alone51 (q:s.marked51) (a:s∈p.S 0) (fit:s.P.eval 0=0)
     exact ⟨fun ht=>(p.row 0).inj ht a (by simp [Sect.key0,force t ht,fit]),fun h=>h.symm ▸ a⟩
   rw [single,Finset.sum_singleton]
   simpa [Sect.m] using q.1.le
-
 end Curve
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
@@ -383,17 +354,14 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Factors
 variable (f:Factors g m) (s:g.Sect B)
-
 theorem bright51 (q:s.marked51) (ac:cut g.a 1) (i:Fin 4) (a:0< m.dist s.P (f.θ i)) (b:m.dist s.P (f.θ i)≤1):
     4*m.dist s.P (f.θ i)≤f.F i:=by
   let t:=m.dist s.P (f.θ i)
@@ -431,9 +399,7 @@ theorem bright51 (q:s.marked51) (ac:cut g.a 1) (i:Fin 4) (a:0< m.dist s.P (f.θ 
   rw [show rootMultiplicity 0 (X:L[X])=1 by simpa using (rootMultiplicity_X_sub_C_self (x:=(0:L))),Nat.cast_one] at lim
   rw [F]
   linarith [min_le_left (0:ℝ) (m.val (f.θ i))]
-
 end Factors
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end
@@ -444,17 +410,14 @@ set_option maxHeartbeats 470000
 set_option maxRecDepth 5200
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m) (s:g.Sect B)
-
 section
 theorem brightpart51 (q:s.marked51) (a:s∈p.S 0) (i:Fin 4) (x:ℝ)
     (low:x=min 1 (m.dist s.P (f.θ i))) (ac:cut g.a 1):
@@ -482,7 +445,6 @@ theorem brightpart51 (q:s.marked51) (a:s∈p.S 0) (i:Fin 4) (x:ℝ)
   rw [t.fee_step,frac,Nat.cast_zero,min_eq_left e.le,Nat.cast_one,min_eq_right lo]
   simp [Sect.fee,Sect.m,qt.1]
   linarith [f.bright51 t qt ac i e lo,min_le_right (1:ℝ) (m.dist s.P (f.θ i)),best s sa]
-
 include f in
 theorem brightoffset51 [Infinite L] (q:s.marked51) (a:s∈p.S 0) (x:Fin 4→ℝ)
     (low:∀i,x i=min 1 (m.dist s.P (f.θ i))) (ac:cut g.a 1)
@@ -501,7 +463,6 @@ theorem brightoffset51 [Infinite L] (q:s.marked51) (a:s∈p.S 0) (x:Fin 4→ℝ)
     linarith
   unfold E at t
   exact_mod_cast t
-
 end
 section
 include f in
@@ -522,7 +483,6 @@ theorem correct51 [Infinite L] (q:s.marked51) (a:s∈p.S 0)
   have lim:=f.cap
   rw [ite_eq_right ac.ne,ac.order,Nat.cast_one] at lim
   linarith [mul_le_mul_of_nonneg_right h f.zero]
-
 end
 end Curve.Forest
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49

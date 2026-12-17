@@ -2,19 +2,15 @@ import ProximityPrize.SubmissionBinaryLower.FourthScalar47
 set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 open Polynomial B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5500
 set_option Elab.async false
-
 namespace Site
 variable {d h e n l u a r A B y s : ℤ}
-
 theorem first (p : Site d h e n l u a r A B y s) (w : ℤ)
     (wn : 0≤ w) (lo : A+B-1≤ w) : d+2*u≤2*w := by
   obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,_,_,_,_,_⟩ := p
@@ -29,7 +25,6 @@ theorem first (p : Site d h e n l u a r A B y s) (w : ℤ)
     · have h := out uu de
       omega
     · omega
-
 theorem second (p : Site d h e n l u a r A B y s) (w : ℤ)
     (wn : 0≤ w) (lo : A+B-2≤ w) (even : B=0 → A%2=0) :
     d+2*u-2*s-2*(e+l)≤ w := by
@@ -47,7 +42,6 @@ theorem second (p : Site d h e n l u a r A B y s) (w : ℤ)
     · have h := out uu de
       omega
     · omega
-
 theorem last (p : Site d h e n l u a r A B y s)
     (tri : min (4*A) (n+4*B) ≤ a+e)
     (flat : B=0 → A%4=0) : 25*d+50*u-20*e-10*s≤20*A := by
@@ -72,29 +66,21 @@ theorem last (p : Site d h e n l u a r A B y s)
     · have h := out uu de
       omega
     · omega
-
 end Site
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 open Polynomial B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
-
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 5500
 set_option Elab.async false
-
 local notation (priority := high) "X" => Polynomial.X
-
 section CharTwoHasse
-
 variable {F : Type*} [Field F] [CharP F 2]
-
 private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
     (∑ ij ∈ _root_.Finset.HasAntidiagonal.antidiagonal n, f ij.1 * f ij.2) =
       if n % 2 = 0 then (f (n / 2)) ^ 2 else 0 := by
@@ -169,7 +155,6 @@ private lemma sum_antidiagonal_symm_char2 (n : ℕ) (f : ℕ → F[X]) :
       rintro ⟨h1, h2⟩
       omega
     rw [heq_empty, Finset.sum_empty]
-
 theorem hasseDeriv_sq_even (k : ℕ) (p : F[X]) :
     hasseDeriv (2 * k) (p ^ 2) = (hasseDeriv k p) ^ 2 := by
   rw [sq, hasseDeriv_mul]
@@ -177,7 +162,6 @@ theorem hasseDeriv_sq_even (k : ℕ) (p : F[X]) :
   rw [h]
   have hev : (2 * k) % 2 = 0 := by omega
   rw [ite_eq_left hev, Nat.mul_div_cancel_left k (by decide : 0 < 2)]
-
 theorem hasseDeriv_sq_odd (k : ℕ) (p : F[X]) :
     hasseDeriv (2 * k + 1) (p ^ 2) = 0 := by
   rw [sq, hasseDeriv_mul]
@@ -185,7 +169,6 @@ theorem hasseDeriv_sq_odd (k : ℕ) (p : F[X]) :
   rw [h]
   have hodd : (2 * k + 1) % 2 ≠ 0 := by omega
   rw [ite_eq_right hodd]
-
 theorem hasseDeriv_pow_two_pow_mul (m k : ℕ) (p : F[X]) :
     hasseDeriv (k * 2 ^ m) (p ^ (2 ^ m)) = (hasseDeriv k p) ^ (2 ^ m) := by
   induction m generalizing k with
@@ -196,7 +179,6 @@ theorem hasseDeriv_pow_two_pow_mul (m k : ℕ) (p : F[X]) :
       rw [← pow_mul, mul_comm, hpow]
     have hidx : k * 2 ^ (m + 1) = 2 * (k * 2 ^ m) := by ring
     rw [hpow', hidx, hasseDeriv_sq_even, ih k, ← pow_mul, mul_comm (2 ^ m) 2, ← hpow]
-
 theorem hasseDeriv_pow_two_pow_of_not_dvd (m n : ℕ) (h : ¬ (2 ^ m ∣ n)) (p : F[X]) :
     hasseDeriv n (p ^ (2 ^ m)) = 0 := by
   induction m generalizing n with
@@ -216,7 +198,6 @@ theorem hasseDeriv_pow_two_pow_of_not_dvd (m n : ℕ) (h : ¬ (2 ^ m ∣ n)) (p 
       rw [ih k hnd, zero_pow (by decide)]
     · obtain ⟨k, rfl⟩ : ∃ k, n = 2 * k + 1 := ⟨n / 2, by omega⟩
       exact hasseDeriv_sq_odd k _
-
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le_sub (k : ℕ) (p : F[X]) :
     (hasseDeriv k p).natDegree ≤ p.natDegree - k := by
@@ -225,12 +206,10 @@ theorem natDegree_hasseDeriv_le_sub (k : ℕ) (p : F[X]) :
   rw [hasseDeriv_coeff]
   have hgt : p.natDegree < n + k := by omega
   rw [coeff_eq_zero_of_natDegree_lt hgt, mul_zero]
-
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le (k : ℕ) (p : F[X]) :
     (hasseDeriv k p).natDegree ≤ p.natDegree :=
   (natDegree_hasseDeriv_le_sub k p).trans (Nat.sub_le _ _)
-
 theorem hasseDeriv_X_pow_two_pow (r m : ℕ) (hm : 0 < m) :
     hasseDeriv m ((X : F[X]) ^ (2 ^ r)) = if m = 2 ^ r then 1 else 0 := by
   by_cases heq : m = 2 ^ r
@@ -249,7 +228,6 @@ theorem hasseDeriv_X_pow_two_pow (r m : ℕ) (hm : 0 < m) :
         rw [natDegree_X_pow]
         omega
       exact hasseDeriv_eq_zero_of_lt_natDegree _ _ hgt
-
 theorem hasseDeriv_linearized_eq_C (M : F[X])
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r) (m : ℕ) (hm : 0 < m) :
     hasseDeriv m M = C (M.coeff m) := by
@@ -274,17 +252,12 @@ theorem hasseDeriv_linearized_eq_C (M : F[X])
     · intro n hn
       have hne : m ≠ n := fun h => hmem (h ▸ hn)
       simp [hne]
-
 theorem hasseDeriv_linearized_natDegree_le_zero (M : F[X])
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r) (m : ℕ) (hm : 0 < m) :
     (hasseDeriv m M).natDegree ≤ 0 := by
   rw [hasseDeriv_linearized_eq_C M hlin m hm, natDegree_C]
-
-/-! ## Section 2: `D_i` degree bound `4 * H * deg D_i ≤ 8 * Z + Y` -/
-
 noncomputable def hasseD (i : ℕ) (J E : F[X]) : F[X] :=
   E * hasseDeriv i J + J * hasseDeriv i E
-
 theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
     let ℓ := 2 ^ m
     J ^ ℓ = M * E ^ ℓ + source →
@@ -369,7 +342,6 @@ theorem hasseD_pow_locator_identity (M J E source : F[X]) (m i : ℕ) :
   rw [hDpow, h1, hloc]
   linear_combination
     CharTwo.two_eq_zero (R := F[X]) * (M * E ^ ℓ * (hasseDeriv i E) ^ ℓ)
-
 theorem hasseD_degree_cap (M J E source : F[X]) (j i : ℕ)
     (hlin : ∀ n : ℕ, M.coeff n ≠ 0 → ∃ r : ℕ, n = 2 ^ r)
     (hloc : J ^ (2 ^ (j + 2)) = M * E ^ (2 ^ (j + 2)) + source) :
@@ -424,9 +396,6 @@ theorem hasseD_degree_cap (M J E source : F[X]) (j i : ℕ)
   have hl1 : 4 * (2 ^ j * (hasseD i J E).natDegree) = 4 * 2 ^ j * (hasseD i J E).natDegree := by ring
   have hl2 : 8 * (2 ^ j * E.natDegree) = 2 * (4 * 2 ^ j * E.natDegree) := by ring
   omega
-
-/-- Multiplication by a Frobenius power is scalar through the first q-1 orders,
-then yields exactly the derivative of its base at order q. -/
 theorem order43_frob (P U : F[X]) (k i : ℕ) (hi : i ≤ 2 ^ k) :
     hasseDeriv i (P ^ (2 ^ k) * U) =
       P ^ (2 ^ k) * hasseDeriv i U +
@@ -451,7 +420,6 @@ theorem order43_frob (P U : F[X]) (k i : ℕ) (hi : i ≤ 2 ^ k) :
     have hh := Finset.mem_range.mp ha
     rw [hasseDeriv_pow_two_pow_of_not_dvd k (a+1)
       (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)), zero_mul]
-
 theorem order43_step (x : F) (J E : F[X]) (hn : J ≠ 0) (hu : E.eval x ≠ 0)
     (k : ℕ) (hd : 2 ^ k ∣ J.rootMultiplicity x) (hz : hasseD (2 ^ k) J E = 0) :
     2 ^ (k+1) ∣ J.rootMultiplicity x := by
@@ -497,14 +465,12 @@ theorem order43_step (x : F) (J E : F[X]) (hn : J ≠ 0) (hu : E.eval x ≠ 0)
   have hp : 2 ^ k ≠ 0 := by positivity
   have hx := congrArg (eval x) hcancel
   simp [T,eval_mul,eval_pow,eval_add,eval_sub,zero_pow hp, hu,hu'] at hx
-
 theorem order43_div (x : F) (J E : F[X]) (hn : J ≠ 0) (hu : E.eval x ≠ 0)
     (k : ℕ) (hz : ∀ i : ℕ, i < k → hasseD (2 ^ i) J E = 0) :
     2 ^ k ∣ J.rootMultiplicity x := by
   induction k with
   | zero => simp
   | succ k ih => exact order43_step x J E hn hu k (ih fun i hi => hz i (by omega)) (hz k (by omega))
-
 omit [CharP F 2] in
 theorem order43_loss (x : F) (U : F[X]) (n i : ℕ) :
     (X-C x) ^ (n-i) ∣ hasseDeriv i ((X-C x)^n * U) := by
@@ -531,11 +497,8 @@ theorem order43_loss (x : F) (U : F[X]) (n i : ℕ) :
         exact dvd_mul_of_dvd_right (ih _) _
       · rw [map_sub, hasseDeriv_X _ (by omega), hasseDeriv_C _ _ (by omega)]
         simp
-
 end CharTwoHasse
-
 variable {F : Type*} [Field F]
-
 theorem hasseD_loss (x : F) (A B : F[X]) (k : ℕ) (nz : hasseD k A B ≠ 0) :
     mult x A + mult x B - k ≤ mult x (hasseD k A B) := by
   let p := A.rootMultiplicity x
@@ -560,9 +523,7 @@ theorem hasseD_loss (x : F) (A B : F[X]) (k : ℕ) (nz : hasseD k A B ≠ 0) :
   unfold mult
   dsimp only [p,q] at this
   omega
-
 variable [CharP F 2]
-
 theorem order_zero (x : F) (A B : F[X]) (an : A≠0) (bn : B≠0) (k : ℕ)
     (hz : ∀ i : ℕ, i < k → hasseD (2 ^ i) A B = 0)
     (hB : mult x B=0) :
@@ -574,6 +535,5 @@ theorem order_zero (x : F) (A B : F[X]) (an : A≠0) (bn : B≠0) (k : ℕ)
     omega
   have := order43_div x A B an h k hz
   exact Int.emod_eq_zero_of_dvd (by exact_mod_cast this : ((2^k : ℕ):ℤ) ∣ ((A.rootMultiplicity x:ℕ):ℤ))
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

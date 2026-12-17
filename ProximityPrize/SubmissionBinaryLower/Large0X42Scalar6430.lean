@@ -3,11 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 import ProximityPrize.SubmissionBinaryLower.ScalarLift
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedQuadratic6407
-
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge0X42
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor B6402MixedDegree
@@ -16,15 +12,12 @@ open B6407HybridP64 (A eval_linePow)
 open B6407HardScalarResidual (fits)
 open B6407LabelFibre (exceptional order_three_exceptional leading leading_ne leading_seed_cap order_three_fits)
 open scoped Classical
-
 set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 3000000
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 private theorem scalar_mixed_le_five {u:I→K} {F₀:ContactPoly K}
     (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀):
     mixed 1 f.F≤5:=by
@@ -44,7 +37,6 @@ private theorem scalar_mixed_le_five {u:I→K} {F₀:ContactPoly K}
   rcases (show k=0∨k=1 by omega) with rfl | rfl
   · omega
   · have:=h4 rfl;omega
-
 private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
     (lift:f.F=cLiftZ F₀) (i:I) (h3:f.k i=3)
     (P:K[X]) (root:evalContact F₀ P=0):P.eval (BinaryIRSProfile.domain i)=u i:=by
@@ -63,10 +55,6 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
     hz (Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hne).mpr h0))
   have hvan:evalContact (evalZContact f.F z) P=0:=by rw [lift,evalZContact_cLiftZ];exact root
   simpa using order_three_fits f i h3 z hsafe P hvan
-
-/-- Every scalar root with large gap lies on the same nonzero auxiliary
-equation. A good specialization bounds the number of roots by its ordinate
-degree, uniformly over the entire weight window. -/
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
     (lo:5242874≤ f.WF) (hi:f.WF < 5872020)
@@ -74,29 +62,32 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (hl:5242874≤ f.WF) (hu:f.WF < 5534675)
+    (hl:5242874≤ f.WF) (hu:f.WF < 5536991)
+    (charge:B6407LabelAlphabet.charge f < 194520)
+    (narrow43:f.WF - 5242874+4*BLarge0X42.orderCount f.k 0+2*BLarge0X42.orderCount f.k 1 < 429000)
     (gap: ∀ P∈S,64601≤ G_val f.WF f.k (fits u P)):
-    S.card≤14840:=by
+    S.card≤15742:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨P₀,hP₀⟩:=nonempty
     have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _,scalar_order_three_fits f lift i h P (roots P hP)⟩
     have profile:=profile_room f.WF lo f.k (model_order_cap f) (fits u P₀) (many P₀ hP₀)
       (forced P₀ hP₀) (gap P₀ hP₀)
-    obtain ⟨Q,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
-      ((scalar_mixed_le_five f lift).trans (by decide)) profile
-    have vanish (z:K) (_:z ∉ (∅ :Finset K)) (P:K[X]) (hP:P∈S):
+    obtain ⟨Q,E,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
+      ((scalar_mixed_le_five f lift).trans (by decide)) charge narrow43 profile
+    have vanish (z:K) (hz:z ∉ E) (P:K[X]) (hP:P∈S):
         BCHKSSubstitutionVanish.triEval Q z P=0:=by
       have onF:evalContact (evalZContact f.F z) P=0:=by
         rw [lift,evalZContact_cLiftZ]
         exact roots P hP
-      exact cert.roots z P (fits u P) (deg P hP) onF
+      exact cert.roots z hz P (fits u P) (deg P hP) onF
         (fun i=> by rw [eval_linePow];simp [fits]) (many P hP) (forced P hP) (gap P hP)
-    have room:(∅ :Finset K).card+59331524*1 < Fintype.card K:=by
+    have room:E.card+46068796*1 < Fintype.card K:=by
       rw [BF64.card_ext3]
+      have size:=cert.small
       norm_num
-    exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
+      omega
+    exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed E room S vanish).trans cert.degree
   · rw [Finset.not_nonempty_iff_eq_empty.mp nonempty,Finset.card_empty]
     exact Nat.zero_le _
-
 end ProximityPrize.SubmissionBinaryLower.BLarge0X42

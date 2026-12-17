@@ -467,7 +467,7 @@ theorem fit_load_of_low_gap (D:KerD45Data) (upper:D.W_F<5872020)
   have g:=B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h:=D.hWF_lo
   have many:=D.hAz_card
-  change 1478901≤ D.Az.card at many
+  change 1478821≤ D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast:((∑ i∈D.Az,2*D.k i:ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ):=by
@@ -819,7 +819,7 @@ def Route.point (t:Route) (G J W R T v:ℤ):Prop:=
   | .quotient=> (R+T)%2=0∧G-G%2≤v
   | .even=> W%2=0∧(R+T)%2=0∧G%2=0∧J%2=0 ∧ ∃ U:ℤ,2*U=R-T∧T+U-U%2≤ v
   | .fourth=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧v=R∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
-  | .root41=> W%2=0∧(R-T)%4=0∧G%2=0∧G-G%4≤v
+  | .root41=> W%2=0∧(R-T)%4=0∧G%2=0∧J%2=0∧G-G%4≤v
   | .tilt41=> W%2=0∧(R-T)%4=0∧G%4=0 ∧
       ∃ ξ ψ:ℤ,2*ξ=W-2*R∧2*ψ=G+J-2*R ∧
         T-ψ%2≤ v∧T+ξ-ξ%2-ψ≤ v
@@ -921,7 +921,12 @@ private theorem fourth_split41 (R T ν g J r w:E) (n u:ℤ)
       clear * - l m;omega
   · refine ⟨.root41,(∂ V)^2,pow_ne_zero _ dv,derivative_root41 gu u0 low ve dv,?_⟩
     intro x
-    refine ⟨flat_order wn dw x,flat x,flat_order gn dg x,?_⟩
+    have fit : ∂ J=0 := by
+      have once : ∂ w=g * ∂ J := by
+        rw [eq,rationalDerivative_add,rationalDerivative_square,zero_add,rationalDerivative_mul,
+          dg,zero_mul,zero_add]
+      exact (mul_eq_zero.mp (once.symm.trans dw)).resolve_left gn
+    refine ⟨flat_order wn dw x,flat x,flat_order gn dg x,flat_order jn fit x,?_⟩
     rw [ord_pow x dv,ov]
     have o:=rational_derivative_lower_order x vn dv
     change 2*ord x V-(2*ord x V)%4≤2*ord x (∂ V)

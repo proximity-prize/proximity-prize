@@ -8,7 +8,6 @@ set_option Elab.async false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5000
 open Point39
-
 section
 theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,652,331,0,0⟩:=by
   constructor
@@ -285,7 +284,6 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       · linarith
     · have vm:=hmt (by linarith)
       linarith
-
 end
 section
 theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,652,331,0,0⟩:=by
@@ -501,7 +499,6 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
       · linarith
     · have vm:=hmt (by linarith)
       linarith
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end

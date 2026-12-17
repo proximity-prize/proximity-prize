@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.EDCostFast47
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -10,13 +9,11 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
     n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
   apply pr.originY1
   cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
 private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
     (hc : c = G - H*((G/H)%2)) (hg : 4*H ≤ G) : 4*H ≤ c := by
   obtain ⟨m,rfl⟩ := hd
@@ -24,14 +21,12 @@ private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
   have hp : 4 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
   have mm : 4 ≤ m - m%2 := by omega
   nlinarith only [mm,hH,hc]
-
 private theorem bucket15 {H b t : ℤ} (hH : 16 ≤ H) (ht : H*b = 4*t)
     (le : 4*t ≤ 15*H) : 4*t ≤ 14*H ∨ 4*t = 15*H := by
   by_cases hb : b ≤ 14
   · left; nlinarith only [hb,hH,ht]
   right
   nlinarith only [le,ht,hH,hb]
-
 private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hg : n.secondNumerator=0) (he : n.finalSource=1) :
     n.secondNumerator-n.firstDirection < 2*n.terminalDenominator+n.finalSource := by
@@ -55,9 +50,7 @@ private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   have en := pr.effective_pole_nonneg
   unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
   omega
-
 namespace Point39
-
 structure ValidED47 (t a0 : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -85,7 +78,6 @@ structure ValidED47 (t a0 : ℤ) (d : Spec) (P : Weight) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ (-84+6*a0)*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     0≤ P.localPrice K r w G e c L xT yT z v i b e
-
 structure ValidD50 (t a0 : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
@@ -113,16 +105,13 @@ structure ValidD50 (t a0 : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
     (G=H → Main d H (K-r+w) L xT yT) →
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ (-84+6*a0)*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
-
 theorem ValidED47.fee50 {t a0:ℤ} {d:Spec} {P:Weight} (v:ValidED47 t a0 d P):ValidD50 t a0 d P 0:=by
   refine ⟨?_,v.far,v.near,?_⟩
   · intro K r w e v0 i a H c L xT yT b z q rg b0 bi so src hz hsp mo hw gap hn h3 cost ρ _ _
     simpa using v.zero q rg b0 bi so src hz hsp mo hw gap hn h3 cost
   · intro K r w G e v0 i a H c L xT yT b z q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9 ρ _ _
     simpa using v.main q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9
-
 end Point39
-
 theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
@@ -301,5 +290,4 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       exact .inl ⟨by rw [←b7] at ht; omega,by nlinarith only [hH,py]⟩
     exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
   exact False.elim (hLf bad.2.2.2.2.2.1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

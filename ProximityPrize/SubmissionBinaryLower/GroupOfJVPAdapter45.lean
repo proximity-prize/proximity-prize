@@ -8,17 +8,13 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-
 section
 def pT45 (x0 x1 x2 x3 x4 _x5 x6 x7:F):F:=
   x0*x0*x0+x0*x0*x4+x0*x1*x1+x0*x2*x4+x0*x2*x6+x0*x3*x3+x0*x4*x6+x1*x1*x2+x1*x1*x4+x1*x1*x6+x2*x2*x2+x2*x2*x6+x2*x4*x6+x2*x7*x7+x3*x3*x6+x4*x7*x7
-
 def pW45 (x0 x1 x2 x3 x4 x5 x6 x7:F):F:=
   x0*x0*x0+x0*x0*x2+x0*x0*x4+x0*x0*x6+x0*x1*x1+x0*x3*x5+x0*x3*x7+x0*x5*x7+x0*x6*x6+x1*x1*x4+x1*x2*x5+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x1*x5*x6+x2*x2*x4+x2*x2*x6+x2*x5*x7+x2*x6*x6+x2*x7*x7+x3*x4*x7+x3*x5*x6+x6*x7*x7
-
 def pK45 (x0 x1 x2 x3 _x4 _x5 x6 x7:F):F:=
   x0*x3+x0*x7+x1*x2+x1*x6+x2*x7+x3*x6
-
 theorem VP45_split (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
     VP45 x0 x1 x2 x3 x4 x5 x6 x7 u =
       (x1+x3+x5+x7+u)^2*pT45 x0 x1 x2 x3 x4 x5 x6 x7 +
@@ -49,15 +45,11 @@ theorem VP45_split (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
     a1^2*pT45 x0 x1 x2 x3 x4 x5 x6 x7+R^2*(pW45 x0 x1 x2 x3 x4 x5 x6 x7+u*pK45 x0 x1 x2 x3 x4 x5 x6 x7)
   rw [h1,h2,h3,← w,← t,sq]
   ring
-
 end
 section
-
 end
 section
-
 variable (p:Place F)
-
 omit [CharP F 2] in
 theorem lowerCoordP45 (s:Coeff F) (u:F) (hu:u≠0) (us:p.ord u=1)
     {n:ℤ} (gp:p.lb (g s u) n):
@@ -102,7 +94,6 @@ theorem lowerCoordP45 (s:Coeff F) (u:F) (hu:u≠0) (us:p.ord u=1)
     have pw:=p.power_lb hu 7
     rw [us] at pw
     exact (pw.mul q0).weaken (by omega)
-
 end
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

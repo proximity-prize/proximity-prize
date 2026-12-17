@@ -17,9 +17,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
 namespace Family47
@@ -30,16 +28,12 @@ namespace Span47
 variable {s:f.Span47}
 namespace Square
 variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-
 open B6407NativeLabelAssembly
-
 namespace Batch
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
-
 namespace Pen
 variable {b:Batch g p i} (l:Pen b)
-
 theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
     (x:F):
@@ -78,28 +72,22 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     have v:=a.vj i x
     unfold a at *
     omega
-
 theorem flux_sum49 (U:Finset K) (card:U.card=100) (sub:U⊆l.V) (G:Finset F):
-    (∑x∈G,∑w∈U,l.flux49 x w)≤23827300:=by
+    (∑x∈G,∑w∈U,l.flux49 x w)≤20123100:=by
   rw [Finset.sum_comm]
-  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤238273:=by
+  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤201231:=by
     have h:=sub hw
-    have dA:l.L w ∣ (b.row w (l.sub h)).A:=by rw [←b.ae (l.sub h),l.ae w h];exact dvd_mul_right _ _
-    have dB:l.L w ∣ (b.row w (l.sub h)).β:=by rw [←b.βe (l.sub h),l.ce w h];exact dvd_mul_right _ _
-    have dd:l.L w ∣ (b.row w (l.sub h)).u b.k:=dvd_add dA (dvd_mul_of_dvd_right dB _)
-    have m:=((b.row w (l.sub h)).ldiv b.k (l.L w) dd dB).2
+    have m:=(b.row w (l.sub h)).acaps
     unfold flux49 e49
     simp only [dite_eq_left h,Finset.sum_add_distrib,←Finset.mul_sum]
-    have:=vSum i (l.L w) G
     have:=vSum i (b.row _ (l.sub h)).E G
     omega
   exact (Finset.sum_le_sum bd).trans (by rw [Finset.sum_const,card];norm_num)
-
 theorem bound49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y):
     95*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+7*(b.row z (l.sub hz)).D.n3) ≤
     95*(4*(b.cross z y).natDegree+3*b.B.natDegree+5*r.l.natDegree+
-      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+23827300:=by
+      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+20123100:=by
   let a:=b.row z (l.sub hz)
   let T:=loc (Twin.triple49 a.D)
   let G:Finset F:=((a.J.map i).roots.toFinset ∪ (a.Δ.map i).roots.toFinset) ∪ (T.map i).roots.toFinset

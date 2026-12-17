@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleGate48
+import ProximityPrize.SubmissionBinaryLower.FourthPoleEven48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -14,27 +15,16 @@ noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Fixed
 open B6402MissedFibres
-
-theorem dd (P:K[X]):P.derivative.derivative=0:=by
-  ext n
-  rw [coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
-  rcases (show (n+1)%2=0∨(n+1+1)%2=0 by omega) with e|e
-  · rw [CharTwo.natCast_eq_mod (n+1),e,Nat.cast_zero,mul_zero]
-  · rw [CharTwo.natCast_eq_mod (n+1+1),e,Nat.cast_zero,mul_zero,zero_mul]
-
 theorem dxx (Q:BiPoly K):dXBi (dXBi Q)=0:=by
   apply Polynomial.ext
   intro k
   rw [coeff_dXBi,coeff_dXBi,dd,coeff_zero]
-
 theorem dxy (Q:BiPoly K):dXBi Q.derivative=(dXBi Q).derivative:=by
   apply Polynomial.ext
   intro k
   rw [coeff_dXBi,coeff_derivative,coeff_derivative,coeff_dXBi,
     derivative_mul,←Nat.cast_succ,derivative_natCast,mul_zero,add_zero]
-
 def projection (e:K[X]) (Q:BiPoly K):=Q+C e*dXBi Q
-
 theorem recover (t e:K[X]) (h f Q:BiPoly K) (fl:flow f h Q=0)
     (fx:dXBi f=0) (cop:IsCoprime (C t) (projection e h))
     (p:ℕ) (pr:C (t^p)∣projection e Q):
@@ -56,11 +46,9 @@ theorem recover (t e:K[X]) (h f Q:BiPoly K) (fl:flow f h Q=0)
     exact cop.pow_left
   have dq:=cp.dvd_of_dvd_mul_left (H.symm ▸ (dvd_mul_of_dvd_right dp f))
   exact (dvd_add_left (dvd_mul_of_dvd_right dq (C e))).mp pr
-
 theorem proj_coeff (e:K[X]) (Q:BiPoly K) (k:ℕ):
     (projection e Q).coeff k=Q.coeff k+e*(Q.coeff k).derivative:=by
   rw [projection,coeff_add,coeff_C_mul,coeff_dXBi]
-
 theorem proj_coprime (e t:K[X]) (h:BiPoly K)
     (high:∀k:ℕ,k≠0→ t^2∣h.coeff k)
     (cop:IsCoprime t (h.coeff 0+e*(h.coeff 0).derivative)):
@@ -82,6 +70,5 @@ theorem proj_coprime (e t:K[X]) (h:BiPoly K)
   rw [sub_eq_iff_eq_add.mp eq,add_comm,mul_comm (C t)]
   exact (cop.map C).add_mul_right_right U
 end Fixed
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
