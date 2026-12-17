@@ -48,7 +48,7 @@ private theorem box_eq85 (x y z:ℕ) :
       exact (inj85 (e.trans hr.symm)) ▸ h
   rw [Box4Submodule,he]
 
-private theorem box_info85 (F:Type*) [Field F] (x y z:ℕ) :
+private theorem box_info_Cap86 (F:Type*) [Field F] (x y z:ℕ) :
     Module.Finite F (Box4Submodule F (max x y) y z) ∧
     Module.finrank F (Box4Submodule F (max x y) y z) = rectFast x y z:=by
   rw [box_eq85]
@@ -101,7 +101,7 @@ theorem multiples86 {T:Submodule F (Jets F)} {x cut:Shape}
   let b:=cut.j-d*x.j
   let c:=cut.t-d*x.t
   let B:=Box4Submodule F (max a b) b c
-  obtain ⟨hB,hB'⟩:=box_info85 F a b c
+  obtain ⟨hB,hB'⟩:=box_info_Cap86 F a b c
   haveI : Module.Finite F B:=hB
   have hQ:quotientSubmodule T (f^d) ≤ B:=by
     intro g hg
@@ -173,7 +173,7 @@ theorem occupancyRelax86 (hb:BankColumns J) (k d:ℕ) (f:Jets F) (hf:f ≠ 0)
     unfold x y z
     unfold s at sh
     omega
-  obtain ⟨hB,hB'⟩:=box_info85 F x y z
+  obtain ⟨hB,hB'⟩:=box_info_Cap86 F x y z
   haveI : Module.Finite F B:=hB
   haveI : Module.Finite F V:=Submodule.finiteDimensional_of_le hVB
   have vEq:ranks D J k = Module.finrank F V:=
@@ -192,7 +192,7 @@ theorem occupancyRelax86 (hb:BankColumns J) (k d:ℕ) (f:Jets F) (hf:f ≠ 0)
     let c:=min a (cut.j-d*j)
     let e:=cut.t-d*hi
     let U:=Box4Submodule F (max a c) c e
-    obtain ⟨hU,hU'⟩:=box_info85 F a c e
+    obtain ⟨hU,hU'⟩:=box_info_Cap86 F a c e
     haveI : Module.Finite F U:=hU
     have hUB: U ≤ B:=by
       intro g hg

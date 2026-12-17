@@ -63,15 +63,20 @@ open Band78A1.C18 (chargeE)
 variable {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt}
 def startCap := degreeVector (freeShape 0)
-def price (prof : Profile) (L : Ledger) (B : Menu) :=
-  charge prof B introIndices startCap (fun _ => 0) + L.bill prof
+def price (prof : Profile) (L : Ledger) (p:ℕ) := p + L.bill prof
+
 def Cert (prof : Profile) (rc : Vec) (loss : ℕ) : Prop :=
-  ∃ (L : Ledger) (B : Menu), L.rc = rc ∧ Accepted prof L B introIndices startCap ∧ price prof L B ≤ loss
+  ∃ (L : Ledger) (B : Menu) (p:ℕ) (qs:List Price92.Fees), L.rc = rc ∧
+    Accepted prof L B introIndices startCap ∧ price prof L p ≤ loss ∧
+    claim92 prof B introIndices startCap (flat92 p) qs=true
+
 theorem due_bound (Xr : Root R) (ctx : Context M F D) (L : Ledger) (B : Menu)
-    (ok : Accepted prof L B introIndices startCap) :
-    ∑ I ∈ rootSet Xr.ini, due Xr L I ≤ price prof L B := by
-  have z := charge_bound Xr ctx L B Xr.split Xr.trace startCap (fun _ => 0) Xr.total_le ok
-  simp only [mul3,zero_mul,sum_const_zero,add_zero] at z
+    (ok : Accepted prof L B introIndices startCap) (p:ℕ) (qs:List Price92.Fees)
+    (valid:claim92 prof B introIndices startCap (flat92 p) qs=true) :
+    ∑ I ∈ rootSet Xr.ini, due Xr L I ≤ price prof L p := by
+  have b := charge_bound Xr ctx L B Xr.split Xr.trace startCap Xr.total_le ok (flat92 p) qs valid
+  rw [flat92_ok (C:=startCap) p Xr.total_le] at b
+  have z:=Nat.le_of_mul_le_mul_left b (by decide : 0<Price92.vol startCap)
   apply le_trans _ (Nat.add_le_add ((sum_le_sum_of_subset Xr.sub).trans z) (credit_sum Xr L))
   unfold rootSet
   rw [← sum_add_distrib]
@@ -95,7 +100,7 @@ theorem due_card (Xr : Root R) (L : Ledger) :
     rw [eq, ← sum_dot]
     exact sum_le_sum fun I m => by rw [due,if_pos m]
 
-theorem main (R : Rows prof F Crt) (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ Band.near.last)
+theorem main (R : Rows prof F Crt) (lo : 2415 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ Band.near.last)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {rc : Vec} {loss fee : ℕ} (cell : Cert prof rc loss)
@@ -107,12 +112,12 @@ theorem main (R : Rows prof F Crt) (lo : 2401 ≤ M.overhead.toNat) (hi : M.over
       (∀ q ∈ S, ∃ J ∈ ini.final, q.asIdeal = J.comap K1_14_2.toJet) ∧
       ∀ γ ∈ R.marks, γ ∈ C ∨ ∃ q ∈ S, OnSurface F q γ := by
   obtain ⟨Xr⟩ := get_root R
-  obtain ⟨L,B,rfl,ok,cost⟩ := cell
+  obtain ⟨L,B,p,qs,rfl,ok,cost,valid⟩ := cell
   let ini := Xr.ini
   obtain ⟨S,geom,org,surface⟩ := ini.terminal_surfaces_with_origins
   refine ⟨ini,paid ini,S,?_,?_,geom,org,?_⟩
   · have lossBound : (other ini).card + chargeE L.rc ini.final ≤ loss :=
-      (due_card Xr L).trans ((due_bound Xr ⟨lo,hi,noPole,residues⟩ L B ok).trans cost)
+      (due_card Xr L).trans ((due_bound Xr ⟨lo,hi,noPole,residues⟩ L B ok p qs valid).trans cost)
     have combined := card_union_le (other ini ∪ (ini.seedMarks ∪ ini.ordinateMarks)) (R.fixedMarks ∪ ini.contentMarks)
     have left := card_union_le (other ini) (ini.seedMarks ∪ ini.ordinateMarks)
     have low := card_union_le ini.seedMarks ini.ordinateMarks
@@ -144,3 +149,4 @@ theorem main (R : Rows prof F Crt) (lo : 2401 ≤ M.overhead.toNat) (hi : M.over
 
 end
 end Band78A1.Early80
+

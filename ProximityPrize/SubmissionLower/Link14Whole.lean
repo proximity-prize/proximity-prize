@@ -34,23 +34,30 @@ variable {w:I → K} {s:Scalar} {Δ:Labels} {a:K} {F:Row 4} {u:Three}
   {P:Ideal Five} {A:CoeffIdeal}
 
 theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
-    (hu:Upper (chartSlices GenericField hb hj) P d B)
+    (hu:Upper (Solve14.field91 F hb hj) P d B)
     (hp:P.IsPrime) (hd:dimension P = d) (le:P ≤ point s a) :
     1 ≤ (4:ℝ)^d * B:=by
-  let V:=chartSlices GenericField hb hj
+  let V:=Solve14.field91 F hb hj
   induction d generalizing P B with
   | zero =>
     rw [pow_zero,one_mul]
     refine hu 1 ⟨by norm_num,0,fun n => ?_⟩
     simpa only [pow_zero,mul_one,Nat.factorial_zero,Nat.cast_one,one_mul] using
-      (Nat.cast_le (α:=ℝ)).mpr (Crit02.rank_one (one_chart hb hj) hp.ne_top (n+0))
+      (Nat.cast_le (α:=ℝ)).mpr (Crit02.rank_one (one_chart (F:=F) hb hj) hp.ne_top (n+0))
   | succ d ih =>
     have lt:P < point s a:=lt_of_le_of_ne le (by
       intro h
       have hd' :dimension (point s a) = 0:=dim_point s a
       rw [h,hd'] at hd
       omega)
-    obtain ⟨y,out,fit,hit⟩:=coord_section (Part23.graphDirection_pos hb hj) lt
+    obtain ⟨i,out⟩:=Solve14.proper_coordinate lt
+    let y:Five:=MvPolynomial.X i-MvPolynomial.C (Solve14.pts s a i)
+    have fit:y∈V.space 4:=
+      (V.space 4).sub_mem (Solve14.coordinate_mem (F:=F) hb hj (by decide)
+        (Nat.le_of_lt_succ i.isLt)) (Solve14.const91 F hb hj _ _)
+    have hit:y∈point s a:=by
+      change MvPolynomial.eval (Solve14.pts s a) y = 0
+      simp [y]
     letI:=hp
     letI:=point_prime s a
     have cut:P ⊔ Ideal.span {y} ≤ point s a:=
@@ -59,7 +66,7 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
     have drop:dimension Q+1 = dimension P:=
       principalCut_natDegree_affineHilbertPolynomial_add_one out hQ
     have hu' :=Crit02.shift_cut (d:=d) hu hp out (by decide:0 < 4)
-      (chart_shift (hb:=hb) (hj:=hj) fit)
+      (chart_shift (F:=F) (hb:=hb) (hj:=hj) fit)
     have h:=ih (hu'.of_le hQ.le) hQ.isPrime (by omega) hsub
     rw [pow_succ,mul_assoc]
     exact h.trans (mul_le_mul_of_nonneg_left
@@ -67,11 +74,11 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
       (by positivity))
 
 theorem degree_mark (hm:Messages6979 w Δ s) (ha:a ∈ Δ) :
-    (extend (s a)).natDegree < 133480:=by
+    (extend (s a)).natDegree < 133500:=by
   rw [extend,Polynomial.natDegree_map]
-  have hd: (s a).natDegree < 133472:=Nat.lt_succ_of_le (hm.degree a ha)
-  -- The cleared expansion in Link14Read still covers all degrees below 133480.
-  exact lt_trans hd (by decide: (133472:ℕ) < 133480)
+  have hd: (s a).natDegree < 133499:=Nat.lt_succ_of_le ((hm.degree a ha).trans (by decide))
+  -- The cleared expansion in Link14Read still covers all degrees below 133500.
+  exact lt_trans hd (by decide: (133499:ℕ) < 133500)
 
 theorem value_poly {z:CoeffVec} {x y:K}
     (h:MvPolynomial.eval z (valueCut x y) = 0): (poly z).eval (embed x) = embed y:=by
@@ -83,7 +90,7 @@ theorem value_poly {z:CoeffVec} {x y:K}
 
 def chartSite (F:Row 4) (x y:K):=lifted (valueRow F (embed x) (embed y))
 
-theorem chartSite_iff (hd: (extend (s a)).natDegree < 133480)
+theorem chartSite_iff (hd: (extend (s a)).natDegree < 133500)
     (inc:Through s F u a) (x y:K) :
     chartSite F x y ∈ point s a ↔ (s a).eval x = y:=by
   rw [chartSite,Solve14.lifted_mem,value_eval hd inc.onRow,mul_eq_zero,
@@ -158,8 +165,8 @@ theorem site_pay (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
     (inc: ∀ a ∈ Δ,Through s F u a)
     (m:Model F A) (short:Short A) (dim:dimension A = 3)
     (marks: ∀ a ∈ Δ,markPoint s a ∈ zeroLocus Geom A) (i:I) (missed:miss w s Δ i) :
-    ((hits w s Δ i).card:ℝ) ≤ rate 2 * (267001 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
-  let V:=chartSlices GenericField hb hj
+    ((hits w s Δ i).card:ℝ) ≤ rate 2 * (267001 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F))):=by
+  let V:=Solve14.field91 F hb hj
   let q:=chartSite F (node i) (w i)
   obtain ⟨a,ha,ne⟩:=missed
   have out:q ∉ graph F:=fun h =>
@@ -167,9 +174,9 @@ theorem site_pay (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   have proper:valueCut (node i) (w i) ∉ A:=fun h =>
     ne ((valueCut_eval (Solve13.short hm a ha)).mp (marks a ha _ h))
   have fit:q ∈ V.space 267001:=value_fits hb hj _ _
-  have hu:Upper V (face F q) 2 (267001 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
+  have hu:Upper V (face F q) 2 (267001 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F))):=by
     have h:=Crit02.shift_cut (d:=2) geo.graphUpper geo.base.prime out (by decide:0 < 267001)
-      (chart_shift (hb:=hb) (hj:=hj) fit)
+      (chart_shift (F:=F) (hb:=hb) (hj:=hj) fit)
     intro c hc
     refine (h c hc).trans ?_
     rw [Nat.cast_ofNat]
@@ -190,37 +197,35 @@ theorem site_pay (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   exact pay.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ub.delta_nonneg hw) pos)
 
 theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 30114141)
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 33759987)
     (hx:Solve14.testRow F 0 ∈ graph F) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   have z:=geo.graphUpper.delta_nonneg.trans geo.graphUpper.delta_le
   have r:=geo.lowerUpper.delta_nonneg.trans geo.lowerUpper.delta_le
   simp only [Crit01.earlyRegularCost,lam_eq]
-  apply le_max_of_le_right
+  apply le_max_of_le_left
   rcases Δ.eq_empty_or_nonempty with empty | ⟨a,ha⟩
   · rw [empty,card_empty,Nat.cast_zero]
-    unfold Crit02.lambda
-    rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
+    rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
   have ho:openCoord F ∉ graph F:=fun h => (inc a ha).2.1 ((inc a ha).1 h)
   have gd:=graph_dim geo
   obtain ⟨A,m,short,_,dim,marks⟩:=stable_model geo.base.prime le_rfl ho
     (Solve14.tangent_graph F) hx light (fun _ _ _ sub _ => sub)
   have all (t:K) (ht:t ∈ Δ):markPoint s t ∈ zeroLocus Geom A:=by
-    exact marks (extend (s t)) ((degree_mark hm ht).trans (by decide:133480 < taylorLength))
+    exact marks (extend (s t)) ((degree_mark hm ht).trans (by decide:133500 < taylorLength))
       ((Ideal.comap_mono (inc t ht).1).trans_eq (point_contract _ _)) (regular_sep (inc t ht).2.1)
-  have lower:=native_lower geo.graphUpper geo.base.prime gd (inc a ha).1
-  have hd:1 ≤ rate 2 * (267001 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
+  have lower:=native_lower (F:=F) geo.graphUpper geo.base.prime gd (inc a ha).1
+  have hd:1 ≤ rate 2 * (267001 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F))):=by
     norm_num [rate]
     linarith only [lower]
   have pay:=Crit02.pay_integral (Join03.occupancy hm) (Subset.refl Δ) hd
     (site_pay hm geo inc m short (dim.symm.trans gd) all)
   refine pay.trans ?_
-  unfold Crit02.lambda
   norm_num [rate]
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 <;> rw [h87] at r <;> norm_num at r <;> linarith only [z,r]
 
 theorem regular (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
-    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 30114141) :
+    (inc: ∀ a ∈ Δ,Through s F u a) (light:TrueWeightLE F 33759987) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   by_cases hx:Solve14.testRow F 0 ∈ graph F
   · exact whole_graph hm geo inc light hx

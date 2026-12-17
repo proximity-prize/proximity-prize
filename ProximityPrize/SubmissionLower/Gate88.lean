@@ -71,18 +71,18 @@ open Lower6960.HelperSource (WidthGuard cutoffCount)
 
 def Supply (bank:P1_7.Bank) (r:ℕ) {h : ℕ} {D : PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     (G:Jet) : Prop :=
-  ∃ Q∈evaluated Crt word bank.shape (cutoffCount bank.shape 179555 h r - 1), ¬G∣Q
+  ∃ Q∈evaluated Crt word bank.shape (cutoffCount bank.shape 179516 h r - 1), ¬G∣Q
 
 def ask (bank:P1_7.Bank) (r a j u:ℕ): Request :=
-  ⟨bank, r, a, j, 128495*a, u⟩
+  ⟨bank, r, a, j, 128411*a, u⟩
 
 private theorem answer {b:P1_7.Bank} {r a j u x y:ℕ} {ends:List ℕ}
     (xy : x ≤ y) (yu:y≤b.shape.U)
-    (cert:Cover (Oct86.Check (ask b r a j u) x y) 2575 2401 ends)
-    (good:P3_7_1.BankOK b) (jb:b.shape.J < 131071 - 2575)
-    (su:b.shape.U<K1.p) (rb:2*r≤b.shape.B) (fit:WidthGuard b 179555 2401 r)
+    (cert:Cover (Oct86.Check (ask b r a j u) x y) 2659 2415 ends)
+    (good:P3_7_1.BankOK b) (jb:b.shape.J < 131071 - 2659)
+    (su:b.shape.U<K1.p) (rb:2*r≤b.shape.B) (fit:WidthGuard b 179516 2415 r)
     (jp:0<j)
-    {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+    {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G)
     (jj:a≤jetDegree G ∧ j≤G.natDegree ∧ u≤seedDegree G) :
@@ -97,24 +97,26 @@ private theorem answer {b:P1_7.Bank} {r a j u x y:ℕ} {ends:List ℕ}
       exact leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr ir.ne_zero)
     have v := (K1_14_2_2_2_1.jetDegree_le G _).1 le_rfl _ _ coef
     omega
-  have cost : 128495*a ≤ RawPhysicalDegree.weight (131071-h) (131071-h-1) M.raw:=by
-    have ge:=Nat.mul_le_mul_right (jetDegree G) (by omega:128496≤131071-h)
+  have cost : 128411*a ≤ RawPhysicalDegree.weight (131071-h) (131071-h-1) M.raw:=by
+    have ge:=Nat.mul_le_mul_right (jetDegree G) (by omega:128412≤131071-h)
     omega
-  exact Oct86.avoiding (ask b r a j u) x y 2401 2575 ends xy yu cert good jb su rb fit
+  exact Oct86.avoiding (ask b r a j u) x y 2415 2659 ends xy yu cert good jb su rb fit
     jp lo hi (by omega) (by omega) Crt word M ir sl us ja jb' cost td
 
-abbrev rankBank : P1_7.Bank := ⟨⟨248,344,77,3462⟩,476771516416,403309091⟩
-theorem rankGood : P3_7_1.BankOK rankBank := bank_ok_fast 248 344 77 3462 476771516416 403309091 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem rankWide : WidthGuard rankBank 179555 2401 0 := by unfold WidthGuard; decide +kernel
-private theorem rankCert0 : Cover (Oct86.Check (ask rankBank 0 1 1 119) 2448 2448) 2575 2401 [2418, 2501, 2575] := Oct86.cover (by decide +kernel)
-private theorem rankCert1 : Cover (Oct86.Check (ask rankBank 0 12 1 65) 2448 2448) 2575 2401 [2484, 2575] := Oct86.cover (by decide +kernel)
-private theorem rankCert2 : Cover (Oct86.Check (ask rankBank 0 17 1 1) 2448 2448) 2575 2401 [2543, 2575] := Oct86.cover (by decide +kernel)
-private theorem rankCert3 : Cover (Oct86.Check (ask rankBank 0 4 4 1) 2448 2448) 2575 2401 [2430, 2575] := Oct86.cover (by decide +kernel)
+abbrev rankBank : P1_7.Bank := ⟨⟨245,340,76,4094⟩,459473158144,384577394⟩
+theorem rankGood : P3_7_1.BankOK rankBank := bank_ok_fast 245 340 76 4094 459473158144 384577394 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem rankWide : WidthGuard rankBank 179516 2415 0 := by unfold WidthGuard; decide +kernel
+private theorem rankCert0 : Cover (Oct86.Check (ask rankBank 0 1 1 150) 2895 2895) 2659 2415 [2515, 2659] := Oct86.cover (by decide +kernel)
+private theorem rankCert1 : Cover (Oct86.Check (ask rankBank 0 12 1 93) 2895 2895) 2659 2415 [2605, 2659] := Oct86.cover (by decide +kernel)
+private theorem rankCert2 : Cover (Oct86.Check (ask rankBank 0 14 1 37) 2895 2895) 2659 2415 [2480, 2659] := Oct86.cover (by decide +kernel)
+private theorem rankCert3 : Cover (Oct86.Check (ask rankBank 0 16 1 1) 2895 2895) 2659 2415 [2502, 2659] := Oct86.cover (by decide +kernel)
+private theorem rankCert4 : Cover (Oct86.Check (ask rankBank 0 3 3 83) 2895 2895) 2659 2415 [2484, 2659] := Oct86.cover (by decide +kernel)
+private theorem rankCert5 : Cover (Oct86.Check (ask rankBank 0 4 4 1) 2895 2895) 2659 2415 [2462, 2659] := Oct86.cover (by decide +kernel)
 
-theorem rankSupply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+theorem rankSupply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
-    (big:59238 < pairCap (ownShape G) base88 1 ∨ 264650 < pairCap (ownShape G) base88 2) : Supply rankBank 0 Crt word G := by
+    (big:69144 < pairCap (ownShape G) base88 1 ∨ 309325 < pairCap (ownShape G) base88 2) : Supply rankBank 0 Crt word G := by
   have bound : G.natDegree ≤ jetDegree G := by
     have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
       rw [coeff_natDegree, coeff_natDegree]
@@ -125,29 +127,32 @@ theorem rankSupply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
     obtain ⟨j,i,u⟩:=us
     have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
-  change 59238 < seedDegree G*151+13776*G.natDegree ∨ 264650 < seedDegree G*687+13776*jetDegree G at big
-  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 119≤seedDegree G) ∨ (12≤jetDegree G ∧ 1≤G.natDegree ∧ 65≤seedDegree G) ∨ (17≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 4≤G.natDegree ∧ 1≤seedDegree G) := by omega
-  rcases pick with p|p|p|p
+  change 69144 < seedDegree G*148+18990*G.natDegree ∨ 309325 < seedDegree G*673+18990*jetDegree G at big
+  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 150≤seedDegree G) ∨ (12≤jetDegree G ∧ 1≤G.natDegree ∧ 93≤seedDegree G) ∨ (14≤jetDegree G ∧ 1≤G.natDegree ∧ 37≤seedDegree G) ∨ (16≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (3≤jetDegree G ∧ 3≤G.natDegree ∧ 83≤seedDegree G) ∨ (4≤jetDegree G ∧ 4≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  rcases pick with p|p|p|p|p|p
   · exact answer (by decide) (by decide) rankCert0 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) rankCert1 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) rankCert2 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) rankCert3 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) rankCert4 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) rankCert5 rankGood (by decide) (by decide) (by decide) rankWide (by decide) lo hi Crt word ir us p
 
-abbrev dualBank : P1_7.Bank := ⟨⟨311,432,96,5490⟩,932596154368,992667716⟩
-theorem dualGood : P3_7_1.BankOK dualBank := bank_ok_fast 311 432 96 5490 932596154368 992667716 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem dualWide : WidthGuard dualBank 179555 2401 2 := by unfold WidthGuard; decide +kernel
-private theorem dualCert0 : Cover (Oct86.Check (ask dualBank 2 1 1 123) 3882 3882) 2575 2401 [2460, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert1 : Cover (Oct86.Check (ask dualBank 2 9 1 73) 3882 3882) 2575 2401 [2485, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert2 : Cover (Oct86.Check (ask dualBank 2 13 1 1) 3882 3882) 2575 2401 [2487, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert3 : Cover (Oct86.Check (ask dualBank 2 11 2 1) 3882 3882) 2575 2401 [2450, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert4 : Cover (Oct86.Check (ask dualBank 2 3 3 31) 3882 3882) 2575 2401 [2465, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert5 : Cover (Oct86.Check (ask dualBank 2 8 3 1) 3882 3882) 2575 2401 [2549, 2575] := Oct86.cover (by decide +kernel)
-private theorem dualCert6 : Cover (Oct86.Check (ask dualBank 2 4 4 1) 3882 3882) 2575 2401 [2575] := Oct86.cover (by decide +kernel)
+abbrev dualBank : P1_7.Bank := ⟨⟨354,492,109,7450⟩,1370293534720,1662239691⟩
+theorem dualGood : P3_7_1.BankOK dualBank := bank_ok_fast 354 492 109 7450 1370293534720 1662239691 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem dualWide : WidthGuard dualBank 179516 2415 0 := by unfold WidthGuard; decide +kernel
+private theorem dualCert0 : Cover (Oct86.Check (ask dualBank 0 1 1 110) 1685 5960) 2659 2415 [2638, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert1 : Cover (Oct86.Check (ask dualBank 0 7 1 82) 5268 5268) 2659 2415 [2597, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert2 : Cover (Oct86.Check (ask dualBank 0 8 1 54) 5268 5268) 2659 2415 [2489, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert3 : Cover (Oct86.Check (ask dualBank 0 9 1 26) 5268 5268) 2659 2415 [2437, 2552, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert4 : Cover (Oct86.Check (ask dualBank 0 10 1 1) 5268 5268) 2659 2415 [2438, 2558, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert5 : Cover (Oct86.Check (ask dualBank 0 2 2 66) 5268 5268) 2659 2415 [2438, 2558, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert6 : Cover (Oct86.Check (ask dualBank 0 8 2 1) 5268 5268) 2659 2415 [2476, 2659] := Oct86.cover (by decide +kernel)
+private theorem dualCert7 : Cover (Oct86.Check (ask dualBank 0 3 3 1) 5268 5268) 2659 2415 [2659] := Oct86.cover (by decide +kernel)
 
-theorem dualSupply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+theorem dualSupply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
-    (big:2700 < pairCap (ownShape G) base88 0 ∨ 46000 < pairCap (ownShape G) base88 1 ∨ 215000 < pairCap (ownShape G) base88 2) : Supply dualBank 2 Crt word G := by
+    (big:2116 < pairCap (ownShape G) base88 0 ∨ 47600 < pairCap (ownShape G) base88 1 ∨ 187735 < pairCap (ownShape G) base88 2) : Supply dualBank 0 Crt word G := by
   have bound : G.natDegree ≤ jetDegree G := by
     have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
       rw [coeff_natDegree, coeff_natDegree]
@@ -158,9 +163,9 @@ theorem dualSupply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
     obtain ⟨j,i,u⟩:=us
     have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
-  change 2700 < jetDegree G*151+687*G.natDegree-G.natDegree*151 ∨ 46000 < seedDegree G*151+13776*G.natDegree ∨ 215000 < seedDegree G*687+13776*jetDegree G at big
-  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 123≤seedDegree G) ∨ (9≤jetDegree G ∧ 1≤G.natDegree ∧ 73≤seedDegree G) ∨ (13≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (11≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (3≤jetDegree G ∧ 3≤G.natDegree ∧ 31≤seedDegree G) ∨ (8≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 4≤G.natDegree ∧ 1≤seedDegree G) := by omega
-  rcases pick with p|p|p|p|p|p|p
+  change 2116 < jetDegree G*148+673*G.natDegree-G.natDegree*148 ∨ 47600 < seedDegree G*148+18990*G.natDegree ∨ 187735 < seedDegree G*673+18990*jetDegree G at big
+  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 110≤seedDegree G) ∨ (7≤jetDegree G ∧ 1≤G.natDegree ∧ 82≤seedDegree G) ∨ (8≤jetDegree G ∧ 1≤G.natDegree ∧ 54≤seedDegree G) ∨ (9≤jetDegree G ∧ 1≤G.natDegree ∧ 26≤seedDegree G) ∨ (10≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (2≤jetDegree G ∧ 2≤G.natDegree ∧ 66≤seedDegree G) ∨ (8≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (3≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  rcases pick with p|p|p|p|p|p|p|p
   · exact answer (by decide) (by decide) dualCert0 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) dualCert1 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) dualCert2 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
@@ -168,18 +173,19 @@ theorem dualSupply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
   · exact answer (by decide) (by decide) dualCert4 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) dualCert5 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) dualCert6 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) dualCert7 dualGood (by decide) (by decide) (by decide) dualWide (by decide) lo hi Crt word ir us p
 
-abbrev s22Bank : P1_7.Bank := ⟨⟨947,1314,292,49000⟩,26044582592512,83880137147⟩
-theorem s22Good : P3_7_1.BankOK s22Bank := bank_ok_fast 947 1314 292 49000 26044582592512 83880137147 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem s22Wide : WidthGuard s22Bank 179555 2401 38 := by unfold WidthGuard; decide +kernel
-private theorem s22Cert0 : Cover (Oct86.Check (ask s22Bank 38 13 1 1) 34648 34648) 2575 2401 [2575] := Oct86.cover (by decide +kernel)
-private theorem s22Cert1 : Cover (Oct86.Check (ask s22Bank 38 9 2 1) 34648 34648) 2575 2401 [2413, 2451, 2575] := Oct86.cover (by decide +kernel)
-private theorem s22Cert2 : Cover (Oct86.Check (ask s22Bank 38 4 3 1) 34648 34648) 2575 2401 [2500, 2575] := Oct86.cover (by decide +kernel)
+abbrev d3Bank : P1_7.Bank := ⟨⟨354,492,109,7450⟩,1370293534720,1662239691⟩
+theorem d3Good : P3_7_1.BankOK d3Bank := bank_ok_fast 354 492 109 7450 1370293534720 1662239691 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem d3Wide : WidthGuard d3Bank 179516 2415 3 := by unfold WidthGuard; decide +kernel
+private theorem d3Cert0 : Cover (Oct86.Check (ask d3Bank 3 1 1 155) 5268 5268) 2659 2415 [2590, 2659] := Oct86.cover (by decide +kernel)
+private theorem d3Cert1 : Cover (Oct86.Check (ask d3Bank 3 13 1 1) 5268 5268) 2659 2415 [2545, 2659] := Oct86.cover (by decide +kernel)
+private theorem d3Cert2 : Cover (Oct86.Check (ask d3Bank 3 4 3 1) 5268 5268) 2659 2415 [2420, 2450, 2599, 2659] := Oct86.cover (by decide +kernel)
 
-theorem s22Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+theorem d3Supply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
-    (big:81*216 < jetDegree G*1114+G.natDegree*3955) : Supply s22Bank 38 Crt word G := by
+    (big:2116 < pairCap (ownShape G) dualBank.shape 0 ∨ 47600 < pairCap (ownShape G) dualBank.shape 1 ∨ 187735 < pairCap (ownShape G) dualBank.shape 2) : Supply d3Bank 3 Crt word G := by
   have bound : G.natDegree ≤ jetDegree G := by
     have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
       rw [coeff_natDegree, coeff_natDegree]
@@ -190,24 +196,86 @@ theorem s22Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
     obtain ⟨j,i,u⟩:=us
     have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
-  change 81*216 < jetDegree G*1114+G.natDegree*3955 at big
-  have pick : (13≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (9≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  change 2116 < jetDegree G*109+492*G.natDegree-G.natDegree*109 ∨ 47600 < seedDegree G*109+7450*G.natDegree ∨ 187735 < seedDegree G*492+7450*jetDegree G at big
+  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 155≤seedDegree G) ∨ (13≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  rcases pick with p|p|p
+  · exact answer (by decide) (by decide) d3Cert0 d3Good (by decide) (by decide) (by decide) d3Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d3Cert1 d3Good (by decide) (by decide) (by decide) d3Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d3Cert2 d3Good (by decide) (by decide) (by decide) d3Wide (by decide) lo hi Crt word ir us p
+
+abbrev d16Bank : P1_7.Bank := ⟨⟨354,492,109,7450⟩,1370293534720,1662239691⟩
+theorem d16Good : P3_7_1.BankOK d16Bank := bank_ok_fast 354 492 109 7450 1370293534720 1662239691 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem d16Wide : WidthGuard d16Bank 179516 2415 16 := by unfold WidthGuard; decide +kernel
+private theorem d16Cert0 : Cover (Oct86.Check (ask d16Bank 16 1 1 649) 5268 5268) 2659 2415 [2417, 2432, 2507, 2659] := Oct86.cover (by decide +kernel)
+private theorem d16Cert1 : Cover (Oct86.Check (ask d16Bank 16 54 1 1) 5268 5268) 2659 2415 [2419, 2444, 2568, 2659] := Oct86.cover (by decide +kernel)
+private theorem d16Cert2 : Cover (Oct86.Check (ask d16Bank 16 47 8 1) 5268 5268) 2659 2415 [2434, 2534, 2659] := Oct86.cover (by decide +kernel)
+private theorem d16Cert3 : Cover (Oct86.Check (ask d16Bank 16 43 10 1) 5268 5268) 2659 2415 [2442, 2582, 2659] := Oct86.cover (by decide +kernel)
+private theorem d16Cert4 : Cover (Oct86.Check (ask d16Bank 16 36 11 1) 5268 5268) 2659 2415 [2434, 2534, 2659] := Oct86.cover (by decide +kernel)
+private theorem d16Cert5 : Cover (Oct86.Check (ask d16Bank 16 14 13 1) 5268 5268) 2659 2415 [2418, 2437, 2532, 2659] := Oct86.cover (by decide +kernel)
+
+theorem d16Supply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
+    {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
+    {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
+    (big:8464 < pairCap (ownShape G) dualBank.shape 0 ∨ 190400 < pairCap (ownShape G) dualBank.shape 1 ∨ 750940 < pairCap (ownShape G) dualBank.shape 2) : Supply d16Bank 16 Crt word G := by
+  have bound : G.natDegree ≤ jetDegree G := by
+    have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
+      rw [coeff_natDegree, coeff_natDegree]
+      exact leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr ir.ne_zero)
+    have v := (K1_14_2_2_2_1.jetDegree_le G _).1 le_rfl _ _ coef
+    omega
+  have seed : 1 ≤ seedDegree G := by
+    obtain ⟨j,i,u⟩:=us
+    have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
+    omega
+  change 8464 < jetDegree G*109+492*G.natDegree-G.natDegree*109 ∨ 190400 < seedDegree G*109+7450*G.natDegree ∨ 750940 < seedDegree G*492+7450*jetDegree G at big
+  have pick : (1≤jetDegree G ∧ 1≤G.natDegree ∧ 649≤seedDegree G) ∨ (54≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (47≤jetDegree G ∧ 8≤G.natDegree ∧ 1≤seedDegree G) ∨ (43≤jetDegree G ∧ 10≤G.natDegree ∧ 1≤seedDegree G) ∨ (36≤jetDegree G ∧ 11≤G.natDegree ∧ 1≤seedDegree G) ∨ (14≤jetDegree G ∧ 13≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  rcases pick with p|p|p|p|p|p
+  · exact answer (by decide) (by decide) d16Cert0 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d16Cert1 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d16Cert2 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d16Cert3 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d16Cert4 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+  · exact answer (by decide) (by decide) d16Cert5 d16Good (by decide) (by decide) (by decide) d16Wide (by decide) lo hi Crt word ir us p
+
+abbrev s22Bank : P1_7.Bank := ⟨⟨955,1326,296,82678⟩,26814234230784,87286461467⟩
+theorem s22Good : P3_7_1.BankOK s22Bank := bank_ok_fast 955 1326 296 82678 26814234230784 87286461467 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem s22Wide : WidthGuard s22Bank 179516 2415 33 := by unfold WidthGuard; decide +kernel
+private theorem s22Cert0 : Cover (Oct86.Check (ask s22Bank 33 12 1 1) 58462 58462) 2659 2415 [2659] := Oct86.cover (by decide +kernel)
+private theorem s22Cert1 : Cover (Oct86.Check (ask s22Bank 33 8 2 1) 58462 58462) 2659 2415 [2460, 2648, 2659] := Oct86.cover (by decide +kernel)
+private theorem s22Cert2 : Cover (Oct86.Check (ask s22Bank 33 4 3 1) 58462 58462) 2659 2415 [2648, 2659] := Oct86.cover (by decide +kernel)
+
+theorem s22Supply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
+    {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
+    {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
+    (big:81*263 < jetDegree G*1460+G.natDegree*5183) : Supply s22Bank 33 Crt word G := by
+  have bound : G.natDegree ≤ jetDegree G := by
+    have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
+      rw [coeff_natDegree, coeff_natDegree]
+      exact leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr ir.ne_zero)
+    have v := (K1_14_2_2_2_1.jetDegree_le G _).1 le_rfl _ _ coef
+    omega
+  have seed : 1 ≤ seedDegree G := by
+    obtain ⟨j,i,u⟩:=us
+    have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
+    omega
+  change 81*263 < jetDegree G*1460+G.natDegree*5183 at big
+  have pick : (12≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (8≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
   rcases pick with p|p|p
   · exact answer (by decide) (by decide) s22Cert0 s22Good (by decide) (by decide) (by decide) s22Wide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) s22Cert1 s22Good (by decide) (by decide) (by decide) s22Wide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) s22Cert2 s22Good (by decide) (by decide) (by decide) s22Wide (by decide) lo hi Crt word ir us p
 
-abbrev s23Bank : P1_7.Bank := ⟨⟨1206,1674,372,165000⟩,53749018787840,220652458042⟩
-theorem s23Good : P3_7_1.BankOK s23Bank := bank_ok_fast 1206 1674 372 165000 53749018787840 220652458042 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem s23Wide : WidthGuard s23Bank 179555 2401 58 := by unfold WidthGuard; decide +kernel
-private theorem s23Cert0 : Cover (Oct86.Check (ask s23Bank 58 13 1 1) 116673 116673) 2575 2401 [2575] := Oct86.cover (by decide +kernel)
-private theorem s23Cert1 : Cover (Oct86.Check (ask s23Bank 58 9 2 1) 116673 116673) 2575 2401 [2410, 2436, 2533, 2575] := Oct86.cover (by decide +kernel)
-private theorem s23Cert2 : Cover (Oct86.Check (ask s23Bank 58 4 3 1) 116673 116673) 2575 2401 [2496, 2575] := Oct86.cover (by decide +kernel)
+abbrev s23Bank : P1_7.Bank := ⟨⟨1679,2333,516,232576⟩,144475494023168,828212903470⟩
+theorem s23Good : P3_7_1.BankOK s23Bank := bank_ok_fast 1679 2333 516 232576 144475494023168 828212903470 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem s23Wide : WidthGuard s23Bank 179516 2415 69 := by unfold WidthGuard; decide +kernel
+private theorem s23Cert0 : Cover (Oct86.Check (ask s23Bank 69 11 1 1) 164456 164456) 2659 2415 [2536, 2659] := Oct86.cover (by decide +kernel)
+private theorem s23Cert1 : Cover (Oct86.Check (ask s23Bank 69 8 2 1) 164456 164456) 2659 2415 [2455, 2614, 2659] := Oct86.cover (by decide +kernel)
+private theorem s23Cert2 : Cover (Oct86.Check (ask s23Bank 69 4 3 1) 164456 164456) 2659 2415 [2637, 2659] := Oct86.cover (by decide +kernel)
 
-theorem s23Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+theorem s23Supply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
-    (big:81*215 < jetDegree G*1114+G.natDegree*3955) : Supply s23Bank 58 Crt word G := by
+    (big:81*255 < jetDegree G*1460+G.natDegree*5183) : Supply s23Bank 69 Crt word G := by
   have bound : G.natDegree ≤ jetDegree G := by
     have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
       rw [coeff_natDegree, coeff_natDegree]
@@ -218,24 +286,24 @@ theorem s23Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
     obtain ⟨j,i,u⟩:=us
     have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
-  change 81*215 < jetDegree G*1114+G.natDegree*3955 at big
-  have pick : (13≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (9≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  change 81*255 < jetDegree G*1460+G.natDegree*5183 at big
+  have pick : (11≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (8≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
   rcases pick with p|p|p
   · exact answer (by decide) (by decide) s23Cert0 s23Good (by decide) (by decide) (by decide) s23Wide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) s23Cert1 s23Good (by decide) (by decide) (by decide) s23Wide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) s23Cert2 s23Good (by decide) (by decide) (by decide) s23Wide (by decide) lo hi Crt word ir us p
 
-abbrev s24Bank : P1_7.Bank := ⟨⟨1025,1422,316,83000⟩,33008260481024,114991959754⟩
-theorem s24Good : P3_7_1.BankOK s24Bank := bank_ok_fast 1025 1422 316 83000 33008260481024 114991959754 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
-theorem s24Wide : WidthGuard s24Bank 179555 2401 42 := by unfold WidthGuard; decide +kernel
-private theorem s24Cert0 : Cover (Oct86.Check (ask s24Bank 42 11 1 1) 58690 58690) 2575 2401 [2493, 2575] := Oct86.cover (by decide +kernel)
-private theorem s24Cert1 : Cover (Oct86.Check (ask s24Bank 42 8 2 1) 58690 58690) 2575 2401 [2411, 2442, 2559, 2575] := Oct86.cover (by decide +kernel)
-private theorem s24Cert2 : Cover (Oct86.Check (ask s24Bank 42 4 3 1) 58690 58690) 2575 2401 [2575] := Oct86.cover (by decide +kernel)
+abbrev s24Bank : P1_7.Bank := ⟨⟨1691,2348,524,195746⟩,148519583744000,855644115486⟩
+theorem s24Good : P3_7_1.BankOK s24Bank := bank_ok_fast 1691 2348 524 195746 148519583744000 855644115486 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+theorem s24Wide : WidthGuard s24Bank 179516 2415 63 := by unfold WidthGuard; decide +kernel
+private theorem s24Cert0 : Cover (Oct86.Check (ask s24Bank 63 10 1 1) 138413 138413) 2659 2415 [2510, 2659] := Oct86.cover (by decide +kernel)
+private theorem s24Cert1 : Cover (Oct86.Check (ask s24Bank 63 7 2 1) 138413 138413) 2659 2415 [2456, 2619, 2659] := Oct86.cover (by decide +kernel)
+private theorem s24Cert2 : Cover (Oct86.Check (ask s24Bank 63 3 3 1) 138413 138413) 2659 2415 [2659] := Oct86.cover (by decide +kernel)
 
-theorem s24Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
+theorem s24Supply {h:ℕ} (lo:2415≤h) (hi:h≤2659)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
     {G:Jet} (ir:Irreducible G) (us:UsesSeed G) (sl:0<G.natDegree)
-    (big:81*200 < jetDegree G*1114+G.natDegree*3955) : Supply s24Bank 42 Crt word G := by
+    (big:81*237 < jetDegree G*1460+G.natDegree*5183) : Supply s24Bank 63 Crt word G := by
   have bound : G.natDegree ≤ jetDegree G := by
     have coef : (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0 := by
       rw [coeff_natDegree, coeff_natDegree]
@@ -246,8 +314,8 @@ theorem s24Supply {h:ℕ} (lo:2401≤h) (hi:h≤2575)
     obtain ⟨j,i,u⟩:=us
     have v := (K1_14_2_2_2_1.seedDegree_le G _).1 le_rfl j i
     omega
-  change 81*200 < jetDegree G*1114+G.natDegree*3955 at big
-  have pick : (11≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (8≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (4≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
+  change 81*237 < jetDegree G*1460+G.natDegree*5183 at big
+  have pick : (10≤jetDegree G ∧ 1≤G.natDegree ∧ 1≤seedDegree G) ∨ (7≤jetDegree G ∧ 2≤G.natDegree ∧ 1≤seedDegree G) ∨ (3≤jetDegree G ∧ 3≤G.natDegree ∧ 1≤seedDegree G) := by omega
   rcases pick with p|p|p
   · exact answer (by decide) (by decide) s24Cert0 s24Good (by decide) (by decide) (by decide) s24Wide (by decide) lo hi Crt word ir us p
   · exact answer (by decide) (by decide) s24Cert1 s24Good (by decide) (by decide) (by decide) s24Wide (by decide) lo hi Crt word ir us p

@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.LowGlue
 import ProximityPrize.SubmissionLower.Proof07Prefix
-import ProximityPrize.SubmissionLower.Proof08Core
+import ProximityPrize.SubmissionLower.Exact91
 
 /-!
 Restrict all early subproducts, including the product used as the head.
@@ -20,20 +20,21 @@ open scoped Classical BigOperators
 
 /-- Low cap on the total for each attainable positive index. -/
 def lastB:ℕ → ℕ
-  | 3 => 41
-  | 4 => 39
-  | 5 => 37
-  | 6 => 35
-  | 7 => 33
-  | 8 => 30
-  | 9 => 26
-  | 10 => 21
-  | 11 => 15
-  | 12 => 8
+  | 3 => 47
+  | 4 => 45
+  | 5 => 43
+  | 6 => 41
+  | 7 => 39
+  | 8 => 36
+  | 9 => 33
+  | 10 => 30
+  | 11 => 25
+  | 12 => 20
+  | 13 => 13
   | _ => 0
 
 def State (b j:ℕ):Prop:=
-  (b = 0 ∧ j = 0) ∨ (3 ≤ j ∧ j ≤ 12 ∧ j ≤ 3*b ∧ b ≤ lastB j)
+  (b = 0 ∧ j = 0) ∨ (3 ≤ j ∧ j ≤ 13 ∧ j ≤ 3*b ∧ b ≤ lastB j)
 
 variable {w:Word} {H:Head w} {b j:ℕ}
 
@@ -54,60 +55,51 @@ theorem sum_eq (d:ℕ → ℕ) (n:ℕ) :
     rfl
 
 theorem source (w:Word):Proof08.Source (Part21.U w):=
-  ⟨⟨Part21.layers,source_mass w⟩,Part21.dim_le w,fun i _ h => bank_box i h⟩
+  ⟨⟨Part21.layers,le_trans (by decide : Part28.mass ≤ Part41.sourceMass) (source_mass w)⟩,Part21.dim_le w,fun i _ h => bank_box i h⟩
 
 
-def Needed (b j:ℕ):Prop:=
-  ∃ n,mass ≤ (Proof08.floor85 j-1)*supportSize + prefixMass (earlyLayer b j) n
+theorem fits95 (w:Word) (i:ℕ) (W:Jets) (h:W∈Part21.U w i) :
+    W.support ⊆ Koala6978.Jet4.Row4Bank24000.jetColumns24000 :=
+  Part21.support_spanAt (w:=w) (t:=Part21.limit i) h
 
-private theorem reject {a i e p q r:ℕ} (hne:Needed b j) (he:Proof08.floor85 j=e)
-    (hb:a ≤ b) (hj:i ≤ j) (h:RowCheck a i e p q r)
-    (h₁: ∀ u ≤ p,13920-u*i ≤ 32160-u*a)
-    (h₂: ∀ u,p < u → u ≤ q → 32160-u*a ≤ 13920-u*i):False:=by
-  obtain ⟨n,hn⟩:=hne
-  rw [he] at hn
-  exact (certify h h₁ h₂ (early_caps hb hj) n).not_ge hn
-
-theorem allowed (h:Needed b j) (hj:3 ≤ j) (hi:j ≤ 3*b):State b j:=by
-  have hj' : j ≤ 12:=by
+theorem allowed {f:Jets} (hn:f≠0) (ht:1≤(shape4 f).t)
+    (h:Proof08.ByDelay (Part21.U w) f (Proof08.floor85 (shape4 f).j - 1))
+    (hj:3 ≤ (shape4 f).j) (hi:(shape4 f).j ≤ 3*(shape4 f).b):
+    State (shape4 f).b (shape4 f).j:=by
+  generalize hb : (shape4 f).b=b at *
+  generalize ha : (shape4 f).j=j at *
+  have hj' : j ≤ 13:=by
     by_contra! bad
     have e:Proof08.floor85 j=15:=by unfold Proof08.floor85; split <;> omega
-    exact reject (p:=1070) (q:=1070) (r:=1070) h e (by omega:5 ≤ b) (by omega:13 ≤ j)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
+    rw [e] at h
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_5_14
   refine Or.inr ⟨hj,hj',hi,?_⟩
   by_contra! bad
   interval_cases j
-  · have hb:42 ≤ b:=bad
-    exact reject (p:=467) (q:=538) (r:=765) (e:=14) h rfl hb (le_refl 3)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:40 ≤ b:=bad
-    exact reject (p:=506) (q:=579) (r:=804) (e:=14) h rfl hb (le_refl 4)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:38 ≤ b:=bad
-    exact reject (p:=552) (q:=626) (r:=846) (e:=14) h rfl hb (le_refl 5)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:36 ≤ b:=bad
-    exact reject (p:=608) (q:=681) (r:=893) (e:=14) h rfl hb (le_refl 6)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:34 ≤ b:=bad
-    exact reject (p:=675) (q:=747) (r:=945) (e:=14) h rfl hb (le_refl 7)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:31 ≤ b:=bad
-    exact reject (p:=793) (q:=861) (r:=1037) (e:=14) h rfl hb (le_refl 8)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:27 ≤ b:=bad
-    exact reject (p:=1013) (q:=1067) (r:=1191) (e:=14) h rfl hb (le_refl 9)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:22 ≤ b:=bad
-    exact reject (p:=1392) (q:=1392) (r:=1392) (e:=14) h rfl hb (le_refl 10)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:16 ≤ b:=bad
-    exact reject (p:=1265) (q:=1265) (r:=1265) (e:=14) h rfl hb (le_refl 11)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-  · have hb:9 ≤ b:=bad
-    exact reject (p:=1160) (q:=1160) (r:=1160) (e:=15) h rfl hb (le_refl 12)
-      (by unfold RowCheck; decide) (by intros; omega) (by intros; omega)
-/-- A subproduct of total index below twelve cannot contain a factor
+  · change 47 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_48_3
+  · change 45 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_46_4
+  · change 43 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_44_5
+  · change 41 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_42_6
+  · change 39 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_40_7
+  · change 36 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_37_8
+  · change 33 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_34_9
+  · change 30 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_31_10
+  · change 25 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_26_11
+  · change 20 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_21_12
+  · change 13 < b at bad
+    exact Proof08.clear95 (source w) hn h (fits95 w) (by omega) (by omega) ht _ Proof08.ex95_14_13
+
+/-- A subproduct of total index below nine cannot contain a factor
 of index twelve. This saves one layer on every factor at once. -/
 theorem subproduct (h:H.state b j):State b j:=by
   obtain ⟨_,S,hS,rfl,rfl⟩:=h
@@ -131,14 +123,113 @@ theorem subproduct (h:H.state b j):State b j:=by
     have hj:(shape4 g).j ≤ (shape4 G).j:=by
       rw [hshape.2.1]
       exact single_le_sum (f:=fun a => (shape4 a).j) (fun _ _=>Nat.zero_le _) hg
+    have jump : (shape4 g).j=(shape4 G).j ∨ (shape4 g).j+3≤(shape4 G).j:=by
+      rw [hshape.2.1,←sum_erase_add _ _ hg]
+      rcases (S.erase g).eq_empty_or_nonempty with hempty|⟨a,ha⟩
+      · simp [hempty]
+      have ht:=(H.top a (hS (mem_of_mem_erase ha))).1
+      obtain ⟨hb,hj⟩:=Proof07.index_range a
+      have hh:=(single_le_sum (f:=fun a => (shape4 a).j) (fun _ _=>Nat.zero_le _) ha)
+      right
+      rw [Nat.add_comm (shape4 g).j]
+      exact Nat.add_le_add_right ((show 3≤(shape4 a).j by omega).trans hh) _
     refine (pow_dvd_pow g ?_).trans (H.selected g (hS hg) k W hW)
+    have := gate91_le (shape4 g)
     unfold Proof08.floor85
-    split_ifs <;> omega
+    split_ifs at this ⊢ <;> omega
   rw [← hshape.1,← hshape.2.1]
   obtain ⟨hi,hj⟩:=Proof07.index_range G
-  refine allowed ?_ (by omega) (by omega)
-  exact Proof08.individual_test (source w) (show G ≠ 0 from prod_ne_zero_iff.mpr hn)
-    ht (d:=Proof08.floor85 (shape4 G).j-1) (fun k _ h => hearly.span k h)
+  have hh:Proof08.ByDelay (Part21.U w) G (Proof08.floor85 (shape4 G).j-1):=
+    fun k _ h => hearly.span k h
+  have hnG:G≠0:=prod_ne_zero_iff.mpr hn
+  exact allowed hnG ht hh (by omega) (by omega)
+
+/-- A single factor has stricter admissibility than a compound head. -/
+def Solo (b j : ℕ) : Prop :=
+  State b j ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤22) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10)
+
+theorem solo_factor {w:Word} {H:Head w} {g:Jets} (hg:g∈H.factors) :
+    Solo (shape4 g).b (shape4 g).j:=by
+  have st:State (shape4 g).b (shape4 g).j:=by
+    apply subproduct (H:=H)
+    have h: ({g}:Finset Jets) ⊆ H.factors:=Finset.singleton_subset_iff.mpr hg
+    refine ⟨?_,{g},h,by simp,by simp⟩
+    simpa only [Finset.sum_singleton] using H.feasible {g} h
+  have hn:=(H.irr g hg).ne_zero
+  have ht:=(H.top g hg).1
+  have sel:DelayLE w g (gate91 (shape4 g)):=H.selected g hg
+  have hd:Proof08.ByDelay (Part21.U w) g (gate91 (shape4 g)):=fun i _ h => sel.span i h
+  refine ⟨st,?_,?_,?_,?_,?_⟩
+  · intro hj
+    by_contra! h
+    have hh:(shape4 g).b≤33:=by
+      rcases st with he|⟨_,_,_,hz⟩
+      · omega
+      rw [hj] at hz
+      exact hz
+    interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_32_9
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_33_9
+  · intro hj
+    by_contra! h
+    have hh:(shape4 g).b≤30:=by
+      rcases st with he|⟨_,_,_,hz⟩
+      · omega
+      rw [hj] at hz
+      exact hz
+    interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_28_10
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_29_10
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_30_10
+  · intro hj
+    by_contra! h
+    have hh:(shape4 g).b≤25:=by
+      rcases st with he|⟨_,_,_,hz⟩
+      · omega
+      rw [hj] at hz
+      exact hz
+    interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_23_11
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_24_11
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_25_11
+  · intro hj
+    by_contra! h
+    have hh:(shape4 g).b≤20:=by
+      rcases st with he|⟨_,_,_,hz⟩
+      · omega
+      rw [hj] at hz
+      exact hz
+    interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_17_12
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_18_12
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_19_12
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_20_12
+  · intro hj
+    by_contra! h
+    have hh:(shape4 g).b≤13:=by
+      rcases st with he|⟨_,_,_,hz⟩
+      · omega
+      rw [hj] at hz
+      exact hz
+    interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_11_13
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_12_13
+    · simp [gate91,he,hj] at hd
+      exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_13_13
 
 theorem head_state (H:Head w):State (shape4 H.product).b (shape4 H.product).j:=by
   apply subproduct (H:=H)
@@ -147,9 +238,9 @@ theorem head_state (H:Head w):State (shape4 H.product).b (shape4 H.product).j:=b
   exact H.feasible _ le_rfl
 
 theorem head_weight (H:Head w) :
-    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 72:=by
+    (shape4 H.product).b + 5*(shape4 H.product).j ≤ 80:=by
   rw [H.shape.1,H.shape.2.1,mul_sum,← sum_add_distrib]
-  exact H.weight_le
+  exact H.weight_le.trans (by decide)
 
 theorem head_third (H:Head w) (hj:3 ≤ (shape4 H.product).j) :
     Part28.third (shape4 H.product).b (shape4 H.product).j ≤ (shape4 H.product).t:=by

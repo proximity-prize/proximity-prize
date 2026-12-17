@@ -32,16 +32,17 @@ variable {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {P:Ideal Five}
 
 theorem old_rank (P:Ideal Five) (hb:2 ≤ b) (hj:3 ≤ j) (n:ℕ) :
     sliceRank (P.comap up) (four.box GenericField (n • (![1,3]:Part23.Caps 2))) ≤
-      Part23.H (chartSlices GenericField hb hj) P (3*n):=by
+      Part23.H (Solve14.field91 F hb hj) P (3*n):=by
   let J:=P.comap up
   let U:=four.box GenericField (n • (![1,3]:Part23.Caps 2))
-  let V:= (chartSlices GenericField hb hj).space (3*n)
+  let V:= (Solve14.field91 F hb hj).space (3*n)
   let r:= (Ideal.Quotient.mkₐ GenericField P).comp
     (MvPolynomial.rename (Fin.castSucc:Fin 4 → Fin 5))
   let g:=Ideal.Quotient.liftₐ J r (fun x hx => Ideal.Quotient.eq_zero_iff_mem.mpr hx)
   have h (x:Join03.Jets) (hx:x ∈ U):up x ∈ V:=by
     have ht:MvPolynomial.weightedTotalDegree 1 x ≤ n * 1:=four.mem_box.mp hx 0
     have hi:MvPolynomial.weightedTotalDegree Fin.val x ≤ n * 3:=four.mem_box.mp hx 1
+    apply Solve14.liftUp91 F hb hj
     apply five.mem_box.mpr
     intro i
     simp only [Part23.Weights.degrees,Pi.smul_apply,nsmul_eq_mul]
@@ -68,14 +69,14 @@ theorem old_rank (P:Ideal Five) (hb:2 ≤ b) (hj:3 ≤ j) (n:ℕ) :
     have ez:up z ∈ P:=Ideal.Quotient.eq_zero_iff_mem.mp e
     exact Subtype.ext (Ideal.Quotient.eq_zero_iff_mem.mpr
       (show z ∈ J from ez))
-  letI:Module.Finite GenericField V:= (chartSlices GenericField hb hj).finite _
+  letI:Module.Finite GenericField V:= (Solve14.field91 F hb hj).finite _
   exact LinearMap.finrank_le_finrank_of_injective (f:=t) inj
 
-theorem degree_bound (hu:Upper (chartSlices GenericField hb hj) P d B)
+theorem degree_bound (hu:Upper (Solve14.field91 F hb hj) P d B)
     («over» :P.comap up ≤ «Z».comap Part26.extendJets)
     (hd:dimension «Z» = d) (small:d = 1 ∨ d = 2) :
-    (affineDegree «Z» :ℝ) ≤ 3^d * delta (chartSlices GenericField hb hj) P d:=by
-  let V:=chartSlices GenericField hb hj
+    (affineDegree «Z» :ℝ) ≤ 3^d * delta (Solve14.field91 F hb hj) P d:=by
+  let V:=Solve14.field91 F hb hj
   have hz: (0:ℝ) ≤ affineDegree «Z» :=by exact_mod_cast MvPolynomial.affineDegree_nonneg «Z»
   obtain ⟨c,hc⟩:=Solve13.shifted_degree hd small
   rw [mul_comm,← div_le_iff₀ (by positivity: (0:ℝ) < 3^d)]
@@ -86,7 +87,7 @@ theorem degree_bound (hu:Upper (chartSlices GenericField hb hj) P d B)
   have hmn:n ≤ 3*m:=by unfold m; omega
   have up' :affineHilbertFunction «Z» (m+c) ≤ Part23.H V P (n+(3*c+2)):=
     ((Solve13.rank_comparison (Nat.succ_pos 0) (le_refl 3) «over» (m+c)).trans
-      (old_rank P hb hj (m+c))).trans (Part23.H_mono V P (by unfold m; omega))
+      (old_rank (F:=F) P hb hj (m+c))).trans (Part23.H_mono V P (by unfold m; omega))
   have raw: (affineDegree «Z» :ℝ) * (m:ℝ)^d ≤
       (d.factorial:ℝ) * Part23.H V P (n+(3*c+2)):=by
     exact_mod_cast (hc m).trans (mul_le_mul_of_nonneg_left
@@ -101,16 +102,16 @@ theorem degree_bound (hu:Upper (chartSlices GenericField hb hj) P d B)
 def rate (d:ℕ):ℝ:= (if d = 1 then 2 else 267342) * 3^d
 
 theorem Model.count (h:Model F A) (hm:Messages6979 w L s)
-    (hu:Upper (chartSlices GenericField hb hj) P d B)
+    (hu:Upper (Solve14.field91 F hb hj) P d B)
     («over» :P.comap up ≤ shadow A) (hd:dimension A = d) (small:d = 1 ∨ d = 2)
     (marks: ∀ a ∈ L,markPoint s a ∈ MvPolynomial.zeroLocus Geom A) :
-    (L.card:ℝ) ≤ rate d * delta (chartSlices GenericField hb hj) P d:=by
+    (L.card:ℝ) ≤ rate d * delta (Solve14.field91 F hb hj) P d:=by
   have img:Solve13.Image F A d:= ⟨h.prime,h.ext,h.bir,hd,h.dim.trans hd,h.row,h.reg⟩
   have cost:=Solve13.image_cost hm img small marks
   unfold rate
   rw [mul_assoc]
   exact cost.trans (mul_le_mul_of_nonneg_left
-    (degree_bound («Z» :=freshImage A) hu «over» img.geo small) (by split <;> norm_num))
+    (degree_bound (F:=F) («Z» :=freshImage A) hu «over» img.geo small) (by split <;> norm_num))
 
 theorem point_contract (s:Messages) (a:K) :
     (point s a).comap up = Part26.nativeMark (extend (s a)):=by
@@ -130,13 +131,13 @@ theorem regular_sep {a:K} (ho:openCoord F ∉ point s a) :
   exact Ideal.mul_mem_left _ _ ((Solve14.lifted_mem _ _ _).mpr h)
 
 theorem stable_count (hm:Messages6979 w L s)
-    (hu:Upper (chartSlices GenericField hb hj) P d B)
+    (hu:Upper (Solve14.field91 F hb hj) P d B)
     (hp:P.IsPrime) (hg:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Solve14.Stable (Solve14.vector F) P) (hx:Solve14.testRow F 0 ∈ P)
-    (light:TrueWeightLE F 30114141) (minP:MinimalTail F P)
+    (light:TrueWeightLE F 33759987) (minP:MinimalTail F P)
     (hd:dimension P = d) (small:d = 1 ∨ d = 2)
     (inc: ∀ a ∈ L,P ≤ point s a) (reg: ∀ a ∈ L,openCoord F ∉ point s a) :
-    (L.card:ℝ) ≤ rate d * delta (chartSlices GenericField hb hj) P d:=by
+    (L.card:ℝ) ≤ rate d * delta (Solve14.field91 F hb hj) P d:=by
   obtain ⟨A,m,_,ctr,dim,all⟩:=stable_model hp hg ho st hx light minP
   refine m.count hm hu ctr.le (dim.symm.trans hd) small ?_
   intro a ha

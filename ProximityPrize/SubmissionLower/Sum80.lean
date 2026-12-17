@@ -1,8 +1,11 @@
+import ProximityPrize.SubmissionLower.RankBig92
+import ProximityPrize.SubmissionLower.DualBig92
 import ProximityPrize.SubmissionLower.Dual88
 import ProximityPrize.SubmissionLower.Rank88
 import ProximityPrize.SubmissionLower.Holds88
 import ProximityPrize.SubmissionLower.Point87
 import ProximityPrize.SubmissionLower.Price80
+import ProximityPrize.SubmissionLower.PolarBill90
 namespace Band78A1.Early80
 set_option autoImplicit true
 set_option Elab.async false
@@ -122,7 +125,7 @@ theorem credit_pay (L : Ledger) (I : Ideal Ambient) (n : ℕ) (hn : n < 25)
   exact sum_le_sum fun i h => by rw [if_pos (mem i h)]
 
 theorem rank_pay {I} (m : I ∈ Xr.ini.rankExit) {cap W : Vec} {z a h}
-    (ok : Tangent cap W z a h) (fit : dom (sectionDegree I) cap) (small : cap 2 + 2 < p)
+    (ok : Tangent (cut90 cap) W z a h) (polar : Valid90 prof cap W) (fit : dom (sectionDegree I) cap) (small : cap 2 + 2 < p)
     (hi : M.overhead.toNat ≤ Band.near.last) :
     (atParent R I).card ≤ dot W (sectionDegree I) := by
   have g := Xr.ini.rank_geom I m
@@ -131,18 +134,29 @@ theorem rank_pay {I} (m : I ∈ Xr.ini.rankExit) {cap W : Vec} {z a h}
     simpa [mass] using (Nat.add_le_add_right (fit 2) 2).trans_lt small
   have xy : sectionDegree I 1 ≤ sectionDegree I 2 := by
     simpa [mass] using _root_.Research6969.MixedSectionCredit.mass_le {I} (fun J h => (geo J h).1)
+  by_cases bound : sectionDegree I 1 ≤ cross90
+  case neg => exact large90 Xr m fit polar xy (Nat.lt_of_not_ge bound) hi
   have count := rank_one R.family hi {I} geo sm (atParent R I) (filter_subset ..)
     (fun _ h => ⟨I,mem_singleton_self _,(mem_filter.mp h).2⟩)
   simp only [exitFee,mass,sum_singleton] at count
-  apply le_trans (count.trans (tangent_pay ok (fit 1) (fit 2) xy))
+  apply le_trans (count.trans (tangent_pay ok (x:=sectionDegree I 1) (y:=sectionDegree I 2) (le_min (fit 1) bound) (fit 2) xy))
   have h0 : 0 < sectionDegree I 0 := g.1.seed_size.1
   have u0 := ok.1.trans (Nat.le_mul_of_pos_right (W 0) h0)
   simp only [dot,Fin.sum_univ_four]
   omega
 
 open Gate88
-def gateCap (pre : Bool) (cap : Vec) := if pre then least cap ptCap87 else ![cap 0, min (cap 1) 59238, min (cap 2) 264650, cap 3]
-def parCap (pre : Bool) (cap : Vec) := if pre then least cap dualCap else ![min (cap 0) 2700,min (cap 1) 46000,min (cap 2) 215000,cap 3]
+def nominal92 (prof : Profile) : Bool :=
+  Nat.ble (prof.movingShape 0).B 673 && Nat.ble (prof.movingShape 0).J 148 && Nat.ble (prof.movingShape 0).U 18990
+theorem nominal_ok92 {prof:Profile} (h:nominal92 prof=true) : BaseFit88 prof := by
+  simp only [nominal92,Bool.and_eq_true,Nat.ble_eq] at h
+  intro j
+  fin_cases j
+  · exact h.1.1
+  · exact h.1.2
+  · exact h.2
+def gateCap (prof:Profile) (pre : Bool) (cap : Vec) := if pre then least cap ptCap87 else if nominal92 prof then ![cap 0, min (cap 1) 69144, min (cap 2) 309325, cap 3] else ![cap 0, min (cap 1) 74034, min (cap 2) 317098, cap 3]
+def parCap (prof:Profile) (pre : Bool) (cap : Vec) := if pre then least cap dualCap else if nominal92 prof then ![min (cap 0) 2164,min (cap 1) 47600,min (cap 2) 187735,cap 3] else ![min (cap 0) 2312,min (cap 1) 52144,min (cap 2) 205328,cap 3]
 def bonus (L : Ledger) (pre : Bool) (W : Vec) := if pre then add W L.agg else W
 
 
@@ -197,15 +211,16 @@ theorem tier88_pay (ctx:Context M F D) {I : Ideal Ambient} {cap W:Vec} {a h b n 
   · exact stage89_pay Xr ctx act hi lost fit rate
 
 structure Permit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) : Prop where
-  base : BaseFit88 prof
+  base : BaseFitBig92 prof
   probe : pre = false → ∃ a h, Rated test88 cap W a h
   quick : pre = true → ∃ a h, Rated (freeShape 14) cap W a h
   fail : pre = true → ∃ a h, Rated (freeShape 19) (least cap miniCap) W a h
-  rank : ∃ z a h, Tangent (gateCap pre cap) W z a h
-  small : (gateCap pre cap) 2 + 2 < p
+  polar : Valid90 prof (gateCap prof pre cap) W
+  rank : ∃ z a h, Tangent (cut90 (gateCap prof pre cap)) W z a h
+  small : (gateCap prof pre cap) 2 + 2 < p
   rescue : dom L.rc (add (bonus L pre W) (L.cum 24))
   final_only : dom L.rc (add W (L.cum 24))
-  cuts : ∀ i < 25, ∃ a h b n, Tier88 prof i (least (parCap pre cap) (hist prof i))
+  cuts : ∀ i < 25, ∃ a h b n, Tier88 prof i (least (parCap prof pre cap) (hist prof i))
     (add (bonus L pre W) (L.cum i)) a h b n
 
 theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
@@ -231,16 +246,27 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
       rw [due,if_neg nf]
       obtain ⟨z,a,h,ok⟩ := valid.rank
       apply le_trans _ (Nat.le_add_right _ _)
-      apply rank_pay Xr rank ok _ valid.small ctx.hi
+      apply rank_pay Xr rank ok valid.polar _ valid.small ctx.hi
       cases pre
-      · obtain ⟨x,y⟩:=Gate88.rank_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
-          (Xr.live m).1 (Xr.live m).2 (Xr.ini.rank_geom I rank).2 (Xr.lift I m)
-        intro k
-        fin_cases k
-        · exact fit 0
-        · exact le_min (fit 1) x
-        · exact le_min (fit 2) y
-        · exact fit 3
+      · by_cases basis : nominal92 prof=true
+        · simp only [gateCap,basis,Bool.false_eq_true,if_false,if_true]
+          obtain ⟨x,y⟩:=Gate88.rank_bound ctx (nominal_ok92 basis) (fun c=>pay ⟨rfl,c⟩)
+            (Xr.live m).1 (Xr.live m).2 (Xr.ini.rank_geom I rank).2 (Xr.lift I m)
+          intro k
+          fin_cases k
+          · exact fit 0
+          · exact le_min (fit 1) x
+          · exact le_min (fit 2) y
+          · exact fit 3
+        · simp only [gateCap,basis,Bool.false_eq_true,if_false,if_true]
+          obtain ⟨x,y⟩:=GateBig92.rank_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
+            (Xr.live m).1 (Xr.live m).2 (Xr.ini.rank_geom I rank).2 (Xr.lift I m)
+          intro k
+          fin_cases k
+          · exact fit 0
+          · exact le_min (fit 1) x
+          · exact le_min (fit 2) y
+          · exact fit 3
       · exact lower fit (point_bound87 Xr (b rfl) (Xr.ini.rank_geom I rank).2)
     have d : pre = true → I ∈ dualBatch Xr := fun p =>
       mem_filter.mpr ⟨b p,(Xr.ini.parent_geom _ parent).2.1⟩
@@ -265,14 +291,25 @@ theorem permit_pay (ctx : Context M F D) {L : Ledger} {pre : Bool} {cap W : Vec}
       refine tier88_pay Xr ctx (Xr.ini.parent_geom _ parent).1 hi lost ?_ rate
       apply lower _ (fun k => (length_le_mass l k).trans (hist_bound Xr i hi k))
       cases pre
-      · obtain ⟨x,y,z⟩:=Gate88.dual_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
-          (Xr.live m).1 (Xr.live m).2 (Xr.ini.parent_geom _ parent).2.1 (Xr.lift I m)
-        intro k
-        fin_cases k
-        · exact le_min (fit 0) x
-        · exact le_min (fit 1) y
-        · exact le_min (fit 2) z
-        · exact fit 3
+      · by_cases basis : nominal92 prof=true
+        · simp only [parCap,basis,Bool.false_eq_true,if_false,if_true]
+          obtain ⟨x,y,z⟩:=Gate88.dual_bound ctx (nominal_ok92 basis) (fun c=>pay ⟨rfl,c⟩)
+            (Xr.live m).1 (Xr.live m).2 (Xr.ini.parent_geom _ parent).2.1 (Xr.lift I m)
+          intro k
+          fin_cases k
+          · exact le_min (fit 0) x
+          · exact le_min (fit 1) y
+          · exact le_min (fit 2) z
+          · exact fit 3
+        · simp only [parCap,basis,Bool.false_eq_true,if_false,if_true]
+          obtain ⟨x,y,z⟩:=GateBig92.dual_bound ctx valid.base (fun c=>pay ⟨rfl,c⟩)
+            (Xr.live m).1 (Xr.live m).2 (Xr.ini.parent_geom _ parent).2.1 (Xr.lift I m)
+          intro k
+          fin_cases k
+          · exact le_min (fit 0) x
+          · exact le_min (fit 1) y
+          · exact le_min (fit 2) z
+          · exact fit 3
       · exact lower fit (fun k => (length_le_mass (d rfl) k).trans (batch_bound Xr k))
   · push Not at test
     obtain ⟨yes,fail⟩ := test

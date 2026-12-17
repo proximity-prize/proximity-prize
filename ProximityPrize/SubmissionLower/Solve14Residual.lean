@@ -24,7 +24,7 @@ open P1 (K I)
 open K1_13 (Geom Row extend)
 open K1_13_6 (GenericField)
 open Koala6978.Jet4 (jetPoint5)
-open Proof04 (up chartSlices R₀)
+open Proof04 (up chartSlices Rmax91)
 open Part23 (five Slices Upper)
 variable {s:Scalar} {Δ Γ:Labels} {F:Row 4} {u:Three} {b j:ℕ} {w:I → K}
 
@@ -128,8 +128,8 @@ theorem Through.section_le {a:K} (h:Through s F u a) :
 theorem isolate {hb:2 ≤ b} {hj:3 ≤ j}
     (geo:Geometry F u hb hj) (inc: ∀ a ∈ Δ,Through s F u a)
     {L W:Submodule GenericField Five} (rest:Residual s Δ F L W)
-    {p q:ℕ} (hs:Tests (chartSlices GenericField hb hj) s Δ L p)
-    (hl:Tests (chartSlices GenericField hb hj) s Δ W q) :
+    {p q:ℕ} (hs:Tests (field91 F hb hj) s Δ L p)
+    (hl:Tests (field91 F hb hj) s Δ W q) :
     ∃ x ∈ L,∃ y ∈ W,∀ a ∈ Δ,
       (inter (lifted F) (derived F) (up (up u)) x y).IsMinimalPrime (point s a):=by
   let J:=sectionOf F u
@@ -172,24 +172,20 @@ theorem isolate {hb:2 ≤ b} {hj:3 ≤ j}
   norm_num at bad
 
 theorem one_chart (hb:2 ≤ b) (hj:3 ≤ j) :
-    (1:Five) ∈ (chartSlices GenericField hb hj).space 0:=by
-  apply five.mem_box.mpr
-  intro i
-  change MvPolynomial.weightedTotalDegree (five.wt i) 1 ≤ _
-  rw [← MvPolynomial.C_1,MvPolynomial.weightedTotalDegree_C]
-  exact Nat.zero_le _
+    (1:Five) ∈ (field91 F hb hj).space 0:=by
+  simpa only [MvPolynomial.C_1] using const91 F hb hj 1 0
 
 theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
     (hm:Part19.Messages6979 w Δ s)
     (geo:Geometry F u hb hj) (inc: ∀ a ∈ Δ,Through s F u a)
     {L W:Submodule GenericField Five} (rest:Residual s Δ F L W)
-    (hs:Tests (chartSlices GenericField hb hj) s Δ L 138730)
-    (hl:Tests (chartSlices GenericField hb hj) s Δ W 145105) :
-    (Δ.card:ℝ) ≤ R₀ b j * 138730 * 145105:=by
+    (hs:Tests (field91 F hb hj) s Δ L 138375)
+    (hl:Tests (field91 F hb hj) s Δ W 141836) :
+    (Δ.card:ℝ) ≤ Rmax91 b j * 138375 * 141836:=by
   obtain ⟨x,hx,y,hy,hmin⟩:=isolate geo inc rest hs hl
   have bound (m:ℕ) (ho: ∀ a ∈ Δ,up (up u) ∈ point s a ^ m):=
-    two_tests (m:=m) (one_chart hb hj) geo.lowerUpper
-      (by decide:0 < 138730) (by decide:0 < 145105) (hs.cost x hx) (hl.cost y hy)
+    two_tests (m:=m) (one_chart (F:=F) hb hj) geo.lowerUpper
+      (by decide:0 < 138375) (by decide:0 < 141836) (hs.cost x hx) (hl.cost y hy)
       (jets_inj hm) (fun a ha => (inc a ha).2.1) hmin ho
   have hh: ∀ a ∈ Δ,up (up u) ∈ point s a ^ contactOrder87:=by
     unfold Through at inc
@@ -198,7 +194,7 @@ theorem pay_residual {hb:2 ≤ b} {hj:3 ≤ j}
   generalize he: (contactOrder87:ℕ) = m at hh
   have h:=bound m hh
   rw [← he] at h
-  rcases contactOrder87_cases with h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
+  rcases contactOrder87_cases with h87 | h87 | h87 | h87 | h87 | h87 <;> rw [h87] at h <;> norm_num only [Nat.cast_ofNat] at h <;> linarith only [h]
 
 end
 end Koala6979.Solve14

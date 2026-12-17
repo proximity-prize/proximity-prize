@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Peel92
 import ProximityPrize.SubmissionLower.Band78A1_ClassIntro
 import ProximityPrize.SubmissionLower.Gather80
 namespace Band78A1.Early80
@@ -62,10 +63,25 @@ def Breaks (later : Fin 25 → Jet) (i : Fin 25) (g : Jet) : Prop :=
 def Through (later : Fin 25 → Jet) (D : Finset Jet) (i : Fin 25) (I : Ideal Ambient) : Prop :=
   ∃ f ∈ D, toJet f ∈ I ∧ Breaks later i f
 
+def tracedMass : List ClassCover → Fin 3 → ℕ
+  | [] => fun _=>0
+  | (_,d)::cs => fun j=>d j + tracedMass cs j
+
+theorem tracedMass_eq {t:Shape} {is:List (Fin 25)} {total} {cs} (hs:Split t is total cs) :
+    tracedMass cs = total := by
+  induction hs with
+  | nil d S g f => funext j; simp [tracedMass]
+  | cons i is tot d r S cs eq cap geom fit tail ih =>
+    funext j
+    rw [tracedMass,ih]
+    exact eq j
+
 def Traces (later : Fin 25 → Jet) (D : Finset Jet) :
     List (Fin 25) → List ClassCover → Prop
   | [], _ => True
-  | i :: is, (S,_) :: cs => (∀ I ∈ S, Through later D i I) ∧ Traces later D is cs
+  | i :: is, (S,d) :: cs => (∀ I ∈ S, Through later D i I) ∧
+      (∀ k, mass S k + Peel92.coupon (reserve i+1) d (tracedMass cs) k ≤ classMass (freeShape i) d k) ∧
+      Traces later D is cs
   | _::_, [] => False
 
 theorem trace_mono {later : Fin 25 → Jet} {D E : Finset Jet} (sub : D ⊆ E) :
@@ -79,7 +95,7 @@ theorem trace_mono {later : Fin 25 → Jet} {D E : Finset Jet} (sub : D ⊆ E) :
     | nil => exact False.elim hh
     | cons c cs =>
       rcases c with ⟨S,d⟩
-      refine ⟨?_,ih cs hh.2⟩
+      refine ⟨?_,hh.2.1,ih cs hh.2.2⟩
       intro I hi
       obtain ⟨f,h,a,b⟩ := hh.1 I hi
       exact ⟨f,sub h,a,b⟩
@@ -262,10 +278,21 @@ theorem intro_traced (prof : Profile)
       · exact Or.inr fun j => (min_le_left _ _).trans (h j)
     obtain ⟨cs, hSplit, trace, lift, hLaterCap, hLater⟩ :=
       ih (fun i h => incl i (List.mem_cons_of_mem _ h)) T _ (hD.mono hT) hTcap limit
-    obtain ⟨discard, hDiscardGeom, hDiscardCap, hTrace, hDiscard⟩ :=
-      trace_collect (fun I=>Through later D i I ∧ Lift88 prof I) (D \ T) (fun f k => factorTariff s k f)
+    obtain ⟨U, un, cut, bound⟩ := Peel92.strip (hD.mono hT) hrow hc (free_seed_small i) r
+      (fun f hf => (Finset.mem_filter.mp hf).2)
+    let u := P1_7_4_1.ownShape U
+    have ub : u.J≤u.B := own_J_le_B un
+    have ur : RowCaps U s := divisor_caps hrow hc ⟨(∏ f ∈ T, f^(r+1)), by rw [mul_comm];exact cut⟩
+    have clr : ∀j, P1_7_4.degreeVector u j+(r+1)*factorMass T j≤P1_7_4.degreeVector s j := by
+      intro j
+      fin_cases j
+      · exact bound 0
+      · exact bound 1
+      · exact bound 2
+    obtain ⟨discard, hDiscardGeom, billed, hTrace, hDiscard⟩ :=
+      trace_collect (fun I=>Through later D i I ∧ Lift88 prof I) (D \ T) (fun f k => factorTariff u k f)
         (fun f z R => jetAt f z R = 0 ∧
-          ∀ j a, a ≤ r → jetAt (seedHasse j a (later i)) z R = 0) (by
+          ∀ j a, a ≤ r → jetAt (seedHasse j a U) z R = 0) (by
         intro f hf
         obtain ⟨hfD, hfT⟩ := Finset.mem_sdiff.mp hf
         have hn : ¬ ∀ j a, a ≤ r → f ∣ seedHasse j a (later i) :=
@@ -273,19 +300,30 @@ theorem intro_traced (prof : Profile)
         push Not at hn
         obtain ⟨j, a, ha, hd⟩ := hn
         have hirr := (hD.factors f hfD).1
-        obtain ⟨S, hG, thru, hF, hC⟩ := traced_cover (irreducible_cut hirr hd)
-          (own_J_le_B hirr.ne_zero) gt.jb (own_caps f) (P1_7_4_1_2.proof s (later i) hc j a)
+        have hd' := hd
+        rw [cut] at hd'
+        obtain ⟨b,hb,hu⟩ := Peel92.cut hd'
+        obtain ⟨S, hG, thru, hF, hC⟩ := traced_cover (irreducible_cut hirr hu)
+          (own_J_le_B hirr.ne_zero) ub (own_caps f) (P1_7_4_1_2.proof u U (own_caps U) j b)
         let W := S.filter (fun I=>Through later D i I ∧ Lift88 prof I)
         refine ⟨W, fun I h => hG I (mem_filter.mp h).1, fun k =>
-          (mass_mono (filter_subset _ S) k).trans ((hF k).trans_eq (residual_tariff f s gt.jb k)), fun I hi => (mem_filter.mp hi).2, ?_⟩
+          (mass_mono (filter_subset _ S) k).trans ((hF k).trans_eq (residual_tariff f u ub k)), fun I hi => (mem_filter.mp hi).2, ?_⟩
         intro z R hr
-        obtain ⟨I,hI,hon⟩ := hC z R hr.1 (hr.2 j a ha)
+        obtain ⟨I,hI,hon⟩ := hC z R hr.1 (hr.2 j b (hb.trans ha))
         exact ⟨I,mem_filter.mpr ⟨hI,⟨f,hfD,(thru I hI).1,j,a,ha,hd⟩,
-          Or.inl ⟨_,_,irreducible_cut hirr hd,(thru I hI).1,(thru I hI).2,
-          divisor_caps pn pc (hD.factors f hfD).2.1,Or.inr ⟨i,incl i (List.mem_cons_self ..),P1_7_4_1_2.proof s (later i) hc j a⟩⟩⟩,hon⟩)
+          Or.inl ⟨_,_,irreducible_cut hirr hu,(thru I hI).1,(thru I hI).2,
+          divisor_caps pn pc (hD.factors f hfD).2.1,Or.inr ⟨i,incl i (List.mem_cons_self ..),P1_7_4_1_2.proof s U ur j b⟩⟩⟩,hon⟩)
+    have disc := hD.mono (show D \ T ⊆ D from Finset.sdiff_subset)
+    have tight (k:Fin 4) :
+        mass discard k + Peel92.coupon (r+1) (fun j=>factorMass (D \ T) j) (fun j=>factorMass T j) k ≤ classMass s (fun j=>factorMass (D \ T) j) k := by
+      exact (Nat.add_le_add_right ((billed k).trans (tariff_sum u k (D \ T)).le) _).trans
+        (Peel92.saved s u _ _ (r+1) gt.jb ub (Peel92.ordered disc) (Peel92.ordered (hD.mono hT)) clr k)
+    have hDiscardCap (k:Fin 4) : mass discard k ≤ ∑ f∈D \ T, factorTariff s k f := by
+      rw [tariff_sum]
+      exact (Nat.le_add_right _ _).trans (tight k)
     refine ⟨(discard, fun j => factorMass (D \ T) j) :: cs,
       Split.cons i is _ _ (fun j => factorMass T j) discard cs ?_ hTret hDiscardGeom ?_ hSplit,
-      ⟨fun I h => (hTrace I h).1,trace_mono hT _ _ trace⟩, ?_, ?_, ?_⟩
+      ⟨fun I h => (hTrace I h).1,by rw [tracedMass_eq hSplit];exact tight,trace_mono hT _ _ trace⟩, ?_, ?_, ?_⟩
     · intro j
       exact Finset.sum_sdiff hT
     · intro k
@@ -311,12 +349,16 @@ theorem intro_traced (prof : Profile)
           ac_rfl
     · intro z R hder hq ⟨f, hf, hz⟩
       show ∃ I ∈ discard ∪ unionAll cs, OnJet I z R
-      by_cases h : f ∈ T
+      by_cases h : ∃ f∈T,jetAt f z R=0
       · obtain ⟨I, hI, hMark⟩ := hLater z R
-          (fun l hl => hder l (List.mem_cons_of_mem _ hl)) hq ⟨f, h, hz⟩
+          (fun l hl => hder l (List.mem_cons_of_mem _ hl)) hq h
         exact ⟨I, Finset.mem_union_right _ hI, hMark⟩
-      · obtain ⟨I, hI, hMark⟩ := hDiscard f (Finset.mem_sdiff.mpr ⟨hf, h⟩) z R
-          ⟨hz, hder i (List.mem_cons_self ..)⟩
+      · have hr : ∀ j a, a ≤ r → jetAt (seedHasse j a U) z R = 0 := by
+          intro j a ha
+          refine Peel92.peel (r:=r) (i:=j) (Peel92.avoids (r:=r) h) ?_ a ha
+          rw [← cut]
+          exact hder i (List.mem_cons_self ..) j
+        obtain ⟨I, hI, hMark⟩ := hDiscard f (Finset.mem_sdiff.mpr ⟨hf,fun m=>h ⟨f,m,hz⟩⟩) z R ⟨hz,hr⟩
         exact ⟨I, Finset.mem_union_left _ hI, hMark⟩
 
 theorem sections_traced {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
@@ -350,3 +392,4 @@ theorem sections_traced {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 
 end
 end Band78A1.Early80
+

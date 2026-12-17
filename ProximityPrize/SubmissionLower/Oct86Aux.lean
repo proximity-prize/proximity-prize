@@ -21,7 +21,7 @@ open Lower6960.PrefixRows (Common)
 
 open KoalaRect (rectEvaluated rectComplete)
 open Koala6978.RectHelper (rectEvaluated_subbox_le)
-def side (u : ℕ) : ℕ := if u ≤ 41072 then u else 77174
+def side (u : ℕ) : ℕ := if u ≤ 56038 then u else 95824
 def auxBox (u : ℕ) : Fin 2 → ℕ := fun _ => side u
 theorem side_le {u v : ℕ} (h : u ≤ v) : side u ≤ side v := by
   unfold side; split_ifs <;> omega
@@ -93,14 +93,14 @@ theorem exists_aux (b:Request) (x y:ℕ) (xy:x≤y) (yu:y≤b.shape.U) (hc:y≤s
   exact ⟨P,sub_axis Crt word 0 xy hc mem,nz⟩
 
 theorem cert_margin (q:Request) {x y :ℕ} {ends:List ℕ}
-    (c:Cover (Check q x y) 2575 2401 ends) (hn:q.shape.J<131071-2575) (hs:0<q.slope)
-    {h:ℕ} (lo:2401≤h) (hi:h≤2575) : Margin q x y h := by
+    (c:Cover (Check q x y) 2659 2415 ends) (hn:q.shape.J<131071-2659) (hs:0<q.slope)
+    {h:ℕ} (lo:2415≤h) (hi:h≤2659) : Margin q x y h := by
   obtain ⟨l,r,lh,hr,rl,ck⟩ := covered c lo hi
   exact positive q x y (by omega) lh hr (hn.trans_le (Nat.sub_le_sub_left rl _)) hs ck
 
 theorem avoid_aux (row:Request) {x y:ℕ} (xy:x≤y) (yu:y≤row.shape.U) (hc:y≤side row.shape.U)
     (rank:P3_7_1.BankOK row.bank) (seedChar:row.shape.U<K1.p)
-    {h:ℕ} (lo:2401≤h) (hi:h≤2575) (hw:row.shape.B*(131071-h)<row.top h) (m:Margin row x y h)
+    {h:ℕ} (lo:2415≤h) (hi:h≤2659) (hw:row.shape.B*(131071-h)<row.top h) (m:Margin row x y h)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L) {G:Jet} (M:HelperPhysicalModel.Model Crt G)
     (irr:Irreducible G) (sl:0<G.natDegree) (us:UsesSeed G) (jd:row.jet≤jetDegree G)
     (sd:row.slope≤G.natDegree)
@@ -121,29 +121,29 @@ theorem shrunk (bank : P1_7.Bank) (reserve deg wt sd otherWt lo0 hi0 : ℕ)
     (ends : List ℕ) {x y : ℕ} (xy : x ≤ y) (yu : y ≤ bank.shape.U) (hc : y ≤ side bank.shape.U)
     (hr : P3_7_1.BankOK bank) (hJ : bank.shape.J < 131071 - hi0) (hU : bank.shape.U < p)
     (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070) (hres : 2 * reserve ≤ bank.shape.B)
-    (hw : WidthGuard bank 179555 lo0 reserve)
+    (hw : WidthGuard bank 179516 lo0 reserve)
     (hcov : Cover (Check ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩ x y) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
-    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (auxBox bank.shape.U)) G)
     (jd : deg ≤ jetDegree G)
     (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (ud : sd ≤ seedDegree G) (other : otherWt ≤ 131071 - h - 1) :
-    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
         (auxBox bank.shape.U), H ≠ 0) ∧
     (∀ Q₁ Q₂,
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
           (auxBox bank.shape.U)) Q₁ →
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179555 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
           (auxBox bank.shape.U)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height bank 179555 lo0 h reserve lo (by omega) hres hw
-  have hnz : 0 < cutoffCount bank.shape 179555 h reserve := (Nat.zero_le _).trans_lt hwide
+  have hwide := HelperSource.width_at_height bank 179516 lo0 h reserve lo (by omega) hres hw
+  have hnz : 0 < cutoffCount bank.shape 179516 h reserve := (Nat.zero_le _).trans_lt hwide
   let req : Request := ⟨bank, reserve, deg+1, 2, wt+otherWt, sd+1⟩
   have hm := positive req x y hp ha hb (hJ.trans_le (by omega)) (by decide : 0 < (2:ℕ)) htri
   constructor

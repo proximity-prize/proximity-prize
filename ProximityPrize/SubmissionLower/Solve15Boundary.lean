@@ -7,7 +7,7 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
 /-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactSolve15Boundary87 : ContactRegime87 := ⟨false⟩
+local instance (priority := low) contactSolve15Boundary87 : ContactRegime87 := ⟨0⟩
 
 namespace Koala6979.Solve15
 noncomputable section
@@ -234,7 +234,7 @@ theorem ordinary_family (hm:Part19.Messages6979 w Γ s) (hp:P.IsPrime) (hd:dim P
     _ ≤ _:=mul_le_mul_of_nonneg_left bud pos
 
 theorem visible_price (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩) (ht:0 < (shape4 f).t) :
+    (box:InBox (shape4 f) ⟨386,167,51⟩) (ht:0 < (shape4 f).t) :
     ((visible Γ s f).card:ℝ) ≤
       (↑((shape4 f).b-1:ℕ):ℝ)*↑((shape4 f).b-2:ℕ)*Crit01.ordinary (shape4 f).b:=by
   let b:= (shape4 f).b
@@ -289,7 +289,7 @@ theorem visible_price (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
     exact le_of_eq (by unfold rate b Crit01.ordinary; ring)
 
 theorem missed_of_vertical (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨346,150,46⟩) (ht:0 < (shape4 f).t) (hb:2 ≤ (shape4 f).b)
+    (box:InBox (shape4 f) ⟨386,167,51⟩) (ht:0 < (shape4 f).t) (hb:2 ≤ (shape4 f).b)
     (proj: ((vertical Γ s f).card:ℝ) ≤
       (3:ℝ)*↑((shape4 f).b-1:ℕ)*Crit01.ordinary (shape4 f).b) :
     ((boundary Γ s f).card:ℝ) ≤ Crit01.topBoundary (shape4 f).b:=by

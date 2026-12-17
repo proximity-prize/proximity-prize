@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Link14Rank
+import ProximityPrize.SubmissionLower.Carry90
 
 /-! Pay the proper first cut. Use the actual prefix on all three pieces.
 The two invariant cases use the geometric rank comparison and the
@@ -19,6 +20,8 @@ open K1_13 (Row TrueWeightLE)
 open K1_13_6 (GenericField)
 open K1_13_6_3 (dimension)
 open Part23 (delta)
+open Solve14 (atMarks pts raw)
+
 open Proof04 (chartSlices deg idx rowMap)
 open Crit02 (lambda)
 open Part19 (Messages6979)
@@ -46,22 +49,33 @@ theorem face_dim (geo:Geometry F u hb hj) {x:Five} (hx:x ∉ graph F)
 section
 variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   (inc: ∀ a ∈ Δ,Through s F u a)
-  (A:Prefix F (chartSlices GenericField hb hj) s Δ)
+  (A:Prefix F (Solve14.field91 F hb hj) s Δ)
   (hv:A.D = Solve14.vector F) (hr:A.row = Solve14.testRow F)
-  (light:TrueWeightLE F 30114141)
+  (light:TrueWeightLE F 33759987)
 
 include hm geo inc hv hr light in
 theorem charge_faces (hx:A.row 0 ∉ graph F) :
-    ((first s Δ F (A.row 0) (A.system 5250)).card:ℝ) ≤
-      lambda^2/5251 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
-  let L:=first s Δ F (A.row 0) (A.system 5250)
+    let T:=Δ \ first s Δ F (A.row 0) (A.system 4875)
+    ((first s Δ F (A.row 0) (A.system 4875)).card:ℝ) ≤
+      lambda^2/4876 * (133500 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F)) -
+        delta (Solve14.field91 F hb hj) (atMarks T (pts s) (raw F (A.row 0))) 2):=by
+  intro T
+  let L:=first s Δ F (A.row 0) (A.system 4875)
   have hL:L ⊆ Δ:=filter_subset _ _
-  have hb' :=first_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
-  let V:=chartSlices GenericField hb hj
-  refine Crit02.cycle_pay hb' (point s) (openCoord F) (common (A.system 5250))
-    (fun _ ha => (mem_filter.mp ha).2) (fun a ha => (inc a (hL ha)).2.1)
-    (by positivity) ?_
-  intro P hp ho hc N sub ne onP
+  have hb' :=first_upper geo hx (chart_shift (F:=F) (hb:=hb) (hj:=hj) (A.fits 0))
+  let V:=Solve14.field91 F hb hj
+  have hd (a:K) (ha:a∈T):openCoord F ∉ point s a:=(inc a (sdiff_subset ha)).2.1
+  obtain ⟨z,hz,hout⟩:=Solve14.avoid90 (x:=A.row 0) (L:=A.system 4875) hd (Γ:=Δ) (by exact le_rfl)
+  have he:=Part23.carry90 hb' (Solve14.face_marks90 hd) hz
+  have move (a:K) (ha:a∈L):∃ P,(Proof04.sat z (face F (A.row 0))).IsMinimalPrime P ∧ common (A.system 4875) P ∧ P ≤ point s a:=by
+    obtain ⟨P,hp,hc,h⟩:=(mem_filter.mp ha).2
+    exact ⟨P,(Proof04.minimal_sat (hout P hp hc)).mpr hp,hc,h⟩
+  refine Crit02.cycle_pay he (point s) (openCoord F) (common (A.system 4875))
+    move (fun a ha => (inc a (hL ha)).2.1) (by positivity) ?_
+  intro P hp' ho hc N sub ne onP
+  have away := Proof04.sat_minimal_avoids hp'
+  have hp := (Proof04.minimal_sat away).mp hp'
+  rw [Proof04.sat_cycle hp.isPrime away]
   have hs:=sub.trans hL
   have ul:=hb'.of_le hp.le
   rw [← mul_assoc]
@@ -80,38 +94,41 @@ theorem charge_faces (hx:A.row 0 ∉ graph F) :
     linarith only [hw]
   have eq:=graph_double (hm.mono hs) geo.base hb hj (fit_self hb hj)
     (fun a ha => ⟨(inc a (hs ha)).onRow,(inc a (hs ha)).2.1⟩) hx hp onP
-  have pay:=Crit02.pay_double (hm.mono hs) (one_chart hb hj) ((Crit02.inj5 hm).mono hs)
+  have pay:=Crit02.pay_double (hm.mono hs) (one_chart (F:=F) hb hj) ((Crit02.inj5 hm).mono hs)
     (fun a _ => point_prime s a) hp.isPrime ul onP eq
   refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
-  have hw: (5251:ℝ) ≤ cycleWeight (face F (A.row 0)) P:=by
+  have hw: (4876:ℝ) ≤ cycleWeight (face F (A.row 0)) P:=by
     exact_mod_cast A.face_length hp hc st
   unfold lambda
   linarith only [hw]
 
 include hm geo inc hv hr light in
 theorem charge_curves (hx:A.row 0 ∉ graph F) :
-    let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
-    ((middle s T F (A.system 11625)).card:ℝ) ≤
-      lambda/6376 * (138730 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
+    let T:=Δ \ first s Δ F (A.row 0) (A.system 4875)
+    ((middle s T F (A.system 8336)).card:ℝ) ≤
+      lambda/3462 * (138375 *
+        delta (Solve14.field91 F hb hj) (atMarks T (pts s) (raw F (A.row 0))) 2):=by
   intro T
-  let V:=chartSlices GenericField hb hj
+  let V:=Solve14.field91 F hb hj
   let x:=A.row 0
-  let N:=middle s T F (A.system 11625)
+  let N:=middle s T F (A.system 8336)
   have hT:T ⊆ Δ:=sdiff_subset
   have hN:N ⊆ T:=filter_subset _ _
   have hd (a:K) (ha:a ∈ T):= (inc a (hT ha)).2.1
-  obtain ⟨z,hz,hcut⟩:=avoid_faces s Δ F x (A.system 5250)
+  obtain ⟨z,hz,hcut⟩:=avoid_faces s Δ F x (A.system 4875)
   have on (a:K) (ha:a ∈ T):pairCut F x z ≤ point s a:=
     sup_le ((raw_le F x).trans (sup_le (inc a (hT ha)).1
       ((Ideal.span_singleton_le_iff_mem _).mpr (A.hit 0 a (hT ha)))))
-      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hits_system (hT ha) 5250 z hz))
-  have hu:=middle_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
-    hcut ((A.tests 5250).cost z hz) hd on
+      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hits_system (hT ha) 4875 z hz))
+  have fb:=first_upper geo hx (chart_shift (F:=F) (hb:=hb) (hj:=hj) (A.fits 0))
+  have ih := fb.of_le (Solve14.face_marks90 hd)
+  have hu:Part23.Upper V (restricted s T F x z) 1 (138375*delta V (atMarks T (pts s) (raw F x)) 2):=Solve14.cut_atMarks (d:=1) ih.at_delta
+    (Solve14.second_regular geo hx hcut hd on) (by decide:0 < 138375) ((A.tests 4875).cost z hz)
   have cover (a:K) (ha:a ∈ N):=
-    middle_cover geo hx hcut (A.entry (by decide:0 ≤ 11625))
-      (A.nested (by decide:5250 ≤ 11625) hz) hd ha
-  refine Crit02.cycle_pay hu (point s) (openCoord F) (common (A.system 11625))
-    cover (fun a ha => hd a (hN ha)) (show 0 ≤ lambda/6376 by
+    middle_cover geo hx hcut (A.entry (by decide:0 ≤ 8336))
+      (A.nested (by decide:4875 ≤ 8336) hz) hd ha
+  refine Crit02.cycle_pay hu (point s) (openCoord F) (common (A.system 8336))
+    cover (fun a ha => hd a (hN ha)) (show 0 ≤ lambda/3462 by
       exact div_nonneg Crit02.lambda_pos.le (by norm_num)) ?_
   intro P hp ho hc L sub ne onP
   have hs:L ⊆ Δ:=sub.trans (hN.trans hT)
@@ -131,8 +148,8 @@ theorem charge_curves (hx:A.row 0 ∉ graph F) :
     have dim:dimension P = 1:=by omega
     have ht:MinimalTail F P:=by
       intro Q hQ subQ hg tests
-      have all:common (A.system 5250) Q:=by
-        change A.system 5250 ≤ Q.restrictScalars GenericField
+      have all:common (A.system 4875) Q:=by
+        change A.system 4875 ≤ Q.restrictScalars GenericField
         apply Submodule.span_le.mpr
         rintro y ⟨i,_,rfl⟩
         rw [hr]
@@ -150,20 +167,20 @@ theorem charge_curves (hx:A.row 0 ∉ graph F) :
       exact_mod_cast Crit02.weight_pos V hp
     norm_num [lambda,rate]
     linarith only [hw]
-  have hh:6376 ≤ cycleWeight (restricted s T F x z) P:=by
+  have hh:3462 ≤ cycleWeight (restricted s T F x z) P:=by
     obtain ⟨a,ha⟩:=ne
     exact A.curve_length (hN (sub ha)) (onP a ha) hz hp ho hc st
   have eq:=graph_equations (hm.mono hs) hb hj (fit_self hb hj) hp.isPrime
     (fun a ha => ⟨(inc a (hs ha)).onRow,(inc a (hs ha)).2.1⟩)
     (fun a ha => restricted_lt hp (hN (sub ha)) (onP a ha))
-  have tests:=Crit02.equations_tests (one_chart hb hj) hp.isPrime ul
+  have tests:=Crit02.equations_tests (one_chart (F:=F) hb hj) hp.isPrime ul
     (fun a _ => point_prime s a) onP (r:=fun _ => 1) (fun _ _ => le_rfl) eq
   have pay: (L.card:ℝ) ≤ lambda*delta V P 1:=by
     simpa only [sum_const,smul_eq_mul,mul_one,Nat.cast_one,one_mul] using
-      Crit02.pay_curve (hm.mono hs) (one_chart hb hj) hp.isPrime ul
+      Crit02.pay_curve (hm.mono hs) (one_chart (F:=F) hb hj) hp.isPrime ul
         ((Crit02.inj5 hm).mono hs) (fun a _ => point_prime s a) onP (by decide:0 < 1) tests
   refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
-  have hw: (6376:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by exact_mod_cast hh
+  have hw: (3462:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by exact_mod_cast hh
   unfold lambda
   linarith only [hw]
 
@@ -172,9 +189,9 @@ theorem proper_graph (hx:A.row 0 ∉ graph F) :
     (Δ.card:ℝ) ≤ Crit01.earlyRegularCost (deg (rowMap F)) (idx (rowMap F)):=by
   simp only [Crit01.earlyRegularCost,lam_eq]
   apply le_max_of_le_right
-  let L:=first s Δ F (A.row 0) (A.system 5250)
+  let L:=first s Δ F (A.row 0) (A.system 4875)
   let T:=Δ \ L
-  let N:=middle s T F (A.system 11625)
+  let N:=middle s T F (A.system 8336)
   have hL:L ⊆ Δ:=filter_subset _ _
   have hT:T ⊆ Δ:=sdiff_subset
   have hN:N ⊆ T:=filter_subset _ _
@@ -182,10 +199,15 @@ theorem proper_graph (hx:A.row 0 ∉ graph F) :
   have h₁:=charge_faces hm geo inc A hv hr light hx
   have h₂:=charge_curves hm geo inc A hv hr light hx
   have h₃:=pay_residual (hm.mono hR) geo (fun a ha => inc a (hR ha))
-    (residual_after geo hx (A.entry (by decide:0 ≤ 5250)) (A.system 11625) s Δ)
-    ((A.tests 5250).mono hR) ((A.tests 11625).mono hR)
+    (residual_after geo hx (A.entry (by decide:0 ≤ 4875)) (A.system 8336) s Δ)
+    ((A.tests 4875).mono hR) ((A.tests 8336).mono hR)
   rw [Crit02.splitCard hL,Crit02.splitCard hN]
-  exact (add_le_add h₁ (add_le_add h₂ h₃)).trans_eq (by ring)
+  refine (add_le_add h₁ (add_le_add h₂ h₃)).trans ?_
+  have hpos := (first_upper geo hx (chart_shift (F:=F) (hb:=hb) (hj:=hj) (A.fits 0))).of_le
+    (Solve14.face_marks90 (Δ:=T) (s:=s) (fun a ha => (inc a (hT ha)).2.1))
+  have shift : lambda/3462*138375 ≤ lambda^2/4876:=by norm_num [lambda]
+  have pay:=mul_le_mul_of_nonneg_right shift hpos.delta_nonneg
+  linarith only [pay]
 
 end
 end

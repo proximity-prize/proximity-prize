@@ -118,37 +118,37 @@ theorem rate_pay {I : Ideal Ambient} {s : Shape} {cap W : Vec} {a h : ℕ}
       (Nat.add_le_add (Nat.mul_le_mul_left _ (cost 0)) (Nat.mul_le_mul_left _ (cost 1))) (cost 0)))))
 
 def Tangent (cap W : Vec) (piv xw yw : ℕ) : Prop :=
-  1200000 ≤ W 0 ∧ xw+780663 ≤ W 1 ∧ yw+780664+cap 2 ≤ W 2 ∧
-  390330*piv^2 ≤ yw*cap 2 ∧
-  780660*cap 2*cap 1 + 390330*piv^2 ≤ xw*cap 1 + yw*cap 2 + 780660*piv*cap 1
+  1200000 ≤ W 0 ∧ xw+781139 ≤ W 1 ∧ yw+781140+cap 2 ≤ W 2 ∧
+  390568*piv^2 ≤ yw*cap 2 ∧
+  781136*cap 2*cap 1 + 390568*piv^2 ≤ xw*cap 1 + yw*cap 2 + 781136*piv*cap 1
 
 theorem tangent_pay {cap W : Vec} {piv a h : ℕ} (ok : Tangent cap W piv a h)
     {x y : ℕ} (hx : x ≤ cap 1) (hy : y ≤ cap 2) (xy : x ≤ y) :
     Band.near.fixedFee (y+2) (min (x+1) (y+2)) ≤ 1200000 + W 1*x + W 2*y := by
   obtain ⟨_,ca,ch,lo,up⟩ := ok
-  have bd : 780660*y*x ≤ a*x+h*y+390330*x^2 := by
-    have wh : 780660*cap 2*x + 390330*piv^2 ≤ a*x+h*cap 2+780660*piv*x := by
-      by_cases hs : 780660*cap 2 ≤ a+780660*piv
+  have bd : 781136*y*x ≤ a*x+h*y+390568*x^2 := by
+    have wh : 781136*cap 2*x + 390568*piv^2 ≤ a*x+h*cap 2+781136*piv*x := by
+      by_cases hs : 781136*cap 2 ≤ a+781136*piv
       · nlinarith only [Nat.mul_le_mul_right x hs,lo]
       · nlinarith only [Nat.mul_le_mul_right (cap 1 - x) (le_of_not_ge hs),up,
-          Nat.sub_add_cancel hx,congrArg (fun n => (a+780660*piv)*n) (Nat.sub_add_cancel hx),
-          congrArg (fun n => (780660*cap 2)*n) (Nat.sub_add_cancel hx)]
+          Nat.sub_add_cancel hx,congrArg (fun n => (a+781136*piv)*n) (Nat.sub_add_cancel hx),
+          congrArg (fun n => (781136*cap 2)*n) (Nat.sub_add_cancel hx)]
     have sqr : 2*piv*x ≤ piv^2+x^2 := by nlinarith [sq_nonneg ((piv:ℤ)-x)]
-    by_cases hs : 780660*x ≤ h
+    by_cases hs : 781136*x ≤ h
     · nlinarith only [Nat.mul_le_mul_right y hs]
     · nlinarith only [wh,sqr,Nat.mul_le_mul_right (cap 2-y) (le_of_not_ge hs),
         congrArg (fun n => h*n) (Nat.sub_add_cancel hy),
-        congrArg (fun n => 780660*x*n) (Nat.sub_add_cancel hy)]
-  have lim : Band.near.lambda ≤ 195165 := by decide +kernel
+        congrArg (fun n => 781136*x*n) (Nat.sub_add_cancel hy)]
+  have lim : Band.near.lambda ≤ 195284 := by decide +kernel
   have lm : Band.near.mu ≤ 3 := by decide +kernel
   have hxy : (x : ℚ) ≤ y := by exact_mod_cast xy
   have h0 : (0 : ℚ) ≤ x := by positivity
   have hp : (0 : ℚ) ≤ 4*((y:ℚ)+2)*(x+1)-2*(x+1)^2 := by nlinarith
   have high := mul_le_mul_of_nonneg_left lim hp
   have hm := mul_le_mul_of_nonneg_left lm (show (0:ℚ) ≤ x+1 by positivity)
-  have h1 : (780660:ℚ)*y*x ≤ a*(x:ℚ)+h*(y:ℚ)+390330*(x:ℚ)^2 := by exact_mod_cast bd
-  have h2 : ((a:ℚ)+780663)*x ≤ W 1*(x:ℚ) := by exact_mod_cast Nat.mul_le_mul_right x ca
-  have h3 : ((h:ℚ)+780664+cap 2)*y ≤ W 2*(y:ℚ) := by exact_mod_cast Nat.mul_le_mul_right y ch
+  have h1 : (781136:ℚ)*y*x ≤ a*(x:ℚ)+h*(y:ℚ)+390568*(x:ℚ)^2 := by exact_mod_cast bd
+  have h2 : ((a:ℚ)+781139)*x ≤ W 1*(x:ℚ) := by exact_mod_cast Nat.mul_le_mul_right x ca
+  have h3 : ((h:ℚ)+781140+cap 2)*y ≤ W 2*(y:ℚ) := by exact_mod_cast Nat.mul_le_mul_right y ch
   have yy : (y:ℚ)*y ≤ cap 2*(y:ℚ) := by exact_mod_cast Nat.mul_le_mul_right y hy
   apply (Nat.cast_le (α:=ℚ)).mp
   apply le_trans (C10.fixed_le_rank_near x y xy)

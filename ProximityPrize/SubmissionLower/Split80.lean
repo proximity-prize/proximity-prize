@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Bill92
 import ProximityPrize.SubmissionLower.Sum80
 namespace Band78A1.Early80
 set_option autoImplicit true
@@ -100,13 +101,63 @@ theorem ord_le {d c : Trip} (le : ∀ j,d j ≤ c j) :
   · exact Nat.mul_le_mul (le 2) (le 2)
 
 abbrev Menu := Option (Fin 25) → Vec
-def charge (prof : Profile) (B : Menu) : List (Fin 25) → Trip → Trip → ℕ
-  | [],cap,old =>
-    mul3 (delta (project (B none) (prof.movingShape 0)) old) cap +
-    dot (B none) (ordinaryBudget (cap 2) (cap 0))
-  | i::is,cap,old =>
-    let v := project (B (some i)) (freeShape i)
-    mul3 (delta v old) cap + charge prof B is (shrink cap i) (max3 v old)
+
+open _root_.Price92
+def zero4 : Vec := fun _=>0
+def zero3 : Trip := fun _=>0
+def flat92 (k:ℕ) : Fees := ⟨k,k,k,k,k,k,k,k⟩
+def claim92 (prof : Profile) (B : Menu) :
+    List (Fin 25) → Trip → Fees → List Fees → Bool
+  | [],C,P,[] =>
+    receipts (project (B none) (prof.movingShape 0)) zero4 (B none) C zero3 P isZero
+  | i::is,C,P,Q::qs =>
+    let D:=shrink C i
+    let W:=B (some i)
+    Nat.ble 1 (vol D) &&
+    receipts (project W (freeShape i)) (fun k=>(reserve i+1)*W k) zero4 C D P Q &&
+    claim92 prof B is D Q qs
+  | _,_,_,_ => false
+
+theorem nil_debit (s:Shape) (W:Vec) (d:Trip) :
+    debit (project W s) W d zero3 =
+      dot W (classMass s d)+dot W (ordinaryBudget (d 2) (d 0)) := by
+  rw [project_eq]
+  simp [debit,dot,mul3,ordinaryBudget,zero3,Fin.sum_univ_succ]
+  ring
+
+theorem split_debit (s:Shape) (W:Vec) (d v w:Trip)
+    (sp:∀ j,d j+w j=v j) :
+    debit (project W s) zero4 v w = dot W (classMass s d) := by
+  have eq (j:Fin 3) : v j-w j=d j := by rw [←sp j];omega
+  rw [project_eq]
+  simp [debit,zero4,eq,mul3,Fin.sum_univ_succ]
+  ring
+
+theorem split_token (r:ℕ) (W:Vec) (d v w:Trip)
+    (sp:∀ j,d j+w j=v j) :
+    token (fun k=>r*W k) v w = dot W (Peel92.coupon r d w) := by
+  have eq (j:Fin 3) : v j-w j=d j := by rw [←sp j];omega
+  simp [token,dot,Peel92.coupon,eq,Fin.sum_univ_succ]
+  ring
+
+theorem single92 (s:Shape) (W:Vec) (d C:Trip) (P:Fees)
+    (le:∀j,d j≤C j) (ok:receipts (project W s) zero4 W C zero3 P isZero) :
+    vol C*(dot W (classMass s d)+dot W (ordinaryBudget (d 2) (d 0))) ≤ interpN C P d := by
+  have b:=bill_ok (D:=zero3) (fun _=>Nat.zero_le _) ok d zero3 le
+    (fun _=>Nat.le_refl _) (fun _=>Nat.zero_le _)
+  rw [nil_debit] at b
+  have q:interpN zero3 isZero zero3=0:=rfl
+  have z:token zero4 d zero3=0:=by simp [token,zero4]
+  simpa only [q,z,show width zero3=1 by rfl,zero_mul,mul_zero,
+    zero_add,add_zero,one_mul,mul_one] using b
+
+theorem flat92_ok {d C:Trip} (k:ℕ) (le:∀j,d j≤C j) :
+    interpN C (flat92 k) d=vol C*k := by
+  have hh (i:Fin 3) (l:ℕ) : lensN (C i) (d i) l l=C i*l:=by
+    unfold lensN
+    rw [←add_mul,Nat.sub_add_cancel (le i)]
+  simp only [flat92,interpN,hh,vol]
+  ring
 
 def Accepted (prof : Profile) (L : Ledger) (B : Menu) : List (Fin 25) → Trip → Prop
   | [],cap => Permit prof L false (terminalMass (prof.movingShape 0) cap) (B none)
@@ -120,12 +171,13 @@ def extra (Xr : Root R) (L : Ledger) (I : Ideal Ambient) :=
 
 theorem charge_bound (Xr : Root R) (ctx : Context M F D) (L : Ledger) (B : Menu)
     {is : List (Fin 25)} {d : Trip} {cs} (sp : Split (prof.movingShape 0) is d cs)
-    (tr : Traces (free R) Xr.factors is cs) (cap old : Trip)
-    (le : ∀ j, d j ≤ cap j) (ok : Accepted prof L B is cap) :
-    ∑ I ∈ unionAll cs, extra Xr L I ≤ charge prof B is cap old + mul3 old d := by
-  induction sp generalizing cap old with
+    (tr : Traces (free R) Xr.factors is cs) (cap : Trip)
+    (le : ∀ j, d j ≤ cap j) (ok : Accepted prof L B is cap) (P : Fees) (qs:List Fees)
+    (valid:claim92 prof B is cap P qs=true) :
+    vol cap*(∑ I ∈ unionAll cs, extra Xr L I) ≤ interpN cap P d := by
+  induction sp generalizing cap P qs with
   | nil tot S geom fit =>
-    simp only [unionAll, Finset.union_empty, charge]
+    simp only [unionAll, Finset.union_empty]
     let s := prof.movingShape 0
     have bound : dom (mass S) (terminalMass s cap) :=
       fun k => (fit k).trans (Nat.add_le_add (class_le s le k) (ord_le le k))
@@ -139,14 +191,13 @@ theorem charge_bound (Xr : Root R) (ctx : Context M F D) (L : Ledger) (B : Menu)
         exact permit_pay Xr ctx (pre:=false) (cap:=terminalMass s cap) ok hr
           (fun k => (length_le_mass m k).trans (bound k)) (by simp)
       next => exact Nat.zero_le _
-    have sa := step3 (project (B none) s) old cap tot (fun _ => 0) tot le (fun _ => Nat.add_zero _)
-    simp only [mul3,mul_zero,Finset.sum_const_zero,add_zero] at sa
-    have ub : dot (B none) (mass S) ≤ dot (B none) (classMass s tot) +
-        dot (B none) (ordinaryBudget (cap 2) (cap 0)) := by
+    have ub:dot (B none) (mass S) ≤ dot (B none) (classMass s tot) +
+        dot (B none) (ordinaryBudget (tot 2) (tot 0)) := by
       rw [← dot_add]
-      exact dot_dom (fun k => (fit k).trans (Nat.add_le_add_left (ord_le le k) _)) _
-    rw [project_eq] at ub
-    exact base.trans (ub.trans ((Nat.add_le_add_right sa _).trans_eq (by unfold s mul3;ac_rfl)))
+      exact dot_dom fit _
+    cases qs with
+    | nil => exact (Nat.mul_le_mul_left _ (base.trans ub)).trans (single92 s _ _ cap P le valid)
+    | cons => simp [claim92] at valid
   | cons i is tot d rest S cs split ret geom fit tail ih =>
     change (∀ I ∈ S, Through (free R) Xr.factors i I) ∧ _ at tr
     rw [Accepted] at ok
@@ -164,14 +215,32 @@ theorem charge_bound (Xr : Root R) (ctx : Context M F D) (L : Ledger) (B : Menu)
           (class_le (freeShape i) small k))) ?_
         exact fun hi => ⟨i,of_decide_eq_true hi,tr.1 I m⟩
       next => exact Nat.zero_le _
-    have p := base.trans ((dot_dom fit _).trans_eq (project_eq _ _ _))
-    let v := project (B (some i)) (freeShape i)
-    have q := ih tr.2 (shrink cap i) (max3 v old) rs ok.2
-    have ss := step3 v old cap d rest tot le split
-    rw [charge,unionAll]
-    exact (sum_union_le _ _ _).trans ((Nat.add_le_add p q).trans (by
-      change mul3 v d + (_ + mul3 (max3 v old) rest) ≤ mul3 (delta v old) cap + _ + mul3 old tot
-      unfold v at *; omega))
+
+    cases qs with
+    | nil => simp [claim92] at valid
+    | cons Q qs =>
+      rw [claim92] at valid
+      simp only [Bool.and_eq_true,Nat.ble_eq] at valid
+      have q := ih tr.2.2 (shrink cap i) rs ok.2 Q qs valid.2
+      have shift:∀ j,rest j≤tot j:=fun j=>(Nat.le_add_left _ _).trans ((split j).le)
+      have shr:∀ j,shrink cap i j ≤ cap j:=fun j=>min_le_left ..
+      have bd:=bill_ok shr valid.1.2 tot rest le rs shift
+      rw [split_debit (freeShape i) _ d _ _ split,
+        split_token (reserve i+1) _ d _ _ split] at bd
+      have q' : width (shrink cap i) * (∑ I∈unionAll cs,extra Xr L I)
+          ≤ interpN (shrink cap i) Q rest := by
+        rwa [show width (shrink cap i)=vol (shrink cap i) from Nat.sub_add_cancel valid.1.1]
+      have p : (∑ I ∈ S, extra Xr L I)+dot (B (some i)) (Peel92.coupon (reserve i+1) d rest)
+          ≤ dot (B (some i)) (classMass (freeShape i) d) := by
+        have proof:=tr.2.1
+        rw [tracedMass_eq tail] at proof
+        refine (Nat.add_le_add_right base _).trans ?_
+        rw [← dot_add]
+        exact dot_dom proof _
+      rw [unionAll]
+      exact (Nat.mul_le_mul_left _ (sum_union_le _ _ _)).trans
+        (combine (by unfold width;omega) bd q' p)
 
 end
 end Band78A1.Early80
+

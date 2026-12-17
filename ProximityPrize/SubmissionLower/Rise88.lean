@@ -71,7 +71,7 @@ variable {prof : Profile} {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     {I : Ideal Ambient}
 
 structure Context (M : Model u deleted) (F : Family M Γ) (D : PoleData M.overhead.toNat) : Prop where
-  lo : 2401 ≤ M.overhead.toNat
+  lo : 2415 ≤ M.overhead.toNat
   hi : M.overhead.toNat ≤ Band.near.last
   noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0
   residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ)
@@ -80,14 +80,14 @@ def Cut88 (R : Rows prof F Crt) (I : Ideal Ambient) (s:Shape) : Prop :=
   ∃ C : Jet, RowCaps C s ∧ toJet C ∉ I ∧
     ∀ γ ∈ R.marks, OnMark R.family I γ → jetAt C (M.label γ) (R.family.scalar γ) = 0
 
-def test88 : Shape := ⟨0,484,108,7350⟩
+def test88 : Shape := ⟨0,492,109,7450⟩
 def chainShape (s:Shape) : Shape := {s with J:=1}
 
 theorem Cut88.mono {s t : Shape} (h:Cut88 R I s) (st:Included s t) : Cut88 R I t := by
   obtain ⟨C,c,d,z⟩:=h
   exact ⟨C,enlarge st c,d,z⟩
 
-theorem Cut88.contact {b:P1_7.Bank} {r:ℕ} (width:WidthGuard b 179555 2401 r)
+theorem Cut88.contact {b:P1_7.Bank} {r:ℕ} (width:WidthGuard b 179516 2415 r)
     (rb:2*r≤b.shape.B) (ctx:Context M F D) (nc:¬Cut88 R I b.shape)
     {G:Jet} (supply:Supply b r Crt (word M) G) :
     ∃ Q : Jet, ¬G∣Q ∧ RowCaps Q b.shape ∧ Native I (r+1) Q := by
@@ -100,12 +100,12 @@ theorem Cut88.contact {b:P1_7.Bank} {r:ℕ} (width:WidthGuard b 179555 2401 r)
   refine ⟨C,c,out,?_⟩
   intro γ mg _
   apply z
-  have hh : M.overhead.toNat ≤ 2575:=ctx.hi
-  have w:=HelperSource.width_at_height b 179555 2401 M.overhead.toNat r ctx.lo (by omega) rb width
+  have hh : M.overhead.toNat ≤ 2659:=ctx.hi
+  have w:=HelperSource.width_at_height b 179516 2415 M.overhead.toNat r ctx.lo (by omega) rb width
   exact contact_at_mark R.family Crt ctx.noPole (fun δ hd => ctx.residues δ (mem_filter.mp hd).1)
-    mem (FreeSource.buffered_fit b 179555 _ r w) γ mg
+    mem (FreeSource.buffered_fit b 179516 _ r w) γ mg
 
-theorem Cut88.power {b:P1_7.Bank} {r:ℕ} (width:WidthGuard b 179555 2401 r)
+theorem Cut88.power {b:P1_7.Bank} {r:ℕ} (width:WidthGuard b 179516 2415 r)
     (rb:2*r≤b.shape.B) (ctx:Context M F D) (nc:¬Cut88 R I b.shape)
     (act:Active I) (du:dual I) (rs:r<p)
     {G:Jet} (supply:Supply b r Crt (word M) G) :
@@ -145,6 +145,16 @@ theorem Cut88.freedom (nc:¬Cut88 R I test88) :
     exact ⟨C,enlarge (by intro j;fin_cases j <;> decide +kernel) c,d,
       fun γ m _ => z _ _ (R.main_contact 14 γ m).1⟩
   · exact compat 14 (fun h => nc (h.mono (by intro j;fin_cases j <;> decide +kernel)))
+
+theorem Cut88.extra19 (nc:¬Cut88 R I test88) :
+    Native I 17 (free R 19) ∧ chainCompatible (free R 19) (free R 19) I := by
+  constructor
+  · by_contra fail
+    obtain ⟨C,c,d,z⟩:=PrefixStage.failed_contact (free_cap R 19) fail
+    apply nc
+    exact ⟨C,enlarge (by intro j;fin_cases j <;> decide +kernel) c,d,
+      fun γ m _ => z _ _ (R.main_contact 19 γ m).1⟩
+  · exact compat 19 (fun h => nc (h.mono (by intro j;fin_cases j <;> decide +kernel)))
 
 end
 end Band78A1.Early80

@@ -25,9 +25,9 @@ local instance:CharP GenericField K1.p:=
 
 variable {w:Word} {Γ:Finset K} {s:Messages} {hm:Messages6979 w Γ s}
 
-def ord85 (n:ℕ):ℕ:=if n=0 then 428 else n+8
+def ord85 (n:ℕ):ℕ:=if n=0 then 382 else n+8
 def box85 (z:Shape) (n:ℕ):Shape:=
-  Part41.residual ⟨z.b,z.j,1⟩ (if n=0 then 428 else n+1)
+  Part41.residual ⟨z.b,z.j,1⟩ (if n=0 then 382 else n+1)
 def root85 (z:Shape) (n:ℕ):Shape:=
   let r:=Part41.blockBox (box85 z n) ((2*K1.p+ord85 n-1)/ord85 n)
   ⟨r.b,r.j,min r.t (r.j/3)⟩
@@ -45,7 +45,7 @@ private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
       refine ⟨?_,?_,ht⟩ <;> dsimp only <;> omega
     obtain ⟨W,_,hw,hb,ho,_⟩:=divided_blocks (fun P => (D.bin P).card) branches H hh avoid
     refine ⟨W,hw,⟨hb.1,hb.2.1,hb.2.2.trans ?_⟩,ho⟩
-    exact Nat.sub_le_sub_left (Nat.mul_le_mul_left 428 ht) 4320
+    exact Nat.sub_le_sub_left (Nat.mul_le_mul_left 382 ht) 4320
   have sh:=short.resolve_left hn
   obtain ⟨P,hP⟩:=ne
   have hs:=shape_eq H.product

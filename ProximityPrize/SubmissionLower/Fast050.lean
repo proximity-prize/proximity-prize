@@ -157,12 +157,12 @@ def seedDegree {R : Type*} [CommSemiring R] (F : SeedRow R) : ℕ := F.degreeOf 
 def Caps {R : Type*} [CommSemiring R] (a : Shape) (F : SeedRow R) : Prop :=
   jetTotal F ≤ a.b ∧ jetIndex F ≤ a.j ∧ F.degreeOf (some 2) ≤ a.t ∧
     seedDegree F ≤ 70000
-def firstBox : Shape := ⟨6789, 2268, 1134⟩
-def secondBox : Shape := ⟨6790, 2268, 1134⟩
+def firstBox : Shape := ⟨6789, 2300, 1150⟩
+def secondBox : Shape := ⟨6820, 2300, 1150⟩
 abbrev firstOrder : ℕ := 5746355
 abbrev secondOrder : ℕ := 2769994
-abbrev firstCut : ℕ := 5000 * 180265 - firstOrder
-abbrev secondCut : ℕ := 5000 * 180265 - secondOrder
+abbrev firstCut : ℕ := 5032 * 180265 - firstOrder
+abbrev secondCut : ℕ := 5032 * 180265 - secondOrder
 def backwardShift (x v : Geom) (F : PhysicalRow) : PhysicalRow :=
   MvPolynomial.eval₂ MvPolynomial.C (fun j =>
     if j = some 0 then
@@ -172,7 +172,7 @@ def backwardShift (x v : Geom) (F : PhysicalRow) : PhysicalRow :=
     else MvPolynomial.X j) F
 def PhysicalContact (w : I → K) (F : PhysicalRow) : Prop :=
   ∀ i (a : SeedVar →₀ ℕ),
-    (Polynomial.X - Polynomial.C (embed (node i))) ^ (5000 - 3 * a (some 0)) ∣
+    (Polynomial.X - Polynomial.C (embed (node i))) ^ (5032 - 3 * a (some 0)) ∣
       (backwardShift (embed (node i)) (embed (w i)) F).coeff a
 def TrueCut (h t : ℕ) (F : PhysicalRow) : Prop :=
   ∀ a ∈ F.support, (F.coeff a).natDegree +
@@ -303,8 +303,8 @@ def Bank.targetRank : Bank → ℕ
   | .first => 1
   | .second => 2561085868844197170227
 def Bank.nodeRank : Bank → ℕ
-  | .first => 10458388068215
-  | .second => 10458394212135
+  | .first => 10861223999654
+  | .second => 10861479166272
 def gradeCount (a : Shape) (q : ℕ) : ℕ :=
   ∑ e₂ ∈ Finset.range (min q (min a.t (a.j / 2)) + 1),
     (min (q - e₂) (a.j - 2 * e₂) + 1)
@@ -322,7 +322,7 @@ private def backwardLinear (x v : Geom) : PhysicalRow →ₗ[Geom] PhysicalRow :
     else MvPolynomial.X j)).toLinearMap.restrictScalars Geom
 def contactAt (x v : Geom) : Submodule Geom PhysicalRow :=
   ⨅ e : SeedVar →₀ ℕ,
-    ((Ideal.span {((Polynomial.X - Polynomial.C x) ^ (5000 - 3 * e (some 0)) :
+    ((Ideal.span {((Polynomial.X - Polynomial.C x) ^ (5032 - 3 * e (some 0)) :
       (Polynomial Geom))}).restrictScalars Geom).comap
       (((MvPolynomial.lcoeff (Polynomial Geom) e).restrictScalars Geom).comp (backwardLinear x v))
 abbrev RawRow := MvPolynomial (Fin 3) (Polynomial GenericSeed)
@@ -345,7 +345,7 @@ def IsConstantShift {Γ s Γ' s'} (P : PoleData Γ s) (P' : PoleData Γ' s') : P
     P'.c = P.c ∧ P'.q = P.q ∧ P'.a₀ = P.a₀ ∧ P'.a₁ = P.a₁
 theorem mem_contactAt (x v : Geom) (F : PhysicalRow) :
     F ∈ contactAt x v ↔ ∀ e : SeedVar →₀ ℕ,
-      (Polynomial.X - Polynomial.C x) ^ (5000 - 3 * e (some 0)) ∣
+      (Polynomial.X - Polynomial.C x) ^ (5032 - 3 * e (some 0)) ∣
         (backwardShift x v F).coeff e := by
   simp only [contactAt, Submodule.mem_iInf, Submodule.mem_comap, Submodule.restrictScalars_mem,
     LinearMap.comp_apply, LinearMap.restrictScalars_apply, MvPolynomial.lcoeff_apply,
@@ -480,7 +480,7 @@ def gradeWeight (v : Option (Fin 3)) : ℕ := v.elim 0 (fun _ => 1)
 def indexWeight (v : Option (Fin 3)) : ℕ := v.elim 0 Fin.val
 def topWeight (v : Option (Fin 3)) : ℕ := v.elim 0 (Pi.single (2 : Fin 3) 1)
 def Eligible (B : ℕ) (e : Exp) : Prop :=
-  e.weight gradeWeight ≤ B ∧ e.weight indexWeight ≤ 2268 ∧ e (some 2) ≤ 1134
+  e.weight gradeWeight ≤ B ∧ e.weight indexWeight ≤ 2300 ∧ e (some 2) ≤ 1150
 def Capped (B : ℕ) : Submodule Geom Flat := restrictSupport Geom {e | Eligible B e}
 def shearImage (v : Option (Fin 3)) : Flat :=
   if v = some 0 then
@@ -489,8 +489,8 @@ def shearImage (v : Option (Fin 3)) : Flat :=
   else MvPolynomial.X v
 def shear : Flat →ₐ[Geom] Flat := bind₁ shearImage
 def contactWeight (v : Option (Fin 3)) : ℕ := v.elim 1 (Pi.single (0 : Fin 3) 3)
-def origin : Flat →ₗ[Geom] Flat := (weightedTruncation contactWeight 5000).comp shear.toLinearMap
-def offset (k : ℕ) : ℤ := (k : ℤ) - 2268
+def origin : Flat →ₗ[Geom] Flat := (weightedTruncation contactWeight 5032).comp shear.toLinearMap
+def offset (k : ℕ) : ℤ := (k : ℤ) - 2300
 def blockExponents (q k : ℕ) : Set Exp :=
   { e | Eligible q e ∧ e.weight gradeWeight = q ∧
     (e none : ℤ) - (e.weight indexWeight : ℤ) = offset k }
@@ -499,16 +499,16 @@ def originBlock (q k : ℕ) : Block q k →ₗ[Geom] Flat :=
   origin.domRestrict (Block q k)
 abbrev Plane := MvPolynomial (Fin 3) Geom
 abbrev PlaneExp := Fin 3 →₀ ℕ
-def residualDegree (q : ℕ) : ℕ := min q 2268
+def residualDegree (q : ℕ) : ℕ := min q 2300
 def planeExponents (q : ℕ) (g : ℤ) : Set PlaneExp :=
   { e | e.weight (fun _ => 1) = residualDegree q ∧
-    -g ≤ (e.weight Fin.val : ℤ) ∧ e.weight Fin.val ≤ 2268 ∧ e 2 ≤ 1134 }
+    -g ≤ (e.weight Fin.val : ℤ) ∧ e.weight Fin.val ≤ 2300 ∧ e 2 ≤ 1150 }
 def PlaneSource (q : ℕ) (g : ℤ) : Submodule Geom Plane :=
   restrictSupport Geom (planeExponents q g)
 def planeImage (j : Fin 3) : Plane :=
   if j = 0 then MvPolynomial.X 0 + MvPolynomial.X 1 - MvPolynomial.X 2
   else MvPolynomial.X j
-def planeOrder (q : ℕ) (g : ℤ) : ℤ := 5000 - (q : ℤ) - g
+def planeOrder (q : ℕ) (g : ℤ) : ℤ := 5032 - (q : ℤ) - g
 def planeContact (q : ℕ) (g : ℤ) : PlaneSource q g →ₗ[Geom] Plane :=
   ((weightedTruncation (![2,0,1] : Fin 3 → ℕ) (planeOrder q g).toNat).comp
     (bind₁ planeImage).toLinearMap).domRestrict (PlaneSource q g)
@@ -517,7 +517,7 @@ structure Flag where
   weighted : ℤ
 def initialFlag (q : ℕ) (g : ℤ) (i : Fin 3) : Flag :=
   let d : ℤ := residualDegree q
-  ![⟨0, -g⟩, ⟨d - 1134,2 * d - 2268⟩,⟨0, planeOrder q g⟩] i
+  ![⟨0, -g⟩, ⟨d - 1150,2 * d - 2300⟩,⟨0, planeOrder q g⟩] i
 abbrev Powers := Fin 6 → ℕ
 def factorDegree (j : Fin 6) : ℤ := if j = 5 then 2 else 1
 def factorFlag (j : Fin 6) (i : Fin 3) : Flag :=
@@ -545,34 +545,34 @@ def cumulative (d w : ℤ) : ℤ :=
     (u + 2) ^ 2 / 4 - triangular (max 0 (u - d))
 def columnCount (q : ℕ) (g : ℤ) : ℤ :=
   let d : ℤ := residualDegree q
-  cumulative d 2268 - cumulative d (min 2268 (-g - 1))
+  cumulative d 2300 - cumulative d (min 2300 (-g - 1))
 def blockBound (q : ℕ) (g : ℤ) (p : Powers) : ℕ :=
   if planeOrder q g ≤ 0 then 0 else
     let base := kernelLower (residualDegree q) (initialFlag q g)
     let shifted := kernelLower (remainingDegree q p) (remainingFlag q g p)
     (columnCount q g - max 0 (max base shifted)).toNat
 def gradeBound (p : ℕ → ℕ → Powers) (q : ℕ) : ℕ :=
-  ∑ k ∈ Finset.range 7268, blockBound q (offset k) (p q k)
+  ∑ k ∈ Finset.range 7332, blockBound q (offset k) (p q k)
 end
 end K1_13_4_2_2
 end
 section
 namespace K1_13_4_2_2_5
 def cost (w : ℤ) : ℤ := ((w + 1) / 2) * (w / 2 + 1)
-def columns (k : ℤ) : ℤ := 1288225 - cost (max 0 (2268 - k))
+def columns (k : ℤ) : ℤ := 1324801 - cost (max 0 (2300 - k))
 def linearPower (k t : ℤ) : ℤ := t - 2 * k - 1
-def conicPower (k t : ℤ) : ℤ := 2 * t - 2269 - k
+def conicPower (k t : ℤ) : ℤ := 2 * t - 2301 - k
 def linearAt (both : Bool) (k t : ℤ) : ℤ :=
   if both then linearPower k t else 0
 def shiftedRank (both : Bool) (k t : ℤ) : ℤ :=
   let n := linearAt both k t
   let m := conicPower k t
-  columns k + cost (2268 - k - 2 * n - m) + cost (t - n - 2 * m) -
-    (1135 - n - m) ^ 2
+  columns k + cost (2300 - k - 2 * n - m) + cost (t - n - 2 * m) -
+    (1151 - n - m) ^ 2
 def admissible (both : Bool) (k l r : ℤ) : Prop :=
   (if both then 0 ≤ linearPower k l else linearPower k r ≤ 0) ∧
-    0 ≤ conicPower k l ∧ linearAt both k r + conicPower k r ≤ 1134 ∧
-    0 ≤ 2268 - k - 2 * linearAt both k r - conicPower k r ∧
+    0 ≤ conicPower k l ∧ linearAt both k r + conicPower k r ≤ 1150 ∧
+    0 ≤ 2300 - k - 2 * linearAt both k r - conicPower k r ∧
     0 ≤ r - linearAt both k r - 2 * conicPower k r
 instance (both : Bool) (k l r : ℤ) : Decidable (admissible both k l r) := by
   unfold admissible
@@ -610,9 +610,9 @@ def modeSum (mode : Mode) (k start : ℤ) (len : ℕ) : ℤ :=
     let m := conicPower k start
     let s : ℤ := if both then 1 else 0
     (len : ℤ) * columns k +
-      sumCost (2268 - k - 2 * n - m) (-2 * s - 2) len +
+      sumCost (2300 - k - 2 * n - m) (-2 * s - 2) len +
       sumCost (start - n - 2 * m) (-3 - s) len -
-      sumSquare (1135 - n - m) (-2 * s - 4) len
+      sumSquare (1151 - n - m) (-2 * s - 4) len
 def endpoint (k start : ℤ) (mode : Mode) : ℕ → ℕ → ℕ → ℕ
   | 0, lo, _ => lo
   | fuel + 1, lo, hi =>
@@ -635,8 +635,8 @@ def parityBound (k : ℤ) : ℕ → ℤ → ℕ → ℤ
         modeSum mode k start width else (width : ℤ) * columns k
       bound + parityBound k fuel (start + 2 * width) (len - width)
 def offsetTotal (k : ℕ) : ℤ :=
-  let len := min 2732 (5000 - k)
-  let start : ℤ := 5001 - (k : ℤ) - len
+  let len := min 2732 (5032 - k)
+  let start : ℤ := 5033 - (k : ℤ) - len
   parityBound k 8 start ((len + 1) / 2) + parityBound k 8 (start + 1) (len / 2)
 def total (start : ℕ) : ℕ → ℤ
   | 0 => 0
@@ -661,107 +661,107 @@ private theorem budgetHigh_total_chunks (s width count : ℕ) :
   induction count with
   | zero => simp [total]
   | succ count ih => rw [Nat.succ_mul, budgetHigh_total_add, Finset.sum_range_succ, ih]
-private theorem budgetHigh_chunk2250 : total 2250 5 = 7962125622 :=
+private theorem budgetHigh_chunk2250 : total 2250 5 = 8257513894 :=
   by decide +kernel
-private theorem budgetHigh_chunk2255 : total 2255 5 = 7930009818 :=
+private theorem budgetHigh_chunk2255 : total 2255 5 = 8224705186 :=
   by decide +kernel
-private theorem budgetHigh_chunk2260 : total 2260 5 = 7897861942 :=
+private theorem budgetHigh_chunk2260 : total 2260 5 = 8191857414 :=
   by decide +kernel
-private theorem budgetHigh_chunk2265 : total 2265 5 = 7865682923 :=
+private theorem budgetHigh_chunk2265 : total 2265 5 = 8158971491 :=
   by decide +kernel
-private theorem budgetHigh_chunk2270 : total 2270 5 = 7833480575 :=
+private theorem budgetHigh_chunk2270 : total 2270 5 = 8126049309 :=
   by decide +kernel
-private theorem budgetHigh_chunk2275 : total 2275 5 = 7801274950 :=
+private theorem budgetHigh_chunk2275 : total 2275 5 = 8093091796 :=
   by decide +kernel
-private theorem budgetHigh_chunk2280 : total 2280 5 = 7769069325 :=
+private theorem budgetHigh_chunk2280 : total 2280 5 = 8060100829 :=
   by decide +kernel
-private theorem budgetHigh_chunk2285 : total 2285 5 = 7736863700 :=
+private theorem budgetHigh_chunk2285 : total 2285 5 = 8027077351 :=
   by decide +kernel
-private theorem budgetHigh_chunk2290 : total 2290 5 = 7704658075 :=
+private theorem budgetHigh_chunk2290 : total 2290 5 = 7994023224 :=
   by decide +kernel
-private theorem budgetHigh_chunk2295 : total 2295 5 = 7672452450 :=
+private theorem budgetHigh_chunk2295 : total 2295 5 = 7960939406 :=
   by decide +kernel
-private theorem budgetHigh_chunk2300 : total 2300 5 = 7640246825 :=
+private theorem budgetHigh_chunk2300 : total 2300 5 = 7927829025 :=
   by decide +kernel
-private theorem budgetHigh_chunk2305 : total 2305 5 = 7608041200 :=
+private theorem budgetHigh_chunk2305 : total 2305 5 = 7894709000 :=
   by decide +kernel
-private theorem budgetHigh_chunk2310 : total 2310 5 = 7575835575 :=
+private theorem budgetHigh_chunk2310 : total 2310 5 = 7861588975 :=
   by decide +kernel
-private theorem budgetHigh_chunk2315 : total 2315 5 = 7543629950 :=
+private theorem budgetHigh_chunk2315 : total 2315 5 = 7828468950 :=
   by decide +kernel
-private theorem budgetHigh_chunk2320 : total 2320 5 = 7511424325 :=
+private theorem budgetHigh_chunk2320 : total 2320 5 = 7795348925 :=
   by decide +kernel
-private theorem budgetHigh_chunk2325 : total 2325 5 = 7479218700 :=
+private theorem budgetHigh_chunk2325 : total 2325 5 = 7762228900 :=
   by decide +kernel
-private theorem budgetHigh_chunk2330 : total 2330 5 = 7447013075 :=
+private theorem budgetHigh_chunk2330 : total 2330 5 = 7729108875 :=
   by decide +kernel
-private theorem budgetHigh_chunk2335 : total 2335 5 = 7414807450 :=
+private theorem budgetHigh_chunk2335 : total 2335 5 = 7695988850 :=
   by decide +kernel
-private theorem budgetHigh_chunk2340 : total 2340 5 = 7382601825 :=
+private theorem budgetHigh_chunk2340 : total 2340 5 = 7662868825 :=
   by decide +kernel
-private theorem budgetHigh_chunk2345 : total 2345 5 = 7350396200 :=
+private theorem budgetHigh_chunk2345 : total 2345 5 = 7629748800 :=
   by decide +kernel
-private theorem budgetHigh_chunk2350 : total 2350 5 = 7318190575 :=
+private theorem budgetHigh_chunk2350 : total 2350 5 = 7596628775 :=
   by decide +kernel
-private theorem budgetHigh_chunk2355 : total 2355 5 = 7285984950 :=
+private theorem budgetHigh_chunk2355 : total 2355 5 = 7563508750 :=
   by decide +kernel
-private theorem budgetHigh_chunk2360 : total 2360 5 = 7253779325 :=
+private theorem budgetHigh_chunk2360 : total 2360 5 = 7530388725 :=
   by decide +kernel
-private theorem budgetHigh_chunk2365 : total 2365 5 = 7221573700 :=
+private theorem budgetHigh_chunk2365 : total 2365 5 = 7497268700 :=
   by decide +kernel
-private theorem budgetHigh_chunk2370 : total 2370 5 = 7189368075 :=
+private theorem budgetHigh_chunk2370 : total 2370 5 = 7464148675 :=
   by decide +kernel
-private theorem budgetHigh_chunk2375 : total 2375 5 = 7157162450 :=
+private theorem budgetHigh_chunk2375 : total 2375 5 = 7431028650 :=
   by decide +kernel
-private theorem budgetHigh_chunk2380 : total 2380 5 = 7124956825 :=
+private theorem budgetHigh_chunk2380 : total 2380 5 = 7397908625 :=
   by decide +kernel
-private theorem budgetHigh_chunk2385 : total 2385 5 = 7092751200 :=
+private theorem budgetHigh_chunk2385 : total 2385 5 = 7364788600 :=
   by decide +kernel
-private theorem budgetHigh_chunk2390 : total 2390 5 = 7060545575 :=
+private theorem budgetHigh_chunk2390 : total 2390 5 = 7331668575 :=
   by decide +kernel
-private theorem budgetHigh_chunk2395 : total 2395 5 = 7028339950 :=
+private theorem budgetHigh_chunk2395 : total 2395 5 = 7298548550 :=
   by decide +kernel
-private theorem budgetHigh_chunk2400 : total 2400 5 = 6996134325 :=
+private theorem budgetHigh_chunk2400 : total 2400 5 = 7265428525 :=
   by decide +kernel
-private theorem budgetHigh_chunk2405 : total 2405 5 = 6963928700 :=
+private theorem budgetHigh_chunk2405 : total 2405 5 = 7232308500 :=
   by decide +kernel
-private theorem budgetHigh_chunk2410 : total 2410 5 = 6931723075 :=
+private theorem budgetHigh_chunk2410 : total 2410 5 = 7199188475 :=
   by decide +kernel
-private theorem budgetHigh_chunk2415 : total 2415 5 = 6899517450 :=
+private theorem budgetHigh_chunk2415 : total 2415 5 = 7166068450 :=
   by decide +kernel
-private theorem budgetHigh_chunk2420 : total 2420 5 = 6867311825 :=
+private theorem budgetHigh_chunk2420 : total 2420 5 = 7132948425 :=
   by decide +kernel
-private theorem budgetHigh_chunk2425 : total 2425 5 = 6835106200 :=
+private theorem budgetHigh_chunk2425 : total 2425 5 = 7099828400 :=
   by decide +kernel
-private theorem budgetHigh_chunk2430 : total 2430 5 = 6802900575 :=
+private theorem budgetHigh_chunk2430 : total 2430 5 = 7066708375 :=
   by decide +kernel
-private theorem budgetHigh_chunk2435 : total 2435 5 = 6770694950 :=
+private theorem budgetHigh_chunk2435 : total 2435 5 = 7033588350 :=
   by decide +kernel
-private theorem budgetHigh_chunk2440 : total 2440 5 = 6738489325 :=
+private theorem budgetHigh_chunk2440 : total 2440 5 = 7000468325 :=
   by decide +kernel
-private theorem budgetHigh_chunk2445 : total 2445 5 = 6706283700 :=
+private theorem budgetHigh_chunk2445 : total 2445 5 = 6967348300 :=
   by decide +kernel
-private theorem budgetHigh_chunk2450 : total 2450 5 = 6674078075 :=
+private theorem budgetHigh_chunk2450 : total 2450 5 = 6934228275 :=
   by decide +kernel
-private theorem budgetHigh_chunk2455 : total 2455 5 = 6641872450 :=
+private theorem budgetHigh_chunk2455 : total 2455 5 = 6901108250 :=
   by decide +kernel
-private theorem budgetHigh_chunk2460 : total 2460 5 = 6609666825 :=
+private theorem budgetHigh_chunk2460 : total 2460 5 = 6867988225 :=
   by decide +kernel
-private theorem budgetHigh_chunk2465 : total 2465 5 = 6577461200 :=
+private theorem budgetHigh_chunk2465 : total 2465 5 = 6834868200 :=
   by decide +kernel
-private theorem budgetHigh_chunk2470 : total 2470 5 = 6545255575 :=
+private theorem budgetHigh_chunk2470 : total 2470 5 = 6801748175 :=
   by decide +kernel
-private theorem budgetHigh_chunk2475 : total 2475 5 = 6513049950 :=
+private theorem budgetHigh_chunk2475 : total 2475 5 = 6768628150 :=
   by decide +kernel
-private theorem budgetHigh_chunk2480 : total 2480 5 = 6480844325 :=
+private theorem budgetHigh_chunk2480 : total 2480 5 = 6735508125 :=
   by decide +kernel
-private theorem budgetHigh_chunk2485 : total 2485 5 = 6448638700 :=
+private theorem budgetHigh_chunk2485 : total 2485 5 = 6702388100 :=
   by decide +kernel
-private theorem budgetHigh_chunk2490 : total 2490 5 = 6416433075 :=
+private theorem budgetHigh_chunk2490 : total 2490 5 = 6669268075 :=
   by decide +kernel
-private theorem budgetHigh_chunk2495 : total 2495 5 = 6384227450 :=
+private theorem budgetHigh_chunk2495 : total 2495 5 = 6636148050 :=
   by decide +kernel
-theorem window9 : total 2250 250 = 358662964880 := by
+theorem window9 : total 2250 250 = 372373871400 := by
   rw [show 250 = 50 * 5 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk2250, budgetHigh_chunk2255, budgetHigh_chunk2260, budgetHigh_chunk2265,
@@ -778,107 +778,107 @@ theorem window9 : total 2250 250 = 358662964880 := by
     budgetHigh_chunk2470, budgetHigh_chunk2475, budgetHigh_chunk2480, budgetHigh_chunk2485,
     budgetHigh_chunk2490, budgetHigh_chunk2495]
   decide +kernel
-private theorem budgetHigh_chunk2500 : total 2500 5 = 6352021825 :=
+private theorem budgetHigh_chunk2500 : total 2500 5 = 6603028025 :=
   by decide +kernel
-private theorem budgetHigh_chunk2505 : total 2505 5 = 6319816200 :=
+private theorem budgetHigh_chunk2505 : total 2505 5 = 6569908000 :=
   by decide +kernel
-private theorem budgetHigh_chunk2510 : total 2510 5 = 6287610575 :=
+private theorem budgetHigh_chunk2510 : total 2510 5 = 6536787975 :=
   by decide +kernel
-private theorem budgetHigh_chunk2515 : total 2515 5 = 6255404950 :=
+private theorem budgetHigh_chunk2515 : total 2515 5 = 6503667950 :=
   by decide +kernel
-private theorem budgetHigh_chunk2520 : total 2520 5 = 6223199325 :=
+private theorem budgetHigh_chunk2520 : total 2520 5 = 6470547925 :=
   by decide +kernel
-private theorem budgetHigh_chunk2525 : total 2525 5 = 6190993700 :=
+private theorem budgetHigh_chunk2525 : total 2525 5 = 6437427900 :=
   by decide +kernel
-private theorem budgetHigh_chunk2530 : total 2530 5 = 6158788075 :=
+private theorem budgetHigh_chunk2530 : total 2530 5 = 6404307875 :=
   by decide +kernel
-private theorem budgetHigh_chunk2535 : total 2535 5 = 6126582450 :=
+private theorem budgetHigh_chunk2535 : total 2535 5 = 6371187850 :=
   by decide +kernel
-private theorem budgetHigh_chunk2540 : total 2540 5 = 6094376825 :=
+private theorem budgetHigh_chunk2540 : total 2540 5 = 6338067825 :=
   by decide +kernel
-private theorem budgetHigh_chunk2545 : total 2545 5 = 6062171200 :=
+private theorem budgetHigh_chunk2545 : total 2545 5 = 6304947800 :=
   by decide +kernel
-private theorem budgetHigh_chunk2550 : total 2550 5 = 6029965575 :=
+private theorem budgetHigh_chunk2550 : total 2550 5 = 6271827775 :=
   by decide +kernel
-private theorem budgetHigh_chunk2555 : total 2555 5 = 5997759950 :=
+private theorem budgetHigh_chunk2555 : total 2555 5 = 6238707750 :=
   by decide +kernel
-private theorem budgetHigh_chunk2560 : total 2560 5 = 5965554325 :=
+private theorem budgetHigh_chunk2560 : total 2560 5 = 6205587725 :=
   by decide +kernel
-private theorem budgetHigh_chunk2565 : total 2565 5 = 5933348700 :=
+private theorem budgetHigh_chunk2565 : total 2565 5 = 6172467700 :=
   by decide +kernel
-private theorem budgetHigh_chunk2570 : total 2570 5 = 5901143075 :=
+private theorem budgetHigh_chunk2570 : total 2570 5 = 6139347675 :=
   by decide +kernel
-private theorem budgetHigh_chunk2575 : total 2575 5 = 5868937450 :=
+private theorem budgetHigh_chunk2575 : total 2575 5 = 6106227650 :=
   by decide +kernel
-private theorem budgetHigh_chunk2580 : total 2580 5 = 5836731825 :=
+private theorem budgetHigh_chunk2580 : total 2580 5 = 6073107625 :=
   by decide +kernel
-private theorem budgetHigh_chunk2585 : total 2585 5 = 5804526200 :=
+private theorem budgetHigh_chunk2585 : total 2585 5 = 6039987600 :=
   by decide +kernel
-private theorem budgetHigh_chunk2590 : total 2590 5 = 5772320575 :=
+private theorem budgetHigh_chunk2590 : total 2590 5 = 6006867575 :=
   by decide +kernel
-private theorem budgetHigh_chunk2595 : total 2595 5 = 5740114950 :=
+private theorem budgetHigh_chunk2595 : total 2595 5 = 5973747550 :=
   by decide +kernel
-private theorem budgetHigh_chunk2600 : total 2600 5 = 5707909325 :=
+private theorem budgetHigh_chunk2600 : total 2600 5 = 5940627525 :=
   by decide +kernel
-private theorem budgetHigh_chunk2605 : total 2605 5 = 5675703700 :=
+private theorem budgetHigh_chunk2605 : total 2605 5 = 5907507500 :=
   by decide +kernel
-private theorem budgetHigh_chunk2610 : total 2610 5 = 5643498075 :=
+private theorem budgetHigh_chunk2610 : total 2610 5 = 5874387475 :=
   by decide +kernel
-private theorem budgetHigh_chunk2615 : total 2615 5 = 5611292450 :=
+private theorem budgetHigh_chunk2615 : total 2615 5 = 5841267450 :=
   by decide +kernel
-private theorem budgetHigh_chunk2620 : total 2620 5 = 5579086825 :=
+private theorem budgetHigh_chunk2620 : total 2620 5 = 5808147425 :=
   by decide +kernel
-private theorem budgetHigh_chunk2625 : total 2625 5 = 5546881200 :=
+private theorem budgetHigh_chunk2625 : total 2625 5 = 5775027400 :=
   by decide +kernel
-private theorem budgetHigh_chunk2630 : total 2630 5 = 5514675575 :=
+private theorem budgetHigh_chunk2630 : total 2630 5 = 5741907375 :=
   by decide +kernel
-private theorem budgetHigh_chunk2635 : total 2635 5 = 5482469950 :=
+private theorem budgetHigh_chunk2635 : total 2635 5 = 5708787350 :=
   by decide +kernel
-private theorem budgetHigh_chunk2640 : total 2640 5 = 5450264325 :=
+private theorem budgetHigh_chunk2640 : total 2640 5 = 5675667325 :=
   by decide +kernel
-private theorem budgetHigh_chunk2645 : total 2645 5 = 5418058700 :=
+private theorem budgetHigh_chunk2645 : total 2645 5 = 5642547300 :=
   by decide +kernel
-private theorem budgetHigh_chunk2650 : total 2650 5 = 5385853075 :=
+private theorem budgetHigh_chunk2650 : total 2650 5 = 5609427275 :=
   by decide +kernel
-private theorem budgetHigh_chunk2655 : total 2655 5 = 5353647450 :=
+private theorem budgetHigh_chunk2655 : total 2655 5 = 5576307250 :=
   by decide +kernel
-private theorem budgetHigh_chunk2660 : total 2660 5 = 5321441825 :=
+private theorem budgetHigh_chunk2660 : total 2660 5 = 5543187225 :=
   by decide +kernel
-private theorem budgetHigh_chunk2665 : total 2665 5 = 5289236200 :=
+private theorem budgetHigh_chunk2665 : total 2665 5 = 5510067200 :=
   by decide +kernel
-private theorem budgetHigh_chunk2670 : total 2670 5 = 5257030575 :=
+private theorem budgetHigh_chunk2670 : total 2670 5 = 5476947175 :=
   by decide +kernel
-private theorem budgetHigh_chunk2675 : total 2675 5 = 5224824950 :=
+private theorem budgetHigh_chunk2675 : total 2675 5 = 5443827150 :=
   by decide +kernel
-private theorem budgetHigh_chunk2680 : total 2680 5 = 5192619325 :=
+private theorem budgetHigh_chunk2680 : total 2680 5 = 5410707125 :=
   by decide +kernel
-private theorem budgetHigh_chunk2685 : total 2685 5 = 5160413700 :=
+private theorem budgetHigh_chunk2685 : total 2685 5 = 5377587100 :=
   by decide +kernel
-private theorem budgetHigh_chunk2690 : total 2690 5 = 5128208075 :=
+private theorem budgetHigh_chunk2690 : total 2690 5 = 5344467075 :=
   by decide +kernel
-private theorem budgetHigh_chunk2695 : total 2695 5 = 5096002450 :=
+private theorem budgetHigh_chunk2695 : total 2695 5 = 5311347050 :=
   by decide +kernel
-private theorem budgetHigh_chunk2700 : total 2700 5 = 5063796825 :=
+private theorem budgetHigh_chunk2700 : total 2700 5 = 5278227025 :=
   by decide +kernel
-private theorem budgetHigh_chunk2705 : total 2705 5 = 5031591200 :=
+private theorem budgetHigh_chunk2705 : total 2705 5 = 5245107000 :=
   by decide +kernel
-private theorem budgetHigh_chunk2710 : total 2710 5 = 4999385575 :=
+private theorem budgetHigh_chunk2710 : total 2710 5 = 5211986975 :=
   by decide +kernel
-private theorem budgetHigh_chunk2715 : total 2715 5 = 4967179950 :=
+private theorem budgetHigh_chunk2715 : total 2715 5 = 5178866950 :=
   by decide +kernel
-private theorem budgetHigh_chunk2720 : total 2720 5 = 4934974325 :=
+private theorem budgetHigh_chunk2720 : total 2720 5 = 5145746925 :=
   by decide +kernel
-private theorem budgetHigh_chunk2725 : total 2725 5 = 4902768700 :=
+private theorem budgetHigh_chunk2725 : total 2725 5 = 5112626900 :=
   by decide +kernel
-private theorem budgetHigh_chunk2730 : total 2730 5 = 4870567614 :=
+private theorem budgetHigh_chunk2730 : total 2730 5 = 5079511478 :=
   by decide +kernel
-private theorem budgetHigh_chunk2735 : total 2735 5 = 4838448171 :=
+private theorem budgetHigh_chunk2735 : total 2735 5 = 5046478851 :=
   by decide +kernel
-private theorem budgetHigh_chunk2740 : total 2740 5 = 4806469124 :=
+private theorem budgetHigh_chunk2740 : total 2740 5 = 5013588604 :=
   by decide +kernel
-private theorem budgetHigh_chunk2745 : total 2745 5 = 4774631296 :=
+private theorem budgetHigh_chunk2745 : total 2745 5 = 4980841576 :=
   by decide +kernel
-theorem window10 : total 2500 250 = 278150298280 := by
+theorem window10 : total 2500 250 = 289580483784 := by
   rw [show 250 = 50 * 5 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk2500, budgetHigh_chunk2505, budgetHigh_chunk2510, budgetHigh_chunk2515,
@@ -895,243 +895,243 @@ theorem window10 : total 2500 250 = 278150298280 := by
     budgetHigh_chunk2720, budgetHigh_chunk2725, budgetHigh_chunk2730, budgetHigh_chunk2735,
     budgetHigh_chunk2740, budgetHigh_chunk2745]
   decide +kernel
-private theorem budgetHigh_chunk2750 : total 2750 25 = 23400509839 :=
+private theorem budgetHigh_chunk2750 : total 2750 25 = 24417993239 :=
   by decide +kernel
-private theorem budgetHigh_chunk2775 : total 2775 25 = 22625567261 :=
+private theorem budgetHigh_chunk2775 : total 2775 25 = 23620620661 :=
   by decide +kernel
-private theorem budgetHigh_chunk2800 : total 2800 25 = 21867925464 :=
+private theorem budgetHigh_chunk2800 : total 2800 25 = 22840798864 :=
   by decide +kernel
-private theorem budgetHigh_chunk2825 : total 2825 25 = 21127389136 :=
+private theorem budgetHigh_chunk2825 : total 2825 25 = 22078332536 :=
   by decide +kernel
-private theorem budgetHigh_chunk2850 : total 2850 25 = 20403762964 :=
+private theorem budgetHigh_chunk2850 : total 2850 25 = 21333026364 :=
   by decide +kernel
-private theorem budgetHigh_chunk2875 : total 2875 25 = 19696851636 :=
+private theorem budgetHigh_chunk2875 : total 2875 25 = 20604685036 :=
   by decide +kernel
-private theorem budgetHigh_chunk2900 : total 2900 25 = 19006459839 :=
+private theorem budgetHigh_chunk2900 : total 2900 25 = 19893113239 :=
   by decide +kernel
-private theorem budgetHigh_chunk2925 : total 2925 25 = 18332392261 :=
+private theorem budgetHigh_chunk2925 : total 2925 25 = 19198115661 :=
   by decide +kernel
-private theorem budgetHigh_chunk2950 : total 2950 25 = 17674453589 :=
+private theorem budgetHigh_chunk2950 : total 2950 25 = 18519496989 :=
   by decide +kernel
-private theorem budgetHigh_chunk2975 : total 2975 25 = 17032448511 :=
+private theorem budgetHigh_chunk2975 : total 2975 25 = 17857061911 :=
   by decide +kernel
-theorem window11 : total 2750 250 = 201167760500 := by
+theorem window11 : total 2750 250 = 210363244500 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk2750, budgetHigh_chunk2775, budgetHigh_chunk2800, budgetHigh_chunk2825,
     budgetHigh_chunk2850, budgetHigh_chunk2875, budgetHigh_chunk2900, budgetHigh_chunk2925,
     budgetHigh_chunk2950, budgetHigh_chunk2975]
   decide +kernel
-private theorem budgetHigh_chunk3000 : total 3000 25 = 16406181714 :=
+private theorem budgetHigh_chunk3000 : total 3000 25 = 17210615114 :=
   by decide +kernel
-private theorem budgetHigh_chunk3025 : total 3025 25 = 15795457886 :=
+private theorem budgetHigh_chunk3025 : total 3025 25 = 16579961286 :=
   by decide +kernel
-private theorem budgetHigh_chunk3050 : total 3050 25 = 15200081714 :=
+private theorem budgetHigh_chunk3050 : total 3050 25 = 15964905114 :=
   by decide +kernel
-private theorem budgetHigh_chunk3075 : total 3075 25 = 14619857886 :=
+private theorem budgetHigh_chunk3075 : total 3075 25 = 15365251286 :=
   by decide +kernel
-private theorem budgetHigh_chunk3100 : total 3100 25 = 14054591089 :=
+private theorem budgetHigh_chunk3100 : total 3100 25 = 14780804489 :=
   by decide +kernel
-private theorem budgetHigh_chunk3125 : total 3125 25 = 13504086011 :=
+private theorem budgetHigh_chunk3125 : total 3125 25 = 14211369411 :=
   by decide +kernel
-private theorem budgetHigh_chunk3150 : total 3150 25 = 12968147339 :=
+private theorem budgetHigh_chunk3150 : total 3150 25 = 13656750739 :=
   by decide +kernel
-private theorem budgetHigh_chunk3175 : total 3175 25 = 12446579761 :=
+private theorem budgetHigh_chunk3175 : total 3175 25 = 13116753161 :=
   by decide +kernel
-private theorem budgetHigh_chunk3200 : total 3200 25 = 11939187964 :=
+private theorem budgetHigh_chunk3200 : total 3200 25 = 12591181364 :=
   by decide +kernel
-private theorem budgetHigh_chunk3225 : total 3225 25 = 11445776636 :=
+private theorem budgetHigh_chunk3225 : total 3225 25 = 12079840036 :=
   by decide +kernel
-theorem window12 : total 3000 250 = 138379948000 := by
+theorem window12 : total 3000 250 = 145557432000 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk3000, budgetHigh_chunk3025, budgetHigh_chunk3050, budgetHigh_chunk3075,
     budgetHigh_chunk3100, budgetHigh_chunk3125, budgetHigh_chunk3150, budgetHigh_chunk3175,
     budgetHigh_chunk3200, budgetHigh_chunk3225]
   decide +kernel
-private theorem budgetHigh_chunk3250 : total 3250 25 = 10966150464 :=
+private theorem budgetHigh_chunk3250 : total 3250 25 = 11582533864 :=
   by decide +kernel
-private theorem budgetHigh_chunk3275 : total 3275 25 = 10500114136 :=
+private theorem budgetHigh_chunk3275 : total 3275 25 = 11099067536 :=
   by decide +kernel
-private theorem budgetHigh_chunk3300 : total 3300 25 = 10047472339 :=
+private theorem budgetHigh_chunk3300 : total 3300 25 = 10629245739 :=
   by decide +kernel
-private theorem budgetHigh_chunk3325 : total 3325 25 = 9608029761 :=
+private theorem budgetHigh_chunk3325 : total 3325 25 = 10172873161 :=
   by decide +kernel
-private theorem budgetHigh_chunk3350 : total 3350 25 = 9181591089 :=
+private theorem budgetHigh_chunk3350 : total 3350 25 = 9729754489 :=
   by decide +kernel
-private theorem budgetHigh_chunk3375 : total 3375 25 = 8767961011 :=
+private theorem budgetHigh_chunk3375 : total 3375 25 = 9299694411 :=
   by decide +kernel
-private theorem budgetHigh_chunk3400 : total 3400 25 = 8366944214 :=
+private theorem budgetHigh_chunk3400 : total 3400 25 = 8882497614 :=
   by decide +kernel
-private theorem budgetHigh_chunk3425 : total 3425 25 = 7978345386 :=
+private theorem budgetHigh_chunk3425 : total 3425 25 = 8477968786 :=
   by decide +kernel
-private theorem budgetHigh_chunk3450 : total 3450 25 = 7601969214 :=
+private theorem budgetHigh_chunk3450 : total 3450 25 = 8085912614 :=
   by decide +kernel
-private theorem budgetHigh_chunk3475 : total 3475 25 = 7237620386 :=
+private theorem budgetHigh_chunk3475 : total 3475 25 = 7706133786 :=
   by decide +kernel
-theorem window13 : total 3250 250 = 90256198000 := by
+theorem window13 : total 3250 250 = 95665682000 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk3250, budgetHigh_chunk3275, budgetHigh_chunk3300, budgetHigh_chunk3325,
     budgetHigh_chunk3350, budgetHigh_chunk3375, budgetHigh_chunk3400, budgetHigh_chunk3425,
     budgetHigh_chunk3450, budgetHigh_chunk3475]
   decide +kernel
-private theorem budgetHigh_chunk3500 : total 3500 25 = 6885103589 :=
+private theorem budgetHigh_chunk3500 : total 3500 25 = 7338436989 :=
   by decide +kernel
-private theorem budgetHigh_chunk3525 : total 3525 25 = 6544223511 :=
+private theorem budgetHigh_chunk3525 : total 3525 25 = 6982626911 :=
   by decide +kernel
-private theorem budgetHigh_chunk3550 : total 3550 25 = 6214784839 :=
+private theorem budgetHigh_chunk3550 : total 3550 25 = 6638508239 :=
   by decide +kernel
-private theorem budgetHigh_chunk3575 : total 3575 25 = 5896592261 :=
+private theorem budgetHigh_chunk3575 : total 3575 25 = 6305885661 :=
   by decide +kernel
-private theorem budgetHigh_chunk3600 : total 3600 25 = 5589450464 :=
+private theorem budgetHigh_chunk3600 : total 3600 25 = 5984563864 :=
   by decide +kernel
-private theorem budgetHigh_chunk3625 : total 3625 25 = 5293164136 :=
+private theorem budgetHigh_chunk3625 : total 3625 25 = 5674347536 :=
   by decide +kernel
-private theorem budgetHigh_chunk3650 : total 3650 25 = 5007537964 :=
+private theorem budgetHigh_chunk3650 : total 3650 25 = 5375041364 :=
   by decide +kernel
-private theorem budgetHigh_chunk3675 : total 3675 25 = 4732376636 :=
+private theorem budgetHigh_chunk3675 : total 3675 25 = 5086450036 :=
   by decide +kernel
-private theorem budgetHigh_chunk3700 : total 3700 25 = 4467484839 :=
+private theorem budgetHigh_chunk3700 : total 3700 25 = 4808378239 :=
   by decide +kernel
-private theorem budgetHigh_chunk3725 : total 3725 25 = 4212667261 :=
+private theorem budgetHigh_chunk3725 : total 3725 25 = 4540630661 :=
   by decide +kernel
-theorem window14 : total 3500 250 = 54843385500 := by
+theorem window14 : total 3500 250 = 58734869500 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk3500, budgetHigh_chunk3525, budgetHigh_chunk3550, budgetHigh_chunk3575,
     budgetHigh_chunk3600, budgetHigh_chunk3625, budgetHigh_chunk3650, budgetHigh_chunk3675,
     budgetHigh_chunk3700, budgetHigh_chunk3725]
   decide +kernel
-private theorem budgetHigh_chunk3750 : total 3750 25 = 3967728589 :=
+private theorem budgetHigh_chunk3750 : total 3750 25 = 4283011989 :=
   by decide +kernel
-private theorem budgetHigh_chunk3775 : total 3775 25 = 3732473511 :=
+private theorem budgetHigh_chunk3775 : total 3775 25 = 4035326911 :=
   by decide +kernel
-private theorem budgetHigh_chunk3800 : total 3800 25 = 3506706714 :=
+private theorem budgetHigh_chunk3800 : total 3800 25 = 3797380114 :=
   by decide +kernel
-private theorem budgetHigh_chunk3825 : total 3825 25 = 3290232886 :=
+private theorem budgetHigh_chunk3825 : total 3825 25 = 3568976286 :=
   by decide +kernel
-private theorem budgetHigh_chunk3850 : total 3850 25 = 3082856714 :=
+private theorem budgetHigh_chunk3850 : total 3850 25 = 3349920114 :=
   by decide +kernel
-private theorem budgetHigh_chunk3875 : total 3875 25 = 2884382886 :=
+private theorem budgetHigh_chunk3875 : total 3875 25 = 3140016286 :=
   by decide +kernel
-private theorem budgetHigh_chunk3900 : total 3900 25 = 2694616089 :=
+private theorem budgetHigh_chunk3900 : total 3900 25 = 2939069489 :=
   by decide +kernel
-private theorem budgetHigh_chunk3925 : total 3925 25 = 2513361011 :=
+private theorem budgetHigh_chunk3925 : total 3925 25 = 2746884411 :=
   by decide +kernel
-private theorem budgetHigh_chunk3950 : total 3950 25 = 2340422339 :=
+private theorem budgetHigh_chunk3950 : total 3950 25 = 2563265739 :=
   by decide +kernel
-private theorem budgetHigh_chunk3975 : total 3975 25 = 2175604761 :=
+private theorem budgetHigh_chunk3975 : total 3975 25 = 2388018161 :=
   by decide +kernel
-theorem window15 : total 3750 250 = 30188385500 := by
+theorem window15 : total 3750 250 = 32811869500 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk3750, budgetHigh_chunk3775, budgetHigh_chunk3800, budgetHigh_chunk3825,
     budgetHigh_chunk3850, budgetHigh_chunk3875, budgetHigh_chunk3900, budgetHigh_chunk3925,
     budgetHigh_chunk3950, budgetHigh_chunk3975]
   decide +kernel
-private theorem budgetHigh_chunk4000 : total 4000 25 = 2018712964 :=
+private theorem budgetHigh_chunk4000 : total 4000 25 = 2220946364 :=
   by decide +kernel
-private theorem budgetHigh_chunk4025 : total 4025 25 = 1869551636 :=
+private theorem budgetHigh_chunk4025 : total 4025 25 = 2061855036 :=
   by decide +kernel
-private theorem budgetHigh_chunk4050 : total 4050 25 = 1727925464 :=
+private theorem budgetHigh_chunk4050 : total 4050 25 = 1910548864 :=
   by decide +kernel
-private theorem budgetHigh_chunk4075 : total 4075 25 = 1593639136 :=
+private theorem budgetHigh_chunk4075 : total 4075 25 = 1766832536 :=
   by decide +kernel
-private theorem budgetHigh_chunk4100 : total 4100 25 = 1466497339 :=
+private theorem budgetHigh_chunk4100 : total 4100 25 = 1630510739 :=
   by decide +kernel
-private theorem budgetHigh_chunk4125 : total 4125 25 = 1346304761 :=
+private theorem budgetHigh_chunk4125 : total 4125 25 = 1501388161 :=
   by decide +kernel
-private theorem budgetHigh_chunk4150 : total 4150 25 = 1232866089 :=
+private theorem budgetHigh_chunk4150 : total 4150 25 = 1379269489 :=
   by decide +kernel
-private theorem budgetHigh_chunk4175 : total 4175 25 = 1125986011 :=
+private theorem budgetHigh_chunk4175 : total 4175 25 = 1263959411 :=
   by decide +kernel
-private theorem budgetHigh_chunk4200 : total 4200 25 = 1025469214 :=
+private theorem budgetHigh_chunk4200 : total 4200 25 = 1155262614 :=
   by decide +kernel
-private theorem budgetHigh_chunk4225 : total 4225 25 = 931120386 :=
+private theorem budgetHigh_chunk4225 : total 4225 25 = 1052983786 :=
   by decide +kernel
-theorem window16 : total 4000 250 = 14338073000 := by
+theorem window16 : total 4000 250 = 15943557000 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk4000, budgetHigh_chunk4025, budgetHigh_chunk4050, budgetHigh_chunk4075,
     budgetHigh_chunk4100, budgetHigh_chunk4125, budgetHigh_chunk4150, budgetHigh_chunk4175,
     budgetHigh_chunk4200, budgetHigh_chunk4225]
   decide +kernel
-private theorem budgetHigh_chunk4250 : total 4250 25 = 842744214 :=
+private theorem budgetHigh_chunk4250 : total 4250 25 = 956927614 :=
   by decide +kernel
-private theorem budgetHigh_chunk4275 : total 4275 25 = 760145386 :=
+private theorem budgetHigh_chunk4275 : total 4275 25 = 866898786 :=
   by decide +kernel
-private theorem budgetHigh_chunk4300 : total 4300 25 = 683128589 :=
+private theorem budgetHigh_chunk4300 : total 4300 25 = 782701989 :=
   by decide +kernel
-private theorem budgetHigh_chunk4325 : total 4325 25 = 611498511 :=
+private theorem budgetHigh_chunk4325 : total 4325 25 = 704141911 :=
   by decide +kernel
-private theorem budgetHigh_chunk4350 : total 4350 25 = 545059839 :=
+private theorem budgetHigh_chunk4350 : total 4350 25 = 631023239 :=
   by decide +kernel
-private theorem budgetHigh_chunk4375 : total 4375 25 = 483617261 :=
+private theorem budgetHigh_chunk4375 : total 4375 25 = 563150661 :=
   by decide +kernel
-private theorem budgetHigh_chunk4400 : total 4400 25 = 426975464 :=
+private theorem budgetHigh_chunk4400 : total 4400 25 = 500328864 :=
   by decide +kernel
-private theorem budgetHigh_chunk4425 : total 4425 25 = 374939136 :=
+private theorem budgetHigh_chunk4425 : total 4425 25 = 442362536 :=
   by decide +kernel
-private theorem budgetHigh_chunk4450 : total 4450 25 = 327312964 :=
+private theorem budgetHigh_chunk4450 : total 4450 25 = 389056364 :=
   by decide +kernel
-private theorem budgetHigh_chunk4475 : total 4475 25 = 283901636 :=
+private theorem budgetHigh_chunk4475 : total 4475 25 = 340215036 :=
   by decide +kernel
-theorem window17 : total 4250 250 = 5339323000 := by
+theorem window17 : total 4250 250 = 6176807000 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk4250, budgetHigh_chunk4275, budgetHigh_chunk4300, budgetHigh_chunk4325,
     budgetHigh_chunk4350, budgetHigh_chunk4375, budgetHigh_chunk4400, budgetHigh_chunk4425,
     budgetHigh_chunk4450, budgetHigh_chunk4475]
   decide +kernel
-private theorem budgetHigh_chunk4500 : total 4500 25 = 244509839 :=
+private theorem budgetHigh_chunk4500 : total 4500 25 = 295643239 :=
   by decide +kernel
-private theorem budgetHigh_chunk4525 : total 4525 25 = 208942261 :=
+private theorem budgetHigh_chunk4525 : total 4525 25 = 255145661 :=
   by decide +kernel
-private theorem budgetHigh_chunk4550 : total 4550 25 = 177003589 :=
+private theorem budgetHigh_chunk4550 : total 4550 25 = 218526989 :=
   by decide +kernel
-private theorem budgetHigh_chunk4575 : total 4575 25 = 148498511 :=
+private theorem budgetHigh_chunk4575 : total 4575 25 = 185591911 :=
   by decide +kernel
-private theorem budgetHigh_chunk4600 : total 4600 25 = 123231714 :=
+private theorem budgetHigh_chunk4600 : total 4600 25 = 156145114 :=
   by decide +kernel
-private theorem budgetHigh_chunk4625 : total 4625 25 = 101007886 :=
+private theorem budgetHigh_chunk4625 : total 4625 25 = 129991286 :=
   by decide +kernel
-private theorem budgetHigh_chunk4650 : total 4650 25 = 81631714 :=
+private theorem budgetHigh_chunk4650 : total 4650 25 = 106935114 :=
   by decide +kernel
-private theorem budgetHigh_chunk4675 : total 4675 25 = 64907886 :=
+private theorem budgetHigh_chunk4675 : total 4675 25 = 86781286 :=
   by decide +kernel
-private theorem budgetHigh_chunk4700 : total 4700 25 = 50641089 :=
+private theorem budgetHigh_chunk4700 : total 4700 25 = 69334489 :=
   by decide +kernel
-private theorem budgetHigh_chunk4725 : total 4725 25 = 38636011 :=
+private theorem budgetHigh_chunk4725 : total 4725 25 = 54399411 :=
   by decide +kernel
-theorem window18 : total 4500 250 = 1239010500 := by
+theorem window18 : total 4500 250 = 1558494500 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk4500, budgetHigh_chunk4525, budgetHigh_chunk4550, budgetHigh_chunk4575,
     budgetHigh_chunk4600, budgetHigh_chunk4625, budgetHigh_chunk4650, budgetHigh_chunk4675,
     budgetHigh_chunk4700, budgetHigh_chunk4725]
   decide +kernel
-private theorem budgetHigh_chunk4750 : total 4750 25 = 28697339 :=
+private theorem budgetHigh_chunk4750 : total 4750 25 = 41780739 :=
   by decide +kernel
-private theorem budgetHigh_chunk4775 : total 4775 25 = 20629761 :=
+private theorem budgetHigh_chunk4775 : total 4775 25 = 31283161 :=
   by decide +kernel
-private theorem budgetHigh_chunk4800 : total 4800 25 = 14237964 :=
+private theorem budgetHigh_chunk4800 : total 4800 25 = 22711364 :=
   by decide +kernel
-private theorem budgetHigh_chunk4825 : total 4825 25 = 9326636 :=
+private theorem budgetHigh_chunk4825 : total 4825 25 = 15870036 :=
   by decide +kernel
-private theorem budgetHigh_chunk4850 : total 4850 25 = 5700464 :=
+private theorem budgetHigh_chunk4850 : total 4850 25 = 10563864 :=
   by decide +kernel
-private theorem budgetHigh_chunk4875 : total 4875 25 = 3164136 :=
+private theorem budgetHigh_chunk4875 : total 4875 25 = 6597536 :=
   by decide +kernel
-private theorem budgetHigh_chunk4900 : total 4900 25 = 1522339 :=
+private theorem budgetHigh_chunk4900 : total 4900 25 = 3775739 :=
   by decide +kernel
-private theorem budgetHigh_chunk4925 : total 4925 25 = 579761 :=
+private theorem budgetHigh_chunk4925 : total 4925 25 = 1903161 :=
   by decide +kernel
-private theorem budgetHigh_chunk4950 : total 4950 25 = 141089 :=
+private theorem budgetHigh_chunk4950 : total 4950 25 = 784489 :=
   by decide +kernel
-private theorem budgetHigh_chunk4975 : total 4975 25 = 11011 :=
+private theorem budgetHigh_chunk4975 : total 4975 25 = 224411 :=
   by decide +kernel
-theorem window19 : total 4750 250 = 84010500 := by
+theorem window19 : total 4750 250 = 135494500 := by
   rw [show 250 = 10 * 25 by decide, budgetHigh_total_chunks]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul,
     Nat.reduceAdd, budgetHigh_chunk4750, budgetHigh_chunk4775, budgetHigh_chunk4800, budgetHigh_chunk4825,
@@ -1156,29 +1156,29 @@ private theorem lowCostOdd (x : ℤ) : cost (2*x-1) = x^2 := by
   rw [show (2*x-1+1)/2 = x by omega, show (2*x-1)/2 = x-1 by omega]
   ring
 private theorem lowRankBoth (k t : ℤ) :
-    shiftedRank true k t = columns k - (1135+k-t)^2 := by
-  change columns k + cost (2268-k-2*(t-2*k-1)-(2*t-2269-k)) +
-    cost (t-(t-2*k-1)-2*(2*t-2269-k)) - (1135-(t-2*k-1)-(2*t-2269-k))^2 = _
-  rw [show 2268-k-2*(t-2*k-1)-(2*t-2269-k) = 2*(2*(1135+k-t))-1 by ring,
-      show t-(t-2*k-1)-2*(2*t-2269-k) = 2*(2*(1135+k-t))-1 by ring,
+    shiftedRank true k t = columns k - (1151+k-t)^2 := by
+  change columns k + cost (2300-k-2*(t-2*k-1)-(2*t-2301-k)) +
+    cost (t-(t-2*k-1)-2*(2*t-2301-k)) - (1151-(t-2*k-1)-(2*t-2301-k))^2 = _
+  rw [show 2300-k-2*(t-2*k-1)-(2*t-2301-k) = 2*(2*(1151+k-t))-1 by ring,
+      show t-(t-2*k-1)-2*(2*t-2301-k) = 2*(2*(1151+k-t))-1 by ring,
       lowCostOdd]
   ring
 private theorem lowRankOneCol (k t : ℤ) :
-    shiftedRank false k t = columns k - (1135+k-t)^2 + cost (linearPower k t-1) := by
-  change columns k + cost (2268-k-2*0-(2*t-2269-k)) +
-    cost (t-0-2*(2*t-2269-k)) - (1135-0-(2*t-2269-k))^2 = _
-  rw [show 2268-k-2*0-(2*t-2269-k) = 2*(2269-t)-1 by ring, lowCostOdd,
-      show t-0-2*(2*t-2269-k) = (linearPower k t-1) + 2*(2*(1135+k-t)) by
+    shiftedRank false k t = columns k - (1151+k-t)^2 + cost (linearPower k t-1) := by
+  change columns k + cost (2300-k-2*0-(2*t-2301-k)) +
+    cost (t-0-2*(2*t-2301-k)) - (1151-0-(2*t-2301-k))^2 = _
+  rw [show 2300-k-2*0-(2*t-2301-k) = 2*(2301-t)-1 by ring, lowCostOdd,
+      show t-0-2*(2*t-2301-k) = (linearPower k t-1) + 2*(2*(1151+k-t)) by
         unfold linearPower; ring, lowCostShift]
   unfold linearPower
   ring
-private theorem lowRankOneEmpty (k t : ℤ) (hk : k ≤ 2268) :
+private theorem lowRankOneEmpty (k t : ℤ) (hk : k ≤ 2300) :
     shiftedRank false k t = cost t - cost (conicPower k t-1) := by
-  change columns k + cost (2268-k-2*0-(2*t-2269-k)) +
-    cost (t-0-2*(2*t-2269-k)) - (1135-0-(2*t-2269-k))^2 = _
-  rw [show 2268-k-2*0-(2*t-2269-k) = 2*(2269-t)-1 by ring, lowCostOdd,
-      show t-0-2*(2*t-2269-k) = t+2*(-(2*t-2269-k)) by ring, lowCostShift,
-      show conicPower k t-1 = (2268-k)+2*(t-2269) by unfold conicPower; ring,
+  change columns k + cost (2300-k-2*0-(2*t-2301-k)) +
+    cost (t-0-2*(2*t-2301-k)) - (1151-0-(2*t-2301-k))^2 = _
+  rw [show 2300-k-2*0-(2*t-2301-k) = 2*(2301-t)-1 by ring, lowCostOdd,
+      show t-0-2*(2*t-2301-k) = t+2*(-(2*t-2301-k)) by ring, lowCostShift,
+      show conicPower k t-1 = (2300-k)+2*(t-2301) by unfold conicPower; ring,
       lowCostShift]
   unfold columns
   rw [max_eq_right (by omega)]
@@ -1205,12 +1205,12 @@ private theorem lowGainLtSq (d q : ℤ) (hd : d ≤ 0) (h : -d < 2*q) :
   have h₁ := mul_le_mul_of_nonneg_right hl hb
   have h₂ := mul_lt_mul_of_pos_left hr hp
   nlinarith only [h₁, h₂]
-private theorem lowShiftTest (k t : ℤ) (hk : k ≤ 2268) :
+private theorem lowShiftTest (k t : ℤ) (hk : k ≤ 2300) :
     (admissible (decide (0 < linearPower k t)) k t t ∧
       shiftedRank (decide (0 < linearPower k t)) k t < min (columns k) (cost t)) ↔
-    2269+k ≤ 2*t ∧ t ≤ 2268 ∧ t ≤ k+1134 ∧ (2271+k ≤ 2*t ∨ 2*k+3 ≤ t) := by
+    2301+k ≤ 2*t ∧ t ≤ 2300 ∧ t ≤ k+1150 ∧ (2303+k ≤ 2*t ∨ 2*k+3 ≤ t) := by
   have hAdm : ∀ b : Bool, (b = decide (0 < linearPower k t)) →
-      (admissible b k t t ↔ 2269+k ≤ 2*t ∧ t ≤ 2268 ∧ t ≤ k+1134) := by
+      (admissible b k t t ↔ 2301+k ≤ 2*t ∧ t ≤ 2300 ∧ t ≤ k+1150) := by
     intro b hb
     cases b <;> simp [admissible, linearAt, linearPower, conicPower] at hb ⊢ <;> omega
   by_cases hb : 0 < linearPower k t
@@ -1228,7 +1228,7 @@ private theorem lowShiftTest (k t : ℤ) (hk : k ≤ 2268) :
     · rintro ⟨h₁,h₂,h₃,h₄⟩
       refine ⟨⟨h₁,h₂,h₃⟩, lt_min ?_ ?_⟩
       · rw [lowRankBoth]
-        have hq : 0 < 1135+k-t := by omega
+        have hq : 0 < 1151+k-t := by omega
         have hp := mul_pos hq hq
         nlinarith only [hp]
       · have hm := lowGain (conicPower k t) (by unfold conicPower; omega)
@@ -1249,26 +1249,26 @@ private theorem lowShiftTest (k t : ℤ) (hk : k ≤ 2268) :
     · rintro ⟨h₁,h₂,h₃,h₄⟩
       refine ⟨⟨h₁,h₂,h₃⟩, lt_min ?_ ?_⟩
       · rw [lowRankOneCol]
-        have hg := lowGainLtSq (linearPower k t) (1135+k-t)
+        have hg := lowGainLtSq (linearPower k t) (1151+k-t)
           (by omega) (by unfold linearPower; omega)
         omega
       · rw [lowRankOneEmpty k t hk]
         have hm := lowGain (conicPower k t) (by unfold conicPower; omega)
         unfold linearPower conicPower at *
         omega
-private def lowBegin (k : ℕ) := max ((k+2270)/2) (min ((k+2272)/2) (2*k+3))
-private def lowEnd (k : ℕ) := min 2269 (k+1135)
+private def lowBegin (k : ℕ) := max ((k+2302)/2) (min ((k+2304)/2) (2*k+3))
+private def lowEnd (k : ℕ) := min 2301 (k+1151)
 private def lowMiddle (k : ℕ) := min (2*k+2) (lowEnd k)
 private def lowMode (a b c t : ℕ) : Mode :=
   if t < a then .empty else if t < b then .shifted false
   else if t < c then .shifted true else .columns
 private abbrev lowGood (k : ℕ) : Prop :=
-  k ≤ 2217 ∧ (lowBegin k ≤ 2269-k ∨ cost ((lowBegin k : ℤ)-1) < columns k) ∧
-    columns k ≤ cost ((max (2269-k) (lowEnd k) : ℕ) : ℤ)
+  k ≤ 2249 ∧ (lowBegin k ≤ 2301-k ∨ cost ((lowBegin k : ℤ)-1) < columns k) ∧
+    columns k ≤ cost ((max (2301-k) (lowEnd k) : ℕ) : ℤ)
 private theorem lowCostMono {a b : ℤ} (ha : 0 ≤ a) (hab : a ≤ b) : cost a ≤ cost b := by
   unfold cost
   exact mul_le_mul (by omega) (by omega) (by omega) (by omega)
-private theorem lowMode_correct (k t : ℕ) (hg : lowGood k) (ht : 2269-k ≤ t) :
+private theorem lowMode_correct (k t : ℕ) (hg : lowGood k) (ht : 2301-k ≤ t) :
     chooseMode k t = lowMode (lowBegin k) (lowMiddle k) (lowEnd k) t := by
   obtain ⟨hk,hlo,hhi⟩ := hg
   unfold chooseMode
@@ -1279,14 +1279,14 @@ private theorem lowMode_correct (k t : ℕ) (hg : lowGood k) (ht : 2269-k ≤ t)
       rcases hlo with h | h
       · omega
       · exact lt_of_le_of_lt (lowCostMono (by positivity) (by omega)) h
-    have he : ¬ (2269+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2268 ∧ (t : ℤ) ≤ (k : ℤ)+1134 ∧
-        (2271+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ))) := by
+    have he : ¬ (2301+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2300 ∧ (t : ℤ) ≤ (k : ℤ)+1150 ∧
+        (2303+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ))) := by
       unfold lowBegin at ha; omega
     simp [not_le.mpr hlt, lowMode, ha]
     omega
   · by_cases hc : t < lowEnd k
-    · have hs : 2269+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2268 ∧ (t : ℤ) ≤ (k : ℤ)+1134 ∧
-          (2271+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ)) := by
+    · have hs : 2301+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2300 ∧ (t : ℤ) ≤ (k : ℤ)+1150 ∧
+          (2303+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ)) := by
         unfold lowBegin at ha; unfold lowEnd at hc; omega
       by_cases hb : t < lowMiddle k
       · have hp : ¬ 0 < linearPower k t := by
@@ -1295,8 +1295,8 @@ private theorem lowMode_correct (k t : ℕ) (hg : lowGood k) (ht : 2269-k ≤ t)
       · have hp : 0 < linearPower k t := by
           unfold lowMiddle at hb; unfold linearPower; omega
         simp [hs, hp, lowMode, ha, hb, hc]
-    · have he : ¬ (2269+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2268 ∧ (t : ℤ) ≤ (k : ℤ)+1134 ∧
-          (2271+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ))) := by
+    · have he : ¬ (2301+(k : ℤ) ≤ 2*(t : ℤ) ∧ (t : ℤ) ≤ 2300 ∧ (t : ℤ) ≤ (k : ℤ)+1150 ∧
+          (2303+(k : ℤ) ≤ 2*(t : ℤ) ∨ 2*(k : ℤ)+3 ≤ (t : ℤ))) := by
         unfold lowEnd at hc; omega
       have hle := hhi.trans (lowCostMono (b := (t : ℤ)) (by positivity) (by omega))
       have hb : ¬t < lowMiddle k := by unfold lowMiddle; omega
@@ -1367,21 +1367,21 @@ private theorem lowValid {k l r : ℤ} {mode : Mode}
     cases b <;> simp [admissible, valid] at h₁ h₂ ⊢ <;> tauto
 private def lowNatCost (t : ℕ) := ((t+1)/2)*(t/2+1)
 private def lowNatGain (t : ℕ) := (t/2)*((t+1)/2)
-private def lowNatCol (k : ℕ) := 1288225 - lowNatCost (2268-k)
+private def lowNatCol (k : ℕ) := 1324801 - lowNatCost (2300-k)
 private def lowLin (n : ℕ) := n*(n-1)/2
 private def lowSq (n : ℕ) := n*(n-1)*(2*n-1)/6
 private theorem lowNatCost_eq (t : ℕ) : (lowNatCost t : ℤ) = cost t := by
   simp [lowNatCost, cost, Int.natCast_ediv]
 private theorem lowNatGain_eq (t : ℕ) : (lowNatGain t : ℤ) = cost ((t : ℤ)-1) := by
   simp [lowNatGain, cost, Int.natCast_ediv, show ((t : ℤ)-1)/2+1 = ((t : ℤ)+1)/2 by omega]
-private theorem lowNatCol_eq (k : ℕ) (hk : k ≤ 2217) :
+private theorem lowNatCol_eq (k : ℕ) (hk : k ≤ 2249) :
     (lowNatCol k : ℤ) = columns k := by
-  have hm := lowCostMono (a := ((2268-k : ℕ) : ℤ)) (b := 2268) (by positivity) (by omega)
+  have hm := lowCostMono (a := ((2300-k : ℕ) : ℤ)) (b := 2300) (by positivity) (by omega)
   rw [← lowNatCost_eq] at hm
-  have hd : cost 2268 ≤ 1288225 := by decide
-  have hc : lowNatCost (2268-k) ≤ 1288225 := by omega
+  have hd : cost 2300 ≤ 1324801 := by decide
+  have hc : lowNatCost (2300-k) ≤ 1324801 := by omega
   simp [lowNatCol, columns, Nat.cast_sub hc, lowNatCost_eq,
-    Nat.cast_sub (by omega : k ≤ 2268), max_eq_right (by omega : (0:ℤ) ≤ 2268-k)]
+    Nat.cast_sub (by omega : k ≤ 2300), max_eq_right (by omega : (0:ℤ) ≤ 2300-k)]
 private theorem lowLin_eq (n : ℕ) (hn : 0 < n) : (lowLin n : ℤ) = linearSum n := by
   simp [lowLin, linearSum, Int.natCast_ediv, Nat.cast_sub (by omega : 1 ≤ n)]
 private theorem lowSq_eq (n : ℕ) (hn : 0 < n) : (lowSq n : ℤ) = squareSum n := by
@@ -1389,11 +1389,11 @@ private theorem lowSq_eq (n : ℕ) (hn : 0 < n) : (lowSq n : ℤ) = squareSum n 
     Nat.cast_sub (by omega : 1 ≤ 2*n)]
 private theorem lowSumBoth (k t : ℤ) (n : ℕ) :
     modeSum (.shifted true) k t n =
-      (n : ℤ)*columns k - sumSquare (1135+k-t) (-2) n := by
+      (n : ℤ)*columns k - sumSquare (1151+k-t) (-2) n := by
   have h := lowRankBoth k t
   simp [modeSum, shiftedRank, linearAt, sumCost, sumSquare, linearPower, conicPower] at h ⊢
   linear_combination (n : ℤ) * h
-private theorem lowSumOne (k t : ℤ) (n : ℕ) (hk : k ≤ 2268) :
+private theorem lowSumOne (k t : ℤ) (n : ℕ) (hk : k ≤ 2300) :
     modeSum (.shifted false) k t n =
       sumCost t 1 n - sumCost (conicPower k t-1) 2 n := by
   have h := lowRankOneEmpty k t hk
@@ -1408,12 +1408,12 @@ private def lowCharge (mode : Mode) (k t w : ℕ) : ℤ :=
   | .columns => (col : ℤ)
   | .empty => (e : ℤ)
   | .shifted false =>
-    let m := 2*t-(2269+k)
+    let m := 2*t-(2301+k)
     (e : ℤ) - ((w*lowNatGain m + 2*m*l + 4*s : ℕ) : ℤ)
   | .shifted true =>
-    let q := 1135+k-t
+    let q := 1151+k-t
     ((col+4*q*l : ℕ) : ℤ) - ((w*q^2 + 4*s : ℕ) : ℤ)
-private theorem lowCharge_eq (k t w : ℕ) (hk : k ≤ 2217) (hw : 0 < w)
+private theorem lowCharge_eq (k t w : ℕ) (hk : k ≤ 2249) (hw : 0 < w)
     (mode : Mode) (hm : chooseMode k t = mode) : modeSum mode k t w = lowCharge mode k t w := by
   cases mode with
   | columns => simp [lowCharge, modeSum, lowNatCol_eq k hk]
@@ -1422,13 +1422,13 @@ private theorem lowCharge_eq (k t w : ℕ) (hk : k ≤ 2217) (hw : 0 < w)
     have ha := lowAdmissible hm
     cases b with
     | false =>
-      have h : 2269+k ≤ 2*t := by simp [admissible, conicPower] at ha; omega
+      have h : 2301+k ≤ 2*t := by simp [admissible, conicPower] at ha; omega
       rw [lowSumOne _ _ _ (by omega)]
       simp [lowCharge, sumCost, lowNatCost_eq, lowNatGain_eq, lowLin_eq w hw, lowSq_eq w hw,
         Nat.cast_sub h, conicPower]
       ring_nf
     | true =>
-      have h : t ≤ 1135+k := by
+      have h : t ≤ 1151+k := by
         simp [admissible, linearAt, linearPower, conicPower] at ha; omega
       rw [lowSumBoth]
       simp [lowCharge, sumSquare, lowNatCol_eq k hk, lowLin_eq w hw, lowSq_eq w hw, Nat.cast_sub h]
@@ -1441,7 +1441,7 @@ private def lowParity (k a b c : ℕ) : ℕ → ℕ → ℕ → ℤ
       let w := lowWidth a b c t n
       lowCharge mode k t w + lowParity k a b c fuel (t+2*w) (n-w)
 private theorem lowParity_eq (k : ℕ) (hg : lowGood k) (fuel t n : ℕ)
-    (ht : 2269-k ≤ t) (hcap : n ≤ 4096) :
+    (ht : 2301-k ≤ t) (hcap : n ≤ 4096) :
     parityBound k fuel t n = lowParity k (lowBegin k) (lowMiddle k) (lowEnd k) fuel t n := by
   let a := lowBegin k
   let b := lowMiddle k
@@ -1471,8 +1471,8 @@ private theorem lowParity_eq (k : ℕ) (hg : lowGood k) (fuel t n : ℕ)
       simp only [parityBound, lowParity, ite_eq_right hn, hm, hw, ite_eq_left hv, hcharge]
       exact congrArg (_ + ·) tail
 private abbrev lowGoodN (k : ℕ) : Prop :=
-  k ≤ 2217 ∧ (lowBegin k ≤ 2269-k ∨ lowNatCost (lowBegin k-1) < lowNatCol k) ∧
-    lowNatCol k ≤ lowNatCost (max (2269-k) (lowEnd k))
+  k ≤ 2249 ∧ (lowBegin k ≤ 2301-k ∨ lowNatCost (lowBegin k-1) < lowNatCol k) ∧
+    lowNatCol k ≤ lowNatCost (max (2301-k) (lowEnd k))
 private theorem lowGood_of_nat {k : ℕ} (h : lowGoodN k) : lowGood k := by
   obtain ⟨hk, hlo, hhi⟩ := h
   refine ⟨hk, ?_, ?_⟩
@@ -1483,7 +1483,7 @@ private theorem lowGood_of_nat {k : ℕ} (h : lowGoodN k) : lowGood k := by
       rw [lowNatCost_eq, lowNatCol_eq k hk] at hcast
       have hab : 1 ≤ lowBegin k := by unfold lowBegin; omega
       simpa only [Nat.cast_sub hab, Nat.cast_one] using hcast
-  · have hcast : (lowNatCol k : ℤ) ≤ lowNatCost (max (2269-k) (lowEnd k)) := by exact_mod_cast hhi
+  · have hcast : (lowNatCol k : ℤ) ≤ lowNatCost (max (2301-k) (lowEnd k)) := by exact_mod_cast hhi
     simpa only [lowNatCol_eq k hk, lowNatCost_eq] using hcast
 private def lowStep (k : ℕ) (m : Mode) (u : ℕ) (next : ℕ → ℕ → ℤ) (t n : ℕ) : ℤ :=
   if n = 0 then 0 else
@@ -1544,7 +1544,7 @@ private theorem lowFour_eq (k a b c t n f : ℕ) :
 private def lowOffset (k : ℕ) : ℤ :=
   if lowGoodN k then
     let a := lowBegin k; let b := lowMiddle k; let c := lowEnd k
-    lowFour k a b c (2269-k) 1366 + lowFour k a b c (2270-k) 1366
+    lowFour k a b c (2301-k) 1366 + lowFour k a b c (2302-k) 1366
   else offsetTotal k
 private theorem lowOffset_eq (k : ℕ) : offsetTotal k = lowOffset k := by
   unfold lowOffset
@@ -1553,13 +1553,13 @@ private theorem lowOffset_eq (k : ℕ) : offsetTotal k = lowOffset k := by
     have hg := lowGood_of_nat hn
     have hk := hg.1
     unfold offsetTotal
-    rw [min_eq_left (by omega : 2732 ≤ 5000-k)]
-    change parityBound k 8 (5001-(k : ℤ)-2732) 1366 +
-      parityBound k 8 (5001-(k : ℤ)-2732+1) 1366 = _
-    rw [show 5001-(k : ℤ)-2732+1 = ((2270-k : ℕ) : ℤ) by omega,
-        show 5001-(k : ℤ)-2732 = ((2269-k : ℕ) : ℤ) by omega,
-        lowParity_eq k hg 8 (2269-k) 1366 (by omega) (by decide),
-        lowParity_eq k hg 8 (2270-k) 1366 (by omega) (by decide),
+    rw [min_eq_left (by omega : 2732 ≤ 5032-k)]
+    change parityBound k 8 (5033-(k : ℤ)-2732) 1366 +
+      parityBound k 8 (5033-(k : ℤ)-2732+1) 1366 = _
+    rw [show 5033-(k : ℤ)-2732+1 = ((2302-k : ℕ) : ℤ) by omega,
+        show 5033-(k : ℤ)-2732 = ((2301-k : ℕ) : ℤ) by omega,
+        lowParity_eq k hg 8 (2301-k) 1366 (by omega) (by decide),
+        lowParity_eq k hg 8 (2302-k) 1366 (by omega) (by decide),
         lowFour_eq _ _ _ _ _ _ 4, lowFour_eq _ _ _ _ _ _ 4]
   · rfl
 private def lowSum (s : ℕ) : ℕ → ℤ
@@ -1569,269 +1569,25 @@ private theorem lowSum_eq (s n : ℕ) : total s n = lowSum s n := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [total, lowSum, ih, lowOffset_eq]
-theorem window0 : total 0 250 = 93709649000 :=
+theorem window0 : total 0 250 = 95081113000 :=
   (lowSum_eq 0 250).trans (by decide +kernel)
-theorem window1 : total 250 250 = 266124461500 :=
+theorem window1 : total 250 250 = 270227925500 :=
   (lowSum_eq 250 250).trans (by decide +kernel)
-theorem window2 : total 500 250 = 416451939795 :=
+theorem window2 : total 500 250 = 423409305575 :=
   (lowSum_eq 500 250).trans (by decide +kernel)
-theorem window3 : total 750 250 = 527257458999 :=
+theorem window3 : total 750 250 = 537897297797 :=
   (lowSum_eq 750 250).trans (by decide +kernel)
-theorem window4 : total 1000 250 = 580928458340 :=
+theorem window4 : total 1000 250 = 594520138900 :=
   (lowSum_eq 1000 250).trans (by decide +kernel)
-theorem window5 : total 1250 250 = 589006382250 :=
+theorem window5 : total 1250 250 = 604398793250 :=
   (lowSum_eq 1250 250).trans (by decide +kernel)
-theorem window6 : total 1500 250 = 561992585375 :=
+theorem window6 : total 1500 250 = 578295246375 :=
   (lowSum_eq 1500 250).trans (by decide +kernel)
-theorem window7 : total 1750 250 = 508703397875 :=
+theorem window7 : total 1750 250 = 525041308875 :=
   (lowSum_eq 1750 250).trans (by decide +kernel)
-theorem window8 : total 2000 250 = 437927882250 :=
+theorem window8 : total 2000 250 = 453426043250 :=
   (lowSum_eq 2000 250).trans (by decide +kernel)
 end K1_13_4_2_2_5
-end
-section
-namespace K1_13_4_2_2
-open scoped BigOperators
-set_option maxHeartbeats 600000
-def tailPowers (q k : ℕ) (i : Fin 6) : ℕ :=
-  if i = 0 ∨ i = 3 then 7267 - q - 3 * k else 0
-private theorem gradeBound_tail (q : ℕ) :
-    gradeBound tailPowers q =
-      ∑ k ∈ Finset.range (7268 - q), blockBound q (offset k) (tailPowers q k) := by
-  symm
-  apply Finset.sum_subset (Finset.range_mono (Nat.sub_le _ _))
-  intro k _ hk
-  have h : planeOrder q (offset k) ≤ 0 := by
-    unfold planeOrder offset
-    simp only [Finset.mem_range] at hk
-    omega
-  simp [blockBound, h]
-private def quarterSquare (w : ℤ) : ℤ := w ^ 2 / 4
-private def weightCost (w : ℤ) : ℤ := quarterSquare (w + 1)
-private theorem double_triangular (w : ℤ) : 2 * triangular w = w * (w + 1) := by
-  unfold triangular
-  apply Int.mul_ediv_cancel_of_dvd
-  rcases (show w % 2 = 0 ∨ w % 2 = 1 by omega) with h | h
-  · have hw : w = 2 * (w / 2) := by omega
-    exact dvd_mul_of_dvd_left (by rw [hw]; exact dvd_mul_right _ _) _
-  · have hw : w + 1 = 2 * (w / 2 + 1) := by omega
-    exact dvd_mul_of_dvd_right (by rw [hw]; exact dvd_mul_right _ _) _
-private theorem quarterSquare_spec (w : ℤ) :
-    4 * quarterSquare w = w ^ 2 - w % 2 := by
-  unfold quarterSquare
-  rcases (show w % 2 = 0 ∨ w % 2 = 1 by omega) with h | h
-  · have hw : w = 2 * (w / 2) := by omega
-    have he : w ^ 2 = 4 * (w / 2) ^ 2 := by
-      calc _ = (2 * (w / 2)) ^ 2 := congrArg (· ^ 2) hw
-           _ = _ := by ring
-    rw [he, h]
-    omega
-  · have hw : w = 2 * (w / 2) + 1 := by omega
-    have he : w ^ 2 = 4 * ((w / 2) ^ 2 + w / 2) + 1 := by
-      calc _ = (2 * (w / 2) + 1) ^ 2 := congrArg (· ^ 2) hw
-           _ = _ := by ring
-    rw [he, h]
-    omega
-private theorem weightCost_spec (w : ℤ) :
-    4 * weightCost w = w ^ 2 + 2 * w + w % 2 := by
-  unfold weightCost
-  rw [quarterSquare_spec]
-  have h : (w + 1) % 2 + w % 2 = 1 := by omega
-  nlinarith only [h]
-private theorem colength_eq_weightCost {a w : ℤ} (ha : a ≤ (w + 1) / 2) (hw : 0 ≤ w) :
-    colength ⟨a, w⟩ = weightCost w := by
-  have hu : 0 ≤ (w + 1) / 2 := by omega
-  have huv : (w + 1) / 2 ≤ w := by omega
-  have h : (w + 1) / 2 = w / 2 + w % 2 := by omega
-  have h' : w - (w + 1) / 2 = w / 2 := by omega
-  unfold colength
-  simp only [max_eq_right ha, max_eq_right hu, max_eq_right huv]
-  rw [h', h]
-  have h₁ := double_triangular (w / 2 + w % 2)
-  have h₂ := double_triangular (w / 2)
-  have h₃ := weightCost_spec w
-  rcases (show w % 2 = 0 ∨ w % 2 = 1 by omega) with he | he
-  · have hw : w = 2 * (w / 2) := by omega
-    rw [he] at h₁ h₃ ⊢
-    conv at h₃ => rhs; rw [hw]
-    nlinarith only [h₁, h₂, h₃]
-  · have hw : w = 2 * (w / 2) + 1 := by omega
-    rw [he] at h₁ h₃ ⊢
-    conv at h₃ => rhs; rw [hw]
-    nlinarith only [h₁, h₂, h₃]
-private theorem sum_powers (q k : ℕ) (f : Fin 6 → ℤ) :
-    (∑ j, (tailPowers q k j : ℤ) * f j) =
-      ((7267 - q - 3 * k : ℕ) : ℤ) * (f 0 + f 3) := by
-  simp [Fin.sum_univ_succ, tailPowers, Fin.succ, mul_add]
-private theorem tail_gain (k n t : ℤ) (hn : n = 0 ∨ t = n + 2 * k + 1) :
-    triangular (2269 - 2 * n) - weightCost (2268 - k - 2 * n) - weightCost (2268 - 2 * n) -
-        weightCost (t - n) =
-      triangular 2269 - weightCost (2268 - k) - weightCost 2268 - weightCost t +
-        quarterSquare n := by
-  rcases hn with rfl | ht
-  · simp [quarterSquare]
-  have hp : (2268 - k - 2 * n) % 2 = (2268 - k) % 2 := by omega
-  have hq : (2268 - 2 * n) % 2 = 0 := by omega
-  have ho : (t - n) % 2 = 1 := by omega
-  have hs : t % 2 = 1 - n % 2 := by omega
-  have hTP := double_triangular (2269 - 2 * n)
-  have hT := double_triangular 2269
-  have hPP := weightCost_spec (2268 - k - 2 * n)
-  have hP := weightCost_spec (2268 - k)
-  have hQP := weightCost_spec (2268 - 2 * n)
-  have hQ := weightCost_spec 2268
-  have hOP := weightCost_spec (t - n)
-  have hO := weightCost_spec t
-  have hN := quarterSquare_spec n
-  rw [hp] at hPP
-  rw [hq] at hQP
-  rw [ho] at hOP
-  rw [hs] at hO
-  norm_num only [Int.reduceMod] at hQ
-  rw [ht] at hOP hO ⊢
-  nlinarith only [hTP, hT, hPP, hP, hQP, hQ, hOP, hO, hN]
-private def tailTerm (r k : ℕ) : ℕ :=
-  (weightCost ((r : ℤ) - k) - quarterSquare ((r - 1 - 3 * k : ℕ) : ℤ)).toNat
-private theorem blockBound_tail_le (q k : ℕ) (hlo : 6790 ≤ q) (hhi : q ≤ 6790)
-    (hk : k < 7268 - q) :
-    blockBound q (offset k) (tailPowers q k) ≤ tailTerm (7268 - q) k := by
-  let n : ℤ := ((7267 - q - 3 * k : ℕ) : ℤ)
-  let t : ℤ := 7268 - (q : ℤ) - k
-  have hn : n = 0 ∨ t = n + 2 * (k : ℤ) + 1 := by
-    dsimp [n, t]
-    omega
-  have hnr : 0 ≤ n := Int.natCast_nonneg _
-  have htn : n ≤ t := by dsimp [n, t]; omega
-  have hnmax : n ≤ 477 := by dsimp [n]; omega
-  have hkmax : (k : ℤ) ≤ 477 := by omega
-  have ht : 0 < t := by dsimp [t]; omega
-  have hr (x : ℕ) : 7268 - q - 1 - x = 7267 - q - x := by omega
-  have hd : residualDegree q = 2268 := min_eq_right (by omega)
-  have ho : planeOrder q (offset k) = t := by unfold planeOrder offset t; ring
-  have hc : columnCount q (offset k) = triangular 2269 - weightCost (2268 - k) - weightCost 2268 := by
-    have harg : min (2268 : ℤ) (-offset k - 1) = 2268 - k - 1 := by unfold offset; omega
-    have hpos : ¬ (2268 - (k : ℤ) - 1) < 0 := by omega
-    have hmin : min (2268 - (k : ℤ) - 1) 4536 = 2268 - k - 1 := min_eq_left (by omega)
-    have hmax : max (0 : ℤ) (2268 - k - 1 - 2268) = 0 := max_eq_left (by omega)
-    have heval : cumulative 2268 2268 = triangular 2269 - weightCost 2268 := by decide
-    unfold columnCount
-    rw [hd, harg]
-    change cumulative 2268 2268 - cumulative 2268 (2268 - (k : ℤ) - 1) = _
-    rw [heval]
-    simp only [cumulative, hpos, ite_false, show (2 * 2268 : ℤ) = 4536 by decide, hmin, hmax]
-    unfold weightCost quarterSquare
-    have he : (2268 - (k : ℤ) - 1 + 2) = 2268 - k + 1 := by ring
-    rw [he]
-    norm_num [triangular]
-    ring
-  have hd' : remainingDegree q (tailPowers q k) = 2268 - 2 * n := by
-    rw [remainingDegree, hd, sum_powers]
-    simp [factorDegree, n]
-    ring
-  have hP : remainingFlag q (offset k) (tailPowers q k) 0 = ⟨-n, 2268 - k - 2 * n⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag, offset, n]
-    ring
-  have hQ : remainingFlag q (offset k) (tailPowers q k) 1 = ⟨1134 - n, 2268 - 2 * n⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag, offset, n, hd]
-    ring
-  have hO : remainingFlag q (offset k) (tailPowers q k) 2 = ⟨-n, t - n⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag, ho, n]
-  have hkernel :
-      kernelLower (remainingDegree q (tailPowers q k)) (remainingFlag q (offset k) (tailPowers q k)) =
-        columnCount q (offset k) - weightCost t + quarterSquare n := by
-    rw [kernelLower, hd']
-    simp only [show ¬ (2268 - 2 * n) < 0 by omega, ite_false]
-    rw [Fin.sum_univ_three, hP, hQ, hO]
-    rw [colength_eq_weightCost (by omega) (by omega),
-      colength_eq_weightCost (by omega) (by omega),
-      colength_eq_weightCost (by omega) (by omega), hc]
-    calc
-      _ = triangular (2269 - 2 * n) - weightCost (2268 - k - 2 * n) -
-          weightCost (2268 - 2 * n) - weightCost (t - n) := by ring
-      _ = _ := tail_gain k n t hn
-  have htc : ((7268 - q : ℕ) : ℤ) - k = t := by dsimp [t]; omega
-  unfold blockBound tailTerm
-  simp only [ho, not_le_of_gt ht, ite_false, htc, hr]
-  change _ ≤ (weightCost t - quarterSquare n).toNat
-  apply Int.toNat_le_toNat
-  calc
-    _ ≤ columnCount q (offset k) -
-        kernelLower (remainingDegree q (tailPowers q k)) (remainingFlag q (offset k) (tailPowers q k)) := by
-      exact sub_le_sub_left ((le_max_right _ _).trans (le_max_right _ _)) _
-    _ = weightCost t - quarterSquare n := by rw [hkernel]; ring
-private def sumTerms (r : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n + 1 => sumTerms r n + tailTerm r n
-private theorem sum_tailTerm (r n : ℕ) :
-    (∑ k ∈ Finset.range n, tailTerm r k) = sumTerms r n := by
-  induction n with
-  | zero => simp [sumTerms]
-  | succ n ih => rw [Finset.sum_range_succ, ih, sumTerms]
-private def total : ℕ → ℕ
-  | 0 => 0
-  | n + 1 => total n + sumTerms (478 - n) (478 - n)
-private theorem sum_prefix (n : ℕ) :
-    (∑ j ∈ Finset.range n, sumTerms (478 - j) (478 - j)) = total n := by
-  induction n with
-  | zero => simp [total]
-  | succ n ih => rw [Finset.sum_range_succ, ih, total]
-section
-set_option maxRecDepth 4096
-private theorem tailRow510 : sumTerms 478 478 = 6143920 := by decide +kernel
-private theorem tailRow509 : sumTerms 477 477 = 6105600 := by decide +kernel
-private theorem tailRow508 : sumTerms 476 476 = 6067440 := by decide +kernel
-private theorem tailRow507 : sumTerms 475 475 = 6029439 := by decide +kernel
-private theorem tailRow506 : sumTerms 474 474 = 5991597 := by decide +kernel
-private theorem tailRow505 : sumTerms 473 473 = 5953914 := by decide +kernel
-private theorem tailRow504 : sumTerms 472 472 = 5916389 := by decide +kernel
-private theorem tailRow503 : sumTerms 471 471 = 5879022 := by decide +kernel
-private theorem tailRow502 : sumTerms 470 470 = 5841813 := by decide +kernel
-private theorem tailRow501 : sumTerms 469 469 = 5804761 := by decide +kernel
-private theorem tailRow500 : sumTerms 468 468 = 5767866 := by decide +kernel
-private theorem tailRow499 : sumTerms 467 467 = 5731128 := by decide +kernel
-private theorem tailRow498 : sumTerms 466 466 = 5694546 := by decide +kernel
-private theorem tailRow497 : sumTerms 465 465 = 5658120 := by decide +kernel
-private theorem tailRow496 : sumTerms 464 464 = 5621850 := by decide +kernel
-private theorem tailRow495 : sumTerms 463 463 = 5585735 := by decide +kernel
-private theorem tailRow494 : sumTerms 462 462 = 5549775 := by decide +kernel
-private theorem tailRow493 : sumTerms 461 461 = 5513970 := by decide +kernel
-private theorem tailRow492 : sumTerms 460 460 = 5478319 := by decide +kernel
-private theorem tailRow491 : sumTerms 459 459 = 5442822 := by decide +kernel
-private theorem tailRow490 : sumTerms 458 458 = 5407479 := by decide +kernel
-private theorem tailRow489 : sumTerms 457 457 = 5372289 := by decide +kernel
-private theorem tailRow488 : sumTerms 456 456 = 5337252 := by decide +kernel
-private theorem tailRow487 : sumTerms 455 455 = 5302368 := by decide +kernel
-private theorem tailRow486 : sumTerms 454 454 = 5267636 := by decide +kernel
-private theorem tailRow485 : sumTerms 453 453 = 5233056 := by decide +kernel
-private theorem tailRow484 : sumTerms 452 452 = 5198628 := by decide +kernel
-private theorem tailRow483 : sumTerms 451 451 = 5164351 := by decide +kernel
-private theorem tailRow482 : sumTerms 450 450 = 5130225 := by decide +kernel
-private theorem tailRow481 : sumTerms 449 449 = 5096250 := by decide +kernel
-private theorem tailRow480 : sumTerms 448 448 = 5062425 := by decide +kernel
-end
-private theorem tailTotal_next {n a b : ℕ} (hp : total n = a)
-    (hr : sumTerms (478 - n) (478 - n) = b) : total (n + 1) = a + b :=
-  congrArg₂ Nat.add hp hr
-private theorem total_value : total 1 ≤ 6143920 := by
-  have h0 : total 0 = 0 := rfl
-  have h1 : total 1 = 6143920 := tailTotal_next h0 tailRow510
-  exact le_of_eq h1
-theorem tail_bound :
-    ∃ p : ℕ → ℕ → Powers,
-      (∑ j ∈ Finset.range 1, gradeBound p (6790 + j)) ≤ 6143920 := by
-  refine ⟨tailPowers, ?_⟩
-  apply le_trans _ total_value
-  rw [← sum_prefix]
-  apply Finset.sum_le_sum
-  intro j hj
-  have hj' := Finset.mem_range.mp hj
-  rw [gradeBound_tail, ← sum_tailTerm]
-  have h : 7268 - (6790 + j) = 478 - j := by omega
-  rw [← h]
-  apply Finset.sum_le_sum
-  intro k hk
-  exact blockBound_tail_le _ _ (by omega) (by omega) (Finset.mem_range.mp hk)
-end K1_13_4_2_2
 end
 section
 namespace K1_13_4_2_2
@@ -1856,9 +1612,9 @@ instance blockFinite (q k : ℕ) : Module.Finite Geom (Block q k) := by
   change e.weight (fun _ => 1) ≤ q + k
   rw [hw, he.2.1]
   omega
-theorem high_monomial_vanishes (e : Exp) (c : Geom) (he : 5000 ≤ e none) :
+theorem high_monomial_vanishes (e : Exp) (c : Geom) (he : 5032 ≤ e none) :
     origin (monomial e c) = 0 := by
-  change weightedTruncation contactWeight 5000 (bind₁ shearImage (monomial e c)) = 0
+  change weightedTruncation contactWeight 5032 (bind₁ shearImage (monomial e c)) = 0
   apply (weightedTruncation_eq_zero_iff _ _ _).mpr
   refine bind₁_mem_restrictWeightedOrder
     (w := fun v : Option (Fin 3) => v.elim 1 (fun _ => 0)) ?_ ?_
@@ -1877,7 +1633,7 @@ private def blockRange (i : ℕ × ℕ) : Submodule Geom Flat :=
 private instance (i : ℕ × ℕ) : Module.Finite Geom (blockRange i) :=
   Module.Finite.range (originBlock i.1 i.2)
 private def pairs (B : ℕ) : Finset (ℕ × ℕ) :=
-  (Finset.range (B + 1)) ×ˢ (Finset.range 7268)
+  (Finset.range (B + 1)) ×ˢ (Finset.range 7332)
 private theorem range_cover (B : ℕ) : cappedRange B ≤ (pairs B).sup blockRange := by
   classical
   intro P hP
@@ -1887,12 +1643,12 @@ private theorem range_cover (B : ℕ) : cappedRange B ≤ (pairs B).sup blockRan
   rw [map_sum] at expand
   rw [expand]
   refine Submodule.sum_mem _ fun e he => ?_
-  by_cases hi : 5000 ≤ e none
+  by_cases hi : 5032 ≤ e none
   · rw [high_monomial_vanishes e (Q.1.coeff e) hi]
     exact Submodule.zero_mem _
   have hbox : Eligible B e := Q.2 he
   let q := e.weight gradeWeight
-  let k := e none + (2268 - e.weight indexWeight)
+  let k := e none + (2300 - e.weight indexWeight)
   have hmem : (q, k) ∈ pairs B := by
     simp only [pairs, Finset.mem_product, Finset.mem_range]
     have hq := hbox.1
@@ -1905,7 +1661,7 @@ private theorem range_cover (B : ℕ) : cappedRange B ≤ (pairs B).sup blockRan
     by_contra hne
     exact (MvPolynomial.mem_support_iff.mp hu) (by simp [coeff_monomial, Finsupp.single_apply, Ne.symm hne])
   subst u
-  change (q ≤ q ∧ e.weight indexWeight ≤ 2268 ∧ e (some 2) ≤ 1134) ∧
+  change (q ≤ q ∧ e.weight indexWeight ≤ 2300 ∧ e (some 2) ≤ 1150) ∧
     e.weight gradeWeight = q ∧ (e none : ℤ) - (e.weight indexWeight : ℤ) = offset k
   refine ⟨⟨le_rfl, hbox.2.1, hbox.2.2⟩, rfl, ?_⟩
   have hj := hbox.2.1
@@ -1925,10 +1681,10 @@ private theorem finrank_finset_sup_le (S : Finset (ℕ × ℕ)) :
     exact (Submodule.finrank_add_le_finrank_add_finrank (blockRange i) (S.sup blockRange)).trans
       (Nat.add_le_add_left ih _)
 theorem cappedRange_le_sum (B : ℕ) (bound : ℕ → ℕ → ℕ)
-    (h : ∀ q < B + 1, ∀ k < 7268,
+    (h : ∀ q < B + 1, ∀ k < 7332,
       Module.finrank Geom (LinearMap.range (originBlock q k)) ≤ bound q k) :
     Module.finrank Geom (cappedRange B) ≤
-      ∑ q ∈ Finset.range (B + 1), ∑ k ∈ Finset.range 7268, bound q k := by
+      ∑ q ∈ Finset.range (B + 1), ∑ k ∈ Finset.range 7332, bound q k := by
   have hr := (Submodule.finrank_mono (range_cover B)).trans (finrank_finset_sup_le (pairs B))
   refine hr.trans ?_
   rw [← Finset.sum_product']
@@ -1980,7 +1736,7 @@ private theorem stripped_mem {q k : ℕ} (e : blockExponents q k) :
   rw [source_index] at hj hg
   change (stripped q e).weight (fun _ => 1) = residualDegree q ∧
     -offset k ≤ ((stripped q e).weight Fin.val : ℤ) ∧
-    (stripped q e).weight Fin.val ≤ 2268 ∧ (stripped q e) 2 ≤ 1134
+    (stripped q e).weight Fin.val ≤ 2300 ∧ (stripped q e) 2 ≤ 1150
   simp [Finsupp.weight_eq_sum, Fin.sum_univ_three, stripped, smul_eq_mul, Nat.mul_comm]
   simp only [removed, residualDegree] at *
   omega
@@ -2133,14 +1889,14 @@ private theorem kernel_le (q k : ℕ) :
     (mul_mem_restrictWeightedOrder (t_power_order (offset k).toNat)
       (by simpa using pow_mem_restrictWeightedOrder value_order (removed q)))
     (bind₁_mem_restrictWeightedOrder scaled_image_order hscaled)
-  have hbound : 5000 + (-offset k).toNat ≤
+  have hbound : 5032 + (-offset k).toNat ≤
       (offset k).toNat + removed q + (cut + residualDegree q) := by
-    change 5000 + (-offset k).toNat ≤ (offset k).toNat + removed q +
-      ((5000 - (q : ℤ) - offset k).toNat + residualDegree q)
+    change 5032 + (-offset k).toNat ≤ (offset k).toNat + removed q +
+      ((5032 - (q : ℤ) - offset k).toNat + residualDegree q)
     simp only [removed, residualDegree]
     omega
   have hshift : T ^ (-offset k).toNat * shear (p : Flat) ∈
-      restrictWeightedOrder contactWeight (5000 + (-offset k).toNat) := by
+      restrictWeightedOrder contactWeight (5032 + (-offset k).toNat) := by
     rw [shifted_shear]
     exact restrictWeightedOrder_anti _ hbound hprod
   apply LinearMap.mem_ker.mpr
@@ -2199,16 +1955,16 @@ theorem coeff_mem_capped {b : Bank} {F : PhysicalRow} (hF : Caps b.box F) (n : �
   have hj := (le_weightedTotalDegree indexWeight hs).trans hF.2.1
   have ht := (degreeOf_le_iff.mp hF.2.2.1) _ hs
   have heq : e.some.optionElim (e none) = e := Finsupp.optionElim_some e
-  change e.weight gradeWeight ≤ b.box.b ∧ e.weight indexWeight ≤ 2268 ∧
-    e (some 2) ≤ 1134
+  change e.weight gradeWeight ≤ b.box.b ∧ e.weight indexWeight ≤ 2300 ∧
+    e (some 2) ≤ 1150
   have hg (n : ℕ) : (e.some.optionElim n).weight gradeWeight = e.some.weight (fun _ => 1) := by
     unfold gradeWeight
     rw [Finsupp.weight_optionElim, zero_mul, zero_add]
   have hi (n : ℕ) : (e.some.optionElim n).weight indexWeight = e.some.weight Fin.val := by
     unfold indexWeight
     rw [Finsupp.weight_optionElim, zero_mul, zero_add]
-  have hj' : b.box.j = 2268 := by cases b <;> rfl
-  have ht' : b.box.t = 1134 := by cases b <;> rfl
+  have hj' : b.box.j = 2300 := by cases b <;> rfl
+  have ht' : b.box.t = 1150 := by cases b <;> rfl
   rw [hj'] at hj
   rw [ht'] at ht
   rw [hg] at hb
@@ -2241,8 +1997,8 @@ theorem normalize_mem_capped {B : ℕ} {Q : Flat} (h : Q ∈ Capped B) (x v : Ge
     simp
   intro e he
   exact ⟨preserve gradeWeight B (fun t ht => (h ht).1) e he,
-    preserve indexWeight 2268 (fun t ht => (h ht).2.1) e he,
-    htop e ▸ preserve topWeight 1134 (fun t ht => (htop t).symm ▸ (h ht).2.2) e he⟩
+    preserve indexWeight 2300 (fun t ht => (h ht).2.1) e he,
+    htop e ▸ preserve topWeight 1150 (fun t ht => (htop t).symm ▸ (h ht).2.2) e he⟩
 private def backwardImage {ι : Type*} (x v : Geom)
     (y : Fin 3 → MvPolynomial ι (Polynomial Geom)) (j : Fin 3) : MvPolynomial ι (Polynomial Geom) :=
   if j = 0 then
@@ -2321,8 +2077,8 @@ private theorem mem_contact_of_origin_eq_zero {b : Bank} {x v : Geom} {F : Physi
   intro e
   let P := (backwardShift x v F).coeff (e.some.optionElim (e none))
   let E := Polynomial.taylorEquiv x
-  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5000 - 3 * e (some 0))) =
-      Polynomial.X ^ (5000 - 3 * e (some 0)) := by
+  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5032 - 3 * e (some 0))) =
+      Polynomial.X ^ (5032 - 3 * e (some 0)) := by
     have hX : E (Polynomial.X - Polynomial.C x) = Polynomial.X := by
       rw [map_sub]
       change Polynomial.taylor x Polynomial.X - Polynomial.taylor x (Polynomial.C x) = _
@@ -2339,11 +2095,11 @@ private theorem mem_contact_of_origin_eq_zero {b : Bank} {x v : Geom} {F : Physi
   rw [optionEquivRight_coeff_coeff]
   by_cases hn : e none < 70001
   · have hz := congrArg (fun Q : Flat => Q.coeff (e.some.optionElim i)) (h ⟨e none, hn⟩)
-    change (weightedTruncation contactWeight 5000
+    change (weightedTruncation contactWeight 5032
       (shear (normalize x v (flatCoeff (e none) F)))).coeff (e.some.optionElim i) = 0 at hz
-    have hlt : (e.some.optionElim i).weight contactWeight < 5000 := by
+    have hlt : (e.some.optionElim i).weight contactWeight < 5032 := by
       rw [contactWeight_eq]
-      change i + 3 * e (some 0) < 5000
+      change i + 3 * e (some 0) < 5032
       omega
     rw [coeff_weightedTruncation] at hz
     simpa only [hlt, ite_true] using hz
@@ -2395,25 +2151,27 @@ noncomputable section
 open K1_13 K1_13_4 K1_13_4_2
 open scoped BigOperators
 def c1 : Prop :=
-  ∀ q < 6791, ∀ k < 7268,
+  ∀ q < 6821, ∀ k < 7332,
     (Module.finrank Geom (PlaneSource q (offset k)) : ℤ) ≤ columnCount q (offset k)
 def c2 : Prop :=
-  ∀ q < 6791, ∀ k < 7268, ∀ p : Powers,
+  ∀ q < 6821, ∀ k < 7332, ∀ p : Powers,
     kernelLower (remainingDegree q p) (remainingFlag q (offset k) p) ≤
       (Module.finrank Geom (LinearMap.ker (planeContact q (offset k))) : ℤ)
 def c3 : Prop :=
   ∃ p : ℕ → ℕ → Powers,
-    (∑ j ∈ Finset.range 1135, gradeBound p j) ≤ 1013862771140
+    (∑ j ∈ Finset.range 1151, gradeBound p j) ≤ 1062404344032
 def c4 : Prop :=
   ∃ p : ℕ → ℕ → Powers,
-    (∑ j ∈ Finset.range 1133, gradeBound p (1135 + j)) ≤ 3944495930485
+    (∑ j ∈ Finset.range 1149, gradeBound p (1151 + j)) ≤ 4122899889993
 def c5 : Prop :=
   ∃ p : ℕ → ℕ → Powers,
-    (∑ j ∈ Finset.range 2732, gradeBound p (2268 + j)) ≤ 5154751573044
+    (∑ j ∈ Finset.range 2732, gradeBound p (2300 + j)) ≤ 5311199005950
 def c6 : Prop :=
-  ∃ p : ℕ → ℕ → Powers,
-    (∑ j ∈ Finset.range 1790, gradeBound p (5000 + j)) ≤ 345277793546
-theorem plane_rank_le (h1 : c1) (h2 : c2) {q k : ℕ} (hq : q < 6791) (hk : k < 7268)
+  (∃ p : ℕ → ℕ → Powers,
+    (∑ j ∈ Finset.range 1758, gradeBound p (5032 + j)) ≤ 364720759679) ∧
+  (∃ p : ℕ → ℕ → Powers,
+    (∑ j ∈ Finset.range 1789, gradeBound p (5032 + j)) ≤ 364975926297)
+theorem plane_rank_le (h1 : c1) (h2 : c2) {q k : ℕ} (hq : q < 6821) (hk : k < 7332)
     (p : Powers) :
     Module.finrank Geom (LinearMap.range (planeContact q (offset k))) ≤ blockBound q (offset k) p := by
   let f := planeContact q (offset k)
@@ -2474,17 +2232,17 @@ private theorem join_windows {a m n r s : ℕ}
 theorem bank_bound (h3 : c3) (h4 : c4) (h5 : c5) (h6 : c6) (b : Bank) :
     ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range (b.box.b + 1), gradeBound p q) ≤ b.nodeRank := by
   unfold c3 at h3
-  have h34 := join_windows (a := 0) (m := 1135) (n := 1133)
-    (r := 1013862771140) (s := 3944495930485) (by simpa only [Nat.zero_add] using h3) h4
-  have h345 := join_windows (m := 2268) (n := 2732) (a := 0) h34 h5
-  have h3456 := join_windows (m := 5000) (n := 1790) (a := 0) h345 h6
+  have h34 := join_windows (a := 0) (m := 1151) (n := 1149)
+    (r := 1062404344032) (s := 4122899889993) (by simpa only [Nat.zero_add] using h3) h4
+  have h345 := join_windows (m := 2300) (n := 2732) (a := 0) h34 h5
+  have h3456 := join_windows (m := 5032) (n := 1758) (a := 0) h345 h6.1
   cases b with
   | first =>
-    change ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range 6790, gradeBound p q) ≤ 10458388068215
+    change ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range 6790, gradeBound p q) ≤ 10861223999654
     simpa only [Nat.zero_add, Nat.reduceAdd] using h3456
   | second =>
-    have hAll := join_windows (m := 6790) (n := 1) (a := 0) h3456 tail_bound
-    change ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range 6791, gradeBound p q) ≤ 10458394212135
+    have hAll := join_windows (m := 5032) (n := 1789) (a := 0) h345 h6.2
+    change ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range 6821, gradeBound p q) ≤ 10861479166272
     simpa only [Nat.zero_add, Nat.reduceAdd] using hAll
 theorem of_children (h1 : c1) (h2 : c2) (h3 : c3) (h4 : c4) (h5 : c5) (h6 : c6) :
     K1_13_4_2.c2 := by
@@ -2495,7 +2253,7 @@ theorem of_children (h1 : c1) (h2 : c2) (h3 : c3) (h4 : c4) (h5 : c5) (h6 : c6) 
   apply Nat.mul_le_mul_left
   apply (cappedRange_le_sum b.box.b (fun q k => blockBound q (offset k) (p q k)) ?_).trans hp
   intro q hq k hk
-  have hB : b.box.b + 1 ≤ 6791 := by cases b <;> decide
+  have hB : b.box.b + 1 ≤ 6821 := by cases b <;> decide
   exact (rank_originBlock_le_plane q k).trans (plane_rank_le h1 h2 (hq.trans_le hB) hk (p q k))
 end
 end K1_13_4_2_2
@@ -2695,21 +2453,21 @@ private theorem colength_eq_cost {a w : ℤ} (ha : a ≤ (w + 1) / 2) (hw : 0 �
     conv at h₃ => rhs; rw [hw]
     nlinarith only [h₁, h₂, h₃]
 private theorem linear_gain (k a t : ℤ) (ha : a = 0 ∨ t = a + 2 * k + 1) :
-    triangular (2269 - 2 * a) - cost (2268 - k - 2 * a) - cost (2268 - 2 * a) -
+    triangular (2301 - 2 * a) - cost (2300 - k - 2 * a) - cost (2300 - 2 * a) -
         cost (t - a) =
-      triangular 2269 - cost (2268 - k) - cost 2268 - cost t + quarter a := by
+      triangular 2301 - cost (2300 - k) - cost 2300 - cost t + quarter a := by
   rcases ha with rfl | ht
   · simp [quarter]
-  have hp : (2268 - k - 2 * a) % 2 = (2268 - k) % 2 := by omega
-  have hq : (2268 - 2 * a) % 2 = 0 := by omega
+  have hp : (2300 - k - 2 * a) % 2 = (2300 - k) % 2 := by omega
+  have hq : (2300 - 2 * a) % 2 = 0 := by omega
   have ho : (t - a) % 2 = 1 := by omega
   have hs : t % 2 = 1 - a % 2 := by omega
-  have hTP := twice_triangle (2269 - 2 * a)
-  have hT := twice_triangle 2269
-  have hPP := cost_spec (2268 - k - 2 * a)
-  have hP := cost_spec (2268 - k)
-  have hQP := cost_spec (2268 - 2 * a)
-  have hQ := cost_spec 2268
+  have hTP := twice_triangle (2301 - 2 * a)
+  have hT := twice_triangle 2301
+  have hPP := cost_spec (2300 - k - 2 * a)
+  have hP := cost_spec (2300 - k)
+  have hQP := cost_spec (2300 - 2 * a)
+  have hQ := cost_spec 2300
   have hOP := cost_spec (t - a)
   have hO := cost_spec t
   have hA := quarter_spec a
@@ -2729,10 +2487,10 @@ private theorem conic_gain (u : ℤ) :
   rw [show (4 * u - 1) % 2 = 1 by omega] at hP
   rw [show (6 * u - 2) % 2 = 0 by omega] at hQ
   nlinarith only [hT, hP, hQ]
-def columns (k : ℕ) : ℤ := 1288225 - quarter (2269 - (k : ℤ))
+def columns (k : ℕ) : ℤ := 1324801 - quarter (2301 - (k : ℤ))
 def linearExp (r k : ℕ) : ℤ := (r : ℤ) - 1 - 3 * k
-def conicExp (r k : ℕ) : ℤ := 2 * (r : ℤ) - 2269 - 3 * k
-def conicParameter (r k : ℕ) : ℤ := 2 * (k : ℤ) + 1135 - r
+def conicExp (r k : ℕ) : ℤ := 2 * (r : ℤ) - 2301 - 3 * k
+def conicParameter (r k : ℕ) : ℤ := 2 * (k : ℤ) + 1151 - r
 def powers (r k : ℕ) (i : Fin 6) : ℕ :=
   if i = 0 ∨ i = 3 then (linearExp r k).toNat
   else if i = 5 then (conicExp r k).toNat else 0
@@ -2740,18 +2498,18 @@ def rankTerm (r k : ℕ) : ℤ :=
   if 0 < conicExp r k then
     columns k - (max 0 (conicParameter r k)) ^ 2
   else quarter ((r : ℤ) - k + 1) - quarter (max 0 (linearExp r k))
-private theorem columnCount_eq {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 2268) :
+private theorem columnCount_eq {q k : ℕ} (hq : 5032 ≤ q) (hk : k < 2300) :
     columnCount q (offset k) = columns k := by
-  have hd : residualDegree q = 2268 := min_eq_right (by omega)
-  have harg : min (2268 : ℤ) (-offset k - 1) = 2268 - k - 1 := by unfold offset; omega
-  have hpos : ¬ (2268 - (k : ℤ) - 1) < 0 := by omega
-  have hmin : min (2268 - (k : ℤ) - 1) 4536 = 2268 - k - 1 := min_eq_left (by omega)
-  have hmax : max (0 : ℤ) (2268 - k - 1 - 2268) = 0 := max_eq_left (by omega)
+  have hd : residualDegree q = 2300 := min_eq_right (by omega)
+  have harg : min (2300 : ℤ) (-offset k - 1) = 2300 - k - 1 := by unfold offset; omega
+  have hpos : ¬ (2300 - (k : ℤ) - 1) < 0 := by omega
+  have hmin : min (2300 - (k : ℤ) - 1) 4600 = 2300 - k - 1 := min_eq_left (by omega)
+  have hmax : max (0 : ℤ) (2300 - k - 1 - 2300) = 0 := max_eq_left (by omega)
   unfold columnCount
   rw [hd, harg]
-  change cumulative 2268 2268 - cumulative 2268 (2268 - (k : ℤ) - 1) = _
-  rw [show cumulative 2268 2268 = 1288225 by decide]
-  simp only [cumulative, hpos, ite_false, show (2 * 2268 : ℤ) = 4536 by decide, hmin, hmax]
+  change cumulative 2300 2300 - cumulative 2300 (2300 - (k : ℤ) - 1) = _
+  rw [show cumulative 2300 2300 = 1324801 by decide]
+  simp only [cumulative, hpos, ite_false, show (2 * 2300 : ℤ) = 4600 by decide, hmin, hmax]
   simp only [columns, quarter, show triangular 0 = 0 by decide, sub_zero]
   congr 2
   ring
@@ -2761,7 +2519,7 @@ private theorem sum_powers (r k : ℕ) (f : Fin 6 → ℤ) :
   simp [Fin.sum_univ_succ, powers, Fin.succ, mul_add, add_assoc]
 private theorem square_mono {x y : ℤ} (hx : 0 ≤ x) (hxy : x ≤ y) : x ^ 2 ≤ y ^ 2 := by
   nlinarith only [mul_nonneg (show 0 ≤ y - x by omega) (show 0 ≤ y + x by omega)]
-private theorem conic_term_nonneg {r k : ℕ} (hk : k < 2268) (hb : 0 < conicExp r k) :
+private theorem conic_term_nonneg {r k : ℕ} (hk : k < 2300) (hb : 0 < conicExp r k) :
     0 ≤ columns k - (max 0 (conicParameter r k)) ^ 2 := by
   let u := max 0 (conicParameter r k)
   have hu : 0 ≤ 2 * u := by dsimp [u]; omega
@@ -2770,16 +2528,16 @@ private theorem conic_term_nonneg {r k : ℕ} (hk : k < 2268) (hb : 0 < conicExp
     dsimp [u, conicParameter]
     omega
   have hs := square_mono hu huk
-  have hq := quarter_spec (2269 - (k : ℤ))
-  have hmod : 0 ≤ (2269 - (k : ℤ)) % 2 := by omega
-  have hprod : 0 ≤ (k : ℤ) * (2269 - k) := by
+  have hq := quarter_spec (2301 - (k : ℤ))
+  have hmod : 0 ≤ (2301 - (k : ℤ)) % 2 := by omega
+  have hprod : 0 ≤ (k : ℤ) * (2301 - k) := by
     exact mul_nonneg (by omega) (by omega)
   change 0 ≤ columns k - u ^ 2
   unfold columns
   nlinarith only [hs, hq, hmod, hprod]
-theorem block_le {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 7268 - q) :
-    (blockBound q (offset k) (powers (7268 - q) k) : ℤ) ≤ rankTerm (7268 - q) k := by
-  let r : ℕ := 7268 - q
+theorem block_le {q k : ℕ} (hq : 5032 ≤ q) (hk : k < 7332 - q) :
+    (blockBound q (offset k) (powers (7332 - q) k) : ℤ) ≤ rankTerm (7332 - q) k := by
+  let r : ℕ := 7332 - q
   let a : ℤ := ((linearExp r k).toNat : ℤ)
   let b : ℤ := ((conicExp r k).toNat : ℤ)
   let t : ℤ := (r : ℤ) - k
@@ -2789,20 +2547,20 @@ theorem block_le {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 7268 - q) :
   have hb : b = max 0 (conicExp r k) := by
     simpa only [max_comm] using Int.toNat_eq_max (conicExp r k)
   have han : 0 ≤ a := by omega
-  have hkn : k < 2268 := by omega
-  have hd : residualDegree q = 2268 := min_eq_right (by omega)
+  have hkn : k < 2300 := by omega
+  have hd : residualDegree q = 2300 := min_eq_right (by omega)
   have ho : planeOrder q (offset k) = t := by unfold planeOrder offset t r; omega
   have ht : 0 < t := by dsimp [t, r]; omega
   have hc := columnCount_eq hq hkn
-  have hd' : remainingDegree q p = 2268 - 2 * a - 2 * b := by
+  have hd' : remainingDegree q p = 2300 - 2 * a - 2 * b := by
     dsimp only [p, remainingDegree]
     rw [hd, sum_powers]
     simp [factorDegree, a, b]
     ring
-  have hP : remainingFlag q (offset k) p 0 = ⟨-a-b, 2268 - k - 2*a-b⟩ := by
+  have hP : remainingFlag q (offset k) p 0 = ⟨-a-b, 2300 - k - 2*a-b⟩ := by
     simp [p, remainingFlag, sum_powers, initialFlag, factorFlag, offset, a, b] <;>
       constructor <;> ring
-  have hQ : remainingFlag q (offset k) p 1 = ⟨1134-a-b, 2268 - 2*a-2*b⟩ := by
+  have hQ : remainingFlag q (offset k) p 1 = ⟨1150-a-b, 2300 - 2*a-2*b⟩ := by
     simp [p, remainingFlag, sum_powers, initialFlag, factorFlag, hd, a, b] <;>
       constructor <;> ring
   have hO : remainingFlag q (offset k) p 2 = ⟨-a-b, t-a-2*b⟩ := by
@@ -2827,9 +2585,9 @@ theorem block_le {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 7268 - q) :
     · have hrel : a = linearExp r k ∧ b = conicExp r k := by
         have ha' : 0 ≤ linearExp r k := by unfold linearExp conicExp at *; dsimp [r] at *; omega
         exact ⟨ha.trans (max_eq_right ha'), hb.trans (max_eq_right h.le)⟩
-      have hdeg : 2268 - 2*a-2*b = 6*u-2 := by
+      have hdeg : 2300 - 2*a-2*b = 6*u-2 := by
         rw [hrel.1, hrel.2]; unfold u conicParameter linearExp conicExp; ring
-      have hwp : 2268 - (k : ℤ) - 2*a-b = 4*u-1 := by
+      have hwp : 2300 - (k : ℤ) - 2*a-b = 4*u-1 := by
         rw [hrel.1, hrel.2]; unfold u conicParameter linearExp conicExp; ring
       have hwo : t-a-2*b = 4*u-1 := by
         rw [hrel.1, hrel.2]; unfold u conicParameter linearExp conicExp t; ring
@@ -2838,7 +2596,7 @@ theorem block_le {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 7268 - q) :
         rw [kernelLower, hd', Fin.sum_univ_three, hP, hQ, hO, hwp, hwo]
         simp only [hdeg, ite_eq_right (by omega : ¬ 6*u-2 < 0)]
         rw [colength_eq_cost (a := -a-b) (w := 4*u-1) (by omega) (by omega),
-          colength_eq_cost (a := 1134-a-b) (w := 6*u-2) (by omega) (by omega),
+          colength_eq_cost (a := 1150-a-b) (w := 6*u-2) (by omega) (by omega),
           show 6*u-2+1 = 6*u-1 by ring]
         linarith only [conic_gain u]
       exact byShift hnon (by rw [hs, max_eq_right hu.le])
@@ -2851,23 +2609,23 @@ theorem block_le {q k : ℕ} (hq : 5000 ≤ q) (hk : k < 7268 - q) :
   · have hb' : b = 0 := hb.trans (max_eq_left (by omega))
     have halt : a = 0 ∨ t = a + 2 * k + 1 := by unfold linearExp at ha; dsimp [t]; omega
     have had : a ≤ t := by omega
-    have hw : 0 ≤ 2268 - (k : ℤ) - 2*a := by
+    have hw : 0 ≤ 2300 - (k : ℤ) - 2*a := by
       unfold linearExp at ha
       unfold conicExp at h
       omega
     have hs : shift = columns k - cost t + quarter a := by
       dsimp [shift]
       rw [kernelLower, hd', Fin.sum_univ_three, hP, hQ, hO, hb']
-      simp only [mul_zero, sub_zero, ite_eq_right (by omega : ¬ 2268 - 2*a < 0)]
+      simp only [mul_zero, sub_zero, ite_eq_right (by omega : ¬ 2300 - 2*a < 0)]
       rw [colength_eq_cost (by omega) (by omega), colength_eq_cost (by omega) (by omega),
         colength_eq_cost (by omega) (by omega)]
       calc
-        _ = triangular (2269 - 2*a) - cost (2268 - k - 2*a) - cost (2268 - 2*a) -
+        _ = triangular (2301 - 2*a) - cost (2300 - k - 2*a) - cost (2300 - 2*a) -
             cost (t-a) := by ring
         _ = _ := by
           rw [linear_gain _ _ _ halt]
-          have hconst : triangular 2269 - cost 2268 = 1288225 := by decide
-          have hcost : cost (2268 - (k : ℤ)) = quarter (2269-k) := by
+          have hconst : triangular 2301 - cost 2300 = 1324801 := by decide
+          have hcost : cost (2300 - (k : ℤ)) = quarter (2301-k) := by
             unfold cost
             congr 1
             ring
@@ -3095,18 +2853,18 @@ private theorem sum_split_at {f : ℕ → ℤ} {m n : ℕ} (h : m ≤ n) :
     (∑ k ∈ range n, f k) =
       (∑ k ∈ range m, f k) + ∑ k ∈ range (n-m), f (m+k) := by
   simpa only [Nat.add_sub_of_le h, Nat.add_comm] using sum_range_add f m (n-m)
-private def conicCut (r : ℕ) : ℕ := ((2*(r : ℤ)-2267) / 3).toNat
+private def conicCut (r : ℕ) : ℕ := ((2*(r : ℤ)-2299) / 3).toNat
 private def lineCut (r : ℕ) : ℕ := (r+1)/3
-private def zeroCut (r : ℕ) : ℕ := min (conicCut r) (((r : ℤ)-1133)/2).toNat
+private def zeroCut (r : ℕ) : ℕ := min (conicCut r) (((r : ℤ)-1149)/2).toNat
 private def gradeValue (r : ℕ) : ℤ :=
   let c := conicCut r
   let z := zeroCut r
   let a := lineCut r
-  (c : ℤ)*1288225 - affineQuarters 2269 (-1) c -
-    affineSquares (2*(z : ℤ)+1135-r) 2 (c-z) +
+  (c : ℤ)*1324801 - affineQuarters 2301 (-1) c -
+    affineSquares (2*(z : ℤ)+1151-r) 2 (c-z) +
     (affineQuarters ((r : ℤ)+1-c) (-1) (r-c) -
       affineQuarters ((r : ℤ)-1-3*c) (-3) (a-c))
-private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2268) :
+private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2300) :
     (∑ k ∈ range r, rankTerm r k) = gradeValue r := by
   let c := conicCut r
   let a := lineCut r
@@ -3120,13 +2878,13 @@ private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2268) :
     dsimp [z, zeroCut, conicParameter]
     change k < min c _ ↔ _
     omega
-  have hcols : (∑ k ∈ range c, columns k) = (c : ℤ)*1288225 - affineQuarters 2269 (-1) c := by
+  have hcols : (∑ k ∈ range c, columns k) = (c : ℤ)*1324801 - affineQuarters 2301 (-1) c := by
     simp only [columns, sub_eq_add_neg, neg_one_mul, sum_add_distrib, sum_const, card_range,
       nsmul_eq_mul, sum_neg_distrib]
-    rw [← sum_affineQuarters 2269 (-1) c (by decide)]
+    rw [← sum_affineQuarters 2301 (-1) c (by decide)]
     simp
   have hconic : (∑ k ∈ range c, (max 0 (conicParameter r k))^2) =
-      affineSquares (2*(z : ℤ)+1135-r) 2 (c-z) := by
+      affineSquares (2*(z : ℤ)+1151-r) 2 (c-z) := by
     rw [sum_split_at hCZ]
     have hzero : (∑ k ∈ range z, (max 0 (conicParameter r k))^2) = 0 := by
       apply sum_eq_zero
@@ -3143,7 +2901,7 @@ private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2268) :
     simp only [conicParameter, Nat.cast_add]
     ring
   have hfirst : (∑ k ∈ range c, rankTerm r k) =
-      (c : ℤ)*1288225 - affineQuarters 2269 (-1) c - affineSquares (2*(z : ℤ)+1135-r) 2 (c-z) := by
+      (c : ℤ)*1324801 - affineQuarters 2301 (-1) c - affineSquares (2*(z : ℤ)+1151-r) 2 (c-z) := by
     rw [← hcols, ← hconic, ← sum_sub_distrib]
     apply sum_congr rfl
     intro k hk
@@ -3172,8 +2930,8 @@ private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2268) :
     simp only [Nat.cast_add]
     ring
   rw [sum_split_at (hCA.trans hAr), hfirst]
-  change _ = (c : ℤ)*1288225 - affineQuarters 2269 (-1) c -
-    affineSquares (2*(z : ℤ)+1135-r) 2 (c-z) + _
+  change _ = (c : ℤ)*1324801 - affineQuarters 2301 (-1) c -
+    affineSquares (2*(z : ℤ)+1151-r) 2 (c-z) + _
   congr 1
   rw [← hbase, ← hline, ← sum_sub_distrib]
   apply sum_congr rfl
@@ -3181,10 +2939,10 @@ private theorem sum_rankTerm (r : ℕ) (hr : r ≤ 2268) :
   simp only [rankTerm, ite_eq_right (show ¬ 0 < conicExp r (c+k) by
     have hh := hc (c+k)
     omega)]
-private theorem grade_le {q : ℕ} (hq : 5000 ≤ q) :
-    (gradeBound (fun q => powers (7268-q)) q : ℤ) ≤ gradeValue (7268-q) := by
-  have hsum : gradeBound (fun q => powers (7268-q)) q =
-      ∑ k ∈ range (7268-q), blockBound q (offset k) (powers (7268-q) k) := by
+private theorem grade_le {q : ℕ} (hq : 5032 ≤ q) :
+    (gradeBound (fun q => powers (7332-q)) q : ℤ) ≤ gradeValue (7332-q) := by
+  have hsum : gradeBound (fun q => powers (7332-q)) q =
+      ∑ k ∈ range (7332-q), blockBound q (offset k) (powers (7332-q) k) := by
     symm
     apply sum_subset (range_mono (Nat.sub_le _ _))
     intro k _ hk
@@ -3197,15 +2955,15 @@ private theorem grade_le {q : ℕ} (hq : 5000 ≤ q) :
   exact sum_le_sum fun _ hk => block_le hq (mem_range.mp hk)
 private def total : ℕ → ℤ
   | 0 => 0
-  | j+1 => total j + gradeValue (2268-j)
+  | j+1 => total j + gradeValue (2300-j)
 private theorem sum_prefix (n : ℕ) :
-    (∑ j ∈ range n, gradeValue (2268-j)) = total n := by
+    (∑ j ∈ range n, gradeValue (2300-j)) = total n := by
   induction n with
   | zero => simp [total]
   | succ n ih => rw [sum_range_succ, ih, total]
 private def gradeWindow (s : ℕ) : ℕ → ℤ
   | 0 => 0
-  | n+1 => gradeWindow s n + gradeValue (2268-(s+n))
+  | n+1 => gradeWindow s n + gradeValue (2300-(s+n))
 private theorem total_add_window (s n : ℕ) :
     total (s+n) = total s + gradeWindow s n := by
   induction n with
@@ -3214,127 +2972,134 @@ private theorem total_add_window (s n : ℕ) :
 private theorem total_window_value (s n : ℕ) (a b : ℤ)
     (hs : total s = a) (hn : gradeWindow s n = b) : total (s+n) = a+b := by
   rw [total_add_window, hs, hn]
-private theorem total_to_32 : total 32 = 17877946951 :=
-  total_window_value 0 32 0 17877946951 rfl (by decide +kernel)
-private theorem total_to_64 : total 64 = 35108526222 :=
-  total_window_value 32 32 17877946951 17230579271 total_to_32 (by decide +kernel)
-private theorem total_to_96 : total 96 = 51704135040 :=
-  total_window_value 64 32 35108526222 16595608818 total_to_64 (by decide +kernel)
-private theorem total_to_128 : total 128 = 67677170631 :=
-  total_window_value 96 32 51704135040 15973035591 total_to_96 (by decide +kernel)
-private theorem total_to_160 : total 160 = 83040030222 :=
-  total_window_value 128 32 67677170631 15362859591 total_to_128 (by decide +kernel)
-private theorem total_to_192 : total 192 = 97805111040 :=
-  total_window_value 160 32 83040030222 14765080818 total_to_160 (by decide +kernel)
-private theorem total_to_224 : total 224 = 111984810311 :=
-  total_window_value 192 32 97805111040 14179699271 total_to_192 (by decide +kernel)
-private theorem total_to_256 : total 256 = 125591525262 :=
-  total_window_value 224 32 111984810311 13606714951 total_to_224 (by decide +kernel)
-private theorem total_to_288 : total 288 = 138637653120 :=
-  total_window_value 256 32 125591525262 13046127858 total_to_256 (by decide +kernel)
-private theorem total_to_320 : total 320 = 151135591111 :=
-  total_window_value 288 32 138637653120 12497937991 total_to_288 (by decide +kernel)
-private theorem total_to_352 : total 352 = 163097736462 :=
-  total_window_value 320 32 151135591111 11962145351 total_to_320 (by decide +kernel)
-private theorem total_to_384 : total 384 = 174536486400 :=
-  total_window_value 352 32 163097736462 11438749938 total_to_352 (by decide +kernel)
-private theorem total_to_416 : total 416 = 185464238151 :=
-  total_window_value 384 32 174536486400 10927751751 total_to_384 (by decide +kernel)
-private theorem total_to_448 : total 448 = 195893388942 :=
-  total_window_value 416 32 185464238151 10429150791 total_to_416 (by decide +kernel)
-private theorem total_to_480 : total 480 = 205836336000 :=
-  total_window_value 448 32 195893388942 9942947058 total_to_448 (by decide +kernel)
-private theorem total_to_512 : total 512 = 215305476551 :=
-  total_window_value 480 32 205836336000 9469140551 total_to_480 (by decide +kernel)
-private theorem total_to_544 : total 544 = 224313207822 :=
-  total_window_value 512 32 215305476551 9007731271 total_to_512 (by decide +kernel)
-private theorem total_to_576 : total 576 = 232871927040 :=
-  total_window_value 544 32 224313207822 8558719218 total_to_544 (by decide +kernel)
-private theorem total_to_608 : total 608 = 240994031431 :=
-  total_window_value 576 32 232871927040 8122104391 total_to_576 (by decide +kernel)
-private theorem total_to_640 : total 640 = 248691918222 :=
-  total_window_value 608 32 240994031431 7697886791 total_to_608 (by decide +kernel)
-private theorem total_to_672 : total 672 = 255977984640 :=
-  total_window_value 640 32 248691918222 7286066418 total_to_640 (by decide +kernel)
-private theorem total_to_704 : total 704 = 262864627911 :=
-  total_window_value 672 32 255977984640 6886643271 total_to_672 (by decide +kernel)
-private theorem total_to_736 : total 736 = 269364245262 :=
-  total_window_value 704 32 262864627911 6499617351 total_to_704 (by decide +kernel)
-private theorem total_to_768 : total 768 = 275489233920 :=
-  total_window_value 736 32 269364245262 6124988658 total_to_736 (by decide +kernel)
-private theorem total_to_800 : total 800 = 281251991111 :=
-  total_window_value 768 32 275489233920 5762757191 total_to_768 (by decide +kernel)
-private theorem total_to_832 : total 832 = 286664914062 :=
-  total_window_value 800 32 281251991111 5412922951 total_to_800 (by decide +kernel)
-private theorem total_to_864 : total 864 = 291740400000 :=
-  total_window_value 832 32 286664914062 5075485938 total_to_832 (by decide +kernel)
-private theorem total_to_896 : total 896 = 296490846151 :=
-  total_window_value 864 32 291740400000 4750446151 total_to_864 (by decide +kernel)
-private theorem total_to_928 : total 928 = 300928649742 :=
-  total_window_value 896 32 296490846151 4437803591 total_to_896 (by decide +kernel)
-private theorem total_to_960 : total 960 = 305066208000 :=
-  total_window_value 928 32 300928649742 4137558258 total_to_928 (by decide +kernel)
-private theorem total_to_992 : total 992 = 308915918151 :=
-  total_window_value 960 32 305066208000 3849710151 total_to_960 (by decide +kernel)
-private theorem total_to_1024 : total 1024 = 312490177422 :=
-  total_window_value 992 32 308915918151 3574259271 total_to_992 (by decide +kernel)
-private theorem total_to_1056 : total 1056 = 315801383040 :=
-  total_window_value 1024 32 312490177422 3311205618 total_to_1024 (by decide +kernel)
-private theorem total_to_1088 : total 1088 = 318861932231 :=
-  total_window_value 1056 32 315801383040 3060549191 total_to_1056 (by decide +kernel)
-private theorem total_to_1120 : total 1120 = 321684222222 :=
-  total_window_value 1088 32 318861932231 2822289991 total_to_1088 (by decide +kernel)
-private theorem total_to_1152 : total 1152 = 324280649235 :=
-  total_window_value 1120 32 321684222222 2596427013 total_to_1120 (by decide +kernel)
-private theorem total_to_1184 : total 1184 = 326663536875 :=
-  total_window_value 1152 32 324280649235 2382887640 total_to_1152 (by decide +kernel)
-private theorem total_to_1216 : total 1216 = 328844926602 :=
-  total_window_value 1184 32 326663536875 2181389727 total_to_1184 (by decide +kernel)
-private theorem total_to_1248 : total 1248 = 330836511131 :=
-  total_window_value 1216 32 328844926602 1991584529 total_to_1216 (by decide +kernel)
-private theorem total_to_1280 : total 1280 = 332649633651 :=
-  total_window_value 1248 32 330836511131 1813122520 total_to_1248 (by decide +kernel)
-private theorem total_to_1312 : total 1312 = 334295287826 :=
-  total_window_value 1280 32 332649633651 1645654175 total_to_1280 (by decide +kernel)
-private theorem total_to_1344 : total 1344 = 335784117795 :=
-  total_window_value 1312 32 334295287826 1488829969 total_to_1312 (by decide +kernel)
-private theorem total_to_1376 : total 1376 = 337126418171 :=
-  total_window_value 1344 32 335784117795 1342300376 total_to_1344 (by decide +kernel)
-private theorem total_to_1408 : total 1408 = 338332134042 :=
-  total_window_value 1376 32 337126418171 1205715871 total_to_1376 (by decide +kernel)
-private theorem total_to_1440 : total 1440 = 339410860971 :=
-  total_window_value 1408 32 338332134042 1078726929 total_to_1408 (by decide +kernel)
-private theorem total_to_1472 : total 1472 = 340371844995 :=
-  total_window_value 1440 32 339410860971 960984024 total_to_1440 (by decide +kernel)
-private theorem total_to_1504 : total 1504 = 341223982626 :=
-  total_window_value 1472 32 340371844995 852137631 total_to_1472 (by decide +kernel)
-private theorem total_to_1536 : total 1536 = 341975820851 :=
-  total_window_value 1504 32 341223982626 751838225 total_to_1504 (by decide +kernel)
-private theorem total_to_1568 : total 1568 = 342635557131 :=
-  total_window_value 1536 32 341975820851 659736280 total_to_1536 (by decide +kernel)
-private theorem total_to_1600 : total 1600 = 343211039402 :=
-  total_window_value 1568 32 342635557131 575482271 total_to_1568 (by decide +kernel)
-private theorem total_to_1632 : total 1632 = 343709766075 :=
-  total_window_value 1600 32 343211039402 498726673 total_to_1600 (by decide +kernel)
-private theorem total_to_1664 : total 1664 = 344138886035 :=
-  total_window_value 1632 32 343709766075 429119960 total_to_1632 (by decide +kernel)
-private theorem total_to_1696 : total 1696 = 344505198642 :=
-  total_window_value 1664 32 344138886035 366312607 total_to_1664 (by decide +kernel)
-private theorem total_to_1728 : total 1728 = 344815153731 :=
-  total_window_value 1696 32 344505198642 309955089 total_to_1696 (by decide +kernel)
-private theorem total_to_1760 : total 1760 = 345074851611 :=
-  total_window_value 1728 32 344815153731 259697880 total_to_1728 (by decide +kernel)
-private theorem total_to_1790 : total 1790 = 345277793546 :=
-  total_window_value 1760 30 345074851611 202941935 total_to_1760 (by decide +kernel)
-private theorem total_value : total 1790 ≤ 345277793546 :=
-  total_to_1790.le
+private theorem total_to_32 : total 32 = 18649302073 :=
+  total_window_value 0 32 0 18649302073 rfl (by decide +kernel)
+private theorem total_to_64 : total 64 = 36632681586 :=
+  total_window_value 32 32 18649302073 17983379513 total_to_32 (by decide +kernel)
+private theorem total_to_96 : total 96 = 53962710528 :=
+  total_window_value 64 32 36632681586 17330028942 total_to_64 (by decide +kernel)
+private theorem total_to_128 : total 128 = 70651960889 :=
+  total_window_value 96 32 53962710528 16689250361 total_to_96 (by decide +kernel)
+private theorem total_to_160 : total 160 = 86713004658 :=
+  total_window_value 128 32 70651960889 16061043769 total_to_128 (by decide +kernel)
+private theorem total_to_192 : total 192 = 102158413824 :=
+  total_window_value 160 32 86713004658 15445409166 total_to_160 (by decide +kernel)
+private theorem total_to_224 : total 224 = 117000760377 :=
+  total_window_value 192 32 102158413824 14842346553 total_to_192 (by decide +kernel)
+private theorem total_to_256 : total 256 = 131252616306 :=
+  total_window_value 224 32 117000760377 14251855929 total_to_224 (by decide +kernel)
+private theorem total_to_288 : total 288 = 144926553600 :=
+  total_window_value 256 32 131252616306 13673937294 total_to_256 (by decide +kernel)
+private theorem total_to_320 : total 320 = 158035144249 :=
+  total_window_value 288 32 144926553600 13108590649 total_to_288 (by decide +kernel)
+private theorem total_to_352 : total 352 = 170590960242 :=
+  total_window_value 320 32 158035144249 12555815993 total_to_320 (by decide +kernel)
+private theorem total_to_384 : total 384 = 182606573568 :=
+  total_window_value 352 32 170590960242 12015613326 total_to_352 (by decide +kernel)
+private theorem total_to_416 : total 416 = 194094556217 :=
+  total_window_value 384 32 182606573568 11487982649 total_to_384 (by decide +kernel)
+private theorem total_to_448 : total 448 = 205067480178 :=
+  total_window_value 416 32 194094556217 10972923961 total_to_416 (by decide +kernel)
+private theorem total_to_480 : total 480 = 215537917440 :=
+  total_window_value 448 32 205067480178 10470437262 total_to_448 (by decide +kernel)
+private theorem total_to_512 : total 512 = 225518439993 :=
+  total_window_value 480 32 215537917440 9980522553 total_to_480 (by decide +kernel)
+private theorem total_to_544 : total 544 = 235021619826 :=
+  total_window_value 512 32 225518439993 9503179833 total_to_512 (by decide +kernel)
+private theorem total_to_576 : total 576 = 244060028928 :=
+  total_window_value 544 32 235021619826 9038409102 total_to_544 (by decide +kernel)
+private theorem total_to_608 : total 608 = 252646239289 :=
+  total_window_value 576 32 244060028928 8586210361 total_to_576 (by decide +kernel)
+private theorem total_to_640 : total 640 = 260792822898 :=
+  total_window_value 608 32 252646239289 8146583609 total_to_608 (by decide +kernel)
+private theorem total_to_672 : total 672 = 268512351744 :=
+  total_window_value 640 32 260792822898 7719528846 total_to_640 (by decide +kernel)
+private theorem total_to_704 : total 704 = 275817397817 :=
+  total_window_value 672 32 268512351744 7305046073 total_to_672 (by decide +kernel)
+private theorem total_to_736 : total 736 = 282720533106 :=
+  total_window_value 704 32 275817397817 6903135289 total_to_704 (by decide +kernel)
+private theorem total_to_768 : total 768 = 289234329600 :=
+  total_window_value 736 32 282720533106 6513796494 total_to_736 (by decide +kernel)
+private theorem total_to_800 : total 800 = 295371359289 :=
+  total_window_value 768 32 289234329600 6137029689 total_to_768 (by decide +kernel)
+private theorem total_to_832 : total 832 = 301144194162 :=
+  total_window_value 800 32 295371359289 5772834873 total_to_800 (by decide +kernel)
+private theorem total_to_864 : total 864 = 306565406208 :=
+  total_window_value 832 32 301144194162 5421212046 total_to_832 (by decide +kernel)
+private theorem total_to_896 : total 896 = 311647567417 :=
+  total_window_value 864 32 306565406208 5082161209 total_to_864 (by decide +kernel)
+private theorem total_to_928 : total 928 = 316403249778 :=
+  total_window_value 896 32 311647567417 4755682361 total_to_896 (by decide +kernel)
+private theorem total_to_960 : total 960 = 320845025280 :=
+  total_window_value 928 32 316403249778 4441775502 total_to_928 (by decide +kernel)
+private theorem total_to_992 : total 992 = 324985465913 :=
+  total_window_value 960 32 320845025280 4140440633 total_to_960 (by decide +kernel)
+private theorem total_to_1024 : total 1024 = 328837143666 :=
+  total_window_value 992 32 324985465913 3851677753 total_to_992 (by decide +kernel)
+private theorem total_to_1056 : total 1056 = 332412630528 :=
+  total_window_value 1024 32 328837143666 3575486862 total_to_1024 (by decide +kernel)
+private theorem total_to_1088 : total 1088 = 335724498489 :=
+  total_window_value 1056 32 332412630528 3311867961 total_to_1056 (by decide +kernel)
+private theorem total_to_1120 : total 1120 = 338785319538 :=
+  total_window_value 1088 32 335724498489 3060821049 total_to_1088 (by decide +kernel)
+private theorem total_to_1152 : total 1152 = 341607665664 :=
+  total_window_value 1120 32 338785319538 2822346126 total_to_1120 (by decide +kernel)
+private theorem total_to_1184 : total 1184 = 344204093457 :=
+  total_window_value 1152 32 341607665664 2596427793 total_to_1152 (by decide +kernel)
+private theorem total_to_1216 : total 1216 = 346586981097 :=
+  total_window_value 1184 32 344204093457 2382887640 total_to_1184 (by decide +kernel)
+private theorem total_to_1248 : total 1248 = 348768370824 :=
+  total_window_value 1216 32 346586981097 2181389727 total_to_1216 (by decide +kernel)
+private theorem total_to_1280 : total 1280 = 350759955353 :=
+  total_window_value 1248 32 348768370824 1991584529 total_to_1248 (by decide +kernel)
+private theorem total_to_1312 : total 1312 = 352573077873 :=
+  total_window_value 1280 32 350759955353 1813122520 total_to_1280 (by decide +kernel)
+private theorem total_to_1344 : total 1344 = 354218732048 :=
+  total_window_value 1312 32 352573077873 1645654175 total_to_1312 (by decide +kernel)
+private theorem total_to_1376 : total 1376 = 355707562017 :=
+  total_window_value 1344 32 354218732048 1488829969 total_to_1344 (by decide +kernel)
+private theorem total_to_1408 : total 1408 = 357049862393 :=
+  total_window_value 1376 32 355707562017 1342300376 total_to_1376 (by decide +kernel)
+private theorem total_to_1440 : total 1440 = 358255578264 :=
+  total_window_value 1408 32 357049862393 1205715871 total_to_1408 (by decide +kernel)
+private theorem total_to_1472 : total 1472 = 359334305193 :=
+  total_window_value 1440 32 358255578264 1078726929 total_to_1440 (by decide +kernel)
+private theorem total_to_1504 : total 1504 = 360295289217 :=
+  total_window_value 1472 32 359334305193 960984024 total_to_1472 (by decide +kernel)
+private theorem total_to_1536 : total 1536 = 361147426848 :=
+  total_window_value 1504 32 360295289217 852137631 total_to_1504 (by decide +kernel)
+private theorem total_to_1568 : total 1568 = 361899265073 :=
+  total_window_value 1536 32 361147426848 751838225 total_to_1536 (by decide +kernel)
+private theorem total_to_1600 : total 1600 = 362559001353 :=
+  total_window_value 1568 32 361899265073 659736280 total_to_1568 (by decide +kernel)
+private theorem total_to_1632 : total 1632 = 363134483624 :=
+  total_window_value 1600 32 362559001353 575482271 total_to_1600 (by decide +kernel)
+private theorem total_to_1664 : total 1664 = 363633210297 :=
+  total_window_value 1632 32 363134483624 498726673 total_to_1632 (by decide +kernel)
+private theorem total_to_1696 : total 1696 = 364062330257 :=
+  total_window_value 1664 32 363633210297 429119960 total_to_1664 (by decide +kernel)
+private theorem total_to_1728 : total 1728 = 364428642864 :=
+  total_window_value 1696 32 364062330257 366312607 total_to_1696 (by decide +kernel)
+private theorem total_to_1760 : total 1760 = 364738597953 :=
+  total_window_value 1728 32 364428642864 309955089 total_to_1728 (by decide +kernel)
+private theorem total_to_1758 : total 1758 = 364720759679 :=
+  total_window_value 1728 30 364428642864 292116815 total_to_1728 (by decide +kernel)
+private theorem total_to_1789 : total 1789 = 364975926297 :=
+  total_window_value 1760 29 364738597953 237328344 total_to_1760 (by decide +kernel)
 theorem proof : K1_13_4_2_2.c6 := by
-  refine ⟨fun q => powers (7268-q), Int.ofNat_le.mp ?_⟩
-  change _ ≤ (345277793546 : ℤ)
-  rw [Nat.cast_sum]
-  refine le_trans (sum_le_sum (fun j _ => grade_le (q := 5000+j) (by omega))) ?_
-  simpa only [show ∀ j : ℕ, 7268-(5000+j) = 2268-j by intro j; omega,
-    sum_prefix] using total_value
+  constructor
+  · refine ⟨fun q => powers (7332-q), Int.ofNat_le.mp ?_⟩
+    change _ ≤ (364720759679 : ℤ)
+    rw [Nat.cast_sum]
+    refine le_trans (sum_le_sum (fun j _ => grade_le (q := 5032+j) (by omega))) ?_
+    simpa only [show ∀ j : ℕ, 7332-(5032+j) = 2300-j by intro j; omega,
+      sum_prefix] using total_to_1758.le
+  · refine ⟨fun q => powers (7332-q), Int.ofNat_le.mp ?_⟩
+    change _ ≤ (364975926297 : ℤ)
+    rw [Nat.cast_sum]
+    refine le_trans (sum_le_sum (fun j _ => grade_le (q := 5032+j) (by omega))) ?_
+    simpa only [show ∀ j : ℕ, 7332-(5032+j) = 2300-j by intro j; omega,
+      sum_prefix] using total_to_1789.le
 end K1_13_4_2_2_6
 end
 section
@@ -3624,7 +3389,7 @@ private theorem back_divisibility (H : (Polynomial Geom)) (i m : ℕ) (x v : Geo
   exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left hd _) _
 theorem contact_seed (H : (Polynomial Geom)) (i : ℕ) (w : I → K) (F : PhysicalRow)
     (hF : PhysicalContact w F) : PhysicalContact w (clearedSeed H i F) :=
-  fun j b => back_divisibility H i 5000 _ _ F (hF j) b
+  fun j b => back_divisibility H i 5032 _ _ F (hF j) b
 end
 end K1_13_4_3_1
 end
@@ -3983,76 +3748,76 @@ private theorem even_degree (s : ℤ) :
   unfold cost
   rw [show (2 * s + 1) / 2 = s by omega, show 2 * s / 2 = s by omega]
   nlinarith only [h]
-private theorem columns_eq (q k : ℕ) (hq : 2268 ≤ q) :
+private theorem columns_eq (q k : ℕ) (hq : 2300 ≤ q) :
     columnCount q (offset k) = columns k := by
-  have hd : residualDegree q = 2268 := min_eq_right hq
-  have harg : min (2268 : ℤ) (-offset k - 1) = 2268 - k - 1 := by
+  have hd : residualDegree q = 2300 := min_eq_right hq
+  have harg : min (2300 : ℤ) (-offset k - 1) = 2300 - k - 1 := by
     unfold offset
     rw [min_eq_right (by omega)]
     ring
-  have hval : cumulative 2268 2268 = 1288225 := by decide
+  have hval : cumulative 2300 2300 = 1324801 := by decide
   unfold columnCount columns
   rw [hd, harg]
-  change cumulative 2268 2268 - cumulative 2268 (2268 - (k : ℤ) - 1) = _
+  change cumulative 2300 2300 - cumulative 2300 (2300 - (k : ℤ) - 1) = _
   rw [hval]
-  by_cases hk : k < 2268
-  · have hnon : ¬ (2268 - (k : ℤ) - 1) < 0 := by omega
-    have hclip : min (2268 - (k : ℤ) - 1) 4536 = 2268 - (k : ℤ) - 1 :=
+  by_cases hk : k < 2300
+  · have hnon : ¬ (2300 - (k : ℤ) - 1) < 0 := by omega
+    have hclip : min (2300 - (k : ℤ) - 1) 4600 = 2300 - (k : ℤ) - 1 :=
       min_eq_left (by omega)
-    have hmax : max (0 : ℤ) (2268 - k - 1 - 2268) = 0 := max_eq_left (by omega)
-    rw [max_eq_right (show 0 ≤ 2268 - (k : ℤ) by omega), cost_quarter]
-    simp only [cumulative, hnon, ite_false, show (2 * 2268 : ℤ) = 4536 by decide,
+    have hmax : max (0 : ℤ) (2300 - k - 1 - 2300) = 0 := max_eq_left (by omega)
+    rw [max_eq_right (show 0 ≤ 2300 - (k : ℤ) by omega), cost_quarter]
+    simp only [cumulative, hnon, ite_false, show (2 * 2300 : ℤ) = 4600 by decide,
       hclip, hmax, show triangular 0 = 0 by decide, sub_zero]
-    rw [show 2268 - (k : ℤ) - 1 + 2 = 2268 - k + 1 by ring]
-  · have hneg : (2268 - (k : ℤ) - 1) < 0 := by omega
-    simp [cumulative, hneg, max_eq_left (show 2268 - (k : ℤ) ≤ 0 by omega), cost]
+    rw [show 2300 - (k : ℤ) - 1 + 2 = 2300 - k + 1 by ring]
+  · have hneg : (2300 - (k : ℤ) - 1) < 0 := by omega
+    simp [cumulative, hneg, max_eq_left (show 2300 - (k : ℤ) ≤ 0 by omega), cost]
 private theorem cost_nonneg {w : ℤ} (hw : 0 ≤ w) : 0 ≤ cost w := by
   exact mul_nonneg (by omega) (by omega)
 private theorem columns_nonneg {k : ℤ} (hk : 0 ≤ k) : 0 ≤ columns k := by
-  let w := max 0 (2268 - k)
+  let w := max 0 (2300 - k)
   have h₀ : 0 ≤ w := le_max_left _ _
-  have h₁ : w ≤ 2268 := max_le (by omega) (by omega)
+  have h₁ : w ≤ 2300 := max_le (by omega) (by omega)
   unfold columns cost
-  change 0 ≤ 1288225 - ((w + 1) / 2) * (w / 2 + 1)
-  have h := mul_le_mul (show (w + 1) / 2 ≤ 1135 by omega)
-    (show w / 2 + 1 ≤ 1135 by omega) (show 0 ≤ w / 2 + 1 by omega) (by omega)
+  change 0 ≤ 1324801 - ((w + 1) / 2) * (w / 2 + 1)
+  have h := mul_le_mul (show (w + 1) / 2 ≤ 1151 by omega)
+    (show w / 2 + 1 ≤ 1151 by omega) (show 0 ≤ w / 2 + 1 by omega) (by omega)
   omega
-private theorem product_drop {a b a' b' s : ℤ} (hab : a ≤ b) (hb : b ≤ 1135)
-    (hb₀ : 0 ≤ b) (ha' : 0 ≤ a') (hb' : 0 ≤ b') (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1134)
+private theorem product_drop {a b a' b' s : ℤ} (hab : a ≤ b) (hb : b ≤ 1151)
+    (hb₀ : 0 ≤ b) (ha' : 0 ≤ a') (hb' : 0 ≤ b') (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1150)
     (hra : a - s ≤ a') (hrb : b - s ≤ b') :
-    a * b - a' * b' ≤ 1288225 - (1135 - s) ^ 2 := by
+    a * b - a' * b' ≤ 1324801 - (1151 - s) ^ 2 := by
   by_cases hsa : s ≤ a
   · have h := mul_le_mul hra hrb (show 0 ≤ b - s by omega) ha'
-    have h' := mul_le_mul_of_nonneg_left (show a + b ≤ 2270 by omega) hs₀
+    have h' := mul_le_mul_of_nonneg_left (show a + b ≤ 2302 by omega) hs₀
     nlinarith only [h, h']
   · have h := mul_le_mul (show a ≤ s by omega) hb hb₀ hs₀
     have h' := mul_nonneg ha' hb'
-    have h'' := mul_nonneg hs₀ (show 0 ≤ 1135 - s by omega)
+    have h'' := mul_nonneg hs₀ (show 0 ≤ 1151 - s by omega)
     nlinarith only [h, h', h'']
 private theorem shifted_nonneg {k n m t : ℤ} (hk : 0 ≤ k) (hn : 0 ≤ n) (hm : 0 ≤ m)
-    (hs : n + m ≤ 1134) (hP : 0 ≤ 2268 - k - 2 * n - m) (hO : 0 ≤ t - n - 2 * m) :
-    0 ≤ columns k + cost (2268 - k - 2 * n - m) + cost (t - n - 2 * m) -
-      (1135 - n - m) ^ 2 := by
-  let w := 2268 - k
+    (hs : n + m ≤ 1150) (hP : 0 ≤ 2300 - k - 2 * n - m) (hO : 0 ≤ t - n - 2 * m) :
+    0 ≤ columns k + cost (2300 - k - 2 * n - m) + cost (t - n - 2 * m) -
+      (1151 - n - m) ^ 2 := by
+  let w := 2300 - k
   let v := w - 2 * n - m
   let s := n + m
   have hv : 0 ≤ v := hP
   have hw : 0 ≤ w := by dsimp [w, v] at *; omega
-  have hws : w ≤ 2268 := by dsimp [w]; omega
+  have hws : w ≤ 2300 := by dsimp [w]; omega
   have hs₀ : 0 ≤ s := by dsimp [s]; omega
-  have hs₁ : s ≤ 1134 := hs
+  have hs₁ : s ≤ 1150 := hs
   have hO' := cost_nonneg hO
   unfold columns
   rw [max_eq_right hw]
-  rw [show 1135 - n - m = 1135 - s by dsimp [s]; ring]
-  change 0 ≤ 1288225 - cost w + cost v + cost (t - n - 2 * m) - (1135 - s) ^ 2
+  rw [show 1151 - n - m = 1151 - s by dsimp [s]; ring]
+  change 0 ≤ 1324801 - cost w + cost v + cost (t - n - 2 * m) - (1151 - s) ^ 2
   let a := (w + 1) / 2
   let b := w / 2 + 1
   let a' := (v + 1) / 2
   let b' := v / 2 + 1
-  change 0 ≤ 1288225 - a * b + a' * b' + cost (t - n - 2 * m) - (1135 - s) ^ 2
+  change 0 ≤ 1324801 - a * b + a' * b' + cost (t - n - 2 * m) - (1151 - s) ^ 2
   have h := product_drop (show a ≤ b by dsimp [a, b]; omega)
-    (show b ≤ 1135 by dsimp [b]; omega) (show 0 ≤ b by dsimp [b]; omega)
+    (show b ≤ 1151 by dsimp [b]; omega) (show 0 ≤ b by dsimp [b]; omega)
     (show 0 ≤ a' by dsimp [a']; omega) (show 0 ≤ b' by dsimp [b']; omega)
     hs₀ hs₁ (show a - s ≤ a' by dsimp [a, a', s, v]; omega)
     (show b - s ≤ b' by dsimp [b, b', s, v]; omega)
@@ -4066,11 +3831,11 @@ private theorem product_sum (n m : ℕ) (f : Fin 6 → ℤ) :
     (∑ i, (product n m i : ℤ) * f i) =
       (n : ℤ) * (f 0 + f 3) + (m : ℤ) * f 5 := by
   simp [Fin.sum_univ_succ, product, Fin.succ, mul_add, add_assoc]
-private theorem flag_formula {q k : ℕ} (hq : 2268 ≤ q) :
+private theorem flag_formula {q k : ℕ} (hq : 2300 ≤ q) :
     initialFlag q (offset k) =
-      ![⟨0, 2268 - (k : ℤ)⟩, ⟨1134, 2268⟩, ⟨0, planeOrder q (offset k)⟩] := by
-  have hd : residualDegree q = 2268 := min_eq_right hq
-  have h : -offset k = 2268 - (k : ℤ) := by unfold offset; ring
+      ![⟨0, 2300 - (k : ℤ)⟩, ⟨1150, 2300⟩, ⟨0, planeOrder q (offset k)⟩] := by
+  have hd : residualDegree q = 2300 := min_eq_right hq
+  have h : -offset k = 2300 - (k : ℤ) := by unfold offset; ring
   unfold initialFlag
   dsimp only
   rw [hd, h]
@@ -4083,29 +3848,29 @@ private theorem bound_by_kernel {q k : ℕ} (t : ℤ) (ht : planeOrder q (offset
     (blockBound q (offset k) p : ℤ) ≤ r := by
   rw [blockBound, ht, ite_eq_right (not_le_of_gt hpos), Int.toNat_eq_max]
   exact max_le h hr
-theorem block_columns {q k : ℕ} (hq : 2268 ≤ q) :
+theorem block_columns {q k : ℕ} (hq : 2300 ≤ q) :
     (blockBound q (offset k) (powers q k) : ℤ) ≤ columns k := by
   by_cases h : planeOrder q (offset k) ≤ 0
   · simpa [blockBound, h] using columns_nonneg (Int.natCast_nonneg k)
   refine bound_by_kernel _ rfl (lt_of_not_ge h) _ _ (columns_nonneg (Int.natCast_nonneg k)) ?_
   rw [columns_eq q k hq]
   exact sub_le_self _ (le_max_left _ _)
-theorem block_empty {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
+theorem block_empty {q k : ℕ} (hq : 2300 ≤ q) {t : ℤ}
     (ht : planeOrder q (offset k) = t) (hpos : 0 < t) :
     (blockBound q (offset k) (powers q k) : ℤ) ≤ cost t := by
-  have hkP : colength ⟨0, 2268 - (k : ℤ)⟩ = cost (max 0 (2268 - (k : ℤ))) := by
-    by_cases hk : 0 ≤ 2268 - (k : ℤ)
+  have hkP : colength ⟨0, 2300 - (k : ℤ)⟩ = cost (max 0 (2300 - (k : ℤ))) := by
+    by_cases hk : 0 ≤ 2300 - (k : ℤ)
     · rw [max_eq_right hk, colength_cost (by omega) hk]
-    · have hhalf : (2268 - (k : ℤ) + 1) / 2 ≤ 0 := by omega
+    · have hhalf : (2300 - (k : ℤ) + 1) / 2 ≤ 0 := by omega
       simp [colength, max_eq_left (le_of_not_ge hk), max_eq_left hhalf, triangular, cost]
-  have hQ : colength ⟨1134, 2268⟩ = 1287090 := by decide
+  have hQ : colength ⟨1150, 2300⟩ = 1323650 := by decide
   have hO : colength ⟨0, t⟩ = cost t := colength_cost (by omega) (by omega)
-  have hd : residualDegree q = 2268 := min_eq_right hq
+  have hd : residualDegree q = 2300 := min_eq_right hq
   have hbase : kernelLower (residualDegree q) (initialFlag q (offset k)) = columns k - cost t := by
     rw [hd, flag_formula hq, ht, kernelLower, Fin.sum_univ_three]
-    rw [ite_eq_right (show ¬ (↑(2268 : ℕ) : ℤ) < 0 by decide)]
-    change triangular 2269 - (colength ⟨0, 2268 - (k : ℤ)⟩ +
-      colength ⟨1134, 2268⟩ + colength ⟨0, t⟩) = _
+    rw [ite_eq_right (show ¬ (↑(2300 : ℕ) : ℤ) < 0 by decide)]
+    change triangular 2301 - (colength ⟨0, 2300 - (k : ℤ)⟩ +
+      colength ⟨1150, 2300⟩ + colength ⟨0, t⟩) = _
     rw [hkP, hQ, hO]
     unfold columns
     norm_num [triangular]
@@ -4121,7 +3886,7 @@ theorem block_empty {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
 theorem admissible_point {both : Bool} {k l r t : ℤ} (ha : admissible both k l r)
     (hl : l ≤ t) (hr : t ≤ r) : admissible both k t t := by
   cases both <;> simp [admissible, linearAt, linearPower, conicPower] at ha ⊢ <;> omega
-theorem block_shifted {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
+theorem block_shifted {q k : ℕ} (hq : 2300 ≤ q) {t : ℤ}
     (ht : planeOrder q (offset k) = t) (hpos : 0 < t) {both : Bool}
     (ha : admissible both k t t) :
     (blockBound q (offset k) (powers q k) : ℤ) ≤ shiftedRank both k t := by
@@ -4132,7 +3897,7 @@ theorem block_shifted {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
     cases both
     · exact le_rfl
     · exact hlin
-  have hs' : n + m ≤ 1134 := hs
+  have hs' : n + m ≤ 1150 := hs
   have hnc : ((linearPower k t).toNat : ℤ) = n := by
     cases both
     · exact Int.toNat_of_nonpos hlin ▸ rfl
@@ -4142,29 +3907,29 @@ theorem block_shifted {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
     unfold powers
     rw [ht, ← hnc, Int.toNat_natCast]
   have hnc' : (n.toNat : ℤ) = n := Int.toNat_of_nonneg hn
-  have hd : residualDegree q = 2268 := min_eq_right hq
-  have hd' : remainingDegree q (powers q k) = 2 * (1134 - n - m) := by
+  have hd : residualDegree q = 2300 := min_eq_right hq
+  have hd' : remainingDegree q (powers q k) = 2 * (1150 - n - m) := by
     rw [hp, remainingDegree, hd, product_sum, hnc', hmc]
     norm_num [factorDegree]
     ring
   have hP' : remainingFlag q (offset k) (powers q k) 0 =
-      ⟨-n - m, 2268 - k - 2 * n - m⟩ := by
+      ⟨-n - m, 2300 - k - 2 * n - m⟩ := by
     simp [hp, remainingFlag, product_sum, hnc', hmc, flag_formula hq, factorFlag]
     constructor <;> first | trivial | ring
   have hQ' : remainingFlag q (offset k) (powers q k) 1 =
-      ⟨1134 - n - m, 2 * (1134 - n - m)⟩ := by
+      ⟨1150 - n - m, 2 * (1150 - n - m)⟩ := by
     simp [hp, remainingFlag, product_sum, hnc', hmc, flag_formula hq, factorFlag]
     constructor <;> first | trivial | ring
   have hO' : remainingFlag q (offset k) (powers q k) 2 = ⟨-n - m, t - n - 2 * m⟩ := by
     simp [hp, remainingFlag, product_sum, hnc', hmc, flag_formula hq, factorFlag, ht]
     constructor <;> first | trivial | ring
   have hker : kernelLower (remainingDegree q (powers q k)) (remainingFlag q (offset k) (powers q k)) =
-      (1135 - n - m) ^ 2 - cost (2268 - k - 2 * n - m) - cost (t - n - 2 * m) := by
-    rw [kernelLower, hd', ite_eq_right (show ¬ 2 * (1134 - n - m) < 0 by omega),
+      (1151 - n - m) ^ 2 - cost (2300 - k - 2 * n - m) - cost (t - n - 2 * m) := by
+    rw [kernelLower, hd', ite_eq_right (show ¬ 2 * (1150 - n - m) < 0 by omega),
       Fin.sum_univ_three, hP', hQ', hO']
     rw [colength_cost (by omega) hP, colength_cost (by omega) (by omega),
       colength_cost (by omega) hO]
-    have h := even_degree (1134 - n - m)
+    have h := even_degree (1150 - n - m)
     nlinarith only [h]
   refine bound_by_kernel t ht hpos _ _ (shifted_nonneg (Int.natCast_nonneg k) hn hm hs' hP hO) ?_
   have hle : kernelLower (remainingDegree q (powers q k)) (remainingFlag q (offset k) (powers q k)) ≤
@@ -4177,8 +3942,8 @@ theorem block_shifted {q k : ℕ} (hq : 2268 ≤ q) {t : ℤ}
       sub_le_sub_left hle _
     _ = _ := by
       rw [hker, columns_eq q k hq]
-      change _ = columns k + cost (2268 - k - 2 * n - m) + cost (t - n - 2 * m) -
-        (1135 - n - m) ^ 2
+      change _ = columns k + cost (2300 - k - 2 * n - m) + cost (t - n - 2 * m) -
+        (1151 - n - m) ^ 2
       ring
 end K1_13_4_2_2_5
 end
@@ -4196,7 +3961,7 @@ structure FactorsFor (moving : Bool) (A : Finset GenericRow) : Prop where
   jets : ∀ f ∈ A, 0 < jetTotal f
   seed : ∀ f ∈ A, if moving then 0 < seedDegree f else seedDegree f = 0
 def factorProduct (A : Finset GenericRow) : GenericRow := ∏ f ∈ A, f
-def topSlots (a : ℕ) : ℕ := 70001 * 5657 * (1135 - a)^2
+def topSlots (a : ℕ) : ℕ := 70001 * 5671 * (1151 - a)^2
 end
 end K1_13_4_4
 end
@@ -4402,31 +4167,31 @@ open scoped BigOperators
 set_option maxHeartbeats 650000
 abbrev Exponent := SeedVar →₀ ℕ
 private def slotTuples (a : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
-  (Finset.Ico a 1135).biUnion (fun k =>
-    (Finset.range (2269 - 2*k)).biUnion (fun j =>
-      (Finset.range (6791 - k - j)).biUnion (fun i =>
+  (Finset.Ico a 1151).biUnion (fun k =>
+    (Finset.range (2301 - 2*k)).biUnion (fun j =>
+      (Finset.range (6821 - k - j)).biUnion (fun i =>
         (Finset.range 70001).image (fun z => (k, j, i, z)))))
 def slotExponent (q : ℕ × ℕ × ℕ × ℕ) : Exponent :=
   Finsupp.equivFunOnFinite.symm (fun i => i.elim q.2.2.2 (![q.2.2.1, q.2.1, q.1] ·))
-theorem sum_value_choices {k : ℕ} (hk : k ≤ 1134) :
-    (∑ j ∈ Finset.range (2269 - 2*k), (6791 - k - j)) = (2269 - 2*k) * 5657 := by
-  let n := 2269 - 2*k
-  have hpair : (∑ j ∈ Finset.range n, (6791 - k - j)) +
-      (∑ j ∈ Finset.range n, (6791 - k - (n - 1 - j))) = n * (5657 + 5657) := by
+theorem sum_value_choices {k : ℕ} (hk : k ≤ 1150) :
+    (∑ j ∈ Finset.range (2301 - 2*k), (6821 - k - j)) = (2301 - 2*k) * 5671 := by
+  let n := 2301 - 2*k
+  have hpair : (∑ j ∈ Finset.range n, (6821 - k - j)) +
+      (∑ j ∈ Finset.range n, (6821 - k - (n - 1 - j))) = n * (5671 + 5671) := by
     rw [← Finset.sum_add_distrib]
     calc
-      _ = ∑ _ ∈ Finset.range n, (5657 + 5657) := by
+      _ = ∑ _ ∈ Finset.range n, (5671 + 5671) := by
         refine Finset.sum_congr rfl fun j hj => ?_
         have hj' := Finset.mem_range.mp hj
         dsimp [n] at hj' ⊢
         omega
       _ = _ := by simp
-  let s := ∑ j ∈ Finset.range n, (6791 - k - j)
-  have hs : (∑ j ∈ Finset.range n, (6791 - k - (n - 1 - j))) = s :=
-    Finset.sum_range_reflect (fun j => 6791 - k - j) n
+  let s := ∑ j ∈ Finset.range n, (6821 - k - j)
+  have hs : (∑ j ∈ Finset.range n, (6821 - k - (n - 1 - j))) = s :=
+    Finset.sum_range_reflect (fun j => 6821 - k - j) n
   rw [hs, Nat.mul_add] at hpair
-  change s + s = n * 5657 + n * 5657 at hpair
-  change s = n * 5657
+  change s + s = n * 5671 + n * 5671 at hpair
+  change s = n * 5671
   omega
 theorem sum_odds (n : ℕ) : (∑ k ∈ Finset.range n, (2*k + 1)) = n^2 := by
   induction n with
@@ -4435,9 +4200,9 @@ theorem sum_odds (n : ℕ) : (∑ k ∈ Finset.range n, (2*k + 1)) = n^2 := by
     rw [Finset.sum_range_succ, ih]
     ring
 theorem sum_index_choices (a : ℕ) :
-    (∑ k ∈ Finset.Ico a 1135, (2269 - 2*k)) = (1135 - a)^2 := by
+    (∑ k ∈ Finset.Ico a 1151, (2301 - 2*k)) = (1151 - a)^2 := by
   rw [Finset.sum_Ico_eq_sum_range]
-  let n := 1135 - a
+  let n := 1151 - a
   calc
     _ = ∑ k ∈ Finset.range n, (2 * (n - 1 - k) + 1) := by
       refine Finset.sum_congr rfl fun k hk => ?_
@@ -4449,8 +4214,8 @@ theorem sum_index_choices (a : ℕ) :
 private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
   unfold slotTuples
   calc
-    _ ≤ ∑ k ∈ Finset.Ico a 1135, ∑ j ∈ Finset.range (2269 - 2*k),
-        ∑ _ ∈ Finset.range (6791 - k - j), 70001 := by
+    _ ≤ ∑ k ∈ Finset.Ico a 1151, ∑ j ∈ Finset.range (2301 - 2*k),
+        ∑ _ ∈ Finset.range (6821 - k - j), 70001 := by
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun k _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun j _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => ?_)
@@ -4459,9 +4224,9 @@ private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
       unfold topSlots
       simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
       calc
-        _ = ∑ k ∈ Finset.Ico a 1135, (70001 * 5657) * (2269 - 2*k) := by
+        _ = ∑ k ∈ Finset.Ico a 1151, (70001 * 5671) * (2301 - 2*k) := by
           refine Finset.sum_congr rfl fun k hk => ?_
-          have hk' : k ≤ 1134 := by have h := (Finset.mem_Ico.mp hk).2; omega
+          have hk' : k ≤ 1150 := by have h := (Finset.mem_Ico.mp hk).2; omega
           rw [← Finset.sum_mul, sum_value_choices hk']
           ring
         _ = _ := by rw [← Finset.mul_sum, sum_index_choices]
@@ -4475,13 +4240,13 @@ private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps secondBox R)
     (fun i : SeedVar => i.elim 0 Fin.val) hm).trans hR.2.1
   have hz := (MvPolynomial.le_degreeOf_of_mem_support (none : SeedVar) hm).trans hR.2.2.2
   have hk := (MvPolynomial.le_degreeOf_of_mem_support (some 2 : SeedVar) hm).trans hR.2.2.1
-  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 6790 := by
+  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 6820 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
       Fin.sum_univ_succ, secondBox, Nat.add_assoc] using ht
-  have hindex : m (some 1) + 2 * m (some 2) ≤ 2268 := by
+  have hindex : m (some 1) + 2 * m (some 2) ≤ 2300 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
       Fin.sum_univ_succ, secondBox, Nat.mul_comm] using hj
-  change m (some 2) ≤ 1134 at hk
+  change m (some 2) ≤ 1150 at hk
   change m none ≤ 70000 at hz
   refine Finset.mem_image.mpr ⟨(m (some 2), m (some 1), m (some 0), m none), ?_, ?_⟩
   · simp only [slotTuples, Finset.mem_biUnion, Finset.mem_Ico, Finset.mem_range,
@@ -4546,8 +4311,10 @@ private theorem total_windows (s width n : ℕ) :
   induction n with
   | zero => simp [total]
   | succ n ih => rw [Nat.succ_mul, total_add, Finset.sum_range_succ, ih]
-theorem total_value : total 0 5000 = 5154751573044 := by
-  rw [show 5000 = 20 * 250 by decide, total_windows 0 250 20]
+theorem total_value : total 0 5032 = 5311199005950 := by
+  have ht : total 5000 32 = 27744 := by decide +kernel
+  rw [show 5032 = 5000 + 32 by decide, total_add, Nat.zero_add, ht,
+    show 5000 = 20 * 250 by decide, total_windows 0 250 20]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul, Nat.zero_add,
     window0, window1, window2, window3, window4, window5, window6, window7, window8, window9,
     window10, window11, window12, window13, window14, window15, window16, window17, window18, window19]
@@ -4874,15 +4641,15 @@ theorem capCount_mono {q : ℤ} {w v : ℕ} (hwv : w ≤ v) (hv : (v : ℤ) ≤ 
     · rw [h]
     · refine (ih (by omega) (by omega)).trans ?_
       simpa only [Nat.cast_succ] using capCount_step (q := q) (w := (v : ℤ)) (by omega) (by omega)
-theorem capCount_full {q : ℤ} (hq : q ≤ 2268) :
-    capCount q 2268 = triangular (q + 1) - K1_13_4_2_2_4.weightCost (2 * q - 2268) := by
-  have hQ : K1_13_4_2_2_4.weightCost (2 * q - 2268) = (q - 1134) * (q - 1133) := by
-    rw [K1_13_4_2_2_4.weightCost, show (2 * q - 2268) / 2 = q - 1134 by omega,
-      show (2 * q - 2268) % 2 = 0 by omega]
+theorem capCount_full {q : ℤ} (hq : q ≤ 2300) :
+    capCount q 2300 = triangular (q + 1) - K1_13_4_2_2_4.weightCost (2 * q - 2300) := by
+  have hQ : K1_13_4_2_2_4.weightCost (2 * q - 2300) = (q - 1150) * (q - 1149) := by
+    rw [K1_13_4_2_2_4.weightCost, show (2 * q - 2300) / 2 = q - 1150 by omega,
+      show (2 * q - 2300) % 2 = 0 by omega]
     ring
-  rw [capCount, max_eq_right (show 0 ≤ 2268 - q by omega),
-    show K1_13_4_2_2_4.weightCost (2268 + 1) = 1288225 by decide, hQ]
-  nlinarith only [K1_13_4_2_2_4.double_triangular (2268 - q), K1_13_4_2_2_4.double_triangular (q + 1)]
+  rw [capCount, max_eq_right (show 0 ≤ 2300 - q by omega),
+    show K1_13_4_2_2_4.weightCost (2300 + 1) = 1324801 by decide, hQ]
+  nlinarith only [K1_13_4_2_2_4.double_triangular (2300 - q), K1_13_4_2_2_4.double_triangular (q + 1)]
 end K1_13_4_2_2_4
 end
 section
@@ -4960,14 +4727,14 @@ private theorem modeSum_eq (mode : Mode) (k start : ℤ) (len : ℕ) :
       · apply congrArg (fun a : ℤ => a ^ 2)
         ring
 private def contact (k : ℕ) (t : ℤ) : ℤ :=
-  let q := (7268 - (k : ℤ) - t).toNat
+  let q := (7332 - (k : ℤ) - t).toNat
   blockBound q (offset k) (powers q k)
 private theorem contact_le {k : ℕ} {mode : Mode} {l r t : ℤ}
     (ha : valid mode k l r) (hl : l ≤ t) (hr : t ≤ r)
-    (hpos : 0 < t) (hmax : t ≤ 5000 - (k : ℤ)) :
+    (hpos : 0 < t) (hmax : t ≤ 5032 - (k : ℤ)) :
     contact k t ≤ modeRank mode k t := by
-  let q := (7268 - (k : ℤ) - t).toNat
-  have hq : 2268 ≤ q := by dsimp [q]; omega
+  let q := (7332 - (k : ℤ) - t).toNat
+  have hq : 2300 ≤ q := by dsimp [q]; omega
   have ht : planeOrder q (offset k) = t := by unfold planeOrder offset q; omega
   change (blockBound q (offset k) (powers q k) : ℤ) ≤ _
   cases mode with
@@ -4975,7 +4742,7 @@ private theorem contact_le {k : ℕ} {mode : Mode} {l r t : ℤ}
   | empty => exact block_empty hq ht hpos
   | shifted both => exact block_shifted hq ht hpos (admissible_point ha hl hr)
 private theorem parity_sound (k fuel : ℕ) (start : ℤ) (len : ℕ) (hpos : 0 < start)
-    (hmax : ∀ i : ℕ, i < len → start + 2 * i ≤ 5000 - (k : ℤ)) :
+    (hmax : ∀ i : ℕ, i < len → start + 2 * i ≤ 5032 - (k : ℤ)) :
     (∑ i ∈ Finset.range len, contact k (start + 2 * i)) ≤ parityBound k fuel start len := by
   have width_bound (n : ℕ) (mode : Mode) (s : ℤ) : runLength k s n mode ≤ n := by
     unfold runLength
@@ -5015,7 +4782,7 @@ private theorem parity_sound (k fuel : ℕ) (start : ℤ) (len : ℕ) (hpos : 0 
           exact contact_le (mode := .columns) (l := start) (r := start + 2 * i)
             trivial (by omega) le_rfl (by omega) (hmax i (by omega))
       · have hr (i : ℕ) (hi : i < len - width) :
-            start + 2 * (width : ℤ) + 2 * (i : ℤ) ≤ 5000 - (k : ℤ) := by
+            start + 2 * (width : ℤ) + 2 * (i : ℤ) ≤ 5032 - (k : ℤ) := by
           simpa only [Nat.cast_add, mul_add, add_assoc] using hmax (width + i) (by omega)
         have h := ih (start + 2 * width) (len - width) (by omega) hr
         refine le_trans (le_of_eq ?_) h
@@ -5040,22 +4807,22 @@ private theorem sum_by_parity (f : ℕ → ℤ) (len : ℕ) :
         show len.succ / 2 = len / 2 + 1 by omega, Finset.sum_range_succ (fun i => f (2 * i + 1)),
         show 2 * (len / 2) + 1 = len by omega]
       abel
-private theorem offset_sound {k : ℕ} (hk : k < 5000) :
-    (∑ j ∈ Finset.range 2732, (blockBound (2268 + j) (offset k) (powers (2268 + j) k) : ℤ)) ≤
+private theorem offset_sound {k : ℕ} (hk : k < 5032) :
+    (∑ j ∈ Finset.range 2732, (blockBound (2300 + j) (offset k) (powers (2300 + j) k) : ℤ)) ≤
       offsetTotal k := by
-  let len := min 2732 (5000 - k)
-  let start : ℤ := 5001 - (k : ℤ) - len
-  let rank (j : ℕ) : ℤ := blockBound (2268 + j) (offset k) (powers (2268 + j) k)
+  let len := min 2732 (5032 - k)
+  let start : ℤ := 5033 - (k : ℤ) - len
+  let rank (j : ℕ) : ℤ := blockBound (2300 + j) (offset k) (powers (2300 + j) k)
   change (∑ j ∈ Finset.range 2732, rank j) ≤ _
   have hlen : len ≤ 2732 := min_le_left _ _
-  have hklen : len ≤ 5000 - k := min_le_right _ _
+  have hklen : len ≤ 5032 - k := min_le_right _ _
   have htrim : (∑ j ∈ Finset.range 2732, rank j) = ∑ j ∈ Finset.range len, rank j := by
     symm
     apply Finset.sum_subset (Finset.range_mono hlen)
     intro j hj h
     have hj' := Finset.mem_range.mp hj
     have hj'' := mt Finset.mem_range.mpr h
-    have hcut : planeOrder (2268 + j) (offset k) ≤ 0 := by
+    have hcut : planeOrder (2300 + j) (offset k) ≤ 0 := by
       unfold planeOrder offset
       dsimp [len] at hj''
       omega
@@ -5065,7 +4832,7 @@ private theorem offset_sound {k : ℕ} (hk : k < 5000) :
     apply Finset.sum_congr rfl
     intro j hj
     have hj' := Finset.mem_range.mp hj
-    have he : (7268 - (k : ℤ) - (start + j)).toNat = 2268 + (len - 1 - j) := by
+    have he : (7332 - (k : ℤ) - (start + j)).toNat = 2300 + (len - 1 - j) := by
       dsimp [start]
       omega
     simp only [rank, contact, he]
@@ -5087,24 +4854,24 @@ theorem proof : K1_13_4_2_2.c5 := by
   apply Int.ofNat_le.mp
   push_cast [gradeBound]
   rw [Finset.sum_comm]
-  have htrim : (∑ k ∈ Finset.range 7268, ∑ j ∈ Finset.range 2732,
-      (blockBound (2268 + j) (offset k) (powers (2268 + j) k) : ℤ)) =
-      ∑ k ∈ Finset.range 5000, ∑ j ∈ Finset.range 2732,
-        (blockBound (2268 + j) (offset k) (powers (2268 + j) k) : ℤ) := by
+  have htrim : (∑ k ∈ Finset.range 7332, ∑ j ∈ Finset.range 2732,
+      (blockBound (2300 + j) (offset k) (powers (2300 + j) k) : ℤ)) =
+      ∑ k ∈ Finset.range 5032, ∑ j ∈ Finset.range 2732,
+        (blockBound (2300 + j) (offset k) (powers (2300 + j) k) : ℤ) := by
     symm
     apply Finset.sum_subset (Finset.range_mono (by decide))
     intro k _ hk
     have hk' := mt Finset.mem_range.mpr hk
     apply Finset.sum_eq_zero
     intro j _
-    have hcut : planeOrder (2268 + j) (offset k) ≤ 0 := by unfold planeOrder offset; omega
+    have hcut : planeOrder (2300 + j) (offset k) ≤ 0 := by unfold planeOrder offset; omega
     simp [blockBound, hcut]
   rw [htrim]
   calc
-    _ ≤ ∑ k ∈ Finset.range 5000, offsetTotal k :=
+    _ ≤ ∑ k ∈ Finset.range 5032, offsetTotal k :=
       Finset.sum_le_sum fun k hk => offset_sound (Finset.mem_range.mp hk)
-    _ = total 0 5000 := (total_sum 5000).symm
-    _ ≤ 5154751573044 := le_of_eq total_value
+    _ = total 0 5032 := (total_sum 5032).symm
+    _ ≤ 5311199005950 := le_of_eq total_value
 end K1_13_4_2_2_5
 end
 section
@@ -5472,7 +5239,7 @@ private instance finiteBank {Γ s} (w : I → K) (P : PoleData Γ s) (L : Residu
         have hsum : Finsupp.weight v m = ∑ j ∈ m.support, m j * v j := by
           simp [Finsupp.weight_apply, Finsupp.sum, smul_eq_mul]
         rw [hsum] at hi
-        change _ ≤ 6790 at hi
+        change _ ≤ 6820 at hi
         change m (some i) * 1 ≤ _ at hs
         omega
     let u : E := fun i => ⟨m i, he i⟩
@@ -6002,35 +5769,35 @@ namespace K1_13_4_2_2_4
 open K1_13_4_2_2 Finset
 open scoped BigOperators
 private def exponent (q k : ℕ) : ℕ :=
-  if 5000 - q ≤ k then 7268 - q - k - q else 0
+  if 5032 - q ≤ k then 7332 - q - k - q else 0
 private def powers (q k : ℕ) (i : Fin 6) : ℕ :=
   if i = 4 then exponent q k else 0
 private theorem sum_powers (q k : ℕ) (f : Fin 6 → ℤ) :
     (∑ i, (powers q k i : ℤ) * f i) = (exponent q k : ℤ) * f 4 := by
   simp [powers]
 private def removed (q k : ℕ) : ℤ :=
-  if k < 2268 then capCount q (2267 - k) else 0
+  if k < 2300 then capCount q (2299 - k) else 0
 private def earlyTerm (q k : ℕ) : ℤ :=
-  capCount q 2268 - removed q k
-private theorem column_eq {q k : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) :
+  capCount q 2300 - removed q k
+private theorem column_eq {q k : ℕ} (hlo : 1151 ≤ q) (hhi : q ≤ 2300) :
     columnCount q (offset k) = earlyTerm q k := by
   have hd : residualDegree q = q := min_eq_left hhi
-  have harg : min (2268 : ℤ) (-offset k - 1) = 2267 - k := by unfold offset; omega
+  have harg : min (2300 : ℤ) (-offset k - 1) = 2299 - k := by unfold offset; omega
   rw [columnCount, hd, harg, cumulative_eq (by omega) (by omega), earlyTerm, removed]
-  by_cases hk : k < 2268
+  by_cases hk : k < 2300
   · rw [ite_eq_left hk, cumulative_eq (by omega) (by omega)]
   · rw [ite_eq_right hk, cumulative, ite_eq_left (by omega)]
-private theorem earlyTerm_nonneg {q k : ℕ} (hq : 1135 ≤ q) : 0 ≤ earlyTerm q k := by
+private theorem earlyTerm_nonneg {q k : ℕ} (hq : 1151 ≤ q) : 0 ≤ earlyTerm q k := by
   rw [earlyTerm, sub_nonneg, removed]
-  by_cases hk : k < 2268
-  · rw [ite_eq_left hk, show (2267 : ℤ) - k = ((2267 - k : ℕ) : ℤ) by omega]
-    exact capCount_mono (v := 2268) (by omega) (by omega)
+  by_cases hk : k < 2300
+  · rw [ite_eq_left hk, show (2299 : ℤ) - k = ((2299 - k : ℕ) : ℤ) by omega]
+    exact capCount_mono (v := 2300) (by omega) (by omega)
   · rw [ite_eq_right hk]
     have h0 : capCount (q : ℤ) 0 = 1 := by
       rw [capCount, max_eq_left (by omega : (0 : ℤ) - q ≤ 0)]
       decide
-    have hm := capCount_mono (q := q) (w := 0) (v := 2268) (by decide) (by omega)
-    change capCount (q : ℤ) 0 ≤ capCount q 2268 at hm
+    have hm := capCount_mono (q := q) (w := 0) (v := 2300) (by decide) (by omega)
+    change capCount (q : ℤ) 0 ≤ capCount q 2300 at hm
     omega
 private theorem block_le {q k : ℕ} {r : ℤ} (hr : 0 ≤ r)
     (h : columnCount q (offset k) -
@@ -6042,42 +5809,42 @@ private theorem block_le {q k : ℕ} {r : ℤ} (hr : 0 ≤ r)
   · simpa using hr
   · have h' := Int.toNat_le_toNat h
     exact (Int.ofNat_le.mpr h').trans_eq (Int.toNat_of_nonneg hr)
-private theorem block_le_early {q k : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) :
+private theorem block_le_early {q k : ℕ} (hlo : 1151 ≤ q) (hhi : q ≤ 2300) :
     (blockBound q (offset k) (powers q k) : ℤ) ≤ earlyTerm q k := by
   apply block_le (earlyTerm_nonneg hlo)
   rw [column_eq hlo hhi]
   exact sub_le_self _ (le_max_left _ _)
 private def lateTerm (q t : ℤ) : ℤ :=
   if t ≤ q then weightCost t else triangular (q + 1) - weightCost (2 * q - t + 1)
-private theorem block_le_late {q j : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) (hj : j < 2268) :
-    (blockBound q (offset (5000 - q + j)) (powers q (5000 - q + j)) : ℤ) ≤ lateTerm q (2268 - j) := by
-  let k := 5000 - q + j
-  let t : ℤ := 2268 - j
+private theorem block_le_late {q j : ℕ} (hlo : 1151 ≤ q) (hhi : q ≤ 2300) (hj : j < 2300) :
+    (blockBound q (offset (5032 - q + j)) (powers q (5032 - q + j)) : ℤ) ≤ lateTerm q (2300 - j) := by
+  let k := 5032 - q + j
+  let t : ℤ := 2300 - j
   let n : ℤ := exponent q k
   change (blockBound q (offset k) (powers q k) : ℤ) ≤ lateTerm q t
   have hn : n = max 0 (t - q) := by
-    have h : 5000 - q ≤ k := by dsimp [k]; omega
+    have h : 5032 - q ≤ k := by dsimp [k]; omega
     simp only [n, exponent, ite_eq_left h]
     dsimp [k, t]
     omega
-  have ht : 0 < t ∧ t ≤ 2268 := by dsimp [t]; omega
-  have hk : 2268 ≤ k := by dsimp [k]; omega
+  have ht : 0 < t ∧ t ≤ 2300 := by dsimp [t]; omega
+  have hk : 2300 ≤ k := by dsimp [k]; omega
   have hd : residualDegree q = q := min_eq_left hhi
   have ho : planeOrder q (offset k) = t := by unfold planeOrder offset k t; omega
-  have hcol : columnCount q (offset k) = triangular ((q : ℤ) + 1) - weightCost (2 * (q : ℤ) - 2268) := by
+  have hcol : columnCount q (offset k) = triangular ((q : ℤ) + 1) - weightCost (2 * (q : ℤ) - 2300) := by
     rw [column_eq hlo hhi, earlyTerm, removed, ite_eq_right (not_lt.mpr hk), sub_zero, capCount_full (by omega)]
   have hdeg : remainingDegree q (powers q k) = (q : ℤ) - n := by
     rw [remainingDegree, hd, sum_powers]
     simp [factorDegree, n]
-  have hP : remainingFlag q (offset k) (powers q k) 0 = ⟨0, 2268 - k⟩ := by
+  have hP : remainingFlag q (offset k) (powers q k) 0 = ⟨0, 2300 - k⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag, offset]
-  have hQ : remainingFlag q (offset k) (powers q k) 1 = ⟨(q : ℤ) - 1134, 2 * (q : ℤ) - 2268⟩ := by
+  have hQ : remainingFlag q (offset k) (powers q k) 1 = ⟨(q : ℤ) - 1150, 2 * (q : ℤ) - 2300⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag, hd]
   have hO : remainingFlag q (offset k) (powers q k) 2 = ⟨-n, t - 2 * n⟩ := by
     simp [remainingFlag, sum_powers, initialFlag, factorFlag, ho, n, mul_comm]
-  have hP0 : colength ⟨0, 2268 - (k : ℤ)⟩ = 0 := by
-    simp [colength, max_eq_left (show (2268 - (k : ℤ) + 1) / 2 ≤ 0 by omega),
-      max_eq_left (show 2268 - (k : ℤ) ≤ 0 by omega), triangular]
+  have hP0 : colength ⟨0, 2300 - (k : ℤ)⟩ = 0 := by
+    simp [colength, max_eq_left (show (2300 - (k : ℤ) + 1) / 2 ≤ 0 by omega),
+      max_eq_left (show 2300 - (k : ℤ) ≤ 0 by omega), triangular]
   have hnet : columnCount q (offset k) -
       kernelLower (remainingDegree q (powers q k)) (remainingFlag q (offset k) (powers q k)) =
       triangular ((q : ℤ) + 1) - triangular ((q : ℤ) - n + 1) + weightCost (t - 2 * n) := by
@@ -6099,59 +5866,59 @@ private theorem block_le_late {q j : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) 
     exact add_nonneg (sub_nonneg.mpr (triangular_mono (by omega) (by omega))) (weightCost_nonneg (by omega))
   · rw [hterm, ← hnet]
     exact sub_le_sub_left ((le_max_right _ _).trans (le_max_right _ _)) _
-private theorem sum_early (q : ℕ) (hhi : q ≤ 2268) :
-    6 * (∑ k ∈ range (5000 - q), earlyTerm q k) =
-      6 * (5000 - (q : ℤ)) * capCount q 2268 - weightPrefix 2268 + triPrefix (2268 - q) := by
-  have hr : (∑ k ∈ range (5000 - q), removed q k) = ∑ k ∈ range 2268, capCount q k := by
-    have htrunc : (∑ k ∈ range 2268, removed q k) = ∑ k ∈ range (5000 - q), removed q k := by
+private theorem sum_early (q : ℕ) (hhi : q ≤ 2300) :
+    6 * (∑ k ∈ range (5032 - q), earlyTerm q k) =
+      6 * (5032 - (q : ℤ)) * capCount q 2300 - weightPrefix 2300 + triPrefix (2300 - q) := by
+  have hr : (∑ k ∈ range (5032 - q), removed q k) = ∑ k ∈ range 2300, capCount q k := by
+    have htrunc : (∑ k ∈ range 2300, removed q k) = ∑ k ∈ range (5032 - q), removed q k := by
       apply sum_subset (range_mono (by omega))
       intro k _ hk
-      simp [removed, not_lt.mpr (by simpa only [mem_range, not_lt] using hk : 2268 ≤ k)]
-    rw [← htrunc, ← sum_range_reflect (fun k : ℕ => capCount q k) 2268]
+      simp [removed, not_lt.mpr (by simpa only [mem_range, not_lt] using hk : 2300 ≤ k)]
+    rw [← htrunc, ← sum_range_reflect (fun k : ℕ => capCount q k) 2300]
     apply sum_congr rfl
     intro k hk
     have hk' := mem_range.mp hk
     rw [removed, ite_eq_left hk']
-    exact congrArg (capCount (q : ℤ)) (show (2267 : ℤ) - k = ((2268 - 1 - k : ℕ) : ℤ) by omega)
-  have hw := scaled_sum (fun w => weightCost (w + 1)) weightPrefix weightPrefix_step 0 2268
-  have ht := scaled_sum (fun w => triangular (max 0 w)) triPrefix triPrefix_step (-(q : ℤ)) 2268
+    exact congrArg (capCount (q : ℤ)) (show (2299 : ℤ) - k = ((2300 - 1 - k : ℕ) : ℤ) by omega)
+  have hw := scaled_sum (fun w => weightCost (w + 1)) weightPrefix weightPrefix_step 0 2300
+  have ht := scaled_sum (fun w => triangular (max 0 w)) triPrefix triPrefix_step (-(q : ℤ)) 2300
   have hz : triPrefix (-(q : ℤ)) = 0 := by simp [triPrefix]
   simp only [zero_add, show weightPrefix 0 = 0 by decide, sub_zero] at hw
   simp only [hz, sub_zero, neg_add_eq_sub] at ht
-  have hc : 6 * (∑ k ∈ range 2268, capCount (q : ℤ) k) =
-      weightPrefix 2268 - triPrefix (2268 - q) := by
+  have hc : 6 * (∑ k ∈ range 2300, capCount (q : ℤ) k) =
+      weightPrefix 2300 - triPrefix (2300 - q) := by
     simp only [capCount, sum_sub_distrib, mul_sub]
     rw [hw, ht]
     simp only [Nat.cast_ofNat]
   simp only [earlyTerm, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul, hr]
-  rw [mul_sub, hc, show ((5000 - q : ℕ) : ℤ) = 5000 - q by omega]
+  rw [mul_sub, hc, show ((5032 - q : ℕ) : ℤ) = 5032 - q by omega]
   ring
-private theorem sum_late (q : ℕ) (hhi : q ≤ 2268) :
-    6 * (∑ j ∈ range 2268, lateTerm q (2268 - j)) =
-      6 * (2268 - (q : ℤ)) * triangular ((q : ℤ) + 1) + weightPrefix (2 * (q : ℤ) - 2268) := by
-  have hr : (∑ j ∈ range 2268, lateTerm q (2268 - j)) =
-      ∑ j ∈ range 2268, lateTerm q ((j : ℤ) + 1) := by
-    rw [← sum_range_reflect (fun j : ℕ => lateTerm q ((j : ℤ) + 1)) 2268]
+private theorem sum_late (q : ℕ) (hhi : q ≤ 2300) :
+    6 * (∑ j ∈ range 2300, lateTerm q (2300 - j)) =
+      6 * (2300 - (q : ℤ)) * triangular ((q : ℤ) + 1) + weightPrefix (2 * (q : ℤ) - 2300) := by
+  have hr : (∑ j ∈ range 2300, lateTerm q (2300 - j)) =
+      ∑ j ∈ range 2300, lateTerm q ((j : ℤ) + 1) := by
+    rw [← sum_range_reflect (fun j : ℕ => lateTerm q ((j : ℤ) + 1)) 2300]
     apply sum_congr rfl
     intro j hj
     have hj' := mem_range.mp hj
     exact congrArg (lateTerm (q : ℤ))
-      (show (2268 : ℤ) - j = ((2268 - 1 - j : ℕ) : ℤ) + 1 by omega)
-  have hs : (∑ j ∈ range 2268, lateTerm q ((j : ℤ) + 1)) =
+      (show (2300 : ℤ) - j = ((2300 - 1 - j : ℕ) : ℤ) + 1 by omega)
+  have hs : (∑ j ∈ range 2300, lateTerm q ((j : ℤ) + 1)) =
       (∑ j ∈ range q, lateTerm q ((j : ℤ) + 1)) +
-      ∑ j ∈ range (2268 - q), lateTerm q (((q + j : ℕ) : ℤ) + 1) := by
-    conv_lhs => rw [show (2268 : ℕ) = q + (2268 - q) by omega, sum_range_add]
+      ∑ j ∈ range (2300 - q), lateTerm q (((q + j : ℕ) : ℤ) + 1) := by
+    conv_lhs => rw [show (2300 : ℕ) = q + (2300 - q) by omega, sum_range_add]
   have ha : (∑ j ∈ range q, lateTerm q ((j : ℤ) + 1)) =
       ∑ j ∈ range q, weightCost ((j : ℤ) + 1) := by
     apply sum_congr rfl
     intro j hj
     have hj' := mem_range.mp hj
     rw [lateTerm, ite_eq_left (by omega)]
-  have hb : (∑ j ∈ range (2268 - q), lateTerm q (((q + j : ℕ) : ℤ) + 1)) =
-      ((2268 - q : ℕ) : ℤ) * triangular ((q : ℤ) + 1) -
-        ∑ j ∈ range (2268 - q), weightCost ((q : ℤ) - j) := by
-    have hconst : (∑ _j ∈ range (2268 - q), triangular ((q : ℤ) + 1)) =
-        ((2268 - q : ℕ) : ℤ) * triangular ((q : ℤ) + 1) := by simp
+  have hb : (∑ j ∈ range (2300 - q), lateTerm q (((q + j : ℕ) : ℤ) + 1)) =
+      ((2300 - q : ℕ) : ℤ) * triangular ((q : ℤ) + 1) -
+        ∑ j ∈ range (2300 - q), weightCost ((q : ℤ) - j) := by
+    have hconst : (∑ _j ∈ range (2300 - q), triangular ((q : ℤ) + 1)) =
+        ((2300 - q : ℕ) : ℤ) * triangular ((q : ℤ) + 1) := by simp
     rw [← hconst, ← sum_sub_distrib]
     apply sum_congr rfl
     intro j _
@@ -6161,21 +5928,21 @@ private theorem sum_late (q : ℕ) (hhi : q ≤ 2268) :
   have hw := scaled_sum (fun w => weightCost (w + 1)) weightPrefix weightPrefix_step 0 q
   simp only [zero_add, show weightPrefix 0 = 0 by decide, sub_zero] at hw
   rw [hr, hs, ha, hb, mul_add, mul_sub, hw, sum_weight_down]
-  rw [show ((2268 - q : ℕ) : ℤ) = 2268 - q by omega,
-    show (q : ℤ) - (2268 - q) = 2 * (q : ℤ) - 2268 by ring]
+  rw [show ((2300 - q : ℕ) : ℤ) = 2300 - q by omega,
+    show (q : ℤ) - (2300 - q) = 2 * (q : ℤ) - 2300 by ring]
   ring
 private def budget (q : ℕ) : ℤ :=
-  6 * (5000 - (q : ℤ)) * capCount q 2268 - weightPrefix 2268 + triPrefix (2268 - q) +
-    (6 * (2268 - (q : ℤ)) * triangular ((q : ℤ) + 1) + weightPrefix (2 * (q : ℤ) - 2268))
-private theorem grade_le {q : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) :
+  6 * (5032 - (q : ℤ)) * capCount q 2300 - weightPrefix 2300 + triPrefix (2300 - q) +
+    (6 * (2300 - (q : ℤ)) * triangular ((q : ℤ) + 1) + weightPrefix (2 * (q : ℤ) - 2300))
+private theorem grade_le {q : ℕ} (hlo : 1151 ≤ q) (hhi : q ≤ 2300) :
     6 * (gradeBound powers q : ℤ) ≤ budget q := by
-  have hcut : gradeBound powers q = ∑ k ∈ range (7268 - q), blockBound q (offset k) (powers q k) := by
+  have hcut : gradeBound powers q = ∑ k ∈ range (7332 - q), blockBound q (offset k) (powers q k) := by
     symm
     apply sum_subset (range_mono (Nat.sub_le _ _))
     intro k _ hk
     have h : planeOrder q (offset k) ≤ 0 := by unfold planeOrder offset; simp only [mem_range] at hk; omega
     simp [blockBound, h]
-  rw [hcut, show 7268 - q = (5000 - q) + 2268 by omega, sum_range_add, Nat.cast_add,
+  rw [hcut, show 7332 - q = (5032 - q) + 2300 by omega, sum_range_add, Nat.cast_add,
     Nat.cast_sum, Nat.cast_sum, mul_add, budget, ← sum_early q hhi, ← sum_late q hhi]
   apply add_le_add <;> apply mul_le_mul_of_nonneg_left _ (by decide) <;> apply sum_le_sum
   · intro k _
@@ -6184,19 +5951,19 @@ private theorem grade_le {q : ℕ} (hlo : 1135 ≤ q) (hhi : q ≤ 2268) :
     exact block_le_late hlo hhi (mem_range.mp hj)
 private def total : ℕ → ℤ
   | 0 => 0
-  | n + 1 => total n + budget (1135 + n)
+  | n + 1 => total n + budget (1151 + n)
 private theorem total_eq (n : ℕ) :
-    (∑ j ∈ range n, budget (1135 + j)) = total n := by
+    (∑ j ∈ range n, budget (1151 + j)) = total n := by
   induction n with
   | zero => simp [total]
   | succ n ih => rw [sum_range_succ, ih, total]
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 0 in
-private theorem total_check : total 1133 = 23666975582910 := by decide +kernel
+private theorem total_check : total 1149 = 24737399339958 := by decide +kernel
 theorem proof : K1_13_4_2_2.c4 := by
   refine ⟨powers, ?_⟩
-  have h := sum_le_sum (s := range 1133) (fun j hj =>
-    grade_le (q := 1135 + j) (by omega) (by have := mem_range.mp hj; omega))
+  have h := sum_le_sum (s := range 1149) (fun j hj =>
+    grade_le (q := 1151 + j) (by omega) (by have := mem_range.mp hj; omega))
   rw [← mul_sum, total_eq, total_check, ← Nat.cast_sum] at h
   omega
 end K1_13_4_2_2_4
@@ -6379,13 +6146,13 @@ section
 namespace K1_13_4_2_1
 open K1_13_4 K1_13_4_2
 open scoped BigOperators
-@[simp] theorem box_index (b : Bank) : b.box.j = 2268 := by
+@[simp] theorem box_index (b : Bank) : b.box.j = 2300 := by
   cases b <;> rfl
-@[simp] theorem box_top (b : Bank) : b.box.t = 1134 := by
+@[simp] theorem box_top (b : Bank) : b.box.t = 1150 := by
   cases b <;> rfl
 def jetSum {M : Type*} [AddCommMonoid M] (B : ℕ) (f : ℕ → ℕ → ℕ → M) : M :=
-  ∑ q ∈ Finset.range (B + 1), ∑ k ∈ Finset.range (min q 1134 + 1),
-    ∑ l ∈ Finset.range (min (q - k) (2268 - 2 * k) + 1), f q k l
+  ∑ q ∈ Finset.range (B + 1), ∑ k ∈ Finset.range (min q 1150 + 1),
+    ∑ l ∈ Finset.range (min (q - k) (2300 - 2 * k) + 1), f q k l
 def rawBase (b : Bank) : ℕ := b.cut + 1 - 131071 * b.box.b
 end K1_13_4_2_1
 end

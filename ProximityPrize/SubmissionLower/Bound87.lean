@@ -38,14 +38,14 @@ def cost87 (u:ℕ) (r:Shape) (b j lo hi k:ℕ) : ℕ :=
   let d:=k+1-u
   if k≤766 ∧ d*b≤c.b ∧ d*j≤c.j ∧ d*hi≤c.t then
     min (cost86 u r b j lo hi k)
-      (outer85 ⟨b,j,lo⟩ d - inner85 ⟨b,j,hi⟩ d (cut r k 2 5) +
+      (outer85 ⟨b,j,lo⟩ d - inner85 ⟨b,j,hi⟩ d (cut r k 3 5) +
         bill r k ⟨d*b,d*j,d*hi⟩)
   else cost86 u r b j lo hi k
 
 variable {F ι:Type*} [Field F] (D:Surfaces F ι) {J:Columns}
 theorem chartByTest87 [CharP F K1.p]
     (hd:Down J) (hb:BankColumns J) (hcard:J.card=supportSize)
-    (hht:∀ i ∈ D.T,(D.P i).height=2) (hl:Losses (ranks D J) 444)
+    (hht:∀ i ∈ D.T,(D.P i).height=2) (hl:Losses (ranks D J) 399)
     (hs:∃ t, SM86 - 3*supportSize ≤ prefixMass (ranks D J) t)
     {u:ℕ} {r:Shape} {f:Jets F} {b j lo hi:ℕ}
     (hf:Irreducible f) (hp:f.totalDegree<K1.p)

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.GraphCharge91
 import ProximityPrize.SubmissionLower.Solve14Flow
 
 /-!
@@ -132,7 +133,7 @@ theorem fit_self {F:Row 4} (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F)) :
   rw [FlowFit,derived,Proof04.flow_eq]
   exact Proof04.flow_five (f:=F) (by omega) hj
 
-theorem num_fits {F:Row 4} {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+theorem num_plain91 {F:Row 4} {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
     (he:FlowFit F b j) (n:ℕ) :
     rowMap (num (totalDeriv F) n) ∈ (chartSlices GenericField hb hj).space (n+4):=by
   have hw (i:Fin 3):weightedTotalDegree (five.wt i) (totalDeriv F) ≤ graphCap b j i:=by
@@ -155,17 +156,48 @@ theorem num_fits {F:Row 4} {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
       (by intro i; fin_cases i <;> simp [t,Pi.single_apply]) h
       (by decide) (by decide) (by decide) n
 
+theorem num_fits {F:Row 4} {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+    (he:FlowFit F b j) (n:ℕ) :
+    rowMap (num (totalDeriv F) n) ∈ (field91 F hb hj).space (n+4):=by
+  classical
+  have ht:=num_plain91 hb hj he n
+  refine ⟨ht,?_⟩
+  change _ ∈ (target91 F hb hj).space _ ⊔ (vanish91 F).restrictScalars GenericField
+  unfold target91
+  by_cases on : on91 F b j
+  · rw [ite_eq_left on]
+    obtain ⟨j7,jb,fb,fj⟩:=on
+    have hs:Jet91.Spec ⟨b,j,F.degreeOf 3+2⟩ F:=by
+      refine ⟨hb,show 6≤j by omega,show 2≤F.degreeOf 3+2 by omega,?_,?_,?_⟩
+      · change F.totalDegree ≤ b
+        unfold Proof04.deg at fb
+        rw [Proof04.rowMap_wt,weightedTotalDegree_one] at fb
+        exact fb.le
+      · change K1_13.indexDegree F≤j
+        rw [K1_13_1.indexDegree_eq]
+        unfold Proof04.idx at fj
+        rw [Proof04.rowMap_wt] at fj
+        exact fj.le
+      · exact Nat.le_add_right _ _
+    have hp := numShadow91 hs hb hj n
+    unfold vanish91
+    unfold allowed91 at hp
+    rw [← raw91] at hp
+    exact hp
+  · rw [ite_eq_right on]
+    exact Submodule.mem_sup_left ht
+
 theorem test_fits {F:Row 4} (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F)) (i:ℕ) :
-    testRow F i ∈ (chartSlices GenericField hb hj).space (133480+i):=by
-  have h:=num_fits hb hj (fit_self hb hj) (133476+i)
-  rw [show 133476+i+4 = 133480+i by omega] at h
+    testRow F i ∈ (field91 F hb hj).space (133500+i):=by
+  have h:=num_fits hb hj (fit_self hb hj) (133496+i)
+  rw [show 133496+i+4 = 133500+i by omega] at h
   exact h
 
 def prefixAt {w:I → K} {s:Scalar} {Δ:Labels} {F:Row 4}
     (hm:Part19.Messages6979 w Δ s)
     (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F))
     (onF: ∀ a ∈ Δ,atJet F (extend (s a)) = 0) :
-    Prefix F (chartSlices GenericField hb hj) s Δ where
+    Prefix F (field91 F hb hj) s Δ where
   D:=vector F
   rule:=vector_rule F
   tangent:=tangent_graph F

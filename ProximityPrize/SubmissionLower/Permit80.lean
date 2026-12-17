@@ -99,8 +99,8 @@ instance (cap W : Vec) (a b c : ℕ) : Decidable (Tangent cap W a b c) := by unf
 
 open Gate88
 def baseCheck (prof : Profile) : Bool :=
-  Nat.ble (prof.movingShape 0).B 687 && Nat.ble (prof.movingShape 0).J 151 && Nat.ble (prof.movingShape 0).U 13776
-theorem base_ok {prof:Profile} (h:baseCheck prof=true) : BaseFit88 prof := by
+  Nat.ble (prof.movingShape 0).B 746 && Nat.ble (prof.movingShape 0).J 164 && Nat.ble (prof.movingShape 0).U 20742
+theorem base_ok {prof:Profile} (h:baseCheck prof=true) : BaseFitBig92 prof := by
   simp only [baseCheck,Bool.and_eq_true,Nat.ble_eq] at h
   intro j
   fin_cases j
@@ -153,20 +153,21 @@ def checkPermit (prof : Profile) (L : Ledger) (pre : Bool) (cap W : Vec) (t : Ti
     ratedCheck (freeShape 14) cap W t.quickA t.quickH else
     checkRateOKListNear (List.replicate 25 t.quickA) (List.replicate 25 t.quickH) 25 &&
     ratedCheck test88 cap W t.quickA t.quickH) &&
-  decide (Tangent (gateCap pre cap) W t.z t.x t.y) &&
-  Nat.ble (Nat.add ((gateCap pre cap) 2) 2) 2130706432 &&
+  decide (Valid90 prof (gateCap prof pre cap) W) &&
+  decide (Tangent (cut90 (gateCap prof pre cap)) W t.z t.x t.y) &&
+  Nat.ble (Nat.add ((gateCap prof pre cap) 2) 2) 2130706432 &&
   le4 L.rc (add W (L.cum 24)) &&
   checkRateOKListNear t.rates t.heights 25 && checkRateOKListNear t.rates2 t.heights2 25 &&
   (List.range 25).all (fun i => checkTier88 prof i
-    (least (parCap pre cap) (hist prof i)) (add (bonus L pre W) (L.cum i))
+    (least (parCap prof pre cap) (hist prof i)) (add (bonus L pre W) (L.cum i))
     (t.rates.getD i 0) (t.heights.getD i 0) (t.rates2.getD i 0) (t.heights2.getD i 0)) && baseCheck prof
 
 theorem permit_ok {prof : Profile} {L : Ledger} {pre : Bool} {cap W : Vec} (t : Ticket)
     (h : checkPermit prof L pre cap W t = true) : Permit prof L pre cap W := by
   simp only [checkPermit,Bool.and_eq_true,decide_eq_true_eq,Nat.ble_eq,Nat.add_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨hf,hr⟩,hs⟩,hz⟩,hb⟩,hc⟩,ht⟩,hbase⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hf,hpol⟩,hr⟩,hs⟩,hz⟩,hb⟩,hc⟩,ht⟩,hbase⟩ := h
   have rc := le4_ok hz
-  refine ⟨base_ok hbase,?_,?_,?_,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
+  refine ⟨base_ok hbase,?_,?_,?_,hpol,⟨_,_,_,hr⟩,Nat.lt_succ_of_le hs,?_,rc,?_⟩
   · intro p
     subst pre
     simp only [Bool.false_eq_true,ite_false,Bool.and_eq_true] at hf
@@ -212,10 +213,13 @@ theorem accept_of_all {prof : Profile} {L : Ledger} {B : Menu} (is : List (Fin 2
       exact ⟨permit_ok t h.1,ih _ _ h.2⟩
 
 theorem approve (prof : Profile) (L : Ledger) (B : Menu) (ts : List Ticket) (loss : ℕ)
-    (h : checkAll prof L B introIndices startCap ts = true) (ub : price prof L B ≤ loss) :
+    (h : checkAll prof L B introIndices startCap ts = true) (p:ℕ) (qs:List Price92.Fees)
+    (ok:claim92 prof B introIndices startCap (flat92 p) qs=true)
+    (ub : price prof L p ≤ loss) :
     Cert prof L.rc loss :=
-  ⟨L,B,rfl,accept_of_all _ _ _ h,ub⟩
+  ⟨L,B,p,qs,rfl,accept_of_all _ _ _ h,ub,ok⟩
 
 end
 end Band78A1.Early80
+
 

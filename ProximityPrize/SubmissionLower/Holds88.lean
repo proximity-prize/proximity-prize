@@ -83,12 +83,12 @@ private theorem hold (ctx:Context M F D) (ini:Initial R)
     (i:Fin 25) (sel:Layer89.boost i) (ok:0 < i.val) (v:helperIdx i=4)
     (scale:reserve i+1 = copies i*81)
     (b:P1_7.Bank) (r N:ℕ)
-    (width:Lower6960.HelperSource.WidthGuard b 179555 2401 r)
+    (width:Lower6960.HelperSource.WidthGuard b 179516 2415 r)
     (rb:2*r≤b.shape.B) (rs:r+1<K1.p) (rj:r+1≤b.shape.J) (jb:b.shape.J≤b.shape.B)
     (fit:pairCap (freeShape i) b.shape 0 ≤ (reserve i+1)*(r+1)*N)
     (sf:(freeShape i).B ≤ (reserve i+1)*N)
     (sup:∀ {G:Jet}, Irreducible G → UsesSeed G → 0<G.natDegree →
-      81*N < K1_14_2_2_2_1.jetDegree G*1114+G.natDegree*3955 → Supply b r Crt (word M) G)
+      81*N < K1_14_2_2_2_1.jetDegree G*1460+G.natDegree*5183 → Supply b r Crt (word M) G)
     (mem:I∈ini.live i.val) :
     sectionDegree I 0 ≤ N ∨ Cut88 R I b.shape:=by
   by_cases cut:Cut88 R I b.shape
@@ -99,7 +99,7 @@ private theorem hold (ctx:Context M F D) (ini:Initial R)
   have pass:=(mem_filter.mp mem).2 i ok le_rfl
   have sm:(freeShape i).B<K1.p:=(free_ode_guard i).small
   have h2:reserve i+1<K1.p:=reserve_small i
-  have comp:chainCompatible (free R i) (free R i) I:=(pass.2.2 sel).2.1
+  have comp:chainCompatible (free R i) (free R i) I:=(pass.2.2 ⟨sel,Or.inl (by rw [v];decide)⟩).2.1
   have auxstep := Aux88.cut (b:=b.shape) (I:=I) (P:=(R.slot (helperIdx i)).out.free i) (s:=freeShape i)
     (Q:=(R.slot (helperIdx i)).out.helper^copies i) (t:=prof.movingShape i) act du 
   have aux1:=auxstep ((R.slot (helperIdx i)).out.free_ne i)
@@ -131,7 +131,7 @@ def late (prof:Profile) (i:ℕ) : Bool :=
 def lateBank (i:ℕ) : P1_7.Bank :=
   if i=22 then s22Bank else if i=23 then s23Bank else s24Bank
 def lateN (i:ℕ) : ℕ :=
-  if i=22 then 216 else if i=23 then 215 else 200
+  if i=22 then 263 else if i=23 then 255 else 237
 def lateChain (i:ℕ) : Shape :=
   chainShape (if i=22 then freeShape 22 else if i=23 then freeShape 23 else freeShape 24)
 theorem holds (ctx:Context M F D) (ini:Initial R) {i:ℕ} (yes:late prof i = true)
@@ -143,13 +143,13 @@ theorem holds (ctx:Context M F D) (ini:Initial R) {i:ℕ} (yes:late prof i = tru
     · exact Or.inl (by assumption)
     · exact Or.inr (by simpa using yes)
   rcases seq with rfl|rfl|rfl
-  · exact hold ctx ini 22 (by decide) (by decide) (by decide) (by decide) s22Bank 38 216 s22Wide
+  · exact hold ctx ini 22 (by decide) (by decide) (by decide) (by decide) s22Bank 33 263 s22Wide
       (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (fun ir us pos big => s22Supply ctx.lo ctx.hi Crt (word M) ir us pos big) m
-  · exact hold ctx ini 23 (by decide) (by decide) (by decide) (by decide) s23Bank 58 215 s23Wide
+  · exact hold ctx ini 23 (by decide) (by decide) (by decide) (by decide) s23Bank 69 255 s23Wide
       (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (fun ir us pos big => s23Supply ctx.lo ctx.hi Crt (word M) ir us pos big) m
-  · exact hold ctx ini 24 (by decide) (by decide) (by decide) (by decide) s24Bank 42 200 s24Wide
+  · exact hold ctx ini 24 (by decide) (by decide) (by decide) (by decide) s24Bank 63 237 s24Wide
       (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (fun ir us pos big => s24Supply ctx.lo ctx.hi Crt (word M) ir us pos big) m
 end Gate88

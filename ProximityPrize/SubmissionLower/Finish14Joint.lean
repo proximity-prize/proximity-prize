@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Contact99
 import ProximityPrize.SubmissionLower.Link09Height
 
 /-! The residual pair and the lower ideal conversion from the independent
@@ -17,31 +18,13 @@ open Koala6971.HeightContact (seed_motion)
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
 
-/-- The output still records the coprime residual pair, the exact padded
-degrees, and the two alternatives at every retained label. -/
-def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
-    ∃ (book : Finset K) (Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
-      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 342 ∧
-      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 104 ∧ IsRelPrime F G ∧
-      ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) Q = 0 ∨
-        LowerOrder (seedResultant27 (pad F J.a) (pad G J.b))
-          (trajectory (extend (s γ))) r
-
-
-/-- One seed book works simultaneously for every large irreducible head factor.
-The exceptional lower equation may depend on the head factor. -/
-def Strong87 (Γ : Finset K) (s : K → Polynomial K) : Prop :=
-  ∃ E ⊆ Γ, E.card ≤ 59600 ∧
-  ∀ g : MvPolynomial (Fin 4) GenericX, Irreducible g →
-    7 ≤ g.totalDegree → g.totalDegree ≤ 52 →
-    MvPolynomial.weightedTotalDegree Fin.val g ≤ 12 → 0 < g.degreeOf 3 →
-    ∃ Q R : Lower, Q ≠ 0 ∧ R ≠ 0 ∧
-      Q.totalDegree ≤ 342 ∧ MvPolynomial.weightedTotalDegree Fin.val Q ≤ 104 ∧
-      R.totalDegree ≤ 194503300 ∧ MvPolynomial.weightedTotalDegree Fin.val R ≤ 65780000 ∧
-      ∀ a ∈ Γ, a ∉ E →
-        MvPolynomial.eval (fun i => inclX (jet (extend (s a)) i)) g = 0 →
-          MvPolynomial.eval (trajectory (extend (s a))) Q = 0 ∨
-            LowerOrder R (trajectory (extend (s a))) 13444
+def Joined99 (Γ : Finset K) (s : K → Polynomial K) : Prop :=
+  ∃ (i : ℕ) (E : Finset K) (Q R : Lower), E ⊆ Γ ∧ E.card ≤ 59600 ∧ Q ≠ 0 ∧ R ≠ 0 ∧
+    Q.totalDegree ≤ smallMax97 i ∧ MvPolynomial.weightedTotalDegree Fin.val Q ≤ smallIdx97 i ∧
+    R.totalDegree ≤ largeMax99 i ∧ MvPolynomial.weightedTotalDegree Fin.val R ≤ largeIdx99 i ∧
+    ∀ a ∈ Γ, a ∉ E →
+      MvPolynomial.eval (trajectory (extend (s a))) Q = 0 ∨
+      R ∈ RingHom.ker (MvPolynomial.eval (trajectory (extend (s a)))) ^ K99 i
 
 section Translation
 open MvPolynomial

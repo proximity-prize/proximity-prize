@@ -191,10 +191,10 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     · change RowCaps C (HighCore82258_3.envelope (rootStage prof j))
       rw [eq]
       apply aux_envelope _ _ _ haux
-      · change 5069 ≤ max (3245 - 718) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
-          max 718 (prof.helperShape 4).J
+      · change 6643 ≤ max (3466 - 768) ((prof.helperShape 4).B - (prof.helperShape 4).J) +
+          max 768 (prof.helperShape 4).J
         rw [R.valid.aux_fit.1,R.valid.aux_fit.2]; decide
-      · change 1114 ≤ max 718 (prof.helperShape 4).J
+      · change 1460 ≤ max 768 (prof.helperShape 4).J
         rw [R.valid.aux_fit.2]; decide
       · exact le_max_left _ _
   · have eq : i = 24 := by omega
@@ -208,7 +208,7 @@ theorem marked_cutter_root {u deleted} {M : Model u deleted} {Γ} {F : Family M 
     exact contact_at_mark R.family Crt noPole
       (fun δ hd => residues δ (mem_filter.mp hd).1) inside
       (by simpa only [Nat.mul_zero, Nat.add_zero] using
-        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179555)) (by decide : 0 < 1)) γ hγ
+        Nat.sub_lt (Nat.mul_pos sm (by decide : 0 < 179516)) (by decide : 0 < 1)) γ hγ
 
 theorem marked_cutter_early {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {R : Rows prof F Crt} (ini : Initial R)

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Contact99
 import ProximityPrize.SubmissionLower.Jet4_Bezout5D
 import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.Analysis.Convex.Measure
@@ -1414,7 +1415,7 @@ allocation 01, including the zero fifth-jet cap of the lower equation. -/
 def graphDirection (b j:ℕ):Caps 3:= ![b - 1,j - 2,1]
 def firstCap (b j:ℕ):Caps 3:= ![b,j,0]
 def graphCap (b j:ℕ):Caps 3:= ![b,j + 1,1]
-def lowerCap:Caps 3:= ![199154924,67178178,0]
+def lowerCap [c:ContactRegime87] : Caps 3 := ![capTotal97 c.tier,capIndex97 c.tier,0]
 
 theorem graphDirection_pos {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) :
     ∀ i,0 < graphDirection b j i:=by
@@ -1456,7 +1457,7 @@ theorem low_graph_pair {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
 
 /-- The graph with the three-jet lower equation. The third multiplication
 only needs to be regular for sufficiently large powers on the chosen ray. -/
-theorem low_graph_triple {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+theorem low_graph_triple [ContactRegime87] {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
     (I:Ideal (Jets k 5)) {F G U:Jets K 5} (hf:F ≠ 0) (hg:G ≠ 0) (hu:U ≠ 0)
     (hdeg:five.degrees F = firstCap b j) (hG:G ∈ five.box K (graphCap b j))
     (hU:U ∈ five.box K lowerCap) (hr:RegularMod (Ideal.span {F}) G)
@@ -1483,7 +1484,7 @@ theorem low_graph_triple {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
 
 /-- After computing the ordinary volume limit the low triple costs
 12110 times the normalized price. Padding is allowed along the sequence. -/
-theorem low_graph_triple_limit {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
+theorem low_graph_triple_limit [ContactRegime87] {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
     (I:Ideal (Jets k 5)) {F G U:Jets K 5} (hf:F ≠ 0) (hg:G ≠ 0) (hu:U ≠ 0)
     (hdeg:five.degrees F = firstCap b j) (hG:G ∈ five.box K (graphCap b j))
     (hU:U ∈ five.box K lowerCap) (hr:RegularMod (Ideal.span {F}) G)

@@ -130,6 +130,20 @@ theorem graph_below (hf:Proof05.Represents f F) (pair:Proof06.Pair f g)
     intro h
     exact hp.not_unit (pair.proper hf.dvd (Ideal.mem_span_singleton.mp h))
 
+private theorem ordinary_field {b j:ℕ} (F:Row 4) (hb:2≤b) (hj:3≤j)
+    (lt:deg (rowMap F)<b) : field91 F hb hj = Proof04.chartSlices GenericField hb hj:=by
+  classical
+  have off : ¬ on91 F b j := fun h => lt.ne h.2.2.1
+  unfold field91 target91
+  rw [ite_eq_right off]
+  generalize Proof04.chartSlices GenericField hb hj = V
+  cases V with
+  | mk space fin mono shift =>
+    have eq:∀ (x:Submodule GenericField Five),
+        x ⊓ (x ⊔ (vanish91 F).restrictScalars GenericField)=x :=
+      fun x => inf_eq_left.mpr le_sup_left
+    simp only [trim91,eq]
+
 theorem cone_sites (hm:Part19.Messages6979 w Δ s) (hb:0 < b)
     (hf:Proof05.Represents f F) (pair:Proof06.Pair f g)
     (bd: (shape4 f).b ≤ b) (ij: (shape4 f).j ≤ j)
@@ -174,14 +188,16 @@ theorem cone_sites (hm:Part19.Messages6979 w Δ s) (hb:0 < b)
     · exact bd.trans (Nat.le_succ _)
     · exact Nat.add_le_add_right (ij.trans (Nat.le_add_right _ 3)) 1
     · exact le_rfl
-  exact graph_double (hm.mono hN) base (show 2 ≤ b+1 by omega) (show 3 ≤ j+1+2 by omega)
+  have h:=graph_double (hm.mono hN) base (show 2 ≤ b+1 by omega) (show 3 ≤ j+1+2 by omega)
     fit (fun a ha => siteInc a (hN ha)) proper (cone_face hf hp hd hQ) onQ
+  rw [ordinary_field F _ _ (by rw [row_deg hf]; omega)] at h
+  exact h
 
 theorem singular_core (hm:Part19.Messages6979 w Δ s)
-    (hb:0 < b) (hc:b ≤ 346) (hj:3 ≤ j)
+    (hb:0 < b) (hc:b ≤ 386) (hj:3 ≤ j)
     (hg:Irreducible g) (ht:0 < (shape4 g).t)
     (bd: (shape4 g).b = b) (ij: (shape4 g).j = j)
-    (box:InBox (shape4 g) ⟨346,150,46⟩)
+    (box:InBox (shape4 g) ⟨386,167,51⟩)
     (here: ∀ a ∈ Δ,g ∈ Proof06.point s a) :
     ((Crit02.core s Δ g).card:ℝ) ≤ 3*lambda^2*Crit02.singSize b j:=by
   obtain ⟨sl,_,_,hu⟩:=Crit02.sing_upper hb hc hj hg ht bd ij

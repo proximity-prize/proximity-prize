@@ -6,7 +6,7 @@ import ProximityPrize.SubmissionLower.Solve14Slope
 The observation map in Part11 is specialized here to the low degree
 bound, the original scalar map and an arbitrary subset of its labels.
 Each common hit supplies one evaluation, leaving a Taylor prefix of
-length 133472 minus the number of common hits.
+length 133499 minus the number of common hits.
 The physical derivative numerators are divided by their factorials and
 padded to one common denominator for the Taylor functional.
 -/
@@ -36,12 +36,12 @@ variable {w:I → K} {s:Scalar} {Δ Γ:Labels} {g:Row 4}
 section Interpolation
 variable {F:Type} [Field F]
 def observations (ι:K →+* F) (t:F) (U:Finset I) :
-    Polynomial.degreeLT F 133472 →ₗ[F] ((Fin (133472-U.card) → F) × (U → F)):=
+    Polynomial.degreeLT F 133499 →ₗ[F] ((Fin (133499-U.card) → F) × (U → F)):=
   LinearMap.prod
-    (LinearMap.pi fun j:Fin (133472-U.card) =>
+    (LinearMap.pi fun j:Fin (133499-U.card) =>
       (Polynomial.lcoeff F j.val).comp
-        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 133472).subtype))
-    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 133472)
+        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 133499).subtype))
+    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 133499)
 
 theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (U:Finset I): (observations ι t U).ker = ⊥ :=by
@@ -52,7 +52,7 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
   by_contra hne
   have hdeg:= (Polynomial.natDegree_lt_iff_degree_lt hne).mpr
     (Polynomial.mem_degreeLT.mp p.property)
-  have hdvd:Polynomial.X^(133472-U.card) ∣ Polynomial.taylor t p.val:=by
+  have hdvd:Polynomial.X^(133499-U.card) ∣ Polynomial.taylor t p.val:=by
     apply Polynomial.X_pow_dvd_iff.mpr
     intro j hj
     exact congrFun (congrArg Prod.fst hp) ⟨j,hj⟩
@@ -78,24 +78,24 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
 
 theorem site_functional (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (hs:Messages6979 w Δ s) (i:I) :
-    ∃ c:F,∃ a:Fin (133472-(commonHits w Δ s).card) → F,
+    ∃ c:F,∃ a:Fin (133499-(commonHits w Δ s).card) → F,
       ∀ z ∈ Δ,c + ∑ j,a j * (Polynomial.taylor t ((s z).map ι)).coeff j.val =
         ι ((s z).eval (node i)) - ι (w i):=by
   let U:=commonHits w Δ s
-  let L:=133472 - U.card
+  let L:=133499 - U.card
   obtain ⟨back,hback⟩:= (observations ι t U).exists_leftInverse_of_injective
     (observations_ker ι t ht U)
   let ev: ((Fin L → F) × (U → F)) →ₗ[F] F:=
-    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 133472).subtype.comp back)
+    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 133499).subtype.comp back)
   let given (u:U):=ι (w u.val)
   let vec (j:Fin L): ((Fin L → F) × (U → F)):= (Pi.single j 1,0)
   refine ⟨ev (0,given) - ι (w i),fun j => ev (vec j),?_⟩
   intro z hz
   let f:=s z
-  have hd:f.natDegree ≤ 133471:=hs.degree z hz
-  have hlt:f.natDegree < 133472:=Nat.lt_succ_of_le hd
-  have hdeg:f.degree < 133472:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
-  let p:Polynomial.degreeLT F 133472:=
+  have hd:f.natDegree ≤ 133498:=(hs.degree z hz).trans (by decide)
+  have hlt:f.natDegree < 133499:=Nat.lt_succ_of_le hd
+  have hdeg:f.degree < 133499:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
+  let p:Polynomial.degreeLT F 133499:=
     ⟨f.map ι,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hdeg)⟩
   let entry (j:Fin L):= (Polynomial.taylor t (f.map ι)).coeff j.val
   have heq:observations ι t U p =
@@ -150,18 +150,23 @@ local instance:CharP (Polynomial Geom) K1.p:=
 local instance:CharP GenericField K1.p:=
   charP_of_injective_ringHom (IsFractionRing.injective (Polynomial Geom) GenericField) K1.p
 
-theorem factorial_unit {i:ℕ} (hi:i < 133480): (i.factorial:GenericField) ≠ 0:=by
+theorem factorial_unit {i:ℕ} (hi:i < 133500): (i.factorial:GenericField) ≠ 0:=by
   intro h
   have hp:Nat.Prime K1.p:= (CharP.char_is_prime_or_zero K1.K K1.p).resolve_right (by decide)
   have hd:= (CharP.cast_eq_zero_iff GenericField K1.p i.factorial).mp h
-  exact (hi.trans (by decide:133480 < K1.p)).not_ge (hp.dvd_factorial.mp hd)
+  exact (hi.trans (by decide:133500 < K1.p)).not_ge (hp.dvd_factorial.mp hd)
 
 theorem sep_fits {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) (h:FlowFit g b j) :
-    openCoord g ∈ (chartSlices GenericField hb hj).space 1:=by
+    openCoord g ∈ (field91 g hb hj).space 1:=by
+  unfold openCoord lifted
+  rw [Proof04.rowMap_lift]
+  apply liftUp91
+  rw [←Proof04.rowMap_lift]
   have he:openCoord g = pderiv 4 (derived g):=by
     change rowMap (Koala6978.Jet4.AlgGeo.liftRow (Proof04.slope g)) = _
     rw [← last_flow]
     simp only [derived,separant5,rowMap,pderiv_map]
+  change openCoord g ∈ _
   rw [he]
   apply five.mem_box.mpr
   intro i
@@ -177,8 +182,14 @@ theorem sep_fits {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j) (h:FlowFit g b j) :
 
 variable {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
 
-theorem coordinate_mem {i:Fin 5} {l:ℕ} (pos:1 ≤ l) (hi:i.val ≤ l) :
-    MvPolynomial.X i ∈ (chartSlices GenericField hb hj).space l:=by
+theorem coordinate_mem {F:Row 4} {i:Fin 5} {l:ℕ} (pos:1 ≤ l) (hi:i.val ≤ l) :
+    MvPolynomial.X i ∈ (field91 F hb hj).space l:=by
+  refine liftLow91 F hb hj ?_ ?_
+  swap
+  · rw [MvPolynomial.degreeOf_X]
+    split
+    · subst i;change 4 ≤ l at hi;omega
+    · omega
   apply five.mem_box.mpr
   intro t
   apply mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mp
@@ -193,20 +204,22 @@ theorem coordinate_mem {i:Fin 5} {l:ℕ} (pos:1 ≤ l) (hi:i.val ≤ l) :
     rw [Pi.single_apply]
     split <;> omega
 
-theorem mul_mem_chart {l m:ℕ} {x y:Five}
-    (hx:x ∈ (chartSlices GenericField hb hj).space l)
-    (hy:y ∈ (chartSlices GenericField hb hj).space m) :
-    x*y ∈ (chartSlices GenericField hb hj).space (l+m):=by
-  change x*y ∈ five.box GenericField ((l+m) • graphDirection b j)
-  rw [add_smul]
-  exact five.mul_box hx hy
+theorem mul_mem_chart {F:Row 4} {l m:ℕ} {x y:Five}
+    (hx:x ∈ (field91 F hb hj).space l)
+    (hy:y ∈ (field91 F hb hj).space m) :
+    x*y ∈ (field91 F hb hj).space (l+m):=by
+  exact product91 F hb hj hx hy
 
-theorem pow_mem_chart {x:Five}
-    (hx:x ∈ (chartSlices GenericField hb hj).space 1) (n:ℕ) :
-    x^n ∈ (chartSlices GenericField hb hj).space n:=by
-  change x ∈ five.box GenericField (1 • graphDirection b j) at hx
-  rw [one_smul] at hx
-  exact five.pow_box hx n
+theorem pow_mem_chart {F:Row 4} {x:Five}
+    (hx:x ∈ (field91 F hb hj).space 1) (n:ℕ) :
+    x^n ∈ (field91 F hb hj).space n:=by
+  induction n with
+  | zero =>
+    rw [pow_zero]
+    simpa only [map_one] using const91 F hb hj 1 0
+  | succ n ih =>
+    rw [pow_succ]
+    exact product91 F hb hj ih hx
 
 def value (s:Scalar) (a:K):=evalGeneric5 (extend (s a))
 
@@ -225,20 +238,20 @@ theorem read_one (F:Row 4) (s:Scalar) (a:K)
   rw [ev,eval_num F S hf,hscale,last_flow,openCoord,lifted,ev,map_mul,map_pow,map_mul,map_natCast]
 
 theorem read_entry (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
-    {l:ℕ} (hl:l ≤ 133480) (i:Fin l)
+    {l:ℕ} (hl:l ≤ 133500) (i:Fin l)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0) :
-    ∃ y ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
+    ∃ y ∈ (field91 g hb hj).space l,∀ a ∈ Δ,
       value s a y = value s a (openCoord g ^ (l-4)) *
         (Polynomial.taylor centre ((s a).map constMap)).coeff i.val:=by
-  let V:=chartSlices GenericField hb hj
+  let V:=field91 g hb hj
   let d:=openCoord g
   have hd:d ∈ V.space 1:=sep_fits hb hj fit
   by_cases hi:i.val < 4
   · let k:Fin 5:= ⟨i.val,by omega⟩
     let m:=min l 4
     have hk:MvPolynomial.X k ∈ V.space m:=
-      coordinate_mem hb hj (by unfold m; omega) (by change i.val ≤ min l 4; omega)
-    have hprod:=mul_mem_chart hb hj (pow_mem_chart hb hj hd (l-4)) hk
+      coordinate_mem (F:=g) hb hj (by unfold m; omega) (by change i.val ≤ min l 4; omega)
+    have hprod:=mul_mem_chart (F:=g) hb hj (pow_mem_chart (F:=g) hb hj hd (l-4)) hk
     rw [show l-4+m = l by unfold m; omega] at hprod
     refine ⟨_,hprod,fun a _ => ?_⟩
     rw [map_mul,taylor_physical]
@@ -248,15 +261,10 @@ theorem read_entry (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
   obtain ⟨n,hn⟩: ∃ n,i.val = n+4:= ⟨i.val-4,by omega⟩
   let t:=num (totalDeriv g) n
   let c:GenericField:= ((n+4).factorial:GenericField)⁻¹
-  have hprod:=mul_mem_chart hb hj (pow_mem_chart hb hj hd (l-i.val)) (num_fits hb hj fit n)
+  have hprod:=mul_mem_chart (F:=g) hb hj (pow_mem_chart (F:=g) hb hj hd (l-i.val)) (num_fits hb hj fit n)
   rw [show l-i.val+(n+4) = l by omega] at hprod
-  have hc:C c ∈ V.space 0:=by
-    apply five.mem_box.mpr
-    intro k
-    change weightedTotalDegree _ (C c:Five) ≤ _
-    rw [weightedTotalDegree_C]
-    exact Nat.zero_le _
-  have hmem:=mul_mem_chart hb hj hc hprod
+  have hc:C c ∈ V.space 0:=const91 g hb hj c 0
+  have hmem:=mul_mem_chart (F:=g) hb hj hc hprod
   rw [zero_add] at hmem
   refine ⟨_,hmem,fun a ha => ?_⟩
   have he:value s a (C c) = c:=MvPolynomial.eval_C c
@@ -280,23 +288,18 @@ private theorem read_sum {l:ℕ} (φ:Five →+* GenericField) (D:Five)
 
 private theorem siteAux (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0)
-    (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (i:I) (l:ℕ) (hl:l ≤ 133480)
+    (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (i:I) (l:ℕ) (hl:l ≤ 133500)
     (c:GenericField) (a:Fin l → GenericField)
     (ha: ∀ z ∈ Δ,c + ∑ j,a j * (Polynomial.taylor centre ((s z).map constMap)).coeff j.val =
       constMap ((s z).eval (node i)) - constMap (w i)) :
-    ∃ x ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
+    ∃ x ∈ (field91 g hb hj).space l,∀ a ∈ Δ,
       x ∈ point s a ↔ (s a).eval (node i) = w i:=by
-  let V:=chartSlices GenericField hb hj
+  let V:=field91 g hb hj
   let D:=openCoord g ^ (l-4)
-  have hD:D ∈ V.space l:=V.mono (Nat.sub_le l 4) (pow_mem_chart hb hj (sep_fits hb hj fit) (l-4))
+  have hD:D ∈ V.space l:=V.mono (Nat.sub_le l 4) (pow_mem_chart (F:=g) hb hj (sep_fits hb hj fit) (l-4))
   have hC (b:GenericField) (x:Five) (hx:x ∈ V.space l):C b * x ∈ V.space l:=by
-    have hc:C b ∈ V.space 0:=by
-      apply five.mem_box.mpr
-      intro k
-      change weightedTotalDegree _ (C b:Five) ≤ _
-      rw [weightedTotalDegree_C]
-      exact Nat.zero_le _
-    simpa only [zero_add] using mul_mem_chart hb hj hc hx
+    have hc:C b ∈ V.space 0:=const91 g hb hj b 0
+    simpa only [zero_add] using mul_mem_chart (F:=g) hb hj hc hx
   choose N hN heval using (fun j:Fin l => read_entry hb hj fit hl j row)
   refine ⟨C c*D + ∑ j,C (a j) * N j,(V.space l).add_mem (hC c _ hD)
     (Submodule.sum_mem (V.space l) (fun j _ => hC (a j) _ (hN j))),?_⟩
@@ -317,14 +320,14 @@ theorem site (hm:Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (many:1 < Δ.card) (i:I) :
-    let l:=133472-(commonHits w Δ s).card
-    ∃ x ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
+    let l:=133499-(commonHits w Δ s).card
+    ∃ x ∈ (field91 g hb hj).space l,∀ a ∈ Δ,
       x ∈ point s a ↔ (s a).eval (node i) = w i:=by
   intro l
   obtain ⟨c,a,ha⟩:=site_functional constMap centre away hm i
-  have hl:l ≤ 133472:=Nat.sub_le 133472 (commonHits w Δ s).card
+  have hl:l ≤ 133499:=Nat.sub_le 133499 (commonHits w Δ s).card
   exact siteAux (s:=s) (w:=w) (Δ:=Δ) hb hj fit row reg i l
-    (hl.trans (by decide:133472 ≤ 133480)) c a ha
+    (hl.trans (by decide:133499 ≤ 133500)) c a ha
 
 end Reads
 end

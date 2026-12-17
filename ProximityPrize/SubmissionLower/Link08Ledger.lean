@@ -24,13 +24,13 @@ open Part32 (Paid origins origins_mono Pool group price middle extra carry)
 open Join04 (off off_sub afterLate jointCap regFee regCap excCap CutCheck cut_checked
   Selection Chain initial dot_eq terminal_count graphFee mark)
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34105 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179555 M Γ} {c:Chart F}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34183 u del}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179516 M Γ} {c:Chart F}
 
 abbrev gradeCredit:ℕ:=35020253267200
-abbrev credit:ℕ:=1229489892680
-abbrev mainLimit:ℕ:=117849046475607308
-abbrev net:ℕ:=98208676501630740
+abbrev credit:ℕ:=1227716964360
+abbrev mainLimit:ℕ:=118650000000000000
+abbrev net:ℕ:=98247681204568020
 def ceiling (d:ℕ):ℕ:=mainLimit + net + directLimit d
 
 /-- Charge the maximum subgroup width once, and the grade of the union once.
@@ -42,12 +42,12 @@ def Ledger (c:Chart F) (Δ:Finset K):Prop:=
     P.card + credit * max (mass (origins «X») 1) (mass (origins «Y») 1) +
       gradeCredit * mass (origins («X» ∪ «Y»)) 0 ≤ mainLimit
 
-private theorem regular:CutCheck middle.env regCap 126299239 3103612:=by
+private theorem regular:CutCheck middle.env regCap 126299239 3106787:=by
   decide +kernel
 
 /-- Apply the final test once on the union. The resulting origins are
 the actual keep set, so the unspent price controls both subgroup widths. -/
-theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2951)
+theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 3059)
     {s:Selection F} {A:Pool} (start:Chain s initial A) :
     Ledger c (off F s.early):=by
   obtain ⟨B,ch,last⟩:=Join04.through_eight start hi
@@ -57,7 +57,7 @@ theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2951)
   have charged:Part32.Priced middle middle.env (U ∪ V) fee:=
     (cut_checked x regular).union (cut_checked y check)
   have height:131071 + M.overhead.toNat ≤ middle.deg:=by
-    change 131071 + M.overhead.toNat ≤ 134022
+    change 131071 + M.overhead.toNat ≤ 134130
     omega
   have live: ∀ J ∈ U ∪ V,Active J ∧ dual J:=
     fun J m => ⟨(h.live J m).1,(h.live J m).2.1⟩
@@ -114,10 +114,10 @@ theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 2951)
 is covered by the width credit and the net allowance alone. -/
 theorem net_price (v:ℕ) (cap:v ≤ 5079) :
     mark 33 v ≤ net + credit*v + gradeCredit*33 ∧ graphFee (2*v) ≤ net + credit*v:=by
-  change 9698*(2130706434*v) + 1056 ≤ 98208676501630740 + 1229489892680*v + 35020253267200*33 ∧
-    max (12611557095440851 + (698*(2130706434*(2*v)) + 72))
-      (97916853447667686 + (302*(2130706434*(2*v)) + 30)) ≤
-    98208676501630740 + 1229489892680*v
+  change 9698*(2130706434*v) + 1056 ≤ 98247681204568020 + 1227716964360*v + 35020253267200*33 ∧
+    max (12756311984825169 + (698*(2130706434*(2*v)) + 72))
+      (97946853447667686 + (302*(2130706434*(2*v)) + 30)) ≤
+    98247681204568020 + 1227716964360*v
   constructor
   · omega
   · apply max_le <;> omega
@@ -136,8 +136,8 @@ theorem residual {n e v:ℕ} (cap:v ≤ 5079) (grade:e ≤ 33)
 
 /-- The price on the original complement already includes every paid
 mark. Only the uncovered labels need a projected root. -/
-theorem Ledger.count (h:Ledger c Δ) (lo:2576 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 2951) (sub:Δ ⊆ Γ) :
+theorem Ledger.count (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 3059) (sub:Δ ⊆ Γ) :
     Δ.card ≤ mainLimit + net:=by
   obtain ⟨P,«X»,«Y»,done,wx,wy,bill⟩:=h
   let v:=max (mass (origins «X») 1) (mass (origins «Y») 1)
@@ -176,9 +176,9 @@ theorem Ledger.count (h:Ledger c Δ) (lo:2576 ≤ M.overhead.toNat)
 
 /-- A reserved cut can leave a third pool. Its supports and those of
 the main payment share a single terminal product on the given chart. -/
-theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2576 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 2951) (sub:Δ ⊆ Γ)
-    (r:Closed c (Γ \ Δ)):Γ.card ≤ 270637704255130160:=by
+theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 3059) (sub:Δ ⊆ Γ)
+    (r:Closed c (Γ \ Δ)):Γ.card ≤ 274142756227130292:=by
   obtain ⟨P,«X»,«Y»,m,wx,wy,bill⟩:=h
   obtain ⟨Q,«Z»,t,q,z⟩:=r
   have partition:Δ ∪ (Γ \ Δ) = Γ:=by

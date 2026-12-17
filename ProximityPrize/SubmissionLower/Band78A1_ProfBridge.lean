@@ -77,6 +77,12 @@ def profOf : ProfId → Profile
   | .p_7_1_1_0_0 => WideProfiles.p_7_1_1_0_0
   | .pk2_13_13_1_0 => WideProfiles.pk2_13_13_1_0
   | .p_15_13_1_0_0 => WideProfiles.p_15_13_1_0_0
+  | .pk1_14_14_14_0 => WideProfiles.pk1_14_14_14_0
+  | .pk2_5_5_5_0 => WideProfiles.pk2_5_5_5_0
+  | .pk2_5_5_1_0 => WideProfiles.pk2_5_5_1_0
+  | .pk2_13_13_13_0 => WideProfiles.pk2_13_13_13_0
+  | .pk1_14_12_12_0 => WideProfiles.pk1_14_12_12_0
+  | .pk1_12_12_12_0 => WideProfiles.pk1_12_12_12_0
   | .p_1_1_1_0_0 => WideProfiles.p_1_1_1_0_0
   | .p_8_8_8_0_0 => WideProfiles.p_8_8_8_0_0
   | .p_1_0_0_0_0 => WideProfiles.p_1_0_0_0_0
@@ -396,6 +402,14 @@ def profOf : ProfId → Profile
   | .pk2_5_4_0_0 => WideProfiles.pk2_5_4_0_0
   | .pk2_5_5_0_0 => WideProfiles.pk2_5_5_0_0
   | .pk2_8_8_8_0 => WideProfiles.pk2_8_8_8_0
+  | .p_4_4_4_0_0 => WideProfiles.p_4_4_4_0_0
+  | .p_2_2_0_0_0 => WideProfiles.p_2_2_0_0_0
+  | .p_8_8_0_0_0 => WideProfiles.p_8_8_0_0_0
+  | .p_4_4_0_0_0 => WideProfiles.p_4_4_0_0_0
+  | .p_8_0_0_0_0 => WideProfiles.p_8_0_0_0_0
+  | .p_1_1_0_0_0 => WideProfiles.p_1_1_0_0_0
+  | .pk2_8_8_0_0 => WideProfiles.pk2_8_8_0_0
+  | .p_2_2_2_0_0 => WideProfiles.p_2_2_2_0_0
 theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .p_0_0_0_0_0 => WideProfiles.p_0_0_0_0_0_valid
   | .p_10_0_0_0_0 => WideProfiles.p_10_0_0_0_0_valid
@@ -438,6 +452,12 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .p_7_1_1_0_0 => WideProfiles.p_7_1_1_0_0_valid
   | .pk2_13_13_1_0 => WideProfiles.pk2_13_13_1_0_valid
   | .p_15_13_1_0_0 => WideProfiles.p_15_13_1_0_0_valid
+  | .pk1_14_14_14_0 => WideProfiles.pk1_14_14_14_0_valid
+  | .pk2_5_5_5_0 => WideProfiles.pk2_5_5_5_0_valid
+  | .pk2_5_5_1_0 => WideProfiles.pk2_5_5_1_0_valid
+  | .pk2_13_13_13_0 => WideProfiles.pk2_13_13_13_0_valid
+  | .pk1_14_12_12_0 => WideProfiles.pk1_14_12_12_0_valid
+  | .pk1_12_12_12_0 => WideProfiles.pk1_12_12_12_0_valid
   | .p_1_1_1_0_0 => WideProfiles.p_1_1_1_0_0_valid
   | .p_8_8_8_0_0 => WideProfiles.p_8_8_8_0_0_valid
   | .p_1_0_0_0_0 => WideProfiles.p_1_0_0_0_0_valid
@@ -757,9 +777,17 @@ theorem profValid : ∀ pid : ProfId, (profOf pid).Valid
   | .pk2_5_4_0_0 => WideProfiles.pk2_5_4_0_0_valid
   | .pk2_5_5_0_0 => WideProfiles.pk2_5_5_0_0_valid
   | .pk2_8_8_8_0 => WideProfiles.pk2_8_8_8_0_valid
+  | .p_4_4_4_0_0 => WideProfiles.p_4_4_4_0_0_valid
+  | .p_2_2_0_0_0 => WideProfiles.p_2_2_0_0_0_valid
+  | .p_8_8_0_0_0 => WideProfiles.p_8_8_0_0_0_valid
+  | .p_4_4_0_0_0 => WideProfiles.p_4_4_0_0_0_valid
+  | .p_8_0_0_0_0 => WideProfiles.p_8_0_0_0_0_valid
+  | .p_1_1_0_0_0 => WideProfiles.p_1_1_0_0_0_valid
+  | .pk2_8_8_0_0 => WideProfiles.pk2_8_8_0_0_valid
+  | .p_2_2_2_0_0 => WideProfiles.p_2_2_2_0_0_valid
 theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
     {F : Family M Γ} {D : PoleData M.overhead.toNat} {Crt : CRTLift D}
-    (R : Rows (profOf pid) F Crt) (lo : 2401 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2575)
+    (R : Rows (profOf pid) F Crt) (lo : 2415 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 2659)
     (noPole : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     (residues : ∀ γ ∈ Γ, MarkResidues D (M.label γ) (F.scalar γ))
     {feeP eP vP : ℕ}
@@ -810,6 +838,12 @@ theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
   · exact packet_split_s2 R lo hi noPole residues Early80.p_7_1_1_0_0_v.cert Early80.p_7_1_1_0_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.pk2_13_13_1_0_v.cert Early80.pk2_13_13_1_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.p_15_13_1_0_0_v.cert Early80.p_15_13_1_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk1_14_14_14_0_v.cert Early80.pk1_14_14_14_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk2_5_5_5_0_v.cert Early80.pk2_5_5_5_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk2_5_5_1_0_v.cert Early80.pk2_5_5_1_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk2_13_13_13_0_v.cert Early80.pk2_13_13_13_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk1_14_12_12_0_v.cert Early80.pk1_14_12_12_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk1_12_12_12_0_v.cert Early80.pk1_12_12_12_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.p_1_1_1_0_0_v.cert Early80.p_1_1_1_0_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.p_8_8_8_0_0_v.cert Early80.p_8_8_8_0_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.p_1_0_0_0_0_v.cert Early80.p_1_0_0_0_0_v.total P
@@ -1129,5 +1163,13 @@ theorem split_cert (pid : ProfId) {u del} {M : Model u del} {Γ : Finset K}
   · exact packet_split_s2 R lo hi noPole residues Early80.pk2_5_4_0_0_v.cert Early80.pk2_5_4_0_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.pk2_5_5_0_0_v.cert Early80.pk2_5_5_0_0_v.total P
   · exact packet_split_s2 R lo hi noPole residues Early80.pk2_8_8_8_0_v.cert Early80.pk2_8_8_8_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_4_4_4_0_0_v.cert Early80.p_4_4_4_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_2_2_0_0_0_v.cert Early80.p_2_2_0_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_8_8_0_0_0_v.cert Early80.p_8_8_0_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_4_4_0_0_0_v.cert Early80.p_4_4_0_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_8_0_0_0_0_v.cert Early80.p_8_0_0_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_1_1_0_0_0_v.cert Early80.p_1_1_0_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.pk2_8_8_0_0_v.cert Early80.pk2_8_8_0_0_v.total P
+  · exact packet_split_s2 R lo hi noPole residues Early80.p_2_2_2_0_0_v.cert Early80.p_2_2_2_0_0_v.total P
 end
 end Koala6978.Band78A1.ProfBridge

@@ -5,7 +5,7 @@ import ProximityPrize.SubmissionLower.Critical02
 /-!
 # Charging the regular part of the actual factor
 
-Use the same numerator at order 133480 for all three branches. The
+Use the same numerator at order 133500 for all three branches. The
 only section data requested here are for invariant components. All
 cuts, orders and proper site equations on noninvariant components are
 constructed from the row and its marked points.
@@ -16,6 +16,17 @@ set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 
 variable [regime87 : ContactRegime87]
+
+namespace Koala6979.Crit02
+noncomputable section
+
+def graphPrice91 (b j:ℕ):=
+  max (8*(133500:ℝ)^2*Proof04.Zmax91 b j)
+    (Proof04.Rmax91 b j*138375*141836 +
+      (lambda^2/4876+lambda/3462*138375)*(133500*Proof04.Zmax91 b j))
+
+end
+end Koala6979.Crit02
 
 namespace Koala6979.Solve14
 noncomputable section
@@ -40,16 +51,16 @@ theorem Through.onRow {a:K} (h:Through s F u a) :
   exact h.1 (Proof04.le_sat _ _ (Ideal.mem_sup_left (Ideal.mem_span_singleton_self _)))
 
 theorem chart_shift {p b j:ℕ} {hb:2 ≤ b} {hj:3 ≤ j}
-    (h:x ∈ (chartSlices GenericField hb hj).space p) :
-    Crit02.Shift (chartSlices GenericField hb hj) x p:=
-  five.shift_box h p le_rfl
+    (h:x ∈ (field91 F hb hj).space p) :
+    Crit02.Shift (field91 F hb hj) x p:=
+  fun n y hy => by rw [mul_comm]; exact product91 F hb hj hy h
 
 theorem graph_equations {b j:ℕ} (hm:Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit F b j) (hp:P.IsPrime)
     (inc: ∀ a ∈ Δ,atJet F (extend (s a)) = 0 ∧ openCoord F ∉ point s a)
     (strict: ∀ a ∈ Δ,P < point s a) :
-    Crit02.Equations (chartSlices GenericField hb hj) (point s) P w s Δ 1:=by
-  let V:=chartSlices GenericField hb hj
+    Crit02.Equations (field91 F hb hj) (point s) P w s Δ 1:=by
+  let V:=field91 F hb hj
   have unit (p:ℕ):Crit02.Shift V 1 p:=
     fun i y hy => by rw [one_mul]; exact V.mono (Nat.le_add_right _ _) hy
   constructor
@@ -57,15 +68,10 @@ theorem graph_equations {b j:ℕ} (hm:Messages6979 w Δ s)
     rcases Δ.eq_empty_or_nonempty with h | ⟨a,ha⟩
     · exact ⟨1,hp.one_notMem,unit _,by simp [h]⟩
     obtain ⟨i,hi⟩:=proper_coordinate (strict a ha)
-    have hc:MvPolynomial.C (pts s a i) ∈ V.space 4:=by
-      apply five.mem_box.mpr
-      intro j
-      change MvPolynomial.weightedTotalDegree _ (MvPolynomial.C _:Five) ≤ _
-      rw [MvPolynomial.weightedTotalDegree_C]
-      exact Nat.zero_le _
-    have hx:MvPolynomial.X i ∈ V.space 4:=coordinate_mem hb hj (by decide)
+    have hc:MvPolynomial.C (pts s a i) ∈ V.space 4:=const91 F hb hj _ _
+    have hx:MvPolynomial.X i ∈ V.space 4:=coordinate_mem (F:=F) hb hj (by decide)
       (Nat.le_of_lt_succ i.isLt)
-    refine ⟨_,hi,chart_shift (hb:=hb) (hj:=hj) ((V.space 4).sub_mem hx hc),?_⟩
+    refine ⟨_,hi,chart_shift (F:=F) (hb:=hb) (hj:=hj) ((V.space 4).sub_mem hx hc),?_⟩
     intro b hb'
     rw [card_le_one.mp small b hb' a ha]
     change MvPolynomial.eval (pts s a) _ = 0
@@ -77,7 +83,7 @@ theorem graph_equations {b j:ℕ} (hm:Messages6979 w Δ s)
     · obtain ⟨q,hq,he⟩:=site hm hb hj fit (fun a ha => (inc a ha).1)
         (fun a ha => (inc a ha).2) h i
       exact ⟨q,fun hq' => hmiss ((he a ha).mp ((strict a ha).le hq')),
-        chart_shift (hb:=hb) (hj:=hj) hq,
+        chart_shift (F:=F) (hb:=hb) (hj:=hj) hq,
         fun b hb' => (he b (mem_filter.mp hb').1).mpr (mem_filter.mp hb').2⟩
     refine ⟨1,hp.one_notMem,unit _,?_⟩
     intro b hb'
@@ -90,8 +96,8 @@ theorem graph_double {b j:ℕ} (hm:Messages6979 w Δ s) (geo:GraphBase F)
     (inc: ∀ a ∈ Δ,atJet F (extend (s a)) = 0 ∧ openCoord F ∉ point s a)
     (hx:x ∉ graph F)
     (hp: (face F x).IsMinimalPrime P) (le: ∀ a ∈ Δ,P ≤ point s a) :
-    Crit02.DoubleSites (chartSlices GenericField hb hj) (point s) w s P Δ:=by
-  let V:=chartSlices GenericField hb hj
+    Crit02.DoubleSites (field91 F hb hj) (point s) w s P Δ:=by
+  let V:=field91 F hb hj
   have base:=graph_equations hm hb hj fit hp.isPrime inc (fun a ha =>
     face_lt hp (inc a ha).2 (le a ha))
   have step {N:Labels} (sub:N ⊆ Δ) {p:ℕ}
@@ -113,38 +119,38 @@ The base case concerns the whole graph. The other two use common
 surfaces and the curves of the contracted pair below the remaining marks. -/
 structure Continued (w:I → K) (s:Scalar) (Δ:Labels) (F:Row 4)
     (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F))
-    (A:Prefix F (chartSlices GenericField hb hj) s Δ):Prop where
+    (A:Prefix F (field91 F hb hj) s Δ):Prop where
   all:A.row 0 ∈ graph F →
-    Crit02.Solid w s Δ (133480^2 * delta (chartSlices GenericField hb hj) (graph F) 3)
+    Crit02.Solid w s Δ (133500^2 * delta (field91 F hb hj) (graph F) 3)
   faces:A.row 0 ∉ graph F →
     ∀ P,(face F (A.row 0)).IsMinimalPrime P → openCoord F ∉ P →
-    common (A.system 5250) P → Stable A.D P →
-    ∀ L ⊆ first s Δ F (A.row 0) (A.system 5250),L.Nonempty →
+    common (A.system 4875) P → Stable A.D P →
+    ∀ L ⊆ first s Δ F (A.row 0) (A.system 4875),L.Nonempty →
       (∀ a ∈ L,P ≤ point s a) →
-      Crit02.SurfaceSections w s L (133480 * delta (chartSlices GenericField hb hj) P 2)
+      Crit02.SurfaceSections w s L (133500 * delta (field91 F hb hj) P 2)
   curves:A.row 0 ∉ graph F →
-    let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
-    ∀ z ∈ A.system 5250,CutsFaces s T F (A.row 0) z →
+    let T:=Δ \ first s Δ F (A.row 0) (A.system 4875)
+    ∀ z ∈ A.system 4875,CutsFaces s T F (A.row 0) z →
       ∀ P,(restricted s T F (A.row 0) z).IsMinimalPrime P → openCoord F ∉ P →
-        common (A.system 11625) P → Stable A.D P →
-        ∀ L ⊆ middle s T F (A.system 11625),L.Nonempty → (∀ a ∈ L,P ≤ point s a) →
-          Crit02.CurveSections w s L (delta (chartSlices GenericField hb hj) P 1)
+        common (A.system 8336) P → Stable A.D P →
+        ∀ L ⊆ middle s T F (A.system 8336),L.Nonempty → (∀ a ∈ L,P ≤ point s a) →
+          Crit02.CurveSections w s L (delta (field91 F hb hj) P 1)
 
 section Payment
 variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   (inc: ∀ a ∈ Δ,Through s F u a)
-  (A:Prefix F (chartSlices GenericField hb hj) s Δ)
+  (A:Prefix F (field91 F hb hj) s Δ)
   (cont:Continued w s Δ F hb hj A)
 
 include hm geo inc cont in
 theorem charge_faces (hx:A.row 0 ∉ graph F) :
-    ((first s Δ F (A.row 0) (A.system 5250)).card:ℝ) ≤
-      lambda^2/5251 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
-  let L:=first s Δ F (A.row 0) (A.system 5250)
+    ((first s Δ F (A.row 0) (A.system 4875)).card:ℝ) ≤
+      lambda^2/4876 * (133500 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F))):=by
+  let L:=first s Δ F (A.row 0) (A.system 4875)
   have hL:L ⊆ Δ:=filter_subset _ _
-  have hb' :=first_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
-  refine Crit02.pay_first (hm.mono hL) (one_chart hb hj) ((Crit02.inj5 hm).mono hL)
-    (fun a _ => point_prime s a) hb' (u:=openCoord F) (select:=common (A.system 5250))
+  have hb' :=first_upper geo hx (chart_shift (F:=F) (hb:=hb) (hj:=hj) (A.fits 0))
+  refine Crit02.pay_first (hm.mono hL) (one_chart (F:=F) hb hj) ((Crit02.inj5 hm).mono hL)
+    (fun a _ => point_prime s a) hb' (u:=openCoord F) (select:=common (A.system 4875))
     (fun _ ha => (mem_filter.mp ha).2) (fun a ha => (inc a (hL ha)).2.1) ?_
   intro P hp ho hc N sub ne onP
   by_cases st:Stable A.D P
@@ -155,28 +161,28 @@ theorem charge_faces (hx:A.row 0 ∉ graph F) :
 
 include hm geo inc cont in
 theorem charge_curves (hx:A.row 0 ∉ graph F) :
-    let T:=Δ \ first s Δ F (A.row 0) (A.system 5250)
-    ((middle s T F (A.system 11625)).card:ℝ) ≤
-      lambda/6376 * (138730 * (133480 * Proof04.Z (deg (rowMap F)) (idx (rowMap F)))):=by
+    let T:=Δ \ first s Δ F (A.row 0) (A.system 4875)
+    ((middle s T F (A.system 8336)).card:ℝ) ≤
+      lambda/3462 * (138375 * (133500 * Proof04.Zmax91 (deg (rowMap F)) (idx (rowMap F)))):=by
   intro T
-  let V:=chartSlices GenericField hb hj
+  let V:=field91 F hb hj
   let x:=A.row 0
-  let N:=middle s T F (A.system 11625)
+  let N:=middle s T F (A.system 8336)
   have hT:T ⊆ Δ:=sdiff_subset
   have hN:N ⊆ T:=filter_subset _ _
   have hd (a:K) (ha:a ∈ T):= (inc a (hT ha)).2.1
-  obtain ⟨z,hz,hcut⟩:=avoid_faces s Δ F x (A.system 5250)
+  obtain ⟨z,hz,hcut⟩:=avoid_faces s Δ F x (A.system 4875)
   have on (a:K) (ha:a ∈ T):pairCut F x z ≤ point s a:=
     sup_le ((raw_le F x).trans (sup_le (inc a (hT ha)).1
       ((Ideal.span_singleton_le_iff_mem _).mpr (A.hit 0 a (hT ha)))))
-      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hits_system (hT ha) 5250 z hz))
-  have hu:=middle_upper geo hx (chart_shift (hb:=hb) (hj:=hj) (A.fits 0))
-    hcut ((A.tests 5250).cost z hz) hd on
+      ((Ideal.span_singleton_le_iff_mem _).mpr (A.hits_system (hT ha) 4875 z hz))
+  have hu:=middle_upper geo hx (chart_shift (F:=F) (hb:=hb) (hj:=hj) (A.fits 0))
+    hcut ((A.tests 4875).cost z hz) hd on
   have cover (a:K) (ha:a ∈ N):=
-    middle_cover geo hx hcut (A.entry (by decide:0 ≤ 11625))
-      (A.nested (by decide:5250 ≤ 11625) hz) hd ha
-  refine Crit02.cycle_pay hu (point s) (openCoord F) (common (A.system 11625))
-    cover (fun a ha => hd a (hN ha)) (show 0 ≤ lambda/6376 by
+    middle_cover geo hx hcut (A.entry (by decide:0 ≤ 8336))
+      (A.nested (by decide:4875 ≤ 8336) hz) hd ha
+  refine Crit02.cycle_pay hu (point s) (openCoord F) (common (A.system 8336))
+    cover (fun a ha => hd a (hN ha)) (show 0 ≤ lambda/3462 by
       exact div_nonneg Crit02.lambda_pos.le (by norm_num)) ?_
   intro P hp ho hc L sub ne onP
   have hs:L ⊆ Δ:=sub.trans (hN.trans hT)
@@ -190,35 +196,35 @@ theorem charge_curves (hx:A.row 0 ∉ graph F) :
       exact_mod_cast Crit02.weight_pos V hp
     unfold lambda
     linarith only [hw]
-  have hh:6376 ≤ cycleWeight (restricted s T F x z) P:=by
+  have hh:3462 ≤ cycleWeight (restricted s T F x z) P:=by
     obtain ⟨a,ha⟩:=ne
     exact A.curve_length (hN (sub ha)) (onP a ha) hz hp ho hc st
   have eq:=graph_equations (hm.mono hs) hb hj (fit_self hb hj) hp.isPrime
     (fun a ha => ⟨(inc a (hs ha)).onRow,(inc a (hs ha)).2.1⟩)
     (fun a ha => restricted_lt hp (hN (sub ha)) (onP a ha))
-  have tests:=Crit02.equations_tests (one_chart hb hj) hp.isPrime ul
+  have tests:=Crit02.equations_tests (one_chart (F:=F) hb hj) hp.isPrime ul
     (fun a _ => point_prime s a) onP (r:=fun _ => 1) (fun _ _ => le_rfl) eq
   have pay: (L.card:ℝ) ≤ lambda*delta V P 1:=by
     simpa only [sum_const,smul_eq_mul,mul_one,Nat.cast_one,one_mul] using
-      Crit02.pay_curve (hm.mono hs) (one_chart hb hj) hp.isPrime ul
+      Crit02.pay_curve (hm.mono hs) (one_chart (F:=F) hb hj) hp.isPrime ul
         ((Crit02.inj5 hm).mono hs) (fun a _ => point_prime s a) onP (by decide:0 < 1) tests
   refine pay.trans (mul_le_mul_of_nonneg_right ?_ ul.delta_nonneg)
-  have hw: (6376:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by exact_mod_cast hh
+  have hw: (3462:ℝ) ≤ cycleWeight (restricted s T F x z) P:=by exact_mod_cast hh
   unfold lambda
   linarith only [hw]
 
 include hm geo inc cont in
 theorem graph_card :
-    (Δ.card:ℝ) ≤ Crit02.graphPrice (deg (rowMap F)) (idx (rowMap F)):=by
+    (Δ.card:ℝ) ≤ Crit02.graphPrice91 (deg (rowMap F)) (idx (rowMap F)):=by
   by_cases hx:A.row 0 ∈ graph F
   · apply le_max_of_le_left
     have h:=Crit02.pay_solid (Join03.occupancy hm) (Subset.refl Δ) (cont.all hx)
     rw [← mul_assoc] at h
     exact h.trans (mul_le_mul_of_nonneg_left geo.graphUpper.delta_le (by norm_num))
   apply le_max_of_le_right
-  let L:=first s Δ F (A.row 0) (A.system 5250)
+  let L:=first s Δ F (A.row 0) (A.system 4875)
   let T:=Δ \ L
-  let N:=middle s T F (A.system 11625)
+  let N:=middle s T F (A.system 8336)
   have hL:L ⊆ Δ:=filter_subset _ _
   have hT:T ⊆ Δ:=sdiff_subset
   have hN:N ⊆ T:=filter_subset _ _
@@ -226,8 +232,8 @@ theorem graph_card :
   have h₁:=charge_faces hm geo inc A cont hx
   have h₂:=charge_curves hm geo inc A cont hx
   have h₃:=pay_residual (hm.mono hR) geo (fun a ha => inc a (hR ha))
-    (residual_after geo hx (A.entry (by decide:0 ≤ 5250)) (A.system 11625) s Δ)
-    ((A.tests 5250).mono hR) ((A.tests 11625).mono hR)
+    (residual_after geo hx (A.entry (by decide:0 ≤ 4875)) (A.system 8336) s Δ)
+    ((A.tests 4875).mono hR) ((A.tests 8336).mono hR)
   rw [Crit02.splitCard hL,Crit02.splitCard hN]
   exact (add_le_add h₁ (add_le_add h₂ h₃)).trans_eq (by ring)
 

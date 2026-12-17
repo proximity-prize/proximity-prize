@@ -325,15 +325,24 @@ private theorem arbitrary_comparison (k:Type*) [Field k] (power extra:ℕ) (pos:
   change n*l*(j-2) + (J+n) + J + g ≤ n*l*(b-1) + B + J
   omega
 
-theorem graph_comparison (k:Type*) [Field k] {b j:ℕ}
-    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 165565835)
+theorem graph_comparison [c:ContactRegime87] (k:Type*) [Field k] {b j:ℕ}
+    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 150917771)
     (l q:ℕ) (hl:b < l) (hq:0 < q) :
     Comparison five k ((3*q*l) • graphDirection b j)
       ((3*q) • graphCap b j) ((3*q) • firstCap b j) ((3*q) • lowerCap):=by
-  have he:lowerCap = lo 33589089 165565835:=by rfl
+  let P := capIndex97 c.tier/2
+  let D := capTotal97 c.tier-P
+  obtain ⟨le,even,gap,_⟩:=tier_bounds99 c.tier
+  have he:lowerCap = lo P D:=by
+    funext a
+    fin_cases a
+    · change capTotal97 c.tier=P+D
+      unfold D P
+      omega
+    · exact even.symm
+    · rfl
   rw [he]
-  exact arbitrary_comparison k 33589089 165565835 (by decide) hb hj hjb hb' l q hl hq
-
+  exact arbitrary_comparison k P D (by unfold D P;omega) hb hj hjb (hb'.trans gap) l q hl hq
 
 end
 end Koala6979.Proof04

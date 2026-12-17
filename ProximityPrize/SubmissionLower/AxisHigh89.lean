@@ -26,15 +26,15 @@ theorem count_tail (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     (lo:160≤d) {t:ℕ} (ok:t≤k)
     {V:Submodule FX Jet} [Module.Finite FX V] (w:Shelf q V b x d k t) :
     finrank FX V ≤ wide N b x * tailBill d e k t := by
-  by_cases live:t≤90000/d
+  by_cases live:t≤60000/d
   · have cut:tailBill d e k t = bill d e k t + tailBill d e k (t+1) :=
-      (Finset.sum_eq_sum_Ico_succ_bot (f:=bill d e k) (by omega: t<90000/d+1))
+      (Finset.sum_eq_sum_Ico_succ_bot (f:=bill d e k) (by omega: t<60000/d+1))
     rw [cut,mul_add]
     rcases Nat.eq_or_lt_of_le ok with last|next
     · have r:=col_bound V w.shape
       have l:t≤900:=live.trans ((maxLevel lo).trans (by decide))
-      have c:d*t≤90000:=by rw [mul_comm];exact (Nat.le_div_iff_mul_le (by omega)).mp live
-      have eq:(90000-d*t+1)*(900-t+1) = bill d e k t:=by
+      have c:d*t≤60000:=by rw [mul_comm];exact (Nat.le_div_iff_mul_le (by omega)).mp live
+      have eq:(60000-d*t+1)*(900-t+1) = bill d e k t:=by
         rw [bill,if_neg (by omega),if_pos last]
         congr 1 <;>omega
       rw [eq] at r
@@ -55,21 +55,21 @@ termination_by k-t
 theorem high_cut (N:Native G) (gp:G.primitive) (dd:axis N.poly 1=d)
     (h:NativeWitnessBank.witnessed N {q} H) (hy:e≤axisDegree H 1)
     (lo:160≤d)
-    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4104 900 401000 90000)
+    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4145 900 431000 60000)
     (ord:∀ P∈V,OrderAt q P k) :
-    finrank FX V ≤ 4105*401001*high d e k := by
+    finrank FX V ≤ 4146*431001*high d e k := by
   apply finite_rank_or_zero
   intro instanceV
   refine scale_out _ _ (900*G.graphDegree) (900*axis N.poly 0) _ _ ?_
   intro t
   obtain ⟨V',f',dim,sh,good⟩:=boost V shape ord t
-  let w:Shelf q V' (4104+t*(4104+1)) (401000+t*(401000+1)) d k 0 :=
+  let w:Shelf q V' (4145+t*(4145+1)) (431000+t*(431000+1)) d k 0 :=
     ⟨by simpa using sh,good,by simp⟩
   have est:=count_tail N gp dd h hy lo (Nat.zero_le _) w
   rw [←dim]
   simpa only [wide,tailBill,Nat.Ico_zero_eq_range,high,
-    show 4104+t*(4104+1)+900*G.graphDegree+1=(t+1)*4105+900*G.graphDegree by ring,
-    show 401000+t*(401000+1)+900*axis N.poly 0+1=(t+1)*401001+900*axis N.poly 0 by ring] using est
+    show 4145+t*(4145+1)+900*G.graphDegree+1=(t+1)*4146+900*G.graphDegree by ring,
+    show 431000+t*(431000+1)+900*axis N.poly 0+1=(t+1)*431001+900*axis N.poly 0 by ring] using est
 
 end Research6966.AxisWitness89
 end

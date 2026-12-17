@@ -879,16 +879,16 @@ theorem cancel_pair_powers (ha:Regular J a) (hb:Regular (cut J a) b)
 are the total, index and last slacks. The three exclusions are the
 height-two obstruction to containing three distinct coordinate variables.
 The final test comes from the graph slot whenever its index allows it. -/
-theorem low_bad_prime {P:Ideal R} (hp:P.IsPrime)
+theorem low_bad_prime {T I:ℕ} {P:Ideal R} (hp:P.IsPrime)
     {s t w y₀ y₁ y₂:R} {b j:ℕ}
     (hst:s ∈ P → t ∈ P → y₁ ∉ P)
     (hty:t ∈ P → y₁ ∈ P → y₂ ∉ P)
     (hsy:s ∈ P → y₀ ∈ P → t ∉ P ∧ y₁ ∉ P ∧ w ∉ P)
-    (hconst:s^199154924 * t^67178178 ∈ P)
-    (hcorner:y₀^131976746 * y₁^67178178 ∈ P)
-    (h₁:s^131976746 * y₁^67178178 ∈ P)
-    (h₂:s^346440884 * y₂^70589840 ∈ P)
-    (h₀:y₀^199154924 * t^67178178 ∈ P)
+    (hconst:s^T * t^I ∈ P)
+    (hcorner:y₀^(T-I) * y₁^I ∈ P)
+    (h₁:s^(T-I) * y₁^I ∈ P)
+    (h₂:s^(T-I/2) * y₂^(I/2) ∈ P)
+    (h₀:y₀^T * t^I ∈ P)
     (hg:b ≤ j + 1 → y₁^b * t^(j+1-b) * w ∈ P) :
     s ∈ P ∧ y₀ ∈ P ∧ j + 1 < b:=by
   have splitPow {x y:R} {m n:ℕ} (h:x^m * y^n ∈ P):x ∈ P ∨ y ∈ P:=
