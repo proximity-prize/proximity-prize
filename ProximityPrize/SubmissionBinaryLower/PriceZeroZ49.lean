@@ -19,7 +19,7 @@ theorem Point6435.zero49_z (q : Point6435 K r w e v i a H 0 c L X)
       (4*(K-r+w)=H ∧ -2*H≤ V) ∨ (4*(K-r+w)=H ∧ H≤ z) ∨ 2*H≤4*(K-r+w) ∨
       (4*(K-r+w)= -H ∧ -H≤ X) ∨ (4*(K-r+w)= -H ∧ H≤ z) ∨ 4*(K-r+w)≤ -2*H)
     (hV : V=0) :
-    0 ≤ 10800*K+13902*r-2624*w-11649*0-7624*e+4815*c+1689*L+505*X-29516*v+64715*i-32356*b := by
+    0 ≤ 2000*K+3601*r-240*w-3000*0-2115*e+1500*c+500*L-6690*v+7100*i-600*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   clear hsp
   rcases cost with h|h|h|h|h|h|h|h <;> first | omega | grind (splits := 12) -ring

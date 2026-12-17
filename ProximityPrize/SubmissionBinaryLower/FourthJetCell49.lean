@@ -60,7 +60,7 @@ theorem scale_profit51 (D:KerD45Data) (v:L) {u:K[X]} (cv:(u.map ι).eval v≠0) 
 theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
     (k:D.k i≤3) (B:ℕ) :
     ∃d c,ScaledCell47 D i u B d c ∧
-      d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1214000000*one D i ≤
+      d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1330000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c:=by
   by_cases big:45+31*(if D.k i≤1 then 1 else 0)≤ rootMultiplicity (x i) (resultant47 D)
   · obtain ⟨fc,hc⟩:=e.upper D
@@ -73,7 +73,7 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
     obtain ⟨d,c,m,w⟩:=h.strong B _ _ a k (by rw [rr];exact big) (e.force ct)
     rw [rr,scale_profit51 D (x i) (by rw [e.unit];exact one_ne_zero)] at c
     have pay:d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+
-      1214000000*one D i≤9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*0:=by
+      1330000000*one D i≤9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*0:=by
       rw [mul_zero,add_zero]
       rw [tag51,cash51,ite_eq_left big,mul_add,←add_assoc]
       unfold bump at c
@@ -96,7 +96,7 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
     (qn:∀y∈V,(Q y).eval (BinaryIRSProfile.domain i)≠0)
     (g:∀y∈V,liftC D (P y) (Q y)=0 ∧ liftH D (P y) (Q y)≠0) :
     ∃(d:Deck L) (c:ℕ) (u:L[X]) (z:K → Polynomial L), u.eval (x i)=1 ∧
-    d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1214000000*one D i ≤
+    d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1330000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531) ∧
     ∀j∈V, z j * (Q j).map ι=u*(P j).map ι ∧

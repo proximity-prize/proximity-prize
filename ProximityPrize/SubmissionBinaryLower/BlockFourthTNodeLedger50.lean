@@ -66,10 +66,47 @@ theorem tnode_move {H m t g h J F L₀ v:K[X]}
   convert pm using 1 <;> ring
 
 open B6407Prefix
-theorem tnode_price (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (ct:ChartNative47 D)
+theorem formula50 (s:KerD45Syzygy D):
+    let a:=D.gj 2
+    let b:=D.gj 1
+    let c:=D.gj 0
+    let M:=mix a b c (Mi D 0) (Mi D 1) (Mi D 2)
+    let L₁:=base a b c
+    D.ResY=a*M^2+b*M*L₁+c*L₁^2:=by
+  obtain ⟨p,hp⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 2*D.gj 0))
+  obtain ⟨q,hq⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 2*D.gj 1))
+  obtain ⟨r,hr⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 1*D.gj 0))
+  let M:=mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)
+  let L₁:=base (D.gj 2) (D.gj 1) (D.gj 0)
+  have e:L₁*s.R^2=(delta s)^2*M:=by
+    unfold L₁ M base mix
+    rw [add_mul,←mul_pow,show ∀a b r:K[X],a*b*r^2=(a*r)*(b*r) from fun a b r=>by ring,
+      jet s 2 0,jet s 2 1,jet s 1 0]
+    ring
+  have en:planeMap (delta s)≠0:=fun v=>delta_nonzero s
+    ((IsFractionRing.injective K[X] RatK) (by simpa using v))
+  have em:planeMap M=planeMap L₁*(planeValue s)^2:=by
+    change _=_*(planeMap s.R/planeMap (delta s))^2
+    rw [div_pow,←mul_div_assoc,eq_div_iff (pow_ne_zero _ en),←map_pow,←map_pow,
+      ←map_mul,←map_mul,e,mul_comm]
+  have eL:L₁=(p^2+q*r)^2:=by unfold L₁ base;rw [hp,hq,hr,add_pow_char _ _ 2,mul_pow]
+  have res:=mapped_native_resultant s (planeMap p) (planeMap q) (planeMap r) 1 (planeMap (p^2+q*r))
+    (by rw [hp,map_pow]) (by rw [hq,map_pow]) (by rw [hr,map_pow])
+    (by rw [one_pow,one_mul,map_add,map_pow,map_mul])
+  rw [(mapped_native_contact_forms s).1] at res
+  simp only [quartic,eval_add,eval_mul,eval_X,eval_C,eval_pow,one_pow,mul_one] at res
+  change D.ResY=D.gj 2*M^2+D.gj 1*M*L₁+D.gj 0*L₁^2
+  apply (IsFractionRing.injective K[X] RatK)
+  change planeMap D.ResY=planeMap _
+  simp only [map_add,map_mul,map_pow,em,eL] at res ⊢
+  rw [res]
+  ring
+
+
+theorem tnode_price (s:KerD45Syzygy D) (tp:TInput47 D t) (ct:ChartNative47 D)
     (h g:K[X]) (hd:h.derivative=1) (hm:h∣Ndom) (ht:h∣t) (hf:h∣D.gj 0) (ge:g=EuclideanDomain.gcd t (D.gj 0))
     (p:Node50 D t h):
-    t^18*g^5*h^5∣f.E*f.C0^2:=by
+    (∀f:Twin s,f.C0.derivative=0→t^18*g^5*h^5∣f.E*f.C0^2) ∧ t^19*g^6*h^6∣D.ResY:=by
   have hg:h∣g:=by rw [ge];exact EuclideanDomain.dvd_gcd ht hf
   obtain ⟨r,re,rt,_,rc,rp⟩:=g_factor50 tp ct
   rw [←ge] at re
@@ -98,8 +135,15 @@ theorem tnode_price (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (ct:Char
   have fz:v*h∣p.L0*A:=by
     apply (mul_dvd_mul_iff_left gn).mp
     rwa [←mul_assoc,←tv,mul_left_comm g]
-  have core:=tnode_core f h g v A B F (Mi D 0) m n p.H p.L0 p.y tp.tn gn tv hd hm hg ea eb ec rfl em en p.hc
+  obtain ⟨core,div⟩:=tnode_core s h g v A B F (Mi D 0) m n p.H p.L0 p.y tp.tn gn tv hd hm hg ea eb ec rfl em en p.hc
     (tnode_coprime gn tv ec ge) p.ld p.yd pa pb pc pl h0 h1 fz
+  constructor
+  case right=>
+    rw [formula50 s,ea,eb,ec,em,en,mix_pow,base_pow,tv,mix_scale50]
+    obtain ⟨W,hw⟩:=div
+    refine ⟨W,?_⟩
+    linear_combination g^25*v^16*hw
+  intro f fc
   have cp:=clear_high tp
   have cg:IsCoprime t (loc (highPlaneSites s)):=cp.of_isCoprime_of_dvd_right
     (LinearJet.Pencil.site_dvd s _ (fun i hi=>Finset.mem_filter.mpr
@@ -111,7 +155,7 @@ theorem tnode_price (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (ct:Char
   have cr:=cc.of_isCoprime_of_dvd_left (show g∣t from ⟨v,tv⟩)
   apply ((cc.pow_left.mul_left cr.pow_left).mul_left (cc.of_isCoprime_of_dvd_left ht).pow_left).dvd_of_dvd_mul_left
   rw [←site_low f fc,ea,eb,ec,em,en]
-  exact tnode_up h g v A B F _ _ _ _ _ tv core
+  exact tnode_up h g v A B F _ _ _ _ _ tv (core f)
 
 end
 section
@@ -122,6 +166,22 @@ end
 section
 open B6407Prefix.Sphere47 Family47.LinearJet.Pencil.Reduced.Roof47
 attribute [local irreducible] HeightSlack47
+
+theorem pilotCharge52 (s:KerD45Syzygy D) (tp:TInput47 D t) (ct:B6407Prefix.ChartNative47 D)
+    (g:K[X]) (ge:g=EuclideanDomain.gcd t (D.gj 0)) (i:I)
+    (hk:D.k i=1) (hx:t.eval (BinaryIRSProfile.domain i)=0)
+    (p:Node50 D t (X-C (BinaryIRSProfile.domain i))):
+    (∀f:Twin s,f.C0.derivative=0→t^18*g^5*(X-C (BinaryIRSProfile.domain i))^5∣f.E*f.C0^2) ∧
+    t^19*g^6*(X-C (BinaryIRSProfile.domain i))^6∣D.ResY:=by
+  have hd:(X-C (BinaryIRSProfile.domain i):K[X]).derivative=1:=by rw [map_sub,derivative_C,derivative_X,sub_zero]
+  have hf:X-C (BinaryIRSProfile.domain i)∣D.gj 0:=by
+    have q0:=native_shifted_slope_contact (D:=D) i
+    rw [hk,show 2*1-1=1 by decide,pow_one,native_quartic_at_scalar,p.ea,p.eb] at q0
+    have e:=dvd_iff_isRoot.mp q0
+    simp only [IsRoot,eval_add,eval_mul,eval_pow,hx,zero_pow (by decide:(4:ℕ)≠0),
+      zero_pow (by decide:(2:ℕ)≠0),zero_mul,zero_add] at e
+    exact dvd_iff_isRoot.mpr e
+  exact tnode_price s tp ct _ g hd (dvd_iff_isRoot.mpr (locator_root i)) (dvd_iff_isRoot.mpr hx) hf ge p
 
 theorem nodeSummed (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i)))):
@@ -144,21 +204,13 @@ theorem nodeSummed (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet5
   intro i hi
   obtain ⟨_,hk,hx⟩:=Finset.mem_filter.mp hi
   obtain ⟨p⟩:=nodes i hk hx
-  have hd:(X-C (BinaryIRSProfile.domain i):K[X]).derivative=1:=by rw [map_sub,derivative_C,derivative_X,sub_zero]
-  have hf:X-C (BinaryIRSProfile.domain i)∣D.gj 0:=by
-    have q0:=native_shifted_slope_contact (D:=D) i
-    rw [hk,show 2*1-1=1 by decide,pow_one,native_quartic_at_scalar,p.ea,p.eb] at q0
-    have e:=dvd_iff_isRoot.mp q0
-    simp only [IsRoot,eval_add,eval_mul,eval_pow,hx,zero_pow (by decide:(4:ℕ)≠0),
-      zero_pow (by decide:(2:ℕ)≠0),zero_mul,zero_add] at e
-    exact dvd_iff_isRoot.mpr e
-  have charge:=tnode_price f fc tp ct _ g hd (dvd_iff_isRoot.mpr (locator_root i)) (dvd_iff_isRoot.mpr hx) hf ge p
+  have charge:=(pilotCharge52 s tp ct g ge i hk hx p).1 f fc
   rw [hw] at charge
   exact (mul_dvd_mul_iff_left nn).mp charge
 
 theorem nodeWeighted50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
-    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^93248)
+    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
     (rt:IsCoprime r t) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2):
     12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+11*D.n3+
@@ -192,7 +244,7 @@ theorem nodeWeighted50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:
 
 theorem nodeLimit50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
-    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^93248)
+    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
     (rt:IsCoprime r t) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
     12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*ix+2*HeightSlack47 D ix+11*D.n3+

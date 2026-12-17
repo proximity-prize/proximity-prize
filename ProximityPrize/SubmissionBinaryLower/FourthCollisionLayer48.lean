@@ -43,7 +43,7 @@ def LayerPrice48:Prop:=
     ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
     (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
     ∀(m l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→m*l≤C.card →
-      (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+320)) →
+      (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+400)) →
       (m=4∨m=32)→m*l≤D.n0→U.card≤(if m=4 then 2500000000000000 else if D.n0≤500 then 1650000000000000 else if D.n0≤930 then 850000000000000 else 90000010000)
 
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
@@ -73,7 +73,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
     fun y h=>u.shift_graph47 x ha (sv h) (move y h)
   let loss:=(u.bad47 x a).card
-  have fits:∀y∈W,1478821≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+  have fits:∀y∈W,1478741≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
     intro y hy
     refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
       (Nat.add_le_add_left (mx y hy) _))
@@ -86,7 +86,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     rw [(x.d a _).orders,(x.d u.z _).orders]
   rw [←same]
   exact price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph m loss (u.drop50 g) c0 cm
-    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 320) sel lm
+    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 400) sel lm
 
 end Equiv
 

@@ -78,8 +78,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
     (hl:5552374≤ f.WF) (hu:f.WF < 5872020)
-    (gap: ∀ P∈S,67801≤ G_val f.WF f.k (fits u P)):
-    S.card≤12758:=by
+    (gap: ∀ P∈S,69201≤ G_val f.WF f.k (fits u P)):
+    S.card≤12756:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨P₀,hP₀⟩:=nonempty
     have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
@@ -131,7 +131,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 64601 else 67801)≤ G_val f.WF f.k (fits u P)):
+    (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 64601 else 69201)≤ G_val f.WF f.k (fits u P)):
     S.card≤16000:=by
   by_cases h0:BLarge0X42.shortBand f.WF f.k
   · exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)

@@ -100,7 +100,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
       b=0 ∧ ∃ ν:ℤ,0 < ν ∧
         4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
         H*(ν - ν % 2)≤Λ∧(G=H→2*H≤Λ)∧(G=H→4≤ν→6*H≤Λ)) →
-    53*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
+    602*v - 605*δ≤180*K+325*r - 22*w - 270*G - 198*e+164*c+45*Λ:=by
   intro H r w δ v G K e hg hz hc hb hlo hev hno near
   obtain ⟨hH,hd,_,hsize⟩:=H_properties j hj
   have q:=wall_point pr H b hH hd hg hz hb
@@ -142,7 +142,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     exact (pr.originY1 nd).trans (if_pos hp)
   have close:0 < n.leading+2*G - w - r →
       0 < G+n.firstDenominator - n.crossPolynomial→(v=1→2≤r) →
-      53*v - 53*δ≤16*K+29*r - 2*w - 24*G - 18*e+15*c+4*Λ:=by
+      602*v - 605*δ≤180*K+325*r - 22*w - 270*G - 198*e+164*c+45*Λ:=by
     intro lf ls vr
     obtain ⟨hb0,ν,hn,hmin,hl,hl2,hl6⟩:=near hp lf ls
     have kr:K=r-w:=by rw [hb0,mul_zero] at hb;omega
@@ -154,7 +154,7 @@ theorem local_wall1_II_6434 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     have hν:H*ν≤Λ+H:=by
       have hle:ν≤ν - ν%2+1:=by omega
       nlinarith only [hle,hH,hl]
-    apply q.near hd so sv hgH hc0 (fun hu=> (h2 hu).1) hpos kr vr (by omega) hl2
+    apply q.near hd so sv hgH hc0 h2 hpos kr vr (by omega) hl2
     · rcases min_cases (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)
         with ⟨h,_⟩|⟨h,_⟩ <;> rw [h] at hmin <;> omega
     · intro gj
@@ -223,8 +223,8 @@ def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
   524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 
 def Wall1RowII6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
-  104*524288 - 8*degR+44*zDen ≤
-    32*degK+116*degU - 57*degY+212*nLow - 212*nThree
+  292*524288 - 22*degR+128*zDen ≤
+    90*degK+325*degU - 157*degY+605*nLow - 602*nThree
 
 section GlobalBridge
 
@@ -249,7 +249,7 @@ theorem native_terminal_wall1_mass_global_6435
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475601)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 477961)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -336,7 +336,7 @@ theorem native_terminal_wall1_I_global_6434
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475601)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 477961)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -366,7 +366,7 @@ theorem native_terminal_wall1_II_global_6434
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 475601)
+    (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 477961)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -418,10 +418,10 @@ theorem native_terminal_wall1_II_global_6434
   have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx;simp [sites,hx]
   have hHpos:(0:ℤ) < H:=by dsimp only [H];positivity
   have hpoint: ∀ x∈sites,
-      53*alphaThreeCredit D x - 53*squarePolarAllowance D x ≤
-        16*ord x kV+29*(2*ord x dV+ord x yV) -
-        2*(ord x gV - ord x rV) - 24*ord x gV - 18*ord x yV +
-        15*terminalDerivativeCharge j J x+4*(H*ord x log):=by
+      602*alphaThreeCredit D x - 605*squarePolarAllowance D x ≤
+        180*ord x kV+325*(2*ord x dV+ord x yV) -
+        22*(ord x gV - ord x rV) - 270*ord x gV - 198*ord x yV +
+        164*terminalDerivativeCharge j J x+45*(H*ord x log):=by
     intro x _
     obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D cap x
     obtain ⟨m,pr⟩:=data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -528,11 +528,11 @@ theorem native_terminal_wall1_II_global_6434
   have hlog_le0:H*spatialDegree log≤0:=by nlinarith only [hlog_deg,hHpos]
   obtain ⟨hdG,hdK,hdY,hdR,hdD⟩:=wall1_global_degrees data bn qn q2 width
   have hInt:
-      104*524288 - 8*spatialDegree R+44*(B.den.natDegree:ℤ) ≤
-        32*spatialDegree (nativeDeterminantValue p q r) +
-        116*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) -
-        57*((alphaY (C A.eta) B.num B.den).natDegree:ℤ) +
-        212*((D.n0+D.n1:ℕ):ℤ) - 212*(D.n3:ℤ):=by
+      292*524288 - 22*spatialDegree R+128*(B.den.natDegree:ℤ) ≤
+        90*spatialDegree (nativeDeterminantValue p q r) +
+        325*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) -
+        157*((alphaY (C A.eta) B.num B.den).natDegree:ℤ) +
+        605*((D.n0+D.n1:ℕ):ℤ) - 602*(D.n3:ℤ):=by
     rw [hth_sum,hdG,hdY,hdR] at hsum
     linarith only [hsum,hlow_sum,hc_cap,hlog_le0,hdK,hdD]
   have hQ:=Int.cast_le (R:=ℚ).mpr hInt

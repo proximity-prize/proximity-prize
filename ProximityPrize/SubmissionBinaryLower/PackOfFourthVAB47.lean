@@ -39,11 +39,11 @@ theorem deggcd47 {F : Type*} [Field F] [CharP F 2] (a : F[X]) (an : a≠0) :
 
 include f in
 theorem guard47 (unpaid : ¬ FourthRow47 D) :
-    263840 ≤ (denominator (D.gj 2)).natDegree ∧
-    (core47 (D.gj 2)).natDegree≤35750 ∧ f.E.natDegree≤22360 ∧
-    (loc (low D)).natDegree≤16790 ∧ D.n3≤7455 ∧ cost D≤311310 ∧ 280410≤ cost D ∧
-    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤46690 ∧
-    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤72350 := by
+    256379 ≤ (denominator (D.gj 2)).natDegree ∧
+    (core47 (D.gj 2)).natDegree≤43216 ∧ f.E.natDegree≤27694 ∧
+    (loc (low D)).natDegree≤20790 ∧ D.n3≤9232 ∧ cost D≤314102 ∧ 275835≤ cost D ∧
+    (core47 (D.gj 2)).natDegree+2*f.E.natDegree≤56760 ∧
+    2*(core47 (D.gj 2)).natDegree+f.E.natDegree+4*(loc (low D)).natDegree≤87474 := by
   have g := deggcd47 _ D.g2_ne_zero
   have a := (degABC D).1
   have sh := f.cap.short
@@ -62,7 +62,7 @@ include f in
 theorem guard50 (unpaid : ¬ FourthRow47 D) (u:ℕ)
     (u3:3*u≤(core47 (D.gj 2)).natDegree+f.E.natDegree)
     (u4:4*u≤(core47 (D.gj 2)).natDegree+2*f.E.natDegree) :
-    u ≤ 10185 ∧ 28*u+2*f.E.natDegree ≤305530 := by
+    u ≤ 12309 ∧ 28*u+2*f.E.natDegree ≤369265 := by
   have g := deggcd47 _ D.g2_ne_zero
   have a := (degABC D).1
   have sh := f.cap.short
@@ -80,9 +80,9 @@ theorem guard50 (unpaid : ¬ FourthRow47 D) (u:ℕ)
 
 include f in
 theorem weight50 :
-    cost D+2*(loc (low D)).natDegree+f.E.natDegree≤333660 ∧
-    2*cost D+3*(loc (low D)).natDegree≤622620 ∧
-    cost D+(loc (low D)).natDegree≤311310 := by
+    cost D+2*(loc (low D)).natDegree+f.E.natDegree≤341795 ∧
+    2*cost D+3*(loc (low D)).natDegree≤628204 ∧
+    cost D+(loc (low D)).natDegree≤314102 := by
   have sh:=f.cap.short
   have ec:=f.cap.high
   have sx:=f.cap.syz
@@ -131,7 +131,7 @@ structure Bands (f:Family47 S q) (cap den mid:ℕ) where
   cd : ∀z∈S,(f.c z).natDegree+r.l.natDegree≤4194300+cap
   wd : ∀z∈S,den≤(denominator (f.a z)).natDegree
   md : ∀z∈S,mid≤(f.b z).natDegree
-  ld : cap=311310 → r.l.natDegree≤16790
+  ld : cap=314102 → r.l.natDegree≤20790
 
 end Family47
 

@@ -15,7 +15,7 @@ theorem Point6435.far49_z (q : Point6435 K r w e v i a H G c L X)
     (hG : H ≤ G) (hw : w ≤ r)
     (hcase : 2*G-i ≤ r ∨ 2*G+a ≤ w+r)
     (hV : V=0) :
-    0 ≤ 10800*K+13902*r-2624*w-11649*G-7624*e+4815*c+1689*L+505*X-29516*v+64715*i-32356*b := by
+    0 ≤ 2000*K+3601*r-240*w-3000*G-2115*e+1500*c+500*L-6690*v+7100*i-600*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   rcases hcase with h|h <;>
     linarith only [h,ha,so,hK,hG,hw,hH,hL,hX,hc,he.2,hi,hv.1,hv.2,bi,b0]

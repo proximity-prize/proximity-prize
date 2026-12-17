@@ -75,21 +75,21 @@ theorem scale49 (i:K→+*F) (x:F) (L:Fin 6→ K[X])
   refine ⟨R,n,h Finset.univ,fun j=> (rd j).trans (mul_dvd_mul_left _ ?_)⟩
   exact Finset.dvd_prod_of_mem _ (Finset.mem_univ _)
 
-theorem choose_six49 (U:Finset K) (card:U.card=100) (cost val:K→ℤ) (nn:∀y,0≤ cost y):
+theorem choose_six49 (U:Finset K) (card:U.card=2000) (cost val:K→ℤ) (nn:∀y,0≤ cost y):
     ∃w:Fin 6→ K,Function.Injective w∧(∀j,w j∈U)∧(∀j,val (w j)≤ val (w 0)) ∧
-      95*cost (w 0)≤∑y∈U,cost y:=by
+      1995*cost (w 0)≤∑y∈U,cost y:=by
   let total:=∑y∈U,cost y
-  let A:=U.filter (fun y=>95*cost y≤ total)
+  let A:=U.filter (fun y=>1995*cost y≤ total)
   have sub:A⊆U:=Finset.filter_subset _ _
   have bound:6≤ A.card:=by
     by_contra! h
-    have sz:95≤(U\A).card:=by rw [Finset.card_sdiff_of_subset sub];omega
+    have sz:1995≤(U\A).card:=by rw [Finset.card_sdiff_of_subset sub];omega
     have zn:0≤ total:=Finset.sum_nonneg fun y _=>nn y
     have pos:=mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr sz) zn
-    have add:=Finset.sum_le_sum (s:=U\A) (f:=fun _=>total+1) (g:=fun y=>95*cost y) (by
+    have add:=Finset.sum_le_sum (s:=U\A) (f:=fun _=>total+1) (g:=fun y=>1995*cost y) (by
       intro y hy
       obtain ⟨u,n⟩:=Finset.mem_sdiff.mp hy
-      have ne: ¬95*cost y≤ total:=fun g=>n (Finset.mem_filter.mpr ⟨u,g⟩)
+      have ne: ¬1995*cost y≤ total:=fun g=>n (Finset.mem_filter.mpr ⟨u,g⟩)
       omega)
     have rest:(∑y∈U\A,cost y)≤ total:=Finset.sum_le_sum_of_subset_of_nonneg
       Finset.sdiff_subset (fun y _ _=>nn y)

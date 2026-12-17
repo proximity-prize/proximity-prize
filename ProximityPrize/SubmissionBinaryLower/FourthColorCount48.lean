@@ -24,7 +24,7 @@ variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
 theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (p:Projective47 D U P S r t u ix loss)
-    (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,t^19*n.G^6∣D.ResY)
+    (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
     (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
     (small:t.natDegree+ix≤9000)
     (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))

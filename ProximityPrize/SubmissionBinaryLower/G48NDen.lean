@@ -10,7 +10,7 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Core48.Den {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z):
-    257830≤ z:=by
+    250364≤ z:=by
   unfold Core48.still Grows48 at ar
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1

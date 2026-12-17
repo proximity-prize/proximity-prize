@@ -191,7 +191,7 @@ structure Clip (f:Twin s) (T r U:K[X]) where
 theorem clip_of (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D T)
     (ct:ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
-    (rn:r≠0) (un:U≠0) (ur:U∣r^93248)
+    (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
     (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D))) (d:r^12*U^3∣f.E*f.C0^2):
     Nonempty (Clip f T r U):=by
    obtain ⟨A,at',ae,vd⟩:=nodeSummed f fc tp jet ct nodes
@@ -771,7 +771,7 @@ include NL in
 theorem unmarked44 (z:ℝ) (ze:z=13/2 ∨ z=7)
     (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D T)
     (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
-    (rn:r≠0) (un:U≠0) (ur:U∣r^93248) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
+    (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
     (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
     (∑x∈(places t.W).filter (fun x=>¬token D x=1), t.excess44 z x)+
@@ -856,7 +856,7 @@ include NL in
 theorem priced44 (z:ℝ) (ze:z=13/2 ∨ z=7)
     (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D T)
     (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
-    (rn:r≠0) (un:U≠0) (ur:U∣r^93248) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
+    (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
     (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
    (single:∀j:I,2≤ D.k j→ t.excess44 z (some (point j)) ≤
@@ -888,16 +888,15 @@ include NL t in
 theorem solve44
     (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D T)
     (nodes:∀i:I,D.k i=1→ T.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D T (X-C (BinaryIRSProfile.domain i))))
-    (rn:r≠0) (un:U≠0) (ur:U∣r^93248) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
+    (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
     (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
     (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-    (price:2400*cost D+26200*D.n0+8160*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<809691425)
-    (quota520:98000*cost D+155720*D.n0+131003*D.n1+2000*(tags47 D).card+43435*Tloss47 D T <
-         29668410000+148000*D.n3+78500*r.natDegree+129500*T.natDegree+120250*ix)
+    (price:10*D.n0+6*D.n1+10*Tloss47 D T≤76000)
+    (quota520:98000*cost D+155720*D.n0+128003*D.n1+2000*(tags47 D).card+43435*Tloss47 D T <
+         29663472600+148000*D.n3+78500*r.natDegree+129500*T.natDegree+120250*ix)
     (quota521:101390*cost D+165208*D.n0+130938*D.n1+2000*(tags47 D).card+82540*Tloss47 D T <
-         30708800000+148000*D.n3+50000*r.natDegree+101000*T.natDegree+113795*ix)
+         30702298400+148000*D.n3+50000*r.natDegree+101000*T.natDegree+113795*ix)
    :False:=by
    apply t.impossible44 (U:=U) fund price quota520 quota521
    intro z hz

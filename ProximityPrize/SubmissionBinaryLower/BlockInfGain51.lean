@@ -12,7 +12,7 @@ open B6401FactorBound (G_val)
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
 open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
 open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate regular_capture_cleared)
+open B6407MixedTotal (regular three interpolate)
 open B6407GateOrdinary (count)
 open B6407HybridP64 (linePow eval_linePow)
 open B6407IntFarkas (CapWitness)
@@ -45,7 +45,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
        + 2*taper51 q H M dt β - tester51 q H e β
 
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
-  30231500000000+120076010*n₃+2783000000*o+415500000*d <
+  30293500000000+120076010*n₃+2783000000*o+415500000*d <
   100000000*t+136891850*n₀+130236400*n₁+524674280*L+214015300*M+139079610*dt+84298*B+
     (if β=0 then 165600000*e+11200000*dt+28800000*M else 149000000*e)
 

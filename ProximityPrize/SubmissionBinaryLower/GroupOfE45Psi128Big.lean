@@ -56,7 +56,7 @@ theorem native_terminal_wall1_window_global_E45
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -230,10 +230,9 @@ theorem native_terminal_wall1_window_global_E45
         (H * (ord x Rexpr - |ord x root|)) (H * ord x jet) (ord x zV) (alphaThreeCredit D x)
         (squarePolarAllowance D x) (orderOneCredit D x) (if 0< ord x gV then ord x yV else 0) (H*ord x W)) ∧
       (mode=.z →
-        0 ≤ 10800*(ord x kV)+13902*(2 * ord x dV + ord x yV)-2624*(ord x gV - ord x rV)-
-          11649*(ord x gV)-7624*(ord x yV)+4815*(terminalDerivativeCharge j J x)+1689*(H * ord x log)+
-          505*(H * (ord x Rexpr - |ord x root|))-29516*(alphaThreeCredit D x)+
-          64715*(squarePolarAllowance D x)-32356*(orderOneCredit D x)) ∧
+        0 ≤ 2000*(ord x kV)+3601*(2 * ord x dV + ord x yV)-240*(ord x gV - ord x rV)-
+          3000*(ord x gV)-2115*(ord x yV)+1500*(terminalDerivativeCharge j J x)+500*(H * ord x log)-6690*(alphaThreeCredit D x)+
+          7100*(squarePolarAllowance D x)-600*(orderOneCredit D x)) ∧
       (∀ (t' : ℤ) (P' : Point39.Weight) (Q':ℤ), 0≤ Q' → Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
         P'.V=0 → Point39.ValidE50 t' (Point39.specE45 sel) P' Q' → 0≤ P'.A ∧ 0≤ P'.B ∧ P'.C+4*Q'≤ P'.B →
       0 ≤ P'.score (ord x kV-2*ord x dc-ord x dp) (2 * ord x dV + ord x yV-ord x dc-ord x dp) (ord x gV - ord x rV+ord x dc)
@@ -456,6 +455,7 @@ theorem native_terminal_wall1_window_global_E45
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
         mode (ord x jet) sel (ord x W) P' vz Q' qp val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 hh_pole jloc.forget poleJ wloc.forget strongPole hnear (refund49 D cut pole x:ℤ) (Int.natCast_nonneg _) (data.paypoint49 p2 q2 r2 cut pole x atSite pr)
+        (data.paypointBoost51 p2 q2 r2 cut pole x atSite pr bn (moved x m kind atSite pr))
     constructor
     · intro psi t' P' Q' qp rg sp vz val plus
       have zv : t'= -512 → (data.pointNumbers x m).secondDenominator = 0 := by
@@ -493,6 +493,7 @@ theorem native_terminal_wall1_window_global_E45
         (ord x jet) a0 rate ((14-a0)*ord x W+a0*ord x Wd) P' vz Q' qp val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv
         (AlphaTerminalLog6430.negative_pole48 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 hh_pole (blend 0 wloc.forget) ?_ (refund49 D cut pole x:ℤ) (Int.natCast_nonneg _) (data.paypoint49 p2 q2 r2 cut pole x atSite pr)
+        (data.paypointBoost51 p2 q2 r2 cut pole x atSite pr bn (moved x m kind atSite pr))
       intro a b c
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,jj⟩ := hnear a b c
       exact ⟨w,z,wt,jt,yt,xt,uv,blend z jj⟩

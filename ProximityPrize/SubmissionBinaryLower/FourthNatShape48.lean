@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockFourthPoleDuoCount50
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
-import ProximityPrize.SubmissionBinaryLower.FourthMotionPay48
+import ProximityPrize.SubmissionBinaryLower.FourthMotionToll48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

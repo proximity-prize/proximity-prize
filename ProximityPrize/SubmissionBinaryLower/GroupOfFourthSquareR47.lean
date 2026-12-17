@@ -38,24 +38,40 @@ local notation "ι₀" => algebraMap K L₀
 namespace Family47
 variable {S : Finset K} {q : ℕ} {f:Family47 S q}
 
-theorem Hard.bands50 (hard:f.Hard) (wide:f.Wider) :
-    Nonempty (f.Bands 312200 257830 0) ∧ ∀ z∈S,f.b z≠0 := by
+theorem Hard.bands52 (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
+    (stable:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
+    (∃k den:ℕ,Nonempty (f.Bands k den 0) ∧
+      k≤315780 ∧ 250364≤den ∧ 5*k≤1048577+2*den) ∧ ∀ z∈S,f.b z≠0 := by
+  obtain ⟨den,st⟩:=stable
+  let k:=min 315780 ((1048577+2*den)/5)
   obtain ⟨_,_,r,w⟩ := hard
   have ln : r.l≠0 := right_ne_zero_of_mul (show f.H*r.l≠0 by rw [r.hl];exact ndomN)
   have hn := congrArg natDegree r.hl
   rw [natDegree_mul f.hn ln,locator_degree] at hn
-  refine ⟨⟨⟨r,?_,f.bd,?_,wide,fun z _=>Nat.zero_le _,by omega⟩⟩,fun z h=>(w z h).1⟩
-  · intro z hz
-    obtain ⟨D,s,ha,_,_,hh,cap,_⟩ := (w z hz).2
-    have hc := (degABC D).1
-    rw [ha]
-    rw [hh,loc_deg,nativeHighSites_card] at hn
+  have wd:250364≤den:=by
+    obtain ⟨z,hz⟩:=hs
+    rw [←st z hz]
+    exact wide z hz
+  have costs (z:K) (hz:z∈S): (f.a z).natDegree+r.l.natDegree≤k ∧
+      (f.b z).natDegree≤k ∧ (f.c z).natDegree+r.l.natDegree≤4194300+k:=by
+    obtain ⟨D,s,ha,hb,hc,hh,cap,_⟩ := (w z hz).2
+    have v:=st z hz
+    rw [ha] at v
+    have bound:cost D+(D.n0+D.n1)≤k:=by unfold k;omega
+    obtain ⟨a,b,c⟩:=degABC D
+    rw [←ha] at a
+    rw [←hb,natDegree_mul f.hn (w z hz).1] at b
+    rw [←hc] at c
+    have hl:=congrArg natDegree hh
+    rw [loc_deg,nativeHighSites_card] at hl
     have := D.n_sum_eq_N
-    unfold N at *
+    norm_num [N,wY] at this b c
     omega
-  · intro z hz
-    have := f.cf z hz
-    omega
+  refine ⟨⟨k,den,⟨⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
+      fun z hz=>(costs z hz).2.2,fun z hz=>le_of_eq (st z hz).symm,
+      fun z _=>Nat.zero_le _,fun _=>r.ld⟩⟩,?_⟩,fun z h=>(w z h).1⟩
+  unfold k
+  omega
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -95,8 +111,8 @@ theorem lower47 (hq:q=1∨q=2) (hs : 100000001≤ S.card) (dep:f.Dependent)
   rcases f.to_linear hq hs dep with aa|⟨U,sub,big,lin⟩
   · obtain ⟨a⟩ := aa
     exfalso
-    obtain ⟨⟨p⟩,bn⟩ := hard.bands50 wide
-    exact a.impossible p hq (by omega) wide bn (by decide)
+    obtain ⟨⟨k,den,⟨p⟩,pick⟩,bn⟩ := hard.bands52 wide (Finset.card_pos.mp (by omega)) stable49
+    exact a.impossible p hq (by omega) wide bn pick
   · refine ⟨U,sub,big,hard.restrict sub,wide.restrict sub,?_,lin⟩
     exact choice.imp (fun g => g.restrict sub) (fun ab => ab.restrict sub)
 end Family47
@@ -158,12 +174,12 @@ theorem spanReduce47 (hard : f.Hard) (hq : q=1∨q=2) (hs : 10000000000≤ S.car
     ∃U : Finset K,∃sub:U⊆S,100000000≤ U.card ∧ (f.restrict sub).Dependent := by
   by_cases dep:f.Dependent
   · exact ⟨S,Finset.Subset.rfl,by omega,dep⟩
-  obtain ⟨s⟩:=f.span47 dep
+  obtain ⟨s,root⟩:=f.span47 dep
   by_cases h:∀i,s.T i=0
   · exact flat s h
   push Not at h
   obtain ⟨i,n⟩:=h
-  obtain ⟨U,sub,sz,lin⟩:=s.linear_restrict hq (by omega) i n
+  obtain ⟨U,sub,sz,lin⟩:=s.linear_restrict root hq (by omega) i n
   obtain ⟨_,_,_,rows⟩:=hard
   exact ⟨U,sub,by omega,lin.dependent47 (fun z hz=>(rows z (sub hz)).1)
     (Finset.card_pos.mp (by omega))⟩
@@ -223,7 +239,7 @@ structure GRecord47 {D : KerD45Data} (s : KerD45Syzygy D) where
   data : A.TerminalData B r
   variation : gterm47 A B<0
   volume : 2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 63900
+    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 68215
   joint : 3*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
       6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
       8*((D.n0:ℤ)+(D.n1:ℤ))+
@@ -747,7 +763,7 @@ def nz (z : K) := g.t*f.msg z+f.H*g.hz z
 theorem tn : g.t≠0 := by
   intro h
   exact s.dn (by rw [g.dn,h,zero_pow (by decide : 2≠0)])
-theorem td : g.t.natDegree≤624400 := by
+theorem td : g.t.natDegree≤631560 := by
   have b := s.dd
   rw [g.dn,natDegree_pow] at b
   omega
@@ -756,7 +772,7 @@ theorem uz_sq (z : K) : s.uz z=(g.hz z)^2 := by
 theorem nz_sq (z : K) : part s.U (C (z^q)^2)=(g.nz z)^2 := by
   rw [s.u_part,g.dn,show part s.u (C (z^q)^2)=(g.hz z)^2 from g.uz_sq z,
     nz,add_pow_char (g.t*f.msg z) (f.H*g.hz z) 2,mul_pow,mul_pow,msg]
-theorem nd (z : K) : (g.nz z).natDegree≤1672974 := by
+theorem nd (z : K) : (g.nz z).natDegree≤1680134 := by
   have b := part_deg s.ud (z^q) 2
   rw [g.nz_sq,natDegree_pow] at b
   omega
@@ -809,12 +825,12 @@ variable {f} (s : f.Span47)
 
 theorem msg_bound (t B H N y h zz : K[X])
     (m1 : H^2∣zz+(H*B*y).derivative) (e : N=t*y+H*h)
-    (td : t.natDegree≤624400) (bd : B.natDegree≤312200)
-    (hd : 2080362≤ H.natDegree) (hu : H.natDegree≤2097152)
-    (nd : N.natDegree≤1672974) (zd : zz.natDegree≤3457924)
+    (td : t.natDegree≤631560) (bd : B.natDegree≤315780)
+    (hd : 2076362≤ H.natDegree) (hu : H.natDegree≤2097152)
+    (nd : N.natDegree≤1680134) (zd : zz.natDegree≤3461504)
     (zflat : zz.derivative=0) :
     ∃R:K[X], R.derivative=0 ∧ H^2*R=t^2*zz+(H*B*t*N).derivative ∧ t∣R+t.derivative*B*h ∧
-      (R≠0 → R.natDegree+78400≤ t.natDegree) := by
+      (R≠0 → R.natDegree+59660≤ t.natDegree) := by
   obtain ⟨P,ep⟩ := m1
   have hn : H≠0 := by intro k;rw [k,natDegree_zero] at hd;omega
   have eq : H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative := by
@@ -852,7 +868,7 @@ theorem msg_bound (t B H N y h zz : K[X])
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 def Mz (z : K) := L g.κ (r.l*s.wz z)
-theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+781196≤2*g.t.natDegree := by
+theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+750876≤2*g.t.natDegree := by
   refine cubic_deg g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
     g.kd g.mh ?_ (part_deg s.vd (z^q) 4) r.ld mn
   rw [←r.hl]

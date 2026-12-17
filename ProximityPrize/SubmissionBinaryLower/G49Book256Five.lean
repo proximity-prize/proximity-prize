@@ -25,7 +25,7 @@ theorem branchNet49256Five {db dt back δ H degR zDen degK degU degY nLow nOne n
     (guard: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
       Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt))
     (minY:4*zDen+2*H≤ degY)
-    (hh:H=256) (b1:degY=2560) (b2:zDen=512) (cm:joint≤1600):
+    (hh:H=256) (b1:degY=2560) (b2:zDen=512) (cm:joint≤810):
     GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree:=by
   have paid0:=all 256 ⟨10832,13885,6778,7296,24700,569,696,0,0,0,49400,50414,32357,31799,503⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG45256Five.fee49
   simp only [Weight.score] at paid0
@@ -53,7 +53,7 @@ theorem branchNet49256Five {db dt back δ H degR zDen degK degU degY nLow nOne n
       linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
     have q4:29527227392+11212*zDen+87483*degY+118892*nThree+56584*nOne≤20624*(degK-4*db-2*dt)+57556*(degU-db-dt)+25976*(degR-db)+179540*nLow+496*back:=by
       linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have qs:994994242481408+420391956*zDen+2956800172*degY+5519978412*db+3179719600*dt+1058785124*δ+3999999992*nThree+600956924*nOne≤679502960*degK+1966929904*degU+835036668*degR+4000002048*nLow+18277028*back:=by
+    have qs:249390993947322+105097989*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤169875740*degK+491732476*degU+208759167*degR+1000000512*nLow+4569257*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level,cm]
     exact .c11m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
   · rw [max_eq_right cut] at hs41
@@ -67,7 +67,7 @@ theorem branchNet49256Five {db dt back δ H degR zDen degK degU degY nLow nOne n
       linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
     have q4:29527227392-38228*zDen+87483*degY+118892*nThree+56584*nOne≤32984*(degK-4*db-2*dt)+32836*(degU-db-dt)+1256*(degR-db)+179540*nLow+496*back:=by
       linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have qs:994994242481408+2956800172*degY+5519978412*db+3179719600*dt+1058785124*δ+3999999992*nThree+600956924*nOne≤1173247788*zDen+1077912896*degK+1170110032*degU+38216796*degR+4000002048*nLow+18277028*back:=by
+    have qs:249390993947322-293311947*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤269478224*degK+292527508*degU+9554199*degR+1000000512*nLow+4569257*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level,cm]
     exact .c11m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
 

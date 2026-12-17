@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleRowCost48
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthJointNearProof47
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
@@ -12,7 +11,7 @@ open B6401FactorBound (G_val)
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
 open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
 open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate regular_capture_cleared)
+open B6407MixedTotal (regular three interpolate)
 open B6407GateOrdinary (count)
 open B6407HybridP64 (linePow eval_linePow)
 open B6407IntFarkas (CapWitness)
@@ -32,7 +31,7 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 
-def A48:ℕ:=1478821
+def A48:ℕ:=1478741
 
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
   9176*A48+312*(regular f).card+6224*L+2300*(three f).card+10346*(U).card - 1

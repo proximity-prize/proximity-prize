@@ -17,12 +17,12 @@ open Fourth47
 def abTail48 (D:KerD45Data):Prop:=
   1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(((tags47 D).card:ℤ)-D.n3) < 279981000000
+     29000*(((tags47 D).card:ℤ)-D.n3) < 280550000000
 
 def AbInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
   ∃f:Twin s,f.C0.derivative=0 ∧ ¬ CrossObjective6430 D ∧
   2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
-  1000*cost D+1310*(2*D.n0+D.n1)≤302400000+1195*D.n3∧D.gj 1≠0∧abTail48 D
+  1000*cost D+1310*(2*D.n0+D.n1)≤303070000+1195*D.n3∧D.gj 1≠0∧abTail48 D
 
 theorem AbInput47.nonzero {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
     D.gj 1≠0:=by
@@ -41,15 +41,15 @@ theorem AbInput47.high49 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
 private theorem ab_num47 (t n m v d:ℤ)
     (nn:0≤ n) (mn:0≤ m) (vn:0≤ v)
     (h:2097166+11*v≤7*t+8*(n+m))
-    (sh:1000*t+1310*(2*n+m)≤302400000+1195*v)
-    (no: ¬ 279665*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
-    t+n+m≤311310∧n+m≤16790∧v≤7455∧263840≤ d:=by
+    (sh:1000*t+1310*(2*n+m)≤303070000+1195*v)
+    (no: ¬ 280229*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
+    t+n+m≤314102∧n+m≤20790∧v≤9232∧256379≤ d:=by
   push Not at no
   refine ⟨?_,?_,?_,?_⟩ <;> linarith
 
 theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤311310)∧D.n0+D.n1≤16790 ∧
-    D.n3≤7455∧263840≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤314102)∧D.n0+D.n1≤20790 ∧
+    D.n3≤9232∧256379≤(denominator (D.gj 2)).natDegree:=by
   have high:=h.high49
   obtain ⟨_,_,bad,_,sh,_⟩:=h
   have nrow: ¬FourthRow47 D:=by
@@ -68,9 +68,26 @@ theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   exact ⟨b.1,by omega,by omega,by omega⟩
 
 theorem AbInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤311310)∧D.n0+D.n1≤16790 ∧
-    D.n3≤7455∧263840≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤314102)∧D.n0+D.n1≤20790 ∧
+    D.n3≤9232∧256379≤(denominator (D.gj 2)).natDegree:=by
   have:=h.narrow
+  omega
+
+theorem AbInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
+    5*(cost D+(D.n0+D.n1))≤1048577+2*(denominator (D.gj 2)).natDegree:=by
+  have high:=h.high49
+  obtain ⟨_,_,bad,_,sh,_⟩:=h
+  have nrow: ¬FourthRow47 D:=by
+    intro paid
+    apply bad
+    unfold CrossObjective6430
+    right;right;right;right;right;right;right;right;right;right
+    unfold FourthRow47 at paid
+    omega
+  have lo:=D.hWF_lo
+  unfold cost at high sh ⊢
+  norm_num [wY] at high sh lo ⊢
+  unfold FourthRow47 at nrow
   omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BetaTall52
 import ProximityPrize.SubmissionBinaryLower.GroupOfShallow45
 import ProximityPrize.SubmissionBinaryLower.GroupOfLarge0X42Profiles6430
 import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
@@ -44,8 +45,8 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
     (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
-    (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤310224000+1051*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤477960)
+    (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤311160000+1051*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -57,7 +58,7 @@ theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   have ev:=window_charge6430 window
   have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
   have counts:=same_counts d cap
-  have width:d.D.W_F+1 - 5*wY+2*(d.D.n0+d.D.n1) < 475601:=by
+  have width:d.D.W_F+1 - 5*wY+2*(d.D.n0+d.D.n1) < 477961:=by
     rw [d.weight,counts.1,counts.2.1]
     norm_num [wY]
     omega
@@ -82,8 +83,8 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
     (gate:DerivativeGate f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
-    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303730000+1142*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤477960)
+    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤304470000+1142*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -221,7 +222,7 @@ set_option maxRecDepth 5700
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-open BetaDirect6430.UnifiedPayer42
+open BetaDirect6430.TallPayer52
 
 open BetaKernel.NativeTypes in
 private theorem square_double (D:KerD45Data):
@@ -256,10 +257,10 @@ private theorem square_double (D:KerD45Data):
 
 private theorem square_pass (q:ℕ) (hq:q=1∨q=2)
     {t n₀ n₁ n₃ E f tau:ℤ}
-    (ht0:0≤ t) (hthi:t≤373126)
+    (ht0:0≤ t) (hthi:t≤375126)
     (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-    (h01:t+2*(n₀+n₁)≤475600) (hEn3:E+3*n₃≤194528) (mid:1000*t+1360*(n₀+n₁)≤310224000+1051*n₃) (htau_le:tau≤ t)
-    (double:2*E≤t+tau) (hf:0≤ f) (hineq:522654000000 < 1994821*t+3732936*n₀+1860694*n₁-1897452*n₃-373769*tau):
+    (h01:t+2*(n₀+n₁)≤477960) (hEn3:E+3*n₃≤198164) (mid:1000*t+1360*(n₀+n₁)≤311160000+1051*n₃) (htau_le:tau≤ t)
+    (double:2*E≤t+tau) (hf:0≤ f) (hineq:519252000000 < 1982625*t+3537450*n₀+1750740*n₁-1855840*n₃-421015*tau):
     AffinePass q t n₀ n₁ n₃ E f tau:=by
   by_contra hfail
   rw [affine_failure q hq] at hfail
@@ -277,8 +278,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
-    (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤310224000+1051*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤477960)
+    (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤311160000+1051*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)

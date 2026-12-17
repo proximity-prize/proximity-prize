@@ -63,7 +63,7 @@ theorem native_terminal_window_move47
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -533,7 +533,7 @@ theorem native_terminal_window_move47
     have d := (A.second_G_degree B bn width).2
     rw [gPow,natDegree_pow] at d
     exact d
-  have caps44 := B6444Jet.caps46 A B j J e Jn en gPow dPow num43 sites
+  have caps44 := B6444Jet.caps52 A B j J e Jn en gPow dPow num43 sites
   have min43 : 4*(B.den.natDegree:ℤ)+2*H≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ) := by
     unfold H
     rw [add_comm]

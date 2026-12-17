@@ -1,3 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.Frame52Fourth
+import ProximityPrize.SubmissionBinaryLower.Frame52Eighth
+import ProximityPrize.SubmissionBinaryLower.Frame52Even
+import ProximityPrize.SubmissionBinaryLower.Frame52Root
 import ProximityPrize.SubmissionBinaryLower.Local50F
 import ProximityPrize.SubmissionBinaryLower.BlockLocal50P
 import ProximityPrize.SubmissionBinaryLower.BlockLocal50P
@@ -341,9 +345,10 @@ theorem frame514 {o a m k l R T d pole₀ π₀ i e b v : ℤ}
 
 def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho H : ℤ) : ℤ :=
   match t with
-  | .even => if flag then 9*k-l-2*pole₀+3*a+3*d-2*o-z+33*i-5*b+zd+8*v else 9*k-4*pole₀+4*a-2*z+32*i-4*b+8*v+4*Ex
-  | .fourth => if flag then 9*k-l-10*pole₀+2*a+4*d-o-3*z+31*i+3*H else 17*k-l-20*pole₀+5*a+10*d-3*o-3*z+56*i-8*b+zd+2*rho+4*H
-  | .root41 => if flag then 10*k-2*l-10*pole₀+3*a+6*d-2*o-z+34*i-2*b+4*zd+2*v+H else 2*k-3*pole₀+a+2*d-z+8*i-b+2*zd+v
+  | .even => if flag then 9*k-l-2*pole₀+3*a+3*d-2*o-z+33*i-5*b+zd+8*v else 6*k-pole₀+2*a+23*i-5*b+7*v+Ex
+  | .eighth52 => if flag then 9*k-l-10*pole₀+2*a+4*d-o-3*z+31*i+3*H else 17*k-l-20*pole₀+5*a+10*d-3*o-3*z+56*i-8*b+zd+2*rho+4*H
+  | .fourth => if flag then 9*k-l-10*pole₀+2*a+4*d-o-3*z+31*i+3*H else 10*k-2*l-7*pole₀+3*a+5*d-3*o-2*z+33*i-4*b+2*zd+v+rho+2*H
+  | .root41 => if flag then 10*k-2*l-10*pole₀+3*a+6*d-2*o-z+34*i-2*b+4*zd+2*v+H else 10*k-7*l-pole₀+4*a+9*d-7*o-2*z+39*i-6*b+10*zd+5*v
   | .tilt41 => if flag then 3*k-l-2*pole₀+a+4*d-2*o+9*i+zd else 3*k-l-2*pole₀+a+6*d-3*o+z+10*i-2*b+2*zd
   | .product => if flag then 12*k-l-6*pole₀+4*a-o-z+40*i-3*b+4*v else 6*k+3*a-z+20*i-2*b+4*v
   | .quotient => if flag then k-2*pole₀+a+2*d-z+6*i-2*b+4*zd+2*v else 7*k-4*l-2*pole₀+2*a+4*d-3*o+25*i-3*b+4*zd+2*v
@@ -351,6 +356,7 @@ def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho H : ℤ
 def bonus43 (flag : Bool) (t : Route) (k l pole₀ a d z i b zd v H rho T : ℤ) : ℤ :=
   match t with
   | .fourth => if flag then 9*k-12*pole₀+2*a+4*d-2*z+30*i+2*H else 17*k-22*pole₀+5*a+6*d-5*z+58*i-8*b+zd+2*rho+5*H
+  | .eighth52 => if flag then 7*k-2*l-5*pole₀+2*a-2*z+24*i-8*b+rho else 17*k-22*pole₀+5*a+6*d-5*z+58*i-8*b+zd+2*rho+5*H
   | .root41 => if flag then 3*k-l-3*pole₀+2*a+2*d-3*z+13*i-b+6*zd+3*v else 11*k-16*pole₀+4*a+8*d-2*z+40*i-4*b+8*zd+4*v
   | .product => if flag then 6*k+4*a+2*d-4*z+22*i-2*b+4*v else 9*k-4*pole₀+3*a+d-z+30*i-2*b+4*v
   | .tilt41 => if flag then 4*k-2*l+a-z+14*i+zd+2*v else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
@@ -359,6 +365,7 @@ def bonus43 (flag : Bool) (t : Route) (k l pole₀ a d z i b zd v H rho T : ℤ)
 section
 variable {o g a h y m k Q l R T θ g₂ j d pole₀ π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ g₂ j d pole₀ π₀ zd i e
+set_option maxHeartbeats 4500000 in
 private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     (g0 : 0 ≤ g) (gg : g=g₂) (yy : y=j)
     (at_node : e=1 → y=(if 0 < g then 1 else 0) ∧ j=(if 0 < g₂ then 1 else 0))
@@ -395,19 +402,204 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
       have prior := rowEven p bs g0 gg yy at_node rel par z0 boost tiny even
       have debt := noDebt40 p g0 gg yy (fun e => (at_node e).1) prior even sharp
       cases flag
-      · exact row46E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
+      · have ha := p.leading
+        have hh := p.middle
+        have hm := p.plane
+        have hf := p.factor
+        have ho := p.second_factor
+        have hw := p.wronskian
+        have hu := p.plane_upper
+        have kd := p.determinant
+        have hy := p.source
+        have hz := p.denominator
+        have pl := p.polar_lower
+        have ft := p.fourth
+        have hp := p.quartic
+        have bo := p.leading_odd
+        have hq := p.second_wronskian
+        have pc := p.second_companion
+        have hi := p.site
+        have parity := p.parity37
+        let vn : ℤ := T+U-U%2
+        have de : vn = T+U-U%2 := rfl
+        have vb : vn ≤ v := u
+        suffices cur : 0 ≤ 6*k-pole₀+2*a+23*i-5*b+7*vn+Ex by
+          change 0 ≤ 6*k-pole₀+2*a+23*i-5*b+7*v+Ex
+          clear * - cur vb; omega
+        apply frame523 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H) (Ex:=Ex)
+        · clear * - ho yy; omega
+        · clear * - hi; omega
+        · clear * - bs; omega
+        · clear * - hi; omega
+        · clear * - hn; omega
+        · clear * - hex; omega
+        · clear * - ha; omega
+        · clear * - ha; omega
+        · clear * - hm; omega
+        · clear * - hu hw; omega
+        · clear * - kd; omega
+        · clear * - hf hh; omega
+        · clear * - hz; omega
+        · clear * - tp; omega
+        · clear * - ft; omega
+        · clear * - ro; omega
+        · exact row47E2 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2 ≤ vn from le_rfl)
+        · clear * - de eq; omega
+        · clear * - hp hm hh; omega
+        · clear * - pl hw; omega
+        · clear * - pole; omega
+        · clear * - bo hw hq gg ho yy; omega
+        · clear * - hy; omega
+        · clear * - ha hh hf ho hy hi yy; omega
+        · have nod := fun (h : e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg : 0 < g <;> simp only [hg, ite_true, ite_false] at nod <;> omega
+        · clear * - even kd hi hm; omega
+        · clear * - even kd hi hm; omega
+        · clear * - pc yy; omega
+        · clear * - site hi ha; omega
+        · clear * - hm parity; omega
+        · clear * - bs hi hm boost48; omega
+        · clear * - hn; omega
+        · clear * - hn; omega
+        · clear * - hn; omega
+        · clear * - de; omega
+        · clear * - ho yy je ju go; omega
+        · clear * - de; omega
+        · clear * - hn; omega
       · exact row50E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even eq u (by clear * - je ju; omega) go
-    | fourth =>
+    | eighth52 =>
       obtain ⟨we0,_,flat,_,go,angle,til⟩ := pt
       have even : (k+2*a)%4=0 := by clear * - we we0; omega
       cases flag
       · exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
       · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+    | fourth =>
+      obtain ⟨we0,_,flat,deep,go,angle,til⟩ := pt
+      have even : (k+2*a)%4=0 := by clear * - we we0; omega
+      cases flag
+      · have ha := p.leading
+        have hh := p.middle
+        have hm := p.plane
+        have ho := p.second_factor
+        have hw := p.wronskian
+        have hu := p.plane_upper
+        have kd := p.determinant
+        have hy := p.source
+        have hz := p.denominator
+        have pl := p.polar_lower
+        have ft := p.fourth
+        have hp := p.quartic
+        have bo := p.leading_odd
+        have hq := p.second_wronskian
+        have pc := p.second_companion
+        have hi := p.site
+        let vn : ℤ := R+T-(R-T)%8
+        have de : vn = R+T-(R-T)%8 := rfl
+        have vb : vn ≤ v := deep
+        suffices cur : 0 ≤ 10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+vn+R+2*H by
+          change 0 ≤ 10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H
+          clear * - cur vb; omega
+        apply frame524 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+        · clear * - ho yy; omega
+        · clear * - hi; omega
+        · clear * - hn; omega
+        · clear * - hy; omega
+        · clear * - hy; omega
+        · clear * - ha; omega
+        · clear * - hn; omega
+        · clear * - ha; omega
+        · clear * - cheap ho yy; omega
+        · clear * - hu hw; omega
+        · clear * - kd; omega
+        · clear * - rel; omega
+        · clear * - hz; omega
+        · clear * - pl hw hu hm; omega
+        · clear * - tp; omega
+        · by_cases pos : 0 < pole₀
+          · have cap := (pc pos).2; clear * - cap ft hz yy hy; omega
+          · clear * - pos hp hi ha hy; omega
+        · clear * - ft; omega
+        · clear * - ro; omega
+        · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+        · exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+        · have c := row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+          linarith only [c]
+        · exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+        · clear * - de flat; omega
+        · clear * - hp hm hh; omega
+        · clear * - pc gg; omega
+        · clear * - bo hw hq gg ho yy; omega
+        · clear * - hi bs; omega
+        · clear * - even kd hm; omega
+        · clear * - hn; omega
+        · clear * - hn; omega
+        · clear * - hn; omega
+        · clear * - til je; omega
+        · clear * - til je go; omega
+        · clear * - de; omega
+        · clear * - de; omega
+      · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
     | root41 =>
       obtain ⟨we0,flat,go,pay⟩ := pt
       have even : (k+2*a)%4=0 := by clear * - we we0; omega
       cases flag
-      · exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go pay
+      · have ha := p.leading
+        have hh := p.middle
+        have hm := p.plane
+        have hf := p.factor
+        have ho := p.second_factor
+        have hw := p.wronskian
+        have hu := p.plane_upper
+        have kd := p.determinant
+        have hy := p.source
+        have hz := p.denominator
+        have po := p.polar
+        have pl := p.polar_lower
+        have ft := p.fourth
+        have hp := p.quartic
+        have bo := p.leading_odd
+        have hq := p.second_wronskian
+        have pc := p.second_companion
+        have hi := p.site
+        let vn : ℤ := g-zd-(g-zd)%4
+        have de : vn = g-zd-(g-zd)%4 := rfl
+        have vb : vn ≤ v := pay
+        suffices cur : 0 ≤ 10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*vn by
+          change 0 ≤ 10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*v
+          clear * - cur vb; omega
+        apply frame521 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+        · clear * - ho yy; omega
+        · clear * - hi; omega
+        · clear * - bs; omega
+        · clear * - hi; omega
+        · clear * - hn; omega
+        · clear * - hc; omega
+        · clear * - g0; omega
+        · clear * - hf hh; omega
+        · clear * - rel; omega
+        · clear * - pl hw hu hm; omega
+        · clear * - tp; omega
+        · clear * - ft; omega
+        · exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+        · exact row47R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+        · exact row46RB (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+        · exact row49R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+        · clear * - hp hm hh; omega
+        · clear * - pc gg; omega
+        · clear * - bo hw hq gg ho yy; omega
+        · clear * - hn; omega
+        · clear * - hy; omega
+        · clear * - ha; omega
+        · clear * - ha hh hf ho hy hi yy; omega
+        · clear * - hz; omega
+        · clear * - even kd hi hm; omega
+        · clear * - po hw; omega
+        · clear * - kd; omega
+        · clear * - bs hi hm boost48; omega
+        · clear * - de go; omega
+        · clear * - flat de; omega
+        · clear * - de; omega
+        · clear * - even; omega
+        · clear * - hn; omega
       · exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
     | tilt41 =>
       obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩ := pt
@@ -484,6 +676,101 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     · have c := row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
       change 0 ≤ 9*k-12*pole₀+2*a+4*d-2*(a%2)+30*i+2*H
       linarith only [c]
+  | eighth52 =>
+    obtain ⟨we0,_,flat,deep,go,angle,til⟩ := pt
+    have even : (k+2*a)%4=0 := by clear * - we we0; omega
+    cases flag
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hw := p.wronskian
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have hy := p.source
+      have hz := p.denominator
+      have pl := p.polar_lower
+      have ft := p.fourth
+      have hp := p.quartic
+      have bo := p.leading_odd
+      have hq := p.second_wronskian
+      have pc := p.second_companion
+      have hi := p.site
+      apply frame510 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - hn; omega
+      · clear * - hy; omega
+      · clear * - hn; omega
+      · clear * - ha; omega
+      · clear * - hm; omega
+      · clear * - hu hw; omega
+      · clear * - kd; omega
+      · clear * - hi hy ha hf ho hh yy; omega
+      · clear * - hz; omega
+      · by_cases pos : 0 < pole₀
+        · have cap := (pc pos).2; clear * - cap ft hz yy hy; omega
+        · clear * - pos hp hi ha hy; omega
+      · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · clear * - hp hm hh; omega
+      · clear * - pl hw; omega
+      · clear * - pole; omega
+      · clear * - bo hw hq gg ho yy; omega
+      · clear * - hi bs; omega
+      · clear * - even kd hi hm; omega
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hw := p.wronskian
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have hy := p.source
+      have hz := p.denominator
+      have po := p.polar
+      have pl := p.polar_lower
+      have ft := p.fourth
+      have hp := p.quartic
+      have bo := p.leading_odd
+      have hq := p.second_wronskian
+      have pc := p.second_companion
+      have hi := p.site
+      change 0 ≤ 7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R
+      apply frame528 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - hc; omega
+      · clear * - hy; omega
+      · clear * - hn; omega
+      · clear * - ha; omega
+      · clear * - cheap ho yy; omega
+      · clear * - hf hh; omega
+      · clear * - rel; omega
+      · clear * - hz; omega
+      · clear * - pl hw hu hm; omega
+      · clear * - tp; omega
+      · clear * - ft; omega
+      · clear * - ro; omega
+      · exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc (by clear * - angle we; omega)
+      · exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · clear * - hp hm hh; omega
+      · clear * - pc gg; omega
+      · clear * - bs hi boost48 kd hm; omega
+      · clear * - pole; omega
+      · clear * - bo hw hq gg ho yy; omega
+      · clear * - hi bs; omega
+      · clear * - even kd hm; omega
+      · have nod := fun (h : e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg : 0 < g <;> simp only [hg, ite_true, ite_false] at nod <;> omega
+      · clear * - even kd hi hm; omega
+      · clear * - po hw; omega
+      · clear * - par; omega
+      · clear * - hn; omega
+      · clear * - til je; omega
+      · clear * - deep; omega
   | root41 =>
     obtain ⟨we0,flat,go,pay⟩ := pt
     have even : (k+2*a)%4=0 := by clear * - we we0; omega
@@ -727,7 +1014,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<477961)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :

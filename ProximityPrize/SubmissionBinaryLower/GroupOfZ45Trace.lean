@@ -384,6 +384,9 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (ex : ℕ) (excap : (∑ x∈s,a.rootMultiplicity x)+ex≤ a.natDegree)
     (exc triples : Finset F) (eCount : exc.card=ex)
     (excBound : ∀ x∈exc, 0 < a.rootMultiplicity x ∧ 0 < H.rootMultiplicity x)
+    (excGrad: ∀ x∈exc,∃ w:ℕ, 2*a.rootMultiplicity x+10+J.rootMultiplicity x=5*w ∧
+       w%4=(2*a.rootMultiplicity x+2)%4)
+    (excUnit: ∀ x∈exc, H.rootMultiplicity x=1 → D₀.eval x≠0)
     (tripleBound : ∀ x∈triples, 16 ≤ H.rootMultiplicity x)
     (dep : D₀.natDegree ≤ b)
     (cap : ∀ i, (hasseD i J D₀).natDegree ≤ D₀.natDegree+b)
@@ -392,11 +395,12 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) (J.rootMultiplicity x))
     (unit : ∀ x, H.rootMultiplicity x = 0 → 0 < J.rootMultiplicity x → D₀.eval x ≠ 0) :
-    4 * J.natDegree + 12 * ex + 450 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
+    4 * J.natDegree + 16 * ex + 512 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
     32 * s.card ≤ 2*b ∨
     (128 * s.card ≤ J.natDegree ∧ ∀ i, i < 7 → hasseD (2^i) J D₀=0) ∨
-    (272 * s.card + 16 * ex ≤ 16 * a.natDegree + 6*b ∧
-       2*J.natDegree+144*s.card ≤16*a.natDegree+128*H.natDegree+5*(D₀.natDegree+b)) := by
+    (272 * s.card + 80 * ex ≤ 16 * a.natDegree + 6*b + 32*(∑ x∈exc,H.rootMultiplicity x) ∧
+       2*J.natDegree+144*s.card ≤16*a.natDegree+128*H.natDegree+5*(D₀.natDegree+b) ∧
+       ∀ i,i<6→hasseD (2^i) J D₀=0) := by
   by_cases some : ∃ k : ℕ, k < 5 ∧ hasseD (2^k) J D₀ ≠ 0
   · left
     let k := Nat.find some
@@ -407,8 +411,8 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
       exact Nat.find_min some hi ⟨by omega,hn⟩
     let roots := J.roots.toFinset ∪ exc ∪ triples
     have pt (x : F) (_ : x ∈ roots) :
-        4 * J.rootMultiplicity x + (if x ∈ exc then 12 else 0) +
-          (if x ∈ triples then 450 else 0) ≤
+        4 * J.rootMultiplicity x + (if x ∈ exc then 16 else 0) +
+          (if x ∈ triples then 512 else 0) ≤
           12 * a.rootMultiplicity x + (if x ∈ s then 52 else 0) +
           64 * H.rootMultiplicity x + 5 * (hasseD (2^k) J D₀).rootMultiplicity x := by
       have loss := order43_R x J D₀ _ nr
@@ -419,17 +423,21 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
       rw [ite_eq_right ht,add_zero]
       by_cases he : x ∈ exc
       · have hb := excBound x he
+        obtain ⟨w,hw,hm⟩:=excGrad x he
         rw [ite_eq_left he]
+        by_cases a1:a.rootMultiplicity x=1
+        · have lo:J.rootMultiplicity x≤8∨28≤J.rootMultiplicity x:=by omega
+          omega
         omega
       rw [ite_eq_right he,add_zero]
       exact z43_loc x J D₀ k (a.rootMultiplicity x) (H.rootMultiplicity x) (x ∈ s) jn hk lt nr
         (fun hx => (good x hx).1) (other x) (unit x)
     have h := Finset.sum_le_sum pt
     simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at h
-    have exsum : (∑ x ∈ roots, if x ∈ exc then (12:ℕ) else 0) = ex*12 := by
+    have exsum : (∑ x ∈ roots, if x ∈ exc then (16:ℕ) else 0) = ex*16 := by
       have eq : roots.filter (fun x => x ∈ exc)=exc := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul,eCount]
-    have trsum : (∑ x ∈ roots, if x ∈ triples then (450:ℕ) else 0) = triples.card*450 := by
+    have trsum : (∑ x ∈ roots, if x ∈ triples then (512:ℕ) else 0) = triples.card*512 := by
       have eq : roots.filter (fun x => x ∈ triples)=triples := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul]
     have hcard : (∑ x ∈ roots, if x ∈ s then (52:ℕ) else 0) ≤ s.card * 52 := by
@@ -469,7 +477,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
         refine ⟨?_,lo7⟩
         simpa only [Finset.sum_const,smul_eq_mul,mul_comm] using h
       · right
-        refine ⟨?_,test_64 a J D₀ H s b jn lo6 hz64 cap good clean other unit⟩
+        refine ⟨?_,test_64 a J D₀ H s b jn lo6 hz64 cap good clean other unit,lo6⟩
         have pt : ∀ x ∈ s, 272 ≤ 16 * a.rootMultiplicity x +
             3 * (hasseD 64 J D₀).rootMultiplicity x := by
           intro x hx
@@ -479,8 +487,25 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
           omega
         have h := Finset.sum_le_sum pt
         simp only [Finset.sum_add_distrib, Finset.sum_const,smul_eq_mul,← Finset.mul_sum] at h
-        have ha := sum_multiplicities_le_degree a s
-        have hr := (sum_multiplicities_le_degree (hasseD 64 J D₀) s).trans (cap 64)
+        have pe (x:F) (hx:x∈exc):80≤16*a.rootMultiplicity x+
+            3*(hasseD 64 J D₀).rootMultiplicity x+32*H.rootMultiplicity x:=by
+          obtain ⟨pa,ph⟩:=excBound x hx
+          by_cases one:H.rootMultiplicity x=1
+          · obtain ⟨w,grad,_⟩:=excGrad x hx
+            have div:64 ∣ J.rootMultiplicity x:=order43_div x J D₀ jn (excUnit x hx one) 6 lo6
+            have loss:=order43_R x J D₀ 64 hz64
+            by_cases big:128≤J.rootMultiplicity x
+            · omega
+            have cases:J.rootMultiplicity x=0∨J.rootMultiplicity x=64:=by omega
+            rcases cases with eq|eq <;> omega
+          omega
+        have e:=Finset.sum_le_sum pe
+        simp only [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,← Finset.mul_sum,eCount] at e
+        have dis:Disjoint s exc:=Finset.disjoint_left.mpr fun x hx hy=>
+          (Nat.ne_of_gt (excBound x hy).2) (clean x hx)
+        have ha:=sum_multiplicities_le_degree a (s∪exc)
+        have hr:=(sum_multiplicities_le_degree (hasseD 64 J D₀) (s∪exc)).trans (cap 64)
+        rw [Finset.sum_union dis] at ha hr
         omega
     · left
       have pt : ∀ x ∈ s, 32 ≤ (hasseD 32 J D₀).rootMultiplicity x := by

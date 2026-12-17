@@ -30,6 +30,14 @@ variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 
 noncomputable section
 
+theorem LinearJet.Pencil.site_dvd {D:KerD45Data} (_s:KerD45Syzygy D) (A:Finset I)
+    (sub:A⊆nativeHighSites D):loc A∣loc (nativeHighSites D):=by
+  rw [←pow_one (loc A)]
+  apply loc_dvd_pow
+  intro i hi
+  rw [pow_one]
+  exact loc_factor i _ (sub hi)
+
 namespace LinearJet.Pencil.Reduced.Equiv
 open Twin
 variable (u:v.Equiv w)
@@ -49,7 +57,7 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
     (d:Twin σ₀) (h:f.H=loc (nativeHighSites D₀))
     (cop:IsCoprime (p.r u.z) (delta σ*p.r y*v.t))
-    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248):
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000):
     p.r u.z^12*U^3∣d.E*d.C0^2:=by
   let κ:=d.κ
   have mh:=d.mh

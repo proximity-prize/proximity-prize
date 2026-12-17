@@ -18,7 +18,7 @@ local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 
 def FourthRow47 (D:KerD45Data):Prop:=
-  279665*1000000≤1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
+  280229*1000000≤1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
      1110330*(D.n3:ℤ)-75537*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=

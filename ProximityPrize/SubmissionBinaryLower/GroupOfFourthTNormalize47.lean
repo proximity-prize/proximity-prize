@@ -259,7 +259,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
 
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
 
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4506502:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4510082:=by
   apply (natDegree_add_le _ _).trans
   refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
   · apply natDegree_mul_le.trans
@@ -313,10 +313,7 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
     obtain ⟨bn,bd⟩:=ok y gh
     obtain ⟨V,st,k,l⟩:=p.clean hq L _ (mul_ne_zero (mul_ne_zero xn fn) bn)
     rw [natDegree_mul (mul_ne_zero xn fn) bn,natDegree_mul xn fn] at k
-    have:=(natDegree_mul_le (p:=j.h y) (q:=p.r y))
-    have:=gh.hw
-    have:=gh.rg
-    have x51:(p.xh y).natDegree≤183748:=by unfold xh;omega
+    have:=p.xhd gh
     have:=Anchor47.deg w y gh.mem
     exact ⟨V,st,by omega,l⟩
   obtain ⟨z,hzL,V,sv,szv,gv⟩:=Anchor47.swap L (Finset.card_pos.mp (by omega)) 44700000
@@ -437,9 +434,9 @@ namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 open Anchor47
 theorem movdivbig (x:Pin f w g P Az) {y:K} (hy:y∈u.V)
-    (cop:IsCoprime (p.r u.z) (p.xh y)) {U:K[X]} (hu:U∣j.h u.z) (ur:U∣p.r u.z^93248):
+    (cop:IsCoprime (p.r u.z) (p.xh y)) {U:K[X]} (hu:U∣j.h u.z) (ur:U∣p.r u.z^98000):
     p.r u.z^20*U^9∣(x.d u.z u.hz.mem).D.ResY:=by
-  have d:IsCoprime U (p.xh y):=(show IsCoprime (p.r u.z^93248) (p.xh y) from cop.pow_left).of_isCoprime_of_dvd_left ur
+  have d:IsCoprime U (p.xh y):=(show IsCoprime (p.r u.z^98000) (p.xh y) from cop.pow_left).of_isCoprime_of_dvd_left ur
   have ct:IsCoprime (p.r u.z^20*U^9) ((j.h y)^9*(p.r y)^20):=
     ((cop.of_mul_right_left.pow).mul_right cop.of_mul_right_right.pow).mul_left
     ((d.of_mul_right_left.pow).mul_right d.of_mul_right_right.pow)

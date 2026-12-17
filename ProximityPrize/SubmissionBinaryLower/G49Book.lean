@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfG45128Mid
-import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
+import ProximityPrize.SubmissionBinaryLower.JMass52
 import ProximityPrize.SubmissionBinaryLower.G49Book16Big
 import ProximityPrize.SubmissionBinaryLower.G49Book32Mid
 import ProximityPrize.SubmissionBinaryLower.G49Book32Big
@@ -39,7 +39,7 @@ theorem rowMove49_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
     (skip41:t≠.h16→d≠.z→k=.skip→572*524288-32*zDen+300*degY+1164*nThree+0*nOne≤194*degK+600*degU+444*degR+1312*nLow+0*256)
     (range:t.bound H) (hrange:t=.h512→H=512∨1024≤ H)
     (minY:4*zDen+2*H≤ degY)
-    (caps:B6444Jet.Caps46 H zDen degY joint)
+    (caps:B6444Jet.Caps52 H zDen degY joint)
     (zscore:d=.z→0≤411*K+578*degU-145*(524288+zDen-degR)-422*(524288+zDen)-299*degY+169*c+60*Λ+21*xT-1171*nThree+2597*low-1298*nOne)
     (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
       Valid49 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back)
@@ -66,24 +66,34 @@ theorem rowMove49_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
   · exact branchNet4916Big hk hc hl hi hs41 all hx guard minY hh
   · rcases caps.level32_50 hh with ⟨dy,cm⟩|dy
     · exact branchNet4932Mid hk hc hl hi hs41 all hx guard minY hh dy cm
-    · exact branchNet4932Big hk hc hl hi hs41 all hx guard minY hh dy
+    · exact branchNet4932Big hk hc hl hi hs41 all hx guard minY hh dy (caps.level32_52 hh dy)
   · rcases caps.level64_50 hh with ⟨dy,cm⟩|dy
-    · exact branchNet4964Mid hk hc hl hi hs41 all hx guard minY hh dy cm
-    · exact branchNet4964Big hk hc hl hi hs41 all hx guard minY hh dy
+    · exact branchNet4964Mid hk hc hl hi hs41 all hx guard minY hh dy cm ((caps.level64_52 hh).1 dy cm)
+    · exact branchNet4964Big hk hc hl hi hs41 all hx guard minY hh dy ((caps.level64_52 hh).2 dy)
   · rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-    · exact branchNet49128Mid hk hc hl hi hs41 all hx guard minY hh dy cm
-    · exact branchNet49128Big hk hc hl hi hs41 all hx guard minY hh dy
-  · rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
+    · exact branchNet49128Mid hk hc hl hi hs41 all hx guard minY hh dy cm ((caps.level128_52 hh).1 dy)
+    · exact branchNet49128Big hk hc hl hi hs41 all hx guard minY hh dy ((caps.level128_52 hh).2 dy)
+  · obtain ⟨p3,p4,p5,p6⟩:=caps.level256_52 hh
+    rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
     · exact branchNet49256One hk hc hl hi hs41 all hx guard minY hh dy zz cm
     · exact branchNet49256Two hk hc hl hi hs41 all hx guard minY hh dy zz cm
-    · exact branchNet49256Three hk hc hl hi hs41 all hx guard minY hh dy zz cm
-    · exact branchNet49256Four hk hc hl hi hs41 all hx guard minY hh dy cm
-    · exact branchNet49256Five hk hc hl hi hs41 all hx guard minY hh dy zz cm
-    · exact branchNet49256Big hk hc hl hi hs41 all hx guard minY hh dy
+    · exact branchNet49256Three hk hc hl hi hs41 all hx guard minY hh dy zz (p3 dy)
+    · exact branchNet49256Four hk hc hl hi hs41 all hx guard minY hh dy (p4 dy)
+    · exact branchNet49256Five hk hc hl hi hs41 all hx guard minY hh dy zz (p5 dy)
+    · exact branchNet49256Big hk hc hl hi hs41 all hx guard minY hh dy (p6 dy)
   · rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
     · exact branchNet49512One hk hc hl hi hs41 all hx guard minY hh dy zz cm
     · exact branchNet49512Two hk hc hl hi hs41 all hx guard minY hh dy zz cm
     · exact branchNet491024One hk hc hl hi hs41 all hx guard minY hh dy zz cm
-    · exact branchNet49512Big hk hc hl hi hs41 all hx guard minY hg dy
+    · apply branchNet49512Big hk hc hl hi hs41 all hx guard minY hg dy
+      clear * - caps minY hzz hg dy
+      rcases hg with hh|hh
+      · exact (caps.level512_52 hh dy).imp_right (fun x=>⟨hh,x⟩)
+      left
+      by_cases h:H=1024
+      · have:=caps.level1024 h
+        omega
+      have:=caps.pow (by omega)
+      omega
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

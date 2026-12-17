@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.FourthABMove48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
 import ProximityPrize.SubmissionBinaryLower.FourthTJetBase50
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
@@ -685,7 +686,15 @@ theorem tnode_shift (s:KerD45Syzygy D) (y:K[X]) (i j:Fin 3) :
       D.gj j*(Mi D i+(D.gj i).derivative*y)) := by
   rw [mul_add,jet s i j,derivative_mul]; ring
 
-theorem tnode_mixed (f:Twin s) (y:K[X]) :
+theorem tnode_zero52 (s:KerD45Syzygy D):
+    base (D.gj 2) (D.gj 1) (D.gj 0)*s.R^2=(delta s)^2*
+      mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2):=by
+  unfold base mix
+  rw [add_mul,←mul_pow,show ∀a b r:K[X],a*b*r^2=(a*r)*(b*r) from fun a b r=>by ring,
+    jet s 2 0,jet s 2 1,jet s 1 0]
+  ring
+
+theorem tnode_mixed (s:KerD45Syzygy D) (y:K[X]) :
     mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0+(D.gj 0).derivative*y)
         (Mi D 1+(D.gj 1).derivative*y) (Mi D 2+(D.gj 2).derivative*y)=
     mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)+
@@ -698,10 +707,10 @@ theorem tnode_mixed (f:Twin s) (y:K[X]) :
       tnode_shift s y 2 0,tnode_shift s y 2 1,tnode_shift s y 1 0]
     ring
   apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero s))
-  rw [←e,base_wit,mix_wit f,add_pow_char _ _ 2]
+  rw [←e,add_pow_char _ _ 2,mul_add,mul_add,←tnode_zero52 s]
   ring
 
-theorem tnode_mixscaled (f:Twin s) (y g v A B F l m n:K[X])
+theorem tnode_mixscaled (s:KerD45Syzygy D) (y g v A B F l m n:K[X])
     (tn:t≠0) (gn:g≠0) (tv:t=g*v)
     (pa:D.gj 2=t^4*(g*A)) (pb:D.gj 1=t^2*(g*B)) (pc:D.gj 0=g*F)
     (pl:Mi D 0=l) (pm:Mi D 1=t*(g*m)) (pn:Mi D 2=t^3*(g*n)) :
@@ -710,8 +719,15 @@ theorem tnode_mixscaled (f:Twin s) (y g v A B F l m n:K[X])
     mix A B F (v*(l+(g*F).derivative*y)) (m+v*(g*B).derivative*y) (n+v*(g*A).derivative*y)
       =Z₀+(t*y)^2*base A B F :=by
   dsimp only
-  have d:=tnode_mixed f y
-  have w:=mix_wit f
+  have d:=tnode_mixed s y
+  have w:(mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)).derivative=0:=by
+    have e:=congrArg derivative (tnode_zero52 s)
+    have db:(base (D.gj 2) (D.gj 1) (D.gj 0)).derivative=0:=by
+      simp only [base,map_add,derivative_square,derivative_mul (f:=(D.gj 2*D.gj 1).derivative),
+        derivative_twice_zero,mul_zero,zero_mul,add_zero]
+    rw [derivative_mul,derivative_square,db,zero_mul,mul_zero,zero_add,
+      derivative_mul,derivative_square,zero_mul,zero_add] at e
+    exact (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero _ (delta_nonzero s))
   have ea:t^3*(g*n)+(t^4*(g*A)).derivative*y=t^3*(g*(n+v*(g*A).derivative*y)):=by
     rw [derivative_mul,derivative_fourth,zero_mul,zero_add,tv];ring
   have eb:t*(g*m)+(t^2*(g*B)).derivative*y=t*(g*(m+v*(g*B).derivative*y)):=by
@@ -721,7 +737,7 @@ theorem tnode_mixscaled (f:Twin s) (y g v A B F l m n:K[X])
     mix_scale50,show t*l=g*v*l by rw [tv],mix_scale50] at d
   rw [pa,pb,pc,pl,pm,pn,mix_pow,show t*l=g*v*l by rw [tv],mix_scale50] at w
   constructor
-  · have dw:=congrArg derivative w
+  · have dw:=w
     simp only [derivative_mul,derivative_square,show (t^6).derivative=0 by
       rw [show 6=3*2 from rfl,pow_mul,derivative_square],mul_zero,zero_mul,zero_add] at dw
     exact (mul_eq_zero.mp ((mul_eq_zero.mp dw).resolve_left (mul_ne_zero (pow_ne_zero 6 tn)
@@ -799,7 +815,26 @@ theorem tnode_coprime {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
 
 end
 section
-theorem tnode_core (f:Twin s) (h g v A B F l m n H L₀ y:K[X])
+theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
+    (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
+    t∣mix A B F (t*l) m n:=by
+  obtain ⟨U,pu⟩:=pm
+  obtain ⟨V,pv⟩:=pn
+  obtain ⟨Z₀,hz⟩:=pz
+  have pm:H*m=t*U+L*F:=by linear_combination pu-L*F*CharTwo.two_eq_zero (R:=K[X])
+  have pn:H*n=t*V+L*B:=by linear_combination pv-L*B*CharTwo.two_eq_zero (R:=K[X])
+  have num:H^2*mix A B F (t*l) m n=mix A B F (t*(H*l)) (H*m) (H*n):=by unfold mix;ring
+  have cy:IsCoprime t (H^2):=cp.pow_right
+  apply cy.dvd_of_dvd_mul_left
+  rw [num,pm,pn,mix,show A*(t*U+L*F)+B*(t*V+L*B)=
+    t*(A*U+B*V+Z₀*F)+L*B^2 by linear_combination F*hz,
+    show A*(t*(H*l))+F*(t*V+L*B)=t*(A*H*l+F*V)+F*L*B by ring,add_pow_char _ _ 2]
+  refine ⟨t*((A*H*l+F*V)^2+(A*U+B*V+Z₀*F)*(B*H*l+F*U))+
+    L*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
+  linear_combination F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
+
+
+theorem tnode_core (s:KerD45Syzygy D) (h g v A B F l m n H L₀ y:K[X])
     (tn:t≠0) (gn:g≠0) (tv:t=g*v)
     (hd:h.derivative=1) (hm:h∣Ndom) (hg:h∣g)
     (ea:D.gj 2=t^4*(g*A)) (eb:D.gj 1=t^2*(g*B)) (ec:D.gj 0=g*F)
@@ -812,7 +847,8 @@ theorem tnode_core (f:Twin s) (h g v A B F l m n H L₀ y:K[X])
     (pm:v*h∣H*(m+v*(g*B).derivative*y)+L₀*F)
     (pn:v*h∣H*(n+v*(g*A).derivative*y)+L₀*B)
     (pz:v*h∣L₀*A) :
-    (v*h^2)^2*h∣op A f.κ (Ndom*(B*mix A B F (v*l) m n+F*base A B F)) :=by
+    (∀f:Twin s,(v*h^2)^2*h∣op A f.κ (Ndom*(B*mix A B F (v*l) m n+F*base A B F))) ∧
+    (v*h^2)^3∣A*(mix A B F (v*l) m n)^2+B*mix A B F (v*l) m n*base A B F+F*(base A B F)^2:=by
   have vn:v≠0:=right_ne_zero_of_mul (tv ▸ tn : g*v≠0)
   have vt:v∣t:=by rw [tv];exact dvd_mul_left _ _
   have gt:g∣t:=by rw [tv];exact dvd_mul_right _ _
@@ -847,15 +883,27 @@ theorem tnode_core (f:Twin s) (h g v A B F l m n H L₀ y:K[X])
     rwa [one_mul] at e
   have tn':v*h^2≠0:=mul_ne_zero vn (pow_ne_zero 2 (ne_zero_of_dvd_ne_zero gn hg))
   have td:(v*h^2).derivative=0:=by rw [derivative_mul,vd,derivative_square,zero_mul,mul_zero,zero_add]
-  obtain ⟨zd,zm⟩:=tnode_mixscaled f y g v A B F l m n tn gn tv ea eb ec el em en
-  refine tnode_finish tn' td hm (dvd_mul_of_dvd_right (dvd_pow_self _ (by decide:2≠0)) v)
-    f.mh ct ac bc cc ?_ zd
+  obtain ⟨zd,zm⟩:=tnode_mixscaled s y g v A B F l m n tn gn tv ea eb ec el em en
   have db:=tnode_base ct ac bc cc
   obtain ⟨o,eo⟩:=lc
   have dc:=jet_mix50 o ct mc nc zc
   rw [eo,←mul_assoc v] at zm
   rw [zm,mul_add] at dc
-  exact (dvd_add_left (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)).mp dc
+  have dm:(v*h^2)^2∣A*mix A B F (v*l) m n:=
+    (dvd_add_left (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)).mp dc
+  refine ⟨fun f=>tnode_finish tn' td hm (dvd_mul_of_dvd_right (dvd_pow_self _ (by decide:2≠0)) v)
+    f.mh ct ac bc cc dm zd,?_⟩
+  have dw:=mix_unit50 o ct mc nc zc
+  rw [zm] at dw
+  let M:=mix A B F (v*l) m n
+  let Q:=base A B F
+  have d:v*h^2∣M:=(dvd_add_left (dvd_mul_of_dvd_right
+    ((dvd_pow_self _ (by decide:2≠0)).trans db) _)).mp dw
+  rw [pow_succ _ 2,pow_two M,←mul_assoc A]
+  exact dvd_add (dvd_add (mul_dvd_mul dm d)
+    (by rw [mul_comm (B*M)];exact mul_dvd_mul db (dvd_mul_of_dvd_right d _)))
+      (by rw [pow_two Q];exact dvd_mul_of_dvd_right (mul_dvd_mul db
+        ((dvd_pow_self _ (by decide:2≠0)).trans db)) _)
 
 end
 end

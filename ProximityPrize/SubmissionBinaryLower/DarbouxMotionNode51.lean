@@ -35,7 +35,7 @@ open Twin.Cool.Link.Root
 
 theorem nodeWeighted51 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
-    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^93248)
+    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
     (rt:IsCoprime r t) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2):
     12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+10*D.n3+(off s).card+
@@ -99,7 +99,7 @@ theorem nodeWeighted51 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:
 
 theorem nodeLimit51 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:B6407Prefix.ChartNative47 D)
     (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i))))
-    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^93248)
+    {r U:K[X]} (rn:r≠0) (un:U≠0) (ur:U∣r^98000)
     (rt:IsCoprime r t) (cp:IsCoprime r (loc (nativeHighSites D)))
     (d:r^12*U^3∣f.E*f.C0^2) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
     12*(r.natDegree:ℤ)+3*U.natDegree+18*t.natDegree+18*ix+2*HeightSlack47 D ix+10*D.n3+(off s).card+

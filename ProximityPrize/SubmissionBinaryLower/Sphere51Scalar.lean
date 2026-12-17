@@ -20,11 +20,11 @@ attribute [local irreducible] Ndom
 
 theorem scalar_direct51
     (price:∀{D:KerD45Data} {s:KerD45Syzygy D},GTame47 s ∨ AbInput47 s →
-      Graph47.Ledger.quote51 D (2*320) 342 1649999999980000 ∧
-      Graph47.Ledger.rate D 1 0 0 0 0 320 342 0):
+      ∃p:ℤ,Graph47.Ledger.quote51 D (2*400) p 1649999999980000 ∧
+        Graph47.Ledger.rate D 1 1 1 0 400 p 0):
     ScalarLaw51:=by
   intro u g U P Az low same many live
-  have cap:g.WF≤5616000:=by
+  have cap:g.WF≤5618000:=by
     obtain ⟨j,hj⟩:=Finset.card_pos.mp (by omega:0<U.card)
     obtain ⟨d,s,_,t⟩:=live j hj
     have ar:Area d.D:=by
@@ -41,12 +41,12 @@ theorem scalar_direct51
     have:=Finset.card_le_card (show U⊆A from fun z hz=>h z hz)
     omega
   obtain ⟨d,s,ds,side⟩:=live z hz
-  obtain ⟨qt,rate⟩:=price side
+  obtain ⟨p,qt,rate⟩:=price side
   have ct:=N47.chart47 d (c z cz)
   have each (y:K) (hy:y∈U):
       (P y).natDegree≤1048575 ∧
       (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative ∧ d.D.f1.eval (P y)≠0) ∧
-      1479141≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+320:=by
+      1479141≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+400:=by
     obtain ⟨e,_,_⟩:=live y hy
     rw [←e.message]
     have hh:d.D.F=e.D.F:=d.contact.trans ((same z y).trans e.contact.symm)
@@ -67,7 +67,7 @@ theorem scalar_direct51
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,by
           rw [e.D.hagree i hi,e.received,d.received,eval_one,mul_one,mul_zero,mul_zero]⟩
       rw [Finset.sdiff_empty]
-      have ha:1478821≤e.D.Az.card:=e.D.hAz_card
+      have ha:1478741≤e.D.Az.card:=e.D.hAz_card
       have:=Finset.card_le_card sub
       omega
   let T:=U.image P
@@ -85,7 +85,7 @@ theorem scalar_direct51
     exact congrArg r e
   have sur:T⊆V.image P:=fun Q hQ=>Finset.mem_image.mpr ⟨r Q,Finset.mem_image_of_mem _ hQ,he Q hQ⟩
   have bnd:=layer51 ct ds V P inj (fun y h=>(each y (sub h)).1)
-    (fun y h=>(each y (sub h)).2.1) 320 ∅ (by simp) (fun y h=>(each y (sub h)).2.2) _ _ qt rate
+    (fun y h=>(each y (sub h)).2.1) 400 ∅ (by simp) (fun y h=>(each y (sub h)).2.2) _ _ qt rate
   exact ((Finset.card_le_card sur).trans Finset.card_image_le).trans_lt (bnd.trans_lt (by decide))
 
 theorem scalar51:ScalarLaw51:=by
@@ -95,12 +95,6 @@ theorem scalar51:ScalarLaw51:=by
     rcases t with t|t
     · exact Area.g47 t.1 t.2
     exact Area.ab47 t
-  obtain ⟨_,p32,ht⟩:=ar.ok
-  refine ⟨quote342 320 ar.exc (by clear * - ht;omega),?_⟩
-  have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
-  unfold Graph47.Ledger.rate
-  rw [hx]
-  clear * - p32
-  omega
+  exact ar.price52 0 0 (by omega) (by decide)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

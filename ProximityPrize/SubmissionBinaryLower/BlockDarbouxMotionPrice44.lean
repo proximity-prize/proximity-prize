@@ -89,13 +89,12 @@ noncomputable section
 
 /-- Sufficient inequalities for a common coefficient layout in the folded branch. -/
 structure Funds44 (t b z ix:ℕ):Prop where
-  tlo:287600≤t
-  thi:t≤305000
-  blo:b≤1650
-  zlo:z≤900
-  ilo:ix≤900
-  mix:b+z≤1800
-  gain:662159207+19208*b+46453*z+21441*ix+800000≤2337*t
+  tlo:285900≤t
+  thi:t≤308000
+  blo:b≤2030
+  zlo:z≤1000
+  ilo:ix≤1000
+  mix:b+z≤2030
 
 def Offer44 (t b z ix S T c:ℕ):Prop:=
   ∃ (q:Layout) (k jp:ℕ),
@@ -105,11 +104,7 @@ def Offer44 (t b z ix S T c:ℕ):Prop:=
     0< k∧0< jp∧2*q.L+12*q.D<2*S ∧
     2*q.L+12*q.D<2*(k+(S-T))+q.W+3*q.D ∧
     2*q.L+12*q.D<2*(jp+(S-2*T))+2*(q.W+3*q.D) ∧
-    207*k+c<q.count
-
-def foldBill44 (t b:ℕ):=10888410304+1080*t-2400*b
-
-def reserve44 (t b z ix:ℕ):=(2337*t-(662159207+19208*b+46453*z+21441*ix+2))/2
+    190*k+c<q.count
 
 namespace Funds44
 
@@ -123,19 +118,19 @@ private def pp (t b z ix S:ℕ) (j:Fin 4) (k:Fin 2):ℕ:=
   (2*S-2+(13*j.val+5*k.val)*(b+z)-
     (2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix))/2
 
-private theorem fit (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000)
+private theorem fit (f:Funds44 t b z ix) (s:65064604+8*t≤ S+8*241923+120200)
     (j:Fin 4) (k:Fin 2):nn j k*(ws b z ix-2*(b+z))≤ pp t b z ix S j k:=by
-  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz⟩
   fin_cases j <;> fin_cases k <;> norm_num [nn,pp,W,R,ws] <;> ring_nf <;> omega
 
-private theorem pay (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000)
+private theorem pay (f:Funds44 t b z ix) (s:65064604+8*t≤ S+8*241923+120200)
     (j:Fin 4) (k:Fin 2):
     2*pp t b z ix S j k+2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix ≤
     2*(S-1-6*(b+z))+12*(b+z)+(13*j.val+5*k.val)*(b+z):=by
-  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz⟩
   fin_cases j <;> fin_cases k <;> norm_num [pp,W,R,ws] <;> ring_nf <;> omega
 
-private def lay (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):Layout where
+private def lay (f:Funds44 t b z ix) (s:65064604+8*t≤ S+8*241923+120200):Layout where
   D:=b+z
   ws:=ws b z ix
   R:=R t b z ix
@@ -145,12 +140,12 @@ private def lay (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):Layou
   n:=nn
   P:=pp t b z ix S
   wide:=by have:=f.blo;unfold ws;omega
-  room:=by rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩;unfold W;omega
+  room:=by rcases f with ⟨ta,tb,bb,zz,ii,bz⟩;unfold W;omega
   den:=by intro j k;fin_cases j <;> fin_cases k <;> decide
   fit:=fit f s
   pay:=pay f s
 
-private theorem dim (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):
+private theorem dim (f:Funds44 t b z ix) (s:65064604+8*t≤ S+8*241923+120200):
     (lay f s).ceiling=124∧(lay f s).i=82∧(lay f s).l=96∧(lay f s).col 1≤110:=by
   exact ⟨rfl,rfl,rfl,by change 110 ≤ (110:ℕ);exact le_rfl⟩
 
@@ -171,7 +166,7 @@ private theorem cents (N U S V C:ℕ):
   have z:=(show ∀ x y:ℕ,x≤ x-y+y from by omega) ((N+1)*((2*S-2+V-C)/2+1)) (((N+1)*N/2)*U)
   linarith only [y,z]
 
-private theorem cells (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):
+private theorem cells (f:Funds44 t b z ix) (s:65064604+8*t≤ S+8*241923+120200):
     816*S≤2*(lay f s).count+fee t b z ix:=by
   have each (j:Fin 4) (k:Fin 2):2*(nn j k+1)*S+(nn j k+1)*((13*j.val+5*k.val)*(b+z))
       ≤2*cell (lay f s) j k+(nn j k+1)*(1+(2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix))
@@ -193,16 +188,16 @@ private theorem cells (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000)
   linarith only [bu,a00,a01,a10,a11,a20,a21,a30,a31]
 
 private def amt (t b z ix T:ℕ):=2*T-(W t b z ix+3*(b+z))
-private theorem positive (f:Funds44 t b z ix) (tr:7394105+2*t≤ T+484326+120000):
+private theorem positive (f:Funds44 t b z ix) (tr:7393705+2*t≤ T+483846+120200):
     2≤ amt t b z ix T:=by
-  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz⟩
   unfold amt W
   omega
 
 private theorem offer {c:ℕ} (f:Funds44 t b z ix)
-    (s:65068124+8*t≤ S+8*242163+120000)
-    (tr:7394105+2*t≤ T+484326+120000)
-    (room:2*c+207*amt t b z ix T+fee t b z ix<816*S):Offer44 t b z ix S T c:=by
+    (s:65064604+8*t≤ S+8*241923+120200)
+    (tr:7393705+2*t≤ T+483846+120200)
+    (room:2*c+190*amt t b z ix T+fee t b z ix<816*S):Offer44 t b z ix S T c:=by
   obtain ⟨ht,hi,hl,hc⟩:=dim f s
   have hk:=positive f tr
   refine ⟨lay f s,amt t b z ix T/2,amt t b z ix T,rfl,rfl,rfl,?_,rfl,ht,hi,hl,hc,
@@ -228,19 +223,26 @@ private theorem offer {c:ℕ} (f:Funds44 t b z ix)
   · have:=cells f s
     omega
 
-theorem offers (f:Funds44 t b z ix) (e:E+3*1478821=4*1048575+t)
-    {Debt:ℕ} (s:S+Debt=44*1478821+8*E) (sd:Debt≤30000) (tr:5*1478821+2*E+Debt+34*z≤ T+100000)
-    (cost:145*c₀+263*c₁+408*408*Debt≤408*(foldBill44 t b+reserve44 t b z ix)):
-    Offer44 t b z ix S T c₀∨Offer44 t b z ix (S+T-(5*1478821+2*E)) T c₁:=by
-  have ht:7394105+2*t≤ T+484326+120000:=by omega
-  by_cases a:2*c₀+207*amt t b z ix T+fee t b z ix<816*S
+def scheme52 (t b z ix S T E c₀ c₁:ℕ):Prop:=
+  2*(145*c₀+263*c₁)+408*(fee t b z ix+526*(5*1478741+2*E)) <
+     408*(816*S+146*T+190*(W t b z ix+3*(b+z)))
+
+theorem scheme52_intro {t b z ix S T E c₀ c₁:ℕ}
+    (cost:2*(145*c₀+263*c₁)+408*(30349954124+24836*b+53780*z+1824*t+21648*ix+526*(5*1478741+2*E)) <
+     408*(816*S+146*T+190*(13631473+b+14*z+ix+3*t+3*(b+z)))):
+    scheme52 t b z ix S T E c₀ c₁:=cost
+
+theorem offers (f:Funds44 t b z ix) (e:E+3*1478741=4*1048575+t)
+    {Debt:ℕ} (s:44*1478741+8*E≤ S+Debt) (sd:Debt≤37000) (tr:5*1478741+2*E+Debt≤ T+120200)
+    (cost:scheme52 t b z ix S T E c₀ c₁):
+    Offer44 t b z ix S T c₀∨Offer44 t b z ix (S+T-(5*1478741+2*E)) T c₁:=by
+  have ht:7393705+2*t≤ T+483846+120200:=by omega
+  by_cases a:2*c₀+190*amt t b z ix T+fee t b z ix<816*S
   · exact Or.inl (offer f (by omega) ht a)
   refine Or.inr (offer f (by omega) ht ?_)
   have:=positive f ht
-  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
-  unfold foldBill44 reserve44 at cost
-  unfold amt W at this
-  unfold fee amt W at a ⊢
+  unfold scheme52 at cost
+  unfold amt at this a ⊢
   omega
 
 end Funds44

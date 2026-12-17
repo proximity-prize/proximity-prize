@@ -9,7 +9,7 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Move48.Small {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back):
-    db+dt≤2000:=by
+    100*db+117*dt≤234000:=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

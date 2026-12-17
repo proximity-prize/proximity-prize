@@ -159,7 +159,7 @@ def Member (D:KerD45Data) (P:L[X]) : Prop :=
   P.natDegree≤1048575 ∧ (h D).eval P≠0 ∧ (f D).eval P=(h D).eval P*P.derivative
 
 structure Cell (D:KerD45Data) (i:I) (d:Deck L) (c:ℕ) : Prop where
-  spend : d.cost+3104700318*zero D i+1214000000*one D i ≤
+  spend : d.cost+3104700318*zero D i+1330000000*one D i ≤
     9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+
       200000*c
   mark : i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531
@@ -174,17 +174,15 @@ section
 noncomputable abbrev err (D:KerD45Data) := ∑i,exceptional D i
 
 def Prices51 (D:KerD45Data):Prop:=
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-    1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+1220020000*(D.n0:ℤ)≤3600000000000 ∧
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-    1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+700000000*(D.n0:ℤ)≤3420000000000 ∧
-  2*(H D+4*(D.n0+D.n1))+D.n0≤ min 9084000 (8993400+6*(D.n0+D.n1+D.n3))
+  ((∃s:KerD45Syzygy D,B6407NativePlace.GInput47 s) ∨
+    2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1)) ∧
+  1000*(H D+4*(D.n0+D.n1))+500*D.n0≤4497370000+2690*(D.n0+D.n1+D.n3)
 
 structure Area (D:KerD45Data) : Prop where
-  low : D.n0+D.n1≤16790
-  high : D.n3≤8300
-  exc : D.n0+D.n1+D.n3≤18000
-  cap : H D≤4510000
+  low : D.n0+D.n1≤20790
+  high : D.n3≤10640
+  exc : D.n0+D.n1+D.n3≤20790
+  cap : H D≤4510100
   ok : Prices51 D
   dense : H D+6*(D.n0+D.n1)≤4717000
 
@@ -221,13 +219,13 @@ theorem sumsR (D:KerD45Data) :
       split_ifs <;> omega
     _ = _ := by simp [BinaryIRSProfile.card_index]
 
-theorem reg_card (ar:Area D) : 2079152 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
+theorem reg_card (ar:Area D) : 2076362 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
   have := sumsR D
   obtain ⟨l,h,e,_⟩:=ar
   omega
 
 theorem cell_cost47 (d:I→ Deck L) (c:I→ℕ) (u:∀i,Cell D i (d i) (c i)) :
-    (∑i,(d i).cost)+3104700318*D.n0+1214000000*D.n1 ≤
+    (∑i,(d i).cost)+3104700318*D.n0+1330000000*D.n1 ≤
     9425^2*(∑i,rootMultiplicity (x i) (resultant47 D))+3997485086*2097152+3426426789*D.n3+
       200000*∑i,c i := by
   have h := Finset.sum_le_sum (s:=Finset.univ) (fun i _=>(u i).spend)

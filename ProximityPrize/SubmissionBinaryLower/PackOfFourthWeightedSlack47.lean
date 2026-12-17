@@ -84,7 +84,7 @@ theorem covered (v:L) (e:¬openAt r t v) :
     obtain ⟨ro,uo⟩:=a.rzero v hr
     rw [ro,uo]
     constructor
-    · have h:=ord_dvd v D.ResY_ne_zero a.trs
+    · have h:=ord_dvd v D.ResY_ne_zero a.trs.1
       rw [ord_add v (mul_ne_zero (pow_ne_zero _ a.tn) (pow_ne_zero _ a.gn)),
           ord_pow v a.tn,ord_pow v a.gn] at h
       omega
@@ -154,9 +154,47 @@ theorem covered_fee49 (v:L)
   unfold ord ι at *
   apply Jet49.guard_due51 (by omega) (by omega) e
 
+omit a in
+private theorem guardPilot52 {v:L} {b c:L[X]} {R due toll debit fee:ℕ}
+    (d:debit+7≤toll) (f:fee+34≤due+debit) (e:fee+6≤R):
+    Jet49.guarded51 v b c R due toll-debit+5*fee+7≤5*R:=by
+  by_cases h:R<due
+  · rw [Jet49.guarded51,(Jet49.cash_cap51).2 h]
+    omega
+  unfold Jet49.guarded51
+  omega
+
+theorem pilot_fee52 (i:I) (hk:D.k i=1) (ht:t.eval (BinaryIRSProfile.domain i)=0)
+    (rn:zmap (x i) r≠0):
+    gain49 D r t u (x i)+9425^2*fee r t u g (x i)+17766125*7≤
+      9425^2*rootMultiplicity (x i) (resultant47 D):=by
+  let h:=X-C (BinaryIRSProfile.domain i)
+  have hn:h≠0:=X_sub_C_ne_zero _
+  have hd:0<ord (x i) h:=by
+    change 0<rootMultiplicity (ι (BinaryIRSProfile.domain i)) (h.map ι)
+    rw [←eq_rootMultiplicity_map ι.injective]
+    exact (rootMultiplicity_pos hn).mpr (by simp [h,IsRoot])
+  have t0:=ord_dvd (x i) a.tn (show h∣t from dvd_iff_isRoot.mpr ht)
+  have tg:=ord_dvd (x i) a.tn a.gt
+  obtain ⟨ro,uo⟩:=a.rzero (x i) rn
+  have e:=ord_dvd (x i) D.ResY_ne_zero (a.trs.2 i hk ht)
+  have n:=mul_ne_zero (pow_ne_zero 19 a.tn) (pow_ne_zero 6 a.gn)
+  rw [ord_add _ (mul_ne_zero n (pow_ne_zero 6 hn)),ord_add _ n,
+    ord_pow _ a.tn,ord_pow _ a.gn,ord_pow _ hn] at e
+  have pole:=ord_add (x i) (mul_ne_zero (pow_ne_zero 2 a.tn) a.un)
+  rw [ord_pow _ a.tn] at pole
+  unfold gain49
+  rw [show (9425:ℕ)^2=17766125*5 by decide,mul_assoc,mul_assoc,←Nat.mul_add,←Nat.mul_add]
+  apply Nat.mul_le_mul_left
+  unfold refund49
+  rw [re49]
+  unfold fee
+  unfold ord ι at *
+  apply guardPilot52 <;> omega
+
 theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i ≤
+    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1330000000*one D i+2783000000*pilot D t i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧
@@ -180,6 +218,9 @@ theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     refine ⟨Slot47.blank,0,?_,?_,?_,?_⟩
     · have h:=a.covered_fee49 _ fee0
       rw [Slot47.blank_cost,th]
+      have hs:D.k i=1→gain49 D r t u (x i)+9425^2*fee r t u g (x i)+17766125*7≤
+          9425^2*rootMultiplicity (x i) (resultant47 D):=
+        fun hk=>a.pilot_fee52 i hk (not_not.mp tn) rn
       unfold zero one pilot flag
       have:=not_not.mp tn
       split_ifs <;> omega
@@ -222,7 +263,7 @@ theorem saved50 (C:Finset I) : (∑i,flag (i∈C))=C.card:=by
   simp only [flag_sum,Finset.filter_mem_eq_inter,Finset.univ_inter]
 theorem grid50 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j∈C,D.k j=0) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
+    d.d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1330000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(kept50 D P S t j C i:ℤ)) ∧

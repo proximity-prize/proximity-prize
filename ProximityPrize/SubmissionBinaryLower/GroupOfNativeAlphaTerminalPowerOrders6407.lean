@@ -84,7 +84,7 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
     (Rn:R≠0) (Tn:T≠0) (data:A.TerminalData B r)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<477961)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -328,7 +328,7 @@ gives the finite bound on the exponent, and the terminal derivative is
 nonzero by maximality. -/
 theorem second_exact_level (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601):
+    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<477961):
     ∃ j:ℕ, ∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
       A.secondG B=a^(2^j)∧B.den=e^(2^j)∧(a*e).derivative≠0:=by
   obtain ⟨gn,gd⟩:=A.second_G_degree B bn width

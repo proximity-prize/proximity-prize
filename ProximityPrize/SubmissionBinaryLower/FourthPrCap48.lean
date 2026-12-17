@@ -38,12 +38,13 @@ variable (u:v.Equiv w)
 variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
-    (many:90000010000<(W.image u.tag47).card) (wh:g.WF≤5556000)
+    (many:90000010000<(W.image u.tag47).card) (limit:ℕ) (lim:limit≤(p.r u.z).natDegree)
+    (cut:∀y∈W,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree) (wh:g.WF≤5558700)
     (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
-    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248) (hc:IsCoprime (p.r u.z) V):
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
     let D:=(x.d u.z u.hz.mem).D
-    D.n0+D.n1+D.n3≤16800∧D.n0+Tloss47 D v.t≤4280 ∧
-    AlphaTerminalLog6430.Ledger51 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U:=by
+    D.n0+D.n1+D.n3≤20790∧D.n0+Tloss47 D v.t≤4300 ∧
+    AlphaTerminalLog6430.Ledger52 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U limit:=by
   obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have a:=all y hy
   obtain ⟨s,t⟩:=side.1 u.z u.hz.mem
@@ -65,17 +66,16 @@ theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   have du:=natDegree_le_of_dvd (u.u_dvd50 x ch a hu ur) u.hz.rn
   have dsp (f:Twin s):p.r u.z^12*U^3∣f.E*f.C0^2:=
     u.op_special48 b a.mem b' f (x.high u.z u.hz.mem) cop hu ur
-  have extra:=u.activate44 x hq ch all many wh hu ur hc pa s tp un du cp dsp
-  obtain ⟨sm,led⟩:=AbForce48.aledger49 t tp (p.r u.z) U (excess v u.z) du jG extra (by
+  have extra:=u.activate44 x hq ch all many limit cut wh hu ur hc pa s tp un du cp dsp
+  obtain ⟨sm,led⟩:=AbForce48.aledger49 t tp (p.r u.z) U (excess v u.z) du jG limit lim H extra (by
     obtain ⟨f,fc,_⟩:=t
     exact AbForce48.nodeLimit51 f fc tp (u.jet50 x hq ch.rt) (x.chart u.z u.hz.mem)
       (u.nodesReady50 x hq ch.rt pa tp) u.hz.rn un ur ch.rt cp (dsp f) H mir) (by
     obtain ⟨f,fc,_⟩:=t
     exact AbForce48.nodeLimit50 f fc tp (u.jet50 x hq ch.rt) (x.chart u.z u.hz.mem)
       (u.nodesReady50 x hq ch.rt pa tp) u.hz.rn un ur ch.rt cp (dsp f) H mir)
-  have cut:=t.tag_cap
   have jsmall:=Tloss47_t (x.d u.z u.hz.mem).D tp.tn
-  have rsmall:=led.small
+  have rsmall:=led.few
   exact ⟨sm,by omega,led⟩
 
 #print axioms ab_ledger49

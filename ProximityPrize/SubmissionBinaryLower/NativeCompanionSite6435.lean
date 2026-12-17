@@ -27,38 +27,63 @@ local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
 
 
-def score (route:Case) (k l _pole₀ _a d o _z i b P V:ℤ):ℤ:=
-  match route with
-  | .product=> 2*k-8*d+5*o+8*i+2*P+2*V
-  | .flat | .logarithm=> k-l+3*d-o+6*i-2*b+P
+def score (_route:Case) (k l pole₀ _a d _o _z i b P _V:ℤ):ℤ:=
+  3*k-2*l-2*pole₀+3*d+14*i-2*b+3*P
 
 def scoreB (route:Case) (k l pole₀ a d o z i b P V:ℤ):ℤ:=
   4*k-l-4*pole₀+a+d-z+14*i+P
 
-private theorem shared51 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P b:ℤ}
+private theorem shared52 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P b:ℤ}
     (p:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e)
-    (ke:k%2=0) (ps:0 ≤ P+d) (pe:(P+d)%2=0)
+    (ke:k%2=0) (ps:0 ≤ P+d) (pe:(P+d)%2=0) (pd:d ≤ P)
     (pay:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ P)
-    (par:l%2=j) (bi:b ≤ i) (boost:b=1→(a=0∨0 < m)→m+1 ≤ k+2*i):
-    0 ≤ k-l+3*d-o+6*i-2*b+P:=by
+    (par:l%2=j) (bi:b ≤ i) (boost:b=1→(a=0∨0 < m)→m+1 ≤ k+2*i)
+    (gain:0 ≤ 4*k-l-4*z₀+a+d-a%2+14*i+P) :
+    0 ≤ 3*k-2*l-2*z₀+3*d+14*i-2*b+3*P:=by
   have hm:=p.plane
   have mt:=p.plane_upper
   have hk:=p.determinant
   have hl:=p.companion
   have ha:=p.leading
   have hd:=p.second_factor
-  have hi:0 ≤ i∧i ≤ 1:=by have hs:=p.site;clear * - hs;omega
-  have cb:((m+1)/2-j)/2  ≤  P+d+R+i:=by
-    have wk:=p.wronskian
-    have mh:=p.middle
-    have hq:max 0 (θ-(m+1)/2-h-i)  ≤  θ-(m+1)/2:=max_le (by omega) (by omega)
-    clear * - wk hd hq pay
+  have hi : 0 ≤ i ∧ i ≤ 1 := by have hs:=p.site;clear * - hs;omega
+  have hc : -3 ≤ 2*k-3*l-a+a%2+14*i-4*b+5*(P+d) := by
+    by_cases active:θ-m<(m+1)/2
+    · have hp:=p.polar active
+      have wr:=p.wronskian
+      have mid:=p.middle
+      have extra : 2*(P+d) ≥ m+a-j-i-2*((θ-(m+1)/2+1)/2) := by
+        have bound : max 0 (θ-(m+1)/2-h-i) ≤ θ-(m+1)/2 := max_le (by omega) (by omega)
+        clear * - bound hp wr hd pay
+        omega
+      have mp : 0<m := by omega
+      have jlo : j≤1 := by omega
+      have small : θ ≤ 2*m := by omega
+      have cheap : l≤2*m-θ+2*i := by omega
+      have hi' : b=1 → m+1≤k+2*i := fun bb=>boost bb (Or.inr mp)
+      have q : -4 ≤ 6*(θ-(m+1)/2)-10*((θ-(m+1)/2+1)/2) := by omega
+      have ap : 0 ≤ a%2 := by omega
+      by_contra! bad
+      have force : 4*(k-m+2*i)+3*(2*((m+1)/2)-m)+3*i-8*b+3*a ≤ 1 := by
+        linarith only [bad,cheap,extra,q,jlo,ap]
+      have mm : 2*((m+1)/2)=m ∧ i=0 ∧ a=0 := by
+        clear * - force hi bi ha hk hi' ke
+        by_cases hv : b=1
+        · have := hi' hv
+          omega
+        omega
+      have ee : 2*(P+d) ≥ m-2*((θ-(m+1)/2+1)/2) := by
+        clear * - mm extra jlo
+        omega
+      linarith only [bad,cheap,ee,q,ap,mm.1,mm.2.1,mm.2.2,hk,bi]
+    have lo : a≤4*d+2*j+1+i := by
+      have := p.middle
+      have := p.factor
+      have := p.source
+      omega
+    clear * - hi bi hm hk hl lo par ps pd active
     omega
-  by_cases active:θ-m<(m+1)/2
-  · have r:=p.polar active
-    clear * - hm mt hk hl ha hd hi cb r par bi boost ke ps pe
-    omega
-  clear * - hm mt hk hl ha hd hi cb active par bi boost ke ps pe
+  clear * - hc pe ke gain
   omega
 
 theorem site {D:KerD45Data} {s:KerD45Syzygy D}
@@ -70,7 +95,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<477961)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn:A.P≠0) (x:L):
@@ -135,13 +160,8 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     clear * - fact f0 nn src pe low
     omega
   have pd:ord x (ext B.next)≤ord x (ext A.P):=by clear * - order pos;omega
-  have common:=shared51 data ke ps pe (pay Pn) par bs.2 boost
   have gain:=location48 data g0 g1 te pd ps pe (pay Pn) par node sharp41
-  cases t with
-  | product=>
-    have hp:=product data te ke pe (pay Pn) pt
-    exact ⟨hp,gain⟩
-  | flat | logarithm=> exact ⟨common,gain⟩
+  exact ⟨shared52 data ke ps pe pd (pay Pn) par bs.2 boost gain,gain⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 

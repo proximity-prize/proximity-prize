@@ -55,7 +55,7 @@ theorem native_terminal_wall1_window_global_P45
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -435,6 +435,7 @@ theorem native_terminal_wall1_window_global_P45
         (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x) t' (orderOneCredit D x)
         (ord x jet) (ord x Wg) P' vz Q' qp val plus (fun eq => zero_site47 (eq ▸ atSite)) rg one0 one hs zv (AlphaTerminalLog6430.negative_pole48 data x m pr) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
         hh_lo hh_unit hh_4 hh_mod1 (Point39.condenseP45 gloc lowg) ?_ (refund49 D cut pole x:ℤ) (Int.natCast_nonneg _) (data.paypoint49 p2 q2 r2 cut pole x atSite pr)
+        (data.paypointBoost51 p2 q2 r2 cut pole x atSite pr bn (moved x m kind atSite pr))
       intro h1 h2 h3
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩ := hnearAll h1 h2 h3
       exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩
@@ -649,7 +650,7 @@ structure ValidE50 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
     H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
-    Zero d H (K-r+w) z L xT yT → ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
+    Zero d H (K-r+w) z L xT yT → ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*i≤ρ ∧ (P.C+20*Q≤P.B → 0<8*K-4*w-34-31*i → 5*(8*K-4*w-34-31*i)-40*r+66≤3*ρ)) → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
   far : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
     (2*G-i≤ r ∨ 2*G+a≤ w+r) →
@@ -712,7 +713,7 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Local branch (G/H) b ν (Λ/H) V ∧ FifthJet.Trial.HigherE45 k (G/H) b ν S) →
-    ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*δ≤ρ →
+    ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*δ≤ρ ∧ (P.C+20*Q≤P.B → 0<8*K-4*w-34-31*δ → 5*(8*K-4*w-34-31*δ)-40*r+66≤3*ρ)) →
     0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ := by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh
   let spec := specE45 k
@@ -857,7 +858,7 @@ theorem Point39.applyE45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       · exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
     exact val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _ => tm.1)
       (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
-      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ρ qn qh
+      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ρ qn qh.1
   exact False.elim (hLf bad.2.2.2.2.2.1)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

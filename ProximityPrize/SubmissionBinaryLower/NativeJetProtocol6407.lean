@@ -1,7 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.FourthAb47
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
+import ProximityPrize.SubmissionBinaryLower.FourthCostLemmas52
+import ProximityPrize.SubmissionBinaryLower.NativeJetInputs52
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridProfile6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GatePayments6430
 set_option Elab.async false
 
@@ -23,24 +22,15 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-/-- The remaining pricing statement after the representative is selected from
-seeds with stable native reduced denominator degree. -/
-def Tame47 (D:KerD45Data):Prop:=
-  1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-    1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-      23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000
-
-def GTame47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=B6407NativePlace.GInput47 s∧Tame47 D
-
 def JetLabel47:Prop:=
   ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,
     ResidualWindow f→B6407SmallGateOrdinary.Geometry f→B6407SmallGateOrdinary.DerivativeGate f →
-    (f.WF - 5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)≤475600) →
+    (f.WF - 5242874+2*(B6407GateOrdinary.count f.k 0+B6407GateOrdinary.count f.k 1)≤477960) →
     ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
       (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
       (∀ z∈S,G_val f.WF f.k (Az z)<64601) →
     (429000≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-        ∀ z∈S,G_val f.WF f.k (Az z)<((if 461600≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (34970 - ((min 4200 (3*((f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-461600)/10):ℕ):ℤ) - (B6407GateOrdinary.count f.k 3:ℤ)/204) else 44380) - (B6407GateOrdinary.count f.k 3:ℤ)/3)) →
+        ∀ z∈S,G_val f.WF f.k (Az z)<((if 458000≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (37300 - ((min 4200 (3*((f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-458000)/10):ℕ):ℤ) - (B6407GateOrdinary.count f.k 3:ℤ)/204) else 45800) - (B6407GateOrdinary.count f.k 3:ℤ)/3)) →
       (∀ z∈S,2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k (Az z)) →
       ∀ z∈S,∀ d:NativeAt f z (P z) (Az z),LowRepresentative d →
         ∀ s:KerD45Syzygy d.D,
@@ -53,38 +43,6 @@ def JetLabel47:Prop:=
           CubicJetsStable f z→MiddleStable f z →
           FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
             GTame47 s∨B6407NativePlace.AbInput47 s
-
-open B6407NativePlace in
-def Labels47 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (P:K→ K[X]) (Az:K→ Finset I)
-    (test: ∀ {D:KerD45Data},KerD45Syzygy D→Prop) (z:K):Prop:=
-  ∃ d:NativeAt f z (P z) (Az z), ∃ s:KerD45Syzygy d.D,test s
-
-open B6407NativePlace in
-def Separate49:Prop:=
-  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,ResidualWindow f →
-    ∀ (P:K→ K[X]) (Az:K→ Finset I) (V:Finset K),1000≤ V.card →
-      (∀ z∈V,Labels47 f P Az (@GTame47) z) → ∀ z, ¬ Labels47 f P Az (@AbInput47) z
-
-open B6407NativePlace in
-def ScalarLaw51:Prop:=
-  ∀ {u:I→ K} (f:Model u (fun _=>0) 1) (U:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
-    5242874≤f.WF → (∀z y,evalZContact f.F z=evalZContact f.F y) → 21000000000<U.card →
-    (∀z∈U,∃d:NativeAt f z (P z) (Az z), ∃s:KerD45Syzygy d.D,
-      (∀i,d.D.k i≤3) ∧ (GTame47 s ∨ AbInput47 s)) →
-    (U.image P).card<1650000000000000
-
-open B6407NativePlace in
-def Close47:Prop:=Separate49 ∧ ScalarLaw51 ∧
-  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,ResidualWindow f →
-    ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
-      (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-      (∀ z∈S,G_val f.WF f.k (Az z)<64601) →
-    (∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn) →
-    (∀z∈S,BadOn6407 u₀ u₁ (Az z)) →
-    ∀ W:Finset K,W ⊆ S→10000000000000000≤ W.card →
-    ∀ cap:ℕ,(((∀ z∈W,Labels47 f P Az (@GTame47) z)∧cap=5080000000000000000) ∨
-      ((∀ z∈W,Labels47 f P Az (@AbInput47) z)∧cap=5080000000000000000)) →
-    FamilyPayment u₀ u₁ q W P Az (cap*q)
 
 def JetStabilizedPricing:Prop:=JetLabel47∧Close47
 
@@ -102,50 +60,6 @@ private theorem widen {u₀ u₁:I→ K} {q:ℕ} {S E:Finset K}
       · exact Finset.mem_union_left _ (Finset.mem_union_right _ h)
       · exact Finset.mem_union_right _ h
   · have h:=Finset.card_union_le E E'
-    omega
-
-theorem small_payment47 {u₀ u₁:I→ K} {q:ℕ} {S:Finset K}
-    {P:K→ K[X]} {Az:K→ Finset I} {cap:ℕ} (h:S.card≤ cap):
-    FamilyPayment u₀ u₁ q S P Az cap:=by
-  exact ⟨S,0,Fin.elim0,Fin.elim0,fun i=> Fin.elim0 i,Finset.subset_union_left,
-    fun i=> Fin.elim0 i,by simpa only [Finset.univ_eq_empty,Finset.sum_empty,add_zero] using h⟩
-
-theorem combine47 {u₀ u₁:I→ K} {q:ℕ} {S V:Finset K}
-    {P:K→ K[X]} {Az:K→ Finset I} {b c:ℕ}
-    (sub:V ⊆ S)
-    (a:FamilyPayment u₀ u₁ q V P Az b) (d:FamilyPayment u₀ u₁ q (S \ V) P Az c):
-    FamilyPayment u₀ u₁ q S P Az (b+c):=by
-  classical
-  obtain ⟨E,m,H,f,u,v,t,x⟩:=a
-  obtain ⟨F,n,J,g,U,Vv,T,Xb⟩:=d
-  refine ⟨E∪F,m+n,Fin.append H J,Fin.append f g,?_,?_,?_,?_⟩
-  · intro i
-    refine Fin.addCases (fun k=> ?_) (fun k=> ?_) i
-    · rw [Fin.append_left]
-      exact (u k).trans sub
-    · rw [Fin.append_right]
-      exact (U k).trans Finset.sdiff_subset
-  · intro z hz
-    by_cases h:z∈V
-    · rcases Finset.mem_union.mp (v h) with e|e
-      · exact Finset.mem_union_left _ (Finset.mem_union_left _ e)
-      obtain ⟨i,_,hi⟩:=Finset.mem_biUnion.mp e
-      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
-        ⟨Fin.castAdd n i,Finset.mem_univ _,by rw [Fin.append_left];exact hi⟩)
-    · rcases Finset.mem_union.mp (Vv (Finset.mem_sdiff.mpr ⟨hz,h⟩)) with e|e
-      · exact Finset.mem_union_left _ (Finset.mem_union_right _ e)
-      obtain ⟨i,_,hi⟩:=Finset.mem_biUnion.mp e
-      exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr
-        ⟨Fin.natAdd m i,Finset.mem_univ _,by rw [Fin.append_right];exact hi⟩)
-  · intro i
-    refine Fin.addCases (fun k=> ?_) (fun k=> ?_) i
-    · rw [Fin.append_left,Fin.append_left]
-      exact t k
-    · rw [Fin.append_right,Fin.append_right]
-      exact T k
-  · rw [Fin.sum_univ_add]
-    simp only [Fin.append_left,Fin.append_right]
-    have h:=Finset.card_union_le E F
     omega
 
 open B6407NativePlace in
@@ -231,7 +145,7 @@ theorem dense_after_gates_6430 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   have ns:=d.D.n_sum_eq_N
   have az:=d.D.a_sum_eq_card
   have many:=d.D.hAz_card
-  change 1478821≤ d.D.Az.card at many
+  change 1478741≤ d.D.Az.card at many
   change d.D.n0+d.D.n1+d.D.n2+d.D.n3=2097152 at ns
   push_cast at gap
   norm_num [wY]
@@ -241,13 +155,13 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
     {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
     (lower:5242874≤ f.WF) (upper:f.WF < 5872020)
     (seed:wYZ q f.F≤1902) (height:B6402MixedDegree.mixed q f.F≤42*q)
-    (charge:B6407LabelAlphabet.charge f < 194529)
+    (charge:B6407LabelAlphabet.charge f < 198165)
     (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-    (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 64601 else 67801))
+    (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 64601 else 69201))
     (gap49:429000≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 →
-      ∀ z∈S,G_val f.WF f.k (Az z)<((if 461600≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (34970 - ((min 4200 (3*((f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-461600)/10):ℕ):ℤ) - (B6407GateOrdinary.count f.k 3:ℤ)/204) else 44380) - (B6407GateOrdinary.count f.k 3:ℤ)/3)):
+      ∀ z∈S,G_val f.WF f.k (Az z)<((if 458000≤ f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1 then (37300 - ((min 4200 (3*((f.WF - 5242874+4*B6407GateOrdinary.count f.k 0+2*B6407GateOrdinary.count f.k 1)-458000)/10):ℕ):ℤ) - (B6407GateOrdinary.count f.k 3:ℤ)/204) else 45800) - (B6407GateOrdinary.count f.k 3:ℤ)/3)):
     FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q-500000000*q):=by
   classical
   rcases gates_or_payment_6430 hq f lower upper seed height charge S P Az native gap44 with paid|⟨gap,window,geometry,derivativeGate,plane⟩
@@ -263,7 +177,7 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
     apply ((D z hz).fullFits i).mp
     rwa [(D z hz).fitSet]
   obtain ⟨EE,escapeLoss,avoids⟩:=remove_escapes_of_low_gap hq f window.seed window.upper S P Az D geometry.determinant gap pd agree bad
-  have WFhi:f.WF≤5616000:=window.weightCap
+  have WFhi:f.WF≤5618000:=window.weightCap
   have hht106:B6402MixedDegree.mixed q f.F < 106*q:=window.height.trans_lt (by omega)
   obtain ⟨den,ED,red,denLoss,stays⟩:=stable_denominator_small f WFhi hht106
   obtain ⟨EJ,jetLoss,cleanJet⟩:=stable_cubic_jets f hht106.le
@@ -312,7 +226,7 @@ theorem native_small_payment_6430 (core:JetStabilizedPricing)
         (avoids z zS (fun he=> (Finset.mem_sdiff.mp h).2 (Finset.mem_union_left _ he)))
       have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
       have cs:=B6407GateOrdinary.same_counts r cap
-      have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<475601:=by
+      have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<477961:=by
         rw [r.weight,cs.1,cs.2.1]
         have pl:=geometry.plane
         norm_num [wY]

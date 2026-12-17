@@ -86,8 +86,8 @@ private theorem wall1_complement (data : A.TerminalData B r) (input : NativeInpu
 
 /-- The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_leading_reduction47 (input : NativeInputs A r) (zero : A.secondPhi B = 0)
-    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 302400000+1195*(D.n3:ℤ))
-    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 303730000+1142*(D.n3:ℤ)) :
+    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 303070000+1195*(D.n3:ℤ))
+    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 304470000+1142*(D.n3:ℤ)) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨
       (let x := terminalCoordinates A B r
@@ -98,13 +98,13 @@ theorem terminal_leading_reduction47 (input : NativeInputs A r) (zero : A.second
   have rows := native_degree_rows data input
   have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
   have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 302400000+1195*x 6 := by
+                1000*x 1+1310*(2*x 4+x 5) ≤ 303070000+1195*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr short39
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
   have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 303730000+1142*x 6 := by
+                1000*x 1+1317*(x 4+x 5) ≤ 304470000+1142*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr tight42
     simp only [terminalCoordinates]
     push_cast at c ⊢

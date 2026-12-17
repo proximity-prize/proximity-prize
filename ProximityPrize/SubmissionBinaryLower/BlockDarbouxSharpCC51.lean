@@ -429,11 +429,13 @@ theorem extractFour (p:Plane51 h f) (hn:h≠0)
     (ac:∀u,(F.a u).natDegree≤ i) (bc:∀u,(F.shift (S51 h f) u).b.natDegree≤ l)
     (cc:∀u,(F.shift (S51 h f) u).c.natDegree≤110) (kp:0< k)
     (d1:∀y:E,∀_hy:y∈s,paid k (F.one y (value51 h f d y)))
-    (room:207*k< finrank K M):
+    (rows:∃t⊆s,t.card≤190 ∧ ∀u,(∀y∈t,F.one y (value51 h f d y) u=0)→
+      ∀y∈s,F.one y (value51 h f d y) u=0)
+    (room:190*k< finrank K M):
     ∃ T:Finset E,T⊆s∧s.card≤2*T.card ∧
       ∃A g:BiPoly K,Recovered d h f A g (10*n+12*m) T:=by
   refine recoveredByCubic N p hn root hm fm s many extra (by omega) dy (F.shift (S51 h f))
-    (F.shiftInj _ inj) (fun u=>F.ok u (q u)) tc ?_ ?_ room
+    (F.shiftInj _ inj) (fun u=>F.ok u (q u)) tc ?_ ?_ ?_ room
   · intro u
     exact da ((dm (ac u) (tc u).2.2.2).trans (by omega))
       ((dm (bc u) (cc u)).trans (by omega))
@@ -442,6 +444,7 @@ theorem extractFour (p:Plane51 h f) (hn:h≠0)
       F.c F.a (fun u=>(flat u).2.2) (fun u=>(flat u).1) (d1 y hy)
     refine ⟨v,fun u hu=>?_⟩
     rw [F.dOne];exact e u hu
+  · simpa only [F.dOne] using rows
 
 end
 section

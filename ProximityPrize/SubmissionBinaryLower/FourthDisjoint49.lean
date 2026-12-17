@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGQuot47
-import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
+import ProximityPrize.SubmissionBinaryLower.NativeJetInputs52
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data

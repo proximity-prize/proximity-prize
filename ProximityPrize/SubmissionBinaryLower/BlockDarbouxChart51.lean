@@ -355,7 +355,8 @@ theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     (q:∀u,(P u).holds h d s) (tc:∀u,(P u).cap n)
     (dc:∀u,(P u).discr.natDegree≤206)
     (d1:∀y:E,∀_hy:y∈s, ∃ t:Packet K M k, ∀u,t.pull u=0→(P u).d₁ h d y=0)
-    (room:207*k< finrank K M) :
+    (rows:∃t⊆s,t.card≤190 ∧ ∀u,(∀y∈t,(P u).d₁ h d y=0)→∀y∈s,(P u).d₁ h d y=0)
+    (room:190*k< finrank K M) :
     ∃ T:Finset E,T⊆s ∧ s.card≤2*T.card ∧
       ∃F g:BiPoly K,Recovered d h f F g (10*n+12*m) T := by
   by_contra no
@@ -371,21 +372,21 @@ theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     · intro b
       by_contra a
       exact no ⟨t,ts,big,cl (.inr (.inl ⟨b,a⟩))⟩
-  -- A first derivative packet kills the discriminant at the same point.
-  obtain ⟨t,ts,tl⟩:=Finset.exists_subset_card_eq extra
+  obtain ⟨t,ts,tl,cover⟩:=rows
   choose e1 hp1 using (fun (y:E) (hy:y∈t)=>d1 y (ts hy))
   obtain ⟨u,nn,h1,_⟩:=twoRankWitness (j:=0) t ∅ e1
-    (fun _ hy=>False.elim (Finset.notMem_empty _ hy)) (by simpa [tl] using room)
-  have test (y:E) (hy:y∈t) := hp1 y hy u (h1 y hy)
+    (fun _ hy=>False.elim (Finset.notMem_empty _ hy))
+    (by simpa using lt_of_le_of_lt (Nat.mul_le_mul_right k tl) room)
+  have test:=cover u (fun y hy=>hp1 y hy u (h1 y hy))
   have dead:(P u).discr=0:=by
-    apply sep (c:=t) ((dc u).trans_lt (by omega))
+    apply sep (c:=s) ((dc u).trans_lt (by omega))
     intro y hy
-    rw [Block.dde _ (q u) (ts hy),test y hy,zero_mul]
+    rw [Block.dde _ (q u) hy,test y hy,zero_mul]
   have a:(P u).a=0:=by
     by_contra nz
     exact (P u).clearFirst guard (q u) (tc u) nz dead
   have c:(P u).c=0:=by
-    apply sep (c:=t) ((tc u).2.2.1.trans_lt (by omega))
+    apply sep (c:=s) ((tc u).2.2.1.trans_lt (by omega))
     intro y hy
     simpa only [Block.d₁,a,map_zero,zero_mul,add_zero] using test y hy
   have pc:=tc u

@@ -21,7 +21,7 @@ open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
 theorem normalize44 (ct:ChartNative47 D) (tp:TInput47 D t)
-    (res50:∀n:Projective47.Normal D t,t^19*n.G^6∣D.ResY)
+    (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
     (b:Projective47 D U P S r t u ix loss)
     (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)):
     ∃V⊆U,U.card≤ V.card+4*t.natDegree ∧

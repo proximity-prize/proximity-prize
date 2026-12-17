@@ -8,11 +8,11 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Move48.Wide {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
-    (need:17766125*back+5100000000000 ≤
-      325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*(320+x 4)+
-      8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+5668200000*dt+17766125*(du+9*dt)):
-    312*(x 4+x 5+x 6+ee)≤312*92000+8288*dt:=by
+    (need:Move48.needs52 x db dt du ix back) {B:ℚ} (bp:0≤B)
+    (spent:30293500000000+120076010*x 6 ≤
+      100000000*x 1+136891850*x 4+130236400*x 5+393094910*dt+165600000*ix+84298*B):
+    312*(x 4+x 5+x 6+ee)≤312*90000+B+8288*dt:=by
+  unfold Move48.needs52 at need
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

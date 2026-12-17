@@ -50,8 +50,8 @@ theorem gap_eq_charge (WF:ℕ) (k:I→ℕ) (Az:Finset I):
 /-- The interpolation weight is strictly below the available primary load. -/
 theorem fit_load (WF:ℕ) (lo:5242874≤WF) (hi:WF < 5872020)
     (k:I→ℕ) (cap: ∀ i,k i≤3)
-    (Az:Finset I) (many:1478821≤Az.card) (forced: ∀ i,k i=3→i∈Az)
-    (gap:(44380 - (orderCount k 3:ℤ)/3)≤G_val WF k Az):
+    (Az:Finset I) (many:1478741≤Az.card) (forced: ∀ i,k i=3→i∈Az)
+    (gap:(45800 - (orderCount k 3:ℤ)/3)≤G_val WF k Az):
     sourceWeight (WF - 5242874) (orderCount k 3) < ∑ i∈Az,2*depth (k i):=by
   have term (i:I):((2*depth (k i):ℕ):ℤ) =
       3264 - 204*charge (k i)+(if k i=3 then 1026 else 0):=by
@@ -95,9 +95,9 @@ theorem fit_order (k:I→ℕ) (cap: ∀ i,k i≤3)
   rw [orderCount,mul_comm 3264 (Az.card:ℤ),mul_comm 1026]
   exact h
 
-theorem weight_cap (WF v W:ℕ) (hi:WF < 5872020) (hv:v≤64843)
+theorem weight_cap (WF v W:ℕ) (hi:WF < 5872020) (hv:v≤66055)
     (hW:W≤sourceWeight (WF - 5242874) v+406*(WF - (wY - 1))):
-    W≤5872380747:=by
+    W≤5873570403:=by
   change W≤sourceWeight (WF - 5242874) v+406*(WF - 1048574) at hW
   unfold sourceWeight at hW
   omega
@@ -107,8 +107,8 @@ theorem deficit (WF W:ℕ) (lo:5242874≤WF) (hi:WF < 5872020)
     (hW:W≤sourceWeight (WF - 5242874) (orderCount k 3)+406*(WF - (wY - 1)))
     (hord:3264*(Az.card:ℤ)+202*(∑ i∈Az,charge (k i))+1026*(orderCount k 3:ℤ) ≤
       ∑ i∈Az,(ord i:ℤ)):
-    (W:ℤ) - (∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ) - 1478821) ≤
-      1407014316:=by
+    (W:ℤ) - (∑ i∈Az,(ord i:ℤ))+2*(1632:ℤ)*((Az.card:ℤ) - 1478741) ≤
+      1407303996:=by
   have hg:=gap_le WF hi k Az
   rw [gap_eq_charge] at hg
   have hWs:=sourceWeight_cast (WF - 5242874) (orderCount k 3) (by omega)

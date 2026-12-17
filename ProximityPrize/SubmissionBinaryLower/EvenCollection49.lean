@@ -37,17 +37,18 @@ def EvenRow50 (A0 A1 V D0 U F W AA C0 JT Q : ℤ) (x : ℕ → ℚ) (z m db dt b
     F*yDegree x + AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m+Q*back)
 
 def Ticket50 (P:ℤ) (db dt:ℚ) (x : ℕ → ℚ) (z m back : ℚ) : Prop :=
-  ∀ (A0 A1 V D0 U F W AA C0 JT Q : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W → 0≤ Q →
-    (∀ {i b v k t y w a G c u : ℤ},
+  ∀ (A0 A1 V D0 U F W AA C0 JT Q lev52 : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W → 0≤ Q → 0 ≤ lev52 →
+    (∀ {i b v k t y w a G c u τ : ℤ},
         AstraLog6430.EvenReal48 P i b v k t y w a G c → 0≤ u → 8*k-4*w-34-31*i≤ u →
-          V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*u) →
-    EvenRow50 A0 A1 V D0 U F W AA C0 JT Q x z m db dt back
+          0 ≤ τ → MidBill52 i k t w a y G (u+8*τ) →
+          V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*(u+lev52*τ)) →
+    EvenRow50 A0 A1 V D0 U F W AA C0 JT Q x z m db dt (back+lev52*dt)
 
 theorem Ticket50.old {P:ℤ} {db dt:ℚ} {x:ℕ→ℚ} {z m back:ℚ} (h:Ticket50 P db dt x z m back) :
     Ticket49 P db dt x z m := by
   intro A0 A1 V D0 U F W AA C0 JT hA hC hAA hW pay
   simpa only [EvenRow50,EvenRow49,Int.cast_zero,zero_mul,add_zero] using
-    h A0 A1 V D0 U F W AA C0 JT 0 hA hC hAA hW le_rfl (fun st _ _=>by simpa only [zero_mul,add_zero] using pay st)
+    h A0 A1 V D0 U F W AA C0 JT 0 0 hA hC hAA hW le_rfl le_rfl (fun st _ _ _ _=>by simpa only [zero_mul,add_zero] using pay st)
 
 theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
@@ -93,7 +94,7 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     change 0 ≤ ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
     rw [extended_polynomial_order]
     exact Int.natCast_nonneg _
-  intro A0 A1 V D0 U F W AA C0 JT Q hA hC hAA hW hQ pay
+  intro A0 A1 V D0 U F W AA C0 JT Q lev52 hA hC hAA hW hQ hZ pay
   have sdb : terminalSupport db ⊆ sites := by intro x hx;simp [sites,hx]
   have sdt : terminalSupport dt ⊆ sites := by intro x hx;simp [sites,hx]
   have dgdb : spatialDegree db = cut.natDegree := by rw [spatialDegree_extend jK _ (plane_ne cn)]; exact spatialDegree_algebraMap _
@@ -121,7 +122,7 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
       2*(V*alphaThreeCredit D x-A0*squarePolarAllowance D x+A1*orderOneCredit D x) +
         2*(2*D0+U+W)*ord x db+(2*D0+3*U-W)*ord x dt ≤
         2*(D0*ord x k + U*(2*ord x d+ord x y) - W*(ord x g-ord x rv) - F*ord x y +
-        AA*(ord x (ext lead)-odd x) + C0*terminalDerivativeCharge j J x+JT*(if 0< ord x g then ord x y else 0)+Q*(refund49 D cut pole x:ℤ)) := by
+        AA*(ord x (ext lead)-odd x) + C0*terminalDerivativeCharge j J x+JT*(if 0< ord x g then ord x y else 0)+Q*((refund49 D cut pole x:ℤ)+lev52*ord x dt)) := by
     obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
     obtain ⟨m, pr⟩ := data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
       input.Tn input.norm input.width input.cap input.primitive x atSite
@@ -161,7 +162,8 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     have zz:=sweep49 (n:=n) (kind:=kind) (P:=H) (c:=terminalDerivativeCharge j J x)
       (bc:=orderOneCredit D x) (db:=ord x db) (dt:=ord x dt) (A0:=A0) (A1:=A1)
       (V:=V) (D0:=D0) (U:=U) (F:=F) (W:=W) (AA:=AA) (C0:=C0) (JT:=JT)
-      pr mv bcz rr hh hc hC hAA hW hQ (Int.natCast_nonneg _) rh pay
+      pr mv bcz rr hh hc hC hAA hW hQ (Int.natCast_nonneg _) rh
+      (data.midTicket52 input.p2 input.q2 input.r2 cut pole x atSite pr input.bn) hZ pay
     exact zz
   have sum := Finset.sum_le_sum hpoint
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
@@ -169,7 +171,7 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, sum_three_credit D input.cap sites sv,
     sum_one_credit D sites sb, osum, asum, terminal_sum_degree db sites sdb,
     terminal_sum_degree dt sites sdt, dgdb, dgdt] at sum
-  change _ ≤ 2*(_ + JT*joint+Q*∑x∈sites,(refund49 D cut pole x:ℤ)) at sum
+  change _ ≤ 2*(_ + JT*joint+Q*((∑x∈sites,(refund49 D cut pole x:ℤ))+lev52*(pole.natDegree:ℤ))) at sum
   have bd:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by exact_mod_cast refund49_sum D cut pole sites
   have low := mul_le_mul_of_nonneg_left (sum_allowance_le D sites) hA
   have charge := mul_le_mul_of_nonneg_left (second_ratio_even_root_cap_tight A B j J e Jn en df gPow dPow sites) hC
@@ -188,7 +190,7 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
       4*W*(524288+(B.den.natDegree:ℤ)-spatialDegree R)-
       4*F*(alphaY (C A.eta) B.num B.den).natDegree+
       4*AA*(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))+
-      C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*JT*joint+4*Q*(rebate49 D cut pole:ℤ) := by
+      C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*JT*joint+4*Q*((rebate49 D cut pole:ℤ)+lev52*pole.natDegree) := by
     linarith only [sum, mul_le_mul_of_nonneg_left bd hQ, low, charge, congrArg (D0*·) hk, congrArg (U*·) hd]
   have qRow := Int.cast_le (R := ℚ).mpr row
   push_cast at qRow

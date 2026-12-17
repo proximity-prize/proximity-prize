@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.PriceNearZ49
 import ProximityPrize.SubmissionBinaryLower.PriceMainZ49
 import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
 
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
@@ -51,7 +49,7 @@ theorem local_z49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
         4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
         H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
         FifthJet.Local .z (G/H) b ν (Λ/H) V) →
-    0≤10800*K+13902*r-2624*w-11649*G-7624*e+4815*c+1689*Λ+505*(H*h)-29516*v+64715*δ-32356*bc:=by
+    0≤2000*K+3601*r-240*w-3000*G-2115*e+1500*c+500*Λ-6690*v+7100*δ-600*bc:=by
   intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp lp hnear
   obtain ⟨hH,h16,_,_⟩:=H_properties j hj
   have h16m:H%16=0:=Int.emod_eq_zero_of_dvd h16
@@ -98,7 +96,7 @@ theorem local_z49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hm:=charge37 hH hGdiv hc hgh
   have he':=src gp
   have far:w≤ r→(2*G-δ≤ r∨2*G+n.leading≤ w+r) →
-      0≤10800*K+13902*r-2624*w-11649*G-7624*e+4815*c+1689*Λ+505*(H*h)-29516*v+64715*δ-32356*bc:=by
+      0≤2000*K+3601*r-240*w-3000*G-2115*e+1500*c+500*Λ-6690*v+7100*δ-600*bc:=by
     intro hw ca
     have py:=far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only [hb,zz]) hL0
     exact q.far49_z h16m bc0 bci so' he' hz hgh hw ca vl

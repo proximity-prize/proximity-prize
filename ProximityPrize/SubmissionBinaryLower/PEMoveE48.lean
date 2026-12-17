@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PE52Refund
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
 import ProximityPrize.SubmissionBinaryLower.PackOfJEApply45
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -77,11 +78,16 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
         H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
         FifthJet.Local branch (G/H) b ν (Λ/H) V∧FifthJet.Trial.HigherE45 k (G/H) b ν S) →
     ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
+    5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+
+    boost51 (8*(K-2*db-dt)-4*(w+db)-34-31*δ) dt ≤ 3*ρ →
     0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
-  intro H r₀ w₀ δ v G K₀ e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh
+  intro H r₀ w₀ δ v G K₀ e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh bo
   rcases a48 with ⟨rfl,rfl⟩|⟨rfl,raw⟩|⟨rfl,d,B,m,htd,raw⟩
-  · simp only [mul_zero,sub_zero,add_zero] at qh ⊢
-    exact Point39.applyE45 pr j hj b Λ h c t bc branch V k S P pzero Q qp val range bc0 bci so hsp hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh
+  · simp only [mul_zero,sub_zero,add_zero] at qh bo ⊢
+    exact Point39.applyE45 pr j hj b Λ h c t bc branch V k S P pzero Q qp val range bc0 bci so hsp hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn ⟨qh,fun _ rise => by
+      unfold boost51 at bo
+      rw [if_pos (by omega)] at bo
+      exact bo⟩
   · let spec:=specE45 k
     let τ:=S
     have step (ν:ℤ) (_:FifthJet.Local branch (G/H) b ν (Λ/H) V)
@@ -117,13 +123,13 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
       (by linarith only [hb,dK,dr,dw]) hL0 h0 (hp g0) lp
     have v:=val.zero (b:=0) q range (by decide) (by decide) (by decide)
       (by decide) hzd hsp (Int.emod_eq_zero_of_dvd h16) (by decide) (by decide)
-      (by decide) (by decide) zz 0 (by decide) (by decide)
+      (by decide) (by decide) zz 0 (by decide) (by norm_num)
 
     simp only [Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
     linarith only [v,mul_nonneg qp qn]
 
   subst dt
-  simp only [mul_zero,sub_zero,add_zero] at qh ⊢
+  simp only [mul_zero,sub_zero,add_zero] at qh bo ⊢
   let r:=r₀-3*d+d%2
   let w:=w₀-d+d%2
   let K:=K₀-2*d
@@ -133,15 +139,11 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   have hb:H*b=4*(n.secondDenominator+K-r+w):=by
     unfold K r w
     linarith only [hb]
-  let τρ:=ρ+4*(d-d%2)
-  have dn:0≤ d-d%2:=by have:=raw.pos;omega
-  have qn':0≤τρ:=by unfold τρ;omega
-  have qh':8*K-4*w-34-31*δ≤τρ:=by unfold K w τρ;linarith only [qh]
+  obtain ⟨τρ,qn',qh',le⟩:=shiftPoint52 K r₀ w₀ δ d Q P.B P.C ρ
+    (by have:=raw.pos;omega) plus.2.2 qn qh bo
   suffices hh:0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
       (if 0< G then e else 0) (H*S)+Q*τρ by
-    have le:=mul_nonneg (sub_nonneg.mpr plus.2.2)
-      (show 0≤ d-d%2 by have:=raw.pos;omega)
-    unfold Weight.score K r w τρ at hh
+    unfold Weight.score K r w at hh
     unfold Weight.score
     linarith only [le,hh]
   let spec:=specE45 k
@@ -254,6 +256,6 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
       · exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
     exact val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _=> tm.1)
       (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
-      (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) τρ qn' qh'
+      (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) τρ qn' qh'.1
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

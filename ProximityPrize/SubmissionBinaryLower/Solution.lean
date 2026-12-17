@@ -6,8 +6,8 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark.Binary
 
-/-- The binary 64.51-bit certificate at radius 79,146,418 / 2^28. -/
-theorem candidate : ProtocolClaim 6451 79146418 268435456 :=
+/-- The binary 64.52-bit certificate at radius 79,156,668 / 2^28. -/
+theorem candidate : ProtocolClaim 6452 79156668 268435456 :=
   ProximityPrize.SubmissionBinaryLower.B6410ProtocolComplete.protocol_with_closure47
     ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.close_main47
 

@@ -685,7 +685,7 @@ theorem mass (ct:ChartNative47 D) (ar:Area D)
     (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
     (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
     (fm:∀j∈U,1479141≤ good D P S t j C+loss)
-    (ok:rate D t r.natDegree t.natDegree u.natDegree ix loss s C.card) :
+    (ok:rate D r t u ix loss s C.card) :
     U.card≤ B+7251 := by
   let V:=U.filter fun j=>good D P S t j C≤1480000
   let W:=U.filter fun j=>¬good D P S t j C≤1480000
@@ -778,7 +778,7 @@ theorem scalar (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
     (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+loss) :
     Graph47 D U P (fun _=>1) 1 1 1 1 0 loss := by
   refine ⟨one_ne_zero,one_ne_zero,one_ne_zero,one_ne_zero,one_dvd _,one_dvd _,
-    isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp,one_dvd _,?_,?_,?_,?_,?_,?_,?_,?_⟩
+    isCoprime_one_left,isCoprime_one_left,by simp,by simp,by simp [Power52],one_dvd _,?_,?_,?_,?_,?_,?_,?_,?_⟩
   · intro j hj
     exact ⟨one_ne_zero,le_rfl,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left,isCoprime_one_left⟩
   · exact fun _ _=>isCoprime_one_right
@@ -832,17 +832,17 @@ theorem layer47 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
     (m loss drop:ℕ) (C:Finset I) (loC:∀i∈C,D.k i=0) (size:drop≤ C.card)
     (fits:∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+loss)
-    (lm:2*loss≤ D.n0+480) (b:LayerBudget47 D m loss drop) :
+    (lm:2*loss≤min 20000 (D.n0+800)) (b:LayerBudget47 D m loss drop) :
     U.card≤ LayerBound47 m := by
   obtain ⟨le,lo,tier⟩:=Graph47.reach D m ar
   have a:=Graph47.scalar inj deg graph (loss:=loss) (fun y hy=>(fits y hy).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
   obtain ⟨e⟩:=a.ledger ct cap (Graph47.ready_zero ct) C loC
   obtain ⟨M,w⟩:=Graph47.ground (U:=U) (D:=D) (P:=P) (S:=fun _=>1)
     (r:=1) (t:=1) (u:=1) (g:=1)
-  have pay: Graph47.Ledger.rate D 1 0 0 0 0 loss (LayerCap47 m) C.card := by
+  have pay: Graph47.Ledger.rate D 1 1 1 0 loss (LayerCap47 m) C.card := by
     have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
     unfold Graph47.Ledger.rate
-    rw [hx]
+    rw [hx,natDegree_one]
     unfold LayerBudget47 at b
     omega
   have sp:3*((1:K[X]).natDegree+(1:K[X]).natDegree+0)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)):=by

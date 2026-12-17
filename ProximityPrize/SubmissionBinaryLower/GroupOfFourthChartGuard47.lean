@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
-import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
+import ProximityPrize.SubmissionBinaryLower.NativeJetInputs52
 import ProximityPrize.SubmissionBinaryLower.P64C6Res
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
@@ -16,6 +16,373 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 
 variable {L:Type*} [Field L] [CharP L 2]
+
+/- For two possible slopes at a double point, the parity identity forces a common
+second jet on the more expensive branch. This lets the deck split the bonus across
+one more coefficient while retaining the same count bound. -/
+namespace Tip52
+
+private theorem cm0 (a b:L[X]): (a*b).coeff 0 = a.coeff 0*b.coeff 0:=by
+  simp [coeff_zero_eq_eval_zero]
+private theorem cm1 (a b:L[X]): (a*b).coeff 1 = a.coeff 0*b.coeff 1 + a.coeff 1*b.coeff 0:=by
+  rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp [Finset.sum_range_succ]
+
+private theorem cm2 (a b:L[X]): (a*b).coeff 2 =
+    a.coeff 0*b.coeff 2 + a.coeff 1*b.coeff 1 + a.coeff 2*b.coeff 0:=by
+  rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp [Finset.sum_range_succ]
+private theorem cm3 (a b:L[X]): (a*b).coeff 3 =
+    a.coeff 0*b.coeff 3 + a.coeff 1*b.coeff 2 + a.coeff 2*b.coeff 1 + a.coeff 3*b.coeff 0:=by
+  rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp [Finset.sum_range_succ]
+private theorem cm4 (a b:L[X]): (a*b).coeff 4 =
+    a.coeff 0*b.coeff 4 + a.coeff 1*b.coeff 3 + a.coeff 2*b.coeff 2 + a.coeff 3*b.coeff 1 + a.coeff 4*b.coeff 0:=by
+  rw [coeff_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  simp [Finset.sum_range_succ]
+
+private theorem coeffs (p:BiPoly L) (P:L[X]) (pn:p.natDegree≤5)
+    (ord:OrdinaryOrder p 2) (p11:(p.coeff 1).coeff 1=0) (p13:(p.coeff 1).coeff 3=0)
+    (p31:(p.coeff 3).coeff 1=0) (hz:P.coeff 0=0):
+    (p.eval P).coeff 0=0 ∧ (p.eval P).coeff 1=0 ∧
+    (p.eval P).coeff 2=(p.coeff 0).coeff 2 + (p.coeff 2).coeff 0*(P.coeff 1)^2 ∧
+    (p.eval P).coeff 3=(p.coeff 0).coeff 3+(p.coeff 1).coeff 2*P.coeff 1+
+      (p.coeff 2).coeff 1*(P.coeff 1)^2+(p.coeff 3).coeff 0*(P.coeff 1)^3 ∧
+    (p.eval P).coeff 4=(p.coeff 0).coeff 4+(p.coeff 2).coeff 2*(P.coeff 1)^2+
+      (p.coeff 4).coeff 0*(P.coeff 1)^4 + (p.coeff 2).coeff 0*(P.coeff 2)^2+
+      ((p.coeff 1).coeff 2+(p.coeff 3).coeff 0*(P.coeff 1)^2)*P.coeff 2:=by
+  have p00:=ord 0 0 (by decide)
+  have p10:=ord 1 0 (by decide)
+  have p01:=ord 0 1 (by decide)
+  have pp: (P*P).coeff 3=0:=by
+    rw [cm3,hz,zero_mul,mul_zero,add_zero,mul_comm (P.coeff 2),zero_add,CharTwo.add_self_eq_zero]
+  have sq:(P*P).coeff 4=(P.coeff 2)^2:=by
+    rw [cm4,hz,zero_mul,mul_zero,zero_add,add_zero,mul_comm (P.coeff 3),add_right_comm,
+      CharTwo.add_self_eq_zero,zero_add,pow_two]
+  rw [eval_eq_sum_range' (n:=6) (by omega)]
+  simp only [Finset.sum_range_succ,Finset.sum_range_zero,zero_add,pow_succ,pow_zero,one_mul,mul_one,
+    coeff_add,pp,sq,cm2,cm3,cm4,cm0,cm1,hz,p00,p01,p10,p11,p13,p31,
+    zero_mul,mul_zero,add_zero,zero_add]
+  ring_nf
+  simp
+
+private def leading (p:BiPoly L) (z:L):L:=(p.coeff 0).coeff 2 + (p.coeff 2).coeff 0*z^2
+private def side (p:BiPoly L) (z:L):L:=(p.coeff 0).coeff 4+(p.coeff 2).coeff 2*z^2+(p.coeff 4).coeff 0*z^4
+private theorem contact (p q:BiPoly L) (pn:p.natDegree≤5) (qn:q.natDegree≤5)
+    (fo:OrdinaryOrder p 2) (ho:OrdinaryOrder q 2)
+    (hodd:∀j:ℕ,j%2=1→q.coeff j=0)
+    (fodd:∀a b:ℕ,a%2=1→b%2=1→(p.coeff b).coeff a=0)
+    (fe:∀j,p.coeff (2*j+1)=(q.coeff (2*j)).derivative)
+    (P:L[X]) (hz:P.coeff 0=0) (g:p.eval P=q.eval P*P.derivative):
+    leading p (P.coeff 1)=leading q (P.coeff 1)*P.coeff 1 ∧
+    (q.eval P).coeff 2=leading q (P.coeff 1) ∧
+    ((q.eval P).coeff 2=0→(q.eval P).coeff 3=0→
+      side p (P.coeff 1)+(p.coeff 2).coeff 0*(P.coeff 2)^2=
+      (side q (P.coeff 1)+(q.coeff 2).coeff 0*(P.coeff 2)^2)*P.coeff 1):=by
+  obtain ⟨_,_,f2,_,f4⟩:=coeffs p P pn fo (fodd 1 1 rfl rfl) (fodd 3 1 rfl rfl) (fodd 1 3 rfl rfl) hz
+  have h1:=hodd 1 rfl
+  have h3:=hodd 3 rfl
+  obtain ⟨a,b,h2,hc,h4⟩:=coeffs q P qn ho (by rw [h1,coeff_zero]) (by rw [h1,coeff_zero])
+    (by rw [h3,coeff_zero]) hz
+  have der:P.derivative.coeff 0=P.coeff 1:=by simp [coeff_derivative]
+  refine ⟨?_,h2,?_⟩
+  · change _=leading q (P.coeff 1)*_
+    unfold leading
+    rw [←f2,g,cm2,a,b,der,h2,zero_mul,zero_mul,zero_add,zero_add]
+  intro c d
+  have f12:(p.coeff 1).coeff 2=(q.coeff 0).coeff 3:=by
+    rw [show p.coeff 1=(q.coeff 0).derivative from fe 0,coeff_derivative]
+    simp [CharTwo.two_eq_zero]
+  have f30:(p.coeff 3).coeff 0=(q.coeff 2).coeff 1:=by
+    rw [show p.coeff 3=(q.coeff 2).derivative from fe 1,coeff_derivative]
+    simp
+  rw [h1,h3] at hc h4
+  simp only [coeff_zero,zero_mul,add_zero] at hc h4
+  rw [f12,f30,←hc,d,zero_mul,add_zero] at f4
+  unfold side
+  rw [←f4,←h4,g,cm4,a,b,c,d,der]
+  simp
+
+private theorem sqinj {z w:L} (e:z^2=w^2):z=w:=by
+  have t:(z-w)^2=0:=by
+    rw [sub_sq,e,show (2:L)=0 from CharTwo.two_eq_zero,zero_mul,zero_mul,sub_zero,CharTwo.add_self_eq_zero]
+  exact sub_eq_zero.mp (by by_contra n;exact pow_ne_zero 2 n t)
+
+private theorem stiff (p q:BiPoly L)
+    (fo:OrdinaryOrder p 2) (ho:OrdinaryOrder q 2)
+    (ex:¬OrdinaryOrder p 3 ∨ ¬OrdinaryOrder q 3)
+    (f11:(p.coeff 1).coeff 1=0) (h11:(q.coeff 1).coeff 1=0)
+    {z w:L} (ne:z≠w) (h:leading q z=0) (f:leading p z=leading q z*z)
+    (g:leading p w=leading q w*w):
+    leading q w≠0 ∧ (p.coeff 2).coeff 0≠(q.coeff 2).coeff 0*z:=by
+  rw [h,zero_mul] at f
+  have zz : w^2-z^2≠0:=sub_ne_zero.mpr (fun e=>ne (sqinj e.symm))
+  have step (a:BiPoly L) (a0:leading a z=0):leading a w=(a.coeff 2).coeff 0*(w^2-z^2):=by
+    unfold leading at *
+    linear_combination a0
+  have next (a:BiPoly L) (o:OrdinaryOrder a 2) (one:(a.coeff 1).coeff 1=0)
+      (az:leading a z=0) (aw:leading a w=0):OrdinaryOrder a 3:=by
+    have v:(a.coeff 2).coeff 0=0:=by
+      rw [step a az] at aw
+      exact (mul_eq_zero.mp aw).resolve_right zz
+    unfold leading at az
+    rw [v,zero_mul,add_zero] at az
+    intro i j ij
+    by_cases lo:i+j<2
+    · exact o i j lo
+    rcases (show (i=0∧j=2)∨(i=1∧j=1)∨(i=2∧j=0) by omega) with
+      ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> assumption
+  have n:leading q w≠0:=by
+    intro m
+    rw [m,zero_mul] at g
+    exact ex.elim (fun v=>v (next p fo f11 f g)) (fun v=>v (next q ho h11 h m))
+  refine ⟨n,?_⟩
+  intro a
+  have d:leading q w*z = leading q w*w:=by
+    rw [←g,step p f,step q h,a]
+    ring
+  exact ne (mul_left_cancel₀ n d)
+
+theorem stiff_shift (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
+    (fo:OrdinaryOrder (shiftBi x y f) 2) (ho:OrdinaryOrder (shiftBi x y h) 2)
+    (ex:¬OrdinaryOrder (shiftBi x y f) 3 ∨ ¬OrdinaryOrder (shiftBi x y h) 3)
+    (hodd:∀j:ℕ,j%2=1→(shiftBi x y h).coeff j=0)
+    (fodd:∀a b:ℕ,a%2=1→b%2=1→((shiftBi x y f).coeff b).coeff a=0)
+    (fe:∀j,(shiftBi x y f).coeff (2*j+1)=((shiftBi x y h).coeff (2*j)).derivative)
+    {P W:L[X]} (p0:(taylor x P).eval 0=y) (w0:(taylor x W).eval 0=y)
+    (pg:f.eval P=h.eval P*P.derivative) (wg:f.eval W=h.eval W*W.derivative)
+    (ne:(taylor x P).coeff 1 ≠ (taylor x W).coeff 1)
+    (p2:(taylor x (h.eval P)).coeff 2=0):
+    (taylor x (h.eval W)).coeff 2≠0 ∧
+    ((taylor x (h.eval P)).coeff 3=0 → ∀Q:L[X],(taylor x Q).eval 0=y →
+       f.eval Q=h.eval Q*Q.derivative→ (taylor x Q).coeff 1=(taylor x P).coeff 1 →
+       (taylor x (h.eval Q)).coeff 2=0 → (taylor x (h.eval Q)).coeff 3=0 →
+       (taylor x Q).coeff 2=(taylor x P).coeff 2):=by
+  let a:=shiftBi x y f
+  let b:=shiftBi x y h
+  have contact' (R:L[X]) (r0:(taylor x R).eval 0=y) (rg:f.eval R=h.eval R*R.derivative):
+      leading a ((taylor x R).coeff 1)=leading b ((taylor x R).coeff 1)*(taylor x R).coeff 1 ∧
+      (taylor x (h.eval R)).coeff 2=leading b ((taylor x R).coeff 1) ∧
+      ((taylor x (h.eval R)).coeff 2=0→(taylor x (h.eval R)).coeff 3=0→
+        side a ((taylor x R).coeff 1)+(a.coeff 2).coeff 0*((taylor x R).coeff 2)^2=
+        (side b ((taylor x R).coeff 1)+(b.coeff 2).coeff 0*((taylor x R).coeff 2)^2)*(taylor x R).coeff 1):=by
+    have c:=contact a b ((shift_degree f x y).le.trans fc)
+      ((shift_degree h x y).le.trans (by omega)) fo ho hodd fodd fe (taylor x R-C y)
+      (by rw [coeff_zero_eq_eval_zero,eval_sub,r0,eval_C,sub_self]) (by
+        unfold a b
+        rw [shifted_eval,shifted_eval,rg,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero])
+    unfold b at c
+    rw [shifted_eval] at c
+    simpa only [coeff_sub,coeff_C,ite_eq_right (show (1:ℕ)≠0 by decide),ite_eq_right (show (2:ℕ)≠0 by decide),sub_zero] using c
+  obtain ⟨pf,ph,pd⟩:=contact' P p0 pg
+  obtain ⟨wf,wh,_⟩:=contact' W w0 wg
+  obtain ⟨n,c⟩:=stiff a b fo ho ex (fodd 1 1 rfl rfl) (by unfold b;rw [hodd 1 rfl,coeff_zero])
+    ne (ph.symm.trans p2) pf wf
+  refine ⟨wh ▸ n,?_⟩
+  intro p3 Q q0 qg q1 q2 q3
+  have d:=(contact' Q q0 qg).2.2 q2 q3
+  rw [q1] at d
+  have r:=pd p2 p3
+  apply sqinj
+  apply sub_eq_zero.mp
+  apply (mul_eq_zero.mp (show ((a.coeff 2).coeff 0-(b.coeff 2).coeff 0*(taylor x P).coeff 1)*
+    (((taylor x Q).coeff 2)^2-((taylor x P).coeff 2)^2)=0 from ?_)).resolve_left (sub_ne_zero.mpr c)
+  linear_combination d-r
+
+
+noncomputable def weight (d:Deck L) (k:List L):ℕ:=if k∈d.keys then d.wt k else 0
+private theorem take (d:Deck L) (e:Deck L):
+    (d.overlay e).cost=d.cost+e.cost+2*(∑ k∈e.keys,weight d k * e.wt k):=by
+  rw [Deck.overlay_cost]
+  simp only [weight,ite_mul,zero_mul]
+
+theorem base_reward (d:Deck L) {y z:L} {P:L[X]} (py:P.eval 0=y) (pz:P.coeff 1=z):
+    weight d [y]+weight d [y,z] ≤ d.reward P:=by
+  have h : keyMatches [y] P:=by simp [keyMatches,coeff_zero_eq_eval_zero,py]
+  have g : keyMatches [y,z] P:=by
+    rw [matches_cons]
+    simp only [keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,sectionTail_coeff,zero_add]
+    simp [py,pz]
+  let U : Finset (List L):={[y],[y,z]}
+  have sub : U.filter (·∈d.keys) ⊆ d.keys:=fun _ t=>(Finset.mem_filter.mp t).2
+  unfold Deck.reward
+  refine le_trans ?_ (Finset.sum_le_sum_of_subset sub)
+  rw [Finset.sum_filter]
+  unfold U
+  rw [Finset.sum_insert (by simp),Finset.sum_singleton]
+  simp [h,g,weight]
+
+private noncomputable def twin (y z w:L):Deck L where
+  keys:={[y],[y,z],[y,w]}
+  wt:=fun k=>if k=[y] then 32000 else 10256
+  pos:=by intro k hk;simp at hk;rcases hk with rfl|rfl|rfl <;>simp
+  unit:=by intro k _;split <;> decide
+
+private noncomputable def fork (y z w c:L):Deck L where
+  keys:={[y],[y,z],[y,w],[y,z,c]}
+  wt:=fun k=>if k=[y] then 24256 else if k=[y,w] then 18000 else 9000
+  pos:=by intro k hk;simp at hk;rcases hk with rfl|rfl|rfl|rfl <;>simp
+  unit:=by intro k _;split_ifs <;> decide
+
+private theorem two (P:L[X]) (y z:L):keyMatches [y,z] P ↔ P.eval 0=y ∧ P.coeff 1=z:=by
+  rw [matches_cons]
+  simp only [keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,
+    sectionTail_coeff,zero_add]
+  simp [eq_comm]
+private theorem more (P:L[X]) (y z c:L):keyMatches [y,z,c] P ↔ P.eval 0=y ∧ P.coeff 1=z ∧ P.coeff 2=c:=by
+  rw [matches_cons,two]
+  simp [sectionTail_coeff,←coeff_zero_eq_eval_zero,eq_comm]
+private theorem one (P:L[X]) (y:L):keyMatches [y] P ↔ P.eval 0=y:=by
+  simp [keyMatches,coeff_zero_eq_eval_zero]
+
+theorem twin_price (d:Deck L) {y z w:L} (ne:z≠w)
+    (h:weight d [y]≤18850) (i:weight d [y,z]≤18850) (j:weight d [y,w]≤18850)
+    (e:weight d [y]≤9425 ∨ weight d [y,z]+weight d [y,w]≤9425):
+    (d.overlay (twin y z w)).cost≤d.cost+2667404736:=by
+  rw [take]
+  unfold Deck.cost
+  simp [twin,ne]
+  omega
+
+theorem twin_pay (d:Deck L) {y z w:L} (ne:z≠w) (P:L[X])
+    (fit:P.eval 0=y→P.coeff 1=z∨P.coeff 1=w):
+    d.reward P+(if P.eval 0=y then 42256 else 0)≤(d.overlay (twin y z w)).reward P ∧
+      (d.overlay (twin y z w)).count P≤d.count P+2:=by
+  refine ⟨?_,(Deck.overlay_count _ _ _).trans (Nat.add_le_add_left ?_ _)⟩
+  · rw [Deck.overlay_reward]
+    apply Nat.add_le_add_left
+    unfold Deck.reward
+    by_cases a:P.eval 0=y
+    · rcases fit a with b|b <;>simp [twin,ne,ne.symm,one,two,a,b]
+    · simp [a]
+  · unfold Deck.count
+    change (∑ k∈({[y],[y,z],[y,w]}:Finset (List L)),if keyMatches k P then 1 else 0)≤_
+    rw [Finset.sum_insert (by simp),Finset.sum_insert (by simp [ne]),Finset.sum_singleton]
+    by_cases a:P.eval 0=y
+    · rcases fit a with b|b <;>simp [twin,ne,ne.symm,one,two,a,b]
+    · simp [twin,ne,one,two,a]
+
+theorem fork_price (d:Deck L) {y z w c:L} (ne:z≠w)
+    (h:weight d [y]≤18850) (i:weight d [y,z]≤18850) (j:weight d [y,w]=0)
+    (k:weight d [y,z,c]≤18850):
+    (d.overlay (fork y z w c)).cost≤d.cost+2667404736:=by
+  rw [take]
+  unfold Deck.cost
+  simp [fork,ne,j]
+  omega
+
+theorem fork_pay (d:Deck L) {y z w c:L} (ne:z≠w)
+    (h:0<weight d [y]) (i:0<weight d [y,z]) (P:L[X])
+    (fit:P.eval 0=y→P.coeff 1=z∨P.coeff 1=w) (qt:P.eval 0=y→P.coeff 1=z→P.coeff 2=c):
+    d.reward P+(if P.eval 0=y then 42256 else 0)≤(d.overlay (fork y z w c)).reward P ∧
+      (d.overlay (fork y z w c)).count P≤d.count P+2:=by
+  constructor
+  · rw [Deck.overlay_reward]
+    apply Nat.add_le_add_left
+    unfold Deck.reward
+    by_cases a:P.eval 0=y
+    · rcases fit a with b|b
+      · simp [fork,ne,ne.symm,one,two,more,a,b,qt a b]
+      · simp [fork,ne,ne.symm,one,two,more,a,b]
+    · simp [a]
+  · have head:[y]∈d.keys:=by by_contra e;simp [weight,e] at h
+    have next:[y,z]∈d.keys:=by by_contra e;simp [weight,e] at i
+    have eq:(d.overlay (fork y z w c)).keys=insert [y,z,c] (insert [y,w] d.keys):=by
+      ext k
+      simp only [Deck.overlay,fork,Finset.mem_union,Finset.mem_insert,Finset.mem_singleton]
+      constructor
+      · rintro (a|rfl|rfl|rfl|rfl) <;>simp [*,head,next]
+      · tauto
+    let f (k:List L):ℕ:=if keyMatches k P then 1 else 0
+    have inc (S:Finset (List L)) (k:List L):(∑v∈insert k S,f v)≤(∑v∈S,f v)+1:=by
+      by_cases a:k∈S
+      · rw [Finset.insert_eq_of_mem a];omega
+      · rw [Finset.sum_insert a]
+        have b:f k≤1:=by unfold f;split <;>decide
+        omega
+    unfold Deck.count
+    rw [eq]
+    exact (inc _ _).trans (Nat.add_le_add_right (inc _ _) _)
+
+
+theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
+    (fo:OrdinaryOrder (shiftBi x y f) 2) (ho:OrdinaryOrder (shiftBi x y h) 2)
+    (ex:¬OrdinaryOrder (shiftBi x y f) 3 ∨ ¬OrdinaryOrder (shiftBi x y h) 3)
+    (hodd:∀j:ℕ,j%2=1→(shiftBi x y h).coeff j=0)
+    (fodd:∀a b:ℕ,a%2=1→b%2=1→((shiftBi x y f).coeff b).coeff a=0)
+    (fe:∀j,(shiftBi x y f).coeff (2*j+1)=((shiftBi x y h).coeff (2*j)).derivative)
+    (V:Finset L) (size:V.card=2) (d:Deck L)
+    (weight_eq:∀k:List L,k.head?=some y→ weight d k=0 ∨ weight d k=9425 ∨ weight d k=18850)
+    (F:L[X]→Prop)
+    (graph:∀P,F P→ h.eval P≠0 ∧ f.eval P=h.eval P*P.derivative)
+    (raw:∀P,F P→ d.reward (taylor x P)=9425*rootMultiplicity x (h.eval P))
+    (full:∀z∈V,∃P,F P∧(taylor x P).eval 0=y∧(taylor x P).coeff 1=z)
+    (hit:∀P,F P→(taylor x P).eval 0=y→(taylor x P).coeff 1∈V):
+    ∃e:Deck L,e.cost≤d.cost+2667404736 ∧ ∀P,F P→
+      d.reward (taylor x P)+(if (taylor x P).eval 0=y then 42256 else 0) ≤ e.reward (taylor x P) ∧
+      e.count (taylor x P)≤d.count (taylor x P)+2:=by
+  have lo:=weight_eq [y] rfl
+  have lim (k:List L) (hh:k.head?=some y):weight d k≤18850:=by
+    have c:=weight_eq k hh
+    omega
+  have v (P:L[X]) (hp:F P) (py:(taylor x P).eval 0=y) {z:L} (pz:(taylor x P).coeff 1=z)
+      (i:ℕ) (budget:9425*i < weight d [y]+weight d [y,z]):(taylor x (h.eval P)).coeff i=0:=by
+    have a:=base_reward d py pz
+    rw [raw P hp] at a
+    have ne:= (graph P hp).1
+    have lb:i+1≤rootMultiplicity x (h.eval P):=by omega
+    have b:=(le_rootMultiplicity_iff ne).mp lb
+    obtain ⟨c,e⟩:=b
+    apply X_pow_dvd_iff.mp _ _ (show i < i+1 by omega)
+    rw [e,taylor_mul,taylor_pow]
+    simp [taylor_apply,add_comm]
+  have reg (z w:L) (ne:z≠w) (eq:V={z,w}) (h0:weight d [y]=18850)
+      (pos:0<weight d [y,z]):
+      weight d [y,w]=0 ∧ (weight d [y,z]=18850→∃c:L,∀P,F P→(taylor x P).eval 0=y→
+        (taylor x P).coeff 1=z→(taylor x P).coeff 2=c):=by
+    obtain ⟨P,hp,py,pz⟩:=full z (by simp [eq])
+    obtain ⟨W,hw,wy,wz⟩:=full w (by simp [eq])
+    have n:(taylor x P).coeff 1≠(taylor x W).coeff 1:=by rwa [pz,wz]
+    obtain ⟨r,u⟩:=stiff_shift f h x y fc hc fo ho ex hodd fodd fe py wy (graph P hp).2
+      (graph W hw).2 n (v P hp py pz 2 (by omega))
+    constructor
+    · by_contra hh
+      exact r (v W hw wy wz 2 (by omega))
+    · intro big
+      refine ⟨(taylor x P).coeff 2,?_⟩
+      intro Q hq qy qz
+      exact u (v P hp py pz 3 (by omega)) Q qy (graph Q hq).2 (qz.trans pz.symm)
+        (v Q hq qy qz 2 (by omega)) (v Q hq qy qz 3 (by omega))
+  by_cases heavy:weight d [y]=18850 ∧ ∃z∈V,weight d [y,z]=18850
+  · obtain ⟨h0,z,hz,big⟩:=heavy
+    obtain ⟨w,ne,eq⟩:∃w:L,z≠w∧V={z,w}:=by
+      obtain ⟨a,b,ab,e⟩:=Finset.card_eq_two.mp size
+      rw [e,Finset.mem_insert,Finset.mem_singleton] at hz
+      rcases hz with rfl|rfl
+      · exact ⟨_,ab,e⟩
+      · exact ⟨_,ab.symm,e.trans (Finset.pair_comm _ _)⟩
+    obtain ⟨no,has⟩:=reg z w ne eq h0 (by omega)
+    obtain ⟨c,ct⟩:=has big
+    refine ⟨d.overlay (fork y z w c),fork_price d ne (lim _ rfl) (lim _ rfl) no (lim _ rfl),?_⟩
+    intro P hp
+    exact fork_pay d ne (by omega) (by omega) _ (fun py=>by simpa [eq] using hit P hp py) (ct P hp)
+  · obtain ⟨z,w,ne,eq⟩:=Finset.card_eq_two.mp size
+    have easy:weight d [y]≤9425 ∨ weight d [y,z]+weight d [y,w]≤9425:=by
+      by_cases hi:weight d [y]=18850
+      · right
+        have zz:weight d [y,z]≠18850:=fun k=>heavy ⟨hi,z,by simp [eq],k⟩
+        have ww:weight d [y,w]≠18850:=fun k=>heavy ⟨hi,w,by simp [eq],k⟩
+        have zc:=weight_eq [y,z] rfl
+        have wc:=weight_eq [y,w] rfl
+        by_cases pos:0<weight d [y,z]
+        · rw [(reg z w ne eq hi pos).1];omega
+        · omega
+      · left;omega
+    refine ⟨d.overlay (twin y z w),twin_price d ne (lim _ rfl) (lim _ rfl) (lim _ rfl) easy,?_⟩
+    intro P hp
+    exact twin_pay d ne _ (fun py=>by simpa [eq] using hit P hp py)
+
+end Tip52
 
 namespace Deck
 
@@ -224,9 +591,10 @@ theorem low_boost47 [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
     (first:∀e∈E.entries,e.1=[y]→ e.2≤ m)
     (second:(E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m)
     (U:Finset L) (size:U.card≤ m+1)
+    (other:¬(m=2 ∧ U.card=2))
     (rich : m=2 → 3≤ U.card → ∀z∈U,∃P:L[X],
         P.eval 0=y ∧ P.coeff 1=z ∧ eventReward E.entries P≤2) :
-    ∃ d:Deck L,d.cost ≤ 9425^2*eventCost E.entries+(if k=0 then 42256^2/2 else 2783430891) ∧
+    ∃ d:Deck L,d.cost ≤ 9425^2*eventCost E.entries+(if k=0 then 42256^2/2 else 2667404736) ∧
     ∀ P:L[X], (m≠1 → P.eval 0=y→ P.coeff 1∈U) →
       9425*eventReward E.entries P+(if P.eval 0=y then 42256 else 0)≤ d.reward P ∧ d.count P ≤ eventReward E.entries P+2 := by
   obtain ⟨d,c,rwds,keys,wts⟩:=raw_deck47 E.entries E.distinct E.positive E.nonemptyKey
@@ -333,7 +701,7 @@ private theorem low_rec47 (B : ℕ) (p q : BiPoly L) (d e : ℕ)
     (dp : 0< d) (ep : 0< e) (pd : p.natDegree≤ d) (qd : q.natDegree≤ e)
     (pn : p≠0) (qn : q≠0) (prim : residue p≠0 ∨ residue q≠0) :
     ∀ (y:L) (m:ℕ), (¬OrdinaryOrder (shiftBi 0 y p) (m+1) ∨ ¬OrdinaryOrder (shiftBi 0 y q) (m+1)) →
-    ∃ R : LocalReceipt B p q d e, (∀e∈R.events,e.1=[y]→ e.2≤ m) ∧
+    ∃ R : LocalReceipt B p q d e, (∀e∈R.events,e.1.head?=some y→ e.2≤ m) ∧
       (R.events.map (pair47 y)).sum≤ m := by
   obtain ⟨cap,hcap,Er,spend⟩ := extract_local_budget_roots B p q d e dp ep pd qd pn qn prim
   let E := Er.core
@@ -382,9 +750,9 @@ private theorem low_rec47 (B : ℕ) (p q : BiPoly L) (d e : ℕ)
 
   · intro e he first
     obtain ⟨t,ht,et⟩ := List.mem_flatMap.mp he
-    have eq := t.entries_singleton_weight e et (by rw [first]; rfl)
-    rw [eq] at first ⊢
-    exact bound t ht (by simpa using first)
+    obtain ⟨r,er⟩:=t.entries_head e et
+    exact (t.entries_weight_le (E.admissible t ht) e et).trans
+      (bound t ht (by simpa [er] using first))
   · exact sec47 y m E.trees E.admissible E.distinct bound
 
 private theorem resultant_swappedLow47 (f h : BiPoly L) : resultant h f 4 5=resultant f h 5 4 := by
@@ -417,7 +785,7 @@ theorem low_chart47 (B : ℕ) (f h : BiPoly L) (x : L)
     (y:L) (m:ℕ)
     (hm:¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1)) :
     ∃ E : ChartEvents (taylor x (resultant f h 5 4)) 0,
-    (∀e∈E.entries,e.1=[y]→ e.2≤ m) ∧
+    (∀e∈E.entries,e.1.head?=some y→ e.2≤ m) ∧
     (E.entries.map (fun e => if e.1.length=2 ∧ e.1.head?=some y then e.2 else 0)).sum≤ m ∧ ∀ P : L[X],
       h.eval P≠0 → f.eval P=h.eval P*P.derivative → rootMultiplicity x (h.eval P)≤ B →
       eventReward E.entries (taylor x P)=rootMultiplicity x (h.eval P) := by
@@ -581,9 +949,10 @@ theorem finite_low_deck47 (B : ℕ) (f h : BiPoly L) (x y : L)
     (fo : OrdinaryOrder (shiftBi x y f) m) (ho : OrdinaryOrder (shiftBi x y h) m)
     (exactm : ¬OrdinaryOrder (shiftBi x y f) (m+1) ∨ ¬OrdinaryOrder (shiftBi x y h) (m+1))
     (hodd : ∀j:ℕ,j%2=1→ (shiftBi x y h).coeff j=0)
-    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0) :
+    (fodd : ∀a b:ℕ,a%2=1→ b%2=1→((shiftBi x y f).coeff b).coeff a=0)
+    (fe : ∀j,(shiftBi x y f).coeff (2*j+1)=((shiftBi x y h).coeff (2*j)).derivative) :
     ∃ d:Deck L, d.cost ≤ 9425^2*(rootMultiplicity x (resultant f h 5 4)) +
-      (if k=0 then 42256^2/2 else 2783430891) ∧
+      (if k=0 then 42256^2/2 else 2667404736) ∧
     ∀ P : L[X], h.eval P≠0 → f.eval P=h.eval P*P.derivative →
       rootMultiplicity x (h.eval P)≤ B →
       9425*rootMultiplicity x (h.eval P)+(if P.eval x=y then 42256 else 0)≤ d.reward (taylor x P) ∧
@@ -600,14 +969,49 @@ theorem finite_low_deck47 (B : ℕ) (f h : BiPoly L) (x y : L)
     refine ⟨taylor x P,py,pz,?_⟩
     rw [earn P hn gr le]
     exact ((slope P gr (by omega) py).2 mm (cnt.trans vu) hn).trans mm.le
-  obtain ⟨d,cost,reward⟩ := low_boost47 E y k m low shape one two V (vu.trans sz) rich
+  have tn : taylor x (resultant f h 5 4)≠0 :=
+    fun z => rn ((taylorEquiv x).injective (by simpa using z))
+  have cap : eventCost E.entries ≤ rootMultiplicity x (resultant f h 5 4) := by
+    rw [←rootMultiplicity_taylorLow47 _ _ rn,le_rootMultiplicity_iff tn,C_0,sub_zero]
+    simpa only [zero_add] using E.spend
+  by_cases pair:m=2 ∧ V.card=2
+  · obtain ⟨rfl,szV⟩:=pair
+    obtain ⟨d,c,raw,keys,wts⟩:=raw_deck47 E.entries E.distinct E.positive E.nonemptyKey
+    have ws (s:List L) (hy:s.head?=some y):
+        Tip52.weight d s=0 ∨ Tip52.weight d s=9425 ∨ Tip52.weight d s=18850:=by
+      unfold Tip52.weight
+      by_cases h:s∈d.keys
+      · obtain ⟨n,hn⟩:=(keys _).mp h
+        have wt:d.wt s=9425*n:=wts (s,n) hn
+        have le:n≤2:=one (s,n) hn hy
+        rw [ite_eq_left h,wt]
+        omega
+      · exact Or.inl (ite_eq_right h)
+    let F (P:L[X]):Prop:=h.eval P≠0 ∧ f.eval P=h.eval P*P.derivative ∧ rootMultiplicity x (h.eval P)≤ B
+    have full (z:L) (hz:z∈V):∃P,F P ∧ (taylor x P).eval 0=y ∧ (taylor x P).coeff 1=z:=by
+      obtain ⟨_,P,py,pz,hp⟩:=Finset.mem_filter.mp hz
+      exact ⟨P,hp,py,pz⟩
+    have hit (P:L[X]) (hp:F P) (py:(taylor x P).eval 0=y):(taylor x P).coeff 1∈V:=
+      Finset.mem_filter.mpr ⟨(slope P hp.2.1 (by decide) py).1,P,py,rfl,hp⟩
+    have value (P:L[X]) (hp:F P):d.reward (taylor x P)=9425*rootMultiplicity x (h.eval P):=by
+      rw [(raw _).1,earn P hp.1 hp.2.1 hp.2.2]
+    obtain ⟨e,price,pay⟩:=Tip52.branch f h x y fc hc fo ho exactm hodd fodd fe V szV d ws F
+      (fun _ hp=>⟨hp.1,hp.2.1⟩) value full hit
+    refine ⟨e,?_,?_⟩
+    · rw [c] at price
+      rw [ite_eq_right (show k≠0 by omega)]
+      exact price.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ cap) _)
+    intro P pn eq b
+    have hp:F P:=⟨pn,eq,b⟩
+    obtain ⟨reward,count⟩:=pay P hp
+    rw [value P hp,show (taylor x P).eval 0=P.eval x by simp [taylor_apply]] at reward
+    have cnt:=(raw (taylor x P)).2
+    rw [earn P pn eq b] at cnt
+    exact ⟨reward,count.trans (Nat.add_le_add_right cnt _)⟩
+  obtain ⟨d,cost,reward⟩ := low_boost47 E y k m low shape
+    (fun e he first=>one e he (by rw [first];rfl)) two V (vu.trans sz) pair rich
   refine ⟨d,?_,?_⟩
-  · have tn : taylor x (resultant f h 5 4)≠0 :=
-      fun z => rn ((taylorEquiv x).injective (by simpa using z))
-    have cap : eventCost E.entries ≤ rootMultiplicity x (resultant f h 5 4) := by
-      rw [←rootMultiplicity_taylorLow47 _ _ rn,le_rootMultiplicity_iff tn,C_0,sub_zero]
-      simpa only [zero_add] using E.spend
-    exact cost.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ cap) _)
+  · exact cost.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ cap) _)
   · intro P pn eq b
     have r := reward (taylor x P) (fun mm py=>Finset.mem_filter.mpr
       ⟨(slope P eq mm py).1,P,py,rfl,pn,eq,b⟩)
@@ -651,8 +1055,8 @@ private theorem sep47 (p:Q) (ip:Irreducible p) : ∃ k j, ¬p ∣ (g.F.coeff k).
   rw [ht, natDegree_C,natDegree_eq_zero_of_isUnit ur] at l
   exact (by omega)
 
-theorem boundCoeffs47 (cap:g.WF≤5616000) (k j : ℕ) :
-    ((g.F.coeff k).coeff j).natDegree ≤ 5616000 ∧ seedDegree ((g.F.coeff k).coeff j)≤1811 := by
+theorem boundCoeffs47 (cap:g.WF≤5618000) (k j : ℕ) :
+    ((g.F.coeff k).coeff j).natDegree ≤ 5618000 ∧ seedDegree ((g.F.coeff k).coeff j)≤1811 := by
   let r := (g.F.coeff k).coeff j
   constructor
   · by_cases eq : r=0
@@ -679,7 +1083,7 @@ noncomputable def bad47 (z:K) (v:L) : Prop :=
   ∀ k j:ℕ, (((g.F.coeff k).coeff j).map (spec47 z)).eval v=0
 
 private def Guard (p:Q) : Prop := ∃b:K[X], b≠0 ∧
-  b.natDegree ≤ 5616000*seedDegree p+p.natDegree*1811 ∧
+  b.natDegree ≤ 5618000*seedDegree p+p.natDegree*1811 ∧
   ∀ (z:K) (v:L), (p.map (spec47 z))≠0 → (p.map (spec47 z)).eval v=0 → bad47 g z v → b.eval z=0
 
 private theorem avoidConst47 (p:Q) (dp:p.natDegree=0) : Guard g p := by
@@ -690,7 +1094,7 @@ private theorem avoidConst47 (p:Q) (dp:p.natDegree=0) : Guard g p := by
   rw [he,eval_C] at ev
   exact (nz (he.trans (by rw [ev,C_0]))).elim
 
-private theorem avoidPrime47 (cap:g.WF≤5616000) (p:Q) (ip:Irreducible p) : Guard g p := by
+private theorem avoidPrime47 (cap:g.WF≤5618000) (p:Q) (ip:Irreducible p) : Guard g p := by
   by_cases dz : p.natDegree=0
   · exact avoidConst47 g p dz
   obtain ⟨k,j,nd⟩ := sep47 g p ip
@@ -709,7 +1113,7 @@ private theorem avoidPrime47 (cap:g.WF≤5616000) (p:Q) (ip:Irreducible p) : Gua
     rw [resultant_map_map] at h
     exact ι.injective (h.trans (map_zero ι).symm)
 
-private theorem avoid47 (cap:g.WF≤5616000) (p:Q) : Guard g p := by
+private theorem avoid47 (cap:g.WF≤5618000) (p:Q) : Guard g p := by
   induction p using WfDvdMonoid.induction_on_irreducible with
   | zero => exact avoidConst47 g 0 natDegree_zero
   | unit u hu => exact avoidConst47 g u (natDegree_eq_zero_of_isUnit hu)
@@ -729,7 +1133,7 @@ private theorem avoid47 (cap:g.WF≤5616000) (p:Q) : Guard g p := by
 def Clean (z:K) : Prop :=
   (∀v:L, ¬bad47 g z v) ∧ wdeg wY (evalZContact g.F z)=g.WF
 
-theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5616000) :
+theorem clean47 (l:5242874≤ g.WF) (cap:g.WF≤5618000) :
     ∃A:Finset K,A.card≤21000000000 ∧ ∀z:K,z∉A→ Clean g z := by
   classical
   have hw := (wdeg_le_iff _ _ _).mp g.fw.le

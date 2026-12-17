@@ -41,11 +41,11 @@ namespace Pen
 variable {b:Batch g p i} (l:Pen b)
 
 theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
-    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
+    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=2000) (sub:U⊆(l.V.erase z).erase y)
     (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree)
     (x:F):
-      95*(2*v4 i x (b.row z (l.sub hz)).J+2*v4 i x (b.row z (l.sub hz)).Δ+7*v4 i x (loc (Twin.triple49 (b.row z (l.sub hz)).D))) ≤
-      95*(4*v4 i x (b.cross z y)+3*v4 i x b.B+5*v4 i x r.l+
+      1995*(2*v4 i x (b.row z (l.sub hz)).J+2*v4 i x (b.row z (l.sub hz)).Δ+7*v4 i x (loc (Twin.triple49 (b.row z (l.sub hz)).D))) ≤
+      1995*(4*v4 i x (b.cross z y)+3*v4 i x b.B+5*v4 i x r.l+
        5*v4 i x (b.row z (l.sub hz)).E+4*v4 i x (p.BB z))+
        ∑w∈U,l.flux49 x w:=by
   let a:=b.row z (l.sub hz)
@@ -80,10 +80,10 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     unfold a at *
     omega
 
-theorem flux_sum49 (U:Finset K) (card:U.card=100) (sub:U⊆l.V) (G:Finset F):
-    (∑x∈G,∑w∈U,l.flux49 x w)≤8546000:=by
+theorem flux_sum49 (U:Finset K) (card:U.card=2000) (sub:U⊆l.V) (G:Finset F):
+    (∑x∈G,∑w∈U,l.flux49 x w)≤209248000:=by
   rw [Finset.sum_comm]
-  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤85460:=by
+  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤104624:=by
     have h:=sub hw
     have m:=l.ld _ h
     have e:=(b.row _ (l.sub h)).acaps.2.2.1
@@ -95,11 +95,11 @@ theorem flux_sum49 (U:Finset K) (card:U.card=100) (sub:U⊆l.V) (G:Finset F):
   exact (Finset.sum_le_sum bd).trans (by rw [Finset.sum_const,card];norm_num)
 
 theorem bound49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
-    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
+    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=2000) (sub:U⊆(l.V.erase z).erase y)
     (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree):
-    95*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+7*(b.row z (l.sub hz)).D.n3) ≤
-    95*(4*(b.cross z y).natDegree+3*b.B.natDegree+5*r.l.natDegree+
-      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+8546000:=by
+    1995*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+7*(b.row z (l.sub hz)).D.n3) ≤
+    1995*(4*(b.cross z y).natDegree+3*b.B.natDegree+5*r.l.natDegree+
+      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+209248000:=by
   let a:=b.row z (l.sub hz)
   let T:=loc (Twin.triple49 a.D)
   let G:Finset F:=((a.J.map i).roots.toFinset ∪ (a.Δ.map i).roots.toFinset) ∪ (T.map i).roots.toFinset

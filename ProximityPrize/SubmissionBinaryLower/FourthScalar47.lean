@@ -20,7 +20,7 @@ structure Caps (t l v D u T e : ℤ) : Prop where
   u0 : 0 ≤ u
   T0 : 0 ≤ T
   high : 3*v ≤ e
-  short : 1000*t+1310*l ≤ 302400000+1195*v
+  short : 1000*t+1310*l ≤ 303070000+1195*v
   syz : D+2*(l+u)+T ≤ 2*t+4*l-4*v-5
   raw : e ≤ 3*t-2097156+2*(D+2*(l+u)+T)
 
@@ -91,7 +91,7 @@ variable {t l v D u T e : ℤ}
 
 private theorem unpack (b : Caps t l v D u T e) :
     0≤ t ∧ 0≤ l ∧ 0≤ v ∧ 0≤ D ∧ 0≤ u ∧ 0≤ T ∧ 3*v≤ e ∧
-    1000*t+1310*l≤302400000+1195*v ∧ D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+    1000*t+1310*l≤303070000+1195*v ∧ D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
     e≤3*t-2097156+2*(D+2*(l+u)+T) :=
   ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 

@@ -140,11 +140,11 @@ theorem flux_nn (x:F) (w:K):0≤ l.flux49 x w:=by
   omega
 
 theorem cheap49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
-    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
+    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=2000) (sub:U⊆(l.V.erase z).erase y)
     (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree)
     (x:F) (ht:0< v4 i x b.T):
     ∃A:K[X],A≠0∧g.t∣A*p.FF z∧g.t∣A*p.dd g z ∧
-       95*(4*v4 i x A)≤95*(4*v4 i x (b.cross z y)+2*v4 i x b.B+2*v4 i x r.l)
+       1995*(4*v4 i x A)≤1995*(4*v4 i x (b.cross z y)+2*v4 i x b.B+2*v4 i x r.l)
          +∑w∈U,l.flux49 x w:=by
   obtain ⟨w,inj,su,lim,pay⟩:=choose_six49 U card (l.flux49 x) (fun y=>v4 i x (l.L y)) (l.flux_nn x)
   have hw (j:Fin 6):w j∈l.V:=Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (sub (su j)))

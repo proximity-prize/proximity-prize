@@ -10,7 +10,7 @@ open B6401FactorBound (G_val)
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
 open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
 open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate regular_capture_cleared)
+open B6407MixedTotal (regular three interpolate)
 open B6407GateOrdinary (count)
 open B6407HybridP64 (linePow eval_linePow)
 open B6407IntFarkas (CapWitness)
@@ -55,12 +55,12 @@ theorem tester_cap (q H e β:ℕ):
   unfold tester51
   linarith only [t]
 
-theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5556000)
+theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5558700)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
     (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
-    (small:312*(count f.k 0+count f.k 1+count f.k 3+exceptional f)≤312*92000+B+8288*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
+    (small:312*(count f.k 0+count f.k 1+count f.k 3+exceptional f)≤312*90000+B+8288*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
     (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β):
     let H:=mixed q f.F
     let T:=446245000*q
@@ -78,7 +78,7 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5556000)
     let W:=workload f U L t.natDegree B+10360*e
     have hpos:=positive51 f hq wfLo U L t.natDegree B o d e β bl height lower _ (part f kcap) pass
     have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
-    have hRegLo:312*2005152≤312*(regular f).card+B+8288*t.natDegree:=by have:=part f kcap;omega
+    have hRegLo:312*2007152≤312*(regular f).card+B+8288*t.natDegree:=by have:=part f kcap;omega
     have hd:1048575*13537≤ W∧1048575*13532≤ W-f.WF∧f.WF≤ W:=by
       unfold W workload gate2Weight A48
       omega

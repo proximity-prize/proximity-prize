@@ -9,7 +9,7 @@ open B6401FactorBound (G_val)
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
 open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
 open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate regular_capture_cleared)
+open B6407MixedTotal (regular three interpolate)
 open B6407GateOrdinary (count)
 open B6407HybridP64 (linePow eval_linePow)
 open B6407IntFarkas (CapWitness)
@@ -30,7 +30,7 @@ open Tangent47
 namespace Motion48
 
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5556000)
+    (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5558700)
     (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
     :
     gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
@@ -79,7 +79,7 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
       2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤146300000)
 
 def gateWitness (q:ℕ):CapWitness:=
-  ⟨true,682,7443547423,200,187,430059,6966404931,(if q=1 then 7443636157 else 14887272314),0,0⟩
+  ⟨true,682,7443547423,200,187,429979,6967700506,(if q=1 then 7443636157 else 14887272314),0,0⟩
 
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)

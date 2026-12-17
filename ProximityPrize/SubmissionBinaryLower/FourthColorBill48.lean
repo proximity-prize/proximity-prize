@@ -32,7 +32,7 @@ def tCut50 (D:KerD45Data) (t:K[X]):=
   t.natDegree-(EuclideanDomain.gcd t (D.gj 0)).natDegree
 
 def shade49 (D:KerD45Data) (r t u:K[X]) (ix loss c:ℕ) (s:ℤ):Prop:=
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1330000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+
     7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
     8223387500*(r.natDegree:ℤ)+9665000000*(t.natDegree:ℤ)+8578710000*(ix:ℤ)+1086000000*(u.natDegree:ℤ)+

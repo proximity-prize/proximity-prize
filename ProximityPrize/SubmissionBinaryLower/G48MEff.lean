@@ -9,9 +9,10 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Move48.Eff {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
-    {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5):
-    9176*1478821+312*(2097152-x 4-x 5-x 6-ee)+2300*x 6+10346*j-1+8288*dt+6224*x 4+
-      6640*db+2072*(4194300+x 1)≤23580000000:=by
+    (need:Move48.needs52 x db dt du ix back) {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5):
+    9176*1478741+312*(2097152-x 4-x 5-x 6-ee)+2300*x 6+10346*j-1+8288*dt+6224*x 4+
+      6640*db+2072*(4194300+x 1)≤23579500000:=by
+  unfold Move48.needs52 at need
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

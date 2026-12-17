@@ -467,7 +467,7 @@ theorem fit_load_of_low_gap (D:KerD45Data) (upper:D.W_F<5872020)
   have g:=B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
   have h:=D.hWF_lo
   have many:=D.hAz_card
-  change 1478821≤ D.Az.card at many
+  change 1478741≤ D.Az.card at many
   rw [Finset.sum_sub_distrib,Finset.sum_const] at g
   simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
   have cast:((∑ i∈D.Az,2*D.k i:ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ):=by
@@ -799,6 +799,7 @@ inductive Route where
   | quotient
   | even
   | fourth
+  | eighth52
   | root41
   | tilt41
   | logarithm
@@ -810,7 +811,8 @@ def Route.cap (t:Route) (n u rho:ℤ):ℤ:=
   | .even=> n/4
   | .root41=> u+3
   | .tilt41=> n/4
-  | .fourth=> rho
+  | .fourth=> n/2+7
+  | .eighth52=> rho
   | _=> 0
 
 def Route.point (t:Route) (G J W R T v:ℤ):Prop:=
@@ -818,7 +820,8 @@ def Route.point (t:Route) (G J W R T v:ℤ):Prop:=
   | .product=> R+T-(R+T)%2≤v
   | .quotient=> (R+T)%2=0∧G-G%2≤v
   | .even=> W%2=0∧(R+T)%2=0∧G%2=0∧J%2=0 ∧ ∃ U:ℤ,2*U=R-T∧T+U-U%2≤ v
-  | .fourth=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧v=R∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
+  | .fourth=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧R+T-(R-T)%8≤v∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
+  | .eighth52=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧(R-T)%8=0∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
   | .root41=> W%2=0∧(R-T)%4=0∧G%2=0∧G-G%4≤v
   | .tilt41=> W%2=0∧(R-T)%4=0∧G%4=0 ∧
       ∃ ξ ψ:ℤ,2*ξ=W-2*R∧2*ψ=G+J-2*R ∧
@@ -855,12 +858,44 @@ private theorem derivative_root41 {g ν V:E} {u:ℤ}
   rw [spatialDegree_pow dv]
   omega
 
+private theorem derivative_ratio52 {R T ν U:E} {n:ℤ} (tn:T≠0)
+    (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+    (low: ∃ h:E,deg (ν+h^8)<8) (ue:R/T=U^4) (du: ∂ U≠0):
+    deg ((∂ U)^4*T^2)≤(n/2+2*deg T)/2+7:=by
+  obtain ⟨h,hh⟩:=low
+  let L:=U+h^2
+  have dl: ∂ L=∂ U:=by unfold L;rw [rationalDerivative_add,rationalDerivative_square,add_zero]
+  have ln:L≠0:=by
+    intro z;apply du;rw [←dl,z]
+    exact (rational_derivative_eq_zero_iff_square _).mpr ⟨0,by simp⟩
+  have form:L^4=(R+ν*T)/T+(ν+h^8):=by
+    have f:(R+ν*T)/T=R/T+ν:=by rw [add_div,mul_div_cancel_right₀ _ tn]
+    unfold L
+    rw [show (U+h^2)^4=U^4+(h^2)^4 from add_pow_char_pow _ _ 2 2,←pow_mul,←ue,f,
+      add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
+  have cap:deg (L^4)≤ n/4-deg T+7:=by
+    have nn:=pow_ne_zero 4 ln
+    rw [form] at nn ⊢
+    apply cap_add _ (fun _=> by omega) nn
+    intro z
+    have rn:R+ν*T≠0:=fun hh=>z (by rw [hh,zero_div])
+    rw [spatialDegree_div rn tn]
+    have h:=rd.resolve_left rn
+    omega
+  have bound:=rational_derivative_spatial_degree_le L (dl ▸ du)
+  rw [dl] at bound
+  rw [spatialDegree_pow ln] at cap
+  rw [spatialDegree_mul (pow_ne_zero _ du) (pow_ne_zero _ tn),spatialDegree_pow du,spatialDegree_pow tn]
+  omega
+
 private theorem fourth_split41 (R T ν g J r w:E) (n u:ℤ)
     (tn:T≠0) (gn:g≠0) (jn:J≠0) (wn:w≠0)
     (rn:R≠0) (r0:r≠0) (ro: ∀ x:F,ord x r=ord x R)
     (eq:w=r^2+g*J) (low: ∃ h:E,deg (ν+h^4)<4)
     (gu:g+ν≠0→deg (g+ν)≤ u) (u0:0≤ u)
     (td:4*deg T≤ n) (dg: ∂ g=0) (dw: ∂ w=0)
+    (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+    (low8: ∃ h:E,deg (ν+h^8)<8) (ratio: ∃ U:E,R/T=U^4)
     (flat: ∀ x:F,(ord x R-ord x T)%4=0):
     ∃ (t:Route) (v:E),v≠0∧deg v≤t.cap (n/2+2*deg T) u (deg R) ∧
       ∀ x:F,t.point (ord x g) (ord x J) (ord x w) (ord x R) (ord x T) (ord x v):=by
@@ -892,17 +927,36 @@ private theorem fourth_split41 (R T ν g J r w:E) (n u:ℤ)
         ord_mul x gn jn,ord_pow x r0,ro] at o
       exact o
     by_cases dx: ∂ ξ=0
-    · refine ⟨.fourth,R,rn,le_rfl,?_⟩
-      intro x
+    · obtain ⟨U,ue⟩:=ratio
+      have un:U≠0:=fun z=> div_ne_zero rn tn (by rw [ue,z,zero_pow (by decide)])
+      have oo (x:F):ord x R-ord x T=4*ord x U:=by
+        rw [←ord_div x rn tn,ue,ord_pow x un]
+        rfl
       have dy: ∂ ψ=0:=by
         have d: ∂ (1:E)=0:=(rational_derivative_eq_zero_iff_square _).mpr ⟨1,by simp⟩
         unfold ψ;rw [rationalDerivative_add,dx,d,add_zero]
-      have yo:=flat_order yn dy x
-      have yl:=oy x
-      have xo:=flat_order xn dx x
-      have xl:=ox x
-      have rt:=flat x
-      refine ⟨flat_order wn dw x,by omega,rt,rfl,go x,by omega,by omega⟩
+      have extras (x:F): (ord x w-2*ord x R)%4=0 ∧ (ord x g+ord x J-2*ord x R)%4=0:=by
+        have yo:=flat_order yn dy x
+        have yl:=oy x
+        have xo:=flat_order xn dx x
+        have xl:=ox x
+        clear * - yo yl xo xl
+        omega
+      by_cases du: ∂ U=0
+      · refine ⟨.eighth52,R,rn,le_rfl,?_⟩
+        intro x
+        have o:=oo x
+        have h:=flat_order un du x
+        refine ⟨flat_order wn dw x,by omega,flat x,by omega,go x,extras x⟩
+      · refine ⟨.fourth,(∂ U)^4*T^2,mul_ne_zero (pow_ne_zero 4 du) (pow_ne_zero 2 tn),?_,?_⟩
+        · exact derivative_ratio52 tn td rd low8 ue du
+        · intro x
+          have o:=oo x
+          have lo:=rational_derivative_lower_order x un du
+          refine ⟨flat_order wn dw x,by omega,flat x,?_,go x,extras x⟩
+          rw [ord_mul x (pow_ne_zero _ du) (pow_ne_zero _ tn),ord_pow x du,ord_pow x tn]
+          clear * - o lo
+          omega
     · have dd: ∂ ψ=∂ ξ:=by
         have d: ∂ (1:E)=0:=(rational_derivative_eq_zero_iff_square _).mpr ⟨1,by simp⟩
         unfold ψ;rw [rationalDerivative_add,d,add_zero]
@@ -933,6 +987,7 @@ theorem geometry (R T ν g J r w:E) (n u:ℤ)
     (dν: ∂ ν≠0→deg (∂ ν)≤0) (dg: ∂ g≠0→deg (∂ g)≤u)
     (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
     (low: ∃ h:E,deg (ν+h^4) < 4)
+    (low8: ∃ h:E,deg (ν+h^8)<8)
     (gu:g+ν≠0→deg (g+ν)≤ u) (u0:0≤ u)
     (r0:r≠0) (ro: ∀ x:F,ord x r=ord x R):
     ∃ (t:Route) (v:E),v≠0∧deg v≤t.cap (n/2+2*deg T) u (deg R) ∧
@@ -950,7 +1005,9 @@ theorem geometry (R T ν g J r w:E) (n u:ℤ)
           rw [←ord_div x rn tn,eqU,ord_pow x un]
           rfl
         by_cases du: ∂ U=0
-        · refine fourth_split41 R T ν g J r w n u tn gn jn wn rn r0 ro eq low gu u0 td z dw ?_
+        · obtain ⟨U₄,u4⟩:=(rational_derivative_eq_zero_iff_square _).mp du
+          have rat:R/T=U₄^4:=by rw [eqU,u4,←pow_mul]
+          refine fourth_split41 R T ν g J r w n u tn gn jn wn rn r0 ro eq low gu u0 td z dw rd low8 ⟨U₄,rat⟩ ?_
           intro x
           have uu:=flat_order un du x
           have e:=eo x
@@ -1310,6 +1367,37 @@ theorem nu_split39 {D:KerD45Data} {s:KerD45Syzygy D}
   rw [spatialDegree_extend jK _ (nz _ z),spatialDegree_algebraMap]
   exact_mod_cast sm
 
+theorem nu_split52 {D:KerD45Data} {s:KerD45Syzygy D}
+    {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+    : ∃ h:G,deg (ext (planeMap A.nu)+h^8) < 8:=by
+  obtain ⟨l,m,_,bound,_,split⟩:=native_locator_power_split 5 (by decide)
+  change l.natDegree<32 at bound
+  change Ndom=l+m^32 at split
+  let P:=(C A.gamma)^4*((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
+  have sd:P.natDegree≤2:=by
+    have r:=muldeg (C A.gamma^4)
+      ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
+    have h:=adddeg (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
+    have e:=muldeg ((C A.eta)^2) ((Polynomial.X:K[X])^2)
+    simp only [natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
+    exact r.trans (h.trans (max_le (by decide) e))
+  have form:(A.nu+m^8)^4=l+P:=by
+    have h:Ndom=A.nu^4+P:=A.loc
+    rw [show (A.nu+m^8)^4=A.nu^4+(m^8)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
+    rw [split] at h
+    linear_combination -h+((m^32)-P)*CharTwo.two_eq_zero (R:=K[X])
+  have sm:(A.nu+m^8).natDegree < 8:=by
+    have dc:=natDegree_add_le l P
+    rw [← form,natDegree_pow] at dc
+    omega
+  refine ⟨ext (planeMap m),?_⟩
+  rw [←map_pow,←map_add,←map_pow,←map_add]
+  by_cases z:A.nu+m^8=0
+  · rw [z,map_zero,map_zero]
+    simp [spatialDegree]
+  rw [spatialDegree_extend jK _ (nz _ z),spatialDegree_algebraMap]
+  exact_mod_cast sm
+
 private theorem g_low {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -1441,7 +1529,7 @@ theorem normalized
     rw [extended_constant_order,zero_add]
   obtain ⟨t,v,vn,cap,pt⟩:=geometry (ext R) (ext T) (ext (planeMap A.nu)) (ext g)
     (ext J) (ext (c*R)) (ext w) _ _ (ne _ Rn) (ne _ Tn) (ne _ gn) (ne _ jn) (ne _ wn)
-    eq (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl (nu_split39 A) gu
+    eq (ext_deriv (nu_low A)) (ext_deriv (g_low A B Pzero)) tl rl (nu_split39 A) (nu_split52 A) gu
       (by rw [dd,mult];omega) (ne _ (mul_ne_zero cn Rn)) rord
   rw [spatialDegree_extend jK _ Tn,spatialDegree_extend jK _ Rn] at cap
   refine ⟨t,v,vn,cap,?_⟩

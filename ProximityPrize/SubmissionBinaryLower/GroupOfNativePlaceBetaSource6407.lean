@@ -182,7 +182,7 @@ theorem native_middle_root_of_high_site {D:KerD45Data} (i:I) (hi:2≤ D.k i):
 /-- If the leading-middle product were a square, its square root would
 contain one root for every native high site. -/
 theorem native_middle_wronskian_nonzero {D:KerD45Data} (bn:D.gj 1≠0)
-    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 475601):
+    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 477961):
     (D.gj 2*D.gj 1).derivative≠0:=by
   intro deriv
   let a:=D.gj 2
@@ -215,7 +215,7 @@ theorem native_middle_wronskian_nonzero {D:KerD45Data} (bn:D.gj 1≠0)
   omega
 
 theorem native_M21_nonzero_of_middle {D:KerD45Data} (S:KerD45Syzygy D)
-    (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 475601):S.M21≠0:=by
+    (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 477961):S.M21≠0:=by
   intro m
   have p:=(native_Wronskians S).1
   rw [m,zero_comp,mul_zero] at p
@@ -236,7 +236,7 @@ theorem native_P0_zero_of_middle_zero {D:KerD45Data} (S:KerD45Syzygy D) (bz:D.gj
   simp only [native_P0_comp S,m21,m10,zero_comp,mul_zero,add_zero]
 
 theorem native_wronskian_square_roots {D:KerD45Data} (bn:D.gj 1≠0)
-    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 475601):
+    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 477961):
     ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
       q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative:=by
   have square (A:K[X]): ∃ Q:K[X],A.derivative=Q^2:=
@@ -267,7 +267,7 @@ noncomputable def nativeBetaCoefficient (D:KerD45Data):E:=
 /-- Actual squarefree source polynomial and degrees for the native flat beta
 ratio, using the high sites to bound the signed degree of its odd part. -/
 theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
-    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
+    (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<477961)
     (q:K[X]) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (nonsquare:rationalDerivative (nativeBetaCoefficient D)≠0)
     (L:E) (ratio:L^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -317,7 +317,7 @@ theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
     change (D.gj 1).natDegree≤ D.W_F+1-3145725 at degb
     change 5242875≤ D.W_F+1 at lo
     change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<475601 at gate
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<477961 at gate
     change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom) < _
     rw [spatialDegree_div (nz _ ABnon) Mn',spatialDegree_algebraMap,spatialDegree_algebraMap,
       natDegree_mul D.g2_ne_zero bn,Mdeg]

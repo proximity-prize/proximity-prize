@@ -37,19 +37,7 @@ inductive Erows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
   | skip (b0 : 4*zDen+32 ≤ degY)
       (row : 30131888256+6528*zDen+29487*degY+117936*nThree+129300*nOne ≤ 18058*degK+62940*degU+42800*degR+258984*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | znew (b0 : 4*zDen+32 ≤ degY)
-      (row : 29932758592+33792*zDen+25176*degY+118064*nThree+129424*nOne ≤ 21600*degK+55608*degU+10496*degR+258860*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e32m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15744) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 895176346112+1360932*zDen+635398*degY+3541980*nThree+3882840*nOne ≤ 690486*degK+1583424*degU+624720*degR+7766064*nLow)
-      (guard51 : 159222894592+189872*zDen+108313*degY+628992*nThree≤125952*degR+122496*degK+281472*degU+370944*nLow+318720*nOne) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e32m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15744) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 895176346112+824676*zDen+635398*degY+3541980*nThree+3882840*nOne ≤ 824550*degK+1315296*degU+356592*degR+7766064*nLow)
-      (guard51 : 159222894592+103856*zDen+108313*degY+628992*nThree≤82944*degR+144000*degK+238464*degU+370944*nLow+318720*nOne) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e33m0 (b0 : 4*zDen+64 ≤ degY) (b1 : 15808 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 862843904384+1178520*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 679686*degK+1607032*degU+761832*degR+6068224*nLow)
-      (guard51 : 769656192+1008*zDen+2427*degY+3160*nThree≤740*degR+604*degK+1436*degU+3324*nLow+128*nOne) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e33m1 (b0 : 4*zDen+64 ≤ degY) (b1 : 15808 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 862843904384+628376*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 817222*degK+1331960*degU+486760*degR+6068224*nLow)
-      (guard51 : 769656192+560*zDen+2427*degY+3160*nThree≤516*degR+716*degK+1212*degU+3324*nLow+128*nOne) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row : 1698701120+1740*zDen+1740*degY+6690*nThree+600*nOne≤1000*degK+3601*degU+240*degR+7100*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -149,7 +137,7 @@ def evenObjective47 (x : ℕ → ℚ) (z : ℚ) : ℚ :=
   (1000000*x 1 + 2411625*x 4 + 1205709*x 5 - 1110330*x 6 - 75537*z)/1000000
 
 def terminalPrices (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  287465 ≤ directObjective x z ∨ 283982 ≤ leadingObjective x z ∨ 279665 ≤ evenObjective47 x z
+  288169 ≤ directObjective x z ∨ 284633 ≤ leadingObjective x z ∨ 280229 ≤ evenObjective47 x z
 
 def qDegree (x : ℕ → ℚ) : ℚ := 524288+(x 18-x 19)/2
 def uDegree (x : ℕ → ℚ) : ℚ := x 17+x 15-x 19
@@ -160,8 +148,8 @@ def sRow (x : ℕ → ℚ) : Prop :=
 
 def logRow (x : ℕ → ℚ) : Prop :=
   126*qDegree x-46*x 14-40*x 10-137*uDegree x+57*yDegree x-576*x 4-288*x 5+256*x 6 ≤ 0 ∨
-  40*qDegree x-24*x 14-24*x 10-20*uDegree x+3*yDegree x-136*x 4-92*x 5+72*x 6-
-    4*(qDegree x-524288) ≤ 0 ∨
+  264*qDegree x-144*x 14-164*x 10-120*uDegree x+19*yDegree x-896*x 4-604*x 5+472*x 6-
+    20*(qDegree x-524288) ≤ 0 ∨
   59*qDegree x-10*x 14-25*x 10-50*uDegree x+22*yDegree x-125*x 4-125*x 5+120*x 6 ≤ 0
 
 def smallRow (x : ℕ → ℚ) : Prop :=
@@ -245,12 +233,12 @@ theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
 
 theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 302400000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 303730000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 303070000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 304470000+1142*x 6)
     (log : logRow x) :
     terminalPrices x z := by
   unfold terminalPrices
-  by_cases direct : 287465 ≤ directObjective x z
+  by_cases direct : 288169 ≤ directObjective x z
   · exact Or.inl direct
   right
   left
@@ -304,7 +292,7 @@ A separable ratio has charge at least −1. At all greater depths the order
 K−r+w, after subtracting the even second denominator, is even. -/
 def gain (j l : ℕ) (i b v K r e w G L : ℤ) : ℤ :=
   if l=0 then 80*K+137*r-46*w-57*e-80*G+80*L-256*v+576*i-288*b
-  else if j=3 then 12*K+5*r-e-6*w-4*G+4*L-18*v+34*i-11*b+(G-G%16)
+  else if j=3 then 82*K+30*r-36*w-30*G-6*e+224*i-73*b-118*v+30*L+5*(G-G%16)
   else 50*K+50*r-22*e-10*w-49*G+50*L-120*v+125*i
 variable {i b v K r e w G L a : ℤ} {j l : ℕ}
 
@@ -341,7 +329,9 @@ theorem far (s : Site i b v K r e w) (g8 : 8 ≤ G)
     (far : G ≤ r) (log : -G ≤ 4*L) (gdiv : 8 ∣ G)
     (wu : w ≤ 2*r+i) (sep : l=0 → -1≤ L) (depth : Depth l G L (K-r+w))
     (j16 : j≠3 → 16 ∣ G)
-    (wide : l≠0 → j≠3 → 5*G≤4*r ∨ 2*G≤ w+r) :
+    (wide : l≠0 → j≠3 → 5*G≤4*r ∨ 2*G≤ w+r)
+    (one : l≠0 → j=3 → l=1)
+    (cover : l≠0 → j=3 → 2*G ≤ w+r ∨ 2*G-i ≤ r) :
     0 ≤ gain j l i b v K r e w G L := by
   rcases s with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k,so⟩
   have iu : i≤1 := by omega
@@ -353,9 +343,29 @@ theorem far (s : Site i b v K r e w) (g8 : 8 ≤ G)
   · rename_i hl
     split
     · rename_i hj
+      obtain ⟨ls,mod⟩ := depth.1 (one hl hj)
+      have gg : G%16≤8 := by omega
       have er2 : e≤ r-G := by omega
-      have c : 0 ≤ G-G%16 := by omega
-      linarith only [er2, c, so, log, bi, ii, vn, far]
+      rcases cover hl hj with left|right
+      · by_cases big : 16≤G
+        · linarith only [big,gg,er2,ls,so,ii,vn,bi,far,left,eu]
+        have : G=8 := by omega
+        subst G
+        by_contra! neg
+        have core : 5*w+30*r+46*v+69*i < 306 := by
+          norm_num at neg
+          linarith only [neg,so,bi,ls,eu]
+        have clean : i=0 ∧ v=0 ∧ b=0 := by omega
+        obtain ⟨rfl,rfl,rfl⟩ := clean
+        have rc : r=8 ∨ r=9 := by omega
+        rcases rc with h|h <;> subst r
+        · have lo : 8≤w := by omega
+          have up : w≤13 := by omega
+          interval_cases w <;> omega
+        · have lo : 7≤w := by omega
+          have up : w≤7 := by omega
+          omega
+      · linarith only [right,gg,k,so,log,ii,vn,bi,g8,eu]
     · rename_i hj
       have div := j16 hj
       have big : 16 ≤ G := by omega
@@ -386,8 +396,8 @@ theorem near (s : Site i b v K r e w) (three : v=1 → 2 ≤ r)
     · by_cases rr:r≤1
       · clear * - rn ii iu bi bn vn iv en eu er so unit log c rr hv
         interval_cases r <;> interval_cases i <;> interval_cases b <;> interval_cases e <;> omega
-      have le : e ≤ r := by omega
-      linarith only [le,log,so,c,ii,vn,bi]
+      have re : 2*e ≤ r := by omega
+      linarith only [unit,re,log,so,c,ii,vn,bi,rn]
   · rename_i hj
     have big : 16 ≤ G := by omega
     by_cases hv : v=1
@@ -401,43 +411,32 @@ theorem near (s : Site i b v K r e w) (three : v=1 → 2 ≤ r)
 private theorem active48
     (ii:0≤ i) (bi:b≤ i) (bn:0≤ b) (vn:0≤ v) (iv:i+v≤1) (en:0≤ e) (eu:e≤1)
     (er:(r-e)%2=0) (so:4*v-3*i+b≤2*K-w) (g8:8≤ G) (gdiv:8∣G)
-    (wl:2*G≤ w+r) (wu:w≤2*r+i-4*v)
+    (an : 0≤a) (three : v=1 → a=1) (we : w=2*G+a-r) (wu:w≤2*r+i-4*v)
     (pay:5*w≤4*G+4*r-2*e+5*i+2)
     (ls:-2≤ L) (mod:L<0 → (K-r+w)%4=2) (par:(K-r+w)%2=0) :
-    0≤12*K+5*r-e-6*w-4*G+4*L-18*v+34*i-11*b+(G-G%16) := by
+    0≤82*K+30*r-36*w-30*G-6*e+224*i-73*b-118*v+30*L+5*(G-G%16) := by
   have gg : G%16≤8 := by omega
-  by_contra! neg
-  have rg : 2*G-i+4*v≤3*r := by linarith only [wl,wu]
-  have small : G+38*v+28*i < 3*e+3*(G%16)-12*L := by
-    linarith only [rg,neg,so,bi]
-  have lt : G<52 := by linarith only [small,ls,gg,eu,ii,vn]
-  have cs : G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40 ∨ G=48 := by omega
-  have core : 5*r+6*v+11*i < 3*G+G%16-4*L+e := by
-    linarith only [neg,so,bi]
-  have clean : i=0 ∧ v=0 := by
-    have vv : v≤1 := by omega
-    have uu : i≤1 := by omega
-    by_contra fail
-    have g8only : G=8 ∧ i=1 ∧ v=0 := by
-      clear * - cs small ls ii vn iv eu fail core rg
-      rcases cs with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num at small <;> omega
-    obtain ⟨rfl,rfl,rfl⟩ := g8only
-    have rr : r=5 ∨ r=6 := by omega
-    rcases rr with rfl|rfl <;> norm_num at neg <;> omega
-  obtain ⟨rfl,rfl⟩ := clean
-  have bb : b=0 := by omega
-  subst b
-  have live : G=8 ∧ (r=6 ∨ r=7) ∨ G=16 ∧ r=11 ∨ G=24 ∧ (r=16 ∨ r=17) ∨ G=40 ∧ r=27 := by
-    clear * - cs core ls eu rg er en
-    rcases cs with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num at core <;> omega
-  clear small gg lt gdiv g8 cs
-  rcases live with ⟨rfl,rfl|rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl|rfl⟩|⟨rfl,rfl⟩ <;>
-    norm_num at neg <;> (try omega)
-  all_goals
-    have force : w=10 ∨ w=11 ∨ w=12 ∨ w=32 ∨ w=21 ∨ w=22 ∨ w=53 ∨ w=54 := by
-      clear mod par
-      omega
-    rcases force with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> omega
+  by_contra! bad
+  have core : 25*r+5*a+46*v+69*i < 15*G+6*e+5*(G%16)-30*L := by
+    linarith only [bad,we,so,bi]
+  have lo : 6*G+5*a+2*e-5*i-2 ≤ 9*r := by linarith only [pay,we]
+  have lt : G<64 := by linarith only [core,lo,gg,ls,ii,eu,vn,an]
+  have cs : G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40 ∨ G=48 ∨ G=56 := by omega
+  have ar : a≤4 := by linarith only [core,lo,gg,ls,ii,eu,vn,g8]
+  have live : (G=8 ∧ 5≤r ∧ r≤9) ∨ (G=16 ∧ 11≤r ∧ r≤12) ∨
+      (G=24 ∧ 16≤r ∧ r≤18) ∨ (G=40 ∧ 27≤r ∧ r≤28) := by
+    clear * - cs core lo ls ii vn eu en an er
+    rcases cs with h|h|h|h|h|h|h <;> subst G <;> norm_num at core <;> omega
+  clear gg lt gdiv g8 cs lo
+  have iu : i≤1 := by omega
+  have vu : v≤1 := by omega
+  rcases live with ⟨rfl,_,_⟩ | ⟨rfl,_,_⟩ | ⟨rfl,_,_⟩ | ⟨rfl,_,_⟩ <;> norm_num at core bad
+  all_goals first | omega | skip
+  all_goals interval_cases r
+  all_goals first | omega | skip
+  all_goals interval_cases a
+  all_goals first | omega | skip
+  all_goals interval_cases i <;> interval_cases b <;> interval_cases v <;> interval_cases e <;> omega
 
 theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
     (an : 0 ≤ a) (three : v=1 → a=1)
@@ -485,7 +484,7 @@ theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
     · rename_i hj
       have h1 : l=1 := (jl hj).resolve_left hl
       obtain ⟨ls,mod⟩ := depth.1 h1
-      exact active48 ii bi bn vn iv en eu er so g8 gdiv (by omega) wu pay ls mod (par hl)
+      exact active48 ii bi bn vn iv en eu er so g8 gdiv an three we wu pay ls mod (par hl)
     · rename_i hj
       by_cases h1 : l=1
       · have div := j16 hj
@@ -692,8 +691,8 @@ set_option maxHeartbeats 41000000
 set_option maxRecDepth 8000
 
 def wall1RowII48 (x : ℕ → ℚ) : Prop :=
-  104*524288 - 8*x 14 + 44*(qDegree x-524288) ≤
-    32*x 10 + 116*uDegree x - 57*yDegree x + 212*(x 4+x 5) - 212*x 6
+  292*524288 - 22*x 14 + 128*(qDegree x-524288) ≤
+    90*x 10 + 325*uDegree x - 157*yDegree x + 605*(x 4+x 5) - 602*x 6
 
 def smallRow47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
   32*(1048576+x 13-x 11)+12*x 17+16*x 15+20*z ≤
@@ -702,8 +701,8 @@ def smallRow47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
 /-- The small and Hasse-flat certificates use the same geometric projection. -/
 theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 302400000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 303730000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 303070000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 304470000+1142*x 6)
     (cases : (smallRow x ∧ smallRow47 x z) ∨ wall1RowII48 x) :
     terminalPrices x z := by
   have disj := cut_disjunction row

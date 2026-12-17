@@ -25,7 +25,7 @@ theorem branchNet49256Three {db dt back δ H degR zDen degK degU degY nLow nOne 
     (guard: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
       Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt))
     (minY:4*zDen+2*H≤ degY)
-    (hh:H=256) (b1:degY=1536) (b2:zDen=256) (cm:joint≤480):
+    (hh:H=256) (b1:degY=1536) (b2:zDen=256) (cm:joint≤460):
     GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree:=by
   have paid0:=all 256 ⟨10832,13885,6778,7296,24700,569,696,0,0,0,49400,50414,32357,31799,503⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG45256Three.fee49
   simp only [Weight.score] at paid0
@@ -37,7 +37,7 @@ theorem branchNet49256Three {db dt back δ H degR zDen degK degU degY nLow nOne 
   simp only [Weight.score] at paid3
   have paid4:=all 256 ⟨10336,14373,6529,7612,24700,565,733,0,0,0,29716,48837,26617,27189,521⟩ 125 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG50256ThreeU0
   simp only [Weight.score] at paid4
-  have paidS:=guard 256 ⟨401497971,598502229,246542853,328015862,999999996,21964467,34022219,3710707,0,0,999999998,1000000512,97203905,1097203905,20088332⟩ 7000535 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validSphere51row9
+  have paidS:=guard 256 ⟨338981115,489424511,208927762,266507529,828405422,18067407,26981807,2575637,0,0,999999998,943827473,167892437,1090337013,16761502⟩ 4641274 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validSphere51row9
   simp only [Weight.score] at paidS
   have level:256≤ H:=by clear * - hh;omega
   have b0:4*zDen+512≤ degY:=by linarith only [minY,level]
@@ -53,7 +53,7 @@ theorem branchNet49256Three {db dt back δ H degR zDen degK degU degY nLow nOne 
       linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
     have q4:14802187072+5270*zDen+43647*degY+59432*nThree+53234*nOne≤10336*(degK-4*db-2*dt)+28746*(degU-db-dt)+13058*(degR-db)+97674*nLow+250*back:=by
       linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have qs:1202865165534336+493271448*zDen+3552469838*degY+6592164096*db+3775983680*dt+1295828944*δ+3999999992*nThree+388815620*nOne≤802995942*degK+2394008916*degU+986171412*degR+4000002048*nLow+28002140*back:=by
+    have qs:497540740328840+200450136*zDen+1470493551*degY+2752629006*db+1582550868*dt+523863306*δ+1999999996*nThree+335784874*nOne≤338981115*degK+978849022*degU+417855524*degR+1887654946*nLow+9282548*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level,cm]
     exact .c9m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
   · rw [max_eq_right cut] at hs41
@@ -67,7 +67,7 @@ theorem branchNet49256Three {db dt back δ H degR zDen degK degU degY nLow nOne 
       linarith only [hk,hc,hl,hi,paid3,hs41,level,cm]
     have q4:14802187072-19738*zDen+43647*degY+59432*nThree+53234*nOne≤16588*(degK-4*db-2*dt)+16242*(degU-db-dt)+554*(degR-db)+97674*nLow+250*back:=by
       linarith only [hk,hc,hl,hi,paid4,hs41,level,cm]
-    have qs:1202865165534336+3552469838*degY+6592164096*db+3775983680*dt+1295828944*δ+3999999992*nThree+388815620*nOne≤1435208424*zDen+1285115910*degK+1429768980*degU+21931476*degR+4000002048*nLow+28002140*back:=by
+    have qs:497540740328840-604101960*zDen+1470493551*degY+2752629006*db+1582550868*dt+523863306*δ+1999999996*nThree+335784874*nOne≤540119139*degK+576572974*degU+15579476*degR+1887654946*nLow+9282548*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level,cm]
     exact .c9m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
 

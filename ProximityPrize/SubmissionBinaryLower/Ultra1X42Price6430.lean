@@ -9,8 +9,8 @@ open B6407IntFarkas (CapWitness)
 def priceWitness:CapWitness:=⟨false,0,0,0,0,0,0,0,0,0⟩
 
 theorem allowance_receipt (q:ℕ) (hq:q=1∨q=2):
-    Binary6407NativeCaps.allowance 1632 5296 5872380747 1407014316 q
-      (9144352*q) (495000000000000000*q) priceWitness=true:=by
+    Binary6407NativeCaps.allowance 1632 5296 5873570403 1407303996 q
+      (9142652*q) (495000000000000000*q) priceWitness=true:=by
   rcases hq with rfl | rfl <;> decide +kernel
 
 end ProximityPrize.SubmissionBinaryLower.BUltra1X42

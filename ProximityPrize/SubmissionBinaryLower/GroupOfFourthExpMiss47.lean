@@ -4,7 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.G48NArea
 import ProximityPrize.SubmissionBinaryLower.G48NLayer3
 import ProximityPrize.SubmissionBinaryLower.G48NLayer8
 import ProximityPrize.SubmissionBinaryLower.GInput47
-import ProximityPrize.SubmissionBinaryLower.FourthTagPrice48
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.FourthAb47
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceBetaNativeBudgets6407
@@ -64,12 +63,12 @@ set_option maxHeartbeats 42000000
 theorem g_billed48 (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000):
+     29000*(B6407H16Total.nativeExceptional D:ℤ) < 280550000000):
     D.n0+D.n1+D.n3≤18000 ∧
     325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+1220020000*(D.n0:ℤ)≤3600000000000 ∧
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*400+1220020000*(D.n0:ℤ)≤4270000000000 ∧
     325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+700000000*(D.n0:ℤ)≤3420000000000 ∧
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*400+700000000*(D.n0:ℤ)≤4100000000000 ∧
     ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
   by_cases zero:A.secondPhi B=0
@@ -168,31 +167,25 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000):Area D:=by
-  obtain ⟨u,l,r,_⟩:=unpaid.boundStrong
-  obtain ⟨en,ea,eb,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
+     29000*(B6407H16Total.nativeExceptional D:ℤ) < 280550000000):Area D:=by
+  obtain ⟨u,l,r,_⟩:=unpaid.bound
+  obtain ⟨en,_,_,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
+  refine ⟨l,r,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩,by unfold H;omega⟩
   obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_,_⟩:=unpaid
-  exact ⟨by omega,by omega,en,by unfold H;omega,⟨ea,eb,by unfold H;omega⟩,by unfold H;omega⟩
-
-private theorem ab_bound (t n m r:ℤ)
-    (pn:0≤ n) (pm:0≤ m) (pr:0≤ r)
-    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤16790):
-    325223020740072-1085524375*t-3104700318*n-1214000000*m+
-      1302626789*r+7000000*(n+m+r)+8451200000*320+1220020000*n≤3600000000000 ∧
-    325223020740072-1085524375*t-3104700318*n-1214000000*m+
-      1302626789*r+7000000*(n+m+r)+8451200000*320+700000000*n≤3420000000000:=by
-  constructor <;> linarith
+  have lo:=D.hWF_lo
+  norm_num [wY] at lo
+  unfold H
+  omega
 
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
   obtain ⟨u,l,r,_⟩:=unpaid.narrow
-  obtain ⟨_,_,_,high,short,_,small⟩:=unpaid
+  have high:=unpaid.high49
+  obtain ⟨_,_,_,_,short,_,small⟩:=unpaid
   have lo:=D.hWF_lo
   unfold cost at high short
   norm_num [wY] at high lo short
-  have en:D.n0+D.n1+D.n3≤18000:=by omega
-  obtain ⟨ea,eb⟩:=ab_bound ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (by omega)
-    (by omega) (by omega) (by omega) (by omega)
-  exact ⟨by omega,by omega,en,by unfold H;omega,⟨ea,eb,by unfold H;omega⟩,by unfold H;omega⟩
+  have en:D.n0+D.n1+D.n3≤20790:=by omega
+  exact ⟨l,by omega,en,by unfold H;omega,⟨Or.inr (by omega),by unfold H;omega⟩,by unfold H;omega⟩
 
 end
 section

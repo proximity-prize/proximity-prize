@@ -177,7 +177,7 @@ structure ValidP50 (t : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
     H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
-    ZeroP45 H (K-r+w) L xT yT → ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
+    ZeroP45 H (K-r+w) L xT yT → ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*i≤ρ ∧ (P.C+20*Q≤P.B → 0<8*K-4*w-34-31*i → 5*(8*K-4*w-34-31*i)-40*r+66≤3*ρ)) → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
   far : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
     Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
     (2*G-i≤ r ∨ 2*G+a≤ w+r) →
@@ -239,7 +239,7 @@ theorem Point39.applyP45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         FifthJet.Trial.TableC47 (G/H) (n.secondDenominator/H) b ν S) →
-    ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*δ≤ρ →
+    ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*δ≤ρ ∧ (P.C+20*Q≤P.B → 0<8*K-4*w-34-31*δ → 5*(8*K-4*w-34-31*δ)-40*r+66≤3*ρ)) →
     0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ := by
   intro H r w δ v G K e hfar hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ qn qh
   let spec := pSpec45
@@ -379,7 +379,7 @@ theorem Point39.applyP45 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       · exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
     refine val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _ => tm.1)
       (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
-      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ ρ qn qh
+      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ ρ qn qh.1
     intro hq seven
     have bg : 7≤ b := by by_contra! h'; nlinarith only [ht,h',hH,seven]
     rcases eq_or_lt_of_le bg with b7|b8

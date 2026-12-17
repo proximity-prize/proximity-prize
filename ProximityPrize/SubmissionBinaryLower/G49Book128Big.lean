@@ -25,7 +25,7 @@ theorem branchNet49128Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
     (guard: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
       Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt))
     (minY:4*zDen+2*H≤ degY)
-    (hh:H=128) (b1:4608≤ degY):
+    (hh:H=128) (b1:4608≤ degY) (cm:5376≤degY∨2*joint≤520+degY):
     GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree:=by
   have paid0:=all 128 ⟨32969,41148,20139,21518,74100,1132,2221,0,0,0,88549,114738,61630,0,1436⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG48128BigK2.fee49
   simp only [Weight.score] at paid0
@@ -55,7 +55,14 @@ theorem branchNet49128Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
       linarith only [hk,hc,hl,hi,paid4,hs41,level]
     have qs:819739617974784+340692436*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤568298260*degK+1614476876*degU+669871868*degR+4000002048*nLow+15067628*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-    exact .c6m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
+    have sharp:5376≤degY ∨ 822773033240256+340376156*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤567973920*degK+1606951168*degU+677056364*degR+4000002048*nLow+15074872*back:=by
+      rcases cm with far|cm
+      · exact .inl far
+      right
+      have paid2S:=guard 128 ⟨283986960,401737792,169264091,223287160,685724548,12885648,23188012,2002133,0,0,824700032,1000000512,275994986,460077076,13836538⟩ 3768718 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validSphere51row6a
+      simp only [Weight.score] at paid2S
+      linarith only [hk,hc,hl,hi,hx,paid2S,hs41,level,cm]
+    exact .c6m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs) (by exact_mod_cast sharp)
   · rw [max_eq_right cut] at hs41
     have q0:43681099008-48190*zDen+132556*degY+177098*nThree+123260*nOne≤50201*(degK-4*db-2*dt)+47832*(degU-db-dt)+5814*(degR-db)+229476*nLow:=by
       linarith only [hk,hc,hl,hi,paid0,hs41,level]
@@ -67,8 +74,15 @@ theorem branchNet49128Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
       linarith only [hk,hc,hl,hi,paid3,hs41,level]
     have q4:293825217536-388496*zDen+875091*degY+1188952*nThree+563840*nOne≤331360*(degK-4*db-2*dt)+325316*(degU-db-dt)+8572*(degR-db)+1793304*nLow+4932*back:=by
       linarith only [hk,hc,hl,hi,paid4,hs41,level]
-    have qs:819739617974784+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤987934508*zDen+900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back:=by
+    have qs:819739617974784-987934508*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back:=by
       linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-    exact .c6m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs)
+    have sharp:5376≤degY ∨ 822773033240256-987931492*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤900050832*degK+942797344*degU+12902540*degR+4000002048*nLow+15074872*back:=by
+      rcases cm with far|cm
+      · exact .inl far
+      right
+      have paid2S:=guard 128 ⟨283986960,401737792,169264091,223287160,685724548,12885648,23188012,2002133,0,0,824700032,1000000512,275994986,460077076,13836538⟩ 3768718 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validSphere51row6a
+      simp only [Weight.score] at paid2S
+      linarith only [hk,hc,hl,hi,hx,paid2S,hs41,level,cm]
+    exact .c6m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs) (by exact_mod_cast sharp)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

@@ -28,7 +28,7 @@ namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 include f
 
-theorem endContradiction (i:K →+* F) (small:(tags47 D).card≤120000)
+theorem endContradiction (i:K →+* F) (small:(tags47 D).card+D.n3≤120000)
     (nz:f.C0.derivative≠0)
     (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
     (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative)
@@ -40,10 +40,14 @@ theorem endContradiction (i:K →+* F) (small:(tags47 D).card≤120000)
   simp only [Finset.sum_add_distrib,←Finset.mul_sum] at h
   rw [vFull i (delta S) s Finset.subset_union_left,
       vFull i (loc (off S)) s Finset.subset_union_right] at h
-  have ms:(∑ x∈s,(if x∈marked47 i D then 1 else 0:ℤ))≤120000:=by
+  have ms:(∑ x∈s,(if x∈marked47 i D then 1 else 0:ℤ))+(D.n3:ℤ)≤120000:=by
     rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
     have ss:(s.filter fun x=> x∈marked47 i D) ⊆ marked47 i D:=fun _ hx=> (Finset.mem_filter.mp hx).2
-    exact Int.ofNat_le.mpr ((Finset.card_le_card ss).trans (marked_card i small))
+    have sc := Finset.card_le_card ss
+    have mc : (marked47 i D).card ≤ (tags47 D).card := by
+      unfold marked47
+      exact Finset.card_image_le
+    omega
   have a:=vSum i f.Z0 s
   have b:=vSum i f.E s
   have l:=vSum i (loc (low D)) s
@@ -77,8 +81,8 @@ variable {D:KerD45Data}
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 194529):
-    (tags47 d.D).card≤194528:=by
+    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 198165):
+    (tags47 d.D).card≤198164:=by
   have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
     intro i hi
     obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -93,7 +97,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
   omega
 
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<475601)
+    (sh:cost D+2*(D.n0+D.n1)<477961)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
   by_contra hn
@@ -119,7 +123,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
   omega
 
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<475601)
+    (sh:cost D+2*(D.n0+D.n1)<477961)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   unfold OpSite
@@ -128,8 +132,8 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
     middle_zero_op D κ mid sh mh kd,mul_zero]
 
 theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400000+1195*D.n3)
-    (plane:cost D+2*(D.n0+D.n1)<475601) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤303070000+1195*D.n3)
+    (plane:cost D+2*(D.n0+D.n1)<477961) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   by_cases mid:D.gj 1=0

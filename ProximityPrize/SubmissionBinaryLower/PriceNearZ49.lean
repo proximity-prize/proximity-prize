@@ -23,7 +23,7 @@ theorem Point6435.near49_z (q : Point6435 K r w e v i a H G c L X)
           (4*H ≤ L ∧ 3*H ≤ X ∧ 0 ≤ V))))
     (d1 : G=H → 2*H ≤ L ∧ (4*H ≤ L → 6*H ≤ L))
     (hV : V=0) (ve : v=1 → e=1) :
-    0 ≤ 10800*K+13902*r-2624*w-11649*G-7624*e+4815*c+1689*L+505*X-29516*v+64715*i-32356*b := by
+    0 ≤ 2000*K+3601*r-240*w-3000*G-2115*e+1500*c+500*L-6690*v+7100*i-600*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   obtain ⟨M,hM,hML,hMX,hhi,hV0,hV1⟩ := hN
   have hre : e+2*v ≤ r := by clear * - hr he hp hv hi hv3; by_cases q : v=1 <;> omega

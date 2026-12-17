@@ -52,7 +52,7 @@ theorem native_terminal_rows_move47
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -160,7 +160,7 @@ theorem native_terminal_complete_move47
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -273,8 +273,8 @@ private theorem move_complement47 (data : A.TerminalData B r) (cut pole T₀:K[X
 
 /-- The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,TSupport51 data cut pole T₀) (input : NativeInputs A r) (zero : A.secondPhi B = 0)
-    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 302400000+1195*(D.n3:ℤ))
-    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 303730000+1142*(D.n3:ℤ)) :
+    (short39 : 1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ)) ≤ 303070000+1195*(D.n3:ℤ))
+    (tight42 : 1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 304470000+1142*(D.n3:ℤ)) :
     terminalPrices (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree : ℚ) ∨
       (let x := terminalCoordinates A B r
@@ -285,13 +285,13 @@ theorem terminal_move_reduction47 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0
   have rows := native_degree_rows data input
   have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
   have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 302400000+1195*x 6 := by
+                1000*x 1+1310*(2*x 4+x 5) ≤ 303070000+1195*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr short39
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
   have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 303730000+1142*x 6 := by
+                1000*x 1+1317*(x 4+x 5) ≤ 304470000+1142*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr tight42
     simp only [terminalCoordinates]
     push_cast at c ⊢
@@ -929,7 +929,7 @@ theorem Spec47.support47 {u v w:K[X]} {s:KerD45Syzygy D} {wR:f.Rich} {R T:RatK}
     (data:A.TerminalData B w) (g:p.Good y)
     (a:p.Spec47 z m) (flat:p.d z y=0) (c:IsCoprime (p.r y) (p.wj47 z m))
     {T₀ U V:K[X]} (tn:T₀≠0) (cp:IsCoprime (p.r y) T₀)
-    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^93248)
+    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^98000)
     (tp:∀ (x:L₀) (m:ℤ) (kind:TerminalSiteKind), TerminalSiteAt D x kind →
       TerminalPointRows kind (data.pointNumbers x m) → ordK x T₀≠0 →
       TMove51 0 (2*ordK x T₀) (ordK x T₀) kind (data.pointNumbers x m)) :
@@ -943,7 +943,7 @@ theorem Spec47.support47 {u v w:K[X]} {s:KerD45Syzygy D} {wR:f.Rich} {R T:RatK}
   by_cases e:ordK α (p.r y)=0
   · have u0:ordK α U=0:=by
       obtain ⟨l,hl⟩:=du
-      have nv:U*l≠0:=hl ▸ pow_ne_zero 93248 g.rn
+      have nv:U*l≠0:=hl ▸ pow_ne_zero 98000 g.rn
       have ee:=congrArg (ordK α) hl
       rw [kpw α g.rn,km α uu (right_ne_zero_of_mul nv),e,mul_zero] at ee
       have :=kpos47 α U
@@ -1068,8 +1068,8 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
     ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
       (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
       NativeInputs A w ∧
-      1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤302400000+1195*(D.n3:ℤ) ∧
-      1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤303730000+1142*(D.n3:ℤ) ∧
+      1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤303070000+1195*(D.n3:ℤ) ∧
+      1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤304470000+1142*(D.n3:ℤ) ∧
       ¬CrossObjective6430 D ∧ A.secondPhi B=0 ∧ Nonempty (A.TerminalData B w) := by
   obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=h
   have zero : A.secondPhi B=0 := by
@@ -1155,7 +1155,7 @@ structure Projective47 (D:KerD45Data) (V:Finset K) (P S:K→ K[X]) (R T U:K[X]) 
   rn : R≠0
   tn : T≠0
   un : U≠0
-  ur : U∣R^93248
+  ur : U∣R^98000
   rt : IsCoprime R T
   rc : IsCoprime R Ndom
   clear : ∀ i:I,2≤ D.k i→ T.eval (BinaryIRSProfile.domain i)≠0

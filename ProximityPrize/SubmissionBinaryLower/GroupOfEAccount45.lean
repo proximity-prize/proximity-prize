@@ -71,8 +71,6 @@ import ProximityPrize.SubmissionBinaryLower.PE49Aux512OneR0
 import ProximityPrize.SubmissionBinaryLower.PE49Aux512TwoR0
 import ProximityPrize.SubmissionBinaryLower.PE49Aux1024OneR0
 import ProximityPrize.SubmissionBinaryLower.PE49Aux512BigR0
-import ProximityPrize.SubmissionBinaryLower.PE49Flat32MidR0
-import ProximityPrize.SubmissionBinaryLower.PE49Flat32BigR0
 import ProximityPrize.SubmissionBinaryLower.BlockPE50Flat64BigR0
 import ProximityPrize.SubmissionBinaryLower.BlockPE50Flat64BigR0
 import ProximityPrize.SubmissionBinaryLower.BlockPE50Flat512TwoR0
@@ -132,8 +130,6 @@ theorem checkedBookE45:PriceBookE45:=
    validPE49Aux512TwoR0,
    validPE49Aux1024OneR0,
    validPE49Aux512BigR0,
-   validPE49Flat32MidR0,
-   validPE49Flat32BigR0,
    validPE50Flat64MidR0,
    validPE50Flat64BigR0,
    validPE50Flat128MidR0,

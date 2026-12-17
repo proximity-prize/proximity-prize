@@ -83,7 +83,7 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data : A.TerminalData B r)
     (bn : D.gj 1≠0) (qn : q≠0) (p0 : s.P0≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475601) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<477961) :
     TerminalHighDegrees (terminalCoordinates A B r)
       (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
       (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -188,7 +188,7 @@ structure NativeInputs (A : NativeAlphaData s p q R T) (r : K[X]) : Prop where
   Tn : T ≠ 0
   norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
     (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4
-  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 475601
+  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 477961
   cap : ∀ i, D.k i ≤ 3
   primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0
@@ -396,7 +396,7 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
   have hLo : -h ≤ h*d := by
     simpa only [mul_neg_one] using mul_le_mul_of_nonneg_left d1 hh.le
   by_cases far : n.secondNumerator ≤ rX ∧
-      (l≠0 → j≠3 → 5*n.secondNumerator≤4*rX ∨ 2*n.secondNumerator≤ w+rX)
+      (2*n.secondNumerator≤w+rX ∨ 2*n.secondNumerator-kind.lowAllowance≤rX)
   · have wu : w ≤ 2*rX+kind.lowAllowance := by
       by_cases wr : w ≤ rX
       · have := sI.ii
@@ -409,13 +409,22 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
       · obtain ⟨one,_, eq,_⟩ := corner
         unfold w rX at *
         omega
-    exact AstraLog6430.far sI G8 far.1 (by linarith only [hLo, hG4]) g8div wu sep depth j16 far.2
-  have far0 : 4*rX<5*n.secondNumerator := by
+    have wide : 5*n.secondNumerator≤4*rX ∨ 2*n.secondNumerator≤ w+rX := by
+      rcases far.2 with h1|h2
+      · exact Or.inr h1
+      · have := sI.iv
+        have := sI.vn
+        exact Or.inl (by omega)
+    exact AstraLog6430.far sI G8 far.1 (by linarith only [hLo,hG4]) g8div wu sep depth j16
+      (fun _ _=>wide) (by omega) (fun _ _=>far.2)
+  have far0 : rX<2*n.secondNumerator-kind.lowAllowance := by
     by_contra! h
-    exact far ⟨by omega, fun _ _ => Or.inl h⟩
+    have := sI.iv
+    have := sI.vn
+    exact far ⟨by omega, Or.inr h⟩
   have far1 (hwr : w≤ rX) : w+rX<2*n.secondNumerator := by
     by_contra! h
-    exact far ⟨by omega, fun _ _ => Or.inr h⟩
+    exact far ⟨by omega, Or.inl h⟩
   have near (hC : n.crossPolynomial < n.secondNumerator)
       (hF : 0 < n.leading+2*n.secondNumerator-w-rX)
       (wBound : Kx = rX-w → w-n.secondNumerator+h ≤ kind.lowAllowance) :
@@ -441,17 +450,16 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     apply near hC
     · linarith only [pr.leading_nonneg, far1 hwr]
     · intro hK
-      by_cases fr : rX< n.secondNumerator
-      · linarith only [hS, hK, sI.vn, sI.bn, G8, fr, hG4]
-      · have hv : l≠0 ∧ j≠3 := by
-          by_contra! hh
-          exact far ⟨by omega, fun h₁ h₂ => False.elim (h₂ (hh h₁))⟩
-        have h8 : 8*h ≤ n.secondNumerator := by
-          have hd : 8*h ∣ n.secondNumerator := by
+      have h5 : 5*h ≤ n.secondNumerator+2 := by
+        rcases hl with low|⟨_,one⟩
+        · have hd : 8*h ∣ n.secondNumerator := by
             rw [he, show (8:ℤ)*2^l=2^(l+3) by rw [pow_add]; ring]
-            exact dvd_trans (pow_dvd_pow _ (show l+3≤ j by omega)) gdivInt
-          exact Int.le_of_dvd gpos hd
-        linarith only [hS, hK, sI.vn, sI.bn, far0, h8, G8]
+            exact dvd_trans (pow_dvd_pow _ low) gdivInt
+          have h8 : 8*h ≤ n.secondNumerator := Int.le_of_dvd gpos hd
+          omega
+        · rw [he,one,pow_one]
+          omega
+      linarith only [hS,hK,sI.vn,sI.bn,sI.ii,h5,far1 hwr]
   · obtain ⟨hC, _, _, _, main | corner⟩ := wall1_caseC_dichotomy pr G8 (lt_of_not_ge hwr)
     · obtain ⟨we, _, wu, _, pay, _⟩ := main
       refine AstraLog6430.mainCase sI G8 pr.leading_nonneg (fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1)
@@ -593,11 +601,11 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
-      have iSum : 40*(524288 + (B.den.natDegree:ℤ))-24*spatialDegree R-
-          24*spatialDegree (nativeDeterminantValue p q r)-
-          20*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          3*(alphaY (C A.eta) B.num B.den).natDegree-136*(D.n0:ℤ)-92*(D.n1:ℤ)+72*(D.n3:ℤ)-
-          4*(B.den.natDegree:ℤ) ≤ 0 := by
+      have iSum : 264*(524288 + (B.den.natDegree:ℤ))-144*spatialDegree R-
+          164*spatialDegree (nativeDeterminantValue p q r)-
+          120*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          19*(alphaY (C A.eta) B.num B.den).natDegree-896*(D.n0:ℤ)-604*(D.n1:ℤ)+472*(D.n3:ℤ)-
+          20*(B.den.natDegree:ℤ) ≤ 0 := by
         push_cast at av
         linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
@@ -1407,7 +1415,7 @@ theorem native_terminal_wall1_III_global_6438
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 475601)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 477961)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)

@@ -25,13 +25,13 @@ local notation "I" => BinaryIRSProfile.Index
 def depth (k:ℕ):ℕ:=
   if k=0 then 1734 else if k=1 then 1530 else if k=2 then 1326 else 1635
 
-def sourceWeight (t v:ℕ):ℕ:=3980288063+958*v - 204*t
+def sourceWeight (t v:ℕ):ℕ:=3980316623+958*v - 204*t
 
 noncomputable def orderCount (k:I→ℕ) (j:ℕ):ℕ:=
   (Finset.univ.filter fun i=> k i=j).card
 
 theorem sourceWeight_cast (t v:ℕ) (ht:t≤629145):
-    (sourceWeight t v:ℤ)=3980288063 - 204*(t:ℤ)+958*(v:ℤ):=by
+    (sourceWeight t v:ℤ)=3980316623 - 204*(t:ℤ)+958*(v:ℤ):=by
   unfold sourceWeight
   rw [Nat.cast_sub (by omega)]
   push_cast
@@ -190,13 +190,13 @@ private def cofactorDimension (q T H:ℕ) (W WF:ℤ):ℤ:=
     (((T:ℤ) - H+1)*2848003379413290 - q*6989310183664562145)
 
 private def margin (q H:ℕ) (W WF n₀ n₁ v:ℤ):ℤ:=
-  let T:=9127300*q
+  let T:=9125600*q
   sourceDimension q T W - cofactorDimension q T H W WF - 2*groupedCost q T H n₀ n₁ v
 
 private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
     (t n₀ n₁ v:ℕ) (lower:0≤t) (gap:429000+0*v≤t+4*n₀+2*n₁):
     0 < margin q ((if upper then 42 else 0)*q)
-      (3980288063 - 204*(t:ℤ)+958*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
+      (3980316623 - 204*(t:ℤ)+958*(v:ℤ)) ((t:ℤ)+5242874) n₀ n₁ v:=by
   have hl:(0:ℤ)≤(t:ℤ):=by exact_mod_cast lower
   have hg:429000+0*(v:ℤ)≤(t:ℤ)+4*(n₀:ℤ)+2*(n₁:ℤ):=by
     exact_mod_cast gap
@@ -265,14 +265,14 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
     (lo:5242874≤WF) (hl:5242874≤WF) (hi:WF < 5872020) (k:I→ℕ) (cap: ∀ i,k i≤3)
     (gap:429000+0*orderCount k 3≤WF - 5242874+4*orderCount k 0+2*orderCount k 1):
     let W:=sourceWeight (WF - 5242874) (orderCount k 3)
-    let T:=9127300*q
+    let T:=9125600*q
     (∑ i,Fintype.card (Seeds (depth (k i)) 406 q T)) +
         Fintype.card (TotalSlots wY (W - WF) 405 q (T - H) 3667) <
       Fintype.card (TotalSlots wY W 406 q T 3672) +
         ∑ i,Fintype.card (Seeds (depth (k i) - k i) 405 q (T - H)):=by
   dsimp only
   let W:=sourceWeight (WF - 5242874) (orderCount k 3)
-  let T:=9127300*q
+  let T:=9125600*q
   change (∑ i,Fintype.card (Seeds (depth (k i)) 406 q T)) +
       Fintype.card (TotalSlots wY (W - WF) 405 q (T - H) 3667) <
     Fintype.card (TotalSlots wY W 406 q T 3672) +

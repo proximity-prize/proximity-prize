@@ -58,7 +58,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
 end Curve
 
 def Rate (d:Deck L) (n r e:ℕ):Prop:=
-  5*(d.cost+3104700318*(if n=0 then 1 else 0)+1214000000*(if n=1∨n=2 then 1 else 0))+9425^2*e ≤
+  5*(d.cost+3104700318*(if n=0 then 1 else 0)+1330000000*(if n=1∨n=2 then 1 else 0))+9425^2*e ≤
   9425^2*(4*r+45+31*(if n≤2 then 1 else 0))+5*(3997485086+3426426789*(if n=5 then 1 else 0))
 
 theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n≤3)

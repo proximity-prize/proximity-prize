@@ -22,8 +22,8 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-def A:ℕ:=1478821
-def W0:ℕ:=20703493
+def A:ℕ:=1478741
+def W0:ℕ:=20702373
 
 /-- The lifted multiplicity with a configurable knee. At the two smallest
 knees the flat multiplicity already satisfies the load inequality. -/

@@ -227,7 +227,7 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
         9425*(heightH D S t ix i-(hval D P S t i).natDegree)≤(d none).credit i+9425*l ∧
         (d none).cnt i i≤ heightH D S t ix i-(hval D P S t i).natDegree
   inp:∀i∈U,∀j∈U,i≠j→(d none).cnt i j≤ width S t ix i j-(dif P S i j).natDegree
-  spend:∀i,(d (some (x i))).d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1214000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
+  spend:∀i,(d (some (x i))).d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1330000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c i
   mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ (d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4106200000*(kept50 D P S t j C i:ℤ)
@@ -320,7 +320,7 @@ include w
 
 theorem left49 (ct:ChartNative47 D) :
     b.funds M+17766125*back49 D r t u+9425^2*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree+9*b.l)+
-      3104700318*D.n0+1214000000*D.n1+2783000000*Tloss47 D t+892780000*C.card ≤
+      3104700318*D.n0+1330000000*D.n1+2783000000*Tloss47 D t+892780000*C.card ≤
     9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge := by
   have grid:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b.spend i
   have far0:=Finset.sum_le_sum (s:=away M) fun v hv=>(b.out v (Finset.mem_sdiff.mp hv).2).1
@@ -349,7 +349,7 @@ theorem left49 (ct:ChartNative47 D) :
 
 theorem left (ct:ChartNative47 D) :
     b.funds M+9425^2*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree+9*b.l)+
-      3104700318*D.n0+1214000000*D.n1+2783000000*Tloss47 D t+892780000*C.card ≤
+      3104700318*D.n0+1330000000*D.n1+2783000000*Tloss47 D t+892780000*C.card ≤
     9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge := by
   have :=b.left49 w ct
   omega
@@ -394,7 +394,7 @@ def sites (M:Finset L) := active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L) := (b.d k.1).value j k.2
 def bad (D:KerD45Data) := D.n0+D.n1+D.n3
 
-theorem bad_cap (ar:Area D) : bad D≤18000 := by
+theorem bad_cap (ar:Area D) : bad D≤20790 := by
   obtain ⟨l,h,e,_⟩:=ar
   rw [bad]
   omega
@@ -434,23 +434,24 @@ theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
 end
 section
 
-def rate (D:KerD45Data) (t:K[X]) (db dt du ix loss:ℕ) (s:ℤ) (drop:ℕ) : Prop :=
-  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ) : Prop :=
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1330000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+
     7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
-    8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
-    8451200000*(loss:ℤ) ≤ s*10000000000+2783000000*(Tloss47 D t:ℤ)+892780000*(drop:ℤ)
+    8223387500*(r.natDegree:ℤ)+9665000000*(t.natDegree:ℤ)+8580000000*(ix:ℤ)+
+    1086000000*((HeightSlack47 D ix:ℤ)+(u.natDegree:ℤ))+8451200000*(loss:ℤ) ≤
+    s*10000000000+2783000000*(Tloss47 D t:ℤ)+892780000*(drop:ℤ)+17766125*(back49 D r t u:ℤ)
 
 def bill (M:Finset L) (j:K):ℤ :=
   (b.funds M:ℤ)+10000000000*((width S t ix j j:ℤ)-(r.natDegree:ℤ))-200000*(b.reward M j:ℤ)
 
-variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D t r.natDegree t.natDegree u.natDegree ix loss s C.card)
+variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
 variable (fm:∀j∈U,1479141≤ good D P S t j C+loss)
 include a w ct ok fm
 theorem fee_bound (j:K) (hj:j∈U) :
     b.bill M j+8451200000*((good D P S t j C:ℤ)+(loss:ℤ)-1479141) ≤
       s*10000000000-7000000*(bad D:ℤ) := by
-  have sp:=b.left w ct
+  have sp:=b.left49 w ct
   have er:=(b.right w j hj).1
   have sz:=D.hWF_lo
   norm_num [wY] at sz

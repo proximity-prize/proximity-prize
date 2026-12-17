@@ -8,9 +8,9 @@ open scoped NNReal
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 14000
 
-abbrev numerator:ℕ:=79146418
+abbrev numerator:ℕ:=79156668
 abbrev denominator:ℕ:=268435456
-abbrev agreement:ℕ:=1478821
+abbrev agreement:ℕ:=1478741
 noncomputable abbrev radius:=claimedRadius numerator denominator
 
 theorem admissible:radius∈Set.Ioo (0:ℝ≥0) BinaryIRSProfile.minRelativeDistance:=by
@@ -19,12 +19,12 @@ theorem admissible:radius∈Set.Ioo (0:ℝ≥0) BinaryIRSProfile.minRelativeDist
 theorem agreement_ge {n:ℕ} (h:(Fintype.card BinaryIRSProfile.Index:ℝ)*(1 - (radius:ℝ))≤n):
     agreement≤n:=by
   rw [BinaryIRSProfile.card_index] at h
-  have h':(1478820:ℝ) < (2097152:ℝ)*(1 - (radius:ℝ)):=by
+  have h':(1478740:ℝ) < (2097152:ℝ)*(1 - (radius:ℝ)):=by
     norm_num [radius,claimedRadius]
   exact_mod_cast h'.trans_le h
 
 private theorem integer_score:
-    (189289038:ℕ)^12800*2^6451≤(268435456:ℕ)^12800:=by decide
+    (189278788:ℕ)^12800*2^6452≤(268435456:ℕ)^12800:=by decide
 
 private theorem score_from_nat {p q k:ℕ} (hq:0 < q)
     (hbound:p^12800*2^k≤q^12800):
@@ -37,16 +37,16 @@ private theorem score_from_nat {p q k:ℕ} (hq:0 < q)
       div_le_div_iff₀ (pow_pos hv _) (pow_pos (by norm_num) _),one_mul]
   exact_mod_cast hbound
 
-theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6451:=by
+theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6452:=by
   have hsmall:radius≤1:=by
-    change (79146418:ℝ≥0)/268435456≤1
+    change (79156668:ℝ≥0)/268435456≤1
     rw [div_le_iff₀ (by positivity)]
     norm_num
-  have hr:1-radius=(189289038:ℝ≥0)/268435456:=by
+  have hr:1-radius=(189278788:ℝ≥0)/268435456:=by
     apply NNReal.eq
     rw [NNReal.coe_sub hsmall]
     norm_num [radius,claimedRadius]
   rw [hr]
-  exact score_from_nat (p:=189289038) (q:=268435456) (k:=6451) (by decide) integer_score
+  exact score_from_nat (p:=189278788) (q:=268435456) (k:=6452) (by decide) integer_score
 
 end ProximityPrize.SubmissionBinaryLower.B6410Radius

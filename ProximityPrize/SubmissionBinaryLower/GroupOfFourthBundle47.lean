@@ -128,7 +128,7 @@ variable (b:Bundle D) (S:Finset L[X])
 noncomputable def fee:= ∑i,b.c (stamp i)
 
 theorem spend (ct:ChartNative47 D):
-    bank (pool D S) b.d+3104700318*D.n0+1214000000*D.n1 ≤
+    bank (pool D S) b.d+3104700318*D.n0+1330000000*D.n1 ≤
     9425^2*R D+3997485086*2097152+3426426789*D.n3+200000*b.fee:=by
   have gr:=cell_cost47 _ _ b.cell
   have ot:=Finset.sum_le_sum (s:=rest D S) (fun k hk=>(b.outside k (Finset.mem_sdiff.mp hk).2).spend)

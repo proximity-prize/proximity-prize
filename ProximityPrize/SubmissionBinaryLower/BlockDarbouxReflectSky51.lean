@@ -212,11 +212,11 @@ section
 open Crop51
 open Darboux51.Sections51.Grove
 theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
-    (∑v∈strip44 D r t,bounty51 s v) ≤
+    (∑v∈strip44 D r t,bounty51 s v)+2286*D.n0+580*D.n1 ≤
         3992*2097152+2400*D.n3+1400*(off s).card:=by
    let M:=Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset
    have e:strip44 D r t⊆M:=Finset.filter_subset _ _
-   apply (Finset.sum_le_sum_of_subset e).trans
+   apply (Nat.add_le_add_right (Nat.add_le_add_right (Finset.sum_le_sum_of_subset e) _) _).trans
    rw [split_fin M Finset.subset_union_left]
    have p0 (v:L) (hv:v∈away M):bounty51 s v=0:=by
      have no:¬∃i:I,x i=v:=by
@@ -226,12 +226,12 @@ theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
      · contradiction
      · rfl
    rw [Finset.sum_eq_zero p0,add_zero]
-   have p (i:I):bounty51 s (x i)≤3992+2400*three D i+1400*flag (i∈off s):=by
+   have p (i:I):bounty51 s (x i)+2286*zero D i+580*one D i≤3992+2400*three D i+1400*flag (i∈off s):=by
      rw [bounty_grid]
-     unfold area51 three flag
+     unfold area51 zero one three flag
      split_ifs <;> omega
    have c:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>p i
-   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums3,flag_sum,
+   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,flag_sum,
       Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,
       Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul] at c
    exact c
@@ -390,7 +390,7 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
     (y:K→ EK) (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
     (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
     ∃ (F:Bool→ Patch51) (T:K→ℕ),
-      145*(F false).cost+263*(F true).cost+
+      145*(F false).cost+263*(F true).cost+408*(2286*D.n0+580*D.n1)+
            408*120*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
         408*(3992*2097152+2400*D.n3+1400*(off s).card+120*D.ResY.natDegree) ∧
        Base44 D U P S r t u g loss F dL y T:=by

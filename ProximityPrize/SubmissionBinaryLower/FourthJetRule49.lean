@@ -40,7 +40,7 @@ def bonus (r:ℕ):=17766125*(r-25)
 
 theorem rate_cap (d:Deck L) (r k n:ℕ) {e:ℕ} (rate:Rate d n r e) (cap:45+31*(if k≤1 then 1 else 0)≤ r)
     (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5):
-    d.cost+bump r k+17766125*e+3104700318*(if k=0 then 1 else 0)+1214000000*(if k=1 then 1 else 0)≤
+    d.cost+bump r k+17766125*e+3104700318*(if k=0 then 1 else 0)+1330000000*(if k=1 then 1 else 0)≤
       9425^2*r+3997485086+3426426789*(if 3≤ k then 1 else 0):=by
   have a:(n=0)↔k=0:=by omega
   have b:(n=1∨n=2)↔k=1:=by omega
@@ -72,7 +72,7 @@ theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k 
     (cap:45+31*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x)
     (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y):
     ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x) k+17766125*profit51 x ((resultant p q 5 4).rootMultiplicity x) (q.coeff 4) (q.coeff 2)+
-      3104700318*(if k=0 then 1 else 0)+1214000000*(if k=1 then 1 else 0)≤
+      3104700318*(if k=0 then 1 else 0)+1330000000*(if k=1 then 1 else 0)≤
       9425^2*(resultant p q 5 4).rootMultiplicity x+3997485086+3426426789*(if 3≤ k then 1 else 0) ∧
       (k=2→ [y]∈d.keys∧d.wt [y]=70531) ∧
       ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→

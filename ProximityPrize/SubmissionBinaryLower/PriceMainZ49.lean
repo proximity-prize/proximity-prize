@@ -27,49 +27,62 @@ theorem Point6435.main49_z (q : Point6435 K r w e v i a H G c L X)
        (4*(K-r+w)=5*H ∧ 0≤ X ∧ 0≤ V) ∨
        (4*(K-r+w)=6*H ∧ 2*H≤ L ∧ 0≤ V) ∨ 7*H≤4*(K-r+w))
     (hV : V=0) :
-    0 ≤ 10800*K+13902*r-2624*w-11649*G-7624*e+4815*c+1689*L+505*X-29516*v+64715*i-32356*b := by
+    0 ≤ 2000*K+3601*r-240*w-3000*G-2115*e+1500*c+500*L-6690*v+7100*i-600*b := by
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   let s := 2*K-w+3*i-4*v-b
   let y := 3*r-2*G
   have hs0 : 0 ≤ s := by unfold s; linarith only [so]
   have hy : a-i+4*v ≤ y := by unfold y; linarith only [h2r,hwr]
-  have hy' : 5*a+2*e-5*i-2 ≤ 3*y := by unfold y; linarith only [h5,hwr]
+  have se : s=2*K-w+3*i-4*v-b := rfl
+  have ye : y=3*r-2*G := rfl
   have py : (y-e)%2=0 := by unfold y; clear * - hp; omega
-  have hy3 : 3*(a-i)+e ≤ 2*y := by
-    clear * - py hy hy' ha hi hv he src
-    clear_value y
-    by_cases h : i=1
-    · have := src h
-      have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
-      rcases av with av|av|av|av|av <;> omega
-    have iz : i=0 := by omega
-    omega
   have ext : e+b ≤ s+a+i := by
     have par : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
     clear * - par hs0 ha hi hv he b0 bi
     clear_value s
     omega
-  have va : v=1 → a=1 := fun h => (hv1 h).1
-  have cutU : 0 ≤ 56706*a+2*y+45750*s+251040*i+5904*v-148386*b-45744*e := by
-    linarith only [hy,ha,hs0,ext,hi,hv.1,he.1,b0,bi]
-  have cutW : 0 ≤ -13134*a+38802*y+22470*s+320880*i-87216*v-171666*b-45744*e := by
-    clear * - hy hy3 hy' py ha hi hv he b0 bi src va hs0 ext
-    clear_value y s
-    by_cases v1 : v=1
-    · have h:=va v1
-      linarith only [h,hy,hi,hv.2,v1,b0,bi,hs0,he.2]
-    have vz : v=0 := by omega
-    by_cases i1 : i=1
-    · linarith only [vz,hy,hi,i1,bi,hs0,ha,he.2]
-    have iz : i=0 := by omega
-    by_cases az : a=0
-    · have hye:e≤ y:=by omega
-      linarith only [hye,az,vz,iz,hs0,ext,bi,b0,he.1]
-    have hh:y≥2:=by omega
-    linarith only [hh,iz,vz,hs0,hy,bi,he.2]
-  unfold s y at cutU cutW
-  rcases hmc with h|h|h|h
-  · obtain u|u|u|u|u|u|u|u:=ht h
-    all_goals linarith only [cutU,cutW,hwr,h,u,hH,hL,hX,hc]
-  all_goals linarith only [cutU,cutW,hwr,h.1,h.2,hH,hL,hX,hc]
+  have enough : 0 ≤ 414*G+947*y+760*a+1000*s-2115*e-2690*v+
+      4100*i+400*b+1500*c+500*L := by
+    rcases hmc with h|h|h|h
+    · have split : (4*(K-r+w)≤4*H ∨ 4*(K-r+w)=5*H) ∨ 2*H≤L ∨ 7*H≤4*(K-r+w) := by
+        rcases ht h with u|u|u|u|u|u|u|u <;> omega
+      rcases split with lo|gain|high
+      · have small : H≤10*y-18*a+18*i-24*v-6*b-6*s := by
+          rcases lo with u|u <;> linarith only [se,ye,hwr,h,u,hH]
+        have paid : 0≤87*y+2308*a+2552*i-626*v+916*b+1516*s-2115*e := by
+          by_cases vv : v=1
+          · linarith only [hy,hi,hv.2,vv,(hv1 vv).1,hs0,b0,he.2]
+          have vz : v=0 := by omega
+          by_cases pos : 1≤a+i
+          · linarith only [hy,hi,ha,pos,vz,hs0,b0,he.2]
+          have az : a=0 := by omega
+          have iz : i=0 := by omega
+          have bz : b=0 := by omega
+          by_cases two : 2≤s
+          · linarith only [hy,az,iz,bz,vz,two,he.2]
+          by_cases ez : e=0
+          · linarith only [hy,az,iz,bz,vz,hs0,ez]
+          have so1 : s=1 := by omega
+          have rise : 7≤y := by
+            rcases lo with low|eq
+            · linarith only [low,se,ye,hwr,h,hH,az,iz,bz,vz,so1]
+            have eqn : 10*y=H+6 := by linarith only [eq,se,ye,hwr,h,az,iz,bz,vz,so1]
+            clear * - eqn range hH
+            clear_value y
+            omega
+          linarith only [rise,az,iz,bz,vz,so1,he.2]
+        linarith only [small,paid,h,hc,hL]
+      · linarith only [gain,h,hH,hc,hy,ha,hi,hv.1,he.2,hs0,b0]
+      · have large : 5*H≤6*s-10*y+18*a-18*i+24*v+6*b := by
+          linarith only [high,se,ye,hwr,h]
+        by_cases vv : v=1
+        · linarith only [large,h,hH,hL,hc,hy,ha,hi,vv,he.2,hs0,b0]
+        have vz : v=0 := by omega
+        have ey : e-2*i≤y := by
+          clear * - py hy ha hi he vz
+          clear_value y
+          by_cases iz : i=0 <;> omega
+        linarith only [large,h,hH,hL,hc,ey,ext,ha,hi,vz,he.2,hs0,b0]
+    all_goals linarith only [h.1,h.2,hH,hc,hL,hy,ha,hi,hv.1,he.2,hs0,b0]
+  linarith only [enough,se,ye,hwr]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

@@ -45,7 +45,7 @@ theorem route (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.derivative=0)
     (n:p.r₁.derivative=0) {U:Finset K} {B:K→ K[X]} (ok:∀y∈U,u.Admit B g y)
     (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY):
     ∃G:Pole48.Graph K q (p.r u.z).natDegree,G.S=U ∧
-      ∃A:K[X],A≠0∧A.natDegree≤312200 ∧
+      ∃A:K[X],A≠0∧A.natDegree≤315780 ∧
       G.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 (gain u):=by
   refine ⟨path u hq hd m n (show U⊆u.V from fun y h=>(ok y h).mem),rfl,
     f.a u.z,f.an _ u.hz.mem,(f.ad _ u.hz.mem).trans (by decide),?_⟩

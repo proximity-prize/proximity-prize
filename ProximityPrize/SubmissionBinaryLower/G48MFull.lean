@@ -11,8 +11,8 @@ theorem Move48.Full {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
     {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
     {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4)
     (gate:Move48.limitCold51 x dt j (6224*loss) 0 0 ix):
-    325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*320+
+    325223020740072-1085524375*x 1-3997480318*x 4-1330000000*x 5+
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*400+
       8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5100000000000+12460000000*db:=by
   unfold Move48.limitCold51 at gate
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
@@ -44,11 +44,31 @@ theorem Move48.Full {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
     rcases disj with cc | ⟨c,p,bb⟩
     · cases ar
       case pe hh=> cases hh <;> linarith
+      case c4m0 sharp=> rcases sharp with h|h <;> linarith
+      case c4m1 sharp=> rcases sharp with h|h <;> linarith
+      case c6m0 sharp=> rcases sharp with h|h <;> linarith
+      case c6m1 sharp=> rcases sharp with h|h <;> linarith
+      case c2m0 sharp=> rcases sharp with h|h|h <;> linarith
+      case c2m1 sharp=> rcases sharp with h|h|h <;> linarith
+      case c12m0 sharp=> rcases sharp with h|h <;> linarith
+      case c12m1 sharp=> rcases sharp with h|h <;> linarith
+      case c16m0 sharp=> rcases sharp with h|h <;> linarith
+      case c16m1 sharp=> rcases sharp with h|h <;> linarith
       all_goals linarith
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
       cases ar
       case pe hh=> cases hh <;> linarith
+      case c4m0 sharp=> rcases sharp with h|h <;> linarith
+      case c4m1 sharp=> rcases sharp with h|h <;> linarith
+      case c6m0 sharp=> rcases sharp with h|h <;> linarith
+      case c6m1 sharp=> rcases sharp with h|h <;> linarith
+      case c2m0 sharp=> rcases sharp with h|h|h <;> linarith
+      case c2m1 sharp=> rcases sharp with h|h|h <;> linarith
+      case c12m0 sharp=> rcases sharp with h|h <;> linarith
+      case c12m1 sharp=> rcases sharp with h|h <;> linarith
+      case c16m0 sharp=> rcases sharp with h|h <;> linarith
+      case c16m1 sharp=> rcases sharp with h|h <;> linarith
       all_goals linarith
   clear ar
   unfold wall1RowIII qDegree uDegree yDegree at ri

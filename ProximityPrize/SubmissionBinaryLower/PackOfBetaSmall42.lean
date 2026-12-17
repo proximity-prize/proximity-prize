@@ -974,19 +974,28 @@ def jointIndicator42 (k:ℕ):ℤ:=
 
 def penalty47 (k:ℕ) (a:ℤ):=if k=2∧1≤ a then (20716:ℤ) else 0
 
-def smallFour47 (h a H ρ τ y:ℤ):=443350*betaD a ρ τ+674700*H-221500*a+
-   293250*y-440750*τ+610000*max 0 (τ-h)
-def smallTwo47 (h a H ρ τ y:ℤ):=407100*betaD a ρ τ+743200*H+
-   267300*y-735700*τ+922200*max 0 (τ-h)
-def small42 (h a H ρ τ y:ℤ):=if h=4 then smallFour47 h a H ρ τ y else smallTwo47 h a H ρ τ y
-def legacy8 (a H ρ τ y:ℤ):=480650*betaD a ρ τ+154800*H+452550*y-137000*τ+180900*max 0 (τ-8)
-def active8 (a H ρ τ y φ:ℤ):=494000*betaD a ρ τ+48000*H+487000*y-35500*τ+44500*max 0 (τ-8)+43000*φ
-def legacy16 (a H ρ τ y:ℤ):=499550*betaD a ρ τ+3600*H+497750*y+20800*τ
-def active16 (a H ρ τ y φ:ℤ):=497950*betaD a ρ τ+16400*H+496500*y-3900*τ+6400*max 0 (τ-16)+26200*φ
-def active32 (a H ρ τ y φ:ℤ):=498975*betaD a ρ τ+8200*H+498300*y+4300*τ+16000*φ
+def jointIndicator52 (k:ℕ):ℤ:=
+  if k=0 then 7074900 else if k=1 then 3501480 else if k=3 then -3711680 else 0
 
-def constant8 (a H ρ τ y:ℤ):=477700*betaD a ρ τ+401400*H-223000*a+375500*y-166100*τ+221300*max 0 (τ-8)
-def constant16 (a H ρ τ y:ℤ):=500000*betaD a ρ τ+241000*H-241000*a+419500*y+12400*τ
+def penalty52 (k:ℕ) (a:ℤ):=if k=2∧1≤ a then (69500:ℤ) else 0
+
+def smallFour47 (h a H ρ τ y:ℤ):=446622*betaD a ρ τ+707052*H-280028*a+
+   280440*y-419874*τ+582614*max 0 (τ-h)
+def smallTwo47 (h a H ρ τ y:ℤ):=407100*betaD a ρ τ+743200*H+
+   267300*y-736050*τ+922200*max 0 (τ-h)
+def smallFourB52 (h a H ρ τ y:ℤ):=441382*betaD a ρ τ+648700*H-179756*a+
+   338792*y-461794*τ+632000*max 0 (τ-h)
+def small42 (alt:Bool) (h a H ρ τ y:ℤ):=if h=4 then (if alt then smallFour47 h a H ρ τ y else smallFourB52 h a H ρ τ y) else smallTwo47 h a H ρ τ y
+def legacy8 (a H ρ τ y:ℤ):=480650*betaD a ρ τ+154800*H+452550*y-137000*τ+180900*max 0 (τ-8)
+def active8 (a H ρ τ y φ:ℤ):=493901*betaD a ρ τ+48792*H+486053*y-41642*τ+52062*max 0 (τ-8)+51484*φ
+def legacy16 (a H ρ τ y:ℤ):=499550*betaD a ρ τ+3600*H+497750*y+20800*τ
+def active16 (a H ρ τ y φ:ℤ):=497950*betaD a ρ τ+16400*H+495135*y+13816*τ+4200*max 0 (τ-16)+26200*φ
+def active32 (a H ρ τ y φ:ℤ):=498975*betaD a ρ τ+8200*H+497437*y+12002*τ+16000*φ
+
+def constant8 (a H ρ τ y:ℤ):=478005*betaD a ρ τ+425090*H-249130*a+367174*y-168810*τ+222200*max 0 (τ-8)
+def constantB8 (a H ρ τ y:ℤ):=478005*betaD a ρ τ+348745*H-172785*a+443519*y-168810*τ+222199*max 0 (τ-8)
+def flatCharge8 (alt:Bool):=if alt then constant8 else constantB8
+def constant16 (a H ρ τ y:ℤ):=499236*betaD a ρ τ+141300*H-135188*a+452100*y+32207*τ
 
 theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
     (B:BetaNodeOrders k a H ρ τ y θ γ m):
@@ -1199,10 +1208,15 @@ theorem small_node_four47 {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
           intro te de he
           have a4:a≤4:=by omega
           interval_cases a <;> omega
-        by_cases sa:a≤10
+        by_cases sa:a≤18
         · have alternatives:τ=4→H=0→8*a+20*ρ-8*τ=4→a%2=0:=by omega
           rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> interval_cases a <;> omega
         rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> omega
+      by_cases sh:τ≤24
+      · have cases:τ=12 ∨ τ=16 ∨ τ=20 ∨ τ=24:=by omega
+        by_cases a0:a≤18
+        · rcases cases with ht'|ht'|ht'|ht' <;> subst τ <;> interval_cases a <;> split_ifs at hy ⊢ <;> omega
+        rcases cases with ht'|ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> omega
       split_ifs at hy ⊢ <;> omega
   · have high:=B.middle_high (by decide)
     have at3:=simple rfl
@@ -1224,6 +1238,150 @@ theorem small_ext_four47 {a H ρ τ y θ γ m h:ℤ}
     omega
   have pol:=ext_polar48 B
   unfold smallFour47
+  by_cases hard:betaD a ρ τ=0
+  · by_cases pos:0<τ
+    · have hmid:=(ext_order42 B hard pos).1
+      have ex:=excess42 ha ht level hd (Or.inl hard)
+      have heq:=he pos hard
+      unfold betaD at *
+      omega
+    unfold betaD at *
+    have small:a≤3→a=0:=by intro n;interval_cases a <;> omega
+    omega
+  unfold betaD at *
+  by_cases mid:τ=4∧8*a+20*ρ-8*τ=4∧a%2=1
+  · have sy:=B.source_unit_at_denominator_root (by omega)
+    have hw:=B.wronskian_order
+    have hc:=B.middle_wronskian_contact
+    rcases B.minimum_alternative with h|h|h <;> omega
+  by_cases odd:a%2=1
+  · by_cases pos:0<τ
+    · have low:=bo odd pos
+      have sy:=B.source_unit_at_denominator_root pos
+      have hw:=B.wronskian_order
+      have hc:=B.middle_wronskian_contact
+      have alt:=B.minimum_alternative
+      rcases level with h|h|h <;> subst h <;> omega
+    by_cases sa:a≤24
+    · interval_cases a <;> omega
+    omega
+  have hw:=B.wronskian_order
+  have hc:=B.middle_wronskian_contact
+  have alt:=B.minimum_alternative
+  by_cases near:τ=4∧8*a+20*ρ-8*τ=4
+  · have sy:=B.source_unit_at_denominator_root (by omega)
+    by_cases small:a≤4
+    · interval_cases a <;> omega
+    omega
+  rcases level with h|h|h <;> subst h <;> omega
+
+theorem small_node_fourB52 {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
+    (B:BetaNodeOrders k a H ρ τ y θ γ m) (hk:k≤3)
+    (level:h=1∨h=2∨h=4) (hd:h ∣ τ) (spec:h=4)
+    (hL:0≤betaNodeL k a ρ τ)
+    (h0:k=0→1≤betaNodeL k a ρ τ)
+    (h3:k=3→6≤betaNodeL k a ρ τ)
+    (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
+    (simple:k=3→a=1) (one:k=1→betaD a ρ τ= -8→a+1≤ H):
+    737180*(a%2)+penalty47 k a≤ smallFourB52 h a H ρ τ y+jointIndicator42 k:=by
+  have ha:=B.leading_nonnegative
+  have ht:=B.numerator_order
+  have hy:=B.source_order
+  have hh:=B.middle_lower
+  have hh4:h≤4:=by omega
+  have lo:0≤ y:=by split_ifs at hy <;> omega
+  have ba:a%2=1→0<τ→0≤ H:=by
+    intro odd pos
+    rw [ite_eq_left pos] at hy
+    have wr:=B.wronskian_order
+    omega
+  have lg:τ=0∨(0<τ∧τ≤4)∨(5≤τ∧(h≤2∨8≤τ)):=by
+    rcases level with h|h|h <;> subst h <;> omega
+  have pol:=node_polar48 B
+  unfold smallFourB52 betaNodeL at *
+  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47,betaWronskianConstant,betaNodePoleAllowance] at hL h0 h3 ho pol ⊢
+  · clear * - pol h0 hh hh4 hy ht hd level ba lg spec ha;unfold betaD at *
+    by_cases odd:a%2=1
+    · by_cases pos:0<τ
+      · have bl:=ba odd pos
+        rw [ite_eq_left pos] at hy
+        by_cases sh:a≤8; · interval_cases a <;> omega
+        omega
+      omega
+    split_ifs at hy <;> omega
+  · by_cases hard:betaD a ρ τ= -8
+    · obtain ⟨pos,_⟩:=k1_limit42 B hard
+      have ex:=excess42 ha ht level hd (Or.inr hard)
+      have:=one rfl hard
+      rw [ite_eq_left pos] at hy
+      unfold betaD at *
+      by_cases sm:a≤8
+      · interval_cases a <;> rcases level with h|h|h <;> subst h <;> omega
+      omega
+    · have imp:=first_contact49 B
+      clear * - pol hard hL hh hh4 hy ht hd level ba lg imp spec ha;subst h;unfold betaD at *
+      by_cases odd:a%2=1
+      · by_cases pos:0<τ
+        · have bl:=ba odd pos
+          rw [ite_eq_left pos] at hy
+          by_cases sh:a≤8; · interval_cases a <;> omega
+          omega
+        by_cases sh:a≤18; · interval_cases a <;> omega
+        omega
+      by_cases sh:a≤8; · interval_cases a <;> split_ifs at hy <;> omega
+      split_ifs at hy <;> omega
+  · have hi:=B.middle_high (by decide)
+    by_cases hard:betaD a ρ τ=0
+    · by_cases pos:0<τ
+      · have ex:=excess42 ha ht level hd (Or.inl hard)
+        have hmid:=(k2_order42 B hard pos).1
+        rw [ite_eq_left pos] at hy
+        unfold betaD at *
+        by_cases rr:0<ρ
+        · rcases level with h|h|h <;> subst h <;> omega
+        omega
+      have az:=zero_two47 B hard pos
+      omega
+    · by_cases mid:τ=4∧betaD a ρ τ=4∧a%2=1
+      · have bump:=k2_mid47 B mid.2.1 mid.1 mid.2.2
+        rw [ite_eq_left (by omega)] at hy
+        unfold betaD at *
+        split_ifs <;> omega
+      have wr:=B.wronskian_order
+      clear * - pol hard hL hi hh4 hy mid ht hd level wr ha spec
+      unfold betaD at *
+      subst h
+      by_cases short:τ≤8
+      · have cases:τ=0∨τ=4∨τ=8:=by omega
+        have near8:τ=8→8*a+20*ρ-8*τ=4→H=0→a=1:=by
+          intro te de he
+          have a4:a≤4:=by omega
+          interval_cases a <;> omega
+        by_cases sa:a≤10
+        · have alternatives:τ=4→H=0→8*a+20*ρ-8*τ=4→a%2=0:=by omega
+          rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> interval_cases a <;> omega
+        rcases cases with ht'|ht'|ht' <;> subst τ <;> split_ifs at hy ⊢ <;> omega
+      split_ifs at hy ⊢ <;> omega
+  · have high:=B.middle_high (by decide)
+    have at3:=simple rfl
+    clear * - pol h3 high hh4 hy at3;unfold betaD at *;split_ifs at hy ⊢ <;> omega
+
+theorem small_ext_fourB52 {a H ρ τ y θ γ m h:ℤ}
+    (B:BetaExteriorOrders a H ρ τ y θ γ m) (level:h=1∨h=2∨h=4) (hd:h ∣ τ)
+    (hD:0≤betaD a ρ τ) (ho:τ=0→a % 2=1→1≤betaD a ρ τ)
+    (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2):
+    737180*(a%2)≤ smallFourB52 h a H ρ τ y:=by
+  have ha:=B.leading_nonnegative
+  have ht:=B.numerator_nonnegative
+  have hy:=B.source_order
+  have hh:=B.middle_nonnegative
+  have bo:a%2=1→0<τ→1≤ H:=by
+    intro odd pos
+    have hw:=B.wronskian_order
+    have sy:=B.source_unit_at_denominator_root pos
+    omega
+  have pol:=ext_polar48 B
+  unfold smallFourB52
   by_cases hard:betaD a ρ τ=0
   · by_cases pos:0<τ
     · have hmid:=(ext_order42 B hard pos).1
@@ -1372,7 +1530,7 @@ theorem small_ext_two47 {a H ρ τ y θ γ m h:ℤ}
     omega
   rcases level with h|h|h <;> subst h <;> omega
 
-theorem small_node42 {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
+theorem small_node42 (alt:Bool) {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
     (B:BetaNodeOrders k a H ρ τ y θ γ m) (hk:k≤3)
     (level:h=1∨h=2∨h=4) (hd:h ∣ τ)
     (hL:0≤betaNodeL k a ρ τ)
@@ -1380,20 +1538,24 @@ theorem small_node42 {k:ℕ} {a H ρ τ y θ γ m h:ℤ}
     (h3:k=3→6≤betaNodeL k a ρ τ)
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (simple:k=3→a=1) (one:k=1→betaD a ρ τ= -8→a+1≤ H):
-    737180*(a%2)+penalty47 k a≤ small42 h a H ρ τ y+jointIndicator42 k:=by
+    737180*(a%2)+penalty47 k a≤ small42 alt h a H ρ τ y+jointIndicator42 k:=by
   unfold small42
   split
-  · exact small_node_four47 B hk level hd (by assumption) hL h0 h3 ho simple one
+  · cases alt
+    · exact small_node_fourB52 B hk level hd (by assumption) hL h0 h3 ho simple one
+    · exact small_node_four47 B hk level hd (by assumption) hL h0 h3 ho simple one
   · exact small_node_two47 B hk level hd (by assumption) hL h0 h3 ho one
 
-theorem small_ext42 {a H ρ τ y θ γ m h:ℤ}
+theorem small_ext42 (alt:Bool) {a H ρ τ y θ γ m h:ℤ}
     (B:BetaExteriorOrders a H ρ τ y θ γ m) (level:h=1∨h=2∨h=4) (hd:h ∣ τ)
     (hD:0≤betaD a ρ τ) (ho:τ=0→a % 2=1→1≤betaD a ρ τ)
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2):
-    737180*(a%2)≤ small42 h a H ρ τ y:=by
+    737180*(a%2)≤ small42 alt h a H ρ τ y:=by
   unfold small42
   split
-  · exact small_ext_four47 B level hd hD ho he
+  · cases alt
+    · exact small_ext_fourB52 B level hd hD ho he
+    · exact small_ext_four47 B level hd hD ho he
   · exact small_ext_two47 B level hd (by assumption) hD ho he
 
 theorem ext_odd45 {a H ρ τ y θ γ m:ℤ}

@@ -24,7 +24,7 @@ private theorem caps {t l v D u T e A B:ℤ}
     t+e+8*B < 4*(D+2*u-2*120000-2*(e+l)) ∧
     t+e+8*B < 4*(2*(D+2*u)-A-4*e) ∧
     11*(t+e+8*B) < 4*(120*(D+2*u)-90*A-64*e) ∧
-    13*A+12*B < 16*(D+2*u):=by
+    13*A+12*B < 16*(D+2*u)+6*v:=by
   obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩:=b
   refine ⟨?_,?_,?_,?_,?_⟩ <;> linarith
 
@@ -115,7 +115,29 @@ private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
   norm_num only [Nat.cast_ofNat] at hh
   exact hh
 
-set_option maxHeartbeats 2800000 in
+set_option maxHeartbeats 2200000 in
+private theorem tripleDrop52 {d h e n l u a r A B y s : ℤ}
+    (p : Site d h e n l u a r A B y s)
+    (tri : min (4*A) (n+4*B) ≤ a+e)
+    (pos : 1≤ B) (tr : 3+u≤ e) (na : n=1) (ag : 1≤ a) :
+    16*(d+2*u)+6 ≤ 13*A+12*B := by
+  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩ := p
+  subst n
+  by_cases dd : 0< d
+  · have c := co dd
+    specialize pole dd
+    specialize odd dd
+    specialize ev dd
+    have rr : 0< u → r=0 := fun h => off h dd
+    clear co off out
+    rcases (show r=0 ∨ r=1 by omega) with rfl | rfl <;>
+      rcases (show u=0 ∨ u=1 by omega) with rfl | rfl <;>
+      rcases (show l=0 ∨ l=1 by omega) with rfl | rfl <;>
+      by_cases big : 9 ≤ A
+    all_goals first | omega | (interval_cases A <;> omega)
+  · omega
+
+set_option maxHeartbeats 3900000 in
 theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
     (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
     (pell:C μ*a*E=A^4+Ndom.map i*B^4)
@@ -125,15 +147,19 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
     (ad:(a.natDegree:ℤ)≤t)
     (upper:2*(A.natDegree:ℤ)≤(δ.natDegree:ℤ)+2*((L.natDegree:ℤ)+O.natDegree)+2*t)
     (mark:marked.card≤120000)
+    (P:F[X]) (degP:(P.natDegree:ℤ)=v)
+    (triple:∀x:F,0<mult x P→ mult x P=1 ∧ 1≤mult x B ∧
+      3+mult x O≤mult x E ∧ mult x (Ndom.map i)=1 ∧ 1≤mult x a)
     (sites: ∀ x:F, ∃ h r y:ℤ,
       Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
         (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
     False:=by
   have db:=lower i a E A B μ bn pell cap ad upper
   obtain ⟨first,second,fourth,eighth,last⟩:=caps cap top upper db
-  let s:=δ.roots.toFinset ∪ O.roots.toFinset
-  have ds:=sum_exact δ s Finset.subset_union_left
-  have os:=sum_exact O s Finset.subset_union_right
+  let s:=δ.roots.toFinset ∪ O.roots.toFinset ∪ P.roots.toFinset
+  have ds:=sum_exact δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
+  have os:=sum_exact O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
+  have ps:=sum_exact P s Finset.subset_union_right
   have ls:=sum_bound L s
   have es:=sum_bound E s
   have ms:=sum_mark marked s
@@ -205,8 +231,14 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
     simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
     omega
   have est (x:F) (_:x∈s):
-      16*(mult x δ+2*mult x O)≤13*mult x A+12*mult x B:=by
+      16*(mult x δ+2*mult x O)+6*mult x P≤13*mult x A+12*mult x B:=by
     obtain ⟨h,r,y,p⟩:=sites x
+    by_cases ht : 0<mult x P
+    · obtain ⟨hp,hb,he,hn,ha⟩:=triple x ht
+      rw [hp,mul_one]
+      exact tripleDrop52 p (site_tri i a E A B μ an bn aa en mn pell x) hb he hn ha
+    have hz:mult x P=0:=by have:=mult_nonneg x P;omega
+    rw [hz,mul_zero,add_zero]
     apply p.step16 (site_tri i a E A B μ an bn aa en mn pell x)
     refine order_zero x A B an bn 4 ?_
     intro j hj
@@ -216,7 +248,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
     · exact step4
     · exact step8
   have h:=Finset.sum_le_sum est
-  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
   omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

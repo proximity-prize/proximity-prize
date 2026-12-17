@@ -9,7 +9,7 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Move48.Toll {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back):
-    2072*(x 1+4*x 4+2*x 5)+416*x 4+8288*dt≤2072*(242163+2*x 6)+142300000:=by
+    2072*(x 1+4*x 4+2*x 5)+8288*dt≤2072*(241923+2*x 6)+146300000:=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

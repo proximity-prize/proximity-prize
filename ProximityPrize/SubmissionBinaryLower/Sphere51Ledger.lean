@@ -40,7 +40,7 @@ include a b w
 theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
     (qt:quote51 D (3*(r.natDegree+t.natDegree+ix)+2*loss) s B)
     (fm:∀j∈U,1479141≤good D P S t j C+loss)
-    (ok:rate D t r.natDegree t.natDegree u.natDegree ix loss s C.card) :
+    (ok:rate D r t u ix loss s C.card) :
     U.card≤B+7251 := by
   obtain ⟨l,m,e,h,k,p,ml,sl,dl,tl,el,lv⟩:=qt
   let V:=U.filter fun j=>good D P S t j C≤1480000
@@ -89,7 +89,7 @@ theorem layer51 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
     (loss:ℕ) (C:Finset I) (loC:∀i∈C,D.k i=0)
     (fits:∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+loss)
     (s:ℤ) (B:ℕ) (qt:Graph47.Ledger.quote51 D (2*loss) s B)
-    (ok:Graph47.Ledger.rate D 1 0 0 0 0 loss s C.card) :
+    (ok:Graph47.Ledger.rate D 1 1 1 0 loss s C.card) :
     U.card≤ B+7251 := by
   have a:=Graph47.scalar inj deg graph (loss:=loss) (fun y hy=>(fits y hy).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
   obtain ⟨e⟩:=a.ledger ct cap (Graph47.ready_zero ct) C loC
@@ -100,76 +100,48 @@ theorem layer51 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
 
 open Sphere51 (level c1 c2 c3 c4 cap)
 
-theorem quote342 (loss:ℕ) (exc:D.n0+D.n1+D.n3≤18000)
-    (ht:H D+4*(D.n0+D.n1)+2*loss+342≤ min 4543000 (4500000+3*(D.n0+D.n1+D.n3))) :
-    Graph47.Ledger.quote51 D (2*loss) 342 1649999999980000:=by
-  unfold Graph47.Ledger.quote51 Graph47.Ledger.bad
-  by_cases h:D.n0+D.n1+D.n3≤10000
-  · refine ⟨428000,530000,342,2017,427911,262046,by decide,by decide,by omega,by omega,by omega,?_⟩
-    norm_num [level,c1,c2,c3,c4,cap]
-  refine ⟨426500,537000,335,2017,427911,260213,by decide,by decide,by omega,by omega,by omega,?_⟩
-  norm_num [level,c1,c2,c3,c4,cap]
-
-theorem quote320 (loss:ℕ) (exc:D.n0+D.n1+D.n3≤18000)
-    (ht:H D+4*(D.n0+D.n1)+2*loss+320≤ min 4543000 (4500000+3*(D.n0+D.n1+D.n3))) :
-    Graph47.Ledger.quote51 D (2*loss) 320 849999999980000:=by
-  unfold Graph47.Ledger.quote51 Graph47.Ledger.bad
-  by_cases h:D.n0+D.n1+D.n3≤10000
-  · refine ⟨428000,530000,320,3690,920000,262046,by decide,by decide,by omega,by omega,by omega,?_⟩
-    norm_num [level,c1,c2,c3,c4,cap]
-  refine ⟨426500,537000,313,3690,920000,260213,by decide,by decide,by omega,by omega,by omega,?_⟩
-  norm_num [level,c1,c2,c3,c4,cap]
-
-theorem quote360 (loss:ℕ) (exc:D.n0+D.n1+D.n3≤18000)
-    (ht:H D+4*(D.n0+D.n1)+2*loss+360≤ min 4543000 (4500000+3*(D.n0+D.n1+D.n3))) :
-    Graph47.Ledger.quote51 D (2*loss) 360 2499999999980000:=by
-  unfold Graph47.Ledger.quote51 Graph47.Ledger.bad
-  by_cases h:D.n0+D.n1+D.n3≤10000
-  · refine ⟨428000,530000,360,1488,273813,262046,by decide,by decide,by omega,by omega,by omega,?_⟩
-    norm_num [level,c1,c2,c3,c4,cap]
-  refine ⟨426500,537000,353,1488,273813,260213,by decide,by decide,by omega,by omega,by omega,?_⟩
-  norm_num [level,c1,c2,c3,c4,cap]
+theorem Area.price52 (ar:Area D) (l c:ℕ) (lm:4*l≤D.n0) (sz:4*l≤c):
+    ∃s:ℤ,Graph47.Ledger.quote51 D (2*(l+400)) s 1649999999980000 ∧
+      Graph47.Ledger.rate D 1 1 1 0 (l+400) s c:=by
+  have ht:=ar.ok.2
+  have ps:=ar.unit_price52
+  have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
+  have exc:=ar.exc
+  unfold Graph47.Ledger.quote51 Graph47.Ledger.bad Graph47.Ledger.rate
+  simp only [hx,natDegree_one]
+  by_cases h:D.n0+D.n1+D.n3≤14000
+  · refine ⟨342,⟨428000,530000,342,2017,427911,262046,by decide,by decide,
+      by omega,by omega,by omega,?_⟩,by omega⟩
+    norm_num [level,c1,c2,c3,c4,Sphere51.cap]
+  refine ⟨320,⟨425100,550000,311,3690,920000,258507,by decide,by decide,
+    by omega,by omega,by omega,?_⟩,by omega⟩
+  norm_num [level,c1,c2,c3,c4,Sphere51.cap]
 
 theorem layered51 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
     (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative ∧ D.f1.eval (P y)≠0)
     (m l:ℕ) (C:Finset I) (loC:∀i∈C,D.k i=0) (size:m*l≤C.card)
-    (fits:∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+320))
+    (fits:∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+400))
     (sel:m=4∨m=32) (ml:m*l≤D.n0):
     U.card≤(if m=4 then 2500000000000000 else if D.n0≤500 then 1650000000000000 else if D.n0≤930 then 850000000000000 else 90000010000):=by
-  obtain ⟨p4,p32,ht⟩:=ar.ok
-  have hx:HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
-  rcases sel with rfl|rfl
-  · have q:=quote360 (l+320) ar.exc (by clear * - ht ml;omega)
-    simp only [ite_true]
-    refine le_trans (layer51 ct cap U P inj deg graph _ C loC fits _ _ q ?_) (by decide)
-    unfold Graph47.Ledger.rate
-    rw [hx]
-    clear * - p4 size ml
+  by_cases paid:m=4 ∨ D.n0≤500
+  · have le:4*l≤m*l:=Nat.mul_le_mul_right l (by omega)
+    obtain ⟨s,q,b⟩:=ar.price52 l C.card (le.trans ml) (le.trans size)
+    refine le_trans (layer51 ct cap U P inj deg graph _ C loC fits _ _ q b) ?_
+    split_ifs <;> omega
+  have large:500<D.n0:=by omega
+  have hm:m=32:=by omega
+  subst m
+  have few:U.card≤LayerBound47 12:=by
+    refine layer47 ct cap ar U P inj deg graph 12 (l+400) (32*l) C loC size fits ?_ ?_
+    · have :=ar.low
+      omega
+    have b:=ar.unit_price52
+    unfold LayerBudget47
+    rw [show LayerCap47 12=277 by decide]
+    clear * - b ml large
     omega
-  by_cases many: D.n0≤500
-  · have q:=quote342 (l+320) ar.exc (by clear * - ht ml;omega)
-    simp only [show (32:ℕ)≠4 by decide,ite_false,many,ite_true]
-    refine le_trans (layer51 ct cap U P inj deg graph _ C loC fits _ _ q ?_) (by decide)
-    unfold Graph47.Ledger.rate
-    rw [hx]
-    clear * - p32 size
-    omega
-  by_cases mid: D.n0≤930
-  · have q:=quote320 (l+320) ar.exc (by clear * - ht ml;omega)
-    simp only [show (32:ℕ)≠4 by decide,ite_false,many,mid,ite_true]
-    refine le_trans (layer51 ct cap U P inj deg graph _ C loC fits _ _ q ?_) (by decide)
-    unfold Graph47.Ledger.rate
-    rw [hx]
-    clear * - p32 size many
-    omega
-  simp only [show (32:ℕ)≠4 by decide,many,mid,ite_false]
-  refine le_trans (layer47 ct cap ar U P inj deg graph 12 (l+320) (32*l) C loC size fits ?_ ?_) (by decide)
-  · clear * - ml many
-    omega
-  unfold LayerBudget47
-  rw [show LayerCap47 12=277 by decide]
-  clear * - p32 mid
-  omega
+  change U.card≤90000010000 at few
+  split_ifs <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

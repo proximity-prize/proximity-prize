@@ -622,12 +622,11 @@ local notation "h₀" => (D.f1.map μ)
 open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 include t in
 theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-    (price:2400*cost D+26200*D.n0+8160*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<809691425)
-    (quota520:98000*cost D+155720*D.n0+131003*D.n1+2000*(tags47 D).card+43435*Tloss47 D T <
-         29668410000+148000*D.n3+78500*r.natDegree+129500*T.natDegree+120250*ix)
+    (price:10*D.n0+6*D.n1+10*Tloss47 D T≤76000)
+    (quota520:98000*cost D+155720*D.n0+128003*D.n1+2000*(tags47 D).card+43435*Tloss47 D T <
+         29663472600+148000*D.n3+78500*r.natDegree+129500*T.natDegree+120250*ix)
     (quota521:101390*cost D+165208*D.n0+130938*D.n1+2000*(tags47 D).card+82540*Tloss47 D T <
-         30708800000+148000*D.n3+50000*r.natDegree+101000*T.natDegree+113795*ix)
+         30702298400+148000*D.n3+50000*r.natDegree+101000*T.natDegree+113795*ix)
     (prices:∀ z:ℝ,z=13/2∨z=7→ (∑x∈places t.W,t.excess44 z x) ≤48*((U.natDegree:ℝ)+T.natDegree)+145*ix+13*T.natDegree+16*r.natDegree+
       16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
         (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
@@ -642,8 +641,7 @@ theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
   have xy:t.tier.e≤15:=t.tier.high
   have eu:(t.tier.e:ℝ)=13∨(t.tier.e:ℝ)=14∨(t.tier.e:ℝ)=15:=by
     exact_mod_cast (show t.tier.e=13∨t.tier.e=14∨t.tier.e=15 by omega)
-  have pl:2400*(cost D:ℝ)+26200*D.n0+8160*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<809691425:=by exact_mod_cast price
+  have pl:10*(D.n0:ℝ)+6*D.n1+10*Tloss47 D T≤76000:=by exact_mod_cast price
   apply price520 (cost D) D.n0 D.n1 D.n3 r.natDegree T.natDegree ix U.natDegree (Tloss47 D T)
      (tags47 D).card t.tier.e t.tier.G t.tier.J budget
      (by positivity) (by positivity) (by positivity) (by positivity) (by positivity) eu (by positivity)
@@ -670,15 +668,15 @@ theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
       Nat.cast_nonneg (α:=ℝ) (cost D),Nat.cast_nonneg (α:=ℝ) (Tloss47 D T)]
   have ll:0≤2097152-(D.n0:ℝ)-D.n1:=by linarith
   have nu:2097152-(D.n0:ℝ)-D.n1≤2097152:=by linarith
-  have high:need D T≤1478821:=by unfold need;linarith
-  have maxh:4*(1048575+(ix:ℝ))+(cost D:ℝ)≤4505000:=by
-    have d1:(ix:ℝ)≤900:=by exact_mod_cast fund.ilo
-    have d2:(cost D:ℝ)≤305000:=by exact_mod_cast fund.thi
+  have high:need D T≤1478741:=by unfold need;linarith
+  have maxh:4*(1048575+(ix:ℝ))+(cost D:ℝ)≤4507000:=by
+    have d1:(ix:ℝ)≤1000:=by exact_mod_cast (show ix≤1000 from fund.ilo.trans (by decide))
+    have d2:(cost D:ℝ)≤308000:=by exact_mod_cast (show cost D≤308000 from fund.thi.trans (by decide))
     linarith only [d1,d2]
   dsimp only
   apply scale519 z (Fintype.card (↥t.labels)) _ _ t.tier.G _ (massK t.W p) _ (need D T)
     _ _ z1 z2 ne (by positivity) (by positivity) maxh (by positivity) ll nu au high
-    (by exact_mod_cast fund.mix) _ t.totalQ t.totalP
+    (by exact_mod_cast (show r.natDegree+T.natDegree≤2030 from fund.mix.trans (by decide))) _ t.totalQ t.totalP
   · norm_num only [massV,areaD,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at bound
     dsimp only [budget,p]
     unfold lowCharge at bound

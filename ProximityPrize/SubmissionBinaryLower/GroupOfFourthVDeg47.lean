@@ -268,7 +268,7 @@ theorem costW {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c)
     omega
 end
 section
-theorem sqA (sm : ht a.p ≤ 54370) (i:Bool) :
+theorem sqA (sm : ht a.p ≤ 65416) (i:Bool) :
     ∃n:K[X],a.g*a.χ*b.A i=n^2 := by
   apply (derivative_eq_zero_iff_sq _).mp
   have dv : f.H^2 ∣ (a.g*a.χ*b.A i).derivative := by
@@ -533,12 +533,12 @@ theorem cubic_flat (κ M P t V e n : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative)
 
 theorem cubic_deg (κ P t V e n : K[X]) (kd : κ.natDegree≤0)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5443100) (ed : e.natDegree≤16790)
-    (pn : L κ P≠0) : (L κ P).natDegree+781196≤2*t.natDegree := by
+    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5457420) (ed : e.natDegree≤20790)
+    (pn : L κ P≠0) : (L κ P).natDegree+750876≤2*t.natDegree := by
   have E := congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
   rw [natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,locator_degree] at E
   let R := t^2*e^4*V
-  have rd : R.natDegree≤2*t.natDegree+5510260 := by
+  have rd : R.natDegree≤2*t.natDegree+5540580 := by
     have d := natDegree_mul_le (p:=t^2*e^4) (q:=V)
     have d' := natDegree_mul_le (p:=t^2) (q:=e^4)
     rw [natDegree_pow,natDegree_pow] at d'
@@ -1163,7 +1163,7 @@ theorem low_cross (j:Bool) :
   have ld := l.ld
   have pj := at_le a.p j
   apply three_lt
-  · have c : ht (col a.M j) ≤ 4506500 := le_ht (fun i => a.cd i j)
+  · have c : ht (col a.M j) ≤ 4510080 := le_ht (fun i => a.cd i j)
     have u := det_deg (V47.sq a.p) (col a.M j)
     rw [ht_sq] at u
     apply natDegree_mul_le.trans_lt

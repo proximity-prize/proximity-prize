@@ -1196,10 +1196,10 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
   lower:5242874≤ f.WF
   upper:f.WF<5872020
-  weightCap:f.WF≤5616000
+  weightCap:f.WF≤5618000
   seed:wYZ q f.F≤1902
   height:mixed q f.F≤42*q
-  charge:B6407LabelAlphabet.charge f<194529
+  charge:B6407LabelAlphabet.charge f<198165
 
 theorem gap_native (D:KerD45Data):
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
@@ -1237,8 +1237,8 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
   orderCap: ∀ i,d.D.k i≤3
   weightHi:d.D.W_F≤5562186+2*d.D.n3
-  n3Cap:d.D.n3≤64843
-  degreeHi:d.D.W_F≤5616000
+  n3Cap:d.D.n3≤66055
+  degreeHi:d.D.W_F≤5618000
 
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
@@ -1260,12 +1260,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap:=kcap i
     omega
-  have n3cap:d.D.n3≤64843:=by
+  have n3cap:d.D.n3≤66055:=by
     have a:=window.charge
     unfold B6407LabelAlphabet.charge at a
     omega
   have hi:=weight_from_shell d.D low' gp
-  have degHi:d.D.W_F≤5616000:=d.weight.symm ▸ window.weightCap
+  have degHi:d.D.W_F≤5618000:=d.weight.symm ▸ window.weightCap
   exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 
 /-- The determinant and first-component inequalities supply a genuine native
@@ -1324,7 +1324,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
   gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
-  degreeHi:d.D.W_F≤5616000
+  degreeHi:d.D.W_F≤5618000
   orderCap: ∀ i,d.D.k i≤3
 
 instance {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I}

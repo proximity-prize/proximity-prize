@@ -9,7 +9,7 @@ open B6401FactorBound (G_val)
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
 open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
 open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate regular_capture_cleared)
+open B6407MixedTotal (regular three interpolate)
 open B6407GateOrdinary (count)
 open B6407HybridP64 (linePow eval_linePow)
 open B6407IntFarkas (CapWitness)
@@ -56,7 +56,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
 
 def Toll (dt B:ℕ):Prop:=
   2072*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8288*dt+B ≤
-    2072*(242163+2*count f.k 3)+146300000
+    2072*(241923+2*count f.k 3)+146300000
 
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
     (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):

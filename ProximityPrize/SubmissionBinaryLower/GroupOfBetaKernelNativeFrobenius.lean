@@ -33,35 +33,31 @@ private theorem node_legacy32 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (one:k=1→betaD a ρ τ= -8→a+1≤ H)
     (credit:ℤ) (nc:0≤credit)
-    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
-    (more:bonus=legacy16 a H ρ τ y ∨
+    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→160720≤ credit)
+    (more:
       ∃ φ:ℤ,bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→ a≤τ→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)):
-    737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
+    807280*(a%2)+penalty52 k a≤ bonus+jointIndicator52 k+credit:=by
   have ha:=B.leading_nonnegative
   have ht:=B.numerator_order
   have hy:=B.source_order
   have hh:=B.middle_lower
   have lo:0≤ y:=by split_ifs at hy <;> omega
-  have soft:499550*betaD a ρ τ-3600≤ bonus∨498975*betaD a ρ τ-24200≤ bonus:=by
-    unfold legacy16 active32 at more
-    rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
+  have soft:498975*betaD a ρ τ-24200≤ bonus:=by
+    unfold active32 at more
+    rcases more with ⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
+  interval_cases k <;> norm_num [jointIndicator52,betaNodeIndicator,penalty52] at hL h0 h3 ho ⊢
   · clear * - nc soft h0;unfold betaD at *;omega
   · by_cases hard:betaD a ρ τ= -8
     · obtain ⟨pos,lim⟩:=k1_limit42 B hard
       have hmid:=one rfl hard
       rw [ite_eq_left pos] at hy
-      have pay:2≤ a→166628≤ credit:=fun a2=> gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
+      have pay:2≤ a→160720≤ credit:=fun a2=> gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
       clear * - nc pay hard pos lim hmid hy hd more ha
-      unfold legacy16 active32 betaD at *
-      rcases more with eq|⟨φ,eq,low,extra⟩
-      · by_cases odd:a%2=1
-        · by_cases sm:a≤6
-          · interval_cases a <;> omega
-          omega
-        omega
+      unfold active32 betaD at *
+      rcases more with ⟨φ,eq,low,extra⟩
+
       by_cases sm:a≤τ
       · have hi:=extra hy sm (by omega) (by omega) (by omega) lim
         clear * - nc pay hi hard pos hmid hy hd ha eq sm
@@ -78,11 +74,11 @@ private theorem node_legacy32 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     · by_cases pos:0<τ
       · obtain ⟨hmid,lim⟩:=k2_order42 B hard pos
         rw [ite_eq_left pos] at hy
-        have pay:1≤ a→166628≤ credit:=fun a2=> gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
+        have pay:1≤ a→160720≤ credit:=fun a2=> gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
         clear * - nc pay hard pos lim hmid hy hd more ha
-        unfold legacy16 active32 betaD at *
-        rcases more with eq|⟨φ,eq,low,extra⟩
-        · omega
+        unfold active32 betaD at *
+        rcases more with ⟨φ,eq,low,extra⟩
+
         by_cases sm:a≤τ
         · have hi:=extra hy sm (by omega) (by omega) (by omega) lim
           clear * - nc pay hi hard pos hmid hy hd ha eq sm
@@ -94,8 +90,8 @@ private theorem node_legacy32 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
       rw [ite_eq_right pos] at hy
       have az:=zero_two47 B hard pos
       clear * - nc pos hard hy ht hh2 ho more ha az
-      unfold legacy16 active32 betaD at *
-      rcases more with eq|⟨φ,eq,low,_⟩ <;> omega
+      unfold active32 betaD at *
+      rcases more with ⟨φ,eq,low,_⟩ <;> omega
     · clear * - nc hard hL soft;unfold betaD at *;omega
   · clear * - nc soft h3;unfold betaD at *;omega
 
@@ -103,14 +99,14 @@ private theorem ext_legacy32 {a H ρ τ y θ γ m bonus:ℤ}
     (B:BetaExteriorOrders a H ρ τ y θ γ m) (hd:32 ∣ τ)
     (hD:0≤betaD a ρ τ) (ho:τ=0→a % 2=1→1≤betaD a ρ τ)
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2)
-    (more:(bonus=legacy16 a H ρ τ y∧(a+y+ρ)%2=0) ∨
+    (more:
       ∃ φ:ℤ,bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ):
-    737180*(a%2)≤ bonus:=by
+    807280*(a%2)≤ bonus:=by
   have ha:=B.leading_nonnegative
   have ht:=B.numerator_nonnegative
   have hy:=B.source_order
   have hh:=B.middle_nonnegative
-  unfold legacy16 active32 at more
+  unfold active32 at more
   by_cases hard:betaD a ρ τ=0
   · by_cases pos:0<τ
     · have hmid:=ext_order42 B hard pos
@@ -121,13 +117,13 @@ private theorem ext_legacy32 {a H ρ τ y θ γ m bonus:ℤ}
         have sharp:=ext_odd45 B hard pos odd
         have pp:43≤ H:=by omega
         unfold betaD at *
-        rcases more with eq|⟨φ,eq,low⟩ <;> omega
+        rcases more with ⟨φ,eq,low⟩ <;> omega
       unfold betaD at *
-      rcases more with eq|⟨φ,eq,low⟩ <;> omega
+      rcases more with ⟨φ,eq,low⟩ <;> omega
     unfold betaD at *
-    rcases more with eq|⟨φ,eq,low⟩ <;> omega
+    rcases more with ⟨φ,eq,low⟩ <;> omega
   unfold betaD at *
-  rcases more with eq|⟨φ,eq,low⟩ <;> omega
+  rcases more with ⟨φ,eq,low⟩ <;> omega
 
 theorem node32 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (B:BetaNodeOrders k a H ρ τ y θ γ m) (hk:k≤3) (hd:32 ∣ τ)
@@ -137,15 +133,15 @@ theorem node32 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (simple:k=3→a=1) (one:k=1→betaD a ρ τ= -8→a+1≤ H)
     (credit:ℤ) (nc:0≤credit)
-    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
+    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→160720≤ credit)
     (more:bonus=constant16 a H ρ τ y ∨
       ∃ φ:ℤ,bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→ a≤τ→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)):
-    737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
+    807280*(a%2)+penalty52 k a≤ bonus+jointIndicator52 k+credit:=by
   rcases more with zero | row
   · subst bonus
     exact node_flat48_16 B hk ((show (16:ℤ) ∣ 32 by decide).trans hd) hL h0 h3 ho simple one credit nc gain
-  exact node_legacy32 B hk hd hL h0 h3 ho one credit nc gain (.inr row)
+  exact node_legacy32 B hk hd hL h0 h3 ho one credit nc gain row
 
 theorem ext32 {a H ρ τ y θ γ m bonus:ℤ}
     (B:BetaExteriorOrders a H ρ τ y θ γ m) (hd:32 ∣ τ)
@@ -153,11 +149,11 @@ theorem ext32 {a H ρ τ y θ γ m bonus:ℤ}
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2)
     (more:(bonus=constant16 a H ρ τ y∧(a+y+ρ)%2=0) ∨
       ∃ φ:ℤ,bonus=active32 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ):
-    737180*(a%2)≤ bonus:=by
+    807280*(a%2)≤ bonus:=by
   rcases more with zero | row
   · rcases zero with ⟨rfl,even⟩
     exact ext_flat48_16 B ((show (16:ℤ) ∣ 32 by decide).trans hd) hD ho he even
-  exact ext_legacy32 B hd hD ho he (.inr row)
+  exact ext_legacy32 B hd hD ho he row
 
 end
 section
@@ -179,7 +175,7 @@ private theorem node_legacy8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
   have hy:=B.source_order
   have hh:=B.middle_lower
   have lo:0≤ y:=by split_ifs at hy <;> omega
-  have soft:494000*betaD a ρ τ-375000≤ bonus:=by
+  have soft:493901*betaD a ρ τ-440000≤ bonus:=by
     unfold active8 at more
     rcases more with ⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
@@ -222,7 +218,7 @@ private theorem node_legacy8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
       clear * - nc pos hard hy ht hh2 ho more ha az
       unfold active8 betaD at *
       rcases more with ⟨φ,eq,low,_⟩ <;> omega
-    · have extra:494000*betaD a ρ τ-375000≤ bonus:=by
+    · have extra:493901*betaD a ρ τ-440000≤ bonus:=by
         unfold active8 at more
         rcases more with ⟨φ,eq,low,_⟩ <;> omega
       clear * - nc hard hL extra;unfold betaD at *;omega
@@ -261,7 +257,7 @@ private theorem ext_legacy8 {a H ρ τ y θ γ m bonus:ℤ}
   unfold betaD at *
   rcases more with eq|⟨φ,eq,low⟩ <;> omega
 
-theorem node8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
+theorem node8 (alt:Bool) {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (B:BetaNodeOrders k a H ρ τ y θ γ m) (hk:k≤3) (hd:8 ∣ τ)
     (hL:0≤betaNodeL k a ρ τ)
     (h0:k=0→1≤betaNodeL k a ρ τ)
@@ -270,25 +266,29 @@ theorem node8 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (simple:k=3→a=1) (one:k=1→betaD a ρ τ= -8→a+1≤ H)
     (credit:ℤ) (nc:0≤credit)
     (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
-    (more:(bonus=constant8 a H ρ τ y∧(a+y+ρ)%2=0∧(k=2→2≤ρ→8*a+20*ρ-8*τ=0→ a+5≤ H)) ∨
+    (more:(bonus=flatCharge8 alt a H ρ τ y∧(a+y+ρ)%2=0∧(k=2→2≤ρ→8*a+20*ρ-8*τ=0→ a+5≤ H)) ∨
       ∃ φ:ℤ,bonus=active8 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→ a≤τ→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)):
     737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
   rcases more with zero | row
   · rcases zero with ⟨rfl,even,deep⟩
-    exact node_flat48_8 B hk hd hL h0 h3 ho simple one credit nc gain even deep
+    cases alt
+    · exact node_flat52_8 B hk hd hL h0 h3 ho simple one credit nc gain even deep
+    · exact node_flat48_8 B hk hd hL h0 h3 ho simple one credit nc gain even deep
   exact node_legacy8 B hk hd hL h0 h3 ho one credit nc gain row
 
-theorem ext8 {a H ρ τ y θ γ m bonus:ℤ}
+theorem ext8 (alt:Bool) {a H ρ τ y θ γ m bonus:ℤ}
     (B:BetaExteriorOrders a H ρ τ y θ γ m) (hd:8 ∣ τ)
     (hD:0≤betaD a ρ τ) (ho:τ=0→a % 2=1→1≤betaD a ρ τ)
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2)
-    (more:(bonus=constant8 a H ρ τ y∧(a+y+ρ)%2=0) ∨
+    (more:(bonus=flatCharge8 alt a H ρ τ y∧(a+y+ρ)%2=0) ∨
       ∃ φ:ℤ,bonus=active8 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ):
     737180*(a%2)≤ bonus:=by
   rcases more with zero | row
   · rcases zero with ⟨rfl,even⟩
-    exact ext_flat48_8 B hd hD ho he even
+    cases alt
+    · exact ext_flat52_8 B hd hD ho he even
+    · exact ext_flat48_8 B hd hD ho he even
   exact ext_legacy8 B hd hD ho he (.inr row)
 
 end
@@ -301,11 +301,11 @@ private theorem node_legacy16 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (one:k=1→betaD a ρ τ= -8→a+1≤ H)
     (credit:ℤ) (nc:0≤credit)
-    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
+    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→160720≤ credit)
     (more:
       ∃ φ:ℤ,bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→ a≤τ→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)):
-    737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
+    807280*(a%2)+penalty52 k a≤ bonus+jointIndicator52 k+credit:=by
   have ha:=B.leading_nonnegative
   have ht:=B.numerator_order
   have hy:=B.source_order
@@ -315,13 +315,13 @@ private theorem node_legacy16 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     unfold active16 at more
     rcases more with ⟨φ,eq,low,_⟩ <;> omega
   unfold betaNodeL at *
-  interval_cases k <;> norm_num [jointIndicator42,betaNodeIndicator,penalty47] at hL h0 h3 ho ⊢
+  interval_cases k <;> norm_num [jointIndicator52,betaNodeIndicator,penalty52] at hL h0 h3 ho ⊢
   · clear * - nc soft h0;unfold betaD at *;omega
   · by_cases hard:betaD a ρ τ= -8
     · obtain ⟨pos,lim⟩:=k1_limit42 B hard
       have hmid:=one rfl hard
       rw [ite_eq_left pos] at hy
-      have pay:2≤ a→166628≤ credit:=fun a2=> gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
+      have pay:2≤ a→160720≤ credit:=fun a2=> gain (Or.inl ⟨rfl,a2⟩) (by omega) (by omega)
       clear * - nc pay hard pos lim hmid hy hd more ha
       unfold active16 betaD at *
       rcases more with ⟨φ,eq,low,extra⟩
@@ -346,7 +346,7 @@ private theorem node_legacy16 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     · by_cases pos:0<τ
       · obtain ⟨hmid,lim⟩:=k2_order42 B hard pos
         rw [ite_eq_left pos] at hy
-        have pay:1≤ a→166628≤ credit:=fun a2=> gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
+        have pay:1≤ a→160720≤ credit:=fun a2=> gain (Or.inr ⟨rfl,a2⟩) (by omega) (by omega)
         clear * - nc pay hard pos lim hmid hy hd more ha
         unfold active16 betaD at *
         rcases more with ⟨φ,eq,low,extra⟩
@@ -377,7 +377,7 @@ private theorem ext_legacy16 {a H ρ τ y θ γ m bonus:ℤ}
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2)
     (more:(bonus=legacy16 a H ρ τ y∧(a+y+ρ)%2=0) ∨
       ∃ φ:ℤ,bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ∧(a=6→ρ=4→τ=16→3≤φ)):
-    737180*(a%2)≤ bonus:=by
+    807280*(a%2)≤ bonus:=by
   have ha:=B.leading_nonnegative
   have ht:=B.numerator_nonnegative
   have hy:=B.source_order
@@ -419,11 +419,11 @@ theorem node16 {k:ℕ} {a H ρ τ y θ γ m bonus:ℤ}
     (ho:τ=0→a % 2=1→1≤betaNodeL k a ρ τ)
     (simple:k=3→a=1) (one:k=1→betaD a ρ τ= -8→a+1≤ H)
     (credit:ℤ) (nc:0≤credit)
-    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→166628≤ credit)
+    (gain:((k=1∧2≤ a)∨(k=2∧1≤ a))→1≤ H→8≤τ→160720≤ credit)
     (more:bonus=constant16 a H ρ τ y ∨
       ∃ φ:ℤ,bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ ∧
        (y=1→ a≤τ→0≤ρ→2*ρ≤τ→8≤τ→ m≤2*τ-ρ-1→4*τ-2*ρ-a-6≤4*φ)):
-    737180*(a%2)+penalty47 k a≤ bonus+jointIndicator42 k+credit:=by
+    807280*(a%2)+penalty52 k a≤ bonus+jointIndicator52 k+credit:=by
   rcases more with zero | row
   · subst bonus
     exact node_flat48_16 B hk hd hL h0 h3 ho simple one credit nc gain
@@ -435,7 +435,7 @@ theorem ext16 {a H ρ τ y θ γ m bonus:ℤ}
     (he:0<τ→ betaD a ρ τ=0→ a%2=1→ρ≤-2)
     (more:(bonus=constant16 a H ρ τ y∧(a+y+ρ)%2=0) ∨
       ∃ φ:ℤ,bonus=active16 a H ρ τ y φ ∧ -((a+y+ρ)%2)≤φ∧(a=6→ρ=4→τ=16→3≤φ)):
-    737180*(a%2)≤ bonus:=by
+    807280*(a%2)≤ bonus:=by
   rcases more with zero | row
   · rcases zero with ⟨rfl,even⟩
     exact ext_flat48_16 B hd hD ho he even

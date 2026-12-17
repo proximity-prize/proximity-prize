@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.FourthTangentFits47
-import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
+import ProximityPrize.SubmissionBinaryLower.NativeJetInputs52
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
@@ -251,10 +251,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-    1478821≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+    1478741≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
       (u.lost x y).card := by
   let d:=x.d y (u.good y hy).mem
-  have n:1478821≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+  have n:1478741≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
   have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y := by
     intro i hi
     by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0 ∨ ¬u.aligned g y i
@@ -988,7 +988,7 @@ end
 section
 set_option maxRecDepth 18000
 structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ) : Prop where
-  spend : d.cost+3104700318*zero D i+1214000000*one D i ≤
+  spend : d.cost+3104700318*zero D i+1330000000*one D i ≤
     9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+
       200000*c
   mark : i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531
@@ -1011,7 +1011,7 @@ theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
     obtain ⟨d,c,r⟩:=finite_low_deck47 B _ _ _ _ fc hc prim rn (D.k i) m lo shape
       ((nf.ord (by omega:m≤8)).mpr fo) ((nh.ord (by omega:m≤8)).mpr ho)
       (exactm.imp (fun t o=>t ((nf.ord (by omega)).mp o)) (fun t o=>t ((nh.ord (by omega)).mp o)))
-      p.hodd p.fodd
+      p.hodd p.fodd p.fe
     rw [rr] at c
     have k2:D.k i≠2:=by omega
     have k3:¬3≤ D.k i:=by omega
@@ -1065,7 +1065,7 @@ theorem Uniform47.cell1 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
         split_ifs at * <;> omega
 
 private theorem third_cost47X (d n:ℕ) (c:d≤9425^2*n+7423911875) :
-  d+3104700318*0+1214000000*0 ≤ 9425^2*n+3997485086+3426426789*1+200000*0 := by
+  d+3104700318*0+1330000000*0 ≤ 9425^2*n+3997485086+3426426789*1+200000*0 := by
     simp only [Nat.mul_zero,Nat.add_zero,Nat.mul_one,Nat.add_assoc]
     exact c
 private theorem third_reward47X (n r b:ℕ) (r0:9425*n+42256+10619≤ r) (k:b+2≤ n) :

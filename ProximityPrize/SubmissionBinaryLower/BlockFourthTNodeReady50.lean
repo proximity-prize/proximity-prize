@@ -31,60 +31,6 @@ noncomputable section
 set_option maxHeartbeats 2600000
 variable {s:KerD45Syzygy D} {t:K[X]}
 
-theorem formula50 (s:KerD45Syzygy D):
-    let a:=D.gj 2
-    let b:=D.gj 1
-    let c:=D.gj 0
-    let M:=mix a b c (Mi D 0) (Mi D 1) (Mi D 2)
-    let L₁:=base a b c
-    D.ResY=a*M^2+b*M*L₁+c*L₁^2:=by
-  obtain ⟨p,hp⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 2*D.gj 0))
-  obtain ⟨q,hq⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 2*D.gj 1))
-  obtain ⟨r,hr⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 1*D.gj 0))
-  let M:=mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)
-  let L₁:=base (D.gj 2) (D.gj 1) (D.gj 0)
-  have e:L₁*s.R^2=(delta s)^2*M:=by
-    unfold L₁ M base mix
-    rw [add_mul,←mul_pow,show ∀a b r:K[X],a*b*r^2=(a*r)*(b*r) from fun a b r=>by ring,
-      jet s 2 0,jet s 2 1,jet s 1 0]
-    ring
-  have en:planeMap (delta s)≠0:=fun v=>delta_nonzero s
-    ((IsFractionRing.injective K[X] RatK) (by simpa using v))
-  have em:planeMap M=planeMap L₁*(planeValue s)^2:=by
-    change _=_*(planeMap s.R/planeMap (delta s))^2
-    rw [div_pow,←mul_div_assoc,eq_div_iff (pow_ne_zero _ en),←map_pow,←map_pow,
-      ←map_mul,←map_mul,e,mul_comm]
-  have eL:L₁=(p^2+q*r)^2:=by unfold L₁ base;rw [hp,hq,hr,add_pow_char _ _ 2,mul_pow]
-  have res:=mapped_native_resultant s (planeMap p) (planeMap q) (planeMap r) 1 (planeMap (p^2+q*r))
-    (by rw [hp,map_pow]) (by rw [hq,map_pow]) (by rw [hr,map_pow])
-    (by rw [one_pow,one_mul,map_add,map_pow,map_mul])
-  rw [(mapped_native_contact_forms s).1] at res
-  simp only [quartic,eval_add,eval_mul,eval_X,eval_C,eval_pow,one_pow,mul_one] at res
-  change D.ResY=D.gj 2*M^2+D.gj 1*M*L₁+D.gj 0*L₁^2
-  apply (IsFractionRing.injective K[X] RatK)
-  change planeMap D.ResY=planeMap _
-  simp only [map_add,map_mul,map_pow,em,eL] at res ⊢
-  rw [res]
-  ring
-
-theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
-    (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
-    t∣mix A B F (t*l) m n:=by
-  obtain ⟨U,pu⟩:=pm
-  obtain ⟨V,pv⟩:=pn
-  obtain ⟨Z₀,hz⟩:=pz
-  have pm:H*m=t*U+L*F:=by linear_combination pu-L*F*CharTwo.two_eq_zero (R:=K[X])
-  have pn:H*n=t*V+L*B:=by linear_combination pv-L*B*CharTwo.two_eq_zero (R:=K[X])
-  have num:H^2*mix A B F (t*l) m n=mix A B F (t*(H*l)) (H*m) (H*n):=by unfold mix;ring
-  have cy:IsCoprime t (H^2):=cp.pow_right
-  apply cy.dvd_of_dvd_mul_left
-  rw [num,pm,pn,mix,show A*(t*U+L*F)+B*(t*V+L*B)=
-    t*(A*U+B*V+Z₀*F)+L*B^2 by linear_combination F*hz,
-    show A*(t*(H*l))+F*(t*V+L*B)=t*(A*H*l+F*V)+F*L*B by ring,add_pow_char _ _ 2]
-  refine ⟨t*((A*H*l+F*V)^2+(A*U+B*V+Z₀*F)*(B*H*l+F*U))+
-    L*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
-  linear_combination F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
-
 theorem res_power50 (t h A B F l m n H L₀:K[X]) (tn:t≠0) (ht:h∣t)
     (cp:IsCoprime t H)
     (pa:t^2∣(t*H*(h*A)).derivative) (pb:t^2∣(t*H*(h*B)).derivative)
@@ -141,6 +87,17 @@ theorem t_resultant50 (s:KerD45Syzygy D) (n:Projective47.Normal D t) (jet:Jet50 
   rw [h2] at pb pn
   rw [n.c] at pc pm
   exact res_power50 _ _ _ _ _ _ _ _ _ _ n.tn n.gt cH pa pb pc pm pn pz
+
+theorem t_power52 (s:KerD45Syzygy D) (n:Projective47.Normal D t) (jet:Jet50 D t)
+    (tp:TInput47 D t) (ct:B6407Prefix.ChartNative47 D)
+    (nodes:∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→ Nonempty (Node50 D t (X-C (BinaryIRSProfile.domain i)))):
+    B6407Prefix.Sphere47.Power52 D t n.G:=by
+  refine ⟨t_resultant50 s n jet,?_⟩
+  intro i hk hx
+  obtain ⟨p⟩:=nodes i hk hx
+  have div:n.G∣EuclideanDomain.gcd t (D.gj 0):=EuclideanDomain.dvd_gcd n.gt ⟨_,n.c⟩
+  exact (mul_dvd_mul (mul_dvd_mul (dvd_refl _) (pow_dvd_pow_of_dvd div 6)) (dvd_refl _)).trans
+    (pilotCharge52 s tp ct _ rfl i hk hx p).2
 
 end
 end AbForce48

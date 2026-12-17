@@ -34,8 +34,8 @@ open Sphere51 (level c1 c2 c3 c4 cap)
 
 private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:span≤20000) :
     quote51 D span 510 137000000000000000 := by
-  have high51:bad D=D.n0+D.n1+D.n3:=rfl
-  have top:=ar.ok.2.2
+  have top:=ar.ok.2
+  change _ ≤ 4497370000+2690*bad D at top
   have ex:=ar.exc
   by_cases low:bad D≤5000
   · refine ⟨433000,549000,510,526,0,268204,by decide,by decide,?_,?_,?_,?_⟩
@@ -50,11 +50,13 @@ private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:span≤20000) :
     · omega
     norm_num [level,c1,c2,c3,c4,cap]
   by_cases narrow:bad D≤15000
-  · refine ⟨428000,556000,503,521,0,262046,by decide,by decide,by omega,by omega,by omega,?_⟩
+  · refine ⟨428000,552000,503,521,0,262046,by decide,by decide,by omega,by omega,by omega,?_⟩
     norm_num [level,c1,c2,c3,c4,cap]
-  refine ⟨426500,556000,500,521,0,260213,by decide,by decide,?_,by omega,by omega,?_⟩
-  · unfold bad
-    omega
+  by_cases many:bad D≤18000
+  · refine ⟨426500,560000,500,521,0,260213,by decide,by decide,by omega,by omega,by omega,?_⟩
+    norm_num [level,c1,c2,c3,c4,cap]
+  change bad D≤20790 at ex
+  refine ⟨425100,567000,498,519,0,258507,by decide,by decide,by omega,by omega,by omega,?_⟩
   norm_num [level,c1,c2,c3,c4,cap]
 
 include a b w

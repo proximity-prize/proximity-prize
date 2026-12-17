@@ -40,7 +40,7 @@ open B6407H16Total (nativeExceptional)
 open B6407GateOrdinary
 open B6407MixedTotal (regular three)
 open B6407HybridP64 (linePow)
-open B6430StrongFourthGates.Motion48 (Pressure Toll effective workload gate2Weight pay A48)
+open B6430StrongFourthGates.Motion48 (Pressure Toll effective workload gate2Weight A48)
 open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
@@ -56,7 +56,7 @@ def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d β:ℕ) (tax:K→�
    (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u∧β=0 ∧
     ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
 
-theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5556000) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5558700) {U:Finset K} {B:K→ K[X]}
     (ok:∀y∈U,u.Admit B g y):
     ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x V o d β tax:=by
   by_cases z:(p.r₀*p.r₁).derivative=0
@@ -81,10 +81,12 @@ section
 set_option maxHeartbeats 3200000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
+variable {limit:ℕ} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ limit)
 
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5558700)
+    (ceil:∀y∈U,(gap u y).natDegree≤limit)
+    (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<64601)
     (ok:∀y∈U,u.Admit B g y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
@@ -106,7 +108,7 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
   have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (6224*mass g Az y+tax y) o d ix β:=by
     by_contra ng
     apply no y hy
-    refine led.offer _ _ lm ?_
+    refine led.offer _ _ lm (ceil y hy) ?_
     rcases plan with ⟨rfl,rfl,rfl,det⟩|⟨rfl,rfl,ge,rfl,rfl,_⟩
     · rcases det with ⟨rfl,sm⟩|⟨rfl,fg⟩
       · exact .inl ⟨by simpa using ng,sm⟩
@@ -118,16 +120,16 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     · exact ⟨le_rfl,le_rfl,a⟩
   have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
   have safe:=led.active _ _ lm (no y hy)
-  obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass bd ck.1 ck.2.1
+  obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass ck.1 ck.2.1
   have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
     rw [idx]
     exact Roof47.ready51 u x hq pa U (fun z hz=>⟨(ok z hz).mem,(ok z hz).safe⟩) β flat
-  refine payment51 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) sz p0 ed dd o d C
+  refine payment51 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) sz gap52 p0 ed dd o d C
     tax bl (fun z=>tight (flat z).1 (flat z).2) ready pass' (by omega) tl
     (fun z hz=>cB.trans (min z hz)) ?_
   rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,rfl,cl⟩
   · exact .inl ⟨rfl,rfl,rfl⟩
-  exact .inr ⟨rfl,ge,(Nat.le_add_right _ _).trans led.small,route u x hq (by omega)
+  exact .inr ⟨rfl,ge,by have:=led.small;omega,route u x hq (by omega)
     (flat rfl).1 (flat rfl).2 ok (fun z hz=>cl z (us hz))⟩
 
 end
@@ -135,10 +137,12 @@ section
 set_option maxHeartbeats 3200000
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
+variable {limit:ℕ} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ limit)
 
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5558700)
+    (ceil:∀y∈U,(gap u y).natDegree≤limit)
+    (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<64601)
     (ok:∀y∈U,u.Admit B g y)
     (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
     : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
@@ -148,7 +152,7 @@ theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
       small_payment47 (by rcases hq with rfl|rfl <;> omega),by simp⟩
   obtain ⟨V,sv,av,o,d,β,tax,plan⟩:=prepare51 u x hq wh ok
-  have td:v.t.natDegree≤2000:=(Nat.le_add_left _ _).trans led.small
+  have td:v.t.natDegree≤2000:=by have:=led.small;omega
   obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
     (fun y hy=>(ok _ (sv hy)).st) td (by omega)
   let H:=ys.filter (Bill u x U₀ ix)
@@ -164,7 +168,8 @@ theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
   by_cases big:100000000000≤ E.card
   case neg=> exact small_payment47 (by rcases hq with rfl|rfl <;> omega)
   obtain ⟨p0,ed,dd,tight⟩:=good E es (by omega)
-  refine escape51 u x led hq win wh (fun y h=>ok _ (sub (es h))) big p0 ed dd tight pa idx plan (es.trans sy) ?_
+  refine escape51 u x led hq win wh (fun y h=>ceil y (sub (es h)))
+    (fun y h=>gap52 y (sub (es h))) (fun y h=>ok _ (sub (es h))) big p0 ed dd tight pa idx plan (es.trans sy) ?_
   intro y h b
   exact (Finset.mem_sdiff.mp h).2 (Finset.mem_filter.mpr ⟨es h,b⟩)
 

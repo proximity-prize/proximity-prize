@@ -41,12 +41,12 @@ theorem close_main47:Close47:=by
   · intro u₀ u₁ q hq g win P Az V n gs
     exact Equiv.split_ab49 hq win n gs
   refine ⟨Sphere47.scalar51,?_⟩
-  intro u₀ u₁ q hq g win S P Az _ _ ⟨nn,stable⟩ bad W sub large cap side
+  intro u₀ u₁ q hq g win S P Az _ gap52 ⟨nn,stable⟩ bad W sub large cap side
   rcases side with ⟨gl,rfl⟩|⟨ab,rfl⟩
   · exact close_side48 @Sphere47.layered51 live_finance48 hq win
-      1700000000000000000 5080000000000000000 W large (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
+      1700000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
   · exact close_side48 @Sphere47.layered51 live_finance48 hq win
-      280000000000000000 5080000000000000000 W large (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
+      280000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
 
 end
 end Family47

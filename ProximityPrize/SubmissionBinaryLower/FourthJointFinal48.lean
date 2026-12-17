@@ -33,6 +33,7 @@ open LinearJet.Pencil.Reduced
 theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Funding48)
     (hq:q=1∨q=2) (win:ResidualWindow g) (rate cap:ℕ)
     (W:Finset K) (large:10000000000000000≤ W.card)
+    (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<64601)
     (bad:∀z∈W,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
     (stable49:∃nn:ℕ,∀ z∈W,∀ d:NativeAt g z (P z) (Az z),
       (B6407ScaledShearPullback.denominator (d.D.gj 2)).natDegree=nn)
@@ -95,7 +96,7 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
     case neg=>
       apply small_payment47
       rcases hq with rfl|rfl <;> omega
-    obtain ⟨E,subE,pE,D,sb,skin,pool⟩:=r.pickG48 price finance a hq win ch ok sz gs pa (fun z hz=>bad z (t (sub hz)))
+    obtain ⟨E,subE,pE,D,sb,skin,pool⟩:=r.pickG48 price finance a hq win ch (fun z hz=>gap52 z (ws hz)) ok sz gs pa (fun z hz=>bad z (t (sub hz)))
     have ew:E⊆W:=subE.trans ws
     have df:D⊆W\E:=by
       intro z hz
@@ -111,7 +112,7 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
     case neg=>
       apply small_payment47
       rcases hq with rfl|rfl <;> omega
-    obtain ⟨E,subE,pE,D,sb,skin,pool⟩:=r.pickA48 price a hq win ch ok sz az pa (fun z hz=>bad z (t (sub hz)))
+    obtain ⟨E,subE,pE,D,sb,skin,pool⟩:=r.pickA48 price a hq win ch (fun z hz=>gap52 z (ws hz)) ok sz az pa (fun z hz=>bad z (t (sub hz)))
     have ew:E⊆W:=subE.trans ws
     have df:D⊆W\E:=by
       intro z hz

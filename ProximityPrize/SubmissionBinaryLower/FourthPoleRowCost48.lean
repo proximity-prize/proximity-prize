@@ -27,11 +27,28 @@ theorem price (q d:ℕ) (lo:36≤ d):
   unfold charge at h
   linarith only [h]
 
+private theorem affine52 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
+    (ha:a*m+W≤C+a*u) (hb:b*m+W≤C+b*u):
+    x*m+W≤C+x*u:=by
+  rcases le_total m u with h|h
+  · have hh:=Nat.mul_le_mul_left (x-a) h
+    rw [Nat.sub_mul,Nat.sub_mul] at hh
+    have hm:=Nat.mul_le_mul_right m ax
+    have hu:=Nat.mul_le_mul_right u ax
+    omega
+  · have hh:=Nat.mul_le_mul_left (b-x) h
+    rw [Nat.sub_mul,Nat.sub_mul] at hh
+    have hm:=Nat.mul_le_mul_right m xb
+    have hu:=Nat.mul_le_mul_right u xb
+    omega
+
 theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
     (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-    (lo:36≤ d) (hi:d≤2000) (nz:A≠0) (ad:A.natDegree≤312200)
+    (lo:36≤ d) (hi:d≤2340) (nz:A≠0) (ad:A.natDegree≤315780)
     (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-    (hd:W+15392*2097152≤23580000000+15392*13000+15392*U.card) (low:2000000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23580000000)
+    (hd:W+15392*2097152≤23615000000+15392*13000+15392*U.card)
+    (hm:W+5000*2097152≤23572000000+5000*13000+5000*U.card)
+    (low:2000000≤ U.card) (hiU:U.card≤2097152) (wc:W≤23579500000)
     (hw:w=1048575) (jh:j=21825) (hh:h=15392)
     (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
     (fd:F.natDegree≤1) (df:contactDeriv F=0)
@@ -45,26 +62,21 @@ theorem force [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   · intro k hk
     have hc:=Nat.mul_le_mul (show 15392-k≤15392 by omega) hiU
     unfold height
-    omega
+    split_ifs <;> omega
   · have:=Nat.mul_le_mul_right d sz
     omega
   intro k hk
-  have q:2084152*(15392-k)+W≤23580000000+(15392-k)*U.card:=by
-    rcases le_total U.card 2084152 with l|l
-    · have h:=Nat.mul_le_mul_left (15392-(15392-k)) l
-      rw [Nat.sub_mul 15392 (15392-k) U.card,Nat.sub_mul 15392 (15392-k) 2084152] at h
-      rw [mul_comm _ 2084152] at h
-      have u:=Nat.mul_le_mul_left (15392-k) l
-      rw [mul_comm _ 2084152] at u
-      norm_num at h
-      have n:=Nat.mul_le_mul (Nat.sub_le 15392 k) (le_refl U.card)
-      omega
-    · have m:=Nat.mul_le_mul_left (15392-k) l
-      rw [mul_comm _ 2084152] at m
-      omega
   have n:=Nat.mul_le_mul_left (15392-k) low
   unfold height
-  omega
+  split
+  · have e:=affine52 (15392-k) 5000 15392 U.card 2080000 W 23551240000
+      (by omega) (by omega) (by linarith only [hm]) (by linarith only [hd])
+    rw [mul_comm _ 2080000] at e
+    omega
+  · have e:=affine52 (15392-k) 0 5000 U.card 2085652 W 23579500000
+      (by omega) (by omega) (by simpa only [zero_mul,zero_add,add_zero] using wc) (by linarith only [hm])
+    rw [mul_comm _ 2085652] at e
+    omega
 end Count
 
 end

@@ -46,6 +46,23 @@ theorem fourth47 (data:A.TerminalData B r) (input:NativeInputs A r)
   apply even_global47 data input 3 (by decide) J e Jn en df gPow dPow he _ _ _ _ _ _ _ _ _ (by decide) (by decide)
   exact fun st=> by rw [zero_mul,add_zero,one_mul];exact AstraLog6430.evenAux48 (by decide) st
 
+private theorem joint64 {P d y m:ℤ} {x:ℕ→ℚ} {z db dt back:ℚ}
+    (ps:P=64) (d0:0≤d) (b0:0≤db) (t0:0≤dt) (yy:(y:ℚ)=yDegree x)
+    (caps:B6444Jet.Caps48 P d y m) (paid:Ticket50 P db dt x z m back)
+    (large:EvenRow47 2287 1140 1052 497 381 636 500 72 132 x z):
+    EvenJoint52 x z ∨ (8192≤yDegree x ∧ EvenRow47 2287 1140 1052 497 381 636 500 72 132 x z):=by
+  rcases caps.level64_46 ps with ⟨_,hm⟩|big
+  · have h:=paid.old 45033 22517 20732 9818 7445 3754 10000 1411 2738 3489
+      (by decide) (by decide) (by decide) (by decide)
+      (fun st=>AstraLog6430.evenJoint64 ps st.toEvenSite47)
+    have mass:3*(m:ℚ)≤8448+yDegree x:=by rw [←yy];exact_mod_cast hm
+    left
+    unfold EvenRow49 at h
+    push_cast at h
+    unfold EvenJoint52
+    linarith only [mass,h,b0,t0]
+  exact .inr ⟨by rw [←yy];exact_mod_cast (by omega:8192≤y),large⟩
+
 theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
     (j:ℕ) (level:4≤ j)
@@ -85,10 +102,14 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     rcases ps with ps|ps|ps
     · exact .inl (row 14 0 14 7 5 2 7 1 2 (by decide) (by decide)
         (fun st=>AstraLog6430.evenSmall16 ps st))
-    · exact .inr (.inl (row 332 165 153 79 49 16 74 9 21 (by decide) (by decide)
+    · exact .inr (.inl (row 2254 1126 1037 528 336 111 500 71 137 (by decide) (by decide)
         (fun st=>AstraLog6430.evenSmall32 ps st)))
-    · exact .inr (.inr (row 300 149 139 66 50 18 67 10 18 (by decide) (by decide)
-        (fun st=>AstraLog6430.evenSmall64 ps st)))
+    · obtain ⟨m,cap,_,paid⟩:=even_global49 data input cut pole cn pn moved j ge J e Jn en df gPow dPow he
+      refine .inr (.inr (joint64 ps (by positivity) (by positivity) (by positivity) ?_ cap paid
+        (row 2287 1140 1052 497 381 636 500 72 132 (by decide) (by decide)
+          (fun st=>AstraLog6430.evenSmall64 ps st))))
+      push_cast
+      exact source_coordinate (A:=A) (B:=B) (r:=r)
   have mid:7≤ j:=by omega
   have ps:((2^j:ℕ):ℤ)=128∨((2^j:ℕ):ℤ)=256∨((2^j:ℕ):ℤ)=512 ∨
       ((2^j:ℕ):ℤ)=1024∨2048≤((2^j:ℕ):ℤ):=by

@@ -40,7 +40,7 @@ def Funding48:Prop:=
     Reduced.Equiv.Agree wR y s→GTame47 s→p.Good y→p.Spec47 z m →
     p.d z y=0→IsCoprime (p.r y) (p.wj47 z m) →
     ∀{T₀ U V:K[X]},TInput47 D T₀→IsCoprime (p.r y) T₀ →
-    j.h y=U*V→IsCoprime (p.r y) V→U∣p.r y^93248 →
+    j.h y=U*V→IsCoprime (p.r y) V→U∣p.r y^98000 →
     ∀ix:ℕ,JetRoof48 D ix→Ledger51 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U
 end LinearJet.Pencil
 

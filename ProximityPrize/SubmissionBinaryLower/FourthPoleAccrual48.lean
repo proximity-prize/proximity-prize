@@ -14,7 +14,10 @@ noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Count
 def height (d k:ℕ):ℕ:=
-  (23580000000+446357000*d-1048575*k-2084152*(15392-k))/2+1
+  if k<10392 then
+    (23551240000+446357000*d-1048575*k-2080000*(15392-k))/2+1
+  else
+    (23579500000+446357000*d-1048575*k-2085652*(15392-k))/2+1
 def charge (d k:ℕ):ℤ:=(6640-free 2072 1328 k:ℕ)*(height d k:ℤ)
 def ant (a b c e:ℤ) (k:ℕ):ℤ:=
   let n:ℤ:=k
@@ -45,20 +48,24 @@ theorem total (d:ℕ) (lo:36≤ d):
     rw [Finset.mem_range] at hk
     have e:6640-free 2072 1328 k=0:=by unfold free;omega
     simp [charge,e]
-  let e:ℤ:=23580000002+446357000*(d:ℤ)
-  let f:ℤ:=e-2084152*15392
-  have t1:=chunk d 2976 8288 5 (-14880) 1035577 f (by decide)
-    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e,f];omega)
-  have t2:=chunk d 8288 15392 0 26560 1035577 f (by decide)
-    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e,f];omega)
+  let e:ℤ:=23579500002+446357000*(d:ℤ)
+  let f:ℤ:=e-2085652*15392
+  let g:ℤ:=23551240002+446357000*(d:ℤ)-2080000*15392
+  have t1:=chunk d 2976 8288 5 (-14880) 1031425 g (by decide)
+    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,g];split_ifs <;> omega)
+  have t2:=chunk d 8288 10392 0 26560 1031425 g (by decide)
+    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,g];split_ifs <;> omega)
+  have t4:=chunk d 10392 15392 0 26560 1037077 f (by decide)
+    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e,f];split_ifs <;> omega)
   have t3:=chunk d 15392 21826 0 26560 (-1048575) e (by decide)
-    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e];omega)
+    (fun k hk=>by rw [Finset.mem_Ico] at hk;dsimp [free,height,e];split_ifs <;> omega)
   rw [←Finset.sum_range_add_sum_Ico (charge d) (show 15392≤21826 by decide),
-    ←Finset.sum_range_add_sum_Ico (charge d) (show 8288≤15392 by decide),
+    ←Finset.sum_range_add_sum_Ico (charge d) (show 10392≤15392 by decide),
+    ←Finset.sum_range_add_sum_Ico (charge d) (show 8288≤10392 by decide),
     ←Finset.sum_range_add_sum_Ico (charge d) (show 2976≤8288 by decide),z]
-  unfold ant at t1 t2 t3
-  dsimp [e,f] at t1 t2 t3
-  linarith only [t1,t2,t3]
+  unfold ant at t1 t2 t3 t4
+  dsimp [e,f,g] at t1 t2 t3 t4
+  linarith only [t1,t2,t3,t4]
 end Count
 
 end

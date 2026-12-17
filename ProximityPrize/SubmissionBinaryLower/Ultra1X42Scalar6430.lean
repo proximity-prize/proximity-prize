@@ -77,7 +77,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (hl:5242874≤f.WF) (hu:f.WF < 5872020)
     (profile:429000+0*orderCount f.k 3 ≤
       f.WF - 5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-    (gap: ∀ P∈S,(44380 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)):
+    (gap: ∀ P∈S,(45800 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (fits u P)):
     S.card≤5296:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨P₀,hP₀⟩:=nonempty
@@ -92,7 +92,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
         exact roots P hP
       exact cert.roots z P (fits u P) (deg P hP) onF
         (fun i=> by rw [eval_linePow];simp [fits]) (many P hP) (forced P hP) (gap P hP)
-    have room:(∅ :Finset K).card+9144352*1 < Fintype.card K:=by
+    have room:(∅ :Finset K).card+9142652*1 < Fintype.card K:=by
       rw [BF64.card_ext3]
       norm_num
     exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree

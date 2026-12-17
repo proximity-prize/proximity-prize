@@ -36,8 +36,8 @@ private theorem mix_dvd {D L A B:K[X]} (a:D∣A*L) (b:D∣B*L):
     D∣EuclideanDomain.gcd A B*L:=by
   rw [EuclideanDomain.gcd_eq_gcd_ab,add_mul,mul_right_comm A,mul_right_comm B]
   exact dvd_add (dvd_mul_of_dvd_left a _) (dvd_mul_of_dvd_left b _)
-theorem charge (i:Fin 2) (n:s.T i≠0) (L:K[X]) (h:s.D∣f.H*L)
-    (d:s.D∣s.D.derivative^2*L) (bound:L.natDegree+217156≤ s.D.natDegree):L=0:=by
+theorem charge (root:s.Initial52) (i:Fin 2) (n:s.T i≠0) (L:K[X]) (h:s.D∣f.H*L)
+    (d:s.D∣s.D.derivative^2*L) (bound:L.natDegree+223736≤ s.D.natDegree+2*f.roots52.natDegree):L=0:=by
   let G:=EuclideanDomain.gcd f.H (EuclideanDomain.gcd s.D (s.D.derivative^2))
   have g:s.D∣G*L:=mix_dvd h (mix_dvd (dvd_mul_right _ _) d)
   have gs:Squarefree G:=f.hs.squarefree_of_dvd (EuclideanDomain.gcd_dvd_left _ _)
@@ -52,8 +52,31 @@ theorem charge (i:Fin 2) (n:s.T i≠0) (L:K[X]) (h:s.D∣f.H*L)
   have gr:G∣r:=(gs.dvd_pow_iff_dvd (by decide:2≠0)).mp (e ▸ gt)
   have rn:r≠0:=by intro b;rw [e,b,zero_pow (by decide:2≠0)] at n;exact n rfl
   by_contra ln
-  have b:=natDegree_le_of_dvd (g.trans (mul_dvd_mul_right gr L)) (mul_ne_zero rn ln)
-  rw [natDegree_mul rn ln] at b
+  have rt:f.roots52^6∣s.T i:=by
+    have fl:(f.roots52^6).derivative=0:=by
+      rw [show (6:ℕ)=3*2 from rfl,pow_mul,derivative_square]
+    obtain ⟨p,e⟩:=root.triple52
+    rw [T,e,mul_assoc,derivative_mul,fl,zero_mul,zero_add]
+    exact dvd_mul_right _ _
+  have rr:f.roots52^3∣r:=by
+    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
+    rw [←pow_mul,←e]
+    exact rt
+  obtain ⟨w,rwq⟩:=rr
+  have nw:f.roots52^3*w≠0:=rwq ▸ rn
+  have wn:=right_ne_zero_of_mul nw
+  have fn:f.roots52≠0:=by
+    intro z
+    apply nw
+    rw [z,zero_pow (by decide:(3:ℕ)≠0),zero_mul]
+  have gv:G∣f.roots52*w:=by
+    apply (gs.dvd_pow_iff_dvd (by decide:3≠0)).mp
+    rw [mul_pow]
+    exact gr.trans (by rw [rwq];exact mul_dvd_mul_left _ (dvd_pow_self _ (by decide)))
+  have b:=natDegree_le_of_dvd (g.trans (mul_dvd_mul_right gv L)) (mul_ne_zero (mul_ne_zero fn wn) ln)
+  rw [natDegree_mul (mul_ne_zero fn wn) ln,natDegree_mul fn wn] at b
+  have rd:=congrArg natDegree rwq
+  rw [natDegree_mul (pow_ne_zero _ fn) wn,natDegree_pow] at rd
   have t:=s.T_deg i n
   rw [e,natDegree_pow] at t
   have:=s.dd
@@ -204,23 +227,23 @@ theorem vz_dvd (z:K) (hz:z∈S):
     s.D∣f.a z*s.vz z+f.b z*s.uz z:=by
   rw [vz,uz,zc47,←pow_mul]
   exact (s.eq_row z hz).2
-theorem wz_pair (z y:K):s.wz z*(s.tz y)^2=s.wz y*(s.tz z)^2:=by
+theorem wz_pair (root:s.Initial52) (z y:K):s.wz z*(s.tz y)^2=s.wz y*(s.tz z)^2:=by
   unfold wz tz part
   rw [add_pow_char _ _ 2,add_pow_char _ _ 2]
-  linear_combination ((zc47 q y)^2-(zc47 q z)^2)*s.W_pair 0 1
+  linear_combination ((zc47 q y)^2-(zc47 q z)^2)*s.W_pair root 0 1
 
 theorem tz_degree (i:Fin 2) (n:s.T i≠0) (z:K):
-    (s.tz z).natDegree+848356≤ s.D.natDegree:=by
+    (s.tz z).natDegree+834036≤ s.D.natDegree:=by
   have t:=s.T_deg i n
-  have d (k:Fin 2):(s.T k).natDegree≤ s.D.natDegree-848356:=by
+  have d (k:Fin 2):(s.T k).natDegree≤ s.D.natDegree-834036:=by
     by_cases h:s.T k=0
     · simp [h]
     have:=s.T_deg k h
     omega
-  have h:(s.tz z).natDegree≤ s.D.natDegree-848356:=part_deg d (z^q) 2
+  have h:(s.tz z).natDegree≤ s.D.natDegree-834036:=part_deg d (z^q) 2
   omega
 
-theorem pair_linear (i:Fin 2) (n:s.T i≠0)
+theorem pair_linear (root:s.Initial52) (i:Fin 2) (n:s.T i≠0)
     (z y:K) (hz:z∈S) (hy:y∈S) {g r R:K[X]}
     (gn:g≠0) (tr:s.tz z=g*r) (tR:s.tz y=g*R)
     (cr:IsCoprime s.D r) (cR:IsCoprime s.D R):
@@ -229,14 +252,14 @@ theorem pair_linear (i:Fin 2) (n:s.T i≠0)
     apply mul_right_cancel₀ (pow_ne_zero 2 gn)
     rw [←s.wz_eq,←s.wz_eq,mul_assoc,mul_assoc,mul_comm (R^2),mul_comm (r^2),
         ←mul_pow,←mul_pow,←tr,←tR]
-    exact s.wz_pair z y
+    exact s.wz_pair root z y
   have p:=raw_pair (s.tz_eq z) (s.tz_eq y) (s.vz_dvd z hz) (s.vz_dvd y hy)
     (show s.tz z*R=s.tz y*r by rw [tr,tR];ring) wt cr cR
-  have cap:(f.b z*f.a y*s.tz y+f.b y*f.a z*s.tz z).natDegree+217156≤ s.D.natDegree:=by
+  have cap:(f.b z*f.a y*s.tz y+f.b y*f.a z*s.tz z).natDegree+223736≤ s.D.natDegree+2*f.roots52.natDegree:=by
     have d (a b:K) (ha:a∈S) (hb:b∈S):
-        (f.b a*f.a b*s.tz b).natDegree+217156≤ s.D.natDegree:=by
+        (f.b a*f.a b*s.tz b).natDegree+223736≤ s.D.natDegree+2*f.roots52.natDegree:=by
       have m:=natDegree_mul_le.trans (Nat.add_le_add
-          (natDegree_mul_le.trans (Nat.add_le_add (f.bd _ ha) (f.ad _ hb)))
+          (natDegree_mul_le.trans (Nat.add_le_add (f.rootRows52 _ ha).2.2.2 (f.rootRows52 _ hb).2.2.1))
           (le_refl (s.tz b).natDegree))
       have:=s.tz_degree i n b
       omega
@@ -244,7 +267,7 @@ theorem pair_linear (i:Fin 2) (n:s.T i≠0)
     have v:=d y z hy hz
     have b:=natDegree_add_le (f.b z*f.a y*s.tz y) (f.b y*f.a z*s.tz z)
     omega
-  exact (eq_neg_of_add_eq_zero_left (s.charge i n _ p.1 p.2 cap)).trans (CharTwo.neg_eq _)
+  exact (eq_neg_of_add_eq_zero_left (s.charge root i n _ p.1 p.2 cap)).trans (CharTwo.neg_eq _)
 
 end
 end Span47
@@ -283,13 +306,14 @@ def restrict {U:Finset K} (sub:U⊆S):Family47 U q:=
   ⟨f.a,f.b,f.c,f.H,f.Y0,f.Y1,f.hn,f.hd,f.hu,f.hs,
     fun z hz=> f.an z (sub hz),fun z hz=> f.ad z (sub hz),
     fun z hz=> f.bd z (sub hz),fun z hz=> f.cd z (sub hz),
-    fun z hz=> f.cf z (sub hz),fun z hz=> f.fit z (sub hz),fun z hz=> f.support z (sub hz),fun z hz=> f.noRoot z (sub hz)⟩
+    fun z hz=> f.cf z (sub hz),fun z hz=> f.fit z (sub hz),fun z hz=> f.support z (sub hz),fun z hz=> f.noRoot z (sub hz),
+    f.roots52,fun z hz=> f.rootRows52 z (sub hz)⟩
 
 namespace Span47
 variable {f} (s:f.Span47)
-theorem linear_restrict (hq:q=1∨q=2) (hs:1248804≤ S.card)
+theorem linear_restrict (root:s.Initial52) (hq:q=1∨q=2) (hs:1263124≤ S.card)
     (i:Fin 2) (n:s.T i≠0):
-    ∃ U:Finset K, ∃ sub:U⊆S,S.card≤ U.card+1248800∧(f.restrict sub).Linear:=by
+    ∃ U:Finset K, ∃ sub:U⊆S,S.card≤ U.card+1263120∧(f.restrict sub).Linear:=by
   have someT:s.T 0≠0∨s.T 1≠0:=by
     fin_cases i
     · exact Or.inl n
@@ -315,7 +339,7 @@ theorem linear_restrict (hq:q=1∨q=2) (hs:1248804≤ S.card)
     mul_ne_zero (f.an _ (sub hy)) yn,?_⟩
   intro z hz
   change f.a z*(f.b y*s.T 0+zc47 q z*(f.b y*s.T 1))=f.b z*(f.a y*s.tz y)
-  have w:=s.pair_linear i n z y (sub hz) (sub hy) gn (tr z) (tr y) (cr z hz) (cr y hy)
+  have w:=s.pair_linear root i n z y (sub hz) (sub hy) gn (tr z) (tr y) (cr z hz) (cr y hy)
   unfold tz part at w
   rw [tz,part]
   linear_combination -w
@@ -358,11 +382,11 @@ noncomputable def msg (z:K):=f.Y0+C (z^q)*f.Y1
 structure Rich where
   l:K[X]
   hl:f.H*l=Ndom
-  ld:l.natDegree≤16790
+  ld:l.natDegree≤20790
   P:K→K[X]
   J:K→K[X]
   pd: ∀ z∈S,(P z).natDegree≤1048575
-  jd: ∀ z∈S,f.H.natDegree≤(J z).natDegree+618331
+  jd: ∀ z∈S,f.H.natDegree≤(J z).natDegree+618411
   jh: ∀ z∈S,J z∣f.H
   jy: ∀ z∈S,J z∣P z+f.msg z
   fp: ∀ z∈S,J z^3∣f.a z*(P z)^4+f.H*f.b z*(P z)^2+f.c z
@@ -370,9 +394,9 @@ structure Rich where
   M0:K→K[X]
   M1:K→K[X]
   M2:K→K[X]
-  md0: ∀ z∈S,(M0 z).natDegree≤5555074
-  md1: ∀ z∈S,(M1 z).natDegree≤3457924
-  md2: ∀ z∈S,(M2 z).natDegree≤1360774
+  md0: ∀ z∈S,(M0 z).natDegree≤5558654
+  md1: ∀ z∈S,(M1 z).natDegree≤3461504
+  md2: ∀ z∈S,(M2 z).natDegree≤1364354
   flat0: ∀ z∈S,(M0 z).derivative=0
   flat1: ∀ z∈S,(M1 z).derivative=0
   flat2: ∀ z∈S,(M2 z).derivative=0
@@ -485,7 +509,7 @@ theorem Wide.restrict {f:Family47 S q} (w:f.Wide) {U:Finset K} (sub:U⊆S):
 
 end
 section
-def Wider:Prop:= ∀z∈S,257830≤(denominator (f.a z)).natDegree
+def Wider:Prop:= ∀z∈S,250364≤(denominator (f.a z)).natDegree
 theorem Wider.restrict {f:Family47 S q} (w:f.Wider) {U:Finset K} (sub:U⊆S):
     (f.restrict sub).Wider:=fun z hz=> w z (sub hz)
 
@@ -496,8 +520,9 @@ def Seed47:Prop:=
 def Hard:Prop:=f.Wide∧f.Seed47 ∧ ∃ r:f.Rich, ∀z∈S,f.b z≠0 ∧
   ∃ D:KerD45Data, ∃ _s:KerD45Syzygy D,
     f.a z=D.gj 2∧f.H*f.b z=D.gj 1∧f.c z=D.gj 0∧f.H=loc (nativeHighSites D) ∧
-    (cost D+(D.n0+D.n1)≤312200∧100*cost D+205*(D.n0+D.n1)≤31946000 ∧
-     1000*cost D+1310*(D.n0+D.n1)≤302400000+1195*D.n3)∧D.n0+D.n1≤16790 ∧
+    (cost D+(D.n0+D.n1)≤315780∧100*cost D+205*(D.n0+D.n1)≤31946000 ∧
+      5*(cost D+(D.n0+D.n1))≤1048577+2*(denominator (D.gj 2)).natDegree∧
+      1000*cost D+1310*(2*D.n0+D.n1)≤303070000+1195*D.n3)∧D.n0+D.n1≤20790 ∧
     r.M0 z=Mi D 0∧r.M1 z=Mi D 1∧r.M2 z=Mi D 2
 
 theorem Hard.restrict {f:Family47 S q} (h:f.Hard) {U:Finset K} (sub:U⊆S):
@@ -669,8 +694,8 @@ structure Duo47 (f:Family47 S q) where
   gf:t.U=g*d false
   gt:t.W=g*d true
   vt:t.V=0
-  pe:e.natDegree+ht p≤312200
-  dg:g.natDegree+ht d≤312200
+  pe:e.natDegree+ht p≤315780
+  dg:g.natDegree+ht d≤315780
   nz:det (V47.sq p) d≠0
   jet: ∀i j,f.H^3∣CM47 t i j+e*p j*(msg47 f i)^4+f.H*(g*d i)*(msg47 f j)^2
 
@@ -732,7 +757,7 @@ theorem Pack47.duo (t:Pack47 f False) (hq:q=1∨q=2) (hs:4≤ S.card):
 namespace Duo47
 variable (a:Duo47 f)
 noncomputable def M:Mat:=CM47 a.t
-theorem cd (i j:Bool):(a.M i j).natDegree≤4506500:=by
+theorem cd (i j:Bool):(a.M i j).natDegree≤4510080:=by
   cases i <;> cases j
   · exact a.t.c0d
   · exact a.t.c1d
@@ -808,7 +833,7 @@ theorem oh (i:Bool):f.H^3∣a.O i+f.H*a.g*a.d i*a.B:=by
   linear_combination a.p true*h+a.p false*k -
     a.e*a.p false*a.p true*(msg47 f i)^4*CharTwo.two_eq_zero (R:=K[X])
 
-theorem od:ht a.O≤ ht a.p+4506500:=by
+theorem od:ht a.O≤ ht a.p+4510080:=by
   apply le_ht
   intro i
   exact (det_deg a.p (a.M i)).trans (Nat.add_le_add_left (le_ht (a.cd i)) _)
@@ -836,7 +861,7 @@ structure Link where
   err:K[X]
   rel: ∀ i,a.O i=f.H*a.d i*L
   low:L=a.g*a.B+f.H^2*err
-  ld:L.natDegree+ht a.d+f.H.natDegree≤4506500+ht a.p
+  ld:L.natDegree+ht a.d+f.H.natDegree≤4510080+ht a.p
 
 theorem link:Nonempty a.Link:=by
   obtain ⟨r,rr⟩:=a.dd.factor a.dz
@@ -928,7 +953,7 @@ theorem linearDeg (p:Vec) {n:ℕ} (hq:q=1∨q=2) {J:Finset K}
 
 theorem psmall (flat: ∀i,(a.p i).derivative=0) (wide:f.Wider)
     (hq:q=1∨q=2) (hs:100000000≤ S.card):
-    ht a.p≤54370:=by
+    ht a.p≤65416:=by
   have:=a.t.card
   apply linearDeg _ hq (by omega:4≤ a.t.I₀.card)
   intro z hz
