@@ -1,15 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
-
--- Source unit KerD3Orders6410.lean
-section UnitOfKerD3Orders6410
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6410KerD3Orders
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders
 open scoped BigOperators
+section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 4000
 
 variable {F : Type*} [Field F] [CharP F 2]
-
 
 theorem even_natDegree_of_derivative_zero {R : Type*} [CommRing R] [CharP R 2]
     {p : Polynomial R} (hp : p ≠ 0) (hd : p.derivative = 0) : Even p.natDegree := by
@@ -489,15 +488,8 @@ theorem leadingCoeff_pow_dvd {w W k b : ℕ} (hw : 0 < w) (x y : F)
       simp only [if_neg hz]
       omega
 
-
-end ProximityPrize.SubmissionBinaryLower.B6410KerD3Orders
-end UnitOfKerD3Orders6410
-
--- Source unit CubicMiss45.lean
-section UnitOfCubicMiss45
-namespace ProximityPrize.SubmissionBinaryLower.B6410KerD3Orders
-open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders
-open scoped BigOperators
+end
+section
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 variable {F : Type*} [Field F] [CharP F 2]
@@ -544,5 +536,6 @@ theorem cubicMiss45 {w W k b : ℕ} (hw : 0 < w) (x y v : F)
   · rw [if_neg hk]
     intro i j h
     omega
+end
 end ProximityPrize.SubmissionBinaryLower.B6410KerD3Orders
-end UnitOfCubicMiss45
+end

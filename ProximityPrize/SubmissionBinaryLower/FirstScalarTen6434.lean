@@ -13,7 +13,6 @@ private theorem penalty_bound_311 (x h : ℤ) (hx : 0 ≤ x) (hh : 0 ≤ h) :
   · rw [max_eq_right h₁]; omega
   · rw [max_eq_left h₁]; omega
 
-
 theorem first_four6436 (i o g a h y m k P Q C loss R : ℤ)
     (site : i = 0 ∨ i = 1)
     (orders : -i ≤ o ∧ 0 ≤ g ∧ 0 ≤ a ∧ -i ≤ h ∧
@@ -93,6 +92,5 @@ theorem first_four6436 (i o g a h y m k P Q C loss R : ℤ)
       all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep; omega
     · apply neg oo aa
       all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
-
 
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

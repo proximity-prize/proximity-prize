@@ -64,6 +64,5 @@ theorem deep (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i) :
   c.improve a (4*(s-a)) (5*a) (by omega) (by omega) (fun i _=>all i)
 end Cone
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

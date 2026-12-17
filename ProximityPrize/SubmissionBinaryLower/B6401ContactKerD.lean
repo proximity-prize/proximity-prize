@@ -250,7 +250,6 @@ theorem varsKerDExact_le_upperQ (wY W s : ℕ) (W_q : ℚ) (hwY : 0 < wY) (hW : 
       linarith
   · simp
 
-
 theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     varsKerDUpperQ wY ((1 - t) * a + t * b) s ≤
       (1 - t) * varsKerDUpperQ wY a s + t * varsKerDUpperQ wY b s := by
@@ -307,7 +306,6 @@ theorem varsKerDUpperQ_convex (wY s : ℕ) (hwY : 0 < wY) (a b t : ℚ) (ht0 : 0
           t1 * (max 0 (a - c) / (2 * wY)) + t * (max 0 (b - c) / (2 * wY)) by ring]
     nlinarith [ht12]
   · simp
-
 
 /-- Single summand of `rankKerD m s` at index `q` (automatically `0` for `q ≥ m`). -/
 def rankKerDTerm (m s q : ℕ) : ℕ :=

@@ -19,19 +19,16 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s : KerD45Syzygy D} {t:K[X]}
+variable {s:KerD45Syzygy D} {t:K[X]}
 
 open Family47.LinearJet.Pencil.Reduced.Roof47 B6407Prefix.Sphere47
-
-
 
 end
 end AbForce48

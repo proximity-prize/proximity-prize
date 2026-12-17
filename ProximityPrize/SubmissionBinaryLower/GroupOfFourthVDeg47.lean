@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVWidth47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTwinEndLoc47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPanel47
-
--- Source unit FourthVOut47.lean
-section UnitOfFourthVOut47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -24,8 +23,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -39,7 +36,6 @@ noncomputable def Δ : K[X] := a.g^3*a.χ
 noncomputable def T : K[X] := a.g^2*a.χ
 noncomputable def F : Vec := fun j => det (V47.sq a.p) (col a.M j)
 theorem χn : a.χ≠0 := a.nz
-theorem Δn : a.Δ≠0 := mul_ne_zero (pow_ne_zero _ a.gn) a.χn
 theorem tn : a.T≠0 := mul_ne_zero (pow_ne_zero _ a.gn) a.χn
 theorem χd : a.χ.natDegree ≤ 2*ht a.p + ht a.d := by
   have d := det_deg (V47.sq a.p) a.d
@@ -79,10 +75,8 @@ end Duo47
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVOut47
-
--- Source unit FourthVFold47.lean
-section UnitOfFourthVFold47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -103,8 +97,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -115,6 +107,7 @@ variable (a : Duo47 f)
 
 namespace Project
 variable {a} {l : a.Link} (b : a.Project l)
+section
 theorem crossed : det a.p b.A = a.T*l.L := by
   apply mul_left_cancel₀ f.hn
   have x := b.high false
@@ -158,47 +151,8 @@ theorem extend (i j : Bool) :
   unfold err M
   rw [b.low,b.low,add_pow_char _ _ 2]
   linear_combination a.Δ^2*h
-end Project
-end Duo47
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVFold47
-
--- Source unit FourthVWeave47.lean
-section UnitOfFourthVWeave47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-open V47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-namespace Duo47
-variable (a : Duo47 f)
-
-namespace Project
-variable {a} {l : a.Link} (b : a.Project l)
+end
+section
 theorem weave : ∃ w:K[X],∀i j, b.err i j=f.H^3*a.p j*(a.p i)^2*w := by
   have single (i:Bool) : ∃r:K[X],∀j, b.err i j=f.H^3*a.p j*r := by
     obtain ⟨k,hk⟩ := a.pp.factor (b.row_zero i)
@@ -243,47 +197,8 @@ theorem nonzero (hs : 100000000≤ S.card) {w:K[X]} (e : ∀i j,b.err i j=f.H^3*
   unfold err Δ at h
   unfold T
   linear_combination (a.g*a.χ)^2*h
-end Project
-end Duo47
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVWeave47
-
--- Source unit FourthVPrices47.lean
-section UnitOfFourthVPrices47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-open V47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-namespace Duo47
-variable (a : Duo47 f)
-
-namespace Project
-variable {a} {l : a.Link} (b : a.Project l)
+end
+section
 theorem costL {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c) :
     l.L.natDegree+f.H.natDegree+ht a.d≤ c+ht a.p ∨ l.L.natDegree=0 := by
   by_cases n : l.L=0
@@ -351,48 +266,9 @@ theorem costW {c:ℕ} (cc : ∀ i j,(a.M i j).natDegree ≤ c)
     have := at_le b.A i
     have := at_le a.d i
     omega
-end Project
-end Duo47
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVPrices47
-
--- Source unit FourthVExact47.lean
-section UnitOfFourthVExact47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-open V47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-namespace Duo47
-variable (a : Duo47 f)
-
-namespace Project
-variable {a} {l : a.Link} (b : a.Project l)
-theorem sqA (sm : ht a.p ≤ 35000) (i:Bool) :
+end
+section
+theorem sqA (sm : ht a.p ≤ 44000) (i:Bool) :
     ∃n:K[X],a.g*a.χ*b.A i=n^2 := by
   apply (derivative_eq_zero_iff_sq _).mp
   have dv : f.H^2 ∣ (a.g*a.χ*b.A i).derivative := by
@@ -415,47 +291,8 @@ theorem sqA (sm : ht a.p ≤ 35000) (i:Bool) :
   have := l.ld
   have := f.hd
   lia
-end Project
-end Duo47
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVExact47
-
--- Source unit FourthVDiv47.lean
-section UnitOfFourthVDiv47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-open V47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-namespace Duo47
-variable (a : Duo47 f)
-
-namespace Project
-variable {a} {l : a.Link} (b : a.Project l)
+end
+section
 private theorem remove_fourth {p : Vec} (cp : prim p)
     (fl : ∀i,(p i).derivative=0) (R U : K[X])
     (dv : ∀i,∃m:K[X],R∣(p i)^2*U+m^4) :
@@ -493,15 +330,13 @@ theorem fourth_div (fl : ∀ i,(a.p i).derivative=0)
   rw [←hl,show (a.e*u*n)^4=(a.e*u)^4*(n^2)^2 by ring,←dn]
   linear_combination -(a.g*a.χ)^2*a.e^3*u^4*t+
     a.p j*(a.e*u)^4*(a.g*a.χ*b.A i)^2*CharTwo.two_eq_zero (R:=K[X])
+end
 end Project
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVDiv47
-
--- Source unit FourthVRoots47.lean
-section UnitOfFourthVRoots47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -521,8 +356,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -651,10 +484,8 @@ end Duo47
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVRoots47
-
--- Source unit FourthSquareJet47.lean
-section UnitOfFourthSquareJet47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -674,8 +505,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -704,12 +533,12 @@ theorem cubic_flat (κ M P t V e n : K[X]) (mh : hasseDeriv 2 M=κ*M.derivative)
 
 theorem cubic_deg (κ P t V e n : K[X]) (kd : κ.natDegree≤0)
     (mh : hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5426300) (ed : e.natDegree≤9150)
-    (pn : L κ P≠0) : (L κ P).natDegree+828556≤2*t.natDegree := by
+    (h : Ndom^3*P=n^4+t^2*e^4*V) (vd : V.natDegree≤5430300) (ed : e.natDegree≤13000)
+    (pn : L κ P≠0) : (L κ P).natDegree+809156≤2*t.natDegree := by
   have E := congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
   rw [natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,locator_degree] at E
   let R := t^2*e^4*V
-  have rd : R.natDegree≤2*t.natDegree+5462900 := by
+  have rd : R.natDegree≤2*t.natDegree+5482300 := by
     have d := natDegree_mul_le (p:=t^2*e^4) (q:=V)
     have d' := natDegree_mul_le (p:=t^2) (q:=e^4)
     rw [natDegree_pow,natDegree_pow] at d'
@@ -741,10 +570,8 @@ end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthSquareJet47
-
--- Source unit FourthRank3Orders47.lean
-section UnitOfFourthRank3Orders47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -765,8 +592,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 
@@ -774,6 +599,7 @@ local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 
 namespace Rank3
+section
 variable {F:Type*} [Field F] [CharP F 2]
 
 theorem L_four (κ P Q : F[X]) : L κ (P^4*Q)=P^4*L κ Q := by
@@ -844,42 +670,8 @@ theorem at4_four (i : K→+*F) (x : F) {κ P : K[X]} {n : ℤ}
     rw [←derivative_map,e,derivative_mul,derivative_fourth,zero_mul,zero_add,pow_mul]
     exact dvd_mul_right _ _
 
-end Rank3
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthRank3Orders47
-
--- Source unit FourthRank3Delta47.lean
-section UnitOfFourthRank3Delta47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-
-namespace Rank3
+end
+section
 open Family47.Span47
 variable {F:Type*} [Field F] [CharP F 2] (i : K→+*F) (x : F)
 
@@ -969,13 +761,11 @@ theorem delta_value {H l g e w c y κ:K[X]} (hl:H*l=Ndom)
   have h1 := vnode i x
   exact delta_arith _ _ _ _ _ _ _ _ (vnn i x H) (by omega) g0 l0 e0 (vnn i x w)
     (vnn i x c) (vnn i x _) node sharedC shared odd (atL i x κ _ a n) lo (more (by omega))
+end
 end Rank3
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthRank3Delta47
-
--- Source unit FourthRank3Finish47.lean
-section UnitOfFourthRank3Finish47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -995,8 +785,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1000000
@@ -1058,7 +846,8 @@ theorem denom_cost (x:F) {l g e w c κ:K[X]}
 
 theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (cap:L κ ((g*c)^2*e^3*l*w)≠0 →
+      (L κ ((g*c)^2*e^3*l*w)).natDegree+2*w.natDegree<6*g.natDegree+e.natDegree+c.natDegree)
     (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
     (sharedC:∀x:F,0< v4 i x c → 0< v4 i x H → 1≤ v4 i x w)
     (shared:∀x:F,0< v4 i x g → 0< v4 i x H → 3≤ v4 i x w)
@@ -1074,28 +863,15 @@ theorem flat_of_cost [IsAlgClosed F] {H l g e w c y κ:K[X]}
       vFull i e S (Finset.subset_union_right.trans Finset.subset_union_left),vFull i c S Finset.subset_union_right] at b
   have kl := vSum i (L κ E) S
   have kw := vSum i w S
-  have kc := vSum i c S
-  have ld : (L κ E).natDegree≤ E.natDegree := by
-    refine (natDegree_add_le _ _).trans (max_le
-      ((Polynomial.natDegree_hasseDeriv_le E 2).trans (Nat.sub_le _ _)) ?_)
-    have d := natDegree_mul_le (p:=κ) (q:=E.derivative)
-    have dd := natDegree_derivative_le E
-    omega
-  have ed : E.natDegree≤2*(g.natDegree+c.natDegree)+3*e.natDegree+l.natDegree+w.natDegree := by
-    apply natDegree_mul_le.trans
-    apply Nat.add_le_add_right
-    apply natDegree_mul_le.trans
-    apply Nat.add_le_add_right
-    apply natDegree_mul_le.trans
-    rw [natDegree_pow,natDegree_pow]
-    exact Nat.add_le_add_right (Nat.mul_le_mul_left 2 natDegree_mul_le) _
-  unfold E at ld ed kl
+  have := cap ne
+  unfold E at kl
   omega
 
 theorem rank3_impossible [IsAlgClosed F] {H l g e w c y κ:K[X]}
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (cap:L κ ((g*c)^2*e^3*l*w)≠0 →
+      (L κ ((g*c)^2*e^3*l*w)).natDegree+2*w.natDegree<6*g.natDegree+e.natDegree+c.natDegree)
     (wide:e.natDegree+c.natDegree+l.natDegree+w.natDegree<2*(denominator e).natDegree)
     (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
     (sharedC:∀x:F,0< v4 i x c → 0< v4 i x H → 1≤ v4 i x w)
@@ -1117,7 +893,8 @@ end Rank3
 theorem rank3_value47 (H l g e w c y κ : K[X])
     (hl:H*l=Ndom) (gn:g≠0) (en:e≠0) (wn:w≠0) (cn:c≠0)
     (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-    (cap:2*e.natDegree+c.natDegree+l.natDegree+3*w.natDegree<4*g.natDegree)
+    (cap:L κ ((g*c)^2*e^3*l*w)≠0 →
+      (L κ ((g*c)^2*e^3*l*w)).natDegree+2*w.natDegree<6*g.natDegree+e.natDegree+c.natDegree)
     (wide:e.natDegree+c.natDegree+l.natDegree+w.natDegree<2*(denominator e).natDegree)
     (dv:g^6*e^3*l^4*c^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
     (sharedC:∀x:L₀,0< rootMultiplicity x (c.map ι₀) → 0< rootMultiplicity x (H.map ι₀) →
@@ -1141,10 +918,8 @@ theorem rank3_value47 (H l g e w c y κ : K[X])
     omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthRank3Finish47
-
--- Source unit FourthVN47.lean
-section UnitOfFourthVN47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1164,8 +939,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
@@ -1257,10 +1030,8 @@ end Duo47
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVN47
-
--- Source unit FourthVRow47.lean
-section UnitOfFourthVRow47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1281,8 +1052,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 850000
 namespace Family47
@@ -1292,6 +1061,7 @@ namespace Duo47
 variable (a : Duo47 f)
 namespace Tangent
 variable {a} {l : a.Link} (b : a.Tangent l)
+section
 noncomputable def A : Mat := fun i j =>
     b.T^4*a.M i j+a.e*a.p j*(b.n i)^4+f.H*(a.g*a.d i)*b.T^2*(b.n j)^2
 
@@ -1353,46 +1123,8 @@ theorem divW {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i) :
   refine ⟨(a.p true)^2*u+(a.p false)^2*v+f.H*a.e*a.p j*(b.s*l.err)^2,?_⟩
   unfold det V47.sq
   linear_combination a.p true^2*h+a.p false^2*k+f.H*a.e*a.p j*rr
-end Tangent
-end Duo47
-end Family47
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVRow47
-
--- Source unit FourthVDeg47.lean
-section UnitOfFourthVDeg47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data}
-
-
-
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-open V47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-namespace Duo47
-variable (a : Duo47 f)
-namespace Tangent
-variable {a} {l : a.Link} (b : a.Tangent l)
+end
+section
 theorem contracted {W : Vec} (e : ∀i j,b.A i j=f.H^3*a.p j*W i)
     {U : K[X]} (hu : det (V47.sq a.p) W=b.T^2*U) (j : Bool) :
     f.H^3*a.p j*U =
@@ -1431,7 +1163,7 @@ theorem low_cross (j:Bool) :
   have ld := l.ld
   have pj := at_le a.p j
   apply three_lt
-  · have c : ht (col a.M j) ≤ 4502300 := le_ht (fun i => a.cd i j)
+  · have c : ht (col a.M j) ≤ 4503300 := le_ht (fun i => a.cd i j)
     have u := det_deg (V47.sq a.p) (col a.M j)
     rw [ht_sq] at u
     apply natDegree_mul_le.trans_lt
@@ -1498,9 +1230,9 @@ theorem impossible (hs : 100000000≤ S.card) : False := by
   intro i k
   change b.A i k=0
   rw [e,ew,wz,mul_zero,mul_zero]
+end
 end Tangent
 end Duo47
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVDeg47
+end

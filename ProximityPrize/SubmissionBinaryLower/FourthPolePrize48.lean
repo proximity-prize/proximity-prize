@@ -9,11 +9,11 @@ set_option autoImplicit false
 set_option maxHeartbeats 520000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
-variable {K : Type} [Field K] [CharP K 2]
+variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 open B6402MissedFibres B6402LocatorDivision BCHKSSubstitutionVanish Tangent47
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
+variable {ι:Type} [Fintype ι] [DecidableEq ι]
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
     {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
 namespace FixedData
@@ -31,8 +31,8 @@ theorem prize [Fintype K] (s J top d b q:ℕ) (G:ContactPoly (Polynomial K)) (Q:
     (z:Fin (top+J*H+1)↪K) (zs:∀i,z i∈S) (qh:q≤ H)
     (dD:∀z∈S,Mandatory.Order p.D (taylor (P z) (specialize Q z)) s)
     (dE:∀z∈S,Mandatory.Order p.E (taylor (P z) (specialize Q z)) (s+2*b))
-    (sh:∀i,k i=0 → Tangent.Sheared F (x i) (y i) Q d) :
-    FixedPrize F G x y k U S P t s d b := by
+    (sh:∀i,k i=0→Tangent.Sheared F (x i) (y i) Q d):
+    FixedPrize F G x y k U S P t s d b:=by
   refine ⟨?_,?_,?_⟩
   · intro i hi hn
     exact Mandatory.multiple_order _ _ _ _ _ _ eq
@@ -55,7 +55,6 @@ theorem prize [Fintype K] (s J top d b q:ℕ) (G:ContactPoly (Polynomial K)) (Q:
   · intro i hi
     exact dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd (p.te i hi) _) _
 end FixedData
-
 
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

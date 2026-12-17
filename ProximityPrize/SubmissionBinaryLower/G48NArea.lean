@@ -10,7 +10,7 @@ set_option maxRecDepth 6300
 
 theorem Core48.Area {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z)
 :
-    x 4+x 5+x 6≤15000 := by
-  linarith only [base.Low ar, base.High ar]
+    x 4+x 5+x 6≤15000:=by
+  linarith only [base.Low ar,base.High ar]
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

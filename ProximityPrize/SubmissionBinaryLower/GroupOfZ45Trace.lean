@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfZ43Test
 import ProximityPrize.SubmissionBinaryLower.Z43Local
 import ProximityPrize.SubmissionBinaryLower.GroupOfLocatorSpectrum6422
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalFieldSplit1044
-
--- Source unit Z43Sites.lean
-section UnitOfZ43Sites
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
 open B6430ZeroMiddleDirect B6430Wall1Hasse2
 
@@ -28,7 +27,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 
-
+section
 theorem z43_local {D : KerD45Data} (S : KerD45Syzygy D)
     (mid : D.gj 1 = 0) (cap : ∀ i, D.k i ≤ 3)
     (R T : E)
@@ -105,34 +104,8 @@ theorem z43_local {D : KerD45Data} (S : KerD45Syzygy D)
     have ha := arith_k3 _ _ _ hAge (by omega) hm_ge hmod
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6443Zero
-end UnitOfZ43Sites
-
--- Source unit Z43Factor.lean
-section UnitOfZ43Factor
-namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
-open B6430ZeroMiddleDirect B6430Wall1Hasse2
-
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY N Ndom)
-open B6401ContactKerD B6401QuotInterp B6401KerDOrders
-open B6407Table4Common B6407Table4Common.KerD45Data B6407Table4Common.KerD45Syzygy
-open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors B6407ZeroMiddle
-open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-open B6407H16Total (nativeExceptional)
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 5000
-
-local notation (priority := high) "X" => Polynomial.X
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
-local notation "E" => FractionRing K[X]
-
-
+end
+section
 theorem z43_away_not_mem {x : L} (away : ∀ i, z43_node i ≠ x) (D : KerD45Data) (k : ℕ) :
     x ∉ z43_sites D k := by
   intro hx
@@ -230,7 +203,6 @@ theorem z43_eqnode (D : KerD45Data) {H : L[X]} (hn : H ≠ 0)
   simpa only [z43_site,show (Ndom.map ι).rootMultiplicity (z43_node i) = 1 from
      rootMultiplicity_Ndom_node i,mul_one] using h
 
-
 noncomputable abbrev z43J (D : KerD45Data) (H : L[X]) :=
   (Ndom.map ι * (H * z43_poly (z43_sites D 1))).derivative
 
@@ -274,34 +246,8 @@ theorem z43_gradient_native {D : KerD45Data} (S : KerD45Syzygy D)
     rootMultiplicity_pow_eq _ (z43_poly_n _),z43_poly_ord,z43_poly_ord] at he
   unfold z43J
   split_ifs at he ⊢ <;> omega
-end ProximityPrize.SubmissionBinaryLower.B6443Zero
-end UnitOfZ43Factor
-
--- Source unit Z43Global.lean
-section UnitOfZ43Global
-namespace ProximityPrize.SubmissionBinaryLower.B6443Zero
-open B6430ZeroMiddleDirect B6430Wall1Hasse2
-
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY N Ndom)
-open B6401ContactKerD B6401QuotInterp B6401KerDOrders
-open B6407Table4Common B6407Table4Common.KerD45Data B6407Table4Common.KerD45Syzygy
-open B6407ExteriorNative B6407TerminalResultant B6407ProfileTowerMinors B6407ZeroMiddle
-open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
-open B6407H16Total (nativeExceptional)
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 5000
-
-local notation (priority := high) "X" => Polynomial.X
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "L" => AlgebraicClosure BinaryIRSProfile.Field
-local notation "E" => FractionRing K[X]
-
-
+end
+section
 theorem z43_t (D : KerD45Data) : ((D.gj 2).map ι).natDegree ≤ D.W_F - 5242874 := by
   rw [natDegree_map_eq_of_injective ι.injective]
   have h := D.natDegree_gj_le 2
@@ -349,11 +295,10 @@ theorem z43_rest {D : KerD45Data} (S : KerD45Syzygy D)
     simp only [rootMultiplicity_Ndom_outside x hit,n0,hx,he,↓reduceIte,mul_zero,add_zero] at g r
     exact (z43_out S mid R T normal x hit).2 r.symm _ g
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6443Zero
-end UnitOfZ43Global
-
--- Source unit Z45Hasse.lean
-section UnitOfZ45Hasse
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -364,6 +309,7 @@ open scoped BigOperators Classical
 noncomputable section
 variable {F : Type} [Field F] [CharP F 2]
 
+section
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
 open B6443Zero
 
@@ -430,21 +376,7 @@ theorem test_64 [IsAlgClosed F] (a J D H : F[X]) (s : Finset F) (b : ℕ)
   omega
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Hasse
-
--- Source unit Z45ProbeOrder.lean
-section UnitOfZ45ProbeOrder
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
-
+section
 open B6443Zero B6407NativePlace
 
 theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
@@ -460,7 +392,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) (J.rootMultiplicity x))
     (unit : ∀ x, H.rootMultiplicity x = 0 → 0 < J.rootMultiplicity x → D₀.eval x ≠ 0) :
-    4 * J.natDegree + 12 * ex + 192 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
+    4 * J.natDegree + 12 * ex + 325 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
     32 * s.card ≤ 2*b ∨
     (128 * s.card ≤ J.natDegree ∧ ∀ i, i < 7 → hasseD (2^i) J D₀=0) ∨
     (272 * s.card + 16 * ex ≤ 16 * a.natDegree + 6*b ∧
@@ -476,7 +408,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     let roots := J.roots.toFinset ∪ exc ∪ triples
     have pt (x : F) (_ : x ∈ roots) :
         4 * J.rootMultiplicity x + (if x ∈ exc then 12 else 0) +
-          (if x ∈ triples then 192 else 0) ≤
+          (if x ∈ triples then 325 else 0) ≤
           12 * a.rootMultiplicity x + (if x ∈ s then 52 else 0) +
           64 * H.rootMultiplicity x + 5 * (hasseD (2^k) J D₀).rootMultiplicity x := by
       have loss := order43_R x J D₀ _ nr
@@ -497,7 +429,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     have exsum : (∑ x ∈ roots, if x ∈ exc then (12:ℕ) else 0) = ex*12 := by
       have eq : roots.filter (fun x => x ∈ exc)=exc := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul,eCount]
-    have trsum : (∑ x ∈ roots, if x ∈ triples then (192:ℕ) else 0) = triples.card*192 := by
+    have trsum : (∑ x ∈ roots, if x ∈ triples then (325:ℕ) else 0) = triples.card*325 := by
       have eq : roots.filter (fun x => x ∈ triples)=triples := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul]
     have hcard : (∑ x ∈ roots, if x ∈ s then (52:ℕ) else 0) ≤ s.card * 52 := by
@@ -562,11 +494,10 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
       omega
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45ProbeOrder
-
--- Source unit Z45Ratio.lean
-section UnitOfZ45Ratio
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -576,6 +507,7 @@ open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
 open scoped BigOperators Classical
 noncomputable section
 variable {F : Type} [Field F] [CharP F 2]
+section
 
 omit [CharP F 2] in
 theorem tail_split (p q : F[X]) (k : ℕ) (hk : 0< k)
@@ -656,20 +588,7 @@ theorem root_of_large [IsAlgClosed F] {p : F[X]} (pd : p.natDegree≠0) :
   simp [natDegree,eq]
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Ratio
-
--- Source unit Z45Rank.lean
-section UnitOfZ45Rank
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 private def A (i : ℕ) := atIndex high5 (i+7)
 private def B (i : ℕ) := (atIndex low5 i)^(2^7)
@@ -719,20 +638,7 @@ theorem no_scalar (η : BF64 →+* F) (q : F[X]) (qd : q.natDegree<256) (z : F)
   ring
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Rank
-
--- Source unit Z45Low.lean
-section UnitOfZ45Low
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 omit [CharP F 2] in
 theorem cop_zero {a b : F[X]} (cop : IsCoprime a b) {x : F} (hb : b.IsRoot x) :
@@ -829,20 +735,7 @@ theorem ratio_low [IsAlgClosed F] (f : Split S η p) (u v : F[X]) (un : u≠0) (
   exact ⟨pure_e f u v un vn eq small pur,pd,pur⟩
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Low
-
--- Source unit Z45Extract.lean
-section UnitOfZ45Extract
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 omit [CharP F 2] in
 theorem extract [IsAlgClosed F] (p : F[X]) (k : ℕ) (kp : 0< k)
@@ -959,20 +852,7 @@ theorem PowerPair.orders {a b : F[X]} (h : PowerPair a b) (bn : b≠0) (x : F) :
   omega
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Extract
-
--- Source unit Z45Frob.lean
-section UnitOfZ45Frob
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 theorem pair_square [IsAlgClosed F] (u v : F[X]) (un : u≠0) (vn : v≠0)
     (cop : IsCoprime u v) (eq : v*u.derivative+u*v.derivative=0) :
@@ -1027,20 +907,7 @@ theorem pair_frob [IsAlgClosed F] (J D : F[X]) (jn : J≠0) (dn : D≠0)
     · rw [hd,hs,←pow_mul,pow_succ']
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Frob
-
--- Source unit Z45Field.lean
-section UnitOfZ45Field
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 def left5 : List BF64 := [elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881]
 def right5 : List BF64 := [elt 5350820038331330747,elt 8613978429838502255,elt 14261670969345297925,elt 12254737762656960975,elt 10182419844843396460,elt 17961042017278059423,elt 17727181491632236913,1]
@@ -1106,20 +973,7 @@ theorem skewer (η : BF64 →+* F) (z : F) (zn : z≠0) (w : F[X]) (wd : w.natDe
   rw [miss,zero_mul,mul_zero,sub_zero]
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Field
-
--- Source unit Z45Link.lean
-section UnitOfZ45Link
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 
 structure Link (S : Source F) (a b c Zp W : F[X]) : Prop where
@@ -1225,20 +1079,7 @@ theorem form [IsAlgClosed F] (f : Split S η p) (t : Link S a b c Zp W) :
   exact ⟨m,n,mod_pair _ _ _ _ _ (mul_ne_zero t.an f.en) r ll (small.trans (by decide)) vd⟩
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Link
-
--- Source unit Z45Count.lean
-section UnitOfZ45Count
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 
 theorem power_sum (η : BF64 →+* F) (d w : F[X]) (dn : d≠0) (cop : IsCoprime d w) :
     let B := linear η low5*d^(2^7)+w^(2^7)
@@ -1299,20 +1140,7 @@ theorem tiny_add {q r s : F[X]} (qn : q≠0) (rn : r≠0) (sn : s≠0)
   exact dvd_sub ((le_rootMultiplicity_iff rn).mp h2) ((le_rootMultiplicity_iff qn).mp h1)
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Count
-
--- Source unit Z45Trace.lean
-section UnitOfZ45Trace
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6445Zero
-open Polynomial B6444Field B6444Jet B6430Wall1Hasse2
-open scoped BigOperators Classical
-noncomputable section
-variable {F : Type} [Field F] [CharP F 2]
+section
 variable {S : Source F} {η : BF64 →+* F} {p : F[X]}
 variable {a b c Zp W : F[X]}
 open B6407NativePlace (sum_multiplicities_le_degree sum_multiplicities_eq_degree)
@@ -1406,5 +1234,6 @@ theorem trace_sum [IsAlgClosed F] (e B c : F[X]) (lo : 110≤ e.natDegree) (hi :
   omega
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end UnitOfZ45Trace
+end

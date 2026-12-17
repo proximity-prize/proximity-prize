@@ -1,4 +1,3 @@
--- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.G48MTrim
 import ProximityPrize.SubmissionBinaryLower.G48Move
 
@@ -12,10 +11,10 @@ set_option maxRecDepth 6300
 theorem Move48.Full {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
     {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
     {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4)
-    (gate:Move48.limit x dt j (4200*loss) 0 0) :
-    325223020740072-1085524375*x 1-3104700318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*160+
-      8223387500*db+9665000000*dt+8580000000*ix+1086000000*(sl+du)+8451200000*loss+5668200000*j+17766125*(du+9*dt) ≤ 17766125*back+5100000000000+12460000000*db := by
+    (gate:Move48.limit x dt j (7624*loss) 0 0):
+    325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*240+
+      8223387500*db+9665000000*dt+8580000000*ix+1086000000*(sl+du)+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5100000000000+12460000000*db:=by
   unfold Move48.limit at gate
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
@@ -24,7 +23,7 @@ theorem Move48.Full {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
   unfold evenObjective47 at op1
   unfold leadingObjective at op2
   unfold directObjective at op3
-  obtain ⟨n0, n1, n3, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, odd, _, _, _, s⟩ := row
+  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
   unfold terminalSmall.Predicate0 at n0
   unfold terminalSmall.Predicate1 at n1
   unfold terminalSmall.Predicate2 at n3
@@ -40,21 +39,22 @@ theorem Move48.Full {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
   unfold terminalSmall.Predicate17 at p17
   unfold sRow qDegree at s
   unfold wall1Correction qDegree uDegree yDegree at cor
-  rcases ar with ⟨ri,le,ar⟩|⟨ri,le,ar⟩
+  rcases ar with ⟨ri,le,ar⟩|⟨ri,le,ar,new⟩
   · unfold wall1RowI qDegree uDegree yDegree at ri
     unfold lossE at le
-    rcases disj with cc | ⟨c, p, bb⟩
+    rcases disj with cc | ⟨c,p,bb⟩
     · cases ar
-      case pe hh => cases hh <;> linarith
+      case pe hh=> cases hh <;> linarith
       all_goals linarith
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
       cases ar
-      case pe hh => cases hh <;> linarith
+      case pe hh=> cases hh <;> linarith
       all_goals linarith
+  unfold EvenExtra50 EvenRow50 qDegree uDegree yDegree at new
   unfold wall1RowIII qDegree uDegree yDegree at ri
   unfold lossEven72 qDegree uDegree yDegree at le
-  rcases disj with cc | ⟨c, p, bb⟩
+  rcases disj with cc | ⟨c,p,bb⟩
   · cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p

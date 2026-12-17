@@ -5,12 +5,12 @@ import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearDivisibility6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-
--- Source unit AlphaTerminalLogCoordinates6430.lean
-section UnitOfAlphaTerminalLogCoordinates6430
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+section
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 
@@ -83,7 +83,7 @@ variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem native_terminal_high_degrees (data : A.TerminalData B r)
     (bn : D.gj 1≠0) (qn : q≠0) (p0 : s.P0≠0)
     (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
     TerminalHighDegrees (terminalCoordinates A B r)
       (spatialDegree (planeMap (A.secondG B))) (spatialDegree (A.terminalD B))
       (spatialDegree A.terminalK) (spatialDegree (terminalCost s p q r))
@@ -156,15 +156,8 @@ theorem native_terminal_high_degrees (data : A.TerminalData B r)
     linarith only [e]
   exact ⟨g,d,k,cost,v,sd,yd⟩
 
-
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogCoordinates6430
-
--- Source unit AlphaTerminalLogLocal6430.lean
-section UnitOfAlphaTerminalLogLocal6430
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+end
+section
 open B6430Wall1R
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -195,7 +188,7 @@ structure NativeInputs (A : NativeAlphaData s p q R T) (r : K[X]) : Prop where
   Tn : T ≠ 0
   norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
     (planeMap Ndom)^3 * R^4 + (planeMap Ndom)^4 * T^4
-  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 471100
+  width : D.W_F + 1 - 5*wY + 2*(D.n0+D.n1) < 473270
   cap : ∀ i, D.k i ≤ 3
   primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0
@@ -471,14 +464,8 @@ theorem pointwise_gain (data : A.TerminalData B r) (input : NativeInputs A r)
     · obtain ⟨i1, _, ww, _, rr, hF, _⟩ := corner
       exact near hC hF (by intro _; linarith only [ww, rr, hG4, G8, i1])
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogLocal6430
-
--- Source unit AlphaTerminalLogSum6430.lean
-section UnitOfAlphaTerminalLogSum6430
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+end
+section
 open B6430Wall1R B6430Wall1Hasse2 BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -606,11 +593,11 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
         terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, terminal_sum_degree log sites sl,
         sum_three_credit D input.cap sites sv, sum_one_credit D sites sb] at sum
-      have iSum : 88*(524288 + (B.den.natDegree:ℤ))-44*spatialDegree R-
-          46*spatialDegree (nativeDeterminantValue p q r)-
-          56*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
-          14*(alphaY (C A.eta) B.num B.den).natDegree-292*(D.n0:ℤ)-140*(D.n1:ℤ)+140*(D.n3:ℤ)-
-          8*(B.den.natDegree:ℤ) ≤ 0 := by
+      have iSum : 148*(524288 + (B.den.natDegree:ℤ))-72*spatialDegree R-
+          78*spatialDegree (nativeDeterminantValue p q r)-
+          92*(spatialDegree A.P+spatialDegree B.next+(alphaY (C A.eta) B.num B.den).natDegree)+
+          21*(alphaY (C A.eta) B.num B.den).natDegree-492*(D.n0:ℤ)-240*(D.n1:ℤ)+232*(D.n3:ℤ)-
+          12*(B.den.natDegree:ℤ) ≤ 0 := by
         push_cast at av
         linarith only [sum, av, lh, hg, hk, hy, hr, hd, hcharge]
       have qSum := Int.cast_le (R := ℚ).mpr iSum
@@ -641,14 +628,8 @@ theorem derivative_global (data : A.TerminalData B r) (input : NativeInputs A r)
         u_coordinate (A := A) (B := B) (r := r)] at qSum
       exact Or.inr (Or.inr qSum)
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogSum6430
-
--- Source unit AlphaTerminalLogDegrees6430.lean
-section UnitOfAlphaTerminalLogDegrees6430
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+end
+section
 open B6430Wall1R BetaKernel.Table B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -865,14 +846,8 @@ theorem reduced_leading_coordinate :
   rw [Int.cast_natCast]
   exact Nat.cast_le.mpr (reduced_den_degree_le _ D.g2_ne_zero)
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogDegrees6430
-
--- Source unit AlphaTerminalLogFourth6430.lean
-section UnitOfAlphaTerminalLogFourth6430
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+end
+section
 open B6430Wall1Hasse2 B6430Wall1R BetaKernel.Table
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -1066,7 +1041,6 @@ theorem fourth_three_global (data : A.TerminalData B r) (input : NativeInputs A 
     15*yDegree x-160*(x 4+x 5)+176*x 6 ≤ 0 at qRow
   linarith only [qRow]
 
-
 /-- For the fourth-power root, parity rules out equality in the basic charge
 when the final source has odd order. -/
 private theorem correction_int (i b v k r w e : ℤ)
@@ -1186,11 +1160,10 @@ theorem fourth_three_correction (data : A.TerminalData B r) (input : NativeInput
     x 10+2*uDegree x+2*x 14+4*x 6+4*(x 4+x 5) at qRow
   linarith only [qRow]
 
+end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogFourth6430
-
--- Source unit ThirdLocal6438.lean
-section UnitOfThirdLocal6438
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -1384,12 +1357,9 @@ theorem local_wall1_III_6438 {kind : TerminalSiteKind} {n : TerminalPointNumbers
             linarith only [b0,bi,hc23,hw_eq,ha0,h2Kw,ht_lo,h5a,hv1',hδ0,he_le1]
       · linarith only [b0,bi,hc0,hδ1,hv0,hw_r1,hK_m1,hr_le1,he_le1,slo]
 
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfThirdLocal6438
-
--- Source unit ThirdGlobal6438.lean
-section UnitOfThirdGlobal6438
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -1437,7 +1407,7 @@ theorem native_terminal_wall1_III_global_6438
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -1541,8 +1511,7 @@ theorem native_terminal_wall1_III_global_6438
   push_cast
   linarith only [hQ]
 
-
 end GlobalBridge
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfThirdGlobal6438
+end

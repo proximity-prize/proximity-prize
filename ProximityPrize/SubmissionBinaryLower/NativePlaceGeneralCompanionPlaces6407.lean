@@ -209,7 +209,6 @@ theorem native_general_companion_places {D : KerD45Data} (S : KerD45Syzygy D)
       exact site ⟨i,eq.symm⟩
     exact off 0 (Or.inl rfl) me lo
 
-
 private theorem char2_poly_deriv_rootMultiplicity (x : L) (u : L[X]) (un : u.derivative ≠ 0) :
     2 * (u.rootMultiplicity x / 2) ≤ u.derivative.rootMultiplicity x := by
   set d := u.rootMultiplicity x
@@ -753,6 +752,5 @@ theorem native_general_T_place_no_a_three {D : KerD45Data} (S : KerD45Syzygy D)
     dsimp only at h ⊢
     rw [ind0]
     omega
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

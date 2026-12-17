@@ -70,6 +70,5 @@ theorem tail_change {R:Type} [CommRing R] (P:R[X]) (z r:R) (k:ℕ)
   rw [taylor_coeff,hasseDeriv_monomial,eval_monomial,coeff_monomial,Finsupp.single_eq_of_ne (by omega : k≠i),sub_zero]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right (high i h) _) _
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

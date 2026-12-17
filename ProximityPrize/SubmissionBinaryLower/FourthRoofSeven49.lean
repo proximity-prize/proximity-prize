@@ -13,8 +13,8 @@ include K in
 theorem six49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
     (a b c d e f g:K[X])
     (small:∀z∈V,(a+C z*b+C (z^2)*c+C (z^3)*d+C (z^4)*e+C (z^5)*f+C (z^6)*g).natDegree≤ H):
-    b.natDegree≤ H ∧ d.natDegree≤ H ∧ f.natDegree≤ H:=by
-  suffices hh : ∀j,H< j→ b.coeff j=0 ∧ d.coeff j=0 ∧ f.coeff j=0 by
+    b.natDegree≤ H∧d.natDegree≤ H∧f.natDegree≤ H:=by
+  suffices hh: ∀j,H< j→ b.coeff j=0∧d.coeff j=0∧f.coeff j=0 by
     exact ⟨natDegree_le_iff_coeff_eq_zero.mpr fun j h=>(hh j h).1,
       natDegree_le_iff_coeff_eq_zero.mpr fun j h=>(hh j h).2.1,
       natDegree_le_iff_coeff_eq_zero.mpr fun j h=>(hh j h).2.2⟩
@@ -37,7 +37,7 @@ theorem six49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
         mul_comm (c.coeff j),mul_comm (d.coeff j),mul_comm (e.coeff j),mul_comm (f.coeff j),mul_comm (g.coeff j)] using h
     have c:=(Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans cap))
     omega
-  have atj (j:ℕ) : p.coeff j=0:=by rw [pz,coeff_zero]
+  have atj (j:ℕ):p.coeff j=0:=by rw [pz,coeff_zero]
   have h1:=atj 1
   have h3:=atj 3
   have h5:=atj 5

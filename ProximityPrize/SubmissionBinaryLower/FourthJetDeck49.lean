@@ -15,17 +15,17 @@ set_option linter.unusedSectionVars false
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B:ℕ} (p:Forest g B) (f:Factors g m)
 
-def keys (p:Forest g B) (j:ℕ) : Finset (List L):=(p.S j).image (fun s=>s.key j)
+def keys (p:Forest g B) (j:ℕ):Finset (List L):=(p.S j).image (fun s=>s.key j)
 def words (p:Forest g B):Finset (List L):=(Finset.range B).biUnion p.keys
 def units (p:Forest g B) (k:List L):ℕ:=
   if h:∃s∈p.S (k.length-1),s.key (k.length-1)=k then h.choose.m (k.length-1) else 0
-theorem units_eval (j:ℕ) (s:g.Sect B) (hs:s∈p.S j) : p.units (s.key j)=s.m j:=by
-  unfold units; simp only [Sect.key_len,Nat.add_sub_cancel]
+theorem units_eval (j:ℕ) (s:g.Sect B) (hs:s∈p.S j):p.units (s.key j)=s.m j:=by
+  unfold units;simp only [Sect.key_len,Nat.add_sub_cancel]
   have h:∃t∈p.S j,t.key j=s.key j:=⟨s,hs,rfl⟩
   rw [dif_pos h]
   exact h.choose.same_m s h.choose_spec.2
 
-theorem mem {k:List L} (h:k∈p.words) : ∃j,∃s∈p.S j,s.key j=k:=by
+theorem mem {k:List L} (h:k∈p.words): ∃j,∃s∈p.S j,s.key j=k:=by
   obtain ⟨j,_,hj⟩:=Finset.mem_biUnion.mp h
   exact ⟨j,Finset.mem_image.mp hj⟩
 
@@ -42,7 +42,7 @@ def deck (p:Forest g B):Deck L where
     intro k hk
     obtain ⟨j,s,hs,rfl⟩:=p.mem hk
     rw [p.units_eval _ _ hs]
-    have :=(p.row j).pos s hs
+    have:=(p.row j).pos s hs
     omega
 
 theorem sum (F:List L→ℕ):
@@ -61,7 +61,7 @@ theorem sum (F:List L→ℕ):
 theorem weight (j:ℕ) (s:g.Sect B) (hs:s∈p.S j):
     p.deck.wt (s.key j)=9425*s.m j:=congrArg (9425*·) (p.units_eval _ _ hs)
 
-theorem cost :
+theorem cost:
     p.deck.cost=9425^2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2):=by
   rw [Deck.cost,p.sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -103,15 +103,15 @@ theorem count (t:g.Sect B):p.deck.count t.P≤ t.r:=by
   split_ifs
   · obtain ⟨j,s,hs,rfl⟩:=p.mem hk
     rw [p.weight _ _ hs]
-    have := (p.row j).pos s hs
+    have:=(p.row j).pos s hs
     omega
   simp
 end Curve.Forest
 
 theorem raw [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
-    (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) :
+    (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0):
     ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25) ∧
-      ∀s:g.Sect B,d.reward s.P=9425*s.r ∧ d.count s.P≤ s.r:=by
+      ∀s:g.Sect B,d.reward s.P=9425*s.r∧d.count s.P≤ s.r:=by
   obtain ⟨m,mz⟩:=measure_zero_exists L
   obtain ⟨f⟩:=factors_exists g m mz an rn
   let p:=g.plant B hp

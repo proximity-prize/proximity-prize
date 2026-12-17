@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,14 +30,14 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 namespace Shift
 variable {R:KerD45Data} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 include s
 
-theorem carry_h {μ V:K[X]} (vm:c*μ-b=r*V) :
-    C (J*c^4)*pull μ r D.f1 = C (r^4)*(C j*hstar R t (C c*X+C V)) := by
+theorem carry_h {μ V:K[X]} (vm:c*μ-b=r*V):
+    C (J*c^4)*pull μ r D.f1=C (r^4)*(C j*hstar R t (C c*X+C V)):=by
   apply Polynomial.funext
   intro W
   simp only [pull,eval_mul,eval_C,eval_X,eval_add,eval_comp,taylor_eval]
@@ -48,10 +46,10 @@ theorem carry_h {μ V:K[X]} (vm:c*μ-b=r*V) :
   ring
 
 theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
-    (lm:-(b.derivative*c+b*c.derivative)-c^2*L=r*M) :
+    (lm:-(b.derivative*c+b*c.derivative)-c^2*L=r*M):
     C (J*t*c^6)*(pull μ r D.f0-C L*pull μ r D.f1)=
     C (r^5)*(C j*(C (t*c)*fstar R t (C c*X+C V)+
-    hstar R t (C c*X+C V)*(C (t.derivative*c-t*c.derivative)*(C c*X+C V)+C (t*M)))) := by
+    hstar R t (C c*X+C V)*(C (t.derivative*c-t*c.derivative)*(C c*X+C V)+C (t*M)))):=by
   apply Polynomial.funext
   intro W
   let B:=c*W+V
@@ -61,7 +59,7 @@ theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
   have he:=s.herr Y₁
   rw [E,hscale,fscale] at fe
   rw [E,hscale] at he
-  have ce : (t.derivative*c-t*c.derivative)*(r*B)-t*(b.derivative*c+b*c.derivative)=
+  have ce:(t.derivative*c-t*c.derivative)*(r*B)-t*(b.derivative*c+b*c.derivative)=
       r*((t.derivative*c-t*c.derivative)*B+t*M)+t*c^2*L:=by linear_combination t*lm
   rw [ce] at fe
   simp only [pull,eval_mul,eval_C,eval_X,eval_add,eval_comp,taylor_eval,
@@ -72,6 +70,5 @@ theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
 end Shift
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

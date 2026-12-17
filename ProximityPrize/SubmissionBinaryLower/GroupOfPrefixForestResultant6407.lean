@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Polynomial.Taylor
-
--- Source unit PrefixCRT6407.lean
-section UnitOfPrefixCRT6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 -- merged module PrefixOneRootBasis6407
@@ -340,7 +339,6 @@ theorem JetTree.monic_annihilator_chart (π : R) {h : ℕ} (T : JetTree R h)
       rw [e]
       exact JetTree.mul_right π c _ p (props c hc).2
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixTreeAnnihilator6407
@@ -437,10 +435,8 @@ theorem linearProduct_coprime (a b : List R)
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixCRT6407
-end UnitOfPrefixCRT6407
-
--- Source unit PrefixSylvesterTransition6407.lean
-section UnitOfPrefixSylvesterTransition6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
@@ -448,6 +444,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
+section
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 5500
 
@@ -466,11 +463,6 @@ theorem vecPoly_lt {d : ℕ} (v : Fin d→ R) (pos : 0< d) :
   apply natDegree_sum_le_of_forall_le
   intro i _
   exact (natDegree_monomial_le _).trans (Nat.le_sub_one_of_lt i.isLt)
-
-
-
-
-
 
 private theorem coeff_vecPoly_mul (p : R[X]) {d : ℕ} (v : Fin d→ R) (i : ℕ) :
     (vecPoly v*p).coeff i=
@@ -600,19 +592,8 @@ theorem budget_from_polynomial_bases (π : R) (pn : π≠0)
   exact lattice_budget_indices π pn (2*cost) gain (sylvester f g d e) B out.matrix D _ _
     (left.unit_isUnit.mul right.unit_isUnit) det out.det_eq eq
 
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixSylvesterTransition6407
-
--- Source unit PrefixRootTransfer6407.lean
-section UnitOfPrefixRootTransfer6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
-open Polynomial
-open scoped Classical BigOperators
-set_option autoImplicit false
+end
+section
 local notation (priority := high) "X" => Polynomial.X
 
 variable {R : Type*} [CommRing R] [IsDomain R]
@@ -708,18 +689,8 @@ theorem oneRootBasis_transfer (π y : R) (pn : π≠0) (m : ℕ) (children : R[X
   · rintro ⟨v,rfl,child⟩
     exact ⟨vecPoly v,oneRootBasis_substitution π y m v,child⟩
 
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixRootTransfer6407
-
--- Source unit PrefixCRTCoordinates6407.lean
-section UnitOfPrefixCRTCoordinates6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
-open Polynomial
-open scoped Classical BigOperators
-set_option autoImplicit false
+end
+section
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
@@ -792,19 +763,8 @@ theorem crtCoordinates_bijective {n : ℕ} (T : Fin n→ R[X])
     rw [crtCoordinates_apply,vecPoly_recover _ lt,prop.2]
     exact vecPoly_coeff _ k
 
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixCRTCoordinates6407
-
--- Source unit PrefixMonicExtension6407.lean
-section UnitOfPrefixMonicExtension6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
-open Polynomial
-open scoped Classical BigOperators
-set_option autoImplicit false
+end
+section
 local notation (priority := high) "X" => Polynomial.X
 
 variable {R : Type*} [CommRing R] [IsDomain R]
@@ -857,11 +817,10 @@ theorem monicExtension_decompose (T p : R[X]) (mon : T.Monic)
       rw [natDegree_divByMonic p mon,deg]
       omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixMonicExtension6407
-
--- Source unit PrefixForestResultant6407.lean
-section UnitOfPrefixForestResultant6407
+end
+section
 set_option Elab.async false
 
 -- merged module PrefixCoordinateBasis6407
@@ -1530,4 +1489,4 @@ theorem forest_resultant_budget (π : R) (pn : π≠0)
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixForestResultant6407
-end UnitOfPrefixForestResultant6407
+end

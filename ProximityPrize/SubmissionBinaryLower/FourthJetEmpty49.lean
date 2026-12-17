@@ -14,9 +14,9 @@ set_option linter.unusedSectionVars false
 
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
-def Empty (p:Forest g B) := ∀s:g.Sect B,s.P.eval 0≠0
+def Empty (p:Forest g B):= ∀s:g.Sect B,s.P.eval 0≠0
 
-theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n) :
+theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
     (∑s∈p.S 0,s.m 0)+n≤ g.firstCap:=by
   obtain ⟨q,qn,hc,v,h⟩:=g.head_poly_plus p.hp
   have dvd:(∏s∈p.S 0,(X-C (s.P.eval 0))^s.m 0)∣q:=by
@@ -49,7 +49,7 @@ theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n) :
     (pow_ne_zero _ X_ne_zero),natDegree_prod _ _ (fun s _=>pow_ne_zero _ (X_sub_C_ne_zero _))] at d
   simpa only [natDegree_pow,natDegree_X_sub_C,natDegree_X,mul_one] using d
 
-theorem aug_vert (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n) :
+theorem aug_vert (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
     (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V≤4*f.V+1:=by
   have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)≤(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
   rw [←Finset.sum_mul,←add_mul]
@@ -88,7 +88,7 @@ theorem budget_empty [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f
     5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
   have H:(5:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
     have d:=p.aug_vert f e pf ph
-    have h:(∑j∈Finset.range B, if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+1:=by
+    have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+1:=by
       rw [Finset.sum_ite_eq']
       split_ifs
       · exact d

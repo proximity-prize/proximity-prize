@@ -14,19 +14,19 @@ variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 
 variable {g:Curve L} {m:Measure L} {B:ℕ}
-lemma Measure.low_deriv (m:Measure L) {p:L[X]} {n:ℕ} (h:cut p n) :
+lemma Measure.low_deriv (m:Measure L) {p:L[X]} {n:ℕ} (h:cut p n):
     m.low (emb L p.derivative) ((n:ℝ)-1):=by
   apply (m.low_poly h.deriv).weaken
   have e:(n:ℝ)≤((n-1:ℕ):ℝ)+1:=by exact_mod_cast (show n≤ n-1+1 by omega)
   linarith
 
-lemma Measure.any (m:Measure L) (p:L[X]) :m.low (emb L p) 0:=by
+lemma Measure.any (m:Measure L) (p:L[X]):m.low (emb L p) 0:=by
   simpa using m.low_poly (p:=p) (j:=0) (by simp [cut])
 
 namespace Factors
 variable (f:Factors g m) (s:g.Sect B)
 def F (f:Factors g m) (i:Fin 4):ℝ:=m.val ((g.f.map (emb L)).eval (f.θ i))-5*min 0 (m.val (f.θ i))
-theorem F_nn (i:Fin 4) : 0≤ f.F i:=by
+theorem F_nn (i:Fin 4):0≤ f.F i:=by
   let t:=min 0 (m.val (f.θ i))
   have neg:t≤0:=min_le_left _ _
   have x:m.low (f.θ i) t:=Or.inr (min_le_right _ _)
@@ -47,7 +47,7 @@ theorem F_nn (i:Fin 4) : 0≤ f.F i:=by
     · exact ((m.any _).mul x).weaken (by linarith)
   · exact (m.any _).weaken (by linarith)
 
-theorem shift_eval (i:Fin 4) (z:Ext L) (e:z=emb L s.P+f.θ i) :
+theorem shift_eval (i:Fin 4) (z:Ext L) (e:z=emb L s.P+f.θ i):
     (g.f.map (emb L)).eval (f.θ i)=
     emb L (g.h.eval s.P).derivative*z+emb L (g.D s.P)*z^2+emb L g.b.derivative*z^3+
       emb L (g.E s.P)*z^4+emb L g.a.derivative*z^5:=by
@@ -57,7 +57,7 @@ theorem shift_eval (i:Fin 4) (z:Ext L) (e:z=emb L s.P+f.θ i) :
   have k:emb L s.P+z=f.θ i:=by rw [e,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
   rwa [k,f.root,zero_mul,add_zero] at h
 
-theorem gain (i:Fin 4) (a:0< m.dist s.P (f.θ i)) :
+theorem gain (i:Fin 4) (a:0< m.dist s.P (f.θ i)):
     s.fee B (m.dist s.P (f.θ i))+m.dist s.P (f.θ i)-1≤ f.F i:=by
   let t:=m.dist s.P (f.θ i)
   let z:=emb L s.P+f.θ i
@@ -83,7 +83,7 @@ theorem gain (i:Fin 4) (a:0< m.dist s.P (f.θ i)) :
   · have d:cut g.a (Curve.Sect.a g B):=cutB _ _
     exact ((m.low_deriv d).mul (zt.pow 5)).weaken (by norm_num;linarith [s.fee_a tn])
 
-theorem fee_cap (hp:g.Prim) (i:Fin 4) :
+theorem fee_cap (hp:g.Prim) (i:Fin 4):
     5*s.fee B (m.dist s.P (f.θ i))≤4*f.F i+5:=by
   rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
   · rw [←z,s.fee_zero];linarith [f.F_nn i]

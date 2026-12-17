@@ -17,14 +17,13 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 
 noncomputable section
@@ -33,9 +32,9 @@ namespace Roof47
 
 theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
-    {z:K} (h0:z=u.z ∨ z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e) :
-    (w.M1 z).natDegree+2*wY+e≤ g.WF ∧ (w.M2 z).natDegree+4*wY+3*e≤ g.WF := by
-  have hz:p.Good z:= h0.elim (fun h => h.symm ▸ u.hz) (u.good z)
+    {z:K} (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
+    (w.M1 z).natDegree+2*wY+e≤ g.WF∧(w.M2 z).natDegree+4*wY+3*e≤ g.WF:=by
+  have hz:p.Good z:=h0.elim (fun h=> h.symm ▸ u.hz) (u.good z)
   by_cases he:e=0
   · have one:=mf_cap48 (pin.d _ hz.mem).D 1
     have two:=mf_cap48 (pin.d _ hz.mem).D 2
@@ -47,7 +46,7 @@ theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     intro k
     simp [excess,k] at de
     omega
-  have rs:(p.r z).natDegree=(p.r u.z).natDegree:= by
+  have rs:(p.r z).natDegree=(p.r u.z).natDegree:=by
     rcases h0 with e|e
     · rw [e]
     exact (u.same _ e).symm
@@ -72,24 +71,23 @@ theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     unfold d
     lia
   have lo:4*(wY+e)≤ g.WF:=by
-    have :=h.1
+    have:=h.1
     simp only [wY] at *
     lia
   exact solve48 lo (ud _ _ zx) (cap _ hx) (ud _ _ zy) (cap _ hy)
     (dc.symm ▸ mul_ne_zero hn vn) (by rw [dc];exact dd) a b
 
-
-def Axis49 (D:KerD45Data) (e:ℕ) : Prop :=
+def Axis49 (D:KerD45Data) (e:ℕ):Prop:=
   e=0 ∨ ∃U:K[X],U≠0 ∧ ∀i:Fin 3,
     (U*D.gj i).derivative.natDegree+(wY+e)+2*i.val*(wY+e)≤ D.W_F+U.natDegree
 
 theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
-    {z:K} (hz:z∈S) (h0:z=u.z ∨ z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e) :
+    {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
     Axis49 (pin.d z hz).D e:=by
   by_cases zero:e=0
   · exact Or.inl zero
-  have good:p.Good z:= h0.elim (fun h => h.symm ▸ u.hz) (u.good z)
+  have good:p.Good z:=h0.elim (fun h=> h.symm ▸ u.hz) (u.good z)
   let T:=p.r z*v.t
   have tn:T≠0:=mul_ne_zero good.rn v.tn
   have vn:v.V≠0:=by
@@ -105,7 +103,7 @@ theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   obtain ⟨U,sz,rd,sm⟩:=samples49 u pin hq pa h0 good
   obtain ⟨p0,p1,p2⟩:=odd49 U sz _ _ _ _ _ _ _ _ _ _ sm
   have wide:4*(wY+e)≤ g.WF:=by
-    have :=h.1
+    have:=h.1
     have lo:=(pin.d z hz).D.hWF_lo
     rw [(pin.d z hz).weight] at lo
     simp only [wY] at *
@@ -126,23 +124,22 @@ theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   · change (T*v.V*(pin.d z hz).D.gj 2).derivative.natDegree+(wY+e)+4*(wY+e)≤_
     omega
 
-def JetRoof48 (D:KerD45Data) (e:ℕ) : Prop :=
-  (D.gj 2).natDegree+4*e+5242874 ≤ D.W_F ∧
+def JetRoof48 (D:KerD45Data) (e:ℕ):Prop:=
+  (D.gj 2).natDegree+4*e+5242874≤ D.W_F ∧
   (D.gj 1).natDegree+2*e+2+5242874≤2097152+D.W_F ∧
-  (Mi D 1).natDegree+2*wY+e≤ D.W_F ∧ (Mi D 2).natDegree+4*wY+3*e≤ D.W_F ∧ Axis49 D e
+  (Mi D 1).natDegree+2*wY+e≤ D.W_F∧(Mi D 2).natDegree+4*wY+3*e≤ D.W_F∧Axis49 D e
 
 theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
-    {z:K} (hz:z∈S) (h0:z=u.z ∨ z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e) :
-    JetRoof48 (pin.d z hz).D e := by
+    {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e):
+    JetRoof48 (pin.d z hz).D e:=by
   have t:=energy48 u pin hq pa h0 h de
   have wf:=(pin.d z hz).D.hWF_lo
   rw [(pin.d z hz).weight] at wf
   unfold JetRoof48
   refine ⟨?_,?_,?_,?_,axis49 u pin hq pa hz h0 h de⟩
   all_goals simp only [←pin.a,←pin.b,←pin.m1,←pin.m2,(pin.d z hz).weight]
-  all_goals obtain ⟨a,b⟩:=h; simp only [wY] at *; lia
-
+  all_goals obtain ⟨a,b⟩:=h;simp only [wY] at *;lia
 
 end Roof47
 end LinearJet.Pencil.Reduced

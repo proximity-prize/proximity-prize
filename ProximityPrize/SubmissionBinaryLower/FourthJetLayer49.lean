@@ -21,26 +21,26 @@ structure Layer (g:Curve L) (B j:ℕ) where
   cover:∀s:g.Sect B,0< s.m j→∃t∈S,t.key j=s.key j
 namespace Layer
 variable (p:Layer g B j)
-def children (j:ℕ) (S:Finset (g.Sect B)) (a:g.Sect B):= S.filter (fun s=>s.key j=a.key j)
+def children (j:ℕ) (S:Finset (g.Sect B)) (a:g.Sect B):=S.filter (fun s=>s.key j=a.key j)
 
 theorem sibling (S:Finset (g.Sect B))
     (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B)
-    {s t:g.Sect B} (hs:s∈children j S a) (ht:t∈children j S a) (ne:s≠t) :
+    {s t:g.Sect B} (hs:s∈children j S a) (ht:t∈children j S a) (ne:s≠t):
     Exact (s.P+t.P) (j+1):=by
   obtain ⟨sm,se⟩:=Finset.mem_filter.mp hs
   obtain ⟨tm,te⟩:=Finset.mem_filter.mp ht
-  exact ⟨(s.keyeq t j).mp (se.trans te.symm), fun h=>ne (inj sm tm ((s.keyeq t _).mpr h))⟩
+  exact ⟨(s.keyeq t j).mp (se.trans te.symm),fun h=>ne (inj sm tm ((s.keyeq t _).mpr h))⟩
 
 theorem childBound (S:Finset (g.Sect B))
     (pos:∀s∈S,0< s.m (j+1))
-    (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B) :
+    (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B):
     (∑s∈children j S a,s.m (j+1))≤ a.m j:=by
   let A:=children j S a
   change (∑s∈A,s.m (j+1))≤_
   by_cases q:A.Nonempty
   · obtain ⟨s,hs⟩:=q
-    have act (t:g.Sect B) (ht:t∈A) := pos t (Finset.mem_of_mem_filter t ht)
-    have h:s.m j=a.m j := s.same_m a (Finset.mem_filter.mp hs).2
+    have act (t:g.Sect B) (ht:t∈A):=pos t (Finset.mem_of_mem_filter t ht)
+    have h:s.m j=a.m j:=s.same_m a (Finset.mem_filter.mp hs).2
     rw [←h]
     by_cases v:∃t∈A,s≠t
     · obtain ⟨t,ht,st⟩:=v
@@ -65,8 +65,8 @@ theorem childBound (S:Finset (g.Sect B))
   simp [Finset.not_nonempty_iff_eq_empty.mp q]
 
 theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
-    (pos:∀s∈S,0< s.m (j+1)) (F:g.Sect B→ M) :
-    (∑a∈p.S,∑s∈children j S a,F s)=∑s∈S,F s := by
+    (pos:∀s∈S,0< s.m (j+1)) (F:g.Sect B→ M):
+    (∑a∈p.S,∑s∈children j S a,F s)=∑s∈S,F s:=by
   have H:Set.MapsTo (fun s:g.Sect B=>s.key j) ↑S ↑(p.S.image (fun a=>a.key j)):=by
     intro s hs
     have ms:=s.conc (j+1) (Nat.succ_pos j)
@@ -77,17 +77,17 @@ theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
   exact a
 
 theorem next_bound (S:Finset (g.Sect B)) (pos:∀s∈S,0< s.m (j+1))
-    (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) :
-    (∑s∈S,s.m (j+1))≤∑a∈p.S,a.m j := by
+    (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S):
+    (∑s∈S,s.m (j+1))≤∑a∈p.S,a.m j:=by
   rw [←p.group S pos]
   exact Finset.sum_le_sum (fun a _=>childBound S pos inj a)
 
 theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
-    Set.InjOn (fun s:g.Sect B=>s.key j) ↑S→(∑s∈S,s.m j)≤5) :
+    Set.InjOn (fun s:g.Sect B=>s.key j) ↑S→(∑s∈S,s.m j)≤5):
     ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
   let A:=(Finset.range 6).filter (fun n=>∃S:Finset (g.Sect B),(∀s∈S,0< s.m j)∧
-    Set.InjOn (fun s:g.Sect B=>s.key j) ↑S ∧ S.card=n)
-  have ex:A.Nonempty := by
+    Set.InjOn (fun s:g.Sect B=>s.key j) ↑S∧S.card=n)
+  have ex:A.Nonempty:=by
     refine ⟨0,Finset.mem_filter.mpr ⟨by decide,∅,?_⟩⟩
     simp
   obtain ⟨n,hn,hi⟩:=Finset.exists_max_image A id ex
@@ -116,7 +116,7 @@ theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
   rw [Finset.card_insert_of_notMem fresh] at upper
   omega
 
-theorem exists_layer (g:Curve L) (hp:g.Prim) (B j:ℕ) :
+theorem exists_layer (g:Curve L) (hp:g.Prim) (B j:ℕ):
     ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
   induction j with
   | zero=> exact build (fun S _ inj=>(Sect.head_sum hp S inj).trans (by unfold firstCap;split_ifs<;> decide))

@@ -31,21 +31,11 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
-variable {D : KerD45Data} {S : KerD45Syzygy D} (K : KerD45KData S)
-
-
+variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
 
 end KerD45KData
 
 /-! ### Part 4: Complete `K ≠ 0` (`T4BBranch`, 84 branches, `nv = 49`) Satisfaction Theorem -/
-
-
-
-
-
-
-
-
 
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower

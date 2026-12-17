@@ -57,6 +57,5 @@ theorem boost (a:ℕ) (ha:a≤ s) (all:∀i,r^(5*a)∣Q.coeff i)
   exact cop.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left (pow_ne_zero _ bn)).mp t)
 end Cone
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

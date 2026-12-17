@@ -15,36 +15,27 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 4500000
 
 structure Profile where
-  wf : ℤ
-  tau : ℤ
-  n0 : ℤ
-  n1 : ℤ
-  n3 : ℤ
-  e2 : ℤ
-  e1 : ℤ
+  wf:ℤ
+  tau:ℤ
+  n0:ℤ
+  n1:ℤ
+  n3:ℤ
+  e2:ℤ
+  e1:ℤ
 
-def Profile.counts (a : Profile) : Fin 6→ℤ :=
+def Profile.counts (a:Profile):Fin 6→ℤ:=
   ![a.n0,a.n1-a.e1,a.e1,2097152-a.n0-a.n1-a.n3-a.e2,a.e2,a.n3]
 
-noncomputable def nativeProfile {u₀ u₁ : BinaryIRSProfile.Index→ BinaryIRSProfile.Field} {q : ℕ} {f : Model u₀ u₁ q}
-    {z : BinaryIRSProfile.Field} {P : BinaryIRSProfile.Field[X]} {Az : Finset BinaryIRSProfile.Index}
-    (d : NativeAt f z P Az) (tau : ℕ) : Profile :=
+noncomputable def nativeProfile {u₀ u₁:BinaryIRSProfile.Index→ BinaryIRSProfile.Field} {q:ℕ} {f:Model u₀ u₁ q}
+    {z:BinaryIRSProfile.Field} {P:BinaryIRSProfile.Field[X]} {Az:Finset BinaryIRSProfile.Index}
+    (d:NativeAt f z P Az) (tau:ℕ):Profile:=
   ⟨d.D.W_F,tau,d.D.n0,d.D.n1,d.D.n3,B6407H16Total.nativeExceptional d.D,(nativeFiniteOneSites d.D).card⟩
 
-def momentFormula (M : Fin 8→ℕ) (W T q h tau a : ℤ) : ℤ :=
+def momentFormula (M:Fin 8→ℕ) (W T q h tau a:ℤ):ℤ:=
   (W+a)*((T+1)*M 0-q*M 1-h*M 2)-(T+1)*M 3+q*M 4+h*M 5-
     tau*((T+1)*M 2-q*M 6-h*M 7)
 
-
-
-
-
-
-
-
-def exteriorSlope6412 (M : Fin 8→ℕ) (T q h : ℤ) : ℤ :=
+def exteriorSlope6412 (M:Fin 8→ℕ) (T q h:ℤ):ℤ:=
   (T+1)*M 0-q*M 1-h*M 2
-
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

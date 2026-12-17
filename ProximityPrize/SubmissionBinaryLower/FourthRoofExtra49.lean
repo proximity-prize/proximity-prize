@@ -15,17 +15,17 @@ theorem power49 (T R V a b c:K[X]) (W w e d:ℕ)
     (wh:4*(w+e)≤ W)
     (p0:(T^4*(T*V*c).derivative).natDegree≤6*d+W)
     (p1:(T^2*(V^2*(T*V*b).derivative)).natDegree≤6*d+W)
-    (p2:(V^4*(T*V*a).derivative+R^2*(V^2*(T*V*b).derivative)+R^4*(T*V*c).derivative).natDegree≤6*d+W) :
+    (p2:(V^4*(T*V*a).derivative+R^2*(V^2*(T*V*b).derivative)+R^4*(T*V*c).derivative).natDegree≤6*d+W):
     (T*V*c).derivative.natDegree≤2*d+W ∧
     (T*V*b).derivative.natDegree+2*(w+e)≤2*d+W ∧
     (T*V*a).derivative.natDegree+4*(w+e)≤2*d+W:=by
   have b0:(T*V*c).derivative.natDegree≤2*d+W:=by
-    by_cases h : (T*V*c).derivative=0
+    by_cases h:(T*V*c).derivative=0
     · simp [h]
     rw [natDegree_mul (pow_ne_zero _ tn) h,natDegree_pow] at p0
     omega
   have b1:(T*V*b).derivative.natDegree+2*(w+e)≤2*d+W:=by
-    by_cases h : (T*V*b).derivative=0
+    by_cases h:(T*V*b).derivative=0
     · rw [h,natDegree_zero];omega
     rw [natDegree_mul (pow_ne_zero _ tn) (mul_ne_zero (pow_ne_zero _ vn) h),
       natDegree_mul (pow_ne_zero _ vn) h,natDegree_pow,natDegree_pow] at p1

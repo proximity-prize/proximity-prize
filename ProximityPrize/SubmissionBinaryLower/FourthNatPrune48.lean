@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,7 +30,7 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open AlphaTerminalLog6430
 open B6407H16Total (nativeExceptional)
@@ -44,11 +42,10 @@ open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
 
-
 open Tangent47 (fit_unit)
 variable (u:v.Equiv w) (x:Pin f w g P Az)
-theorem derivative_size :
-    (p.r₀*p.r₁).derivative.natDegree≤309000 := by
+theorem derivative_size:
+    (p.r₀*p.r₁).derivative.natDegree≤309000:=by
   by_cases a:p.r₀=0
   · simp [a]
   by_cases b:p.r₁=0
@@ -61,20 +58,20 @@ theorem derivative_size :
   have t:=natDegree_mul_le (p:=p.r₀) (q:=p.r₁)
   omega
 
-def Bill (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K) :=
+def Bill (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K):=
   Sphere47.Graph47.Ledger.shade49 (x.d u.z u.hz.mem).D (p.r u.z) v.t U₀ ix
-    (160+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
+    (240+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
 
-def Plan (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d:ℕ) (tax:K→ℕ) : Prop :=
+def Plan (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d:ℕ) (tax:K→ℕ):Prop:=
   (∀y∈V,tax y≤6640*(p.r u.z).natDegree) ∧
-  ((o=0 ∧ d=0 ∧ tax=0 ∧ ((p.r u.z).natDegree≤36 ∨
+  ((o=0∧d=0∧tax=0∧((p.r u.z).natDegree≤36 ∨
     ∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
-   (o=1 ∧ d=(p.r u.z).natDegree ∧ 36≤ d ∧ tax=gain u ∧ p.r₀.derivative=0 ∧ p.r₁.derivative=0 ∧
+   (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u∧p.r₀.derivative=0∧p.r₁.derivative=0 ∧
     ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
 
-theorem prepare (hq:q=1∨q=2) (wh:g.WF≤5551000) {U:Finset K} {B:K→ K[X]}
-    (ok:∀y∈U,u.Admit B g y) :
-    ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d:ℕ,∃tax:K→ℕ,Plan u x V o d tax := by
+theorem prepare (hq:q=1∨q=2) (wh:g.WF≤5552000) {U:Finset K} {B:K→ K[X]}
+    (ok:∀y∈U,u.Admit B g y):
+    ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d:ℕ,∃tax:K→ℕ,Plan u x V o d tax:=by
   by_cases sm:(p.r u.z).natDegree≤36
   · exact ⟨U,Finset.Subset.refl U,by omega,0,0,0,fun _ _=>Nat.zero_le _,.inl ⟨rfl,rfl,rfl,.inl sm⟩⟩
   by_cases z:(p.r₀*p.r₁).derivative=0
@@ -92,6 +89,5 @@ theorem prepare (hq:q=1∨q=2) (wh:g.WF≤5551000) {U:Finset K} {B:K→ K[X]}
 
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

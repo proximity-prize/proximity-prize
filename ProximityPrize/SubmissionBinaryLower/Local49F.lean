@@ -8,7 +8,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-
 private theorem low49F (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤ e ∧ e≤1)
     (hy : 0≤ y ∧ y≤1) (hm : 0≤ m) (hn : 0≤ H)
     (kk : m-2*i≤ k) (even : (k+2*a)%4=0)

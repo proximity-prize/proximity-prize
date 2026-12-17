@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-
--- Source unit PriceZeroZ43.lean
-section UnitOfPriceZeroZ43
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option autoImplicit false
 set_option Elab.async false
+section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 
@@ -25,15 +25,8 @@ theorem Point6435.zero43_z (q : Point6435 K r w e v i a H 0 c L X)
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   clear hsp
   rcases cost with h|h|h|h|h|h|h|h <;> first | omega | grind (splits := 12) -ring
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfPriceZeroZ43
-
--- Source unit PriceFarZ43.lean
-section UnitOfPriceFarZ43
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
-set_option autoImplicit false
-set_option Elab.async false
+end
+section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 
@@ -49,15 +42,8 @@ theorem Point6435.far43_z (q : Point6435 K r w e v i a H G c L X)
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
   rcases hcase with h|h <;>
     linarith only [h,ha,so,hK,hG,hw,hH,hL,hX,hc,he.2,hi,hv.1,hv.2,bi,b0]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfPriceFarZ43
-
--- Source unit PriceNearZ43.lean
-section UnitOfPriceNearZ43
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
-set_option autoImplicit false
-set_option Elab.async false
+end
+section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 
@@ -102,15 +88,8 @@ theorem Point6435.near43_z (q : Point6435 K r w e v i a H G c L X)
     · have hh := hhi big
       linarith only [hh,hm,hMX,hkw,hs3,h.1,h.2,hH,hi,bi,hv.1,hv.2,he.1,hre]
     linarith only [big,hm,hML,hMX,hkw,hs3,h.1,h.2,hH,hi,bi,hv.1,hv.2,he.1,he.2]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfPriceNearZ43
-
--- Source unit PriceMainZ43.lean
-section UnitOfPriceMainZ43
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
-set_option autoImplicit false
-set_option Elab.async false
+end
+section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5000
 
@@ -218,5 +197,6 @@ theorem Point6435.main43_z (q : Point6435 K r w e v i a H G c L X)
     · linarith only [cutW,hwr,h.1,h.2,u,vm,hL,hX,hc,hz,hH]
   · have vm := hmt (by linarith only [h.1,hH])
     linarith only [cutY,so,hwr,h.1,h.2,vm,hL,hX,hc,hz,hH]
+end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfPriceMainZ43
+end

@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,13 +30,13 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 
-theorem fa {y:K} (hy:y∈u.V) (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0) :
-    (f.a y*f.a u.z).derivative=0 := by
+theorem fa {y:K} (hy:y∈u.V) (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
+    (f.a y*f.a u.z).derivative=0:=by
   have E:=u.flat y hy
   rw [LinearJet.Pencil.d,LinearJet.Pencil.xh,LinearJet.Pencil.xh,
     show j.h u.z*p.r u.z*(j.h y*p.r y)=j.h y*j.h u.z*(p.r y*p.r u.z) by ring,
@@ -50,15 +48,15 @@ theorem fa {y:K} (hy:y∈u.V) (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative
     derivative_mul,h,derivative_square]
   ring
 
-def gain (y:K) := 6640*(p.r u.z).natDegree - 5312*(gap u y).natDegree
+def gain (y:K):=6640*(p.r u.z).natDegree - 5312*(gap u y).natDegree
 
 theorem compose {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
     (clean:IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
-    (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0) :
+    (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
     ∃μ b e h:K[X],Nonempty (Pole48.Frame (p.r y) (f.a u.z) μ (evalZContact g.F y)) ∧
-    p.r y=b*e ∧ b∣P y-μ ∧ IsCoprime (p.r y) h ∧
+    p.r y=b*e∧b∣P y-μ∧IsCoprime (p.r y) h ∧
     ((evalZContact g.F y).coeff 1).eval (P y)=b^4*h ∧
-    gain u y ≤ 1328*(p.r u.z).natDegree+4*1328*e.natDegree := by
+    gain u y≤1328*(p.r u.z).natDegree+4*1328*e.natDegree:=by
   have s:=bridge u x hy clean dr
   obtain ⟨μ,V,vm⟩:=s.fit_mu
   have af:=fa u hy.mem dr dz
@@ -85,6 +83,5 @@ theorem compose {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
     omega
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -74,7 +74,6 @@ theorem BetaExteriorOrders.level_zero_root_charge {a H ρ τ yₙ θ γ m : ℤ}
   · have := B.determinant_regular
     omega
 
-
 /-- The unforced exterior inequalities from actual translated polynomials,
 their rational plane, and regular differentiated rows. -/
 theorem exterior_beta_orders_of_regular_rows (x : F) (A B C P Q R : F[X])
@@ -432,10 +431,7 @@ theorem native_beta_exterior_orders_and_poles {D : KerD45Data} {S : KerD45Syzygy
   obtain ⟨liftY,flat,row,poles⟩ := native_beta_exterior_orders_and_pole_bounds data bn qn p2 q2 r2 x outside
   exact ⟨liftY,flat,row,fun t p => (poles t p).to_class row.middle_nonnegative p row.source_order⟩
 
-
-
 end Native
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
@@ -516,8 +512,6 @@ theorem native_beta_geometric_rows {D : KerD45Data} {S : KerD45Syzygy D}
   rw [ord_fraction _ bn' Mn,rootMultiplicity_eq_zero unit,Nat.cast_zero,sub_zero]
   obtain ⟨liftY,flat,row,poles⟩ := native_beta_exterior_orders_and_poles data bn qn p2 q2 r2 x outside
   exact ⟨-ord x (extend jK (planeValue S)+J liftY),row,fun ht => poles (by exact_mod_cast ht)⟩
-
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

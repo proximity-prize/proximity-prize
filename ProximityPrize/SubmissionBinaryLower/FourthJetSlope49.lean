@@ -15,8 +15,8 @@ set_option linter.unusedSectionVars false
 namespace Curve
 variable {g:Curve L} {B:ℕ} (a:Core g 4)
 include a in
-theorem slope_poly :
-    ∃q:L[X],q≠0 ∧ q.natDegree≤5 ∧
+theorem slope_poly:
+    ∃q:L[X],q≠0∧q.natDegree≤5 ∧
       ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
   have t:OrdinaryOrder (corrected g.f g.h) 5:=by
     intro i j ij
@@ -24,11 +24,11 @@ theorem slope_poly :
     have w:(X*(g.f.coeff j)).coeff i=0:=by
       cases i with
       | zero=> simp
-      | succ i=>rw [coeff_X_mul]; exact a.pf i j (by omega)
+      | succ i=>rw [coeff_X_mul];exact a.pf i j (by omega)
     rw [w,zero_add]
     cases j with
     | zero=>simp
-    | succ j=>rw [coeff_X_mul]; exact a.ph i j (by omega)
+    | succ j=>rw [coeff_X_mul];exact a.ph i j (by omega)
   obtain ⟨w,h⟩:=blow_divisible _ _ t
   have n:=reduced_nonzero_of_exact _ _ _ t (tangent_exact a.pf a.ph a.ex) h
   exact ⟨_,n,reduced_degree_le _ _ _ h,fun s v=>slope_order s v (a.first s v) h⟩
@@ -39,13 +39,13 @@ def twig (U:Finset L):Deck L:=⟨U.image (fun z=>[0,z]),fun _=>9425,by
     simp,fun _ _=>by decide⟩
 
 theorem twig_eq (P:L[X]) (U:Finset L):
-    (twig U).reward P=(if P.eval 0=0 ∧ P.coeff 1∈U then 9425 else 0) ∧
-    (twig U).count P=(if P.eval 0=0 ∧ P.coeff 1∈U then 1 else 0):=by
-  have H (z:L) : keyMatches [0,z] P ↔ P.eval 0=0 ∧ P.coeff 1=z:=by
+    (twig U).reward P=(if P.eval 0=0∧P.coeff 1∈U then 9425 else 0) ∧
+    (twig U).count P=(if P.eval 0=0∧P.coeff 1∈U then 1 else 0):=by
+  have H (z:L):keyMatches [0,z] P↔P.eval 0=0∧P.coeff 1=z:=by
     rw [matches_cons]
     simp only [keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,sectionTail_coeff,zero_add]
     simp [eq_comm]
-  have F:(twig U).keys.filter (fun k=>keyMatches k P)=if P.eval 0=0 ∧ P.coeff 1∈U then
+  have F:(twig U).keys.filter (fun k=>keyMatches k P)=if P.eval 0=0∧P.coeff 1∈U then
     {[0,P.coeff 1]} else ∅:=by
     ext k
     rw [Finset.mem_filter]
@@ -83,13 +83,13 @@ theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
   rw [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,mul_one] at b
   by_cases z:U=∅
   · simp [z]
-  have :=Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr z)
+  have:=Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr z)
   omega
 
 variable (p:Forest g B)
 include a in
 theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
-    [0,z]∈p.deck.keys ∧ d.wt [0,z]=p.deck.wt [0,z]):
+    [0,z]∈p.deck.keys∧d.wt [0,z]=p.deck.wt [0,z]):
     ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0→ s.P.coeff 1∈U) ∧
       (d.overlay (twig U)).cost≤ d.cost+9425^2*9:=by
   obtain ⟨q,qn,hq,h⟩:=slope_poly (B:=B) a
@@ -102,7 +102,7 @@ theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
       have u:l=1:=by simpa using congrArg List.length k
       subst l
       rw [←k,p.units_eval _ _ hs]
-      have m:s.P.eval 0=0 ∧ s.P.coeff 1=z:=by
+      have m:s.P.eval 0=0∧s.P.coeff 1=z:=by
         simpa [Sect.key,List.ofFn_succ,coeff_zero_eq_eval_zero] using k
       rw [←m.2]
       exact h s m.1

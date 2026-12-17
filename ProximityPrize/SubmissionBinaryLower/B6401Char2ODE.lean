@@ -26,12 +26,6 @@ open Polynomial
 
 /-! ### Part 1: Unbounded-`ℕ` STEP 0A, STEP 0B, STEP 0C local valuation bounds -/
 
-
-
-
-
-
-
 /-! ### Part 2: Characteristic-2 Hasse derivatives `D^[1], D^[2]` and global ODE theorem -/
 
 section Char2Hasse
@@ -77,19 +71,11 @@ lemma coeff_hasse (k : ℕ) (p : E[X]) (n : ℕ) :
         simp [hch]
     · rfl
 
-
 lemma hasse_one_eq_derivative (p : E[X]) : hasse 1 p = p.derivative := by
   ext n; simp [coeff_hasse, coeff_derivative, Nat.choose_one_right, mul_comm]
 
 lemma hasse_add (k : ℕ) (p q : E[X]) : hasse k (p + q) = hasse k p + hasse k q := by
   ext n; simp [coeff_hasse, mul_add]
-
-
-
-
-
-
-
 
 end Char2Hasse
 
@@ -108,7 +94,6 @@ def nu : Step15Pt → ℕ
 def m0 : Step15Pt → ℕ
   | .k0 => 1 | _ => 0
 
-
 def m1 : Step15Pt → ℕ
   | .k1U => 1 | _ => 0
 
@@ -121,28 +106,7 @@ def k3 : Step15Pt → ℕ
 def isML : Step15Pt → Bool
   | .k2U_mL | .k3U_mL => true | _ => false
 
-
-
-
-
-
-
-
-
-
-
-def t3 (pt : Step15Pt) (d2 mu e1 : ℕ) : ℕ :=
-  if pt.isML = true ∧ d2 = 1 then 1 + e1 else 3 * pt.nu + 2 * mu + e1
-
-
 end Step15Pt
-
-
-
-
-
-
-
 
 /-! ### Part 4: Char-2 Hasse Leibniz rules, 4th-power Wronskian-ODE dichotomy, and `Z_ODE` (`ODE_fail`) -/
 
@@ -258,39 +222,11 @@ lemma char2_hasse_two_sq (p : E[X]) : hasse 2 (p ^ 2) = p.derivative ^ 2 := by
 lemma char2_hasse_two_pow_four (p : E[X]) : hasse 2 (p ^ 4) = 0 := by
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, char2_hasse_two_sq, char2_derivative_sq, zero_pow (by norm_num)]
 
-
-
 lemma char2_add_pow_four (p q : E[X]) : (p + q) ^ 4 = p ^ 4 + q ^ 4 := by
   have h2 : ∀ a b : E[X], (a + b) ^ 2 = a ^ 2 + b ^ 2 := fun a b => by
     calc (a + b) ^ 2 = a ^ 2 + (a * b + a * b) + b ^ 2 := by ring
       _ = a ^ 2 + b ^ 2 := by rw [char2_add_self, add_zero]
   rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, h2, h2, ← pow_mul, ← pow_mul]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private lemma rootMultiplicity_pow_eq (p : E[X]) (hp : p ≠ 0) (n : ℕ) (a : E) :
-    (p ^ n).rootMultiplicity a = n * p.rootMultiplicity a := by
-  induction n with
-  | zero => simp
-  | succ k ih =>
-      rw [pow_succ, rootMultiplicity_mul (mul_ne_zero (pow_ne_zero k hp) hp), ih]
-      ring
-
 
 end Char2HasseExt
 

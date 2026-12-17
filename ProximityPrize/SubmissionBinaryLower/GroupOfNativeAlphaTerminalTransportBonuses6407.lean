@@ -4,9 +4,8 @@ import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrorOrders
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalNormalized6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalPointNative6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalCoreOrders6407
-
--- Source unit AlphaDiscBreakerHasse2Local6430.lean
-section UnitOfAlphaDiscBreakerHasse2Local6430
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -471,7 +470,6 @@ omit [CharP F 2] in
 private lemma ι_ne_zero {p : F[X]} (hp : p ≠ 0) :
     (algebraMap F[X] (FractionRing F[X]) p) ≠ 0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr hp
-
 
 omit [CharP F 2] in
 theorem hasseR_ne_zero_iff (J E P Q : F[X]) (Jn : J ≠ 0) (Pn : P ≠ 0) :
@@ -1454,10 +1452,8 @@ theorem native_hasseR_global_divisor_cap (A : NativeAlphaData s p q R T)
 end NativeSpecializations
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-end UnitOfAlphaDiscBreakerHasse2Local6430
-
--- Source unit NativeAlphaTerminalTransportBonuses6407.lean
-section UnitOfNativeAlphaTerminalTransportBonuses6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -1473,11 +1469,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 
-
-
-
-
-
 private theorem one_card (D : KerD45Data) :
     (@Finset.filter I (fun i : I => D.k i=1) (fun _ => Classical.propDecidable _) Finset.univ).card=D.n1 := by
   unfold KerD45Data.n1
@@ -1491,11 +1482,6 @@ private theorem zero_card (D : KerD45Data) :
   apply congrArg Finset.card
   ext i
   simp only [Finset.mem_filter]
-
-
-
-
-
 
 noncomputable def terminalLossEBonus6410 (D : KerD45Data) (x : L) : ℤ :=
   -13*alphaThreeCredit D x+28*terminalSiteCredit (fun i => D.k i=1) x+
@@ -1511,11 +1497,5 @@ theorem terminalLossEBonus6410_sum (D : KerD45Data) (cap : ∀ i,D.k i≤3) (s :
   simp only [Finset.sum_add_distrib,←Finset.mul_sum]
   rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,one_card,zero_card]
 
-
-
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaTerminalTransportBonuses6407
+end

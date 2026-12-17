@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearJet47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthChartGuard47
-
--- Source unit FourthExpPencil47.lean
-section UnitOfFourthExpPencil47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -98,10 +97,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpPencil47
-
--- Source unit FourthExpTrim47.lean
-section UnitOfFourthExpTrim47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -119,6 +116,7 @@ namespace Exception47
 namespace Site
 variable {f h:BiPoly L} (s:Site f h)
 
+section
 def trim (α:L) : BiPoly L := C s.a*s.Kb + pencil h α * C s.a.derivative
 def cap (α:L) : BiPoly L := C s.a*s.W+s.V*(X-C (C α))*C s.a.derivative
 
@@ -184,33 +182,8 @@ theorem trim_res {α:L} (an:s.a.eval 0≠0) (u:(residue s.W).eval α≠0) :
   rw [s.res_kh] at r
   omega
 
-end Site
-
-end Exception47
-
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpTrim47
-
--- Source unit FourthExpSeparate47.lean
-section UnitOfFourthExpSeparate47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 6300
-local notation (priority := high) "X" => Polynomial.X
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-noncomputable section
-namespace Exception47
-
-namespace Site
-variable {f h:BiPoly L} (s:Site f h)
-
+section
 theorem separated [Infinite L] (B:ℕ) (d:s.d.eval 0≠0) : Goal B f h := by
   obtain ⟨e,o,c⟩:=s.simple B d
   obtain ⟨α,w,u⟩:=s.good (s.sep d).1
@@ -241,16 +214,13 @@ theorem separated [Infinite L] (B:ℕ) (d:s.d.eval 0≠0) : Goal B f h := by
   rw [if_neg (show (4:ℕ)≠3 by decide)]
   omega
 
+end
 end Site
-
 end Exception47
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpSeparate47
-
--- Source unit FourthExpAngular47.lean
-section UnitOfFourthExpAngular47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -352,10 +322,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpAngular47
-
--- Source unit FourthExpFlat47.lean
-section UnitOfFourthExpFlat47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -454,10 +422,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpFlat47
-
--- Source unit FourthExpTangents47.lean
-section UnitOfFourthExpTangents47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -547,10 +513,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpTangents47
-
--- Source unit FourthExpNeighbor47.lean
-section UnitOfFourthExpNeighbor47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -638,10 +602,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpNeighbor47
-
--- Source unit FourthExpPrefix47.lean
-section UnitOfFourthExpPrefix47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -759,10 +721,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpPrefix47
-
--- Source unit FourthExpRecenter47.lean
-section UnitOfFourthExpRecenter47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -839,10 +799,8 @@ end Exception47
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthExpRecenter47
-
--- Source unit FourthException47.lean
-section UnitOfFourthException47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -905,10 +863,8 @@ theorem exception_sharp47 [Infinite L] (B:ℕ) (f h:BiPoly L) (x y:L)
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthException47
-
--- Source unit FourthSphereScalar47.lean
-section UnitOfFourthSphereScalar47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
@@ -925,15 +881,9 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D:KerD45Data}
 
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end UnitOfFourthSphereScalar47
-
--- Source unit FourthCaseData47.lean
-section UnitOfFourthCaseData47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -953,7 +903,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
 
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
@@ -993,14 +942,11 @@ def Pin.restrict (x:Pin f w g P Az) {U:Finset K} (sub:U⊆S) :
 theorem Pin.eq (x:Pin f w g P Az) (z:K) (h:z∈S) : w.P z = P z :=
   (x.msg z h).trans (x.d z h).message
 
-
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthCaseData47
-
--- Source unit FourthLinearImage47.lean
-section UnitOfFourthLinearImage47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1021,7 +967,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
 namespace Family47
@@ -1038,7 +983,6 @@ variable {j} (p : j.Pencil)
 open Twin
 namespace Reduced
 variable {p} (v:p.Reduced)
-
 
 namespace Equiv
 variable {v} {w:f.Rich} (u:v.Equiv w)
@@ -1063,8 +1007,6 @@ theorem cohort (y:K) (hy:y∈u.V) :
   unfold D E
   linear_combination e
 
-
-
 end Equiv
 end Reduced
 end Pencil
@@ -1073,10 +1015,8 @@ end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthLinearImage47
-
--- Source unit FourthPencilData47.lean
-section UnitOfFourthPencilData47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1097,8 +1037,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 900000
 namespace Family47
@@ -1116,14 +1054,12 @@ open Twin
 namespace Reduced
 variable {p} (v:p.Reduced)
 
-
 end Reduced
 end Pencil
 end LinearJet
 end
 
-
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthPencilData47
+end

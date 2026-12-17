@@ -14,9 +14,9 @@ set_option linter.unusedSectionVars false
 
 namespace Curve
 structure Forest (g:Curve L) (B:ℕ) where
-  row : ∀j,Layer g B j
-  hp : g.Prim
-def plant (g:Curve L) (B:ℕ) (hp:g.Prim) : Forest g B :=
+  row: ∀j,Layer g B j
+  hp:g.Prim
+def plant (g:Curve L) (B:ℕ) (hp:g.Prim):Forest g B:=
   ⟨fun j=>(Layer.exists_layer g hp B j).choose,hp⟩
 namespace Forest
 variable {g:Curve L} {m:Measure L} {B:ℕ} (p:Forest g B) (f:Factors g m)
@@ -71,10 +71,10 @@ theorem total_le [Infinite L]:
 def root (p:Forest g B) (m:Measure L) (θ:Ext L) (j:ℕ):ℝ:=
   ∑s∈p.S j,(s.m j:ℝ)*frac j (m.dist s.P θ)
 
-theorem sum_step (j:ℕ) :
+theorem sum_step (j:ℕ):
     p.price f j=(if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+
       ∑i,p.root m (f.θ i) j:=by
-  have loc (s:g.Sect B): (s.m j:ℝ)*(f.H s (j+1)-f.H s j)=
+  have loc (s:g.Sect B):(s.m j:ℝ)*(f.H s (j+1)-f.H s j)=
     (if j=0 then (s.m j:ℝ)*f.V else 0)+∑i,(s.m j:ℝ)*frac j (m.dist s.P (f.θ i)):=by
       simp only [Factors.H,Nat.succ_ne_zero,ite_false,frac,←Finset.mul_sum,Finset.sum_sub_distrib]
       split_ifs <;> ring

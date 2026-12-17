@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthGram47
 import ProximityPrize.SubmissionBinaryLower.FourthCubicPrice49
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
-
--- Source unit FourthSphere47.lean
-section UnitOfFourthSphere47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -64,10 +63,8 @@ theorem cardinal (T:Finset J) (sub:T⊆Q) (size:T.card≤2097152)
 end Sphere47
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthSphere47
-
--- Source unit FourthCoord47.lean
-section UnitOfFourthCoord47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -97,22 +94,15 @@ noncomputable def active : Finset (Coord L) := s.sigma fun k=>(d k).keys
 noncomputable def value (P:L[X]) (k:Coord L) : ℤ :=
   (if earned P k then 100000 else 0)-((d k.1).wt k.2:ℤ)
 
-noncomputable def shared (P Q:L[X]) : Finset (Coord L) :=
-  (active s d).filter fun k=>earned P k ∧ earned Q k
-
 noncomputable def bank := ∑k∈s,(d k).cost
 noncomputable def gain (P:L[X]) := ∑k∈s,(d k).reward (read P k)
 noncomputable def hits (P:L[X]) := ∑k∈s,(d k).count (read P k)
 
-
-
 end Sphere47
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthCoord47
-
--- Source unit FourthCoordGram47.lean
-section UnitOfFourthCoordGram47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -124,19 +114,20 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {L:Type*} [Field L] [CharP L 2]
 
+namespace Cubic49
+noncomputable section
+variable {I J:Type*} (S:Finset I) (Q:Finset J)
+
+end
+end Cubic49
 namespace Sphere47
 
 variable (s:Finset (Option L)) (d:Option L→ Deck L)
 
-
-
 end Sphere47
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthCoordGram47
-
--- Source unit FourthCell47.lean
-section UnitOfFourthCell47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
@@ -153,6 +144,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D:KerD45Data}
 
+section
 noncomputable def flag (p:Prop) := if p then (1:ℕ) else 0
 noncomputable def exceptional (D:KerD45Data) (i:I) := flag (D.k i=2 ∧ a D i=0)
 noncomputable def one (D:KerD45Data) (i:I) := flag (D.k i=1)
@@ -177,42 +169,17 @@ structure Cell (D:KerD45Data) (i:I) (d:Deck L) (c:ℕ) : Prop where
     d.count (taylor (x i) P)+2*hit D P i ≤
       rootMultiplicity (x i) ((h D).eval P)+4*(zero D i+one D i)
 
-
-
-
-
-
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end UnitOfFourthCell47
-
--- Source unit FourthCellSums47.lean
-section UnitOfFourthCellSums47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 5600
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "L" => AlgebraicClosure K
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D:KerD45Data}
-
+end
+section
 noncomputable abbrev err (D:KerD45Data) := ∑i,exceptional D i
 
 structure Area (D:KerD45Data) : Prop where
-  low : D.n0+D.n1≤9300
-  high : D.n3≤5700
+  low : D.n0+D.n1≤13000
+  high : D.n3≤6100
   exc : D.n0+D.n1+D.n3≤15000
   cap : H D≤4510000
   ok : 325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-
-     1214000000*(D.n1:ℤ)+1302626789*(D.n3:ℤ)+7000000*(D.n0+D.n1+D.n3)+8451200000*160≤2560000000000
+     1214000000*(D.n1:ℤ)+1302626789*(D.n3:ℤ)+7000000*(D.n0+D.n1+D.n3)+8451200000*240≤2770000000000
   dense : H D+6*(D.n0+D.n1)≤4717000
 
 theorem flag_sum (p:I→ Prop) [DecidablePred p] : (∑i,flag (p i))=(Finset.univ.filter p).card := by
@@ -285,5 +252,6 @@ theorem cell_gain47 (ct:ChartNative47 D) (d:I→ Deck L) (c:I→ℕ) (u:∀i,Cel
   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,sumsH] at a b
   exact ⟨a,b⟩
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end UnitOfFourthCellSums47
+end

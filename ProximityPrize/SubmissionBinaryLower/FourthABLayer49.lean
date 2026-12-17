@@ -20,25 +20,24 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s : KerD45Syzygy D} {t:K[X]}
+variable {s:KerD45Syzygy D} {t:K[X]}
 
 open B6407Prefix.Sphere47
 private theorem half_cost (t n m v l:ℤ) (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
     (big:2097163+11*v≤7*t+8*(n+m))
-    (small:1000*t+1310*(2*n+m)≤301115000+1195*v) (h:2*l≤ n) :
+    (small:1000*t+1310*(2*n+m)≤301747000+1195*v) (h:2*l≤ n):
     325223020740072-1085524375*t-3104700318*n-1214000000*m+
-      1302626789*v+7000000*(n+m+v)+8451200000*(l+160)≤4270000000000 := by
+      1302626789*v+7000000*(n+m+v)+8451200000*(l+240)≤4270000000000+892780000*(2*l):=by
   linarith
 
-theorem half (unpaid:AbInput47 s) (l:ℕ) (hl:2*l≤ D.n0) : LayerBudget47 D 7 (l+160) := by
+theorem half (unpaid:AbInput47 s) (l:ℕ) (hl:2*l≤ D.n0):LayerBudget47 D 7 (l+240) (2*l):=by
   obtain ⟨_,_,_,high,short,_,_⟩:=unpaid
   have lo:=D.hWF_lo
   unfold cost at high short
@@ -51,22 +50,21 @@ theorem half (unpaid:AbInput47 s) (l:ℕ) (hl:2*l≤ D.n0) : LayerBudget47 D 7 (
 
 private theorem third_cost (t n m v l:ℤ) (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
     (big:2097163+11*v≤7*t+8*(n+m))
-    (small:1000*t+1310*(2*n+m)≤301115000+1195*v) (h:3*l≤ n) :
+    (small:1000*t+1310*(2*n+m)≤301747000+1195*v) (h:3*l≤ n):
     325223020740072-1085524375*t-3104700318*n-1214000000*m+
-      1302626789*v+7000000*(n+m+v)+8451200000*(l+160)≤2700000000000 := by
+      1302626789*v+7000000*(n+m+v)+8451200000*(l+240)≤2770000000000+892780000*(3*l):=by
   linarith
 
-theorem third (unpaid:AbInput47 s) (l:ℕ) (hl:3*l≤ D.n0) : LayerBudget47 D 12 (l+160) := by
+theorem third (unpaid:AbInput47 s) (l:ℕ) (hl:3*l≤ D.n0):LayerBudget47 D 12 (l+240) (3*l):=by
   obtain ⟨_,_,_,high,short,_,_⟩:=unpaid
   have lo:=D.hWF_lo
   unfold cost at high short
   norm_num [wY] at high short lo
   unfold LayerBudget47
-  rw [show LayerCap47 12=270 by decide]
+  rw [show LayerCap47 12=277 by decide]
   push_cast
   exact third_cost _ _ _ _ _ (by lia) (by lia) (by lia)
     (by lia) (by lia) (by lia)
-
 
 end
 end AbForce48

@@ -261,5 +261,4 @@ theorem flat_leading6430 {D : KerD45Data} (S : KerD45Syzygy D)
       exact loc ⟨i,eq.symm⟩
     exact off me lc (Or.inl ⟨rfl,lc⟩)
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

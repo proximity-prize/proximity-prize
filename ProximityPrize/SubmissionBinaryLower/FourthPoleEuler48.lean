@@ -79,6 +79,5 @@ theorem euler (H F V:BiPoly K) (R:K[X]) (n:ℕ)
     exact go _ le_rfl
 end Mandatory
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

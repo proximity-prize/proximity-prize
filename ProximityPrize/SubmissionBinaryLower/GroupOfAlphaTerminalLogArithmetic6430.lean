@@ -3,40 +3,26 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
-
--- Source unit GEnvelope45.lean
-section UnitOfGEnvelope45
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 abbrev Grows45 := Grows48
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfGEnvelope45
-
--- Source unit PEnvelope45.lean
-section UnitOfPEnvelope45
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option autoImplicit false
 
+section
 inductive Prows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
   | p16m1 (b0 : 4*zDen+32 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
       (row : 30761090304+16464*zDen+23028*degY+118064*nThree+129428*nOne ≤ 24118*degK+50696*degU+14928*degR+258984*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
   | p16m0 (b0 : 4*zDen+32 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
       (row : 30761090304+28112*zDen+23028*degY+118064*nThree+129428*nOne ≤ 21206*degK+56520*degU+20752*degR+258984*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p0m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 267973829248+229140*zDen+199853*degY+1062588*nThree+1164852*nOne ≤ 202680*degK+484236*degU+168516*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-  | p0m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 267973829248+114324*zDen+199853*degY+1062588*nThree+1164852*nOne ≤ 231384*degK+426828*degU+111108*degR+2330088*nLow) : Prows45 degR zDen degK degU degY nLow nOne nThree
-
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfPEnvelope45
-
--- Source unit EEnvelope45.lean
-section UnitOfEEnvelope45
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-
-set_option autoImplicit false
-
+end
+section
 inductive Erows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
   | aux16m0 (b0 : 4*zDen+32 ≤ degY)
       (row : 30813519104+3696*zDen+23719*degY+118064*nThree+129428*nOne ≤ 24760*degK+49520*degU+11572*degR+259096*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
@@ -52,12 +38,8 @@ inductive Erows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
       (row : 30131888256+6528*zDen+29487*degY+117936*nThree+129300*nOne ≤ 18058*degK+62940*degU+42800*degR+258984*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | znew (b0 : 4*zDen+32 ≤ degY)
       (row : 29932758592+33792*zDen+25176*degY+118064*nThree+129424*nOne ≤ 21600*degK+55608*degU+10496*degR+258860*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e0m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 8929994381184+10804740*zDen+5300067*degY+35419800*nThree+38828148*nOne ≤ 6818784*degK+16006044*degU+10839960*degR+77660160*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e0m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 8929994381184+4821252*zDen+5300067*degY+35419800*nThree+38828148*nOne ≤ 8314656*degK+13014300*degU+7848216*degR+77660160*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e16m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104)
-      (row0 : 89396828544+8916*zDen+71817*degY+354192*nThree+388284*nOne ≤ 74148*degK+148296*degU+35016*degR+776760*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
+      (row0 : 2683547549568+272184*zDen+2154843*degY+10625940*nThree+11648520*nOne ≤ 2223096*degK+4446192*degU+1050828*degR+23297424*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e32m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
       (row0 : 895176346112+1360932*zDen+635398*degY+3541980*nThree+3882840*nOne ≤ 690486*degK+1583424*degU+624720*degR+7766064*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e32m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15104) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
@@ -66,32 +48,11 @@ inductive Erows45 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
       (row0 : 862843904384+1178520*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 679686*degK+1607032*degU+761832*degR+6068224*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
   | e33m1 (b0 : 4*zDen+64 ≤ degY) (b1 : 15104 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
       (row0 : 862843904384+628376*zDen+2760824*degY+3541980*nThree+2182980*nOne ≤ 817222*degK+1331960*degU+486760*degR+6068224*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e34m0 (b0 : 4*zDen+128 ≤ degY) (b1 : degY ≤ 8320) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 4465761610496+5482560*zDen+2723964*degY+17709900*nThree+19414200*nOne ≤ 3490560*degK+7840100*degU+4782560*degR+38829600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e34m1 (b0 : 4*zDen+128 ≤ degY) (b1 : degY ≤ 8320) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 4465761610496+3354560*zDen+2723964*degY+17709900*nThree+19414200*nOne ≤ 4022560*degK+6776100*degU+3718560*degR+38829600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e35m0 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 291852886272+374468*zDen+924862*degY+1180660*nThree+929076*nOne ≤ 230658*degK+526928*degU+306472*degR+2223600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e35m1 (b0 : 4*zDen+128 ≤ degY) (b1 : 65536+zDen ≤ 8*degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 291852886272+233796*zDen+924862*degY+1180660*nThree+929076*nOne ≤ 265826*degK+456592*degU+236136*degR+2223600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e37m0 (b0 : 4*zDen+256 ≤ degY) (b1 : 4608 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 14720259817984+20314976*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 11669356*degK+26062892*degU+11950984*degR+129429600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e37m1 (b0 : 4*zDen+256 ≤ degY) (b1 : 4608 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 14720259817984+11010912*zDen+45959452*degY+59033000*nThree+64714000*nOne ≤ 13995372*degK+21410860*degU+7298952*degR+129429600*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e43m0 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 886173137920+1264236*zDen+2758656*degY+3541980*nThree+3882840*nOne ≤ 692254*degK+1579624*degU+660052*degR+7765808*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e43m1 (b0 : 4*zDen+512 ≤ degY) (b1 : 3072 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 886173137920+681388*zDen+2758656*degY+3541980*nThree+3882840*nOne ≤ 837966*degK+1288200*degU+368628*degR+7765808*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e45m0 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-      (row0 : 29606171745280+42034924*zDen+91908539*degY+118066000*nThree+110024628*nOne ≤ 23191532*degK+52419340*degU+22344660*degR+239455032*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
-  | e45m1 (b0 : 4*zDen+1024 ≤ degY) (b1 : degY=2048) (b2 : zDen=0) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-      (row0 : 29606171745280+22695660*zDen+91908539*degY+118066000*nThree+110024628*nOne ≤ 28026348*degK+42749708*degU+12675028*degR+239455032*nLow) : Erows45 degR zDen degK degU degY nLow nOne nThree
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfEEnvelope45
-
--- Source unit AlphaJoined45.lean
-section UnitOfAlphaJoined45
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 def WallRows45 (_count : ℕ) (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop :=
@@ -104,10 +65,8 @@ def WallRows_x45 (count : ℕ) (x : ℕ → ℚ) : Prop :=
     (x 4 + x 5) (x 5) (x 6)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaJoined45
-
--- Source unit BetaKernelTerminalSmallRows.lean
-section UnitOfBetaKernelTerminalSmallRows
+end
+section
 set_option Elab.async false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6200
@@ -131,17 +90,9 @@ def Predicate15 (x : ℕ → ℚ) : Prop := ((((2 : ℚ) * (x 17)) + (x 15) + (1
 def Predicate16 (x : ℕ → ℚ) : Prop := ((x 11) = (((2 : ℚ) * (x 15)) + ((2 : ℚ) * (x 16)) + (x 17) + (-(x 18)) + ((2 : ℚ) * (x 14))))
 def Predicate17 (x : ℕ → ℚ) : Prop := (((x 8) + ((x 15) - ((2 : ℚ) * (x 19))) + ((4 : ℚ) * (((x 10) + (x 14)) - ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ))))) + (2097176 : ℚ)) ≤ ((9 : ℚ) * (x 1)))
 def Predicate18 (x : ℕ → ℚ) : Prop := (((24 : ℚ) * (((1048576 : ℚ) + (x 13)) - (x 11) - (x 10))) ≤ (((20 : ℚ) * ((x 17) + (x 19))) + ((3 : ℚ) * ((x 15) - ((2 : ℚ) * (x 19)))) + ((16 : ℚ) * (((x 10) + (x 14)) - ((524288 : ℚ) + (((x 18) - (x 19)) / (2 : ℚ))))) + ((184 : ℚ) * (x 4)) + ((144 : ℚ) * (x 5)) + ((-24 : ℚ) * (x 7)) + ((-208 : ℚ) * (x 6))))
-def Predicate19 (x : ℕ → ℚ) : Prop := ((((((206115319 : ℚ) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 def Predicate20 (x : ℕ → ℚ) : Prop := (((x 17) + (x 14)) ≤ ((x 16) + ((x 1) / (2 : ℚ)) + (-2 : ℚ)))
-def Predicate21 (x : ℕ → ℚ) : Prop := (((4 : ℚ) * (x 14)) ≤ ((x 1) - (x 8) - (4 : ℚ)))
-def Predicate22 (x : ℕ → ℚ) : Prop := (((4 : ℚ) * (x 14)) ≤ (((4 : ℚ) * (x 12)) - (4 : ℚ)))
-def Predicate23 (x : ℕ → ℚ) : Prop := (((4 : ℚ) * (x 14)) ≤ ((x 9) + (-(x 8)) + ((2 : ℚ) * (x 12)) + (-2 : ℚ)))
 def Predicate24 (x : ℕ → ℚ) : Prop := (((x 17) + (x 14)) ≤ ((x 16) + ((((x 9) + (x 1)) - (x 13)) / (2 : ℚ)) + (-((x 12) / (4 : ℚ))) + (-((7 : ℚ) / (4 : ℚ)))))
-def Predicate25 (x : ℕ → ℚ) : Prop := (((((((211358194 : ℚ) + ((-(1 : ℚ)) * (x 2))) + ((-(160 : ℚ)) * (x 4))) + ((-(160 : ℚ)) * (x 5))) + ((1940 : ℚ) * (x 6))) + ((-(160 : ℚ)) * (x 7))) < (0 : ℚ))
 def Predicate26 (x : ℕ → ℚ) : Prop := (((((((-(21541067527994279299652 : ℚ)) + ((3897828614895838 : ℚ) * (x 2))) + ((10733513081111996 : ℚ) * (x 4))) + ((5365823801004356 : ℚ) * (x 5))) + ((-(3415371313416986 : ℚ)) * (x 6))) + ((4708424560 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate27 (x : ℕ → ℚ) : Prop := (((((((-(21541035924691239555738 : ℚ)) + ((3897828177470696 : ℚ) * (x 2))) + ((10733516270788754 : ℚ) * (x 4))) + ((5365827593057234 : ℚ) * (x 5))) + ((-(3415195363687052 : ℚ)) * (x 6))) + ((9102643680 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate28 (x : ℕ → ℚ) : Prop := (((((((-(43082135032053990529270 : ℚ)) + ((7795657225460734 : ℚ) * (x 2))) + ((21467026150297830 : ℚ) * (x 4))) + ((10731647596046670 : ℚ) * (x 5))) + ((-(6830742623039108 : ℚ)) * (x 6))) + ((9416849120 : ℚ) * (x 7))) ≤ (0 : ℚ))
-def Predicate29 (x : ℕ → ℚ) : Prop := (((((((-(43082071825447911041442 : ℚ)) + ((7795656350610450 : ℚ) * (x 2))) + ((21467032529651346 : ℚ) * (x 4))) + ((10731655180152426 : ℚ) * (x 5))) + ((-(6830390723579240 : ℚ)) * (x 6))) + ((18205287360 : ℚ) * (x 7))) ≤ (0 : ℚ))
 def Predicate30 (x : ℕ → ℚ) : Prop := (((25165824 : ℚ) + ((-(134 : ℚ)) * (x 4)) + ((-(96 : ℚ)) * (x 5)) + ((126 : ℚ) * (x 6)) + ((-(24 : ℚ)) * (x 10)) + ((-(24 : ℚ)) * (x 11)) + ((24 : ℚ) * (x 13)) + ((-(9 : ℚ)) * (x 15)) + ((-(19 : ℚ)) * (x 17)) + ((-(1 : ℚ)) * (x 19))) ≤ (0 : ℚ))
 def Predicate31 (x : ℕ → ℚ) : Prop := ((x 16) ≥ (0 : ℚ))
 structure NativeRows (x : ℕ → ℚ) : Prop where
@@ -166,7 +117,6 @@ structure NativeRows (x : ℕ → ℚ) : Prop where
   row18 : Predicate18 x
   row30 : Predicate30 x
   row31 : Predicate31 x
-def PriceFailure (x : ℕ → ℚ) : Prop := Predicate19 x ∨ Predicate25 x ∨ Predicate26 x ∨ Predicate27 x ∨ Predicate28 x ∨ Predicate29 x
 def FirstPlaneUpper (x : ℕ → ℚ) : Prop := Predicate20 x ∨ Predicate24 x
 
 def Predicate32 (x : ℕ→ℚ) := x 11≤ x 13+x 1-4
@@ -178,10 +128,8 @@ def Predicate35 (x : ℕ→ℚ) : Prop := x 11≤2*x 8+4*x 14
 def PolarUpper (x : ℕ→ℚ) : Prop := Predicate34 x ∨ Predicate35 x
 
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.terminalSmall
-end UnitOfBetaKernelTerminalSmallRows
-
--- Source unit AlphaTerminalLogCuts6430.lean
-section UnitOfAlphaTerminalLogCuts6430
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
 open BetaKernel.Table B6430Wall1R
@@ -199,7 +147,7 @@ def evenObjective47 (x : ℕ → ℚ) (z : ℚ) : ℚ :=
   (1000000*x 1 + 2411625*x 4 + 1205709*x 5 - 1110330*x 6 - 75537*z)/1000000
 
 def terminalPrices (x : ℕ → ℚ) (z : ℚ) : Prop :=
-  286057 ≤ directObjective x z ∨ 282679 ≤ leadingObjective x z ∨ 278476 ≤ evenObjective47 x z
+  286762 ≤ directObjective x z ∨ 283331 ≤ leadingObjective x z ∨ 279071 ≤ evenObjective47 x z
 
 def qDegree (x : ℕ → ℚ) : ℚ := 524288+(x 18-x 19)/2
 def uDegree (x : ℕ → ℚ) : ℚ := x 17+x 15-x 19
@@ -210,8 +158,8 @@ def sRow (x : ℕ → ℚ) : Prop :=
 
 def logRow (x : ℕ → ℚ) : Prop :=
   126*qDegree x-46*x 14-40*x 10-137*uDegree x+57*yDegree x-576*x 4-288*x 5+256*x 6 ≤ 0 ∨
-  88*qDegree x-44*x 14-46*x 10-56*uDegree x+14*yDegree x-292*x 4-140*x 5+140*x 6-
-    8*(qDegree x-524288) ≤ 0 ∨
+  148*qDegree x-72*x 14-78*x 10-92*uDegree x+21*yDegree x-492*x 4-240*x 5+232*x 6-
+    12*(qDegree x-524288) ≤ 0 ∨
   59*qDegree x-10*x 14-25*x 10-50*uDegree x+22*yDegree x-125*x 4-125*x 5+120*x 6 ≤ 0
 
 def smallRow (x : ℕ → ℚ) : Prop :=
@@ -224,7 +172,6 @@ def wall1RowI (x : ℕ → ℚ) : Prop :=
 
 def wall1Correction (x : ℕ → ℚ) : Prop :=
   qDegree x + 2*yDegree x ≤ x 10/2 + uDegree x + x 14 + 2*x 6 + 2*(x 4 + x 5)
-
 
 def wall1RowIII (x : ℕ → ℚ) : Prop :=
   80*524288-80*x 14+60*(qDegree x-524288)-40*x 10-60*uDegree x+
@@ -294,15 +241,14 @@ theorem cut_disjunction {x : ℕ → ℚ} (row : DegreeRows x) :
       · unfold terminalSmall.Predicate24 at f
         linarith only [p10, f]
 
-
 theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301747000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 303021000+1142*x 6)
     (log : logRow x) :
     terminalPrices x z := by
   unfold terminalPrices
-  by_cases direct : 286057 ≤ directObjective x z
+  by_cases direct : 286762 ≤ directObjective x z
   · exact Or.inl direct
   right
   left
@@ -332,10 +278,8 @@ theorem derivative_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     rcases log with log|log|log <;> linarith only [direct,log,s,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,hz,short39,tight42,c,p,bb]
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaTerminalLogCuts6430
-
--- Source unit AlphaTerminalLogArithmetic6430.lean
-section UnitOfAlphaTerminalLogArithmetic6430
+end
+section
 -- site data common to all G. i = lowAllowance, b = orderOneCredit.
 namespace AstraLog6430
 set_option maxHeartbeats 5100000
@@ -358,7 +302,7 @@ A separable ratio has charge at least −1. At all greater depths the order
 K−r+w, after subtracting the even second denominator, is even. -/
 def gain (j l : ℕ) (i b v K r e w G L : ℤ) : ℤ :=
   if l=0 then 80*K+137*r-46*w-57*e-80*G+80*L-256*v+576*i-288*b
-  else if j=3 then 23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16)
+  else if j=3 then 39*K+23*r-6*e-18*w-19*G+19*L-58*v+123*i-63*b+3*(G-G%16)
   else 50*K+50*r-22*e-10*w-49*G+50*L-120*v+125*i
 variable {i b v K r e w G L a : ℤ} {j l : ℕ}
 
@@ -406,9 +350,26 @@ theorem far (s : Site i b v K r e w) (g8 : 8 ≤ G)
     omega
   · rename_i hl
     split
-    · have c : 0 ≤ G-G%16 := by omega
+    · rename_i hj
+      have ls : -2 ≤ L ∨ 32 ≤ G ∧ -G ≤ 8*L := by
+        by_cases h1 : l=1
+        · exact Or.inl (depth.1 h1).1
+        have := depth.2 (by omega)
+        exact Or.inr ⟨by omega,this.2.2 (by omega)⟩
       have er2 : e≤ r-G := by omega
-      linarith only [c,er2,far,log,so,k,bi,ii,vn,g8]
+      have gg : G%16≤8 := by omega
+      by_contra! neg
+      have core : 14*G+34*(r-G)+6*(K+i)+18*(2*K-w-4*v+3*i-b)+28*v+42*i+38*L<48 :=
+        by linarith only [neg,gg,er2,bi,so]
+      have fix : G=8 ∧ r=8 ∧ e=0 ∧ i=0 ∧ b=0 ∧ v=0 ∧ L<0 ∧ w=2*K ∧ K≤1 := by
+        clear * - core ls far k so ii vn g8 gdiv en er2 bi bn
+        omega
+      have h1 : l=1 := by
+        by_contra hn
+        have := (depth.2 (by omega)).1
+        omega
+      have ht := (depth.1 h1).2 fix.2.2.2.2.2.2.1
+      omega
     · rename_i hj
       have div := j16 hj
       have big : 16 ≤ G := by omega
@@ -437,9 +398,9 @@ theorem near (s : Site i b v K r e w) (three : v=1 → 2 ≤ r)
       have h6 : 3≤ K := by omega
       omega
     · by_cases rr:r≤1
-      · clear * - rn ii iu bi bn vn iv en eu er so unit log c rr
+      · clear * - rn ii iu bi bn vn iv en eu er so unit log c rr hv
         interval_cases r <;> interval_cases i <;> interval_cases b <;> interval_cases e <;> omega
-      have hmain : 0≤10*r-12*e+31*v+84*i-80*b := by omega
+      have hmain : 0≤5*r-6*e+18*v+47*i-44*b := by omega
       linarith only [hmain,log,unit,so,c]
   · rename_i hj
     have big : 16 ≤ G := by omega
@@ -457,30 +418,30 @@ private theorem active48
     (wl:2*G≤ w+r) (wu:w≤2*r+i-4*v)
     (pay:5*w≤4*G+4*r-2*e+5*i+2)
     (ls:-2≤ L) (mod:L<0 → (K-r+w)%4=2) :
-    0≤23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16) := by
-  have core : 27*r-8*e+22*v+77*i-53*b-16*G+22*L-4*(G%16) ≤
-      2*(23*K+14*r-4*e-11*w-11*G+11*L-35*v+73*i-38*b+2*(G-G%16)) := by
+    0≤39*K+23*r-6*e-18*w-19*G+19*L-58*v+123*i-63*b+3*(G-G%16) := by
+  have core : 43*r-12*e+40*v+129*i-87*b-26*G+38*L-6*(G%16) ≤
+      2*(39*K+23*r-6*e-18*w-19*G+19*L-58*v+123*i-63*b+3*(G-G%16)) := by
     linarith only [so,wl]
   have gg : G%16≤8 := by omega
   by_contra! neg
-  have restrict : 27*r+24*i+22*v < 8*e+16*G-22*L+4*(G%16) := by
+  have restrict : 43*r+42*i+40*v < 12*e+26*G-38*L+6*(G%16) := by
     linarith only [neg,core,bi]
   have rg:2*G-i+4*v≤3*r:=by linarith only [wl,wu]
-  have live : G=8 ∧ (r=5 ∨ r=6 ∨ r=7) ∨ G=16 ∧ r=11 ∨ G=24 ∧ (r=16 ∨ r=17) := by
-    clear * - rg restrict ls gg ii vn eu gdiv g8 iv
-    have lt : G<48 := by linarith
-    have cs : G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40 := by omega
-    rcases cs with rfl|rfl|rfl|rfl|rfl <;> norm_num at * <;> omega
+  have live : G=8 ∧ (r=5 ∨ r=6 ∨ r=7) ∨ G=16 ∧ r=11 ∨ G=24 ∧ (r=16 ∨ r=17) ∨ G=40 ∧ r=27 := by
+    clear * - rg restrict ls gg ii vn eu gdiv g8 iv er en
+    have lt : G<52 := by linarith
+    have cs : G=8 ∨ G=16 ∨ G=24 ∨ G=32 ∨ G=40 ∨ G=48 := by omega
+    rcases cs with rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num at * <;> omega
   have vu : v=0 ∨ v=1 := by omega
   clear * - live ii bi bn vn iv en eu er so wl wu pay ls mod neg vu
   have ib : i=0 ∧ b=0 ∨ i=1 ∧ b=0 ∨ i=1 ∧ b=1 := by omega
   clear ii bi bn iv
-  rcases live with ⟨rfl,rfl|rfl|rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl|rfl⟩ <;>
+  rcases live with ⟨rfl,rfl|rfl|rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl|rfl⟩|⟨rfl,rfl⟩ <;>
     rcases ib with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
     norm_num at * <;> by_cases lp:L<0
   all_goals first | omega | have hm := mod lp; first | omega | have wlo : 9 ≤ w := by omega
   all_goals
-    have whi : w ≤ 35 := by omega
+    have whi : w ≤ 56 := by omega
     interval_cases w <;> omega
 
 theorem mainCase (s : Site i b v K r e w) (g8 : 8 ≤ G)
@@ -666,7 +627,6 @@ theorem near_log_bound {h t C G a w r i d1 L : ℤ}
       have ee : h*(2*k)=G := by rw [ke]; ring
       linarith only [hh, log, ee, hc, cn]
 
-
 theorem scale_dvd (j l : ℕ) (hl : l+3 ≤ j ∨ (j=3 ∧ l=1)) :
     4*(2:ℤ)^l ∣ (2:ℤ)^j := by
   have h : l+2 ≤ j := by omega
@@ -727,10 +687,8 @@ theorem away_log_bound {h z u y d : ℤ} (hp : 0 < h) (zd : 2*h ∣ z)
       omega
 
 end AstraLog6430
-end UnitOfAlphaTerminalLogArithmetic6430
-
--- Source unit AlphaFinalCut40.lean
-section UnitOfAlphaFinalCut40
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
 open BetaKernel.Table B6430Wall1R
@@ -740,7 +698,7 @@ set_option maxRecDepth 8000
 
 def wall1RowII48 (x : ℕ → ℚ) : Prop :=
   104*524288 - 8*x 14 + 44*(qDegree x-524288) ≤
-    32*x 10 + 116*uDegree x - 57*yDegree x + 212*(x 4+x 5) - 204*x 6
+    32*x 10 + 116*uDegree x - 57*yDegree x + 212*(x 4+x 5) - 208*x 6
 
 def smallRow47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
   32*(1048576+x 13-x 11)+12*x 17+16*x 15+20*z ≤
@@ -749,8 +707,8 @@ def smallRow47 (x : ℕ → ℚ) (z : ℚ) : Prop :=
 /-- The small and Hasse-flat certificates use the same geometric projection. -/
 theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
     (hz : z ≤ x 8)
-    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6)
-    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6)
+    (short39 : 1000*x 1+1310*(2*x 4+x 5) ≤ 301747000+1195*x 6)
+    (tight42 : 1000*x 1+1317*(x 4+x 5) ≤ 303021000+1142*x 6)
     (cases : (smallRow x ∧ smallRow47 x z) ∨ wall1RowII48 x) :
     terminalPrices x z := by
   have disj := cut_disjunction row
@@ -773,21 +731,25 @@ theorem complementary_cut {x : ℕ → ℚ} {z : ℚ} (row : DegreeRows x)
   have hzt : z ≤ x 1 := hz.trans p9
   unfold terminalPrices directObjective leadingObjective evenObjective47
   rcases cases with sm|rii
-  · left
+  · by_contra fail
+    push Not at fail
+    obtain ⟨objD,objL,objE⟩:=fail
     obtain ⟨sm, sm47⟩ := sm
     unfold smallRow at sm
     unfold smallRow47 at sm47
     rcases disj with cc | ⟨c, p, bb⟩
-    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,sm,sm47,hz,hzt,short39,tight42]
+    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,sm,sm47,hz,hzt,short39,tight42,objD,objL,objE]
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
-      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,sm,sm47,hz,hzt,short39,tight42]
-  · left
+      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,sm,sm47,hz,hzt,short39,tight42,objD,objL,objE]
+  · by_contra fail
+    push Not at fail
+    obtain ⟨objD,objL,objE⟩:=fail
     unfold wall1RowII48 qDegree uDegree yDegree at rii
     rcases disj with cc | ⟨c, p, bb⟩
-    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,rii,hz,hzt,short39,tight42]
+    · linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,cc,rii,hz,hzt,short39,tight42,objD,objL,objE]
     · unfold terminalSmall.Predicate33 at c
       unfold terminalSmall.Predicate35 at p
-      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,rii,hz,hzt,short39,tight42]
+      linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,rii,hz,hzt,short39,tight42,objD,objL,objE]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfAlphaFinalCut40
+end

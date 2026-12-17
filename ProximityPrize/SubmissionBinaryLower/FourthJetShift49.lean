@@ -15,19 +15,19 @@ set_option linter.unusedSectionVars false
 
 open Exception47
 variable [Infinite L]
-structure Shift (p q:BiPoly L) (x y:L) : Prop where
+structure Shift (p q:BiPoly L) (x y:L):Prop where
   pc:p.natDegree≤5
   qc:q.natDegree=4
   rn:resultant p q 5 4≠0
-  prim:residue (shiftBi x 0 p)≠0 ∨ residue (shiftBi x 0 q)≠0
+  prim:residue (shiftBi x 0 p)≠0∨residue (shiftBi x 0 q)≠0
   he:∀j,j%2=1→(shiftBi x y q).coeff j=0
   fe:∀j,(shiftBi x y p).coeff (2*j+1)=((shiftBi x y q).coeff (2*j)).derivative
 
 namespace Shift
 variable {p q:BiPoly L} {x y:L} (s:Shift p q x y)
 include s in
-theorem choose :
-    ∃g:Curve L,g.f=shiftBi x y p ∧ g.h=shiftBi x y q ∧ g.a≠0 ∧ g.Prim ∧
+theorem choose:
+    ∃g:Curve L,g.f=shiftBi x y p∧g.h=shiftBi x y q∧g.a≠0∧g.Prim ∧
       resultant g.f g.h 5 4≠0 ∧
       (resultant g.f g.h 5 4).rootMultiplicity 0=(resultant p q 5 4).rootMultiplicity x:=by
   obtain ⟨g,gf,gh,an⟩:=Curve.from_pair _ _ ((shift_degree p x y).le.trans s.pc)
@@ -46,7 +46,7 @@ theorem choose :
 theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
     {B:ℕ} (P:L[X]) (h:q.eval P≠0) (e:p.eval P=q.eval P*P.derivative)
     (b:(q.eval P).rootMultiplicity x≤ B):
-    ∃t:g.Sect B,t.P=taylor x P-C y ∧ t.r=(q.eval P).rootMultiplicity x:=by
+    ∃t:g.Sect B,t.P=taylor x P-C y∧t.r=(q.eval P).rootMultiplicity x:=by
   let R:=taylor x P-C y
   have eq:g.h.eval R=taylor x (q.eval P):=by rw [gh];exact shifted_eval _ _ _ _
   have un:g.h.eval R≠0:=by
@@ -60,7 +60,7 @@ theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
   exact ⟨⟨R,un,sol,r.le.trans b⟩,rfl,r⟩
 
 include s in
-theorem base (B:ℕ) :
+theorem base (B:ℕ):
     ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
       ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
         (q.eval P).rootMultiplicity x≤ B→
@@ -94,7 +94,7 @@ theorem make (n B:ℕ) (nn:n≤5)
   refine ⟨a,by rw [Rate,c,←h];exact v,fun i l=>⟨k (j i l).1,w.trans (j i l).2⟩,?_⟩
   intro P qn e b
   obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
-  have y0:t.P.eval 0=0 ↔ P.eval x=y := by
+  have y0:t.P.eval 0=0↔P.eval x=y:=by
     simp [r,taylor_apply,eval_comp,sub_eq_zero]
   have z:=f t
   rw [if_congr y0 rfl rfl,if_congr y0 rfl rfl] at z

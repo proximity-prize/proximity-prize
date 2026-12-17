@@ -17,21 +17,20 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
 
-theorem mf_cap48 (D:KerD45Data) (i:Fin 3) : (Mi D i).natDegree+2*i.val*wY≤ D.W_F := by
+theorem mf_cap48 (D:KerD45Data) (i:Fin 3):(Mi D i).natDegree+2*i.val*wY≤ D.W_F:=by
    rw [Mi,natDegree_comp_X_sq]
    have b:=D.two_mul_natDegree_Pj_le i
    have w:=D.hWF_lo
@@ -39,19 +38,19 @@ theorem mf_cap48 (D:KerD45Data) (i:Fin 3) : (Mi D i).natDegree+2*i.val*wY≤ D.W
    simp only [wY] at *
    lia
 
-theorem form48 {z:K} (hz:z∈S) (P Q:K[X]) :
-    j.h z*Q*P*p.form z P Q=Q*P*(f.a z*P^4+(f.H*f.b z)*P^2*Q^2+f.c z*Q^4) := by
+theorem form48 {z:K} (hz:z∈S) (P Q:K[X]):
+    j.h z*Q*P*p.form z P Q=Q*P*(f.a z*P^4+(f.H*f.b z)*P^2*Q^2+f.c z*Q^4):=by
   rw [j.ea _ hz,p.br _ hz,j.ec _ hz]
   unfold LinearJet.Pencil.form LinearJet.Pz
   ring
 
 theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
-    {z y:K} (h0:z=u.z ∨ z∈u.V) (hy:y∈u.V) (zy:z≠y)
+    {z y:K} (h0:z=u.z∨z∈u.V) (hy:y∈u.V) (zy:z≠y)
     (hz:p.Good z) (rr:(p.r z).natDegree=(p.r y).natDegree)
     (hv:v.V≠0) (hh:(j.h z).natDegree≤(j.h y).natDegree)
-    (h: safe v g z) {e:ℕ} (de:excess v z=e) (he:0< e) :
+    (h:safe v g z) {e:ℕ} (de:excess v z=e) (he:0< e):
     ((p.r y*v.t)^2*w.M1 z+(v.u z y)^2*w.M2 z).natDegree+2*wY+e≤
-      g.WF+2*((p.r z).natDegree+v.t.natDegree) := by
+      g.WF+2*((p.r z).natDegree+v.t.natDegree):=by
   have cap₀(x:K)(hx:x∈S):(w.M0 x).natDegree≤ g.WF:=by
     have d:=mf_cap48 (pin.d x hx).D 0
     rw [pin.m0 x hx]
@@ -73,7 +72,6 @@ theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   rw [(pin.d z hz.mem).weight] at wf
   refine contact48 pn qn pd qd (cap₀ z hz.mem) (A:=f.a z) (B:=f.H*f.b z) (C:=f.c z) ?_ ?_ ?_ cm
   all_goals simp only [wY] at *;lia
-
 
 end Roof47
 end LinearJet.Pencil.Reduced

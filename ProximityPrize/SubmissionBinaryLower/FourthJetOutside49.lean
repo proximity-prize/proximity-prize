@@ -22,10 +22,10 @@ attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
-theorem scaled_parity49 {v:L} {u:K[X]} (e:u.derivative=0) (D:KerD45Data) (c:L) :
-    Parity47 (shiftBi v c (F47 D u)) (shiftBi v c (H47 D u)) := by
-  have pow (n:ℕ) : derivative (u^n)=0:=by simp [derivative_pow,e]
-  have vx:dXBi (F47 D u)=0 ∧ (H47 D u).derivative=0 ∧ (F47 D u).derivative=dXBi (H47 D u):=by
+theorem scaled_parity49 {v:L} {u:K[X]} (e:u.derivative=0) (D:KerD45Data) (c:L):
+    Parity47 (shiftBi v c (F47 D u)) (shiftBi v c (H47 D u)):=by
+  have pow (n:ℕ):derivative (u^n)=0:=by simp [derivative_pow,e]
+  have vx:dXBi (F47 D u)=0∧(H47 D u).derivative=0∧(F47 D u).derivative=dXBi (H47 D u):=by
     apply three_equations47
     · intro j
       rw [F47,large47,coeff_map,scale_coeff47 _ D.f0_natDegree_le,coe_mapRingHom,
@@ -43,18 +43,16 @@ theorem scaled_parity49 {v:L} {u:K[X]} (e:u.derivative=0) (D:KerD45Data) (c:L) :
   · rw [(Tangent47.shiftD _ _ _).2,vx.2.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,(Tangent47.shiftD _ _ _).1,vx.2.2]
 
-
-
 open Jet49
 theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4)
-    (prim:residue (shiftBi x 0 f) ≠ 0 ∨ residue (shiftBi x 0 h) ≠ 0)
-    (rn:resultant f h 5 4≠0) (p:Parity47 (shiftBi x 0 f) (shiftBi x 0 h)) :
+    (prim:residue (shiftBi x 0 f)≠0∨residue (shiftBi x 0 h)≠0)
+    (rn:resultant f h 5 4≠0) (p:Parity47 (shiftBi x 0 f) (shiftBi x 0 h)):
     ∃d:Deck L,d.cost+bonus (rootMultiplicity x (resultant f h 5 4))≤9425^2*rootMultiplicity x (resultant f h 5 4) ∧
-      ∀P:L[X],h.eval P≠0 → f.eval P=h.eval P*P.derivative →
+      ∀P:L[X],h.eval P≠0→f.eval P=h.eval P*P.derivative →
         rootMultiplicity x (h.eval P)≤ B →
         9425*rootMultiplicity x (h.eval P)≤ d.reward (taylor x P) ∧
-        d.count (taylor x P)≤ rootMultiplicity x (h.eval P) := by
+        d.count (taylor x P)≤ rootMultiplicity x (h.eval P):=by
   by_cases big:25≤ rootMultiplicity x (resultant f h 5 4)
   · have s:Shift f h x 0:=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
     obtain ⟨d,c,r⟩:=s.base B
@@ -72,16 +70,16 @@ variable (a:Graph47 D U P S r t u g ix loss)
 
 include a
 
-theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0) :
+theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
     ∃d:Slot47,d.d.cost+bonus (rootMultiplicity v (resultant47 D))≤9425^2*rootMultiplicity v (resultant47 D) ∧
-      (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i ∧ d.cnt i i≤ ord v (hval D P S t i)) ∧
-      (∀i∈U,∀j∈U,i≠j→ d.cnt i j≤ ord v (dif P S i j)) := by
+      (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i∧d.cnt i i≤ ord v (hval D P S t i)) ∧
+      (∀i∈U,∀j∈U,i≠j→ d.cnt i j≤ ord v (dif P S i j)):=by
   let V:=U.filter fun i=>zmap v (S i*t)≠0
   have sub:V⊆U:=Finset.filter_subset _ _
   obtain ⟨c,b,cn,der,eq,nz⟩:=common47 V (q t S) (fun _ hi=>a.qn (sub hi))
   have cv:(c.map ι).eval v≠0:=nz v (fun _ hi=>(Finset.mem_filter.mp hi).2)
   have w:=scalar_upper47 D c
-  have hh : residue (shiftBi v 0 (F47 D c))≠0 ∨ residue (shiftBi v 0 (H47 D c))≠0 :=
+  have hh:residue (shiftBi v 0 (F47 D c))≠0∨residue (shiftBi v 0 (H47 D c))≠0:=
     (ct.prim v).imp (scale_prim47 D.f0_natDegree_le v cv) (scale_prim47 D.f1_natDegree_eq.le v cv)
   have rn:resultant (F47 D c) (H47 D c) 5 4≠0:=by
     rw [scalar_scale47]
@@ -98,7 +96,7 @@ theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0) :
     rw [Slot47.self]
     by_cases vi:i∈V
     · obtain ⟨g,n,h⟩:=scalar_sect47 cn der (eq i vi) (a.graph i hi)
-      have ev: ((b i).map ι).eval v ≠ 0 := by
+      have ev:((b i).map ι).eval v≠0:=by
         intro ze
         rw [eq i vi,Polynomial.map_mul,eval_mul,ze,mul_zero] at cv
         exact cv rfl

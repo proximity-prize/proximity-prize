@@ -12,9 +12,8 @@ import Mathlib.Tactic
 import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
 import ProximityPrize.SubmissionBinaryLower.ExceptionalFibres
 import Mathlib.LinearAlgebra.Prod
-
--- Source unit P64FoundSupp.lean
-section UnitOfP64FoundSupp
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 /-!
@@ -136,7 +135,6 @@ def supp (T : Finset (ℕ × ℕ × ℕ)) : Submodule F (Polynomial (Polynomial 
     AddCommGroup (supp (F := F) T) :=
   @Submodule.addCommGroup F (Polynomial (Polynomial (Polynomial F))) _ _ _ (supp T)
 
-
 lemma supp_mono {T T' : Finset (ℕ × ℕ × ℕ)} (h : T ⊆ T') : supp (F := F) T ≤ supp T' :=
   fun _ hf a b l hn => hf a b l (fun hm => hn (h hm))
 
@@ -213,10 +211,8 @@ end Supp
 
 end P64Found
 end ProximityPrize.SubmissionBinaryLower
-end UnitOfP64FoundSupp
-
--- Source unit ExceptionalSupport.lean
-section UnitOfExceptionalSupport
+end
+section
 set_option Elab.async false
 
 -- merged module ExceptionalSystem
@@ -423,4 +419,4 @@ theorem covered (F : (Fibre K)[X]) (a L : Fibre K)
 end ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSupport
 
 end Merged_ExceptionalSupport
-end UnitOfExceptionalSupport
+end

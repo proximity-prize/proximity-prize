@@ -12,7 +12,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 
-def bcut (q:BiPoly L) (n:ℕ):Prop:= C (X:L[X])^n∣q
+def bcut (q:BiPoly L) (n:ℕ):Prop:=C (X:L[X])^n∣q
 lemma bcut.add {p q:BiPoly L} {n:ℕ} (a:bcut p n) (b:bcut q n):bcut (p+q) n:=dvd_add a b
 lemma bcut.mul {p q:BiPoly L} {n j:ℕ} (a:bcut p n) (b:bcut q j):bcut (p*q) (n+j):=by
   unfold bcut;rw[pow_add];exact mul_dvd_mul a b
@@ -25,7 +25,7 @@ lemma cut.lift {p:L[X]} {n:ℕ} (q:cut p n):bcut (C p) n:=by
 
 lemma bcut.comp {p:BiPoly L} {n:ℕ} (a:bcut p n) (q:BiPoly L):bcut (p.comp q) n:=by
   obtain ⟨r,h⟩:=a
-  rw [h,mul_comp,pow_comp,C_comp]; exact dvd_mul_right _ _
+  rw [h,mul_comp,pow_comp,C_comp];exact dvd_mul_right _ _
 
 lemma bcut.see {p:BiPoly L} {n:ℕ} (a:bcut p n) (j:ℕ):cut (p.coeff j) n:=by
   unfold bcut at a
@@ -39,8 +39,8 @@ lemma bcut.ord {p:BiPoly L} {n:ℕ} (a:bcut (blow p) n):OrdinaryOrder p n:=by
   have u:=X_pow_dvd_iff.mp v (i+j) (by omega)
   rwa [coeff_X_pow_mul] at u
 
-lemma bcut.offset (p:BiPoly L) (r:L[X]) (n:ℕ) :
-    bcut (p.comp (C (X*r)+C (X:L[X])*X)) n ↔ bcut (blow p) n:=by
+lemma bcut.offset (p:BiPoly L) (r:L[X]) (n:ℕ):
+    bcut (p.comp (C (X*r)+C (X:L[X])*X)) n↔bcut (blow p) n:=by
   constructor
   · intro h
     have e:=h.comp (X-C r)

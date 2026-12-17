@@ -16,10 +16,10 @@ namespace Curve
 variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:9000≤ w)
     (m:Measure L) (f:Factors g m) [Infinite L]
 
-def Ink (g:Curve L) (n B w:ℕ) : Prop :=
+def Ink (g:Curve L) (n B w:ℕ):Prop:=
   ∃d:Deck L,5*d.cost≤
     9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(9425*n*w)) ∧
-    [0]∈d.keys ∧ d.wt [0]=9425*n+w ∧
+    [0]∈d.keys∧d.wt [0]=9425*n+w ∧
     ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then w else 0) ∧
       d.count s.P+(if s.P.eval 0=0 then n else 0)≤ s.r+(if s.P.eval 0=0 then 1 else 0)
 
@@ -30,7 +30,7 @@ theorem ink (hn:g.h≠0):Ink g n B w:=
 theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m):
     ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
       5*(32831^2+2*(9425*4*32831))+5*(9425^2*9) ∧
-      [0]∈d.keys ∧ d.wt [0]=70531 ∧
+      [0]∈d.keys∧d.wt [0]=70531 ∧
       ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then 42256 else 0) ∧
         d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r:=by
   let p:=g.plant B hp
@@ -45,7 +45,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
   · simp [Deck.overlay,old,val,twig]
   intro s
   have b:=boost_earn t p 32831 (by decide) s
-  change d.reward _=_ ∧ d.count _+_≤_ at b
+  change d.reward _=_∧d.count _+_≤_ at b
   have k:=Deck.overlay_count d (twig U) s.P
   rw [Deck.overlay_reward,b.1,(twig_eq s.P U).1]
   rw [(twig_eq s.P U).2] at k
@@ -57,7 +57,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
 
 end Curve
 
-def Rate (d:Deck L) (n r:ℕ):Prop :=
+def Rate (d:Deck L) (n r:ℕ):Prop:=
   5*(d.cost+3104700318*(if n=0 then 1 else 0)+1214000000*(if n=1∨n=2 then 1 else 0)) ≤
   9425^2*(4*r+45+31*(if n≤2 then 1 else 0))+5*(3997485086+3426426789*(if n=5 then 1 else 0))
 
@@ -66,11 +66,11 @@ theorem inkN0 (d:Deck L) (n r:ℕ) (nn:n≤3)
   interval_cases n <;> norm_num [Rate] at * <;> omega
 theorem inkN4_eq (b q y r:ℕ) (v:q^2+8*b*q+5*b^2=y):
     b^2*(4*r+25)+5*(q^2+2*(b*4*q))+5*(b^2*9)=
-    b^2*(4*r+45)+5*y:=by rw [←v]; ring
+    b^2*(4*r+45)+5*y:=by rw [←v];ring
 theorem inkN4 (d:Deck L) (r:ℕ)
     (b:5*d.cost≤9425^2*(4*r+25)+5*(32831^2+2*(9425*4*32831))+5*(9425^2*9)):
     Rate d 4 r:=by
-  simp only [Rate,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide, show ¬(4:ℕ)≤2 by decide,
+  simp only [Rate,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide,show ¬(4:ℕ)≤2 by decide,
     ite_false,mul_zero,add_zero]
   apply le_trans b
   rw [ite_eq_right (by decide:(4:ℕ)≠5),mul_zero,add_zero]
@@ -78,7 +78,7 @@ theorem inkN4 (d:Deck L) (r:ℕ)
 theorem inkN5 (d:Deck L) (r:ℕ)
     (b:5*d.cost≤9425^2*(4*r+25)+5*(52875^2+2*(9425*5*52875))):
     Rate d 5 r:=by
-  simp only [Rate,show ¬(5:ℕ)=0 by decide,show ¬((5:ℕ)=1∨5=2) by decide, show ¬(5:ℕ)≤2 by decide,
+  simp only [Rate,show ¬(5:ℕ)=0 by decide,show ¬((5:ℕ)=1∨5=2) by decide,show ¬(5:ℕ)≤2 by decide,
     ite_false,mul_zero,add_zero]
   apply le_trans b
   apply le_of_eq

@@ -11,9 +11,8 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.B6401IntSmallCerts
 import ProximityPrize.SubmissionBinaryLower.B6401SmallAlg
 import ProximityPrize.SubmissionBinaryLower.B6401ListAndMCA
-
--- Source unit B6401QuotBridge.lean
-section UnitOfB6401QuotBridge
+set_option autoImplicit false
+section
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 
@@ -923,111 +922,10 @@ theorem card_le_of_quotient_surplus
 
 /-! ### Part 4: Free Scalar Root-Count Corollary (`card_le_of_degZ_zero_surplus`) -/
 
-/-- Exact scalar (`deg_Z = 0, dy = 0`) root-count bound from any positive rational surplus! -/
-theorem card_le_of_degZ_zero_surplus
-    (u : Idx → Fld) {d m s W_F : ℕ}
-    (hd1 : 1 ≤ d) (hds : d ≤ s) (hm : 0 < m) (hWF_lo : d * (wY - 1) ≤ W_F)
-    (f_coord : KerDIdx wY W_F d → Fld)
-    (hirr : Irreducible (liftCRat (∑ e : KerDIdx wY W_F d, cC (Polynomial.C (f_coord e)) * kerDBasisPoly e.1)))
-    (hFdeg : (∑ e : KerDIdx wY W_F d, cC (Polynomial.C (f_coord e)) * kerDBasisPoly e.1).natDegree = d)
-    (hFwdeg : wdeg wY (∑ e : KerDIdx wY W_F d, cC (Polynomial.C (f_coord e)) * kerDBasisPoly e.1) = W_F)
-    (k : Idx → ℕ)
-    (hk_exact : ∀ i : Idx,
-      let Fi := ∑ e : KerDIdx wY W_F d, locC (Polynomial.C (f_coord e)) * kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1
-      twOrdGE Fi (k i) ∧ (k i < m → ∃ p q, p + q = k i ∧ twCoeff Fi p q ≠ 0))
-    (hsurp : (0 : ℚ) <
-      vquotLbQ d m s ((W_F : ℚ) / (wY : ℚ)) - (∑ i : Idx, rankDiffQ d m s (k i)) / (N : ℚ))
-    (T : Finset (Polynomial Fld))
-    (hT : ∀ P ∈ T, P.natDegree ≤ wY ∧
-      A ≤ (Finset.univ.filter fun i : Idx => P.eval (BinaryIRSProfile.domain i) = u i).card ∧
-      evalContact (∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1) P = 0) :
-    T.card ≤ (d * (2 * A * m - 1) + s * (W_F - d * (wY - 1))) / wY := by
-  let fcZ : KerDIdx wY W_F d → Polynomial Fld := fun e => Polynomial.C (f_coord e)
-  let Fpoly : ContactPoly (Polynomial Fld) := ∑ e : KerDIdx wY W_F d, cC (fcZ e) * kerDBasisPoly e.1
-  have hFne : Fpoly ≠ 0 := fun h0 => hirr.ne_zero (by change liftCRat Fpoly = 0; rw [h0, map_zero])
-  have hf_wYZ : wYZ 0 Fpoly ≤ 0 := by
-    apply wYZ_sum_kerDBasisPoly_le (by norm_num [wY]) fcZ
-    intro e _; simp [fcZ]
-  let k_cap : Idx → ℕ := fun i => min (k i) m
-  have hrk_eq : ∀ i, rankDiffQ d m s (k_cap i) = rankDiffQ d m s (k i) := by
-    intro i; unfold rankDiffQ k_cap
-    have : m - min (k i) m = m - k i := by omega
-    rw [this]
-  have hsurp_int :
-      Fintype.card Idx * rankKerD m s * (0 + 1) +
-        0 * (varsKerDExact wY (2 * A * m - 1) s - varsKerDExact wY (2 * A * m - 1 - W_F) (s - d)) *
-          ((2 * A * m - 1) / wY) <
-      (varsKerDExact wY (2 * A * m - 1) s - varsKerDExact wY (2 * A * m - 1 - W_F) (s - d)) * (0 + 1) +
-      (∑ i : Idx, rankKerD (m - k_cap i) (s - d)) * (0 - 0 + 1) := by
-    have hv_le := vquotLbQ_le_exact_any d m s W_F hm (c := (W_F : ℚ) / (wY : ℚ)) (by
-      have hwQ : (wY : ℚ) ≠ 0 := by norm_num [wY]
-      rw [div_mul_cancel₀ _ hwQ])
-    have hrk_sum : (∑ i : Idx, rankDiffQ d m s (k_cap i)) / (N : ℚ) =
-        (∑ i : Idx, ((rankKerD m s - rankKerD (m - k_cap i) (s - d) : ℕ) : ℚ)) / ((N : ℚ) * (m : ℚ) * (m : ℚ)) := by
-      unfold rankDiffQ; rw [← Finset.sum_div, div_div]; ring_nf
-    have hNm2pos : (0 : ℚ) < (N : ℚ) * (m : ℚ) * (m : ℚ) := by
-      have hN : (0 : ℚ) < (N : ℚ) := by norm_num [N]
-      have hmQ : (0 : ℚ) < (m : ℚ) := by exact_mod_cast hm
-      positivity
-    have hsurp' : (0 : ℚ) <
-        ((varsKerDExact wY (2 * A * m - 1) s - varsKerDExact wY (2 * A * m - 1 - W_F) (s - d) : ℕ) : ℚ) /
-          ((N : ℚ) * (m : ℚ) * (m : ℚ)) -
-        (∑ i : Idx, ((rankKerD m s - rankKerD (m - k_cap i) (s - d) : ℕ) : ℚ)) /
-          ((N : ℚ) * (m : ℚ) * (m : ℚ)) := by
-      rw [← hrk_sum]; simp_rw [hrk_eq]; exact lt_of_lt_of_le hsurp (sub_le_sub_right hv_le _)
-    have hmul := mul_lt_mul_of_pos_left hsurp' hNm2pos
-    rw [mul_zero, mul_sub, mul_div_cancel₀ _ hNm2pos.ne', mul_div_cancel₀ _ hNm2pos.ne'] at hmul
-    have hcardIdx : Fintype.card Idx = N := BinaryIRSProfile.card_index
-    have hrk_le_s : ∀ i : Idx, rankKerD (m - k_cap i) (s - d) ≤ rankKerD m s := fun i =>
-      (rankKerD_mono_left (s - d) (Nat.sub_le m (k_cap i))).trans (rankKerD_mono_right m (Nat.sub_le s d))
-    have hsum_diff : (∑ i : Idx, ((rankKerD m s - rankKerD (m - k_cap i) (s - d) : ℕ) : ℚ)) =
-        (N : ℚ) * (rankKerD m s : ℚ) - ∑ i : Idx, (rankKerD (m - k_cap i) (s - d) : ℚ) := by
-      have hterm : ∀ i : Idx, ((rankKerD m s - rankKerD (m - k_cap i) (s - d) : ℕ) : ℚ) =
-          (rankKerD m s : ℚ) - (rankKerD (m - k_cap i) (s - d) : ℚ) := fun i => Nat.cast_sub (hrk_le_s i)
-      simp_rw [hterm, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcardIdx]
-    rw [hsum_diff] at hmul
-    have hgoalQ : ((Fintype.card Idx * rankKerD m s : ℕ) : ℚ) <
-        ((varsKerDExact wY (2 * A * m - 1) s - varsKerDExact wY (2 * A * m - 1 - W_F) (s - d) +
-          ∑ i : Idx, rankKerD (m - k_cap i) (s - d) : ℕ) : ℚ) := by
-      rw [hcardIdx]; push_cast; linarith
-    have hnat : Fintype.card Idx * rankKerD m s <
-        (varsKerDExact wY (2 * A * m - 1) s - varsKerDExact wY (2 * A * m - 1 - W_F) (s - d)) +
-        ∑ i : Idx, rankKerD (m - k_cap i) (s - d) := by exact_mod_cast hgoalQ
-    omega
-  have hk_cap_ex : ∀ i : Idx,
-      let Fi := ∑ e : KerDIdx wY W_F d, locC (fcZ e) * kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1
-      k_cap i ≤ m ∧ (k_cap i < m → twOrdGE Fi (k_cap i) ∧ ∃ p q, p + q = k_cap i ∧ twCoeff Fi p q ≠ 0) := by
-    intro i; dsimp only [k_cap]
-    refine ⟨Nat.min_le_right _ _, fun hlt => ?_⟩
-    have hkm : k i < m := by omega
-    have heq : min (k i) m = k i := Nat.min_eq_left hkm.le
-    rw [heq]; exact ⟨(hk_exact i).1, (hk_exact i).2 hkm⟩
-  obtain ⟨G, hGne, _, hGdeg, hGwdeg, _, hGZ, hndvd, hGvan, _⟩ :=
-    exists_quotient_contact_interpolant_wtd_any BinaryIRSProfile.domain (fun i => Polynomial.C (u i))
-      (by norm_num [wY]) hds le_rfl (by simp) (fun i => by simp) fcZ hf_wYZ hFne hFdeg hFwdeg k_cap hk_cap_ex hsurp_int
-  have hF0_eq : evalZContact Fpoly 0 = ∑ e : KerDIdx wY W_F d, cC (f_coord e) * kerDBasisPoly e.1 := by
-    dsimp only [Fpoly, fcZ]; unfold evalZContact; simp only [Polynomial.map_sum, Polynomial.map_mul]
-    apply Finset.sum_congr rfl; intro e _
-    change evalZContact (cC (Polynomial.C (f_coord e))) 0 * evalZContact (kerDBasisPoly e.1) 0 = _
-    rw [evalZContact_cC, evalZContact_kerDBasisPoly, Polynomial.eval_C]
-  refine card_common_roots_le_of_resultant Fpoly G wY W_F (2 * A * m - 1) d s (by norm_num [wY])
-    hirr hFdeg hd1 hGdeg hGne (le_of_eq hFwdeg) hGwdeg hWF_lo (natDegree_Z_le_of_wYZ hf_wYZ) hGZ hndvd T ?_
-  intro P hP
-  have ⟨hPdeg, hPcard, hPvan⟩ := hT P hP
-  have hPF0 : evalContact (evalZContact Fpoly 0) P = 0 := by rw [hF0_eq]; exact hPvan
-  refine ⟨hPF0, hGvan A (by norm_num [A]; omega) 0 P hPdeg
-    (Finset.univ.filter fun i : Idx => P.eval (BinaryIRSProfile.domain i) = u i) hPcard ?_ hPF0⟩
-  intro i hi
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
-  simpa [Polynomial.eval_C] using hi
-
-
 end B6401QuotBridge
 end ProximityPrize.SubmissionBinaryLower
-end UnitOfB6401QuotBridge
-
--- Source unit B6401PointSurplus.lean
-section UnitOfB6401PointSurplus
+end
+section
 set_option Elab.async false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
@@ -1301,14 +1199,6 @@ private lemma foldl_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init
         exact (hle t _).trans (Nat.min_le_right _ _)
       · exact ih _ ht
 
-private lemma foldl_map_min_le_mem {α : Type*} (f : α → ℕ) (l : List α) (init : ℕ) (x : α) (hx : x ∈ l) :
-    (l.map f).foldl Nat.min init ≤ f x := by
-  have hrew : ∀ (l' : List α) (z : ℕ), (l'.map f).foldl Nat.min z = l'.foldl (fun acc y => Nat.min acc (f y)) z := by
-    intro l'; induction l' with
-    | nil => intro _; rfl
-    | cons a t ih => intro z; simp only [List.map_cons, List.foldl_cons]; exact ih _
-  rw [hrew]; exact foldl_min_le_mem f l init x hx
-
 theorem t3_2BVrf0Sub_mono (dSub k : ℕ) {r1 r2 : ℕ} (h : r1 ≤ r2) :
     t3_2BVrf0Sub dSub k r1 ≤ t3_2BVrf0Sub dSub k r2 := by
   unfold t3_2BVrf0Sub
@@ -1420,9 +1310,6 @@ theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
 
 /-! ### Part 2: `evalZ` Root Counting & Global Resultant Non-Vanishing -/
 
-
-
-
 lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) (hne : Fpoly.coeff k ≠ 0) :
     wdegBi wY (Fpoly.coeff k) + k * (wY - 1) ≤ W := by
@@ -1491,7 +1378,6 @@ lemma degZ_resultant_biPoly_le (f g : BiPoly (Polynomial Fld)) (df dg H : ℕ)
   · simp only [Fin.addCases_right]; split_ifs
     · exact hf _ i
     · simp
-
 
 private lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
     (pK : Polynomial (RatFunc K)) (hpK : pK ≠ 0) :
@@ -1898,7 +1784,6 @@ theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld
   rw [hcoeff 0, ← hht_map, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
 
-
 end B6401PointSurplus
 end ProximityPrize.SubmissionBinaryLower
-end UnitOfB6401PointSurplus
+end

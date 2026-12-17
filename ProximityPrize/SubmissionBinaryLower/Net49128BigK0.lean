@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.FourthJetPrice49
 
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -7,362 +8,260 @@ set_option maxHeartbeats 11500000
 set_option maxRecDepth 5000
 open Point39
 
-theorem Point39.validNet49128BigK0 : Valid49 128 gSpec45 ⟨31128,42977,19334,22687,74100,1240,2181,0,0,0,89173,162799,70362,0,1552⟩ 350 := by
+theorem Point39.validNet49128BigK0:Valid49 128 gSpec45 ⟨31128,42977,19334,22687,74100,1240,2181,0,0,0,89173,162799,70362,0,1552⟩ 350:=by
   constructor
   · intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost ρ n0 n1
+    have qn50:=q
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     unfold Point39.Zero45 at cost
     clear hsp
 
-    have zlo : 128 ≤ H := by clear * - range; omega
-    have vre : e+2*v ≤ r := by clear * - hr hp he hv hv3 hi; by_cases h : v=1 <;> omega
-    have vrw : e+2*v-i ≤ r-w := by clear * - hi hv hw hv3 gap he; by_cases h : v=1 <;> omega
-    have vk : 2*v-i ≤ K := by clear * - hi hK hv hv1 hv3; omega
-    have vw : -i ≤ K+w := by clear * - hi hK hn; omega
-    have pos : 31128*(K-r+w) ≤ 31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b := by
-      linarith only [vre,vrw,he.1,he.2,hi,bi,hv.1]
-    have neg : -42977*(K-r+w)-74100 ≤ 31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b := by
-      by_cases vv : v=1
-      · have := hv3 vv
-        linarith only [vk,vw,he.2,hi,bi,hv.1,hv.2,vv,this.1]
-      by_cases ii : i=1
-      · have := src ii
-        linarith only [vk,vw,he.2,hi,bi,hv.1,hv.2,ii,this]
-      have ii0 := show i=0 by omega
-      have vv0 := show v=0 by omega
-      linarith only [vk,vw,he.2,hi,bi,hv.1,ii0,vv0]
+    have zlo:128≤H:=by clear * - range;omega
+    obtain ⟨vre,vrw,vk,vw⟩:=numZero50 qn50 hw gap hn hv3
+    clear qn50
+    have pos:31128*(K-r+w)≤31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b:=by
+      linarith
+    have neg: -42977*(K-r+w)-74100≤31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b:=by
+      by_cases vv:v=1
+      · have:=hv3 vv
+        linarith
+      by_cases ii:i=1
+      · have:=src ii
+        linarith
+      have ii0:=show i=0 by omega
+      have vv0:=show v=0 by omega
+      linarith
     rcases cost with h|h|h|h|h
-    · linarith only [n0,n1,pos,h,hc]
-    · linarith only [n0,n1,h,hc,hL,zlo,vre,vrw,he.1,he.2,hi,b0,bi,hv.1,hv.2]
-    · linarith only [n0,n1,pos,h,hc,hL,hH]
-    · linarith only [n0,n1,pos,h,hc,hL,hH]
-    · linarith only [n0,n1,neg,h,hc,hL,zlo]
+    all_goals linarith
   · intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hstep hw hcase parity hY
+    have qn50:=q
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     clear hstep
     unfold Point39.Far45 at hY
-    have va : v≤ a := by
-      clear * - hv hi ha hv1
-      by_cases v1 : v=1
-      · have := (hv1 v1).1
-        omega
-      omega
-    have residual : e≤2*K-w+4*i-4*v-b+r-w := by
-      clear * - hw he so hp hi b0 bi
-      by_cases iv : i=0 <;> omega
-    have rG : G≤ r := by clear * - hw hcase ha hG hH hi hv; omega
-    have re : H+e≤ r := by
-      clear * - evenH hp he hG rG
-      obtain ⟨l,hl⟩ := evenH
-      omega
-    have lo : 128 ≤ H := by clear * - range; omega
-    have hiH : H ≤ 128 := by clear * - range; omega
+    obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
+    clear qn50
+    have lo:128≤H:=by clear * - range;omega
+    have hiH:H≤128:=by clear * - range;omega
     rcases hY with hY|hY|hY|hY|hY <;> rcases hcase with h|h
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · have hR : 11*H+6*v-6*i+2*b+8*v≤10*r := by linarith only [h,va,hY.1,so,hG]
-      have hW : 6*w≤4*r+H+6*i-2*b-8*v := by linarith only [hY.1,so]
-      have hvv : v+i≤ e := by
+    · first | linarith | omega
+    · first | linarith | omega
+    · first | linarith | omega
+    · have hR:11*H+6*v-6*i+2*b+8*v≤10*r:=by linarith
+      have hW:6*w≤4*r+H+6*i-2*b-8*v:=by linarith
+      have hvv:v+i≤ e:=by
         clear * - src sv hi he hv
-        by_cases vv : v=1
-        · have := sv vv; omega
-        by_cases ii : i=1
-        · have := src ii; omega
+        by_cases vv:v=1
+        · have:=sv vv;omega
+        by_cases ii:i=1
+        · have:=src ii;omega
         omega
-      first | linarith only [h,hvv,hR,hW,hY,hG,va,bi,b0,hi,hv.1,hv.2,he.1,he.2,hc,hL,lo] | (by_cases ee : e=1 <;> by_cases ii : i=1 <;> by_cases vv : v=1 <;> omega)
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · rcases parity with pa|pa|pa <;> first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,pa,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
-    · first | linarith only [h,rG,re,hw,ha,va,residual,hG,hH,hK,so,hi,hv.1,hv.2,he.1,he.2,hc,hL,hX,hY,hz,b0,bi,lo,hiH] | omega
+      first | linarith | (by_cases ee:e=1 <;> by_cases ii:i=1 <;> by_cases vv:v=1 <;> omega)
+    · first | linarith | omega
+    · rcases parity with pa|pa|pa <;> first | linarith | omega
+    all_goals first | linarith | omega
   · intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
+    have qn50:=q
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Near,gSpec45] at hN
-    obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩ := hN
-    have hre : e ≤ r := by clear * - he hr hp; omega
-    have hir : i ≤ r := by clear * - hv hi hr hre src; omega
-    have hrv : 2*v ≤ r := by clear * - hv hi hr hv3; omega
-    have hw1 : r=1 → w ≤ i := by clear * - hs3 hv; omega
-    have lo : 128 ≤ H := by clear * - range; omega
-    have hiH : H ≤ 128 := by clear * - range; omega
-    have hf : 0 ≤ 31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b := by
+    obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
+    obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
+    clear qn50
+    have lo:128≤H:=by clear * - range;omega
+    have hiH:H≤128:=by clear * - range;omega
+    have hf:0≤31128*K+42977*r-19334*w-74100*e-89173*v+162799*i-70362*b:=by
       clear * - hkw he hi hv hr hs3 b0 bi hp hre hrv hw1 src hv3
-      by_cases sm : r ≤ 1
-      · by_cases rr : r=1
-        · have := hw1 rr
+      by_cases sm:r≤1
+      · by_cases rr:r=1
+        · have:=hw1 rr
           omega
         omega
-      by_cases odd : e=1
-      · have ge : 3≤ r := by omega
-        by_cases vv : v=1
-        · have nop : i=0 ∧ b=0 := by omega
-          by_cases sm3 : r=3
-          · have wd : w≤0 := by omega
-            linarith only [wd,nop,sm3,vv,hkw,odd]
-          have ge5 : 5≤ r := by omega
-          linarith only [ge5,vv,nop,odd,hkw,hs3]
-        have vv0 : v=0 := by omega
-        linarith only [vv0,ge,odd,hkw,hs3,b0,bi,hi,hv.1,hv.2]
-      have even : e=0 := by omega
-      first | linarith only [sm,even,hkw,hs3,b0,bi,hi,hv.1,hv.2] | omega
+      by_cases odd:e=1
+      · have ge:3≤ r:=by omega
+        by_cases vv:v=1
+        · have nop:i=0∧b=0:=by omega
+          by_cases sm3:r=3
+          · have wd:w≤0:=by omega
+            linarith
+          have ge5:5≤ r:=by omega
+          linarith
+        have vv0:v=0:=by omega
+        linarith
+      have even:e=0:=by omega
+      first | linarith | omega
     rcases hG with h|h|h
-    · have hd := hY1 h
+    · have hd:=hY1 h
       clear hY0 hY1 hhi
       rcases hd with u|u|u|u
-      · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
-      · rcases hM with hm|hm <;> first | linarith only [hm,u,h,ha,hkw,hs3,hc,hH,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,hL0,hX0,hf,hr,hre,hrv,hir,lo,hiH] | omega
-      · have wr : 3*w≤2*r+3*i-4*v-b := by linarith only [so,hkw]
-        have ve : i+v≤ e := by
-          have vp := hv3.2
+      · rcases hM with hm|hm <;> first | linarith | omega
+      · rcases hM with hm|hm <;> first | linarith | omega
+      · have wr:3*w≤2*r+3*i-4*v-b:=by linarith
+        have ve:i+v≤ e:=by
+          have vp:=hv3.2
           clear * - hi hv he vp src
-          by_cases h : v=1
-          · have := vp h; omega
-          by_cases h : i=1
-          · have := src h; omega
+          by_cases h:v=1
+          · have:=vp h;omega
+          by_cases h:i=1
+          · have:=src h;omega
           omega
-        have rh : H≤2*(r+i) := by
+        have rh:H≤2*(r+i):=by
           rcases hM with hm|hm
-          · linarith only [hm,ha,h,u.1,wr,hi,hv.1,b0,hH]
-          · linarith only [hm,h,u.1]
-        have ev : H+2*e≤2*r+4*i := by
-          obtain ⟨l,hl⟩ := hv3.1
+          · linarith
+          · linarith
+        have ev:H+2*e≤2*r+4*i:=by
+          obtain ⟨l,hl⟩:=hv3.1
           clear * - hl hp rh he hi
           omega
-        linarith only [h,u,hkw,hc,hz,bi,b0,hi,hv.1,hv.2,he.1,he.2,ve,lo,hiH,wr,ev]
-      · linarith only [hf,h,hc,hz,u,hH]
-    · have hY := hY0 (by clear * - h hH; omega)
+        linarith
+      · linarith
+    · have hY:=hY0 (by clear * - h hH;omega)
       clear hY0 hY1
-      rcases hM with hm|hm <;> by_cases big : 4*G-H < M
-      · have hh := hhi big
-        first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,hh,big] | omega
-      · first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,big] | omega
-      · have hh := hhi big
-        first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,hh,big] | omega
-      · first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,big] | omega
-    · have hY := hY0 (by clear * - h hH; omega)
+      rcases hM with hm|hm <;> by_cases big:4*G-H < M
+      · have hh:=hhi big
+        first | linarith | omega
+      · first | linarith | omega
+      · have hh:=hhi big
+        first | linarith | omega
+      · first | linarith | omega
+    · have hY:=hY0 (by clear * - h hH;omega)
       clear hY0 hY1
-      rcases hM with hm|hm <;> by_cases big : 4*G-H < M
-      · have hh := hhi big
-        first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,hh,big] | omega
-      · first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,big] | omega
-      · have hh := hhi big
-        first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,hh,big] | omega
-      · first | linarith only [h.1,h.2,ha,hkw,hs3,hH,hz,hML,hMX,hX0,hL0,hY,bi,b0,hi,hv.1,hv.2,he.1,he.2,hr,hf,hm,hre,hrv,hir,lo,hiH,big] | omega
+      rcases hM with hm|hm <;> by_cases big:4*G-H < M
+      · have hh:=hhi big
+        first | linarith | omega
+      · first | linarith | omega
+      · have hh:=hhi big
+        first | linarith | omega
+      · first | linarith | omega
   · intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7 ρ n0 n1
+    have qn50:=q
     rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
     simp only [Weight.localPrice]
     norm_num [Range43] at range
     simp only [Main,gSpec45] at hmt ht
-    have rlo : 128≤ H := by clear * - range; omega
-    have rhi : H≤128 := by clear * - range; omega
-    let s := 2*K-w+3*i-4*v-b
-    let y := 3*r-2*G
-    have hs0 : 0 ≤ s := by unfold s; linarith only [so]
-    have hy : a-i+4*v ≤ y := by unfold y; linarith only [h2r,hwr]
-    have hy' : 5*a+2*e-5*i-2 ≤ 3*y := by unfold y; linarith only [h5,hwr]
-    have py : (y-e)%2=0 := by unfold y; clear * - hp; omega
-    have hy3 : 3*(a-i)+e ≤ 2*y := by
-      clear * - py hy hy' ha hi hv he src
-      clear_value y
-      by_cases h : i=1
-      · have := src h
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ 4≤ a := by omega
-        rcases av with av|av|av|av|av <;> omega
-      have iz : i=0 := by omega
-      omega
-    have ext : e+b ≤ s+a+i := by
-      have par : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
-      clear * - par hs0 ha hi hv he b0 bi
-      clear_value s
-      omega
-    have va : v=1 → a=1 := fun h => (hv1 h).1
-    have sy : (s-e-a-i-b)%2=0 := by unfold s; clear * - hwr hp; omega
-    have yi : (y+2*G)%3=0 := by unfold y; omega
-    have ie : i+v≤ e := by
-      clear * - he hi hv src sv
-      by_cases vv : v=1
-      · have := sv vv; omega
-      by_cases ii : i=1
-      · have := src ii; omega
-      omega
-    have cutU : 0≤1494804*s+1456692*a+23382*H-4446000*e+628836*v+5283528*i-2726916*b := by
+    have rlo:128≤ H:=by clear * - range;omega
+    have rhi:H≤128:=by clear * - range;omega
+    let s:=2*K-w+3*i-4*v-b
+    let y:=3*r-2*G
+    obtain ⟨hs0,hy,hy',py,hy3,ext,va,sy,yi,ie⟩:=numMain50 qn50 b0 bi so src sv hwr h2r h5 s y rfl rfl
+    clear qn50
+    have cutU:0≤1494804*s+1456692*a+23382*H-4446000*e+628836*v+5283528*i-2726916*b:=by
       clear * - he hi hv b0 bi ie ha va hs0 sy rlo rhi
       clear_value s
-      by_cases vv : v=1
-      · have := va vv
+      by_cases vv:v=1
+      · have:=va vv
         omega
-      by_cases ii : i=1
-      · by_cases bb : b=1 <;> omega
-      by_cases ee : e=1 <;> omega
+      by_cases ii:i=1
+      · by_cases bb:b=1 <;> omega
+      by_cases ee:e=1 <;> omega
     unfold s at cutU
-    have cutW : 0≤-1816632*a+1494804*y+224568*H-2667600*e-3210228*v+5860764*i-2533032*b := by
+    have cutW:0≤-1816632*a+1494804*y+224568*H-2667600*e-3210228*v+5860764*i-2533032*b:=by
       clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
       clear_value y
-      have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-          (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-        clear * - he hi hv b0 bi ie va
-        by_cases vv : v=1
-        · have := va vv
-          omega
-        omega
-      rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
       · omega
       all_goals
-        have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-        rcases av with av|av|av|av|av|av|av|av <;> omega
+        rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
     unfold y at cutW
-    have cutY : 0≤-22620*a+93494*y+11242*H-444600*e-161502*v+696642*i-328788*b := by
+    have cutY:0≤-22620*a+93494*y+11242*H-444600*e-161502*v+696642*i-328788*b:=by
       clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
       clear_value y
-      by_cases vv : v=1
-      · have := va vv
+      by_cases vv:v=1
+      · have:=va vv
         omega
-      by_cases ii : i=1
-      · by_cases bb : b=1 <;> omega
-      by_cases ee : e=1 <;> omega
+      by_cases ii:i=1
+      · by_cases bb:b=1 <;> omega
+      by_cases ee:e=1 <;> omega
     unfold y at cutY
     rcases hmc with h|h|h|h
-    · obtain u|u|u|u|u|u|u|u := ht h
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · have modL : (s+3*a-3*i+4*v+b+6-5*e)%10=0 := by
+    · obtain u|u|u|u|u|u|u|u:=ht h
+      · linarith
+      · linarith
+      · linarith
+      · have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
           unfold s
           clear * - hp hwr h range u
           omega
-        have cutUM3 : 0≤1494804*s+1456692*a+21138*H-4446000*e+628836*v+5283528*i-2726916*b := by
+        have cutUM3:0≤1494804*s+1456692*a+21138*H-4446000*e+628836*v+5283528*i-2726916*b:=by
           clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
           clear_value s
-          have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-              (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-            clear * - he hi hv b0 bi ie va
-            by_cases vv : v=1
-            · have := va vv
-              omega
-            omega
-          rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+          rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-            rcases av with av|av|av|av|av|av|av|av <;> omega
+            rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM3
-        linarith only [cutUM3,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · have modL : (s+3*a-3*i+4*v+b+8-5*e)%10=0 := by
+        linarith
+      · linarith
+      · have modL:(s+3*a-3*i+4*v+b+8-5*e)%10=0:=by
           unfold s
           clear * - hp hwr h range u
           omega
-        have cutUM5 : 0≤1494804*s+1456692*a+18894*H-4446000*e+628836*v+5283528*i-2726916*b := by
+        have cutUM5:0≤1494804*s+1456692*a+18894*H-4446000*e+628836*v+5283528*i-2726916*b:=by
           clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
           clear_value s
-          have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-              (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-            clear * - he hi hv b0 bi ie va
-            by_cases vv : v=1
-            · have := va vv
-              omega
-            omega
-          rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+          rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-            rcases av with av|av|av|av|av|av|av|av <;> omega
+            rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
         unfold s at cutUM5
-        linarith only [cutUM5,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
-      · have slopeW : -432*a+240*y+48*H-1116*i-1224≤36*ρ := by unfold y;linarith only [hwr,n1,h,u]
-        have cutWZ6 : 0≤-1816632*a+1494804*y-2964*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ := by
+        linarith
+      · have slopeW: -432*a+240*y+48*H-1116*i-1224≤36*ρ:=by unfold y;linarith
+        have cutWZ6:0≤-1816632*a+1494804*y-2964*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ:=by
           clear * - he hi hv b0 bi ie ha va hy hy3 hy' py slopeW n0 rlo rhi
           clear_value y
-          have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-              (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-            clear * - he hi hv b0 bi ie va
-            by_cases vv : v=1
-            · have := va vv
-              omega
-            omega
-          rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+          rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-            rcases av with av|av|av|av|av|av|av|av <;> omega
+            rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWZ6
-        linarith only [cutWZ6,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u]
+        linarith
       · rcases h7 h u.1 with h7|h7
-        · have slopeW : -432*a+240*y+120*H-1116*i-1224≤36*ρ := by unfold y;linarith only [hwr,n1,h,h7]
-          have cutWZ7 : 0≤-1816632*a+1494804*y-24816*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ := by
+        · have slopeW: -432*a+240*y+120*H-1116*i-1224≤36*ρ:=by unfold y;linarith
+          have cutWZ7:0≤-1816632*a+1494804*y-24816*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ:=by
             clear * - he hi hv b0 bi ie ha va hy hy3 hy' py slopeW n0 rlo rhi
             clear_value y
-            have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-                (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-              clear * - he hi hv b0 bi ie va
-              by_cases vv : v=1
-              · have := va vv
-                omega
-              omega
-            rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+            rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-              rcases av with av|av|av|av|av|av|av|av <;> omega
+              rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWZ7
-          linarith only [cutWZ7,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,h7]
-        · have slopeW : -432*a+240*y+192*H-1116*i-1224≤36*ρ := by unfold y;linarith only [hwr,n1,h,h7,u]
-          have cutWZ8 : 0≤-1816632*a+1494804*y+31848*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ := by
+          linarith
+        · have slopeW: -432*a+240*y+192*H-1116*i-1224≤36*ρ:=by unfold y;linarith
+          have cutWZ8:0≤-1816632*a+1494804*y+31848*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ:=by
             clear * - he hi hv b0 bi ie ha va hy hy3 hy' py slopeW n0 rlo rhi
             clear_value y
-            have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-                (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-              clear * - he hi hv b0 bi ie va
-              by_cases vv : v=1
-              · have := va vv
-                omega
-              omega
-            rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+            rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
             · omega
             all_goals
-              have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-              rcases av with av|av|av|av|av|av|av|av <;> omega
+              rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
           unfold y at cutWZ8
-          linarith only [cutWZ8,hwr,hL,hX,hc,hH,hz,so,n0,n1,h,u,h7]
-    · have vm := hmt (by linarith only [h.1,hH])
+          linarith
+    · have vm:=hmt (by linarith)
       rcases hmt2 h.1 with u|u|u
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u]
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u]
-      · have modH : (y+512)%3=0 := by clear * - yi h range; omega
-        have slopeW : -432*a+240*y+24*H-1116*i-1224≤36*ρ := by unfold y;linarith only [hwr,n1,h.1,u]
-        have cutWM2Z11 : 0≤-1816632*a+1494804*y+4044*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ := by
+      · linarith
+      · linarith
+      · have modH:(y+512)%3=0:=by clear * - yi h range;omega
+        have slopeW: -432*a+240*y+24*H-1116*i-1224≤36*ρ:=by unfold y;linarith
+        have cutWM2Z11:0≤-1816632*a+1494804*y+4044*H-2667600*e-3210228*v+5860764*i-2533032*b+12600*ρ:=by
           clear * - he hi hv b0 bi ie ha va hy hy3 hy' py modH slopeW n0 rlo rhi
           clear_value y
-          have opt : (v=1 ∧ a=1 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=1 ∧ b=1) ∨
-              (v=0 ∧ e=1 ∧ i=1 ∧ b=0) ∨ (v=0 ∧ e=1 ∧ i=0 ∧ b=0) ∨ (v=0 ∧ e=0 ∧ i=0 ∧ b=0) := by
-            clear * - he hi hv b0 bi ie va
-            by_cases vv : v=1
-            · have := va vv
-              omega
-            omega
-          rcases opt with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
+          rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
           · omega
           all_goals
-            have av : a=0 ∨ a=1 ∨ a=2 ∨ a=3 ∨ a=4 ∨ a=5 ∨ a=6 ∨ 7≤ a := by omega
-            rcases av with av|av|av|av|av|av|av|av <;> omega
+            rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega
         unfold y at cutWM2Z11
-        linarith only [cutWM2Z11,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u]
-    · have vm := hmt (by linarith only [h.1,hH])
+        linarith
+    · have vm:=hmt (by linarith)
       rcases hmt3 h.1 with u|u|u
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u.1]
-      · linarith only [cutU,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u]
-      · linarith only [cutW,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2,vm,u]
-    · have vm := hmt (by linarith only [h.1,hH])
-      by_cases lg : G≤5*H
-      · linarith only [cutY,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2.1,h.2.2,lg,vm]
-      · linarith only [cutY,hwr,hL,hX,hc,hH,hz,so,n0,n1,h.1,h.2.1,h.2.2,lg,vm]
+      · linarith
+      · linarith
+      · linarith
+    · have vm:=hmt (by linarith)
+      by_cases lg:G≤5*H
+      all_goals linarith
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

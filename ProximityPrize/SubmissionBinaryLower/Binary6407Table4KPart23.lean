@@ -80,7 +80,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -119,7 +118,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -160,7 +158,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -199,7 +196,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -240,7 +236,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -279,7 +274,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -320,7 +314,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -359,7 +352,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -400,7 +392,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -439,7 +430,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -480,7 +470,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 open scoped Classical
 
 end B6407Table4K
@@ -519,7 +508,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 open scoped Classical
 
@@ -560,7 +548,6 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 
-
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower
 
@@ -597,7 +584,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 end B6407Table4K
 end ProximityPrize.SubmissionBinaryLower

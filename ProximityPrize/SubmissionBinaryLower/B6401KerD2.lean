@@ -1876,7 +1876,6 @@ lemma wdegBi_coeff_le {wY W : ℕ} {Fpoly : ContactPoly F} (hW : wdeg wY Fpoly �
   have hle := (wdeg_le_iff wY W Fpoly).mp hW k j i hnz
   omega
 
-
 /-- For any `f : BiPoly F` with `f.natDegree = df` and `biMultGE x0 y0 f m`,
 `(X - C x0) ^ (m - df) ∣ f.leadingCoeff`! -/
 theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0 : F) (f : BiPoly F) (df m : ℕ)

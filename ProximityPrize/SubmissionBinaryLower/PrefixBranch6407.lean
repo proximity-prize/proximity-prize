@@ -87,7 +87,6 @@ theorem child_fibre_power (Q : BiPoly K) (y : K) (m : ℕ)
   change ((shiftBi 0 y Q).coeff j).eval 0=0
   rw [←coeff_zero_eq_eval_zero,h 0 j (by omega)]
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixTreeLocal6407
@@ -266,7 +265,6 @@ theorem common_eval_positive (p q : BiPoly K) (s : K[X]) (nz : p.eval s≠0) :
   by_cases z : q.eval s=0
   · rw [if_pos z, e _ nz, z, eval_zero]; simp
   · rw [if_neg z,lt_min_iff,e _ nz,e _ z]
-
 
 theorem shift_order_one_iff (p : BiPoly K) (y : K) :
     OrdinaryOrder (shiftBi 0 y p) 1 ↔ (residue p).eval y=0 := by

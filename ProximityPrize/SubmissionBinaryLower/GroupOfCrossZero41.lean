@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
-
--- Source unit CrossRoot42.lean
-section UnitOfCrossRoot42
+set_option autoImplicit false
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
@@ -15,12 +14,9 @@ variable {r s : ℤ}
 
 end
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossRoot42
-
--- Source unit CrossRoot41.lean
-section UnitOfCrossRoot41
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
@@ -29,6 +25,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
+section
 theorem root41 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i)
     (even : (k+2*a)%4=0) (tp : 0 ≤ T+k+3*i)
@@ -136,32 +133,10 @@ theorem root41 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   · clear * - bad h4 bb fac hm low fee ha hi bs hy even tiny dd pos rl h1 hz tp g0 reg flat ro parity hr
     grind (liaSteps := 750) -ring
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossRoot41
-
--- Source unit CrossFlat41.lean
-section UnitOfCrossFlat41
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
-local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossFlat41
-
--- Source unit CrossTilt41.lean
-section UnitOfCrossTilt41
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
-local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
+end
+section
+end
+section
 theorem tilt41 (p : Rows) (yy : y=j) (gg : G=g) (g0 : 0≤ g)
     (rel : l ≤ 2*Z-o) (par : l%2=y) (even : (k+2*a)%4=0) (tp : 0≤ T+k+3*i)
     (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)
@@ -231,11 +206,10 @@ theorem tilt41 (p : Rows) (yy : y=j) (gg : G=g) (g0 : 0≤ g)
     have pz : 0< Z → Z ≤ max (-(zd+R)) (-(g+T)) := by intro z; have h := (p.second_companion z).1; rwa [gg] at h
     clear * - rel pz par hc tl bad shallow lc even hz xe ye shape hθ ho hy m0 ro hu flat go node' fee ha hi lv g0
     by_cases I : i=0 <;> by_cases G0 : g=0 <;> grind -ring
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossTilt41
-
--- Source unit CrossZero41.lean
-section UnitOfCrossZero41
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
@@ -284,4 +258,4 @@ theorem product41 (p : Rows) (yy : y=j) (bs : 0≤ b ∧ b≤ i)
   clear * - flat th hs ep f wk hd hj yy node hh
   omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossZero41
+end

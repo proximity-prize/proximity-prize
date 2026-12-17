@@ -34,10 +34,6 @@ noncomputable def squarePolarLowNodes (D : KerD45Data) : Finset L :=
 noncomputable def squarePolarAllowance (D : KerD45Data) (x : L) : ℤ :=
   if x∈squarePolarLowNodes D then 1 else 0
 
-private theorem nz (p : K[X]) (pn : p≠0) : ext (planeMap p)≠0 :=
-  (_root_.map_ne_zero ext).mpr (fun z =>
-    pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)))
-
 theorem extended_polynomial_order (x : L) (p : K[X]) :
     ord x (ext (planeMap p))=((p.map jK).rootMultiplicity x:ℤ) := by
   rw [show planeMap p=algebraMap K[X] E p from rfl,extend_algebraMap,ord_algebraMap]
@@ -77,9 +73,6 @@ theorem coefficient_derivative_regular {D : KerD45Data} (S : KerD45Syzygy D)
   rw [←map_mul,rationalDerivative_extend,native_plane_coefficient_derivative,extended_polynomial_order]
   positivity
 
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
 end Merged_NativePlaceNonzeroSquarePlaces6407
@@ -106,7 +99,6 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "J" => (algebraMap L[X] G)
-
 
 theorem squarePolarLowNodes_card (D : KerD45Data) : (squarePolarLowNodes D).card=D.n0+D.n1 := by
   unfold squarePolarLowNodes
@@ -136,17 +128,6 @@ theorem sum_allowance_le (D : KerD45Data) (S : Finset L) :
   rw [←squarePolarLowNodes_card D]
   exact_mod_cast Finset.card_le_card (show S.filter (·∈squarePolarLowNodes D)⊆squarePolarLowNodes D from
     fun x hx => (Finset.mem_filter.mp hx).2)
-
-
-
-
-
-
-
-
-
-
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

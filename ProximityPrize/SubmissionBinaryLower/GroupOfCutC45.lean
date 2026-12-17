@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
-
--- Source unit Local46P.lean
-section UnitOfLocal46P
+set_option autoImplicit false
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 920000
@@ -12,6 +11,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
+section
 theorem row46P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -110,19 +110,8 @@ theorem row46P (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     obtain ⟨dl,dh⟩ := narrow
     interval_cases d <;> grind (liaSteps := 6500) -ring
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfLocal46P
-
--- Source unit Local46E.lean
-section UnitOfLocal46E
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 920000
-set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
-local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
+end
+section
 theorem row46E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
     (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
@@ -224,11 +213,10 @@ theorem row46E (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       alt gg rr pay eq even g0 qlo hu' rr4 rare
     rcases rr4 with r|r <;> rcases alt with a0|a0|a0 <;> grind (liaSteps := 4200) -ring
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfLocal46E
-
--- Source unit Local46FB.lean
-section UnitOfLocal46FB
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1850000
@@ -237,12 +225,9 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfLocal46FB
-
--- Source unit Local46FA.lean
-section UnitOfLocal46FA
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
@@ -300,10 +285,8 @@ theorem row46FA (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   grind (liaSteps := 48000) (splits := 65) -ring
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfLocal46FA
-
--- Source unit Local46FC.lean
-section UnitOfLocal46FC
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 750000
@@ -407,10 +390,8 @@ theorem row46FC (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfLocal46FC
-
--- Source unit RootA46.lean
-section UnitOfRootA46
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
@@ -418,19 +399,15 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 
 section
 variable {r s D u : ℤ}
 
 end
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfRootA46
-
--- Source unit RootB46.lean
-section UnitOfRootB46
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
@@ -438,7 +415,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 
 section
 variable {r s D u : ℤ}
@@ -614,10 +590,8 @@ theorem row46RB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
         grind (liaSteps := 11000) -ring
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfRootB46
-
--- Source unit TiltA46.lean
-section UnitOfTiltA46
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 450000
@@ -626,211 +600,9 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-
-private theorem tiltA_heavy46 {r D u : ℤ}
-    (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
-    (hy : 0 ≤ y ∧ y ≤ 1) (bs : 0 ≤ b ∧ b ≤ i) (boost : b=1 → a=0 → 0< D)
-    (cut : r ≤ a-y-i ∨ 3*r ≤ 4*d+2-2*e)
-    (du : 0 ≤ D ∧ 0 ≤ u) (even : (r+D-2*i+2*a)%4=0)
-    (flat : (6*g+r+2*d+y+i-a-2*u)%8=0)
-    (node : i=1 → y=0 → g=0 ∧ 0< r)
-    (bad : -9*r+7*a+14*d+y-4*(a%2)-3*i-8*b+26*D+34*u < 0) : False := by
-  have blo : -i ≤ d := by clear * - ha fee hy hi; omega
-  have apr : a%2≤ a := by clear * - ha; omega
-  have small : D=0 ∧ u=0 ∧ d≤8 ∧ a≤10 := by
-    clear * - ha fee hi hy bs du cut bad blo apr
-    rcases cut with h|h <;> omega
-  obtain ⟨rfl,rfl,db,ab⟩ := small
-  have phase : (r-2*y)%4=0 ∧ (a-i-y)%2=0 := by
-    clear * - even flat
-    omega
-  by_cases it : i=0 <;> by_cases yt : y=0 <;> by_cases ao : a=0 <;> rcases cut with c|c <;> omega
-
-private theorem tiltA_left46
-    (fee : a≤4*d+3*y+i) (ha : 0≤ a) (hi : 0≤ i ∧ i≤ e ∧ e≤1) (hy : 0≤ y ∧ y≤1)
-    (bs : 0≤ b ∧ b≤ i) (hm : 0≤ m) (km : m≤ k+2*i)
-    (ev : (k+2*a)%4=0) (rl : -m-2*i-2*a≤4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤ R)
-    (pos : 0< Z) (zm : Z≤ m+i) (sl : Z≤ -R)
-    (bad : 13*k-17*Z+4*a+6*d-2*(a%2)+42*i-4*b+R<0) : False := by
-  have cap : 13*(k+2*i)<8*i+18*y+8*(a%2) := by
-    clear * - bad zm sl km rl fee bs
-    omega
-  have lock : k+2*i=0 := by
-    clear * - cap ev hi hy km hm
-    by_cases it : i=0 <;> omega
-  have lm : i=1 ∧ m=0 ∧ Z=1 ∧ k= -2 := by omega
-  have a0 : a=1 ∧ b=1 := by
-    clear * - bad lm ha fee ev rl hy bs
-    omega
-  have := one a0.2 a0.1 lm.2.2.2
-  omega
-
-private theorem tiltA_low46
-    (fee : a≤4*d+3*y+i) (ha : 0≤ a) (hi : 0≤ i ∧ i≤ e ∧ e≤1) (hy : 0≤ y ∧ y≤1)
-    (bs : 0≤ b ∧ b≤ i) (hm : 0≤ m) (km : m≤ k+2*i)
-    (ev : (k+2*a)%4=0) (rl : -m-2*i-2*a≤4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤ R)
-    (root0 : m=0 → -a-3*i-1+e ≤ 4*R)
-    (pos : 0< Z) (zm : 4*Z≤2*m+a+3*i+1-y)
-    (sl : Z≤ -R ∨ (Z≤ -T ∧ -2*m-a-3*i-1≤4*T ∧ (R-T)%4=0))
-    (bad : 13*k-17*Z+4*a+6*d-2*(a%2)+42*i-4*b+R<0) : False := by
-  have db : -i≤ d := by clear * - fee ha hy hi; omega
-  have cap : 17*(k+2*i)+12*d-8*(a%2)-8*i-17+8*y<0 := by
-    clear * - bad zm km rl fee bs
-    omega
-  have lock : k+2*i=0 ∨ (k+2*i=2 ∧ d= -1) := by
-    clear * - cap ev db hi hy km hm
-    omega
-  rcases lock with lock|⟨lock,dd⟩
-  · have mm : m=0 := by clear * - km hm lock; omega
-    have rr := root0 mm
-    have small : 0≤ d ∧ d≤2 := by clear * - db cap ev lock hi hy ha fee; omega
-    clear * - mm lock small sl cap rr bad ev zm hi hy ha fee bs pos one
-    obtain ⟨dl,dh⟩ := small
-    interval_cases d <;> by_cases ii : i=0 <;> by_cases yy : y=0 <;> first | omega | by_cases a1 : a=1 <;> first | omega | by_cases z1 : Z=1 <;> omega
-  · have exacts : i=1 ∧ a=0 ∧ y=1 ∧ k=0 ∧ Z=2 ∧ m=2 := by
-      clear * - dd lock hi hy ha fee km hm pos bad rl bs zm
-      omega
-    clear * - dd exacts sl rl bad bs
-    omega
-
-private theorem tiltA_light46
-    (ha : 0≤ a) (hi : 0≤ i ∧ i≤ e ∧ e≤1) (hy : 0≤ y ∧ y≤1)
-    (bs : 0≤ b ∧ b≤ i) (hm : 0≤ m) (km : m≤ k+2*i)
-    (ev : (k+2*a)%4=0) (rl : m-2*i-2*a≤4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤ R)
-    (pos : 0< Z) (tl : -m-i≤ T) (rt : Z+g≤ -T) (flat : (R-T)%4=0)
-    (g0 : 0≤ g) (nd : e=1 → y=(if 0< g then 1 else 0))
-    (d0 : 3*m≤4*d+2*y+4*g)
-    (bad : 13*k-17*Z+4*a+6*d-2*(a%2)+42*i-4*b+R<0) : False := by
-  have apr : a%2≤ a := by clear * - ha; omega
-  have cap : 52*(k+2*i-m)+3*m+44*g+14*a-8*(a%2)-22*i-12*y+68*(m+i-g-Z)<0 := by
-    clear * - bad rl d0 bs
-    omega
-  have lock : k+2*i=m ∧ g=0 ∧ Z=m+i ∧ T= -m-i := by
-    clear * - cap tl rt g0 apr ha km hm hi hy
-    omega
-  have no : i=1 → y=0 := by
-    intro ii
-    have h := nd (by clear * - ii hi; omega)
-    rw [lock.2.1] at h
-    simpa using h
-  have small : m≤7 ∧ a≤1 := by
-    clear * - cap lock ha hi no hm hy
-    by_cases ii : i=1 <;> omega
-  clear * - cap lock ha hi no hm hy small flat ev one rl d0 bad bs pos
-  obtain ⟨mh,ah⟩ := small
-  interval_cases a <;> by_cases it : i=0 <;> first | omega | interval_cases m <;> omega
-
-theorem row46TA (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
-    (bs : 0 ≤ b ∧ b ≤ i) (at_node : e=1 → y=(if 0 < g then 1 else 0))
-    (rel : l ≤ 2*Z-o) (par : l%2=y) (z0 : 0 ≤ Z)
-    (boost : b=1 → a=0 → m+1 ≤ k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2 ≤ k)
-    (hn : 0 ≤ H) (hc : H+i≤1) (ex : 0 ≤ Ex) (hex : H≤ Ex) (site : e=1 → i=0 → 0< a → 1 ≤ Ex)
-    (tp : 0 ≤ T+k+3*i) (ro : -π₀-1+e ≤ 4*R)
-    (one : b=1 → a=1 → k= -2 → 0≤ R)
-    (sharp : o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2 ≤ Q)
-    (even : (k+2*a)%4=0) (flat : (R-T)%4=0) (go : (g-zd)%4=0)
-    (xe : 4*ξ=k+4*H-2*a-4*R) (ye : 4*ψ=o+2*g-l-2*a-4*R)
-    (lc : T-ψ%2≤ v) (lv : T+ξ-ξ%2-ψ≤ v) :
-    0 ≤ 13*k-17*Z+4*a+6*d-2*(a%2)+42*i-4*b+R := by
-  subst G j
-  have hm := p.plane
-  have hu := p.plane_upper
-  have kd := p.determinant
-  have hl := p.companion
-  have ha := p.leading
-  have hh := p.middle
-  have hy : 0≤ y ∧ y≤1 := by have := p.source; omega
-  have hi : 0≤ i ∧ i≤ e ∧ e≤1 := by have := p.site; omega
-  have ho := p.second_factor
-  have hf := p.factor
-  have hθ := p.wronskian
-  have hard (heavy : θ-m < (m+1)/2) :
-      θ-m-i-a=2*R ∧ (y+m+i-a≤4*g ∨ m+e+(m+1)/2-2*d-1≤6*g) := by
-    have pol := p.polar heavy
-    refine ⟨pol, ?_⟩
-    have hq := p.second_wronskian
-    clear * - hq sharp pol hθ ho
-    by_cases pos : 0 < θ-(m+1)/2-a-e+i
-    · right
-      have c : 2*((max 0 (θ-(m+1)/2-a-e+i)+1)/2) ≤ θ-(m+1)/2-a-e+i+1 := by
-        clear * - pos; omega
-      omega
-    · left
-      have c : (max 0 (θ-(m+1)/2-a-e+i)+1)/2 = 0 := by clear * - pos; omega
-      rw [c] at sharp
-      omega
-  have fac : a+h=4*d+3*y := by clear * - hf ho; omega
-  have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
-  have dd : -2*i ≤ 2*d := by clear * - fee ha hi hy; omega
-  have kk : m ≤ k+2*i := by clear * - kd; omega
-  have pl := p.polar_lower
-  have rl : -m-2*i-2*a ≤ 4*R := by clear * - pl hu hm; omega
-  have low : 0 ≤ k+2*i-m := by clear * - kk; omega
-  have hz := p.denominator
-  have apr : a%2≤ a := by clear * - ha; omega
-  by_contra! bad
-  have root0 (mm : m=0) : -a-3*i-1+e ≤ 4*R := by
-    have q := p.quartic
-    clear * - ro q mm hi hh ha; omega
-  have pos : 0< Z := by
-    clear * - bad low hm hi bs apr dd ha rl fee hy
-    omega
-  have hp := p.quartic
-  have ft := p.fourth
-  obtain ⟨h1,h2⟩ := p.second_companion pos
-  have h4 : 4*Z ≤ π₀+1-y := by clear * - h2 ft hz hy; omega
-  have cc : π₀≤2*m+a+3*i ∨ π₀=4*m+4*i-e := by clear * - hp hm hh; omega
-  have right : Z+g≤ -T := by
-    rcases le_max_iff.mp h1 with h|h
-    · exfalso
-      have sl : Z≤ -R := by clear * - h hz; omega
-      have zm : Z≤ m+i ∨ 4*Z≤2*m+a+3*i+1-y := by clear * - h4 cc hy hi; omega
-      rcases zm with h0|h1
-      · exact tiltA_left46 fee ha hi hy bs hm kk even rl one pos h0 sl bad
-      · exact tiltA_low46 (T:=T) fee ha hi hy bs hm kk even rl one root0 pos h1 (Or.inl sl) bad
-    · clear * - h; omega
-  rcases cc with aa|mm
-  · have t1 : -2*m-a-3*i-1≤4*T := by clear * - aa ft; omega
-    have zm : 4*Z≤2*m+a+3*i+1-y := by clear * - h4 aa; omega
-    exact tiltA_low46 (T:=T) fee ha hi hy bs hm kk even rl one root0 pos zm
-      (Or.inr ⟨by clear * - right g0; omega,t1,flat⟩) bad
-  · have tl : -m-i ≤ T := by clear * - mm ft hi; omega
-    have hg : Z+g≤ m+i := by clear * - right tl; omega
-    by_cases heavy : θ-m < (m+1)/2
-    · obtain ⟨pp,cut⟩ := hard heavy
-      have m0 : 0< m := by clear * - hu heavy; omega
-      let r := m-4*g
-      let D := k+2*i-m
-      let u := T+m+i
-      have bt : b=1 → a=0 → 0< D := by
-        intro h q
-        have h1 := boost h q
-        unfold D; clear * - h1; omega
-      have cu : r≤ a-y-i ∨ 3*r≤4*d+2-2*e := by unfold r; clear * - cut; omega
-      have du : 0≤ D ∧ 0≤ u := by unfold D u; clear * - low tl; omega
-      have ev : (r+D-2*i+2*a)%4=0 := by unfold r D; clear * - even; omega
-      have fl : (6*g+r+2*d+y+i-a-2*u)%8=0 := by
-        unfold r u; clear * - pp flat ho hθ; omega
-      have nd : i=1 → y=0 → g=0 ∧ 0< r := by
-        intro ii yy
-        have ee : e=1 := by clear * - ii hi; omega
-        have z : g=0 := by have := at_node ee; clear * - this yy g0; split at this <;> omega
-        unfold r; clear * - z m0; omega
-      apply tiltA_heavy46 ha fee hi hy bs bt cu du ev fl nd
-      unfold r D u; clear * - bad right pp ho hθ; omega
-    · have r0 : (m+1)/2-i≤ a+2*R := by clear * - pl heavy; omega
-      have rl' : m-2*i-2*a≤4*R := by clear * - r0; omega
-      have d0 : 3*m≤4*d+2*y+4*g := by clear * - heavy hθ ho; omega
-      exact tiltA_light46 ha hi hy bs hm kk even rl' one pos tl right flat g0 at_node d0 bad
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfTiltA46
-
--- Source unit TiltB46.lean
-section UnitOfTiltB46
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 420000
@@ -838,7 +610,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 
 private theorem tiltB_heavy46 {D u : ℤ}
     (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i ≤ e ∧ e ≤ 1)
@@ -886,7 +657,6 @@ private theorem tiltB_heavy46 {D u : ℤ}
   obtain ⟨dh,aa,gg,uz⟩ := sm
   clear * - dh aa gg uz blo i1 y1 e1 cut he D1 dd even flat bad bs fee hz go boost
   rcases aa with a0|a0|a0 <;> rcases gg with g1|g1 <;> omega
-
 
 private theorem tiltB_midCore46 {z t D u : ℤ}
     (ha : 0≤ a) (dd : 0≤ D) (tt : 4*ξ≤ D) (ul : 0≤ u)
@@ -944,7 +714,6 @@ private theorem tiltB_middle46 {D u t : ℤ}
     clear * - gs hz gz mz; omega
   · clear * - bad mz gs xe hz; omega
 
-
 private theorem tiltB_shallowCore46 {x r n D u h q' : ℤ}
     (ha : 0≤ a) (hz : 0≤ zd) (dd : 0≤ D) (ul : 0≤ u) (hh : 0≤ h)
     (hi : 0≤ i ∧ i≤1) (hy : 0≤ y ∧ y≤1) (bs : 0≤ b ∧ b≤ i)
@@ -978,7 +747,6 @@ private theorem tiltB_shallowCore46 {x r n D u h q' : ℤ}
   interval_cases r <;> interval_cases x <;>
     first | grind (liaSteps := 1200) -ring |
       by_cases it : i=0 <;> by_cases b0 : b=0 <;> grind (liaSteps := 1800) -ring
-
 
 private theorem tiltB_shallow46
     (ha : 0≤ a) (fee : a≤4*d+3*y+i) (hi : 0≤ i ∧ i≤1)
@@ -1141,10 +909,8 @@ theorem row46TB (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfTiltB46
-
--- Source unit NativeCompanionEvenScalar6432.lean
-section UnitOfNativeCompanionEvenScalar6432
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -1216,7 +982,6 @@ theorem rowEven (p : Rows) (bs : 0≤ b ∧ b≤ i)
     · have ht : -m-i ≤ T := by omega
       right; left; omega
     · right; right; omega
-
 
   by_cases pos : 0< Z
   · rcases split pos with aa|⟨hz,hr|hg⟩|cc
@@ -1295,9 +1060,6 @@ theorem cutEven38 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   clear * - heavy pol odd ht ho yy yv iv av
   omega
 
-
-
-
 set_option maxHeartbeats 1300000 in
 theorem noDebt40 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
     (node : e=1 → y=(if 0< g then 1 else 0))
@@ -1352,13 +1114,9 @@ theorem noDebt40 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
   clear * - hg zm km zk dv
   omega
 
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionEvenScalar6432
-
--- Source unit TiltPlus45.lean
-section UnitOfTiltPlus45
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -1466,10 +1224,8 @@ theorem tiltplus45 (p : Rows) (yy : y=j) (gg : G=g) (g0 : 0≤ g)
     clear * - rel pz par hc tl bad shallow lc even hz xe ye shape hθ ho hy m0 ro hu flat go node' fee ha hi lv g0
     by_cases I : i=0 <;> by_cases G0 : g=0 <;> grind -ring
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfTiltPlus45
-
--- Source unit CutTilt45.lean
-section UnitOfCutTilt45
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
@@ -1477,7 +1233,6 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 
 theorem product45 (p : Rows) (yy : y=j) (bs : 0≤ b ∧ b≤ i) (even : k%2=0)
     (prior : 0 ≤ 6*k+3*a-a%2+20*i-2*b+4*v) :
@@ -1492,10 +1247,8 @@ theorem product45 (p : Rows) (yy : y=j) (bs : 0≤ b ∧ b≤ i) (even : k%2=0)
   by_cases odd : a%2=1 <;> by_cases it : i=0 <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCutTilt45
-
--- Source unit CrossHeavy41.lean
-section UnitOfCrossHeavy41
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 600000
@@ -1525,10 +1278,8 @@ theorem root_heavy41 (ha : 0 ≤ a) (fee : a ≤ 4*d+3*y+i) (hi : 0 ≤ i ∧ i 
     rcases ea with ea|ea <;> rcases er with er|er <;> by_cases it : i=0 <;> grind (liaSteps := 1200) -ring
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCrossHeavy41
-
--- Source unit CutC45.lean
-section UnitOfCutC45
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1350000
@@ -1724,4 +1475,4 @@ theorem cutC45 (p : Rows) (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
       interval_cases a <;> by_cases it : i=0 <;> omega
   · exact slim (by clear * - bb hh;omega)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfCutC45
+end

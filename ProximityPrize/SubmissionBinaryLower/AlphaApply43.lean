@@ -11,57 +11,10 @@ open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
-
-private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
-    (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
-    n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
-  apply pr.originY1
-  cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-
-private theorem charge4 {H G c : ℤ} (hH : 16 ≤ H) (hd : H ∣ G)
-    (hc : c = G - H*((G/H)%2)) (hg : 4*H ≤ G) : 4*H ≤ c := by
-  obtain ⟨m,rfl⟩ := hd
-  rw [Int.mul_ediv_cancel_left m (by omega : H≠0)] at hc
-  have hp : 4 ≤ m := by by_contra! h; nlinarith only [h,hg,hH]
-  have mm : 4 ≤ m - m%2 := by omega
-  nlinarith only [mm,hH,hc]
-
-private theorem bucket15 {H b t : ℤ} (hH : 16 ≤ H) (ht : H*b = 4*t)
-    (le : 4*t ≤ 15*H) : 4*t ≤ 14*H ∨ 4*t = 15*H := by
-  by_cases hb : b ≤ 14
-  · left; nlinarith only [hb,hH,ht]
-  right
-  nlinarith only [le,ht,hH,hb]
-
-private theorem zero_gap43 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
-    (pr : TerminalPointRows kind n) (hg : n.secondNumerator=0) (he : n.finalSource=1) :
-    n.secondNumerator-n.firstDirection < 2*n.terminalDenominator+n.finalSource := by
-  obtain ⟨wf,hr,src,hw,_,_⟩ := wall1_caseA_bounds pr hg
-  have ha := pr.first_numerator_nonneg
-  have hc := pr.cross_polynomial_nonneg
-  have hv := pr.wronskian
-  have hD := pr.D_eq
-  have hF := pr.second_factor
-  have hE := pr.cross_formula
-  have hi : kind.lowAllowance = 0 := by
-    have hh : kind.lowAllowance = 0 ∨ kind.lowAllowance=1 := by cases kind <;> decide
-    rcases hh with h|h
-    · exact h
-    exact (by have := src h; omega)
-  have hc1 := pr.phi_eq
-  have hl := pr.loss
-  have shift := pr.shift_cap
-  have hm := pr.middle_plane
-  have low := pr.middle_lower
-  have en := pr.effective_pole_nonneg
-  unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
-  omega
-
 namespace Point39
 
 def Range43 (t H : ℤ) : Prop :=
   if t=0 then H=512 ∨ 1024≤ H else if t= -512 then H=512 else if t= -1 then 32≤ H else H=t
-
 
 structure Valid43 (t : ℤ) (d : Spec) (P : Weight) : Prop where
   zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
@@ -90,7 +43,6 @@ structure Valid43 (t : ℤ) (d : Spec) (P : Weight) : Prop where
     0≤ P.localPrice K r w G e c L xT yT z v i b e
 
 end Point39
-
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 

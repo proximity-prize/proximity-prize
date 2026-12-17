@@ -38,7 +38,7 @@ theorem tangent_exact (p:OrdinaryOrder g.f 4) (q:OrdinaryOrder g.h 4)
     by_cases v:i+j<4
     · exact p i j v
     have s:i+j=4:=by omega
-    have hv: j≤4:=by omega
+    have hv:j≤4:=by omega
     interval_cases j <;> norm_num at s <;> try subst i
     all_goals first|assumption| (have d:i=3:=by omega;rw[d];exact F1) | (have d:i=2:=by omega;rw[d];exact F2) | (have d:i=1:=by omega;rw[d];exact F3)
   have H:OrdinaryOrder g.h 5:=by
@@ -92,7 +92,7 @@ theorem slope_order (fit:s.P.eval 0=0) (first:s.m 0=4)
     rw [er,map_mul,show C (X:L[X])*C r+C X^2*X=C X*(C r+C X*X) by ring,h,n] at H
     rw [bcut,pow_add] at H
     exact (mul_dvd_mul_iff_left (pow_ne_zero _ (C_ne_zero.mpr X_ne_zero))).mp H
-  have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw [←c]; exact sectionTail_eq r
+  have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw [←c];exact sectionTail_eq r
   have t:bcut (blow (shiftBi 0 (s.P.coeff 1) w)) (s.m 1+1):=by
     have a:=u.comp (X-C (sectionTail r))
     rw [comp_assoc,add_comp,C_comp,mul_comp,C_comp,X_comp] at a

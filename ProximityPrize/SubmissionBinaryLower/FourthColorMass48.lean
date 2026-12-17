@@ -24,25 +24,25 @@ variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 namespace Graph47
 noncomputable section
 variable (a:Graph47 D U P S r t u g ix loss)
-variable {M:Finset L} 
+variable {M:Finset L}
 
 namespace Ledger
-variable (b:Ledger U D P S r t u g ix) (w:Ground M U D P S r t u g)
-
+variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
 
 include a b w
 theorem mass48 (ct:ChartNative47 D) (ar:Area D)
     (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
-    (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
+    (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (sl:s≤516) (ts:tier D s B)
+    (fm:∀j∈U,1479141≤ good D P S t j C+loss)
     (ok:∀j∈U,∃l c:ℕ,
     shade49 D r t u ix l c s ∧
-    c+(S j).natDegree≤ r.natDegree ∧ 1479141≤ good D P S t j+l) :
-    U.card≤ B+7251 := by
-  let V:=U.filter fun j=>good D P S t j≤1480000
-  let W:=U.filter fun j=>¬good D P S t j≤1480000
+    c+(S j).natDegree≤ r.natDegree∧1479141≤ good D P S t j C+l):
+    U.card≤ B+7251:=by
+  let V:=U.filter fun j=>good D P S t j C≤1480000
+  let W:=U.filter fun j=>¬good D P S t j C≤1480000
   have split:V.card+W.card=U.card:=Finset.card_filter_add_card_filter_not ..
-  have up:=b.top48 a w ct ok ar span sl
-  have edge:=b.side48 a w ct ok
+  have up:=b.top48 a w ct ok fm cn ar span sl
+  have edge:=b.side48 a w ct ok fm cn
   have hi:W.card≤7251:=by
     apply Quintic47.high W (b.sites M) b.row
     · exact fun i hi=>(up i (Finset.mem_filter.mp hi).1).1
@@ -54,7 +54,7 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
     have regular:=(reg_card ar).2
     have bound:(targets D).card≤2097152:=Finset.card_image_le.trans regular
     have small:(bad D:ℤ)≤57222:=by exact_mod_cast (show bad D≤57222 from le_trans (bad_cap ar) (by decide))
-    have lower (j:K) (hj:j∈V) :=b.diag j (Finset.mem_filter.mp hj).1 (Finset.mem_filter.mp hj).2
+    have lower (j:K) (hj:j∈V):=b.diag j (Finset.mem_filter.mp hj).1 (Finset.mem_filter.mp hj).2
     have upper (j:K) (hj:j∈V):=up j (Finset.mem_filter.mp hj).1
     have pair (i:K) (hi:i∈V) (j:K) (hj:j∈V) (ne:i≠j):=
       (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1

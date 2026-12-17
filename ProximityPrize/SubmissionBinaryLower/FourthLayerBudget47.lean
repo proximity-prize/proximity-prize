@@ -18,7 +18,7 @@ variable {D:KerD45Data}
 
 open B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 
-def LayerBound47 (m:ℕ) : ℕ :=
+def LayerBound47 (m:ℕ):ℕ:=
   if m=1 then 490000000000000000
   else if m=2 then 275000000000000000
   else if m=3 then 165000000000000000
@@ -27,19 +27,18 @@ def LayerBound47 (m:ℕ) : ℕ :=
   else if m=12 then 90000010000
   else 1650000000000000000
 
-def LayerCap47 (m:ℕ) : ℤ :=
+def LayerCap47 (m:ℕ):ℤ:=
   if m=1 then 510
   else if m=2 then 501
   else if m=3 then 486
   else if m=5 then 452
   else if m=7 then 427
-  else if m=12 then 270
+  else if m=12 then 277
   else 516
 
-def LayerBudget47 (D:KerD45Data) (m loss:ℕ) : Prop :=
+def LayerBudget47 (D:KerD45Data) (m loss drop:ℕ):Prop:=
   325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
     1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+
-      (D.n1:ℤ)+(D.n3:ℤ))+8451200000*(loss:ℤ) ≤ LayerCap47 m * 10000000000
-
+      (D.n1:ℤ)+(D.n3:ℤ))+8451200000*(loss:ℤ)≤ LayerCap47 m*10000000000+892780000*(drop:ℤ)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfLocatorSpectrum6422
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
-
--- Source unit TerminalLocator6422.lean
-section UnitOfTerminalLocator6422
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -94,7 +93,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
 theorem locator_height_le_6422 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100)
+    (bn : D.gj 1≠0) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
     (j : ℕ) (a e : K[X]) (gd : A.secondG B = a ^ (2 ^ j)) (ed : B.den = e ^ (2 ^ j)) :
     j ≤ 19 := by
   have dg := (A.second_G_degree B bn width).2
@@ -153,12 +152,9 @@ attribute [local irreducible] Ndom
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
-
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfTerminalLocator6422
-
--- Source unit AlphaWallJoint6436.lean
-section UnitOfAlphaWallJoint6436
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -198,14 +194,11 @@ theorem extended_constant_zero_6436 (x : L) (P : K[X]) (d : P.natDegree=0) :
   rw [Finset.sum_singleton,d] at h
   omega
 
-
 end GlobalBridge
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallJoint6436
-
--- Source unit TerminalJetWitness44.lean
-section UnitOfTerminalJetWitness44
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -224,6 +217,7 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 noncomputable section
 
+section
 def Mass (G U : K[X]) (sites : Finset L) : ℤ :=
   ∑ x ∈ sites, if 0 < ord x (ext (planeMap G)) then ord x (ext (planeMap U)) else 0
 
@@ -329,29 +323,7 @@ theorem Frame.bound (f : Frame S P D h l p) (j : ℕ) (U : K[X])
   have h1 : (B:ℤ)+1 ≤ Mass (S.J^(2^j)) U sites := by omega
   linarith only [cap,upper,mul_le_mul_of_nonneg_left h1 (show 0≤(r:ℤ) by omega)]
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetWitness44
-
--- Source unit TerminalJetNative44.lean
-section UnitOfTerminalJetNative44
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators Classical
-open B6444Field
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
-local notation "emb" => (algebraMap BF64 K)
-attribute [local irreducible] Ndom
-noncomputable section
-
+section
 
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q : K[X]} {R T : E}
 
@@ -420,5 +392,6 @@ theorem prepare (A : NativeAlphaData s p q R T)
   exact frame.bound j U ys g rfl hm sites
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetNative44
+end

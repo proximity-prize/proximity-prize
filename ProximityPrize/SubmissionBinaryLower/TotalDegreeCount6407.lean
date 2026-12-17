@@ -8,17 +8,17 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-def spatialWidth (w W s J k r i : ℕ) : ℕ :=
-  let charge := k*(w-1)+r*w+2*i*w
-  if k+r≤ s ∧ k+r+2*i≤ J ∧ charge≤ W then (W-charge)/2+1 else 0
+def spatialWidth (w W s J k r i:ℕ):ℕ:=
+  let charge:=k*(w-1)+r*w+2*i*w
+  if k+r≤ s∧k+r+2*i≤ J∧charge≤ W then (W-charge)/2+1 else 0
 
-theorem spatialWidth_iff (w W s J k r i x : ℕ) :
+theorem spatialWidth_iff (w W s J k r i x:ℕ):
     x< spatialWidth w W s J k r i ↔
-      k+r≤ s ∧ k+r+2*i≤ J ∧ k*(w-1)+r*w+2*i*w+2*x≤ W := by
+      k+r≤ s∧k+r+2*i≤ J∧k*(w-1)+r*w+2*i*w+2*x≤ W:=by
   unfold spatialWidth
   dsimp only
   split_ifs with h
-  · obtain ⟨hs,hj,hw⟩ := h
+  · obtain ⟨hs,hj,hw⟩:=h
     simp only [hs,hj,true_and]
     omega
   · constructor
@@ -27,48 +27,38 @@ theorem spatialWidth_iff (w W s J k r i x : ℕ) :
     · rintro ⟨hs,hj,hw⟩
       exact (h ⟨hs,hj,by omega⟩).elim
 
-abbrev Book (w W s q T J : ℕ) :=
-  Σ k : Fin (s+1),Σ r : Fin 2,Σ i : Fin (J/2+1),
+abbrev Book (w W s q T J:ℕ):=
+  Σ k:Fin (s+1),Σ r:Fin 2,Σ i:Fin (J/2+1),
     Fin (spatialWidth w W s J k.val r.val i.val) × Fin (T+1-q*(k.val+r.val+2*i.val))
 
-noncomputable def bookEquiv (w W s q T J : ℕ) (hw : 0< w) :
+noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
     TotalSlots w W s q T J ≃ Book w W s q T J where
-  toFun a := by
-    obtain ⟨⟨⟨⟨k,r,i,x⟩,mem⟩,z⟩,cap⟩ := a
-    obtain ⟨hr,hs,hw'⟩ := (mem_kerDIdxFinset_iff w W s hw k r i x).mp mem
-    have hj : k+r+2*i≤ J := by change 2*i+r+k≤ J at cap; omega
-    have castZ : z.val< T+1-q*(k+r+2*i) := by
-      have zr := z.isLt
+  toFun a:=by
+    obtain ⟨⟨⟨⟨k,r,i,x⟩,mem⟩,z⟩,cap⟩:=a
+    obtain ⟨hr,hs,hw'⟩:=(mem_kerDIdxFinset_iff w W s hw k r i x).mp mem
+    have hj:k+r+2*i≤ J:=by change 2*i+r+k≤ J at cap;omega
+    have castZ:z.val< T+1-q*(k+r+2*i):=by
+      have zr:=z.isLt
       change z.val< T+1-q*(2*i+r+k) at zr
       rwa [show k+r+2*i=2*i+r+k by omega]
     exact ⟨⟨k,by omega⟩,⟨r,hr⟩,⟨i,by omega⟩,
       ⟨⟨x,(spatialWidth_iff w W s J k r i x).mpr ⟨hs,hj,hw'⟩⟩,⟨z.val,castZ⟩⟩⟩
-  invFun a := by
-    obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩ := a
-    have hh : x< spatialWidth w W s J k r i := hx
-    obtain ⟨hs,hj,hw'⟩ := (spatialWidth_iff w W s J k r i x).mp hh
-    let e : KerDIdx w W s := ⟨(k,r,i,x),(mem_kerDIdxFinset_iff w W s hw _ _ _ _).mpr ⟨hr,hs,hw'⟩⟩
-    have hz' : z< width q T e := by
+  invFun a:=by
+    obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
+    have hh:x< spatialWidth w W s J k r i:=hx
+    obtain ⟨hs,hj,hw'⟩:=(spatialWidth_iff w W s J k r i x).mp hh
+    let e:KerDIdx w W s:=⟨(k,r,i,x),(mem_kerDIdxFinset_iff w W s hw _ _ _ _).mpr ⟨hr,hs,hw'⟩⟩
+    have hz':z< width q T e:=by
       change z< T+1-q*(k+r+2*i) at hz
       change z< T+1-q*(2*i+r+k)
       rwa [show 2*i+r+k=k+r+2*i by omega]
-    have grade' : grade e.val≤ J := by change 2*i+r+k≤ J; omega
+    have grade':grade e.val≤ J:=by change 2*i+r+k≤ J;omega
     exact ⟨⟨e,⟨z,hz'⟩⟩,grade'⟩
-  left_inv a := by
-    obtain ⟨⟨⟨⟨k,r,i,x⟩,mem⟩,z⟩,cap⟩ := a
+  left_inv a:=by
+    obtain ⟨⟨⟨⟨k,r,i,x⟩,mem⟩,z⟩,cap⟩:=a
     rfl
-  right_inv a := by
-    obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩ := a
+  right_inv a:=by
+    obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
     rfl
-
-def volume (w W s J : ℕ) : ℕ :=
-  ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
-    spatialWidth w W s J k r i
-
-def moment (w W s J : ℕ) : ℕ :=
-  ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
-    spatialWidth w W s J k r i*(k+r+2*i)
-
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree

@@ -79,6 +79,5 @@ theorem even_flow (F G:K[X][X][X]) (s:ℕ) (hF:F.natDegree≤1)
     flow (F.coeff 0) (F.coeff 1) (F.resultant G 1 s)=0 := by
   rw [resultant_flow _ _ s hF hG dF dG,CharTwo.natCast_eq_mod,even,Nat.cast_zero,zero_mul,zero_mul]
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

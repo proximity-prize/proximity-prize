@@ -10,40 +10,40 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5200
 
-theorem branch128Mid {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S : ℤ}
-    (hk : 2*K=degK)
-    (hc : 4*c ≤ 4*zDen+degY)
-    (hl : Λ ≤ -H)
-    (hi : low ≤ nLow)
-    (hs41 : 4*S ≤ 21*(8*zDen+(degY-4*zDen))+12*max 0 (8*zDen+2*degK-4*degU-4*degR))
-    (all : ∀ (t' : ℤ) (P : Weight), Range43 t' H → (t'= -512 → zDen=0) → P.V=0 → 0≤ P.A ∧ 0≤ P.B ∧ P.C≤ P.B →
-      Valid45 t' gSpec45 P → 0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S)
-    (minY : 4*zDen+2*H≤ degY)
-    (hh : H=128) (b1 : degY≤4352) (cm : 100*joint≤43000+59*degY) :
-    GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree := by
-  have paid0 := all 128 ⟨11032,13699,6800,7274,24700,556,742,0,0,0,29516,38505,20673,29517,481⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl (by decide) validG48128MidK2
+theorem branch128Mid {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S:ℤ}
+    (hk:2*K=degK)
+    (hc:4*c≤4*zDen+degY)
+    (hl:Λ ≤ -H)
+    (hi:low≤nLow)
+    (hs41:4*S≤21*(8*zDen+(degY-4*zDen))+12*max 0 (8*zDen+2*degK-4*degU-4*degR))
+    (all: ∀ (t':ℤ) (P:Weight),Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C≤ P.B →
+      Valid45 t' gSpec45 P→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S)
+    (minY:4*zDen+2*H≤ degY)
+    (hh:H=128) (b1:degY≤4352) (cm:100*joint≤43000+59*degY):
+    GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree:=by
+  have paid0:=all 128 ⟨11032,13699,6800,7274,24700,556,742,0,0,0,29516,38505,20673,29517,481⟩ (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG48128MidK2
   simp only [Weight.score] at paid0
-  have paid1 := all 128 ⟨108893,138138,67659,72809,247000,5283,6618,0,0,0,494000,647170,323570,317463,5151⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl (by decide) validG48128MidK5
+  have paid1:=all 128 ⟨108893,138138,67659,72809,247000,5283,6618,0,0,0,494000,647170,323570,317463,5151⟩ (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG48128MidK5
   simp only [Weight.score] at paid1
-  have paid2 := all 128 ⟨1089024,1380981,673286,738340,2470000,59232,71868,0,0,0,2965969,3736343,889691,2672516,50097⟩ (by simpa [Range43] using hh) (fun h => by omega) rfl (by decide) validG49128MidK5
+  have paid2:=all 128 ⟨1089024,1380981,673286,738340,2470000,59232,71868,0,0,0,2965969,3736343,889691,2672516,50097⟩ (by simpa [Range43] using hh) (fun h=> by omega) rfl (by decide) validG49128MidK5
   simp only [Weight.score] at paid2
-  have level : 128≤ H := by clear * - hh;omega
-  have b0 : 4*zDen+256≤ degY := by linarith only [minY,level]
+  have level:128≤ H:=by clear * - hh;omega
+  have b0:4*zDen+256≤ degY:=by linarith only [minY,level]
   rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
   · rw [max_eq_left cut] at hs41
-    have q0 : 184155799450+85425*zDen+115518*degY+737900*nThree+516825*nOne ≤ 137900*(degK-4*db-2*dt)+342475*(degU-db-dt)+170000*(degR-db)+962625*nLow := by
+    have q0:184155799450+85425*zDen+115518*degY+737900*nThree+516825*nOne≤137900*(degK-4*db-2*dt)+342475*(degU-db-dt)+170000*(degR-db)+962625*nLow:=by
       linarith only [hk,hc,hl,hi,paid0,hs41,level,cm]
-    have q1 : 7351002479800+2701400*zDen+3133333*degY+49400000*nThree+32357000*nOne ≤ 5444650*(degK-4*db-2*dt)+13813800*(degU-db-dt)+6765900*(degR-db)+64717000*nLow := by
+    have q1:7351002479800+2701400*zDen+3133333*degY+49400000*nThree+32357000*nOne≤5444650*(degK-4*db-2*dt)+13813800*(degU-db-dt)+6765900*(degR-db)+64717000*nLow:=by
       linarith only [hk,hc,hl,hi,paid1,hs41,level,cm]
-    have q2 : 73895858951200+30035700*zDen+61539831*degY+296596900*nThree+88969100*nOne ≤ 54451200*(degK-4*db-2*dt)+138098100*(degU-db-dt)+67328600*(degR-db)+373634300*nLow := by
+    have q2:73895858951200+30035700*zDen+61539831*degY+296596900*nThree+88969100*nOne≤54451200*(degK-4*db-2*dt)+138098100*(degU-db-dt)+67328600*(degR-db)+373634300*nLow:=by
       linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
     exact .c5m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2)
   · rw [max_eq_right cut] at hs41
-    have q0 : 184155799450-203175*zDen+115518*degY+737900*nThree+516825*nOne ≤ 210050*(degK-4*db-2*dt)+198175*(degU-db-dt)+25700*(degR-db)+962625*nLow := by
+    have q0:184155799450-203175*zDen+115518*degY+737900*nThree+516825*nOne≤210050*(degK-4*db-2*dt)+198175*(degU-db-dt)+25700*(degR-db)+962625*nLow:=by
       linarith only [hk,hc,hl,hi,paid0,hs41,level,cm]
-    have q1 : 7351002479800-9661000*zDen+3133333*degY+49400000*nThree+32357000*nOne ≤ 8535250*(degK-4*db-2*dt)+7632600*(degU-db-dt)+584700*(degR-db)+64717000*nLow := by
+    have q1:7351002479800-9661000*zDen+3133333*degY+49400000*nThree+32357000*nOne≤8535250*(degK-4*db-2*dt)+7632600*(degU-db-dt)+584700*(degR-db)+64717000*nLow:=by
       linarith only [hk,hc,hl,hi,paid1,hs41,level,cm]
-    have q2 : 73895858951200-90197100*zDen+61539831*degY+296596900*nThree+88969100*nOne ≤ 84509400*(degK-4*db-2*dt)+77981700*(degU-db-dt)+7212200*(degR-db)+373634300*nLow := by
+    have q2:73895858951200-90197100*zDen+61539831*degY+296596900*nThree+88969100*nOne≤84509400*(degK-4*db-2*dt)+77981700*(degU-db-dt)+7212200*(degR-db)+373634300*nLow:=by
       linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
     exact .c5m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2)
 

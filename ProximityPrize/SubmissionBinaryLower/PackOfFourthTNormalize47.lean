@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfG45512Two
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
-
--- Source unit FourthMoveApply47.lean
-section UnitOfFourthMoveApply47
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -12,8 +11,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
 
 structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : Prop where
   low : kind.lowAllowance=0
@@ -110,10 +107,8 @@ theorem Point39.move47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   linarith only [v,y,z]
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthMoveApply47
-
--- Source unit FourthMoveSupport47.lean
-section UnitOfFourthMoveSupport47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -123,8 +118,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
 
 def MovePrice47 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : Prop := ∀
     (j : ℕ) (hj : 4 ≤ j)
@@ -191,8 +184,6 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
-
-
 theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero) : orderOneCredit D x=0 := by
   cases site with
   | zero i hx hi =>
@@ -206,10 +197,8 @@ theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero) : orderOneCredit D x=0
     omega
 end GlobalBridge
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthMoveSupport47
-
--- Source unit FourthTShape47.lean
-section UnitOfFourthTShape47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -219,9 +208,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
 
 structure TShape47 (i a h u y g G e p m K w r : ℤ) : Prop where
   low : i=0 ∨ i=1
@@ -349,10 +335,8 @@ theorem atMain (pos : 16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
 end TShape47
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTShape47
-
--- Source unit FourthTPoint47.lean
-section UnitOfFourthTPoint47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -362,9 +346,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
 
 theorem t_s47 (d L i B a b u y wr m K w e : ℤ)
     (l0:0 ≤ L) (l1:L ≤ 1) (i0:0 ≤ i) (i1:i ≤ 1) (bc:0 ≤ B) (bi:B ≤ i)
@@ -457,10 +438,8 @@ theorem so (bc:ℤ) (bci:bc ≤ kind.lowAllowance) (bcz:kind=.zero → bc=0) :
 end TPoint47
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTPoint47
-
--- Source unit FourthTNormalize47.lean
-section UnitOfFourthTNormalize47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -470,9 +449,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
 
 namespace TPoint47
 
@@ -531,4 +507,4 @@ theorem normalize :
 end TPoint47
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTNormalize47
+end

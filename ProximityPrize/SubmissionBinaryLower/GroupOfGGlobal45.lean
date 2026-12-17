@@ -6,9 +6,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfHasseCap41
 import ProximityPrize.SubmissionBinaryLower.GroupOfJMass46
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
-
--- Source unit AlphaSkipApply41.lean
-section UnitOfAlphaSkipApply41
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -18,7 +17,6 @@ open Point39
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
 
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
@@ -204,10 +202,8 @@ theorem Point39.apply41 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
   exact False.elim (hLf bad.2.2.2.2.2.1)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaSkipApply41
-
--- Source unit AlphaWallPole6435.lean
-section UnitOfAlphaWallPole6435
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 
 open Polynomial B6407NativePlace B6407TerminalResultant B6407Table4Common
@@ -239,10 +235,8 @@ theorem hasse_h_simple_pole {F : Type*} [Field F] (x : F) {J E P Q : F[X]}
   norm_num <;> omega
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-end UnitOfAlphaWallPole6435
-
--- Source unit GGlobal45.lean
-section UnitOfGGlobal45
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -281,7 +275,7 @@ theorem native_terminal_wall1_window_global_G45
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -774,4 +768,4 @@ theorem native_terminal_wall1_window_global_G45
 end GlobalBridge
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfGGlobal45
+end

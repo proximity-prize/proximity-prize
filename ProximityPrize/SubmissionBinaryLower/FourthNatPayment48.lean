@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,7 +30,7 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open AlphaTerminalLog6430
 open B6407H16Total (nativeExceptional)
@@ -44,61 +42,62 @@ open Family47.LinearJet.Pencil.Reduced
 open Family47.LinearJet.Pencil.Reduced.Equiv
 open B6407Prefix.Sphere47 (Tloss47)
 
-
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
 
 theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
-    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5551000)
-    (size:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3≤11400)
-    (small:(x.d u.z u.hz.mem).D.n0+(x.d u.z u.hz.mem).D.n1+(x.d u.z u.hz.mem).D.n3+
-      nativeExceptional (x.d u.z u.hz.mem).D≤90000)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     {U₀:K[X]} {ix:ℕ} (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
+    (safe:Bound50 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree)
     {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t))
     (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
     (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
     (o d B:ℕ) (tax:K→ℕ)
     (pass:Pulse48 (x.d u.z u.hz.mem).D v.t B o d)
-    (cost:B≤4200*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
-    (low:∀ z∈W,B≤4200*mass g Az z+tax z)
-    (mode:(o=0 ∧ d=0 ∧ tax=0) ∨ (o=1 ∧ 36≤ d ∧ d≤2000 ∧
-       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0 ∧ A.natDegree≤309000 ∧
-         a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)) :
-    FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q) := by
+    (cost:B≤7624*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
+    (tl:2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
+      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242403+2*(x.d u.z u.hz.mem).D.n3)+138824000)
+    (low:∀ z∈W,B≤7624*mass g Az z+tax z)
+    (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤2000 ∧
+       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+         a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)):
+    FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q):=by
   let a:=x.d u.z u.hz.mem
   have cap:∀ i,g.k i≤3:=by rw [←a.orders];exact x.kcap _ _
   obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
   have ex:=nascent (P:=P) (Az:=Az) a
   have js:=joint_positions (P:=P) (Az:=Az) a v.t
-  have tl:=led.toll
+  have small:=safe.marked B o d pass cost
+  have high:B≤120000000:=by have:=led.small;have:=led.few;omega
+  have blend:=safe.blend
   have tr:=led.small
-  have eff:=led.eff
+  have eff:=safe.eff
   unfold Pulse48 at pass
   rw [n0,n1,n3,a.weight,js] at pass
   rw [n0,n1,n3,a.weight] at tl
   rw [n0,n1,n3,ex,a.weight,js] at eff
-  rw [n0,n1,n3] at size
+  rw [n0,n1,n3,ex,a.weight,js] at blend
   rw [n0,n1,n3,ex] at small
   rw [n0] at cost
   let pick (y:K) (hy:y∈W):NativeAt g y (P y) (Az y):=x.d y (sub hy)
-  refine pay g hq win.lower wh (by have:=win.height;omega) (quartic_lower _ _ g.quartic) cap small
-    _ W P _ p0 (fun i h=>(Finset.mem_filter.mp h).2.1) ed dd 0 B o d ?_ Az
-    ?_ ?_ ?_ ?_ ?_ tax ?_ ?_ sz ?_ ?_ ?_ size mode
+  refine pay g hq win.lower wh (by have:=win.height;omega) (quartic_lower _ _ g.quartic) cap
+    _ W P _ p0 (fun i h=>(Finset.mem_filter.mp h).2.1) ed dd 0 B o d ⟨small,high⟩ ?_ Az
+    ?_ ?_ ?_ ?_ ?_ tax ?_ ?_ sz ?_ ?_ ?_ ?_ mode
   · rw [natDegree_normalize]
     exact pass
   · intro y hy
     rw [← (pick y hy).message]
     exact (pick y hy).D.hPdeg
   · intro y hy
-    have h := (pick y hy).D.hFvan
+    have h:=(pick y hy).D.hFvan
     rw [←KerD45Data.F,(pick y hy).contact,(pick y hy).message] at h
     exact h
   · intro y hy
     rw [←(pick y hy).fitSet]
     exact (show A48≤ B6407HybridP64.A by decide).trans (pick y hy).D.hAz_card
   · intro y hy i
-    have h := (pick y hy).fullFits i
+    have h:=(pick y hy).fullFits i
     rw [(pick y hy).fitSet,(pick y hy).message,(pick y hy).received] at h
     exact h
   · intro y hy i hi
@@ -111,7 +110,12 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
     omega
   · rw [natDegree_normalize]
     omega
-  · have eq := B6430StrongFourthGates.Motion48.part g cap
+  · have eq:=B6430StrongFourthGates.Motion48.part g cap
+    have te:(three g).card=count g.k 3:=rfl
+    unfold effective workload gate2Weight A48
+    rw [natDegree_normalize,te]
+    omega
+  · have eq:=B6430StrongFourthGates.Motion48.part g cap
     have te:(three g).card=count g.k 3:=rfl
     unfold effective workload gate2Weight A48
     rw [natDegree_normalize,te]
@@ -119,6 +123,5 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
 
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -4,9 +4,8 @@ import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
 import Mathlib.FieldTheory.Finite.Basic
-
--- Source unit B6401ResultantOrd.lean
-section UnitOfB6401ResultantOrd
+set_option autoImplicit false
+section
 set_option Elab.async false
 set_option maxHeartbeats 800000
 
@@ -668,10 +667,8 @@ theorem pow_dvd_resultant_exact {R : Type*} [CommRing R] (t : R)
 
 end B6401ResultantOrd
 end ProximityPrize.SubmissionBinaryLower
-end UnitOfB6401ResultantOrd
-
--- Source unit B6401KerDOrders.lean
-section UnitOfB6401KerDOrders
+end
+section
 set_option Elab.async false
 set_option maxHeartbeats 800000
 
@@ -1755,10 +1752,8 @@ lemma frobEquiv_symm_sq {F : Type*} [Field F] [Fintype F] [CharP F 2] (a : F) :
   change frobenius F 2 ((frobEquiv F).symm a) = a at h
   rwa [frobenius_def] at h
 
-
-
 end KerDLocalOrders
 
 end B6401KerDOrders
 end ProximityPrize.SubmissionBinaryLower
-end UnitOfB6401KerDOrders
+end

@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,14 +30,16 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     (d:∀z∈V,NativeAt g z (P z) (Az z))
-    (ch:∀z h,Charges (d z h).D t) (A:K[X]) (am:A.Monic) (ga:∀z h,GCD t ((d z h).D.gj 0) A) :
+    (ch:∀z h,Charges (d z h).D t) (A:K[X]) (am:A.Monic) (ga:∀z h,GCD t ((d z h).D.gj 0) A)
+    (tight:Bool) (duo:tight=true→∀z hz,loc (sites g t)∣t→loc (sites g t)∣(d z hz).D.gj 0 →
+       Fixed.DuoIn50 t (loc (sites g t)) (d z hz).D.F):
     ∃p:B6430StrongFourthGates.Motion48.Data g (sites g t) V P t,
-      p.E.natDegree=(sites g t).card ∧ p.D.natDegree+p.E.natDegree≤ t.natDegree := by
+      p.E.natDegree=(sites g t).card∧p.D.natDegree+p.E.natDegree≤ t.natDegree∧p.tight=tight:=by
   obtain ⟨z,hz⟩:=Finset.card_pos.mp (show 0< V.card by omega)
   obtain ⟨R,eq,rm,cop⟩:=et (d z hz) (ch z hz) (ga z hz) am V sz
   let E:=loc (sites g t)
@@ -47,17 +47,17 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
   have ea:E∣A:=⟨R,eq.trans (mul_comm _ _)⟩
   have ra:R∣A:=⟨E,eq⟩
   have at₁:A∣t:=(ga z hz).1
-  have ce (B:K[X]) (ba:B∣A) (y:K) (hy:y∈V) :
+  have ce (B:K[X]) (ba:B∣A) (y:K) (hy:y∈V):
       Mandatory.Center B (ca g.F) (cb g.F) g.F y (P y):=by
     obtain ⟨e0,e1⟩:=coords (d y hy)
     rw [←(d y hy).message]
     exact (ch y hy).center e0 e1 (d y hy).contact.symm (ba.trans at₁) (ba.trans (ga y hy).2.1)
-  have bd:R.natDegree+E.natDegree≤ t.natDegree:= by
-    have :=natDegree_le_of_dvd at₁ tm.ne_zero
+  have bd:R.natDegree+E.natDegree≤ t.natDegree:=by
+    have:=natDegree_le_of_dvd at₁ tm.ne_zero
     rwa [eq,natDegree_mul rm.ne_zero em.ne_zero] at this
   refine ⟨⟨R,E,ca g.F,cb g.F,rm,em,tm,ea.trans at₁,cop,coeff_cap g.F q 0,coeff_cap g.F q 1,
-    ?_,ce R ra,ce E ea,?_,?_,fun i hi=>loc_factor i (sites g t) hi,?_,
-    fun i hk hi=>free_sites (d z hz) (ch z hz) i hk hi V sz⟩,?_,?_⟩
+    ?_,ce R ra,ce E ea,?_,?_,fun i hi=>loc_factor i (sites g t) hi,?_,tight,?_,
+    fun i hk hi=>free_sites (d z hz) (ch z hz) i hk hi V sz⟩,?_,?_,rfl⟩
   · intro y hy
     rw [←(d y hy).contact]
     exact (ch y hy).shape
@@ -66,7 +66,7 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     have gd:GCD t (D.f1.eval D.P) A:=(ga y hy).dual
       ((dvd_pow_self _ (by decide:2≠0)).trans ((ch y hy).germ D.P))
     rw [←(d y hy).message,←(d y hy).contact,←KerD45Data.f1]
-    change ∃L:K[X],D.f1.eval D.P=R*E*L ∧ IsCoprime t L
+    change ∃L:K[X],D.f1.eval D.P=R*E*L∧IsCoprime t L
     rw [show R*E=A from eq.symm]
     exact gd.split ((ch y hy).simple_h at₁ (ga y hy).2.1 _)
   · intro y hy
@@ -77,6 +77,9 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
     rw [←(d y hy).fitSet,(d y hy).fullFits] at h
     rw [←(d y hy).message,B6407HybridP64.eval_linePow]
     exact h.trans ((d y hy).received i)
+  · intro tr y hy
+    rw [←(d y hy).contact]
+    exact duo tr y hy (ea.trans at₁) (ea.trans (ga y hy).2.1)
   · dsimp only
     exact loc_deg (sites g t)
   · dsimp only
@@ -84,6 +87,5 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
 
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -80,6 +80,5 @@ theorem pole_down (Q:BiPoly (Polynomial K)) (J:ℕ) (Qd:Q.natDegree≤ J)
       exact ih k (by omega)
   exact fun z hz k => H (J+1) k (by omega) z hz
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

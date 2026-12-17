@@ -14,24 +14,24 @@ set_option linter.unusedSectionVars false
 
 namespace Curve
 variable {g:Curve L} {n B:ℕ} (a:Core g n) (p:Forest g B)
-def mark (p:Forest g B) (n w:ℕ) : ℕ := if [0]∈p.deck.keys then w else 9425*n+w
-def singleton (L:Type) [Field L] (v:ℕ) (h:9000≤ v) : Deck L :=
+def mark (p:Forest g B) (n w:ℕ):ℕ:=if [0]∈p.deck.keys then w else 9425*n+w
+def singleton (L:Type) [Field L] (v:ℕ) (h:9000≤ v):Deck L:=
   ⟨{[0]},fun _=>v,by simp,fun _ _=>h⟩
 def boost (p:Forest g B) (n w:ℕ) (hw:9000≤ w):Deck L:=
   p.deck.overlay (singleton L (mark p n w) (by unfold mark;split_ifs<;> omega))
 
 variable (w:ℕ) (hw:9000≤ w)
-theorem boost_key : [0]∈(boost p n w hw).keys :=
+theorem boost_key:[0]∈(boost p n w hw).keys:=
   Finset.mem_union.mpr (Or.inr (Finset.mem_singleton_self _))
 
 include a in
-theorem boost_wt : (boost p n w hw).wt [0]=9425*n+w:=by
+theorem boost_wt:(boost p n w hw).wt [0]=9425*n+w:=by
   by_cases z:[0]∈p.deck.keys
   · simp [boost,Deck.overlay,singleton,mark,z,a.key_head p z]
   simp [boost,Deck.overlay,singleton,mark,z]
 
-theorem boost_higher (z:L) (v:[0,z]∈(boost p n w hw).keys) :
-    [0,z]∈p.deck.keys ∧ (boost p n w hw).wt [0,z]=p.deck.wt [0,z]:=by
+theorem boost_higher (z:L) (v:[0,z]∈(boost p n w hw).keys):
+    [0,z]∈p.deck.keys∧(boost p n w hw).wt [0,z]=p.deck.wt [0,z]:=by
   have h:[0,z]∈p.deck.keys:=by simpa [boost,Deck.overlay,singleton] using v
   exact ⟨h,by simp [boost,Deck.overlay,singleton,h]⟩
 
@@ -47,11 +47,11 @@ theorem boost_earn (s:g.Sect B):
     split_ifs with z
     · by_cases h:0< n
       · rw [mark,ite_eq_left (a.head_mem p s z h)]
-      unfold mark; split_ifs<;> omega
+      unfold mark;split_ifs<;> omega
     rfl
   by_cases v:s.P.eval 0=0
   · by_cases h:0< n
-    · have eq: (boost p n w hw).keys=p.deck.keys:=by
+    · have eq:(boost p n w hw).keys=p.deck.keys:=by
         simp [boost,Deck.overlay,singleton,a.head_mem p s v h]
       rw [Deck.count,eq,ite_eq_left v,ite_eq_left v]
       exact a.head_count p s v h

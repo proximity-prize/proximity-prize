@@ -47,7 +47,7 @@ theorem root_le (i:Fin 4):
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
     exact Finset.sum_le_sum (fun j hj=>p.one m _ t j (fun s hs=>best s
       (Finset.mem_biUnion.mpr ⟨j,hj,hs⟩)))
-  have empty (j:ℕ) (hj:j∈Finset.range B) : p.S j=∅:=by
+  have empty (j:ℕ) (hj:j∈Finset.range B):p.S j=∅:=by
     apply Finset.not_nonempty_iff_eq_empty.mp
     rintro ⟨s,hs⟩
     exact z ⟨s,Finset.mem_biUnion.mpr ⟨j,hj,hs⟩⟩
@@ -65,7 +65,7 @@ theorem total_roots:
 theorem total_price:
     5*(∑j∈Finset.range B,p.price f j)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
   have t:=f.plusV p.hp (p.S 0) (p.row 0).inj
-  have h:(∑j∈Finset.range B, if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
     rw [Finset.sum_ite_eq']
     split_ifs
     · exact t

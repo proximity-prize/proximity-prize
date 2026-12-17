@@ -1,15 +1,14 @@
--- Check the largest proofs in sequence.
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-
--- Source unit NativeCompanionBaseScalar6432.lean
-section UnitOfNativeCompanionBaseScalar6432
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 
 set_option autoImplicit false
+section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
@@ -47,22 +46,12 @@ theorem rowBase (p : Rows) (bs : 0≤ b ∧ b≤ i)
   clear hj par rel hl
   grind (splits := 35) -ring
 
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionBaseScalar6432
-
--- Source unit NativeCompanionProductScalar6432.lean
-section UnitOfNativeCompanionProductScalar6432
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
 
 set_option maxHeartbeats 6500000 in
 theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
@@ -256,142 +245,8 @@ theorem cutProduct37 (p : Rows) (bs : 0  ≤  b ∧ b  ≤  i)
       by_cases aa : a=0 <;> by_cases it : i=0 <;> omega
   linarith only [P]
 
-set_option maxHeartbeats 3200000 in
-theorem cutProduct38 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
-    (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
-    (boost : b=1 → a=0 → m+1 ≤ k+2*i)
-    (tiny : i=0 → m=0 → a=3 → h=1 → Z=1 → 2 ≤ k)
-    (ke : k%2=0) (v : ℤ) (prod : R+T-(R+T)%2 ≤ v)
-    (tp : 0 ≤ T+k+3*i)
-    (prior : 0 ≤ 234*k-260*Z+72*a+104*d-36*(a%2)+780*i-36*b+26*v) :
-    0 ≤ 24*k-24*Z+6*a+8*d-a%2+80*i-5*b+4*v := by
-  by_contra! bad
-  subst G j
-  have hm := p.plane
-  have hu := p.plane_upper
-  have kd := p.determinant
-  have ha := p.leading
-  have hh := p.middle
-  have hy : 0 ≤ y ∧ y ≤ 1 := by have := p.source; omega
-  have hi : 0 ≤ i ∧ i ≤ 1 := by have := p.site; omega
-  have ho := p.second_factor
-  have hf := p.factor
-  have hθ := p.wronskian
-  have hard (heavy : θ-m < (m+1)/2) :
-      θ-m-i-a=2*R ∧ (y+m+i-a ≤ 4*g ∨ m+i+(m+1)/2-2*d-1 ≤ 6*g) := by
-    have pol := p.polar heavy
-    refine ⟨pol, ?_⟩
-    have hq := p.second_wronskian
-    have lead := p.leading_odd
-    clear * - hq lead pol hθ ho
-    by_cases pos : 0 < θ-(m+1)/2-a
-    · right
-      have c : 2*((max 0 (θ-(m+1)/2-a)+1)/2)  ≤  θ-(m+1)/2-a+1 := by
-        clear * - pos; omega
-      omega
-    · left
-      have c : (max 0 (θ-(m+1)/2-a)+1)/2 = 0 := by clear * - pos; omega
-      rw [c] at lead
-      omega
-
-  have fac : a+h=4*d+3*y := by clear * - hf ho; omega
-  have fee : a ≤ 4*d+3*y+i := by clear * - fac hh; omega
-  have dd : -i ≤ d := by clear * - fee ha hi hy; omega
-  have kk : m-2*i ≤ k := by clear * - kd; omega
-  have pl := p.polar_lower
-  have rl : -m-2*i-2*a ≤ 4*R := by clear * - pl hu hm; omega
-  have ft := p.fourth
-  have hp := p.quartic
-  have he : i ≤ e ∧ e ≤ 1 := by have := p.site; omega
-  have pos : 0 < Z := by
-    clear * - bad kk hm rl prod tp bs dd hi ha prior ke boost
-    by_cases aa : a=0 <;> omega
-  obtain ⟨z1,z2⟩ := p.second_companion pos
-  have hz := p.denominator
-  have h4 : 4*Z ≤ π₀+1-y := by clear * - z2 ft hz hy; omega
-  have cc : π₀=a+3*i ∨ π₀=4*m+4*i-e ∨ π₀=2*m+a+2*i-h := by clear * - hp; omega
-  have weak : 19*(k+2*i)-24*Z+4*a+8*d+26*i-5*b-a%2 ≤ 3 := by
-    clear * - bad kk rl prod tp
-    omega
-  by_cases zero : m=0
-  · have eq : π₀=a+3*i := by clear * - hp hh hi he zero ha; omega
-    have d0 : Z ≤ k+3*i ∨ 4*Z ≤ a+3*i := by clear * - eq z2 hz tp hy; omega
-    have tight : k+2*i=0 := by
-      clear * - weak h4 eq kk zero fee bs hi hy ha
-      omega
-    by_cases small : i=1 ∧ a=0
-    · have nb : b=0 := by clear * - boost bs tight small zero;omega
-      clear * - nb h4 pos tp rl bad prod eq hy fee small tight zero
-      omega
-    have bound : 4*Z-3*i ≤ a := by
-      clear * - d0 tight hi ha pos bs boost zero small
-      by_cases it : i=0 <;> by_cases aa : a=0 <;> omega
-    clear * - bound tight rl prod tp bad fee ha hi bs zero hy
-    by_cases it : i=0 <;> by_cases ad : a=4*Z-3*i <;> omega
-  rcases cc with aa|mm|bb
-  · clear * - weak aa h4 kk hm zero fee bs hi hy ha ke
-    omega
-  · have tl : -m-i ≤ T := by clear * - mm ft he hi; omega
-    have alt : Z ≤ -R ∨ Z+g ≤ m+i := by clear * - z1 tl hz; omega
-    rcases alt with hr|hg
-    · have zm : Z ≤ m+i := by clear * - h4 mm he hi hy;omega
-      have tinyK : k+2*i=2 := by
-        have crude : 4*(k+2*i)+i ≤ 10 := by clear * - weak hr rl zm kk hi hy bs fee;omega
-        clear * - crude hi kk hm zero ke;omega
-      have ap : a ≤ 4 := by clear * - weak zm kk tinyK fee bs hi hy;omega
-      clear * - hr rl zm kk ha hi hy bs hm zero prod bad tl tinyK ap fee
-      interval_cases a <;> by_cases it : i=0 <;> omega
-    · have bill : 24*(k+2*i-m)-4*m+6*a+8*d-a%2+4*i-5*b+24*g+4*R ≤ 3 := by
-        clear * - hg tl prod bad;omega
-      have ex (az : a=0) : b ≤ k+2*i-m := by clear * - boost az kk bs hi;omega
-      by_cases heavy : θ-m < (m+1)/2
-      · obtain ⟨pp,f⟩ := hard heavy
-        have cost : 24*(k+2*i-m)-6*m+4*a+12*d-a%2+2*i-5*b+28*g+2*y ≤ 3 := by
-          clear * - bill pp ho hθ;omega
-        rcases f with f|f
-        · have cheap : 24*(k+2*i-m)+4*g+4*d+i+2*y ≤ 4 := by clear * - cost f fee bs;omega
-          have kt : k+2*i=m ∧ 2≤ m ∧ m%2=0 := by
-            clear * - cheap kk hm zero ke dd hi g0 hy;omega
-          have constraints : 0 ≤ d ∧ d ≤ 1 ∧ g ≤ 1 := by
-            clear * - cheap hi hy ha dd fee cost ex bs kk f g0 kt
-            by_cases z : d<0 <;> omega
-          have shape : d=0 ∧ g=0 ∧ y=1 ∧ a=3+i ∧ m=2 := by
-            clear * - cheap f cost hi hy ha constraints fee bs g0 kt
-            obtain ⟨dl,dh,gh⟩ := constraints
-            interval_cases d <;> interval_cases g <;> by_cases q : a ≤ 3 <;> omega
-          clear * - shape kt pp hθ ho bs hi tl prod hg bad
-          by_cases it : i=0 <;> omega
-        · have cheap : 24*(k+2*i-m)+4*g+4*d+4*a+6*i-5*b+2*y-a%2 ≤ 7 := by
-            clear * - cost f;omega
-          have kt : k+2*i=m ∧ 2≤ m ∧ m%2=0 := by
-            clear * - cheap kk hm zero ke dd hi g0 hy ha bs;omega
-          have constraints : 0 ≤ d ∧ d ≤ 2 ∧ g ≤ 2 := by
-            clear * - cheap hi hy ha dd fee cost ex bs kk f g0 kt
-            by_cases z : d<0 <;> omega
-          have shape : d=1 ∧ g=0 ∧ y=0 ∧ a=0 ∧ i=0 ∧ m=2 := by
-            clear * - cheap f cost hi hy ha constraints fee bs g0 kt ex pp hθ ho
-            have ap : a ≤ 2 := by clear * - cheap constraints kt hi bs hy g0;omega
-            interval_cases a <;> by_cases gg : g=0 <;> by_cases it : i=0 <;> omega
-          clear * - shape kt pp hθ ho bs hi tl prod hg bad
-          omega
-      · have lo : (m+1)/2-i ≤ a+2*R := by clear * - heavy pl;omega
-        have cheap : 24*(k+2*i-m)+4*a+4*d-a%2+2*i-5*b+20*g-2*y ≤ 3 := by
-          clear * - bill heavy lo hθ ho;omega
-        clear * - cheap bill heavy kk lo hi hy ha fee bs hm zero g0 ke ex hθ ho dd
-        by_cases aa : a=0 <;> by_cases it : i=0 <;> omega
-  · clear * - weak bb h4 kk ha fac hi hy bs he hm zero fee ke hh
-    omega
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionProductScalar6432
-
--- Source unit NativeCompanionQuotientScalar6432.lean
-section UnitOfNativeCompanionQuotientScalar6432
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
@@ -626,7 +481,6 @@ theorem rowQuotient (p : Rows) (bs : 0≤ b ∧ b≤ i)
     clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm
     omega
 
-
 set_option maxHeartbeats 6500000 in
 theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     (g0 : 0 ≤ g) (gg : g=G) (yy : y=j)
@@ -741,16 +595,8 @@ theorem cutQuotient37 (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm rel
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionQuotientScalar6432
-
--- Source unit NativeCompanionLogScalar6432.lean
-section UnitOfNativeCompanionLogScalar6432
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
@@ -817,16 +663,8 @@ theorem rowLog (p : Rows) (bs : 0≤ b ∧ b≤ i)
     have eq : m=k+2*i := by omega
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionLogScalar6432
-
--- Source unit NativeCompanionNonzeroScalar6432.lean
-section UnitOfNativeCompanionNonzeroScalar6432
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b : ℤ}
@@ -861,5 +699,6 @@ theorem rowNonzero (p : Rows) (bs : 0≤ b ∧ b≤ i) (g0 : 0≤ g) (G0 : 0≤ 
   clear p
   grind (splits := 35) (liaSteps := 50000) -ring
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end UnitOfNativeCompanionNonzeroScalar6432
+end

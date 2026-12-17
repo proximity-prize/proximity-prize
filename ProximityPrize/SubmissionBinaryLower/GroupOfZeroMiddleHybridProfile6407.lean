@@ -2,16 +2,15 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-import Mathlib.Algebra.Polynomial.RingDivision
-import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionInfinity6434
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularExceptions
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
-
--- Source unit ZeroP0Protocol6407.lean
-section UnitOfZeroP0Protocol6407
+import Mathlib.Algebra.Polynomial.RingDivision
+import ProximityPrize.SubmissionBinaryLower.GroupOfExteriorGraphCapture6411
+set_option autoImplicit false
+section
 set_option Elab.async false
 -- merged module ZeroP0Specialization6407
 section Merged_ZeroP0Specialization6407
@@ -198,10 +197,8 @@ end Specialization
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroP0P64
 
 end Merged_ZeroP0Specialization6407
-end UnitOfZeroP0Protocol6407
-
--- Source unit NativeDenominatorProtocol6407.lean
-section UnitOfNativeDenominatorProtocol6407
+end
+section
 set_option Elab.async false
 
 -- merged module NativeDenominator6407
@@ -240,7 +237,7 @@ theorem coefficient_mixed_height (F : ContactPoly (Polynomial K)) (q H k j a : �
   · have h := (mixed_le_iff q H F).mp height k j a zero
     exact (Nat.le_add_right _ _).trans h
 
-private theorem exception_bound (t q : ℕ) (ht : t≤370126) :
+private theorem exception_bound (t q : ℕ) (ht : t≤373126) :
     (2*t+3)*(106*q)≤100000000*q := by
   rw [←Nat.mul_assoc]
   exact Nat.mul_le_mul_right q (by omega : (2*t+3)*106≤100000000)
@@ -248,7 +245,7 @@ private theorem exception_bound (t q : ℕ) (ht : t≤370126) :
 /-- The native degree of the logarithmic denominator is constant across the
 remaining seeds after excluding a finite set of at most one hundred million per power. -/
 theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
-    (weightHi : f.WF≤5613000) (height : mixed q f.F<106*q) :
+    (weightHi : f.WF≤5616000) (height : mixed q f.F<106*q) :
     ∃ (den : K[X][X]) (E : Finset K), IsReduced ((f.F.coeff 1).coeff 4) den ∧
       E.card≤100000000*q ∧
       ∀ z∉E,∀ (P : K[X]) (Az : Finset I),∀ d : NativeAt f z P Az,
@@ -263,7 +260,7 @@ theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ 
   obtain ⟨g,d,gn,dn,_,ad,ae,prim⟩ := exists_primitive_denominator a an
   have red : IsReduced a d := ⟨dn,prim,g,gn,ad,ae⟩
   have part := factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red
-  have ddeg : d.natDegree≤370126 := by
+  have ddeg : d.natDegree≤373126 := by
     have w := part.2.1
     rw [f.fw] at w
     change d.natDegree+4*1048575+(1048575-1)≤ f.WF at w
@@ -278,7 +275,6 @@ theorem stable_denominator_small {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ 
   intro z hz P Az n
   rw [n.leading_specialization]
   exact (keep z hz).2
-
 
 theorem NativeAt.middle_specialization {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
     {z : K} {P : K[X]} {Az : Finset I} (n : NativeAt f z P Az) :
@@ -347,40 +343,419 @@ local notation "I" => BinaryIRSProfile.Index
 
 abbrev denominatorReserve (q : ℕ) := 2000000000*q
 
-
-private theorem widen {u₀ u₁ : I→ K} {q : ℕ} {S E : Finset K}
-    {P : K→ K[X]} {Az : K→ Finset I} {cap total : ℕ}
-    (p : FamilyPayment u₀ u₁ q (S\E) P Az cap)
-    (r : E.card+cap≤ total) : FamilyPayment u₀ u₁ q S P Az total := by
-  classical
-  obtain ⟨E',n,parts,cost,sub,cov,price,num⟩ := p
-  refine ⟨E∪E',n,parts,cost,fun i => (sub i).trans Finset.sdiff_subset,?_,price,?_⟩
-  · intro z hz
-    by_cases he : z∈E
-    · exact Finset.mem_union_left _ (Finset.mem_union_left _ he)
-    · rcases Finset.mem_union.mp (cov (Finset.mem_sdiff.mpr ⟨hz,he⟩)) with h|h
-      · exact Finset.mem_union_left _ (Finset.mem_union_right _ h)
-      · exact Finset.mem_union_right _ h
-  · have h := Finset.card_union_le E E'
-    omega
-
-private theorem small_payment {u₀ u₁ : I→ K} {q : ℕ} {S : Finset K}
-    {P : K→ K[X]} {Az : K→ Finset I} {cap : ℕ} (h : S.card≤ cap) :
-    FamilyPayment u₀ u₁ q S P Az cap := by
-  exact ⟨S,0,Fin.elim0,Fin.elim0,fun i => Fin.elim0 i,Finset.subset_union_left,
-    fun i => Fin.elim0 i,by simpa only [Finset.univ_eq_empty,Finset.sum_empty,add_zero] using h⟩
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 
 end Merged_NativeDenominatorProtocol6407
-end UnitOfNativeDenominatorProtocol6407
+end
+section
+set_option Elab.async false
 
--- Source unit ExteriorInterpolation6411.lean
-section UnitOfExteriorInterpolation6411
+namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
+
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
+open B6402SeedCoordinates B6402PrimarySystem B6402MixedDegree B6402FibreSlice
+open B6402ExceptionalSystem B6402ExceptionalSupport B6407LabelFibre B6402RegularWitness
+open P64LineOrder P64Found
+open B6401Params (wY)
+open B6407HybridP64 (linePow)
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 5500
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation (priority := high) "X" => Polynomial.X
+
+private theorem derivative_free_shape (F : ContactPoly (Polynomial K)) (slope : F.natDegree=1)
+    (inv : contactDeriv F=0) :
+    (F.coeff 1).derivative=0 ∧ (F.coeff 0).derivative=dXBi (F.coeff 1) := by
+  have f2 : F.coeff 2=0 := coeff_eq_zero_of_natDegree_lt (by omega)
+  have z : dXBi (0 : BiPoly (Polynomial K))=0 := by ext j a; simp [coeff_dXBi]
+  constructor
+  · have h := congrArg (fun g : ContactPoly (Polynomial K) => g.coeff 2) inv
+    simpa [coeff_contactDeriv,f2,z] using h
+  · have h := congrArg (fun g : ContactPoly (Polynomial K) => g.coeff 1) inv
+    simp only [coeff_contactDeriv,one_ne_zero,ite_false,Nat.sub_self,coeff_zero] at h
+    linear_combination h-CharTwo.add_self_eq_zero (dXBi (F.coeff 1))
+
+private theorem quartic_shape {R : Type*} [CommRing R] [CharP R 2]
+    (p : R[X]) (dg : p.natDegree≤4) (even : p.derivative=0) (middle : p.coeff 2=0) :
+    p=C (p.coeff 0)+C (p.coeff 4)*X^4 := by
+  have first : p.coeff 1=0 := by
+    have h := congrArg (fun q : R[X] => q.coeff 0) even
+    simpa [coeff_derivative] using h
+  have third : p.coeff 3=0 := by
+    have h := congrArg (fun q : R[X] => q.coeff 2) even
+    simpa only [coeff_derivative,show 2+1=3 by decide,Nat.cast_ofNat,CharTwo.two_eq_zero,zero_add,mul_one,coeff_zero] using h
+  rw [C_mul_X_pow_eq_monomial]
+  apply Polynomial.ext
+  intro n
+  by_cases hi : n≤4
+  · interval_cases n <;> simp [first,third,middle,coeff_monomial]
+  · simp [coeff_eq_zero_of_natDegree_lt (dg.trans_lt (by omega : 4< n)),coeff_monomial,coeff_C,
+      show n≠0 by omega,show n≠4 by omega,show 4≠n by omega]
+
+private theorem shifted_quartic (x : K) (y : K[X]) (p : BiPoly (Polynomial K))
+    (form : p=C (p.coeff 0)+C (p.coeff 4)*X^4) :
+    ordinateHom x y p=
+      C (((p.coeff 0).eval (C x))+((p.coeff 4).eval (C x))*y^4)+
+      C ((p.coeff 4).eval (C x))*X^4 := by
+  have t : (X+C y : K[X][X])^4=X^4+(C y)^4 := by
+    rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
+  calc
+    ordinateHom x y p=ordinateHom x y (C (p.coeff 0)+C (p.coeff 4)*X^4) :=
+      congrArg (ordinateHom x y) form
+    _=_ := by
+      unfold ordinateHom
+      simp only [RingHom.comp_apply,coe_compRingHom,Polynomial.coe_mapRingHom,Polynomial.map_add,
+        Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,
+        Polynomial.coe_evalRingHom,add_comp,mul_comp,C_comp,pow_comp,X_comp,t,map_mul,map_pow,map_add]
+      ring
+
+private theorem shifted_free_cubic (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
+    (slope : F.natDegree=1) (inv : contactDeriv F=0)
+    (deg : (F.coeff 1).natDegree≤4) (mid : (F.coeff 1).coeff 2=0) :
+    (ordinateHom x y (F.coeff 0)).coeff 3=0 := by
+  have sd := derivative_free_shape F slope inv
+  have form := quartic_shape (F.coeff 1) deg sd.1 mid
+  have dx : dXBi (F.coeff 1)=C ((dXBi (F.coeff 1)).coeff 0)+C ((dXBi (F.coeff 1)).coeff 4)*X^4 := by
+    rw [C_mul_X_pow_eq_monomial]
+    apply Polynomial.ext
+    intro j
+    simp only [coeff_dXBi]
+    have h := congrArg (fun p : BiPoly (Polynomial K) => p.coeff j) form
+    rw [C_mul_X_pow_eq_monomial] at h
+    by_cases a : j=0
+    · subst j; simp
+    by_cases b : j=4
+    · subst j; simp
+    · simp [a,b,show 4≠j from Ne.symm b] at h
+      simp [h,coeff_C,a,b,show 4≠j from Ne.symm b]
+  have ds : (ordinateHom x y (F.coeff 0)).derivative=ordinateHom x y ((F.coeff 0).derivative) := by
+    change (taylor y (evalXAt (F.coeff 0) x)).derivative =
+      taylor y (evalXAt ((F.coeff 0).derivative) x)
+    unfold evalXAt
+    rw [←taylor_derivative,derivative_map]
+  rw [sd.2,shifted_quartic x y _ dx] at ds
+  have h (a b : K[X]) : (C a+C b*X^4 : K[X][X]).coeff 2=0 := by
+    rw [coeff_add,coeff_C,ite_eq_right (by decide : (2:ℕ)≠0),coeff_C_mul_X_pow,
+      ite_eq_right (by decide : (2:ℕ)≠4),zero_add]
+  have e := (congrArg (fun p : K[X][X] => p.coeff 2) ds).trans (h _ _)
+  simpa [coeff_derivative,CharTwo.two_eq_zero] using e
+
+/-- At an exceptional order-two node, the cubic coefficient of the free
+fibre also vanishes, leaving a nonzero tail of degree at most one. -/
+theorem exceptional_two_of_zero_middle {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
+    (height : mixed q f.F≤ H) (mid : (f.F.coeff 1).coeff 2=0) (i : I)
+    (two : f.k i=2) (exception : exceptional f i) :
+    ∃ L : Fibre K,L≠0 ∧ Bounds L 0 1 H ∧
+      (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(X:Fibre K)^4*L := by
+  let x := BinaryIRSProfile.domain i
+  let y := linePow u₀ u₁ q i
+  let g := ordinateHom x y (f.F.coeff 0)
+  obtain ⟨A,ad,al,ae⟩ := tail_data f i exception
+  have z : g.coeff 3=0 := shifted_free_cubic f.F x y f.slope f.invariant f.quartic.le mid
+  have expr : g=X^3*A := by simpa only [two] using ae
+  rw [expr,coeff_X_pow_mul',ite_eq_left le_rfl,show 3-3=0 by decide] at z
+  obtain ⟨L,Lf⟩ := X_dvd_iff.mpr z
+  have Ln : L≠0 := by
+    intro h
+    have a : A=0 := by rw [Lf,h,mul_zero]
+    exact leading_ne f i exception (by rw [←al,a,leadingCoeff_zero])
+  have hd : L.natDegree≤1 := by
+    rw [Lf,natDegree_mul X_ne_zero Ln,natDegree_X,two] at ad
+    omega
+  have hz (j : ℕ) : (L.coeff j).natDegree≤ H := by
+    have h := tail_seed_cap f i height exception A ae (j+1)
+    rw [Lf,coeff_X_mul] at h
+    exact h
+  let Q : Fibre K := L.map C
+  have hp : (localized x y f.fc).coeff 0=g.map C := by
+    have ex : ordinateHom x y (f.F.coeff 1)=0 := by
+      change taylor y (evalXAt (f.F.coeff 1) x)=0
+      rw [show evalXAt (f.F.coeff 1) x=0 from exception,map_zero]
+    change (localized x y f.fc).coeff 0=_
+    rw [localized_slice,←f.eq,linear_slice _ _ f.F f.slope.le,ex,Polynomial.map_zero,zero_mul,add_zero]
+  have eq : g=X^4*L := by
+    rw [expr,Lf,←mul_assoc,←pow_succ]
+  refine ⟨Q,(Polynomial.map_ne_zero_iff C_injective).mpr Ln,?_,?_⟩
+  · have support (a j l : ℕ) (nz : c3 Q a j l≠0) : a=0 ∧ j≤1 ∧ l≤ H := by
+      have a0 : a=0 := by
+        by_contra n
+        apply nz
+        simp [Q,c3,coeff_map,coeff_C,n]
+      have ne : (L.coeff j).coeff l≠0 := by
+        simpa only [Q,c3,coeff_map,coeff_C_zero,a0] using nz
+      exact ⟨a0,(le_natDegree_of_ne_zero (fun h => ne (by rw [h,coeff_zero]))).trans hd,
+        (le_natDegree_of_ne_zero ne).trans (hz j)⟩
+    exact ⟨fun a j l e => by simp [(support a j l e).1],
+      fun a j l e => by simpa using (support a j l e).2.1,
+      fun a j l e => by simpa using (support a j l e).2.2⟩
+  · change (localized x y f.fc).coeff 0=_
+    rw [hp,eq,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
+
+end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
+end
+section
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6402HardFactor B6407NativeLabelAssembly
+open B6407MixedTotal (regular three)
+open B6407LabelFibre (exceptional)
+open B6407MixedGradedShear (resultantOrder)
+open B6401FactorBound (G_val)
+open B6407GateOrdinary (fit_counts_sum forced_a3)
+open scoped Classical BigOperators
+set_option autoImplicit false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+noncomputable def finiteOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (marks : Bool := true) : Finset I :=
+  if marks then Finset.univ.filter (fun i => f.k i=1 ∧ exceptional f i) else ∅
+
+theorem finiteOnes_spec {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q} {marks : Bool}
+    {i : I} (hit : i∈finiteOnes f marks) : f.k i=1 ∧ exceptional f i := by
+  unfold finiteOnes at hit
+  split_ifs at hit
+  · exact (Finset.mem_filter.mp hit).2
+  · simp at hit
+
+theorem all_three_fits {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
+    three f⊆Az := by
+  intro i hi
+  rw [←d.fitSet]
+  exact d.forcedFits i (d.orders ▸ (Finset.mem_filter.mp hi).2)
+
+theorem charge_identity {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
+    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) :
+    G_val f.WF f.k Az=(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1)) := by
+  have gp : G_val f.WF f.k Az=G_val d.D.W_F d.D.k d.D.Az := by rw [d.weight,d.orders,d.fitSet]
+  rw [gp,gap_native]
+  rw [Finset.sum_sub_distrib,←Finset.mul_sum,Finset.sum_const,nsmul_eq_mul,←Nat.cast_sum]
+  have s := fit_counts_sum d cap id
+  have a := d.D.a_sum_eq_card
+  rw [d.fitSet] at a
+  simp only [id_eq,zero_mul,zero_add,one_mul] at s
+  rw [s,d.weight]
+  push_cast
+  have h3 := forced_a3 d cap
+  omega
+
+end ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
+end
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6402HardFactor B6407LabelFibre
+open scoped Classical
+set_option autoImplicit false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+noncomputable def regularOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+  Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
+
+theorem regular_one_count {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) :
+    (regularOnes f).card=B6407GateOrdinary.count f.k 1-(B6407BetaMarked.finiteOnes f).card := by
+  classical
+  let allOnes := Finset.univ.filter (fun i : I => f.k i=1)
+  have h := Finset.card_filter_add_card_filter_not (s:=allOnes) (exceptional f)
+  have e₀ : allOnes.filter (exceptional f)=B6407BetaMarked.finiteOnes f := by
+    simp only [allOnes,B6407BetaMarked.finiteOnes,Bool.true_eq,ite_true,Finset.filter_filter]
+  have e₁ : allOnes.filter (fun i => ¬exceptional f i)=regularOnes f := by
+    simp only [allOnes,regularOnes,Finset.filter_filter]
+  rw [e₀,e₁] at h
+  change (B6407BetaMarked.finiteOnes f).card+(regularOnes f).card=B6407GateOrdinary.count f.k 1 at h
+  omega
+
+end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
+end
+section
+set_option Elab.async false
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
+
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6402HardFactor B6407NativeLabelAssembly
+open B6407LabelFibre (exceptional)
+open B6407MixedTotal (regular three)
+open B6407MixedGradedShear (resultantOrder)
+open B6401FactorBound (G_val)
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxRecDepth 5500
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+structure Plan where
+  m : ℕ
+  s : ℕ
+  b : ℕ
+  J : ℕ
+  boost : ℕ
+  seed : ℕ
+  r : ℕ
+  u : ℕ
+  v : ℕ
+
+def Plan.base (p : Plan) : ℕ := p.m-p.b
+
+noncomputable def regularSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+  Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ ¬exceptional f i
+
+noncomputable def exceptionalSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+  Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ exceptional f i
+
+noncomputable def ex1 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+  Finset.univ.filter fun i => f.k i=1 ∧ exceptional f i
+
+noncomputable def ex2 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
+  Finset.univ.filter fun i => f.k i=2 ∧ exceptional f i
+
+noncomputable def missed {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
+  if f.k i=1 then (if exceptional f i then p.u else p.r)
+  else if f.k i=2 then (if exceptional f i then p.v else p.b) else 0
+
+noncomputable def primary {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
+  p.base+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
+
+noncomputable def primaryTest {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
+  primary p f i-(if f.k i=1 then p.s else 0)
+
+noncomputable def tailDegree {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+  if f.k i=1 then 4 else 1
+
+noncomputable def tailPower {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
+  if f.k i=1 then 1 else 4
+
+theorem missed_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
+    (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
+  have possible : f.k i=1 ∨ f.k i=2 := by
+    by_contra h
+    push_neg at h
+    exact n (by simp [missed,h.1,h.2])
+  by_cases a : exceptional f i
+  · exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
+  · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
+
+private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
+    (subset : B⊆A) (fit : 1481948≤ A.card) (base boost : ℕ) (pos : 0< base) (miss : J→ℕ) :
+    2*(base*1481948+(∑ i,miss i)+boost*B.card)-1 <
+      ∑ i,if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i := by
+  have h (i : J) :
+      (if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i) =
+      ((if i∈A then 2*base else 0)+2*miss i+(if i∈B then 2*boost else 0)) := by
+    by_cases fit : i∈A
+    · simp only [ite_eq_left fit]
+      split_ifs <;> ring
+    · have n : i∉B := fun x => fit (subset x)
+      simp [fit,n]
+  simp only [h,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
+    Finset.sum_const,Finset.mul_sum,nsmul_eq_mul,Nat.cast_id]
+  calc
+    _ < 2*(base*1481948+(∑ i,miss i)+boost*B.card) := by
+      apply Nat.sub_lt _ (by decide)
+      positivity
+    _ ≤ 2*(base*A.card+(∑ i,miss i)+boost*B.card) :=
+      Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.add_le_add_right (Nat.mul_le_mul_left _ fit) _) _)
+    _ = _ := by
+      simp only [←Finset.mul_sum]
+      ring
+
+private theorem sum_ite_card {J : Type} [Fintype J] [DecidableEq J] (s : Finset J) (c : ℕ) :
+    (∑ i : J, if i ∈ s then c else 0) = c * s.card := by
+  classical
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const, smul_eq_mul, mul_comm]
+
+theorem missed_sum_r0 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
+    (cap : ∀ i,f.k i≤3) :
+    (∑ i,missed p f i)=p.b*(regular f).card+p.u*(ex1 f).card+p.v*(ex2 f).card := by
+  have pt (i : I) : missed p f i=
+      (if i∈regular f then p.b else 0)+(if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0) := by
+    have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
+      simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
+    have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
+      simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
+    have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
+      simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [hreg, hex1, hex2]
+    have hk := cap i
+    by_cases h1 : f.k i = 1
+    · by_cases e : exceptional f i <;> simp [missed, hr, h1, e]
+    · by_cases h2 : f.k i = 2
+      · by_cases e : exceptional f i <;> simp [missed, hr, h1, h2, e]
+      · simp [missed, hr, h1, h2]
+  calc (∑ i, missed p f i)
+      = ∑ i, ((if i ∈ regular f then p.b else 0) + (if i ∈ ex1 f then p.u else 0) + (if i ∈ ex2 f then p.v else 0)) :=
+        Finset.sum_congr rfl fun i _ => pt i
+    _ = (∑ i, if i ∈ regular f then p.b else 0) + (∑ i, if i ∈ ex1 f then p.u else 0) +
+        (∑ i, if i ∈ ex2 f then p.v else 0) := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+    _ = p.b * (regular f).card + p.u * (ex1 f).card + p.v * (ex2 f).card := by
+        rw [sum_ite_card, sum_ite_card, sum_ite_card]
+
+theorem primary_r0_eq {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (hb : p.boost=0)
+    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) (i : I) :
+    primary p f i=p.base+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
+      ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) := by
+  have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
+    simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hthr : i ∈ three f ↔ f.k i = 3 := by
+    simp only [three, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
+    simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
+    simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [hreg, hthr, hex1, hex2]
+  by_cases h1 : f.k i = 1
+  · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, e, Nat.add_assoc]
+  · by_cases h2 : f.k i = 2
+    · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, h2, e, Nat.add_assoc]
+    · by_cases h3 : f.k i = 3 <;> simp [primary, missed, hr, hb, h1, h2, h3, Nat.add_assoc]
+
+private theorem order_at_zm (base s k r t e l : ℕ) (hk : k≤3)
+    (eq : resultantOrder (base+r+t+e) k s≤ l+2*r) :
+    (2*(base:ℤ))+2*t+(s:ℤ)*(2*(k:ℤ)-1)≤ l := by
+  interval_cases k <;> simp [resultantOrder] at eq <;> omega
+
+private theorem sum_ite_inter_card {J : Type} [DecidableEq J] (A B : Finset J) (hBA : B ⊆ A) (c : ℤ) :
+    (∑ i ∈ A, if i ∈ B then c else 0) = c * (B.card : ℤ) := by
+  classical
+  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr hBA,
+    Finset.sum_const, nsmul_eq_mul, mul_comm]
+
+theorem order_sum_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
+    (hboost : p.boost=0) (hr : p.r=0)
+    {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
+    (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) (L : I→ℕ)
+    (low : ∀ i,resultantOrder (primary p f i) (f.k i) p.s≤ L i+(if i∈regular f then 2*p.b else 0)) :
+    (2*(p.base:ℤ))*Az.card+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ) := by
+  have site (i : I) :
+      (2*(p.base:ℤ))+(if i∈three f then (2*(p.b:ℤ)) else 0)+(p.s:ℤ)*(2*(f.k i:ℤ)-1)≤ L i := by
+    have li := low i
+    rw [primary_r0_eq p hr hboost f cap i] at li
+    have h := order_at_zm p.base p.s (f.k i) (if i∈regular f then p.b else 0)
+      (if i∈three f then p.b else 0)
+      ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) (L i) (cap i)
+      (by simpa only [mul_ite,mul_zero] using li)
+    push_cast at h
+    simpa only [mul_ite,mul_zero] using h
+  have h := Finset.sum_le_sum (s:=Az) (fun i _ => site i)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+    sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*(p.b:ℤ)),
+    ← Finset.mul_sum] at h
+  linarith only [h]
+
+end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+section
 
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -521,15 +896,9 @@ theorem interpolate_with_exterior_rows6411 {w W WF s q T H J JB : ℕ}
     exact B6402ExceptionalInterpolation.detects (bf i) (a i) (L i) g (U',zread i z)
       hH (hd i) (hf i) (ha i) (hL i) gr e
 
-
 #print axioms interpolate_with_exterior_rows6411
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfExteriorInterpolation6411
-
--- Source unit ExteriorRemainder6411.lean
-section UnitOfExteriorRemainder6411
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end
+section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem
 open scoped Classical BigOperators
@@ -579,15 +948,9 @@ theorem exteriorTests_root6411 {L : Type*} [Field L] (e : K →+* L)
   obtain ⟨v,hv⟩ := exteriorTests_dvd6411 F rho hm b J cap u hu hh hj hl
   rw [taylor_coeff,hasseDeriv_map,hv,Polynomial.map_mul,eval_mul,hx,zero_mul]
 
-
 #print axioms exteriorTests_root6411
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfExteriorRemainder6411
-
--- Source unit ExteriorPricedCapture6411.lean
-section UnitOfExteriorPricedCapture6411
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end
+section
 
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
@@ -601,7 +964,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K : Type} [Field K] [CharP K 2] {I R E : Type*} [Fintype I] [DecidableEq I] [Fintype R]
-
 
 theorem cleared_from_exterior6411 {w W WF s q T H J : ℕ}
     (hw : 1< w) (hs : 1≤ s)
@@ -764,429 +1126,7 @@ theorem interpolate_cleared_exterior6411 {w W WF s q T H J JB : ℕ}
   exact cleared_from_exterior6411 hw hs x y reg ex regularSites depth k m b br be er cover mark
     fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v rho pn away (2*depthE) old wide (jetFactor u capG paid) proper bound primary rtests L exForm etests
 
-
 #print axioms interpolate_cleared_exterior6411
+end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfExteriorPricedCapture6411
-
--- Source unit ZeroMiddleHybridFibres6407.lean
-section UnitOfZeroMiddleHybridFibres6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
-open B6402SeedCoordinates B6402PrimarySystem B6402MixedDegree B6402FibreSlice
-open B6402ExceptionalSystem B6402ExceptionalSupport B6407LabelFibre B6402RegularWitness
-open P64LineOrder P64Found
-open B6401Params (wY)
-open B6407HybridP64 (linePow)
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 5500
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation (priority := high) "X" => Polynomial.X
-
-
-private theorem derivative_free_shape (F : ContactPoly (Polynomial K)) (slope : F.natDegree=1)
-    (inv : contactDeriv F=0) :
-    (F.coeff 1).derivative=0 ∧ (F.coeff 0).derivative=dXBi (F.coeff 1) := by
-  have f2 : F.coeff 2=0 := coeff_eq_zero_of_natDegree_lt (by omega)
-  have z : dXBi (0 : BiPoly (Polynomial K))=0 := by ext j a; simp [coeff_dXBi]
-  constructor
-  · have h := congrArg (fun g : ContactPoly (Polynomial K) => g.coeff 2) inv
-    simpa [coeff_contactDeriv,f2,z] using h
-  · have h := congrArg (fun g : ContactPoly (Polynomial K) => g.coeff 1) inv
-    simp only [coeff_contactDeriv,one_ne_zero,ite_false,Nat.sub_self,coeff_zero] at h
-    linear_combination h-CharTwo.add_self_eq_zero (dXBi (F.coeff 1))
-
-private theorem quartic_shape {R : Type*} [CommRing R] [CharP R 2]
-    (p : R[X]) (dg : p.natDegree≤4) (even : p.derivative=0) (middle : p.coeff 2=0) :
-    p=C (p.coeff 0)+C (p.coeff 4)*X^4 := by
-  have first : p.coeff 1=0 := by
-    have h := congrArg (fun q : R[X] => q.coeff 0) even
-    simpa [coeff_derivative] using h
-  have third : p.coeff 3=0 := by
-    have h := congrArg (fun q : R[X] => q.coeff 2) even
-    simpa only [coeff_derivative,show 2+1=3 by decide,Nat.cast_ofNat,CharTwo.two_eq_zero,zero_add,mul_one,coeff_zero] using h
-  rw [C_mul_X_pow_eq_monomial]
-  apply Polynomial.ext
-  intro n
-  by_cases hi : n≤4
-  · interval_cases n <;> simp [first,third,middle,coeff_monomial]
-  · simp [coeff_eq_zero_of_natDegree_lt (dg.trans_lt (by omega : 4< n)),coeff_monomial,coeff_C,
-      show n≠0 by omega,show n≠4 by omega,show 4≠n by omega]
-
-private theorem shifted_quartic (x : K) (y : K[X]) (p : BiPoly (Polynomial K))
-    (form : p=C (p.coeff 0)+C (p.coeff 4)*X^4) :
-    ordinateHom x y p=
-      C (((p.coeff 0).eval (C x))+((p.coeff 4).eval (C x))*y^4)+
-      C ((p.coeff 4).eval (C x))*X^4 := by
-  have t : (X+C y : K[X][X])^4=X^4+(C y)^4 := by
-    rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
-  calc
-    ordinateHom x y p=ordinateHom x y (C (p.coeff 0)+C (p.coeff 4)*X^4) :=
-      congrArg (ordinateHom x y) form
-    _=_ := by
-      unfold ordinateHom
-      simp only [RingHom.comp_apply,coe_compRingHom,Polynomial.coe_mapRingHom,Polynomial.map_add,
-        Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,
-        Polynomial.coe_evalRingHom,add_comp,mul_comp,C_comp,pow_comp,X_comp,t,map_mul,map_pow,map_add]
-      ring
-
-
-private theorem shifted_free_cubic (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
-    (slope : F.natDegree=1) (inv : contactDeriv F=0)
-    (deg : (F.coeff 1).natDegree≤4) (mid : (F.coeff 1).coeff 2=0) :
-    (ordinateHom x y (F.coeff 0)).coeff 3=0 := by
-  have sd := derivative_free_shape F slope inv
-  have form := quartic_shape (F.coeff 1) deg sd.1 mid
-  have dx : dXBi (F.coeff 1)=C ((dXBi (F.coeff 1)).coeff 0)+C ((dXBi (F.coeff 1)).coeff 4)*X^4 := by
-    rw [C_mul_X_pow_eq_monomial]
-    apply Polynomial.ext
-    intro j
-    simp only [coeff_dXBi]
-    have h := congrArg (fun p : BiPoly (Polynomial K) => p.coeff j) form
-    rw [C_mul_X_pow_eq_monomial] at h
-    by_cases a : j=0
-    · subst j; simp
-    by_cases b : j=4
-    · subst j; simp
-    · simp [a,b,show 4≠j from Ne.symm b] at h
-      simp [h,coeff_C,a,b,show 4≠j from Ne.symm b]
-  have ds : (ordinateHom x y (F.coeff 0)).derivative=ordinateHom x y ((F.coeff 0).derivative) := by
-    change (taylor y (evalXAt (F.coeff 0) x)).derivative =
-      taylor y (evalXAt ((F.coeff 0).derivative) x)
-    unfold evalXAt
-    rw [←taylor_derivative,derivative_map]
-  rw [sd.2,shifted_quartic x y _ dx] at ds
-  have h (a b : K[X]) : (C a+C b*X^4 : K[X][X]).coeff 2=0 := by
-    rw [coeff_add,coeff_C,ite_eq_right (by decide : (2:ℕ)≠0),coeff_C_mul_X_pow,
-      ite_eq_right (by decide : (2:ℕ)≠4),zero_add]
-  have e := (congrArg (fun p : K[X][X] => p.coeff 2) ds).trans (h _ _)
-  simpa [coeff_derivative,CharTwo.two_eq_zero] using e
-
-/-- At an exceptional order-two node, the cubic coefficient of the free
-fibre also vanishes, leaving a nonzero tail of degree at most one. -/
-theorem exceptional_two_of_zero_middle {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ q)
-    (height : mixed q f.F≤ H) (mid : (f.F.coeff 1).coeff 2=0) (i : I)
-    (two : f.k i=2) (exception : exceptional f i) :
-    ∃ L : Fibre K,L≠0 ∧ Bounds L 0 1 H ∧
-      (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(X:Fibre K)^4*L := by
-  let x := BinaryIRSProfile.domain i
-  let y := linePow u₀ u₁ q i
-  let g := ordinateHom x y (f.F.coeff 0)
-  obtain ⟨A,ad,al,ae⟩ := tail_data f i exception
-  have z : g.coeff 3=0 := shifted_free_cubic f.F x y f.slope f.invariant f.quartic.le mid
-  have expr : g=X^3*A := by simpa only [two] using ae
-  rw [expr,coeff_X_pow_mul',ite_eq_left le_rfl,show 3-3=0 by decide] at z
-  obtain ⟨L,Lf⟩ := X_dvd_iff.mpr z
-  have Ln : L≠0 := by
-    intro h
-    have a : A=0 := by rw [Lf,h,mul_zero]
-    exact leading_ne f i exception (by rw [←al,a,leadingCoeff_zero])
-  have hd : L.natDegree≤1 := by
-    rw [Lf,natDegree_mul X_ne_zero Ln,natDegree_X,two] at ad
-    omega
-  have hz (j : ℕ) : (L.coeff j).natDegree≤ H := by
-    have h := tail_seed_cap f i height exception A ae (j+1)
-    rw [Lf,coeff_X_mul] at h
-    exact h
-  let Q : Fibre K := L.map C
-  have hp : (localized x y f.fc).coeff 0=g.map C := by
-    have ex : ordinateHom x y (f.F.coeff 1)=0 := by
-      change taylor y (evalXAt (f.F.coeff 1) x)=0
-      rw [show evalXAt (f.F.coeff 1) x=0 from exception,map_zero]
-    change (localized x y f.fc).coeff 0=_
-    rw [localized_slice,←f.eq,linear_slice _ _ f.F f.slope.le,ex,Polynomial.map_zero,zero_mul,add_zero]
-  have eq : g=X^4*L := by
-    rw [expr,Lf,←mul_assoc,←pow_succ]
-  refine ⟨Q,(Polynomial.map_ne_zero_iff C_injective).mpr Ln,?_,?_⟩
-  · have support (a j l : ℕ) (nz : c3 Q a j l≠0) : a=0 ∧ j≤1 ∧ l≤ H := by
-      have a0 : a=0 := by
-        by_contra n
-        apply nz
-        simp [Q,c3,coeff_map,coeff_C,n]
-      have ne : (L.coeff j).coeff l≠0 := by
-        simpa only [Q,c3,coeff_map,coeff_C_zero,a0] using nz
-      exact ⟨a0,(le_natDegree_of_ne_zero (fun h => ne (by rw [h,coeff_zero]))).trans hd,
-        (le_natDegree_of_ne_zero ne).trans (hz j)⟩
-    exact ⟨fun a j l e => by simp [(support a j l e).1],
-      fun a j l e => by simpa using (support a j l e).2.1,
-      fun a j l e => by simpa using (support a j l e).2.2⟩
-  · change (localized x y f.fc).coeff 0=_
-    rw [hp,eq,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
-
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-end UnitOfZeroMiddleHybridFibres6407
-
--- Source unit BetaMarkedProfile6407.lean
-section UnitOfBetaMarkedProfile6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6402HardFactor B6407NativeLabelAssembly
-open B6407MixedTotal (regular three)
-open B6407LabelFibre (exceptional)
-open B6407MixedGradedShear (resultantOrder)
-open B6401FactorBound (G_val)
-open B6407GateOrdinary (fit_counts_sum forced_a3)
-open scoped Classical BigOperators
-set_option autoImplicit false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-
-noncomputable def finiteOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (marks : Bool := true) : Finset I :=
-  if marks then Finset.univ.filter (fun i => f.k i=1 ∧ exceptional f i) else ∅
-
-theorem finiteOnes_spec {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q} {marks : Bool}
-    {i : I} (hit : i∈finiteOnes f marks) : f.k i=1 ∧ exceptional f i := by
-  unfold finiteOnes at hit
-  split_ifs at hit
-  · exact (Finset.mem_filter.mp hit).2
-  · simp at hit
-
-theorem all_three_fits {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) :
-    three f⊆Az := by
-  intro i hi
-  rw [←d.fitSet]
-  exact d.forcedFits i (d.orders ▸ (Finset.mem_filter.mp hi).2)
-
-theorem charge_identity {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
-    {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) :
-    G_val f.WF f.k Az=(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1)) := by
-  have gp : G_val f.WF f.k Az=G_val d.D.W_F d.D.k d.D.Az := by rw [d.weight,d.orders,d.fitSet]
-  rw [gp,gap_native]
-  rw [Finset.sum_sub_distrib,←Finset.mul_sum,Finset.sum_const,nsmul_eq_mul,←Nat.cast_sum]
-  have s := fit_counts_sum d cap id
-  have a := d.D.a_sum_eq_card
-  rw [d.fitSet] at a
-  simp only [id_eq,zero_mul,zero_add,one_mul] at s
-  rw [s,d.weight]
-  push_cast
-  have h3 := forced_a3 d cap
-  omega
-
-end ProximityPrize.SubmissionBinaryLower.B6407BetaMarked
-end UnitOfBetaMarkedProfile6407
-
--- Source unit LowTangentPayment6407.lean
-section UnitOfLowTangentPayment6407
-namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6402HardFactor B6407LabelFibre
-open scoped Classical
-set_option autoImplicit false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-
-noncomputable def regularOnes {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter (fun i => f.k i=1 ∧ ¬exceptional f i)
-
-theorem regular_one_count {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) :
-    (regularOnes f).card=B6407GateOrdinary.count f.k 1-(B6407BetaMarked.finiteOnes f).card := by
-  classical
-  let allOnes := Finset.univ.filter (fun i : I => f.k i=1)
-  have h := Finset.card_filter_add_card_filter_not (s:=allOnes) (exceptional f)
-  have e₀ : allOnes.filter (exceptional f)=B6407BetaMarked.finiteOnes f := by
-    simp only [allOnes,B6407BetaMarked.finiteOnes,Bool.true_eq,ite_true,Finset.filter_filter]
-  have e₁ : allOnes.filter (fun i => ¬exceptional f i)=regularOnes f := by
-    simp only [allOnes,regularOnes,Finset.filter_filter]
-  rw [e₀,e₁] at h
-  change (B6407BetaMarked.finiteOnes f).card+(regularOnes f).card=B6407GateOrdinary.count f.k 1 at h
-  omega
-
-end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-end UnitOfLowTangentPayment6407
-
--- Source unit ZeroMiddleHybridProfile6407.lean
-section UnitOfZeroMiddleHybridProfile6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6402HardFactor B6407NativeLabelAssembly
-open B6407LabelFibre (exceptional)
-open B6407MixedTotal (regular three)
-open B6407MixedGradedShear (resultantOrder)
-open B6401FactorBound (G_val)
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxRecDepth 5500
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-
-structure Plan where
-  m : ℕ
-  s : ℕ
-  b : ℕ
-  J : ℕ
-  boost : ℕ
-  seed : ℕ
-  r : ℕ
-  u : ℕ
-  v : ℕ
-
-def Plan.base (p : Plan) : ℕ := p.m-p.b
-
-noncomputable def regularSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ ¬exceptional f i
-
-noncomputable def exceptionalSites {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter fun i => (f.k i=1 ∨ f.k i=2) ∧ exceptional f i
-
-noncomputable def ex1 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter fun i => f.k i=1 ∧ exceptional f i
-
-noncomputable def ex2 {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Finset I :=
-  Finset.univ.filter fun i => f.k i=2 ∧ exceptional f i
-
-noncomputable def missed {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  if f.k i=1 then (if exceptional f i then p.u else p.r)
-  else if f.k i=2 then (if exceptional f i then p.v else p.b) else 0
-
-noncomputable def primary {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  p.base+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
-
-noncomputable def primaryTest {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  primary p f i-(if f.k i=1 then p.s else 0)
-
-noncomputable def tailDegree {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  if f.k i=1 then 4 else 1
-
-noncomputable def tailPower {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) (i : I) : ℕ :=
-  if f.k i=1 then 1 else 4
-
-
-theorem missed_site {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (f : Model u₀ u₁ q) (i : I)
-    (n : missed p f i≠0) : i∈regularSites f ∨ i∈exceptionalSites f := by
-  have possible : f.k i=1 ∨ f.k i=2 := by
-    by_contra h
-    push_neg at h
-    exact n (by simp [missed,h.1,h.2])
-  by_cases a : exceptional f i
-  · exact Or.inr (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
-  · exact Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,possible,a⟩)
-
-private theorem load {J : Type} [Fintype J] [DecidableEq J] (A B : Finset J)
-    (subset : B⊆A) (fit : 1481948≤ A.card) (base boost : ℕ) (pos : 0< base) (miss : J→ℕ) :
-    2*(base*1481948+(∑ i,miss i)+boost*B.card)-1 <
-      ∑ i,if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i := by
-  have h (i : J) :
-      (if i∈A then 2*(base+miss i+(if i∈B then boost else 0)) else 2*miss i) =
-      ((if i∈A then 2*base else 0)+2*miss i+(if i∈B then 2*boost else 0)) := by
-    by_cases fit : i∈A
-    · simp only [ite_eq_left fit]
-      split_ifs <;> ring
-    · have n : i∉B := fun x => fit (subset x)
-      simp [fit,n]
-  simp only [h,Finset.sum_add_distrib,←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.univ_inter,
-    Finset.sum_const,Finset.mul_sum,nsmul_eq_mul,Nat.cast_id]
-  calc
-    _ < 2*(base*1481948+(∑ i,miss i)+boost*B.card) := by
-      apply Nat.sub_lt _ (by decide)
-      positivity
-    _ ≤ 2*(base*A.card+(∑ i,miss i)+boost*B.card) :=
-      Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.add_le_add_right (Nat.mul_le_mul_left _ fit) _) _)
-    _ = _ := by
-      simp only [←Finset.mul_sum]
-      ring
-
-
-private theorem sum_ite_card {J : Type} [Fintype J] [DecidableEq J] (s : Finset J) (c : ℕ) :
-    (∑ i : J, if i ∈ s then c else 0) = c * s.card := by
-  classical
-  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.sum_const, smul_eq_mul, mul_comm]
-
-theorem missed_sum_r0 {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (f : Model u₀ u₁ q)
-    (cap : ∀ i,f.k i≤3) :
-    (∑ i,missed p f i)=p.b*(regular f).card+p.u*(ex1 f).card+p.v*(ex2 f).card := by
-  have pt (i : I) : missed p f i=
-      (if i∈regular f then p.b else 0)+(if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0) := by
-    have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
-      simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
-    have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
-      simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
-    have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
-      simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
-    simp only [hreg, hex1, hex2]
-    have hk := cap i
-    by_cases h1 : f.k i = 1
-    · by_cases e : exceptional f i <;> simp [missed, hr, h1, e]
-    · by_cases h2 : f.k i = 2
-      · by_cases e : exceptional f i <;> simp [missed, hr, h1, h2, e]
-      · simp [missed, hr, h1, h2]
-  calc (∑ i, missed p f i)
-      = ∑ i, ((if i ∈ regular f then p.b else 0) + (if i ∈ ex1 f then p.u else 0) + (if i ∈ ex2 f then p.v else 0)) :=
-        Finset.sum_congr rfl fun i _ => pt i
-    _ = (∑ i, if i ∈ regular f then p.b else 0) + (∑ i, if i ∈ ex1 f then p.u else 0) +
-        (∑ i, if i ∈ ex2 f then p.v else 0) := by
-        rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-    _ = p.b * (regular f).card + p.u * (ex1 f).card + p.v * (ex2 f).card := by
-        rw [sum_ite_card, sum_ite_card, sum_ite_card]
-
-theorem primary_r0_eq {u₀ u₁ : I→ K} {q : ℕ} (p : Plan) (hr : p.r=0) (hb : p.boost=0)
-    (f : Model u₀ u₁ q) (cap : ∀ i,f.k i≤3) (i : I) :
-    primary p f i=p.base+(if i∈regular f then p.b else 0)+(if i∈three f then p.b else 0)+
-      ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) := by
-  have hreg : i ∈ regular f ↔ f.k i = 2 ∧ ¬exceptional f i := by
-    simp only [regular, Finset.mem_filter, Finset.mem_univ, true_and]
-  have hthr : i ∈ three f ↔ f.k i = 3 := by
-    simp only [three, Finset.mem_filter, Finset.mem_univ, true_and]
-  have hex1 : i ∈ ex1 f ↔ f.k i = 1 ∧ exceptional f i := by
-    simp only [ex1, Finset.mem_filter, Finset.mem_univ, true_and]
-  have hex2 : i ∈ ex2 f ↔ f.k i = 2 ∧ exceptional f i := by
-    simp only [ex2, Finset.mem_filter, Finset.mem_univ, true_and]
-  simp only [hreg, hthr, hex1, hex2]
-  by_cases h1 : f.k i = 1
-  · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, e, Nat.add_assoc]
-  · by_cases h2 : f.k i = 2
-    · by_cases e : exceptional f i <;> simp [primary, missed, hr, hb, h1, h2, e, Nat.add_assoc]
-    · by_cases h3 : f.k i = 3 <;> simp [primary, missed, hr, hb, h1, h2, h3, Nat.add_assoc]
-
-private theorem order_at_zm (base s k r t e l : ℕ) (hk : k≤3)
-    (eq : resultantOrder (base+r+t+e) k s≤ l+2*r) :
-    (2*(base:ℤ))+2*t+(s:ℤ)*(2*(k:ℤ)-1)≤ l := by
-  interval_cases k <;> simp [resultantOrder] at eq <;> omega
-
-private theorem sum_ite_inter_card {J : Type} [DecidableEq J] (A B : Finset J) (hBA : B ⊆ A) (c : ℤ) :
-    (∑ i ∈ A, if i ∈ B then c else 0) = c * (B.card : ℤ) := by
-  classical
-  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr hBA,
-    Finset.sum_const, nsmul_eq_mul, mul_comm]
-
-theorem order_sum_zm {u₀ u₁ : I→ K} {q : ℕ} (p : Plan)
-    (hboost : p.boost=0) (hr : p.r=0)
-    {f : Model u₀ u₁ q} {z : K} {P : K[X]} {Az : Finset I}
-    (d : NativeAt f z P Az) (cap : ∀ i,f.k i≤3) (L : I→ℕ)
-    (low : ∀ i,resultantOrder (primary p f i) (f.k i) p.s≤ L i+(if i∈regular f then 2*p.b else 0)) :
-    (2*(p.base:ℤ))*Az.card+2*(p.b:ℤ)*(three f).card+(p.s:ℤ)*(∑ i∈Az,(2*(f.k i:ℤ)-1))≤∑ i∈Az,(L i:ℤ) := by
-  have site (i : I) :
-      (2*(p.base:ℤ))+(if i∈three f then (2*(p.b:ℤ)) else 0)+(p.s:ℤ)*(2*(f.k i:ℤ)-1)≤ L i := by
-    have li := low i
-    rw [primary_r0_eq p hr hboost f cap i] at li
-    have h := order_at_zm p.base p.s (f.k i) (if i∈regular f then p.b else 0)
-      (if i∈three f then p.b else 0)
-      ((if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) (L i) (cap i)
-      (by simpa only [mul_ite,mul_zero] using li)
-    push_cast at h
-    simpa only [mul_ite,mul_zero] using h
-  have h := Finset.sum_le_sum (s:=Az) (fun i _ => site i)
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
-    sum_ite_inter_card Az (three f) (B6407BetaMarked.all_three_fits d) (2*(p.b:ℤ)),
-    ← Finset.mul_sum] at h
-  linarith only [h]
-
-
-
-
-
-
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-end UnitOfZeroMiddleHybridProfile6407
+end

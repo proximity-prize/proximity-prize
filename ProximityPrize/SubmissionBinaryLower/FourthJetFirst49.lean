@@ -17,26 +17,26 @@ variable {g:Curve L} {B:ℕ}
 namespace Sect
 variable (s:g.Sect B)
 
-theorem shift_h :
-    g.h.comp (C s.P+X)=C (g.h.eval s.P)+C g.a*X^4+C g.b*X^2 := by
-  apply Polynomial.funext; intro z
+theorem shift_h:
+    g.h.comp (C s.P+X)=C (g.h.eval s.P)+C g.a*X^4+C g.b*X^2:=by
+  apply Polynomial.funext;intro z
   simp only [eval_comp,eval_add,eval_C,eval_X,eval_mul,eval_pow,g.h_add]
 
-theorem shift_f :
+theorem shift_f:
     g.f.comp (C s.P+X)+g.h.comp (C s.P+X)*C s.P.derivative=
       C (g.h.eval s.P).derivative*X+C (g.D s.P)*X^2+C g.b.derivative*X^3+
-      C (g.E s.P)*X^4+C g.a.derivative*X^5 := by
-  apply Polynomial.funext; intro z
+      C (g.E s.P)*X^4+C g.a.derivative*X^5:=by
+  apply Polynomial.funext;intro z
   simp only [eval_comp,eval_add,eval_C,eval_X,eval_mul,eval_pow]
   exact g.f_shift s.P z s.eq
 
-private theorem residue_eq (p:BiPoly L) (y:L[X]) :
-    residue (p.comp (C y+X))=taylor (y.eval 0) (residue p) := by
+private theorem residue_eq (p:BiPoly L) (y:L[X]):
+    residue (p.comp (C y+X))=taylor (y.eval 0) (residue p):=by
   simp only [residue,Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,
     coe_evalRingHom,taylor_apply,add_comm]
 
-private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j) :
-    (X:L[X])^r∣C (p.eval 0)*X^j := by
+private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j):
+    (X:L[X])^r∣C (p.eval 0)*X^j:=by
   by_cases z:r≤ j
   · exact dvd_mul_of_dvd_right (pow_dvd_pow _ z) _
   have q:cut p 1:=h.down (by omega)
@@ -45,8 +45,8 @@ private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j) :
     rw[h,eval_mul,eval_pow,eval_X,pow_one,zero_mul]
   simp[e]
 
-theorem first_h : (X-C (s.P.eval 0))^s.m 0∣residue g.h := by
-  have r:=s.leR 1; have a0:=s.ca 1; have b0:=s.cb 1
+theorem first_h:(X-C (s.P.eval 0))^s.m 0∣residue g.h:=by
+  have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1
   have h0:s.m 0=s.M 1:=by simp[m]
   rw [h0,←taylor_power_dvd,←residue_eq,s.shift_h]
   simp only [residue,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,
@@ -55,8 +55,8 @@ theorem first_h : (X-C (s.P.eval 0))^s.m 0∣residue g.h := by
     (at_zero (cutB _ B) (by change s.M 1≤ b g B+2;omega))
   simpa using at_zero (j:=0) s.cutR (by simpa using r)
 
-theorem first_f : (X-C (s.P.eval 0))^s.m 0∣residue g.f := by
-  have r:=s.leR 1; have a0:=s.ca 1; have b0:=s.cb 1;have e0:=s.ce 1;have d0:=s.cd 1
+theorem first_f:(X-C (s.P.eval 0))^s.m 0∣residue g.f:=by
+  have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1;have e0:=s.ce 1;have d0:=s.cd 1
   have h0:s.m 0=s.M 1:=by simp[m]
   have z:=s.first_h
   rw [h0,←taylor_power_dvd,←residue_eq] at z ⊢

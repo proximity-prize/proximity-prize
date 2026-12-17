@@ -10,9 +10,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixResultantScale6407
 import ProximityPrize.SubmissionBinaryLower.PrefixBranch6407
 import Mathlib.Algebra.BigOperators.Option
 import Mathlib.Algebra.Polynomial.Expand
-
--- Source unit HardAuxiliary.lean
-section UnitOfHardAuxiliary
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 /-! The actual order-two profile of a slope-linear invariant factor supplies
@@ -124,10 +123,8 @@ theorem auxiliary {w W WF s q T H m b J : ℕ} (hw : 1< w) (hs : 1≤ s) (hH : H
       (bl r).1 (badTests r) (heq ▸ onF) miss
 
 end ProximityPrize.SubmissionBinaryLower.B6402HardAuxiliary
-end UnitOfHardAuxiliary
-
--- Source unit LocatorOrder.lean
-section UnitOfLocatorOrder
+end
+section
 set_option Elab.async false
 
 -- merged module LocatorDivision
@@ -287,10 +284,8 @@ theorem residual_line (x : I ↪ K) (S : Finset I) (b : ℕ) (i : I) (y : K[X])
 end ProximityPrize.SubmissionBinaryLower.B6402LocatorOrder
 
 end Merged_LocatorOrder
-end UnitOfLocatorOrder
-
--- Source unit ResidualGap.lean
-section UnitOfResidualGap
+end
+section
 set_option Elab.async false
 
 /-! Removing the regular-site locator gives the gap charged to the native
@@ -330,12 +325,9 @@ theorem point (m b s k : ℕ) (hb : b≤ m) (good : Prop) [Decidable good] (hk :
       have h : 2*(m-b)+s*(2*min k 3-1)≤ after := by omega
       rw [←ec]; exact_mod_cast h
 
-
 end ProximityPrize.SubmissionBinaryLower.B6402ResidualGap
-end UnitOfResidualGap
-
--- Source unit WeightedResultant.lean
-section UnitOfWeightedResultant
+end
+section
 set_option Elab.async false
 
 -- merged module WeightedMultiplicity
@@ -490,10 +482,8 @@ theorem resultant_for_slot {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 
 end Merged_WeightedResultant
-end UnitOfWeightedResultant
-
--- Source unit ExteriorNativeWeights6407.lean
-section UnitOfExteriorNativeWeights6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
@@ -536,8 +526,6 @@ theorem R_degree_plus_Q2_native {D : KerD45Data} (S : KerD45Syzygy D) :
   rw [natDegree_mul (pow_ne_zero _ hz) qn,natDegree_pow,natDegree_comp_X_sq] at deg
   omega
 
-
-
 theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
     (hi : i∈planeIndices S) :
     S.R.eval (BinaryIRSProfile.domain i)=
@@ -548,28 +536,14 @@ theorem in_plane_value {D : KerD45Data} (S : KerD45Syzygy D) {i : I}
   have e := CharTwo.add_self_eq_zero (S.p.eval (BinaryIRSProfile.domain i^2)*D.y i)
   linear_combination h-e
 
-
-private theorem shifted_constant {L : Type*} [Field L] (p : B6401ContactKerD.BiPoly L) (x y : L) :
-    (p.eval (C y)).comp (C x+X)=(shiftBi x y p).coeff 0 := by
-  rw [coeff_zero_eq_eval_zero]
-  unfold shiftBi
-  rw [eval_comp,eval_add,eval_C,eval_X,add_zero]
-  have e := (Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (p:=p) (C y)).symm
-  simpa only [coe_compRingHom,C_comp] using e
-
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative
-end UnitOfExteriorNativeWeights6407
-
--- Source unit PrefixNativeOpening6407.lean
-section UnitOfPrefixNativeOpening6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
+section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders B6401ResLineOrd P64LineOrder
 open B6407MixedRegular (mapCPoly)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -752,16 +726,8 @@ theorem open_regular_at {L : Type*} [Field L] [CharP L 2]
     ((shift_resultant_exact_left h f x y 4 5 hd fd).trans
       (congrArg (fun q : L[X] => q.comp (C x+X)) swap))
 
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixNativeOpening6407
-
--- Source unit PrefixPrimitive6407.lean
-section UnitOfPrefixPrimitive6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
+end
+section
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -770,17 +736,8 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-
-
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixPrimitive6407
-
--- Source unit PrefixInfinityResultant6407.lean
-section UnitOfPrefixInfinityResultant6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
+end
+section
 open Polynomial B6401ContactKerD
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -858,15 +815,8 @@ theorem infinity_resultant (f h : BiPoly K) (w W H m n D : ℕ)
   rw [show w*m*n=w*(m*n) by ring,balance,cancel_pow _ _ (by omega)]
   simp only [Nat.add_sub_cancel]
 
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixInfinityResultant6407
-
--- Source unit PrefixOverlap6407.lean
-section UnitOfPrefixOverlap6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
+end
+section
 open Polynomial
 open scoped Classical BigOperators
 set_option autoImplicit false
@@ -876,14 +826,10 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-
-
-
+end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixOverlap6407
-
--- Source unit PrefixExactOrder6407.lean
-section UnitOfPrefixExactOrder6407
+end
+section
 set_option Elab.async false
 
 -- merged module PrefixChartReceipts6407
@@ -924,8 +870,6 @@ private theorem nonzero_of_resultant (f h : BiPoly L) (hz : resultant f h 5 4≠
     apply hz
     rw [e,resultant_zero_right]
     simp
-
-
 
 theorem infinity_cap_primitive (w H : ℕ) (q : BiPoly L)
     (hit : ∃ j,(q.coeff j)≠0 ∧ (q.coeff j).natDegree+j*w=H) :
@@ -1296,8 +1240,6 @@ theorem residual_even (p q : BiPoly L) (m : ℕ)
   · rw [residual_coefficient p q m j h eq,zero j e h]
   · exact coeff_eq_zero_of_natDegree_lt ((reduced_degree_le _ _ _ eq).trans_lt (by omega))
 
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixTangent6407
@@ -1339,7 +1281,6 @@ theorem native_shift_constant_parity (D : KerD45Data) (i : I) (a b : ℕ)
       omega
     rw [if_neg no]
   · simp
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
@@ -1462,8 +1403,6 @@ private theorem locBi_shift (x y : L) (p : BiPoly L) :
   change locBi x y p=(locBi 0 0).comp m p
   rw [e]
 
-
-
 end Common
 
 section Field
@@ -1538,14 +1477,13 @@ end Field
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
 end Merged_PrefixExactOrder6407
-end UnitOfPrefixExactOrder6407
-
--- Source unit PrefixThirdNative6407.lean
-section UnitOfPrefixThirdNative6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 
+section
 open Polynomial B6407Table4Common B6401ContactKerD B6401KerDOrders
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -1584,15 +1522,8 @@ theorem native_third_orders (D : KerD45Data) (i : I) (three : D.k i=3)
     exact nz ((native_pure_third_coefficient D i).symm.trans (ord 1 4 (by decide)))
   · simpa only [three,show (2*3+1:ℕ)=7 by decide] using corrected_order_of_native_at D i
 
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixThirdNative6407
-
--- Source unit PrefixRawProfile6407.lean
-section UnitOfPrefixRawProfile6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-
+end
+section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401KerDOrders B6407Table4Common
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6402HardFactor B6402PrimarySystem B6407MixedRegular B6401FactorBound
@@ -1616,7 +1547,6 @@ theorem shifted_fibre {M : Type*} [Field M] [CharP M 2] (p : BiPoly M) (x y : M)
     simp [eval_comp]
   rw [eq]
   simp [taylor_apply,add_comm]
-
 
 /-- At a positive native order the actual raw root has one of exactly
 the two multiplicities used by the elementary nonuniform proof. -/
@@ -1645,8 +1575,6 @@ theorem raw_common_order (D : KerD45Data) (i : I)
     have e : 2*D.k i-1+1=2*D.k i := by omega
     rwa [e,←not_and_or]
 
-
-
-
+end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfPrefixRawProfile6407
+end

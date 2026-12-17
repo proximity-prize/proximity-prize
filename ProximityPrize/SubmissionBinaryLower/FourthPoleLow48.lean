@@ -83,6 +83,5 @@ theorem odd_step (R B v:K[X]) (j k:ℕ) (rn:R≠0)
   exact mul_dvd_mul (dvd_refl _) (cop.dvd_of_dvd_mul_left d)
 end Mandatory
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

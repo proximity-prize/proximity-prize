@@ -20,15 +20,14 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s : KerD45Syzygy D} {t:K[X]}
+variable {s:KerD45Syzygy D} {t:K[X]}
 
 open Family47.LinearJet.Pencil.Reduced.Roof47 B6407Prefix.Sphere47
 
@@ -43,7 +42,7 @@ private theorem area_num49 (W e L l R O G d P Q R0 A B C x y z C0 E:ℕ)
     (qb:Q≤ max (A+y) (B+z))
     (rb:R0≤ max (B+x) (C+y))
     (h:d+2*G+4*O+C0+5*e+6*1048575≤2*W+1)
-    (hr:R=0 ∨ 2*(d+2*G+4*O+C0)+2*R≤2*d+max (2*P) (Q+R0))
+    (hr:R=0∨2*(d+2*G+4*O+C0)+2*R≤2*d+max (2*P) (Q+R0))
     (he:4*G+E≤2*A+2097152+max (B+2*R) (C+2*d)):
     E+2*C0+18*e+2*L+2097166≤7*(W-5242874)+8*l:=by
   have hp:A+P+8*e+L+10485750≤3*W+2:=by
@@ -61,23 +60,23 @@ private theorem area_num49 (W e L l R O G d P Q R0 A B C x y z C0 E:ℕ)
   clear * - a b c h hr he k mm hu
   omega
 
-private def flip49 (D:KerD45Data) (i j:Fin 3) := D.gj i*Mi D j+D.gj j*Mi D i
-private theorem flipdeg49 (D:KerD45Data) (i j:Fin 3) :
+private def flip49 (D:KerD45Data) (i j:Fin 3):=D.gj i*Mi D j+D.gj j*Mi D i
+private theorem flipdeg49 (D:KerD45Data) (i j:Fin 3):
     (flip49 D i j).natDegree≤ max ((D.gj i).natDegree+(Mi D j).natDegree)
-      ((D.gj j).natDegree+(Mi D i).natDegree) :=
+      ((D.gj j).natDegree+(Mi D i).natDegree):=
   (natDegree_add_le _ _).trans (max_le_max natDegree_mul_le natDegree_mul_le)
 
 private theorem flip_id49 (s:KerD45Syzygy D) (i j:Fin 3) (z:K[X])
-    (h:z^2=(D.gj i*D.gj j).derivative) : z^2*s.R=delta s*flip49 D i j:=by
-  have g : (D.gj i*s.R).derivative=delta s*Mi D i:=syzygy_derivative s i
-  have t : (D.gj j*s.R).derivative=delta s*Mi D j:=syzygy_derivative s j
+    (h:z^2=(D.gj i*D.gj j).derivative):z^2*s.R=delta s*flip49 D i j:=by
+  have g:(D.gj i*s.R).derivative=delta s*Mi D i:=syzygy_derivative s i
+  have t:(D.gj j*s.R).derivative=delta s*Mi D j:=syzygy_derivative s j
   rw [h,derivative_mul]
   rw [derivative_mul] at g t
   unfold flip49
   linear_combination D.gj j*g+D.gj i*t-D.gj i*D.gj j*s.R.derivative*CharTwo.two_eq_zero (R:=K[X])
 
-private theorem roof_det49 (f:Twin s) :
-    s.R.natDegree=0 ∨ 2*((delta s).natDegree+2*(highPlaneSites s).card+4*(off s).card+f.C0.natDegree)+
+private theorem roof_det49 (f:Twin s):
+    s.R.natDegree=0∨2*((delta s).natDegree+2*(highPlaneSites s).card+4*(off s).card+f.C0.natDegree)+
       2*s.R.natDegree≤2*(delta s).natDegree+
         max (2*(flip49 D 2 0).natDegree) ((flip49 D 2 1).natDegree+(flip49 D 1 0).natDegree):=by
   by_cases z:s.R=0
@@ -100,9 +99,9 @@ private theorem roof_det49 (f:Twin s) :
     natDegree_mul (delta_nonzero s) (pow_ne_zero _ (loc_nonzero _))] at m
   simp only [natDegree_pow,loc_deg] at m
   exact m
-theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix) :
+theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
     (f.E.natDegree:ℤ)+2*f.C0.natDegree +18*ix+2*HeightSlack47 D ix ≤
-      7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1) := by
+      7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1):=by
   have n:f.p^2+f.q*f.r≠0:=by
     rw [f.ck]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (delta_nonzero s)
@@ -116,9 +115,9 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix) :
 
   have ls:=loc_sum s
   rw [low_card] at ls
-  let J := Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
-  have dj : J.natDegree ≤ 2097152+max ((D.gj 1).natDegree+2*s.R.natDegree)
-      ((D.gj 0).natDegree+2*(delta s).natDegree):= by
+  let J:=Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
+  have dj:J.natDegree≤2097152+max ((D.gj 1).natDegree+2*s.R.natDegree)
+      ((D.gj 0).natDegree+2*(delta s).natDegree):=by
     refine natDegree_mul_le.trans ?_
     rw [locator_degree]
     apply Nat.add_le_add_left
@@ -126,15 +125,15 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix) :
     apply max_le_max
     · exact natDegree_mul_le.trans (by rw [natDegree_pow])
     exact natDegree_mul_le.trans (by rw [natDegree_pow])
-  have od := op_degree (D.gj 2) f.κ J (D.gj 2).natDegree J.natDegree le_rfl f.kd le_rfl
-  change (OpSite s f.κ).natDegree ≤ _ at od
+  have od:=op_degree (D.gj 2) f.κ J (D.gj 2).natDegree J.natDegree le_rfl f.kd le_rfl
+  change (OpSite s f.κ).natDegree≤_ at od
   rw [f.oe,natDegree_mul (pow_ne_zero _ (loc_nonzero _)) f.en,natDegree_pow,loc_deg] at od
   have wh:=D.hWF_lo
   have ha:=H.1
   have hb:=H.2.1
   let L:=HeightSlack47 D ix
-  have ea:(D.gj 2).natDegree+4*ix+5242874+L≤ D.W_F:=by clear * - ha; unfold L HeightSlack47;omega
-  have eb:(D.gj 1).natDegree+2*ix+3145724+L≤ D.W_F:=by clear * - hb; unfold L HeightSlack47;omega
+  have ea:(D.gj 2).natDegree+4*ix+5242874+L≤ D.W_F:=by clear * - ha;unfold L HeightSlack47;omega
+  have eb:(D.gj 1).natDegree+2*ix+3145724+L≤ D.W_F:=by clear * - hb;unfold L HeightSlack47;omega
   have ec:=(roofheight48 H 0).1
   have h0:=mf_cap48 D 0
   simp only [wY,Fin.val_zero,Nat.mul_zero,Nat.zero_mul,add_zero] at ec wh h h0
@@ -144,8 +143,8 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix) :
     (D.gj 2).natDegree (D.gj 1).natDegree (D.gj 0).natDegree
     (Mi D 0).natDegree (Mi D 1).natDegree (Mi D 2).natDegree
     f.C0.natDegree f.E.natDegree
-    (by clear * - wh; omega) (by clear * - ls; omega) ea eb (by clear * - ec; omega) h0 M.1 M.2
-    (flipdeg49 D 2 0) (flipdeg49 D 2 1) (flipdeg49 D 1 0) (by clear * - h; omega) (roof_det49 f) (by clear * - od dj; omega)
+    (by clear * - wh;omega) (by clear * - ls;omega) ea eb (by clear * - ec;omega) h0 M.1 M.2
+    (flipdeg49 D 2 0) (flipdeg49 D 2 1) (flipdeg49 D 1 0) (by clear * - h;omega) (roof_det49 f) (by clear * - od dj;omega)
   clear * - v
   unfold cost wY
   unfold L at v

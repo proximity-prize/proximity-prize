@@ -8,10 +8,6 @@ open scoped Classical BigOperators
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 local notation (priority := high) "X" => Polynomial.X
-variable {K : Type*} [Field K] [CharP K 2]
-
-private noncomputable abbrev loc : K[X]→+*RatFunc K := algebraMap K[X] (RatFunc K)
-
-
+variable {K:Type*} [Field K] [CharP K 2]
 
 end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear

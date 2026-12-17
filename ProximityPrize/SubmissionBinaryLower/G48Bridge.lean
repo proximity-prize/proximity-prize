@@ -30,8 +30,8 @@ set_option maxHeartbeats 42000000
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
     (input:NativeInputs A r)
-    (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤301115000+1195*(D.n3:ℤ))
-    (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤302325000+1142*(D.n3:ℤ))
+    (short39:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤301747000+1195*(D.n3:ℤ))
+    (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤303021000+1142*(D.n3:ℤ))
     (bad:¬CrossObjective6430 D) (zero:A.secondPhi B=0) (moved:∀data:A.TerminalData B r,ChargeSupport47 data cut (T₀^2*U))
     (ix sl : ℕ) (e:JetRoof48 D ix) (si:sl ≤ ix) (es:sl=HeightSlack47 D ix)
     (ht : (denominator (D.gj 2)).natDegree+4*T₀.natDegree ≤ (D.gj 2).natDegree)
@@ -40,7 +40,7 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
     (hm : spatialDegree (nativeDeterminantValue p q r)+4*(ix:ℤ)+(sl:ℤ)+5≤2*((D.W_F:ℤ)-5242874))
     (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000)
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000)
     :
     Ledger48 D T₀ cut.natDegree U.natDegree ix cut U := by
   have no : ¬ terminalPrices (terminalCoordinates A B r)
@@ -59,27 +59,27 @@ theorem move_core_cap48 (cut T₀ U:K[X]) (cn:cut≠0) (tn:T₀≠0) (un:U≠0)
       apply (Int.cast_le (R:=ℚ)).mp
       push_cast at h₂ ⊢
       linarith only [h₂]
-    · right; right; right; right; right; right; right; right
+    · right; right; right; right; right; right; right; right; right; right
       apply (Int.cast_le (R:=ℚ)).mp
       push_cast at h₃ ⊢
       linarith only [h₃]
 
   obtain ⟨cor,proof⟩ := (terminal_move_reduction47 cut (T₀^2*U) cn (mul_ne_zero (pow_ne_zero _ tn) un) moved input zero short39 tight42).resolve_left no
   have cheap : evenObjective47 (terminalCoordinates A B r)
-      ((denominator (D.gj 2)).natDegree : ℚ) < 278476 :=
+      ((denominator (D.gj 2)).natDegree : ℚ) < 279071 :=
     lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
   obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
     input.Tn zero input.norm input.width
   have rows := native_degree_rows data input
   have hz := reduced_leading_coordinate (A := A) (B := B) (r := r)
   have hshort : let x := terminalCoordinates A B r
-                1000*x 1+1310*(2*x 4+x 5) ≤ 301115000+1195*x 6 := by
+                1000*x 1+1310*(2*x 4+x 5) ≤ 301747000+1195*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr short39
     simp only [terminalCoordinates]
     push_cast at c ⊢
     exact c
   have htight : let x := terminalCoordinates A B r
-                1000*x 1+1317*(x 4+x 5) ≤ 302325000+1142*x 6 := by
+                1000*x 1+1317*(x 4+x 5) ≤ 303021000+1142*x 6 := by
     have c := Int.cast_le (R:=ℚ).mpr tight42
     simp only [terminalCoordinates]
     push_cast at c ⊢

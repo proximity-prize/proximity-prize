@@ -17,22 +17,21 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 
 noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
 
-theorem enough49 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S) :
-    ∃L⊆u.V,7≤ L.card ∧ ∀x∈L,(j.h z).natDegree≤(j.h x).natDegree := by
+theorem enough49 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
+    ∃L⊆u.V,7≤ L.card ∧ ∀x∈L,(j.h z).natDegree≤(j.h x).natDegree:=by
   obtain ⟨F,fd,fe⟩:=a (f.a z).natDegree
   have n:(f.a z).coeff (f.a z).natDegree≠0:=leadingCoeff_ne_zero.mpr (f.an z hz)
   have fn:F≠0:=by
@@ -56,17 +55,17 @@ theorem enough49 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S) :
     have c:=(Finset.card_le_card (Finset.inter_subset_right (s₁:=u.V) (s₂:=F.roots.toFinset))).trans fc
     unfold L
     lia
-  have :=u.size
+  have:=u.size
   exact ⟨L,Finset.sdiff_subset,by lia,low⟩
 
 theorem samples49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     (pa:Span47.Param47 S 84 f.a)
-    {z:K} (h0:z=u.z ∨ z∈u.V) (hz:p.Good z) :
+    {z:K} (h0:z=u.z∨z∈u.V) (hz:p.Good z):
     let T:=p.r z*v.t
     let R:=p.r₁*v.t
-    ∃U:Finset K,7≤ U.card ∧ R.natDegree≤ T.natDegree ∧
+    ∃U:Finset K,7≤ U.card∧R.natDegree≤ T.natDegree ∧
       ∀x∈U,(class49 (w.M0 z) (w.M1 z) (w.M2 z) (f.a z) (f.H*f.b z) (f.c z)
-          (C x*v.V) (T+C x*R)).natDegree ≤ 6*T.natDegree+g.WF := by
+          (C x*v.V) (T+C x*R)).natDegree≤6*T.natDegree+g.WF:=by
   let T:=p.r z*v.t
   let R:=p.r₁*v.t
   let a (x:K):=z^q+x^q
@@ -82,14 +81,14 @@ theorem samples49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   have eq' (x:K):C (a x)*v.V=v.u z x:=by
     unfold a LinearJet.Pencil.Reduced.u LinearJet.x
     rw [map_add]
-  have rs:(p.r z).natDegree=(p.r u.z).natDegree:= by
+  have rs:(p.r z).natDegree=(p.r u.z).natDegree:=by
     rcases h0 with e|e
     · rw [e]
     exact (u.same _ e).symm
   have re (x:K)(hx:x∈u.V):(p.r z).natDegree=(p.r x).natDegree:=rs.trans (u.same _ hx)
   obtain ⟨L,sub,sz,hh⟩:=enough49 u pa hz.mem
   refine ⟨L.image a,by rw [Finset.card_image_of_injective _ inj];exact sz,?_,?_⟩
-  · obtain ⟨x,hx,y,hy,zx,_⟩ := enough48 u pa hz.mem
+  · obtain ⟨x,hx,y,hy,zx,_⟩:=enough48 u pa hz.mem
     have an:C (a x)≠0:=by
       unfold a
       rw [map_add]
@@ -98,7 +97,7 @@ theorem samples49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
     · change R.natDegree≤_
       rw [rn,natDegree_zero]
       exact Nat.zero_le _
-    have c: C (a x)*R=p.r x*v.t-T:=by rw [←eq];ring
+    have c:C (a x)*R=p.r x*v.t-T:=by rw [←eq];ring
     have b:=(congrArg natDegree c).le.trans (natDegree_sub_le _ _)
     rw [natDegree_mul an rn,natDegree_C,zero_add,natDegree_mul (u.good x hx).rn v.tn,
         ←re x hx] at b

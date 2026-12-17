@@ -9,26 +9,26 @@ set_option autoImplicit false
 set_option maxHeartbeats 520000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
-variable {K : Type} [Field K] [CharP K 2]
+variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Count
-def height (d k:ℕ) : ℕ :=
+def height (d k:ℕ):ℕ:=
   (23600000000+246357000*d-1048575*k-2087200*(15392-k))/2+1
-def charge (d k:ℕ) : ℤ := (6640-free 2072 1328 k:ℕ)*(height d k:ℤ)
-def ant (a b c e:ℤ) (k:ℕ) : ℤ :=
+def charge (d k:ℕ):ℤ:=(6640-free 2072 1328 k:ℕ)*(height d k:ℤ)
+def ant (a b c e:ℤ) (k:ℕ):ℤ:=
   let n:ℤ:=k
   a*c*(n-1)*n*(2*n-1)+3*(a*e+b*c)*n*(n-1)+6*b*e*n
-theorem delta (a b c e:ℤ) (k:ℕ) :
-    ant a b c e (k+1)-ant a b c e k=6*(a*k+b)*(c*k+e) := by
+theorem delta (a b c e:ℤ) (k:ℕ):
+    ant a b c e (k+1)-ant a b c e k=6*(a*k+b)*(c*k+e):=by
   dsimp only [ant]
   push_cast
   ring
 
 theorem chunk (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
     (bound:∀k∈Finset.Ico i j,
-      (4:ℤ)*(6640-free 2072 1328 k:ℕ)≤ a*k+b ∧ 2*(height d k:ℤ)≤ c*k+e) :
-    48*(∑k∈Finset.Ico i j,charge d k)≤ ant a b c e j-ant a b c e i := by
+      (4:ℤ)*(6640-free 2072 1328 k:ℕ)≤ a*k+b∧2*(height d k:ℤ)≤ c*k+e):
+    48*(∑k∈Finset.Ico i j,charge d k)≤ ant a b c e j-ant a b c e i:=by
   rw [←Finset.sum_Ico_sub (ant a b c e) ij,Finset.mul_sum]
   refine Finset.sum_le_sum fun k hk=>?_
   rw [delta]
@@ -38,9 +38,9 @@ theorem chunk (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   linarith only [t]
 
 set_option maxHeartbeats 1300000 in
-theorem total (d:ℕ) (lo:36≤ d) :
-    ∑ k∈Finset.range 21826,charge d k≤160751399622540340+13244748503940000*(d:ℤ) := by
-  have z : ∑ k∈Finset.range 2976,charge d k=0 := by
+theorem total (d:ℕ) (lo:36≤ d):
+    ∑ k∈Finset.range 21826,charge d k≤160751399622540340+13244748503940000*(d:ℤ):=by
+  have z: ∑ k∈Finset.range 2976,charge d k=0:=by
     refine Finset.sum_eq_zero fun k hk=>?_
     rw [Finset.mem_range] at hk
     have e:6640-free 2072 1328 k=0:=by unfold free;omega
@@ -60,7 +60,6 @@ theorem total (d:ℕ) (lo:36≤ d) :
   dsimp [e,f] at t1 t2 t3
   linarith only [t1,t2,t3]
 end Count
-
 
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -131,7 +131,6 @@ variable {A : Type*} [CommRing A] [IsDomain A]
 noncomputable def wdegBiDom (wY : ℕ) (f : BiPoly A) : ℕ :=
   f.support.sup fun j => (f.coeff j).natDegree + j * wY
 
-
 lemma wdegBiDom_le_iff (wY W : ℕ) (f : BiPoly A) :
     wdegBiDom wY f ≤ W ↔ ∀ j i, (f.coeff j).coeff i ≠ 0 → i + j * wY ≤ W := by
   unfold wdegBiDom; rw [Finset.sup_le_iff]
@@ -148,8 +147,6 @@ lemma wdegBiDom_C (wY : ℕ) (p : Polynomial A) : wdegBiDom wY (C p) = p.natDegr
   by_cases hp : p = 0
   · subst hp; simp [wdegBiDom]
   · unfold wdegBiDom; rw [Polynomial.support_C hp]; simp
-
-
 
 /-- Exact additivity `wdegBiDom wY (p * q) = wdegBiDom wY p + wdegBiDom wY q` over any domain `A`! -/
 theorem wdegBiDom_mul (wY : ℕ) {p q : BiPoly A} (hp : p ≠ 0) (hq : q ≠ 0) :
@@ -447,8 +444,6 @@ theorem biMult_mul (x0 y0 : A) {f g : BiPoly A} (hf : f ≠ 0) (hg : g ≠ 0) :
     exact hnz_fg (biMultGE_biMult x0 y0 (f * g) ((mf - j1) + (mg - j2)) (j1 + j2) (by omega))
   · exact le_biMult_of_biMultGE x0 y0 (mul_ne_zero hf hg)
       (biMultGE_mul x0 y0 f g _ _ (biMultGE_biMult x0 y0 f) (biMultGE_biMult x0 y0 g))
-
-
 
 /-- In characteristic 2, any polynomial `g ∈ A[X^2, Y^2]` has EVEN `biMult x0 y0 g`! -/
 lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
@@ -2893,7 +2888,6 @@ theorem kerD2_2A_2B_dichotomy {gPrim h1 h2 : BiPoly F}
 
 end KerD2UFD
 
-
 end B6407SmallAlg
 end ProximityPrize.SubmissionBinaryLower
 
@@ -3810,7 +3804,6 @@ theorem gapAt6407 (u₀ u₁ : Idx → Fld) (q₀ W_F m s hiGNum hiGDen : ℕ)
       (Nat.le_div_iff_mul_le hhiGDen).mpr (by rw [mul_comm]; exact hmulN)
     exact_mod_cast hdiv
 
-
 theorem card_le_of_quotient_surplus
     (u₀ u₁ : Idx → Fld) {d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen hiGNum hiGDen : ℕ}
     (w : CapWitness)
@@ -4014,8 +4007,6 @@ theorem card_le_of_degZ_zero_surplus
   intro i hi
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
   simpa [Polynomial.eval_C] using hi
-
-
 
 end B6407QuotBridge
 end ProximityPrize.SubmissionBinaryLower
@@ -4420,9 +4411,6 @@ theorem t3Vrf0Ord_mode3_le_min_two_mul (dg dStarEff k r_true : ℕ) :
 
 /-! ### Part 2: `evalZ` Root Counting & Global Resultant Non-Vanishing -/
 
-
-
-
 lemma wdegBi_coeff_le_of_wdeg {F : Type*} [Field F] {wY W : ℕ} {Fpoly : ContactPoly F}
     (hW : wdeg wY Fpoly ≤ W) (k : ℕ) (hne : Fpoly.coeff k ≠ 0) :
     wdegBi wY (Fpoly.coeff k) + k * (wY - 1) ≤ W := by
@@ -4532,7 +4520,6 @@ open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-
 
 lemma exists_prim_associated_ratFunc_gen {K : Type*} [Field K]
     (pK : Polynomial (RatFunc K)) (hpK : pK ≠ 0) :
@@ -4938,7 +4925,6 @@ theorem exists_t_resY_ne_zero_of_irred_deg2 (Fpoly : ContactPoly (Polynomial Fld
   refine ⟨fun h0 => hht_rat (by rw [← hht_map, h0, Polynomial.map_zero]), fun hres0 => hres_rat ?_⟩
   rw [hcoeff 0, ← hht_map, Polynomial.natDegree_map_eq_of_injective hmap_alg,
     Polynomial.natDegree_map_eq_of_injective hmap_alg, Polynomial.resultant_map_map, hres0, map_zero]
-
 
 end B6407PointSurplus
 end ProximityPrize.SubmissionBinaryLower

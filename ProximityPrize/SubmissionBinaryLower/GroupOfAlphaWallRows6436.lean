@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.JetComplete
 import ProximityPrize.SubmissionBinaryLower.NativePlaceRationalContact6407
-
--- Source unit JetNative.lean
-section UnitOfJetNative
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -46,38 +45,6 @@ def nativeDerivative (F : Type*) [Field F] [CharP F 2] [PerfectRing F 2] :
   sq := rationalDerivative_square
   div := rationalDerivative_div
 
-theorem native_certificate (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
-    (ha : (J*e).derivative ≠ 0)
-    (cop : ∀ x : F, (J.rootMultiplicity x : ℤ)=1 → (e.rootMultiplicity x : ℤ)=0)
-    (f : E) (fn : f ≠ 0) (fd : rationalDerivative f ≠ 0)
-    (H Z Y : ℤ) (hh : 0 < H) (hz : Z=H*(e.natDegree:ℤ)) (hy : 0 ≤ Y)
-    (cap : ∀ i : ℕ, 4*H*((e*hasseDeriv i J + J*hasseDeriv i e).natDegree:ℤ) ≤ 8*Z+Y) :
-    ∃ (k : Branch) (w : E), w ≠ 0 ∧ H*spatialDegree w ≤ Price k Z Y ∧
-      ∀ x : F, Local k (J.rootMultiplicity x : ℤ) (ord x f) (ord x (f+1))
-        (ord x (rationalDerivative f / f)) (ord x w) := by
-  obtain ⟨d,N⟩ := native_exists F
-  have hd : (nativeDerivative F).dx (φ X) = 1 := by
-    change rationalDerivative (φ X) = 1
-    rw [rationalDerivative_algebraMap,derivative_X,map_one]
-  have heq : d.d1 f = rationalDerivative f :=
-    N.d1_eq rational_square_parity (nativeDerivative F) hd f
-  have hx : ∀ P : F[X], P ≠ 0 → φ P ≠ 0 := fun P hp =>
-    (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
-  have ip (a : F[X]) : (infinity F).ord (φ a) = -(a.natDegree:ℤ) :=
-    congrArg Neg.neg (spatialDegree_algebraMap a)
-  have ep (x : F) (a : F[X]) : (finite x).ord (φ a) = (a.rootMultiplicity x : ℤ) :=
-    ord_algebraMap x a
-  obtain ⟨k,w,wn,deg,localBounds⟩ := N.certificate rational_square_parity
-    (infinity F) ip finite ep J e (hx J hJ) (hx e he) ha
-    (fun x => by rw [ep,ep]; exact cop x) f fn (by rwa [heq]) H Z Y hh hz hy cap
-  refine ⟨k,w,wn,?_,?_⟩
-  · change -(H * -spatialDegree w) ≤ _ at deg
-    simpa only [mul_neg,neg_neg] using deg
-  · intro x
-    have L := localBounds x
-    rw [ep,heq] at L
-    exact L
-
 theorem Local.forget {k : Branch} {m b ν L V : ℤ}
     (h : Local k m b ν L V) : Local k m b 0 L V := by
   cases k <;> simp only [Local] at h ⊢
@@ -89,10 +56,8 @@ theorem Local.forget {k : Branch} {m b ν L V : ℤ}
 
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetNative
-
--- Source unit JetTrial39.lean
-section UnitOfJetTrial39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -113,12 +78,6 @@ def Trial.Local (d : Trial) (m b ν T : ℤ) : Prop :=
       (m=1 → (b=3 → 2 ≤ T) ∧ (b=4 → 4 ≤ T) ∧ (b=5 → -2 ≤ T) ∧ (b=0 → (1 ≤ ν → 0 ≤ T) ∧ (4 ≤ ν → 12 ≤ T)))
   | .skip => T=0 ∧ (m=1 → b≠6)
 
-def Trial.price2 (d : Trial) (Z Y δ : ℤ) : ℤ :=
-  match d with
-  | .psi => 28*Z+5*Y+2*max 0 δ
-  | .aux => 24*Z+3*Y
-  | .skip => 0
-
 theorem Trial.Local.forget {k : Trial} {m b ν T : ℤ}
     (h : Trial.Local k m b ν T) : Trial.Local k m b 0 T := by
   cases k <;> simp only [Trial.Local] at h ⊢
@@ -129,10 +88,8 @@ theorem Trial.Local.forget {k : Trial} {m b ν T : ℤ}
   · exact h
 
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetTrial39
-
--- Source unit JetPole39.lean
-section UnitOfJetPole39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -292,13 +249,10 @@ theorem native_certificate39 (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
     rw [ep,heq,ep] at L
     exact L
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetPole39
-
--- Source unit JetCore39.lean
-section UnitOfJetCore39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -369,10 +323,8 @@ theorem alt_reduced (ns : ∀ z : F, z^2≠u) (zero : raw s u=0) :
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetCore39
-
--- Source unit JetSimple39.lean
-section UnitOfJetSimple39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -380,6 +332,7 @@ set_option maxHeartbeats 1500000
 noncomputable section
 namespace Trial
 variable {F : Type*} [Field F] [CharP F 2]
+section
 variable (p : Place F) (s : Coeff F) (u : F)
 omit [CharP F 2] in
 theorem improve {x : F} {a b : ℤ} (h : p.lb (x^8) a)
@@ -495,20 +448,8 @@ theorem sixth (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0) (h : p.ord (g s u)=
     by_cases x : c0 s u*c2 s u=0
     · unfold alt; rw [x,zero_add]; exact z
     exact (p.distinct x z (by omega)).1
-end Trial
 end
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetSimple39
-
--- Source unit JetNear39.lean
-section UnitOfJetNear39
-namespace ProximityPrize.SubmissionBinaryLower.FifthJet
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-noncomputable section
-namespace Trial
-variable {F : Type*} [Field F] [CharP F 2]
+section
 variable (p : Place F) (s : Coeff F) (u : F)
 def plusOne : Coeff F := {s with b:=s.b+1}
 
@@ -651,20 +592,8 @@ theorem simple_all {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
       · intro x
         have := (p2 _ (((nr h (by omega)).2.2.2 x).2 zero ns)).resolve_left nz
         omega
-end Trial
 end
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetNear39
-
--- Source unit JetClear39.lean
-section UnitOfJetClear39
-namespace ProximityPrize.SubmissionBinaryLower.FifthJet
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-noncomputable section
-namespace Trial
-variable {F : Type*} [Field F] [CharP F 2]
+section
 variable (s : Coeff F) (u A : F)
 def t1 : F := A*g1 s u/g s u
 def t2 : F := A^3*g2 s u/g s u
@@ -760,20 +689,8 @@ theorem global39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t= -1)
     (j₁:= -P) (j₂:= -3*P) (j₃:= -4*P) (j₄:= -7*P) (by omega)
   exact normalized_lowers s u _ p un hg a (a.div un) (b:=p.ord (u/g s u))
     (Or.inr (le_refl _)) q1 q2 q3 q4 (by omega)
-end Trial
 end
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetClear39
-
--- Source unit JetInverse39.lean
-section UnitOfJetInverse39
-namespace ProximityPrize.SubmissionBinaryLower.FifthJet
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-noncomputable section
-namespace Trial
-variable {F : Type*} [Field F] [CharP F 2]
+section
 variable (s y : Coeff F) (u : F) (d : Hasse F)
 
 theorem inv_jets (du : d.d1 u≠0) (inv : g s u*g y u=1) :
@@ -854,20 +771,8 @@ theorem inv_algebra (du : d.d1 u≠0) (inv : g s u*g y u=1) (hs : g s u≠0) (hy
   · linear_combination CharTwo.two_eq_zero (R:=F)*(A^10*((g1 y u/g y u)^6+
       (g1 y u/g y u)^4*(g2 y u/g y u)+(g1 y u/g y u)^2*(g2 y u/g y u)^2))
   · linear_combination CharTwo.two_eq_zero (R:=F)*(A^6*((g1 y u/g y u)^3/u+(g1 y u/g y u)^4))
-end Trial
 end
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetInverse39
-
--- Source unit JetFinite39.lean
-section UnitOfJetFinite39
-namespace ProximityPrize.SubmissionBinaryLower.FifthJet
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-noncomputable section
-namespace Trial
-variable {F : Type*} [Field F] [CharP F 2]
+section
 variable (s : Coeff F) (u : F) (d : Hasse F) (J e : F) (p : Place F)
 
 theorem inv_finite (du : d.d1 u≠0) (un : u≠0) (us : p.ord u=0)
@@ -1000,13 +905,12 @@ theorem finite39 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
   unfold A at gen pole
   exact ⟨⟨by omega,fun _ => by omega,fun x => by have := pole x; omega,
     fun h => False.elim (mm h)⟩,fun x _ => by have := pole x; omega⟩
+end
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetFinite39
-
--- Source unit JetAdapter39.lean
-section UnitOfJetAdapter39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -1053,7 +957,6 @@ theorem global_jet39 (p : Place E)
     exact q 3
   · rw [N.map4,N.map4]
     exact q 4
-
 
 theorem finite_jet39 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
@@ -1115,10 +1018,8 @@ theorem finite_jet39 (p : Place E)
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetAdapter39
-
--- Source unit Jet39.lean
-section UnitOfJet39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 open Polynomial B6407NativePlace Trial
 set_option autoImplicit false
@@ -1128,105 +1029,10 @@ variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 
 local notation "φ" => algebraMap F[X] E
-theorem Trial.native_certificate (J e : F[X]) (hJ : J ≠ 0) (he : e ≠ 0)
-    (ha : (J*e).derivative ≠ 0)
-    (cop : ∀ x : F, (J.rootMultiplicity x : ℤ)=1 → (e.rootMultiplicity x : ℤ)=0)
-    (f : E) (fn : f ≠ 0) (f1 : f+1 ≠ 0)
-    (H Z Y : ℤ) (hh : 0 < H) (hz : Z=H*(e.natDegree:ℤ)) (hy : 0 ≤ Y)
-    (cap : ∀ i : ℕ, 4*H*((e*hasseDeriv i J + J*hasseDeriv i e).natDegree:ℤ) ≤ 8*Z+Y)
-    (deg : e.natDegree ≤ J.natDegree) :
-    ∃ (d : Trial) (w : E), w ≠ 0 ∧
-      2*H*spatialDegree w ≤ d.price2 Z Y
-        (H*(spatialDegree f - 4*((J.natDegree:ℤ)-(e.natDegree:ℤ)))) ∧
-      ∀ x : F, Trial.Local d (J.rootMultiplicity x : ℤ) (ord x f) (ord x (f+1)) (ord x w) ∧
-        (d=.psi → (J.rootMultiplicity x : ℤ)=0 → 0<(e.rootMultiplicity x:ℤ) → min 0 (ord x f) ≤ ord x w) := by
-  obtain ⟨d,N⟩ := native_exists F
-  have hx : ∀ P : F[X], P ≠ 0 → φ P ≠ 0 := fun P hp =>
-    (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
-  have ip (a : F[X]) : (infinity F).ord (φ a) = -(a.natDegree:ℤ) :=
-    congrArg Neg.neg (spatialDegree_algebraMap a)
-  have ep (x : F) (a : F[X]) : (finite x).ord (φ a) = (a.rootMultiplicity x : ℤ) :=
-    ord_algebraMap x a
-  let u := φ J / φ e
-  let A := φ ((J*e).derivative)
-  have hn : A ≠ 0 := hx _ ha
-  have un : u ≠ 0 := div_ne_zero (hx J hJ) (hx e he)
-  obtain ⟨du,ns⟩ := N.ratio_nonzero J e (hx e he) ha
-  obtain ⟨s,hs⟩ := eighth_coordinates (move_coordinate rational_square_parity ns) (u/f)
-  have hg : g s u ≠ 0 := by rw [← hs]; exact div_ne_zero un fn
-  let P := (8*Z+Y)/(4*H)
-  have hp : 2*(e.natDegree:ℤ) ≤ P := by
-    apply (Int.le_ediv_iff_mul_le (by omega : 0<4*H)).mpr
-    rw [hz]
-    linarith
-  have cap' (i : ℕ) : ((e*hasseDeriv i J + J*hasseDeriv i e).natDegree:ℤ) ≤ P := by
-    apply (Int.le_ediv_iff_mul_le (by omega : 0<4*H)).mpr
-    rw [mul_comm]
-    exact cap i
-  have cost : P*(4*H) ≤ 8*Z+Y :=
-    (Int.le_ediv_iff_mul_le (by omega : 0<4*H)).mp (le_refl P)
-  obtain ⟨q1,q2⟩ := N.global_jet39 (infinity F) rational_square_parity ip s J e
-    (hx J hJ) (hx e he) hg P hp deg cap'
-  have localcap (x : F) := N.finite_jet39 (finite x) rational_square_parity x (ep x)
-    s J e (hx J hJ) (hx e he) hn du ns hg (fun t => by rw [ep]; rw [ep] at t; exact cop x t)
-    f fn f1 hs.symm
-  by_cases z : raw s u=0
-  · by_cases az : alt s u=0
-    · refine ⟨.skip,1,one_ne_zero,?_,?_⟩
-      · change 2*H*spatialDegree (1:E) ≤ 0
-        have h1 : -spatialDegree (1:E)=0 := one_zero (infinity F)
-        simp only [show spatialDegree (1:E)=0 by omega,mul_zero,le_refl]
-      · intro x
-        rw [← ep x J]
-        exact ⟨⟨one_zero (finite x),(localcap x).2.2 az⟩,fun h => by cases h⟩
-    · have wn : auxV s u A ≠ 0 := div_ne_zero (mul_ne_zero (pow_ne_zero 6 hn) az)
-        (mul_ne_zero (pow_ne_zero 2 un) (pow_ne_zero 2 hg))
-      refine ⟨.aux,auxV s u A,wn,?_,?_⟩
-      · have high : -6*P ≤ -spatialDegree (auxV s u A) := q2.resolve_left wn
-        change 2*H*spatialDegree (auxV s u A) ≤ 24*Z+3*Y
-        linarith only [mul_le_mul_of_nonneg_left high hh.le,cost]
-      · intro x
-        rw [← ep x J]
-        exact ⟨(localcap x).2.1 z wn,fun h => by cases h⟩
-  · have wn : psiV s u A ≠ 0 := div_ne_zero (mul_ne_zero (pow_ne_zero 10 hn) z)
-      (mul_ne_zero (pow_ne_zero 4 un) (pow_ne_zero 2 hg))
-    have den := pow_ne_zero 6 (hx e he)
-    refine ⟨.psi,psiV s u A / (φ e)^6,div_ne_zero wn den,?_,?_⟩
-    · have high : -10*P+min 0 ((infinity F).ord (u/g s u)-4*(infinity F).ord u)
-          ≤ -spatialDegree (psiV s u A) := q1.resolve_left wn
-      have uf : u/g s u=f := by rw [←hs]; exact div_div_cancel₀ un
-      have us : (infinity F).ord u = -(J.natDegree:ℤ)+(e.natDegree:ℤ) := by
-        unfold u
-        rw [(infinity F).div (hx J hJ) (hx e he),ip,ip]; omega
-      rw [uf,us] at high
-      change -10*P+min 0 (-spatialDegree f-4*(-(J.natDegree:ℤ)+(e.natDegree:ℤ)))
-        ≤ -spatialDegree (psiV s u A) at high
-      have sub : -spatialDegree (psiV s u A/(φ e)^6)= -spatialDegree (psiV s u A)+6*(e.natDegree:ℤ) := by
-        change (infinity F).ord (psiV s u A/(φ e)^6)= (infinity F).ord (psiV s u A)+6*(e.natDegree:ℤ)
-        rw [(infinity F).div wn den,(infinity F).pow (hx e he),ip]
-        norm_num
-        <;> ring
-      simp only [Trial.price2]
-      rcases le_total (0:ℤ) (-spatialDegree f-4*(-(J.natDegree:ℤ)+(e.natDegree:ℤ))) with v|v
-      · rw [min_eq_left v] at high
-        linarith only [mul_le_mul_of_nonneg_left high hh.le,congrArg (H*·) sub,hz,cost,
-          le_max_left (0:ℤ) (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ))))]
-      · rw [min_eq_right v] at high
-        linarith only [mul_le_mul_of_nonneg_left high hh.le,congrArg (H*·) sub,hz,cost,
-          le_max_right (0:ℤ) (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ))))]
-    · intro x
-      rw [←ep x J]
-      rw [←ep x e]
-      change Trial.Local .psi _ _ _ ((finite x).ord _) ∧ (_ → _ → _ → _ ≤ (finite x).ord _)
-      rw [(finite x).div wn den,(finite x).pow (hx e he)]
-      norm_num only [Nat.cast_ofNat]
-      exact ⟨((localcap x).1 wn).1,fun _ => ((localcap x).1 wn).2⟩
 
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJet39
-
--- Source unit AlphaInterface39.lean
-section UnitOfAlphaInterface39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option Elab.async false
@@ -1266,12 +1072,9 @@ def Window.bound (t : Window) (H : ℤ) : Prop :=
 inductive Method where
   | simple | psi0 | psi1 | aux | skip
 
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end UnitOfAlphaInterface39
-
--- Source unit AlphaTable39.lean
-section UnitOfAlphaTable39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -1329,10 +1132,8 @@ def table (t : Window) (d : FifthJet.Branch) (m : Method) : Weight :=
 end Point39
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaTable39
-
--- Source unit AlphaWallRows6436.lean
-section UnitOfAlphaWallRows6436
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option autoImplicit false
@@ -1396,8 +1197,6 @@ def Point39.Window.row (t : Point39.Window) (degR zDen degK degU degY nLow nOne 
       (572*524288-32*zDen+300*degY+1164*nThree+0*nOne ≤
        194*degK+600*degU+444*degR+1312*nLow+0*256) ∨
       (1096*524288+760*zDen+373*degY+2308*nThree+0*nOne ≤ 492*degK+948*degU+376*degR+2104*nLow+0*256)
-
-
 
 inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop where
   | low0 (b0 : 4*zDen+32 ≤ degY)
@@ -1505,7 +1304,5 @@ inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree : ℚ) : Prop whe
   | P441024AuxOnem0 (b0 : 4*zDen+2048 ≤ degY) (b1 : degY=2048) (b2 : zDen=0)
       (row : 293412639772+10432*zDen+871434*degY+1180660*nThree+1294280*nOne ≤ 217872*degK+552348*degU+144664*degR+2588648*nLow) : Outcome43 degR zDen degK degU degY nLow nOne nThree
 
-
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallRows6436
+end

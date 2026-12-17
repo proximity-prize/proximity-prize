@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.BlockFourthPoleDuoExpand50
 import ProximityPrize.SubmissionBinaryLower.FourthNatData48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -17,9 +18,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,15 +31,16 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
     {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
-    (td:v.t.natDegree≤2000) (large:100001000000≤ V.card) :
+    (td:v.t.natDegree≤2000) (large:100001000000≤ V.card):
     ∃U⊆V,V.card≤ U.card+168000 ∧
-      ∀W⊆U, 6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
-      z.E.natDegree=(sites g (normalize v.t)).card ∧ z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree := by
+      ∀W⊆U,6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
+      z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
+        (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
   let t:=normalize v.t
   have tm:t.Monic:=monic_normalize v.tn
   have tn:t.natDegree≤2000:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
@@ -48,13 +48,31 @@ theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindo
   obtain ⟨U,us,b,A,am,gc⟩:=cohort x hq win subS t tm.ne_zero (by omega)
   refine ⟨U,us,by omega,?_⟩
   intro W ws sz
-  refine data sz t tm (fun y h=>x.d y (subS (us (ws h))))
-    (fun z hz=>charges u x hq (sub (us (ws hz))) (rt z (us (ws hz)))) A am ?_
-  intro z hz
-  rw [←x.c z (subS (us (ws hz)))]
-  exact gc z (ws hz)
+  let tight:=decide (p.r₀.derivative=0∧p.r₁.derivative=0)
+  have gd (z:K) (hz:z∈W):GCD t ((x.d z (subS (us (ws hz)))).D.gj 0) A:=by
+    rw [←x.c z (subS (us (ws hz)))]
+    exact gc z (ws hz)
+  have duo (tr:tight=true) (y:K) (hy:y∈W)
+      (th:loc (sites g t)∣t) (ec:loc (sites g t)∣(x.d y (subS (us (ws hy)))).D.gj 0):
+      Fixed.DuoIn50 t (loc (sites g t)) (x.d y (subS (us (ws hy)))).D.F:=by
+    obtain ⟨d₀,d₁⟩:=of_decide_eq_true tr
+    have dt:=(normalize_associated v.t).dvd
+    have e:=th.trans dt
+    have ht:=us (ws hy)
+    obtain ⟨N,ln⟩:=u.duoJet50 x (sub ht) hq (rt y ht) sub rt (by omega) e ec d₀ d₁
+    have c:=(charges u x hq (sub ht) (rt y ht)).simple
+    have sp:∀a:L₀,zmap a v.t=0→zmap a ((x.d y (subS ht)).D.gj 0)=0 →
+        zmap a ((x.d y (subS ht)).D.gj 0).derivative≠0:=by
+      intro a ha
+      exact c a (van_dvd ha (normalize_associated v.t).symm.dvd)
+    obtain ⟨r⟩:=duo_reduce50 v.tn N ln e sp
+    obtain ⟨H,jh⟩:=duo_expand50 r
+    rw [KerD45Data.f0,KerD45Data.f1] at jh
+    exact ⟨H,duo_down50 jh dt⟩
+  obtain ⟨z,a,b,zt⟩:=data sz t tm (fun y h=>x.d y (subS (us (ws h))))
+    (fun z hz=>charges u x hq (sub (us (ws hz))) (rt z (us (ws hz)))) A am gd tight duo
+  exact ⟨z,a,b,fun h k=>zt.trans (decide_eq_true ⟨h,k⟩)⟩
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

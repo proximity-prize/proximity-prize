@@ -112,7 +112,6 @@ theorem general_exterior_odd_part (x : F) {a b v M f O : E}
   rw [of,ord_pow x On] at d
   omega
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
 end Merged_NativePlaceGeneralPoleArithmetic6407
@@ -288,7 +287,6 @@ theorem general_pole_off_high (x : F) {a b p q r v M f O g R k U : E}
   rw [ord_mul x ds Un]
   exact general_pole_low_arithmetic e m θ d h e01 m0 q0 hb fast slow diag
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
 end Merged_NativePlaceGeneralPoleLow6407
@@ -454,7 +452,6 @@ theorem general_pole_high (x : F) {a b p q r V M f O g R k U lam : E}
     omega
   exact general_pole_high_arithmetic m θ d h m0 q0 hb fast slow
 
-
 theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
     (an : a≠0) (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0) (ln : lam≠0)
     (kn : k≠0) (Un : U≠0) (gu : ord x g=0) (l0 : ord x lam=0)
@@ -467,7 +464,7 @@ theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
     (pqr : V≠0 → ord x V≤0 →
       (p=0 ∨ 7≤2*ord x p+ord x V) ∧ (5≤2*ord x q+ord x V) ∧
       (r=0 ∨ 9≤2*ord x r+ord x V)) :
-    1≤ ord x (rationalDerivative (q*O)*U) := by
+    2≤ ord x (rationalDerivative (q*O)*U) := by
   let θ := ord x q
   let d := ord x (rationalDerivative (q*O))
   let h := ord x U
@@ -477,9 +474,9 @@ theorem general_pole_high_three (x : F) {a b p q r V M f O g R k U lam : E}
   rw [ord_mul x qn On] at ordO
   change θ+ord x O-(θ+ord x O)%2≤ d at ordO
   rw [ord_mul x ds Un]
-  change 1≤ d+h
+  change 2≤ d+h
   have n : r+q*V^2≠0 := quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un
-  have close : (V=0 ∨ 1≤ ord x V) → 1≤ d+h := by
+  have close : (V=0 ∨ 1≤ ord x V) → 2≤ d+h := by
     intro e
     have qV : q*V^2=0 ∨ 2≤ ord x (q*V^2) := by
       by_cases z : V=0
@@ -812,7 +809,6 @@ theorem native_high_shifted_three_wronskians_three {D : KerD45Data} (S : KerD45S
     rw [←eq,ord_mul x (pow_ne_zero _ (nz _ qn)) Vn,ord_pow x (nz _ qn)] at cost
     exact cost
   exact ⟨pCost,qCost,rCost⟩
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 

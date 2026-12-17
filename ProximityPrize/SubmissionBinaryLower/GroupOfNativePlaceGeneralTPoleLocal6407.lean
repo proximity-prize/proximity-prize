@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
-
--- Source unit NativePlaceGeneralTPoleLocal6407.lean
-section UnitOfNativePlaceGeneralTPoleLocal6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 -- merged module NativePlaceGeneralQuotientLocal6407
@@ -166,7 +165,6 @@ theorem general_companion_pole_high (x : F) {p q r V M J k U : E}
     · rw [min_eq_right e] at oo
       omega
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
 end Merged_NativePlaceGeneralQuotientLocal6407
@@ -326,8 +324,6 @@ theorem general_T_pole_high (x : F) {a b c V H M R T k : E}
   · rw [max_eq_left (by omega),mul_zero]
     omega
 
-
-
 theorem general_companion_T_poles_off_high (x : F) {a b c p q r v H M J k U R T : E}
     (an : a≠0) (qn : q≠0) (Mn : M≠0) (Tn : T≠0) (Un : U≠0)
     (Md : rationalDerivative M≠0) (unit : ord x (rationalDerivative M)=0)
@@ -343,7 +339,6 @@ theorem general_companion_T_poles_off_high (x : F) {a b c p q r v H M J k U R T 
   have nn : 0≤ e := by rcases e01 with h|h <;> omega
   exact ⟨general_companion_pole_off_high x qn Mn Un line quot e nn me p0 q0 r0 kmin,
     general_T_pole_off_high x an Mn Tn Md unit normal Hform a0 b0 c0 e e01 me kmin⟩
-
 
 theorem general_T_pole_off_high_no_a (x : F) {a b c v H M R T k : E}
     (an : a≠0) (Mn : M≠0) (Tn : T≠0) (Md : rationalDerivative M≠0)
@@ -474,14 +469,11 @@ theorem general_T_pole_high_no_a_three (x : F) {a b c V H M R T k : E}
   · rw [max_eq_left (by omega)]
     omega
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
 end Merged_NativePlaceGeneralTPoleLocal6407
-end UnitOfNativePlaceGeneralTPoleLocal6407
-
--- Source unit NativePlaceGeneralPolarMass6407.lean
-section UnitOfNativePlaceGeneralPolarMass6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -602,34 +594,5 @@ theorem native_polar_mass_site {D : KerD45Data} (S : KerD45Syzygy D)
       exact loc ⟨n,eq.symm⟩
     exact off 0 (by decide) Mo al
 
-theorem native_polar_mass_signed_degree {D : KerD45Data} (S : KerD45Syzygy D)
-    (p q r : K[X]) (bn : D.gj 1≠0) (qn : q≠0)
-    (p2 : p^2=(D.gj 2*D.gj 0).derivative)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (r2 : r^2=(D.gj 1*D.gj 0).derivative)
-    (cap : ∀ i,D.k i≤3) :
-    2*(nativePolarDenDegree S p q:ℤ)≤
-      spatialDegree (nativeDeterminantValue p q r)+4*((D.n0+D.n1:ℕ):ℤ) := by
-  let J := ext (nativePolarQuotient S p q)
-  let k := ext (nativeDeterminantValue p q r)
-  let A := (ratModel J).denom.roots.toFinset
-  let B := (ratModel k).num.roots.toFinset
-  let C := (ratModel k).denom.roots.toFinset
-  let U := A∪(B∪C)
-  have row (x : L) (_ : x∈U) : 2*((-ord x J).toNat:ℤ)≤ ord x k+4*squarePolarAllowance D x := by
-    have h := native_polar_mass_site S p q r bn qn p2 q2 r2 cap x
-    change 2*max 0 (-ord x J)≤ ord x k+4*squarePolarAllowance D x at h
-    omega
-  have sum := Finset.sum_le_sum row
-  have n : (ratModel J).denom.roots.toFinset⊆U := Finset.subset_union_left
-  have b : (ratModel k).num.roots.toFinset⊆U := Finset.subset_union_left.trans Finset.subset_union_right
-  have c : (ratModel k).denom.roots.toFinset⊆U := Finset.subset_union_right.trans Finset.subset_union_right
-  rw [←Finset.mul_sum,←Nat.cast_sum,sum_neg_ord_eq_denom_degree J U n,Finset.sum_add_distrib,
-    sum_ord_eq_intDegree k U b c,←Finset.mul_sum] at sum
-  have g := sum_allowance_le D U
-  rw [←spatialDegree_extend jK _ (native_determinant_nonzero S p q r p2 q2 r2)]
-  change 2*((ratModel J).denom.natDegree:ℤ)≤(ratModel k).intDegree+4*((D.n0+D.n1:ℕ):ℤ)
-  omega
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativePlaceGeneralPolarMass6407
+end

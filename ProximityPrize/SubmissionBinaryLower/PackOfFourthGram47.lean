@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthChartGuard47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
-
--- Source unit FourthHighDeck47.lean
-section UnitOfFourthHighDeck47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -15,6 +14,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type*} [Field L] [CharP L 2]
 
 variable [Infinite L]
+section
 
 theorem chart_cap47 {r:L[X]} {x:L} (rn:r≠0) {n:ℕ} (E:ChartEvents (taylor x r) n) :
     n+eventCost E.entries≤ rootMultiplicity x r := by
@@ -88,23 +88,8 @@ theorem third_deck47 (B:ℕ) (f h:BiPoly L) (x y:L)
   simp only [if_pos fit] at r k
   omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthHighDeck47
-
--- Source unit FourthOutside47.lean
-section UnitOfFourthOutside47
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
-
-variable {L:Type*} [Field L] [CharP L 2]
-
-variable [Infinite L]
+end
+section
 private theorem resultant_swappedOutside47 (f h : BiPoly L) : resultant h f 4 5=resultant f h 5 4 := by
   simpa only [show (-1 : L[X])^(4*5:ℕ)=1 by norm_num,one_mul] using
     (resultant_comm h f 4 5)
@@ -160,7 +145,6 @@ theorem outside_chart47 (B : ℕ) (f h : BiPoly L) (x : L)
       exact rootMultiplicity_taylorLow47 _ _ hn
     exact (E.earn _ hn' (by rw [er]; exact bound)).trans er
 
-
 theorem outside_deck47 (B:ℕ) (f h:BiPoly L) (x:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4)
     (prim:residue (shiftBi x 0 f) ≠ 0 ∨ residue (shiftBi x 0 h) ≠ 0)
@@ -202,11 +186,10 @@ theorem infinity_deck47 (B w W H D : ℕ) (f h:BiPoly L)
   rw [earn P pd hn eq bound] at r k
   exact ⟨r.ge,k⟩
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthOutside47
-
--- Source unit FourthGram47.lean
-section UnitOfFourthGram47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -291,4 +274,4 @@ theorem square (T:Finset J) (sub:T⊆Q) (size:T.card≤2097152)
 end Sphere47
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthGram47
+end

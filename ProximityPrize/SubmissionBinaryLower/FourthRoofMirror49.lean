@@ -9,16 +9,15 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 
-
 open B6407ExteriorHasse
 
-private theorem drop49 (x y:K[X]) (k:ℕ) (sm:(x+y).natDegree≤ k) (sy:y.natDegree≤ k) :
+private theorem drop49 (x y:K[X]) (k:ℕ) (sm:(x+y).natDegree≤ k) (sy:y.natDegree≤ k):
     x.natDegree≤ k:=by
   conv_lhs=>rw [←add_sub_cancel_right x y]
   exact (natDegree_sub_le _ _).trans (max_le sm sy)
 
 private theorem shrink49 (T A:K[X]) (tn:T≠0) (k n m:ℕ) (ge:m≤ k)
-    (bound:(T^n*A).natDegree+m≤ n*T.natDegree+k) : A.natDegree+m≤ k:=by
+    (bound:(T^n*A).natDegree+m≤ n*T.natDegree+k):A.natDegree+m≤ k:=by
   by_cases z:A=0
   · rw [z,natDegree_zero];omega
   rw [natDegree_mul (pow_ne_zero _ tn) z,natDegree_pow] at bound
@@ -30,7 +29,7 @@ theorem mirror49 (T R V M₀ M₁ M₂ a b c:K[X]) (W w d:ℕ)
     (wh:4*w≤ W) (m0:M₀.natDegree≤ W)
     (p0:(T^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)).natDegree≤6*d+W)
     (p1:(R^4*(T^2*M₀)+T^2*(V^2*(M₂*V^2+(R*V*b).derivative))).natDegree≤6*d+W)
-    (p2:(R^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)+R^2*(V^2*(M₂*V^2+(R*V*b).derivative))+V^4*(R*V*a).derivative).natDegree≤6*d+W) :
+    (p2:(R^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)+R^2*(V^2*(M₂*V^2+(R*V*b).derivative))+V^4*(R*V*a).derivative).natDegree≤6*d+W):
     (M₁*V^2+(R*V*c).derivative).natDegree≤2*d+W ∧
     (M₂*V^2+(R*V*b).derivative).natDegree+2*w≤2*d+W ∧
     (R*V*a).derivative.natDegree+4*w≤2*d+W:=by
@@ -72,7 +71,7 @@ theorem mirror_grade49 (T R V M a b:K[X]) (W w e d L s:ℕ)
     (tl:(T*V*b).derivative.natDegree+L≤2*d+W)
     (tz:(T*V*a).derivative.natDegree+4*(w+e)≤2*d+W)
     (rz:(R*V*a).derivative.natDegree+4*(w+e)≤2*d+W)
-    (rl:(M*V^2+(R*V*b).derivative).natDegree+L≤2*d+W) :
+    (rl:(M*V^2+(R*V*b).derivative).natDegree+L≤2*d+W):
     M.natDegree+L+2*(w+e)+a.natDegree+4*(w+e)+w+s≤2*W+1:=by
   by_cases h:M=0
   · rw [h,natDegree_zero];omega

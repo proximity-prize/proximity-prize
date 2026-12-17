@@ -15,16 +15,16 @@ set_option linter.unusedSectionVars false
 namespace Measure
 variable (m:Measure L) (θ:Ext L)
 def depth (m:Measure L) (θ:Ext L):ℝ:=if θ=0 then 1 else min 1 (m.dist 0 θ)
-lemma depth_hi : m.depth θ≤1:=by unfold depth;split_ifs <;> first |exact min_le_left _ _|exact le_rfl
-lemma depth_lo : 0≤ m.depth θ:=by unfold depth;split_ifs <;> first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
-lemma depth_pos (v:0< m.depth θ) : m.low θ (m.depth θ):=by
+lemma depth_hi:m.depth θ≤1:=by unfold depth;split_ifs <;> first |exact min_le_left _ _|exact le_rfl
+lemma depth_lo:0≤ m.depth θ:=by unfold depth;split_ifs <;> first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
+lemma depth_pos (v:0< m.depth θ):m.low θ (m.depth θ):=by
   by_cases z:θ=0
   · exact Or.inl z
   rw [depth,ite_eq_right z,dist,map_zero,zero_add] at v ⊢
   right
   exact (min_le_right _ _).trans (max_le
     ((lt_max_iff.mp (lt_min_iff.mp v).2).resolve_left (lt_irrefl _)).le le_rfl)
-lemma depth_null (v:0< m.depth θ) (p:L[X]) (h:p.eval 0≠0) : m.dist p θ≤0:=by
+lemma depth_null (v:0< m.depth θ) (p:L[X]) (h:p.eval 0≠0):m.dist p θ≤0:=by
   by_contra! a
   let t:=min (m.dist p θ) (m.depth θ)
   have f:m.low (emb L p+θ) t:=by
@@ -57,7 +57,7 @@ end Measure
 variable {g:Curve L} {m:Measure L} {B n:ℕ}
 namespace Factors
 variable (f:Factors g m)
-theorem h_shadow [Infinite L] (hn:g.h≠0) (h:OrdinaryOrder g.h n) :
+theorem h_shadow [Infinite L] (hn:g.h≠0) (h:OrdinaryOrder g.h n):
     (n:ℝ)≤ f.V+∑i,m.depth (f.θ i):=by
   obtain ⟨p,hp,pn,hp'⟩:=m.avoid 0 1 g.h hn f.θ
   have d:cut p 1:=by simpa using hp
@@ -85,7 +85,7 @@ theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
     have v:=mul_le_mul_of_nonneg_left (m.depth_hi (f.θ i)) (show (0:ℝ)≤ n by positivity)
     rw [F]
     linarith [min_le_left (0:ℝ) (m.val (f.θ i))]
-  have e: m.depth (f.θ i)=0:=le_antisymm (le_of_not_gt z) (m.depth_lo _)
+  have e:m.depth (f.θ i)=0:=le_antisymm (le_of_not_gt z) (m.depth_lo _)
   rw [e,mul_zero,mul_zero]
   linarith [f.F_nn i]
 end Factors

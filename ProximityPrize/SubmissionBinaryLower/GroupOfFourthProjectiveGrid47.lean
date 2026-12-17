@@ -5,10 +5,10 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveGlobal47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
 import ProximityPrize.SubmissionBinaryLower.FourthJetCell49
-set_option Elab.async false
-
+set_option autoImplicit false
 section
 namespace ProximityPrize.SubmissionBinaryLower.Tangent47
+
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6407TerminalResultant (planeMap planeValue)
@@ -25,30 +25,21 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-
 open B6407NativeLabelAssembly B6407NativePlace B6407GateOrdinary B6430StrongFourthGates
 open B6402MixedDegree
 open B6407MixedTotal (regular three)
 open B6407HybridP64 (linePow)
 
-section
 def Fits1 (D:KerD45Data) (J:ℕ) : Prop :=
-  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0+200000*J≤30115853000+119748*D.n3) ∨
-  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0+200000*J≤30117806000+119716*D.n3)
-
-
-theorem Fits1.fits47 {D:KerD45Data} {J:ℕ} (h:Fits1 D J) : Fits47 D := by
-  unfold Fits1 at h
-  unfold Fits47
-  omega
+  (D.n0≤680 ∧ 100000*(D.W_F-5242874)+211665*D.n0+130422*D.n1+295459*D.a0+200000*J≤30179053000+119748*D.n3) ∨
+  (680≤ D.n0 ∧ 100000*(D.W_F-5242874)+227771*D.n0+130566*D.n1+241563*D.a0+200000*J≤30181006000+119716*D.n3)
 
 theorem Fits1.mono {D:KerD45Data} {J r:ℕ} (h:Fits1 D J) (le:r≤ J) : Fits1 D r := by
   unfold Fits1 at *
   omega
-end
+
 end ProximityPrize.SubmissionBinaryLower.Tangent47
 end
-
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -70,10 +61,7 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
-section
 set_option maxHeartbeats 350000
 
 local notation "L₀" => AlgebraicClosure K
@@ -170,8 +158,31 @@ theorem primitive_at (ct:ChartNative47 D) (x:L₀)
 
 end
 end Projective47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 
 local notation "L₀" => AlgebraicClosure K
@@ -268,8 +279,31 @@ theorem normal47 (ct:ChartNative47 D) (tp:TInput47 D t) : Nonempty (Normal D t) 
 
 end
 end Projective47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 
 local notation "L₀" => AlgebraicClosure K
@@ -289,59 +323,33 @@ theorem hform (a b:K[X]) :
   rw [liftH,n.a,n.b,n.c,form]
   ring
 
-theorem hscaled : ∃h:K[X][X],sc D.f1 t 4 = C (t^4*n.G)*h := by
-  refine ⟨C n.A*X^4+C n.B*X^2+C n.C₀,?_⟩
-  apply Polynomial.funext
-  intro b
-  rw [hval D n.tn]
-  have e:=n.hform b 1
-  simpa [form] using e
-
-theorem fscaled : ∃f:K[X][X],C t*sc D.f0 t 5 + sc D.f1 t 4*(C t.derivative*X)
-    = C (t^4*n.G^2)*f := by
-  obtain ⟨a,ta⟩:=n.gt
-  obtain ⟨b,e1⟩:=n.m1
-  obtain ⟨c,e2⟩:=n.m2
-  refine ⟨C (a^2*Mi D 0)+C b*X^2+C c*X^4+
-    C (a*n.C₀).derivative*X+C (a*n.B).derivative*X^3+C (a*n.A).derivative*X^5,?_⟩
-  have d (k:K[X]) : t*(n.G*k).derivative+t.derivative*(n.G*k)=n.G^2*(a*k).derivative := by
-    rw [add_comm,←derivative_mul,congrArg (fun u=>u*(n.G*k)) ta,show n.G*a*(n.G*k)=n.G^2*(a*k) by ring,
-      derivative_mul,derivative_square,zero_mul,zero_add]
-  apply Polynomial.funext
-  intro u
-  simp only [eval_add,eval_mul,eval_C,eval_X,eval_pow,fval _ n.tn,hval _ n.tn]
-  rw [liftF,liftH,e1,e2,n.a,n.b,n.c,
-    show derivative (t^2*(n.G*n.B))=t^2*(n.G*n.B).derivative by rw [derivative_mul,derivative_square,zero_mul,zero_add],
-    show derivative (t^4*(n.G*n.A))=t^4*(n.G*n.A).derivative by rw [derivative_mul,derivative_fourth,zero_mul,zero_add]]
-  have e0:t^2=n.G^2*a^2:=(congrArg (·^2) ta).trans (mul_pow _ _ _)
-  linear_combination t^4*Mi D 0*e0+t^4*u*d n.C₀+t^4*u^3*d n.B+t^4*u^5*d n.A
-
-theorem t_resultant : t^12*n.G^13 ∣ D.ResY := by
-  obtain ⟨h,hh⟩:=n.hscaled
-  obtain ⟨f,ff⟩:=n.fscaled
-  have E:=scaled D t 0
-  rw [taylor_zero,taylor_zero] at E
-  have ht:(sc D.f1 t 4).natDegree≤4:=by rw [hsc,natDegree_scaleRoots,D.f1_natDegree_eq]
-  have lt:(C t.derivative*(X:K[X][X])).natDegree≤1:=natDegree_mul_le.trans (by simp)
-  have e : t^24*D.ResY=(t^4*n.G^2)^4*(t^4*n.G)^5*resultant f h 5 4 := by
-    calc
-      _ = resultant (C t*sc D.f0 t 5 + sc D.f1 t 4*(C t.derivative*X)) (sc D.f1 t 4) 5 4 := by
-        rw [resultant_add_mul_left _ _ _ _ _ (Nat.add_le_add_right lt 4) ht,
-          resultant_C_mul_left,E]
-        unfold KerD45Data.ResY
-        ring
-      _ = _ := by
-        rw [show (sc D.f1 t 4)=C (t^4*n.G)*h from hh] at ff ⊢
-        rw [ff,resultant_C_mul_left,resultant_C_mul_right,mul_assoc]
-  refine ⟨resultant f h 5 4,?_⟩
-  apply mul_left_cancel₀ (pow_ne_zero 24 n.tn)
-  rw [e]
-  ring
-
 end
 end Projective47.Normal
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
+attribute [local irreducible] Ndom
 set_option maxHeartbeats 350000
 
 local notation "L₀" => AlgebraicClosure K
@@ -430,10 +438,9 @@ theorem trim (U:Finset K) (P S:K→ K[X])
 
 end
 end Projective47.Normal
-end
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
-
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -455,6 +462,7 @@ open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fou
 attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 section
+
 structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix loss:ℕ) : Prop where
   rn : r≠0
   tn : t≠0
@@ -466,7 +474,8 @@ structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix
   rc : IsCoprime r Ndom
   clear : ∀ i:I,2≤ D.k i→ t.eval (BinaryIRSProfile.domain i)≠0
   res : r^20*u^9∣D.ResY
-  trs : t^12*g^13∣D.ResY
+  trs : t^19*g^6∣D.ResY
+  gc:g∣D.gj 0
   base : ∀y∈U,S y≠0 ∧ (S y).natDegree≤ r.natDegree ∧
     IsCoprime (S y) Ndom ∧ IsCoprime (S y) (D.gj 2) ∧ IsCoprime (S y) t ∧ IsCoprime (S y) r
   cop : ∀y∈U,IsCoprime (P y) (S y)
@@ -503,6 +512,7 @@ theorem hmul47 (D:KerD45Data) (d p q:K[X]) :
     liftH D (d*p) (d*q)=d^4*liftH D p q := by
   unfold liftH
   ring
+
 end
 section
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
@@ -516,8 +526,30 @@ theorem take47 {a b d M r:K[X]} (dn:d≠0) (c:IsCoprime d r) (cc:IsCoprime d b)
   apply mul_left_cancel₀ (pow_ne_zero 4 dn)
   rw [e,em]
   ring
+
+end
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 5600
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D:KerD45Data}
+
+open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+attribute [local irreducible] Ndom
+open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
 structure Slot47 where
@@ -596,8 +628,29 @@ def blank : Slot47 :=
 
 end
 end Slot47
+
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 5600
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D:KerD45Data}
+
+open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+attribute [local irreducible] Ndom
+open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 theorem scalar_scale47 (D:KerD45Data) (u:K[X]) :
     resultant (F47 D u) (H47 D u) 5 4=(u.map ι)^20*resultant47 D := by
@@ -645,7 +698,6 @@ theorem scalar_sect47 {u Q P b:K[X]} (un:u≠0) (der:u.derivative=0) (e:u=Q*b) (
     Polynomial.map_pow]
   exact ⟨rfl,t,rfl⟩
 
-
 theorem move_scale_coeff47 (G:BiPoly K) (u:K[X]) (d:ℕ) (cap:G.natDegree≤ d) (j:ℕ) :
     (large47 G u d).coeff j=(G.coeff j).map ι*(u.map ι)^(d-j) := by
   unfold large47 S47.sc
@@ -669,7 +721,6 @@ theorem scale_prim47 {G:BiPoly K} {u:K[X]} {d:ℕ} (cap:G.natDegree≤ d)
   rw [coeff_map,coeff_map,coe_evalRingHom,coe_mapRingHom,coeff_zero]
   exact (mul_eq_zero.mp e).resolve_right (pow_ne_zero _ un)
 
-
 theorem common47 (U:Finset K) (Q:K→ K[X]) (qn:∀y∈U,Q y≠0) :
     ∃ (u:K[X]) (b:K→ K[X]),u≠0 ∧ u.derivative=0 ∧ (∀y∈U,u=Q y*b y) ∧
       ∀x:L,(∀y∈U,((Q y).map ι).eval x≠0)→(u.map ι).eval x≠0 := by
@@ -683,14 +734,36 @@ theorem common47 (U:Finset K) (Q:K→ K[X]) (qn:∀y∈U,Q y≠0) :
     change zmap x ((∏j∈U,Q j)^2)≠0
     rw [map_pow,map_prod]
     exact pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr nz)
+
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 5600
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D:KerD45Data}
+
+open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+attribute [local irreducible] Ndom
+open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
 namespace Graph47
 noncomputable section
 variable (a:Graph47 D U P S r t u g ix loss)
 
+section
 def q (t:K[X]) (S:K→ K[X]) (j:K):=S j*t
 def hval (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) := liftH D (P j) (S j*t)
 def dif (P S:K→ K[X]) (i j:K) := P i*S j+P j*S i
@@ -708,7 +781,6 @@ theorem ord_add (v:L) {p q:K[X]} (n:p*q≠0) : ord v (p*q)=ord v p+ord v q := by
   unfold ord
   rw [Polynomial.map_mul] at m ⊢
   exact rootMultiplicity_mul m
-
 
 theorem ord_pow (v:L) {p:K[X]} (pn:p≠0) (k:ℕ) : ord v (p^k)=k*ord v p := by
   induction k with
@@ -759,15 +831,7 @@ theorem match_bound {i j:K} (hi:i∈U) (hj:j∈U) (ne:i≠j)
   exact h
 
 end
-end Graph47
-end
 section
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
-
-namespace Graph47
-noncomputable section
-variable (a:Graph47 D U P S r t u g ix loss)
-
 include a
 
 theorem pole (v:L) (tt:zmap v t≠0) (i:K) (hi:i∈U) (e:zmap v (S i*t)=0) :
@@ -781,68 +845,8 @@ theorem pole (v:L) (tt:zmap v t≠0) (i:K) (hi:i∈U) (e:zmap v (S i*t)=0) :
   simp only [map_add,map_mul,map_pow] at e ⊢
   simp [sm,pn,an]
 
-theorem outside (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0) :
-    ∃d:Slot47,d.d.cost≤9425^2*rootMultiplicity v (resultant47 D) ∧
-      (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i ∧ d.cnt i i≤ ord v (hval D P S t i)) ∧
-      (∀i∈U,∀j∈U,i≠j→ d.cnt i j≤ ord v (dif P S i j)) := by
-  let V:=U.filter fun i=>zmap v (S i*t)≠0
-  have sub:V⊆U:=Finset.filter_subset _ _
-  obtain ⟨c,b,cn,der,eq,nz⟩:=common47 V (q t S) (fun _ hi=>a.qn (sub hi))
-  have cv:(c.map ι).eval v≠0:=nz v (fun _ hi=>(Finset.mem_filter.mp hi).2)
-  have w:=scalar_upper47 D c
-  have hh : residue (shiftBi v 0 (F47 D c))≠0 ∨ residue (shiftBi v 0 (H47 D c))≠0 :=
-    (ct.prim v).imp (scale_prim47 D.f0_natDegree_le v cv) (scale_prim47 D.f1_natDegree_eq.le v cv)
-  have rn:resultant (F47 D c) (H47 D c) 5 4≠0:=by
-    rw [scalar_scale47]
-    exact mul_ne_zero (pow_ne_zero _ (mapped cn)) ct.rn
-  have nt:¬IsRoot ((c.map ι)^20) v:=by rw [IsRoot,eval_pow];exact pow_ne_zero _ cv
-  let m (i:K):=ord v (hval D P S t i)
-  obtain ⟨d,fee,gain⟩:=outside_deck47 (V.sup m) (F47 D c) (H47 D c) v w.1 w.2 hh rn
-  rw [scalar_scale47,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ (mapped cn)) ct.rn),
-    rootMultiplicity_eq_zero nt,zero_add] at fee
-  let z (i:K):=(b i*P i).map ι
-  let e:Slot47:=⟨d,(·∈V),fun i=>taylor v (z i)⟩
-  refine ⟨e,fee,?_,?_⟩
-  · intro i hi
-    rw [Slot47.self]
-    by_cases vi:i∈V
-    · obtain ⟨g,n,h⟩:=scalar_sect47 cn der (eq i vi) (a.graph i hi)
-      have ev: ((b i).map ι).eval v ≠ 0 := by
-        intro ze
-        rw [eq i vi,Polynomial.map_mul,eval_mul,ze,mul_zero] at cv
-        exact cv rfl
-      have nb:¬IsRoot (((b i).map ι)^4) v:=by rw [IsRoot,eval_pow];exact pow_ne_zero _ ev
-      have mv:rootMultiplicity v ((H47 D c).eval (z i))=ord v (hval D P S t i):=by
-        unfold z
-        rw [h,rootMultiplicity_mul (h ▸ n),rootMultiplicity_eq_zero nb,zero_add]
-        rfl
-      have gh:=gain (z i) n g (mv.le.trans (Finset.le_sup (f:=m) vi))
-      rw [mv] at gh
-      simpa only [e,Slot47.credit,if_pos vi] using gh
-    · have ze:zmap v (S i*t)=0:=by
-        by_contra no
-        exact vi (Finset.mem_filter.mpr ⟨hi,no⟩)
-      simp [a.pole v tt i hi ze,e,vi]
-  · intro i hi j hj ne
-    apply e.bound
-    intro k li lj dv
-    have e0 (h:K) (hh:h∈V):z h*(S h*t).map ι=(c.map ι)*(P h).map ι:=by
-      unfold z
-      rw [eq h hh]
-      simp only [q,Polynomial.map_mul]
-      ring
-    exact a.match_bound hi hj ne cv (e0 i li) (e0 j lj) k dv
-
-end
-end Graph47
 end
 section
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
-
-namespace Graph47
-noncomputable section
-variable (a:Graph47 D U P S r t u g ix loss)
-
 include a
 
 theorem grid_hit (i:I) (j:K) (ht:t.eval (BinaryIRSProfile.domain i)≠0)
@@ -863,7 +867,6 @@ theorem grid_hit (i:I) (j:K) (ht:t.eval (BinaryIRSProfile.domain i)≠0)
     · apply mul_right_cancel₀ ((map_ne_zero_iff ι ι.injective).mpr sm)
       rw [f,h,map_mul]
   simp [hit,getFit,fitsProjective47,ht,iff1,d]
-
 
 theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRSProfile.domain i)≠0) :
     ∃ (d:Slot47) (c:ℕ),
@@ -906,7 +909,7 @@ theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRS
     exact a.match_bound hj hk ne bn (earn j hj).1 (earn k hk).1 n dv
 
 end
-end Graph47
 end
+end Graph47
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end

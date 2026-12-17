@@ -5,17 +5,16 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTNormalize47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthOverlay47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
-import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveRes47
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthCellSums47
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveRes47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthBundle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthPencilData47
-set_option Elab.async false
-
+set_option autoImplicit false
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -37,11 +36,9 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
-section
 namespace Family47
 variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
@@ -89,7 +86,7 @@ theorem reserve (x:Pin f w g P Az) (p:j.Pencil) (rate:ℕ)
       intro q
       apply bad
       unfold CrossObjective6430
-      right;right;right;right;right;right;right;right
+      right;right;right;right;right;right;right;right;right;right
       exact q
     have := (t.guard47 nr).2.2.2.2.2.1
     have d:=syz_degree s
@@ -139,10 +136,9 @@ end LinearJet.Pencil.Reduced
 
 end
 end Family47
-end
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
-
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -160,8 +156,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D:KerD45Data}
 
-
-section
 noncomputable def Tloss47 (D:KerD45Data) (t:K[X]) :=
   (Finset.univ.filter fun i=> D.k i=1 ∧ t.eval (BinaryIRSProfile.domain i)=0).card
 
@@ -180,10 +174,9 @@ theorem Tloss47_t (D:KerD45Data) {t:K[X]} (tn:t≠0) : Tloss47 D t≤ t.natDegre
   have b:=Finset.card_le_card st
   rw [Finset.card_image_of_injective _ BinaryIRSProfile.domain.injective] at b
   exact b.trans ((Multiset.toFinset_card_le _).trans (card_roots' _))
-end
+
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
-
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -205,8 +198,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-section
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
@@ -260,10 +251,10 @@ theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
 
 theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
-    1478981≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
+    1478901≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
       (u.lost x y).card := by
   let d:=x.d y (u.good y hy).mem
-  have n:1478981≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+  have n:1478901≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
   have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y := by
     intro i hi
     by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0 ∨ ¬u.aligned g y i
@@ -283,8 +274,30 @@ end LinearJet.Pencil.Reduced.Equiv
 
 end
 end Family47
+
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+set_option Elab.async false
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+
+variable {D : KerD45Data}
+
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 
@@ -305,10 +318,296 @@ structure ProjectiveLoss47 (D:KerD45Data) (db dt du ix loss:ℕ) : Prop where
     7000000*((B6407H16Total.nativeExceptional D:ℤ)+(D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
     8223387500*(db:ℤ)+9665000000*(dt:ℤ)+8580000000*(ix:ℤ)+1086000000*((HeightSlack47 D ix:ℤ)+(du:ℤ))+
     8451200000*(loss:ℤ) ≤ 5160000000000
-end
+
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
+section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.Tangent47
+open Polynomial B6401ContactKerD B6407Prefix
+open scoped BigOperators Classical
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 5800
+local notation (priority := high) "X" => Polynomial.X
+variable {K:Type*} [Field K] [CharP K 2]
 
+section
+def Wt (G:BiPoly K) (n:ℕ) := ∀a b:ℕ,a+2*b< n→(G.coeff b).coeff a=0
+variable {R S:BiPoly K} {n m:ℕ}
+
+theorem Wt.add (r:Wt R n) (s:Wt S n) : Wt (R+S) n := by
+  intro i j h
+  rw [coeff_add,coeff_add,r i j h,s i j h,add_zero]
+
+theorem Wt.mul (r:Wt R n) (s:Wt S m) : Wt (R*S) (n+m) := by
+  intro i j h
+  rw [coeff_mul,finset_sum_coeff]
+  refine Finset.sum_eq_zero fun u hu=>?_
+  rw [coeff_mul]
+  refine Finset.sum_eq_zero fun v hv=>?_
+  by_cases a:v.1+2*u.1< n
+  · rw [r _ _ a,zero_mul]
+  have x:=_root_.Finset.HasAntidiagonal.mem_antidiagonal.mp hu
+  have y:=_root_.Finset.HasAntidiagonal.mem_antidiagonal.mp hv
+  rw [s _ _ (by omega),mul_zero]
+
+theorem Wt.mono (h:Wt R n) (le:m≤ n):Wt R m:=fun i j l=>h i j (l.trans_le le)
+
+theorem Wt.dx (r:Wt R n) : Wt (dXBi R) (n-1) := by
+  intro i j h
+  rw [coeff_dXBi,coeff_derivative,r _ _ (by omega),zero_mul]
+
+theorem Wt.dy (r:Wt R n) : Wt R.derivative (n-2) := by
+  intro i j h
+  rw [coeff_derivative,←map_natCast (C:K→+*K[X]),←map_one (C:K→+*K[X]),←map_add,coeff_mul_C,r i _ (by omega),zero_mul]
+
+theorem Wt.div {H F:BiPoly K} (h:Wt R n) (eq:H*dXBi R=F*R.derivative)
+    (u:(H.coeff 0).coeff 0≠0) (f:Wt F 2) : Wt (dXBi R) n := by
+  let c:=(H.coeff 0).coeff 0
+  have hn:Wt (H+C (C c)) 1 := by
+    intro i j l
+    obtain rfl:i=0:=by omega
+    obtain rfl:j=0:=by omega
+    simp [c,CharTwo.add_self_eq_zero]
+  have r:=((hn.mul h.dx).mono (by omega:n≤1+(n-1))).add
+    ((f.mul h.dy).mono (by omega))
+  rw [←eq,add_mul,add_comm (_*_+_),←add_assoc,CharTwo.add_self_eq_zero,zero_add] at r
+  intro i j l
+  have e:=r i j l
+  rw [coeff_C_mul,coeff_C_mul] at e
+  exact (mul_eq_zero.mp e).resolve_left u
+
+theorem reach (H F G:BiPoly K) (d:ℕ)
+    (eq:H*dXBi G=F*G.derivative) (u:(H.coeff 0).coeff 0≠0) (f:Wt F 2)
+    (tests:∀a b:ℕ,a+b< d→(G.coeff b).coeff (2*a)=0) : Wt G (2*d) := by
+  suffices ∀n:ℕ,n≤2*d→ Wt G n from this _ le_rfl
+  intro n
+  induction n with
+  | zero => intro _ _ _ l;omega
+  | succ n ih =>
+    intro nd i j l
+    by_cases h:i%2=0
+    · rw [show i=2*(i/2) by omega]
+      exact tests _ _ (by omega)
+    have t:=((ih (by omega)).div eq u f) (i-1) j (by omega)
+    have e:((↑(i-1):K))=0 := (CharP.cast_eq_zero_iff K 2 _).mpr (by omega)
+    rw [coeff_dXBi,coeff_derivative,e,zero_add,mul_one,show i-1+1=i by omega] at t
+    exact t
+
+end
+section
+theorem dxC (a:K[X]) : dXBi (C a)=C a.derivative := by
+  ext j i
+  simp only [coeff_dXBi,coeff_C]
+  split <;> simp
+
+theorem dxX : dXBi (X:BiPoly K)=0 := by
+  ext j i
+  rw [coeff_dXBi,coeff_X]
+  split <;> simp
+
+theorem dcomp (G A:BiPoly K) :
+    dXBi (G.comp A)=(dXBi G).comp A+G.derivative.comp A*dXBi A := by
+  refine Polynomial.induction_on (motive:=fun F=>dXBi (F.comp A)=(dXBi F).comp A+F.derivative.comp A*dXBi A) G ?_ ?_ ?_
+  · intro a
+    rw [C_comp,dxC,C_comp,derivative_C,zero_comp,zero_mul,add_zero]
+  · intro p q hp hq
+    rw [add_comp,dXBi_add,hp,hq,dXBi_add,derivative_add,add_comp,add_comp]
+    ring
+  · intro n a h
+    rw [pow_succ,←mul_assoc]
+    generalize C a*X^n=p at h ⊢
+    rw [mul_comp,X_comp,dXBi_mul,h,dXBi_mul,dxX,mul_zero,
+        add_zero,mul_comp,X_comp,derivative_mul,derivative_X,mul_one,add_comp,mul_comp,X_comp]
+    ring
+
+noncomputable def shear (c:K) : BiPoly K:=X+C (C c*X)
+theorem dxshear (c:K) : dXBi (shear c)=C (C c) := by
+  rw [shear,dXBi_add,dxX,zero_add,dxC,derivative_mul,derivative_C,derivative_X,zero_mul,zero_add,mul_one]
+theorem dyshear (c:K) : derivative (shear c)=1 := by simp [shear]
+
+theorem constshear (c:K) (G:BiPoly K) :
+    ((G.comp (shear c)).coeff 0).coeff 0=(G.coeff 0).coeff 0 := by
+  rw [coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero,eval_comp,shear,eval_add,eval_X,eval_C,zero_add,
+    coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero]
+  have e (x:K[X]) : (G.eval x).eval 0 = (G.map (evalRingHom 0)).eval (x.eval 0) :=
+    (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=G) x).symm
+  rw [e,e,eval_mul,eval_X,mul_zero,eval_zero]
+
+theorem dres (c:K) (f h:BiPoly K) (fx:dXBi f=0) (hy:h.derivative=0)
+    (fy:f.derivative=dXBi h) :
+    dXBi (f.comp (shear c)+C (C c)*h.comp (shear c))=0 := by
+  rw [dXBi_add,dcomp,dXBi_mul,dxC,derivative_C,map_zero,zero_mul,zero_add,dcomp,dxshear,
+    fx,hy,fy,zero_comp,zero_mul,zero_add,add_zero,mul_comm,CharTwo.add_self_eq_zero]
+
+theorem pres (c:K) (f h G:BiPoly K) (graph:h*dXBi G=f*G.derivative) :
+    h.comp (shear c)*dXBi (G.comp (shear c))=
+    (f.comp (shear c)+C (C c)*h.comp (shear c))*(G.comp (shear c)).derivative := by
+  rw [dcomp,dxshear,derivative_comp,dyshear]
+  have e:=congrArg (fun z:BiPoly K=>z.comp (shear c)) graph
+  rw [mul_comp,mul_comp] at e
+  linear_combination e
+theorem tangent_wt (c:K) (f h G:BiPoly K) (d:ℕ)
+    (hn:(h.coeff 0).coeff 0≠0) (mc:c*(h.coeff 0).coeff 0=(f.coeff 0).coeff 0)
+    (fx:dXBi f=0) (hy:h.derivative=0) (fy:f.derivative=dXBi h)
+    (graph:h*dXBi G=f*G.derivative)
+    (tests:∀a b:ℕ,a+b< d→((G.comp (shear c)).coeff b).coeff (2*a)=0) :
+    Wt (G.comp (shear c)) (2*d) := by
+  refine reach _ _ _ d (pres c f h G graph) (by rwa [constshear]) ?_ tests
+  intro i j ij
+  obtain rfl:j=0:=by omega
+  rcases (show i=0 ∨ i=1 by omega) with rfl|rfl
+  · rw [coeff_add,coeff_C_mul,coeff_add,coeff_C_mul,constshear,constshear,mc,CharTwo.add_self_eq_zero]
+  · have e:=congrArg (fun p:BiPoly K=>(p.coeff 0).coeff 0) (dres c f h fx hy fy)
+    rw [coeff_dXBi,coeff_derivative] at e
+    simpa using e
+
+end
+section
+theorem scale (G:BiPoly K) (P:K[X]) (d:ℕ) (u:Wt G (2*d)) (v:X^2∣P) :
+    X^(2*d)∣G.eval P := by
+  rw [eval_eq_sum_range]
+  apply Finset.dvd_sum
+  intro j hj
+  have a:X^(2*d-2*j)∣G.coeff j:=X_pow_dvd_iff.mpr (fun i h=>u i j (by omega))
+  have b:=pow_dvd_pow_of_dvd v j
+  rw [←pow_mul] at b
+  exact (pow_dvd_pow _ (by omega:2*d≤2*d-2*j+2*j)).trans
+    (by rw [pow_add];exact mul_dvd_mul a b)
+
+theorem unshear (G:BiPoly K) (c:K) (d:ℕ) (h:Wt (G.comp (shear c)) (2*d)) : OrdinaryOrder G d := by
+  have u:=blow_divisible (G.comp (shear c)) d (fun i j l=>h i j (by omega))
+  have v: C (X:K[X])^d ∣ blow G := by
+    obtain ⟨R,r⟩:=u
+    let P:BiPoly K:=X-C (C c)
+    have t:(blow (G.comp (shear c))).comp P=blow G := by
+      change ((G.comp (shear c)).comp (C X*X)).comp P=G.comp (C X*X)
+      rw [comp_assoc,comp_assoc,shear]
+      simp only [add_comp,mul_comp,C_comp,X_comp]
+      unfold P
+      rw [map_mul]
+      congr 1
+      ring
+    rw [←t,r,mul_comp,pow_comp,C_comp]
+    exact dvd_mul_right _ _
+  rw [←map_pow,C_dvd_iff_dvd_coeff] at v
+  intro i j ij
+  have b:=v j
+  rw [blow_coeff] at b
+  have e:=X_pow_dvd_iff.mp b (i+j) (by omega)
+  rwa [coeff_X_pow_mul] at e
+
+theorem local47 (f h G:BiPoly K) (d:ℕ)
+    (hn:(h.coeff 0).coeff 0≠0) (fx:dXBi f=0) (hy:h.derivative=0)
+    (fy:f.derivative=dXBi h) (graph:h*dXBi G=f*G.derivative)
+    (tests:∀a b:ℕ,a+b< d→((G.comp (X+C (C ((f.coeff 0).coeff 0/(h.coeff 0).coeff 0)*X))).coeff b).coeff (2*a)=0) :
+    OrdinaryOrder G d ∧ ∀P:K[X],P.eval 0=0→ f.eval P=h.eval P*P.derivative →
+      X^(2*d)∣G.eval P := by
+  let c:=(f.coeff 0).coeff 0/(h.coeff 0).coeff 0
+  have wt:=tangent_wt c f h G d hn (div_mul_cancel₀ _ hn) fx hy fy graph tests
+  refine ⟨unshear G c d wt,?_⟩
+  intro P p e
+  have b (R:BiPoly K) : (R.eval P).eval 0=(R.coeff 0).coeff 0 := by
+    have r (x:K[X]) : (R.eval x).eval 0 = (R.map (evalRingHom 0)).eval (x.eval 0) :=
+      (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=R) x).symm
+    rw [r,p,←coeff_zero_eq_eval_zero,coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero]
+  have pc:P.coeff 1=c := by
+    have r:=congrArg (fun t:K[X]=>t.eval 0) e
+    rw [b,eval_mul,b,←coeff_zero_eq_eval_zero,coeff_derivative] at r
+    simp only [Nat.cast_zero,zero_add,mul_one] at r
+    unfold c
+    exact (eq_div_iff hn).mpr (by rw [mul_comm];exact r.symm)
+  have pd:X^2∣P-C c*X := by
+    rw [X_pow_dvd_iff]
+    intro i hi
+    interval_cases i
+    · simp [coeff_zero_eq_eval_zero,p]
+    · simp [pc]
+  have s:=scale _ _ d wt pd
+  rw [eval_comp,shear,eval_add,eval_X,eval_C,sub_add_cancel] at s
+  exact s
+
+end
+section
+open B6401KerDOrders B6401QuotInterp B6401ResLineOrd B6402MissedFibres
+open B6407OffPlaneTangent B6401ListAndMCA P64LineOrder
+
+theorem shiftD (x y:K) (G:BiPoly K) :
+    dXBi (shiftBi x y G)=shiftBi x y (dXBi G) ∧
+    (shiftBi x y G).derivative=shiftBi x y G.derivative := by
+  let e:=compRingHom (C x+X)
+  have f:dXBi (G.map e)=(dXBi G).map e := by
+    apply Polynomial.ext
+    intro j
+    rw [coeff_dXBi,coeff_map,coeff_map,coeff_dXBi]
+    change derivative ((G.coeff j).comp (C x+X))=_
+    simp [derivative_comp,e]
+  unfold shiftBi
+  constructor
+  · rw [dcomp,f,dXBi_add,dxC,derivative_C,map_zero,dxX,zero_add,mul_zero,add_zero]
+  · simp [derivative_comp,derivative_map]
+
+theorem shifts47 (F G:ContactPoly K) (x y:K) (s:ℕ)
+    (lin:F.natDegree≤1) (gdeg:G.natDegree≤ s) (ev:s%2=0)
+    (inv:contactDeriv F=0) (ginv:contactDeriv G=0) :
+    let f:=shiftBi x y (F.coeff 0)
+    let h:=shiftBi x y (F.coeff 1)
+    let R:=shiftBi x y (resultant F G 1 s)
+    dXBi f=0 ∧ h.derivative=0 ∧ f.derivative=dXBi h ∧ h*dXBi R=f*R.derivative := by
+  have a : dXBi (F.coeff 0)=0 := by
+    simpa [coeff_contactDeriv] using congrArg (fun p:ContactPoly K=>p.coeff 0) inv
+  have b : dXBi (F.coeff 1)+(F.coeff 0).derivative=0 := by
+    simpa [coeff_contactDeriv] using congrArg (fun p:ContactPoly K=>p.coeff 1) inv
+  have c : (F.coeff 1).derivative=0 := by
+    have e:=coeff_eq_zero_of_natDegree_lt (show F.natDegree<2 by omega)
+    have z:dXBi (0:BiPoly K)=0:=by ext j; simp [coeff_dXBi]
+    simpa [coeff_contactDeriv,e,z] using congrArg (fun p:ContactPoly K=>p.coeff 2) inv
+  have t : (s:BiPoly K)=0 := (CharP.cast_eq_zero_iff _ 2 s).mpr (Nat.dvd_of_mod_eq_zero ev)
+  have r:=resultant_flow F G s lin gdeg inv ginv
+  rw [flow,t,zero_mul,zero_mul] at r
+  have eq {p q:BiPoly K} (l:p+q=0) : p=q := by
+    have v:=eq_neg_of_add_eq_zero_left l
+    rw [v,CharTwo.neg_eq]
+  have z:shiftBi x y 0=0:=by simp [shiftBi]
+  dsimp only
+  simp only [(shiftD x y _).1,(shiftD x y _).2,a,c,z,eq b,←shiftBi_mul,eq r,and_self]
+
+noncomputable def sd47 (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])) : BiPoly K :=
+  (lineShiftHom x y F).map (mapRingHom (evalRingHom z))
+
+theorem sd_coeff (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])) :
+    ((sd47 x y z F).coeff 0).coeff 0=(((lineShiftHom x y F).coeff 0).coeff 0).eval z := by
+  simp [sd47,coeff_map]
+
+theorem sd_F (x:K) (y:K[X]) (z:K) (F:ContactPoly (K[X])) (j:ℕ) :
+    sd47 x y z (F.coeff j)=shiftBi x (y.eval z) ((evalZContact F z).coeff j) := by
+  rw [sd47,lineShiftHom_apply,evalZContact,coeff_map]
+  exact seed_line_shift _ x y z
+
+theorem sd_e (x y:K) (P:K[X]) (G:BiPoly K) :
+    (shiftBi x y G).eval (P.comp (C x+X)-C y)=(G.eval P).comp (C x+X) := by
+  unfold shiftBi
+  rw [eval_comp,eval_add,eval_C,eval_X,add_sub_cancel]
+  exact Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (x:=P) (p:=G)
+
+theorem sd_d (G:ContactPoly (K[X])) (z:K) (gi:contactDeriv G=0) :
+    contactDeriv (evalZContact G z)=0 := by
+  let e:=mapRingHom (evalRingHom z)
+  have dx (p:BiPoly (K[X])) : dXBi (p.map e)=(dXBi p).map e := by
+    apply Polynomial.ext
+    intro j
+    rw [coeff_dXBi,coeff_map,coeff_map,coeff_dXBi]
+    simp [e,derivative_map]
+  apply Polynomial.ext
+  intro k
+  have v:=congrArg (fun p:ContactPoly (K[X])=>(p.coeff k).map e) gi
+  by_cases h:k=0 <;>
+    simpa [evalZContact,coeff_contactDeriv,coeff_map,h,dx,derivative_map,e] using v
+
+end
+end ProximityPrize.SubmissionBinaryLower.Tangent47
+end
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -323,7 +622,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-section
 noncomputable section
 variable {D:KerD45Data}
 
@@ -404,7 +702,6 @@ theorem res (ct:ChartNative47 D) :
 
 end Uniform47
 
-
 theorem scale_lift47 (D:KerD45Data) (b P Q:K[X]) :
     liftC D (b*P) (b*Q)=b^6*liftC D P Q := by
   have f:liftF D (b*P) (b*Q)=b^5*liftF D P Q:=by unfold liftF;ring
@@ -452,8 +749,22 @@ theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0 ∧ liftH D P Q≠0) :
 end Uniform47
 
 end
+end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 section
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+open scoped Classical BigOperators
+set_option autoImplicit false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {D:KerD45Data}
 
@@ -521,345 +832,8 @@ theorem Uniform47.near {i:I} {u:K[X]} (e:Uniform47 i u) (D:KerD45Data) (c:L) :
     ⟨e.close D.f0_natDegree_le _,e.close D.f1_natDegree_eq.le _⟩
 
 end
-end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
-
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.Tangent47
-open Polynomial B6401ContactKerD B6407Prefix
-open scoped BigOperators Classical
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 5800
-local notation (priority := high) "X" => Polynomial.X
-variable {K:Type*} [Field K] [CharP K 2]
-
-section
-def Wt (G:BiPoly K) (n:ℕ) := ∀a b:ℕ,a+2*b< n→(G.coeff b).coeff a=0
-variable {R S:BiPoly K} {n m:ℕ}
-
-theorem Wt.add (r:Wt R n) (s:Wt S n) : Wt (R+S) n := by
-  intro i j h
-  rw [coeff_add,coeff_add,r i j h,s i j h,add_zero]
-
-theorem Wt.mul (r:Wt R n) (s:Wt S m) : Wt (R*S) (n+m) := by
-  intro i j h
-  rw [coeff_mul,finset_sum_coeff]
-  refine Finset.sum_eq_zero fun u hu=>?_
-  rw [coeff_mul]
-  refine Finset.sum_eq_zero fun v hv=>?_
-  by_cases a:v.1+2*u.1< n
-  · rw [r _ _ a,zero_mul]
-  have x:=_root_.Finset.HasAntidiagonal.mem_antidiagonal.mp hu
-  have y:=_root_.Finset.HasAntidiagonal.mem_antidiagonal.mp hv
-  rw [s _ _ (by omega),mul_zero]
-
-theorem Wt.mono (h:Wt R n) (le:m≤ n):Wt R m:=fun i j l=>h i j (l.trans_le le)
-
-theorem Wt.dx (r:Wt R n) : Wt (dXBi R) (n-1) := by
-  intro i j h
-  rw [coeff_dXBi,coeff_derivative,r _ _ (by omega),zero_mul]
-
-theorem Wt.dy (r:Wt R n) : Wt R.derivative (n-2) := by
-  intro i j h
-  rw [coeff_derivative,←map_natCast (C:K→+*K[X]),←map_one (C:K→+*K[X]),←map_add,coeff_mul_C,r i _ (by omega),zero_mul]
-
-theorem Wt.div {H F:BiPoly K} (h:Wt R n) (eq:H*dXBi R=F*R.derivative)
-    (u:(H.coeff 0).coeff 0≠0) (f:Wt F 2) : Wt (dXBi R) n := by
-  let c:=(H.coeff 0).coeff 0
-  have hn:Wt (H+C (C c)) 1 := by
-    intro i j l
-    obtain rfl:i=0:=by omega
-    obtain rfl:j=0:=by omega
-    simp [c,CharTwo.add_self_eq_zero]
-  have r:=((hn.mul h.dx).mono (by omega:n≤1+(n-1))).add
-    ((f.mul h.dy).mono (by omega))
-  rw [←eq,add_mul,add_comm (_*_+_),←add_assoc,CharTwo.add_self_eq_zero,zero_add] at r
-  intro i j l
-  have e:=r i j l
-  rw [coeff_C_mul,coeff_C_mul] at e
-  exact (mul_eq_zero.mp e).resolve_left u
-
-theorem reach (H F G:BiPoly K) (d:ℕ)
-    (eq:H*dXBi G=F*G.derivative) (u:(H.coeff 0).coeff 0≠0) (f:Wt F 2)
-    (tests:∀a b:ℕ,a+b< d→(G.coeff b).coeff (2*a)=0) : Wt G (2*d) := by
-  suffices ∀n:ℕ,n≤2*d→ Wt G n from this _ le_rfl
-  intro n
-  induction n with
-  | zero => intro _ _ _ l;omega
-  | succ n ih =>
-    intro nd i j l
-    by_cases h:i%2=0
-    · rw [show i=2*(i/2) by omega]
-      exact tests _ _ (by omega)
-    have t:=((ih (by omega)).div eq u f) (i-1) j (by omega)
-    have e:((↑(i-1):K))=0 := (CharP.cast_eq_zero_iff K 2 _).mpr (by omega)
-    rw [coeff_dXBi,coeff_derivative,e,zero_add,mul_one,show i-1+1=i by omega] at t
-    exact t
-end
-section
-theorem dxC (a:K[X]) : dXBi (C a)=C a.derivative := by
-  ext j i
-  simp only [coeff_dXBi,coeff_C]
-  split <;> simp
-
-theorem dxX : dXBi (X:BiPoly K)=0 := by
-  ext j i
-  rw [coeff_dXBi,coeff_X]
-  split <;> simp
-
-theorem dcomp (G A:BiPoly K) :
-    dXBi (G.comp A)=(dXBi G).comp A+G.derivative.comp A*dXBi A := by
-  refine Polynomial.induction_on (motive:=fun F=>dXBi (F.comp A)=(dXBi F).comp A+F.derivative.comp A*dXBi A) G ?_ ?_ ?_
-  · intro a
-    rw [C_comp,dxC,C_comp,derivative_C,zero_comp,zero_mul,add_zero]
-  · intro p q hp hq
-    rw [add_comp,dXBi_add,hp,hq,dXBi_add,derivative_add,add_comp,add_comp]
-    ring
-  · intro n a h
-    rw [pow_succ,←mul_assoc]
-    generalize C a*X^n=p at h ⊢
-    rw [mul_comp,X_comp,dXBi_mul,h,dXBi_mul,dxX,mul_zero,
-        add_zero,mul_comp,X_comp,derivative_mul,derivative_X,mul_one,add_comp,mul_comp,X_comp]
-    ring
-
-noncomputable def shear (c:K) : BiPoly K:=X+C (C c*X)
-theorem dxshear (c:K) : dXBi (shear c)=C (C c) := by
-  rw [shear,dXBi_add,dxX,zero_add,dxC,derivative_mul,derivative_C,derivative_X,zero_mul,zero_add,mul_one]
-theorem dyshear (c:K) : derivative (shear c)=1 := by simp [shear]
-
-theorem constshear (c:K) (G:BiPoly K) :
-    ((G.comp (shear c)).coeff 0).coeff 0=(G.coeff 0).coeff 0 := by
-  rw [coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero,eval_comp,shear,eval_add,eval_X,eval_C,zero_add,
-    coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero]
-  have e (x:K[X]) : (G.eval x).eval 0 = (G.map (evalRingHom 0)).eval (x.eval 0) :=
-    (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=G) x).symm
-  rw [e,e,eval_mul,eval_X,mul_zero,eval_zero]
-
-theorem dres (c:K) (f h:BiPoly K) (fx:dXBi f=0) (hy:h.derivative=0)
-    (fy:f.derivative=dXBi h) :
-    dXBi (f.comp (shear c)+C (C c)*h.comp (shear c))=0 := by
-  rw [dXBi_add,dcomp,dXBi_mul,dxC,derivative_C,map_zero,zero_mul,zero_add,dcomp,dxshear,
-    fx,hy,fy,zero_comp,zero_mul,zero_add,add_zero,mul_comm,CharTwo.add_self_eq_zero]
-
-theorem pres (c:K) (f h G:BiPoly K) (graph:h*dXBi G=f*G.derivative) :
-    h.comp (shear c)*dXBi (G.comp (shear c))=
-    (f.comp (shear c)+C (C c)*h.comp (shear c))*(G.comp (shear c)).derivative := by
-  rw [dcomp,dxshear,derivative_comp,dyshear]
-  have e:=congrArg (fun z:BiPoly K=>z.comp (shear c)) graph
-  rw [mul_comp,mul_comp] at e
-  linear_combination e
-theorem tangent_wt (c:K) (f h G:BiPoly K) (d:ℕ)
-    (hn:(h.coeff 0).coeff 0≠0) (mc:c*(h.coeff 0).coeff 0=(f.coeff 0).coeff 0)
-    (fx:dXBi f=0) (hy:h.derivative=0) (fy:f.derivative=dXBi h)
-    (graph:h*dXBi G=f*G.derivative)
-    (tests:∀a b:ℕ,a+b< d→((G.comp (shear c)).coeff b).coeff (2*a)=0) :
-    Wt (G.comp (shear c)) (2*d) := by
-  refine reach _ _ _ d (pres c f h G graph) (by rwa [constshear]) ?_ tests
-  intro i j ij
-  obtain rfl:j=0:=by omega
-  rcases (show i=0 ∨ i=1 by omega) with rfl|rfl
-  · rw [coeff_add,coeff_C_mul,coeff_add,coeff_C_mul,constshear,constshear,mc,CharTwo.add_self_eq_zero]
-  · have e:=congrArg (fun p:BiPoly K=>(p.coeff 0).coeff 0) (dres c f h fx hy fy)
-    rw [coeff_dXBi,coeff_derivative] at e
-    simpa using e
-end
-section
-theorem scale (G:BiPoly K) (P:K[X]) (d:ℕ) (u:Wt G (2*d)) (v:X^2∣P) :
-    X^(2*d)∣G.eval P := by
-  rw [eval_eq_sum_range]
-  apply Finset.dvd_sum
-  intro j hj
-  have a:X^(2*d-2*j)∣G.coeff j:=X_pow_dvd_iff.mpr (fun i h=>u i j (by omega))
-  have b:=pow_dvd_pow_of_dvd v j
-  rw [←pow_mul] at b
-  exact (pow_dvd_pow _ (by omega:2*d≤2*d-2*j+2*j)).trans
-    (by rw [pow_add];exact mul_dvd_mul a b)
-
-theorem unshear (G:BiPoly K) (c:K) (d:ℕ) (h:Wt (G.comp (shear c)) (2*d)) : OrdinaryOrder G d := by
-  have u:=blow_divisible (G.comp (shear c)) d (fun i j l=>h i j (by omega))
-  have v: C (X:K[X])^d ∣ blow G := by
-    obtain ⟨R,r⟩:=u
-    let P:BiPoly K:=X-C (C c)
-    have t:(blow (G.comp (shear c))).comp P=blow G := by
-      change ((G.comp (shear c)).comp (C X*X)).comp P=G.comp (C X*X)
-      rw [comp_assoc,comp_assoc,shear]
-      simp only [add_comp,mul_comp,C_comp,X_comp]
-      unfold P
-      rw [map_mul]
-      congr 1
-      ring
-    rw [←t,r,mul_comp,pow_comp,C_comp]
-    exact dvd_mul_right _ _
-  rw [←map_pow,C_dvd_iff_dvd_coeff] at v
-  intro i j ij
-  have b:=v j
-  rw [blow_coeff] at b
-  have e:=X_pow_dvd_iff.mp b (i+j) (by omega)
-  rwa [coeff_X_pow_mul] at e
-
-theorem local47 (f h G:BiPoly K) (d:ℕ)
-    (hn:(h.coeff 0).coeff 0≠0) (fx:dXBi f=0) (hy:h.derivative=0)
-    (fy:f.derivative=dXBi h) (graph:h*dXBi G=f*G.derivative)
-    (tests:∀a b:ℕ,a+b< d→((G.comp (X+C (C ((f.coeff 0).coeff 0/(h.coeff 0).coeff 0)*X))).coeff b).coeff (2*a)=0) :
-    OrdinaryOrder G d ∧ ∀P:K[X],P.eval 0=0→ f.eval P=h.eval P*P.derivative →
-      X^(2*d)∣G.eval P := by
-  let c:=(f.coeff 0).coeff 0/(h.coeff 0).coeff 0
-  have wt:=tangent_wt c f h G d hn (div_mul_cancel₀ _ hn) fx hy fy graph tests
-  refine ⟨unshear G c d wt,?_⟩
-  intro P p e
-  have b (R:BiPoly K) : (R.eval P).eval 0=(R.coeff 0).coeff 0 := by
-    have r (x:K[X]) : (R.eval x).eval 0 = (R.map (evalRingHom 0)).eval (x.eval 0) :=
-      (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=R) x).symm
-    rw [r,p,←coeff_zero_eq_eval_zero,coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero]
-  have pc:P.coeff 1=c := by
-    have r:=congrArg (fun t:K[X]=>t.eval 0) e
-    rw [b,eval_mul,b,←coeff_zero_eq_eval_zero,coeff_derivative] at r
-    simp only [Nat.cast_zero,zero_add,mul_one] at r
-    unfold c
-    exact (eq_div_iff hn).mpr (by rw [mul_comm];exact r.symm)
-  have pd:X^2∣P-C c*X := by
-    rw [X_pow_dvd_iff]
-    intro i hi
-    interval_cases i
-    · simp [coeff_zero_eq_eval_zero,p]
-    · simp [pc]
-  have s:=scale _ _ d wt pd
-  rw [eval_comp,shear,eval_add,eval_X,eval_C,sub_add_cancel] at s
-  exact s
-end
-section
-open B6401KerDOrders B6401QuotInterp B6401ResLineOrd B6402MissedFibres
-open B6407OffPlaneTangent B6401ListAndMCA P64LineOrder
-
-theorem shiftD (x y:K) (G:BiPoly K) :
-    dXBi (shiftBi x y G)=shiftBi x y (dXBi G) ∧
-    (shiftBi x y G).derivative=shiftBi x y G.derivative := by
-  let e:=compRingHom (C x+X)
-  have f:dXBi (G.map e)=(dXBi G).map e := by
-    apply Polynomial.ext
-    intro j
-    rw [coeff_dXBi,coeff_map,coeff_map,coeff_dXBi]
-    change derivative ((G.coeff j).comp (C x+X))=_
-    simp [derivative_comp,e]
-  unfold shiftBi
-  constructor
-  · rw [dcomp,f,dXBi_add,dxC,derivative_C,map_zero,dxX,zero_add,mul_zero,add_zero]
-  · simp [derivative_comp,derivative_map]
-
-theorem shifts47 (F G:ContactPoly K) (x y:K) (s:ℕ)
-    (lin:F.natDegree≤1) (gdeg:G.natDegree≤ s) (ev:s%2=0)
-    (inv:contactDeriv F=0) (ginv:contactDeriv G=0) :
-    let f:=shiftBi x y (F.coeff 0)
-    let h:=shiftBi x y (F.coeff 1)
-    let R:=shiftBi x y (resultant F G 1 s)
-    dXBi f=0 ∧ h.derivative=0 ∧ f.derivative=dXBi h ∧ h*dXBi R=f*R.derivative := by
-  have a : dXBi (F.coeff 0)=0 := by
-    simpa [coeff_contactDeriv] using congrArg (fun p:ContactPoly K=>p.coeff 0) inv
-  have b : dXBi (F.coeff 1)+(F.coeff 0).derivative=0 := by
-    simpa [coeff_contactDeriv] using congrArg (fun p:ContactPoly K=>p.coeff 1) inv
-  have c : (F.coeff 1).derivative=0 := by
-    have e:=coeff_eq_zero_of_natDegree_lt (show F.natDegree<2 by omega)
-    have z:dXBi (0:BiPoly K)=0:=by ext j; simp [coeff_dXBi]
-    simpa [coeff_contactDeriv,e,z] using congrArg (fun p:ContactPoly K=>p.coeff 2) inv
-  have t : (s:BiPoly K)=0 := (CharP.cast_eq_zero_iff _ 2 s).mpr (Nat.dvd_of_mod_eq_zero ev)
-  have r:=resultant_flow F G s lin gdeg inv ginv
-  rw [flow,t,zero_mul,zero_mul] at r
-  have eq {p q:BiPoly K} (l:p+q=0) : p=q := by
-    have v:=eq_neg_of_add_eq_zero_left l
-    rw [v,CharTwo.neg_eq]
-  have z:shiftBi x y 0=0:=by simp [shiftBi]
-  dsimp only
-  simp only [(shiftD x y _).1,(shiftD x y _).2,a,c,z,eq b,←shiftBi_mul,eq r,and_self]
-
-
-noncomputable def sd47 (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])) : BiPoly K :=
-  (lineShiftHom x y F).map (mapRingHom (evalRingHom z))
-
-theorem sd_coeff (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])) :
-    ((sd47 x y z F).coeff 0).coeff 0=(((lineShiftHom x y F).coeff 0).coeff 0).eval z := by
-  simp [sd47,coeff_map]
-
-theorem sd_F (x:K) (y:K[X]) (z:K) (F:ContactPoly (K[X])) (j:ℕ) :
-    sd47 x y z (F.coeff j)=shiftBi x (y.eval z) ((evalZContact F z).coeff j) := by
-  rw [sd47,lineShiftHom_apply,evalZContact,coeff_map]
-  exact seed_line_shift _ x y z
-
-theorem sd_R (x:K) (y:K[X]) (z:K) (F G:ContactPoly (K[X])) (s:ℕ) :
-    sd47 x y z (resultant F G 1 s)=
-      shiftBi x (y.eval z) (resultant (evalZContact F z) (evalZContact G z) 1 s) := by
-  let e:=mapRingHom (mapRingHom (evalRingHom z))
-  have r:=resultant_map_map F G 1 s e
-  rw [sd47,lineShiftHom_apply]
-  change evalZBiPoly (lineShift (resultant F G 1 s) x y) z=shiftBi x (y.eval z) (resultant (F.map e) (G.map e) 1 s)
-  rw [seed_line_shift,r]
-  rfl
-
-theorem sd_e (x y:K) (P:K[X]) (G:BiPoly K) :
-    (shiftBi x y G).eval (P.comp (C x+X)-C y)=(G.eval P).comp (C x+X) := by
-  unfold shiftBi
-  rw [eval_comp,eval_add,eval_C,eval_X,add_sub_cancel]
-  exact Polynomial.eval_map_apply (f:=compRingHom (C x+X)) (x:=P) (p:=G)
-
-theorem sd_d (G:ContactPoly (K[X])) (z:K) (gi:contactDeriv G=0) :
-    contactDeriv (evalZContact G z)=0 := by
-  let e:=mapRingHom (evalRingHom z)
-  have dx (p:BiPoly (K[X])) : dXBi (p.map e)=(dXBi p).map e := by
-    apply Polynomial.ext
-    intro j
-    rw [coeff_dXBi,coeff_map,coeff_map,coeff_dXBi]
-    simp [e,derivative_map]
-  apply Polynomial.ext
-  intro k
-  have v:=congrArg (fun p:ContactPoly (K[X])=>(p.coeff k).map e) gi
-  by_cases h:k=0 <;>
-    simpa [evalZContact,coeff_contactDeriv,coeff_map,h,dx,derivative_map,e] using v
-
-theorem both47 (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (s d:ℕ)
-    (lin:F.natDegree=1) (gdeg:G.natDegree≤ s) (ev:s%2=0)
-    (inv:contactDeriv F=0) (ginv:contactDeriv G=0)
-    (z:K)
-    (hn:((((lineShiftHom x y (F.coeff 1)).coeff 0).coeff 0).eval z)≠0)
-    (tests:∀a b:ℕ,a+b< d→
-      let A:=((lineShiftHom x y (F.coeff 0)).coeff 0).coeff 0
-      let B:=((lineShiftHom x y (F.coeff 1)).coeff 0).coeff 0
-      let Q:=lineShiftHom x y (resultant F G 1 s)
-      ((((Q.map (mapRingHom (evalRingHom z))).comp
-        (X+C (C (A.eval z/B.eval z)*X))).coeff b).coeff (2*a))=0) :
-    let f:=sd47 x y z (F.coeff 0)
-    let h:=sd47 x y z (F.coeff 1)
-    let R:=sd47 x y z (resultant F G 1 s)
-    OrdinaryOrder R d ∧ ∀P:K[X],P.eval 0=0→ f.eval P=h.eval P*P.derivative →
-      X^(2*d)∣R.eval P := by
-  have lf:(evalZContact F z).natDegree≤1:=natDegree_map_le.trans lin.le
-  have lg:(evalZContact G z).natDegree≤ s:=natDegree_map_le.trans gdeg
-  have j:=shifts47 _ _ x (y.eval z) s lf lg ev (sd_d _ _ inv) (sd_d _ _ ginv)
-  dsimp only at j ⊢
-  rw [←sd_F,←sd_F,←sd_R] at j
-  refine local47 _ _ _ d ?_ j.1 j.2.1 j.2.2.1 j.2.2.2 ?_
-  · rwa [sd_coeff]
-  · rw [sd_coeff,sd_coeff]
-    exact tests
-
-theorem ordinary47 (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (s d:ℕ)
-    (lin:F.natDegree=1) (gdeg:G.natDegree≤ s) (ev:s%2=0)
-    (inv:contactDeriv F=0) (ginv:contactDeriv G=0)
-    (z:K)
-    (hn:((((lineShiftHom x y (F.coeff 1)).coeff 0).coeff 0).eval z)≠0)
-    (tests:∀a b:ℕ,a+b< d→
-      let A:=((lineShiftHom x y (F.coeff 0)).coeff 0).coeff 0
-      let B:=((lineShiftHom x y (F.coeff 1)).coeff 0).coeff 0
-      let Q:=lineShiftHom x y (resultant F G 1 s)
-      ((((Q.map (mapRingHom (evalRingHom z))).comp
-        (X+C (C (A.eval z/B.eval z)*X))).coeff b).coeff (2*a))=0) :
-    OrdinaryOrder ((lineShiftHom x y (resultant F G 1 s)).map (mapRingHom (evalRingHom z))) d :=
-  (both47 F G x y s d lin gdeg ev inv ginv z hn tests).1
-end
-end ProximityPrize.SubmissionBinaryLower.Tangent47
-end
-
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -874,9 +848,9 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
-section
 noncomputable section
 variable {D:KerD45Data}
+section
 
 theorem three_equations47 {A:Type*} [Field A] [CharP A 2] (p q:BiPoly A)
     (pa:∀j,(p.coeff (2*j)).derivative=0)
@@ -932,7 +906,6 @@ theorem Native_eq47 (D:KerD45Data) (j:ℕ) :
   rw [z,z] at t
   exact ⟨t.1,t.2,r⟩
 
-
 structure Parity47 (p q:BiPoly L) : Prop where
   hodd:∀j,j%2=1→ q.coeff j=0
   fodd:∀i j,i%2=1→ j%2=1→(p.coeff j).coeff i=0
@@ -978,7 +951,6 @@ theorem Uniform47.parity {i:I} {u:K[X]} (e:Uniform47 i u) (D:KerD45Data) (c:L) :
   · rw [(Tangent47.shiftD _ _ _).2,v.2.1,z]
   · rw [(Tangent47.shiftD _ _ _).2,(Tangent47.shiftD _ _ _).1,v.2.2]
 
-
 theorem Uniform47.force {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i=3)
     (P:L[X]) (g:(F47 D u).eval P=(H47 D u).eval P*P.derivative) :
     P.eval (x i)=y D i := by
@@ -1013,10 +985,7 @@ theorem Uniform47.force {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
   simpa [r,taylor_eval] using vr
 
 end
-end
 section
-noncomputable section
-variable {D:KerD45Data}
 set_option maxRecDepth 18000
 structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ) : Prop where
   spend : d.cost+3104700318*zero D i+1214000000*one D i ≤
@@ -1028,7 +997,6 @@ structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ) 
       d.reward (taylor (x i) P) ∧
     d.count (taylor (x i) P)+2*hit D P i ≤
       rootMultiplicity (x i) ((H47 D u).eval P)+4*(zero D i+one D i)
-
 
 theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i≤3) (B:ℕ) (lo:D.k i≤1) :
     ∃d c,ScaledCell47 D i u B d c := by
@@ -1143,8 +1111,6 @@ theorem Uniform47.build {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k
   by_cases k2:D.k i=2
   · exact e.cell1 ct k B k2
   · exact e.cell2 ct k B lo k2
-
-
 
 end
 end

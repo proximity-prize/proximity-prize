@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
-
--- Source unit NativeCompanionProduct6435.lean
-section UnitOfNativeCompanionProduct6435
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
@@ -12,6 +11,7 @@ set_option maxRecDepth 4800
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
+section
 private theorem cross_budget (p : Rows)
     (payer : g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ P) :
     ((m+1)/2-j)/2 ≤ P+d+R+i := by
@@ -74,21 +74,8 @@ theorem flat (p : Rows) (te : T+k+3*i ≥ 0)
     clear * - strong pol hm mt hk hd hj hi h pe pn an
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-end UnitOfNativeCompanionProduct6435
-
--- Source unit NativeCompanionLog6435.lean
-section UnitOfNativeCompanionLog6435
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-set_option autoImplicit false
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 4800
-
-variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b P V : ℤ}
-local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-
+end
+section
 private theorem short (a i m θ k l Z j T R b o V : ℤ)
     (ha : 0≤ a) (hi : 0≤ i ∧ i≤1) (hm : 0≤ m) (mt : m≤2*θ)
     (hj : l%2=j) (ht : θ%2=j) (lo : -i≤ o) (hk : 2*((m+1)/2)-2*i≤ k)
@@ -333,5 +320,6 @@ theorem logarithm (p : Rows) (g0 : 0 ≤ g) (gp : 0 ≤ G) (ke : k%2=0)
   clear * - bound
   omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
-end UnitOfNativeCompanionLog6435
+end

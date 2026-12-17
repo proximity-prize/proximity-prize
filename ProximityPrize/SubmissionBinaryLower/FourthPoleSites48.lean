@@ -9,32 +9,32 @@ set_option autoImplicit false
 set_option maxHeartbeats 520000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
-variable {K : Type} [Field K] [CharP K 2]
+variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 variable {I:Type*}
-def siteLoc (x:I↪K) (U:Finset I) (h k:ℕ) : K[X] :=
+def siteLoc (x:I↪K) (U:Finset I) (h k:ℕ):K[X]:=
   (∏i∈U,(X-C (x i)))^(h-k)
 
-theorem siteLoc_nz (x:I↪K) (U:Finset I) (h k:ℕ) :
-    siteLoc x U h k≠0 :=
+theorem siteLoc_nz (x:I↪K) (U:Finset I) (h k:ℕ):
+    siteLoc x U h k≠0:=
   pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr (fun i _=>X_sub_C_ne_zero _))
 
-theorem siteLoc_deg (x:I↪K) (U:Finset I) (h k:ℕ) :
-    (siteLoc x U h k).natDegree=(h-k)*U.card := by
+theorem siteLoc_deg (x:I↪K) (U:Finset I) (h k:ℕ):
+    (siteLoc x U h k).natDegree=(h-k)*U.card:=by
   rw [siteLoc,natDegree_pow,natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero _)]
   simp
 
 namespace Graph
-variable {q d:ℕ} (g : Graph K q d)
+variable {q d:ℕ} (g:Graph K q d)
 theorem site_clip (Q:BiPoly (Polynomial K)) (D J W top h k j u:ℕ)
     (x:I↪K) (y:I→ K[X]) (U:Finset I)
     (ord:∀i∈U,OrdGE Q (x i) (y i) h) (yd:∀i,(y i).natDegree≤ q)
     (qd:Q.natDegree≤ J) (bd:∀i,(Q.coeff i).natDegree≤ W)
     (zz:∀i l,((Q.coeff i).coeff l).natDegree≤ top)
     (dt:top+q*J≤ q*D) (size:d+2*(W+D*d)< g.S.card*d) (hd:j≤ D) (hu:u< q)
-    (hi:∀i,k < i → ∀z∈g.S,g.r z^(j+1)∣(specialize Q z).coeff i) :
-    siteLoc x U h k∣g.jet D j u (Q.coeff k) := by
+    (hi:∀i,k < i → ∀z∈g.S,g.r z^(j+1)∣(specialize Q z).coeff i):
+    siteLoc x U h k∣g.jet D j u (Q.coeff k):=by
   unfold siteLoc
   rw [←Finset.prod_pow]
   apply Finset.prod_dvd_of_coprime
@@ -50,7 +50,6 @@ theorem site_clip (Q:BiPoly (Polynomial K)) (D J W top h k j u:ℕ)
   rw [shiftSpec,←spec_coeff]
   exact dvd_sub_comm.mp (tail_change (specialize Q z) _ _ _ (fun l hl=>hi l hl z hz))
 end Graph
-
 
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -9,15 +9,15 @@ set_option autoImplicit false
 set_option maxHeartbeats 520000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
-variable {K : Type} [Field K] [CharP K 2]
+variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 open B6402MissedFibres Tangent47
 namespace Mandatory
 theorem hit (Q:Tri K) (R:K[X]) (P:K[X]) (x z:K) (y:K[X]) (n:ℕ)
     (xr:X-C x∣R) (fit:P.eval x=y.eval z)
-    (ord:Order R (taylor P (specialize Q z)) n) :
-    ∀k,(X-C x)^(n-k)∣(shiftCol Q y k).map (evalRingHom z) := by
+    (ord:Order R (taylor P (specialize Q z)) n):
+    ∀k,(X-C x)^(n-k)∣(shiftCol Q y k).map (evalRingHom z):=by
   have div:X-C x∣C (y.eval z)-P:=dvd_iff_isRoot.mpr (by simp [IsRoot,fit])
   have e:=translate (taylor P (specialize Q z)) _ _ n div (fun k=>
     (pow_dvd_pow_of_dvd xr _).trans (ord k))
@@ -27,7 +27,7 @@ theorem hit (Q:Tri K) (R:K[X]) (P:K[X]) (x z:K) (y:K[X]) (n:ℕ)
   exact e k
 
 theorem clip_ord (Q:Tri K) (x:K) (y:K[X]) (n:ℕ)
-    (div:∀k,((X-C x)^(n-k)).map C∣shiftCol Q y k) : OrdGE Q x y n := by
+    (div:∀k,((X-C x)^(n-k)).map C∣shiftCol Q y k):OrdGE Q x y n:=by
   intro i k hi
   rw [←lineShiftHom_apply]
   unfold lineShiftHom
@@ -44,11 +44,11 @@ theorem hit_mixed {ι:Type*} [Fintype ι] (z:ι↪K) (Q:Tri K) (R:K[X]) (P:ι→
     (xr:X-C x∣R) (fit:∀i,(P i).eval x=y.eval (z i))
     (ord:∀i,Order R (taylor (P i) (specialize Q (z i))) n)
     (size:top+q*J< Fintype.card ι) (qd:Q.natDegree≤ J) (yd:y.natDegree≤ q)
-    (zz:∀k l,((Q.coeff k).coeff l).natDegree≤ top) :
-    OrdGE Q x y n := by
+    (zz:∀k l,((Q.coeff k).coeff l).natDegree≤ top):
+    OrdGE Q x y n:=by
   apply clip_ord
   intro k
-  let m:=(Q.coeff k).natDegree + (Q.support.sup (fun i=>(Q.coeff i).natDegree))
+  let m:=(Q.coeff k).natDegree+(Q.support.sup (fun i=>(Q.coeff i).natDegree))
   have bd:∀i,(Q.coeff i).natDegree≤ m:=by
     intro i
     by_cases h:Q.coeff i=0
@@ -63,13 +63,12 @@ theorem hit_mixed {ι:Type*} [Fintype ι] (z:ι↪K) (Q:Tri K) (R:K[X]) (P:ι→
   exact dvd_mul_right _ _
 
 theorem multiple_order (Q R:Tri K) (L:K[X][X]) (x:K) (y:K[X]) (n:ℕ)
-    (eq:Q=C L*R) (ord:OrdGE R x y n) : OrdGE Q x y n := by
+    (eq:Q=C L*R) (ord:OrdGE R x y n):OrdGE Q x y n:=by
   apply clip_ord
   intro k
   rw [eq,shiftCol,taylor_mul,taylor_C,coeff_C_mul]
   exact dvd_mul_of_dvd_right (shiftClip _ x y k n ord) _
 end Mandatory
-
 
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

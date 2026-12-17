@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLo
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPlaneOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
-
--- Source unit NativeAlphaCompanion6407.lean
-section UnitOfNativeAlphaCompanion6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
@@ -88,10 +87,8 @@ theorem cross_ne_of_secondPhi_zero (A : NativeAlphaData s p q R T)
   rw [eq,w,mul_zero,zero_mul]
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-end UnitOfNativeAlphaCompanion6407
-
--- Source unit NativeAlphaSecondPlaneGeometry6407.lean
-section UnitOfNativeAlphaSecondPlaneGeometry6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -337,10 +334,8 @@ theorem native_alpha_shifted_plane_geometry {D : KerD45Data} (s : KerD45Syzygy D
   exact ⟨y,e,m,site,me,bh,m0,by linarith only [mθ,c0],rest⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaSecondPlaneGeometry6407
-
--- Source unit CrossPolar41.lean
-section UnitOfCrossPolar41
+end
+section
 set_option Elab.async false
 /-!
 Second-order constraint supplied by the square root of the corrected
@@ -460,7 +455,6 @@ theorem polar_second_order41 (x : L) (a b c M γ R T q p V g y d f Q : G)
     ord_mul _ (pow_ne_zero _ qn) (pow_ne_zero _ dn),ord_pow _ qn,ord_pow _ dn,ord_mul _ an vn] at h
   omega
 
-
 theorem polar_den_unit41 (x : L) (M γ y d g : G)
     (Mn : M≠0) (cn : γ≠0) (yn : y≠0) (dn : d≠0) (gn : g≠0)
     (locator : M*d^4=γ^4*y+g^4)
@@ -486,4 +480,4 @@ theorem right_quartic_order41 (x : L) (M R T : G)
   omega
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfCrossPolar41
+end

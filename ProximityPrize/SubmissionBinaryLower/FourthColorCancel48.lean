@@ -21,28 +21,29 @@ open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 
 theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
+    (res50:∀n:Projective47.Normal D t,t^19*n.G^6∣D.ResY)
     (b:Projective47 D U P S r t u ix loss)
-    (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)) :
+    (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)):
     ∃V⊆U,U.card≤ V.card+4*t.natDegree ∧
-      ∃ (A B:K→ K[X]) (g:K[X]), Graph47 D V A B r t u g ix loss ∧
+      ∃ (A B:K→ K[X]) (g:K[X]),Graph47 D V A B r t u g ix loss ∧
       ∀i∈V,(EuclideanDomain.gcd (S i) (P i)).natDegree+(B i).natDegree≤ r.natDegree ∧
-      (fitsProjective47 D (P i) (S i*t) t).card≤(fitsProjective47 D (A i) (B i*t) t).card := by
+      fitsProjective47 D (P i) (S i*t) t⊆fitsProjective47 D (A i) (B i*t) t:=by
   obtain ⟨n⟩:=Projective47.normal47 ct tp
   obtain ⟨V,sub,sz,tm⟩:=n.trim U P S (fun i hi=>(b.base i hi).2.2.2.2.1) pair
   choose! A B d pa sb cop using fun i (hi:i∈V)=>factor47 (P i) (S i) (b.base i (sub hi)).1
-  have dn (i:K) (hi:i∈V) : d i≠0 ∧ B i≠0 := by
-    have h:= (b.base i (sub hi)).1
+  have dn (i:K) (hi:i∈V):d i≠0∧B i≠0:=by
+    have h:=(b.base i (sub hi)).1
     rw [sb i hi] at h
     exact ⟨left_ne_zero_of_mul h,right_ne_zero_of_mul h⟩
-  have dd (i:K) (hi:i∈V) : (d i).natDegree+(B i).natDegree=r.natDegree := by
+  have dd (i:K) (hi:i∈V):(d i).natDegree+(B i).natDegree=r.natDegree:=by
     rw [←natDegree_mul (dn i hi).1 (dn i hi).2,←sb i hi,(b.base i (sub hi)).2.1]
-  have dl (i:K) (hi:i∈V) : d i∣S i := ⟨_,sb i hi⟩
-  have hn (i:K) (hi:i∈V) : liftH D (P i) (S i*t)=(d i)^4*liftH D (A i) (B i*t) := by
+  have dl (i:K) (hi:i∈V):d i∣S i:=⟨_,sb i hi⟩
+  have hn (i:K) (hi:i∈V):liftH D (P i) (S i*t)=(d i)^4*liftH D (A i) (B i*t):=by
     rw [pa i hi,sb i hi,mul_assoc,hmul47]
-  have cr (i:K) (hi:i∈V) : IsCoprime (d i) r :=
+  have cr (i:K) (hi:i∈V):IsCoprime (d i) r:=
     (b.base i (sub hi)).2.2.2.2.2.of_isCoprime_of_dvd_left (dl i hi)
   refine ⟨V,sub,sz,A,B,n.G,⟨b.rn,b.tn,b.un,n.gn,b.ur,n.gt,b.rt,b.rc,b.clear,b.res,
-    n.t_resultant,?_,cop,?_,?_,?_,?_,?_,?_⟩,?_⟩
+    res50 n,⟨_,n.c⟩,?_,cop,?_,?_,?_,?_,?_,?_⟩,?_⟩
   · intro i hi
     obtain ⟨_,_,p,q,w,h⟩:=b.base i (sub hi)
     have div:B i∣S i:=⟨d i,(sb i hi).trans (mul_comm _ _)⟩
@@ -53,7 +54,7 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
     · simp [z]
     have h:=b.deg i (sub hi)
     rw [pa i hi,natDegree_mul (dn i hi).1 z] at h
-    have :=dd i hi
+    have:=dd i hi
     omega
   · intro i hi
     obtain ⟨g,pn,_⟩:=b.graph i (sub hi)
@@ -65,7 +66,7 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
     exact take47 (dn i hi).1 (cr i hi)
       ((cr i hi).pow_right.of_isCoprime_of_dvd_right b.ur) ((hn i hi).symm.trans e) mc
   · intro i hi
-    have cp: IsCoprime (d i) t := (b.base i (sub hi)).2.2.2.2.1.of_isCoprime_of_dvd_left (dl i hi)
+    have cp:IsCoprime (d i) t:=(b.base i (sub hi)).2.2.2.2.1.of_isCoprime_of_dvd_left (dl i hi)
     exact take47 (dn i hi).1 cp (cp.of_isCoprime_of_dvd_right n.gt)
       ((hn i hi).symm.trans (n.hform (P i) (S i))) (tm i hi).symm
   · intro i hi
@@ -100,7 +101,6 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
         linear_combination -(d i)*E
       exact (Nat.add_le_add_right (natDegree_le_of_dvd h (dn i hi).1) _).trans (dd i hi).le
     · have h:=(b.base i (sub hi)).2.2.1.of_isCoprime_of_dvd_left (dl i hi)
-      apply Finset.card_le_card
       intro k hk
       obtain ⟨mem,w,e⟩:=Finset.mem_filter.mp hk
       refine Finset.mem_filter.mpr ⟨mem,w,?_⟩

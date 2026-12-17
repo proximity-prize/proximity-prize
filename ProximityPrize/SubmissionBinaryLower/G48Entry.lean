@@ -20,9 +20,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 900000
@@ -30,14 +28,14 @@ open B6407Prefix.Sphere47 (Tloss47 Tloss47_t)
 
 namespace Family47
 open Matrix
-variable {S : Finset K} {q : ℕ} (f : Family47 S q)
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 
 noncomputable section
 namespace LinearJet
-variable {f} (j : f.LinearJet)
+variable {f} (j:f.LinearJet)
 
 namespace Pencil
-variable {j} (p : j.Pencil)
+variable {j} (p:j.Pencil)
 
 open AlphaTerminalLog6430 AlphaTerminalLog6430.Motion47
 
@@ -46,9 +44,9 @@ open B6430Wall1R
 variable {p} {z y:K} {m n:K[X]}
 
 private theorem step48 (a b w i:ℕ)
-    (ha:a+4*i+5242874≤ w) (hb:b+2*i+2+5242874≤2097152+w) :
+    (ha:a+4*i+5242874≤ w) (hb:b+2*i+2+5242874≤2097152+w):
     let sl:=min i (min (w-(a+4*i+5242874)) (2097152+w-(b+2*i+2+5242874)))
-    a+4*i+sl+5242874≤ w ∧ b+2*i+sl+2+5242874≤2097152+w := by
+    a+4*i+sl+5242874≤ w∧b+2*i+sl+2+5242874≤2097152+w:=by
   dsimp only
   omega
 
@@ -61,13 +59,13 @@ theorem Spec47.ledger48 {s:KerD45Syzygy D} {wR:f.Rich}
     (ix:ℕ) (e:JetRoof48 D ix)
     (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
     (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
-    (tail : 1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
+    (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 278836000000)
-    : Ledger48 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U := by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000)
+    :Ledger48 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U:=by
   obtain ⟨u,v,w,R,T,A,B,input,sh,tg,bad,zero,⟨data⟩⟩:=move_fit47 h
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn y g.mem)
-  have moved (d:A.TerminalData B w) : ChargeSupport47 d (p.r y) (T₀^2*U) := by
+  have moved (d:A.TerminalData B w):ChargeSupport47 d (p.r y) (T₀^2*U):=by
     apply a.support47 b input d g flat c tp.tn cp hu cv du
     intro x h kind site pr hx
     exact tp.price d input.p0 input.bn input.qn input.p2 input.q2 input.r2 x h kind site pr

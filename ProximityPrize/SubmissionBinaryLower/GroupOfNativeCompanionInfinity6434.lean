@@ -6,13 +6,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearDecompose6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHomogeneousShearResultant6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
-
--- Source unit GradedShearInterpolation6407.lean
-section UnitOfGradedShearInterpolation6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 
+section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
 open B6402QuotientDimension B6402RegularSystem B6402FibreSlice B6407ScaledShearPullback
@@ -49,17 +49,8 @@ theorem reconstructed_native {a : R K} (an : a≠0) (ab : (line a a.derivative).
 
 attribute [local irreducible] gradedNative
 
-
-
-end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-end UnitOfGradedShearInterpolation6407
-
--- Source unit GradedShearOrdinateSupport6407.lean
-section UnitOfGradedShearOrdinateSupport6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-
+end
+section
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates B6402QuotientSpace
 open B6402MixedDegree B6402ExceptionalSupport B6402ExceptionalInterpolation B6407HomogeneousShear
 open B6402ExceptionalSystem
@@ -107,11 +98,10 @@ theorem shifted_graded_native {a : K[X][X]} (an : a≠0) (ab : (line a a.derivat
     rw [graded_ordinate_zero a w W s q T J hw0 u _ _ he,coeff_zero]
   exact (h wt wy j).mono (by omega) le_rfl le_rfl
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-end UnitOfGradedShearOrdinateSupport6407
-
--- Source unit MixedP64Capture6407.lean
-section UnitOfMixedP64Capture6407
+end
+section
 set_option Elab.async false
 
 -- merged module TotalDegreeMixedMiss6407
@@ -136,8 +126,6 @@ variable {K : Type} [Field K] [CharP K 2] {I R B : Type*} [Fintype I] [Fintype R
 noncomputable abbrev BadRows (B : Type*) (s m b J T H : ℕ) :=
   Targets Empty B s m b J T H
 
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
 
 end Merged_TotalDegreeMixedMiss6407
@@ -160,14 +148,11 @@ set_option maxRecDepth 5500
 set_option Elab.async false
 variable {K : Type} [Field K] [CharP K 2] {I : Type*} [Fintype I] [DecidableEq I]
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedP64
 
 end Merged_MixedP64Capture6407
-end UnitOfMixedP64Capture6407
-
--- Source unit MixedTotalInterpolation6407.lean
-section UnitOfMixedTotalInterpolation6407
+end
+section
 set_option Elab.async false
 
 -- merged module MixedGradedShear6407
@@ -550,10 +535,8 @@ theorem resultant_ordinate_cap (F G : ContactPoly (Polynomial K)) (s J : ℕ)
 end ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
 
 end Merged_MixedTotalInterpolation6407
-end UnitOfMixedTotalInterpolation6407
-
--- Source unit MixedGradedFibre6407.lean
-section UnitOfMixedGradedFibre6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
@@ -614,12 +597,9 @@ theorem exceptional_fibre {u₀ u₁ : I→ K} {q H : ℕ} (f : Model u₀ u₁ 
   · change p=_
     rw [ep,show g=X^(2*f.k i-1)*L from form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-end UnitOfMixedGradedFibre6407
-
--- Source unit DegreeOne40.lean
-section UnitOfDegreeOne40
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
@@ -636,7 +616,6 @@ set_option maxRecDepth 5400
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-
 
 open B6407Table4Common B6402PrimarySystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalSupport P64Found
@@ -663,7 +642,6 @@ private theorem drop40 {J : Type} [Fintype J] (p : J→ K[X]) (H : ℕ)
     apply Finset.mem_biUnion.mpr
     exact ⟨j,Finset.mem_univ _,Multiset.mem_toFinset.mpr ((mem_roots n).mpr root)⟩
 
-
 theorem stable_cubic_jets {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
     (height : mixed q f.F≤106*q) :
     ∃ E : Finset K,E.card≤1400000000*q ∧ ∀ z∉E,CubicJetsStable f z := by
@@ -675,48 +653,21 @@ theorem stable_cubic_jets {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q)
   rw [BinaryLargeGap.index_card,B6401Params.N]
   omega
 
-
-
 noncomputable def nativeDegreeOne (D : KerD45Data) : ℕ :=
   (Finset.univ.filter fun i : I => D.k i=2 ∧
     D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
     (D.gj 1).derivative.eval (BinaryIRSProfile.domain i)=0).card
 
-private theorem fibre_coeff (p : BiPoly K) (x y : K) (j : ℕ) :
-    (((shiftBi x y p).coeff j).coeff 0)=(taylor y (p.map (evalRingHom x))).coeff j := by
-  have hom : (evalRingHom (0:K)).comp (compRingHom (C x+X))=evalRingHom x := by
-    apply RingHom.ext
-    intro p
-    simp [eval_comp]
-  have eq : (shiftBi x y p).map (evalRingHom 0)=taylor y (p.map (evalRingHom x)) := by
-    unfold shiftBi
-    rw [Polynomial.map_comp,map_map,hom]
-    simp [taylor_apply,add_comm]
-  have h := congrArg (fun g : K[X] => g.coeff j) eq
-  simpa only [coeff_map,Polynomial.coe_evalRingHom,coeff_zero_eq_eval_zero] using h
-
-private theorem taylor_coeff_sum {R : Type*} [CommRing R] (p : R[X]) (x : R) (n k : ℕ)
-    (d : p.natDegree< n) :
-    (taylor x p).coeff k=∑ j∈Finset.range n,p.coeff j*(x^(j-k)*(j.choose k:R)) := by
-  nth_rw 1 [p.as_sum_range' n d]
-  simp only [map_sum,Polynomial.finsetSum_coeff,taylor_monomial,coeff_C_mul,coeff_X_add_C_pow]
-
-
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-end UnitOfDegreeOne40
-
--- Source unit NativeCompanionCross6438.lean
-section UnitOfNativeCompanionCross6438
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+section
 set_option autoImplicit false
 set_option maxHeartbeats 850000
 
@@ -788,17 +739,8 @@ theorem cross_degree_split6438 {D : KerD45Data} {s : KerD45Syzygy D}
   rw [natDegree_add_eq_right_of_natDegree_lt lt,hi] at pc
   omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-end UnitOfNativeCompanionCross6438
-
--- Source unit NativeCompanionInfinity6434.lean
-section UnitOfNativeCompanionInfinity6434
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-
-open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+end
+section
 
 set_option autoImplicit false
 set_option maxHeartbeats 2100000
@@ -944,5 +886,6 @@ theorem split_infinity_6434 (A : NativeAlphaData s p q R T)
     change _ ∨ 524288-spatialDegree R-dz ≤ _
     omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-end UnitOfNativeCompanionInfinity6434
+end

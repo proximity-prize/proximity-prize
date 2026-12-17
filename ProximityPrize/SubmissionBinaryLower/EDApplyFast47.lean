@@ -11,7 +11,6 @@ open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
-
 private theorem threeSource {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n) (hx : kind.threeCredit=1) :
     n.finalSource=(if 0< n.secondNumerator then 1 else 0) := by
@@ -87,13 +86,48 @@ structure ValidED47 (t a0 : ℤ) (d : Spec) (P : Weight) : Prop where
     (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ (-84+6*a0)*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
     0≤ P.localPrice K r w G e c L xT yT z v i b e
 
+structure ValidD50 (t a0 : ℤ) (d : Spec) (P : Weight) (Q:ℤ) : Prop where
+  zero : ∀ {K r w e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H 0 c L xT →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=0) → 0≤ z → (t= -512 → z=0) →
+    H%16=0 → w≤ r+i → (e=1 → w< r) → (w<0 → -w≤ K) → (v=1 → e=0 ∧ 2≤ r ∧ w≤0 ∧ (w<0 → 1-w≤ K)) →
+    ZeroED47 a0 H (K-r+w) L xT yT → ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w 0 e c L xT yT z v i b 0+Q*ρ
+  far : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z → 16∣H → H≤ G → w≤ r →
+    (2*G-i≤ r ∨ 2*G+a≤ w+r) →
+    (4*(K-r+w)≤ H ∨ (4*(K-r+w)=2*H ∧ 0≤ L) ∨ 3*H≤4*(K-r+w)) →
+    (K-r+w<0 → a+2*G≤ K+2*w ∨ 2*G+r-i≤2*K+2*w) →
+    FarED47 a0 H (K-r+w) yT →
+    0≤ P.localPrice K r w G e c L xT yT z v i b e
+  near : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (3*H≤ G ∧ 2*G≤3*c)) →
+    K=r-w → 3*w≤2*r+3*i-4*v → (16∣H ∧ (v=1 → 2≤ r ∧ e=1)) → 0≤ L → -H≤ xT →
+    Near d G H a r w i L xT yT → 0≤ P.localPrice K r w G e c L xT yT z v i b e
+  main : ∀ {K r w G e v i a H c L xT yT b z : ℤ}, Point6435 K r w e v i a H G c L xT →
+    Range43 t H → 0≤ b → b ≤ i → 4*v-3*i+b≤2*K-w → (i=1 → e=1) → (v=1 → e=1) → 0≤ z →
+    (G=H ∨ (G=2*H ∧ c=G) ∨ (G=3*H ∧ 2*G≤3*c) ∨ (4*H≤ G ∧ 4*H≤ c ∧ G-H≤ c)) →
+    r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
+    (2*H≤ G → d.rest*H≤ yT) →
+    (G=2*H → 4*(K-r+w)≤9*H ∨ (4*(K-r+w)=10*H ∧ 0≤ L) ∨ 11*H≤4*(K-r+w)) →
+    (G=3*H → (4*(K-r+w)≤15*H ∧ (4*(K-r+w)≤14*H ∨ 4*(K-r+w)=15*H)) ∨ (4*(K-r+w)=16*H ∧ 0≤ L ∧ -H≤ xT) ∨ 17*H≤4*(K-r+w)) →
+    (G=H → Main d H (K-r+w) L xT yT) →
+    (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ (-84+6*a0)*H≤ yT) ∨ 8*H≤4*(K-r+w)) →
+    ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
+
+theorem ValidED47.fee50 {t a0:ℤ} {d:Spec} {P:Weight} (v:ValidED47 t a0 d P):ValidD50 t a0 d P 0:=by
+  refine ⟨?_,v.far,v.near,?_⟩
+  · intro K r w e v0 i a H c L xT yT b z q rg b0 bi so src hz hsp mo hw gap hn h3 cost ρ _ _
+    simpa using v.zero q rg b0 bi so src hz hsp mo hw gap hn h3 cost
+  · intro K r w G e v0 i a H c L xT yT b z q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9 ρ _ _
+    simpa using v.main q rg b0 bi so src sv hz c0 r0 w0 u0 y0 y2 y3 y4 y5 h9
+
 end Point39
 
 theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
     (pr : TerminalPointRows kind n)
     (j : ℕ) (hj : 4 ≤ j)
     (b Λ h c : ℤ) (t : ℤ) (bc : ℤ) (V : ℤ)
-    (a0 : ℤ) (ra : Rate47 a0) (S : ℤ) (P : Weight) (pzero : P.V=0) (val : ValidED47 t a0 (dSpec47 a0) P)
+    (a0 : ℤ) (ra : Rate47 a0) (S : ℤ) (P : Weight) (pzero : P.V=0) (Q:ℤ) (qp:0≤ Q) (val : ValidD50 t a0 (dSpec47 a0) P Q)
     (range : Range43 t ((2^j : ℕ) : ℤ)) (bc0 : 0 ≤ bc) (bci : bc ≤ kind.lowAllowance)
     (so : 4*kind.threeCredit-3*kind.lowAllowance+bc ≤ n.resultantDirection)
     (hsp : t= -512 → n.secondDenominator=0) :
@@ -119,8 +153,9 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
         4 * min (n.leading + 2 * G - w - r) (G + n.firstDenominator - n.crossPolynomial) ≤ H * ν ∧
         H * (ν - ν % 2) ≤ Λ ∧ ν - 2 ≤ h ∧ (4 ≤ ν → 3 ≤ h) ∧
         Blend47 a0 (G/H) n.secondDenominator b ν S) →
-    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S) := by
-  intro H r w δ v G K e hfar hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hhneg fresh hnear
+    ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*δ≤ρ →
+    0 ≤ P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ := by
+  intro H r w δ v G K e hfar hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hhneg fresh hnear ρ qn qh
   let spec := dSpec47 a0
   let τ := S
   have eq : P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
@@ -173,7 +208,7 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       change n.secondNumerator = 0 at h0
       rw [h0] at hY
       simpa [e] using hY
-    exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h => ⟨src3 h,hv3 h⟩) zz
+    exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h => ⟨src3 h,hv3 h⟩) zz ρ qn qh
   have gp : 0 < G := by clear * - hH hg; omega
   have zz : n.secondDenominator=0 := by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
   have hgh : H ≤ G := by clear * - hH hg; omega
@@ -195,7 +230,7 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       (farED47 ra hH (by linarith only [hb,zz]) fresh)
   by_cases hcG : n.secondNumerator ≤ n.crossPolynomial
   · obtain ⟨_,h2g,hw⟩ := wall1_caseB_ge pr gp hcG
-    exact far hw (Or.inl h2g)
+    exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp qn)
   obtain ⟨_,hθ,_,hLs,hv3⟩ := wall1_caseB_lt pr gp (lt_of_not_ge hcG)
   by_cases hLf : 0 < n.leading+2*G-w-r
   · obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩ := hnear gp hLf hLs
@@ -231,9 +266,9 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       change 0< n.secondNumerator at gp
       rw [ite_eq_left gp] at hY
       exact hY
-    exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw
+    exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw) (mul_nonneg qp qn)
   by_cases hw : w ≤ r
-  · exact far hw (Or.inr (by clear * - hLf; omega))
+  · exact add_nonneg (far hw (Or.inr (by clear * - hLf; omega))) (mul_nonneg qp qn)
   obtain ⟨_,_,_,_,hcase⟩ := wall1_caseC_dichotomy pr (by clear * - hH hgh; omega) (lt_of_not_ge hw)
   rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
   · have ht : H*b = 4*(K-r+w) := by linarith only [zz,hb]
@@ -257,7 +292,7 @@ theorem Point39.applyED47 {kind : TerminalSiteKind} {n : TerminalPointNumbers}
       · exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
     refine val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _ => tm.1)
       (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
-      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_
+      (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ ρ qn qh
     intro hq seven
     have bg : 7≤ b := by by_contra! h'; nlinarith only [ht,h',hH,seven]
     rcases eq_or_lt_of_le bg with b7|b8

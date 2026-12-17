@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceNonzeroSquareMass6407
-
--- Source unit NativePlaceGeneralPoleNative6407.lean
-section UnitOfNativePlaceGeneralPoleNative6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
+section
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open B6407ProfileTowerMinors B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -174,7 +174,7 @@ theorem native_general_differentiated_place_three41 {D : KerD45Data} (S : KerD45
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Ds : nativeDifferentiatedProduct D q≠0) (i : I) (hk3 : D.k i=3) (x : L) (ix : x=jK (BinaryIRSProfile.domain i)) :
-    1≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
+    2≤ ord x (ext (nativeDifferentiatedProduct D q*nativeShiftedQuotient S q r)) := by
   let a := ext (planeMap (D.gj 2))
   let b := ext (planeMap (D.gj 1))
   let v := ext (planeValue S)
@@ -488,16 +488,8 @@ theorem native_general_differentiated_place {D : KerD45Data} (S : KerD45Syzygy D
       exact site ⟨i,eq.symm⟩
     exact off 0 (Or.inl rfl) mo allow
 
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativePlaceGeneralPoleNative6407
-
--- Source unit NativePlaceGeneralPolarMassLocal6407.lean
-section UnitOfNativePlaceGeneralPolarMassLocal6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
+end
+section
 open Polynomial
 
 set_option autoImplicit false
@@ -690,6 +682,6 @@ theorem general_polar_mass_high (x : F) {p q r V M J k : E}
   · rw [max_eq_left (by omega),mul_zero]
     omega
 
-
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativePlaceGeneralPolarMassLocal6407
+end

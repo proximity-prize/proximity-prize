@@ -1,12 +1,12 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
--- Source unit FirstScalar41.lean
-section UnitOfFirstScalar41
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 set_option autoImplicit false
+section
 set_option maxHeartbeats 350000
 set_option maxRecDepth 4600
 
@@ -116,15 +116,8 @@ theorem first_six6441 (i o g a h y m k P Q C loss R : ℤ)
     · apply neg oo aa
       all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep; omega
 
-end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-end UnitOfFirstScalar41
-
--- Source unit FirstOrderBonus46.lean
-section UnitOfFirstOrderBonus46
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4600
 
@@ -227,5 +220,6 @@ theorem first_order_bonus46 (i o g a h y m k P Q C loss R : ℤ)
     · apply neg oo aa
       all_goals clear * - b1 oo aa bad ha hm hk hl hp hc deep; omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-end UnitOfFirstOrderBonus46
+end

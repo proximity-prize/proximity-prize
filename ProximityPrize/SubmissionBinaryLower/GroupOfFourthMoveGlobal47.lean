@@ -8,25 +8,20 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetNative44
 import ProximityPrize.SubmissionBinaryLower.GroupOfGGlobal45
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
-
--- Source unit FourthMoveEnvelope47.lean
-section UnitOfFourthMoveEnvelope47
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 abbrev GrowsMove47 := GrowsMove49
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthMoveEnvelope47
-
--- Source unit FourthMoveBook47.lean
-section UnitOfFourthMoveBook47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 abbrev move47_of_scores := rowMove49_of_scores
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end UnitOfFourthMoveBook47
-
--- Source unit FourthMoveGlobal47.lean
-section UnitOfFourthMoveGlobal47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -66,7 +61,7 @@ theorem native_terminal_window_move47
     (q2 : q ^ 2 = (D.gj 2 * D.gj 1).derivative) (r2 : r ^ 2 = (D.gj 1 * D.gj 0).derivative)
     (Tn : T ≠ 0) (norm : (D.f1.map planeMap).eval (planeValue s) / planeMap (D.gj 2) =
       (planeMap Ndom) ^ 3 * R ^ 4 + (planeMap Ndom) ^ 4 * T ^ 4)
-    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 471100)
+    (width : D.W_F + 1 - 5 * wY + 2 * (D.n0 + D.n1) < 473270)
     (cap : ∀ i, D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i)) ≠ 0)
@@ -571,10 +566,8 @@ theorem native_terminal_window_move47
 end GlobalBridge
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthMoveGlobal47
-
--- Source unit FourthTOrders47.lean
-section UnitOfFourthTOrders47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -584,9 +577,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
 
 set_option maxHeartbeats 210000
 open Polynomial
@@ -646,10 +636,8 @@ theorem numerator (h:TOrd47 x (a^2*v) n) (ha:TOrd47 x a m)
 end TOrd47
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTOrders47
-
--- Source unit FourthTWr47.lean
-section UnitOfFourthTWr47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -660,13 +648,11 @@ open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 
-
-
-
 open Polynomial
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 
+section
 structure TWr47 (x:F) (a b c p q r: E) (d B m:ℤ) : Prop where
   p0:TOrd47 x p (max (2*d+d%2) ((m+3*d+d%2+max (d%2) B+1)/2))
   q0:3*d+d%2≤ ord x q
@@ -733,28 +719,8 @@ theorem TWr47.det {x:F} {a b c p q r M k: E} {d B m:ℤ} (h:TWr47 x a b c p q r 
   · intro hn;have :=h.p1 hn;omega
   · intro hn;have :=h.r1 hn;omega
 
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTWr47
-
--- Source unit FourthTShift47.lean
-section UnitOfFourthTShift47
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5000
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
-
-open Polynomial
-variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-local notation "E" => FractionRing F[X]
-
+end
+section
 theorem TWr47.shift {x:F} {a b c p q r M v U: E} {d B m:ℤ} (h:TWr47 x a b c p q r d B m)
     (Mn:M≠0) (Un:U≠0) (eq:U=(r+q*v^2)/M^2)
     (vo:TOrd47 x v (-m)) :
@@ -786,7 +752,6 @@ private theorem odd_contact (x : F) (u : E) (h : ℤ)
   change 2*h≤2*ord x (rationalOdd u) at e
   exact Or.inr (by omega)
 
-
 theorem TWr47.middle {x:F} {a b c p q r g R M gamma P v: E} {d B m:ℤ}
     (h:TWr47 x a b c p q r d B m)
     (bn : b≠0) (qn : q≠0) (Mn : M≠0) (gn : g≠0) (γn : gamma≠0)
@@ -812,28 +777,8 @@ theorem TWr47.middle {x:F} {a b c p q r g R M gamma P v: E} {d B m:ℤ}
     ord_mul x (mul_ne_zero γn Mn) Rn,ord_mul x γn Mn,γ0,zero_add] at z
   omega
 
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTShift47
-
--- Source unit FourthTSlope47.lean
-section UnitOfFourthTSlope47
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5000
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
-
-open Polynomial
-variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
-local notation "E" => FractionRing F[X]
-
+end
+section
 theorem t_slope47 (x:F) {a b c v M gamma Y₁ U H g R: E}
     (an:a≠0) (Mn:M≠0) (γn:gamma≠0) (γ0:ord x gamma=0) (yn:Y₁≠0)
     (Un:U≠0) (gn:g≠0)
@@ -857,11 +802,10 @@ theorem t_slope47 (x:F) {a b c v M gamma Y₁ U H g R: E}
   rw [re,ord_mul x gn Un]
   omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTSlope47
-
--- Source unit FourthTInput47.lean
-section UnitOfFourthTInput47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -871,8 +815,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
@@ -894,7 +836,6 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 
-
 open B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47 B6407ExteriorNative
 open B6407ExteriorHasse
 attribute [local irreducible] Ndom
@@ -903,8 +844,6 @@ local notation (priority := high) "X" => Polynomial.X
 variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-
 
 structure TInput47 (D:KerD45Data) (t:K[X]) : Prop where
   tn:t≠0
@@ -956,10 +895,8 @@ end TInput47
 end GlobalBridge
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTInput47
-
--- Source unit FourthTNativeWr47.lean
-section UnitOfFourthTNativeWr47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -969,8 +906,6 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
@@ -992,7 +927,6 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 
-
 open B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47 B6407ExteriorNative
 open B6407ExteriorHasse
 attribute [local irreducible] Ndom
@@ -1002,10 +936,9 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
-
-
 namespace TInput47
 
+section
 theorem nz {u:K[X]} (pn:u≠0) : planeMap u≠0 :=
   (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr pn
 
@@ -1071,61 +1004,8 @@ theorem wr47 {t:K[X]} (f:TInput47 D t) (s:KerD45Syzygy D) (bn:D.gj 1≠0) (qn:q�
       (wrD D 2 0 p p2) (wrD D 2 1 q q2) (wrD D 1 0 r r2)
       (wrV s 2 0 p p2) (wrV s 2 1 q q2) (wrV s 1 0 r r2)
 
-end TInput47
-
-end GlobalBridge
-
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTNativeWr47
-
--- Source unit FourthTNative47.lean
-section UnitOfFourthTNative47
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5000
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators Classical
-
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 6500000
-set_option maxRecDepth 4000
-
-section GlobalBridge
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
-
-
-open B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47 B6407ExteriorNative
-open B6407ExteriorHasse
-attribute [local irreducible] Ndom
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-
-
-namespace TInput47
-
+end
+section
 theorem price {t:K[X]} (f:TInput47 D t) (data:A.TerminalData B r) (p0:s.P0≠0)
     (bn:D.gj 1≠0) (qn:q≠0)
     (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -1226,9 +1106,8 @@ theorem price {t:K[X]} (f:TInput47 D t) (data:A.TerminalData B r) (p0:s.P0≠0)
       rw [me] at md;exact md
   exact .inr (.inr ⟨rfl,d,l,mpole x v,rfl,pt⟩)
 
+end
 end TInput47
-
 end GlobalBridge
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfFourthTNative47
+end

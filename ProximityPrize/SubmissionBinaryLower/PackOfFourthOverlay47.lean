@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-
--- Source unit FourthDeck47.lean
-section UnitOfFourthDeck47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -26,10 +25,8 @@ noncomputable def Deck.count (d : Deck L) (P : L[X]) : ℕ :=
   ∑k∈d.keys,if keyMatches k P then 1 else 0
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthDeck47
-
--- Source unit FourthChartNative47.lean
-section UnitOfFourthChartNative47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common
@@ -85,10 +82,8 @@ structure ChartNative47 (D:KerD45Data) : Prop where
     P.eval (x i)=y D i
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthChartNative47
-
--- Source unit FourthRawDeck47.lean
-section UnitOfFourthRawDeck47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -174,10 +169,8 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
       · exact (old _ ((key j.1).mpr ⟨j.2,hj⟩)).trans (wt _ hj)
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthRawDeck47
-
--- Source unit FourthOverlay47.lean
-section UnitOfFourthOverlay47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
@@ -263,4 +256,4 @@ theorem overlay_count (d e:Deck L) (P:L[X]) :
 end Deck
 
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end UnitOfFourthOverlay47
+end

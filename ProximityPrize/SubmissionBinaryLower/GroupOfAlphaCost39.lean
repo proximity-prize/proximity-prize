@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import Mathlib.Tactic.Linarith
 import ProximityPrize.SubmissionBinaryLower.JetInterface
-
--- Source unit JetSkip41.lean
-section UnitOfJetSkip41
+set_option autoImplicit false
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -101,10 +100,8 @@ theorem simple_two41 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetSkip41
-
--- Source unit JetAdapter41.lean
-section UnitOfJetAdapter41
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -171,7 +168,6 @@ theorem global_jet41 (p : Place E)
   · rw [N.map4,N.map4]
     exact q 4
 
-
 theorem finite_jet41 (p : Place E)
     (src : ∀ v : E, ∃ a b : E, v=a^2+φ X*b^2)
     (x : F) (place : ∀ a : F[X], p.ord (φ a) = (a.rootMultiplicity x : ℤ))
@@ -235,10 +231,8 @@ theorem finite_jet41 (p : Place E)
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetAdapter41
-
--- Source unit JetMore42.lean
-section UnitOfJetMore42
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -311,10 +305,8 @@ theorem multiple42 {t : F} (hc : Coordinate d t) (ht : t≠0) (htv : p.ord t=1)
 end Trial
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetMore42
-
--- Source unit JetBridge42.lean
-section UnitOfJetBridge42
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option autoImplicit false
 set_option Elab.async false
@@ -392,7 +384,6 @@ theorem simple_two42 {A f : F} (hu : u≠0) (us : p.ord u=1) (hg : g s u≠0)
         ((z4.mul (improve p (b:=0) j (by omega))).weaken (by omega))
       have := pay (ch.add ((z1.mul dh).weaken (by omega)))
       omega
-
 
 def Higher42 (d : Trial) (m b ν T : ℤ) : Prop :=
   match d with
@@ -540,10 +531,8 @@ theorem finite_multiple42 (p : Place E)
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-end UnitOfJetBridge42
-
--- Source unit AlphaWallArithmetic6435.lean
-section UnitOfAlphaWallArithmetic6435
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 650000
@@ -701,10 +690,8 @@ theorem Point6435.main (q : Point6435 K r w e v i a H G c L X)
   · linarith only [hS,hwr,h5,gh.1,gh.2,hH,hL,hX,he.2,hi,hv.2,ha]
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallArithmetic6435
-
--- Source unit AlphaWallWindow6436.lean
-section UnitOfAlphaWallWindow6436
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option Elab.async false
@@ -732,16 +719,9 @@ def Window6436.score (t : Window6436) (K r w G e c L X z v i b joint : ℤ) : �
   | .special =>
     381*K+344*r-209*w-196*G-725*e+38*c+22*L+36*X-854*v+590*i+1169*joint
 
-theorem Window6436.minimum {t : Window6436} {H : ℤ} (h : t.bound H) :
-    (t = .low → 16 ≤ H ∧ H ≤ 256) ∧ (t = .high → 512 ≤ H) ∧ (t = .special → H = 512) := by
-  cases t <;> simp only [Window6436.bound] at h <;> simp <;> omega
-
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallWindow6436
-
--- Source unit AlphaWallScore6437.lean
-section UnitOfAlphaWallScore6437
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option autoImplicit false
@@ -749,13 +729,9 @@ set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
 
-
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallScore6437
-
--- Source unit AlphaWallCostZero6437.lean
-section UnitOfAlphaWallCostZero6437
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -871,10 +847,8 @@ theorem costZero37 (H b L h z t V : ℤ) (d : FifthJet.Branch)
     omega
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallCostZero6437
-
--- Source unit AlphaWallCostMain6437.lean
-section UnitOfAlphaWallCostMain6437
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 
 set_option autoImplicit false
@@ -900,8 +874,6 @@ theorem costMainMult37 {H b L h t : ℤ} (hH : 16 ≤ H)
     · exact .inr (.inl ⟨by linarith only [hb], hL0 (by decide),
         by nlinarith only [hH,hh4 (by decide)]⟩)
     · right; right; nlinarith only [hb,high,hH]
-
-
 
 theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
     (hb : H*b = 4*t) (ht : 0≤ t)
@@ -930,12 +902,9 @@ theorem costMain37_z {H G b L V h t : ℤ} (hH : 16 ≤ H)
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨by linarith only [hb], hl (hL0 (by decide)), by rw [p.1,mul_zero]⟩))))))
   · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (by nlinarith only [hH,hi,hb])))))))
 
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallCostMain6437
-
--- Source unit AlphaWallCostNear6437.lean
-section UnitOfAlphaWallCostNear6437
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option autoImplicit false
 set_option Elab.async false
@@ -1015,10 +984,8 @@ theorem costNear37 {H G b L V h ν a w r i : ℤ} {d : FifthJet.Branch}
       by nlinarith only [hH,hx4 h4],hv h4⟩))
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfAlphaWallCostNear6437
-
--- Source unit Parity6438.lean
-section UnitOfParity6438
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 
@@ -1040,15 +1007,14 @@ theorem far_parity6438 {H b K r w L : ℤ} (pos : 16 ≤ H)
     nlinarith only [pos,show 3≤ b by omega]
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end UnitOfParity6438
-
--- Source unit AlphaProfile39.lean
-section UnitOfAlphaProfile39
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000
+section
 
 structure Spec where
   low : ℤ
@@ -1223,16 +1189,8 @@ theorem zeroCost (t : ℤ) (hH : 16≤ H) (hz : 0≤ z) (hd : H∣z) (hb : H*b=4
     have : 2*H≤4*t := by nlinarith only [hu,hu',hH]
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end UnitOfAlphaProfile39
-
--- Source unit AlphaCost39.lean
-section UnitOfAlphaCost39
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5000
+end
+section
 variable {m b ν y z H G L h K r w a i : ℤ} {d : Spec}
 
 def Near (d : Spec) (G H a r w i L X Y : ℤ) : Prop :=
@@ -1350,5 +1308,6 @@ structure Valid (t : Window) (d : Spec) (P : Weight) : Prop where
     (G=H → Main d H (K-r+w) L X Y) →
     0≤ P.localPrice K r w G e c L X Y z v i b e
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end UnitOfAlphaCost39
+end

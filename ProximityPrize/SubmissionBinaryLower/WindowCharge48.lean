@@ -21,27 +21,26 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 
-abbrev coreBudget6430 (q : ℕ) :=
+abbrev coreBudget6430 (q:ℕ):=
   5640000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q
 
-variable {u₀ u₁ : I→ K} {q : ℕ} {f : Model u₀ u₁ q}
-variable {S : Finset K} {P : K→ K[X]} {Az : K→ Finset I} {z : K}
+variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
+variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
-theorem window_charge6430 (window : ResidualWindow f) :
-    exceptionalCount f + 3 * (three f).card ≤ 187256 := by
-  let B := Finset.univ.filter (fun i : I => f.k i = 2)
-  have eq := Finset.card_filter_add_card_filter_not (s := B) (B6407LabelFibre.exceptional f)
-  have e : B.filter (B6407LabelFibre.exceptional f) = B6407LabelAlphabet.exceptions f := by
+theorem window_charge6430 (window:ResidualWindow f):
+    exceptionalCount f+3*(three f).card≤190892:=by
+  let B:=Finset.univ.filter (fun i:I=> f.k i=2)
+  have eq:=Finset.card_filter_add_card_filter_not (s:=B) (B6407LabelFibre.exceptional f)
+  have e:B.filter (B6407LabelFibre.exceptional f)=B6407LabelAlphabet.exceptions f:=by
     unfold B B6407LabelAlphabet.exceptions
     rw [Finset.filter_filter]
-  have r : B.filter (fun i => ¬ B6407LabelFibre.exceptional f i) = regular f := by
+  have r:B.filter (fun i=> ¬ B6407LabelFibre.exceptional f i)=regular f:=by
     unfold B regular
     rw [Finset.filter_filter]
   rw [e,r] at eq
-  have he : exceptionalCount f = B.card - (regular f).card := rfl
-  have h := window.charge
-  change (B6407LabelAlphabet.exceptions f).card + 3 * (three f).card < 187257 at h
+  have he:exceptionalCount f=B.card - (regular f).card:=rfl
+  have h:=window.charge
+  change (B6407LabelAlphabet.exceptions f).card+3*(three f).card < 190893 at h
   omega
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

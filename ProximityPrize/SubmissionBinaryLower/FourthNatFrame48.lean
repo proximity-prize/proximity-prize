@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,17 +30,17 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 namespace Shift
 variable {R:KerD45Data} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 include s
 
-theorem carry {μ V:K[X]} (vm:c*μ-b=r*V) :
-    ∃H K₀ L:K[X][X],pull μ r D.f1=C r^4*H ∧ pull μ r D.f0=C r^4*(C r*K₀+H*L) := by
+theorem carry {μ V:K[X]} (vm:c*μ-b=r*V):
+    ∃H K₀ L:K[X][X],pull μ r D.f1=C r^4*H∧pull μ r D.f0=C r^4*(C r*K₀+H*L):=by
   obtain ⟨A,M,lm⟩:=s.fit_eps
   have req (l:ℕ) (u:K[X]) (cp:IsCoprime r u) (P Q:K[X][X])
-      (eq:C u*P=C (r^l)*Q) : C r^l∣P :=
+      (eq:C u*P=C (r^l)*Q):C r^l∣P:=
     ((cp.map C).pow_left).dvd_of_dvd_mul_left (by rw [eq,map_pow];exact dvd_mul_right _ _)
   obtain ⟨H,he⟩:=req 4 _ (s.rJ.mul_right s.rc.pow_right) _ _ (s.carry_h vm)
   obtain ⟨K₀,ke⟩:=req 5 _ ((s.rJ.mul_right s.rt).mul_right s.rc.pow_right)
@@ -51,8 +49,8 @@ theorem carry {μ V:K[X]} (vm:c*μ-b=r*V) :
   rw [he] at ke
   linear_combination ke
 
-theorem leading {μ:K[X]} {H:K[X][X]} (he:pull μ r D.f1=C r^4*H) :
-    H.natDegree=4 ∧ H.leadingCoeff=D.gj 2 := by
+theorem leading {μ:K[X]} {H:K[X][X]} (he:pull μ r D.f1=C r^4*H):
+    H.natDegree=4∧H.leadingCoeff=D.gj 2:=by
   have nd:(C r*(X:K[X][X])).natDegree=1:=natDegree_C_mul_X _ s.rn
   have hd:(pull μ r D.f1).natDegree=4:=by
     rw [pull,natDegree_comp,nd,natDegree_taylor,D.f1_natDegree_eq,mul_one]
@@ -76,13 +74,13 @@ theorem leading {μ:K[X]} {H:K[X][X]} (he:pull μ r D.f1=C r^4*H) :
 
 set_option maxHeartbeats 90000 in
 theorem frame {A μ V:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime r (D.gj 2))
-    (flat:(D.gj 2*A).derivative=0) :
-    Nonempty (Pole48.Frame r A μ D.F) := by
+    (flat:(D.gj 2*A).derivative=0):
+    Nonempty (Pole48.Frame r A μ D.F):=by
   obtain ⟨H,K₀,L,he,fe⟩:=s.carry vm
   obtain ⟨hd,hl⟩:=s.leading he
-  have e1 : D.F.coeff 1=D.f1 := by rw [KerD45Data.f1]
-  have e0 : D.F.coeff 0=D.f0 := by rw [KerD45Data.f0]
-  have a : (D.F.coeff 1).coeff 4=D.gj 2:=by rw [e1];exact D.f1_coeff_even 2
+  have e1:D.F.coeff 1=D.f1:=by rw [KerD45Data.f1]
+  have e0:D.F.coeff 0=D.f0:=by rw [KerD45Data.f0]
+  have a:(D.F.coeff 1).coeff 4=D.gj 2:=by rw [e1];exact D.f1_coeff_even 2
   refine ⟨⟨H,K₀,L,s.rn,s.dr,by rw [e1];exact D.f1_natDegree_eq.le,
     by rw [e0];exact D.f0_natDegree_le,by rw [a];exact cp,by rw [a];exact flat,?_,by rw [hl];exact cp.symm,
     hd,?_,?_⟩⟩
@@ -95,6 +93,5 @@ theorem frame {A μ V:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime r (D.gj 2))
 end Shift
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

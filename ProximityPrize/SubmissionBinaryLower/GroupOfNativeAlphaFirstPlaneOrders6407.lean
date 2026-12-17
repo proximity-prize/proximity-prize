@@ -2,13 +2,13 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative64
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstThree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralPolarMassLocal6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
-
--- Source unit NativeAlphaFirstSites6407.lean
-section UnitOfNativeAlphaFirstSites6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 
+section
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -185,15 +185,8 @@ theorem alphaThreeSites_card (D : KerD45Data) (cap : ∀ i,D.k i≤3) :
   have h := cap i
   omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaFirstSites6407
-
--- Source unit NativeAlphaFirstPlaneOrders6407.lean
-section UnitOfNativeAlphaFirstPlaneOrders6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
+end
+section
 open Polynomial
 
 set_option autoImplicit false
@@ -364,5 +357,6 @@ theorem alpha_plane_high (x : F) {p q r V M k U : E}
   obtain ⟨vn,vo⟩ := vC (lt_of_le_of_lt qn deep)
   exact ⟨vn,vo,pC⟩
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaFirstPlaneOrders6407
+end

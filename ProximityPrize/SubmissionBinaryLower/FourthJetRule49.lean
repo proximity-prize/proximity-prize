@@ -12,7 +12,7 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 
-structure At (p q:BiPoly L) (k n:ℕ) : Prop where
+structure At (p q:BiPoly L) (k n:ℕ):Prop where
   fp:OrdinaryOrder p n
   fq:OrdinaryOrder q n
   ex:¬OrdinaryOrder p (n+1)∨¬OrdinaryOrder q (n+1)
@@ -20,22 +20,22 @@ structure At (p q:BiPoly L) (k n:ℕ) : Prop where
   cap:n≤5
 
 theorem at_two {p q:BiPoly L} (a:OrdinaryOrder p 3) (b:OrdinaryOrder q 3)
-    (u:¬OrdinaryOrder p 5∨¬OrdinaryOrder q 5) :∃n,At p q 2 n:=by
-  by_cases z:OrdinaryOrder p 4 ∧ OrdinaryOrder q 4
+    (u:¬OrdinaryOrder p 5∨¬OrdinaryOrder q 5):∃n,At p q 2 n:=by
+  by_cases z:OrdinaryOrder p 4∧OrdinaryOrder q 4
   · exact ⟨4,z.1,z.2,u,Or.inr rfl,by decide⟩
   exact ⟨3,a,b,not_and_or.mp z,Or.inl rfl,by decide⟩
 
 theorem at_three {p q:BiPoly L} (a:OrdinaryOrder q 5) (b:¬OrdinaryOrder q 6)
-    (u:OrdinaryOrder (corrected p q) 7) :At p q 3 5:=by
+    (u:OrdinaryOrder (corrected p q) 7):At p q 3 5:=by
   refine ⟨?_,a,Or.inr b,Or.inl rfl,by decide⟩
   intro i j ij
   have t:=u (i+1) j (by omega)
   rw [corrected,coeff_add,coeff_C_mul,coeff_add,coeff_X_mul] at t
   cases j with
   | zero=> simpa using t
-  | succ j=>rw [coeff_X_mul,a (i+1) j (by omega),add_zero] at t; exact t
+  | succ j=>rw [coeff_X_mul,a (i+1) j (by omega),add_zero] at t;exact t
 
-def bump (r k:ℕ) := 17766125*(r-(45+31*(if k≤1 then 1 else 0)))
+def bump (r k:ℕ):=17766125*(r-(45+31*(if k≤1 then 1 else 0)))
 def bonus (r:ℕ):=17766125*(r-25)
 
 theorem rate_cap (d:Deck L) (r k n:ℕ) (rate:Rate d n r) (cap:45+31*(if k≤1 then 1 else 0)≤ r)

@@ -8,7 +8,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e P V : ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 
-
 /-- The nonflat logarithm further discounts a pole of the second companion.
 This form keeps the cross term so the low-plane and parity credits survive. -/
 theorem logarithm47 (p : Rows) (ke : k%2=0) (g0 : 0 ≤ g) (gp : 0 ≤ G)

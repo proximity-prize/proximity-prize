@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,13 +30,13 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 
-theorem flat_side {a b:K[X]} (cp:IsCoprime a b) (h:(a*b).derivative=0) :
-    a.derivative=0 := by
+theorem flat_side {a b:K[X]} (cp:IsCoprime a b) (h:(a*b).derivative=0):
+    a.derivative=0:=by
   rw [derivative_mul] at h
   have dv:a∣a.derivative:=cp.dvd_of_dvd_mul_right ⟨-b.derivative,by linear_combination h⟩
   by_contra n
@@ -49,13 +47,13 @@ theorem flat_side {a b:K[X]} (cp:IsCoprime a b) (h:(a*b).derivative=0) :
     have hm:a.natDegree=0:=by omega
     exact n (by rw [eq_C_of_natDegree_eq_zero hm,derivative_C])))
 
-theorem split_flat (h:(p.r₀*p.r₁).derivative=0) :
-    p.r₀.derivative=0 ∧ p.r₁.derivative=0 :=
+theorem split_flat (h:(p.r₀*p.r₁).derivative=0):
+    p.r₀.derivative=0∧p.r₁.derivative=0:=
   ⟨flat_side p.cop h,flat_side p.cop.symm (by rw [mul_comm];exact h)⟩
 
 theorem point_flat {R:KerD45Data} {n e t:K[X]} (cn:IsCoprime n e)
     (an:IsCoprime e (R.gj 2)) (tn:IsCoprime e t)
-    (c:liftC R n (e*t)=0) {ξ:L₀} (rt:zmap ξ e=0) : zmap ξ e.derivative=0 := by
+    (c:liftC R n (e*t)=0) {ξ:L₀} (rt:zmap ξ e=0):zmap ξ e.derivative=0:=by
   have nz:=((zcop _ _).mp cn ξ).resolve_right (not_not.mpr rt)
   have az:=((zcop _ _).mp an ξ).resolve_left (not_not.mpr rt)
   have tz:=((zcop _ _).mp tn ξ).resolve_left (not_not.mpr rt)
@@ -68,8 +66,8 @@ theorem point_flat {R:KerD45Data} {n e t:K[X]} (cn:IsCoprime n e)
 
 include x in
 theorem full_gap {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
-    (cop:IsCoprime (p.r y) (p.r₀*p.r₁).derivative) :
-    (gap u y).natDegree=(p.r u.z).natDegree := by
+    (cop:IsCoprime (p.r y) (p.r₀*p.r₁).derivative):
+    (gap u y).natDegree=(p.r u.z).natDegree:=by
   obtain ⟨n,e,cp,re,ne⟩:=split_gap u hy.mem
   have ct:=u.imagecon x hy.mem
   have hn:gap u y*e≠0:=by rw [←re];exact hy.good.rn
@@ -97,6 +95,5 @@ theorem full_gap {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
   rw [u.same y hy.mem,re,natDegree_mul gn (right_ne_zero_of_mul hn),ed,add_zero]
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

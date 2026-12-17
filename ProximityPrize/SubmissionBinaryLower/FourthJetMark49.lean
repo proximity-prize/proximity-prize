@@ -15,7 +15,7 @@ variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 
 namespace Curve
-structure Core (g:Curve L) (n:ℕ) : Prop where
+structure Core (g:Curve L) (n:ℕ):Prop where
   pf:OrdinaryOrder g.f n
   ph:OrdinaryOrder g.h n
   ex:¬OrdinaryOrder g.f (n+1) ∨ ¬OrdinaryOrder g.h (n+1)
@@ -24,7 +24,7 @@ structure Core (g:Curve L) (n:ℕ) : Prop where
 namespace Core
 variable {g:Curve L} {n B:ℕ} (a:Core g n)
 include a in
-theorem first (s:g.Sect B) (v:s.P.eval 0=0) : s.m 0=n:=
+theorem first (s:g.Sect B) (v:s.P.eval 0=0):s.m 0=n:=
   le_antisymm (s.head_exact v a.ex) (head_low a.pf a.ph s v)
 
 include a in
@@ -46,7 +46,7 @@ theorem head_mem (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
   exact Finset.mem_biUnion.mpr ⟨0,Finset.mem_range.mpr b,
     Finset.mem_image.mpr ⟨t,mt,k.trans (by rw [s.key0,v])⟩⟩
 
-theorem single (P:L[X]):keyMatches [0] P ↔ P.eval 0=0:=by
+theorem single (P:L[X]):keyMatches [0] P↔P.eval 0=0:=by
   simp [keyMatches,coeff_zero_eq_eval_zero]
 
 include a in
@@ -58,14 +58,14 @@ theorem head_count (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
     rw [←Finset.add_sum_erase _ _ h,←Finset.add_sum_erase _ (fun k=>
       if keyMatches k s.P then p.deck.wt k else 0) h,ite_eq_left ((single _).mpr v),
       ite_eq_left ((single _).mpr v),a.key_head p h]
-    have low: (∑k∈p.deck.keys.erase [0],9425*(if keyMatches k s.P then 1 else 0)) ≤
+    have low:(∑k∈p.deck.keys.erase [0],9425*(if keyMatches k s.P then 1 else 0)) ≤
         ∑k∈p.deck.keys.erase [0],if keyMatches k s.P then p.deck.wt k else 0:=by
       apply Finset.sum_le_sum
       intro k hk
       split_ifs
       · obtain ⟨j,t,ht,rfl⟩:=p.mem (Finset.mem_of_mem_erase hk)
         rw [p.weight _ _ ht]
-        have :=(p.row j).pos t ht;omega
+        have:=(p.row j).pos t ht;omega
       simp
     omega
   rw [p.reward s] at add;omega

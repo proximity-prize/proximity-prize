@@ -1,5 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthShiftOrder47
-import ProximityPrize.SubmissionBinaryLower.PackOfFourthAbMiddle47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthGHard47
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVWidth47
 import ProximityPrize.SubmissionBinaryLower.GInput47
@@ -7,9 +7,8 @@ import ProximityPrize.SubmissionBinaryLower.G48NVolume
 import ProximityPrize.SubmissionBinaryLower.G48NVariation
 import ProximityPrize.SubmissionBinaryLower.G48NSpread
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthVDeg47
-
--- Source unit FourthBandsProof47.lean
-section UnitOfFourthBandsProof47
+set_option autoImplicit false
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -29,8 +28,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -41,115 +38,29 @@ local notation "ι₀" => algebraMap K L₀
 namespace Family47
 variable {S : Finset K} {q : ℕ} {f:Family47 S q}
 
-private theorem band_row (r:f.Rich) (z:K) (D:KerD45Data) (cap den mid:ℕ)
-    (a:f.a z=D.gj 2) (b:f.H*f.b z=D.gj 1) (c:f.c z=D.gj 0)
-    (ld:r.l.natDegree=D.n0+D.n1) (bn:D.gj 1≠0)
-    (t:(D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤(cap:ℤ))
-    (d:den≤(denominator (D.gj 2)).natDegree) (m:2097152+mid≤(D.gj 1).natDegree) :
-    (f.a z).natDegree+r.l.natDegree≤ cap ∧ (f.b z).natDegree≤ cap ∧
-    (f.c z).natDegree+r.l.natDegree≤4194300+cap ∧ den≤(denominator (f.a z)).natDegree ∧
-    mid≤(f.b z).natDegree := by
+theorem Hard.bands50 (hard:f.Hard) (wide:f.Wider) :
+    Nonempty (f.Bands 309000 265000 0) ∧ ∀ z∈S,f.b z≠0 := by
+  obtain ⟨_,_,r,w⟩ := hard
   have ln : r.l≠0 := right_ne_zero_of_mul (show f.H*r.l≠0 by rw [r.hl];exact ndomN)
   have hn := congrArg natDegree r.hl
   rw [natDegree_mul f.hn ln,locator_degree] at hn
-  have b0 : f.b z≠0 := right_ne_zero_of_mul (show f.H*f.b z≠0 by rw [b];exact bn)
-  have bd := congrArg natDegree b
-  rw [natDegree_mul f.hn b0] at bd
-  obtain ⟨ta,tb,tc⟩ := degABC D
-  have tn := D.hWF_lo
-  have wy : wY=1048575 := by decide
-  unfold cost at ta tb tc
-  rw [wy] at ta tb tc tn
-  rw [a,c]
-  omega
-
-theorem GHard47.bands (h : f.GHard47) : Nonempty (f.Bands 308000 273000 273000) := by
-  obtain ⟨_,_,r,w⟩ := h
-  have rows (z:K) (hz:z∈S) :
-      (f.a z).natDegree+r.l.natDegree≤308000 ∧ (f.b z).natDegree≤308000 ∧
-      (f.c z).natDegree+r.l.natDegree≤4194300+308000 ∧
-      273000≤(denominator (f.a z)).natDegree ∧ 273000≤(f.b z).natDegree := by
-    obtain ⟨D,s,input,a,b,c,_,ld,_⟩ := w z hz
-    obtain ⟨cap,_,_,wide⟩ := input.bound
-    exact band_row r z D _ _ _ a b c ld input.nonzero cap (by omega) ((by decide : 2097152+273000≤2097152+286000).trans input.middle)
-  exact ⟨⟨r,fun z hz=>(rows z hz).1,fun z hz=>(rows z hz).2.1,fun z hz=>(rows z hz).2.2.1,
-     fun z hz=>(rows z hz).2.2.2.1,fun z hz=>(rows z hz).2.2.2.2,by omega⟩⟩
-
-private theorem costden (t n m v d : ℤ)
-    (nn : 0≤ n) (mn : 0≤ m) (vn : 0≤ v)
-    (h : 2097166+11*v ≤ 7*t+8*(n+m))
-    (sh : 1000*t+1310*(2*n+m) ≤ 301115000+1195*v)
-    (no : ¬ 278476*1000000 ≤ 1000000*t+2411625*n+1205709*m-1110330*v-75537*d) :
-    19*(t+n+m)≤5*d+4294390 := by
-  push Not at no
-  linarith
-
-private theorem band_decision49 (k den l:ℕ) :
-    let m := min 190000 ((26*k+2*l+3-(3*den+6284100))/4)
-    m=190000 ∨ 26*k+2*l≤4*m+3*den+6284100 := by
-  dsimp only
-  omega
-
-private theorem band_conv49 (k den l b:ℕ)
-    (kd:den≤ k) (bd:279586≤ den)
-    (mx : 2097152+190000≤ b ∨ 26*k+2*l+4*2097152 ≤ 4*b+3*den+6284100) :
-    2097152+min 190000 ((26*k+2*l+3-(3*den+6284100))/4) ≤ b := by
-  omega
-
-theorem AbHard47.bands (h : f.AbHard47) (hs:S.Nonempty)
-    (stable49 : ∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
-    ∃ k den mid, ∃ p : f.Bands k den mid, k≤305940 ∧ 279586≤ den ∧ 19*k≤5*den+4294390 ∧
-        (mid=190000 ∨ 26*k+2*p.r.l.natDegree≤4*mid+3*den+6284100) := by
-  obtain ⟨_,_,r,wf,w⟩ := h
-  obtain ⟨den,dd⟩ := stable49
-  let k := wf-5242874+r.l.natDegree
-  let mid := min 190000 ((26*k+2*r.l.natDegree+3-(3*den+6284100))/4)
-  have pay (z:K) (hz:z∈S) :
-      k≤305940 ∧ 279586≤ den ∧ 19*k≤5*den+4294390 ∧
-      (f.a z).natDegree+r.l.natDegree≤ k ∧ (f.b z).natDegree≤ k ∧
-      (f.c z).natDegree+r.l.natDegree≤4194300+k ∧
-      den≤(denominator (f.a z)).natDegree ∧ mid≤(f.b z).natDegree := by
-    obtain ⟨D,s,input,fw,a,b,c,_,ld,_⟩ := w z hz
-    obtain ⟨cap,_,_,wide⟩ := input.narrow
-    have high := input.high49
-    obtain ⟨x,flat,bad,_,sh,bn,small⟩ := input
-    have unpaid : ¬FourthRow47 D := by
-      intro paid
-      apply bad
-      unfold CrossObjective6430
-      right;right;right;right;right;right;right;right
-      exact paid
-    have lo := D.hWF_lo
-    have den0 := dd z hz
-    rw [a] at den0
-    have mx := x.ab_middle47 flat unpaid small
-    have hd := Twin.deggcd47 _ D.g2_ne_zero
-    have ht := (degABC D).1
-    unfold cost at high sh mx ht
-    norm_num [wY] at high sh lo mx ht
-    have price := costden ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by omega) (by omega) unpaid
-    refine ⟨by unfold k;omega,by omega,by unfold k;omega,?_⟩
-    exact band_row r z D _ _ _ a b c ld bn (by unfold k;omega)
-      (by omega) (band_conv49 k den r.l.natDegree _ (by unfold k;omega) (by omega) (by unfold k;omega))
-  have rows (z:K) (hz:z∈S) := (pay z hz).2.2.2
-  obtain ⟨z,hz⟩ := hs
-  obtain ⟨D,s,input,fw,_,_,_,_,ld,_⟩ := w z hz
-  have cap := input.narrow
-  let bd : f.Bands k den mid := ⟨r,fun z hz=>(rows z hz).1,fun z hz=>(rows z hz).2.1,
-     fun z hz=>(rows z hz).2.2.1,fun z hz=>(rows z hz).2.2.2.1,fun z hz=>(rows z hz).2.2.2.2,
-     fun _ => ld.trans_le cap.2.1⟩
-  have all := pay z hz
-  refine ⟨k,den,mid,bd,all.1,all.2.1,all.2.2.1,?_⟩
-  change mid=190000 ∨ 26*k+2*r.l.natDegree≤4*mid+3*den+6284100
-  exact band_decision49 k den r.l.natDegree
+  refine ⟨⟨⟨r,?_,f.bd,?_,wide,fun z _=>Nat.zero_le _,by omega⟩⟩,fun z h=>(w z h).1⟩
+  · intro z hz
+    obtain ⟨D,s,ha,_,_,hh,cap,_⟩ := (w z hz).2
+    have hc := (degABC D).1
+    rw [ha]
+    rw [hh,loc_deg,nativeHighSites_card] at hn
+    have := D.n_sum_eq_N
+    unfold N at *
+    omega
+  · intro z hz
+    have := f.cf z hz
+    omega
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthBandsProof47
-
--- Source unit FourthVDone47.lean
-section UnitOfFourthVDone47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -169,7 +80,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 960000
@@ -185,19 +95,14 @@ theorem lower47 (hq:q=1∨q=2) (hs : 100000001≤ S.card) (dep:f.Dependent)
   rcases f.to_linear hq hs dep with aa|⟨U,sub,big,lin⟩
   · obtain ⟨a⟩ := aa
     exfalso
-    rcases choice with g|ab
-    · obtain ⟨p⟩ := g.bands
-      exact a.impossible p hq (by omega) wide (Or.inr ⟨rfl,rfl,rfl⟩)
-    obtain ⟨k,den,mid,p,hk,hd,hd2,hm⟩ := ab.bands (Finset.card_pos.mp (by omega)) stable49
-    exact a.impossible p hq (by omega) wide (Or.inl ⟨hk,hd,hd2,hm⟩)
+    obtain ⟨⟨p⟩,bn⟩ := hard.bands50 wide
+    exact a.impossible p hq (by omega) wide bn (by decide)
   · refine ⟨U,sub,big,hard.restrict sub,wide.restrict sub,?_,lin⟩
     exact choice.imp (fun g => g.restrict sub) (fun ab => ab.restrict sub)
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthVDone47
-
--- Source unit FourthReduction47.lean
-section UnitOfFourthReduction47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -217,8 +122,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -268,20 +171,14 @@ theorem spanReduce47 (hard : f.Hard) (hq : q=1∨q=2) (hs : 10000000000≤ S.car
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthReduction47
+end
+section
 
--- Source unit FourthGVolume47.lean
-section UnitOfFourthGVolume47
+end
+section
 
-end UnitOfFourthGVolume47
-
--- Source unit FourthGVariation47.lean
-section UnitOfFourthGVariation47
-
-end UnitOfFourthGVariation47
-
--- Source unit FourthGRecord47.lean
-section UnitOfFourthGRecord47
+end
+section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -304,6 +201,7 @@ variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
 variable {A : NativeAlphaData s p q R T}
 variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
+section
 open B6407ScaledShearPullback (denominator)
 
 noncomputable def gterm47 (A : NativeAlphaData s p q R T)
@@ -325,10 +223,11 @@ structure GRecord47 {D : KerD45Data} (s : KerD45Syzygy D) where
   data : A.TerminalData B r
   variation : gterm47 A B<0
   volume : 2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 56000
+    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 59000
   joint : 3*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
       6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
-      8*((D.n0:ℤ)+(D.n1:ℤ)) ≤ 175000
+      8*((D.n0:ℤ)+(D.n1:ℤ))+
+      5*((D.W_F:ℤ)-5242874+D.n0+D.n1) ≤ 1722303
 
 theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
@@ -340,7 +239,7 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
       On R T input.Tn input.norm A B zero input.width gate short39 input.cap input.primitive
     unfold CrossObjective6430
     exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
-      (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))) hComp
+      (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
 
   have no : ¬ terminalPrices (terminalCoordinates A B r)
       ((denominator (D.gj 2)).natDegree : ℚ) := by
@@ -358,7 +257,7 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
       apply (Int.cast_le (R:=ℚ)).mp
       push_cast at h₂ ⊢
       linarith only [h₂]
-    · right; right; right; right; right; right; right; right
+    · right;right;right;right;right;right;right;right;right;right
       apply (Int.cast_le (R:=ℚ)).mp
       push_cast at h₃ ⊢
       linarith only [h₃]
@@ -396,33 +295,8 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
     push_cast at peak ⊢
     exact peak
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGRecord47
-
--- Source unit FourthGDensity47.lean
-section UnitOfFourthGDensity47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 noncomputable def den47 (a b G e : K[X]) :=
     e^4*(a*b).derivative*Ndom^2+G^4*(a*b*Ndom).derivative
 noncomputable def qden47 (a b G e t : K[X]) := den47 a b G e^2*t^4
@@ -491,33 +365,8 @@ theorem rho_native47 (data : A.TerminalData B r) :
   rw [←e]
   simp only [rho,map_mul,map_pow,map_div₀]
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGDensity47
-
--- Source unit FourthGWeights47.lean
-section UnitOfFourthGWeights47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 private theorem g_weigh (e G P m M H l t a b d k j q F : E)
     (jn : j≠0) (dn : d≠0)
     (hl : H*l=M) (pm : P*m=t*l*d)
@@ -572,33 +421,8 @@ theorem qnum47_weight (data : A.TerminalData B r) (input : NativeInputs A r)
     rw [←map_mul planeMap B.den P,←e0,←map_mul planeMap (A.secondG B) P,←g] at u
     exact u
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGWeights47
-
--- Source unit FourthGLocal47.lean
-section UnitOfFourthGLocal47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 theorem g_local_zero {k u w i : ℤ} (ui : 0 ≤ i) (ku : -i ≤ k) (un : 0 ≤ u)
     (wu : w ≤ u+i) (neg : w<0 → -w ≤ k) :
     4*|k-u+w| ≤ 4*k+4*u-w+10*i := by
@@ -672,33 +496,8 @@ theorem g_local_error (data : A.TerminalData B r) (x : L)
   unfold n at *
   omega
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGLocal47
-
--- Source unit FourthGCharge47.lean
-section UnitOfFourthGCharge47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 noncomputable def fee47 (A : NativeAlphaData s p q R T)
     (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x : L) : ℤ :=
      4*ord x (ext A.terminalK)+4*(2*ord x (ext (A.terminalD B))+
@@ -778,33 +577,8 @@ theorem g_cost_inside (data : A.TerminalData B r) (input : NativeInputs A r) (x 
   unfold n at *
   omega
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGCharge47
-
--- Source unit FourthGScore47.lean
-section UnitOfFourthGScore47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 noncomputable def score47 (G : K[X]) (P : EL) (x : L) : ℤ :=
     if ord x (ext (planeMap G))=0 then -|ord x P| else max 0 (ord x (P+1))
 
@@ -857,33 +631,8 @@ theorem g_score47 (data : A.TerminalData B r) (input : NativeInputs A r)
   push_cast at av
   linarith only [sm,ed,var,av]
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGScore47
-
--- Source unit FourthGEqual47.lean
-section UnitOfFourthGEqual47
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2 B6430Wall1R B6430Wall1Cuts BetaKernel.Table
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-
-set_option autoImplicit false
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 2100000
-set_option maxRecDepth 5500
-
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
-
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
+end
+section
 private theorem g_compare (G : K[X]) (P Q : EL) (pn : P≠0) (qn : Q≠0)
     (ps : P+1≠0) (qs : Q+1≠0) (n : P+Q≠0) (x : L)
     (same : ord x (ext (planeMap G))≠0 →
@@ -937,11 +686,10 @@ theorem g_equal47 {G : K[X]} {P Q : EL} (p : Profit47 G P) (q : Profit47 G Q)
   have low := spatialDegree_add_le n
   omega
 
+end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end UnitOfFourthGEqual47
-
--- Source unit FourthSquareSpan47.lean
-section UnitOfFourthSquareSpan47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -961,8 +709,6 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
-
-
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -1001,7 +747,7 @@ def nz (z : K) := g.t*f.msg z+f.H*g.hz z
 theorem tn : g.t≠0 := by
   intro h
   exact s.dn (by rw [g.dn,h,zero_pow (by decide : 2≠0)])
-theorem td : g.t.natDegree≤616000 := by
+theorem td : g.t.natDegree≤618000 := by
   have b := s.dd
   rw [g.dn,natDegree_pow] at b
   omega
@@ -1029,10 +775,8 @@ end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthSquareSpan47
-
--- Source unit FourthSquareR47.lean
-section UnitOfFourthSquareR47
+end
+section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1053,8 +797,6 @@ local notation (priority := high) "X" => Polynomial.X
 
 variable {D : KerD45Data}
 
-
-
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
@@ -1067,12 +809,12 @@ variable {f} (s : f.Span47)
 
 theorem msg_bound (t B H N y h zz : K[X])
     (m1 : H^2∣zz+(H*B*y).derivative) (e : N=t*y+H*h)
-    (td : t.natDegree≤616000) (bd : B.natDegree≤308000)
-    (hd : 2088002≤ H.natDegree) (hu : H.natDegree≤2097152)
-    (nd : N.natDegree≤1669149) (zd : zz.natDegree≤3453724)
+    (td : t.natDegree≤618000) (bd : B.natDegree≤309000)
+    (hd : 2084152≤ H.natDegree) (hu : H.natDegree≤2097152)
+    (nd : N.natDegree≤1669149) (zd : zz.natDegree≤3454724)
     (zflat : zz.derivative=0) :
     ∃R:K[X], R.derivative=0 ∧ H^2*R=t^2*zz+(H*B*t*N).derivative ∧ t∣R+t.derivative*B*h ∧
-      (R≠0 → R.natDegree+101703≤ t.natDegree) := by
+      (R≠0 → R.natDegree+95000≤ t.natDegree) := by
   obtain ⟨P,ep⟩ := m1
   have hn : H≠0 := by intro k;rw [k,natDegree_zero] at hd;omega
   have eq : H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative := by
@@ -1110,7 +852,7 @@ theorem msg_bound (t B H N y h zz : K[X])
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 def Mz (z : K) := L g.κ (r.l*s.wz z)
-theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+828556≤2*g.t.natDegree := by
+theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+809156≤2*g.t.natDegree := by
   refine cubic_deg g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
     g.kd g.mh ?_ (part_deg s.vd (z^q) 4) r.ld mn
   rw [←r.hl]
@@ -1169,4 +911,4 @@ end
 end Family47
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitOfFourthSquareR47
+end

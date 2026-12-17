@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
-
--- Source unit TerminalFieldAlgebra44.lean
-section UnitOfTerminalFieldAlgebra44
+set_option autoImplicit false
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 open Polynomial
+section
 abbrev elt (n : ℕ) : BF64 := BF64.ofBitVec (BitVec.ofNat 64 n)
 variable {R : Type*} [CommRing R] [CharP R 2]
 def leval (ι : BF64 →+* R) : List BF64 → R → R
@@ -111,17 +111,8 @@ theorem tower_eq (k : ℕ) (hk : k≤21) (x : E) :
     have h : emb (elt (2^k)) = φ (BinaryIRSProfile.domain ⟨2^k,lt⟩) := rfl
     rw [tower,lsucc,h,ih (by omega),ih (by omega),subDomPoly_add_one k hk]
     simp only [eval₂_mul,eval₂_comp,eval₂_add,eval₂_X,eval₂_C]
-end ProximityPrize.SubmissionBinaryLower.B6444Field
-end UnitOfTerminalFieldAlgebra44
-
--- Source unit TerminalFieldGcd44.lean
-section UnitOfTerminalFieldGcd44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Field
-open Polynomial
+end
+section
 variable {R : Type*} [CommRing R] [CharP R 2]
 def shift : ℕ → List BF64 → List BF64
   | 0,xs => xs
@@ -173,11 +164,10 @@ theorem linear_eval {S : Type*} [CommRing S] (φ : R →+* S) (xs : List BF64) (
   change (eval₂RingHom φ z) _ = _
   rw [leval_map,eq]
   simp
+end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
-end UnitOfTerminalFieldGcd44
-
--- Source unit TerminalJetBase44.lean
-section UnitOfTerminalJetBase44
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -188,6 +178,7 @@ open scoped BigOperators
 noncomputable section
 variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
 
+section
 theorem vanish (M : ι → F[X][X]) (c r : ℕ) (dc : ∀ i, (M i).natDegree ≤ c)
     (dim : (c+1)*r < Fintype.card ι) :
     ∃ w : ι → F, w≠0 ∧ ∀ j k : ℕ, k< r →
@@ -267,21 +258,7 @@ theorem see_eval (σ : F →+* R) (x y : R) (p : F[X]) :
 
 theorem see_X (σ : F →+* R) (x y : R) : see σ x y Polynomial.X=x := by simp [see]
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetBase44
-
--- Source unit TerminalJetPack44.lean
-section UnitOfTerminalJetPack44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
+section
 
 structure Source (F : Type) [Field F] where
   e : F[X]
@@ -349,22 +326,7 @@ theorem Packed.shift (h : Packed S a b c p) (m : ℕ) :
     Packed S a b (c+m) (p*Polynomial.X^m) := by simpa using h.mul ((Packed.X S).pow m)
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetPack44
-
--- Source unit TerminalJetFit44.lean
-section UnitOfTerminalJetFit44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 
 variable (S : Source F)
 
@@ -437,22 +399,7 @@ theorem Universal.mul [CharP F 2] (r : ℕ) (p : F[X])
   exact h
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetFit44
-
--- Source unit TerminalJetSource44.lean
-section UnitOfTerminalJetSource44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 
 def here (p : F[X]) : F[X][X] := p.map C
 def step (p : F[X]) : F[X][X] := (here p).comp (Polynomial.X+C Polynomial.X)
@@ -543,22 +490,7 @@ theorem pack_ep (j : ℕ) (pow : S.ℓ=2^j) : Packed S 0 S.ℓ 0 (S.e^S.ℓ) := 
   rw [eval₂_pow,pow,step_pow σ x y j nil]
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetSource44
-
--- Source unit TerminalJetGrid44.lean
-section UnitOfTerminalJetGrid44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 
 def Offers (S : Source F) (a b c d : ℕ) : Prop :=
   ∃ p : F[X], p≠0 ∧ p.natDegree=d ∧ Packed S a b c p
@@ -650,22 +582,7 @@ theorem grid {t t' A B C D T : ℕ} (u : Axis S a b c d t) (v : Axis S a' b' c' 
     simpa only [Nat.mul_assoc] using count
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetGrid44
-
--- Source unit TerminalJetSquare44.lean
-section UnitOfTerminalJetSquare44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 
 def pick (p q : F[X]) (i : Bool) : F[X] := if i then p else q
 
@@ -765,22 +682,7 @@ theorem square_cut (S : Source F) (c k M : ℕ)
   exact ⟨3,by decide,p,hp,dp.trans_lt high,cut⟩
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetSquare44
-
--- Source unit TerminalJetFrame44.lean
-section UnitOfTerminalJetFrame44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 
 structure Frame (S : Source F) (P D : ℕ) (h l p : F[X]) : Prop where
   len : S.ℓ=P
@@ -855,11 +757,10 @@ theorem Frame.cap64 (f : Frame S 256 8192 h l p) (y : S.U.natDegree≤7808) :
     (by omega) (by decide)
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetFrame44
-
--- Source unit TerminalFieldCoeff44.lean
-section UnitOfTerminalFieldCoeff44
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -870,7 +771,7 @@ open scoped BigOperators
 noncomputable section
 variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
 
-
+section
 variable [CharP F 2] (η : BF64 →+* F)
 
 def atIndex (xs : List BF64) (n : ℕ) : BF64 := xs[n]?.getD 0
@@ -935,22 +836,7 @@ theorem linear_shape (xs : List BF64) (n : ℕ) (ne : (linear η xs).coeff n ≠
     contradiction
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Field
-end UnitOfTerminalFieldCoeff44
-
--- Source unit TerminalFieldRead44.lean
-section UnitOfTerminalFieldRead44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Field
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
+section
 def dot (i : ℕ) (w xs : List BF64) : BF64 :=
   match w with
   | [] => 0
@@ -970,7 +856,6 @@ theorem read_add (i : ℕ) (w : List BF64) (p q : F[X]) :
   induction w generalizing i with
   | nil => simp [readVec]
   | cons a w ih => rw [readVec,readVec,readVec,ih,coeff_add];ring
-
 
 theorem read_scale (i : ℕ) (w : List BF64) (z : F) (p : F[X]) :
     readVec η i w (C z * p)=z * readVec η i w p := by
@@ -1028,11 +913,10 @@ theorem recover [DecidableEq ι] (n : ℕ) (w rows : ι → List BF64) (P : ι �
   simp
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
-end UnitOfTerminalFieldRead44
-
--- Source unit TerminalJetSparse44.lean
-section UnitOfTerminalJetSparse44
+end
+section
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -1043,9 +927,8 @@ open scoped BigOperators
 noncomputable section
 variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
 
-
-
 open B6444Field
+section
 def Sparse (p : F[X]) : Prop := ∀ n : ℕ, 0< n → p.coeff n≠0 → ∃ j, n=2^j
 
 variable [CharP F 2]
@@ -1142,24 +1025,7 @@ theorem sparse_cut (S : Source F) (P : ι → F[X]) (k m : ℕ)
   exact Finset.sum_eq_zero fun i _ => by rw [map_mul,univ i R σ x y nil hJ hU he,mul_zero]
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetSparse44
-
--- Source unit TerminalJetRank44.lean
-section UnitOfTerminalJetRank44
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open scoped BigOperators
-noncomputable section
-variable {F R ι : Type} [Field F] [CommRing R] [Fintype ι]
-
-
-
-open B6444Field
+section
 
 variable {S : Source F} {P D : ℕ} {h l p : F[X]} [CharP F 2]
 
@@ -1258,11 +1124,10 @@ theorem affine_rank (η : BF64 →+* F) (lo hi : List BF64)
   · simpa only [Fintype.card_sum,Fintype.card_fin] using dim
 
 end
+end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitOfTerminalJetRank44
-
--- Source unit LocatorSpectrum6422.lean
-section UnitOfLocatorSpectrum6422
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6422Locator
@@ -1445,4 +1310,4 @@ theorem locator_coeff_ne : allCoeffs Ndom :=
   fullSpectrum Ndom (Eq.mp (congrArg IsLinearized subDomPoly_21)
     (subDomPoly_linearized_and_coeff1 21 le_rfl).1) locator_degree alpha_root
 end ProximityPrize.SubmissionBinaryLower.B6422Locator
-end UnitOfLocatorSpectrum6422
+end

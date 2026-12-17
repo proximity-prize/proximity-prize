@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCollisionMove47
-set_option Elab.async false
-
+set_option autoImplicit false
 section
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -20,15 +19,13 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
-section
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 
 noncomputable section
@@ -36,15 +33,15 @@ namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
 
-
 namespace Equiv
 variable (u:v.Equiv w) {U:Finset K}
 open B6407Prefix.Sphere47
 
+section
 theorem shift_graph47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
-    {A:K[X]} (move:u.shift47 a y=u.denom y*A) :
+    {A:K[X]} (move:u.shift47 a y=u.denom y*A):
     let d:=(x.d a (u.good a ha).mem).D
-    d.f0.eval A=d.f1.eval A*A.derivative ∧ d.f1.eval A≠0 := by
+    d.f0.eval A=d.f1.eval A*A.derivative∧d.f1.eval A≠0:=by
   dsimp only
   constructor
   · have E:=u.pull a ha (u.numer y) (u.denom y)
@@ -71,8 +68,8 @@ theorem shift_graph47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     exact mul_ne_zero (j.hn a (u.good a ha).mem) (right_ne_zero_of_mul n)
 
 theorem shift_degree47 {a y:K} (ha:a∈u.V) (hy:y∈u.V)
-    (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree) {A:K[X]} (move:u.shift47 a y=u.denom y*A) :
-    A.natDegree≤1048575 := by
+    (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree) {A:K[X]} (move:u.shift47 a y=u.denom y*A):
+    A.natDegree≤1048575:=by
   by_cases n:A=0
   · simp [n]
   have bd:(u.shift47 a y).natDegree≤1048575+(u.denom y).natDegree:=by
@@ -90,38 +87,19 @@ theorem shift_degree47 {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   rw [move,natDegree_mul (u.dn hy) n] at bd
   omega
 
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
 end
 section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable (u:v.Equiv w) {U:Finset K}
-open B6407Prefix.Sphere47
-
-def deviation47 (_u:v.Equiv w) (_g:Model u₀ u₁ q) (i:I) :=
+def deviation47 (_u:v.Equiv w) (_g:Model u₀ u₁ q) (i:I):=
   let c:=BinaryIRSProfile.domain i
   (p.r₀.eval c*u₁ i+p.r₁.eval c*u₀ i)*v.t.eval c+v.V.eval c
 
-def bad47 (_x:Pin f w g P Az) (y:K) : Finset I :=
+def bad47 (_x:Pin f w g P Az) (y:K):Finset I:=
   (Az y).filter (fun i=>u.deviation47 g i≠0)
 
-theorem deviation_formula47 (g:Model u₀ u₁ q) (a y:K) (i:I) :
+theorem deviation_formula47 (g:Model u₀ u₁ q) (a y:K) (i:I):
     let c:=BinaryIRSProfile.domain i
     (u.denom a).eval c*(u₀ i+y^q*u₁ i)+(v.u a y).eval c+
-      (u.denom y).eval c*(u₀ i+a^q*u₁ i)=(a^q+y^q)*u.deviation47 g i := by
+      (u.denom y).eval c*(u₀ i+a^q*u₁ i)=(a^q+y^q)*u.deviation47 g i:=by
   let c:=BinaryIRSProfile.domain i
   change ((p.r₀+C (a^q)*p.r₁)*v.t).eval c*(u₀ i+y^q*u₁ i)+((C (a^q)+C (y^q))*v.V).eval c+
     ((p.r₀+C (y^q)*p.r₁)*v.t).eval c*(u₀ i+a^q*u₁ i)=_
@@ -129,14 +107,14 @@ theorem deviation_formula47 (g:Model u₀ u₁ q) (a y:K) (i:I) :
   change _=(a^q+y^q)*((p.r₀.eval c*u₁ i+p.r₁.eval c*u₀ i)*v.t.eval c+v.V.eval c)
   linear_combination (p.r₀.eval c*u₀ i+p.r₁.eval c*a^q*y^q*u₁ i)*v.t.eval c*CharTwo.two_eq_zero (R:=K)
 
-theorem power_ne47 (hq:q=1∨q=2) {y a:K} (ne:y≠a) : y^q+a^q≠0 := by
+theorem power_ne47 (hq:q=1∨q=2) {y a:K} (ne:y≠a):y^q+a^q≠0:=by
   intro e
   have n:=(collision_char47 hq ne).ne_zero
   rw [←map_add,e,map_zero] at n
   exact n rfl
 
 theorem denom_eval47 (td:v.t.natDegree=0) {y:K} (sn:IsCoprime (p.r y) Ndom)
-    (i:I) : (u.denom y).eval (BinaryIRSProfile.domain i)≠0 := by
+    (i:I):(u.denom y).eval (BinaryIRSProfile.domain i)≠0:=by
   rw [denom,eval_mul]
   apply mul_ne_zero
   · intro e
@@ -150,7 +128,7 @@ theorem denom_eval47 (td:v.t.natDegree=0) {y:K} (sn:IsCoprime (p.r y) Ndom)
 
 theorem deviation_vanish47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
-    (i:I) (hk:1≤ g.k i) : u.deviation47 g i=0 := by
+    (i:I) (hk:1≤ g.k i):u.deviation47 g i=0:=by
   let a:=u.z+1
   have ne:a≠u.z:=by simp [a]
   have z:=u.rigid x hq (U:=U) (fun y hy=>(all y hy).mem) sz i hk
@@ -161,35 +139,16 @@ theorem deviation_vanish47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   rw [sw,z,mul_comm (u₀ i+a^q*u₁ i),CharTwo.add_self_eq_zero] at e
   exact (mul_eq_zero.mp e.symm).resolve_left (power_ne47 hq ne)
 
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
 end
 section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable (u:v.Equiv w) {U:Finset K}
-open B6407Prefix.Sphere47
-
-theorem msg_receiver47 (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I) (h:i∈Az y) :
-    (w.P y).eval (BinaryIRSProfile.domain i)=u₀ i+y^q*u₁ i := by
+theorem msg_receiver47 (x:Pin f w g P Az) {y:K} (hy:y∈u.V) (i:I) (h:i∈Az y):
+    (w.P y).eval (BinaryIRSProfile.domain i)=u₀ i+y^q*u₁ i:=by
   let d:=x.d y (u.good y hy).mem
-  rw [x.msg y (u.good y hy).mem,d.D.hagree i (by rwa [d.fitSet]), d.received]
+  rw [x.msg y (u.good y hy).mem,d.D.hagree i (by rwa [d.fitSet]),d.received]
 
 theorem bad_disjoint47 (x:Pin f w g P Az) (hq:q=1∨q=2)
-    {a y:K} (ha:a∈u.V) (hy:y∈u.V) (e:u.tag47 a=u.tag47 y) (ne:a≠y) :
-    Disjoint (u.bad47 x a) (u.bad47 x y) := by
+    {a y:K} (ha:a∈u.V) (hy:y∈u.V) (e:u.tag47 a=u.tag47 y) (ne:a≠y):
+    Disjoint (u.bad47 x a) (u.bad47 x y):=by
   rw [Finset.disjoint_left]
   intro i hi hj
   obtain ⟨ia,n⟩:=Finset.mem_filter.mp hi
@@ -201,16 +160,18 @@ theorem bad_disjoint47 (x:Pin f w g P Az) (hq:q=1∨q=2)
   have z:(a^q+y^q)*u.deviation47 g i=0:=by linear_combination E-eq
   exact n ((mul_eq_zero.mp z).resolve_left (power_ne47 hq ne))
 
+noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.deviation47 g i≠0
+
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
-    {A:K[X]} (move:u.shift47 a y=u.denom y*A) :
-    1478981≤(fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1).card+(u.bad47 x y).card := by
+    {A:K[X]} (move:u.shift47 a y=u.denom y*A):
+    1478901≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
   let d:=x.d y (u.good y hy).mem
-  have n:1478981≤(Az y).card:=by rw [←d.fitSet];have :=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
-  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 ∪u.bad47 x y:=by
+  have n:1478901≤(Az y).card:=by rw [←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
     intro i hi
     by_cases t:u.deviation47 g i=0
-    · refine Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,?_⟩)
+    · refine Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp,?_⟩,by simp [drop50,t]⟩)
       rw [eval_one,mul_one,(x.d a (u.good a ha).mem).received]
       apply mul_left_cancel₀ (u.denom_eval47 td sn i)
       have eq:=u.deviation_formula47 g a y i
@@ -221,45 +182,25 @@ theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hi,t⟩)
   exact n.trans ((Finset.card_le_card sub).trans (Finset.card_union_le _ _))
 
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
 end
 section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable (u:v.Equiv w) {U:Finset K}
-open B6407Prefix.Sphere47
-
 open Layer47
 private theorem count_mass {D:Type*} [DecidableEq D] (T:Finset K) (A:K→ Finset D) (G:Finset D)
     (pd:(T:Set K).PairwiseDisjoint A)
     (hb:∀y∈T,A y⊆G) (v m:ℕ) (hm:m≤ T.card)
-    (mn:∀y∈T,v≤(A y).card) : m*v≤ G.card:=by
+    (mn:∀y∈T,v≤(A y).card):m*v≤ G.card:=by
   have sub:T.biUnion A⊆G:=by
     intro i hi
     obtain ⟨b,hb',h⟩:=Finset.mem_biUnion.mp hi
     exact hb b hb' h
   calc
     m*v≤ T.card*v:=Nat.mul_le_mul_right _ hm
-    _ = ∑_b∈T,v := (Finset.sum_const_nat (fun _ _=>rfl)).symm
-    _ ≤ ∑b∈T,(A b).card := Finset.sum_le_sum mn
-    _ = (T.biUnion A).card := (Finset.card_biUnion pd).symm
-    _ ≤ G.card := Finset.card_le_card sub
+    _ = ∑_b∈T,v:=(Finset.sum_const_nat (fun _ _=>rfl)).symm
+    _ ≤ ∑b∈T,(A b).card:=Finset.sum_le_sum mn
+    _=(T.biUnion A).card:=(Finset.card_biUnion pd).symm
+    _≤ G.card:=Finset.card_le_card sub
 
-
-theorem bad_pair47 (x:Pin f w g P Az) (hq:q=1∨q=2) (all:∀y∈U,u.Admit B g y) (y:K) :
+theorem bad_pair47 (x:Pin f w g P Az) (hq:q=1∨q=2) (all:∀y∈U,u.Admit B g y) (y:K):
     ((group u.tag47 U (u.tag47 y)):Set K).PairwiseDisjoint (u.bad47 x):=by
   intro b hb c hc ne
   change b∈U.filter (fun z=>u.tag47 z=u.tag47 y) at hb
@@ -272,44 +213,31 @@ theorem bad_mass47 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
     {a y:K} (ha:a∈u.V) (m:ℕ)
     (hit:m≤(group u.tag47 U (u.tag47 y)).card)
-    (minimal:∀b∈group u.tag47 U (u.tag47 y),(u.bad47 x y).card≤(u.bad47 x b).card) :
-    m*(u.bad47 x y).card≤(x.d a (u.good a ha).mem).D.n0 := by
+    (minimal:∀b∈group u.tag47 U (u.tag47 y),(u.bad47 x y).card≤(u.bad47 x b).card):
+    m*(u.bad47 x y).card≤(u.drop50 g).card∧(u.drop50 g).card≤(x.d a (u.good a ha).mem).D.n0 ∧
+      (∀i∈u.drop50 g,(x.d a (u.good a ha).mem).D.k i=0):=by
   let T:=group u.tag47 U (u.tag47 y)
   have pd:=u.bad_pair47 x hq all y
   let G:=Finset.univ.filter fun i:I=>g.k i=0
-  have hb:∀y∈T,u.bad47 x y⊆G:=by
+  have hb:∀y∈T,u.bad47 x y⊆u.drop50 g:=by
     intro b hb i h
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp h).2⟩
+  have g0:u.drop50 g ⊆ G:=by
+    intro i h
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,Classical.byContradiction fun n=>
       (Finset.mem_filter.mp h).2 (u.deviation_vanish47 x hq ch all sz td i (Nat.one_le_iff_ne_zero.mpr n))⟩
   have e:(x.d a (u.good a ha).mem).D.n0=G.card:=by unfold n0;rw [(x.d a (u.good a ha).mem).orders]
-  have z:=count_mass T (u.bad47 x) G pd hb (u.bad47 x y).card m hit minimal
-  exact z.trans e.symm.le
+  refine ⟨count_mass T (u.bad47 x) (u.drop50 g) pd hb (u.bad47 x y).card m hit minimal,
+    (Finset.card_le_card g0).trans e.symm.le,?_⟩
+  intro i hi
+  rw [(x.d a (u.good a ha).mem).orders]
+  exact (Finset.mem_filter.mp (g0 hi)).2
 
-
-end Equiv
-
-end LinearJet.Pencil.Reduced
-end
-end Family47
 end
 section
-namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
-noncomputable section
-namespace LinearJet.Pencil.Reduced
-open Anchor47
-variable {B:K→ K[X]}
-
-
-namespace Equiv
-variable (u:v.Equiv w) {U:Finset K}
-open B6407Prefix.Sphere47
-
 theorem shift_injective47 (a:K) (ha:a∈u.V) (Q:K→ K[X])
     (all:∀y∈U,y∈u.V) (inj:Set.InjOn u.tag47 U)
-    (move:∀y∈U,u.shift47 a y=u.denom y*Q y) : Set.InjOn Q U := by
+    (move:∀y∈U,u.shift47 a y=u.denom y*Q y):Set.InjOn Q U:=by
   intro y hy b hb e
   apply inj hy hb
   by_contra n
@@ -318,11 +246,10 @@ theorem shift_injective47 (a:K) (ha:a∈u.V) (Q:K→ K[X])
     mul_right_comm (u.denom b) (Q b),mul_comm (u.denom b) (u.denom y),CharTwo.add_self_eq_zero] at E
   exact mul_ne_zero (u.dn ha) (u.detne (all y hy) (all b hb) n) E.symm
 
+end
 end Equiv
-
 end LinearJet.Pencil.Reduced
 end
 end Family47
-end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end

@@ -1,9 +1,8 @@
 import Mathlib
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
-
--- Source unit ReceiverGenericDenominator6411.lean
-section UnitOfReceiverGenericDenominator6411
+set_option autoImplicit false
+section
 open Polynomial
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 set_option autoImplicit false
@@ -98,10 +97,8 @@ theorem seed_pencil_primitive_cap6411 {L : Type*} [Field L] [IsAlgClosed L]
 #print axioms seed_pencil_primitive_cap6411
 #print axioms seed_pencil_generic_denominator6411
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfReceiverGenericDenominator6411
-
--- Source unit ReceiverPencil6411.lean
-section UnitOfReceiverPencil6411
+end
+section
 open Polynomial
 namespace ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
 
@@ -273,4 +270,4 @@ theorem coprime_den_cube (a b u d c N : K[X]) (μ : K) (hm : μ≠0) (an : a≠0
 #print axioms receiver_secant
 #print axioms reduced_den_square
 end ProximityPrize.SubmissionBinaryLower.ReceiverPencil6411
-end UnitOfReceiverPencil6411
+end

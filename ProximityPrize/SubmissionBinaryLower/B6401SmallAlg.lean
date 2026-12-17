@@ -109,11 +109,6 @@ theorem exists_mem_of_checkCover {α : Type*} (lo hi : α → ℕ × ℕ)
       · obtain ⟨c', hc', h1, h2⟩ := checkCoverGo_mem lo hi endN endD hendD cs (hi c).1 (hi c).2 hhiD hrest x hx_gt hhi
         exact ⟨c', by simp [hc'], h1, h2⟩
 
-
-
-
-
-
 /-! ### Part 2: `wdegBi` Multiplicativity, Exact `biMult`, and Resultant Cancellation -/
 
 section BiPolyAlgebra
@@ -123,7 +118,6 @@ variable {A : Type*} [CommRing A] [IsDomain A]
 /-- Weighted `(1, wY)` degree over any integral domain `A` (identical to `B6401KerD2.wdegBi` on fields). -/
 noncomputable def wdegBiDom (wY : ℕ) (f : BiPoly A) : ℕ :=
   f.support.sup fun j => (f.coeff j).natDegree + j * wY
-
 
 lemma wdegBiDom_le_iff (wY W : ℕ) (f : BiPoly A) :
     wdegBiDom wY f ≤ W ↔ ∀ j i, (f.coeff j).coeff i ≠ 0 → i + j * wY ≤ W := by
@@ -141,8 +135,6 @@ lemma wdegBiDom_C (wY : ℕ) (p : Polynomial A) : wdegBiDom wY (C p) = p.natDegr
   by_cases hp : p = 0
   · subst hp; simp [wdegBiDom]
   · unfold wdegBiDom; rw [Polynomial.support_C hp]; simp
-
-
 
 /-- Exact additivity `wdegBiDom wY (p * q) = wdegBiDom wY p + wdegBiDom wY q` over any domain `A`! -/
 theorem wdegBiDom_mul (wY : ℕ) {p q : BiPoly A} (hp : p ≠ 0) (hq : q ≠ 0) :
@@ -399,8 +391,6 @@ theorem biMult_mul (x0 y0 : A) {f g : BiPoly A} (hf : f ≠ 0) (hg : g ≠ 0) :
     exact hnz_fg (biMultGE_biMult x0 y0 (f * g) ((mf - j1) + (mg - j2)) (j1 + j2) (by omega))
   · exact le_biMult_of_biMultGE x0 y0 (mul_ne_zero hf hg)
       (biMultGE_mul x0 y0 f g _ _ (biMultGE_biMult x0 y0 f) (biMultGE_biMult x0 y0 g))
-
-
 
 /-- In characteristic 2, any polynomial `g ∈ A[X^2, Y^2]` has EVEN `biMult x0 y0 g`! -/
 lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0 : A) (g : BiPoly A)
@@ -675,7 +665,6 @@ private lemma coeff_comp_C_add_X_top {F : Type*} [Field F] (y0 : F) (p : BiPoly 
         nlinarith only [this])
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt (p := (C (C y0) + X : BiPoly F) ^ m) (by omega), mul_zero]
   · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
-
 
 /-- **Table 3 General Local Resultant Divisibility (`kerD2_resY_f0_g_ord`):**
 For `Fpoly ∈ K_{W_F}(2)` with `twOrdGE (localShift F) k`, ANY `g ∈ F[X, Y^2]` (`g = expand 2 gHalf`)
@@ -1834,7 +1823,6 @@ lemma natDegree_le_or_even_of_deriv_eq_dXBi (f g : BiPoly F) (h : f.derivative =
     have hle1 : f.natDegree - 1 ≤ (f.derivative).natDegree := Polynomial.le_natDegree_of_ne_zero hcoeff
     have hle2 : (f.derivative).natDegree ≤ g.natDegree := by rw [h]; exact natDegree_contact_dXBi_le g
     omega
-
 
 /-- **Char-2 `ker(D)` PDE & Parity Facts (`deg_R = 2`):** -/
 theorem kerD2_pde_facts {Fpoly : ContactPoly F} (hker : contactDeriv Fpoly = 0) (hdeg : Fpoly.natDegree ≤ 2) :

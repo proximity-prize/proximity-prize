@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalData6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
-
--- Source unit NativeAlphaTerminalDegrees6407.lean
-section UnitOfNativeAlphaTerminalDegrees6407
+set_option autoImplicit false
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
@@ -31,7 +30,7 @@ theorem TerminalData.det_ne (d : TerminalData A B r) :
 theorem TerminalData.S_ne (d : TerminalData A B r) : d.S≠0 := mul_ne_zero d.det_ne d.direction_ne
 
 theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100) :
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let fo := spatialDegree (rationalOdd A.layer.next)
     let d₂ := spatialDegree B.next
@@ -58,7 +57,7 @@ theorem TerminalData.direction_degrees (d : TerminalData A B r) (bn : D.gj 1≠0
 /-- Exact signed infinity degrees of the actual terminal determinant,
 denominator factor and shifted resultant. -/
 theorem TerminalData.signed_degree_rows (d : TerminalData A B r) (bn : D.gj 1≠0) (qn : q≠0)
-    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<471100) :
+    (q2 : q^2=(D.gj 2*D.gj 1).derivative) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270) :
     let k := spatialDegree (nativeDeterminantValue p q r)
     let e := spatialDegree (planeMap q*nativeShiftedQuotient s q r)
     let φ := spatialDegree (rationalOdd (nativeBetaCoefficient D))
@@ -153,12 +152,9 @@ theorem TerminalData.resultant_degree_cap (d : TerminalData A B r)
   push_cast at yd eq
   omega
 
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-end UnitOfNativeAlphaTerminalDegrees6407
-
--- Source unit NativeAlphaSecondQuarticOrder6407.lean
-section UnitOfNativeAlphaSecondQuarticOrder6407
+end
+section
 set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -166,6 +162,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial
 
 set_option autoImplicit false
+section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5700
 
@@ -285,7 +282,6 @@ theorem alpha_second_companion_pole_local (x : F) {R T W d num source lam Φ : E
     · rw [min_eq_right h] at termOrd
       exact (by omega : 4*(-ord x Φ) ≤ -ord x source-4*ord x T).trans (le_max_right _ _)
 
-
 theorem alpha_polar_order_rows (x : F) {a p q v M gamma R : E}
     (an : a≠0) (qn : q≠0) (Mn : M≠0) (γn : gamma≠0) (Rn : R≠0)
     (γ0 : ord x gamma=0) (line : q*v+p=M*a*(gamma*R)^2)
@@ -320,18 +316,8 @@ theorem alpha_polar_order_rows (x : F) {a p q v M gamma R : E}
     rw [vo,me] at eq
     omega
 
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaSecondQuarticOrder6407
-
--- Source unit NativeAlphaTerminalSLowerLocal6407.lean
-section UnitOfNativeAlphaTerminalSLowerLocal6407
-set_option Elab.async false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
-open Polynomial
-
-set_option autoImplicit false
+end
+section
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 4700
 
@@ -401,7 +387,6 @@ theorem terminal_S_order_one_budget (a h m k u z : ℤ)
     · have h := except low
       omega
     · omega
-
 
 private theorem terminal_slope_order_lower (x : F) {a b c v H : E}
     (an : a≠0) (bn : b≠0) (hn : H≠0) (form : H=a*v^4+b*v^2+c)
@@ -516,5 +501,6 @@ theorem terminal_S_at_order_one (x : F) {a b c v p q r M k U H : E}
   exact terminal_S_order_one_budget α h m (ord x k) (ord x U) z m0
     (by unfold h; omega) z1 (by omega) (by omega) (Or.inl ⟨by omega,uC⟩)
 
+end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end UnitOfNativeAlphaTerminalSLowerLocal6407
+end

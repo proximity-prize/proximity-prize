@@ -17,9 +17,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 
-variable {D : KerD45Data}
-
-
+variable {D:KerD45Data}
 
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -32,16 +30,16 @@ open Family47 Projective47 Pole48
 namespace Motion48
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.S47
 theorem unramified (R:KerD45Data) {N T:K[X]} (x:L₀)
     (an:zmap x (R.gj 2)≠0) (rn:zmap x R.ResY≠0)
-    (nt:zmap x N≠0 ∨ zmap x T≠0) (ct:liftC R N T=0) :
-    zmap x (liftH R N T)≠0 := by
+    (nt:zmap x N≠0∨zmap x T≠0) (ct:liftC R N T=0):
+    zmap x (liftH R N T)≠0:=by
   intro zero
   by_cases tx:zmap x T=0
-  · have ne :=nt.resolve_right (not_not.mpr tx)
+  · have ne:=nt.resolve_right (not_not.mpr tx)
     apply mul_ne_zero an (pow_ne_zero 4 ne)
     simpa [liftH,tx] using zero
   have t0:T≠0:=fun e=>tx (by rw [e,map_zero])
@@ -67,6 +65,5 @@ theorem unramified (R:KerD45Data) {N T:K[X]} (x:L₀)
   exact mul_ne_zero (pow_ne_zero 20 tx) rn e
 end
 end Motion48
-
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

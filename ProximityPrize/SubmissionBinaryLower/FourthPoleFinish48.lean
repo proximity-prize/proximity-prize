@@ -80,6 +80,5 @@ theorem vanish (s d b W:ℕ) (bonus:K→ℕ) (G:ContactPoly (Polynomial K))
   exact False.elim (ln (B6407MixedRegular.zero_of_root_orders x L n div (by omega)))
 end FixedData
 
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
