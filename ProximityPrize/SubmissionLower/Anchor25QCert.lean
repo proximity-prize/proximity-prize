@@ -1,3 +1,23 @@
+import ProximityPrize.SubmissionLower.Anchor25QCertU0a
+import ProximityPrize.SubmissionLower.Anchor25QCertU0b
+import ProximityPrize.SubmissionLower.Anchor25QCertU0c
+import ProximityPrize.SubmissionLower.Anchor25QCertU1
+import ProximityPrize.SubmissionLower.Anchor25QCertU10
+import ProximityPrize.SubmissionLower.Anchor25QCertU11
+import ProximityPrize.SubmissionLower.Anchor25QCertU12
+import ProximityPrize.SubmissionLower.Anchor25QCertU13
+import ProximityPrize.SubmissionLower.Anchor25QCertU14
+import ProximityPrize.SubmissionLower.Anchor25QCertU2
+import ProximityPrize.SubmissionLower.Anchor25QCertU3
+import ProximityPrize.SubmissionLower.Anchor25QCertU4
+import ProximityPrize.SubmissionLower.Anchor25QCertU5
+import ProximityPrize.SubmissionLower.Anchor25QCertU6
+import ProximityPrize.SubmissionLower.Anchor25QCertU7
+import ProximityPrize.SubmissionLower.Anchor25QCertU8
+import ProximityPrize.SubmissionLower.Anchor25QCertU9
+import ProximityPrize.SubmissionLower.Anchor25QCertL10
+import ProximityPrize.SubmissionLower.Anchor25QCertL11
+import ProximityPrize.SubmissionLower.Anchor25QCertLate
 import ProximityPrize.SubmissionLower.Anchor25QCertH14
 import ProximityPrize.SubmissionLower.Anchor25QCertH13
 import ProximityPrize.SubmissionLower.Anchor25QCertH12
@@ -44,7 +64,7 @@ open scoped BigOperators
 
 /-! ### 1. Group Dispatch for LO (`441` profiles) and HI (`550` profiles) -/
 
-theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
+theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
     (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9) (hd1 : r - h ≤ d) (hd2 : d ≤ 28) :
     ∃ ivs : List AQInterval, checkProfileCanon false d r h ivs = true := by
   match h, r with
@@ -69,14 +89,17 @@ theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
   | 3, 7 => exact groupLo_7_3_ok d hd1 hd2
   | 3, 8 => exact groupLo_8_3_ok d hd1 hd2
   | 3, 9 => exact groupLo_9_3_ok d hd1 hd2
+  | 4, 8 => exact groupLo_8_4_ok d hd1 hd2
+  | 4, 9 => exact groupLo_9_4_ok d hd1 hd2
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 10 => omega
   | 0, _ => omega
-  | _ + 4, _ => omega
+  | _ + 5, _ => omega
   | 1, 0 | 1, 1 | 1, _ + 10 => omega
   | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 10 => omega
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 10 => omega
 
 theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
-    (hr1 : 2 * h ≤ r) (hr9 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 31) :
+    (hr1 : 2 * h ≤ r) (hr9 : r ≤ 11) (hd1 : r - h ≤ d) (hd2 : d ≤ 34) :
     ∃ ivs : List AQInterval, checkProfileCanon true d r h ivs = true := by
   match h, r with
   | 1, 2 =>
@@ -93,6 +116,7 @@ theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
   | 1, 8 => exact groupHi_8_1_ok d hd1 hd2
   | 1, 9 => exact groupHi_9_1_ok d hd1 hd2
   | 1, 10 => exact groupHi_10_1_ok d hd1 hd2
+  | 1, 11 => exact groupHi_11_1_ok d hd1 hd2
   | 2, 4 => exact groupHi_4_2_ok d hd1 hd2
   | 2, 5 => exact groupHi_5_2_ok d hd1 hd2
   | 2, 6 => exact groupHi_6_2_ok d hd1 hd2
@@ -100,20 +124,67 @@ theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
   | 2, 8 => exact groupHi_8_2_ok d hd1 hd2
   | 2, 9 => exact groupHi_9_2_ok d hd1 hd2
   | 2, 10 => exact groupHi_10_2_ok d hd1 hd2
+  | 2, 11 => exact groupHi_11_2_ok d hd1 hd2
   | 3, 6 => exact groupHi_6_3_ok d hd1 hd2
   | 3, 7 => exact groupHi_7_3_ok d hd1 hd2
   | 3, 8 => exact groupHi_8_3_ok d hd1 hd2
   | 3, 9 => exact groupHi_9_3_ok d hd1 hd2
   | 3, 10 => exact groupHi_10_3_ok d hd1 hd2
+  | 3, 11 => exact groupHi_11_3_ok d hd1 hd2
   | 4, 8 => exact groupHi_8_4_ok d hd1 hd2
   | 4, 9 => exact groupHi_9_4_ok d hd1 hd2
   | 4, 10 => exact groupHi_10_4_ok d hd1 hd2
+  | 4, 11 => exact groupHi_11_4_ok d hd1 hd2
   | 0, _ => omega
   | _ + 5, _ => omega
-  | 1, 0 | 1, 1 | 1, _ + 11 => omega
-  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 11 => omega
-  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 11 => omega
-  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 11 => omega
+  | 1, 0 | 1, 1 | 1, _ + 12 => omega
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 12 => omega
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 12 => omega
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 12 => omega
+
+theorem lookupProfileUp_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
+    (hr1 : 2 * h ≤ r) (hr9 : r ≤ 11) (hd1 : r - h ≤ d) (hd2 : d ≤ 34) :
+    ∃ ivs : List AQInterval, checkProfileFor 3301 true d r h ivs = true := by
+  match h, r with
+  | 1, 2 =>
+    by_cases h4 : d ≤ 4
+    · exact groupUp_2_1_a_ok d hd1 h4
+    · by_cases h7 : d ≤ 7
+      · exact groupUp_2_1_b_ok d (by omega) h7
+      · exact groupUp_2_1_c_ok d (by omega) hd2
+  | 1, 3 => exact groupUp_3_1_ok d hd1 hd2
+  | 1, 4 => exact groupUp_4_1_ok d hd1 hd2
+  | 1, 5 => exact groupUp_5_1_ok d hd1 hd2
+  | 1, 6 => exact groupUp_6_1_ok d hd1 hd2
+  | 1, 7 => exact groupUp_7_1_ok d hd1 hd2
+  | 1, 8 => exact groupUp_8_1_ok d hd1 hd2
+  | 1, 9 => exact groupUp_9_1_ok d hd1 hd2
+  | 1, 10 => exact groupUp_10_1_ok d hd1 hd2
+  | 1, 11 => exact groupUp_11_1_ok d hd1 hd2
+  | 2, 4 => exact groupUp_4_2_ok d hd1 hd2
+  | 2, 5 => exact groupUp_5_2_ok d hd1 hd2
+  | 2, 6 => exact groupUp_6_2_ok d hd1 hd2
+  | 2, 7 => exact groupUp_7_2_ok d hd1 hd2
+  | 2, 8 => exact groupUp_8_2_ok d hd1 hd2
+  | 2, 9 => exact groupUp_9_2_ok d hd1 hd2
+  | 2, 10 => exact groupUp_10_2_ok d hd1 hd2
+  | 2, 11 => exact groupUp_11_2_ok d hd1 hd2
+  | 3, 6 => exact groupUp_6_3_ok d hd1 hd2
+  | 3, 7 => exact groupUp_7_3_ok d hd1 hd2
+  | 3, 8 => exact groupUp_8_3_ok d hd1 hd2
+  | 3, 9 => exact groupUp_9_3_ok d hd1 hd2
+  | 3, 10 => exact groupUp_10_3_ok d hd1 hd2
+  | 3, 11 => exact groupUp_11_3_ok d hd1 hd2
+  | 4, 8 => exact groupUp_8_4_ok d hd1 hd2
+  | 4, 9 => exact groupUp_9_4_ok d hd1 hd2
+  | 4, 10 => exact groupUp_10_4_ok d hd1 hd2
+  | 4, 11 => exact groupUp_11_4_ok d hd1 hd2
+  | 0, _ => omega
+  | _ + 5, _ => omega
+  | 1, 0 | 1, 1 | 1, _ + 12 => omega
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 12 => omega
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 12 => omega
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 12 => omega
 
 /-! ### 2. Pure-`ℤ` Interpolation Helpers (`evalMaxPair`, `evalBonus1`, `evalBonus2`, Convexity) -/
 
@@ -322,14 +393,14 @@ private lemma find_interval_in_list {mLo mHi hMax : ℕ} {allowBonus : Bool} {D_
 /-! ### 3. Main Certified Multi-Bank Surplus Theorem (`cert_covers_lo` and `cert_covers_hi`) -/
 
 /-- Certified multi-bank quotient witness for `(isHi, d, r, h, a, lam)`. -/
-def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
-  let mLo := if isHi then mLoHi else mLoLo
-  let mHi := if isHi then mHiHi else mHiLo
+def CertWitness (m : ℕ) (isHi : Bool) (d r h a lam : ℕ) : Prop :=
+  let mLo := if isHi then hiStart m d r h else mLoLo
+  let mHi := if isHi then hiEnd m d r h else mHiLo
   let hMax := if isHi then hMaxHi else hMaxLo
-  let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
+  let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi m d r h else tierBankLo d r h
   ∃ (bk : BankSpec) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
     bk.D ≤ D_t ∧ bk.w ≤ w_t ∧ bk.u ≤ u_t ∧ bk.A ≤ A_t ∧
-    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧
+    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧ bk.D ≤ bk.A ∧
     (bonusMode = 0 ∨ (isHi = true ∧ r = 2 ∧ h = 1 ∧
       ((bonusMode = 1 ∧ d ≤ 4) ∨ (bonusMode = 2 ∧ (d = 4 ∨ d = 5))))) ∧
     0 ≤ mcNum ∧ 0 ≤ p2Num ∧ 0 ≤ p3Num ∧
@@ -381,23 +452,23 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
                cofactorLossDirect L_bk mLo D2 w2 u2 d r W lam) -
            (mHi : ℤ) * fee) - mcostNum)
 
-private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : ℕ}
+private theorem cert_covers_of_checkProfileCanon {m : ℕ} {isHi : Bool} {d r h a lam : ℕ}
     {ivs : List AQInterval}
-    (hprof : checkProfileCanon isHi d r h ivs = true)
+    (hprof : checkProfileFor m isHi d r h ivs = true)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
-    (hlam1 : lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo) ≤ lam)
+    (hlam1 : lamStartExact d r (if isHi then hiStart m d r h else mLoLo) (if isHi then hiEnd m d r h else mHiLo) ≤ lam)
     (hlam2 : lam ≤ (if isHi then hMaxHi else hMaxLo)) :
-    CertWitness isHi d r h a lam := by
-  unfold checkProfileCanon at hprof
+    CertWitness m isHi d r h a lam := by
+  unfold checkProfileFor at hprof
   unfold CertWitness
   dsimp only at hprof ⊢
-  set mLo := if isHi then mLoHi else mLoLo
-  set mHi := if isHi then mHiHi else mHiLo
+  set mLo := if isHi then hiStart m d r h else mLoLo
+  set mHi := if isHi then hiEnd m d r h else mHiLo
   set hMax := if isHi then hMaxHi else hMaxLo
-  set D_t := (if isHi then tierBankHi d r h else tierBankLo d r h).1
-  set w_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.1
-  set u_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.1
-  set A_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.2
+  set D_t := (if isHi then tierBankHi m d r h else tierBankLo d r h).1
+  set w_t := (if isHi then tierBankHi m d r h else tierBankLo d r h).2.1
+  set u_t := (if isHi then tierBankHi m d r h else tierBankLo d r h).2.2.1
+  set A_t := (if isHi then tierBankHi m d r h else tierBankLo d r h).2.2.2
   obtain ⟨iv, hiv_lo, hiv_hi, hiv_ok⟩ := find_interval_in_list hprof hlam1 hlam2
   unfold checkIntervalCore at hiv_ok
   dsimp only at hiv_ok
@@ -411,6 +482,10 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     · rfl
     · have := Nat.ble_eq.mp hb; omega
   set bk := getBank iv.bankIdx
+  have hda : bk.D ≤ bk.A := by
+    dsimp only [bk]
+    unfold getBank
+    split <;> decide
   set L_bk := bk.D + bk.w
   set D2 := bk.D - d
   set w2 := bk.w - r
@@ -634,7 +709,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
       hF_convex aMax7014 iv.b1 mp2.1 mp2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm0, mp2] using hd2Lo) (by simpa [F, t2, hbm0, mp2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 0, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2,
       α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, Or.inl rfl,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hda, Or.inl rfl,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),
       add_nonneg (mul_nonneg hα (Nat.cast_nonneg _)) (mul_nonneg hβ (Nat.cast_nonneg _)),
@@ -681,7 +756,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2 0 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm1, b2] using hd2Lo) (by simpa [F, t2, hbm1, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 1, α * b1.1 + β * b2.1, α * b1.2 + β * b2.2, 0,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hda,
       Or.inr ⟨hisHi, hr2, hh1, Or.inl ⟨rfl, hd4⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1), le_rfl,
@@ -732,7 +807,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 hpc2_nn h2s.2.1 h2s.2.2.1 (by simpa [F, t2, hbm2, b2] using hd2Lo) (by simpa [F, t2, hbm2, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 2, α * b1.1 + β * b2.1, α * b1.2.1 + β * b2.2.1, α * b1.2.2 + β * b2.2.2,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hda,
       Or.inr ⟨hisHi, hr2, hh1, Or.inr ⟨rfl, hd45⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),
@@ -788,22 +863,107 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
           max ((α * b1.2.1 + β * b2.2.1) * cA) ((α * b1.2.2 + β * b2.2.2) * cF))
       linarith
 
-theorem cert_covers_lo {d r h a lam : ℕ}
-    (hh1 : 1 ≤ h) (hh3 : h ≤ 3) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9)
+theorem cert_covers_lo (m : ℕ) {d r h a lam : ℕ}
+    (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9)
     (hd1 : r - h ≤ d) (hd2 : d ≤ 28)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
     (hlam1 : lamStartExact d r mLoLo mHiLo ≤ lam) (hlam2 : lam ≤ hMaxLo) :
-    CertWitness false d r h a lam := by
-  obtain ⟨ivs, hprof⟩ := lookupProfileLo_ok hh1 hh3 hr1 hr9 hd1 hd2
-  exact cert_covers_of_checkProfileCanon hprof ha1 ha2 hlam1 hlam2
+    CertWitness m false d r h a lam := by
+  obtain ⟨ivs, hprof⟩ := lookupProfileLo_ok hh1 hh4 hr1 hr9 hd1 hd2
+  exact cert_covers_of_checkProfileCanon (m := m) (isHi := false) (d := d) (r := r) (h := h) (ivs := ivs) hprof ha1 ha2 hlam1 hlam2
 
-theorem cert_covers_hi {d r h a lam : ℕ}
-    (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 10)
-    (hd1 : r - h ≤ d) (hd2 : d ≤ 31)
+theorem cert_covers_hi (m : ℕ) {d r h a lam : ℕ}
+    (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 11)
+    (hd1 : r - h ≤ d) (hd2 : d ≤ 34)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
-    (hlam1 : lamStartExact d r mLoHi mHiHi ≤ lam) (hlam2 : lam ≤ hMaxHi) :
-    CertWitness true d r h a lam := by
-  obtain ⟨ivs, hprof⟩ := lookupProfileHi_ok hh1 hh4 hr1 hr9 hd1 hd2
+    (hlam1 : lamStartExact d r (hiStart m d r h) (hiEnd m d r h) ≤ lam) (hlam2 : lam ≤ hMaxHi) :
+    CertWitness m true d r h a lam := by
+  have hex : ∃ ivs, checkProfileFor m true d r h ivs = true := by
+    by_cases b6_3570 : r = 2 ∧ h = 1 ∧ d = 6 ∧ 3570 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3570d6_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b6_3570
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3570) := by omega
+      have z3451 : (3451 ≤ m) ↔ ((3451 : ℕ) ≤ 3570) := by omega
+      have z3511 : (3511 ≤ m) ↔ ((3511 : ℕ) ≤ 3570) := by omega
+      have z3550 : (3550 ≤ m) ↔ ((3550 : ℕ) ≤ 3570) := by omega
+      have z3570 : (3570 ≤ m) ↔ ((3570 : ℕ) ≤ 3570) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3451, z3511, z3550, z3570] at hprof ⊢
+      exact hprof
+    by_cases b5_3570 : r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3570d5_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b5_3570
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3570) := by omega
+      have z3570 : (3570 ≤ m) ↔ ((3570 : ℕ) ≤ 3570) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3570] at hprof ⊢
+      exact hprof
+    by_cases b6_3550 : r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3550d6_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b6_3550
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3550) := by omega
+      have z3451 : (3451 ≤ m) ↔ ((3451 : ℕ) ≤ 3550) := by omega
+      have z3511 : (3511 ≤ m) ↔ ((3511 : ℕ) ≤ 3550) := by omega
+      have z3550 : (3550 ≤ m) ↔ ((3550 : ℕ) ≤ 3550) := by omega
+      have z3570 : (3570 ≤ m) ↔ ((3570 : ℕ) ≤ 3550) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3451, z3511, z3550, z3570] at hprof ⊢
+      exact hprof
+    by_cases b2_3531 : r = 2 ∧ h = 1 ∧ d = 2 ∧ 3531 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3531d2_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b2_3531
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3531) := by omega
+      have z3531 : (3531 ≤ m) ↔ ((3531 : ℕ) ≤ 3531) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3531] at hprof ⊢
+      exact hprof
+    by_cases b6_3511 : r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3511d6_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b6_3511
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3511) := by omega
+      have z3451 : (3451 ≤ m) ↔ ((3451 : ℕ) ≤ 3511) := by omega
+      have z3511 : (3511 ≤ m) ↔ ((3511 : ℕ) ≤ 3511) := by omega
+      have z3550 : (3550 ≤ m) ↔ ((3550 : ℕ) ≤ 3511) := by omega
+      have z3570 : (3570 ≤ m) ↔ ((3570 : ℕ) ≤ 3511) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3451, z3511, z3550, z3570] at hprof ⊢
+      exact hprof
+    by_cases b6_3451 : r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m
+    · obtain ⟨ivs,hprof⟩ := group3451d6_ok
+      refine ⟨ivs,?_⟩
+      obtain ⟨rfl,rfl,rfl,_⟩ := b6_3451
+      have z3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3451) := by omega
+      have z3451 : (3451 ≤ m) ↔ ((3451 : ℕ) ≤ 3451) := by omega
+      have z3511 : (3511 ≤ m) ↔ ((3511 : ℕ) ≤ 3451) := by omega
+      have z3550 : (3550 ≤ m) ↔ ((3550 : ℕ) ≤ 3451) := by omega
+      have z3570 : (3570 ≤ m) ↔ ((3570 : ℕ) ≤ 3451) := by omega
+      simp [checkProfileFor, hiStart, hiEnd, tierBankHi, z3301, z3451, z3511, z3550, z3570] at hprof ⊢
+      exact hprof
+    by_cases hlate : 3301 ≤ m
+    · obtain ⟨ivs,hprof⟩ := lookupProfileUp_ok hh1 hh4 hr1 hr9 hd1 hd2
+      refine ⟨ivs,?_⟩
+      have e6_3570 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3570 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3570 : ℕ) ≤ 3301) := by omega
+      have e5_3570 : (r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 5 ∧ (3570 : ℕ) ≤ 3301) := by omega
+      have e6_3550 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3550 : ℕ) ≤ 3301) := by omega
+      have e2_3531 : (r = 2 ∧ h = 1 ∧ d = 2 ∧ 3531 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 2 ∧ (3531 : ℕ) ≤ 3301) := by omega
+      have e6_3511 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3511 : ℕ) ≤ 3301) := by omega
+      have e6_3451 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3451 : ℕ) ≤ 3301) := by omega
+      have e0_3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 3301) := by omega
+      simp only [checkProfileFor, hiStart, hiEnd, tierBankHi, e6_3570, e5_3570, e6_3550, e2_3531, e6_3511, e6_3451, e0_3301] at hprof ⊢
+      exact hprof
+    · obtain ⟨ivs,hprof⟩ := lookupProfileHi_ok hh1 hh4 hr1 hr9 hd1 hd2
+      refine ⟨ivs,?_⟩
+      unfold checkProfileCanon at hprof
+      have e6_3570 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3570 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3570 : ℕ) ≤ 0) := by omega
+      have e5_3570 : (r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 5 ∧ (3570 : ℕ) ≤ 0) := by omega
+      have e6_3550 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3550 : ℕ) ≤ 0) := by omega
+      have e2_3531 : (r = 2 ∧ h = 1 ∧ d = 2 ∧ 3531 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 2 ∧ (3531 : ℕ) ≤ 0) := by omega
+      have e6_3511 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3511 : ℕ) ≤ 0) := by omega
+      have e6_3451 : (r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m) ↔ (r = 2 ∧ h = 1 ∧ d = 6 ∧ (3451 : ℕ) ≤ 0) := by omega
+      have e0_3301 : (3301 ≤ m) ↔ ((3301 : ℕ) ≤ 0) := by omega
+      simp only [checkProfileFor, hiStart, hiEnd, tierBankHi, e6_3570, e5_3570, e6_3550, e2_3531, e6_3511, e6_3451, e0_3301] at hprof ⊢
+      exact hprof
+  obtain ⟨ivs, hprof⟩ := hex
   exact cert_covers_of_checkProfileCanon hprof ha1 ha2 hlam1 hlam2
 
 end Koala7000.Anchor25QCert

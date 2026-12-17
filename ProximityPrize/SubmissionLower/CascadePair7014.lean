@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Four-Cap Mode-1 Two-Donor Decoupled Cascade (`CascadePair7014.lean`)
 
-Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.17` bits
-(`T = 179273`, `H = 34669`, `1251 ≤ M.overhead ≤ 3476`), using:
+Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.20` bits
+(`T = 179225`, `H = 34765`, `1101 ≤ M.overhead ≤ 3578`), using:
 
 1. Four-cap intersection combinatorics (`Koala7014.Bezout4Cap`: `Cap4`, `Class4`, `Chamber4`,
    `env4`, `M4`, `I4`, `mixedDeg4`, `curveDeg4`, `deg4Cap`, `HasCap4`) and 5-coordinate axis
@@ -70,7 +70,7 @@ open Koala7000.FloorBeforeFrob (Poly3 Poly5 Z0Class4 K0Class4 chamber4_Z0 chambe
   aeval_jetPoint_specFrob_swapZVConj IsResidualSurf IsTypeI select_typeI_typeII
   not_dimLE4_zero_of_domZ isolatedCurve22J_of_minimalPrime exists_combined_H0_cut
   surface_proper_cut FiveSliceData exists_five_slice_data CurveFull CurveGood
-  hasCap4_specFrob surface_cycle_mult_gen surface_25V_exc_gen surface_26F_good_gen
+  hasCap4_specFrob curveFull_iff_forall_hasseDeriv_mem surface_cycle_mult_gen surface_25V_exc_gen surface_26F_good_gen
   curve_nonfull_count)
 open scoped Polynomial BigOperators Pointwise
 
@@ -187,10 +187,21 @@ def pairL0 (p q C0 : Cap4) : Cap4 :=
        ((p.2.2.1 + q.2.2.1 + C0.2.2.1 : ℤ) - 1)
        ((p.2.2.2 + q.2.2.2 + C0.2.2.2 : ℤ) - 3)
 
-/-- Envelope class `D = max(r_0 * a_1, A_1)` in ordinary 4-cap coordinates. -/
+/-- At order zero every curve already belongs to the first cut. Only the second
+donor is needed to control curves where a Hasse derivative does not vanish. -/
 def pairDcl (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 : ℕ) : Class4 :=
   let r0 := g0 + 1
-  (maxCap4 (scaleCap4 r0 C0) C1, max (r0 * (B0 + (B0 - 1) * p7000)) (B1 * (p7000 + 1)))
+  if g0 = 0 then (C1, B1 * (p7000 + 1)) else
+    (maxCap4 (scaleCap4 r0 C0) C1, max (r0 * (B0 + (B0 - 1) * p7000)) (B1 * (p7000 + 1)))
+
+private theorem chamber_pairDcl {C0 C1 : Cap4} {B0 g0 B1 : ℕ}
+    (hC0 : Chamber4 C0) (hC1 : Chamber4 C1) :
+    Chamber4 (pairDcl C0 B0 g0 C1 B1).1 := by
+  unfold pairDcl
+  dsimp only
+  split
+  · exact hC1
+  · exact chamber4_max (chamber4_scale hC0 (g0 + 1)) hC1
 
 /-- Clipped residual 4-cap envelope `N = env4(K * L_0 - 10000 * D_jet)`. -/
 def pairN (k : ℕ) (p q C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 : ℕ) : Cap4 :=
@@ -212,7 +223,7 @@ def pairGuardsBool (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 
   let L0 := pairL0 xbar.1 ybar.1 C0
   let R0 : Class4 := (C0, B0)
   let R1 : Class4 := (C1, B1)
-  decide (1 ≤ g0) &&
+  decide (1 ≤ max g0 1) &&
   decide (1 ≤ g1) &&
   decide (1 ≤ B0) &&
   decide (B0 < p7000) &&
@@ -240,17 +251,93 @@ def pairRatesNat (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : 
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
-  let b0n := max g0 (2 * B0 - 2)
+  let b0n := if g0 = 0 then 1 else max g0 (2 * B0 - 2)
   let b1n := max g1 (2 * B1 - 2)
-  let den := r0 * r1 * g0 * g1 * 10000
+  let den := r0 * r1 * (max g0 1) * g1 * 10000
   fun i =>
     let z := eAxis i
     let off := (I4 z ybar J0Class4 J0Class4 + I4 z ybar J0Class4 Y0Class4 +
       (p7000 : ℤ) * I4 z ybar J0Class4 UClass4 + (Cstat k : ℤ) * I4 z ybar UClass4 (xbar.1, 0) +
       I4 z ybar A0 J0Class4 + I4 z ybar A0 UClass4).toNat
-    let num := (I4 z ybar A0 Dcl).toNat * (r1 * g0 * g1 * 10000) +
-      (I4 z ybar A1hat (N, 0)).toNat * (r0 * g0 * g1) +
-      ((b0n * g1 * (I4 z ybar R0 (L0, 0)).toNat + b1n * g0 * (I4 z ybar R1 (L0, 0)).toNat) * K) * (r0 * r1)
+    let num := (I4 z ybar A0 Dcl).toNat * (r1 * (max g0 1) * g1 * 10000) +
+      (I4 z ybar A1hat (N, 0)).toNat * (r0 * (max g0 1) * g1) +
+      ((b0n * g1 * (I4 z ybar R0 (L0, 0)).toNat + b1n * (max g0 1) * (I4 z ybar R1 (L0, 0)).toNat) * K) * (r0 * r1)
+    off + (num + den - 1) / den
+
+/-- Bounds for a second donor with independent ordinary and Frobenius degrees. -/
+def pairDclI (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 Az : ℕ) : Class4 :=
+  let r0 := g0 + 1
+  if g0 = 0 then (C1, Az + B1 * p7000) else
+    (maxCap4 (scaleCap4 r0 C0) C1, max (r0 * (B0 + (B0 - 1) * p7000)) (Az + B1 * p7000))
+
+private theorem chamber_pairDclI {C0 C1 : Cap4} {B0 g0 B1 Az : ℕ}
+    (hC0 : Chamber4 C0) (hC1 : Chamber4 C1) :
+    Chamber4 (pairDclI C0 B0 g0 C1 B1 Az).1 := by
+  unfold pairDclI
+  dsimp only
+  split
+  · exact hC1
+  · exact chamber4_max (chamber4_scale hC0 (g0 + 1)) hC1
+
+
+def pairNI (k : ℕ) (p q C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 Az : ℕ) : Cap4 :=
+  let L0 := pairL0 p q C0
+  let K := Kcost1 T7014 k L0
+  let Djet := (pairDclI C0 B0 g0 C1 B1 Az).1
+  env4 ((K : ℤ) * L0.1 - 10000 * Djet.1)
+       ((K : ℤ) * L0.2.1 - 10000 * Djet.2.1)
+       ((K : ℤ) * L0.2.2.1 - 10000 * Djet.2.2.1)
+       ((K : ℤ) * L0.2.2.2 - 10000 * Djet.2.2.2)
+
+
+def pairA1hatI (C1 : Cap4) (B1 g1 Az : ℕ) : Class4 :=
+  let r1 := g1 + 1
+  (C1, Az + (B1 / r1) * r1 * p7000)
+
+
+def pairGuardsIBool (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 Az : ℕ) : Bool :=
+  let L0 := pairL0 xbar.1 ybar.1 C0
+  let R0 : Class4 := (C0, B0)
+  let R1 : Class4 := (C1, Az)
+  decide (1 ≤ max g0 1) &&
+  decide (1 ≤ g1) &&
+  decide (1 ≤ B0) &&
+  decide (B0 < p7000) &&
+  decide (1 ≤ B1) &&
+  decide (B1 < p7000) &&
+  decide (1 ≤ xbar.1.2.2.1) &&
+  decide (xbar.1.1 < p7000) &&
+  decide (1 ≤ L0.1) &&
+  decide (1000 * lamMode1 T7014 k L0 < 129 * p7000) &&
+  decide (M4 xbar.1 ybar.1 ray4 < (p7000 : ℤ)) &&
+  decide (I4 xbar ybar Y0Class4 J0Class4 < (p7000 : ℤ)) &&
+  decide (M4 xbar.1 ybar.1 C0 < (p7000 : ℤ)) &&
+  decide (I4 xbar ybar R0 Y0Class4 < (p7000 : ℤ)) &&
+  decide (I4 xbar ybar R1 Y0Class4 < (p7000 : ℤ))
+
+
+def pairRatesINat (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 Az : ℕ) : Fin 5 → ℕ :=
+  let r0 := g0 + 1
+  let r1 := g1 + 1
+  let L0 := pairL0 xbar.1 ybar.1 C0
+  let K := Kcost1 T7014 k L0
+  let A0 : Class4 := (C0, B0 * (p7000 + 1))
+  let R0 : Class4 := (C0, B0)
+  let R1 : Class4 := (C1, Az)
+  let Dcl := pairDclI C0 B0 g0 C1 B1 Az
+  let N := pairNI k xbar.1 ybar.1 C0 B0 g0 C1 B1 Az
+  let A1hat := pairA1hatI C1 B1 g1 Az
+  let b0n := if g0 = 0 then 1 else max g0 (2 * B0 - 2)
+  let b1n := max g1 (2 * B1 - 2)
+  let den := r0 * r1 * (max g0 1) * g1 * 10000
+  fun i =>
+    let z := eAxis i
+    let off := (I4 z ybar J0Class4 J0Class4 + I4 z ybar J0Class4 Y0Class4 +
+      (p7000 : ℤ) * I4 z ybar J0Class4 UClass4 + (Cstat k : ℤ) * I4 z ybar UClass4 (xbar.1, 0) +
+      I4 z ybar A0 J0Class4 + I4 z ybar A0 UClass4).toNat
+    let num := (I4 z ybar A0 Dcl).toNat * (r1 * (max g0 1) * g1 * 10000) +
+      (I4 z ybar A1hat (N, 0)).toNat * (r0 * (max g0 1) * g1) +
+      ((b0n * g1 * (I4 z ybar R0 (L0, 0)).toNat + b1n * (max g0 1) * (I4 z ybar R1 (L0, 0)).toNat) * K) * (r0 * r1)
     off + (num + den - 1) / den
 
 /-- Ceiling-rounded 5×5 bilinear Stage-1 matrix `⌈A_{ij}⌉ : ℤ` (holding comparison caps fixed at
@@ -267,18 +354,18 @@ def pairMatInt (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Ca
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
-  let b0n := max g0 (2 * B0 - 2)
+  let b0n := if g0 = 0 then 1 else max g0 (2 * B0 - 2)
   let b1n := max g1 (2 * B1 - 2)
-  let den := r0 * r1 * g0 * g1 * 10000
+  let den := r0 * r1 * (max g0 1) * g1 * 10000
   fun i j =>
     let xi := eAxis i
     let yj := eAxis j
     let off : ℤ := I4 xi yj J0Class4 J0Class4 + I4 xi yj J0Class4 Y0Class4 +
       (p7000 : ℤ) * I4 xi yj J0Class4 UClass4 + (Cstat k : ℤ) * I4 xi yj UClass4 (xbar.1, 0) +
       I4 xi yj A0 J0Class4 + I4 xi yj A0 UClass4
-    let num : ℤ := I4 xi yj A0 Dcl * ((r1 * g0 * g1 * 10000 : ℕ) : ℤ) +
-      I4 xi yj A1hat (N, 0) * ((r0 * g0 * g1 : ℕ) : ℤ) +
-      (((b0n * g1 : ℕ) : ℤ) * I4 xi yj R0 (L0, 0) + ((b1n * g0 : ℕ) : ℤ) * I4 xi yj R1 (L0, 0)) *
+    let num : ℤ := I4 xi yj A0 Dcl * ((r1 * (max g0 1) * g1 * 10000 : ℕ) : ℤ) +
+      I4 xi yj A1hat (N, 0) * ((r0 * (max g0 1) * g1 : ℕ) : ℤ) +
+      (((b0n * g1 : ℕ) : ℤ) * I4 xi yj R0 (L0, 0) + ((b1n * (max g0 1) : ℕ) : ℤ) * I4 xi yj R1 (L0, 0)) *
         ((K * r0 * r1 : ℕ) : ℤ)
     off + ceilDivInt num den
 
@@ -328,7 +415,7 @@ theorem pairCostQ_mono_y {k : ℕ} {x y ybar xbar : Class4} {C0 C1 : Cap4} {B0 g
   unfold pairCostQ
   dsimp only
   have hL0 : Chamber4 (pairL0 xbar.1 ybar.1 C0) := chamber4_env4 _ _ _ _
-  have hDcl : Chamber4 (pairDcl C0 B0 g0 C1 B1).1 := chamber4_max (chamber4_scale hC0 (g0 + 1)) hC1
+  have hDcl : Chamber4 (pairDcl C0 B0 g0 C1 B1).1 := chamber_pairDcl hC0 hC1
   have hN : Chamber4 (pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1) := chamber4_env4 _ _ _ _
   have hI : ∀ c3 c4 : Class4, Chamber4 c3.1 → Chamber4 c4.1 →
       (I4 x y c3 c4 : ℚ) ≤ (I4 x ybar c3 c4 : ℚ) := fun c3 c4 h3 h4 => by
@@ -359,7 +446,7 @@ theorem pairCostQ_mono_y {k : ℕ} {x y ybar xbar : Class4} {C0 C1 : Cap4} {B0 g
 
 theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ}
     (hxbar : Chamber4 xbar.1) (hybar : Chamber4 ybar.1) (hC0 : Chamber4 C0) (hC1 : Chamber4 C1)
-    (hg0 : 1 ≤ g0) (hg1 : 1 ≤ g1) (hB0 : 1 ≤ B0) (hB1 : 1 ≤ B1) :
+    (hg0 : 1 ≤ max g0 1) (hg1 : 1 ≤ g1) (hB0 : 1 ≤ B0) (hB1 : 1 ≤ B1) :
     pairCostQ k x ybar xbar ybar C0 B0 g0 C1 B1 g1 ≤
       ∑ i : Fin 5, (pairRatesNat k xbar ybar C0 B0 g0 C1 B1 g1 i : ℚ) * (coord5 x i : ℚ) := by
   let r0 := g0 + 1
@@ -372,14 +459,19 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
-  let b0n := max g0 (2 * B0 - 2)
+  let b0n := if g0 = 0 then 1 else max g0 (2 * B0 - 2)
   let b1n := max g1 (2 * B1 - 2)
-  let den := r0 * r1 * g0 * g1 * 10000
+  let den := r0 * r1 * (max g0 1) * g1 * 10000
   have hden_pos : 0 < den := by dsimp only [den, r0, r1]; positivity
   have hL0_ch : Chamber4 L0 := chamber4_env4 _ _ _ _
-  have hDcl_ch : Chamber4 Dcl.1 := chamber4_max (chamber4_scale hC0 r0) hC1
+  have hDcl_ch : Chamber4 Dcl.1 := chamber_pairDcl hC0 hC1
   have hN_ch : Chamber4 N := chamber4_env4 _ _ _ _
-  have hb0 := beta_eq_div hg0 hB0
+  have hb0 : max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ)) =
+      (b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) := by
+    by_cases h : g0 = 0
+    · simp [b0n, h]
+    · have h1 : 1 ≤ g0 := by omega
+      simpa [b0n, h, max_eq_left h1] using beta_eq_div h1 hB0
   have hb1 := beta_eq_div hg1 hB1
   have hterm : ∀ i : Fin 5,
       let z := eAxis i
@@ -389,7 +481,7 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
         (I4 z ybar A0 J0Class4 : ℚ) + (I4 z ybar A0 UClass4 : ℚ) +
         (I4 z ybar A0 Dcl : ℚ) / (r0 : ℚ) +
         (I4 z ybar A1hat (N, 0) : ℚ) / ((r1 * 10000 : ℕ) : ℚ) +
-        (K : ℚ) / 10000 * ((b0n : ℚ) / (g0 : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
+        (K : ℚ) / 10000 * ((b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
           (b1n : ℚ) / (g1 : ℚ) * (I4 z ybar R1 (L0, 0) : ℚ)) ≤
       (pairRatesNat k xbar ybar C0 B0 g0 C1 B1 g1 i : ℚ) := fun i => by
     let z := eAxis i
@@ -412,9 +504,9 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
     let off := (I4 z ybar J0Class4 J0Class4 + I4 z ybar J0Class4 Y0Class4 +
       (p7000 : ℤ) * I4 z ybar J0Class4 UClass4 + (Cstat k : ℤ) * I4 z ybar UClass4 (xbar.1, 0) +
       I4 z ybar A0 J0Class4 + I4 z ybar A0 UClass4).toNat
-    let num := (I4 z ybar A0 Dcl).toNat * (r1 * g0 * g1 * 10000) +
-      (I4 z ybar A1hat (N, 0)).toNat * (r0 * g0 * g1) +
-      ((b0n * g1 * (I4 z ybar R0 (L0, 0)).toNat + b1n * g0 * (I4 z ybar R1 (L0, 0)).toNat) * K) * (r0 * r1)
+    let num := (I4 z ybar A0 Dcl).toNat * (r1 * (max g0 1) * g1 * 10000) +
+      (I4 z ybar A1hat (N, 0)).toNat * (r0 * (max g0 1) * g1) +
+      ((b0n * g1 * (I4 z ybar R0 (L0, 0)).toNat + b1n * (max g0 1) * (I4 z ybar R1 (L0, 0)).toNat) * K) * (r0 * r1)
     have hoff_eq : (off : ℚ) = (I4 z ybar J0Class4 J0Class4 : ℚ) + (I4 z ybar J0Class4 Y0Class4 : ℚ) +
         (p7000 : ℚ) * (I4 z ybar J0Class4 UClass4 : ℚ) +
         (Cstat k : ℚ) * (I4 z ybar UClass4 (xbar.1, 0) : ℚ) +
@@ -422,13 +514,13 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
       dsimp only [off]; rw [hcastZ _ hoff_nn]; push_cast; ring
     have hfrac_eq : (I4 z ybar A0 Dcl : ℚ) / (r0 : ℚ) +
         (I4 z ybar A1hat (N, 0) : ℚ) / ((r1 * 10000 : ℕ) : ℚ) +
-        (K : ℚ) / 10000 * ((b0n : ℚ) / (g0 : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
+        (K : ℚ) / 10000 * ((b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
           (b1n : ℚ) / (g1 : ℚ) * (I4 z ybar R1 (L0, 0) : ℚ)) = (num : ℚ) / (den : ℚ) := by
       dsimp only [num, den]
       rw [← hcastZ _ hnn7, ← hcastZ _ hnn8, ← hcastZ _ hnn9, ← hcastZ _ hnn10]
       have hr0 : (r0 : ℚ) ≠ 0 := by positivity
       have hr1 : (r1 : ℚ) ≠ 0 := by positivity
-      have hg0' : (g0 : ℚ) ≠ 0 := by positivity
+      have hg0' : (max (g0 : ℚ) 1) ≠ 0 := by positivity
       have hg1' : (g1 : ℚ) ≠ 0 := by positivity
       push_cast; field_simp [hr0, hr1, hg0', hg1']
     have hceil : (num : ℚ) / (den : ℚ) ≤ (((num + den - 1) / den : ℕ) : ℚ) := by
@@ -453,7 +545,7 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
            (I4 z ybar A0 J0Class4 : ℚ) + (I4 z ybar A0 UClass4 : ℚ) +
            (I4 z ybar A0 Dcl : ℚ) / (r0 : ℚ) +
            (I4 z ybar A1hat (N, 0) : ℚ) / ((r1 * 10000 : ℕ) : ℚ) +
-           (K : ℚ) / 10000 * ((b0n : ℚ) / (g0 : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
+           (K : ℚ) / 10000 * ((b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) * (I4 z ybar R0 (L0, 0) : ℚ) +
              (b1n : ℚ) / (g1 : ℚ) * (I4 z ybar R1 (L0, 0) : ℚ))) * (coord5 x i : ℚ) := by
     unfold pairCostQ
     dsimp only
@@ -475,7 +567,7 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
 /-- Bilinear Stage-1 ceiling bound: for arbitrary actual classes `(x, y)` (with nonnegative
 coordinates `coord5`), `pairCostQ k x y xbar ybar ... ≤ ∑ i, (∑ j, pairMatInt ... i j * y_j) * x_i`. -/
 theorem pairCostQ_le_matInt {k : ℕ} {x y xbar ybar : Class4} {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ}
-    (hg0 : 1 ≤ g0) (hg1 : 1 ≤ g1) (hB0 : 1 ≤ B0) (hB1 : 1 ≤ B1) :
+    (hg0 : 1 ≤ max g0 1) (hg1 : 1 ≤ g1) (hB0 : 1 ≤ B0) (hB1 : 1 ≤ B1) :
     pairCostQ k x y xbar ybar C0 B0 g0 C1 B1 g1 ≤
       ∑ i : Fin 5, (∑ j : Fin 5, (pairMatInt k xbar ybar C0 B0 g0 C1 B1 g1 i j : ℚ) * (coord5 y j : ℚ)) *
         (coord5 x i : ℚ) := by
@@ -489,11 +581,16 @@ theorem pairCostQ_le_matInt {k : ℕ} {x y xbar ybar : Class4} {C0 C1 : Cap4} {B
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
-  let b0n := max g0 (2 * B0 - 2)
+  let b0n := if g0 = 0 then 1 else max g0 (2 * B0 - 2)
   let b1n := max g1 (2 * B1 - 2)
-  let den := r0 * r1 * g0 * g1 * 10000
+  let den := r0 * r1 * (max g0 1) * g1 * 10000
   have hden_pos : 0 < den := by dsimp only [den, r0, r1]; positivity
-  have hb0 := beta_eq_div hg0 hB0
+  have hb0 : max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ)) =
+      (b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) := by
+    by_cases h : g0 = 0
+    · simp [b0n, h]
+    · have h1 : 1 ≤ g0 := by omega
+      simpa [b0n, h, max_eq_left h1] using beta_eq_div h1 hB0
   have hb1 := beta_eq_div hg1 hB1
   let exactEntry (i j : Fin 5) : ℚ :=
     let xi := eAxis i; let yj := eAxis j
@@ -503,7 +600,7 @@ theorem pairCostQ_le_matInt {k : ℕ} {x y xbar ybar : Class4} {C0 C1 : Cap4} {B
       (I4 xi yj A0 J0Class4 : ℚ) + (I4 xi yj A0 UClass4 : ℚ) +
       (I4 xi yj A0 Dcl : ℚ) / (r0 : ℚ) +
       (I4 xi yj A1hat (N, 0) : ℚ) / ((r1 * 10000 : ℕ) : ℚ) +
-      (K : ℚ) / 10000 * ((b0n : ℚ) / (g0 : ℚ) * (I4 xi yj R0 (L0, 0) : ℚ) +
+      (K : ℚ) / 10000 * ((b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) * (I4 xi yj R0 (L0, 0) : ℚ) +
         (b1n : ℚ) / (g1 : ℚ) * (I4 xi yj R1 (L0, 0) : ℚ))
   have hentry_le : ∀ i j : Fin 5,
       exactEntry i j ≤ (pairMatInt k xbar ybar C0 B0 g0 C1 B1 g1 i j : ℚ) := fun i j => by
@@ -511,17 +608,17 @@ theorem pairCostQ_le_matInt {k : ℕ} {x y xbar ybar : Class4} {C0 C1 : Cap4} {B
     let off : ℤ := I4 xi yj J0Class4 J0Class4 + I4 xi yj J0Class4 Y0Class4 +
       (p7000 : ℤ) * I4 xi yj J0Class4 UClass4 + (Cstat k : ℤ) * I4 xi yj UClass4 (xbar.1, 0) +
       I4 xi yj A0 J0Class4 + I4 xi yj A0 UClass4
-    let num : ℤ := I4 xi yj A0 Dcl * ((r1 * g0 * g1 * 10000 : ℕ) : ℤ) +
-      I4 xi yj A1hat (N, 0) * ((r0 * g0 * g1 : ℕ) : ℤ) +
-      (((b0n * g1 : ℕ) : ℤ) * I4 xi yj R0 (L0, 0) + ((b1n * g0 : ℕ) : ℤ) * I4 xi yj R1 (L0, 0)) *
+    let num : ℤ := I4 xi yj A0 Dcl * ((r1 * (max g0 1) * g1 * 10000 : ℕ) : ℤ) +
+      I4 xi yj A1hat (N, 0) * ((r0 * (max g0 1) * g1 : ℕ) : ℤ) +
+      (((b0n * g1 : ℕ) : ℤ) * I4 xi yj R0 (L0, 0) + ((b1n * (max g0 1) : ℕ) : ℤ) * I4 xi yj R1 (L0, 0)) *
         ((K * r0 * r1 : ℕ) : ℤ)
     have hfrac : (I4 xi yj A0 Dcl : ℚ) / (r0 : ℚ) +
         (I4 xi yj A1hat (N, 0) : ℚ) / ((r1 * 10000 : ℕ) : ℚ) +
-        (K : ℚ) / 10000 * ((b0n : ℚ) / (g0 : ℚ) * (I4 xi yj R0 (L0, 0) : ℚ) +
+        (K : ℚ) / 10000 * ((b0n : ℚ) / ((max g0 1 : ℕ) : ℚ) * (I4 xi yj R0 (L0, 0) : ℚ) +
           (b1n : ℚ) / (g1 : ℚ) * (I4 xi yj R1 (L0, 0) : ℚ)) = (num : ℚ) / (den : ℚ) := by
       have hr0 : (r0 : ℚ) ≠ 0 := by positivity
       have hr1 : (r1 : ℚ) ≠ 0 := by positivity
-      have hg0' : (g0 : ℚ) ≠ 0 := by positivity
+      have hg0' : (max (g0 : ℚ) 1) ≠ 0 := by positivity
       have hg1' : (g1 : ℚ) ≠ 0 := by positivity
       dsimp only [num, den]; push_cast; field_simp [hr0, hr1, hg0', hg1']
     have hceil := div_le_ceilDivInt num hden_pos
@@ -1077,7 +1174,7 @@ theorem curveDeg4_envelope_26C {C : Ideal Poly4} (hdim : DimLE4 C 1)
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k p q C0 B0 g0 C1 B1
   have hL0 : Chamber4 L0 := chamber4_env4 _ _ _ _
-  have hD_ch : Chamber4 Dcl.1 := chamber4_max (chamber4_scale hC0 (g0 + 1)) hC1
+  have hD_ch : Chamber4 Dcl.1 := chamber_pairDcl hC0 hC1
   have hN_ch : Chamber4 N := chamber4_env4 _ _ _ _
   have hU_nn : 0 ≤ curveDeg4 C UClass4 := mixedDeg4_nonneg _ C {0} (by simpa using hdim)
   have hY_nn : 0 ≤ curveDeg4 C Y0Class4 := mixedDeg4_nonneg _ C {0} (by simpa using hdim)
@@ -1411,33 +1508,33 @@ lemma Kcost1_mono_k {kM k : ℕ} {L0 : Cap4} (hk : kM ≤ k)
   have hsub : 40000 * D * (D + n1) + n1 * n1 - 1 = 40000 * D * (D + n1) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 
-lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134547) (hk : kM ≤ k) :
+lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134649) (hk : kM ≤ k) :
     Cstat kM ≤ Cstat k := by
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 179273 := rfl
-    have hdiff : n7000 - T7000 = 82871 := by decide
+    have hT : T7000 = 179225 := rfl
+    have hdiff : n7000 - T7000 = 82919 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 44726 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 44576 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44726 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44576 := by
         rw [hdiff]
-        have h1 : 2 * kM * 82871 + 89452 ≤ 4 * kM * 44726 := by
-          have hA : 2 * kM * 82871 = 165742 * kM := by ring
-          have hB : 4 * kM * 44726 = 178904 * kM := by ring
+        have h1 : 2 * kM * 82919 + 89152 ≤ 4 * kM * 44576 := by
+          have hA : 2 * kM * 82919 = 165838 * kM := by ring
+          have hB : 4 * kM * 44576 = 178304 * kM := by ring
           rw [hA, hB]
-          have hC : 89452 ≤ 13162 * kM :=
-            le_trans (by decide : 89452 ≤ 13162 * 131071) (Nat.mul_le_mul_left 13162 hkM_lo)
-          calc 165742 * kM + 89452 ≤ 165742 * kM + 13162 * kM := Nat.add_le_add_left hC _
-            _ = 178904 * kM := by ring
-        have h2 : (4 * kM - 2) * 44726 + 89452 = 4 * kM * 44726 := by
-          calc (4 * kM - 2) * 44726 + 89452
-              = (4 * kM - 2) * 44726 + 2 * 44726 := rfl
-            _ = (4 * kM - 2 + 2) * 44726 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 44726 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 89152 ≤ 12466 * kM :=
+            le_trans (by decide : 89152 ≤ 12466 * 131071) (Nat.mul_le_mul_left 12466 hkM_lo)
+          calc 165838 * kM + 89152 ≤ 165838 * kM + 12466 * kM := Nat.add_le_add_left hC _
+            _ = 178304 * kM := by ring
+        have h2 : (4 * kM - 2) * 44576 + 89152 = 4 * kM * 44576 := by
+          calc (4 * kM - 2) * 44576 + 89152
+              = (4 * kM - 2) * 44576 + 2 * 44576 := rfl
+            _ = (4 * kM - 2 + 2) * 44576 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 44576 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1446,21 +1543,21 @@ lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 1345
     omega
   rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk) (le_max_left _ _)
 
-lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134547) :
+lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134649) :
     cpConst kM ≤ cpConst k := by
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 179273 := rfl
-    have hdiff : n7000 - T7000 = 82871 := by decide
+    have hT : T7000 = 179225 := rfl
+    have hdiff : n7000 - T7000 = 82919 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 44726 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 44576 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44726 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44576 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 82871 (show 2 * kM + 8 ≤ 2 * 134547 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 82919 (show 2 * kM + 8 ≤ 2 * 134649 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega
@@ -1468,12 +1565,53 @@ lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134547) :
     omega
   rw [hcp_eq]; exact le_max_left _ _
 
+private theorem surface_cycle_first20 {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
+    {Curves : Finset (Ideal Poly4)} (data : FiveSliceData S Curves) (idx : Fin 5)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ} {F5 : Poly5}
+    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F) (hprop : specFrob F5 ∉ S)
+    {C_non C_good : Finset (Ideal Poly4)} (hsub_non : C_non ⊆ Curves) (hsub_good : C_good ⊆ Curves)
+    (hdisj : Disjoint C_non C_good)
+    (hnon : ∀ C ∈ C_non, specFrob F5 ∈ C)
+    (hvan : ∀ C ∈ C_good, specFrob F5 ∈ C)
+    (hgood : ∀ C (hC : C ∈ C_good), g = 0 ∨ CurveGood data F5 g C (hsub_good hC)) :
+    ∑ C ∈ C_non, curveDeg4 C (data.gen idx) + ((g + 1 : ℕ) : ℚ) * ∑ C ∈ C_good, curveDeg4 C (data.gen idx) ≤
+      mixedDeg4 ![data.gen idx, addClass4 R_F (scaleClass4 (B * p7000) UClass4), unitClass4, unitClass4] S {0, 1} := by
+  classical
+  by_cases hg : g = 0
+  · have h := surface_cycle_mult_gen (g := 0) hS data idx hR_ch hdeg hcap hprop
+      (Finset.union_subset hsub_non hsub_good) (Finset.empty_subset Curves)
+      (by simp) (fun C hC => (Finset.mem_union.mp hC).elim (hnon C) (hvan C))
+      (by simp)
+    simpa only [hg, Finset.sum_union hdisj, Finset.sum_empty, mul_zero,
+      add_zero, Nat.cast_one, one_mul, Nat.zero_add] using h
+  · exact surface_cycle_mult_gen hS data idx hR_ch hdeg hcap hprop
+      hsub_non hsub_good hdisj hnon (fun C hC => (hgood C hC).resolve_left hg)
+
+private theorem surface_exc_first20 {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
+    {Curves : Finset (Ideal Poly4)} (data : FiveSliceData S Curves) (idx : Fin 5)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ} (hBp : B < p7000)
+    {F5 : Poly5} (hF_nz : ∃ j, F5.coeff j ∉ S) (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F)
+    {C_exc : Finset (Ideal Poly4)} (hsub_exc : C_exc ⊆ Curves)
+    (hexc : ∀ C (hC : C ∈ C_exc), CurveFull data F5 g C (hsub_exc hC) ∧ ¬ (g = 0 ∨ CurveGood data F5 g C (hsub_exc hC))) :
+    ∑ C ∈ C_exc, curveDeg4 C (data.gen idx) ≤
+      max (1 : ℚ) (((2 * B : ℚ) - 2) / (g : ℚ)) *
+        mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} := by
+  classical
+  by_cases hg : g = 0
+  · have hem : C_exc = ∅ :=
+      Finset.eq_empty_iff_forall_notMem.mpr fun C hC => (hexc C hC).2 (.inl hg)
+    rw [hem, Finset.sum_empty]
+    exact mul_nonneg (le_trans (by norm_num : (0 : ℚ) ≤ 1) (le_max_left _ _))
+      (mixedDeg4_nonneg _ S {0, 1} (by simpa using hS.dim2))
+  · exact surface_25V_exc_gen hS data idx hR_ch hBp (by omega) hF_nz hdeg hcap hsub_exc
+      (fun C hC => ⟨(hexc C hC).1, fun hc => (hexc C hC).2 (.inr hc)⟩)
+
 /-- **Main 4-Cap Mode-1 Decoupled Pair Theorem (`cascade_pair_bound_Q`):**
 Bounds `(Γ_pair.card : ℚ)` directly by `pairCostQ k x y xbar ybar C0 B0 g0 C1 B1 g1` for ANY
 actual classes `x ≤ xbar`, `y ≤ ybar` in `Chamber4` (with NO `u_y ≥ 1` restriction on `y`, so
 Stage-1 reverse assignment cofactors with arbitrary `qHat X_*` apply directly). -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1101 ≤ M.overhead) (hhi : M.overhead ≤ 3578)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -1516,7 +1654,7 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
   let N : Cap4 := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat : Class4 := pairA1hat C1 B1 g1
   have hL0_ch : Chamber4 L0 := chamber4_env4 _ _ _ _
-  have hDcl_ch : Chamber4 Dcl.1 := chamber4_max (chamber4_scale hC0 r0) hC1
+  have hDcl_ch : Chamber4 Dcl.1 := chamber_pairDcl hC0 hC1
   have hN_ch : Chamber4 N := chamber4_env4 _ _ _ _
   have hK_le : Kcost1 T7014 kM L0 ≤ Kcost1 T7014 k L0 := Kcost1_mono_k hk heps_k
   have hCstat_le : Cstat kM ≤ Cstat k :=
@@ -2151,17 +2289,17 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
     -- Construct `FiveSliceData S Curves` and partition `Curves` into the 5 disjoint groups!
     obtain ⟨data⟩ := exists_five_slice_data hRes hgYU hgZU hgJU hgKU Curves hCurves_props
     let G1 := Curves.filter fun C => if h : C ∈ Curves then ¬ CurveFull data F0_S g0 C h else False
-    let G2 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ ¬ CurveGood data F0_S g0 C h else False
-    let G3 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ CurveGood data F0_S g0 C h ∧ ¬ CurveFull data F1_S g1 C h else False
-    let G4 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ CurveGood data F0_S g0 C h ∧ CurveFull data F1_S g1 C h ∧ ¬ CurveGood data F1_S g1 C h else False
-    let G5 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ CurveGood data F0_S g0 C h ∧ CurveFull data F1_S g1 C h ∧ CurveGood data F1_S g1 C h else False
+    let G2 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ ¬ (g0 = 0 ∨ CurveGood data F0_S g0 C h) else False
+    let G3 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ (g0 = 0 ∨ CurveGood data F0_S g0 C h) ∧ ¬ CurveFull data F1_S g1 C h else False
+    let G4 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ (g0 = 0 ∨ CurveGood data F0_S g0 C h) ∧ CurveFull data F1_S g1 C h ∧ ¬ CurveGood data F1_S g1 C h else False
+    let G5 := Curves.filter fun C => if h : C ∈ Curves then CurveFull data F0_S g0 C h ∧ (g0 = 0 ∨ CurveGood data F0_S g0 C h) ∧ CurveFull data F1_S g1 C h ∧ CurveGood data F1_S g1 C h else False
     have hCurves_part : ∑ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤
         ∑ C ∈ G1, ((Γ_onC C).card : ℚ) + ∑ C ∈ G2, ((Γ_onC C).card : ℚ) +
         ∑ C ∈ G3, ((Γ_onC C).card : ℚ) + ∑ C ∈ G4, ((Γ_onC C).card : ℚ) +
         ∑ C ∈ G5, ((Γ_onC C).card : ℚ) := by
       have hsub_u : Curves ⊆ G1 ∪ G2 ∪ G3 ∪ G4 ∪ G5 := fun C hC => by
         by_cases hf0 : CurveFull data F0_S g0 C hC
-        · by_cases hg0' : CurveGood data F0_S g0 C hC
+        · by_cases hg0' : g0 = 0 ∨ CurveGood data F0_S g0 C hC
           · by_cases hf1 : CurveFull data F1_S g1 C hC
             · by_cases hg1' : CurveGood data F1_S g1 C hC
               · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hC, by simp [hC, hf0, hg0', hf1, hg1']⟩)
@@ -2206,7 +2344,16 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
       have ha1_eq : addClass4 R0 (scaleClass4 ((B0 - 1) * p7000) UClass4) = a1 := by
         simp [R0, a1, addClass4, addCap4, scaleClass4, scaleCap4, UClass4]
       rw [ha1_eq] at hnf
+      have hg0n : g0 ≠ 0 := by
+        intro hzero
+        apply hcond
+        rw [curveFull_iff_forall_hasseDeriv_mem]
+        intro j hj
+        have hj0 : j = 0 := by omega
+        simpa [hj0] using hF0_inC
       have hr0_a1 : leClass4 (scaleClass4 r0 a1) Dcl := by
+        dsimp only [Dcl, pairDcl]
+        rw [if_neg hg0n]
         change leClass4 (scaleClass4 r0 a1) (maxClass4 (scaleClass4 r0 a1) A1)
         exact leClass4_max_left (scaleClass4 r0 a1) A1
       have hsc := curveDeg4_mono hprops.2.2.1 (chamber4_scale hC0 r0) hDcl_ch hr0_a1
@@ -2238,6 +2385,9 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
         · exact (hnf.2 hm).trans (curveDeg4_mono hprops.2.2.1 (chamber4_add hC1 (chamber4_scale chamber4_U _)) hC1 ha1'_le)
         · rw [hA1_eq] at hnf; exact hnf.1 hm
       exact hleA1.trans (curveDeg4_mono hprops.2.2.1 hC1 hDcl_ch (by
+        dsimp only [Dcl, pairDcl]
+        split
+        · exact leClass4_refl A1
         change leClass4 A1 (maxClass4 (scaleClass4 r0 a1) A1)
         exact leClass4_max_right (scaleClass4 r0 a1) A1))
     have hG5_le : ∑ C ∈ G5, ((Γ_onC C).card : ℚ) ≤
@@ -2270,10 +2420,13 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
       have hgen_m : ∀ idx : Fin 5,
           ∑ C ∈ G1, curveDeg4 C (data.gen idx) + (r0 : ℚ) * (∑ C ∈ G3 ∪ G5, curveDeg4 C (data.gen idx)) ≤
             mixedDeg4 ![data.gen idx, A0, unitClass4, unitClass4] S {0, 1} := fun idx => by
-        have h := surface_cycle_mult_gen hRes data idx hC0 hF0_deg hF0_cap hF0_prop
+        have h := surface_cycle_first20 hRes data idx hC0 hF0_deg hF0_cap hF0_prop
           (Finset.filter_subset _ _) (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _))
           hG1_G35_disj
           (fun C hC => (hAllC_min C (Finset.mem_filter.mp (Finset.mem_filter.mp hC).1).1).le (Ideal.mem_sup_right (Ideal.subset_span rfl)))
+          (fun C hC => by
+            have hC_in : C ∈ Curves := (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)) hC
+            exact (hAllC_min C (Finset.mem_filter.mp hC_in).1).le (Ideal.mem_sup_right (Ideal.subset_span rfl)))
           (fun C hC => by
             have hC_in : C ∈ Curves := (Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)) hC
             rcases Finset.mem_union.mp hC with h3 | h5
@@ -2369,7 +2522,7 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
       have hgen_e : ∀ idx : Fin 5,
           ∑ C ∈ G2, curveDeg4 C (data.gen idx) ≤
             beta0 * mixedDeg4 ![data.gen idx, R0, unitClass4, unitClass4] S {0, 1} := fun idx =>
-        surface_25V_exc_gen hRes data idx hC0 hB0_lt hg0 hF0_nz hF0_deg hF0_cap (Finset.filter_subset _ _)
+        surface_exc_first20 hRes data idx hC0 hB0_lt hF0_nz hF0_deg hF0_cap (Finset.filter_subset _ _)
           (fun C hC => by
             have hC_in := (Finset.mem_filter.mp hC).1
             have h' := (Finset.mem_filter.mp hC).2; rw [dif_pos hC_in] at h'; exact h')
@@ -2601,8 +2754,8 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K
 
 /-- **Standard Stage-`s` 4-Cap Mode-1 Pair Bound (`cascade_pair_bound`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i : Fin 5, pairRatesNat k xbar ybar ... i * coord5 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1101 ≤ M.overhead) (hhi : M.overhead ≤ 3578)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -2640,8 +2793,8 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
 /-- **Stage-1 Bilinear Matrix 4-Cap Mode-1 Pair Bound (`cascade_pair_bound_mat`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i, (∑ j, pairMatInt k xbar ybar ... i j * coord5 y j) * coord5 x i`
 for any actual partner class `y ≤ ybar` (used by Stage-1 reverse cofactor assignment). -/
-theorem cascade_pair_bound_mat {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+theorem cascade_pair_bound_mat {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1101 ≤ M.overhead) (hhi : M.overhead ≤ 3578)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

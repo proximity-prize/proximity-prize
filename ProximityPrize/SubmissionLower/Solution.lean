@@ -9,8 +9,8 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- KoalaBear IRS lower threshold at radius 49/155. -/
-theorem candidate : ProtocolClaim 7017 49 155 :=
+/-- KoalaBear IRS lower threshold at radius 254/803. -/
+theorem candidate : ProtocolClaim 7022 254 803 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7000.MiddleWindow7000.middle_window_3215

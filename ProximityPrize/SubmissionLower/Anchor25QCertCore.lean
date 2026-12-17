@@ -20,7 +20,7 @@ Provides the multi-bank certificate verification kernel for KoalaBear `70.14b`
    Tier B1 `d = 4` ≤ `(380, 114, 50, 5.4M)`, with Theorem `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`).
 
 Uses a compact 12-bank pool (11 distinct `(w, u)` pairs) with balanced binary trees `BTree`
-of depth 9 (512 leaves, `SMAX = 400`) and compositional per-leaf table/stat caching so every
+of depth 9 (512 leaves, `SMAX = 448`) and compositional per-leaf table/stat caching so every
 leaf module verifies in seconds with low RSS under `leanchecker`.
 -/
 

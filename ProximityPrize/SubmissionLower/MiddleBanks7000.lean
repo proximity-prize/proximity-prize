@@ -10,6 +10,20 @@ import ProximityPrize.SubmissionLower.MiddleBanks7000W7
 import ProximityPrize.SubmissionLower.MiddleBanks7000W8
 import ProximityPrize.SubmissionLower.MiddleBanks7000W9
 import ProximityPrize.SubmissionLower.MiddleBanks7000W10
+import ProximityPrize.SubmissionLower.MiddleBanks7000W11
+import ProximityPrize.SubmissionLower.MiddleBanks7000W12
+import ProximityPrize.SubmissionLower.MiddleBanks7000W13
+import ProximityPrize.SubmissionLower.MiddleBanks7000W14
+import ProximityPrize.SubmissionLower.MiddleBanks7000W15
+import ProximityPrize.SubmissionLower.MiddleBanks7000W16
+import ProximityPrize.SubmissionLower.MiddleBanks7000W17
+import ProximityPrize.SubmissionLower.MiddleBanks7000W18
+import ProximityPrize.SubmissionLower.MiddleBanks7000W19
+import ProximityPrize.SubmissionLower.MiddleBanks7000W20
+import ProximityPrize.SubmissionLower.MiddleBanks7000W21
+import ProximityPrize.SubmissionLower.MiddleBanks7000W22
+import ProximityPrize.SubmissionLower.MiddleBanks7000W23
+import ProximityPrize.SubmissionLower.MiddleBanks7000W24
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -34,7 +48,7 @@ open Koala7000.Plucker (cCount rCount uCount gradeU gradeNum gradeG pluckerU plu
   postgraph2 postgraph2_ne_zero)
 open scoped Polynomial BigOperators
 
-theorem win_ok (wIdx : Fin 11) : windowCheck (win wIdx) = true := by
+theorem win_ok (wIdx : Fin 25) : windowCheck (win wIdx) = true := by
   fin_cases wIdx
   · exact win0_ok
   · exact win1_ok
@@ -47,6 +61,20 @@ theorem win_ok (wIdx : Fin 11) : windowCheck (win wIdx) = true := by
   · exact win8_ok
   · exact win9_ok
   · exact win10_ok
+  · exact win11_ok
+  · exact win12_ok
+  · exact win13_ok
+  · exact win14_ok
+  · exact win15_ok
+  · exact win16_ok
+  · exact win17_ok
+  · exact win18_ok
+  · exact win19_ok
+  · exact win20_ok
+  · exact win21_ok
+  · exact win22_ok
+  · exact win23_ok
+  · exact win24_ok
 
 private lemma rowCheck_implies {lo hi l h : ℕ} {r : BankRow}
     (hok : rowCheck lo hi l r = true) (hlo : lo ≤ h) (hhi : h ≤ hi) :
@@ -131,10 +159,10 @@ private lemma rowCheck_implies {lo hi l h : ℕ} {r : BankRow}
 
 noncomputable section
 
-/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[1251, 3476]`. -/
-structure MiddleBanksData {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179273 M Γ) where
-  wIdx : Fin 11
+/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[1101, 3578]`. -/
+structure MiddleBanksData {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179225 M Γ) where
+  wIdx : Fin 25
   hlo : (win wIdx).lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ (win wIdx).hi
   Dpole : PoleData M.overhead.toNat
@@ -184,29 +212,57 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
   H1_zero : ∀ γ ∈ Γ, ∀ r0 ≤ (win wIdx).h1.g, ∀ r1 ≤ (win wIdx).h1.g,
     evalAt2 (sourceHasse2 1 r1 (sourceHasse2 0 r0 H1)) (M.label γ) (F.scalar γ) = 0
 
-private lemma select_window {h : ℕ} (hlo : 1251 ≤ h) (hhi : h ≤ 3476) :
-    ∃ wIdx : Fin 11, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
-  by_cases h0 : h ≤ 1410
+private lemma select_window {h : ℕ} (hlo : 1101 ≤ h) (hhi : h ≤ 3578) :
+    ∃ wIdx : Fin 25, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
+  by_cases h0 : h ≤ 1200
   · exact ⟨0, by dsimp [win, win0]; omega, by dsimp [win, win0]; omega⟩
-  · by_cases h1 : h ≤ 1580
-    · exact ⟨1, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
-    · by_cases h2 : h ≤ 1800
-      · exact ⟨2, by dsimp [win, win2]; omega, by dsimp [win, win2]; omega⟩
-      · by_cases h3 : h ≤ 2000
-        · exact ⟨3, by dsimp [win, win3]; omega, by dsimp [win, win3]; omega⟩
-        · by_cases h4 : h ≤ 2210
-          · exact ⟨4, by dsimp [win, win4]; omega, by dsimp [win, win4]; omega⟩
-          · by_cases h5 : h ≤ 2440
-            · exact ⟨5, by dsimp [win, win5]; omega, by dsimp [win, win5]; omega⟩
-            · by_cases h6 : h ≤ 2650
-              · exact ⟨6, by dsimp [win, win6]; omega, by dsimp [win, win6]; omega⟩
-              · by_cases h7 : h ≤ 2850
-                · exact ⟨7, by dsimp [win, win7]; omega, by dsimp [win, win7]; omega⟩
-                · by_cases h8 : h ≤ 3020
-                  · exact ⟨8, by dsimp [win, win8]; omega, by dsimp [win, win8]; omega⟩
-                  · by_cases h9 : h ≤ 3300
-                    · exact ⟨9, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
-                    · exact ⟨10, by dsimp [win, win10]; omega, by dsimp [win, win10]; omega⟩
+  by_cases h1 : h ≤ 1275
+  · exact ⟨1, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
+  by_cases h2 : h ≤ 1400
+  · exact ⟨2, by dsimp [win, win2]; omega, by dsimp [win, win2]; omega⟩
+  by_cases h3 : h ≤ 1480
+  · exact ⟨3, by dsimp [win, win3]; omega, by dsimp [win, win3]; omega⟩
+  by_cases h4 : h ≤ 1560
+  · exact ⟨4, by dsimp [win, win4]; omega, by dsimp [win, win4]; omega⟩
+  by_cases h5 : h ≤ 1660
+  · exact ⟨5, by dsimp [win, win5]; omega, by dsimp [win, win5]; omega⟩
+  by_cases h6 : h ≤ 1780
+  · exact ⟨6, by dsimp [win, win6]; omega, by dsimp [win, win6]; omega⟩
+  by_cases h7 : h ≤ 1940
+  · exact ⟨7, by dsimp [win, win7]; omega, by dsimp [win, win7]; omega⟩
+  by_cases h8 : h ≤ 2110
+  · exact ⟨8, by dsimp [win, win8]; omega, by dsimp [win, win8]; omega⟩
+  by_cases h9 : h ≤ 2280
+  · exact ⟨9, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
+  by_cases h10 : h ≤ 2365
+  · exact ⟨10, by dsimp [win, win10]; omega, by dsimp [win, win10]; omega⟩
+  by_cases h11 : h ≤ 2450
+  · exact ⟨11, by dsimp [win, win11]; omega, by dsimp [win, win11]; omega⟩
+  by_cases h12 : h ≤ 2550
+  · exact ⟨12, by dsimp [win, win12]; omega, by dsimp [win, win12]; omega⟩
+  by_cases h13 : h ≤ 2700
+  · exact ⟨13, by dsimp [win, win13]; omega, by dsimp [win, win13]; omega⟩
+  by_cases h14 : h ≤ 2830
+  · exact ⟨14, by dsimp [win, win14]; omega, by dsimp [win, win14]; omega⟩
+  by_cases h15 : h ≤ 2960
+  · exact ⟨15, by dsimp [win, win15]; omega, by dsimp [win, win15]; omega⟩
+  by_cases h16 : h ≤ 3080
+  · exact ⟨16, by dsimp [win, win16]; omega, by dsimp [win, win16]; omega⟩
+  by_cases h17 : h ≤ 3200
+  · exact ⟨17, by dsimp [win, win17]; omega, by dsimp [win, win17]; omega⟩
+  by_cases h18 : h ≤ 3300
+  · exact ⟨18, by dsimp [win, win18]; omega, by dsimp [win, win18]; omega⟩
+  by_cases h19 : h ≤ 3375
+  · exact ⟨19, by dsimp [win, win19]; omega, by dsimp [win, win19]; omega⟩
+  by_cases h20 : h ≤ 3450
+  · exact ⟨20, by dsimp [win, win20]; omega, by dsimp [win, win20]; omega⟩
+  by_cases h21 : h ≤ 3510
+  · exact ⟨21, by dsimp [win, win21]; omega, by dsimp [win, win21]; omega⟩
+  by_cases h22 : h ≤ 3549
+  · exact ⟨22, by dsimp [win, win22]; omega, by dsimp [win, win22]; omega⟩
+  by_cases h23 : h ≤ 3569
+  · exact ⟨23, by dsimp [win, win23]; omega, by dsimp [win, win23]; omega⟩
+  exact ⟨24, by dsimp [win, win24]; omega, by dsimp [win, win24]; omega⟩
 
 private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
     0 < W.lo ∧ W.lo ≤ W.hi ∧ W.hi < p7000 ∧
@@ -230,18 +286,18 @@ private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
   · exact r9
 
 /-- **Middle-Band Donor Existence Theorem (`middle_banks_7000`):**
-For every anchored model/family at `T = 179273` with overhead `1251 ≤ M.overhead ≤ 3476`,
+For every anchored model/family at `T = 179225` with overhead `1101 ≤ M.overhead ≤ 3578`,
 constructs all 10 one-pole donors and both symmetric two-pole donors (`H0`, `H1`) in the
 active window, nonzero after Frobenius postgraph specialization, vanishing on all retained
 shifts and all active Hasse derivatives. -/
-theorem middle_banks_7000 {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179273 M Γ)
-    (hlo_int : 1251 ≤ M.overhead) (hhi_int : M.overhead ≤ 3476) :
+theorem middle_banks_7000 {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179225 M Γ)
+    (hlo_int : 1101 ≤ M.overhead) (hhi_int : M.overhead ≤ 3578) :
     Nonempty (MiddleBanksData M F) := by
   classical
   set h := M.overhead.toNat
-  have hh_lo : 1251 ≤ h := by omega
-  have hh_hi : h ≤ 3476 := by omega
+  have hh_lo : 1101 ≤ h := by omega
+  have hh_hi : h ≤ 3578 := by omega
   obtain ⟨wIdx, hw_lo, hw_hi⟩ := select_window hh_lo hh_hi
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract (win_ok wIdx)
   have hh_pos : 0 < h := by omega

@@ -611,8 +611,8 @@ section Rates
     two inequalities pay the stable direct and lower charts at q₀ = 95.
     All fractions are cleared using A = 179597 and D = 133499. -/
 theorem low_rates :
-    let a:ℕ:=179273
-    let d:ℕ:=132322
+    let a:ℕ:=179225
+    let d:ℕ:=132172
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)

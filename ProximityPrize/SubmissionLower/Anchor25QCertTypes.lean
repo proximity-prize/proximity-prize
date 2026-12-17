@@ -16,21 +16,21 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, Extended Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179273
+def T7014 : Nat := 179225
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
 def aMax7014 : Nat := 398
 
-def mLoLo : Nat := 1251
-def mHiLo : Nat := 2850
+def mLoLo : Nat := 1101
+def mHiLo : Nat := 2550
 def hMaxLo : Nat := 3910000
 
-def mLoHi : Nat := 2851
-def mHiHi : Nat := 3476
-def hMaxHi : Nat := 4260000
+def mLoHi : Nat := 2551
+def mHiHi : Nat := 3578
+def hMaxHi : Nat := 4725000
 
-def SMAX : Nat := 400
+def SMAX : Nat := 504
 
 -- Compatibility aliases for shared KoalaBear field/code constants
 def b7000 : Nat := 131071
@@ -44,7 +44,7 @@ structure BankSpec where
   A : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 26
+def NUM_BANKS : Nat := 78
 
 /-- Shared pool for the lower and upper certificate families. -/
 def getBank (idx : Nat) : BankSpec :=
@@ -61,32 +61,119 @@ def getBank (idx : Nat) : BankSpec :=
   | 9 => ⟨320, 110, 44, 4000000⟩
   | 10 => ⟨360, 108, 48, 5400000⟩
   | 11 => ⟨380, 114, 50, 5400000⟩
-  | 12 => ⟨330, 113, 49, 4000000⟩
-  | 13 => ⟨256, 87, 39, 4000000⟩
-  | 14 => ⟨327, 117, 47, 4000000⟩
-  | 15 => ⟨320, 101, 44, 4000000⟩
-  | 16 => ⟨310, 100, 44, 4000000⟩
-  | 17 => ⟨246, 76, 34, 4000000⟩
-  | 18 => ⟨246, 72, 34, 4000000⟩
-  | 19 => ⟨300, 75, 32, 4000000⟩
-  | 20 => ⟨390, 113, 53, 12000000⟩
-  | 21 => ⟨356, 122, 52, 12000000⟩
-  | 22 => ⟨358, 119, 55, 12000000⟩
-  | 23 => ⟨338, 122, 55, 12000000⟩
-  | 24 => ⟨254, 90, 42, 8400000⟩
-  | _ => ⟨274, 90, 42, 8400000⟩
+  | 12 => ⟨216, 69, 31, 4000000⟩
+  | 13 => ⟨216, 69, 33, 4000000⟩
+  | 14 => ⟨200, 73, 33, 4000000⟩
+  | 15 => ⟨217, 75, 34, 4000000⟩
+  | 16 => ⟨216, 69, 34, 4000000⟩
+  | 17 => ⟨255, 96, 44, 1500000⟩
+  | 18 => ⟨200, 73, 33, 1500000⟩
+  | 19 => ⟨254, 90, 42, 1500000⟩
+  | 20 => ⟨210, 71, 31, 1500000⟩
+  | 21 => ⟨180, 58, 25, 1500000⟩
+  | 22 => ⟨265, 68, 28, 1500000⟩
+  | 23 => ⟨284, 90, 44, 1500000⟩
+  | 24 => ⟨246, 76, 34, 1500000⟩
+  | 25 => ⟨246, 73, 34, 1500000⟩
+  | 26 => ⟨246, 72, 34, 1500000⟩
+  | 27 => ⟨296, 96, 44, 1500000⟩
+  | 28 => ⟨274, 90, 42, 1500000⟩
+  | 29 => ⟨230, 80, 34, 1500000⟩
+  | 30 => ⟨246, 75, 34, 1500000⟩
+  | 31 => ⟨265, 92, 39, 1500000⟩
+  | 32 => ⟨210, 63, 29, 1500000⟩
+  | 33 => ⟨256, 87, 39, 1500000⟩
+  | 34 => ⟨195, 58, 25, 1500000⟩
+  | 35 => ⟨267, 94, 40, 1500000⟩
+  | 36 => ⟨216, 69, 33, 1500000⟩
+  | 37 => ⟨296, 92, 44, 1500000⟩
+  | 38 => ⟨360, 91, 50, 1500000⟩
+  | 39 => ⟨358, 101, 45, 1500000⟩
+  | 40 => ⟨390, 113, 53, 1500000⟩
+  | 41 => ⟨396, 126, 55, 1500000⟩
+  | 42 => ⟨390, 113, 53, 7400000⟩
+  | 43 => ⟨366, 119, 52, 7400000⟩
+  | 44 => ⟨342, 122, 55, 4200000⟩
+  | 45 => ⟨360, 91, 50, 1750000⟩
+  | 46 => ⟨390, 113, 53, 1750000⟩
+  | 47 => ⟨432, 136, 58, 7400000⟩
+  | 48 => ⟨429, 136, 60, 7400000⟩
+  | 49 => ⟨300, 75, 32, 1500000⟩
+  | 50 => ⟨320, 101, 44, 1500000⟩
+  | 51 => ⟨311, 87, 39, 1500000⟩
+  | 52 => ⟨320, 96, 44, 1500000⟩
+  | 53 => ⟨340, 112, 50, 1500000⟩
+  | 54 => ⟨310, 100, 44, 1500000⟩
+  | 55 => ⟨320, 110, 44, 1500000⟩
+  | 56 => ⟨310, 112, 50, 1500000⟩
+  | 57 => ⟨416, 132, 58, 1500000⟩
+  | 58 => ⟨468, 135, 60, 7400000⟩
+  | 59 => ⟨412, 129, 57, 7400000⟩
+  | 60 => ⟨413, 132, 54, 7400000⟩
+  | 61 => ⟨413, 130, 56, 7400000⟩
+  | 62 => ⟨398, 133, 53, 1500000⟩
+  | 63 => ⟨400, 138, 57, 1500000⟩
+  | 64 => ⟨401, 138, 57, 1500000⟩
+  | 65 => ⟨434, 145, 59, 1500000⟩
+  | 66 => ⟨434, 152, 65, 1500000⟩
+  | 67 => ⟨435, 151, 64, 1500000⟩
+  | 68 => ⟨464, 161, 69, 1500000⟩
+  | 69 => ⟨485, 163, 69, 1500000⟩
+  | 70 => ⟨484, 167, 70, 1500000⟩
+  | 71 => ⟨485, 167, 70, 1500000⟩
+  | 72 => ⟨425, 150, 65, 4200000⟩
+  | 73 => ⟨475, 158, 63, 1500000⟩
+  | 74 => ⟨473, 164, 69, 1500000⟩
+  | 75 => ⟨474, 164, 69, 1500000⟩
+  | 76 => ⟨482, 163, 70, 1500000⟩
+  | _ => ⟨481, 166, 70, 1500000⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
   if r = 2 ∧ h = 1 ∧ d ≤ 5 then (360, 108, 48, 5400000)
   else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (265, 92, 39, 4000000)
-  else (210, 71, 31, 4000000)
+  else (217, 75, 34, 4000000)
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
-def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 12000000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (358, 122, 55, 12000000)
-  else (274, 90, 42, 8400000)
+def tierBankHi (m d r h : Nat) : Nat × Nat × Nat × Nat :=
+  if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m then (485, 167, 70, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m then (475, 164, 69, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m then (464, 161, 69, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3301 ≤ m then (435, 152, 65, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (401, 138, 57, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then
+    if 3301 ≤ m then (455, 150, 65, 4200000) else (370, 130, 55, 4200000)
+  else if r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m then (413, 132, 57, 7400000)
+  else if r = 2 ∧ h = 1 ∧ d = 5 then
+    if 3301 ≤ m then (435, 142, 62, 7400000) else (385, 126, 56, 7400000)
+  else if r = 2 ∧ h = 1 ∧ d = 4 then
+    if 3301 ≤ m then (468, 135, 60, 7400000) else (398, 116, 53, 7400000)
+  else if r = 2 ∧ h = 1 ∧ d = 3 then
+    if 3301 ≤ m then (416, 132, 58, 1500000) else (396, 126, 55, 1500000)
+  else if r = 2 ∧ h = 1 ∧ d = 2 ∧ 3301 ≤ m then (390, 130, 57, 1750000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 2 then (366, 125, 55, 1500000)
+  else if 3301 ≤ m then (340, 112, 50, 1500000) else (296, 96, 44, 1500000)
+
+def hiStart (m d r h : Nat) : Nat :=
+  if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3570 ≤ m then 3570
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m then 3550
+  else if r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m then 3570
+  else if r = 2 ∧ h = 1 ∧ d = 2 ∧ 3531 ≤ m then 3531
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m then 3511
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m then 3451
+  else if 3301 ≤ m then 3301 else mLoHi
+
+def hiEnd (m d r h : Nat) : Nat :=
+  if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3570 ≤ m then mHiHi
+  else if r = 2 ∧ h = 1 ∧ d = 5 ∧ 3570 ≤ m then mHiHi
+  else if r = 2 ∧ h = 1 ∧ d = 2 ∧ 3531 ≤ m then mHiHi
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3550 ≤ m then 3569
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3511 ≤ m then 3549
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3451 ≤ m then 3510
+  else if r = 2 ∧ h = 1 ∧ d = 6 ∧ 3301 ≤ m then 3450
+  else if r = 2 ∧ h = 1 ∧ d = 2 ∧ 3301 ≤ m then 3530
+  else if r = 2 ∧ h = 1 ∧ d = 5 ∧ 3301 ≤ m then 3569
+  else if 3301 ≤ m then mHiHi else 3300
 
 /-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
 - For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`
@@ -155,7 +242,7 @@ def BTree.toList {α : Type} : BTree α → List α
 
 /-! ### 3. Difference-Array Rank Tables (`buildWUTables`) -/
 
-def TDEPTH : Nat := 9 -- 2^9 = 512 > SMAX = 400
+def TDEPTH : Nat := 9 -- 2^9 = 512 > SMAX = 504
 
 def addDiff (t : BTree Int) (idx : Nat) (δ : Int) : BTree Int :=
   if Nat.ble 512 idx then t else t.addAt TDEPTH idx δ
@@ -379,11 +466,11 @@ def checkIntervalListCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t 
     checkIntervalListCore mLo mHi hMax allowBonus D_t w_t u_t A_t yTbl pTbl ySt pSt d r h (iv.hi + 1) rest
 
 /-- Canonical (uncached) interval list check for a profile `(d, r, h)`. -/
-def checkProfileCanon (isHi : Bool) (d r h : Nat) (ivs : List AQInterval) : Bool :=
-  let mLo := if isHi then mLoHi else mLoLo
-  let mHi := if isHi then mHiHi else mHiLo
+def checkProfileFor (m : Nat) (isHi : Bool) (d r h : Nat) (ivs : List AQInterval) : Bool :=
+  let mLo := if isHi then hiStart m d r h else mLoLo
+  let mHi := if isHi then hiEnd m d r h else mHiLo
   let hMax := if isHi then hMaxHi else hMaxLo
-  let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
+  let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi m d r h else tierBankLo d r h
   checkIntervalListCore mLo mHi hMax isHi D_t w_t u_t A_t
     (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
     (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
@@ -434,7 +521,7 @@ theorem checkIntervalListCore_of_cache {mLo mHi hMax : Nat} {allowBonus : Bool} 
       (hhyS iv.bankIdx hidx) (hhpS iv.bankIdx hmask.1)]
     exact hok.1
 
-theorem checkProfileCanon_of_cache {isHi : Bool} {d r h : Nat} {ivs : List AQInterval}
+theorem checkProfileFor_of_cache {m : Nat} {isHi : Bool} {d r h : Nat} {ivs : List AQInterval}
     {yTbl pTbl : Nat → BTree Nat × BTree Nat} {ySt pSt : Nat → Nat × Nat × Nat × Nat} {mask : Nat → Bool}
     (hhyT : ∀ i < NUM_BANKS, yTbl i = let bk := getBank i; buildWUTables bk.w bk.u)
     (hhyS : ∀ i < NUM_BANKS, ySt i = let bk := getBank i; statsWU bk.D bk.w bk.u)
@@ -442,16 +529,18 @@ theorem checkProfileCanon_of_cache {isHi : Bool} {d r h : Nat} {ivs : List AQInt
     (hhpT : ∀ i, mask i = true → pTbl i = let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
     (hhpS : ∀ i, mask i = true → pSt i = let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
     (hok : checkIntervalListCore
-      (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo) (if isHi then hMaxHi else hMaxLo)
+      (if isHi then hiStart m d r h else mLoLo) (if isHi then hiEnd m d r h else mHiLo) (if isHi then hMaxHi else hMaxLo)
       isHi
-      (if isHi then tierBankHi d r h else tierBankLo d r h).1
-      (if isHi then tierBankHi d r h else tierBankLo d r h).2.1
-      (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.1
-      (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.2
-      yTbl pTbl ySt pSt d r h (lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo)) ivs = true) :
-    checkProfileCanon isHi d r h ivs = true := by
-  unfold checkProfileCanon
+      (if isHi then tierBankHi m d r h else tierBankLo d r h).1
+      (if isHi then tierBankHi m d r h else tierBankLo d r h).2.1
+      (if isHi then tierBankHi m d r h else tierBankLo d r h).2.2.1
+      (if isHi then tierBankHi m d r h else tierBankLo d r h).2.2.2
+      yTbl pTbl ySt pSt d r h (lamStartExact d r (if isHi then hiStart m d r h else mLoLo) (if isHi then hiEnd m d r h else mHiLo)) ivs = true) :
+    checkProfileFor m isHi d r h ivs = true := by
+  unfold checkProfileFor
   dsimp only
   exact checkIntervalListCore_of_cache hhyT hhyS hmask hhpT hhpS hok
+
+abbrev checkProfileCanon := checkProfileFor 0
 
 end Koala7000.Anchor25QCert

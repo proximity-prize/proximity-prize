@@ -28,25 +28,27 @@ private def pTbl_g5_2 (idx : Nat) : BTree Nat × BTree Nat :=
   | 3 => (pB_g5_2_3, pT_g5_2_3)
   | _ => (BTree.mkConst 0 0, BTree.mkConst 0 0)
 
+private theorem hst_g5_2_3_0 : statsWU 177 53 23 = (112716, 11421268, 3839588, 1380062464) := by decide +kernel
 private theorem hst_g5_2_3_1 : statsWU 192 53 23 = (123876, 13485868, 4229168, 1762221784) := by decide +kernel
 private theorem hst_g5_2_3_2 : statsWU 207 58 27 = (160384, 18857888, 6027406, 2657568928) := by decide +kernel
-private def ivs_g5_2_3 : List AQInterval := [⟨1, 164, 5, 387508, 761521, 24135457491, 23917685920, 0⟩, ⟨2, 179, 5, 761522, 1006962, 21603341504, 21339774395, 0⟩, ⟨2, 185, 5, 1006963, 1200713, 1047336365, 783769256, 0⟩, ⟨1, 172, 4, 1200714, 1402549, 27979584779, 27811965027, 0⟩, ⟨2, 162, 1, 1402550, 3910000, 330863870364, 330779566620, 0⟩]
-private def mask_g5_2_3 (i : Nat) : Bool := (i == 1) || ((i == 2))
+private def ivs_g5_2_3 : List AQInterval := [⟨1, 164, 5, 388108, 751603, 24135457491, 23917685920, 0⟩, ⟨2, 179, 5, 751604, 999031, 21603341504, 21339774395, 0⟩, ⟨2, 185, 5, 999032, 1191951, 1047336365, 783769256, 0⟩, ⟨1, 172, 4, 1191952, 1388678, 27979584779, 27811965027, 0⟩, ⟨2, 170, 2, 1388679, 2305866, 238259739693, 238132750509, 0⟩, ⟨0, 114, 0, 2305867, 3910000, 0, 0, 0⟩]
+private def mask_g5_2_3 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g5_2_3 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
+  | 0 => (112716, 11421268, 3839588, 1380062464)
   | 1 => (123876, 13485868, 4229168, 1762221784)
   | 2 => (160384, 18857888, 6027406, 2657568928)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_3 : checkProfileCanon false 3 5 2 ivs_g5_2_3 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_3) (mask := mask_g5_2_3) hyTblLit_eq hyStLit_eq (by decide +kernel)
-    (by intro i hi; unfold mask_g5_2_3 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => subst hi; exact hpT_g5_2_2.symm)
-    (by intro i hi; unfold mask_g5_2_3 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_3_1.symm | inr hi => subst hi; exact hst_g5_2_3_2.symm)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_3) (mask := mask_g5_2_3) hyTblLit_eq hyStLit_eq (by decide +kernel)
+    (by intro i hi; unfold mask_g5_2_3 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => subst hi; exact hpT_g5_2_2.symm)
+    (by intro i hi; unfold mask_g5_2_3 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_3_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_3_1.symm | inr hi => subst hi; exact hst_g5_2_3_2.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_4_0 : statsWU 176 53 23 = (111972, 11289580, 3813616, 1356753688) := by decide +kernel
 private theorem hst_g5_2_4_1 : statsWU 191 53 23 = (123132, 13343020, 4203196, 1734794968) := by decide +kernel
 private theorem hst_g5_2_4_2 : statsWU 206 58 27 = (159488, 18672416, 5992980, 2619176224) := by decide +kernel
-private def ivs_g5_2_4 : List AQInterval := [⟨1, 164, 5, 518579, 759869, 23551457491, 23333743882, 0⟩, ⟨2, 180, 5, 759870, 1030457, 22291336365, 22025660789, 0⟩, ⟨2, 186, 5, 1030458, 1219080, 1815331246, 1549655670, 0⟩, ⟨1, 172, 4, 1219081, 1399255, 27955584779, 27787967409, 0⟩, ⟨2, 187, 4, 1399256, 1595139, 52839471140, 52624269350, 0⟩, ⟨0, 132, 0, 1595140, 3910000, 290160000000, 290131201620, 0⟩]
+private def ivs_g5_2_4 : List AQInterval := [⟨1, 164, 5, 519179, 750123, 23551457491, 23333743882, 0⟩, ⟨2, 180, 5, 750124, 1022790, 22291336365, 22025660789, 0⟩, ⟨2, 186, 5, 1022791, 1209368, 1815331246, 1549655670, 0⟩, ⟨1, 172, 4, 1209369, 1385787, 27955584779, 27787967409, 0⟩, ⟨2, 187, 4, 1385788, 1578844, 52839471140, 52624269350, 0⟩, ⟨2, 182, 3, 1578845, 1979736, 132727604895, 132557574956, 0⟩, ⟨0, 130, 0, 1979737, 3910000, 284208000000, 284179792356, 0⟩]
 private def mask_g5_2_4 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g5_2_4 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -55,7 +57,7 @@ private def pSt_g5_2_4 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (159488, 18672416, 5992980, 2619176224)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_4 : checkProfileCanon false 4 5 2 ivs_g5_2_4 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_4) (mask := mask_g5_2_4) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_4) (mask := mask_g5_2_4) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => subst hi; exact hpT_g5_2_2.symm)
     (by intro i hi; unfold mask_g5_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_4_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_4_1.symm | inr hi => subst hi; exact hst_g5_2_4_2.symm)
     (by decide +kernel)
@@ -63,7 +65,7 @@ private theorem hpr_g5_2_4 : checkProfileCanon false 4 5 2 ivs_g5_2_4 = true :=
 private theorem hst_g5_2_5_0 : statsWU 175 53 23 = (111228, 11158636, 3787644, 1333707544) := by decide +kernel
 private theorem hst_g5_2_5_1 : statsWU 190 53 23 = (122388, 13200916, 4177224, 1707653104) := by decide +kernel
 private theorem hst_g5_2_5_2 : statsWU 205 58 27 = (158592, 18487840, 5958554, 2581153568) := by decide +kernel
-private def ivs_g5_2_5 : List AQInterval := [⟨2, 180, 5, 649650, 946831, 46903311004, 46625124370, 0⟩, ⟨2, 185, 5, 946832, 1196400, 787336365, 523795061, 0⟩, ⟨1, 172, 4, 1196401, 1396066, 27911584779, 27743971776, 0⟩, ⟨1, 177, 4, 1396067, 1596574, 14091581324, 13923968321, 0⟩, ⟨2, 192, 4, 1596575, 1802315, 36379467036, 36164269613, 0⟩, ⟨0, 130, 0, 1802316, 3910000, 281232000000, 281204087724, 0⟩]
+private def ivs_g5_2_5 : List AQInterval := [⟨2, 180, 5, 650250, 935633, 46903311004, 46625124370, 0⟩, ⟨2, 185, 5, 935634, 1187605, 787336365, 523795061, 0⟩, ⟨1, 171, 4, 1187606, 1353048, 26951588248, 26785447718, 0⟩, ⟨1, 176, 4, 1353049, 1558596, 13075584779, 12909444249, 0⟩, ⟨2, 191, 4, 1558597, 1759659, 34919471140, 34706047910, 0⟩, ⟨2, 185, 3, 1759660, 2134372, 118391604895, 118222997804, 0⟩, ⟨0, 130, 0, 2134373, 3910000, 281232000000, 281204087724, 0⟩]
 private def mask_g5_2_5 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g5_2_5 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -72,7 +74,7 @@ private def pSt_g5_2_5 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (158592, 18487840, 5958554, 2581153568)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_5 : checkProfileCanon false 5 5 2 ivs_g5_2_5 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_5) (mask := mask_g5_2_5) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_5) (mask := mask_g5_2_5) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_5 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => subst hi; exact hpT_g5_2_2.symm)
     (by intro i hi; unfold mask_g5_2_5 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_5_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_5_1.symm | inr hi => subst hi; exact hst_g5_2_5_2.symm)
     (by decide +kernel)
@@ -80,7 +82,7 @@ private theorem hpr_g5_2_5 : checkProfileCanon false 5 5 2 ivs_g5_2_5 = true :=
 private theorem hst_g5_2_6_0 : statsWU 174 53 23 = (110484, 11028436, 3761672, 1310922544) := by decide +kernel
 private theorem hst_g5_2_6_1 : statsWU 189 53 23 = (121644, 13059556, 4151252, 1680794704) := by decide +kernel
 private theorem hst_g5_2_6_2 : statsWU 204 58 27 = (157696, 18304160, 5924128, 2543499168) := by decide +kernel
-private def ivs_g5_2_6 : List AQInterval := [⟨2, 185, 5, 780721, 1110375, 25399311004, 25123258642, 0⟩, ⟨1, 170, 4, 1110376, 1329720, 25999591730, 25834928040, 0⟩, ⟨1, 175, 4, 1329721, 1542678, 12071588248, 11906924558, 0⟩, ⟨2, 191, 4, 1542679, 1772943, 34875471140, 34662052277, 0⟩, ⟨2, 196, 4, 1772944, 1975770, 18459467036, 18246048173, 0⟩, ⟨0, 130, 0, 1975771, 3910000, 278256000000, 278228383092, 0⟩]
+private def ivs_g5_2_6 : List AQInterval := [⟨2, 185, 5, 781321, 1095059, 25399311004, 25123258642, 0⟩, ⟨1, 169, 4, 1095060, 1279983, 25115595223, 24952405991, 0⟩, ⟨1, 174, 4, 1279984, 1498445, 11143591730, 10980402498, 0⟩, ⟨2, 189, 4, 1498446, 1694810, 32111479392, 31901610900, 0⟩, ⟨2, 194, 4, 1694811, 1908163, 15579475259, 15369606767, 0⟩, ⟨2, 187, 3, 1908164, 2237185, 102103607990, 101937846198, 0⟩, ⟨0, 130, 0, 2237186, 3910000, 278256000000, 278228383092, 0⟩]
 private def mask_g5_2_6 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g5_2_6 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -89,7 +91,7 @@ private def pSt_g5_2_6 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (157696, 18304160, 5924128, 2543499168)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_6 : checkProfileCanon false 6 5 2 ivs_g5_2_6 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_6) (mask := mask_g5_2_6) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_6) (mask := mask_g5_2_6) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_6 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => subst hi; exact hpT_g5_2_2.symm)
     (by intro i hi; unfold mask_g5_2_6 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_6_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_6_1.symm | inr hi => subst hi; exact hst_g5_2_6_2.symm)
     (by decide +kernel)
@@ -98,7 +100,7 @@ private theorem hst_g5_2_7_0 : statsWU 173 53 23 = (109740, 10898980, 3735700, 1
 private theorem hst_g5_2_7_1 : statsWU 188 53 23 = (120900, 12918940, 4125280, 1654218280) := by decide +kernel
 private theorem hst_g5_2_7_2 : statsWU 203 58 27 = (156800, 18121376, 5889702, 2506211232) := by decide +kernel
 private theorem hst_g5_2_7_3 : statsWU 203 66 29 = (194940, 22891675, 8268515, 3182117435) := by decide +kernel
-private def ivs_g5_2_7 : List AQInterval := [⟨2, 189, 5, 911792, 1243007, 3163316026, 2891464321, 0⟩, ⟨1, 173, 4, 1243008, 1416001, 28651581324, 28482523241, 0⟩, ⟨1, 177, 4, 1416002, 1590591, 13915581324, 13747985789, 0⟩, ⟨2, 192, 4, 1590592, 1795678, 36203467036, 35988287081, 0⟩, ⟨2, 197, 4, 1795679, 2050165, 0, 0, 0⟩, ⟨3, 190, 3, 2050166, 2479758, 139931526681, 139729730787, 0⟩, ⟨0, 128, 0, 2479759, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_7 : List AQInterval := [⟨2, 188, 5, 912392, 1229241, 2439321075, 2169545680, 0⟩, ⟨1, 173, 4, 1229242, 1400955, 28651581324, 28482523241, 0⟩, ⟨1, 176, 4, 1400956, 1553101, 12959584779, 12793455762, 0⟩, ⟨2, 191, 4, 1553102, 1753569, 34803471140, 34590059423, 0⟩, ⟨2, 196, 4, 1753570, 1955443, 18387467036, 18174055319, 0⟩, ⟨3, 200, 4, 1955444, 2157767, 45695356414, 45435317444, 0⟩, ⟨0, 129, 0, 2157768, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_7 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g5_2_7 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -108,7 +110,7 @@ private def pSt_g5_2_7 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (194940, 22891675, 8268515, 3182117435)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_7 : checkProfileCanon false 7 5 2 ivs_g5_2_7 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_7) (mask := mask_g5_2_7) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_7) (mask := mask_g5_2_7) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_7 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_7 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_7_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_7_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_7_2.symm | inr hi => subst hi; exact hst_g5_2_7_3.symm)
     (by decide +kernel)
@@ -117,7 +119,7 @@ private theorem hst_g5_2_8_0 : statsWU 172 53 23 = (108996, 10770268, 3709728, 1
 private theorem hst_g5_2_8_1 : statsWU 187 53 23 = (120156, 12779068, 4099308, 1627922344) := by decide +kernel
 private theorem hst_g5_2_8_2 : statsWU 202 58 27 = (155904, 17939488, 5855276, 2469287968) := by decide +kernel
 private theorem hst_g5_2_8_3 : statsWU 202 66 29 = (193800, 22660255, 8218860, 3135139175) := by decide +kernel
-private def ivs_g5_2_8 : List AQInterval := [⟨1, 170, 4, 1042863, 1237708, 43911577884, 43739639566, 0⟩, ⟨1, 174, 4, 1237709, 1433160, 29335577884, 29165086234, 0⟩, ⟨1, 177, 4, 1433161, 1587136, 13771581324, 13604000081, 0⟩, ⟨2, 192, 4, 1587137, 1792543, 36059467036, 35844301373, 0⟩, ⟨2, 196, 4, 1792544, 1969124, 18283467036, 18070065641, 0⟩, ⟨3, 201, 4, 1969125, 2197167, 47543351460, 47281162338, 0⟩, ⟨3, 192, 3, 2197168, 2597980, 118755530464, 118557338139, 0⟩, ⟨0, 122, 0, 2597981, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_8 : List AQInterval := [⟨1, 170, 4, 1043463, 1212017, 43911577884, 43739639566, 0⟩, ⟨1, 173, 4, 1212018, 1397966, 28459581324, 28290542297, 0⟩, ⟨1, 177, 4, 1397967, 1571116, 13771581324, 13604000081, 0⟩, ⟨2, 191, 4, 1571117, 1750670, 34699471140, 34486069745, 0⟩, ⟨2, 195, 4, 1750671, 1928670, 16883471140, 16671837983, 0⟩, ⟨3, 199, 4, 1928671, 2126527, 42819361395, 42561585325, 0⟩, ⟨3, 203, 4, 2126528, 2316914, 20463361395, 20207804158, 0⟩, ⟨3, 180, 2, 2316915, 3132835, 247307685711, 247158367659, 0⟩, ⟨0, 122, 0, 3132836, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_8 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g5_2_8 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -127,7 +129,7 @@ private def pSt_g5_2_8 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (193800, 22660255, 8218860, 3135139175)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_8 : checkProfileCanon false 8 5 2 ivs_g5_2_8 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_8) (mask := mask_g5_2_8) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_8) (mask := mask_g5_2_8) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_8 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_8 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_8_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_8_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_8_2.symm | inr hi => subst hi; exact hst_g5_2_8_3.symm)
     (by decide +kernel)
@@ -136,7 +138,7 @@ private theorem hst_g5_2_9_0 : statsWU 171 53 23 = (108252, 10642300, 3683756, 1
 private theorem hst_g5_2_9_1 : statsWU 186 53 23 = (119412, 12639940, 4073336, 1601905408) := by decide +kernel
 private theorem hst_g5_2_9_2 : statsWU 201 58 27 = (155008, 17758496, 5820850, 2432727584) := by decide +kernel
 private theorem hst_g5_2_9_3 : statsWU 201 66 29 = (192660, 22429975, 8169205, 3088622615) := by decide +kernel
-private def ivs_g5_2_9 : List AQInterval := [⟨1, 175, 4, 1173934, 1439691, 29847574461, 29675673064, 0⟩, ⟨2, 188, 4, 1439692, 1664811, 30707483538, 30499400355, 0⟩, ⟨2, 194, 4, 1664812, 1914872, 15439475259, 15229620662, 0⟩, ⟨3, 199, 4, 1914873, 2140133, 42295361395, 42037637332, 0⟩, ⟨3, 205, 4, 2140134, 2382064, 24743351460, 24483425238, 0⟩, ⟨3, 196, 3, 2382065, 2828676, 103451526681, 103253351427, 0⟩, ⟨0, 117, 0, 2828677, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_9 : List AQInterval := [⟨1, 174, 4, 1174534, 1411664, 29031577884, 28861116406, 0⟩, ⟨1, 177, 4, 1411665, 1568052, 13579581324, 13412019137, 0⟩, ⟨2, 190, 4, 1568053, 1718209, 33255475259, 33043852424, 0⟩, ⟨2, 195, 4, 1718210, 1925764, 16779471140, 16567848305, 0⟩, ⟨3, 199, 4, 1925765, 2123502, 42295361395, 42037637332, 0⟩, ⟨3, 204, 4, 2123503, 2341038, 22371356414, 22113632351, 0⟩, ⟨3, 194, 3, 2341039, 2696966, 97607534264, 97412949478, 0⟩, ⟨0, 119, 0, 2696967, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_9 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g5_2_9 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -146,7 +148,7 @@ private def pSt_g5_2_9 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (192660, 22429975, 8169205, 3088622615)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_9 : checkProfileCanon false 9 5 2 ivs_g5_2_9 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_9) (mask := mask_g5_2_9) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_9) (mask := mask_g5_2_9) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_9 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_9 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_9_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_9_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_9_2.symm | inr hi => subst hi; exact hst_g5_2_9_3.symm)
     (by decide +kernel)
@@ -155,7 +157,7 @@ private theorem hst_g5_2_10_0 : statsWU 170 53 23 = (107508, 10515076, 3657784, 
 private theorem hst_g5_2_10_1 : statsWU 185 53 23 = (118668, 12501556, 4047364, 1576165984) := by decide +kernel
 private theorem hst_g5_2_10_2 : statsWU 200 58 27 = (154112, 17578400, 5786424, 2396528288) := by decide +kernel
 private theorem hst_g5_2_10_3 : statsWU 200 66 29 = (191520, 22200835, 8119550, 3042565475) := by decide +kernel
-private def ivs_g5_2_10 : List AQInterval := [⟨1, 178, 4, 1305005, 1596969, 14151577884, 13982593246, 0⟩, ⟨2, 192, 4, 1596970, 1786206, 35623467036, 35408344646, 0⟩, ⟨2, 196, 4, 1786207, 1962924, 17947467036, 17734098989, 0⟩, ⟨3, 200, 4, 1962925, 2165353, 43855356414, 43595500064, 0⟩, ⟨3, 204, 4, 2165354, 2393341, 0, 0, 0⟩, ⟨3, 194, 3, 2393342, 2654001, 97475534264, 97280962579, 0⟩, ⟨3, 187, 2, 2654002, 3701520, 230399678200, 230249056400, 0⟩, ⟨0, 117, 0, 3701521, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_10 : List AQInterval := [⟨1, 178, 4, 1305605, 1576561, 14151577884, 13982593246, 0⟩, ⟨2, 191, 4, 1576562, 1744119, 34363471140, 34150103093, 0⟩, ⟨2, 195, 4, 1744120, 1922943, 16635471140, 16423862597, 0⟩, ⟨2, 199, 4, 1922944, 2081822, 0, 0, 0⟩, ⟨3, 203, 4, 2081823, 2311524, 19495361395, 19239900232, 0⟩, ⟨3, 209, 4, 2311525, 2538564, 1943351460, 1685688138, 0⟩, ⟨3, 199, 3, 2538565, 2984627, 85211526681, 85015161747, 0⟩, ⟨0, 117, 0, 2984628, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_10 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g5_2_10 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -165,7 +167,7 @@ private def pSt_g5_2_10 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (191520, 22200835, 8119550, 3042565475)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_10 : checkProfileCanon false 10 5 2 ivs_g5_2_10 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_10) (mask := mask_g5_2_10) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_10) (mask := mask_g5_2_10) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_10 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_10 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_10_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_10_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_10_2.symm | inr hi => subst hi; exact hst_g5_2_10_3.symm)
     (by decide +kernel)
@@ -173,7 +175,7 @@ private theorem hpr_g5_2_10 : checkProfileCanon false 10 5 2 ivs_g5_2_10 = true 
 private theorem hst_g5_2_11_0 : statsWU 169 53 23 = (106764, 10388596, 3631812, 1200862624) := by decide +kernel
 private theorem hst_g5_2_11_2 : statsWU 199 58 27 = (153216, 17399200, 5751998, 2360688288) := by decide +kernel
 private theorem hst_g5_2_11_3 : statsWU 199 66 29 = (190380, 21972835, 8069895, 2996965475) := by decide +kernel
-private def ivs_g5_2_11 : List AQInterval := [⟨2, 191, 4, 1436076, 1756961, 34119471140, 33906127310, 0⟩, ⟨2, 196, 4, 1756962, 1959969, 17703467036, 17490123206, 0⟩, ⟨3, 200, 4, 1959970, 2162188, 43051356414, 42791579861, 0⟩, ⟨3, 203, 4, 2162189, 2352334, 0, 0, 0⟩, ⟨3, 210, 4, 2352335, 2578828, 0, 0, 0⟩, ⟨3, 199, 3, 2578829, 2962447, 84995526681, 84799183185, 0⟩, ⟨0, 130, 0, 2962448, 3910000, 263376000000, 263349859932, 0⟩]
+private def ivs_g5_2_11 : List AQInterval := [⟨2, 190, 4, 1436676, 1712552, 32919475259, 32707885772, 0⟩, ⟨2, 195, 4, 1712553, 1920204, 16443471140, 16231881653, 0⟩, ⟨3, 199, 4, 1920205, 2117425, 40979361395, 40721767945, 0⟩, ⟨3, 203, 4, 2117426, 2308359, 18883361395, 18627960973, 0⟩, ⟨3, 209, 4, 2308360, 2535745, 1239351460, 981758010, 0⟩, ⟨3, 197, 3, 2535746, 2833419, 79235534264, 79042772899, 0⟩, ⟨0, 131, 0, 2833420, 3910000, 266352000000, 266325564564, 0⟩]
 private def mask_g5_2_11 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g5_2_11 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -182,7 +184,7 @@ private def pSt_g5_2_11 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (190380, 21972835, 8069895, 2996965475)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_11 : checkProfileCanon false 11 5 2 ivs_g5_2_11 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_11) (mask := mask_g5_2_11) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_11) (mask := mask_g5_2_11) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_11 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_11 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_11_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_11_2.symm | inr hi => subst hi; exact hst_g5_2_11_3.symm)
     (by decide +kernel)
@@ -190,7 +192,7 @@ private theorem hpr_g5_2_11 : checkProfileCanon false 11 5 2 ivs_g5_2_11 = true 
 private theorem hst_g5_2_12_0 : statsWU 168 53 23 = (106020, 10262860, 3605840, 1179613240) := by decide +kernel
 private theorem hst_g5_2_12_2 : statsWU 198 58 27 = (152320, 17220896, 5717572, 2325205792) := by decide +kernel
 private theorem hst_g5_2_12_3 : statsWU 198 66 29 = (189240, 21745975, 8020240, 2951820335) := by decide +kernel
-private def ivs_g5_2_12 : List AQInterval := [⟨2, 194, 4, 1567147, 1811064, 37195458880, 36976942537, 0⟩, ⟨2, 198, 4, 1811065, 2063385, 0, 0, 0⟩, ⟨3, 203, 4, 2063386, 2320742, 18179361395, 17924030845, 0⟩, ⟨3, 209, 4, 2320743, 2550079, 435351460, 177837807, 0⟩, ⟨3, 197, 3, 2550080, 2831224, 79063534264, 78870789970, 0⟩, ⟨3, 205, 3, 2831225, 3270533, 75551515444, 75351648176, 0⟩, ⟨0, 120, 0, 3270534, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_12 : List AQInterval := [⟨2, 193, 4, 1567747, 1778590, 36075462949, 35858673159, 0⟩, ⟨2, 197, 4, 1778591, 1952946, 18599462949, 18384407652, 0⟩, ⟨2, 200, 4, 1952947, 2096346, 0, 0, 0⟩, ⟨3, 203, 4, 2096347, 2305116, 18179361395, 17924030845, 0⟩, ⟨3, 209, 4, 2305117, 2532870, 435351460, 177837807, 0⟩, ⟨3, 212, 4, 2532871, 2579663, 0, 0, 0⟩, ⟨3, 198, 3, 2579664, 2857629, 81887530464, 81692997288, 0⟩, ⟨3, 205, 3, 2857630, 3248897, 75551515444, 75351648176, 0⟩, ⟨0, 120, 0, 3248898, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_12 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g5_2_12 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -199,7 +201,7 @@ private def pSt_g5_2_12 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (189240, 21745975, 8020240, 2951820335)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_12 : checkProfileCanon false 12 5 2 ivs_g5_2_12 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_12) (mask := mask_g5_2_12) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_12) (mask := mask_g5_2_12) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_12 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_12 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_12_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_12_2.symm | inr hi => subst hi; exact hst_g5_2_12_3.symm)
     (by decide +kernel)
@@ -207,7 +209,7 @@ private theorem hpr_g5_2_12 : checkProfileCanon false 12 5 2 ivs_g5_2_12 = true 
 private theorem hst_g5_2_13_0 : statsWU 167 53 23 = (105276, 10137868, 3579868, 1158614584) := by decide +kernel
 private theorem hst_g5_2_13_2 : statsWU 197 58 27 = (151424, 17043488, 5683146, 2290079008) := by decide +kernel
 private theorem hst_g5_2_13_3 : statsWU 197 66 29 = (188100, 21520255, 7970585, 2907127775) := by decide +kernel
-private def ivs_g5_2_13 : List AQInterval := [⟨2, 198, 4, 1698218, 1977981, 19275458880, 19058721097, 0⟩, ⟨3, 201, 4, 1977982, 2253789, 13439371434, 13188496812, 0⟩, ⟨3, 208, 4, 2253790, 2514027, 0, 0, 0⟩, ⟨0, 176, 3, 2514028, 2765103, 0, 0, 0⟩, ⟨3, 203, 3, 2765104, 3182172, 69343522916, 69147238176, 0⟩, ⟨3, 190, 2, 3182173, 3910000, 178907685711, 178765156359, 0⟩]
+private def ivs_g5_2_13 : List AQInterval := [⟨2, 197, 4, 1698818, 1948604, 18155462949, 17940451719, 0⟩, ⟨3, 200, 4, 1948605, 2137378, 41115356414, 40855772009, 0⟩, ⟨3, 203, 4, 2137379, 2301756, 17375361395, 17120110642, 0⟩, ⟨3, 208, 4, 2301757, 2497328, 0, 0, 0⟩, ⟨0, 176, 3, 2497329, 2698732, 9199716796, 9086371708, 0⟩, ⟨3, 201, 3, 2698733, 3075139, 63647530464, 63454807608, 0⟩, ⟨3, 190, 2, 3075140, 3910000, 178907685711, 178765156359, 0⟩]
 private def mask_g5_2_13 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g5_2_13 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -216,14 +218,14 @@ private def pSt_g5_2_13 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (188100, 21520255, 7970585, 2907127775)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_13 : checkProfileCanon false 13 5 2 ivs_g5_2_13 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_13) (mask := mask_g5_2_13) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_13) (mask := mask_g5_2_13) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_13 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g5_2_2.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_13 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_13_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g5_2_13_2.symm | inr hi => subst hi; exact hst_g5_2_13_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_14_0 : statsWU 166 53 23 = (104532, 10013620, 3553896, 1137865168) := by decide +kernel
 private theorem hst_g5_2_14_3 : statsWU 196 66 29 = (186960, 21295675, 7920930, 2862885515) := by decide +kernel
-private def ivs_g5_2_14 : List AQInterval := [⟨3, 200, 4, 1829289, 2151290, 39971356414, 39711885551, 0⟩, ⟨3, 205, 4, 2151291, 2411128, 0, 0, 0⟩, ⟨0, 175, 3, 2411129, 2691781, 7483719343, 7371555727, 0⟩, ⟨3, 201, 3, 2691782, 3094657, 63379530464, 63186834207, 0⟩, ⟨3, 210, 3, 3094658, 3605262, 36119519170, 35925044750, 0⟩, ⟨0, 126, 0, 3605263, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_14 : List AQInterval := [⟨3, 199, 4, 1829889, 2105309, 38239361395, 37982039890, 0⟩, ⟨3, 204, 4, 2105310, 2325433, 18315356414, 18058034909, 0⟩, ⟨3, 208, 4, 2325434, 2490238, 0, 0, 0⟩, ⟨0, 176, 3, 2490239, 2695227, 8931716796, 8818398307, 0⟩, ⟨3, 200, 3, 2695228, 3023769, 60607534264, 60416621728, 0⟩, ⟨3, 208, 3, 3023770, 3427413, 56859515444, 56661503357, 0⟩, ⟨0, 126, 0, 3427414, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_14 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_14 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -231,14 +233,14 @@ private def pSt_g5_2_14 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (186960, 21295675, 7920930, 2862885515)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_14 : checkProfileCanon false 14 5 2 ivs_g5_2_14 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_14) (mask := mask_g5_2_14) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_14) (mask := mask_g5_2_14) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_14 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_14 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_14_0.symm | inr hi => subst hi; exact hst_g5_2_14_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_15_0 : statsWU 165 53 23 = (103788, 9890116, 3527924, 1117363504) := by decide +kernel
 private theorem hst_g5_2_15_3 : statsWU 195 66 29 = (185820, 21072235, 7871275, 2819091275) := by decide +kernel
-private def ivs_g5_2_15 : List AQInterval := [⟨3, 203, 4, 1960360, 2195471, 43363341640, 43097668843, 0⟩, ⟨3, 207, 4, 2195472, 2469007, 0, 0, 0⟩, ⟨0, 176, 3, 2469008, 2714914, 8607716796, 8494430464, 0⟩, ⟨3, 201, 3, 2714915, 3091224, 63055530464, 62862866364, 0⟩, ⟨3, 210, 3, 3091225, 3602821, 35735519170, 35541082862, 0⟩, ⟨0, 129, 0, 3602822, 3910000, 248496000000, 248471336772, 0⟩]
+private def ivs_g5_2_15 : List AQInterval := [⟨3, 202, 4, 1960960, 2164530, 41835346535, 41571768707, 0⟩, ⟨3, 206, 4, 2164531, 2422097, 0, 0, 0⟩, ⟨0, 174, 3, 2422098, 2634751, 5823721904, 5712739760, 0⟩, ⟨3, 199, 3, 2634752, 2889656, 83567526681, 83371324914, 0⟩, ⟨3, 203, 3, 2889657, 3229602, 42367534264, 42178432048, 0⟩, ⟨3, 211, 3, 3229603, 3694574, 12035526681, 11846424465, 0⟩, ⟨0, 129, 0, 3694575, 3910000, 248496000000, 248471336772, 0⟩]
 private def mask_g5_2_15 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_15 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -246,14 +248,14 @@ private def pSt_g5_2_15 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (185820, 21072235, 7871275, 2819091275)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_15 : checkProfileCanon false 15 5 2 ivs_g5_2_15 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_15) (mask := mask_g5_2_15) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_15) (mask := mask_g5_2_15) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_15 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_15 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_15_0.symm | inr hi => subst hi; exact hst_g5_2_15_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_16_0 : statsWU 164 53 23 = (103044, 9767356, 3501952, 1097108104) := by decide +kernel
 private theorem hst_g5_2_16_3 : statsWU 194 66 29 = (184680, 20849935, 7821620, 2775742775) := by decide +kernel
-private def ivs_g5_2_16 : List AQInterval := [⟨3, 207, 4, 2091431, 2385062, 20563341640, 20299931743, 0⟩, ⟨0, 174, 3, 2385063, 2651251, 5555721904, 5444766359, 0⟩, ⟨3, 200, 3, 2651252, 2956442, 85623522916, 85425622386, 0⟩, ⟨3, 207, 3, 2956443, 3412515, 52999519170, 52803369410, 0⟩, ⟨3, 215, 3, 3412516, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_16 : List AQInterval := [⟨3, 206, 4, 2092031, 2353683, 19035346535, 18774031607, 0⟩, ⟨0, 173, 3, 2353684, 2593111, 4215724478, 4105923806, 0⟩, ⟨0, 177, 3, 2593112, 2763357, 0, 0, 0⟩, ⟨3, 202, 3, 2763358, 3110990, 65327526681, 65133135234, 0⟩, ⟨3, 209, 3, 3110991, 3546110, 32479522916, 32286896928, 0⟩, ⟨3, 195, 2, 3546111, 3910000, 154839683195, 154698543740, 0⟩]
 private def mask_g5_2_16 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_16 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -261,14 +263,14 @@ private def pSt_g5_2_16 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (184680, 20849935, 7821620, 2775742775)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_16 : checkProfileCanon false 16 5 2 ivs_g5_2_16 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_16) (mask := mask_g5_2_16) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_16) (mask := mask_g5_2_16) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_16 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_16 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_16_0.symm | inr hi => subst hi; exact hst_g5_2_16_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_17_0 : statsWU 163 53 23 = (102300, 9645340, 3475980, 1077097480) := by decide +kernel
 private theorem hst_g5_2_17_3 : statsWU 193 66 29 = (183540, 20628775, 7771965, 2732837735) := by decide +kernel
-private def ivs_g5_2_17 : List AQInterval := [⟨0, 174, 3, 2222502, 2543429, 20327714264, 20212259518, 0⟩, ⟨0, 177, 3, 2543430, 2780892, 0, 0, 0⟩, ⟨3, 203, 3, 2780893, 3170723, 67383522916, 67187432706, 0⟩, ⟨3, 211, 3, 3170724, 3629806, 37495515444, 37299425234, 0⟩, ⟨0, 171, 2, 3629807, 3910000, 28051820641, 27977830957, 0⟩]
+private def ivs_g5_2_17 : List AQInterval := [⟨0, 173, 3, 2223102, 2498359, 19151716796, 19037383972, 0⟩, ⟨0, 176, 3, 2498360, 2681553, 7771716796, 7658513437, 0⟩, ⟨0, 178, 3, 2681554, 2785433, 0, 0, 0⟩, ⟨3, 203, 3, 2785434, 3149412, 67383522916, 67187432706, 0⟩, ⟨3, 211, 3, 3149413, 3610050, 37495515444, 37299425234, 0⟩, ⟨0, 171, 2, 3610051, 3910000, 28051820641, 27977830957, 0⟩]
 private def mask_g5_2_17 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_17 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -276,14 +278,14 @@ private def pSt_g5_2_17 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (183540, 20628775, 7771965, 2732837735)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_17 : checkProfileCanon false 17 5 2 ivs_g5_2_17 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_17) (mask := mask_g5_2_17) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_17) (mask := mask_g5_2_17) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_17 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_17 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_17_0.symm | inr hi => subst hi; exact hst_g5_2_17_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_18_0 : statsWU 162 53 23 = (101556, 9524068, 3450008, 1057330144) := by decide +kernel
 private theorem hst_g5_2_18_3 : statsWU 192 66 29 = (182400, 20408755, 7722310, 2690373875) := by decide +kernel
-private def ivs_g5_2_18 : List AQInterval := [⟨0, 177, 3, 2353573, 2717943, 8423714264, 8309440990, 0⟩, ⟨3, 201, 3, 2717944, 3081187, 61695530464, 61503001344, 0⟩, ⟨3, 209, 3, 3081188, 3561510, 31503522916, 31310993796, 0⟩, ⟨0, 172, 2, 3561511, 3910000, 42891815458, 42814295253, 0⟩]
+private def ivs_g5_2_18 : List AQInterval := [⟨0, 176, 3, 2354173, 2676019, 7247716796, 7134565444, 0⟩, ⟨3, 199, 3, 2676020, 2876913, 81759526681, 81563504358, 0⟩, ⟨3, 203, 3, 2876914, 3221366, 41391534264, 41202528916, 0⟩, ⟨3, 211, 3, 3221367, 3608159, 36811515444, 36615493121, 0⟩, ⟨0, 171, 2, 3608160, 3910000, 28047820641, 27973831354, 0⟩]
 private def mask_g5_2_18 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_18 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -291,14 +293,14 @@ private def pSt_g5_2_18 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (182400, 20408755, 7722310, 2690373875)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_18 : checkProfileCanon false 18 5 2 ivs_g5_2_18 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_18) (mask := mask_g5_2_18) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_18) (mask := mask_g5_2_18) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_18 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_18 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_18_0.symm | inr hi => subst hi; exact hst_g5_2_18_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_19_0 : statsWU 161 53 23 = (100812, 9403540, 3424036, 1037804608) := by decide +kernel
 private theorem hst_g5_2_19_3 : statsWU 191 66 29 = (181260, 20189875, 7672655, 2648348915) := by decide +kernel
-private def ivs_g5_2_19 : List AQInterval := [⟨0, 177, 3, 2484644, 2711680, 7739714264, 7625508877, 0⟩, ⟨3, 201, 3, 2711681, 3077852, 61095530464, 60903060894, 0⟩, ⟨3, 209, 3, 3077853, 3559395, 30903522916, 30711053346, 0⟩, ⟨0, 172, 2, 3559396, 3910000, 42807815458, 42730303590, 0⟩]
+private def ivs_g5_2_19 : List AQInterval := [⟨0, 177, 3, 2485244, 2671166, 7739714264, 7625508877, 0⟩, ⟨0, 178, 3, 2671167, 2759007, 0, 0, 0⟩, ⟨3, 202, 3, 2759008, 3101894, 63519526681, 63325314678, 0⟩, ⟨3, 210, 3, 3101895, 3574527, 33475519170, 33281307167, 0⟩, ⟨0, 173, 2, 3574528, 3910000, 44775813746, 44697426890, 0⟩]
 private def mask_g5_2_19 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_19 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -306,29 +308,27 @@ private def pSt_g5_2_19 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (181260, 20189875, 7672655, 2648348915)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_19 : checkProfileCanon false 19 5 2 ivs_g5_2_19 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_19) (mask := mask_g5_2_19) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_19) (mask := mask_g5_2_19) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_19 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_19 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_19_0.symm | inr hi => subst hi; exact hst_g5_2_19_3.symm)
     (by decide +kernel)
 
-private theorem hst_g5_2_20_0 : statsWU 160 53 23 = (100068, 9283756, 3398064, 1018519384) := by decide +kernel
 private theorem hst_g5_2_20_3 : statsWU 190 66 29 = (180120, 19972135, 7623000, 2606760575) := by decide +kernel
-private def ivs_g5_2_20 : List AQInterval := [⟨3, 198, 3, 2615715, 2843617, 77879530464, 77685395082, 0⟩, ⟨3, 205, 3, 2843618, 3236009, 69623515444, 69424236530, 0⟩, ⟨3, 208, 3, 3236010, 3576158, 2319538080, 2135925580, 0⟩, ⟨0, 171, 2, 3576159, 3910000, 15219824129, 15148492757, 0⟩]
-private def mask_g5_2_20 (i : Nat) : Bool := (i == 0) || ((i == 3))
+private def ivs_g5_2_20 : List AQInterval := [⟨3, 197, 3, 2616315, 2747814, 75611534264, 75419132581, 0⟩, ⟨3, 201, 3, 2747815, 3052232, 60411530464, 60219128781, 0⟩, ⟨3, 208, 3, 3052233, 3500166, 27723526681, 27532867431, 0⟩, ⟨3, 216, 3, 3500167, 3910000, 0, 0, 0⟩]
+private def mask_g5_2_20 (i : Nat) : Bool := (i == 3)
 private def pSt_g5_2_20 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
-  | 0 => (100068, 9283756, 3398064, 1018519384)
   | 3 => (180120, 19972135, 7623000, 2606760575)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_20 : checkProfileCanon false 20 5 2 ivs_g5_2_20 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_20) (mask := mask_g5_2_20) hyTblLit_eq hyStLit_eq (by decide +kernel)
-    (by intro i hi; unfold mask_g5_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
-    (by intro i hi; unfold mask_g5_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_20_0.symm | inr hi => subst hi; exact hst_g5_2_20_3.symm)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_20) (mask := mask_g5_2_20) hyTblLit_eq hyStLit_eq (by decide +kernel)
+    (by intro i hi; unfold mask_g5_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g5_2_3.symm)
+    (by intro i hi; unfold mask_g5_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g5_2_20_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_21_0 : statsWU 159 53 23 = (99324, 9164716, 3372092, 999472984) := by decide +kernel
 private theorem hst_g5_2_21_3 : statsWU 189 66 29 = (178980, 19755535, 7573345, 2565606575) := by decide +kernel
-private def ivs_g5_2_21 : List AQInterval := [⟨3, 204, 3, 2746786, 3198633, 66287519170, 66090050576, 0⟩, ⟨3, 212, 3, 3198634, 3651290, 36563511739, 36366043145, 0⟩, ⟨0, 171, 2, 3651291, 3910000, 27971820641, 27897838897, 0⟩]
+private def ivs_g5_2_21 : List AQInterval := [⟨3, 203, 3, 2747386, 3137811, 64099522916, 63903758643, 0⟩, ⟨3, 211, 3, 3137812, 3602612, 34211515444, 34015751171, 0⟩, ⟨0, 171, 2, 3602613, 3910000, 27971820641, 27897838897, 0⟩]
 private def mask_g5_2_21 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_21 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -336,27 +336,27 @@ private def pSt_g5_2_21 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (178980, 19755535, 7573345, 2565606575)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_21 : checkProfileCanon false 21 5 2 ivs_g5_2_21 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_21) (mask := mask_g5_2_21) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_21) (mask := mask_g5_2_21) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_21 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_21 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_21_0.symm | inr hi => subst hi; exact hst_g5_2_21_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_22_3 : statsWU 188 66 29 = (177840, 19540075, 7523690, 2524884635) := by decide +kernel
-private def ivs_g5_2_22 : List AQInterval := [⟨3, 208, 3, 2877857, 3432786, 50207515444, 50010163568, 0⟩, ⟨3, 216, 3, 3432787, 3910000, 0, 0, 0⟩]
+private def ivs_g5_2_22 : List AQInterval := [⟨3, 208, 3, 2878457, 3413104, 50207515444, 50010163568, 0⟩, ⟨3, 216, 3, 3413105, 3910000, 0, 0, 0⟩]
 private def mask_g5_2_22 (i : Nat) : Bool := (i == 3)
 private def pSt_g5_2_22 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 3 => (177840, 19540075, 7523690, 2524884635)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_22 : checkProfileCanon false 22 5 2 ivs_g5_2_22 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_22) (mask := mask_g5_2_22) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_22) (mask := mask_g5_2_22) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_22 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_22 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g5_2_22_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_23_0 : statsWU 157 53 23 = (97836, 8928868, 3320148, 962090704) := by decide +kernel
 private theorem hst_g5_2_23_3 : statsWU 187 66 29 = (176700, 19325755, 7474035, 2484592475) := by decide +kernel
-private def ivs_g5_2_23 : List AQInterval := [⟨3, 212, 3, 3008928, 3519573, 56719500760, 56515673020, 0⟩, ⟨0, 172, 2, 3519574, 3910000, 42151815458, 42074368698, 0⟩]
+private def ivs_g5_2_23 : List AQInterval := [⟨3, 212, 3, 3009528, 3489672, 56719500760, 56515673020, 0⟩, ⟨3, 215, 3, 3489673, 3864712, 0, 0, 0⟩, ⟨0, 173, 2, 3864713, 3910000, 43967813746, 43889507084, 0⟩]
 private def mask_g5_2_23 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_23 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -364,14 +364,14 @@ private def pSt_g5_2_23 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (176700, 19325755, 7474035, 2484592475)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_23 : checkProfileCanon false 23 5 2 ivs_g5_2_23 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_23) (mask := mask_g5_2_23) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_23) (mask := mask_g5_2_23) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_23 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_23 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_23_0.symm | inr hi => subst hi; exact hst_g5_2_23_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_24_0 : statsWU 156 53 23 = (97092, 8812060, 3294176, 943751848) := by decide +kernel
 private theorem hst_g5_2_24_3 : statsWU 186 66 29 = (175560, 19112575, 7424380, 2444727815) := by decide +kernel
-private def ivs_g5_2_24 : List AQInterval := [⟨3, 216, 3, 3139999, 3708713, 40331497149, 40127862351, 0⟩, ⟨0, 171, 2, 3708714, 3910000, 27715820641, 27641864305, 0⟩]
+private def ivs_g5_2_24 : List AQInterval := [⟨3, 215, 3, 3140599, 3678078, 38479500760, 38277483340, 0⟩, ⟨0, 171, 2, 3678079, 3910000, 27715820641, 27641864305, 0⟩]
 private def mask_g5_2_24 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_24 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -379,14 +379,14 @@ private def pSt_g5_2_24 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (175560, 19112575, 7424380, 2444727815)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_24 : checkProfileCanon false 24 5 2 ivs_g5_2_24 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_24) (mask := mask_g5_2_24) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_24) (mask := mask_g5_2_24) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_24 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_24 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_24_0.symm | inr hi => subst hi; exact hst_g5_2_24_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_25_0 : statsWU 155 53 23 = (96348, 8695996, 3268204, 925645864) := by decide +kernel
 private theorem hst_g5_2_25_3 : statsWU 185 66 29 = (174420, 18900535, 7374725, 2405288375) := by decide +kernel
-private def ivs_g5_2_25 : List AQInterval := [⟨3, 219, 3, 3271070, 3881588, 22091497149, 21889672671, 0⟩, ⟨0, 171, 2, 3881589, 3910000, 15079824129, 15008506652, 0⟩]
+private def ivs_g5_2_25 : List AQInterval := [⟨3, 218, 3, 3271670, 3852814, 20239500760, 20039293660, 0⟩, ⟨0, 171, 2, 3852815, 3910000, 15079824129, 15008506652, 0⟩]
 private def mask_g5_2_25 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_25 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -394,14 +394,14 @@ private def pSt_g5_2_25 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (174420, 18900535, 7374725, 2405288375)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_25 : checkProfileCanon false 25 5 2 ivs_g5_2_25 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_25) (mask := mask_g5_2_25) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_25) (mask := mask_g5_2_25) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_25 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_25 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_25_0.symm | inr hi => subst hi; exact hst_g5_2_25_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_26_0 : statsWU 154 53 23 = (95604, 8580676, 3242232, 907771264) := by decide +kernel
 private theorem hst_g5_2_26_3 : statsWU 184 66 29 = (173280, 18689635, 7325070, 2366271875) := by decide +kernel
-private def ivs_g5_2_26 : List AQInterval := [⟨3, 219, 3, 3402141, 3875788, 19999497149, 19797880302, 0⟩, ⟨0, 171, 2, 3875789, 3910000, 14995824129, 14924514989, 0⟩]
+private def ivs_g5_2_26 : List AQInterval := [⟨3, 218, 3, 3402741, 3847357, 18295500760, 18095486602, 0⟩, ⟨0, 171, 2, 3847358, 3910000, 14995824129, 14924514989, 0⟩]
 private def mask_g5_2_26 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g5_2_26 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -409,33 +409,33 @@ private def pSt_g5_2_26 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (173280, 18689635, 7325070, 2366271875)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_26 : checkProfileCanon false 26 5 2 ivs_g5_2_26 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_26) (mask := mask_g5_2_26) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_26) (mask := mask_g5_2_26) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_26 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g5_2_0.symm | inr hi => subst hi; exact hpT_g5_2_3.symm)
     (by intro i hi; unfold mask_g5_2_26 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g5_2_26_0.symm | inr hi => subst hi; exact hst_g5_2_26_3.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_27_0 : statsWU 153 53 23 = (94860, 8466100, 3216260, 890126560) := by decide +kernel
-private def ivs_g5_2_27 : List AQInterval := [⟨0, 173, 2, 3533212, 3910000, 42391813746, 42313663502, 0⟩]
+private def ivs_g5_2_27 : List AQInterval := [⟨0, 172, 2, 3533812, 3866727, 40791815458, 40714503678, 0⟩, ⟨0, 173, 2, 3866728, 3910000, 42391813746, 42313663502, 0⟩]
 private def mask_g5_2_27 (i : Nat) : Bool := (i == 0)
 private def pSt_g5_2_27 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (94860, 8466100, 3216260, 890126560)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_27 : checkProfileCanon false 27 5 2 ivs_g5_2_27 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_27) (mask := mask_g5_2_27) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_27) (mask := mask_g5_2_27) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_27 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g5_2_0.symm)
     (by intro i hi; unfold mask_g5_2_27 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g5_2_27_0.symm)
     (by decide +kernel)
 
 private theorem hst_g5_2_28_0 : statsWU 152 53 23 = (94116, 8352268, 3190288, 872710264) := by decide +kernel
-private def ivs_g5_2_28 : List AQInterval := [⟨0, 171, 2, 3664283, 3910000, 26907820641, 26833944499, 0⟩]
+private def ivs_g5_2_28 : List AQInterval := [⟨0, 172, 2, 3664883, 3910000, 28583818906, 28509087626, 0⟩]
 private def mask_g5_2_28 (i : Nat) : Bool := (i == 0)
 private def pSt_g5_2_28 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (94116, 8352268, 3190288, 872710264)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g5_2_28 : checkProfileCanon false 28 5 2 ivs_g5_2_28 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_28) (mask := mask_g5_2_28) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g5_2) (ySt := yStLit) (pSt := pSt_g5_2_28) (mask := mask_g5_2_28) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g5_2_28 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g5_2_0.symm)
     (by intro i hi; unfold mask_g5_2_28 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g5_2_28_0.symm)
     (by decide +kernel)
@@ -494,27 +494,25 @@ private def pTbl_g6_2 (idx : Nat) : BTree Nat × BTree Nat :=
   | 3 => (pB_g6_2_3, pT_g6_2_3)
   | _ => (BTree.mkConst 0 0, BTree.mkConst 0 0)
 
-private theorem hst_g6_2_4_0 : statsWU 176 52 23 = (108720, 10936500, 3641260, 1313365500) := by decide +kernel
 private theorem hst_g6_2_4_1 : statsWU 191 52 23 = (119520, 12923700, 4011760, 1679211900) := by decide +kernel
 private theorem hst_g6_2_4_2 : statsWU 206 57 27 = (154938, 18103442, 5729080, 2537866212) := by decide +kernel
-private def ivs_g6_2_4 : List AQInterval := [⟨1, 162, 4, 515728, 853784, 40859564305, 40682538035, 0⟩, ⟨2, 178, 4, 853785, 1166894, 48323458880, 48103838083, 0⟩, ⟨2, 184, 4, 1166895, 1462338, 12019467036, 11806687343, 0⟩, ⟨1, 169, 3, 1462339, 1738390, 41855695104, 41730497184, 0⟩, ⟨2, 176, 2, 1738391, 2696963, 186975735566, 186852197900, 0⟩, ⟨0, 118, 0, 2696964, 3910000, 0, 0, 0⟩]
-private def mask_g6_2_4 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
+private def ivs_g6_2_4 : List AQInterval := [⟨1, 162, 4, 516628, 840680, 40859564305, 40682538035, 0⟩, ⟨2, 177, 4, 840681, 1129662, 47431462949, 47213546076, 0⟩, ⟨2, 183, 4, 1129663, 1423056, 11119471140, 10908410060, 0⟩, ⟨2, 189, 4, 1423057, 1604878, 0, 0, 0⟩, ⟨2, 182, 3, 1604879, 1849879, 86139604895, 85974198815, 0⟩, ⟨2, 174, 2, 1849880, 3910000, 0, 0, 0⟩]
+private def mask_g6_2_4 (i : Nat) : Bool := (i == 1) || ((i == 2))
 private def pSt_g6_2_4 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
-  | 0 => (108720, 10936500, 3641260, 1313365500)
   | 1 => (119520, 12923700, 4011760, 1679211900)
   | 2 => (154938, 18103442, 5729080, 2537866212)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_4 : checkProfileCanon false 4 6 2 ivs_g6_2_4 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_4) (mask := mask_g6_2_4) hyTblLit_eq hyStLit_eq (by decide +kernel)
-    (by intro i hi; unfold mask_g6_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => subst hi; exact hpT_g6_2_2.symm)
-    (by intro i hi; unfold mask_g6_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_4_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_4_1.symm | inr hi => subst hi; exact hst_g6_2_4_2.symm)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_4) (mask := mask_g6_2_4) hyTblLit_eq hyStLit_eq (by decide +kernel)
+    (by intro i hi; unfold mask_g6_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => subst hi; exact hpT_g6_2_2.symm)
+    (by intro i hi; unfold mask_g6_2_4 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_4_1.symm | inr hi => subst hi; exact hst_g6_2_4_2.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_5_0 : statsWU 175 52 23 = (108000, 10809780, 3616560, 1291062780) := by decide +kernel
 private theorem hst_g6_2_5_1 : statsWU 190 52 23 = (118800, 12786180, 3987060, 1652945580) := by decide +kernel
 private theorem hst_g6_2_5_2 : statsWU 205 57 27 = (154070, 17924634, 5696278, 2501031764) := by decide +kernel
-private def ivs_g6_2_5 : List AQInterval := [⟨2, 177, 4, 646799, 1018440, 67531446794, 67305121461, 0⟩, ⟨2, 182, 4, 1018441, 1340939, 30963458880, 30745561063, 0⟩, ⟨2, 188, 4, 1340940, 1596894, 0, 0, 0⟩, ⟨1, 171, 3, 1596895, 1799990, 44003689881, 43876205241, 0⟩, ⟨2, 186, 3, 1799991, 2171511, 55387611095, 55227718551, 0⟩, ⟨0, 123, 0, 2171512, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_5 : List AQInterval := [⟨2, 176, 4, 647699, 997494, 66723450801, 66498796441, 0⟩, ⟨2, 181, 4, 997495, 1305703, 30071462949, 29855269056, 0⟩, ⟨2, 187, 4, 1305704, 1558299, 0, 0, 0⟩, ⟨1, 170, 3, 1558300, 1729442, 42911692488, 42785351208, 0⟩, ⟨2, 184, 3, 1729443, 1971420, 70743607990, 70580958678, 0⟩, ⟨2, 178, 2, 1971421, 2819980, 176559735566, 176437231688, 0⟩, ⟨0, 123, 0, 2819981, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_5 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g6_2_5 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -523,7 +521,7 @@ private def pSt_g6_2_5 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (154070, 17924634, 5696278, 2501031764)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_5 : checkProfileCanon false 5 6 2 ivs_g6_2_5 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_5) (mask := mask_g6_2_5) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_5) (mask := mask_g6_2_5) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_5 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => subst hi; exact hpT_g6_2_2.symm)
     (by intro i hi; unfold mask_g6_2_5 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_5_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_5_1.symm | inr hi => subst hi; exact hst_g6_2_5_2.symm)
     (by decide +kernel)
@@ -532,7 +530,7 @@ private theorem hst_g6_2_6_0 : statsWU 174 52 23 = (107280, 10683780, 3591860, 1
 private theorem hst_g6_2_6_1 : statsWU 189 52 23 = (118080, 12649380, 3962360, 1626953580) := by decide +kernel
 private theorem hst_g6_2_6_2 : statsWU 204 57 27 = (153202, 17746694, 5663476, 2464554064) := by decide +kernel
 private theorem hst_g6_2_6_3 : statsWU 204 65 29 = (191475, 22537070, 8014240, 3145478780) := by decide +kernel
-private def ivs_g6_2_6 : List AQInterval := [⟨2, 181, 4, 777870, 1209841, 50171446794, 49946844441, 0⟩, ⟨2, 186, 4, 1209842, 1502497, 13603458880, 13387284043, 0⟩, ⟨3, 190, 4, 1502498, 1714624, 28563366402, 28308993019, 0⟩, ⟨1, 174, 3, 1714625, 1995101, 32483689881, 32357348601, 0⟩, ⟨2, 190, 3, 1995102, 2382896, 42967607990, 42807715446, 0⟩, ⟨0, 119, 0, 2382897, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_6 : List AQInterval := [⟨2, 181, 4, 778770, 1187992, 50171446794, 49946844441, 0⟩, ⟨2, 185, 4, 1187993, 1468952, 12711462949, 12496992036, 0⟩, ⟨3, 188, 4, 1468953, 1619940, 25059376489, 24809355417, 0⟩, ⟨3, 192, 4, 1619941, 1815730, 3051376489, 2803539711, 0⟩, ⟨1, 175, 3, 1815731, 2080925, 18815695104, 18692783904, 0⟩, ⟨2, 179, 2, 2080926, 2889249, 163967737626, 163847301324, 0⟩, ⟨0, 119, 0, 2889250, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_6 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_6 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -542,7 +540,7 @@ private def pSt_g6_2_6 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (191475, 22537070, 8014240, 3145478780)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_6 : checkProfileCanon false 6 6 2 ivs_g6_2_6 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_6) (mask := mask_g6_2_6) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_6) (mask := mask_g6_2_6) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_6 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_6 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_6_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_6_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_6_2.symm | inr hi => subst hi; exact hst_g6_2_6_3.symm)
     (by decide +kernel)
@@ -550,7 +548,7 @@ private theorem hpr_g6_2_6 : checkProfileCanon false 6 6 2 ivs_g6_2_6 = true :=
 private theorem hst_g6_2_7_0 : statsWU 173 52 23 = (106560, 10558500, 3567160, 1247214060) := by decide +kernel
 private theorem hst_g6_2_7_1 : statsWU 188 52 23 = (117360, 12513300, 3937660, 1601234460) := by decide +kernel
 private theorem hst_g6_2_7_2 : statsWU 203 57 27 = (152334, 17569622, 5630674, 2428431376) := by decide +kernel
-private def ivs_g6_2_7 : List AQInterval := [⟨2, 185, 4, 908941, 1371931, 32811446794, 32588567421, 0⟩, ⟨2, 189, 4, 1371932, 1610272, 0, 0, 0⟩, ⟨1, 171, 3, 1610273, 1789405, 43987689881, 43860206829, 0⟩, ⟨1, 175, 3, 1789406, 2023265, 33599687284, 33472204232, 0⟩, ⟨2, 190, 3, 2023266, 2353096, 42967607990, 42807715446, 0⟩, ⟨0, 129, 0, 2353097, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_7 : List AQInterval := [⟨2, 184, 4, 909841, 1353644, 32003450801, 31782242401, 0⟩, ⟨2, 188, 4, 1353645, 1575124, 0, 0, 0⟩, ⟨1, 170, 3, 1575125, 1717683, 42907692488, 42781351605, 0⟩, ⟨1, 173, 3, 1717684, 1930117, 31391692488, 31266494568, 0⟩, ⟨1, 177, 3, 1930118, 2152543, 20963689881, 20838491961, 0⟩, ⟨2, 192, 3, 2152544, 2480942, 27611611095, 27454475319, 0⟩, ⟨0, 129, 0, 2480943, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_7 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g6_2_7 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -559,7 +557,7 @@ private def pSt_g6_2_7 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (152334, 17569622, 5630674, 2428431376)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_7 : checkProfileCanon false 7 6 2 ivs_g6_2_7 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_7) (mask := mask_g6_2_7) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_7) (mask := mask_g6_2_7) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_7 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => subst hi; exact hpT_g6_2_2.symm)
     (by intro i hi; unfold mask_g6_2_7 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_7_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_7_1.symm | inr hi => subst hi; exact hst_g6_2_7_2.symm)
     (by decide +kernel)
@@ -567,7 +565,7 @@ private theorem hpr_g6_2_7 : checkProfileCanon false 7 6 2 ivs_g6_2_7 = true :=
 private theorem hst_g6_2_8_0 : statsWU 172 52 23 = (105840, 10433940, 3542460, 1225665180) := by decide +kernel
 private theorem hst_g6_2_8_1 : statsWU 187 52 23 = (116640, 12377940, 3912960, 1575786780) := by decide +kernel
 private theorem hst_g6_2_8_2 : statsWU 202 57 27 = (151466, 17393418, 5597872, 2392661964) := by decide +kernel
-private def ivs_g6_2_8 : List AQInterval := [⟨2, 185, 4, 1040012, 1369252, 32199446794, 31976628162, 0⟩, ⟨2, 189, 4, 1369253, 1606234, 0, 0, 0⟩, ⟨1, 171, 3, 1606235, 1784881, 43963689881, 43836209211, 0⟩, ⟨1, 175, 3, 1784882, 2018808, 33575687284, 33448206614, 0⟩, ⟨1, 179, 3, 2018809, 2311168, 8351692488, 8228781288, 0⟩, ⟨2, 194, 3, 2311169, 2568799, 30587604895, 30427712351, 0⟩, ⟨0, 132, 0, 2568800, 3910000, 267840000000, 267813416880, 0⟩]
+private def ivs_g6_2_8 : List AQInterval := [⟨2, 184, 4, 1040912, 1351858, 31479450801, 31258294408, 0⟩, ⟨2, 189, 4, 1351859, 1589074, 0, 0, 0⟩, ⟨1, 170, 3, 1589075, 1712001, 42895692488, 42769352796, 0⟩, ⟨1, 173, 3, 1712002, 1925884, 31387692488, 31262494965, 0⟩, ⟨1, 177, 3, 1925885, 2149201, 20959689881, 20834492358, 0⟩, ⟨2, 192, 3, 2149202, 2467070, 27611611095, 27454475319, 0⟩, ⟨0, 145, 1, 2467071, 3910000, 168879909020, 168827028620, 0⟩]
 private def mask_g6_2_8 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2)))
 private def pSt_g6_2_8 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -576,7 +574,7 @@ private def pSt_g6_2_8 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 2 => (151466, 17393418, 5597872, 2392661964)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_8 : checkProfileCanon false 8 6 2 ivs_g6_2_8 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_8) (mask := mask_g6_2_8) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_8) (mask := mask_g6_2_8) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_8 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => subst hi; exact hpT_g6_2_2.symm)
     (by intro i hi; unfold mask_g6_2_8 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_8_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_8_1.symm | inr hi => subst hi; exact hst_g6_2_8_2.symm)
     (by decide +kernel)
@@ -585,7 +583,7 @@ private theorem hst_g6_2_9_0 : statsWU 171 52 23 = (105120, 10310100, 3517760, 1
 private theorem hst_g6_2_9_1 : statsWU 186 52 23 = (115920, 12243300, 3888260, 1550609100) := by decide +kernel
 private theorem hst_g6_2_9_2 : statsWU 201 57 27 = (150598, 17218082, 5565070, 2357244092) := by decide +kernel
 private theorem hst_g6_2_9_3 : statsWU 201 65 29 = (188145, 21861080, 7871215, 3008250590) := by decide +kernel
-private def ivs_g6_2_9 : List AQInterval := [⟨2, 188, 4, 1171083, 1516300, 14119450801, 13900017388, 0⟩, ⟨3, 190, 4, 1516301, 1701456, 27223366402, 26969126014, 0⟩, ⟨1, 173, 3, 1701457, 1945678, 31375692488, 31250496156, 0⟩, ⟨1, 178, 3, 1945679, 2198380, 22055687284, 21929349974, 0⟩, ⟨2, 193, 3, 2198381, 2528507, 29079607990, 28921093830, 0⟩, ⟨3, 199, 3, 2528508, 2945387, 42315526681, 42123419175, 0⟩, ⟨0, 119, 0, 2945388, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_9 : List AQInterval := [⟨2, 187, 4, 1171983, 1495095, 13399454830, 13181692390, 0⟩, ⟨3, 189, 4, 1495096, 1646065, 25675371434, 25423282389, 0⟩, ⟨1, 172, 3, 1646066, 1878551, 30331695104, 30207640941, 0⟩, ⟨1, 176, 3, 1878552, 2110588, 19867692488, 19743638325, 0⟩, ⟨2, 191, 3, 2110589, 2348557, 44459604895, 44298335555, 0⟩, ⟨2, 195, 3, 2348558, 2645920, 13723611095, 13567853703, 0⟩, ⟨3, 186, 2, 2645921, 3511863, 194287680691, 194141631934, 0⟩, ⟨0, 119, 0, 3511864, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_9 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_9 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -595,7 +593,7 @@ private def pSt_g6_2_9 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (188145, 21861080, 7871215, 3008250590)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_9 : checkProfileCanon false 9 6 2 ivs_g6_2_9 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_9) (mask := mask_g6_2_9) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_9) (mask := mask_g6_2_9) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_9 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_9 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_9_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_9_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_9_2.symm | inr hi => subst hi; exact hst_g6_2_9_3.symm)
     (by decide +kernel)
@@ -604,7 +602,7 @@ private theorem hst_g6_2_10_0 : statsWU 170 52 23 = (104400, 10186980, 3493060, 
 private theorem hst_g6_2_10_1 : statsWU 185 52 23 = (115200, 12109380, 3863560, 1525699980) := by decide +kernel
 private theorem hst_g6_2_10_2 : statsWU 200 57 27 = (149730, 17043614, 5532268, 2322176024) := by decide +kernel
 private theorem hst_g6_2_10_3 : statsWU 200 65 29 = (187035, 21637970, 7823540, 2963405480) := by decide +kernel
-private def ivs_g6_2_10 : List AQInterval := [⟨2, 190, 4, 1302154, 1605598, 0, 0, 0⟩, ⟨3, 192, 4, 1605599, 1756206, 29551356414, 29292919736, 0⟩, ⟨1, 174, 3, 1756207, 1979512, 32399689881, 32273356938, 0⟩, ⟨1, 178, 3, 1979513, 2266416, 7295695104, 7173927264, 0⟩, ⟨2, 195, 3, 2266417, 2593388, 32099601811, 31938334853, 0⟩, ⟨3, 201, 3, 2593389, 3006890, 47271519170, 47075937914, 0⟩, ⟨0, 123, 0, 3006891, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_10 : List AQInterval := [⟨2, 190, 4, 1303054, 1581390, 0, 0, 0⟩, ⟨3, 191, 4, 1581391, 1709616, 28079361395, 27823048270, 0⟩, ⟨1, 173, 3, 1709617, 1917739, 31351692488, 31226498538, 0⟩, ⟨1, 177, 3, 1917740, 2141524, 20923689881, 20798495931, 0⟩, ⟨1, 181, 3, 2141525, 2337069, 10535687284, 10410493334, 0⟩, ⟨2, 195, 3, 2337070, 2642622, 13723611095, 13567853703, 0⟩, ⟨3, 201, 3, 2642623, 2982917, 47271519170, 47075937914, 0⟩, ⟨0, 123, 0, 2982918, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_10 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_10 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -614,7 +612,7 @@ private def pSt_g6_2_10 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (187035, 21637970, 7823540, 2963405480)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_10 : checkProfileCanon false 10 6 2 ivs_g6_2_10 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_10) (mask := mask_g6_2_10) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_10) (mask := mask_g6_2_10) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_10 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_10 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_10_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_10_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_10_2.symm | inr hi => subst hi; exact hst_g6_2_10_3.symm)
     (by decide +kernel)
@@ -622,7 +620,7 @@ private theorem hpr_g6_2_10 : checkProfileCanon false 10 6 2 ivs_g6_2_10 = true 
 private theorem hst_g6_2_11_1 : statsWU 184 52 23 = (114480, 11976180, 3838860, 1501057980) := by decide +kernel
 private theorem hst_g6_2_11_2 : statsWU 199 57 27 = (148862, 16870014, 5499466, 2287456024) := by decide +kernel
 private theorem hst_g6_2_11_3 : statsWU 199 65 29 = (185925, 21415970, 7775865, 2919005480) := by decide +kernel
-private def ivs_g6_2_11 : List AQInterval := [⟨2, 190, 4, 1433225, 1595892, 0, 0, 0⟩, ⟨3, 193, 4, 1595893, 1772543, 29999351460, 29738903580, 0⟩, ⟨1, 175, 3, 1772544, 2006533, 33367687284, 33240227258, 0⟩, ⟨1, 179, 3, 2006534, 2300408, 8335692488, 8212782876, 0⟩, ⟨2, 195, 3, 2300409, 2589466, 32055601811, 31894339220, 0⟩, ⟨3, 200, 3, 2589467, 2966815, 44495522916, 44301704340, 0⟩, ⟨3, 169, 1, 2966816, 3910000, 307603846025, 307512188253, 0⟩]
+private def ivs_g6_2_11 : List AQInterval := [⟨2, 189, 4, 1434125, 1573064, 0, 0, 0⟩, ⟨3, 192, 4, 1573065, 1729245, 28639356414, 28381010252, 0⟩, ⟨1, 173, 3, 1729246, 1913857, 31307692488, 31182502905, 0⟩, ⟨1, 177, 3, 1913858, 2137715, 20879689881, 20754500298, 0⟩, ⟨1, 181, 3, 2137716, 2333309, 10491687284, 10366497701, 0⟩, ⟨2, 195, 3, 2333310, 2639376, 13723611095, 13567853703, 0⟩, ⟨3, 201, 3, 2639377, 2979983, 47003519170, 46807964513, 0⟩, ⟨3, 169, 1, 2979984, 3910000, 307603846025, 307512188253, 0⟩]
 private def mask_g6_2_11 (i : Nat) : Bool := (i == 1) || ((i == 2) || ((i == 3)))
 private def pSt_g6_2_11 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -631,7 +629,7 @@ private def pSt_g6_2_11 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (185925, 21415970, 7775865, 2919005480)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_11 : checkProfileCanon false 11 6 2 ivs_g6_2_11 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_11) (mask := mask_g6_2_11) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_11) (mask := mask_g6_2_11) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_11 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_11 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_11_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_11_2.symm | inr hi => subst hi; exact hst_g6_2_11_3.symm)
     (by decide +kernel)
@@ -640,7 +638,7 @@ private theorem hst_g6_2_12_0 : statsWU 168 52 23 = (102960, 9942900, 3443660, 1
 private theorem hst_g6_2_12_1 : statsWU 183 52 23 = (113760, 11843700, 3814160, 1476681660) := by decide +kernel
 private theorem hst_g6_2_12_2 : statsWU 198 57 27 = (147994, 16697282, 5466664, 2253082356) := by decide +kernel
 private theorem hst_g6_2_12_3 : statsWU 198 65 29 = (184815, 21195080, 7728190, 2875048370) := by decide +kernel
-private def ivs_g6_2_12 : List AQInterval := [⟨1, 172, 3, 1564296, 1795680, 44583687284, 44455114070, 0⟩, ⟨1, 175, 3, 1795681, 2081717, 18775695104, 18652787874, 0⟩, ⟨2, 191, 3, 2081718, 2363132, 44323604895, 44162349053, 0⟩, ⟨2, 196, 3, 2363133, 2698610, 15175607990, 15018473802, 0⟩, ⟨3, 203, 3, 2698611, 3155664, 26735522916, 26543467020, 0⟩, ⟨0, 148, 1, 3155665, 3910000, 143543909886, 143493887886, 0⟩]
+private def ivs_g6_2_12 : List AQInterval := [⟨3, 193, 4, 1565196, 1726454, 28855351460, 28595017122, 0⟩, ⟨1, 174, 3, 1726455, 1947670, 32235689881, 32109373215, 0⟩, ⟨1, 178, 3, 1947671, 2161789, 21847687284, 21721370618, 0⟩, ⟨2, 192, 3, 2161790, 2452657, 27595611095, 27438476907, 0⟩, ⟨2, 198, 3, 2452658, 2736885, 18167601811, 18007717604, 0⟩, ⟨3, 203, 3, 2736886, 3133519, 26735522916, 26543467020, 0⟩, ⟨3, 188, 2, 3133520, 3692860, 141691690778, 141554866713, 0⟩, ⟨0, 148, 1, 3692861, 3910000, 143543909886, 143493887886, 0⟩]
 private def mask_g6_2_12 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_12 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -650,7 +648,7 @@ private def pSt_g6_2_12 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (184815, 21195080, 7728190, 2875048370)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_12 : checkProfileCanon false 12 6 2 ivs_g6_2_12 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_12) (mask := mask_g6_2_12) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_12) (mask := mask_g6_2_12) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_12 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_12 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_12_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_12_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_12_2.symm | inr hi => subst hi; exact hst_g6_2_12_3.symm)
     (by decide +kernel)
@@ -659,7 +657,7 @@ private theorem hst_g6_2_13_0 : statsWU 167 52 23 = (102240, 9821940, 3418960, 1
 private theorem hst_g6_2_13_1 : statsWU 182 52 23 = (113040, 11711940, 3789460, 1452569580) := by decide +kernel
 private theorem hst_g6_2_13_2 : statsWU 197 57 27 = (147126, 16525418, 5433862, 2219053284) := by decide +kernel
 private theorem hst_g6_2_13_3 : statsWU 197 65 29 = (183705, 20975300, 7680515, 2831531930) := by decide +kernel
-private def ivs_g6_2_13 : List AQInterval := [⟨1, 176, 3, 1695367, 2020679, 34023684698, 33895132922, 0⟩, ⟨1, 180, 3, 2020680, 2325960, 9291689881, 9167650407, 0⟩, ⟨2, 195, 3, 2325961, 2582058, 31891601811, 31730355497, 0⟩, ⟨3, 200, 3, 2582059, 2960861, 43903522916, 43709763096, 0⟩, ⟨3, 208, 3, 2960862, 3396636, 14015515444, 13821755624, 0⟩, ⟨0, 129, 0, 3396637, 3910000, 244800000000, 244775703600, 0⟩]
+private def ivs_g6_2_13 : List AQInterval := [⟨1, 175, 3, 1696267, 1970986, 33063687284, 32936257430, 0⟩, ⟨1, 178, 3, 1970987, 2158522, 21715687284, 21589383719, 0⟩, ⟨1, 181, 3, 2158523, 2375754, 0, 0, 0⟩, ⟨2, 196, 3, 2375755, 2671821, 15151607990, 14994476184, 0⟩, ⟨3, 202, 3, 2671822, 3007247, 48699515444, 48502313237, 0⟩, ⟨3, 208, 3, 3007248, 3374008, 14015515444, 13821755624, 0⟩, ⟨0, 130, 0, 3374009, 3910000, 247680000000, 247655417760, 0⟩]
 private def mask_g6_2_13 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_13 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -669,7 +667,7 @@ private def pSt_g6_2_13 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (183705, 20975300, 7680515, 2831531930)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_13 : checkProfileCanon false 13 6 2 ivs_g6_2_13 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_13) (mask := mask_g6_2_13) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_13) (mask := mask_g6_2_13) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_13 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_13 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_13_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_13_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_13_2.symm | inr hi => subst hi; exact hst_g6_2_13_3.symm)
     (by decide +kernel)
@@ -677,7 +675,7 @@ private theorem hpr_g6_2_13 : checkProfileCanon false 13 6 2 ivs_g6_2_13 = true 
 private theorem hst_g6_2_14_1 : statsWU 181 52 23 = (112320, 11580900, 3764760, 1428720300) := by decide +kernel
 private theorem hst_g6_2_14_2 : statsWU 196 57 27 = (146258, 16354422, 5401060, 2185367072) := by decide +kernel
 private theorem hst_g6_2_14_3 : statsWU 196 65 29 = (182595, 20756630, 7632840, 2788453940) := by decide +kernel
-private def ivs_g6_2_14 : List AQInterval := [⟨1, 179, 3, 1826438, 2200298, 22503684698, 22376276282, 0⟩, ⟨2, 193, 3, 2200299, 2511298, 28927607990, 28769108916, 0⟩, ⟨3, 198, 3, 2511299, 2872696, 38899530464, 38709263847, 0⟩, ⟨3, 206, 3, 2872697, 3330647, 8707522916, 8517256299, 0⟩, ⟨3, 192, 2, 3330648, 3910000, 134559685711, 134421557898, 0⟩]
+private def ivs_g6_2_14 : List AQInterval := [⟨1, 179, 3, 1827338, 2169677, 22503684698, 22376276282, 0⟩, ⟨2, 192, 3, 2169678, 2445359, 27527611095, 27370483656, 0⟩, ⟨2, 196, 3, 2445360, 2668280, 15107607990, 14950480551, 0⟩, ⟨3, 201, 3, 2668281, 2971696, 45843519170, 45648079643, 0⟩, ⟨3, 208, 3, 2971697, 3371282, 13631515444, 13437793736, 0⟩, ⟨3, 192, 2, 3371283, 3910000, 134559685711, 134421557898, 0⟩]
 private def mask_g6_2_14 (i : Nat) : Bool := (i == 1) || ((i == 2) || ((i == 3)))
 private def pSt_g6_2_14 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -686,7 +684,7 @@ private def pSt_g6_2_14 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (182595, 20756630, 7632840, 2788453940)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_14 : checkProfileCanon false 14 6 2 ivs_g6_2_14 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_14) (mask := mask_g6_2_14) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_14) (mask := mask_g6_2_14) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_14 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_14 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_14_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_14_2.symm | inr hi => subst hi; exact hst_g6_2_14_3.symm)
     (by decide +kernel)
@@ -695,7 +693,7 @@ private theorem hst_g6_2_15_0 : statsWU 165 52 23 = (100800, 9582180, 3369560, 1
 private theorem hst_g6_2_15_1 : statsWU 180 52 23 = (111600, 11450580, 3740060, 1405132380) := by decide +kernel
 private theorem hst_g6_2_15_2 : statsWU 195 57 27 = (145390, 16184294, 5368258, 2152021984) := by decide +kernel
 private theorem hst_g6_2_15_3 : statsWU 195 65 29 = (181485, 20539070, 7585165, 2745812180) := by decide +kernel
-private def ivs_g6_2_15 : List AQInterval := [⟨1, 180, 3, 1957509, 2197764, 23135682124, 23007189104, 0⟩, ⟨2, 193, 3, 2197765, 2507820, 28831607990, 28673118444, 0⟩, ⟨3, 198, 3, 2507821, 2786344, 62479519170, 62282428520, 0⟩, ⟨3, 201, 3, 2786345, 3066037, 21139530464, 20951026527, 0⟩, ⟨3, 209, 3, 3066038, 3470153, 0, 0, 0⟩, ⟨0, 172, 2, 3470154, 3910000, 22147815458, 22072354095, 0⟩]
+private def ivs_g6_2_15 : List AQInterval := [⟨1, 179, 3, 1958409, 2163926, 22235684698, 22108302881, 0⟩, ⟨2, 192, 3, 2163927, 2441851, 27459611095, 27302490405, 0⟩, ⟨2, 196, 3, 2441852, 2664840, 15039607990, 14882487300, 0⟩, ⟨3, 201, 3, 2664841, 2969044, 45319519170, 45124131650, 0⟩, ⟨3, 208, 3, 2969045, 3368613, 13179515444, 12985838597, 0⟩, ⟨0, 171, 2, 3368614, 3736302, 32543813746, 32466640916, 0⟩, ⟨0, 150, 1, 3736303, 3910000, 123979910755, 123932175475, 0⟩]
 private def mask_g6_2_15 (i : Nat) : Bool := (i == 0) || ((i == 1) || ((i == 2) || ((i == 3))))
 private def pSt_g6_2_15 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -705,7 +703,7 @@ private def pSt_g6_2_15 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (181485, 20539070, 7585165, 2745812180)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_15 : checkProfileCanon false 15 6 2 ivs_g6_2_15 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_15) (mask := mask_g6_2_15) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_15) (mask := mask_g6_2_15) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_15 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_1.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_15 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_15_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_15_1.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_15_2.symm | inr hi => subst hi; exact hst_g6_2_15_3.symm)
     (by decide +kernel)
@@ -713,7 +711,7 @@ private theorem hpr_g6_2_15 : checkProfileCanon false 15 6 2 ivs_g6_2_15 = true 
 private theorem hst_g6_2_16_0 : statsWU 164 52 23 = (100080, 9463380, 3344860, 1062095580) := by decide +kernel
 private theorem hst_g6_2_16_2 : statsWU 194 57 27 = (144522, 16015034, 5335456, 2119016284) := by decide +kernel
 private theorem hst_g6_2_16_3 : statsWU 194 65 29 = (180375, 20322620, 7537490, 2703604430) := by decide +kernel
-private def ivs_g6_2_16 : List AQInterval := [⟨2, 194, 3, 2088580, 2419465, 47535595680, 47370362692, 0⟩, ⟨2, 198, 3, 2419466, 2749342, 17699601811, 17539764053, 0⟩, ⟨3, 203, 3, 2749343, 3144137, 25307522916, 25115608749, 0⟩, ⟨3, 211, 3, 3144138, 3540010, 0, 0, 0⟩, ⟨0, 173, 2, 3540011, 3910000, 23903813746, 23827498436, 0⟩]
+private def ivs_g6_2_16 : List AQInterval := [⟨2, 193, 3, 2089480, 2369459, 46267598739, 46103706023, 0⟩, ⟨2, 196, 3, 2369460, 2661490, 14943607990, 14786496828, 0⟩, ⟨2, 200, 3, 2661491, 2860015, 2563604895, 2406493733, 0⟩, ⟨3, 205, 3, 2860016, 3187306, 29815515444, 29620187474, 0⟩, ⟨3, 211, 3, 3187307, 3516256, 0, 0, 0⟩, ⟨0, 173, 2, 3516257, 3910000, 23903813746, 23827498436, 0⟩]
 private def mask_g6_2_16 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g6_2_16 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -722,7 +720,7 @@ private def pSt_g6_2_16 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (180375, 20322620, 7537490, 2703604430)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_16 : checkProfileCanon false 16 6 2 ivs_g6_2_16 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_16) (mask := mask_g6_2_16) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_16) (mask := mask_g6_2_16) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_16 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_16 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_16_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_16_2.symm | inr hi => subst hi; exact hst_g6_2_16_3.symm)
     (by decide +kernel)
@@ -730,7 +728,7 @@ private theorem hpr_g6_2_16 : checkProfileCanon false 16 6 2 ivs_g6_2_16 = true 
 private theorem hst_g6_2_17_0 : statsWU 163 52 23 = (99360, 9345300, 3320160, 1042730460) := by decide +kernel
 private theorem hst_g6_2_17_2 : statsWU 193 57 27 = (143654, 15846642, 5302654, 2086348236) := by decide +kernel
 private theorem hst_g6_2_17_3 : statsWU 193 65 29 = (179265, 20107280, 7489815, 2661828470) := by decide +kernel
-private def ivs_g6_2_17 : List AQInterval := [⟨2, 197, 3, 2219651, 2608543, 33647595680, 33483741076, 0⟩, ⟨3, 201, 3, 2608544, 2985541, 44035519170, 43840259087, 0⟩, ⟨3, 208, 3, 2985542, 3386104, 12055515444, 11861950154, 0⟩, ⟨0, 172, 2, 3386105, 3804753, 34187812043, 34109799955, 0⟩, ⟨0, 171, 2, 3804754, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_17 : List AQInterval := [⟨2, 196, 3, 2220551, 2562409, 32379598739, 32217084407, 0⟩, ⟨3, 199, 3, 2562410, 2884573, 39843526681, 39651664521, 0⟩, ⟨3, 206, 3, 2884574, 3300998, 7547522916, 7357371429, 0⟩, ⟨0, 170, 2, 3300999, 3678770, 30711815458, 30635504118, 0⟩, ⟨0, 172, 2, 3678771, 3910000, 10023818906, 9950929706, 0⟩]
 private def mask_g6_2_17 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g6_2_17 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -739,7 +737,7 @@ private def pSt_g6_2_17 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (179265, 20107280, 7489815, 2661828470)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_17 : checkProfileCanon false 17 6 2 ivs_g6_2_17 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_17) (mask := mask_g6_2_17) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_17) (mask := mask_g6_2_17) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_17 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_17 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_17_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_17_2.symm | inr hi => subst hi; exact hst_g6_2_17_3.symm)
     (by decide +kernel)
@@ -747,7 +745,7 @@ private theorem hpr_g6_2_17 : checkProfileCanon false 17 6 2 ivs_g6_2_17 = true 
 private theorem hst_g6_2_18_0 : statsWU 162 52 23 = (98640, 9227940, 3295460, 1023600780) := by decide +kernel
 private theorem hst_g6_2_18_2 : statsWU 192 57 27 = (142786, 15679118, 5269852, 2054016104) := by decide +kernel
 private theorem hst_g6_2_18_3 : statsWU 192 65 29 = (178155, 19893050, 7442140, 2620482080) := by decide +kernel
-private def ivs_g6_2_18 : List AQInterval := [⟨2, 200, 3, 2350722, 2773783, 19759595680, 19597119460, 0⟩, ⟨3, 204, 3, 2773784, 3173831, 26275519170, 26082021767, 0⟩, ⟨3, 211, 3, 3173832, 3528063, 0, 0, 0⟩, ⟨0, 173, 2, 3528064, 3910000, 23803813746, 23727508361, 0⟩]
+private def ivs_g6_2_18 : List AQInterval := [⟨2, 199, 3, 2351622, 2733401, 18491598739, 18330462791, 0⟩, ⟨3, 203, 3, 2733402, 3118338, 24183522916, 23991720306, 0⟩, ⟨3, 210, 3, 3118339, 3470325, 0, 0, 0⟩, ⟨0, 173, 2, 3470326, 3910000, 23803813746, 23727508361, 0⟩]
 private def mask_g6_2_18 (i : Nat) : Bool := (i == 0) || ((i == 2) || ((i == 3)))
 private def pSt_g6_2_18 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -756,14 +754,14 @@ private def pSt_g6_2_18 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (178155, 19893050, 7442140, 2620482080)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_18 : checkProfileCanon false 18 6 2 ivs_g6_2_18 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_18) (mask := mask_g6_2_18) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_18) (mask := mask_g6_2_18) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_18 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => cases hi with | inl h => subst h; exact hpT_g6_2_2.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_18 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_18_0.symm | inr hi => cases hi with | inl h => subst h; exact hst_g6_2_18_2.symm | inr hi => subst hi; exact hst_g6_2_18_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_19_0 : statsWU 161 52 23 = (97920, 9111300, 3270760, 1004705100) := by decide +kernel
 private theorem hst_g6_2_19_3 : statsWU 191 65 29 = (177045, 19679930, 7394465, 2579563040) := by decide +kernel
-private def ivs_g6_2_19 : List AQInterval := [⟨3, 201, 3, 2481793, 2853209, 64483508056, 64281806251, 0⟩, ⟨3, 206, 3, 2853210, 3229460, 29471511739, 29274747026, 0⟩, ⟨0, 169, 2, 3229461, 3648751, 28891817178, 28816369313, 0⟩, ⟨0, 171, 2, 3648752, 3910000, 8319820641, 8247789358, 0⟩]
+private def ivs_g6_2_19 : List AQInterval := [⟨3, 200, 3, 2482693, 2800534, 62747511739, 62547444383, 0⟩, ⟨3, 205, 3, 2800535, 3180146, 27495515444, 27300417734, 0⟩, ⟨3, 209, 3, 3180147, 3428571, 0, 0, 0⟩, ⟨0, 172, 2, 3428572, 3877977, 22011815458, 21936367593, 0⟩, ⟨0, 171, 2, 3877978, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_19 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_19 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -771,14 +769,14 @@ private def pSt_g6_2_19 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (177045, 19679930, 7394465, 2579563040)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_19 : checkProfileCanon false 19 6 2 ivs_g6_2_19 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_19) (mask := mask_g6_2_19) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_19) (mask := mask_g6_2_19) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_19 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_19 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_19_0.symm | inr hi => subst hi; exact hst_g6_2_19_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_20_0 : statsWU 160 52 23 = (97200, 8995380, 3246060, 986041980) := by decide +kernel
 private theorem hst_g6_2_20_3 : statsWU 190 65 29 = (175935, 19467920, 7346790, 2539069130) := by decide +kernel
-private def ivs_g6_2_20 : List AQInterval := [⟨3, 205, 3, 2612864, 3072531, 48431504396, 48229942732, 0⟩, ⟨3, 210, 3, 3072532, 3480425, 0, 0, 0⟩, ⟨0, 173, 2, 3480426, 3910000, 23607813746, 23531527814, 0⟩]
+private def ivs_g6_2_20 : List AQInterval := [⟨3, 204, 3, 2613764, 3032736, 46723508056, 46523568931, 0⟩, ⟨3, 209, 3, 3032737, 3379330, 11711511739, 11516509706, 0⟩, ⟨0, 171, 2, 3379331, 3715115, 32103813746, 32026684586, 0⟩, ⟨0, 173, 2, 3715116, 3910000, 23607813746, 23531527814, 0⟩]
 private def mask_g6_2_20 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_20 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -786,14 +784,14 @@ private def pSt_g6_2_20 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (175935, 19467920, 7346790, 2539069130)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_20 : checkProfileCanon false 20 6 2 ivs_g6_2_20 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_20) (mask := mask_g6_2_20) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_20) (mask := mask_g6_2_20) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_20 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_20_0.symm | inr hi => subst hi; exact hst_g6_2_20_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_21_0 : statsWU 159 52 23 = (96480, 8880180, 3221360, 967609980) := by decide +kernel
 private theorem hst_g6_2_21_3 : statsWU 189 65 29 = (174825, 19257020, 7299115, 2498998130) := by decide +kernel
-private def ivs_g6_2_21 : List AQInterval := [⟨3, 208, 3, 2743935, 3257381, 30671504396, 30471705412, 0⟩, ⟨0, 169, 2, 3257382, 3639636, 28695817178, 28620388766, 0⟩, ⟨0, 171, 2, 3639637, 3910000, 8283820641, 8211792931, 0⟩]
+private def ivs_g6_2_21 : List AQInterval := [⟨3, 208, 3, 2744835, 3222950, 30671504396, 30471705412, 0⟩, ⟨3, 211, 3, 3222951, 3480107, 0, 0, 0⟩, ⟨0, 172, 2, 3480108, 3910000, 9943818906, 9870937646, 0⟩]
 private def mask_g6_2_21 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_21 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -801,14 +799,14 @@ private def pSt_g6_2_21 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (174825, 19257020, 7299115, 2498998130)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_21 : checkProfileCanon false 21 6 2 ivs_g6_2_21 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_21) (mask := mask_g6_2_21) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_21) (mask := mask_g6_2_21) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_21 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_21 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_21_0.symm | inr hi => subst hi; exact hst_g6_2_21_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_22_0 : statsWU 158 52 23 = (95760, 8765700, 3196660, 949407660) := by decide +kernel
 private theorem hst_g6_2_22_3 : statsWU 188 65 29 = (173715, 19047230, 7251440, 2459347820) := by decide +kernel
-private def ivs_g6_2_22 : List AQInterval := [⟨3, 211, 3, 2875006, 3426544, 12911504396, 12713468092, 0⟩, ⟨0, 172, 2, 3426545, 3898599, 21671815458, 21596401338, 0⟩, ⟨0, 173, 2, 3898600, 3910000, 23283813746, 23207559971, 0⟩]
+private def ivs_g6_2_22 : List AQInterval := [⟨3, 211, 3, 2875906, 3391413, 12911504396, 12713468092, 0⟩, ⟨0, 171, 2, 3391414, 3707474, 31703813746, 31626724286, 0⟩, ⟨0, 173, 2, 3707475, 3910000, 23283813746, 23207559971, 0⟩]
 private def mask_g6_2_22 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_22 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -816,14 +814,14 @@ private def pSt_g6_2_22 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (173715, 19047230, 7251440, 2459347820)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_22 : checkProfileCanon false 22 6 2 ivs_g6_2_22 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_22) (mask := mask_g6_2_22) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_22) (mask := mask_g6_2_22) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_22 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_22 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_22_0.symm | inr hi => subst hi; exact hst_g6_2_22_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_23_0 : statsWU 157 52 23 = (95040, 8651940, 3171960, 931433580) := by decide +kernel
 private theorem hst_g6_2_23_3 : statsWU 187 65 29 = (172605, 18838550, 7203765, 2420115980) := by decide +kernel
-private def ivs_g6_2_23 : List AQInterval := [⟨3, 211, 3, 3006077, 3420883, 11375504396, 11177620540, 0⟩, ⟨0, 172, 2, 3420884, 3895320, 21491815458, 21416419203, 0⟩, ⟨0, 171, 2, 3895321, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_23 : List AQInterval := [⟨3, 211, 3, 3006977, 3383540, 11375504396, 11177620540, 0⟩, ⟨0, 171, 2, 3383541, 3703816, 31439813746, 31362750488, 0⟩, ⟨0, 172, 2, 3703817, 3910000, 9799818906, 9726951938, 0⟩]
 private def mask_g6_2_23 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_23 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -831,14 +829,14 @@ private def pSt_g6_2_23 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (172605, 18838550, 7203765, 2420115980)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_23 : checkProfileCanon false 23 6 2 ivs_g6_2_23 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_23) (mask := mask_g6_2_23) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_23) (mask := mask_g6_2_23) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_23 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_23 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_23_0.symm | inr hi => subst hi; exact hst_g6_2_23_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_24_0 : statsWU 156 52 23 = (94320, 8538900, 3147260, 913686300) := by decide +kernel
 private theorem hst_g6_2_24_3 : statsWU 186 65 29 = (171495, 18630980, 7156090, 2381300390) := by decide +kernel
-private def ivs_g6_2_24 : List AQInterval := [⟨3, 213, 3, 3137148, 3499680, 0, 0, 0⟩, ⟨0, 173, 2, 3499681, 3910000, 22799813746, 22723608008, 0⟩]
+private def ivs_g6_2_24 : List AQInterval := [⟨3, 212, 3, 3138048, 3456118, 0, 0, 0⟩, ⟨0, 172, 2, 3456119, 3860309, 21271815458, 21196441038, 0⟩, ⟨0, 172, 2, 3860310, 3910000, 0, 0, 0⟩]
 private def mask_g6_2_24 (i : Nat) : Bool := (i == 0) || ((i == 3))
 private def pSt_g6_2_24 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
@@ -846,59 +844,59 @@ private def pSt_g6_2_24 (i : Nat) : Nat × Nat × Nat × Nat :=
   | 3 => (171495, 18630980, 7156090, 2381300390)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_24 : checkProfileCanon false 24 6 2 ivs_g6_2_24 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_24) (mask := mask_g6_2_24) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_24) (mask := mask_g6_2_24) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_24 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hpT_g6_2_0.symm | inr hi => subst hi; exact hpT_g6_2_3.symm)
     (by intro i hi; unfold mask_g6_2_24 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; cases hi with | inl h => subst h; exact hst_g6_2_24_0.symm | inr hi => subst hi; exact hst_g6_2_24_3.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_25_0 : statsWU 155 52 23 = (93600, 8426580, 3122560, 896164380) := by decide +kernel
-private def ivs_g6_2_25 : List AQInterval := [⟨0, 170, 2, 3268219, 3682404, 29335815458, 29259640686, 0⟩, ⟨0, 172, 2, 3682405, 3910000, 9543818906, 9470977346, 0⟩]
+private def ivs_g6_2_25 : List AQInterval := [⟨0, 169, 2, 3269119, 3583987, 27887817178, 27812468960, 0⟩, ⟨0, 172, 2, 3583988, 3910000, 9543818906, 9470977346, 0⟩]
 private def mask_g6_2_25 (i : Nat) : Bool := (i == 0)
 private def pSt_g6_2_25 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (93600, 8426580, 3122560, 896164380)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_25 : checkProfileCanon false 25 6 2 ivs_g6_2_25 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_25) (mask := mask_g6_2_25) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_25) (mask := mask_g6_2_25) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_25 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g6_2_0.symm)
     (by intro i hi; unfold mask_g6_2_25 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g6_2_25_0.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_26_0 : statsWU 154 52 23 = (92880, 8314980, 3097860, 878866380) := by decide +kernel
-private def ivs_g6_2_26 : List AQInterval := [⟨0, 174, 2, 3399290, 3822318, 34311808667, 34232444000, 0⟩, ⟨0, 172, 2, 3822319, 3910000, 0, 0, 0⟩]
+private def ivs_g6_2_26 : List AQInterval := [⟨0, 173, 2, 3400190, 3761814, 33015810350, 32937242462, 0⟩, ⟨0, 172, 2, 3761815, 3910000, 9363818906, 9290995211, 0⟩]
 private def mask_g6_2_26 (i : Nat) : Bool := (i == 0)
 private def pSt_g6_2_26 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (92880, 8314980, 3097860, 878866380)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_26 : checkProfileCanon false 26 6 2 ivs_g6_2_26 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_26) (mask := mask_g6_2_26) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_26) (mask := mask_g6_2_26) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_26 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g6_2_0.symm)
     (by intro i hi; unfold mask_g6_2_26 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g6_2_26_0.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_27_0 : statsWU 153 52 23 = (92160, 8204100, 3073160, 861790860) := by decide +kernel
-private def ivs_g6_2_27 : List AQInterval := [⟨0, 173, 2, 3530361, 3910000, 21703813746, 21627716786, 0⟩]
+private def ivs_g6_2_27 : List AQInterval := [⟨0, 174, 2, 3531261, 3910000, 23051812043, 22974905203, 0⟩]
 private def mask_g6_2_27 (i : Nat) : Bool := (i == 0)
 private def pSt_g6_2_27 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (92160, 8204100, 3073160, 861790860)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_27 : checkProfileCanon false 27 6 2 ivs_g6_2_27 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_27) (mask := mask_g6_2_27) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_27) (mask := mask_g6_2_27) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_27 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g6_2_0.symm)
     (by intro i hi; unfold mask_g6_2_27 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g6_2_27_0.symm)
     (by decide +kernel)
 
 private theorem hst_g6_2_28_0 : statsWU 152 52 23 = (91440, 8093940, 3048460, 844936380) := by decide +kernel
-private def ivs_g6_2_28 : List AQInterval := [⟨0, 172, 2, 3661432, 3910000, 8879818906, 8807043248, 0⟩]
+private def ivs_g6_2_28 : List AQInterval := [⟨0, 172, 2, 3662332, 3910000, 8879818906, 8807043248, 0⟩]
 private def mask_g6_2_28 (i : Nat) : Bool := (i == 0)
 private def pSt_g6_2_28 (i : Nat) : Nat × Nat × Nat × Nat :=
   match i with
   | 0 => (91440, 8093940, 3048460, 844936380)
   | _ => (0, 0, 0, 0)
 private theorem hpr_g6_2_28 : checkProfileCanon false 28 6 2 ivs_g6_2_28 = true :=
-  checkProfileCanon_of_cache (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_28) (mask := mask_g6_2_28) hyTblLit_eq hyStLit_eq (by decide +kernel)
+  checkProfileFor_of_cache (m := 0) (yTbl := yTblLit) (pTbl := pTbl_g6_2) (ySt := yStLit) (pSt := pSt_g6_2_28) (mask := mask_g6_2_28) hyTblLit_eq hyStLit_eq (by decide +kernel)
     (by intro i hi; unfold mask_g6_2_28 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hpT_g6_2_0.symm)
     (by intro i hi; unfold mask_g6_2_28 at hi; simp only [Bool.or_eq_true, beq_iff_eq] at hi; subst hi; exact hst_g6_2_28_0.symm)
     (by decide +kernel)

@@ -9,16 +9,16 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.17 Bits (`Anchor25Q.lean`)
+# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.22 Bits (`Anchor25Q.lean`)
 
 Proves Theorem 25.Q (adaptive 1-pole quotient + index-2 bonus) over both bands at
-`T = 179,273`, `H = 34,669`, `aMax = 398`:
-- **LO (`1251 ≤ m ≤ 2850`)**: `1 ≤ h ≤ 3`, `2h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,910,000`,
+`T = 179,225`, `H = 34,765`, `aMax = 398`:
+- **LO (`1101 ≤ m ≤ 2550`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,910,000`,
   zero bonus, zero kink, multi-bank pool bounded by `tierBankLo d r h`.
-- **HI (`2851 ≤ m ≤ 3476`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 10`, `r - h ≤ d ≤ 31`, `H ≤ 4,260,000`,
+- **HI (`2551 ≤ m ≤ 3578`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 11`, `r - h ≤ d ≤ 34`, `H ≤ 4,725,000`,
   zero bonus on Tier A, `thm:index2` bonus (`Anchor25QIndex2.lean`) on `r = 2, h = 1, d ≤ 5`,
   exact pole-saving lower bound subsuming the `d = 7` kink, multi-bank pool bounded by
-  `tierBankHi d r h`.
+  `tierBankHi m d r h`.
 
 Exports `tierBankLo`, `tierBankHi`, `anchor_25q_of_poleData`, `anchor_25q_lo_7014`, and
 `anchor_25q_hi_7014` (plus all `Koala7000.Anchor25Q` local quotient and 1-pole lemmas
@@ -48,15 +48,15 @@ open Koala7000.Plucker (jetMon3 triSupportFinset mem_triSupportFinset card_triSu
   singleLift TriWeightedAmbient triWeightedAmbient_le_rect triWeightedAmbient_finite_and_finrank
   singleBlockPoleSpace singleSlice_pole_codim_le_of_simple)
 open Koala7000.Anchor25QCert (T7014 n7014 b7014 p7014 aMax7014 mLoLo mHiLo hMaxLo
-  mLoHi mHiHi hMaxHi BankSpec lamStartExact cofactorLossDirect CertWitness
+  mLoHi mHiHi hiStart hiEnd hMaxHi BankSpec lamStartExact cofactorLossDirect CertWitness
   cert_covers_lo cert_covers_hi b7000 p7000 n7000)
 open scoped Polynomial BigOperators
 
-/-- LO tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`1251 ≤ m ≤ 2850`). -/
+/-- LO tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`1101 ≤ m ≤ 2550`). -/
 abbrev tierBankLo (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankLo d r h
 
-/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`2851 ≤ m ≤ 3476`). -/
-abbrev tierBankHi (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankHi d r h
+/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`2551 ≤ m ≤ 3578`). -/
+abbrev tierBankHi (m d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankHi m d r h
 
 /-! ### 5. Global Assembly (`anchor_25q_of_poleData`, `anchor_25q_lo_7014`, `anchor_25q_hi_7014`) -/
 
@@ -494,7 +494,7 @@ private theorem anchor_25q_bonus_or_mcost
             have hcast_def : (∑ j ∈ I_star, (def1 (vx j) : ℤ)) = ((∑ j ∈ I_star, def1 (vx j) : ℕ) : ℤ) := by push_cast; rfl
             rw [hcast_def]
             have hn : n7014 = 262144 := rfl
-            have hT : T7014 = 179273 := rfl
+            have hT : T7014 = 179225 := rfl
             have hb : b7014 = 131071 := rfl
             omega
           have hmul_p2 := mul_le_mul_of_nonneg_left hdef_ge hp2_nn
@@ -1351,8 +1351,8 @@ private theorem anchor_25q_sol_partner
       rw [hev_mul_G, hM_zero, zero_mul]
 
 /-- **Unified Adaptive 1-Pole Quotient Theorem (`anchor_25q_of_poleData`):**
-Handles both LO (`isHi = false`, `1251 ≤ m ≤ 2850`, zero bonus) and HI (`isHi = true`,
-`2851 ≤ m ≤ 3476`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 179,273`. -/
+Handles both LO (`isHi = false`, `1101 ≤ m ≤ 2550`, zero bonus) and HI (`isHi = true`,
+`2551 ≤ m ≤ 3578`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 179,225`. -/
 theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
     (hmLo : (if isHi then mLoHi else mLoLo) ≤ m)
     (hmHi : m ≤ (if isHi then mHiHi else mHiLo))
@@ -1360,15 +1360,15 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
     (hnode : ∀ j : I, (Dpole.block 0).eval (nodeL j) ≠ 0)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
-    (hd : (exactCaps (b7000 + m) θ).1 ≤ (if isHi then 31 else 28))
-    (hr : (exactCaps (b7000 + m) θ).2.1 ≤ (if isHi then 10 else 9))
+    (hd : (exactCaps (b7000 + m) θ).1 ≤ (if isHi then 34 else 28))
+    (hr : (exactCaps (b7000 + m) θ).2.1 ≤ (if isHi then 11 else 9))
     (hh_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.1)
-    (hh : (exactCaps (b7000 + m) θ).2.2.1 ≤ (if isHi then 4 else 3))
+    (hh : (exactCaps (b7000 + m) θ).2.2.1 ≤ 4)
     (ha_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + m) θ).2.2.2.1 ≤ aMax7014)
     (hH : (exactCaps (b7000 + m) θ).2.2.2.2 ≤ (if isHi then hMaxHi else hMaxLo)) :
     let (d, r, h, a, _) := exactCaps (b7000 + m) θ
-    let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
+    let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi m d r h else tierBankLo d r h
     ∃ (Vs : Finset Source2) (G : Source2),
       Vs.card ≤ (if isHi = true ∧ r = 2 ∧ h = 1 ∧ d ≤ 5 then 2 else 0) ∧
       (∀ V ∈ Vs, V ≠ 0 ∧ IsOnePole V ∧
@@ -1393,10 +1393,18 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
   set h := (exactCaps k θ).2.2.1
   set a := (exactCaps k θ).2.2.2.1
   set H := (exactCaps k θ).2.2.2.2
-  set mLo := if isHi then mLoHi else mLoLo
-  set mHi := if isHi then mHiHi else mHiLo
+  set mLo := if isHi then hiStart m d r h else mLoLo
+  set mHi := if isHi then hiEnd m d r h else mHiLo
   set hMax := if isHi then hMaxHi else hMaxLo
-  set tb := if isHi then tierBankHi d r h else tierBankLo d r h
+  have hmLo : mLo ≤ m := by
+    dsimp only [mLo]
+    cases isHi <;> simp only [↓reduceIte, Bool.false_eq_true, hiStart] at hmLo ⊢
+    all_goals (try split_ifs) <;> omega
+  have hmHi : m ≤ mHi := by
+    dsimp only [mHi]
+    cases isHi <;> simp only [↓reduceIte, Bool.false_eq_true, hiEnd] at hmHi ⊢
+    all_goals (try split_ifs) <;> omega
+  set tb := if isHi then tierBankHi m d r h else tierBankLo d r h
   set D_t := tb.1
   set w_t := tb.2.1
   set u_t := tb.2.2.1
@@ -1405,13 +1413,9 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
   have hθne : θ ≠ 0 := hprim.1
   have hP5_ne : toPoly5 θ ≠ 0 := toPoly5_ne_zero hθ1 hθne
   have hP5_nonempty : (toPoly5 θ).support.Nonempty := MvPolynomial.support_nonempty.mpr hP5_ne
-  have hDt_le390 : D_t ≤ 390 := by
-    dsimp only [D_t, tb]
-    cases isHi <;> simp only [tierBankLo, tierBankHi, Koala7000.Anchor25QCert.tierBankLo,
-      Koala7000.Anchor25QCert.tierBankHi, ↓reduceIte, Bool.false_eq_true] <;> split_ifs <;> omega
   have hmHi_lt_p : mHi < K1.p := by
     change mHi < p7000
-    dsimp only [mHi]; cases isHi <;> simp only [↓reduceIte, Bool.false_eq_true, mHiHi, mHiLo, p7000] <;> omega
+    dsimp only [mHi]; cases isHi <;> simp only [↓reduceIte, Bool.false_eq_true, hiEnd, mHiHi, mHiLo, p7000] <;> (try split_ifs) <;> omega
   have hhMax_lt_p : hMax < p7000 := by
     dsimp only [hMax]; cases isHi <;> simp only [↓reduceIte, Bool.false_eq_true, hMaxHi, hMaxLo, p7000] <;> omega
   have hr_ge_2h : 2 * h ≤ r := by
@@ -1625,21 +1629,18 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
         rw [hb_eq]; omega
     have hlam_hi : lamN ≤ hMax := by omega
     have hH_le_lam : H ≤ lamN + (d + r) * m := by omega
-    have hcw : CertWitness isHi d r h a lamN := by
+    have hcw : CertWitness m isHi d r h a lamN := by
       cases isHi with
-      | false => exact cert_covers_lo hh_pos hh hr_ge_2h hr hd_ge_rh hd ha_pos ha hlam_lo hlam_hi
-      | true => exact cert_covers_hi hh_pos hh hr_ge_2h hr hd_ge_rh hd ha_pos ha hlam_lo hlam_hi
+      | false => exact cert_covers_lo m hh_pos hh hr_ge_2h hr hd_ge_rh hd ha_pos ha hlam_lo hlam_hi
+      | true => exact cert_covers_hi m hh_pos hh hr_ge_2h hr hd_ge_rh hd ha_pos ha hlam_lo hlam_hi
     obtain ⟨bk, s, c, bonusMode, mcNum, p2Num, p3Num,
-        hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, _hwD_bk, _hwD2, haM_bk,
+        hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, _hwD_bk, _hwD2, haM_bk, hbkD_le_bkA,
         hbonus_prop, _hmc_nn, hp2_nn, hp3_nn, hW_pos, hW_lt_p, hfv_bounds, hsurp⟩ := hcw
     have hD_t' : bk.D ≤ D_t := hD_t
     have hw_t' : bk.w ≤ w_t := hw_t
     have hu_t' : bk.u ≤ u_t := hu_t
     have hA_t' : bk.A ≤ A_t := hA_t
     have hW_lt_p' : (s * T7014 - c * lamN) + (bk.D + bk.w) * mHi + hMax < p7000 := hW_lt_p
-    have hbkD_le_bkA : bk.D ≤ bk.A := by
-      have : bk.D ≤ 390 := le_trans hD_t' hDt_le390
-      unfold aMax7014 at haM_bk; omega
     have hbranch := anchor_25q_bonus_or_mcost isHi Crt wordL hmLo rfl hpoleSave_le_H hnode
       hsum_mult hmult_pos hdvd_root hθ1 hθne hθ_rect hθ_wt rfl hvx_le hIstar0_card hIstar0_le_lam
       hbonus_prop hp2_nn hp3_nn hfv_bounds
@@ -1655,18 +1656,18 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
       exact ⟨∅, G, by simp, by simp, hGne, hG1p, hGndvd, hGamb,
         fun z S hits hres hS hcard hhits hθ0 => Or.inr (hGvan z S hits hres hS hcard hhits hθ0)⟩
 
-/-- **Family-Level Adaptive 1-Pole Quotient Theorem (LO Band, `1251 ≤ m ≤ 2850`, 70.17 Bits):**
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (LO Band, `1101 ≤ m ≤ 2550`, 70.22 Bits):**
 Zero bonus, zero kink! Wraps `anchor_25q_of_poleData false` for any anchored model/family `(M, F)`
-at `T = 179,273`, `H = 34,669`. -/
-theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179273 M Γ)
-    (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 2850)
+at `T = 179,225`, `H = 34,765`. -/
+theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179225 M Γ)
+    (hlo : 1101 ≤ M.overhead) (hhi : M.overhead ≤ 2550)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 28)
     (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 9)
     (hh_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1)
-    (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 3)
+    (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 4)
     (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 398)
     (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 3910000) :
@@ -1707,24 +1708,24 @@ theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
   · rw [hVs_empty] at hV; exact absurd hV (Finset.notMem_empty V)
   · exact hG0
 
-/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `2851 ≤ m ≤ 3476`, 70.17 Bits):**
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `2551 ≤ m ≤ 3578`, 70.22 Bits):**
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
-`T = 179,273`, `H = 34,669`. -/
-theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179273 M Γ)
-    (hlo : 2851 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+`T = 179,225`, `H = 34,765`. -/
+theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34765 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179225 M Γ)
+    (hlo : 2551 ≤ M.overhead) (hhi : M.overhead ≤ 3578)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
-    (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 31)
-    (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 10)
+    (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 34)
+    (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 11)
     (hh_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1)
     (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 4)
     (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 398)
-    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4260000) :
+    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4725000) :
     let (d, r, h, a, _) := exactCaps (b7000 + M.overhead.toNat) θ
-    let (D_t, w_t, u_t, A_t) := tierBankHi d r h
+    let (D_t, w_t, u_t, A_t) := tierBankHi M.overhead.toNat d r h
     ∃ (Vs : Finset Source2) (G : Source2),
       Vs.card ≤ (if r = 2 ∧ h = 1 ∧ d ≤ 5 then 2 else 0) ∧
       (∀ V ∈ Vs, V ≠ 0 ∧ IsOnePole V ∧

@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Merge03Price
 import ProximityPrize.SubmissionLower.Port79_01
 
 /-!
-One contact estimate covers all positive overheads through 1250.
+One contact estimate covers all positive overheads through 1100.
 The pair and the message bound use the same family of scalar polynomials.
 -/
 set_option Elab.async false
@@ -48,12 +48,12 @@ theorem price_contact {s : K → K[X]} {w : I → K} {r : ℕ} (high : 13072 ≤
   have used : (Γ ∩ E).card ≤ 59600 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179273 ≤ N)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1250) : Contact Γ F.scalar 13072 :=
+theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179225 ≤ N)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1100) : Contact Γ F.scalar 13072 :=
   Koala7000.Height1640.family_contact1640 M F ha lo (by omega)
 
-theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179273 ≤ N)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1250) :
+theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179225 ≤ N)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1100) :
     Γ.card ≤ 272670297925251266 :=
   by
     have hm : Part19.Messages6979 M.word Γ F.scalar := by
@@ -66,7 +66,7 @@ theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ)
           (F.mark γ hγ).scalar_hits⟩
     exact price_contact (le_refl 13072) hm (family_contact M F ha lo hi)
 
-theorem through1640 : Part01.WindowBound 1 1250 272670297925251266 :=
+theorem through1640 : Part01.WindowBound 1 1100 272670297925251266 :=
   fun _ _ M _ F lo hi => priced M F (by decide) lo hi
 
 end
