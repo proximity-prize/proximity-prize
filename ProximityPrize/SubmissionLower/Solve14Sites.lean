@@ -6,7 +6,7 @@ import ProximityPrize.SubmissionLower.Solve14Slope
 The observation map in Part11 is specialized here to the low degree
 bound, the original scalar map and an arbitrary subset of its labels.
 Each common hit supplies one evaluation, leaving a Taylor prefix of
-length 132712 minus the number of common hits.
+length 132680 minus the number of common hits.
 The physical derivative numerators are divided by their factorials and
 padded to one common denominator for the Taylor functional.
 -/
@@ -34,12 +34,12 @@ variable {w:I → K} {s:Scalar} {Δ Γ:Labels} {g:Row 4}
 section Interpolation
 variable {F:Type} [Field F]
 def observations (ι:K →+* F) (t:F) (U:Finset I) :
-    Polynomial.degreeLT F 132712 →ₗ[F] ((Fin (132712-U.card) → F) × (U → F)):=
+    Polynomial.degreeLT F 132680 →ₗ[F] ((Fin (132680-U.card) → F) × (U → F)):=
   LinearMap.prod
-    (LinearMap.pi fun j:Fin (132712-U.card) =>
+    (LinearMap.pi fun j:Fin (132680-U.card) =>
       (Polynomial.lcoeff F j.val).comp
-        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 132712).subtype))
-    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 132712)
+        ((Polynomial.taylor t).comp (Polynomial.degreeLT F 132680).subtype))
+    (FrobeniusLocator.Strata.boundedEvaluation (fun i:U => ι (node i.val)) 132680)
 
 theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (U:Finset I): (observations ι t U).ker = ⊥ :=by
@@ -50,7 +50,7 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
   by_contra hne
   have hdeg:= (Polynomial.natDegree_lt_iff_degree_lt hne).mpr
     (Polynomial.mem_degreeLT.mp p.property)
-  have hdvd:Polynomial.X^(132712-U.card) ∣ Polynomial.taylor t p.val:=by
+  have hdvd:Polynomial.X^(132680-U.card) ∣ Polynomial.taylor t p.val:=by
     apply Polynomial.X_pow_dvd_iff.mpr
     intro j hj
     exact congrFun (congrArg Prod.fst hp) ⟨j,hj⟩
@@ -76,24 +76,24 @@ theorem observations_ker (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
 
 theorem site_functional (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
     (hs:Messages6979 w Δ s) (i:I) :
-    ∃ c:F,∃ a:Fin (132712-(commonHits w Δ s).card) → F,
+    ∃ c:F,∃ a:Fin (132680-(commonHits w Δ s).card) → F,
       ∀ z ∈ Δ,c + ∑ j,a j * (Polynomial.taylor t ((s z).map ι)).coeff j.val =
         ι ((s z).eval (node i)) - ι (w i):=by
   let U:=commonHits w Δ s
-  let L:=132712 - U.card
+  let L:=132680 - U.card
   obtain ⟨back,hback⟩:= (observations ι t U).exists_leftInverse_of_injective
     (observations_ker ι t ht U)
   let ev: ((Fin L → F) × (U → F)) →ₗ[F] F:=
-    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 132712).subtype.comp back)
+    (Polynomial.leval (ι (node i))).comp ((Polynomial.degreeLT F 132680).subtype.comp back)
   let given (u:U):=ι (w u.val)
   let vec (j:Fin L): ((Fin L → F) × (U → F)):= (Pi.single j 1,0)
   refine ⟨ev (0,given) - ι (w i),fun j => ev (vec j),?_⟩
   intro z hz
   let f:=s z
-  have hd:f.natDegree ≤ 132711:=hs.degree z hz
-  have hlt:f.natDegree < 132712:=Nat.lt_succ_of_le hd
-  have hdeg:f.degree < 132712:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
-  let p:Polynomial.degreeLT F 132712:=
+  have hd:f.natDegree ≤ 132679:=hs.degree z hz
+  have hlt:f.natDegree < 132680:=Nat.lt_succ_of_le hd
+  have hdeg:f.degree < 132680:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
+  let p:Polynomial.degreeLT F 132680:=
     ⟨f.map ι,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hdeg)⟩
   let entry (j:Fin L):= (Polynomial.taylor t (f.map ι)).coeff j.val
   have heq:observations ι t U p =
@@ -315,14 +315,14 @@ theorem site (hm:Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) (fit:FlowFit g b j)
     (row: ∀ a ∈ Δ,atJet g (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,openCoord g ∉ point s a) (many:1 < Δ.card) (i:I) :
-    let l:=132712-(commonHits w Δ s).card
+    let l:=132680-(commonHits w Δ s).card
     ∃ x ∈ (chartSlices GenericField hb hj).space l,∀ a ∈ Δ,
       x ∈ point s a ↔ (s a).eval (node i) = w i:=by
   intro l
   obtain ⟨c,a,ha⟩:=site_functional constMap centre away hm i
-  have hl:l ≤ 132712:=Nat.sub_le 132712 (commonHits w Δ s).card
+  have hl:l ≤ 132680:=Nat.sub_le 132680 (commonHits w Δ s).card
   exact siteAux (s:=s) (w:=w) (Δ:=Δ) hb hj fit row reg i l
-    (hl.trans (by decide:132712 ≤ 133500)) c a ha
+    (hl.trans (by decide:132680 ≤ 133500)) c a ha
 
 end Reads
 end

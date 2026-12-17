@@ -37,9 +37,9 @@ Proves the `G = 0` (`deg_{z-fiber}(diffDiv) = 0`) case of Theorem 22.J for ALL t
    Writing `φ⁻¹ Y = P / Q` with `IsCoprime P Q` in `F'[X]` and `m(w) = min (ord_w P) (ord_w Q)`
    gives `deg_{FiberX}(poleDivElem Y) = -deg_{F'}(m) =: D₀`, and for every `(x₀, w₀) ∈ L × L`
    either `#{γ ∈ Γ_C | s_γ(x₀) = w₀} ≤ D₀` or `#{γ ∈ Γ_C | s_γ(x₀) ≠ w₀} ≤ D₀`.
-4. **Combinatorial Double Counting (`card_le_eleven_mul_deg_poleDiv3Cap_of_G_eq_zero`):**
+4. **Combinatorial Double Counting (`card_le_scaled_deg_poleDiv3Cap_of_G_eq_zero`):**
    Double-counting agreeing/disagreeing pairs on the `2^18 = 262144` KoalaBear evaluation nodes
-   with agreement `≥ 179400` and degree `≤ 134361` forces `Γ_C.card < 7 * a ≤ 11 * a`.
+   with agreement `≥ 179322` and degree `≤ 134446` forces `Γ_C.card < 7 * a ≤ (49 / 5) * a`.
 -/
 
 namespace ZeroVertDiff7000
@@ -1496,15 +1496,15 @@ open K1 (K)
 open K1_14 (L liftPoly)
 
 /-- Pure combinatorial double-counting lemma on `P1.I` (`|P1.I| = 2^18 = 262144`):
-if each `γ ∈ Γ_C` has a distinct polynomial `s_γ : L[X]` of degree `≤ 134361` matching `wordL` on
-at least `179400` of the `262144` distinct nodes, and at every node `i` either `c_i ≤ a` or
+if each `γ ∈ Γ_C` has a distinct polynomial `s_γ : L[X]` of degree `≤ 134446` matching `wordL` on
+at least `179322` of the `262144` distinct nodes, and at every node `i` either `c_i ≤ a` or
 `Γ_C.card - c_i ≤ a` (`1 ≤ a`), then `Γ_C.card < 7 * a`. -/
 lemma double_count_lt_seven_mul {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L[X])
     (hs_inj : Set.InjOn s_of Γ_C)
-    (hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 134361)
+    (hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 134446)
     (nodeL : P1.I → L) (hnode_inj : Function.Injective nodeL)
     (wordL : P1.I → L)
-    (hagree : ∀ γ ∈ Γ_C, 179400 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
+    (hagree : ∀ γ ∈ Γ_C, 179322 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
     (a : ℕ) (ha_pos : 1 ≤ a)
     (hdich : ∀ i : P1.I,
       (Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i).card ≤ a ∨
@@ -1514,14 +1514,14 @@ lemma double_count_lt_seven_mul {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L
   let N : ℕ := Γ_C.card
   let A : ι → Finset P1.I := fun γ => Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i
   let S : P1.I → Finset ι := fun i => Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i
-  -- For any distinct `γ₁, γ₂ ∈ Γ_C`, `|(A γ₁) \ (A γ₂)| ≥ 179400 - 134361 = 45039`!
-  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 45039 ≤ (A γ₁ \ A γ₂).card := by
+  -- For any distinct `γ₁, γ₂ ∈ Γ_C`, `|(A γ₁) \ (A γ₂)| ≥ 179322 - 134446 = 44876`!
+  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 44876 ≤ (A γ₁ \ A γ₂).card := by
     intro γ₁ hγ₁ γ₂ hγ₂ hne
     let dPoly : L[X] := s_of γ₁ - s_of γ₂
     have hd_ne : dPoly ≠ 0 := sub_ne_zero.mpr fun h => hne (hs_inj hγ₁ hγ₂ h)
-    have hd_deg : dPoly.natDegree ≤ 134361 :=
+    have hd_deg : dPoly.natDegree ≤ 134446 :=
       (Polynomial.natDegree_sub_le _ _).trans (max_le (hs_deg γ₁ hγ₁) (hs_deg γ₂ hγ₂))
-    have hinter_le : (A γ₁ ∩ A γ₂).card ≤ 134361 := by
+    have hinter_le : (A γ₁ ∩ A γ₂).card ≤ 134446 := by
       have hroots_sub : (A γ₁ ∩ A γ₂).image nodeL ⊆ dPoly.roots.toFinset := by
         intro x hx
         obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
@@ -1535,10 +1535,10 @@ lemma double_count_lt_seven_mul {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L
         _ ≤ dPoly.roots.toFinset.card := Finset.card_le_card hroots_sub
         _ ≤ dPoly.roots.card := Multiset.toFinset_card_le _
         _ ≤ dPoly.natDegree := Polynomial.card_roots' dPoly
-        _ ≤ 134361 := hd_deg
+        _ ≤ 134446 := hd_deg
     have hsplit : (A γ₁ \ A γ₂).card + (A γ₁ ∩ A γ₂).card = (A γ₁).card :=
       Finset.card_sdiff_add_card_inter (A γ₁) (A γ₂)
-    have hA1 : 179400 ≤ (A γ₁).card := hagree γ₁ hγ₁
+    have hA1 : 179322 ≤ (A γ₁).card := hagree γ₁ hγ₁
     omega
   -- Double count triples `(i, γ₁, γ₂)` with `γ₁ ∈ S i` and `γ₂ ∈ Γ_C \ S i`:
   have hdouble : ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card =
@@ -1579,12 +1579,12 @@ lemma double_count_lt_seven_mul {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L
             · simp only [h1, false_and, ↓reduceIte, Finset.sum_const_zero]
           rw [Finset.sum_congr rfl hinner, Finset.sum_ite, Finset.sum_const_zero, add_zero,
             Finset.sum_const, smul_eq_mul]
-  -- Lower bound: `45039 * N * (N - 1) ≤ LHS`!
-  have hlo : 45039 * (N * (N - 1)) ≤
+  -- Lower bound: `44876 * N * (N - 1) ≤ LHS`!
+  have hlo : 44876 * (N * (N - 1)) ≤
       ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card := by
-    calc 45039 * (N * (N - 1))
-        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 45039 := by
-          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 45039 = (N - 1) * 45039 := fun γ₁ hγ₁ => by
+    calc 44876 * (N * (N - 1))
+        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 44876 := by
+          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 44876 = (N - 1) * 44876 := fun γ₁ hγ₁ => by
             rw [Finset.sum_const, Finset.card_erase_of_mem hγ₁, smul_eq_mul]
           rw [Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul]; ring
       _ ≤ ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card :=
@@ -1614,24 +1614,24 @@ lemma double_count_lt_seven_mul {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L
         ≤ ∑ _i : P1.I, a * (N - a) := Finset.sum_le_sum fun i _ => hterm i
       _ = Fintype.card P1.I * (a * (N - a)) := by simp
       _ = 262144 * (a * (N - a)) := by rw [hcard_I]
-  -- Contradiction: `45039 * (7 * a * (N - a)) ≤ 45039 * N * (N - 1) ≤ 262144 * a * (N - a)`!
+  -- Contradiction: `44876 * (7 * a * (N - a)) ≤ 44876 * N * (N - 1) ≤ 262144 * a * (N - a)`!
   have hcmp : 7 * a * (N - a) ≤ N * (N - 1) :=
     Nat.mul_le_mul hge (by omega)
   have hpos_prod : 1 ≤ a * (N - a) := by
     have : 1 ≤ N - a := by omega
     nlinarith
-  have hfinal : 45039 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
-    (Nat.mul_le_mul_left 45039 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
-  have hrew : 45039 * (7 * a * (N - a)) = 315273 * (a * (N - a)) := by ring
+  have hfinal : 44876 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
+    (Nat.mul_le_mul_left 44876 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
+  have hrew : 44876 * (7 * a * (N - a)) = 314132 * (a * (N - a)) := by ring
   rw [hrew] at hfinal
   nlinarith
 
 /-- **Main `G = 0` Bound for `IsolatedJet22J`:**
-When `G = deg_{z-fiber}(diffDiv) = 0`, `(Γ_C.card : ℚ) ≤ 10 * (Divisor.deg (poleDiv3Cap hC) : ℚ)`! -/
-theorem card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero
-    {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179400 M Γ)
-    (hoh_lo : 1641 ≤ M.overhead) (hoh_hi : M.overhead ≤ 3290)
+When `G = deg_{z-fiber}(diffDiv) = 0`, `(Γ_C.card : ℚ) ≤ (49 / 5) * (Divisor.deg (poleDiv3Cap hC) : ℚ)`! -/
+theorem card_le_scaled_deg_poleDiv3Cap_of_G_eq_zero
+    {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179322 M Γ)
+    (hoh_lo : 1609 ≤ M.overhead) (hoh_hi : M.overhead ≤ 3375)
     {L0 : ℕ × ℕ × ℕ} {C : Ideal Poly4}
     (hC : IsolatedCurve22J (131071 + M.overhead.toNat) L0 C)
     (hG0 : Divisor.deg (RatFunc L) (FiberZ L (CurveK C hC))
@@ -1648,7 +1648,7 @@ theorem card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero
           algebraMap (RatFunc L) (FiberX L (CurveK C hC))
             (algebraMap (Polynomial L) (RatFunc L) (liftPoly (F.scalar γ)))) < 1) :
     (Γ_C.card : ℚ) ≤
-      10 * (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := by
+      (49 / 5) * (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := by
   let Yk : FiberX L (CurveK C hC) := evalFX hC (MvPolynomial.X (0 : Fin 4))
   have hYk_ne : Yk ≠ 0 := fun h0 =>
     hC.dom_Y Polynomial.X Polynomial.X_ne_zero (by
@@ -1685,7 +1685,7 @@ theorem card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero
   have hs_inj : Set.InjOn s_of Γ_C := fun γ₁ hγ₁ γ₂ hγ₂ h =>
     F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
       (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective h)
-  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 134361 := fun γ hγ => by
+  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 134446 := fun γ hγ => by
     dsimp only [s_of, liftPoly]
     rw [Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
     rcases (F.mark γ (hΓ_sub hγ)).scalar_degree with h0 | hle
@@ -1697,7 +1697,7 @@ theorem card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero
     (algebraMap K L).injective.comp P1.node.injective
   let wordL : P1.I → L := fun i => algebraMap K L (M.word i)
   have hagree : ∀ γ ∈ Γ_C,
-      179400 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
+      179322 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
     intro γ hγ
     let B := (F.mark γ (hΓ_sub hγ)).bad
     have hsub : B.support ⊆ Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i := by
@@ -1726,9 +1726,10 @@ theorem card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero
   have hlt : Γ_C.card < 7 * a :=
     double_count_lt_seven_mul Γ_C s_of hs_inj hs_deg nodeL hnode_inj wordL hagree a ha_pos hdich
   rw [← ha_cast]
-  have hnat : Γ_C.card ≤ 10 * a := by omega
-  have hq : (Γ_C.card : ℚ) ≤ ((10 * a : ℕ) : ℚ) := Nat.cast_le.mpr hnat
-  simpa using hq
+  have hnat : Γ_C.card ≤ 7 * a := by omega
+  have hq : (Γ_C.card : ℚ) ≤ ((7 * a : ℕ) : ℚ) := Nat.cast_le.mpr hnat
+  push_cast at hq ⊢
+  linarith [Nat.cast_nonneg (α := ℚ) a]
 
 end ZeroVertDiffCounting
 

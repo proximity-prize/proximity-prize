@@ -20,7 +20,7 @@ def base (b j:ℕ):=1966000000000000 * (b + 5*j) / 121
 def extra (b j:ℕ):=478500000000000 * (b + 5*j) / 63
 def fee (b j e:ℕ):=base b j + if e ≤ 89 then extra b j else 0
 
-def lam:ℝ:=262144 * 132712 / 179390
+def lam:ℝ:=262144 * 132680 / 179322
 def curve (b:ℕ):ℝ:= (b:ℝ)^2 * (2*lam+1)
 def sr (b j:ℕ):ℝ:=2*lam*(Part26.q0 b j:ℝ)/4
 def rr (b j e:ℕ):ℝ:=2*lam*((Part26.q0 b j:ℝ)+2) / ((e:ℝ)-1)
@@ -141,10 +141,10 @@ section Numbers
 
 def den (a i:ℕ):=a * max 1 i
 def num (a i:ℕ):=max (32160 * max 1 i) (13920 * a)
-def scale (a i:ℕ):=144 * 179390 * den a i
-def unitCost (a i b:ℕ):=b*b*144*(2*(262144*132712)+179390)*den a i
-def shortCost (a i n:ℕ):=2*(262144*132712)*num a i*n
-def longCost (a i n:ℕ):=8*(262144*132712)*(num a i+2*den a i)*n
+def scale (a i:ℕ):=144 * 179322 * den a i
+def unitCost (a i b:ℕ):=b*b*144*(2*(262144*132680)+179322)*den a i
+def shortCost (a i n:ℕ):=2*(262144*132680)*num a i*n
+def longCost (a i n:ℕ):=8*(262144*132680)*(num a i+2*den a i)*n
 
 def graphBill (a i b j:ℕ):=
   b^2*unitCost a i b +
@@ -191,8 +191,8 @@ private theorem curve_bound (a i:ℕ) (hb:x ≤ b) :
     (scale a i:ℝ) * curve x ≤ unitCost a i b:=by
   unfold curve unitCost scale lam
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
-  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*132712)+179390)*(den a i:ℝ) ≤
-    (b:ℝ)*b*144*(2*(262144*132712)+179390)*(den a i:ℝ) by gcongr)
+  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*132680)+179322)*(den a i:ℝ) ≤
+    (b:ℝ)*b*144*(2*(262144*132680)+179322)*(den a i:ℝ) by gcongr)
   exact le_of_eq (by ring)
 
 private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
@@ -207,7 +207,7 @@ private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   have ht:=hp.trans (mul_le_mul_of_nonneg_right hq (Nat.cast_nonneg _))
   unfold shortCost scale sr lam
   simp only [Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (2*(262144*132712)) * ht
+  linear_combination (2*(262144*132680)) * ht
 
 private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
     (he:11 ≤ e) (hc:36 * p ≤ n) :
@@ -226,7 +226,7 @@ private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   rw [Nat.cast_sub (show 1 ≤ e by omega),Nat.cast_one,
     mul_assoc,mul_right_comm _ p,div_mul_cancel₀ _ (sub_ne_zero.mpr he'.ne')]
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (8*(262144*132712)) * ht
+  linear_combination (8*(262144*132680)) * ht
 
 private theorem widen {u v n t:ℕ} (hd:0 < d) (he:d ≤ e)
     (h:u*d + v ≤ n*d) (hnt:n ≤ t):u*e + v ≤ t*e:=by

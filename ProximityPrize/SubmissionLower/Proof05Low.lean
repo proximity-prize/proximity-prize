@@ -165,7 +165,7 @@ theorem allocate (good:Part21.Good w Γ s) (hp:Point Γ s R)
   exact ⟨⟨D,A,hA,fun f => Classical.choose (ex f),fun f => Classical.choose_spec (ex f)⟩⟩
 
 theorem family_allocation {u:P1.Words} {del:Finset P1.I}
-    {M:P1.ModelAt 34377 u del} (F:P1.FamilyAt 179390 M Γ) (hi:M.overhead ≤ 1640)
+    {M:P1.ModelAt 34377 u del} (F:P1.FamilyAt 179322 M Γ) (hi:M.overhead ≤ 1608)
     (seed:Labels) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
     ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 70 ∧ H.factors.card ≤ 4 ∧

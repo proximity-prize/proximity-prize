@@ -466,7 +466,7 @@ end Simplex
 
 section Prefix
 abbrev supportSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=586102793702348689
+abbrev mass:ℕ:=588000000000000000
 
 def third (b j:ℕ):=max 1 (j - 2*b)
 
@@ -611,8 +611,8 @@ section Rates
     two inequalities pay the stable direct and lower charts at q₀ = 95.
     All fractions are cleared using A = 179597 and D = 133499. -/
 theorem low_rates :
-    let a:ℕ:=179390
-    let d:ℕ:=132712
+    let a:ℕ:=179322
+    let d:ℕ:=132680
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)

@@ -1,8 +1,5 @@
-import ProximityPrize.SubmissionLower.IsolatedJetPrice7004
-import ProximityPrize.SubmissionLower.MiddleBanks7000
 import ProximityPrize.SubmissionLower.FloorBeforeFrob7000
-import ProximityPrize.SubmissionLower.QuotientPartner7004
-import ProximityPrize.SubmissionLower.MiddlePrice7004Core
+import ProximityPrize.SubmissionLower.Anchor25Q
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -14,8 +11,8 @@ set_option backward.isDefEq.respectTransparency false
 # Two-Donor Decoupled Cascade (`26.C`) and 10-Stage Abel Ladder (`Cascade26A.lean`)
 
 Formalizes the two-donor decoupled cascade bound `(26.C)` and the 10-stage Abel prefix-max
-ladder for KoalaBear 70.04 bits (`T = 179400`, `1641 ≤ M.overhead ≤ 3290`), parameterized by
-`Koala7000.IsolatedJet22J.IsolatedJetPriceSpec7004`:
+ladder for KoalaBear 70.12 bits (`T = 179322`, `1609 ≤ M.overhead ≤ 3375`), parameterized by
+`Koala7000.IsolatedJet22J.IsolatedJet22JSpec`:
 
 1. Computable pure-`Nat` ceiling-safe ordinary-basis rates (`pairRatesNat`) and 10-stage Abel
    summation (`abel_prefix_sum_le`).
@@ -23,10 +20,10 @@ ladder for KoalaBear 70.04 bits (`T = 179400`, `1641 ≤ M.overhead ≤ 3290`), 
    the improved curve envelope (`curveDeg_envelope_26C`).
 3. Pair bound theorem (`cascade_pair_bound`, Theorem `(26.C)`): decomposes `V(P1, P2)` into
    special surfaces (`O_0`) and residual surfaces, applies `select_typeI_typeII`,
-   `exists_combined_H0_cut`, `exists_four_slice_data`, `IsolatedJetPriceSpec7004`, `curve_nonfull_count`,
+   `exists_combined_H0_cut`, `exists_four_slice_data`, `IsolatedJet22JSpec`, `curve_nonfull_count`,
    `surface_cycle_mult_gen`, `surface_25V_exc_gen`, and `surface_26F_good_gen`.
 4. Full 10-stage ladder (`cascade_ladder_bound`, supporting both distinct `(H0', H1')` and
-   self-cascade `(H1', H1')` for the high-static-content box of `win5`): UFD prime factorization
+   self-cascade `(H1', H1')` for the selected static-content boxes): UFD prime factorization
    of `P1 0`, Hasse divisibility transport through `P1 1..8`, and terminal closure at stage 9
    via `D2 θ` (moving slope primes) and `Anchor25Q.anchor_25q_7000` (moving positive-`E` primes).
 -/
@@ -44,8 +41,8 @@ open K1_13_6_2_4_1 (Grade)
 open Low48BentCycle (Family diagonalExponents mixedDegree gradedIdeal diagonalIdeal
   gradedIdeal_homogeneous diagonal_hilbert)
 open Koala6971.Order2 (Source2 evalAt2 sourceHasse2)
-open Koala7000.IsolatedJet22J (p7000 jetCost7004 BaseField Poly4 Support3Cap jetPoint
-  deg3Cap IsolatedCurve22J IsolatedJetPriceSpec7004)
+open Koala7000.IsolatedJet22J (p7000 Kcost0 BaseField Poly4 Support3Cap jetPoint
+  deg3Cap IsolatedCurve22J IsolatedJet22JSpec)
 open Koala7000.Bezout3Cap (Cap3 Class3 Chamber3 addCap3 scaleCap3 addClass3 scaleClass3
   zeroCap3 unitCap3 zeroClass3 unitClass3 UClass J0Class Y0Class leCap3 leClass3
   maxCap3 maxClass3 env3 J3 M3 M3Z cap3Z I3 chamber3_zero chamber3_unit chamber3_U
@@ -87,7 +84,13 @@ open scoped Polynomial BigOperators Pointwise
 
 /-! ### Section 1: Computable `(26.C)` Rates and 10-Stage Abel Summation -/
 
-export Koala7000.MiddlePrice7004 (eAxis coord4)
+/-- The four ordinary coordinate-axis classes `e_d, e_t, e_u, e_a`. -/
+def eAxis : Fin 4 → Class3 :=
+  ![((1, 0, 0), 0), ((0, 1, 0), 0), ((0, 0, 1), 0), ((0, 0, 0), 1)]
+
+/-- Extract the 4 ordinary coordinates `(d, t, u, a)` of a `Class3`. -/
+def coord4 (c : Class3) : Fin 4 → ℕ :=
+  ![c.1.1, c.1.2.1, c.1.2.2, c.2]
 
 theorem I3_decomp_left (x y c3 c4 : Class3) :
     I3 x y c3 c4 =
@@ -146,7 +149,125 @@ theorem I3_axis_nonneg (i : Fin 4) {y c3 c4 : Class3}
     have h0c : M3Z (cap3Z (0, 0, 0)) (cap3Z y.1) (cap3Z c3.1) = 0 := by unfold M3Z cap3Z; ring
     rw [h0a, h0b, h0c]; simp [M3] at hm ⊢; exact hm
 
-export Koala7000.MiddlePrice7004 (pairL0 pairDcl pairN pairA1hat pairGuardsBool pairRatesNat)
+/-- Isolated-jet degree cap `L_0 = p + q + C_0 - (3, 2, 1)`. -/
+def pairL0 (p q C0 : Cap3) : Cap3 :=
+  (p.1 + q.1 + C0.1 - 3, p.2.1 + q.2.1 + C0.2.1 - 2, p.2.2 + q.2.2 + C0.2.2 - 1)
+
+/-- Envelope class `D = max(r_0 * a_1, A_1)` in ordinary coordinates. -/
+def pairDcl (C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 : ℕ) : Class3 :=
+  let r0 := g0 + 1
+  (maxCap3 (scaleCap3 r0 C0) C1, max (r0 * (B0 + (B0 - 1) * p7000)) (B1 * (p7000 + 1)))
+
+/-- Clipped residual envelope `N = env3(K * L_0 - 10000 * D_jet)`. -/
+def pairN (k : ℕ) (p q C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 : ℕ) : Cap3 :=
+  let L0 := pairL0 p q C0
+  let K := Kcost0 k L0.1
+  let Djet := (pairDcl C0 B0 g0 C1 B1).1
+  env3 ((K : ℤ) * L0.1 - 10000 * Djet.1)
+    ((K : ℤ) * L0.2.1 - 10000 * Djet.2.1)
+    ((K : ℤ) * L0.2.2 - 10000 * Djet.2.2)
+
+/-- Numerator of `r_1 * A_1^hat`: `(C_1, B_1 + floor(B_1 / r_1) * r_1 * p7000)`. -/
+def pairA1hat (C1 : Cap3) (B1 g1 : ℕ) : Class3 :=
+  let r1 := g1 + 1
+  (C1, B1 + (B1 / r1) * r1 * p7000)
+
+def naturalVolume (x y z : Cap3) : ℕ :=
+  x.1 * ((y.2.1 - y.2.2) * z.2.2 + z.2.1 * y.2.2) +
+  x.2.1 * ((y.1 - y.2.1) * z.2.2 + (z.1 - z.2.1) * y.2.2) +
+  x.2.2 * ((y.1 - y.2.1) * (z.2.1 - z.2.2) + (z.1 - z.2.1) * (y.2.1 - y.2.2) +
+    (y.2.1 - y.2.2) * (z.2.1 - z.2.2))
+
+def rateM3 (x y z : Cap3) : ℤ :=
+  if y.2.2 ≤ y.2.1 ∧ y.2.1 ≤ y.1 ∧ z.2.2 ≤ z.2.1 ∧ z.2.1 ≤ z.1
+    then (naturalVolume x y z : ℤ) else M3 x y z
+
+def rateI3 (w x y z : Class3) : ℤ :=
+  if x.1.2.2 ≤ x.1.2.1 ∧ x.1.2.1 ≤ x.1.1 ∧
+     y.1.2.2 ≤ y.1.2.1 ∧ y.1.2.1 ≤ y.1.1 ∧ z.1.2.2 ≤ z.1.2.1 ∧ z.1.2.1 ≤ z.1.1
+    then ((w.2 * naturalVolume x.1 y.1 z.1 +
+      x.2 * naturalVolume w.1 y.1 z.1 +
+      y.2 * naturalVolume w.1 x.1 z.1 +
+      z.2 * naturalVolume w.1 x.1 y.1 : ℕ) : ℤ)
+    else I3 w x y z
+
+private theorem naturalVolume_cast (x y z : Cap3) (hy : y.2.2 ≤ y.2.1) (hY : y.2.1 ≤ y.1)
+    (hz : z.2.2 ≤ z.2.1) (hZ : z.2.1 ≤ z.1) :
+    (naturalVolume x y z : ℤ) = M3 x y z := by
+  unfold naturalVolume M3 M3Z cap3Z
+  dsimp only
+  push_cast [Nat.cast_sub hy, Nat.cast_sub hY, Nat.cast_sub hz, Nat.cast_sub hZ]
+  ring
+
+private theorem rateM3_eq (x y z : Cap3) : rateM3 x y z = M3 x y z := by
+  unfold rateM3
+  split
+  · rename_i h
+    exact naturalVolume_cast _ _ _ h.1 h.2.1 h.2.2.1 h.2.2.2
+  · rfl
+
+private theorem rateI3_eq (w x y z : Class3) : rateI3 w x y z = I3 w x y z := by
+  unfold rateI3
+  split
+  · rename_i h
+    obtain ⟨hx,hX,hy,hY,hz,hZ⟩ := h
+    simp only [Nat.cast_add, Nat.cast_mul, naturalVolume_cast _ y.1 z.1 hy hY hz hZ,
+      naturalVolume_cast _ x.1 z.1 hx hX hz hZ, naturalVolume_cast _ x.1 y.1 hx hX hy hY,
+      I3]
+  · rfl
+
+/-- Exact computable guard predicate for a `(26.C)` pair step. -/
+def pairGuardsBool (k : ℕ) (xbar y : Class3) (C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 g1 : ℕ) : Bool :=
+  let L0 := pairL0 xbar.1 y.1 C0
+  let R0 : Class3 := (C0, B0)
+  let R1 : Class3 := (C1, B1)
+  decide (1 ≤ g0) &&
+  decide (1 ≤ g1) &&
+  decide (1 ≤ B0) &&
+  decide (B0 < p7000) &&
+  decide (1 ≤ B1) &&
+  decide (B1 < p7000) &&
+  decide (1 ≤ xbar.1.2.2) &&
+  decide (xbar.1.1 < p7000) &&
+  decide (1 ≤ y.1.2.2) &&
+  decide (1 ≤ y.2) &&
+  decide (1 ≤ L0.2.2) &&
+  decide (L0.2.2 ≤ L0.2.1) &&
+  decide (L0.2.1 ≤ L0.1) &&
+  decide (xbar.1.1 + y.1.1 + C0.1 ≤ L0.1 + 3) &&
+  decide (xbar.1.2.1 + y.1.2.1 + C0.2.1 ≤ L0.2.1 + 2) &&
+  decide (xbar.1.2.2 + y.1.2.2 + C0.2.2 ≤ L0.2.2 + 1) &&
+  decide (8 * k * L0.1 < p7000) &&
+  decide (rateM3 xbar.1 y.1 J0Class.1 < (p7000 : ℤ)) &&
+  decide (rateI3 xbar y Y0Class J0Class < (p7000 : ℤ)) &&
+  decide (rateM3 xbar.1 y.1 C0 < (p7000 : ℤ)) &&
+  decide (rateI3 xbar y R0 Y0Class < (p7000 : ℤ)) &&
+  decide (rateI3 xbar y R1 Y0Class < (p7000 : ℤ))
+
+/-- Pure-`Nat` ceiling-safe ordinary-basis rates `(r_d, r_t, r_u, r_a)` for `(26.C)`. -/
+def pairRatesNat (k : ℕ) (xbar y : Class3) (C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 g1 : ℕ) : Fin 4 → ℕ :=
+  let r0 := g0 + 1
+  let r1 := g1 + 1
+  let L0 := pairL0 xbar.1 y.1 C0
+  let K := Kcost0 k L0.1
+  let A0 : Class3 := (C0, B0 * (p7000 + 1))
+  let R0 : Class3 := (C0, B0)
+  let R1 : Class3 := (C1, B1)
+  let Dcl := pairDcl C0 B0 g0 C1 B1
+  let N := pairN k xbar.1 y.1 C0 B0 g0 C1 B1
+  let A1hat := pairA1hat C1 B1 g1
+  let b0n := max g0 (2 * B0 - 2)
+  let b1n := max g1 (2 * B1 - 2)
+  let den := r0 * r1 * g0 * g1 * 10000
+  fun i =>
+    let z := eAxis i
+    let off := (rateI3 z y J0Class J0Class + rateI3 z y J0Class Y0Class +
+      (p7000 : ℤ) * rateI3 z y J0Class UClass + (Cstat k : ℤ) * rateI3 z y UClass (xbar.1, 0) +
+      rateI3 z y A0 J0Class + rateI3 z y A0 UClass).toNat
+    let num := (rateI3 z y A0 Dcl).toNat * (r1 * g0 * g1 * 10000) +
+      (rateI3 z y A1hat (N, 0)).toNat * (r0 * g0 * g1) +
+      ((b0n * g1 * (rateI3 z y R0 (L0, 0)).toNat + b1n * g0 * (rateI3 z y R1 (L0, 0)).toNat) * K) * (r0 * r1)
+    off + (num + den - 1) / den
 
 /-- Exact rational `(26.C)` pair cost expression on class `x`. -/
 noncomputable def pairCostQ (k : ℕ) (x xbar y : Class3) (C0 : Cap3) (B0 g0 : ℕ)
@@ -154,7 +275,7 @@ noncomputable def pairCostQ (k : ℕ) (x xbar y : Class3) (C0 : Cap3) (B0 g0 : �
   let r0 := g0 + 1
   let r1 := g1 + 1
   let L0 := pairL0 xbar.1 y.1 C0
-  let K := jetCost7004 k L0.1
+  let K := Kcost0 k L0.1
   let A0 : Class3 := (C0, B0 * (p7000 + 1))
   let R0 : Class3 := (C0, B0)
   let R1 : Class3 := (C1, B1)
@@ -180,7 +301,7 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar y : Class3} {C0 C1 : Cap3} {B0 g
   let r0 := g0 + 1
   let r1 := g1 + 1
   let L0 := pairL0 xbar.1 y.1 C0
-  let K := jetCost7004 k L0.1
+  let K := Kcost0 k L0.1
   let A0 : Class3 := (C0, B0 * (p7000 + 1))
   let R0 : Class3 := (C0, B0)
   let R1 : Class3 := (C1, B1)
@@ -279,6 +400,7 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar y : Class3} {C0 C1 : Cap3} {B0 g
       exact_mod_cast hnat
     have hr_eq : (pairRatesNat k xbar y C0 B0 g0 C1 B1 g1 i : ℚ) =
         (off : ℚ) + (((num + den - 1) / den : ℕ) : ℚ) := by
+      simp only [pairRatesNat, rateI3_eq]
       change ((off + (num + den - 1) / den : ℕ) : ℚ) = _
       push_cast; rfl
     rw [hr_eq, hoff_eq]
@@ -917,11 +1039,11 @@ theorem curveDeg_decomp {C : Ideal Poly4} (hdim : DimLE4 C 1) {c : Class3} (hc :
 theorem curveDeg_envelope_26C {C : Ideal Poly4} (hdim : DimLE4 C 1)
     {k : ℕ} {p q C0 C1 : Cap3} {B0 g0 B1 : ℕ}
     (hL0 : Chamber3 (pairL0 p q C0)) (hC0 : Chamber3 C0) (hC1 : Chamber3 C1) :
-    ((jetCost7004 k (pairL0 p q C0).1 : ℚ) / 10000) * curveDeg C (pairL0 p q C0, 0) ≤
+    ((Kcost0 k (pairL0 p q C0).1 : ℚ) / 10000) * curveDeg C (pairL0 p q C0, 0) ≤
       curveDeg C (pairDcl C0 B0 g0 C1 B1) +
         (1 / 10000 : ℚ) * curveDeg C (pairN k p q C0 B0 g0 C1 B1, 0) := by
   let L0 := pairL0 p q C0
-  let K := jetCost7004 k L0.1
+  let K := Kcost0 k L0.1
   let Dcl := pairDcl C0 B0 g0 C1 B1
   let N := pairN k p q C0 B0 g0 C1 B1
   have hD_ch : Chamber3 Dcl.1 := chamber3_max (chamber3_scale hC0 (g0 + 1)) hC1
@@ -1099,72 +1221,72 @@ lemma minimalPrime_surfCut_dim1 {S C : Ideal Poly4} (hP : S.IsPrime) (hdim2 : Di
   rw [dimLE4_iff_hilbert_le hmin.isPrime.ne_top, dimLE4_iff_hilbert_le hmin.isPrime.ne_top]
   omega
 
-private lemma jetCost7004_mono_k {kM k L : ℕ} (hk : kM ≤ k) (hguard : 8 * k * L < p7000) :
-    jetCost7004 kM L ≤ jetCost7004 k L := by
-  unfold jetCost7004
-  have hnum_le : p7000 - 8 * k * L ≤ p7000 - 8 * kM * L := by
-    have : 8 * kM * L ≤ 8 * k * L := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hk)
+private lemma Kcost0_mono_k {kM k L : ℕ} (hk : kM ≤ k) (hguard : 8 * k * L < p7000) :
+    Kcost0 kM L ≤ Kcost0 k L := by
+  unfold Kcost0
+  have hnum_le : 2 * p7000 - 15 * k * L ≤ 2 * p7000 - 15 * kM * L := by
+    have : 15 * kM * L ≤ 15 * k * L := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hk)
     omega
-  have hnum_pos : 0 < p7000 - 8 * k * L := by omega
+  have hnum_pos : 0 < 2 * p7000 - 15 * k * L := by
+    have he : 8 * (k * L) < p7000 := by simpa only [Nat.mul_assoc] using hguard
+    rw [Nat.mul_assoc]; omega
   apply max_le_max_left
-  set n1 := p7000 - 8 * kM * L
-  set n2 := p7000 - 8 * k * L
+  set n1 := 2 * p7000 - 15 * kM * L
+  set n2 := 2 * p7000 - 15 * k * L
   have hn1_pos : 0 < n1 := by omega
   have h1sq : 0 < n1 * n1 := Nat.mul_pos hn1_pos hn1_pos
   have h2sq : 0 < n2 * n2 := Nat.mul_pos hnum_pos hnum_pos
-  have hcross : (4 * p7000 * (p7000 + n1)) * (n2 * n2) ≤
-      (4 * p7000 * (p7000 + n2)) * (n1 * n1) := by
+  have hcross : (4 * (2 * p7000) * (2 * p7000 + n1)) * (n2 * n2) ≤
+      (4 * (2 * p7000) * (2 * p7000 + n2)) * (n1 * n1) := by
     have h1 : n2 * n2 ≤ n1 * n1 := Nat.mul_le_mul hnum_le hnum_le
     have h2 : n2 * (n1 * n2) ≤ n1 * (n1 * n2) := Nat.mul_le_mul_right _ hnum_le
-    linarith only [Nat.mul_le_mul_left (4 * p7000 * p7000) h1,
-      Nat.mul_le_mul_left (4 * p7000) h2]
-  set q2 := (10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 - 1) / (n2 * n2)
-  have hq2_ge : 10000 * (4 * p7000 * (p7000 + n2)) ≤ q2 * (n2 * n2) := by
-    have h1 := Nat.div_add_mod (10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 - 1) (n2 * n2)
-    have h2 := Nat.mod_lt (10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 - 1) h2sq
+    nlinarith
+  set q2 := (10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 - 1) / (n2 * n2)
+  have hq2_ge : 10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) ≤ q2 * (n2 * n2) := by
+    have h1 := Nat.div_add_mod (10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 - 1) (n2 * n2)
+    have h2 := Nat.mod_lt (10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 - 1) h2sq
     have h3 : n2 * n2 * q2 = q2 * (n2 * n2) := mul_comm _ _
-    have h4 : 10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 - 1 + 1 =
-        10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 := by omega
-    have h5 : q2 * (n2 * n2) + (10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 - 1) % (n2 * n2) + 1 =
-        10000 * (4 * p7000 * (p7000 + n2)) + n2 * n2 := by rw [← h3, h1, h4]
+    have h4 : 10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 - 1 + 1 =
+        10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 := by omega
+    have h5 : q2 * (n2 * n2) + (10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 - 1) % (n2 * n2) + 1 =
+        10000 * (4 * (2 * p7000) * (2 * p7000 + n2)) + n2 * n2 := by rw [← h3, h1, h4]
     omega
-  have hmul1 : 10000 * (4 * p7000 * (p7000 + n1)) * (n2 * n2) ≤
-      q2 * (n1 * n1) * (n2 * n2) := by
-    linarith only [Nat.mul_le_mul_left 10000 hcross, Nat.mul_le_mul_right (n1 * n1) hq2_ge]
-  have hmul2 : 10000 * (4 * p7000 * (p7000 + n1)) ≤ q2 * (n1 * n1) :=
+  have hmul1 : 10000 * (4 * (2 * p7000) * (2 * p7000 + n1)) * (n2 * n2) ≤
+      q2 * (n1 * n1) * (n2 * n2) := by nlinarith
+  have hmul2 : 10000 * (4 * (2 * p7000) * (2 * p7000 + n1)) ≤ q2 * (n1 * n1) :=
     Nat.le_of_mul_le_mul_right hmul1 h2sq
   rw [Nat.div_le_iff_le_mul_add_pred h1sq]
-  have hsub : 10000 * (4 * p7000 * (p7000 + n1)) + n1 * n1 - 1 =
-      10000 * (4 * p7000 * (p7000 + n1)) + (n1 * n1 - 1) := by omega
+  have hsub : 10000 * (4 * (2 * p7000) * (2 * p7000 + n1)) + n1 * n1 - 1 =
+      10000 * (4 * (2 * p7000) * (2 * p7000 + n1)) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 
-private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134361) (hk : kM ≤ k) :
+private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134446) (hk : kM ≤ k) :
     Cstat kM ≤ Cstat k := by
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 179400 := rfl
-    have hdiff : n7000 - T7000 = 82744 := by decide
+    have hT : T7000 = 179322 := rfl
+    have hdiff : n7000 - T7000 = 82822 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 45038 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 44876 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 45038 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44876 := by
         rw [hdiff]
-        have h1 : 2 * kM * 82744 + 90076 ≤ 4 * kM * 45038 := by
-          have hA : 2 * kM * 82744 = 165488 * kM := by ring
-          have hB : 4 * kM * 45038 = 180152 * kM := by ring
+        have h1 : 2 * kM * 82822 + 89752 ≤ 4 * kM * 44876 := by
+          have hA : 2 * kM * 82822 = 165644 * kM := by ring
+          have hB : 4 * kM * 44876 = 179504 * kM := by ring
           rw [hA, hB]
-          have hC : 90076 ≤ 14664 * kM :=
-            le_trans (by decide : 90076 ≤ 14664 * 131071) (Nat.mul_le_mul_left 14664 hkM_lo)
-          calc 165488 * kM + 90076 ≤ 165488 * kM + 14664 * kM := Nat.add_le_add_left hC _
-            _ = 180152 * kM := by ring
-        have h2 : (4 * kM - 2) * 45038 + 90076 = 4 * kM * 45038 := by
-          calc (4 * kM - 2) * 45038 + 90076
-              = (4 * kM - 2) * 45038 + 2 * 45038 := rfl
-            _ = (4 * kM - 2 + 2) * 45038 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 45038 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 89752 ≤ 13860 * kM :=
+            le_trans (by decide : 89752 ≤ 13860 * 131071) (Nat.mul_le_mul_left 13860 hkM_lo)
+          calc 165644 * kM + 89752 ≤ 165644 * kM + 13860 * kM := Nat.add_le_add_left hC _
+            _ = 179504 * kM := by ring
+        have h2 : (4 * kM - 2) * 44876 + 89752 = 4 * kM * 44876 := by
+          calc (4 * kM - 2) * 44876 + 89752
+              = (4 * kM - 2) * 44876 + 2 * 44876 := rfl
+            _ = (4 * kM - 2 + 2) * 44876 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 44876 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1173,21 +1295,21 @@ private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM 
     omega
   rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk) (le_max_left _ _)
 
-private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134361) :
+private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134446) :
     cpConst kM ≤ cpConst k := by
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 179400 := rfl
-    have hdiff : n7000 - T7000 = 82744 := by decide
+    have hT : T7000 = 179322 := rfl
+    have hdiff : n7000 - T7000 = 82822 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 45038 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 44876 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 45038 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44876 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 82744 (show 2 * kM + 8 ≤ 2 * 134361 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 82822 (show 2 * kM + 8 ≤ 2 * 134446 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega
@@ -1196,16 +1318,16 @@ private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134361) :
   rw [hcp_eq]; exact le_max_left _ _
 
 /-- **Theorem `(26.C)`: Two-Donor Decoupled Cascade Pair Bound (`cascade_pair_bound`).**
-Given an anchored model/family `(M, F)` at `T = 179400` (`1641 ≤ M.overhead ≤ 3290`),
+Given an anchored model/family `(M, F)` at `T = 179322` (`1609 ≤ M.overhead ≤ 3375`),
 coprime polynomials `(P1, P2)` (`P1` irreducible of class `x ≤ xbar`, `P2` of class `y`, `¬ P1 ∣ P2`),
 two static-stripped symmetric donors `(H0', C0, B0, g0)` and `(H1', C1, B1, g1)` vanishing with all
-mixed Hasse tests on every shift `γ ∈ Γ_pair`, and `IsolatedJetPriceSpec7004`, the retained shift count
+mixed Hasse tests on every shift `γ ∈ Γ_pair`, and `IsolatedJet22JSpec`, the retained shift count
 on `V(P1, P2)` satisfies `(Γ_pair.card : ℚ) ≤ ∑ i : Fin 4, pairRatesNat ... i * coord4 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3290)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1609 ≤ M.overhead) (hhi : M.overhead ≤ 3375)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
-    (h22J : IsolatedJetPriceSpec7004)
+    (h22J : IsolatedJet22JSpec)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x xbar y : Class3} (hx : Chamber3 x.1) (hxbar : Chamber3 xbar.1) (hy : Chamber3 y.1)
     (hle_x : leClass3 x xbar)
@@ -1230,7 +1352,7 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
   classical
   -- Unpack all guards from `pairGuardsBool = true`.
   unfold pairGuardsBool at hguards
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hguards
+  simp only [Bool.and_eq_true, decide_eq_true_eq, rateM3_eq, rateI3_eq] at hguards
   rcases hguards with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hg0, hg1⟩, hB0_pos⟩, hB0_lt⟩, hB1_pos⟩, hB1_lt⟩,
     hxbar_u⟩, hxbar_lt⟩, hy_u⟩, hy_a⟩, hL0_u⟩, hL0_t⟩, hL0_d⟩, hsum_d⟩, hsum_t⟩, hsum_u⟩,
     heps_k⟩, hg_J0U⟩, hg_Y0J0⟩, hg_C0⟩, hg_R0Y0⟩, hg_R1Y0⟩
@@ -1252,8 +1374,8 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
   have hcov_xy : leClass3 unitClass3 (addClass3 x y) := by
     have hy1 := hy.1; have hy2 := hy.2
     simp only [leClass3, leCap3, addClass3, addCap3, unitClass3, unitCap3]; omega
-  -- Monotonicity of `jetCost7004` and `Cstat` in `kM ≤ k`:
-  have hK_le : jetCost7004 kM L0.1 ≤ jetCost7004 k L0.1 := jetCost7004_mono_k hk heps_k
+  -- Monotonicity of `Kcost0` and `Cstat` in `kM ≤ k`:
+  have hK_le : Kcost0 kM L0.1 ≤ Kcost0 k L0.1 := Kcost0_mono_k hk heps_k
   have hCstat_le : Cstat kM ≤ Cstat k := Cstat_mono_mid (by dsimp only [kM, b7000]; omega) (by dsimp only [kM, b7000]; omega) hk
   -- Step 1: Decompose `AllMin := (Ideal.span {P1, P2}).minimalPrimesFinset` into special + residual surfaces!
   let J12 : Ideal Poly4 := Ideal.span {P1, P2}
@@ -1589,7 +1711,7 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
   -- Step 4: Per-surface bound on EVERY `S ∈ Surfs`!
   let beta0 : ℚ := max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ))
   let beta1 : ℚ := max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))
-  let K : ℕ := jetCost7004 k L0.1
+  let K : ℕ := Kcost0 k L0.1
   let surfRHS (S : Ideal Poly4) : ℚ :=
     mixedDeg3 ![J0Class, A0, unitClass3, unitClass3] S {0, 1} +
     mixedDeg3 ![UClass, A0, unitClass3, unitClass3] S {0, 1} +
@@ -1915,7 +2037,7 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
         (fun γ hγ f hf => RingHom.mem_ker.mp ((Finset.mem_filter.mp hγ).2 hf))
       rw [deg3Cap_eq_curveDeg (hCurves_props C hC).2.2.1 hL0_ch] at h1
       have hdeg_nn : 0 ≤ curveDeg C (L0, 0) := mixedDeg3_nonneg _ C {0} (by simpa using (hCurves_props C hC).2.2.1)
-      have hK_Q : (jetCost7004 kM L0.1 : ℚ) ≤ (K : ℚ) := by exact_mod_cast hK_le
+      have hK_Q : (Kcost0 kM L0.1 : ℚ) ≤ (K : ℚ) := by exact_mod_cast hK_le
       have h1' : (10000 : ℚ) * ((Γ_onC C).card : ℚ) ≤ (K : ℚ) * curveDeg C (L0, 0) := by
         have hcast : ((10000 * (Γ_onC C).card : ℕ) : ℚ) = (10000 : ℚ) * ((Γ_onC C).card : ℚ) := by push_cast; ring
         rw [← hcast]; exact h1.trans (mul_le_mul_of_nonneg_right hK_Q hdeg_nn)
@@ -2890,16 +3012,17 @@ private lemma exists_primitive_source2_of_poly4 {θ : Poly4} (hθ_ne : θ ≠ 0)
 
 /-- A regular quotient witness and the exceptional derivative together cover the
 retained points of a moving positive-E prime. Each is coprime to the prime. -/
-theorem anchor25q_partner_of_posE_prime (checks : Koala7000.Anchor25Q.QuotientPartner7004) {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3290)
+theorem anchor25q_partner_of_posE_prime {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1609 ≤ M.overhead) (hhi : M.overhead ≤ 3375)
     {D8 w8 t8 u8 A8 W8 : ℕ} {P8 : Source2} (hP8_ne : P8 ≠ 0)
     (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
-    (hD8 : D8 / 9 ≤ 25) (hw8 : w8 / 9 ≤ 8) (hu8 : u8 / 9 ≤ 3) (hA8 : A8 / 9 ≤ 3220) (hW8 : (W8 - 1) / 9 ≤ 3480227)
+    (hD8 : D8 / 13 ≤ 24) (hw8 : w8 / 13 ≤ 7) (hu8 : u8 / 13 ≤ 3) (hA8 : A8 / 13 ≤ 3650) (hW8 : (W8 - 1) / 13 ≤ 3400000)
     {θ : Poly4} (hθ_irr : Irreducible θ)
     (hu_pos : 1 ≤ (exactClass3 θ).1.2.2) (ha_pos : 1 ≤ (exactClass3 θ).2)
-    (hdvd9 : θ ^ 9 ∣ sourceToPoly4 P8) :
+    (hdvd13 : θ ^ 13 ∣ sourceToPoly4 P8) :
     ∃ G4 E4 : Poly4, ¬ (θ ∣ G4) ∧ ¬ (θ ∣ E4) ∧
-      HasCap3 ((276, 82, 34), 8000000) G4 ∧ HasCap3 ((25, 8, 3), 3220) E4 ∧
+      HasCap3 ((378, 106, 43), 4000000) G4 ∧ HasCap3 ((24, 7, 3), 3650) E4 ∧
+      ((leClass3 (exactClass3 θ) ((5, 2, 1), 3650) ∧ HasCap3 ((5, 2, 1), 3650) E4) ∨ HasCap3 ((305, 96, 40), 4000000) G4) ∧
       ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) θ = 0 →
         MvPolynomial.eval (jetPoint M F γ) G4 = 0 ∨ MvPolynomial.eval (jetPoint M F γ) E4 = 0 := by
   obtain ⟨θ0, c, hc_ne, hθ0_1p, hθ0_prim, hθ0_eq⟩ := exists_primitive_source2_of_poly4 hθ_irr.ne_zero
@@ -2916,14 +3039,14 @@ theorem anchor25q_partner_of_posE_prime (checks : Koala7000.Anchor25Q.QuotientPa
     · left; exact isUnit_of_mul_isUnit_right hu1
     · right; exact hu2
   have hθ0_ne : θ0 ≠ 0 := fun h0 => hθ0_irr.ne_zero (by rw [h0]; simp [sourceToPoly4])
-  have hdvd9_0 : (sourceToPoly4 θ0) ^ 9 ∣ sourceToPoly4 P8 := by
-    obtain ⟨q, hq⟩ := hdvd9
-    refine ⟨MvPolynomial.C (c ^ 9)⁻¹ * q, ?_⟩
+  have hdvd13_0 : (sourceToPoly4 θ0) ^ 13 ∣ sourceToPoly4 P8 := by
+    obtain ⟨q, hq⟩ := hdvd13
+    refine ⟨MvPolynomial.C (c ^ 13)⁻¹ * q, ?_⟩
     rw [hq, hθ0_eq, mul_pow, ← map_pow]
-    calc θ ^ 9 * q = (MvPolynomial.C (c ^ 9) * MvPolynomial.C (c ^ 9)⁻¹) * (θ ^ 9 * q) := by
-          rw [← map_mul, mul_inv_cancel₀ (pow_ne_zero 9 hc_ne), map_one, one_mul]
-      _ = MvPolynomial.C (c ^ 9) * θ ^ 9 * (MvPolynomial.C (c ^ 9)⁻¹ * q) := by ring
-  -- Pull `θ0^9 ∣ P8` down to `Source2` by applying `gauss_lemma_onePole` 9 times!
+    calc θ ^ 13 * q = (MvPolynomial.C (c ^ 13) * MvPolynomial.C (c ^ 13)⁻¹) * (θ ^ 13 * q) := by
+          rw [← map_mul, mul_inv_cancel₀ (pow_ne_zero 13 hc_ne), map_one, one_mul]
+      _ = MvPolynomial.C (c ^ 13) * θ ^ 13 * (MvPolynomial.C (c ^ 13)⁻¹ * q) := by ring
+  -- Pull `θ0^13 ∣ P8` down to `Source2` by applying `gauss_lemma_onePole` 13 times!
   have hpull : ∀ n : ℕ, ∀ M0 : Source2, Koala7000.Anchor25Q.IsOnePole M0 →
       (sourceToPoly4 θ0) ^ n ∣ sourceToPoly4 M0 →
       ∃ Q : Source2, Koala7000.Anchor25Q.IsOnePole Q ∧ M0 = θ0 ^ n * Q := by
@@ -2941,14 +3064,14 @@ theorem anchor25q_partner_of_posE_prime (checks : Koala7000.Anchor25Q.QuotientPa
         exact ⟨q, mul_left_cancel₀ hθ0_irr.ne_zero hq⟩
       obtain ⟨Q2, hQ2_1p, hQ1_eq⟩ := ih Q1 hQ1_1p hdn
       exact ⟨Q2, hQ2_1p, by rw [hM0_eq, hQ1_eq, pow_succ', mul_assoc]⟩
-  obtain ⟨Q9, hQ9_1p, hP8_fac⟩ := hpull 9 P8 hP8_1p hdvd9_0
-  have hQ9_ne : Q9 ≠ 0 := fun h0 => hP8_ne (by rw [hP8_fac, h0, mul_zero])
-  have hP8_amb' : θ0 ^ 9 * Q9 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 w8 u8 A8 0 (b7000 + M.overhead.toNat) W8 := by
+  obtain ⟨Q13, hQ13_1p, hP8_fac⟩ := hpull 13 P8 hP8_1p hdvd13_0
+  have hQ13_ne : Q13 ≠ 0 := fun h0 => hP8_ne (by rw [hP8_fac, h0, mul_zero])
+  have hP8_amb' : θ0 ^ 13 * Q13 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 w8 u8 A8 0 (b7000 + M.overhead.toNat) W8 := by
     intro e a s hcond
     rw [← hP8_fac]
     refine hP8_amb e a s fun hc => hcond ⟨⟨hc.1.1, by have := hc.1.2.2.2; omega, hc.1.2.2.1, hc.1.2.2.2⟩, hc.2.1, hc.2.2⟩
   have hk2 : 2 ≤ b7000 + M.overhead.toNat := by unfold b7000; omega
-  obtain ⟨h9d, h9r, h9h, h9a, h9H⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne 9 D8 w8 u8 A8 W8 Q9 hQ9_1p hQ9_ne hP8_amb'
+  obtain ⟨h13d, h13r, h13h, h13a, h13H⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne 13 D8 w8 u8 A8 W8 Q13 hQ13_1p hQ13_ne hP8_amb'
   -- Check `d`, `h` (`u`), and `a` on `exactCaps` match `exactClass3 θ`:
   have hsupp_eq : (sourceToPoly4 θ0).support = θ.support := by
     rw [hθ0_eq]; ext m; simp only [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul]
@@ -2988,11 +3111,6 @@ theorem anchor25q_partner_of_posE_prime (checks : Koala7000.Anchor25Q.QuotientPa
   have hex_same_a : (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.2.2.1 = (exactClass3 θ).2 := by
     rw [exactClass3, MvPolynomial.degreeOf_eq_sup]
     exact hsup_match (fun s => s 3) (fun s => s 3) (fun _ => rfl) (fun _ _ => rfl)
-  have hb_eq : 131071 = b7000 := rfl
-  obtain ⟨G, E, hG_1p, hE_1p, hG_ndvd, hE_ndvd, hG_amb, hE_amb, hG_van⟩ :=
-    checks M F hlo hhi hθ0_1p hθ0_prim hθ0_irr
-      (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
-      (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
   have pull : ∀ R : Source2, ¬ (sourceToPoly4 θ0 ∣ sourceToPoly4 R) → ¬ (θ ∣ sourceToPoly4 R) := by
     intro R hR hd
     apply hR
@@ -3002,25 +3120,82 @@ theorem anchor25q_partner_of_posE_prime (checks : Koala7000.Anchor25Q.QuotientPa
       calc θ * q = (MvPolynomial.C c * MvPolynomial.C c⁻¹) * (θ * q) := by
             rw [← map_mul, mul_inv_cancel₀ hc_ne, map_one, one_mul]
         _ = MvPolynomial.C c * θ * (MvPolynomial.C c⁻¹ * q) := by ring⟩
-  refine ⟨sourceToPoly4 G, sourceToPoly4 E, pull G hG_ndvd, pull E hE_ndvd,
-    sourceToPoly4_hasCap3 hG_amb, sourceToPoly4_hasCap3 hE_amb, ?_⟩
-  intro γ hγ hθ0
-  have hev0 : evalAt2 θ0 (M.label γ) (F.scalar γ) = 0 := by
-    apply IsFractionRing.injective (Polynomial L) BaseField
-    rw [map_zero, ← aeval_jetPoint_sourceToPoly4 M F γ hθ0_1p, hθ0_eq]
-    change MvPolynomial.eval (jetPoint M F γ) (MvPolynomial.C c * θ) = 0
-    rw [map_mul, hθ0, mul_zero]
-  rcases hG_van γ hγ hev0 with hG | hE
-  · left
-    change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
-    rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hG, map_zero]
-  · right
-    change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 E) = 0
-    rw [aeval_jetPoint_sourceToPoly4 M F γ hE_1p, hE, map_zero]
+  have hex_same_r : (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.1 =
+      θ.support.sup (fun m => m 1 + 2 * m 2) :=
+    hsup_match (fun s => s 1 + 2 * s 2) (fun s => s 1 + 2 * s 2) (fun _ => rfl) (fun _ _ => rfl)
+  by_cases narrow : (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).1 ≤ 5 ∧ (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.1 ≤ 2
+  · have hb_eq : Koala7000.Anchor25QCert.b7000 = b7000 := rfl
+    obtain ⟨G, E, hG_1p, hE_1p, hG_ndvd, hE_ndvd, hG_amb, hE_amb, hG_van⟩ :=
+      Koala7000.Anchor25Q.anchor_25q_7000 M F hlo hhi hθ0_1p hθ0_prim hθ0_irr
+        (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
+        (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; exact narrow)
+    have sharp : leClass3 (exactClass3 θ) ((5, 2, 1), 3650) := by
+      have h : θ.support.sup (fun m => m 1 + 2 * m 2) ≤ 2 := hex_same_r ▸ narrow.2
+      have h2 : (exactClass3 θ).1.2.1 ≤ 2 := by
+        refine Finset.sup_le fun m hm => ?_
+        have hm' : m 1 + 2 * m 2 ≤ 2 := (Finset.le_sup (f := fun n => n 1 + 2 * n 2) hm).trans h
+        omega
+      have h3 : (exactClass3 θ).1.2.2 ≤ 1 := by
+        refine Finset.sup_le fun m hm => ?_
+        have hm' : m 1 + 2 * m 2 ≤ 2 := (Finset.le_sup (f := fun n => n 1 + 2 * n 2) hm).trans h
+        omega
+      exact ⟨⟨by change (exactClass3 θ).1.1 ≤ 5; omega, h2, h3⟩,
+        by change (exactClass3 θ).2 ≤ 3650; omega⟩
+    have capE : HasCap3 ((5, 2, 1), 3650) (sourceToPoly4 E) := sourceToPoly4_hasCap3 hE_amb
+    refine ⟨sourceToPoly4 G, sourceToPoly4 E, pull G hG_ndvd, pull E hE_ndvd,
+      sourceToPoly4_hasCap3 hG_amb, hasCap3_mono capE ⟨⟨by decide, by decide, by decide⟩, le_rfl⟩,
+      Or.inl ⟨sharp, capE⟩, ?_⟩
+    intro γ hγ hθ0
+    have hev0 : evalAt2 θ0 (M.label γ) (F.scalar γ) = 0 := by
+      apply IsFractionRing.injective (Polynomial L) BaseField
+      rw [map_zero, ← aeval_jetPoint_sourceToPoly4 M F γ hθ0_1p, hθ0_eq]
+      change MvPolynomial.eval (jetPoint M F γ) (MvPolynomial.C c * θ) = 0
+      rw [map_mul, hθ0, mul_zero]
+    rcases hG_van γ hγ hev0 with hG | hE
+    · left
+      change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
+      rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hG, map_zero]
+    · right
+      change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 E) = 0
+      rw [aeval_jetPoint_sourceToPoly4 M F γ hE_1p, hE, map_zero]
+  · have hb_eq : Koala7000.Anchor25QMinorCert.b7000 = b7000 := rfl
+    obtain ⟨G, E, hG_1p, hE_1p, hG_ndvd, hE_ndvd, hG_amb, hE_amb, hG_van⟩ :=
+      Koala7000.Anchor25Q.Minor.anchor_25q_7000 M F hlo hhi hθ0_1p hθ0_prim hθ0_irr
+        (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
+        (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; exact narrow)
+    have capG : HasCap3 ((305, 96, 40), 4000000) (sourceToPoly4 G) := sourceToPoly4_hasCap3 hG_amb
+    refine ⟨sourceToPoly4 G, sourceToPoly4 E, pull G hG_ndvd, pull E hE_ndvd,
+      hasCap3_mono capG ⟨⟨by decide, by decide, by decide⟩, le_rfl⟩, sourceToPoly4_hasCap3 hE_amb,
+      Or.inr capG, ?_⟩
+    intro γ hγ hθ0
+    have hev0 : evalAt2 θ0 (M.label γ) (F.scalar γ) = 0 := by
+      apply IsFractionRing.injective (Polynomial L) BaseField
+      rw [map_zero, ← aeval_jetPoint_sourceToPoly4 M F γ hθ0_1p, hθ0_eq]
+      change MvPolynomial.eval (jetPoint M F γ) (MvPolynomial.C c * θ) = 0
+      rw [map_mul, hθ0, mul_zero]
+    rcases hG_van γ hγ hev0 with hG | hE
+    · left
+      change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
+      rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hG, map_zero]
+    · right
+      change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 E) = 0
+      rw [aeval_jetPoint_sourceToPoly4 M F γ hE_1p, hE, map_zero]
 
 /-! ### Computable 10-Stage Ladder Budget & Guards (`ladderGuardsBool`, `ladderBoundNat`) -/
 
-export Koala7000.MiddlePrice7004 (ladderCurAux ladderCur)
+/-- Structural recursion helper for `ladderCur`. -/
+def ladderCurAux (ones : Fin 9 → BankRow) : ℕ → Class3
+  | 0 => (((ones 0).D, (ones 0).t, (ones 0).u), (ones 0).A)
+  | j + 1 =>
+    let prev := ladderCurAux ones j
+    if hj : j + 1 < 9 then
+      let r := ones ⟨j + 1, hj⟩
+      let d := r.g + 1
+      ((min prev.1.1 (r.D / d), min prev.1.2.1 (r.t / d), min prev.1.2.2 (r.u / d)), min prev.2 (r.A / d))
+    else prev
+
+/-- Stage caps sequence `cur : Fin 9 → Class3` along the 9 one-pole rows `ones 0..8`. -/
+def ladderCur (ones : Fin 9 → BankRow) (j : Fin 9) : Class3 := ladderCurAux ones j.1
 
 private lemma ladderCur_zero (ones : Fin 9 → BankRow) (h0 : 0 < 9) :
     ladderCur ones ⟨0, h0⟩ = (((ones 0).D, (ones 0).t, (ones 0).u), (ones 0).A) := rfl
@@ -3033,22 +3208,455 @@ private lemma ladderCur_succ (ones : Fin 9 → BankRow) (j : ℕ) (hj : j + 1 < 
        min (ladderCur ones ⟨j, by omega⟩).2 ((ones ⟨j + 1, hj⟩).A / ((ones ⟨j + 1, hj⟩).g + 1))) := by
   simp only [ladderCur, ladderCurAux, dite_eq_left hj]
 
-export Koala7000.MiddlePrice7004 (regularCap exceptionCap ladderRawRate ladderPrefixMaxAux ladderPrefixMax)
+/-- Separate budgets for regular points and the derivative locus. -/
+def regularCap : Class3 := ((378, 106, 43), 4000000)
+def exceptionCap : Class3 := ((24, 7, 3), 3650)
+def narrowInputCap : Class3 := ((5, 2, 1), 3650)
+def smallRegularCap : Class3 := ((305, 96, 40), 4000000)
 
-private lemma ladderPrefixMax_zero (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
+
+/-! ### Separating the first discharged primes from the remaining prime factors -/
+
+abbrev TailBand := Cap3 × Cap3
+
+/-- An adaptive cover of the three residual degrees. -/
+inductive GradePartition
+  | leaf
+  | d (atD : ℕ) (l r : GradePartition)
+  | t (atT : ℕ) (l r : GradePartition)
+  | u (atU : ℕ) (l r : GradePartition)
+
+private def splitBands : GradePartition → Cap3 → Cap3 → List TailBand
+  | .leaf, a, b =>
+    [((max a.1 (max a.2.1 a.2.2), max a.2.1 a.2.2, a.2.2),
+      (b.1, min b.1 b.2.1, min b.1 (min b.2.1 b.2.2)))]
+  | .d k l r, a, b =>
+    splitBands l a (k,b.2) ++ splitBands r (k+1,a.2) b
+  | .t k l r, a, b =>
+    splitBands l a (b.1,k,b.2.2) ++ splitBands r (a.1,k+1,a.2.2) b
+  | .u k l r, a, b =>
+    splitBands l a (b.1,b.2.1,k) ++ splitBands r (a.1,a.2.1,k+1) b
+
+private theorem splitBands_cover (g : GradePartition) (x a b : Cap3) (hx : Chamber3 x)
+    (hl : leCap3 a x) (hh : leCap3 x b) :
+    ∃ p ∈ splitBands g a b, leCap3 p.1 x ∧ leCap3 x p.2 := by
+  induction g generalizing a b with
+  | leaf =>
+    rw [splitBands]
+    refine ⟨_,List.mem_singleton_self _,?_⟩
+    dsimp only [leCap3,Chamber3] at *
+    omega
+  | d k l r ihl ihr =>
+    rw [splitBands]
+    by_cases he : x.1 ≤ k
+    · obtain ⟨p,hp,h⟩ := ihl a (k,b.2) hl ⟨he,hh.2⟩
+      exact ⟨p,List.mem_append_left _ hp,h⟩
+    · obtain ⟨p,hp,h⟩ := ihr (k+1,a.2) b ⟨by omega,hl.2⟩ hh
+      exact ⟨p,List.mem_append_right _ hp,h⟩
+  | t k l r ihl ihr =>
+    rw [splitBands]
+    by_cases he : x.2.1 ≤ k
+    · obtain ⟨p,hp,h⟩ := ihl a (b.1,k,b.2.2) hl ⟨hh.1,he,hh.2.2⟩
+      exact ⟨p,List.mem_append_left _ hp,h⟩
+    · obtain ⟨p,hp,h⟩ := ihr (a.1,k+1,a.2.2) b ⟨hl.1,Nat.lt_of_not_ge he,hl.2.2⟩ hh
+      exact ⟨p,List.mem_append_right _ hp,h⟩
+  | u k l r ihl ihr =>
+    rw [splitBands]
+    by_cases he : x.2.2 ≤ k
+    · obtain ⟨p,hp,h⟩ := ihl a (b.1,b.2.1,k) hl ⟨hh.1,hh.2.1,he⟩
+      exact ⟨p,List.mem_append_left _ hp,h⟩
+    · obtain ⟨p,hp,h⟩ := ihr (a.1,a.2.1,k+1) b ⟨hl.1,hl.2.1,Nat.lt_of_not_ge he⟩ hh
+      exact ⟨p,List.mem_append_right _ hp,h⟩
+
+private def gradeSplit0 : GradePartition :=
+  (.u 1 (.d 8 (.t 1 (.u 0 (.t 0 .leaf .leaf) (.d 4 .leaf .leaf)) (.t 3 (.u 0 .leaf (.t 2 .leaf .leaf)) (.u 0 .leaf .leaf))) (.t 3 (.u 0 (.t 1 .leaf .leaf) (.d 15 .leaf .leaf)) (.d 15 (.u 0 .leaf .leaf) (.d 27 .leaf .leaf)))) (.d 13 (.t 3 (.d 6 (.t 2 (.d 3 (.d 2 .leaf .leaf) (.d 4 .leaf .leaf)) (.d 4 (.d 3 .leaf .leaf) .leaf)) (.d 9 (.t 2 .leaf .leaf) (.t 2 .leaf .leaf))) (.t 5 (.d 7 (.t 4 (.d 5 .leaf .leaf) .leaf) (.u 2 (.d 10 .leaf .leaf) .leaf)) (.u 2 (.d 9 .leaf .leaf) (.d 9 .leaf .leaf)))) (.t 5 (.d 18 (.t 3 (.t 2 .leaf .leaf) (.t 4 .leaf .leaf)) (.t 3 (.t 2 .leaf .leaf) (.d 28 .leaf .leaf))) (.d 21 (.t 7 (.d 17 .leaf .leaf) (.d 17 .leaf .leaf)) (.t 8 (.d 36 .leaf .leaf) (.d 36 .leaf .leaf))))))
+
+private def gradeSplit1 : GradePartition :=
+  (.u 1 (.d 8 (.t 1 (.u 0 .leaf .leaf) (.t 3 (.t 2 .leaf .leaf) .leaf)) (.t 3 (.d 13 (.t 1 .leaf .leaf) (.t 1 .leaf .leaf)) (.d 16 .leaf .leaf))) (.d 13 (.t 3 (.d 6 (.t 2 .leaf .leaf) (.t 2 .leaf .leaf)) (.t 5 (.d 7 .leaf .leaf) (.d 9 .leaf .leaf))) (.t 5 (.d 19 (.t 3 .leaf .leaf) (.t 3 .leaf .leaf)) (.d 22 (.t 7 (.t 6 .leaf .leaf) .leaf) (.t 9 .leaf .leaf)))))
+
+private def gradeSplit2 : GradePartition :=
+  (.u 1 (.d 8 (.t 1 (.u 0 (.t 0 .leaf .leaf) (.d 4 .leaf .leaf)) (.t 3 (.u 0 .leaf (.t 2 .leaf .leaf)) (.u 0 .leaf .leaf))) (.t 3 (.d 13 (.u 0 .leaf .leaf) (.u 0 .leaf (.d 33 .leaf .leaf))) (.d 16 (.t 5 .leaf .leaf) (.t 6 .leaf .leaf)))) (.d 13 (.t 3 (.d 6 (.t 2 (.d 3 (.d 2 .leaf .leaf) (.d 4 .leaf .leaf)) (.d 4 (.d 3 .leaf .leaf) .leaf)) (.d 9 (.t 2 .leaf .leaf) (.t 2 .leaf .leaf))) (.t 5 (.d 7 (.u 2 (.d 5 .leaf .leaf) .leaf) (.u 2 (.d 10 .leaf .leaf) .leaf)) (.u 2 (.d 9 .leaf .leaf) (.d 9 .leaf .leaf)))) (.t 5 (.d 19 (.t 3 (.d 16 .leaf .leaf) (.u 2 .leaf .leaf)) (.d 24 (.t 3 .leaf .leaf) (.t 3 .leaf .leaf))) (.d 22 (.t 7 (.u 2 .leaf (.t 6 .leaf .leaf)) (.u 3 .leaf .leaf)) (.t 8 (.d 32 .leaf .leaf) (.u 4 .leaf .leaf))))))
+
+private def gradeSplit3 : GradePartition :=
+  (.u 1 (.d 9 (.t 1 (.u 0 (.d 4 .leaf .leaf) (.d 4 .leaf .leaf)) (.t 3 (.u 0 .leaf (.d 5 .leaf .leaf)) (.d 6 .leaf .leaf))) (.t 3 (.d 15 (.u 0 .leaf .leaf) (.t 1 .leaf .leaf)) (.d 18 (.t 5 .leaf .leaf) (.t 8 .leaf .leaf)))) (.d 14 (.t 4 (.d 6 (.t 2 (.d 3 (.d 2 .leaf .leaf) (.d 4 .leaf .leaf)) (.t 3 (.d 4 (.d 3 .leaf .leaf) .leaf) (.d 4 .leaf .leaf))) (.d 9 (.t 2 .leaf (.t 3 .leaf .leaf)) (.t 3 (.t 2 .leaf .leaf) .leaf))) (.t 6 (.d 8 (.u 2 .leaf .leaf) (.u 2 .leaf .leaf)) (.u 3 (.d 10 .leaf .leaf) .leaf))) (.t 5 (.d 20 (.t 3 (.d 17 .leaf .leaf) (.d 17 .leaf .leaf)) (.d 25 (.t 3 .leaf .leaf) (.t 3 .leaf .leaf))) (.d 24 (.t 7 (.u 3 (.d 19 .leaf .leaf) .leaf) (.u 3 .leaf .leaf)) (.t 8 (.u 3 .leaf .leaf) (.d 35 .leaf .leaf))))))
+
+private def gradeSplit4 : GradePartition :=
+ (.t 4 (.d 15 (.u 1 (.u 0 (.d 4 (.t 1 (.t 0 .leaf .leaf) .leaf) (.t 1 .leaf .leaf)) (.d 8 (.t 2 (.d 4 .leaf .leaf) .leaf) (.t 2 .leaf .leaf))) (.d 8 (.u 3 (.t 2 (.d 5 .leaf .leaf) (.u 2 (.d 5 .leaf .leaf) .leaf)) .leaf) (.u 3 (.t 2 .leaf (.u 2 .leaf .leaf)) .leaf))) (.u 1 (.d 43 (.d 35 (.u 0 .leaf (.d 21 .leaf .leaf)) .leaf) .leaf) (.d 26 (.u 2 .leaf .leaf) (.d 34 .leaf .leaf)))) (.d 18 (.u 1 (.t 11 (.t 9 (.d 11 (.t 7 .leaf .leaf) .leaf) .leaf) .leaf) (.t 13 (.t 7 (.u 5 (.d 11 (.u 2 .leaf .leaf) (.u 2 .leaf .leaf)) .leaf) (.u 3 (.t 11 .leaf .leaf) .leaf)) .leaf)) (.u 1 (.t 8 (.d 28 .leaf .leaf) (.d 28 .leaf .leaf)) (.t 8 (.d 28 (.u 5 (.u 2 .leaf (.t 6 .leaf .leaf)) .leaf) (.u 3 (.d 36 .leaf .leaf) (.d 36 .leaf .leaf))) (.d 36 (.u 3 (.t 11 .leaf .leaf) (.t 11 .leaf .leaf)) (.u 4 .leaf .leaf))))))
+
+private def gradeSplit5 : GradePartition :=
+ (.u 1 (.t 11 (.t 3 (.d 15 (.u 0 (.d 4 (.t 1 .leaf .leaf) (.t 1 .leaf .leaf)) (.d 8 (.t 1 .leaf .leaf) .leaf)) (.d 43 (.u 0 .leaf .leaf) .leaf)) (.d 18 (.t 9 (.t 5 (.d 11 .leaf .leaf) (.d 12 .leaf .leaf)) .leaf) (.d 44 (.t 5 .leaf (.d 26 .leaf .leaf)) .leaf))) .leaf) (.d 16 (.t 5 (.t 3 (.d 9 (.u 2 (.d 5 .leaf .leaf) .leaf) (.u 2 .leaf .leaf)) (.u 3 (.d 10 (.u 2 .leaf .leaf) .leaf) (.d 10 .leaf .leaf))) (.t 13 (.u 3 (.t 11 (.t 7 (.d 11 .leaf .leaf) .leaf) .leaf) (.t 7 .leaf .leaf)) .leaf)) (.t 5 (.d 43 (.d 24 (.u 2 .leaf (.u 3 .leaf .leaf)) (.u 3 (.t 2 .leaf .leaf) .leaf)) .leaf) (.d 27 (.u 3 (.t 13 (.t 7 .leaf (.d 22 .leaf .leaf)) .leaf) (.t 8 (.d 22 .leaf .leaf) (.t 10 .leaf .leaf))) (.u 3 (.t 8 .leaf (.d 35 .leaf .leaf)) (.t 11 (.d 35 (.t 7 .leaf .leaf) .leaf) .leaf))))))
+
+private def gradeSplit6 : GradePartition :=
+ (.t 4 (.u 1 (.d 15 (.u 0 (.d 4 (.t 1 (.t 0 (.d 1 (.d 0 .leaf .leaf) (.d 2 .leaf .leaf)) .leaf) .leaf) (.t 1 (.d 7 .leaf (.d 11 .leaf .leaf)) (.d 10 .leaf .leaf))) (.d 8 (.t 2 (.d 4 (.t 1 (.d 2 (.d 1 .leaf .leaf) .leaf) .leaf) (.t 1 .leaf .leaf)) (.d 4 .leaf .leaf)) (.t 2 (.d 12 .leaf .leaf) .leaf))) (.d 44 (.d 23 (.u 0 (.t 1 .leaf .leaf) (.t 2 .leaf .leaf)) (.u 0 .leaf .leaf)) .leaf)) (.d 17 (.u 2 (.d 9 (.t 2 (.d 5 (.d 3 (.d 2 .leaf .leaf) (.d 4 .leaf .leaf)) (.d 7 .leaf .leaf)) (.d 6 (.t 3 (.d 4 .leaf .leaf) .leaf) (.t 3 .leaf .leaf))) (.d 13 (.t 2 .leaf .leaf) (.t 2 .leaf .leaf))) (.d 10 (.t 3 (.d 6 (.d 4 (.d 3 .leaf .leaf) (.d 5 .leaf .leaf)) (.d 8 (.d 7 .leaf .leaf) .leaf)) (.d 7 (.u 3 (.d 5 (.d 4 .leaf .leaf) .leaf) .leaf) (.u 3 (.d 8 .leaf .leaf) .leaf))) (.u 3 (.d 14 (.t 3 (.d 12 .leaf .leaf) .leaf) (.t 3 .leaf .leaf)) .leaf))) (.d 45 (.d 25 (.u 2 (.d 21 .leaf .leaf) (.d 21 (.u 3 (.t 3 .leaf .leaf) .leaf) (.u 3 .leaf .leaf))) (.u 2 (.d 39 .leaf .leaf) (.d 39 (.d 29 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf)) .leaf))) .leaf))) (.d 19 (.u 2 (.t 13 (.t 10 (.u 1 (.t 6 (.d 12 (.u 0 .leaf .leaf) .leaf) (.d 13 .leaf .leaf)) (.t 6 (.d 12 (.d 8 .leaf .leaf) .leaf) (.d 13 (.t 7 .leaf .leaf) .leaf))) .leaf) .leaf) (.t 8 (.u 6 (.d 12 (.t 6 (.u 5 (.d 8 (.u 4 (.t 5 (.u 3 (.d 6 .leaf .leaf) .leaf) (.u 3 .leaf .leaf)) .leaf) (.u 3 (.t 5 .leaf .leaf) (.t 5 .leaf .leaf))) .leaf) (.u 5 (.u 3 (.d 9 (.t 7 .leaf .leaf) .leaf) (.d 9 .leaf .leaf)) .leaf)) (.t 6 (.u 5 (.u 3 (.d 16 (.t 5 .leaf .leaf) .leaf) (.d 16 .leaf .leaf)) .leaf) (.u 3 (.d 16 (.t 7 .leaf .leaf) .leaf) (.u 5 (.d 16 .leaf .leaf) .leaf)))) .leaf) (.t 14 (.u 6 (.d 14 (.t 12 (.u 3 (.t 11 (.d 11 .leaf .leaf) .leaf) (.t 11 (.u 5 (.d 11 .leaf .leaf) .leaf) .leaf)) .leaf) (.t 10 (.u 3 .leaf (.u 4 .leaf .leaf)) (.u 4 .leaf .leaf))) .leaf) .leaf))) (.u 2 (.t 8 (.d 45 (.d 27 (.u 1 (.t 6 .leaf .leaf) (.t 6 .leaf .leaf)) (.u 0 .leaf (.t 6 (.u 1 .leaf .leaf) (.d 32 .leaf .leaf)))) .leaf) (.d 30 (.u 0 .leaf (.t 13 (.d 25 .leaf .leaf) .leaf)) (.t 11 (.d 38 .leaf .leaf) (.d 43 .leaf .leaf)))) (.t 8 (.d 30 (.u 6 (.d 25 (.t 6 (.u 5 (.u 3 (.d 22 .leaf .leaf) (.d 22 .leaf .leaf)) .leaf) (.u 3 (.d 22 .leaf .leaf) (.u 5 (.d 22 .leaf .leaf) .leaf))) (.t 6 (.u 5 (.u 3 (.t 5 .leaf .leaf) (.t 5 .leaf .leaf)) .leaf) (.u 4 (.u 3 (.t 7 .leaf .leaf) .leaf) .leaf))) .leaf) (.u 6 (.d 38 (.t 6 (.u 5 (.u 3 .leaf .leaf) .leaf) (.u 4 (.u 3 .leaf .leaf) .leaf)) (.d 43 (.u 4 (.t 6 .leaf .leaf) .leaf) (.u 4 (.t 6 .leaf .leaf) .leaf))) (.d 43 .leaf .leaf))) (.d 38 (.t 11 (.u 4 (.d 25 (.u 3 (.d 22 .leaf .leaf) (.t 9 .leaf .leaf)) (.d 29 (.u 3 (.t 9 .leaf .leaf) .leaf) (.u 3 (.t 9 .leaf .leaf) (.d 32 .leaf .leaf)))) (.d 29 (.u 7 (.d 24 (.u 6 .leaf .leaf) (.u 5 .leaf .leaf)) .leaf) (.u 6 (.d 32 .leaf (.t 9 .leaf .leaf)) .leaf))) (.u 5 (.d 29 (.t 13 (.d 24 .leaf (.u 3 .leaf .leaf)) (.d 24 .leaf .leaf)) (.t 13 (.u 3 .leaf .leaf) (.u 3 .leaf (.t 15 .leaf .leaf)))) (.d 29 (.t 14 (.d 26 .leaf .leaf) .leaf) (.t 14 (.u 6 .leaf .leaf) .leaf)))) (.t 13 (.u 5 (.d 47 (.t 10 (.u 3 .leaf .leaf) (.u 3 .leaf (.d 43 .leaf .leaf))) (.t 10 .leaf (.u 3 .leaf .leaf))) (.d 47 (.t 11 (.u 6 .leaf .leaf) .leaf) (.t 11 .leaf .leaf))) (.u 5 (.d 47 (.u 4 .leaf .leaf) (.u 4 .leaf .leaf)) (.d 47 (.t 15 .leaf .leaf) (.t 15 .leaf (.u 7 .leaf .leaf))))))))))
+
+private def gradeSplit7 : GradePartition :=
+ (.t 4 (.u 1 (.d 15 (.u 0 (.d 4 (.t 1 (.t 0 (.d 1 (.d 0 .leaf .leaf) (.d 2 .leaf (.d 3 .leaf .leaf))) (.d 2 (.d 1 .leaf .leaf) .leaf)) (.t 2 .leaf .leaf)) (.t 1 (.d 10 (.d 6 (.t 0 .leaf .leaf) .leaf) .leaf) (.d 10 (.t 2 .leaf .leaf) .leaf))) (.d 8 (.t 2 (.d 4 (.t 1 (.d 2 (.d 1 .leaf .leaf) (.d 3 .leaf .leaf)) (.d 2 .leaf .leaf)) (.t 1 (.d 6 .leaf .leaf) .leaf)) (.d 4 .leaf .leaf)) (.t 2 (.d 12 .leaf .leaf) (.d 12 .leaf .leaf)))) (.d 44 (.d 23 (.u 0 (.t 1 .leaf .leaf) (.t 2 .leaf .leaf)) (.u 0 .leaf (.d 38 .leaf .leaf))) .leaf)) (.d 17 (.u 2 (.d 9 (.t 2 (.d 5 (.d 3 (.d 2 .leaf .leaf) (.d 4 .leaf .leaf)) (.d 7 .leaf .leaf)) (.d 6 (.t 3 (.d 4 .leaf .leaf) .leaf) (.t 3 .leaf .leaf))) (.d 13 (.t 2 .leaf (.t 3 .leaf .leaf)) (.t 2 .leaf .leaf))) (.d 10 (.u 3 (.d 6 (.t 3 (.d 4 (.d 3 .leaf .leaf) (.d 5 .leaf .leaf)) (.d 4 .leaf .leaf)) (.t 3 (.d 8 .leaf .leaf) (.d 8 .leaf .leaf))) (.d 7 .leaf .leaf)) (.u 3 (.d 14 (.t 3 .leaf .leaf) (.t 3 .leaf .leaf)) (.d 14 .leaf .leaf)))) (.d 45 (.d 25 (.u 2 (.d 21 .leaf .leaf) (.u 3 (.d 21 (.t 3 .leaf .leaf) .leaf) (.d 21 .leaf .leaf))) (.u 2 (.d 39 .leaf .leaf) (.d 31 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf)))) .leaf))) (.d 19 (.u 1 (.t 13 (.t 7 (.d 12 (.u 0 .leaf (.t 5 .leaf .leaf)) (.u 0 .leaf .leaf)) (.d 13 .leaf .leaf)) .leaf) (.t 13 (.t 7 (.u 5 (.d 12 (.u 2 (.t 5 (.d 8 .leaf .leaf) (.d 9 .leaf .leaf)) (.u 3 (.t 5 (.d 8 (.d 6 .leaf .leaf) .leaf) (.d 9 (.t 6 (.d 7 .leaf .leaf) .leaf) (.t 6 .leaf .leaf))) (.t 5 (.d 8 .leaf .leaf) (.d 9 (.t 6 .leaf .leaf) (.t 6 .leaf .leaf))))) (.u 2 (.t 5 .leaf .leaf) (.u 3 (.t 5 (.d 16 .leaf .leaf) (.d 16 (.t 6 .leaf .leaf) .leaf)) (.t 6 (.d 16 (.t 5 .leaf .leaf) (.t 5 .leaf .leaf)) (.d 16 .leaf .leaf))))) (.d 12 .leaf .leaf)) (.u 3 (.d 13 (.t 11 (.u 2 (.t 8 .leaf .leaf) (.t 8 (.d 10 .leaf .leaf) (.t 10 .leaf .leaf))) .leaf) (.u 2 (.t 9 .leaf .leaf) (.t 9 (.d 16 .leaf .leaf) (.t 12 (.d 16 .leaf .leaf) .leaf)))) (.d 13 (.t 9 (.u 6 (.u 5 (.d 10 (.t 8 .leaf .leaf) (.t 8 .leaf .leaf)) .leaf) .leaf) (.u 6 (.t 12 (.u 4 .leaf .leaf) .leaf) .leaf)) (.t 9 (.u 6 (.u 5 (.d 16 (.t 8 .leaf .leaf) (.t 8 .leaf .leaf)) .leaf) .leaf) (.u 6 (.u 4 (.t 11 .leaf .leaf) (.t 11 .leaf .leaf)) .leaf))))) (.u 3 .leaf .leaf))) (.u 1 (.t 8 (.d 45 (.d 27 (.t 6 .leaf .leaf) (.t 6 .leaf .leaf)) .leaf) (.d 30 (.t 13 .leaf .leaf) (.t 11 .leaf .leaf))) (.t 8 (.d 30 (.u 3 (.t 6 (.u 2 (.d 25 .leaf .leaf) (.d 25 (.d 22 .leaf .leaf) (.t 5 .leaf .leaf))) (.u 2 (.d 25 .leaf .leaf) (.d 25 (.d 22 .leaf .leaf) (.t 7 .leaf .leaf)))) (.u 6 (.d 25 (.t 6 (.u 5 (.d 22 .leaf .leaf) .leaf) (.u 4 (.d 22 .leaf .leaf) (.d 22 .leaf .leaf))) (.t 6 (.u 5 (.t 5 .leaf .leaf) .leaf) (.u 4 (.t 7 .leaf .leaf) (.t 7 .leaf .leaf)))) .leaf)) (.u 3 (.d 49 (.u 2 (.d 43 (.t 6 .leaf .leaf) .leaf) (.d 36 (.t 6 .leaf .leaf) (.t 6 .leaf .leaf))) .leaf) (.d 38 (.u 6 (.t 6 (.u 5 (.u 4 .leaf .leaf) .leaf) (.u 4 (.t 7 .leaf .leaf) (.d 34 .leaf .leaf))) .leaf) (.d 47 (.u 6 (.t 5 .leaf (.u 4 .leaf (.t 7 .leaf .leaf))) .leaf) (.u 5 .leaf .leaf))))) (.d 38 (.u 3 (.t 14 (.d 25 (.u 2 .leaf (.t 10 (.d 22 .leaf .leaf) (.t 12 .leaf .leaf))) (.t 10 (.u 2 .leaf (.d 29 (.t 9 .leaf .leaf) (.d 32 .leaf .leaf))) (.u 2 .leaf (.d 32 (.t 12 .leaf .leaf) .leaf)))) (.d 29 .leaf .leaf)) (.t 11 (.d 25 (.u 6 (.u 4 (.d 22 (.t 9 .leaf .leaf) (.t 9 .leaf .leaf)) (.d 22 .leaf (.t 9 .leaf .leaf))) .leaf) (.u 5 (.d 32 (.t 9 (.u 4 (.d 27 .leaf .leaf) .leaf) (.u 4 (.d 29 (.t 10 .leaf .leaf) .leaf) (.d 29 .leaf .leaf))) (.u 4 (.t 9 .leaf (.t 10 .leaf .leaf)) (.t 9 .leaf .leaf))) (.d 32 (.t 9 .leaf (.d 29 .leaf .leaf)) (.t 9 .leaf .leaf)))) (.d 29 (.t 13 (.u 5 (.d 24 .leaf (.u 4 .leaf .leaf)) (.d 24 .leaf .leaf)) (.u 5 (.d 24 .leaf (.t 15 .leaf .leaf)) (.d 26 .leaf .leaf))) (.t 14 (.u 5 (.u 4 (.d 34 .leaf .leaf) (.d 34 .leaf .leaf)) (.d 34 .leaf .leaf)) (.u 5 (.d 34 .leaf .leaf) (.d 34 .leaf .leaf)))))) (.u 4 (.t 11 (.u 2 .leaf (.d 47 (.u 3 .leaf (.d 41 .leaf .leaf)) (.u 3 .leaf .leaf))) (.u 2 .leaf (.d 47 (.t 14 (.u 3 .leaf (.d 43 .leaf .leaf)) .leaf) (.t 14 (.u 3 .leaf .leaf) .leaf)))) (.t 13 (.d 47 (.t 10 (.u 5 .leaf .leaf) (.u 5 (.d 43 .leaf .leaf) (.d 43 .leaf .leaf))) (.t 11 (.u 5 .leaf .leaf) (.u 5 .leaf .leaf))) (.d 47 (.t 15 (.u 5 .leaf .leaf) (.u 6 .leaf .leaf)) (.t 15 (.u 6 (.d 52 .leaf .leaf) .leaf) (.u 6 (.d 52 .leaf .leaf) .leaf))))))))))
+
+private def gradeSplit8 : GradePartition :=
+ (.t 4 (.d 15 (.u 1 (.d 4 (.u 0 (.t 1 .leaf .leaf) (.t 2 .leaf .leaf)) (.u 0 (.t 1 .leaf .leaf) (.d 10 (.t 2 .leaf .leaf) .leaf))) (.u 2 (.d 8 (.t 2 .leaf .leaf) .leaf) (.d 9 (.u 3 (.d 6 .leaf .leaf) .leaf) (.u 3 .leaf .leaf)))) (.u 1 (.d 44 (.d 23 (.u 0 .leaf .leaf) (.u 0 .leaf .leaf)) .leaf) (.d 27 (.u 2 (.d 21 .leaf .leaf) (.d 21 .leaf .leaf)) (.d 35 (.u 2 .leaf .leaf) (.u 2 .leaf .leaf))))) (.d 19 (.u 2 (.t 11 (.t 6 (.u 1 (.d 12 .leaf .leaf) (.d 12 .leaf .leaf)) (.u 1 (.d 13 .leaf .leaf) (.d 13 .leaf .leaf))) .leaf) (.t 8 (.u 6 (.d 12 (.u 5 (.t 6 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf)) .leaf) (.u 5 (.t 6 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf)) .leaf)) .leaf) (.t 11 (.u 4 (.d 14 .leaf .leaf) (.d 14 .leaf .leaf)) (.u 4 .leaf .leaf)))) (.u 2 (.t 8 (.d 30 (.u 1 .leaf (.t 6 .leaf .leaf)) (.d 38 .leaf .leaf)) (.d 38 (.t 11 (.u 0 .leaf (.d 25 .leaf .leaf)) (.u 0 .leaf .leaf)) (.t 11 .leaf .leaf))) (.t 11 (.d 30 (.u 6 (.t 8 (.u 5 (.t 6 (.d 25 (.u 3 .leaf .leaf) .leaf) (.d 25 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf))) .leaf) (.u 4 (.d 25 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf)) (.d 25 .leaf .leaf))) (.t 8 .leaf .leaf)) (.u 4 (.d 38 (.t 8 (.t 6 .leaf .leaf) (.u 3 .leaf .leaf)) (.t 8 (.d 43 .leaf .leaf) (.d 43 .leaf .leaf))) (.d 38 (.t 8 (.u 7 (.t 5 .leaf .leaf) .leaf) (.u 6 .leaf .leaf)) (.t 6 .leaf (.d 47 (.t 9 (.u 7 (.u 5 .leaf .leaf) .leaf) (.u 6 .leaf .leaf)) (.u 6 (.t 9 .leaf .leaf) .leaf)))))) (.d 38 (.u 5 (.d 29 (.t 13 (.u 3 .leaf .leaf) (.d 26 .leaf .leaf)) (.t 13 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf))) (.d 29 (.t 13 .leaf .leaf) (.t 14 (.u 6 .leaf .leaf) .leaf))) (.u 5 (.d 47 (.t 13 (.u 3 .leaf .leaf) (.u 3 .leaf (.t 15 .leaf .leaf))) (.t 14 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf))) (.d 47 (.t 14 (.u 6 .leaf .leaf) (.u 6 .leaf .leaf)) (.t 14 (.u 6 .leaf .leaf) (.u 7 (.d 52 .leaf .leaf) .leaf)))))))))
+
+private def gradeSplit9 : GradePartition :=
+ (.t 4 (.d 15 (.u 1 (.d 4 (.t 1 (.u 0 (.t 0 (.d 1 (.d 0 .leaf .leaf) .leaf) .leaf) (.d 2 .leaf .leaf)) (.u 0 (.t 2 .leaf .leaf) (.t 2 .leaf .leaf))) (.u 0 (.t 1 (.d 10 (.d 6 .leaf .leaf) .leaf) (.d 10 (.t 2 .leaf .leaf) .leaf)) (.d 10 (.t 2 (.d 6 .leaf .leaf) .leaf) (.t 2 .leaf .leaf)))) (.u 2 (.d 8 (.t 2 (.d 5 .leaf .leaf) (.d 5 .leaf .leaf)) (.t 2 .leaf (.d 12 .leaf .leaf))) (.d 9 (.u 3 (.d 6 (.t 3 .leaf .leaf) .leaf) .leaf) (.u 3 (.d 12 .leaf .leaf) .leaf)))) (.u 1 (.d 45 (.d 24 (.u 0 (.t 1 .leaf .leaf) (.t 2 .leaf .leaf)) (.u 0 .leaf (.d 39 .leaf .leaf))) .leaf) (.d 27 (.u 2 (.d 21 (.t 2 .leaf .leaf) .leaf) (.d 21 (.u 3 (.d 18 .leaf .leaf) .leaf) (.u 3 .leaf .leaf))) (.d 48 (.u 2 (.d 42 .leaf .leaf) (.d 33 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf))) .leaf)))) (.d 19 (.u 2 (.t 13 (.t 7 (.u 1 (.d 12 (.u 0 .leaf (.t 5 .leaf .leaf)) (.u 0 .leaf .leaf)) (.d 12 (.t 5 .leaf .leaf) (.t 5 .leaf .leaf))) (.u 1 (.d 13 .leaf .leaf) (.d 13 .leaf (.t 9 .leaf .leaf)))) .leaf) (.t 8 (.u 6 (.d 12 (.t 6 (.u 5 (.u 3 (.d 8 .leaf .leaf) (.d 8 .leaf .leaf)) .leaf) (.u 3 (.d 9 .leaf .leaf) (.u 5 (.d 9 .leaf .leaf) .leaf))) (.t 6 (.u 3 (.d 16 .leaf .leaf) (.u 5 (.d 16 .leaf .leaf) .leaf)) (.u 3 (.d 16 .leaf .leaf) (.d 16 (.u 5 (.t 7 .leaf .leaf) .leaf) (.u 4 .leaf .leaf))))) .leaf) (.u 4 (.t 14 (.d 14 (.t 12 (.u 3 .leaf (.t 9 .leaf .leaf)) .leaf) (.t 10 (.u 3 .leaf .leaf) (.u 3 .leaf .leaf))) .leaf) (.t 11 (.d 14 (.u 7 (.u 6 .leaf .leaf) .leaf) (.u 7 (.u 5 .leaf .leaf) .leaf)) (.t 13 (.u 6 .leaf .leaf) .leaf))))) (.u 2 (.t 8 (.d 30 (.u 1 (.t 6 (.d 25 .leaf .leaf) (.d 25 .leaf .leaf)) (.t 6 (.d 25 .leaf .leaf) (.d 25 .leaf .leaf))) (.d 49 (.u 0 .leaf (.t 6 (.d 43 .leaf .leaf) (.d 36 .leaf .leaf))) .leaf)) (.d 30 (.t 11 (.u 0 .leaf (.d 25 .leaf .leaf)) (.u 0 .leaf .leaf)) (.d 38 (.t 11 (.u 0 .leaf .leaf) .leaf) (.t 11 (.u 0 .leaf .leaf) (.u 0 .leaf (.d 48 .leaf .leaf)))))) (.t 8 (.d 30 (.u 6 (.d 25 (.u 3 (.t 6 (.d 22 .leaf .leaf) (.d 22 .leaf .leaf)) (.t 6 (.u 5 (.d 22 .leaf .leaf) .leaf) (.u 4 (.d 22 .leaf .leaf) (.d 22 .leaf .leaf)))) (.u 3 (.t 6 .leaf (.t 7 .leaf .leaf)) (.t 6 (.u 5 (.t 5 .leaf (.u 4 .leaf .leaf)) .leaf) (.u 4 (.t 7 .leaf (.d 28 .leaf .leaf)) (.t 7 .leaf (.u 5 .leaf .leaf)))))) (.d 25 .leaf .leaf)) (.u 4 (.d 38 (.t 6 (.u 3 .leaf .leaf) (.u 3 (.t 7 .leaf .leaf) (.t 7 .leaf (.d 34 .leaf .leaf)))) (.d 44 (.t 6 .leaf (.u 3 .leaf .leaf)) (.t 6 .leaf (.d 48 .leaf .leaf)))) (.d 44 (.u 7 (.t 5 .leaf (.d 37 (.u 6 (.t 7 (.u 5 .leaf .leaf) (.u 5 .leaf .leaf)) .leaf) (.u 5 .leaf (.t 6 .leaf .leaf)))) .leaf) (.t 5 .leaf (.u 6 (.d 48 .leaf .leaf) .leaf))))) (.d 38 (.u 4 (.t 11 (.d 25 (.u 3 (.t 9 .leaf .leaf) (.t 9 .leaf (.d 22 .leaf .leaf))) (.d 29 (.u 3 (.t 9 .leaf .leaf) (.t 9 .leaf (.t 10 .leaf .leaf))) (.u 3 (.t 9 (.d 32 .leaf .leaf) (.d 32 .leaf .leaf)) (.d 34 (.t 9 (.d 31 .leaf .leaf) (.t 10 .leaf .leaf)) (.t 9 .leaf .leaf))))) (.d 29 (.t 13 (.d 24 .leaf (.u 3 .leaf .leaf)) (.d 26 .leaf .leaf)) (.t 13 (.u 3 .leaf (.d 34 .leaf .leaf)) (.u 3 .leaf (.t 15 .leaf .leaf))))) (.t 11 (.d 29 (.u 6 (.d 24 (.t 9 .leaf .leaf) (.t 9 (.u 5 .leaf .leaf) (.u 5 (.d 27 .leaf .leaf) .leaf))) (.d 26 .leaf .leaf)) (.u 6 (.d 34 (.t 9 (.u 5 .leaf .leaf) (.u 5 (.t 10 .leaf .leaf) .leaf)) (.u 5 (.t 9 .leaf .leaf) (.t 9 .leaf .leaf))) (.d 34 (.t 10 .leaf .leaf) (.t 10 .leaf .leaf)))) (.d 29 (.t 13 (.u 6 (.d 26 .leaf .leaf) .leaf) (.u 6 (.d 26 .leaf .leaf) (.d 22 .leaf (.t 15 .leaf .leaf)))) (.u 6 (.t 14 (.d 34 (.u 5 (.t 12 .leaf .leaf) .leaf) (.u 5 .leaf .leaf)) (.d 34 (.u 5 .leaf .leaf) (.u 5 .leaf .leaf))) (.t 14 (.d 34 (.u 7 .leaf .leaf) (.u 7 .leaf .leaf)) (.d 34 .leaf (.u 7 .leaf .leaf))))))) (.u 5 (.t 13 (.d 44 (.t 10 (.u 3 .leaf (.u 4 .leaf .leaf)) (.u 3 .leaf (.u 4 (.t 11 .leaf .leaf) (.t 11 .leaf .leaf)))) (.t 10 (.u 3 .leaf (.d 48 .leaf (.u 4 .leaf .leaf))) (.u 3 .leaf (.d 51 (.u 4 (.t 11 .leaf .leaf) (.t 12 .leaf .leaf)) (.u 4 .leaf .leaf))))) (.d 48 (.u 3 .leaf (.t 15 (.d 43 .leaf .leaf) (.d 43 .leaf .leaf))) (.u 3 .leaf (.t 15 (.d 53 .leaf .leaf) (.u 4 .leaf .leaf))))) (.t 13 (.d 48 (.t 11 (.u 6 (.d 43 .leaf .leaf) (.d 43 (.t 10 .leaf .leaf) (.u 7 .leaf .leaf))) (.u 6 (.d 43 .leaf .leaf) (.d 43 .leaf .leaf))) (.t 11 (.u 6 (.d 53 .leaf .leaf) (.d 53 .leaf .leaf)) (.u 6 .leaf (.d 53 (.u 7 .leaf .leaf) .leaf)))) (.d 48 (.t 15 (.u 6 (.d 43 .leaf .leaf) (.d 43 (.u 7 .leaf .leaf) (.u 7 .leaf .leaf))) (.u 7 (.d 43 .leaf (.u 6 .leaf .leaf)) (.d 43 .leaf .leaf))) (.t 15 (.u 7 (.d 53 (.u 6 .leaf .leaf) (.u 6 .leaf .leaf)) (.d 53 .leaf .leaf)) (.u 7 (.d 53 (.u 6 .leaf .leaf) (.u 6 .leaf .leaf)) (.d 53 (.t 16 .leaf .leaf) (.t 16 .leaf .leaf))))))))))))
+
+private def partitionAt (k : ℕ) : GradePartition :=
+  if k ≤ b7000 + 1820 then gradeSplit0 else
+  if k ≤ b7000 + 1970 then gradeSplit1 else
+  if k ≤ b7000 + 2100 then gradeSplit2 else
+  if k ≤ b7000 + 2400 then gradeSplit3 else
+  if k ≤ b7000 + 2750 then gradeSplit4 else
+  if k ≤ b7000 + 2950 then gradeSplit5 else
+  if k ≤ b7000 + 3100 then gradeSplit6 else
+  if k ≤ b7000 + 3200 then gradeSplit7 else
+  if k ≤ b7000 + 3300 then gradeSplit8 else
+  gradeSplit9
+
+def tailBands (k : ℕ) : List TailBand :=
+  splitBands (partitionAt k) (0,0,0) (p7000,p7000,p7000)
+
+private theorem tailBands_cover (k : ℕ) (x : Cap3) (hx : Chamber3 x) (hd : x.1 ≤ p7000) :
+    ∃ b ∈ tailBands k, leCap3 b.1 x ∧ leCap3 x b.2 :=
+  splitBands_cover _ x _ _ hx ⟨Nat.zero_le _,Nat.zero_le _,Nat.zero_le _⟩
+    ⟨hd,hx.2.trans hd,hx.1.trans (hx.2.trans hd)⟩
+
+def firstCap (b : TailBand) (p : Class3) : Class3 :=
+  let u := p.1.2.2 - b.1.2.2
+  let t := max (p.1.2.1 - b.1.2.1) u
+  ((max (p.1.1 - b.1.1) t, t, u), p.2)
+
+private theorem firstCap_coord (b : TailBand) (p : Class3) (i : Fin 4) :
+    coord4 p i - coord4 (b.1,0) i ≤ coord4 (firstCap b p) i := by
+  fin_cases i
+  · exact le_max_left _ _
+  · exact le_max_left _ _
+  · exact le_rfl
+  · exact Nat.sub_le _ _
+
+def rateCap (b : TailBand) (ones : Fin 9 → BankRow) (j : Fin 9) : Class3 :=
+  if j.val < 2 then firstCap b (ladderCur ones j) else ladderCur ones j
+
+def partnerCap (b : TailBand) (r : BankRow) (s : ℕ) : Class3 :=
+  let c : Class3 := ((r.D, r.t, r.u), r.A)
+  if s ≤ 2 then firstCap b c else c
+
+private theorem partnerCap_ch (b : TailBand) (r : BankRow) (s : ℕ)
+    (hu : r.u ≤ r.t) (ht : r.t ≤ r.D) : Chamber3 (partnerCap b r s).1 := by
+  unfold partnerCap
+  dsimp only
+  split
+  · exact ⟨le_max_right _ _, le_max_right _ _⟩
+  · exact ⟨hu,ht⟩
+
+private theorem firstCap_cancel {A B P : Poly4} (b : TailBand) (c : Class3)
+    (hP : HasCap3 c P) (hne : P ≠ 0) (he : P = A * B)
+    (hA : leCap3 b.1 (exactClass3 A).1) : HasCap3 (firstCap b c) B := by
+  have ha : A ≠ 0 := by intro h; apply hne; rw [he,h,zero_mul]
+  have hb : B ≠ 0 := by intro h; apply hne; rw [he,h,mul_zero]
+  have H := leClass3_exactClass3_of_hasCap3 hP
+  rw [he,exactClass3_mul ha hb] at H
+  refine hasCap3_mono (hasCap3_exactClass3 B) ?_
+  obtain ⟨hd,ht,hu⟩ := hA
+  dsimp only [leClass3, leCap3, addClass3, addCap3, firstCap] at H ⊢
+  omega
+
+/-- On the open complement of A = 0, the vanishing jet of a product
+    gives a vanishing jet of the quotient by the whole factor. -/
+private lemma away_hasse_quot {A V : Poly4} {s : ℕ} {z : Fin 4 → BaseField}
+    (ha : MvPolynomial.eval z A ≠ 0)
+    (h : ∀ r ≤ s, MvPolynomial.eval z (hasseZ4 r (A * V)) = 0) :
+    ∀ r ≤ s, MvPolynomial.eval z (hasseZ4 r V) = 0 := by
+  intro r
+  induction r using Nat.strong_induction_on with
+  | ind r ih =>
+    intro hrs
+    have er := h r hrs
+    rw [hasseZ4_mul, map_sum, Finset.sum_eq_single (0,r)] at er
+    · rw [map_mul, hasseZ4_zero] at er
+      exact (mul_eq_zero.mp er).resolve_left ha
+    · intro a hmem hne
+      have ea : a.1 + a.2 = r := Finset.mem_antidiagonal.mp hmem
+      have lt : a.2 < r := by
+        by_contra! ge
+        exact hne (Prod.ext (by dsimp; omega) (by dsimp; omega))
+      rw [map_mul, ih a.2 lt (lt.le.trans hrs), mul_zero]
+    · simp
+
+def remPartner (b : TailBand) (y : Class3) (s : ℕ) : Class3 :=
+  let c := firstCap (scaleCap3 (s+1) b.1,b.2) y
+  let u := max 1 c.1.2.2
+  let t := max c.1.2.1 u
+  ((max c.1.1 t, t, u),c.2)
+
+def remGuards (b : TailBand) (k : ℕ) (x y : Class3) (s : ℕ)
+    (C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 g1 : ℕ) : Bool :=
+  pairGuardsBool k x (remPartner b y s) C0 B0 g0 C1 B1 g1
+
+def remRates (b : TailBand) (k : ℕ) (x y : Class3) (s : ℕ)
+    (C0 : Cap3) (B0 g0 : ℕ) (C1 : Cap3) (B1 g1 : ℕ) : Fin 4 → ℕ :=
+  pairRatesNat k x (remPartner b y s) C0 B0 g0 C1 B1 g1
+
+private lemma choose_remnant {b : TailBand} {y : Class3} {s : ℕ}
+    {θ A F : Poly4} (hF : F ≠ 0) (hdiv : A ^ (s + 1) ∣ F)
+    (hb : leCap3 b.1 (exactClass3 A).1) (hy : HasCap3 y F)
+    (hk : ∃ r ≤ s, ¬ (θ ∣ hasseZ4 r F)) :
+    ∃ Q : Poly4, ¬ θ ∣ Q ∧ HasCap3 (remPartner b y s) Q ∧
+      ∀ z : Fin 4 → BaseField, MvPolynomial.eval z A ≠ 0 →
+        (∀ r ≤ s, MvPolynomial.eval z (hasseZ4 r F) = 0) → MvPolynomial.eval z Q = 0 := by
+  obtain ⟨V,hV⟩ := hdiv
+  have ha0 : A ≠ 0 := by
+    intro h
+    rw [h,zero_pow (by omega : s + 1 ≠ 0),zero_mul] at hV
+    exact hF hV
+  obtain ⟨r,hr,hn⟩ : ∃ r ≤ s, ¬ θ ∣ hasseZ4 r V := by
+    by_contra! hv
+    obtain ⟨r,hr,hn⟩ := hk
+    apply hn
+    rw [hV, hasseZ4_mul]
+    refine Finset.dvd_sum fun i hi => ?_
+    have e : i.1 + i.2 = r := Finset.mem_antidiagonal.mp hi
+    exact dvd_mul_of_dvd_right (hv i.2 (by omega)) _
+  refine ⟨hasseZ4 r V,hn,?_,?_⟩
+  · let b' : TailBand := (scaleCap3 (s+1) b.1,b.2)
+    have hc : HasCap3 (firstCap b' y) V := by
+      apply firstCap_cancel b' y hy hF hV
+      rw [exactClass3_pow ha0]
+      exact ⟨Nat.mul_le_mul_left (s+1) hb.1,Nat.mul_le_mul_left (s+1) hb.2.1,
+        Nat.mul_le_mul_left (s+1) hb.2.2⟩
+    exact hasCap3_mono (Koala7000.FloorBeforeFrob.hasCap3_hasseZ4 r hc)
+      (leClass3_mk (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) (Nat.sub_le _ _))
+  · intro z hz hh
+    rw [hV] at hh
+    exact away_hasse_quot (A := A ^ (s + 1)) (by rw [map_pow]; exact pow_ne_zero _ hz) hh r hr
+
+def billedCoord (b : TailBand) (ones : Fin 9 → BankRow) (j : Fin 9) (i : Fin 4) : ℕ :=
+  if j.val < 2 then coord4 (ladderCur ones j) i
+  else min (coord4 (ladderCur ones j) i) (coord4 (b.2,p7000) i)
+
+private theorem bill_region (k : ℕ) (ones : Fin 9 → BankRow) (x : ℕ → Fin 4 → ℕ)
+    (hd : (ones 0).D < p7000) (ha : (ones 0).A < p7000)
+    (hch : Chamber3 (∑ j ∈ Finset.Icc 2 8, x j 0, ∑ j ∈ Finset.Icc 2 8, x j 1,
+        ∑ j ∈ Finset.Icc 2 8, x j 2))
+    (hm : ∀ (i : Fin 4) (k : ℕ) (_ : k ≤ 7),
+      coord4 (ladderCur ones ⟨k+1,by omega⟩) i ≤ coord4 (ladderCur ones ⟨k,by omega⟩) i)
+    (ht : ∀ (i : Fin 4) (k : ℕ) (_ : k ≤ 8),
+      ∑ j ∈ Finset.Icc k 8, x j i ≤ coord4 (ladderCur ones ⟨k,by omega⟩) i) :
+    ∃ b ∈ tailBands k,
+      (∀ i, coord4 (b.1,0) i ≤ ∑ j ∈ Finset.Icc 2 8, x j i) ∧
+      (∀ i, x 0 i ≤ coord4 (rateCap b ones 0) i ∧ x 1 i ≤ coord4 (rateCap b ones 1) i) ∧
+      (∀ (i : Fin 4) (k : ℕ) (_ : k ≤ 7),
+        billedCoord b ones ⟨k+1,by omega⟩ i ≤ billedCoord b ones ⟨k,by omega⟩ i) ∧
+      ∀ (i : Fin 4) (k : ℕ) (_ : k ≤ 8),
+        ∑ j ∈ Finset.Icc k 8, x j i ≤ billedCoord b ones ⟨k,by omega⟩ i := by
+  let r (i : Fin 4) := ∑ j ∈ Finset.Icc 2 8, x j i
+  let p := ladderCur ones 0
+  have hsum1 (i : Fin 4) : x 1 i + r i ≤ coord4 (ladderCur ones 1) i := by
+    have h := ht i 1 (by decide)
+    rw [show Finset.Icc 1 8 = insert 1 (Finset.Icc 2 8) from by decide,
+        Finset.sum_insert (by decide)] at h
+    exact h
+  have hsum (i : Fin 4) : x 0 i + r i ≤ coord4 p i := by
+    have h := ht i 0 (by decide)
+    rw [show Finset.Icc 0 8 = insert 0 (insert 1 (Finset.Icc 2 8)) from by decide,
+        Finset.sum_insert (by decide), Finset.sum_insert (by decide)] at h
+    exact (Nat.add_le_add_left (Nat.le_add_left _ _) _).trans h
+  have hd' : r 0 ≤ p7000 := (Nat.le_add_left _ _).trans ((hsum 0).trans hd.le)
+  have ha' : r 3 ≤ p7000 := (Nat.le_add_left _ _).trans ((hsum 3).trans ha.le)
+  obtain ⟨b,hb,hl,hu⟩ := tailBands_cover k (r 0,r 1,r 2) hch hd'
+  have hlo (i : Fin 4) : coord4 (b.1,0) i ≤ r i := by
+    fin_cases i
+    · exact hl.1
+    · exact hl.2.1
+    · exact hl.2.2
+    · exact Nat.zero_le _
+  have hhi (i : Fin 4) : r i ≤ coord4 (b.2,p7000) i := by
+    fin_cases i
+    · exact hu.1
+    · exact hu.2.1
+    · exact hu.2.2
+    · exact ha'
+  refine ⟨b,hb,hlo,?_,?_,?_⟩
+  · intro i
+    constructor
+    · exact (Nat.le_sub_of_add_le ((Nat.add_le_add_left (hlo i) (x 0 i)).trans
+        (hsum i))).trans (firstCap_coord b p i)
+    · exact (Nat.le_sub_of_add_le ((Nat.add_le_add_left (hlo i) (x 1 i)).trans
+        (hsum1 i))).trans (firstCap_coord b (ladderCur ones 1) i)
+  · intro i k hk
+    unfold billedCoord
+    dsimp only
+    split <;> split <;> have h := hm i k hk <;> omega
+  · intro i k hk
+    unfold billedCoord
+    dsimp only
+    split
+    · exact ht i k hk
+    · refine le_min (ht i k hk) (le_trans ?_ (hhi i))
+      exact Finset.sum_le_sum_of_subset (Finset.Icc_subset_Icc (by omega) le_rfl)
+
+def bandMax (f : TailBand → ℕ) (l : List TailBand) : ℕ :=
+  l.foldr (fun b n => max (f b) n) 0
+
+private theorem bandMax_le_from_mem {l : List TailBand} (f : TailBand → ℕ)
+    {b : TailBand} (hb : b ∈ l) : f b ≤ bandMax f l := by
+  induction l with
+  | nil => simp at hb
+  | cons c l ih =>
+    change f b ≤ max (f c) (bandMax f l)
+    rcases List.mem_cons.mp hb with h | h
+    · rw [h]; exact le_max_left _ _
+    · exact (ih h).trans (le_max_right _ _)
+
+def sharedRates (n b q : Fin 4 → ℕ) : Fin 4 → ℕ :=
+  let d := max (b 0) (q 0)
+  let t := max (b 1) (q 1)
+  ![d, t, max (b 2) (n 2 + 5 * (n 0 - d) + 2 * (n 1 - t)), max (n 3) (b 3)]
+
+private theorem sharedRates_big (n b q : Fin 4 → ℕ) (i : Fin 4) :
+    b i ≤ sharedRates n b q i := by
+  fin_cases i <;> simp [sharedRates]
+
+private theorem sharedRates_tiny (n b q x : Fin 4 → ℕ)
+    (hd : x 0 ≤ 5 * x 2) (ht : x 1 ≤ 2 * x 2) :
+    ∑ i : Fin 4, (n i : ℚ) * (x i : ℚ) ≤
+      ∑ i : Fin 4, (sharedRates n b q i : ℚ) * (x i : ℚ) := by
+  let d := max (b 0) (q 0)
+  let t := max (b 1) (q 1)
+  have offset (j r m : ℕ) (h : j ≤ m * x 2) (u : ℕ) :
+      u * j ≤ r * j + m * (u - r) * x 2 := by
+    calc
+      _ ≤ (r + (u-r)) * j := Nat.mul_le_mul_right j (by omega)
+      _ = r*j + (u-r)*j := by ring
+      _ ≤ r*j + (u-r)*(m*x 2) := Nat.add_le_add_left (Nat.mul_le_mul_left _ h) _
+      _ = _ := by ring
+  have h0 := offset (x 0) d 5 hd (n 0)
+  have h1 := offset (x 1) t 2 ht (n 1)
+  have h2 : n 2 * x 2 + 5 * (n 0 - d) * x 2 + 2 * (n 1 - t) * x 2 ≤
+      sharedRates n b q 2 * x 2 := by
+    rw [← add_mul, ← add_mul]
+    exact Nat.mul_le_mul_right _ (le_max_right _ _)
+  have h3 : n 3 * x 3 ≤ sharedRates n b q 3 * x 3 := Nat.mul_le_mul_right _ (le_max_left _ _)
+  have hn : ∑ i : Fin 4, n i * x i ≤ ∑ i : Fin 4, sharedRates n b q i * x i := by
+    rw [Fin.sum_univ_four, Fin.sum_univ_four]
+    change _ ≤ d * x 0 + t * x 1 + _ + _
+    omega
+  exact_mod_cast hn
+
+/-- Raw per-stage ordinary-basis rates `rawRate : Fin 10 → Fin 4 → ℕ`. -/
+def ladderRawRate (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
+    (C1 : Cap3) (B1 g1 : ℕ) : Fin 10 → Fin 4 → ℕ
+  | ⟨0, _⟩ => fun i =>
+    let p0 : Cap3 := ((ones 0).D, (ones 0).t, (ones 0).u)
+    (csConst k) * (M3 (eAxis i).1 p0 p0).toNat
+  | ⟨j + 1, hj⟩ =>
+    if hlt : j + 1 < 9 then
+      let r := ones ⟨j + 1, hlt⟩
+      if j < 2 then remRates band k (rateCap band ones ⟨j, by omega⟩)
+        ((r.D, r.t, r.u), r.A) (j+1) C0 B0 g0 C1 B1 g1
+      else pairRatesNat k (ladderCur ones ⟨j, by omega⟩)
+        ((r.D, r.t, r.u), r.A) C0 B0 g0 C1 B1 g1
+    else
+      let c8 := ladderCur ones ⟨8, by decide⟩
+      let r8 := ones ⟨8, by decide⟩
+      sharedRates
+        (fun i => pairRatesNat k narrowInputCap regularCap C0 B0 g0 C1 B1 g1 i +
+            pairRatesNat k narrowInputCap narrowInputCap C0 B0 g0 C1 B1 g1 i)
+        (fun i => pairRatesNat k c8 smallRegularCap C0 B0 g0 C1 B1 g1 i +
+            pairRatesNat k c8 exceptionCap C0 B0 g0 C1 B1 g1 i)
+        (pairRatesNat k (ladderCur ones 7) ((r8.D, r8.t, r8.u), r8.A) C0 B0 g0 C1 B1 g1)
+
+/-- Structural recursion helper for `ladderPrefixMax`. -/
+def ladderPrefixMaxAux (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
+    (C1 : Cap3) (B1 g1 : ℕ) : ℕ → Fin 4 → ℕ
+  | 0 => fun i =>
+    max (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨0, by decide⟩ i)
+        (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨1, by decide⟩ i)
+  | j + 1 => fun i =>
+    let prev := ladderPrefixMaxAux band k ones C0 B0 g0 C1 B1 g1 j i
+    if hj : j + 2 < 10 then
+      max prev (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨j + 2, hj⟩ i)
+    else prev
+
+/-- Prefix-max rate `M_k` across stages `0..9` (`Fin 9` indexed after merging stages 0 and 1 into `M 0`!). -/
+def ladderPrefixMax (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
+    (C1 : Cap3) (B1 g1 : ℕ) (j : Fin 9) : Fin 4 → ℕ :=
+  ladderPrefixMaxAux band k ones C0 B0 g0 C1 B1 g1 j.1
+
+private lemma ladderPrefixMax_zero (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
     (C1 : Cap3) (B1 g1 : ℕ) (h0 : 0 < 9) (i : Fin 4) :
-    ladderPrefixMax k ones C0 B0 g0 C1 B1 g1 ⟨0, h0⟩ i =
-      max (ladderRawRate k ones C0 B0 g0 C1 B1 g1 ⟨0, by decide⟩ i)
-          (ladderRawRate k ones C0 B0 g0 C1 B1 g1 ⟨1, by decide⟩ i) := rfl
+    ladderPrefixMax band k ones C0 B0 g0 C1 B1 g1 ⟨0, h0⟩ i =
+      max (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨0, by decide⟩ i)
+          (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨1, by decide⟩ i) := rfl
 
-private lemma ladderPrefixMax_succ (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
+private lemma ladderPrefixMax_succ (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
     (C1 : Cap3) (B1 g1 : ℕ) (j : ℕ) (hj : j + 1 < 9) (i : Fin 4) :
-    ladderPrefixMax k ones C0 B0 g0 C1 B1 g1 ⟨j + 1, hj⟩ i =
-      max (ladderPrefixMax k ones C0 B0 g0 C1 B1 g1 ⟨j, by omega⟩ i)
-          (ladderRawRate k ones C0 B0 g0 C1 B1 g1 ⟨j + 2, by omega⟩ i) := by
+    ladderPrefixMax band k ones C0 B0 g0 C1 B1 g1 ⟨j + 1, hj⟩ i =
+      max (ladderPrefixMax band k ones C0 B0 g0 C1 B1 g1 ⟨j, by omega⟩ i)
+          (ladderRawRate band k ones C0 B0 g0 C1 B1 g1 ⟨j + 2, by omega⟩ i) := by
   simp only [ladderPrefixMax, ladderPrefixMaxAux, dite_eq_left (by omega : j + 2 < 10)]
 
-export Koala7000.MiddlePrice7004 (ladderFixedNat ladderBoundNat ladderGuardsBool)
+/-- Fixed cost of stripping static content of `H0, H1` (or `H1` alone in self-cascade) + `P1 0` lower/moving-value. -/
+def ladderFixedNat (k : ℕ) (ones : Fin 9 → BankRow) (C0_stat C1_stat : Cap3) (selfCascade : Bool) : ℕ :=
+  let p0 : Cap3 := ((ones 0).D, (ones 0).t, (ones 0).u)
+  let a0 : ℕ := (ones 0).A
+  let cs := csConst k
+  let cp := cpConst k
+  if selfCascade then
+    cs * (J3 C1_stat).toNat + cp * (p0.1 * p0.1 + C1_stat.1 * C1_stat.1) + 2 * a0 + p7000 * p0.1
+  else
+    cs * ((J3 C0_stat).toNat + (J3 C1_stat).toNat) +
+      cp * (p0.1 * p0.1 + C0_stat.1 * C0_stat.1 + C1_stat.1 * C1_stat.1) + 2 * a0 + p7000 * p0.1
+
+/-- Total pure-`Nat` ladder upper bound (`Fixed + Abel sum over 4 coordinates`). -/
+def bandCharge (band : TailBand) (k : ℕ) (ones : Fin 9 → BankRow) (C0 C1 C0_stat C1_stat : Cap3)
+    (B0 g0 B1 g1 : ℕ) (selfCascade : Bool) : ℕ :=
+  let paid := billedCoord band ones
+  let M := ladderPrefixMax band k ones C0 B0 g0 C1 B1 g1
+  let abelCoord (i : Fin 4) : ℕ :=
+    (∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
+      (paid ⟨j.1, by omega⟩ i - paid ⟨j.1 + 1, by omega⟩ i)) +
+    M ⟨8, by decide⟩ i * paid ⟨8, by decide⟩ i
+  ladderFixedNat k ones C0_stat C1_stat selfCascade +
+    (abelCoord 0 + abelCoord 1 + abelCoord 2 + abelCoord 3)
+
+
+def ladderBoundNat (k : ℕ) (ones : Fin 9 → BankRow) (C0 C1 C0_stat C1_stat : Cap3)
+    (B0 g0 B1 g1 : ℕ) (selfCascade : Bool) : ℕ :=
+  bandMax (fun band => bandCharge band k ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade) (tailBands k)
+
+/-- Exact computable guard check for the entire 10-stage ladder (stages 1..9 + `Anchor25Q` ceiling + row g-checks). -/
+def rungOrder (j : ℕ) : ℕ := if j = 8 then 12 else j
+
+def ladderGuardsBool (hi : ℕ) (ones : Fin 9 → BankRow) (C0 C1 C0_stat C1_stat : Cap3)
+    (B0 g0 B1 g1 : ℕ) : Bool :=
+  let k := b7000 + hi
+  let cur := ladderCur ones
+  let r8 := ones ⟨8, by decide⟩
+  let W8 := r8.S * T7000 + hi * (r8.D + r8.w)
+  decide (C0.2.2 ≤ C0.2.1 ∧ C0.2.1 ≤ C0.1 ∧ C0.1 < p7000) &&
+  decide (C1.2.2 ≤ C1.2.1 ∧ C1.2.1 ≤ C1.1 ∧ C1.1 < p7000) &&
+  decide (C0_stat.2.2 ≤ C0_stat.2.1 ∧ C0_stat.2.1 ≤ C0_stat.1 ∧ C0_stat.1 < p7000) &&
+  decide (C1_stat.2.2 ≤ C1_stat.2.1 ∧ C1_stat.2.1 ≤ C1_stat.1 ∧ C1_stat.1 < p7000) &&
+  decide (∀ j : Fin 9, (ones j).g = rungOrder j.1 ∧ (ones j).u ≤ (ones j).t ∧ (ones j).t ≤ (ones j).D ∧ (ones j).D < p7000) &&
+  decide ((ones 0).A < p7000) &&
+  decide (r8.D / 13 ≤ 24 ∧ r8.w / 13 ≤ 7 ∧ r8.u / 13 ≤ 3 ∧ r8.A / 13 ≤ 3650 ∧ (W8 - 1) / 13 ≤ 3400000) &&
+  decide (r8.t / 13 ≤ 78 + r8.w / 13) &&
+  ((tailBands k).all fun band =>
+    let r := rateCap band ones 0
+    decide (r.1.2.2 ≤ r.1.2.1 ∧ r.1.2.1 ≤ r.1.1) &&
+    remGuards band k r (((ones 1).D, (ones 1).t, (ones 1).u), (ones 1).A) 1 C0 B0 g0 C1 B1 g1) &&
+  ((tailBands k).all fun band =>
+    let r := rateCap band ones 1
+    decide (r.1.2.2 ≤ r.1.2.1 ∧ r.1.2.1 ≤ r.1.1) &&
+    remGuards band k r (((ones 2).D, (ones 2).t, (ones 2).u), (ones 2).A) 2 C0 B0 g0 C1 B1 g1) &&
+  pairGuardsBool k (cur ⟨2, by decide⟩) (((ones 3).D, (ones 3).t, (ones 3).u), (ones 3).A) C0 B0 g0 C1 B1 g1 &&
+  pairGuardsBool k (cur ⟨3, by decide⟩) (((ones 4).D, (ones 4).t, (ones 4).u), (ones 4).A) C0 B0 g0 C1 B1 g1 &&
+  pairGuardsBool k (cur ⟨4, by decide⟩) (((ones 5).D, (ones 5).t, (ones 5).u), (ones 5).A) C0 B0 g0 C1 B1 g1 &&
+  pairGuardsBool k (cur ⟨5, by decide⟩) (((ones 6).D, (ones 6).t, (ones 6).u), (ones 6).A) C0 B0 g0 C1 B1 g1 &&
+  pairGuardsBool k (cur ⟨6, by decide⟩) (((ones 7).D, (ones 7).t, (ones 7).u), (ones 7).A) C0 B0 g0 C1 B1 g1 &&
+  pairGuardsBool k (cur ⟨7, by decide⟩) (((ones 8).D, (ones 8).t, (ones 8).u), (ones 8).A) C0 B0 g0 C1 B1 g1 &&
+  ((pairGuardsBool k narrowInputCap regularCap C0 B0 g0 C1 B1 g1 &&
+    pairGuardsBool k narrowInputCap narrowInputCap C0 B0 g0 C1 B1 g1) &&
+   (pairGuardsBool k (cur ⟨8, by decide⟩) smallRegularCap C0 B0 g0 C1 B1 g1 &&
+    pairGuardsBool k (cur ⟨8, by decide⟩) exceptionCap C0 B0 g0 C1 B1 g1))
 
 private def stageOf9 (k : ℕ → Prop) [DecidablePred k] : ℕ :=
   if k 1 then 1 else if k 2 then 2 else if k 3 then 3 else if k 4 then 4
@@ -3071,13 +3679,12 @@ private lemma stageOf9_killed {k : ℕ → Prop} [DecidablePred k] {s : ℕ}
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> (split_ifs at heq <;> first | omega | assumption)
 
 /-- **10-Stage Cascade Ladder Theorem (`cascade_ladder_bound`):**
-Given `MiddleBanksData M F`, `IsolatedJetPriceSpec7004`, and static-stripped two-pole donors `(H0', H1')`
+Given `MiddleBanksData M F`, `IsolatedJet22JSpec`, and static-stripped two-pole donors `(H0', H1')`
 (either distinct from `banks.H0, banks.H1` when `selfCascade = false`, or both equal to `H1'` from
 `banks.H1` when `selfCascade = true`), proves `Γ.card ≤ ladderBoundNat ...`. -/
-theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
-    {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3290)
-    (h22J : IsolatedJetPriceSpec7004)
+theorem cascade_ladder_bound {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1609 ≤ M.overhead) (hhi : M.overhead ≤ 3375)
+    (h22J : IsolatedJet22JSpec)
     (banks : MiddleBanksData M F)
     {C0 C1 C0_stat C1_stat : Cap3} {B0 g0 B1 g1 : ℕ} {selfCascade : Bool}
     {S0_stat S1_stat : Poly4} {H0' H1' : Poly5}
@@ -3106,7 +3713,7 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
   have hk_le : kM ≤ kW := Nat.add_le_add_left banks.hhi b7000
   -- Unpack `ladderGuardsBool`:
   unfold ladderGuardsBool at hguards
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hguards
+  simp only [Bool.and_eq_true, decide_eq_true_eq, rateM3_eq, rateI3_eq] at hguards
   rcases hguards with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hC0_ok, hC1_ok⟩, hC0s_ok⟩, hC1s_ok⟩, hones_ok⟩, hA0_lt⟩, h8_ok⟩, ht8_le⟩,
     hg1⟩, hg2⟩, hg3⟩, hg4⟩, hg5⟩, hg6⟩, hg7⟩, hg8⟩, hg9⟩
   have hC0_ch : Chamber3 C0 := ⟨hC0_ok.1, hC0_ok.2.1⟩
@@ -3184,12 +3791,12 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
       MvPolynomial.map_injective (algebraMap (Polynomial L) BaseField)
         (IsFractionRing.injective (Polynomial L) BaseField) (by simpa [F_one, sourceToPoly4] using h0)
     rw [← Koala7000.Anchor25Q.ofPoly4_toPoly4 (h1p_one j), h4, map_zero]
-  have hvan_one : ∀ (j : Fin 9) (r : ℕ), r ≤ j.1 → ∀ γ ∈ Γ,
+  have hvan_one : ∀ (j : Fin 9) (r : ℕ), r ≤ rungOrder j.1 → ∀ γ ∈ Γ,
       MvPolynomial.eval (jetPoint M F γ) (hasseZ4 r (F_one j)) = 0 := fun j r hr γ hγ => by
     rw [← sourceToPoly4_sourceHasse2_zero (h1p_one j) r]
     change MvPolynomial.aeval (jetPoint M F γ) _ = 0
     rw [aeval_jetPoint_sourceToPoly4 M F γ (Koala7000.Anchor25Q.isOnePole_sourceHasse2_zero r (h1p_one j))]
-    have hg_eq : ((win banks.wIdx).ones j).g = j.1 := (hones_ok j).1
+    have hg_eq : ((win banks.wIdx).ones j).g = rungOrder j.1 := (hones_ok j).1
     rw [banks.P1_zero j γ hγ r (by omega), map_zero]
   -- Extract a `Finset Poly4` of pairwise non-associate irreducible factors of `F_one 0`!
   obtain ⟨facs, hfacs_irr, hfacs_assoc⟩ := UniqueFactorizationMonoid.exists_prime_factors (F_one 0) (hne_one 0)
@@ -3295,13 +3902,24 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
   let P_st0 := Primes.filter fun θ => (exactClass3 θ).2 = 0 ∧ 1 ≤ (exactClass3 θ).1.2.2
   let P_movHi := Primes.filter fun θ => 1 ≤ (exactClass3 θ).2 ∧ 1 ≤ (exactClass3 θ).1.2.1
   -- For each `θ ∈ P_movHi`, assign its exact killing stage `stageOf θ ∈ {1..9}`:
-  -- `θ` is killed at stage `j ∈ {1..8}` iff `j` is the least index with `∃ r ≤ j, ¬ (θ ∣ hasseZ4 r (F_one j))`;
-  -- otherwise `stageOf θ = 9` (and `θ^9 ∣ F_one 8`!).
+  -- `θ` is killed at stage `j ∈ {1..8}` iff `j` is the least index with `∃ r ≤ rungOrder j, ¬ (θ ∣ hasseZ4 r (F_one j))`;
+  -- otherwise `stageOf θ = 9` (and `θ^13 ∣ F_one 8`!).
   let killedAt (θ : Poly4) (j : ℕ) : Prop :=
-    if h : j < 9 then ∃ r ≤ j, ¬ (θ ∣ hasseZ4 r (F_one ⟨j, h⟩)) else True
+    if h : j < 9 then ∃ r ≤ rungOrder j, ¬ (θ ∣ hasseZ4 r (F_one ⟨j, h⟩)) else True
   let stageOf (θ : Poly4) : ℕ := stageOf9 (killedAt θ)
   let P_stage (s : ℕ) : Finset Poly4 :=
     if s = 0 then P_st0 else P_movHi.filter fun θ => stageOf θ = s
+  let later := P_movHi.filter fun φ => 3 ≤ stageOf φ
+  let common : Poly4 := ∏ φ ∈ later, φ
+  have hlater : later ⊆ Primes := (Finset.filter_subset _ _).trans (Finset.filter_subset _ _)
+  let assigned (s : ℕ) (θ : Poly4) : Finset K :=
+    if 1 ≤ s ∧ s ≤ 2 then
+      (Γ_θ θ).filter fun γ => MvPolynomial.eval (jetPoint M F γ) common ≠ 0
+    else Γ_θ θ
+  have hassigned (s : ℕ) (θ : Poly4) : assigned s θ ⊆ Γ_θ θ := by
+    dsimp only [assigned]; split
+    · exact Finset.filter_subset _ _
+    · exact fun _ h => h
   -- Bounds on fixed-fee groups:
   have hcap0_le : leClass3 (exactClass3 (F_one 0)) (((ones 0).D, (ones 0).t, (ones 0).u), (ones 0).A) :=
     leClass3_exactClass3_of_hasCap3 (hcap_one 0)
@@ -3404,13 +4022,172 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
           rw [Finset.sum_add_distrib, ← Finset.mul_sum]
       _ ≤ ((ones 0).A : ℚ) + (p7000 : ℚ) * ((ones 0).D : ℚ) :=
           add_le_add (by exact_mod_cast hsums.2.2.2) (mul_le_mul_of_nonneg_left (by exact_mod_cast hsums.1) (Nat.cast_nonneg _))
+  -- Measure the surviving prime factors before fixing rates for the first stage.
+  let xStage (s : ℕ) (i : Fin 4) : ℕ :=
+    if s = 0 then (∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i) + (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i)
+    else ∑ θ ∈ P_stage (s + 1), coord4 (exactClass3 θ) i
+  have hcur_mono : ∀ (i : Fin 4) (k : ℕ) (hk : k ≤ 7),
+      coord4 (ladderCur ones ⟨k + 1, by omega⟩) i ≤ coord4 (ladderCur ones ⟨k, by omega⟩) i := by
+    intro i k hk
+    rw [ladderCur_succ]
+    fin_cases i <;> simp [coord4]
+  have htail_le : ∀ (i : Fin 4) (k : ℕ) (hk : k ≤ 8),
+      ∑ j ∈ Finset.Icc k 8, xStage j i ≤ coord4 (ladderCur ones ⟨k, by omega⟩) i := by
+    intro i k hk
+    -- Let `Sub_k` be the union of primes in stages `≥ k + 1` (plus stage 0 when `k = 0`)!
+    by_cases hk0 : k = 0
+    · subst hk0
+      let U0 : Finset Poly4 := P_st0 ∪ P_movHi
+      have hU0_sub : U0 ⊆ Primes := Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)
+      have hdisj_0 : Disjoint P_st0 P_movHi := by
+        rw [Finset.disjoint_left]; intro θ h1 h2
+        have a1 := (Finset.mem_filter.mp h1).2.1; have a2 := (Finset.mem_filter.mp h2).2.1; omega
+      have hsum_eq : ∑ j ∈ Finset.Icc 0 8, xStage j i = ∑ θ ∈ U0, coord4 (exactClass3 θ) i := by
+        have hI0 : Finset.Icc 0 8 = insert 0 (Finset.Icc 1 8) := by decide
+        rw [hI0, Finset.sum_insert (by decide)]
+        have hx0 : xStage 0 i = (∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i) +
+            (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) := rfl
+        have htail_mov : (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) +
+            ∑ j ∈ Finset.Icc 1 8, xStage j i =
+            ∑ θ ∈ P_movHi, coord4 (exactClass3 θ) i := by
+          have h19 : (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) +
+              ∑ j ∈ Finset.Icc 1 8, xStage j i =
+              ∑ s ∈ Finset.Icc 1 9, ∑ θ ∈ P_movHi.filter (fun θ => stageOf θ = s), coord4 (exactClass3 θ) i := by
+            have hI19 : Finset.Icc 1 9 = insert 1 (Finset.Icc 2 9) := by decide
+            rw [hI19, Finset.sum_insert (by decide)]
+            refine congrArg₂ (· + ·) (by simp [P_stage]) ?_
+            refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
+            · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
+            · intro a _ b _ h; omega
+            · intro s hs; simp only [Finset.mem_Icc] at hs; exact ⟨s - 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
+            · intro j hj; simp only [Finset.mem_Icc] at hj
+              dsimp only [xStage]; rw [ite_eq_right (by omega : j ≠ 0)]; simp [P_stage]
+          rw [h19, ← Finset.sum_fiberwise_of_maps_to (g := stageOf) (t := Finset.Icc 1 9)]
+          intro θ _; simp only [Finset.mem_Icc]; exact stageOf9_bounds (killedAt θ)
+        rw [hx0, Finset.sum_union hdisj_0, add_assoc, htail_mov]; simp [P_stage]
+      rw [hsum_eq, ladderCur_zero]
+      have h0 := hsum_sub_le U0 hU0_sub
+      fin_cases i <;> simp [coord4, h0.1, h0.2.1, h0.2.2.1, h0.2.2.2]
+    · -- `1 ≤ k ≤ 8`: every prime `θ ∈ P_stage (j + 1)` for `j ≥ k` has `stageOf θ ≥ k + 1`, so `θ^(m+1) ∣ F_one m` for all `0 ≤ m ≤ k`!
+      let Uk : Finset Poly4 := P_movHi.filter fun θ => k + 1 ≤ stageOf θ
+      have hsum_eq : ∑ j ∈ Finset.Icc k 8, xStage j i = ∑ θ ∈ Uk, coord4 (exactClass3 θ) i := by
+        have hbij : ∑ j ∈ Finset.Icc k 8, xStage j i =
+            ∑ s ∈ Finset.Icc (k + 1) 9, ∑ θ ∈ Uk.filter (fun θ => stageOf θ = s), coord4 (exactClass3 θ) i := by
+          refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
+          · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
+          · intro a _ b _ h; omega
+          · intro s hs; simp only [Finset.mem_Icc] at hs; exact ⟨s - 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
+          · intro j hj; simp only [Finset.mem_Icc] at hj
+            dsimp only [xStage]; rw [ite_eq_right (by omega : j ≠ 0)]
+            congr 1; ext θ; simp only [P_stage, Uk, Finset.mem_filter, show j + 1 ≠ 0 by omega, ↓reduceIte]
+            constructor
+            · rintro ⟨h1, h2⟩; exact ⟨⟨h1, by omega⟩, h2⟩
+            · rintro ⟨⟨h1, _⟩, h2⟩; exact ⟨h1, h2⟩
+        rw [hbij, ← Finset.sum_fiberwise_of_maps_to (g := stageOf) (t := Finset.Icc (k + 1) 9)]
+        intro θ hθ; simp only [Finset.mem_Icc]
+        exact ⟨(Finset.mem_filter.mp hθ).2, (stageOf9_bounds (killedAt θ)).2⟩
+      rw [hsum_eq]
+      -- Prove `∑_{θ ∈ Uk} coord4 (exactClass3 θ) i ≤ coord4 (ladderCur ones ⟨m, _⟩) i` for ALL `m ≤ k` by induction on `m`!
+      have hUk_sub : Uk ⊆ Primes := (Finset.filter_subset _ _).trans (Finset.filter_subset _ _)
+      have hUk_le : ∀ (m : ℕ) (hm9 : m < 9), m ≤ k →
+          ∑ θ ∈ Uk, coord4 (exactClass3 θ) i ≤ coord4 (ladderCur ones ⟨m, hm9⟩) i := fun m => by
+        induction m with
+        | zero =>
+          intro _ _
+          rw [ladderCur_zero]
+          have h0 := hsum_sub_le Uk hUk_sub
+          fin_cases i <;> simp [coord4, h0.1, h0.2.1, h0.2.2.1, h0.2.2.2]
+        | succ m ihm =>
+          intro hm9 hmk
+          have hprev := ihm (by omega) (by omega)
+          -- Every `θ ∈ Uk` has `stageOf θ ≥ k + 1 ≥ m + 2`, so `θ^(rungOrder (m+1)+1) ∣ F_one (m+1)`!
+          have hdvd_all : ∀ θ ∈ Uk, θ ^ (rungOrder (m + 1) + 1) ∣ F_one ⟨m + 1, hm9⟩ := fun θ hθ => by
+            obtain ⟨hθM, hst_ge⟩ := Finset.mem_filter.mp hθ
+            obtain ⟨hθP, ha1, _⟩ := Finset.mem_filter.mp hθM
+            have hθ_irr := hP_irr θ hθP
+            have ha_lt : θ.degreeOf 3 < p7000 :=
+              lt_of_le_of_lt ((exactClass3_le_of_dvd (hne_one 0) (hP_dvd0 θ hθP)).2.trans hcap0_le.2) hA0_lt
+            have hnk : ¬ killedAt θ (m + 1) :=
+              stageOf9_not_killed (by omega) (by omega)
+                (show m + 1 < stageOf9 (killedAt θ) by dsimp only [stageOf] at hst_ge; omega)
+            have hall : ∀ r ≤ rungOrder (m + 1), θ ∣ hasseZ4 r (F_one ⟨m + 1, hm9⟩) := fun r hr => by
+              by_contra hnd; exact hnk (by simp only [killedAt, dif_pos hm9]; exact ⟨r, hr, hnd⟩)
+            exact pow_dvd_of_forall_hasseZ4_dvd hθ_irr ha1 ha_lt (rungOrder (m + 1)) (F_one ⟨m + 1, hm9⟩) hall
+          have hprod_dvd := hP_prod_dvd Uk (rungOrder (m + 1) + 1) (F_one ⟨m + 1, hm9⟩) hUk_sub hdvd_all
+          have hle_prod := leClass3_trans (exactClass3_le_of_dvd (hne_one ⟨m + 1, hm9⟩) hprod_dvd)
+            (leClass3_exactClass3_of_hasCap3 (hcap_one ⟨m + 1, hm9⟩))
+          rw [exactClass3_prod Uk (fun θ => θ ^ (rungOrder (m + 1) + 1)) (fun θ hθ => pow_ne_zero _ (hP_irr θ (hUk_sub hθ)).ne_zero)] at hle_prod
+          have hsum_sc : ∀ j : Fin 4, ∑ θ ∈ Uk, coord4 (exactClass3 (θ ^ (rungOrder (m + 1) + 1))) j =
+              (rungOrder (m + 1) + 1) * ∑ θ ∈ Uk, coord4 (exactClass3 θ) j := fun j => by
+            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun θ hθ => ?_
+            rw [exactClass3_pow (hP_irr θ (hUk_sub hθ)).ne_zero (rungOrder (m + 1) + 1)]
+            fin_cases j <;> rfl
+          have hdiv_row : ∑ θ ∈ Uk, coord4 (exactClass3 θ) i ≤
+              coord4 (((ones ⟨m + 1, hm9⟩).D, (ones ⟨m + 1, hm9⟩).t, (ones ⟨m + 1, hm9⟩).u), (ones ⟨m + 1, hm9⟩).A) i / (rungOrder (m + 1) + 1) := by
+            rw [Nat.le_div_iff_mul_le (by omega), mul_comm, ← hsum_sc i]
+            fin_cases i
+            · exact hle_prod.1.1
+            · exact hle_prod.1.2.1
+            · exact hle_prod.1.2.2
+            · exact hle_prod.2
+          have hg_eq : (ones ⟨m + 1, hm9⟩).g = rungOrder (m + 1) := (hones_ok ⟨m + 1, hm9⟩).1
+          rw [ladderCur_succ, hg_eq]
+          fin_cases i <;> simp only [coord4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hprev hdiv_row ⊢ <;>
+            exact le_min hprev hdiv_row
+      exact hUk_le k (by omega) le_rfl
+
+  have htail_ch : Chamber3 (∑ j ∈ Finset.Icc 2 8, xStage j 0,
+      ∑ j ∈ Finset.Icc 2 8, xStage j 1, ∑ j ∈ Finset.Icc 2 8, xStage j 2) := by
+    unfold Chamber3
+    dsimp only
+    constructor
+    · refine Finset.sum_le_sum fun j hj => ?_
+      have hj0 : j ≠ 0 := by have := (Finset.mem_Icc.mp hj).1; omega
+      simp only [xStage, if_neg hj0]
+      exact Finset.sum_le_sum fun θ _ => (chamber3_exactClass3 θ).1
+    · refine Finset.sum_le_sum fun j hj => ?_
+      have hj0 : j ≠ 0 := by have := (Finset.mem_Icc.mp hj).1; omega
+      simp only [xStage, if_neg hj0]
+      exact Finset.sum_le_sum fun θ _ => (chamber3_exactClass3 θ).2
+  obtain ⟨band, hband, hretained, hdischarged, hbill_mono, hbill_tail⟩ :=
+    bill_region kW ones xStage (hones_ok 0).2.2.2 hA0_lt htail_ch hcur_mono htail_le
+  have hretained_le : leCap3 band.1 (exactClass3 common).1 := by
+    have hsum (i : Fin 4) : coord4 (band.1,0) i ≤ ∑ φ ∈ later, coord4 (exactClass3 φ) i := by
+      let k : ℕ := 2
+      have hk : k ≤ 8 := by decide
+      have hk0 : k ≠ 0 := by decide
+      let Uk := P_movHi.filter fun φ => k + 1 ≤ stageOf φ
+      have hsum_eq : ∑ j ∈ Finset.Icc k 8, xStage j i = ∑ θ ∈ Uk, coord4 (exactClass3 θ) i := by
+        have hbij : ∑ j ∈ Finset.Icc k 8, xStage j i =
+            ∑ s ∈ Finset.Icc (k + 1) 9, ∑ θ ∈ Uk.filter (fun θ => stageOf θ = s), coord4 (exactClass3 θ) i := by
+          refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
+          · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
+          · intro a _ b _ h; omega
+          · intro s hs; simp only [Finset.mem_Icc] at hs; exact ⟨s - 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
+          · intro j hj; simp only [Finset.mem_Icc] at hj
+            dsimp only [xStage]; rw [ite_eq_right (by omega : j ≠ 0)]
+            congr 1; ext θ; simp only [P_stage, Uk, Finset.mem_filter, show j + 1 ≠ 0 by omega, ↓reduceIte]
+            constructor
+            · rintro ⟨h1, h2⟩; exact ⟨⟨h1, by omega⟩, h2⟩
+            · rintro ⟨⟨h1, _⟩, h2⟩; exact ⟨h1, h2⟩
+        rw [hbij, ← Finset.sum_fiberwise_of_maps_to (g := stageOf) (t := Finset.Icc (k + 1) 9)]
+        intro θ hθ; simp only [Finset.mem_Icc]
+        exact ⟨(Finset.mem_filter.mp hθ).2, (stageOf9_bounds (killedAt θ)).2⟩
+      exact (hretained i).trans hsum_eq.le
+    dsimp only [common]
+    rw [exactClass3_prod later (fun φ => φ) (fun φ hφ => (hP_irr φ (hlater hφ)).ne_zero)]
+    exact ⟨hsum 0, hsum 1, hsum 2⟩
+  have hsecond := List.all_eq_true.mp hg2 band hband
+  have hfirst := List.all_eq_true.mp hg1 band hband
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hfirst hsecond
   -- Step 4: Per-prime linear rate bound for ALL 10 Abel stages `s ∈ {0..9}`!
   have hstage_per : ∀ (s : ℕ) (hs : s < 10) (θ : Poly4), θ ∈ P_stage s →
-      ((Γ_θ θ).card : ℚ) ≤ ∑ i : Fin 4, (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
+      ((assigned s θ).card : ℚ) ≤ ∑ i : Fin 4, (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
     intro s hs θ hθ
     by_cases hs0 : s = 0
     · -- Stage 0: static positive-`E` prime -> `static_surface_irred_count` (`csConst kM * J3 s_θ ≤ csConst kW * M3(s_θ, p0, p0)`)!
       subst hs0
+      rw [show assigned 0 θ = Γ_θ θ from rfl]
       have hθ0' : θ ∈ P_st0 := by simpa [P_stage] using hθ
       obtain ⟨hθP, ha0, hu1⟩ := Finset.mem_filter.mp hθ0'
       have hθ_irr := hP_irr θ hθP
@@ -3542,7 +4319,7 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
       have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
       have hJnn : (0 : ℚ) ≤ (J3 (exactClass3 θ).1 : ℚ) := by exact_mod_cast hJ3_nn _ (chamber3_exactClass3 θ)
       have hJ_le_MQ : (J3 (exactClass3 θ).1 : ℚ) ≤ (M3 (exactClass3 θ).1 p0 p0 : ℚ) := by exact_mod_cast hJ_le_M
-      have hRHS_eq : ∑ i : Fin 4, (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨0, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) =
+      have hRHS_eq : ∑ i : Fin 4, (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨0, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) =
           (csConst kW : ℚ) * (M3 (exactClass3 θ).1 p0 p0 : ℚ) := by
         rw [hM_decomp, Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
@@ -3557,15 +4334,15 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
       have hθ_irr := hP_irr θ hθP
       have ha_lt : θ.degreeOf 3 < p7000 :=
         lt_of_le_of_lt ((exactClass3_le_of_dvd (hne_one 0) (hP_dvd0 θ hθP)).2.trans hcap0_le.2) hA0_lt
-      -- For every `m < s` (`1 ≤ m ≤ 8`), `¬ killedAt θ m`, hence `θ ^ (m + 1) ∣ F_one m`!
-      have hdvd_prev : ∀ (m : ℕ) (hm9 : m < 9), m < s → θ ^ (m + 1) ∣ F_one ⟨m, hm9⟩ := fun m hm9 hms => by
+      -- For every `m < s` (`1 ≤ m ≤ 8`), `¬ killedAt θ m`, hence `θ ^ (rungOrder m + 1) ∣ F_one m`!
+      have hdvd_prev : ∀ (m : ℕ) (hm9 : m < 9), m < s → θ ^ (rungOrder m + 1) ∣ F_one ⟨m, hm9⟩ := fun m hm9 hms => by
         by_cases hm0 : m = 0
-        · subst hm0; simpa using hP_dvd0 θ hθP
+        · subst hm0; simpa [rungOrder] using hP_dvd0 θ hθP
         · have hnk : ¬ killedAt θ m :=
             stageOf9_not_killed (by omega) (by omega) (by rw [← hst_eq] at hms; exact hms)
-          have hall : ∀ r ≤ m, θ ∣ hasseZ4 r (F_one ⟨m, hm9⟩) := by
+          have hall : ∀ r ≤ rungOrder m, θ ∣ hasseZ4 r (F_one ⟨m, hm9⟩) := by
             intro r hr; by_contra hnd; exact hnk (by simp only [killedAt, dif_pos hm9]; exact ⟨r, hr, hnd⟩)
-          exact pow_dvd_of_forall_hasseZ4_dvd hθ_irr ha1 ha_lt m (F_one ⟨m, hm9⟩) hall
+          exact pow_dvd_of_forall_hasseZ4_dvd hθ_irr ha1 ha_lt (rungOrder m) (F_one ⟨m, hm9⟩) hall
       -- Therefore `leClass3 (exactClass3 θ) (ladderCur ones ⟨s - 1, _⟩)`!
       have hle_cur : ∀ (m : ℕ) (hm9 : m < 9), m < s →
           leClass3 (exactClass3 θ) (ladderCur ones ⟨m, hm9⟩) := fun m => by
@@ -3578,9 +4355,9 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
           have hprev := ihm (by omega) (by omega)
           have hd := hdvd_prev (m + 1) hm9 hms
           have hpow := exactClass3_le_of_dvd (hne_one ⟨m + 1, hm9⟩) hd
-          rw [exactClass3_pow hθ_irr.ne_zero (m + 1 + 1)] at hpow
+          rw [exactClass3_pow hθ_irr.ne_zero (rungOrder (m + 1) + 1)] at hpow
           have hle_row := leClass3_trans hpow (leClass3_exactClass3_of_hasCap3 (hcap_one ⟨m + 1, hm9⟩))
-          have hg_eq : (ones ⟨m + 1, hm9⟩).g = m + 1 := (hones_ok ⟨m + 1, hm9⟩).1
+          have hg_eq : (ones ⟨m + 1, hm9⟩).g = rungOrder (m + 1) := (hones_ok ⟨m + 1, hm9⟩).1
           rw [ladderCur_succ, hg_eq]
           simp only [leClass3, leCap3, scaleClass3, scaleCap3] at hprev hle_row ⊢
           refine ⟨⟨le_min hprev.1.1 (Nat.le_div_iff_mul_le (by omega) |>.mpr (by rw [mul_comm]; exact hle_row.1.1)),
@@ -3602,79 +4379,159 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
       · -- Stages `s ∈ {1..8}`: `killedAt θ s` holds -> partner is `hasseZ4 r (F_one s)`!
         have hkill : killedAt θ s := stageOf9_killed (by omega) (by omega) hst_eq
         simp only [killedAt, dif_pos hs9] at hkill
-        obtain ⟨r, hr_le, hndvd⟩ := hkill
-        let P2 := hasseZ4 r (F_one ⟨s, hs9⟩)
-        have hP2_cap : HasCap3 (((ones ⟨s, hs9⟩).D, (ones ⟨s, hs9⟩).t, (ones ⟨s, hs9⟩).u), (ones ⟨s, hs9⟩).A) P2 :=
-          hasCap3_mono (Koala7000.FloorBeforeFrob.hasCap3_hasseZ4 r (hcap_one ⟨s, hs9⟩))
-            (leClass3_mk le_rfl le_rfl le_rfl (Nat.sub_le _ _))
-        have hgs : pairGuardsBool kW (ladderCur ones ⟨s - 1, by omega⟩)
-            (((ones ⟨s, hs9⟩).D, (ones ⟨s, hs9⟩).t, (ones ⟨s, hs9⟩).u), (ones ⟨s, hs9⟩).A) C0 B0 g0 C1 B1 g1 = true := by
-          have hcases : s = 1 ∨ s = 2 ∨ s = 3 ∨ s = 4 ∨ s = 5 ∨ s = 6 ∨ s = 7 ∨ s = 8 := by omega
-          rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-          · exact hg1
-          · exact hg2
-          · exact hg3
-          · exact hg4
-          · exact hg5
-          · exact hg6
-          · exact hg7
-          · exact hg8
-        have hraw_eq : ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ =
-            pairRatesNat kW (ladderCur ones ⟨s - 1, by omega⟩)
-              (((ones ⟨s, hs9⟩).D, (ones ⟨s, hs9⟩).t, (ones ⟨s, hs9⟩).u), (ones ⟨s, hs9⟩).A) C0 B0 g0 C1 B1 g1 := by
-          cases s with
-          | zero => omega
-          | succ s' =>
-            simp only [ladderRawRate, dif_pos hs9, Nat.add_sub_cancel]
-        rw [hraw_eq]
-        exact cascade_pair_bound M F hlo hhi banks.Dpole banks.hres h22J hk_le
-          (chamber3_exactClass3 θ) (hcur_ch ⟨s - 1, by omega⟩) ⟨(hones_ok ⟨s, hs9⟩).2.1, (hones_ok ⟨s, hs9⟩).2.2.1⟩
-          (hle_cur (s - 1) (by omega) (by omega)) hθ_irr hndvd (hasCap3_exactClass3 θ) hP2_cap
-          hC0_ch hC1_ch hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap hgs
-          (fun γ hγ => (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1)
-          (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-          (fun γ hγ => hvan_one ⟨s, hs9⟩ r hr_le γ (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1)
-          (fun γ hγ => hclean_H0 γ (Finset.mem_filter.mp hγ).1)
-          (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp hγ).1)
-      · -- Stage `s = 9`: `θ^9 ∣ F_one 8` -> partner via `D2 θ` (if `u = 0`) or `Anchor25Q` (if `u ≥ 1`)!
+        have hrate_ch : Chamber3 (rateCap band ones ⟨s - 1, by omega⟩).1 := by
+          by_cases hs1 : s = 1
+          · subst hs1; exact hfirst.1
+          by_cases hs2 : s = 2
+          · subst hs2; exact hsecond.1
+          · simp only [rateCap, if_neg (show ¬ s - 1 < 2 by omega)]
+            exact hcur_ch _
+        have hle_rate : leClass3 (exactClass3 θ) (rateCap band ones ⟨s - 1, by omega⟩) := by
+          by_cases hs1 : s = 1
+          · subst hs1
+            have hsingle (i : Fin 4) : coord4 (exactClass3 θ) i ≤ coord4 (rateCap band ones 0) i := by
+              refine le_trans ?_ (hdischarged i).1
+              simp only [xStage, if_pos rfl]
+              exact (Finset.single_le_sum (f := fun v => coord4 (exactClass3 v) i)
+                (fun _ _ => Nat.zero_le _) hθ).trans (Nat.le_add_left _ _)
+            exact leClass3_mk (hsingle 0) (hsingle 1) (hsingle 2) (hsingle 3)
+          by_cases hs2 : s = 2
+          · subst hs2
+            have hsingle (i : Fin 4) : coord4 (exactClass3 θ) i ≤ coord4 (rateCap band ones 1) i := by
+              refine le_trans ?_ (hdischarged i).2
+              exact Finset.single_le_sum (f := fun v => coord4 (exactClass3 v) i)
+                (fun _ _ => Nat.zero_le _) hθ
+            exact leClass3_mk (hsingle 0) (hsingle 1) (hsingle 2) (hsingle 3)
+          · simp only [rateCap, if_neg (show ¬ s - 1 < 2 by omega)]
+            exact hle_cur (s - 1) (by omega) (by omega)
+        let y : Class3 := (((ones ⟨s,hs9⟩).D,(ones ⟨s,hs9⟩).t,(ones ⟨s,hs9⟩).u),(ones ⟨s,hs9⟩).A)
+        let x := rateCap band ones ⟨s - 1, by omega⟩
+        have finish (a b : Class3) (Q : Poly4) (hca : Chamber3 a.1) (hcb : Chamber3 b.1)
+            (he : leClass3 (exactClass3 θ) a) (hnQ : ¬ θ ∣ Q) (hcQ : HasCap3 b Q)
+            (hgs : pairGuardsBool kW a b C0 B0 g0 C1 B1 g1 = true)
+            (hvQ : ∀ γ ∈ assigned s θ, MvPolynomial.eval (jetPoint M F γ) Q = 0)
+            (hrate : ∀ i, pairRatesNat kW a b C0 B0 g0 C1 B1 g1 i ≤
+              ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i) :
+            ((assigned s θ).card : ℚ) ≤ ∑ i : Fin 4,
+              (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
+          refine le_trans (cascade_pair_bound M F hlo hhi banks.Dpole banks.hres h22J hk_le
+            (chamber3_exactClass3 θ) hca hcb he hθ_irr hnQ (hasCap3_exactClass3 θ) hcQ
+            hC0_ch hC1_ch hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap hgs
+            (fun γ hγ => (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hassigned s θ hγ)).1).1)
+            (fun γ hγ => (Finset.mem_filter.mp (hassigned s θ hγ)).2)
+            hvQ
+            (fun γ hγ => hclean_H0 γ (Finset.mem_filter.mp (hassigned s θ hγ)).1)
+            (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp (hassigned s θ hγ)).1)) ?_
+          exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right
+            (Nat.cast_le.mpr (hrate i)) (Nat.cast_nonneg _)
+        by_cases hearly : s ≤ 2
+        · have hsord : rungOrder s = s := if_neg (by omega)
+          have hall : ∀ φ ∈ later, φ ^ (s + 1) ∣ F_one ⟨s,hs9⟩ := by
+            intro φ hφ
+            obtain ⟨hm,hst⟩ := Finset.mem_filter.mp hφ
+            obtain ⟨hp,ha,_⟩ := Finset.mem_filter.mp hm
+            have hlt : φ.degreeOf 3 < p7000 :=
+              lt_of_le_of_lt ((exactClass3_le_of_dvd (hne_one 0) (hP_dvd0 φ hp)).2.trans hcap0_le.2) hA0_lt
+            have hk : ¬ killedAt φ s := stageOf9_not_killed (by omega) (by omega)
+              (show s < stageOf9 (killedAt φ) by dsimp only [stageOf] at hst;omega)
+            apply pow_dvd_of_forall_hasseZ4_dvd (hP_irr φ hp) ha hlt
+            intro r hr
+            by_contra hnd
+            apply hk
+            simp only [killedAt,dif_pos hs9,hsord]
+            exact ⟨r,hr,hnd⟩
+          have hd : common ^ (s+1) ∣ F_one ⟨s,hs9⟩ := by
+            dsimp only [common]
+            rw [← Finset.prod_pow]
+            exact hP_prod_dvd later (s+1) _ hlater hall
+          rw [hsord] at hkill
+          obtain ⟨Q,hnQ,hcQ,hvQ⟩ := choose_remnant (s := s)
+            (hne_one ⟨s,hs9⟩) hd hretained_le (hcap_one ⟨s,hs9⟩) hkill
+          have hgr : remGuards band kW x y s C0 B0 g0 C1 B1 g1 = true := by
+            rcases (show s = 1 ∨ s = 2 by omega) with rfl | rfl
+            · exact hfirst.2
+            · exact hsecond.2
+          refine finish x (remPartner band y s) Q hrate_ch ?_ hle_rate hnQ hcQ hgr ?_ ?_
+          · exact ⟨le_max_right _ _,le_max_right _ _⟩
+          · intro γ hγ
+            have hv (r : ℕ) (hr : r ≤ s) : MvPolynomial.eval (jetPoint M F γ) (hasseZ4 r (F_one ⟨s,hs9⟩)) = 0 :=
+              hvan_one ⟨s,hs9⟩ r (hsord.symm ▸ hr) γ
+                (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hassigned s θ hγ)).1).1
+            simp only [assigned,if_pos (show 1 ≤ s ∧ s ≤ 2 by omega)] at hγ
+            exact hvQ _ (Finset.mem_filter.mp hγ).2 hv
+          · rcases (show s = 1 ∨ s = 2 by omega) with rfl | rfl
+            · exact fun _ => le_rfl
+            · exact fun _ => le_rfl
+        · obtain ⟨r,hr,hndvd⟩ := hkill
+          have hgs : pairGuardsBool kW x y C0 B0 g0 C1 B1 g1 = true := by
+            have hc : s = 3 ∨ s = 4 ∨ s = 5 ∨ s = 6 ∨ s = 7 ∨ s = 8 := by omega
+            rcases hc with rfl | rfl | rfl | rfl | rfl | rfl
+            · exact hg3
+            · exact hg4
+            · exact hg5
+            · exact hg6
+            · exact hg7
+            · exact hg8
+          refine finish x y (hasseZ4 r (F_one ⟨s,hs9⟩)) hrate_ch
+            ⟨(hones_ok ⟨s,hs9⟩).2.1,(hones_ok ⟨s,hs9⟩).2.2.1⟩ hle_rate hndvd ?_ hgs ?_ ?_
+          · exact hasCap3_mono (Koala7000.FloorBeforeFrob.hasCap3_hasseZ4 r (hcap_one ⟨s, hs9⟩))
+              (leClass3_mk le_rfl le_rfl le_rfl (Nat.sub_le _ _))
+          · intro γ hγ
+            exact hvan_one ⟨s, hs9⟩ r hr γ (Finset.mem_sdiff.mp
+              (Finset.mem_filter.mp (hassigned s θ hγ)).1).1
+          · cases s with
+            | zero => omega
+            | succ s' =>
+              dsimp only [x,y]
+              simp only [ladderRawRate, dite_eq_left hs9, Nat.add_sub_cancel, rateCap,
+                if_neg (show ¬ s' < 2 by omega), le_refl, forall_const]
+      · -- Stage `s = 9`: `θ^13 ∣ F_one 8` -> partner via `D2 θ` (if `u = 0`) or `Anchor25Q` (if `u ≥ 1`)!
         have hs_eq9 : s = 9 := by omega
         subst hs_eq9
-        have hdvd9 : θ ^ 9 ∣ F_one ⟨8, by decide⟩ := hdvd_prev 8 (by decide) (by decide)
+        rw [show assigned 9 θ = Γ_θ θ from rfl]
+        have hdvd13 : θ ^ 13 ∣ F_one ⟨8, by decide⟩ := hdvd_prev 8 (by decide) (by decide)
         have hle8 := hle_cur 8 (by decide) (by decide)
-        let price (y : Class3) := pairRatesNat kW (ladderCur ones ⟨8, by decide⟩) y C0 B0 g0 C1 B1 g1
-        have hraw_eq : ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨9, hs⟩ =
-            fun i => price regularCap i + price exceptionCap i := by
-          simp [ladderRawRate, price]
+        let c8 := ladderCur ones ⟨8, by decide⟩
+        let price (x y : Class3) := pairRatesNat kW x y C0 B0 g0 C1 B1 g1
+        let r8 := ones ⟨8, by decide⟩
+        let p8 := price (ladderCur ones 7) ((r8.D, r8.t, r8.u), r8.A)
+        let n := fun i => price narrowInputCap regularCap i + price narrowInputCap narrowInputCap i
+        let b := fun i => price c8 smallRegularCap i + price c8 exceptionCap i
+        have hraw_eq : ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨9, hs⟩ =
+            sharedRates n b p8 := by
+          simp [ladderRawRate, price, c8, r8, p8, n, b]
         have hpair : ∃ G E : Poly4, ¬ (θ ∣ G) ∧ ¬ (θ ∣ E) ∧ HasCap3 regularCap G ∧ HasCap3 exceptionCap E ∧
+            ((leClass3 (exactClass3 θ) narrowInputCap ∧ HasCap3 narrowInputCap E ∧ 1 ≤ (exactClass3 θ).1.2.2) ∨ HasCap3 smallRegularCap G) ∧
             ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) θ = 0 →
               MvPolynomial.eval (jetPoint M F γ) G = 0 ∨ MvPolynomial.eval (jetPoint M F γ) E = 0 := by
           by_cases hu0 : (exactClass3 θ).1.2.2 = 0
-          · have hd25 : (exactClass3 θ).1.1 ≤ 25 := by
+          · have hd24 : (exactClass3 θ).1.1 ≤ 24 := by
               refine hle8.1.1.trans ?_
               rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]
               exact (min_le_right _ _).trans h8_ok.1
-            have ha3220 : (exactClass3 θ).2 ≤ 3220 := by
+            have ha3650 : (exactClass3 θ).2 ≤ 3650 := by
               refine hle8.2.trans ?_
               rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]
               exact (min_le_right _ _).trans h8_ok.2.2.2.1
-            have ht25 := (chamber3_exactClass3 θ).2.trans hd25
+            have ht24 := (chamber3_exactClass3 θ).2.trans hd24
             obtain ⟨hcapD2, hndD2, hvanD2⟩ := D2_partner_of_slope_prime M F hθ_irr ht1
-              (ht25.trans_lt (by decide)) hu0
+              (ht24.trans_lt (by decide)) hu0
             have hunit : HasCap3 exceptionCap (1 : Poly4) := by simpa using hasCap3_C exceptionCap 1
             refine ⟨D2 θ, 1, hndD2, fun h => hθ_irr.not_isUnit (isUnit_of_dvd_one h),
-              hasCap3_mono hcapD2 ?_, hunit, fun γ hγ hθ => Or.inl (hvanD2 γ hγ hθ)⟩
-            dsimp only [regularCap, leClass3, leCap3]
-            omega
+              hasCap3_mono hcapD2 ?_, hunit, Or.inr (hasCap3_mono hcapD2 ?_),
+              fun γ hγ hθ => Or.inl (hvanD2 γ hγ hθ)⟩
+            all_goals dsimp only [smallRegularCap, regularCap, leClass3, leCap3] <;> omega
           · have hu_pos : 1 ≤ (exactClass3 θ).1.2.2 := by omega
-            have hW8_le : ((ones ⟨8, by decide⟩).S * T7000 + M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) - 1) / 9 ≤ 3480227 := by
+            have hW8_le : ((ones ⟨8, by decide⟩).S * T7000 + M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) - 1) / 13 ≤ 3400000 := by
               have hmul : M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) ≤
                   hi * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) :=
                 Nat.mul_le_mul_right _ banks.hhi
               exact (Nat.div_le_div_right (by omega)).trans h8_ok.2.2.2.2
-            exact anchor25q_partner_of_posE_prime checks M F hlo hhi
+            obtain ⟨G,E,hndG,hndE,hg,he,hc,hv⟩ := anchor25q_partner_of_posE_prime M F hlo hhi
               (banks.P1_ne ⟨8, by decide⟩) (banks.P1_amb ⟨8, by decide⟩)
-              h8_ok.1 h8_ok.2.1 h8_ok.2.2.1 h8_ok.2.2.2.1 hW8_le hθ_irr hu_pos ha1 hdvd9
-        obtain ⟨G, E, hndG, hndE, hcapG, hcapE, hvanGE⟩ := hpair
+              h8_ok.1 h8_ok.2.1 h8_ok.2.2.1 h8_ok.2.2.2.1 hW8_le hθ_irr hu_pos ha1 hdvd13
+            exact ⟨G,E,hndG,hndE,hg,he,hc.imp (fun h => ⟨h.1,h.2,hu_pos⟩) id,hv⟩
+        obtain ⟨G, E, hndG, hndE, hcapG, hcapE, hsplit, hvanGE⟩ := hpair
         let hits (P : Poly4) := (Γ_θ θ).filter fun γ => MvPolynomial.eval (jetPoint M F γ) P = 0
         have hinc : Γ_θ θ ⊆ hits G ∪ hits E := by
           intro γ hγ
@@ -3682,12 +4539,13 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
           rcases hvanGE γ (Finset.mem_sdiff.mp hclean).1 hv with hG | hE
           · exact Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr ⟨hγ, hG⟩))
           · exact Finset.mem_union.mpr (Or.inr (Finset.mem_filter.mpr ⟨hγ, hE⟩))
-        have hbudget : ∀ (P : Poly4) (y : Class3), Chamber3 y.1 → ¬ (θ ∣ P) → HasCap3 y P →
-            pairGuardsBool kW (ladderCur ones ⟨8, by decide⟩) y C0 B0 g0 C1 B1 g1 = true →
-            ((hits P).card : ℚ) ≤ ∑ i : Fin 4, (price y i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
-          intro P y hy hnd hcap hg
+        have hbudget : ∀ (P : Poly4) (x y : Class3), Chamber3 x.1 → Chamber3 y.1 →
+            leClass3 (exactClass3 θ) x → ¬ (θ ∣ P) → HasCap3 y P →
+            pairGuardsBool kW x y C0 B0 g0 C1 B1 g1 = true →
+            ((hits P).card : ℚ) ≤ ∑ i : Fin 4, (price x y i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
+          intro P x y hx hy hle hnd hcap hg
           exact cascade_pair_bound M F hlo hhi banks.Dpole banks.hres h22J hk_le
-            (chamber3_exactClass3 θ) (hcur_ch ⟨8, by decide⟩) hy hle8
+            (chamber3_exactClass3 θ) hx hy hle
             hθ_irr hnd (hasCap3_exactClass3 θ) hcap
             hC0_ch hC1_ch hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap hg
             (fun γ hγ => (Finset.mem_sdiff.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1).1)
@@ -3698,174 +4556,80 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
         have hcard : ((Γ_θ θ).card : ℚ) ≤ ((hits G).card : ℚ) + ((hits E).card : ℚ) := by
           exact_mod_cast (Finset.card_le_card hinc).trans (Finset.card_union_le _ _)
         rw [hraw_eq]
-        refine hcard.trans ((add_le_add
-          (hbudget G regularCap ⟨by decide, by decide⟩ hndG hcapG hg9.1)
-          (hbudget E exceptionCap ⟨by decide, by decide⟩ hndE hcapE hg9.2)).trans_eq ?_)
-        rw [← Finset.sum_add_distrib]
-        exact Finset.sum_congr rfl fun i _ => by simp only [Nat.cast_add, add_mul]
-  -- Step 5: Assemble the 10 stages via `abel_tail_sum_le` on each of the 4 coordinates!
-  let xStage (s : ℕ) (i : Fin 4) : ℕ :=
-    if s = 0 then (∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i) + (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i)
-    else ∑ θ ∈ P_stage (s + 1), coord4 (exactClass3 θ) i
-  have hcur_mono : ∀ (i : Fin 4) (k : ℕ) (hk : k ≤ 7),
-      coord4 (ladderCur ones ⟨k + 1, by omega⟩) i ≤ coord4 (ladderCur ones ⟨k, by omega⟩) i := by
-    intro i k hk
-    rw [ladderCur_succ]
-    fin_cases i <;> simp [coord4]
-  have htail_le : ∀ (i : Fin 4) (k : ℕ) (hk : k ≤ 8),
-      ∑ j ∈ Finset.Icc k 8, xStage j i ≤ coord4 (ladderCur ones ⟨k, by omega⟩) i := by
-    intro i k hk
-    -- Let `Sub_k` be the union of primes in stages `≥ k + 1` (plus stage 0 when `k = 0`)!
-    by_cases hk0 : k = 0
-    · subst hk0
-      let U0 : Finset Poly4 := P_st0 ∪ P_movHi
-      have hU0_sub : U0 ⊆ Primes := Finset.union_subset (Finset.filter_subset _ _) (Finset.filter_subset _ _)
-      have hdisj_0 : Disjoint P_st0 P_movHi := by
-        rw [Finset.disjoint_left]; intro θ h1 h2
-        have a1 := (Finset.mem_filter.mp h1).2.1; have a2 := (Finset.mem_filter.mp h2).2.1; omega
-      have hsum_eq : ∑ j ∈ Finset.Icc 0 8, xStage j i = ∑ θ ∈ U0, coord4 (exactClass3 θ) i := by
-        have hI0 : Finset.Icc 0 8 = insert 0 (Finset.Icc 1 8) := by decide
-        rw [hI0, Finset.sum_insert (by decide)]
-        have hx0 : xStage 0 i = (∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i) +
-            (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) := rfl
-        have htail_mov : (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) +
-            ∑ j ∈ Finset.Icc 1 8, xStage j i =
-            ∑ θ ∈ P_movHi, coord4 (exactClass3 θ) i := by
-          have h19 : (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i) +
-              ∑ j ∈ Finset.Icc 1 8, xStage j i =
-              ∑ s ∈ Finset.Icc 1 9, ∑ θ ∈ P_movHi.filter (fun θ => stageOf θ = s), coord4 (exactClass3 θ) i := by
-            have hI19 : Finset.Icc 1 9 = insert 1 (Finset.Icc 2 9) := by decide
-            rw [hI19, Finset.sum_insert (by decide)]
-            refine congrArg₂ (· + ·) (by simp [P_stage]) ?_
-            refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
-            · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-            · intro a _ b _ h; omega
-            · intro s hs; simp only [Finset.mem_Icc] at hs; exact ⟨s - 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
-            · intro j hj; simp only [Finset.mem_Icc] at hj
-              dsimp only [xStage]; rw [ite_eq_right (by omega : j ≠ 0)]; simp [P_stage]
-          rw [h19, ← Finset.sum_fiberwise_of_maps_to (g := stageOf) (t := Finset.Icc 1 9)]
-          intro θ _; simp only [Finset.mem_Icc]; exact stageOf9_bounds (killedAt θ)
-        rw [hx0, Finset.sum_union hdisj_0, add_assoc, htail_mov]; simp [P_stage]
-      rw [hsum_eq, ladderCur_zero]
-      have h0 := hsum_sub_le U0 hU0_sub
-      fin_cases i <;> simp [coord4, h0.1, h0.2.1, h0.2.2.1, h0.2.2.2]
-    · -- `1 ≤ k ≤ 8`: every prime `θ ∈ P_stage (j + 1)` for `j ≥ k` has `stageOf θ ≥ k + 1`, so `θ^(m+1) ∣ F_one m` for all `0 ≤ m ≤ k`!
-      let Uk : Finset Poly4 := P_movHi.filter fun θ => k + 1 ≤ stageOf θ
-      have hsum_eq : ∑ j ∈ Finset.Icc k 8, xStage j i = ∑ θ ∈ Uk, coord4 (exactClass3 θ) i := by
-        have hbij : ∑ j ∈ Finset.Icc k 8, xStage j i =
-            ∑ s ∈ Finset.Icc (k + 1) 9, ∑ θ ∈ Uk.filter (fun θ => stageOf θ = s), coord4 (exactClass3 θ) i := by
-          refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
-          · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-          · intro a _ b _ h; omega
-          · intro s hs; simp only [Finset.mem_Icc] at hs; exact ⟨s - 1, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, by omega⟩
-          · intro j hj; simp only [Finset.mem_Icc] at hj
-            dsimp only [xStage]; rw [ite_eq_right (by omega : j ≠ 0)]
-            congr 1; ext θ; simp only [P_stage, Uk, Finset.mem_filter, show j + 1 ≠ 0 by omega, ↓reduceIte]
-            constructor
-            · rintro ⟨h1, h2⟩; exact ⟨⟨h1, by omega⟩, h2⟩
-            · rintro ⟨⟨h1, _⟩, h2⟩; exact ⟨h1, h2⟩
-        rw [hbij, ← Finset.sum_fiberwise_of_maps_to (g := stageOf) (t := Finset.Icc (k + 1) 9)]
-        intro θ hθ; simp only [Finset.mem_Icc]
-        exact ⟨(Finset.mem_filter.mp hθ).2, (stageOf9_bounds (killedAt θ)).2⟩
-      rw [hsum_eq]
-      -- Prove `∑_{θ ∈ Uk} coord4 (exactClass3 θ) i ≤ coord4 (ladderCur ones ⟨m, _⟩) i` for ALL `m ≤ k` by induction on `m`!
-      have hUk_sub : Uk ⊆ Primes := (Finset.filter_subset _ _).trans (Finset.filter_subset _ _)
-      have hUk_le : ∀ (m : ℕ) (hm9 : m < 9), m ≤ k →
-          ∑ θ ∈ Uk, coord4 (exactClass3 θ) i ≤ coord4 (ladderCur ones ⟨m, hm9⟩) i := fun m => by
-        induction m with
-        | zero =>
-          intro _ _
-          rw [ladderCur_zero]
-          have h0 := hsum_sub_le Uk hUk_sub
-          fin_cases i <;> simp [coord4, h0.1, h0.2.1, h0.2.2.1, h0.2.2.2]
-        | succ m ihm =>
-          intro hm9 hmk
-          have hprev := ihm (by omega) (by omega)
-          -- Every `θ ∈ Uk` has `stageOf θ ≥ k + 1 ≥ m + 2`, so `θ^(m+2) ∣ F_one (m+1)`!
-          have hdvd_all : ∀ θ ∈ Uk, θ ^ (m + 2) ∣ F_one ⟨m + 1, hm9⟩ := fun θ hθ => by
-            obtain ⟨hθM, hst_ge⟩ := Finset.mem_filter.mp hθ
-            obtain ⟨hθP, ha1, _⟩ := Finset.mem_filter.mp hθM
-            have hθ_irr := hP_irr θ hθP
-            have ha_lt : θ.degreeOf 3 < p7000 :=
-              lt_of_le_of_lt ((exactClass3_le_of_dvd (hne_one 0) (hP_dvd0 θ hθP)).2.trans hcap0_le.2) hA0_lt
-            have hnk : ¬ killedAt θ (m + 1) :=
-              stageOf9_not_killed (by omega) (by omega)
-                (show m + 1 < stageOf9 (killedAt θ) by dsimp only [stageOf] at hst_ge; omega)
-            have hall : ∀ r ≤ m + 1, θ ∣ hasseZ4 r (F_one ⟨m + 1, hm9⟩) := fun r hr => by
-              by_contra hnd; exact hnk (by simp only [killedAt, dif_pos hm9]; exact ⟨r, hr, hnd⟩)
-            exact pow_dvd_of_forall_hasseZ4_dvd hθ_irr ha1 ha_lt (m + 1) (F_one ⟨m + 1, hm9⟩) hall
-          have hprod_dvd := hP_prod_dvd Uk (m + 2) (F_one ⟨m + 1, hm9⟩) hUk_sub hdvd_all
-          have hle_prod := leClass3_trans (exactClass3_le_of_dvd (hne_one ⟨m + 1, hm9⟩) hprod_dvd)
-            (leClass3_exactClass3_of_hasCap3 (hcap_one ⟨m + 1, hm9⟩))
-          rw [exactClass3_prod Uk (fun θ => θ ^ (m + 2)) (fun θ hθ => pow_ne_zero _ (hP_irr θ (hUk_sub hθ)).ne_zero)] at hle_prod
-          have hsum_sc : ∀ j : Fin 4, ∑ θ ∈ Uk, coord4 (exactClass3 (θ ^ (m + 2))) j =
-              (m + 2) * ∑ θ ∈ Uk, coord4 (exactClass3 θ) j := fun j => by
-            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun θ hθ => ?_
-            rw [exactClass3_pow (hP_irr θ (hUk_sub hθ)).ne_zero (m + 2)]
-            fin_cases j <;> rfl
-          have hdiv_row : ∑ θ ∈ Uk, coord4 (exactClass3 θ) i ≤
-              coord4 (((ones ⟨m + 1, hm9⟩).D, (ones ⟨m + 1, hm9⟩).t, (ones ⟨m + 1, hm9⟩).u), (ones ⟨m + 1, hm9⟩).A) i / (m + 2) := by
-            rw [Nat.le_div_iff_mul_le (by omega), mul_comm, ← hsum_sc i]
-            fin_cases i
-            · exact hle_prod.1.1
-            · exact hle_prod.1.2.1
-            · exact hle_prod.1.2.2
-            · exact hle_prod.2
-          have hg_eq : (ones ⟨m + 1, hm9⟩).g = m + 1 := (hones_ok ⟨m + 1, hm9⟩).1
-          rw [ladderCur_succ, hg_eq]
-          fin_cases i <;> simp only [coord4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hprev hdiv_row ⊢ <;>
-            exact le_min hprev hdiv_row
-      exact hUk_le k (by omega) le_rfl
+        have hn : Chamber3 narrowInputCap.1 := ⟨by decide, by decide⟩
+        rcases hsplit with ⟨hle, he, hpos⟩ | hsmall
+        · refine hcard.trans ((add_le_add
+            (hbudget G narrowInputCap regularCap hn ⟨by decide, by decide⟩ hle hndG hcapG hg9.1.1)
+            (hbudget E narrowInputCap narrowInputCap hn hn hle hndE he hg9.1.2)).trans ?_)
+          rw [← Finset.sum_add_distrib]
+          have hd : (exactClass3 θ).1.1 ≤ 5 * (exactClass3 θ).1.2.2 := by
+            have h : (exactClass3 θ).1.1 ≤ 5 := hle.1.1
+            omega
+          have ht : (exactClass3 θ).1.2.1 ≤ 2 * (exactClass3 θ).1.2.2 := by
+            have h : (exactClass3 θ).1.2.1 ≤ 2 := hle.1.2.1
+            omega
+          refine le_trans ?_ (sharedRates_tiny n b p8 (coord4 (exactClass3 θ)) hd ht)
+          apply Finset.sum_le_sum
+          intro i _
+          rw [← add_mul, ← Nat.cast_add]
+        · refine hcard.trans ((add_le_add
+            (hbudget G c8 smallRegularCap (hcur_ch _) ⟨by decide, by decide⟩ hle8 hndG hsmall hg9.2.1)
+            (hbudget E c8 exceptionCap (hcur_ch _) ⟨by decide, by decide⟩ hle8 hndE hcapE hg9.2.2)).trans ?_)
+          rw [← Finset.sum_add_distrib]
+          refine Finset.sum_le_sum fun i _ => ?_
+          rw [← add_mul, ← Nat.cast_add]
+          exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (sharedRates_big n b p8 i)) (Nat.cast_nonneg _)
   -- Apply `abel_tail_sum_le` on each coordinate `i : Fin 4`!
-  let M := ladderPrefixMax kW ones C0 B0 g0 C1 B1 g1
+  let model_init := M
+  let M := ladderPrefixMax band kW ones C0 B0 g0 C1 B1 g1
   have habel_all : ∑ s ∈ Finset.range 10, (if hs : s < 10 then
-        ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ)
+        ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ)
       else 0) ≤
       ∑ i : Fin 4, ((((∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
-        (coord4 (ladderCur ones ⟨j.1, by omega⟩) i - coord4 (ladderCur ones ⟨j.1 + 1, by omega⟩) i)) +
-        M ⟨8, by decide⟩ i * coord4 (ladderCur ones ⟨8, by decide⟩) i : ℕ)) : ℚ) := by
+        (billedCoord band ones ⟨j.1, by omega⟩ i - billedCoord band ones ⟨j.1 + 1, by omega⟩ i)) +
+        M ⟨8, by decide⟩ i * billedCoord band ones ⟨8, by decide⟩ i : ℕ)) : ℚ) := by
     -- Swap sums over `s` and `i`, merge `s = 0, 1` into `M 0`, then apply `abel_tail_sum_le` on `n = 7`!
     have hper_i : ∀ i : Fin 4,
         (∑ s ∈ Finset.range 10, if hs : s < 10 then
-          (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i) * (∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i) else 0) ≤
+          (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i) * (∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i) else 0) ≤
         (∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
-          (coord4 (ladderCur ones ⟨j.1, by omega⟩) i - coord4 (ladderCur ones ⟨j.1 + 1, by omega⟩) i)) +
-        M ⟨8, by decide⟩ i * coord4 (ladderCur ones ⟨8, by decide⟩) i := fun i => by
+          (billedCoord band ones ⟨j.1, by omega⟩ i - billedCoord band ones ⟨j.1 + 1, by omega⟩ i)) +
+        M ⟨8, by decide⟩ i * billedCoord band ones ⟨8, by decide⟩ i := fun i => by
       let r9 (k : ℕ) : ℕ := if hk : k < 9 then M ⟨k, hk⟩ i else 0
-      let c9 (k : ℕ) : ℕ := if hk : k < 9 then coord4 (ladderCur ones ⟨k, hk⟩) i else 0
+      let c9 (k : ℕ) : ℕ := if hk : k < 9 then billedCoord band ones ⟨k, hk⟩ i else 0
       have hM_mono : ∀ k ≤ 7, r9 k ≤ r9 (k + 1) := fun k hk => by
         simp only [r9, dite_eq_left (by omega : k < 9), dite_eq_left (by omega : k + 1 < 9), M]
         rw [ladderPrefixMax_succ]
         exact le_max_left _ _
       have hcur_m : ∀ k ≤ 7, c9 (k + 1) ≤ c9 k := fun k hk => by
         simp only [c9, dite_eq_left (by omega : k < 9), dite_eq_left (by omega : k + 1 < 9)]
-        exact hcur_mono i k hk
+        exact hbill_mono i k hk
       have htail9 : ∀ k ≤ 8, ∑ j ∈ Finset.Icc k 8, xStage j i ≤ c9 k := fun k hk => by
-        simp only [c9, dite_eq_left (by omega : k < 9)]; exact htail_le i k hk
+        simp only [c9, dite_eq_left (by omega : k < 9)]; exact hbill_tail i k hk
       have hab := abel_tail_sum_le 7 r9 (fun k => xStage k i) r9 c9 hM_mono (fun _ _ => le_rfl) hcur_m htail9
       -- Compare LHS (`∑_{s=0..9} raw_s * sum_s`) ≤ `∑_{k=0..8} r9 k * xStage k i`:
       have hlhs_le : (∑ s ∈ Finset.range 10, if hs : s < 10 then
-            ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i else 0) ≤
+            ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i else 0) ≤
           ∑ k ∈ Finset.range 9, r9 k * xStage k i := by
         have h10 : Finset.range 10 = insert 0 (insert 1 ((Finset.Icc 1 8).image (· + 1))) := by decide
         have h9 : Finset.range 9 = insert 0 (Finset.Icc 1 8) := by decide
         rw [h10, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
           Finset.sum_image (fun a _ b _ h => by omega), h9, Finset.sum_insert (by decide)]
         simp only [dite_eq_left (by decide : 0 < 10), dite_eq_left (by decide : 1 < 10)]
-        have h01 : ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨0, by decide⟩ i * ∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i +
-            ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨1, by decide⟩ i * ∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i ≤
+        have h01 : ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨0, by decide⟩ i * ∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i +
+            ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨1, by decide⟩ i * ∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i ≤
             r9 0 * xStage 0 i := by
           dsimp only [r9, xStage, M]
           rw [dite_eq_left (by decide : 0 < 9), ite_eq_left rfl, ladderPrefixMax_zero, mul_add]
           exact add_le_add (Nat.mul_le_mul_right _ (le_max_left _ _)) (Nat.mul_le_mul_right _ (le_max_right _ _))
         have hrest : ∑ j ∈ Finset.Icc 1 8,
-              (if hs : j + 1 < 10 then ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨j + 1, hs⟩ i * ∑ θ ∈ P_stage (j + 1), coord4 (exactClass3 θ) i else 0) ≤
+              (if hs : j + 1 < 10 then ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨j + 1, hs⟩ i * ∑ θ ∈ P_stage (j + 1), coord4 (exactClass3 θ) i else 0) ≤
             ∑ j ∈ Finset.Icc 1 8, r9 j * xStage j i := by
           refine Finset.sum_le_sum fun j hj => ?_
           simp only [Finset.mem_Icc] at hj
           simp only [dite_eq_left (by omega : j + 1 < 10), r9, dite_eq_left (by omega : j < 9), xStage, ite_eq_right (by omega : j ≠ 0)]
           refine Nat.mul_le_mul_right _ ?_
-          have hM_ge : ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨j + 1, by omega⟩ i ≤ M ⟨j, by omega⟩ i := by
+          have hM_ge : ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨j + 1, by omega⟩ i ≤ M ⟨j, by omega⟩ i := by
             cases j with
             | zero => omega
             | succ j' => dsimp only [M]; rw [ladderPrefixMax_succ]; exact le_max_right _ _
@@ -3874,8 +4638,8 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
         exact Nat.add_le_add h01 hrest
       have hrhs_eq : (∑ k ∈ Finset.range 8, r9 k * (c9 k - c9 (k + 1))) + r9 8 * c9 8 =
           (∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
-            (coord4 (ladderCur ones ⟨j.1, by omega⟩) i - coord4 (ladderCur ones ⟨j.1 + 1, by omega⟩) i)) +
-          M ⟨8, by decide⟩ i * coord4 (ladderCur ones ⟨8, by decide⟩) i := by
+            (billedCoord band ones ⟨j.1, by omega⟩ i - billedCoord band ones ⟨j.1 + 1, by omega⟩ i)) +
+          M ⟨8, by decide⟩ i * billedCoord band ones ⟨8, by decide⟩ i := by
         refine congrArg₂ (· + ·) ?_ ?_
         · rw [← Fin.sum_univ_eq_sum_range (fun k => r9 k * (c9 k - c9 (k + 1))) 8]
           refine Finset.sum_congr rfl fun j _ => ?_
@@ -3883,12 +4647,12 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
         · simp only [r9, c9, dite_eq_left (by decide : 8 < 9)]
       exact hlhs_le.trans (hab.trans_eq hrhs_eq)
     have hswap : (∑ s ∈ Finset.range 10, if hs : s < 10 then
-          ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) else 0) =
+          ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) else 0) =
         ∑ i : Fin 4, ((∑ s ∈ Finset.range 10, if hs : s < 10 then
-          ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i else 0 : ℕ) : ℚ) := by
+          ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i else 0 : ℕ) : ℚ) := by
       have h1 : ∀ s ∈ Finset.range 10,
-          (if hs : s < 10 then ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) else 0) =
-          ∑ i : Fin 4, (if hs : s < 10 then ((ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i : ℕ) : ℚ) else 0) := fun s hs => by
+          (if hs : s < 10 then ∑ θ ∈ P_stage s, ∑ i : Fin 4, (ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) else 0) =
+          ∑ i : Fin 4, (if hs : s < 10 then ((ladderRawRate band kW ones C0 B0 g0 C1 B1 g1 ⟨s, hs⟩ i * ∑ θ ∈ P_stage s, coord4 (exactClass3 θ) i : ℕ) : ℚ) else 0) := fun s hs => by
         have hs10 := Finset.mem_range.mp hs
         simp only [dite_eq_left hs10]
         rw [Finset.sum_comm]
@@ -3903,7 +4667,19 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
     exact Finset.sum_le_sum fun i _ => by exact_mod_cast hper_i i
   -- Step 6: Combine all pieces (`Γ_s0 ∪ Γ_s1` + `P_zonly` + `P_statLo` + `P_movVal` + `P_stage 0..9`)!
   have hclean_cov : Γ_clean ⊆ P_zonly.biUnion Γ_θ ∪ P_statLo.biUnion Γ_θ ∪ P_movVal.biUnion Γ_θ ∪
-      (Finset.range 10).biUnion (fun s => (P_stage s).biUnion Γ_θ) := fun γ hγ => by
+      (Finset.range 10).biUnion (fun s => (P_stage s).biUnion (assigned s)) := fun γ hγ => by
+    by_cases hz : MvPolynomial.eval (jetPoint model_init F γ) common = 0
+    · dsimp only [common] at hz
+      rw [map_prod, Finset.prod_eq_zero_iff] at hz
+      obtain ⟨φ,hφ,hzero⟩ := hz
+      obtain ⟨hM, hge⟩ := Finset.mem_filter.mp hφ
+      have hle : stageOf φ ≤ 9 := (stageOf9_bounds (killedAt φ)).2
+      refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨stageOf φ, Finset.mem_range.mpr (by omega),
+        Finset.mem_biUnion.mpr ⟨φ,?_,?_⟩⟩)
+      · simp only [P_stage, if_neg (show stageOf φ ≠ 0 by omega)]
+        exact Finset.mem_filter.mpr ⟨hM,rfl⟩
+      · simp only [assigned, if_neg (show ¬ (1 ≤ stageOf φ ∧ stageOf φ ≤ 2) by omega)]
+        exact Finset.mem_filter.mpr ⟨hγ,hzero⟩
     obtain ⟨θ, hθP, hθ0⟩ := hP_cov γ hγ
     have hγθ : γ ∈ Γ_θ θ := Finset.mem_filter.mpr ⟨hγ, hθ0⟩
     by_cases hd0 : (exactClass3 θ).1.1 = 0
@@ -3922,17 +4698,20 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
           exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨stageOf θ, Finset.mem_range.mpr (by omega),
             Finset.mem_biUnion.mpr ⟨θ, by
               simp only [P_stage, ite_eq_right (by omega : stageOf θ ≠ 0), Finset.mem_filter, P_movHi]
-              exact ⟨⟨hθP, by omega, by omega⟩, trivial⟩, hγθ⟩⟩)
-  have hstages_cnt : (((Finset.range 10).biUnion fun s => (P_stage s).biUnion Γ_θ).card : ℚ) ≤
+              exact ⟨⟨hθP, by omega, by omega⟩, trivial⟩, by
+                dsimp only [assigned]; split
+                · exact Finset.mem_filter.mpr ⟨hγθ,hz⟩
+                · exact hγθ⟩⟩)
+  have hstages_cnt : (((Finset.range 10).biUnion fun s => (P_stage s).biUnion (assigned s)).card : ℚ) ≤
       ∑ i : Fin 4, ((((∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
-        (coord4 (ladderCur ones ⟨j.1, by omega⟩) i - coord4 (ladderCur ones ⟨j.1 + 1, by omega⟩) i)) +
-        M ⟨8, by decide⟩ i * coord4 (ladderCur ones ⟨8, by decide⟩) i : ℕ)) : ℚ) := by
-    have h1 : (((Finset.range 10).biUnion fun s => (P_stage s).biUnion Γ_θ).card : ℚ) ≤
-        ∑ s ∈ Finset.range 10, (((P_stage s).biUnion Γ_θ).card : ℚ) := by exact_mod_cast Finset.card_biUnion_le
+        (billedCoord band ones ⟨j.1, by omega⟩ i - billedCoord band ones ⟨j.1 + 1, by omega⟩ i)) +
+        M ⟨8, by decide⟩ i * billedCoord band ones ⟨8, by decide⟩ i : ℕ)) : ℚ) := by
+    have h1 : (((Finset.range 10).biUnion fun s => (P_stage s).biUnion (assigned s)).card : ℚ) ≤
+        ∑ s ∈ Finset.range 10, (((P_stage s).biUnion (assigned s)).card : ℚ) := by exact_mod_cast Finset.card_biUnion_le
     refine h1.trans ((Finset.sum_le_sum fun s hs => ?_).trans habel_all)
     have hs10 := Finset.mem_range.mp hs
     simp only [dif_pos hs10]
-    have h2 : (((P_stage s).biUnion Γ_θ).card : ℚ) ≤ ∑ θ ∈ P_stage s, ((Γ_θ θ).card : ℚ) := by
+    have h2 : (((P_stage s).biUnion (assigned s)).card : ℚ) ≤ ∑ θ ∈ P_stage s, ((assigned s θ).card : ℚ) := by
       exact_mod_cast Finset.card_biUnion_le
     exact h2.trans (Finset.sum_le_sum fun θ hθ => hstage_per s hs10 θ hθ)
   have hΓ_split : (Γ.card : ℚ) ≤ ((Γ_s0 ∪ Γ_s1).card : ℚ) + (Γ_clean.card : ℚ) := by
@@ -3943,20 +4722,20 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
     exact_mod_cast (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
   have hclean_card : (Γ_clean.card : ℚ) ≤
       ((P_zonly.biUnion Γ_θ).card : ℚ) + ((P_statLo.biUnion Γ_θ).card : ℚ) +
-      ((P_movVal.biUnion Γ_θ).card : ℚ) + (((Finset.range 10).biUnion fun s => (P_stage s).biUnion Γ_θ).card : ℚ) := by
+      ((P_movVal.biUnion Γ_θ).card : ℚ) + (((Finset.range 10).biUnion fun s => (P_stage s).biUnion (assigned s)).card : ℚ) := by
     have h1 := (Finset.card_le_card hclean_cov).trans (Finset.card_union_le _ _)
     have h2 := Finset.card_union_le (P_zonly.biUnion Γ_θ ∪ P_statLo.biUnion Γ_θ) (P_movVal.biUnion Γ_θ)
     have h3 := Finset.card_union_le (P_zonly.biUnion Γ_θ) (P_statLo.biUnion Γ_θ)
     have hnat : Γ_clean.card ≤ (P_zonly.biUnion Γ_θ).card + (P_statLo.biUnion Γ_θ).card +
-        (P_movVal.biUnion Γ_θ).card + ((Finset.range 10).biUnion fun s => (P_stage s).biUnion Γ_θ).card := by omega
+        (P_movVal.biUnion Γ_θ).card + ((Finset.range 10).biUnion fun s => (P_stage s).biUnion (assigned s)).card := by omega
     exact_mod_cast hnat
-  have hfinalQ : (Γ.card : ℚ) ≤ (ladderBoundNat kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade : ℚ) := by
-    have hbound_eq : (ladderBoundNat kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade : ℚ) =
+  have hfinalQ : (Γ.card : ℚ) ≤ (bandCharge band kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade : ℚ) := by
+    have hbound_eq : (bandCharge band kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade : ℚ) =
         (ladderFixedNat kW ones C0_stat C1_stat selfCascade : ℚ) +
         ∑ i : Fin 4, ((((∑ j : Fin 8, M ⟨j.1, by omega⟩ i *
-          (coord4 (ladderCur ones ⟨j.1, by omega⟩) i - coord4 (ladderCur ones ⟨j.1 + 1, by omega⟩) i)) +
-          M ⟨8, by decide⟩ i * coord4 (ladderCur ones ⟨8, by decide⟩) i : ℕ)) : ℚ) := by
-      unfold ladderBoundNat; dsimp only [M]
+          (billedCoord band ones ⟨j.1, by omega⟩ i - billedCoord band ones ⟨j.1 + 1, by omega⟩ i)) +
+          M ⟨8, by decide⟩ i * billedCoord band ones ⟨8, by decide⟩ i : ℕ)) : ℚ) := by
+      unfold bandCharge; dsimp only [M]
       rw [Fin.sum_univ_four]; simp only [Nat.cast_add]
     have hfixed_le : ((Γ_s0 ∪ Γ_s1).card : ℚ) + ((P_zonly.biUnion Γ_θ).card : ℚ) +
         ((P_statLo.biUnion Γ_θ).card : ℚ) + ((P_movVal.biUnion Γ_θ).card : ℚ) ≤
@@ -3968,7 +4747,10 @@ theorem cascade_ladder_bound (checks : Koala7000.Anchor25Q.QuotientPartner7004)
          linarith [hstat_union, hzonly_cnt, hstatLo_cnt, hmovVal_cnt])
     rw [hbound_eq]
     linarith [hΓ_split, hclean_card, hfixed_le, hstages_cnt]
-  exact_mod_cast hfinalQ
+  have hfinal : Γ.card ≤ bandCharge band kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade :=
+    by exact_mod_cast hfinalQ
+  exact hfinal.trans (bandMax_le_from_mem
+    (fun b => bandCharge b kW ones C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade) hband)
 
 end
 end Koala7000.Cascade26A

@@ -120,7 +120,9 @@ theorem bank_le_layers (w : I → K) :
       width * ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
   let d := fun r => Module.finrank GenericField (U w r)
   have h := P0_9_3.sum_by_layer cutoff width (by decide) (fun k => d (k + 1))
-  rw [shift_sum d, show 1 + cutoff / width = layers by decide] at h
+  rw [shift_sum d] at h
+  refine le_trans ?_ (Nat.mul_le_mul_left width (Finset.sum_le_sum_of_subset
+    (Finset.Icc_subset_Icc_right (by decide : 1 + cutoff / width ≤ layers))))
   refine (sum_of_grades w (cutoff+1)).trans (le_trans (Finset.sum_le_sum ?_) h)
   intro t ht
   have ht' : t ≤ cutoff := Nat.lt_succ_iff.mp (Finset.mem_range.mp ht)
@@ -134,8 +136,8 @@ theorem bank_le_layers (w : I → K) :
 theorem layer_mass (w : I → K) :
     mass ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
   have h := (bank_rank w).trans (bank_le_layers w)
-  have ceil (m : ℕ) (hm : 46433305119176365615212 ≤ 46682 * m) :
-      586102793702348689 ≤ m := by omega
+  have ceil (m : ℕ) (hm : 43772716658965517455212 ≤ 46646 * m) :
+      588000000000000000 ≤ m := by omega
   exact ceil _ h
 
 /-- One can choose an entire function-field basis from the bounded generators. -/

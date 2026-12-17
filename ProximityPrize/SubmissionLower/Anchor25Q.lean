@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Anchor25QMinorCert
 import ProximityPrize.SubmissionLower.Anchor25QLocal
 import ProximityPrize.SubmissionLower.Anchor25QCert
 import ProximityPrize.SubmissionLower.Far7000Chart
@@ -8,10 +9,10 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.04 Bits (`Anchor25Q.lean`)
+# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.12 Bits, adapted from RKursatV’s 70.11 proof (`Anchor25Q.lean`)
 
 Proves Theorem 25.Q (Proposition A.5 / adaptive 1-pole quotient) over the full middle band
-`1641 ≤ m ≤ 3290` at `T = 179,400`:
+`1609 ≤ m ≤ 3375` at `T = 179,322`:
 1. Ordinary-node local quotient codimension `(A + 1) * triRank s - (A + 1 - a) * triRank (s - v)`
    via the invertible `Polynomial F`-algebra automorphism `fwdToShear ∘ fwdLocal 1 0 = localShear`.
 2. Simple-pole (`e = 1`) cleared local quotient codimension
@@ -46,7 +47,7 @@ open Koala7000.Plucker (jetMon3 triSupportFinset mem_triSupportFinset card_triSu
   forward2Gen sourceHasse2Gen coeff_sourceHasse2Gen SingleSeedSlice SimplePoleKer
   singleLift TriWeightedAmbient triWeightedAmbient_le_rect triWeightedAmbient_finite_and_finrank
   singleBlockPoleSpace singleSlice_pole_codim_le_of_simple)
-open Koala7000.Anchor25QCert (D_BIG W_BIG U_BIG regularDegree regularDegree_bounds poleDegree A_BIG T7000 n7000 b7000 p7000 mLo mHi
+open Koala7000.Anchor25QCert (D_BIG W_BIG U_BIG L_BIG A_BIG T7000 n7000 b7000 p7000 mLo mHi
   aMax hMax lamStart cofactorLossDirect cert_covers_profile)
 open scoped Polynomial BigOperators
 
@@ -4438,13 +4439,13 @@ private lemma triLayerCount_le_bound (q w2 u2 : ℕ) :
 
 /-- Unified cofactor loss sum bound over `triSupportFinset (D_BIG - d) (W_BIG - r) (W_BIG - r) (U_BIG - h)`. -/
 private lemma cofactor_loss_sum_le {d r h m W lamN H : ℕ}
-    (hd_le : d ≤ (regularDegree d r)) (hr_le : r ≤ W_BIG) (hmLo : mLo ≤ m)
+    (hd_le : d ≤ D_BIG) (hr_le : r ≤ W_BIG) (hmLo : mLo ≤ m)
     (hH_le_lam : H ≤ lamN + (d + r) * m) (B : ℤ)
-    (hB : (W : ℤ) + (m : ℤ) * (poleDegree d r) - H ≤ B) :
-    (∑ e ∈ triSupportFinset ((regularDegree d r) - d) (W_BIG - r) (W_BIG - r) (U_BIG - h),
+    (hB : (W : ℤ) + (m : ℤ) * L_BIG - H ≤ B) :
+    (∑ e ∈ triSupportFinset (D_BIG - d) (W_BIG - r) (W_BIG - r) (U_BIG - h),
       max (0 : ℤ) (((b7000 + m : ℕ) : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - B)) ≤
-    cofactorLossDirect ((regularDegree d r) - d) (W_BIG - r) (U_BIG - h) d r W lamN := by
-  set D2 := (regularDegree d r) - d
+    cofactorLossDirect (D_BIG - d) (W_BIG - r) (U_BIG - h) d r W lamN := by
+  set D2 := D_BIG - d
   set w2 := W_BIG - r
   set u2 := U_BIG - h
   have hpart : triSupportFinset D2 w2 w2 u2 =
@@ -4459,21 +4460,21 @@ private lemma cofactor_loss_sum_le {d r h m W lamN H : ℕ}
     rw [Finset.mem_range] at hq
     have hterm_le (e : Fin 3 →₀ ℕ) (he : e ∈ (triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q)) :
         max (0 : ℤ) (((b7000 + m : ℕ) : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - B) ≤
-        max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - (poleDegree d r)) * mLo) := by
+        max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - L_BIG) * mLo) := by
       have hq_eq : e 0 + e 1 + e 2 = q := (Finset.mem_filter.mp he).2
       have hq_Z : (e 0 : ℤ) + e 1 + e 2 = q := by exact_mod_cast hq_eq
       rw [hq_Z]; refine max_le_max_left 0 ?_
-      have hcoeff_neg : ((q : ℤ) + d + r - (poleDegree d r)) ≤ 0 := by
-        have hq_le : q ≤ (regularDegree d r) - d := by omega
-        simp only [poleDegree, Nat.cast_add, W_BIG] at hq_le hd_le hr_le ⊢; omega
+      have hcoeff_neg : ((q : ℤ) + d + r - L_BIG) ≤ 0 := by
+        have hq_le : q ≤ D_BIG - d := by omega
+        simp only [L_BIG, D_BIG, W_BIG] at hq_le hd_le hr_le ⊢; omega
       have hm_ineq := mul_le_mul_of_nonpos_left (show (mLo : ℤ) ≤ m by exact_mod_cast hmLo) hcoeff_neg
       have hH_Z : (H : ℤ) ≤ (lamN : ℤ) + ((d : ℤ) + r) * m := by exact_mod_cast hH_le_lam
       have hstep : ((b7000 + m : ℕ) : ℤ) * q - (e 1 + 2 * e 2) - B ≤
-          (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - (poleDegree d r)) * m := by
+          (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * m := by
         push_cast; linarith [show (0 : ℤ) ≤ e 1 + 2 * e 2 by positivity]
-      calc _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - (poleDegree d r)) * m := hstep
-        _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - (poleDegree d r)) * mLo := by linarith
-        _ = ((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - (poleDegree d r)) * mLo := by push_cast; ring
+      calc _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * m := hstep
+        _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * mLo := by linarith
+        _ = ((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - L_BIG) * mLo := by push_cast; ring
     refine le_trans (Finset.sum_le_sum hterm_le) ?_
     rw [Finset.sum_const, nsmul_eq_mul]
     have hcard_eq : ((triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q)).card = triLayerCount q w2 w2 u2 := by
@@ -4505,12 +4506,12 @@ private lemma cofactor_loss_sum_le {d r h m W lamN H : ℕ}
     exact hne ((Finset.mem_filter.mp h1).2.symm.trans (Finset.mem_filter.mp h2).2)
 
 /-- Sequential finrank codimension bound for finite intersections of subspaces inside `Amb`. -/
-private lemma finrank_sub_iInf_le {ι : Type*} {D : ℕ} (Amb : Submodule L Source2)
-    (hAmb_rect : Amb ≤ TriRectAmbient D W_BIG W_BIG U_BIG A_BIG 0)
+private lemma finrank_sub_iInf_le {ι : Type*} (Amb : Submodule L Source2)
+    (hAmb_rect : Amb ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0)
     (hAmb_sub_fin : ∀ U : Submodule L Source2, U ≤ Amb → Module.Finite L U)
     (S : Finset ι) (K_f : ι → Submodule L Source2) (bound : ι → ℤ)
     (hstep : ∀ i ∈ S, ∀ (U : Submodule L Source2) [Module.Finite L U],
-      U ≤ TriRectAmbient D W_BIG W_BIG U_BIG A_BIG 0 →
+      U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
       (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_f i : Submodule L Source2) : ℤ) ≤ bound i)
     (U : Submodule L Source2) (hU_amb : U ≤ Amb) :
     (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ (⨅ i ∈ S, K_f i) : Submodule L Source2) : ℤ) ≤
@@ -4522,12 +4523,12 @@ private lemma finrank_sub_iInf_le {ι : Type*} {D : ℕ} (Amb : Submodule L Sour
     rw [htop, inf_top_eq, sub_self, Finset.sum_empty]
   | insert a0 s ha0 ih =>
     have hstep_s : ∀ i ∈ s, ∀ (V : Submodule L Source2) [Module.Finite L V],
-        V ≤ TriRectAmbient D W_BIG W_BIG U_BIG A_BIG 0 →
+        V ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
         (Module.finrank L V : ℤ) - (Module.finrank L (V ⊓ K_f i : Submodule L Source2) : ℤ) ≤ bound i :=
       fun i hi => hstep i (Finset.mem_insert_of_mem hi)
     set V := U ⊓ (⨅ i ∈ s, K_f i)
     have hV_amb : V ≤ Amb := le_trans inf_le_left hU_amb
-    have hV_le : V ≤ TriRectAmbient D W_BIG W_BIG U_BIG A_BIG 0 := le_trans hV_amb hAmb_rect
+    have hV_le : V ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 := le_trans hV_amb hAmb_rect
     have hV_fin : Module.Finite L V := hAmb_sub_fin V hV_amb
     have h1 := ih hstep_s
     have h2 := @hstep a0 (Finset.mem_insert_self a0 s) V hV_fin hV_le
@@ -4539,24 +4540,25 @@ private lemma finrank_sub_iInf_le {ι : Type*} {D : ℕ} (Amb : Submodule L Sour
 set_option maxHeartbeats 8000000 in
 
 /-- **Adaptive 1-Pole Quotient Theorem (`anchor_25q_of_poleData`):**
-Given any `PoleData m` (`1641 ≤ m ≤ 3290`), `CRTLift Dpole`, `wordL : I → L`, and primitive
+Given any `PoleData m` (`1609 ≤ m ≤ 3375`), `CRTLift Dpole`, `wordL : I → L`, and primitive
 irreducible 1-pole residual prime `θ` of caps `(d, r, h, a, H)` at `k = b7000 + m` with
-`d ≤ 25`, `r ≤ 8`, `1 ≤ h ≤ 3`, `1 ≤ a ≤ 3220`, `H ≤ 3,480,227`, produces a nonzero 1-pole
+`d ≤ 24`, `r ≤ 7`, `1 ≤ h ≤ 3`, `1 ≤ a ≤ 3650`, `H ≤ 3,400,000`, produces a nonzero 1-pole
 partner `G` coprime to `θ` over `K_X`, in `TriWeightedAmbient (D_BIG + d) (W_BIG + r) (W_BIG + r) (U_BIG + h) (A_BIG + a - 1) 0 (b7000 + m) p7000`,
 vanishing on every retained `(z, S)` (with `MarkResidues Dpole z S`, `natDegree (liftPoly S) ≤ b7000 + m`,
 matching `wordL` on `≥ T7000` nodes) that satisfies `evalAt2 θ z S = 0`. -/
-theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m : ℕ} (hmLo : mLo ≤ m) (hmHi : m ≤ mHi)
+theorem anchor_25q_of_poleData {m : ℕ} (hmLo : mLo ≤ m) (hmHi : m ≤ mHi)
     (Dpole : PoleData m) (Crt : CRTLift Dpole) (wordL : I → L)
     (hnode : ∀ j : I, (Dpole.block 0).eval (nodeL j) ≠ 0)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
-    (hd : (exactCaps (b7000 + m) θ).1 ≤ 25)
-    (hr : (exactCaps (b7000 + m) θ).2.1 ≤ 8)
+    (hd : (exactCaps (b7000 + m) θ).1 ≤ 24)
+    (hr : (exactCaps (b7000 + m) θ).2.1 ≤ 7)
     (hh_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.1)
     (hh : (exactCaps (b7000 + m) θ).2.2.1 ≤ 3)
     (ha_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + m) θ).2.2.2.1 ≤ aMax)
-    (hH : (exactCaps (b7000 + m) θ).2.2.2.2 ≤ hMax) :
+    (hH : (exactCaps (b7000 + m) θ).2.2.2.2 ≤ hMax)
+    (hNX : ((exactCaps (b7000 + m) θ).1 ≤ 5 ∧ (exactCaps (b7000 + m) θ).2.1 ≤ 2)) :
     ∃ G E : Source2,
       IsOnePole G ∧ IsOnePole E ∧
       ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
@@ -4564,7 +4566,7 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
       ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
          MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 E)) ∧
       G ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 ∧
-      E ∈ TriRectAmbient 25 8 8 3 3220 0 ∧
+      E ∈ TriRectAmbient 5 2 2 1 3650 0 ∧
       ∀ (z : K) (S : Polynomial K) (hits : Finset I),
         MarkResidues Dpole z S →
         (liftPoly S).natDegree ≤ b7000 + m →
@@ -4595,7 +4597,7 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
     have hmd : m0 0 + m0 1 + m0 2 ≤ d := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2) hm0
     have hmh : m0 2 ≤ h := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 2) hm0
     omega
-  have hH_ge_bd : (b7000 : ℤ) * d - r ≤ H := by
+  have hH_ge_bd : b7000 * d + m * d ≤ H + r := by
     obtain ⟨m0, hm0, hmax⟩ := Finset.exists_mem_eq_sup' hP5_nonempty (fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2)
     have hmd : m0 0 + m0 1 + m0 2 = d := by simpa [d, exactCaps, Finset.sup'_eq_sup hP5_nonempty] using hmax.symm
     have hmr : m0 1 + 2 * m0 2 ≤ r := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm0
@@ -4656,7 +4658,7 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
     simp only [hm0', hm1', hm2', hm3', hm4'] at h1 h2 h3 h4 h5
     change m0 3 + 1 ≤ a at h5
     exact ⟨h1, h2, h3, h4, by omega⟩
-  have hθz_small : θ_z ∈ TriRectAmbient 25 8 8 3 3220 0 := by
+  have hθz_small : θ_z ∈ TriRectAmbient 5 2 2 1 3650 0 := by
     intro e aX s hnot; by_contra hnz
     have hs1 := hθz_1p e aX s hnz
     let m0 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e 0, e 1, e 2, s 0, aX]
@@ -4676,7 +4678,8 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
     have hm4' : m0 4 = aX := by simp [m0]
     rw [hm0', hm1', hm2', hm3', hm4'] at hbd
     apply hnot
-    have ha3220 : a ≤ 3220 := ha
+    have ha3650 : a ≤ 3650 := ha
+    obtain ⟨hd14, hr2⟩ := hNX
     exact ⟨⟨by omega, by omega, by omega, by omega⟩, ⟨by omega, by omega⟩⟩
   have hθz_big : θ_z ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 := by
     intro e ax v hnot
@@ -4807,30 +4810,31 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
       rw [← Finset.mul_sum, hsum_mult] at h1; exact h1
     have hlam_lo : lamStart d r ≤ lamN := by
       unfold lamStart
-      have h1 : poleSave ≤ (d + r) * mHi := le_trans hpoleSave_le_drm (Nat.mul_le_mul_left _ hmHi)
-      have h2 : (b7000 : ℤ) * d - r - ((d + r : ℕ) : ℤ) * mHi ≤ lamN := by omega
+      have hcost := hpoleSave_le_drm
+      rw [Nat.add_mul, Nat.mul_comm d m] at hcost
+      have htail : r * m ≤ r * mHi := Nat.mul_le_mul_left r hmHi
       omega
     have hlam_hi : lamN ≤ hMax := by omega
     have hH_le_lam : H ≤ lamN + (d + r) * m := by omega
     -- Invoke `Anchor25QCert.cert_covers_profile`!
     obtain ⟨s, c, mcNum, topNum, rhoNum, hmc_nn, htop_nn, hrho_nn, hW_pos, hW_lt_p, hline, hsurp⟩ :=
-      cert_covers_profile checks hh_pos hh hr_ge_2h hr hd_ge_rh hd ha_pos ha hlam_lo hlam_hi
+      cert_covers_profile hh_pos hh hr_ge_2h hr
+        (by split <;> omega) hNX.1 ha_pos ha hlam_lo hlam_hi
     set W : ℕ := s * T7000 - c * lamN
-    set W_tot : ℕ := W + m * (poleDegree d r)
-    set D2 := (regularDegree d r) - d
+    set W_tot : ℕ := W + m * L_BIG
+    set D2 := D_BIG - d
     set w2 := W_BIG - r
     set u2 := U_BIG - h
     set A2 := A_BIG - a
-    have hD_bounds := regularDegree_bounds d r
-    have hd_le : d ≤ regularDegree d r := by omega
+    have hd_le : d ≤ D_BIG := by unfold D_BIG; omega
     have hr_le : r ≤ W_BIG := by unfold W_BIG; omega
     have hh_le : h ≤ U_BIG := by unfold U_BIG; omega
     have ha_le : a ≤ A_BIG := by unfold A_BIG aMax at *; omega
-    -- Global ambient `Amb := TriWeightedAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 k W_tot`!
-    let Amb := TriWeightedAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 k W_tot
-    have hAmb_rect : Amb ≤ TriRectAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 :=
+    -- Global ambient `Amb := TriWeightedAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot`!
+    let Amb := TriWeightedAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot
+    have hAmb_rect : Amb ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 :=
       triWeightedAmbient_le_rect ..
-    obtain ⟨hAmb_fin, hAmb_dim⟩ := triWeightedAmbient_finite_and_finrank (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 k W_tot
+    obtain ⟨hAmb_fin, hAmb_dim⟩ := triWeightedAmbient_finite_and_finrank D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot
     haveI : Module.Finite L Amb := hAmb_fin
     -- Subspace `Mulθ` of `M ∈ Amb` divisible by `θ` over `K_X`!
     let toKX : Source2 →+* MvPolynomial (Fin 4) (FractionRing (Polynomial L)) :=
@@ -4906,33 +4910,33 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
         exact le_trans h1 (mul_le_mul_of_nonneg_left (by linarith) hnn_A2)
     -- Step A: Collect all ordinary-node local quotient subspaces `K_ord j` (`j : I`)!
     have hex_ord : ∀ j : I, ∃ K_j : Submodule L Source2,
-        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 →
+        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
           (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_j : Submodule L Source2) : ℤ) ≤
-            ((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+            ((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
             ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ∧
-        (∀ M ∈ K_j, M ∈ TriRectAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 →
+        (∀ M ∈ K_j, M ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
           ∀ {z : K} {S : Polynomial K}, (liftPoly S).eval (nodeL j) = wordL j → evalAt2 θ z S = 0 →
             (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j) ∣ evalAt2 M z S) :=
       fun j => ord_quotient_codim_le hd_le hr_le hh_le ha_le (nodeL j) (wordL j) hθ1 hθne hθ_rect
     choose K_ord hK_ord_codim hK_ord_van using hex_ord
     -- Step B: Collect all marked-root local quotient subspaces `K_pole α` (`α ∈ R0`)!
-    set yR : ℤ := (triCount (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
-    set yN : ℤ := (triDegreeSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
-    set yJ : ℤ := (triDegSqSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
+    set yR : ℤ := (triCount D_BIG W_BIG W_BIG U_BIG : ℤ)
+    set yN : ℤ := (triDegreeSum D_BIG W_BIG W_BIG U_BIG : ℤ)
+    set yJ : ℤ := (triDegSqSum D_BIG W_BIG W_BIG U_BIG : ℤ)
     set pR : ℤ := (triCount D2 w2 w2 u2 : ℤ)
     set pN : ℤ := (triDegreeSum D2 w2 w2 u2 : ℤ)
     set fee : ℤ := max 0 (max
-      (((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN))
+      ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN))
       (yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR))
     have hex_pole : ∀ α : L, α ∈ R0 → ∃ K_α : Submodule L Source2,
-        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 →
+        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
           (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_α : Submodule L Source2) : ℤ) ≤
-            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * (poleDegree d r) - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
             (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)) ∧
-        (∀ M ∈ K_α, M ∈ TriRectAmbient (regularDegree d r) W_BIG W_BIG U_BIG A_BIG 0 →
+        (∀ M ∈ K_α, M ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
           ∀ {z : K} {S : Polynomial K}, MarkResidues Dpole z S → evalAt2 θ z S = 0 →
-            (Polynomial.X - Polynomial.C α) ^ (mult α * (poleDegree d r)) ∣ evalAt2 M z S) := by
+            (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG) ∣ evalAt2 M z S) := by
       intro α hα
       have hpos := hmult_pos α hα
       have hle_m : mult α ≤ m := by
@@ -4942,32 +4946,32 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           simpa [he1] using hdvd_root α hα
         have hν1 : localVal α 1 (singleLift 0 Crt) θ ≤ d + r := by
           have := hνα_le α; simpa [να, he1] using this
-        obtain ⟨K_α, hcod, hvan⟩ := simple_pole_quotient_codim_le hd_le hr_le hh_le ha_le (le_refl (poleDegree d r))
+        obtain ⟨K_α, hcod, hvan⟩ := simple_pole_quotient_codim_le hd_le hr_le hh_le ha_le (by decide : D_BIG + W_BIG ≤ L_BIG)
           Crt α hrt hθ1 hθne hθ_rect hν1
         refine ⟨K_α, fun U hU_fin hU_le => ?_, fun M hM hMr z S hres hθ0 => by
           simpa [he1] using hvan M hM hMr hres hθ0⟩
         have hc := hcod U hU_le
-        have hfee1 : ((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN) ≤ fee :=
+        have hfee1 : (D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN) ≤ fee :=
           le_trans (le_max_left _ _) (le_max_right _ _)
         have hν_eq1 : να α = localVal α 1 (singleLift 0 Crt) θ := by simp [να, he1]
-        have hν_mono : (((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR ≤ (((poleDegree d r) - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR :=
+        have hν_mono : ((L_BIG - (d + r) : ℕ) : ℤ) * pR ≤ ((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR :=
           mul_le_mul_of_nonneg_right (by omega) (by positivity)
         have hD2_nn : (0 : ℤ) ≤ (D2 : ℤ) := by positivity
         have hD2_mul := mul_le_mul_of_nonneg_left hν_mono hD2_nn
         rw [if_neg (by omega), add_zero, he1, one_mul, Nat.cast_one, one_mul, hν_eq1]
-        have hsplit : ((A_BIG + 1 + (regularDegree d r) : ℕ) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) -
-            ((A_BIG + 1 - a + (regularDegree d r) - d : ℕ) : ℤ) * ((((poleDegree d r) - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) =
-            (A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) -
-            ((A_BIG + 1 - a : ℕ) : ℤ) * ((((poleDegree d r) - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) +
-            (((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN)) := by
-          have : ((A_BIG + 1 - a + (regularDegree d r) - d : ℕ) : ℤ) = ((A_BIG + 1 - a : ℕ) : ℤ) + (D2 : ℤ) := by omega
+        have hsplit : ((A_BIG + 1 + D_BIG : ℕ) : ℤ) * ((L_BIG : ℤ) * yR - yN) -
+            ((A_BIG + 1 - a + D_BIG - d : ℕ) : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) =
+            (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) +
+            ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN)) := by
+          have : ((A_BIG + 1 - a + D_BIG - d : ℕ) : ℤ) = ((A_BIG + 1 - a : ℕ) : ℤ) + (D2 : ℤ) := by omega
           rw [this]; push_cast; ring
         rw [hsplit] at hc
         linarith
       · have he2 : 2 ≤ mult α := by omega
         have he_lt : mult α < K1.p := by change mult α < p7000; unfold mHi p7000 at *; omega
         obtain ⟨K_α, hcod, hvan⟩ := repeated_pole_quotient_codim_le he2 he_lt hd_le hr_le hh_le ha_le
-          (hD_bounds.2.trans (by decide : D_BIG ≤ A_BIG)) (le_refl (poleDegree d r)) Crt α (hdvd_root α hα) hθ1 hθne hθ_rect (hνα_le α)
+          (by decide : D_BIG ≤ A_BIG) (by decide : D_BIG + W_BIG ≤ L_BIG) Crt α (hdvd_root α hα) hθ1 hθne hθ_rect (hνα_le α)
         refine ⟨K_α, fun U hU_fin hU_le => ?_, hvan⟩
         have hc := hcod U hU_le
         have hfee2 : yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR ≤ fee :=
@@ -4978,8 +4982,8 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
         have hmult_nn : (0 : ℤ) ≤ (mult α : ℤ) := by positivity
         have hJ_mul := mul_le_mul_of_nonneg_left hJ_le hmult_nn
         rw [if_pos he2]
-        have : (mult α : ℤ) * (((A_BIG + 1 : ℕ) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + yJ) ≤
-            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) +
+        have : (mult α : ℤ) * (((A_BIG + 1 : ℕ) : ℤ) * ((L_BIG : ℤ) * yR - yN) + yJ) ≤
+            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) +
             (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR := by push_cast; linarith
         linarith
     -- Step C: Intersect `Amb` with all `K_ord j` (`j : I`) and all `K_pole α` (`α ∈ R0`) via `finrank_sub_iInf_le`!
@@ -4990,19 +4994,19 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
       fun U hU => finite_submodule_triWeighted U hU
     have hSol_ord_cod :
         (Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) ≤
-        ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+        ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
           ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) := by
       have heq : K_all_ord = ⨅ j ∈ Finset.univ, K_ord j := by simp [K_all_ord]
       rw [heq]
       exact finrank_sub_iInf_le Amb hAmb_rect hAmb_sub_fin Finset.univ K_ord
-        (fun j => (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+        (fun j => (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
           ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)))
         (fun j _ U _ hU_le => hK_ord_codim j U hU_le) Amb le_rfl
     have hSol_pole_cod :
         (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) - (Module.finrank L Sol : ℤ) ≤
         ∑ α ∈ R0,
-          ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * (poleDegree d r) - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+          ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
             (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)) := by
       have hK_eq : K_all_pole = ⨅ α ∈ R0, if hα : α ∈ R0 then (hex_pole α hα).choose else ⊤ := by
         ext x; simp only [K_all_pole, Submodule.mem_iInf]
@@ -5015,8 +5019,8 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
       rw [hfr]
       exact finrank_sub_iInf_le Amb hAmb_rect hAmb_sub_fin R0
         (fun α => if hα : α ∈ R0 then (hex_pole α hα).choose else ⊤)
-        (fun α => ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-          ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * (poleDegree d r) - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+        (fun α => ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
           (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)))
         (fun α hα U _ hU_le => by rw [dif_pos hα]; exact (hex_pole α hα).choose_spec.1 U hU_le)
         (Amb ⊓ K_all_ord) inf_le_left
@@ -5024,15 +5028,15 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
     -- Bound ordinary sum via supporting line `(mcNum, topNum, rhoNum)` on `I_star` (`card = T7000`, `∑_{I_star} vx ≤ lamN`)!
     have hA_eq_sub : (((A_BIG + 1 : ℕ) : ℤ) - a) = ((A_BIG + 1 - a : ℕ) : ℤ) := by omega
     have hord_sum_le :
-        3219 * ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+        3649 * ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
           ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
         ((n7000 - T7000 : ℕ) : ℤ) * mcNum + (T7000 : ℤ) * topNum + (lamN : ℤ) * rhoNum := by
       rw [Finset.mul_sum, ← Finset.sum_add_sum_compl I_star]
-      have h1 : ∑ j ∈ I_star, 3219 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+      have h1 : ∑ j ∈ I_star, 3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
             ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
           (T7000 : ℤ) * topNum + (lamN : ℤ) * rhoNum := by
         have hpt : ∀ j ∈ I_star,
-            3219 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+            3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
               ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
             topNum + rhoNum * (vx j : ℤ) := fun j _ => by
           have := (hline (vx j) (hvx_le j)).2; rw [hA_eq_sub] at this; push_cast at this ⊢; linarith
@@ -5041,11 +5045,11 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
         have hsum_cast : (∑ j ∈ I_star, (vx j : ℤ)) ≤ (lamN : ℤ) := by exact_mod_cast hIstar_le_lam
         have := mul_le_mul_of_nonneg_left hsum_cast hrho_nn
         linarith
-      have h2 : ∑ j ∈ I_starᶜ, 3219 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+      have h2 : ∑ j ∈ I_starᶜ, 3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
             ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
           ((n7000 - T7000 : ℕ) : ℤ) * mcNum := by
         have hpt : ∀ j ∈ I_starᶜ,
-            3219 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+            3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
               ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤ mcNum :=
           fun j _ => by have := (hline (vx j) (hvx_le j)).1; rw [hA_eq_sub] at this; push_cast at this ⊢; linarith
         refine le_trans (Finset.sum_le_sum hpt) ?_
@@ -5073,23 +5077,20 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
       omega
     -- Deduce `finrank L (Amb ⊓ Mulθ) < finrank L Sol`!
     have hSol_gt : Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) < Module.finrank L Sol := by
-      -- Multiply by `3219 > 0` and apply `hsurp`!
+      -- Multiply by `3649 > 0` and apply `hsurp`!
       have hpole_bound :
           (∑ α ∈ R0,
-            ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-              ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * (poleDegree d r) - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+            ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
               (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0))) =
-          (m : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-          ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * (poleDegree d r) - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
+          (m : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * L_BIG - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
           (eRep : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR := by
-        have hsub_eq : ∀ α ∈ R0, ((mult α * (poleDegree d r) - να α : ℕ) : ℤ) = (mult α : ℤ) * (poleDegree d r) - να α := fun α hα => by
+        have hsub_eq : ∀ α ∈ R0, ((mult α * L_BIG - να α : ℕ) : ℤ) = (mult α : ℤ) * L_BIG - να α := fun α hα => by
           have hpos := hmult_pos α hα; have hle := hνα_le α
-          have h1 : mult α * d ≤ mult α * 25 := Nat.mul_le_mul_left _ hd
-          have h2 : r ≤ mult α * 8 := le_trans hr (Nat.le_mul_of_pos_left 8 hpos)
-          have : mult α * d + r ≤ mult α * (poleDegree d r) := by
-            have hL : 33 ≤ poleDegree d r := by unfold poleDegree W_BIG; omega
-            have := Nat.mul_le_mul_left (mult α) hL
-            omega
+          have h1 : mult α * d ≤ mult α * 24 := Nat.mul_le_mul_left _ hd
+          have h2 : r ≤ mult α * 7 := le_trans hr (Nat.le_mul_of_pos_left 7 hpos)
+          have : mult α * d + r ≤ mult α * L_BIG := by unfold L_BIG; omega
           omega
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul,
           show (∑ α ∈ R0, (mult α : ℤ)) = (m : ℤ) from by exact_mod_cast hsum_mult]
@@ -5107,32 +5108,20 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
             show (∑ α ∈ R0, if 2 ≤ mult α then (mult α : ℤ) else 0) = (eRep : ℤ) by
               dsimp only [eRep]; push_cast; refine Finset.sum_congr rfl fun α _ => by split_ifs <;> simp]
           ring
-      have hAmb_eq : ((A_BIG + 1 : ℤ) * ((0 : ℕ) + 1)) * ((W_tot : ℤ) * yR - (k : ℤ) * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) =
-          (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) +
-          (m : ℤ) * (A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) := by
+      have hAmb_eq : ((A_BIG + 1 : ℤ) * ((0 : ℕ) + 1)) * ((W_tot : ℤ) * yR - (k : ℤ) * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) =
+          (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) +
+          (m : ℤ) * (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) := by
         dsimp only [W_tot, k]; push_cast; ring
       have hfee_mono : (m : ℤ) * fee ≤ (mHi : ℤ) * fee :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast hmHi) (le_max_left _ _)
-      have hW_H_le : ((W_tot - H : ℕ) : ℤ) ≤ (W : ℤ) + (m : ℤ) * (poleDegree d r) - H ∨ W_tot < H := by omega
-      -- Wait: if `W_tot < H`, `Amb ⊓ Mulθ = ⊥`, handled uniformly because `W_tot - H = 0` vs `W + m*L - H < 0`:
-      -- Let's check `W_tot > H`! `W > 0`, `m ≥ 1641`, `(poleDegree d r) = 356`, `m * (poleDegree d r) ≥ 584,196`, wait `H ≤ 3,480,227` so `W + m*(poleDegree d r)` could be `< H` ONLY if `W < 2.8M`; in fact `W_tot - H ≤ max(0, W_tot - H)` and if `W_tot ≤ H` then `finrank (Amb ⊓ Mulθ) = 0`, whereas if `W_tot > H` then `((W_tot - H : ℕ) : ℤ) = W + m * (poleDegree d r) - H`!
-      -- Even better: for `hMulθ_dim`, in BOTH cases `(W_tot - H : ℕ)` satisfies `hMulθ_dim` AND we check `W + m*(poleDegree d r) - H`!
-      -- Wait: in case `W_tot ≤ H`, `Amb ⊓ Mulθ = ⊥`, so `finrank (Amb ⊓ Mulθ) = 0`, while the certificate subtracted `p' * ((W - lamN + 3*mHi) * pR - b*pN + pI0 + B) ≥ 0`!
-      -- Let's prove `0 ≤ p' * ((W - lamN + 3*mHi) * pR - b*pN + pI0 + B)` OR directly prove `H < W_tot`!
-      -- Check if `H < W_tot` is ALWAYS true? Actually if `W = 1`, `m = 1641`, `W_tot = 554659 < 3,480,227`, so `W_tot ≤ H` CAN happen when `lamN` is huge!
-      -- In that case `Amb ⊓ Mulθ = ⊥`, AND check the pole subtraction:
-      -- When `W_tot ≤ H`, `Amb` has `finrank ≥ p * (W*yR - b*yN + yI0) + m*p*(L*yR - yN)`,
-      -- `pole_codim ≤ m*p*(L*yR - yN) + m*fee - p'*((m*L - ∑ να)*pR - m*pN) + eRep*p'*pR`.
-      -- So `Sol - 0 ≥ p*(W*yR - b*yN + yI0) - m*fee + p'*((m*L - ∑ να - eRep)*pR - m*pN)`!
-      -- Compare with `hsurp`! In `hsurp`, we subtract `p' * ((W - lamN + 3*mHi)*pR - b*pN + pI0 + B)`.
-      -- Notice: `(W + m*L - H)*pR - (b+m)*pN + pI0 + B ≥ 0` ALWAYS (because for EVERY monomial `e`, `(W+m*L-H) - (b+m)*q + j + max(0, (b+m)*q - j - (W+m*L-H)) = max(0, (W+m*L-H) - (b+m)*q + j) ≥ 0`!!)!
-      -- YES!! THAT'S A 5-LINE PROOF THAT WORKS UNIFORMLY FOR BOTH `H < W_tot` AND `W_tot ≤ H`!!
+      have hW_H_le : ((W_tot - H : ℕ) : ℤ) ≤ (W : ℤ) + (m : ℤ) * L_BIG - H ∨ W_tot < H := by omega
+      -- Adding each monomial’s deficit makes the signed cofactor bound nonnegative even when W_tot ≤ H.
       have hMulθ_signed : (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) ≤
           ((A_BIG + 1 - a : ℕ) : ℤ) *
-            (((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+            (((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
               cofactorLossDirect D2 w2 u2 d r W lamN) := by
         by_cases hH_lt : H < W_tot
-        · have hcast : ((W_tot - H : ℕ) : ℤ) = (W : ℤ) + (m : ℤ) * (poleDegree d r) - H := by dsimp only [W_tot]; omega
+        · have hcast : ((W_tot - H : ℕ) : ℤ) = (W : ℤ) + (m : ℤ) * L_BIG - H := by dsimp only [W_tot]; omega
           rwa [hcast] at hMulθ_dim
         · have hbot : (Amb ⊓ Mulθ : Submodule L Source2) = ⊥ := by
             rw [eq_bot_iff]; intro M ⟨hM_amb, hM_dvd⟩
@@ -5144,20 +5133,20 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           refine mul_nonneg (by positivity) ?_
           -- Sum over `e ∈ triSupportFinset D2 w2 w2 u2` is `≥ 0` termwise!
           have hsum_nn : (0 : ℤ) ≤ ∑ e ∈ triSupportFinset D2 w2 w2 u2,
-              (((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2) +
-                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * (poleDegree d r) - H))) :=
+              (((W : ℤ) + (m : ℤ) * L_BIG - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2) +
+                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H))) :=
             Finset.sum_nonneg fun e _ => by
-              rcases le_total 0 ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * (poleDegree d r) - H)) with h1 | h1
+              rcases le_total 0 ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H)) with h1 | h1
               · rw [max_eq_right h1]; ring_nf; exact le_rfl
               · rw [max_eq_left h1]; linarith
           have hloss_signed :
               (∑ e ∈ triSupportFinset D2 w2 w2 u2,
-                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * (poleDegree d r) - H))) ≤
+                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H))) ≤
               cofactorLossDirect D2 w2 u2 d r W lamN :=
-            cofactor_loss_sum_le hd_le hr_le hmLo hH_le_lam ((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) le_rfl
+            cofactor_loss_sum_le hd_le hr_le hmLo hH_le_lam ((W : ℤ) + (m : ℤ) * L_BIG - H) le_rfl
           have hsum_id : ∑ e ∈ triSupportFinset D2 w2 w2 u2,
-              (((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2)) =
-              ((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) := by
+              (((W : ℤ) + (m : ℤ) * L_BIG - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2)) =
+              ((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) := by
             rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
             have h1 : ((triSupportFinset D2 w2 w2 u2).card : ℤ) = pR := by
               dsimp only [pR]; exact_mod_cast card_triSupportFinset D2 w2 w2 u2
@@ -5178,31 +5167,31 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           have : (m : ℤ) ≤ mHi := by exact_mod_cast hmHi
           linarith
         exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hstep (by positivity)) (by positivity)
-      have hdiff_2999 : (0 : ℤ) < 3219 * ((Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ)) := by
+      have hdiff_2999 : (0 : ℤ) < 3649 * ((Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ)) := by
         have h1 : (Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) -
             ((Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ)) -
             ((Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) - (Module.finrank L Sol : ℤ)) =
             (Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) := by ring
-        have h2 : (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) -
+        have h2 : (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
             (((A_BIG + 1 : ℕ) : ℤ) - a) *
               (pR * ((W : ℤ) - lamN + 3 * mHi) - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
                 cofactorLossDirect D2 w2 u2 d r W lamN) -
             mHi * fee -
-            ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
+            ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
               ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
             (Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) := by
           have hA_cast : (((A_BIG + 1 : ℕ) : ℤ) - a) = ((A_BIG + 1 - a : ℕ) : ℤ) := by omega
           rw [hA_cast]
           have halg :
-              ((A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) +
-                (m : ℤ) * (A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN)) -
+              ((A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) +
+                (m : ℤ) * (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN)) -
               ((A_BIG + 1 - a : ℕ) : ℤ) *
-                (((W : ℤ) + (m : ℤ) * (poleDegree d r) - H) * pR - ((b7000 : ℤ) + m) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+                (((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - ((b7000 : ℤ) + m) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
                   cofactorLossDirect D2 w2 u2 d r W lamN) -
-              ((m : ℤ) * ((A_BIG + 1 : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) + fee) -
-                ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * (poleDegree d r) - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
+              ((m : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+                ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * L_BIG - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
                 (eRep : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR) =
-              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) -
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
               ((A_BIG + 1 - a : ℕ) : ℤ) *
                 ((W : ℤ) * pR - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) + cofactorLossDirect D2 w2 u2 d r W lamN) -
               ((A_BIG + 1 - a : ℕ) : ℤ) * ((∑ α ∈ R0, (να α : ℤ)) - (H : ℤ) + (eRep : ℤ)) * pR -
@@ -5210,17 +5199,17 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           have hk_cast : (k : ℤ) = (b7000 : ℤ) + m := by dsimp only [k]; push_cast; rfl
           rw [hk_cast] at hMulθ_signed
           have hgoal_rhs :
-              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) -
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
               ((A_BIG + 1 - a : ℕ) : ℤ) *
                 (pR * ((W : ℤ) - lamN + 3 * mHi) - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
                   cofactorLossDirect D2 w2 u2 d r W lamN) - mHi * fee =
-              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)) -
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
               ((A_BIG + 1 - a : ℕ) : ℤ) *
                 ((W : ℤ) * pR - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) + cofactorLossDirect D2 w2 u2 d r W lamN) -
               ((A_BIG + 1 - a : ℕ) : ℤ) * (-(lamN : ℤ) + 3 * mHi) * pR - mHi * fee := by ring
           rw [hgoal_rhs]
           linarith
-        have h3 := mul_le_mul_of_nonneg_left h2 (by decide : (0 : ℤ) ≤ 3219)
+        have h3 := mul_le_mul_of_nonneg_left h2 (by decide : (0 : ℤ) ≤ 3649)
         linarith
       omega
     -- Extract `M ∈ Sol` with `M ∉ Mulθ`!
@@ -5237,20 +5226,15 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
     have hM_ndvd : ¬ toKX θ ∣ toKX M := fun hdvd => hM_not ⟨hM_amb, hdvd⟩
     have hM_ne : M ≠ 0 := fun h0 => hM_ndvd (by rw [h0, map_zero]; exact dvd_zero _)
     have hM_1p : IsOnePole M := isOnePole_of_rect (hAmb_rect hM_amb)
-    have hregular : M ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 := by
-      intro e aX v hnot
-      apply hAmb_rect hM_amb e aX v
-      rintro ⟨⟨hD, ht, hu, hw⟩, hv⟩
-      exact hnot ⟨⟨hD.trans hD_bounds.2, ht, hu, hw⟩, hv⟩
     -- Keep the quotient witness and the exceptional derivative separate.
-    refine ⟨M, θ_z, hM_1p, hθz_1p, hM_ndvd, hθz_ndvd, hregular, hθz_small, ?_⟩
+    refine ⟨M, θ_z, hM_1p, hθz_1p, hM_ndvd, hθz_ndvd, hAmb_rect hM_amb, hθz_small, ?_⟩
     · intro z S hits hres hS hcard hhits hθ0
       obtain ⟨I0, hI0_sub, hI0_card⟩ := Finset.exists_subset_card_eq hcard
       by_cases hgt : lamN < ∑ j ∈ I0, vx j
       · -- Case 2a: `θ_z` kills `(z, S)`!
         have hkill := hθz_kill z S I0 hres hS (fun j hj => hhits j (hI0_sub hj)) (by omega)
         exact Or.inr hkill
-      · -- Case 2b: `M` kills `(z, S)` because `∑_{I0} (s - c * vx j) + m * (poleDegree d r) ≥ W_tot > natDegree (evalAt2 M z S)`!
+      · -- Case 2b: `M` kills `(z, S)` because `∑_{I0} (s - c * vx j) + m * L_BIG ≥ W_tot > natDegree (evalAt2 M z S)`!
         have hM_deg := Koala7000.Plucker.evalAt2_natDegree_lt_of_triWeighted hk2 (by dsimp only [W_tot]; omega) hM_amb z S hS
         have hord_dvd : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)) ∣ evalAt2 M z S := by
           have h1 : ∀ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j) ∣ evalAt2 M z S := fun j hj =>
@@ -5268,13 +5252,13 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
           have hex : ∃ j', nodeL j' = nodeL j := ⟨j, rfl⟩
           rw [dif_pos hex, hinj hex.choose_spec]; exact h1 j hj
-        have hpole_dvd : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * (poleDegree d r))) ∣ evalAt2 M z S :=
+        have hpole_dvd : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)) ∣ evalAt2 M z S :=
           prod_X_sub_C_pow_dvd fun α hα =>
             (hex_pole α hα).choose_spec.2 M
               ((Submodule.mem_iInf (p := fun β : R0 => (hex_pole β.1 β.2).choose)).mp hM_pole ⟨α, hα⟩)
               (hAmb_rect hM_amb) hres hθ0
         have hcop_op : IsCoprime (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j))
-            (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * (poleDegree d r))) := by
+            (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)) := by
           refine IsCoprime.prod_left fun j _ => IsCoprime.prod_right fun α hα => ?_
           have hne : nodeL j ≠ α := by
             intro heq; apply hnode j
@@ -5290,11 +5274,11 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
           have hle_deg := Polynomial.natDegree_le_of_dvd hboth hne0
           have hmon_ord : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)).Monic :=
             Polynomial.monic_prod_of_monic _ _ fun j _ => (Polynomial.monic_X_sub_C _).pow _
-          have hmon_pole : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * (poleDegree d r))).Monic :=
+          have hmon_pole : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)).Monic :=
             Polynomial.monic_prod_of_monic _ _ fun α _ => (Polynomial.monic_X_sub_C _).pow _
           have hdeg_prod : ((∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)) *
-              (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * (poleDegree d r)))).natDegree =
-              ∑ j ∈ I0, (s - c * vx j) + ∑ α ∈ R0, mult α * (poleDegree d r) := by
+              (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG))).natDegree =
+              ∑ j ∈ I0, (s - c * vx j) + ∑ α ∈ R0, mult α * L_BIG := by
             rw [Polynomial.natDegree_mul hmon_ord.ne_zero hmon_pole.ne_zero,
               Polynomial.natDegree_prod_of_monic _ _ (fun j _ => (Polynomial.monic_X_sub_C _).pow _),
               Polynomial.natDegree_prod_of_monic _ _ (fun α _ => (Polynomial.monic_X_sub_C _).pow _)]
@@ -5314,7 +5298,7 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
               Finset.sum_le_sum fun j _ => by omega
             have h3 : (∑ j ∈ I0, ((s - c * vx j : ℕ) : ℤ)) = ((∑ j ∈ I0, (s - c * vx j) : ℕ) : ℤ) := by push_cast; rfl
             omega
-          have hpole_eq : ∑ α ∈ R0, mult α * (poleDegree d r) = m * (poleDegree d r) := by
+          have hpole_eq : ∑ α ∈ R0, mult α * L_BIG = m * L_BIG := by
             rw [← Finset.sum_mul, hsum_mult]
           rw [hdeg_prod, hpole_eq] at hle_deg
           dsimp only [W_tot] at hM_deg
@@ -5322,20 +5306,21 @@ theorem anchor_25q_of_poleData (checks : Koala7000.Anchor25QCert.GroupChecks) {m
         exact Or.inl hM_zero
 
 /-- **Family-Level Adaptive 1-Pole Quotient Theorem (`anchor_25q_7000`):**
-Wraps `anchor_25q_of_poleData` directly for any anchored model/family `(M, F)` at `T = 179,400`
-with overhead `1641 ≤ M.overhead ≤ 3290` using `Far7000PoleChart.of_family`. -/
-theorem anchor_25q_7000 (checks : Koala7000.Anchor25QCert.GroupChecks) {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179400 M Γ)
-    (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3290)
+Wraps `anchor_25q_of_poleData` directly for any anchored model/family `(M, F)` at `T = 179,322`
+with overhead `1609 ≤ M.overhead ≤ 3375` using `Far7000PoleChart.of_family`. -/
+theorem anchor_25q_7000 {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179322 M Γ)
+    (hlo : 1609 ≤ M.overhead) (hhi : M.overhead ≤ 3375)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
-    (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 25)
-    (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 8)
+    (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 24)
+    (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 7)
     (hh_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1)
     (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 3)
     (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
-    (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 3220)
-    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 3480227) :
+    (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 3650)
+    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 3400000)
+    (hNX : ((exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 5 ∧ (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 2)) :
     ∃ G E : Source2,
       IsOnePole G ∧ IsOnePole E ∧
       ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
@@ -5343,7 +5328,7 @@ theorem anchor_25q_7000 (checks : Koala7000.Anchor25QCert.GroupChecks) {u del} (
       ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
          MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 E)) ∧
       G ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 ∧
-      E ∈ TriRectAmbient 25 8 8 3 3220 0 ∧
+      E ∈ TriRectAmbient 5 2 2 1 3650 0 ∧
       ∀ γ ∈ Γ, evalAt2 θ (M.label γ) (F.scalar γ) = 0 →
         evalAt2 G (M.label γ) (F.scalar γ) = 0 ∨ evalAt2 E (M.label γ) (F.scalar γ) = 0 := by
   classical
@@ -5353,7 +5338,7 @@ theorem anchor_25q_7000 (checks : Koala7000.Anchor25QCert.GroupChecks) {u del} (
   obtain ⟨Dpole, ⟨Crt⟩, hnode, hres⟩ := Lower6960.Far7000PoleChart.of_family M F
   let wordL : I → L := fun i => algebraMap K L (M.word i)
   obtain ⟨G, E, hG1p, hE1p, hGndvd, hEndvd, hGamb, hEamb, hGvan⟩ :=
-    anchor_25q_of_poleData checks hmLo hmHi Dpole Crt wordL (hnode 0) hθ1 hprim hirr hd hr hh_pos hh ha_pos ha hH
+    anchor_25q_of_poleData hmLo hmHi Dpole Crt wordL (hnode 0) hθ1 hprim hirr hd hr hh_pos hh ha_pos ha hH hNX
   refine ⟨G, E, hG1p, hE1p, hGndvd, hEndvd, hGamb, hEamb, fun γ hγ hθ0 => ?_⟩
   have hdeg : (liftPoly (F.scalar γ)).natDegree ≤ b7000 + m := by
     have hm := (F.mark γ hγ).scalar_degree
@@ -5370,3 +5355,1031 @@ theorem anchor_25q_7000 (checks : Koala7000.Anchor25QCert.GroupChecks) {u del} (
 
 end
 end Koala7000.Anchor25Q
+
+namespace Koala7000.Anchor25Q.Minor
+
+noncomputable section
+
+open Polynomial MvPolynomial Finset
+open K1 (I K p node)
+open K1_14 (L liftPoly)
+open K1_14_1 (SeedPoly SeedField PoleData CRTLift poleProduct nodeL seedPair MarkResidues
+  residueAt otherBlock seedInField)
+open K1_14_1_7 (Seed SeedFrac Exponent residue)
+open Koala6971.Order2 (Source2 RawSource2 TrueSource2 JetPolys2 hasse2 hasse2_C hasse2_X
+  hasse2_add hasse2_mul hasse2_map hasse2_natDegree_le grade2 jetOrder2 coeffAt2 atPhysical2
+  physical2 evalSeedAt evalAt2 sourceHasse2 coeffAt2_sourceHasse2 seedCoeff_coeff_eq forward2Raw)
+open Koala7000.TriNodeRank (TriSupport RectParam TriRectAmbient triLayerCount triCount
+  triDegreeSum triIndexSum triDegSqSum triRank LocalJet LocalTri localShear localTrunc
+  coeff_localTrunc localOrdContact triOrdContact_finrank_eq localCenter)
+open Koala7000.Plucker (jetMon3 triSupportFinset mem_triSupportFinset card_triSupportFinset
+  sum_deg_triSupportFinset sum_idx_triSupportFinset sum_degSq_triSupportFinset sourceCoeff2
+  forward2Gen sourceHasse2Gen coeff_sourceHasse2Gen SingleSeedSlice SimplePoleKer
+  singleLift TriWeightedAmbient triWeightedAmbient_le_rect triWeightedAmbient_finite_and_finrank
+  singleBlockPoleSpace singleSlice_pole_codim_le_of_simple)
+open Koala7000.Anchor25QMinorCert (D_BIG W_BIG U_BIG L_BIG A_BIG T7000 n7000 b7000 p7000 mLo mHi
+  aMax hMax lamStart cofactorLossDirect cert_covers_profile)
+open scoped Polynomial BigOperators
+
+private lemma evalAt2_natDegree_le_of_exactWeight {k H : ℕ} {P : Source2}
+    (hP1 : IsOnePole P) (hH : ∀ m ∈ (toPoly5 P).support, m 4 + k * (m 0 + m 1 + m 2) - (m 1 + 2 * m 2) ≤ H)
+    (hk : 2 ≤ k) (z : K) (S : Polynomial K) (hS : (liftPoly S).natDegree ≤ k) :
+    (evalAt2 P z S).natDegree ≤ H := by
+  classical
+  have hP_amb : P ∈ TriWeightedAmbient ((toPoly5 P).support.sup fun m => m 0 + m 1 + m 2)
+      ((toPoly5 P).support.sup fun m => m 1 + 2 * m 2) ((toPoly5 P).support.sup fun m => m 1 + 2 * m 2)
+      ((toPoly5 P).support.sup fun m => m 2) ((toPoly5 P).support.sup fun m => m 3) 0 k (H + 1) := by
+    intro e aX s hnot; by_contra hnz
+    have hs1 := hP1 e aX s hnz
+    let m : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e 0, e 1, e 2, s 0, aX]
+    have hm : m ∈ (toPoly5 P).support := by
+      rw [MvPolynomial.mem_support_iff, coeff_toPoly5 hP1]
+      have he : jetMon3 (m 0) (m 1) (m 2) = e := by ext j; fin_cases j <;> simp [m, jetMon3]
+      have hs : Finsupp.single (0 : Fin 2) (m 3) = s := by
+        ext j; match j with
+        | 0 => simp [m]
+        | 1 => rw [hs1, Finsupp.single_eq_of_ne (by decide)]
+      rw [he, hs]; exact hnz
+    have hwt := hH m hm
+    have h12 : e 1 + 2 * e 2 ≤ k * (e 0 + e 1 + e 2) := by nlinarith
+    apply hnot
+    refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, by omega⟩, ?_⟩
+    · exact Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2) hm
+    · exact le_trans (by omega : e 1 + e 2 ≤ e 1 + 2 * e 2)
+        (Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm)
+    · exact Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 2) hm
+    · exact Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm
+    · exact Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 3) hm
+    · unfold grade2 jetOrder2
+      have hkm : (e 0 + e 1 + e 2) * k = k * (e 0 + e 1 + e 2) := mul_comm _ _
+      change aX + (e 0 + e 1 + e 2) * k < H + 1 + (e 1 + 2 * e 2)
+      have hm0 : m 0 = e 0 := by simp [m]
+      have hm1 : m 1 = e 1 := by simp [m]
+      have hm2 : m 2 = e 2 := by simp [m]
+      have hm4 : m 4 = aX := by simp [m]
+      rw [hm0, hm1, hm2, hm4] at hwt
+      omega
+  have hlt := Koala7000.Plucker.evalAt2_natDegree_lt_of_triWeighted hk (Nat.succ_pos H) hP_amb z S hS
+  omega
+
+/-- Product of `∏ α ∈ R, (X - C α)^(m α)` divides `f` if each `(X - C α)^(m α) ∣ f`. -/
+private lemma prod_X_sub_C_pow_dvd {R : Finset L} {mult : L → ℕ} {f : Polynomial L}
+    (hdvd : ∀ α ∈ R, (Polynomial.X - Polynomial.C α) ^ mult α ∣ f) :
+    (∏ α ∈ R, (Polynomial.X - Polynomial.C α) ^ mult α) ∣ f := by
+  classical
+  induction R using Finset.induction_on with
+  | empty => simp
+  | insert α s hα ih =>
+    rw [Finset.prod_insert hα]
+    have h1 := hdvd α (Finset.mem_insert_self α s)
+    have h2 := ih (fun β hβ => hdvd β (Finset.mem_insert_of_mem hβ))
+    have hcop : IsCoprime ((Polynomial.X - Polynomial.C α) ^ mult α)
+        (∏ β ∈ s, (Polynomial.X - Polynomial.C β) ^ mult β) := by
+      refine IsCoprime.prod_right fun β hβ => ?_
+      have hne : α ≠ β := fun h => hα (h ▸ hβ)
+      have hlin : IsCoprime (Polynomial.X - Polynomial.C α) (Polynomial.X - Polynomial.C β) := by
+        refine (Polynomial.irreducible_X_sub_C α).coprime_iff_not_dvd.mpr ?_
+        rw [Polynomial.dvd_iff_isRoot, Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+        exact sub_ne_zero.mpr hne
+      exact hlin.pow
+    exact hcop.mul_dvd h1 h2
+
+/-- Layer cardinality upper bound: `triLayerCount q w2 w2 u2 ≤ (w2 + 1 - min u2 (w2 / 2)) * (min u2 (w2 / 2) + 1)`. -/
+private lemma triLayerCount_le_bound (q w2 u2 : ℕ) :
+    triLayerCount q w2 w2 u2 ≤ (w2 + 1 - min u2 (w2 / 2)) * (min u2 (w2 / 2) + 1) := by
+  unfold triLayerCount
+  set z := min u2 (w2 / 2)
+  have hsub : min (min q w2) (min (w2 / 2) u2) ≤ z := by omega
+  have h1 : ∑ i ∈ Finset.range (min (min q w2) (min (w2 / 2) u2) + 1), (min (min q w2 - i) (w2 - 2 * i) + 1) ≤
+      ∑ i ∈ Finset.range (z + 1), (w2 - 2 * i + 1) := by
+    refine le_trans (Finset.sum_le_sum fun i _ => by omega) (Finset.sum_le_sum_of_subset (Finset.range_mono (by omega)))
+  have h2 : ∑ i ∈ Finset.range (z + 1), (w2 - 2 * i + 1) = (w2 + 1 - z) * (z + 1) := by
+    have hsum : (∑ i ∈ Finset.range (z + 1), (w2 - 2 * i + 1)) + ∑ i ∈ Finset.range (z + 1), 2 * i =
+        ∑ i ∈ Finset.range (z + 1), (w2 + 1) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i hi => ?_; rw [Finset.mem_range] at hi; omega
+    rw [Finset.sum_const, Finset.card_range, smul_eq_mul, ← Finset.mul_sum,
+      show 2 * ∑ i ∈ Finset.range (z + 1), i = z * (z + 1) by
+        rw [mul_comm, Finset.sum_range_id_mul_two, Nat.add_sub_cancel, mul_comm]] at hsum
+    have hmul : (w2 + 1 - z) * (z + 1) + z * (z + 1) = (z + 1) * (w2 + 1) := by
+      rw [← Nat.add_mul, Nat.sub_add_cancel (by omega), mul_comm]
+    omega
+  exact h1.trans_eq h2
+
+/-- Unified cofactor loss sum bound over `triSupportFinset (D_BIG - d) (W_BIG - r) (W_BIG - r) (U_BIG - h)`. -/
+private lemma cofactor_loss_sum_le {d r h m W lamN H : ℕ}
+    (hd_le : d ≤ D_BIG) (hr_le : r ≤ W_BIG) (hmLo : mLo ≤ m)
+    (hH_le_lam : H ≤ lamN + (d + r) * m) (B : ℤ)
+    (hB : (W : ℤ) + (m : ℤ) * L_BIG - H ≤ B) :
+    (∑ e ∈ triSupportFinset (D_BIG - d) (W_BIG - r) (W_BIG - r) (U_BIG - h),
+      max (0 : ℤ) (((b7000 + m : ℕ) : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - B)) ≤
+    cofactorLossDirect (D_BIG - d) (W_BIG - r) (U_BIG - h) d r W lamN := by
+  set D2 := D_BIG - d
+  set w2 := W_BIG - r
+  set u2 := U_BIG - h
+  have hpart : triSupportFinset D2 w2 w2 u2 =
+      (Finset.range (D2 + 1)).biUnion fun q => (triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q) := by
+    ext e; simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter, mem_triSupportFinset]
+    constructor
+    · intro he; exact ⟨grade2 e, by have := he.1; unfold grade2; omega, he, rfl⟩
+    · rintro ⟨_, _, he, _⟩; exact he
+  rw [hpart, Finset.sum_biUnion]
+  · unfold cofactorLossDirect; dsimp only; rw [Finset.mul_sum]
+    refine Finset.sum_le_sum fun q hq => ?_
+    rw [Finset.mem_range] at hq
+    have hterm_le (e : Fin 3 →₀ ℕ) (he : e ∈ (triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q)) :
+        max (0 : ℤ) (((b7000 + m : ℕ) : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - B) ≤
+        max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - L_BIG) * mLo) := by
+      have hq_eq : e 0 + e 1 + e 2 = q := (Finset.mem_filter.mp he).2
+      have hq_Z : (e 0 : ℤ) + e 1 + e 2 = q := by exact_mod_cast hq_eq
+      rw [hq_Z]; refine max_le_max_left 0 ?_
+      have hcoeff_neg : ((q : ℤ) + d + r - L_BIG) ≤ 0 := by
+        have hq_le : q ≤ D_BIG - d := by omega
+        simp only [L_BIG, D_BIG, W_BIG] at hq_le hd_le hr_le ⊢; omega
+      have hm_ineq := mul_le_mul_of_nonpos_left (show (mLo : ℤ) ≤ m by exact_mod_cast hmLo) hcoeff_neg
+      have hH_Z : (H : ℤ) ≤ (lamN : ℤ) + ((d : ℤ) + r) * m := by exact_mod_cast hH_le_lam
+      have hstep : ((b7000 + m : ℕ) : ℤ) * q - (e 1 + 2 * e 2) - B ≤
+          (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * m := by
+        push_cast; linarith [show (0 : ℤ) ≤ e 1 + 2 * e 2 by positivity]
+      calc _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * m := hstep
+        _ ≤ (b7000 : ℤ) * q + lamN - W + ((q : ℤ) + d + r - L_BIG) * mLo := by linarith
+        _ = ((b7000 + mLo : ℕ) : ℤ) * q + lamN - W + ((d + r : ℤ) - L_BIG) * mLo := by push_cast; ring
+    refine le_trans (Finset.sum_le_sum hterm_le) ?_
+    rw [Finset.sum_const, nsmul_eq_mul]
+    have hcard_eq : ((triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q)).card = triLayerCount q w2 w2 u2 := by
+      have hbi : (triSupportFinset D2 w2 w2 u2).filter (fun e => grade2 e = q) =
+          (Finset.range (min (min q w2) (min (w2 / 2) u2) + 1)).biUnion fun i =>
+            (Finset.range (min (min q w2 - i) (w2 - 2 * i) + 1)).image fun e1 =>
+              jetMon3 (q - e1 - i) e1 i := by
+        ext e; simp only [Finset.mem_filter, mem_triSupportFinset, Finset.mem_biUnion,
+          Finset.mem_range, Finset.mem_image]
+        constructor
+        · rintro ⟨htri, hq_eq⟩
+          rcases htri with ⟨hD', ht', hu', hw'⟩; unfold grade2 at hq_eq
+          refine ⟨e 2, by omega, e 1, by omega, ?_⟩
+          ext s'; fin_cases s' <;> simp [jetMon3] <;> omega
+        · rintro ⟨i, hi, e1, he1, rfl⟩
+          unfold TriSupport grade2
+          simp only [jetMon3_zero', jetMon3_one', jetMon3_two']
+          exact ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
+      rw [hbi, Finset.card_biUnion]
+      · unfold triLayerCount; refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Finset.card_image_of_injective _ (fun x y h => by simpa [jetMon3_one'] using congrArg (fun g : Fin 3 →₀ ℕ => g 1) h),
+          Finset.card_range]
+      · intro i1 _ i2 _ hne; change Disjoint _ _; rw [Finset.disjoint_left]; intro e h1 h2
+        simp only [Finset.mem_image] at h1 h2; obtain ⟨_, _, rfl⟩ := h1; obtain ⟨_, _, heq⟩ := h2
+        exact hne (Eq.symm (by simpa [jetMon3_two'] using congrArg (fun g : Fin 3 →₀ ℕ => g 2) heq))
+    rw [hcard_eq]
+    exact mul_le_mul_of_nonneg_right (by exact_mod_cast triLayerCount_le_bound q w2 u2) (le_max_left _ _)
+  · intro q1 _ q2 _ hne; change Disjoint _ _; rw [Finset.disjoint_left]; intro e h1 h2
+    exact hne ((Finset.mem_filter.mp h1).2.symm.trans (Finset.mem_filter.mp h2).2)
+
+/-- Sequential finrank codimension bound for finite intersections of subspaces inside `Amb`. -/
+private lemma finrank_sub_iInf_le {ι : Type*} (Amb : Submodule L Source2)
+    (hAmb_rect : Amb ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0)
+    (hAmb_sub_fin : ∀ U : Submodule L Source2, U ≤ Amb → Module.Finite L U)
+    (S : Finset ι) (K_f : ι → Submodule L Source2) (bound : ι → ℤ)
+    (hstep : ∀ i ∈ S, ∀ (U : Submodule L Source2) [Module.Finite L U],
+      U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+      (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_f i : Submodule L Source2) : ℤ) ≤ bound i)
+    (U : Submodule L Source2) (hU_amb : U ≤ Amb) :
+    (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ (⨅ i ∈ S, K_f i) : Submodule L Source2) : ℤ) ≤
+      ∑ i ∈ S, bound i := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    have htop : (⨅ i ∈ (∅ : Finset ι), K_f i) = ⊤ := by simp
+    rw [htop, inf_top_eq, sub_self, Finset.sum_empty]
+  | insert a0 s ha0 ih =>
+    have hstep_s : ∀ i ∈ s, ∀ (V : Submodule L Source2) [Module.Finite L V],
+        V ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+        (Module.finrank L V : ℤ) - (Module.finrank L (V ⊓ K_f i : Submodule L Source2) : ℤ) ≤ bound i :=
+      fun i hi => hstep i (Finset.mem_insert_of_mem hi)
+    set V := U ⊓ (⨅ i ∈ s, K_f i)
+    have hV_amb : V ≤ Amb := le_trans inf_le_left hU_amb
+    have hV_le : V ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 := le_trans hV_amb hAmb_rect
+    have hV_fin : Module.Finite L V := hAmb_sub_fin V hV_amb
+    have h1 := ih hstep_s
+    have h2 := @hstep a0 (Finset.mem_insert_self a0 s) V hV_fin hV_le
+    have heq : U ⊓ (⨅ i ∈ insert a0 s, K_f i) = V ⊓ K_f a0 := by
+      dsimp only [V]; rw [Finset.iInf_insert]; ac_rfl
+    rw [heq, Finset.sum_insert ha0]
+    linarith
+
+set_option maxHeartbeats 8000000 in
+
+/-- **Adaptive 1-Pole Quotient Theorem (`anchor_25q_of_poleData`):**
+Given any `PoleData m` (`1609 ≤ m ≤ 3375`), `CRTLift Dpole`, `wordL : I → L`, and primitive
+irreducible 1-pole residual prime `θ` of caps `(d, r, h, a, H)` at `k = b7000 + m` with
+`d ≤ 24`, `r ≤ 7`, `1 ≤ h ≤ 3`, `1 ≤ a ≤ 3650`, `H ≤ 3,400,000`, produces a nonzero 1-pole
+partner `G` coprime to `θ` over `K_X`, in `TriWeightedAmbient (D_BIG + d) (W_BIG + r) (W_BIG + r) (U_BIG + h) (A_BIG + a - 1) 0 (b7000 + m) p7000`,
+vanishing on every retained `(z, S)` (with `MarkResidues Dpole z S`, `natDegree (liftPoly S) ≤ b7000 + m`,
+matching `wordL` on `≥ T7000` nodes) that satisfies `evalAt2 θ z S = 0`. -/
+theorem anchor_25q_of_poleData {m : ℕ} (hmLo : mLo ≤ m) (hmHi : m ≤ mHi)
+    (Dpole : PoleData m) (Crt : CRTLift Dpole) (wordL : I → L)
+    (hnode : ∀ j : I, (Dpole.block 0).eval (nodeL j) ≠ 0)
+    {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
+    (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
+    (hd : (exactCaps (b7000 + m) θ).1 ≤ 24)
+    (hr : (exactCaps (b7000 + m) θ).2.1 ≤ 7)
+    (hh_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.1)
+    (hh : (exactCaps (b7000 + m) θ).2.2.1 ≤ 3)
+    (ha_pos : 1 ≤ (exactCaps (b7000 + m) θ).2.2.2.1)
+    (ha : (exactCaps (b7000 + m) θ).2.2.2.1 ≤ aMax)
+    (hH : (exactCaps (b7000 + m) θ).2.2.2.2 ≤ hMax)
+    (hNX : ¬ ((exactCaps (b7000 + m) θ).1 ≤ 5 ∧ (exactCaps (b7000 + m) θ).2.1 ≤ 2)) :
+    ∃ G E : Source2,
+      IsOnePole G ∧ IsOnePole E ∧
+      ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
+         MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 G)) ∧
+      ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
+         MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 E)) ∧
+      G ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 ∧
+      E ∈ TriRectAmbient 24 7 7 3 3650 0 ∧
+      ∀ (z : K) (S : Polynomial K) (hits : Finset I),
+        MarkResidues Dpole z S →
+        (liftPoly S).natDegree ≤ b7000 + m →
+        T7000 ≤ hits.card →
+        (∀ j ∈ hits, (liftPoly S).eval (nodeL j) = wordL j) →
+        evalAt2 θ z S = 0 →
+        evalAt2 G z S = 0 ∨ evalAt2 E z S = 0 := by
+  classical
+  set k := b7000 + m
+  set d := (exactCaps k θ).1
+  set r := (exactCaps k θ).2.1
+  set h := (exactCaps k θ).2.2.1
+  set a := (exactCaps k θ).2.2.2.1
+  set H := (exactCaps k θ).2.2.2.2
+  have hk2 : 2 ≤ k := by dsimp only [k]; unfold b7000; omega
+  have hθne : θ ≠ 0 := hprim.1
+  have hP5_ne : toPoly5 θ ≠ 0 := toPoly5_ne_zero hθ1 hθne
+  have hP5_nonempty : (toPoly5 θ).support.Nonempty := MvPolynomial.support_nonempty.mpr hP5_ne
+  -- Automatic geometric relations `2 * h ≤ r`, `r - h ≤ d`, `b7000 * d - r ≤ H`, and `θ ∈ TriRectAmbient d r r h a 0`:
+  have hr_ge_2h : 2 * h ≤ r := by
+    obtain ⟨m0, hm0, hmax⟩ := Finset.exists_mem_eq_sup' hP5_nonempty (fun u : Fin 5 →₀ ℕ => u 2)
+    have hm2 : m0 2 = h := by simpa [h, exactCaps, Finset.sup'_eq_sup hP5_nonempty] using hmax.symm
+    have hle : m0 1 + 2 * m0 2 ≤ r := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm0
+    omega
+  have hd_ge_rh : r - h ≤ d := by
+    obtain ⟨m0, hm0, hmax⟩ := Finset.exists_mem_eq_sup' hP5_nonempty (fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2)
+    have hmr : m0 1 + 2 * m0 2 = r := by simpa [r, exactCaps, Finset.sup'_eq_sup hP5_nonempty] using hmax.symm
+    have hmd : m0 0 + m0 1 + m0 2 ≤ d := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2) hm0
+    have hmh : m0 2 ≤ h := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 2) hm0
+    omega
+  have hH_ge_bd : b7000 * d + m * d ≤ H + r := by
+    obtain ⟨m0, hm0, hmax⟩ := Finset.exists_mem_eq_sup' hP5_nonempty (fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2)
+    have hmd : m0 0 + m0 1 + m0 2 = d := by simpa [d, exactCaps, Finset.sup'_eq_sup hP5_nonempty] using hmax.symm
+    have hmr : m0 1 + 2 * m0 2 ≤ r := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm0
+    have hmwt : m0 4 + k * (m0 0 + m0 1 + m0 2) - (m0 1 + 2 * m0 2) ≤ H :=
+      Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 4 + k * (u 0 + u 1 + u 2) - (u 1 + 2 * u 2)) hm0
+    rw [hmd] at hmwt
+    have : k * d = b7000 * d + m * d := by dsimp only [k]; ring
+    omega
+  have hθ_rect : θ ∈ TriRectAmbient d r r h a 0 := by
+    intro e aX s hnot; by_contra hnz
+    have hs1 := hθ1 e aX s hnz
+    let m0 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e 0, e 1, e 2, s 0, aX]
+    have hm0 : m0 ∈ (toPoly5 θ).support := by
+      rw [MvPolynomial.mem_support_iff, coeff_toPoly5 hθ1]
+      have he : jetMon3 (m0 0) (m0 1) (m0 2) = e := by ext j; fin_cases j <;> simp [m0, jetMon3]
+      have hs : Finsupp.single (0 : Fin 2) (m0 3) = s := by
+        ext j; match j with
+        | 0 => simp [m0]
+        | 1 => rw [hs1, Finsupp.single_eq_of_ne (by decide)]
+      rw [he, hs]; exact hnz
+    have h1 : e 0 + e 1 + e 2 ≤ d := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2) hm0
+    have h2 : e 1 + 2 * e 2 ≤ r := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm0
+    have h3 : e 2 ≤ h := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 2) hm0
+    have h4 : s 0 ≤ a := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 3) hm0
+    exact hnot ⟨⟨h1, by omega, h3, h2⟩, ⟨h4, by omega⟩⟩
+  -- `θ_z = sourceHasse2 0 1 θ` properties:
+  set θ_z : Source2 := sourceHasse2 0 1 θ
+  have ha2_eq : (exactCaps 2 θ).2.2.2.1 = a := rfl
+  have ha_lt_p : a < K1.p := by change a < p7000; unfold aMax p7000 at *; omega
+  have hθz_ne : θ_z ≠ 0 := thetaZ_ne_zero hθ1 (by rw [ha2_eq]; omega) (by rw [ha2_eq]; exact ha_lt_p)
+  have hθz_1p : IsOnePole θ_z := isOnePole_sourceHasse2_zero 1 hθ1
+  have hθz_ndvd : ¬ MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
+      MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ_z) :=
+    thetaZ_not_dvd hθ1 hprim (by rw [ha2_eq]; omega) (by rw [ha2_eq]; exact ha_lt_p)
+  have hθz_wt : ∀ m0 ∈ (toPoly5 θ_z).support, m0 4 + k * (m0 0 + m0 1 + m0 2) - (m0 1 + 2 * m0 2) ≤ H ∧
+      m0 0 + m0 1 + m0 2 ≤ d ∧ m0 1 + 2 * m0 2 ≤ r ∧ m0 2 ≤ h ∧ m0 3 ≤ a - 1 := by
+    intro m0 hm0
+    have hnz : coeffAt2 θ_z (jetMon3 (m0 0) (m0 1) (m0 2)) (m0 4) (Finsupp.single 0 (m0 3)) ≠ 0 := by
+      rw [← coeff_toPoly5 hθz_1p]; exact MvPolynomial.mem_support_iff.mp hm0
+    rw [coeffAt2_sourceHasse2, seedCoeff_coeff_eq] at hnz
+    have hnz' := right_ne_zero_of_mul hnz
+    rw [← Finsupp.single_add] at hnz'
+    let m1 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![m0 0, m0 1, m0 2, m0 3 + 1, m0 4]
+    have hm1 : m1 ∈ (toPoly5 θ).support := by
+      rw [MvPolynomial.mem_support_iff, coeff_toPoly5 hθ1]
+      have he : jetMon3 (m1 0) (m1 1) (m1 2) = jetMon3 (m0 0) (m0 1) (m0 2) := by ext j; fin_cases j <;> simp [m1, jetMon3]
+      rw [he]; exact hnz'
+    have h1 := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 4 + k * (u 0 + u 1 + u 2) - (u 1 + 2 * u 2)) hm1
+    have h2 := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 0 + u 1 + u 2) hm1
+    have h3 := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 1 + 2 * u 2) hm1
+    have h4 := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 2) hm1
+    have h5 := Finset.le_sup (f := fun u : Fin 5 →₀ ℕ => u 3) hm1
+    have hm0' : m1 0 = m0 0 := by simp [m1]
+    have hm1' : m1 1 = m0 1 := by simp [m1]
+    have hm2' : m1 2 = m0 2 := by simp [m1]
+    have hm3' : m1 3 = m0 3 + 1 := by simp [m1]
+    have hm4' : m1 4 = m0 4 := by simp [m1]
+    simp only [hm0', hm1', hm2', hm3', hm4'] at h1 h2 h3 h4 h5
+    change m0 3 + 1 ≤ a at h5
+    exact ⟨h1, h2, h3, h4, by omega⟩
+  have hθz_small : θ_z ∈ TriRectAmbient 24 7 7 3 3650 0 := by
+    intro e aX s hnot; by_contra hnz
+    have hs1 := hθz_1p e aX s hnz
+    let m0 : Fin 5 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e 0, e 1, e 2, s 0, aX]
+    have hm0 : m0 ∈ (toPoly5 θ_z).support := by
+      rw [MvPolynomial.mem_support_iff, coeff_toPoly5 hθz_1p]
+      have he : jetMon3 (m0 0) (m0 1) (m0 2) = e := by ext j; fin_cases j <;> simp [m0, jetMon3]
+      have hs : Finsupp.single (0 : Fin 2) (m0 3) = s := by
+        ext j; match j with
+        | 0 => simp [m0]
+        | 1 => rw [hs1, Finsupp.single_eq_of_ne (by decide)]
+      rw [he, hs]; exact hnz
+    have hbd := hθz_wt m0 hm0
+    have hm0' : m0 0 = e 0 := by simp [m0]
+    have hm1' : m0 1 = e 1 := by simp [m0]
+    have hm2' : m0 2 = e 2 := by simp [m0]
+    have hm3' : m0 3 = s 0 := by simp [m0]
+    have hm4' : m0 4 = aX := by simp [m0]
+    rw [hm0', hm1', hm2', hm3', hm4'] at hbd
+    apply hnot
+    have ha3650 : a ≤ 3650 := ha
+    exact ⟨⟨by omega, by omega, by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+  have hθz_big : θ_z ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 := by
+    intro e ax v hnot
+    apply hθz_small e ax v
+    rintro ⟨⟨hD, ht, hu, hw⟩, ⟨hA, hB⟩⟩
+    apply hnot
+    exact ⟨⟨hD.trans (by decide), ht.trans (by decide), hu.trans (by decide), hw.trans (by decide)⟩,
+      hA.trans (by decide), hB⟩
+  -- Factor `Dpole.block 0` over algebraically closed `L` into distinct roots `R0` with multiplicities `e_α`:
+  let R0 : Finset L := (Dpole.block 0).roots.toFinset
+  let mult (α : L) : ℕ := (Dpole.block 0).roots.count α
+  have hblock_prod : Dpole.block 0 = ∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ mult α := by
+    have hsp := (IsAlgClosed.splits (Dpole.block 0)).eq_prod_roots_of_monic (Dpole.monic 0)
+    rw [hsp]
+    exact multiset_prod_toFinset (Dpole.block 0).roots (fun α => Polynomial.X - Polynomial.C α)
+  have hsum_mult : ∑ α ∈ R0, mult α = m := by
+    have hcard := (IsAlgClosed.splits (Dpole.block 0)).natDegree_eq_card_roots
+    rw [Dpole.degree 0] at hcard
+    rw [hcard]
+    exact Multiset.toFinset_sum_count_eq (Dpole.block 0).roots
+  have hmult_pos (α : L) (hα : α ∈ R0) : 0 < mult α :=
+    Multiset.count_pos.mpr (Multiset.mem_toFinset.mp hα)
+  have hdvd_root (α : L) (hα : α ∈ R0) : (Polynomial.X - Polynomial.C α) ^ mult α ∣ Dpole.block 0 := by
+    rw [hblock_prod]; exact Finset.dvd_prod_of_mem _ hα
+  -- Local valuations `vx j` at ordinary nodes and `ν_α` at marked roots:
+  let vx (j : I) : ℕ := localVal (nodeL j) 1 (Polynomial.C (algebraMap L SeedField (wordL j))) θ
+  let να (α : L) : ℕ := localVal α (mult α) (singleLift 0 Crt) θ
+  have hvx_le (j : I) : vx j ≤ d + r := by
+    have hle := localVal_le (nodeL j) 1 d r (Polynomial.C (algebraMap L SeedField (wordL j))) hθ1 hprim
+      (fun m0 hm0 => by
+        obtain ⟨b0, hb0⟩ := Polynomial.support_nonempty.mpr (MvPolynomial.mem_support_iff.mp hm0)
+        obtain ⟨s0, hs0⟩ := MvPolynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hb0)
+        have hc : TriSupport d r r h m0 ∧ RectParam a 0 s0 := by by_contra hnt; exact MvPolynomial.mem_support_iff.mp hs0 (hθ_rect m0 b0 s0 hnt)
+        exact ⟨hc.1.1, hc.1.2.2.2⟩)
+    simpa [vx] using hle
+  have hνα_le (α : L) : να α ≤ mult α * d + r :=
+    localVal_le α (mult α) d r (singleLift 0 Crt) hθ1 hprim (fun m0 hm0 => by
+      obtain ⟨b0, hb0⟩ := Polynomial.support_nonempty.mpr (MvPolynomial.mem_support_iff.mp hm0)
+      obtain ⟨s0, hs0⟩ := MvPolynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hb0)
+      have hc : TriSupport d r r h m0 ∧ RectParam a 0 s0 := by by_contra hnt; exact MvPolynomial.mem_support_iff.mp hs0 (hθ_rect m0 b0 s0 hnt)
+      exact ⟨hc.1.1, hc.1.2.2.2⟩)
+  -- Helper: if `∑ j ∈ I0, vx j + ∑ α ∈ R0, (να α - (mult α + 2)) > H`, then `evalAt2 θ_z z S = 0`!
+  have hθz_kill (z : K) (S : Polynomial K) (I0 : Finset I)
+      (hres : MarkResidues Dpole z S) (hS : (liftPoly S).natDegree ≤ k)
+      (hhits : ∀ j ∈ I0, (liftPoly S).eval (nodeL j) = wordL j)
+      (hgt : H < ∑ j ∈ I0, vx j + ∑ α ∈ R0, (να α - (mult α + 2))) :
+      evalAt2 θ_z z S = 0 := by
+    have hdeg_le : (evalAt2 θ_z z S).natDegree ≤ H :=
+      evalAt2_natDegree_le_of_exactWeight hθz_1p (fun m0 hm0 => (hθz_wt m0 hm0).1) hk2 z S hS
+    have hord_dvd : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j) ∣ evalAt2 θ_z z S := by
+      have h1 : ∀ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j ∣ evalAt2 θ_z z S := fun j hj => by
+        have hFne : forward2Gen ((Polynomial.X - Polynomial.C (nodeL j)) ^ 1) (Polynomial.C (algebraMap L SeedField (wordL j))) θ_z ≠ 0 :=
+          fun h0 => hθz_ne (forward2Gen_pow_injective (nodeL j) 1 _ (h0.trans (map_zero _).symm))
+        have hlv := localVal_thetaZ_ord (nodeL j) (wordL j) θ hθz_ne
+        have hdvd_f := (t_pow_dvd_forward2Gen_iff (nodeL j) 1 (Polynomial.C (algebraMap L SeedField (wordL j))) θ_z hFne (vx j)).mpr hlv
+        exact evalAt2_div_of_local_ord (nodeL j) (wordL j) hdvd_f (hhits j hj)
+      have hinj : Function.Injective nodeL := (algebraMap K L).injective.comp node.injective
+      let S_nd : Finset L := I0.image nodeL
+      have hprod_eq : ∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j =
+          ∏ x ∈ S_nd, (Polynomial.X - Polynomial.C x) ^ (if hx : ∃ j, nodeL j = x then vx hx.choose else 0) := by
+        rw [Finset.prod_image (fun j1 _ j2 _ h => hinj h)]
+        refine Finset.prod_congr rfl fun j _ => ?_
+        have hex : ∃ j', nodeL j' = nodeL j := ⟨j, rfl⟩
+        rw [dif_pos hex, hinj hex.choose_spec]
+      rw [hprod_eq]
+      refine prod_X_sub_C_pow_dvd fun x hx => ?_
+      obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
+      have hex : ∃ j', nodeL j' = nodeL j := ⟨j, rfl⟩
+      rw [dif_pos hex, hinj hex.choose_spec]; exact h1 j hj
+    have hpole_dvd : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (να α - (mult α + 2))) ∣ evalAt2 θ_z z S := by
+      refine prod_X_sub_C_pow_dvd fun α hα => ?_
+      have hFne : forward2Gen ((Polynomial.X - Polynomial.C α) ^ mult α) (singleLift 0 Crt) θ_z ≠ 0 :=
+        fun h0 => hθz_ne (forward2Gen_pow_injective α (mult α) _ (h0.trans (map_zero _).symm))
+      have hlv := localVal_thetaZ_pole α (mult α) (singleLift 0 Crt) θ hθz_ne
+      have hdvd_f := (t_pow_dvd_forward2Gen_iff α (mult α) (singleLift 0 Crt) θ_z hFne (να α - (mult α + 2))).mpr hlv
+      exact evalAt2_div_of_local_pole Crt α (hdvd_root α hα) hdvd_f hres
+    have hcop_op : IsCoprime (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j)
+        (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (να α - (mult α + 2))) := by
+      refine IsCoprime.prod_left fun j _ => IsCoprime.prod_right fun α hα => ?_
+      have hne : nodeL j ≠ α := by
+        intro heq; apply hnode j
+        rw [heq]; exact Polynomial.eval_eq_zero_of_dvd_of_eval_eq_zero (hdvd_root α hα) (by
+          rw [Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_self,
+            zero_pow (by have := hmult_pos α hα; omega)])
+      have hlin : IsCoprime (Polynomial.X - Polynomial.C (nodeL j)) (Polynomial.X - Polynomial.C α) :=
+        (Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr (by
+          rw [Polynomial.dvd_iff_isRoot, Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+          exact sub_ne_zero.mpr hne)
+      exact hlin.pow
+    have hboth := hcop_op.mul_dvd hord_dvd hpole_dvd
+    by_contra hne0
+    have hle_deg := Polynomial.natDegree_le_of_dvd hboth hne0
+    have hmon_ord : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j).Monic :=
+      Polynomial.monic_prod_of_monic _ _ fun j _ => (Polynomial.monic_X_sub_C _).pow _
+    have hmon_pole : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (να α - (mult α + 2))).Monic :=
+      Polynomial.monic_prod_of_monic _ _ fun α _ => (Polynomial.monic_X_sub_C _).pow _
+    have hdeg_prod : ((∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ vx j) *
+        (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (να α - (mult α + 2)))).natDegree =
+        ∑ j ∈ I0, vx j + ∑ α ∈ R0, (να α - (mult α + 2)) := by
+      rw [Polynomial.natDegree_mul hmon_ord.ne_zero hmon_pole.ne_zero,
+        Polynomial.natDegree_prod_of_monic _ _ (fun j _ => (Polynomial.monic_X_sub_C _).pow _),
+        Polynomial.natDegree_prod_of_monic _ _ (fun α _ => (Polynomial.monic_X_sub_C _).pow _)]
+      simp [Polynomial.natDegree_pow, Polynomial.natDegree_X_sub_C]
+    rw [hdeg_prod] at hle_deg; omega
+  -- Define `lamZ := H - ∑ α ∈ R0, (να α - (mult α + 2))`!
+  set poleSave : ℕ := ∑ α ∈ R0, (να α - (mult α + 2))
+  -- Case 1: `H < poleSave`, OR no subset `I_* : Finset I` of size `T7000` has `∑ j ∈ I_*, vx j ≤ H - poleSave` -> return `G = θ_z`!
+  by_cases hCase1 : ¬ ∃ I_star : Finset I, I_star.card = T7000 ∧ ∑ j ∈ I_star, vx j + poleSave ≤ H
+  · refine ⟨θ_z, θ_z, hθz_1p, hθz_1p, hθz_ndvd, hθz_ndvd, hθz_big, hθz_small, ?_⟩
+    intro z S hits hres hS hcard hhits _
+    obtain ⟨I0, hI0_sub, hI0_card⟩ := Finset.exists_subset_card_eq hcard
+    have hgt : H < ∑ j ∈ I0, vx j + poleSave := by
+      by_contra hle; exact hCase1 ⟨I0, hI0_card, by omega⟩
+    exact Or.inr (hθz_kill z S I0 hres hS (fun j hj => hhits j (hI0_sub hj)) hgt)
+  · -- Case 2: There EXISTS `I_star` with `I_star.card = T7000` and `∑ j ∈ I_star, vx j + poleSave ≤ H`!
+    push_neg at hCase1
+    obtain ⟨I_star, hIstar_card, hIstar_sum⟩ := hCase1
+    set lamN : ℕ := H - poleSave
+    have hpoleSave_le_H : poleSave ≤ H := by omega
+    have hIstar_le_lam : ∑ j ∈ I_star, vx j ≤ lamN := by omega
+    -- Verify `(25.1)` bounds: `lamStart d r ≤ lamN ≤ hMax`, `H ≤ lamN + (d + r) * m`, and `∑ να - H ≤ -lamN + 3 * m - e_rep`!
+    have hpoleSave_le_drm : poleSave ≤ (d + r) * m := by
+      have h1 : poleSave ≤ ∑ α ∈ R0, (d + r) * mult α := by
+        refine Finset.sum_le_sum fun α hα => ?_
+        have hpos := hmult_pos α hα; have hle := hνα_le α
+        have : mult α * d + r ≤ (d + r) * mult α := by nlinarith
+        omega
+      rw [← Finset.mul_sum, hsum_mult] at h1; exact h1
+    have hlam_lo : lamStart d r ≤ lamN := by
+      unfold lamStart
+      have hcost := hpoleSave_le_drm
+      rw [Nat.add_mul, Nat.mul_comm d m] at hcost
+      have htail : r * m ≤ r * mHi := Nat.mul_le_mul_left r hmHi
+      omega
+    have hlam_hi : lamN ≤ hMax := by omega
+    have hH_le_lam : H ≤ lamN + (d + r) * m := by omega
+    -- Invoke `Anchor25QMinorCert.cert_covers_profile`!
+    obtain ⟨s, c, mcNum, topNum, rhoNum, hmc_nn, htop_nn, hrho_nn, hW_pos, hW_lt_p, hline, hsurp⟩ :=
+      cert_covers_profile hh_pos hh hr_ge_2h hr
+        (by split <;> omega) hd ha_pos ha hlam_lo hlam_hi
+    set W : ℕ := s * T7000 - c * lamN
+    set W_tot : ℕ := W + m * L_BIG
+    set D2 := D_BIG - d
+    set w2 := W_BIG - r
+    set u2 := U_BIG - h
+    set A2 := A_BIG - a
+    have hd_le : d ≤ D_BIG := by unfold D_BIG; omega
+    have hr_le : r ≤ W_BIG := by unfold W_BIG; omega
+    have hh_le : h ≤ U_BIG := by unfold U_BIG; omega
+    have ha_le : a ≤ A_BIG := by unfold A_BIG aMax at *; omega
+    -- Global ambient `Amb := TriWeightedAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot`!
+    let Amb := TriWeightedAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot
+    have hAmb_rect : Amb ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 :=
+      triWeightedAmbient_le_rect ..
+    obtain ⟨hAmb_fin, hAmb_dim⟩ := triWeightedAmbient_finite_and_finrank D_BIG W_BIG W_BIG U_BIG A_BIG 0 k W_tot
+    haveI : Module.Finite L Amb := hAmb_fin
+    -- Subspace `Mulθ` of `M ∈ Amb` divisible by `θ` over `K_X`!
+    let toKX : Source2 →+* MvPolynomial (Fin 4) (FractionRing (Polynomial L)) :=
+      (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L)))).comp toPoly4
+    let Mulθ : Submodule L Source2 :=
+      { carrier := {M | toKX θ ∣ toKX M}
+        zero_mem' := by show toKX θ ∣ toKX 0; rw [map_zero]; exact dvd_zero _
+        add_mem' := fun h1 h2 => by show toKX θ ∣ toKX (_ + _); rw [map_add]; exact dvd_add h1 h2
+        smul_mem' := fun c {M} hM => by
+          show toKX θ ∣ toKX (c • M)
+          have hsc : toKX (c • M) = MvPolynomial.C (algebraMap (Polynomial L) (FractionRing (Polynomial L)) (Polynomial.C c)) * toKX M := by
+            have : c • M = MvPolynomial.C (Polynomial.C (MvPolynomial.C c)) * M := by
+              apply MvPolynomial.ext; intro e; apply Polynomial.ext; intro b; apply MvPolynomial.ext; intro s'
+              rw [MvPolynomial.coeff_smul, Polynomial.coeff_smul, MvPolynomial.coeff_smul, MvPolynomial.coeff_C_mul,
+                Polynomial.coeff_C_mul, MvPolynomial.coeff_C_mul, smul_eq_mul]
+            rw [this, map_mul]; congr 1
+            simp [toKX, toPoly4, seedToPoly4]
+          rw [hsc]; exact dvd_mul_of_dvd_right hM _ }
+    -- Bound `finrank L (Amb ⊓ Mulθ)` via `gauss_lemma_onePole` + `cofactor_mem_triWeightedAmbient` + `triWeightedAmbient_finrank_le`!
+    have hMulθ_dim : (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) ≤
+        ((A_BIG + 1 - a : ℕ) : ℤ) *
+          (((W_tot - H : ℕ) : ℤ) * (triCount D2 w2 w2 u2 : ℤ) - (k : ℤ) * (triDegreeSum D2 w2 w2 u2 : ℤ) +
+            (triIndexSum D2 w2 w2 u2 : ℤ) + cofactorLossDirect D2 w2 u2 d r W lamN) := by
+      by_cases hH_lt : H < W_tot
+      · let Cof := TriWeightedAmbient D2 w2 w2 u2 A2 0 k (W_tot - H)
+        have hCof_fin : Module.Finite L Cof := (triWeightedAmbient_finite_and_finrank D2 w2 w2 u2 A2 0 k (W_tot - H)).1
+        haveI : Module.Finite L Cof := hCof_fin
+        have hmap_sub : (Amb ⊓ Mulθ : Submodule L Source2) ≤
+            LinearMap.range ((LinearMap.mulLeft L θ).comp Cof.subtype) := by
+          intro M ⟨hM_amb, hM_dvd⟩
+          by_cases hM0 : M = 0
+          · exact ⟨0, by simp [hM0]⟩
+          · obtain ⟨Q, hQ1, hQ_eq⟩ := gauss_lemma_onePole hθ1 (isOnePole_of_rect (hAmb_rect hM_amb)) hprim hM_dvd
+            have hQne : Q ≠ 0 := fun h0 => hM0 (by rw [hQ_eq, h0, mul_zero])
+            have hmem := cofactor_mem_triWeightedAmbient hk2 hθ1 hθne hQ1 hQne (hQ_eq ▸ hM_amb)
+            exact ⟨⟨Q, hmem.2.2.2.2.2⟩, hQ_eq.symm⟩
+        haveI : Module.Finite L (Amb ⊓ Mulθ : Submodule L Source2) :=
+          finite_submodule_triWeighted _ inf_le_left
+        have hle1 : Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) ≤ Module.finrank L Cof := by
+          refine le_trans (Submodule.finrank_mono hmap_sub) (LinearMap.finrank_range_le _)
+        have hle2 := triWeightedAmbient_finrank_le D2 w2 u2 A2 k (W_tot - H)
+        have hloss_le :
+            (∑ e ∈ triSupportFinset D2 w2 w2 u2,
+              max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W_tot - H : ℕ) : ℤ))) ≤
+            cofactorLossDirect D2 w2 u2 d r W lamN :=
+          cofactor_loss_sum_le hd_le hr_le hmLo hH_le_lam ((W_tot - H : ℕ) : ℤ) (by dsimp only [W_tot]; omega)
+        have hA2_eq : A2 + 1 = A_BIG + 1 - a := by omega
+        have hnn_A2 : (0 : ℤ) ≤ ((A_BIG + 1 - a : ℕ) : ℤ) := by positivity
+        calc (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ)
+            ≤ (Module.finrank L Cof : ℤ) := by exact_mod_cast hle1
+          _ ≤ ((A2 + 1 : ℕ) : ℤ) * _ := hle2
+          _ = ((A_BIG + 1 - a : ℕ) : ℤ) * _ := by rw [hA2_eq]
+          _ ≤ ((A_BIG + 1 - a : ℕ) : ℤ) * _ := mul_le_mul_of_nonneg_left (by linarith) hnn_A2
+      · -- If `W_tot ≤ H`, `Amb ⊓ Mulθ = ⊥`, so `finrank = 0`!
+        have hbot : (Amb ⊓ Mulθ : Submodule L Source2) = ⊥ := by
+          rw [eq_bot_iff]; intro M ⟨hM_amb, hM_dvd⟩
+          change M = 0; by_contra hM0
+          obtain ⟨Q, hQ1, hQ_eq⟩ := gauss_lemma_onePole hθ1 (isOnePole_of_rect (hAmb_rect hM_amb)) hprim hM_dvd
+          have hQne : Q ≠ 0 := fun h0 => hM0 (by rw [hQ_eq, h0, mul_zero])
+          have hmem := cofactor_mem_triWeightedAmbient hk2 hθ1 hθne hQ1 hQne (hQ_eq ▸ hM_amb)
+          exact hH_lt hmem.2.2.2.2.1
+        rw [hbot, finrank_bot, Nat.cast_zero]
+        have hle2 := triWeightedAmbient_finrank_le D2 w2 u2 A2 k (W_tot - H)
+        have h0_le : (0 : ℤ) ≤ (Module.finrank L (TriWeightedAmbient D2 w2 w2 u2 A2 0 k (W_tot - H)) : ℤ) := by positivity
+        have hloss_le :
+            (∑ e ∈ triSupportFinset D2 w2 w2 u2,
+              max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W_tot - H : ℕ) : ℤ))) ≤
+            cofactorLossDirect D2 w2 u2 d r W lamN :=
+          cofactor_loss_sum_le hd_le hr_le hmLo hH_le_lam ((W_tot - H : ℕ) : ℤ) (by dsimp only [W_tot]; omega)
+        have hA2_eq : A2 + 1 = A_BIG + 1 - a := by omega
+        have hnn_A2 : (0 : ℤ) ≤ ((A_BIG + 1 - a : ℕ) : ℤ) := by positivity
+        have h1 := le_trans h0_le hle2; rw [hA2_eq] at h1
+        exact le_trans h1 (mul_le_mul_of_nonneg_left (by linarith) hnn_A2)
+    -- Step A: Collect all ordinary-node local quotient subspaces `K_ord j` (`j : I`)!
+    have hex_ord : ∀ j : I, ∃ K_j : Submodule L Source2,
+        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+          (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_j : Submodule L Source2) : ℤ) ≤
+            ((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ∧
+        (∀ M ∈ K_j, M ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+          ∀ {z : K} {S : Polynomial K}, (liftPoly S).eval (nodeL j) = wordL j → evalAt2 θ z S = 0 →
+            (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j) ∣ evalAt2 M z S) :=
+      fun j => ord_quotient_codim_le hd_le hr_le hh_le ha_le (nodeL j) (wordL j) hθ1 hθne hθ_rect
+    choose K_ord hK_ord_codim hK_ord_van using hex_ord
+    -- Step B: Collect all marked-root local quotient subspaces `K_pole α` (`α ∈ R0`)!
+    set yR : ℤ := (triCount D_BIG W_BIG W_BIG U_BIG : ℤ)
+    set yN : ℤ := (triDegreeSum D_BIG W_BIG W_BIG U_BIG : ℤ)
+    set yJ : ℤ := (triDegSqSum D_BIG W_BIG W_BIG U_BIG : ℤ)
+    set pR : ℤ := (triCount D2 w2 w2 u2 : ℤ)
+    set pN : ℤ := (triDegreeSum D2 w2 w2 u2 : ℤ)
+    set fee : ℤ := max 0 (max
+      ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN))
+      (yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR))
+    have hex_pole : ∀ α : L, α ∈ R0 → ∃ K_α : Submodule L Source2,
+        (∀ (U : Submodule L Source2) [Module.Finite L U], U ≤ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+          (Module.finrank L U : ℤ) - (Module.finrank L (U ⊓ K_α : Submodule L Source2) : ℤ) ≤
+            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+            (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)) ∧
+        (∀ M ∈ K_α, M ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 →
+          ∀ {z : K} {S : Polynomial K}, MarkResidues Dpole z S → evalAt2 θ z S = 0 →
+            (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG) ∣ evalAt2 M z S) := by
+      intro α hα
+      have hpos := hmult_pos α hα
+      have hle_m : mult α ≤ m := by
+        rw [← hsum_mult]; exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) hα
+      by_cases he1 : mult α = 1
+      · have hrt : Polynomial.X - Polynomial.C α ∣ Dpole.block 0 := by
+          simpa [he1] using hdvd_root α hα
+        have hν1 : localVal α 1 (singleLift 0 Crt) θ ≤ d + r := by
+          have := hνα_le α; simpa [να, he1] using this
+        obtain ⟨K_α, hcod, hvan⟩ := simple_pole_quotient_codim_le hd_le hr_le hh_le ha_le (by decide : D_BIG + W_BIG ≤ L_BIG)
+          Crt α hrt hθ1 hθne hθ_rect hν1
+        refine ⟨K_α, fun U hU_fin hU_le => ?_, fun M hM hMr z S hres hθ0 => by
+          simpa [he1] using hvan M hM hMr hres hθ0⟩
+        have hc := hcod U hU_le
+        have hfee1 : (D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN) ≤ fee :=
+          le_trans (le_max_left _ _) (le_max_right _ _)
+        have hν_eq1 : να α = localVal α 1 (singleLift 0 Crt) θ := by simp [να, he1]
+        have hν_mono : ((L_BIG - (d + r) : ℕ) : ℤ) * pR ≤ ((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR :=
+          mul_le_mul_of_nonneg_right (by omega) (by positivity)
+        have hD2_nn : (0 : ℤ) ≤ (D2 : ℤ) := by positivity
+        have hD2_mul := mul_le_mul_of_nonneg_left hν_mono hD2_nn
+        rw [if_neg (by omega), add_zero, he1, one_mul, Nat.cast_one, one_mul, hν_eq1]
+        have hsplit : ((A_BIG + 1 + D_BIG : ℕ) : ℤ) * ((L_BIG : ℤ) * yR - yN) -
+            ((A_BIG + 1 - a + D_BIG - d : ℕ) : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) =
+            (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN) +
+            ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - localVal α 1 (singleLift 0 Crt) θ : ℕ) : ℤ) * pR - pN)) := by
+          have : ((A_BIG + 1 - a + D_BIG - d : ℕ) : ℤ) = ((A_BIG + 1 - a : ℕ) : ℤ) + (D2 : ℤ) := by omega
+          rw [this]; push_cast; ring
+        rw [hsplit] at hc
+        linarith
+      · have he2 : 2 ≤ mult α := by omega
+        have he_lt : mult α < K1.p := by change mult α < p7000; unfold mHi p7000 at *; omega
+        obtain ⟨K_α, hcod, hvan⟩ := repeated_pole_quotient_codim_le he2 he_lt hd_le hr_le hh_le ha_le
+          (by decide : D_BIG ≤ A_BIG) (by decide : D_BIG + W_BIG ≤ L_BIG) Crt α (hdvd_root α hα) hθ1 hθne hθ_rect (hνα_le α)
+        refine ⟨K_α, fun U hU_fin hU_le => ?_, hvan⟩
+        have hc := hcod U hU_le
+        have hfee2 : yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR ≤ fee :=
+          le_trans (le_max_right _ _) (le_max_right _ _)
+        have ha_mono : ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR ≤ ((A_BIG + 1 - a : ℕ) : ℤ) * pR :=
+          mul_le_mul_of_nonneg_right (by omega) (by positivity)
+        have hJ_le : yJ ≤ fee + ((A_BIG + 1 - a : ℕ) : ℤ) * pR := by linarith
+        have hmult_nn : (0 : ℤ) ≤ (mult α : ℤ) := by positivity
+        have hJ_mul := mul_le_mul_of_nonneg_left hJ_le hmult_nn
+        rw [if_pos he2]
+        have : (mult α : ℤ) * (((A_BIG + 1 : ℕ) : ℤ) * ((L_BIG : ℤ) * yR - yN) + yJ) ≤
+            (mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) +
+            (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR := by push_cast; linarith
+        linarith
+    -- Step C: Intersect `Amb` with all `K_ord j` (`j : I`) and all `K_pole α` (`α ∈ R0`) via `finrank_sub_iInf_le`!
+    let K_all_ord : Submodule L Source2 := ⨅ j : I, K_ord j
+    let K_all_pole : Submodule L Source2 := ⨅ α : R0, (hex_pole α.1 α.2).choose
+    let Sol : Submodule L Source2 := Amb ⊓ K_all_ord ⊓ K_all_pole
+    have hAmb_sub_fin : ∀ U : Submodule L Source2, U ≤ Amb → Module.Finite L U :=
+      fun U hU => finite_submodule_triWeighted U hU
+    have hSol_ord_cod :
+        (Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) ≤
+        ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) := by
+      have heq : K_all_ord = ⨅ j ∈ Finset.univ, K_ord j := by simp [K_all_ord]
+      rw [heq]
+      exact finrank_sub_iInf_le Amb hAmb_rect hAmb_sub_fin Finset.univ K_ord
+        (fun j => (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)))
+        (fun j _ U _ hU_le => hK_ord_codim j U hU_le) Amb le_rfl
+    have hSol_pole_cod :
+        (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) - (Module.finrank L Sol : ℤ) ≤
+        ∑ α ∈ R0,
+          ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+            (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)) := by
+      have hK_eq : K_all_pole = ⨅ α ∈ R0, if hα : α ∈ R0 then (hex_pole α hα).choose else ⊤ := by
+        ext x; simp only [K_all_pole, Submodule.mem_iInf]
+        constructor
+        · intro hx α hα; rw [dif_pos hα]; exact hx ⟨α, hα⟩
+        · rintro hx ⟨α, hα⟩; have := hx α hα; rwa [dif_pos hα] at this
+      have hfr : Module.finrank L Sol =
+          Module.finrank L ((Amb ⊓ K_all_ord) ⊓ (⨅ α ∈ R0, if hα : α ∈ R0 then (hex_pole α hα).choose else ⊤) : Submodule L Source2) :=
+        congrArg (fun S : Submodule L Source2 => Module.finrank L S) (by dsimp only [Sol]; rw [hK_eq])
+      rw [hfr]
+      exact finrank_sub_iInf_le Amb hAmb_rect hAmb_sub_fin R0
+        (fun α => if hα : α ∈ R0 then (hex_pole α hα).choose else ⊤)
+        (fun α => ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+          (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0)))
+        (fun α hα U _ hU_le => by rw [dif_pos hα]; exact (hex_pole α hα).choose_spec.1 U hU_le)
+        (Amb ⊓ K_all_ord) inf_le_left
+    -- Step D: Combine all four integer bounds and compare against `hsurp` from `cert_covers_profile`!
+    -- Bound ordinary sum via supporting line `(mcNum, topNum, rhoNum)` on `I_star` (`card = T7000`, `∑_{I_star} vx ≤ lamN`)!
+    have hA_eq_sub : (((A_BIG + 1 : ℕ) : ℤ) - a) = ((A_BIG + 1 - a : ℕ) : ℤ) := by omega
+    have hord_sum_le :
+        3649 * ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
+        ((n7000 - T7000 : ℕ) : ℤ) * mcNum + (T7000 : ℤ) * topNum + (lamN : ℤ) * rhoNum := by
+      rw [Finset.mul_sum, ← Finset.sum_add_sum_compl I_star]
+      have h1 : ∑ j ∈ I_star, 3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
+          (T7000 : ℤ) * topNum + (lamN : ℤ) * rhoNum := by
+        have hpt : ∀ j ∈ I_star,
+            3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
+            topNum + rhoNum * (vx j : ℤ) := fun j _ => by
+          have := (hline (vx j) (hvx_le j)).2; rw [hA_eq_sub] at this; push_cast at this ⊢; linarith
+        refine le_trans (Finset.sum_le_sum hpt) ?_
+        rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hIstar_card, ← Finset.mul_sum]
+        have hsum_cast : (∑ j ∈ I_star, (vx j : ℤ)) ≤ (lamN : ℤ) := by exact_mod_cast hIstar_le_lam
+        have := mul_le_mul_of_nonneg_left hsum_cast hrho_nn
+        linarith
+      have h2 : ∑ j ∈ I_starᶜ, 3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+            ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
+          ((n7000 - T7000 : ℕ) : ℤ) * mcNum := by
+        have hpt : ∀ j ∈ I_starᶜ,
+            3649 * (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤ mcNum :=
+          fun j _ => by have := (hline (vx j) (hvx_le j)).1; rw [hA_eq_sub] at this; push_cast at this ⊢; linarith
+        refine le_trans (Finset.sum_le_sum hpt) ?_
+        rw [Finset.sum_const, nsmul_eq_mul]
+        have hcard_c : I_starᶜ.card = n7000 - T7000 := by
+          rw [Finset.card_compl, hIstar_card, ProximityPrize.Benchmark.IRSProfile.card_index]; rfl
+        rw [hcard_c]
+      linarith
+    -- Repeated-root saving `(25.1)`: `∑ να - H + ∑_{e ≥ 2} e ≤ -lamN + 3 * m`!
+    set eRep : ℕ := ∑ α ∈ R0, if 2 ≤ mult α then mult α else 0
+    have hrep_saving : (∑ α ∈ R0, (να α : ℤ)) - (H : ℤ) + (eRep : ℤ) ≤ -(lamN : ℤ) + 3 * (m : ℤ) := by
+      have hpt : ∀ α ∈ R0,
+          (να α : ℤ) - ((να α - (mult α + 2) : ℕ) : ℤ) + (if 2 ≤ mult α then (mult α : ℤ) else 0) ≤
+          3 * (mult α : ℤ) := fun α hα => by
+        have hpos := hmult_pos α hα
+        split_ifs with h2 <;> omega
+      have hsum_pt := Finset.sum_le_sum hpt
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum_pt
+      have hcast_eRep : (∑ α ∈ R0, if 2 ≤ mult α then (mult α : ℤ) else 0) = (eRep : ℤ) := by
+        dsimp only [eRep]; push_cast; refine Finset.sum_congr rfl fun α _ => by split_ifs <;> simp
+      have hcast_save : (∑ α ∈ R0, ((να α - (mult α + 2) : ℕ) : ℤ)) = (poleSave : ℤ) := by
+        dsimp only [poleSave]; push_cast; rfl
+      have hcast_m : (∑ α ∈ R0, (mult α : ℤ)) = (m : ℤ) := by exact_mod_cast hsum_mult
+      rw [hcast_eRep, hcast_save, hcast_m] at hsum_pt
+      omega
+    -- Deduce `finrank L (Amb ⊓ Mulθ) < finrank L Sol`!
+    have hSol_gt : Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) < Module.finrank L Sol := by
+      -- Multiply by `3649 > 0` and apply `hsurp`!
+      have hpole_bound :
+          (∑ α ∈ R0,
+            ((mult α : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (((mult α * L_BIG - να α : ℕ) : ℤ) * pR - (mult α : ℤ) * pN) +
+              (if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0))) =
+          (m : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * L_BIG - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
+          (eRep : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR := by
+        have hsub_eq : ∀ α ∈ R0, ((mult α * L_BIG - να α : ℕ) : ℤ) = (mult α : ℤ) * L_BIG - να α := fun α hα => by
+          have hpos := hmult_pos α hα; have hle := hνα_le α
+          have h1 : mult α * d ≤ mult α * 24 := Nat.mul_le_mul_left _ hd
+          have h2 : r ≤ mult α * 7 := le_trans hr (Nat.le_mul_of_pos_left 7 hpos)
+          have : mult α * d + r ≤ mult α * L_BIG := by unfold L_BIG; omega
+          omega
+        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul,
+          show (∑ α ∈ R0, (mult α : ℤ)) = (m : ℤ) from by exact_mod_cast hsum_mult]
+        congr 1
+        · congr 1
+          rw [← Finset.mul_sum]
+          congr 1
+          rw [Finset.sum_congr rfl (fun α hα => by rw [hsub_eq α hα]), Finset.sum_sub_distrib,
+            ← Finset.sum_mul, ← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.sum_mul,
+            show (∑ α ∈ R0, (mult α : ℤ)) = (m : ℤ) from by exact_mod_cast hsum_mult]
+        · have : (∑ α ∈ R0, if 2 ≤ mult α then (mult α : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR else 0) =
+              (∑ α ∈ R0, (if 2 ≤ mult α then (mult α : ℤ) else 0) * (((A_BIG + 1 - a : ℕ) : ℤ) * pR)) :=
+            Finset.sum_congr rfl fun α _ => by split_ifs <;> ring
+          rw [this, ← Finset.sum_mul,
+            show (∑ α ∈ R0, if 2 ≤ mult α then (mult α : ℤ) else 0) = (eRep : ℤ) by
+              dsimp only [eRep]; push_cast; refine Finset.sum_congr rfl fun α _ => by split_ifs <;> simp]
+          ring
+      have hAmb_eq : ((A_BIG + 1 : ℤ) * ((0 : ℕ) + 1)) * ((W_tot : ℤ) * yR - (k : ℤ) * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) =
+          (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) +
+          (m : ℤ) * (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) := by
+        dsimp only [W_tot, k]; push_cast; ring
+      have hfee_mono : (m : ℤ) * fee ≤ (mHi : ℤ) * fee :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast hmHi) (le_max_left _ _)
+      have hW_H_le : ((W_tot - H : ℕ) : ℤ) ≤ (W : ℤ) + (m : ℤ) * L_BIG - H ∨ W_tot < H := by omega
+      -- Adding each monomial’s deficit makes the signed cofactor bound nonnegative even when W_tot ≤ H.
+      have hMulθ_signed : (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) ≤
+          ((A_BIG + 1 - a : ℕ) : ℤ) *
+            (((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+              cofactorLossDirect D2 w2 u2 d r W lamN) := by
+        by_cases hH_lt : H < W_tot
+        · have hcast : ((W_tot - H : ℕ) : ℤ) = (W : ℤ) + (m : ℤ) * L_BIG - H := by dsimp only [W_tot]; omega
+          rwa [hcast] at hMulθ_dim
+        · have hbot : (Amb ⊓ Mulθ : Submodule L Source2) = ⊥ := by
+            rw [eq_bot_iff]; intro M ⟨hM_amb, hM_dvd⟩
+            rw [Submodule.mem_bot]; by_contra hM0
+            obtain ⟨Q, hQ1, hQ_eq⟩ := gauss_lemma_onePole hθ1 (isOnePole_of_rect (hAmb_rect hM_amb)) hprim hM_dvd
+            have hQne : Q ≠ 0 := fun h0 => hM0 (by rw [hQ_eq, h0, mul_zero])
+            exact hH_lt (cofactor_mem_triWeightedAmbient hk2 hθ1 hθne hQ1 hQne (hQ_eq ▸ hM_amb)).2.2.2.2.1
+          rw [hbot, finrank_bot, Nat.cast_zero]
+          refine mul_nonneg (by positivity) ?_
+          -- Sum over `e ∈ triSupportFinset D2 w2 w2 u2` is `≥ 0` termwise!
+          have hsum_nn : (0 : ℤ) ≤ ∑ e ∈ triSupportFinset D2 w2 w2 u2,
+              (((W : ℤ) + (m : ℤ) * L_BIG - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2) +
+                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H))) :=
+            Finset.sum_nonneg fun e _ => by
+              rcases le_total 0 ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H)) with h1 | h1
+              · rw [max_eq_right h1]; ring_nf; exact le_rfl
+              · rw [max_eq_left h1]; linarith
+          have hloss_signed :
+              (∑ e ∈ triSupportFinset D2 w2 w2 u2,
+                max (0 : ℤ) ((k : ℤ) * (e 0 + e 1 + e 2) - (e 1 + 2 * e 2) - ((W : ℤ) + (m : ℤ) * L_BIG - H))) ≤
+              cofactorLossDirect D2 w2 u2 d r W lamN :=
+            cofactor_loss_sum_le hd_le hr_le hmLo hH_le_lam ((W : ℤ) + (m : ℤ) * L_BIG - H) le_rfl
+          have hsum_id : ∑ e ∈ triSupportFinset D2 w2 w2 u2,
+              (((W : ℤ) + (m : ℤ) * L_BIG - H) - (k : ℤ) * (e 0 + e 1 + e 2) + (e 1 + 2 * e 2)) =
+              ((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - (k : ℤ) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) := by
+            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
+            have h1 : ((triSupportFinset D2 w2 w2 u2).card : ℤ) = pR := by
+              dsimp only [pR]; exact_mod_cast card_triSupportFinset D2 w2 w2 u2
+            have h2 : (∑ e ∈ triSupportFinset D2 w2 w2 u2, ((e 0 : ℤ) + e 1 + e 2)) = pN := by
+              dsimp only [pN]; have := congrArg (Nat.cast (R := ℤ)) (sum_deg_triSupportFinset D2 w2 w2 u2); push_cast at this; exact this
+            have h3 : (∑ e ∈ triSupportFinset D2 w2 w2 u2, ((e 1 : ℤ) + 2 * e 2)) = (triIndexSum D2 w2 w2 u2 : ℤ) := by
+              have := congrArg (Nat.cast (R := ℤ)) (sum_idx_triSupportFinset D2 w2 w2 u2); push_cast at this; exact this
+            rw [h1, h2, h3]; ring
+          rw [Finset.sum_add_distrib, hsum_id] at hsum_nn
+          linarith
+      -- Now combine `hAmb_dim`, `hMulθ_signed`, `hSol_ord_cod`, `hSol_pole_cod`, `hpole_bound`, `hrep_saving`, `hord_sum_le`, `hsurp`!
+      rw [hpole_bound] at hSol_pole_cod
+      rw [hAmb_eq] at hAmb_dim
+      have hcomb_pR :
+          ((A_BIG + 1 - a : ℕ) : ℤ) * ((∑ α ∈ R0, (να α : ℤ)) - (H : ℤ) + (eRep : ℤ)) * pR ≤
+          ((A_BIG + 1 - a : ℕ) : ℤ) * (-(lamN : ℤ) + 3 * (mHi : ℤ)) * pR := by
+        have hstep : (∑ α ∈ R0, (να α : ℤ)) - (H : ℤ) + (eRep : ℤ) ≤ -(lamN : ℤ) + 3 * (mHi : ℤ) := by
+          have : (m : ℤ) ≤ mHi := by exact_mod_cast hmHi
+          linarith
+        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hstep (by positivity)) (by positivity)
+      have hdiff_2999 : (0 : ℤ) < 3649 * ((Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ)) := by
+        have h1 : (Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) -
+            ((Module.finrank L Amb : ℤ) - (Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ)) -
+            ((Module.finrank L (Amb ⊓ K_all_ord : Submodule L Source2) : ℤ) - (Module.finrank L Sol : ℤ)) =
+            (Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) := by ring
+        have h2 : (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
+            (((A_BIG + 1 : ℕ) : ℤ) - a) *
+              (pR * ((W : ℤ) - lamN + 3 * mHi) - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+                cofactorLossDirect D2 w2 u2 d r W lamN) -
+            mHi * fee -
+            ∑ j : I, (((A_BIG + 1 : ℕ) : ℤ) * (triRank (s - c * vx j) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (triRank (s - c * vx j - vx j) D2 w2 w2 u2 : ℤ)) ≤
+            (Module.finrank L Sol : ℤ) - (Module.finrank L (Amb ⊓ Mulθ : Submodule L Source2) : ℤ) := by
+          have hA_cast : (((A_BIG + 1 : ℕ) : ℤ) - a) = ((A_BIG + 1 - a : ℕ) : ℤ) := by omega
+          rw [hA_cast]
+          have halg :
+              ((A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) +
+                (m : ℤ) * (A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN)) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) *
+                (((W : ℤ) + (m : ℤ) * L_BIG - H) * pR - ((b7000 : ℤ) + m) * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+                  cofactorLossDirect D2 w2 u2 d r W lamN) -
+              ((m : ℤ) * ((A_BIG + 1 : ℤ) * ((L_BIG : ℤ) * yR - yN) + fee) -
+                ((A_BIG + 1 - a : ℕ) : ℤ) * (((m : ℤ) * L_BIG - ∑ α ∈ R0, (να α : ℤ)) * pR - (m : ℤ) * pN) +
+                (eRep : ℤ) * ((A_BIG + 1 - a : ℕ) : ℤ) * pR) =
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) *
+                ((W : ℤ) * pR - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) + cofactorLossDirect D2 w2 u2 d r W lamN) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * ((∑ α ∈ R0, (να α : ℤ)) - (H : ℤ) + (eRep : ℤ)) * pR -
+              (m : ℤ) * fee := by ring
+          have hk_cast : (k : ℤ) = (b7000 : ℤ) + m := by dsimp only [k]; push_cast; rfl
+          rw [hk_cast] at hMulθ_signed
+          have hgoal_rhs :
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) *
+                (pR * ((W : ℤ) - lamN + 3 * mHi) - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) +
+                  cofactorLossDirect D2 w2 u2 d r W lamN) - mHi * fee =
+              (A_BIG + 1 : ℤ) * ((W : ℤ) * yR - b7000 * yN + (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) *
+                ((W : ℤ) * pR - b7000 * pN + (triIndexSum D2 w2 w2 u2 : ℤ) + cofactorLossDirect D2 w2 u2 d r W lamN) -
+              ((A_BIG + 1 - a : ℕ) : ℤ) * (-(lamN : ℤ) + 3 * mHi) * pR - mHi * fee := by ring
+          rw [hgoal_rhs]
+          linarith
+        have h3 := mul_le_mul_of_nonneg_left h2 (by decide : (0 : ℤ) ≤ 3649)
+        linarith
+      omega
+    -- Extract `M ∈ Sol` with `M ∉ Mulθ`!
+    have hnot_le : ¬ Sol ≤ Amb ⊓ Mulθ := by
+      intro hle
+      haveI : Module.Finite L (Amb ⊓ Mulθ : Submodule L Source2) :=
+        finite_submodule_triWeighted _ inf_le_left
+      have := Submodule.finrank_mono hle
+      omega
+    obtain ⟨M, hM_sol, hM_not⟩ := SetLike.not_le_iff_exists.mp hnot_le
+    have hM_amb : M ∈ Amb := hM_sol.1.1
+    have hM_ord : M ∈ K_all_ord := hM_sol.1.2
+    have hM_pole : M ∈ K_all_pole := hM_sol.2
+    have hM_ndvd : ¬ toKX θ ∣ toKX M := fun hdvd => hM_not ⟨hM_amb, hdvd⟩
+    have hM_ne : M ≠ 0 := fun h0 => hM_ndvd (by rw [h0, map_zero]; exact dvd_zero _)
+    have hM_1p : IsOnePole M := isOnePole_of_rect (hAmb_rect hM_amb)
+    -- Keep the quotient witness and the exceptional derivative separate.
+    refine ⟨M, θ_z, hM_1p, hθz_1p, hM_ndvd, hθz_ndvd, hAmb_rect hM_amb, hθz_small, ?_⟩
+    · intro z S hits hres hS hcard hhits hθ0
+      obtain ⟨I0, hI0_sub, hI0_card⟩ := Finset.exists_subset_card_eq hcard
+      by_cases hgt : lamN < ∑ j ∈ I0, vx j
+      · -- Case 2a: `θ_z` kills `(z, S)`!
+        have hkill := hθz_kill z S I0 hres hS (fun j hj => hhits j (hI0_sub hj)) (by omega)
+        exact Or.inr hkill
+      · -- Case 2b: `M` kills `(z, S)` because `∑_{I0} (s - c * vx j) + m * L_BIG ≥ W_tot > natDegree (evalAt2 M z S)`!
+        have hM_deg := Koala7000.Plucker.evalAt2_natDegree_lt_of_triWeighted hk2 (by dsimp only [W_tot]; omega) hM_amb z S hS
+        have hord_dvd : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)) ∣ evalAt2 M z S := by
+          have h1 : ∀ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j) ∣ evalAt2 M z S := fun j hj =>
+            hK_ord_van j M ((Submodule.mem_iInf (p := K_ord)).mp hM_ord j) (hAmb_rect hM_amb) (hhits j (hI0_sub hj)) hθ0
+          have hinj : Function.Injective nodeL := (algebraMap K L).injective.comp node.injective
+          let S_nd : Finset L := I0.image nodeL
+          have hprod_eq : ∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j) =
+              ∏ x ∈ S_nd, (Polynomial.X - Polynomial.C x) ^ (if hx : ∃ j, nodeL j = x then s - c * vx hx.choose else 0) := by
+            rw [Finset.prod_image (fun j1 _ j2 _ h => hinj h)]
+            refine Finset.prod_congr rfl fun j _ => ?_
+            have hex : ∃ j', nodeL j' = nodeL j := ⟨j, rfl⟩
+            rw [dif_pos hex, hinj hex.choose_spec]
+          rw [hprod_eq]
+          refine prod_X_sub_C_pow_dvd fun x hx => ?_
+          obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
+          have hex : ∃ j', nodeL j' = nodeL j := ⟨j, rfl⟩
+          rw [dif_pos hex, hinj hex.choose_spec]; exact h1 j hj
+        have hpole_dvd : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)) ∣ evalAt2 M z S :=
+          prod_X_sub_C_pow_dvd fun α hα =>
+            (hex_pole α hα).choose_spec.2 M
+              ((Submodule.mem_iInf (p := fun β : R0 => (hex_pole β.1 β.2).choose)).mp hM_pole ⟨α, hα⟩)
+              (hAmb_rect hM_amb) hres hθ0
+        have hcop_op : IsCoprime (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j))
+            (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)) := by
+          refine IsCoprime.prod_left fun j _ => IsCoprime.prod_right fun α hα => ?_
+          have hne : nodeL j ≠ α := by
+            intro heq; apply hnode j
+            rw [heq]; exact Polynomial.eval_eq_zero_of_dvd_of_eval_eq_zero (hdvd_root α hα) (by
+              rw [Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_self,
+                zero_pow (by have := hmult_pos α hα; omega)])
+          exact ((Polynomial.irreducible_X_sub_C _).coprime_iff_not_dvd.mpr (by
+            rw [Polynomial.dvd_iff_isRoot, Polynomial.IsRoot, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+            exact sub_ne_zero.mpr hne)).pow
+        have hboth := hcop_op.mul_dvd hord_dvd hpole_dvd
+        have hM_zero : evalAt2 M z S = 0 := by
+          by_contra hne0
+          have hle_deg := Polynomial.natDegree_le_of_dvd hboth hne0
+          have hmon_ord : (∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)).Monic :=
+            Polynomial.monic_prod_of_monic _ _ fun j _ => (Polynomial.monic_X_sub_C _).pow _
+          have hmon_pole : (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG)).Monic :=
+            Polynomial.monic_prod_of_monic _ _ fun α _ => (Polynomial.monic_X_sub_C _).pow _
+          have hdeg_prod : ((∏ j ∈ I0, (Polynomial.X - Polynomial.C (nodeL j)) ^ (s - c * vx j)) *
+              (∏ α ∈ R0, (Polynomial.X - Polynomial.C α) ^ (mult α * L_BIG))).natDegree =
+              ∑ j ∈ I0, (s - c * vx j) + ∑ α ∈ R0, mult α * L_BIG := by
+            rw [Polynomial.natDegree_mul hmon_ord.ne_zero hmon_pole.ne_zero,
+              Polynomial.natDegree_prod_of_monic _ _ (fun j _ => (Polynomial.monic_X_sub_C _).pow _),
+              Polynomial.natDegree_prod_of_monic _ _ (fun α _ => (Polynomial.monic_X_sub_C _).pow _)]
+            simp [Polynomial.natDegree_pow]
+          have hord_ge : W ≤ ∑ j ∈ I0, (s - c * vx j) := by
+            have h1 : (W : ℤ) ≤ ∑ j ∈ I0, ((s : ℤ) - (c : ℤ) * vx j) := by
+              rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, hI0_card, ← Finset.mul_sum]
+              have hle_lam : (∑ j ∈ I0, (vx j : ℤ)) ≤ (lamN : ℤ) := by
+                have hnat : ∑ j ∈ I0, vx j ≤ lamN := by omega
+                exact_mod_cast hnat
+              have := mul_le_mul_of_nonneg_left hle_lam (by positivity : (0 : ℤ) ≤ c)
+              have hW_eq : (W : ℤ) = (s : ℤ) * T7000 - c * lamN := by
+                dsimp only [W]; have : c * lamN ≤ s * T7000 := by omega
+                zify [this]
+              rw [hW_eq]; linarith
+            have h2 : ∑ j ∈ I0, ((s : ℤ) - (c : ℤ) * vx j) ≤ ∑ j ∈ I0, ((s - c * vx j : ℕ) : ℤ) :=
+              Finset.sum_le_sum fun j _ => by omega
+            have h3 : (∑ j ∈ I0, ((s - c * vx j : ℕ) : ℤ)) = ((∑ j ∈ I0, (s - c * vx j) : ℕ) : ℤ) := by push_cast; rfl
+            omega
+          have hpole_eq : ∑ α ∈ R0, mult α * L_BIG = m * L_BIG := by
+            rw [← Finset.sum_mul, hsum_mult]
+          rw [hdeg_prod, hpole_eq] at hle_deg
+          dsimp only [W_tot] at hM_deg
+          omega
+        exact Or.inl hM_zero
+
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (`anchor_25q_7000`):**
+Wraps `anchor_25q_of_poleData` directly for any anchored model/family `(M, F)` at `T = 179,322`
+with overhead `1609 ≤ M.overhead ≤ 3375` using `Far7000PoleChart.of_family`. -/
+theorem anchor_25q_7000 {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179322 M Γ)
+    (hlo : 1609 ≤ M.overhead) (hhi : M.overhead ≤ 3375)
+    {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
+    (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
+    (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 24)
+    (hr : (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 7)
+    (hh_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1)
+    (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 3)
+    (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
+    (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 3650)
+    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 3400000)
+    (hNX : ¬ ((exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 5 ∧ (exactCaps (b7000 + M.overhead.toNat) θ).2.1 ≤ 2)) :
+    ∃ G E : Source2,
+      IsOnePole G ∧ IsOnePole E ∧
+      ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
+         MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 G)) ∧
+      ¬ (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ) ∣
+         MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 E)) ∧
+      G ∈ TriRectAmbient D_BIG W_BIG W_BIG U_BIG A_BIG 0 ∧
+      E ∈ TriRectAmbient 24 7 7 3 3650 0 ∧
+      ∀ γ ∈ Γ, evalAt2 θ (M.label γ) (F.scalar γ) = 0 →
+        evalAt2 G (M.label γ) (F.scalar γ) = 0 ∨ evalAt2 E (M.label γ) (F.scalar γ) = 0 := by
+  classical
+  set m := M.overhead.toNat
+  have hmLo : mLo ≤ m := by unfold mLo; omega
+  have hmHi : m ≤ mHi := by unfold mHi; omega
+  obtain ⟨Dpole, ⟨Crt⟩, hnode, hres⟩ := Lower6960.Far7000PoleChart.of_family M F
+  let wordL : I → L := fun i => algebraMap K L (M.word i)
+  obtain ⟨G, E, hG1p, hE1p, hGndvd, hEndvd, hGamb, hEamb, hGvan⟩ :=
+    anchor_25q_of_poleData hmLo hmHi Dpole Crt wordL (hnode 0) hθ1 hprim hirr hd hr hh_pos hh ha_pos ha hH hNX
+  refine ⟨G, E, hG1p, hE1p, hGndvd, hEndvd, hGamb, hEamb, fun γ hγ hθ0 => ?_⟩
+  have hdeg : (liftPoly (F.scalar γ)).natDegree ≤ b7000 + m := by
+    have hm := (F.mark γ hγ).scalar_degree
+    rw [liftPoly, Polynomial.natDegree_map]
+    rcases hm with h0 | hle
+    · simp [h0]
+    · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
+      omega
+  have hhits : ∀ j ∈ (F.mark γ hγ).bad.support, (liftPoly (F.scalar γ)).eval (nodeL j) = wordL j := by
+    intro j hj; dsimp only [liftPoly, nodeL, wordL]
+    rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
+  exact hGvan (M.label γ) (F.scalar γ) (F.mark γ hγ).bad.support (hres γ hγ) hdeg
+    (F.mark γ hγ).bad.agreement hhits hθ0
+
+end
+end Koala7000.Anchor25Q.Minor

@@ -8,16 +8,16 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Middle-Band Donor Banks for KoalaBear 70.00 Bits (`MiddleBanks7000.lean`)
+# Middle-Band Donor Banks for KoalaBear 70.12 Bits (`MiddleBanks7000.lean`)
 
-Covers every integer overhead `h ∈ [1641, 3290]` at `T = 179400` (`radius = 279/884`)
-across 6 windows (9 one-pole rows plus 2 two-pole symmetric rows per window = 66 rows total).
+Covers every integer overhead `h ∈ [1609, 3375]` at `T = 179322` (`radius = 430/1361`)
+across 10 windows (9 one-pole rows plus 2 two-pole symmetric rows per window = 110 rows total).
 
 1. Fast pure-`Nat` kernel evaluators (`triStatsFast`, `triRankFastB`, `pluckerUGFast`) proved
    exactly equal to `triCount`/`triDegreeSum`/`triIndexSum`, `triRank`, and `(pluckerU, pluckerG)`.
-2. Six per-window `decide +kernel` certificates (`win0_ok`..`win5_ok`) verifying strictly positive
+2. Ten per-window `decide +kernel` certificates (`win0_ok`..`win9_ok`) verifying strictly positive
    Plucker surplus at both window endpoints (hence throughout `[lo, hi]` by affine linearity in `h`),
-   together with `A < K1.p` and `0 < S * 179400 + l * h * (D + w) < K1.p`.
+   together with `A < K1.p` and `0 < S * 179322 + l * h * (D + w) < K1.p`.
 3. Top-level instantiation `middle_banks_7000` producing genuine nonzero postgraph 1-pole and
    2-pole donors vanishing on all retained shifts `γ ∈ Γ` and all active Hasse shifts `r ≤ g`.
 -/
@@ -1277,7 +1277,7 @@ theorem triRankFastB_eq (S D w t u : ℕ) :
   unfold triRankFastB triRankFast
   simpa using hQ (D + 1) 0
 
-/-! ### 2. Six-Window Certificate Table (`h ∈ [1641, 3290]`) -/
+/-! ### 2. Ten-Window Certificate Table (`h ∈ [1609, 3375]`) -/
 
 structure BankRow where
   S : ℕ
@@ -1295,7 +1295,7 @@ structure WindowCert where
   h0 : BankRow
   h1 : BankRow
 
-def T7000 : ℕ := 179400
+def T7000 : ℕ := 179322
 def b7000 : ℕ := 131071
 def n7000 : ℕ := 262144
 def p7000 : ℕ := 2130706433
@@ -1334,103 +1334,6 @@ def windowCheck (W : WindowCert) : Bool :=
   rowCheck W.lo W.hi 2 W.h0 &&
   rowCheck W.lo W.hi 2 W.h1
 
-def win0 : WindowCert :=
-  { lo := 1641, hi := 2040
-    ones := ![
-    ⟨88, 120, 37, 37, 16, 0, 73897⟩,
-    ⟨96, 131, 41, 41, 17, 1, 16370⟩,
-    ⟨108, 147, 45, 45, 19, 2, 1770⟩,
-    ⟨111, 151, 47, 47, 19, 3, 16115⟩,
-    ⟨114, 155, 49, 49, 21, 4, 12001⟩,
-    ⟨120, 163, 51, 51, 22, 5, 21878⟩,
-    ⟨125, 170, 54, 53, 23, 6, 55857⟩,
-    ⟨130, 177, 56, 56, 24, 7, 25683⟩,
-    ⟨134, 182, 58, 58, 26, 8, 19427⟩
-    ]
-    h0 := ⟨51, 69, 21, 21, 9, 1, 74⟩
-    h1 := ⟨103, 140, 44, 44, 18, 15, 144⟩ }
-
-def win1 : WindowCert :=
-  { lo := 2041, hi := 2500
-    ones := ![
-    ⟨89, 121, 38, 37, 16, 0, 11537⟩,
-    ⟨97, 132, 41, 40, 18, 1, 97285⟩,
-    ⟨107, 145, 46, 45, 20, 2, 3974⟩,
-    ⟨113, 154, 48, 48, 21, 3, 12464⟩,
-    ⟨121, 164, 52, 50, 23, 4, 21555⟩,
-    ⟨129, 175, 55, 54, 23, 5, 69761⟩,
-    ⟨135, 184, 58, 56, 25, 6, 37094⟩,
-    ⟨142, 193, 61, 59, 26, 7, 70536⟩,
-    ⟨154, 210, 65, 64, 26, 8, 25901⟩
-    ]
-    h0 := ⟨46, 63, 19, 19, 8, 1, 69⟩
-    h1 := ⟨105, 143, 45, 44, 20, 14, 136⟩ }
-
-def win2 : WindowCert :=
-  { lo := 2501, hi := 2800
-    ones := ![
-    ⟨89, 121, 38, 37, 16, 0, 13224⟩,
-    ⟨99, 134, 42, 41, 18, 1, 38350⟩,
-    ⟨107, 145, 46, 45, 20, 2, 55059⟩,
-    ⟨116, 158, 49, 48, 22, 3, 55003⟩,
-    ⟨125, 170, 53, 52, 23, 4, 35331⟩,
-    ⟨134, 182, 57, 56, 24, 5, 50695⟩,
-    ⟨139, 189, 60, 59, 27, 6, 27382⟩,
-    ⟨148, 201, 64, 64, 27, 7, 55916⟩,
-    ⟨154, 209, 67, 66, 30, 8, 25477⟩
-    ]
-    h0 := ⟨39, 53, 16, 16, 6, 1, 75⟩
-    h1 := ⟨107, 146, 46, 46, 20, 15, 145⟩ }
-
-def win3 : WindowCert :=
-  { lo := 2801, hi := 3000
-    ones := ![
-    ⟨89, 121, 38, 37, 16, 0, 14394⟩,
-    ⟨99, 134, 42, 42, 18, 1, 118445⟩,
-    ⟨111, 151, 47, 45, 20, 2, 23872⟩,
-    ⟨118, 161, 51, 50, 22, 3, 17780⟩,
-    ⟨127, 173, 54, 53, 24, 4, 31693⟩,
-    ⟨140, 191, 59, 58, 24, 5, 186929⟩,
-    ⟨145, 197, 62, 60, 27, 6, 83303⟩,
-    ⟨154, 210, 66, 64, 28, 7, 93283⟩,
-    ⟨161, 219, 69, 68, 30, 8, 28980⟩
-    ]
-    h0 := ⟨36, 49, 15, 15, 6, 1, 70⟩
-    h1 := ⟨94, 128, 40, 40, 17, 12, 130⟩ }
-
-def win4 : WindowCert :=
-  { lo := 3001, hi := 3150
-    ones := ![
-    ⟨89, 121, 38, 37, 16, 0, 15296⟩,
-    ⟨100, 136, 42, 42, 18, 1, 30577⟩,
-    ⟨111, 151, 48, 48, 20, 2, 8858⟩,
-    ⟨121, 165, 51, 50, 22, 3, 29761⟩,
-    ⟨130, 177, 55, 54, 24, 4, 31381⟩,
-    ⟨139, 189, 60, 60, 25, 5, 55107⟩,
-    ⟨149, 203, 63, 62, 27, 6, 57017⟩,
-    ⟨160, 218, 68, 64, 30, 7, 169854⟩,
-    ⟨165, 224, 71, 70, 31, 8, 23990⟩
-    ]
-    h0 := ⟨34, 46, 14, 14, 6, 1, 70⟩
-    h1 := ⟨94, 128, 40, 39, 17, 12, 131⟩ }
-
-def win5 : WindowCert :=
-  { lo := 3151, hi := 3290
-    ones := ![
-    ⟨89, 121, 38, 37, 16, 0, 16226⟩,
-    ⟨101, 137, 43, 42, 18, 1, 52863⟩,
-    ⟨112, 152, 48, 48, 20, 2, 16337⟩,
-    ⟨122, 166, 52, 51, 22, 3, 70936⟩,
-    ⟨132, 180, 56, 55, 24, 4, 118244⟩,
-    ⟨142, 193, 61, 59, 26, 5, 74351⟩,
-    ⟨153, 208, 65, 64, 27, 6, 153263⟩,
-    ⟨162, 221, 69, 68, 29, 7, 43052⟩,
-    ⟨169, 230, 75, 75, 35, 8, 6996⟩
-    ]
-    h0 := ⟨33, 45, 13, 13, 5, 1, 73⟩
-    h1 := ⟨95, 129, 41, 41, 17, 12, 130⟩ }
-
-def win : Fin 6 → WindowCert := ![win0, win1, win2, win3, win4, win5]
 
 
 /-! ### 2b. Chunked Kernel Evaluators (Low-Memory Proof Composition) -/

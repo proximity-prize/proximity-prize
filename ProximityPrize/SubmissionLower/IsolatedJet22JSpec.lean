@@ -10,7 +10,7 @@ set_option autoImplicit false
 # Isolated-Jet Curve Counting Interface (`IsolatedJet22JSpec.lean`)
 
 Shared Lean 4.36.0 interface for Theorem 22.J (isolated-jet curve counting in the normalized
-two-pole chart at `T = 179400`, `1641 ≤ M.overhead ≤ 3290`) between:
+two-pole chart at `T = 179322`, `1609 ≤ M.overhead ≤ 3375`) between:
 - Stream A (`M4`: `Bezout3Cap7000`, `FloorBeforeFrob7000`, `Cascade26A`, `MiddleWindow7000`),
   which consumes `IsolatedJet22JSpec` as a hypothesis to close `Koala7000.Closing.MiddleWindow3215`;
 - Stream B (`M5`: `IsolatedJet22J7000`), which proves `IsolatedJet22JSpec`.
@@ -31,11 +31,11 @@ open Koala6971.Order2 (hasse2)
 abbrev p7000 : ℕ := 2130706433
 
 /-- Core Mode 0 isolated-jet multiplier scaled by `10000`:
-`ceil(10000 * max(11, 2 + 4 * (1 + e) / e^2))` where `e = 1 - 8 * k * L1 / p7000`.
-Valid whenever `8 * k * L1 < p7000` (so `num = p7000 - 8 * k * L1 > 0`). -/
+`ceil(10000 * max(49/5, 4 * (1 + e) / e^2))` where `e = 1 - 15 * k * L1 / (2 * p7000)`.
+Valid whenever `8 * k * L1 < p7000` (so `num = 2 * p7000 - 15 * k * L1 > 0`). -/
 def Kcost0 (k L1 : ℕ) : ℕ :=
-  let num : ℕ := p7000 - 8 * k * L1
-  max 110000 ((10000 * (2 * num * num + 4 * p7000 * (p7000 + num)) + num * num - 1) / (num * num))
+  let num : ℕ := 2 * p7000 - 15 * k * L1
+  max 98000 ((10000 * (4 * (2 * p7000) * (2 * p7000 + num)) + num * num - 1) / (num * num))
 
 /-- Three-cap unclipped monomial support in `Fin 4` (`0 = Y, 1 = Z, 2 = E, 3 = z`):
 `y + z + e ≤ d`, `z + e ≤ t`, `e ≤ u`, `deg_z ≤ a`. -/
@@ -141,14 +141,14 @@ structure IsolatedCurve22J (k : ℕ) (L0 : ℕ × ℕ × ℕ) (C : Ideal Poly4) 
       (Ideal.span {P 0, P 1, P 2}).IsMinimalPrime (C.map toPoly3Z)
 
 /-- **Theorem 22.J Interface (`IsolatedJet22JSpec`):**
-For every anchored model/family `(M, F)` at `T = 179400` with `1641 ≤ M.overhead ≤ 3290`,
+For every anchored model/family `(M, F)` at `T = 179322` with `1609 ≤ M.overhead ≤ 3375`,
 every generically isolated non-vertical nonconstant-value curve `C` satisfying `IsolatedCurve22J`,
 and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
 `10000 * Γ_C.card ≤ Kcost0 (131071 + M.overhead.toNat) L0.1 * deg3Cap C L0`. -/
 def IsolatedJet22JSpec : Prop :=
-  ∀ {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179400 M Γ),
-    1641 ≤ M.overhead → M.overhead ≤ 3290 →
+  ∀ {u del} (M : P1.ModelAt 34571 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179322 M Γ),
+    1609 ≤ M.overhead → M.overhead ≤ 3375 →
     ∀ (L0 : ℕ × ℕ × ℕ) (C : Ideal Poly4),
       IsolatedCurve22J (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),

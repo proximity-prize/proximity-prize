@@ -310,7 +310,7 @@ theorem simplex_rank (V:Submodule F (Jets F)) {x y z:ℕ}
   exact hfin
 
 abbrev sourceSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=586102793702348689
+abbrev mass:ℕ:=588000000000000000
 abbrev totalCap:ℕ:=32160
 abbrev indexCap:ℕ:=13920
 abbrev lastCap:ℕ:=4320
@@ -624,7 +624,7 @@ theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 94:=by
     exact Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ he) _)
   have h' := (Nat.mul_le_mul_left _ h).trans D.massBound
   rw [← Nat.mul_assoc] at h'
-  change 9351908620646038494139290 * _ ≤ 885311122558477394081754144 at h'
+  change 9394559544674970828112300 * _ ≤ 885311122558477394081754144 at h'
   omega
 
 theorem price_sum: (∑ i ∈ I,D.fee i) ≤ delBudget:=by

@@ -1118,13 +1118,13 @@ theorem bank_box : Part41.BankColumns jetColumns24000 := by
 /-- Adapter for either low rank calculation, using only the two outputs
 that enter the simultaneous filtration. -/
 theorem source_of_rows
-    (mass : 586102793702348689 ≤
-      ∑ i ∈ Icc 1 92228, Module.finrank GenericField (U i))
+    (mass : 588000000000000000 ≤
+      ∑ i ∈ Icc 1 92313, Module.finrank GenericField (U i))
     (rows : ∀ i, ∀ x ∈ U i, x.support ⊆ jetColumns24000 ∧
       ∀ γ ∈ Γ, Part09.TranslatedOrder x (nativePoint (extend (s γ))) i) :
     Source jetColumns24000 U Γ s := by
   refine ⟨bank_down,bank_box,jetColumns24000_card,
-    fun i x hx => (rows i x hx).1,?_,92228,?_⟩
+    fun i x hx => (rows i x hx).1,?_,92313,?_⟩
   · intro i x hx γ hγ
     exact (rows i x hx).2 γ hγ
   · apply le_trans mass

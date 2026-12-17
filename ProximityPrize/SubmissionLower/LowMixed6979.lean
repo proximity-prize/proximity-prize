@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179390 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179322 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -135,10 +135,10 @@ theorem source_mass (w:Word) :
   exact Part21.layer_mass w
 
 theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92214,dim w (14+i+1):=by
+    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=by
   have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 14+92214 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 14+92299 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
     _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
@@ -235,7 +235,7 @@ def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E
     intro i j hij
     exact Part21.nested w (show 14+i+1 ≤ 14+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨92214,shifted_mass_fixed w⟩
+  supply:= ⟨92299,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
     simpa only [show 14+k+1-14 = k+1 by omega] using hE.span (14+k+1) hW

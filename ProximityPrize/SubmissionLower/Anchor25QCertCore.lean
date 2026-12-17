@@ -7,10 +7,11 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Adaptive 1-pole quotient certificate for KoalaBear 70.04
+# Adaptive 1-Pole Quotient Certificate for KoalaBear (`Anchor25QCert.lean`)
 
-Based on RKursatV's 70.03 supporting-line certificate. The rank tables remain valid
-through index 511. The profile data and their kernel checks live in the group modules.
+Adapted from RKursatV's 70.11 proof. These kernel checks use the bank
+`(D=378, w=106, u=43, A=4000000)` at agreement 179322, `1609 ≤ m ≤ 3375`.
+Intervals begin at `max(0, 131071*d - r*(1+3375))` and end at 3400000.
 -/
 
 namespace Koala7000.Anchor25QCert
@@ -22,19 +23,21 @@ open scoped BigOperators
 
 /-! ### 1. Exact Constants and Pure-`Nat` Support Stats -/
 
-def D_BIG : ℕ := 276
-def W_BIG : ℕ := 82
-def U_BIG : ℕ := 34
-def L_BIG : ℕ := 358
-def A_BIG : ℕ := 8000000
-def T7000 : ℕ := 179400
+def D_BIG : ℕ := 378
+def W_BIG : ℕ := 106
+def U_BIG : ℕ := 43
+/-- Extra pole depth increases the weight available for cofactors. The
+corresponding pole cost is included in each interval check. -/
+def L_BIG : ℕ := 1984
+def A_BIG : ℕ := 4000000
+def T7000 : ℕ := 179322
 def n7000 : ℕ := 262144
 def b7000 : ℕ := 131071
 def p7000 : ℕ := 2130706433
-def mLo : ℕ := 1641
-def mHi : ℕ := 3290
-def aMax : ℕ := 3220
-def hMax : ℕ := 3480227
+def mLo : ℕ := 1609
+def mHi : ℕ := 3375
+def aMax : ℕ := 3650
+def hMax : ℕ := 3400000
 def SMAX : ℕ := 512
 
 private def nmin (a b : ℕ) : ℕ := match Nat.ble a b with | true => a | false => b
@@ -280,7 +283,7 @@ private lemma BTree.getElem_toList {α : Type} (defVal : α) {d : ℕ} {t : BTre
 
 /-! ### 3. Exact 13-Shape Difference-Array Rank Tables (`buildWUTables`) -/
 
-def TDEPTH : ℕ := 9 -- 2^9 = 512 > SMAX + 20
+def TDEPTH : ℕ := 9 -- 2^9 = 512 = SMAX
 
 private def addDiff (t : BTree ℤ) (idx : ℕ) (δ : ℤ) : BTree ℤ :=
   match Nat.ble 512 idx with
@@ -365,7 +368,7 @@ def rankFromTables (baseT tailT : BTree ℕ) (D w S : ℕ) : ℕ :=
   let subVal := match Nat.ble span S with | true => tailT.get 0 TDEPTH (S - span) | false => 0
   bVal + tVal - subVal
 
-/-! #### Exact Equivalence Proof `rankFromTables = triRank` for `S < SMAX`, `w ≤ 82`, `w ≤ D` -/
+/-! #### Exact Equivalence Proof `rankFromTables = triRank` for `S < SMAX`, `w ≤ 106`, `w ≤ D` -/
 
 private lemma addDiff_balanced {t : BTree ℤ} (ht : t.Balanced TDEPTH) (idx : ℕ) (δ : ℤ) :
     (addDiff t idx δ).Balanced TDEPTH := by
@@ -678,8 +681,8 @@ private lemma triLayerRank_zero_layer (w u : ℕ) : triLayerRank 0 w w w u = 0 :
   apply Finset.sum_eq_zero; intro i hi
   rw [Finset.mem_range] at ha hi; omega
 
-/-- Master equivalence: for `w ≤ 82`, `w ≤ D`, and `S < SMAX`, `rankFromTables` equals `triRank`! -/
-theorem rankFromTables_eq_triRank {D w u S : ℕ} (hw : w ≤ 82) (hwD : w ≤ D) (hS : S < SMAX) :
+/-- Master equivalence: for `w ≤ 106`, `w ≤ D`, and `S < SMAX`, `rankFromTables` equals `triRank`! -/
+theorem rankFromTables_eq_triRank {D w u S : ℕ} (hw : w ≤ 106) (hwD : w ≤ D) (hS : S < SMAX) :
     rankFromTables (buildWUTables w u).1 (buildWUTables w u).2 D w S = triRank S D w w u := by
   -- Step 1: Characterize `(bh2, bh3)` leaf values for `j < 512`
   have hA_spec : ∀ q m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → q < w → m ≤ q + 1 →
@@ -1115,7 +1118,7 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hw : w ≤ 82) (hwD : w ≤ D
     · exact Nat.zero_le _
   omega
 
-/-! ### 4. Supporting-Line Interval Checker & 258-Profile Certificate Data -/
+/-! ### 4. Supporting-Line Interval Checker & Certificate Data -/
 
 structure AQInterval where
   s : ℕ
@@ -1125,22 +1128,10 @@ structure AQInterval where
   b0 : ℕ
   b1 : ℕ
 
--- Degree choices are uniform in lambda and in the exceptional seed degree.
-def regularDegree (d r : ℕ) : ℕ :=
-  if r = 2 ∧ d = 5 then 274
-  else if (r = 2 ∧ (d = 7 ∨ d = 10)) ∨ (r = 6 ∧ 24 ≤ d) then 272
-  else D_BIG
-
-theorem regularDegree_bounds (d r : ℕ) : 272 ≤ regularDegree d r ∧ regularDegree d r ≤ D_BIG := by
-  unfold regularDegree D_BIG
-  split <;> first | decide | (split <;> decide)
-
-def poleDegree (d r : ℕ) : ℕ := regularDegree d r + W_BIG
-
 /-- Exact cofactor negative-length deficit sum `∑_{q=0}^{D2} [(b + mLo)*q + x - W + (d + r - L)*mLo]_+`. -/
 def cofactorLossSum (D2 w2 u2 d r : ℕ) (W x : ℕ) : ℤ :=
   let step : ℤ := b7000 + mLo
-  let delta : ℤ := step * (D2 : ℤ) + (x : ℤ) - (W : ℤ) + ((d + r : ℤ) - (poleDegree d r)) * mLo
+  let delta : ℤ := step * (D2 : ℤ) + (x : ℤ) - (W : ℤ) + ((d + r : ℤ) - L_BIG) * mLo
   if delta ≤ 0 then 0
   else
     let t : ℤ := min ((D2 : ℤ) + 1) ((delta + step - 1) / step)
@@ -1152,7 +1143,7 @@ def cofactorLossDirect (D2 w2 u2 d r : ℕ) (W x : ℕ) : ℤ :=
   let z := min u2 (w2 / 2)
   (((w2 + 1 - z) * (z + 1) : ℕ) : ℤ) *
     ∑ q ∈ Finset.range (D2 + 1),
-      max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + x - W + ((d + r : ℤ) - (poleDegree d r)) * mLo)
+      max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + x - W + ((d + r : ℤ) - L_BIG) * mLo)
 
 theorem cofactorLossDirect_eq_sum (D2 w2 u2 d r W x : ℕ) :
     cofactorLossDirect D2 w2 u2 d r W x = cofactorLossSum D2 w2 u2 d r W x := by
@@ -1160,9 +1151,9 @@ theorem cofactorLossDirect_eq_sum (D2 w2 u2 d r W x : ℕ) :
   dsimp only
   rw [nmin_eq]
   set step : ℤ := (b7000 : ℤ) + (mLo : ℤ)
-  set delta : ℤ := step * (D2 : ℤ) + (x : ℤ) - (W : ℤ) + ((d + r : ℤ) - (poleDegree d r)) * mLo
+  set delta : ℤ := step * (D2 : ℤ) + (x : ℤ) - (W : ℤ) + ((d + r : ℤ) - L_BIG) * mLo
   have hrev : ∑ q ∈ Finset.range (D2 + 1),
-      max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + x - W + ((d + r : ℤ) - (poleDegree d r)) * mLo) =
+      max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + x - W + ((d + r : ℤ) - L_BIG) * mLo) =
       ∑ j ∈ Finset.range (D2 + 1), max (0 : ℤ) (delta - step * j) := by
     refine Finset.sum_nbij (fun q => D2 - q) ?_ ?_ ?_ ?_
     · intro q hq; rw [Finset.mem_range] at hq ⊢; omega
@@ -1248,9 +1239,9 @@ theorem cofactorLossDirect_eq_sum (D2 w2 u2 d r W x : ℕ) :
     rw [hsum_j, hdiv_step, htN_eq]
     push_cast; ring
 
-/-- Precomputed big-bank `(274, 82, 34)` tables and stats. -/
+/-- Precomputed bank tables and statistics. -/
 def yTables : BTree ℕ × BTree ℕ := buildWUTables W_BIG U_BIG
-def yStats (d r : ℕ) : ℕ × ℕ × ℕ × ℕ := statsWU (regularDegree d r) W_BIG U_BIG
+def yStats : ℕ × ℕ × ℕ × ℕ := statsWU D_BIG W_BIG U_BIG
 
 def evalMaxPair (yB yT pB pT : BTree ℕ) (D2 w2 d r s c a beta : ℕ) : ℤ × ℤ :=
   let pc : ℤ := (A_BIG + 1 : ℕ) - a
@@ -1258,7 +1249,7 @@ def evalMaxPair (yB yT pB pT : BTree ℕ) (D2 w2 d r s c a beta : ℕ) : ℤ × 
     | 0, mc, top => (mc, top)
     | v + 1, mc, top =>
       let dep := s - c * v
-      let cy : ℤ := rankFromTables yB yT (regularDegree d r) W_BIG dep
+      let cy : ℤ := rankFromTables yB yT D_BIG W_BIG dep
       let cp : ℤ := rankFromTables pB pT D2 w2 (dep - v)
       let fv : ℤ := (A_BIG + 1 : ℤ) * cy - pc * cp
       let mc' := if mc < fv then fv else mc
@@ -1283,7 +1274,7 @@ def checkInterval (yB yT pB pT : BTree ℕ) (yR yN yI0 pR pN pI0 fee : ℤ)
     (iv.lo == expectedLo) &&
     Nat.ble iv.lo iv.hi &&
     Nat.ble (iv.c * iv.hi + 1) (iv.s * T7000) &&
-    Nat.ble ((iv.s * T7000 - iv.c * iv.lo) + (poleDegree d r) * mHi + hMax + 1) p7000
+    Nat.ble ((iv.s * T7000 - iv.c * iv.lo) + L_BIG * mHi + hMax + 1) p7000
   if !wOk then false
   else
     let (mc1, top1) := evalMaxPair yB yT pB pT D2 w2 d r iv.s iv.c 1 iv.b0
@@ -1302,15 +1293,15 @@ def checkIntervalList (yB yT pB pT : BTree ℕ) (yR yN yI0 pR pN pI0 fee : ℤ)
     checkIntervalList yB yT pB pT yR yN yI0 pR pN pI0 fee D2 w2 u2 d r (iv.hi + 1) rest
 
 def lamStart (d r : ℕ) : ℕ :=
-  b7000 * d - (r + (d + r) * mHi)
+  b7000 * d - (r + r * mHi)
 
 def checkProfile (yB yT pB pT : BTree ℕ) (d r h : ℕ) (ivs : List AQInterval) : Bool :=
-  let (yR, yN, yI0, yJ) := yStats d r
-  let D2 := (regularDegree d r) - d
+  let (yR, yN, yI0, yJ) := yStats
+  let D2 := D_BIG - d
   let w2 := W_BIG - r
   let u2 := U_BIG - h
   let (pR, pN, pI0, _) := statsWU D2 w2 u2
-  let fee1 : ℤ := ((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN)
+  let fee1 : ℤ := (D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN)
   let fee2 : ℤ := (yJ : ℤ) - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR
   let fee : ℤ := max 0 (max fee1 fee2)
   checkIntervalList yB yT pB pT yR yN yI0 pR pN pI0 fee D2 w2 u2 d r (lamStart d r) ivs
@@ -1319,27 +1310,27 @@ def checkGroup (r h : ℕ) (grp : List (ℕ × List AQInterval)) : Bool :=
   let (yB, yT) := yTables
   let (pB, pT) := buildWUTables (W_BIG - r) (U_BIG - h)
   let rec go : ℕ → List (ℕ × List AQInterval) → Bool
-    | curD, [] => curD == 26
+    | curD, [] => curD == 6
     | curD, (d, ivs) :: rest =>
       (d == curD) && checkProfile yB yT pB pT d r h ivs && go (curD + 1) rest
-  go (r - h) grp
+  go (if r = 2 then r - h else 6) grp
 
 /-! ### 4b. Precomputed Tables & Compositional Profile Helpers -/
 
 def checkProfileWithStats (yB yT pB pT : BTree ℕ) (yR yN yI0 yJ pR pN pI0 d r h : ℕ)
     (ivs : List AQInterval) : Bool :=
-  let D2 := (regularDegree d r) - d
+  let D2 := D_BIG - d
   let w2 := W_BIG - r
   let u2 := U_BIG - h
-  let fee1 : ℤ := ((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN)
+  let fee1 : ℤ := (D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN)
   let fee2 : ℤ := (yJ : ℤ) - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR
   let fee : ℤ := max 0 (max fee1 fee2)
   checkIntervalList yB yT pB pT yR yN yI0 pR pN pI0 fee D2 w2 u2 d r (lamStart d r) ivs
 
 theorem checkProfile_of_stats {yB yT pB pT : BTree ℕ} {yR yN yI0 yJ pR pN pI0 pJ d r h : ℕ}
     {ivs : List AQInterval}
-    (hy : yStats d r = (yR, yN, yI0, yJ))
-    (hp : statsWU ((regularDegree d r) - d) (W_BIG - r) (U_BIG - h) = (pR, pN, pI0, pJ))
+    (hy : yStats = (yR, yN, yI0, yJ))
+    (hp : statsWU (D_BIG - d) (W_BIG - r) (U_BIG - h) = (pR, pN, pI0, pJ))
     (hok : checkProfileWithStats yB yT pB pT yR yN yI0 yJ pR pN pI0 d r h ivs = true) :
     checkProfile yB yT pB pT d r h ivs = true := by
   unfold checkProfile
@@ -1349,7 +1340,7 @@ theorem checkProfile_of_stats {yB yT pB pT : BTree ℕ} {yR yN yI0 yJ pR pN pI0 
   exact hok
 
 theorem checkGroup_go_nil {yB yT pB pT : BTree ℕ} {r h : ℕ} :
-    checkGroup.go r h yB yT pB pT 26 [] = true := by
+    checkGroup.go r h yB yT pB pT 6 [] = true := by
   rfl
 
 theorem checkGroup_go_cons {yB yT pB pT : BTree ℕ} {r h curD d : ℕ} {ivs : List AQInterval}
@@ -1365,16 +1356,22 @@ theorem checkGroup_go_cons {yB yT pB pT : BTree ℕ} {r h curD d : ℕ} {ivs : L
 theorem checkGroup_of_tables {r h : ℕ} {grp : List (ℕ × List AQInterval)} {yB yT pB pT : BTree ℕ}
     (hy : yTables = (yB, yT))
     (hp : buildWUTables (W_BIG - r) (U_BIG - h) = (pB, pT))
-    (hgo : checkGroup.go r h yB yT pB pT (r - h) grp = true) :
+    (hgo : checkGroup.go r h yB yT pB pT (if r = 2 then r - h else 6) grp = true) :
     checkGroup r h grp = true := by
   unfold checkGroup
   rw [hy, hp]
   exact hgo
 
-def yB_lit : BTree ℕ := (.node (.node (.node (.node (.node (.node (.node (.node (.node (.leaf 0) (.leaf 1714)) (.node (.leaf 3461) (.leaf 5254))) (.node (.node (.leaf 8744) (.leaf 12310)) (.node (.leaf 15953) (.leaf 21285)))) (.node (.node (.node (.leaf 26722) (.leaf 32275)) (.node (.leaf 39496) (.leaf 46858))) (.node (.node (.leaf 54363) (.leaf 63521)) (.node (.leaf 72845) (.leaf 82344))))) (.node (.node (.node (.node (.leaf 93471) (.leaf 104793)) (.node (.leaf 116313) (.leaf 129439))) (.node (.node (.leaf 142781) (.leaf 156346)) (.node (.leaf 171488) (.leaf 186868)))) (.node (.node (.node (.leaf 202490) (.leaf 219660)) (.node (.leaf 237085) (.leaf 254770))) (.node (.node (.leaf 273970) (.leaf 293440)) (.node (.leaf 313185) (.leaf 334409)))))) (.node (.node (.node (.node (.node (.leaf 355915) (.leaf 377708)) (.node (.leaf 400941) (.leaf 424465))) (.node (.node (.leaf 448286) (.leaf 473506)) (.node (.leaf 499026) (.leaf 524851)))) (.node (.node (.node (.leaf 552035) (.leaf 579525)) (.node (.leaf 607330) (.leaf 636450))) (.node (.node (.leaf 665885) (.leaf 695640)) (.node (.leaf 726670) (.leaf 758018))))) (.node (.node (.node (.node (.leaf 789696) (.leaf 822602)) (.node (.leaf 855835) (.leaf 889400))) (.node (.node (.leaf 924153) (.leaf 959233)) (.node (.leaf 994655) (.leaf 1031215)))) (.node (.node (.node (.leaf 1068111) (.leaf 1105348)) (.node (.leaf 1143683) (.leaf 1182351))) (.node (.node (.leaf 1221370) (.leaf 1261434)) (.node (.leaf 1301840) (.leaf 1342593))))))) (.node (.node (.node (.node (.node (.node (.leaf 1384351) (.leaf 1426446)) (.node (.leaf 1468898) (.leaf 1512301))) (.node (.node (.leaf 1556050) (.leaf 1600152)) (.node (.leaf 1645165) (.leaf 1690519)))) (.node (.node (.node (.leaf 1736236) (.leaf 1782810)) (.node (.leaf 1829734) (.leaf 1877017))) (.node (.node (.leaf 1925117) (.leaf 1973562)) (.node (.leaf 2022376) (.leaf 2071953))))) (.node (.node (.node (.node (.leaf 2121884) (.leaf 2172180)) (.node (.leaf 2223199) (.leaf 2274567))) (.node (.node (.leaf 2326310) (.leaf 2378722)) (.node (.leaf 2431492) (.leaf 2484633)))) (.node (.node (.node (.leaf 2538403) (.leaf 2592526)) (.node (.leaf 2647030) (.leaf 2702109))) (.node (.node (.leaf 2757550) (.leaf 2813368)) (.node (.leaf 2869721) (.leaf 2926431)))))) (.node (.node (.node (.node (.node (.leaf 2983528) (.leaf 3041106)) (.node (.leaf 3099050) (.leaf 3157377))) (.node (.node (.leaf 3216145) (.leaf 3275274)) (.node (.leaf 3334796) (.leaf 3394705)))) (.node (.node (.node (.leaf 3454984) (.leaf 3515652)) (.node (.leaf 3576667) (.leaf 3638048))) (.node (.node (.leaf 3699779) (.leaf 3761853)) (.node (.leaf 3824254) (.leaf 3887002))))) (.node (.node (.node (.node (.leaf 3950054) (.leaf 4013430)) (.node (.leaf 4077115) (.leaf 4141101))) (.node (.node (.leaf 4205373) (.leaf 4269952)) (.node (.leaf 4334794) (.leaf 4399920)))) (.node (.node (.node (.leaf 4465316) (.leaf 4530973)) (.node (.leaf 4596877) (.leaf 4663050))) (.node (.node (.leaf 4729447) (.leaf 4796090)) (.node (.leaf 4862966) (.leaf 4930065)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf 4997374) (.leaf 5064916)) (.node (.leaf 5132645) (.leaf 5200584))) (.node (.node (.leaf 5268721) (.leaf 5337045)) (.node (.leaf 5405545) (.leaf 5474210)))) (.node (.node (.node (.leaf 5543030) (.leaf 5611995)) (.node (.leaf 5681095) (.leaf 5750321))) (.node (.node (.leaf 5819664) (.leaf 5889115)) (.node (.leaf 5958666) (.leaf 6028309))))) (.node (.node (.node (.node (.leaf 6098036) (.leaf 6167840)) (.node (.leaf 6237714) (.leaf 6307651))) (.node (.node (.leaf 6377645) (.leaf 6447690)) (.node (.leaf 6517780) (.leaf 6587910)))) (.node (.node (.node (.leaf 6658075) (.leaf 6728270)) (.node (.leaf 6798491) (.leaf 6868734))) (.node (.node (.leaf 6938995) (.leaf 7009271)) (.node (.leaf 7079559) (.leaf 7149856)))))) (.node (.node (.node (.node (.node (.leaf 7220160) (.leaf 7290469)) (.node (.leaf 7360781) (.leaf 7431095))) (.node (.node (.leaf 7501410) (.leaf 7571725)) (.node (.leaf 7642040) (.leaf 7712355)))) (.node (.node (.node (.leaf 7782670) (.leaf 7852985)) (.node (.leaf 7923300) (.leaf 7993615))) (.node (.node (.leaf 8063930) (.leaf 8134245)) (.node (.leaf 8204560) (.leaf 8274875))))) (.node (.node (.node (.node (.leaf 8345190) (.leaf 8415505)) (.node (.leaf 8485820) (.leaf 8556135))) (.node (.node (.leaf 8626450) (.leaf 8696765)) (.node (.leaf 8767080) (.leaf 8837395)))) (.node (.node (.node (.leaf 8907710) (.leaf 8978025)) (.node (.leaf 9048340) (.leaf 9118655))) (.node (.node (.leaf 9188970) (.leaf 9259285)) (.node (.leaf 9329600) (.leaf 9399915))))))) (.node (.node (.node (.node (.node (.node (.leaf 9470230) (.leaf 9540545)) (.node (.leaf 9610860) (.leaf 9681175))) (.node (.node (.leaf 9751490) (.leaf 9821805)) (.node (.leaf 9892120) (.leaf 9962435)))) (.node (.node (.node (.leaf 10032750) (.leaf 10103065)) (.node (.leaf 10173380) (.leaf 10243695))) (.node (.node (.leaf 10314010) (.leaf 10384325)) (.node (.leaf 10454640) (.leaf 10524955))))) (.node (.node (.node (.node (.leaf 10595270) (.leaf 10665585)) (.node (.leaf 10735900) (.leaf 10806215))) (.node (.node (.leaf 10876530) (.leaf 10946845)) (.node (.leaf 11017160) (.leaf 11087475)))) (.node (.node (.node (.leaf 11157790) (.leaf 11228105)) (.node (.leaf 11298420) (.leaf 11368735))) (.node (.node (.leaf 11439050) (.leaf 11509365)) (.node (.leaf 11579680) (.leaf 11649995)))))) (.node (.node (.node (.node (.node (.leaf 11720310) (.leaf 11790625)) (.node (.leaf 11860940) (.leaf 11931255))) (.node (.node (.leaf 12001570) (.leaf 12071885)) (.node (.leaf 12142200) (.leaf 12212515)))) (.node (.node (.node (.leaf 12282830) (.leaf 12353145)) (.node (.leaf 12423460) (.leaf 12493775))) (.node (.node (.leaf 12564090) (.leaf 12634405)) (.node (.leaf 12704720) (.leaf 12775035))))) (.node (.node (.node (.node (.leaf 12845350) (.leaf 12915665)) (.node (.leaf 12985980) (.leaf 13056295))) (.node (.node (.leaf 13126610) (.leaf 13196925)) (.node (.leaf 13267240) (.leaf 13337555)))) (.node (.node (.node (.leaf 13407870) (.leaf 13478185)) (.node (.leaf 13548500) (.leaf 13618815))) (.node (.node (.leaf 13689130) (.leaf 13759445)) (.node (.leaf 13829760) (.leaf 13900075))))))))) (.node (.node (.node (.node (.node (.node (.node (.node (.leaf 13970390) (.leaf 14040705)) (.node (.leaf 14111020) (.leaf 14181335))) (.node (.node (.leaf 14251650) (.leaf 14321965)) (.node (.leaf 14392280) (.leaf 14462595)))) (.node (.node (.node (.leaf 14532910) (.leaf 14603225)) (.node (.leaf 14673540) (.leaf 14743855))) (.node (.node (.leaf 14814170) (.leaf 14884485)) (.node (.leaf 14954800) (.leaf 15025115))))) (.node (.node (.node (.node (.leaf 15095430) (.leaf 15165745)) (.node (.leaf 15236060) (.leaf 15306375))) (.node (.node (.leaf 15376690) (.leaf 15447005)) (.node (.leaf 15517320) (.leaf 15587635)))) (.node (.node (.node (.leaf 15657950) (.leaf 15728265)) (.node (.leaf 15798580) (.leaf 15868895))) (.node (.node (.leaf 15939210) (.leaf 16009525)) (.node (.leaf 16079840) (.leaf 16150155)))))) (.node (.node (.node (.node (.node (.leaf 16220470) (.leaf 16290785)) (.node (.leaf 16361100) (.leaf 16431415))) (.node (.node (.leaf 16501730) (.leaf 16572045)) (.node (.leaf 16642360) (.leaf 16712675)))) (.node (.node (.node (.leaf 16782990) (.leaf 16853305)) (.node (.leaf 16923620) (.leaf 16993935))) (.node (.node (.leaf 17064250) (.leaf 17134565)) (.node (.leaf 17204880) (.leaf 17275195))))) (.node (.node (.node (.node (.leaf 17345510) (.leaf 17415825)) (.node (.leaf 17486140) (.leaf 17556455))) (.node (.node (.leaf 17626770) (.leaf 17697085)) (.node (.leaf 17767400) (.leaf 17837715)))) (.node (.node (.node (.leaf 17908030) (.leaf 17978345)) (.node (.leaf 18048660) (.leaf 18118975))) (.node (.node (.leaf 18189290) (.leaf 18259605)) (.node (.leaf 18329920) (.leaf 18400235))))))) (.node (.node (.node (.node (.node (.node (.leaf 18470550) (.leaf 18540865)) (.node (.leaf 18611180) (.leaf 18681495))) (.node (.node (.leaf 18751810) (.leaf 18822125)) (.node (.leaf 18892440) (.leaf 18962755)))) (.node (.node (.node (.leaf 19033070) (.leaf 19103385)) (.node (.leaf 19173700) (.leaf 19244015))) (.node (.node (.leaf 19314330) (.leaf 19384645)) (.node (.leaf 19454960) (.leaf 19525275))))) (.node (.node (.node (.node (.leaf 19595590) (.leaf 19665905)) (.node (.leaf 19736220) (.leaf 19806535))) (.node (.node (.leaf 19876850) (.leaf 19947165)) (.node (.leaf 20017480) (.leaf 20087795)))) (.node (.node (.node (.leaf 20158110) (.leaf 20228425)) (.node (.leaf 20298740) (.leaf 20369055))) (.node (.node (.leaf 20439370) (.leaf 20509685)) (.node (.leaf 20580000) (.leaf 20650315)))))) (.node (.node (.node (.node (.node (.leaf 20720630) (.leaf 20790945)) (.node (.leaf 20861260) (.leaf 20931575))) (.node (.node (.leaf 21001890) (.leaf 21072205)) (.node (.leaf 21142520) (.leaf 21212835)))) (.node (.node (.node (.leaf 21283150) (.leaf 21353465)) (.node (.leaf 21423780) (.leaf 21494095))) (.node (.node (.leaf 21564410) (.leaf 21634725)) (.node (.leaf 21705040) (.leaf 21775355))))) (.node (.node (.node (.node (.leaf 21845670) (.leaf 21915985)) (.node (.leaf 21986300) (.leaf 22056615))) (.node (.node (.leaf 22126930) (.leaf 22197245)) (.node (.leaf 22267560) (.leaf 22337875)))) (.node (.node (.node (.leaf 22408190) (.leaf 22478505)) (.node (.leaf 22548820) (.leaf 22619135))) (.node (.node (.leaf 22689450) (.leaf 22759765)) (.node (.leaf 22830080) (.leaf 22900395)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf 22970710) (.leaf 23041025)) (.node (.leaf 23111340) (.leaf 23181655))) (.node (.node (.leaf 23251970) (.leaf 23322285)) (.node (.leaf 23392600) (.leaf 23462915)))) (.node (.node (.node (.leaf 23533230) (.leaf 23603545)) (.node (.leaf 23673860) (.leaf 23744175))) (.node (.node (.leaf 23814490) (.leaf 23884805)) (.node (.leaf 23955120) (.leaf 24025435))))) (.node (.node (.node (.node (.leaf 24095750) (.leaf 24166065)) (.node (.leaf 24236380) (.leaf 24306695))) (.node (.node (.leaf 24377010) (.leaf 24447325)) (.node (.leaf 24517640) (.leaf 24587955)))) (.node (.node (.node (.leaf 24658270) (.leaf 24728585)) (.node (.leaf 24798900) (.leaf 24869215))) (.node (.node (.leaf 24939530) (.leaf 25009845)) (.node (.leaf 25080160) (.leaf 25150475)))))) (.node (.node (.node (.node (.node (.leaf 25220790) (.leaf 25291105)) (.node (.leaf 25361420) (.leaf 25431735))) (.node (.node (.leaf 25502050) (.leaf 25572365)) (.node (.leaf 25642680) (.leaf 25712995)))) (.node (.node (.node (.leaf 25783310) (.leaf 25853625)) (.node (.leaf 25923940) (.leaf 25994255))) (.node (.node (.leaf 26064570) (.leaf 26134885)) (.node (.leaf 26205200) (.leaf 26275515))))) (.node (.node (.node (.node (.leaf 26345830) (.leaf 26416145)) (.node (.leaf 26486460) (.leaf 26556775))) (.node (.node (.leaf 26627090) (.leaf 26697405)) (.node (.leaf 26767720) (.leaf 26838035)))) (.node (.node (.node (.leaf 26908350) (.leaf 26978665)) (.node (.leaf 27048980) (.leaf 27119295))) (.node (.node (.leaf 27189610) (.leaf 27259925)) (.node (.leaf 27330240) (.leaf 27400555))))))) (.node (.node (.node (.node (.node (.node (.leaf 27470870) (.leaf 27541185)) (.node (.leaf 27611500) (.leaf 27681815))) (.node (.node (.leaf 27752130) (.leaf 27822445)) (.node (.leaf 27892760) (.leaf 27963075)))) (.node (.node (.node (.leaf 28033390) (.leaf 28103705)) (.node (.leaf 28174020) (.leaf 28244335))) (.node (.node (.leaf 28314650) (.leaf 28384965)) (.node (.leaf 28455280) (.leaf 28525595))))) (.node (.node (.node (.node (.leaf 28595910) (.leaf 28666225)) (.node (.leaf 28736540) (.leaf 28806855))) (.node (.node (.leaf 28877170) (.leaf 28947485)) (.node (.leaf 29017800) (.leaf 29088115)))) (.node (.node (.node (.leaf 29158430) (.leaf 29228745)) (.node (.leaf 29299060) (.leaf 29369375))) (.node (.node (.leaf 29439690) (.leaf 29510005)) (.node (.leaf 29580320) (.leaf 29650635)))))) (.node (.node (.node (.node (.node (.leaf 29720950) (.leaf 29791265)) (.node (.leaf 29861580) (.leaf 29931895))) (.node (.node (.leaf 30002210) (.leaf 30072525)) (.node (.leaf 30142840) (.leaf 30213155)))) (.node (.node (.node (.leaf 30283470) (.leaf 30353785)) (.node (.leaf 30424100) (.leaf 30494415))) (.node (.node (.leaf 30564730) (.leaf 30635045)) (.node (.leaf 30705360) (.leaf 30775675))))) (.node (.node (.node (.node (.leaf 30845990) (.leaf 30916305)) (.node (.leaf 30986620) (.leaf 31056935))) (.node (.node (.leaf 31127250) (.leaf 31197565)) (.node (.leaf 31267880) (.leaf 31338195)))) (.node (.node (.node (.leaf 31408510) (.leaf 31478825)) (.node (.leaf 31549140) (.leaf 31619455))) (.node (.node (.leaf 31689770) (.leaf 31760085)) (.node (.leaf 31830400) (.leaf 31900715))))))))))
-def yT_lit : BTree ℕ := (.node (.node (.node (.node (.node (.node (.node (.node (.node (.leaf 0) (.leaf 1)) (.node (.leaf 4) (.leaf 10))) (.node (.node (.leaf 21) (.leaf 39)) (.node (.leaf 66) (.leaf 105)))) (.node (.node (.node (.leaf 159) (.leaf 231)) (.node (.leaf 325) (.leaf 445))) (.node (.node (.leaf 595) (.leaf 780)) (.node (.leaf 1005) (.leaf 1275))))) (.node (.node (.node (.node (.leaf 1596) (.leaf 1974)) (.node (.leaf 2415) (.leaf 2926))) (.node (.node (.leaf 3514) (.leaf 4186)) (.node (.leaf 4950) (.leaf 5814)))) (.node (.node (.node (.leaf 6786) (.leaf 7875)) (.node (.leaf 9090) (.leaf 10440))) (.node (.node (.leaf 11935) (.leaf 13585)) (.node (.leaf 15400) (.leaf 17391)))))) (.node (.node (.node (.node (.node (.leaf 19569) (.leaf 21945)) (.node (.leaf 24531) (.leaf 27339))) (.node (.node (.leaf 30380) (.leaf 33667)) (.node (.leaf 37211) (.leaf 41025)))) (.node (.node (.node (.leaf 45120) (.leaf 49510)) (.node (.leaf 54205) (.leaf 59220))) (.node (.node (.leaf 64565) (.leaf 70255)) (.node (.leaf 76300) (.leaf 82716))))) (.node (.node (.node (.node (.leaf 89512) (.leaf 96705)) (.node (.leaf 104304) (.leaf 112326))) (.node (.node (.leaf 120780) (.leaf 129684)) (.node (.leaf 139046) (.leaf 148885)))) (.node (.node (.node (.leaf 159209) (.leaf 170037)) (.node (.leaf 181377) (.leaf 193249))) (.node (.node (.leaf 205660) (.leaf 218631)) (.node (.leaf 232169) (.leaf 246295))))))) (.node (.node (.node (.node (.node (.node (.leaf 261016) (.leaf 276353)) (.node (.leaf 292313) (.leaf 308917))) (.node (.node (.leaf 326172) (.leaf 344099)) (.node (.leaf 362705) (.leaf 382011)))) (.node (.node (.node (.leaf 402024) (.leaf 422765)) (.node (.leaf 444241) (.leaf 466473))) (.node (.node (.leaf 489468) (.leaf 513247)) (.node (.leaf 537817) (.leaf 563199))))) (.node (.node (.node (.node (.leaf 589400) (.leaf 616441)) (.node (.leaf 644329) (.leaf 673085))) (.node (.node (.leaf 702716) (.leaf 733243)) (.node (.leaf 764673) (.leaf 797027)))) (.node (.node (.node (.leaf 830312) (.leaf 864549)) (.node (.leaf 899745) (.leaf 935921))) (.node (.node (.leaf 973084) (.leaf 1011255)) (.node (.leaf 1050441) (.leaf 1090663)))))) (.node (.node (.node (.node (.node (.leaf 1131928) (.leaf 1174257)) (.node (.leaf 1217657) (.leaf 1262149))) (.node (.node (.leaf 1307740) (.leaf 1354451)) (.node (.leaf 1402289) (.leaf 1451275)))) (.node (.node (.node (.leaf 1501416) (.leaf 1552733)) (.node (.leaf 1605233) (.leaf 1658936))) (.node (.node (.leaf 1713850) (.leaf 1769994)) (.node (.leaf 1827376) (.leaf 1886015))))) (.node (.node (.node (.node (.leaf 1945919) (.leaf 2007106)) (.node (.leaf 2069585) (.leaf 2133373))) (.node (.node (.leaf 2198479) (.leaf 2264920)) (.node (.leaf 2332705) (.leaf 2401850)))) (.node (.node (.node (.leaf 2472365) (.leaf 2544265)) (.node (.leaf 2617560) (.leaf 2692265))) (.node (.node (.leaf 2768390) (.leaf 2845949)) (.node (.leaf 2924953) (.leaf 3005415)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf 3087346) (.leaf 3170759)) (.node (.leaf 3255665) (.leaf 3342076))) (.node (.node (.leaf 3430004) (.leaf 3519460)) (.node (.leaf 3610455) (.leaf 3703000)))) (.node (.node (.node (.leaf 3797105) (.leaf 3892780)) (.node (.leaf 3990035) (.leaf 4088879))) (.node (.node (.leaf 4189321) (.leaf 4291370)) (.node (.leaf 4395034) (.leaf 4500321))))) (.node (.node (.node (.node (.leaf 4607239) (.leaf 4715795)) (.node (.leaf 4825996) (.leaf 4937849))) (.node (.node (.leaf 5051360) (.leaf 5166535)) (.node (.leaf 5283380) (.leaf 5401900)))) (.node (.node (.node (.leaf 5522100) (.leaf 5643985)) (.node (.leaf 5767559) (.leaf 5892826))) (.node (.node (.leaf 6019790) (.leaf 6148454)) (.node (.leaf 6278821) (.leaf 6410894)))))) (.node (.node (.node (.node (.node (.leaf 6544675) (.leaf 6680166)) (.node (.leaf 6817369) (.leaf 6956285))) (.node (.node (.leaf 7096915) (.leaf 7239260)) (.node (.leaf 7383320) (.leaf 7529095)))) (.node (.node (.node (.leaf 7676585) (.leaf 7825790)) (.node (.leaf 7976710) (.leaf 8129345))) (.node (.node (.leaf 8283695) (.leaf 8439760)) (.node (.leaf 8597540) (.leaf 8757035))))) (.node (.node (.node (.node (.leaf 8918245) (.leaf 9081170)) (.node (.leaf 9245810) (.leaf 9412165))) (.node (.node (.leaf 9580235) (.leaf 9750020)) (.node (.leaf 9921520) (.leaf 10094735)))) (.node (.node (.node (.leaf 10269665) (.leaf 10446310)) (.node (.leaf 10624670) (.leaf 10804745))) (.node (.node (.leaf 10986535) (.leaf 11170040)) (.node (.leaf 11355260) (.leaf 11542195))))))) (.node (.node (.node (.node (.node (.node (.leaf 11730845) (.leaf 11921210)) (.node (.leaf 12113290) (.leaf 12307085))) (.node (.node (.leaf 12502595) (.leaf 12699820)) (.node (.leaf 12898760) (.leaf 13099415)))) (.node (.node (.node (.leaf 13301785) (.leaf 13505870)) (.node (.leaf 13711670) (.leaf 13919185))) (.node (.node (.leaf 14128415) (.leaf 14339360)) (.node (.leaf 14552020) (.leaf 14766395))))) (.node (.node (.node (.node (.leaf 14982485) (.leaf 15200290)) (.node (.leaf 15419810) (.leaf 15641045))) (.node (.node (.leaf 15863995) (.leaf 16088660)) (.node (.leaf 16315040) (.leaf 16543135)))) (.node (.node (.node (.leaf 16772945) (.leaf 17004470)) (.node (.leaf 17237710) (.leaf 17472665))) (.node (.node (.leaf 17709335) (.leaf 17947720)) (.node (.leaf 18187820) (.leaf 18429635)))))) (.node (.node (.node (.node (.node (.leaf 18673165) (.leaf 18918410)) (.node (.leaf 19165370) (.leaf 19414045))) (.node (.node (.leaf 19664435) (.leaf 19916540)) (.node (.leaf 20170360) (.leaf 20425895)))) (.node (.node (.node (.leaf 20683145) (.leaf 20942110)) (.node (.leaf 21202790) (.leaf 21465185))) (.node (.node (.leaf 21729295) (.leaf 21995120)) (.node (.leaf 22262660) (.leaf 22531915))))) (.node (.node (.node (.node (.leaf 22802885) (.leaf 23075570)) (.node (.leaf 23349970) (.leaf 23626085))) (.node (.node (.leaf 23903915) (.leaf 24183460)) (.node (.leaf 24464720) (.leaf 24747695)))) (.node (.node (.node (.leaf 25032385) (.leaf 25318790)) (.node (.leaf 25606910) (.leaf 25896745))) (.node (.node (.leaf 26188295) (.leaf 26481560)) (.node (.leaf 26776540) (.leaf 27073235))))))))) (.node (.node (.node (.node (.node (.node (.node (.node (.leaf 27371645) (.leaf 27671770)) (.node (.leaf 27973610) (.leaf 28277165))) (.node (.node (.leaf 28582435) (.leaf 28889420)) (.node (.leaf 29198120) (.leaf 29508535)))) (.node (.node (.node (.leaf 29820665) (.leaf 30134510)) (.node (.leaf 30450070) (.leaf 30767345))) (.node (.node (.leaf 31086335) (.leaf 31407040)) (.node (.leaf 31729460) (.leaf 32053595))))) (.node (.node (.node (.node (.leaf 32379445) (.leaf 32707010)) (.node (.leaf 33036290) (.leaf 33367285))) (.node (.node (.leaf 33699995) (.leaf 34034420)) (.node (.leaf 34370560) (.leaf 34708415)))) (.node (.node (.node (.leaf 35047985) (.leaf 35389270)) (.node (.leaf 35732270) (.leaf 36076985))) (.node (.node (.leaf 36423415) (.leaf 36771560)) (.node (.leaf 37121420) (.leaf 37472995)))))) (.node (.node (.node (.node (.node (.leaf 37826285) (.leaf 38181290)) (.node (.leaf 38538010) (.leaf 38896445))) (.node (.node (.leaf 39256595) (.leaf 39618460)) (.node (.leaf 39982040) (.leaf 40347335)))) (.node (.node (.node (.leaf 40714345) (.leaf 41083070)) (.node (.leaf 41453510) (.leaf 41825665))) (.node (.node (.leaf 42199535) (.leaf 42575120)) (.node (.leaf 42952420) (.leaf 43331435))))) (.node (.node (.node (.node (.leaf 43712165) (.leaf 44094610)) (.node (.leaf 44478770) (.leaf 44864645))) (.node (.node (.leaf 45252235) (.leaf 45641540)) (.node (.leaf 46032560) (.leaf 46425295)))) (.node (.node (.node (.leaf 46819745) (.leaf 47215910)) (.node (.leaf 47613790) (.leaf 48013385))) (.node (.node (.leaf 48414695) (.leaf 48817720)) (.node (.leaf 49222460) (.leaf 49628915))))))) (.node (.node (.node (.node (.node (.node (.leaf 50037085) (.leaf 50446970)) (.node (.leaf 50858570) (.leaf 51271885))) (.node (.node (.leaf 51686915) (.leaf 52103660)) (.node (.leaf 52522120) (.leaf 52942295)))) (.node (.node (.node (.leaf 53364185) (.leaf 53787790)) (.node (.leaf 54213110) (.leaf 54640145))) (.node (.node (.leaf 55068895) (.leaf 55499360)) (.node (.leaf 55931540) (.leaf 56365435))))) (.node (.node (.node (.node (.leaf 56801045) (.leaf 57238370)) (.node (.leaf 57677410) (.leaf 58118165))) (.node (.node (.leaf 58560635) (.leaf 59004820)) (.node (.leaf 59450720) (.leaf 59898335)))) (.node (.node (.node (.leaf 60347665) (.leaf 60798710)) (.node (.leaf 61251470) (.leaf 61705945))) (.node (.node (.leaf 62162135) (.leaf 62620040)) (.node (.leaf 63079660) (.leaf 63540995)))))) (.node (.node (.node (.node (.node (.leaf 64004045) (.leaf 64468810)) (.node (.leaf 64935290) (.leaf 65403485))) (.node (.node (.leaf 65873395) (.leaf 66345020)) (.node (.leaf 66818360) (.leaf 67293415)))) (.node (.node (.node (.leaf 67770185) (.leaf 68248670)) (.node (.leaf 68728870) (.leaf 69210785))) (.node (.node (.leaf 69694415) (.leaf 70179760)) (.node (.leaf 70666820) (.leaf 71155595))))) (.node (.node (.node (.node (.leaf 71646085) (.leaf 72138290)) (.node (.leaf 72632210) (.leaf 73127845))) (.node (.node (.leaf 73625195) (.leaf 74124260)) (.node (.leaf 74625040) (.leaf 75127535)))) (.node (.node (.node (.leaf 75631745) (.leaf 76137670)) (.node (.leaf 76645310) (.leaf 77154665))) (.node (.node (.leaf 77665735) (.leaf 78178520)) (.node (.leaf 78693020) (.leaf 79209235)))))))) (.node (.node (.node (.node (.node (.node (.node (.leaf 79727165) (.leaf 80246810)) (.node (.leaf 80768170) (.leaf 81291245))) (.node (.node (.leaf 81816035) (.leaf 82342540)) (.node (.leaf 82870760) (.leaf 83400695)))) (.node (.node (.node (.leaf 83932345) (.leaf 84465710)) (.node (.leaf 85000790) (.leaf 85537585))) (.node (.node (.leaf 86076095) (.leaf 86616320)) (.node (.leaf 87158260) (.leaf 87701915))))) (.node (.node (.node (.node (.leaf 88247285) (.leaf 88794370)) (.node (.leaf 89343170) (.leaf 89893685))) (.node (.node (.leaf 90445915) (.leaf 90999860)) (.node (.leaf 91555520) (.leaf 92112895)))) (.node (.node (.node (.leaf 92671985) (.leaf 93232790)) (.node (.leaf 93795310) (.leaf 94359545))) (.node (.node (.leaf 94925495) (.leaf 95493160)) (.node (.leaf 96062540) (.leaf 96633635)))))) (.node (.node (.node (.node (.node (.leaf 97206445) (.leaf 97780970)) (.node (.leaf 98357210) (.leaf 98935165))) (.node (.node (.leaf 99514835) (.leaf 100096220)) (.node (.leaf 100679320) (.leaf 101264135)))) (.node (.node (.node (.leaf 101850665) (.leaf 102438910)) (.node (.leaf 103028870) (.leaf 103620545))) (.node (.node (.leaf 104213935) (.leaf 104809040)) (.node (.leaf 105405860) (.leaf 106004395))))) (.node (.node (.node (.node (.leaf 106604645) (.leaf 107206610)) (.node (.leaf 107810290) (.leaf 108415685))) (.node (.node (.leaf 109022795) (.leaf 109631620)) (.node (.leaf 110242160) (.leaf 110854415)))) (.node (.node (.node (.leaf 111468385) (.leaf 112084070)) (.node (.leaf 112701470) (.leaf 113320585))) (.node (.node (.leaf 113941415) (.leaf 114563960)) (.node (.leaf 115188220) (.leaf 115814195))))))) (.node (.node (.node (.node (.node (.node (.leaf 116441885) (.leaf 117071290)) (.node (.leaf 117702410) (.leaf 118335245))) (.node (.node (.leaf 118969795) (.leaf 119606060)) (.node (.leaf 120244040) (.leaf 120883735)))) (.node (.node (.node (.leaf 121525145) (.leaf 122168270)) (.node (.leaf 122813110) (.leaf 123459665))) (.node (.node (.leaf 124107935) (.leaf 124757920)) (.node (.leaf 125409620) (.leaf 126063035))))) (.node (.node (.node (.node (.leaf 126718165) (.leaf 127375010)) (.node (.leaf 128033570) (.leaf 128693845))) (.node (.node (.leaf 129355835) (.leaf 130019540)) (.node (.leaf 130684960) (.leaf 131352095)))) (.node (.node (.node (.leaf 132020945) (.leaf 132691510)) (.node (.leaf 133363790) (.leaf 134037785))) (.node (.node (.leaf 134713495) (.leaf 135390920)) (.node (.leaf 136070060) (.leaf 136750915)))))) (.node (.node (.node (.node (.node (.leaf 137433485) (.leaf 138117770)) (.node (.leaf 138803770) (.leaf 139491485))) (.node (.node (.leaf 140180915) (.leaf 140872060)) (.node (.leaf 141564920) (.leaf 142259495)))) (.node (.node (.node (.leaf 142955785) (.leaf 143653790)) (.node (.leaf 144353510) (.leaf 145054945))) (.node (.node (.leaf 145758095) (.leaf 146462960)) (.node (.leaf 147169540) (.leaf 147877835))))) (.node (.node (.node (.node (.leaf 148587845) (.leaf 149299570)) (.node (.leaf 150013010) (.leaf 150728165))) (.node (.node (.leaf 151445035) (.leaf 152163620)) (.node (.leaf 152883920) (.leaf 153605935)))) (.node (.node (.node (.leaf 154329665) (.leaf 155055110)) (.node (.leaf 155782270) (.leaf 156511145))) (.node (.node (.leaf 157241735) (.leaf 157974040)) (.node (.leaf 158708060) (.leaf 159443795))))))))))
+def join8 (a b c d e f g h : BTree ℕ) : BTree ℕ :=
+  .node (.node (.node a b) (.node c d)) (.node (.node e f) (.node g h))
+
+def rank8 (a b c d e f g h : ℕ) : BTree ℕ :=
+  join8 (.leaf a) (.leaf b) (.leaf c) (.leaf d) (.leaf e) (.leaf f) (.leaf g) (.leaf h)
+
+def yB_lit : BTree ℕ := (join8 (join8 (rank8 0 2815 5672 8590 14300 20110 26021 34716) (rank8 43549 52537 64282 76216 88341 103208 118298 133626) (rank8 151665 169971 188547 209812 231374 253246 277772 302632) (rank8 327830 355653 383836 412390 443530 475060 506985 541460) (rank8 576347 611655 649470 687720 726411 767566 809174 851242) (rank8 895727 940681 986111 1033908 1082187 1130956 1182040 1233619) (rank8 1285700 1340045 1394895 1450261 1507836 1565929 1624547 1685323) (rank8 1746624 1808464 1872404 1936882 2001905 2068977 2136591 2204764)) (join8 (rank8 2274925 2345641 2416919 2490134 2563905 2638252 2714472 2791261) (rank8 2868626 2947813 3027567 3107911 3190010 3272689 3355955 3440925) (rank8 3526470 3612616 3700396 3788764 3877727 3968273 4059400 4151136) (rank8 4244384 4338226 4432671 4528577 4625070 4722180 4820680 4919780) (rank8 5019491 5120541 5222184 5324452 5427988 5532130 5636891 5742869) (rank8 5849446 5956656 6065012 6173980 6283575 6394265 6505560 6617496) (rank8 6730456 6844034 6958247 7073433 7189230 7305676 7423024 7540996) (rank8 7659611 7779077 7899160 8019900 8141420 8263570 8386371 8509901)) (join8 (rank8 8634054 8758872 8884348 9010460 9137231 9264609 9392617 9521234) (rank8 9650452 9780250 9910652 10041605 10173133 10305216 10437845 10571000) (rank8 10704706 10838909 10973634 11108862 11244583 11380778 11517473 11654613) (rank8 11792224 11930288 12068794 12207724 12347105 12486881 12627079 12767682) (rank8 12908678 13050050 13191826 13333949 13476447 13619304 13762507 13906040) (rank8 14049932 14194125 14338648 14483486 14628625 14774051 14919750 15065709) (rank8 15211915 15358355 15505017 15651889 15798959 15946216 16093649 16241247) (rank8 16389000 16536898 16684931 16833090 16981366 17129750 17278234 17426810)) (join8 (rank8 17575470 17724207 17873014 18021884 18170811 18319789 18468812 18617875) (rank8 18766973 18916101 19065255 19214431 19363625 19512834 19662055 19811285) (rank8 19960522 20109764 20259009 20408256 20557504 20706752 20856000 21005248) (rank8 21154496 21303744 21452992 21602240 21751488 21900736 22049984 22199232) (rank8 22348480 22497728 22646976 22796224 22945472 23094720 23243968 23393216) (rank8 23542464 23691712 23840960 23990208 24139456 24288704 24437952 24587200) (rank8 24736448 24885696 25034944 25184192 25333440 25482688 25631936 25781184) (rank8 25930432 26079680 26228928 26378176 26527424 26676672 26825920 26975168)) (join8 (rank8 27124416 27273664 27422912 27572160 27721408 27870656 28019904 28169152) (rank8 28318400 28467648 28616896 28766144 28915392 29064640 29213888 29363136) (rank8 29512384 29661632 29810880 29960128 30109376 30258624 30407872 30557120) (rank8 30706368 30855616 31004864 31154112 31303360 31452608 31601856 31751104) (rank8 31900352 32049600 32198848 32348096 32497344 32646592 32795840 32945088) (rank8 33094336 33243584 33392832 33542080 33691328 33840576 33989824 34139072) (rank8 34288320 34437568 34586816 34736064 34885312 35034560 35183808 35333056) (rank8 35482304 35631552 35780800 35930048 36079296 36228544 36377792 36527040)) (join8 (rank8 36676288 36825536 36974784 37124032 37273280 37422528 37571776 37721024) (rank8 37870272 38019520 38168768 38318016 38467264 38616512 38765760 38915008) (rank8 39064256 39213504 39362752 39512000 39661248 39810496 39959744 40108992) (rank8 40258240 40407488 40556736 40705984 40855232 41004480 41153728 41302976) (rank8 41452224 41601472 41750720 41899968 42049216 42198464 42347712 42496960) (rank8 42646208 42795456 42944704 43093952 43243200 43392448 43541696 43690944) (rank8 43840192 43989440 44138688 44287936 44437184 44586432 44735680 44884928) (rank8 45034176 45183424 45332672 45481920 45631168 45780416 45929664 46078912)) (join8 (rank8 46228160 46377408 46526656 46675904 46825152 46974400 47123648 47272896) (rank8 47422144 47571392 47720640 47869888 48019136 48168384 48317632 48466880) (rank8 48616128 48765376 48914624 49063872 49213120 49362368 49511616 49660864) (rank8 49810112 49959360 50108608 50257856 50407104 50556352 50705600 50854848) (rank8 51004096 51153344 51302592 51451840 51601088 51750336 51899584 52048832) (rank8 52198080 52347328 52496576 52645824 52795072 52944320 53093568 53242816) (rank8 53392064 53541312 53690560 53839808 53989056 54138304 54287552 54436800) (rank8 54586048 54735296 54884544 55033792 55183040 55332288 55481536 55630784)) (join8 (rank8 55780032 55929280 56078528 56227776 56377024 56526272 56675520 56824768) (rank8 56974016 57123264 57272512 57421760 57571008 57720256 57869504 58018752) (rank8 58168000 58317248 58466496 58615744 58764992 58914240 59063488 59212736) (rank8 59361984 59511232 59660480 59809728 59958976 60108224 60257472 60406720) (rank8 60555968 60705216 60854464 61003712 61152960 61302208 61451456 61600704) (rank8 61749952 61899200 62048448 62197696 62346944 62496192 62645440 62794688) (rank8 62943936 63093184 63242432 63391680 63540928 63690176 63839424 63988672) (rank8 64137920 64287168 64436416 64585664 64734912 64884160 65033408 65182656)))
+def yT_lit : BTree ℕ := (join8 (join8 (rank8 0 1 4 10 21 39 66 105) (rank8 159 231 325 445 595 780 1005 1275) (rank8 1596 1974 2415 2926 3514 4186 4950 5814) (rank8 6786 7875 9090 10440 11935 13585 15400 17391) (rank8 19569 21945 24531 27339 30381 33670 37219 41041) (rank8 45150 49560 54285 59340 64740 70499 76633 83156) (rank8 90084 97431 105214 113446 122145 131324 141001 151189) (rank8 161907 173167 184989 197385 210375 223971 238194 253055)) (join8 (rank8 268576 284768 301653 319242 337558 356611 376425 397010) (rank8 418390 440575 463590 487444 512163 537756 564249 591651) (rank8 619989 649271 679525 710759 743001 776259 810561 845915) (rank8 882349 919871 958509 998271 1039185 1081259 1124521 1168979) (rank8 1214661 1261575 1309749 1359191 1409929 1461971 1515345 1570059) (rank8 1626141 1683599 1742461 1802735 1864449 1927611 1992249 2058371) (rank8 2126005 2195159 2265861 2338119 2411961 2487395 2564449 2643131) (rank8 2723469 2805471 2889165 2974559 3061681 3150539 3241161 3333555)) (join8 (rank8 3427749 3523751 3621589 3721271 3822825 3926259 4031600 4138857) (rank8 4248056 4359206 4472333 4587446 4704570 4823715 4944905 5068150) (rank8 5193474 5320887 5450412 5582060 5715853 5851802 5989929 6130245) (rank8 6272771 6417519 6564509 6713753 6865271 7019075 7175184 7333611) (rank8 7494374 7657486 7822965 7990824 8161080 8333747 8508841 8686376) (rank8 8866368 9048831 9233780 9421230 9611195 9803689 9998726 10196319) (rank8 10396481 10599225 10804563 11012507 11223069 11436260 11652091 11870573) (rank8 12091716 12315530 12542025 12771210 13003094 13237686 13474994 13715026)) (join8 (rank8 13957790 14203293 14451542 14702544 14956305 15212831 15472128 15734201) (rank8 15999055 16266695 16537125 16810349 17086371 17365194 17646821 17931255) (rank8 18218498 18508552 18801419 19097100 19395596 19696908 20001036 20307980) (rank8 20617740 20930316 21245708 21563916 21884940 22208780 22535436 22864908) (rank8 23197196 23532300 23870220 24210956 24554508 24900876 25250060 25602060) (rank8 25956876 26314508 26674956 27038220 27404300 27773196 28144908 28519436) (rank8 28896780 29276940 29659916 30045708 30434316 30825740 31219980 31617036) (rank8 32016908 32419596 32825100 33233420 33644556 34058508 34475276 34894860)) (join8 (rank8 35317260 35742476 36170508 36601356 37035020 37471500 37910796 38352908) (rank8 38797836 39245580 39696140 40149516 40605708 41064716 41526540 41991180) (rank8 42458636 42928908 43401996 43877900 44356620 44838156 45322508 45809676) (rank8 46299660 46792460 47288076 47786508 48287756 48791820 49298700 49808396) (rank8 50320908 50836236 51354380 51875340 52399116 52925708 53455116 53987340) (rank8 54522380 55060236 55600908 56144396 56690700 57239820 57791756 58346508) (rank8 58904076 59464460 60027660 60593676 61162508 61734156 62308620 62885900) (rank8 63465996 64048908 64634636 65223180 65814540 66408716 67005708 67605516)) (join8 (rank8 68208140 68813580 69421836 70032908 70646796 71263500 71883020 72505356) (rank8 73130508 73758476 74389260 75022860 75659276 76298508 76940556 77585420) (rank8 78233100 78883596 79536908 80193036 80851980 81513740 82178316 82845708) (rank8 83515916 84188940 84864780 85543436 86224908 86909196 87596300 88286220) (rank8 88978956 89674508 90372876 91074060 91778060 92484876 93194508 93906956) (rank8 94622220 95340300 96061196 96784908 97511436 98240780 98972940 99707916) (rank8 100445708 101186316 101929740 102675980 103425036 104176908 104931596 105689100) (rank8 106449420 107212556 107978508 108747276 109518860 110293260 111070476 111850508)) (join8 (rank8 112633356 113419020 114207500 114998796 115792908 116589836 117389580 118192140) (rank8 118997516 119805708 120616716 121430540 122247180 123066636 123888908 124713996) (rank8 125541900 126372620 127206156 128042508 128881676 129723660 130568460 131416076) (rank8 132266508 133119756 133975820 134834700 135696396 136560908 137428236 138298380) (rank8 139171340 140047116 140925708 141807116 142691340 143578380 144468236 145360908) (rank8 146256396 147154700 148055820 148959756 149866508 150776076 151688460 152603660) (rank8 153521676 154442508 155366156 156292620 157221900 158153996 159088908 160026636) (rank8 160967180 161910540 162856716 163805708 164757516 165712140 166669580 167629836)) (join8 (rank8 168592908 169558796 170527500 171499020 172473356 173450508 174430476 175413260) (rank8 176398860 177387276 178378508 179372556 180369420 181369100 182371596 183376908) (rank8 184385036 185395980 186409740 187426316 188445708 189467916 190492940 191520780) (rank8 192551436 193584908 194621196 195660300 196702220 197746956 198794508 199844876) (rank8 200898060 201954060 203012876 204074508 205138956 206206220 207276300 208349196) (rank8 209424908 210503436 211584780 212668940 213755916 214845708 215938316 217033740) (rank8 218131980 219233036 220336908 221443596 222553100 223665420 224780556 225898508) (rank8 227019276 228142860 229269260 230398476 231530508 232665356 233803020 234943500)))
 
 theorem yTables_eq_lit : yTables = (yB_lit, yT_lit) := by decide +kernel
-
+theorem yStats_eq_lit : yStats = (918016, 197124928, 62351212, 50688782144) := by decide +kernel
 
 end Koala7000.Anchor25QCert
