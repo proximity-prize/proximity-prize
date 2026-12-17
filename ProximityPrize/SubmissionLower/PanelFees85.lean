@@ -109,4 +109,3 @@ theorem available85 (src:D.Source85 J) (hn:W≠0) (hw:InBox (shape4 W) bank)
 end Retained
 end
 end Koala6979.Proof07
-

@@ -6,7 +6,7 @@ set_option autoImplicit false
 namespace Koala7000.Protocol
 
 theorem claim_of_marks (h : MarkBound mcaCap) :
-    ProximityPrize.Benchmark.ProtocolClaim 7000 230 729 :=
+    ProximityPrize.Benchmark.ProtocolClaim 7003 279 884 :=
   claim_of_frontier_caps Koala7000.ProfileList.scalar_list h
 
 end Koala7000.Protocol

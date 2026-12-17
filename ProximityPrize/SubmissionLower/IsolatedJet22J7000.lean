@@ -665,7 +665,7 @@ private lemma mobile3Cap_pushforward_bounds
 /-! ## Section 5: `G > 0` Regime via Minimal Tame Jung Resolution & Hodge Bound -/
 
 private lemma isolated_jet_22J_G_pos
-    {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K} (F : P1.FamilyAt 179438 M Γ)
+    {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K} (F : P1.FamilyAt 179409 M Γ)
     (hoh_lo : 1641 ≤ M.overhead)
     {L0 : ℕ × ℕ × ℕ} {C : Ideal Poly4}
     (hC : IsolatedCurve22J (131071 + M.overhead.toNat) L0 C)
@@ -807,7 +807,7 @@ private lemma isolated_jet_22J_G_pos
 /-! ## Section 6: Master Theorem `isolated_jet_22J_7000` -/
 
 /-- **Theorem 22.J (`IsolatedJet22JSpec`):**
-For every anchored model/family `(M, F)` at `T = 179438` with `1641 ≤ M.overhead ≤ 3215`,
+For every anchored model/family `(M, F)` at `T = 179409` with `1641 ≤ M.overhead ≤ 3300`,
 every generically isolated non-vertical nonconstant-value curve `C` satisfying `IsolatedCurve22J`,
 and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
 `10000 * Γ_C.card ≤ Kcost0 (131071 + M.overhead.toNat) L0.1 * deg3Cap C L0`. -/

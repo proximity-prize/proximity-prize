@@ -141,11 +141,11 @@ private lemma find_profile_in_group {r h d : ℕ} {grp : List (ℕ × List AQInt
 
 /-- **Main Certified Surplus Theorem (`cert_covers_profile`):**
 For EVERY active residual profile `(d, r, h)` (`1 ≤ h ≤ 3`, `2*h ≤ r ≤ 7`, `r - h ≤ d ≤ 24`),
-EVERY `1 ≤ a ≤ 3000`, and EVERY `lam` in `[lamStart d r, hMax]`, returns `(s, c)` and
-nonnegative `mcNum, topNum, rhoNum` (scaled by `2999 = aMax - 1`) such that:
+EVERY `1 ≤ a ≤ 3650`, and EVERY `lam` in `[lamStart d r, hMax]`, returns `(s, c)` and
+nonnegative `mcNum, topNum, rhoNum` (scaled by `3649 = aMax - 1`) such that:
 1. `0 < s * T7000 - c * lam` and `(s * T7000 - c * lam) + L_BIG * mHi + hMax < p7000`;
-2. For all `0 ≤ v ≤ d + r`, `2999 * f_a(v) ≤ mcNum` and `2999 * f_a(v) - rhoNum * v ≤ topNum`;
-3. The `2999`-scaled global adaptive-quotient surplus at `(a, lam)` is strictly positive! -/
+2. For all `0 ≤ v ≤ d + r`, `3649 * f_a(v) ≤ mcNum` and `3649 * f_a(v) - rhoNum * v ≤ topNum`;
+3. The `3649`-scaled global adaptive-quotient surplus at `(a, lam)` is strictly positive! -/
 theorem cert_covers_profile {d r h a lam : ℕ}
     (hh1 : 1 ≤ h) (hh3 : h ≤ 3) (hr1 : 2 * h ≤ r) (hr7 : r ≤ 7)
     (hd1 : r - h ≤ d) (hd2 : d ≤ 24)
@@ -172,8 +172,8 @@ theorem cert_covers_profile {d r h a lam : ℕ}
         let dep := s - c * v
         let fv : ℤ := (A_BIG + 1 : ℤ) * (triRank dep D_BIG W_BIG W_BIG U_BIG : ℤ) -
           (((A_BIG + 1 : ℕ) : ℤ) - a) * (triRank (dep - v) D2 w2 w2 u2 : ℤ)
-        2999 * fv ≤ mcNum ∧ 2999 * fv - rhoNum * (v : ℤ) ≤ topNum) ∧
-      0 < 2999 * ((A_BIG + 1 : ℤ) * (((s * T7000 - c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
+        3649 * fv ≤ mcNum ∧ 3649 * fv - rhoNum * (v : ℤ) ≤ topNum) ∧
+      0 < 3649 * ((A_BIG + 1 : ℤ) * (((s * T7000 - c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
             (((A_BIG + 1 : ℕ) : ℤ) - a) *
               (pR * (((s * T7000 - c * lam : ℕ) : ℤ) - lam + 3 * mHi) - b7000 * pN + pI0 +
                 cofactorLossDirect D2 w2 u2 d r (s * T7000 - c * lam) lam) -
@@ -237,7 +237,7 @@ theorem cert_covers_profile {d r h a lam : ℕ}
   set β : ℤ := (a : ℤ) - 1
   have hα : 0 ≤ α := by dsimp only [α]; omega
   have hβ : 0 ≤ β := by dsimp only [β]; omega
-  have hαβ : α + β = 2999 := by dsimp only [α, β, aMax]; omega
+  have hαβ : α + β = 3649 := by dsimp only [α, β, aMax]; omega
   refine ⟨iv.s, iv.c, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2, α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
     add_nonneg (mul_nonneg hα hmc1_nn) (mul_nonneg hβ hmc2_nn),
     add_nonneg (mul_nonneg hα htop1_nn) (mul_nonneg hβ htop2_nn),
@@ -269,17 +269,17 @@ theorem cert_covers_profile {d r h a lam : ℕ}
     have h1b' : fv1 - (iv.b0 : ℤ) * (v : ℤ) ≤ mp1.2 := h1b
     have h2a' : fv2 ≤ mp2.1 := h2a
     have h2b' : fv2 - (iv.b1 : ℤ) * (v : ℤ) ≤ mp2.2 := h2b
-    have hlin : 2999 * fv = α * fv1 + β * fv2 := by
+    have hlin : 3649 * fv = α * fv1 + β * fv2 := by
       dsimp only [fv, fv1, fv2, α, β, aMax]; ring
     constructor
     · rw [hlin]
       exact add_le_add (mul_le_mul_of_nonneg_left h1a' hα) (mul_le_mul_of_nonneg_left h2a' hβ)
-    · have hlin2 : 2999 * fv - (α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ)) * (v : ℤ) =
+    · have hlin2 : 3649 * fv - (α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ)) * (v : ℤ) =
           α * (fv1 - (iv.b0 : ℤ) * (v : ℤ)) + β * (fv2 - (iv.b1 : ℤ) * (v : ℤ)) := by
         rw [hlin]; ring
       rw [hlin2]
       exact add_le_add (mul_le_mul_of_nonneg_left h1b' hα) (mul_le_mul_of_nonneg_left h2b' hβ)
-  · -- Convexity in `lam ∈ [iv.lo, iv.hi]` and `a ∈ [1, 3000]`!
+  · -- Convexity in `lam ∈ [iv.lo, iv.hi]` and `a ∈ [1, 3650]`!
     unfold evalEndpointDelta at hd1Lo hd1Hi hd2Lo hd2Hi
     dsimp only at hd1Lo hd1Hi hd2Lo hd2Hi
     rw [← cofactorLossDirect_eq_sum] at hd1Lo hd1Hi hd2Lo hd2Hi
@@ -400,7 +400,7 @@ theorem cert_covers_profile {d r h a lam : ℕ}
     have hF2_pos : 0 < F aMax mp2.1 mp2.2 iv.b1 lam :=
       hF_convex aMax mp2.1 mp2.2 iv.b1 (by decide) hd2Lo hd2Hi
     have hGoal_eq :
-        2999 * ((A_BIG + 1 : ℤ) * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
+        3649 * ((A_BIG + 1 : ℤ) * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
             (((A_BIG + 1 : ℕ) : ℤ) - a) *
               (pR * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) - lam + 3 * mHi) - b7000 * pN + pI0 +
                 cofactorLossDirect D2 w2 u2 d r (iv.s * T7000 - iv.c * lam) lam) -

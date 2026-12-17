@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Finish14Joint
 
-/-! For agreement 179438 use the two sharp physical cuts at height 1640.
-The row and column potentials all use the original ray 4920 i + 48369 t.
+/-! For agreement 179390 use the two sharp physical cuts at height 1640.
+The row and column potentials use the ray 4920 i + 48369 t.
 A lower requested order leaves more height for the middle window. -/
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -14,32 +14,32 @@ open Polynomial
 open scoped BigOperators
 open Koala6971.DiscreteResultant (slopeValue sum_trim determinant)
 
-private def leftHeight (i:ℕ):=slopeValue 4920 48369 3237476 i
-private def rightHeight (i:ℕ):=slopeValue 4920 48369 961770 i
-private def rowHeight (i:ℕ):=slopeValue 4920 48369 4199246 i
+private def leftHeight (i:ℕ):=slopeValue 4920 48369 2997476 i
+private def rightHeight (i:ℕ):=slopeValue 4920 48369 1065408 i
+private def rowHeight (i:ℕ):=slopeValue 4920 48369 4062884 i
 
 private theorem rowHeight_le (i j:ℕ):rowHeight (i + j) ≤ leftHeight i + rightHeight j:=by
-  have hl:3237476 ≤ 4920*i + 48369*leftHeight i:=by unfold leftHeight slopeValue; omega
-  have hr:961770 ≤ 4920*j + 48369*rightHeight j:=by unfold rightHeight slopeValue; omega
+  have hl:2997476 ≤ 4920*i + 48369*leftHeight i:=by unfold leftHeight slopeValue; omega
+  have hr:1065408 ≤ 4920*j + 48369*rightHeight j:=by unfold rightHeight slopeValue; omega
   unfold rowHeight slopeValue
   omega
 
-private theorem leftHeight_sum: (∑ i:Fin 11800,leftHeight i.val) = 22385:=
-  sum_trim _ _ 659 _ (by decide) (by intro i hi; unfold leftHeight slopeValue; omega) (by decide)
+private theorem leftHeight_sum: (∑ i:Fin 11800,leftHeight i.val) = 19213:=
+  sum_trim _ _ 610 _ (by decide) (by intro i hi; unfold leftHeight slopeValue; omega) (by decide)
 
-private theorem rightHeight_sum: (∑ i:Fin 19100,rightHeight i.val) = 2052:=
-  sum_trim _ _ 196 _ (by decide) (by intro i hi; unfold rightHeight slopeValue; omega) (by decide)
+private theorem rightHeight_sum: (∑ i:Fin 19100,rightHeight i.val) = 2505:=
+  sum_trim _ _ 217 _ (by decide) (by intro i hi; unfold rightHeight slopeValue; omega) (by decide)
 
-private theorem rowHeight_sum: (∑ i:Fin (11800 + 19100),rowHeight i.val) = 37521:=
-  sum_trim _ _ 854 _ (by decide) (by intro i hi; unfold rowHeight slopeValue; omega) (by decide)
+private theorem rowHeight_sum: (∑ i:Fin (11800 + 19100),rowHeight i.val) = 35136:=
+  sum_trim _ _ 826 _ (by decide) (by intro i hi; unfold rowHeight slopeValue; omega) (by decide)
 
 private def colHeight {m n:ℕ} (j:Fin (m + n)):ℕ:=
   j.addCases (fun i:Fin m => leftHeight i) (fun i:Fin n => rightHeight i)
 
 theorem resultant_order_1640 {R:Type*} [CommRing R]
     (F G:Polynomial (Polynomial R))
-    (hF: ∀ i l:ℕ,4920 * i + 48369 * l < 3237476 → (F.coeff i).coeff l = 0)
-    (hG: ∀ i l:ℕ,4920 * i + 48369 * l < 961770 → (G.coeff i).coeff l = 0) :
+    (hF: ∀ i l:ℕ,4920 * i + 48369 * l < 2997476 → (F.coeff i).coeff l = 0)
+    (hG: ∀ i l:ℕ,4920 * i + 48369 * l < 1065408 → (G.coeff i).coeff l = 0) :
     (Polynomial.X:Polynomial R) ^ 13072 ∣ Polynomial.resultant F G 11800 19100:=by
   have hf: ∀ i,(Polynomial.X:Polynomial R) ^ (leftHeight i) ∣ F.coeff i:=by
     intro i
@@ -107,21 +107,21 @@ private theorem firstLayer1640 {Γ s} (w:I → K) (P:PoleData Γ s) (L:ResidueCh
 
 private theorem secondLayer1640 {Γ s} (w:I → K) (P:PoleData Γ s) (L:ResidueChart P)
     (hh:P.H.natDegree ≤ 1640) :
-    Low6969Fat.HasRank27 w P L (Bank.second).box 896228230 376016929259104268103:=by
+    Low6969Fat.HasRank27 w P L (Bank.second).box 895884592 326703233618566003434:=by
   let h:=P.H.natDegree
-  let loss:=898315006 + 140 * h - 896228230
+  let loss:=898315006 + 140 * h - 895884592
   have room:loss ≤ P0_9_4_1.rawBase .second + 2300 * h:=by
-    change 898315006 + 140 * h - 896228230 ≤ 4410787 + 2300 * h
+    change 898315006 + 140 * h - 895884592 ≤ 4410787 + 2300 * h
     omega
   let W:Window .second h:= ⟨loss,19100,by decide,room⟩
-  have rwBase:P0_9_4_1.rawBase .second + 2300 * h - W.loss = 2324011 + 2160 * h:=by
-    change 4410787 + 2300 * h - (898315006 + 140 * h - 896228230) = _
+  have rwBase:P0_9_4_1.rawBase .second + 2300 * h - W.loss = 1980373 + 2160 * h:=by
+    change 4410787 + 2300 * h - (898315006 + 140 * h - 895884592) = _
     omega
-  apply layer_physical .second w P L W 140 896228230 376016929259104268103 0
+  apply layer_physical .second w P L W 140 895884592 326703233618566003434 0
     (by decide) (by decide) (by dsimp [W]; decide)
-  · change 898315006 + 9120 * h - (898315006 + 140 * h - 896228230) ≤ 896228230 + 8980 * h
+  · change 898315006 + 9120 * h - (898315006 + 140 * h - 895884592) ≤ 895884592 + 8980 * h
     omega
-  · change 376016929259104268103 + 262144 * ((19100 + 1) * 10697783317215) +
+  · change 326703233618566003434 + 262144 * ((19100 + 1) * 10697783317215) +
         h * Koala6971.LayerCard.cost (Bank.second).box 140 19100 0 ≤
       (19100 + 1) * moment 6820 (P0_9_4_1.rawBase .second + 2300 * h - W.loss) 1 (131071 + h) 0
     rw [rwBase,layerFee6820,affine6820]
@@ -129,7 +129,7 @@ private theorem secondLayer1640 {Γ s} (w:I → K) (P:PoleData Γ s) (L:ResidueC
     omega
 
 private def cfg1640:Koala6971.HeightFactors.Profile:=
-  ⟨1640,896228230,376016929259104268103,
+  ⟨1640,895884592,326703233618566003434,
     by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
 
 end
@@ -263,10 +263,10 @@ private theorem line_degree_80L (Q:Row 3) (T U:Polynomial Geom) (t:ℕ)
 
 private theorem raw_locator_order_80L (w:I → K) (H res T:Polynomial Geom) (t k:ℕ) (Q:Row 3)
     (hT:T.natDegree ≤ 131071)
-    (hhits: ∃ A:Finset I,179438 ≤ A.card ∧
+    (hhits: ∃ A:Finset I,179390 ≤ A.card ∧
       ∀ i ∈ A,(H * T + res).eval (embed (node i)) = embed (w i))
     (hc:RawContact 5000 w H res Q) (hQ:RawCut t Q)
-    (hcut:t + 48369 * k < 5000 * 179438) :
+    (hcut:t + 48369 * k < 5000 * 179390) :
     LowerOrder (MvPolynomial.map inclX Q) (trajectory T) (k + 1):=by
   classical
   obtain ⟨B,hB,hhits⟩:=hhits
@@ -301,10 +301,10 @@ private theorem raw_locator_order_80L (w:I → K) (H res T:Polynomial Geom) (t k
   exact ho a (MvPolynomial.support_map_subset _ _ ha)
 
 private theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179438 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179390 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (L:ResidueChart P)
     {box t F} (hF:Source w P L box t F) {γ} (hγ:γ ∈ Γ)
-    (hh:P.H.natDegree ≤ cap) {d:ℕ} (hd:t + d ≤ 5000 * 179438) :
+    (hh:P.H.natDegree ≤ cap) {d:ℕ} (hd:t + d ≤ 5000 * 179390) :
     OrderAtHeight80 cap (K1_13_4.toGeneric F) (inclConst (P.z γ)) (trajectory (extend (s γ))) d:=by
   set z:=inclConst (P.z γ)
   set y:=trajectory (extend (s γ))
@@ -316,7 +316,7 @@ private theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Po
     ext i; cases i <;> simp [a,b]
   have hdis: ∀ i,i ∉ a.support ∨ i ∉ b.support:=by
     intro i; cases i <;> simp [a,b,Finsupp.mem_support_iff]
-  have hlt:t + (3 * cap) * m none + 48369 * m.some.degree < 5000 * 179438:=by
+  have hlt:t + (3 * cap) * m none + 48369 * m.some.degree < 5000 * 179390:=by
     change (3 * cap) * m none + 48369 * m.some.degree < d at hm
     omega
   have hD:=seed_motion w P L hh box t F hF (m none)
@@ -325,7 +325,7 @@ private theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Po
   obtain ⟨T,hT,hST⟩:=L.quotient γ hγ
   change extend (s γ) = P.H * T + res at hST
   obtain ⟨A,hA,hhits⟩:=hw γ hγ
-  have hhit: ∃ B:Finset I,179438 ≤ B.card ∧
+  have hhit: ∃ B:Finset I,179390 ≤ B.card ∧
       ∀ i ∈ B,(P.H * T + res).eval (embed (node i)) = embed (w i):=by
     refine ⟨A,hA,fun i hi => ?_⟩
     rw [← hST,extend,Polynomial.eval_map,Polynomial.eval₂_at_apply,hhits i hi]
@@ -354,9 +354,9 @@ private theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Po
   exact hcoef
 
 private theorem filtered_order_80L {cap cut d:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179438 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179390 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (L:ResidueChart P) (hh:P.H.natDegree ≤ cap)
-    (bound:cut + d ≤ 5000 * 179438) (G:PhysicalRow)
+    (bound:cut + d ≤ 5000 * 179390) (G:PhysicalRow)
     (hG:G ∈ Koala6971.HeightContact.filteredRows w P L cap cut) {γ} (hγ:γ ∈ Γ) :
     OrderAtHeight80 cap (K1_13_4.toGeneric G) (inclConst (P.z γ)) (trajectory (extend (s γ))) d:=by
   let z:=inclConst (P.z γ)
@@ -450,7 +450,7 @@ private theorem mixedOrder80_cancel {cap:ℕ} (positive:0 < 3 * cap) (A B:Generi
 
 private theorem eliminate_common_80 {cap first second:ℕ} (positive:0 < 3 * cap)
     (Γ:Finset K) (z:K → Geom) (S:K → Polynomial Geom) (hzinj:Function.Injective z)
-    {F G:GenericRow} (D:CommonPair F G)
+    {F G:GenericRow} (D:CommonPair70 F G)
     (hOrders: ∀ γ ∈ Γ,
       OrderAtHeight80 cap F (inclConst (z γ)) (trajectory (S γ)) first ∧
       OrderAtHeight80 cap G (inclConst (z γ)) (trajectory (S γ)) second) :
@@ -483,18 +483,18 @@ private theorem eliminate_common_80 {cap first second:ℕ} (positive:0 < 3 * cap
   let R:Lower:= ∏ f ∈ D.moving,r f
   have Pn:P ≠ 0:=Finset.prod_ne_zero_iff.mpr qn
   have Rn:R ≠ 0:=Finset.prod_ne_zero_iff.mpr rn
-  have Pt:P.totalDegree ≤ 52:=by
-    change (∏ f ∈ D.fixed,q f).totalDegree ≤ 52
+  have Pt:P.totalDegree ≤ 60:=by
+    change (∏ f ∈ D.fixed,q f).totalDegree ≤ 60
     rw [total_prod _ _ qn]
     calc _ = ∑ f ∈ D.fixed,jetTotal f:=Finset.sum_congr rfl qt
       _ ≤ _:=by simpa only [jetTotal,MvPolynomial.weightedTotalDegree_prod _ _ _ fix_ne] using D.fixed_total
-  have Pi:lowerIndex P ≤ 14:=by
-    change lowerIndex (∏ f ∈ D.fixed,q f) ≤ 14
+  have Pi:lowerIndex P ≤ 35:=by
+    change lowerIndex (∏ f ∈ D.fixed,q f) ≤ 35
     rw [index_prod _ _ qn]
     calc _ = ∑ f ∈ D.fixed,jetIndex f:=Finset.sum_congr rfl qi
       _ ≤ _:=by simpa only [jetIndex,MvPolynomial.weightedTotalDegree_prod _ _ _ fix_ne] using D.fixed_index
-  have Rt:R.totalDegree ≤ 272:=by
-    change (∏ f ∈ D.moving,r f).totalDegree ≤ 272
+  have Rt:R.totalDegree ≤ 264:=by
+    change (∏ f ∈ D.moving,r f).totalDegree ≤ 264
     rw [total_prod _ _ rn]
     calc _ ≤ ∑ f ∈ D.moving,(2 * combinedSeed) * jetTotal f:=
           Finset.sum_le_sum fun f hf => (rt f hf).trans
@@ -504,8 +504,8 @@ private theorem eliminate_common_80 {cap first second:ℕ} (positive:0 < 3 * cap
             simp only [jetTotal,MvPolynomial.weightedTotalDegree_prod _ _ _ mov_ne]
             ring
       _ ≤ _ := Nat.mul_le_mul_left 2 D.moving_total_seed
-  have Ri:lowerIndex R ≤ 87:=by
-    change lowerIndex (∏ f ∈ D.moving,r f) ≤ 87
+  have Ri:lowerIndex R ≤ 66:=by
+    change lowerIndex (∏ f ∈ D.moving,r f) ≤ 66
     rw [index_prod _ _ rn]
     calc _ ≤ ∑ f ∈ D.moving,((2 * combinedSeed) * jetIndex f + seedDegree f):=by
           apply Finset.sum_le_sum; intro f hf
@@ -523,10 +523,10 @@ private theorem eliminate_common_80 {cap first second:ℕ} (positive:0 < 3 * cap
   refine ⟨book,P * R,fun _ h => (mem_seedBook.mp h).1,hbook,mul_ne_zero Pn Rn,?_,?_,?_⟩
   · simp only [← MvPolynomial.weightedTotalDegree_one] at Pt Rt ⊢
     rw [MvPolynomial.weightedTotalDegree_mul _ _ _ Pn Rn]
-    exact (Nat.add_le_add Pt Rt).trans (show 52 + 272 ≤ 324 by decide)
+    exact (Nat.add_le_add Pt Rt).trans (show 60 + 264 ≤ 324 by decide)
   · simp only [lowerIndex_eq_weighted] at Pi Ri ⊢
     rw [MvPolynomial.weightedTotalDegree_mul _ _ _ Pn Rn]
-    exact (Nat.add_le_add Pi Ri).trans (show 14 + 87 ≤ 101 by decide)
+    exact (Nat.add_le_add Pi Ri).trans (show 35 + 66 ≤ 101 by decide)
   · intro γ hγ hnot
     let a:=inclConst (z γ)
     let y:=trajectory (S γ)
@@ -641,12 +641,12 @@ def RayOrder (h a b r:ℕ):Prop:=
     (Polynomial.X:Polynomial GenericX)^r ∣ resultant F G 11800 19100
 
 theorem common_contact {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179438 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179390 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (L:ResidueChart P) (cfg:Koala6971.HeightFactors.Profile)
     (hh:P.H.natDegree ≤ cfg.height) {cut a b r:ℕ}
     (left:HasRank27 w P L firstBox cut 1)
     (right:HasRank27 w P L secondBox cfg.cut cfg.rank)
-    (ca:cut + a ≤ 5000 * 179438) (cb:cfg.cut + b ≤ 5000 * 179438)
+    (ca:cut + a ≤ 5000 * 179390) (cb:cfg.cut + b ≤ 5000 * 179390)
     (det:RayOrder cfg.height a b r):Koala6979.Finish14.Contact Γ s r:=by
   obtain ⟨f,ind,memb⟩:=left
   let i:Fin 1:=0
@@ -688,10 +688,10 @@ theorem common_contact {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
         (order80_pad J.b ho.2))
 
 theorem contact1640 {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179438 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179390 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (hh:P.H.natDegree ≤ 1640):Koala6979.Finish14.Contact Γ s 13072:=by
   obtain ⟨L⟩:=K1_13_4_1.proof Γ s P
-  exact common_contact hw P L cfg1640 hh (a:=3237476) (b:=961770) (r:=13072)
+  exact common_contact hw P L cfg1640 hh (a:=2997476) (b:=1065408) (r:=13072)
     (firstLayer1640 w P L hh) (secondLayer1640 w P L hh) (by decide) (by decide)
     (resultant_order_1640 (R:=GenericX))
 
@@ -707,7 +707,7 @@ open scoped Polynomial BigOperators Classical
 
 section Family
 variable {u:P1.Words} {del:Finset I} {Γ:Finset K}
-variable (M:P1.ModelAt 34339 u del) (F:P1.FamilyAt 179438 M Γ)
+variable {C₀ N : ℕ} (M:P1.ModelAt C₀ u del) (F:P1.FamilyAt N M Γ)
 
 /-- The bound is valid even if a marked scalar is zero. -/
 theorem scalar_degree (γ:K) (hγ:γ ∈ Γ) :
@@ -765,11 +765,11 @@ theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1640) :
     simpa only [extend,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C]
       using div.trans (Polynomial.map_dvd embed hd)
 
-theorem family_contact1640 (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1640) :
+theorem family_contact1640 (ha : 179390 ≤ N) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1640) :
     Koala6979.Finish14.Contact Γ F.scalar 13072:=by
   obtain ⟨P,hdeg,_⟩:=pole_of_family M F lo hi
   exact contact1640 (w:=M.word) (fun γ h =>
-    ⟨(F.mark γ h).bad.support,(F.mark γ h).bad.agreement,(F.mark γ h).scalar_hits⟩) P (by omega)
+    ⟨(F.mark γ h).bad.support,ha.trans (F.mark γ h).bad.agreement,(F.mark γ h).scalar_hits⟩) P (by omega)
 
 end Family
 end

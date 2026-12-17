@@ -158,13 +158,14 @@ theorem cut_box {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
     exact fun m hm => Join03.columns_box m (hs hm)
   exact Koala6978.Jet4.Subcase2bCore.mem_box4Submodule_iff.mp hm
 
-/-- The fourth layer saves three widths. Converting to physical weight adds
-221 per jet factor, with at most 32160 factors in each monomial. -/
+/-- The fourth layer saves three widths. The physical weight adds
+960 per jet factor, with at most 32160 factors in each monomial. -/
 theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
     K1_13.TrueWeightLE Q 4337245410:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hq.1.1 m hm).1
-  have hw: (Q.coeff m).natDegree + Part21.wt m < 4306371810:=hq.2 m hm
+  have hw: (Q.coeff m).natDegree + Part21.wt m < 4306371810:=
+    (hq.2 m hm).trans_le (by decide)
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold Part21.wt at hw
   rw [Finsupp.sum_fintype _ _ (fun _ => by simp)] at hb

@@ -17,23 +17,23 @@ open ProximityPrize.Benchmark
 noncomputable section
 
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 163626493747601
-abbrev mcaCap : ℕ := 274817101617647486
-abbrev rankFee : ℕ := 73166328251153
-abbrev fullAnchorFee : ℕ := 73166328533611
+abbrev listCap : ℕ := 187576992677349
+abbrev mcaCap : ℕ := 274793151118717738
+abbrev rankFee : ℕ := 73289909224238
+abbrev fullAnchorFee : ℕ := 73289909506841
 abbrev lowEnd : ℕ := 1640
 abbrev midStart : ℕ := 1641
-abbrev farStart : ℕ := 3216
+abbrev farStart : ℕ := 3301
 
 def anchorReserve (w : ℕ) : ℕ :=
-  2130706433 * ((34339 - w) / 2) + 34339 + 262144 + 1
+  2130706433 * ((34397 - w) / 2) + 34397 + 262144 + 1
 
 def windowBudget (w : ℕ) : ℕ :=
   mcaCap - rankFee - anchorReserve w
 
-abbrev lowBudget7000 : ℕ := 274707353190351672
-abbrev midBudget7000 : ℕ := 274709100369626732
-abbrev farBudget7000 : ℕ := 274710779366295936
+abbrev lowBudget7000 : ℕ := 274683217319962224
+abbrev midBudget7000 : ℕ := 274684964499237284
+abbrev farBudget7000 : ℕ := 274686732985576674
 
 def RankDirectionStep : Prop :=
   ∀ (u : Words) (Γ : Finset K),
@@ -48,12 +48,12 @@ def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
     AnchoredFamily M Γ → lo ≤ M.overhead → M.overhead ≤ hi → Γ.card ≤ cap
 
 def LowWindow1640 : Prop := WindowBound 1 1640 lowBudget7000
-def MiddleWindow3215 : Prop := WindowBound 1641 3215 midBudget7000
-def FarWindow34339 : Prop := WindowBound 3216 34339 farBudget7000
+def MiddleWindow3215 : Prop := WindowBound 1641 3300 midBudget7000
+def FarWindow34339 : Prop := WindowBound 3301 34397 farBudget7000
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
-  have hsub : (34339 - w) / 2 ≤ (34339 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
+  have hsub : (34397 - w) / 2 ≤ (34397 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
   have hmul := Nat.mul_le_mul_left 2130706433 hsub
   omega
 
@@ -80,7 +80,7 @@ theorem windowBudget_1_eq : windowBudget 1 = lowBudget7000 := by
 theorem windowBudget_1641_eq : windowBudget 1641 = midBudget7000 := by
   unfold windowBudget anchorReserve; decide
 
-theorem windowBudget_3216_eq : windowBudget 3216 = farBudget7000 := by
+theorem windowBudget_3216_eq : windowBudget 3301 = farBudget7000 := by
   unfold windowBudget anchorReserve; decide
 
 theorem rank_direction_step : RankDirectionStep :=
@@ -88,7 +88,7 @@ theorem rank_direction_step : RankDirectionStep :=
 
 theorem mark_bound_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34339 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34397 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
     MarkBound mcaCap := by
   intro u Γ hΓ
@@ -116,21 +116,21 @@ theorem mark_bound_of_positive_cover
 
 theorem protocol_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34339 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34397 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
-    ProtocolClaim 7000 230 729 :=
+    ProtocolClaim 7003 279 884 :=
   claim_of_marks (mark_bound_of_positive_cover hPos)
 
 theorem protocol_of_three_bands
     (hLow : LowWindow1640) (hMid : MiddleWindow3215) (hFar : FarWindow34339) :
-    ProtocolClaim 7000 230 729 := by
+    ProtocolClaim 7003 279 884 := by
   apply protocol_of_positive_cover
   intro u D M Γ hFam hlo hhi
   by_cases h1 : M.overhead ≤ 1640
   · exact ⟨1, hlo, (hLow u D M Γ hFam hlo h1).trans_eq windowBudget_1_eq.symm⟩
-  · by_cases h2 : M.overhead ≤ 3215
+  · by_cases h2 : M.overhead ≤ 3300
     · exact ⟨1641, by omega, (hMid u D M Γ hFam (by omega) h2).trans_eq windowBudget_1641_eq.symm⟩
-    · exact ⟨3216, by omega, (hFar u D M Γ hFam (by omega) hhi).trans_eq windowBudget_3216_eq.symm⟩
+    · exact ⟨3301, by omega, (hFar u D M Γ hFam (by omega) hhi).trans_eq windowBudget_3216_eq.symm⟩
 
 end
 end Koala7000.Closing

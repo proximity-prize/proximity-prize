@@ -10,7 +10,7 @@ set_option maxRecDepth 24000
 # Static Differential Curve, Lower-Order, Moving-Value, and Special-Component Bounds (`StaticDiff7000.lean`)
 
 Provides the elementary algebraic and differential shift-counting bounds in `Poly4 = K_X[Y, Z, E, z]`
-(`0 = Y, 1 = Z, 2 = E, 3 = z`) needed by the two-donor cascade on `1641 ≤ m ≤ 3215` at `T = 179438`:
+(`0 = Y, 1 = Z, 2 = E, 3 = z`) needed by the two-donor cascade on `1641 ≤ m ≤ 3300` at `T = 179409`:
 
 1. **Base-field derivation `dX : BaseField → BaseField`** and ordinary-jet differential operators
    `D_h`, separant `S = ∂_{Y_h} R'`, flow operator `V = S D_h + B_1 ∂_{Y_h}`, derivative numerators
@@ -45,11 +45,11 @@ noncomputable local instance : CommRing Poly4 := inferInstance
 
 /-! ### 1. Constants, `z`-Free Support, and Static Jet Point -/
 
-abbrev T7000 : ℕ := 179438
+abbrev T7000 : ℕ := 179409
 abbrev n7000 : ℕ := 262144
 abbrev b7000 : ℕ := 131071
 
-/-- Static curve constant `C_stat(k) = max(4k, 2 + ceil(2k(n - T)/(T - k)))` at `T = 179438`. -/
+/-- Static curve constant `C_stat(k) = max(4k, 2 + ceil(2k(n - T)/(T - k)))` at `T = 179409`. -/
 def Cstat (k : ℕ) : ℕ :=
   max (4 * k) (2 + (2 * k * (n7000 - T7000) + (T7000 - k) - 1) / (T7000 - k))
 
@@ -1540,8 +1540,8 @@ theorem static_curve_count_constY {h A : ℕ} {u del} (M : P1.ModelAt h u del) {
   exact F.distinct (hsub ha) (hsub hb)
     (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
 
-theorem static_curve_count_gen {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem static_curve_count_gen {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap3} (hCh : Chamber3 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2))
@@ -1769,8 +1769,8 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset
 
 /-- Specialization of `static_curve_count_gen` to `staticJetPoint`, handling constant-`Y` curves
 automatically when `1 ≤ P.1` and `1 ≤ curveDeg C (P, 0)` (or when `Y` is nonconstant on `C`). -/
-theorem static_curve_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem static_curve_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap3} (hCh : Chamber3 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2))
@@ -1809,8 +1809,8 @@ lemma M3_lower_sq (d : ℕ) : M3 (d, d, 0) (d, d, 0) (1, 1, 1) = (d : ℤ) ^ 2 :
 
 /-- For an irreducible `z`-free, `E`-free polynomial `F ∈ Poly4` of `(Y, Z)`-degree `d`
 (`1 ≤ d < p7000`), shifts on `F = 0` number at most `Cstat k * d^2`. -/
-theorem static_lower_irred_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem static_lower_irred_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
     {R : Poly4} (hirr : Irreducible R)
     (hRcap : HasCap3 ((d, d, 0), 0) R)
@@ -2164,8 +2164,8 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Fins
 /-- **Static Lower-Order (`E`-Free) Bound (`static_lower_count`):**
 Any nonzero `z`-free, `E`-free polynomial `R ∈ Poly4` of `(Y, Z)`-degree `≤ d0 < p7000`
 has at most `cpConst k * d0^2` retained shifts. -/
-theorem static_lower_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem static_lower_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {d0 : ℕ} (hdp : d0 < p7000)
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap3 ((d0, d0, 0), 0) R)
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
@@ -2596,7 +2596,7 @@ Given a nonzero `(Z, E)`-free polynomial `R ∈ Poly4` (`HasCap3 ((d, 0, 0), a) 
 `z`-height `a < p7000`, the number of retained shifts whose `jetPoint` lies on `R = 0` is at most
 `a + p7000 * d`. Proved via evaluation at a root `α ∈ L` of the second pole block `Dpole.block 1`,
 nonconstant Mobius substitution `Y = -v * q_1 / (a_0 + v * a_1)`, and Frobenius graph `v = z^p`. -/
-theorem moving_value_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
+theorem moving_value_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
@@ -3422,8 +3422,8 @@ lemma one_le_mixedDeg3_J0J0_of_vertical_surf {cs : Fin 4 → Class3} (hc : Cover
 
 /-- Any nonzero `z`-free polynomial `R ∈ C` of cap `(P, 0)` with `P.1 < p7000` on a 1D prime `C`
 bounds shifts on `C` by `Cstat k * curveDeg C (P, 0)`. -/
-theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap3} (hCh : Chamber3 P) (hPlt : P.1 < p7000)
     (hdeg_pos : 1 ≤ curveDeg C (P, 0))
@@ -3907,8 +3907,8 @@ lemma zCoeff_mem_of_isProductZ {S : Ideal Poly4} (hprod : IsProductZ S) {f : Pol
 If `S` is a 2D `z`-product prime containing a nonzero polynomial `P1` of cap `(p1, a1)` (with `Chamber3 p1`,
 `1 ≤ p1.2.2`, `p1.1 < p7000`), and `X 3 ∉ S`, then shifts on `S` cost at most
 `Cstat k * mixedDeg3 cs S {2, 3}` where `cs 2 = UClass` and `cs 3 = (p1, 0)`. -/
-theorem product_1D_surface_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem product_1D_surface_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {cs : Fin 4 → Class3} (hc : CoversCoords cs) (hch : ∀ j, Chamber3 (cs j).1)
     (hcov3 : leClass3 unitClass3 (addClass3 (cs 1) (addClass3 (cs 2) (cs 0))))
     {p1 : Cap3} {a1 : ℕ} (hCh1 : Chamber3 p1) (hp1_u : 1 ≤ p1.2.2) (hp1_lt : p1.1 < p7000)
@@ -5831,7 +5831,7 @@ If `S` is a non-vertical 2D prime (`z` free) on which `Y` is algebraic over `K_X
 depending only on `(Y, z)`), and `mixedDeg3 csY S {2, 3} < p7000` (with `csY 2 = J0Class`, `csY 3 = Y0Class`,
 `csU 2 = J0Class`, `csU 3 = UClass`), then shifts on `S` cost at most
 `mixedDeg3 csY S {2, 3} + p7000 * mixedDeg3 csU S {2, 3}`. -/
-theorem algY_surface_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
+theorem algY_surface_count {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
@@ -6128,4 +6128,3 @@ theorem algY_surface_count {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
 
 end
 end Koala7000.StaticDiff
-

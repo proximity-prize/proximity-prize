@@ -48,17 +48,26 @@ theorem price_contact {s : K → K[X]} {w : I → K} {r : ℕ} (high : 13072 ≤
   have used : (Γ ∩ E).card ≤ 59600 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem family_contact (M : P1.ModelAt 34339 u D) (F : P1.FamilyAt 179438 M Γ)
+theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179390 ≤ N)
     (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1640) : Contact Γ F.scalar 13072 :=
-  Koala7000.Height1640.family_contact1640 M F lo hi
+  Koala7000.Height1640.family_contact1640 M F ha lo (by omega)
 
-theorem priced (M : P1.ModelAt 34339 u D) (F : P1.FamilyAt 179438 M Γ)
+theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179390 ≤ N)
     (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1640) :
     Γ.card ≤ 274666745780426394 :=
-  price_contact (le_refl 13072) (Part19.messages_of_family M F hi) (family_contact M F lo hi)
+  by
+    have hm : Part19.Messages6979 M.word Γ F.scalar := by
+      refine ⟨F.distinct, ?_, ?_⟩
+      · intro γ hγ
+        have := Koala7000.Height1640.scalar_degree M F γ hγ
+        omega
+      · intro γ hγ
+        exact ⟨(F.mark γ hγ).bad.support, ha.trans (F.mark γ hγ).bad.agreement,
+          (F.mark γ hγ).scalar_hits⟩
+    exact price_contact (le_refl 13072) hm (family_contact M F ha lo hi)
 
 theorem through1640 : Part01.WindowBound 1 1640 274666745780426394 :=
-  fun _ _ M _ F lo hi => priced M F lo hi
+  fun _ _ M _ F lo hi => priced M F (by decide) lo hi
 
 end
 end Koala7000.Finish14
@@ -69,6 +78,6 @@ namespace Koala7000.Closing
 
 theorem low_window_7000 : LowWindow1640 := by
   intro u D M Γ F hlo hhi
-  exact (Koala7000.Finish14.priced M F hlo hhi).trans (by decide)
+  exact (Koala7000.Finish14.priced M F (by decide) hlo (by omega)).trans (by decide)
 
 end Koala7000.Closing

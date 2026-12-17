@@ -9,13 +9,13 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- Certified 70.00-bit KoalaBear^6 IRS reduction lower bound at radius 230/729
-(agreement 179438, errors 82706). Low overheads [1, 1640] are closed by joint
-degree/contact bounds; middle overheads [1641, 3215] by two-pole floor-before-Frobenius
+/-- Certified 70.03-bit KoalaBear^6 IRS reduction lower bound at radius 279/884
+(agreement 179409, errors 82735). Low overheads [1, 1640] are closed by joint
+degree/contact bounds; middle overheads [1641, 3300] by two-pole floor-before-Frobenius
 cascades coupled with tame Hirzebruch-Jung resolution, Castelnuovo contraction,
-Cech Hodge index, and isolated-jet bounds; high overheads [3216, 34339] by terminal
+Cech Hodge index, and isolated-jet bounds; high overheads [3301, 34397] by terminal
 geometric rectangles. -/
-theorem candidate : ProtocolClaim 7000 230 729 :=
+theorem candidate : ProtocolClaim 7003 279 884 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7000.MiddleWindow7000.middle_window_3215

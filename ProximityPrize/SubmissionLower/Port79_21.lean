@@ -325,7 +325,7 @@ end TaylorRanks
 
 /-- Low-window specialization with no use of an earlier agreement threshold. -/
 theorem family_layers {cap:ℕ} {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 179438 M Γ) (hh:M.overhead ≤ 1640) :
+    {M:P1.ModelAt cap u del} (F:P1.FamilyAt 179390 M Γ) (hh:M.overhead ≤ 1640) :
     Antitone (U M.word) ∧
     mass ≤ (∑ r ∈ Finset.Icc 1 layers,Module.finrank GenericField (U M.word r)) ∧
     (∀ r,Module.finrank GenericField (U M.word r) ≤ slots) ∧

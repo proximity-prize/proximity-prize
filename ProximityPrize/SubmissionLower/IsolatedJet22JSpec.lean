@@ -10,7 +10,7 @@ set_option autoImplicit false
 # Isolated-Jet Curve Counting Interface (`IsolatedJet22JSpec.lean`)
 
 Shared Lean 4.36.0 interface for Theorem 22.J (isolated-jet curve counting in the normalized
-two-pole chart at `T = 179438`, `1641 ≤ M.overhead ≤ 3215`) between:
+two-pole chart at `T = 179409`, `1641 ≤ M.overhead ≤ 3300`) between:
 - Stream A (`M4`: `Bezout3Cap7000`, `FloorBeforeFrob7000`, `Cascade26A`, `MiddleWindow7000`),
   which consumes `IsolatedJet22JSpec` as a hypothesis to close `Koala7000.Closing.MiddleWindow3215`;
 - Stream B (`M5`: `IsolatedJet22J7000`), which proves `IsolatedJet22JSpec`.
@@ -141,14 +141,14 @@ structure IsolatedCurve22J (k : ℕ) (L0 : ℕ × ℕ × ℕ) (C : Ideal Poly4) 
       (Ideal.span {P 0, P 1, P 2}).IsMinimalPrime (C.map toPoly3Z)
 
 /-- **Theorem 22.J Interface (`IsolatedJet22JSpec`):**
-For every anchored model/family `(M, F)` at `T = 179438` with `1641 ≤ M.overhead ≤ 3215`,
+For every anchored model/family `(M, F)` at `T = 179409` with `1641 ≤ M.overhead ≤ 3300`,
 every generically isolated non-vertical nonconstant-value curve `C` satisfying `IsolatedCurve22J`,
 and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
 `10000 * Γ_C.card ≤ Kcost0 (131071 + M.overhead.toNat) L0.1 * deg3Cap C L0`. -/
 def IsolatedJet22JSpec : Prop :=
-  ∀ {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179438 M Γ),
-    1641 ≤ M.overhead → M.overhead ≤ 3215 →
+  ∀ {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179409 M Γ),
+    1641 ≤ M.overhead → M.overhead ≤ 3300 →
     ∀ (L0 : ℕ × ℕ × ℕ) (C : Ideal Poly4),
       IsolatedCurve22J (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),

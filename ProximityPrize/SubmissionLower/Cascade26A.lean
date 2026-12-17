@@ -11,7 +11,7 @@ set_option backward.isDefEq.respectTransparency false
 # Two-Donor Decoupled Cascade (`26.C`) and 10-Stage Abel Ladder (`Cascade26A.lean`)
 
 Formalizes the two-donor decoupled cascade bound `(26.C)` and the 10-stage Abel prefix-max
-ladder for KoalaBear 70.00 bits (`T = 179438`, `1641 ≤ M.overhead ≤ 3215`), parameterized by
+ladder for KoalaBear 70.03 bits (`T = 179409`, `1641 ≤ M.overhead ≤ 3300`), parameterized by
 `Koala7000.IsolatedJet22J.IsolatedJet22JSpec`:
 
 1. Computable pure-`Nat` ceiling-safe ordinary-basis rates (`pairRatesNat`) and 10-stage Abel
@@ -1213,33 +1213,33 @@ private lemma Kcost0_mono_k {kM k L : ℕ} (hk : kM ≤ k) (hguard : 8 * k * L <
       10000 * (2 * n1 * n1 + 4 * p7000 * (p7000 + n1)) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 
-private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134286) (hk : kM ≤ k) :
+private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134371) (hk : kM ≤ k) :
     Cstat kM ≤ Cstat k := by
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 179438 := rfl
-    have hdiff : n7000 - T7000 = 82706 := by decide
+    have hT : T7000 = 179409 := rfl
+    have hdiff : n7000 - T7000 = 82735 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 45152 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 45038 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 45152 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 45038 := by
         rw [hdiff]
-        have h1 : 2 * kM * 82706 + 90304 ≤ 4 * kM * 45152 := by
-          have hA : 2 * kM * 82706 = 165412 * kM := by ring
-          have hB : 4 * kM * 45152 = 180608 * kM := by ring
+        have h1 : 2 * kM * 82735 + 90076 ≤ 4 * kM * 45038 := by
+          have hA : 2 * kM * 82735 = 165470 * kM := by ring
+          have hB : 4 * kM * 45038 = 180152 * kM := by ring
           rw [hA, hB]
-          have hC : 90304 ≤ 15196 * kM :=
-            le_trans (by decide : 90304 ≤ 15196 * 131071) (Nat.mul_le_mul_left 15196 hkM_lo)
-          calc 165412 * kM + 90304 ≤ 165412 * kM + 15196 * kM := Nat.add_le_add_left hC _
-            _ = 180608 * kM := by ring
-        have h2 : (4 * kM - 2) * 45152 + 90304 = 4 * kM * 45152 := by
-          calc (4 * kM - 2) * 45152 + 90304
-              = (4 * kM - 2) * 45152 + 2 * 45152 := rfl
-            _ = (4 * kM - 2 + 2) * 45152 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 45152 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 90076 ≤ 14682 * kM :=
+            le_trans (by decide : 90076 ≤ 14682 * 131071) (Nat.mul_le_mul_left 14682 hkM_lo)
+          calc 165470 * kM + 90076 ≤ 165470 * kM + 14682 * kM := Nat.add_le_add_left hC _
+            _ = 180152 * kM := by ring
+        have h2 : (4 * kM - 2) * 45038 + 90076 = 4 * kM * 45038 := by
+          calc (4 * kM - 2) * 45038 + 90076
+              = (4 * kM - 2) * 45038 + 2 * 45038 := rfl
+            _ = (4 * kM - 2 + 2) * 45038 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 45038 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1248,21 +1248,21 @@ private lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM 
     omega
   rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk) (le_max_left _ _)
 
-private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134286) :
+private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134371) :
     cpConst kM ≤ cpConst k := by
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 179438 := rfl
-    have hdiff : n7000 - T7000 = 82706 := by decide
+    have hT : T7000 = 179409 := rfl
+    have hdiff : n7000 - T7000 = 82735 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 45152 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 45038 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 45152 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 45038 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 82706 (show 2 * kM + 8 ≤ 2 * 134286 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 82735 (show 2 * kM + 8 ≤ 2 * 134371 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega
@@ -1271,13 +1271,13 @@ private lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134286) :
   rw [hcp_eq]; exact le_max_left _ _
 
 /-- **Theorem `(26.C)`: Two-Donor Decoupled Cascade Pair Bound (`cascade_pair_bound`).**
-Given an anchored model/family `(M, F)` at `T = 179438` (`1641 ≤ M.overhead ≤ 3215`),
+Given an anchored model/family `(M, F)` at `T = 179409` (`1641 ≤ M.overhead ≤ 3300`),
 coprime polynomials `(P1, P2)` (`P1` irreducible of class `x ≤ xbar`, `P2` of class `y`, `¬ P1 ∣ P2`),
 two static-stripped symmetric donors `(H0', C0, B0, g0)` and `(H1', C1, B1, g1)` vanishing with all
 mixed Hasse tests on every shift `γ ∈ Γ_pair`, and `IsolatedJet22JSpec`, the retained shift count
 on `V(P1, P2)` satisfies `(Γ_pair.card : ℚ) ≤ ∑ i : Fin 4, pairRatesNat ... i * coord4 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec)
@@ -2963,24 +2963,20 @@ private lemma exists_primitive_source2_of_poly4 {θ : Poly4} (hθ_ne : θ ≠ 0)
   apply mul_left_cancel₀ hC_ne
   rw [← hmap_fac, ← mul_assoc, ← map_mul, mul_div_cancel₀ _ hg_inc_ne]
 
-/-- **Stage-9 Moving Positive-`E` Partner (`anchor25q_partner_of_posE_prime`):**
-For an irreducible moving positive-`E` prime `θ` (`u_θ ≥ 1`, `a_θ ≥ 1`) with `θ^9 ∣ sourceToPoly4 (P1 8)`
-where `P1 8 ∈ TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + m) W8` satisfies the `Anchor25Q` ceiling
-bounds, produces a nonzero coprime 1-pole partner `G4 : Poly4` of cap
-`((260 + (exactClass3 θ).1.1, 78 + w8 / 9, 32 + (exactClass3 θ).1.2.2), 4000000 + (exactClass3 θ).2)` vanishing on all shifts where `θ` vanishes. -/
-theorem anchor25q_partner_of_posE_prime {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+/-- A regular quotient witness and the exceptional derivative together cover the
+retained points of a moving positive-E prime. Each is coprime to the prime. -/
+theorem anchor25q_partner_of_posE_prime {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     {D8 w8 t8 u8 A8 W8 : ℕ} {P8 : Source2} (hP8_ne : P8 ≠ 0)
     (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
-    (hD8 : D8 / 9 ≤ 24) (hw8 : w8 / 9 ≤ 7) (hu8 : u8 / 9 ≤ 3) (hA8 : A8 / 9 ≤ 3000) (hW8 : (W8 - 1) / 9 ≤ 3350000)
+    (hD8 : D8 / 9 ≤ 24) (hw8 : w8 / 9 ≤ 7) (hu8 : u8 / 9 ≤ 3) (hA8 : A8 / 9 ≤ 3650) (hW8 : (W8 - 1) / 9 ≤ 3400000)
     {θ : Poly4} (hθ_irr : Irreducible θ)
     (hu_pos : 1 ≤ (exactClass3 θ).1.2.2) (ha_pos : 1 ≤ (exactClass3 θ).2)
     (hdvd9 : θ ^ 9 ∣ sourceToPoly4 P8) :
-    ∃ G4 : Poly4,
-      ¬ (θ ∣ G4) ∧
-      HasCap3 ((260 + (exactClass3 θ).1.1, 78 + w8 / 9, 32 + (exactClass3 θ).1.2.2), 4000000 + (exactClass3 θ).2) G4 ∧
+    ∃ G4 E4 : Poly4, ¬ (θ ∣ G4) ∧ ¬ (θ ∣ E4) ∧
+      HasCap3 ((274, 82, 34), 4000000) G4 ∧ HasCap3 ((24, 7, 3), 3650) E4 ∧
       ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) θ = 0 →
-        MvPolynomial.eval (jetPoint M F γ) G4 = 0 := by
+        MvPolynomial.eval (jetPoint M F γ) G4 = 0 ∨ MvPolynomial.eval (jetPoint M F γ) E4 = 0 := by
   obtain ⟨θ0, c, hc_ne, hθ0_1p, hθ0_prim, hθ0_eq⟩ := exists_primitive_source2_of_poly4 hθ_irr.ne_zero
   have hP8_1p : Koala7000.Anchor25Q.IsOnePole P8 :=
     Koala7000.Anchor25Q.isOnePole_of_rect (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hP8_amb)
@@ -3068,35 +3064,34 @@ theorem anchor25q_partner_of_posE_prime {u del} (M : P1.ModelAt 34339 u del) {Γ
     rw [exactClass3, MvPolynomial.degreeOf_eq_sup]
     exact hsup_match (fun s => s 3) (fun s => s 3) (fun _ => rfl) (fun _ _ => rfl)
   have hb_eq : Koala7000.Anchor25QCert.b7000 = b7000 := rfl
-  obtain ⟨G, hG_ne, hG_1p, hG_ndvd, hG_amb, hG_van⟩ :=
+  obtain ⟨G, E, hG_1p, hE_1p, hG_ndvd, hE_ndvd, hG_amb, hE_amb, hG_van⟩ :=
     Koala7000.Anchor25Q.anchor_25q_7000 M F hlo hhi hθ0_1p hθ0_prim hθ0_irr
       (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
       (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
-  refine ⟨sourceToPoly4 G, ?_, ?_, ?_⟩
-  · intro hd
-    change ¬ sourceToPoly4 θ0 ∣ sourceToPoly4 G at hG_ndvd
-    apply hG_ndvd
+  have pull : ∀ R : Source2, ¬ (sourceToPoly4 θ0 ∣ sourceToPoly4 R) → ¬ (θ ∣ sourceToPoly4 R) := by
+    intro R hR hd
+    apply hR
     obtain ⟨q, hq⟩ := hd
     exact ⟨MvPolynomial.C c⁻¹ * q, by
       rw [hq, hθ0_eq]
       calc θ * q = (MvPolynomial.C c * MvPolynomial.C c⁻¹) * (θ * q) := by
             rw [← map_mul, mul_inv_cancel₀ hc_ne, map_one, one_mul]
         _ = MvPolynomial.C c * θ * (MvPolynomial.C c⁻¹ * q) := by ring⟩
-  · have hG_cap := sourceToPoly4_hasCap3 (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hG_amb)
-    change HasCap3 ((260 + (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).1,
-        78 + (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.1,
-        32 + (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.2.1),
-        4000000 + (Koala7000.Anchor25Q.exactCaps (b7000 + M.overhead.toNat) θ0).2.2.2.1 - 1) (sourceToPoly4 G) at hG_cap
-    refine hasCap3_mono hG_cap (leClass3_mk ?_ ?_ ?_ ?_) <;> omega
-  · intro γ hγ hθ0
-    have hev0 : evalAt2 θ0 (M.label γ) (F.scalar γ) = 0 := by
-      apply IsFractionRing.injective (Polynomial L) BaseField
-      rw [map_zero, ← aeval_jetPoint_sourceToPoly4 M F γ hθ0_1p, hθ0_eq]
-      change MvPolynomial.eval (jetPoint M F γ) (MvPolynomial.C c * θ) = 0
-      rw [map_mul, hθ0, mul_zero]
-    have hGv := hG_van γ hγ hev0
+  refine ⟨sourceToPoly4 G, sourceToPoly4 E, pull G hG_ndvd, pull E hE_ndvd,
+    sourceToPoly4_hasCap3 hG_amb, sourceToPoly4_hasCap3 hE_amb, ?_⟩
+  intro γ hγ hθ0
+  have hev0 : evalAt2 θ0 (M.label γ) (F.scalar γ) = 0 := by
+    apply IsFractionRing.injective (Polynomial L) BaseField
+    rw [map_zero, ← aeval_jetPoint_sourceToPoly4 M F γ hθ0_1p, hθ0_eq]
+    change MvPolynomial.eval (jetPoint M F γ) (MvPolynomial.C c * θ) = 0
+    rw [map_mul, hθ0, mul_zero]
+  rcases hG_van γ hγ hev0 with hG | hE
+  · left
     change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
-    rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
+    rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hG, map_zero]
+  · right
+    change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 E) = 0
+    rw [aeval_jetPoint_sourceToPoly4 M F γ hE_1p, hE, map_zero]
 
 /-! ### Computable 10-Stage Ladder Budget & Guards (`ladderGuardsBool`, `ladderBoundNat`) -/
 
@@ -3125,10 +3120,9 @@ private lemma ladderCur_succ (ones : Fin 9 → BankRow) (j : ℕ) (hj : j + 1 < 
        min (ladderCur ones ⟨j, by omega⟩).2 ((ones ⟨j + 1, hj⟩).A / ((ones ⟨j + 1, hj⟩).g + 1))) := by
   simp only [ladderCur, ladderCurAux, dite_eq_left hj]
 
-/-- Stage-9 unified partner cap `G_cap = ((260 + cur8.d, 78 + w8 / 9, 32 + cur8.u), 4000000 + cur8.a)`. -/
-def stage9PartnerCap (ones : Fin 9 → BankRow) : Class3 :=
-  let c8 := ladderCur ones ⟨8, by decide⟩
-  ((260 + c8.1.1, 78 + (ones ⟨8, by decide⟩).w / 9, 32 + c8.1.2.2), 4000000 + c8.2)
+/-- Separate budgets for regular points and the derivative locus. -/
+def regularCap : Class3 := ((274, 82, 34), 4000000)
+def exceptionCap : Class3 := ((24, 7, 3), 3650)
 
 /-- Raw per-stage ordinary-basis rates `rawRate : Fin 10 → Fin 4 → ℕ`. -/
 def ladderRawRate (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
@@ -3143,7 +3137,8 @@ def ladderRawRate (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
       pairRatesNat k prev ((r.D, r.t, r.u), r.A) C0 B0 g0 C1 B1 g1
     else
       let c8 := ladderCur ones ⟨8, by decide⟩
-      pairRatesNat k c8 (stage9PartnerCap ones) C0 B0 g0 C1 B1 g1
+      fun i => pairRatesNat k c8 regularCap C0 B0 g0 C1 B1 g1 i +
+        pairRatesNat k c8 exceptionCap C0 B0 g0 C1 B1 g1 i
 
 /-- Structural recursion helper for `ladderPrefixMax`. -/
 def ladderPrefixMaxAux (k : ℕ) (ones : Fin 9 → BankRow) (C0 : Cap3) (B0 g0 : ℕ)
@@ -3212,7 +3207,7 @@ def ladderGuardsBool (hi : ℕ) (ones : Fin 9 → BankRow) (C0 C1 C0_stat C1_sta
   decide (C1_stat.2.2 ≤ C1_stat.2.1 ∧ C1_stat.2.1 ≤ C1_stat.1 ∧ C1_stat.1 < p7000) &&
   decide (∀ j : Fin 9, (ones j).g = j.1 ∧ (ones j).u ≤ (ones j).t ∧ (ones j).t ≤ (ones j).D ∧ (ones j).D < p7000) &&
   decide ((ones 0).A < p7000) &&
-  decide (r8.D / 9 ≤ 24 ∧ r8.w / 9 ≤ 7 ∧ r8.u / 9 ≤ 3 ∧ r8.A / 9 ≤ 3000 ∧ (W8 - 1) / 9 ≤ 3350000) &&
+  decide (r8.D / 9 ≤ 24 ∧ r8.w / 9 ≤ 7 ∧ r8.u / 9 ≤ 3 ∧ r8.A / 9 ≤ 3650 ∧ (W8 - 1) / 9 ≤ 3400000) &&
   decide (r8.t / 9 ≤ 78 + r8.w / 9) &&
   pairGuardsBool k (cur ⟨0, by decide⟩) (((ones 1).D, (ones 1).t, (ones 1).u), (ones 1).A) C0 B0 g0 C1 B1 g1 &&
   pairGuardsBool k (cur ⟨1, by decide⟩) (((ones 2).D, (ones 2).t, (ones 2).u), (ones 2).A) C0 B0 g0 C1 B1 g1 &&
@@ -3222,7 +3217,8 @@ def ladderGuardsBool (hi : ℕ) (ones : Fin 9 → BankRow) (C0 C1 C0_stat C1_sta
   pairGuardsBool k (cur ⟨5, by decide⟩) (((ones 6).D, (ones 6).t, (ones 6).u), (ones 6).A) C0 B0 g0 C1 B1 g1 &&
   pairGuardsBool k (cur ⟨6, by decide⟩) (((ones 7).D, (ones 7).t, (ones 7).u), (ones 7).A) C0 B0 g0 C1 B1 g1 &&
   pairGuardsBool k (cur ⟨7, by decide⟩) (((ones 8).D, (ones 8).t, (ones 8).u), (ones 8).A) C0 B0 g0 C1 B1 g1 &&
-  pairGuardsBool k (cur ⟨8, by decide⟩) (stage9PartnerCap ones) C0 B0 g0 C1 B1 g1
+  (pairGuardsBool k (cur ⟨8, by decide⟩) regularCap C0 B0 g0 C1 B1 g1 &&
+   pairGuardsBool k (cur ⟨8, by decide⟩) exceptionCap C0 B0 g0 C1 B1 g1)
 
 private def stageOf9 (k : ℕ → Prop) [DecidablePred k] : ℕ :=
   if k 1 then 1 else if k 2 then 2 else if k 3 then 3 else if k 4 then 4
@@ -3248,8 +3244,8 @@ private lemma stageOf9_killed {k : ℕ → Prop} [DecidablePred k] {s : ℕ}
 Given `MiddleBanksData M F`, `IsolatedJet22JSpec`, and static-stripped two-pole donors `(H0', H1')`
 (either distinct from `banks.H0, banks.H1` when `selfCascade = false`, or both equal to `H1'` from
 `banks.H1` when `selfCascade = true`), proves `Γ.card ≤ ladderBoundNat ...`. -/
-theorem cascade_ladder_bound {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3215)
+theorem cascade_ladder_bound {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3300)
     (h22J : IsolatedJet22JSpec)
     (banks : MiddleBanksData M F)
     {C0 C1 C0_stat C1_stat : Cap3} {B0 g0 B1 g1 : ℕ} {selfCascade : Bool}
@@ -3814,58 +3810,68 @@ theorem cascade_ladder_bound {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K
         subst hs_eq9
         have hdvd9 : θ ^ 9 ∣ F_one ⟨8, by decide⟩ := hdvd_prev 8 (by decide) (by decide)
         have hle8 := hle_cur 8 (by decide) (by decide)
+        let price (y : Class3) := pairRatesNat kW (ladderCur ones ⟨8, by decide⟩) y C0 B0 g0 C1 B1 g1
         have hraw_eq : ladderRawRate kW ones C0 B0 g0 C1 B1 g1 ⟨9, hs⟩ =
-            pairRatesNat kW (ladderCur ones ⟨8, by decide⟩) (stage9PartnerCap ones) C0 B0 g0 C1 B1 g1 := by
-          simp [ladderRawRate]
-        have hG9_ch : Chamber3 (stage9PartnerCap ones).1 := by
-          dsimp only [stage9PartnerCap, Chamber3]
-          have hu8_le : (ladderCur ones ⟨8, by decide⟩).1.2.2 ≤ (ones ⟨8, by decide⟩).u / 9 := by
-            rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]; exact min_le_right _ _
-          omega
-        -- Obtain coprime partner `G4` of cap `stage9PartnerCap ones`:
-        have hex_G4 : ∃ G4 : Poly4, ¬ (θ ∣ G4) ∧ HasCap3 (stage9PartnerCap ones) G4 ∧
-            ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) θ = 0 → MvPolynomial.eval (jetPoint M F γ) G4 = 0 := by
+            fun i => price regularCap i + price exceptionCap i := by
+          simp [ladderRawRate, price]
+        have hpair : ∃ G E : Poly4, ¬ (θ ∣ G) ∧ ¬ (θ ∣ E) ∧ HasCap3 regularCap G ∧ HasCap3 exceptionCap E ∧
+            ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) θ = 0 →
+              MvPolynomial.eval (jetPoint M F γ) G = 0 ∨ MvPolynomial.eval (jetPoint M F γ) E = 0 := by
           by_cases hu0 : (exactClass3 θ).1.2.2 = 0
-          · -- Moving slope prime (`u = 0, t ≥ 1`): use `D2 θ`!
-            have ht_lt : (exactClass3 θ).1.2.1 < p7000 :=
-              lt_of_le_of_lt ((chamber3_exactClass3 θ).2.trans ((exactClass3_le_of_dvd (hne_one 0) (hP_dvd0 θ hθP)).1.1.trans hcap0_le.1.1))
-                (hones_ok 0).2.2.2
-            obtain ⟨hcapD2, hndD2, hvanD2⟩ := D2_partner_of_slope_prime M F hθ_irr ht1 ht_lt hu0
-            refine ⟨D2 θ, hndD2, hasCap3_mono hcapD2 ?_, hvanD2⟩
-            dsimp only [stage9PartnerCap, leClass3, leCap3]
-            have h1 := hle8.1.1; have h2 := hle8.1.2.1; have h3 := hle8.2
-            have ht8_bound : (ladderCur ones ⟨8, by decide⟩).1.2.1 ≤ (ones ⟨8, by decide⟩).t / 9 := by
-              rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]; exact min_le_right _ _
-            have ht8_D : (ones ⟨8, by decide⟩).t / 9 ≤ (ones ⟨8, by decide⟩).D / 9 :=
-              Nat.div_le_div_right (hones_ok ⟨8, by decide⟩).2.2.1
+          · have hd24 : (exactClass3 θ).1.1 ≤ 24 := by
+              refine hle8.1.1.trans ?_
+              rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]
+              exact (min_le_right _ _).trans h8_ok.1
+            have ha3650 : (exactClass3 θ).2 ≤ 3650 := by
+              refine hle8.2.trans ?_
+              rw [ladderCur_succ ones 7 (by decide), (hones_ok ⟨8, by decide⟩).1]
+              exact (min_le_right _ _).trans h8_ok.2.2.2.1
+            have ht24 := (chamber3_exactClass3 θ).2.trans hd24
+            obtain ⟨hcapD2, hndD2, hvanD2⟩ := D2_partner_of_slope_prime M F hθ_irr ht1
+              (ht24.trans_lt (by decide)) hu0
+            have hunit : HasCap3 exceptionCap (1 : Poly4) := by simpa using hasCap3_C exceptionCap 1
+            refine ⟨D2 θ, 1, hndD2, fun h => hθ_irr.not_isUnit (isUnit_of_dvd_one h),
+              hasCap3_mono hcapD2 ?_, hunit, fun γ hγ hθ => Or.inl (hvanD2 γ hγ hθ)⟩
+            dsimp only [regularCap, leClass3, leCap3]
             omega
-          · -- Moving positive-`E` prime (`u ≥ 1`): use `Anchor25Q`!
-            have hu_pos : 1 ≤ (exactClass3 θ).1.2.2 := by omega
-            have hW8_le : ((ones ⟨8, by decide⟩).S * T7000 + M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) - 1) / 9 ≤ 3350000 := by
+          · have hu_pos : 1 ≤ (exactClass3 θ).1.2.2 := by omega
+            have hW8_le : ((ones ⟨8, by decide⟩).S * T7000 + M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) - 1) / 9 ≤ 3400000 := by
               have hmul : M.overhead.toNat * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) ≤
                   hi * ((ones ⟨8, by decide⟩).D + (ones ⟨8, by decide⟩).w) :=
                 Nat.mul_le_mul_right _ banks.hhi
               exact (Nat.div_le_div_right (by omega)).trans h8_ok.2.2.2.2
-            obtain ⟨G4, hndG, hcapG, hvanG⟩ := anchor25q_partner_of_posE_prime M F hlo hhi
+            exact anchor25q_partner_of_posE_prime M F hlo hhi
               (banks.P1_ne ⟨8, by decide⟩) (banks.P1_amb ⟨8, by decide⟩)
               h8_ok.1 h8_ok.2.1 h8_ok.2.2.1 h8_ok.2.2.2.1 hW8_le hθ_irr hu_pos ha1 hdvd9
-            have hones_eq : (win banks.wIdx).ones = ones := rfl
-            rw [hones_eq] at hcapG
-            refine ⟨G4, hndG, hasCap3_mono hcapG ?_, hvanG⟩
-            dsimp only [stage9PartnerCap, leClass3, leCap3]
-            have h1 := hle8.1.1; have h2 := hle8.1.2.2; have h3 := hle8.2
-            omega
-        obtain ⟨G4, hndG, hcapG, hvanG⟩ := hex_G4
+        obtain ⟨G, E, hndG, hndE, hcapG, hcapE, hvanGE⟩ := hpair
+        let hits (P : Poly4) := (Γ_θ θ).filter fun γ => MvPolynomial.eval (jetPoint M F γ) P = 0
+        have hinc : Γ_θ θ ⊆ hits G ∪ hits E := by
+          intro γ hγ
+          obtain ⟨hclean, hv⟩ := Finset.mem_filter.mp hγ
+          rcases hvanGE γ (Finset.mem_sdiff.mp hclean).1 hv with hG | hE
+          · exact Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr ⟨hγ, hG⟩))
+          · exact Finset.mem_union.mpr (Or.inr (Finset.mem_filter.mpr ⟨hγ, hE⟩))
+        have hbudget : ∀ (P : Poly4) (y : Class3), Chamber3 y.1 → ¬ (θ ∣ P) → HasCap3 y P →
+            pairGuardsBool kW (ladderCur ones ⟨8, by decide⟩) y C0 B0 g0 C1 B1 g1 = true →
+            ((hits P).card : ℚ) ≤ ∑ i : Fin 4, (price y i : ℚ) * (coord4 (exactClass3 θ) i : ℚ) := by
+          intro P y hy hnd hcap hg
+          exact cascade_pair_bound M F hlo hhi banks.Dpole banks.hres h22J hk_le
+            (chamber3_exactClass3 θ) (hcur_ch ⟨8, by decide⟩) hy hle8
+            hθ_irr hnd (hasCap3_exactClass3 θ) hcap
+            hC0_ch hC1_ch hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap hg
+            (fun γ hγ => (Finset.mem_sdiff.mp (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1).1)
+            (fun γ hγ => (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
+            (fun γ hγ => (Finset.mem_filter.mp hγ).2)
+            (fun γ hγ => hclean_H0 γ (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
+            (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
+        have hcard : ((Γ_θ θ).card : ℚ) ≤ ((hits G).card : ℚ) + ((hits E).card : ℚ) := by
+          exact_mod_cast (Finset.card_le_card hinc).trans (Finset.card_union_le _ _)
         rw [hraw_eq]
-        exact cascade_pair_bound M F hlo hhi banks.Dpole banks.hres h22J hk_le
-          (chamber3_exactClass3 θ) (hcur_ch ⟨8, by decide⟩) hG9_ch hle8
-          hθ_irr hndG (hasCap3_exactClass3 θ) hcapG
-          hC0_ch hC1_ch hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap hg9
-          (fun γ hγ => (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1)
-          (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-          (fun γ hγ => hvanG γ (Finset.mem_sdiff.mp (Finset.mem_filter.mp hγ).1).1 (Finset.mem_filter.mp hγ).2)
-          (fun γ hγ => hclean_H0 γ (Finset.mem_filter.mp hγ).1)
-          (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp hγ).1)
+        refine hcard.trans ((add_le_add
+          (hbudget G regularCap ⟨by decide, by decide⟩ hndG hcapG hg9.1)
+          (hbudget E exceptionCap ⟨by decide, by decide⟩ hndE hcapE hg9.2)).trans_eq ?_)
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ => by simp only [Nat.cast_add, add_mul]
   -- Step 5: Assemble the 10 stages via `abel_tail_sum_le` on each of the 4 coordinates!
   let xStage (s : ℕ) (i : Fin 4) : ℕ :=
     if s = 0 then (∑ θ ∈ P_stage 0, coord4 (exactClass3 θ) i) + (∑ θ ∈ P_stage 1, coord4 (exactClass3 θ) i)
@@ -4135,5 +4141,3 @@ theorem cascade_ladder_bound {u del} (M : P1.ModelAt 34339 u del) {Γ : Finset K
 
 end
 end Koala7000.Cascade26A
-
-

@@ -234,7 +234,7 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4306512000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4305360000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
     have hj : j.val < 198073488001 := j.isLt
     rw [MvPolynomial.coeff_C_mul]

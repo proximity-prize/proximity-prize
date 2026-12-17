@@ -258,7 +258,7 @@ theorem residual_term {f g:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 def Feasible (b j:ℕ):Prop:=
   (b = 0 ∧ j = 0) ∨
   Part28.mass ≤ 14*Part28.supportSize +
-    ∑ i ∈ Icc 1 92144,Part28.earlyLayer b j i
+    ∑ i ∈ Icc 1 92214,Part28.earlyLayer b j i
 
 theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:DelayLE w f d) :
@@ -288,8 +288,8 @@ theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:Early w f):Feasible (shape4 f).b (shape4 f).j:=by
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=14) hf ht he
-  refine Or.inr (Part28.early_test _ _ 92144 V ?_ ?_ ?_)
-  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92144,dim w (14+i+1):=
+  refine Or.inr (Part28.early_test _ _ 92214 V ?_ ?_ ?_)
+  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92214,dim w (14+i+1):=
       shifted_mass_fixed w
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
