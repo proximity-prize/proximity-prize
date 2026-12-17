@@ -2,8 +2,8 @@ import ProximityPrize.SubmissionLower.TrimBankCore
 
 /-!
 Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
-(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
-`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.94 (`A = 179,497`,
+`H = 34,221`, `h ≤ 2403`, `g = 48428`, `M = 5160`, `B = (7003, 7025)`, `U = (10690, 15205)`).
 -/
 
 -- Layer6971LayerBanks
@@ -16,132 +16,140 @@ open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_1
 noncomputable section
 set_option maxRecDepth 30000
 set_option maxHeartbeats 3000000
-private def body6789 (q : ℕ) := LayerCard.debitRow (Bank.first).box 9071 10690 0 q
-private theorem lay6789block0 : sumN (fun q => body6789 (0+q)) 56=4847398330936 := by decide +kernel
-private theorem lay6789block1 : sumN (fun q => body6789 (56+q)) 56=32572841066584 := by decide +kernel
-private theorem lay6789block2 : sumN (fun q => body6789 (112+q)) 56=86580888881144 := by decide +kernel
-private theorem lay6789block3 : sumN (fun q => body6789 (168+q)) 56=165855539992856 := by decide +kernel
-private theorem lay6789block4 : sumN (fun q => body6789 (224+q)) 56=269397865305016 := by decide +kernel
-private theorem lay6789block5 : sumN (fun q => body6789 (280+q)) 56=396226008405976 := by decide +kernel
-private theorem lay6789block6 : sumN (fun q => body6789 (336+q)) 56=545375185569144 := by decide +kernel
-private theorem lay6789block7 : sumN (fun q => body6789 (392+q)) 56=715897685752984 := by decide +kernel
-private theorem lay6789block8 : sumN (fun q => body6789 (448+q)) 56=906862870601016 := by decide +kernel
-private theorem lay6789block9 : sumN (fun q => body6789 (504+q)) 56=1117357174441816 := by decide +kernel
-private theorem lay6789block10 : sumN (fun q => body6789 (560+q)) 56=1346484104289016 := by decide +kernel
-private theorem lay6789block11 : sumN (fun q => body6789 (616+q)) 56=1592852541243446 := by decide +kernel
-private theorem lay6789block12 : sumN (fun q => body6789 (672+q)) 56=1855374113264553 := by decide +kernel
-private theorem lay6789block13 : sumN (fun q => body6789 (728+q)) 56=2133636143718513 := by decide +kernel
-private theorem lay6789block14 : sumN (fun q => body6789 (784+q)) 56=2426806513971833 := by decide +kernel
-private theorem lay6789block15 : sumN (fun q => body6789 (840+q)) 56=2734075869589953 := by decide +kernel
-private theorem lay6789block16 : sumN (fun q => body6789 (896+q)) 56=3054657711507017 := by decide +kernel
-private theorem lay6789block17 : sumN (fun q => body6789 (952+q)) 56=3387788396025873 := by decide +kernel
-private theorem lay6789block18 : sumN (fun q => body6789 (1008+q)) 56=3732727134818073 := by decide +kernel
-private theorem lay6789block19 : sumN (fun q => body6789 (1064+q)) 56=4088755994923873 := by decide +kernel
-private theorem lay6789block20 : sumN (fun q => body6789 (1120+q)) 56=4454498191053808 := by decide +kernel
-private theorem lay6789block21 : sumN (fun q => body6789 (1176+q)) 56=4810799365298703 := by decide +kernel
-private theorem lay6789block22 : sumN (fun q => body6789 (1232+q)) 56=5137622230866951 := by decide +kernel
-private theorem lay6789block23 : sumN (fun q => body6789 (1288+q)) 56=5435697760892074 := by decide +kernel
-private theorem lay6789block24 : sumN (fun q => body6789 (1344+q)) 56=5704146485219903 := by decide +kernel
-private theorem lay6789block25 : sumN (fun q => body6789 (1400+q)) 56=5944373329118903 := by decide +kernel
-private theorem lay6789block26 : sumN (fun q => body6789 (1456+q)) 56=6157536435456623 := by decide +kernel
-private theorem lay6789block27 : sumN (fun q => body6789 (1512+q)) 56=6344479461389671 := by decide +kernel
-private theorem lay6789block28 : sumN (fun q => body6789 (1568+q)) 56=6506030368219039 := by decide +kernel
-private theorem lay6789block29 : sumN (fun q => body6789 (1624+q)) 56=6643001421390103 := by decide +kernel
-private theorem lay6789block30 : sumN (fun q => body6789 (1680+q)) 56=6756189190492623 := by decide +kernel
-private theorem lay6789block31 : sumN (fun q => body6789 (1736+q)) 56=6846374549260743 := by decide +kernel
-private theorem lay6789block32 : sumN (fun q => body6789 (1792+q)) 56=6914333595324666 := by decide +kernel
-private theorem lay6789block33 : sumN (fun q => body6789 (1848+q)) 56=6960711176772479 := by decide +kernel
-private theorem lay6789block34 : sumN (fun q => body6789 (1904+q)) 56=6986144643098103 := by decide +kernel
-private theorem lay6789block35 : sumN (fun q => body6789 (1960+q)) 56=6991561922023343 := by decide +kernel
-private theorem lay6789block36 : sumN (fun q => body6789 (2016+q)) 56=6977672292151463 := by decide +kernel
-private theorem lay6789block37 : sumN (fun q => body6789 (2072+q)) 56=6945169336230111 := by decide +kernel
-private theorem lay6789block38 : sumN (fun q => body6789 (2128+q)) 56=6894730941151319 := by decide +kernel
-private theorem lay6789block39 : sumN (fun q => body6789 (2184+q)) 56=6827019297951503 := by decide +kernel
-private theorem lay6789block40 : sumN (fun q => body6789 (2240+q)) 56=6742680901811463 := by decide +kernel
-private theorem lay6789block41 : sumN (fun q => body6789 (2296+q)) 56=6644412208117488 := by decide +kernel
-private theorem lay6789block42 : sumN (fun q => body6789 (2352+q)) 56=6543472612908385 := by decide +kernel
-private theorem lay6789block43 : sumN (fun q => body6789 (2408+q)) 56=6443457197681385 := by decide +kernel
-private theorem lay6789block44 : sumN (fun q => body6789 (2464+q)) 56=6344369289906865 := by decide +kernel
-private theorem lay6789block45 : sumN (fun q => body6789 (2520+q)) 56=6246210054972601 := by decide +kernel
-private theorem lay6789block46 : sumN (fun q => body6789 (2576+q)) 56=6148980382900481 := by decide +kernel
-private theorem lay6789block47 : sumN (fun q => body6789 (2632+q)) 56=6052680888346505 := by decide +kernel
-private theorem lay6789block48 : sumN (fun q => body6789 (2688+q)) 56=5957311911211675 := by decide +kernel
-private theorem lay6789block49 : sumN (fun q => body6789 (2744+q)) 56=5862873552581052 := by decide +kernel
-private theorem lay6789block50 : sumN (fun q => body6789 (2800+q)) 56=5769365818958588 := by decide +kernel
-private theorem lay6789block51 : sumN (fun q => body6789 (2856+q)) 56=5676788710345788 := by decide +kernel
-private theorem lay6789block52 : sumN (fun q => body6789 (2912+q)) 56=5585142226742652 := by decide +kernel
-private theorem lay6789block53 : sumN (fun q => body6789 (2968+q)) 56=5494426368149180 := by decide +kernel
-private theorem lay6789block54 : sumN (fun q => body6789 (3024+q)) 56=5404641134565372 := by decide +kernel
-private theorem lay6789block55 : sumN (fun q => body6789 (3080+q)) 56=5315786525991228 := by decide +kernel
-private theorem lay6789block56 : sumN (fun q => body6789 (3136+q)) 56=5227862542426748 := by decide +kernel
-private theorem lay6789block57 : sumN (fun q => body6789 (3192+q)) 56=5140869183871932 := by decide +kernel
-private theorem lay6789block58 : sumN (fun q => body6789 (3248+q)) 56=5054806450326780 := by decide +kernel
-private theorem lay6789block59 : sumN (fun q => body6789 (3304+q)) 56=4969674341791292 := by decide +kernel
-private theorem lay6789block60 : sumN (fun q => body6789 (3360+q)) 56=4885472858265468 := by decide +kernel
-private theorem lay6789block61 : sumN (fun q => body6789 (3416+q)) 56=4802201999749308 := by decide +kernel
-private theorem lay6789block62 : sumN (fun q => body6789 (3472+q)) 56=4719861766242812 := by decide +kernel
-private theorem lay6789block63 : sumN (fun q => body6789 (3528+q)) 56=4638452157745980 := by decide +kernel
-private theorem lay6789block64 : sumN (fun q => body6789 (3584+q)) 56=4557973174258812 := by decide +kernel
-private theorem lay6789block65 : sumN (fun q => body6789 (3640+q)) 56=4478424815781308 := by decide +kernel
-private theorem lay6789block66 : sumN (fun q => body6789 (3696+q)) 56=4399807082313468 := by decide +kernel
-private theorem lay6789block67 : sumN (fun q => body6789 (3752+q)) 56=4322119973855292 := by decide +kernel
-private theorem lay6789block68 : sumN (fun q => body6789 (3808+q)) 56=4245363490406780 := by decide +kernel
-private theorem lay6789block69 : sumN (fun q => body6789 (3864+q)) 56=4169537631967932 := by decide +kernel
-private theorem lay6789block70 : sumN (fun q => body6789 (3920+q)) 56=4094642398538748 := by decide +kernel
-private theorem lay6789block71 : sumN (fun q => body6789 (3976+q)) 56=4020677790119228 := by decide +kernel
-private theorem lay6789block72 : sumN (fun q => body6789 (4032+q)) 56=3947643806709372 := by decide +kernel
-private theorem lay6789block73 : sumN (fun q => body6789 (4088+q)) 56=3875540448309180 := by decide +kernel
-private theorem lay6789block74 : sumN (fun q => body6789 (4144+q)) 56=3804367714918652 := by decide +kernel
-private theorem lay6789block75 : sumN (fun q => body6789 (4200+q)) 56=3734125606537788 := by decide +kernel
-private theorem lay6789block76 : sumN (fun q => body6789 (4256+q)) 56=3664814123166588 := by decide +kernel
-private theorem lay6789block77 : sumN (fun q => body6789 (4312+q)) 56=3596433264805052 := by decide +kernel
-private theorem lay6789block78 : sumN (fun q => body6789 (4368+q)) 56=3528983031453180 := by decide +kernel
-private theorem lay6789block79 : sumN (fun q => body6789 (4424+q)) 56=3462463423110972 := by decide +kernel
-private theorem lay6789block80 : sumN (fun q => body6789 (4480+q)) 56=3396874439778428 := by decide +kernel
-private theorem lay6789block81 : sumN (fun q => body6789 (4536+q)) 56=3332216081455548 := by decide +kernel
-private theorem lay6789block82 : sumN (fun q => body6789 (4592+q)) 56=3268488348142332 := by decide +kernel
-private theorem lay6789block83 : sumN (fun q => body6789 (4648+q)) 56=3205691239838780 := by decide +kernel
-private theorem lay6789block84 : sumN (fun q => body6789 (4704+q)) 56=3143824756544892 := by decide +kernel
-private theorem lay6789block85 : sumN (fun q => body6789 (4760+q)) 56=3082888898260668 := by decide +kernel
-private theorem lay6789block86 : sumN (fun q => body6789 (4816+q)) 56=3022883664986108 := by decide +kernel
-private theorem lay6789block87 : sumN (fun q => body6789 (4872+q)) 56=2963809056721212 := by decide +kernel
-private theorem lay6789block88 : sumN (fun q => body6789 (4928+q)) 56=2905665073465980 := by decide +kernel
-private theorem lay6789block89 : sumN (fun q => body6789 (4984+q)) 56=2848451715220412 := by decide +kernel
-private theorem lay6789block90 : sumN (fun q => body6789 (5040+q)) 56=2792168981984508 := by decide +kernel
-private theorem lay6789block91 : sumN (fun q => body6789 (5096+q)) 56=2736816873758268 := by decide +kernel
-private theorem lay6789block92 : sumN (fun q => body6789 (5152+q)) 56=2682395390541692 := by decide +kernel
-private theorem lay6789block93 : sumN (fun q => body6789 (5208+q)) 56=2628904532334780 := by decide +kernel
-private theorem lay6789block94 : sumN (fun q => body6789 (5264+q)) 56=2576344299137532 := by decide +kernel
-private theorem lay6789block95 : sumN (fun q => body6789 (5320+q)) 56=2524714690949948 := by decide +kernel
-private theorem lay6789block96 : sumN (fun q => body6789 (5376+q)) 56=2474015707772028 := by decide +kernel
-private theorem lay6789block97 : sumN (fun q => body6789 (5432+q)) 56=2424247349603772 := by decide +kernel
-private theorem lay6789block98 : sumN (fun q => body6789 (5488+q)) 56=2375409616445180 := by decide +kernel
-private theorem lay6789block99 : sumN (fun q => body6789 (5544+q)) 56=2327502508296252 := by decide +kernel
-private theorem lay6789block100 : sumN (fun q => body6789 (5600+q)) 56=2280526025156988 := by decide +kernel
-private theorem lay6789block101 : sumN (fun q => body6789 (5656+q)) 56=2234480167027388 := by decide +kernel
-private theorem lay6789block102 : sumN (fun q => body6789 (5712+q)) 56=2189364933907452 := by decide +kernel
-private theorem lay6789block103 : sumN (fun q => body6789 (5768+q)) 56=2145180325797180 := by decide +kernel
-private theorem lay6789block104 : sumN (fun q => body6789 (5824+q)) 56=2101926342696572 := by decide +kernel
-private theorem lay6789block105 : sumN (fun q => body6789 (5880+q)) 56=2059602984605628 := by decide +kernel
-private theorem lay6789block106 : sumN (fun q => body6789 (5936+q)) 56=2018210251524348 := by decide +kernel
-private theorem lay6789block107 : sumN (fun q => body6789 (5992+q)) 56=1977748143452732 := by decide +kernel
-private theorem lay6789block108 : sumN (fun q => body6789 (6048+q)) 56=1938216660390780 := by decide +kernel
-private theorem lay6789block109 : sumN (fun q => body6789 (6104+q)) 56=1899615802338492 := by decide +kernel
-private theorem lay6789block110 : sumN (fun q => body6789 (6160+q)) 56=1861945569295868 := by decide +kernel
-private theorem lay6789block111 : sumN (fun q => body6789 (6216+q)) 56=1825205961262908 := by decide +kernel
-private theorem lay6789block112 : sumN (fun q => body6789 (6272+q)) 56=1789396978239612 := by decide +kernel
-private theorem lay6789block113 : sumN (fun q => body6789 (6328+q)) 56=1754518620225980 := by decide +kernel
-private theorem lay6789block114 : sumN (fun q => body6789 (6384+q)) 56=1720570887222012 := by decide +kernel
-private theorem lay6789block115 : sumN (fun q => body6789 (6440+q)) 56=1687553779227708 := by decide +kernel
-private theorem lay6789block116 : sumN (fun q => body6789 (6496+q)) 56=1655467296243068 := by decide +kernel
-private theorem lay6789block117 : sumN (fun q => body6789 (6552+q)) 56=1624311438268092 := by decide +kernel
-private theorem lay6789block118 : sumN (fun q => body6789 (6608+q)) 56=1594086205302780 := by decide +kernel
-private theorem lay6789block119 : sumN (fun q => body6789 (6664+q)) 56=1564791597347132 := by decide +kernel
-private theorem lay6789block120 : sumN (fun q => body6789 (6720+q)) 56=1536427569187932 := by decide +kernel
-private theorem lay6789block121 : sumN (fun q => body6789 (6776+q)) 14=379787246589072 := by decide +kernel
-theorem layerFee6789 : LayerCard.cost (Bank.first).box 18 10690 0 = 452959190847473177 := by
-  change sumN body6789 6790 = _
-  rw [show (6790:ℕ)=6776+14 by decide,sumN_add,lay6789block121]
+private def body6789 (q : ℕ) := LayerCard.debitRow P0_9_4_1_5032.box1 9285 10690 0 q
+private theorem lay6789block0 : sumN (fun q => body6789 (0+q)) 56=5023224612896 := by decide +kernel
+private theorem lay6789block1 : sumN (fun q => body6789 (56+q)) 56=33760042887424 := by decide +kernel
+private theorem lay6789block2 : sumN (fun q => body6789 (112+q)) 56=89753587118944 := by decide +kernel
+private theorem lay6789block3 : sumN (fun q => body6789 (168+q)) 56=171966809704256 := by decide +kernel
+private theorem lay6789block4 : sumN (fun q => body6789 (224+q)) 56=279379735725216 := by decide +kernel
+private theorem lay6789block5 : sumN (fun q => body6789 (280+q)) 56=410989462948736 := by decide +kernel
+private theorem lay6789block6 : sumN (fun q => body6789 (336+q)) 56=565810161826784 := by decide +kernel
+private theorem lay6789block7 : sumN (fun q => body6789 (392+q)) 56=742873075496384 := by decide +kernel
+private theorem lay6789block8 : sumN (fun q => body6789 (448+q)) 56=941226519779616 := by decide +kernel
+private theorem lay6789block9 : sumN (fun q => body6789 (504+q)) 56=1159935883183616 := by decide +kernel
+private theorem lay6789block10 : sumN (fun q => body6789 (560+q)) 56=1398083626900576 := by decide +kernel
+private theorem lay6789block11 : sumN (fun q => body6789 (616+q)) 56=1654257586209886 := by decide +kernel
+private theorem lay6789block12 : sumN (fun q => body6789 (672+q)) 56=1927348343249553 := by decide +kernel
+private theorem lay6789block13 : sumN (fun q => body6789 (728+q)) 56=2216922175564313 := by decide +kernel
+private theorem lay6789block14 : sumN (fun q => body6789 (784+q)) 56=2522125918699233 := by decide +kernel
+private theorem lay6789block15 : sumN (fun q => body6789 (840+q)) 56=2842129172398313 := by decide +kernel
+private theorem lay6789block16 : sumN (fun q => body6789 (896+q)) 56=3176124391774257 := by decide +kernel
+private theorem lay6789block17 : sumN (fun q => body6789 (952+q)) 56=3523326887308473 := by decide +kernel
+private theorem lay6789block18 : sumN (fun q => body6789 (1008+q)) 56=3882974824851073 := by decide +kernel
+private theorem lay6789block19 : sumN (fun q => body6789 (1064+q)) 56=4254329225620873 := by decide +kernel
+private theorem lay6789block20 : sumN (fun q => body6789 (1120+q)) 56=4635964582127718 := by decide +kernel
+private theorem lay6789block21 : sumN (fun q => body6789 (1176+q)) 56=5007951772175751 := by decide +kernel
+private theorem lay6789block22 : sumN (fun q => body6789 (1232+q)) 56=5349427084249087 := by decide +kernel
+private theorem lay6789block23 : sumN (fun q => body6789 (1288+q)) 56=5661095553997090 := by decide +kernel
+private theorem lay6789block24 : sumN (fun q => body6789 (1344+q)) 56=5942094547922743 := by decide +kernel
+private theorem lay6789block25 : sumN (fun q => body6789 (1400+q)) 56=6193845827951663 := by decide +kernel
+private theorem lay6789block26 : sumN (fun q => body6789 (1456+q)) 56=6417524373608551 := by decide +kernel
+private theorem lay6789block27 : sumN (fun q => body6789 (1512+q)) 56=6613990678707167 := by decide +kernel
+private theorem lay6789block28 : sumN (fun q => body6789 (1568+q)) 56=6784089541205655 := by decide +kernel
+private theorem lay6789block29 : sumN (fun q => body6789 (1624+q)) 56=6928650063206543 := by decide +kernel
+private theorem lay6789block30 : sumN (fun q => body6789 (1680+q)) 56=7048485650956743 := by decide +kernel
+private theorem lay6789block31 : sumN (fun q => body6789 (1736+q)) 56=7144394014847551 := by decide +kernel
+private theorem lay6789block32 : sumN (fun q => body6789 (1792+q)) 56=7217168089166322 := by decide +kernel
+private theorem lay6789block33 : sumN (fun q => body6789 (1848+q)) 56=7267469558658295 := by decide +kernel
+private theorem lay6789block34 : sumN (fun q => body6789 (1904+q)) 56=7295952609474543 := by decide +kernel
+private theorem lay6789block35 : sumN (fun q => body6789 (1960+q)) 56=7303562005994023 := by decide +kernel
+private theorem lay6789block36 : sumN (fun q => body6789 (2016+q)) 56=7291023863477151 := by decide +kernel
+private theorem lay6789block37 : sumN (fun q => body6789 (2072+q)) 56=7259048601328727 := by decide +kernel
+private theorem lay6789block38 : sumN (fun q => body6789 (2128+q)) 56=7208330943097935 := by decide +kernel
+private theorem lay6789block39 : sumN (fun q => body6789 (2184+q)) 56=7139549916478343 := by decide +kernel
+private theorem lay6789block40 : sumN (fun q => body6789 (2240+q)) 56=7053368853307903 := by decide +kernel
+private theorem lay6789block41 : sumN (fun q => body6789 (2296+q)) 56=6952594508032856 := by decide +kernel
+private theorem lay6789block42 : sumN (fun q => body6789 (2352+q)) 56=6848987760133561 := by decide +kernel
+private theorem lay6789block43 : sumN (fun q => body6789 (2408+q)) 56=6746305107155649 := by decide +kernel
+private theorem lay6789block44 : sumN (fun q => body6789 (2464+q)) 56=6644549961630217 := by decide +kernel
+private theorem lay6789block45 : sumN (fun q => body6789 (2520+q)) 56=6543723488945041 := by decide +kernel
+private theorem lay6789block46 : sumN (fun q => body6789 (2576+q)) 56=6443826579122009 := by decide +kernel
+private theorem lay6789block47 : sumN (fun q => body6789 (2632+q)) 56=6344859846817121 := by decide +kernel
+private theorem lay6789block48 : sumN (fun q => body6789 (2688+q)) 56=6246823631931379 := by decide +kernel
+private theorem lay6789block49 : sumN (fun q => body6789 (2744+q)) 56=6149718035549844 := by decide +kernel
+private theorem lay6789block50 : sumN (fun q => body6789 (2800+q)) 56=6053543064176468 := by decide +kernel
+private theorem lay6789block51 : sumN (fun q => body6789 (2856+q)) 56=5958298717812756 := by decide +kernel
+private theorem lay6789block52 : sumN (fun q => body6789 (2912+q)) 56=5863984996458708 := by decide +kernel
+private theorem lay6789block53 : sumN (fun q => body6789 (2968+q)) 56=5770601900114324 := by decide +kernel
+private theorem lay6789block54 : sumN (fun q => body6789 (3024+q)) 56=5678149428779604 := by decide +kernel
+private theorem lay6789block55 : sumN (fun q => body6789 (3080+q)) 56=5586627582454548 := by decide +kernel
+private theorem lay6789block56 : sumN (fun q => body6789 (3136+q)) 56=5496036361139156 := by decide +kernel
+private theorem lay6789block57 : sumN (fun q => body6789 (3192+q)) 56=5406375764833428 := by decide +kernel
+private theorem lay6789block58 : sumN (fun q => body6789 (3248+q)) 56=5317645793537364 := by decide +kernel
+private theorem lay6789block59 : sumN (fun q => body6789 (3304+q)) 56=5229846447250964 := by decide +kernel
+private theorem lay6789block60 : sumN (fun q => body6789 (3360+q)) 56=5142977725974228 := by decide +kernel
+private theorem lay6789block61 : sumN (fun q => body6789 (3416+q)) 56=5057039629707156 := by decide +kernel
+private theorem lay6789block62 : sumN (fun q => body6789 (3472+q)) 56=4972032158449748 := by decide +kernel
+private theorem lay6789block63 : sumN (fun q => body6789 (3528+q)) 56=4887955312202004 := by decide +kernel
+private theorem lay6789block64 : sumN (fun q => body6789 (3584+q)) 56=4804809090963924 := by decide +kernel
+private theorem lay6789block65 : sumN (fun q => body6789 (3640+q)) 56=4722593494735508 := by decide +kernel
+private theorem lay6789block66 : sumN (fun q => body6789 (3696+q)) 56=4641308523516756 := by decide +kernel
+private theorem lay6789block67 : sumN (fun q => body6789 (3752+q)) 56=4560954177307668 := by decide +kernel
+private theorem lay6789block68 : sumN (fun q => body6789 (3808+q)) 56=4481530456108244 := by decide +kernel
+private theorem lay6789block69 : sumN (fun q => body6789 (3864+q)) 56=4403037359918484 := by decide +kernel
+private theorem lay6789block70 : sumN (fun q => body6789 (3920+q)) 56=4325474888738388 := by decide +kernel
+private theorem lay6789block71 : sumN (fun q => body6789 (3976+q)) 56=4248843042567956 := by decide +kernel
+private theorem lay6789block72 : sumN (fun q => body6789 (4032+q)) 56=4173141821407188 := by decide +kernel
+private theorem lay6789block73 : sumN (fun q => body6789 (4088+q)) 56=4098371225256084 := by decide +kernel
+private theorem lay6789block74 : sumN (fun q => body6789 (4144+q)) 56=4024531254114644 := by decide +kernel
+private theorem lay6789block75 : sumN (fun q => body6789 (4200+q)) 56=3951621907982868 := by decide +kernel
+private theorem lay6789block76 : sumN (fun q => body6789 (4256+q)) 56=3879643186860756 := by decide +kernel
+private theorem lay6789block77 : sumN (fun q => body6789 (4312+q)) 56=3808595090748308 := by decide +kernel
+private theorem lay6789block78 : sumN (fun q => body6789 (4368+q)) 56=3738477619645524 := by decide +kernel
+private theorem lay6789block79 : sumN (fun q => body6789 (4424+q)) 56=3669290773552404 := by decide +kernel
+private theorem lay6789block80 : sumN (fun q => body6789 (4480+q)) 56=3601034552468948 := by decide +kernel
+private theorem lay6789block81 : sumN (fun q => body6789 (4536+q)) 56=3533708956395156 := by decide +kernel
+private theorem lay6789block82 : sumN (fun q => body6789 (4592+q)) 56=3467313985331028 := by decide +kernel
+private theorem lay6789block83 : sumN (fun q => body6789 (4648+q)) 56=3401849639276564 := by decide +kernel
+private theorem lay6789block84 : sumN (fun q => body6789 (4704+q)) 56=3337315918231764 := by decide +kernel
+private theorem lay6789block85 : sumN (fun q => body6789 (4760+q)) 56=3273712822196628 := by decide +kernel
+private theorem lay6789block86 : sumN (fun q => body6789 (4816+q)) 56=3211040351171156 := by decide +kernel
+private theorem lay6789block87 : sumN (fun q => body6789 (4872+q)) 56=3149298505155348 := by decide +kernel
+private theorem lay6789block88 : sumN (fun q => body6789 (4928+q)) 56=3088487284149204 := by decide +kernel
+private theorem lay6789block89 : sumN (fun q => body6789 (4984+q)) 56=3028606688152724 := by decide +kernel
+private theorem lay6789block90 : sumN (fun q => body6789 (5040+q)) 56=2969656717165908 := by decide +kernel
+private theorem lay6789block91 : sumN (fun q => body6789 (5096+q)) 56=2911637371188756 := by decide +kernel
+private theorem lay6789block92 : sumN (fun q => body6789 (5152+q)) 56=2854548650221268 := by decide +kernel
+private theorem lay6789block93 : sumN (fun q => body6789 (5208+q)) 56=2798390554263444 := by decide +kernel
+private theorem lay6789block94 : sumN (fun q => body6789 (5264+q)) 56=2743163083315284 := by decide +kernel
+private theorem lay6789block95 : sumN (fun q => body6789 (5320+q)) 56=2688866237376788 := by decide +kernel
+private theorem lay6789block96 : sumN (fun q => body6789 (5376+q)) 56=2635500016447956 := by decide +kernel
+private theorem lay6789block97 : sumN (fun q => body6789 (5432+q)) 56=2583064420528788 := by decide +kernel
+private theorem lay6789block98 : sumN (fun q => body6789 (5488+q)) 56=2531559449619284 := by decide +kernel
+private theorem lay6789block99 : sumN (fun q => body6789 (5544+q)) 56=2480985103719444 := by decide +kernel
+private theorem lay6789block100 : sumN (fun q => body6789 (5600+q)) 56=2431341382829268 := by decide +kernel
+private theorem lay6789block101 : sumN (fun q => body6789 (5656+q)) 56=2382628286948756 := by decide +kernel
+private theorem lay6789block102 : sumN (fun q => body6789 (5712+q)) 56=2334845816077908 := by decide +kernel
+private theorem lay6789block103 : sumN (fun q => body6789 (5768+q)) 56=2287993970216724 := by decide +kernel
+private theorem lay6789block104 : sumN (fun q => body6789 (5824+q)) 56=2242072749365204 := by decide +kernel
+private theorem lay6789block105 : sumN (fun q => body6789 (5880+q)) 56=2197082153523348 := by decide +kernel
+private theorem lay6789block106 : sumN (fun q => body6789 (5936+q)) 56=2153022182691156 := by decide +kernel
+private theorem lay6789block107 : sumN (fun q => body6789 (5992+q)) 56=2109892836868628 := by decide +kernel
+private theorem lay6789block108 : sumN (fun q => body6789 (6048+q)) 56=2067694116055764 := by decide +kernel
+private theorem lay6789block109 : sumN (fun q => body6789 (6104+q)) 56=2026426020252564 := by decide +kernel
+private theorem lay6789block110 : sumN (fun q => body6789 (6160+q)) 56=1986088549459028 := by decide +kernel
+private theorem lay6789block111 : sumN (fun q => body6789 (6216+q)) 56=1946681703675156 := by decide +kernel
+private theorem lay6789block112 : sumN (fun q => body6789 (6272+q)) 56=1908205482900948 := by decide +kernel
+private theorem lay6789block113 : sumN (fun q => body6789 (6328+q)) 56=1870659887136404 := by decide +kernel
+private theorem lay6789block114 : sumN (fun q => body6789 (6384+q)) 56=1834044916381524 := by decide +kernel
+private theorem lay6789block115 : sumN (fun q => body6789 (6440+q)) 56=1798360570636308 := by decide +kernel
+private theorem lay6789block116 : sumN (fun q => body6789 (6496+q)) 56=1763606849900756 := by decide +kernel
+private theorem lay6789block117 : sumN (fun q => body6789 (6552+q)) 56=1729783754174868 := by decide +kernel
+private theorem lay6789block118 : sumN (fun q => body6789 (6608+q)) 56=1696891283458644 := by decide +kernel
+private theorem lay6789block119 : sumN (fun q => body6789 (6664+q)) 56=1664929437752084 := by decide +kernel
+private theorem lay6789block120 : sumN (fun q => body6789 (6720+q)) 56=1633898217055188 := by decide +kernel
+private theorem lay6789block121 : sumN (fun q => body6789 (6776+q)) 56=1603797621367956 := by decide +kernel
+private theorem lay6789block122 : sumN (fun q => body6789 (6832+q)) 56=1574627650690388 := by decide +kernel
+private theorem lay6789block123 : sumN (fun q => body6789 (6888+q)) 56=1546388305022484 := by decide +kernel
+private theorem lay6789block124 : sumN (fun q => body6789 (6944+q)) 56=1519080665742563 := by decide +kernel
+private theorem lay6789block125 : sumN (fun q => body6789 (7000+q)) 4=107487026245034 := by decide +kernel
+theorem layerFee6789 : LayerCard.cost P0_9_4_1_5032.box1 18 10690 0 = 482143328246236856 := by
+  change sumN body6789 7004 = _
+  rw [show (7004:ℕ)=7000+4 by decide,sumN_add,lay6789block125]
+  rw [show (7000:ℕ)=6944+56 by decide,sumN_add,lay6789block124]
+  rw [show (6944:ℕ)=6888+56 by decide,sumN_add,lay6789block123]
+  rw [show (6888:ℕ)=6832+56 by decide,sumN_add,lay6789block122]
+  rw [show (6832:ℕ)=6776+56 by decide,sumN_add,lay6789block121]
   rw [show (6776:ℕ)=6720+56 by decide,sumN_add,lay6789block120]
   rw [show (6720:ℕ)=6664+56 by decide,sumN_add,lay6789block119]
   rw [show (6664:ℕ)=6608+56 by decide,sumN_add,lay6789block118]

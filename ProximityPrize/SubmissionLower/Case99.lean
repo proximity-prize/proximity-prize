@@ -30,13 +30,13 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
     (hf:Sized99 (main99 i) false (factorProduct D.fixed))
     (tb:fixedB99 i+2*bSum99 A*uSum99 A≤smallMax97 i)
     (tj:fixedJ99 i+(2*jSum99 A+1)*uSum99 A≤smallIdx97 i)
-    (V:Lower) (vn:V≠0) (vt:176132545+V.totalDegree≤largeMax99 i)
+    (V:Lower) (vn:V≠0) (vt:181577865+V.totalDegree≤largeMax99 i)
     (vi:59558500+lowerIndex V≤largeIdx99 i)
     (useV:∀ γ∈Γ,∀ f∈D.moving, f∉A →
       MvPolynomial.eval (atPoint (inclConst (P.z γ)) (trajectory (extend (s γ)))) f = 0 →
       V ∈ RingHom.ker (MvPolynomial.eval (trajectory (extend (s γ)))) ^ K99 i)
-    (hOrders:∀γ∈Γ,OrderAtHeight80 2411 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3174538 ∧
-        OrderAtHeight80 2411 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)) :
+    (hOrders:∀γ∈Γ,OrderAtHeight80 2403 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3187141 ∧
+        OrderAtHeight80 2403 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)) :
     Joined99 Γ s := by
   classical
   obtain ⟨Q,hQ,qt,qi,avoid⟩:=cover99 D A sub lim hlow hi hf tb tj
@@ -73,7 +73,7 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
     exact mul_ne_zero (mul_ne_zero hp (Finset.prod_ne_zero_iff.mpr
       fun f hf => pow_ne_zero _ (hfixed f hf))) (Finset.prod_ne_zero_iff.mpr
       fun f hf => pow_ne_zero _ (hmoving f hf))
-  have ho:OrderAtHeight80 2411 D.left a y 3174538 ∧ OrderAtHeight80 2411 D.right a y (rhs99 i):=by
+  have ho:OrderAtHeight80 2403 D.left a y 3187141 ∧ OrderAtHeight80 2403 D.right a y (rhs99 i):=by
     refine ⟨mixedOrder80_cancel (by decide) C₀ D.left a y _ hC ?_,
       mixedOrder80_cancel (by decide) C₀ D.right a y _ hC ?_⟩
     · simpa only [C₀,← D.left_eq] using (hOrders γ hγ).1
@@ -93,8 +93,8 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
   rw [← hline,← resultant_taylor_formal _ _ (C a)
     (natDegree_map_le.trans J.degree_left.le) (natDegree_map_le.trans J.degree_right.le)]
   exact ray99 i hi _ _
-    (line_order80 2411 (pad D.left J.a) a y v _ (order80_pad J.a ho.1))
-    (line_order80 2411 (pad D.right J.b) a y v _ (order80_pad J.b ho.2))
+    (line_order80 2403 (pad D.left J.a) a y v _ (order80_pad J.a ho.1))
+    (line_order80 2403 (pad D.right J.b) a y v _ (order80_pad J.b ho.2))
 
 end Koala6980.Height2415
 end

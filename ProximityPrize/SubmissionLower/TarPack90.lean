@@ -93,11 +93,11 @@ theorem narrow_chart {d r:ℕ} (f:FamilyEquation n)
       (fun i=>(specialize f (v a)).coeff i*(S a)^i) _).trans
       ((eval_eq_sum_range' (Nat.lt_succ_of_le (sm a)) (S a)).symm.trans (sr a))
 
-theorem chart_r {g:ℕ} (gc:g≤80) {d:ℕ} (dc:d≤133690) :
+theorem chart_r {g:ℕ} (gc:g≤80) {d:ℕ} (dc:d≤133774) :
     2*(g*d)*(g+1)<1800000000+g*d ∧ 1800000000+g*d<K1.p := by
   have d0:= Nat.mul_le_mul gc dc
   have d1:= Nat.mul_le_mul (Nat.mul_le_mul_left 2 d0) (Nat.add_le_add_right gc 1)
-  have pd : 1810695200 < K1.p := by decide
+  have pd : 1810701920 < K1.p := by decide
   omega
 end Band78A1.Chart90
 end

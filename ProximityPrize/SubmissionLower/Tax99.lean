@@ -20,20 +20,20 @@ open Low6993FatQuotient (top_axes)
 theorem sizes99 {i : ℕ} (hi : i ≤ 5) {R : GenericRow}
     (h : Sized99 (main99 i) false R) :
     jetTotal R ≤ fixedB99 i ∧ jetIndex R ≤ fixedJ99 i := by
-  have p := Koala6993.BankTaxChecks2411.tax99_sizes_2411 ⟨i, by omega⟩
+  have p := Koala6994.BankTaxChecks2403.tax99_sizes_2403 ⟨i, by omega⟩
   exact ⟨Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.b.trans_lt p.1)),
     Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.j.trans_lt p.2))⟩
 
 theorem plain99 {R : GenericRow} (h : Sized99 (main99 0) true R) :
     jetTotal R ≤ 10 ∧ jetIndex R ≤ 2 ∧ seedDegree R ≤ 26 := by
-  have p := Koala6993.BankTaxChecks2411.tax99_plain_2411
+  have p := Koala6994.BankTaxChecks2403.tax99_plain_2403
   exact ⟨Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.b.trans_lt p.1)),
     Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.j.trans_lt p.2.1)),
     Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.u.trans_lt p.2.2))⟩
 
 theorem maxB99 {i : ℕ} (hi : i ≤ 5) {R : GenericRow} (h : Sized99 (main99 i) true R) :
     jetTotal R ≤ 17 ∧ seedDegree R ≤ 45 := by
-  have p := Koala6993.BankTaxChecks2411.tax99_maxB_2411 ⟨i, by omega⟩
+  have p := Koala6994.BankTaxChecks2403.tax99_maxB_2403 ⟨i, by omega⟩
   exact ⟨Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.b.trans_lt p.1)),
     Nat.lt_succ_iff.mp (Nat.lt_of_mul_lt_mul_left (h.u.trans_lt p.2))⟩
 
@@ -50,12 +50,12 @@ theorem maxSeed99 {i : ℕ} (hi : i ≤ 5) {R : GenericRow} (h : Sized99 (main99
     let k : Fin 17 := ⟨jetTotal R - 1, by omega⟩
     have hk : k.val + 1 = jetTotal R := by dsimp [k]; omega
     interval_cases i
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_0 k
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_1 k
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_2 k
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_3 k
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_4 k
-    · simpa only [hk] using Koala6993.BankTaxChecks2411.stop99_2411_5 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_0 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_1 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_2 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_3 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_4 k
+    · simpa only [hk] using Koala6994.BankTaxChecks2403.stop99_2403_5 k
   exact (not_lt_of_ge hle) hn
 
 theorem primary99 {R : GenericRow} (h : Sized99 (main99 0) true R)
@@ -65,13 +65,13 @@ theorem primary99 {R : GenericRow} (h : Sized99 (main99 0) true R)
   obtain ⟨lb, lj, _⟩ := plain99 h
   refine ⟨by omega, ?_⟩
   have lim := maxSeed99 (by decide) h hb hj
-  have hb5 : jetTotal R ≤ 5 := by
+  have hb6 : jetTotal R ≤ 6 := by
     by_contra! hgt
     have hzero : maxU99 0 (jetTotal R) = 0 := by
-      have : jetTotal R = 6 ∨ jetTotal R = 7 ∨ jetTotal R = 8 ∨ jetTotal R = 9 ∨ jetTotal R = 10 := by omega
-      rcases this with he | he | he | he | he <;> simp [he, maxU99, Koala6993.BankTaxChecks2411.maxU99]
+      have : jetTotal R = 7 ∨ jetTotal R = 8 ∨ jetTotal R = 9 ∨ jetTotal R = 10 := by omega
+      rcases this with he | he | he | he <;> simp [he, maxU99, Koala6994.BankTaxChecks2403.maxU99]
     omega
-  exact Koala6993.BankTaxChecks2411.all_primary_tickets_2411 (jetTotal R) (seedDegree R) hb hb5 ha lim
+  exact Koala6994.BankTaxChecks2403.all_primary_tickets_2403 (jetTotal R) (seedDegree R) hb hb6 ha lim
 
 theorem tax99 {i a u r n c t B J U : ℕ} (ha : 0 < a) (hu : 0 < u)
     (ht : conditions99 a u i r n c t)

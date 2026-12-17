@@ -2,12 +2,12 @@ import ProximityPrize.SubmissionLower.Seal10Price
 import ProximityPrize.SubmissionLower.Seal10Rows
 import ProximityPrize.SubmissionLower.Seal10Control
 import ProximityPrize.SubmissionLower.Port79_01
-import ProximityPrize.SubmissionLower.Link92Marked
+import ProximityPrize.SubmissionLower.Link80Marked
 import ProximityPrize.SubmissionLower.Port80_31
 import ProximityPrize.SubmissionLower.Port80_32
 import ProximityPrize.SubmissionLower.Port80_34
 
-/-! Middle window for 179506 agreements and heights 2659 through 3062.
+/-! Middle window for 179497 agreements and heights 2704 through 3130.
 Below degree 34 the ledger retains the actual projected degree. At degree
 34 and above, the exterior allowance depends on the owning graph. -/
 set_option autoImplicit false
@@ -29,7 +29,7 @@ open Research6966 Research6969
 open Koala6978.NativeAffineShave (tightAffineFee price_floor_tight)
 open scoped Polynomial Classical BigOperators Differential
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34203 u del}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34221 u del}
   {Γ T:Finset K} {G:Jet}
 
 section Tariff
@@ -40,7 +40,7 @@ def mark (e v:ℕ):ℕ:=
   if e = 0 then 0 else
     (rate (max 3 e) + (2*e-1)) * ((p+1)*v) + (max 3 e-1)*e
 
-def Roots (F:P1.FamilyAt 179506 M Γ) (T:Finset K) (f:Equation):Prop:=
+def Roots (F:P1.FamilyAt 179497 M Γ) (T:Finset K) (f:Equation):Prop:=
   ∀ x ∈ T,(f.map (graphEval (M.label x))).eval (atX (F.scalar x)) = 0
 
 /-- Pass from the actual degree in the joint tariff to the degree allotted
@@ -61,17 +61,17 @@ theorem mark_dominates {d e v:ℕ} (h:d ≤ e) :
 
 /-- Separability is required of the projection over the generic seed field.
 The determinant lemma pays for every point at which it can be lost. -/
-theorem roots_price (F:P1.FamilyAt 179506 M Γ) (sub:T ⊆ Γ)
-    (hi:M.overhead.toNat ≤ 3062) {f:Equation} {e v:ℕ}
+theorem roots_price (F:P1.FamilyAt 179497 M Γ) (sub:T ⊆ Γ)
+    (hi:M.overhead.toNat ≤ 3130) {f:Equation} {e v:ℕ}
     (prim:f.IsPrimitive) (sep: (f.map (algebraMap Seeds SeedField)).Separable)
     (deg:f.natDegree ≤ e) (legal:e < 64) (width:K1_14_4.seedDegree f ≤ v)
     (small: (2*e-1)*v < p) (roots:Roots F T f):T.card ≤ mark e v:=by
   have bound: (2*f.natDegree-1)*v < p:=
     (Nat.mul_le_mul_right v (show 2*f.natDegree-1 ≤ 2*e-1 by omega)).trans_lt small
-  exact (JointMarked92.owned_count80 F sub hi f prim sep (deg.trans_lt legal)
+  exact (JointMarked.owned_count80 F sub hi f prim sep (deg.trans_lt legal)
     width bound roots).trans (mark_dominates deg)
 
-theorem roots_of_incident (F:P1.FamilyAt 179506 M Γ) {S:Finset Surface}
+theorem roots_of_incident (F:P1.FamilyAt 179497 M Γ) {S:Finset Surface}
     {f:Equation} (proj:JointProjection.Product S f)
     (hits: ∀ x ∈ T,∃ q ∈ S,Part34.Incident F q x):Roots F T f:=by
   intro x hx
@@ -105,18 +105,18 @@ open K1_14 (triangle)
 open Part29 (middle withSeeds Surplus avoidLoss layerLoss fullVolume)
 
 def Supply (a x U r:ℕ):Prop:=
-  ∀ h:ℕ,2659 ≤ h → h ≤ 3062 →
+  ∀ h:ℕ,2704 ≤ h → h ≤ 3130 →
     let t:=withSeeds middle U
-    WidthGuard t 179506 h r ∧
-      Surplus t h (cutoffCount t.shape 179506 h r) a 1 x
+    WidthGuard t 179497 h r ∧
+      Surplus t h (cutoffCount t.shape 179497 h r) a 1 x
 
 /-- Separate the sum over 644 loss layers from the height comparison. -/
 private theorem supply_check {a x U r:ℕ} (L₀:ℕ)
     (loss:MiscMom.lp (fun i => layerLoss (withSeeds middle U).shape a 1 x (i+1)) 644 = L₀)
-    (check: ∀ h:ℕ,2659 ≤ h → h ≤ 3062 →
-      2921*(131071-h) < 2103*179506-2*h*r ∧
+    (check: ∀ h:ℕ,2704 ≤ h → h ≤ 3130 →
+      2921*(131071-h) < 2103*179497-2*h*r ∧
       triangle U * 282967413882880 + 2*h*(U+1)*2028725625756 + 2*h*L₀ <
-        triangle U * fullVolume 2921 644 (2103*179506-2*h*r) (131071-h)) :
+        triangle U * fullVolume 2921 644 (2103*179497-2*h*r) (131071-h)) :
     Supply a x U r:=by
   intro h lo hi
   have eq:avoidLoss (withSeeds middle U).shape a 1 x = L₀:=by
@@ -129,62 +129,56 @@ private theorem supply_check {a x U r:ℕ} (L₀:ℕ)
   rw [eq]
   exact (check h lo hi).2
 
-private theorem s2a:Supply 2 49 23560 39:=
-  supply_check 56840337453471208 (by decide +kernel)
+private theorem s2a:Supply 2 49 25000 40:=
+  supply_check 66766918401203921 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s2b:Supply 2 69 25610 69:=
-  supply_check 55181804526019479 (by decide +kernel)
+private theorem s2b:Supply 2 69 25000 69:=
+  supply_check 51586789891224714 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3a:Supply 3 37 28112 24:=
-  supply_check 101884058869103805 (by decide +kernel)
+private theorem s3a:Supply 3 37 30000 25:=
+  supply_check 119770740538295805 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3b:Supply 3 42 28119 34:=
-  supply_check 95318526291468655 (by decide +kernel)
+private theorem s3b:Supply 3 42 27000 35:=
+  supply_check 85883129821897415 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3c:Supply 3 51 25745 49:=
-  supply_check 67156800404646330 (by decide +kernel)
+private theorem s3c:Supply 3 51 27000 51:=
+  supply_check 76220839382533230 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3g:Supply 3 62 26735 65:=
-  supply_check 64916223942716820 (by decide +kernel)
+private theorem s3d:Supply 3 63 28000 67:=
+  supply_check 72758437550356380 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3d:Supply 3 63 29627 67:=
-  supply_check 84748635092863980 (by decide +kernel)
+private theorem s3e:Supply 3 103 29000 103:=
+  supply_check 54918274100489310 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s3e:Supply 3 103 28315 102:=
-  supply_check 51333446845123975 (by decide +kernel)
+private theorem s4a:Supply 4 30 40000 28:=
+  supply_check 235918071353189295 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4a:Supply 4 30 41623 28:=
-  supply_check 258114889564320075 (by decide +kernel)
+private theorem s4b:Supply 4 35 32000 33:=
+  supply_check 133658049223993770 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4b:Supply 4 35 33012 33:=
-  supply_check 143942554032294570 (by decide +kernel)
+private theorem s4c:Supply 4 41 32000 44:=
+  supply_check 125119995883821813 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4c:Supply 4 41 30655 42:=
-  supply_check 112590174787391588 (by decide +kernel)
+private theorem s4d:Supply 4 48 30000 53:=
+  supply_check 98516924932707250 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4d:Supply 4 48 28460 52:=
-  supply_check 86118178524101880 (by decide +kernel)
+private theorem s4e:Supply 4 54 27000 60:=
+  supply_check 70011678027228575 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4e:Supply 4 54 27544 60:=
-  supply_check 73776074808049824 (by decide +kernel)
+private theorem s4f:Supply 4 59 28000 67:=
+  supply_check 72825245492143340 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4f:Supply 4 59 26960 66:=
-  supply_check 65864138086925220 (by decide +kernel)
+private theorem s4g:Supply 4 62 27000 70:=
+  supply_check 63966898334431281 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4g:Supply 4 62 27695 70:=
-  supply_check 68463003901680147 (by decide +kernel)
+private theorem s4h:Supply 4 64 27000 72:=
+  supply_check 62596309805066226 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4h:Supply 4 64 27294 72:=
-  supply_check 64443551267009136 (by decide +kernel)
+private theorem s4i:Supply 4 65 31000 75:=
+  supply_check 89550821541955011 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4k:Supply 4 65 27159 73:=
-  supply_check 62916811327306920 (by decide +kernel)
-    (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4i:Supply 4 66 28771 75:=
-  supply_check 72682662700505109 (by decide +kernel)
-    (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
-private theorem s4j:Supply 4 105 30842 107:=
-  supply_check 62500097449811949 (by decide +kernel)
+private theorem s4j:Supply 4 105 30000 107:=
+  supply_check 57857393296455935 (by decide +kernel)
     (by intro h lo hi; norm_num [triangle,fullVolume] <;> omega)
 
 variable {D:PoleData M.overhead.toNat}
@@ -199,20 +193,20 @@ private theorem nativePrime (N:PadeNativeQuotient.Native R) (gp:R.primitive) :
 
 /-- Input shared by all intervals. Crucially the projection belongs to
 the very same parents that passed the subshape tests. -/
-structure Owner (F:P1.FamilyAt 179506 M Γ) (T:Finset K) (Crt:CRTLift D)
+structure Owner (F:P1.FamilyAt 179497 M Γ) (T:Finset K) (Crt:CRTLift D)
     (S:Finset Surface) (N:PadeNativeQuotient.Native R) (H:Equation):Prop where
-  low:2659 ≤ M.overhead.toNat
-  high:M.overhead.toNat ≤ 3062
+  low:2704 ≤ M.overhead.toNat
+  high:M.overhead.toNat ≤ 3130
   sub:T ⊆ Γ
   gp:R.primitive
   geo: ∀ q ∈ S,Parent q
-  pass: ∀ q ∈ S,TerminalBanks.Pass Crt (Part29.word M) 179506 middle.shape q
+  pass: ∀ q ∈ S,TerminalBanks.Pass Crt (Part29.word M) 179497 middle.shape q
   wit:NativeWitnessBank.witnessed N S H
   many:34 - Part44.allowance R.graphDegree ≤ H.natDegree
   roots:Roots F T H
   law: ∀ x ∈ T,jetAt N.poly (M.label x) (F.scalar x) = 0
 
-variable {F:P1.FamilyAt 179506 M Γ} {Crt:CRTLift D} {N:PadeNativeQuotient.Native R}
+variable {F:P1.FamilyAt 179497 M Γ} {Crt:CRTLift D} {N:PadeNativeQuotient.Native R}
 
 def gCap (a r:ℕ):= (2921 + (a-1)*644)/(r+1)
 def vCap (y U r:ℕ):= (U + 644*y)/(r+1)
@@ -224,7 +218,7 @@ theorem Owner.bounds (t:Owner F T Crt S N H)
     H.natDegree ≤ gCap a r ∧ K1_14_4.seedDegree H ≤ vCap y U r:=by
   obtain ⟨wide,margin⟩:=supply _ t.low t.high
   have hi:=t.high
-  have pos:0 < M.overhead.toNat:=lt_of_lt_of_le (by decide:0 < 2659) t.low
+  have pos:0 < M.overhead.toNat:=lt_of_lt_of_le (by decide:0 < 2704) t.low
   have small:U < p:=guards.2.1.trans_lt (by decide)
   obtain ⟨g,v⟩:=Part29.owner_caps Crt (Part29.word M) (withSeeds middle U)
     (Part29.withSeeds_ok Part29.middle_ok U) pos (by change 644 ≤ 2921; decide)
@@ -240,14 +234,14 @@ theorem Owner.bounds (t:Owner F T Crt S N H)
     exact v.trans (Nat.add_le_add_left (Nat.mul_le_mul_left 644 high) U)
 
 def eqPrice (a y g v:ℕ):ℕ:=
-  (2*a-1)*((p+1)*y) + (g*y^2 + 2*v*(a-1)*y)*(2*262144*134133)^2/179506^2
+  (2*a-1)*((p+1)*y) + (g*y^2 + 2*v*(a-1)*y)*(2*262144*134201)^2/179497^2
 
 private theorem Owner.equation (t:Owner F T Crt S N H)
     {a x U r:ℕ} (deg:R.graphDegree = a) (supply:Supply a x U r) (y:ℕ)
     (low:x ≤ seedDegree N.poly) (high:seedDegree N.poly ≤ y)
     (ok: (0 < x ∧ U ≤ 277280 ∧ r+1 < p) ∧ 2 ≤ a ∧ 0 < y ∧ (2*a-1)*y < p ∧
-      eqPrice a y (gCap a r) (vCap y U r) ≤ 99410456716763928) :
-    T.card ≤ 99410456716763928:=by
+      eqPrice a y (gCap a r) (vCap y U r) ≤ 98100000000000000) :
+    T.card ≤ 98100000000000000:=by
   have ⟨g,v⟩:=t.bounds deg supply ok.1 low high
   obtain ⟨_,ha,hy,small,cost⟩:=ok
   refine (Part37.projected_card_le F t.sub t.high ha hy small (nativePrime N t.gp)
@@ -263,38 +257,38 @@ private theorem Owner.marked (t:Owner F T Crt S N H)
     (low:x ≤ seedDegree N.poly) (high:seedDegree N.poly ≤ y)
     (ok: (0 < x ∧ U ≤ 277280 ∧ r+1 < p) ∧ gCap a r < 64 ∧
       (2*gCap a r-1)*vCap y U r < p ∧
-      mark (gCap a r) (vCap y U r) ≤ 99410456716763928) :
-    T.card ≤ 99410456716763928:=by
+      mark (gCap a r) (vCap y U r) ≤ 98100000000000000) :
+    T.card ≤ 98100000000000000:=by
   have ⟨g,v⟩:=t.bounds deg supply ok.1 low high
   exact (roots_price F t.sub t.high t.wit.1.primitive t.wit.1.separable g
     ok.2.1 v ok.2.2.1 t.roots).trans ok.2.2.2
 
 private theorem Owner.small (t:Owner F T Crt S N H)
     {a:ℕ} (deg:R.graphDegree = a) (y:ℕ) (high:seedDegree N.poly ≤ y)
-    (ok:2 ≤ a ∧ a ≤ 7 ∧ 2 ≤ y ∧ y ≤ 55 ∧
-      Part37.o2Price a y ≤ 99410456716763928) :
-    T.card ≤ 99410456716763928:=by
+    (ok:2 ≤ a ∧ a ≤ 7 ∧ 1 ≤ y ∧ y ≤ 55 ∧
+      Part37.o2Price a y ≤ 98100000000000000) :
+    T.card ≤ 98100000000000000:=by
   obtain ⟨ha,hb,hy,hz,cost⟩:=ok
   exact (small_graph F t.sub t.low t.high ha hb hy hz (nativePrime N t.gp)
     (NativeGraphMarks.slope_degree N t.gp) ((HelperWeightCap.native_degree N t.gp).trans deg)
     high t.law).trans cost
 
 private theorem Owner.affine (t:Owner F T Crt S N H) (deg:R.graphDegree = 1) :
-    T.card ≤ 12770641795981892:=by
+    T.card ≤ 12844867998383986:=by
   have many:=t.many
   rw [deg] at many
   have bound:= (Part29.middle_tail_1 t.low t.high).exclude Part29.middle_ok
-    (lt_of_lt_of_le (by decide:0 < 2659) t.low) N t.gp deg t.wit many t.geo t.pass
+    (lt_of_lt_of_le (by decide:0 < 2704) t.low) N t.gp deg t.wit many t.geo t.pass
   exact (affine_graph F t.sub t.high (by decide:159 < p) (nativePrime N t.gp)
     (NativeGraphMarks.slope_degree N t.gp) ((HelperWeightCap.native_degree N t.gp).trans deg)
     (Nat.le_of_lt_succ bound) t.law).trans (by decide)
 
 private theorem Owner.quadratic (t:Owner F T Crt S N H) (deg:R.graphDegree = 2) :
-    T.card ≤ 99410456716763928:=by
+    T.card ≤ 98100000000000000:=by
   have many:=t.many
   rw [deg] at many
   have tail:= (Part29.middle_tail_2 t.low t.high).exclude Part29.middle_ok
-    (lt_of_lt_of_le (by decide:0 < 2659) t.low) N t.gp deg t.wit many t.geo t.pass
+    (lt_of_lt_of_le (by decide:0 < 2704) t.low) N t.gp deg t.wit many t.geo t.pass
   by_cases h:seedDegree N.poly ≤ 48
   · exact t.small deg 48 h (by decide)
   by_cases c0:seedDegree N.poly ≤ 68
@@ -302,31 +296,29 @@ private theorem Owner.quadratic (t:Owner F T Crt S N H) (deg:R.graphDegree = 2) 
   exact t.marked deg s2b 160 (by omega) (by omega) (by decide)
 
 private theorem Owner.cubic (t:Owner F T Crt S N H) (deg:R.graphDegree = 3) :
-    T.card ≤ 99410456716763928:=by
+    T.card ≤ 98100000000000000:=by
   have many:=t.many
   rw [deg] at many
   have tail:= (Part29.middle_tail_3 t.low t.high).exclude Part29.middle_ok
-    (lt_of_lt_of_le (by decide:0 < 2659) t.low) N t.gp deg t.wit many t.geo t.pass
+    (lt_of_lt_of_le (by decide:0 < 2704) t.low) N t.gp deg t.wit many t.geo t.pass
   by_cases h:seedDegree N.poly ≤ 36
   · exact t.small deg 36 h (by decide)
   by_cases c0:seedDegree N.poly ≤ 41
   · exact t.equation deg s3a 41 (by omega) c0 (by decide)
   by_cases c1:seedDegree N.poly ≤ 50
   · exact t.equation deg s3b 50 (by omega) c1 (by decide)
-  by_cases c2:seedDegree N.poly ≤ 61
-  · exact t.equation deg s3c 61 (by omega) c2 (by decide)
-  by_cases edge:seedDegree N.poly ≤ 62
-  · exact t.equation deg s3g 62 (by omega) edge (by decide)
+  by_cases c2:seedDegree N.poly ≤ 62
+  · exact t.equation deg s3c 62 (by omega) c2 (by decide)
   by_cases c3:seedDegree N.poly ≤ 102
   · exact t.marked deg s3d 102 (by omega) c3 (by decide)
   exact t.marked deg s3e 175 (by omega) (by omega) (by decide)
 
 private theorem Owner.quartic (t:Owner F T Crt S N H) (deg:R.graphDegree = 4) :
-    T.card ≤ 99410456716763928:=by
+    T.card ≤ 98100000000000000:=by
   have many:=t.many
   rw [deg] at many
   have tail:= (Part29.middle_tail_4 t.low t.high).exclude Part29.middle_ok
-    (lt_of_lt_of_le (by decide:0 < 2659) t.low) N t.gp deg t.wit many t.geo t.pass
+    (lt_of_lt_of_le (by decide:0 < 2704) t.low) N t.gp deg t.wit many t.geo t.pass
   by_cases h:seedDegree N.poly ≤ 29
   · exact t.small deg 29 h (by decide)
   by_cases c0:seedDegree N.poly ≤ 34
@@ -345,14 +337,12 @@ private theorem Owner.quartic (t:Owner F T Crt S N H) (deg:R.graphDegree = 4) :
   · exact t.equation deg s4g 63 (by omega) c6 (by decide)
   by_cases c7:seedDegree N.poly ≤ 64
   · exact t.equation deg s4h 64 (by omega) c7 (by decide)
-  by_cases edge:seedDegree N.poly ≤ 65
-  · exact t.equation deg s4k 65 (by omega) edge (by decide)
   by_cases c8:seedDegree N.poly ≤ 104
   · exact t.marked deg s4i 104 (by omega) c8 (by decide)
   exact t.marked deg s4j 210 (by omega) (by omega) (by decide)
 
 theorem Owner.nonlinear (t:Owner F T Crt S N H)
-    (lo:2 ≤ R.graphDegree) (hi:R.graphDegree ≤ 4):T.card ≤ 99410456716763928:=by
+    (lo:2 ≤ R.graphDegree) (hi:R.graphDegree ≤ 4):T.card ≤ 98100000000000000:=by
   rcases (by omega:R.graphDegree = 2 ∨ R.graphDegree = 3 ∨ R.graphDegree = 4) with a|a|a
   · exact t.quadratic a
   · exact t.cubic a
@@ -395,15 +385,15 @@ private theorem partition_split (full:ProjectedProduct S f)
     · exact q.asIdeal.mul_mem_left _ (offP.vanishes (mem_filter.mpr ⟨hq,h⟩))
 
 def graphFee (v:ℕ):=
-  max (12770641795981892 + mark 9 v) (99410456716763928 + mark 6 v)
+  max (12844867998383986 + mark 9 v) (98100000000000000 + mark 6 v)
 
 /-- The affine case allows nine exterior ordinates. The nonlinear
 case allows at most six. -/
-theorem large_projection (F:P1.FamilyAt 179506 M Γ)
-    (lo:2659 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3062)
+theorem large_projection (F:P1.FamilyAt 179497 M Γ)
+    (lo:2704 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3130)
     {D:PoleData M.overhead.toNat} (Crt:CRTLift D)
     (sub:T ⊆ Γ) (geo: ∀ q ∈ S,Parent q)
-    (pass: ∀ q ∈ S,TerminalBanks.Pass Crt (Part29.word M) 179506 Part44.terminal q)
+    (pass: ∀ q ∈ S,TerminalBanks.Pass Crt (Part29.word M) 179497 Part44.terminal q)
     (hits: ∀ x ∈ T,∃ q ∈ S,Part34.Incident F q x)
     (proj:Product S f) (large:34 ≤ f.natDegree)
     {v:ℕ} (width:K1_14_4.seedDegree f ≤ v) (small:17*v < p) :
@@ -452,7 +442,7 @@ theorem large_projection (F:P1.FamilyAt 179506 M Γ)
       (roots_price F (route.offSub.trans sub) hi outProd.primitive outProd.separable cap
         (by decide) offSeed guard roots)).trans (le_max_right ..)
 
-private theorem roots_product {F:P1.FamilyAt 179506 M Γ}
+private theorem roots_product {F:P1.FamilyAt 179497 M Γ}
     (root:Roots F T (H*J)) :
     ∃ «Y» «Z» :Finset K,«Y» ⊆ T ∧ «Z» ⊆ T ∧ T.card = «Y».card + «Z».card ∧
       Roots F «Y» H ∧ Roots F «Z» J:=by
@@ -466,8 +456,8 @@ private theorem roots_product {F:P1.FamilyAt 179506 M Γ}
 
 /-- Linear bound for a factor of the joint projected product. The
 coefficient of its degree is uniform across all origin groups. -/
-private theorem short_price (F:P1.FamilyAt 179506 M Γ)
-    (hi:M.overhead.toNat ≤ 3062) (sub:T ⊆ Γ)
+private theorem short_price (F:P1.FamilyAt 179497 M Γ)
+    (hi:M.overhead.toNat ≤ 3130) (sub:T ⊆ Γ)
     (prim:f.IsPrimitive) (sep: (f.map (algebraMap K1_14.Seeds SeedField)).Separable)
     (deg:f.natDegree ≤ 33) {V:ℕ} (width:K1_14_4.seedDegree f ≤ V)
     (small:65*V < p) (root:Roots F T f) :
@@ -479,8 +469,8 @@ private theorem short_price (F:P1.FamilyAt 179506 M Γ)
 
 /-- The regular, late-exceptional and early-rescue projections can share
 generic roots. Successive quotients charge each distinct root once. -/
-theorem short_projection (F:P1.FamilyAt 179506 M Γ)
-    (hi:M.overhead.toNat ≤ 3062) (sub:T ⊆ Γ)
+theorem short_projection (F:P1.FamilyAt 179497 M Γ)
+    (hi:M.overhead.toNat ≤ 3130) (sub:T ⊆ Γ)
     {«X» «Y» «Z» :Finset Surface} {a b c d:Equation}
     (pX:Product «X» a) (pY:Product «Y» b) (pZ:Product «Z» c)
     (pXY:Product («X» ∪ «Y») d) (proj:Product («X» ∪ «Y» ∪ «Z») f)
@@ -518,7 +508,7 @@ open K1_14_1 (evaluated)
 variable {D:PoleData M.overhead.toNat} {Crt:CRTLift D}
   {«X» «Y» «Z» :Finset Surface} {paid:Finset K}
 
-abbrev ReadyAt (M:P1.ModelAt 34203 u del) {D:PoleData M.overhead.toNat}
+abbrev ReadyAt (M:P1.ModelAt 34221 u del) {D:PoleData M.overhead.toNat}
     (Crt:CRTLift D) («X» :Finset Surface):Prop:=
   Ready (evaluated Crt (Part29.word M)) Part32.middle «X»
 
@@ -537,8 +527,8 @@ private theorem union_seed {a b f:Equation} (l:Product «X» a) (r:Product «Y»
 /-- All groups use the same CRT chart. The short branch retains the
 degree against the axis-0 mass of the union and uses the largest individual
 axis-1 bound. The exterior graph branch uses the sum of the widths. -/
-theorem terminal_count (F:P1.FamilyAt 179506 M Γ)
-    (lo:2659 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3062)
+theorem terminal_count (F:P1.FamilyAt 179497 M Γ)
+    (lo:2704 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3130)
     (Crt:CRTLift D) (sub:T ⊆ Γ)
     (ready:ReadyAt M Crt («X» ∪ «Y» ∪ «Z»))
     (hits: ∀ x ∈ T,∃ q ∈ «X» ∪ «Y» ∪ «Z»,Part34.Incident F q x)
@@ -584,7 +574,7 @@ open Part29 (Chart word Surplus fullVolume)
 open Lower6960.HelperSource (WidthGuard cutoffCount)
 open Lower6960.DifferentialContact (Native)
 
-variable {F:P1.FamilyAt 179506 M Γ} {Δ:Finset K} {c:Chart F}
+variable {F:P1.FamilyAt 179497 M Γ} {Δ:Finset K} {c:Chart F}
 
 def sum4 (a b:Box):ℕ:=a 0*b 0 + a 1*b 1 + a 2*b 2 + a 3*b 3
 theorem dot_eq (a b:Box):dot a b = sum4 a b:=by
@@ -616,21 +606,21 @@ The increase always uses the previous cap. -/
 abbrev Reprice (a b:Book) (fee:Box):Prop:=
   (∀ k,b.old k ≤ carry a.old fee k) ∧ a.bill + sum4 (extra a.old fee) a.cap ≤ b.bill
 
-structure Credit (F:P1.FamilyAt 179506 M Γ) (Δ:Finset K) (a:Book)
+structure Credit (F:P1.FamilyAt 179497 M Γ) (Δ:Finset K) (a:Book)
     (A:Pool):Prop where
   live: ∀ J ∈ A,Part31.Genuine J
   fit:Fits A a.cap
   balance: ∃ paid:Finset K,Covered F Δ paid A ∧ paid.card + dot a.old (mass A) ≤ a.bill
 
 theorem Credit.advance {A B:Pool} {a b:Book} {s:Shape} {fee:Box}
-    (h:Credit F Δ a A) (hi:M.overhead.toNat ≤ 3062) (dom:Δ ⊆ Γ)
+    (h:Credit F Δ a A) (hi:M.overhead.toNat ≤ 3130) (dom:Δ ⊆ Γ)
     (sub:B ⊆ A) (fit:Fits B b.cap) (sl:s.J ≤ s.B)
     (cost:Priced Part32.middle s A fee) (check:Reprice a b fee)
     (cuts: ∀ J ∈ A \ B,∃ Q:Jet,RowCaps Q s ∧ toJet Q ∉ J ∧
       ∀ x ∈ marks F Δ J,jetAt Q (M.label x) (F.scalar x) = 0) :
     Credit F Δ b B:=by
   have loss:=Part32.cut_bill (F:=F) («X» :=A) («Y» :=B)
-    (w:=Part32.middle) (by change 131071+M.overhead.toNat ≤ 134133; omega)
+    (w:=Part32.middle) (by change 131071+M.overhead.toNat ≤ 134201; omega)
     dom (fun J m => (h.live J m).1) sl cost cuts
   obtain ⟨paid,cover,bal⟩:=h.balance
   obtain ⟨next,cov,_,bound⟩:=Part32.pay_step cover sub h.fit a.old loss
@@ -643,7 +633,7 @@ theorem Credit.advance {A B:Pool} {a b:Book} {s:Shape} {fee:Box}
 /-- Obtain the parents of the re-priced group directly from the ambient
 survivor test. Each group has the same pole data and the same word. -/
 theorem Credit.parents {A:Pool} {a:Book} {fee:Box} {n:ℕ}
-    (h:Credit F Δ a A) (c:Chart F) (hi:M.overhead.toNat ≤ 3062) (dom:Δ ⊆ Γ)
+    (h:Credit F Δ a A) (c:Chart F) (hi:M.overhead.toNat ≤ 3130) (dom:Δ ⊆ Γ)
     (cost:Priced Part32.middle Part32.middle.env A fee)
     (guard:a.bill + sum4 (extra a.old fee) a.cap ≤ n) :
     ∃ (next:Finset K) (S:Finset Surface),
@@ -652,7 +642,7 @@ theorem Credit.parents {A:Pool} {a:Book} {fee:Box} {n:ℕ}
       Fits (origins S) a.cap ∧ next.card ≤ n:=by
   obtain ⟨paid,cover,bal⟩:=h.balance
   have height:131071 + M.overhead.toNat ≤ Part32.middle.deg:=by
-    change 131071 + M.overhead.toNat ≤ 134133
+    change 131071 + M.overhead.toNat ≤ 134201
     omega
   have active: ∀ J ∈ A,Active J ∧ dual J:=
     fun J m => ⟨(h.live J m).1,(h.live J m).2.1⟩
@@ -664,9 +654,9 @@ theorem Credit.parents {A:Pool} {a:Book} {fee:Box} {n:ℕ}
   exact (Nat.le_add_right _ _).trans (bill.trans ((Nat.add_le_add bal le_rfl).trans guard))
 
 def fixedRate (cap:Box):Box:=
-  ![1,4+391766*(cap 2+2),max (p+1) (cap 2+4+391766*(cap 1+3)),1]
+  ![1,4+391985*(cap 2+2),max (p+1) (cap 2+4+391985*(cap 1+3)),1]
 
-def FixedEstimate (F:P1.FamilyAt 179506 M Γ):Prop:=
+def FixedEstimate (F:P1.FamilyAt 179497 M Γ):Prop:=
   ∀ cap:Box,(∀ i,cap i ≤ 15000000) → Part31.FixedCosts F cap (fixedRate cap)
 
 def graphShape (a v:ℕ):Shape:= ⟨0,a,1,v⟩
@@ -686,17 +676,17 @@ theorem Band.cap {a x y:ℕ} (g:Band G a x y):RowCaps G (graphShape a y):=
 structure Avoid (a x:ℕ) (b:Bank) (r:ℕ):Prop where
   ok:P3_7_1.BankOK b
   legal:b.shape.U < p ∧ r < p ∧ b.shape.J ≤ b.shape.B
-  margin: ∀ h:ℕ,2670 ≤ h → h ≤ 3062 →
-    b.shape.J < 131071-h ∧ WidthGuard b 179506 h r ∧
-    Surplus b h (cutoffCount b.shape 179506 h r) a 1 x
+  margin: ∀ h:ℕ,2704 ≤ h → h ≤ 3130 →
+    b.shape.J < 131071-h ∧ WidthGuard b 179497 h r ∧
+    Surplus b h (cutoffCount b.shape 179497 h r) a 1 x
 
 theorem avoid_of_loss {a x r:ℕ} {b:Bank} (n:ℕ) (ok:P3_7_1.BankOK b)
     (legal:b.shape.U < p ∧ r < p ∧ b.shape.J ≤ b.shape.B)
     (loss:Guard b.shape a 1 x n)
-    (margin: ∀ h:ℕ,2670 ≤ h → h ≤ 3062 →
-      b.shape.J < 131071-h ∧ WidthGuard b 179506 h r ∧
+    (margin: ∀ h:ℕ,2704 ≤ h → h ≤ 3130 →
+      b.shape.J < 131071-h ∧ WidthGuard b 179497 h r ∧
       debit h b + 2*h*n < triangle b.shape.U * fullVolume b.shape.B b.shape.J
-        (cutoffCount b.shape 179506 h r) (131071-h)):Avoid a x b r:=by
+        (cutoffCount b.shape 179497 h r) (131071-h)):Avoid a x b r:=by
   refine ⟨ok,legal,?_⟩
   intro h lo hi
   obtain ⟨narrow,wide,strict⟩:=margin h lo hi
@@ -704,7 +694,7 @@ theorem avoid_of_loss {a x r:ℕ} {b:Bank} (n:ℕ) (ok:P3_7_1.BankOK b)
     (Nat.add_le_add_left (Nat.mul_le_mul_left _ (guard_loss loss)) _) strict⟩
 
 theorem Avoid.row {a x y r:ℕ} {b:Bank} (h:Avoid a x b r)
-    (c:Chart F) (lo:2670 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3062)
+    (c:Chart F) (lo:2704 ≤ M.overhead.toNat) (hi:M.overhead.toNat ≤ 3130)
     (g:Band G a x y) :
     ∃ Q:Jet,(¬G ∣ Q) ∧ RowCaps Q b.shape ∧ ∀ z ∈ Γ,AtMark F z (r+1) Q:=by
   have uses:UsesSeed G:=by
@@ -720,7 +710,7 @@ theorem Avoid.row {a x y r:ℕ} {b:Bank} (h:Avoid a x b r)
     uses g.grade.ge g.slope.ge g.seed
   exact ⟨Q,avoid,cap,order⟩
 
-def RescueState (F:P1.FamilyAt 179506 M Γ) (Δ:Finset K) (G:Jet) (u:Book):Prop:=
+def RescueState (F:P1.FamilyAt 179497 M Γ) (Δ:Finset K) (G:Jet) (u:Book):Prop:=
   ∃ A:Pool,Credit F Δ u A ∧ ∀ J ∈ A,toJet G ∈ J
 
 def startBook (s t:Shape):Book:=
@@ -728,8 +718,8 @@ def startBook (s t:Shape):Book:=
   ⟨cap,fixedRate cap,sum4 (fixedRate cap) cap⟩
 
 structure Context (c:Chart F) (Δ:Finset K) (G:Jet):Prop where
-  lo:2670 ≤ M.overhead.toNat
-  hi:M.overhead.toNat ≤ 3062
+  lo:2704 ≤ M.overhead.toNat
+  hi:M.overhead.toNat ≤ 3130
   sub:Δ ⊆ Γ
   zero: ∀ z ∈ Δ,jetAt G (M.label z) (F.scalar z) = 0
   fixed:FixedEstimate F
@@ -830,7 +820,7 @@ theorem paired_fit {A:Pool} {P Q:Jet} {s t:Shape} {l n x y r:ℕ} {w cap:Box}
   exact Nat.le_of_lt_succ (by exact_mod_cast le)
 
 def initial:Book:= ⟨![3356,51496,587552,3322273],
-  ![1125135729354,88565242555,19958723699,204146544],85187648116797724⟩
+  ![1125135729354,88665900299,19981407543,204378283],85219624107630906⟩
 
 structure Chain (s:Selection F) (b:Book) (A:Pool):Prop where
   credit:Credit F (off F s.early) b A
@@ -841,7 +831,7 @@ structure Chain (s:Selection F) (b:Book) (A:Pool):Prop where
   ready: ∀ J ∈ A,Native J 6 s.H
 
 theorem Chain.step {s:Selection F} {u:Book} {A:Pool} (h:Chain s u A)
-    (hi:M.overhead.toNat ≤ 3062) (i:Fin 9) (v:Book) (x y r:ℕ)
+    (hi:M.overhead.toNat ≤ 3130) (i:Fin 9) (v:Book) (x y r:ℕ)
     (w cap:Box) (α β:ℕ)
     (idx:2 ≤ i.val) (pos:1 ≤ (shapeMF i).J)
     (pair:PairCheck (shapeMF i) mh.shape (reserveMF i+1) 6 x y r w cap)
@@ -870,66 +860,66 @@ theorem Chain.step {s:Selection F} {u:Book} {A:Pool} (h:Chain s u A)
 
 /-- After the eight early pairs, the late cut is charged on the same
 cap. The regular and exceptional caps are applied after that charge. -/
-def beforeLate:Book:= ⟨![629,10413,80139,527281],
-  ![2551273964800,306032924752,47319266312,2552377069],92679726091881774⟩
+def beforeLate:Book:= ⟨![629,10430,80171,527281],
+  ![2547219327200,306179597599,47071954329,2545964774],92634080623382476⟩
 def afterLate:Book:= ⟨beforeLate.cap,
-  ![4201270929735,376813193771,50955479716,2552377069],94753011630103892⟩
+  ![4137281260245,374383406471,50555006216,2545964774],94624835058635418⟩
 
 set_option maxHeartbeats 12000000 in
 theorem through_eight {s:Selection F} {A:Pool} (h:Chain s initial A)
-    (hi:M.overhead.toNat ≤ 3062) :
+    (hi:M.overhead.toNat ≤ 3130) :
     ∃ B:Pool,Chain s beforeLate B ∧ ∀ J ∈ B,Native J 165 (s.P 8):=by
-  obtain ⟨A2,h2,_⟩:=h.step hi 2 ⟨![2046,30527,314532,1896496],![1125135729354,88565242555,19958723699,246737541],85336147036173905⟩
-    3 2 11 ![0,0,4,4] ![2046,30527,314532,1896496] 75000000 5365200
+  obtain ⟨A2,h2,_⟩:=h.step hi 2 ⟨![2046,30527,314532,1896496],![1125135729354,88665900299,19981407543,246931109],85360996212524404⟩
+    3 2 11 ![0,0,4,4] ![2046,30527,314532,1896496] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
-  obtain ⟨A3,h3,_⟩:=h2.step hi 3 ⟨![1328,19885,194640,1091962],![1125135729354,88565242555,19958723699,321831573],85485562567485777⟩
-    3 4 23 ![0,0,7,7] ![1328,19885,194640,1091962] 75000000 5365200
+  obtain ⟨A3,h3,_⟩:=h2.step hi 3 ⟨![1328,19885,194640,1091962],![1125135729354,88665900299,19981407543,322084053],85503523470208628⟩
+    3 4 23 ![0,0,7,7] ![1328,19885,194640,1091962] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
-  obtain ⟨A4,h4,_⟩:=h3.step hi 4 ⟨![1066,15565,139592,748899],![1125135729354,88565242555,19958723699,461291922],85644847969100515⟩
-    2 5 29 ![0,0,9,8] ![1066,15565,139592,748899] 75000000 5365200
+  obtain ⟨A4,h4,_⟩:=h3.step hi 4 ⟨![1066,15565,139592,748899],![1125135729354,88665900299,19981407543,461653810],85655928341201862⟩
+    2 5 29 ![0,0,9,8] ![1066,15565,139592,748899] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
-  obtain ⟨A5,h5,_⟩:=h4.step hi 5 ⟨![736,14368,122620,748899],![1125135729354,88565242555,19958723699,520294377],85696034848647560⟩
-    6 25 149 ![5,5,44,44] ![736,14368,122620,1065283] 75000000 5365200
+  obtain ⟨A5,h5,_⟩:=h4.step hi 5 ⟨![736,14368,122620,748899],![1125135729354,88665900299,19981407543,520702553],85700149885785819⟩
+    6 25 149 ![5,5,44,44] ![736,14368,122620,1065283] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
-  obtain ⟨A6,h6,_⟩:=h5.step hi 6 ⟨![736,12285,97607,527281],![1125135729354,88565242555,19958723699,949403145],86024393975893992⟩
-    3 20 119 ![4,4,32,29] ![841,12285,97607,527281] 75000000 5365200
+  obtain ⟨A6,h6,_⟩:=h5.step hi 6 ⟨![736,12285,97607,527281],![1125135729354,88665900299,19981407543,950147961],86021761122391611⟩
+    3 20 119 ![4,4,32,29] ![841,12285,97607,527281] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
-  obtain ⟨A7,h7,_⟩:=h6.step hi 7 ⟨![629,10791,84677,527281],![1445100019268,189000759282,23925019587,1711071206],88289489355874048⟩
-    1 16 95 ![3,3,25,24] ![629,10791,84677,616932] 75000000 5365200
+  obtain ⟨A7,h7,_⟩:=h6.step hi 7 ⟨![629,10791,84677,527281],![1445100019268,189081839026,23925019587,1712413558],88277716954059975⟩
+    1 16 95 ![3,3,25,24] ![629,10791,84677,616932] 75000000 5368063
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   exact h7.step hi 8 beforeLate
-    2 55 329 ![12,12,85,80] ![635,10413,80139,540443] 86191687 4649134
+    2 55 329 ![11,11,85,79] ![637,10430,80171,547600] 86054706 4654410
     (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
 
-private theorem late_rate:CutCheck ml.shape beforeLate.cap 92814998 4317965:=by decide +kernel
-private theorem late_reprice:Reprice beforeLate afterLate (price ml.shape 92814998 4317965):=by decide +kernel
-def regCap:Box:= ![305,5132,47250,314788]
+private theorem late_rate:CutCheck ml.shape beforeLate.cap 92422232 4322866:=by decide +kernel
+private theorem late_reprice:Reprice beforeLate afterLate (price ml.shape 92422232 4322866):=by decide +kernel
+def regCap:Box:= ![304,5079,47269,324023]
 private theorem late_pair:PairCheck (shapeMF 8) ml.shape 165 55 1 3 164
-    ![10,10,55,52] regCap:=by decide +kernel
-private theorem reg_rate:CutCheck Part32.middle.env regCap 126684964 3096300:=by decide +kernel
-def regFee:=price Part32.middle.env 126684964 3096300
+    ![10,10,55,51] regCap:=by decide +kernel
+private theorem reg_rate:CutCheck Part32.middle.env regCap 126299239 3108761:=by decide +kernel
+def regFee:=price Part32.middle.env 126299239 3108761
 def excCap (a:ℕ):Box:=fun i =>
   pairCap (graphShape a (mlMax a)) mh.shape i / 6
 def jointCap (a:ℕ):Box:=fun i => min (afterLate.cap i) (regCap i + excCap a i)
 theorem joint_check {a:ℕ} (lo:1 ≤ a) (hi:a ≤ 7) :
     excCap a 1 ≤ 3563 ∧ ∃ α β:ℕ,CutCheck Part32.middle.env (excCap a) α β ∧
       afterLate.bill + sum4 (extra afterLate.old (fun k =>
-        max (regFee k) (price Part32.middle.env α β k))) (jointCap a) ≤ 118608462093760065:=by
+        max (regFee k) (price Part32.middle.env α β k))) (jointCap a) ≤ 118860000000000000:=by
   interval_cases a
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
-  · exact ⟨by decide,126684964,3096300,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
+  · exact ⟨by decide,126299239,3108761,by decide +kernel,by decide +kernel⟩
 
 def lateGroup (s:Selection F) (A:Pool):=
   A.filter fun J => s.k ≠ 0 ∧ toJet s.late ∈ J
@@ -982,7 +972,7 @@ theorem Chain.late_cap {s:Selection F} {A:Pool} (h:Chain s beforeLate A) :
     simp [mass]
 
 theorem Chain.late_split {s:Selection F} {A:Pool} (h:Chain s beforeLate A)
-    (hi:M.overhead.toNat ≤ 3062) (last: ∀ J ∈ A,Native J 165 (s.P 8)) :
+    (hi:M.overhead.toNat ≤ 3130) (last: ∀ J ∈ A,Native J 165 (s.P 8)) :
     ∃ («X» «Y» :Pool) (a:ℕ),1 ≤ a ∧ a ≤ 7 ∧ Fits «X» regCap ∧ Fits «Y» (excCap a) ∧
       Credit F (off F s.early) ⟨jointCap a,afterLate.old,afterLate.bill⟩ («X» ∪ «Y»):=by
   let «Y» :=lateGroup s A
@@ -1036,7 +1026,7 @@ theorem Chain.late_split {s:Selection F} {A:Pool} (h:Chain s beforeLate A)
       exact ⟨P,cap,out,fun x hx => z _ _ (s.l_contact x (off_sub _ _ (mem_filter.mp hx).1))⟩
   exact ⟨charged.live,fit,charged.balance⟩
 
-def Introduction (F:P1.FamilyAt 179506 M Γ):Prop:=
+def Introduction (F:P1.FamilyAt 179497 M Γ):Prop:=
   ∀ s:Selection F,∃ A:Pool,Chain s initial A
 
 end Accounting
@@ -1054,7 +1044,7 @@ open K1_14_3_6 (power totalCap topCap)
 open P1_7_3 (persistentNodes hits_persistent)
 open P1_7_4_3 (short_cut)
 open Part32 (Box)
-variable {F:P1.FamilyAt 179506 M Γ}
+variable {F:P1.FamilyAt 179497 M Γ}
 
 /-- The cap uses only distinctness. No change of agreement on a subset
 is needed for the capped intersection. -/
@@ -1094,16 +1084,16 @@ private theorem fixed_section {w:I → K} {T:Finset K} {s:K → (Polynomial K)} 
       exact ⟨hroot γ hγT,(heval γ hγT).mpr hγi⟩)
   rwa [Finset.card_image_of_injOn (hx.mono (Finset.filter_subset _ _))] at hc
 
-private theorem fixed_sites (F:P1.FamilyAt 179506 M Γ) {U:Finset K} (sub:U ⊆ Γ)
+private theorem fixed_sites (F:P1.FamilyAt 179497 M Γ) {U:Finset K} (sub:U ⊆ Γ)
     (b:ℕ) (per: ∀ i:I,(∃ γ ∈ U,(F.scalar γ).eval (P1.node i) ≠ M.word i) →
       (U.filter fun γ => (F.scalar γ).eval (P1.node i) = M.word i).card ≤ b) :
-    (179506 - (persistentNodes M.word U F.scalar).card) * U.card ≤
+    (179497 - (persistentNodes M.word U F.scalar).card) * U.card ≤
       (262144 - (persistentNodes M.word U F.scalar).card) * b:=by
   let sites:=persistentNodes M.word U F.scalar
   let B:Finset I:=univ \ sites
   let hits (γ:K):=B.filter fun i => (F.scalar γ).eval (P1.node i) = M.word i
   let votes (i:I):=U.filter fun γ => (F.scalar γ).eval (P1.node i) = M.word i
-  have need (γ:K) (m:γ ∈ U):179506 - sites.card ≤ (hits γ).card:=by
+  have need (γ:K) (m:γ ∈ U):179497 - sites.card ≤ (hits γ).card:=by
     let a:=F.mark γ (sub m)
     have cover:a.bad.support.card ≤ (a.bad.support \ sites).card + sites.card:=
       card_le_card_sdiff_add_card
@@ -1120,7 +1110,7 @@ private theorem fixed_sites (F:P1.FamilyAt 179506 M Γ) {U:Finset K} (sub:U ⊆ 
     unfold B
     rw [card_sdiff_of_subset (subset_univ sites),card_univ,IRSProfile.card_index]
   calc
-    _ = ∑ _γ ∈ U,(179506-sites.card):=by rw [sum_const,smul_eq_mul,Nat.mul_comm]
+    _ = ∑ _γ ∈ U,(179497-sites.card):=by rw [sum_const,smul_eq_mul,Nat.mul_comm]
     _ ≤ ∑ γ ∈ U,(hits γ).card:=sum_le_sum need
     _ = ∑ i ∈ B,(votes i).card:=by
       simp only [hits,votes,card_filter]
@@ -1128,22 +1118,22 @@ private theorem fixed_sites (F:P1.FamilyAt 179506 M Γ) {U:Finset K} (sub:U ⊆ 
     _ ≤ ∑ _i ∈ B,b:=sum_le_sum cap
     _ = _:=by rw [sum_const,smul_eq_mul,size]
 
-private theorem fixed_ratio {z:ℕ} (hz:z ≤ 134133) :
-    (262144-z) * (2*max 1 (134133-z)) ≤ (179506-z)*391766:=by
-  by_cases eq:z = 134133
+private theorem fixed_ratio {z:ℕ} (hz:z ≤ 134201) :
+    (262144-z) * (2*max 1 (134201-z)) ≤ (179497-z)*391985:=by
+  by_cases eq:z = 134201
   · subst z
     decide
-  rw [max_eq_right (by omega:1 ≤ 134133-z)]
-  have comp: (134133-z)*179506 ≤ 134133*(179506-z):=by
-    rw [Nat.sub_mul,Nat.mul_sub,Nat.mul_comm 134133 z]
+  rw [max_eq_right (by omega:1 ≤ 134201-z)]
+  have comp: (134201-z)*179497 ≤ 134201*(179497-z):=by
+    rw [Nat.sub_mul,Nat.mul_sub,Nat.mul_comm 134201 z]
     exact Nat.sub_le_sub_left (Nat.mul_le_mul_left z (by decide)) _
-  refine Nat.le_of_mul_le_mul_right ?_ (by decide:0 < 179506)
+  refine Nat.le_of_mul_le_mul_right ?_ (by decide:0 < 179497)
   calc
-    _ = ((262144-z)*2)*((134133-z)*179506):=by ring
-    _ ≤ (262144*2)*(134133*(179506-z)):=
+    _ = ((262144-z)*2)*((134201-z)*179497):=by ring
+    _ ≤ (262144*2)*(134201*(179497-z)):=
       Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.sub_le _ _)) comp
-    _ = (179506-z)*(262144*2*134133):=by ring
-    _ ≤ (179506-z)*(391766*179506):=Nat.mul_le_mul_left _ (by decide)
+    _ = (179497-z)*(262144*2*134201):=by ring
+    _ ≤ (179497-z)*(391985*179497):=Nat.mul_le_mul_left _ (by decide)
     _ = _:=by ring
 
 private theorem mixed_charge {u j b k t:ℕ} (fit:j ≤ u) (bk:1 ≤ b) (kp:1 ≤ k)
@@ -1169,20 +1159,20 @@ private theorem mixed_charge {u j b k t:ℕ} (fit:j ≤ u) (bk:1 ≤ b) (kp:1 �
       (Nat.mul_le_mul_left _ hk) (Nat.mul_le_mul_left _ ht')
     _ = _:=by ring
 
-private theorem fixed_regular (F:P1.FamilyAt 179506 M Γ)
-    (hi:M.overhead.toNat ≤ 3062) (sub:T ⊆ Γ) {b j:ℕ} (hb:1 ≤ b)
+private theorem fixed_regular (F:P1.FamilyAt 179497 M Γ)
+    (hi:M.overhead.toNat ≤ 3130) (sub:T ⊆ Γ) {b j:ℕ} (hb:1 ≤ b)
     (f:Row 2) (irr:Irreducible f) (pos:0 < f.degreeOf 1)
     (bf:f.totalDegree ≤ b) (jf:f.degreeOf 1 ≤ j)
     (reg: ∀ x ∈ T,RegularAt 1 f (extend (F.scalar x))) :
-    T.card ≤ 391766*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b) + 1:=by
+    T.card ≤ 391985*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b) + 1:=by
   by_cases small:T.card ≤ 1
   · exact small.trans (Nat.le_add_left ..)
-  have deg (z:K) (hz:z ∈ T): (F.scalar z).natDegree ≤ 134133:=
+  have deg (z:K) (hz:z ∈ T): (F.scalar z).natDegree ≤ 134201:=
     (Part29.scalar_degree F z (sub hz)).trans (by omega)
   let sites:=persistentNodes M.word T F.scalar
-  let t:=max 1 (134133-sites.card)
+  let t:=max 1 (134201-sites.card)
   have dist:Set.InjOn F.scalar (T:Set K):=F.distinct.mono sub
-  have hz:sites.card ≤ 134133:=by
+  have hz:sites.card ≤ 134201:=by
     obtain ⟨x,hx,y,hy,ne⟩:=one_lt_card.mp (lt_of_not_ge small)
     have nz:F.scalar x - F.scalar y ≠ 0:=sub_ne_zero.mpr fun e => ne (dist hx hy e)
     refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
@@ -1192,34 +1182,34 @@ private theorem fixed_regular (F:P1.FamilyAt 179506 M Γ)
     rw [eval_sub,hits_persistent hx m,hits_persistent hy m,sub_self]
   have hj:1 ≤ j:=pos.trans_le jf
   have tp:1 ≤ t:=le_max_left _ _
-  have room:134133 ≤ sites.card+t:=by
-    have:134133-sites.card ≤ t:=le_max_right _ _
+  have room:134201 ≤ sites.card+t:=by
+    have:134201-sites.card ≤ t:=le_max_right _ _
     omega
-  have tm:t ≤ 134133:=max_le (by decide) (Nat.sub_le _ _)
+  have tm:t ≤ 134201:=max_le (by decide) (Nat.sub_le _ _)
   have tot:0 < totalCap t b:=by simp [totalCap]
   have top:0 < topCap t b j:=lt_min tot (tp.trans (Nat.le_add_left _ _))
   have cnt:=fixed_sites F sub
     (MvPolynomial.cappedDegreeMixedVolume f.totalDegree (f.degreeOf 1) (totalCap t b) (topCap t b j))
     (by
       intro i miss
-      obtain ⟨cut,hc,he⟩:=short_cut f (by decide:134133 < p) tm hj bf jf sites room M.word i
+      obtain ⟨cut,hc,he⟩:=short_cut f (by decide:134201 < p) tm hj bf jf sites room M.word i
       exact fixed_section dist f irr pos reg tot top i miss cut hc
         (fun z m => he _ (deg z m) (reg z m) (fun _ h => hits_persistent m h)))
   refine le_trans ?_ (Nat.le_add_right _ 1)
-  refine Nat.le_of_mul_le_mul_left ?_ (Nat.sub_pos_of_lt (hz.trans_lt (by decide:134133 < 179506)))
+  refine Nat.le_of_mul_le_mul_left ?_ (Nat.sub_pos_of_lt (hz.trans_lt (by decide:134201 < 179497)))
   refine cnt.trans ?_
   calc
     _ ≤ (262144-sites.card)*(2*t*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b)):=
       Nat.mul_le_mul_left _ (mixed_charge (f.degreeOf_le_totalDegree 1) hb hj tp)
     _ = ((262144-sites.card)*(2*t))*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b):=by ring
-    _ ≤ ((179506-sites.card)*391766)*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b):=
+    _ ≤ ((179497-sites.card)*391985)*((f.totalDegree-f.degreeOf 1)*j + f.degreeOf 1*b):=
       Nat.mul_le_mul_right _ (fixed_ratio hz)
     _ = _:=by ring
 
-private theorem ode_total (F:P1.FamilyAt 179506 M Γ)
-    (hi:M.overhead.toNat ≤ 3062) (sub:T ⊆ Γ) {B J:ℕ} (low:2 ≤ B) (sm:B < p) (jb:J ≤ B)
+private theorem ode_total (F:P1.FamilyAt 179497 M Γ)
+    (hi:M.overhead.toNat ≤ 3130) (sub:T ⊆ Γ) {B J:ℕ} (low:2 ≤ B) (sm:B < p) (jb:J ≤ B)
     (G:ODE) (hG:ODECaps G B J) (hroot: ∀ γ ∈ T,fixedAt G (F.scalar γ) = 0) :
-    T.card ≤ B * (B-1) + (391766*(B*J + J*(B-J)) + B):=by
+    T.card ≤ B * (B-1) + (391985*(B*J + J*(B-J)) + B):=by
   let s:=F.scalar
   have distinct:Set.InjOn s (T:Set K):=F.distinct.mono sub
   obtain ⟨q,hq,hb,hj,hsolve⟩:=clear_equation G hG.1 hG.2.1 hG.2.2
@@ -1256,7 +1246,7 @@ private theorem ode_total (F:P1.FamilyAt 179506 M Γ)
       _ ≤ B:=hAb
   refine htotal.trans (Nat.add_le_add hord ?_)
   calc
-    _ ≤ ∑ g ∈ A,(391766*(g.totalDegree*J + g.degreeOf 1*(B-J)) + 1):=by
+    _ ≤ ∑ g ∈ A,(391985*(g.totalDegree*J + g.degreeOf 1*(B-J)) + 1):=by
       refine sum_le_sum ?_
       intro g hg
       have identity: (g.totalDegree-g.degreeOf 1)*J + g.degreeOf 1*B =
@@ -1271,7 +1261,7 @@ private theorem ode_total (F:P1.FamilyAt 179506 M Γ)
         ((single_le_sum (fun f _ => Nat.zero_le f.totalDegree) hg).trans hAb)
         ((single_le_sum (fun f _ => Nat.zero_le (f.degreeOf 1)) hg).trans hAj)
         (fun γ hγ => (mem_filter.mp hγ).2)
-    _ = 391766*((∑ g ∈ A,g.totalDegree)*J + (∑ g ∈ A,g.degreeOf 1)*(B-J)) + A.card:=by
+    _ = 391985*((∑ g ∈ A,g.totalDegree)*J + (∑ g ∈ A,g.degreeOf 1)*(B-J)) + A.card:=by
       rw [sum_add_distrib,← mul_sum,sum_add_distrib,← sum_mul,← sum_mul]
       simp
     _ ≤ _:=Nat.add_le_add (Nat.mul_le_mul_left _
@@ -1297,9 +1287,9 @@ private theorem constant_ode {G:ODE} {j:ℕ} (caps:ODECaps G 0 j)
   rw [e,eval₂_C,coe_evalRingHom,eval_C]
   exact ne
 
-def odeFee (b j:ℕ):= (b+1)*b + (391766*((b+1)*j + j*((b+1)-j)) + (b+1))
+def odeFee (b j:ℕ):= (b+1)*b + (391985*((b+1)*j + j*((b+1)-j)) + (b+1))
 
-theorem ode_fee (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062)
+theorem ode_fee (F:P1.FamilyAt 179497 M Γ) (hi:M.overhead.toNat ≤ 3130)
     {b j:ℕ} (pos:1 ≤ b) (sm:b+1 < p) (G:ODE) (caps:ODECaps G b j) :
     (Γ.filter fun γ => fixedAt G (F.scalar γ) = 0).card ≤ odeFee b (min j (b+1)):=by
   have top: (G.coeff G.natDegree).coeff G.leadingCoeff.natDegree ≠ 0:=by
@@ -1312,7 +1302,7 @@ theorem ode_fee (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062)
     (filter_subset ..) (by omega) sm (min_le_right ..)
     G lifted (fun _ m => (mem_filter.mp m).2)
 
-theorem costs_of (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062)
+theorem costs_of (F:P1.FamilyAt 179497 M Γ) (hi:M.overhead.toNat ≤ 3130)
     {cap v:Box} (sm:cap 2 + 1 < p)
     (base:1 ≤ v 0 ∧ p+1 ≤ v 2 ∧ 1 ≤ v 3)
     (price: ∀ b j,1 ≤ b → b ≤ cap 2 → j ≤ cap 1 → j ≤ b+1 →
@@ -1331,7 +1321,7 @@ theorem costs_of (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062)
       (Nat.add_le_add (Nat.mul_le_mul_left _ (min_le_left ..)) le_rfl))
 
 private theorem fixed_polynomial {b j:ℕ} (pos:1 ≤ b) :
-    odeFee b j ≤ (4 + 391766*(b+2))*j + (b+4+391766*(j+3))*b:=by
+    odeFee b j ≤ (4 + 391985*(b+2))*j + (b+4+391985*(j+3))*b:=by
   unfold odeFee
   nlinarith only [pos,Nat.mul_le_mul_left j (Nat.sub_le (b+1) j),Nat.zero_le j]
 private theorem rate_data (x y z:ℕ) :
@@ -1341,18 +1331,18 @@ private theorem rate_data (x y z:ℕ) :
 
 private theorem rate_bounds (cap:Box) :
     (1 ≤ fixedRate cap 0 ∧ p+1 ≤ fixedRate cap 2 ∧ 1 ≤ fixedRate cap 3) ∧
-    4 + 391766*(cap 2+2) ≤ fixedRate cap 1 ∧
-    cap 2+4+391766*(cap 1+3) ≤ fixedRate cap 2:=
-  rate_data (4 + 391766*(cap 2+2)) (cap 2+4+391766*(cap 1+3)) (p+1)
+    4 + 391985*(cap 2+2) ≤ fixedRate cap 1 ∧
+    cap 2+4+391985*(cap 1+3) ≤ fixedRate cap 2:=
+  rate_data (4 + 391985*(cap 2+2)) (cap 2+4+391985*(cap 1+3)) (p+1)
 
 private theorem rate_mono {b j B J:ℕ} (hb:b ≤ B) (hj:j ≤ J) :
-    4 + 391766*(b+2) ≤ 4 + 391766*(B+2) ∧
-    b+4+391766*(j+3) ≤ B+4+391766*(J+3):=
+    4 + 391985*(b+2) ≤ 4 + 391985*(B+2) ∧
+    b+4+391985*(j+3) ≤ B+4+391985*(J+3):=
   ⟨Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add_right hb 2)) _,
     Nat.add_le_add (Nat.add_le_add_right hb 4)
       (Nat.mul_le_mul_left _ (Nat.add_le_add_right hj 3))⟩
 
-theorem fixed_estimate (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062) :
+theorem fixed_estimate (F:P1.FamilyAt 179497 M Γ) (hi:M.overhead.toNat ≤ 3130) :
     FixedEstimate F:=by
   intro cap small
   have sm:cap 2 + 1 < p:=Nat.lt_of_le_of_lt
@@ -1366,32 +1356,32 @@ theorem fixed_estimate (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062
 
 abbrev Sharp (C v:Box):Prop:=
   1 ≤ v 0 ∧ p+1 ≤ v 2 ∧ 1 ≤ v 3 ∧ 0 < C 2 ∧ C 2+1 < p ∧ 5*C 1 ≤ 3*C 2 ∧
-  313341*C 2 + 783532 ≤ v 1 ∧
-  (C 2+4)*C 2 + 470191*C 2*C 1 ≤ v 2*C 2 + 391766*C 1*C 1
+  313588*C 2 + 783970 ≤ v 1 ∧
+  (C 2+4)*C 2 + 470382*C 2*C 1 ≤ v 2*C 2 + 391985*C 1*C 1
 
 private theorem sharp_poly {B J v w b j:ℕ} (bp:0 < B) (lim:5*J ≤ 3*B)
-    (vp:313341*B+783532 ≤ v)
-    (wp: (B+4)*B + 470191*B*J ≤ w*B + 391766*J*J)
+    (vp:313588*B+783970 ≤ v)
+    (wp: (B+4)*B + 470382*B*J ≤ w*B + 391985*J*J)
     (pos:1 ≤ b) (bb:b ≤ B) (jj:j ≤ J) (fit:j ≤ b+1) :
     odeFee b j ≤ v*j+w*b:=by
   have id:j*((b+1)-j) + j*j = j*(b+1):=by
     rw [← Nat.mul_add,Nat.sub_add_cancel fit]
-  have t:391766*(J+j) ≤ 470191*B:=by omega
-  have n:470191*B*j + 391766*J*J ≤ 470191*B*J + 391766*j*j:=by
+  have t:391985*(J+j) ≤ 470382*B:=by omega
+  have n:470382*B*j + 391985*J*J ≤ 470382*B*J + 391985*j*j:=by
     have inc:=Nat.mul_le_mul_left (J-j) t
     have add:=Nat.sub_add_cancel jj
-    have lhs:=congrArg (fun z => z * (391766*(J+j))) add
-    have rhs:=congrArg (fun z => z * (470191*B)) add
+    have lhs:=congrArg (fun z => z * (391985*(J+j))) add
+    have rhs:=congrArg (fun z => z * (470382*B)) add
     linarith only [inc,lhs,rhs]
   have c:=Nat.mul_le_mul_right (B*j) vp
   have d:=Nat.mul_le_mul_right b wp
-  have e:=Nat.mul_le_mul_right (313341*B*j+391766*j*j+B*b) bb
+  have e:=Nat.mul_le_mul_right (313588*B*j+391985*j*j+B*b) bb
   have f:=Nat.mul_le_mul_left B (show 2*b+1 ≤ 4*b by omega)
   refine Nat.le_of_mul_le_mul_left ?_ bp
   unfold odeFee
   linarith only [Nat.mul_le_mul_right b n,c,d,e,f,congrArg (fun z => B*z) id]
 
-theorem sharp_fixed (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead.toNat ≤ 3062)
+theorem sharp_fixed (F:P1.FamilyAt 179497 M Γ) (hi:M.overhead.toNat ≤ 3130)
     {cap v:Box} (q:Sharp cap v):Part31.FixedCosts F cap v:=by
   obtain ⟨a,b,c,d,e,f,g,h⟩:=q
   exact costs_of F hi e ⟨a,b,c⟩ (fun _ _ => sharp_poly d f g h)

@@ -122,7 +122,7 @@ private theorem chart_count (hm:Messages6979 w A s) (hp:P.IsPrime)
           133500 * 262144 * (∑ _a ∈ Crit01.hitSet w s A i,(1:ℕ)):=hi
       simp only [sum_const,smul_eq_mul,mul_one] at raw
       exact_mod_cast raw
-    have hmpos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))
+    have hmpos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.common_le many).trans (by decide : 133474 ≤ 133482)))
     apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179516*m by positivity)
     refine (hraw.trans (mul_le_mul_of_nonneg_left cut (by norm_num))).trans_eq ?_
     rw [lam_eq]

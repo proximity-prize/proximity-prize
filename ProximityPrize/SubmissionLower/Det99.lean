@@ -10,13 +10,13 @@ set_option autoImplicit false
 set_option Elab.async false
 namespace Koala6980.Height2415
 
-theorem ray99 (i : ℕ) (hi : i ≤ 5) : RayOrder 2411 3174538 (rhs99 i) (K99 i) := by
+theorem ray99 (i : ℕ) (hi : i ≤ 5) : RayOrder 2403 3187141 (rhs99 i) (K99 i) := by
   interval_cases i
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_0 F G hF hG
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_1 F G hF hG
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_2 F G hF hG
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_3 F G hF hG
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_4 F G hF hG
-  · exact fun F G hF hG => Koala6993.Det99_2411.resultant_order_2411_5 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_0 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_1 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_2 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_3 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_4 F G hF hG
+  · exact fun F G hF hG => Koala6994.Det99_2403.resultant_order_2403_5 F G hF hG
 
 end Koala6980.Height2415

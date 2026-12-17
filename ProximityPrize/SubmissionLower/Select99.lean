@@ -31,11 +31,11 @@ structure Chosen99 (w:I→K) (P:PoleData Γ s) (L:ResidueChart P) (F:GenericRow)
   retains:∀ f,Forced99 (main99 i) (w:=w) (L:=L) f → f∣G
   hf:Sized99 (main99 i) false (factorProduct D.fixed)
   hm:Sized99 (main99 i) true (factorProduct D.moving)
-  hOrders:∀γ∈Γ,OrderAtHeight80 2411 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3174538 ∧
-        OrderAtHeight80 2411 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)
+  hOrders:∀γ∈Γ,OrderAtHeight80 2403 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3187141 ∧
+        OrderAtHeight80 2403 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)
 
 theorem choices99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
-    (hh:P.H.natDegree ≤ 2411) :
+    (hh:P.H.natDegree ≤ 2403) :
     ∃ F:GenericRow,∀ i:ℕ,Nonempty (Chosen99 w P L F i) := by
   obtain ⟨f,ind,memb⟩:=firstLayer2415 w P L hh
   let j:Fin 1:=0
@@ -53,8 +53,8 @@ theorem choices99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
     measure99 (main99 i) right true D.moving D.mov hm,?_⟩⟩
   intro γ hγ
   refine ⟨source_order_80L hw P L src.1 hγ hh (by decide),?_⟩
-  have hcut:cut99 i + rhs99 i ≤ 5032*179506 := by
-    unfold cut99 rhs99 Koala6993.BankTaxChecks2411.cut99_2411 Koala6993.BankTaxChecks2411.rhs99_2411
+  have hcut:cut99 i + rhs99 i ≤ 5160*179497 := by
+    unfold cut99 rhs99 Koala6994.BankTaxChecks2403.cut99_2403 Koala6994.BankTaxChecks2403.rhs99_2403
     split_ifs <;> decide
   exact filtered_order_80L hw P L hh hcut G hG hγ
 

@@ -1,20 +1,20 @@
 import ProximityPrize.SubmissionLower.DdZZ6ou4c
 
 /-!
-Full verified `ScalarList 179506 133299014792423` for 69.93 (radius 151/479)
+Full verified `ScalarList 179497 133338308613388` for 69.94 (radius 518/1643)
 using `small77 = (77, 105, 33, 16)` certified purely via `P5_8_2.planeSpace`
 (zero explicit null-vector matrix files, zero Hall cuts).
 Section 1 incorporates director-verified `Dir77.lean` (`e018694f9d9fc8b271d4b01b0d558592f42793ae`,
 Codex GPT-6.3 director fix `hm` + builder plane-space reduction).
 Sections 2-5 adapt `KListDefs6978`, `KListCompanion6978`, `KListTariff6978`,
-`KListCore6978`, and `ScalarList6978` to `A = 179506`, `small77 = (77, 105, 33, 16)`,
-`donorMargin = 20395308510123340`, and exact `listCap = 133299014792423`.
+`KListCore6978`, and `ScalarList6978` to `A = 179497`, `small77 = (77, 105, 33, 16)`,
+`donorMargin = 20185457041653340`, and exact `listCap = 133338308613388`.
 -/
 
 /-!
 Plane-space (P5_8_2) rank certificate and scalar interpolation theorem for
-`small77 = (77, 105, 33, 16)` at `A = 179506` (69.93, radius 151/479) and
-`small80 = (80, 109, 35, 17)` at `A = 179506` and `A = 179497` (69.94).
+`small77 = (77, 105, 33, 16)` at `A = 179497` (69.94, radius 518/1643) and
+`small80 = (80, 109, 35, 17)` at `A = 179497` and `A = 179497` (69.94).
 Zero explicit null-vector matrix files and zero Hall cuts are required:
 every block rank is bounded by `min(rows, cols - m5)` using the already-compiled
 `P5_8_2.planeSpace`, `qNtJgmd.proof`, `qZtSHva.proof`, and `qHvCGFa.target_entry`.
@@ -586,17 +586,17 @@ theorem moments77 :
   obtain ⟨hc, hq, hv⟩ := box_moments 77 105 33 16
   exact ⟨hc.trans (by decide +kernel), hq.trans (by decide +kernel), hv.trans (by decide +kernel)⟩
 
-theorem prefix77_le : prefixCap 77 105 33 16 ≤ 616046 := by decide +kernel
+theorem prefix77_le : prefixCap 77 105 33 16 ≤ 615957 := by decide +kernel
 
-theorem small77_equation_179506 (w : i4.Node → i4.K) :
+theorem small77_equation_179497 (w : i4.Node → i4.K) :
     ∃ Q : P5_8.Equation, i4.ato small77 Q ∧
-      ∀ f ∈ i4.close 179506 w, PolynomialDifferential.differentialSpecialization Q f = 0 :=
+      ∀ f ∈ i4.close 179497 w, PolynomialDifferential.differentialSpecialization Q f = 0 :=
   equation_of_plane shape77 (by decide) (by decide) (by decide)
     moments77.1 moments77.2.1 moments77.2.2 prefix77_le (by decide +kernel) w
 
 end Equations
 
-#print axioms small77_equation_179506
+#print axioms small77_equation_179497
 
 end Koala6993.ScalarPlane
 
@@ -605,12 +605,12 @@ set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list definitions and chart-geometry helpers at agreement 179,506
+/-! Scalar list definitions and chart-geometry helpers at agreement 179,497
 using the plane-only full-box order-two source `small77 = (77, 105, 33, 16)`. -/
 
 namespace Koala6993.Profile
-abbrev agreement : ℕ := 179506
-abbrev listCap : ℕ := 133299014792423
+abbrev agreement : ℕ := 179497
+abbrev listCap : ℕ := 133338308613388
 end Koala6993.Profile
 
 section Z6978KListDefs
@@ -625,7 +625,7 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 20395308510123340
+abbrev donorMargin : ℕ := 20185457041653340
 abbrev small : Source := Koala6993.ScalarPlane.small77
 abbrev small_shape : Rz small := Koala6993.ScalarPlane.shape77
 def smallCaps : Jn := ⟨105, 33, 16⟩
@@ -1241,7 +1241,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179508 - i.val≤(131071 - i.val)+48437
+      change 179499 - i.val≤(131071 - i.val)+48428
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -1501,24 +1501,24 @@ open scoped BigOperators
 private theorem excluded {b j n v : ℕ}
     (h : Gq ⟨b, j, 0⟩ = ∑ i ∈ range n, capRow b j i)
     (hs : (∑ i ∈ range n, capRow b j i) = v)
-    (hv : 48437 * v < donorMargin) : (gap A + 2) * Gq ⟨b, j, 0⟩ < donorMargin := by
+    (hv : 48428 * v < donorMargin) : (gap A + 2) * Gq ⟨b, j, 0⟩ < donorMargin := by
   rw [h, hs]
   exact hv
 
-private theorem cutoff_0 : (gap A + 2) * Gq ⟨32, 0, 0⟩ < donorMargin := by
-  refine excluded (n := 195) (v := 417463292064) (cofactor_zero 32) ?_ (by decide)
+private theorem cutoff_0 : (gap A + 2) * Gq ⟨33, 0, 0⟩ < donorMargin := by
+  refine excluded (n := 189) (v := 404736245926) (cofactor_zero 33) ?_ (by decide)
   decide +kernel
 private theorem cutoff_1 : (gap A + 2) * Gq ⟨31, 1, 0⟩ < donorMargin := by
   refine excluded (n := 201) (v := 412159432326) (cofactor_index 31 1 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_2 : (gap A + 2) * Gq ⟨29, 2, 0⟩ < donorMargin := by
-  refine excluded (n := 215) (v := 417717084564) (cofactor_index 29 2 (by decide)) ?_ (by decide)
+private theorem cutoff_2 : (gap A + 2) * Gq ⟨30, 2, 0⟩ < donorMargin := by
+  refine excluded (n := 208) (v := 405105706632) (cofactor_index 30 2 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_3 : (gap A + 2) * Gq ⟨27, 3, 0⟩ < donorMargin := by
-  refine excluded (n := 231) (v := 420395921856) (cofactor_index 27 3 (by decide)) ?_ (by decide)
+private theorem cutoff_3 : (gap A + 2) * Gq ⟨28, 3, 0⟩ < donorMargin := by
+  refine excluded (n := 223) (v := 407872021567) (cofactor_index 28 3 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_4 : (gap A + 2) * Gq ⟨25, 4, 0⟩ < donorMargin := by
-  refine excluded (n := 250) (v := 418791251214) (cofactor_index 25 4 (by decide)) ?_ (by decide)
+private theorem cutoff_4 : (gap A + 2) * Gq ⟨26, 4, 0⟩ < donorMargin := by
+  refine excluded (n := 240) (v := 406852589520) (cofactor_index 26 4 (by decide)) ?_ (by decide)
   decide +kernel
 private theorem cutoff_5 : (gap A + 2) * Gq ⟨23, 5, 0⟩ < donorMargin := by
   refine excluded (n := 271) (v := 411112090231) (cofactor_index 23 5 (by decide)) ?_ (by decide)
@@ -1526,22 +1526,22 @@ private theorem cutoff_5 : (gap A + 2) * Gq ⟨23, 5, 0⟩ < donorMargin := by
 private theorem cutoff_6 : (gap A + 2) * Gq ⟨19, 6, 0⟩ < donorMargin := by
   refine excluded (n := 326) (v := 412769020314) (cofactor_index 19 6 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_7 : (gap A + 2) * Gq ⟨12, 7, 0⟩ < donorMargin := by
-  refine excluded (n := 279) (v := 417362568980) (cofactor_index 12 7 (by decide)) ?_ (by decide)
+private theorem cutoff_7 : (gap A + 2) * Gq ⟨13, 7, 0⟩ < donorMargin := by
+  refine excluded (n := 279) (v := 411075225610) (cofactor_index 13 7 (by decide)) ?_ (by decide)
   decide +kernel
 private theorem cutoff_8 : (gap A + 2) * Gq ⟨4, 8, 0⟩ < donorMargin := by
   refine excluded (n := 244) (v := 411638205300) (cofactor_index 4 8 (by decide)) ?_ (by decide)
   decide +kernel
 
 private def cutoff : ℕ → ℕ
-  | 0 => 32
+  | 0 => 33
   | 1 => 31
-  | 2 => 29
-  | 3 => 27
-  | 4 => 25
+  | 2 => 30
+  | 3 => 28
+  | 4 => 26
   | 5 => 23
   | 6 => 19
-  | _ => 12
+  | _ => 13
 
 private theorem reject {a : Jn}
     (capacity : 0 < a.B → donorMargin ≤ (gap A + 2) * Gq a) {b j : ℕ}
@@ -1590,43 +1590,43 @@ private theorem exact_chart :
   unfold chartCaps
   rw [ha, hd, he]
 
-private theorem low_eq : lowFee small = 60701370359589033 := by decide +kernel
+private theorem low_eq : lowFee small = 60707981140626813 := by decide +kernel
 
-private def fee (r n : ℕ) := 82638 * r + 48435 * n
+private def fee (r n : ℕ) := 82647 * r + 48426 * n
 
 private def total (a : Jn) : ℕ :=
   let s := tariffShape a
   fee (R₁ s) (H s ^ 2) + (if a.C = 0 then 0 else fee (2 * R₂ s) s.B) +
     fee (tW (smallCaps.wD a).repair (donorCaps.wD a).repair
-      ⟨27262249, 8257318, 4063125⟩) (componentCap a) + 60701370359589033
+      ⟨27262249, 8257318, 4063125⟩) (componentCap a) + 60707981140626813
 
 private theorem total_eq (a : Jn) :
     commonFee a + offCommonFee a + lowFee small = total a := by
-  have herr : errors A = 82638 := rfl
-  have hgap : gap A = 48435 := rfl
+  have herr : errors A = 82647 := rfl
+  have hgap : gap A = 48426 := rfl
   rw [low_eq]
   simp only [total, commonFee, offCommonFee, properDegree, exact_chart, lowFee, regularFee,
     herr, hgap, fee]
 
 private def Band (b stop j c : ℕ) : Prop :=
-  ∀ i, b ≤ i → i < stop → total ⟨i, j, c⟩ < 6456337781471056440
+  ∀ i, b ≤ i → i < stop → total ⟨i, j, c⟩ < 6457040932911975714
 
 private theorem band_of_forall {b stop j c : ℕ}
-    (h : ∀ k : Fin (stop - b), total ⟨b + k.val, j, c⟩ < 6456337781471056440) :
+    (h : ∀ k : Fin (stop - b), total ⟨b + k.val, j, c⟩ < 6457040932911975714) :
     Band b stop j c := by
   intro i hl hu
   have hk := h ⟨i - b, by omega⟩
   rwa [show b + (i - b) = i by omega] at hk
 
-private theorem cost_0_0 : Band 0 32 0 0 := band_of_forall (by decide +kernel)
+private theorem cost_0_0 : Band 0 33 0 0 := band_of_forall (by decide +kernel)
 private theorem cost_1_0 : Band 1 31 1 0 := band_of_forall (by decide +kernel)
-private theorem cost_2_0 : Band 2 29 2 0 := band_of_forall (by decide +kernel)
-private theorem cost_2_1 : Band 1 29 2 1 := band_of_forall (by decide +kernel)
-private theorem cost_3_0 : Band 3 27 3 0 := band_of_forall (by decide +kernel)
-private theorem cost_3_1 : Band 2 27 3 1 := band_of_forall (by decide +kernel)
-private theorem cost_4_0 : Band 4 25 4 0 := band_of_forall (by decide +kernel)
-private theorem cost_4_1 : Band 3 25 4 1 := band_of_forall (by decide +kernel)
-private theorem cost_4_2 : Band 2 25 4 2 := band_of_forall (by decide +kernel)
+private theorem cost_2_0 : Band 2 30 2 0 := band_of_forall (by decide +kernel)
+private theorem cost_2_1 : Band 1 30 2 1 := band_of_forall (by decide +kernel)
+private theorem cost_3_0 : Band 3 28 3 0 := band_of_forall (by decide +kernel)
+private theorem cost_3_1 : Band 2 28 3 1 := band_of_forall (by decide +kernel)
+private theorem cost_4_0 : Band 4 26 4 0 := band_of_forall (by decide +kernel)
+private theorem cost_4_1 : Band 3 26 4 1 := band_of_forall (by decide +kernel)
+private theorem cost_4_2 : Band 2 26 4 2 := band_of_forall (by decide +kernel)
 private theorem cost_5_0 : Band 5 23 5 0 := band_of_forall (by decide +kernel)
 private theorem cost_5_1 : Band 4 23 5 1 := band_of_forall (by decide +kernel)
 private theorem cost_5_2 : Band 3 23 5 2 := band_of_forall (by decide +kernel)
@@ -1634,14 +1634,14 @@ private theorem cost_6_0 : Band 6 19 6 0 := band_of_forall (by decide +kernel)
 private theorem cost_6_1 : Band 5 19 6 1 := band_of_forall (by decide +kernel)
 private theorem cost_6_2 : Band 4 19 6 2 := band_of_forall (by decide +kernel)
 private theorem cost_6_3 : Band 3 19 6 3 := band_of_forall (by decide +kernel)
-private theorem cost_7_0 : Band 7 12 7 0 := band_of_forall (by decide +kernel)
-private theorem cost_7_1 : Band 6 12 7 1 := band_of_forall (by decide +kernel)
-private theorem cost_7_2 : Band 5 12 7 2 := band_of_forall (by decide +kernel)
-private theorem cost_7_3 : Band 4 12 7 3 := band_of_forall (by decide +kernel)
+private theorem cost_7_0 : Band 7 13 7 0 := band_of_forall (by decide +kernel)
+private theorem cost_7_1 : Band 6 13 7 1 := band_of_forall (by decide +kernel)
+private theorem cost_7_2 : Band 5 13 7 2 := band_of_forall (by decide +kernel)
+private theorem cost_7_3 : Band 4 13 7 3 := band_of_forall (by decide +kernel)
 
 private theorem total_lt {b j c : ℕ} (hj : j ≤ 7) (hb : b < cutoff j)
     (hc : 2 * c ≤ j) (ht : c ≤ b) (hi : j ≤ b + c) :
-    total ⟨b, j, c⟩ < 6456337781471056440 := by
+    total ⟨b, j, c⟩ < 6457040932911975714 := by
   have hc' : c ≤ j / 2 := by omega
   interval_cases j
   all_goals interval_cases c
@@ -2106,8 +2106,8 @@ end Z6993KListCore
 
 namespace Koala6993.ProfileList
 
-theorem scalar_list : i4.axW 179506 133299014792423 :=
-  scalar_list_of_interpolation (fun w => Koala6993.ScalarPlane.small77_equation_179506 w)
+theorem scalar_list : i4.axW 179497 133338308613388 :=
+  scalar_list_of_interpolation (fun w => Koala6993.ScalarPlane.small77_equation_179497 w)
 
 #print axioms scalar_list
 end Koala6993.ProfileList

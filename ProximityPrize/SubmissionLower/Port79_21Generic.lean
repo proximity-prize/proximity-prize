@@ -18,10 +18,10 @@ open Koala6978.Jet4.Row4Bank24000
 open scoped BigOperators
 /-- The physical weight at the longer Taylor length is controlled on generators. -/
 theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w (limit r)) :
-    K1_13.TrueWeightLE P 4314222239 := by
+    K1_13.TrueWeightLE P 4314263519 := by
   intro m hm
   have hb : m.weight gradeWeight ≤ 32160 := (hp.1 m hm).1
-  have hw : (P.coeff m).natDegree + wt m < 4308144000 :=
+  have hw : (P.coeff m).natDegree + wt m < 4307928000 :=
     (hp.2.1 m hm).trans_le (Nat.sub_le _ _)
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold wt at hw
@@ -31,20 +31,20 @@ theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w 
   simp only [Fin.sum_univ_four, gradeWeight, one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (P.coeff m).natDegree +
-    (133482*m 0 + 133481*m 1 + 133480*m 2 + 133479*m 3) < 4308144000 at hw
+    (133474*m 0 + 133473*m 1 + 133472*m 2 + 133471*m 3) < 4307928000 at hw
   change (P.coeff m).natDegree +
-    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4314222239
+    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4314263519
   omega
 
-theorem generator_weight_deep {w : I → K} {r : ℕ} (hr : 7 ≤ r) {P : Row 4} (hp : P ∈ bank w (limit r)) :
+theorem generator_weight_deep {w : I → K} {r : ℕ} (hr : 8 ≤ r) {P : Row 4} (hp : P ∈ bank w (limit r)) :
     K1_13.TrueWeightLE P 4313947679 := by
   intro m hm
   have hb : m.weight gradeWeight ≤ 32160 := (hp.1 m hm).1
-  have hlim : limit r ≤ 4307867838 := by
+  have hlim : limit r ≤ 4307605818 := by
     unfold limit cutoff width
-    have : 6 * 46027 ≤ (r - 1) * 46027 := Nat.mul_le_mul_right 46027 (by omega)
+    have : 7 * 46026 ≤ (r - 1) * 46026 := Nat.mul_le_mul_right 46026 (by omega)
     omega
-  have hw : (P.coeff m).natDegree + wt m < 4307867838 :=
+  have hw : (P.coeff m).natDegree + wt m < 4307605818 :=
     (hp.2.1 m hm).trans_le hlim
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold wt at hw
@@ -54,7 +54,7 @@ theorem generator_weight_deep {w : I → K} {r : ℕ} (hr : 7 ≤ r) {P : Row 4}
   simp only [Fin.sum_univ_four, gradeWeight, one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (P.coeff m).natDegree +
-    (133482*m 0 + 133481*m 1 + 133480*m 2 + 133479*m 3) < 4307867838 at hw
+    (133474*m 0 + 133473*m 1 + 133472*m 2 + 133471*m 3) < 4307605818 at hw
   change (P.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4313947679
   omega
@@ -109,7 +109,7 @@ def Good (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop :=
     ∃ A : Finset I, agreement ≤ A.card ∧ ∀ i ∈ A, (s γ).eval (node i) = w i
 
 theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset K}
-    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179506 M Γ) (h : M.overhead ≤ 2411) :
+    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179497 M Γ) (h : M.overhead ≤ 2403) :
     Good M.word Γ F.scalar := by
   intro γ hγ
   let b := F.mark γ hγ
@@ -117,7 +117,7 @@ theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset 
   rcases b.scalar_degree with hz | hd
   · simp [hz]
   · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at hd
-    change (F.scalar γ).natDegree ≤ 133482
+    change (F.scalar γ).natDegree ≤ 133474
     omega
 
 variable {w : I → K} {Γ : Finset K} {s : K → Polynomial K}

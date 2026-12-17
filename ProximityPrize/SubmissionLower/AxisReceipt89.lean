@@ -40,7 +40,7 @@ private theorem endcheck {s:Shape} {A nodes moment lo hi h sum:ℕ} {U:Fin 2→�
   change rectDebit h nodes moment U+KoalaRect.area U*(2*h)*sum<KoalaRect.area U*raw s A h
   rwa [charge,supply h left right]
 
-def nodes : ℕ := 794969684312064
+def nodes : ℕ := 796164578344960
 def moment : ℕ := 8121946626507
 private theorem nodes_ok : P1_7_1.nodeRows plan ≤ nodes := by
   have rank := P1_7_1_2.six_nodeRows plan (by decide) (by decide)
@@ -52,26 +52,26 @@ private theorem pole_ok : P1_7_1.groupedPoleMoment plan.B plan.J ≤ moment :=
   _root_.ZPoleFast.certified_of_fast 4145 900 8121946626507 (by decide) (by decide +kernel)
 
 
-theorem first : rectDebit 2402 nodes moment box + area*(2*2402)*budget <
-    area*volume (plan.m*179536) plan.B plan.J (D-2402) := by decide +kernel
-theorem last : rectDebit 2619 nodes moment box + area*(2*2619)*budget <
-    area*volume (plan.m*179536) plan.B plan.J (D-2619) := by decide +kernel
+theorem first : rectDebit 2401 nodes moment box + area*(2*2401)*budget <
+    area*volume (plan.m*179497) plan.B plan.J (D-2401) := by decide +kernel
+theorem last : rectDebit 2703 nodes moment box + area*(2*2703)*budget <
+    area*volume (plan.m*179497) plan.B plan.J (D-2703) := by decide +kernel
 
-theorem charged {h:ℕ} (left:2402≤h) (right:h≤2619)
+theorem charged {h:ℕ} (left:2401≤h) (right:h≤2703)
     {Dt:PoleData h} (Crt:CRTLift Dt) (word:K1.I→L)
-    (geo:Parent q) (pass:TerminalBanks.Pass Crt word 179536 envelope q)
-    (prod:ProjectedProduct {q} H) (deg:34≤H.natDegree)
+    (geo:Parent q) (pass:TerminalBanks.Pass Crt word 179497 envelope q)
+    (prod:ProjectedProduct {q} H) (deg:28≤H.natDegree)
     (scale:ℕ) (price:ℕ→ℕ)
-    (live:∀ W<plan.m*179536, rectPower 179536 h plan W ≤ 1022 →
-      finrank FX (rectEvaluated Crt word plan W box) ≤ scale*price (rectPower 179536 h plan W))
-    (account:scale*(∑ k∈range 1022,price (k+1)) ≤ area*budget):False := by
+    (live:∀ W<plan.m*179497, rectPower 179497 h plan W ≤ 1049 →
+      finrank FX (rectEvaluated Crt word plan W box) ≤ scale*price (rectPower 179497 h plan W))
+    (account:scale*(∑ k∈range 1049,price (k+1)) ≤ area*budget):False := by
   let s:=plan
-  let A:=179536
+  let A:=179497
   let U:=box
-  let e:=34
+  let e:=28
   let f:=H
-  let lo:=2402
-  let hi:=2619
+  let lo:=2401
+  let hi:=2703
   have hp:0<h:=by omega
   have hl:h≤131070:=by omega
   have hc:h<K1.p:=by change h<2130706433;omega
@@ -113,8 +113,8 @@ theorem charged {h:ℕ} (left:2402≤h) (right:h≤2619)
     rw [SpreadWindow.rect_zero A h e W s U (by omega) ep past] at bounded
     exact Nat.eq_zero_of_le_zero bounded
 
-  rw [show maxOrder s e=1022 by decide] at far
-  have estimate:=SpreadBucket.sum_by_order (s:=s) (A:=A) (K:=1022) (scale:=scale) hp F price live far
+  rw [show maxOrder s e=1049 by decide] at far
+  have estimate:=SpreadBucket.sum_by_order (s:=s) (A:=A) (K:=1049) (scale:=scale) hp F price live far
   have cap:∑ W∈range (s.m*A), F W ≤ area*(2*h)*budget := by
     refine estimate.trans ?_
     rw [mul_right_comm scale,mul_right_comm area]
@@ -123,7 +123,7 @@ theorem charged {h:ℕ} (left:2402≤h) (right:h≤2619)
   have last : rectDebit hi nodes moment U + KoalaRect.area U*(2*hi)*budget < KoalaRect.area U*volume (s.m*A) s.B s.J (D-hi) := last
   have rlo : volume (s.m*A) s.B s.J (D-lo) = raw s A lo := by
     rw [HelperWindowPrefix.volume_eq_shapeSum s _ _ (narrow.trans_le (Nat.sub_le_sub_left (left.trans right) _))]
-    simp only [raw,lo,D,Nat.mul_comm (131071-2402)]
+    simp only [raw,lo,D,Nat.mul_comm (131071-2401)]
   have rhi : volume (s.m*A) s.B s.J (D-hi) = raw s A hi := by
     rw [HelperWindowPrefix.volume_eq_shapeSum s _ _ narrow]
     simp only [raw,Nat.mul_comm (D-hi)]

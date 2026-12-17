@@ -29,6 +29,7 @@ structure Slice where
   d : ℕ
   p : ℕ
   q : ℕ
+  z : ℕ
 
 namespace Slice
 variable (s:Slice)
@@ -50,8 +51,11 @@ def earlier (t k:ℕ) :=
 def full (t:ℕ) :=
   (s.x t+1)*(s.y t+1)*(∑ i∈range (s.j t+1), (s.b t+1-i))
 
+def projected (t k:ℕ) :=
+  (s.ordinate t-s.n*s.z-s.n*k)*(s.left t)*(s.right t-s.e*s.z-s.e*k)
+
 def row (t k:ℕ) :=
-  cond (s.active t) (if t<k then s.earlier t (k-t) else if t=k then s.full t else 0) 0
+  cond (s.active t) (if t<k then s.projected t (k-t) else if t=k then s.full t else 0) 0
 
 def fee (k:ℕ) := ∑ t∈range 901, s.row t k
 
@@ -82,14 +86,14 @@ def planar (f v n e:ℕ) :=
 
 def dense (t:ℕ) :=
   cond (s.active t)
-    ((s.left t)*planar (s.ordinate t) (s.right t) s.n s.e+
+    ((s.left t)*planar (s.ordinate t-s.n*s.z) (s.right t-s.e*s.z) s.n s.e+
        cond (Nat.ble t 0) 0 (s.mass t)) 0
 
 def cook (lite:Bool) :=
-  cond lite (HelperWindowGrouping.sumCount (fun i=>s.sparse (i+1)) 1022)
-            (HelperWindowGrouping.sumCount s.dense 901)
+  cond lite (HelperWindowGrouping.sumCount (fun i=>s.sparse (i+1)) 1061)
+            (s.z*s.mass 0+HelperWindowGrouping.sumCount s.dense 901)
 
-def cost (lite:Bool) := cond lite s.vertex s.fee
+def cost (lite:Bool) := cond lite s.vertex (fun k=>if k≤s.z then s.edge 0 else s.fee (k-s.z))
 
 theorem on (t:ℕ) : s.active t=true ↔
     t≤900 ∧ t*s.c≤s.width ∧ t*s.a≤s.ux ∧ t*s.d≤s.uy := by

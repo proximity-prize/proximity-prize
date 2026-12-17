@@ -47,12 +47,12 @@ private theorem endcheck {s:Shape} {A nodes moment lo hi h sum:ℕ} {U:Fin 2→�
 def mirror (s:Slice) : Fin 2 → ℕ := ![s.uy,s.ux]
 
 theorem origin (u:Slice) {m h:ℕ} {D:PoleData h}
-    (mcap:m*179536<K1.p) (inside:TerminalBanks.inside (u.form m) envelope)
+    (mcap:m*179497<K1.p) (inside:TerminalBanks.inside (u.form m) envelope)
     (Crt:CRTLift D) (word:K1.I→L)
-    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179536 envelope q)
-    {W:ℕ} (w:W<m*179536)
+    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179497 envelope q)
+    {W:ℕ} (w:W<m*179497)
     (a:P ∈ rectEvaluated Crt word (u.form m) W (mirror u)) :
-    Held u parents (rectPower 179536 h (u.form m) W) P := by
+    Held u parents (rectPower 179497 h (u.form m) W) P := by
   let plan:=u.form m
   let box:=(mirror u)
   refine ⟨?_,?_⟩
@@ -68,38 +68,38 @@ theorem origin (u:Slice) {m h:ℕ} {D:PoleData h}
     by_contra hn
     exact hj.not_ge (cap j i hn).2.1
   · intro q hq
-    let r:=(plan.m*179536-1-W)/(2*h)
-    have eq:rectPower 179536 h plan W=r+1:=Nat.add_comm ..
+    let r:=(plan.m*179497-1-W)/(2*h)
+    have eq:rectPower 179497 h plan W=r+1:=Nat.add_comm ..
     have can:r+1<K1.p:=by
-      have t : r≤plan.m*179536-1-W:=Nat.div_le_self ..
-      have l:plan.m*179536<K1.p:=mcap
+      have t : r≤plan.m*179497-1-W:=Nat.div_le_self ..
+      have l:plan.m*179497<K1.p:=mcap
       omega
-    have cut : W+2*h*r < plan.m*179536 := by
-      have t:r*(2*h) ≤ plan.m*179536-1-W:=Nat.div_mul_le_self ..
+    have cut : W+2*h*r < plan.m*179497 := by
+      have t:r*(2*h) ≤ plan.m*179497-1-W:=Nat.div_mul_le_self ..
       rw [mul_comm (2*h)]
-      have l:W<plan.m*179536:=w
+      have l:W<plan.m*179497:=w
       omega
-    change OrderAt q P (rectPower 179536 h plan W)
+    change OrderAt q P (rectPower 179497 h plan W)
     rw [eq]
     exact TerminalBanks.retained_order Crt word (geo q hq) (pass q hq)
       inside can cut (KoalaRect.rectEvaluated_le Crt word plan W box a)
 
-theorem close {h:ℕ} (left:2402≤h) (right:h≤2619)
+theorem close {h:ℕ} (left:2401≤h) (right:h≤2703)
     {Dt:PoleData h} (Crt:CRTLift Dt) (word:K1.I→L)
-    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179536 envelope q)
+    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179497 envelope q)
     (gp:G.primitive) {N:Native G} (wh:NativeWitnessBank.witnessed N parents H)
     (u:Slice) {m nodes moment:ℕ} (bank:Bank u.width m nodes moment)
     (hbox:u.ux+u.uy≤491000)
-    (lo:34≤u.n) (cpos:0<u.c) (wide:2*u.c≤u.n)
+    (lo:26≤u.n) (cpos:0<u.c) (wide:2*u.c≤u.n)
     (r:Ready u N H) (lite:Bool) (hi0:lite=false→Within u N)
     (paid:check u m nodes moment lite=true) : False := by
   let s:=u.form m
-  let A:=179536
+  let A:=179497
   let U:=(mirror u)
-  let e:=34
+  let e:=26
   let f:=H
-  let loH:=2402
-  let hiH:=2619
+  let loH:=2401
+  let hiH:=2703
   have hp:0<h:=by omega
   have hl:h≤131070:=by omega
   have hc:h<K1.p:=by change h<2130706433;omega
@@ -111,7 +111,7 @@ theorem close {h:ℕ} (left:2402≤h) (right:h≤2619)
   have fits:TerminalBanks.inside s envelope:=bank.fits
   have full:s.B*(D-loH)≤s.m*A:=bank.valid
   have width:s.B*(D-h)≤s.m*A:=(Nat.mul_le_mul_left _ (Nat.sub_le_sub_left left D)).trans full
-  have narrow:s.J<D-hiH:=by change 900<131071-2619;decide
+  have narrow:s.J<D-hiH:=by change 900<131071-2703;decide
   have hiD:hiH<D:=by decide
   have prod:=wh.1
   have deg : e≤H.natDegree:=lo.trans r.order
@@ -139,15 +139,15 @@ theorem close {h:ℕ} (left:2402≤h) (right:h≤2619)
     exact Nat.eq_zero_of_le_zero bounded
 
 
-  have live (W:ℕ) (win:W<s.m*A) (_:rectPower A h s W≤1022) :
+  have live (W:ℕ) (win:W<s.m*A) (_:rectPower A h s W≤1061) :
       F W ≤ 1*u.cost lite (rectPower A h s W) := by
     rw [one_mul]
     by_cases finite : Module.Finite FX (rectEvaluated Crt word s W U)
     · exact count gp r wh cpos wide lite hi0 _ (fun P p=>origin u bank.small fits Crt word geo pass win p)
     · unfold F;rw [Module.finrank_of_not_finite finite];exact Nat.zero_le _
-  have tail (W:ℕ) (win:W<s.m*A) (late:1022<rectPower A h s W) : F W=0 :=
-    far W win ((show maxOrder s e≤1022 from bank.cap).trans_lt late)
-  have est:=SpreadBucket.sum_by_order (s:=s) (A:=A) (K:=1022) (scale:=1)
+  have tail (W:ℕ) (win:W<s.m*A) (late:1061<rectPower A h s W) : F W=0 :=
+    far W win ((show maxOrder s e≤1061 from bank.cap).trans_lt late)
+  have est:=SpreadBucket.sum_by_order (s:=s) (A:=A) (K:=1061) (scale:=1)
     hp F (u.cost lite) live tail
   rw [one_mul] at est
   have cap:∑ W∈range (s.m*A), F W ≤ 2*h*u.cook lite :=
@@ -162,7 +162,7 @@ theorem close {h:ℕ} (left:2402≤h) (right:h≤2619)
   have last : rectDebit hiH nodes moment U + (2*hiH)*u.cook lite < KoalaRect.area U*volume (s.m*A) s.B s.J (D-hiH) := by rw [areaEq,debitEq]; exact Nat.ble_eq.mp ri
   have rlo : volume (s.m*A) s.B s.J (D-loH) = raw s A loH := by
     rw [HelperWindowPrefix.volume_eq_shapeSum s _ _ (narrow.trans_le (Nat.sub_le_sub_left (left.trans right) _))]
-    simp only [raw,loH,D,Nat.mul_comm (131071-2402)]
+    simp only [raw,loH,D,Nat.mul_comm (131071-2401)]
   have rhi : volume (s.m*A) s.B s.J (D-hiH) = raw s A hiH := by
     rw [HelperWindowPrefix.volume_eq_shapeSum s _ _ narrow]
     simp only [raw,Nat.mul_comm (D-hiH)]
@@ -171,12 +171,12 @@ theorem close {h:ℕ} (left:2402≤h) (right:h≤2619)
   have contra := endcheck left right hiD.le full first last
   exact Nat.not_lt_of_ge (floor.trans (Nat.add_le_add_left cap _)) contra
 
-theorem spend {h:ℕ} (left:2402≤h) (right:h≤2619)
+theorem spend {h:ℕ} (left:2401≤h) (right:h≤2703)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
-    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179536 envelope q)
+    (geo:∀q∈parents,Parent q) (pass:∀q∈parents,TerminalBanks.Pass Crt word 179497 envelope q)
     (gp:G.primitive) {N:Native G} (wh:NativeWitnessBank.witnessed N parents H)
     {n e c:ℕ} (order:n≤H.natDegree) (axisH:e≤axisDegree H 0)
-    (grade:G.graphDegree=c) (cp:0<c) (nf:34≤n) (nc:2*c≤n)
+    (grade:G.graphDegree=c) (cp:0<c) (nf:26≤n) (nc:2*c≤n)
     (cover:Covered c n e (axis N.poly 1) (axis N.poly 0)) : False := by
   obtain ⟨s,m,nodes,moment,lite,cc,nn,ee,bank,room,a,d,hi,bill⟩:=cover
   have r:Ready s N H := ⟨grade.trans cc.symm,a,d,nn.le.trans order,ee.le.trans axisH⟩

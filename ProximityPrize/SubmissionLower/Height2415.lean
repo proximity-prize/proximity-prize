@@ -21,7 +21,7 @@ open scoped Polynomial BigOperators Classical
 
 section Family
 variable {u:P1.Words} {del:Finset I} {Γ:Finset K}
-variable (M:P1.ModelAt 34203 u del) (F:P1.FamilyAt 179506 M Γ)
+variable (M:P1.ModelAt 34221 u del) (F:P1.FamilyAt 179497 M Γ)
 
 /-- The bound is valid even if a marked scalar is zero. -/
 theorem scalar_degree (γ:K) (hγ:γ ∈ Γ) :
@@ -33,7 +33,7 @@ theorem scalar_degree (γ:K) (hγ:γ ∈ Γ) :
 
 /-- The same pole works for every mark. Only divisibility of the pole is
 used, so repeated roots of the original denominator are allowed. -/
-theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
+theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2403) :
     ∃ P:PoleData Γ F.scalar,P.H.natDegree = M.overhead.toNat ∧
       P.H ∣ extend M.E ∧ P.z = (fun γ => embed (M.label γ)) ∧
       P.c = extend M.factor ∧ P.q = extend M.Q ∧
@@ -79,7 +79,7 @@ theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
     simpa only [extend,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C]
       using div.trans (Polynomial.map_dvd embed hd)
 
-theorem family_contact2415 (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
+theorem family_contact2415 (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2403) :
     Koala6979.Finish14.Joined99 Γ F.scalar:=by
   obtain ⟨P,hdeg,_⟩:=pole_of_family M F lo hi
   exact contact99 (w:=M.word) (fun γ h =>
