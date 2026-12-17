@@ -2,7 +2,7 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Valuation.LocalSubring
-import ProximityPrize.SubmissionLower.IsolatedJetPrice7004
+import ProximityPrize.SubmissionLower.IsolatedJet22JSpec
 import ProximityPrize.SubmissionLower.CurveRR7000
 import ProximityPrize.SubmissionLower.CurveRRConst7000
 import ProximityPrize.SubmissionLower.SurfaceAtlas7000
@@ -26,10 +26,10 @@ set_option autoImplicit false
 Assembles the full M5 algebraic geometry stack (`CurveRR7000`, `CurveRRConst7000`, `TameJung7000`,
 `P2CechHodge7000`, `Bezoutian3Cap7000`, `Castelnuovo7000`, `BranchContact7000`, `MobileSystem7000`,
 `CoreMode0Hodge7000`, `ZeroVertDiff7000`) to prove the frozen interface
-`Koala7000.IsolatedJet22J.IsolatedJetPriceSpec7004`:
+`Koala7000.IsolatedJet22J.IsolatedJet22JSpec`:
 
 ```lean
-theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJetPriceSpec7004
+theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJet22JSpec
 ```
 -/
 
@@ -52,38 +52,40 @@ private lemma fieldHom_injective {E₁ E₂ : Type*} [Field E₁] [Field E₂] (
   rw [map_mul, map_sub, map_one, h, sub_self, zero_mul] at h1
   exact zero_ne_one h1
 
-/-! ## Section 1: Exact `jetCost7004` Ceiling Comparison -/
+/-! ## Section 1: Exact `Kcost0` Ceiling Comparison -/
 
-private lemma scaled_max_le_jetCost7004 (k L1 : ℕ) (heps : 8 * k * L1 < p7000) :
-    let ε : ℚ := 1 - 8 * ((k * L1 : ℕ) : ℚ) / (p7000 : ℚ)
-    (10000 : ℚ) * max 10 (4 * (1 + ε) / ε ^ 2) ≤ (jetCost7004 k L1 : ℚ) := by
+private lemma scaled_max_le_Kcost0 (k L1 : ℕ) (heps : 8 * k * L1 < p7000) :
+    let ε : ℚ := 1 - (15 / 2 : ℚ) * ((k * L1 : ℕ) : ℚ) / (p7000 : ℚ)
+    (10000 : ℚ) * max (49 / 5) (4 * (1 + ε) / ε ^ 2) ≤ (Kcost0 k L1 : ℚ) := by
   dsimp only
-  let num : ℕ := p7000 - 8 * k * L1
-  have hnum_pos : 0 < num := by dsimp only [num]; omega
-  have hnum_q : (num : ℚ) = (p7000 : ℚ) - 8 * (k : ℚ) * (L1 : ℚ) := by
+  let num : ℕ := 2 * p7000 - 15 * k * L1
+  have hnum_lt : 15 * k * L1 < 2 * p7000 := by
+    rw [Nat.mul_assoc] at heps ⊢; omega
+  have hnum_pos : 0 < num := Nat.sub_pos_of_lt hnum_lt
+  have hnum_q : (num : ℚ) = 2 * (p7000 : ℚ) - 15 * (k : ℚ) * (L1 : ℚ) := by
     dsimp only [num]
-    rw [Nat.cast_sub (le_of_lt heps)]
+    rw [Nat.cast_sub (le_of_lt hnum_lt)]
     push_cast; ring
   have hp_ne : (p7000 : ℚ) ≠ 0 := by norm_num [p7000]
   have hnum_ne : (num : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt hnum_pos)
-  let ε : ℚ := 1 - 8 * ((k * L1 : ℕ) : ℚ) / (p7000 : ℚ)
-  have hε_eq : ε = (num : ℚ) / (p7000 : ℚ) := by
+  let ε : ℚ := 1 - (15 / 2 : ℚ) * ((k * L1 : ℕ) : ℚ) / (p7000 : ℚ)
+  have hε_eq : ε = (num : ℚ) / (2 * (p7000 : ℚ)) := by
     dsimp only [ε]
     rw [Nat.cast_mul, hnum_q]
-    field_simp [hp_ne]
+    field_simp [hp_ne] <;> ring
   have hval_eq : (10000 : ℚ) * (4 * (1 + ε) / ε ^ 2) =
-      ((10000 * (4 * p7000 * (p7000 + num)) : ℕ) : ℚ) /
+      ((10000 * (4 * (2 * p7000) * (2 * p7000 + num)) : ℕ) : ℚ) /
         ((num * num : ℕ) : ℚ) := by
     rw [hε_eq]
     push_cast
-    field_simp [hp_ne, hnum_ne]
+    field_simp [hp_ne, hnum_ne] <;> ring
   rw [mul_max_of_nonneg _ _ (by norm_num : (0 : ℚ) ≤ 10000)]
   refine max_le ?_ ?_
-  · have h1 : (100000 : ℕ) ≤ jetCost7004 k L1 := le_max_left _ _
-    have hq : ((100000 : ℕ) : ℚ) ≤ (jetCost7004 k L1 : ℚ) := Nat.cast_le.mpr h1
+  · have h1 : (98000 : ℕ) ≤ Kcost0 k L1 := le_max_left _ _
+    have hq : ((98000 : ℕ) : ℚ) ≤ (Kcost0 k L1 : ℚ) := Nat.cast_le.mpr h1
     push_cast at hq; linarith
   · rw [hval_eq]
-    let A : ℕ := 10000 * (4 * p7000 * (p7000 + num))
+    let A : ℕ := 10000 * (4 * (2 * p7000) * (2 * p7000 + num))
     let B : ℕ := num * num
     have hB_pos : 0 < B := Nat.mul_pos hnum_pos hnum_pos
     have hB_q_pos : (0 : ℚ) < (B : ℚ) := Nat.cast_pos.mpr hB_pos
@@ -92,7 +94,7 @@ private lemma scaled_max_le_jetCost7004 (k L1 : ℕ) (heps : 8 * k * L1 < p7000)
       have hmod : (A + B - 1) % B < B := Nat.mod_lt (A + B - 1) hB_pos
       rw [mul_comm]
       omega
-    have hceil_le_K : (A + B - 1) / B ≤ jetCost7004 k L1 := le_max_right _ _
+    have hceil_le_K : (A + B - 1) / B ≤ Kcost0 k L1 := le_max_right _ _
     have hdiv_le : (A : ℚ) / (B : ℚ) ≤ (((A + B - 1) / B : ℕ) : ℚ) := by
       rw [div_le_iff₀ hB_q_pos]
       exact_mod_cast hceil_nat
@@ -665,7 +667,7 @@ private lemma mobile3Cap_pushforward_bounds
 /-! ## Section 5: `G > 0` Regime via Minimal Tame Jung Resolution & Hodge Bound -/
 
 private lemma isolated_jet_22J_G_pos
-    {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K} (F : P1.FamilyAt 179400 M Γ)
+    {u del} (M : P1.ModelAt 34551 u del) {Γ : Finset K} (F : P1.FamilyAt 179332 M Γ)
     (hoh_lo : 1641 ≤ M.overhead)
     {L0 : ℕ × ℕ × ℕ} {C : Ideal Poly4}
     (hC : IsolatedCurve22J (131071 + M.overhead.toNat) L0 C)
@@ -680,8 +682,8 @@ private lemma isolated_jet_22J_G_pos
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK C hC))
         (baseFieldEquivRatFunc (MvPolynomial.aeval (jetPoint M F γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - 8 * ((k_deg * L0.1 : ℕ) : ℚ) / (p7000 : ℚ)
-    (Γ_C.card : ℚ) ≤ max 10 (4 * (1 + ε) / ε ^ 2) *
+    let ε : ℚ := 1 - (15 / 2 : ℚ) * ((k_deg * L0.1 : ℕ) : ℚ) / (p7000 : ℚ)
+    (Γ_C.card : ℚ) ≤ max (49 / 5) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
@@ -806,12 +808,12 @@ private lemma isolated_jet_22J_G_pos
 
 /-! ## Section 6: Master Theorem `isolated_jet_22J_7000` -/
 
-/-- **Theorem 22.J (`IsolatedJetPriceSpec7004`):**
-For every anchored model/family `(M, F)` at `T = 179400` with `1641 ≤ M.overhead ≤ 3290`,
+/-- **Theorem 22.J (`IsolatedJet22JSpec`):**
+For every anchored model/family `(M, F)` at `T = 179332` with `1641 ≤ M.overhead ≤ 3353`,
 every generically isolated non-vertical nonconstant-value curve `C` satisfying `IsolatedCurve22J`,
 and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
-`10000 * Γ_C.card ≤ jetCost7004 (131071 + M.overhead.toNat) L0.1 * deg3Cap C L0`. -/
-theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJetPriceSpec7004 := by
+`10000 * Γ_C.card ≤ Kcost0 (131071 + M.overhead.toNat) L0.1 * deg3Cap C L0`. -/
+theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJet22JSpec := by
   intro u del M Γ F hoh_lo hoh_hi L0 C hC Γ_C hΓ_sub hΓ_vanish
   by_cases hΓ_empty : Γ_C = ∅
   · rw [hΓ_empty, Finset.card_empty, mul_zero, Nat.cast_zero]
@@ -843,7 +845,7 @@ theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJetPriceSpec700
         (baseFieldEquivRatFunc (MvPolynomial.aeval (jetPoint M F γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - 8 * ((k_deg * L0.1 : ℕ) : ℚ) / (p7000 : ℚ)
+  let ε : ℚ := 1 - (15 / 2 : ℚ) * ((k_deg * L0.1 : ℕ) : ℚ) / (p7000 : ℚ)
   have hdeg_nn : (0 : ℚ) ≤ (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := by
     have := one_le_deg_poleDiv3Cap hC
     exact_mod_cast (show (0 : ℤ) ≤ _ by omega)
@@ -852,7 +854,7 @@ theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJetPriceSpec700
     unfold Divisor.deg; rw [Finsupp.sum]
     exact Finset.sum_nonneg fun P _ =>
       mul_nonneg (diffDiv_nonneg (RatFunc L) (FiberZ L (CurveK C hC)) P) (Nat.cast_nonneg _)
-  have hmain_bound : (Γ_C.card : ℚ) ≤ max 10 (4 * (1 + ε) / ε ^ 2) *
+  have hmain_bound : (Γ_C.card : ℚ) ≤ max (49 / 5) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := by
     by_cases hG0 : Divisor.deg (RatFunc L) (FiberZ L (CurveK C hC))
         (diffDiv (RatFunc L) (FiberZ L (CurveK C hC))) = 0
@@ -882,21 +884,21 @@ theorem isolated_jet_22J_7000 : Koala7000.IsolatedJet22J.IsolatedJetPriceSpec700
           change baseFieldEquivRatFunc (algebraMap (Polynomial L) BaseField (liftPoly (F.scalar γ))) = _
           exact baseFieldEquivRatFunc_algebraMap _
         rw [h0] at h; exact h
-      have h11 := card_le_ten_mul_deg_poleDiv3Cap_of_G_eq_zero M F hoh_lo hoh_hi hC hG0
+      have hsmall := card_le_scaled_deg_poleDiv3Cap_of_G_eq_zero M F hoh_lo hoh_hi hC hG0
         Γ_C hΓ_sub (fun γ => Sum.inl (v_of γ)) hv_z hv_Y
-      exact le_trans h11 (mul_le_mul_of_nonneg_right (le_max_left _ _) hdeg_nn)
+      exact le_trans hsmall (mul_le_mul_of_nonneg_right (le_max_left _ _) hdeg_nn)
     · exact isolated_jet_22J_G_pos M F hoh_lo hC (lt_of_le_of_ne hG_nn (Ne.symm hG0))
         Γ_C hΓ_sub v_of hv_under hv_le hv_lt
   rw [deg3Cap_eq_poleDiv3Cap_deg hC]
-  have hK := scaled_max_le_jetCost7004 k_deg L0.1 hC.eps_pos
+  have hK := scaled_max_le_Kcost0 k_deg L0.1 hC.eps_pos
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
-    _ ≤ (10000 : ℚ) * (max 10 (4 * (1 + ε) / ε ^ 2) *
+    _ ≤ (10000 : ℚ) * (max (49 / 5) (4 * (1 + ε) / ε ^ 2) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ)) :=
         mul_le_mul_of_nonneg_left hmain_bound (by norm_num)
-    _ = ((10000 : ℚ) * max 10 (4 * (1 + ε) / ε ^ 2)) *
+    _ = ((10000 : ℚ) * max (49 / 5) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) := (mul_assoc _ _ _).symm
-    _ ≤ (jetCost7004 k_deg L0.1 : ℚ) *
+    _ ≤ (Kcost0 k_deg L0.1 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK C hC)) (poleDiv3Cap hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
 

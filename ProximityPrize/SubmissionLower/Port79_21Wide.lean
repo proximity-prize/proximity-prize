@@ -234,7 +234,7 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4305360000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4303968000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
     have hj : j.val < 198073488001 := j.isLt
     rw [MvPolynomial.coeff_C_mul]
@@ -256,17 +256,21 @@ theorem point_lower (h : Good w Γ s) (r : ℕ) :
   simpa only [Fintype.card_prod, Fintype.card_fin] using hq.fintype_card_le_finrank
 
 theorem point_mass (h : Good w Γ s) :
-    116091424675754741416159580689 ≤
+    184208343840930000000000000000 ≤
       ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have ht := Nat.mul_le_mul_left copies (layer_mass w)
+  have strong : 930000000000000000 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
+    have h := (bank_rank w).trans (bank_le_layers w)
+    unfold sourceNeed width at h
+    omega
+  have ht := Nat.mul_le_mul_left copies strong
   rw [Finset.mul_sum] at ht
   exact ht.trans (Finset.sum_le_sum fun r _ => point_lower h r)
 
 theorem point_margin (h : Good w Γ s) :
-    4 * 379 * Module.finrank Geom (pointLayer Γ s 0) <
+    4 * 599 * Module.finrank Geom (pointLayer Γ s 0) <
       5 * ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have margin : 4 * 379 * 381987618350355171873023852 <
-      5 * 116091424675754741416159580689 := by decide
+  have margin : 4 * 599 * 381987618350355171873023852 <
+      5 * 184208343840930000000000000000 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (point_upper Γ s 0))
     (margin.trans_le (Nat.mul_le_mul_left 5 (point_mass h)))
 

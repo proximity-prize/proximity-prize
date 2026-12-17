@@ -1,25 +1,23 @@
-import ProximityPrize.SubmissionLower.Cascade26A
-import ProximityPrize.SubmissionLower.MiddlePrice7004
+import ProximityPrize.SubmissionLower.MiddleWindow7000W0
+import ProximityPrize.SubmissionLower.MiddleWindow7000W1
+import ProximityPrize.SubmissionLower.MiddleWindow7000W2
+import ProximityPrize.SubmissionLower.MiddleWindow7000W3
+import ProximityPrize.SubmissionLower.MiddleWindow7000W4
+import ProximityPrize.SubmissionLower.MiddleWindow7000W5
+import ProximityPrize.SubmissionLower.MiddleWindow7000W6
+import ProximityPrize.SubmissionLower.MiddleWindow7000W7
+import ProximityPrize.SubmissionLower.MiddleWindow7000W8
+import ProximityPrize.SubmissionLower.MiddleWindow7000W9
 
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 24000
 
-/-!
-# Middle Window Assembly (`[1641, 3290]`) for KoalaBear `70.04` Bits
-
-Instantiates `MiddleBanks7000.middle_banks_7000` across the six middle windows
-`win0`..`win5` covering every overhead `1641 ≤ M.overhead ≤ 3290`, strips static
-content from the two-pole donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`,
-covers the static and moving caps of the second donor by finite inequalities, and
-exports `middle_window_3215 : IsolatedJetPriceSpec7004 → MiddleWindow3215`.
--/
-
 namespace Koala7000.MiddleWindow7000
 
 open Koala7000.Protocol
-open Koala7000.MiddleBanks (WindowCert MiddleBanksData middle_banks_7000 win win0 win1 win2 win3 win4 win5)
+open Koala7000.MiddleBanks (WindowCert MiddleBanksData middle_banks_7000 win win0 win1 win2 win3 win4 win5 win6 win7 win8 win9)
 open Koala7000.Bezout3Cap
 open Koala7000.StaticDiff (IsZFree zCoeff T7000 b7000 hasCap3_mono)
 open Koala7000.StaticSurface
@@ -31,10 +29,20 @@ open Koala6971.Order2 (Source2 evalAt2 sourceHasse2)
 
 noncomputable section
 
-abbrev K := K1.K
-abbrev L := K1_14.L
-
-export Koala7000.MiddlePrice7004 (boxCertOK CoverAt PriceChecks cover_window)
+private theorem cover_window (i : Fin 10) (S H : Cap3) (hs : Chamber3 S) (hm : Chamber3 H)
+    (hc : leCap3 (addCap3 S H) ((win i).h1.D, (win i).h1.t, (win i).h1.u)) :
+    CoverAt (win i) S H := by
+  fin_cases i
+  · exact cover_win0 S H hs hm hc
+  · exact cover_win1 S H hs hm hc
+  · exact cover_win2 S H hs hm hc
+  · exact cover_win3 S H hs hm hc
+  · exact cover_win4 S H hs hm hc
+  · exact cover_win5 S H hs hm hc
+  · exact cover_win6 S H hs hm hc
+  · exact cover_win7 S H hs hm hc
+  · exact cover_win8 S H hs hm hc
+  · exact cover_win9 S H hs hm hc
 
 private lemma leClass3_mk {c1 : Cap3} {a1 d2 t2 u2 a2 : ℕ}
     (hd : c1.1 ≤ d2) (ht : c1.2.1 ≤ t2) (hu : c1.2.2 ≤ u2) (ha : a1 ≤ a2) :
@@ -58,7 +66,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
 
 /-- Off the zero locus of the stripped static content `S_stat`, mixed Hasse vanishing of `H`
 transfers verbatim to the static-free quotient `H'`. -/
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34551 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -76,10 +84,9 @@ private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34415 u del) {Γ 
     rw [aeval_jetPoint_specFrob, hzero γ hγ r0 hr0 r1 hr1, map_zero]
   exact (mul_eq_zero.mp hprod0).resolve_left hS_nz
 
-private lemma apply_box_cert (checks : Koala7000.Anchor25Q.QuotientPartner7004)
-    {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3290)
-    (h22J : IsolatedJetPriceSpec7004) (banks : MiddleBanksData M F)
+private lemma apply_box_cert {u del} (M : P1.ModelAt 34551 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1641 ≤ M.overhead) (hhi : M.overhead ≤ 3353)
+    (h22J : IsolatedJet22JSpec) (banks : MiddleBanksData M F)
     {C0 C1 C0_stat C1_stat : Cap3} {B0 g0 B1 g1 : ℕ} {selfCascade : Bool}
     {S0_stat S1_stat : Poly4} {H0' H1' : Poly5}
     (hcert : boxCertOK (win banks.wIdx) C0 C1 C0_stat C1_stat B0 g0 B1 g1 selfCascade = true)
@@ -101,16 +108,15 @@ private lemma apply_box_cert (checks : Koala7000.Anchor25Q.QuotientPartner7004)
   unfold boxCertOK at hcert
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hcert
   rcases hcert with ⟨⟨⟨_, _⟩, hguards⟩, hbud⟩
-  exact (cascade_ladder_bound checks M F hlo hhi h22J banks
+  exact (cascade_ladder_bound M F hlo hhi h22J banks
     hS0_ne hS0_Z hS0_cap hS0_wt hS1_ne hS1_Z hS1_cap hS1_wt
     hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap
     hH0_van hH1_van hself hguards).trans hbud
 
 /-- **Middle-Band Closure Theorem (`middle_window_3215`):**
-Assuming `IsolatedJetPriceSpec7004`, every anchored KoalaBear `70.04`-bit family with pole
-overhead `1641 ≤ M.overhead ≤ 3290` has cardinality at most `midBudget7000`. -/
-theorem middle_window_3215 (checks : Koala7000.Anchor25Q.QuotientPartner7004)
-    (h22J : IsolatedJetPriceSpec7004) : MiddleWindow3215 := by
+Assuming `IsolatedJet22JSpec`, every anchored KoalaBear `70.11`-bit family with pole
+overhead `1641 ≤ M.overhead ≤ 3353` has cardinality at most `midBudget7000`. -/
+theorem middle_window_3215 (h22J : IsolatedJet22JSpec) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi
   obtain ⟨banks⟩ := middle_banks_7000 M hFam hlo hhi
   set W := win banks.wIdx
@@ -157,13 +163,13 @@ theorem middle_window_3215 (checks : Koala7000.Anchor25Q.QuotientPartner7004)
     fun j => hasCap3_mono (hH1'_cap0 j) ⟨hm, le_rfl⟩
   rcases hbox with hbox | hbox
   · have ⟨hw0, hw1⟩ := hwt_of_cert hbox
-    exact apply_box_cert checks M hFam hlo hhi h22J banks hbox
+    exact apply_box_cert M hFam hlo hhi h22J banks hbox
       hS0_ne hS0_Z hS0_cap_full hw0
       hS1_ne hS1_Z hS1_cap hw1
       hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap_full
       hH1'_deg hH1_cap hH0_van hH1_van (fun h => by cases h)
   · have hw1 := (hwt_of_cert hbox).2
-    exact apply_box_cert checks M hFam hlo hhi h22J banks hbox
+    exact apply_box_cert M hFam hlo hhi h22J banks hbox
       hS1_ne hS1_Z hS1_cap hw1
       hS1_ne hS1_Z hS1_cap hw1
       hH1'_ne hH1'_ne hH1'_prim hH1'_prim hH1'_deg hH1_cap

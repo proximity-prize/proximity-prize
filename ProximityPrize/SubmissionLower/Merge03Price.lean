@@ -176,13 +176,47 @@ theorem lists (hm:Messages6979 w Γ s) (full:H.Full)
   choose! L hL using each
   exact ⟨L,hL⟩
 
-/-- The list cost and failed test cost obey different degree constraints.
-The extra tariff depends on the true delay of the irreducible factor. -/
+/-- The smaller box bounds the aggregate tariff even when every factor
+pays both the ordinary rate and the extra rate. -/
+private theorem tight_rate (w:Word) (hp:Point Γ s R)
+    (hs:RadicalFactors (Part21.generic R) S)
+    (ht:K1_13.InBox (shape4 (Part21.generic R)) ⟨214,92,45⟩) :
+    (∑ f ∈ S,Crit02.rate w f) ≤ 16070297914207004 := by
+  have h:=Proof05.box_trans (Proof05.box_dvd (Proof05.row_nonzero hp.1) hs.2.2.1) ht
+  have he:=Proof05.sum_shape S (fun x => x) (fun f hf => (hs.1 f hf).ne_zero)
+  unfold K1_13.InBox at h
+  rw [he.1,he.2.1] at h
+  have hb:(∑ f ∈ S,(shape4 f).b) ≤ 214:=h.1
+  have hj:(∑ f ∈ S,(shape4 f).j) ≤ 92:=h.2.1
+  have hw:(∑ f ∈ S,Join03.ν f) ≤ 674:=by
+    unfold Join03.ν
+    rw [sum_add_distrib,← mul_sum]
+    omega
+  have hbase:121*(∑ f ∈ S,Proof05.baseCap f) ≤ 1966000000000000*674:=by
+    refine le_trans ?_ (Nat.mul_le_mul_left _ hw)
+    rw [mul_sum,mul_sum]
+    exact sum_le_sum fun f _ => Proof05.base_rate f
+  have hextra:63*(∑ f ∈ S,Proof05.extraCap f) ≤ 478500000000000*674:=by
+    refine le_trans ?_ (Nat.mul_le_mul_left _ hw)
+    rw [mul_sum,mul_sum]
+    exact sum_le_sum fun f _ => Proof05.extra_rate f
+  have both:(∑ f ∈ S,Crit02.rate w f) ≤
+      (∑ f ∈ S,Proof05.baseCap f)+(∑ f ∈ S,Proof05.extraCap f):=by
+    rw [← sum_add_distrib]
+    apply sum_le_sum
+    intro f _
+    unfold Crit02.rate
+    split
+    · exact le_rfl
+    · exact Nat.add_le_add_left (Nat.zero_le _) _
+  omega
+
 theorem point_bill (w:Word) (hp:Point Γ s R)
-    (hs:RadicalFactors (Part21.generic R) S) :
+    (hs:RadicalFactors (Part21.generic R) S)
+    (ht:K1_13.InBox (shape4 (Part21.generic R)) ⟨214,92,45⟩) :
     (∑ f ∈ S,Crit02.limit f) ≤ 10984662 ∧
-    (∑ f ∈ S,Crit02.rate w f) ≤ 18066745769382132:=by
-  refine ⟨?_,Proof05.deletion_budget w hp hs⟩
+    (∑ f ∈ S,Crit02.rate w f) ≤ 16070297914207004:=by
+  refine ⟨?_,tight_rate w hp hs ht⟩
   have total:= (Proof05.factor_caps hp hs).1
   have cmp: (∑ f ∈ S,Crit02.limit f) ≤
       ∑ f ∈ S,(shape4 f).b * (32160+338+1):=by
@@ -198,8 +232,8 @@ theorem point_bill (w:Word) (hp:Point Γ s R)
 
 theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card ≤ 274666745780366794:=by
-  obtain ⟨Q,hp⟩:=Join03.point_of_good (Crit02.good hm)
+    Solve12.charge H + Γ.card ≤ 272670297925191666:=by
+  obtain ⟨Q,hp,ht⟩:=Join03.point_of_good_tight (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
   let T:=S.biUnion L
@@ -210,7 +244,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     exact Classical.byContradiction fun no => h (mem_filter.mpr ⟨inG,no⟩)
   have grp:=grouped hm full (show Γ \ bad ⊆ Γ from sdiff_subset)
     (fun a ha => off a (mem_sdiff.mp ha).1) T ok
-  have sizes:=point_bill w hp hs
+  have sizes:=point_bill w hp hs ht
   have nt:T.card ≤ 10984662:=
     card_biUnion_le.trans ((sum_le_sum fun f hf => (hL f hf).1).trans sizes.1)
   let U:= S.filter (fun f => ¬ f ∣ H.product)
@@ -237,7 +271,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 274666745780366794 + (Γ ∩ E).card:=by
+    Γ.card ≤ 272670297925191666 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D

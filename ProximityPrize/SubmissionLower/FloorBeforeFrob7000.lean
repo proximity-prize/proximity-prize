@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.StaticSurface7000
+import ProximityPrize.SubmissionLower.MiddleBanks7000
 import ProximityPrize.SubmissionLower.Slice1D7000
 
 set_option Elab.async false

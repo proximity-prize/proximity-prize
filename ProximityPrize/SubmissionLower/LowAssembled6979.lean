@@ -151,7 +151,7 @@ end Splitting
 /-- Unconditional low-family output before geometric payments. The
 physical rows, generic factors and mark ideals all use F.scalar. -/
 theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34377 u del)
-    (F:P1.FamilyAt 179390 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1640) :
+    (F:P1.FamilyAt 179332 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1640) :
     Part19.Messages6979 M.word Γ F.scalar ∧ Occupancy M.word Γ F.scalar ∧
     ∃ P:PoleData Γ F.scalar,Part20.Aligned M P ∧ Restored M.word P ∧
     ∃ R:Row 4,Point Γ F.scalar R ∧
@@ -174,7 +174,7 @@ product, radical factor cover, restored hits, and the occupancy test are
 available before constructing the local deletion sets and prices. -/
 def GeometricInput:Prop:=
   ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34377 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179390 M Γ),1 ≤ M.overhead → M.overhead ≤ 1640 →
+    (F:P1.FamilyAt 179332 M Γ),1 ≤ M.overhead → M.overhead ≤ 1640 →
     Part19.Messages6979 M.word Γ F.scalar → Occupancy M.word Γ F.scalar →
     ∀ P:PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -192,7 +192,7 @@ theorem low_paper (h:GeometricInput) :
   obtain ⟨D,pay⟩:=h u del M Γ F lo hi hm occ P al res R hp H hH S hS hcov
   exact (D.settle hp pay).1
 
-/-- Express the conditional bound at the ceiling for the 179390 low window. -/
+/-- Express the conditional bound at the ceiling for the 179332 low window. -/
 theorem low (h:GeometricInput) :
     Part01.WindowBound 1 1640 274666745780426394:=by
   intro u del M Γ F lo hi

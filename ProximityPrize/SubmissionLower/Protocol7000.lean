@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option linter.constructorNameAsVariable false
 
-/-! The first agreement cell for 70.03 bits (`A = 179,409`, `radius = 1517 / 4806`).
+/-! The first agreement cell for 70.11 bits (`A = 179,332`, `radius = 2417 / 7651`).
 The scalar-to-vector projection uses the public finite-row projection theorems. -/
 
 namespace Koala7000.Protocol
@@ -16,23 +16,23 @@ open scoped NNReal
 
 noncomputable section
 
-abbrev A : ℕ := 179400
+abbrev A : ℕ := 179332
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := claimedRadius 1517 4806
+def queryRadius : ℝ≥0 := claimedRadius 2417 7651
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 200637479037583
-abbrev mcaCap : ℕ := 274780090632357504
+abbrev listCap : ℕ := 268626801023834
+abbrev mcaCap : ℕ := 274712101310371253
 
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  have strict : (179399 : ℝ) < 262144 * (1 - radius) := by
+  have strict : (179331 : ℝ) < 262144 * (1 - radius) := by
     norm_num [radius, queryRadius, claimedRadius]
-  exact (show 179399 < s by exact_mod_cast strict.trans_le h)
+  exact (show 179331 < s by exact_mod_cast strict.trans_le h)
 
-theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82744 := by
+theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82812 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [queryRadius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
@@ -47,31 +47,31 @@ private theorem of_cross_power {x : ℝ≥0} {a d : ℕ} (hd : 0 < d)
     NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div]
   exact (le_div_iff₀ (by positivity)).mpr h
 
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7004 := by
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7011 := by
   let x : ℝ≥0 := (1 - queryRadius) ^ 128
   have small : queryRadius ≤ 1 := by
     unfold queryRadius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - queryRadius = (3289 : ℝ≥0) / 4806 := by
+  have diff : 1 - queryRadius = (5234 : ℝ≥0) / 7651 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [queryRadius, claimedRadius]
-  let coupon : ℕ := (3289 ^ 128 * 2 ^ 70 * 1000000000000 + 4806 ^ 128 - 1) / 4806 ^ 128
+  let coupon : ℕ := (5234 ^ 128 * 2 ^ 70 * 1000000000000 + 7651 ^ 128 - 1) / 7651 ^ 128
   have upper : x * 2 ^ 70 ≤ (coupon : ℝ≥0) / 1000000000000 := by
     dsimp only [x]
     rw [diff, div_pow, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    exact_mod_cast (show (3289 : ℕ) ^ 128 * 2 ^ 70 * 1000000000000 ≤ coupon * 4806 ^ 128 by decide +kernel)
-  change x ≤ (2 : ℝ≥0) ^ (-((7004 : ℝ) / 100))
+    exact_mod_cast (show (5234 : ℕ) ^ 128 * 2 ^ 70 * 1000000000000 ≤ coupon * 7651 ^ 128 by decide +kernel)
+  change x ≤ (2 : ℝ≥0) ^ (-((7011 : ℝ) / 100))
   rw [← neg_div]
-  apply of_cross_power (a := 7004) (d := 100) (by decide)
+  apply of_cross_power (a := 7011) (d := 100) (by decide)
   calc
-    x ^ 100 * 2 ^ 7004 = (x * 2 ^ 70) ^ 100 * 2 ^ 4 := by
+    x ^ 100 * 2 ^ 7011 = (x * 2 ^ 70) ^ 100 * 2 ^ 11 := by
       rw [mul_pow, mul_assoc, ← pow_mul (2 : ℝ≥0), ← pow_add]
-    _ ≤ ((coupon : ℝ≥0) / 1000000000000) ^ 100 * 2 ^ 4 :=
+    _ ≤ ((coupon : ℝ≥0) / 1000000000000) ^ 100 * 2 ^ 11 :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left' upper _) (by positivity)
     _ ≤ 1 := by
       rw [div_pow, div_mul_eq_mul_div, div_le_one (by positivity)]
-      exact_mod_cast (show coupon ^ 100 * 2 ^ 4 ≤ 1000000000000 ^ 100 by decide +kernel)
+      exact_mod_cast (show coupon ^ 100 * 2 ^ 11 ≤ 1000000000000 ^ 100 by decide +kernel)
 
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w, f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
@@ -104,7 +104,7 @@ theorem bad_mark {u : Words} {γ : K}
     Principal.isMCA_implies_badSlope P1.node u P1.k A radius (fun _ h => threshold h) γ hγ
   exact ⟨⟨S, P, hS, hP, he, hn⟩⟩
 
-/-- The cap counts every slope carrying some genuine marked decoder at agreement 179400. -/
+/-- The cap counts every slope carrying some genuine marked decoder at agreement 179332. -/
 def MarkBound (cap : ℕ) : Prop :=
   ∀ (u : Words) (Γ : Finset K), (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt A u γ)) → Γ.card ≤ cap
 
@@ -136,11 +136,11 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
       rw [ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_natCast, ENNReal.ofReal_natCast]
 
 /-- A scalar list bound and scalar bad-mark count, in any integer allocation of
-the field-error budget, suffice for the exact 7004-centibit benchmark (`1517 / 4806`). -/
+the field-error budget, suffice for the exact 7011-centibit benchmark (`2417 / 7651`). -/
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 7004 1517 4806 := by
+    ProtocolClaim 7011 2417 7651 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -178,7 +178,7 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       _ = (reductionTarget : ENNReal) := by norm_num [reductionTarget, ProximityGap.prizeThreshold]
 
 theorem claim_of_frontier_caps (listProof : CJ0.ScalarList A listCap)
-    (markProof : MarkBound mcaCap) : ProtocolClaim 7004 1517 4806 :=
+    (markProof : MarkBound mcaCap) : ProtocolClaim 7011 2417 7651 :=
   claim_of_list_and_marks (by decide +kernel) listProof markProof
 
 end
