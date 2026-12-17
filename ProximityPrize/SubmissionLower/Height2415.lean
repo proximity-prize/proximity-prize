@@ -1,6 +1,13 @@
 import ProximityPrize.SubmissionLower.ContactProof99
 import ProximityPrize.SubmissionLower.Tax99
 
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
+
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 20000
@@ -14,7 +21,7 @@ open scoped Polynomial BigOperators Classical
 
 section Family
 variable {u:P1.Words} {del:Finset I} {Γ:Finset K}
-variable (M:P1.ModelAt 34183 u del) (F:P1.FamilyAt 179516 M Γ)
+variable (M:P1.ModelAt 34203 u del) (F:P1.FamilyAt 179506 M Γ)
 
 /-- The bound is valid even if a marked scalar is zero. -/
 theorem scalar_degree (γ:K) (hγ:γ ∈ Γ) :
@@ -26,7 +33,7 @@ theorem scalar_degree (γ:K) (hγ:γ ∈ Γ) :
 
 /-- The same pole works for every mark. Only divisibility of the pole is
 used, so repeated roots of the original denominator are allowed. -/
-theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2427) :
+theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
     ∃ P:PoleData Γ F.scalar,P.H.natDegree = M.overhead.toNat ∧
       P.H ∣ extend M.E ∧ P.z = (fun γ => embed (M.label γ)) ∧
       P.c = extend M.factor ∧ P.q = extend M.Q ∧
@@ -72,7 +79,7 @@ theorem pole_of_family (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2427) :
     simpa only [extend,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C]
       using div.trans (Polynomial.map_dvd embed hd)
 
-theorem family_contact2415 (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2427) :
+theorem family_contact2415 (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
     Koala6979.Finish14.Joined99 Γ F.scalar:=by
   obtain ⟨P,hdeg,_⟩:=pole_of_family M F lo hi
   exact contact99 (w:=M.word) (fun γ h =>

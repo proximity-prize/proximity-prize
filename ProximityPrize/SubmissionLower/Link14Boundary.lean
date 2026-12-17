@@ -111,7 +111,7 @@ private theorem chart_count (hm:Messages6979 w A s) (hp:P.IsPrime)
     have read:=rc.read (by decide:0 < 2) hb reg
     obtain ⟨i,miss,_,hi⟩:=Part19.weighted_site hm many (fun _ => 1)
     obtain ⟨y,out,box,hit⟩:=Crit01.value_section hm many read inc i miss
-    let m:=133499 - (commonHits w A s).card
+    let m:=133483 - (commonHits w A s).card
     have hdeg:weightedTotalDegree 1 y ≤ (2*m)*b:=Part23.four.mem_box.mp box 0
     rw [weightedTotalDegree_one] at hdeg
     have sub:Crit01.hitSet w s A i ⊆ A:=filter_subset _ _

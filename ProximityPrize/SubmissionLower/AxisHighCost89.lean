@@ -64,15 +64,15 @@ private theorem billBound (d e K i:ℕ) :
   rw [pay]
   exact (Nat.mul_le_mul_left _ sm).trans (by nlinarith [sf])
 
-theorem e0_cap (d:ℕ) : 2865 ≤ e0 d ∧ 2*d ≤ e0 d ∧ (e0 d=2865 ∨ e0 d=2*d) := by
+theorem e0_cap (d:ℕ) : 2100 ≤ e0 d ∧ 2*d ≤ e0 d ∧ (e0 d=2100 ∨ e0 d=2*d) := by
   unfold e0
-  by_cases h:2*d≤2865
+  by_cases h:2*d≤2100
   · rw [Nat.ble_eq_true_of_le h]; simp [h]
-  · have ne:Nat.ble (2*d) 2865=false:=by simpa [Bool.eq_false_iff,Nat.ble_eq] using h
+  · have ne:Nat.ble (2*d) 2100=false:=by simpa [Bool.eq_false_iff,Nat.ble_eq] using h
     rw [ne];simp;omega
 
-theorem highBound (d K:ℕ) (lo:160≤d) (hi:d≤5451) :
-    ∑ k∈range K,high d (e0 d) (k+1) ≤ 13517100000 := by
+theorem highBound (d K:ℕ) (lo:160≤d) (hi:d≤6000) :
+    ∑ k∈range K,high d (e0 d) (k+1) ≤ 13890000000 := by
   have p := (e0_cap d).1
   apply Nat.le_of_mul_le_mul_left _ (show 0<6*e0 d by omega)
   simp only [high]

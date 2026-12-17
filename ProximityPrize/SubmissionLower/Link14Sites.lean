@@ -121,11 +121,11 @@ private theorem site_poly_aux (fit:Fits F v) (reg:Regular s A F) (i:I)
 The chart reader accepts all lengths up to 133500. -/
 theorem site_polynomial (hm:Messages6979 w A s) (many:1 < A.card)
     (fit:Fits F v) (reg:Regular s A F) (i:I) :
-    ∃ y ∈ room v (133499 - (commonHits w A s).card),
+    ∃ y ∈ room v (133483 - (commonHits w A s).card),
       ∀ a ∈ A,y ∈ at5 s a ↔ (s a).eval (node i) = w i:=by
-  let m:=133499 - (commonHits w A s).card
+  let m:=133483 - (commonHits w A s).card
   have pos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))
-  have small:m ≤ 133499:=Nat.sub_le _ _
+  have small:m ≤ 133483:=Nat.sub_le _ _
   obtain ⟨c,b,hb⟩:=Crit01.functional hm i
   exact site_poly_aux (w:=w) fit reg i m pos (small.trans (by decide)) c b hb
 

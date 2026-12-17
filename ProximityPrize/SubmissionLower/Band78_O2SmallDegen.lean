@@ -474,16 +474,16 @@ private theorem supplies_from_nodes_scaled {F σ : Type*} [Field F] {d agreement
 
 /-- Point-count bound on regular marks lying on a `z`-independent order-2 hypersurface
 `Q₀(y₀, y₁, y₂) = 0` of total degree `≤ D₀`: `(T_reg.card : ℚ) ≤ D₀^3 * R^2`. -/
-private theorem regular_curve_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179516 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2659)
+private theorem regular_curve_card_le {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2619)
     {D₀ : ℕ} (hD₀ : 1 ≤ D₀) (Q₀ : MvPolynomial (Fin 3) FX)
     (hQ_ne : Q₀ ≠ 0) (hQ_tot : Q₀.totalDegree ≤ D₀)
     (hQ_on : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
       atX (hasse2 (F.scalar γ))] Q₀ = 0)
     (hS_ne : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
       atX (hasse2 (F.scalar γ))] (MvPolynomial.pderiv 2 Q₀) ≠ 0) :
-    (T.card : ℚ) ≤ ((D₀ ^ 3 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 ^ 2 := by
+    (T.card : ℚ) ≤ ((D₀ ^ 3 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := by
   classical
   let encode (γ : K) : Fin 3 → FX :=
     ![atX (F.scalar γ), atX (F.scalar γ).derivative, atX (hasse2 (F.scalar γ))]
@@ -497,7 +497,7 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T
   have hrec (x : Fin 3 → FX) (hx : x ∈ W) : back x ∈ T ∧ encode (back x) = x := by
     simp only [back, hx, ↓reduceDIte]; exact Classical.choose_spec (Finset.mem_image.mp hx)
   let words (x : Fin 3 → FX) : Polynomial K := F.scalar (back x)
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133730 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133690 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -508,8 +508,8 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T
         omega
       | negSucc n => rw [hm] at hle; omega
   have htests : AdaptiveIncidence.Tests (ι := I) W
-      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516) := by
-    refine supplies_from_nodes_scaled (by omega : 0 < 133730) (by omega : 133730 < 179516)
+      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526) := by
+    refine supplies_from_nodes_scaled (by omega : 0 < 133690) (by omega : 133690 < 179526)
       W words M.word ?_ ?_ ?_ ?_
     · intro x hx y hy heq
       have hEq : back x = back y := F.distinct (sub (hrec x hx).1) (sub (hrec y hy).1) heq
@@ -521,19 +521,19 @@ private theorem regular_curve_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hmark.scalar_hits i hi⟩
     · intro sites t hshort ht i
       have htame : t < p := by
-        have : 133730 < p := by decide
+        have : 133690 < p := by decide
         omega
-      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test2 hD₀ Q₀ hQ_tot sites M.word 133730 t hshort htame i
+      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test2 hD₀ Q₀ hQ_tot sites M.word 133690 t hshort htame i
       refine ⟨cut, hcut_deg, fun x hx hcommon => ?_⟩
       have hxrec := hrec x hx
       have h1 := hdetect (F.scalar (back x)) (hdeg_mark _ hxrec.1) hcommon
         (hQ_on _ hxrec.1) (hS_ne _ hxrec.1)
       change MvPolynomial.aeval (encode (back x)) cut = 0 ↔ (words x).eval (node i) = M.word i at h1
       rwa [hxrec.2] at h1
-  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     norm_num
-  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     have hD1 : (1 : ℚ) ≤ (D₀ : ℚ) := by exact_mod_cast hD₀
     nlinarith
   have haff : MvPolynomial.affineDegree
@@ -948,9 +948,9 @@ private theorem weightedRow_eval_in_Kbar (A B : Eqn (Fin 1) FX) (u : Kbar) (S : 
   rw [hemb_eval, map_mul, map_pow, hemb_eval, hemb_alg] at hres
   exact hres
 
-private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179516 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2659)
+private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2619)
     {degR s : ℕ} (hr1 : 1 ≤ degR) (hs1 : 1 ≤ s) (A B : Eqn (Fin 1) FX)
     (hA_deg : A.natDegree ≤ degR) (hB_deg : B.natDegree ≤ degR + 1)
     (hA_z : Research6966.NonlinearMarkDegrees.cap (fun _ => 1) s A)
@@ -961,7 +961,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ
         evalKbar u (F.scalar γ) B ∧
       evalKbar u (F.scalar γ) A ≠ 0) :
     (T.card : ℚ) ≤ ((2 * degR * s : ℕ) : ℚ) *
-      MarkedAdaptive.price (Fintype.card I) 133730 179516 ^ 2 := by
+      MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := by
   classical
   let σ := MvPolynomial.bidegreeExponents (Fin 1) degR s
   let pickU (γ : K) : Kbar := if h : γ ∈ T then Classical.choose (hphantom γ h) else 0
@@ -990,7 +990,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ
   have hrec (x : σ → Kbar) (hx : x ∈ W) : back x ∈ T ∧ encode (back x) = x := by
     simp only [back, hx, ↓reduceDIte]; exact Classical.choose_spec (Finset.mem_image.mp hx)
   let words (x : σ → Kbar) : Polynomial K := F.scalar (back x)
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133730 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133690 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -1078,9 +1078,9 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ
         intro R; exact RingHom.congr_fun hcomp R
       exact hQ_ev Q
   have htests : AdaptiveIncidence.Tests (ι := I) W
-      (MarkedAdaptive.price (Fintype.card I) 133730 179516) := by
-    have h1 := supplies_from_nodes_scaled (F := Kbar) (M := 1) (by omega : 0 < 133730)
-      (by omega : 133730 < 179516) W words M.word
+      (MarkedAdaptive.price (Fintype.card I) 133690 179526) := by
+    have h1 := supplies_from_nodes_scaled (F := Kbar) (M := 1) (by omega : 0 < 133690)
+      (by omega : 133690 < 179526) W words M.word
       (fun x hx y hy heq => by
         have hEq : back x = back y := F.distinct (sub (hrec x hx).1) (sub (hrec y hy).1) heq
         exact (hrec x hx).2.symm.trans ((congrArg encode hEq).trans (hrec y hy).2))
@@ -1090,9 +1090,9 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ
         refine hmark.bad.agreement.trans (Finset.card_le_card fun i hi => ?_)
         exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hmark.scalar_hits i hi⟩)
       (fun sites t hshort ht i => by
-        have hp133 : 133730 < p := by change 133730 < 2130706433; omega
+        have hp133 : 133690 < p := by change 133690 < 2130706433; omega
         have htame : t < p := by omega
-        obtain ⟨c0, v, interpolate⟩ := P1_7_3.interpolation_weights sites 133730 t hshort M.word (node i)
+        obtain ⟨c0, v, interpolate⟩ := P1_7_3.interpolation_weights sites 133690 t hshort M.word (node i)
         let weights (j : Fin (t + 1)) : FX := v j / (j.val.factorial : FX)
         let Q := Research6966.NonlinearMarkRows.weightedRow A B t (c0 - seedEmbedding (M.word i)) weights
         have hQ_ord : Q.natDegree ≤ (2 * t - 1) * degR + 1 :=
@@ -1145,7 +1145,7 @@ private theorem phantom_oneSeed_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ
       (MvPolynomial.natDegree_affineHilbertPolynomial_ker_bidegreeMap (σ := Fin 1) (k := Kbar)
         (by omega : 0 < degR) (by omega : 0 < s))
   haveI : J.IsPrime := RingHom.ker_isPrime _
-  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]
     norm_num
   have haff : MvPolynomial.affineDegree J ≤ ((2 * degR * s : ℕ) : ℚ) := by
@@ -1448,15 +1448,15 @@ private theorem exists_test1 {D₀ : ℕ} (hD₀ : 1 ≤ D₀) (Q : MvPolynomial
   rw [← seedEmbedding.injective.eq_iff (a := S.eval (node i)) (b := recv i), hident]
   constructor <;> intro h <;> linear_combination h
 
-private theorem regular_ode2_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179516 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2659)
+private theorem regular_ode2_card_le {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2619)
     {D₀ : ℕ} (hD₀ : 1 ≤ D₀) (Q : MvPolynomial (Fin 2) FX)
     (hQ_ne : Q ≠ 0) (hQ_tot : Q.totalDegree ≤ D₀)
     (hQ_on : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative] Q = 0)
     (hS_ne : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative]
       (MvPolynomial.pderiv 1 Q) ≠ 0) :
-    (T.card : ℚ) ≤ ((D₀ ^ 2 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+    (T.card : ℚ) ≤ ((D₀ ^ 2 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
   classical
   let encode (γ : K) : Fin 2 → FX := ![atX (F.scalar γ), atX (F.scalar γ).derivative]
   have hinj : Set.InjOn encode (T : Set K) := fun γ₁ h₁ γ₂ h₂ heq =>
@@ -1467,7 +1467,7 @@ private theorem regular_ode2_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T 
   have hrec (x : Fin 2 → FX) (hx : x ∈ W) : back x ∈ T ∧ encode (back x) = x := by
     simp only [back, hx, ↓reduceDIte]; exact Classical.choose_spec (Finset.mem_image.mp hx)
   let words (x : Fin 2 → FX) : Polynomial K := F.scalar (back x)
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133730 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133690 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -1477,8 +1477,8 @@ private theorem regular_ode2_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T 
         change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + (n : ℤ) at hle; omega
       | negSucc n => rw [hm] at hle; omega
   have htests : AdaptiveIncidence.Tests (ι := I) W
-      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516) := by
-    refine supplies_from_nodes_scaled (by omega : 0 < 133730) (by omega : 133730 < 179516)
+      ((D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526) := by
+    refine supplies_from_nodes_scaled (by omega : 0 < 133690) (by omega : 133690 < 179526)
       W words M.word ?_ ?_ ?_ ?_
     · intro x hx y hy heq
       have hEq : back x = back y := F.distinct (sub (hrec x hx).1) (sub (hrec y hy).1) heq
@@ -1489,18 +1489,18 @@ private theorem regular_ode2_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T 
       refine hmark.bad.agreement.trans (Finset.card_le_card fun i hi => ?_)
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hmark.scalar_hits i hi⟩
     · intro sites t hshort ht i
-      have hp133 : 133730 < p := by change 133730 < 2130706433; omega
+      have hp133 : 133690 < p := by change 133690 < 2130706433; omega
       have htame : t < p := by omega
-      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test1 hD₀ Q hQ_tot sites M.word 133730 t hshort htame i
+      obtain ⟨cut, hcut_deg, hdetect⟩ := exists_test1 hD₀ Q hQ_tot sites M.word 133690 t hshort htame i
       refine ⟨cut, hcut_deg, fun x hx hcommon => ?_⟩
       have hxrec := hrec x hx
       have h1 := hdetect (F.scalar (back x)) (hdeg_mark _ hxrec.1) hcommon
         (hQ_on _ hxrec.1) (hS_ne _ hxrec.1)
       change MvPolynomial.aeval (encode (back x)) cut = 0 ↔ (words x).eval (node i) = M.word i at h1
       rwa [hxrec.2] at h1
-  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hprice_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; norm_num
-  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hR_ge1 : (1 : ℚ) ≤ (D₀ : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     have hD1 : (1 : ℚ) ≤ (D₀ : ℚ) := by exact_mod_cast hD₀
     nlinarith
   have haff : MvPolynomial.affineDegree
@@ -1743,18 +1743,18 @@ private theorem natDegree_resultant_poly_le (f g : Polynomial (Polynomial FX)) (
       ≤ ∑ _i : Fin (m + n), d := Finset.sum_le_sum fun i _ => hentry i
     _ = (m + n) * d := by simp
 
-private theorem zeroSeed_ode2_card_le {u del} {M : P1.ModelAt 34183 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179516 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2659)
+private theorem zeroSeed_ode2_card_le {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2619)
     {D : ℕ} (hD_lt : D < p) (Q : MvPolynomial (Fin 2) FX)
     (hQ_ne : Q ≠ 0) (hQ_tot : Q.totalDegree ≤ D)
     (hQ_on : ∀ γ ∈ T, MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative] Q = 0) :
     (T.card : ℚ) ≤ ((2 * D ^ 2 : ℕ) : ℚ) +
-      ((D ^ 2 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+      ((D ^ 2 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
   induction D using Nat.strong_induction_on generalizing T Q with
   | _ D ih =>
     classical
-    have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+    have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
       rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; norm_num
     by_cases hD0 : Q.totalDegree = 0
     · have hQ_C : Q = MvPolynomial.C (Q.coeff 0) := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp hD0
@@ -2020,19 +2020,19 @@ private theorem dropY2_ne_zero (P : MvPolynomial (Fin 3) FX) (hP_ne : P ≠ 0) (
 
 /-! ### 3. Main Tight General-`a` Case B Bound Theorem (`caseB_zero_card_le_gen`) -/
 
-theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Finset K}
-    (F : P1.FamilyAt 179516 M Γ) (sub : T ⊆ Γ)
-    (hhi : M.overhead.toNat ≤ 2659)
-    {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs30 : s ≤ 80)
+theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ)
+    (hhi : M.overhead.toNat ≤ 2619)
+    {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs30 : s ≤ 55)
     (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = a)
     (hseed : seedDegree G ≤ s) (hjac : jacDet G = 0)
     (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
     (T.card : ℚ) ≤
       (((2 * a - 1) * ((p + 1) * s) + (2 * a - 1) * s + 2 * (2 * a * s) ^ 2 + 2 * a ^ 2 : ℕ) : ℚ) +
       ((((2 * a * s) ^ 2 + a ^ 2 : ℕ) : ℚ)) *
-        MarkedAdaptive.price (Fintype.card I) 133730 179516 +
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 +
       ((((((a - 1) * (3 * a + 6) + a) * s ^ 2 + 2 * (a - 1) * s + a ^ 3 : ℕ) : ℚ))) *
-        MarkedAdaptive.price (Fintype.card I) 133730 179516 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := by
   classical
   have hs_bound : 4 * s ^ 2 + 2 * a * s < p := by
     change 4 * s ^ 2 + 2 * a * s < 2130706433; nlinarith
@@ -2045,7 +2045,7 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
   have hG0_deg : (G.coeff 0).natDegree ≤ a := by
     apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr; intro k hk
     by_contra hne; have := (jetDegree_le G a).mp (le_of_eq hjet) 0 k hne; omega
-  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133730 := by
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133690 := by
     rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
     · simp [h0]
     · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
@@ -2061,10 +2061,10 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
     simpa only [Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
       NativeLostCurve.seed, NativeSurfaceCount.label] using
       Lower6960.Prefix6969Rescue.graph_law hslope (hzeros γ hγ)
-  have hR_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+  have hR_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
     rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; norm_num
-  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 := by linarith
-  have hR2nn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133730 179516 ^ 2 := sq_nonneg _
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by linarith
+  have hR2nn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := sq_nonneg _
   rcases degenerate_tight_of_jacDet_eq_zero_gen ha2 hs1 hs_bound hprime hslope (le_of_eq hjet) hseed hjac with
     ⟨h0, h1⟩ | ⟨j, h0, h1⟩ | ⟨Q₀, hQ_ne, hQ_tot, hQ_d2_pos, hQ_d2_le, hQ_eval, hS_ne⟩ |
     ⟨c, m, n, U₀, hm1, hms, hn1, hns, hgC_deg, hgC'_deg, hRc_tot, hRc_d2, hRc_eval,
@@ -2079,14 +2079,16 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
     have hbad : bad.card ≤ a - 1 :=
       (ZeroSeeds.roots F ((Finset.filter_subset _ T).trans sub) (G.coeff 1) hG1_ne h1
         (fun γ hγ => (Finset.mem_filter.mp hγ).2)).trans hG1_deg
-    have hgood : (good.card : ℚ) ≤ ((a - 1 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133730 179516 := by
+    have hgood : (good.card : ℚ) ≤ ((a - 1 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
       have hneg0 : (-G.coeff 0).natDegree ≤ (a - 1) + 1 := by
         rw [Polynomial.natDegree_neg]; exact hG0_deg.trans (by omega)
       have hneg0_z : ∀ k, ((-G.coeff 0).coeff k).totalDegree = 0 := fun k => by
         rw [Polynomial.coeff_neg, MvPolynomial.totalDegree_neg]; exact h0 k
-      simpa using ZeroSeeds.line F ((Finset.filter_subset _ T).trans sub)
-        (by omega : 0 < a - 1) (by omega : 0 < 133730) (by omega : 133730 < 179516)
-        (by change 133730 < 2130706433; omega) (G.coeff 1) (-G.coeff 0) hG1_deg hneg0 h1 hneg0_z
+      simpa using ZeroSeeds.lineAt F ((Finset.filter_subset _ T).trans sub)
+        (by omega : 0 < a - 1) (by omega : 0 < 133690) (by omega : 133690 < 179526)
+        (by change 133690 < 2130706433; omega)
+        (by rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide)
+        (G.coeff 1) (-G.coeff 0) hG1_deg hneg0 h1 hneg0_z
         (fun γ hγ => hdeg_mark γ (Finset.mem_filter.mp hγ).1)
         (fun γ hγ => ⟨hlaw γ (Finset.mem_filter.mp hγ).1, (Finset.mem_filter.mp hγ).2⟩)
     have hbadQ : (bad.card : ℚ) ≤
@@ -2107,7 +2109,7 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
       (fun γ hγ => hzeros γ (Finset.mem_filter.mp hγ).1)
       (fun γ hγ => Or.inl (Finset.mem_filter.mp hγ).2)
     have hgood : (good.card : ℚ) ≤ ((2 * (a - 1) * s : ℕ) : ℚ) *
-        MarkedAdaptive.price (Fintype.card I) 133730 179516 ^ 2 := by
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := by
       let param (γ : K) (k : Fin 2) : FX :=
         if k = j then NativeSurfaceCount.label (M.label γ) j else 0
       have hfixed (γ : K) (k : Fin 2) : Differential.deriv (param γ k) = 0 := by
@@ -2154,12 +2156,12 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
       have hH_on (γ : K) (_ : γ ∈ good) : evaluate (param γ) (atX (F.scalar γ)) H = 0 := by
         have hne_j : (1 - j : Fin 2) ≠ j := by fin_cases j <;> decide
         simp [H, evaluate, param, hne_j]
-      have hposI : 179516 ≤ Fintype.card I := by
+      have hposI : 179526 ≤ Fintype.card I := by
         rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
       have hseed' := (seedDegree_le G s).mp hseed
       have hbound := OneSeed.native_at F ((Finset.filter_subset _ T).trans sub) param hfixed j
-        (by omega : 0 < a - 1) (by omega : 0 < s) (by omega : 0 < 133730)
-        (by omega : 133730 < 179516) hposI (by change 133730 < 2130706433; omega)
+        (by omega : 0 < a - 1) (by omega : 0 < s) (by omega : 0 < 133690)
+        (by omega : 133690 < 179526) hposI (by change 133690 < 2130706433; omega)
         (G.coeff 1) (-G.coeff 0) H hG1_deg (by rw [Polynomial.natDegree_neg]; omega) hsupp1 hsupp0
         (fun k => (MvPolynomial.degreeOf_le_totalDegree _ _).trans (hseed' 1 k))
         (fun k => by
@@ -2189,7 +2191,7 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
             ((a - 1) * 1 + 1 + 2 * (a - 1)) * s ^ 2 := by ring
         omega)
     have hmid : (0 : ℚ) ≤ (((2 * a * s) ^ 2 + a ^ 2 : ℕ) : ℚ) *
-        MarkedAdaptive.price (Fintype.card I) 133730 179516 := by positivity
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 := by positivity
     nlinarith
   · -- Branch 3: `tinyCurve Q₀` (`deg Q₀ ≤ a`, `deg_{y₂} Q₀ = 1`)
     let S₀ : MvPolynomial (Fin 3) FX := MvPolynomial.pderiv 2 Q₀
@@ -2273,7 +2275,7 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
         have hmul := Nat.mul_le_mul_right (s ^ 2) hlin
         nlinarith)
     have hmid : (0 : ℚ) ≤ (((2 * a * s) ^ 2 + a ^ 2 : ℕ) : ℚ) *
-        MarkedAdaptive.price (Fintype.card I) 133730 179516 := by positivity
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 := by positivity
     nlinarith
   · -- Branch 4: `phantomOneSeed` with zero-seed `Fin 2` ODE bound on `Tdisc` & `Tlc1`!
     let Rc := Polynomial.resultant (gSpec c G) (gSpecDeriv c G) m n
@@ -2559,6 +2561,595 @@ theorem caseB_zero_card_le_gen {u del} {M : P1.ModelAt 34183 u del} {Γ T : Fins
     change (Tlc2.card : ℚ) ≤ _ at hB_lc2
     change (Treg.card : ℚ) ≤ _ at hB_reg
     nlinarith
+
+/- Case B port from private recovery 663bbe6f and the Apache-2.0 gunjoh001
+   proof at d4f404e5, Yukon submission 8991a39f-a753-47cb-aeb3-6ecbe7f1583e.
+   The smaller escape set and residual estimate follow the earlier
+   campaign's math_7_unified. -/
+/-- The part of the Jacobian-zero split paid without the auxiliary equation. -/
+def residual6990 (a s : ℕ) : ℕ :=
+  (2*a-1)*s + (2+390430)*((2*a*s)^2+a^2) + 390430^2*(2*(a-1)*s+a^3)
+
+private theorem residual_bound6990 {a s n x y z : ℕ}
+    (hx : x ≤ (2*a-1)*s + 2*((2*a*s)^2+a^2))
+    (hy : y ≤ (2*a*s)^2+a^2) (hz : z ≤ 2*(a-1)*s+a^3)
+    (count : (n : ℚ) ≤ (x : ℚ) + y * MarkedAdaptive.price (Fintype.card I) 133690 179526 +
+      z * MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2) :
+    n ≤ residual6990 a s := by
+  have cards : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
+  have upper : MarkedAdaptive.price (Fintype.card I) 133690 179526 ≤ (390430 : ℚ) := by
+    rw [cards]
+    decide +kernel
+  have low : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
+    rw [cards]
+    decide +kernel
+  have a1 : (x : ℚ) ≤ (((2*a-1)*s + 2*((2*a*s)^2+a^2) : ℕ) : ℚ) := by exact_mod_cast hx
+  have a2 : (y : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 ≤
+      (((2*a*s)^2+a^2 : ℕ) : ℚ)*390430 :=
+    mul_le_mul (by exact_mod_cast hy) upper low (Nat.cast_nonneg _)
+  have a3 : (z : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 ≤
+      ((2*(a-1)*s+a^3 : ℕ) : ℚ)*390430^2 :=
+    mul_le_mul (by exact_mod_cast hz) (pow_le_pow_left₀ low upper _) (sq_nonneg _) (Nat.cast_nonneg _)
+  have bound : (n : ℚ) ≤ (residual6990 a s : ℚ) := by
+    refine count.trans ((add_le_add (add_le_add a1 a2) a3).trans_eq ?_)
+    unfold residual6990
+    push_cast
+    ring
+  exact_mod_cast bound
+
+open Finset (card_image_of_injOn card_le_card card_union_le empty_subset filter_subset
+  mem_filter mem_image mem_sdiff mem_union sdiff_empty)
+
+private theorem complementary6990 (T : Finset K) (P : K → Prop) [DecidablePred P] :
+    T \ T.filter P = T.filter (fun z => ¬ P z) := by
+  ext z
+  simp only [Finset.mem_sdiff, Finset.mem_filter]
+  tauto
+
+set_option maxHeartbeats 10500000 in
+theorem caseB_equation6990 {u del} {M : P1.ModelAt 34163 u del} {Γ T : Finset K}
+    (F : P1.FamilyAt 179526 M Γ) (sub : T ⊆ Γ) (hhi : M.overhead.toNat ≤ 2619)
+    {G : Jet} {a s : ℕ} (ha2 : 2 ≤ a) (ha7 : a ≤ 7) (hs1 : 1 ≤ s) (hs30 : s ≤ 74)
+    (hprime : Prime G) (hslope : G.natDegree = 1) (hjet : jetDegree G = a)
+    (hseed : seedDegree G ≤ s) (hjac : jacDet G = 0)
+    (hzeros : ∀ γ ∈ T, jetAt G (M.label γ) (F.scalar γ) = 0) :
+    ∃ T₀ ⊆ T, ∃ H : K1_14.Equation, H ≠ 0 ∧
+      H.natDegree ≤ a + (a-1)*(a+2) ∧ (∀ i, (H.coeff i).totalDegree ≤ (a+2)*s) ∧
+      (∀ γ ∈ T₀, evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) H = 0) ∧
+      (T \ T₀).card ≤ residual6990 a s := by
+  classical
+  have hs_bound : 4 * s ^ 2 + 2 * a * s < p := by
+    change 4 * s ^ 2 + 2 * a * s < 2130706433; nlinarith
+  have ha1_eq : a = (a - 1) + 1 := (Nat.sub_add_cancel (by omega)).symm
+  have hG1_ne : G.coeff 1 ≠ 0 := by
+    rw [← hslope]; exact Polynomial.leadingCoeff_ne_zero.mpr hprime.ne_zero
+  have hG1_deg : (G.coeff 1).natDegree ≤ a - 1 := by
+    apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr; intro k hk
+    by_contra hne; have := (jetDegree_le G a).mp (le_of_eq hjet) 1 k hne; omega
+  have hG0_deg : (G.coeff 0).natDegree ≤ a := by
+    apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr; intro k hk
+    by_contra hne; have := (jetDegree_le G a).mp (le_of_eq hjet) 0 k hne; omega
+  have hdeg_mark (γ : K) (hγ : γ ∈ T) : (F.scalar γ).natDegree ≤ 133690 := by
+    rcases (F.mark γ (sub hγ)).scalar_degree with h0 | hle
+    · simp [h0]
+    · change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead at hle
+      cases hm : M.overhead with
+      | ofNat n =>
+        rw [hm] at hhi hle; simp at hhi
+        change ((F.scalar γ).natDegree : ℤ) ≤ (131072 : ℤ) - 1 + (n : ℤ) at hle; omega
+      | negSucc n => rw [hm] at hle; omega
+  have hlaw (γ : K) (hγ : γ ∈ T) :
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) *
+        atX (F.scalar γ).derivative =
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (-G.coeff 0) := by
+    simpa only [Lower6960.Prefix6969Rescue.denominator, Lower6960.Prefix6969Rescue.numerator,
+      NativeLostCurve.seed, NativeSurfaceCount.label] using
+      Lower6960.Prefix6969Rescue.graph_law hslope (hzeros γ hγ)
+  have hR_ge1 : (1 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
+    rw [MarkedAdaptive.price, show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; norm_num
+  have hRnn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 := by linarith
+  have hR2nn : (0 : ℚ) ≤ MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := sq_nonneg _
+  rcases degenerate_tight_of_jacDet_eq_zero_gen ha2 hs1 hs_bound hprime hslope (le_of_eq hjet) hseed hjac with
+    ⟨h0, h1⟩ | ⟨j, h0, h1⟩ | ⟨Q₀, hQ_ne, hQ_tot, hQ_d2_pos, hQ_d2_le, hQ_eval, hS_ne⟩ |
+    ⟨c, m, n, U₀, hm1, hms, hn1, hns, hgC_deg, hgC'_deg, hRc_tot, hRc_d2, hRc_eval,
+      hlc1_tot, hlc1_d2, hlc1_ev, hlc2_tot, hlc2_d2, hlc2_ev, hdisc_tot, hdisc_d2, hdisc_ev,
+      hU0_ne, hU0_deg, hU0_comb⟩
+  · -- Branch 1: `zeroSeeds`
+    let bad := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0
+    let good := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) ≠ 0
+    have hsplit : T.card = bad.card + good.card := (T.card_filter_add_card_filter_not _).symm
+    have hbad : bad.card ≤ a - 1 :=
+      (ZeroSeeds.roots F ((Finset.filter_subset _ T).trans sub) (G.coeff 1) hG1_ne h1
+        (fun γ hγ => (Finset.mem_filter.mp hγ).2)).trans hG1_deg
+    have hgood : (good.card : ℚ) ≤ ((a - 1 : ℕ) : ℚ) * MarkedAdaptive.price (Fintype.card I) 133690 179526 := by
+      have hneg0 : (-G.coeff 0).natDegree ≤ (a - 1) + 1 := by
+        rw [Polynomial.natDegree_neg]; exact hG0_deg.trans (by omega)
+      have hneg0_z : ∀ k, ((-G.coeff 0).coeff k).totalDegree = 0 := fun k => by
+        rw [Polynomial.coeff_neg, MvPolynomial.totalDegree_neg]; exact h0 k
+      simpa using ZeroSeeds.lineAt F ((Finset.filter_subset _ T).trans sub)
+        (by omega : 0 < a - 1) (by omega : 0 < 133690) (by omega : 133690 < 179526)
+        (by change 133690 < 2130706433; omega)
+        (by rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide)
+        (G.coeff 1) (-G.coeff 0) hG1_deg hneg0 h1 hneg0_z
+        (fun γ hγ => hdeg_mark γ (Finset.mem_filter.mp hγ).1)
+        (fun γ hγ => ⟨hlaw γ (Finset.mem_filter.mp hγ).1, (Finset.mem_filter.mp hγ).2⟩)
+
+    refine ⟨∅,empty_subset _,1,one_ne_zero,by simp,?_,by simp,?_⟩
+    · intro i
+      rw [Polynomial.coeff_one]
+      split <;> simp only [MvPolynomial.totalDegree_one, MvPolynomial.totalDegree_zero, Nat.zero_le]
+    simp only [sdiff_empty]
+    apply residual_bound6990 (a := a) (s := s) (x := a-1) (y := a-1) (z := 0)
+    · have base : a-1 ≤ 2*a-1 := by omega
+      exact (base.trans (Nat.le_mul_of_pos_right _ hs1)).trans (Nat.le_add_right _ _)
+    · have square : a ≤ a^2 := by
+        simpa [pow_two] using Nat.le_mul_of_pos_right a (show 0 < a by omega)
+      omega
+    · positivity
+    have q : (bad.card : ℚ) ≤ ((a-1 : ℕ) : ℚ) := by exact_mod_cast hbad
+    rw [hsplit,Nat.cast_add]
+    simpa only [Nat.cast_zero,zero_mul,add_zero] using add_le_add q hgood
+  · -- Branch 2: `oneSeed j`
+    let bad := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0
+    let good := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) ≠ 0
+    have hsplit : T.card = bad.card + good.card := (T.card_filter_add_card_filter_not _).symm
+    have hgood : (good.card : ℚ) ≤ ((2 * (a - 1) * s : ℕ) : ℚ) *
+        MarkedAdaptive.price (Fintype.card I) 133690 179526 ^ 2 := by
+      let param (γ : K) (k : Fin 2) : FX :=
+        if k = j then NativeSurfaceCount.label (M.label γ) j else 0
+      have hfixed (γ : K) (k : Fin 2) : Differential.deriv (param γ k) = 0 := by
+        dsimp only [param]; split_ifs
+        · exact NativeSurfaceCount.label_fixed (M.label γ) j
+        · exact map_zero _
+      have heval_eq (P : Eqn (Fin 2) FX) (hsupp : ∀ k, ∀ l : Fin 2, l ≠ j → (P.coeff k).degreeOf l = 0)
+          (γ : K) (y : FX) :
+          evaluate (param γ) y P = evaluate (NativeSurfaceCount.label (M.label γ)) y P := by
+        unfold evaluate
+        rw [Polynomial.coe_eval₂RingHom, Polynomial.coe_eval₂RingHom,
+          Polynomial.eval₂_eq_sum_range, Polynomial.eval₂_eq_sum_range]
+        apply Finset.sum_congr rfl; intro k _
+        apply congrArg (· * y ^ k)
+        rw [MvPolynomial.eval_eq', MvPolynomial.eval_eq']
+        apply Finset.sum_congr rfl; intro m hm
+        apply congrArg ((P.coeff k).coeff m * ·)
+        apply Finset.prod_congr rfl; intro l _
+        by_cases hlj : l = j
+        · subst hlj; simp [param]
+        · have hml : m l = 0 := by
+            have hle := le_degOf_mem l hm; have := hsupp k l hlj; omega
+          simp [hml]
+      have hsupp1 : Research6969.OneSeed.supportedOn j (G.coeff 1) := by
+        intro k l hlj
+        have hl : l = 1 - j := by fin_cases j <;> fin_cases l <;> first | rfl | exact (hlj rfl).elim
+        subst hl; exact h1 k
+      have hsupp0 : Research6969.OneSeed.supportedOn j (-G.coeff 0) := by
+        intro k l hlj
+        have hl : l = 1 - j := by fin_cases j <;> fin_cases l <;> first | rfl | exact (hlj rfl).elim
+        subst hl; rw [Polynomial.coeff_neg, MvPolynomial.degreeOf_neg]; exact h0 k
+      let H : Eqn (Fin 2) FX := Polynomial.C (MvPolynomial.X (1 - j))
+      have hnot_supp : ¬ Research6969.OneSeed.supportedOn j H := by
+        intro hs; have hne_j : (1 - j : Fin 2) ≠ j := by fin_cases j <;> decide
+        have hdeg := hs 0 (1 - j) hne_j; simp [H] at hdeg
+      have hH_ne : H ≠ 0 := by simp [H]
+      have hH_deg : H.natDegree ≤ 0 := by simp [H]
+      have hH_z (k : ℕ) : (H.coeff k).degreeOf j ≤ 0 := by
+        cases k with
+        | zero =>
+          have hne_j : (1 - j : Fin 2) ≠ j := by fin_cases j <;> decide
+          simp [H, MvPolynomial.degreeOf_X, hne_j.symm]
+        | succ k => simp [H]
+      have hH_on (γ : K) (_ : γ ∈ good) : evaluate (param γ) (atX (F.scalar γ)) H = 0 := by
+        have hne_j : (1 - j : Fin 2) ≠ j := by fin_cases j <;> decide
+        simp [H, evaluate, param, hne_j]
+      have hposI : 179526 ≤ Fintype.card I := by
+        rw [show Fintype.card I = 262144 from Fintype.card_fin (2 ^ 18)]; decide
+      have hseed' := (seedDegree_le G s).mp hseed
+      have hbound := OneSeed.native_at F ((Finset.filter_subset _ T).trans sub) param hfixed j
+        (by omega : 0 < a - 1) (by omega : 0 < s) (by omega : 0 < 133690)
+        (by omega : 133690 < 179526) hposI (by change 133690 < 2130706433; omega)
+        (G.coeff 1) (-G.coeff 0) H hG1_deg (by rw [Polynomial.natDegree_neg]; omega) hsupp1 hsupp0
+        (fun k => (MvPolynomial.degreeOf_le_totalDegree _ _).trans (hseed' 1 k))
+        (fun k => by
+          rw [Polynomial.coeff_neg, MvPolynomial.degreeOf_neg]
+          exact (MvPolynomial.degreeOf_le_totalDegree _ _).trans (hseed' 0 k))
+        hH_ne hH_deg hH_z
+        (fun γ hγ => hdeg_mark γ (Finset.mem_filter.mp hγ).1)
+        (fun γ hγ => by
+          rw [heval_eq (G.coeff 1) hsupp1, heval_eq (-G.coeff 0) hsupp0]
+          exact hlaw γ (Finset.mem_filter.mp hγ).1)
+        (fun γ hγ => by
+          rw [heval_eq (G.coeff 1) hsupp1]; exact (Finset.mem_filter.mp hγ).2)
+        hH_on
+      simpa [hnot_supp] using hbound
+
+    obtain ⟨H,hn,hd,hw,hon⟩ := separant_equation6990
+      (T := bad) (D := 1) (d2 := 0) F ha2 (by decide) hprime hslope hjet.le hseed
+      (1 : MvPolynomial (Fin 3) FX) (by simp) (by simp) (by simp [evalQ0])
+      (fun γ hγ => hzeros γ (mem_filter.mp hγ).1) (fun γ hγ => Or.inl (mem_filter.mp hγ).2)
+    refine ⟨bad,filter_subset _ _,H,hn,hd.trans (by
+      have d := Nat.mul_le_mul_left (a-1) (show 1 ≤ a+2 by omega)
+      simp at d ⊢; omega),fun i => (hw i).trans (Nat.mul_le_mul_right s (by omega)),hon,?_⟩
+    have eq : T \ bad = good := complementary6990 T _
+    rw [eq]
+    apply residual_bound6990 (a := a) (s := s) (x := 0) (y := 0) (z := 2*(a-1)*s)
+    · positivity
+    · positivity
+    · omega
+    simpa using hgood
+  · -- Branch 3: `tinyCurve Q₀` (`deg Q₀ ≤ a`, `deg_{y₂} Q₀ = 1`)
+    let S₀ : MvPolynomial (Fin 3) FX := MvPolynomial.pderiv 2 Q₀
+    let Tsep := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0 ∨
+      MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
+        atX (hasse2 (F.scalar γ))] S₀ = 0
+    let Treg := T.filter fun γ =>
+      ¬ (evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0 ∨
+         MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
+           atX (hasse2 (F.scalar γ))] S₀ = 0)
+    have hsplit : T.card = Tsep.card + Treg.card := (T.card_filter_add_card_filter_not _).symm
+    have hS_tot : S₀.totalDegree ≤ a - 1 := (totalDegree_pderiv_le 2 Q₀).trans (by omega)
+    have hS_d2 : S₀.degreeOf 2 ≤ 0 := by
+      have hlt : S₀.degreeOf 2 < Q₀.degreeOf 2 := by
+        rw [MvPolynomial.degreeOf_eq_sup, Finset.sup_lt_iff hQ_d2_pos]
+        intro e he
+        have hne : Q₀.coeff (e + Finsupp.single 2 1) ≠ 0 := by
+          intro h0
+          exact MvPolynomial.mem_support_iff.mp he (by rw [MvPolynomial.coeff_pderiv, h0, zero_mul])
+        have hle := le_degOf_mem 2 (MvPolynomial.mem_support_iff.mpr hne)
+        simp only [Finsupp.add_apply, Finsupp.single_eq_same] at hle; omega
+      omega
+    have hQ_K : ∀ e ∈ (liftFX3 Q₀).support, e 1 + 3 * e 2 ≤ a + 2 := by
+      intro e he
+      have heQ : e ∈ Q₀.support := by
+        by_contra hnot
+        exact MvPolynomial.mem_support_iff.mp he (by
+          dsimp only [liftFX3]
+          rw [MvPolynomial.coeff_map, MvPolynomial.notMem_support_iff.mp hnot, map_zero])
+      have htot : e 0 + e 1 + e 2 ≤ a := by
+        have := (MvPolynomial.le_totalDegree heQ).trans hQ_tot
+        rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_three] at this; exact this
+      have hd2 : e 2 ≤ 1 := (le_degOf_mem 2 heQ).trans hQ_d2_le
+      omega
+    have hcleared_zero : clearedSubstGen G (a + 2) (liftFX3 Q₀) = 0 := by
+      apply IsFractionRing.injective (Eqn (Fin 2) FX) K0
+      rw [algebraMap_clearedSubstGen G (a + 2) (liftFX3 Q₀) hG1_ne hQ_K,
+        substEval2_liftFX3, hQ_eval, mul_zero, map_zero]
+    have hQ_on_reg : ∀ γ ∈ Treg,
+        MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
+          atX (hasse2 (F.scalar γ))] Q₀ = 0 := by
+      intro γ hγ
+      have hmem := (Finset.mem_filter.mp hγ).1
+      have hnot := (Finset.mem_filter.mp hγ).2
+      push Not at hnot
+      have hev := evaluate_clearedSubstGen hslope (M.label γ) (F.scalar γ) (hzeros γ hmem)
+        (a + 2) (liftFX3 Q₀) hQ_K
+      rw [hcleared_zero, map_zero, evalJet2_liftFX3] at hev
+      have h2ne : (2 : FX) ≠ 0 := by
+        have : CharP FX p := charP_FX
+        intro h; have hd := (CharP.cast_eq_zero_iff FX p 2).mp (by simpa using h)
+        exact absurd (Nat.le_of_dvd (by decide) hd) (by decide)
+      have hfac_ne : (2 * evaluate (NativeSurfaceCount.label (M.label γ))
+          (atX (F.scalar γ)) (G.coeff 1)) ^ (a + 2) ≠ 0 :=
+        pow_ne_zero _ (mul_ne_zero h2ne hnot.1)
+      exact (mul_eq_zero.mp hev.symm).resolve_left hfac_ne
+    have hS_on_reg : ∀ γ ∈ Treg,
+        MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
+          atX (hasse2 (F.scalar γ))] S₀ ≠ 0 := by
+      intro γ hγ
+      have hnot := (Finset.mem_filter.mp hγ).2; push Not at hnot; exact hnot.2
+    have hreg_bound := regular_curve_card_le (T := Treg) (D₀ := a) F ((Finset.filter_subset _ T).trans sub) hhi
+      (by omega : 1 ≤ a) Q₀ hQ_ne hQ_tot hQ_on_reg hS_on_reg
+
+    obtain ⟨H,hn,hd,hw,hon⟩ := separant_equation6990
+      (T := Tsep) (D := a-1) (d2 := 0) F ha2 (by omega) hprime hslope hjet.le hseed S₀ hS_tot hS_d2 hS_ne
+      (fun γ hγ => hzeros γ (mem_filter.mp hγ).1) (fun γ hγ => (mem_filter.mp hγ).2)
+    refine ⟨Tsep,filter_subset _ _,H,hn,hd.trans (by
+      have d := Nat.mul_le_mul_left (a-1) (show a-1 ≤ a+2 by omega)
+      simp at d ⊢; omega),fun i => (hw i).trans (Nat.mul_le_mul_right s (by omega)),hon,?_⟩
+    have eq : T \ Tsep = Treg := complementary6990 T _
+    rw [eq]
+    apply residual_bound6990 (a := a) (s := s) (x := 0) (y := 0) (z := a^3)
+    · positivity
+    · positivity
+    · omega
+    simp only [Nat.cast_zero, zero_mul, add_zero, zero_add]
+    exact hreg_bound
+  · -- Branch 4: `phantomOneSeed` with zero-seed `Fin 2` ODE bound on `Tdisc` & `Tlc1`!
+    let Rc := Polynomial.resultant (gSpec c G) (gSpecDeriv c G) m n
+    let lc1 := (gSpec c G).leadingCoeff
+    let lc2 := (gSpecDeriv c G).leadingCoeff
+    let disc := Polynomial.resultant (gSpec c G) (gSpec c G).derivative m (m - 1)
+    let ev3 (γ : K) : MvPolynomial (Fin 3) FX →+* FX :=
+      (MvPolynomial.aeval ![atX (F.scalar γ), atX (F.scalar γ).derivative,
+        atX (hasse2 (F.scalar γ))]).toRingHom
+    let Tdisc := T.filter fun γ => ev3 γ disc = 0
+    let Tlc1 := T.filter fun γ => ev3 γ lc1 = 0
+    let Tlc2 := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0 ∨
+      ev3 γ lc2 = 0
+    let TU0 := T.filter fun γ => U₀.eval (atX (F.scalar γ)) = 0
+    let Treg := T.filter fun γ =>
+      evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) ≠ 0 ∧
+      ev3 γ disc ≠ 0 ∧ ev3 γ lc1 ≠ 0 ∧ ev3 γ lc2 ≠ 0 ∧ U₀.eval (atX (F.scalar γ)) ≠ 0
+    have hcover : T ⊆ Tdisc ∪ Tlc1 ∪ Tlc2 ∪ TU0 ∪ Treg := by
+      intro γ hγ
+      by_cases h1 : evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) (G.coeff 1) = 0
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _
+          (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, Or.inl h1⟩)))
+      by_cases h2 : ev3 γ disc = 0
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+          (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ, h2⟩))))
+      by_cases h3 : ev3 γ lc1 = 0
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_union_left _
+          (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, h3⟩))))
+      by_cases h4 : ev3 γ lc2 = 0
+      · exact Finset.mem_union_left _ (Finset.mem_union_left _
+          (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, Or.inr h4⟩)))
+      by_cases h5 : U₀.eval (atX (F.scalar γ)) = 0
+      · exact Finset.mem_union_left _
+          (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, h5⟩))
+      exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ, h1, h2, h3, h4, h5⟩)
+    have hcard_le : T.card ≤ Tdisc.card + Tlc1.card + Tlc2.card + TU0.card + Treg.card := by
+      have := Finset.card_le_card hcover
+      have u1 := Finset.card_union_le (Tdisc ∪ Tlc1 ∪ Tlc2 ∪ TU0) Treg
+      have u2 := Finset.card_union_le (Tdisc ∪ Tlc1 ∪ Tlc2) TU0
+      have u3 := Finset.card_union_le (Tdisc ∪ Tlc1) Tlc2
+      have u4 := Finset.card_union_le Tdisc Tlc1
+      omega
+    have hdisc_ne : disc ≠ 0 := fun h0 => hdisc_ev (by rw [show Polynomial.resultant (gSpec c G) (gSpec c G).derivative m (m - 1) = disc from rfl, h0, map_zero])
+    have hlc1_ne : lc1 ≠ 0 := fun h0 => hlc1_ev (by rw [show (gSpec c G).leadingCoeff = lc1 from rfl, h0, map_zero])
+    have hB_disc := zeroSeed_ode2_card_le F ((Finset.filter_subset _ T).trans sub) hhi
+      (D := 2 * a * s) (by nlinarith) (dropY2 disc)
+      (dropY2_ne_zero disc hdisc_ne hdisc_d2)
+      ((dropY2_totalDegree_le disc).trans (hdisc_tot.trans (Nat.sub_le _ _)))
+      (fun γ hγ => by
+        rw [dropY2_aeval disc hdisc_d2 (atX (F.scalar γ)) (atX (F.scalar γ).derivative) (atX (hasse2 (F.scalar γ)))]
+        exact (Finset.mem_filter.mp hγ).2)
+    have hB_lc1 := zeroSeed_ode2_card_le F ((Finset.filter_subset _ T).trans sub) hhi
+      (D := a) (by change a < 2130706433; omega) (dropY2 lc1)
+      (dropY2_ne_zero lc1 hlc1_ne hlc1_d2)
+      ((dropY2_totalDegree_le lc1).trans hlc1_tot)
+      (fun γ hγ => by
+        rw [dropY2_aeval lc1 hlc1_d2 (atX (F.scalar γ)) (atX (F.scalar γ).derivative) (atX (hasse2 (F.scalar γ)))]
+        exact (Finset.mem_filter.mp hγ).2)
+    have hB_U0 : TU0.card ≤ (2 * a - 1) * s := by
+      have hinj : Set.InjOn (fun γ => atX (F.scalar γ)) (TU0 : Set K) := fun γ₁ h₁ γ₂ h₂ h =>
+        F.distinct (sub (Finset.mem_filter.mp h₁).1) (sub (Finset.mem_filter.mp h₂).1)
+          (K1_14_3.scalar_atX_injective h)
+      have hsub_r : TU0.image (fun γ => atX (F.scalar γ)) ⊆ U₀.roots.toFinset := by
+        intro x hx
+        obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hx
+        rw [Multiset.mem_toFinset, Polynomial.mem_roots hU0_ne]
+        exact (Finset.mem_filter.mp hγ).2
+      calc TU0.card = (TU0.image (fun γ => atX (F.scalar γ))).card := (Finset.card_image_of_injOn hinj).symm
+        _ ≤ U₀.roots.toFinset.card := Finset.card_le_card hsub_r
+        _ ≤ U₀.roots.card := Multiset.toFinset_card_le _
+        _ ≤ U₀.natDegree := Polynomial.card_roots' U₀
+        _ ≤ (2 * a - 1) * s := hU0_deg
+    have hRc_K : ∀ e ∈ (liftFX3 Rc).support, e 1 + 3 * e 2 ≤ (2 * a + 2) * s := by
+      intro e he
+      have heR : e ∈ Rc.support := by
+        by_contra hnot
+        exact MvPolynomial.mem_support_iff.mp he (by
+          dsimp only [liftFX3]
+          rw [MvPolynomial.coeff_map, MvPolynomial.notMem_support_iff.mp hnot, map_zero])
+      have htot : e 0 + e 1 + e 2 ≤ 2 * a * s := by
+        have := (MvPolynomial.le_totalDegree heR).trans hRc_tot
+        rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_three] at this; exact this
+      have hd2 : e 2 ≤ s := (le_degOf_mem 2 heR).trans hRc_d2
+      nlinarith
+    have hcleared_Rc : clearedSubstGen G ((2 * a + 2) * s) (liftFX3 Rc) = 0 := by
+      apply IsFractionRing.injective (Eqn (Fin 2) FX) K0
+      rw [algebraMap_clearedSubstGen G ((2 * a + 2) * s) (liftFX3 Rc) hG1_ne hRc_K,
+        substEval2_liftFX3, hRc_eval, mul_zero, map_zero]
+    have hA_deg : (specEqn c (G.coeff 1)).natDegree ≤ a - 1 :=
+      Polynomial.natDegree_map_le.trans hG1_deg
+    have hB_deg : (specEqn c (-G.coeff 0)).natDegree ≤ (a - 1) + 1 :=
+      Polynomial.natDegree_map_le.trans (by rw [Polynomial.natDegree_neg]; omega)
+    have hcap_spec (P : K1_14.Equation) (hP : ∀ k, (P.coeff k).totalDegree ≤ s) :
+        Research6966.NonlinearMarkDegrees.cap (fun _ => 1) s (specEqn c P) := by
+      intro i
+      rw [MvPolynomial.mem_restrictWeightAtMost]
+      intro d hd
+      change d.sum (fun _ k => k * 1) ≤ s
+      rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_one, mul_one]
+      have hcoeff : (specEqn c P).coeff i = specSeed c (P.coeff i) := Polynomial.coeff_map _ _
+      rw [hcoeff] at hd
+      by_contra hgt
+      apply MvPolynomial.mem_support_iff.mp hd
+      conv_lhs => rw [(P.coeff i).as_sum, map_sum, MvPolynomial.coeff_sum]
+      apply Finset.sum_eq_zero; intro e he
+      have he_le : e 0 ≤ s := by
+        have := (MvPolynomial.le_totalDegree he).trans (hP i)
+        rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two] at this; omega
+      rw [MvPolynomial.monomial_eq, Finsupp.prod_fintype _ _ (by intro j; simp), Fin.prod_univ_two]
+      have h0s : specSeed c (MvPolynomial.X 0) = MvPolynomial.X 0 := by simp [specSeed]
+      have h1s : specSeed c (MvPolynomial.X 1) = MvPolynomial.C (c : FX) := by simp [specSeed]
+      have hCs : specSeed c (MvPolynomial.C ((P.coeff i).coeff e)) =
+          MvPolynomial.C ((P.coeff i).coeff e) := by simp [specSeed]
+      rw [map_mul, map_mul, map_pow, map_pow, hCs, h0s, h1s]
+      have hmon : MvPolynomial.C ((P.coeff i).coeff e) * (MvPolynomial.X (0 : Fin 1) ^ e 0 *
+            MvPolynomial.C (c : FX) ^ e 1) =
+          MvPolynomial.monomial (Finsupp.single 0 (e 0)) (((P.coeff i).coeff e) * (c : FX) ^ e 1) := by
+        rw [MvPolynomial.monomial_eq, Finsupp.prod_fintype _ _ (by intro j; simp), Fin.prod_univ_one]
+        simp only [Finsupp.single_eq_same, map_mul, map_pow]; ring
+      rw [hmon, MvPolynomial.coeff_monomial, if_neg]
+      intro heq
+      have h0 : e 0 = d 0 := by simpa using congrArg (fun f : Fin 1 →₀ ℕ => f 0) heq
+      omega
+    have hseed' := (seedDegree_le G s).mp hseed
+    have hA_z := hcap_spec (G.coeff 1) (hseed' 1)
+    have hB_z := hcap_spec (-G.coeff 0) (fun k => by
+      rw [Polynomial.coeff_neg, MvPolynomial.totalDegree_neg]; exact hseed' 0 k)
+    have hphantom : ∀ γ ∈ Treg, ∃ u : Kbar,
+        polyCoeffDeriv fxRingDeriv (minpoly FX u) = 0 ∧
+        evalKbar u (F.scalar γ) (specEqn c (G.coeff 1)) *
+            algebraMap FX Kbar (atX (F.scalar γ).derivative) =
+          evalKbar u (F.scalar γ) (specEqn c (-G.coeff 0)) ∧
+        evalKbar u (F.scalar γ) (specEqn c (G.coeff 1)) ≠ 0 := by
+      intro γ hγ
+      obtain ⟨hmem, hG1_nz, hdisc_nz, hlc1_nz, hlc2_nz, hU0_nz⟩ := Finset.mem_filter.mp hγ
+      have hRc_zero : ev3 γ Rc = 0 := by
+        have hev := evaluate_clearedSubstGen hslope (M.label γ) (F.scalar γ) (hzeros γ hmem)
+          ((2 * a + 2) * s) (liftFX3 Rc) hRc_K
+        rw [hcleared_Rc, map_zero, evalJet2_liftFX3] at hev
+        have h2ne : (2 : FX) ≠ 0 := by
+          have : CharP FX p := charP_FX
+          intro h; have hd := (CharP.cast_eq_zero_iff FX p 2).mp (by simpa using h)
+          exact absurd (Nat.le_of_dvd (by decide) hd) (by decide)
+        have hfac_ne : (2 * evaluate (NativeSurfaceCount.label (M.label γ))
+            (atX (F.scalar γ)) (G.coeff 1)) ^ ((2 * a + 2) * s) ≠ 0 :=
+          pow_ne_zero _ (mul_ne_zero h2ne hG1_nz)
+        exact (mul_eq_zero.mp hev.symm).resolve_left hfac_ne
+      let fS : Polynomial FX := (gSpec c G).map (ev3 γ)
+      let hS : Polynomial FX := (gSpecDeriv c G).map (ev3 γ)
+      have hfS_deg : fS.natDegree = m :=
+        le_antisymm (Polynomial.natDegree_map_le.trans (le_of_eq hgC_deg))
+          (Polynomial.le_natDegree_of_ne_zero (by
+            rw [Polynomial.coeff_map, ← hgC_deg]; exact hlc1_nz))
+      have hhS_deg : hS.natDegree = n :=
+        le_antisymm (Polynomial.natDegree_map_le.trans (le_of_eq hgC'_deg))
+          (Polynomial.le_natDegree_of_ne_zero (by
+            rw [Polynomial.coeff_map, ← hgC'_deg]; exact hlc2_nz))
+      have hres_zero : Polynomial.resultant fS hS = 0 := by
+        rw [hfS_deg, hhS_deg]
+        dsimp only [fS, hS]
+        rw [Polynomial.resultant_map_map]
+        exact hRc_zero
+      have hnot_cop : ¬ IsCoprime fS hS := fun hcop =>
+        Polynomial.resultant_ne_zero fS hS hcop hres_zero
+      let q : Polynomial FX := EuclideanDomain.gcd fS hS
+      have hq_nu : ¬ IsUnit q := fun hu => hnot_cop (by
+        let a' := EuclideanDomain.gcdA fS hS
+        let b' := EuclideanDomain.gcdB fS hS
+        have hab : q = fS * a' + hS * b' := EuclideanDomain.gcd_eq_gcd_ab fS hS
+        let hq_inv := hu.unit⁻¹
+        refine ⟨a' * (hq_inv : Polynomial FX), b' * (hq_inv : Polynomial FX), ?_⟩
+        calc a' * (hq_inv : Polynomial FX) * fS + b' * (hq_inv : Polynomial FX) * hS
+            = (fS * a' + hS * b') * (hq_inv : Polynomial FX) := by ring
+          _ = q * (hq_inv : Polynomial FX) := by rw [← hab]
+          _ = 1 := by rw [← hu.unit_spec]; exact_mod_cast hu.unit.mul_inv)
+      have hq_ne : q ≠ 0 := by
+        intro h0
+        have hf0 : fS = 0 := (EuclideanDomain.gcd_eq_zero_iff.mp h0).1
+        have : m = 0 := by rw [← hfS_deg, hf0, Polynomial.natDegree_zero]
+        omega
+      have hq_deg_pos : 0 < q.natDegree := by
+        by_contra h0
+        have hdeg0 : q.natDegree = 0 := by omega
+        apply hq_nu
+        rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg0]
+        exact (IsUnit.mk0 (q.coeff 0) (fun hc => hq_ne (by
+          rw [Polynomial.eq_C_of_natDegree_eq_zero hdeg0, hc, map_zero]))).map Polynomial.C
+      have hq_map_deg : (q.map (algebraMap FX Kbar)).degree ≠ 0 := by
+        rw [Polynomial.degree_map_eq_of_injective (algebraMap FX Kbar).injective,
+          Polynomial.degree_eq_natDegree hq_ne]
+        exact_mod_cast (show q.natDegree ≠ 0 by omega)
+      obtain ⟨u, hu_root⟩ := IsAlgClosed.exists_root (q.map (algebraMap FX Kbar)) hq_map_deg
+      have hu_q : Polynomial.aeval u q = 0 := by
+        rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map]; exact hu_root
+      have hu_f : Polynomial.aeval u fS = 0 := by
+        obtain ⟨r, hr⟩ := EuclideanDomain.gcd_dvd_left fS hS
+        rw [hr, map_mul, hu_q, zero_mul]
+      have hu_h : Polynomial.aeval u hS = 0 := by
+        obtain ⟨r, hr⟩ := EuclideanDomain.gcd_dvd_right fS hS
+        rw [hr, map_mul, hu_q, zero_mul]
+      have hu_sep : Polynomial.aeval u fS.derivative ≠ 0 := by
+        intro hfd0
+        have hres_fd : Polynomial.resultant fS fS.derivative m (m - 1) ≠ 0 := by
+          dsimp only [fS]
+          rw [Polynomial.derivative_map, Polynomial.resultant_map_map]
+          exact hdisc_nz
+        obtain ⟨a', b', _, _, hbez⟩ := Polynomial.exists_mul_add_mul_eq_C_resultant
+          (m := m) (n := m - 1) fS fS.derivative (le_of_eq hfS_deg)
+          ((Polynomial.natDegree_derivative_le fS).trans (by omega)) (Or.inl (by omega))
+        have hev := congrArg (Polynomial.aeval u) hbez
+        rw [map_add, map_mul, map_mul, hu_f, hfd0, zero_mul, zero_mul, add_zero,
+          Polynomial.aeval_C] at hev
+        exact hres_fd ((algebraMap FX Kbar).injective (hev.symm.trans (map_zero _).symm))
+      have hμd : polyCoeffDeriv fxRingDeriv (minpoly FX u) = 0 :=
+        minpoly_deriv_zero_of_dvd_deriv fS u hu_f
+          (by rw [polyCoeffDeriv_gSpec c G (F.scalar γ)]; exact hu_h) hu_sep
+      have hfS_eq : evalKbar u (F.scalar γ) (specEqn c (G.coeff 0)) +
+          evalKbar u (F.scalar γ) (specEqn c (G.coeff 1)) *
+            algebraMap FX Kbar (atX (F.scalar γ).derivative) = 0 := by
+        have h := hu_f
+        dsimp only [fS, gSpec] at h
+        rw [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C,
+          map_add, map_mul, Polynomial.aeval_C, evalKbar_eq1ToR3, evalKbar_eq1ToR3] at h
+        have hX1 : ev3 γ (MvPolynomial.X 1) = atX (F.scalar γ).derivative := by simp [ev3]
+        rw [hX1] at h
+        exact h
+      have hlaw_u : evalKbar u (F.scalar γ) (specEqn c (G.coeff 1)) *
+            algebraMap FX Kbar (atX (F.scalar γ).derivative) =
+          evalKbar u (F.scalar γ) (specEqn c (-G.coeff 0)) := by
+        rw [map_neg, map_neg]
+        linear_combination hfS_eq
+      have hA_nz : evalKbar u (F.scalar γ) (specEqn c (G.coeff 1)) ≠ 0 := by
+        intro hA0
+        have hB0 : evalKbar u (F.scalar γ) (specEqn c (G.coeff 0)) = 0 := by
+          rw [hA0, zero_mul, add_zero] at hfS_eq; exact hfS_eq
+        obtain ⟨pa, pb, hcomb⟩ := hU0_comb
+        have hm := congrArg (Polynomial.aeval u) (congrArg (Polynomial.map (ev3 γ)) hcomb)
+        simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C,
+          map_add, map_mul, Polynomial.aeval_C] at hm
+        rw [evalKbar_eq1ToR3, evalKbar_eq1ToR3, hB0, hA0, mul_zero, mul_zero, add_zero] at hm
+        have hev_U0 : ev3 γ (U₀.eval₂ MvPolynomial.C (MvPolynomial.X 0)) = U₀.eval (atX (F.scalar γ)) := by
+          suffices ∀ Q : Polynomial FX,
+              ev3 γ (Q.eval₂ MvPolynomial.C (MvPolynomial.X 0)) = Q.eval (atX (F.scalar γ)) from this U₀
+          intro Q
+          induction Q using Polynomial.induction_on' with
+          | add p q hp hq => simp only [Polynomial.eval₂_add, map_add, Polynomial.eval_add, hp, hq]
+          | monomial k v =>
+            rw [Polynomial.eval₂_monomial, Polynomial.eval_monomial, map_mul, map_pow]
+            simp [ev3]
+        rw [hev_U0] at hm
+        exact hU0_nz ((algebraMap FX Kbar).injective (hm.symm.trans (map_zero _).symm))
+      exact ⟨u, hμd, hlaw_u, hA_nz⟩
+    have hB_reg := phantom_oneSeed_card_le F ((Finset.filter_subset _ T).trans sub) hhi
+      (by omega : 1 ≤ a - 1) hs1 (specEqn c (G.coeff 1)) (specEqn c (-G.coeff 0))
+      hA_deg hB_deg hA_z hB_z hphantom
+
+    obtain ⟨H,hne,hdegree,hseed',hroot⟩ := separant_equation6990
+      (T := Tlc2) (D := a) (d2 := 1) F ha2 (by omega) hprime hslope hjet.le hseed
+      lc2 hlc2_tot hlc2_d2 hlc2_ev
+      (fun γ hγ => hzeros γ (mem_filter.mp hγ).1) (fun γ hγ => (mem_filter.mp hγ).2)
+    refine ⟨Tlc2,filter_subset _ _,H,hne,?_,?_,hroot,?_⟩
+    · simpa only [mul_one,add_comm a] using hdegree
+    · simpa only [mul_one] using hseed'
+    have outside : T \ Tlc2 ⊆ Tdisc ∪ Tlc1 ∪ TU0 ∪ Treg := by
+      intro γ hγ
+      have h := hcover (mem_sdiff.mp hγ).1
+      have no := (mem_sdiff.mp hγ).2
+      simp only [mem_union] at h ⊢
+      rcases h with (((h|h)|h)|h)|h
+      · exact Or.inl (Or.inl (Or.inl h))
+      · exact Or.inl (Or.inl (Or.inr h))
+      · exact (no h).elim
+      · exact Or.inl (Or.inr h)
+      · exact Or.inr h
+    have card := card_le_card outside
+    have b1 := card_union_le Tdisc Tlc1
+    have b2 := card_union_le (Tdisc ∪ Tlc1) TU0
+    have b3 := card_union_le (Tdisc ∪ Tlc1 ∪ TU0) Treg
+    have total : (T \ Tlc2).card ≤ Tdisc.card + Tlc1.card + TU0.card + Treg.card := by omega
+    have q : ((T \ Tlc2).card : ℚ) ≤ (Tdisc.card : ℚ) + Tlc1.card + TU0.card + Treg.card := by exact_mod_cast total
+    have uq : (TU0.card : ℚ) ≤ (((2*a-1)*s : ℕ) : ℚ) := by exact_mod_cast hB_U0
+    apply residual_bound6990 (a := a) (s := s)
+      (x := (2*a-1)*s+2*((2*a*s)^2+a^2)) (y := (2*a*s)^2+a^2) (z := 2*(a-1)*s)
+      le_rfl le_rfl (Nat.le_add_right _ _)
+    change (Tdisc.card : ℚ) ≤ _ at hB_disc
+    change (Tlc1.card : ℚ) ≤ _ at hB_lc1
+    change (Treg.card : ℚ) ≤ _ at hB_reg
+    refine q.trans ((add_le_add (add_le_add (add_le_add hB_disc hB_lc1) uq) hB_reg).trans ?_)
+    push_cast
+    ring_nf <;> exact le_rfl
+
+#print axioms caseB_equation6990
 
 end
 

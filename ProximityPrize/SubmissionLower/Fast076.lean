@@ -2174,7 +2174,7 @@ private theorem source_count (q : ℕ) (g : ℤ) :
   rw [← columns_eq q g, finrank_restrictSupport_finset,
     card_image_of_injective _ (exponent_injective _), card_window]
 theorem proof : K1_13_4_2_2.c1 := by
-  intro q _ k _
+  intro q k
   exact (source_count q (offset k)).le
 end
 end K1_13_4_2_2_1

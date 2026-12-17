@@ -248,8 +248,8 @@ theorem linear_price {w:P1.I → K1.K} {Γ:Labels} {s:Scalar}
   obtain ⟨hf,hd⟩:=solution_rank (linearCoefficients g) (leading_nonzero hb ht)
   refine affine_capacity 3 (solutions (linearCoefficients g)) hf hd hm ?_
   intro a ha b hb'
-  refine ⟨(natDegree_sub_le _ _).trans (max_le (natDegree_map_le.trans (hm.degree a ha))
-    (natDegree_map_le.trans (hm.degree b hb'))),?_⟩
+  refine ⟨(natDegree_sub_le _ _).trans (max_le (natDegree_map_le.trans ((hm.degree a ha).trans (by decide : 133482 ≤ 133498)))
+    (natDegree_map_le.trans ((hm.degree b hb').trans (by decide : 133482 ≤ 133498)))),?_⟩
   have he:= (hv a ha).trans (hv b hb').symm
   rw [linear_eval hb,linear_eval hb] at he
   have hdiff:=add_left_cancel he

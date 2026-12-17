@@ -290,7 +290,7 @@ theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=14) hf ht he
   refine Or.inr (Part28.early_test _ _ 93604 V ?_ ?_ ?_)
   · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 93604,dim w (14+i+1):=
-      shifted_mass_fixed w
+      (shifted_mass_fixed w).trans (Nat.add_le_add_left (Finset.sum_le_sum_of_subset (Finset.range_mono (by decide : 93587 ≤ 93604))) _)
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
     · intro i hi
@@ -360,7 +360,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4313947679 ∧ a+e ≤ r ∧
+      K1_13.TrueWeightLE W 4314222239 ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h

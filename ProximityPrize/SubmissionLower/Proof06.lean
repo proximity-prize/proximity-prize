@@ -1216,7 +1216,7 @@ structure RegularPair (g q : NativeJets) (Γ : Labels) (s : Messages) (e : ℕ) 
     extends Pair g q where
   box : InBox (shape4 q) Part41.bank
   contact : ∀ γ ∈ Γ, q ∈ point s γ ^ e
-  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4314125759
+  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4314222239
 
 theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
     (h : RegularPair g q Γ s e) :
@@ -1228,7 +1228,7 @@ theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
 witness occurs at an index above the characteristic. -/
 theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
     (hb : g.totalDegree ≤ 386) (ht : 0 < g.degreeOf 3)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314125759)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314222239)
     (he : 1 ≤ e) (hd : ¬ g^(i-(e-1)) ∣ toGen W) :
     ∃ a, a + e ≤ i ∧ a < K1.p ∧
       RegularPair g (toGen ((pderiv 3)^[a] W)) Γ s e := by
@@ -1875,7 +1875,7 @@ the actual remaining primes of this factor. Stable integration can
 discard further labels by taking a subset L before assignment. -/
 theorem Source.regular_factor (H : Source J U Γ s) (w : Slope g b j) (hg : Irreducible g)
     (hb : InBox (shape4 g) chartBox) (ht : 0 < g.degreeOf 3) (he : 5 ≤ e)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314125759)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314222239)
     (hd : ¬ g^(i-(e-1)) ∣ toGen W) (sub : Δ ⊆ Γ)
     (reg : ∀ γ ∈ Δ, g ∈ point s γ ∧ pderiv 3 g ∉ point s γ) :
     ∃ q : NativeJets, RegularPair g q Γ s e ∧ (components g q).card ≤ b*32160 ∧

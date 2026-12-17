@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.NormalizeThin6978
-import ProximityPrize.SubmissionLower.Anchor6978
 set_option Elab.async false
 set_option autoImplicit true
 section
@@ -42,24 +41,24 @@ private theorem same_scalar_label_reserve {u deleted} {M : AnchorModel u deleted
 
 theorem from_direction {u : Words} {D : Finset I} (F : Koala6978Direction.Direction u D)
     (Γ : Finset K) (bad : ∀ γ ∈ Γ, ∃ m : BadMark u γ, Disjoint m.support D) :
-    Γ.card ≤ 72833938329751 ∨
-      ∃ book : Finset K, book ⊆ Γ ∧ book.card ≤ 72833938329751 ∧
+    Γ.card ≤ 72876552458451 ∨
+      ∃ book : Finset K, book ⊆ Γ ∧ book.card ≤ 72876552458451 ∧
       ∃ M : AnchorModel u D, Nonempty (AnchoredFamily M (Γ \ book)) ∧
         ∀ w : ℕ, (w : ℤ) ≤ M.overhead →
-          book.card ≤ 2130706433 * ((34183 - w) / 2) + 34183 + 262144 + 1 := by
+          book.card ≤ 2130706433 * ((34203 - w) / 2) + 34203 + 262144 + 1 := by
   classical
-  by_cases hsmall : Γ.card ≤ 72833938329751
+  by_cases hsmall : Γ.card ≤ 72876552458451
   · exact Or.inl hsmall
   right
   have height := F.height
-  change F.U.natDegree + F.s + D.card ≤ 34183 at height
+  change F.U.natDegree + F.s + D.card ≤ 34203 at height
   let book := excluded F Γ
   have hbook : book ⊆ Γ := Finset.filter_subset _ _
   have hc := excluded_card_le F Γ
   change book.card ≤ (2130706433+1)*F.s+F.U.natDegree+262144+1 at hc
-  have hs0 : F.s ≤ 34183 := by omega
+  have hs0 : F.s ≤ 34203 := by omega
   have hp := Nat.mul_le_mul_left 2130706433 hs0
-  have hbudget : book.card + 1 ≤ 72833938329751 := by omega
+  have hbudget : book.card + 1 ≤ 72876552458451 := by omega
   let Δ := Γ \ book
   have hbig : 1 < Δ.card := by
     have hpart := Finset.card_sdiff_add_card_eq_card hbook
@@ -88,8 +87,8 @@ theorem from_direction {u : Words} {D : Finset I} (F : Koala6978Direction.Direct
     rw [← hs] at hc height
     have hm := M.height_bound
     change (w : ℤ) ≤ (M.E.natDegree : ℤ) - M.factor.natDegree - amplitudeDegree M.A₀ M.A₁ at hw
-    change M.E.natDegree + amplitudeDegree M.A₀ M.A₁ ≤ 34183 at hm
-    have ha : amplitudeDegree M.A₀ M.A₁ ≤ (34183-w)/2 := by omega
+    change M.E.natDegree + amplitudeDegree M.A₀ M.A₁ ≤ 34203 at hm
+    have ha : amplitudeDegree M.A₀ M.A₁ ≤ (34203-w)/2 := by omega
     have hpw := Nat.mul_le_mul_left 2130706433 ha
     omega
 end

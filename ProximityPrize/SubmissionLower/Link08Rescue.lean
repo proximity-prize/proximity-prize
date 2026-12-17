@@ -29,11 +29,11 @@ open Part29 (Chart word)
 open Part32 (Box Paid middle origins carry extra price)
 open Join04 (Band Context Avoid Book startBook graphShape sum4 CutCheck cut_checked)
 
-abbrev rescueLimit:ℕ:=48600000000000000
+abbrev rescueLimit:ℕ:=45500000000000000
 abbrev rescueWidth:ℕ:=5173
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34183 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179516 M Γ} {c:Chart F}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34203 u del}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179506 M Γ} {c:Chart F}
   {G:Jet} {a x y r:ℕ}
 
 def Closed (c:Chart F) (Δ:Finset K):Prop:=
@@ -74,31 +74,34 @@ theorem two_rows (ctx:Context c Δ G) (g:Band G a x y)
 intersection. This prevents paying the broadest width at the smallest
 forced-power exclusion. -/
 theorem quad_low (ctx:Context c Δ G) (g:Band G 2 38 55):Closed c Δ:=
-  two_rows ctx g q39 t39 181007088 2112710 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q39 t39 87257814 4582539 99051541 4020060 (by decide +kernel)
 
 theorem quad_high (ctx:Context c Δ G) (g:Band G 2 56 78):Closed c Δ:=
-  two_rows ctx g q56 t56 100000000 3979465 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q56 t56 32355696 12703924 100000000 3979775 (by decide +kernel)
 
-theorem cubic_low (ctx:Context c Δ G) (g:Band G 3 28 29):Closed c Δ:=
-  two_rows ctx g q30 t30 169591138 2255212 134260665 2913943 (by decide +kernel)
+theorem cubic_mid1 (ctx:Context c Δ G) (g:Band G 3 29 31):Closed c Δ:=
+  two_rows ctx g q31 t31 152630777 2539167 143961042 2700140 (by decide +kernel)
 
-theorem cubic_mid (ctx:Context c Δ G) (g:Band G 3 30 46):Closed c Δ:=
-  two_rows ctx g q31 t31 174264732 2194523 114675315 3437150 (by decide +kernel)
+theorem cubic_mid2 (ctx:Context c Δ G) (g:Band G 3 32 37):Closed c Δ:=
+  two_rows ctx g q32 t32 102533371 3872175 127736058 3066610 (by decide +kernel)
+
+theorem cubic_mid3 (ctx:Context c Δ G) (g:Band G 3 38 46):Closed c Δ:=
+  two_rows ctx g q38 t38 67624863 5977516 67721972 5968660 (by decide +kernel)
 
 theorem cubic_high (ctx:Context c Δ G) (g:Band G 3 47 70):Closed c Δ:=
-  two_rows ctx g q47 t47 100000000 3979465 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q47 t47 45449636 8986694 100000000 3979775 (by decide +kernel)
 
 theorem quartic (ctx:Context c Δ G) (g:Band G 4 22 60):Closed c Δ:=
-  two_rows ctx g q23 t23 149087345 2598252 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q23 t23 155164500 2496773 100159742 3972991 (by decide +kernel)
 
-theorem quintic (ctx:Context c Δ G) (g:Band G 5 18 56):Closed c Δ:=
-  two_rows ctx g q20 t20 100000000 3979465 100000000 3979465 (by decide +kernel)
+theorem quintic (ctx:Context c Δ G) (g:Band G 5 19 56):Closed c Δ:=
+  two_rows ctx g q20 t20 74224710 5424585 81831299 4904196 (by decide +kernel)
 
 theorem sextic (ctx:Context c Δ G) (g:Band G 6 16 56):Closed c Δ:=
-  two_rows ctx g q17 t17 100000000 3979465 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q17 t17 55675116 7298889 67513253 5987695 (by decide +kernel)
 
 theorem septic (ctx:Context c Δ G) (g:Band G 7 14 56):Closed c Δ:=
-  two_rows ctx g q15 t15 100000000 3979465 100000000 3979465 (by decide +kernel)
+  two_rows ctx g q15 t15 54042612 7528315 56068900 7247989 (by decide +kernel)
 
 def upperWidth:ℕ → ℕ
   | 1 => 109
@@ -112,9 +115,9 @@ def upperWidth:ℕ → ℕ
 
 def singleWidth:ℕ → ℕ
   | 2 => 37
-  | 3 => 27
+  | 3 => 28
   | 4 => 21
-  | 5 => 17
+  | 5 => 18
   | 6 => 15
   | 7 => 13
   | _ => 0
@@ -165,11 +168,13 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
     by_cases half:seedDegree G ≤ 55
     · exact quad_low ctx (row e (by decide) (by omega) half)
     exact quad_high ctx (row e (by decide) (by omega) upper)
-  · change ¬ seedDegree G ≤ 27 at cheap
-    by_cases half:seedDegree G ≤ 29
-    · exact cubic_low ctx (row e (by decide) (by omega) half)
-    by_cases nxt:seedDegree G ≤ 46
-    · exact cubic_mid ctx (row e (by decide) (by omega) nxt)
+  · change ¬ seedDegree G ≤ 28 at cheap
+    by_cases first:seedDegree G ≤ 31
+    · exact cubic_mid1 ctx (row e (by decide) (by omega) first)
+    by_cases second:seedDegree G ≤ 37
+    · exact cubic_mid2 ctx (row e (by decide) (by omega) second)
+    by_cases third:seedDegree G ≤ 46
+    · exact cubic_mid3 ctx (row e (by decide) (by omega) third)
     exact cubic_high ctx (row e (by decide) (by omega) upper)
   · exact quartic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
   · exact quintic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
@@ -177,9 +182,9 @@ theorem resolve (ctx:Context c Δ G) (kind:Eligible G):Light G ∨ Closed c Δ:=
   · exact septic ctx (row e (by decide) (Nat.lt_of_not_ge cheap) upper)
 
 def directLimit (d:ℕ):ℕ:=
-  if d = 133513 then 57700000000000000 else 57700000000000000
+  if d = 133750 then 56340000000000000 else 56340000000000000
 
-def Endpoint (d:ℕ):Prop:=d = 133513 ∨ d = 134130
+def Endpoint (d:ℕ):Prop:=d = 133750 ∨ d = 134133
 
 theorem light_fee {d:ℕ} (e:Endpoint d) (lo:2 ≤ a) (hi:a ≤ 7) :
     fee d a (singleWidth a) ≤ directLimit d:=by
@@ -198,7 +203,7 @@ theorem Light.count {d:ℕ} (h:Light G) (ctx:Context c Δ G)
   · have price:=Join04.affine_graph F ctx.sub ctx.hi (by decide:109 < p)
       pr sl a1 s ctx.zero
     exact price.trans (by rcases e with rfl | rfl <;> decide)
-  exact (direct (F:=F) g deg ctx.lo ctx.hi ctx.sub ctx.zero).trans (light_fee e g.low g.high)
+  exact (direct (F:=F) g deg (le_trans (by decide : 2659 ≤ 2670) ctx.lo) ctx.hi ctx.sub ctx.zero).trans (light_fee e g.low g.high)
 
 end
 end Koala6980.Link08

@@ -1,16 +1,23 @@
 import ProximityPrize.SubmissionLower.Case99
+
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 20000
 noncomputable section
 namespace Koala6980.Height2415
 open Polynomial Finset
-open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6969Fat
+open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6993Fat
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight MixedOrder PairOrders CommonPair
 open P0_9_4 (line eval_line coeff_contact order_of_locator_lines translate_map)
 open P3_6_4 (moving_lower total_prod index_prod eval_prod_factor_ne_zero resultant_taylor_formal)
-open Koala6971.HeightContact (seed_motion filteredRows)
-open Koala6971.HeightFactors
+open Koala6993.HeightContact (seed_motion filteredRows)
+open Koala6993.HeightFactors
 open Koala6979.Finish14
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
@@ -24,11 +31,11 @@ structure Chosen99 (w:I→K) (P:PoleData Γ s) (L:ResidueChart P) (F:GenericRow)
   retains:∀ f,Forced99 (main99 i) (w:=w) (L:=L) f → f∣G
   hf:Sized99 (main99 i) false (factorProduct D.fixed)
   hm:Sized99 (main99 i) true (factorProduct D.moving)
-  hOrders:∀γ∈Γ,OrderAtHeight80 2427 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3216069 ∧
-        OrderAtHeight80 2427 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)
+  hOrders:∀γ∈Γ,OrderAtHeight80 2411 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3174538 ∧
+        OrderAtHeight80 2411 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)
 
 theorem choices99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
-    (hh:P.H.natDegree ≤ 2427) :
+    (hh:P.H.natDegree ≤ 2411) :
     ∃ F:GenericRow,∀ i:ℕ,Nonempty (Chosen99 w P L F i) := by
   obtain ⟨f,ind,memb⟩:=firstLayer2415 w P L hh
   let j:Fin 1:=0
@@ -46,8 +53,8 @@ theorem choices99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
     measure99 (main99 i) right true D.moving D.mov hm,?_⟩⟩
   intro γ hγ
   refine ⟨source_order_80L hw P L src.1 hγ hh (by decide),?_⟩
-  have hcut:cut99 i + rhs99 i ≤ 5032*179516 := by
-    unfold cut99 rhs99
+  have hcut:cut99 i + rhs99 i ≤ 5032*179506 := by
+    unfold cut99 rhs99 Koala6993.BankTaxChecks2411.cut99_2411 Koala6993.BankTaxChecks2411.rhs99_2411
     split_ifs <;> decide
   exact filtered_order_80L hw P L hh hcut G hG hγ
 

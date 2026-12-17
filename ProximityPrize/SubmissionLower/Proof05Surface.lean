@@ -221,14 +221,14 @@ variable {Γ:Labels} {s:Scalar} {e:ℕ} {R Q:Row 4}
 structure Companion (Γ:Labels) (s:Scalar) (e:ℕ) (R Q:Row 4):Prop where
   proper: ¬ R ∣ Q
   box:InBox (shape Q) Part41.bank
-  weight:TrueWeightLE Q 4313947679
+  weight:TrueWeightLE Q 4314222239
   orders: ∀ γ ∈ Γ,nativeRow Q ∈ point s γ ^ e
 
 /-- Use the true multiplicity and the *same* physical generator for the
 weight, the coprimality and all labels' contact estimates. -/
 theorem physical_companion {f:NativeJets} (hi:Irreducible f)
     (ht:0 < (shape4 f).t) (hp: (shape4 f).t < K1.p) (hR:Represents f R)
-    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4313947679)
+    {W:Row 4} {a:ℕ} (hw:TrueWeightLE W 4314222239)
     (hb:InBox (shape W) Part41.bank)
     (ho: ∀ γ ∈ Γ,OrderAt W (extend (s γ)) (e+a))
     (hd:f^a ∣ nativeRow W) (hnext: ¬ f^(a+1) ∣ nativeRow W) :

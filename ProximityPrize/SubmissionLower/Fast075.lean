@@ -1240,11 +1240,11 @@ private theorem undo_Q (f : Plane) : chart 1 (chart 1 f) = f := by
   rfl
 private abbrev qOrdinary : Fin 3 → ℕ := ![1, 1, 0]
 private abbrev qTangent : Fin 3 → ℕ := ![2, 1, 0]
-theorem original_kernel {q : ℕ} {g : ℤ} {f : Plane}
+theorem original_kernel {m : ℕ} {q : ℕ} {g : ℤ} {f : Plane}
     (hd : f.IsWeightedHomogeneous degreeWeight (residualDegree q))
-    (hf : Meets (initialFlag q g) f) :
+    (hf : Meets (initialFlagAt m q g) f) :
     ∃ hsrc : f ∈ PlaneSource q g, (⟨f, hsrc⟩ : PlaneSource q g) ∈
-      LinearMap.ker (planeContact q g) := by
+      LinearMap.ker (planeContact q g m) := by
   have hP : f ∈ restrictWeightedOrder Fin.val (-g).toNat := by
     rw [← undo_P f]
     apply bind₁_mem_restrictWeightedOrder _ (hf 0).2
@@ -1402,29 +1402,29 @@ private theorem lift_order (p : Powers) (i : Fin 3) (w : Fin 3 → ℕ) (a : ℤ
   refine restrictWeightedOrder_anti w ?_ (mul_mem_restrictWeightedOrder hp hf)
   have hc := cast_power_sum p v hv
   omega
-private theorem product_lift_flags (q : ℕ) (g : ℤ) (p : Powers) {f : Plane}
-    (hf : Meets (remainingFlag q g p) f) : Meets (initialFlag q g) (product p * f) := by
+private theorem product_lift_flags {m : ℕ} (q : ℕ) (g : ℤ) (p : Powers) {f : Plane}
+    (hf : Meets (remainingFlagAt m q g p) f) : Meets (initialFlagAt m q g) (product p * f) := by
   intro i
-  exact ⟨lift_order p i ordinaryWeight (initialFlag q g i).ordinary
+  exact ⟨lift_order p i ordinaryWeight (initialFlagAt m q g i).ordinary
       (fun j => (factorFlag j i).ordinary)
       (by intro j; fin_cases j <;> fin_cases i <;> decide)
       (fun j => (factor_orders j i).1) (hf i).1,
-    lift_order p i tangentWeight (initialFlag q g i).weighted
+    lift_order p i tangentWeight (initialFlagAt m q g i).weighted
       (fun j => (factorFlag j i).weighted)
       (by intro j; fin_cases j <;> fin_cases i <;> decide)
       (fun j => (factor_orders j i).2) (hf i).2⟩
-private theorem lift_finrank (q : ℕ) (g : ℤ) (p : Powers) (hn : 0 ≤ remainingDegree q p) :
-    Module.finrank Geom (LinearMap.ker (flagMap (remainingDegree q p).toNat (remainingFlag q g p))) ≤
-      Module.finrank Geom (LinearMap.ker (planeContact q g)) := by
-  let S := LinearMap.ker (flagMap (remainingDegree q p).toNat (remainingFlag q g p))
-  have h (f : S) := original_kernel (q := q) (g := g)
+private theorem lift_finrank {m : ℕ} (q : ℕ) (g : ℤ) (p : Powers) (hn : 0 ≤ remainingDegree q p) :
+    Module.finrank Geom (LinearMap.ker (flagMap (remainingDegree q p).toNat (remainingFlagAt m q g p))) ≤
+      Module.finrank Geom (LinearMap.ker (planeContact q g m)) := by
+  let S := LinearMap.ker (flagMap (remainingDegree q p).toNat (remainingFlagAt m q g p))
+  have h (f : S) := original_kernel (m := m) (q := q) (g := g)
     (product_lift_degree q p hn (degree_homogeneous f.val))
-    (product_lift_flags q g p (meets_of_ker f))
+    (product_lift_flags (m := m) q g p (meets_of_ker f))
   let L : S →ₗ[Geom] Plane :=
     (LinearMap.mulLeft Geom (product p)).comp
       (((DegreeSpace (remainingDegree q p).toNat).subtype).comp S.subtype)
   let M := L.codRestrict (PlaneSource q g) (fun f => (h f).choose)
-  let N := M.codRestrict (LinearMap.ker (planeContact q g)) (fun f => (h f).choose_spec)
+  let N := M.codRestrict (LinearMap.ker (planeContact q g m)) (fun f => (h f).choose_spec)
   apply LinearMap.finrank_le_finrank_of_injective (f := N)
   intro f f' hff'
   apply Subtype.ext
@@ -1432,15 +1432,15 @@ private theorem lift_finrank (q : ℕ) (g : ℤ) (p : Powers) (hn : 0 ≤ remain
   have hp : product p ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun j _ => pow_ne_zero _ (factor_ne_zero j)
   exact mul_left_cancel₀ hp (congrArg (fun a => (a.val : Plane)) hff')
-theorem proof : K1_13_4_2_2.c2 := by
-  intro q _ k _ p
+theorem proof (m : ℕ := 5000) : K1_13_4_2_2.c2 m := by
+  intro q k p
   let d := remainingDegree q p
   by_cases hn : remainingDegree q p < 0
   · simp [kernelLower, hn]
   have hnonneg : 0 ≤ d := le_of_not_gt hn
-  have hres := flag_kernel_bound d.toNat (remainingFlag q (offset k) p)
+  have hres := flag_kernel_bound d.toNat (remainingFlagAt m q (offset k) p)
   rw [Int.toNat_of_nonneg hnonneg] at hres
-  have hl := lift_finrank q (offset k) p hnonneg
+  have hl := lift_finrank (m := m) q (offset k) p hnonneg
   simp only [kernelLower, hn, ite_false]
   exact hres.trans (by exact_mod_cast hl)
 end
@@ -4785,11 +4785,11 @@ private theorem shifted_kernel (q n : ℕ) (g : ℤ) (hq : q < 1151) (hg : 0 ≤
     rw [remainingDegree, hd, sum_powers]
     simp [factorDegree]
   have hP : remainingFlag q g (factorPowers n) 0 = ⟨0, -g⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag]
+    simp [remainingFlag, remainingFlagAt, sum_powers, initialFlagAt, factorFlag]
   have hQ : remainingFlag q g (factorPowers n) 1 = ⟨(q : ℤ) - 1150, 2 * (q : ℤ) - 2300⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag, hd]
+    simp [remainingFlag, remainingFlagAt, sum_powers, initialFlagAt, factorFlag, hd]
   have hO : remainingFlag q g (factorPowers n) 2 = ⟨-(n : ℤ), planeOrder q g - 2 * (n : ℤ)⟩ := by
-    simp [remainingFlag, sum_powers, initialFlag, factorFlag, mul_comm]
+    simp [remainingFlag, remainingFlagAt, sum_powers, initialFlagAt, factorFlag, mul_comm]
   rw [kernelLower, hd']
   simp only [show ¬ ((q : ℤ) - n) < 0 by omega, ite_false, Fin.sum_univ_three, hP, hQ, hO,
     colength_zero (a := 0) (w := -g) (by omega) (by omega),
@@ -4878,16 +4878,16 @@ private theorem sum_reverse (d : ℤ) (n N : ℕ) (hn : n ≤ N) :
       have hk' := Finset.mem_range.mp hk
       congr 1
       omega
-private def gradeLimit (q : ℕ) : ℤ := (5032 - (q : ℤ)) * triangular ((q : ℤ) + 1)
+private def gradeLimit (q : ℕ) : ℤ := (5000 - (q : ℤ)) * triangular ((q : ℤ) + 1)
 private theorem grade_le_limit (q : ℕ) (hq : q < 1151) :
     (gradeBound fullPowers q : ℤ) ≤ gradeLimit q := by
   rw [gradeBound, Nat.cast_sum]
   calc
-    _ ≤ ∑ k ∈ Finset.range 7332,
+    _ ≤ ∑ k ∈ Finset.range 7300,
         (cumulative (q : ℤ) (planeOrder q (offset k) - 1) - cumulative (q : ℤ) (-offset k - 1)) :=
       Finset.sum_le_sum fun k _ => block_le_cumulative q k hq
     _ = gradeLimit q := by
-      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7332 - q : ℕ) : ℤ) - 1 - k := by
+      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7300 - q : ℕ) : ℤ) - 1 - k := by
         unfold planeOrder offset
         omega
       have hm (k : ℕ) : -offset k - 1 = ((2300 : ℕ) : ℤ) - 1 - k := by
@@ -4895,24 +4895,24 @@ private theorem grade_le_limit (q : ℕ) (hq : q < 1151) :
         omega
       simp_rw [hp, hm]
       rw [Finset.sum_sub_distrib, sum_reverse _ _ _ (Nat.sub_le _ _),
-        sum_reverse _ _ _ (by omega : 2300 ≤ 7332),
-        show 7332 - q = 2300 + (5032 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
+        sum_reverse _ _ _ (by omega : 2300 ≤ 7300),
+        show 7300 - q = 2300 + (5000 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
       have hfull (k : ℕ) : cumulative (q : ℤ) ((2300 + k : ℕ) : ℤ) =
           triangular ((q : ℤ) + 1) := cumulative_full (by omega) (by omega)
       simp_rw [hfull]
-      simp [gradeLimit, Nat.cast_sub (show q ≤ 5032 by omega)]
+      simp [gradeLimit, Nat.cast_sub (show q ≤ 5000 by omega)]
 private theorem sum_grade_limit (n : ℕ) :
     24 * (∑ q ∈ Finset.range n, gradeLimit q) =
-      (n : ℤ) * (n + 1) * (n + 2) * (20131 - 3 * (n : ℤ)) := by
+      (n : ℤ) * (n + 1) * (n + 2) * (20003 - 3 * (n : ℤ)) := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ, mul_add, ih, gradeLimit, Nat.cast_succ]
     have ht := double_triangular ((n : ℤ) + 1)
-    linear_combination 12 * (5032 - (n : ℤ)) * ht
+    linear_combination 12 * (5000 - (n : ℤ)) * ht
 theorem proof : K1_13_4_2_2.c3 := by
   refine ⟨fullPowers, ?_⟩
-  have h : (∑ q ∈ Finset.range 1151, gradeLimit q) = 1062404344032 := by
+  have h : (∑ q ∈ Finset.range 1151, gradeLimit q) = 1054250623200 := by
     have hs := sum_grade_limit 1151
     norm_num only [Nat.cast_ofNat, Int.reduceAdd, Int.reduceMul, Int.reduceSub] at hs
     omega
@@ -6292,3 +6292,217 @@ end K1_13_7_1_2_2_1_1
 end
 
 end Merged_Fast075
+
+section
+namespace K1_13_4_2_2_3
+open K1_13_4_2_2 Finset
+open scoped BigOperators
+private def fullPowersAt (mult q k : ℕ) : Powers :=
+  factorPowers (planeOrder q (offset k) mult - (q : ℤ)).toNat
+private theorem shifted_kernelAt (mult q n : ℕ) (g : ℤ) (hq : q < 1151) (hg : 0 ≤ g)
+    (hn : n ≤ q) (ht : 0 ≤ planeOrder q g mult - 2 * (n : ℤ)) :
+    kernelLower (remainingDegree q (factorPowers n)) (remainingFlagAt mult q g (factorPowers n)) =
+      triangular ((q : ℤ) - n + 1) - weightCost (planeOrder q g mult - 2 * (n : ℤ)) := by
+  have hd : residualDegree q = q := min_eq_left (by omega)
+  have hd' : remainingDegree q (factorPowers n) = (q : ℤ) - n := by
+    rw [remainingDegree, hd, sum_powers]
+    simp [factorDegree]
+  have hP : remainingFlagAt mult q g (factorPowers n) 0 = ⟨0, -g⟩ := by
+    simp [remainingFlagAt, sum_powers, initialFlagAt, factorFlag]
+  have hQ : remainingFlagAt mult q g (factorPowers n) 1 = ⟨(q : ℤ) - 1150, 2 * (q : ℤ) - 2300⟩ := by
+    simp [remainingFlagAt, sum_powers, initialFlagAt, factorFlag, hd]
+  have hO : remainingFlagAt mult q g (factorPowers n) 2 = ⟨-(n : ℤ), planeOrder q g mult - 2 * (n : ℤ)⟩ := by
+    simp [remainingFlagAt, sum_powers, initialFlagAt, factorFlag, mul_comm]
+  rw [kernelLower, hd']
+  simp only [show ¬ ((q : ℤ) - n) < 0 by omega, ite_false, Fin.sum_univ_three, hP, hQ, hO,
+    colength_zero (a := 0) (w := -g) (by omega) (by omega),
+    colength_zero (a := (q : ℤ) - 1150) (w := 2 * (q : ℤ) - 2300) (by omega) (by omega),
+    colength_cost (a := -(n : ℤ)) (by omega) ht, zero_add]
+private theorem block_le_columnsAt (mult q : ℕ) (g : ℤ) (p : Powers) (h : 0 ≤ columnCount q g) :
+    (blockBound q g p mult : ℤ) ≤ columnCount q g := by
+  by_cases ht : planeOrder q g mult ≤ 0
+  · simpa only [blockBound, ht, ite_true, Nat.cast_zero] using h
+  simp only [blockBound, ht, ite_false]
+  apply cast_toNat_le _ h
+  exact sub_le_self _ (le_max_left _ _)
+private theorem block_le_of_shiftedAt (mult q : ℕ) (g : ℤ) (p : Powers) (r : ℤ) (hr : 0 ≤ r)
+    (h : columnCount q g -
+        kernelLower (remainingDegree q p) (remainingFlagAt mult q g p) ≤ r) :
+    (blockBound q g p mult : ℤ) ≤ r := by
+  by_cases ht : planeOrder q g mult ≤ 0
+  · simpa only [blockBound, ht, ite_true, Nat.cast_zero] using hr
+  simp only [blockBound, ht, ite_false]
+  apply cast_toNat_le _ hr
+  exact (sub_le_sub_left ((le_max_right _ _).trans (le_max_right _ _)) _).trans h
+private theorem block_le_cumulativeAt (mult q k : ℕ) (hmult : 5000 ≤ mult) (hq : q < 1151) :
+    (blockBound q (offset k) (fullPowersAt mult q k) mult : ℤ) ≤
+      cumulative q (planeOrder q (offset k) mult - 1) - cumulative q (-offset k - 1) := by
+  let g := offset k
+  let t := planeOrder q g mult
+  change (blockBound q g (factorPowers (t - (q : ℤ)).toNat) mult : ℤ) ≤
+    cumulative q (t - 1) - cumulative q (-g - 1)
+  have hq0 : (0 : ℤ) ≤ q := by positivity
+  have hc : columnCount q g = triangular ((q : ℤ) + 1) - cumulative q (-g - 1) := by
+    have hd : residualDegree q = q := min_eq_left (by omega)
+    have hg : -g - 1 ≤ 2300 := by dsimp [g, offset]; omega
+    unfold columnCount
+    rw [hd, min_eq_right hg]
+    change cumulative (q : ℤ) 2300 - cumulative q (-g - 1) = _
+    rw [cumulative_full hq0 (by omega : 2 * (q : ℤ) ≤ 2300)]
+  by_cases hhigh : 2 * (q : ℤ) < t
+  · rw [cumulative_full hq0 (by omega), ← hc]
+    exact block_le_columnsAt mult _ _ _ (by rw [hc]; exact sub_nonneg.mpr (cumulative_bounds hq0 _).2)
+  have hg : 0 ≤ g := by unfold t planeOrder at hhigh; omega
+  have hz : cumulative q (-g - 1) = 0 := by simp [cumulative, show -g - 1 < 0 by omega]
+  rw [hz, sub_zero]
+  by_cases ht : t ≤ 0
+  · simp [blockBound, show planeOrder q g mult ≤ 0 from ht, cumulative, show t - 1 < 0 by omega]
+  apply block_le_of_shiftedAt mult _ _ _ _ (cumulative_bounds hq0 _).1
+  rw [hc, hz, sub_zero]
+  by_cases hlo : t ≤ (q : ℤ)
+  · have hn : (t - (q : ℤ)).toNat = 0 := by omega
+    rw [hn, shifted_kernelAt mult q 0 g hq hg (by omega) (by simpa [t] using le_of_lt (lt_of_not_ge ht)),
+      cumulative_small (by omega) (by omega)]
+    push_cast
+    simp only [sub_zero]
+    rw [show t - 1 + 1 = t by ring]
+    change triangular ((q : ℤ) + 1) - (triangular ((q : ℤ) + 1) - weightCost t) ≤ weightCost t
+    linarith
+  have hn : ((t - (q : ℤ)).toNat : ℤ) = t - (q : ℤ) := Int.toNat_of_nonneg (by omega)
+  rw [shifted_kernelAt mult q _ g hq hg (by omega) (by change 0 ≤ t - _; omega),
+    hn, cumulative_middle hq0 (by omega) (by omega)]
+  change triangular ((q : ℤ) + 1) -
+    (triangular ((q : ℤ) - (t - (q : ℤ)) + 1) - weightCost (t - 2 * (t - (q : ℤ)))) ≤ _
+  rw [show (q : ℤ) - (t - (q : ℤ)) + 1 = 2 * (q : ℤ) - t + 1 by ring,
+    show t - 2 * (t - (q : ℤ)) = 2 * (q : ℤ) - t by ring,
+    triangular_eq_costs (2 * (q : ℤ) - t),
+    show 2 * (q : ℤ) - (t - 1) = 2 * (q : ℤ) - t + 1 by ring]
+  linarith
+private def gradeLimitAt (mult q : ℕ) : ℤ := ((mult : ℤ) - (q : ℤ)) * triangular ((q : ℤ) + 1)
+private theorem grade_le_limitAt (mult q : ℕ) (hmult : 5000 ≤ mult) (hq : q < 1151) :
+    (gradeBound (fullPowersAt mult) q mult : ℤ) ≤ gradeLimitAt mult q := by
+  rw [gradeBound, Nat.cast_sum]
+  calc
+    _ ≤ ∑ k ∈ Finset.range (mult+2300),
+        (cumulative (q : ℤ) (planeOrder q (offset k) mult - 1) - cumulative (q : ℤ) (-offset k - 1)) :=
+      Finset.sum_le_sum fun k _ => block_le_cumulativeAt mult q k hmult hq
+    _ = gradeLimitAt mult q := by
+      have hp (k : ℕ) : planeOrder q (offset k) mult - 1 = ((mult+2300 - q : ℕ) : ℤ) - 1 - k := by
+        unfold planeOrder offset
+        omega
+      have hm (k : ℕ) : -offset k - 1 = ((2300 : ℕ) : ℤ) - 1 - k := by
+        unfold offset
+        omega
+      simp_rw [hp, hm]
+      rw [Finset.sum_sub_distrib, sum_reverse _ _ _ (Nat.sub_le _ _),
+        sum_reverse _ _ _ (by omega : 2300 ≤ mult+2300),
+        show mult+2300 - q = 2300 + (mult - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
+      have hfull (k : ℕ) : cumulative (q : ℤ) ((2300 + k : ℕ) : ℤ) =
+          triangular ((q : ℤ) + 1) := cumulative_full (by omega) (by omega)
+      simp_rw [hfull]
+      simp [gradeLimitAt, Nat.cast_sub (show q ≤ mult by omega)]
+private theorem sum_grade_limitAt (mult n : ℕ) :
+    24 * (∑ q ∈ Finset.range n, gradeLimitAt mult q) =
+      (n : ℤ) * (n + 1) * (n + 2) * (4*(mult : ℤ)+3 - 3 * (n : ℤ)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, mul_add, ih, gradeLimitAt, Nat.cast_succ]
+    have ht := double_triangular ((n : ℤ) + 1)
+    linear_combination 12 * ((mult : ℤ) - (n : ℤ)) * ht
+theorem first_grades (mult : ℕ) (hmult : 5000 ≤ mult) (limit : ℕ)
+    (bound : (1151 : ℤ)*1152*1153*(4*(mult : ℤ)+3-3*1151) ≤ 24*limit) :
+    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ Finset.range 1151, gradeBound p q mult) ≤ limit := by
+  refine ⟨fullPowersAt mult, ?_⟩
+  have h := sum_le_sum (s := Finset.range 1151)
+    (fun q hq => grade_le_limitAt mult q hmult (Finset.mem_range.mp hq))
+  rw [← Nat.cast_sum] at h
+  have total := sum_grade_limitAt mult 1151
+  omega
+end K1_13_4_2_2_3
+end
+
+section
+namespace K1_13_4_2_2
+open Finset
+open scoped BigOperators
+set_option maxHeartbeats 0
+set_option maxRecDepth 16000
+
+private theorem join_grades {mult m n r s : ℕ}
+    (h₁ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range m, gradeBound p j mult) ≤ r)
+    (h₂ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range n, gradeBound p (m+j) mult) ≤ s) :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range (m+n), gradeBound p j mult) ≤ r+s := by
+  obtain ⟨p₁,hp₁⟩ := h₁
+  obtain ⟨p₂,hp₂⟩ := h₂
+  let p : ℕ → ℕ → Powers := fun q => if q < m then p₁ q else p₂ q
+  have left : (∑ j ∈ range m, gradeBound p j mult) =
+      ∑ j ∈ range m, gradeBound p₁ j mult := by
+    apply sum_congr rfl
+    intro j hj
+    have hj' := mem_range.mp hj
+    simp [gradeBound,p,hj']
+  have right : (∑ j ∈ range n, gradeBound p (m+j) mult) =
+      ∑ j ∈ range n, gradeBound p₂ (m+j) mult := by
+    apply sum_congr rfl
+    intro j _
+    have hj : ¬ m+j < m := by omega
+    simp [gradeBound,p,hj]
+  refine ⟨p,?_⟩
+  rw [sum_range_add, left, right]
+  exact Nat.add_le_add hp₁ hp₂
+
+private theorem first5020 :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1151, gradeBound p j 5020) ≤ 1059346698720 :=
+  K1_13_4_2_2_3.first_grades 5020 (by decide) 1059346698720 (by decide)
+private theorem first5040 :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1151, gradeBound p j 5040) ≤ 1064442774240 :=
+  K1_13_4_2_2_3.first_grades 5040 (by decide) 1064442774240 (by decide)
+private theorem second5020 :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1149, gradeBound p (1151+j) 5020) ≤ 4107675281505 :=
+  K1_13_4_2_2_4.second_grades 5020 (by decide) 4107675281505 (by decide +kernel)
+private theorem second5040 :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1149, gradeBound p (1151+j) 5040) ≤ 4133049628985 :=
+  K1_13_4_2_2_4.second_grades 5040 (by decide) 4133049628985 (by decide +kernel)
+
+private structure GradeReceipt (mult start count budget : ℕ) : Prop where
+  bound : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p (start+j) mult) ≤ budget
+
+private theorem receipt_iff {mult count budget : ℕ} :
+    GradeReceipt mult 0 count budget ↔
+      ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p j mult) ≤ budget := by
+  constructor
+  · intro h
+    simpa only [Nat.zero_add] using h.bound
+  · intro h
+    exact ⟨by simpa only [Nat.zero_add] using h⟩
+
+private theorem join_receipts {mult m n r s count budget : ℕ}
+    (left : GradeReceipt mult 0 m r) (right : GradeReceipt mult m n s)
+    (count_eq : m+n = count) (budget_eq : r+s = budget) :
+    GradeReceipt mult 0 count budget := by
+  subst count
+  subst budget
+  exact receipt_iff.mpr (join_grades (receipt_iff.mp left) right.bound)
+
+theorem grade5020 : ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 6790, gradeBound p q 5020) ≤ 10799701022121 := by
+  have first : GradeReceipt 5020 0 1151 1059346698720 := receipt_iff.mpr first5020
+  have second : GradeReceipt 5020 1151 1149 4107675281505 := ⟨second5020⟩
+  have middle : GradeReceipt 5020 2300 2720 5267854166832 := ⟨K1_13_4_2_2_5.middle5020⟩
+  have high : GradeReceipt 5020 5020 1770 364824875064 := ⟨K1_13_4_2_2_6.high5020⟩
+  have h₁ : GradeReceipt 5020 0 2300 5167021980225 := join_receipts first second (by decide) (by decide)
+  have h₂ : GradeReceipt 5020 0 5020 10434876147057 := join_receipts h₁ middle (by decide) (by decide)
+  have h₃ : GradeReceipt 5020 0 6790 10799701022121 := join_receipts h₂ high (by decide) (by decide)
+  exact (receipt_iff (mult := 5020) (count := 6790) (budget := 10799701022121)).mp h₃
+
+theorem grade5040 : ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 6821, gradeBound p q 5040) ≤ 10902608280594 := by
+  have first : GradeReceipt 5040 0 1151 1064442774240 := receipt_iff.mpr first5040
+  have second : GradeReceipt 5040 1151 1149 4133049628985 := ⟨second5040⟩
+  have middle : GradeReceipt 5040 2300 2740 5340201549442 := ⟨K1_13_4_2_2_5.middle5040⟩
+  have high : GradeReceipt 5040 5040 1781 364914327927 := ⟨K1_13_4_2_2_6.high5040⟩
+  have h₁ : GradeReceipt 5040 0 2300 5197492403225 := join_receipts first second (by decide) (by decide)
+  have h₂ : GradeReceipt 5040 0 5040 10537693952667 := join_receipts h₁ middle (by decide) (by decide)
+  have h₃ : GradeReceipt 5040 0 6821 10902608280594 := join_receipts h₂ high (by decide) (by decide)
+  exact (receipt_iff (mult := 5040) (count := 6821) (budget := 10902608280594)).mp h₃
+end K1_13_4_2_2
+end

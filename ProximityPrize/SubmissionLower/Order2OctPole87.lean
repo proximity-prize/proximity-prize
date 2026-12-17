@@ -58,20 +58,20 @@ private theorem slots_card (t : ℕ) (U : Fin 2 → ℕ) (d : ℕ) (side : Fin 2
 
 
 private abbrev ScalarRows87 (h B J U x : ℕ) (side : Fin (2*h) → Fin 2) :=
-  Σ t : Fin (2*h), Σ r : LocalPoleIndex2 B J, Slots U (fun _ => x) (probeDegree89 r) (side t)
+  Σ t : Fin (2*h), Σ r : LocalRows91 B J, Slots U (fun _ => x) (probeDegree91 r) (side t)
 
 private theorem scalarRows87_card (h B J U x : ℕ) (hx:x≤U) (side : Fin (2*h) → Fin 2) :
     Fintype.card (ScalarRows87 h B J U x side) =
-      2*h*poleRows2 B J*area3 U x x + 2*h*(x+1)*moment89 B J := by
+      2*h*poleRows2 B J*area3 U x x + 2*h*(area3 U x x * extra91 B J + (x+1)*moment89 B J) := by
   simp only [ScalarRows87,Fintype.card_sigma]
   have hu : ∀ i:Fin 2, x ≤ U := fun _ => hx
-  have hh (t:Fin (2*h)) (r : LocalPoleIndex2 B J) :=
-    slots_card U (fun _ => x) (probeDegree89 r) (side t) hu
+  have hh (t:Fin (2*h)) (r : LocalRows91 B J) :=
+    slots_card U (fun _ => x) (probeDegree91 r) (side t) hu
   simp_rw [hh]
-  have hi : (∑ _r:LocalPoleIndex2 B J, (area U (fun _ => x) + (x+1)*(probeDegree89 _r))) =
-    poleRows2 B J*area3 U x x + (x+1)*moment89 B J := by
+  have hi : (∑ _r:LocalRows91 B J, (area U (fun _ => x) + (x+1)*(probeDegree91 _r))) =
+    (poleRows2 B J + extra91 B J)*area3 U x x + (x+1)*moment89 B J := by
       rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,Finset.card_univ,
-        card_localPoleIndex2, sum_probeDegree89, smul_eq_mul];rfl
+        card_localRows91, sum_probeDegree91, smul_eq_mul];rfl
   simp only [hi,Finset.sum_const, Finset.card_univ,Fintype.card_fin,smul_eq_mul]
   ring
 
@@ -80,15 +80,15 @@ private theorem simple_rank_le87 {F ι : Type} [Field F] [Fintype ι] {xcap:ℕ}
     (P : ι → TrueSource2 F) (hP : ∀ k, Shaped2 B J U (P k)) (hx : xcap ≤ U) (hc : ∀k,Clipped2 xcap (P k)) {n : ℕ}
     (M : Matrix (Fin n) ι F)
     (hM : ∀ v, M.mulVec v = 0 ↔ PoleTest2 B J H lift (Fintype.linearCombination F P v)) :
-    M.rank ≤ 2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(xcap+1)*moment89 B J := by
+    M.rank ≤ 2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(area3 U xcap xcap * extra91 B J + (xcap+1)*moment89 B J) := by
   classical
-  have hread (t : Fin (2 * h)) (r : LocalPoleIndex2 B J) :=
-    read_rect_window F U (fun _ => xcap) (probeDegree89 r) (G.side t)
+  have hread (t : Fin (2 * h)) (r : LocalRows91 B J) :=
+    read_rect_window F U (fun _ => xcap) (probeDegree91 r) (G.side t)
   choose read hread using hread
   let f : (ι → F) →ₗ[F] (ScalarRows87 h B J U xcap G.side → F) :=
     LinearMap.pi fun x =>
       ((LinearMap.proj x.2.2).comp (read x.1 x.2.1)).comp
-        ((reduced89 (G.root x.1) (G.side x.1) (G.a x.1) (G.b x.1) (G.c x.1) x.2.1).comp
+        ((reduced91 (G.root x.1) (G.side x.1) (G.a x.1) (G.b x.1) (G.c x.1) x.2.1).comp
           (Fintype.linearCombination F P))
   have hker : LinearMap.ker f ≤ LinearMap.ker M.mulVecLin := by
     intro v hv
@@ -99,14 +99,14 @@ private theorem simple_rank_le87 {F ι : Type} [Field F] [Fintype ι] {xcap:ℕ}
     have hv' := shaped2_combination hP v
     apply local_pole_tests2 B J U H lift (G.root t) (G.side t) (G.a t) (G.b t) (G.c t)
       (G.vanishes t) (G.b_ne t) (G.centre t) hv'
-    apply reduced89_sufficient
+    apply reduced91_sufficient
     intro r
-    apply hread t r _ (reduced89_bounded (G.root t) (G.side t) (G.a t) (G.b t) (G.c t) r hv' (clipped2_combination hc v))
+    apply hread t r _ (reduced91_bounded (G.root t) (G.side t) (G.a t) (G.b t) (G.c t) r hv' (clipped2_combination hc v))
     funext k
     exact congrFun (LinearMap.mem_ker.mp hv) ⟨t, r, k⟩
   have hn := Submodule.finrank_mono hker
   have hr : Module.finrank F (LinearMap.range f) ≤
-      2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(xcap+1)*moment89 B J := by
+      2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(area3 U xcap xcap * extra91 B J + (xcap+1)*moment89 B J) := by
     refine (LinearMap.range f).finrank_le.trans ?_
     rw [Module.finrank_pi, scalarRows87_card _ _ _ _ _ hx]
   have hf := f.finrank_range_add_finrank_ker
@@ -119,7 +119,7 @@ theorem pole_clip87 {h : ℕ} (hpos : 0 < h) (hchar : h < K1.p)
     (hx : xcap ≤ U) (A : Submodule L Source2) [Module.Finite L A]
     (ha : A ≤ contacted2 h word m B J U W) (hc : ∀P∈A,Clipped2 xcap P) :
     Module.finrank L A ≤
-      2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(xcap+1)*moment89 B J +
+      2*h*poleRows2 B J*area3 U xcap xcap + 2*h*(area3 U xcap xcap * extra91 B J + (xcap+1)*moment89 B J) +
         Module.finrank L (complete2 Crt word m B J U W) := by
   classical
   obtain ⟨E⟩ := regular_deformation hpos hchar D Crt

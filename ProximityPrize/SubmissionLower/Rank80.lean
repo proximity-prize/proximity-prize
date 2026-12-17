@@ -1,5 +1,5 @@
-import ProximityPrize.SubmissionLower.Band78A1_RootCut
-import ProximityPrize.SubmissionLower.Band78A1_ClassIntro
+import ProximityPrize.SubmissionLower.Aux88
+import ProximityPrize.SubmissionLower.R6960ExceptionalStage
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 350000

@@ -1,18 +1,215 @@
 import ProximityPrize.SubmissionLower.Fee86
 import ProximityPrize.SubmissionLower.Average85
+
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
+set_option autoImplicit true
+section
+namespace P0_9_4_1_5032
+open K1_13_4_2 (Bank)
+def cut : Bank → ℕ
+  | .first => (5032 * P0.agreement - K1_13_4.firstOrder)
+  | .second => (5032 * P0.agreement - K1_13_4.secondOrder)
+theorem cut_large (b : Bank) : 131071 * b.box.b ≤ cut b + 1 := by
+  cases b <;> decide
+def rawBase (b : Bank) : ℕ := cut b + 1 - 131071 * b.box.b
+def width (b : Bank) (h q k l : ℕ) : ℕ :=
+  rawBase b + 131071 * (b.box.b - q) + (l + 2 * k) + (2300 + (b.box.b - q)) * h
+end P0_9_4_1_5032
+end
+section
+namespace P0_9_4_1_5032
+open K1 K1_13 K1_13_4 K1_13_4_2
+open K1_13_4_2_1 (box_index jetSum)
+open scoped BigOperators Polynomial
+noncomputable section
+set_option backward.isDefEq.respectTransparency false
+abbrev Column (b : Bank) (h : ℕ) :=
+  Σ q : Fin (b.box.b + 1), Σ k : Fin (min q.val 1150 + 1),
+    Σ l : Fin (min (q.val - k.val) (2300 - 2 * k.val) + 1),
+      Fin (width b h q.val k.val l.val) × Fin 70001
+private def exponent (u i l k : ℕ) : SeedVar →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm (fun j => j.elim u (![i, l, k] ·))
+@[simp] theorem exponent_none (u i l k : ℕ) : exponent u i l k none = u := by
+  simp [exponent]
+@[simp] private theorem exponent_zero (u i l k : ℕ) : exponent u i l k (some 0) = i := by
+  simp [exponent]
+@[simp] private theorem exponent_one (u i l k : ℕ) : exponent u i l k (some 1) = l := by
+  simp [exponent]
+@[simp] private theorem exponent_two (u i l k : ℕ) : exponent u i l k (some 2) = k := by
+  simp [exponent]
+def colExp {b : Bank} {h : ℕ} (c : Column b h) : SeedVar →₀ ℕ :=
+  exponent c.2.2.2.2.val (c.1.val - c.2.1.val - c.2.2.1.val) c.2.2.1.val c.2.1.val
+def colX {b : Bank} {h : ℕ} (c : Column b h) : ℕ := c.2.2.2.1.val
+private theorem column_injective (b : Bank) (h : ℕ) :
+    Function.Injective (fun c : Column b h => (colExp c, colX c)) := by
+  rintro ⟨q,k,l,x,u⟩ ⟨q',k',l',x',u'⟩ he
+  have he₀ := congrArg (fun p : (SeedVar →₀ ℕ) × ℕ => p.1 (some 0)) he
+  have he₁ := congrArg (fun p : (SeedVar →₀ ℕ) × ℕ => p.1 (some 1)) he
+  have he₂ := congrArg (fun p : (SeedVar →₀ ℕ) × ℕ => p.1 (some 2)) he
+  have heu := congrArg (fun p : (SeedVar →₀ ℕ) × ℕ => p.1 none) he
+  have hex := congrArg Prod.snd he
+  simp only [colExp, colX, exponent_zero, exponent_one, exponent_two, exponent_none] at *
+  have hk := k.isLt
+  have hl := l.isLt
+  have hk' := k'.isLt
+  have hl' := l'.isLt
+  simp only [Nat.lt_succ_iff, le_min_iff] at hk hl hk' hl'
+  have hq : q = q' := Fin.ext (by omega)
+  subst q'
+  have hkk : k = k' := Fin.ext he₂
+  subst k'
+  have hll : l = l' := Fin.ext he₁
+  subst l'
+  have hxx : x = x' := Fin.ext hex
+  have huu : u = u' := Fin.ext heu
+  subst x'
+  subst u'
+  rfl
+def coordinate (e : SeedVar →₀ ℕ) (x : ℕ) : PhysicalRow →ₗ[Geom] Geom :=
+  (Polynomial.lcoeff Geom x).comp ((MvPolynomial.lcoeff (Polynomial Geom) e).restrictScalars Geom)
+def column {b : Bank} {h : ℕ} (c : Column b h) : PhysicalRow :=
+  MvPolynomial.monomial (colExp c) (Polynomial.monomial (colX c) 1)
+theorem coordinate_column {b : Bank} {h : ℕ} (c : Column b h)
+    (e : SeedVar →₀ ℕ) (x : ℕ) :
+    coordinate e x (column c) = if colExp c = e ∧ colX c = x then 1 else 0 := by
+  classical
+  change ((column c).coeff e).coeff x = _
+  by_cases he : colExp c = e <;> simp [column, he, Polynomial.coeff_monomial, Finsupp.single_apply]
+theorem column_li (b : Bank) (h : ℕ) :
+    LinearIndependent Geom (column (b := b) (h := h)) := by
+  classical
+  let L : PhysicalRow →ₗ[Geom] (Column b h → Geom) :=
+    LinearMap.pi (fun c : Column b h => coordinate (colExp c) (colX c))
+  apply LinearIndependent.of_comp L
+  have he : L ∘ column = (Pi.basisFun Geom (Column b h) : Column b h → Column b h → Geom) := by
+    funext c d
+    rw [Function.comp_apply, Pi.basisFun_apply, Pi.single_apply]
+    change coordinate (colExp d) (colX d) (column c) = _
+    simp only [coordinate_column, ← Prod.mk.injEq, (column_injective b h).eq_iff, eq_comm]
+  rw [he]
+  exact (Pi.basisFun Geom (Column b h)).linearIndependent
+def space (b : Bank) (h : ℕ) : Submodule Geom PhysicalRow :=
+  Submodule.span Geom (Set.range (column (b := b) (h := h)))
+private theorem occurs_in_column {b : Bank} {h : ℕ} {F : PhysicalRow}
+    (hF : F ∈ space b h) {e : SeedVar →₀ ℕ} {x : ℕ} (hne : (F.coeff e).coeff x ≠ 0) :
+    ∃ c : Column b h, colExp c = e ∧ colX c = x := by
+  classical
+  by_contra! hn
+  have hle : space b h ≤ LinearMap.ker (coordinate e x) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨c, rfl⟩
+    change coordinate e x (column c) = 0
+    rw [coordinate_column, ite_eq_right]
+    exact fun hc => (hn c hc.1 hc.2).elim
+  exact hne (LinearMap.mem_ker.mp (hle hF))
+theorem column_bounds {b : Bank} {h : ℕ} (c : Column b h) :
+    let e := colExp c
+    Finsupp.weight (fun i : SeedVar => i.elim 0 (fun _ => 1)) e ≤ b.box.b ∧
+    Finsupp.weight (fun i : SeedVar => i.elim 0 Fin.val) e ≤ b.box.j ∧
+    e (some 2) ≤ b.box.t ∧ e none ≤ 70000 ∧
+    colX c + e.sum (fun i n => i.elim 0 (fun j => (131071 + h - j.val) * n)) ≤
+      cut b + (b.box.b + b.box.j) * h := by
+  rcases c with ⟨q,k,l,x,u⟩
+  have hq := q.isLt
+  have hk := k.isLt
+  have hl := l.isLt
+  have hx := x.isLt
+  have hu := u.isLt
+  simp only [Nat.lt_succ_iff, le_min_iff] at hq hk hl
+  have hs : q.val - k.val - l.val + l.val + k.val = q.val := by omega
+  have hi : l.val + 2 * k.val ≤ 2300 := by omega
+  have hraw : rawBase b + 131071 * b.box.b = cut b + 1 := by
+    unfold rawBase
+    have := cut_large b
+    omega
+  have hcredit : (2300 + (b.box.b - q.val)) * h + h * q.val = (b.box.b + 2300) * h := by
+    rw [mul_comm h q.val, ← Nat.add_mul]
+    congr 1
+    omega
+  have hweight :
+      (131071 + h - 0) * (q.val - k.val - l.val) +
+        (131071 + h - 1) * l.val + (131071 + h - 2) * k.val + (l.val + 2 * k.val) =
+      131071 * q.val + h * q.val := by
+    have h₁ : 131071 + h - 1 + 1 = 131071 + h := by omega
+    have h₂ : 131071 + h - 2 + 2 = 131071 + h := by omega
+    calc
+      _ = (131071 + h) * (q.val - k.val - l.val) +
+          (131071 + h - 1 + 1) * l.val + (131071 + h - 2 + 2) * k.val := by
+        simp only [Nat.sub_zero]
+        ring
+      _ = _ := by rw [h₁, h₂, ← Nat.mul_add, ← Nat.mul_add, hs, Nat.add_mul]
+  have hsum :
+      (exponent u.val (q.val - k.val - l.val) l.val k.val).sum
+        (fun i n => i.elim 0 (fun j => (131071 + h - j.val) * n)) =
+      (131071 + h - 0) * (q.val - k.val - l.val) +
+        (131071 + h - 1) * l.val + (131071 + h - 2) * k.val := by
+    rw [Finsupp.sum_fintype _ _ (fun i => by cases i <;> simp),
+      Fintype.sum_option, Fin.sum_univ_three]
+    simp
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option, Fin.sum_univ_succ,
+      colExp, smul_eq_mul, ← Nat.add_assoc, hs] using hq
+  · simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option, Fin.sum_univ_succ,
+      colExp, smul_eq_mul, Nat.mul_comm] using hi
+  · simpa [colExp] using hk.2
+  · simpa [colExp] using Nat.le_of_lt_succ hu
+  · change x.val + (exponent u.val (q.val - k.val - l.val) l.val k.val).sum
+      (fun i n => i.elim 0 (fun j => (131071 + h - j.val) * n)) ≤
+        cut b + (b.box.b + b.box.j) * h
+    rw [hsum, box_index]
+    change x.val < width b h q.val k.val l.val at hx
+    unfold width at hx
+    omega
+theorem space_bounds (b : Bank) (h : ℕ) (F : PhysicalRow) (hF : F ∈ space b h) :
+    Caps b.box F ∧ TrueCut h (cut b + (b.box.b + b.box.j) * h) F := by
+  have he (e : SeedVar →₀ ℕ) (hm : e ∈ F.support) :
+      ∃ c : Column b h, colExp c = e ∧ colX c = (F.coeff e).natDegree := by
+    exact occurs_in_column hF (by
+      rw [Polynomial.coeff_natDegree, Polynomial.leadingCoeff_ne_zero]
+      exact MvPolynomial.mem_support_iff.mp hm)
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩
+  · apply Finset.sup_le
+    intro e hm
+    obtain ⟨c, rfl, _⟩ := he e hm
+    exact (column_bounds c).1
+  · apply Finset.sup_le
+    intro e hm
+    obtain ⟨c, rfl, _⟩ := he e hm
+    exact (column_bounds c).2.1
+  · apply MvPolynomial.degreeOf_le_iff.mpr
+    intro e hm
+    obtain ⟨c, rfl, _⟩ := he e hm
+    exact (column_bounds c).2.2.1
+  · apply MvPolynomial.degreeOf_le_iff.mpr
+    intro e hm
+    obtain ⟨c, rfl, _⟩ := he e hm
+    exact (column_bounds c).2.2.2.1
+  · intro e hm
+    obtain ⟨c, rfl, hx⟩ := he e hm
+    rw [← hx]
+    exact (column_bounds c).2.2.2.2
+end
+end P0_9_4_1_5032
+end
+
 -- Layer6971PoleAmbient
 set_option autoImplicit false
 section
 set_option Elab.async false
-namespace Koala6971.TrimBank
+namespace Koala6993.TrimBank
 noncomputable section
 open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_1
-open P0_9_4_1 (Column colExp colX column column_li coordinate coordinate_column column_bounds space space_bounds exponent_none)
+open P0_9_4_1_5032 (Column colExp colX column column_li coordinate coordinate_column column_bounds space space_bounds exponent_none)
 open scoped Polynomial BigOperators
 open Function
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 15000
-def width (b : Bank) (h loss q k l : ℕ) : ℕ := P0_9_4_1.width b h q k l - loss
+def width (b : Bank) (h loss q k l : ℕ) : ℕ := P0_9_4_1_5032.width b h q k l - loss
 abbrev Columns (b : Bank) (h loss C : ℕ) :=
   Σ q : Fin (b.box.b+1), Σ k : Fin (min q.val 1150+1),
     Σ l : Fin (min (q.val-k.val) (2300-2*k.val)+1),
@@ -21,13 +218,13 @@ structure Window (b : Bank) (h : ℕ) where
   loss : ℕ
   seed : ℕ
   seedCap : seed ≤ 70000
-  room : loss ≤ P0_9_4_1.rawBase b + 2300*h
+  room : loss ≤ P0_9_4_1_5032.rawBase b + 2300*h
 variable {b : Bank} {h : ℕ} (W : Window b h)
 private theorem width_restore (q k l : ℕ) :
-    width b h W.loss q k l+W.loss = P0_9_4_1.width b h q k l := by
+    width b h W.loss q k l+W.loss = P0_9_4_1_5032.width b h q k l := by
   apply Nat.sub_add_cancel
   have := W.room
-  unfold P0_9_4_1.width
+  unfold P0_9_4_1_5032.width
   rw [Nat.add_mul]
   omega
 private def shiftColumn (d : ℕ) (hd : d≤W.loss) : Columns b h W.loss W.seed ↪ Column b h :=
@@ -67,7 +264,7 @@ private theorem seed_fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
   rw [← hc, h0]
   omega
 private theorem fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
-    (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1.cut b + (b.box.b + b.box.j) * h-W.loss) F := by
+    (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + (b.box.b + b.box.j) * h-W.loss) F := by
   have hle : trimmed W ≤ space b h := Submodule.span_mono (by
     rintro _ ⟨c, rfl⟩
     exact ⟨base W c, rfl⟩)
@@ -86,7 +283,7 @@ private theorem fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
   omega
 theorem ambient :
     ∃ V : Submodule Geom PhysicalRow, Module.Finite Geom V ∧
-      (∀ F ∈ V, (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1.cut b + (b.box.b + b.box.j) * h-W.loss) F) ∧
+      (∀ F ∈ V, (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + (b.box.b + b.box.j) * h-W.loss) F) ∧
       Module.finrank Geom V = (W.seed+1) * jetSum b.box.b (width b h W.loss) := by
   refine ⟨trimmed W, Module.Finite.span_of_finite _ (Set.finite_range _), fits W, ?_⟩
   rw [trimmed, finrank_span_eq_card ((column_li b h).comp _ (base W).injective)]
@@ -102,12 +299,12 @@ theorem ambient :
   intro k _
   rw [← Fin.sum_univ_eq_sum_range]
 end
-end Koala6971.TrimBank
+end Koala6993.TrimBank
 end
 -- Layer6971PoleCounts
 section
 set_option Elab.async false
-namespace Koala6971.TrimBank
+namespace Koala6993.TrimBank
 open Finset K1_13 K1_13_4_2 K1_13_4_2_3 K1_13_4_2_3_1
 open scoped BigOperators
 set_option maxRecDepth 24000
@@ -162,7 +359,7 @@ theorem sumN_eq (f : ℕ → ℕ) (n : ℕ) : sumN f n=∑ i∈range n, f i := b
 theorem sumN_add (f : ℕ → ℕ) (m n : ℕ) :
     sumN f (m+n)=sumN f m+sumN (fun i=>f (m+i)) n := by
   simp only [sumN_eq,Finset.sum_range_add]
-end Koala6971.TrimBank
+end Koala6993.TrimBank
 end
 -- Layer6971LayerCard
 section
@@ -171,7 +368,7 @@ section Merged_Layer6971IndexCard
 set_option Elab.async false
 namespace Koala6971.IndexCard
 open Finset K1_13 K1_13_4_2 K1_13_4_2_3 K1_13_4_2_3_1
-open Koala6971.TrimBank
+open Koala6993.TrimBank
 open scoped BigOperators
 theorem excess_prefix (n s : ℕ) : (∑ i ∈ range n, (i-s)) = tri (n-s) := by
   by_cases h : n≤s
@@ -250,7 +447,7 @@ end Koala6971.IndexCard
 end Merged_Layer6971IndexCard
 set_option Elab.async false
 namespace Koala6971.IndexCard
-open K1_13 Koala6971.TrimBank
+open K1_13 Koala6993.TrimBank
 private theorem tri_choose (n : ℕ) : tri n = n.choose 2 := (Nat.choose_two_right n).symm
 private theorem tri_succ (n : ℕ) : tri (n+1) = tri n+n := by
   rw [tri_choose,tri_choose,Nat.choose_succ_succ',Nat.choose_one_right,add_comm]
@@ -301,7 +498,7 @@ end Merged_Layer6971IndexPrefix
 set_option Elab.async false
 namespace Koala6971.LayerCard
 open K1_13 K1_13_4_2 K1_13_4_2_3 K1_13_4_2_3_1 Finset
-open Koala6971.TrimBank Koala6971.IndexCard
+open Koala6993.TrimBank Koala6971.IndexCard
 open scoped BigOperators
 private noncomputable def w (a : Shape) (q : ℕ) (s : Slot a q) : ℕ := weight (exponent a q s)
 private theorem bound (a : Shape) (q : ℕ) (s : Slot a q) : w a q s ≤ a.j := by

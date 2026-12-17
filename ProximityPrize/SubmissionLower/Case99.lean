@@ -1,16 +1,23 @@
 import ProximityPrize.SubmissionLower.Cover99
+
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 20000
 noncomputable section
 namespace Koala6980.Height2415
 open Polynomial Finset
-open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6969Fat
+open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6993Fat
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight MixedOrder PairOrders CommonPair
 open P0_9_4 (line eval_line coeff_contact order_of_locator_lines translate_map)
 open P3_6_4 (moving_lower total_prod index_prod eval_prod_factor_ne_zero resultant_taylor_formal)
-open Koala6971.HeightContact (seed_motion filteredRows)
-open Koala6971.HeightFactors
+open Koala6993.HeightContact (seed_motion filteredRows)
+open Koala6993.HeightFactors
 open Koala6979.Finish14
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
@@ -28,8 +35,8 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
     (useV:∀ γ∈Γ,∀ f∈D.moving, f∉A →
       MvPolynomial.eval (atPoint (inclConst (P.z γ)) (trajectory (extend (s γ)))) f = 0 →
       V ∈ RingHom.ker (MvPolynomial.eval (trajectory (extend (s γ)))) ^ K99 i)
-    (hOrders:∀γ∈Γ,OrderAtHeight80 2427 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3216069 ∧
-        OrderAtHeight80 2427 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)) :
+    (hOrders:∀γ∈Γ,OrderAtHeight80 2411 F (inclConst (P.z γ)) (trajectory (extend (s γ))) 3174538 ∧
+        OrderAtHeight80 2411 G (inclConst (P.z γ)) (trajectory (extend (s γ))) (rhs99 i)) :
     Joined99 Γ s := by
   classical
   obtain ⟨Q,hQ,qt,qi,avoid⟩:=cover99 D A sub lim hlow hi hf tb tj
@@ -66,7 +73,7 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
     exact mul_ne_zero (mul_ne_zero hp (Finset.prod_ne_zero_iff.mpr
       fun f hf => pow_ne_zero _ (hfixed f hf))) (Finset.prod_ne_zero_iff.mpr
       fun f hf => pow_ne_zero _ (hmoving f hf))
-  have ho:OrderAtHeight80 2427 D.left a y 3216069 ∧ OrderAtHeight80 2427 D.right a y (rhs99 i):=by
+  have ho:OrderAtHeight80 2411 D.left a y 3174538 ∧ OrderAtHeight80 2411 D.right a y (rhs99 i):=by
     refine ⟨mixedOrder80_cancel (by decide) C₀ D.left a y _ hC ?_,
       mixedOrder80_cancel (by decide) C₀ D.right a y _ hC ?_⟩
     · simpa only [C₀,← D.left_eq] using (hOrders γ hγ).1
@@ -86,8 +93,8 @@ theorem conclude99 (P:PoleData Γ s) {i:ℕ} (hi:i≤5) {F G:GenericRow}
   rw [← hline,← resultant_taylor_formal _ _ (C a)
     (natDegree_map_le.trans J.degree_left.le) (natDegree_map_le.trans J.degree_right.le)]
   exact ray99 i hi _ _
-    (line_order80 2427 (pad D.left J.a) a y v _ (order80_pad J.a ho.1))
-    (line_order80 2427 (pad D.right J.b) a y v _ (order80_pad J.b ho.2))
+    (line_order80 2411 (pad D.left J.a) a y v _ (order80_pad J.a ho.1))
+    (line_order80 2411 (pad D.right J.b) a y v _ (order80_pad J.b ho.2))
 
 end Koala6980.Height2415
 end

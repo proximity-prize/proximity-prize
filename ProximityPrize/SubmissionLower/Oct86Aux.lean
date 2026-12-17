@@ -21,7 +21,7 @@ open Lower6960.PrefixRows (Common)
 
 open KoalaRect (rectEvaluated rectComplete)
 open Koala6978.RectHelper (rectEvaluated_subbox_le)
-def side (u : ℕ) : ℕ := if u ≤ 56038 then u else 95824
+def side (u : ℕ) : ℕ := if u ≤ 46538 then u else 81298
 def auxBox (u : ℕ) : Fin 2 → ℕ := fun _ => side u
 theorem side_le {u v : ℕ} (h : u ≤ v) : side u ≤ side v := by
   unfold side; split_ifs <;> omega
@@ -48,6 +48,44 @@ private theorem width {h N:ℕ} {s:Shape} (nz:0<N) (wide:s.B*(131071-h)≤N) :
   intro q hq j _
   rw [Nat.sub_add_cancel nz]
   exact (Nat.mul_le_mul_right _ hq).trans (wide.trans (Nat.le_add_right N j))
+
+/- Generic lemmas and bank data adapted from gunjoh001, Apache-2.0,
+submission 8991a39f-a753-47cb-aeb3-6ecbe7f1583e. -/
+theorem exists_single_of_volume (b : P1_7.Bank) (top x y : ℕ) (xy : x ≤ y)
+    (yu : y ≤ b.shape.U) (i : Fin 2) {h : ℕ} (hp : 0 < h)
+    (hl : h ≤ 131070) {D : PoleData h} (Crt : CRTLift D) (word : I → L)
+    (rank : P3_7_1.BankOK b) (hw : b.shape.B * (131071 - h) < top)
+    (pos' : area3 b.shape.U x y * b.nodeRows + h * (x + y + 2) * b.poleMoment <
+      area3 b.shape.U x y * shapeSum b.shape (fun q j => top + j - q * (131071 - h))) :
+    ∃ P ∈ rectEvaluated Crt word b.shape (top - 1) (byAxis i x y), P ≠ 0 := by
+  have nz : 0 < top := (Nat.zero_le _).trans_lt hw
+  have box : ∀ z, byAxis i x y z ≤ b.shape.U := by
+    intro z; unfold byAxis; split <;> omega
+  have floor := rectRankFloor hp hl (hl.trans_lt (by decide)) Crt word b.shape (top-1)
+    (byAxis i x y) box rank.moment.2 (width nz hw.le) rank.nodes.le rank.moment.1
+  rw [Nat.sub_add_cancel nz, area_axis, debit_axis] at floor
+  have hsum_pos : 0 < ∑ t ∈ range (top),
+      Module.finrank FX (KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y)) := by
+    omega
+  obtain ⟨t, ht, hpos_t⟩ : ∃ t ∈ range (top),
+      0 < Module.finrank FX (KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y)) := by
+    by_contra hno
+    push Not at hno
+    have h0 : ∑ t ∈ range (top),
+        Module.finrank FX (KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y)) = 0 :=
+      Finset.sum_eq_zero fun t ht => Nat.eq_zero_of_le_zero (hno t ht)
+    omega
+  have hnt : Nontrivial (KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y)) :=
+    Module.nontrivial_of_finrank_pos hpos_t
+  obtain ⟨⟨P, hP⟩, hPne⟩ := exists_ne (0 : KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y))
+  have ht_le : t ≤ (top) - 1 := by have := mem_range.mp ht; omega
+  have hmono : KoalaRect.rectEvaluated Crt word b.shape t (byAxis i x y) ≤
+      KoalaRect.rectEvaluated Crt word b.shape (top - 1) (byAxis i x y) := by
+    apply Submodule.span_mono
+    apply Set.image_mono
+    intro Q hQ
+    exact ⟨K1_14_1.complete_mono Crt word rfl rfl rfl le_rfl ht_le hQ.1, hQ.2⟩
+  exact ⟨P, hmono hP, fun h0 => hPne (Subtype.ext h0)⟩
 
 theorem exists_single (b:Request) (x y:ℕ) (xy:x≤y) (yu:y≤b.shape.U) (i:Fin 2)
     {h:ℕ} (hp:0<h) (hl:h≤131070) {D:PoleData h} (Crt:CRTLift D) (word:I→L)
@@ -93,14 +131,14 @@ theorem exists_aux (b:Request) (x y:ℕ) (xy:x≤y) (yu:y≤b.shape.U) (hc:y≤s
   exact ⟨P,sub_axis Crt word 0 xy hc mem,nz⟩
 
 theorem cert_margin (q:Request) {x y :ℕ} {ends:List ℕ}
-    (c:Cover (Check q x y) 2659 2415 ends) (hn:q.shape.J<131071-2659) (hs:0<q.slope)
-    {h:ℕ} (lo:2415≤h) (hi:h≤2659) : Margin q x y h := by
+    (c:Cover (Check q x y) 2619 2402 ends) (hn:q.shape.J<131071-2619) (hs:0<q.slope)
+    {h:ℕ} (lo:2402≤h) (hi:h≤2619) : Margin q x y h := by
   obtain ⟨l,r,lh,hr,rl,ck⟩ := covered c lo hi
   exact positive q x y (by omega) lh hr (hn.trans_le (Nat.sub_le_sub_left rl _)) hs ck
 
 theorem avoid_aux (row:Request) {x y:ℕ} (xy:x≤y) (yu:y≤row.shape.U) (hc:y≤side row.shape.U)
     (rank:P3_7_1.BankOK row.bank) (seedChar:row.shape.U<K1.p)
-    {h:ℕ} (lo:2415≤h) (hi:h≤2659) (hw:row.shape.B*(131071-h)<row.top h) (m:Margin row x y h)
+    {h:ℕ} (lo:2402≤h) (hi:h≤2619) (hw:row.shape.B*(131071-h)<row.top h) (m:Margin row x y h)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L) {G:Jet} (M:HelperPhysicalModel.Model Crt G)
     (irr:Irreducible G) (sl:0<G.natDegree) (us:UsesSeed G) (jd:row.jet≤jetDegree G)
     (sd:row.slope≤G.natDegree)
@@ -121,29 +159,29 @@ theorem shrunk (bank : P1_7.Bank) (reserve deg wt sd otherWt lo0 hi0 : ℕ)
     (ends : List ℕ) {x y : ℕ} (xy : x ≤ y) (yu : y ≤ bank.shape.U) (hc : y ≤ side bank.shape.U)
     (hr : P3_7_1.BankOK bank) (hJ : bank.shape.J < 131071 - hi0) (hU : bank.shape.U < p)
     (hloPos : 0 < lo0) (hhiMax : hi0 ≤ 131070) (hres : 2 * reserve ≤ bank.shape.B)
-    (hw : WidthGuard bank 179516 lo0 reserve)
+    (hw : WidthGuard bank 179536 lo0 reserve)
     (hcov : Cover (Check ⟨bank, reserve, deg + 1, 2, wt + otherWt, sd + 1⟩ x y) hi0 lo0 ends)
     {h : ℕ} (lo : lo0 ≤ h) (hi : h ≤ hi0)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     {G : Jet} (phys : HelperPhysicalModel.Model Crt G)
-    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
+    (hcom : Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179536 h reserve - 1)
         (auxBox bank.shape.U)) G)
     (jd : deg ≤ jetDegree G)
     (wd : wt ≤ RawPhysicalDegree.weight (131071 - h) (131071 - h - 1) phys.raw)
     (ud : sd ≤ seedDegree G) (other : otherWt ≤ 131071 - h - 1) :
-    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
+    (∃ H ∈ KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179536 h reserve - 1)
         (auxBox bank.shape.U), H ≠ 0) ∧
     (∀ Q₁ Q₂,
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179536 h reserve - 1)
           (auxBox bank.shape.U)) Q₁ →
-      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179516 h reserve - 1)
+      Common (KoalaRect.rectEvaluated Crt word bank.shape (cutoffCount bank.shape 179536 h reserve - 1)
           (auxBox bank.shape.U)) Q₂ →
       IsRelPrime Q₁ Q₂ → False) := by
   obtain ⟨a, b, ha, hb, _, htri⟩ := covered hcov lo hi
   have hp : 0 < h := by omega
   have hl : h ≤ 131070 := by omega
-  have hwide := HelperSource.width_at_height bank 179516 lo0 h reserve lo (by omega) hres hw
-  have hnz : 0 < cutoffCount bank.shape 179516 h reserve := (Nat.zero_le _).trans_lt hwide
+  have hwide := HelperSource.width_at_height bank 179536 lo0 h reserve lo (by omega) hres hw
+  have hnz : 0 < cutoffCount bank.shape 179536 h reserve := (Nat.zero_le _).trans_lt hwide
   let req : Request := ⟨bank, reserve, deg+1, 2, wt+otherWt, sd+1⟩
   have hm := positive req x y hp ha hb (hJ.trans_le (by omega)) (by decide : 0 < (2:ℕ)) htri
   constructor

@@ -1324,7 +1324,7 @@ structure Probe where
   ends:List ℕ
 
 abbrev charge (b:P1_7.Bank) (q:ℕ) (g:Point):Request :=
-  ⟨b,q-1,g.b,g.j,128411*g.b,g.u⟩
+  ⟨b,q-1,g.b,g.j,128451*g.b,g.u⟩
 
 abbrev ceiling (t:Shape) (q h:ℕ):ℕ:=cutoffCount t agreement h (q-1)
 
@@ -1341,14 +1341,14 @@ abbrev Bank.push (u:Bank) (q:ℕ) (Crt:CRTLift D) (word:K1.I→L):Jet→Prop:=
   Force Crt word u.shape (ceiling u.shape q h) u.side
 
 def Bank.Fit (u:Bank) (q:ℕ):Prop :=
-  u.shape.J<128412 ∧ u.shape.U<K1.p ∧ q≤u.shape.J ∧
-  2*(q-1)≤u.shape.B ∧ WidthGuard u.base agreement 2415 (q-1)
+  u.shape.J<128452 ∧ u.shape.U<K1.p ∧ q≤u.shape.J ∧
+  2*(q-1)≤u.shape.B ∧ WidthGuard u.base agreement 2402 (q-1)
 
 instance (u:Bank) (q:ℕ):Decidable (u.Fit q):=by unfold Bank.Fit WidthGuard;infer_instance
 
 def fits (u:Bank) (q:ℕ) (p:Probe):Prop :=
   p.x≤p.y ∧ p.y≤u.side ∧ p.y≤u.shape.U ∧ Tail (charge u.base q p.dir) ∧
-    Oct86.test (charge u.base q p.dir) p.x p.y 2659 2415 p.ends=true
+    Oct86.test (charge u.base q p.dir) p.x p.y 2619 2402 p.ends=true
 
 instance (u:Bank) (q:ℕ) (p:Probe):Decidable (fits u q p):=by unfold fits;infer_instance
 
@@ -1362,17 +1362,17 @@ theorem grade_mul (p:P≠0) (q:Q≠0):grade (P*Q)=
   simp only [grade,K1_14_2_2_2_1.jetDegree_mul p q,natDegree_mul p q,K1_14_2_2_2_1.seedDegree_mul p q]
 
 theorem exclude {u:Bank} {p:Probe} (good:P3_7_1.BankOK u.base)
-    (lo:2415≤h) (hi:h≤2659) (fit:u.Fit q) (hit:fits u q p)
+    (lo:2402≤h) (hi:h≤2619) (fit:u.Fit q) (hit:fits u q p)
     (nz:P≠0) (push:u.push q Crt word P) (ge:Above p.dir (grade P)):False:=by
   let row:=charge u.base q p.dir
   obtain ⟨xy,ys,yu,sl,tf⟩:=hit
   obtain ⟨l,r,lh,hr,rl,ck⟩:=covered (Oct86.cover tf) lo hi
   have narrow:u.shape.J<131071-r:=fit.1.trans_le (by omega)
   have mar:Margin row p.x p.y h:=Layer89.positive row p.x p.y (by omega) lh hr narrow sl ck
-  have hw:=Lower6960.HelperSource.width_at_height u.base agreement 2415 h (q-1)
+  have hw:=Lower6960.HelperSource.width_at_height u.base agreement 2402 h (q-1)
     lo (by omega) fit.2.2.2.1 fit.2.2.2.2
   have hwt:row.weight≤(131071-h-1)*jetDegree P:=by
-    exact Nat.mul_le_mul (by omega:128411≤131071-h-1) ge.1
+    exact Nat.mul_le_mul (by omega:128451≤131071-h-1) ge.1
   apply Layer89.contradiction row p.x p.y xy yu (by omega) (by omega) Crt word nz
     ge.2.2 ge.1 ge.2.1 hwt good.moment.2 ((Nat.zero_le _).trans_lt hw)
     hw.le good.nodes.le good.moment.1 mar
@@ -1380,7 +1380,7 @@ theorem exclude {u:Bank} {p:Probe} (good:P3_7_1.BankOK u.base)
   exact push _ (fun j=>by unfold byAxis;split <;>omega) W hW
 
 theorem extract {u:Bank} {p:Probe} (good:P3_7_1.BankOK u.base)
-    (lo:2415≤h) (hi:h≤2659) (fit:u.Fit q) (hit:fits u q p)
+    (lo:2402≤h) (hi:h≤2619) (fit:u.Fit q) (hit:fits u q p)
     (ir:Irreducible f) (us:UsesSeed f) (ge:Above p.dir (grade f)):
     ∃Q:Jet,u.value q Crt word Q∧¬f∣Q:=by
   by_contra! no
@@ -1392,7 +1392,7 @@ def OrdinaryOK (u:Bank) (q:ℕ) (a c:Probe):Prop:=
 instance (u:Bank) (q:ℕ) (a c:Probe):Decidable (OrdinaryOK u q a c):=by unfold OrdinaryOK;infer_instance
 
 theorem ordinary {u:Bank} {a c:Probe} (good:P3_7_1.BankOK u.base)
-    (lo:2415≤h) (hi:h≤2659) (fit:u.Fit q)
+    (lo:2402≤h) (hi:h≤2619) (fit:u.Fit q)
     (proof:OrdinaryOK u q a c) :
     Stage.Ordinary P u.shape q (u.value q Crt word):=by
   intro f ir _ us jp _ no

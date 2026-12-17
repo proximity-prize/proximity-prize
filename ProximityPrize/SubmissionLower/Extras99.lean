@@ -1,26 +1,33 @@
 import ProximityPrize.SubmissionLower.Det99
+
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 20000
 noncomputable section
 namespace Koala6980.Height2415
 open Polynomial Finset
-open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6969Fat
+open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6993Fat
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight MixedOrder PairOrders CommonPair
 open P0_9_4 (line eval_line coeff_contact order_of_locator_lines translate_map)
 open P3_6_4 (moving_lower total_prod index_prod eval_prod_factor_ne_zero resultant_taylor_formal)
-open Koala6971.HeightContact (seed_motion filteredRows)
-open Koala6971.HeightFactors
+open Koala6993.HeightContact (seed_motion filteredRows)
+open Koala6993.HeightFactors
 open Koala6979.Finish14
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
 
 variable {w:I → K} {Γ: Finset K} {s:K → Polynomial K}
 abbrev Agree99 (w:I → K) (Γ:Finset K) (s:K → Polynomial K) :=
-  ∀ γ ∈ Γ,∃ T:Finset I,179516 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i
+  ∀ γ ∈ Γ,∃ T:Finset I,179506 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i
 
 theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
-    (hh:P.H.natDegree ≤ 2427) {i r n c t:ℕ}
+    (hh:P.H.natDegree ≤ 2411) {i r n c t:ℕ}
     (f:GenericRow) (hi:Irreducible f) (ha:0 < jetTotal f)
     (hu:0 < seedDegree f) (hj:jetIndex f=2)
     (ht:conditions99 (jetTotal f) (seedDegree f) i r n c t) :
@@ -34,7 +41,7 @@ theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
   obtain ⟨_,_,_,hrn,hbnd,hjnd,acc,cost,low,_⟩:=ht
   have rank := second99 w P L hh acc
   obtain ⟨Q,hQ,havoid⟩ :
-      ∃ Q ∈ filteredRows w P L 2427 t,¬ f ∣ toGeneric Q := by
+      ∃ Q ∈ filteredRows w P L 2411 t,¬ f ∣ toGeneric Q := by
     by_contra! h
     have hh:=single99 (plan99 t c) rank hi ha hu h
     have hn:=hh.mix rfl (jetTotal f-1) 2 (seedDegree f) hu le_rfl (by omega) hj.ge le_rfl
@@ -64,9 +71,9 @@ theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
     rw [lowerIndex_eq_weighted] at H ⊢
     exact (MvPolynomial.weightedTotalDegree_pow_le _ R n).trans (by rw [mul_comm];exact Nat.mul_le_mul_right _ H)
   · intro γ hγ hz
-    let d:=903324512-t
+    let d:=903274192-t
     have ord:=filtered_order_80L (d:=d) hw P L hh (by unfold d;omega) Q hQ hγ
-    have ho:=aux_order99 2427 f G (inclConst (P.z γ)) (trajectory (extend (s γ)))
+    have ho:=aux_order99 2411 f G (inclConst (P.z γ)) (trajectory (extend (s γ)))
       (by decide) (by decide) hu hz r d (by unfold d;omega) ord
     have hmem:=lower_order_mem ho
     apply Ideal.pow_le_pow_right hrn

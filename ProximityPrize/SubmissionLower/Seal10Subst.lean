@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.MiddleRanks116
+import ProximityPrize.SubmissionLower.Order2OctSupply87
 import ProximityPrize.SubmissionLower.Seal10Escape
 import ProximityPrize.SubmissionLower.Z6969Pack0534
 import ProximityPrize.SubmissionLower.Far6978Chart
@@ -571,10 +571,8 @@ open K1_14 (L FX Equation Jet atX liftPoly jetAt triangle)
 open K1_14_1 (PoleData CRTLift MarkResidues nodeL)
 open K1_14_2_2_2_1 (jetDegree seedDegree seedDegree_le)
 open Koala6971.Order2
-open Koala6979.Solve09.Order2Peel (evaluated2_sum_ge_peel)
-open Koala6979.Solve09 (rankCap_62_85_23)
-open Koala6978.Order2SmallSeal83 (sumSlots2_85_23 sumOrd2_85_23 sumDeg2_85_23
-  poleMoment2_85_23 sumJetBC2_85_23 escape_of_supply_gt_avoid2)
+open Koala6978.Order2SmallSeal83 (sumSlots2_82_23 sumOrd2_82_23 sumDeg2_82_23
+  sumJetBC2_82_23 escape_of_supply_gt_avoid2)
 open Koala6978.Order2UpperSeal83 (clearedSubstGen clearedSubstGen_ne_zero
   clearedSubstGen_seedDegree_le evaluate_clearedSubstGen evalJet2_centerEval2)
 open Koala6978.Band78.Order2SmallSeal83 (clearedSubstGen_natDegree_le_gen)
@@ -585,50 +583,82 @@ open scoped Polynomial BigOperators Differential
 attribute [local instance] Research6966.GenericPhysicalCentre.physical
   Research6966.GenericPhysicalCentre.seeds
 
-private theorem rank_balance {h raw rows : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
-    (volume : raw + (131071 - h) * 558740 = 11129992 * 11622 + 172224)
-    (supply : 1165101 * raw ≤
-      262144 * (1165101 * 214968) + 2 * h * 1526 * 31239858 + rows) :
-    3 * h * 1165101 * 129610 + 1 ≤ rows := by
+private def sumRangeS (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => sumRangeS f n + f n
+
+private theorem sumRangeS_eq (f : ℕ → ℕ) (n : ℕ) :
+    sumRangeS f n = ∑ k ∈ Finset.range n, f k := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [sumRangeS, ih, Finset.sum_range_succ]
+
+private theorem shell_extra : extra91 82 23 = 962 := by
+  have eq : extra91 82 23 =
+      sumRangeS (fun q => sumRangeS (fun r =>
+        slotCount2 q r * (r+7-(82+23-q))) (min 23 (2*q)+1)) 83 := by
+    rw [sumRangeS_eq]; unfold extra91
+    apply Finset.sum_congr rfl; intro q _; rw [sumRangeS_eq]
+  rw [eq]; decide +kernel
+
+private theorem shell_moment : moment89 82 23 = 19518697 := by
+  have eq : moment89 82 23 =
+      sumRangeS (fun q => sumRangeS (fun r =>
+        slotCount2 q r * ((82+23-q-(r+7))*(82-q))) (min 23 (2*q)+1)) 83 := by
+    rw [sumRangeS_eq]; unfold moment89
+    apply Finset.sum_congr rfl; intro q _; rw [sumRangeS_eq]
+  rw [eq]; decide +kernel
+
+set_option maxHeartbeats 5000000 in
+private theorem peel_cost :
+    ProximityPrize.SubmissionLower.PeelRankLB.peelLB 2 60 82 23 = 199368 := by
+  rw [Koala6974.Order2Peel.peelLB_2_eq_fast]
+  decide +kernel
+
+private theorem rank_balance {h raw rows : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017)
+    (volume : raw + (131071 - h) * 519428 = 10771560 * 11154 + 165126)
+    (supply : 615736 * raw ≤
+      262144 * (615736 * 199368) + 2 * h * (615736 * 962 + 1067 * 19518697) + rows) :
+    3 * h * 617716 * 124228 + 1 ≤ rows := by
   omega
 
 /-- The sum of evaluated ranks covers the entire Jacobian avoidance cost,
-with a uniform positive reserve attained in the estimate at height 2660. -/
-theorem rank_supply {h : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
+with a uniform positive reserve attained in the estimate at height 2620. -/
+theorem rank_supply {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L) :
-    3 * h * triangle 1525 * sumJetBC2 85 23 + 1 ≤
-      ∑ W ∈ Finset.range (62 * 179516),
-        Module.finrank FX (evaluated2 Crt word 62 85 23 1525 W) := by
-  have hw : rawWidthCond2 h 85 23 11129991 := by
+    3 * h * triangle 1110 * Koala6971.Order2.Seal83.sumJetBC2 82 23 + 1 ≤
+      ∑ W ∈ Finset.range (60 * 179526),
+        Module.finrank FX (evaluated2 Crt word 60 82 23 1110 W) := by
+  have hw : rawWidthCond2 h 82 23 10771559 := by
     intro q hq r _
-    have bound : q * (131071 - h) ≤ 85 * (131071 - 2660) :=
+    have bound : q * (131071 - h) ≤ 82 * (131071 - 2620) :=
       Nat.mul_le_mul hq (by omega)
     omega
-  have volume := rawSlotVolume2_eq hw
-  rw [sumDeg2_85_23, sumSlots2_85_23, sumOrd2_85_23] at volume
-  have supply := evaluated2_sum_ge_peel (hpos := by omega)
+  have volume := Koala6971.Order2.Seal83.rawSlotVolume2_eq hw
+  rw [sumDeg2_82_23, sumSlots2_82_23, sumOrd2_82_23] at volume
+  have supply := evaluated2_sum_ge_clip87 (hpos := by omega)
     (hchar := by change h < 2130706433; omega) (hhi := by omega)
-    Crt word (m := 62) (U := 1525) hw
+    Crt word (m := 60) (U := 1110) (x := 1066) (by decide) hw
   have nodes : Fintype.card I = 262144 := Fintype.card_fin (2 ^ 18)
-  have seeds : triangle 1525 = 1165101 := by unfold triangle; norm_num
-  unfold rawVolume2 at supply
-  rw [nodes, seeds, rankCap_62_85_23, poleMoment2_85_23,
-    show 11129991 + 1 = 62 * 179516 from rfl] at supply
-  rw [seeds, sumJetBC2_85_23]
+  have seeds : triangle 1110 = 617716 := by unfold triangle; norm_num
+  rw [nodes, show Oct86.area3 1110 1066 1066 = 615736 from rfl,
+    peel_cost, shell_extra, shell_moment,
+    show 10771559 + 1 = 60 * 179526 from rfl] at supply
+  rw [seeds, sumJetBC2_82_23]
   exact rank_balance lo hi volume supply
 
 /-- The escaping polynomial lies in the original complete space on the
 given chart, so it retains contact at the same cutoff. -/
-theorem escape {h : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
+theorem escape {h : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (G : Jet) (hJ : jacDet G ≠ 0) :
-    ∃ W < 62 * 179516, ∃ Q ∈ complete2 Crt word 62 85 23 1525 W,
+    ∃ W < 60 * 179526, ∃ Q ∈ complete2 Crt word 60 82 23 1110 W,
       substEval2 G (centerEval2 Q) ≠ 0 := by
-  have shift : 3 * h * 23 ≤ 62 * 179516 := by omega
+  have shift : 3 * h * 23 ≤ 60 * 179526 := by omega
   have hs := rank_supply lo hi Crt word
-  have strict : 3 * h * triangle 1525 * sumJetBC2 85 23 <
-      ∑ W ∈ Finset.range (62 * 179516),
-        Module.finrank FX (evaluated2 Crt word 62 85 23 1525 W) :=
+  have strict : 3 * h * triangle 1110 * Koala6971.Order2.Seal83.sumJetBC2 82 23 <
+      ∑ W ∈ Finset.range (60 * 179526),
+        Module.finrank FX (evaluated2 Crt word 60 82 23 1110 W) :=
     lt_of_lt_of_le (Nat.lt_add_of_pos_right (by decide : 0 < 1)) hs
   exact escape_of_supply_gt_avoid2
     (by change 23 < 2130706433; decide) shift Crt word strict G hJ
@@ -637,9 +667,9 @@ theorem escape {h : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
 is at most 34. The seed bound holds for the entire coefficient. -/
 theorem projection_support {h W : ℕ} {D : PoleData h}
     (Crt : CRTLift D) (word : I → L) {P : Jet2}
-    (inside : P ∈ evaluated2 Crt word 62 85 23 1525 W) :
-    ∀ e ∈ P.support, grade2 e ≤ 85 ∧ e 1 + 3 * e 2 ≤ 34 ∧
-      (P.coeff e).totalDegree ≤ 1525 := by
+    (inside : P ∈ evaluated2 Crt word 60 82 23 1110 W) :
+    ∀ e ∈ P.support, grade2 e ≤ 82 ∧ e 1 + 3 * e 2 ≤ 34 ∧
+      (P.coeff e).totalDegree ≤ 1110 := by
   have filt := evaluated2_le_jet2Filt Crt word inside
   intro e he
   have hn : P.coeff e ≠ 0 := MvPolynomial.mem_support_iff.mp he
@@ -664,11 +694,11 @@ theorem project_row {h W a s : ℕ} {D : PoleData h} {G : Jet}
     (Crt : CRTLift D) (word : I → L)
     (ha : 2 ≤ a) (slope : G.natDegree = 1)
     (grade : jetDegree G ≤ a) (seed : seedDegree G ≤ s)
-    {P : Jet2} (inside : P ∈ evaluated2 Crt word 62 85 23 1525 W)
+    {P : Jet2} (inside : P ∈ evaluated2 Crt word 60 82 23 1110 W)
     (escaped : substEval2 G P ≠ 0) :
     let H := clearedSubstGen G 34 P
-    H ≠ 0 ∧ H.natDegree ≤ 85 + 34 * (a - 1) ∧
-      (∀ i, (H.coeff i).totalDegree ≤ 1525 + 34 * s) ∧
+    H ≠ 0 ∧ H.natDegree ≤ 82 + 34 * (a - 1) ∧
+      (∀ i, (H.coeff i).totalDegree ≤ 1110 + 34 * s) ∧
       ∀ (z : K) (S : Polynomial K), jetAt G z S = 0 →
         evaluate (NativeSurfaceCount.label z) (atX S) H =
           (2 * evaluate (NativeSurfaceCount.label z) (atX S) (G.coeff 1)) ^ 34 *
@@ -683,7 +713,7 @@ theorem project_row {h W a s : ℕ} {D : PoleData h} {G : Jet}
   have caps := projection_support Crt word inside
   have denom : ∀ e ∈ P.support, e 1 + 3 * e 2 ≤ 34 := fun e he => (caps e he).2.1
   refine ⟨clearedSubstGen_ne_zero G 34 P lead denom escaped, ?_, ?_, ?_⟩
-  · rw [Nat.add_comm 85, Nat.mul_comm 34]
+  · rw [Nat.add_comm 82, Nat.mul_comm 34]
     exact clearedSubstGen_natDegree_le_gen ha grade (fun e he => (caps e he).1) denom
   · exact clearedSubstGen_seedDegree_le seed (fun e he => (caps e he).2.2) denom
   · intro z S root
@@ -691,20 +721,20 @@ theorem project_row {h W a s : ℕ} {D : PoleData h} {G : Jet}
 
 /-- One nonzero equation serves all incident marks compatible with this
 chart and word. The hit sets may differ from one mark to the next. -/
-theorem terminal_projection {h a s : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
+theorem terminal_projection {h a s : ℕ} (lo : 2620 ≤ h) (hi : h ≤ 3017)
     {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (nodes : ∀ j i, (D.block j).eval (nodeL i) ≠ 0)
     {G : Jet} (ha : 2 ≤ a) (slope : G.natDegree = 1)
     (grade : jetDegree G ≤ a) (seed : seedDegree G ≤ s) (hJ : jacDet G ≠ 0) :
-    ∃ H : Equation, H ≠ 0 ∧ H.natDegree ≤ 85 + 34 * (a - 1) ∧
-      (∀ i, (H.coeff i).totalDegree ≤ 1525 + 34 * s) ∧
+    ∃ H : Equation, H ≠ 0 ∧ H.natDegree ≤ 82 + 34 * (a - 1) ∧
+      (∀ i, (H.coeff i).totalDegree ≤ 1110 + 34 * s) ∧
       ∀ (z : K) (S : Polynomial K), MarkResidues D z S →
         (liftPoly S).natDegree ≤ 131071 + h →
-        ∀ hits : Finset I, 179516 ≤ hits.card →
+        ∀ hits : Finset I, 179526 ≤ hits.card →
           (∀ i ∈ hits, (liftPoly S).eval (nodeL i) = word i) →
           jetAt G z S = 0 → evaluate (NativeSurfaceCount.label z) (atX S) H = 0 := by
   obtain ⟨W, hW, Q, hQ, escaped⟩ := escape lo hi Crt word G hJ
-  have inside : centerEval2 Q ∈ evaluated2 Crt word 62 85 23 1525 W :=
+  have inside : centerEval2 Q ∈ evaluated2 Crt word 60 82 23 1110 W :=
     Submodule.subset_span ⟨Q, hQ, rfl⟩
   obtain ⟨hn, hd, hs, hev⟩ := project_row Crt word ha slope grade seed inside escaped
   refine ⟨clearedSubstGen G 34 (centerEval2 Q), hn, hd, hs, ?_⟩
@@ -714,13 +744,13 @@ theorem terminal_projection {h a s : ℕ} (lo : 2660 ≤ h) (hi : h ≤ 3059)
 
 /-- The family itself supplies the adjacent pole chart. No additional
 regularity or generic-position assumption on the marks is needed. -/
-theorem equation_of_family {u del} {M : P1.ModelAt 34183 u del} {Γ : Finset K}
-    (F : P1.FamilyAt 179516 M Γ)
-    (lo : 2660 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 3059)
+theorem equation_of_family {u del} {M : P1.ModelAt 34163 u del} {Γ : Finset K}
+    (F : P1.FamilyAt 179526 M Γ)
+    (lo : 2620 ≤ M.overhead.toNat) (hi : M.overhead.toNat ≤ 3017)
     {G : Jet} {a s : ℕ} (ha : 2 ≤ a) (slope : G.natDegree = 1)
     (grade : jetDegree G ≤ a) (seed : seedDegree G ≤ s) (hJ : jacDet G ≠ 0) :
-    ∃ H : Equation, H ≠ 0 ∧ H.natDegree ≤ 85 + 34 * (a - 1) ∧
-      (∀ i, (H.coeff i).totalDegree ≤ 1525 + 34 * s) ∧
+    ∃ H : Equation, H ≠ 0 ∧ H.natDegree ≤ 82 + 34 * (a - 1) ∧
+      (∀ i, (H.coeff i).totalDegree ≤ 1110 + 34 * s) ∧
       ∀ γ ∈ Γ, jetAt G (M.label γ) (F.scalar γ) = 0 →
         evaluate (NativeSurfaceCount.label (M.label γ)) (atX (F.scalar γ)) H = 0 := by
   obtain ⟨D, ⟨Crt⟩, nodes, residues⟩ := Lower6960.Far6978PoleChart.of_family M F

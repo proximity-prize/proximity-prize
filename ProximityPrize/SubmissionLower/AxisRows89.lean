@@ -41,18 +41,18 @@ theorem source {h:ℕ} {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
   exact hj.not_ge (cap j i hn).2.1
 
 theorem retained {h:ℕ} (lhs:0<h) {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L)
-    (geo:Parent q) (pass:TerminalBanks.Pass Crt word 179516 envelope q)
-    {W:ℕ} (w:W<plan.m*179516)
+    (geo:Parent q) (pass:TerminalBanks.Pass Crt word 179536 envelope q)
+    {W:ℕ} (w:W<plan.m*179536)
     (a:P ∈ rectEvaluated Crt word plan W box) :
-    OrderAt q P (rectPower 179516 h plan W) := by
-  let r:=(plan.m*179516-1-W)/(2*h)
-  have eq:rectPower 179516 h plan W=r+1:=Nat.add_comm ..
+    OrderAt q P (rectPower 179536 h plan W) := by
+  let r:=(plan.m*179536-1-W)/(2*h)
+  have eq:rectPower 179536 h plan W=r+1:=Nat.add_comm ..
   have can:r+1<K1.p:=by
-    have t : r≤plan.m*179516-1-W:=Nat.div_le_self ..
-    have l:plan.m*179516<K1.p:=by decide
+    have t : r≤plan.m*179536-1-W:=Nat.div_le_self ..
+    have l:plan.m*179536<K1.p:=by decide
     omega
-  have cut : W+2*h*r < plan.m*179516 := by
-    have t:r*(2*h) ≤ plan.m*179516-1-W:=Nat.div_mul_le_self ..
+  have cut : W+2*h*r < plan.m*179536 := by
+    have t:r*(2*h) ≤ plan.m*179536-1-W:=Nat.div_mul_le_self ..
     rw [mul_comm (2*h)]
     omega
   rw [eq]

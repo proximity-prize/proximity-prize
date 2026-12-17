@@ -253,7 +253,7 @@ theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 255).trans
       (H.early 269 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=269) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight_deep (r:=269) (by decide) hW) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

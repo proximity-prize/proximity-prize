@@ -1,13 +1,20 @@
-import ProximityPrize.SubmissionLower.Link09Pole
+import ProximityPrize.SubmissionLower.Low93Pole
+
+/-!
+Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
+(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
+`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+-/
+
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1500000
-namespace Koala6971.HeightFactors
+namespace Koala6993.HeightFactors
 noncomputable section
 open K1 K1_13
 open K1_13_4 hiding secondCut mixedWeight CommonPair
 open K1_13_4_4 (FactorsFor factorProduct)
-open Low6969Fat (Caps27)
+open Low6993Fat (Caps27)
 open scoped Polynomial BigOperators
 open K1_13_4_4 (pureEval pureEval_section pure_degree_le caps_of_dvd)
 structure Packet (F G : GenericRow) where
@@ -170,4 +177,4 @@ theorem factor99
     right_caps := ⟨caps_of_dvd hG hGCap.1 ⟨D, hG'.trans (mul_comm _ _)⟩, seed_of_dvd hG hGCap.2 ⟨D, hG'.trans (mul_comm _ _)⟩⟩
   }⟩
 end
-end Koala6971.HeightFactors
+end Koala6993.HeightFactors

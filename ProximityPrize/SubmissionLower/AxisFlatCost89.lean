@@ -29,23 +29,23 @@ private theorem lowOne (c r a l i:ℕ) : low c r a l (i+1) ≤ lowFast c r a l i
   simp only [zero_mul,Nat.sub_zero] at est
   exact Nat.mul_le_mul_left _ est
 
-theorem lowBound (c r a l:ℕ) (est:sumCount (lowFast c r a l) 1039 ≤ area*budget) :
-    ∑ k∈range 1039, low c r a l (k+1) ≤ area*budget := by
+theorem lowBound (c r a l:ℕ) (est:sumCount (lowFast c r a l) 1022 ≤ area*budget) :
+    ∑ k∈range 1022, low c r a l (k+1) ≤ area*budget := by
   rw [sumCount_eq] at est
   exact (sum_le_sum (fun k _=>lowOne c r a l k)).trans est
 
 theorem lowMenu (d:ℕ) (flat:d≤160) :
-    ∃ r l:ℕ,60000+900*d<(r+1)*2865 ∧ l≤d ∧
-        sumCount (lowFast 6 r 0 l) 1039≤area*budget := by
+    ∃ r l:ℕ,60000+900*d<(r+1)*2100 ∧ l≤d ∧
+        sumCount (lowFast 6 r 0 l) 1022≤area*budget := by
   by_cases h1:d≤9
-  · exact ⟨23,0,by omega,by omega,by decide +kernel⟩
+  · exact ⟨32,0,by omega,by omega,by decide +kernel⟩
   by_cases h2:d≤24
-  · exact ⟨28,9,by omega,by omega,by decide +kernel⟩
+  · exact ⟨38,9,by omega,by omega,by decide +kernel⟩
   by_cases h3:d≤49
-  · exact ⟨36,24,by omega,by omega,by decide +kernel⟩
+  · exact ⟨49,24,by omega,by omega,by decide +kernel⟩
   by_cases h4:d≤94
-  · exact ⟨50,49,by omega,by omega,by decide +kernel⟩
-  exact ⟨71,94,by omega,by omega,by decide +kernel⟩
+  · exact ⟨68,49,by omega,by omega,by decide +kernel⟩
+  exact ⟨97,94,by omega,by omega,by decide +kernel⟩
 
 private theorem count_yes (n k:ℕ) :
     (∑ i∈range k, if i+1≤n then (4146:ℕ) else 0) ≤ n*4146 := by
@@ -61,12 +61,12 @@ private theorem count_yes (n k:ℕ) :
     _ = min n k *4146 := by simp
     _ ≤ _ := Nat.mul_le_mul_right _ (min_le_left ..)
 
-theorem twinBound : ∑ k∈range 1039,twin (k+1) ≤ budget := by
-  have est : sumCount (fun i=>(i/2+22)*4146) 901 ≤ budget := by decide +kernel
+theorem twinBound : ∑ k∈range 1022,twin (k+1) ≤ budget := by
+  have est : sumCount (fun i=>(i/2+28)*4146) 901 ≤ budget := by decide +kernel
   rw [sumCount_eq] at est
   simp only [twin]
   rw [sum_comm]
-  exact (sum_le_sum fun i _=>count_yes (i/2+22) 1039).trans est
+  exact (sum_le_sum fun i _=>count_yes (i/2+28) 1022).trans est
 
 end Research6966.AxisWitness89
 end

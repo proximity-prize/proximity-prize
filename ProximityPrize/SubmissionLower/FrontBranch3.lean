@@ -2940,8 +2940,8 @@ open K1 (I K)
 open K1_13 (Geom Shape)
 open K1_13_4
 open scoped Polynomial BigOperators
-abbrev firstCut : ℕ := 5032 * P0.agreement - firstOrder
-abbrev secondCut : ℕ := 5032 * P0.agreement - secondOrder
+abbrev firstCut : ℕ := 5000 * P0.agreement - firstOrder
+abbrev secondCut : ℕ := 5000 * P0.agreement - secondOrder
 structure CommonPair (F G : GenericRow) where
   fixed : Finset GenericRow
   moving : Finset GenericRow

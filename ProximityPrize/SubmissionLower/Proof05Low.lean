@@ -76,7 +76,7 @@ theorem First.physical (D:First Γ seed s H) (f:NativeJets) (hf:f ∈ H.factors)
   have hd:f^255 ∣ nativeRow W:=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun x => x) hf) 255).trans (H.early 269 W hw)
   obtain ⟨_,hb,_,hwt⟩:=hg.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight (r:=269) hw) (Part21.generator_shape hw).1
+    (Part21.generator_weight_deep (r:=269) (by decide) hw) (Part21.generator_shape hw).1
   have hm (a) (ha:a ∈ D.early f):atJet g (extend (s a)) = 0:=
     row_mem.mp (hg.mem (D.fibres.on f hf a ha))
   have ht:0 < (shape g).t ∧ (shape g).t < K1.p:=by rw [hg.shape_eq]; exact H.top f hf
@@ -165,7 +165,7 @@ theorem allocate (good:Part21.Good w Γ s) (hp:Point Γ s R)
   exact ⟨⟨D,A,hA,fun f => Classical.choose (ex f),fun f => Classical.choose_spec (ex f)⟩⟩
 
 theorem family_allocation {u:P1.Words} {del:Finset P1.I}
-    {M:P1.ModelAt 34183 u del} (F:P1.FamilyAt 179516 M Γ) (hi:M.overhead ≤ 2427)
+    {M:P1.ModelAt 34203 u del} (F:P1.FamilyAt 179506 M Γ) (hi:M.overhead ≤ 2411)
     (seed:Labels) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
     ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 80 ∧ H.factors.card ≤ 5 ∧

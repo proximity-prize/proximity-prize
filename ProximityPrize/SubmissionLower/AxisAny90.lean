@@ -1,19 +1,19 @@
-import ProximityPrize.SubmissionLower.AxisRayZ5N109E828T44
-import ProximityPrize.SubmissionLower.AxisRayZ5N57E1439T46
-import ProximityPrize.SubmissionLower.AxisRayZ2N34E403T84
-import ProximityPrize.SubmissionLower.AxisRayZ3N42E1042T61
-import ProximityPrize.SubmissionLower.AxisRayZ6N45E1067T42
-import ProximityPrize.SubmissionLower.AxisRayZ3N28E1888T57
-import ProximityPrize.SubmissionLower.AxisRayZ4N45E1325T52
-import ProximityPrize.SubmissionLower.AxisRayZ5N44E1264T51
-import ProximityPrize.SubmissionLower.AxisRayZ4N28E1953T50
-import ProximityPrize.SubmissionLower.AxisRayZ6N53E1023T38
-import ProximityPrize.SubmissionLower.AxisRayZ4N55E426T65
-import ProximityPrize.SubmissionLower.AxisRayZ5N26E2247T42
-import ProximityPrize.SubmissionLower.AxisRayZ4N91E444T51
-import ProximityPrize.SubmissionLower.AxisRayZ5N51E1807T43
-import ProximityPrize.SubmissionLower.AxisRayZ5N59E684T56
-
+import ProximityPrize.SubmissionLower.AxisMirrorLedger90
+import ProximityPrize.SubmissionLower.AxisC90N43
+import ProximityPrize.SubmissionLower.AxisC90N80
+import ProximityPrize.SubmissionLower.AxisC90Q99
+import ProximityPrize.SubmissionLower.AxisC90S70
+import ProximityPrize.SubmissionLower.AxisC90R75
+import ProximityPrize.SubmissionLower.AxisC90V57
+import ProximityPrize.SubmissionLower.AxisC90S64
+import ProximityPrize.SubmissionLower.AxisC90R70
+import ProximityPrize.SubmissionLower.AxisC90Q43
+import ProximityPrize.SubmissionLower.AxisC90Q64
+import ProximityPrize.SubmissionLower.AxisC90Q70
+import ProximityPrize.SubmissionLower.AxisC90Q75
+import ProximityPrize.SubmissionLower.AxisC90Q80
+import ProximityPrize.SubmissionLower.AxisC90Q84
+import ProximityPrize.SubmissionLower.AxisC90R39
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 1300000
@@ -33,70 +33,79 @@ open K1_14_2_2_2_1 (seedDegree)
 open Ray90
 
 def Region90 (g t n e:ℕ) : Prop :=
-  (g=5 ∧ 44≤t ∧ 109≤n ∧ 828≤e) ∨
-  (g=5 ∧ 46≤t ∧ 57≤n ∧ 1439≤e) ∨
-  (g=2 ∧ 84≤t ∧ 34≤n ∧ 403≤e) ∨
-  (g=3 ∧ 61≤t ∧ 42≤n ∧ 1042≤e) ∨
-  (g=6 ∧ 42≤t ∧ 45≤n ∧ 1067≤e) ∨
-  (g=3 ∧ 57≤t ∧ 28≤n ∧ 1888≤e) ∨
-  (g=4 ∧ 52≤t ∧ 45≤n ∧ 1325≤e) ∨
-  (g=5 ∧ 51≤t ∧ 44≤n ∧ 1264≤e) ∨
-  (g=4 ∧ 50≤t ∧ 28≤n ∧ 1953≤e) ∨
-  (g=6 ∧ 38≤t ∧ 53≤n ∧ 1023≤e) ∨
-  (g=4 ∧ 65≤t ∧ 55≤n ∧ 426≤e) ∨
-  (g=4 ∧ 51≤t ∧ 91≤n ∧ 444≤e) ∨
-  (g=5 ∧ 43≤t ∧ 51≤n ∧ 1807≤e) ∨
-  (g=5 ∧ 56≤t ∧ 59≤n ∧ 684≤e)
+  (g=5 ∧ 48≤t ∧ 43≤n ∧ 900≤e) ∨
+  (g=5 ∧ 48≤t ∧ 80≤n ∧ 580≤e) ∨
+  (g=5 ∧ 48≤t ∧ 99≤n ∧ 0≤e) ∨
+  (g=5 ∧ 50≤t ∧ 70≤n ∧ 840≤e) ∨
+  (g=5 ∧ 50≤t ∧ 75≤n ∧ 519≤e) ∨
+  (g=5 ∧ 57≤t ∧ 57≤n ∧ 760≤e) ∨
+  (g=5 ∧ 57≤t ∧ 64≤n ∧ 520≤e) ∨
+  (g=5 ∧ 57≤t ∧ 70≤n ∧ 334≤e) ∨
+  (g=4 ∧ 55≤t ∧ 43≤n ∧ 790≤e) ∨
+  (g=4 ∧ 55≤t ∧ 64≤n ∧ 465≤e) ∨
+  (g=4 ∧ 55≤t ∧ 70≤n ∧ 325≤e) ∨
+  (g=4 ∧ 55≤t ∧ 75≤n ∧ 240≤e) ∨
+  (g=4 ∧ 55≤t ∧ 80≤n ∧ 125≤e) ∨
+  (g=4 ∧ 55≤t ∧ 84≤n ∧ 0≤e) ∨
+  (g=6 ∧ 45≤t ∧ 39≤n ∧ 750≤e)
 
-theorem seedAny90 {h:ℕ} (lo:2415≤h) (hi:h≤2659) {D:PoleData h}
+private theorem pay90 {h:ℕ} (lo:2402≤h) (hi:h≤2619) {D:PoleData h}
     (Crt:CRTLift D) (word:K1.I→L)
     {parents:Finset Surface} (geo:∀ q∈parents,Parent q)
-    (pass:∀ q∈parents,TerminalBanks.Pass Crt word 179516 envelope q)
+    (pass:∀ q∈parents,TerminalBanks.Pass Crt word 179536 envelope q)
     {H:Equation} {G:Pade.Row SeedField} (gp:G.primitive) (N:Native G)
     (wh:NativeWitnessBank.witnessed N parents H)
-    (t:ℕ) (route:Region90 G.graphDegree t H.natDegree (K1_14_4.seedDegree H)) :
+    (z:Fin 2) (t:ℕ) {c need n e:ℕ}
+    (gd:G.graphDegree=c) (cp:0<c) (nf:34≤n) (nc:2*c≤n)
+    (de:n≤H.natDegree) (az:e≤axisDegree H z) (lt:need≤t)
+    (menu:∀x y:ℕ, need≤x+y→Covered c n e x y) : seedDegree N.poly < t := by
+  by_contra ht
+  have large:need≤axis N.poly 0+axis N.poly 1:=
+    lt.trans ((Nat.le_of_not_gt ht).trans (Axis88.seedDegree_le_axis_sum N.poly))
+  fin_cases z
+  · exact Mirror.spend lo hi Crt word geo pass gp wh de az gd cp nf nc (menu _ _ (by omega))
+  · exact spend lo hi Crt word geo pass gp wh de az gd cp nf nc (menu _ _ large)
+
+theorem seedAny90 {h:ℕ} (lo:2402≤h) (hi:h≤2619) {D:PoleData h}
+    (Crt:CRTLift D) (word:K1.I→L)
+    {parents:Finset Surface} (geo:∀ q∈parents,Parent q)
+    (pass:∀ q∈parents,TerminalBanks.Pass Crt word 179536 envelope q)
+    {H:Equation} {G:Pade.Row SeedField} (gp:G.primitive) (N:Native G)
+    (wh:NativeWitnessBank.witnessed N parents H)
+    (z:Fin 2) (t:ℕ) (route:Region90 G.graphDegree t H.natDegree (axisDegree H z)) :
     seedDegree N.poly < t := by
-  rcases route with ⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤109)
-      (by decide) hn he req solveRayZ5N109E828T44 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤57)
-      (by decide) hn he req solveRayZ5N57E1439T46 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤34)
-      (by decide) hn he req solveRayZ2N34E403T84 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤42)
-      (by decide) hn he req solveRayZ3N42E1042T61 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤45)
-      (by decide) hn he req solveRayZ6N45E1067T42 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤28)
-      (by decide) hn he req solveRayZ3N28E1888T57 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤45)
-      (by decide) hn he req solveRayZ4N45E1325T52 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤44)
-      (by decide) hn he req solveRayZ5N44E1264T51 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤28)
-      (by decide) hn he req solveRayZ4N28E1953T50 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤53)
-      (by decide) hn he req solveRayZ6N53E1023T38 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤55)
-      (by decide) hn he req solveRayZ4N55E426T65 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤91)
-      (by decide) hn he req solveRayZ4N91E444T51 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤51)
-      (by decide) hn he req solveRayZ5N51E1807T43 (.inl rfl)
-  · exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤59)
-      (by decide) hn he req solveRayZ5N59E684T56 (.inl rfl)
-
-theorem seedAny91 {h:ℕ} (lo:2415≤h) (hi:h≤2659) {D:PoleData h}
-    (Crt:CRTLift D) (word:K1.I→L)
-    {parents:Finset Surface} (geo:∀ q∈parents,Parent q)
-    (pass:∀ q∈parents,TerminalBanks.Pass Crt word 179516 envelope q)
-    {H:Equation} {G:Pade.Row SeedField} (gp:G.primitive) (N:Native G)
-    (wh:NativeWitnessBank.witnessed N parents H)
-    (t:ℕ)
-    (gd:G.graphDegree=5) (de:26≤H.natDegree) (az:2247≤K1_14_4.seedDegree H)
-    (lt:42≤t) (sm:seedDegree N.poly≤80) : seedDegree N.poly < t := by
-  exact pay92 lo hi Crt word geo pass gp N wh t gd (by decide) (by decide : 26≤26)
-      (by decide) de az lt solveRayZ5N26E2247T42 (.inr sm)
+  rcases route with ⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩|⟨gd,req,hn,he⟩
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤43) (by decide) hn he req cover43
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤80) (by decide) hn he req cover80
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤99) (by decide) hn he req coverQ99
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤70) (by decide) hn he req coverS70
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤75) (by decide) hn he req coverR75
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤57) (by decide) hn he req coverV57
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤64) (by decide) hn he req coverS64
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤70) (by decide) hn he req coverR70
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤43) (by decide) hn he req coverQ43
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤64) (by decide) hn he req coverQ64
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤70) (by decide) hn he req coverQ70
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤75) (by decide) hn he req coverQ75
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤80) (by decide) hn he req coverQ80
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤84) (by decide) hn he req coverQ84
+  · exact pay90 lo hi Crt word geo pass gp N wh z t gd (by decide)
+      (by decide : 34≤39) (by decide) hn he req coverR39
 
 end Research6966.AxisWitness89
 end
+

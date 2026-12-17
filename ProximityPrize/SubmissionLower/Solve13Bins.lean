@@ -185,12 +185,12 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     exact hn ((pow_dvd_pow g (by omega:k+1 ≤ i-(delay w g-1))).trans
       ((pow_dvd_pow_of_dvd left _).trans h))
   obtain ⟨l,_,_,pair⟩:= (source hm).from_generator hi' hb' ht'
-    (i:=i) (W:=W) (Part21.generator_mem hW) (fun m h => (hw m h).trans (by decide : 4313947679 ≤ 4314125759)) (by omega:1 ≤ delay w g) miss
+    (i:=i) (W:=W) (Part21.generator_mem hW) hw (by omega:1 ≤ delay w g) miss
   have light:=rep.point_weight top hp.1 hd hp.2.2.1
   have small:=Proof06.partial_weight hw l
   refine ⟨F,(pderiv 3)^[l] W,rep,⟨pair.toPair,rep.irr,light,?_⟩,pair,
     pair.toPair.count.trans (Nat.mul_le_mul (congrArg Shape.b eq).le pair.box.1)⟩
-  exact fun m h => (small m h).trans (by decide:4313947679 ≤ 5000000000)
+  exact fun m h => (small m h).trans (by decide:4314222239 ≤ 5000000000)
 
 
 end

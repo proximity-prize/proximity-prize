@@ -21,7 +21,7 @@ def envelope : Shape := ⟨2978,4145,900,491000⟩
 def plan : Shape := ⟨2978,4145,900,491000⟩
 def box : Fin 2 → ℕ := ![431000,60000]
 def area : ℕ := 431001 * 60001
-def budget : ℕ := 934050000
+def budget : ℕ := 959850000
 def bill (d e k i:ℕ) : ℕ :=
   if i<k then 60001+d*900-2*d*i-e*(k-i)
   else if i=k then (60001-d*i)*(901-i) else 0
@@ -32,9 +32,9 @@ def low (c r a l k:ℕ) : ℕ :=
   let t:=k-r
   (431001-a*t)*(60001-l*t)*(∑ i ∈ range (901-t), (4146-c*t-i))
 def twin (k:ℕ) : ℕ :=
-  ∑ i ∈ range 901, if k ≤ i / 2 + 22 then 4146 else 0
+  ∑ i ∈ range 901, if k ≤ i / 2 + 28 then 4146 else 0
 
-def e0 (d:ℕ) : ℕ := cond (Nat.ble (2*d) 2865) 2865 (2*d)
+def e0 (d:ℕ) : ℕ := cond (Nat.ble (2*d) 2100) 2100 (2*d)
 def sqTop (d e l:ℕ) : ℕ :=
    let b:=60001+900*d
    (l+1)*(3*b*b+2*d*d*l*(2*l+1))+e*(6*60001*901*l+d*l*(l+1)*(2*l+1))
@@ -45,13 +45,13 @@ def sqPaid (d e l:ℕ) : ℕ :=
 def safeQ (d:ℕ) : Bool :=
   let e:=e0 d
   let l:=60000/d
-  Nat.ble (sqTop d e l) (sqPaid d e l + 6*e*13517100000)
+  Nat.ble (sqTop d e l) (sqPaid d e l + 6*e*13890000000)
 def safeAll : ℕ → Bool
  | 0 => safeQ 160
  | n+1 => cond (safeQ (161+n)) (safeAll n) false
 
-private theorem tested (d:ℕ) (lo:160≤d) (hi:d≤5451) :
-    sqTop d (e0 d) (60000 / d) ≤ sqPaid d (e0 d) (60000 / d) + 6*(e0 d)*13517100000 := by
+private theorem tested (d:ℕ) (lo:160≤d) (hi:d≤6000) :
+    sqTop d (e0 d) (60000 / d) ≤ sqPaid d (e0 d) (60000 / d) + 6*(e0 d)*13890000000 := by
   have aux (n:ℕ) (ok:safeAll n=true) (cap:d≤160+n) : safeQ d=true := by
     induction n with
     | zero => rw [show d=160 by omega];exact ok
@@ -61,8 +61,8 @@ private theorem tested (d:ℕ) (lo:160≤d) (hi:d≤5451) :
       by_cases last:d=161+n
       · rw [last];assumption
       exact ih ok (by omega)
-  have yes : safeAll 5291 = true := by decide +kernel
-  exact Nat.ble_eq.mp (aux 5291 yes (by omega))
+  have yes : safeAll 5840 = true := by decide +kernel
+  exact Nat.ble_eq.mp (aux 5840 yes (by omega))
 
 def term (d e i:ℕ) : ℕ :=
   3*(60001+900*d-2*d*i)^2 + (if i=0 then 0 else 6*e*(60001-d*i)*(901-i))
@@ -90,8 +90,8 @@ private theorem telescopes (d e:ℕ) (p:160≤d) (l:ℕ) (cap:l≤60000 / d) :
     zify [deg,short,top,show d*(l+1)≤60001 by omega] at prev ⊢
     linear_combination prev
 
-theorem terms_bound (d:ℕ) (p:160≤d) (hi:d≤5451) :
-    ∑ i∈ range (60000 / d+1), term d (e0 d) i ≤ 6*(e0 d)*13517100000 := by
+theorem terms_bound (d:ℕ) (p:160≤d) (hi:d≤6000) :
+    ∑ i∈ range (60000 / d+1), term d (e0 d) i ≤ 6*(e0 d)*13890000000 := by
   have eq:=telescopes d (e0 d) p _ le_rfl
   have bound:=tested d p hi
   omega

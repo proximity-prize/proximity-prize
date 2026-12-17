@@ -17,20 +17,15 @@ open scoped Polynomial Classical
   let := UniqueFactorizationMonoid.strongNormalizationMonoid (α := Seeds)
   exact UniqueFactorizationMonoid.toNormalizedGCDMonoid Seeds
 
-def Triple98 (f : Equation) : Prop :=
-  ∃ H R Rz : Equation, f=H*(R*Rz) ∧ H.natDegree ≤ 29 ∧ R.natDegree ≤ 29 ∧ Rz.natDegree ≤ 29
-
-def Large98 (f : Equation) : Prop :=
-  ∃ H R : Equation, f=H*R ∧ R.natDegree ≤ 29 ∧ 30 ≤ H.natDegree ∧ Irreducible H
-
 theorem split89 (n : ℕ) {f : Equation} (pr : f.IsPrimitive)
-    (lo : 30 ≤ f.natDegree) (hi : f.natDegree ≤ 46) (le : f.natDegree ≤ n) :
-    Triple98 f ∨ Large98 f := by
+    (lo : 34 ≤ f.natDegree) (hi : f.natDegree ≤ 44) (le : f.natDegree ≤ n) :
+    ∃ H R : Equation, f=H*R ∧ R.natDegree ≤ 33 ∧
+      (H.natDegree ≤ 33 ∨ (34 ≤ H.natDegree ∧ Irreducible H)) := by
   induction n generalizing f with
   | zero => omega
   | succ n ih =>
     by_cases irr : Irreducible f
-    · exact Or.inr ⟨f,1,(mul_one _).symm,by simp,lo,irr⟩
+    · exact ⟨f,1,(mul_one _).symm,by simp,Or.inr ⟨lo,irr⟩⟩
     have nu : ¬IsUnit f := by
       intro u
       have := natDegree_eq_zero_of_isUnit u
@@ -38,39 +33,31 @@ theorem split89 (n : ℕ) {f : Equation} (pr : f.IsPrimitive)
     obtain ⟨a,b,eq,na,nb⟩ : ∃ a b : Equation, f = a*b ∧ ¬ IsUnit a ∧ ¬ IsUnit b := by
       by_contra! h
       exact irr ⟨nu, fun a b he => or_iff_not_imp_left.mpr (h a b he)⟩
-    have takeBig (a b : Equation) (eq : f=a*b) (nb : ¬ IsUnit b) (big : 30 ≤ a.natDegree) :
-        Triple98 f ∨ Large98 f := by
+    have takeBig (a b : Equation) (eq : f=a*b) (nb : ¬ IsUnit b) (big : 34 ≤ a.natDegree) :
+        ∃ H R : Equation, f=H*R ∧ R.natDegree ≤ 33 ∧
+          (H.natDegree ≤ 33 ∨ (34 ≤ H.natDegree ∧ Irreducible H)) := by
       have ap := isPrimitive_of_dvd pr (show a∣f from ⟨b,eq⟩)
       have bp := isPrimitive_of_dvd pr (show b∣f from ⟨a,eq.trans (mul_comm ..)⟩)
       have pos : b.natDegree ≠ 0 := fun h => nb (JointOwnership.zero_grade_unit bp h)
       have deg := congrArg natDegree eq
       rw [natDegree_mul ap.ne_zero bp.ne_zero] at deg
-      rcases ih ap big (by omega) (by omega) with ⟨H,R,Rz,cut,hh,rr,zz⟩ | ⟨H,R,cut,_,hg,ir⟩
-      · left
-        have nz := (cut ▸ ap.ne_zero : H*(R*Rz) ≠ 0)
-        have hn := left_ne_zero_of_mul nz
-        have qn := right_ne_zero_of_mul nz
-        have rn := left_ne_zero_of_mul qn
-        have zn := right_ne_zero_of_mul qn
-        have ds := congrArg natDegree cut
-        rw [natDegree_mul hn qn,natDegree_mul rn zn] at ds
-        by_cases merge : H.natDegree+R.natDegree ≤ 29
-        · exact ⟨H*R,Rz,b,by rw [eq,cut]; ac_rfl,natDegree_mul_le.trans merge,zz,by omega⟩
-        exact ⟨H,R,Rz*b,by rw [eq,cut]; ac_rfl,hh,rr,natDegree_mul_le.trans (by omega)⟩
-      · right
-        have nz := (cut ▸ ap.ne_zero : H*R ≠ 0)
-        have ds := congrArg natDegree cut
-        rw [natDegree_mul (left_ne_zero_of_mul nz) (right_ne_zero_of_mul nz)] at ds
-        exact ⟨H,R*b,by rw [eq,cut,mul_assoc],natDegree_mul_le.trans (by omega),hg,ir⟩
-    by_cases ca : 30 ≤ a.natDegree
+      obtain ⟨H,R,cut,cr,cs⟩ := ih ap big (by omega) (by omega)
+      have hn := left_ne_zero_of_mul (cut ▸ ap.ne_zero : H*R ≠ 0)
+      have rn := right_ne_zero_of_mul (cut ▸ ap.ne_zero : H*R ≠ 0)
+      have ds := congrArg natDegree cut
+      rw [natDegree_mul hn rn] at ds
+      by_cases sh : R.natDegree+b.natDegree ≤ 33
+      · exact ⟨H,R*b,by rw [eq,cut,mul_assoc], (natDegree_mul_le.trans sh),cs⟩
+      exact ⟨R,H*b,by rw [eq,cut,mul_comm H R,mul_assoc],natDegree_mul_le.trans (by omega),Or.inl cr⟩
+    by_cases ca : 34 ≤ a.natDegree
     · exact takeBig a b eq nb ca
-    by_cases cb : 30 ≤ b.natDegree
+    by_cases cb : 34 ≤ b.natDegree
     · exact takeBig b a (eq.trans (mul_comm ..)) na cb
-    exact Or.inl ⟨a,b,1,by simpa using eq,by omega,by omega,by simp⟩
+    exact ⟨a,b,eq,by omega,Or.inl (by omega)⟩
 
 theorem projected_factor89 {parents : Finset Surface} (geo : ∀ q ∈ parents, Parent q)
     {f H B : Equation} (pr : ProjectedProduct parents f) (eq : f=H*B)
-    (ir : Irreducible H) (de : 30 ≤ H.natDegree) :
+    (ir : Irreducible H) (de : 34 ≤ H.natDegree) :
     ∃ q ∈ parents, ProjectedProduct {q} H ∧ Irreducible (H.map (algebraMap Seeds SeedField)) := by
   have hp := isPrimitive_of_dvd pr.primitive (show H∣f from ⟨B,eq⟩)
   have bp := isPrimitive_of_dvd pr.primitive (show B∣f from ⟨H,eq.trans (mul_comm ..)⟩)

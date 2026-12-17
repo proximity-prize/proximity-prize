@@ -2,8 +2,7 @@ import ProximityPrize.SubmissionLower.Link08Rescue
 
 /-!
 On the complement of the first exceptional divisor we keep the price of
-the surviving parents. The second projection bound can then use twice
-the surviving width, even when the two groups share parents.
+the surviving parents. The second projection bound can then use the sum of the surviving widths, even when the two groups share parents.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 3800000
@@ -24,13 +23,13 @@ open Part32 (Paid origins origins_mono Pool group price middle extra carry)
 open Join04 (off off_sub afterLate jointCap regFee regCap excCap CutCheck cut_checked
   Selection Chain initial dot_eq terminal_count graphFee mark)
 
-variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34183 u del}
-  {Γ Δ:Finset K} {F:P1.FamilyAt 179516 M Γ} {c:Chart F}
+variable {u:P1.Words} {del:Finset I} {M:P1.ModelAt 34203 u del}
+  {Γ Δ:Finset K} {F:P1.FamilyAt 179506 M Γ} {c:Chart F}
 
-abbrev gradeCredit:ℕ:=35020253267200
-abbrev credit:ℕ:=1227716964360
-abbrev mainLimit:ℕ:=118650000000000000
-abbrev net:ℕ:=98247681204568020
+abbrev gradeCredit:ℕ:=35127207095200
+abbrev credit:ℕ:=1228171817645
+abbrev mainLimit:ℕ:=118608462093760065
+abbrev net:ℕ:=99619871573197391
 def ceiling (d:ℕ):ℕ:=mainLimit + net + directLimit d
 
 /-- Charge the maximum subgroup width once, and the grade of the union once.
@@ -38,16 +37,16 @@ Both charges come from the same payment on the surviving origins. -/
 def Ledger (c:Chart F) (Δ:Finset K):Prop:=
   ∃ (P:Finset K) («X» «Y» :Finset Surface),
     Paid F (evaluated c.crt (word M)) middle Δ P («X» ∪ «Y») ∧
-    mass (origins «X») 1 ≤ 5079 ∧ mass (origins «Y») 1 ≤ 3563 ∧
+    mass (origins «X») 1 ≤ 5132 ∧ mass (origins «Y») 1 ≤ 3563 ∧
     P.card + credit * max (mass (origins «X») 1) (mass (origins «Y») 1) +
       gradeCredit * mass (origins («X» ∪ «Y»)) 0 ≤ mainLimit
 
-private theorem regular:CutCheck middle.env regCap 126299239 3106787:=by
+private theorem regular:CutCheck middle.env regCap 126684964 3096300:=by
   decide +kernel
 
 /-- Apply the final test once on the union. The resulting origins are
 the actual keep set, so the unspent price controls both subgroup widths. -/
-theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 3059)
+theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 3062)
     {s:Selection F} {A:Pool} (start:Chain s initial A) :
     Ledger c (off F s.early):=by
   obtain ⟨B,ch,last⟩:=Join04.through_eight start hi
@@ -57,7 +56,7 @@ theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 3059)
   have charged:Part32.Priced middle middle.env (U ∪ V) fee:=
     (cut_checked x regular).union (cut_checked y check)
   have height:131071 + M.overhead.toNat ≤ middle.deg:=by
-    change 131071 + M.overhead.toNat ≤ 134130
+    change 131071 + M.overhead.toNat ≤ 134133
     omega
   have live: ∀ J ∈ U ∪ V,Active J ∧ dual J:=
     fun J m => ⟨(h.live J m).1,(h.live J m).2.1⟩
@@ -112,17 +111,19 @@ theorem ledger (c:Chart F) (hi:M.overhead.toNat ≤ 3059)
 
 /-- Only the short projection uses the grade credit. The graph price
 is covered by the width credit and the net allowance alone. -/
-theorem net_price (v:ℕ) (cap:v ≤ 5079) :
-    mark 33 v ≤ net + credit*v + gradeCredit*33 ∧ graphFee (2*v) ≤ net + credit*v:=by
-  change 9698*(2130706434*v) + 1056 ≤ 98247681204568020 + 1227716964360*v + 35020253267200*33 ∧
-    max (12756311984825169 + (698*(2130706434*(2*v)) + 72))
-      (97946853447667686 + (302*(2130706434*(2*v)) + 30)) ≤
-    98247681204568020 + 1227716964360*v
+theorem net_price (v:ℕ) (cap:v ≤ 5132) :
+    mark 33 v ≤ net + credit*v + gradeCredit*33 ∧ graphFee (v+min v 3563) ≤ net + credit*v:=by
+  change 9698*(2130706434*v) + 1056 ≤ 99619871573197391 + 1228171817645*v + 35127207095200*33 ∧
+    max (12770641795981892 + (698*(2130706434*(v+min v 3563)) + 72))
+      (99410456716763928 + (302*(2130706434*(v+min v 3563)) + 30)) ≤
+    99619871573197391 + 1228171817645*v
   constructor
   · omega
-  · apply max_le <;> omega
+  · by_cases h:v ≤ 3563
+    · rw [min_eq_left h]; apply max_le <;> omega
+    · rw [min_eq_right (by omega : 3563 ≤ v)]; apply max_le <;> omega
 
-theorem residual {n e v:ℕ} (cap:v ≤ 5079) (grade:e ≤ 33)
+theorem residual {n e v:ℕ} (cap:v ≤ 5132) (grade:e ≤ 33)
     (price:33*n ≤ e * mark 33 v):n ≤ net + credit*v + gradeCredit*e:=by
   refine Nat.le_of_mul_le_mul_left ?_ (by decide:0 < 33)
   calc
@@ -136,14 +137,14 @@ theorem residual {n e v:ℕ} (cap:v ≤ 5079) (grade:e ≤ 33)
 
 /-- The price on the original complement already includes every paid
 mark. Only the uncovered labels need a projected root. -/
-theorem Ledger.count (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 3059) (sub:Δ ⊆ Γ) :
+theorem Ledger.count (h:Ledger c Δ) (lo:2659 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 3062) (sub:Δ ⊆ Γ) :
     Δ.card ≤ mainLimit + net:=by
   obtain ⟨P,«X»,«Y»,done,wx,wy,bill⟩:=h
   let v:=max (mass (origins «X») 1) (mass (origins «Y») 1)
   have vx:mass (origins «X») 1 ≤ v:=le_max_left ..
   have vy:mass (origins «Y») 1 ≤ v:=le_max_right ..
-  have cap:v ≤ 5079:=max_le wx (wy.trans (by decide))
+  have cap:v ≤ 5132:=max_le wx (wy.trans (by decide))
   have empty:mass (origins ∅) 1 = 0:=by simp [mass,origins]
   have ready:Join04.ReadyAt M c.crt («X» ∪ «Y» ∪ ∅):=by
     rw [union_empty]
@@ -152,12 +153,16 @@ theorem Ledger.count (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
     rw [union_empty]
     intro x hx
     exact (done.cover x (mem_sdiff.mp hx).1).resolve_left (mem_sdiff.mp hx).2
-  have price:=terminal_count (V:=v) (v:=2*v) F lo hi c.crt
+  have tight:mass (origins «Y») 1 ≤ min v 3563:=le_min vy wy
+  have price:=terminal_count (V:=v) (v:=v+min v 3563) F lo hi c.crt
     ((sdiff_subset:Δ \ P ⊆ Δ).trans sub) ready hits vx vy
     (empty.le.trans (Nat.zero_le v))
-    (by rw [empty,Nat.add_zero,Nat.two_mul]; exact Nat.add_le_add vx vy)
+    (by rw [empty,Nat.add_zero]; exact Nat.add_le_add vx tight)
     (by change 65*v < 2130706433; omega)
-    (by change 17*(2*v) < 2130706433; omega)
+    (by
+      have bound := min_le_left v 3563
+      change 17*(v+min v 3563) < 2130706433
+      omega)
   change P.card + credit*v + gradeCredit * mass (origins («X» ∪ «Y»)) 0 ≤ mainLimit at bill
   have rest: (Δ \ P).card ≤ net + credit*v + gradeCredit * mass (origins («X» ∪ «Y»)) 0:=by
     rcases price with ⟨e,grade,used,short⟩ | graph
@@ -176,9 +181,9 @@ theorem Ledger.count (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
 
 /-- A reserved cut can leave a third pool. Its supports and those of
 the main payment share a single terminal product on the given chart. -/
-theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
-    (hi:M.overhead.toNat ≤ 3059) (sub:Δ ⊆ Γ)
-    (r:Closed c (Γ \ Δ)):Γ.card ≤ 274142756227130292:=by
+theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2659 ≤ M.overhead.toNat)
+    (hi:M.overhead.toNat ≤ 3062) (sub:Δ ⊆ Γ)
+    (r:Closed c (Γ \ Δ)):Γ.card ≤ 272442607132191047:=by
   obtain ⟨P,«X»,«Y»,m,wx,wy,bill⟩:=h
   obtain ⟨Q,«Z»,t,q,z⟩:=r
   have partition:Δ ∪ (Γ \ Δ) = Γ:=by
@@ -200,17 +205,17 @@ theorem Ledger.with_rescue (h:Ledger c Δ) (lo:2660 ≤ M.overhead.toNat)
   have pay:P.card ≤ mainLimit:=
     (Nat.le_add_right _ _).trans ((Nat.le_add_right _ _).trans bill)
   have inside:Γ \ (P ∪ Q) ⊆ Γ:=sdiff_subset
-  have count:=terminal_count (V:=5173) (v:=13815) F lo hi c.crt inside
+  have count:=terminal_count (V:=5173) (v:=13868) F lo hi c.crt inside
     done.toReady hits (wx.trans (by decide)) (wy.trans (by decide)) z
     (Nat.add_le_add (Nat.add_le_add wx wy) z) (by decide) (by decide)
-  have cost: (Γ \ (P ∪ Q)).card ≤ 106892756227130292:=by
+  have cost: (Γ \ (P ∪ Q)).card ≤ 108334145038430982:=by
     rcases count with ⟨e,grade,_,short⟩ | graph
     · have fee:=short.trans (Nat.mul_le_mul_right (mark 33 5173) grade)
       exact (Nat.le_of_mul_le_mul_left fee (by decide:0 < 33)).trans (by decide)
     · exact graph.trans (by decide)
   calc
     Γ.card = (Γ \ (P ∪ Q)).card + (Γ ∩ (P ∪ Q)).card:=split.symm
-    _ ≤ 106892756227130292 + (mainLimit + rescueLimit):=
+    _ ≤ 108334145038430982 + (mainLimit + rescueLimit):=
       Nat.add_le_add cost (bound.trans (Nat.add_le_add pay q))
     _ = _:=by decide
 

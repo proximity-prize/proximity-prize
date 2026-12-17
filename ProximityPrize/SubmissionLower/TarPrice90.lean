@@ -16,9 +16,9 @@ open P1 (K I node p)
 open K1_14_2 (RootAmbient SmallRootCurve OnRoot)
 open K1_14_2_4 (taylorPower)
 open P1_7_3 (persistentNodes hits_persistent)
-private abbrev agreement : ℕ := 179516
+private abbrev agreement : ℕ := 179536
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 133730
+abbrev endpointDegree : ℕ := 133690
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -75,7 +75,7 @@ theorem price (T:Finset K) (z:K→K) (s:K→Polynomial K) (w:I→K)
     (hcurve:SmallRootCurve J g H) (hinj:Set.InjOn z (T:Set K))
     (hmark:∀ γ∈T,OnRoot J (z γ) (s γ))
     (hw:FixedWord w T s endpointDegree) :
-    (T.card:ℚ)≤((2*(g:ℚ)-1)*267463+1)*H+g :=by
+    (T.card:ℚ)≤((2*(g:ℚ)-1)*267383+1)*H+g :=by
   obtain ⟨U,hu,ex,n,A,W,wf,⟨b⟩⟩:=active_chart T z s J g H hg
     (gc.trans_lt (by decide)) hw.distinct hcurve hinj hmark
   have wu:FixedWord w U s endpointDegree:=
@@ -104,7 +104,7 @@ theorem price (T:Finset K) (z:K→K) (s:K→Polynomial K) (w:I→K)
       unfold Frame.fee d endpointDegree
       omega
     exact h.not_ge ((vv.trans le).trans (Nat.le_succ _))
-  have hs : T.card≤((2*g-1)*267463+1)*H+g := by
+  have hs : T.card≤((2*g-1)*267383+1)*H+g := by
     rw [←Finset.card_sdiff_add_card_eq_card hu]
     refine (Nat.add_le_add ex reg).trans ?_
     unfold taylorPower Frame.fee d endpointDegree
@@ -112,7 +112,7 @@ theorem price (T:Finset K) (z:K→K) (s:K→Polynomial K) (w:I→K)
     apply Nat.add_le_add _ hg
     apply Nat.mul_le_mul_right
     omega
-  have hq:= (show (T.card:ℚ)≤((((2*g-1)*267463+1)*H+g:ℕ):ℚ) by exact_mod_cast hs)
+  have hq:= (show (T.card:ℚ)≤((((2*g-1)*267383+1)*H+g:ℕ):ℚ) by exact_mod_cast hs)
   simpa only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub (show 1≤2*g by omega),Nat.cast_one,
     Nat.cast_ofNat] using hq
 end TarDX
