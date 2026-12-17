@@ -121,9 +121,9 @@ private lemma rowCheck_implies {lo hi l h : ℕ} {r : BankRow}
 
 noncomputable section
 
-/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[1641, 3300]`. -/
-structure MiddleBanksData {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179409 M Γ) where
+/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[1641, 3290]`. -/
+structure MiddleBanksData {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179400 M Γ) where
   wIdx : Fin 6
   hlo : (win wIdx).lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ (win wIdx).hi
@@ -174,7 +174,7 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
   H1_zero : ∀ γ ∈ Γ, ∀ r0 ≤ (win wIdx).h1.g, ∀ r1 ≤ (win wIdx).h1.g,
     evalAt2 (sourceHasse2 1 r1 (sourceHasse2 0 r0 H1)) (M.label γ) (F.scalar γ) = 0
 
-private lemma select_window {h : ℕ} (hlo : 1641 ≤ h) (hhi : h ≤ 3300) :
+private lemma select_window {h : ℕ} (hlo : 1641 ≤ h) (hhi : h ≤ 3290) :
     ∃ wIdx : Fin 6, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
   by_cases h0 : h ≤ 2040
   · exact ⟨0, by dsimp [win, win0]; omega, by dsimp [win, win0]; omega⟩
@@ -209,18 +209,18 @@ private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
   · exact r8
 
 /-- **Middle-Band Donor Existence Theorem (`middle_banks_7000`):**
-For every anchored model/family at `T = 179409` with overhead `1641 ≤ M.overhead ≤ 3300`,
+For every anchored model/family at `T = 179400` with overhead `1641 ≤ M.overhead ≤ 3290`,
 constructs all 9 one-pole donors and both symmetric two-pole donors (`H0`, `H1`) in the
 active window, nonzero after Frobenius postgraph specialization, vanishing on all retained
 shifts and all active Hasse derivatives. -/
-theorem middle_banks_7000 {u del} (M : P1.ModelAt 34397 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179409 M Γ)
-    (hlo_int : 1641 ≤ M.overhead) (hhi_int : M.overhead ≤ 3300) :
+theorem middle_banks_7000 {u del} (M : P1.ModelAt 34415 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179400 M Γ)
+    (hlo_int : 1641 ≤ M.overhead) (hhi_int : M.overhead ≤ 3290) :
     Nonempty (MiddleBanksData M F) := by
   classical
   set h := M.overhead.toNat
   have hh_lo : 1641 ≤ h := by omega
-  have hh_hi : h ≤ 3300 := by omega
+  have hh_hi : h ≤ 3290 := by omega
   obtain ⟨wIdx, hw_lo, hw_hi⟩ := select_window hh_lo hh_hi
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract (win_ok wIdx)
   have hh_pos : 0 < h := by omega

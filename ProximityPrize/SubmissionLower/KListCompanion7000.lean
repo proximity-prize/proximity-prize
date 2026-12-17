@@ -18,8 +18,8 @@ def DonorSurplus (w:Node→K) :Prop :=
   Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
 structure Allocation (a :Jn) :Prop where
   total:a.B≤142
-  index :a.J≤43
-  top:a.C≤19
+  index :a.J≤44
+  top:a.C≤20
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
   index_total:a.J≤a.B+a.C
@@ -112,7 +112,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179411 - i.val≤(131071 - i.val)+48340
+      change 179402 - i.val≤(131071 - i.val)+48331
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k

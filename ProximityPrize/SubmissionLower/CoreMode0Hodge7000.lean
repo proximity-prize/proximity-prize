@@ -23,13 +23,13 @@ different `R = K_S + 2 A + 2 B` and `G = R · B > 0`), using 100% pure rational 
    combines `BranchContact7000.horizontal_contact_bound`,
    `BranchContactCore7000.sum_vertDifferent_inter_ratLiftGraph_le`,
    `BranchContactCore7000.ramified_shifts_card_le_Hv`, and a single Hodge projection (`L = 4 R + D`)
-   to prove `(I.card + c_missing : ℚ) ≤ 11 * (a : ℚ)`.
+   to prove `(I.card + c_missing : ℚ) ≤ 10 * (a : ℚ)`.
 4. **`core_mode0_case2_large_different`**: when `0 < ringChar C ∧ ringChar C * d < 4 * G`,
    combines `MobileSystem7000.resolve_basepoints_mobile_system` with two Hodge projections (`R` and
    `D_S`) and pure rational quadratic elimination to prove
-   `(I.card + c_missing : ℚ) ≤ (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ)`.
+   `(I.card + c_missing : ℚ) ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ)`.
 5. **`core_mode0_surface_bound`**: unified Core Mode 0 theorem returning
-   `((I.card + c_missing : ℕ) : ℚ) ≤ max 11 (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ)`.
+   `((I.card + c_missing : ℕ) : ℚ) ≤ max 10 (4 * (1 + ε) / ε ^ 2) * (a : ℚ)`.
 -/
 
 namespace CoreMode0Hodge7000
@@ -365,14 +365,14 @@ lemma horiz_different_self_inter_bounds {S : SmoothProjSurface C K}
 
 end HodgeWrapper
 
-/-! ## Section 2: Case 1 (`ringChar C = 0 ∨ 4 * G ≤ ringChar C * d`) — Constant Bound `11 a` -/
+/-! ## Section 2: Case 1 (`ringChar C = 0 ∨ 4 * G ≤ ringChar C * d`) — Constant Bound `10 a` -/
 
 section Case1SmallDifferent
 
 /-- **Core Mode 0, Case 1 (`ringChar C = 0 ∨ 4 * G ≤ ringChar C * d`)**:
 Using `L_div = 4 • R + D`, horizontal + vertical contact bounds on non-exceptional shifts,
 direct quadratic domination on exceptional shifts (`(L_div · C_i - x)² ≥ 2 ℓ_i x`), and a single
-`{A, B}^⊥` Hodge projection, proves `((I.card + c_missing : ℕ) : ℚ) ≤ 11 * (a : ℚ)`! -/
+`{A, B}^⊥` Hodge projection, proves `((I.card + c_missing : ℕ) : ℚ) ≤ 10 * (a : ℚ)`! -/
 theorem core_mode0_case1_small_different {S : SmoothProjSurface C K}
     (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
     (htame : ringChar C = 0 ∨ Module.finrank (K0Field C) K < ringChar C)
@@ -389,7 +389,7 @@ theorem core_mode0_case1_small_different {S : SmoothProjSurface C K}
     (hG : ∀ i ∈ I, IsRatLiftGraph S (z i) (C_i i))
     (a c_missing : ℕ)
     (hmiss : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
-    ((I.card + c_missing : ℕ) : ℚ) ≤ 11 * (a : ℚ) := by
+    ((I.card + c_missing : ℕ) : ℚ) ≤ 10 * (a : ℚ) := by
   let A := poleDivX S
   let B := poleDivZ S
   let R := differentDiv S
@@ -668,7 +668,7 @@ theorem core_mode0_case1_small_different {S : SmoothProjSurface C K}
         rw [hIunr_card]; ring
       linarith
     nlinarith
-  -- Step 4: Combine `I_unr ≤ 5 H - H_v`, `I_ram ≤ H_v`, and `2 c_missing + H ≤ 2 a` -> `≤ 10 a ≤ 11 a`!
+  -- Step 4: Combine `I_unr ≤ 5 H - H_v`, `I_ram ≤ H_v`, and `2 c_missing + H ≤ 2 a` -> `≤ 10 a`!
   have hRA_nn : 0 ≤ inter S R A := by
     rw [inter_comm]
     conv_rhs => rw [← Finsupp.sum_single R]
@@ -697,25 +697,26 @@ end Case1SmallDifferent
 section Case2LargeDifferent
 
 /-- Pure rational elimination lemma for Core Mode 0 Case 2 (ZERO `Real.sqrt`!). -/
-private lemma case2_rational_elimination (N a x y ε U B0 S_DC lam : ℚ)
+private lemma case2_rational_elimination (N a x y ε U B0 S_DC lam m : ℚ)
+    (hm : 0 ≤ m) (hma : m ≤ a)
     (hN_pos : 0 < N) (ha_nn : 0 ≤ a) (hx_pos : 0 < x) (hy_pos : 0 < y)
-    (h2y_ge_x : x ≤ 2 * y) (hε_pos : 0 < ε) (_hε_le_one : ε ≤ 1)
+    (h2y_ge_x : x ≤ 2 * y) (hε_pos : 0 < ε) (hε_le_one : ε ≤ 1)
     (hU_pos : 0 < U) (hB0_nn : 0 ≤ B0) (hB0_le_2ay : B0 ≤ 2 * a * y)
     (hlam_lt : lam ≤ (1 - ε) * y) (hS_DC_le : S_DC ≤ N * lam + B0)
-    (hHodge1 : (U - N * x) ^ 2 ≤ 4 * a * x * U)
+    (hHodge1 : (U - N * x) ^ 2 ≤ 4 * (a - m) * x * U)
     (hHodge2 : (N * y - S_DC) ^ 2 ≤ (2 * a * y - B0) * U) :
-    N ≤ (1 + 4 * (1 + ε) / ε ^ 2) * a := by
+    N + m ≤ (4 * (1 + ε) / ε ^ 2) * a := by
   have hε2_pos : 0 < ε ^ 2 := sq_pos_of_pos hε_pos
-  have h4_ge : 4 * a / ε ≤ (1 + 4 * (1 + ε) / ε ^ 2) * a := by
-    have h1 : 4 / ε ≤ 4 * (1 + ε) / ε ^ 2 := by
-      rw [div_le_div_iff₀ hε_pos hε2_pos]; nlinarith
-    have h2 : 4 / ε ≤ 1 + 4 * (1 + ε) / ε ^ 2 := by linarith
-    calc 4 * a / ε = (4 / ε) * a := by ring
-      _ ≤ (1 + 4 * (1 + ε) / ε ^ 2) * a := mul_le_mul_of_nonneg_right h2 ha_nn
+  have h4_ge (hN : N ≤ 4 * a / ε) : N + m ≤ (4 * (1 + ε) / ε ^ 2) * a := by
+    rw [le_div_iff₀ hε_pos] at hN
+    rw [div_mul_eq_mul_div, le_div_iff₀ hε2_pos]
+    have he2 : ε ^ 2 ≤ 1 := by nlinarith [mul_nonneg (sub_nonneg.mpr hε_le_one) hε_pos.le]
+    nlinarith [mul_le_mul_of_nonneg_right hN hε_pos.le,
+      mul_le_mul_of_nonneg_left he2 hm]
   by_cases hB0_big : N * ε * y ≤ B0
   · have hN_le : N ≤ 4 * a / ε := by
       rw [le_div_iff₀ hε_pos]; nlinarith
-    exact le_trans hN_le h4_ge
+    exact h4_ge hN_le
   · push Not at hB0_big
     have hgap : N * ε * y - B0 ≤ N * y - S_DC := by nlinarith
     have hquad : (N * ε * y - B0) ^ 2 ≤ (2 * a * y - B0) * U :=
@@ -730,7 +731,7 @@ private lemma case2_rational_elimination (N a x y ε U B0 S_DC lam : ℚ)
         nlinarith [sq_nonneg B0]
       have hN_le : N ≤ 4 * a / ε := by
         rw [le_div_iff₀ hε_pos]; nlinarith
-      exact le_trans hN_le h4_ge
+      exact h4_ge hN_le
     · push Not at hU_small
       have hNε2_le : (N * ε * y) ^ 2 ≤ 2 * a * y * U := by
         by_cases hmid : 2 * N * ε * y ≤ U + B0
@@ -744,12 +745,12 @@ private lemma case2_rational_elimination (N a x y ε U B0 S_DC lam : ℚ)
       have hNx_pos : 0 < N * x := mul_pos hN_pos hx_pos
       have hu_pos : 0 < u := div_pos hU_pos hNx_pos
       have hU_eq : U = N * x * u := by dsimp only [u]; field_simp [ne_of_gt hNx_pos]
-      have hIneq1 : N * (u - 1) ^ 2 ≤ 4 * a * u := by
+      have hIneq1 : N * (u - 1) ^ 2 ≤ 4 * (a - m) * u := by
         have hNx2 : 0 < N * x ^ 2 := mul_pos hN_pos (sq_pos_of_pos hx_pos)
         rw [← mul_le_mul_iff_left₀ hNx2]
         calc (N * (u - 1) ^ 2) * (N * x ^ 2) = (U - N * x) ^ 2 := by rw [hU_eq]; ring
-          _ ≤ 4 * a * x * U := hHodge1
-          _ = (4 * a * u) * (N * x ^ 2) := by rw [hU_eq]; ring
+          _ ≤ 4 * (a - m) * x * U := hHodge1
+          _ = (4 * (a - m) * u) * (N * x ^ 2) := by rw [hU_eq]; ring
       have hIneq2 : N * ε ^ 2 ≤ 4 * a * u := by
         have h1 : N ^ 2 * ε ^ 2 * y ≤ 2 * a * U := by
           rw [← mul_le_mul_iff_left₀ hy_pos]
@@ -762,32 +763,21 @@ private lemma case2_rational_elimination (N a x y ε U B0 S_DC lam : ℚ)
           _ = 2 * (N ^ 2 * ε ^ 2 * y) := by ring
           _ ≤ 2 * (2 * a * U) := by linarith
           _ = (4 * a * u) * (N * x) := by rw [hU_eq]; ring
-      have hNε2_final : N * ε ^ 2 ≤ 4 * a * (1 + ε) := by
-        by_cases hu_le : u ≤ 1 + ε
-        · exact le_trans hIneq2 (mul_le_mul_of_nonneg_left hu_le (by linarith))
-        · push Not at hu_le
-          have hpoly_pos : ε ^ 2 * u ≤ (u - 1) ^ 2 * (1 + ε) := by
-            have hid : (u - 1) ^ 2 * (1 + ε) - ε ^ 2 * u =
-                (u - (1 + ε)) * ((1 + ε) * u - 1) := by ring
-            have hf1 : 0 < u - (1 + ε) := by linarith
-            have hf2 : 0 < (1 + ε) * u - 1 := by nlinarith
-            nlinarith
-          rw [← mul_le_mul_iff_left₀ hu_pos]
-          calc (N * ε ^ 2) * u = N * (ε ^ 2 * u) := by ring
-            _ ≤ N * ((u - 1) ^ 2 * (1 + ε)) := mul_le_mul_of_nonneg_left hpoly_pos (le_of_lt hN_pos)
-            _ = (N * (u - 1) ^ 2) * (1 + ε) := by ring
-            _ ≤ (4 * a * u) * (1 + ε) := mul_le_mul_of_nonneg_right hIneq1 (by linarith)
-            _ = (4 * a * (1 + ε)) * u := by ring
-      have hN_le : N ≤ (4 * (1 + ε) / ε ^ 2) * a := by
-        rw [show (4 * (1 + ε) / ε ^ 2) * a = 4 * a * (1 + ε) / ε ^ 2 by ring,
-          le_div_iff₀ hε2_pos]
-        exact hNε2_final
-      linarith
+      have hsum := add_le_add (mul_le_mul_of_nonneg_left hIneq1 hε_pos.le)
+        (mul_le_mul_of_nonneg_left hIneq2 (show 0 ≤ ε + 2 by linarith))
+      have hbound : (2 * N * ε ^ 2) * u ≤
+          (8 * a * (1 + ε) - 4 * m * ε) * u := by
+        nlinarith only [hsum, mul_nonneg (mul_nonneg hN_pos.le hε_pos.le)
+          (sq_nonneg (u - 1 - ε))]
+      have h := (mul_le_mul_iff_left₀ hu_pos).mp hbound
+      rw [div_mul_eq_mul_div, le_div_iff₀ hε2_pos]
+      nlinarith only [h, mul_nonneg (mul_nonneg hm hε_pos.le)
+        (show 0 ≤ 2 - ε by linarith)]
 
 /-- **Core Mode 0, Case 2 (`0 < ringChar C ∧ ringChar C * d < 4 * G`)**:
 Combines `MobileSystem7000.resolve_basepoints_mobile_system` with two `{A, B}^⊥` Hodge projections
 (for `R` and for `D_S`) and pure rational elimination (ZERO `Real.sqrt`!) to prove
-`((I.card + c_missing : ℕ) : ℚ) ≤ (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ)`! -/
+`((I.card + c_missing : ℕ) : ℚ) ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ)`! -/
 theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
     (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
     (hnef : ∀ W : S.toProjModel.PrimeDiv, 0 ≤ inter S (differentDiv S) (Finsupp.single W 1))
@@ -812,9 +802,10 @@ theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
       p.natDegree ≤ lam ∧
       IsLocalRing.residue (C_i i).1 ⟨m, hmC⟩ =
         Polynomial.aeval (IsLocalRing.residue (C_i i).1 ⟨Xk C K, hXC⟩) p)
-    (c_missing : ℕ) (hmiss : c_missing ≤ a) :
+    (c_missing : ℕ) (hmiss : c_missing ≤ a)
+    (hreserve : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
     let ε : ℚ := 1 - 8 * (lam : ℚ) / (ringChar C : ℚ)
-    ((I.card + c_missing : ℕ) : ℚ) ≤ (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ) := by
+    ((I.card + c_missing : ℕ) : ℚ) ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ) := by
   dsimp only
   let p_q : ℚ := (ringChar C : ℚ)
   have hp_pos : (0 : ℚ) < p_q := Nat.cast_pos.mpr hlarge.1
@@ -834,7 +825,10 @@ theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
   by_cases hI0 : I.card = 0
   · push_cast; rw [hI0, Nat.cast_zero, zero_add]
     have hfrac_nn : (0 : ℚ) ≤ 4 * (1 + ε) / ε ^ 2 := by positivity
-    nlinarith
+    have hfour : 1 ≤ 4 * (1 + ε) / ε ^ 2 := by
+      rw [le_div_iff₀ (sq_pos_of_pos hε_pos)]
+      nlinarith [mul_nonneg hε_pos.le (sub_nonneg.mpr hε_le_one)]
+    exact hcm_le.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hfour ha_nn)
   have hN_pos : (0 : ℚ) < (I.card : ℚ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hI0)
   let A := poleDivX S
   let B := poleDivZ S
@@ -897,7 +891,7 @@ theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
     have h := (horiz_different_self_inter_bounds hnef).1
     exact_mod_cast h
   -- **Hodge Projection #1 (`M = R`, constant weight `w = (U - N * x) / U`)**:
-  have hHodge1 : (U - N * x) ^ 2 ≤ 4 * (a : ℚ) * x * U := by
+  have hHodge1 : (U - N * x) ^ 2 ≤ 4 * ((a : ℚ) - c_missing) * x * U := by
     let w1 : ℚ := (U - N * x) / U
     have hH := hodge_perp_comb_nonpos hnoX hnoZ hAA hBB hAB R I z C_i hz_inj hG (fun _ => w1)
     have hsum1 : ∑ i ∈ I, w1 * ((inter S R (Finsupp.single (C_i i) 1) : ℚ) - x) = w1 * (U - N * x) := by
@@ -911,10 +905,11 @@ theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
     have hcomb : 2 * (w1 * (U - N * x)) - w1 ^ 2 * U = (U - N * x) ^ 2 / U := by
       dsimp only [w1]; field_simp [hU_ne0]; ring
     have hdiv_le : (U - N * x) ^ 2 / U ≤ 2 * (inter S R A : ℚ) * x := by linarith
-    have hH_le_q : (inter S R A : ℚ) ≤ 2 * (a : ℚ) := by exact_mod_cast hH_le
+    have hr : 2 * (c_missing : ℚ) + (inter S R A : ℚ) ≤ 2 * (a : ℚ) := by
+      exact_mod_cast hreserve
     rw [div_le_iff₀ hU_pos] at hdiv_le
-    have hxU : 0 ≤ x * U := mul_nonneg (le_of_lt hx_pos) (le_of_lt hU_pos)
-    nlinarith
+    have hxU : 0 ≤ x * U := mul_nonneg hx_pos.le hU_pos.le
+    nlinarith only [hdiv_le, mul_le_mul_of_nonneg_right hr hxU]
   -- **Hodge Projection #2 (`M = D_S`, constant weight `w = (∑ D_S · C_i - N * y) / U`)**:
   let S_DC : ℚ := ∑ i ∈ I, (inter S D_S (Finsupp.single (C_i i) 1) : ℚ)
   have hHodge2 : (N * y - S_DC) ^ 2 ≤ (2 * (a : ℚ) * y - B0) * U := by
@@ -939,12 +934,12 @@ theorem core_mode0_case2_large_different {S : SmoothProjSurface C K}
     have hcast : ((∑ i ∈ I, inter S (poleDivMobile S S_fin ⟨1, h1⟩) (Finsupp.single (C_i i) 1) : ℤ) : ℚ) ≤
         (((I.card : ℤ) * (lam : ℤ) + (B_0_nat : ℤ) : ℤ) : ℚ) := Int.cast_le.mpr hsum_DS_le
     push_cast at hcast; exact hcast
-  have hN_bound : N ≤ (1 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ) :=
-    case2_rational_elimination N (a : ℚ) x y ε U B0 S_DC (lam : ℚ)
+  have hN_bound : N + c_missing ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ) :=
+    case2_rational_elimination N (a : ℚ) x y ε U B0 S_DC (lam : ℚ) c_missing (Nat.cast_nonneg _) hcm_le
       hN_pos ha_nn hx_pos hy_pos h2y_ge_x hε_pos hε_le_one hU_pos hB0_nn hB0_le_2ay
       hlam_lt hS_DC_le hHodge1 hHodge2
   push_cast
-  change N + (c_missing : ℚ) ≤ (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ)
+  change N + (c_missing : ℚ) ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ)
   linarith
 
 end Case2LargeDifferent
@@ -959,7 +954,7 @@ On a minimal tame Jung resolution `S` with `G = R · B > 0`, for ANY mobile line
 distinct rational lift graphs `(z i, C_i i)` (`i ∈ I`) on which every `m ∈ S_fin` restricts to a
 polynomial in `X` of degree `≤ lam`, and ANY `c_missing` with `2 * c_missing + H ≤ 2 * a`,
 whenever `ringChar C > 0` and `8 * lam < ringChar C`:
-`((I.card + c_missing : ℕ) : ℚ) ≤ max 11 (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ)`
+`((I.card + c_missing : ℕ) : ℚ) ≤ max 10 (4 * (1 + ε) / ε ^ 2) * (a : ℚ)`
 where `ε = 1 - 8 * lam / ringChar C`! -/
 theorem core_mode0_surface_bound {S : SmoothProjSurface C K}
     (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
@@ -987,7 +982,7 @@ theorem core_mode0_surface_bound {S : SmoothProjSurface C K}
     (c_missing : ℕ)
     (hmiss : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
     let ε : ℚ := 1 - 8 * (lam : ℚ) / (ringChar C : ℚ)
-    ((I.card + c_missing : ℕ) : ℚ) ≤ max 11 (2 + 4 * (1 + ε) / ε ^ 2) * (a : ℚ) := by
+    ((I.card + c_missing : ℕ) : ℚ) ≤ max 10 (4 * (1 + ε) / ε ^ 2) * (a : ℚ) := by
   dsimp only
   have ha_nn : (0 : ℚ) ≤ (a : ℚ) := Nat.cast_nonneg a
   by_cases hsmall : 4 * inter S (differentDiv S) (poleDivZ S) ≤
@@ -1009,7 +1004,7 @@ theorem core_mode0_surface_bound {S : SmoothProjSurface C K}
     have hcm_le : c_missing ≤ a := by omega
     have h2 := core_mode0_case2_large_different hnoX hnoZ hnef hAA hBB hAB hG_pos
       ⟨hp_pos, hsmall⟩ S_fin h1 h0 a b_0 hDA hDB hH_le hG_le lam heps_pos I z C_i hz_inj hG
-      hpoly c_missing hcm_le
+      hpoly c_missing hcm_le hmiss
     exact le_trans h2 (mul_le_mul_of_nonneg_right (le_max_right _ _) ha_nn)
 
 end UnifiedCoreMode0

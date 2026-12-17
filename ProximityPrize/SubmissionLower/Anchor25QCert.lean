@@ -1,8 +1,4 @@
 import ProximityPrize.SubmissionLower.Anchor25QCertCore
-import ProximityPrize.SubmissionLower.Anchor25QCertG0
-import ProximityPrize.SubmissionLower.Anchor25QCertG1
-import ProximityPrize.SubmissionLower.Anchor25QCertG2
-import ProximityPrize.SubmissionLower.Anchor25QCertG3
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -17,25 +13,8 @@ open Koala7000.TriNodeRank (triLayerCount triLayerIndex triCount triDegreeSum tr
   triDegSqSum triLayerRank triRank)
 open scoped BigOperators
 
-theorem lookupGroup_ok {r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3) (hr1 : 2 * h ≤ r) (hr7 : r ≤ 7) :
-    checkGroup r h (lookupGroup r h) = true := by
-  have hcases : (r = 2 ∧ h = 1) ∨ (r = 3 ∧ h = 1) ∨ (r = 4 ∧ h = 1) ∨ (r = 4 ∧ h = 2) ∨
-      (r = 5 ∧ h = 1) ∨ (r = 5 ∧ h = 2) ∨ (r = 6 ∧ h = 1) ∨ (r = 6 ∧ h = 2) ∨ (r = 6 ∧ h = 3) ∨
-      (r = 7 ∧ h = 1) ∨ (r = 7 ∧ h = 2) ∨ (r = 7 ∧ h = 3) := by omega
-  rcases hcases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-    ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact group0_ok
-  · exact group1_ok
-  · exact group2_ok
-  · exact group3_ok
-  · exact group4_ok
-  · exact group5_ok
-  · exact group6_ok
-  · exact group7_ok
-  · exact group8_ok
-  · exact group9_ok
-  · exact group10_ok
-  · exact group11_ok
+def GroupChecks : Prop := ∀ {r h : ℕ}, 1 ≤ h → h ≤ 3 → 2 * h ≤ r → r ≤ 8 →
+    ∃ grp, checkGroup r h grp = true
 
 /-! ### 5. Pure-`ℤ` Supporting-Line Interpolation Theorem (`cert_covers_profile`) -/
 
@@ -44,17 +23,17 @@ private lemma evalMaxPair_spec (yB yT pB pT : BTree ℕ) (D2 w2 d r s c a beta :
     0 ≤ mc ∧ 0 ≤ top ∧
     ∀ v ≤ d + r,
       let dep := s - c * v
-      let fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT D_BIG W_BIG dep : ℤ) -
+      let fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT (regularDegree d r) W_BIG dep : ℤ) -
         (((A_BIG + 1 : ℕ) : ℤ) - a) * (rankFromTables pB pT D2 w2 (dep - v) : ℤ)
       fv ≤ mc ∧ fv - (beta : ℤ) * (v : ℤ) ≤ top := by
   unfold evalMaxPair
   dsimp only
   suffices ∀ (m : ℕ) (mc0 top0 : ℤ), 0 ≤ mc0 → 0 ≤ top0 →
-      let res := evalMaxPair.loopV yB yT pB pT D2 w2 s c beta (((A_BIG + 1 : ℕ) : ℤ) - (a : ℤ)) m mc0 top0
+      let res := evalMaxPair.loopV yB yT pB pT D2 w2 d r s c beta (((A_BIG + 1 : ℕ) : ℤ) - (a : ℤ)) m mc0 top0
       mc0 ≤ res.1 ∧ top0 ≤ res.2 ∧
       ∀ v < m,
         let dep := s - c * v
-        let fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT D_BIG W_BIG dep : ℤ) -
+        let fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT (regularDegree d r) W_BIG dep : ℤ) -
           (((A_BIG + 1 : ℕ) : ℤ) - a) * (rankFromTables pB pT D2 w2 (dep - v) : ℤ)
         fv ≤ res.1 ∧ fv - (beta : ℤ) * (v : ℤ) ≤ res.2 by
     obtain ⟨h1, h2, h3⟩ := this (d + r + 1) 0 0 le_rfl le_rfl
@@ -66,7 +45,7 @@ private lemma evalMaxPair_spec (yB yT pB pT : BTree ℕ) (D2 w2 d r s c a beta :
     intro mc0 top0 hmc0 htop0
     unfold evalMaxPair.loopV; dsimp only
     set dep := s - c * m
-    set fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT D_BIG W_BIG dep : ℤ) -
+    set fv : ℤ := (A_BIG + 1 : ℤ) * (rankFromTables yB yT (regularDegree d r) W_BIG dep : ℤ) -
       (((A_BIG + 1 : ℕ) : ℤ) - a) * (rankFromTables pB pT D2 w2 (dep - m) : ℤ)
     set mc1 := if mc0 < fv then fv else mc0
     set tv := fv - (beta : ℤ) * (m : ℤ)
@@ -98,11 +77,11 @@ private lemma find_interval_in_list {yB yT pB pT : BTree ℕ} {yR yN yI0 pR pN p
       dsimp only at hiv
       have hw : (Nat.ble iv.s (SMAX - 1) && (iv.lo == start) && Nat.ble iv.lo iv.hi &&
           Nat.ble (iv.c * iv.hi + 1) (iv.s * T7000) &&
-          Nat.ble (iv.s * T7000 - iv.c * iv.lo + L_BIG * mHi + hMax + 1) p7000) = true := by
+          Nat.ble (iv.s * T7000 - iv.c * iv.lo + (poleDegree d r) * mHi + hMax + 1) p7000) = true := by
         by_contra hnot
         have hf : (Nat.ble iv.s (SMAX - 1) && (iv.lo == start) && Nat.ble iv.lo iv.hi &&
           Nat.ble (iv.c * iv.hi + 1) (iv.s * T7000) &&
-          Nat.ble (iv.s * T7000 - iv.c * iv.lo + L_BIG * mHi + hMax + 1) p7000) = false :=
+          Nat.ble (iv.s * T7000 - iv.c * iv.lo + (poleDegree d r) * mHi + hMax + 1) p7000) = false :=
           Bool.eq_false_iff.mpr hnot
         simp [hf] at hiv
       simp only [Bool.and_eq_true, beq_iff_eq] at hw
@@ -113,7 +92,7 @@ private lemma find_interval_in_list {yB yT pB pT : BTree ℕ} {yR yN yI0 pR pN p
     · exact ih hok.2 (by omega)
 
 private lemma find_profile_in_group {r h d : ℕ} {grp : List (ℕ × List AQInterval)}
-    (hok : checkGroup r h grp = true) (hd1 : r - h ≤ d) (hd2 : d ≤ 24) :
+    (hok : checkGroup r h grp = true) (hd1 : r - h ≤ d) (hd2 : d ≤ 25) :
     ∃ ivs : List AQInterval,
       checkProfile yTables.1 yTables.2 (buildWUTables (W_BIG - r) (U_BIG - h)).1
         (buildWUTables (W_BIG - r) (U_BIG - h)).2 d r h ivs = true := by
@@ -122,7 +101,7 @@ private lemma find_profile_in_group {r h d : ℕ} {grp : List (ℕ × List AQInt
   suffices ∀ (curD : ℕ) (xs : List (ℕ × List AQInterval)),
       checkGroup.go r h yTables.1 yTables.2 (buildWUTables (W_BIG - r) (U_BIG - h)).1
         (buildWUTables (W_BIG - r) (U_BIG - h)).2 curD xs = true →
-      curD ≤ d → d ≤ 24 →
+      curD ≤ d → d ≤ 25 →
       ∃ ivs, checkProfile yTables.1 yTables.2 (buildWUTables (W_BIG - r) (U_BIG - h)).1
         (buildWUTables (W_BIG - r) (U_BIG - h)).2 d r h ivs = true from
     this (r - h) grp hok hd1 hd2
@@ -140,70 +119,71 @@ private lemma find_profile_in_group {r h d : ℕ} {grp : List (ℕ × List AQInt
     · exact ih (curD + 1) hrest (by omega) h2
 
 /-- **Main Certified Surplus Theorem (`cert_covers_profile`):**
-For EVERY active residual profile `(d, r, h)` (`1 ≤ h ≤ 3`, `2*h ≤ r ≤ 7`, `r - h ≤ d ≤ 24`),
-EVERY `1 ≤ a ≤ 3650`, and EVERY `lam` in `[lamStart d r, hMax]`, returns `(s, c)` and
-nonnegative `mcNum, topNum, rhoNum` (scaled by `3649 = aMax - 1`) such that:
-1. `0 < s * T7000 - c * lam` and `(s * T7000 - c * lam) + L_BIG * mHi + hMax < p7000`;
-2. For all `0 ≤ v ≤ d + r`, `3649 * f_a(v) ≤ mcNum` and `3649 * f_a(v) - rhoNum * v ≤ topNum`;
-3. The `3649`-scaled global adaptive-quotient surplus at `(a, lam)` is strictly positive! -/
-theorem cert_covers_profile {d r h a lam : ℕ}
-    (hh1 : 1 ≤ h) (hh3 : h ≤ 3) (hr1 : 2 * h ≤ r) (hr7 : r ≤ 7)
-    (hd1 : r - h ≤ d) (hd2 : d ≤ 24)
+For EVERY active residual profile `(d, r, h)` (`1 ≤ h ≤ 3`, `2*h ≤ r ≤ 8`, `r - h ≤ d ≤ 25`),
+EVERY `1 ≤ a ≤ 3220`, and EVERY `lam` in `[lamStart d r, hMax]`, returns `(s, c)` and
+nonnegative `mcNum, topNum, rhoNum` (scaled by `3219 = aMax - 1`) such that:
+1. `0 < s * T7000 - c * lam` and `(s * T7000 - c * lam) + (poleDegree d r) * mHi + hMax < p7000`;
+2. For all `0 ≤ v ≤ d + r`, `3219 * f_a(v) ≤ mcNum` and `3219 * f_a(v) - rhoNum * v ≤ topNum`;
+3. The `3219`-scaled global adaptive-quotient surplus at `(a, lam)` is strictly positive! -/
+theorem cert_covers_profile (lookupGroup_ok : GroupChecks) {d r h a lam : ℕ}
+    (hh1 : 1 ≤ h) (hh3 : h ≤ 3) (hr1 : 2 * h ≤ r) (hr7 : r ≤ 8)
+    (hd1 : r - h ≤ d) (hd2 : d ≤ 25)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax)
     (hlam1 : lamStart d r ≤ lam) (hlam2 : lam ≤ hMax) :
-    let D2 := D_BIG - d
+    let D2 := (regularDegree d r) - d
     let w2 := W_BIG - r
     let u2 := U_BIG - h
-    let yR : ℤ := triCount D_BIG W_BIG W_BIG U_BIG
-    let yN : ℤ := triDegreeSum D_BIG W_BIG W_BIG U_BIG
-    let yI0 : ℤ := triIndexSum D_BIG W_BIG W_BIG U_BIG
-    let yJ : ℤ := triDegSqSum D_BIG W_BIG W_BIG U_BIG
+    let yR : ℤ := triCount (regularDegree d r) W_BIG W_BIG U_BIG
+    let yN : ℤ := triDegreeSum (regularDegree d r) W_BIG W_BIG U_BIG
+    let yI0 : ℤ := triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG
+    let yJ : ℤ := triDegSqSum (regularDegree d r) W_BIG W_BIG U_BIG
     let pR : ℤ := triCount D2 w2 w2 u2
     let pN : ℤ := triDegreeSum D2 w2 w2 u2
     let pI0 : ℤ := triIndexSum D2 w2 w2 u2
     let fee : ℤ := max 0 (max
-      ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN))
+      (((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN))
       (yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR))
     ∃ (s c : ℕ) (mcNum topNum rhoNum : ℤ),
       0 ≤ mcNum ∧ 0 ≤ topNum ∧ 0 ≤ rhoNum ∧
       0 < s * T7000 - c * lam ∧
-      (s * T7000 - c * lam) + L_BIG * mHi + hMax < p7000 ∧
+      (s * T7000 - c * lam) + (poleDegree d r) * mHi + hMax < p7000 ∧
       (∀ v ≤ d + r,
         let dep := s - c * v
-        let fv : ℤ := (A_BIG + 1 : ℤ) * (triRank dep D_BIG W_BIG W_BIG U_BIG : ℤ) -
+        let fv : ℤ := (A_BIG + 1 : ℤ) * (triRank dep (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
           (((A_BIG + 1 : ℕ) : ℤ) - a) * (triRank (dep - v) D2 w2 w2 u2 : ℤ)
-        3649 * fv ≤ mcNum ∧ 3649 * fv - rhoNum * (v : ℤ) ≤ topNum) ∧
-      0 < 3649 * ((A_BIG + 1 : ℤ) * (((s * T7000 - c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
+        3219 * fv ≤ mcNum ∧ 3219 * fv - rhoNum * (v : ℤ) ≤ topNum) ∧
+      0 < 3219 * ((A_BIG + 1 : ℤ) * (((s * T7000 - c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
             (((A_BIG + 1 : ℕ) : ℤ) - a) *
               (pR * (((s * T7000 - c * lam : ℕ) : ℤ) - lam + 3 * mHi) - b7000 * pN + pI0 +
                 cofactorLossDirect D2 w2 u2 d r (s * T7000 - c * lam) lam) -
             mHi * fee) -
           (((n7000 - T7000 : ℕ) : ℤ) * mcNum + (T7000 : ℤ) * topNum + (lam : ℤ) * rhoNum) := by
   dsimp only
-  have hgrp := lookupGroup_ok hh1 hh3 hr1 hr7
+  have hDmin := (regularDegree_bounds d r).1
+  obtain ⟨grp, hgrp⟩ := lookupGroup_ok hh1 hh3 hr1 hr7
   obtain ⟨ivs, hprof⟩ := find_profile_in_group hgrp hd1 hd2
   unfold checkProfile at hprof
   dsimp only at hprof
-  set D2 := D_BIG - d
+  set D2 := (regularDegree d r) - d
   set w2 := W_BIG - r
   set u2 := U_BIG - h
-  have hyS : yStats = (triCount D_BIG W_BIG W_BIG U_BIG, triDegreeSum D_BIG W_BIG W_BIG U_BIG,
-      triIndexSum D_BIG W_BIG W_BIG U_BIG, triDegSqSum D_BIG W_BIG W_BIG U_BIG) :=
-    statsWU_eq D_BIG W_BIG U_BIG
+  have hyS : yStats d r = (triCount (regularDegree d r) W_BIG W_BIG U_BIG, triDegreeSum (regularDegree d r) W_BIG W_BIG U_BIG,
+      triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG, triDegSqSum (regularDegree d r) W_BIG W_BIG U_BIG) :=
+    statsWU_eq (regularDegree d r) W_BIG U_BIG
   have hpS : statsWU D2 w2 u2 = (triCount D2 w2 w2 u2, triDegreeSum D2 w2 w2 u2,
       triIndexSum D2 w2 w2 u2, triDegSqSum D2 w2 w2 u2) :=
     statsWU_eq D2 w2 u2
   rw [hyS, hpS] at hprof
   dsimp only at hprof
-  set yR : ℤ := (triCount D_BIG W_BIG W_BIG U_BIG : ℤ)
-  set yN : ℤ := (triDegreeSum D_BIG W_BIG W_BIG U_BIG : ℤ)
-  set yI0 : ℤ := (triIndexSum D_BIG W_BIG W_BIG U_BIG : ℤ)
-  set yJ : ℤ := (triDegSqSum D_BIG W_BIG W_BIG U_BIG : ℤ)
+  set yR : ℤ := (triCount (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
+  set yN : ℤ := (triDegreeSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
+  set yI0 : ℤ := (triIndexSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
+  set yJ : ℤ := (triDegSqSum (regularDegree d r) W_BIG W_BIG U_BIG : ℤ)
   set pR : ℤ := (triCount D2 w2 w2 u2 : ℤ)
   set pN : ℤ := (triDegreeSum D2 w2 w2 u2 : ℤ)
   set pI0 : ℤ := (triIndexSum D2 w2 w2 u2 : ℤ)
   set fee : ℤ := max 0 (max
-    ((D_BIG : ℤ) * ((L_BIG : ℤ) * yR - yN) - (D2 : ℤ) * (((L_BIG - (d + r) : ℕ) : ℤ) * pR - pN))
+    (((regularDegree d r) : ℤ) * (((poleDegree d r) : ℤ) * yR - yN) - (D2 : ℤ) * ((((poleDegree d r) - (d + r) : ℕ) : ℤ) * pR - pN))
     (yJ - ((A_BIG + 1 - aMax : ℕ) : ℤ) * pR))
   obtain ⟨iv, hiv_lo, hiv_hi, hiv_ok⟩ := find_interval_in_list hprof hlam1 hlam2
   unfold checkInterval at hiv_ok
@@ -211,7 +191,7 @@ theorem cert_covers_profile {d r h a lam : ℕ}
   set wOkBool : Bool :=
     Nat.ble iv.s (SMAX - 1) && (iv.lo == iv.lo) && Nat.ble iv.lo iv.hi &&
     Nat.ble (iv.c * iv.hi + 1) (iv.s * T7000) &&
-    Nat.ble (iv.s * T7000 - iv.c * iv.lo + L_BIG * mHi + hMax + 1) p7000
+    Nat.ble (iv.s * T7000 - iv.c * iv.lo + (poleDegree d r) * mHi + hMax + 1) p7000
   have hwOk : wOkBool = true := by
     by_contra hnot
     have hf : wOkBool = false := Bool.eq_false_iff.mpr hnot
@@ -237,7 +217,7 @@ theorem cert_covers_profile {d r h a lam : ℕ}
   set β : ℤ := (a : ℤ) - 1
   have hα : 0 ≤ α := by dsimp only [α]; omega
   have hβ : 0 ≤ β := by dsimp only [β]; omega
-  have hαβ : α + β = 3649 := by dsimp only [α, β, aMax]; omega
+  have hαβ : α + β = 3219 := by dsimp only [α, β, aMax]; omega
   refine ⟨iv.s, iv.c, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2, α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
     add_nonneg (mul_nonneg hα hmc1_nn) (mul_nonneg hβ hmc2_nn),
     add_nonneg (mul_nonneg hα htop1_nn) (mul_nonneg hβ htop2_nn),
@@ -249,37 +229,37 @@ theorem cert_covers_profile {d r h a lam : ℕ}
   · intro v hv
     have hdep_lt : iv.s - iv.c * v < SMAX := by unfold SMAX at hs_le ⊢; omega
     have hdepv_lt : iv.s - iv.c * v - v < SMAX := by omega
-    have hy_eq : rankFromTables yTables.1 yTables.2 D_BIG W_BIG (iv.s - iv.c * v) =
-        triRank (iv.s - iv.c * v) D_BIG W_BIG W_BIG U_BIG := by
+    have hy_eq : rankFromTables yTables.1 yTables.2 (regularDegree d r) W_BIG (iv.s - iv.c * v) =
+        triRank (iv.s - iv.c * v) (regularDegree d r) W_BIG W_BIG U_BIG := by
       unfold yTables
-      exact rankFromTables_eq_triRank (by decide) (by decide) hdep_lt
+      exact rankFromTables_eq_triRank (by decide) (by unfold W_BIG; omega) hdep_lt
     have hp_eq : rankFromTables pT.1 pT.2 D2 w2 (iv.s - iv.c * v - v) =
         triRank (iv.s - iv.c * v - v) D2 w2 w2 u2 :=
-      rankFromTables_eq_triRank (by dsimp only [w2, W_BIG]; omega) (by dsimp only [D2, w2, D_BIG, W_BIG]; omega) hdepv_lt
+      rankFromTables_eq_triRank (by dsimp only [w2, W_BIG]; omega) (by dsimp only [D2, w2, W_BIG]; omega) hdepv_lt
     obtain ⟨h1a, h1b⟩ := hbd1 v hv
     obtain ⟨h2a, h2b⟩ := hbd2 v hv
     rw [hy_eq, hp_eq] at h1a h1b h2a h2b
-    set fv : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+    set fv : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
       (((A_BIG + 1 : ℕ) : ℤ) - a) * (triRank (iv.s - iv.c * v - v) D2 w2 w2 u2 : ℤ)
-    set fv1 : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+    set fv1 : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
       (((A_BIG + 1 : ℕ) : ℤ) - 1) * (triRank (iv.s - iv.c * v - v) D2 w2 w2 u2 : ℤ)
-    set fv2 : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) D_BIG W_BIG W_BIG U_BIG : ℤ) -
+    set fv2 : ℤ := (A_BIG + 1 : ℤ) * (triRank (iv.s - iv.c * v) (regularDegree d r) W_BIG W_BIG U_BIG : ℤ) -
       (((A_BIG + 1 : ℕ) : ℤ) - aMax) * (triRank (iv.s - iv.c * v - v) D2 w2 w2 u2 : ℤ)
     have h1a' : fv1 ≤ mp1.1 := h1a
     have h1b' : fv1 - (iv.b0 : ℤ) * (v : ℤ) ≤ mp1.2 := h1b
     have h2a' : fv2 ≤ mp2.1 := h2a
     have h2b' : fv2 - (iv.b1 : ℤ) * (v : ℤ) ≤ mp2.2 := h2b
-    have hlin : 3649 * fv = α * fv1 + β * fv2 := by
+    have hlin : 3219 * fv = α * fv1 + β * fv2 := by
       dsimp only [fv, fv1, fv2, α, β, aMax]; ring
     constructor
     · rw [hlin]
       exact add_le_add (mul_le_mul_of_nonneg_left h1a' hα) (mul_le_mul_of_nonneg_left h2a' hβ)
-    · have hlin2 : 3649 * fv - (α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ)) * (v : ℤ) =
+    · have hlin2 : 3219 * fv - (α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ)) * (v : ℤ) =
           α * (fv1 - (iv.b0 : ℤ) * (v : ℤ)) + β * (fv2 - (iv.b1 : ℤ) * (v : ℤ)) := by
         rw [hlin]; ring
       rw [hlin2]
       exact add_le_add (mul_le_mul_of_nonneg_left h1b' hα) (mul_le_mul_of_nonneg_left h2b' hβ)
-  · -- Convexity in `lam ∈ [iv.lo, iv.hi]` and `a ∈ [1, 3650]`!
+  · -- Convexity in `lam ∈ [iv.lo, iv.hi]` and `a ∈ [1, 3220]`!
     unfold evalEndpointDelta at hd1Lo hd1Hi hd2Lo hd2Hi
     dsimp only at hd1Lo hd1Hi hd2Lo hd2Hi
     rw [← cofactorLossDirect_eq_sum] at hd1Lo hd1Hi hd2Lo hd2Hi
@@ -313,21 +293,21 @@ theorem cert_covers_profile {d r h a lam : ℕ}
       have hmult_nn : 0 ≤ mult := by positivity
       have hsum_conv :
           ((iv.hi : ℤ) - iv.lo) * ∑ q ∈ Finset.range (D2 + 1),
-              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - L_BIG) * mLo) ≤
+              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - (poleDegree d r)) * mLo) ≤
           ((iv.hi : ℤ) - lam) * ∑ q ∈ Finset.range (D2 + 1),
-              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + iv.lo - W_lo + ((d + r : ℤ) - L_BIG) * mLo) +
+              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + iv.lo - W_lo + ((d + r : ℤ) - (poleDegree d r)) * mLo) +
           ((lam : ℤ) - iv.lo) * ∑ q ∈ Finset.range (D2 + 1),
-              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + iv.hi - W_hi + ((d + r : ℤ) - L_BIG) * mLo) := by
+              max (0 : ℤ) (((b7000 + mLo : ℕ) : ℤ) * q + iv.hi - W_hi + ((d + r : ℤ) - (poleDegree d r)) * mLo) := by
         rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_le_sum fun q _ => ?_
         have hlin_q :
-            ((iv.hi : ℤ) - iv.lo) * (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - L_BIG) * mLo) =
-            ((iv.hi : ℤ) - lam) * (((b7000 + mLo : ℕ) : ℤ) * q + iv.lo - W_lo + ((d + r : ℤ) - L_BIG) * mLo) +
-            ((lam : ℤ) - iv.lo) * (((b7000 + mLo : ℕ) : ℤ) * q + iv.hi - W_hi + ((d + r : ℤ) - L_BIG) * mLo) := by
+            ((iv.hi : ℤ) - iv.lo) * (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - (poleDegree d r)) * mLo) =
+            ((iv.hi : ℤ) - lam) * (((b7000 + mLo : ℕ) : ℤ) * q + iv.lo - W_lo + ((d + r : ℤ) - (poleDegree d r)) * mLo) +
+            ((lam : ℤ) - iv.lo) * (((b7000 + mLo : ℕ) : ℤ) * q + iv.hi - W_hi + ((d + r : ℤ) - (poleDegree d r)) * mLo) := by
           rw [hW_cur_Z, hW_lo_Z, hW_hi_Z]; ring
         have h1 : 0 ≤ (iv.hi : ℤ) - lam := by omega
         have h2 : 0 ≤ (lam : ℤ) - iv.lo := by omega
-        rcases le_total 0 (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - L_BIG) * mLo) with hpos | hneg
+        rcases le_total 0 (((b7000 + mLo : ℕ) : ℤ) * q + lam - W_cur + ((d + r : ℤ) - (poleDegree d r)) * mLo) with hpos | hneg
         · rw [max_eq_right hpos, hlin_q]
           exact add_le_add (mul_le_mul_of_nonneg_left (le_max_right _ _) h1)
             (mul_le_mul_of_nonneg_left (le_max_right _ _) h2)
@@ -400,7 +380,7 @@ theorem cert_covers_profile {d r h a lam : ℕ}
     have hF2_pos : 0 < F aMax mp2.1 mp2.2 iv.b1 lam :=
       hF_convex aMax mp2.1 mp2.2 iv.b1 (by decide) hd2Lo hd2Hi
     have hGoal_eq :
-        3649 * ((A_BIG + 1 : ℤ) * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
+        3219 * ((A_BIG + 1 : ℤ) * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) * yR - b7000 * yN + yI0) -
             (((A_BIG + 1 : ℕ) : ℤ) - a) *
               (pR * (((iv.s * T7000 - iv.c * lam : ℕ) : ℤ) - lam + 3 * mHi) - b7000 * pN + pI0 +
                 cofactorLossDirect D2 w2 u2 d r (iv.s * T7000 - iv.c * lam) lam) -
