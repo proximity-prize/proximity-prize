@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Port79_26
 import ProximityPrize.SubmissionLower.Port79_27
 import ProximityPrize.SubmissionLower.Port79_41
 import ProximityPrize.SubmissionLower.Jet4_Bezout5D
-import ProximityPrize.SubmissionLower.Double90Debit
+import ProximityPrize.SubmissionLower.Link09Rank24
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bRoute
 import ProximityPrize.SubmissionLower.Merge03Singular
 import ProximityPrize.SubmissionLower.Merge03Deriv
@@ -62,7 +62,7 @@ variable {g q : NativeJets} {P : Surface} {«Z» : Ideal GeoJets}
 structure Pair (g q : NativeJets) : Prop where
   irred : Irreducible g
   proper : IsRelPrime g q
-  small : g.totalDegree * q.totalDegree ≤ 386 * 32160
+  small : g.totalDegree * q.totalDegree ≤ 338 * 32160
 
 theorem Pair.right_ne (h : Pair g q) : q ≠ 0 := by
   intro hz
@@ -669,7 +669,7 @@ theorem Source.shifted (H : Source J U Γ s) (wt : Surface → ℕ)
 theorem Source.blocks (H : Source J U Γ s) (wt : Surface → ℕ)
     (hT : ∀ P ∈ T, Survivor U P) :
     ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll (family wt hT) 399 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨161,69,21⟩ ∧
+      Part41.OnAll (family wt hT) 456 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧
       ∀ P ∈ T, G ∈ P := by
   refine Part41.full_equation_and_block (family wt hT) H.down H.box H.card
     (fun P hP => (hT P hP).height) ?_ (H.shifted wt hT)
@@ -946,13 +946,13 @@ theorem Cut.charge (h : Cut g P Γ s b j t u) (hu : 0 < u)
       mul_le_mul_of_nonneg_left rate (by positivity)
     _ = _ := by ring
 
-theorem small_comparison {c : ℚ} (hc : 4 ≤ c) (he : 5 ≤ e) (hn : 1 ≤ n)
+theorem small_comparison {c : ℚ} (hc : 4 ≤ c) (he : 11 ≤ e) (hn : 1 ≤ n)
     (hs : 2*n ≤ e) :
     ((e : ℚ)-1)*(c+2*n) ≤ (c+2)*n*((e-n : ℕ) : ℚ) := by
   rw [Nat.cast_sub (by omega : n ≤ e)]
   have hn' : (1 : ℚ) ≤ n := by exact_mod_cast hn
   have hs' : 2*(n : ℚ) ≤ e := by exact_mod_cast hs
-  have he' : (5 : ℚ) ≤ e := by exact_mod_cast he
+  have he' : (11 : ℚ) ≤ e := by exact_mod_cast he
   have bound : 2*(n : ℚ) ≤ c*((e : ℚ)-1-n) := by
     have h := mul_le_mul_of_nonneg_right hc (show 0 ≤ (e : ℚ)-1-n by linarith)
     linarith
@@ -977,7 +977,7 @@ theorem failure_comparison {c : ℚ} (hc : 0 ≤ c) (hs : e < 2*n) :
 
 structure Slope (g : NativeJets) (b j : ℕ) : Prop where
   pos : 0 < b
-  cap : b ≤ 386
+  cap : b ≤ 338
   top : 3 ≤ j+1
   total : weightedTotalDegree 1 g ≤ b
   index : weightedTotalDegree Fin.val g ≤ j+1
@@ -1032,7 +1032,7 @@ theorem split_contact {x : NativeJets} {S : Polynomial Geom}
 /-- Regular positive-top factors. The derivative and split tests are
 made at an arbitrary minimal prime, before labels are assigned. -/
 theorem Source.regular (H : Source J U Γ s) (h : Pair g q) (w : Slope g b j)
-    (hq : InBox (shape4 q) Part41.bank) (he : 5 ≤ e)
+    (hq : InBox (shape4 q) Part41.bank) (he : 11 ≤ e)
     (hqM : ∀ γ ∈ Γ, q ∈ point s γ ^ e)
     (hm : (Ideal.span {g,q}).IsMinimalPrime P) (hs : pderiv 3 g ∉ P) :
     Cut g P Γ s b (j+1) ((q0 b j+2)*mult g q P) ((e : ℚ)-1) ∨
@@ -1118,13 +1118,13 @@ theorem bank_box : Part41.BankColumns jetColumns24000 := by
 /-- Adapter for either low rank calculation, using only the two outputs
 that enter the simultaneous filtration. -/
 theorem source_of_rows
-    (mass : 512981794743002842 ≤
-      ∑ i ∈ Icc 1 93607, Module.finrank GenericField (U i))
+    (mass : 586102793702348689 ≤
+      ∑ i ∈ Icc 1 92158, Module.finrank GenericField (U i))
     (rows : ∀ i, ∀ x ∈ U i, x.support ⊆ jetColumns24000 ∧
       ∀ γ ∈ Γ, Part09.TranslatedOrder x (nativePoint (extend (s γ))) i) :
     Source jetColumns24000 U Γ s := by
   refine ⟨bank_down,bank_box,jetColumns24000_card,
-    fun i x hx => (rows i x hx).1,?_,93607,?_⟩
+    fun i x hx => (rows i x hx).1,?_,92158,?_⟩
   · intro i x hx γ hγ
     exact (rows i x hx).2 γ hγ
   · apply le_trans mass
@@ -1216,7 +1216,7 @@ structure RegularPair (g q : NativeJets) (Γ : Labels) (s : Messages) (e : ℕ) 
     extends Pair g q where
   box : InBox (shape4 q) Part41.bank
   contact : ∀ γ ∈ Γ, q ∈ point s γ ^ e
-  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4314359999
+  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4337385599
 
 theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
     (h : RegularPair g q Γ s e) :
@@ -1227,8 +1227,8 @@ theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
 /-- A witness against delay at most e-1 suffices. This also works if the
 witness occurs at an index above the characteristic. -/
 theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
-    (hb : g.totalDegree ≤ 386) (ht : 0 < g.degreeOf 3)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314359999)
+    (hb : g.totalDegree ≤ 338) (ht : 0 < g.degreeOf 3)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4337385599)
     (he : 1 ≤ e) (hd : ¬ g^(i-(e-1)) ∣ toGen W) :
     ∃ a, a + e ≤ i ∧ a < K1.p ∧
       RegularPair g (toGen ((pderiv 3)^[a] W)) Γ s e := by
@@ -1240,7 +1240,7 @@ theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
   rw [← hx] at hsmall
   have hp : 32160 < K1.p := by decide
   have hap : a < K1.p := (hsmall.trans hdeg).trans_lt hp
-  have hgp := (degreeOf_le_totalDegree g 3).trans_lt (hb.trans_lt (by decide : 386 < K1.p))
+  have hgp := (degreeOf_le_totalDegree g 3).trans_lt (hb.trans_lt (by decide : 338 < K1.p))
   have hnd : ¬ g ∣ (pderiv 3)^[a] (toGen W) := by
     rw [hx]
     exact Part41.exact_partial hg 3 (Part41.proper_partial hg.ne_zero 3 ht hgp) hap hn
@@ -1302,7 +1302,7 @@ theorem Slope.pair_derivative (w : Slope g b j) (hg : Irreducible g)
   have h₁ := weightedTotalDegree_pderiv_le_sub (1 : Fin 4 → ℕ) 3 g
   rw [weightedTotalDegree_one, weightedTotalDegree_one, Pi.one_apply] at h₁
   have hp := (degreeOf_le_totalDegree g 3).trans_lt
-    ((hdeg.trans w.cap).trans_lt (by decide : 386 < K1.p))
+    ((hdeg.trans w.cap).trans_lt (by decide : 338 < K1.p))
   exact ⟨⟨hg,hg.isRelPrime_iff_not_dvd.mpr (Part41.proper_partial hg.ne_zero 3 ht hp),
     Nat.mul_le_mul (hdeg.trans w.cap) (by have := w.cap; omega)⟩,
     h₁.trans (Nat.sub_le_sub_right hdeg 1),weightedTotalDegree_pderiv_le_sub Fin.val 3 g⟩
@@ -1407,7 +1407,7 @@ theorem singular_charts (w : Slope g b j) (hg : Irreducible g)
     · rw [Function.iterate_succ_apply']
       exact reg
 
-private theorem cost_one (hn : 1 ≤ n) {c : ℚ} (hc : 83 ≤ c) :
+private theorem cost_one (hn : 1 ≤ n) {c : ℚ} (hc : 95 ≤ c) :
     4*(1 + 2*(n : ℚ)) ≤ c*n := by
   have ht : (1 : ℚ) ≤ n := by exact_mod_cast hn
   linarith only [ht,mul_le_mul_of_nonneg_right hc (Nat.cast_nonneg n)]
@@ -1501,7 +1501,7 @@ open K1_13_6 (separant Invariant)
 variable {Γ Δ : Labels} {s : Messages} {U : Rows} {J : Part41.Columns}
     {γ : K1.K} {f : NativeJets}
 
-def chartBox : Shape := ⟨386,168,51⟩
+def chartBox : Shape := ⟨338,147,45⟩
 
 def Incidence (U : Rows) (s : Messages) (γ : K1.K) (P : Surface) : Prop :=
   Survivor U P ∧ P ≤ point s γ ∧
@@ -1520,134 +1520,11 @@ theorem transfer_stable (hp : P.IsPrime) (h : Stable (flow g) P)
     exact P.sub_mem (P.mul_mem_left _ (h _ hx)) (P.mul_mem_left _ (h _ hf))
   exact (hp.mem_or_mem m).resolve_left hs
 
-private theorem commute_coeff99 (x : NativeJets) (i : Fin 4) :
-    pderiv i (coeffD x) = coeffD (pderiv i x) := by
-  have one : baseD 1 = 0 := by
-    have e := baseD.leibniz 1 1
-    simp only [one_mul,mul_one] at e
-    exact (add_left_cancel (show baseD 1 + baseD 1 = baseD 1 + 0 from e.symm.trans (add_zero _).symm))
-  have nat (n : ℕ) : baseD (n : GenericField) = 0 := by
-    induction n with
-    | zero => rw [Nat.cast_zero,baseD.map_zero]
-    | succ n ih => rw [Nat.cast_succ,baseD.map_add,ih,one,zero_add]
-  ext m
-  rw [coeff_pderiv,coeff_coeffD,coeff_coeffD,coeff_pderiv,baseD.leibniz,
-      baseD.map_add,nat,one]
-  ring
-
-private theorem commute_raw99 (x : NativeJets) (i : Fin 3) :
-    pderiv i.succ (raw x) = raw (pderiv i.succ x) +
-      C (((i.val+1 : ℕ) : GenericField)) * pderiv i.castSucc x := by
-  unfold raw
-  rw [map_add, commute_coeff99, map_sum]
-  have eq (j : Fin 3) :
-      pderiv i.succ (C (((j.val+1 : ℕ) : GenericField)) * MvPolynomial.X j.succ *
-        pderiv j.castSucc x) =
-      C (((j.val+1 : ℕ) : GenericField)) * MvPolynomial.X j.succ *
-        pderiv j.castSucc (pderiv i.succ x) +
-      if j = i then C (((j.val+1 : ℕ) : GenericField)) * pderiv j.castSucc x else 0 := by
-    rw [pderiv_mul,pderiv_C_mul,pderiv_comm i.succ j.castSucc]
-    by_cases h : j = i
-    · subst j
-      rw [ite_eq_left rfl,pderiv_X_self]
-      ring
-    · rw [ite_eq_right h,pderiv_X_of_ne (by exact fun e => h (Fin.succ_injective _ e))]
-      ring
-  simp_rw [eq]
-  rw [Finset.sum_add_distrib, Finset.sum_ite_eq' _ i]
-  simp [add_assoc]
-
-private theorem commute_flow99 (x g : NativeJets) (i : Fin 3) :
-    pderiv i.succ (flow g x) = flow g (pderiv i.succ x) +
-      (pderiv i.succ (pderiv 3 g) * raw x - pderiv i.succ (raw g) * pderiv 3 x) +
-      pderiv 3 g * (C (((i.val+1 : ℕ) : GenericField)) * pderiv i.castSucc x) := by
-  rw [flow_apply,map_sub,pderiv_mul,pderiv_mul,commute_raw99 x,
-    pderiv_comm i.succ 3 x,flow_apply]
-  ring
-
-theorem transverse99 {P : Surface} {g : NativeJets} (hp : P.IsPrime)
-    (h : Stable (flow g) P) (hs : pderiv 3 g ∉ P) (hg : g ∈ P)
-    (sm : ∃ f f' : NativeJets, f ∈ P ∧ f' ∈ P ∧ ∃ j l : Fin 4,
-      pderiv j f * pderiv l f' - pderiv l f * pderiv j f' ∉ P) :
-    ∃ f f' : NativeJets, f ∈ P ∧ f' ∈ P ∧
-      pderiv 2 f * pderiv 3 f' - pderiv 3 f * pderiv 2 f' ∉ P := by
-  classical
-  by_contra neg
-  have two (x : NativeJets) (hx : x ∈ P) (h3 : pderiv 3 x ∈ P) : pderiv 2 x ∈ P := by
-    have e : pderiv 2 x * pderiv 3 g - pderiv 3 x * pderiv 2 g ∈ P :=
-      by_contra fun nt => neg ⟨x,g,hx,hg,nt⟩
-    exact (hp.mem_or_mem ((P.sub_mem_iff_left (P.mul_mem_right _ h3)).mp e)).resolve_right hs
-  have iff99 (x : NativeJets) (hx : x ∈ P) (h3 : pderiv 3 x ∈ P)
-      (i : Fin 3) (hi : pderiv i.succ x ∈ P) :
-      pderiv i.succ (flow g x) ∈ P ↔ pderiv i.castSucc x ∈ P := by
-    have ha : raw x ∈ P := by
-      have hh := h x hx
-      rw [flow_apply] at hh
-      exact (hp.mem_or_mem ((P.sub_mem_iff_left (P.mul_mem_left _ h3)).mp hh)).resolve_left hs
-    let n := i.val + 1
-    have hn : (n : GenericField) ≠ 0 := by
-      intro he
-      have hle : n < K1.p := by change i.val + 1 < 2130706433; omega
-      exact hle.not_ge (Nat.le_of_dvd (show 0 < n by unfold n;omega)
-        ((CharP.cast_eq_zero_iff GenericField K1.p n).mp he))
-    have hc : (C (n : GenericField) : NativeJets) ∉ P := by
-      intro hm
-      exact hp.ne_top (P.eq_top_of_isUnit_mem hm ((isUnit_iff_ne_zero.mpr hn).map C))
-    rw [commute_flow99, P.add_mem_iff_right (P.add_mem (h _ hi)
-      (P.sub_mem (P.mul_mem_left _ ha) (P.mul_mem_left _ h3)))]
-    exact ⟨fun hm => (hp.mem_or_mem ((hp.mem_or_mem hm).resolve_left hs)).resolve_left hc,
-      fun hm => P.mul_mem_left _ (P.mul_mem_left _ hm)⟩
-  have three99 (x : NativeJets) (hx : x ∈ P) (h3 : pderiv 3 x ∈ P) :
-      pderiv 3 (flow g x) ∈ P := (iff99 x hx h3 2 h3).mpr (two x hx h3)
-  have one99 (x : NativeJets) (hx : x ∈ P) (h3 : pderiv 3 x ∈ P) : pderiv 1 x ∈ P :=
-    (iff99 x hx h3 1 (two x hx h3)).mp (two _ (h _ hx) (three99 x hx h3))
-  have all (x : NativeJets) (hx : x ∈ P) (h3 : pderiv 3 x ∈ P) :
-      ∀ j : Fin 4, pderiv j x ∈ P := by
-    have h2 := two x hx h3
-    have h1 := one99 x hx h3
-    have e3 := three99 x hx h3
-    have h0 : pderiv 0 x ∈ P := (iff99 x hx h3 0 h1).mp (one99 _ (h x hx) e3)
-    intro j
-    fin_cases j
-    · exact h0
-    · exact h1
-    · exact h2
-    · exact h3
-  have elim (f : NativeJets) (hf : f ∈ P) (i : Fin 4) :
-      pderiv 3 g * pderiv i f - pderiv 3 f * pderiv i g ∈ P := by
-    let x := pderiv 3 g * f - pderiv 3 f * g
-    have hx : x ∈ P := P.sub_mem (P.mul_mem_left _ hf) (P.mul_mem_left _ hg)
-    have calcx (j : Fin 4) : pderiv j x =
-        (pderiv j (pderiv 3 g) * f - pderiv j (pderiv 3 f) * g) +
-        (pderiv 3 g * pderiv j f - pderiv 3 f * pderiv j g) := by
-      unfold x
-      rw [map_sub,pderiv_mul,pderiv_mul]
-      ring
-    have ha (j : Fin 4) := P.sub_mem (P.mul_mem_left (pderiv j (pderiv 3 g)) hf)
-      (P.mul_mem_left (pderiv j (pderiv 3 f)) hg)
-    have hx3 : pderiv 3 x ∈ P := by
-      rw [calcx, mul_comm (pderiv 3 f) (pderiv 3 g), sub_self, add_zero]
-      exact ha _
-    have hi := all x hx hx3 i
-    rw [calcx] at hi
-    exact (P.add_mem_iff_right (ha _)).mp hi
-  obtain ⟨x,y,hx,hy,j,l,notin⟩ := sm
-  apply notin
-  have hxy : pderiv 3 g * (pderiv 3 g * (pderiv j x * pderiv l y - pderiv l x * pderiv j y)) ∈ P := by
-    have a := P.sub_mem (P.mul_mem_left (pderiv 3 g * pderiv l y) (elim x hx j))
-      (P.mul_mem_left (pderiv 3 g * pderiv j y) (elim x hx l))
-    have b := P.sub_mem (P.mul_mem_left (pderiv 3 x * pderiv j g) (elim y hy l))
-      (P.mul_mem_left (pderiv 3 x * pderiv l g) (elim y hy j))
-    convert P.add_mem a b using 1
-    ring
-  exact (hp.mem_or_mem ((hp.mem_or_mem hxy).resolve_left hs)).resolve_left hs
-
-
 private theorem combine_charts (inc : ∀ γ ∈ Δ, Incidence U s γ P) :
     ∃ x : NativeJets, x ∈ P ∧ InBox (shape4 x) chartBox ∧
       ∀ γ ∈ Δ, pderiv 3 x ∉ point s γ := by
   let V : Submodule GenericField NativeJets :=
-    P.restrictScalars GenericField ⊓ Box4Submodule GenericField 386 168 51
+    P.restrictScalars GenericField ⊓ Box4Submodule GenericField 338 147 45
   let d : V →ₗ[GenericField] NativeJets := (pderiv 3 : JetDerivation).toLinearMap.comp V.subtype
   let bad (γ : K1.K) := ((point s γ).restrictScalars GenericField).comap d
   have proper : ∀ γ ∈ Δ, bad γ ≠ ⊤ := by
@@ -1791,8 +1668,8 @@ theorem Source.assign (H : Source J U Γ s) (A : Finset Surface)
       Part41.AdditiveOrders (family (fun P => (bin P).card) keep) ∧
       (∀ i, U i ≤ Part41.layer (family (fun P => (bin P).card) keep) J (i-3)) ∧
       ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-        Part41.OnAll (family (fun P => (bin P).card) keep) 399 W ∧
-        G ≠ 0 ∧ InBox (shape4 G) ⟨161,69,21⟩ ∧ ∀ P ∈ T, G ∈ P := by
+        Part41.OnAll (family (fun P => (bin P).card) keep) 456 W ∧
+        G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   obtain ⟨T,bin,sub,card,assigned,dis⟩ := Part27.retained_assignment Δ A (Incidence U s) cover
   have keep : ∀ P ∈ T, Survivor U P := by
     intro P hp
@@ -1821,7 +1698,7 @@ def removed (g q : NativeJets) (Γ Δ : Labels) (s : Messages) (b j e : ℕ) : L
       Cut g P Γ s b (j+1) ((q0 b j+2)*mult g q P) ((e : ℚ)-1)
 
 theorem RegularPair.remaining (h : RegularPair g q Γ s e) (H : Source J U Γ s)
-    (w : Slope g b j) (hb : InBox (shape4 g) chartBox) (he : 5 ≤ e)
+    (w : Slope g b j) (hb : InBox (shape4 g) chartBox) (he : 11 ≤ e)
     (sub : Δ ⊆ Γ) (reg : ∀ γ ∈ Δ, g ∈ point s γ ∧ pderiv 3 g ∉ point s γ) :
     ∀ γ ∈ Δ \ removed g q Γ Δ s b j e,
       ∃ P ∈ components g q, Incidence U s γ P ∧
@@ -1838,7 +1715,7 @@ theorem RegularPair.remaining (h : RegularPair g q Γ s e) (H : Source J U Γ s)
 /-- The mixed size is left symbolic here. The section hypothesis is the
 ordinary proper-section estimate at a selected prime and a subfamily.
 The total uses native multiplicity exactly once. -/
-theorem removed_bound (w : Slope g b j) (he : 5 ≤ e) (sub : Δ ⊆ Γ)
+theorem removed_bound (w : Slope g b j) (he : 11 ≤ e) (sub : Δ ⊆ Γ)
     (fac : ∀ γ ∈ Δ, FactorialAt g (extend (s γ)))
     (mass : Surface → ℚ) (hm : ∀ P ∈ components g q, 0 ≤ mass P)
     (site : ∀ P ∈ components g q, ∀ L ⊆ Δ, (∀ γ ∈ L, P ≤ point s γ) →
@@ -1849,7 +1726,7 @@ theorem removed_bound (w : Slope g b j) (he : 5 ≤ e) (sub : Δ ⊆ Γ)
   let piece (P : Surface) := Δ.filter fun γ => P ≤ point s γ ∧
     Cut g P Γ s b (j+1) ((q0 b j+2)*mult g q P) ((e : ℚ)-1)
   have hu : 0 < (e : ℚ) - 1 := sub_pos.mpr (by exact_mod_cast (show 1 < e by omega))
-  have hc : 0 ≤ q0 b j := le_trans (by norm_num : (0 : ℚ) ≤ 83) (q0_lower w.pos w.cap j)
+  have hc : 0 ≤ q0 b j := le_trans (by norm_num : (0 : ℚ) ≤ 95) (q0_lower w.pos w.cap j)
   have hl : 0 ≤ Part25.lowLambda := by unfold Part25.lowLambda; positivity
   have sum : (removed g q Γ Δ s b j e).card ≤ ∑ P ∈ components g q, (piece P).card :=
     Finset.card_biUnion_le
@@ -1874,8 +1751,8 @@ theorem removed_bound (w : Slope g b j) (he : 5 ≤ e) (sub : Δ ⊆ Γ)
 the actual remaining primes of this factor. Stable integration can
 discard further labels by taking a subset L before assignment. -/
 theorem Source.regular_factor (H : Source J U Γ s) (w : Slope g b j) (hg : Irreducible g)
-    (hb : InBox (shape4 g) chartBox) (ht : 0 < g.degreeOf 3) (he : 5 ≤ e)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4314359999)
+    (hb : InBox (shape4 g) chartBox) (ht : 0 < g.degreeOf 3) (he : 11 ≤ e)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4337385599)
     (hd : ¬ g^(i-(e-1)) ∣ toGen W) (sub : Δ ⊆ Γ)
     (reg : ∀ γ ∈ Δ, g ∈ point s γ ∧ pderiv 3 g ∉ point s γ) :
     ∃ q : NativeJets, RegularPair g q Γ s e ∧ (components g q).card ≤ b*32160 ∧
@@ -1885,8 +1762,8 @@ theorem Source.regular_factor (H : Source J U Γ s) (w : Slope g b j) (hg : Irre
           (∀ P ∈ T, 2 ≤ (bin P).card ∧ ∀ γ ∈ bin P, γ ∈ L ∧ Incidence U s γ P) ∧
           (∀ P Q, P ≠ Q → Disjoint (bin P) (bin Q)) ∧
           ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-            Part41.OnAll (family (fun P => (bin P).card) keep) 399 W ∧
-            G ≠ 0 ∧ InBox (shape4 G) ⟨161,69,21⟩ ∧ ∀ P ∈ T, G ∈ P := by
+            Part41.OnAll (family (fun P => (bin P).card) keep) 456 W ∧
+            G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   have hdeg := w.total
   rw [weightedTotalDegree_one] at hdeg
   obtain ⟨a,_,_,h⟩ := H.from_generator hg (hdeg.trans w.cap) ht hW hw (by omega) hd
@@ -2038,7 +1915,7 @@ theorem Source.graph (H : Source J U Γ s) (h : Pair g q)
     (hm : (Ideal.span {g,q}).IsMinimalPrime P) {γ : K1.K} (hi : P ≤ point s γ)
     (h₃ : pderiv 3 g = 0) (hq : q = raw g) (hbox : InBox (shape4 q) chartBox)
     (hd : pderiv 2 g ∉ point s γ) (hs : pderiv 3 q ∉ point s γ)
-    (fac : FactorialAt q (extend (s γ))) (hb : 0 < b) (hc : b ≤ 386) (hj : 1 ≤ j) :
+    (fac : FactorialAt q (extend (s γ))) (hb : 0 < b) (hc : b ≤ 338) (hj : 1 ≤ j) :
     mult g q P = 1 ∧
       (Cut q P Γ s b j (q0 b j) 4 ∨ Incidence U s γ P) := by
   letI := hm.isPrime
@@ -2052,7 +1929,7 @@ theorem Source.graph (H : Source J U Γ s) (h : Pair g q)
   · exact Or.inr ⟨⟨«Z»,a,eq,hr⟩,hi,q,hm.le (Ideal.subset_span (by simp)),hbox,hs,st⟩
   obtain ⟨x,hx,_,hw,hM,_⟩ := H.failed a hr
   exact Or.inl ⟨x,4,q0 b j,hx,by decide,
-    (show (0 : ℚ) ≤ 83 by norm_num).trans (q0_lower hb hc j),
+    (show (0 : ℚ) ≤ 95 by norm_num).trans (q0_lower hb hc j),
     unpadded hb hj hw,by push_cast; exact (mul_comm _ _).le,
     fun δ hδ _ _ => Ideal.mem_sup_left (hM δ hδ)⟩
 
@@ -2095,7 +1972,7 @@ theorem lower_row {F : Row 3} {S : Polynomial Geom}
 
 /-- Select the actual component on the differentiated graph row. -/
 theorem Source.lower_row_selection (H : Source J U Γ s) {F : Row 3}
-    (hb : 1 ≤ b) (hc : b ≤ 386) (hj : 2 ≤ j) (hj' : j ≤ 167)
+    (hb : 1 ≤ b) (hc : b ≤ 338) (hj : 2 ≤ j) (hj' : j ≤ 146)
     (hFb : F.totalDegree ≤ b) (hFj : K1_13.indexDegree F ≤ j)
     (hir : Irreducible (toGen (liftLower F))) {γ : K1.K}
     (hf : K1_13.atJet F (extend (s γ)) = 0) (hd : K1_13.atJet (pderiv 2 F) (extend (s γ)) ≠ 0)
@@ -2134,8 +2011,8 @@ theorem Source.lower_row_selection (H : Source J U Γ s) {F : Row 3}
   obtain ⟨P,hm,hPM⟩ := Ideal.exists_minimalPrimes_le hi
   exact ⟨pair,pair.count.trans (Nat.mul_le_mul bg (bq.trans (Nat.le_succ _))),
     P,Ideal.mem_minimalPrimesFinset.mpr hm,hPM,
-    H.graph pair hm hPM h₃ eq ⟨bq.trans hc,box.2.1.trans (by change j+1 ≤ 168; omega),
-      box.2.2.trans (by decide : 1 ≤ 51)⟩ h₂ hs fac hb hc (by omega)⟩
+    H.graph pair hm hPM h₃ eq ⟨bq.trans hc,box.2.1.trans (by change j+1 ≤ 147; omega),
+      box.2.2.trans (by decide : 1 ≤ 45)⟩ h₂ hs fac hb hc (by omega)⟩
 
 #print axioms Source.graph
 #print axioms Source.lower_row_selection
@@ -2399,8 +2276,8 @@ theorem Source.final_assignment (H : Source J U Γ s) (A : Finset Surface)
       Part41.AdditiveOrders (family (fun P => (bin P).card) keep) ∧
       (∀ i, U i ≤ Part41.layer (family (fun P => (bin P).card) keep) J (i-3)) ∧
       ∃ W G : NativeJets, W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-        Part41.OnAll (family (fun P => (bin P).card) keep) 399 W ∧
-        G ≠ 0 ∧ InBox (shape4 G) ⟨161,69,21⟩ ∧ ∀ P ∈ T, G ∈ P := by
+        Part41.OnAll (family (fun P => (bin P).card) keep) 456 W ∧
+        G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧ ∀ P ∈ T, G ∈ P := by
   obtain ⟨T,bin,sub,card,assigned,dis⟩ := Part27.retained_assignment Δ A (Fresh U s) cover
   have ne (P) (hp : P ∈ T) : (bin P).Nonempty :=
     Finset.card_pos.mp (lt_of_lt_of_le (by decide : 0 < 2) (assigned P hp).1)

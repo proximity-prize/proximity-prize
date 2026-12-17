@@ -330,10 +330,29 @@ theorem certify {b j e p q r:ℕ}
   rw [show Part41.prefixMass d 0 = 0 by simp [Part41.prefixMass]] at a
   omega
 
-def corner (_b _j:ℕ):ℕ:=0
+theorem row35:RowCheck 35 6 15 628 704 918:=by unfold RowCheck; decide
+
+
+
+/-- A small table of sufficient delays, extended by dominance in b and j. -/
+def corner (b j:ℕ):ℕ:=
+  if 35 ≤ b ∧ 6 ≤ j then 15 else 0
+
+/-- The bound holds for every length, including a truncated family of layers. -/
 theorem corner_le {b j n d:ℕ}
-    (_h:mass ≤ d * supportSize + Part41.prefixMass (earlyLayer b j) n) :
-    corner b j ≤ d:=Nat.zero_le _
+    (h:mass ≤ d * supportSize + Part41.prefixMass (earlyLayer b j) n) :
+    corner b j ≤ d:=by
+  have force (e:ℕ)
+      (hh: (e-1)*supportSize + Part41.prefixMass (earlyLayer b j) n < mass):e ≤ d:=by
+    by_contra hn
+    exact hh.not_ge (h.trans (Nat.add_le_add_right
+      (Nat.mul_le_mul_right supportSize (by omega:d ≤ e-1)) _))
+  unfold corner
+  split
+  · rename_i h35
+    exact force 15 (certify row35 (by intros; omega) (by intros; omega)
+      (early_caps h35.1 h35.2) n)
+  · exact Nat.zero_le _
 
 end Summation
 
@@ -373,7 +392,7 @@ private theorem mass_split (n k:ℕ) :
 
 /-- For a legal early weight, inversion agrees in both directions with the
 truncated charge, even when k is so large that the charge on n vanishes. -/
-theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 80) :
+theorem delay_exact {n v k:ℕ} (hn:0 < n) (hv:v ≤ 70) :
     delay n v ≤ k ↔ 14 ≤ k ∧ 10*131^3*
       (n*(mass-k*supportSize) + v*(mass-14*supportSize)) ≤ 81*101794^5:=by
   rw [delay_iff hn,allowance_iff]
@@ -415,7 +434,7 @@ theorem delay_of_budget {α:Type*} [DecidableEq α] {s:Finset α} {a:α}
 
 /-- The full case uses v=0, the divided case v=22. The prefix case can
 use its exact v and omit the corner term when computing its residual box. -/
-def floor85 (j:ℕ):ℕ:=if 9 ≤ j ∧ j≠11 then 15 else 14
+def floor85 (j:ℕ):ℕ:=if 12 ≤ j then 15 else 14
 
 def certifiedDelay (b j v:ℕ):ℕ:=max (delay (b+5*j) v) (max (corner b j) (floor85 j))
 
@@ -768,7 +787,7 @@ theorem EarlySet.product {s:Finset (Jets F)} (hs:EarlySet U s) :
   · exact fun f hf => hs.early f hf i W hW
 
 theorem EarlySet.weight {s:Finset (Jets F)} (hs:EarlySet U s) (hu:Source U) :
-    (∑ f ∈ s,Part42.weight f) ≤ 80:=
+    (∑ f ∈ s,Part42.weight f) ≤ 70:=
   Part28.early_weight s Part42.weight (fun _ => 14)
     (delay_budget hu s id (fun _ => 14) (fun f hf => (hs.irr f hf).ne_zero)
       hs.rel hs.early) (fun _ _ => le_rfl)
@@ -784,11 +803,11 @@ theorem positive_weight (ht:0 < (shape4 f).t):0 < Part42.weight f:=by
   omega
 
 /-- No enumeration of the prime factors of a deep generator is needed.
-Maximize the integral weight, which is at most 80 by the budget. -/
+Maximize the integral weight, which is at most 70 by the budget. -/
 theorem early_product_exists (hu:Source U) :
     ∃ s:Finset (Jets F),EarlySet U s ∧ Complete U (∏ g ∈ s,g):=by
   classical
-  let A:= (range 81).filter fun n =>
+  let A:= (range 71).filter fun n =>
     ∃ s:Finset (Jets F),EarlySet U s ∧ (∑ g ∈ s,Part42.weight g) = n
   have mem {s:Finset (Jets F)} (hs:EarlySet U s) :
       (∑ g ∈ s,Part42.weight g) ∈ A:=
@@ -832,7 +851,7 @@ theorem early_product_exists (hu:Source U) :
 
 /-- A single early divisor also satisfies the sharp weight limit. -/
 theorem early_weight (hu:Source U) (hE:E ≠ 0) (he:ByDelay U E 14) :
-    Part42.weight E ≤ 80:=by
+    Part42.weight E ≤ 70:=by
   have h:=delay_budget hu ({()}:Finset Unit) (fun _ => E) (fun _ => 14)
     (fun _ _ => hE) (by simp) (fun _ _ => he)
   simpa using Part28.early_weight {()} (fun _ => Part42.weight E) (fun _ => 14)
@@ -980,7 +999,7 @@ theorem Retained.direct (R:Retained U E D)
     (hv:v ≤ Part42.weight E) (hlo:10 < e)
     (hup:e ≤ certifiedDelay (shape4 f).b (shape4 f).j v)
     {u cost:ℕ}
-    (hcost:u * B_A (Part41.chart (shape4 f)) (shape4 f)
+    (hcost:u * B_A (Part41.chart (shape4 f)) (Part41.ch (shape4 f))
       (Part41.clip (Part41.residual (shape4 E) (e-14))) ≤ (e-3)*cost) :
     Part41.DirectInput D u f cost:=by
   by_cases h: ∀ i ∈ D.T,f ∉ D.P i

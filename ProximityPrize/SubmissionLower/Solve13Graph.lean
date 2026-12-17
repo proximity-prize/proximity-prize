@@ -8,9 +8,6 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
 
-/-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactSolve13Graph87 : ContactRegime87 := ⟨0⟩
-
 namespace Koala6979.Solve13
 noncomputable section
 
@@ -81,7 +78,7 @@ theorem lower_weight (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
 theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (hp:Point Γ s R) (rep:Proof05.Represents g (liftLower F))
     (hi:Irreducible g) (dvd:g ∣ Part21.generic R)
-    (hb:0 < b) (hc:b ≤ 386) (hj:2 ≤ j) (hcj:j ≤ 167)
+    (hb:0 < b) (hc:b ≤ 338) (hj:2 ≤ j) (hcj:j ≤ 146)
     (deg: (shape4 g).b = b) (idx: (shape4 g).j = j)
     (here: ∀ a ∈ Δ,atJet F (extend (s a)) = 0)
     (reg: ∀ a ∈ Δ,atJet (pderiv 2 F) (extend (s a)) ≠ 0) :
@@ -129,8 +126,8 @@ theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (pay_bins up ((by norm_num: (0:ℝ) ≤ 3208120).trans hr) inc ?_)⟩
   intro P hP L hl ne onP fst bad
   have hx:=up.of_le hP.le
-  have bq:InBox (shape4 q) ⟨386,168,51⟩:=
-    ⟨qb.1.trans hc,qb.2.1.trans (by change j+1 ≤ 168; omega),qb.2.2.trans (by decide:1 ≤ 51)⟩
+  have bq:InBox (shape4 q) ⟨338,147,45⟩:=
+    ⟨qb.1.trans hc,qb.2.1.trans (by change j+1 ≤ 147; omega),qb.2.2.trans (by decide:1 ≤ 45)⟩
   have regq (a:K) (h:a ∈ L):q ∈ point s a ∧ pderiv 3 q ∉ point s a:=by
     obtain ⟨_,h1,_,_,h2,_⟩:=Proof06.lower_row (here a (hl h)) (reg a (hl h))
     exact ⟨h1,h2⟩
@@ -151,7 +148,7 @@ theorem graph_payment (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have inq:q ∈ P:=hP.le (Ideal.subset_span (by simp))
   have stq:=Proof06.transfer_stable hP.isPrime st (fun e => hsu (onP x hx' e)) inq
   have padded:=padded_upper hb posj hx
-  have box:InBox (shape (lowerFlow F)) ⟨386,168,51⟩:=by rwa [← shape4_toGen]
+  have box:InBox (shape (lowerFlow F)) ⟨338,147,45⟩:=by rwa [← shape4_toGen]
   have cost:=stable_bin (hm.mono (hl.trans sub)) hb (by omega:3 ≤ j+1)
     padded r hP lightq inq (Or.inl lightq) box
     (by rw [← shape4_toGen]; exact qb.1) (by rw [← shape4_toGen]; exact qb.2.1)

@@ -1,12 +1,11 @@
 import ProximityPrize.SubmissionLower.HeadLedger85
-import ProximityPrize.SubmissionLower.Solve14Bank
+import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at orders 13439, 19731, 20437, 20789, 20988 and 21142. Each of the three volume formulae
+Head prices at order 13072. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 16000
 namespace Koala6979.Solve12
@@ -131,7 +130,7 @@ theorem Represents.last_eq {p:ZForm 3 → ZForm 3 → ℤ} {P:Form 3 → Form 3 
 
 def y (b j:ℕ):=mix4 (p4 (Proof04.direct b j) ![b,j] ![b-1,j-3]) (ax 0) (ax 1)
 def z (b j:ℕ):=last (p5 (graphDirection b j) (firstCap b j) (graphCap b j))
-def r (i b j:ℕ):=last (q5 (graphDirection b j) (firstCap b j) (graphCap b j) (Proof04.capAt97 i))
+def r (b j:ℕ):=last (q5 (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)
 
 theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
   Represents.four (rep4 (Proof04.direct b j) ![b,j] ![b-1,j-3]) (eval_ax 0) (eval_ax 1)
@@ -139,195 +138,93 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-variable [regime87 : ContactRegime87]
-
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r regime87.tier b j:ℝ)/34560/contactOrder87:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/13072:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def li91 (p q r x : Caps 2) : ℤ :=
-    36*(p 1:ℤ)*q 1*r 1*(x 0:ℤ) +
-    (36*((p 0:ℤ)*q 1*r 1+(p 1:ℤ)*q 0*r 1+(p 1:ℤ)*q 1*r 0)-
-      66*(p 1:ℤ)*q 1*r 1)*(x 1:ℤ)
-
-def adj91 (i b j : ℕ) : ℤ :=
-  80*li91 ![b-1,j-3] ![b,j] ![(Proof04.capAt97 i) 0,(Proof04.capAt97 i) 1] ![b-2,j-6]
-
-def zmax (b j:ℕ) : ℤ := if b=20 ∧ j=11 then 21136*34560 else if b=14 ∧ j=12 then 16624*34560 else if b=18 ∧ j=11 then 18326*34560 else if b=21 ∧ j=11 then 22541*34560 else if b=22 ∧ j=11 then 23945*34560 else if b=27 ∧ j=10 then 22074*34560 else if b=16 ∧ j=12 then 20496*34560 else if b=31 ∧ j=9 then 17580*34560 else z b j
-def rmax (i b j:ℕ) : ℤ := if 7≤j ∧ (j≤b ∨ (b=11 ∧ j=12)) then r i b j - adj91 i b j else r i b j
-
-theorem adj91_eq (b j:ℕ) : Proof04.correction b j = (adj91 regime87.tier b j:ℝ)/34560 := by
-  unfold Proof04.correction Proof04.L91 adj91 li91 Proof04.twistCap97
-  push_cast
-  ring
-
-theorem Zmax_eq (b j:ℕ):Proof04.Zmax91 b j = (zmax b j:ℝ)/34560:=by
-  unfold Proof04.Zmax91 zmax
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  split
-  · norm_num
-  exact Z_eq b j
-
-theorem Rmax_eq (b j:ℕ):Proof04.Rmax91 b j = (rmax regime87.tier b j:ℝ)/34560/contactOrder87:=by
-  unfold Proof04.Rmax91 rmax
-  split
-  · unfold Proof04.R₉₁ Proof04.pol5Third
-    rw [adj91_eq b j,Int.cast_sub,sub_div (r regime87.tier b j:ℝ) (adj91 regime87.tier b j:ℝ),
-      Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) Proof04.twistCap97)]
-    unfold Proof04.twistCap97
-    rfl
-  exact R_eq b j
-
-def denominator:ℤ:=35922138424638816486015674730335321856
+def denominator:ℤ:=33596813509445034712813188529914624
 def common (b j:ℕ):ℤ:=
-  14007392065891993120066840287600773876825856*((b:ℤ)^2-1)*(b:ℤ)^2 + 4741302675502934003009269558548803616768000000*y b j
+  13093366016205420785395476255196167930624*((b:ℤ)^2-1)*(b:ℤ)^2 + 4429450170376644123287577324234473472000000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 1352302465344672967002493596767316677263050000*zmax b j
-def rent (i:ℕ):ℤ:= if i = 1 then 1033911725250913448873339031472947219900 else if i = 2 then 998195050688739700529424691979875793700 else if i = 3 then 981293580784346205191199789792328712100 else if i = 4 then 971989339190288415271576730988789860675 else if i = 5 then 964909291974542297782605828681899611950 else 1517978439684929924824752766574352377100
-def second (i b j:ℕ):ℤ:=
-  common b j + 1081767683859108711720224032790308454400000000*zmax b j + rent i*rmax i b j
+  common b j + 376547153978698557513766541208439869531250*z b j
+def second (b j:ℕ):ℤ:=
+  common b j + 2051089447220650371609944557954007040000000*z b j + 1448889444082226446190885377739230875*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 148197530448731284055067791426555252302800000*zmax b j
+  common b j + 138604354066830270812600659554923821200000*z b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
-theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 13) :
+theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 12) :
     surcharge i + surcharge j ≤ surcharge (i+j):=by simp [surcharge]
 
-theorem surcharge_le {j:ℕ} (_h:j ≤ 13) : surcharge j ≤ 0:=le_refl _
+theorem surcharge_le {j:ℕ} (_h:j ≤ 12) : surcharge j ≤ 0:=le_refl _
 
-def ceiling (b j:ℕ):ℤ:= denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1)
-def test (i b j:ℕ):=decide
-  (first b j < ceiling b j ∧ third b j < ceiling b j ∧
-    second i b j < ceiling b j)
+def test (b j:ℕ):=decide
+  (first b j ≤ second b j ∧ third b j ≤ second b j ∧
+    second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1))
 
-def row (i j:ℕ):=
-  every (fun b => if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤21) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) (lastB j)
-
-set_option maxHeartbeats 6000000 in
-theorem checked99_0 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 0 j = true:=by
-  interval_cases j <;> decide +kernel
+def row (j:ℕ):=
+  every (fun b => if 2 ≤ b ∧ j ≤ 3*b then test b j else true) (lastB j)
 
 set_option maxHeartbeats 6000000 in
-theorem checked99_1 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 1 j = true:=by
+theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 12):row j = true:=by
   interval_cases j <;> decide +kernel
 
-set_option maxHeartbeats 6000000 in
-theorem checked99_2 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 2 j = true:=by
-  interval_cases j <;> decide +kernel
-
-set_option maxHeartbeats 6000000 in
-theorem checked99_3 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 3 j = true:=by
-  interval_cases j <;> decide +kernel
-
-set_option maxHeartbeats 6000000 in
-theorem checked99_4 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 4 j = true:=by
-  interval_cases j <;> decide +kernel
-
-set_option maxHeartbeats 6000000 in
-theorem checked99_5 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 5 j = true:=by
-  interval_cases j <;> decide +kernel
-
-theorem checked {i j:ℕ} (hi:i ≤ 5) (hj:3 ≤ j) (hj' :j ≤ 13):row i j = true:=by
-  interval_cases i
-  · exact checked99_0 hj hj'
-  · exact checked99_1 hj hj'
-  · exact checked99_2 hj hj'
-  · exact checked99_3 hj hj'
-  · exact checked99_4 hj hj'
-  · exact checked99_5 hj hj'
-
-theorem second_default (i b j : ℕ) (h : 5 < i) : second i b j=second 0 b j := by
-  have hc : Proof04.capAt97 i = Proof04.capAt97 0 := by
-    unfold Proof04.capAt97 capTotal97 capIndex97 K99 largeMax99 largeIdx99 smallMax97 smallIdx97
-    simp only [show i ≠ 1 by omega, show i ≠ 2 by omega, show i ≠ 3 by omega,
-      show i ≠ 4 by omega, show i ≠ 5 by omega, if_false]
-    rfl
-  have hr : rent i = rent 0 := by
-    unfold rent
-    simp only [show i ≠ 1 by omega, show i ≠ 2 by omega, show i ≠ 3 by omega,
-      show i ≠ 4 by omega, show i ≠ 5 by omega, if_false]
-    rfl
-  unfold second rmax adj91 r
-  rw [hc,hr]
-
-theorem numerator (i:ℕ) {b j:ℕ} (h:Solo b j) (hb:2 ≤ b) :
-    first b j < ceiling b j ∧ third b j < ceiling b j ∧
-      second i b j < ceiling b j:=by
-  obtain ⟨h,h9,h10,h11,h12,h13⟩:=h
+theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
+    first b j ≤ second b j ∧ third b j ≤ second b j ∧
+      second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1):=by
   rcases h with h | ⟨hj,hj',hi,hl⟩
   · omega
-  have hh (i : ℕ) (h : i ≤ 5) : first b j < ceiling b j ∧ third b j < ceiling b j ∧
-      second i b j < ceiling b j:=by
-    have hc:=checked h hj hj'
-    unfold row at hc
-    have htest:=every_spec hc hl
-    change (if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤21) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) = true at htest
-    rw [ite_eq_left ⟨hb,hi,h9,h10,h11,h12,h13⟩] at htest
-    exact of_decide_eq_true htest
-  rcases le_or_gt i 5 with he|he
-  · exact hh _ he
-  rw [second_default i b j he]
-  exact hh 0 (by decide)
+  have hc:=checked hj hj'
+  unfold row at hc
+  have htest:=every_spec hc hl
+  change (if 2 ≤ b ∧ j ≤ 3*b then test b j else true) = true at htest
+  rw [if_pos (And.intro hb hi)] at htest
+  exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*133500/179497
-def rho:ℝ:= (262144-133499:ℝ)/(179497-133499)
+def lam:ℝ:=262144*133500/179597
+def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
-def g₁ (b j:ℕ):=Proof04.Zmax91 b j*73*(133500:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.Rmax91 b j*(133500+4875)*(133500+8336) +
-    Proof04.Zmax91 b j*133500*(lam^2/4876)
-def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Zmax91 b j
+def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
+def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+3800)*(133500+8400) +
+    Proof04.Z b j*133500*(lam^2/3801+(133500+3800)*(lam/4601))
+def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
     g₁ b j + singular b j + edge b = (first b j:ℝ)/(denominator:ℝ):=by
-  unfold g₁ singular edge first common denominator lam
-  rw [Y_eq,Zmax_eq]
+  unfold g₁ singular edge first common denominator lam rho
+  rw [Y_eq,Z_eq]
   push_cast
   ring
 
 theorem second_eq (b j:ℕ) :
-    g₂ b j + singular b j + edge b = (second regime87.tier b j:ℝ)/(denominator:ℝ):=by
+    g₂ b j + singular b j + edge b = (second b j:ℝ)/(denominator:ℝ):=by
   unfold g₂ singular edge second common denominator lam
-  rw [Y_eq,Zmax_eq,Rmax_eq b j]
-  unfold contactOrder87 K99 rent
-  split_ifs <;> try omega
-  all_goals norm_num <;> first | contradiction | (push_cast; ring)
+  rw [Y_eq,Z_eq,R_eq]
+  push_cast
+  ring
 
 theorem third_eq (b j:ℕ) :
     g₃ b j + singular b j + edge b = (third b j:ℝ)/(denominator:ℝ):=by
   unfold g₃ singular edge third common denominator lam
-  rw [Y_eq,Zmax_eq]
+  rw [Y_eq,Z_eq]
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:Solo b j) (hb:2 ≤ b) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
       (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <
       (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
-  obtain ⟨h₁,h₃,hs⟩:=numerator regime87.tier h hb
+  obtain ⟨h₁,h₃,hs⟩:=numerator h hb
   have pos:0 < (denominator:ℝ):=by unfold denominator; norm_num
-  have coe (a:ℤ) (ha:a < ceiling b j) :
+  have coe (a:ℤ) (ha:a ≤ second b j) :
       (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
     rw [div_lt_iff₀ pos,mul_comm _ (denominator:ℝ)]
-    unfold ceiling at ha
-    exact_mod_cast ha
+    exact_mod_cast ha.trans_lt hs
   have h₁' :=first_eq b j |>.trans_lt (coe _ h₁)
-  have h₂' :=second_eq b j |>.trans_lt (coe _ hs)
+  have h₂' :=second_eq b j |>.trans_lt (coe _ le_rfl)
   have h₃' :=third_eq b j |>.trans_lt (coe _ h₃)
   constructor
   · rcases le_total (g₁ b j) (g₂ b j) with he | he

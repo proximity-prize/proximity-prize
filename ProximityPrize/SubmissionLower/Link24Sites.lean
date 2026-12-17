@@ -12,9 +12,6 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency false
 
-/-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactLink24Sites87 : ContactRegime87 := ⟨0⟩
-
 namespace Koala6979.Link24
 noncomputable section
 

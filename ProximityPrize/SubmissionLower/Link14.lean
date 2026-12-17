@@ -10,8 +10,6 @@ set_option maxHeartbeats 2200000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
 
-variable [regime87 : ContactRegime87]
-
 namespace Koala6979.Link14
 noncomputable section
 open Finset
@@ -26,26 +24,22 @@ open scoped Classical
 variable {w:Word} {s:Messages} {Γ seed:Finset K} {r h:Three}
   {H:Head w} {f:Jets} {price:ℕ → ℕ → ℕ}
 
-def pair (banks:LowerBanks Γ seed s r h)
-    (htotal:h.totalDegree ≤ smallMax97 regime87.tier)
-    (hindex:Proof04.idx h ≤ smallIdx97 regime87.tier):Solve14.Pair Γ seed s:=
-  ⟨r,h,banks.res,banks.common,banks.resTotal,banks.resIndex,htotal,
-    hindex,by
+def pair (banks:LowerBanks Γ seed s r h):Solve14.Pair Γ seed s:=
+  ⟨r,h,banks.res,banks.common,banks.resTotal,banks.resIndex,banks.commonTotal,
+    banks.commonIndex,by
       have ho:=banks.order
       unfold Crit01.OrderAt at ho
-      generalize (contactOrder87:ℕ) = n at ho ⊢
+      generalize (13072:ℕ) = n at ho ⊢
       exact ho⟩
 
 theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (htotal:h.totalDegree ≤ smallMax97 regime87.tier)
-    (hindex:Proof04.idx h ≤ smallIdx97 regime87.tier)
     (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b) :
     EarlyCounts Γ seed s f (Proof04.lowerProduct r h):=by
   refine ⟨?_,singular hm hf,missed (hm.mono sdiff_subset) (H.irr f hf)
     (Crit01.head_box hf) (H.top f hf).1⟩
   intro F rep light _ early
   obtain ⟨⟨b,j,_⟩,marks⟩:=early
-  let B:=pair banks htotal hindex
+  let B:=pair banks
   have geo:= (B.early_geometry hf rep hb (Solve14.index_lower hf)).reindex
     (Solve14.row_deg rep).symm (Solve14.row_idx rep).symm b j
   have sub:earlyOpen Γ seed s f ⊆ Γ \ seed:=
@@ -57,18 +51,14 @@ theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
   exact pay
 
 theorem early_bound (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (htotal:h.totalDegree ≤ smallMax97 regime87.tier)
-    (hindex:Proof04.idx h ≤ smallIdx97 regime87.tier)
     (hf:f ∈ H.factors) (hb:2 ≤ (shape4 f).b) :
     ((incident Γ seed s f).card:ℝ) ≤ Crit01.earlyCost (shape4 f).b (shape4 f).j:=
-  Crit01.early_bill banks hf hb (earlyCounts hm banks htotal hindex hf hb)
+  Crit01.early_bill banks hf hb (earlyCounts hm banks hf hb)
 
 theorem paid (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
-    (htotal:h.totalDegree ≤ smallMax97 regime87.tier)
-    (hindex:Proof04.idx h ≤ smallIdx97 regime87.tier)
     (tab:HeadTable price) (hf:f ∈ H.factors) :
     (incident Γ seed s f).card ≤ price (shape4 f).b (shape4 f).j:=
-  Crit01.paid_early hm banks tab (fun _ hg => earlyCounts hm banks htotal hindex hg) f hf
+  Crit01.paid_early hm banks tab (fun _ hg => earlyCounts hm banks hg) f hf
 
 end
 end Koala6979.Link14

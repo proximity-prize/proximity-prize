@@ -90,10 +90,10 @@ def naturalCost (g s q:Shape):ℕ:=
 theorem naturalCost_eq (g s q:Shape) :
     B_A g s q = naturalCost g s q:=natMix_eq _
 
-def fastPrice (s q:Shape):ℕ:=naturalCost (Part41.chart s) s q
+def fastPrice (s q:Shape):ℕ:=naturalCost (Part41.chart s) (Part41.ch s) q
 
 theorem fastPrice_eq (s q:Shape) :
-    B_A (Part41.chart s) s q = fastPrice s q:=
+    B_A (Part41.chart s) (Part41.ch s) q = fastPrice s q:=
   natMix_eq _
 
 end NatPrice
@@ -116,10 +116,13 @@ structure Plan where
   limit:ℕ
 
 def full:Plan:=
-  ⟨348,69,23,348,0,⟨0,0,0⟩,1,4858080,1840000000000000000,9849999999999998080,0⟩
+  ⟨349,69,23,349,0,⟨0,0,0⟩,1,32160,2045295675469287659,11084160280294008399,0⟩
 
 def divided:Plan:=
-  ⟨348,69,23,348,0,⟨0,0,0⟩,1,4858080,580000000000000000,14099999999999998080,0⟩
+  ⟨312,62,20,312,16,⟨0,0,0⟩,293,13920,695901692145312460800,3983174634819695155200,0⟩
+
+def boosted:Plan:=
+  ⟨312,62,20,312,42,⟨6,5,1⟩,293,13920,732500000000000000000,2732634828381900674063,0⟩
 
 def pref (b j «X» «Y» «Z» limit:ℕ):Plan:=
   ⟨«X»,«Y»,«Z»,«X»+5*«Y»,b+5*j,⟨b,j,Part28.third b j⟩,0,0,0,0,limit⟩
@@ -151,75 +154,33 @@ def cap (p:Plan) (x y:ℕ):Shape:= ⟨x,y,min p.«Z» (y/3)⟩
 /-- Certificate at the exact shape. The chart can be enlarged at will. -/
 def Paid (p:Plan) (x y:ℕ):Prop:=
   ∃ (e:ℕ) (s:Shape),10 < e ∧ (e ≤ certifiedDelay x y p.v ∨
-      (310 ≤ x+5*y ∧ e = 244 ∧ p.cut = ⟨0,0,0⟩)) ∧
+      (313 ≤ x+5*y ∧ e = 296 ∧ p.cut = ⟨0,0,0⟩)) ∧
     InBox (cap p x y) s ∧ Allows p x y (fee p s e)
 
 /-- A closed rectangle intersected with the three oblique shape constraints. -/
 def Eligible84 (p:Plan) (x y:ℕ):Prop :=
   p.u = 1 → x+4*y < 999 ∧ x+7*y < 999
 
-/-- Boundary points handled by the sharper mixed-degree computation.
-Only the unit-rate unconditioned schedules need that computation. -/
-def ridgeList99 (j:ℕ) : List ℕ :=
-  if j=6 then [48, 49, 50] else
-  if j=9 then [29, 30, 31, 32, 33, 34, 35, 36] else
-  if j=10 then [29, 30, 31] else
-  if j=11 then [25] else
-  if j=12 then [17, 18, 19, 20, 21, 22] else
-  if j=15 then [5, 6, 7] else
-  if j=30 then [154, 155, 156, 157, 158, 159, 197, 198] else
-  if j=33 then [133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183] else
-  if j=34 then [135, 136, 137, 138, 139, 171, 172, 173, 174, 175, 176, 177, 178] else
-  if j=35 then [172, 173] else
-  if j=36 then [115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168] else
-  if j=37 then [116, 117, 118, 119, 120, 121, 122, 123, 124, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163] else
-  if j=38 then [117, 118, 119, 152, 153, 154, 155, 156, 157, 158] else
-  if j=39 then [95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153] else
-  if j=40 then [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148] else
-  if j=41 then [96, 97, 98, 99, 100, 101, 102, 103, 104, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143] else
-  if j=42 then [81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138] else
-  if j=43 then [83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133] else
-  if j=44 then [84, 85, 86, 87, 88, 89, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128] else
-  if j=45 then [72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123] else
-  if j=46 then [73, 74, 75, 76, 77, 78, 79, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118] else
-  if j=47 then [74, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113] else
-  if j=48 then [64, 65, 66, 67, 68, 69, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108] else
-  if j=49 then [86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103] else
-  if j=50 then [86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98] else
-  if j=51 then [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93] else
-  if j=52 then [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88] else
-  if j=53 then [77, 78, 79, 80, 81, 82, 83] else
-  if j=54 then [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78] else
-  if j=55 then [29, 30, 31, 32, 33, 34, 69, 70, 71, 72, 73] else
-  if j=57 then [19, 20, 21, 22, 23, 24, 62, 63] else
-  if j=60 then [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48] else
-  if j=61 then [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43] else
-  if j=62 then [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38] else
-  if j=63 then [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33] else
-  if j=64 then [22, 23, 24, 25, 26, 27, 28] else
-  if j=65 then [22, 23] else []
-
-def ridge91 (b j : ℕ) : Prop := b ∈ ridgeList99 j
-
 def Covers (p:Plan) (a i b j:ℕ):Prop:=
   ∀ x y,a ≤ x → i ≤ y → x ≤ b → y ≤ j →
-    y ≤ 3*x → y ≤ 2*x+p.«Z» → x+5*y ≤ p.M → Eligible84 p x y → (p.u=1 → ¬ ridge91 x y) → Paid p x y
+    y ≤ 3*x → y ≤ 2*x+p.«Z» → x+5*y ≤ p.M → Eligible84 p x y → Paid p x y
 
 def Certified (p:Plan):Prop:=Covers p 1 3 p.«X» p.«Y»
 
 private theorem corner_mono {a i x y:ℕ} (hx:a ≤ x) (hy:i ≤ y) :
     corner a i ≤ corner x y:=by
-  exact le_rfl
+  unfold corner
+  split_ifs <;> omega
 
-private theorem delay_cut {a i j x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y) (hj:y≤j)
-    (hn:0 < x+5*y) (hv:v ≤ 80)
-    (he:(e ≤ floor85 i ∧ (e ≤ 14 ∨ j < 11 ∨ 11 < i)) ∨ e ≤ corner a i ∨
+private theorem delay_cut {a i x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y)
+    (hn:0 < x+5*y) (hv:v ≤ 70)
+    (he:e ≤ floor85 i ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+v*(mass-14*supportSize)) :
     e ≤ certifiedDelay x y v:=by
   unfold certifiedDelay
   rcases he with he | he | he
-  · have hh:e ≤ floor85 y:=by unfold floor85 at *; split_ifs at * <;> omega
-    exact hh.trans (le_trans (le_max_right _ _) (le_max_right _ _))
+  · have hh:floor85 i ≤ floor85 y:=by unfold floor85; split_ifs <;> omega
+    exact (he.trans hh).trans (le_trans (le_max_right _ _) (le_max_right _ _))
   · exact (he.trans (corner_mono hx hy)).trans (le_trans (le_max_left _ _) (le_max_right _ _))
   · apply le_trans _ (le_max_left _ _)
     by_contra bad
@@ -231,29 +192,22 @@ private theorem delay_cut {a i j x y v e:ℕ} (hx:a ≤ x) (hy:i ≤ y) (hj:y≤
 /-- The lower corner pays for the delay and gives the smaller quota.
 The upper corner provides the enlarged equations and common chart. -/
 theorem tile {p:Plan} {a i b j:ℕ} (e:ℕ)
-    (h:0 < a ∧ p.v ≤ 80 ∧ 10 < e ∧ ((e ≤ floor85 i ∧ (e ≤ 14 ∨ j < 11 ∨ 11 < i)) ∨ e ≤ corner a i ∨
+    (h:0 < a ∧ p.v ≤ 70 ∧ 10 < e ∧ (e ≤ floor85 i ∨ e ≤ corner a i ∨
       allowance < (a+5*i)*(mass-(e-1)*supportSize)+p.v*(mass-14*supportSize)))
     (hf:Allows p a i (fee p (cap p b j) e)):Covers p a i b j:=by
-  intro x y hx hy hb hj _ _ _ _ _
+  intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hv,he,hd⟩:=h
-  refine ⟨e,cap p b j,he,Or.inl (delay_cut hx hy hj (by omega) hv hd),?_,hf.mono hx hy le_rfl⟩
+  refine ⟨e,cap p b j,he,Or.inl (delay_cut hx hy (by omega) hv hd),?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
 
 theorem EscapeTile {p:Plan} {a i b j:ℕ}
-    (h:310 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
-    (hf:Allows p a i (fee p (cap p b j) 244)):Covers p a i b j:=by
-  intro x y hx hy hb hj _ _ _ _ _
+    (h:313 ≤ a+5*i ∧ p.cut.b = 0 ∧ p.cut.j = 0 ∧ p.cut.t = 0)
+    (hf:Allows p a i (fee p (cap p b j) 296)):Covers p a i b j:=by
+  intro x y hx hy hb hj _ _ _ _
   obtain ⟨ha,hb',hj',ht'⟩:=h
   have eq:p.cut = ⟨0,0,0⟩:=by cases heq:p.cut; rw [heq] at hb' hj' ht'; simp_all
-  refine ⟨244,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
+  refine ⟨296,cap p b j,by decide,Or.inr ⟨by omega,rfl,eq⟩,?_,hf.mono hx hy le_rfl⟩
   exact ⟨hb,hj,min_le_min le_rfl (Nat.div_le_div_right hj)⟩
-
-theorem separate91 {p:Plan} {b j:ℕ} (h:p.u=1) (hcell:ridge91 b j) :
-    Covers p b j b j:=by
-  intro x y hx hy hb hj _ _ _ _ keep
-  have r:=keep h
-  rw [le_antisymm hb hx,le_antisymm hj hy] at r
-  exact (r hcell).elim
 
 theorem empty_tile {p:Plan} {a i b j:ℕ}
     (h:3*b < i ∨ 2*b+p.«Z» < i ∨ p.M < a+5*i ∨ p.u = 1 ∧ (999 ≤ a+4*i ∨ 999 ≤ a+7*i)):Covers p a i b j:=by

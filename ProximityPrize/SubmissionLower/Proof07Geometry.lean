@@ -223,45 +223,20 @@ private theorem image_good {S:Finset Surface} (hS:S ⊆ D.T)
 
 /-- Formula (9.1) for the actual native weights. No earlier-profile
 message hypothesis enters the two occupancy calls. -/
-theorem mixed89 (S:Finset Surface) (hS:S⊆D.T) (c:Shape) (hc:Part41.CommonChart D.data S c)
-    (f q:GenJets) (hf:f≠0) (hq:q≠0) (hrel:IsRelPrime f q)
-    (a:Shape) (hbo:InBox (shape4 q) a) (hab:a.j≤a.b) (hat:3*a.t≤a.j) :
-    1920 * (∑ i∈S,D.data.v i f * D.data.v i q * D.data.w i) ≤ B_A c (shape4 f) a:=by
+theorem mixed:Part41.MixedPairs D.data:=by
+  intro S hS c hc f q hf hq hrel
   obtain ⟨hb,ht,hj,g,hg,hgt,hgp,hbox,hh⟩:=hc
   have hmem («Z» :Site) (hZ: «Z» ∈ S.image D.over):g ∈ «Z».comap genToGeo:=by
     obtain ⟨P,hP,rfl⟩:=mem_image.mp hZ
     rw [D.back P (hS hP)]
     exact hh P hP
-  have h:=bent_mixed_weighted_89 hm (S.image D.over) (fun «Z» => D.bin («Z».comap genToGeo))
+  have h:=bent_mixed_weighted_79 hm (S.image D.over) (fun «Z» => D.bin («Z».comap genToGeo))
     (fun «Z» hZ => Classical.choice (D.image_good hS «Z» hZ))
-    c g hg hgt hgp hmem hbox hb ht hj f q hf hq hrel a hbo hab hat
+    c g hg hgt hgp hmem hbox hb ht hj f q hf hq hrel
   rw [sum_image (D.over_inj.mono hS)] at h
   refine le_trans ?_ h
   apply Nat.mul_le_mul_left
   exact Finset.sum_le_sum fun P hP => by rw [D.back P (hS hP)]; exact le_rfl
-
-theorem mixed:Part41.MixedPairs D.data:= D.mixed89
-
-theorem price_on_charts89 {κ:Type*}
-    (A:Finset κ) (part:κ → Finset Surface) (c:κ → Shape)
-    (hcover:D.T = A.biUnion part) (hdis: (A:Set κ).PairwiseDisjoint part)
-    (hc: ∀ z ∈ A,Part41.CommonChart D.data (part z) (c z))
-    {f q:GenJets} (hf:f ≠ 0) (hq:q ≠ 0) (hrel:IsRelPrime f q)
-    {u:ℕ} (hqbox:InBox (shape4 q) Part41.bank) (hr:Part41.OnAll D.data u q) :
-    1920 * u * Part41.mass D.data D.T f ≤ ∑ z ∈ A,B_A (c z) (shape4 f) Part41.bank:=by
-  unfold Part41.mass
-  rw [hcover,Finset.sum_biUnion hdis,Finset.mul_sum]
-  refine Finset.sum_le_sum fun z hz => ?_
-  have hsub:part z ⊆ D.T:=by
-    rw [hcover]
-    exact fun _ hi => Finset.mem_biUnion.mpr ⟨z,hz,hi⟩
-  refine le_trans ?_ (D.mixed89 _ hsub _ (hc z hz) f q hf hq hrel Part41.bank hqbox (by decide) (by decide))
-  rw [mul_assoc]
-  apply Nat.mul_le_mul_left
-  rw [Finset.mul_sum]
-  refine Finset.sum_le_sum fun i hi => ?_
-  rw [← mul_assoc,mul_comm u]
-  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (D.data.order i (hsub hi) u q hq (hr i (hsub hi))))
 
 theorem indices {P:Surface} (hP:P ∈ D.T) {f:GenJets} (hf:f ≠ 0) (hmem:f ∈ P) :
     2 ≤ (shape4 f).j ∧ 1 ≤ (shape4 f).b:=by

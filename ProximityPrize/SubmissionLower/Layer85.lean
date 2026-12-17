@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Promote86
+import ProximityPrize.SubmissionLower.Shift84
 -- Layer6971PoleDebit
 set_option autoImplicit false
 section
@@ -312,7 +312,7 @@ def discount {a : Shape} {T q c z : ℕ} (ix : Stored a T q c z) : ℕ :=
   match ix with
   | .inl _ => 0
   | .inr y => if c = 0 ∧ z = 0 then
-    Koala6986.Promote.gain (min a.j (T-q)) q a.j y.2.val
+    q + min a.j (T-q) + y.1.1.val - (2*a.j+y.2.val)
     else 0
 
 private theorem canonical_term {a : Shape} {q : ℕ} {d : JetCoeff a q}
@@ -355,36 +355,31 @@ private theorem canonical_term {a : Shape} {q : ℕ} {d : JetCoeff a q}
 
 theorem discount_ok {a : Shape} {T q c z : ℕ} (ix : Stored a T q c z)
     (d : JetCoeff a q) (h : sample ix (term (R:=Geom) a q d) ≠ 0) :
-    Koala6986.Promote.Entitled a T q z (discount ix) d := by
+    Koala6984.Shift.Eligible a T q z (discount ix) d := by
   cases ix with
   | inl y => exact ⟨Nat.zero_le _,Or.inl rfl⟩
   | inr y =>
     by_cases hz : c = 0 ∧ z = 0
     · obtain ⟨rfl,rfl⟩:= hz
-      have hy := y.2.isLt
-      simp only [Nat.sub_zero] at hy
+      have hy := y.1.1.isLt
+      have h₁ := d.2.1.isLt
+      have h₂ := d.2.2.isLt
+      simp only [Nat.lt_succ_iff, le_min_iff] at hy h₁ h₂
+      have ex : (exponent a q y.1) 2 = y.1.1.val := by simp [exponent]
       simp only [sample,Nat.sub_zero,Nat.add_assoc] at h
       have hh := canonical_term (d:=d) (exponent a q y.1)
         (Koala6984.Shift.count a T q+y.2.val) (by simpa only [Nat.add_assoc] using h)
-      have hT : q ≤ T := by omega
-      rw [discount, if_pos ⟨rfl,rfl⟩]
-      refine ⟨?_, Or.inr ⟨rfl,?_⟩⟩
-      · have hv:=min_le_left a.j (T-q)
-        unfold Koala6986.Promote.gain Koala6986.Promote.credit
-        have hmin:=min_le_left a.j (q+min a.j (T-q)-(a.j+y.2.val))
-        omega
-      · have hle:q+min a.j (T-q)-(a.j+y.2.val) ≤ T+weight (exponent a q d.2)-(a.j+d.1.val) := by
-          unfold Koala6984.Shift.count at hh
-          omega
-        unfold Koala6986.Promote.gain Koala6986.Promote.credit
-        exact Nat.sub_le_sub_right hle _
+      rw [ex] at hh
+      unfold Koala6984.Shift.count at hh
+      simp only [Koala6984.Shift.Eligible,discount,and_self,ite_true,Nat.sub_zero]
+      omega
     · exact ⟨by simp [discount,hz],Or.inl (by simp [discount,hz])⟩
 
 theorem layer_tests (a : Shape) (α : Geom) (T t : ℕ) (ht : T≤a.b+a.j)
     (cut : ℕ → ℕ) (hcut : ∀ q, cut q ≤ q)
     (hgate : ∀ q, cut q = 0 ∨ Koala6984.Shift.count a T q = 0) :
     ∃ w : ∀ q : Fin (a.b+1), Stored a T q.val (cut q.val) t → JetCoeff a q.val → Geom,
-      (∀ q i d, w q i d ≠ 0 → Koala6986.Promote.Entitled a T q.val t (discount i) d) ∧
+      (∀ q i d, w q i d ≠ 0 → Koala6984.Shift.Eligible a T q.val t (discount i) d) ∧
       ∀ G : RawRow, (∀ e ∈ G.support, admissible a e) →
       (∀ (q : Fin (a.b+1)) (s : Slot a q.val) (i : ℕ)
           (_ : i < weight (exponent a q.val s) - thresh a q.val t) (hi' : i < a.b+a.j),

@@ -406,7 +406,7 @@ theorem B_A_symm (g₀ p q : Shape) : B_A g₀ p q = B_A g₀ q p := by
 
 /-- Exact symmetric trilinear polarization `pol3 f (u₂,v₂,w₂,h₂) (u₃,v₃,w₃,h₃) (u₄,v₄,w₄,h₄)`
 for 3-factor monomials in Chamber coordinates `(u, v, w, h) = (B - J, J - 3T, T - 2H, H)`. -/
-def s3 (a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ) : ℤ :=
+private def s3 (a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ) : ℤ :=
   a2 * b3 * c4 + a2 * b4 * c3 + a3 * b2 * c4 + a3 * b4 * c2 + a4 * b2 * c3 + a4 * b3 * c2
 
 private theorem s3_nonneg {a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ}
@@ -418,7 +418,7 @@ private theorem s3_nonneg {a2 a3 a4 b2 b3 b4 c2 c3 c4 : ℤ}
 
 /-- Chamber-coordinate bilinear form for `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with
 `uᵢ = bᵢ - jᵢ`, `vᵢ = jᵢ - 3 tᵢ`, `wᵢ = tᵢ - 2 hᵢ`, `hᵢ = cᵢ.2`. -/
-def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 : ℤ) : ℤ :=
+private def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 : ℤ) : ℤ :=
   let cBJ := 15360 * (h2 * h3 * h4) +
     7680 * (w2 * h3 * h4 + w3 * h2 * h4 + w4 * h2 * h3) +
     2880 * (w2 * w3 * h4 + w2 * w4 * h3 + w3 * w4 * h2) +
@@ -449,7 +449,7 @@ def chamberMixZ (pb pj pt qb qj qt u2 v2 w2 h2 u3 v3 w3 h3 u4 v4 w4 h4 : ℤ) : 
 
 /-- Exact polynomial identity equating `ambientMixZ (p, 0) (q, 0) c₂ c₃ c₄` with the manifestly
 Chamber-positive bilinear form `chamberMixZ`. -/
-theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Contact83Low48Price.BentCap) :
+private theorem ambientMixZ_eq_chamberMixZ (p q : Shape) (c2 c3 c4 : Contact83Low48Price.BentCap) :
     ambientMixZ (p, 0) (q, 0) c2 c3 c4 =
       chamberMixZ p.b p.j p.t q.b q.j q.t
         (c2.1.b - c2.1.j) (c2.1.j - 3 * c2.1.t) (c2.1.t - 2 * c2.2) c2.2

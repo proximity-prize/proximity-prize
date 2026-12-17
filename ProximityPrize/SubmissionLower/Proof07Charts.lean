@@ -43,13 +43,13 @@ of irreducibles in the common point equation. There is no division
 or rounding in the second comparison. -/
 def PairCheck (r v a:Shape):Prop:=
   ∀ x,Eligible r x → item r x a ≤ dot v a ∧
-    ∀ y,Eligible r y → x.b+y.b ≤ r.b → x.j+y.j ≤ r.j → y.b + 3*y.j ≤ x.b + 3*x.j →
+    ∀ y,Eligible r y → x.b+y.b ≤ r.b → x.j+y.j ≤ r.j → y.j ≤ x.j →
       (r.j-x.j)*item r y a ≤ y.j*(dot v a-item r x a)
 
 structure Packing (r v:Shape):Prop where
   first:PairCheck r v ⟨1,0,0⟩
-  second:PairCheck r v ⟨1,2,0⟩
-  third:PairCheck r v ⟨1,3,1⟩
+  second:PairCheck r v ⟨1,1,0⟩
+  third:PairCheck r v ⟨3,3,1⟩
 
 section
 variable {α:Type*} {r v a:Shape}
@@ -64,7 +64,7 @@ theorem pair_sum (h:FitsRoot A x r) (hc:PairCheck r v a) :
     (∑ i ∈ A,item r (x i) a) ≤ dot v a:=by
   rcases A.eq_empty_or_nonempty with rfl | hn
   · simp
-  obtain ⟨z,hz,hmax⟩:=A.exists_max_image (fun i => (x i).b + 3*(x i).j) hn
+  obtain ⟨z,hz,hmax⟩:=A.exists_max_image (fun i => (x i).j) hn
   obtain ⟨h1,h2⟩:=hc _ (h.valid z hz)
   have hb:=h.b
   have hj:=h.j
@@ -111,39 +111,33 @@ private theorem item_scale {r x:Shape} (hx:Eligible r x) (a:Shape) (n:ℕ) :
       item_add hx,ih,Nat.succ_mul]
 
 /-- Extend all three price tests by exact additivity in the first slot. -/
-theorem packing89 (h:FitsRoot A x r) (hc:Packing r v) (z:Shape)
-    (hz:z.j ≤ 2*z.b+z.t ∧ 3*z.t ≤ z.j) :
+theorem packing_sum (h:FitsRoot A x r) (hc:Packing r v) (z:Shape)
+    (hz:z.j ≤ z.b ∧ 3*z.t ≤ z.j) :
     (∑ i ∈ A,item r (x i) z) ≤ dot v z:=by
   let a:Shape:= ⟨1,0,0⟩
-  let b:Shape:= ⟨1,2,0⟩
-  let c:Shape:= ⟨1,3,1⟩
-  let m:=2*z.b+z.t-z.j
+  let b:Shape:= ⟨1,1,0⟩
+  let c:Shape:= ⟨3,3,1⟩
+  let m:=z.b-z.j
   let n:=z.j-3*z.t
-  have he: (a.scale m).plus ((b.scale n).plus (c.scale (2*z.t))) = z.scale 2:=by
+  have he: (a.scale m).plus ((b.scale n).plus (c.scale z.t)) = z:=by
     rcases z with ⟨zb,zj,zt⟩
-    change zj ≤ 2*zb+zt ∧ 3*zt ≤ zj at hz
+    change zj ≤ zb ∧ 3*zt ≤ zj at hz
     simp only [Shape.scale,Shape.plus,a,b,c,m,n,mul_one,mul_zero]
     congr 1 <;> omega
-  apply Nat.le_of_mul_le_mul_left _ (by decide:0<2)
-  rw [mul_sum]
-  have split (i:α) (hi:i ∈ A):2 * item r (x i) z =
-      m*item r (x i) a + (n*item r (x i) b + 2*z.t*item r (x i) c):=by
-    rw [←item_scale (h.valid i hi),←he]
+  have split (i:α) (hi:i ∈ A):item r (x i) z =
+      m*item r (x i) a + (n*item r (x i) b + z.t*item r (x i) c):=by
+    conv => lhs; rw [← he]
     rw [item_add (h.valid i hi),item_add (h.valid i hi),item_scale (h.valid i hi),
       item_scale (h.valid i hi),item_scale (h.valid i hi)]
   rw [sum_congr rfl split,sum_add_distrib,sum_add_distrib,← mul_sum,← mul_sum,← mul_sum]
   refine (Nat.add_le_add (Nat.mul_le_mul_left m (pair_sum A x h hc.first))
     (Nat.add_le_add (Nat.mul_le_mul_left n (pair_sum A x h hc.second))
-      (Nat.mul_le_mul_left (2*z.t) (pair_sum A x h hc.third)))).trans ?_
-  change m*dot v a + (n*dot v b + 2*z.t*dot v c) ≤ 2*dot v z
-  rw [show 2*dot v z = dot v (z.scale 2) by unfold dot Shape.scale;ring,←he]
+      (Nat.mul_le_mul_left z.t (pair_sum A x h hc.third)))).trans ?_
+  change m*dot v a + (n*dot v b + z.t*dot v c) ≤ dot v z
+  conv => rhs; rw [← he]
   unfold dot Shape.plus Shape.scale
   apply le_of_eq
   ring
-theorem packing_sum (h:FitsRoot A x r) (hc:Packing r v) (z:Shape)
-    (hz:z.j ≤ z.b ∧ 3*z.t ≤ z.j) :
-    (∑ i ∈ A,item r (x i) z) ≤ dot v z:=by
-  exact packing89 A x h hc z ⟨by omega,hz.2⟩
 end
 
 theorem divisor_box {f W:GenJets} (hw:W ≠ 0) (hd:f ∣ W) :

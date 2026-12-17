@@ -4878,16 +4878,16 @@ private theorem sum_reverse (d : ℤ) (n N : ℕ) (hn : n ≤ N) :
       have hk' := Finset.mem_range.mp hk
       congr 1
       omega
-private def gradeLimit (q : ℕ) : ℤ := (5032 - (q : ℤ)) * triangular ((q : ℤ) + 1)
+private def gradeLimit (q : ℕ) : ℤ := (5000 - (q : ℤ)) * triangular ((q : ℤ) + 1)
 private theorem grade_le_limit (q : ℕ) (hq : q < 1151) :
     (gradeBound fullPowers q : ℤ) ≤ gradeLimit q := by
   rw [gradeBound, Nat.cast_sum]
   calc
-    _ ≤ ∑ k ∈ Finset.range 7332,
+    _ ≤ ∑ k ∈ Finset.range 7300,
         (cumulative (q : ℤ) (planeOrder q (offset k) - 1) - cumulative (q : ℤ) (-offset k - 1)) :=
       Finset.sum_le_sum fun k _ => block_le_cumulative q k hq
     _ = gradeLimit q := by
-      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7332 - q : ℕ) : ℤ) - 1 - k := by
+      have hp (k : ℕ) : planeOrder q (offset k) - 1 = ((7300 - q : ℕ) : ℤ) - 1 - k := by
         unfold planeOrder offset
         omega
       have hm (k : ℕ) : -offset k - 1 = ((2300 : ℕ) : ℤ) - 1 - k := by
@@ -4895,24 +4895,24 @@ private theorem grade_le_limit (q : ℕ) (hq : q < 1151) :
         omega
       simp_rw [hp, hm]
       rw [Finset.sum_sub_distrib, sum_reverse _ _ _ (Nat.sub_le _ _),
-        sum_reverse _ _ _ (by omega : 2300 ≤ 7332),
-        show 7332 - q = 2300 + (5032 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
+        sum_reverse _ _ _ (by omega : 2300 ≤ 7300),
+        show 7300 - q = 2300 + (5000 - q) by omega, Finset.sum_range_add, add_sub_cancel_left]
       have hfull (k : ℕ) : cumulative (q : ℤ) ((2300 + k : ℕ) : ℤ) =
           triangular ((q : ℤ) + 1) := cumulative_full (by omega) (by omega)
       simp_rw [hfull]
-      simp [gradeLimit, Nat.cast_sub (show q ≤ 5032 by omega)]
+      simp [gradeLimit, Nat.cast_sub (show q ≤ 5000 by omega)]
 private theorem sum_grade_limit (n : ℕ) :
     24 * (∑ q ∈ Finset.range n, gradeLimit q) =
-      (n : ℤ) * (n + 1) * (n + 2) * (20131 - 3 * (n : ℤ)) := by
+      (n : ℤ) * (n + 1) * (n + 2) * (20003 - 3 * (n : ℤ)) := by
   induction n with
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ, mul_add, ih, gradeLimit, Nat.cast_succ]
     have ht := double_triangular ((n : ℤ) + 1)
-    linear_combination 12 * (5032 - (n : ℤ)) * ht
+    linear_combination 12 * (5000 - (n : ℤ)) * ht
 theorem proof : K1_13_4_2_2.c3 := by
   refine ⟨fullPowers, ?_⟩
-  have h : (∑ q ∈ Finset.range 1151, gradeLimit q) = 1062404344032 := by
+  have h : (∑ q ∈ Finset.range 1151, gradeLimit q) = 1054250623200 := by
     have hs := sum_grade_limit 1151
     norm_num only [Nat.cast_ofNat, Int.reduceAdd, Int.reduceMul, Int.reduceSub] at hs
     omega

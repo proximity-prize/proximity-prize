@@ -1,183 +1,5 @@
 import ProximityPrize.SubmissionLower.Link09Pole
 
-section MergedFactor99
-set_option autoImplicit false
-set_option Elab.async false
-set_option maxHeartbeats 1500000
-namespace Koala6971.HeightFactors
-noncomputable section
-open K1 K1_13
-open K1_13_4 hiding secondCut mixedWeight CommonPair
-open K1_13_4_4 (FactorsFor factorProduct)
-open Low6969Fat (Caps27)
-open scoped Polynomial BigOperators
-open K1_13_4_4 (pureEval pureEval_section pure_degree_le caps_of_dvd)
-structure Packet (F G : GenericRow) where
-  fixed : Finset GenericRow
-  moving : Finset GenericRow
-  pure : (Polynomial GenericX)
-  exponent : GenericRow → ℕ
-  left : GenericRow
-  right : GenericRow
-  pure_ne : pure ≠ 0
-  pure_degree : pure.natDegree ≤ 59600
-  fixed_kind : ∀ f ∈ fixed, Irreducible f ∧ 0 < jetTotal f ∧ seedDegree f = 0
-  moving_kind : ∀ f ∈ moving, Irreducible f ∧ 0 < jetTotal f ∧
-    0 < seedDegree f
-  fix : FactorsFor false fixed
-  mov : FactorsFor true moving
-  fixBoth : ∀ f ∈ fixed, f ∣ F ∧ f ∣ G
-  movBoth : ∀ f ∈ moving, f ∣ F ∧ f ∣ G
-  contains : ∀ f : GenericRow, Irreducible f → 0 < jetTotal f → 0 < seedDegree f → f∣F → f∣G →
-    ∃ e ∈ moving, Associated f e
-  left_eq : F = (pureSeed pure * (∏ f ∈ fixed, f ^ exponent f) *
-    (∏ f ∈ moving, f ^ exponent f)) * left
-  right_eq : G = (pureSeed pure * (∏ f ∈ fixed, f ^ exponent f) *
-    (∏ f ∈ moving, f ^ exponent f)) * right
-  left_ne : left ≠ 0
-  right_ne : right ≠ 0
-  proper : IsRelPrime left right
-  left_caps : Caps27 firstBox left
-  right_caps : Caps27 secondBox right
-
-theorem weight_eq {f e:GenericRow} (ha : Associated f e) (hf : f ≠ 0) (w : SeedVar → ℕ) :
-    f.weightedTotalDegree w = e.weightedTotalDegree w :=
-  le_antisymm (MvPolynomial.weightedTotalDegree_le_of_dvd w ha.dvd
-    (ne_zero_of_dvd_ne_zero hf ha.symm.dvd))
-    (MvPolynomial.weightedTotalDegree_le_of_dvd w ha.symm.dvd hf)
-
-theorem weight_eq_axis {f e:GenericRow} (ha:Associated f e) (hf:f≠0) (i : SeedVar) :
-    f.degreeOf i = e.degreeOf i := by
-  simpa only [MvPolynomial.weightedTotalDegree_piSingle] using weight_eq ha hf (Pi.single i 1)
-
-private theorem seed_of_dvd {F Q : GenericRow} {cap : ℕ} (hF : F ≠ 0) (hs : seedDegree F ≤ cap)
-    (hQ : Q ∣ F) : seedDegree Q ≤ cap := by
-  simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using
-    (MvPolynomial.weightedTotalDegree_le_of_dvd (Pi.single (none : SeedVar) 1) hQ hF).trans
-      (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
-theorem factor99
-    (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
-    (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
-    : Nonempty (Packet F G) := by
-  classical
-  let _ : StrongNormalizationMonoid GenericRow :=
-    UniqueFactorizationMonoid.strongNormalizationMonoid
-  let _ : GCDMonoid GenericRow := UniqueFactorizationMonoid.toGCDMonoid GenericRow
-  let g := gcd F G
-  have hg : g ≠ 0 := gcd_ne_zero_of_left hF
-  let N := UniqueFactorizationMonoid.normalizedFactors g
-  let A := N.toFinset
-  let pureFactors := A.filter (fun f => jetTotal f = 0)
-  let jetFactors := A.filter (fun f => ¬ jetTotal f = 0)
-  let fixed := jetFactors.filter (fun f => seedDegree f = 0)
-  let moving := jetFactors.filter (fun f => ¬ seedDegree f = 0)
-  let powCount : GenericRow → ℕ := N.count
-  let pure : (Polynomial GenericX) := ∏ f ∈ pureFactors, (pureEval f) ^ powCount f
-  have hpure : pureSeed pure = ∏ f ∈ pureFactors, f ^ powCount f := by
-    let φ : (Polynomial GenericX) →+* GenericRow :=
-      Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X none)
-    change φ (∏ f ∈ pureFactors, (pureEval f) ^ powCount f) = _
-    rw [map_prod]
-    refine Finset.prod_congr rfl fun f hf => ?_
-    rw [map_pow]
-    exact congrArg (fun R => R ^ powCount f)
-      (pureEval_section (Finset.mem_filter.mp hf).2)
-  let D := pureSeed pure * (∏ f ∈ fixed, f ^ powCount f) * (∏ f ∈ moving, f ^ powCount f)
-  have hD : Associated D g := by
-    suffices D = N.prod by
-      rw [this]
-      exact UniqueFactorizationMonoid.prod_normalizedFactors hg
-    change pureSeed pure * (∏ f ∈ fixed, f ^ powCount f) *
-      (∏ f ∈ moving, f ^ powCount f) = _
-    rw [hpure, mul_assoc]
-    unfold fixed moving
-    rw [Finset.prod_filter_mul_prod_filter_not]
-    unfold pureFactors jetFactors
-    rw [Finset.prod_filter_mul_prod_filter_not]
-    exact (Finset.prod_multiset_count N).symm
-  have hDne : D ≠ 0 := ne_zero_of_dvd_ne_zero hg hD.dvd
-  have hDF : D ∣ F := hD.dvd.trans (gcd_dvd_left F G)
-  have hDG : D ∣ G := hD.dvd.trans (gcd_dvd_right F G)
-  obtain ⟨F', hF'⟩ := hDF
-  obtain ⟨G', hG'⟩ := hDG
-  have hl : F' ≠ 0 := right_ne_zero_of_mul (hF' ▸ hF)
-  have hr : G' ≠ 0 := right_ne_zero_of_mul (hG' ▸ hG)
-  have hrel : IsRelPrime F' G' := by
-    intro d hdF hdG
-    have hdF' : D * d ∣ F := hF' ▸ mul_dvd_mul_left D hdF
-    have hdG' : D * d ∣ G := hG' ▸ mul_dvd_mul_left D hdG
-    have hd := (dvd_gcd hdF' hdG').trans hD.symm.dvd
-    apply isUnit_of_dvd_one
-    exact (mul_dvd_mul_iff_left hDne).mp (by simpa only [mul_one] using hd)
-  have hcommon (f : GenericRow) (hf : f ∈ A) : f ∣ F ∧ f ∣ G := by
-    have hfg : f ∣ g := UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors
-      (Multiset.mem_toFinset.mp hf)
-    exact ⟨hfg.trans (gcd_dvd_left F G), hfg.trans (gcd_dvd_right F G)⟩
-  have hmake (b : Bool) (B : Finset GenericRow) (hBA : B ⊆ A)
-      (hj : ∀ f ∈ B, 0 < jetTotal f)
-      (hs : ∀ f ∈ B, if b then 0 < seedDegree f else seedDegree f = 0) :
-      FactorsFor b B := by
-    refine ⟨?_, ?_, hj, hs⟩
-    · intro f hf q hq hne hassoc
-      exact hne (UniqueFactorizationMonoid.mem_normalizedFactors_eq_of_associated
-        (Multiset.mem_toFinset.mp (hBA hf)) (Multiset.mem_toFinset.mp (hBA hq)) hassoc)
-    · intro f hf
-      exact UniqueFactorizationMonoid.irreducible_of_normalized_factor _
-        (Multiset.mem_toFinset.mp (hBA hf))
-  have hfixedA : fixed ⊆ A := (Finset.filter_subset _ _).trans (Finset.filter_subset _ _)
-  have hmovingA : moving ⊆ A := (Finset.filter_subset _ _).trans (Finset.filter_subset _ _)
-  have hfix := hmake false fixed hfixedA
-    (fun _ hf => Nat.pos_of_ne_zero (Finset.mem_filter.mp (Finset.mem_filter.mp hf).1).2)
-    (fun _ hf => (Finset.mem_filter.mp hf).2)
-  have hmov := hmake true moving hmovingA
-    (fun _ hf => Nat.pos_of_ne_zero (Finset.mem_filter.mp (Finset.mem_filter.mp hf).1).2)
-    (fun _ hf => Nat.pos_of_ne_zero (Finset.mem_filter.mp hf).2)
-  have hpureF : pureSeed pure ∣ F :=
-    (show pureSeed pure ∣ D by
-      exact ⟨_, mul_assoc _ _ _⟩).trans ⟨F', hF'⟩
-  have hpure_ne : pure ≠ 0 := by
-    intro hz
-    apply hDne
-    simp [D, hz, pureSeed]
-  refine ⟨{
-    fixed := fixed
-    moving := moving
-    pure := pure
-    exponent := powCount
-    left := F'
-    right := G'
-    pure_ne := hpure_ne
-    pure_degree := (pure_degree_le hF hpureF).trans (hFCap.2.trans (by decide))
-    fixed_kind := fun f hf => ⟨hfix.irreducible f hf, hfix.jets f hf, hfix.seed f hf⟩
-    moving_kind := fun f hf => ⟨hmov.irreducible f hf, hmov.jets f hf, hmov.seed f hf⟩
-    fix := hfix
-    mov := hmov
-    fixBoth := fun f hf => hcommon f (hfixedA hf)
-    movBoth := fun f hf => hcommon f (hmovingA hf)
-    contains := by
-      intro f hi hb hu fd gd
-      obtain ⟨e,he,ha⟩:=UniqueFactorizationMonoid.exists_mem_normalizedFactors_of_dvd
-        hg hi (show f∣g from dvd_gcd fd gd)
-      have eb : jetTotal f=jetTotal e:=weight_eq ha hi.ne_zero _
-      have eu : seedDegree f=seedDegree e:=weight_eq_axis ha hi.ne_zero _
-      refine ⟨e,?_,ha⟩
-      exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr he,
-        by omega⟩,by omega⟩
-    left_eq := hF'
-    right_eq := hG'
-    left_ne := hl
-    right_ne := hr
-    proper := hrel
-    left_caps := ⟨caps_of_dvd hF hFCap.1 ⟨D, hF'.trans (mul_comm _ _)⟩, seed_of_dvd hF hFCap.2 ⟨D, hF'.trans (mul_comm _ _)⟩⟩
-    right_caps := ⟨caps_of_dvd hG hGCap.1 ⟨D, hG'.trans (mul_comm _ _)⟩, seed_of_dvd hG hGCap.2 ⟨D, hG'.trans (mul_comm _ _)⟩⟩
-  }⟩
-end
-end Koala6971.HeightFactors
-
-end MergedFactor99
-
-section MergedJointExclusion
-
 -- Layer6971HeightContact
 set_option Elab.async false
 section
@@ -278,9 +100,13 @@ structure Profile where
   height : ℕ
   cut : ℕ
   rank : ℕ
-  need : ℕ
   positive : 0 < 3*height
-  top : (3*height)*need < rank
+  top : (3*height)*54156843732223125 < rank
+  fixB : 48651*(19101*21445461275685) < rank*53
+  fixJ : 48651*(19101*6053692758425) < rank*15
+  moveB : (3*height)*(19101*21445461275685) < rank*8
+  moveJ : (3*height)*(19101*6053692758425) < rank*3
+  moveS : (3*height)*1370470749681553050 < rank*46
 variable (cfg : Profile)
 open K1_13_4_4_1 (Exponent polePower weight bank mem_bank boundary below_boundary independent_generic)
 open Low6969FatFactors (seedSpace mem_seedSpace factor_pair27)
@@ -460,7 +286,7 @@ theorem axis_resource {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart
       axis_rank hD (hb t ht) (hdvd t ht) v V hcap
   exact R6970LayerMass.degree_budget axisBox (axisWeight v) V d (V/d) e cfg.rank fits
 private theorem mixedHasse_seed27 (a : SeedVar →₀ ℕ) (F : PhysicalRow)
-    (hs : seedDegree F ≤ 15205) : seedDegree (mixedHasse a F) ≤ 15205 := by
+    (hs : seedDegree F ≤ 19100) : seedDegree (mixedHasse a F) ≤ 19100 := by
   classical
   simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using
     (K1_13_4_4.mixedHasse_weightedDegree_le (Pi.single (none : SeedVar) 1) a F).trans
@@ -475,7 +301,7 @@ private theorem has_nonzero_necessary {Γ s} {w : I → K} {P : PoleData Γ s}
     exact ⟨cfg.cut, e i, 0, hs i, by simp [weightAt], (mixedHasse_zero _).symm⟩
   refine ⟨⟨e i, hmem⟩, fun h => he.ne_zero i ?_⟩
   exact congrArg (fun Q : filteredRows w P L cfg.height cfg.cut => Q.val) h
-theorem necessary_caps {Γ s} {w : I → K} {P : PoleData Γ s}
+private theorem necessary_caps {Γ s} {w : I → K} {P : PoleData Γ s}
     {L : ResidueChart P} {Q : PhysicalRow} (hQ : Q ∈ filteredRows w P L cfg.height cfg.cut) :
     Caps27 secondBox (toGeneric Q) := by
   have hle : filteredRows w P L cfg.height cfg.cut ≤ ((capSpace27 secondBox).restrictScalars Geom).comap rowMap := by
@@ -544,9 +370,9 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     (hb : ∀ t ≤ cfg.cut, ∃ v : Fin (r t) → GenericRow,
       LinearIndependent GenericX v ∧ ∀ i, v i ∈ layerSpan w P L t)
     (hdvd : ∀ t ≤ cfg.cut, layerSpan w P L t ≤ multiples (D ^ layerPower cfg (3*cfg.height) t))
-    (b j u : ℕ) (hp : 0 < u) (hj : 2 ≤ j)
+    (b j u : ℕ) (hp : 0 < u)
     (hB : 2*b+j ≤ 2*jetTotal D) (hJ : j ≤ jetIndex D) (hU : u ≤ seedDegree D) :
-    cfg.need < ∑ k ∈ Finset.range 1150, mixedCost b j u (1+k) := by
+    54156843732223125 < ∑ k ∈ Finset.range (19100/u), mixedCost b j u (1+k) := by
   have cmp (t : ℕ) (ht : t ≤ cfg.cut) :
       r t ≤ mixedCost b j u (1 + (cfg.cut-t)/(3*cfg.height)) := by
     let n := layerPower cfg (3*cfg.height) t
@@ -560,102 +386,239 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     · have hh := Nat.mul_le_mul_left n hJ
       dsimp only [n] at *
       omega
-  have ht (k : ℕ) (hk : 1150 ≤ k) : mixedCost b j u (1+k) = 0 := by
-    have hh:=Nat.mul_le_mul_left (1+k) hj
-    simp [mixedCost,jointSlots,show 1151-(1+k)*j/2=0 by omega]
-  have fit := cutoff_sum_le (W := cfg.cut) (n := 1150) cfg.positive
+  have ht (k : ℕ) (hk : 19100/u ≤ k) : mixedCost b j u (1+k) = 0 := by
+    have H := (Nat.div_lt_iff_lt_mul hp).mp (show 19100/u < 1+k by omega)
+    simp [mixedCost, jointSlots, show 19101-(1+k)*u = 0 by omega]
+  have fit := cutoff_sum_le (W := cfg.cut) (n := 19100/u) cfg.positive
     r (fun k => mixedCost b j u (1+k)) cmp ht
   exact Nat.lt_of_mul_lt_mul_left (cfg.top.trans_le (hr.trans fit))
 
 
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem topSum :
+    (∑ k ∈ Finset.range 1150, mixedCost 0 2 1 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_4_0 :
+    (∑ k ∈ Finset.range (19100/35), mixedCost 4 0 35 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_5_0 :
+    (∑ k ∈ Finset.range (19100/28), mixedCost 5 0 28 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_6_0 :
+    (∑ k ∈ Finset.range (19100/23), mixedCost 6 0 23 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_7_0 :
+    (∑ k ∈ Finset.range (19100/20), mixedCost 7 0 20 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_0_1 :
+    (∑ k ∈ Finset.range (19100/30), mixedCost 0 1 30 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+set_option maxRecDepth 40000 in
+set_option maxHeartbeats 6000000 in
+private theorem test_0_2 :
+    (∑ k ∈ Finset.range (19100/18), mixedCost 0 2 18 (1+k)) ≤ 54156843732223125 := by
+  rw [← Contact83TaperBudget.sumRange_eq]
+  decide +kernel
+
+
+private theorem mixed_exclusion {Γ s} {w : I → K} {P : PoleData Γ s}
+    {L : ResidueChart P} {r : ℕ → ℕ} {A : Finset GenericRow} (hA : FactorsFor true A)
+    (hr : cfg.rank ≤ ∑ t ∈ Finset.range (cfg.cut + 1), r t)
+    (hb : ∀ t ≤ cfg.cut, ∃ v : Fin (r t) → GenericRow,
+      LinearIndependent GenericX v ∧ ∀ i, v i ∈ layerSpan w P L t)
+    (hdvd : ∀ t ≤ cfg.cut,
+      layerSpan w P L t ≤ multiples (factorProduct A ^ layerPower cfg (3*cfg.height) t)) :
+    ∀ f ∈ A, f.degreeOf (some 2) = 0 := by
+  classical
+  let v : SeedVar → ℕ := Pi.single (some 2) 1
+  have hzero : (factorProduct A).weightedTotalDegree v = 0 := by
+    by_contra hn
+    have hp : 0 < seedDegree (factorProduct A) := by
+      obtain ⟨f,hf⟩ : A.Nonempty := by
+        by_contra hem
+        rw [Finset.not_nonempty_iff_eq_empty.mp hem] at hn
+        simp [factorProduct, MvPolynomial.weightedTotalDegree] at hn
+      have hfd : f ∣ factorProduct A := Finset.dvd_prod_of_mem id hf
+      have hh : 0 < seedDegree f := hA.seed f hf
+      exact hh.trans_le (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle]
+        using MvPolynomial.weightedTotalDegree_le_of_dvd (Pi.single (none : SeedVar) 1) hfd (product_ne_zero hA))
+    obtain ⟨ht,hj⟩ := top_axes (product_ne_zero hA)
+      (by simpa only [v, MvPolynomial.weightedTotalDegree_piSingle] using Nat.pos_of_ne_zero hn)
+    have cmp (t : ℕ) (he : t ≤ cfg.cut) :
+        r t ≤ mixedCost 0 2 1 (1 + (cfg.cut-t)/(3*cfg.height)) := by
+      let n := layerPower cfg (3*cfg.height) t
+      change r t ≤ jointSlots (n * 2 / 2) (min 4520 (n * 0)) (n * 1)
+      refine joint_rank (n := n) (product_ne_zero hA) (hb t he) (hdvd t he) ?_ ?_
+        (Nat.mul_le_mul_left n hp) (min_le_left _ _)
+      · have := Nat.mul_le_mul_left n ht
+        dsimp only [n] at *
+        omega
+      · have := Nat.mul_le_mul_left n hj
+        dsimp only [n] at *
+        omega
+    have fit := cutoff_sum_le (W := cfg.cut) (n := 1150) cfg.positive
+      r (fun k => mixedCost 0 2 1 (1+k)) cmp (fun k hk => by
+        simp [mixedCost,jointSlots,show 1151 - (1+k) = 0 by omega])
+    exact (not_le_of_gt cfg.top) (hr.trans (fit.trans (Nat.mul_le_mul_left _ topSum)))
+  intro f hf
+  have hfd : f ∣ factorProduct A := Finset.dvd_prod_of_mem id hf
+  have h := (MvPolynomial.weightedTotalDegree_le_of_dvd v hfd (product_ne_zero hA)).trans_eq hzero
+  simpa only [v, MvPolynomial.weightedTotalDegree_piSingle, Nat.le_zero] using h
+
+private theorem product_bounds {Γ s} {w : I → K} {P : PoleData Γ s}
+    {L : ResidueChart P} {r : ℕ → ℕ} {A : Finset GenericRow} (hA : FactorsFor true A)
+    (hr : cfg.rank ≤ ∑ t ∈ Finset.range (cfg.cut + 1), r t)
+    (hb : ∀ t ≤ cfg.cut, ∃ v : Fin (r t) → GenericRow,
+      LinearIndependent GenericX v ∧ ∀ i, v i ∈ layerSpan w P L t)
+    (hdvd : ∀ t ≤ cfg.cut,
+      layerSpan w P L t ≤ multiples (factorProduct A ^ layerPower cfg (3*cfg.height) t))
+    (ht : jetTotal (factorProduct A) < 8) (hj : jetIndex (factorProduct A) < 3)
+    (hs : seedDegree (factorProduct A) < 46) :
+    jetTotal (factorProduct A) * seedDegree (factorProduct A) ≤ 136 ∧
+    (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 87 := by
+  classical
+  let D := factorProduct A
+  have hm := mixed_bound cfg (product_ne_zero hA) hr hb hdvd
+  have pos (hu : 0 < seedDegree D) : 1 ≤ jetTotal D := by
+    obtain ⟨f,hf⟩ : A.Nonempty := by
+      by_contra hem
+      rw [show D = (1:GenericRow) by simp [D,factorProduct,Finset.not_nonempty_iff_eq_empty.mp hem]] at hu
+      simp [seedDegree] at hu
+    have hfd : f ∣ D := Finset.dvd_prod_of_mem id hf
+    exact (hA.jets f hf).trans_le (MvPolynomial.weightedTotalDegree_le_of_dvd _ hfd (product_ne_zero hA))
+  change jetTotal D * seedDegree D ≤ 136 ∧ (2 * jetIndex D + 1) * seedDegree D ≤ 87
+  change jetTotal D < 8 at ht
+  change jetIndex D < 3 at hj
+  change seedDegree D < 46 at hs
+  constructor
+  · interval_cases h : jetTotal D
+    all_goals first | omega | by_contra! hbad
+    · exact (not_lt_of_ge test_4_0) (hm 4 0 35 (by decide)
+        (by decide) (by omega)
+        (by change 35 ≤ seedDegree D; omega))
+    · exact (not_lt_of_ge test_5_0) (hm 5 0 28 (by decide)
+        (by decide) (by omega)
+        (by change 28 ≤ seedDegree D; omega))
+    · exact (not_lt_of_ge test_6_0) (hm 6 0 23 (by decide)
+        (by decide) (by omega)
+        (by change 23 ≤ seedDegree D; omega))
+    · exact (not_lt_of_ge test_7_0) (hm 7 0 20 (by decide)
+        (by decide) (by omega)
+        (by change 20 ≤ seedDegree D; omega))
+  · interval_cases h : jetIndex D
+    all_goals first | omega | by_contra! hbad
+    · have hpos := pos (by omega)
+      exact (not_lt_of_ge test_0_1) (hm 0 1 30 (by decide)
+        (by change 2*0+1 ≤ 2*jetTotal D; omega)
+        (by decide)
+        (by change 30 ≤ seedDegree D; omega))
+    · have hpos := pos (by omega)
+      exact (not_lt_of_ge test_0_2) (hm 0 2 18 (by decide)
+        (by change 2*0+2 ≤ 2*jetTotal D; omega)
+        (by decide)
+        (by change 18 ≤ seedDegree D; omega))
 private theorem total_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
       (6820 - Low6969FatQuotient.axisWeight Low6969FatQuotient.totalAxis x)) =
-      15206 * 21445461275685 := by
+      19101 * 21445461275685 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simp only [Low6969FatQuotient.total_axisWeight, R6970FatMoments2297.with_seed,
     R6970FatMoments2297.total_room]
 private theorem index_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
       (2300 - Low6969FatQuotient.axisWeight Low6969FatQuotient.indexAxis x)) =
-      15206 * 6053692758425 := by
+      19101 * 6053692758425 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simp only [Low6969FatQuotient.index_axisWeight, R6970FatMoments2297.with_seed,
     R6970FatMoments2297.index_room]
 private theorem seed_room :
     (∑ x ∈ Low6969FatQuotient.axisBox,
-      (15205 - Low6969FatQuotient.axisWeight Low6969FatQuotient.seedAxis x)) =
-      868523771349092665 := by
+      (19100 - Low6969FatQuotient.axisWeight Low6969FatQuotient.seedAxis x)) =
+      1370470749681553050 := by
   rw [Low6969FatQuotient.sum_axisBox]
   simpa only [Low6969FatQuotient.seed_axisWeight, R6970FatMoments.sumJets]
     using R6970FatMoments2297.seed_room
-
-def payment99 (b j u : ℕ) : ℕ := ∑ k ∈ Finset.range 1150, mixedCost b j u (1+k)
-
-structure Sized99 (mode : Bool) (R:GenericRow) : Prop where
-  b : cfg.rank * jetTotal R ≤ reserveCost cfg mode * (15206 * 21445461275685)
-  j : cfg.rank * jetIndex R ≤ reserveCost cfg mode * (15206 * 6053692758425)
-  u : cfg.rank * seedDegree R ≤ reserveCost cfg mode * 868523771349092665
-  mix : mode = true → ∀ b j u:ℕ, 0<u → 2≤j → 2*b+j ≤ 2*jetTotal R →
-    j≤jetIndex R → u≤seedDegree R → cfg.need < payment99 b j u
-
-def Forced99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
-    (R:GenericRow) : Prop := ∀ Q∈filteredRows w P L cfg.height cfg.cut,R ∣ toGeneric Q
-
-theorem measure99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
-    (hrank : HasRank27 w P L secondBox cfg.cut cfg.rank)
-    (mode : Bool) (A:Finset GenericRow) (hA:FactorsFor mode A)
-    (hf : ∀ f∈A,Forced99 cfg (w:=w) (L:=L) f) : Sized99 cfg mode (factorProduct A) := by
-  obtain ⟨r, hr, hb⟩ := telescope cfg w Γ s P L hrank
-  have bnd (v:SeedVar→ℕ) (V:ℕ)
-      (hc:∀ R:GenericRow,Caps27 secondBox R → R.weightedTotalDegree v ≤ V) :=
-    axis_resource cfg (by cases mode; exact (by decide : 0 < 48651); exact cfg.positive :
-      0 < reserveCost cfg mode) (product_ne_zero hA) hr hb (fun _ ht => layer_divides cfg hA hf ht) v V hc
+theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
+    (P : PoleData Γ s) (L : ResidueChart P) (F : PhysicalRow) (hF : F ≠ 0)
+    (hFCaps : Caps27 firstBox F) (hRank : HasRank27 w P L secondBox cfg.cut cfg.rank) :
+    ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧ Nonempty (Low6969Fat.CommonPair (toGeneric F) (toGeneric G)) := by
+  classical
+  obtain ⟨r, hr, hb⟩ := telescope cfg w Γ s P L hRank
+  obtain ⟨G, hG, hGne, hchoose⟩ := select_row cfg hF hRank
+  have hdiv (moving : Bool) (A : Finset GenericRow) (hA : FactorsFor moving A)
+      (hcomm : ∀ f ∈ A, f ∣ toGeneric F ∧ f ∣ toGeneric G) :
+      ∀ t ≤ cfg.cut, layerSpan w P L t ≤
+        multiples (factorProduct A ^ layerPower cfg (reserveCost cfg moving) t) :=
+    fun _ ht => layer_divides cfg hA
+      (fun f hf => hchoose f (hA.irreducible f hf) (hcomm f hf).1 (hcomm f hf).2) ht
+  have hbound (moving : Bool) (A : Finset GenericRow) (hA : FactorsFor moving A)
+      (hcomm : ∀ f ∈ A, f ∣ toGeneric F ∧ f ∣ toGeneric G)
+      (v : SeedVar → ℕ) (V : ℕ)
+      (hc : ∀ R : GenericRow, Caps27 secondBox R → R.weightedTotalDegree v ≤ V) :
+      cfg.rank * (factorProduct A).weightedTotalDegree v ≤
+        reserveCost cfg moving * ∑ x ∈ Low6969FatQuotient.axisBox,
+          (V - Low6969FatQuotient.axisWeight v x) :=
+    axis_resource cfg (by cases moving; exact (by decide : 0 < 48651); exact cfg.positive) (product_ne_zero hA) hr hb
+      (hdiv moving A hA hcomm) v V hc
   have hbcap (R : GenericRow) (h : Caps27 secondBox R) :
       R.weightedTotalDegree Low6969FatQuotient.totalAxis ≤ 6820 := h.1.1
   have hjcap (R : GenericRow) (h : Caps27 secondBox R) :
       R.weightedTotalDegree Low6969FatQuotient.indexAxis ≤ 2300 := h.1.2.1
   have hscap (R : GenericRow) (h : Caps27 secondBox R) :
-      R.weightedTotalDegree Low6969FatQuotient.seedAxis ≤ 15205 := by
+      R.weightedTotalDegree Low6969FatQuotient.seedAxis ≤ 19100 := by
     rw [Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle]
     exact h.2
-
-  have hbt:=bnd _ _ hbcap
-  have hji:=bnd _ _ hjcap
-  have hse:=bnd _ _ hscap
-  rw [total_room] at hbt
-  rw [index_room] at hji
-  rw [seed_room, Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle] at hse
-  refine ⟨hbt,hji,hse,?_⟩
-  rintro rfl b j u hu hj hB hJ hU
-  exact mixed_bound cfg (product_ne_zero hA) hr hb (fun _ ht => layer_divides cfg hA hf ht)
-    b j u hu hj hB hJ hU
-
-theorem select99 (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
-    (P : PoleData Γ s) (L : ResidueChart P) (F : PhysicalRow) (hF : F ≠ 0)
-    (hFCaps : Caps27 firstBox F) (hRank : HasRank27 w P L secondBox cfg.cut cfg.rank) :
-    ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧
-       (∀ f:GenericRow, Irreducible f → f∣toGeneric F → f∣toGeneric G → Forced99 cfg (w:=w) (L:=L) f) ∧
-       Nonempty (Packet (toGeneric F) (toGeneric G)) := by
-  obtain ⟨G, hG, hGne, hchoose⟩ := select_row cfg hF hRank
-  exact ⟨G,hG,hchoose,factor99 _ _ (toGeneric_ne_zero hF) (toGeneric_ne_zero hGne)
-    (toGeneric_caps27 hFCaps) (necessary_caps cfg hG)⟩
-
-theorem single99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
-    (hrank:HasRank27 w P L secondBox cfg.cut cfg.rank)
-    {f:GenericRow} (hi:Irreducible f) (hb:0<jetTotal f) (hu:0<seedDegree f)
-    (hf:Forced99 cfg (w:=w) (L:=L) f) : Sized99 cfg true f := by
-  have ha:FactorsFor true {f}:=by
-    constructor
-    · simp
-    · simpa using hi
-    · simpa using hb
-    · simpa using hu
-  simpa only [factorProduct,Finset.prod_singleton] using
-    measure99 cfg hrank true {f} ha (by simpa using hf)
-
+  refine ⟨G, hG, factor_pair27 _ _ (toGeneric_ne_zero hF) (toGeneric_ne_zero hGne)
+    (toGeneric_caps27 hFCaps) (necessary_caps cfg hG) ?_ ?_⟩
+  · intro A hA hcomm
+    have hbt := hbound false A hA hcomm _ _ hbcap
+    have hji := hbound false A hA hcomm _ _ hjcap
+    rw [total_room] at hbt
+    rw [index_room] at hji
+    change cfg.rank * jetTotal (factorProduct A) ≤ 48651 * (19101 * 21445461275685) at hbt
+    change cfg.rank * jetIndex (factorProduct A) ≤ 48651 * (19101 * 6053692758425) at hji
+    have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.fixB)
+    have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.fixJ)
+    exact ⟨by omega, by omega⟩
+  · intro A hA hcomm
+    have hbt := hbound true A hA hcomm _ _ hbcap
+    have hji := hbound true A hA hcomm _ _ hjcap
+    have hse := hbound true A hA hcomm _ _ hscap
+    rw [total_room] at hbt
+    rw [index_room] at hji
+    rw [seed_room, Low6969FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle] at hse
+    change cfg.rank * jetTotal (factorProduct A) ≤ (3*cfg.height) * (19101 * 21445461275685) at hbt
+    change cfg.rank * jetIndex (factorProduct A) ≤ (3*cfg.height) * (19101 * 6053692758425) at hji
+    change cfg.rank * seedDegree (factorProduct A) ≤ (3*cfg.height) * 1370470749681553050 at hse
+    have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.moveB)
+    have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.moveJ)
+    have hs := Nat.lt_of_mul_lt_mul_left (hse.trans_lt cfg.moveS)
+    obtain ⟨hbt',hji'⟩ := product_bounds cfg hA hr hb (hdiv true A hA hcomm) ht hj hs
+    exact ⟨by omega, by omega, by omega, hbt', hji',
+      mixed_exclusion cfg hA hr hb (hdiv true A hA hcomm)⟩
 end
 end Koala6971.HeightFactors
 end
-
-end MergedJointExclusion

@@ -15,15 +15,15 @@ open Finset
 noncomputable section
 
 abbrev M := SeedVar →₀ ℕ
-def active (F : PhysicalRow) (x y : ℕ) :=
+private def active (F : PhysicalRow) (x y : ℕ) :=
   F.support.filter fun m => m (some 1) = x ∧ m (some 2) = y
-def coeff (F : PhysicalRow) (α : Geom) (i : ℕ) (m : M) : Polynomial Geom :=
+private def coeff (F : PhysicalRow) (α : Geom) (i : ℕ) (m : M) : Polynomial Geom :=
   Polynomial.C (((F.coeff m).taylor α).coeff i) * Polynomial.X ^ m none
-def zeroth (m : M) := m (some 0)
-def eqn (a : Shape) (α : Geom) (N D : Polynomial Geom) (F : PhysicalRow)
+private def zeroth (m : M) := m (some 0)
+private def eqn (a : Shape) (α : Geom) (N D : Polynomial Geom) (F : PhysicalRow)
     (x y i : ℕ) :=
   Fractional.cleared (a.b-y-x) N D (active F x y) zeroth (coeff F α i)
-theorem as_eqn (a : Shape) (α : Geom) (N D : Polynomial Geom) (F : PhysicalRow)
+private theorem as_eqn (a : Shape) (α : Geom) (N D : Polynomial Geom) (F : PhysicalRow)
     (q : Fin (a.b+1)) (ix : Fin (a.b+a.j)) (s : Slot a q.val) :
     cleared a α N D q F (ix,s) =
     eqn a α N D F s.2.val s.1.val ix.val (q.val-s.1.val-s.2.val) := by

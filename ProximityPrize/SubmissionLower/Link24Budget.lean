@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.Pool93
 import ProximityPrize.SubmissionLower.Link24Factor
 import ProximityPrize.SubmissionLower.Solve15
 
@@ -8,9 +7,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
-
-/-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactLink24Budget87 : ContactRegime87 := ⟨0⟩
 
 namespace Koala6979.Link24
 noncomputable section
@@ -53,16 +49,16 @@ theorem index_ge (rep:Proof05.Represents g (liftLower D)) {a:K}
 /-- The rounded allowance also pays b squared times «Y» on the lower boundary.
 This covers rows independent of jet two without testing their index. -/
 theorem bottom_price (w:Word) (hi:Irreducible g)
-    (box:InBox (shape4 g) ⟨386,167,51⟩) :
+    (box:InBox (shape4 g) ⟨338,146,45⟩) :
     let b:= (shape4 g).b
     let j:= (shape4 g).j
-    Solve15.edge93 b + max 0 (lowerRate b j * lowerSize b j) ≤ rate w g:=by
+    (↑(b^2:ℕ):ℝ)*«Y» b + max 0 (lowerRate b j * lowerSize b j) ≤ rate w g:=by
   let b:= (shape4 g).b
   let j:= (shape4 g).j
   obtain ⟨vert,graphFee,_⟩:=Solve15.rectangles b j (one_le_totalDegree_of_irreducible hi)
     (Nat.zero_le _) box.1 box.2.1 (Solve15.index_le g)
-  have v: Solve15.edge93 b ≤ Crit02.baseFee g:=vert
-  have p: Solve15.edge93 b + 2*(lowerRate b j * lowerSize b j) ≤ Crit02.baseFee g:=by
+  have v: (↑(b^2:ℕ):ℝ)*«Y» b ≤ Crit02.baseFee g:=vert
+  have p: (↑(b^2:ℕ):ℝ)*«Y» b + 2*(lowerRate b j * lowerSize b j) ≤ Crit02.baseFee g:=by
     have e:2*(lowerRate b j * lowerSize b j) =
         Solve15.sr b j * Solve15.graphSize b j:=by
       change 2*(Solve15.lam*(Part26.q0 b j:ℝ)/4 * Solve15.graphSize b j) = _
@@ -73,26 +69,29 @@ theorem bottom_price (w:Word) (hi:Irreducible g)
   refine le_trans ?_ (Nat.cast_le.mpr
     (show Crit02.baseFee g ≤ rate w g from Nat.le_add_right _ _) :
     (Crit02.baseFee g:ℝ) ≤ rate w g)
-  change Solve15.edge93 b + max 0 (lowerRate b j * lowerSize b j) ≤ _
+  change (↑(b^2:ℕ):ℝ)*«Y» b + max 0 (lowerRate b j * lowerSize b j) ≤ _
   rcases le_total 0 (lowerRate b j * lowerSize b j) with pos | neg
   · rw [max_eq_right pos]
     linarith only [p,v]
   · rw [max_eq_left neg,add_zero]
     exact v
 
-theorem top_price (pr:Solve15.highCost (shape4 g).b (shape4 g).j (delay w g) ≤ (rate w g:ℝ)) (hb:0 < (shape4 g).b)
-    (he:5 ≤ delay w g) :
+theorem top_price (pr:Solve15.Prices w g) (hb:0 < (shape4 g).b)
+    (he:11 ≤ delay w g) :
     let b:= (shape4 g).b
     let j:= (shape4 g).j
-    Solve15.edge93 b + Solve15.price93 b j (delay w g) * singSize b j +
+    boundaryPrice b + singRate b j * singSize b j +
       directRate b j (delay w g) * regSize b j ≤ rate w g:=by
-  exact pr
+  have h:=pr.top he
+  have h1:1 ≤ (shape4 g).b^2:=Nat.one_le_iff_ne_zero.mpr (pow_ne_zero _ hb.ne')
+  rw [Solve15.highCost,Nat.cast_sub h1,Nat.cast_pow,Nat.cast_one] at h
+  exact h
 
 theorem bottom_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (hp:Point Γ s R)
     (rep:Proof05.Represents g (liftLower D)) (dvd:g ∣ Part21.generic R)
-    (box:InBox (shape4 g) ⟨386,167,51⟩) (hb:0 < (shape4 g).b)
+    (box:InBox (shape4 g) ⟨338,146,45⟩) (hb:0 < (shape4 g).b)
     (here: ∀ a ∈ Δ,g ∈ mark s a) (hi:Irreducible g)
-    (cost: ((lowEdge s Δ D).card:ℝ) ≤ Solve15.edge93 (shape4 g).b) :
+    (cost: ((lowEdge s Δ D).card:ℝ) ≤ (↑((shape4 g).b^2:ℕ):ℝ)*«Y» (shape4 g).b) :
     Covered w s Δ g:=by
   let E:=lowEdge s Δ D
   let L:=Δ \ E
@@ -118,10 +117,10 @@ theorem bottom_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ) (hp:Point Γ s R
 theorem top_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (rep:Proof05.Represents g F) (rd:Solve13.Ready F Q)
     (pair:Proof06.RegularPair (toGen F) (toGen Q) Γ s (delay w g))
-    (box:InBox (shape4 g) ⟨386,167,51⟩) (hb:0 < (shape4 g).b)
-    (ht:0 < (shape4 g).t) (he:5 ≤ delay w g) (here: ∀ a ∈ Δ,g ∈ mark s a)
-    (pr:Solve15.highCost (shape4 g).b (shape4 g).j (delay w g) ≤ (rate w g:ℝ))
-    (cost: ((edge s Δ (toGen F)).card:ℝ) ≤ Solve15.edge93 (shape4 g).b) :
+    (box:InBox (shape4 g) ⟨338,146,45⟩) (hb:0 < (shape4 g).b)
+    (ht:0 < (shape4 g).t) (he:11 ≤ delay w g) (here: ∀ a ∈ Δ,g ∈ mark s a)
+    (pr:Solve15.Prices w g)
+    (cost: ((edge s Δ (toGen F)).card:ℝ) ≤ boundaryPrice (shape4 g).b) :
     Covered w s Δ g:=by
   let f:=toGen F
   let b:= (shape4 g).b
@@ -133,7 +132,7 @@ theorem top_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have i: (shape4 f).j = j:=congrArg Shape.j eq
   have t:0 < (shape4 f).t:=by rwa [eq]
   have fj:3 ≤ j:= (Proof04.support_range (f:=f) t).1.trans i.le
-  have caps:InBox (shape4 f) ⟨386,167,51⟩:=by rwa [eq]
+  have caps:InBox (shape4 f) ⟨338,146,45⟩:=by rwa [eq]
   have onF (a:K) (ha:a ∈ Δ):f ∈ point s a:=by
     rw [← Crit02.prime_mark]
     exact rep.mem (here a ha)
@@ -142,31 +141,14 @@ theorem top_covered (hm:Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   have hs:singular s Δ f ⊆ Δ:=filter_subset _ _
   have es:edge s Δ f ⊆ singular s Δ f:=filter_subset _ _
   have off:Δ \ singular s Δ f ⊆ Δ:=sdiff_subset
-  have reg:∀ a∈Δ \ singular s Δ f,f ∈ point s a ∧ pderiv 3 f ∉ point s a:=
-    fun a ha => ⟨onF a (off ha),
-      fun hx => (mem_sdiff.mp ha).2 (mem_filter.mpr ⟨off ha,hx⟩)⟩
-  have social: ((Crit02.lacking w s (singular s Δ f \ edge s Δ f) A).card:ℝ) +
-      ((Crit02.lacking w s (Δ \ singular s Δ f) B).card:ℝ) ≤
-      Solve15.price93 b j (delay w g)*singSize b j + directRate b j (delay w g)*regSize b j:=by
-    unfold Solve15.price93
-    split
-    · have sg:=Solve13.singular_payment hm sub rd.ir rd.light hb box.1 fj pair.irred t d i caps onF
-      have rg:=Solve13.regular_payment hm rd pair hb box.1 fj d i caps he (off.trans sub) reg
-      exact add_le_add sg rg
-    · rename_i h90
-      have sg:=Solve13.singular_payment93 rd pair (by omega) hm sub rd.ir rd.light hb box.1 fj
-        pair.irred t d i caps onF
-      have rg:=Solve13.regular_payment93 hm rd pair hb box.1 fj d i caps he (off.trans sub) reg
-      refine (add_le_add sg rg).trans ?_
-      change lowerRate b j * singSize b j + _ + (_ - _) ≤
-        lowerRate b j * singSize b j + _
-      exact le_of_eq (by ring)
-  have first:=Crit02.lacking_delete (s:=s) (w:=w) es A
+  have sg:=Solve13.singular_payment hm sub rd.ir rd.light hb box.1 fj pair.irred t d i
+    caps onF
+  have rg:=Solve13.regular_payment hm rd pair hb box.1 fj d i caps he (off.trans sub)
+    (fun a ha => ⟨onF a (off ha),
+      fun hx => (mem_sdiff.mp ha).2 (mem_filter.mpr ⟨off ha,hx⟩)⟩)
+  have first:= (Crit02.lacking_delete (s:=s) (w:=w) es A).trans (add_le_add cost sg)
   refine ⟨A ∪ B,?_,Nat.cast_le.mp ((Crit02.lacking_split (w:=w) (s:=s) hs A B).trans
-    ((add_le_add first le_rfl).trans ?_))⟩
-  swap
-  · rw [add_assoc]
-    exact (add_le_add cost social).trans (by rw [←add_assoc];exact top_price pr hb he)
+    ((add_le_add first rg).trans (top_price pr hb he)))⟩
   refine (card_union_le _ _).trans ((Nat.add_le_add countA countB).trans ?_)
   rw [← Nat.mul_add]
   exact Nat.mul_le_mul_left b (by change b-1+32160 ≤ 32160+b+1; omega)
@@ -177,11 +159,11 @@ structure Boundaries (Γ seed:Finset K) (s:Messages) (H:Head w) (S:Finset Jets) 
     Prop where
   lower: ∀ g ∈ S,let Δ:=outside Γ seed s H g
     Δ.Nonempty → (shape4 g).t = 0 → ∀ D:Row 3,Proof05.Represents g (liftLower D) →
-    ((lowEdge s Δ D).card:ℝ) ≤ Solve15.edge93 (shape4 g).b
+    ((lowEdge s Δ D).card:ℝ) ≤ (↑((shape4 g).b^2:ℕ):ℝ)*«Y» (shape4 g).b
   upper: ∀ g ∈ S,let Δ:=outside Γ seed s H g
     Δ.Nonempty → 0 < (shape4 g).t → 2 ≤ (shape4 g).b →
     ∀ F:Row 4,Proof05.Represents g F →
-    ((edge s Δ (toGen F)).card:ℝ) ≤ Solve15.edge93 (shape4 g).b
+    ((edge s Δ (toGen F)).card:ℝ) ≤ boundaryPrice (shape4 g).b
 
 theorem all_factors (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     (full:H.Full) (hs:RadicalFactors (Part21.generic R) S)
@@ -195,7 +177,7 @@ theorem all_factors (hm:Messages6979 w Γ s) (hp:Point Γ s R)
   have inc: ∀ a ∈ Δ,g ∈ mark s a:=fun _ h => Solve15.on_factor h
   obtain ⟨hi,dvd,box⟩:=Crit02.factor_box hp hs hg
   have hb:=one_le_totalDegree_of_irreducible hi
-  
+  have pr:=Solve15.prices w hi box
   rcases Nat.eq_zero_or_pos (shape4 g).t with zero | pos
   · obtain ⟨F,hF⟩:=Proof05.representative hi
     obtain ⟨D,rfl⟩:=Crit02.lower_exists (F:=F) (by rwa [hF.shape_eq])
@@ -203,7 +185,7 @@ theorem all_factors (hm:Messages6979 w Γ s) (hp:Point Γ s R)
   by_cases small: (shape4 g).b ≤ 1
   · exact Crit02.covered_full_delete ((Proof05.linear_fibre hm sub hi small pos inc).trans
       ((by decide:8 ≤ 1000000000000).trans (Crit02.min_fee hb)))
-  obtain ⟨he,pr⟩:=Solve15.top_le full hi box pos ne
+  have he:= (Solve15.top_le full hi box pos ne).1
   obtain ⟨F,Q,rep,rd,pair,_⟩:=Solve13.companion hm hp hs hg pos he
   exact top_covered hm sub rep rd pair box hb pos he inc pr
     (bd.upper g hg ne pos (by omega) F rep)

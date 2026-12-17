@@ -131,18 +131,11 @@ theorem bank_le_layers (w : I → K) :
     omega
   exact Submodule.finrank_mono (spanAt_mono w hlim)
 
-theorem layer_mass108 (w : I → K) :
-    515300000000000000 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
-  have h := (bank_rank w).trans (bank_le_layers w)
-  have ceil (m : ℕ) (hm : 23718743699999999953972 ≤ 46029 * m) :
-      515300000000000000 ≤ m := by omega
-  exact ceil _ h
-
 theorem layer_mass (w : I → K) :
     mass ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
   have h := (bank_rank w).trans (bank_le_layers w)
-  have ceil (m : ℕ) (hm : 23718743699999999953972 ≤ 46029 * m) :
-      512981794743002842 ≤ m := by omega
+  have ceil (m : ℕ) (hm : 48635171431074998575212 ≤ 46730 * m) :
+      586102793702348689 ≤ m := by omega
   exact ceil _ h
 
 /-- One can choose an entire function-field basis from the bounded generators. -/

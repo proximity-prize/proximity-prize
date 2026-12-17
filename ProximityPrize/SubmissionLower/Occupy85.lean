@@ -61,7 +61,7 @@ private theorem box_eq85 (x y z:ℕ) :
       exact (inj85 (e.trans hr.symm)) ▸ h
   rw [Box4Submodule,he]
 
-theorem box_info85 (F:Type*) [Field F] (x y z:ℕ) :
+private theorem box_info85 (F:Type*) [Field F] (x y z:ℕ) :
     Module.Finite F (Box4Submodule F (max x y) y z) ∧
     Module.finrank F (Box4Submodule F (max x y) y z) = rectFast x y z:=by
   rw [box_eq85]

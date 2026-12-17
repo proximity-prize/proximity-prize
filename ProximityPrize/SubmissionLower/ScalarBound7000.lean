@@ -1,0 +1,12 @@
+import ProximityPrize.SubmissionLower.ScalarList7000
+import ProximityPrize.SubmissionLower.Protocol7000
+
+set_option Elab.async false
+set_option autoImplicit false
+namespace Koala7000.Protocol
+
+theorem claim_of_marks (h : MarkBound mcaCap) :
+    ProximityPrize.Benchmark.ProtocolClaim 7000 230 729 :=
+  claim_of_frontier_caps Koala7000.ProfileList.scalar_list h
+
+end Koala7000.Protocol

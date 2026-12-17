@@ -35,9 +35,9 @@ private theorem shift_sum (f : ℕ → ℕ) (n : ℕ) :
 
 /-- Numerical consequence of the four-coordinate differentiation comparison. -/
 private theorem loss_sum (d : ℕ → ℕ) (hm : Antitone d)
-    (step : ∀ i < 332, (i+1) * (d (i+1) - d (i+2)) ≤ (i+4) * (d i - d (i+1))) :
-    5 * (∑ i ∈ Finset.Icc 1 332, d i) ≤ 4 * 332 * d 0 + 332 * d 333 := by
-  have aux (n : ℕ) (hn : n ≤ 332) :
+    (step : ∀ i < 379, (i+1) * (d (i+1) - d (i+2)) ≤ (i+4) * (d i - d (i+1))) :
+    5 * (∑ i ∈ Finset.Icc 1 379, d i) ≤ 4 * 379 * d 0 + 379 * d 380 := by
+  have aux (n : ℕ) (hn : n ≤ 379) :
       n * (d n - d (n+1)) + 4 * d n ≤ 4 * d 0 := by
     induction n with
     | zero => simp
@@ -49,7 +49,7 @@ private theorem loss_sum (d : ℕ → ℕ) (hm : Antitone d)
       specialize ih (by omega)
       change (n+1)*(d (n+1)-d (n+1+1))+4*d (n+1) ≤ 4*d 0
       omega
-  have prefix_bound (n : ℕ) (hn : n ≤ 332) :
+  have prefix_bound (n : ℕ) (hn : n ≤ 379) :
       5 * (∑ i ∈ Finset.range n, d (i+1)) ≤ 4 * n * d 0 + n * d (n+1) := by
     induction n with
     | zero => simp
@@ -63,22 +63,22 @@ private theorem loss_sum (d : ℕ → ℕ) (hm : Antitone d)
       rw [Finset.sum_range_succ, show 4 * (n+1) * d 0 = 4 * n * d 0 + 4 * d 0 by ring]
       rw [show n + 2 = n + 1 + 1 by rfl] at he
       omega
-  rw [← shift_sum d 332]
-  exact prefix_bound 332 le_rfl
+  rw [← shift_sum d 379]
+  exact prefix_bound 379 le_rfl
 
 def pointDim (Γ : Finset K) (s : K → Polynomial K) (i : ℕ) : ℕ :=
   Module.finrank Geom (pointLayer Γ s i)
 
 /-- The additional geometric input here is the adjacent-loss inequality for
-the Taylor images through order 332. It is independent of the contact bank. -/
+the Taylor images through order 379. It is independent of the contact bank. -/
 theorem order413_of_losses (h : Good w Γ s)
-    (step : ∀ i < 332,
+    (step : ∀ i < 379,
       (i+1) * (pointDim Γ s (i+1) - pointDim Γ s (i+2)) ≤
       (i+4) * (pointDim Γ s i - pointDim Γ s (i+1))) :
-    ∃ P : Row 4, P ≠ 0 ∧ P ∈ pointLayer Γ s 333 := by
+    ∃ P : Row 4, P ≠ 0 ∧ P ∈ pointLayer Γ s 380 := by
   classical
   by_contra hn
-  have hz : pointLayer Γ s 333 = ⊥ := by
+  have hz : pointLayer Γ s 380 = ⊥ := by
     apply eq_bot_iff.mpr
     intro P hp
     change P = 0
@@ -86,17 +86,17 @@ theorem order413_of_losses (h : Good w Γ s)
     exact hn ⟨P, hne, hp⟩
   let d := pointDim Γ s
   have hm : Antitone d := fun _ _ hij => Submodule.finrank_mono (point_antitone Γ s hij)
-  have hzero : d 333 = 0 := by
-    change Module.finrank Geom (pointLayer Γ s 333) = 0
+  have hzero : d 380 = 0 := by
+    change Module.finrank Geom (pointLayer Γ s 380) = 0
     rw [hz, finrank_bot]
-  have he : (∑ i ∈ Finset.Icc 1 332, d i) = ∑ i ∈ Finset.Icc 1 layers, d i := by
+  have he : (∑ i ∈ Finset.Icc 1 379, d i) = ∑ i ∈ Finset.Icc 1 layers, d i := by
     apply Finset.sum_subset
     · intro i hi
       obtain ⟨ha, hb⟩ := Finset.mem_Icc.mp hi
       exact Finset.mem_Icc.mpr ⟨ha, hb.trans (by decide)⟩
     · intro i hi hni
       have hi' := (Finset.mem_Icc.mp hi).1
-      have hge : 333 ≤ i := by
+      have hge : 380 ≤ i := by
         by_contra! hlt
         exact hni (Finset.mem_Icc.mpr ⟨hi', by omega⟩)
       exact Nat.eq_zero_of_le_zero ((hm hge).trans hzero.le)

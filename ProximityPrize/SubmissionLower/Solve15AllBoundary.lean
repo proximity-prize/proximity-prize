@@ -7,9 +7,6 @@ set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 2400000
 set_option backward.isDefEq.respectTransparency false
-/-- This part of the proof does not use higher contact. -/
-local instance (priority := low) contactSolve15AllBoundary87 : ContactRegime87 := ⟨0⟩
-
 namespace Koala6979.Solve15
 noncomputable section
 open Finset
@@ -30,7 +27,7 @@ variable {w:Word} {Γ Δ:Finset K} {s:Messages} {C P:Surface}
     {f g x:Jets} {b:ℕ} {z:ℝ} {F:Row 4}
 
 theorem alternative (hp:P.IsPrime) (hf:f ∈ P) (hi:Irreducible f)
-    (cap: (shape4 f).b ≤ 386) :
+    (cap: (shape4 f).b ≤ 338) :
     (∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∉ P ∧ allMarks P x) ∨
     ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∈ P ∧ pderiv 3 x ∉ P:=by
   obtain ⟨F,hF⟩:=Proof05.representative hi
@@ -39,7 +36,7 @@ theorem alternative (hp:P.IsPrime) (hf:f ∈ P) (hi:Irreducible f)
 
 theorem all_curve (hm:Part19.Messages6979 w Γ s) (sub:Δ ⊆ Γ)
     (hp:C.IsPrime) (hd:dim C = 1) (fin:Upper ordinarySlices C 1 z)
-    (hi:Irreducible f) (cap: (shape4 f).b ≤ 386) (hf:f ∈ C)
+    (hi:Irreducible f) (cap: (shape4 f).b ≤ 338) (hf:f ∈ C)
     (on: ∀ a ∈ Δ,C ≤ mark s a) :
     (Δ.card:ℝ) ≤ ((shape4 f).b:ℝ)*(2*Crit01.lam+1)*delta ordinarySlices C 1:=by
   have hb:0 < (shape4 f).b:=one_le_totalDegree_of_irreducible hi
@@ -54,7 +51,7 @@ theorem all_curve (hm:Part19.Messages6979 w Γ s) (sub:Δ ⊆ Γ)
 
 theorem all_family (hm:Part19.Messages6979 w Γ s) (hp:P.IsPrime) (hd:dim P = 2)
     (fin:Crit01.FiniteSize dir13 P) (hx:x ∉ P) (hc: (shape4 x).b ≤ b)
-    (hi:0 < b) (hf:f ∈ P) (irr:Irreducible f) (cap: (shape4 f).b ≤ 386)
+    (hi:0 < b) (hf:f ∈ P) (irr:Irreducible f) (cap: (shape4 f).b ≤ 338)
     (sub:Δ ⊆ Γ) (on: ∀ a ∈ Δ,cut P x ≤ mark s a) :
     (Δ.card:ℝ) ≤ ((shape4 f).b:ℝ)*(2*Crit01.lam+1) * ((b:ℝ)*Crit01.size dir13 P):=by
   let J:=cut P x
@@ -94,7 +91,7 @@ theorem all_family (hm:Part19.Messages6979 w Γ s) (hp:P.IsPrime) (hd:dim P = 2)
     _ ≤ _:=mul_le_mul_of_nonneg_left bud pos
 
 theorem boundary_bill (hm:Part19.Messages6979 w Γ s) (sub:Δ ⊆ Γ)
-    (pair:Proof06.Pair f g) (cap: (shape4 f).b ≤ 386) (bd: (shape4 g).b ≤ b)
+    (pair:Proof06.Pair f g) (cap: (shape4 f).b ≤ 338) (bd: (shape4 g).b ≤ b)
     (hit: ∀ a ∈ Δ,f ∈ mark s a ∧ g ∈ mark s a)
     (charge: ∀ P,(Ideal.span {f,g}).IsMinimalPrime P →
       ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∉ P ∧
@@ -126,7 +123,7 @@ theorem boundary_bill (hm:Part19.Messages6979 w Γ s) (sub:Δ ⊆ Γ)
   · exact le_of_eq (congrArg (fun a => Crit01.ordinary (shape4 f).b * a)
       (polar_ordinary f b (shape4 g).j))
 
-theorem closed_cutter (pair:Proof06.Pair f g) (cap: (shape4 f).b ≤ 386)
+theorem closed_cutter (pair:Proof06.Pair f g) (cap: (shape4 f).b ≤ 338)
     (h: (Ideal.span {f,g}).IsMinimalPrime P)
     (hf: ∀ n:ℕ,(pderiv 3)^[n] f ∈ P) (hg: ∀ n:ℕ,(pderiv 3)^[n] g ∈ P) :
     ∃ x:Jets,(shape4 x).b ≤ (shape4 f).b ∧ x ∉ P ∧ allMarks P x:=by
@@ -135,7 +132,7 @@ theorem closed_cutter (pair:Proof06.Pair f g) (cap: (shape4 f).b ≤ 386)
   · exact (out (closed_pair pair h hf hg x hx)).elim
 
 theorem top_boundary (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨386,167,51⟩) (ht:0 < (shape4 f).t) :
+    (box:InBox (shape4 f) ⟨338,146,45⟩) (ht:0 < (shape4 f).t) :
     ((boundary Γ s f).card:ℝ) ≤ Crit01.topBoundary (shape4 f).b:=by
   obtain ⟨pair,bd,_⟩:= (Crit01.slope hi box ht).pair_derivative hi ht
   have charge (P:Surface) (h: (Ideal.span {f,pderiv 3 f}).IsMinimalPrime P) :
@@ -186,7 +183,7 @@ private theorem constant_iter (h:f ∈ P) (hz:f.degreeOf 3 = 0) :
     exact P.zero_mem
 
 private theorem flow_outside (hi:Irreducible f) (rep:Proof05.Represents f F)
-    (cap: (shape4 f).b ≤ 386) (hl: (shape4 f).t = 0) :
+    (cap: (shape4 f).b ≤ 338) (hl: (shape4 f).t = 0) :
     ¬ f ∣ nativeRow (partialFlow F):=by
   intro h
   have hd:F.totalDegree = (shape4 f).b:=congrArg K1_13.Shape.b rep.shape_eq
@@ -235,7 +232,7 @@ private theorem flow_outside (hi:Irreducible f) (rep:Proof05.Represents f F)
   omega
 
 theorem lower_pair (hi:Irreducible f) (rep:Proof05.Represents f F)
-    (box:InBox (shape4 f) ⟨386,167,51⟩) (hl: (shape4 f).t = 0) :
+    (box:InBox (shape4 f) ⟨338,146,45⟩) (hl: (shape4 f).t = 0) :
     ∃ g:Jets,Proof06.Pair f g ∧ (shape4 g).b ≤ (shape4 f).b ∧ (shape4 g).t = 0 ∧
       ∀ a ∈ Crit01.lowerBoundary Γ s F,g ∈ mark s a:=by
   have hF: (shape F).t = 0:=by rwa [rep.shape_eq]
@@ -245,7 +242,7 @@ theorem lower_pair (hi:Irreducible f) (rep:Proof05.Represents f F)
   have mk (g:Jets) (bd: (shape4 g).b ≤ (shape4 f).b) (hd: ¬ f ∣ g) :
       Proof06.Pair f g:=
     ⟨hi,hi.isRelPrime_iff_not_dvd.mpr hd,
-      Nat.mul_le_mul box.1 ((bd.trans box.1).trans (by decide:386 ≤ 32160))⟩
+      Nat.mul_le_mul box.1 ((bd.trans box.1).trans (by decide:338 ≤ 32160))⟩
   by_cases hz: (partialFlow F).degreeOf 3 = 0
   · have bd: (shape4 (nativeRow (partialFlow F))).b ≤ (shape4 f).b:=by
       rw [Proof05.row_shape]; exact cap
@@ -273,7 +270,7 @@ theorem lower_pair (hi:Irreducible f) (rep:Proof05.Represents f F)
     (Nat.sub_eq_zero_of_le t).le)
 
 theorem lower_boundary (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
-    (box:InBox (shape4 f) ⟨386,167,51⟩) (hl: (shape4 f).t = 0)
+    (box:InBox (shape4 f) ⟨338,146,45⟩) (hl: (shape4 f).t = 0)
     (rep:Proof05.Represents f F) :
     ((Crit01.lowerBoundary Γ s F).card:ℝ) ≤
       (↑((shape4 f).b^2:ℕ):ℝ) * Crit01.ordinary (shape4 f).b:=by

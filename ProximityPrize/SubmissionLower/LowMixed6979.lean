@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179497 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179438 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -115,25 +115,6 @@ theorem columns_card:jetColumns24000.card = Part41.supportSize:=
 
 def dim (w:Word) (i:ℕ):=Module.finrank GenericField (Part21.U w i)
 
-theorem source_mass108 (w:Word) :
-    515300000000000000 ≤ Part41.prefixMass (dim w) Part21.layers:=by
-  have h:Part41.prefixMass (dim w) Part21.layers =
-      ∑ i ∈ Icc 1 Part21.layers,dim w i:=by
-    unfold Part41.prefixMass
-    refine Finset.sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
-    · intro i hi
-      have:=mem_range.mp hi
-      exact mem_Icc.mpr ⟨by omega,by omega⟩
-    · intro i _ j _ hij
-      omega
-    · intro j hj
-      obtain ⟨hl,hu⟩:=mem_Icc.mp hj
-      exact ⟨j-1,mem_range.mpr (by omega),by omega⟩
-    · intro i _
-      rfl
-  rw [h]
-  exact Part21.layer_mass108 w
-
 theorem source_mass (w:Word) :
     Part41.sourceMass ≤ Part41.prefixMass (dim w) Part21.layers:=by
   have h:Part41.prefixMass (dim w) Part21.layers =
@@ -154,10 +135,10 @@ theorem source_mass (w:Word) :
   exact Part21.layer_mass w
 
 theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 93578,dim w (14+i+1):=by
+    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92144,dim w (14+i+1):=by
   have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 14+93578 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 14+92144 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
     _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
@@ -254,7 +235,7 @@ def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E
     intro i j hij
     exact Part21.nested w (show 14+i+1 ≤ 14+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨93578,shifted_mass_fixed w⟩
+  supply:= ⟨92144,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
     simpa only [show 14+k+1-14 = k+1 by omega] using hE.span (14+k+1) hW
@@ -322,7 +303,7 @@ theorem cases_on (hb: ∀ P ∈ T,Branch w P) (P:Surface) (hP:P ∈ T) :
 
 theorem full_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P) :
     ∃ W G:Jets,W ≠ 0 ∧ InBox (shape4 W) Part41.bank ∧
-      Part41.OnAll (data wt hb) 399 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨161,69,21⟩ ∧
+      Part41.OnAll (data wt hb) 456 W ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨141,61,18⟩ ∧
       ∀ P ∈ T,G ∈ P:=
   Part41.full_equation_and_block (data wt hb) columns_down columns_box columns_card
     (fun P hP => (hb P hP).height) (cases_on hb) (retained_supply wt hb)
@@ -425,7 +406,7 @@ theorem test_step {P:Surface} [P.IsPrime] {f g x:Jets} {a b:Fin 4 → GenericFie
 
 theorem mixed_losses (S:Finset Surface) (hp: ∀ P ∈ S,P.IsPrime)
     (test: ∀ P (hP:P ∈ S),@Testable P (hp P hP)) :
-    Part41.Losses (Part41.ranks (native S wt hp) jetColumns24000) 382:=by
+    Part41.Losses (Part41.ranks (native S wt hp) jetColumns24000) 439:=by
   let D:=native S wt hp
   let V:=Part41.layer D jetColumns24000
   letI: ∀ r,Module.Finite GenericField (V r):=Part41.layer_finite D jetColumns24000
@@ -455,161 +436,6 @@ theorem mixed_losses (S:Finset Surface) (hp: ∀ P ∈ S,P.IsPrime)
   exact h
 
 
-/-- At the two last heavy rows reserve the late boundary layer for a
-    direct four-dimensional intersection, instead of an early contact. -/
-def gate91 (x:Shape) : ℕ :=
-  if x.b=32 ∧ x.j=9 then 8 else
-  if x.b=33 ∧ x.j=9 then 12 else
-  if x.b=28 ∧ x.j=10 then 6 else
-  if x.b=29 ∧ x.j=10 then 10 else
-  if x.b=30 ∧ x.j=10 then 14 else
-  if x.b=22 ∧ x.j=11 then 4 else
-  if x.b=23 ∧ x.j=11 then 6 else
-  if x.b=24 ∧ x.j=11 then 9 else
-  if x.b=25 ∧ x.j=11 then 12 else
-  if x.b=17 ∧ x.j=12 then 6 else
-  if x.b=18 ∧ x.j=12 then 9 else
-  if x.b=19 ∧ x.j=12 then 12 else
-  if x.b=20 ∧ x.j=12 then 14 else
-  if x.b=11 ∧ x.j=13 then 10 else
-  if x.b=12 ∧ x.j=13 then 12 else
-  if x.b=13 ∧ x.j=13 then 14 else
-  if 9 ≤ x.j ∧ x.j≠11 then 14 else 13
-
-theorem gate91_le (x:Shape) : gate91 x ≤ if 9 ≤ x.j ∧ x.j≠11 then 14 else 13:=by
-  unfold gate91
-  by_cases h : x.b=32 ∧ x.j=9
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=33 ∧ x.j=9
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=28 ∧ x.j=10
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=29 ∧ x.j=10
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=30 ∧ x.j=10
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=22 ∧ x.j=11
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=23 ∧ x.j=11
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=24 ∧ x.j=11
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=25 ∧ x.j=11
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=17 ∧ x.j=12
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=18 ∧ x.j=12
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=19 ∧ x.j=12
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=20 ∧ x.j=12
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=11 ∧ x.j=13
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=12 ∧ x.j=13
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=13 ∧ x.j=13
-  · rw [ite_eq_left h]; rw [h.2]; decide
-  rw [ite_eq_right h]
-
-theorem gate91_min (x:Shape) : 4 ≤ gate91 x:=by
-  unfold gate91
-  by_cases h : x.b=32 ∧ x.j=9
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=33 ∧ x.j=9
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=28 ∧ x.j=10
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=29 ∧ x.j=10
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=30 ∧ x.j=10
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=22 ∧ x.j=11
-  · rw [ite_eq_left h] <;> decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=23 ∧ x.j=11
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=24 ∧ x.j=11
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=25 ∧ x.j=11
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=17 ∧ x.j=12
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=18 ∧ x.j=12
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=19 ∧ x.j=12
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=20 ∧ x.j=12
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=11 ∧ x.j=13
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=12 ∧ x.j=13
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  by_cases h : x.b=13 ∧ x.j=13
-  · rw [ite_eq_left h]; decide
-  rw [ite_eq_right h]
-  clear h
-  split <;> decide
-
 /-- Distinct early factors. Positive last degree supplies a transverse
 direction for each principal prime. -/
 structure Head (w:Word) where
@@ -619,7 +445,7 @@ structure Head (w:Word) where
   rel: ∀ f ∈ factors,∀ g ∈ factors,f ≠ g → IsRelPrime f g
   early:Early w (∏ f ∈ factors,f)
   selected: ∀ f ∈ factors,∀ r:ℕ,∀ W ∈ Part21.bank w (Part21.limit r),
-    f ^ (r - gate91 (shape4 f)) ∣ Part21.generic W
+    f ^ (r - (if 12 ≤ (shape4 f).j then 14 else 13)) ∣ Part21.generic W
 
 def Head.product (H:Head w):Jets:= ∏ f ∈ H.factors,f
 
@@ -645,8 +471,8 @@ contact bank, and then remove the entire early power. -/
 theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     (H:Head w) (hshape:InBox ⟨1,3,1⟩ (shape4 H.product))
     (ha: ∀ P ∈ T,H.product ∉ P) :
-    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 382) ∧
-      Part41.OnAll (data wt hb) 382 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨166,66,20⟩ ∧
+    ∃ R G:Jets,R ≠ 0 ∧ InBox (shape4 R) (Part41.residual (shape4 H.product) 439) ∧
+      Part41.OnAll (data wt hb) 439 R ∧ G ≠ 0 ∧ InBox (shape4 G) ⟨144,57,17⟩ ∧
       ∀ P ∈ T,G ∈ P:=by
   let S:=T ∪ H.factors.image principal
   have hp (P:Surface) (hP:P ∈ S):P.IsPrime:=by
@@ -678,13 +504,13 @@ theorem divided_blocks (wt:Surface → ℕ) (hb: ∀ P ∈ T,Branch w P)
     ⟨Part21.layers,source_mass w⟩
   obtain ⟨W,hn,hbox,hw⟩:=Part41.simultaneous_equation D columns_box columns_card
     (Or.inr ⟨rfl,rfl⟩) (mixed_losses (wt:=wt) S hp test) hs
-  have hd:H.product ^ 382 ∣ W:=by
+  have hd:H.product ^ 439 ∣ W:=by
     refine prod_power_dvd H.factors H.rel ?_
     intro f hf
     have hP:principal f ∈ S:=mem_union_right _ (mem_image.mpr ⟨f,hf,rfl⟩)
     letI: (principal f).IsPrime:=hp _ hP
-    exact principal_extract f (H.irr f hf) 382 W (hw (principal f) hP)
-  have hkeep:Part41.OnAll (data wt hb) 382 W:=
+    exact principal_extract f (H.irr f hf) 439 W (hw (principal f) hP)
+  have hkeep:Part41.OnAll (data wt hb) 439 W:=
     fun P hP => hw P (mem_union_left _ hP)
   obtain ⟨R,G,_,hr,hrb,hro,hg,hgb,hgi⟩:=
     Part41.divided_equation_and_block (data wt hb) (fun P hP => (hb P hP).height)

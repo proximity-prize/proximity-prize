@@ -69,7 +69,7 @@ theorem local_assignment {γ:K} {T:Finset Surface}
   exact ⟨P,hP,survivor_branch ok.1,hw,ok⟩
 
 theorem witness_at {γ:K} (sur:Survivor (Part21.U w) P) (inc:P ≤ point s γ)
-    (hf:toGen F ∈ P) (box:InBox (shape F) ⟨386,168,51⟩)
+    (hf:toGen F ∈ P) (box:InBox (shape F) ⟨338,147,45⟩)
     (hr:pderiv 3 (toGen F) ∉ point s γ) :
     Witness s γ P:=by
   have z:=survivor_lift sur
@@ -127,7 +127,7 @@ theorem stable_bin (hm:Messages6979 w Δ s)
     (light:TrueWeightLE F 2130706432) (hf:toGen F ∈ P)
     (weight:TrueWeightLE Q 2130706432 ∨
       (F = G ∧ 3 ≤ mult (toGen G) (toGen Q) P))
-    (box:InBox (shape F) ⟨386,168,51⟩) (hF: (shape F).b ≤ b) (hJ: (shape F).j ≤ j)
+    (box:InBox (shape F) ⟨338,147,45⟩) (hF: (shape F).b ≤ b) (hJ: (shape F).j ≤ j)
     (sur:Survivor (Part21.U w) P) (st:Stable (flow (toGen F)) P)
     (inc: ∀ γ ∈ Δ,P ≤ point s γ)
     (reg: ∀ γ ∈ Δ,pderiv 3 (toGen F) ∉ point s γ)
@@ -158,7 +158,7 @@ theorem stable_bin (hm:Messages6979 w Δ s)
 minimal delay. No row over the algebraic closure needs to be chosen. -/
 theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     (hs:RadicalFactors (Part21.generic R) S) (hg:g ∈ S)
-    (top:0 < (shape4 g).t) (he:5 ≤ delay w g) :
+    (top:0 < (shape4 g).t) (he:11 ≤ delay w g) :
     ∃ F Q:Row 4,Proof05.Represents g F ∧ Ready F Q ∧
       Proof06.RegularPair (toGen F) (toGen Q) Γ s (delay w g) ∧
       (components (toGen F) (toGen Q)).card ≤ (shape4 g).b * 32160:=by
@@ -172,7 +172,7 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
     change Irreducible (Part25.nativeRow F)
     rw [hu',mul_comm]
     exact (associated_mul_unit_right g _ ((isUnit_iff_ne_zero.mpr hu).map MvPolynomial.C)).irreducible hi
-  have hb' : (shape4 (toGen F)).b ≤ 386:=by rw [eq]; exact hb.1
+  have hb' : (shape4 (toGen F)).b ≤ 338:=by rw [eq]; exact hb.1
   have ht' :0 < (shape4 (toGen F)).t:=by rwa [eq]
   obtain ⟨W,i,k,hW,hw,hk,_,hn⟩:=attaining (w:=w) (f:=g)
     (by omega:0 < delay w g) le_rfl
@@ -190,7 +190,7 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
   have small:=Proof06.partial_weight hw l
   refine ⟨F,(pderiv 3)^[l] W,rep,⟨pair.toPair,rep.irr,light,?_⟩,pair,
     pair.toPair.count.trans (Nat.mul_le_mul (congrArg Shape.b eq).le pair.box.1)⟩
-  exact fun m h => (small m h).trans (by decide:4314359999 ≤ 5000000000)
+  exact fun m h => (small m h).trans (by decide:4337385599 ≤ 5000000000)
 
 
 end

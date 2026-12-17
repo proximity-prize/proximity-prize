@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.Contact99
 import ProximityPrize.SubmissionLower.Link09Height
 
 /-! The residual pair and the lower ideal conversion from the independent
@@ -18,13 +17,15 @@ open Koala6971.HeightContact (seed_motion)
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
 
-def Joined99 (Γ : Finset K) (s : K → Polynomial K) : Prop :=
-  ∃ (i : ℕ) (E : Finset K) (Q R : Lower), E ⊆ Γ ∧ E.card ≤ 59600 ∧ Q ≠ 0 ∧ R ≠ 0 ∧
-    Q.totalDegree ≤ smallMax97 i ∧ MvPolynomial.weightedTotalDegree Fin.val Q ≤ smallIdx97 i ∧
-    R.totalDegree ≤ largeMax99 i ∧ MvPolynomial.weightedTotalDegree Fin.val R ≤ largeIdx99 i ∧
-    ∀ a ∈ Γ, a ∉ E →
-      MvPolynomial.eval (trajectory (extend (s a))) Q = 0 ∨
-      R ∈ RingHom.ker (MvPolynomial.eval (trajectory (extend (s a)))) ^ K99 i
+/-- The output still records the coprime residual pair, the exact padded
+degrees, and the two alternatives at every retained label. -/
+def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
+    ∃ (book : Finset K) (Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
+      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 324 ∧
+      MvPolynomial.weightedTotalDegree Fin.val Q ≤ 101 ∧ IsRelPrime F G ∧
+      ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) Q = 0 ∨
+        LowerOrder (seedResultant27 (pad F J.a) (pad G J.b))
+          (trajectory (extend (s γ))) r
 
 section Translation
 open MvPolynomial
