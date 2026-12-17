@@ -54,27 +54,27 @@ def Bank.dT : Bank → ℕ
   | .w21 | .w31 => 1
   | .w13 | .w23 | .w33 | .w33Swapped => 3
 def Bank.s : Bank → ℕ
-  | .w12 => 18
+  | .w12 => 19
   | .w13 => 10
-  | .w21 => 13
+  | .w21 => 12
   | .w22 => 12
   | .w22Swapped => 12
   | .w23 => 9
   | .w31 => 6
-  | .w32 => 7
-  | .w33 => 8
-  | .w33Swapped => 8
-def Bank.t : Bank → ℕ
-  | .w12 => 13
-  | .w13 => 6
-  | .w21 => 18
-  | .w22 => 12
-  | .w22Swapped => 12
-  | .w23 => 7
-  | .w31 => 10
-  | .w32 => 9
+  | .w32 => 6
   | .w33 => 7
   | .w33Swapped => 7
+def Bank.t : Bank → ℕ
+  | .w12 => 12
+  | .w13 => 6
+  | .w21 => 19
+  | .w22 => 12
+  | .w22Swapped => 12
+  | .w23 => 6
+  | .w31 => 10
+  | .w32 => 9
+  | .w33 => 8
+  | .w33Swapped => 8
 def Bank.a (b : Bank) : ℕ := b.s + 5 * b.dS
 def Bank.b (b : Bank) : ℕ := b.t + 5 * (b.dT - 1)
 def Bank.E (b : Bank) : ℕ := b.a + b.b

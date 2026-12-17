@@ -4,30 +4,30 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.15 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.14b Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 18-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the extended bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. Keeping all certificate bank and leaf modules free of
 Mathlib cuts their `leanchecker` RSS from > 6 GiB down to < 1.5 GiB.
 -/
 
 namespace Koala7000.Anchor25QCert
 
-/-! ### 1. Exact Constants, 18-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
+/-! ### 1. Exact Constants, Extended Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179293
+def T7014 : Nat := 179273
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
 def aMax7014 : Nat := 398
 
-def mLoLo : Nat := 976
-def mHiLo : Nat := 3050
+def mLoLo : Nat := 1251
+def mHiLo : Nat := 2850
 def hMaxLo : Nat := 3910000
 
-def mLoHi : Nat := 3051
-def mHiHi : Nat := 3542
+def mLoHi : Nat := 2851
+def mHiHi : Nat := 3476
 def hMaxHi : Nat := 4260000
 
 def SMAX : Nat := 400
@@ -42,33 +42,39 @@ structure BankSpec where
   w : Nat
   u : Nat
   A : Nat
-  /-- Local pole depth, checked against the sum of degree and width. -/
-  L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 18
+def NUM_BANKS : Nat := 26
 
-/-- Compact 18-bank pool (15 distinct `(w, u)` pairs) covering all 441 LO + 550 HI profiles. -/
+/-- Shared pool for the lower and upper certificate families. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
-  | 0 => ⟨180, 58, 25, 4000000, 838⟩
-  | 1 => ⟨195, 58, 25, 4000000, 853⟩
-  | 2 => ⟨210, 63, 29, 4000000, 873⟩
-  | 3 => ⟨210, 71, 31, 4000000, 881⟩
-  | 4 => ⟨246, 73, 34, 4000000, 919⟩
-  | 5 => ⟨230, 80, 34, 4000000, 910⟩
-  | 6 => ⟨265, 68, 28, 4000000, 933⟩
-  | 7 => ⟨265, 92, 39, 4000000, 957⟩
-  | 8 => ⟨320, 96, 44, 4000000, 1016⟩
-  | 9 => ⟨320, 110, 44, 4000000, 1030⟩
-  | 10 => ⟨360, 108, 48, 5400000, 1068⟩
-  | 11 => ⟨380, 114, 50, 5400000, 1094⟩
-  | 12 => ⟨246, 76, 34, 4000000, 922⟩
-  | 13 => ⟨246, 72, 34, 4000000, 918⟩
-  | 14 => ⟨320, 106, 44, 4000000, 1026⟩
-  | 15 => ⟨360, 100, 48, 5400000, 1060⟩
-  | 16 => ⟨216, 80, 34, 4000000, 896⟩
-  | _ => ⟨226, 80, 34, 4000000, 906⟩
+  | 0 => ⟨180, 58, 25, 4000000⟩
+  | 1 => ⟨195, 58, 25, 4000000⟩
+  | 2 => ⟨210, 63, 29, 4000000⟩
+  | 3 => ⟨210, 71, 31, 4000000⟩
+  | 4 => ⟨246, 73, 34, 4000000⟩
+  | 5 => ⟨230, 80, 34, 4000000⟩
+  | 6 => ⟨265, 68, 28, 4000000⟩
+  | 7 => ⟨265, 92, 39, 4000000⟩
+  | 8 => ⟨320, 96, 44, 4000000⟩
+  | 9 => ⟨320, 110, 44, 4000000⟩
+  | 10 => ⟨360, 108, 48, 5400000⟩
+  | 11 => ⟨380, 114, 50, 5400000⟩
+  | 12 => ⟨330, 113, 49, 4000000⟩
+  | 13 => ⟨256, 87, 39, 4000000⟩
+  | 14 => ⟨327, 117, 47, 4000000⟩
+  | 15 => ⟨320, 101, 44, 4000000⟩
+  | 16 => ⟨310, 100, 44, 4000000⟩
+  | 17 => ⟨246, 76, 34, 4000000⟩
+  | 18 => ⟨246, 72, 34, 4000000⟩
+  | 19 => ⟨300, 75, 32, 4000000⟩
+  | 20 => ⟨390, 113, 53, 12000000⟩
+  | 21 => ⟨356, 122, 52, 12000000⟩
+  | 22 => ⟨358, 119, 55, 12000000⟩
+  | 23 => ⟨338, 122, 55, 12000000⟩
+  | 24 => ⟨254, 90, 42, 8400000⟩
+  | _ => ⟨274, 90, 42, 8400000⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
@@ -78,9 +84,9 @@ def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (380, 114, 50, 5400000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (320, 110, 44, 4000000)
-  else (246, 80, 34, 4000000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 12000000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (358, 122, 55, 12000000)
+  else (274, 90, 42, 8400000)
 
 /-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
 - For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`
@@ -304,7 +310,7 @@ def evalMcost (mLo bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
 def evalEndpointDelta (bk : BankSpec) (mLo mHi : Nat) (yR yN yI0 pR pN pI0 fee : Int)
     (D2 w2 u2 d r s c a bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
   let W : Nat := s * T7014 - c * x
-  let L_bk : Nat := bk.L
+  let L_bk : Nat := bk.D + bk.w
   let pc : Int := ((bk.A + 1 : Nat) : Int) - (a : Int)
   let loss : Int := cofactorLossSum L_bk mLo D2 w2 u2 d r W x
   let mcost : Int := evalMcost mLo bonusMode beta p1 p2 p3 x
@@ -318,14 +324,14 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
   if !Nat.ble (iv.bankIdx + 1) NUM_BANKS then false
   else
     let bk := getBank iv.bankIdx
-    let L_bk := bk.L
+    let L_bk := bk.D + bk.w
     let D2 := bk.D - d
     let w2 := bk.w - r
     let u2 := bk.u - h
     let tierOk :=
       Nat.ble bk.D D_t && Nat.ble bk.w w_t && Nat.ble bk.u u_t && Nat.ble bk.A A_t &&
       Nat.ble d bk.D && Nat.ble r bk.w && Nat.ble h bk.u &&
-      Nat.ble bk.w bk.D && Nat.ble w2 D2 && Nat.ble aMax7014 bk.A && Nat.ble (bk.D + bk.w) bk.L
+      Nat.ble bk.w bk.D && Nat.ble w2 D2 && Nat.ble aMax7014 bk.A
     let bonusOk :=
       match iv.bonusMode with
       | 0 => true

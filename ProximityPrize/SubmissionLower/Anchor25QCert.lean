@@ -1,3 +1,7 @@
+import ProximityPrize.SubmissionLower.Anchor25QCertH14
+import ProximityPrize.SubmissionLower.Anchor25QCertH13
+import ProximityPrize.SubmissionLower.Anchor25QCertH12
+import ProximityPrize.SubmissionLower.Anchor25QCertH11
 import ProximityPrize.SubmissionLower.Anchor25QCertCore
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks
 import ProximityPrize.SubmissionLower.Anchor25QCertL0a
@@ -72,7 +76,7 @@ theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 10 => omega
 
 theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
-    (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9) (hd1 : r - h ≤ d) (hd2 : d ≤ 31) :
+    (hr1 : 2 * h ≤ r) (hr9 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 31) :
     ∃ ivs : List AQInterval, checkProfileCanon true d r h ivs = true := by
   match h, r with
   | 1, 2 =>
@@ -88,24 +92,28 @@ theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
   | 1, 7 => exact groupHi_7_1_ok d hd1 hd2
   | 1, 8 => exact groupHi_8_1_ok d hd1 hd2
   | 1, 9 => exact groupHi_9_1_ok d hd1 hd2
+  | 1, 10 => exact groupHi_10_1_ok d hd1 hd2
   | 2, 4 => exact groupHi_4_2_ok d hd1 hd2
   | 2, 5 => exact groupHi_5_2_ok d hd1 hd2
   | 2, 6 => exact groupHi_6_2_ok d hd1 hd2
   | 2, 7 => exact groupHi_7_2_ok d hd1 hd2
   | 2, 8 => exact groupHi_8_2_ok d hd1 hd2
   | 2, 9 => exact groupHi_9_2_ok d hd1 hd2
+  | 2, 10 => exact groupHi_10_2_ok d hd1 hd2
   | 3, 6 => exact groupHi_6_3_ok d hd1 hd2
   | 3, 7 => exact groupHi_7_3_ok d hd1 hd2
   | 3, 8 => exact groupHi_8_3_ok d hd1 hd2
   | 3, 9 => exact groupHi_9_3_ok d hd1 hd2
+  | 3, 10 => exact groupHi_10_3_ok d hd1 hd2
   | 4, 8 => exact groupHi_8_4_ok d hd1 hd2
   | 4, 9 => exact groupHi_9_4_ok d hd1 hd2
+  | 4, 10 => exact groupHi_10_4_ok d hd1 hd2
   | 0, _ => omega
   | _ + 5, _ => omega
-  | 1, 0 | 1, 1 | 1, _ + 10 => omega
-  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 10 => omega
-  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 10 => omega
-  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 10 => omega
+  | 1, 0 | 1, 1 | 1, _ + 11 => omega
+  | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 11 => omega
+  | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 11 => omega
+  | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 11 => omega
 
 /-! ### 2. Pure-`ℤ` Interpolation Helpers (`evalMaxPair`, `evalBonus1`, `evalBonus2`, Convexity) -/
 
@@ -321,12 +329,12 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
   let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
   ∃ (bk : BankSpec) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
     bk.D ≤ D_t ∧ bk.w ≤ w_t ∧ bk.u ≤ u_t ∧ bk.A ≤ A_t ∧
-    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧ bk.D + bk.w ≤ bk.L ∧
+    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧
     (bonusMode = 0 ∨ (isHi = true ∧ r = 2 ∧ h = 1 ∧
       ((bonusMode = 1 ∧ d ≤ 4) ∨ (bonusMode = 2 ∧ (d = 4 ∨ d = 5))))) ∧
     0 ≤ mcNum ∧ 0 ≤ p2Num ∧ 0 ≤ p3Num ∧
     0 < s * T7014 - c * lam ∧
-    (s * T7014 - c * lam) + bk.L * mHi + hMax < p7014 ∧
+    (s * T7014 - c * lam) + (bk.D + bk.w) * mHi + hMax < p7014 ∧
     (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h
      let fv := fun v : ℕ =>
        let dep := s - c * v
@@ -347,7 +355,7 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
        397 * fv 1 + 2 * p3Num ≤ mcNum ∧
        397 * fv 2 + 2 * p3Num ≤ mcNum ∧
        397 * fv 3 + p3Num ≤ mcNum)) ∧
-    (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h; let L_bk := bk.L
+    (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h; let L_bk := bk.D + bk.w
      let yR : ℤ := triCount bk.D bk.w bk.w bk.u
      let yN : ℤ := triDegreeSum bk.D bk.w bk.w bk.u
      let yI0 : ℤ := triIndexSum bk.D bk.w bk.w bk.u
@@ -403,13 +411,13 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     · rfl
     · have := Nat.ble_eq.mp hb; omega
   set bk := getBank iv.bankIdx
-  set L_bk := bk.L
+  set L_bk := bk.D + bk.w
   set D2 := bk.D - d
   set w2 := bk.w - r
   set u2 := bk.u - h
   split_ifs at hiv_ok with hguard_bad
   simp only [Bool.not_eq_true', Bool.not_eq_false, Bool.and_eq_true, Nat.ble_eq, beq_iff_eq] at hguard_bad
-  rcases hguard_bad with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hD_t, hw_t⟩, hu_t⟩, hA_t⟩, hd_bk⟩, hr_bk⟩, hh_bk⟩, hwD_bk⟩, hwD2⟩, haM_bk⟩, hL_bk⟩, hbonus_ok⟩,
+  rcases hguard_bad with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hD_t, hw_t⟩, hu_t⟩, hA_t⟩, hd_bk⟩, hr_bk⟩, hh_bk⟩, hwD_bk⟩, hwD2⟩, haM_bk⟩, hbonus_ok⟩,
     ⟨⟨⟨⟨hs_le, _⟩, hlo_hi⟩, hW_hi⟩, hW_lo⟩⟩
   have hbonus_prop :
       iv.bonusMode = 0 ∨ (isHi = true ∧ r = 2 ∧ h = 1 ∧
@@ -626,7 +634,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
       hF_convex aMax7014 iv.b1 mp2.1 mp2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm0, mp2] using hd2Lo) (by simpa [F, t2, hbm0, mp2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 0, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2,
       α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk, Or.inl rfl,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, Or.inl rfl,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),
       add_nonneg (mul_nonneg hα (Nat.cast_nonneg _)) (mul_nonneg hβ (Nat.cast_nonneg _)),
@@ -673,7 +681,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2 0 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm1, b2] using hd2Lo) (by simpa [F, t2, hbm1, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 1, α * b1.1 + β * b2.1, α * b1.2 + β * b2.2, 0,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inl ⟨rfl, hd4⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1), le_rfl,
@@ -724,7 +732,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 hpc2_nn h2s.2.1 h2s.2.2.1 (by simpa [F, t2, hbm2, b2] using hd2Lo) (by simpa [F, t2, hbm2, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 2, α * b1.1 + β * b2.1, α * b1.2.1 + β * b2.2.1, α * b1.2.2 + β * b2.2.2,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inr ⟨rfl, hd45⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),
@@ -790,7 +798,7 @@ theorem cert_covers_lo {d r h a lam : ℕ}
   exact cert_covers_of_checkProfileCanon hprof ha1 ha2 hlam1 hlam2
 
 theorem cert_covers_hi {d r h a lam : ℕ}
-    (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9)
+    (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr9 : r ≤ 10)
     (hd1 : r - h ≤ d) (hd2 : d ≤ 31)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
     (hlam1 : lamStartExact d r mLoHi mHiHi ≤ lam) (hlam2 : lam ≤ hMaxHi) :

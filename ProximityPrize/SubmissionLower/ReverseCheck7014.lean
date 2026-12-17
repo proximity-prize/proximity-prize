@@ -171,16 +171,16 @@ lemma leCap4_qHat_le (q1 Xstar : Cap4) : leCap4 (qHat q1 Xstar) q1 := by
 /-- Tier parameters `(tA, tB1, tB2, mB1, mB2, excHi)` matching `Anchor25QCertTypes.tierBankLo/Hi`.
 Each tier bank `(D, w, u, A)` yields partner cap `((D + m_d, w + m_w, u + m_u, w + m_w), A + m_a)`
 matching `TriWeightedAmbient (D + d) (w + r) (w + r) (u + h) (A + a - 1)`. -/
-def isHiWindow (W : WindowCert) : Bool := decide (3051 ≤ W.lo)
+def isHiWindow (W : WindowCert) : Bool := decide (2851 ≤ W.lo)
 
 def tierABank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (246, 80, 34, 4000000) else (210, 71, 31, 4000000)
+  if isHiWindow W then (274, 90, 42, 8400000) else (210, 71, 31, 4000000)
 
 def tierB1Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (380, 114, 50, 5400000) else (360, 108, 48, 5400000)
+  if isHiWindow W then (390, 116, 53, 12000000) else (360, 108, 48, 5400000)
 
 def tierB2Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (320, 110, 44, 4000000) else (265, 92, 39, 4000000)
+  if isHiWindow W then (358, 122, 55, 12000000) else (265, 92, 39, 4000000)
 
 def tierB1Max (W : WindowCert) : Class4 :=
   if isHiWindow W then ((4, 2, 1, 2), 398) else ((5, 2, 1, 2), 398)
@@ -211,8 +211,8 @@ def termParams (W : WindowCert) : (Fin 5 → ℕ) × ℕ :=
   let u9 := curOfOnes W.ones ⟨9, by decide⟩
   let c9 := prefixMax k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g ⟨9, by decide⟩
   let rA := pairRatesNat k u9 (tierPartnerCap (tierABank W) u9) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
-  let rB1 := pairRatesNat k u9 (tierPartnerCap (tierB1Bank W) (tierB1Max W)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
-  let rB2 := pairRatesNat k u9 (tierPartnerCap (tierB2Bank W) tierB2Max) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  let rB1 := pairRatesNat k (tierB1Max W) (tierPartnerCap (tierB1Bank W) (tierB1Max W)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  let rB2 := pairRatesNat k tierB2Max (tierPartnerCap (tierB2Bank W) tierB2Max) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   let exA : Fin 5 → ℕ := fun i => rA i - c9 i
   let mB1 := tierB1Max W
   let mB2 := tierB2Max
@@ -244,9 +244,11 @@ lemma le_termExcessAux {r0m r1m r2m r3m u9a e0 e1 e2 e3 e4 EB : ℕ} :
 def termExcessNat (W : WindowCert) (Xstar : Cap4) : ℕ :=
   let u9 := curOfOnes W.ones ⟨9, by decide⟩
   let (exA, EB) := termParams W
-  termExcessAux (min u9.1.1 Xstar.1) (min u9.1.2.1 Xstar.2.1)
+  -- If B uses all remaining u-degree then A is empty.
+  let u := min u9.1.2.2.1 Xstar.2.2.1
+  max (u * EB) (termExcessAux (min u9.1.1 Xstar.1) (min u9.1.2.1 Xstar.2.1)
     (min u9.1.2.2.1 Xstar.2.2.1) (min u9.1.2.2.2 Xstar.2.2.2) u9.2
-    (exA 0) (exA 1) (exA 2) (exA 3) (exA 4) EB (min u9.1.2.2.1 Xstar.2.2.1)
+    (exA 0) (exA 1) (exA 2) (exA 3) (exA 4) EB (u - 1))
 
 /-- Stage-2..9 penalty `p_i(x) = ∑_{s=2}^9 (c_s[i] - c_{s-1}[i]) * (u_{s-1}[i] - x)`. -/
 def penCoord (W : WindowCert) (i : Fin 4) (x : ℕ) : ℕ :=
@@ -258,6 +260,20 @@ def penCoord (W : WindowCert) (i : Fin 4) (x : ℕ) : ℕ :=
   ∑ j : Fin 8,
     (c ⟨j.1 + 2, by omega⟩ i.castSucc - c ⟨j.1 + 1, by omega⟩ i.castSucc) *
       (coord5 (cur ⟨j.1 + 1, by omega⟩) i.castSucc - x)
+
+/-- A conditional cap on the second argument of the stage-one mixed intersection.
+When a surviving divisor has u-degree at least two, each copy accounts for
+d,t,u,w degrees of at least 2,2,2,4, independently of the box. -/
+def cutLevel (W : WindowCert) : ℕ := if isHiWindow W then 3 else 2
+
+def cutPoint (W : WindowCert) : Cap4 :=
+  (cutLevel W, cutLevel W, cutLevel W, 2 * cutLevel W)
+
+def comparison (W : WindowCert) (q : Cap4) : Cap4 :=
+  if W.tight then qHat q (cutPoint W) else q
+
+def priceAt (W : WindowCert) (x : Cap4) : WindowCert :=
+  { W with tight := decide (cutLevel W ≤ x.2.2.1) }
 
 /-- Exact Stage-1 reverse-assignment objective `reverseExpr W Xstar : ℤ` from Theorem `thm:reverse`. -/
 def reverseExpr (W : WindowCert) (Xstar : Cap4) : ℤ :=
@@ -271,7 +287,7 @@ def reverseExpr (W : WindowCert) (Xstar : Cap4) : ℤ :=
   let y : Class4 := (qHat q1 Xstar, A1)
   let b0 := rawRate k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g 0
   let c1 := prefixMax k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g ⟨1, by decide⟩
-  let mat := pairMatInt k u0 (q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  let mat := pairMatInt k u0 (comparison W q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   let ai (i : Fin 5) : ℤ :=
     max (b0 i : ℤ) (∑ j : Fin 5, mat i j * (coord5 y j : ℤ))
   (provBaseNat k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g : ℤ) +
@@ -388,7 +404,7 @@ def mkFastRevData (W : WindowCert) : FastRevData :=
   let b0 := rawRate k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g 0
   let c := prefixMax k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   let c1 := c ⟨1, by decide⟩
-  let m := pairMatInt k u0 (q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  let m := pairMatInt k u0 (comparison W q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   let (exA, EB) := termParams W
   let mkP (i : Fin 4) : Pen8 :=
     { dc2 := c ⟨2, by decide⟩ i.castSucc - c ⟨1, by decide⟩ i.castSucc, u2 := coord5 (cur ⟨1, by decide⟩) i.castSucc
@@ -442,7 +458,7 @@ def evalFastPt (D : FastRevData) (a t u w : ℕ)
   let ai2 := max D.b02 (s2 + D.m21 * (th : ℤ) + D.m22 * (uh : ℤ) + D.m23 * (wh : ℤ))
   let ai3 := max D.b03 (s3 + D.m31 * (th : ℤ) + D.m32 * (uh : ℤ) + D.m33 * (wh : ℤ))
   let ai4 := max D.b04 (s4 + D.m41 * (th : ℤ) + D.m42 * (uh : ℤ) + D.m43 * (wh : ℤ))
-  let term := termExcessAux r0m r1m r2m (min D.u9w w) D.u9a D.e0 D.e1 D.e2 D.e3 D.e4 D.EB r2m
+  let term := max (r2m * D.EB) (termExcessAux r0m r1m r2m (min D.u9w w) D.u9a D.e0 D.e1 D.e2 D.e3 D.e4 D.EB (r2m - 1))
   baseATU + (term : ℤ) - (evalPen8 D.p3 w : ℤ) +
     (ai0 - D.c10) * ((D.u0d - a : ℕ) : ℤ) +
     (ai1 - D.c11) * ((D.u0t - t : ℕ) : ℤ) +
@@ -477,7 +493,7 @@ lemma evalFastPt_eq (W : WindowCert) (a t u w : ℕ) :
   set u0 := cur 0
   set q1 := cap4OfRow (W.ones 1).D (W.ones 1).w (W.ones 1).t (W.ones 1).u
   set A1 := (W.ones 1).A
-  set m := pairMatInt k u0 (q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  set m := pairMatInt k u0 (comparison W q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   have hmi : ∀ (i : Fin 5) (d' th uh wh : ℕ),
       m i 0 * (d' : ℤ) + m i 4 * (A1 : ℤ) + m i 1 * (th : ℤ) + m i 2 * (uh : ℤ) + m i 3 * (wh : ℤ) =
       m i 0 * (d' : ℤ) + m i 1 * (th : ℤ) + m i 2 * (uh : ℤ) + m i 3 * (wh : ℤ) + m i 4 * (A1 : ℤ) :=
@@ -702,10 +718,11 @@ lemma termExcessAux_mono {r0 r1 r2 r3 r0' r1' r2' r3' u9a e0 e1 e2 e3 e4 EB : �
 lemma termExcessNat_mono (W : WindowCert) {X1 X2 : Cap4} (h : leCap4 X1 X2) :
     termExcessNat W X1 ≤ termExcessNat W X2 := by
   unfold termExcessNat
+  refine max_le_max (Nat.mul_le_mul_right _ (min_le_min le_rfl h.2.2.1)) ?_
   exact termExcessAux_mono
     (min_le_min le_rfl h.1) (min_le_min le_rfl h.2.1)
     (min_le_min le_rfl h.2.2.1) (min_le_min le_rfl h.2.2.2)
-    (min_le_min le_rfl h.2.2.1)
+    (Nat.sub_le_sub_right (min_le_min le_rfl h.2.2.1) _)
 
 lemma penCoord_antitone (W : WindowCert) (i : Fin 4) {x x' : ℕ} (h : x ≤ x') :
     penCoord W i x' ≤ penCoord W i x :=
@@ -824,7 +841,7 @@ def boxUpper (D : FastRevData) (a0 a1 t0 t1 u0 u1 w0 w1 : ℕ) : ℤ :=
   let r1m := nmin D.u9t t1
   let r2m := nmin D.u9u u1
   let r3m := nmin D.u9w w1
-  let term := termExcessFast r0m r1m r2m r3m D.u9a D.e0 D.e1 D.e2 D.e3 D.e4 D.EB r2m
+  let term := max (r2m * D.EB) (termExcessFast r0m r1m r2m r3m D.u9a D.e0 D.e1 D.e2 D.e3 D.e4 D.EB (r2m - 1))
   let pen := evalPen8 D.p0 a1 + evalPen8 D.p1 t1 + evalPen8 D.p2 u1 + evalPen8 D.p3 w1
   D.B + (term : ℤ) - (pen : ℤ) +
     imulBound (ai0 - D.c10) (D.u0d - a1) (D.u0d - a0) +
@@ -882,7 +899,7 @@ lemma reverseExpr_le_boxUpper (W : WindowCert) {a0 a1 t0 t1 u0 u1 w0 w1 a t u w 
   set A1 := (W.ones 1).A
   set b0 := rawRate k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g 0
   set c1 := prefixMax k W.ones C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g ⟨1, by decide⟩
-  set mat := pairMatInt k u0v (q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  set mat := pairMatInt k u0v (comparison W q1, A1) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
   have h0 := hd_mul (sub_le_sub_right (hrow (mat 0 0) (mat 0 1) (mat 0 2) (mat 0 3) (mat 0 4) (b0 0) A1) (c1 0)) (u0v := u0v.1.1) ha0 ha1
   have h1 := hd_mul (sub_le_sub_right (hrow (mat 1 0) (mat 1 1) (mat 1 2) (mat 1 3) (mat 1 4) (b0 1) A1) (c1 1)) (u0v := u0v.1.2.1) ht0 ht1
   have h2 := hd_mul (sub_le_sub_right (hrow (mat 2 0) (mat 2 1) (mat 2 2) (mat 2 3) (mat 2 4) (b0 2) A1) (c1 2)) (u0v := u0v.1.2.2.1) hu0 hu1
@@ -896,21 +913,46 @@ lemma reverseExpr_le_boxUpper (W : WindowCert) {a0 a1 t0 t1 u0 u1 w0 w1 a t u w 
     push_cast; omega
   linarith
 
-/-- Recursive 4D adaptive bisection checker with weights `(1, 2, 3, 2)` and structural `fuel`. -/
+/-- Intersect coordinate intervals with the cap chamber before evaluating
+the box price. All eight updates preserve any given chamber member. -/
+def boxChamber (D : FastRevData) (a0 a1 t0 t1 u0 u1 w0 w1 : ℕ) : ℤ :=
+  let tl := max t0 (max u0 (w0 - u1))
+  let th := min t1 (min a1 w1)
+  let ul := max u0 (w0 - th)
+  let uh := min u1 (min th (w1 / 2))
+  let wl := max w0 (max tl (2 * ul))
+  let wh := min w1 (th + uh)
+  boxUpper D (max a0 tl) a1 tl th ul uh wl wh
+
+lemma reverseExpr_le_boxChamber (W : WindowCert) {a0 a1 t0 t1 u0 u1 w0 w1 a t u w : ℕ}
+    (hc : Chamber4 (a,t,u,w))
+    (ha0 : a0 ≤ a) (ha1 : a ≤ a1) (ht0 : t0 ≤ t) (ht1 : t ≤ t1)
+    (hu0 : u0 ≤ u) (hu1 : u ≤ u1) (hw0 : w0 ≤ w) (hw1 : w ≤ w1) :
+    reverseExpr W (a,t,u,w) ≤ boxChamber (mkFastRevData W) a0 a1 t0 t1 u0 u1 w0 w1 := by
+  unfold Chamber4 at hc
+  dsimp only at hc
+  have htl : max t0 (max u0 (w0 - u1)) ≤ t := by omega
+  have hth : t ≤ min t1 (min a1 w1) := by omega
+  have hul : max u0 (w0 - min t1 (min a1 w1)) ≤ u := by omega
+  have huh : u ≤ min u1 (min (min t1 (min a1 w1)) (w1 / 2)) := by omega
+  unfold boxChamber
+  exact reverseExpr_le_boxUpper W (by omega) ha1 htl hth hul huh (by omega) (by omega)
+
+/-- Recursive 4D adaptive bisection checker with weights `(2, 1, 3, 16)` and structural `fuel`. -/
 def checkBoxFuel (D : FastRevData) (budget : ℤ) : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
   | 0, a0, a1, t0, t1, u0, u1, w0, w1 =>
     if Nat.ble (t1 + 1) u0 || Nat.ble (a1 + 1) t0 || Nat.ble (w1 + 1) t0 ||
        Nat.ble (w1 + 1) (2 * u0) || Nat.ble (t1 + u1 + 1) w0 then true
-    else decide (boxUpper D a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget)
+    else decide (boxChamber D a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget)
   | f + 1, a0, a1, t0, t1, u0, u1, w0, w1 =>
     if Nat.ble (t1 + 1) u0 || Nat.ble (a1 + 1) t0 || Nat.ble (w1 + 1) t0 ||
        Nat.ble (w1 + 1) (2 * u0) || Nat.ble (t1 + u1 + 1) w0 then true
-    else if decide (boxUpper D a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget) then true
+    else if decide (boxChamber D a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget) then true
     else
-      let sa := a1 - a0
-      let st := 2 * (t1 - t0)
+      let sa := 2 * (a1 - a0)
+      let st := t1 - t0
       let su := 3 * (u1 - u0)
-      let sw := 2 * (w1 - w0)
+      let sw := 16 * (w1 - w0)
       if Nat.ble st sa && Nat.ble su sa && Nat.ble sw sa then
         let m := (a0 + a1) / 2
         checkBoxFuel D budget f a0 m t0 t1 u0 u1 w0 w1 &&
@@ -952,7 +994,7 @@ lemma checkBoxFuel_sound {W : WindowCert} {budget : ℤ} :
     have b5 := ble_eq_false_of_lt (show w0 < t1 + u1 + 1 by omega)
     unfold checkBoxFuel at hc
     simp only [b1, b2, b3, b4, b5, Bool.or_self, Bool.false_eq_true, ↓reduceIte, decide_eq_true_eq] at hc
-    exact (reverseExpr_le_boxUpper W ha0 ha1 ht0 ht1 hu0 hu1 hw0 hw1).trans hc
+    exact (reverseExpr_le_boxChamber W hch ha0 ha1 ht0 ht1 hu0 hu1 hw0 hw1).trans hc
   | f + 1, a0, a1, t0, t1, u0, u1, w0, w1, ⟨a, t, u, w⟩, hc, hch, ha0, ha1, ht0, ht1, hu0, hu1, hw0, hw1 => by
     unfold Chamber4 at hch
     dsimp only at hch ha0 ha1 ht0 ht1 hu0 hu1 hw0 hw1
@@ -963,8 +1005,8 @@ lemma checkBoxFuel_sound {W : WindowCert} {budget : ℤ} :
     have b5 := ble_eq_false_of_lt (show w0 < t1 + u1 + 1 by omega)
     unfold checkBoxFuel at hc
     simp only [b1, b2, b3, b4, b5, Bool.or_self, Bool.false_eq_true, ↓reduceIte] at hc
-    by_cases hbox : boxUpper (mkFastRevData W) a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget
-    · exact (reverseExpr_le_boxUpper W ha0 ha1 ht0 ht1 hu0 hu1 hw0 hw1).trans hbox
+    by_cases hbox : boxChamber (mkFastRevData W) a0 a1 t0 t1 u0 u1 w0 w1 ≤ budget
+    · exact (reverseExpr_le_boxChamber W hch ha0 ha1 ht0 ht1 hu0 hu1 hw0 hw1).trans hbox
     · rw [decide_eq_false hbox] at hc
       simp only [Bool.false_eq_true, ↓reduceIte] at hc
       split_ifs at hc with h1 h2 h3
@@ -1004,6 +1046,29 @@ theorem reverse_check_boxes_of_data {W : WindowCert} {D : FastRevData} {budget :
     (Nat.zero_le _) (by rw [mkFastRevData_u1u]; exact hle.2.2.1)
     (Nat.zero_le _) (by rw [mkFastRevData_u1w]; exact hle.2.2.2)
 
+theorem reverse_check_cut {W : WindowCert} {D0 D1 : FastRevData} {budget : ℤ}
+    (hD0 : mkFastRevData { W with tight := false } = D0)
+    (hD1 : mkFastRevData { W with tight := true } = D1)
+    (hl : checkBoxFuel D0 budget 23 0 D0.u1d 0 D0.u1t 0 (cutLevel W - 1) 0 D0.u1w = true)
+    (hu : checkBoxFuel D1 budget 23 0 D1.u1d 0 D1.u1t (cutLevel W) D1.u1u 0 D1.u1w = true)
+    {Xstar : Cap4} (hch : Chamber4 Xstar)
+    (hle : leCap4 Xstar (curOfOnes W.ones ⟨1, by decide⟩).1) :
+    reverseExpr (priceAt W Xstar) Xstar ≤ budget := by
+  by_cases ht : cutLevel W ≤ Xstar.2.2.1
+  · rw [priceAt, decide_eq_true ht]
+    exact checkBoxFuel_sound (W := { W with tight := true }) (hD1 ▸ hu) hch
+      (Nat.zero_le _) (by rw [mkFastRevData_u1d]; exact hle.1)
+      (Nat.zero_le _) (by rw [mkFastRevData_u1t]; exact hle.2.1)
+      ht (by rw [mkFastRevData_u1u]; exact hle.2.2.1)
+      (Nat.zero_le _) (by rw [mkFastRevData_u1w]; exact hle.2.2.2)
+  · rw [priceAt, decide_eq_false ht]
+    exact checkBoxFuel_sound (W := { W with tight := false }) (hD0 ▸ hl) hch
+      (Nat.zero_le _) (by rw [mkFastRevData_u1d]; exact hle.1)
+      (Nat.zero_le _) (by rw [mkFastRevData_u1t]; exact hle.2.1)
+      (Nat.zero_le _) (by omega)
+      (Nat.zero_le _) (by rw [mkFastRevData_u1w]; exact hle.2.2.2)
+
+
 /-! ### 4. Complete Computable Window Guards (`reverseGuardsBool`) -/
 
 /-- Exact computable guard check for a 10-row 4-cap window (row chamber/g-checks, Stage-2 slope
@@ -1022,7 +1087,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   let W8 := r8.S * T7000 + W.hi * (r8.D + r8.w)
   let hMax := if isHiWindow W then 4250000 else 3905000
   let dMax := if isHiWindow W then 31 else 28
-  let wMax := if isHiWindow W then 9 else 9
+  let wMax := if isHiWindow W then 10 else 9
   let uMax := if isHiWindow W then 4 else 3
   -- Static weight caps for `H0` and `H1`:
   decide (W.h0.S * T7000 + 2 * W.hi * (W.h0.D + W.h0.w) ≤ p7000) &&
@@ -1046,11 +1111,13 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   decide (u1.1.1 ≤ c2.1 ∧ u1.1.2.1 + 1 ≤ c2.2.1 ∧ u1.1.2.2.1 + 1 ≤ c2.2.2.1 ∧
     u1.1.2.2.2 + 1 ≤ c2.2.2.2 ∧ u1.2 ≤ r2.A) &&
   -- LO/HI window boundary & Anchor25Q ceiling bounds from row 8 (`g = 8`) + row 9 (`g = 1`, `A ≤ 398`):
-  decide (976 ≤ W.lo ∧ W.hi ≤ 3542 ∧ (W.hi ≤ 3050 ∨ 3051 ≤ W.lo)) &&
+  decide (1251 ≤ W.lo ∧ W.hi ≤ 3476 ∧ (W.hi ≤ 2850 ∨ 2851 ≤ W.lo)) &&
   decide (r8.D / 9 ≤ dMax ∧ r8.w / 9 ≤ wMax ∧ r8.u / 9 ≤ uMax ∧ r9.A / 2 ≤ 398 ∧
     (W8 - 1) / 9 ≤ hMax ∧ u9.2 ≤ 398) &&
   -- `pairGuardsBool` on stages 1..9:
-  pairGuardsBool k (cur 0) (rowClass4 (W.ones 1)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
+  (pairGuardsBool k (cur 0) (rowClass4 (W.ones 1)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
+    pairGuardsBool k (cur 0) (qHat (rowClass4 (W.ones 1)).1 (cutPoint W), (W.ones 1).A)
+      C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g) &&
   pairGuardsBool k (cur ⟨1, by decide⟩) (rowClass4 (W.ones 2)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
   pairGuardsBool k (cur ⟨2, by decide⟩) (rowClass4 (W.ones 3)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
   pairGuardsBool k (cur ⟨3, by decide⟩) (rowClass4 (W.ones 4)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
@@ -1061,7 +1128,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   pairGuardsBool k (cur ⟨8, by decide⟩) (rowClass4 (W.ones 9)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
   -- `pairGuardsBool` on all 3 terminal tiers (`Tier A`, `Tier B1`, `Tier B2`):
   pairGuardsBool k u9 (tierPartnerCap (tierABank W) u9) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
-  pairGuardsBool k u9 (tierPartnerCap (tierB1Bank W) (tierB1Max W)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
-  pairGuardsBool k u9 (tierPartnerCap (tierB2Bank W) tierB2Max) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+  pairGuardsBool k (tierB1Max W) (tierPartnerCap (tierB1Bank W) (tierB1Max W)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
+  pairGuardsBool k tierB2Max (tierPartnerCap (tierB2Bank W) tierB2Max) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
 
 end Koala7014.ReverseCheck

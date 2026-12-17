@@ -65,11 +65,11 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
       (by positivity))
 
 theorem degree_mark (hm:Messages6979 w Δ s) (ha:a ∈ Δ) :
-    (extend (s a)).natDegree < 132616:=by
+    (extend (s a)).natDegree < 133500:=by
   rw [extend,Polynomial.natDegree_map]
-  have hd: (s a).natDegree < 132616:=Nat.lt_succ_of_le (hm.degree a ha)
-  -- The cleared expansion in Link14Read still covers all degrees below 132616.
-  exact hd
+  have hd: (s a).natDegree < 132322:=Nat.lt_succ_of_le (hm.degree a ha)
+  -- The cleared expansion in Link14Read still covers all degrees below 133500.
+  exact lt_trans hd (by decide: (132322:ℕ) < 133500)
 
 theorem value_poly {z:CoeffVec} {x y:K}
     (h:MvPolynomial.eval z (valueCut x y) = 0): (poly z).eval (embed x) = embed y:=by
@@ -81,7 +81,7 @@ theorem value_poly {z:CoeffVec} {x y:K}
 
 def chartSite (F:Row 4) (x y:K):=lifted (valueRow F (embed x) (embed y))
 
-theorem chartSite_iff (hd: (extend (s a)).natDegree < 132616)
+theorem chartSite_iff (hd: (extend (s a)).natDegree < 133500)
     (inc:Through s F u a) (x y:K) :
     chartSite F x y ∈ point s a ↔ (s a).eval x = y:=by
   rw [chartSite,Solve14.lifted_mem,value_eval hd inc.onRow,mul_eq_zero,
@@ -204,7 +204,7 @@ theorem whole_graph (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   obtain ⟨A,m,short,_,dim,marks⟩:=stable_model geo.base.prime le_rfl ho
     (Solve14.tangent_graph F) hx light (fun _ _ _ sub _ => sub)
   have all (t:K) (ht:t ∈ Δ):markPoint s t ∈ zeroLocus Geom A:=by
-    exact marks (extend (s t)) ((degree_mark hm ht).trans (by decide:132616 < taylorLength))
+    exact marks (extend (s t)) ((degree_mark hm ht).trans (by decide:133500 < taylorLength))
       ((Ideal.comap_mono (inc t ht).1).trans_eq (point_contract _ _)) (regular_sep (inc t ht).2.1)
   have lower:=native_lower geo.graphUpper geo.base.prime gd (inc a ha).1
   have hd:1 ≤ rate 2 * (267001 * Proof04.Z (deg (rowMap F)) (idx (rowMap F))):=by
