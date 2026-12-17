@@ -203,6 +203,66 @@ theorem delay_budget (S:Finset Jets) (d:Jets → ℕ)
   change scale * _ ≤ _
   omega
 
+/-- Retain the whole layer mass when every delay in a set has a common upper bound. -/
+theorem common_delay_weight (w:Word) (S:Finset Jets) (d:ℕ)
+    (hn: ∀ f ∈ S,f ≠ 0)
+    (hc: ∀ f ∈ S,∀ g ∈ S,f ≠ g → IsRelPrime f g)
+    (hd: ∀ f ∈ S,DelayLE w f d) :
+    scale * ((∑ f ∈ S,ν f) * 857501823622682453) ≤
+      scale * (((∑ f ∈ S,ν f) * d) * Part28.supportSize) + 81*101794^5:=by
+  have hr:=delay_layer S (fun _ => d) hn hc hd
+  simp only [← Finset.sum_mul] at hr
+  have ht:=telescope _ _ (dim w) (Part21.dim_le w) hr Part21.layers
+  exact (Nat.mul_le_mul_left scale (Nat.mul_le_mul_left _ (strong_source_mass w))).trans
+    ((Nat.le_add_right _ _).trans ht)
+
+theorem early_weight_tight {f:Jets} (hn:f ≠ 0) (he:Early w f) : ν f ≤ 47:=by
+  have h:=common_delay_weight w {f} 14 (by simpa using hn)
+    (by simp) (by simpa using (show DelayLE w f 14 from he))
+  rw [Finset.sum_singleton] at h
+  unfold scale Part28.supportSize at h
+  omega
+
+/-- The head and the point factors that still need their extra rate
+consume disjoint portions of the same dimension sum. -/
+theorem point_credit {f:Jets} (hn:f ≠ 0) (he:Early w f) (S:Finset Jets)
+    (hS: ∀ g ∈ S,g ≠ 0) (hc: ∀ g ∈ S,∀ u ∈ S,g ≠ u → IsRelPrime g u)
+    (hfu: ∀ g ∈ S,IsRelPrime f g) (hnot:f ∉ S)
+    (hd: ∀ g ∈ S,DelayLE w g 89) :
+    63 * (12500000000000 * ν f) + 660000000000000 * (∑ g ∈ S,ν g) ≤
+      63 * 610000000000000:=by
+  let δ:=fun g:Jets => if g=f then 14 else 89
+  have cp: ∀ a ∈ insert f S,∀ b ∈ insert f S,a ≠ b → IsRelPrime a b:=by
+    intro a ha b hb ne
+    rcases mem_insert.mp ha with ea|ha <;> rcases mem_insert.mp hb with eb|hb
+    · exact (ne (ea.trans eb.symm)).elim
+    · rw [ea]; exact hfu _ hb
+    · rw [eb]; exact (hfu _ ha).symm
+    · exact hc _ ha _ hb ne
+  have sub (g:Jets) (hg:g ∈ S):δ g = 89:=by
+    have hne:g ≠ f:=by rintro rfl; exact hnot hg
+    simp [δ,hne]
+  have t:=delay_layer (w:=w) (insert f S) δ (by
+      intro g hg
+      rcases mem_insert.mp hg with rfl|hg
+      · exact hn
+      · exact hS _ hg) cp (by
+      intro g hg
+      rcases mem_insert.mp hg with rfl|hg
+      · simpa [δ] using (show DelayLE w _ 14 from he)
+      · rw [sub g hg]; exact hd _ hg)
+  have e:(∑ g ∈ S,ν g * δ g) = (∑ g ∈ S,ν g)*89:=by
+    rw [sum_mul]
+    exact sum_congr rfl fun g hg => by rw [sub g hg]
+  simp only [sum_insert hnot,e,show δ f = 14 by simp [δ]] at t
+  have bound:=telescope _ _ (dim w) (Part21.dim_le w) t Part21.layers
+  have p:scale * ((ν f + ∑ g ∈ S,ν g) * 857501823622682453) ≤
+      scale * ((ν f*14+(∑ g ∈ S,ν g)*89)*Part28.supportSize) + 81*101794^5:=
+    (Nat.mul_le_mul_left scale (Nat.mul_le_mul_left _ (strong_source_mass w))).trans
+      ((Nat.le_add_right _ _).trans bound)
+  unfold scale Part28.supportSize at p
+  omega
+
 end Delays
 
 
@@ -258,7 +318,7 @@ theorem residual_term {f g:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 def Feasible (b j:ℕ):Prop:=
   (b = 0 ∧ j = 0) ∨
   Part28.mass ≤ 14*Part28.supportSize +
-    ∑ i ∈ Icc 1 92144,Part28.earlyLayer b j i
+    ∑ i ∈ Icc 1 92299,Part28.earlyLayer b j i
 
 theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:DelayLE w f d) :
@@ -288,8 +348,8 @@ theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:Early w f):Feasible (shape4 f).b (shape4 f).j:=by
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=14) hf ht he
-  refine Or.inr (Part28.early_test _ _ 92144 V ?_ ?_ ?_)
-  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92144,dim w (14+i+1):=
+  refine Or.inr (Part28.early_test _ _ 92299 V ?_ ?_ ?_)
+  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=
       shifted_mass_fixed w
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
@@ -360,7 +420,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4358884799 ∧ a+e ≤ r ∧
+      K1_13.TrueWeightLE W 4337385599 ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h

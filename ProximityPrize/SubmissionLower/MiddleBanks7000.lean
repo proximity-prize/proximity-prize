@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.MiddleBanks7000Core
-import ProximityPrize.SubmissionLower.MiddleBanks7000W0
 import ProximityPrize.SubmissionLower.MiddleBanks7000W1
 import ProximityPrize.SubmissionLower.MiddleBanks7000W2
 import ProximityPrize.SubmissionLower.MiddleBanks7000W3
@@ -34,9 +33,8 @@ open Koala7000.Plucker (cCount rCount uCount gradeU gradeNum gradeG pluckerU plu
   postgraph2 postgraph2_ne_zero)
 open scoped Polynomial BigOperators
 
-theorem win_ok (wIdx : Fin 11) : windowCheck (win wIdx) = true := by
+theorem win_ok (wIdx : Fin 10) : windowCheck (win wIdx) = true := by
   fin_cases wIdx
-  · exact win0_ok
   · exact win1_ok
   · exact win2_ok
   · exact win3_ok
@@ -131,10 +129,10 @@ private lemma rowCheck_implies {lo hi l h : ℕ} {r : BankRow}
 
 noncomputable section
 
-/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[701, 3521]`. -/
-structure MiddleBanksData {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179302 M Γ) where
-  wIdx : Fin 11
+/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[976, 3542]`. -/
+structure MiddleBanksData {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179293 M Γ) where
+  wIdx : Fin 10
   hlo : (win wIdx).lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ (win wIdx).hi
   Dpole : PoleData M.overhead.toNat
@@ -184,29 +182,27 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
   H1_zero : ∀ γ ∈ Γ, ∀ r0 ≤ (win wIdx).h1.g, ∀ r1 ≤ (win wIdx).h1.g,
     evalAt2 (sourceHasse2 1 r1 (sourceHasse2 0 r0 H1)) (M.label γ) (F.scalar γ) = 0
 
-private lemma select_window {h : ℕ} (hlo : 701 ≤ h) (hhi : h ≤ 3521) :
-    ∃ wIdx : Fin 11, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
-  by_cases h0 : h ≤ 975
-  · exact ⟨0, by dsimp [win, win0]; omega, by dsimp [win, win0]; omega⟩
-  · by_cases h1 : h ≤ 1250
-    · exact ⟨1, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
-    · by_cases h2 : h ≤ 1500
-      · exact ⟨2, by dsimp [win, win2]; omega, by dsimp [win, win2]; omega⟩
-      · by_cases h3 : h ≤ 1750
-        · exact ⟨3, by dsimp [win, win3]; omega, by dsimp [win, win3]; omega⟩
-        · by_cases h4 : h ≤ 2100
-          · exact ⟨4, by dsimp [win, win4]; omega, by dsimp [win, win4]; omega⟩
-          · by_cases h5 : h ≤ 2450
-            · exact ⟨5, by dsimp [win, win5]; omega, by dsimp [win, win5]; omega⟩
-            · by_cases h6 : h ≤ 2800
-              · exact ⟨6, by dsimp [win, win6]; omega, by dsimp [win, win6]; omega⟩
-              · by_cases h7 : h ≤ 3050
-                · exact ⟨7, by dsimp [win, win7]; omega, by dsimp [win, win7]; omega⟩
-                · by_cases h8 : h ≤ 3275
-                  · exact ⟨8, by dsimp [win, win8]; omega, by dsimp [win, win8]; omega⟩
-                  · by_cases h9 : h ≤ 3475
-                    · exact ⟨9, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
-                    · exact ⟨10, by dsimp [win, win10]; omega, by dsimp [win, win10]; omega⟩
+private lemma select_window {h : ℕ} (hlo : 976 ≤ h) (hhi : h ≤ 3542) :
+    ∃ wIdx : Fin 10, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
+  by_cases h1 : h ≤ 1250
+  · exact ⟨0, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
+  by_cases h2 : h ≤ 1500
+  · exact ⟨1, by dsimp [win, win2]; omega, by dsimp [win, win2]; omega⟩
+  by_cases h3 : h ≤ 1750
+  · exact ⟨2, by dsimp [win, win3]; omega, by dsimp [win, win3]; omega⟩
+  by_cases h4 : h ≤ 2100
+  · exact ⟨3, by dsimp [win, win4]; omega, by dsimp [win, win4]; omega⟩
+  by_cases h5 : h ≤ 2450
+  · exact ⟨4, by dsimp [win, win5]; omega, by dsimp [win, win5]; omega⟩
+  by_cases h6 : h ≤ 2800
+  · exact ⟨5, by dsimp [win, win6]; omega, by dsimp [win, win6]; omega⟩
+  by_cases h7 : h ≤ 3050
+  · exact ⟨6, by dsimp [win, win7]; omega, by dsimp [win, win7]; omega⟩
+  by_cases h8 : h ≤ 3275
+  · exact ⟨7, by dsimp [win, win8]; omega, by dsimp [win, win8]; omega⟩
+  by_cases h9 : h ≤ 3475
+  · exact ⟨8, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
+  exact ⟨9, by dsimp [win, win10]; omega, by dsimp [win, win10]; omega⟩
 
 private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
     0 < W.lo ∧ W.lo ≤ W.hi ∧ W.hi < p7000 ∧
@@ -230,18 +226,18 @@ private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
   · exact r9
 
 /-- **Middle-Band Donor Existence Theorem (`middle_banks_7000`):**
-For every anchored model/family at `T = 179302` with overhead `701 ≤ M.overhead ≤ 3521`,
+For every anchored model/family at `T = 179293` with overhead `976 ≤ M.overhead ≤ 3542`,
 constructs all 10 one-pole donors and both symmetric two-pole donors (`H0`, `H1`) in the
 active window, nonzero after Frobenius postgraph specialization, vanishing on all retained
 shifts and all active Hasse derivatives. -/
-theorem middle_banks_7000 {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179302 M Γ)
-    (hlo_int : 701 ≤ M.overhead) (hhi_int : M.overhead ≤ 3521) :
+theorem middle_banks_7000 {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179293 M Γ)
+    (hlo_int : 976 ≤ M.overhead) (hhi_int : M.overhead ≤ 3542) :
     Nonempty (MiddleBanksData M F) := by
   classical
   set h := M.overhead.toNat
-  have hh_lo : 701 ≤ h := by omega
-  have hh_hi : h ≤ 3521 := by omega
+  have hh_lo : 976 ≤ h := by omega
+  have hh_hi : h ≤ 3542 := by omega
   obtain ⟨wIdx, hw_lo, hw_hi⟩ := select_window hh_lo hh_hi
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract (win_ok wIdx)
   have hh_pos : 0 < h := by omega

@@ -1046,7 +1046,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   decide (u1.1.1 ≤ c2.1 ∧ u1.1.2.1 + 1 ≤ c2.2.1 ∧ u1.1.2.2.1 + 1 ≤ c2.2.2.1 ∧
     u1.1.2.2.2 + 1 ≤ c2.2.2.2 ∧ u1.2 ≤ r2.A) &&
   -- LO/HI window boundary & Anchor25Q ceiling bounds from row 8 (`g = 8`) + row 9 (`g = 1`, `A ≤ 398`):
-  decide (701 ≤ W.lo ∧ W.hi ≤ 3521 ∧ (W.hi ≤ 3050 ∨ 3051 ≤ W.lo)) &&
+  decide (976 ≤ W.lo ∧ W.hi ≤ 3542 ∧ (W.hi ≤ 3050 ∨ 3051 ≤ W.lo)) &&
   decide (r8.D / 9 ≤ dMax ∧ r8.w / 9 ≤ wMax ∧ r8.u / 9 ≤ uMax ∧ r9.A / 2 ≤ 398 ∧
     (W8 - 1) / 9 ≤ hMax ∧ u9.2 ≤ 398) &&
   -- `pairGuardsBool` on stages 1..9:

@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Z6969Pack0795
 
 set_option Elab.async false
-/-! Rank-three `(22, 21)` bank (`total ≤ 48`, `jet_quotient = 5045`) for agreement 179,302 (`70.14` bits). -/
+/-! Rank-three parameter bank. -/
 
 set_option autoImplicit true
 section
@@ -19,15 +19,15 @@ def Bank.first : Bank → ℕ
   | .st => 22
   | .ts => 22
 def Bank.second : Bank → ℕ
-  | .st => 21
-  | .ts => 21
+  | .st => 22
+  | .ts => 22
 structure ScalarSource (bank : Bank) where
   poly : MvPolynomial (Fin 2) K1_10.SeedPoly
   nonzero : poly ≠ 0
   y_degree : poly.degreeOf 1 ≤ 5
   s_degree : ∀ e ∈ poly.support, (poly.coeff e).degreeOf 0 ≤ bank.first + 5
   t_degree : ∀ e ∈ poly.support, (poly.coeff e).degreeOf 1 ≤ bank.second
-  total : ∀ e ∈ poly.support, e 1 + (poly.coeff e).totalDegree ≤ 48
+  total : ∀ e ∈ poly.support, e 1 + (poly.coeff e).totalDegree ≤ 49
 def ScalarSource.atLabel {bank} (A : ScalarSource bank) (γ : K) : MvPolynomial (Fin 2) K :=
   A.poly.map (MvPolynomial.eval ![γ, γ ^ p])
 def ScalarSource.atDecoder {bank} (A : ScalarSource bank) (γ : K) (P : (Polynomial K)) : (Polynomial K) :=
@@ -47,7 +47,7 @@ open scoped BigOperators
 open P0_6 (sum_rows ceil_sq_div_eq)
 theorem jet_quotient (bank : Bank) :
     K1_10.jetDim 4 bank.first bank.second -
-      K1_10.jetDim 3 (bank.first - 1) (bank.second - 1) = 5045 := by
+      K1_10.jetDim 3 (bank.first - 1) (bank.second - 1) = 5275 := by
   cases bank <;> decide +kernel
 end
 end P1_3At7000
@@ -122,9 +122,9 @@ def toScalarSource {bank : Bank} (Q : MvPolynomial (Fin 4) K) (hn : Q ≠ 0)
     (hy : Q.weightedTotalDegree scalarWeightY ≤ 5)
     (hs : Q.weightedTotalDegree scalarWeightYS ≤ bank.first + 5)
     (ht : Q.weightedTotalDegree scalarWeightT ≤ bank.second)
-    (htot : Q.weightedTotalDegree scalarWeightTotal ≤ 48) : ScalarSource bank := by
+    (htot : Q.weightedTotalDegree scalarWeightTotal ≤ 49) : ScalarSource bank := by
   have bounds (e f : Fin 2 →₀ ℕ) (hf : f ∈ ((groupSeeds Q).coeff e).support) :
-      e 1 ≤ 5 ∧ f 0 ≤ bank.first + 5 ∧ f 1 ≤ bank.second ∧ e 1 + (f 0 + f 1) ≤ 48 := by
+      e 1 ≤ 5 ∧ f 0 ≤ bank.first + 5 ∧ f 1 ≤ bank.second ∧ e 1 + (f 0 + f 1) ≤ 49 := by
     have he : joinExponents e f ∈ Q.support := by
       rw [MvPolynomial.mem_support_iff, ← grouped_coeff]
       exact MvPolynomial.mem_support_iff.mp hf
@@ -154,7 +154,7 @@ def toScalarSource {bank : Bank} (Q : MvPolynomial (Fin 4) K) (hn : Q ≠ 0)
     have hcoeff := MvPolynomial.mem_support_iff.mp he
     obtain ⟨f, hf⟩ := support_nonempty.mpr hcoeff
     have he' := (bounds e f hf).2.2.2
-    have hb : ((groupSeeds Q).coeff e).totalDegree ≤ 48 - e 1 := by
+    have hb : ((groupSeeds Q).coeff e).totalDegree ≤ 49 - e 1 := by
       apply Finset.sup_le
       intro g hg
       have hh := (bounds e g hg).2.2.2
@@ -182,12 +182,13 @@ open K1_10_2_2 (dx dy flow numerator)
 open scoped Polynomial
 open K1_10_2_2 (dx_degree dy_degree)
 open K1_10_2_2 (clearPower separant taylorNumerator received nodeCut toGeneric_degree order_le_clearPower received_degree)
-private theorem separant_degree {g : Row} (h : g.totalDegree ≤ 48) : (dy g).totalDegree ≤ 47 := by
+variable {u : ℕ}
+private theorem separant_degree {g : Row} (h : g.totalDegree ≤ u + 1) : (dy g).totalDegree ≤ u := by
   have := dy_degree g
   omega
 private theorem flow_degree {g f : Row} {d : ℕ}
-    (hg : g.totalDegree ≤ 48) (hf : f.totalDegree ≤ d) (hd : 0 < d) :
-    (flow g f).totalDegree ≤ d + 47 := by
+    (hg : g.totalDegree ≤ u + 1) (hf : f.totalDegree ≤ d) (hd : 0 < d) :
+    (flow g f).totalDegree ≤ d + u := by
   have ha := separant_degree hg
   have hx := dx_degree g
   have hfx := dx_degree f
@@ -199,16 +200,16 @@ private theorem flow_degree {g f : Row} {d : ℕ}
     omega
   · apply (totalDegree_mul _ _).trans
     omega
-private theorem numerator_degree {g : Row} (hg : g.totalDegree ≤ 48) (n : ℕ) :
-    (numerator g n).totalDegree ≤ (2*n+1)*47+1 := by
+private theorem numerator_degree (hu : 0 < u) {g : Row} (hg : g.totalDegree ≤ u + 1) (n : ℕ) :
+    (numerator g n).totalDegree ≤ (2*n+1)*u+1 := by
   induction n with
   | zero =>
     simpa [numerator, totalDegree_neg] using (dx_degree g).trans hg
   | succ n ih =>
     have ha := separant_degree hg
     have hf := flow_degree hg ih (by omega)
-    have hfa := flow_degree hg ha (by decide)
-    rw [numerator]
+    have hfa := flow_degree hg ha hu
+    rw [numerator, show 2 * (n+1) + 1 = (2*n+1)+2 by omega, Nat.add_mul]
     apply (totalDegree_sub _ _).trans
     apply max_le
     · apply (totalDegree_mul _ _).trans
@@ -218,12 +219,12 @@ private theorem numerator_degree {g : Row} (hg : g.totalDegree ≤ 48) (n : ℕ)
         (MvPolynomial.C ((2*n+1 : ℕ) : (Polynomial K)) : Row) (flow g (dy g))
       rw [totalDegree_C, zero_add] at hc
       omega
-private theorem sep_pow_degree (g : Row) (hg : g.totalDegree ≤ 48) (a : ℕ) :
-    (separant g ^ a).totalDegree ≤ a * 47 :=
+private theorem sep_pow_degree (g : Row) (hg : g.totalDegree ≤ u + 1) (a : ℕ) :
+    (separant g ^ a).totalDegree ≤ a * u :=
   (totalDegree_pow _ _).trans
     (Nat.mul_le_mul_left a ((toGeneric_degree _).trans (separant_degree hg)))
-private theorem taylorNumerator_degree (g : Row) (hg : g.totalDegree ≤ 48) (x : K) :
-    (taylorNumerator g x).totalDegree ≤ cutDegree := by
+private theorem taylorNumerator_degree (hu : 0 < u) (g : Row) (hg : g.totalDegree ≤ u + 1) (x : K) :
+    (taylorNumerator g x).totalDegree ≤ clearPower * u + 1 := by
   unfold taylorNumerator
   apply (totalDegree_add _ _).trans
   apply max_le
@@ -236,16 +237,29 @@ private theorem taylorNumerator_degree (g : Row) (hg : g.totalDegree ≤ 48) (x 
     rw [totalDegree_C, add_zero]
     apply (totalDegree_mul _ _).trans
     have h1 := sep_pow_degree g hg (clearPower - (2*n+1))
-    have h2 := (toGeneric_degree (numerator g n)).trans (numerator_degree hg n)
+    have h2 := (toGeneric_degree (numerator g n)).trans (numerator_degree hu hg n)
     have h3 := Nat.sub_add_cancel (order_le_clearPower hn)
-    change _ ≤ clearPower * 47 + 1
+    change _ ≤ clearPower * u + 1
+    have he := congrArg (fun x : ℕ => x * u) h3
+    rw [Nat.add_mul] at he
     omega
-theorem nodeCut_degree (u : Words) (g : Row) (hg : g.totalDegree ≤ 48) (i : I) :
-    (nodeCut u g i).totalDegree ≤ cutDegree := by
+theorem nodeCut_degree (hu : 0 < u) (w : Words) (g : Row) (hg : g.totalDegree ≤ u + 1) (i : I) :
+    (nodeCut w g i).totalDegree ≤ clearPower * u + 1 := by
   unfold nodeCut
   apply (totalDegree_sub _ _).trans
-  refine max_le (taylorNumerator_degree g hg _) ((totalDegree_mul _ _).trans ?_)
-  exact Nat.add_le_add (sep_pow_degree g hg clearPower) (received_degree u i)
+  refine max_le (taylorNumerator_degree hu g hg _) ((totalDegree_mul _ _).trans ?_)
+  exact Nat.add_le_add (sep_pow_degree g hg clearPower) (received_degree w i)
+theorem degree_after_jets (g : Row) (j : Fin 5) :
+    (K1_10_2.derivativeOrder g j).totalDegree ≤ g.totalDegree - j.val := by
+  have h (n : ℕ) :
+      (((MvPolynomial.pderiv (R := (Polynomial K)) (0 : Fin 3))^[n]) g).totalDegree ≤
+        g.totalDegree - n := by
+    induction n with
+    | zero => exact le_rfl
+    | succ n ih =>
+      rw [Function.iterate_succ_apply']
+      exact (dy_degree _).trans ((Nat.sub_le_sub_right ih 1).trans_eq (Nat.sub_sub _ _ _))
+  exact h j.val
 end
 end P1_3_2At7000
 end
@@ -263,7 +277,7 @@ open scoped Polynomial
 open K1_10_2_1 (seedRow seedRow_degree regroup specialize specialize_regroup decoderView decoderView_injective decoderView_degree eval_decoderView exists_simple_derivative eval_specialize specialize_iterate specialize_pderiv)
 open K1_10_2_2 (nodeCut eval_nodeCut)
 open K1_10_2 (derivativeOrder_degree eval_toGeneric)
-private theorem regroup_degree {bank : P1_3At7000.Bank} (A : ScalarSource bank) : (regroup A.poly).totalDegree ≤ 48 := by
+private theorem regroup_degree {bank : P1_3At7000.Bank} (A : ScalarSource bank) : (regroup A.poly).totalDegree ≤ 49 := by
   classical
   have hsum : regroup A.poly =
       ∑ e ∈ A.poly.support, regroup (monomial e (A.poly.coeff e)) := by
@@ -274,7 +288,7 @@ private theorem regroup_degree {bank : P1_3At7000.Bank} (A : ScalarSource bank) 
   intro e he
   rw [regroup, eval₂Hom_monomial, Finsupp.prod_pow, Fin.prod_univ_two]
   change (seedRow (A.poly.coeff e) *
-    ((C (Polynomial.X : (Polynomial K)) : Row) ^ e 0 * (MvPolynomial.X (0 : Fin 3) : Row) ^ e 1)).totalDegree ≤ 48
+    ((C (Polynomial.X : (Polynomial K)) : Row) ^ e 0 * (MvPolynomial.X (0 : Fin 3) : Row) ^ e 1)).totalDegree ≤ 49
   have hx : ((C (Polynomial.X : (Polynomial K)) : Row) ^ e 0).totalDegree = 0 := by
     rw [← map_pow, totalDegree_C]
   calc
@@ -284,11 +298,11 @@ private theorem regroup_degree {bank : P1_3At7000.Bank} (A : ScalarSource bank) 
     _ ≤ (A.poly.coeff e).totalDegree + e 1 := by
       apply Nat.add_le_add (seedRow_degree _)
       exact (totalDegree_mul _ _).trans (by rw [hx, zero_add, totalDegree_X_pow])
-    _ ≤ 48 := by simpa only [Nat.add_comm] using A.total e he
+    _ ≤ 49 := by simpa only [Nat.add_comm] using A.total e he
 theorem assign_charts {bank : P1_3At7000.Bank} (A : ScalarSource bank) (Γ : Finset K)
     (P : ∀ γ ∈ Γ, (Polynomial K))
     (hF : ∀ γ (hγ : γ ∈ Γ), A.atLabel γ ≠ 0 ∧ A.atDecoder γ (P γ hγ) = 0) :
-    ∃ g : Row, g.totalDegree ≤ 48 ∧
+    ∃ g : Row, g.totalDegree ≤ 49 ∧
       ∀ γ (hγ : γ ∈ Γ), ∃ j : Fin 5, RegularRoot (derivativeOrder g j) γ (P γ hγ) := by
   let g := regroup A.poly
   refine ⟨g, regroup_degree A, ?_⟩

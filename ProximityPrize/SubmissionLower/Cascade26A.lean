@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 # Stage-1 Reverse Cofactor Assignment & 3-Tier Terminal Cascade (`Cascade26A.lean`)
 
 Formalizes the 10-row 4-cap reverse cofactor assignment bound (`thm:reverse`) and zero-knapsack
-3-tier terminal closure for KoalaBear 70.14 bits (`T = 179302`, `701 ≤ M.overhead ≤ 3521`),
+3-tier terminal closure for KoalaBear 70.15 bits (`T = 179293`, `976 ≤ M.overhead ≤ 3542`),
 parameterized by `Koala7014.IsolatedJet22J.IsolatedJet22JSpec7014`:
 
 1. Exact 5-coordinate polynomial cap `exactClass4` (additive on nonzero products via `exactCap4_mul`
@@ -783,11 +783,11 @@ private lemma prep_anchor25q_source2 {k : ℕ} (hk2 : 2 ≤ k)
   · rw [exactClass4, MvPolynomial.degreeOf_eq_sup]
     exact hsup_match (fun s => s 3) (fun s => s 3) (fun _ => rfl) (fun _ _ => rfl)
 
-/-- **Terminal Moving Positive-`E` Partner (LO Band `701 ≤ m ≤ 3050`):**
+/-- **Terminal Moving Positive-`E` Partner (LO Band `976 ≤ m ≤ 3050`):**
 Wraps `Anchor25Q.anchor_25q_lo_7014`, returning a coprime 4-cap partner of cap
 `tierPartnerCap (tierBankLo d w u) (exactClass4 θ)` with zero exception polynomials. -/
-theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 701 ≤ M.overhead) (hhi : M.overhead ≤ 3050)
+theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3050)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
@@ -853,12 +853,12 @@ theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34611 u del) 
     change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
     rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
 
-/-- **Terminal Moving Positive-`E` Partner (HI Band `3051 ≤ m ≤ 3521`):**
+/-- **Terminal Moving Positive-`E` Partner (HI Band `3051 ≤ m ≤ 3542`):**
 Wraps `Anchor25Q.anchor_25q_hi_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` of cap `tierPartnerCap (tierBankHi d w u) (exactClass4 θ)`. -/
-theorem anchor25q_partner_of_posE_prime_hi {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 3051 ≤ M.overhead) (hhi : M.overhead ≤ 3521)
+theorem anchor25q_partner_of_posE_prime_hi {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 3051 ≤ M.overhead) (hhi : M.overhead ≤ 3542)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
@@ -990,8 +990,8 @@ private lemma stageOf10_not_killed {P : ℕ → Prop} [DecidablePred P] {m : ℕ
     (have hm_cases : m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 := by omega
      rcases hm_cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> first | assumption | omega)
 
-private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 701 ≤ M.overhead) (hhi : M.overhead ≤ 3521)
+private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3542)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -1050,7 +1050,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34611 u del) {
   set mat := pairMatInt kW u0 (q1, A1) C0 B0 g0 C1 B1 g1
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134592 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 134613 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
@@ -1782,7 +1782,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34611 u del) {
         (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp (hsub hγ)).1)
     -- Split LO (`W.hi ≤ 3050`) vs HI (`3051 ≤ W.lo`)!
     rcases hwin_bd.2.2 with hlo_win | hhi_win
-    · -- LO band (`701 ≤ M.overhead ≤ 3050`, `isHiWindow W = false`, zero exceptions!):
+    · -- LO band (`976 ≤ M.overhead ≤ 3050`, `isHiWindow W = false`, zero exceptions!):
       have hM_hi_lo : M.overhead ≤ 3050 := by have := hW_hi; omega
       have hnotHi : isHiWindow W = false := by
         unfold isHiWindow; rw [decide_eq_false_iff_not]; omega
@@ -1883,7 +1883,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34611 u del) {
               dsimp only [EB, tp, termParams]; exact (Nat.le_add_right _ _).trans (le_max_right _ _)
             exact_mod_cast hnat
           exact hcnt.trans (hstep1.trans (add_le_add le_rfl hEB2))
-    · -- HI band (`3051 ≤ M.overhead ≤ 3521`, `isHiWindow W = true`, `≤ 2` moving-value exceptions on `r=2,h=1,d≤5`!):
+    · -- HI band (`3051 ≤ M.overhead ≤ 3542`, `isHiWindow W = true`, `≤ 2` moving-value exceptions on `r=2,h=1,d≤5`!):
       have hM_lo_hi : 3051 ≤ M.overhead := by have := hW_lo; omega
       have hIsHi : isHiWindow W = true := by unfold isHiWindow; rw [decide_eq_true_iff]; exact hhi_win
       simp only [hIsHi, ↓reduceIte] at h89_ok hW8_le_hi
@@ -2496,8 +2496,8 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34611 u del) {
 Given a window `W = win banks.wIdx`, stripped static-free two-pole donors `(H0', H1')`, verified
 `reverseGuardsBool W = true`, and a verified reverse-assignment ceiling `reverseExpr W Xstar ≤ budget`
 over all `Chamber4` caps `Xstar ≤ u_1`, proves `Γ.card ≤ budget`. -/
-theorem cascade_reverse_bound {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 701 ≤ M.overhead) (hhi : M.overhead ≤ 3521)
+theorem cascade_reverse_bound {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3542)
     (h22J : IsolatedJet22JSpec7014)
     (banks : MiddleBanksData M F)
     {S0_stat S1_stat : Poly4} {H0' H1' : Poly5} {budget : ℕ}

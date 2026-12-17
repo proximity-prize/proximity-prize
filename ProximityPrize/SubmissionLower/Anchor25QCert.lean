@@ -321,12 +321,12 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
   let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
   ∃ (bk : BankSpec) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
     bk.D ≤ D_t ∧ bk.w ≤ w_t ∧ bk.u ≤ u_t ∧ bk.A ≤ A_t ∧
-    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧
+    d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧ bk.D + bk.w ≤ bk.L ∧
     (bonusMode = 0 ∨ (isHi = true ∧ r = 2 ∧ h = 1 ∧
       ((bonusMode = 1 ∧ d ≤ 4) ∨ (bonusMode = 2 ∧ (d = 4 ∨ d = 5))))) ∧
     0 ≤ mcNum ∧ 0 ≤ p2Num ∧ 0 ≤ p3Num ∧
     0 < s * T7014 - c * lam ∧
-    (s * T7014 - c * lam) + (bk.D + bk.w) * mHi + hMax < p7014 ∧
+    (s * T7014 - c * lam) + bk.L * mHi + hMax < p7014 ∧
     (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h
      let fv := fun v : ℕ =>
        let dep := s - c * v
@@ -347,7 +347,7 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
        397 * fv 1 + 2 * p3Num ≤ mcNum ∧
        397 * fv 2 + 2 * p3Num ≤ mcNum ∧
        397 * fv 3 + p3Num ≤ mcNum)) ∧
-    (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h; let L_bk := bk.D + bk.w
+    (let D2 := bk.D - d; let w2 := bk.w - r; let u2 := bk.u - h; let L_bk := bk.L
      let yR : ℤ := triCount bk.D bk.w bk.w bk.u
      let yN : ℤ := triDegreeSum bk.D bk.w bk.w bk.u
      let yI0 : ℤ := triIndexSum bk.D bk.w bk.w bk.u
@@ -403,13 +403,13 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     · rfl
     · have := Nat.ble_eq.mp hb; omega
   set bk := getBank iv.bankIdx
-  set L_bk := bk.D + bk.w
+  set L_bk := bk.L
   set D2 := bk.D - d
   set w2 := bk.w - r
   set u2 := bk.u - h
   split_ifs at hiv_ok with hguard_bad
   simp only [Bool.not_eq_true', Bool.not_eq_false, Bool.and_eq_true, Nat.ble_eq, beq_iff_eq] at hguard_bad
-  rcases hguard_bad with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hD_t, hw_t⟩, hu_t⟩, hA_t⟩, hd_bk⟩, hr_bk⟩, hh_bk⟩, hwD_bk⟩, hwD2⟩, haM_bk⟩, hbonus_ok⟩,
+  rcases hguard_bad with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hD_t, hw_t⟩, hu_t⟩, hA_t⟩, hd_bk⟩, hr_bk⟩, hh_bk⟩, hwD_bk⟩, hwD2⟩, haM_bk⟩, hL_bk⟩, hbonus_ok⟩,
     ⟨⟨⟨⟨hs_le, _⟩, hlo_hi⟩, hW_hi⟩, hW_lo⟩⟩
   have hbonus_prop :
       iv.bonusMode = 0 ∨ (isHi = true ∧ r = 2 ∧ h = 1 ∧
@@ -626,7 +626,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
       hF_convex aMax7014 iv.b1 mp2.1 mp2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm0, mp2] using hd2Lo) (by simpa [F, t2, hbm0, mp2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 0, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2,
       α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, Or.inl rfl,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk, Or.inl rfl,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),
       add_nonneg (mul_nonneg hα (Nat.cast_nonneg _)) (mul_nonneg hβ (Nat.cast_nonneg _)),
@@ -673,7 +673,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2 0 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm1, b2] using hd2Lo) (by simpa [F, t2, hbm1, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 1, α * b1.1 + β * b2.1, α * b1.2 + β * b2.2, 0,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inl ⟨rfl, hd4⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1), le_rfl,
@@ -724,7 +724,7 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 hpc2_nn h2s.2.1 h2s.2.2.1 (by simpa [F, t2, hbm2, b2] using hd2Lo) (by simpa [F, t2, hbm2, b2] using hd2Hi)
     refine ⟨bk, iv.s, iv.c, 2, α * b1.1 + β * b2.1, α * b1.2.1 + β * b2.2.1, α * b1.2.2 + β * b2.2.2,
-      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk,
+      hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hL_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inr ⟨rfl, hd45⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
       add_nonneg (mul_nonneg hα h1s.2.1) (mul_nonneg hβ h2s.2.1),

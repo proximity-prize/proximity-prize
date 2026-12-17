@@ -19,7 +19,7 @@ open K1_13 (Shape InBox)
 open Koala6977.HigherDetect (Sym pderiv_sym sym_iff PrimeCases curved_of_cases)
 
 abbrev supportSize:ℕ:=1911342284634230
-abbrev sourceMass:ℕ:=586102793702348689
+abbrev sourceMass:ℕ:=588000000000000000
 abbrev bank:Shape:= ⟨32160,13920,4320⟩
 
 /-- Positive layers only. -/
@@ -847,25 +847,25 @@ end Prices
 section Occupancy
 
 /-- Replacement for both occupancy calls in the common chart comparison.
-Fix one label b. Each other label has at least 46727 hits among b's
-at most 82842 misses. Every such site is automatically a proper test. -/
+Fix one label b. Each other label has at least 46678 hits among b's
+at most 82851 misses. Every such site is automatically a proper test. -/
 theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     (Γ:Finset α) (hits:α → Finset I) {u:ℕ}
     (hN:Fintype.card I = 262144) (hu:0 < u)
-    (ha: ∀ a ∈ Γ,179302 ≤ (hits a).card)
-    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 131771)
+    (ha: ∀ a ∈ Γ,179293 ≤ (hits a).card)
+    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 132615)
     (ht: ∀ i,(∃ b ∈ Γ,i ∉ hits b) → (Γ.filter fun a => i ∈ hits a).card ≤ u) :
     Γ.card ≤ 2*u:=by
   by_cases h:Γ.Nonempty
   · obtain ⟨b,hb⟩:=h
     let M:=univ \ hits b
-    have hM:M.card ≤ 82842:=by
+    have hM:M.card ≤ 82851:=by
       dsimp only [M]
       rw [card_sdiff_of_subset (subset_univ _),card_univ,hN]
       have:=ha b hb
       omega
     have hlo (a:α) (haa:a ∈ Γ.erase b) :
-        46727 ≤ (M.filter fun i => i ∈ hits a).card:=by
+        46678 ≤ (M.filter fun i => i ∈ hits a).card:=by
       have eq: (M.filter fun i => i ∈ hits a) = hits a \ hits b:=by
         ext i
         simp [M,and_comm]
@@ -878,9 +878,9 @@ theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     have hhi (i:I) (hi:i ∈ M): ((Γ.erase b).filter fun a => i ∈ hits a).card ≤ u:=
       (card_le_card (filter_subset_filter _ (erase_subset b Γ))).trans
         (ht i ⟨b,hb,(mem_sdiff.mp hi).2⟩)
-    have hcount: (Γ.card-1)*46727 ≤ 82842*u:=by
+    have hcount: (Γ.card-1)*46678 ≤ 82851*u:=by
       calc
-        _ = ∑ _a ∈ Γ.erase b,(46727:ℕ):=by
+        _ = ∑ _a ∈ Γ.erase b,(46678:ℕ):=by
           rw [sum_const,card_erase_of_mem hb,smul_eq_mul]
         _ ≤ ∑ a ∈ Γ.erase b,(M.filter fun i => i ∈ hits a).card:=sum_le_sum hlo
         _ = ∑ i ∈ M,((Γ.erase b).filter fun a => i ∈ hits a).card:=by
@@ -899,9 +899,9 @@ open scoped Classical
 with a miss is bounded on this piece, not just on a larger family. -/
 theorem message_capacity {α:Type} [DecidableEq α] (Γ:Finset α)
     (s:α → Polynomial K1.K) (w:K1.I → K1.K) {u:ℕ} (hu:0 < u)
-    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 131771)
+    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 132615)
     (hinj:Set.InjOn s (Γ:Set α))
-    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179302 ≤ A.card ∧
+    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179293 ≤ A.card ∧
       ∀ i ∈ A,(s a).eval (K1.node i) = w i)
     (ht: ∀ i,(∃ b ∈ Γ,(s b).eval (K1.node i) ≠ w i) →
       (Γ.filter fun a => (s a).eval (K1.node i) = w i).card ≤ u) :

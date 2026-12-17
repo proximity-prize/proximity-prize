@@ -13,14 +13,15 @@ set_option maxRecDepth 8000
 namespace Koala6979.Solve15
 noncomputable section
 
-open Part28 (mass supportSize)
+open Part28 (supportSize)
+abbrev delayMass:ℕ:=857501823622682453
 open Proof04 (pol4)
 
-def base (b j:ℕ):=1952600000000000 * (b + 5*j) / 121
-def extra (b j:ℕ):=475000000000000 * (b + 5*j) / 63
+def base (b j:ℕ):=Part28.pointBase b j
+def extra (b j:ℕ):=660000000000000 * (b + 5*j) / 63
 def fee (b j e:ℕ):=base b j + if e ≤ 89 then extra b j else 0
 
-def lam:ℝ:=262144 * 131772 / 179302
+def lam:ℝ:=262144 * 132616 / 179293
 def curve (b:ℕ):ℝ:= (b:ℝ)^2 * (2*lam+1)
 def sr (b j:ℕ):ℝ:=2*lam*(Part26.q0 b j:ℝ)/4
 def rr (b j e:ℕ):ℝ:=2*lam*((Part26.q0 b j:ℝ)+2) / ((e:ℝ)-1)
@@ -34,7 +35,7 @@ def highCost (b j e:ℕ):ℝ:=
     rr b j e * companionSize b j
 
 def delayed (b j e:ℕ):Prop:=
-  10 * 131^3 * ((b+5*j) * (mass - e*supportSize)) ≤ 81 * 101794^5
+  10 * 131^3 * ((b+5*j) * (delayMass - e*supportSize)) ≤ 81 * 101794^5
 
 /-- The lower-graph allowance also works with the factor two of a
 direct chart and the full ordinary pair bound for its boundary. -/
@@ -141,10 +142,10 @@ section Numbers
 
 def den (a i:ℕ):=a * max 1 i
 def num (a i:ℕ):=max (32160 * max 1 i) (13920 * a)
-def scale (a i:ℕ):=144 * 179302 * den a i
-def unitCost (a i b:ℕ):=b*b*144*(2*(262144*131772)+179302)*den a i
-def shortCost (a i n:ℕ):=2*(262144*131772)*num a i*n
-def longCost (a i n:ℕ):=8*(262144*131772)*(num a i+2*den a i)*n
+def scale (a i:ℕ):=144 * 179293 * den a i
+def unitCost (a i b:ℕ):=b*b*144*(2*(262144*132616)+179293)*den a i
+def shortCost (a i n:ℕ):=2*(262144*132616)*num a i*n
+def longCost (a i n:ℕ):=8*(262144*132616)*(num a i+2*den a i)*n
 
 def graphBill (a i b j:ℕ):=
   b^2*unitCost a i b +
@@ -155,9 +156,9 @@ def singBill (a i b j:ℕ):=
 def regBill (a i b j:ℕ):=
   longCost a i (polBound a i b j 1 32160 13920 32160 13920)
 
-def Checked (a i b j d:ℕ):Prop:=
+abbrev Checked (a i b j d:ℕ):Prop:=
   0 < a ∧ 11 ≤ d ∧
-  (d = 11 ∨ 81 * 101794^5 < 10 * 131^3 * ((a+5*i)*(mass-(d-1)*supportSize))) ∧
+  (d = 11 ∨ 81 * 101794^5 < 10 * 131^3 * ((a+5*i)*(delayMass-(d-1)*supportSize))) ∧
   graphBill a i b j ≤ base a i * scale a i ∧
   singBill a i b j * (max 90 d - 1) + regBill a i b j ≤
     base a i * scale a i * (max 90 d - 1) ∧
@@ -191,8 +192,8 @@ private theorem curve_bound (a i:ℕ) (hb:x ≤ b) :
     (scale a i:ℝ) * curve x ≤ unitCost a i b:=by
   unfold curve unitCost scale lam
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
-  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*131772)+179302)*(den a i:ℝ) ≤
-    (b:ℝ)*b*144*(2*(262144*131772)+179302)*(den a i:ℝ) by gcongr)
+  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*132616)+179293)*(den a i:ℝ) ≤
+    (b:ℝ)*b*144*(2*(262144*132616)+179293)*(den a i:ℝ) by gcongr)
   exact le_of_eq (by ring)
 
 private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
@@ -207,7 +208,7 @@ private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   have ht:=hp.trans (mul_le_mul_of_nonneg_right hq (Nat.cast_nonneg _))
   unfold shortCost scale sr lam
   simp only [Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (2*(262144*131772)) * ht
+  linear_combination (2*(262144*132616)) * ht
 
 private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
     (he:11 ≤ e) (hc:36 * p ≤ n) :
@@ -226,7 +227,7 @@ private theorem long_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)
   rw [Nat.cast_sub (show 1 ≤ e by omega),Nat.cast_one,
     mul_assoc,mul_right_comm _ p,div_mul_cancel₀ _ (sub_ne_zero.mpr he'.ne')]
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  linear_combination (8*(262144*131772)) * ht
+  linear_combination (8*(262144*132616)) * ht
 
 private theorem widen {u v n t:ℕ} (hd:0 < d) (he:d ≤ e)
     (h:u*d + v ≤ n*d) (hnt:n ≤ t):u*e + v ≤ t*e:=by
@@ -256,8 +257,7 @@ theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
     unfold scale den
     positivity
   have hbfee:base a i ≤ base x y:=by
-    unfold base
-    exact Nat.div_le_div_right (by omega)
+    exact Part28.pointBase_mono ha hi
   have hexfee:extra a i ≤ extra x y:=by
     unfold extra
     exact Nat.div_le_div_right (by omega)
@@ -286,7 +286,7 @@ theorem tile (d:ℕ) (hc:Checked a i b j d):Covers a i b j:=by
       Nat.mul_le_mul_right _ (by omega)
     apply hlt.not_ge
     exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul (show a+5*i ≤ x+5*y by omega)
-      (Nat.sub_le_sub_left hp mass))).trans heq
+      (Nat.sub_le_sub_left hp delayMass))).trans heq
   have he' : (0:ℝ) < (↑(e-1:ℕ):ℝ):=Nat.cast_pos.mpr (by omega)
   have bill:singBill a i b j * (e-1) + regBill a i b j ≤
       fee x y e * scale a i * (e-1):=by

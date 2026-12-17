@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Cascade26A
 import ProximityPrize.SubmissionLower.MasterBridge7000
-import ProximityPrize.SubmissionLower.MiddleWindow7014W0
 import ProximityPrize.SubmissionLower.MiddleWindow7014W1
 import ProximityPrize.SubmissionLower.MiddleWindow7014W2
 import ProximityPrize.SubmissionLower.MiddleWindow7014W3
@@ -18,12 +17,12 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 24000
 
 /-!
-# Middle Window Assembly (`[701, 3521]`) for KoalaBear `70.14` Bits
+# Middle Window Assembly (`[976, 3542]`) for KoalaBear `70.15` Bits
 
-Instantiates `MiddleBanks7000.middle_banks_7000` across all 11 middle windows `win0`..`win10`
-covering every overhead `701 ≤ M.overhead ≤ 3521`, strips static content from the two-pole
-donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`, applies the 11 kernel-verified
-4-cap reverse-assignment + 3-tier terminal certificates `MiddleWindow7014W0`..`W10` (with zero
+Instantiates `MiddleBanks7000.middle_banks_7000` across all 10 middle windows `win1`..`win10`
+covering every overhead `976 ≤ M.overhead ≤ 3542`, strips static content from the two-pole
+donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`, applies the 10 kernel-verified
+4-cap reverse-assignment + 3-tier terminal certificates `MiddleWindow7014W1`..`W10` (with zero
 static-content box splitting), and exports `middle_window_3215 : IsolatedJet22JSpec7014 → MiddleWindow3215`.
 -/
 
@@ -62,7 +61,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34611 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34629 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -80,9 +79,8 @@ private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34611 u del) {Γ 
     rw [aeval_jetPoint_specFrob, hzero γ hγ r0 hr0 r1 hr1, map_zero]
   exact (mul_eq_zero.mp hprod0).resolve_left hS_nz
 
-private lemma all_win_guards (wIdx : Fin 11) : reverseGuardsBool (win wIdx) = true := by
+private lemma all_win_guards (wIdx : Fin 10) : reverseGuardsBool (win wIdx) = true := by
   fin_cases wIdx
-  · exact guards_w0_ok
   · exact guards_w1_ok
   · exact guards_w2_ok
   · exact guards_w3_ok
@@ -94,11 +92,10 @@ private lemma all_win_guards (wIdx : Fin 11) : reverseGuardsBool (win wIdx) = tr
   · exact guards_w9_ok
   · exact guards_w10_ok
 
-private lemma all_win_rev (wIdx : Fin 11) {Xstar : Cap4} (hch : Chamber4 Xstar)
+private lemma all_win_rev (wIdx : Fin 10) {Xstar : Cap4} (hch : Chamber4 Xstar)
     (hle : leCap4 Xstar (curOfOnes (win wIdx).ones ⟨1, by decide⟩).1) :
     reverseExpr (win wIdx) Xstar ≤ (midBudget7000 : ℤ) := by
   fin_cases wIdx
-  · exact rev_w0_ok hch hle
   · exact rev_w1_ok hch hle
   · exact rev_w2_ok hch hle
   · exact rev_w3_ok hch hle
@@ -111,8 +108,8 @@ private lemma all_win_rev (wIdx : Fin 11) {Xstar : Cap4} (hch : Chamber4 Xstar)
   · exact rev_w10_ok hch hle
 
 /-- **Middle-Band Closure Theorem (`middle_window_3215`):**
-Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.14`-bit family with pole
-overhead `701 ≤ M.overhead ≤ 3521` has cardinality at most `midBudget7000 = 274,547,196,469,365,448`. -/
+Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.15`-bit family with pole
+overhead `976 ≤ M.overhead ≤ 3542` has cardinality at most `midBudget7000 = 274,529,796,612,377,112`. -/
 theorem middle_window_3215 (h22J : IsolatedJet22JSpec7014) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi
   obtain ⟨banks⟩ := middle_banks_7000 M hFam hlo hhi

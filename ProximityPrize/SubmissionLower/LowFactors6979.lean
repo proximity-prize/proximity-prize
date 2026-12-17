@@ -291,9 +291,9 @@ structure LocalPayments (Γ:Finset K) (s:Messages) (H:Head w) (S:Finset Jets) wh
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ S,121 * base f ≤
-    1952600000000000 * ((shape4 f).b + 5*(shape4 f).j)
+    1860000000000000 * ((shape4 f).b + 5*(shape4 f).j)
   extra_rate: ∀ f ∈ S,delay w f ≤ 89 →
-    63 * extra f ≤ 475000000000000 * ν f
+    63 * extra f ≤ 660000000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ S,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0
@@ -342,7 +342,7 @@ theorem LocalPayments.settle (D:LocalPayments Γ s H S)
     (hp:Point Γ s R) (hs:RadicalFactors (Part21.generic R) S)
     (hc: ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark s a)
     (pay: (D.assemble hs hc).Payable) :
-    Γ.card ≤ 274543249178038882 ∧ Γ.card ≤ 274543249178038882:=
+    Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=
   (D.assemble hs hc).settle hp pay
 
 end LocalPayments

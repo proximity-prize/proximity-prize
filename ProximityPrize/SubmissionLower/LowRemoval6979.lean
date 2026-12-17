@@ -84,9 +84,9 @@ structure Removal (w:Word) (Γ:Finset K) (s:Messages) (R:Row 4) where
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ factors,121 * base f ≤
-    1952600000000000 * ((shape4 f).b + 5*(shape4 f).j)
+    1860000000000000 * ((shape4 f).b + 5*(shape4 f).j)
   extra_rate: ∀ f ∈ factors,delay w f ≤ 89 →
-    63 * extra f ≤ 475000000000000 * ν f
+    63 * extra f ≤ 660000000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ factors,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0
@@ -196,7 +196,7 @@ theorem retained (pay:D.Payable) (hp:Point Γ s R) :
   exact hplan.bound ha hm
 
 theorem settle (hp:Point Γ s R) (pay:D.Payable) :
-    Γ.card ≤ 274543249178038882 ∧ Γ.card ≤ 274543249178038882:=by
+    Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=by
   refine Part28.low_window Γ D.seed D.live D.head.factors D.factors D.early D.deleted
     (fun f => (D.early f).card) (D.deletions hp).fee D.headFee
     (Part27.combinedBudget-D.headFee) ?_ D.seed_bound (fun _ _ => le_rfl)

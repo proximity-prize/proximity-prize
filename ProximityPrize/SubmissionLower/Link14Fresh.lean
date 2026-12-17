@@ -44,10 +44,10 @@ theorem coeff_poly {T:Polynomial Geom} (hd:T.natDegree < taylorLength) :
   exact (T.as_sum_range' _ hd).symm
 
 theorem short_degree (h:Short A) (ha:a ∈ zeroLocus Geom A) :
-    (poly a).natDegree < 133500:=by
-  refine (Polynomial.natDegree_sum_le_of_forall_le _ _ (n:=133499) ?_).trans_lt (by decide)
+    (poly a).natDegree < 132616:=by
+  refine (Polynomial.natDegree_sum_le_of_forall_le _ _ (n:=132615) ?_).trans_lt (by decide)
   intro i _
-  by_cases hi:133500 ≤ i.val
+  by_cases hi:132616 ≤ i.val
   · have e:MvPolynomial.eval a (MvPolynomial.X i) = 0:=ha _ (h i hi)
     rw [MvPolynomial.eval_X] at e
     simp [e]
@@ -155,7 +155,7 @@ theorem fresh (hp:A.IsPrime) (test: ∀ a ∈ zeroLocus Geom A,atJet R (poly a) 
   exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (coeff n))
 
 theorem Model.tail (m:Model F A) (h:Short A) (i:ℕ) :
-    toGeneric (jetNumerator F (133500+i)) ∈ freshImage A:=by
+    toGeneric (jetNumerator F (132616+i)) ∈ freshImage A:=by
   refine fresh m.prime fun a ha => ?_
   rw [K1_13_6.eval_jetNumerator _ _ (physical m.row ha),
     Polynomial.iterate_derivative_eq_zero ((short_degree h ha).trans_le (Nat.le_add_right _ _)),

@@ -352,11 +352,11 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
     (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
       ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    Γ.card ≤ 274543249178038882 ∧ Γ.card ≤ 274543249178038882:=
+    Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34611 u del)
-    (F:P1.FamilyAt 179302 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 700) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34629 u del)
+    (F:P1.FamilyAt 179293 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
       H.Full ∧ charge H ≤ 256600000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),
@@ -365,8 +365,9 @@ theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34611 u del)
         charge H + D.paid.card ≤ 256600000000000000) ∧
       ∃ R,Point Γ F.scalar R ∧ ∃ S,RadicalFactors (Part21.generic R) S ∧
         ∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a:=by
-  have good:=Part21.good_of_family F (hi.trans (by decide))
-  have msg:Part19.Messages6979 M.word Γ F.scalar:=Part19.messages_of_family M F hi
+  have good:=Part21.good_of_family F hi
+  have msg:Part19.Messages6979 M.word Γ F.scalar:=
+    ⟨F.distinct,fun a ha => (good a ha).1,fun a ha => (good a ha).2⟩
   obtain ⟨R,hp⟩:=point_of_good good
   obtain ⟨H,full⟩:=full_head M.word
   exact ⟨msg,H,full,head_fee H,fun D hb ha =>

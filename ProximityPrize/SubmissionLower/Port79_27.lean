@@ -310,7 +310,7 @@ theorem simplex_rank (V:Submodule F (Jets F)) {x y z:ℕ}
   exact hfin
 
 abbrev sourceSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=586102793702348689
+abbrev mass:ℕ:=588000000000000000
 abbrev totalCap:ℕ:=32160
 abbrev indexCap:ℕ:=13920
 abbrev lastCap:ℕ:=4320
@@ -585,7 +585,7 @@ section Deletions
 
 variable {ι α:Type*}
 
-abbrev delBudget:ℕ:=17943249166994620
+abbrev delBudget:ℕ:=18066745769382132
 abbrev combinedBudget:ℕ:=256600000000000000
 abbrev groupBudget:ℕ:=10984662
 
@@ -601,9 +601,9 @@ structure DeletionData (I:Finset ι) where
   jsum: (∑ i ∈ I,j i) ≤ 146
   massBound: (10 * 131^3) * (∑ i ∈ I,(b i + 5*j i)*(mass-delay i*sourceSize))
     ≤ 81 * 101794^5
-  baseRate: ∀ i ∈ I,121 * base i ≤ 1952600000000000 * (b i + 5*j i)
+  baseRate: ∀ i ∈ I,121 * base i ≤ 1860000000000000 * (b i + 5*j i)
   extraRate: ∀ i ∈ I,delay i ≤ 89 →
-    63 * extra i ≤ 475000000000000 * (b i + 5*j i)
+    63 * extra i ≤ 660000000000000 * (b i + 5*j i)
 
 namespace DeletionData
 
@@ -624,17 +624,17 @@ theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 94:=by
     exact Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ he) _)
   have h' := (Nat.mul_le_mul_left _ h).trans D.massBound
   rw [← Nat.mul_assoc] at h'
-  change 9351908620646038494139290 * _ ≤ 885311122558477394081754144 at h'
+  change 9394559544674970828112300 * _ ≤ 885311122558477394081754144 at h'
   omega
 
 theorem price_sum: (∑ i ∈ I,D.fee i) ≤ delBudget:=by
-  have base:121 * (∑ i ∈ I,D.base i) ≤ 1952600000000000 * 1068:=by
+  have base:121 * (∑ i ∈ I,D.base i) ≤ 1860000000000000 * 1068:=by
     have h:=sum_le_sum D.baseRate
     rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h
     have hb:=D.bsum
     have hj:=D.jsum
     omega
-  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 475000000000000 * 94:=by
+  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 660000000000000 * 94:=by
     refine le_trans ?_ (Nat.mul_le_mul_left _ D.slow_budget)
     rw [mul_sum,mul_sum]
     exact sum_le_sum fun i hi =>
@@ -1204,7 +1204,7 @@ theorem low_settlement {I:Finset ι} (D:DeletionData I)
       (∀ P ∈ keep,2 ≤ (bin P).card ∧ ∀ a ∈ bin P,a ∈ survivors ∧ R a P) ∧
       (∀ P Q,P ≠ Q → Disjoint (bin P) (bin Q)) ∧
       ((∑ P ∈ keep,(bin P).card) ≤ cap →
-        Γ.card ≤ 274543249178038882 ∧ Γ.card ≤ 274543249178038882):=by
+        Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394):=by
   classical
   obtain ⟨keep,bin,sub,hs,assigned,hd⟩:=retained_assignment survivors groups R witness
   refine ⟨keep,bin,sub,assigned,hd,fun finalBound => ?_⟩

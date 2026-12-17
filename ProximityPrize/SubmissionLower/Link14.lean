@@ -29,7 +29,7 @@ def pair (banks:LowerBanks Γ seed s r h):Solve14.Pair Γ seed s:=
     banks.commonIndex,by
       have ho:=banks.order
       unfold Crit01.OrderAt at ho
-      generalize (13072:ℕ) = n at ho ⊢
+      generalize (10076:ℕ) = n at ho ⊢
       exact ho⟩
 
 theorem earlyCounts (hm:Messages6979 w Γ s) (banks:LowerBanks Γ seed s r h)
