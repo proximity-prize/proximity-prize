@@ -3013,7 +3013,7 @@ theorem bent_mixed_weighted_raw89 {w : I → K} {Γ : Finset K} {s : K → Polyn
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 133482 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 133474 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :
@@ -4462,7 +4462,7 @@ theorem bent_mixed_weighted_raw91 {w : I → K} {Γ : Finset K} {s : K → Polyn
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 133482 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 133474 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :
@@ -5331,7 +5331,7 @@ theorem bent_mixed_weighted_raw95 {w : I → K} {Γ : Finset K} {s : K → Polyn
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 133482 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 133474 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :

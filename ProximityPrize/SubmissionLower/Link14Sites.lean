@@ -124,7 +124,7 @@ theorem site_polynomial (hm:Messages6979 w A s) (many:1 < A.card)
     ∃ y ∈ room v (133483 - (commonHits w A s).card),
       ∀ a ∈ A,y ∈ at5 s a ↔ (s a).eval (node i) = w i:=by
   let m:=133483 - (commonHits w A s).card
-  have pos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))
+  have pos:0 < m:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.common_le many).trans (by decide : 133474 ≤ 133482)))
   have small:m ≤ 133483:=Nat.sub_le _ _
   obtain ⟨c,b,hb⟩:=Crit01.functional hm i
   exact site_poly_aux (w:=w) fit reg i m pos (small.trans (by decide)) c b hb

@@ -487,7 +487,7 @@ theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
   by_cases hm:1 < Δ.card
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
     let l:=133483 - (Part19.commonHits w Δ s).card
-    have hl:0 < l:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (h.common_le hm))
+    have hl:0 < l:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((h.common_le hm).trans (by decide : 133474 ≤ 133482)))
     have hcast:179516 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
         133500 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
@@ -557,7 +557,7 @@ theorem pay_curve (hm:Part19.Messages6979 w Δ s)
       rw [he,sum_empty,Nat.cast_zero]
       exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hb.delta_nonneg)
     have hl:0 < 133483 - (Part19.commonHits w Δ s).card:=
-      Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
+      Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.common_le (lt_of_not_ge hs)).trans (by decide : 133474 ≤ 133482)))
     have h:=test_count one hz hb inj hp hi (filter_subset _ Δ) (Nat.mul_pos hl ht) (tests.2 i hi')
     rwa [Nat.cast_mul,mul_assoc] at h
 
@@ -1323,7 +1323,7 @@ theorem pay_double (hm:Part19.Messages6979 w Δ s)
     (fun e => (hs e).elim) (by
       intro i hi
       have hl:0 < 133483 - (Part19.commonHits w Δ s).card:=
-        Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
+        Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.common_le (lt_of_not_ge hs)).trans (by decide : 133474 ≤ 133482)))
       simpa only [hits,sum_const,smul_eq_mul,mul_one] using
         oneStep _ (filter_subset _ Δ) _ hl (h.2 i hi))
   simpa only [sum_const,smul_eq_mul,mul_one] using hw
@@ -2568,8 +2568,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34203 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179506 M Γ),1 ≤ M.overhead → M.overhead ≤ 2411 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34221 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179497 M Γ),1 ≤ M.overhead → M.overhead ≤ 2403 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -2582,7 +2582,7 @@ theorem geometric (h:LocalInput):Join03.GeometricInput:=by
   intro u del M Γ F lo hi hm occ pole al res R hp H full S hs hc
   exact populate hm hp full hs hc (h u del M Γ F lo hi hm occ pole al res R hp H full S hs hc)
 
-theorem low_window (h:LocalInput):Koala6993.LowPart01.WindowBound 1 2411 274662973133441317:=by
+theorem low_window (h:LocalInput):Koala6993.LowPart01.WindowBound 1 2403 274662973133441317:=by
   intro u del M Γ F lo hi
   exact (Join03.low (geometric h) u del M Γ F lo hi).trans (by decide)
 

@@ -190,7 +190,7 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
   have small:=Proof06.partial_weight hw l
   refine ⟨F,(pderiv 3)^[l] W,rep,⟨pair.toPair,rep.irr,light,?_⟩,pair,
     pair.toPair.count.trans (Nat.mul_le_mul (congrArg Shape.b eq).le pair.box.1)⟩
-  exact fun m h => (small m h).trans (by decide:4314222239 ≤ 5000000000)
+  exact fun m h => (small m h).trans (by decide:4314263519 ≤ 5000000000)
 
 
 end

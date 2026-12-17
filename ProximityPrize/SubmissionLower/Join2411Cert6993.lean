@@ -2,18 +2,18 @@ import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.CompactFinish
 
 /-!
-Kernel-verified 69.93 (`radius = 151/479`, `A = 179,506`, `H = 34,203`) protocol wiring
+Kernel-verified 69.94 (`radius = 518/1643`, `A = 179,497`, `H = 34,221`) protocol wiring
 and Window 1 (`1..2411`) contact/resultant/ticket certificates.
 
 Provenance & Attributions:
 - Section 1 (`Koala6993.Protocol` & `Koala6993.Closing`) adapts `Protocol92` and `Closing92`
-  to `6993`, `151/479`, `A = 179,506`, `H = 34,203`, `listCap = 133,299,014,792,423`
+  to `6994`, `518/1643`, `A = 179,497`, `H = 34,221`, `listCap = 133,299,014,792,423`
   (verified in `ScalarList6993.log`, commit `cfc8a0d6`, incorporating director `Dir77.lean`
   `e018694f`).
 - Sections 2 and 3 (`Koala6993.Det99_2411` and `Koala6993.BankTaxChecks2411`) adapt
   `Det99`, `Bank99`, `Numbers99`, `Tax99`, and `Checks99_0..5` from `gunjoh001`'s
   Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49` (commit
-  `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) to `A = 179,506`, `h ≤ 2411`
+  `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) to `A = 179,497`, `h ≤ 2411`
   (`3*h = 7233`, `g = 48437`, `5032*A = 903,274,192`), proving all 6 Sylvester resultant
   orders `K99 = [13768, 20138, 20851, 21207, 21411, 21562]`, all 6 `main99` acceptance
   and `Tax99` size/plain/maxB/stop inequalities (using exact ray weight `48437`), and all
@@ -26,7 +26,7 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 12000000
 set_option linter.constructorNameAsVariable false
 
-/-! ## Section 1: `Koala6993.Protocol` and `Koala6993.Closing` (`69.93`, `151/479`) -/
+/-! ## Section 1: `Koala6993.Protocol` and `Koala6993.Closing` (`69.94`, `518/1643`) -/
 
 namespace Koala6993.Protocol
 
@@ -36,23 +36,23 @@ open scoped NNReal
 
 noncomputable section
 
-abbrev A : ℕ := 179506
+abbrev A : ℕ := 179497
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := claimedRadius 151 479
+def queryRadius : ℝ≥0 := claimedRadius 518 1643
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
-abbrev scalarListCap : ℕ := 133299014792423
-abbrev markCap : ℕ := 274847429096602664
+abbrev scalarListCap : ℕ := 133338308613388
+abbrev markCap : ℕ := 274847389802781699
 
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  have strict : (179505 : ℝ) < 262144 * (1 - radius) := by
+  have strict : (179496 : ℝ) < 262144 * (1 - radius) := by
     norm_num [radius, queryRadius, claimedRadius]
-  exact (show 179505 < s by exact_mod_cast strict.trans_le h)
+  exact (show 179496 < s by exact_mod_cast strict.trans_le h)
 
-theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82638 := by
+theorem first_cell : ⌊queryRadius * 262144⌋₊ = 82647 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [queryRadius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
@@ -66,31 +66,31 @@ private theorem of_cross_power {x : ℝ≥0} {a d : ℕ} (hd : 0 < d)
     NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div]
   exact (le_div_iff₀ (by positivity)).mpr h
 
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6993 := by
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 6994 := by
   let x : ℝ≥0 := (1 - queryRadius) ^ 128
   have small : queryRadius ≤ 1 := by
     unfold queryRadius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - queryRadius = (328 : ℝ≥0) / 479 := by
+  have diff : 1 - queryRadius = (1125 : ℝ≥0) / 1643 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [queryRadius, claimedRadius]
-  let coupon : ℕ := (328 ^ 128 * 2 ^ 69 * 1000000000000 + 479 ^ 128 - 1) / 479 ^ 128
+  let coupon : ℕ := (1125 ^ 128 * 2 ^ 69 * 1000000000000 + 1643 ^ 128 - 1) / 1643 ^ 128
   have upper : x * 2 ^ 69 ≤ (coupon : ℝ≥0) / 1000000000000 := by
     dsimp only [x]
     rw [diff, div_pow, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    exact_mod_cast (show (328 : ℕ) ^ 128 * 2 ^ 69 * 1000000000000 ≤ coupon * 479 ^ 128 by decide +kernel)
-  change x ≤ (2 : ℝ≥0) ^ (-((6993 : ℝ) / 100))
+    exact_mod_cast (show (1125 : ℕ) ^ 128 * 2 ^ 69 * 1000000000000 ≤ coupon * 1643 ^ 128 by decide +kernel)
+  change x ≤ (2 : ℝ≥0) ^ (-((6994 : ℝ) / 100))
   rw [← neg_div]
-  apply of_cross_power (a := 6993) (d := 100) (by decide)
+  apply of_cross_power (a := 6994) (d := 100) (by decide)
   calc
-    x ^ 100 * 2 ^ 6993 = (x * 2 ^ 69) ^ 100 * 2 ^ 93 := by
+    x ^ 100 * 2 ^ 6994 = (x * 2 ^ 69) ^ 100 * 2 ^ 94 := by
       rw [mul_pow, mul_assoc, ← pow_mul (2 : ℝ≥0), ← pow_add]
-    _ ≤ ((coupon : ℝ≥0) / 1000000000000) ^ 100 * 2 ^ 93 :=
+    _ ≤ ((coupon : ℝ≥0) / 1000000000000) ^ 100 * 2 ^ 94 :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left' upper _) (by positivity)
     _ ≤ 1 := by
       rw [div_pow, div_mul_eq_mul_div, div_le_one (by positivity)]
-      exact_mod_cast (show coupon ^ 100 * 2 ^ 93 ≤ 1000000000000 ^ 100 by decide +kernel)
+      exact_mod_cast (show coupon ^ 100 * 2 ^ 94 ≤ 1000000000000 ^ 100 by decide +kernel)
 
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w, f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
@@ -156,7 +156,7 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 6993 151 479 := by
+    ProtocolClaim 6994 518 1643 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -206,7 +206,7 @@ def windowBudget (mCap opening : ℕ) : ℕ :=
   mCap - rankFee - anchorReserve opening
 
 theorem budgets_6993 :
-    heightCap = 34203 ∧
+    heightCap = 34221 ∧
     markCap + scalarListCap = countBudget ∧
     scalarListCap + fullAnchorFee + rankFee ≤ markCap ∧
     274662973133441317 ≤ windowBudget markCap 1 ∧

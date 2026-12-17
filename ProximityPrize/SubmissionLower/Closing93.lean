@@ -34,7 +34,7 @@ structure Reserve (u : Words) (Γ : Finset K) where
   ledger : Γ.card ≤ retained.card + removed + rankFee
   full : removed ≤ fullAnchorFee
   positive : ∀ w : ℕ, (w : ℤ) ≤ model.overhead → removed ≤ anchorReserve w
-  height : model.overhead ≤ 34203
+  height : model.overhead ≤ 34221
 
 def Front (markCap : ℕ) : Prop :=
   ∀ (u : Words) (Γ : Finset K),
@@ -52,10 +52,11 @@ private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ fullAnchorFee :
 theorem mark_of_windows {listCap markCap linkStart : ℕ}
     (nonpositive : listCap + fullAnchorFee + rankFee ≤ markCap)
     (scalar : CJ0.ScalarList A listCap) (front : Front markCap)
-    (low : Window 1 2411 (windowBudget markCap 1))
-    (middle : Window 2412 ((linkStart : ℤ) - 1) (windowBudget markCap 2412))
-    (linked : Window (linkStart : ℤ) 3062 (windowBudget markCap linkStart))
-    (far : Window 3063 34203 (windowBudget markCap 3063)) : MarkBound markCap := by
+    (low : Window 1 2403 (windowBudget markCap 1))
+    (bridge : Window 2404 2427 (windowBudget markCap 2404))
+    (middle : Window 2428 ((linkStart : ℤ) - 1) (windowBudget markCap 2428))
+    (linked : Window (linkStart : ℤ) 3130 (windowBudget markCap linkStart))
+    (far : Window 3131 34221 (windowBudget markCap 3131)) : MarkBound markCap := by
   intro u Γ marked
   rcases front u Γ marked with paid | reserved
   · exact paid
@@ -72,24 +73,27 @@ theorem mark_of_windows {listCap markCap linkStart : ℕ}
     have bill := r.ledger
     have hr := r.full
     omega
-  by_cases hlow : r.model.overhead ≤ 2411
+  by_cases hlow : r.model.overhead ≤ 2403
   · exact bound 1 (by omega) (low u r.deleted r.model r.retained r.family (by omega) hlow)
+  by_cases hbridge : r.model.overhead ≤ 2427
+  · exact bound 2404 (by omega) (bridge u r.deleted r.model r.retained r.family (by omega) hbridge)
   by_cases hmiddle : r.model.overhead ≤ (linkStart : ℤ) - 1
-  · exact bound 2412 (by omega) (middle u r.deleted r.model r.retained r.family (by omega) hmiddle)
-  by_cases hlinked : r.model.overhead ≤ 3062
+  · exact bound 2428 (by omega) (middle u r.deleted r.model r.retained r.family (by omega) hmiddle)
+  by_cases hlinked : r.model.overhead ≤ 3130
   · exact bound linkStart (by omega) (linked u r.deleted r.model r.retained r.family (by omega) hlinked)
-  exact bound 3063 (by omega) (far u r.deleted r.model r.retained r.family (by omega) r.height)
+  exact bound 3131 (by omega) (far u r.deleted r.model r.retained r.family (by omega) r.height)
 
 theorem candidate_of_windows {listCap markCap linkStart : ℕ}
     (total : markCap + listCap ≤ countBudget)
     (nonpositive : listCap + fullAnchorFee + rankFee ≤ markCap)
     (scalar : CJ0.ScalarList A listCap) (front : Front markCap)
-    (low : Window 1 2411 (windowBudget markCap 1))
-    (middle : Window 2412 ((linkStart : ℤ) - 1) (windowBudget markCap 2412))
-    (linked : Window (linkStart : ℤ) 3062 (windowBudget markCap linkStart))
-    (far : Window 3063 34203 (windowBudget markCap 3063)) : ProtocolClaim 6993 151 479 :=
+    (low : Window 1 2403 (windowBudget markCap 1))
+    (bridge : Window 2404 2427 (windowBudget markCap 2404))
+    (middle : Window 2428 ((linkStart : ℤ) - 1) (windowBudget markCap 2428))
+    (linked : Window (linkStart : ℤ) 3130 (windowBudget markCap linkStart))
+    (far : Window 3131 34221 (windowBudget markCap 3131)) : ProtocolClaim 6994 518 1643 :=
   claim_of_list_and_marks total scalar
-    (mark_of_windows (linkStart := linkStart) nonpositive scalar front low middle linked far)
+    (mark_of_windows (linkStart := linkStart) nonpositive scalar front low bridge middle linked far)
 
 #print axioms candidate_of_windows
 
@@ -97,13 +101,14 @@ open Koala6993.Protocol (markCap scalarListCap)
 
 theorem assembled_of_front_and_windows
     (front : Front markCap)
-    (low : Window 1 2411 (windowBudget markCap 1))
-    (middle : Window 2412 2669 (windowBudget markCap 2412))
-    (linked : Window 2670 3062 (windowBudget markCap 2670))
-    (far : Window 3063 34203 (windowBudget markCap 3063)) :
-    ProtocolClaim 6993 151 479 :=
-  candidate_of_windows (linkStart := 2670) (listCap := scalarListCap)
-    (by decide) (by decide) Koala6993.ProfileList.scalar_list front low middle linked far
+    (low : Window 1 2403 (windowBudget markCap 1))
+    (bridge : Window 2404 2427 (windowBudget markCap 2404))
+    (middle : Window 2428 2703 (windowBudget markCap 2428))
+    (linked : Window 2704 3130 (windowBudget markCap 2704))
+    (far : Window 3131 34221 (windowBudget markCap 3131)) :
+    ProtocolClaim 6994 518 1643 :=
+  candidate_of_windows (linkStart := 2704) (listCap := scalarListCap)
+    (by decide) (by decide) Koala6993.ProfileList.scalar_list front low bridge middle linked far
 
 #print axioms assembled_of_front_and_windows
 end Koala6993.Closing

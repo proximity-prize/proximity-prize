@@ -11,25 +11,31 @@ set_option autoImplicit true
 section
 namespace P0_9_4_1_5032
 open K1_13_4_2 (Bank)
+abbrev box1 : K1_13.Shape := ⟨7003, 2300, 1150⟩
+abbrev box2 : K1_13.Shape := ⟨7025, 2300, 1150⟩
+abbrev bankBox : Bank → K1_13.Shape
+  | .first => box1
+  | .second => box2
+theorem bankBox_index (b : Bank) : (bankBox b).j = 2300 := by cases b <;> rfl
 def cut : Bank → ℕ
-  | .first => (5032 * P0.agreement - K1_13_4.firstOrder)
-  | .second => (5032 * P0.agreement - K1_13_4.secondOrder)
-theorem cut_large (b : Bank) : 131071 * b.box.b ≤ cut b + 1 := by
+  | .first => 923017379
+  | .second => 926204520
+theorem cut_large (b : Bank) : 131071 * (bankBox b).b ≤ cut b + 1 := by
   cases b <;> decide
-def rawBase (b : Bank) : ℕ := cut b + 1 - 131071 * b.box.b
+def rawBase (b : Bank) : ℕ := cut b + 1 - 131071 * (bankBox b).b
 def width (b : Bank) (h q k l : ℕ) : ℕ :=
-  rawBase b + 131071 * (b.box.b - q) + (l + 2 * k) + (2300 + (b.box.b - q)) * h
+  rawBase b + 131071 * ((bankBox b).b - q) + (l + 2 * k) + (2300 + ((bankBox b).b - q)) * h
 end P0_9_4_1_5032
 end
 section
 namespace P0_9_4_1_5032
 open K1 K1_13 K1_13_4 K1_13_4_2
-open K1_13_4_2_1 (box_index jetSum)
+open K1_13_4_2_1 (jetSum)
 open scoped BigOperators Polynomial
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 abbrev Column (b : Bank) (h : ℕ) :=
-  Σ q : Fin (b.box.b + 1), Σ k : Fin (min q.val 1150 + 1),
+  Σ q : Fin ((bankBox b).b + 1), Σ k : Fin (min q.val 1150 + 1),
     Σ l : Fin (min (q.val - k.val) (2300 - 2 * k.val) + 1),
       Fin (width b h q.val k.val l.val) × Fin 70001
 private def exponent (u i l k : ℕ) : SeedVar →₀ ℕ :=
@@ -109,11 +115,11 @@ private theorem occurs_in_column {b : Bank} {h : ℕ} {F : PhysicalRow}
   exact hne (LinearMap.mem_ker.mp (hle hF))
 theorem column_bounds {b : Bank} {h : ℕ} (c : Column b h) :
     let e := colExp c
-    Finsupp.weight (fun i : SeedVar => i.elim 0 (fun _ => 1)) e ≤ b.box.b ∧
-    Finsupp.weight (fun i : SeedVar => i.elim 0 Fin.val) e ≤ b.box.j ∧
-    e (some 2) ≤ b.box.t ∧ e none ≤ 70000 ∧
+    Finsupp.weight (fun i : SeedVar => i.elim 0 (fun _ => 1)) e ≤ (bankBox b).b ∧
+    Finsupp.weight (fun i : SeedVar => i.elim 0 Fin.val) e ≤ (bankBox b).j ∧
+    e (some 2) ≤ (bankBox b).t ∧ e none ≤ 70000 ∧
     colX c + e.sum (fun i n => i.elim 0 (fun j => (131071 + h - j.val) * n)) ≤
-      cut b + (b.box.b + b.box.j) * h := by
+      cut b + ((bankBox b).b + (bankBox b).j) * h := by
   rcases c with ⟨q,k,l,x,u⟩
   have hq := q.isLt
   have hk := k.isLt
@@ -123,11 +129,11 @@ theorem column_bounds {b : Bank} {h : ℕ} (c : Column b h) :
   simp only [Nat.lt_succ_iff, le_min_iff] at hq hk hl
   have hs : q.val - k.val - l.val + l.val + k.val = q.val := by omega
   have hi : l.val + 2 * k.val ≤ 2300 := by omega
-  have hraw : rawBase b + 131071 * b.box.b = cut b + 1 := by
+  have hraw : rawBase b + 131071 * (bankBox b).b = cut b + 1 := by
     unfold rawBase
     have := cut_large b
     omega
-  have hcredit : (2300 + (b.box.b - q.val)) * h + h * q.val = (b.box.b + 2300) * h := by
+  have hcredit : (2300 + ((bankBox b).b - q.val)) * h + h * q.val = ((bankBox b).b + 2300) * h := by
     rw [mul_comm h q.val, ← Nat.add_mul]
     congr 1
     omega
@@ -155,18 +161,18 @@ theorem column_bounds {b : Bank} {h : ℕ} (c : Column b h) :
   · simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option, Fin.sum_univ_succ,
       colExp, smul_eq_mul, ← Nat.add_assoc, hs] using hq
   · simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option, Fin.sum_univ_succ,
-      colExp, smul_eq_mul, Nat.mul_comm] using hi
-  · simpa [colExp] using hk.2
+      colExp, smul_eq_mul, Nat.mul_comm, bankBox_index] using hi
+  · simpa [colExp, show (bankBox b).t = 1150 by cases b <;> rfl] using hk.2
   · simpa [colExp] using Nat.le_of_lt_succ hu
   · change x.val + (exponent u.val (q.val - k.val - l.val) l.val k.val).sum
       (fun i n => i.elim 0 (fun j => (131071 + h - j.val) * n)) ≤
-        cut b + (b.box.b + b.box.j) * h
-    rw [hsum, box_index]
+        cut b + ((bankBox b).b + (bankBox b).j) * h
+    rw [hsum, bankBox_index]
     change x.val < width b h q.val k.val l.val at hx
     unfold width at hx
     omega
 theorem space_bounds (b : Bank) (h : ℕ) (F : PhysicalRow) (hF : F ∈ space b h) :
-    Caps b.box F ∧ TrueCut h (cut b + (b.box.b + b.box.j) * h) F := by
+    Caps (bankBox b) F ∧ TrueCut h (cut b + ((bankBox b).b + (bankBox b).j) * h) F := by
   have he (e : SeedVar →₀ ℕ) (hm : e ∈ F.support) :
       ∃ c : Column b h, colExp c = e ∧ colX c = (F.coeff e).natDegree := by
     exact occurs_in_column hF (by
@@ -211,7 +217,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 15000
 def width (b : Bank) (h loss q k l : ℕ) : ℕ := P0_9_4_1_5032.width b h q k l - loss
 abbrev Columns (b : Bank) (h loss C : ℕ) :=
-  Σ q : Fin (b.box.b+1), Σ k : Fin (min q.val 1150+1),
+  Σ q : Fin ((P0_9_4_1_5032.bankBox b).b+1), Σ k : Fin (min q.val 1150+1),
     Σ l : Fin (min (q.val-k.val) (2300-2*k.val)+1),
       Fin (width b h loss q k l) × Fin (C+1)
 structure Window (b : Bank) (h : ℕ) where
@@ -264,7 +270,7 @@ private theorem seed_fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
   rw [← hc, h0]
   omega
 private theorem fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
-    (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + (b.box.b + b.box.j) * h-W.loss) F := by
+    (Caps (P0_9_4_1_5032.bankBox b) F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + ((P0_9_4_1_5032.bankBox b).b + (P0_9_4_1_5032.bankBox b).j) * h-W.loss) F := by
   have hle : trimmed W ≤ space b h := Submodule.span_mono (by
     rintro _ ⟨c, rfl⟩
     exact ⟨base W c, rfl⟩)
@@ -283,8 +289,8 @@ private theorem fits (F : PhysicalRow) (hF : F ∈ trimmed W) :
   omega
 theorem ambient :
     ∃ V : Submodule Geom PhysicalRow, Module.Finite Geom V ∧
-      (∀ F ∈ V, (Caps b.box F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + (b.box.b + b.box.j) * h-W.loss) F) ∧
-      Module.finrank Geom V = (W.seed+1) * jetSum b.box.b (width b h W.loss) := by
+      (∀ F ∈ V, (Caps (P0_9_4_1_5032.bankBox b) F ∧ seedDegree F≤W.seed) ∧ TrueCut h (P0_9_4_1_5032.cut b + ((P0_9_4_1_5032.bankBox b).b + (P0_9_4_1_5032.bankBox b).j) * h-W.loss) F) ∧
+      Module.finrank Geom V = (W.seed+1) * jetSum (P0_9_4_1_5032.bankBox b).b (width b h W.loss) := by
   refine ⟨trimmed W, Module.Finite.span_of_finite _ (Set.finite_range _), fits W, ?_⟩
   rw [trimmed, finrank_span_eq_card ((column_li b h).comp _ (base W).injective)]
   simp only [Columns, Fintype.card_sigma, Fintype.card_prod, Fintype.card_fin,

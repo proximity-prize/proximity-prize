@@ -48,7 +48,7 @@ theorem reduced (N:Native G) (gp:G.primitive) (t:ℕ)
   refine ⟨by omega,by omega,by omega,?_,?_,?_,?_⟩ <;>omega
 
 theorem small_once (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
-    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:60000+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 431000 60000)
+    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:36500+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 454500 36500)
     (ord:OrderAt q P k) (hard:r<k) : N.poly∣P := by
   apply proj_zero N gp sh.top
   by_contra nz
@@ -63,7 +63,7 @@ theorem small_once (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed 
   omega
 
 theorem power_small (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
-    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:60000+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 431000 60000)
+    {e r:ℕ} (hz:e≤axisDegree H 1) (tiny:36500+900*axis N.poly 1<(r+1)*e) (sh:Rows P 4145 900 454500 36500)
     (ord:OrderAt q P k) (t:ℕ) (less:t≤k-r) : N.poly^t∣P := by
   induction t with
   | zero=>simp
@@ -79,20 +79,20 @@ theorem power_small (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed
 
 theorem small_cut (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N {q} H)
     {e r c a l:ℕ} (hz:e≤axisDegree H 1)
-    (tiny:60000+900*axis N.poly 1<(r+1)*e) (minA:a≤axis N.poly 0)
+    (tiny:36500+900*axis N.poly 1<(r+1)*e) (minA:a≤axis N.poly 0)
     (minD:l≤axis N.poly 1) (grade:c≤G.graphDegree)
-    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4145 900 431000 60000)
+    (V:Submodule FX Jet) (shape:∀ P∈V,Rows P 4145 900 454500 36500)
     (ord:∀ P∈V,OrderAt q P k) :
     finrank FX V ≤ low c r a l k := by
   let t:=k-r
   obtain ⟨f,inj,eq⟩:= quotient_map V.subtype V.subtype_injective (pow_ne_zero t N.primitive.ne_zero)
     (fun p=>power_small N gp h hz tiny (shape p.val p.property) (ord p.val p.property) t le_rfl)
   rw [←LinearMap.finrank_range_of_inj inj]
-  have bnd (p:V) (pn:f p≠0) : a*t + axis (f p) 0 ≤ 431000 ∧ l*t + axis (f p) 1 ≤ 60000 := by
+  have bnd (p:V) (pn:f p≠0) : a*t + axis (f p) 0 ≤ 454500 ∧ l*t + axis (f p) 1 ≤ 36500 := by
     have fst:=(shape p.val p.property).fst
     have snd:=(shape p.val p.property).snd
-    change axis (V.subtype p) 0 ≤ 431000 at fst
-    change axis (V.subtype p) 1 ≤ 60000 at snd
+    change axis (V.subtype p) 0 ≤ 454500 at fst
+    change axis (V.subtype p) 1 ≤ 36500 at snd
     rw [eq p,axis_mul (pow_ne_zero _ N.primitive.ne_zero) pn,
        PadeNativeQuotient.axis_pow N.primitive.ne_zero] at fst snd
     have lb:=Nat.mul_le_mul_left t minD
@@ -100,7 +100,7 @@ theorem small_cut (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N
     rw [Nat.mul_comm t l] at lb
     rw [Nat.mul_comm t a] at ac
     omega
-  by_cases out:900<t ∨ 60000<l*t ∨ 431000<a*t
+  by_cases out:900<t ∨ 36500<l*t ∨ 454500<a*t
   · have z:∀ Q∈f.range,Q=0 := by
       rintro _ ⟨p,rfl⟩
       by_contra pn
@@ -108,7 +108,7 @@ theorem small_cut (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N
       have:=(reduced N gp t (shape p.val p.property) (eq p) pn).1
       omega
     rw [done_zero z];omega
-  have cap:∀ Q∈f.range,Rows Q (4145-c*t) (900-t) (431000-a*t) (60000-l*t):=by
+  have cap:∀ Q∈f.range,Rows Q (4145-c*t) (900-t) (454500-a*t) (36500-l*t):=by
     rintro _ ⟨p,rfl⟩
     by_cases pn:f p=0
     · rw [pn];exact Rows.zero
@@ -117,8 +117,8 @@ theorem small_cut (N:Native G) (gp:G.primitive) (h:NativeWitnessBank.witnessed N
     rw [Nat.mul_comm t c] at lb
     have:=bnd p pn
     exact ⟨m.tot.trans (by omega),m.top,by omega,by omega⟩
-  change finrank FX f.range ≤ (431001-a*t)*(60001-l*t)*(∑ i∈range (901-t),(4146-c*t-i))
-  rw [show 431001-a*t=431000-a*t+1 by omega,show 60001-l*t=60000-l*t+1 by omega]
+  change finrank FX f.range ≤ (454501-a*t)*(36501-l*t)*(∑ i∈range (901-t),(4146-c*t-i))
+  rw [show 454501-a*t=454500-a*t+1 by omega,show 36501-l*t=36500-l*t+1 by omega]
   refine grade_bound f.range cap (901-t) (by omega) (fun i=>4146-c*t-i) ?_
   rintro _ ⟨p,rfl⟩ i _ nz
   have pn:f p≠0:=by intro he;rw [he] at nz;simp at nz

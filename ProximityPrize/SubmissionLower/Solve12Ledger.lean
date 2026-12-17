@@ -1,14 +1,4 @@
-import ProximityPrize.SubmissionLower.Ledger88Bill3
-import ProximityPrize.SubmissionLower.Ledger88Bill4
-import ProximityPrize.SubmissionLower.Ledger88Bill5
-import ProximityPrize.SubmissionLower.Ledger88Bill6
-import ProximityPrize.SubmissionLower.Ledger88Bill7
-import ProximityPrize.SubmissionLower.Ledger88Bill8
-import ProximityPrize.SubmissionLower.Ledger88Bill9
-import ProximityPrize.SubmissionLower.Ledger88Bill10
-import ProximityPrize.SubmissionLower.Ledger88Bill11
-import ProximityPrize.SubmissionLower.Ledger88Bill12
-import ProximityPrize.SubmissionLower.Ledger88Bill13
+import ProximityPrize.SubmissionLower.Ledger88Bills
 import ProximityPrize.SubmissionLower.Aug88
 
 set_option autoImplicit false

@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Link09Pole
 import ProximityPrize.SubmissionLower.Low93Node5032
 
 /-!
-Fresh 10690/15205/5032 pole, slot, quotient, factor, and padding layer for the 69.93
+Fresh 10690/15205/5160 pole, slot, quotient, factor, and padding layer for the 69.93
 low window (`1..2411`, `A = 179,506`, `H = 34,203`), leaving shared `Link09Pole.lean`
 untouched so `CompactFinish`/`Join2411Cert6993`/`Closing93` remain unmodified.
 
@@ -31,7 +31,7 @@ theorem mixedWeight_add (a b : SeedVar →₀ ℕ) :
     mixedWeight (a + b) = mixedWeight a + mixedWeight b := by
   simp only [mixedWeight, Finsupp.add_apply, Finsupp.some_add, map_add, Nat.mul_add]
   ac_rfl
-abbrev seedCap (a : K1_13.Shape) : ℕ := if a.b = 6789 then 10690 else 15205
+abbrev seedCap (a : K1_13.Shape) : ℕ := if a.b = 7003 then 10690 else 15205
 def Caps27 {R : Type*} [CommSemiring R] (a : K1_13.Shape) (F : SeedRow R) : Prop :=
   Caps a F ∧ seedDegree F ≤ seedCap a
 def Source27 {Γ s} (w : I → K) (P : K1_13.PoleData Γ s) (L : ResidueChart P)
@@ -41,7 +41,7 @@ def HasRank27 {Γ s} (w : I → K) (P : K1_13.PoleData Γ s) (L : ResidueChart P
     (a : K1_13.Shape) (t n : ℕ) : Prop :=
   ∃ e : Fin n → PhysicalRow, LinearIndependent Geom e ∧ ∀ i, Source27 w P L a t (e i)
 abbrev commonBox : K1_13.Shape := ⟨324, 101, 0⟩
-abbrev resultantBox : K1_13.Shape := ⟨176132545, 59558500, 0⟩
+abbrev resultantBox : K1_13.Shape := ⟨181577865, 59558500, 0⟩
 structure FatEquations where
   common : K1_13.Row 3
   residual : K1_13.Row 3
@@ -80,8 +80,8 @@ structure CommonPair (F G : GenericRow) (allow : ℕ) where
   left_ne : left ≠ 0
   right_ne : right ≠ 0
   proper : IsRelPrime left right
-  left_caps : Caps27 firstBox left
-  right_caps : Caps27 secondBox right
+  left_caps : Caps27 Low93Node5032.box1 left
+  right_caps : Caps27 Low93Node5032.box2 right
 def MixedOrder (F : GenericRow) (z : GenericX) (y : Fin 3 → GenericX) (d : ℕ) : Prop :=
   ∀ a ∈ (translate (atPoint z y) F).support, d ≤ mixedWeight a
 def PairOrders (F G : GenericRow) (z : GenericX) (y : Fin 3 → GenericX) : Prop :=
@@ -91,24 +91,191 @@ end Low6993Fat
 end
 
 section
+set_option maxHeartbeats 2500000
 namespace R6993FatMoments2297
-open Finset R6970FatMoments
+open Finset K1_13_4_2 K1_13_4_2_1
 open scoped BigOperators
-theorem seed_room : sumJets (fun _ _ _ => ∑ z ∈ range 15206, (15205 - z)) =
-    868523771349092665 := by
+private abbrev Triple := Σ _ : ℕ, Σ _ : ℕ, ℕ
+private def byGrade (B : ℕ) : Finset Triple :=
+  (range (B + 1)).sigma fun q => (range (min q 1150 + 1)).sigma fun k =>
+    range (min (q - k) (2300 - 2 * k) + 1)
+private def byDeficit (B : ℕ) : Finset Triple :=
+  (range 1151).sigma fun k => (range (2300 - 2 * k + 1)).sigma fun l =>
+    range (B - (k + l) + 1)
+set_option linter.constructorNameAsVariable false in
+private theorem jetSum_deficit {M : Type*} [AddCommMonoid M] {B : ℕ} (hB : 2300 ≤ B)
+    (f : ℕ → ℕ → ℕ → M) :
+    jetSum B (fun q k l => f k l (B - q)) =
+      ∑ k ∈ range 1151, ∑ l ∈ range (2300 - 2 * k + 1),
+        ∑ r ∈ range (B - (k + l) + 1), f k l r := by
+  calc
+    _ = ∑ t ∈ byGrade B, f t.2.1 t.2.2 (B - t.1) := by
+      simp only [jetSum, byGrade, sum_sigma]
+    _ = ∑ t ∈ byDeficit B, f t.1 t.2.1 t.2.2 := by
+      refine sum_nbij' (fun t : Triple => ⟨t.2.1, t.2.2, B - t.1⟩)
+        (fun t : Triple => ⟨B - t.2.2, t.1, t.2.1⟩) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
+      · rintro ⟨q, k, l⟩ h
+        simp only [byGrade, byDeficit, mem_sigma, mem_range, Nat.lt_succ_iff, le_min_iff] at *
+        omega
+      · rintro ⟨k, l, r⟩ h
+        simp only [byGrade, byDeficit, mem_sigma, mem_range, Nat.lt_succ_iff, le_min_iff] at *
+        omega
+      · rintro ⟨q, k, l⟩ h
+        simp only [byGrade, mem_sigma, mem_range] at h
+        rw [show B - (B - q) = q by omega]
+      · rintro ⟨k, l, r⟩ h
+        simp only [byDeficit, mem_sigma, mem_range] at h
+        rw [show B - (B - r) = r by omega]
+    _ = _ := by simp only [byDeficit, sum_sigma]
+def sumJets2 (f : ℕ → ℕ → ℕ → ℕ) : ℕ :=
+  ∑ k ∈ range 1151, ∑ j ∈ range (2301-2*k),
+    ∑ i ∈ range (7026-k-j), f k j i
+private theorem deficit2 (f : ℕ → ℕ → ℕ → ℕ) :
+    sumJets2 f = jetSum 7025 (fun q k j => f k j (7025-q)) := by
+  refine Eq.trans ?_ (jetSum_deficit (B := 7025) (by decide) f).symm
+  unfold sumJets2
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hk' := Finset.mem_range.mp hk
+  rw [show 2301-2*k = 2300-2*k+1 by omega]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hj' := Finset.mem_range.mp hj
+  rw [show 7026-k-j = 7025-(k+j)+1 by omega]
+theorem from_moment2 (c a d e value : ℕ)
+    (hc : antidifference (slice 7025 c a d e) 1151 = 17280 * (value : ℤ)) :
+    sumJets2 (fun k j i => c + a*(j+2*k) + d*i + e*i^2) = value :=
+  (deficit2 _).trans (moment_eq 7025 c a d e value (by decide) hc)
+theorem const_moment2 (c value : ℕ)
+    (hc : antidifference (slice 7025 c 0 0 0) 1151 = 17280 * (value : ℤ)) :
+    sumJets2 (fun _ _ _ => c) = value := by
+  simpa only [Nat.zero_mul, Nat.add_zero] using from_moment2 c 0 0 0 value hc
+theorem total_room2 : sumJets2 (fun k j i => 7025-(i+j+k)) = 23013316891150 := by
+  have reflect : sumJets2 (fun k j i => 7025-(i+j+k)) = sumJets2 (fun _ _ i => i) := by
+    unfold sumJets2
+    apply Finset.sum_congr rfl
+    intro k hk
+    apply Finset.sum_congr rfl
+    intro j hj
+    convert Finset.sum_range_reflect (fun i : ℕ => i) (7026-k-j) using 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    change 7025 - (i+j+k) = 7026 - k - j - 1 - i
+    omega
+  apply reflect.trans
+  simpa only [Nat.zero_mul, Nat.one_mul, Nat.add_zero, Nat.zero_add] using
+    from_moment2 0 0 1 0 23013316891150 (by decide +kernel)
+private theorem add_three2 (f g h : ℕ → ℕ → ℕ → ℕ)
+    (value : ∀ k < 1151, ∀ j < 2301-2*k, ∀ i < 7026-k-j, f k j i + g k j i = h k j i) :
+    sumJets2 f + sumJets2 g = sumJets2 h := by
+  unfold sumJets2
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i hi =>
+    value k (mem_range.mp hk) j (mem_range.mp hj) i (mem_range.mp hi)
+private theorem complement2 (k j : ℕ) (hk : k < 1151) (hj : j < 2301-2*k) :
+    2300-(j+2*k)+(j+2*k)=2300 := by omega
+private theorem index_add2 :
+    sumJets2 (fun k j _ => 2300-(j+2*k)) + sumJets2 (fun k j _ => j+2*k)
+      = sumJets2 (fun _ _ _ => 2300) :=
+  add_three2 (fun k j _ => 2300-(j+2*k)) (fun k j _ => j+2*k) (fun _ _ _ => 2300)
+    (fun k hk j hj _ _ => complement2 k j hk hj)
+private theorem index_spent2 : sumJets2 (fun k j _ => j+2*k) = 11642468014500 := by
+  simpa only [Nat.zero_mul, Nat.one_mul, Nat.add_zero, Nat.zero_add] using
+    from_moment2 0 1 0 0 11642468014500 (by decide +kernel)
+private theorem left_of_total2 {a b c u v : ℕ} (h : a+b=c) (hb : b=u) (hc : c=v+u) :
+    a=v := by omega
+theorem index_room2 : sumJets2 (fun k j _ => 2300-(j+2*k)) = 6261952540300 :=
+  left_of_total2 (a := sumJets2 (fun k j _ => 2300-(j+2*k)))
+    (b := sumJets2 (fun k j _ => j+2*k)) (c := sumJets2 (fun _ _ _ => 2300))
+    (u := 11642468014500) (v := 6261952540300) index_add2 index_spent2
+    (const_moment2 2300 (6261952540300+11642468014500) (by decide +kernel))
+theorem seed_room : sumJets2 (fun _ _ _ => ∑ z ∈ range 15206, (15205 - z)) =
+    899919887223993740 := by
   have reflect := Finset.sum_range_reflect (fun z : ℕ => z) 15206
   change (∑ z ∈ range 15206, (15205-z)) = ∑ z ∈ range 15206, z at reflect
   have subtotal : (∑ z ∈ range 15206, (15205-z)) = 115603615 :=
     reflect.trans ((Finset.sum_range_id 15206).trans (by decide))
-  exact (congrArg (fun n : ℕ => sumJets (fun _ _ _ => n)) subtotal).trans
-    (const_moment 115603615 868523771349092665 (by decide +kernel))
+  exact (congrArg (fun n : ℕ => sumJets2 (fun _ _ _ => n)) subtotal).trans
+    (const_moment2 115603615 899919887223993740 (by decide +kernel))
 theorem with_seed (f : ℕ → ℕ → ℕ → ℕ) :
-    (∑ k ∈ range 1151, ∑ j ∈ range (2301-2*k), ∑ i ∈ range (6821-k-j),
-       ∑ _z ∈ range 15206, f k j i) = 15206 * sumJets f := by
-  simp only [sumJets, Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul, Finset.mul_sum]
+    (∑ k ∈ range 1151, ∑ j ∈ range (2301-2*k), ∑ i ∈ range (7026-k-j),
+       ∑ _z ∈ range 15206, f k j i) = 15206 * sumJets2 f := by
+  simp only [sumJets2, Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul, Finset.mul_sum]
+theorem sum_value_choices2 {k : ℕ} (hk : k ≤ 1150) :
+    (∑ j ∈ Finset.range (2301 - 2*k), (7026 - k - j)) = (2301 - 2*k) * 5876 := by
+  let n := 2301 - 2*k
+  have hpair : (∑ j ∈ Finset.range n, (7026 - k - j)) +
+      (∑ j ∈ Finset.range n, (7026 - k - (n - 1 - j))) = n * (5876 + 5876) := by
+    rw [← Finset.sum_add_distrib]
+    calc
+      _ = ∑ _ ∈ Finset.range n, (5876 + 5876) := by
+        refine Finset.sum_congr rfl fun j hj => ?_
+        have hj' := Finset.mem_range.mp hj
+        dsimp [n] at hj' ⊢
+        omega
+      _ = _ := by simp
+  let s := ∑ j ∈ Finset.range n, (7026 - k - j)
+  have hs : (∑ j ∈ Finset.range n, (7026 - k - (n - 1 - j))) = s :=
+    Finset.sum_range_reflect (fun j => 7026 - k - j) n
+  rw [hs, Nat.mul_add] at hpair
+  change s + s = n * 5876 + n * 5876 at hpair
+  change s = n * 5876
+  omega
 end R6993FatMoments2297
 end
 
+
+section
+open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_2 MvPolynomial
+-- Adapted from Fast050.coeff_mem_capped for the 5160 bank shapes.
+open ReedSolomon.HiddenDerivative
+private theorem seedCoeff_apply (n : ℕ) (F : PhysicalRow) (e : PlaneExp) :
+    (seedCoeff n F).coeff e = F.coeff (e.optionElim n) :=
+  optionEquivLeft_coeff_coeff (Polynomial Geom) F n e
+private theorem flatCoeff_apply (n : ℕ) (F : PhysicalRow) (e : Exp) :
+    (flatCoeff n F).coeff e = (F.coeff (e.some.optionElim n)).coeff (e none) := by
+  have h := optionEquivRight_coeff_coeff (flatCoeff n F) e.some (e none)
+  rw [Finsupp.optionElim_some] at h
+  change ((toRow (toRow.symm (seedCoeff n F))).coeff e.some).coeff (e none) = _ at h
+  rw [AlgEquiv.apply_symm_apply, seedCoeff_apply] at h
+  exact h.symm
+private theorem coeff_mem_capped94 {b : Bank} {F : PhysicalRow} (hF : Caps (Low93Node5032.bankBox b) F) (n : ℕ) :
+    flatCoeff n F ∈ Capped (Low93Node5032.bankBox b).b := by
+  intro e he
+  change e ∈ (flatCoeff n F).support at he
+  have hc := MvPolynomial.mem_support_iff.mp he
+  rw [flatCoeff_apply] at hc
+  have hs : e.some.optionElim n ∈ F.support := MvPolynomial.mem_support_iff.mpr
+    (fun h => hc (by rw [h, Polynomial.coeff_zero]))
+  have hb := (le_weightedTotalDegree gradeWeight hs).trans hF.1
+  have hj := (le_weightedTotalDegree indexWeight hs).trans hF.2.1
+  have ht := (degreeOf_le_iff.mp hF.2.2.1) _ hs
+  have heq : e.some.optionElim (e none) = e := Finsupp.optionElim_some e
+  change e.weight gradeWeight ≤ (Low93Node5032.bankBox b).b ∧ e.weight indexWeight ≤ 2300 ∧
+    e (some 2) ≤ 1150
+  have hg (n : ℕ) : (e.some.optionElim n).weight gradeWeight = e.some.weight (fun _ => 1) := by
+    unfold gradeWeight
+    rw [Finsupp.weight_optionElim, zero_mul, zero_add]
+  have hi (n : ℕ) : (e.some.optionElim n).weight indexWeight = e.some.weight Fin.val := by
+    unfold indexWeight
+    rw [Finsupp.weight_optionElim, zero_mul, zero_add]
+  have hj' : (Low93Node5032.bankBox b).j = 2300 := by cases b <;> rfl
+  have ht' : (Low93Node5032.bankBox b).t = 1150 := by cases b <;> rfl
+  rw [hj'] at hj
+  rw [ht'] at ht
+  rw [hg] at hb
+  rw [hi] at hj
+  refine ⟨?_, ?_, ?_⟩
+  · exact (congrArg (Finsupp.weight gradeWeight) heq).symm.le.trans ((hg (e none)).le.trans hb)
+  · exact (congrArg (Finsupp.weight indexWeight) heq).symm.le.trans ((hi (e none)).le.trans hj)
+  · simpa using ht
+end
 
 section Merged_R6960Low6993FatBank24000Defs
 set_option Elab.async false
@@ -145,14 +312,14 @@ private theorem seedCoeff_eq_zero27 {F : PhysicalRow} (hS : seedDegree F ≤ 106
   exact Polynomial.coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hn)
 private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
     (hS : seedDegree F ≤ 10690)
-    (h : ∀ n : Fin 10691, originAt 5032 (normalize x v (flatCoeff n F)) = 0) :
-    F ∈ contactAt x v 5032 := by
-  apply (mem_contactAt x v F 5032).mpr
+    (h : ∀ n : Fin 10691, originAt 5160 (normalize x v (flatCoeff n F)) = 0) :
+    F ∈ contactAt x v 5160 := by
+  apply (mem_contactAt x v F 5160).mpr
   intro e
   let P := (backwardShift x v F).coeff (e.some.optionElim (e none))
   let E := Polynomial.taylorEquiv x
-  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5032 - 3 * e (some 0))) =
-      Polynomial.X ^ (5032 - 3 * e (some 0)) := by
+  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5160 - 3 * e (some 0))) =
+      Polynomial.X ^ (5160 - 3 * e (some 0)) := by
     have hX : E (Polynomial.X - Polynomial.C x) = Polynomial.X := by
       rw [map_sub]
       change Polynomial.taylor x Polynomial.X - Polynomial.taylor x (Polynomial.C x) = _
@@ -169,11 +336,11 @@ private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
   rw [optionEquivRight_coeff_coeff]
   by_cases hn : e none < 10691
   · have hz := congrArg (fun Q : Flat => Q.coeff (e.some.optionElim i)) (h ⟨e none, hn⟩)
-    change (weightedTruncation contactWeight 5032
+    change (weightedTruncation contactWeight 5160
       (shear (normalize x v (flatCoeff (e none) F)))).coeff (e.some.optionElim i) = 0 at hz
-    have hlt : (e.some.optionElim i).weight contactWeight < 5032 := by
+    have hlt : (e.some.optionElim i).weight contactWeight < 5160 := by
       rw [contactWeight_eq]
-      change i + 3 * e (some 0) < 5032
+      change i + 3 * e (some 0) < 5160
       omega
     rw [coeff_weightedTruncation] at hz
     simpa only [hlt, ite_true] using hz
@@ -183,37 +350,37 @@ private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
       rw [hz, map_zero]
     simp [hz']
 private def nodeInput (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    (hcap : ∀ F ∈ V, Caps27 b.box F) (n : Fin 10691) : V →ₗ[Geom] Capped b.box.b :=
+    (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) (n : Fin 10691) : V →ₗ[Geom] Capped (Low93Node5032.bankBox b).b :=
   ((normalize x v).toLinearMap ∘ₗ flatCoeff n ∘ₗ V.subtype).codRestrict _
-    (fun F => normalize_mem_capped (coeff_mem_capped (hcap F F.2).1 n) x v)
+    (fun F => normalize_mem_capped (coeff_mem_capped94 (b := b) (hcap F F.2).1 n) x v)
 private def nodeMap (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    (hcap : ∀ F ∈ V, Caps27 b.box F) : V →ₗ[Geom] (Fin 10691 → cappedRange b.box.b 5032) :=
+    (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) : V →ₗ[Geom] (Fin 10691 → cappedRange (Low93Node5032.bankBox b).b 5160) :=
   LinearMap.pi fun n =>
-    ((originAt 5032).domRestrict (Capped b.box.b)).rangeRestrict ∘ₗ nodeInput b x v V hcap n
+    ((originAt 5160).domRestrict (Capped (Low93Node5032.bankBox b).b)).rangeRestrict ∘ₗ nodeInput b x v V hcap n
 theorem codim_le_cappedRange27 (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    [Module.Finite Geom V] (hcap : ∀ F ∈ V, Caps27 b.box F) :
-    codimIn V (contactAt x v 5032) ≤ 10691 * Module.finrank Geom (cappedRange b.box.b 5032) := by
+    [Module.Finite Geom V] (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) :
+    codimIn V (contactAt x v 5160) ≤ 10691 * Module.finrank Geom (cappedRange (Low93Node5032.bankBox b).b 5160) := by
   let A := nodeMap b x v V hcap
-  have hzero (F : A.ker) : (F.1 : PhysicalRow) ∈ contactAt x v 5032 := by
+  have hzero (F : A.ker) : (F.1 : PhysicalRow) ∈ contactAt x v 5160 := by
     apply mem_contact_of_origin_eq_zero27 (hcap F.1 F.1.2).2
     intro n
     have h := congrFun (LinearMap.mem_ker.mp F.2) n
-    have hval := congrArg (fun z : cappedRange b.box.b 5032 => z.val) h
-    change originAt 5032 (normalize x v (flatCoeff n F.1.1)) = 0 at hval
+    have hval := congrArg (fun z : cappedRange (Low93Node5032.bankBox b).b 5160 => z.val) h
+    change originAt 5160 (normalize x v (flatCoeff n F.1.1)) = 0 at hval
     exact hval
-  let f : A.ker →ₗ[Geom] ↥(V ⊓ contactAt x v 5032) :=
+  let f : A.ker →ₗ[Geom] ↥(V ⊓ contactAt x v 5160) :=
     (V.subtype ∘ₗ A.ker.subtype).codRestrict _ fun F => Submodule.mem_inf.mpr ⟨F.1.2, hzero F⟩
   have hf : Function.Injective f := by
     intro p q h
     apply Subtype.ext
     apply Subtype.ext
-    have he := congrArg (fun s : ↥(V ⊓ contactAt x v 5032) => (s : PhysicalRow)) h
+    have he := congrArg (fun s : ↥(V ⊓ contactAt x v 5160) => (s : PhysicalRow)) h
     exact he
   have hk := LinearMap.finrank_le_finrank_of_injective (f := f) hf
   have hr := Submodule.finrank_le A.range
   rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hr
   have hnull := LinearMap.finrank_range_add_finrank_ker (K := Geom)
-    (V := ↥V) (V₂ := Fin 10691 → cappedRange b.box.b 5032) A
+    (V := ↥V) (V₂ := Fin 10691 → cappedRange (Low93Node5032.bankBox b).b 5160) A
   unfold codimIn
   omega
 end
@@ -228,8 +395,8 @@ open scoped Polynomial BigOperators
 set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 theorem contact_bound27 : ∀ (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow),
-    Module.Finite Geom V → (∀ F ∈ V, Caps27 b.box F) →
-    codimIn V (contactAt x v 5032) ≤ 10691 * Low93Node5032.nodeRank5032 b := by
+    Module.Finite Geom V → (∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) →
+    codimIn V (contactAt x v 5160) ≤ 10691 * Low93Node5032.nodeRank5032 b := by
   intro b x v V hV hcap
   let : Module.Finite Geom V := hV
   exact (codim_le_cappedRange27 b x v V hcap).trans
@@ -349,14 +516,14 @@ private theorem seedCoeff_eq_zero27 {F : PhysicalRow} (hS : seedDegree F ≤ 152
   exact Polynomial.coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hn)
 private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
     (hS : seedDegree F ≤ 15205)
-    (h : ∀ n : Fin 15206, originAt 5032 (normalize x v (flatCoeff n F)) = 0) :
-    F ∈ contactAt x v 5032 := by
-  apply (mem_contactAt x v F 5032).mpr
+    (h : ∀ n : Fin 15206, originAt 5160 (normalize x v (flatCoeff n F)) = 0) :
+    F ∈ contactAt x v 5160 := by
+  apply (mem_contactAt x v F 5160).mpr
   intro e
   let P := (backwardShift x v F).coeff (e.some.optionElim (e none))
   let E := Polynomial.taylorEquiv x
-  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5032 - 3 * e (some 0))) =
-      Polynomial.X ^ (5032 - 3 * e (some 0)) := by
+  have hE : E ((Polynomial.X - Polynomial.C x) ^ (5160 - 3 * e (some 0))) =
+      Polynomial.X ^ (5160 - 3 * e (some 0)) := by
     have hX : E (Polynomial.X - Polynomial.C x) = Polynomial.X := by
       rw [map_sub]
       change Polynomial.taylor x Polynomial.X - Polynomial.taylor x (Polynomial.C x) = _
@@ -373,11 +540,11 @@ private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
   rw [optionEquivRight_coeff_coeff]
   by_cases hn : e none < 15206
   · have hz := congrArg (fun Q : Flat => Q.coeff (e.some.optionElim i)) (h ⟨e none, hn⟩)
-    change (weightedTruncation contactWeight 5032
+    change (weightedTruncation contactWeight 5160
       (shear (normalize x v (flatCoeff (e none) F)))).coeff (e.some.optionElim i) = 0 at hz
-    have hlt : (e.some.optionElim i).weight contactWeight < 5032 := by
+    have hlt : (e.some.optionElim i).weight contactWeight < 5160 := by
       rw [contactWeight_eq]
-      change i + 3 * e (some 0) < 5032
+      change i + 3 * e (some 0) < 5160
       omega
     rw [coeff_weightedTruncation] at hz
     simpa only [hlt, ite_true] using hz
@@ -387,37 +554,37 @@ private theorem mem_contact_of_origin_eq_zero27 {x v : Geom} {F : PhysicalRow}
       rw [hz, map_zero]
     simp [hz']
 private def nodeInput (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    (hcap : ∀ F ∈ V, Caps27 b.box F) (n : Fin 15206) : V →ₗ[Geom] Capped b.box.b :=
+    (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) (n : Fin 15206) : V →ₗ[Geom] Capped (Low93Node5032.bankBox b).b :=
   ((normalize x v).toLinearMap ∘ₗ flatCoeff n ∘ₗ V.subtype).codRestrict _
-    (fun F => normalize_mem_capped (coeff_mem_capped (hcap F F.2).1 n) x v)
+    (fun F => normalize_mem_capped (coeff_mem_capped94 (b := b) (hcap F F.2).1 n) x v)
 private def nodeMap (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    (hcap : ∀ F ∈ V, Caps27 b.box F) : V →ₗ[Geom] (Fin 15206 → cappedRange b.box.b 5032) :=
+    (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) : V →ₗ[Geom] (Fin 15206 → cappedRange (Low93Node5032.bankBox b).b 5160) :=
   LinearMap.pi fun n =>
-    ((originAt 5032).domRestrict (Capped b.box.b)).rangeRestrict ∘ₗ nodeInput b x v V hcap n
+    ((originAt 5160).domRestrict (Capped (Low93Node5032.bankBox b).b)).rangeRestrict ∘ₗ nodeInput b x v V hcap n
 theorem codim_le_cappedRange27 (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow)
-    [Module.Finite Geom V] (hcap : ∀ F ∈ V, Caps27 b.box F) :
-    codimIn V (contactAt x v 5032) ≤ 15206 * Module.finrank Geom (cappedRange b.box.b 5032) := by
+    [Module.Finite Geom V] (hcap : ∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) :
+    codimIn V (contactAt x v 5160) ≤ 15206 * Module.finrank Geom (cappedRange (Low93Node5032.bankBox b).b 5160) := by
   let A := nodeMap b x v V hcap
-  have hzero (F : A.ker) : (F.1 : PhysicalRow) ∈ contactAt x v 5032 := by
+  have hzero (F : A.ker) : (F.1 : PhysicalRow) ∈ contactAt x v 5160 := by
     apply mem_contact_of_origin_eq_zero27 (hcap F.1 F.1.2).2
     intro n
     have h := congrFun (LinearMap.mem_ker.mp F.2) n
-    have hval := congrArg (fun z : cappedRange b.box.b 5032 => z.val) h
-    change originAt 5032 (normalize x v (flatCoeff n F.1.1)) = 0 at hval
+    have hval := congrArg (fun z : cappedRange (Low93Node5032.bankBox b).b 5160 => z.val) h
+    change originAt 5160 (normalize x v (flatCoeff n F.1.1)) = 0 at hval
     exact hval
-  let f : A.ker →ₗ[Geom] ↥(V ⊓ contactAt x v 5032) :=
+  let f : A.ker →ₗ[Geom] ↥(V ⊓ contactAt x v 5160) :=
     (V.subtype ∘ₗ A.ker.subtype).codRestrict _ fun F => Submodule.mem_inf.mpr ⟨F.1.2, hzero F⟩
   have hf : Function.Injective f := by
     intro p q h
     apply Subtype.ext
     apply Subtype.ext
-    have he := congrArg (fun s : ↥(V ⊓ contactAt x v 5032) => (s : PhysicalRow)) h
+    have he := congrArg (fun s : ↥(V ⊓ contactAt x v 5160) => (s : PhysicalRow)) h
     exact he
   have hk := LinearMap.finrank_le_finrank_of_injective (f := f) hf
   have hr := Submodule.finrank_le A.range
   rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hr
   have hnull := LinearMap.finrank_range_add_finrank_ker (K := Geom)
-    (V := ↥V) (V₂ := Fin 15206 → cappedRange b.box.b 5032) A
+    (V := ↥V) (V₂ := Fin 15206 → cappedRange (Low93Node5032.bankBox b).b 5160) A
   unfold codimIn
   omega
 end
@@ -432,8 +599,8 @@ open scoped Polynomial BigOperators
 set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 theorem contact_bound27 : ∀ (b : Bank) (x v : Geom) (V : Submodule Geom PhysicalRow),
-    Module.Finite Geom V → (∀ F ∈ V, Caps27 b.box F) →
-    codimIn V (contactAt x v 5032) ≤ 15206 * Low93Node5032.nodeRank5032 b := by
+    Module.Finite Geom V → (∀ F ∈ V, Caps27 (Low93Node5032.bankBox b) F) →
+    codimIn V (contactAt x v 5160) ≤ 15206 * Low93Node5032.nodeRank5032 b := by
   intro b x v V hV hcap
   let : Module.Finite Geom V := hV
   exact (codim_le_cappedRange27 b x v V hcap).trans
@@ -529,8 +696,8 @@ open Low6993Fat (Caps27 Source27)
 open scoped Polynomial BigOperators
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 1024
-open K1_13_4_4 (Exponent slotExponent sum_value_choices sum_index_choices sum_odds rank_le_coeffs sum_squares)
-def topSlots (a : ℕ) : ℕ := 15206 * 5671 * (1151 - a)^2
+open K1_13_4_4 (Exponent slotExponent sum_index_choices sum_odds rank_le_coeffs sum_squares)
+def topSlots (a : ℕ) : ℕ := 15206 * 5876 * (1151 - a)^2
 def capSpace27 (a : Shape) : Submodule GenericX GenericRow :=
   capSpace a ⊓
   MvPolynomial.restrictWeightedDegree (Pi.single (none : SeedVar) 1) (Low6993Fat.seedCap a)
@@ -548,9 +715,9 @@ theorem toGeneric_caps27 {a : Shape} {F : PhysicalRow} (h : Caps27 a F) :
   ⟨toGeneric_caps h.1, by rw [seedDegree_toGeneric]; exact h.2⟩
 def layerSpan {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
     (t : ℕ) : Submodule GenericX GenericRow :=
-  Submodule.span GenericX {R | ∃ F, Source27 w P L secondBox t F ∧ toGeneric F = R}
+  Submodule.span GenericX {R | ∃ F, Source27 w P L Low93Node5032.box2 t F ∧ toGeneric F = R}
 theorem layerSpan_caps {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart P}
-    {t : ℕ} {F : GenericRow} (hF : F ∈ layerSpan w P L t) : Caps27 secondBox F := by
+    {t : ℕ} {F : GenericRow} (hF : F ∈ layerSpan w P L t) : Caps27 Low93Node5032.box2 F := by
   apply mem_capSpace27.mp
   apply (Submodule.span_le.mpr ?_) hF
   rintro _ ⟨Q, hQ, rfl⟩
@@ -558,13 +725,13 @@ theorem layerSpan_caps {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChar
 private def slotTuples (a : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   (Finset.Ico a 1151).biUnion (fun k =>
     (Finset.range (2301 - 2*k)).biUnion (fun j =>
-      (Finset.range (6821 - k - j)).biUnion (fun i =>
+      (Finset.range (7026 - k - j)).biUnion (fun i =>
         (Finset.range 15206).image (fun z => (k, j, i, z)))))
 private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
   unfold slotTuples
   calc
     _ ≤ ∑ k ∈ Finset.Ico a 1151, ∑ j ∈ Finset.range (2301 - 2*k),
-        ∑ _ ∈ Finset.range (6821 - k - j), 15206 := by
+        ∑ _ ∈ Finset.range (7026 - k - j), 15206 := by
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun k _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun j _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => ?_)
@@ -573,13 +740,13 @@ private theorem tuples_card (a : ℕ) : (slotTuples a).card ≤ topSlots a := by
       unfold topSlots
       simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
       calc
-        _ = ∑ k ∈ Finset.Ico a 1151, (15206 * 5671) * (2301 - 2*k) := by
+        _ = ∑ k ∈ Finset.Ico a 1151, (15206 * 5876) * (2301 - 2*k) := by
           refine Finset.sum_congr rfl fun k hk => ?_
           have hk' : k ≤ 1150 := by have h := (Finset.mem_Ico.mp hk).2; omega
-          rw [← Finset.sum_mul, sum_value_choices hk']
+          rw [← Finset.sum_mul, R6993FatMoments2297.sum_value_choices2 hk']
           ring
         _ = _ := by rw [← Finset.mul_sum, sum_index_choices]
-private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps27 secondBox R)
+private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps27 Low93Node5032.box2 R)
     {m : Exponent} (hm : m ∈ R.support) (ha : a ≤ m (some 2)) :
     m ∈ (slotTuples a).image slotExponent := by
   classical
@@ -589,12 +756,12 @@ private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps27 secondBox R
     (fun i : SeedVar => i.elim 0 Fin.val) hm).trans hR.1.2.1
   have hz := (MvPolynomial.le_degreeOf_of_mem_support (none : SeedVar) hm).trans hR.2
   have hk := (MvPolynomial.le_degreeOf_of_mem_support (some 2 : SeedVar) hm).trans hR.1.2.2.1
-  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 6820 := by
+  have htotal : m (some 0) + m (some 1) + m (some 2) ≤ 7025 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
-      Fin.sum_univ_succ, secondBox, Nat.add_assoc] using ht
+      Fin.sum_univ_succ, Low93Node5032.box2, Nat.add_assoc] using ht
   have hindex : m (some 1) + 2 * m (some 2) ≤ 2300 := by
     simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fintype.sum_option,
-      Fin.sum_univ_succ, secondBox, Nat.mul_comm] using hj
+      Fin.sum_univ_succ, Low93Node5032.box2, Nat.mul_comm] using hj
   change m (some 2) ≤ 1150 at hk
   change m none ≤ 15205 at hz
   refine Finset.mem_image.mpr ⟨(m (some 2), m (some 1), m (some 0), m none), ?_, ?_⟩
@@ -608,7 +775,7 @@ private theorem exponent_mem {a : ℕ} {R : GenericRow} (hR : Caps27 secondBox R
     | some i => fin_cases i <;> simp [slotExponent]
 theorem count_symbols (a r : ℕ) (e : Fin r → GenericRow) (he : LinearIndependent GenericX e)
     (h : ∀ R ∈ Submodule.span GenericX (Set.range e),
-      Caps27 secondBox R ∧ (R ≠ 0 → a ≤ R.degreeOf (some 2))) :
+      Caps27 Low93Node5032.box2 R ∧ (R ≠ 0 → a ≤ R.degreeOf (some 2))) :
     r ≤ topSlots a := by
   have hc := rank_le_coeffs ((slotTuples a).image slotExponent) e he (by
     intro R hR hn
@@ -628,9 +795,9 @@ theorem count_layer {Γ s} {w : I → K} {P : PoleData Γ s}
   have hspan : Submodule.span GenericX (Set.range e) ≤ layerSpan w P L t :=
     Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hs i)
   exact count_symbols a r e he (fun R hR => ⟨layerSpan_caps (hspan hR), hdeg R (hspan hR)⟩)
-theorem slot_sum : (∑ k ∈ Finset.range 1150, topSlots (1 + k)) = 43773690779644150 := by
+theorem slot_sum : (∑ k ∈ Finset.range 1150, topSlots (1 + k)) = 45356058370867400 := by
   have hs : (∑ k ∈ Finset.range 1150, topSlots (1 + k)) =
-      (15206 * 5671) * ∑ k ∈ Finset.range 1150, (1150 - k)^2 := by
+      (15206 * 5876) * ∑ k ∈ Finset.range 1150, (1150 - k)^2 := by
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
@@ -651,7 +818,7 @@ section
 namespace Low6993FatFactors
 noncomputable section
 open Polynomial K1 K1_13
-open K1_13_4 (ResidueChart PhysicalRow GenericX GenericRow Source secondBox toGeneric)
+open K1_13_4 (ResidueChart PhysicalRow GenericX GenericRow Source toGeneric)
 open K1_13_4_4_1 (Exponent polePower weight)
 open K1_13_4 (SeedVar seedDegree)
 open scoped BigOperators
@@ -681,10 +848,10 @@ open scoped BigOperators
 @[irreducible] def tuples (b j k u : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   (Finset.range (1151-k)).biUnion (fun a =>
     (Finset.range (2301-j-2*a)).biUnion (fun q =>
-      (Finset.range (6821-b-a-q)).biUnion (fun i =>
+      (Finset.range (7026-b-a-q)).biUnion (fun i =>
         (Finset.range (15206-u)).image (fun z => (a,q,i,z)))))
 private theorem exponent_mem {b j k u : ℕ} {m : Exponent}
-    (hB : b + (m (some 0) + m (some 1) + m (some 2)) ≤ 6820)
+    (hB : b + (m (some 0) + m (some 1) + m (some 2)) ≤ 7025)
     (hJ : j + (m (some 1) + 2 * m (some 2)) ≤ 2300)
     (hT : k + m (some 2) ≤ 1150)
     (hU : u + m none ≤ 15205) :
@@ -701,14 +868,14 @@ private theorem quotient_degree (v : SeedVar → ℕ) {D Q : GenericRow}
     (D^n*Q).weightedTotalDegree v = n * D.weightedTotalDegree v + Q.weightedTotalDegree v := by
   rw [weightedTotalDegree_mul v _ _ (pow_ne_zero n hD) hQ, weighted_pow _ _ hD]
 private theorem quotient_caps {D Q : GenericRow} (hD : D ≠ 0) (hQ : Q ≠ 0)
-    {n : ℕ} (hc : Caps27 secondBox (D^n*Q)) :
-    n * jetTotal D + jetTotal Q ≤ 6820 ∧
+    {n : ℕ} (hc : Caps27 Low93Node5032.box2 (D^n*Q)) :
+    n * jetTotal D + jetTotal Q ≤ 7025 ∧
     n * jetIndex D + jetIndex Q ≤ 2300 ∧
     n * D.degreeOf (some 2) + Q.degreeOf (some 2) ≤ 1150 ∧
     n * seedDegree D + seedDegree Q ≤ 15205 := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa only [secondBox, jetTotal, quotient_degree _ hD hQ] using hc.1.1
-  · simpa only [secondBox, jetIndex, quotient_degree _ hD hQ] using hc.1.2.1
+  · simpa only [Low93Node5032.box2, jetTotal, quotient_degree _ hD hQ] using hc.1.1
+  · simpa only [Low93Node5032.box2, jetIndex, quotient_degree _ hD hQ] using hc.1.2.1
   · let v : SeedVar → ℕ := Pi.single (some 2) 1
     have eq := quotient_degree v hD hQ n
     simp only [v, weightedTotalDegree_piSingle] at eq
@@ -760,7 +927,7 @@ private theorem coord_disjoint {α β : Type*} [DecidableEq β]
 theorem sum_axisBox (F : (ℕ × ℕ × ℕ × ℕ) → ℕ) :
     ∑ x ∈ axisBox, F x =
       ∑ k ∈ Finset.range 1151, ∑ j ∈ Finset.range (2301-2*k),
-        ∑ i ∈ Finset.range (6821-k-j), ∑ z ∈ Finset.range 15206, F (k,j,i,z) := by
+        ∑ i ∈ Finset.range (7026-k-j), ∑ z ∈ Finset.range 15206, F (k,j,i,z) := by
   classical
   simp only [axisBox, tuples, Nat.sub_zero]
   rw [Finset.sum_biUnion]
@@ -803,7 +970,7 @@ theorem seed_axisWeight (x : ℕ × ℕ × ℕ × ℕ) :
   simp [axisWeight, seedAxis, slotExponent, Finsupp.weight_apply, Finsupp.sum_fintype,
     Fintype.sum_option]
 private theorem axisBox_mem {m : Exponent}
-    (hB : m (some 0) + m (some 1) + m (some 2) ≤ 6820)
+    (hB : m (some 0) + m (some 1) + m (some 2) ≤ 7025)
     (hJ : m (some 1) + 2 * m (some 2) ≤ 2300)
     (hT : m (some 2) ≤ 1150) (hU : m none ≤ 15205) :
     m ∈ axisBox.image slotExponent := by
@@ -814,21 +981,21 @@ private theorem axisBox_mem {m : Exponent}
 /-
 A simultaneous quotient count. Shifting the jet-index coordinate by a and
 removing d total positions preserves a rectangular seed interval of length
-15206-u. The identity for the remaining jet slots uses the fact d ≤ 4520.
+15206-u. The identity for the remaining jet slots uses the fact d ≤ 4725.
 The top-derivative specialization is adapted from Mahmoud514, PR 812.
 -/
-open K1_13_4_4 (sum_value_choices sum_index_choices)
-def jointSlots (a d u : ℕ) := (15206-u) * (5671 - d) * (1151-a)^2
+open K1_13_4_4 (sum_index_choices)
+def jointSlots (a d u : ℕ) := (15206-u) * (5876 - d) * (1151-a)^2
 private def jointTuples (a d u : ℕ) : Finset (ℕ × ℕ × ℕ × ℕ) :=
   (Finset.Ico a 1151).biUnion (fun k =>
     (Finset.range (2301 - 2*k)).biUnion (fun j =>
-      (Finset.range (6821 - k - j - d)).biUnion (fun i =>
+      (Finset.range (7026 - k - j - d)).biUnion (fun i =>
         (Finset.range (15206-u)).image (fun z => (k, j, i, z)))))
-private theorem slice_card {k d : ℕ} (hk : k ≤ 1150) (hd : d ≤ 4520) :
-    (∑ j ∈ Finset.range (2301 - 2*k), (6821 - k - j - d)) =
-      (2301 - 2*k) * (5671 - d) := by
+private theorem slice_card {k d : ℕ} (hk : k ≤ 1150) (hd : d ≤ 4725) :
+    (∑ j ∈ Finset.range (2301 - 2*k), (7026 - k - j - d)) =
+      (2301 - 2*k) * (5876 - d) := by
   apply Nat.add_right_cancel (m := (2301 - 2*k) * d)
-  rw [← Nat.mul_add, Nat.sub_add_cancel (show d ≤ 5671 by omega), ← sum_value_choices hk]
+  rw [← Nat.mul_add, Nat.sub_add_cancel (show d ≤ 5876 by omega), ← R6993FatMoments2297.sum_value_choices2 hk]
   conv_lhs =>
     rhs
     rw [← Finset.card_range (2301 - 2*k), ← Nat.nsmul_eq_mul, ← Finset.sum_const]
@@ -836,12 +1003,12 @@ private theorem slice_card {k d : ℕ} (hk : k ≤ 1150) (hd : d ≤ 4520) :
   exact Finset.sum_congr rfl fun j hj => by
     have := Finset.mem_range.mp hj
     omega
-private theorem joint_card (a d u : ℕ) (hd : d ≤ 4520) :
+private theorem joint_card (a d u : ℕ) (hd : d ≤ 4725) :
     (jointTuples a d u).card ≤ jointSlots a d u := by
   unfold jointTuples
   calc
     _ ≤ ∑ k ∈ Finset.Ico a 1151, ∑ j ∈ Finset.range (2301 - 2*k),
-        ∑ _ ∈ Finset.range (6821 - k - j - d), (15206-u) := by
+        ∑ _ ∈ Finset.range (7026 - k - j - d), (15206-u) := by
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun k _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun j _ => ?_)
       refine Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => ?_)
@@ -850,7 +1017,7 @@ private theorem joint_card (a d u : ℕ) (hd : d ≤ 4520) :
       unfold jointSlots
       simp only [Finset.sum_const, Finset.card_range, Nat.nsmul_eq_mul]
       calc
-        _ = ∑ k ∈ Finset.Ico a 1151, ((15206-u) * (5671-d)) * (2301 - 2*k) := by
+        _ = ∑ k ∈ Finset.Ico a 1151, ((15206-u) * (5876-d)) * (2301 - 2*k) := by
           refine Finset.sum_congr rfl fun k hk => ?_
           have hk' : k ≤ 1150 := by have h := (Finset.mem_Ico.mp hk).2; omega
           rw [← Finset.sum_mul, slice_card hk' hd]
@@ -863,7 +1030,7 @@ theorem joint_rank {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart P}
       ∀ i, v i ∈ layerSpan w P L t)
     (hdvd : layerSpan w P L t ≤ multiples (D ^ n))
     (hB : a + d ≤ n * jetTotal D) (hJ : 2*a ≤ n * jetIndex D)
-    (hS : u ≤ n*seedDegree D) (hd : d ≤ 4520) :
+    (hS : u ≤ n*seedDegree D) (hd : d ≤ 4725) :
     r ≤ jointSlots a d u := by
   classical
   obtain ⟨q, hli, hmap⟩ := independent_quotients hb hdvd
@@ -902,7 +1069,7 @@ theorem axis_rank {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart P}
       ∀ i, u i ∈ layerSpan w P L t)
     (hdvd : layerSpan w P L t ≤ multiples (D ^ n))
     (v : SeedVar → ℕ) (V : ℕ)
-    (fit : ∀ R : GenericRow, Caps27 secondBox R → R.weightedTotalDegree v ≤ V) :
+    (fit : ∀ R : GenericRow, Caps27 Low93Node5032.box2 R → R.weightedTotalDegree v ≤ V) :
     r ≤ (axisBox.filter (fun x => n * D.weightedTotalDegree v + axisWeight v x ≤ V)).card := by
   classical
   obtain ⟨q, hli, hmap⟩ := independent_quotients hb hdvd
@@ -947,7 +1114,7 @@ private theorem seed_of_dvd {F Q : GenericRow} {cap : ℕ} (hF : F ≠ 0) (hs : 
       (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
 theorem factor_pair27 (allow:ℕ)
     (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
-    (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
+    (hFCap : Caps27 Low93Node5032.box1 F) (hGCap : Caps27 Low93Node5032.box2 G)
     (hfixed : ∀ A, FactorsFor false A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
       jetTotal (factorProduct A) ≤ 64 ∧ jetIndex (factorProduct A) ≤ 17)
     (hmoving : ∀ A, FactorsFor true A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
@@ -1111,7 +1278,7 @@ structure PaddedPair27 (F G : GenericRow) where
   degree_left : (asSeedPoly (pad F a)).natDegree = 10690
   degree_right : (asSeedPoly (pad G b)).natDegree = 15205
   nonzero : seedResultant27 (pad F a) (pad G b) ≠ 0
-  total : (seedResultant27 (pad F a) (pad G b)).totalDegree ≤ 176132545
+  total : (seedResultant27 (pad F a) (pad G b)).totalDegree ≤ 181577865
   index : lowerIndex (seedResultant27 (pad F a) (pad G b)) ≤ 59558500
   keeps_order : ∀ z y, PairOrders F G z y → PairOrders (pad F a) (pad G b) z y
 private theorem pad_degree27 {cap : ℕ} (F : GenericRow) (hF : F ≠ 0)
@@ -1164,15 +1331,14 @@ theorem padding_exists27 {F G : GenericRow} (hF : F ≠ 0) (hG : G ≠ 0)
   intro hz
   exact hn ((congrArg toFiber hz).trans (map_zero _))
 theorem padded27 {F G : GenericRow} (hF : F ≠ 0) (hG : G ≠ 0) (hp : IsRelPrime F G)
-    (hf : Low6993Fat.Caps27 firstBox F) (hg : Low6993Fat.Caps27 secondBox G) :
+    (hf : Low6993Fat.Caps27 Low93Node5032.box1 F) (hg : Low6993Fat.Caps27 Low93Node5032.box2 G) :
     Nonempty (PaddedPair27 F G) := by
   obtain ⟨a, b, ha, hb, hn⟩ := padding_exists27 hF hG hp (hf.2.trans (by decide)) (hg.2.trans (by decide))
   refine ⟨⟨a, b, ha, hb, hn, ?_, ?_, ?_⟩⟩
   · have h := deg_resultant (1 : Fin 3 → ℕ) (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
-      10690 15205 6789 6820 (fun i => (deg_pad_coeff _ F a i).trans hf.1.1)
+      10690 15205 7003 7025 (fun i => (deg_pad_coeff _ F a i).trans hf.1.1)
       (fun i => (deg_pad_coeff _ G b i).trans hg.1.1)
-    simpa only [MvPolynomial.weightedTotalDegree_one, seedResultant27,
-      ← Nat.mul_add, Nat.add_comm 6820 6789] using h.trans_eq (by norm_num)
+    simpa only [MvPolynomial.weightedTotalDegree_one, seedResultant27] using h.trans_eq (by norm_num)
   · have h := deg_resultant Fin.val (asSeedPoly (pad F a)) (asSeedPoly (pad G b))
       10690 15205 2300 2300 (fun i => (deg_pad_coeff _ F a i).trans hf.1.2.1)
       (fun i => (deg_pad_coeff _ G b i).trans hg.1.2.1)
@@ -1188,3 +1354,261 @@ end Merged_Low6993FatPadding
 #print axioms Low6993FatBank32000Seed.contact_bound27
 #print axioms Low6993FatFactors.factor_pair27
 #print axioms Low6993Fat.padded27
+
+section Low6994PolePower2Section
+set_option autoImplicit false
+set_option Elab.async false
+namespace Low6994PolePower2
+noncomputable section
+open Polynomial K1 K1_13 K1_13_4 K1_13_4_4_1
+open K1_13_4_4 (toGeneric_injective)
+open scoped BigOperators
+set_option maxHeartbeats 1500000
+set_option backward.isDefEq.respectTransparency false
+
+abbrev polePower2 : ℕ := Low93Node5032.box2.b + Low93Node5032.box2.j
+
+private def boundaryDegree2 (h t : ℕ) (m : Exponent) : ℕ :=
+  t + polePower2 * h - weight h m
+
+def boundary2 (h t : ℕ) : PhysicalRow →ₗ[Geom] (Exponent → Geom) :=
+  LinearMap.pi fun m => (Polynomial.lcoeff Geom (boundaryDegree2 h t m)).comp
+    ((MvPolynomial.lcoeff (Polynomial Geom) m).restrictScalars Geom)
+
+private theorem boundary2_apply (h t : ℕ) (F : PhysicalRow) (m : Exponent) :
+    boundary2 h t F m = (F.coeff m).coeff (boundaryDegree2 h t m) := rfl
+
+theorem below_boundary2 {h t : ℕ} {F : PhysicalRow}
+    (hF : TrueCut h (t + polePower2 * h) F) (hz : boundary2 h t F = 0)
+    (m : Exponent) (hm : m ∈ F.support) :
+    (F.coeff m).natDegree + weight h m < t + polePower2 * h := by
+  have hle : (F.coeff m).natDegree + weight h m ≤ t + polePower2 * h := hF m hm
+  by_contra! hn
+  have heq : (F.coeff m).natDegree = boundaryDegree2 h t m := by
+    unfold boundaryDegree2
+    omega
+  have h := congrFun hz m
+  rw [boundary2_apply, ← heq, coeff_natDegree] at h
+  exact (leadingCoeff_ne_zero.mpr (MvPolynomial.mem_support_iff.mp hm)) h
+
+theorem independent_generic2 {ι : Type*} [Fintype ι] {h t : ℕ} (e : ι → PhysicalRow)
+    (hcut : ∀ i, TrueCut h (t + polePower2 * h) (e i))
+    (he : LinearIndependent Geom (fun i => boundary2 h t (e i))) :
+    LinearIndependent GenericX (fun i => toGeneric (e i)) := by
+  apply (LinearIndependent.iff_fractionRing (Polynomial Geom) GenericX).mp
+  let f : PhysicalRow →ₗ[(Polynomial Geom)] GenericRow :=
+    (MvPolynomial.mapAlgHom (Algebra.ofId (Polynomial Geom) GenericX)).toLinearMap
+  suffices hi : LinearIndependent (Polynomial Geom) e from
+    hi.map' f (LinearMap.ker_eq_bot.mpr toGeneric_injective)
+  classical
+  rw [Fintype.linearIndependent_iff] at he ⊢
+  intro c hc j
+  by_contra hj
+  let n := Finset.univ.sup (fun i => (c i).natDegree)
+  have hn (i : ι) : (c i).natDegree ≤ n :=
+    Finset.le_sup (f := fun i => (c i).natDegree) (Finset.mem_univ i)
+  have hd (i : ι) (m : Exponent) : ((e i).coeff m).natDegree ≤ boundaryDegree2 h t m := by
+    by_cases hm : m ∈ (e i).support
+    · have hh : ((e i).coeff m).natDegree + weight h m ≤ _ := hcut i m hm
+      unfold boundaryDegree2
+      omega
+    · simp [MvPolynomial.notMem_support_iff.mp hm]
+  have hz : (∑ i, (c i).coeff n • boundary2 h t (e i)) = 0 := by
+    funext m
+    simpa only [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, smul_eq_mul,
+      Polynomial.finsetSum_coeff, coeff_mul_add_eq_of_natDegree_le (hn _) (hd _ m),
+      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, Polynomial.coeff_zero,
+      Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, boundary2_apply]
+      using congrArg (fun F : PhysicalRow => (F.coeff m).coeff (n + boundaryDegree2 h t m)) hc
+  have hlt (i : ι) (hi : c i ≠ 0) : (c i).natDegree < n :=
+    lt_of_le_of_ne (hn i) (fun h => hi (leadingCoeff_eq_zero.mp (by
+      rw [← coeff_natDegree, h, he _ hz i])))
+  have hpos := (Nat.zero_le _).trans_lt (hlt j hj)
+  have hle : n ≤ n - 1 := Finset.sup_le fun i _ => by
+    by_cases hi : c i = 0
+    · simp [hi]
+    · have hh := hlt i hi
+      omega
+  omega
+
+private def Bound2 (d : ℕ) (F : RawRow) : Prop := ∀ m, (F.coeff m).natDegree ≤ d
+private theorem bound2_C {p : (Polynomial GenericSeed)} {d : ℕ} (hp : p.natDegree ≤ d) :
+    Bound2 d (MvPolynomial.C p) := by
+  classical
+  intro m; rw [MvPolynomial.coeff_C]; split; exact hp; simp
+private theorem bound2_mul {d e : ℕ} {F G : RawRow} (hF : Bound2 d F) (hG : Bound2 e G) :
+    Bound2 (d + e) (F * G) := by
+  classical
+  intro m; rw [MvPolynomial.coeff_mul]
+  apply natDegree_sum_le_of_forall_le; intro p _
+  exact natDegree_mul_le.trans (Nat.add_le_add (hF p.1) (hG p.2))
+private theorem bound2_sum {ι : Type*} (S : Finset ι) (F : ι → RawRow) {d : ℕ}
+    (hF : ∀ i ∈ S, Bound2 d (F i)) : Bound2 d (∑ i ∈ S, F i) := by
+  intro m; rw [MvPolynomial.coeff_sum]
+  apply natDegree_sum_le_of_forall_le; exact fun i hi => hF i hi m
+private theorem bound2_pow {d : ℕ} {F : RawRow} (hF : Bound2 d F) (n : ℕ) :
+    Bound2 (n * d) (F ^ n) := by
+  induction n with
+  | zero => simpa only [pow_zero, Nat.zero_mul, ← MvPolynomial.C_1] using
+      (bound2_C (p := (1 : (Polynomial GenericSeed))) (by simp) : Bound2 0 _)
+  | succ n ih => simpa only [pow_succ, Nat.succ_mul] using bound2_mul ih hF
+private theorem bound2_prod {ι : Type*} (S : Finset ι) (d : ι → ℕ) (F : ι → RawRow)
+    (hF : ∀ i ∈ S, Bound2 (d i) (F i)) : Bound2 (∑ i ∈ S, d i) (∏ i ∈ S, F i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simpa only [Finset.sum_empty, Finset.prod_empty, ← MvPolynomial.C_1] using
+      (bound2_C (p := (1 : (Polynomial GenericSeed))) (by simp) : Bound2 0 _)
+  | insert i S hi ih =>
+    rw [Finset.sum_insert hi, Finset.prod_insert hi]
+    exact bound2_mul (hF i (Finset.mem_insert_self ..))
+      (ih fun j hj => hF j (Finset.mem_insert_of_mem hj))
+private theorem bound2_X (j : Fin 3) : Bound2 0 (MvPolynomial.X j) := by
+  classical
+  intro m; rw [MvPolynomial.coeff_X]; split <;> simp
+private theorem lift_degree2 (p : (Polynomial Geom)) : (K1_13_4.liftX p).natDegree = p.natDegree :=
+  natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective Geom GenericSeed) p
+private theorem restore_degree2 {Γ s} (P : PoleData Γ s) (L : ResidueChart P)
+    {T : ℕ} {F : PhysicalRow} (hF : TrueCut P.H.natDegree T F) :
+    Bound2 T (restore P L F) := by
+  classical
+  let h := P.H.natDegree
+  have hres : (genericResidue L.numerator L.denominator).natDegree ≤ h :=
+    ((natDegree_C_mul_le _ _).trans (natDegree_map_le.trans (Nat.le_of_lt L.small)))
+  let v : SeedVar → ℕ := fun i => i.elim 0 (fun _ => h)
+  let g : SeedVar → RawRow := fun i => i.elim
+    (MvPolynomial.C (Polynomial.C (algebraMap (Polynomial Geom) GenericSeed Polynomial.X)))
+    (restoredJet P L)
+  have hg (i : SeedVar) : Bound2 (v i) (g i) := by
+    cases i with
+    | none => exact bound2_C (by simp)
+    | some i =>
+      change Bound2 h (restoredJet P L i)
+      unfold restoredJet
+      have hs : Bound2 h (∑ j : Fin 3, if j.val ≤ i.val then
+          MvPolynomial.C (hasseDeriv (i.val - j.val) (K1_13_4.liftX P.H)) *
+            MvPolynomial.X j else 0) := by
+        apply bound2_sum
+        intro j _
+        split
+        · simpa only [Nat.add_zero] using bound2_mul
+            (bound2_C ((natDegree_hasseDeriv_le _ _).trans (by rw [lift_degree2]; omega)))
+            (bound2_X j)
+        · intro m; simp
+      intro m
+      change ((MvPolynomial.C _ + _ : RawRow).coeff m).natDegree ≤ h
+      simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      exact natDegree_add_le _ _ |>.trans (max_le
+        (bound2_C ((natDegree_hasseDeriv_le _ _).trans ((Nat.sub_le _ _).trans hres)) m) (hs m))
+  change Bound2 T (MvPolynomial.eval₂ _ g F)
+  rw [MvPolynomial.eval₂_eq]
+  apply bound2_sum
+  intro a ha m
+  have hp := bound2_prod a.support (fun i => a i * v i) (fun i => g i ^ a i)
+    (fun i _ => bound2_pow (hg i) (a i))
+  have hdeg := bound2_mul (bound2_C (p := (F.coeff a).map (algebraMap Geom GenericSeed))
+    (d := (F.coeff a).natDegree) natDegree_map_le) hp m
+  apply hdeg.trans
+  refine (Nat.add_le_add_left ?_ _).trans (hF a ha)
+  change _ ≤ weight h a
+  unfold weight Finsupp.sum
+  apply Finset.sum_le_sum
+  intro i _
+  cases i with
+  | none => simp [v]
+  | some i =>
+    change a (some i) * h ≤ (131071 + h - i.val) * a (some i)
+    rw [Nat.mul_comm (a (some i))]
+    exact Nat.mul_le_mul_right _ (by omega)
+private abbrev RestoredField2 := FractionRing ((Polynomial GenericSeed))
+private abbrev A2 := MvPolynomial (Fin 3) RestoredField2
+private abbrev intoField2 : (Polynomial GenericSeed) →+* RestoredField2 := algebraMap _ _
+private def beforeJets2 : PhysicalRow →+* A2 :=
+  (MvPolynomial.map intoField2).comp
+    ((MvPolynomial.map ((Polynomial.mapRingHom (algebraMap (Polynomial Geom) GenericSeed)).comp
+      (Bivariate.swap (R := Geom)).toRingHom)).comp
+      (MvPolynomial.optionEquivRight (Polynomial Geom) (Fin 3)).toRingHom)
+private theorem beforeJets2_injective : Function.Injective beforeJets2 := by
+  have hcoeff : Function.Injective ((Polynomial.mapRingHom (algebraMap (Polynomial Geom) GenericSeed)).comp
+      (Bivariate.swap (R := Geom)).toRingHom) :=
+    (Polynomial.map_injective _ (IsFractionRing.injective (Polynomial Geom) GenericSeed)).comp
+      Bivariate.swap.injective
+  exact (MvPolynomial.map_injective _ (IsFractionRing.injective (Polynomial GenericSeed) RestoredField2)).comp
+    ((MvPolynomial.map_injective _ hcoeff).comp
+      (MvPolynomial.optionEquivRight (Polynomial Geom) (Fin 3)).injective)
+private theorem restored2_injective {Γ s} (P : PoleData Γ s) (L : ResidueChart P) :
+    Function.Injective (restored P L) := by
+  let c (p : (Polynomial GenericSeed)) : A2 := MvPolynomial.C (intoField2 p)
+  let cInv : A2 := MvPolynomial.C ((intoField2 (K1_13_4.liftX P.H))⁻¹)
+  let H (i : ℕ) := c (hasseDeriv i (K1_13_4.liftX P.H))
+  let R (i : ℕ) := c (hasseDeriv i (genericResidue L.numerator L.denominator))
+  let u₀ := cInv * (MvPolynomial.X 0 - R 0)
+  let u₁ := cInv * (MvPolynomial.X 1 - R 1 - H 1 * u₀)
+  let u₂ := cInv * (MvPolynomial.X 2 - R 2 - H 2 * u₀ - H 1 * u₁)
+  let u : Fin 3 → A2 := ![u₀, u₁, u₂]
+  let back : RawRow →+* A2 := MvPolynomial.eval₂Hom (MvPolynomial.C.comp intoField2) u
+  have hH : intoField2 (K1_13_4.liftX P.H) ≠ 0 := by
+    simpa only [intoField2, K1_13_4.liftX, map_zero] using
+      (IsFractionRing.injective (Polynomial GenericSeed) RestoredField2).ne
+        ((P.monic.map (algebraMap Geom GenericSeed)).ne_zero)
+  have hc : H 0 * cInv = 1 := by simp [H, c, cInv, ← map_mul, hH]
+  have hcancel (y : A2) : H 0 * (cInv * y) = y := by rw [← mul_assoc, hc, one_mul]
+  have hc_back (p : (Polynomial GenericSeed)) : back (MvPolynomial.C p) = c p := by simp [back, c]
+  have hu (i : Fin 3) : back (restoredJet P L i) = MvPolynomial.X i := by
+    have hterm (j : Fin 3) : back (if j.val ≤ i.val then
+        MvPolynomial.C (hasseDeriv (i.val - j.val) (K1_13_4.liftX P.H)) * MvPolynomial.X j
+        else 0) = if j.val ≤ i.val then H (i.val - j.val) * u j else 0 := by
+      split
+      · rw [map_mul, hc_back]; simp [back, H]
+      · simp
+    simp only [restoredJet, map_add, map_sum, hterm, hc_back]
+    change R i.val + (∑ j : Fin 3, if j.val ≤ i.val then H (i.val - j.val) * u j else 0) = _
+    fin_cases i <;> norm_num [Fin.sum_univ_three, u, u₀, u₁, u₂, hcancel]
+  have hopt (F : PhysicalRow) :
+      (MvPolynomial.optionEquivRight (Polynomial Geom) (Fin 3)).toRingHom F =
+        MvPolynomial.optionEquivRight (Polynomial Geom) (Fin 3) F := rfl
+  have hswap (p : (Polynomial (Polynomial Geom))) :
+      (Bivariate.swap (R := Geom)).toRingHom p = Bivariate.swap p := rfl
+  have hcomp : back.comp (restored P L) = beforeJets2 := by
+    apply MvPolynomial.ringHom_ext
+    · intro p
+      simp only [beforeJets2, RingHom.comp_apply, hopt, hswap, MvPolynomial.optionEquivRight_C,
+        MvPolynomial.map_C, Polynomial.Bivariate.swap_C, Polynomial.coe_mapRingHom,
+        Polynomial.map_map, restored, MvPolynomial.eval₂Hom_C, hc_back]
+      rfl
+    · rintro (_ | i)
+      · simp [beforeJets2, restored, hc_back, c, Bivariate.swap_Y]
+      · simp only [RingHom.comp_apply, restored, MvPolynomial.eval₂Hom_X', Option.elim_some, hu,
+          beforeJets2, hopt, MvPolynomial.optionEquivRight_X_some, MvPolynomial.map_X]
+  intro F G h
+  apply beforeJets2_injective
+  rw [← hcomp]
+  exact congrArg back h
+
+set_option maxRecDepth 4096 in
+theorem endpoint2 (Γ : Finset K) (s : K → (Polynomial K)) (P : PoleData Γ s) (L : ResidueChart P)
+    (F : PhysicalRow) (hcut : ∀ m ∈ F.support, (F.coeff m).natDegree + weight P.H.natDegree m <
+      polePower2 * P.H.natDegree)
+    (hpole : (MvPolynomial.C (K1_13_4.liftX P.H)) ^ polePower2 ∣ restore P L F) : F = 0 := by
+  apply restored2_injective P L
+  rw [map_zero, restored_apply]
+  have hd := restore_degree2 P L (T := polePower2 * P.H.natDegree - 1)
+    (F := F) (fun m hm => Nat.le_sub_one_of_lt (hcut m hm))
+  rw [← map_pow] at hpole
+  obtain ⟨Q, hQ⟩ := hpole
+  apply MvPolynomial.ext
+  intro m
+  change (restore P L F).coeff m = 0
+  by_contra hn
+  have hcoeff : K1_13_4.liftX P.H ^ polePower2 ∣ (restore P L F).coeff m := by
+    rw [hQ, MvPolynomial.coeff_C_mul]
+    exact dvd_mul_right _ _
+  have hle := natDegree_le_of_dvd hcoeff hn
+  have hmon : (K1_13_4.liftX P.H).Monic := P.monic.map (algebraMap Geom GenericSeed)
+  rw [hmon.natDegree_pow, lift_degree2] at hle
+  have hpos : 0 < polePower2 * P.H.natDegree :=
+    Nat.mul_pos (by decide) P.small.1
+  exact (Nat.not_le_of_lt (Nat.sub_lt hpos Nat.zero_lt_one)) (hle.trans (hd m))
+
+end
+end Low6994PolePower2
+end Low6994PolePower2Section

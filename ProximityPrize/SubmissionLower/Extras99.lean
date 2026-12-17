@@ -24,15 +24,15 @@ open scoped BigOperators
 
 variable {w:I → K} {Γ: Finset K} {s:K → Polynomial K}
 abbrev Agree99 (w:I → K) (Γ:Finset K) (s:K → Polynomial K) :=
-  ∀ γ ∈ Γ,∃ T:Finset I,179506 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i
+  ∀ γ ∈ Γ,∃ T:Finset I,179497 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i
 
 theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
-    (hh:P.H.natDegree ≤ 2411) {i r n c t:ℕ}
+    (hh:P.H.natDegree ≤ 2403) {i r n c t:ℕ}
     (f:GenericRow) (hi:Irreducible f) (ha:0 < jetTotal f)
     (hu:0 < seedDegree f) (hj:jetIndex f=2)
     (ht:conditions99 (jetTotal f) (seedDegree f) i r n c t) :
     ∃ Q : Lower, Q ≠ 0 ∧
-      176132545+Q.totalDegree ≤ largeMax99 i ∧
+      181577865+Q.totalDegree ≤ largeMax99 i ∧
       59558500+lowerIndex Q ≤ largeIdx99 i ∧
       ∀ γ ∈ Γ,
         MvPolynomial.eval (atPoint (inclConst (P.z γ)) (trajectory (extend (s γ)))) f = 0 →
@@ -41,7 +41,7 @@ theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
   obtain ⟨_,_,_,hrn,hbnd,hjnd,acc,cost,low,_⟩:=ht
   have rank := second99 w P L hh acc
   obtain ⟨Q,hQ,havoid⟩ :
-      ∃ Q ∈ filteredRows w P L 2411 t,¬ f ∣ toGeneric Q := by
+      ∃ Q ∈ filteredRows w P L 2403 t,¬ f ∣ toGeneric Q := by
     by_contra! h
     have hh:=single99 (plan99 t c) rank hi ha hu h
     have hn:=hh.mix rfl (jetTotal f-1) 2 (seedDegree f) hu le_rfl (by omega) hj.ge le_rfl
@@ -50,16 +50,16 @@ theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
     exact (not_lt_of_ge low) hn
   let G:=toGeneric Q
   have hrel:IsRelPrime f G:=hi.isRelPrime_iff_not_dvd.mpr havoid
-  have caps:Caps27 secondBox G:=necessary_caps (plan99 t c) hQ
-  have hb:jetTotal G≤6820:=caps.1.1
+  have caps:Caps27 Low93Node5032.box2 G:=necessary_caps (plan99 t c) hQ
+  have hb:jetTotal G≤7025:=caps.1.1
   have hJ:jetIndex G≤2300:=caps.1.2.1
   have hs:seedDegree G≤15205:=caps.2
   let R:=actualSeedResultant f G
   obtain ⟨htot,hind⟩:=K1_13_4_5_2.proof f G
   refine ⟨R^n,pow_ne_zero _ (actual_resultant_ne_zero hi hu hrel),?_,?_,?_⟩
-  · have H:R.totalDegree ≤ 6820*seedDegree f+jetTotal f*15205:=by
+  · have H:R.totalDegree ≤ 7025*seedDegree f+jetTotal f*15205:=by
       refine htot.trans ?_
-      rw [mul_comm 6820,mul_comm (jetTotal f) 15205,add_comm (seedDegree f*6820)]
+      rw [mul_comm 7025,mul_comm (jetTotal f) 15205,add_comm (seedDegree f*7025)]
       exact Nat.add_le_add (Nat.mul_le_mul_right _ hs) (Nat.mul_le_mul_left _ hb)
     refine le_trans (Nat.add_le_add_left ?_ _) hbnd
     exact (MvPolynomial.totalDegree_pow R n).trans (by rw [mul_comm];exact Nat.mul_le_mul_right _ H)
@@ -71,9 +71,9 @@ theorem extra99 (hw:Agree99 w Γ s) (P:PoleData Γ s) (L:ResidueChart P)
     rw [lowerIndex_eq_weighted] at H ⊢
     exact (MvPolynomial.weightedTotalDegree_pow_le _ R n).trans (by rw [mul_comm];exact Nat.mul_le_mul_right _ H)
   · intro γ hγ hz
-    let d:=903274192-t
+    let d:=926204520-t
     have ord:=filtered_order_80L (d:=d) hw P L hh (by unfold d;omega) Q hQ hγ
-    have ho:=aux_order99 2411 f G (inclConst (P.z γ)) (trajectory (extend (s γ)))
+    have ho:=aux_order99 2403 f G (inclConst (P.z γ)) (trajectory (extend (s γ)))
       (by decide) (by decide) hu hz r d (by unfold d;omega) ord
     have hmem:=lower_order_mem ho
     apply Ideal.pow_le_pow_right hrn

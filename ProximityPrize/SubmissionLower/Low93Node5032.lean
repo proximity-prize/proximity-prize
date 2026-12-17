@@ -2,15 +2,17 @@ import ProximityPrize.SubmissionLower.Fast075
 import ProximityPrize.SubmissionLower.Fast076
 
 /-!
-Multiplicity-5032 node-rank bounds and multiplicity-independent restoration lemma
-for the 69.93 low window (`1..2411`, `A = 179,506`, `H = 34,203`), leaving shared
-modules `Fast050`, `Fast074`, `Fast075`, `Fast076`, and `FrontBranch3` untouched.
+Multiplicity-5160 node-rank bounds and multiplicity-independent restoration lemma
+for the 69.94 low window (`1..2403`, `A = 179,497`, `H = 34,221`, `B = (7003, 7025)`,
+`U = (10690, 15205)`), leaving shared modules `Fast050`, `Fast074`, `Fast075`, `Fast076`,
+and `FrontBranch3` untouched.
 
 Provenance & Credits:
-- Multiplicity-5032 grade totals (`10861223999654`, `10861479166272`) and 250-wide
-  middle window values adapted from `gunjoh001`'s Apache-2.0 submission
+- Adapted from `gunjoh001`'s Apache-2.0 submission
   `c11d6c77-7fbc-45c1-8195-5d4181863d49` (commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6).
 - Multiplicity-independent restoration helper adapted from `K1_13_4_3_2` in `Fast075.lean`.
+- `plane_rank_le_any` adapted verbatim from `K1_13_4_2_2.plane_rank_le` in `Fast050.lean`
+  (dropping unused `_hq : q < 6821`).
 -/
 
 set_option autoImplicit false
@@ -18,54 +20,96 @@ set_option Elab.async false
 
 namespace Low93Node5032
 
+abbrev box1 : K1_13.Shape := ⟨7003, 2300, 1150⟩
+abbrev box2 : K1_13.Shape := ⟨7025, 2300, 1150⟩
+
+abbrev bankBox : K1_13_4_2.Bank → K1_13.Shape
+  | .first => box1
+  | .second => box2
+
 section Grades5032
 open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_2 Finset
 open scoped BigOperators
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 20000
 
+private theorem plane_rank_le_any {m : ℕ} (h1 : K1_13_4_2_2.c1) (h2 : K1_13_4_2_2.c2 m) {q k : ℕ}
+    (p : Powers) :
+    Module.finrank Geom (LinearMap.range (planeContact q (offset k) m)) ≤ blockBound q (offset k) p m := by
+  let f := planeContact q (offset k) m
+  by_cases hcut : planeOrder q (offset k) m ≤ 0
+  · have hz : f = 0 := by
+      ext L : 1
+      change MvPolynomial.weightedTruncation (![2, 0, 1] : Fin 3 → ℕ)
+        (planeOrder q (offset k) m).toNat (MvPolynomial.bind₁ planeImage (L : Plane)) = 0
+      apply (MvPolynomial.weightedTruncation_eq_zero_iff _ _ _).mpr
+      simp [Int.toNat_of_nonpos hcut]
+    change Module.finrank Geom (LinearMap.range f) ≤ _
+    simp [hz, blockBound, hcut]
+  have hdim := f.finrank_range_add_finrank_ker
+  have hcols := h1 q k
+  have hshift := h2 q k p
+  have hbase := h2 q k (fun _ => 0)
+  have hdeg : remainingDegree q (fun _ => 0) = residualDegree q := by simp [remainingDegree]
+  have hflag : (remainingFlagAt m q (offset k) (fun _ => 0)) = (initialFlagAt m q (offset k)) := by
+    funext i
+    simp only [remainingFlagAt, Nat.cast_zero, zero_mul, Finset.sum_const_zero, sub_zero]
+  rw [hdeg, hflag] at hbase
+  change _ ≤ (Module.finrank Geom (LinearMap.ker f) : ℤ) at hshift hbase
+  have hlower := max_le (Int.natCast_nonneg (Module.finrank Geom (LinearMap.ker f)))
+    (max_le hbase hshift)
+  change Module.finrank Geom (LinearMap.range f) ≤ _
+  unfold blockBound
+  simp only [hcut, ite_false]
+  have hbound : (Module.finrank Geom (LinearMap.range f) : ℤ) ≤
+      columnCount q (offset k) -
+        max 0 (max (kernelLower (residualDegree q) (initialFlagAt m q (offset k)))
+          (kernelLower (remainingDegree q p) (remainingFlagAt m q (offset k) p))) := by
+    omega
+  simpa using Int.toNat_le_toNat hbound
+
 private theorem totalAt_add_5032 (s a b : ℕ) :
-    K1_13_4_2_2_5.totalAt 5032 s (a + b) =
-      K1_13_4_2_2_5.totalAt 5032 s a + K1_13_4_2_2_5.totalAt 5032 (s + a) b := by
+    K1_13_4_2_2_5.totalAt 5160 s (a + b) =
+      K1_13_4_2_2_5.totalAt 5160 s a + K1_13_4_2_2_5.totalAt 5160 (s + a) b := by
   induction b with
   | zero => simp [K1_13_4_2_2_5.totalAt]
   | succ b ih =>
-    change K1_13_4_2_2_5.totalAt 5032 s (a + b) + K1_13_4_2_2_5.offsetTotalAt 5032 (s + (a + b)) =
-      K1_13_4_2_2_5.totalAt 5032 s a +
-        (K1_13_4_2_2_5.totalAt 5032 (s + a) b + K1_13_4_2_2_5.offsetTotalAt 5032 (s + a + b))
+    change K1_13_4_2_2_5.totalAt 5160 s (a + b) + K1_13_4_2_2_5.offsetTotalAt 5160 (s + (a + b)) =
+      K1_13_4_2_2_5.totalAt 5160 s a +
+        (K1_13_4_2_2_5.totalAt 5160 (s + a) b + K1_13_4_2_2_5.offsetTotalAt 5160 (s + a + b))
     rw [ih, Nat.add_assoc s a b, add_assoc]
 
-private theorem win0  : K1_13_4_2_2_5.totalAt 5032 0    250 = 95081113000  := by decide +kernel
-private theorem win1  : K1_13_4_2_2_5.totalAt 5032 250  250 = 270227925500 := by decide +kernel
-private theorem win2  : K1_13_4_2_2_5.totalAt 5032 500  250 = 423409305575 := by decide +kernel
-private theorem win3  : K1_13_4_2_2_5.totalAt 5032 750  250 = 537897297797 := by decide +kernel
-private theorem win4  : K1_13_4_2_2_5.totalAt 5032 1000 250 = 594520138900 := by decide +kernel
-private theorem win5  : K1_13_4_2_2_5.totalAt 5032 1250 250 = 604398793250 := by decide +kernel
-private theorem win6  : K1_13_4_2_2_5.totalAt 5032 1500 250 = 578295246375 := by decide +kernel
-private theorem win7  : K1_13_4_2_2_5.totalAt 5032 1750 250 = 525041308875 := by decide +kernel
-private theorem win8  : K1_13_4_2_2_5.totalAt 5032 2000 250 = 453426043250 := by decide +kernel
-private theorem win9  : K1_13_4_2_2_5.totalAt 5032 2250 250 = 372373871400 := by decide +kernel
-private theorem win10 : K1_13_4_2_2_5.totalAt 5032 2500 250 = 289580483784 := by decide +kernel
-private theorem win11 : K1_13_4_2_2_5.totalAt 5032 2750 250 = 210363244500 := by decide +kernel
-private theorem win12 : K1_13_4_2_2_5.totalAt 5032 3000 250 = 145557432000 := by decide +kernel
-private theorem win13 : K1_13_4_2_2_5.totalAt 5032 3250 250 = 95665682000  := by decide +kernel
-private theorem win14 : K1_13_4_2_2_5.totalAt 5032 3500 250 = 58734869500  := by decide +kernel
-private theorem win15 : K1_13_4_2_2_5.totalAt 5032 3750 250 = 32811869500  := by decide +kernel
-private theorem win16 : K1_13_4_2_2_5.totalAt 5032 4000 250 = 15943557000  := by decide +kernel
-private theorem win17 : K1_13_4_2_2_5.totalAt 5032 4250 250 = 6176807000   := by decide +kernel
-private theorem win18 : K1_13_4_2_2_5.totalAt 5032 4500 250 = 1558494500   := by decide +kernel
-private theorem win19 : K1_13_4_2_2_5.totalAt 5032 4750 250 = 135494500    := by decide +kernel
-private theorem win20 : K1_13_4_2_2_5.totalAt 5032 5000 32  = 27744        := by decide +kernel
+private theorem win0  : K1_13_4_2_2_5.totalAt 5160 0    250 = 99535865000  := by decide +kernel
+private theorem win1  : K1_13_4_2_2_5.totalAt 5160 250  250 = 282888677500 := by decide +kernel
+private theorem win2  : K1_13_4_2_2_5.totalAt 5160 500  250 = 443276057575 := by decide +kernel
+private theorem win3  : K1_13_4_2_2_5.totalAt 5160 750  250 = 563970049797 := by decide +kernel
+private theorem win4  : K1_13_4_2_2_5.totalAt 5160 1000 250 = 625798890900 := by decide +kernel
+private theorem win5  : K1_13_4_2_2_5.totalAt 5160 1250 250 = 639883545250 := by decide +kernel
+private theorem win6  : K1_13_4_2_2_5.totalAt 5160 1500 250 = 616985998375 := by decide +kernel
+private theorem win7  : K1_13_4_2_2_5.totalAt 5160 1750 250 = 565938060875 := by decide +kernel
+private theorem win8  : K1_13_4_2_2_5.totalAt 5160 2000 250 = 495528795250 := by decide +kernel
+private theorem win9  : K1_13_4_2_2_5.totalAt 5160 2250 250 = 414766047400 := by decide +kernel
+private theorem win10 : K1_13_4_2_2_5.totalAt 5160 2500 250 = 331973002625 := by decide +kernel
+private theorem win11 : K1_13_4_2_2_5.totalAt 5160 2750 250 = 249691302235 := by decide +kernel
+private theorem win12 : K1_13_4_2_2_5.totalAt 5160 3000 250 = 176751848000 := by decide +kernel
+private theorem win13 : K1_13_4_2_2_5.totalAt 5160 3250 250 = 119468098000 := by decide +kernel
+private theorem win14 : K1_13_4_2_2_5.totalAt 5160 3500 250 = 76145285500  := by decide +kernel
+private theorem win15 : K1_13_4_2_2_5.totalAt 5160 3750 250 = 44830285500  := by decide +kernel
+private theorem win16 : K1_13_4_2_2_5.totalAt 5160 4000 250 = 23569973000  := by decide +kernel
+private theorem win17 : K1_13_4_2_2_5.totalAt 5160 4250 250 = 10411223000  := by decide +kernel
+private theorem win18 : K1_13_4_2_2_5.totalAt 5160 4500 250 = 3400910500   := by decide +kernel
+private theorem win19 : K1_13_4_2_2_5.totalAt 5160 4750 250 = 585910500    := by decide +kernel
+private theorem win20 : K1_13_4_2_2_5.totalAt 5160 5000 160 = 14346720     := by decide +kernel
 
 private theorem total5032_windows (s width n : ℕ) :
-    K1_13_4_2_2_5.totalAt 5032 s (n * width) =
-      ∑ i ∈ Finset.range n, K1_13_4_2_2_5.totalAt 5032 (s + i * width) width := by
+    K1_13_4_2_2_5.totalAt 5160 s (n * width) =
+      ∑ i ∈ Finset.range n, K1_13_4_2_2_5.totalAt 5160 (s + i * width) width := by
   induction n with
   | zero => simp [K1_13_4_2_2_5.totalAt]
   | succ n ih => rw [Nat.succ_mul, totalAt_add_5032, Finset.sum_range_succ, ih]
 
-private theorem total5032_5032 : K1_13_4_2_2_5.totalAt 5032 0 5032 = 5311199005950 := by
-  rw [show (5032 : ℕ) = 5000 + 32 by decide, totalAt_add_5032, Nat.zero_add, win20,
+private theorem total5032_5032 : K1_13_4_2_2_5.totalAt 5160 0 5160 = 5785414173502 := by
+  rw [show (5160 : ℕ) = 5000 + 160 by decide, totalAt_add_5032, Nat.zero_add, win20,
     show (5000 : ℕ) = 20 * 250 by decide, total5032_windows 0 250 20]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceMul, Nat.zero_add,
     win0, win1, win2, win3, win4, win5, win6, win7, win8, win9,
@@ -73,39 +117,39 @@ private theorem total5032_5032 : K1_13_4_2_2_5.totalAt 5032 0 5032 = 53111990059
   norm_num
 
 private theorem first5032 :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1151, gradeBound p j 5032) ≤ 1062404344032 :=
-  K1_13_4_2_2_3.first_grades 5032 (by decide) 1062404344032 (by decide)
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1151, gradeBound p j 5160) ≤ 1095019227360 :=
+  K1_13_4_2_2_3.first_grades 5160 (by decide) 1095019227360 (by decide)
 
 private theorem second5032 :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1149, gradeBound p (1151 + j) 5032) ≤ 4122899889993 :=
-  K1_13_4_2_2_4.second_grades 5032 (by decide) 4122899889993 (by decide +kernel)
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1149, gradeBound p (1151 + j) 5160) ≤ 4285295713865 :=
+  K1_13_4_2_2_4.second_grades 5160 (by decide) 4285295713865 (by decide +kernel)
 
 private theorem middle5032 :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 2732, gradeBound p (2300 + j) 5032) ≤ 5311199005950 :=
-  K1_13_4_2_2_5.middle_grades 5032 (by decide) 5311199005950 total5032_5032.le
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 2860, gradeBound p (2300 + j) 5160) ≤ 5785414173502 :=
+  K1_13_4_2_2_5.middle_grades 5160 (by decide) 5785414173502 total5032_5032.le
 
 private theorem high5032_first :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1758, gradeBound p (5032 + j) 5032) ≤ 364720759679 :=
-  K1_13_4_2_2_6.high_grades 5032 1758 364720759679 (by decide) (by decide +kernel)
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1844, gradeBound p (5160 + j) 5160) ≤ 365327795562 :=
+  K1_13_4_2_2_6.high_grades 5160 1844 365327795562 (by decide) (by decide +kernel)
 
 private theorem high5032_second :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1789, gradeBound p (5032 + j) 5032) ≤ 364975926297 :=
-  K1_13_4_2_2_6.high_grades 5032 1789 364975926297 (by decide) (by decide +kernel)
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range 1866, gradeBound p (5160 + j) 5160) ≤ 365437389008 :=
+  K1_13_4_2_2_6.high_grades 5160 1866 365437389008 (by decide) (by decide +kernel)
 
 private theorem join_grades {m n r s : ℕ}
-    (h₁ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range m, gradeBound p j 5032) ≤ r)
-    (h₂ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range n, gradeBound p (m + j) 5032) ≤ s) :
-    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range (m + n), gradeBound p j 5032) ≤ r + s := by
+    (h₁ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range m, gradeBound p j 5160) ≤ r)
+    (h₂ : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range n, gradeBound p (m + j) 5160) ≤ s) :
+    ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range (m + n), gradeBound p j 5160) ≤ r + s := by
   obtain ⟨p₁, hp₁⟩ := h₁
   obtain ⟨p₂, hp₂⟩ := h₂
   let p : ℕ → ℕ → Powers := fun q => if q < m then p₁ q else p₂ q
-  have left : (∑ j ∈ range m, gradeBound p j 5032) = ∑ j ∈ range m, gradeBound p₁ j 5032 := by
+  have left : (∑ j ∈ range m, gradeBound p j 5160) = ∑ j ∈ range m, gradeBound p₁ j 5160 := by
     apply sum_congr rfl
     intro j hj
     have hj' := mem_range.mp hj
     simp [gradeBound, p, hj']
-  have right : (∑ j ∈ range n, gradeBound p (m + j) 5032) =
-      ∑ j ∈ range n, gradeBound p₂ (m + j) 5032 := by
+  have right : (∑ j ∈ range n, gradeBound p (m + j) 5160) =
+      ∑ j ∈ range n, gradeBound p₂ (m + j) 5160 := by
     apply sum_congr rfl
     intro j _
     have hj : ¬ m + j < m := by omega
@@ -115,11 +159,11 @@ private theorem join_grades {m n r s : ℕ}
   exact Nat.add_le_add hp₁ hp₂
 
 private structure GradeReceipt (start count budget : ℕ) : Prop where
-  bound : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p (start + j) 5032) ≤ budget
+  bound : ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p (start + j) 5160) ≤ budget
 
 private theorem receipt_iff {count budget : ℕ} :
     GradeReceipt 0 count budget ↔
-      ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p j 5032) ≤ budget := by
+      ∃ p : ℕ → ℕ → Powers, (∑ j ∈ range count, gradeBound p j 5160) ≤ budget := by
   constructor
   · intro h; simpa only [Nat.zero_add] using h.bound
   · intro h; exact ⟨by simpa only [Nat.zero_add] using h⟩
@@ -131,39 +175,38 @@ private theorem join_receipts {m n r s count budget : ℕ}
   subst count; subst budget
   exact receipt_iff.mpr (join_grades (receipt_iff.mp left) right.bound)
 
-private theorem base5032 : GradeReceipt 0 5032 10496503239975 := by
-  have h0 : GradeReceipt 0 1151 1062404344032 := receipt_iff.mpr first5032
-  have h1 : GradeReceipt 1151 1149 4122899889993 := ⟨second5032⟩
-  have h2 : GradeReceipt 2300 2732 5311199005950 := ⟨middle5032⟩
-  have h01 : GradeReceipt 0 2300 5185304234025 := join_receipts h0 h1 (by decide) (by decide)
+private theorem base5032 : GradeReceipt 0 5160 11165729114727 := by
+  have h0 : GradeReceipt 0 1151 1095019227360 := receipt_iff.mpr first5032
+  have h1 : GradeReceipt 1151 1149 4285295713865 := ⟨second5032⟩
+  have h2 : GradeReceipt 2300 2860 5785414173502 := ⟨middle5032⟩
+  have h01 : GradeReceipt 0 2300 5380314941225 := join_receipts h0 h1 (by decide) (by decide)
   exact join_receipts h01 h2 (by decide) (by decide)
 
 theorem grade5032_first :
-    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 6790, gradeBound p q 5032) ≤ 10861223999654 :=
+    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 7004, gradeBound p q 5160) ≤ 11531056910289 :=
   receipt_iff.mp (join_receipts base5032 ⟨high5032_first⟩ (by decide) (by decide))
 
 theorem grade5032_second :
-    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 6821, gradeBound p q 5032) ≤ 10861479166272 :=
+    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range 7026, gradeBound p q 5160) ≤ 11531166503735 :=
   receipt_iff.mp (join_receipts base5032 ⟨high5032_second⟩ (by decide) (by decide))
 
 def nodeRank5032 : Bank → ℕ
-  | .first => 10861223999654
-  | .second => 10861479166272
+  | .first => 11531056910289
+  | .second => 11531166503735
 
 theorem bank_bound5032 (b : Bank) :
-    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range (b.box.b + 1), gradeBound p q 5032) ≤ nodeRank5032 b := by
+    ∃ p : ℕ → ℕ → Powers, (∑ q ∈ range ((bankBox b).b + 1), gradeBound p q 5160) ≤ nodeRank5032 b := by
   cases b
   · exact grade5032_first
   · exact grade5032_second
 
 theorem cappedRange_le_nodeRank5032 (b : Bank) :
-    Module.finrank Geom (cappedRange b.box.b 5032) ≤ nodeRank5032 b := by
+    Module.finrank Geom (cappedRange (bankBox b).b 5160) ≤ nodeRank5032 b := by
   obtain ⟨p, hp⟩ := bank_bound5032 b
-  apply (cappedRange_le_sum (m := 5032) b.box.b (fun q k => blockBound q (offset k) (p q k) 5032) ?_).trans hp
-  intro q hq k hk
-  have hB : b.box.b + 1 ≤ 6821 := by cases b <;> decide
-  exact (rank_originBlock_le_plane q k 5032).trans
-    (plane_rank_le (m := 5032) K1_13_4_2_2_1.proof (K1_13_4_2_2_2.proof 5032) (hq.trans_le hB) hk (p q k))
+  apply (cappedRange_le_sum (m := 5160) (bankBox b).b (fun q k => blockBound q (offset k) (p q k) 5160) ?_).trans hp
+  intro q _hq k _hk
+  exact (rank_originBlock_le_plane q k 5160).trans
+    (plane_rank_le_any (m := 5160) K1_13_4_2_2_1.proof (K1_13_4_2_2_2.proof 5160) (p q k))
 
 end Grades5032
 
@@ -175,7 +218,7 @@ open scoped Polynomial
 def Source5032 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
     (a : Shape) (t : ℕ) (F : PhysicalRow) : Prop :=
   Caps a F ∧ TrueCut P.H.natDegree (t + (a.b + a.j) * P.H.natDegree) F ∧
-    PhysicalContact w F 5032 ∧
+    PhysicalContact w F 5160 ∧
     (MvPolynomial.C (liftX P.H)) ^ (a.b + a.j) ∣ restore P L F
 
 end

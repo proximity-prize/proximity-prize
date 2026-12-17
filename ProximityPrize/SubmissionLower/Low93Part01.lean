@@ -8,8 +8,8 @@ leaving shared `Port79_01.lean` untouched.
 set_option autoImplicit false
 namespace Koala6993.LowPart01
 open P1 (K I Words ModelAt FamilyAt)
-abbrev A : ℕ := 179506
-abbrev H : ℕ := 34203
+abbrev A : ℕ := 179497
+abbrev H : ℕ := 34221
 def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
   ∀ (u : Words) (D : Finset I) (M : ModelAt H u D) (Γ : Finset K),
     FamilyAt A M Γ → lo ≤ M.overhead → M.overhead ≤ hi → Γ.card ≤ cap

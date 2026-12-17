@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Factor99
 /-!
 Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
 (commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
-`H = 34,203`, `h ≤ 2411`, `g = 48437`).
+`H = 34,203`, `h ≤ 2411`, `g = 48428`).
 -/
 
 
@@ -22,7 +22,7 @@ open scoped Polynomial BigOperators
 open K1_13_4_3_1 (coeff_scalar support_seed weight_shift)
 open K1_13_4_3 (coeff_eq_zero_of_lowerOrder)
 def weightAt (h : ℕ) (a : SeedVar →₀ ℕ) : ℕ :=
-  (3*h) * a none + 48437 * a.some.degree
+  (3*h) * a none + 48428 * a.some.degree
 theorem weightAt_add (h : ℕ) (a b : SeedVar →₀ ℕ) :
     weightAt h (a+b) = weightAt h a + weightAt h b := by
   simp only [weightAt, Finsupp.add_apply, Finsupp.some_add, map_add, Nat.mul_add]
@@ -31,7 +31,7 @@ def OrderAtHeight (h : ℕ) (F : GenericRow) (z : GenericX) (y : Fin 3 → Gener
   ∀ a ∈ (K1_13_4.translate (atPoint z y) F).support, d ≤ weightAt h a
 def filteredRows {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P) (h cut : ℕ) :
     Submodule Geom PhysicalRow := Submodule.span Geom
-      {Q | ∃ t F a, Low6993Fat.Source27 w P L secondBox t F ∧
+      {Q | ∃ t F a, Low6993Fat.Source27 w P L Low93Node5032.box2 t F ∧
         t + weightAt h a ≤ cut ∧ Q = mixedHasse a F}
 theorem trueCut_seed {cap : ℕ} (H : (Polynomial Geom)) (i t : ℕ) (F : PhysicalRow)
     (hH : H.natDegree ≤ cap) (hF : TrueCut H.natDegree t F) :
@@ -111,17 +111,18 @@ structure Profile where
   positive : 0 < 3*height
   top : (3*height)*need < rank
 variable (cfg : Profile)
-open K1_13_4_4_1 (Exponent polePower weight bank mem_bank boundary below_boundary independent_generic)
+open K1_13_4_4_1 (Exponent weight)
+open Low6994PolePower2 (polePower2 boundary2 below_boundary2 independent_generic2 endpoint2)
 open Low6993FatFactors (seedSpace mem_seedSpace factor_pair27)
 open Low6993FatSlots (topSlots layerSpan layerSpan_caps count_layer capSpace27 mem_capSpace27 toGeneric_caps27)
-open K1_13_4_4 (FactorsFor factorProduct mixedHasse_zero toGeneric_caps cutoff_sum_le multiples mem_multiples weighted_pow rowMap toGeneric_ne_zero mixedHasse_caps)
+open K1_13_4_4 (FactorsFor factorProduct mixedHasse_zero toGeneric_caps cutoff_sum_le multiples mem_multiples weighted_pow rowMap toGeneric_ne_zero mixedHasse_weightedDegree_le)
 open K1_13_4_4_2 (line line_zero line_toGeneric transverse pow_dvd_of_coeff positive_jet_degree)
 open Low6993Fat (Caps27 HasRank27)
 open Low6993FatQuotient (axisBox axisWeight axis_rank)
 set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 private theorem caps_generic5032 (F : PhysicalRow) :
-    Caps secondBox (toGeneric F) ↔ Caps secondBox F := by
+    Caps Low93Node5032.box2 (toGeneric F) ↔ Caps Low93Node5032.box2 F := by
   have hs : (toGeneric F).support = F.support :=
     MvPolynomial.support_map_of_injective F (IsFractionRing.injective (Polynomial Geom) GenericX)
   simp only [Caps, jetTotal, jetIndex, seedDegree, MvPolynomial.weightedTotalDegree,
@@ -156,24 +157,24 @@ private def cutoff5032 (h T : ℕ) : Submodule Geom PhysicalRow where
     exact (Nat.add_le_add_right (Polynomial.natDegree_smul_le c (F.coeff m)) _).trans hh
 private def bank27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P) (t : ℕ) :
     Submodule Geom PhysicalRow :=
-  (((K1_13_4_4.capSpace secondBox).restrictScalars Geom).comap rowMap ⊓
-    cutoff5032 P.H.natDegree (t + polePower * P.H.natDegree) ⊓
-    (⨅ i : I, K1_13_4_2.contactAt (embed (node i)) (embed (w i)) 5032) ⊓
-    K1_13_4_2.poleCondition P L secondBox (liftX P.H)) ⊓ seedSpace
+  (((K1_13_4_4.capSpace Low93Node5032.box2).restrictScalars Geom).comap rowMap ⊓
+    cutoff5032 P.H.natDegree (t + polePower2 * P.H.natDegree) ⊓
+    (⨅ i : I, K1_13_4_2.contactAt (embed (node i)) (embed (w i)) 5160) ⊓
+    K1_13_4_2.poleCondition P L Low93Node5032.box2 (liftX P.H)) ⊓ seedSpace
 private theorem mem_bank27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P)
-    (t : ℕ) (F : PhysicalRow) : F ∈ bank27 w P L t ↔ Low6993Fat.Source27 w P L secondBox t F := by
+    (t : ℕ) (F : PhysicalRow) : F ∈ bank27 w P L t ↔ Low6993Fat.Source27 w P L Low93Node5032.box2 t F := by
   simp only [bank27, Submodule.mem_inf, Submodule.mem_comap, Submodule.restrictScalars_mem,
     K1_13_4_4.rowMap_apply, K1_13_4_4.mem_capSpace, caps_generic5032, Submodule.mem_iInf,
     K1_13_4_2.mem_contactAt, K1_13_4_2.mem_poleCondition, mem_seedSpace,
     Low6993Fat.Source27, Low6993Fat.seedCap, Low93Node5032.Source5032, K1_13_4.PhysicalContact]
-  change ((((Caps secondBox F ∧ TrueCut P.H.natDegree (t + polePower * P.H.natDegree) F) ∧ _) ∧ _) ∧ _) ↔ _
-  have hcap : (if secondBox.b = 6789 then 10690 else 15205) = 15205 := by decide
+  change ((((Caps Low93Node5032.box2 F ∧ TrueCut P.H.natDegree (t + polePower2 * P.H.natDegree) F) ∧ _) ∧ _) ∧ _) ↔ _
+  have hcap : (if Low93Node5032.box2.b = 7003 then 10690 else 15205) = 15205 := by decide
   rw [hcap]
   tauto
 private instance finite27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P) (t : ℕ) :
     Module.Finite Geom (bank27 w P L t) := by
   classical
-  let T := t + polePower * P.H.natDegree
+  let T := t + polePower2 * P.H.natDegree
   let E := SeedVar → Fin 70001
   let f : bank27 w P L t →ₗ[Geom] ((E × Fin (T + 1)) → Geom) := LinearMap.pi fun u =>
     (Polynomial.lcoeff Geom u.2.val).comp
@@ -204,7 +205,7 @@ private instance finite27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueC
         have hsum : Finsupp.weight v m = ∑ j ∈ m.support, m j * v j := by
           simp [Finsupp.weight_apply, Finsupp.sum, smul_eq_mul]
         rw [hsum] at hi
-        change _ ≤ 6820 at hi
+        change _ ≤ 7025 at hi
         change m (some i) * 1 ≤ _ at hs
         omega
     let u : E := fun i => ⟨m i, he i⟩
@@ -225,25 +226,25 @@ private instance finite27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueC
   rw [map_sub, h, sub_self]
 private def bankEval27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P) (t : ℕ) :
     bank27 w P L t →ₗ[Geom] (K1_13_4_4_1.Exponent → Geom) :=
-  (boundary P.H.natDegree t).comp (bank27 w P L t).subtype
+  (boundary2 P.H.natDegree t).comp (bank27 w P L t).subtype
 private theorem kernel_le27 {Γ s} (w : I → K) (P : PoleData Γ s) (L : ResidueChart P) (t : ℕ) :
     Module.finrank Geom (bankEval27 w P L (t + 1)).ker ≤
       Module.finrank Geom (bank27 w P L t) := by
   let f := (bank27 w P L (t + 1)).subtype.comp (bankEval27 w P L (t + 1)).ker.subtype
   have hm (F : (bankEval27 w P L (t + 1)).ker) : f F ∈ bank27 w P L t := by
     obtain ⟨⟨hc, hcut, hphys, hpole⟩, hseed⟩ := (mem_bank27 w P L _ _).mp F.val.property
-    have hz : boundary P.H.natDegree (t + 1) F.val.val = 0 := LinearMap.mem_ker.mp F.property
+    have hz : boundary2 P.H.natDegree (t + 1) F.val.val = 0 := LinearMap.mem_ker.mp F.property
     apply (mem_bank27 w P L _ _).mpr
     refine ⟨⟨hc, fun m hm => ?_, hphys, hpole⟩, hseed⟩
-    have h := below_boundary hcut hz m hm
-    change ((F.val.val).coeff m).natDegree + weight P.H.natDegree m ≤ t + polePower * P.H.natDegree
+    have h := below_boundary2 hcut hz m hm
+    change ((F.val.val).coeff m).natDegree + weight P.H.natDegree m ≤ t + polePower2 * P.H.natDegree
     omega
   apply LinearMap.finrank_le_finrank_of_injective (f := f.codRestrict _ hm)
   intro F G he
   have heq := congrArg (fun Q : bank27 w P L t => Q.val) he
   exact Subtype.ext (Subtype.ext heq)
 theorem telescope (w : I → K) (Γ : Finset K) (s : K → (Polynomial K)) (P : PoleData Γ s)
-    (L : ResidueChart P) (hr : Low6993Fat.HasRank27 w P L secondBox cfg.cut cfg.rank) :
+    (L : ResidueChart P) (hr : Low6993Fat.HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank) :
     ∃ r : ℕ → ℕ, cfg.rank ≤ ∑ t ∈ Finset.range (cfg.cut + 1), r t ∧
       ∀ t ≤ cfg.cut, ∃ e : Fin (r t) → GenericRow,
         LinearIndependent GenericX e ∧ ∀ i, e i ∈ Low6993FatSlots.layerSpan w P L t := by
@@ -254,8 +255,8 @@ theorem telescope (w : I → K) (Γ : Finset K) (s : K → (Polynomial K)) (P : 
       apply LinearMap.ker_eq_bot'.mpr
       intro F hz
       have hsrc := ((mem_bank27 w P L _ _).mp F.property).1
-      refine Subtype.ext (K1_13_4_4_1.endpoint Γ s P L F.val (fun m hm => ?_) hsrc.2.2.2)
-      simpa only [Nat.zero_add] using below_boundary hsrc.2.1 hz m hm
+      refine Subtype.ext (endpoint2 Γ s P L F.val (fun m hm => ?_) hsrc.2.2.2)
+      simpa only [Nat.zero_add] using below_boundary2 hsrc.2.1 hz m hm
     have hsum (t : ℕ) : Module.finrank Geom (bank27 w P L t) ≤
         ∑ v ∈ Finset.range (t + 1), r v := by
       induction t with
@@ -277,20 +278,20 @@ theorem telescope (w : I → K) (Γ : Finset K) (s : K → (Polynomial K)) (P : 
       cfg.rank ≤ Module.finrank Geom (bank27 w P L cfg.cut)).trans (hsum cfg.cut)
   · let b := Module.finBasis Geom (bankEval27 w P L t).range
     choose e he using fun i : Fin (r t) => LinearMap.mem_range.mp (b i).property
-    have hsrc (i : Fin (r t)) : Low6993Fat.Source27 w P L secondBox t (e i).val :=
+    have hsrc (i : Fin (r t)) : Low6993Fat.Source27 w P L Low93Node5032.box2 t (e i).val :=
       (mem_bank27 w P L _ _).mp (e i).property
     refine ⟨fun i => toGeneric (e i).val,
-      independent_generic (fun i => (e i).val) (fun i => (hsrc i).1.2.1) ?_,
+      independent_generic2 (fun i => (e i).val) (fun i => (hsrc i).1.2.1) ?_,
       fun i => Submodule.subset_span ⟨(e i).val, hsrc i, rfl⟩⟩
     have h : LinearIndependent Geom (fun i => (b i).val) :=
       b.linearIndependent.map' (bankEval27 w P L t).range.subtype
         (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
-    have heq : (fun i => boundary P.H.natDegree t (e i).val) = fun i => (b i).val := funext he
+    have heq : (fun i => boundary2 P.H.natDegree t (e i).val) = fun i => (b i).val := funext he
     rwa [heq]
-def reserveCost (moving : Bool) : ℕ := if moving then (3*cfg.height) else 48437
+def reserveCost (moving : Bool) : ℕ := if moving then (3*cfg.height) else 48428
 def layerPower (e t : ℕ) : ℕ := 1 + (cfg.cut - t) / e
 private theorem choose_coordinate {moving : Bool} {A : Finset GenericRow}
-    (hA : FactorsFor moving A) {F f : GenericRow} (hF : F ≠ 0) (hcap : Caps secondBox F)
+    (hA : FactorsFor moving A) {F f : GenericRow} (hF : F ≠ 0) (hcap : Caps Low93Node5032.box2 F)
     (hf : f ∈ A) (hd : f ∣ F) :
     ∃ i : SeedVar, (∀ n, weightAt cfg.height (Finsupp.single i n) = n * reserveCost cfg moving) ∧
       ¬ f ∣ (line i f).coeff 1 := by
@@ -298,7 +299,7 @@ private theorem choose_coordinate {moving : Bool} {A : Finset GenericRow}
   cases moving with
   | false =>
     obtain ⟨j, hj⟩ := positive_jet_degree (hA.jets f hf)
-    have hjet : jetTotal f ≤ 6820 :=
+    have hjet : jetTotal f ≤ 7025 :=
       (MvPolynomial.weightedTotalDegree_le_of_dvd _ hd hF).trans hcap.1
     have hdeg : f.degreeOf (some j) ≤ jetTotal f :=
       MvPolynomial.degreeOf_le_weightedTotalDegree
@@ -316,7 +317,7 @@ private theorem choose_coordinate {moving : Bool} {A : Finset GenericRow}
     intro n
     simp [weightAt, reserveCost, mul_comm]
 theorem factor_power (moving : Bool) (A : Finset GenericRow) (F : PhysicalRow) (t : ℕ)
-    (hA : FactorsFor moving A) (hcap : Caps secondBox F) (ht : t ≤ cfg.cut)
+    (hA : FactorsFor moving A) (hcap : Caps Low93Node5032.box2 F) (ht : t ≤ cfg.cut)
     (htest : ∀ f ∈ A, ∀ a, t + weightAt cfg.height a ≤ cfg.cut → f ∣ toGeneric (mixedHasse a F)) :
     factorProduct A ^ layerPower cfg (reserveCost cfg moving) t ∣ toGeneric F := by
   classical
@@ -364,7 +365,7 @@ theorem axis_resource {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart
       ∀ i, u i ∈ layerSpan w P L t)
     (hdvd : ∀ t ≤ cfg.cut, layerSpan w P L t ≤ multiples (D ^ layerPower cfg e t))
     (v : SeedVar → ℕ) (V : ℕ)
-    (hcap : ∀ R : GenericRow, Caps27 secondBox R → R.weightedTotalDegree v ≤ V) :
+    (hcap : ∀ R : GenericRow, Caps27 Low93Node5032.box2 R → R.weightedTotalDegree v ≤ V) :
     cfg.rank * D.weightedTotalDegree v ≤ e * ∑ x ∈ axisBox, (V - axisWeight v x) := by
   classical
   let d := D.weightedTotalDegree v
@@ -389,7 +390,7 @@ private theorem mixedHasse_seed27 (a : SeedVar →₀ ℕ) (F : PhysicalRow)
     (K1_13_4_4.mixedHasse_weightedDegree_le (Pi.single (none : SeedVar) 1) a F).trans
       (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
 private theorem has_nonzero_necessary {Γ s} {w : I → K} {P : PoleData Γ s}
-    {L : ResidueChart P} (hr : HasRank27 w P L secondBox cfg.cut cfg.rank) :
+    {L : ResidueChart P} (hr : HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank) :
     ∃ G : filteredRows w P L cfg.height cfg.cut, G ≠ 0 := by
   obtain ⟨e, he, hs⟩ := hr
   let i : Fin cfg.rank := ⟨0, Nat.lt_of_le_of_lt (Nat.zero_le _) cfg.top⟩
@@ -398,16 +399,29 @@ private theorem has_nonzero_necessary {Γ s} {w : I → K} {P : PoleData Γ s}
     exact ⟨cfg.cut, e i, 0, hs i, by simp [weightAt], (mixedHasse_zero _).symm⟩
   refine ⟨⟨e i, hmem⟩, fun h => he.ne_zero i ?_⟩
   exact congrArg (fun Q : filteredRows w P L cfg.height cfg.cut => Q.val) h
+-- Specialization of the Fast050 proof to the enlarged bank.
+private theorem mixedHasse_caps94 (a : SeedVar →₀ ℕ) (F : PhysicalRow) (hF : Caps Low93Node5032.box2 F) :
+    Caps Low93Node5032.box2 (mixedHasse a F) := by
+  classical
+  obtain ⟨hb, hj, ht, hs⟩ := hF
+  refine ⟨(mixedHasse_weightedDegree_le _ a F).trans hb,
+    (mixedHasse_weightedDegree_le _ a F).trans hj, ?_, ?_⟩
+  · simpa only [MvPolynomial.weightedTotalDegree_piSingle] using
+      (mixedHasse_weightedDegree_le (Pi.single (some 2 : SeedVar) 1) a F).trans
+        (by simpa only [MvPolynomial.weightedTotalDegree_piSingle] using ht)
+  · simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using
+      (mixedHasse_weightedDegree_le (Pi.single (none : SeedVar) 1) a F).trans
+        (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
 theorem necessary_caps {Γ s} {w : I → K} {P : PoleData Γ s}
     {L : ResidueChart P} {Q : PhysicalRow} (hQ : Q ∈ filteredRows w P L cfg.height cfg.cut) :
-    Caps27 secondBox (toGeneric Q) := by
-  have hle : filteredRows w P L cfg.height cfg.cut ≤ ((capSpace27 secondBox).restrictScalars Geom).comap rowMap := by
+    Caps27 Low93Node5032.box2 (toGeneric Q) := by
+  have hle : filteredRows w P L cfg.height cfg.cut ≤ ((capSpace27 Low93Node5032.box2).restrictScalars Geom).comap rowMap := by
     apply Submodule.span_le.mpr
     rintro _ ⟨t, F, a, hF, _, rfl⟩
-    exact mem_capSpace27.mpr (toGeneric_caps27 ⟨mixedHasse_caps a F hF.1.1, mixedHasse_seed27 a F hF.2⟩)
+    exact mem_capSpace27.mpr (toGeneric_caps27 ⟨mixedHasse_caps94 a F hF.1.1, mixedHasse_seed27 a F hF.2⟩)
   exact mem_capSpace27.mp (hle hQ)
 private theorem select_row {Γ s} {w : I → K} {P : PoleData Γ s} {L : ResidueChart P}
-    {F : PhysicalRow} (hF : F ≠ 0) (hr : HasRank27 w P L secondBox cfg.cut cfg.rank) :
+    {F : PhysicalRow} (hF : F ≠ 0) (hr : HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank) :
     ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧ G ≠ 0 ∧
       ∀ f : GenericRow, Irreducible f → f ∣ toGeneric F → f ∣ toGeneric G →
         ∀ Q ∈ filteredRows w P L cfg.height cfg.cut, f ∣ toGeneric Q := by
@@ -459,7 +473,7 @@ private theorem product_ne_zero {moving : Bool} {A : Finset GenericRow} (hA : Fa
 open Low6993FatQuotient (jointSlots joint_rank top_axes)
 
 def mixedCost (b j u n : ℕ) :=
-  jointSlots (n*j/2) (min 4520 (n*b)) (n*u)
+  jointSlots (n*j/2) (min 4725 (n*b)) (n*u)
 
 private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
     {L : ResidueChart P} {r : ℕ → ℕ} {D : GenericRow} (hD : D ≠ 0)
@@ -473,7 +487,7 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
   have cmp (t : ℕ) (ht : t ≤ cfg.cut) :
       r t ≤ mixedCost b j u (1 + (cfg.cut-t)/(3*cfg.height)) := by
     let n := layerPower cfg (3*cfg.height) t
-    change r t ≤ jointSlots (n*j/2) (min 4520 (n*b)) (n*u)
+    change r t ≤ jointSlots (n*j/2) (min 4725 (n*b)) (n*u)
     refine joint_rank (n := n) hD (hb t ht) (hdvd t ht) ?_ ?_ (Nat.mul_le_mul_left n hU) (min_le_left _ _)
     · have hbn := Nat.mul_le_mul_left n hB
       have hh : 2*(n*b) + n*j ≤ 2*(n*jetTotal D) := by
@@ -493,32 +507,32 @@ private theorem mixed_bound {Γ s} {w : I → K} {P : PoleData Γ s}
 
 private theorem total_room :
     (∑ x ∈ Low6993FatQuotient.axisBox,
-      (6820 - Low6993FatQuotient.axisWeight Low6993FatQuotient.totalAxis x)) =
-      15206 * 21445461275685 := by
+      (7025 - Low6993FatQuotient.axisWeight Low6993FatQuotient.totalAxis x)) =
+      15206 * 23013316891150 := by
   rw [Low6993FatQuotient.sum_axisBox]
   simp only [Low6993FatQuotient.total_axisWeight, R6993FatMoments2297.with_seed,
-    R6970FatMoments2297.total_room]
+    R6993FatMoments2297.total_room2]
 private theorem index_room :
     (∑ x ∈ Low6993FatQuotient.axisBox,
       (2300 - Low6993FatQuotient.axisWeight Low6993FatQuotient.indexAxis x)) =
-      15206 * 6053692758425 := by
+      15206 * 6261952540300 := by
   rw [Low6993FatQuotient.sum_axisBox]
   simp only [Low6993FatQuotient.index_axisWeight, R6993FatMoments2297.with_seed,
-    R6970FatMoments2297.index_room]
+    R6993FatMoments2297.index_room2]
 private theorem seed_room :
     (∑ x ∈ Low6993FatQuotient.axisBox,
       (15205 - Low6993FatQuotient.axisWeight Low6993FatQuotient.seedAxis x)) =
-      868523771349092665 := by
+      899919887223993740 := by
   rw [Low6993FatQuotient.sum_axisBox]
-  simpa only [Low6993FatQuotient.seed_axisWeight, R6970FatMoments.sumJets]
+  simpa only [Low6993FatQuotient.seed_axisWeight, R6993FatMoments2297.sumJets2]
     using R6993FatMoments2297.seed_room
 
 def payment99 (b j u : ℕ) : ℕ := ∑ k ∈ Finset.range 1150, mixedCost b j u (1+k)
 
 structure Sized99 (mode : Bool) (R:GenericRow) : Prop where
-  b : cfg.rank * jetTotal R ≤ reserveCost cfg mode * (15206 * 21445461275685)
-  j : cfg.rank * jetIndex R ≤ reserveCost cfg mode * (15206 * 6053692758425)
-  u : cfg.rank * seedDegree R ≤ reserveCost cfg mode * 868523771349092665
+  b : cfg.rank * jetTotal R ≤ reserveCost cfg mode * (15206 * 23013316891150)
+  j : cfg.rank * jetIndex R ≤ reserveCost cfg mode * (15206 * 6261952540300)
+  u : cfg.rank * seedDegree R ≤ reserveCost cfg mode * 899919887223993740
   mix : mode = true → ∀ b j u:ℕ, 0<u → 2≤j → 2*b+j ≤ 2*jetTotal R →
     j≤jetIndex R → u≤seedDegree R → cfg.need < payment99 b j u
 
@@ -526,19 +540,19 @@ def Forced99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
     (R:GenericRow) : Prop := ∀ Q∈filteredRows w P L cfg.height cfg.cut,R ∣ toGeneric Q
 
 theorem measure99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
-    (hrank : HasRank27 w P L secondBox cfg.cut cfg.rank)
+    (hrank : HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank)
     (mode : Bool) (A:Finset GenericRow) (hA:FactorsFor mode A)
     (hf : ∀ f∈A,Forced99 cfg (w:=w) (L:=L) f) : Sized99 cfg mode (factorProduct A) := by
   obtain ⟨r, hr, hb⟩ := telescope cfg w Γ s P L hrank
   have bnd (v:SeedVar→ℕ) (V:ℕ)
-      (hc:∀ R:GenericRow,Caps27 secondBox R → R.weightedTotalDegree v ≤ V) :=
-    axis_resource cfg (by cases mode; exact (by decide : 0 < 48437); exact cfg.positive :
+      (hc:∀ R:GenericRow,Caps27 Low93Node5032.box2 R → R.weightedTotalDegree v ≤ V) :=
+    axis_resource cfg (by cases mode; exact (by decide : 0 < 48428); exact cfg.positive :
       0 < reserveCost cfg mode) (product_ne_zero hA) hr hb (fun _ ht => layer_divides cfg hA hf ht) v V hc
-  have hbcap (R : GenericRow) (h : Caps27 secondBox R) :
-      R.weightedTotalDegree Low6993FatQuotient.totalAxis ≤ 6820 := h.1.1
-  have hjcap (R : GenericRow) (h : Caps27 secondBox R) :
+  have hbcap (R : GenericRow) (h : Caps27 Low93Node5032.box2 R) :
+      R.weightedTotalDegree Low6993FatQuotient.totalAxis ≤ 7025 := h.1.1
+  have hjcap (R : GenericRow) (h : Caps27 Low93Node5032.box2 R) :
       R.weightedTotalDegree Low6993FatQuotient.indexAxis ≤ 2300 := h.1.2.1
-  have hscap (R : GenericRow) (h : Caps27 secondBox R) :
+  have hscap (R : GenericRow) (h : Caps27 Low93Node5032.box2 R) :
       R.weightedTotalDegree Low6993FatQuotient.seedAxis ≤ 15205 := by
     rw [Low6993FatQuotient.seedAxis, MvPolynomial.weightedTotalDegree_piSingle]
     exact h.2
@@ -556,7 +570,7 @@ theorem measure99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
 
 theorem select99 (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     (P : PoleData Γ s) (L : ResidueChart P) (F : PhysicalRow) (hF : F ≠ 0)
-    (hFCaps : Caps27 firstBox F) (hRank : HasRank27 w P L secondBox cfg.cut cfg.rank) :
+    (hFCaps : Caps27 Low93Node5032.box1 F) (hRank : HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank) :
     ∃ G, G ∈ filteredRows w P L cfg.height cfg.cut ∧
        (∀ f:GenericRow, Irreducible f → f∣toGeneric F → f∣toGeneric G → Forced99 cfg (w:=w) (L:=L) f) ∧
        Nonempty (Packet (toGeneric F) (toGeneric G)) := by
@@ -565,7 +579,7 @@ theorem select99 (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     (toGeneric_caps27 hFCaps) (necessary_caps cfg hG)⟩
 
 theorem single99 {Γ s} {w:I→K} {P:PoleData Γ s} {L:ResidueChart P}
-    (hrank:HasRank27 w P L secondBox cfg.cut cfg.rank)
+    (hrank:HasRank27 w P L Low93Node5032.box2 cfg.cut cfg.rank)
     {f:GenericRow} (hi:Irreducible f) (hb:0<jetTotal f) (hu:0<seedDegree f)
     (hf:Forced99 cfg (w:=w) (L:=L) f) : Sized99 cfg true f := by
   have ha:FactorsFor true {f}:=by

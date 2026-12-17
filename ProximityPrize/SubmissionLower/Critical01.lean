@@ -1747,8 +1747,8 @@ theorem construction {seed : Finset K} {r h : Three} {S : Finset Jets}
 purely numerical. The other arguments are local to the lower banks,
 early factors and point factors respectively. -/
 theorem geometric {price : ℕ → ℕ → ℕ} (tab : HeadTable price) (dt : DeleteTable)
-    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34203 u del) (Γ : Finset K)
-      (F : P1.FamilyAt 179506 M Γ), 1 ≤ M.overhead → M.overhead ≤ 2411 →
+    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34221 u del) (Γ : Finset K)
+      (F : P1.FamilyAt 179497 M Γ), 1 ≤ M.overhead → M.overhead ≤ 2403 →
       ∀ P : K1_13.PoleData Γ F.scalar, Part20.Aligned M P → Restored M.word P →
       ∃ seed r h, LowerBanks Γ seed F.scalar r h)
     (early : ∀ {w Γ s}, Part19.Messages6979 w Γ s → Part21.Good w Γ s →
@@ -1879,7 +1879,7 @@ theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
     exact mul_nonneg (mul_nonneg (Nat.cast_nonneg d) lam_pos.le) hδ
   by_cases many : 1 < A.card
   · let k := 133483-(commonHits w A s).card
-    have hk : 0 < k := Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.mono sub).common_le many))
+    have hk : 0 < k := Nat.sub_pos_of_lt (((hm.mono sub).common_le many).trans_lt (by decide))
     obtain ⟨i,miss,_,hi⟩ := Part19.weighted_site (hm.mono sub) many n
     obtain ⟨y,hp',box,hit⟩ := values.2 many i miss
     have charge := point_mass hv hm (A := hitSet w s A i) ((filter_subset _ _).trans sub)
@@ -2043,7 +2043,7 @@ theorem functional (hm : Part19.Messages6979 w A s) (i : I) :
   have hd : (extend (s a)).degree < 133483 := by
     refine Polynomial.degree_le_natDegree.trans_lt ?_
     exact_mod_cast (show (extend (s a)).natDegree < 133483 by
-      simpa only [extend,Polynomial.natDegree_map] using Nat.lt_succ_of_le (hm.degreeClipped a ha))
+      simpa only [extend,Polynomial.natDegree_map] using (hm.degreeClipped a ha).trans_lt (by decide))
   let p : Polynomial.degreeLT GenericField 133483 :=
     ⟨(extend (s a)).map constant,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hd)⟩
   let entry (j : Fin m) := physical (Polynomial.hasseDeriv j.val (extend (s a)))
@@ -2147,7 +2147,7 @@ theorem value_section (hm : Part19.Messages6979 w A s) (many : 1 < A.card)
   have len : m ≤ 133500 :=
     (Nat.sub_le 133483 (commonHits w A s).card).trans (by decide)
   exact value_section_at (w := w) read sub i miss m
-    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))) len c v hv
+    (Nat.sub_pos_of_lt ((hm.common_le many).trans_lt (by decide))) len c v hv
 
 theorem coordinate (hv : Positive b j) (h : C < mark s a) :
     ∃ y ∉ C, y ∈ four.box GenericField (3 • ray b j) ∧ y ∈ mark s a := by

@@ -42,8 +42,8 @@ structure Packet (F G : GenericRow) where
   left_ne : left ≠ 0
   right_ne : right ≠ 0
   proper : IsRelPrime left right
-  left_caps : Caps27 firstBox left
-  right_caps : Caps27 secondBox right
+  left_caps : Caps27 Low93Node5032.box1 left
+  right_caps : Caps27 Low93Node5032.box2 right
 
 theorem weight_eq {f e:GenericRow} (ha : Associated f e) (hf : f ≠ 0) (w : SeedVar → ℕ) :
     f.weightedTotalDegree w = e.weightedTotalDegree w :=
@@ -62,7 +62,7 @@ private theorem seed_of_dvd {F Q : GenericRow} {cap : ℕ} (hF : F ≠ 0) (hs : 
       (by simpa only [seedDegree, MvPolynomial.weightedTotalDegree_piSingle] using hs)
 theorem factor99
     (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
-    (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
+    (hFCap : Caps27 Low93Node5032.box1 F) (hGCap : Caps27 Low93Node5032.box2 G)
     : Nonempty (Packet F G) := by
   classical
   let _ : StrongNormalizationMonoid GenericRow :=

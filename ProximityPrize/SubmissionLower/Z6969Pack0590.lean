@@ -56,7 +56,7 @@ structure Packet {u del} {M : Model u del} {Γ} (F : Family M Γ)
   projected : Equation
   project : JointProjection.Product parents projected
   geo : ∀ q∈parents,Parent q
-  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179536 Research6969.SpreadCatalogue.shape q
+  terminal : ∀ q∈parents,TerminalBanks.Pass Crt (word M) 179497 Research6969.SpreadCatalogue.shape q
   degree_cap : projected.natDegree ≤ grade
   seed_cap : K1_14_4.seedDegree projected ≤ width
   bill : paid.card+ordCredit*projected.natDegree+seedCredit*K1_14_4.seedDegree projected≤fee
@@ -122,23 +122,23 @@ open Research6966
 abbrev lowFee : ℕ := 21000000000000000
 abbrev seed (i : Fin 56) : ℕ := i.val+1
 def threshold (i : Fin 56) : ℕ :=
-  ![308017,308008,307993,307973,307947,307915,307878,307834,307785,307730,307670,307603,307531,307453,307369,307279,307184,307082,306975,306863,306744,306620,306490,306354,306212,306064,305911,305748,305580,305405,305224,305038,304845,304647,304443,304233,304016,303794,303566,303332,303093,302847,302595,302338,302074,301805,301529,301248,300961,300668,300369,300064,299753,299436,299114,298785] i
-private def votes (i : Fin 56) : ℕ := 179536-(threshold i-1-128483)
+  ![307978,307969,307954,307934,307908,307876,307838,307795,307746,307691,307630,307563,307490,307412,307328,307238,307142,307041,306934,306821,306702,306577,306447,306310,306168,306020,305867,305707,305542,305371,305194,305011,304823,304628,304428,304222,304011,303793,303570,303341,303106,302865,302619,302367,302109,301845,301575,301300,301018,300731,300438,300140,299835,299525,299209,298887] i
+private def votes (i : Fin 56) : ℕ := 179497-(threshold i-1-128483)
 private def bad (i : Fin 56) : ℕ := 3*(seed i+p*seed i)
 private def upper (i : Fin 56) : ℕ :=
-  ((262144-179536)*((2*133658-1)*seed i)+179536)^2/(179536-133658)^2
+  ((262144-179497)*((2*133658-1)*seed i)+179497)^2/(179497-133658)^2
 
 private theorem receipt (i : Fin 56) :
     0<votes i ∧ bad i≤lowFee ∧ 262144*upper i≤(lowFee-bad i)*votes i := by
   fin_cases i <;> decide +kernel
 
 private theorem per_node {d : ℕ} (hd : d≤133658) (i : Fin 56) :
-    ((262144-179536)*((2*d-1)*seed i)+(179536-d))^2/(179536-d)^2≤upper i := by
+    ((262144-179497)*((2*d-1)*seed i)+(179497-d))^2/(179497-d)^2≤upper i := by
   have power:(2*d-1)*seed i≤(2*133658-1)*seed i:=Nat.mul_le_mul_right _ (by omega)
-  have top:(262144-179536)*((2*d-1)*seed i)+(179536-d)≤
-      (262144-179536)*((2*133658-1)*seed i)+179536 :=
+  have top:(262144-179497)*((2*d-1)*seed i)+(179497-d)≤
+      (262144-179497)*((2*133658-1)*seed i)+179497 :=
     Nat.add_le_add (Nat.mul_le_mul_left _ power) (Nat.sub_le ..)
-  have bottom:(179536-133658)^2≤(179536-d)^2:=Nat.pow_le_pow_left (by omega) 2
+  have bottom:(179497-133658)^2≤(179497-d)^2:=Nat.pow_le_pow_left (by omega) 2
   exact (Nat.div_le_div_right (Nat.pow_le_pow_left top 2)).trans
     (Nat.div_le_div_left bottom (by decide))
 
@@ -160,7 +160,7 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
   let h := M.overhead.toNat
   let d : ℕ := 131071+h
   let W := RawPhysicalDegree.weight (131071-h) (131071-h-1) phys.raw
-  let v := 179536-(W-(131071-h-1))
+  let v := 179497-(W-(131071-h-1))
   have hp : 0<h := by omega
   have hs : h≤131070 := by omega
   have hd : d≤133658 := by dsimp [d,h]; omega
@@ -174,13 +174,13 @@ theorem low_quadratic_count {u del} {M : Model u del} {Γ T : Finset K}
     height le_rfl (hd.trans_lt (by decide)) (hd.trans_lt (by decide)) nodes residues root
   rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)] at cnt
   change T.card*v≤bad i*v+262144*
-    (((262144-179536)*((2*d-1)*seed i)+(179536-d))^2/(179536-d)^2) at cnt
+    (((262144-179497)*((2*d-1)*seed i)+(179497-d))^2/(179497-d)^2) at cnt
   have vv : votes i≤v := by
     unfold votes v W
     dsimp [h]
     omega
   obtain ⟨pos,feeFit,paid⟩ := receipt i
-  have bill : 262144*(((262144-179536)*((2*d-1)*seed i)+(179536-d))^2/(179536-d)^2)
+  have bill : 262144*(((262144-179497)*((2*d-1)*seed i)+(179497-d))^2/(179497-d)^2)
       ≤(lowFee-bad i)*v :=
     (Nat.mul_le_mul_left _ (per_node hd i)).trans
       (paid.trans (Nat.mul_le_mul_left _ vv))

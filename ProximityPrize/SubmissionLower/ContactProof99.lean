@@ -26,7 +26,7 @@ open K1_13_4_4 (factorProduct)
 open Low6993FatQuotient (top_axes)
 variable {Γ: Finset K} {s:K → Polynomial K} {w:I→K}
 theorem contact99 (hw:Agree99 w Γ s) (P:PoleData Γ s)
-    (hh:P.H.natDegree ≤ 2411) : Joined99 Γ s := by
+    (hh:P.H.natDegree ≤ 2403) : Joined99 Γ s := by
   classical
   obtain ⟨L⟩:=K1_13_4_1.proof Γ s P
   obtain ⟨F,choose⟩:=choices99 hw P L hh

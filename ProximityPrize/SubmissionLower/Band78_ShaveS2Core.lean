@@ -1011,8 +1011,8 @@ def priceS2Axis (e x y : ℕ) : ℕ :=
 
 def priceS2 (e v vy : ℕ) : ℕ := priceS2Axis e v vy
 
-theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 34143 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179536 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
+theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 34221 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179497 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v x y : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v)
@@ -1038,8 +1038,8 @@ theorem owned_count_s2_axis_6978 {u del} {M : P1.ModelAt 34143 u del} {Γ S : Fi
     rw [priceS2Axis, ite_eq_right_iff.mpr (fun h => (hz h).elim), coeffP_pos_eq hz]
     exact hc.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ (min_le_right _ _)) _)
 
-theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 34143 u del} {Γ S : Finset K}
-    (F : P1.FamilyAt 179536 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
+theorem owned_count_s2_6978 {u del} {M : P1.ModelAt 34221 u del} {Γ S : Finset K}
+    (F : P1.FamilyAt 179497 M Γ) (sub : S ⊆ Γ) (hi : M.overhead.toNat ≤ 2823) (f : Equation)
     (prim : f.IsPrimitive) (sep : (f.map (algebraMap Seeds SeedField)).Separable)
     (grade : f.natDegree < 64) {v vy : ℕ}
     (cap : K1_14_4.seedDegree f ≤ v) (capY : KoalaRect.axisDegree f 1 ≤ vy)
