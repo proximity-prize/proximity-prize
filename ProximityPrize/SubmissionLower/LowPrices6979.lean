@@ -258,7 +258,7 @@ theorem residual_term {f g:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 def Feasible (b j:ℕ):Prop:=
   (b = 0 ∧ j = 0) ∨
   Part28.mass ≤ 14*Part28.supportSize +
-    ∑ i ∈ Icc 1 92299,Part28.earlyLayer b j i
+    ∑ i ∈ Icc 1 92144,Part28.earlyLayer b j i
 
 theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:DelayLE w f d) :
@@ -288,8 +288,8 @@ theorem quotient_layers {f:Jets} {d:ℕ} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
 theorem early_feasible {f:Jets} (hf:f ≠ 0) (ht:1 ≤ (shape4 f).t)
     (he:Early w f):Feasible (shape4 f).b (shape4 f).j:=by
   obtain ⟨V,hdim,hres⟩:=quotient_layers (w:=w) (d:=14) hf ht he
-  refine Or.inr (Part28.early_test _ _ 92299 V ?_ ?_ ?_)
-  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=
+  refine Or.inr (Part28.early_test _ _ 92144 V ?_ ?_ ?_)
+  · have hs:Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92144,dim w (14+i+1):=
       shifted_mass_fixed w
     refine hs.trans (Nat.add_le_add_left (le_of_eq ?_) _)
     refine sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
@@ -360,7 +360,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4337385599 ∧ a+e ≤ r ∧
+      K1_13.TrueWeightLE W 4358884799 ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h

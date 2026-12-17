@@ -382,7 +382,7 @@ theorem lower_price (hpair:MixedPairs D) {f L:Jets F}
 /-! ## Two transverse coordinates and the companion mass test -/
 
 def supportSize:ℕ:=1911342284634230
-def sourceMass:ℕ:=588000000000000000
+def sourceMass:ℕ:=586102793702348689
 
 def prefixMass (n:ℕ → ℕ) (k:ℕ):ℕ:= ∑ i ∈ range k,n (i+1)
 

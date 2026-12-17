@@ -37,11 +37,11 @@ theorem cert_mono (x:Shape) (hn:0 < x.b+5*x.j) (hu:u ≤ v) (hv:v ≤ 70) :
     (Nat.mul_le_mul_left _ (Nat.add_le_add_left (Nat.mul_le_mul_right _ hu) _)).trans hb⟩
 
 theorem delay_ceiling (x:Shape) (hn:0 < x.b+5*x.j) (hv:v ≤ 70) :
-    certifiedDelay x.b x.j v ≤ 308:=by
+    certifiedDelay x.b x.j v ≤ 307:=by
   apply max_le
   · apply (Proof08.delay_exact hn hv).mpr
     refine ⟨by decide,?_⟩
-    rw [show Part28.mass - 308*Part28.supportSize = 0 by decide,mul_zero,zero_add]
+    rw [show Part28.mass - 307*Part28.supportSize = 0 by decide,mul_zero,zero_add]
     exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hv)).trans (by decide)
   · unfold Proof08.corner Proof08.floor85
     split_ifs <;> decide

@@ -70,8 +70,8 @@ theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨338,146,45⟩)
 /-- All prices are at the factor itself. The delay comes from one
 application of the mass inequality, before summing over distinct factors. -/
 structure Prices (w:Word) (f:Jets):Prop where
-  base_rate:121*baseCap f ≤ 1966000000000000*((shape4 f).b+5*(shape4 f).j)
-  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 478500000000000*ν f
+  base_rate:121*baseCap f ≤ 1952600000000000*((shape4 f).b+5*(shape4 f).j)
+  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 475000000000000*ν f
   vertical: ((shape4 f).b:ℝ)*curve (shape4 f).b ≤ baseCap f
   graph: ((shape4 f).b:ℝ)*curve (shape4 f).b +
     sr (shape4 f).b (shape4 f).j * graphSize (shape4 f).b (shape4 f).j ≤ baseCap f
@@ -104,18 +104,18 @@ theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
 assignment to point factors. In particular, a shared incidence is tested
 by every list that contains its label. -/
 theorem family_inputs {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt 34377 u del} (F:P1.FamilyAt 179332 M Γ)
-    (hi:M.overhead ≤ 1640) (seed:Finset K) :
+    {M:P1.ModelAt 34611 u del} (F:P1.FamilyAt 179302 M Γ)
+    (hi:M.overhead ≤ 700) (seed:Finset K) :
     ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
     (∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a) ∧
-    (∑ f ∈ S,deletionCap M.word f) ≤ 18066745769382132 ∧
+    (∑ f ∈ S,deletionCap M.word f) ≤ 17943249166994620 ∧
     ∀ f ∈ S,Prices M.word f ∧
       (∃ G,Proof05.Represents f G ∧ G ∣ R ∧ TrueWeightLE G (K1.p-1) ∧
         InBox (shape G) ⟨338,146,45⟩ ∧
         ∀ a ∈ outside Γ seed F.scalar H f,atJet G (extend (F.scalar a)) = 0) ∧
       ∃ T,Proof05.ListData M.word F.scalar f (outside Γ seed F.scalar H f) T:=by
-  have good:=Part21.good_of_family F hi
+  have good:=Part21.good_of_family F (hi.trans (by decide))
   obtain ⟨R,hp⟩:=Join03.point_of_good good
   obtain ⟨H,full⟩:=Join03.full_head M.word
   obtain ⟨S,hs,hcov⟩:=Join03.point_factors hp

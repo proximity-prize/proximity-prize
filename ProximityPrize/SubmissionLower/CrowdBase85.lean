@@ -14,7 +14,7 @@ open K1_13 (Shape InBox)
 open Koala6978.Jet4.Subcase2bCore
 open Proof07.Prefix (rectFast simplexFast)
 
-def SM85 : ℕ := 588000000000000000
+def SM85 : ℕ := 586102793702348689
 
 def mult85 (k:ℕ) : ℕ := 2*K1.p/k+1
 
@@ -126,3 +126,4 @@ theorem one_plan85 {m u:ℕ} {r:Shape} (ws:List Cell85)
   exact ok_rows85 h (Nat.zero_le j) (by omega)
 end
 end Koala6979.Part41
+

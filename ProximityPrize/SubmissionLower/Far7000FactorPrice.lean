@@ -21,9 +21,24 @@ namespace Lower6960.MonicChart
 noncomputable section
 open Polynomial
 open K1_14 (L)
-open RetainedCompression (Curve ordinate view view_y height abscissa_coeff_height)
+open RetainedCompression (Curve ordinate view view_y height heightCap abscissa_coeff_height)
 open scoped Polynomial Differential
 open Lower6960.RetainedCompression (derivative_weighted_add_le)
+
+private theorem width_at_cutoff (e d : ℕ) (pos : 0<e) :
+    resultantWidth e (heightCap e d) d=(3*e-1)*(e-1)*d := by
+  have mul : d*e≤heightCap e d := by
+    unfold heightCap
+    rw [mul_comm d e]
+    exact Nat.mul_le_mul_right d (by omega)
+  have eq := resultantWidth_eq (e:=e) (d:=d) pos mul
+  have identity : (2*e-1)*heightCap e d=d*e^2+(3*e-1)*(e-1)*d := by
+    obtain ⟨k,h⟩ := Nat.exists_eq_add_of_le (show 1≤e from pos)
+    unfold heightCap
+    rw [h,show 2*(1+k)-1=2*k+1 by omega,show 3*(1+k)-1=3*k+2 by omega,
+      show 1+k-1=k by omega]
+    ring
+  omega
 
 /-- For the actual bounded projected factor, the overlap of the finite
 and infinity chart coefficients has zero derivative. The only overlap
@@ -35,8 +50,8 @@ theorem actual_coboundary_zero_7000 {E : Type*} [Field E] [DecidableEq (RatFunc 
     [Algebra.IsSeparable (RatFunc Scalar) E] [FiniteDimensional (RatFunc Scalar) E]
     [Differential (Polynomial Scalar)] [Differential (Infinity Scalar)] [Differential E]
     [DifferentialAlgebra (Polynomial Scalar) E] [DifferentialAlgebra (Infinity Scalar) E]
-    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<57)
-    (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<47)
+    (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (b : PowerBasis (RatFunc Scalar) E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap (RatFunc Scalar) E RatFunc.X)^K1.p*x+z^K1.p) :
@@ -48,7 +63,7 @@ theorem actual_coboundary_zero_7000 {E : Type*} [Field E] [DecidableEq (RatFunc 
   letI : CharP E K1.p := charP_of_injective_ringHom inE.injective K1.p
   let P := RetainedLinear.toSeed (view f)
   let e := f.degreeOf ordinate
-  let H := Lower6960.Near6969Compression.heightCap e 165622
+  let H := heightCap e 165682
   have deg : P.natDegree=e := (RetainedLinear.toSeed_degree _).trans (view_y _)
   have e2 : 2≤P.natDegree := by omega
   have ep : 0<P.natDegree := by omega
@@ -62,23 +77,24 @@ theorem actual_coboundary_zero_7000 {E : Type*} [Field E] [DecidableEq (RatFunc 
     unfold P RetainedLinear.toSeed
     simp only [coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
   have weights (j : ℕ) (jle : j≤P.natDegree) :
-      (P.coeff j).natDegree+165622*j≤H := by
+      (P.coeff j).natDegree+165682*j≤H := by
     rw [coefficient]
     by_cases zero : (view f).coeff j=0
-    · rw [zero,natDegree_zero,zero_add,mul_comm 165622]
+    · rw [zero,natDegree_zero,zero_add,mul_comm 165682]
       exact Nat.mul_le_mul_right _ (by omega)
-    exact (abscissa_coeff_height f 165622 j zero).trans bounded
-  have Hfit : 165622*P.natDegree≤H :=
+    exact (abscissa_coeff_height f 165682 j zero).trans bounded
+  have Hfit : 165682*P.natDegree≤H :=
     (Nat.le_add_left ..).trans (weights _ le_rfl)
-  have resBound : (paddedRes P).natDegree≤resultantWidth P.natDegree H 165622 := by
+  have resBound : (paddedRes P).natDegree≤resultantWidth P.natDegree H 165682 := by
     have h := Lower6960.RetainedCompression.derivative_weighted_add_le P P.natDegree
-      H 165622 ep weights
-    have eq := resultantWidth_eq (e:=P.natDegree) (d:=165622) (H:=H) ep Hfit
+      H 165682 ep weights
+    have eq := resultantWidth_eq (e:=P.natDegree) (d:=165682) (H:=H) ep Hfit
     exact Nat.le_of_add_le_add_right (h.trans_eq eq.symm)
-  have room : 2*resultantWidth P.natDegree H 165622<K1.p := by
-    rw [deg]
-    exact (by decide +kernel : ∀ j : Fin 57,
-      2 * resultantWidth j.val (Lower6960.Near6969Compression.heightCap j.val 165622) 165622 < K1.p) ⟨e, hi⟩
+  have room : 2*resultantWidth P.natDegree H 165682<K1.p := by
+    rw [deg,width_at_cutoff e 165682 (by omega)]
+    exact (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right 165682
+      (Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 3 (by omega : e≤46)) 1)
+       (Nat.sub_le_sub_right (by omega : e≤46) 1)))).trans_lt (by decide +kernel)
   have tameA : (P.natDegree:(Polynomial Scalar))≠0 := by
     simpa only [map_natCast] using
       (map_ne_zero_iff (Polynomial.C : Scalar→+*(Polynomial Scalar)) Polynomial.C_injective).mpr tame
@@ -98,7 +114,7 @@ theorem actual_coboundary_zero_7000 {E : Type*} [Field E] [DecidableEq (RatFunc 
   have dimension : P.natDegree=b.dim :=
     (natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial Scalar) (RatFunc Scalar)) P).symm.trans
       (size.trans b.natDegree_minpoly)
-  exact common_coboundary_zero_generic b P H 165622 K1.p prim e2 dimension tame weights
+  exact common_coboundary_zero_generic b P H 165682 K1.p prim e2 dimension tame weights
     resBound room resNZ root x y z fx iy overlap
 
 end
@@ -116,7 +132,7 @@ noncomputable section
 open Polynomial
 open K1_14 (L)
 open PlaneConstants (Plane)
-open RetainedCompression (Curve ordinate view view_y height)
+open RetainedCompression (Curve ordinate view view_y height heightCap)
 open scoped Polynomial Lower6960.MonicChart
 variable {E : Type*} [Field E]
     [Algebra ChartField E] [Algebra (Polynomial Scalar) E] [IsScalarTower (Polynomial Scalar) ChartField E]
@@ -126,8 +142,8 @@ private theorem overlap_zero [FiniteDimensional ChartField E] [Algebra.IsSeparab
     (share : ∀ a,D (algebraMap ChartField E a)=algebraMap ChartField E (d a))
     (on_scalars : ∀ a : Scalar,∃ b : Scalar,d (RatFunc.C a)=RatFunc.C b)
     (on_X : d RatFunc.X=1 ∨ d RatFunc.X=0)
-    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<57)
-    (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<47)
+    (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (b : PowerBasis ChartField E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p) : D x=0 := by
@@ -146,8 +162,8 @@ private theorem overlap_zero [FiniteDimensional ChartField E] [Algebra.IsSeparab
     exact (IsScalarTower.algebraMap_apply (Infinity Scalar) ChartField E (di a)).symm⟩
   exact actual_coboundary_zero_7000 f ir lo hi bounded b root x y z fx iy overlap
 theorem actual_coboundary_pth_root_7000
-    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<57)
-    (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<47)
+    (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (b : PowerBasis ChartField E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p) :
@@ -191,12 +207,12 @@ open Polynomial
 open K1_14 (L)
 open MonicChart (ChartField Scalar Infinity)
 open ChartSections (Chart)
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 open scoped Polynomial
 variable {E : Type*} [Field E] [Algebra ChartField E]
 
-theorem descend_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<57)
-    (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+theorem descend_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<47)
+    (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (u : Chart → E) (c : E)
@@ -261,7 +277,7 @@ theorem descend_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f
   rw [mul_pow,subpow,dp,←map_pow,←frame_scale]
   exact h s
 theorem descend_iterate_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (u : Chart → E) (n : ℕ) (c : E)
@@ -297,18 +313,18 @@ set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.RetainedChartGluing
 open ChartSections (Chart)
 open MonicChart MonicFourChartDescent MonicScalarCorrection ChartGlobalTests
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 open Polynomial
 open K1_14 (L)
 open Lower6960.MonicFourChartDescent (finite_inclusion infinity_inclusion)
 variable {E : Type*} [Field E] [Algebra ChartField E]
 theorem common_correction_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (hb : 0<b) (u : Chart→E) (compatible : Compatible a b u) :
     ∃ c : E, Correction a b u c := by
-  obtain ⟨H,high⟩:=high_twist_near6969 f ir lo (by omega) basis root
+  obtain ⟨H,high⟩:=high_twist f ir lo (hi.trans (by decide)) basis root
   have large : H<K1.p^H := Nat.lt_pow_self KoalaBear.is_prime.one_lt
   have above {d : ℕ} (pos : 0<d) : H<d*K1.p^H :=
     large.trans_le (Nat.le_mul_of_pos_left _ pos)
@@ -316,7 +332,7 @@ theorem common_correction_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (
   obtain ⟨d,_,hd⟩ := descend_iterate_7000 f ir lo hi bounded basis root a b ha u H c hc
   exact ⟨d,hd⟩
 theorem split_cocycle_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (hb : 0<b) (g : Chart→Chart→E)
@@ -344,7 +360,7 @@ open MonicFourChartDescent ChartSections MonicChart RetainedChartGluing
 open ChartGlobalTests (frame_ne)
 open MonicChartLaurent (overlapRing)
 open MonicChartProbes (planeMap planeMap_injective)
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 open Polynomial
 open K1_14 (L)
 private theorem lines_ne (x z : L) : lines x z≠0 := by
@@ -357,7 +373,7 @@ private theorem lines_ne (x z : L) : lines x z≠0 := by
     MonicChartProbes.planeMap_abscissa,chartCoordinate,Bool.false_eq_true,ite_false,lines] using good
 variable {E : Type*} [Field E] [Algebra ChartField E]
 theorem split_of_split_on_lines_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (x z : L) (g : Chart→Chart→E) (add : ∀ s t r, g s t+g t r=g s r)
@@ -406,7 +422,7 @@ namespace Lower6960.RetainedRestrictionTorus
 open MonicChart (ChartField)
 open K1_14 (L)
 open MonicFourChartDescent ChartSections MonicChartLaurent ChartOverlapTests Polynomial
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 open scoped Polynomial
 variable {E : Type*} [Field E] [Algebra ChartField E]
 local notation "ι" => algebraMap ChartField E
@@ -492,7 +508,7 @@ private theorem lift_axis (j : Bool) (c:L) (nc:c≠0) (u:Chart→E) (v:Bool→E)
 /-- Only two transition differences and one crossing value are needed to detect an
 untwisted obstruction on the original four normalized charts. -/
 theorem split_of_paired_data_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) (u:Chart→E)
@@ -601,12 +617,12 @@ private theorem matched_of_eq (x z:L) (a b:Tor E)
   obtain ⟨t,rfl⟩:=Ideal.mem_span_singleton.mp hv
   exact ⟨r,t,r.property,t.property,congrArg Subtype.val l.symm⟩
 
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 
 /-- The actual bounded cover's untwisted obstruction space embeds in the quotient
 formed by the two torus fibres and a single shared crossing. -/
 theorem restriction_kernel_7000 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<57) (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (hi : f.degreeOf ordinate<47) (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) :
@@ -662,10 +678,10 @@ open Lower6960.RetainedSurfaceClass (chartSpace congr_of_eq)
 variable (E:Type) [Field E] [Algebra ChartField E]
 local notation "ι" => algebraMap ChartField E
 
-open RetainedCompression (Curve ordinate view height)
+open RetainedCompression (Curve ordinate view height heightCap)
 
-theorem initial_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<57)
-    (bounded:height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622) (basis:PowerBasis ChartField E)
+theorem initial_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<47)
+    (bounded:height 165682 f≤heightCap (f.degreeOf ordinate) 165682) (basis:PowerBasis ChartField E)
     (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) [FiniteDimensional L (Paired E x z)] {b:ℕ}
     (size:finrank L (Paired E x z)≤b) : Budget E 0 b := by
@@ -683,8 +699,8 @@ theorem initial_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degre
 
 /-- Uniform surface bound for every positive abscissa twist of the same actual
 factor. The degrees s,t are measured on its own two specialized chart orders. -/
-theorem actual_all_twists_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<57)
-    (bounded:height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622) (basis:PowerBasis ChartField E)
+theorem actual_all_twists_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<47)
+    (bounded:height 165682 f≤heightCap (f.degreeOf ordinate) 165682) (basis:PowerBasis ChartField E)
     (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0) :
     ∃ (x z:L) (nx:x≠0) (nz:z≠0) (m n s t:ℕ),
       ∃ (xf:Basis (Fin m) (Polynomial L) (chartImage E false x false)) (xi:Basis (Fin m) (Polynomial L) (chartImage E false x true))
@@ -694,8 +710,8 @@ theorem actual_all_twists_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3
         Nonempty (Basis (Fin (f.degreeOf ordinate)) L (Crossing E x z)) ∧ IsReduced (Crossing E x z) ∧
         ∀ i:ℕ, Budget E i (s+(i+1)*t) := by
   have : FiniteDimensional ChartField E := basis.finite
-  have : Algebra.IsSeparable ChartField E := MonicChartProbes.actual_separable_near6969 f ir lo (by omega) basis root
-  obtain ⟨x,z,nx,nz,⟨B⟩,red⟩:=actual_crossing_near6969 E f ir lo (by omega) basis root
+  have : Algebra.IsSeparable ChartField E := MonicChartProbes.actual_separable f ir lo (hi.trans (by decide)) basis root
+  obtain ⟨x,z,nx,nz,⟨B⟩,red⟩:=actual_crossing E f ir lo (hi.trans (by decide)) basis root
   have : FiniteDimensional L (Crossing E x z) := Module.Finite.of_basis B
   obtain ⟨m,⟨xf⟩,⟨xi⟩⟩:=native_frames E false x nx
   obtain ⟨n,⟨zf⟩,⟨zi⟩⟩:=native_frames E true z nz
@@ -725,13 +741,13 @@ set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 set_option Elab.async false
 set_option maxHeartbeats 2400000
-set_option maxRecDepth 13709
+set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.MarkedEvaluation
 open K1_14 (L)
 open MonicChart (ChartField Scalar)
-open RetainedCompression (Curve ordinate view view_y height)
+open RetainedCompression (Curve ordinate view view_y height heightCap)
 open RetainedRestrictionTorus RetainedSurfaceClass CollisionMarked Polynomial LineEuler Algebra Module Submodule Horner
 open scoped Polynomial BigOperators Lower6960.MarkedEvaluation Lower6960.Horner Lower6960.RetainedSurfaceClass
 
@@ -743,8 +759,8 @@ variable {E:Type} [Field E] [Algebra ChartField E] [FiniteDimensional ChartField
 
 /-- The vertical deficit of this precise surface is positive on the nonlinear
 branch, is tame at the profile prime, and supplies the physical function rank. -/
-theorem vertical_profile_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<57)
-    (bounded:height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622) (nonlin:¬RetainedLinear.GeometricallyLinear (view f))
+theorem vertical_profile_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<47)
+    (bounded:height 165682 f≤heightCap (f.degreeOf ordinate) 165682) (nonlin:¬RetainedLinear.GeometricallyLinear (view f))
     (b:PowerBasis ChartField E) (dim:b.dim=(view f).natDegree)
     (root:aeval b.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) [IsReduced (Crossing E x z)] [FiniteDimensional L (Crossing E x z)]
@@ -771,18 +787,18 @@ theorem vertical_profile_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3�
     letI:Nonempty (Fin (finrank ChartField E)):=⟨⟨0,pos⟩⟩
     exact nonlin (actual_geometric_of_constants (view f) ((MulEquiv.irreducible_iff view).mpr ir)
       (by omega) b root w ind (Fintype.card_fin _) integ)
-  have width (j:ℕ):(Q.coeff j).natDegree≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622 := by
+  have width (j:ℕ):(Q.coeff j).natDegree≤heightCap (f.degreeOf ordinate) 165682 := by
     have d:(Q.coeff j).natDegree=((view f).coeff j).natDegree:=by
       simp only [Q,RetainedLinear.toSeed,Polynomial.coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
     rw [d]
     by_cases z:(view f).coeff j=0
     · rw [z,natDegree_zero];omega
-    · exact (Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 165622 j z).trans bounded)
+    · exact (Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 165682 j z).trans bounded)
   have hr (n':ℕ) (eq:n'=Q.natDegree)
       (F':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) false))
       (I':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) true))
       (dd:(normalizedTransition F' I').det.degree=((-(s:ℤ):ℤ):WithBot ℤ)) :
-      s≤(Q.natDegree-1)*Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622 := by
+      s≤(Q.natDegree-1)*heightCap (f.degreeOf ordinate) 165682 := by
     subst n'
     obtain ⟨d,dg,db⟩:=actual_horner_budget Q _ (by omega) width b.gen root
       (b.natDegree_minpoly.trans (dim.trans e0.symm)) F' I'
@@ -791,8 +807,8 @@ theorem vertical_profile_7000 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3�
     exact_mod_cast db
   have cap:=hr _ (rank.trans e0.symm) F I det
   have tame:2*s<K1.p := by
-    have h:2*((f.degreeOf ordinate-1)*Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)<K1.p := by
-      exact (by decide +kernel : ∀j:Fin 57,2*((j.val-1)*Lower6960.Near6969Compression.heightCap j.val 165622)<K1.p) ⟨_,hi⟩
+    have h:2*((f.degreeOf ordinate-1)*heightCap (f.degreeOf ordinate) 165682)<K1.p := by
+      exact (by decide +kernel : ∀j:Fin 48,2*((j.val-1)*heightCap j.val 165682)<K1.p) ⟨_,hi.trans (by decide)⟩
     rw [e0,e1] at cap;omega
   refine ⟨positive,tame,fun U m v regular=>?_⟩
   have bound:=actual_vertical_rank F I s positive det U m v regular
@@ -808,7 +824,7 @@ set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section
 set_option Elab.async false
-set_option maxRecDepth 13709
+set_option maxRecDepth 14000
 set_option maxHeartbeats 2800000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -816,7 +832,7 @@ namespace Lower6960.MarkedEvaluation
 open K1 (K)
 open K1_14 (L liftPoly)
 open MonicChart (Scalar ChartField)
-open RetainedCompression (Curve ordinate parameter view view_y height MarkedFiber)
+open RetainedCompression (Curve ordinate parameter view view_y height heightCap MarkedFiber)
 open RetainedTwistedRestriction RetainedSurfaceClass CollisionMarked Polynomial Module Algebra Finset
 open scoped Polynomial Lower6960.MarkedEvaluation Lower6960.RetainedSurfaceClass
 
@@ -826,8 +842,8 @@ open scoped Polynomial Lower6960.MarkedEvaluation Lower6960.RetainedSurfaceClass
 
 theorem nonlinear_7000 (T : Finset K) (label : K → L) (inj : Function.Injective label)
     (word : K → Polynomial L) (f : Curve (Polynomial L)) (ir : Irreducible f)
-    (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<57) (seed : 0<f.degreeOf parameter)
-    (bounded : height 165622 f≤Lower6960.Near6969Compression.heightCap (f.degreeOf ordinate) 165622)
+    (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<47) (seed : 0<f.degreeOf parameter)
+    (bounded : height 165682 f≤heightCap (f.degreeOf ordinate) 165682)
     (nonlin : ¬RetainedLinear.GeometricallyLinear (view f))
     (marks : ∀ γ∈T, MarkedFiber (view f) (label γ) (word γ)) :
     T.card≤rate (f.degreeOf ordinate)*f.degreeOf parameter+(f.degreeOf ordinate-1)*f.degreeOf ordinate := by
@@ -846,7 +862,7 @@ theorem nonlinear_7000 (T : Finset K) (label : K → L) (inj : Function.Injectiv
   have dim:b.dim=P.natDegree:=(natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial Scalar) ChartField)
     (RetainedLinear.toSeed P)).trans degS
   have : FiniteDimensional ChartField E:=b.finite
-  have : Algebra.IsSeparable ChartField E:=MonicChartProbes.actual_separable_near6969 f ir lo (by omega) b root
+  have : Algebra.IsSeparable ChartField E:=MonicChartProbes.actual_separable f ir lo (hi.trans (by decide)) b root
   letI : CharP Scalar K1.p:=charP_of_injective_ringHom inner.injective K1.p
   obtain ⟨x,z,nx,nz,m,n,s,t,xf,xi,zf,zi,dt,ds,⟨B⟩,reduced,surface⟩:=
     actual_all_twists_7000 E f ir lo hi bounded b root
@@ -854,7 +870,7 @@ theorem nonlinear_7000 (T : Finset K) (label : K → L) (inj : Function.Injectiv
   have small:finrank L (Crossing E x z)<K1.p := by
     rw [finrank_eq_card_basis B,Fintype.card_fin];exact hi.trans (by decide)
   obtain ⟨positive,tame,vrank⟩:=vertical_profile_7000 f ir lo hi bounded nonlin b dim root x z nx nz small zf zi s ds
-  have tariff:=actual_horizontal_horner_near6969 f ir lo (by omega) b root x z nx nz K1.p small xf xi t dt
+  have tariff:=actual_horizontal_horner f ir lo (hi.trans (by decide)) b root x z nx nz K1.p small xf xi t dt
   obtain ⟨δf,δi,nf,ni,df,di,xc,zc,tail⟩:=
     actual_measured_discriminants x z nx nz K1.p small xf xi zf zi s t ds dt
   let S:=T.image label
@@ -864,7 +880,7 @@ theorem nonlinear_7000 (T : Finset K) (label : K → L) (inj : Function.Injectiv
     change MarkedFiber P _ (word (Function.invFun label (label a)))
     rw [Function.leftInverse_invFun inj];exact marks a ha
   have pn:projectedRaw P≠0:=by intro zero;have eq:=projectedRaw_degree P;rw [zero,natDegree_zero] at eq;omega
-  have bound:=all_labels (E:=E) K1.p P pn (by omega) (degP ▸ hi.trans (by decide : 57<K1.p))
+  have bound:=all_labels (E:=E) K1.p P pn (by omega) (degP ▸ hi.trans (by decide : 47<K1.p))
     (f.degreeOf parameter) seed b dim (projected_root_of_seed P b.gen root) s t positive tame
     (degP.symm ▸ tariff) (by simpa only [Nat.sub_add_cancel positive] using surface (s-1))
     δf δi nf ni df di xc zc tail S wt mark vrank
@@ -888,16 +904,16 @@ open K1_14 (L liftPoly)
 open Lower6960
 open RetainedShortening (Word)
 open RetainedCompression (Curve ordinate parameter view view_y view_z
-  MarkedFiber no_zero_degree constant_price specialize height evaluate_view evaluate
-  aggregate box_iff abscissa_le_height pure_node_price_7000)
+  MarkedFiber no_zero_degree constant_price specialize height heightCap evaluate_view evaluate
+  escape proper_cut_price aggregate box_iff abscissa_le_height pure_node_price_7000)
 open RetainedLinear (GeometricallyLinear)
 open CurvatureSquares (Ordinate zView xView ordEval)
 open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 179332
-abbrev wordDegree : ℕ := 165622
+abbrev agreement : ℕ := 179302
+abbrev wordDegree : ℕ := 165682
 abbrev rate := MarkedEvaluation.rate
 
 theorem rate_mono : Monotone rate := by
@@ -920,7 +936,7 @@ private theorem word_roots {U : Finset K} (s : K → K[X]) (label : K → L) (Q 
 
 theorem factor {w : I → K} {s : K → K[X]} {T : Finset K}
     (words : Word agreement wordDegree w s T) (label : K → L) (inject : Function.Injective label)
-    {Q : Ordinate} (ir : Irreducible Q) (n : ℕ) (lo : 3≤n) (hi : n<57)
+    {Q : Ordinate} (ir : Irreducible Q) (n : ℕ) (lo : 3≤n) (hi : n<47)
     (degree : Q.natDegree≤n) (mark : ∀ γ∈T, MarkedFiber Q (label γ) (liftPoly (s γ))) :
     T.card≤rate n*(zView Q).natDegree+(n-1)*Q.natDegree := by
   classical
@@ -948,7 +964,7 @@ theorem factor {w : I → K} {s : K → K[X]} {T : Finset K}
       (by decide) vote_scale Q ir linear roots
     exact count.trans (Nat.add_le_add (Nat.mul_le_mul_right _ vRate) (pos.trans_le budget))
   have el : 2≤e := by omega
-  by_cases tall : Lower6960.Near6969Compression.heightCap e wordDegree < height wordDegree q
+  by_cases tall : heightCap e wordDegree < height wordDegree q
   · let param (j : T) := label j.val
     let root (j : T) := liftPoly (s j.val)
     have deg (j : T) : (root j).natDegree≤wordDegree := by
@@ -958,18 +974,18 @@ theorem factor {w : I → K} {s : K → K[X]} {T : Finset K}
       rw [evaluate_view,RingEquiv.apply_symm_apply]
       exact (mark j.val j.property).root
     obtain ⟨G,_,nondiv,box,_,rootsG⟩ :=
-      Lower6960.Near6969Compression.escape param root wordDegree (by decide) deg q qp.ne_zero el y z rootsF tall
+      escape param root wordDegree (by decide) deg q qp.ne_zero el y z rootsF tall
     have ⟨gy,gz⟩ := (box_iff _ _ _).mp box
-    have price := Lower6960.Near6969Compression.proper_cut_price T label (fun j=>liftPoly (s j))
+    have price := proper_cut_price T label (fun j=>liftPoly (s j))
       inj q G qp nondiv pos y z gy gz (fun j hj=>rootsF ⟨j,hj⟩)
       (fun j hj=>rootsG ⟨j,hj⟩)
-    have ceiling : 14*e≤rate n := by
+    have ceiling : 12*e≤rate n := by
       by_cases two : e=2
-      · rw [two]; exact (by decide : 14*2 ≤ rate 3).trans (rate_mono lo)
+      · simpa only [two] using tRate
       have three : 3≤e := by omega
-      have ratio : 14*e≤rate e :=
-        (by decide +kernel : ∀ i : Fin 57, 3 ≤ i.val → 14*i.val ≤ rate i.val)
-          ⟨_,degree.trans_lt hi⟩ three
+      have ratio : 12*e≤rate e :=
+        (by decide +kernel : ∀ i : Fin 48, 3 ≤ i.val → 12*i.val ≤ rate i.val)
+          ⟨_,degree.trans_lt (hi.trans (by decide))⟩ three
       exact ratio.trans (rate_mono degree)
     exact (price.trans (Nat.mul_le_mul_right _ ceiling)).trans (Nat.le_add_right ..)
   · have wt := Nat.le_of_not_gt tall
@@ -1006,7 +1022,7 @@ theorem factor {w : I → K} {s : K → K[X]} {T : Finset K}
 dependency on how the marks or the integral equation were produced. -/
 theorem price {w : I → K} {s : K → K[X]} {T : Finset K}
     (words : Word agreement wordDegree w s T) (label : K → L) (inject : Function.Injective label)
-    (P : Ordinate) (pn : P≠0) (n B : ℕ) (lo : 3≤n) (hi : n<57)
+    (P : Ordinate) (pn : P≠0) (n B : ℕ) (lo : 3≤n) (hi : n<47)
     (degree : P.natDegree≤n) (bound : (zView P).natDegree≤B)
     (marks : ∀ γ∈T, MarkedFiber P (label γ) (liftPoly (s γ))) :
     T.card≤rate n*B+(n-1)*P.natDegree := by

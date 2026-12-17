@@ -466,7 +466,7 @@ end Simplex
 
 section Prefix
 abbrev supportSize:ℕ:=1911342284634230
-abbrev mass:ℕ:=588000000000000000
+abbrev mass:ℕ:=586102793702348689
 
 def third (b j:ℕ):=max 1 (j - 2*b)
 
@@ -611,8 +611,8 @@ section Rates
     two inequalities pay the stable direct and lower charts at q₀ = 95.
     All fractions are cleared using A = 179597 and D = 133499. -/
 theorem low_rates :
-    let a:ℕ:=179332
-    let d:ℕ:=132712
+    let a:ℕ:=179302
+    let d:ℕ:=131772
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)
@@ -716,16 +716,16 @@ theorem delay_test [DecidableEq α] (s:Finset α) (a:α) (ha:a ∉ s)
 theorem deletion_bound (s:Finset α) (b j e base fee:α → ℕ)
     (hb: ∑ a ∈ s,b a ≤ 338) (hj: ∑ a ∈ s,j a ≤ 146)
     (hdelay:DelayBudget s (fun a => b a + 5*j a) e)
-    (hbase: ∀ a ∈ s,121 * base a ≤ 1966000000000000 * (b a + 5*j a))
-    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 478500000000000 * (b a + 5*j a))
+    (hbase: ∀ a ∈ s,121 * base a ≤ 1952600000000000 * (b a + 5*j a))
+    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 475000000000000 * (b a + 5*j a))
     (hhigh: ∀ a ∈ s,90 ≤ e a → fee a ≤ base a) :
-    (∑ a ∈ s,fee a) ≤ 18066745769382132:=by
+    (∑ a ∈ s,fee a) ≤ 17943249166994620:=by
   have hw:=delay_weight s (fun a => b a + 5*j a) e hdelay 89 94 (by decide)
   have h₁: (∑ a ∈ s,121 * base a) ≤
-      ∑ a ∈ s,1966000000000000 * (b a + 5*j a):=sum_le_sum hbase
+      ∑ a ∈ s,1952600000000000 * (b a + 5*j a):=sum_le_sum hbase
   rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h₁
   have h₂:63 * (∑ a ∈ s,(fee a - base a)) ≤
-      478500000000000 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
+      475000000000000 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
     rw [mul_sum,mul_sum]
     apply sum_le_sum
     intro a ha
@@ -933,13 +933,13 @@ theorem low_window [DecidableEq α] (Γ seed live:Finset α)
     (hE: ∀ a ∈ early,(E a).card ≤ he a)
     (hD: ∀ a ∈ del,(D a).card ≤ hd a)
     (hhead: (∑ a ∈ early,he a) ≤ headFee)
-    (hdel: (∑ a ∈ del,hd a) ≤ 18066745769382132)
+    (hdel: (∑ a ∈ del,hd a) ≤ 17943249166994620)
     (hlive:live.card ≤ 338 * (32160 + 339) + retained)
     (hsplit:headFee + retained ≤ 256600000000000000) :
-    Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=by
+    Γ.card ≤ 274543249178038882 ∧ Γ.card ≤ 274543249178038882:=by
   have h₁: (early.biUnion E).card ≤ headFee:=
     card_biUnion_le.trans ((sum_le_sum hE).trans hhead)
-  have h₂: (del.biUnion D).card ≤ 18066745769382132:=
+  have h₂: (del.biUnion D).card ≤ 17943249166994620:=
     card_biUnion_le.trans ((sum_le_sum hD).trans hdel)
   have h₃:=card_le_card cover
   have h₄:=card_union_le seed (early.biUnion E)

@@ -43,7 +43,7 @@ def unpaid (w:Word) (s:Messages) (Δ:Finset K) (T:Finset Surface):=
 
 theorem source (hm:Messages6979 w Γ s) :
     Proof06.Source jetColumns24000 (Part21.U w) Γ s:=by
-  have good:Part21.Good w Γ s:=fun γ hγ => ⟨hm.degree γ hγ,hm.hits γ hγ⟩
+  have good:Part21.Good w Γ s:=fun γ hγ => ⟨(hm.degree γ hγ).trans (by decide),hm.hits γ hγ⟩
   refine ⟨columns_down,columns_box,columns_card,?_,?_,Part21.layers,source_mass w⟩
   · intro i x hx
     exact Part21.support_spanAt (w:=w) (t:=Part21.limit i) hx
@@ -190,7 +190,7 @@ theorem companion (hm:Messages6979 w Γ s) (hp:Point Γ s R)
   have small:=Proof06.partial_weight hw l
   refine ⟨F,(pderiv 3)^[l] W,rep,⟨pair.toPair,rep.irr,light,?_⟩,pair,
     pair.toPair.count.trans (Nat.mul_le_mul (congrArg Shape.b eq).le pair.box.1)⟩
-  exact fun m h => (small m h).trans (by decide:4337385599 ≤ 5000000000)
+  exact fun m h => (small m h).trans (by decide:4358884799 ≤ 5000000000)
 
 
 end

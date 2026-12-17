@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.StaticSurface7000
-import ProximityPrize.SubmissionLower.MiddleBanks7000
+import ProximityPrize.SubmissionLower.IsolatedJet22JSpec7014
 import ProximityPrize.SubmissionLower.Slice1D7000
 
 set_option Elab.async false
@@ -8,17 +8,18 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Two-Pole Frobenius Algebra, Type I/II Selection, and 4-Slice Surface Bounds (`FloorBeforeFrob7000.lean`)
+# Two-Pole Frobenius Algebra, Type I/II Selection, and 5-Slice Surface Bounds (`FloorBeforeFrob7000.lean`)
 
-Provides the surface-level algebraic geometry powering the Two-Donor Decoupled Cascade (`Cascade26A`):
+Provides the surface-level algebraic geometry powering the Two-Donor Decoupled Cascade (`Cascade26A`)
+at `70.14b` (`Bezout4Cap7014`, `IsolatedJet22JSpec7014`, `T = 179302, H = 34611, [701, 3521]`):
 1. `Poly5 := Polynomial Poly4`, `sourceToPoly5`, `specFrob`, `hasseZ4`, `hasseZ5`, coefficient Frobenius `σB`,
    parameter-swap conjugation `swapZVConj`, and static content stripping `stripStaticContent5`.
 2. Finite-subspace avoidance over infinite `L`, residual 2D prime classification (`IsResidualSurf`),
    Type I / Type II selection (`select_typeI_typeII`), and simultaneous `H0` isolation (`isolatedCurve22J_of_minimalPrime`).
-3. Purely algebraic 4-slice instantiation of `Slice1D7000` on `{U, Y0, Z0, J0}` inside `Frac(Poly4 / S)`,
+3. Purely algebraic 5-slice instantiation of `Slice1D7000` on `{U, Y0, Z0, J0, K0}` inside `Frac(Poly4 / S)`,
    avoiding surface normalization and Weil divisors entirely.
-4. Exported surface inequalities: properness (`surface_proper_cut`), cycle multiplicity (`surface_cycle_mult`),
-   exceptional-full bound (`surface_25V_exc`), Floor-Before-Frobenius (`surface_26F_good`), and non-full curve count.
+4. Exported surface inequalities: properness (`surface_proper_cut`), cycle multiplicity (`surface_cycle_mult_gen`),
+   exceptional-full bound (`surface_25V_exc_gen`), Floor-Before-Frobenius (`surface_26F_good_gen`), and non-full curve count.
 -/
 
 namespace Koala7000.FloorBeforeFrob
@@ -37,29 +38,31 @@ open K1_14_1 (SeedPoly PoleData CRTLift MarkResidues nodeL)
 open K1_13_6 (GeoField)
 open K1_14_2_2_7_4_4 (Place Separating residueDegree zeroOrder poleOrder zeroDegree poleDegree)
 open Koala6971.Order2 (Source2 hasse2 evalAt2 sourceHasse2 coeffAt2)
-open Koala7000.IsolatedJet22J (p7000 Kcost0 Support3Cap Support3Cap3 BaseField Poly4 RatZ Poly3Z
-  toPoly3Z jetPoint deg3Cap IsolatedCurve22J IsolatedJet22JSpec)
-open Koala7000.Bezout3Cap (Cap3 Class3 Chamber3 addCap3 scaleCap3 addClass3 scaleClass3
-  zeroCap3 unitCap3 zeroClass3 unitClass3 UClass J0Class Y0Class leCap3 leClass3 maxCap3 maxClass3
-  env3 J3 M3 I3 chamber3_zero chamber3_unit chamber3_U chamber3_J0 chamber3_Y0 chamber3_add
-  chamber3_scale chamber3_max chamber3_env3 M3_nonneg I3_nonneg I3_symm01 I3_symm12 I3_symm23
-  I3_add_left I3_scale_left I3_mono_left CoversCoords coversCoords_of_unit mixedDeg3 HasCap3
-  mixedDeg3_bot_eq_I3 LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section
-  mixedDeg3_nonneg properCut_poly4 one_le_lengthAt4 cycleComparison_poly4 divisorBound_poly4
-  pointKer4 pointKer4_injective mixedDeg3_pointKer4 point_component_poly4 curveDeg
-  mixedDeg3_curve_eq_curveDeg curveDeg_add curveDeg_zero curveDeg_scale curveDeg_mono
-  deg3Cap_eq_curveDeg sourceToPoly4 sourceToPoly4_hasCap3 aeval_jetPoint_sourceToPoly4
-  ext5 family3 zero_mem_family3)
-open Koala7000.StaticDiff (T7000 n7000 b7000 Cstat csConst cpConst IsZFree isZFree_of_hasCap3
+open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z jetPoint)
+open Koala7014.IsolatedJet22J (T7014 H7014 lamMode1 Kcost1 IsolatedCurve22J_7014 IsolatedJet22JSpec7014)
+open Koala7014.Bezout4Cap (Cap4 Class4 Chamber4 addCap4 scaleCap4 addClass4 scaleClass4
+  zeroCap4 unitCap4 zeroClass4 unitClass4 UClass4 J0Class4 Y0Class4 ray1 ray2 ray3 ray4
+  leCap4 leClass4 maxCap4 maxClass4 env4 J4 M4 I4 chamber4_zero chamber4_unit chamber4_U
+  chamber4_J0 chamber4_Y0 chamber4_ray1 chamber4_ray2 chamber4_ray3 chamber4_ray4
+  chamber4_add chamber4_scale chamber4_max chamber4_env4 M4_nonneg I4_nonneg
+  Support4Cap Support4Cap3 Support4Cap5 support4Cap5_eq_image support4Cap5_mono
+  support4Cap5_add support4Cap5_nsmul family4 zero_mem_family4 CoversCoords4 coversCoords4_of_unit
+  mixedDeg4 HasCap4 hasCap4_mono hasCap4_zero hasCap4_C hasCap4_neg hasCap4_add hasCap4_sub
+  hasCap4_sum hasCap4_C_mul hasCap4_mul hasCap4_pow hasCap4_X_0 hasCap4_X_1 hasCap4_X_2 hasCap4_X_3
+  mixedDeg4_bot_eq_I4 mixedDeg4_nonneg properCut4_poly4 cycleComparison4_poly4 divisorBound4_poly4
+  mixedDeg4_pointKer4 point_component4_poly4 curveDeg4 mixedDeg4_curve_eq_curveDeg4
+  curveDeg4_add curveDeg4_zero curveDeg4_scale curveDeg4_mono deg4Cap deg4Cap_eq_curveDeg4
+  cap4OfRow chamber4_cap4OfRow hasCap4_of_sourceToPoly4 hasCap4_of_sourceToPoly4_tight)
+open Koala7000.Bezout3Cap (LengthAt4 DimLE4 dimLE4_bot dimLE4_of_le dimLE4_after_section
+  one_le_lengthAt4 pointKer4 pointKer4_injective sourceToPoly4 aeval_jetPoint_sourceToPoly4 ext5)
+open Koala7000.StaticDiff (T7000 n7000 b7000 Cstat csConst cpConst IsZFree isZFree_of_hasCap4
   isZFree_zero isZFree_C isZFree_add isZFree_neg isZFree_sub isZFree_mul isZFree_pow
-  staticJetPoint eval_staticJetPoint_eq_jetPoint jetPoint_injOn hasCap3_C hasCap3_add hasCap3_neg
-  hasCap3_sub hasCap3_sum hasCap3_mul hasCap3_pow hasCap3_mono hasCap3_C_mul
-  hasCap3_X_0 hasCap3_X_1 hasCap3_X_2 hasCap3_X_3 infinite_L zCoeff isZFree_zCoeff
-  hasCap3_zCoeff sum_zCoeff_eq exists_zCoeff_ne_zero IsProductZ zCoeff_mem_of_isProductZ
-  mixedDeg3_comp_equiv mixedDeg3_curve_eq_curveDeg_at dimLE4_pointKer4 dimLE4_iff_hilbert_le
-  finrank_le_curveDeg_var)
-open Koala7000.StaticSurface (embedL4 isZFree_embedL4 TrueWeightLT exactCap3 chamber3_exactCap3
-  hasCap3_exactCap3 leCap3_exactCap3_of_hasCap3 exactCap3_mul trueWeightLT_of_dvd zvCoeff4
+  staticJetPoint eval_staticJetPoint_eq_jetPoint jetPoint_injOn infinite_L zCoeff isZFree_zCoeff
+  hasCap4_zCoeff sum_zCoeff_eq exists_zCoeff_ne_zero IsProductZ zCoeff_mem_of_isProductZ
+  mixedDeg4_comp_equiv mixedDeg4_curve_eq_curveDeg4_at dimLE4_pointKer4 dimLE4_iff_hilbert_le
+  finrank_le_curveDeg4_var)
+open Koala7000.StaticSurface (embedL4 isZFree_embedL4 TrueWeightLT exactCap4 chamber4_exactCap4
+  hasCap4_exactCap4 leCap4_exactCap4_of_hasCap4 exactCap4_mul trueWeightLT_of_dvd zvCoeff4
   trueWeightLT_zvCoeff4 trueWeightLT_of_dvd_zvCoeff4 static_surface_product_count)
 open Koala7000.Slice1D (one_le_residueDegree finite_places_val_ne_one exact_product_formula
   polyMaxVal polyLogMax polyMaxVal_le_iff polyMaxVal_ne_zero val_coeff_le_polyMaxVal IsFullAt
@@ -76,10 +79,16 @@ abbrev Poly3 := MvPolynomial (Fin 3) BaseField
 /-- Two-pole polynomial ring `Poly5 = (K_X[Y, Z, E, z])[v]`. -/
 abbrev Poly5 := Polynomial Poly4
 
-/-- The class `Z0 = [(1, 1, 0), 0]` corresponding to the `(Y, Z)`-simplex `{1, Y, Z}`. -/
-def Z0Class : Class3 := ((1, 1, 0), 0)
+/-- The class `Z0 = [(1, 1, 0, 1), 0]` (`ray2`) corresponding to the `(Y, Z)`-simplex `{1, Y, Z}`. -/
+def Z0Class4 : Class4 := (ray2, 0)
 
-theorem chamber3_Z0 : Chamber3 Z0Class.1 := by simp [Chamber3, Z0Class]
+theorem chamber4_Z0 : Chamber4 Z0Class4.1 := chamber4_ray2
+
+/-- The 5th extremal class `K0 = [(2, 2, 1, 2), 0]` (`ray4`), corresponding to
+`{1, Y, Z, Y^2, Y Z, Z^2, E, Y E}`. -/
+def K0Class4 : Class4 := (ray4, 0)
+
+theorem chamber4_K0 : Chamber4 K0Class4.1 := chamber4_ray4
 
 /-- Canonical coefficient formula for `zCoeff`. -/
 lemma coeff_zCoeff (r : ℕ) (g : Poly4) (m : Fin 4 →₀ ℕ) :
@@ -350,13 +359,13 @@ lemma coeff_hasseZ4 (r : ℕ) (f : Poly4) (m : Fin 4 →₀ ℕ) :
   rw [hm_eq2] at h1
   simpa [smul_eq_mul] using h1
 
-lemma hasCap3_hasseZ4 (r : ℕ) {c : Class3} {f : Poly4} (hf : HasCap3 c f) :
-    HasCap3 (c.1, c.2 - r) (hasseZ4 r f) := by
+lemma hasCap4_hasseZ4 (r : ℕ) {c : Class4} {f : Poly4} (hf : HasCap4 f c) :
+    HasCap4 (hasseZ4 r f) (c.1, c.2 - r) := by
   intro m hm
   rw [MvPolynomial.mem_support_iff, coeff_hasseZ4] at hm
   have hne : f.coeff (m + Finsupp.single (3 : Fin 4) r) ≠ 0 := right_ne_zero_of_mul hm
   have hmf := hf (m + Finsupp.single (3 : Fin 4) r) (MvPolynomial.mem_support_iff.mpr hne)
-  simp only [Support3Cap, Set.mem_ofPred_eq, Finsupp.add_apply, Finsupp.single_apply,
+  simp only [Support4Cap, Set.mem_ofPred_eq, Finsupp.add_apply, Finsupp.single_apply,
     Fin.reduceEq, ite_true, ite_false, add_zero] at hmf ⊢
   omega
 
@@ -614,7 +623,7 @@ lemma sourceToPoly5_ne_zero {P : Source2} (hP : P ≠ 0) : sourceToPoly5 P ≠ 0
 
 lemma sourceToPoly5_caps {D w t u A B : ℕ} {P : Source2}
     (hP : P ∈ Koala7000.TriNodeRank.TriRectAmbient D w t u A B) :
-    (sourceToPoly5 P).natDegree ≤ B ∧ ∀ j, HasCap3 ((D, t, u), A) ((sourceToPoly5 P).coeff j) := by
+    (sourceToPoly5 P).natDegree ≤ B ∧ ∀ j, HasCap4 ((sourceToPoly5 P).coeff j) (cap4OfRow D w t u, A) := by
   have hzero : ∀ j i, (B < j ∨ A < i) → zCoeff i ((sourceToPoly5 P).coeff j) = 0 := by
     intro j i hgt
     rw [zCoeff_coeff_sourceToPoly5]
@@ -653,12 +662,14 @@ lemma sourceToPoly5_caps {D w t u A B : ℕ} {P : Source2}
     obtain ⟨a, ha⟩ := hsupp_zv
     by_contra hnot
     apply ha; apply hP _ a _
-    rintro ⟨⟨hD, ht, hu, _⟩, _⟩
+    rintro ⟨⟨hD, ht, hu, hw⟩, _⟩
     apply hnot
-    refine ⟨?_, ?_, ?_, hm3_le⟩
-    · simpa [Koala7000.Plucker.jetMon3] using hD
-    · simpa [Koala7000.Plucker.jetMon3] using ht
-    · simpa [Koala7000.Plucker.jetMon3] using hu
+    simp only [Support4Cap, cap4OfRow, Set.mem_ofPred_eq]
+    have hD' : m 0 + m 1 + m 2 ≤ D := by simpa [Koala7000.Plucker.jetMon3] using hD
+    have ht' : m 1 + m 2 ≤ t := by simpa [Koala7000.Plucker.jetMon3] using ht
+    have hu' : m 2 ≤ u := by simpa [Koala7000.Plucker.jetMon3] using hu
+    have hw' : m 1 + 2 * m 2 ≤ w := by simpa [Koala7000.Plucker.jetMon3] using hw
+    omega
 
 lemma sourceToPoly5_hasseZ (r : ℕ) (P : Source2) :
     sourceToPoly5 (sourceHasse2 0 r P) = hasseZ5 r (sourceToPoly5 P) := by
@@ -716,18 +727,19 @@ lemma sourceToPoly5_hasseV (r : ℕ) (P : Source2) :
 def specFrob : Poly5 →+* Poly4 :=
   Polynomial.evalRingHom ((MvPolynomial.X (3 : Fin 4)) ^ p7000)
 
-lemma specFrob_hasCap3 {C : Cap3} {A B : ℕ} {H : Poly5}
-    (hdeg : H.natDegree ≤ B) (hcoeff : ∀ j, HasCap3 (C, A) (H.coeff j)) :
-    HasCap3 (C, A + B * p7000) (specFrob H) := by
+lemma specFrob_hasCap4 {C : Cap4} {A B : ℕ} {H : Poly5}
+    (hdeg : H.natDegree ≤ B) (hcoeff : ∀ j, HasCap4 (H.coeff j) (C, A)) :
+    HasCap4 (specFrob H) (C, A + B * p7000) := by
   rw [specFrob, Polynomial.coe_evalRingHom, Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hdeg)]
-  refine hasCap3_sum _ _ fun j hj => ?_
+  refine hasCap4_sum _ _ fun j hj => ?_
   have hjle : j ≤ B := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
-  have h1 : HasCap3 (C, A + j * p7000) (H.coeff j * ((MvPolynomial.X (3 : Fin 4)) ^ p7000) ^ j) := by
-    have hp : HasCap3 ((0, 0, 0), j * p7000) (((MvPolynomial.X (3 : Fin 4)) ^ p7000) ^ j) := by
+  have h1 : HasCap4 (H.coeff j * ((MvPolynomial.X (3 : Fin 4)) ^ p7000) ^ j) (C, A + j * p7000) := by
+    have hp : HasCap4 (((MvPolynomial.X (3 : Fin 4)) ^ p7000) ^ j) ((0, 0, 0, 0), j * p7000) := by
       rw [← pow_mul, mul_comm p7000 j]
-      simpa [scaleClass3, scaleCap3, UClass] using hasCap3_pow hasCap3_X_3 (j * p7000)
-    simpa [addClass3, addCap3] using hasCap3_mul (hcoeff j) hp
-  exact hasCap3_mono h1 ⟨⟨le_rfl, le_rfl, le_rfl⟩, Nat.add_le_add_left (Nat.mul_le_mul_right _ hjle) A⟩
+      simpa [scaleClass4, scaleCap4, UClass4] using hasCap4_pow hasCap4_X_3 (j * p7000)
+    simpa [addClass4, addCap4] using hasCap4_mul (hcoeff j) hp
+  refine hasCap4_mono ?_ h1
+  exact ⟨⟨le_rfl, le_rfl, le_rfl, le_rfl⟩, Nat.add_le_add_left (Nat.mul_le_mul_right p7000 hjle) A⟩
 
 lemma aeval_jetPoint_specFrob {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) (γ : K) (P : Source2) :
@@ -826,8 +838,8 @@ lemma coeff_swapZVConj (f : Poly4) (i : ℕ) :
     rw [map_mul, map_mul, map_mul, map_mul, ha]
     fin_cases k <;> simp [emb34]
 
-lemma swapZVConj_hasCap3 {C : Cap3} {B : ℕ} {f : Poly4} (hf : HasCap3 (C, B) f) :
-    (swapZVConj f).natDegree ≤ B ∧ ∀ i, HasCap3 (C, 0) ((swapZVConj f).coeff i) := by
+lemma swapZVConj_hasCap4 {C : Cap4} {B : ℕ} {f : Poly4} (hf : HasCap4 f (C, B)) :
+    (swapZVConj f).natDegree ≤ B ∧ ∀ i, HasCap4 ((swapZVConj f).coeff i) (C, 0) := by
   constructor
   · apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
     intro i hi
@@ -836,12 +848,12 @@ lemma swapZVConj_hasCap3 {C : Cap3} {B : ℕ} {f : Poly4} (hf : HasCap3 (C, B) f
     unfold zCoeff
     refine Finset.sum_eq_zero fun m hm => ?_
     obtain ⟨hmf, hm3⟩ := Finset.mem_filter.mp hm
-    have hle := (hf m hmf).2.2.2
+    have hle := (hf m hmf).1
     omega
   · intro i m hm
     rw [coeff_swapZVConj] at hm
     have hm' := MvPolynomial.support_map_subset (σB : BaseField →+* BaseField) _ hm
-    exact hasCap3_zCoeff hf i m hm'
+    exact hasCap4_zCoeff hf i m hm'
 
 lemma hasseDeriv_swapZVConj (r : ℕ) (f : Poly4) :
     Polynomial.hasseDeriv r (swapZVConj f) = swapZVConj (hasseZ4 r f) := by
@@ -867,14 +879,17 @@ lemma aeval_jetPoint_specFrob_swapZVConj {h A : ℕ} {u del} (M : P1.ModelAt h u
       · simp [lhs, rhs, swapZVConj, poly4EquivPolyZ, specFrob, h3]
   exact RingHom.congr_fun heq f
 
-/-- Exact 3-cap of a `Poly5` polynomial across all its `v`-coefficients. -/
-def cap3OfPoly5 (H : Poly5) : Cap3 :=
+/-- Exact 4-cap of a `Poly5` polynomial across all its `v`-coefficients. -/
+def cap4OfPoly5 (H : Poly5) : Cap4 :=
   (H.support.sup fun j => (H.coeff j).support.sup fun m => m 0 + m 1 + m 2,
    H.support.sup fun j => (H.coeff j).support.sup fun m => m 1 + m 2,
-   H.support.sup fun j => (H.coeff j).support.sup fun m => m 2)
+   H.support.sup fun j => (H.coeff j).support.sup fun m => m 2,
+   H.support.sup fun j => (H.coeff j).support.sup fun m => m 1 + 2 * m 2)
 
-lemma chamber3_cap3OfPoly5 (H : Poly5) : Chamber3 (cap3OfPoly5 H) := by
-  constructor
+lemma chamber4_cap4OfPoly5 (H : Poly5) : Chamber4 (cap4OfPoly5 H) := by
+  unfold Chamber4 cap4OfPoly5
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_⟩
   · apply Finset.sup_le fun j hj => Finset.sup_le fun m hm => ?_
     exact le_trans (by omega : m 2 ≤ m 1 + m 2)
       ((Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + s 2) hm).trans
@@ -883,24 +898,54 @@ lemma chamber3_cap3OfPoly5 (H : Poly5) : Chamber3 (cap3OfPoly5 H) := by
     exact le_trans (by omega : m 1 + m 2 ≤ m 0 + m 1 + m 2)
       ((Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 0 + s 1 + s 2) hm).trans
         (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 0 + s 1 + s 2) hj))
+  · refine max_le ?_ ?_
+    · apply Finset.sup_le fun j hj => Finset.sup_le fun m hm => ?_
+      exact le_trans (by omega : m 1 + m 2 ≤ m 1 + 2 * m 2)
+        ((Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + 2 * s 2) hm).trans
+          (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + 2 * s 2) hj))
+    · by_cases hne : H.support.Nonempty
+      · obtain ⟨j, hj, hjmax⟩ := Finset.exists_mem_eq_sup' hne (fun k => (H.coeff k).support.sup fun s => s 2)
+        have hsup_eq : (H.support.sup fun k => (H.coeff k).support.sup fun s => s 2) =
+            (H.coeff j).support.sup fun s => s 2 := by
+          rw [← Finset.sup'_eq_sup hne]; exact hjmax
+        rw [hsup_eq]
+        have hmne : (H.coeff j).support.Nonempty := MvPolynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hj)
+        obtain ⟨m, hm, hmmax⟩ := Finset.exists_mem_eq_sup' hmne (fun s : Fin 4 →₀ ℕ => s 2)
+        have hm_eq : ((H.coeff j).support.sup fun s => s 2) = m 2 := by
+          rw [← Finset.sup'_eq_sup hmne]; exact hmmax
+        rw [hm_eq]
+        exact le_trans (by omega : 2 * m 2 ≤ m 1 + 2 * m 2)
+          ((Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + 2 * s 2) hm).trans
+            (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + 2 * s 2) hj))
+      · rw [Finset.not_nonempty_iff_eq_empty.mp hne]; simp
+  · apply Finset.sup_le fun j hj => Finset.sup_le fun m hm => ?_
+    have ht : m 1 + m 2 ≤ H.support.sup fun k => (H.coeff k).support.sup fun s => s 1 + s 2 :=
+      (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + s 2) hm).trans
+        (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + s 2) hj)
+    have hu : m 2 ≤ H.support.sup fun k => (H.coeff k).support.sup fun s => s 2 :=
+      (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hm).trans
+        (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 2) hj)
+    omega
 
-lemma hasCap3_cap3OfPoly5 {B : ℕ} {H : Poly5} (hdegZ : ∀ j, ∀ m ∈ (H.coeff j).support, m 3 ≤ B)
-    (j : ℕ) : HasCap3 (cap3OfPoly5 H, B) (H.coeff j) := by
+lemma hasCap4_cap4OfPoly5 {B : ℕ} {H : Poly5} (hdegZ : ∀ j, ∀ m ∈ (H.coeff j).support, m 3 ≤ B)
+    (j : ℕ) : HasCap4 (H.coeff j) (cap4OfPoly5 H, B) := by
   intro m hm
   have hj : j ∈ H.support := Polynomial.mem_support_iff.mpr fun h0 => by rw [h0] at hm; simp at hm
-  refine ⟨?_, ?_, ?_, hdegZ j m hm⟩
-  · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 0 + s 1 + s 2) hm).trans
-      (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 0 + s 1 + s 2) hj)
-  · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + s 2) hm).trans
-      (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + s 2) hj)
+  refine ⟨hdegZ j m hm, ?_, ?_, ?_, ?_⟩
   · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hm).trans
       (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 2) hj)
+  · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + s 2) hm).trans
+      (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + s 2) hj)
+  · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1 + 2 * s 2) hm).trans
+      (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 1 + 2 * s 2) hj)
+  · exact (Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 0 + s 1 + s 2) hm).trans
+      (Finset.le_sup (f := fun k => (H.coeff k).support.sup fun s => s 0 + s 1 + s 2) hj)
 
 /-- **Static Content Stripping (`stripStaticContent5`):**
 Factors any nonzero two-pole donor `H ∈ TriWeightedAmbient D w t u B B k W` as
 `sourceToPoly5 H = C S_stat * H'` where `S_stat ∈ Poly4` is `z`-free with `TrueWeightLT S_stat k W`,
 `H' ∈ Poly5` has NO non-unit `z`-free common divisor across all `(z, v)`-coefficients,
-`exactCap3 S_stat + cap3OfPoly5 H' ≤ (D, t, u)`, `H'.natDegree ≤ B`, and all mixed Hasse tests
+`exactCap4 S_stat + cap4OfPoly5 H' ≤ cap4OfRow D w t u`, `H'.natDegree ≤ B`, and all mixed Hasse tests
 hold on `H'` at every shift where `S_stat ≠ 0`. -/
 theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
     {H : Source2} (hHne : H ≠ 0)
@@ -909,22 +954,22 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
       S_stat ≠ 0 ∧ IsZFree S_stat ∧ H' ≠ 0 ∧
       sourceToPoly5 H = Polynomial.C S_stat * H' ∧
       (∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H'.coeff j)) ∧
-      leCap3 (addCap3 (exactCap3 S_stat) (cap3OfPoly5 H')) (D, t, u) ∧
+      leCap4 (addCap4 (exactCap4 S_stat) (cap4OfPoly5 H')) (cap4OfRow D w t u) ∧
       H'.natDegree ≤ B ∧
-      (∀ j, HasCap3 (cap3OfPoly5 H', B) (H'.coeff j)) ∧
+      (∀ j, HasCap4 (H'.coeff j) (cap4OfPoly5 H', B)) ∧
       TrueWeightLT S_stat k W := by
   classical
   let H5 := sourceToPoly5 H
   have hH5_ne : H5 ≠ 0 := sourceToPoly5_ne_zero hHne
   have ⟨hH5_deg, hH5_cap⟩ := sourceToPoly5_caps (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hHamb)
   suffices hstrip : ∀ (N : ℕ) (S0 : Poly4) (Q : Poly5),
-      S0 ≠ 0 → IsZFree S0 → Q ≠ 0 → H5 = Polynomial.C S0 * Q → (cap3OfPoly5 Q).1 ≤ N →
+      S0 ≠ 0 → IsZFree S0 → Q ≠ 0 → H5 = Polynomial.C S0 * Q → (cap4OfPoly5 Q).1 ≤ N →
       ∃ (S_stat : Poly4) (H' : Poly5),
         S_stat ≠ 0 ∧ IsZFree S_stat ∧ H' ≠ 0 ∧
         H5 = Polynomial.C S_stat * H' ∧
         (∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H'.coeff j)) by
     obtain ⟨S_stat, H', hSne, hSZ, hH'ne, hfac, hprim⟩ :=
-      hstrip (cap3OfPoly5 H5).1 1 H5 one_ne_zero (isZFree_C 1) hH5_ne (by simp) le_rfl
+      hstrip (cap4OfPoly5 H5).1 1 H5 one_ne_zero (isZFree_C 1) hH5_ne (by simp) le_rfl
     have hH'_deg : H'.natDegree ≤ B := by
       have hmul := Polynomial.natDegree_C_mul (a := S_stat) hSne (p := H')
       rw [← hfac] at hmul; dsimp only [H5] at hmul; omega
@@ -943,47 +988,52 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
       split_ifs at hm' with hm'3
       · have hmem5 : m' + Finsupp.single (3 : Fin 4) (m 3) ∈ (H5.coeff j).support :=
           MvPolynomial.mem_support_iff.mpr hm'
-        have hle := (hH5_cap j _ hmem5).2.2.2
+        have hle := (hH5_cap j _ hmem5).1
         simp [hm'3] at hle; exact hle
       · exact (hm' rfl).elim
-    have hcap_le : leCap3 (addCap3 (exactCap3 S_stat) (cap3OfPoly5 H')) (D, t, u) := by
+    have hcap_le : leCap4 (addCap4 (exactCap4 S_stat) (cap4OfPoly5 H')) (cap4OfRow D w t u) := by
       have hper : ∀ j ∈ H'.support, ∀ m ∈ (H'.coeff j).support,
-          (exactCap3 S_stat).1 + (m 0 + m 1 + m 2) ≤ D ∧
-          (exactCap3 S_stat).2.1 + (m 1 + m 2) ≤ t ∧
-          (exactCap3 S_stat).2.2 + m 2 ≤ u := by
+          (exactCap4 S_stat).1 + (m 0 + m 1 + m 2) ≤ D ∧
+          (exactCap4 S_stat).2.1 + (m 1 + m 2) ≤ t ∧
+          (exactCap4 S_stat).2.2.1 + m 2 ≤ u ∧
+          (exactCap4 S_stat).2.2.2 + (m 1 + 2 * m 2) ≤ min w (t + u) := by
         intro j _ m hm
         have hm_z : m - Finsupp.single (3 : Fin 4) (m 3) ∈ (zCoeff (m 3) (H'.coeff j)).support := by
           rw [MvPolynomial.mem_support_iff, coeff_zCoeff_self]; exact MvPolynomial.mem_support_iff.mp hm
         have hnz : zCoeff (m 3) (H'.coeff j) ≠ 0 := MvPolynomial.support_nonempty.mp ⟨_, hm_z⟩
-        have hex_mul := exactCap3_mul hSne hnz
+        have hex_mul := exactCap4_mul hSne hnz
         rw [← hcoeff_eq] at hex_mul
-        have hle5 := leCap3_exactCap3_of_hasCap3 (hasCap3_zCoeff (hH5_cap j) (m 3))
+        have hle5 := leCap4_exactCap4_of_hasCap4 (hasCap4_zCoeff (hH5_cap j) (m 3))
         rw [hex_mul] at hle5
-        have hm_le := hasCap3_exactCap3 (isZFree_zCoeff (m 3) (H'.coeff j)) _ hm_z
-        dsimp only [addCap3, leCap3] at hle5
+        have hm_le := hasCap4_exactCap4 (isZFree_zCoeff (m 3) (H'.coeff j)) _ hm_z
+        dsimp only [addCap4, leCap4, cap4OfRow] at hle5
         have h0s : (m - Finsupp.single (3 : Fin 4) (m 3)) 0 = m 0 := by simp
         have h1s : (m - Finsupp.single (3 : Fin 4) (m 3)) 1 = m 1 := by simp
         have h2s : (m - Finsupp.single (3 : Fin 4) (m 3)) 2 = m 2 := by simp
-        rcases hm_le with ⟨h1, h2, h3, _⟩
+        rcases hm_le with ⟨_, h3, h2, h4, h1⟩
         rw [h0s, h1s, h2s] at h1
-        rw [h1s, h2s] at h2
+        rw [h1s, h2s] at h2 h4
         rw [h2s] at h3
-        dsimp only at h1 h2 h3
+        dsimp only at h1 h2 h3 h4
         omega
       obtain ⟨j0, hj0⟩ := Polynomial.support_nonempty.mpr hH'ne
       obtain ⟨m0, hm0⟩ := MvPolynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hj0)
-      have hS_le : (exactCap3 S_stat).1 ≤ D ∧ (exactCap3 S_stat).2.1 ≤ t ∧ (exactCap3 S_stat).2.2 ≤ u := by
+      have hS_le : (exactCap4 S_stat).1 ≤ D ∧ (exactCap4 S_stat).2.1 ≤ t ∧
+          (exactCap4 S_stat).2.2.1 ≤ u ∧ (exactCap4 S_stat).2.2.2 ≤ min w (t + u) := by
         have := hper j0 hj0 m0 hm0; omega
-      refine ⟨?_, ?_, ?_⟩
-      · change (exactCap3 S_stat).1 + (cap3OfPoly5 H').1 ≤ D
-        suffices h : (cap3OfPoly5 H').1 ≤ D - (exactCap3 S_stat).1 by omega
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · change (exactCap4 S_stat).1 + (cap4OfPoly5 H').1 ≤ D
+        suffices h : (cap4OfPoly5 H').1 ≤ D - (exactCap4 S_stat).1 by omega
         exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := (hper j hj m hm).1; omega
-      · change (exactCap3 S_stat).2.1 + (cap3OfPoly5 H').2.1 ≤ t
-        suffices h : (cap3OfPoly5 H').2.1 ≤ t - (exactCap3 S_stat).2.1 by omega
+      · change (exactCap4 S_stat).2.1 + (cap4OfPoly5 H').2.1 ≤ t
+        suffices h : (cap4OfPoly5 H').2.1 ≤ t - (exactCap4 S_stat).2.1 by omega
         exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := (hper j hj m hm).2.1; omega
-      · change (exactCap3 S_stat).2.2 + (cap3OfPoly5 H').2.2 ≤ u
-        suffices h : (cap3OfPoly5 H').2.2 ≤ u - (exactCap3 S_stat).2.2 by omega
-        exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := (hper j hj m hm).2.2; omega
+      · change (exactCap4 S_stat).2.2.1 + (cap4OfPoly5 H').2.2.1 ≤ u
+        suffices h : (cap4OfPoly5 H').2.2.1 ≤ u - (exactCap4 S_stat).2.2.1 by omega
+        exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := (hper j hj m hm).2.2.1; omega
+      · change (exactCap4 S_stat).2.2.2 + (cap4OfPoly5 H').2.2.2 ≤ min w (t + u)
+        suffices h : (cap4OfPoly5 H').2.2.2 ≤ min w (t + u) - (exactCap4 S_stat).2.2.2 by omega
+        exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := (hper j hj m hm).2.2.2; omega
     have hS_wt : TrueWeightLT S_stat k W := by
       obtain ⟨j0, hj0⟩ := Polynomial.support_nonempty.mpr hH5_ne
       obtain ⟨i0, hi0⟩ := exists_zCoeff_ne_zero (Polynomial.mem_support_iff.mp hj0)
@@ -992,7 +1042,7 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
       have hdvd : S_stat ∣ embedL4 (zvCoeff4 H i0 j0) := by
         rw [← zCoeff_coeff_sourceToPoly5]; exact ⟨zCoeff i0 (H'.coeff j0), hcoeff_eq j0 i0⟩
       exact trueWeightLT_of_dvd_zvCoeff4 hk hHamb hzv_ne hSZ hSne hdvd
-    exact ⟨S_stat, H', hSne, hSZ, hH'ne, hfac, hprim, hcap_le, hH'_deg, hasCap3_cap3OfPoly5 hdegZ, hS_wt⟩
+    exact ⟨S_stat, H', hSne, hSZ, hH'ne, hfac, hprim, hcap_le, hH'_deg, hasCap4_cap4OfPoly5 hdegZ, hS_wt⟩
   intro N
   induction N using Nat.strong_induction_on with
   | ind N ih =>
@@ -1023,23 +1073,23 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
             Polynomial.notMem_support_iff.mp hj]
       have hp_ne : emb34 p ≠ 0 := fun h0 => hp_irr.ne_zero (emb34_injective (h0.trans (map_zero _).symm))
       have hQ1_ne : Q1 ≠ 0 := fun h0 => hQ_ne (by rw [hQ_eq, h0, mul_zero])
-      have hp_deg_pos : 1 ≤ (exactCap3 (emb34 p)).1 := by
-        by_contra h0; have hz : (exactCap3 (emb34 p)).1 = 0 := by omega
+      have hp_deg_pos : 1 ≤ (exactCap4 (emb34 p)).1 := by
+        by_contra h0; have hz : (exactCap4 (emb34 p)).1 = 0 := by omega
         have htd : (emb34 p).totalDegree = 0 := by
           rw [MvPolynomial.totalDegree]
           refine Nat.eq_zero_of_le_zero (Finset.sup_le fun m hm => ?_)
           have hmZ : m 3 = 0 := isZFree_emb34 p m hm
-          have hle : m 0 + m 1 + m 2 ≤ (exactCap3 (emb34 p)).1 := (hasCap3_exactCap3 (isZFree_emb34 p) m hm).1
+          have hle : m 0 + m 1 + m 2 ≤ (exactCap4 (emb34 p)).1 := (hasCap4_exactCap4 (isZFree_emb34 p) m hm).2.2.2.2
           rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_four, hmZ]; omega
         have hC := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd
         have hc0 : (emb34 p).coeff 0 ≠ 0 := fun h => hp_ne (by rw [hC, h, map_zero])
         have hp_eqC : p = MvPolynomial.C ((emb34 p).coeff 0) :=
           emb34_injective (by rw [hC]; simp [emb34])
         exact hp_irr.not_isUnit (hp_eqC ▸ (isUnit_iff_ne_zero.mpr hc0).map MvPolynomial.C)
-      have hQ1_lt : (cap3OfPoly5 Q1).1 < (cap3OfPoly5 Q).1 := by
-        suffices h : (exactCap3 (emb34 p)).1 + (cap3OfPoly5 Q1).1 ≤ (cap3OfPoly5 Q).1 by omega
+      have hQ1_lt : (cap4OfPoly5 Q1).1 < (cap4OfPoly5 Q).1 := by
+        suffices h : (exactCap4 (emb34 p)).1 + (cap4OfPoly5 Q1).1 ≤ (cap4OfPoly5 Q).1 by omega
         have hper : ∀ j ∈ Q1.support, ∀ m ∈ (Q1.coeff j).support,
-            (exactCap3 (emb34 p)).1 + (m 0 + m 1 + m 2) ≤ (cap3OfPoly5 Q).1 := by
+            (exactCap4 (emb34 p)).1 + (m 0 + m 1 + m 2) ≤ (cap4OfPoly5 Q).1 := by
           intro j _ m hm
           have hm_z : m - Finsupp.single (3 : Fin 4) (m 3) ∈ (zCoeff (m 3) (Q1.coeff j)).support := by
             rw [MvPolynomial.mem_support_iff, coeff_zCoeff_self]; exact MvPolynomial.mem_support_iff.mp hm
@@ -1047,13 +1097,13 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
           have hcoeffQ : zCoeff (m 3) (Q.coeff j) = emb34 p * zCoeff (m 3) (Q1.coeff j) := by
             rw [hQ_eq, Polynomial.coeff_C_mul, ← emb34_coeff_poly4EquivPolyZ, ← emb34_coeff_poly4EquivPolyZ,
               map_mul, poly4EquivPolyZ_emb34, Polynomial.coeff_C_mul, map_mul]
-          have hex_mul := exactCap3_mul hp_ne hnz
+          have hex_mul := exactCap4_mul hp_ne hnz
           rw [← hcoeffQ] at hex_mul
           have hqj_ne : Q.coeff j ≠ 0 := by
             rw [hQ_eq, Polynomial.coeff_C_mul]
             exact mul_ne_zero hp_ne (MvPolynomial.support_nonempty.mp ⟨m, hm⟩)
-          have hleQ : (exactCap3 (zCoeff (m 3) (Q.coeff j))).1 ≤ (cap3OfPoly5 Q).1 := by
-            unfold exactCap3
+          have hleQ : (exactCap4 (zCoeff (m 3) (Q.coeff j))).1 ≤ (cap4OfPoly5 Q).1 := by
+            unfold exactCap4
             refine Finset.sup_le fun s hs => ?_
             rw [MvPolynomial.mem_support_iff, coeff_zCoeff] at hs
             split_ifs at hs with hs3
@@ -1067,19 +1117,19 @@ theorem stripStaticContent5 {D w t u B k W : ℕ} (hk : 2 ≤ k)
                 (Finset.le_sup (f := fun l => (Q.coeff l).support.sup fun k => k 0 + k 1 + k 2)
                   (Polynomial.mem_support_iff.mpr hqj_ne))
             · exact (hs rfl).elim
-          have hm_le := (hasCap3_exactCap3 (isZFree_zCoeff (m 3) (Q1.coeff j)) _ hm_z).1
+          have hm_le := (hasCap4_exactCap4 (isZFree_zCoeff (m 3) (Q1.coeff j)) _ hm_z).2.2.2.2
           have h0s : (m - Finsupp.single (3 : Fin 4) (m 3)) 0 = m 0 := by simp
           have h1s : (m - Finsupp.single (3 : Fin 4) (m 3)) 1 = m 1 := by simp
           have h2s : (m - Finsupp.single (3 : Fin 4) (m 3)) 2 = m 2 := by simp
           rw [h0s, h1s, h2s] at hm_le
           dsimp only at hm_le
-          rw [hex_mul] at hleQ; dsimp only [addCap3] at hleQ; omega
+          rw [hex_mul] at hleQ; dsimp only [addCap4] at hleQ; omega
         obtain ⟨j0, hj0⟩ := Polynomial.support_nonempty.mpr hQ1_ne
         obtain ⟨m0, hm0⟩ := MvPolynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hj0)
-        have hp_le : (exactCap3 (emb34 p)).1 ≤ (cap3OfPoly5 Q).1 := by have := hper j0 hj0 m0 hm0; omega
-        suffices h : (cap3OfPoly5 Q1).1 ≤ (cap3OfPoly5 Q).1 - (exactCap3 (emb34 p)).1 by omega
+        have hp_le : (exactCap4 (emb34 p)).1 ≤ (cap4OfPoly5 Q).1 := by have := hper j0 hj0 m0 hm0; omega
+        suffices h : (cap4OfPoly5 Q1).1 ≤ (cap4OfPoly5 Q).1 - (exactCap4 (emb34 p)).1 by omega
         exact Finset.sup_le fun j hj => Finset.sup_le fun m hm => by have := hper j hj m hm; omega
-      exact ih (cap3OfPoly5 Q1).1 (lt_of_lt_of_le hQ1_lt hQN) (S0 * emb34 p) Q1
+      exact ih (cap4OfPoly5 Q1).1 (lt_of_lt_of_le hQ1_lt hQN) (S0 * emb34 p) Q1
         (mul_ne_zero hS0_ne hp_ne) (isZFree_mul hS0_Z (isZFree_emb34 p)) hQ1_ne
         (by rw [hfac, hQ_eq, Polynomial.C_mul, mul_assoc]) le_rfl
 
@@ -1321,16 +1371,16 @@ and depth `g`, constructs:
   Type I surface `S ∈ Surfs` and identically zero in `(Poly4 / S)[v]` on EVERY Type II surface `S ∈ Surfs`;
 - `F_II : Poly5` (an `L`-linear combination of `swapZVConj (H'.coeff j)`, `j ≤ B`), nonzero in `(Poly4 / S)[v]`
   on EVERY Type II surface `S ∈ Surfs`, with `z`-free coefficients of cap `(C, 0)`. -/
-theorem select_typeI_typeII {C : Cap3} {B g : ℕ}
+theorem select_typeI_typeII {C : Cap4} {B g : ℕ}
     {H' : Poly5} (hH'ne : H' ≠ 0)
     (hprim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H'.coeff j))
-    (hdeg : H'.natDegree ≤ B) (hcap : ∀ j, HasCap3 (C, B) (H'.coeff j))
+    (hdeg : H'.natDegree ≤ B) (hcap : ∀ j, HasCap4 (H'.coeff j) (C, B))
     (Surfs : Finset (Ideal Poly4)) (hSurfs : ∀ S ∈ Surfs, IsResidualSurf S) :
     ∃ (F_I F_II : Poly5) (cI : Fin (g + 1) → L) (cII : Fin (B + 1) → L),
       F_I = ∑ i : Fin (g + 1), Polynomial.C (MvPolynomial.C (algebraMap L BaseField (cI i))) * hasseZ5 i.1 H' ∧
       F_II = ∑ j : Fin (B + 1), Polynomial.C (MvPolynomial.C (algebraMap L BaseField (cII j))) * swapZVConj (H'.coeff j.1) ∧
-      F_I.natDegree ≤ B ∧ (∀ j, HasCap3 (C, B) (F_I.coeff j)) ∧
-      F_II.natDegree ≤ B ∧ (∀ j, HasCap3 (C, 0) (F_II.coeff j)) ∧
+      F_I.natDegree ≤ B ∧ (∀ j, HasCap4 (F_I.coeff j) (C, B)) ∧
+      F_II.natDegree ≤ B ∧ (∀ j, HasCap4 (F_II.coeff j) (C, 0)) ∧
       (∀ S ∈ Surfs, IsTypeI H' g S → ∃ j, F_I.coeff j ∉ S) ∧
       (∀ S ∈ Surfs, ¬ IsTypeI H' g S → ∀ j, F_I.coeff j ∈ S) ∧
       (∀ S ∈ Surfs, ¬ IsTypeI H' g S → ∃ j, F_II.coeff j ∉ S) := by
@@ -1403,15 +1453,17 @@ theorem select_typeI_typeII {C : Cap3} {B g : ℕ}
     have h0 : H'.coeff j = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hdeg hj)
     simp [h0]
   · intro j; rw [hFI_coeff]
-    refine hasCap3_sum _ _ fun i _ => hasCap3_C_mul _ (hasCap3_mono (hasCap3_hasseZ4 i.1 (hcap j)) ⟨⟨le_rfl, le_rfl, le_rfl⟩, Nat.sub_le _ _⟩)
+    refine hasCap4_sum _ _ fun i _ => hasCap4_C_mul _ ?_
+    refine hasCap4_mono ?_ (hasCap4_hasseZ4 i.1 (hcap j))
+    exact ⟨⟨le_rfl, le_rfl, le_rfl, le_rfl⟩, Nat.sub_le B i.1⟩
   · apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
     intro i hi; rw [hFII_coeff]
     refine Finset.sum_eq_zero fun j _ => ?_
     have h0 : (swapZVConj (H'.coeff j.1)).coeff i = 0 :=
-      Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (swapZVConj_hasCap3 (hcap j.1)).1 hi)
+      Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (swapZVConj_hasCap4 (hcap j.1)).1 hi)
     rw [h0, mul_zero]
   · intro i; rw [hFII_coeff]
-    refine hasCap3_sum _ _ fun j _ => hasCap3_C_mul _ ((swapZVConj_hasCap3 (hcap j.1)).2 i)
+    refine hasCap4_sum _ _ fun j _ => hasCap4_C_mul _ ((swapZVConj_hasCap4 (hcap j.1)).2 i)
   · intro S hS hI
     have hnot := hcI S (Finset.mem_filter.mpr ⟨hS, hI⟩)
     change ¬ ∀ j, (∑ i : Fin (g + 1), MvPolynomial.C (ιL (cI i)) * hasseZ4 i.1 (H'.coeff j)) ∈ S at hnot
@@ -1613,8 +1665,8 @@ lemma isPrime_map_toPoly3Z {C : Ideal Poly4} (hC : C.IsPrime)
       have := Ideal.mul_mem_left _ (u⁻¹ : Poly3Zˣ).1 hm
       rwa [← mul_assoc, Units.inv_mul, one_mul] at this
 
-lemma toPoly3Z_support_subset {c : Class3} {f : Poly4} (hf : HasCap3 c f) :
-    ∀ m ∈ (toPoly3Z f).support, m ∈ Support3Cap3 c.1.1 c.1.2.1 c.1.2.2 := by
+lemma toPoly3Z_support_subset {c : Class4} {f : Poly4} (hf : HasCap4 f c) :
+    ∀ m ∈ (toPoly3Z f).support, m ∈ Support4Cap3 c.1.1 c.1.2.1 c.1.2.2.1 c.1.2.2.2 := by
   intro m hm
   rw [MvPolynomial.mem_support_iff] at hm
   conv at hm => rw [f.as_sum, map_sum, MvPolynomial.coeff_sum]
@@ -1636,35 +1688,36 @@ lemma toPoly3Z_support_subset {c : Class3} {f : Poly4} (hf : HasCap3 c f) :
   rw [hmon, MvPolynomial.coeff_monomial] at hne
   split_ifs at hne with hmeq
   · rw [← hmeq]
-    simp only [Support3Cap3, Set.mem_ofPred_eq, Finsupp.add_apply, Finsupp.single_apply,
+    simp only [Support4Cap3, Set.mem_ofPred_eq, Finsupp.add_apply, Finsupp.single_apply,
       Fin.reduceEq, ite_true, ite_false, add_zero, zero_add]
-    exact ⟨hm4_cap.1, hm4_cap.2.1, hm4_cap.2.2.1⟩
+    exact ⟨hm4_cap.2.1, hm4_cap.2.2.1, hm4_cap.2.2.2.1, hm4_cap.2.2.2.2⟩
   · exact (hne rfl).elim
 
-/-- **Bridge to `IsolatedCurve22J`:**
+/-- **Bridge to `IsolatedCurve22J_7014`:**
 Given a 1D prime `C` dominating `z` and `Y` that is a minimal prime of `Ideal.span {P0, P1, P2}`
-(where `P0, P1, P2` have 3-caps summing to `≤ L0 + (3, 2, 1)`) and satisfies `curveDeg C UClass < p7000`,
-produces `IsolatedCurve22J k L0 C`. -/
-theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap3}
-    (hChL : Chamber3 L0) (hL_pos : 1 ≤ L0.1) (heps : 8 * k * L0.1 < p7000)
+(where `P0, P1, P2` have 4-caps summing to `≤ L0 + (3, 2, 1, 3)`) and satisfies `curveDeg4 C UClass4 < p7000`,
+produces `IsolatedCurve22J_7014 179302 k L0 C`. -/
+theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap4}
+    (hChL : Chamber4 L0) (hL_pos : 1 ≤ L0.1) (heps : 1000 * lamMode1 179302 k L0 < 129 * p7000)
     {C : Ideal Poly4} (hC_prime : C.IsPrime) (hC_dim : DimLE4 C 1)
     (hdomZ : ∀ f : Polynomial BaseField, f ≠ 0 → Polynomial.aeval (MvPolynomial.X 3) f ∉ C)
     (hdomY : ∀ f : Polynomial BaseField, f ≠ 0 → Polynomial.aeval (MvPolynomial.X 0) f ∉ C)
-    (hdegU : curveDeg C UClass < (p7000 : ℚ))
-    {s0 s1 s2 : Class3} (hs0 : Chamber3 s0.1) (hs1 : Chamber3 s1.1) (hs2 : Chamber3 s2.1)
+    (hdegU : curveDeg4 C UClass4 < (p7000 : ℚ))
+    {s0 s1 s2 : Class4} (hs0 : Chamber4 s0.1) (hs1 : Chamber4 s1.1) (hs2 : Chamber4 s2.1)
     (hsum1 : s0.1.1 + s1.1.1 + s2.1.1 ≤ L0.1 + 3)
     (hsum2 : s0.1.2.1 + s1.1.2.1 + s2.1.2.1 ≤ L0.2.1 + 2)
-    (hsum3 : s0.1.2.2 + s1.1.2.2 + s2.1.2.2 ≤ L0.2.2 + 1)
-    {P0 P1 P2 : Poly4} (hP0 : HasCap3 s0 P0) (hP1 : HasCap3 s1 P1) (hP2 : HasCap3 s2 P2)
+    (hsum3 : s0.1.2.2.1 + s1.1.2.2.1 + s2.1.2.2.1 ≤ L0.2.2.1 + 1)
+    (hsum4 : s0.1.2.2.2 + s1.1.2.2.2 + s2.1.2.2.2 ≤ L0.2.2.2 + 3)
+    {P0 P1 P2 : Poly4} (hP0 : HasCap4 P0 s0) (hP1 : HasCap4 P1 s1) (hP2 : HasCap4 P2 s2)
     (hmin : (Ideal.span {P0, P1, P2}).IsMinimalPrime C) :
-    IsolatedCurve22J k L0 C := by
+    IsolatedCurve22J_7014 179302 k L0 C := by
   classical
   have hli_bound : ∀ {m : ℕ} (v : Fin m → Poly3Z ⧸ C.map toPoly3Z),
-      LinearIndependent RatZ v → (m : ℚ) ≤ curveDeg C UClass := by
+      LinearIndependent RatZ v → (m : ℚ) ≤ curveDeg4 C UClass4 := by
     intro m v hv
     choose gOf hgOf using fun j : Fin m => Ideal.Quotient.mk_surjective (v j)
     choose dOf fOf hd_ne hf_eq using fun j : Fin m => exists_clear_denom_toPoly3Z (gOf j)
-    apply finrank_le_curveDeg_var 3 UClass chamber3_U hasCap3_X_3 hC_prime hC_dim fOf
+    apply finrank_le_curveDeg4_var 3 UClass4 chamber4_U hasCap4_X_3 hC_prime hC_dim fOf
     intro c hc
     have hsum_zero : ∑ j : Fin m, (algebraMap (Polynomial BaseField) RatZ (c j * dOf j)) • v j = 0 := by
       have h1 : toPoly3Z (∑ j : Fin m, Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) (c j) * fOf j) ∈ C.map toPoly3Z :=
@@ -1701,7 +1754,7 @@ theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap3}
     linarith
   haveI : Fintype (Module.Basis.ofVectorSpaceIndex RatZ M3) := Fintype.ofFinite _
   have hfin : Module.Finite RatZ M3 := Module.Finite.of_basis b
-  have hfinrank_le : (Module.finrank RatZ M3 : ℚ) ≤ curveDeg C UClass := by
+  have hfinrank_le : (Module.finrank RatZ M3 : ℚ) ≤ curveDeg4 C UClass4 := by
     let eFin : Fin (Fintype.card (Module.Basis.ofVectorSpaceIndex RatZ M3)) ≃
         Module.Basis.ofVectorSpaceIndex RatZ M3 := (Fintype.equivFin _).symm
     have hli : LinearIndependent RatZ (b ∘ eFin) := b.linearIndependent.comp eFin eFin.injective
@@ -1734,8 +1787,8 @@ theorem isolatedCurve22J_of_minimalPrime {k : ℕ} {L0 : Cap3}
         (mem_map_toPoly3Z_iff hC_prime hdomZ f).mp (hle hf)
       have hQ_eq : C ≤ Q := hmin.2 ⟨hQ_prime, hQ_ge⟩ hQ_le
       exact Ideal.map_le_iff_le_comap.mpr hQ_eq
-  refine ⟨hC_prime, hChL.2, hChL.1, hL_pos, heps, hdomZ, hdomY, hfin, hdeg_pos, hdeg_lt,
-    ![s0.1, s1.1, s2.1], ![toPoly3Z P0, toPoly3Z P1, toPoly3Z P2], ?_, hsum1, hsum2, hsum3, ?_, ?_⟩
+  refine ⟨hC_prime, hChL, hL_pos, heps, hdomZ, hdomY, hfin, hdeg_pos, hdeg_lt,
+    ![s0.1, s1.1, s2.1], ![toPoly3Z P0, toPoly3Z P1, toPoly3Z P2], ?_, hsum1, hsum2, hsum3, hsum4, ?_, ?_⟩
   · intro i; fin_cases i
     · exact hs0
     · exact hs1
@@ -1751,10 +1804,10 @@ Given `F_I, F_II` from `select_typeI_typeII` for `H0'` of cap `(C0, B0)`, produc
 `F_comb : Poly5` (of the SAME cap `(C0, B0)`) whose `specFrob` is nonzero in `(Poly4 / S)[v]` on EVERY
 residual surface `S ∈ Surfs` (both Type I and Type II), and vanishes identically on every Type II surface's
 `F_II` cut! -/
-theorem exists_combined_H0_cut {C0 : Cap3} {B0 g0 : ℕ}
+theorem exists_combined_H0_cut {C0 : Cap4} {B0 g0 : ℕ}
     {H0' F_I F_II : Poly5}
-    (hFI_deg : F_I.natDegree ≤ B0) (hFI_cap : ∀ j, HasCap3 (C0, B0) (F_I.coeff j))
-    (hFII_deg : F_II.natDegree ≤ B0) (hFII_cap : ∀ j, HasCap3 (C0, 0) (F_II.coeff j))
+    (hFI_deg : F_I.natDegree ≤ B0) (hFI_cap : ∀ j, HasCap4 (F_I.coeff j) (C0, B0))
+    (hFII_deg : F_II.natDegree ≤ B0) (hFII_cap : ∀ j, HasCap4 (F_II.coeff j) (C0, 0))
     (Surfs : Finset (Ideal Poly4))
     (hFI_I : ∀ S ∈ Surfs, IsTypeI H0' g0 S → ∃ j, F_I.coeff j ∉ S)
     (hFI_II : ∀ S ∈ Surfs, ¬ IsTypeI H0' g0 S → ∀ j, F_I.coeff j ∈ S)
@@ -1763,7 +1816,7 @@ theorem exists_combined_H0_cut {C0 : Cap3} {B0 g0 : ℕ}
       c ≠ 0 ∧
       F_comb = F_I + Polynomial.C (MvPolynomial.C (algebraMap L BaseField c)) * F_II ∧
       F_comb.natDegree ≤ B0 ∧
-      (∀ j, HasCap3 (C0, B0) (F_comb.coeff j)) ∧
+      (∀ j, HasCap4 (F_comb.coeff j) (C0, B0)) ∧
       (∀ S ∈ Surfs, ∃ j, F_comb.coeff j ∉ S) := by
   classical
   haveI : Infinite L := infinite_L
@@ -1805,7 +1858,9 @@ theorem exists_combined_H0_cut {C0 : Cap3} {B0 g0 : ℕ}
       Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hFII_deg hj), mul_zero, add_zero]
   · intro j; dsimp only [F_comb]
     rw [Polynomial.coeff_add, Polynomial.coeff_C_mul]
-    exact hasCap3_add (hFI_cap j) (hasCap3_C_mul _ (hasCap3_mono (hFII_cap j) ⟨⟨le_rfl, le_rfl, le_rfl⟩, Nat.zero_le _⟩))
+    refine hasCap4_add (hFI_cap j) (hasCap4_C_mul _ ?_)
+    refine hasCap4_mono ?_ (hFII_cap j)
+    exact ⟨⟨le_rfl, le_rfl, le_rfl, le_rfl⟩, Nat.zero_le B0⟩
   · intro S hS
     by_cases hI : IsTypeI H0' g0 S
     · by_contra! hall
@@ -2001,19 +2056,19 @@ private lemma linearIndependent_ext5_of_baseField {J : Ideal Poly4} {ι : Type*}
     rw [← MvPolynomial.smul_eq_C_mul]; exact (Submodule.Quotient.mk_smul J (φ (g x)) (f4 x)).symm
   exact Fintype.linearIndependent_iff.mp hli4 (fun x => φ (g x)) hq0 y
 
-/-- Generalization of `finrank_le_curveDeg_var` to ANY element `t : Poly4` with `HasCap3 D t`
+/-- Generalization of `finrank_le_curveDeg4_var` to ANY element `t : Poly4` with `HasCap4 t D`
 and ANY ideal `J : Ideal Poly4` with `DimLE4 J 1` (no primality hypothesis required). -/
-theorem finrank_le_curveDeg_elem (D : Class3) (hD_ch : Chamber3 D.1)
-    (t : Poly4) (ht : HasCap3 D t)
+theorem finrank_le_curveDeg4_elem (D : Class4) (hD_ch : Chamber4 D.1)
+    (t : Poly4) (ht : HasCap4 t D)
     {J : Ideal Poly4} (hdim : DimLE4 J 1)
     {m : ℕ} (b : Fin m → Poly4)
     (hli : ∀ c : Fin m → Polynomial BaseField,
       (∑ j, Polynomial.eval₂ MvPolynomial.C t (c j) * b j) ∈ J → ∀ j, c j = 0) :
-    (m : ℚ) ≤ curveDeg J D := by
+    (m : ℚ) ≤ curveDeg4 J D := by
   classical
-  let cs : Fin 4 → Class3 := ![D, unitClass3, unitClass3, unitClass3]
-  let B : Low48BentCycle.Family := family3 cs
-  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family3 cs
+  let cs : Fin 4 → Class4 := ![D, unitClass4, unitClass4, unitClass4]
+  let B : Low48BentCycle.Family := family4 cs
+  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family4 cs
   obtain ⟨p, _, hp, _, _⟩ := K1_13_6_2_4_1.forms_of_counts K1_13_6_2_4_1_1.proof
     (Low48BentCycle.Generator B) (Low48BentCycle.slot B)
     (Low48BentCycle.gradedIdeal B (ext5 J)) (Low48BentCycle.gradedIdeal B (ext5 J))
@@ -2158,7 +2213,7 @@ theorem finrank_le_curveDeg_elem (D : Class3) (hD_ch : Chamber3 D.1)
     congr 1
     rw [Finset.prod_eq_single i (fun j _ hji => by simp [Ne.symm hji]) (fun h => (h (Finset.mem_univ i)).elim)]
     simp
-  have hcur_eq : curveDeg J D = p.coeff (Finsupp.single 0 1) / 2 := by
+  have hcur_eq : curveDeg4 J D = p.coeff (Finsupp.single 0 1) / 2 := by
     have hm0 := Low48BentCycle.mixedDegree_eq B (ext5 J) {0} ⟨N0, hN0⟩ hdiag
     have hsq : K1_13_6_2_4_1.squarefree ({0} : Finset (Fin 5)) = Finsupp.single 0 1 := by
       ext j; fin_cases j <;> simp [K1_13_6_2_4_1.squarefree, K1_13_6_2_4_1.unitGrade]
@@ -2220,18 +2275,19 @@ theorem finrank_le_curveDeg_elem (D : Class3) (hD_ch : Chamber3 D.1)
       intro ⟨j, k⟩
       rw [MvPolynomial.mem_restrictSupport_iff]
       intro s hs
-      have hmul_cap : HasCap3 (addClass3 (scaleClass3 (2 * N) D) (scaleClass3 r unitClass3)) (f4 (j, k)) := by
-        refine hasCap3_mul ?_ ?_
-        · have hpow : HasCap3 (scaleClass3 (k : ℕ) D) (t ^ (k : ℕ)) := hasCap3_pow ht k
+      have hmul_cap : HasCap4 (f4 (j, k)) (addClass4 (scaleClass4 (2 * N) D) (scaleClass4 r unitClass4)) := by
+        refine hasCap4_mul ?_ ?_
+        · have hpow : HasCap4 (t ^ (k : ℕ)) (scaleClass4 (k : ℕ) D) := hasCap4_pow ht k
           have hk_le : (k : ℕ) ≤ 2 * N := Nat.lt_succ_iff.mp k.2
-          exact hasCap3_mono hpow
-            ⟨⟨Nat.mul_le_mul_right _ hk_le, Nat.mul_le_mul_right _ hk_le, Nat.mul_le_mul_right _ hk_le⟩,
-              Nat.mul_le_mul_right _ hk_le⟩
+          exact hasCap4_mono
+            ⟨⟨Nat.mul_le_mul_right _ hk_le, Nat.mul_le_mul_right _ hk_le,
+              Nat.mul_le_mul_right _ hk_le, Nat.mul_le_mul_right _ hk_le⟩,
+              Nat.mul_le_mul_right _ hk_le⟩ hpow
         · intro u hu
           have htd : u.sum (fun _ e => e) ≤ r :=
             (MvPolynomial.le_totalDegree hu).trans (Finset.le_sup (f := fun i => (b i).totalDegree) (Finset.mem_univ j))
           rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_four] at htd
-          simp only [Support3Cap, Set.mem_ofPred_eq, scaleClass3, scaleCap3, unitClass3, unitCap3, mul_one]; omega
+          simp only [Support4Cap, Set.mem_ofPred_eq, scaleClass4, scaleCap4, unitClass4, unitCap4, mul_one]; omega
       have hto : Koala7000.Bezout3Cap.toGeo5 (f4 (j, k)) = MvPolynomial.rename Fin.castSucc
           (MvPolynomial.map (algebraMap BaseField GeoField) (f4 (j, k))) := by
         unfold Koala7000.Bezout3Cap.toGeo5
@@ -2243,23 +2299,23 @@ theorem finrank_le_curveDeg_elem (D : Class3) (hD_ch : Chamber3 D.1)
       obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hs
       have hu4 : u ∈ (f4 (j, k)).support := MvPolynomial.support_map_subset _ _ hu
       have hu_mem : Koala7000.Bezout3Cap.emb45Exp u ∈
-          Koala7000.Bezout3Cap.Support3Cap5 (addClass3 (scaleClass3 (2 * N) D) (scaleClass3 r unitClass3)) := by
-        rw [Koala7000.Bezout3Cap.support3Cap5_eq_image]; exact ⟨u, hmul_cap u hu4, rfl⟩
-      rw [← Koala7000.Bezout3Cap.support3Cap5_add (chamber3_scale hD_ch (2 * N)) (chamber3_scale chamber3_unit r)] at hu_mem
+          Support4Cap5 (addClass4 (scaleClass4 (2 * N) D) (scaleClass4 r unitClass4)) := by
+        rw [support4Cap5_eq_image]; exact ⟨u, hmul_cap u hu4, rfl⟩
+      rw [← support4Cap5_add (chamber4_scale hD_ch (2 * N)) (chamber4_scale chamber4_unit r)] at hu_mem
       obtain ⟨s0, hs0, s1, hs1, hseq⟩ := Set.mem_add.mp hu_mem
       have hs0' : s0 ∈ N • B 0 := by
-        have hB0 : B 0 = Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 D) := rfl
-        rw [hB0, Koala7000.Bezout3Cap.support3Cap5_nsmul (c := scaleClass3 2 D) (chamber3_scale hD_ch 2)]
-        have hsc : scaleClass3 N (scaleClass3 2 D) = scaleClass3 (2 * N) D := by
-          simp only [scaleClass3, scaleCap3]; ext <;> ring
+        have hB0 : B 0 = Support4Cap5 (scaleClass4 2 D) := rfl
+        rw [hB0, support4Cap5_nsmul (c := scaleClass4 2 D) (chamber4_scale hD_ch 2)]
+        have hsc : scaleClass4 N (scaleClass4 2 D) = scaleClass4 (2 * N) D := by
+          simp only [scaleClass4, scaleCap4]; ext <;> ring
         simpa [hsc] using hs0
       have hs1' : s1 ∈ N1 • B 1 := by
-        have hB1 : B 1 = Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) := rfl
-        rw [hB1, Koala7000.Bezout3Cap.support3Cap5_nsmul (c := scaleClass3 2 unitClass3) (chamber3_scale chamber3_unit 2)]
-        have hle : leClass3 (scaleClass3 r unitClass3) (scaleClass3 N1 (scaleClass3 2 unitClass3)) := by
-          simp only [leClass3, leCap3, scaleClass3, scaleCap3, unitClass3, unitCap3]
-          refine ⟨⟨by omega, by omega, by omega⟩, by omega⟩
-        exact Koala7000.Bezout3Cap.support3Cap5_mono hle hs1
+        have hB1 : B 1 = Support4Cap5 (scaleClass4 2 unitClass4) := rfl
+        rw [hB1, support4Cap5_nsmul (c := scaleClass4 2 unitClass4) (chamber4_scale chamber4_unit 2)]
+        have hle : leClass4 (scaleClass4 r unitClass4) (scaleClass4 N1 (scaleClass4 2 unitClass4)) := by
+          simp only [leClass4, leCap4, scaleClass4, scaleCap4, unitClass4, unitCap4]
+          refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
+        exact support4Cap5_mono hle hs1
       have hmem_nsmul : ∀ (q : ℕ) (S : Set (Fin 5 →₀ ℕ)) (w : (Fin 5 →₀ ℕ)),
           w ∈ q • S → ∃ g : Fin q → (Fin 5 →₀ ℕ), (∀ a, g a ∈ S) ∧ ∑ a : Fin q, g a = w := by
         intro q S
@@ -2346,36 +2402,36 @@ theorem finrank_le_curveDeg_elem (D : Class3) (hD_ch : Chamber3 D.1)
       LinearIndependent.of_comp sub.subtype (linearIndependent_ext5_of_baseField f4 hli4)
     have hcard := hv_li.fintype_card_le_finrank
     simpa [ι, Fintype.card_prod, Fintype.card_fin] using hcard
-  -- Compare `2 * m * N + m ≤ p.coeff 0 + 2 * curveDeg J D * N + const` as `N → ∞`:
+  -- Compare `2 * m * N + m ≤ p.coeff 0 + 2 * curveDeg4 J D * N + const` as `N → ∞`:
   by_contra hlt; push Not at hlt
   let C0 : ℚ := p.coeff 0 + ∑ i ∈ (Finset.univ.erase (0 : Fin 5)), p.coeff (Finsupp.single i 1) * (N1 : ℚ)
-  have hdiff_pos : (0 : ℚ) < 2 * ((m : ℚ) - curveDeg J D) := by linarith
-  obtain ⟨N, hN⟩ := exists_nat_gt (max (max (N0 : ℚ) 1) (C0 / (2 * ((m : ℚ) - curveDeg J D))))
+  have hdiff_pos : (0 : ℚ) < 2 * ((m : ℚ) - curveDeg4 J D) := by linarith
+  obtain ⟨N, hN⟩ := exists_nat_gt (max (max (N0 : ℚ) 1) (C0 / (2 * ((m : ℚ) - curveDeg4 J D))))
   have hN_ge : max N0 1 ≤ N := by
     have h1 : (max N0 1 : ℚ) < (N : ℚ) := lt_of_le_of_lt (by push_cast; exact le_max_left _ _) hN
     exact le_of_lt (by exact_mod_cast h1)
-  have hN_gt : C0 / (2 * ((m : ℚ) - curveDeg J D)) < (N : ℚ) := lt_of_le_of_lt (le_max_right _ _) hN
+  have hN_gt : C0 / (2 * ((m : ℚ) - curveDeg4 J D)) < (N : ℚ) := lt_of_le_of_lt (le_max_right _ _) hN
   have hb := hbound N hN_ge
-  rw [show p.coeff (Finsupp.single 0 1) = 2 * curveDeg J D by linarith] at hb
-  have hC0_lt : C0 < (N : ℚ) * (2 * ((m : ℚ) - curveDeg J D)) := (div_lt_iff₀ hdiff_pos).mp hN_gt
+  rw [show p.coeff (Finsupp.single 0 1) = 2 * curveDeg4 J D by linarith] at hb
+  have hC0_lt : C0 < (N : ℚ) * (2 * ((m : ℚ) - curveDeg4 J D)) := (div_lt_iff₀ hdiff_pos).mp hN_gt
   push_cast at hb
   nlinarith
 
 /-- 2D degree bound: for ANY 2D ideal `S` (`DimLE4 S 2`) and ANY element `t0 : Poly4` with
-`HasCap3 D t0`, any `m` elements `b : Fin m → Poly4` linearly independent over `K_X[t0, z]` mod `S`
-satisfy `(m : ℚ) ≤ mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1}`. -/
-theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
-    (t0 : Poly4) (ht0 : HasCap3 D t0)
+`HasCap4 t0 D`, any `m` elements `b : Fin m → Poly4` linearly independent over `K_X[t0, z]` mod `S`
+satisfy `(m : ℚ) ≤ mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1}`. -/
+theorem finrank_le_mixedDeg4_2D (D : Class4) (hD_ch : Chamber4 D.1)
+    (t0 : Poly4) (ht0 : HasCap4 t0 D)
     {S : Ideal Poly4} (hdim : DimLE4 S 2)
     {m : ℕ} (b : Fin m → Poly4)
     (hli : ∀ c : Fin m → MvPolynomial (Fin 2) BaseField,
       (∑ j, MvPolynomial.eval₂ MvPolynomial.C ![t0, MvPolynomial.X 3] (c j) * b j) ∈ S →
       ∀ j, c j = 0) :
-    (m : ℚ) ≤ mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1} := by
+    (m : ℚ) ≤ mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1} := by
   classical
-  let cs : Fin 4 → Class3 := ![D, UClass, unitClass3, unitClass3]
-  let B : Low48BentCycle.Family := family3 cs
-  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family3 cs
+  let cs : Fin 4 → Class4 := ![D, UClass4, unitClass4, unitClass4]
+  let B : Low48BentCycle.Family := family4 cs
+  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family4 cs
   obtain ⟨p, _, hp, _, _⟩ := K1_13_6_2_4_1.forms_of_counts K1_13_6_2_4_1_1.proof
     (Low48BentCycle.Generator B) (Low48BentCycle.slot B)
     (Low48BentCycle.gradedIdeal B (ext5 S)) (Low48BentCycle.gradedIdeal B (ext5 S))
@@ -2560,20 +2616,20 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
           obtain ⟨g, hg, hsum⟩ := hu_diag
           have hu_le : u 0 ≤ Mjet ∧ u 1 ≤ Mjet ∧ u 2 ≤ Mjet ∧ u 3 ≤ 2 * N + Mz := by
             have hb0 : ∀ a : Fin (tG 0), (g 0 a) 0 + (g 0 a) 1 + (g 0 a) 2 ≤ 2 * D.1.1 ∧ (g 0 a) 3 ≤ 2 * D.2 := fun a => by
-              have hga : g 0 a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 D) := hg 0 a
-              simp only [Koala7000.Bezout3Cap.Support3Cap5, scaleClass3, scaleCap3, Set.mem_ofPred_eq] at hga
+              have hga : g 0 a ∈ Support4Cap5 (scaleClass4 2 D) := hg 0 a
+              simp only [Support4Cap5, scaleClass4, scaleCap4, Set.mem_ofPred_eq] at hga
               exact ⟨by omega, by omega⟩
             have hb1 : ∀ a : Fin (tG 1), (g 1 a) 0 + (g 1 a) 1 + (g 1 a) 2 ≤ 0 ∧ (g 1 a) 3 ≤ 2 := fun a => by
-              have hga : g 1 a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 UClass) := hg 1 a
-              simp only [Koala7000.Bezout3Cap.Support3Cap5, scaleClass3, scaleCap3, UClass, zeroCap3, Set.mem_ofPred_eq] at hga
+              have hga : g 1 a ∈ Support4Cap5 (scaleClass4 2 UClass4) := hg 1 a
+              simp only [Support4Cap5, scaleClass4, scaleCap4, UClass4, zeroCap4, Set.mem_ofPred_eq] at hga
               exact ⟨by omega, by omega⟩
             have hb2 : ∀ a : Fin (tG 2), (g 2 a) 0 + (g 2 a) 1 + (g 2 a) 2 ≤ 2 ∧ (g 2 a) 3 ≤ 2 := fun a => by
-              have hga : g 2 a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) := hg 2 a
-              simp only [Koala7000.Bezout3Cap.Support3Cap5, scaleClass3, scaleCap3, unitClass3, unitCap3, Set.mem_ofPred_eq] at hga
+              have hga : g 2 a ∈ Support4Cap5 (scaleClass4 2 unitClass4) := hg 2 a
+              simp only [Support4Cap5, scaleClass4, scaleCap4, unitClass4, unitCap4, Set.mem_ofPred_eq] at hga
               exact ⟨by omega, by omega⟩
             have hb3 : ∀ a : Fin (tG 3), (g 3 a) 0 + (g 3 a) 1 + (g 3 a) 2 ≤ 2 ∧ (g 3 a) 3 ≤ 2 := fun a => by
-              have hga : g 3 a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) := hg 3 a
-              simp only [Koala7000.Bezout3Cap.Support3Cap5, scaleClass3, scaleCap3, unitClass3, unitCap3, Set.mem_ofPred_eq] at hga
+              have hga : g 3 a ∈ Support4Cap5 (scaleClass4 2 unitClass4) := hg 3 a
+              simp only [Support4Cap5, scaleClass4, scaleCap4, unitClass4, unitCap4, Set.mem_ofPred_eq] at hga
               exact ⟨by omega, by omega⟩
             have hb4 : ∀ a : Fin (tG 4), (g 4 a) 0 + (g 4 a) 1 + (g 4 a) 2 ≤ 0 ∧ (g 4 a) 3 ≤ 0 := fun a => by
               have hga : g 4 a ∈ Koala7000.Bezout3Cap.lastSlotSet := hg 4 a
@@ -2753,14 +2809,14 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
     have hK_eq : K_lin = C1 + 2 * ((Mjet : ℚ) + 1) ^ 3 + ((Mjet : ℚ) + 1) ^ 3 * ((Mz : ℚ) + 1) := rfl
     rw [hK_eq] at hK_lt
     nlinarith
-  -- Step 3: Identify `p.coeff (single 0 1 + single 1 1) = 4 * mixedDeg3 cs S {0, 1}`!
-  have hmix_eq : p.coeff (Finsupp.single 0 1 + Finsupp.single 1 1) = 4 * mixedDeg3 cs S {0, 1} := by
+  -- Step 3: Identify `p.coeff (single 0 1 + single 1 1) = 4 * mixedDeg4 cs S {0, 1}`!
+  have hmix_eq : p.coeff (Finsupp.single 0 1 + Finsupp.single 1 1) = 4 * mixedDeg4 cs S {0, 1} := by
     have hm01 := Low48BentCycle.mixedDegree_eq B (ext5 S) {0, 1} ⟨N0, hN0⟩ hdiag
     have hsq : K1_13_6_2_4_1.squarefree ({0, 1} : Finset (Fin 5)) = Finsupp.single 0 1 + Finsupp.single 1 1 := by
       ext j; fin_cases j <;> simp [K1_13_6_2_4_1.squarefree, K1_13_6_2_4_1.unitGrade]
     rw [hsq, show ({0, 1} : Finset (Fin 5)).card = 2 by decide] at hm01
     have himg : ({0, 1} : Finset (Fin 4)).image Fin.castSucc = ({0, 1} : Finset (Fin 5)) := by decide
-    have hm' : mixedDeg3 cs S {0, 1} = p.coeff (Finsupp.single 0 1 + Finsupp.single 1 1) / 4 := by
+    have hm' : mixedDeg4 cs S {0, 1} = p.coeff (Finsupp.single 0 1 + Finsupp.single 1 1) / 4 := by
       change Low48BentCycle.mixedDegree B (ext5 S) (({0, 1} : Finset (Fin 4)).image Fin.castSucc) = _
       rw [himg, hm01]; norm_num
     linarith
@@ -2771,7 +2827,7 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
     |p.coeff α| * (N1 : ℚ) ^ 2
   have hbound : ∀ N : ℕ, max N0 1 ≤ N →
       ((m * (2 * N + 1) * (2 * N ^ 2 + 1) : ℕ) : ℚ) ≤
-        4 * mixedDeg3 cs S {0, 1} * (N : ℚ) ^ 3 + C2 * (N : ℚ) ^ 2 := by
+        4 * mixedDeg4 cs S {0, 1} * (N : ℚ) ^ 3 + C2 * (N : ℚ) ^ 2 := by
     intro N hN
     let tG : K1_13_6_2_4_1.Grade :=
       Finsupp.equivFunOnFinite.symm (fun i => if i = 0 then N else if i = 1 then N ^ 2 else N1)
@@ -2782,7 +2838,7 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
       · have h1 : N ≤ N ^ 2 := by nlinarith
         omega
       · omega
-    have hupper : p.eval (fun i => (tG i : ℚ)) ≤ 4 * mixedDeg3 cs S {0, 1} * (N : ℚ) ^ 3 + C2 * (N : ℚ) ^ 2 := by
+    have hupper : p.eval (fun i => (tG i : ℚ)) ≤ 4 * mixedDeg4 cs S {0, 1} * (N : ℚ) ^ 3 + C2 * (N : ℚ) ^ 2 := by
       rw [MvPolynomial.eval_eq']
       have hN_ge1 : (1 : ℚ) ≤ (N : ℚ) := by exact_mod_cast (le_trans (le_max_right N0 1) hN)
       have hN1_ge1 : (1 : ℚ) ≤ (N1 : ℚ) := by exact_mod_cast (le_max_right (max N0 r) 1)
@@ -2865,25 +2921,28 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
       intro ⟨k, i, j⟩
       rw [MvPolynomial.mem_restrictSupport_iff]
       intro s hs
-      have hmul_cap : HasCap3 (addClass3 (addClass3 (scaleClass3 (2 * N) D) (scaleClass3 (2 * N ^ 2) UClass))
-          (scaleClass3 r unitClass3)) (f4 (k, i, j)) := by
-        refine hasCap3_mul (hasCap3_mul ?_ ?_) ?_
-        · have hpow : HasCap3 (scaleClass3 (i : ℕ) D) (t0 ^ (i : ℕ)) := hasCap3_pow ht0 i
+      have hmul_cap : HasCap4 (f4 (k, i, j))
+          (addClass4 (addClass4 (scaleClass4 (2 * N) D) (scaleClass4 (2 * N ^ 2) UClass4))
+            (scaleClass4 r unitClass4)) := by
+        refine hasCap4_mul (hasCap4_mul ?_ ?_) ?_
+        · have hpow : HasCap4 (t0 ^ (i : ℕ)) (scaleClass4 (i : ℕ) D) := hasCap4_pow ht0 i
           have hi_le : (i : ℕ) ≤ 2 * N := Nat.lt_succ_iff.mp i.2
-          exact hasCap3_mono hpow
-            ⟨⟨Nat.mul_le_mul_right _ hi_le, Nat.mul_le_mul_right _ hi_le, Nat.mul_le_mul_right _ hi_le⟩,
-              Nat.mul_le_mul_right _ hi_le⟩
-        · have hpow : HasCap3 (scaleClass3 (j : ℕ) UClass) ((MvPolynomial.X 3 : Poly4) ^ (j : ℕ)) :=
-            hasCap3_pow hasCap3_X_3 j
+          exact hasCap4_mono
+            ⟨⟨Nat.mul_le_mul_right _ hi_le, Nat.mul_le_mul_right _ hi_le,
+              Nat.mul_le_mul_right _ hi_le, Nat.mul_le_mul_right _ hi_le⟩,
+              Nat.mul_le_mul_right _ hi_le⟩ hpow
+        · have hpow : HasCap4 ((MvPolynomial.X 3 : Poly4) ^ (j : ℕ)) (scaleClass4 (j : ℕ) UClass4) :=
+            hasCap4_pow hasCap4_X_3 j
           have hj_le : (j : ℕ) ≤ 2 * N ^ 2 := Nat.lt_succ_iff.mp j.2
-          exact hasCap3_mono hpow
-            ⟨⟨Nat.mul_le_mul_right _ hj_le, Nat.mul_le_mul_right _ hj_le, Nat.mul_le_mul_right _ hj_le⟩,
-              Nat.mul_le_mul_right _ hj_le⟩
+          exact hasCap4_mono
+            ⟨⟨Nat.mul_le_mul_right _ hj_le, Nat.mul_le_mul_right _ hj_le,
+              Nat.mul_le_mul_right _ hj_le, Nat.mul_le_mul_right _ hj_le⟩,
+              Nat.mul_le_mul_right _ hj_le⟩ hpow
         · intro u hu
           have htd : u.sum (fun _ e => e) ≤ r :=
             (MvPolynomial.le_totalDegree hu).trans (Finset.le_sup (f := fun l => (b l).totalDegree) (Finset.mem_univ k))
           rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_four] at htd
-          simp only [Support3Cap, Set.mem_ofPred_eq, scaleClass3, scaleCap3, unitClass3, unitCap3, mul_one]; omega
+          simp only [Support4Cap, Set.mem_ofPred_eq, scaleClass4, scaleCap4, unitClass4, unitCap4, mul_one]; omega
       have hto : Koala7000.Bezout3Cap.toGeo5 (f4 (k, i, j)) = MvPolynomial.rename Fin.castSucc
           (MvPolynomial.map (algebraMap BaseField GeoField) (f4 (k, i, j))) := by
         unfold Koala7000.Bezout3Cap.toGeo5
@@ -2894,33 +2953,33 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
       rw [hto, MvPolynomial.support_rename_of_injective (Fin.castSucc_injective 4)] at hs
       obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hs
       have hu4 : u ∈ (f4 (k, i, j)).support := MvPolynomial.support_map_subset _ _ hu
-      have hu_mem : Koala7000.Bezout3Cap.emb45Exp u ∈ Koala7000.Bezout3Cap.Support3Cap5
-          (addClass3 (addClass3 (scaleClass3 (2 * N) D) (scaleClass3 (2 * N ^ 2) UClass)) (scaleClass3 r unitClass3)) := by
-        rw [Koala7000.Bezout3Cap.support3Cap5_eq_image]; exact ⟨u, hmul_cap u hu4, rfl⟩
-      rw [← Koala7000.Bezout3Cap.support3Cap5_add
-        (chamber3_add (chamber3_scale hD_ch (2 * N)) (chamber3_scale chamber3_U (2 * N ^ 2)))
-        (chamber3_scale chamber3_unit r)] at hu_mem
+      have hu_mem : Koala7000.Bezout3Cap.emb45Exp u ∈ Support4Cap5
+          (addClass4 (addClass4 (scaleClass4 (2 * N) D) (scaleClass4 (2 * N ^ 2) UClass4)) (scaleClass4 r unitClass4)) := by
+        rw [support4Cap5_eq_image]; exact ⟨u, hmul_cap u hu4, rfl⟩
+      rw [← support4Cap5_add
+        (chamber4_add (chamber4_scale hD_ch (2 * N)) (chamber4_scale chamber4_U (2 * N ^ 2)))
+        (chamber4_scale chamber4_unit r)] at hu_mem
       obtain ⟨s01, hs01, s2, hs2, hseq2⟩ := Set.mem_add.mp hu_mem
-      rw [← Koala7000.Bezout3Cap.support3Cap5_add (chamber3_scale hD_ch (2 * N)) (chamber3_scale chamber3_U (2 * N ^ 2))] at hs01
+      rw [← support4Cap5_add (chamber4_scale hD_ch (2 * N)) (chamber4_scale chamber4_U (2 * N ^ 2))] at hs01
       obtain ⟨s0, hs0, s1, hs1, hseq01⟩ := Set.mem_add.mp hs01
       have hs0' : s0 ∈ N • B 0 := by
-        have hB0 : B 0 = Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 D) := rfl
-        rw [hB0, Koala7000.Bezout3Cap.support3Cap5_nsmul (c := scaleClass3 2 D) (chamber3_scale hD_ch 2)]
-        have hsc : scaleClass3 N (scaleClass3 2 D) = scaleClass3 (2 * N) D := by simp only [scaleClass3, scaleCap3]; ext <;> ring
+        have hB0 : B 0 = Support4Cap5 (scaleClass4 2 D) := rfl
+        rw [hB0, support4Cap5_nsmul (c := scaleClass4 2 D) (chamber4_scale hD_ch 2)]
+        have hsc : scaleClass4 N (scaleClass4 2 D) = scaleClass4 (2 * N) D := by simp only [scaleClass4, scaleCap4]; ext <;> ring
         simpa [hsc] using hs0
       have hs1' : s1 ∈ (N ^ 2) • B 1 := by
-        have hB1 : B 1 = Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 UClass) := rfl
-        rw [hB1, Koala7000.Bezout3Cap.support3Cap5_nsmul (c := scaleClass3 2 UClass) (chamber3_scale chamber3_U 2)]
-        have hsc : scaleClass3 (N ^ 2) (scaleClass3 2 UClass) = scaleClass3 (2 * N ^ 2) UClass := by
-          simp only [scaleClass3, scaleCap3]; ext <;> ring
+        have hB1 : B 1 = Support4Cap5 (scaleClass4 2 UClass4) := rfl
+        rw [hB1, support4Cap5_nsmul (c := scaleClass4 2 UClass4) (chamber4_scale chamber4_U 2)]
+        have hsc : scaleClass4 (N ^ 2) (scaleClass4 2 UClass4) = scaleClass4 (2 * N ^ 2) UClass4 := by
+          simp only [scaleClass4, scaleCap4]; ext <;> ring
         simpa [hsc] using hs1
       have hs2' : s2 ∈ N1 • B 2 := by
-        have hB2 : B 2 = Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) := rfl
-        rw [hB2, Koala7000.Bezout3Cap.support3Cap5_nsmul (c := scaleClass3 2 unitClass3) (chamber3_scale chamber3_unit 2)]
-        have hle : leClass3 (scaleClass3 r unitClass3) (scaleClass3 N1 (scaleClass3 2 unitClass3)) := by
-          simp only [leClass3, leCap3, scaleClass3, scaleCap3, unitClass3, unitCap3]
-          refine ⟨⟨by omega, by omega, by omega⟩, by omega⟩
-        exact Koala7000.Bezout3Cap.support3Cap5_mono hle hs2
+        have hB2 : B 2 = Support4Cap5 (scaleClass4 2 unitClass4) := rfl
+        rw [hB2, support4Cap5_nsmul (c := scaleClass4 2 unitClass4) (chamber4_scale chamber4_unit 2)]
+        have hle : leClass4 (scaleClass4 r unitClass4) (scaleClass4 N1 (scaleClass4 2 unitClass4)) := by
+          simp only [leClass4, leCap4, scaleClass4, scaleCap4, unitClass4, unitCap4]
+          refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
+        exact support4Cap5_mono hle hs2
       have hmem_nsmul : ∀ (q : ℕ) (S0 : Set (Fin 5 →₀ ℕ)) (w : (Fin 5 →₀ ℕ)),
           w ∈ q • S0 → ∃ g : Fin q → (Fin 5 →₀ ℕ), (∀ a, g a ∈ S0) ∧ ∑ a : Fin q, g a = w := by
         intro q S0
@@ -3036,15 +3095,15 @@ theorem finrank_le_mixedDeg3_2D (D : Class3) (hD_ch : Chamber3 D.1)
     have hcard_eq : Fintype.card ι = m * (2 * N + 1) * (2 * N ^ 2 + 1) := by
       simp [ι, Fintype.card_prod, Fintype.card_fin]; ring
     rwa [hcard_eq] at hcard
-  -- Compare `4 m N^3 ≤ 4 mixedDeg3 * N^3 + C2 * N^2` as `N → ∞`:
+  -- Compare `4 m N^3 ≤ 4 mixedDeg4 * N^3 + C2 * N^2` as `N → ∞`:
   by_contra hlt; push Not at hlt
-  have hdiff_pos : (0 : ℚ) < 4 * ((m : ℚ) - mixedDeg3 cs S {0, 1}) := by linarith
-  obtain ⟨N, hN⟩ := exists_nat_gt (max (max (N0 : ℚ) 1) (C2 / (4 * ((m : ℚ) - mixedDeg3 cs S {0, 1}))))
+  have hdiff_pos : (0 : ℚ) < 4 * ((m : ℚ) - mixedDeg4 cs S {0, 1}) := by linarith
+  obtain ⟨N, hN⟩ := exists_nat_gt (max (max (N0 : ℚ) 1) (C2 / (4 * ((m : ℚ) - mixedDeg4 cs S {0, 1}))))
   have hN_ge : max N0 1 ≤ N := by
     have h1 : ((max N0 1 : ℕ) : ℚ) < (N : ℚ) := lt_of_le_of_lt (by push_cast; exact le_max_left _ _) hN
     exact le_of_lt (by exact_mod_cast h1)
   have hN_pos : (0 : ℚ) < (N : ℚ) := by exact_mod_cast (lt_of_lt_of_le Nat.zero_lt_one (le_trans (le_max_right N0 1) hN_ge))
-  have hC2_lt : C2 < (N : ℚ) * (4 * ((m : ℚ) - mixedDeg3 cs S {0, 1})) :=
+  have hC2_lt : C2 < (N : ℚ) * (4 * ((m : ℚ) - mixedDeg4 cs S {0, 1})) :=
     (div_lt_iff₀ hdiff_pos).mp (lt_of_le_of_lt (le_max_right _ _) hN)
   have hb := hbound N hN_ge
   have hlhs_ge : 4 * (m : ℚ) * (N : ℚ) ^ 3 ≤ ((m * (2 * N + 1) * (2 * N ^ 2 + 1) : ℕ) : ℚ) := by
@@ -3793,23 +3852,23 @@ private lemma mem_adjoin_simple_eq_div {F K : Type*} [Field F] [Field K] [Algebr
     exact ⟨⟨u, Algebra.subset_adjoin (Set.mem_singleton u)⟩, 1, one_ne_zero, by simp [hy]⟩
   exact hle hx
 
-/-- Separability-free upper bound `curveDeg C D ≤ [K_C : BaseField(t_C)]`:
-For any 1D prime `C` (`DimLE4 C 1`) dominating `z = X 3` with `curveDeg C UClass < p7000`,
-and any `t : Poly4` with `HasCap3 D t`, transcendental over `BaseField` mod `C`, whose class `tC`
-dominates every monomial of `Support3Cap D` at every place of `K_C`, we have
-`Module.Finite F_t K_C` and `curveDeg C D ≤ (Module.finrank F_t K_C : ℚ)`. -/
-theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
-    (t : Poly4) (ht : HasCap3 D t)
+/-- Separability-free upper bound `curveDeg4 C D ≤ [K_C : BaseField(t_C)]`:
+For any 1D prime `C` (`DimLE4 C 1`) dominating `z = X 3` with `curveDeg4 C UClass4 < p7000`,
+and any `t : Poly4` with `HasCap4 t D`, transcendental over `BaseField` mod `C`, whose class `tC`
+dominates every monomial of `Support4Cap D` at every place of `K_C`, we have
+`Module.Finite F_t K_C` and `curveDeg4 C D ≤ (Module.finrank F_t K_C : ℚ)`. -/
+theorem curveDeg4_le_finrank_elem (D : Class4) (hD_ch : Chamber4 D.1)
+    (t : Poly4) (ht : HasCap4 t D)
     {C : Ideal Poly4} [C.IsPrime] (hdim : DimLE4 C 1)
     (hdomZ : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q ∉ C)
-    (hdegZ_lt : curveDeg C UClass < (p7000 : ℚ))
+    (hdegZ_lt : curveDeg4 C UClass4 < (p7000 : ℚ))
     (ht_trans : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C t q ∉ C)
     (hdom_val :
       ∀ (w : Place BaseField (FractionRing (Poly4 ⧸ C))) (u : Fin 4 →₀ ℕ),
-        u ∈ Support3Cap D.1.1 D.1.2.1 D.1.2.2 D.2 →
+        u ∈ Support4Cap D.1.1 D.1.2.1 D.1.2.2.1 D.1.2.2.2 D.2 →
         w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C t))) :
     Module.Finite (SliceField C t) (FractionRing (Poly4 ⧸ C)) ∧
-      curveDeg C D ≤ (Module.finrank (SliceField C t) (FractionRing (Poly4 ⧸ C)) : ℚ) := by
+      curveDeg4 C D ≤ (Module.finrank (SliceField C t) (FractionRing (Poly4 ⧸ C)) : ℚ) := by
   classical
   let A := Poly4 ⧸ C
   let K := FractionRing A
@@ -3820,10 +3879,10 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
   let Fz := IntermediateField.adjoin BaseField ({zC} : Set K)
   -- Step 1: `zC` is separating for `K / BaseField`, and `K / Ft` is finite!
   have hFt_fin : Module.Finite Ft K :=
-    (finrank_adjoin_le_of_hli (J := C) t ht_trans fun _ b hli => finrank_le_curveDeg_elem D hD_ch t ht hdim b hli).1
+    (finrank_adjoin_le_of_hli (J := C) t ht_trans fun _ b hli => finrank_le_curveDeg4_elem D hD_ch t ht hdim b hli).1
   have ⟨hFz_fin, hFz_deg⟩ :=
     finrank_adjoin_le_of_hli (J := C) (MvPolynomial.X 3) hdomZ fun _ b hli =>
-      finrank_le_curveDeg_elem UClass chamber3_U (MvPolynomial.X 3) hasCap3_X_3 hdim b hli
+      finrank_le_curveDeg4_elem UClass4 chamber4_U (MvPolynomial.X 3) hasCap4_X_3 hdim b hli
   have hev_zC : ∀ q : Polynomial BaseField, mkC (Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q) = Polynomial.aeval zC q := by
     intro q
     induction q using Polynomial.induction_on' with
@@ -4195,9 +4254,9 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
     exact hy_val (le_antisymm hy_le hge1)
   choose pw hpw_ne hpw_lt using hex_pw
   -- Step 6: Compare `gradedHilbert (ext5 C) (N, N1, N1, N1, N1)` with `V_M` via `q0`!
-  let cs : Fin 4 → Class3 := ![D, unitClass3, unitClass3, unitClass3]
-  let B : Low48BentCycle.Family := family3 cs
-  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family3 cs
+  let cs : Fin 4 → Class4 := ![D, unitClass4, unitClass4, unitClass4]
+  let B : Low48BentCycle.Family := family4 cs
+  have h0B : ∀ i : Fin 5, (0 : Fin 5 →₀ ℕ) ∈ B i := zero_mem_family4 cs
   obtain ⟨p, _, hp, _, _⟩ := K1_13_6_2_4_1.forms_of_counts K1_13_6_2_4_1_1.proof
     (Low48BentCycle.Generator B) (Low48BentCycle.slot B)
     (Low48BentCycle.gradedIdeal B (ext5 C)) (Low48BentCycle.gradedIdeal B (ext5 C))
@@ -4343,7 +4402,7 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
     congr 1
     rw [Finset.prod_eq_single i (fun j _ hji => by simp [Ne.symm hji]) (fun h => (h (Finset.mem_univ i)).elim)]
     simp
-  have hcur_eq : curveDeg C D = p.coeff (Finsupp.single 0 1) / 2 := by
+  have hcur_eq : curveDeg4 C D = p.coeff (Finsupp.single 0 1) / 2 := by
     have hm0 := Low48BentCycle.mixedDegree_eq B (ext5 C) {0} ⟨N0, hN0⟩ hdiag
     have hsq : K1_13_6_2_4_1.squarefree ({0} : Finset (Fin 5)) = Finsupp.single 0 1 := by
       ext j; fin_cases j <;> simp [K1_13_6_2_4_1.squarefree, K1_13_6_2_4_1.unitGrade]
@@ -4425,18 +4484,18 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
           simp only [finsupp_sum_apply] at hv4
           have h1 := (Finset.sum_eq_zero_iff.mp hv4) i (Finset.mem_univ i)
           exact (Finset.sum_eq_zero_iff.mp h1) a (Finset.mem_univ a)
-        -- Every `g 0 a` lies in `Support3Cap5 (scaleClass3 2 D)`, which splits as `a1 + a2` with `a1, a2 ∈ Support3Cap D`!
+        -- Every `g 0 a` lies in `Support4Cap5 (scaleClass4 2 D)`, which splits as `a1 + a2` with `a1, a2 ∈ Support4Cap D`!
         have hg0_val : ∀ a : Fin (tG 0),
             w.val (mkC (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm fun j : Fin 4 => (g 0 a) j.castSucc) 1)) ≤
               max 1 (w.val tC) ^ 2 := fun a => by
-          have hga : g 0 a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 D) := hg 0 a
-          have h2 : scaleClass3 2 D = addClass3 D D := by
-            rcases D with ⟨⟨d1, t1, u1⟩, a1⟩
-            simp only [scaleClass3, addClass3, scaleCap3, addCap3, Prod.mk.injEq]
-            refine ⟨⟨by omega, by omega, by omega⟩, by omega⟩
-          rw [h2, ← Koala7000.Bezout3Cap.support3Cap5_add hD_ch hD_ch] at hga
+          have hga : g 0 a ∈ Support4Cap5 (scaleClass4 2 D) := hg 0 a
+          have h2 : scaleClass4 2 D = addClass4 D D := by
+            rcases D with ⟨⟨d1, t1, u1, w1⟩, a1⟩
+            simp only [scaleClass4, addClass4, scaleCap4, addCap4, Prod.mk.injEq]
+            refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
+          rw [h2, ← support4Cap5_add hD_ch hD_ch] at hga
           obtain ⟨s1, hs1, s2, hs2, hseq⟩ := Set.mem_add.mp hga
-          rw [Koala7000.Bezout3Cap.support3Cap5_eq_image] at hs1 hs2
+          rw [support4Cap5_eq_image] at hs1 hs2
           obtain ⟨u1, hu1, rfl⟩ := hs1; obtain ⟨u2, hu2, rfl⟩ := hs2
           have heq4 : (Finsupp.equivFunOnFinite.symm fun j : Fin 4 => (g 0 a) j.castSucc) = u1 + u2 := by
             ext j; change (g 0 a) j.castSucc = u1 j + u2 j
@@ -4446,23 +4505,23 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
               MvPolynomial.monomial u1 1 * MvPolynomial.monomial u2 1 by rw [MvPolynomial.monomial_mul_monomial, one_mul],
             map_mul, map_mul, pow_two]
           exact mul_le_mul' (hdom_val w u1 hu1) (hdom_val w u2 hu2)
-        -- Every `g i a` for `i ∈ {1, 2, 3}` has `totalDegree ≤ 4` (since `Support3Cap5 (2 • unitClass3)` has `u0+u1+u2 ≤ 2, u3 ≤ 2`)!
+        -- Every `g i a` for `i ∈ {1, 2, 3}` has `totalDegree ≤ 4` (since `Support4Cap5 (2 • unitClass4)` has `u0+u1+u2 ≤ 2, u3 ≤ 2`)!
         have hgr_deg : ∀ (i : Fin 5) (a : Fin (tG i)), i ≠ 0 →
             (g i a) 0 + (g i a) 1 + (g i a) 2 + (g i a) 3 ≤ 4 := fun i a hi0 => by
           have hga := hg i a
           fin_cases i
           · exact (hi0 rfl).elim
-          · change g _ a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) at hga
-            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.1
-            have h3 : (g _ a) 3 ≤ 2 := hga.2.2.2.1
+          · change g _ a ∈ Support4Cap5 (scaleClass4 2 unitClass4) at hga
+            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.2.2.2.2.1
+            have h3 : (g _ a) 3 ≤ 2 := hga.1
             omega
-          · change g _ a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) at hga
-            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.1
-            have h3 : (g _ a) 3 ≤ 2 := hga.2.2.2.1
+          · change g _ a ∈ Support4Cap5 (scaleClass4 2 unitClass4) at hga
+            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.2.2.2.2.1
+            have h3 : (g _ a) 3 ≤ 2 := hga.1
             omega
-          · change g _ a ∈ Koala7000.Bezout3Cap.Support3Cap5 (scaleClass3 2 unitClass3) at hga
-            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.1
-            have h3 : (g _ a) 3 ≤ 2 := hga.2.2.2.1
+          · change g _ a ∈ Support4Cap5 (scaleClass4 2 unitClass4) at hga
+            have h1 : (g _ a) 0 + (g _ a) 1 + (g _ a) 2 ≤ 2 := hga.2.2.2.2.1
+            have h3 : (g _ a) 3 ≤ 2 := hga.1
             omega
           · change g 4 a ∈ Koala7000.Bezout3Cap.lastSlotSet at hga
             rcases hga with h0 | h1
@@ -4812,18 +4871,18 @@ theorem curveDeg_le_finrank_elem (D : Class3) (hD_ch : Chamber3 D.1)
       _ ≤ Fintype.card (Module.Basis.ofVectorSpaceIndex BaseField W_base) := Finset.card_image_le
       _ = Module.finrank BaseField W_base := (Module.finrank_eq_card_basis basW).symm
       _ ≤ k * (2 * N + M_const + 1) := hdim_Wbase
-  -- Step 7: Let `N → ∞` to deduce `curveDeg C D ≤ k ≤ Module.finrank Ft K`!
-  have hcur_le_k : curveDeg C D ≤ (k : ℚ) := by
+  -- Step 7: Let `N → ∞` to deduce `curveDeg4 C D ≤ k ≤ Module.finrank Ft K`!
+  have hcur_le_k : curveDeg4 C D ≤ (k : ℚ) := by
     by_contra hlt; push Not at hlt
     let C0 : ℚ := p.coeff 0 + ∑ i ∈ Finset.univ.erase (0 : Fin 5), p.coeff (Finsupp.single i 1) * (N1 : ℚ)
-    have hdiff_pos : (0 : ℚ) < 2 * (curveDeg C D - (k : ℚ)) := by linarith
-    obtain ⟨N, hN⟩ := exists_nat_gt (max (N1 : ℚ) (((k : ℚ) * ((M_const : ℚ) + 1) - C0) / (2 * (curveDeg C D - (k : ℚ)))))
+    have hdiff_pos : (0 : ℚ) < 2 * (curveDeg4 C D - (k : ℚ)) := by linarith
+    obtain ⟨N, hN⟩ := exists_nat_gt (max (N1 : ℚ) (((k : ℚ) * ((M_const : ℚ) + 1) - C0) / (2 * (curveDeg4 C D - (k : ℚ)))))
     have hN_ge : N1 ≤ N := le_of_lt (by exact_mod_cast (lt_of_le_of_lt (le_max_left _ _) hN))
-    have hN_gt : ((k : ℚ) * ((M_const : ℚ) + 1) - C0) / (2 * (curveDeg C D - (k : ℚ))) < (N : ℚ) :=
+    have hN_gt : ((k : ℚ) * ((M_const : ℚ) + 1) - C0) / (2 * (curveDeg4 C D - (k : ℚ))) < (N : ℚ) :=
       lt_of_le_of_lt (le_max_right _ _) hN
     have hnum_lt := (div_lt_iff₀ hdiff_pos).mp hN_gt
     have hb := hub N hN_ge
-    rw [show p.coeff (Finsupp.single 0 1) = 2 * curveDeg C D by linarith] at hb
+    rw [show p.coeff (Finsupp.single 0 1) = 2 * curveDeg4 C D by linarith] at hb
     push_cast at hb
     nlinarith
   exact hcur_le_k.trans (by exact_mod_cast hk_le_r)
@@ -5003,26 +5062,26 @@ private lemma slice_zero_and_pole_of_hli_quot {F K A : Type}
     exact le_trans (by exact_mod_cast hpd_le) hfin_quot
 
 /-- **Uniform 1D Slice Package** for any residual 2D prime `S` and any transcendental linear element
-`t : Poly4` (`HasCap3 D t`) whose slice `K_S / BaseField(t_S)` has a separating element.
+`t : Poly4` (`HasCap4 t D`) whose slice `K_S / BaseField(t_S)` has a separating element.
 Exports the exact centered `zeroDegree` bound for any `g ∉ S`, the `polyLogMax` pole sum bound
 for any `F5 ∉ S[v]`, and the `poleDegree` bound on `z_S`! -/
 theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    (D : Class3) (hD_ch : Chamber3 D.1) (t : Poly4) (ht : HasCap3 D t)
+    (D : Class4) (hD_ch : Chamber4 D.1) (t : Poly4) (ht : HasCap4 t D)
     (ht_trans : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C t q ∉ S)
     (hsep_D : ∃ u : FractionRing (Poly4 ⧸ S), Separating (SliceField S t) (FractionRing (Poly4 ⧸ S)) u) :
-    (∀ (R_F : Class3) (_hR_ch : Chamber3 R_F.1) (g : Poly4), g ∉ S → HasCap3 R_F g →
+    (∀ (R_F : Class4) (_hR_ch : Chamber4 R_F.1) (g : Poly4), g ∉ S → HasCap4 g R_F →
       ∀ T : Finset (Place (SliceField S t) (FractionRing (Poly4 ⧸ S))),
         (∀ w ∈ T, ∀ f : Poly4, w.val (mkFrac S f) ≤ 1) →
         (zeroDegree T (mkFrac S g) : ℚ) ≤
-          mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1}) ∧
-    (∀ (R_F : Class3) (_hR_ch : Chamber3 R_F.1) (F5 : Poly5),
-      (∃ j, F5.coeff j ∉ S) → (∀ j, HasCap3 R_F (F5.coeff j)) →
+          mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1}) ∧
+    (∀ (R_F : Class4) (_hR_ch : Chamber4 R_F.1) (F5 : Poly5),
+      (∃ j, F5.coeff j ∉ S) → (∀ j, HasCap4 (F5.coeff j) R_F) →
       ∀ T : Finset (Place (SliceField S t) (FractionRing (Poly4 ⧸ S))),
         ∑ w ∈ T, (residueDegree w : ℤ) * max 0 (polyLogMax w (F5.map (mkFrac S).toRingHom)) ≤
-          Int.floor (mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1})) ∧
+          Int.floor (mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1})) ∧
     (∀ T : Finset (Place (SliceField S t) (FractionRing (Poly4 ⧸ S))),
       (poleDegree T (mkFrac S (MvPolynomial.X 3)) : ℚ) ≤
-        mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1}) := by
+        mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1}) := by
   classical
   let ι : L →+* BaseField := (algebraMap (Polynomial L) BaseField).comp Polynomial.C
   let A_S := Poly4 ⧸ S
@@ -5096,31 +5155,31 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
     induction q using Polynomial.induction_on' with
     | add p1 p2 hp1 hp2 => rw [map_add]; exact F_D.add_mem hp1 hp2
     | monomial k r => rw [Polynomial.aeval_monomial]; exact F_D.mul_mem (F_D.algebraMap_mem r) (F_D.pow_mem (IntermediateField.subset_adjoin _ _ (Set.mem_singleton tS)) k)
-  have hpkg_g : ∀ (R_F : Class3) (_hR_ch : Chamber3 R_F.1) (g : Poly4), g ∉ S → HasCap3 R_F g →
+  have hpkg_g : ∀ (R_F : Class4) (_hR_ch : Chamber4 R_F.1) (g : Poly4), g ∉ S → HasCap4 g R_F →
       (∀ T : Finset (Place F_D K_S), (∀ w ∈ T, ∀ a : A_D, w.val (a : K_S) ≤ 1) →
-        (zeroDegree T (mkS g) : ℚ) ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1}) ∧
+        (zeroDegree T (mkS g) : ℚ) ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1}) ∧
       (∀ T : Finset (Place F_D K_S),
         (∀ w : Place F_D K_S, w.val (mkS g) < 1 → ∀ a : A_D, w.val (a : K_S) ≤ 1) →
-        (poleDegree T (mkS g) : ℚ) ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1}) := by
+        (poleDegree T (mkS g) : ℚ) ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1}) := by
     intro R_F hR_ch g hg_not hg_cap
     have hreg : IsLeftRegular (Ideal.Quotient.mk S g) := fun x y hxy =>
       mul_left_cancel₀ (Ideal.Quotient.eq_zero_iff_mem.not.mpr hg_not) hxy
     have hJ_dim : DimLE4 (S ⊔ Ideal.span {g}) 1 := dimLE4_after_section hreg hS.dim2
-    have hdeg_le : curveDeg (S ⊔ Ideal.span {g}) D ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1} := by
-      have hpc := properCut_poly4 ![D, R_F, unitClass3, unitClass3] S {0} 1 (by decide)
+    have hdeg_le : curveDeg4 (S ⊔ Ideal.span {g}) D ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1} := by
+      have hpc := properCut4_poly4 ![D, R_F, unitClass4, unitClass4] S {0} 1 (by decide)
         (by simpa using hS.dim2) g hg_cap hreg
       have hpair : insert (1 : Fin 4) ({0} : Finset (Fin 4)) = ({0, 1} : Finset (Fin 4)) := by decide
       rw [hpair] at hpc
-      have hcurve_eq : curveDeg (S ⊔ Ideal.span {g}) D =
-          mixedDeg3 ![D, R_F, unitClass3, unitClass3] (S ⊔ Ideal.span {g}) {0} := by
-        have hch : ∀ i : Fin 4, Chamber3 ((![D, R_F, unitClass3, unitClass3] : Fin 4 → Class3) i).1 := fun i => by
-          fin_cases i <;> first | exact hD_ch | exact hR_ch | exact chamber3_unit
-        have hcov : leClass3 unitClass3
-            (addClass3 ((![D, R_F, unitClass3, unitClass3] : Fin 4 → Class3) 1)
-              (addClass3 ((![D, R_F, unitClass3, unitClass3] : Fin 4 → Class3) 2)
-                ((![D, R_F, unitClass3, unitClass3] : Fin 4 → Class3) 3))) := by
-          simp [leClass3, leCap3, addClass3, addCap3, unitClass3, unitCap3]
-        exact (mixedDeg3_curve_eq_curveDeg hJ_dim hch hcov).symm
+      have hcurve_eq : curveDeg4 (S ⊔ Ideal.span {g}) D =
+          mixedDeg4 ![D, R_F, unitClass4, unitClass4] (S ⊔ Ideal.span {g}) {0} := by
+        have hch : ∀ i : Fin 4, Chamber4 ((![D, R_F, unitClass4, unitClass4] : Fin 4 → Class4) i).1 := fun i => by
+          fin_cases i <;> first | exact hD_ch | exact hR_ch | exact chamber4_unit
+        have hcov : leClass4 unitClass4
+            (addClass4 ((![D, R_F, unitClass4, unitClass4] : Fin 4 → Class4) 1)
+              (addClass4 ((![D, R_F, unitClass4, unitClass4] : Fin 4 → Class4) 2)
+                ((![D, R_F, unitClass4, unitClass4] : Fin 4 → Class4) 3))) := by
+          simp [leClass4, leCap4, addClass4, addCap4, unitClass4, unitCap4]
+        exact (mixedDeg4_curve_eq_curveDeg4 hJ_dim hch hcov).symm
       rw [hcurve_eq]; exact hpc
     have hg_ne : (⟨mkS g, hmk_mem g⟩ : A_D) ≠ 0 := fun h => by
       have h0 : mkS g = 0 := congrArg Subtype.val h
@@ -5129,10 +5188,10 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
         (∀ c : Fin m → F_D,
           (∃ h : A_D, ∑ j : Fin m, (c j : K_S) * (a_v j : K_S) = mkS g * (h : K_S)) →
           ∀ j, c j = 0) →
-        (m : ℚ) ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1} := by
+        (m : ℚ) ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1} := by
       intro m a_v hli
       choose b_v q_v hqv_ne hbq using fun j : Fin m => hAD_clear (a_v j)
-      refine (finrank_le_curveDeg_elem D hD_ch t ht hJ_dim b_v fun c hc => ?_).trans hdeg_le
+      refine (finrank_le_curveDeg4_elem D hD_ch t ht hJ_dim b_v fun c hc => ?_).trans hdeg_le
       rw [Submodule.mem_sup] at hc
       obtain ⟨s, hs, r, hr, hsr⟩ := hc
       obtain ⟨h, rfl⟩ := Ideal.mem_span_singleton.mp hr
@@ -5155,9 +5214,9 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
       exact transcendental_iff.mp htS_trans (c j) ((mul_eq_zero.mp hmul0).resolve_right hqvK)
     exact @slice_zero_and_pole_of_hli_quot F_D K_S A_D _ _ _ _ _ _ _ _ hft_AD hfrac_AD
       hsep_D ⟨mkS g, hmk_mem g⟩ hg_ne _ hli_AD
-  have hzero_centered : ∀ (R_F : Class3) (hR_ch : Chamber3 R_F.1) (g : Poly4), g ∉ S → HasCap3 R_F g →
+  have hzero_centered : ∀ (R_F : Class4) (hR_ch : Chamber4 R_F.1) (g : Poly4), g ∉ S → HasCap4 g R_F →
       ∀ T : Finset (Place F_D K_S), (∀ w ∈ T, ∀ f : Poly4, w.val (mkS f) ≤ 1) →
-        (zeroDegree T (mkS g) : ℚ) ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1} := by
+        (zeroDegree T (mkS g) : ℚ) ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1} := by
     intro R_F hR_ch g hg_not hg_cap T hT
     refine (hpkg_g R_F hR_ch g hg_not hg_cap).1 T fun w hw ⟨a, ha⟩ => ?_
     refine Algebra.adjoin_induction (p := fun y _ => w.val y ≤ 1) ?_ ?_ ?_ ?_ ha
@@ -5197,9 +5256,9 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
     · exact le_of_eq (hval_L_eq1 w a ha)
   have hmk_C_eq : ∀ b : BaseField, mkS (MvPolynomial.C b) = algebraMap BaseField K_S b :=
     fun b => AlgHom.commutes mkS b
-  have hpole_of_poly : ∀ (R_F : Class3) (hR_ch : Chamber3 R_F.1) (g0 : Poly4), g0 ∉ S → HasCap3 R_F g0 →
+  have hpole_of_poly : ∀ (R_F : Class4) (hR_ch : Chamber4 R_F.1) (g0 : Poly4), g0 ∉ S → HasCap4 g0 R_F →
       ∀ T : Finset (Place F_D K_S),
-        (poleDegree T (mkS g0) : ℚ) ≤ mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1} := by
+        (poleDegree T (mkS g0) : ℚ) ≤ mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1} := by
     intro R_F hR_ch g0 hg0_not hg0_cap T
     have hex_bad_w : ∀ w ∈ W_inf, ∃ bad : Finset L, ∀ lam : L, lam ∉ bad →
         (w.val (mkS g0 - mkS (MvPolynomial.C (ι lam))) < 1 → False) := fun w _ => by
@@ -5241,7 +5300,7 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
       hlam (Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨⟨w, hw⟩, Finset.mem_attach _ _, h⟩))
     let g := g0 - MvPolynomial.C (ι lam)
     have hg_not : g ∉ S := hbadS lam hlamS
-    have hg_cap : HasCap3 R_F g := hasCap3_sub hg0_cap (hasCap3_C R_F (ι lam))
+    have hg_cap : HasCap4 g R_F := hasCap4_sub hg0_cap (hasCap4_C R_F (ι lam))
     have hg_ne_K : mkS g ≠ 0 := fun h0 =>
       hg_not (Ideal.Quotient.eq_zero_iff_mem.mp (IsFractionRing.injective A_S K_S (h0.trans (map_zero _).symm)))
     have hno_inf : ∀ w : Place F_D K_S, w.val (mkS g) < 1 → ∀ a : A_D, w.val (a : K_S) ≤ 1 := by
@@ -5280,12 +5339,12 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
       unfold poleDegree; exact Finset.sum_congr rfl fun w _ => by rw [hpole_eq w]
     rw [hpd_eq]
     exact (hpkg_g R_F hR_ch g hg_not hg_cap).2 T hno_inf
-  -- Part 2: `∑_{w ∈ T} deg(w) * max 0 (polyLogMax w F_S) ≤ ⌊mixedDeg3 ![D, R_F, unit, unit] S {0, 1}⌋`!
-  have hpoly_log : ∀ (R_F : Class3) (hR_ch : Chamber3 R_F.1) (F5 : Poly5),
-      (∃ j, F5.coeff j ∉ S) → (∀ j, HasCap3 R_F (F5.coeff j)) →
+  -- Part 2: `∑_{w ∈ T} deg(w) * max 0 (polyLogMax w F_S) ≤ ⌊mixedDeg4 ![D, R_F, unit, unit] S {0, 1}⌋`!
+  have hpoly_log : ∀ (R_F : Class4) (hR_ch : Chamber4 R_F.1) (F5 : Poly5),
+      (∃ j, F5.coeff j ∉ S) → (∀ j, HasCap4 (F5.coeff j) R_F) →
       ∀ T : Finset (Place F_D K_S),
         ∑ w ∈ T, (residueDegree w : ℤ) * max 0 (polyLogMax w (F5.map mkS.toRingHom)) ≤
-          Int.floor (mixedDeg3 ![D, R_F, unitClass3, unitClass3] S {0, 1}) := by
+          Int.floor (mixedDeg4 ![D, R_F, unitClass4, unitClass4] S {0, 1}) := by
     intro R_F hR_ch F5 ⟨j0, hj0⟩ hcapF T
     let F_S : Polynomial K_S := F5.map mkS.toRingHom
     have hFS_ne : F_S ≠ 0 := by
@@ -5375,7 +5434,7 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
     obtain ⟨c, hc⟩ := exists_not_mem_finset_proper_subspace subs id hsubs_ne
     let g0 : Poly4 := ∑ j : Fin (B + 1), MvPolynomial.C (ι (c j)) * F5.coeff j.1
     have hg0_not : g0 ∉ S := hc subS (Finset.mem_insert_self _ _)
-    have hg0_cap : HasCap3 R_F g0 := hasCap3_sum Finset.univ _ fun j _ => hasCap3_C_mul _ (hcapF j.1)
+    have hg0_cap : HasCap4 g0 R_F := hasCap4_sum Finset.univ _ fun j _ => hasCap4_C_mul _ (hcapF j.1)
     have hmk_g0 : mkS g0 = ∑ j : Fin (B + 1), algebraMap BaseField K_S (ι (c j)) * F_S.coeff j.1 := by
       dsimp only [g0]; rw [map_sum]
       refine Finset.sum_congr rfl fun j _ => by rw [map_mul, hmk_C_eq]; simp [F_S, mkS]
@@ -5412,13 +5471,13 @@ theorem slice_package_of_linear_element {S : Ideal Poly4} [S.IsPrime] (hS : IsRe
             · push Not at hpos; rw [max_eq_left (le_of_lt hpos)]; omega
     have hpd_Q := hpole_of_poly R_F hR_ch g0 hg0_not hg0_cap W_inf
     exact hsum_le_pd.trans (Int.le_floor.mpr (by exact_mod_cast hpd_Q))
-  -- Part 3: `poleDegree T (mkS (X 3)) ≤ mixedDeg3 ![D, UClass, unit, unit] S {0, 1}`!
+  -- Part 3: `poleDegree T (mkS (X 3)) ≤ mixedDeg4 ![D, UClass4, unit, unit] S {0, 1}`!
   have hpole_z : ∀ T : Finset (Place F_D K_S),
-      (poleDegree T (mkS (MvPolynomial.X 3)) : ℚ) ≤ mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1} := fun T => by
+      (poleDegree T (mkS (MvPolynomial.X 3)) : ℚ) ≤ mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1} := fun T => by
     have hX3_not : MvPolynomial.X (3 : Fin 4) ∉ S := fun h => by
       have h1 := hS.domZ Polynomial.X Polynomial.X_ne_zero
       exact h1 (by simpa using h)
-    exact hpole_of_poly UClass chamber3_U (MvPolynomial.X 3) hX3_not hasCap3_X_3 T
+    exact hpole_of_poly UClass4 chamber4_U (MvPolynomial.X 3) hX3_not hasCap4_X_3 T
   exact ⟨hzero_centered, hpoly_log, hpole_z⟩
 
 /-! ### Section 4: Surface Properness, 4-Slice Curve Places, Cycle Multiplicity, `25.V`, and `26.F` -/
@@ -5930,19 +5989,19 @@ private lemma separating_of_adjoin2_pair {S : Ideal Poly4} [S.IsPrime]
   exact ⟨hb_trans, hfin1, hsep_ext⟩
 
 /-- Both `X 3` over `SliceField S t0` and `t0` over `SliceField S (X 3)` are separating whenever
-`![t0, X 3]` are algebraically independent mod `S` and `mixedDeg3 ![D, UClass, unit, unit] S {0, 1} < p7000`. -/
+`![t0, X 3]` are algebraically independent mod `S` and `mixedDeg4 ![D, UClass4, unit, unit] S {0, 1} < p7000`. -/
 theorem separating_of_adjoin2_lt_char {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    (D : Class3) (hD_ch : Chamber3 D.1) (t0 : Poly4) (ht0 : HasCap3 D t0)
+    (D : Class4) (hD_ch : Chamber4 D.1) (t0 : Poly4) (ht0 : HasCap4 t0 D)
     (halg_indep : ∀ q : MvPolynomial (Fin 2) BaseField, q ≠ 0 →
       MvPolynomial.eval₂ MvPolynomial.C ![t0, MvPolynomial.X 3] q ∉ S)
-    (hdeg_lt : mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ)) :
+    (hdeg_lt : mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ)) :
     Separating (SliceField S t0) (FractionRing (Poly4 ⧸ S)) (mkFrac S (MvPolynomial.X 3)) ∧
     Separating (SliceField S (MvPolynomial.X 3)) (FractionRing (Poly4 ⧸ S)) (mkFrac S t0) := by
   have hbound : ∀ (m : ℕ) (b : Fin m → Poly4),
       (∀ c : Fin m → MvPolynomial (Fin 2) BaseField,
         (∑ j, MvPolynomial.eval₂ MvPolynomial.C ![t0, MvPolynomial.X 3] (c j) * b j) ∈ S → ∀ j, c j = 0) →
-      (m : ℚ) ≤ mixedDeg3 ![D, UClass, unitClass3, unitClass3] S {0, 1} :=
-    fun _ b hli => finrank_le_mixedDeg3_2D D hD_ch t0 ht0 hS.dim2 b hli
+      (m : ℚ) ≤ mixedDeg4 ![D, UClass4, unitClass4, unitClass4] S {0, 1} :=
+    fun _ b hli => finrank_le_mixedDeg4_2D D hD_ch t0 ht0 hS.dim2 b hli
   obtain ⟨hfin, hfr⟩ := finrank_adjoin2_le_of_hli t0 halg_indep hbound
   have hlt_nat : Module.finrank
       (IntermediateField.adjoin BaseField ({mkFrac S t0, mkFrac S (MvPolynomial.X 3)} : Set (FractionRing (Poly4 ⧸ S))))
@@ -6020,25 +6079,25 @@ lemma halg_indep_Y0_of_residual {S : Ideal Poly4} (hS : IsResidualSurf S) :
 
 /-- **Surface Properness Theorem (`surface_proper_cut`):**
 For any residual 2D prime `S` and any `F5 : Poly5` nonzero mod `S` with coefficients of class `R_F`,
-under the guards `mixedDeg3 ![Y0Class, UClass, unit, unit] S {0, 1} < p7000` and
-`mixedDeg3 ![Y0Class, R_F, unit, unit] S {0, 1} < p7000`, the Frobenius specialization
+under the guards `mixedDeg4 ![Y0Class4, UClass4, unit, unit] S {0, 1} < p7000` and
+`mixedDeg4 ![Y0Class4, R_F, unit, unit] S {0, 1} < p7000`, the Frobenius specialization
 `specFrob F5` does NOT lie in `S`. -/
 theorem surface_proper_cut {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    {R_F : Class3} (hR_ch : Chamber3 R_F.1) {F5 : Poly5}
-    (hF_nz : ∃ j, F5.coeff j ∉ S) (hF_cap : ∀ j, HasCap3 R_F (F5.coeff j))
-    (hguard_U : mixedDeg3 ![Y0Class, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ))
-    (hguard_F : mixedDeg3 ![Y0Class, R_F, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ)) :
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {F5 : Poly5}
+    (hF_nz : ∃ j, F5.coeff j ∉ S) (hF_cap : ∀ j, HasCap4 (F5.coeff j) R_F)
+    (hguard_U : mixedDeg4 ![Y0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    (hguard_F : mixedDeg4 ![Y0Class4, R_F, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ)) :
     specFrob F5 ∉ S := by
   classical
   have halg_Y0 := halg_indep_Y0_of_residual hS
   have hsep_Y0 : Separating (SliceField S (MvPolynomial.X 0)) (FractionRing (Poly4 ⧸ S)) (mkFrac S (MvPolynomial.X 3)) :=
-    (separating_of_adjoin2_lt_char hS Y0Class chamber3_Y0 (MvPolynomial.X 0) hasCap3_X_0 halg_Y0 hguard_U).1
+    (separating_of_adjoin2_lt_char hS Y0Class4 chamber4_Y0 (MvPolynomial.X 0) hasCap4_X_0 halg_Y0 hguard_U).1
   have ht_trans_Y0 : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) q ∉ S :=
     fun q hq => by
       have h1 := hS.domY q hq
       rwa [Polynomial.aeval_def, MvPolynomial.algebraMap_eq] at h1
   obtain ⟨w0, hw0⟩ := exists_pole_place_of_separating hsep_Y0
-  have hpkg := (slice_package_of_linear_element hS Y0Class chamber3_Y0 (MvPolynomial.X 0) hasCap3_X_0
+  have hpkg := (slice_package_of_linear_element hS Y0Class4 chamber4_Y0 (MvPolynomial.X 0) hasCap4_X_0
     ht_trans_Y0 ⟨_, hsep_Y0⟩).2.1 R_F hR_ch F5 hF_nz hF_cap
   intro hmem
   let F_S : Polynomial (FractionRing (Poly4 ⧸ S)) := F5.map (mkFrac S).toRingHom
@@ -6051,9 +6110,9 @@ theorem surface_proper_cut {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
     rw [eval_map_mkFrac_specFrob F5]
     exact (mkFrac_eq_zero_iff _).mpr hmem
   have hle := slice1D_proper ⟨_, hsep_Y0⟩ ⟨w0, hw0⟩ hFS_ne hFS_ev hpkg
-  have hfl_le : (Int.floor (mixedDeg3 ![Y0Class, R_F, unitClass3, unitClass3] S {0, 1}) : ℚ) ≤
-      mixedDeg3 ![Y0Class, R_F, unitClass3, unitClass3] S {0, 1} := Int.floor_le _
-  have hp_le : (p7000 : ℚ) ≤ (Int.floor (mixedDeg3 ![Y0Class, R_F, unitClass3, unitClass3] S {0, 1}) : ℚ) := by
+  have hfl_le : (Int.floor (mixedDeg4 ![Y0Class4, R_F, unitClass4, unitClass4] S {0, 1}) : ℚ) ≤
+      mixedDeg4 ![Y0Class4, R_F, unitClass4, unitClass4] S {0, 1} := Int.floor_le _
+  have hp_le : (p7000 : ℚ) ≤ (Int.floor (mixedDeg4 ![Y0Class4, R_F, unitClass4, unitClass4] S {0, 1}) : ℚ) := by
     exact_mod_cast hle
   linarith
 
@@ -6245,11 +6304,11 @@ private lemma finrank_eq_of_alg_iso {F1 F2 K : Type} [Field F1] [Field F2] [Fiel
   let bas2 := Module.Basis.mk hli hsp.ge
   rw [Module.finrank_eq_card_basis bas2, Module.finrank_eq_card_basis bas]
 
-/-- Given a residual surface `S` with `mixedDeg3 ![Y0Class, UClass, unit, unit] S {0, 1} < p7000`
+/-- Given a residual surface `S` with `mixedDeg4 ![Y0Class4, UClass4, unit, unit] S {0, 1} < p7000`
 and any 1D prime `C ≥ S` (`DimLE4 C 1`, `domZ`), constructs a place `w0 : Place (SliceField S (X 3)) K_S`
 centered on `Poly4` with center EXACTLY `C` (`∀ f, w0.val (mkS f) ≤ 1` and `w0.val (mkS f) < 1 ↔ f ∈ C`). -/
 theorem exists_curve_place_U {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    (hguard_Y0 : mixedDeg3 ![Y0Class, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ))
+    (hguard_Y0 : mixedDeg4 ![Y0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
     {C : Ideal Poly4} [C.IsPrime] (hSC : S ≤ C) (hdimC : DimLE4 C 1)
     (hdomZ : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q ∉ C) :
     ∃ w0 : Place (SliceField S (MvPolynomial.X 3)) (FractionRing (Poly4 ⧸ S)),
@@ -6285,7 +6344,7 @@ theorem exists_curve_place_U {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf 
     · intro x y hxy; exact ⟨⟨1, one_mem _⟩, by rw [one_mul, one_mul]; exact Subtype.ext hxy⟩
   have hsep_U : ∃ u : K_S, Separating F_U K_S u :=
     ⟨mkS (MvPolynomial.X 0),
-      (separating_of_adjoin2_lt_char hS Y0Class chamber3_Y0 (MvPolynomial.X 0) hasCap3_X_0
+      (separating_of_adjoin2_lt_char hS Y0Class4 chamber4_Y0 (MvPolynomial.X 0) hasCap4_X_0
         (halg_indep_Y0_of_residual hS) hguard_Y0).2⟩
   -- Build well-defined `BaseField`-algebra map `ψ : A_U →+* K_C` sending `mkS f ↦ mkC f`!
   have hmkS_eval : ∀ q : Polynomial BaseField, mkS (Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q) =
@@ -6450,21 +6509,21 @@ def restrictCurvePlace {S : Ideal Poly4} [S.IsPrime]
     rw [hdiv, map_div₀, ← hp1', ← hp2', hval1 p1 hp1_ne, hval1 p2 hp2_ne, div_one]
 
 /-- Residue-degree lower bound on any linear slice `t` of class `D`:
-`curveDeg C D ≤ residueDegree (restrictCurvePlace t w0 ...)`. -/
-theorem curveDeg_le_residueDegree_restrict {S : Ideal Poly4} [S.IsPrime]
-    (D : Class3) (hD_ch : Chamber3 D.1) (t : Poly4) (ht : HasCap3 D t)
+`curveDeg4 C D ≤ residueDegree (restrictCurvePlace t w0 ...)`. -/
+theorem curveDeg4_le_residueDegree_restrict {S : Ideal Poly4} [S.IsPrime]
+    (D : Class4) (hD_ch : Chamber4 D.1) (t : Poly4) (ht : HasCap4 t D)
     {C : Ideal Poly4} [C.IsPrime] (hSC : S ≤ C) (hdimC : DimLE4 C 1)
     (hdomZ : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q ∉ C)
-    (hdegZ_lt : curveDeg C UClass < (p7000 : ℚ))
+    (hdegZ_lt : curveDeg4 C UClass4 < (p7000 : ℚ))
     (ht_trans : ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C t q ∉ C)
     (hdom_val : ∀ (w : Place BaseField (FractionRing (Poly4 ⧸ C))) (u : Fin 4 →₀ ℕ),
-      u ∈ Support3Cap D.1.1 D.1.2.1 D.1.2.2 D.2 →
+      u ∈ Support4Cap D.1.1 D.1.2.1 D.1.2.2.1 D.1.2.2.2 D.2 →
       w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C t)))
     (hsep_D : ∃ u : FractionRing (Poly4 ⧸ S), Separating (SliceField S t) (FractionRing (Poly4 ⧸ S)) u)
     (w0 : Place (SliceField S (MvPolynomial.X 3)) (FractionRing (Poly4 ⧸ S)))
     (hw0_le : ∀ f : Poly4, w0.val (mkFrac S f) ≤ 1)
     (hw0_lt : ∀ f : Poly4, w0.val (mkFrac S f) < 1 ↔ f ∈ C) :
-    curveDeg C D ≤ (residueDegree (restrictCurvePlace t w0 hw0_le hw0_lt ht_trans) : ℚ) := by
+    curveDeg4 C D ≤ (residueDegree (restrictCurvePlace t w0 hw0_le hw0_lt ht_trans) : ℚ) := by
   classical
   let K_S := FractionRing (Poly4 ⧸ S)
   let mkS := mkFrac S
@@ -6472,7 +6531,7 @@ theorem curveDeg_le_residueDegree_restrict {S : Ideal Poly4} [S.IsPrime]
   let mkC := mkFrac C
   let F_D := SliceField S t
   let wD := restrictCurvePlace t w0 hw0_le hw0_lt ht_trans
-  have hcd_le_fr := curveDeg_le_finrank_elem D hD_ch t ht hdimC hdomZ hdegZ_lt ht_trans hdom_val
+  have hcd_le_fr := curveDeg4_le_finrank_elem D hD_ch t ht hdimC hdomZ hdegZ_lt ht_trans hdom_val
   -- Define `F_D`-algebra structure on `K_C` via `eF : F_D ≃ₐ[BaseField] SliceField C t`!
   have hmkS_eval : ∀ q : Polynomial BaseField, mkS (Polynomial.eval₂ MvPolynomial.C t q) =
       Polynomial.aeval (mkS t) q := fun q => by
@@ -6641,13 +6700,13 @@ theorem curveDeg_le_residueDegree_restrict {S : Ideal Poly4} [S.IsPrime]
   have hfin_KC : Module.Finite (SliceField C t) K_C := by
     have h1 : ∀ (m : ℕ) (b : Fin m → Poly4),
         (∀ c : Fin m → Polynomial BaseField, (∑ j, Polynomial.eval₂ MvPolynomial.C t (c j) * b j) ∈ C → ∀ j, c j = 0) →
-        (m : ℚ) ≤ curveDeg C D := fun _ b hli => finrank_le_curveDeg_elem D hD_ch t ht hdimC b hli
+        (m : ℚ) ≤ curveDeg4 C D := fun _ b hli => finrank_le_curveDeg4_elem D hD_ch t ht hdimC b hli
     exact (finrank_adjoin_le_of_hli t ht_trans h1).1
   have hfr_eq : Module.finrank (SliceField C t) K_C = @Module.finrank F_D K_C _ _ instAlgFD.toModule :=
     @finrank_eq_of_alg_iso F_D (SliceField C t) K_C _ _ _ instAlgFD _ hfin_KC
       (fun c => ⟨⟨ιF c, hιF_mem c⟩, rfl⟩)
       (fun d => let ⟨c, hc⟩ := hιF_surj d; ⟨c, hc⟩)
-  calc curveDeg C D ≤ (Module.finrank (SliceField C t) K_C : ℚ) := hcd_le_fr.2
+  calc curveDeg4 C D ≤ (Module.finrank (SliceField C t) K_C : ℚ) := hcd_le_fr.2
     _ = (@Module.finrank F_D K_C _ _ instAlgFD.toModule : ℚ) := by rw [hfr_eq]
     _ ≤ (residueDegree wD : ℚ) := by exact_mod_cast hfr_le
 
@@ -6665,7 +6724,7 @@ private lemma exists_good_linear_comb {S : Ideal Poly4} [S.IsPrime]
     (hPrime : ∀ C ∈ Curves, C.IsPrime)
     (hCurves : ∀ C ∈ Curves, DimLE4 C 1 ∧
       (∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q ∉ C) ∧
-      curveDeg C UClass < (p7000 : ℚ) ∧
+      curveDeg4 C UClass4 < (p7000 : ℚ) ∧
       (∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C t1 q ∉ C)) :
     ∃ lam : L,
       let t := t1 + MvPolynomial.C (algebraMap L BaseField lam) * x2
@@ -6965,7 +7024,7 @@ private lemma exists_good_linear_comb {S : Ideal Poly4} [S.IsPrime]
     have hsep_C : ∃ u : K_C, Separating BaseField K_C u := by
       have hbound : ∀ (m : ℕ) (b : Fin m → Poly4),
           (∀ c : Fin m → Polynomial BaseField, (∑ j, Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) (c j) * b j) ∈ C → ∀ j, c j = 0) →
-          (m : ℚ) ≤ curveDeg C UClass := fun _ b hli => finrank_le_curveDeg_elem UClass chamber3_U (MvPolynomial.X 3) hasCap3_X_3 hdimC b hli
+          (m : ℚ) ≤ curveDeg4 C UClass4 := fun _ b hli => finrank_le_curveDeg4_elem UClass4 chamber4_U (MvPolynomial.X 3) hasCap4_X_3 hdimC b hli
       obtain ⟨hfin, hfr⟩ := finrank_adjoin_le_of_hli (MvPolynomial.X 3) hdomZ hbound
       have hlt : Module.finrank (SliceField C (MvPolynomial.X 3)) K_C < p7000 := by
         exact_mod_cast hfr.trans_lt hdegZ_lt
@@ -7053,35 +7112,37 @@ private lemma exists_good_linear_comb {S : Ideal Poly4} [S.IsPrime]
       (Finset.mem_biUnion.mpr ⟨⟨C, hC⟩, Finset.mem_attach _ _, h⟩))
     exact (hbadC C hC lam hnot).2
 
-/-- Simultaneous choice of the four linear slice elements `(t_U, t_Y0, t_Z0, t_J0)` for a residual
-surface `S` and a finite family `Curves` of dominant varying-value curves `C ≥ S`,
+/-- Simultaneous choice of the five slice elements `(t_U, t_Y0, t_Z0, t_J0, t_K0)` for the five
+extremal generators `(UClass4, Y0Class4, Z0Class4, J0Class4, K0Class4)` of `Chamber4 × ℕ`, for a
+residual surface `S` and a finite family `Curves` of dominant varying-value curves `C ≥ S`,
 together with a canonical centered `U`-slice place `w0 C` for every `C ∈ Curves`. -/
-structure FourSliceData (S : Ideal Poly4) [S.IsPrime] (Curves : Finset (Ideal Poly4)) where
-  t : Fin 4 → Poly4
-  gen : Fin 4 → Class3
-  gen_eq : gen = ![UClass, Y0Class, Z0Class, J0Class]
-  t_cap : ∀ idx : Fin 4, HasCap3 (gen idx) (t idx)
-  t_trans_S : ∀ idx : Fin 4, ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (t idx) q ∉ S
-  sep_S : ∀ idx : Fin 4, ∃ u : FractionRing (Poly4 ⧸ S), Separating (SliceField S (t idx)) (FractionRing (Poly4 ⧸ S)) u
+structure FiveSliceData (S : Ideal Poly4) [S.IsPrime] (Curves : Finset (Ideal Poly4)) where
+  t : Fin 5 → Poly4
+  gen : Fin 5 → Class4
+  gen_eq : gen = ![UClass4, Y0Class4, Z0Class4, J0Class4, K0Class4]
+  t_cap : ∀ idx : Fin 5, HasCap4 (t idx) (gen idx)
+  t_trans_S : ∀ idx : Fin 5, ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (t idx) q ∉ S
+  sep_S : ∀ idx : Fin 5, ∃ u : FractionRing (Poly4 ⧸ S), Separating (SliceField S (t idx)) (FractionRing (Poly4 ⧸ S)) u
   w0 : ∀ C ∈ Curves, Place (SliceField S (MvPolynomial.X 3)) (FractionRing (Poly4 ⧸ S))
   w0_le : ∀ C (hC : C ∈ Curves), ∀ f : Poly4, (w0 C hC).val (mkFrac S f) ≤ 1
   w0_lt : ∀ C (hC : C ∈ Curves), ∀ f : Poly4, (w0 C hC).val (mkFrac S f) < 1 ↔ f ∈ C
-  t_trans_C : ∀ idx : Fin 4, ∀ C ∈ Curves, ∀ q : Polynomial BaseField, q ≠ 0 →
+  t_trans_C : ∀ idx : Fin 5, ∀ C ∈ Curves, ∀ q : Polynomial BaseField, q ≠ 0 →
     Polynomial.eval₂ MvPolynomial.C (t idx) q ∉ C
-  curveDeg_le_res : ∀ idx : Fin 4, ∀ C (hC : C ∈ Curves),
-    curveDeg C (gen idx) ≤ (residueDegree (restrictCurvePlace (t idx) (w0 C hC) (w0_le C hC)
+  curveDeg_le_res : ∀ idx : Fin 5, ∀ C (hC : C ∈ Curves),
+    curveDeg4 C (gen idx) ≤ (residueDegree (restrictCurvePlace (t idx) (w0 C hC) (w0_le C hC)
       (w0_lt C hC) (t_trans_C idx C hC)) : ℚ)
 
-theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    (hguard_Y0 : mixedDeg3 ![Y0Class, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ))
-    (hguard_Z0 : mixedDeg3 ![Z0Class, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ))
-    (hguard_J0 : mixedDeg3 ![J0Class, UClass, unitClass3, unitClass3] S {0, 1} < (p7000 : ℚ))
+theorem exists_five_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
+    (hguard_Y0 : mixedDeg4 ![Y0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    (hguard_Z0 : mixedDeg4 ![Z0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    (hguard_J0 : mixedDeg4 ![J0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    (hguard_K0 : mixedDeg4 ![K0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
     (Curves : Finset (Ideal Poly4))
     (hCurves : ∀ C ∈ Curves, C.IsPrime ∧ S ≤ C ∧ DimLE4 C 1 ∧
       (∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 3) q ∉ C) ∧
       (∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) q ∉ C) ∧
-      curveDeg C UClass < (p7000 : ℚ)) :
-    Nonempty (FourSliceData S Curves) := by
+      curveDeg4 C UClass4 < (p7000 : ℚ)) :
+    Nonempty (FiveSliceData S Curves) := by
   classical
   let ιL : L →+* BaseField := algebraMap L BaseField
   have halg_Y0 := halg_indep_Y0_of_residual hS
@@ -7094,15 +7155,109 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
     exists_good_linear_comb tZ0 (MvPolynomial.X 2) halg_Z0 Curves hPrimeC
       (fun C hC => let h := hCurves C hC; ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2, htr_Z0 C hC⟩)
   let tJ0 : Poly4 := tZ0 + MvPolynomial.C (ιL lam2) * MvPolynomial.X 2
-  have hcap_Z0 : HasCap3 Z0Class tZ0 :=
-    hasCap3_add (hasCap3_mono hasCap3_X_0 (by simp [leClass3, leCap3, Y0Class, Z0Class]))
-      (hasCap3_C_mul _ (hasCap3_mono hasCap3_X_1 (by simp [leClass3, leCap3, Z0Class])))
-  have hcap_J0 : HasCap3 J0Class tJ0 :=
-    hasCap3_add (hasCap3_mono hcap_Z0 (by simp [leClass3, leCap3, Z0Class, J0Class]))
-      (hasCap3_C_mul _ (hasCap3_mono hasCap3_X_2 (by simp [leClass3, leCap3, J0Class])))
-  have hsep_Y0_U := separating_of_adjoin2_lt_char hS Y0Class chamber3_Y0 (MvPolynomial.X 0) hasCap3_X_0 halg_Y0 hguard_Y0
-  have hsep_Z0 := separating_of_adjoin2_lt_char hS Z0Class chamber3_Z0 tZ0 hcap_Z0 halg_Z0 hguard_Z0
-  have hsep_J0 := separating_of_adjoin2_lt_char hS J0Class chamber3_J0 tJ0 hcap_J0 halg_J0 hguard_J0
+  -- Build the 5th extremal slice `tK0` for `K0Class4 = ((2, 2, 1, 2), 0)` from `tZ0 ^ 2`, `X 2`, and `X 0 * X 2`:
+  have halg_Z0_sq : ∀ q : MvPolynomial (Fin 2) BaseField, q ≠ 0 →
+      MvPolynomial.eval₂ MvPolynomial.C ![tZ0 ^ 2, MvPolynomial.X 3] q ∉ S := by
+    intro q hq hmem
+    let q' : MvPolynomial (Fin 2) BaseField :=
+      MvPolynomial.eval₂ MvPolynomial.C ![(MvPolynomial.X 0) ^ 2, MvPolynomial.X 1] q
+    have hq'_ev_all : ∀ r : MvPolynomial (Fin 2) BaseField,
+        MvPolynomial.eval₂ MvPolynomial.C ![tZ0, MvPolynomial.X 3]
+          (MvPolynomial.eval₂ MvPolynomial.C ![(MvPolynomial.X 0) ^ 2, MvPolynomial.X 1] r) =
+        MvPolynomial.eval₂ MvPolynomial.C ![tZ0 ^ 2, MvPolynomial.X 3] r := fun r => by
+      induction r using MvPolynomial.induction_on with
+      | C c => simp
+      | add a b ha hb => rw [MvPolynomial.eval₂_add, MvPolynomial.eval₂_add, MvPolynomial.eval₂_add, ha, hb]
+      | mul_X a i ha =>
+        rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_mul, ha,
+          MvPolynomial.eval₂_X, MvPolynomial.eval₂_X]
+        fin_cases i
+        · simp [MvPolynomial.eval₂_pow]
+        · simp
+    have hq'_ev : MvPolynomial.eval₂ MvPolynomial.C ![tZ0, MvPolynomial.X 3] q' =
+        MvPolynomial.eval₂ MvPolynomial.C ![tZ0 ^ 2, MvPolynomial.X 3] q := hq'_ev_all q
+    have hq'_ne : q' ≠ 0 := by
+      intro h0
+      obtain ⟨m0, hm0⟩ := MvPolynomial.support_nonempty.mpr hq
+      let e0 : Fin 2 →₀ ℕ := Finsupp.single (0 : Fin 2) (2 * m0 0) + Finsupp.single (1 : Fin 2) (m0 1)
+      have hc0 : q'.coeff e0 = 0 := by rw [h0]; simp
+      have hq'_sum : q' = ∑ m ∈ q.support,
+          MvPolynomial.monomial (Finsupp.single (0 : Fin 2) (2 * m 0) + Finsupp.single (1 : Fin 2) (m 1)) (q.coeff m) := by
+        dsimp only [q']
+        conv_lhs => rw [q.as_sum, MvPolynomial.eval₂_sum]
+        refine Finset.sum_congr rfl fun m _ => ?_
+        rw [MvPolynomial.eval₂_monomial, Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _
+          (fun _ _ => pow_zero _), Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_zero, ← pow_mul, MvPolynomial.X_pow_eq_monomial, MvPolynomial.X_pow_eq_monomial,
+          MvPolynomial.monomial_mul_monomial, one_mul, MvPolynomial.C_mul_monomial, mul_one]
+      rw [hq'_sum, MvPolynomial.coeff_sum] at hc0
+      simp_rw [MvPolynomial.coeff_monomial] at hc0
+      rw [Finset.sum_eq_single m0] at hc0
+      · rw [ite_eq_left rfl] at hc0
+        exact MvPolynomial.mem_support_iff.mp hm0 hc0
+      · intro m _ hne
+        refine ite_eq_right fun heq => hne ?_
+        ext k; fin_cases k
+        · change m 0 = m0 0
+          have h0' := congrArg (fun s : Fin 2 →₀ ℕ => s 0) heq
+          simp [e0] at h0'; omega
+        · change m 1 = m0 1
+          have h1' := congrArg (fun s : Fin 2 →₀ ℕ => s 1) heq
+          simpa [e0] using h1'
+      · intro hnot; exact (hnot hm0).elim
+    exact halg_Z0 q' hq'_ne (hq'_ev.symm ▸ hmem)
+  have htr_Z0_sq : ∀ C ∈ Curves, ∀ q : Polynomial BaseField, q ≠ 0 →
+      Polynomial.eval₂ MvPolynomial.C (tZ0 ^ 2) q ∉ C := by
+    intro C hC q hq hmem
+    let q' : Polynomial BaseField := ∑ k ∈ q.support, Polynomial.monomial (2 * k) (q.coeff k)
+    have hq'_ev : Polynomial.eval₂ MvPolynomial.C tZ0 q' = Polynomial.eval₂ MvPolynomial.C (tZ0 ^ 2) q := by
+      dsimp only [q']
+      rw [← Polynomial.coe_eval₂RingHom, map_sum]
+      conv_rhs => rw [q.as_sum_support, ← Polynomial.coe_eval₂RingHom, map_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Polynomial.coe_eval₂RingHom, Polynomial.coe_eval₂RingHom,
+        Polynomial.eval₂_monomial, Polynomial.eval₂_monomial, ← pow_mul]
+    have hq'_ne : q' ≠ 0 := by
+      intro h0
+      obtain ⟨k0, hk0⟩ := Polynomial.support_nonempty.mpr hq
+      have hc0 : q'.coeff (2 * k0) = 0 := by rw [h0]; simp
+      dsimp only [q'] at hc0
+      rw [Polynomial.finsetSum_coeff] at hc0
+      simp_rw [Polynomial.coeff_monomial_apply] at hc0
+      rw [Finset.sum_eq_single k0] at hc0
+      · rw [ite_eq_left rfl] at hc0
+        exact Polynomial.mem_support_iff.mp hk0 hc0
+      · intro k _ hne; exact ite_eq_right (by omega)
+      · intro hnot; exact (hnot hk0).elim
+    exact htr_Z0 C hC q' hq'_ne (hq'_ev.symm ▸ hmem)
+  obtain ⟨lam3, halg_K1, htr_K1, hval_K1⟩ :=
+    exists_good_linear_comb (tZ0 ^ 2) (MvPolynomial.X 2) halg_Z0_sq Curves hPrimeC
+      (fun C hC => let h := hCurves C hC; ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2, htr_Z0_sq C hC⟩)
+  let tK1 : Poly4 := tZ0 ^ 2 + MvPolynomial.C (ιL lam3) * MvPolynomial.X 2
+  obtain ⟨lam4, halg_K0, htr_K0, hval_K0⟩ :=
+    exists_good_linear_comb tK1 (MvPolynomial.X 0 * MvPolynomial.X 2) halg_K1 Curves hPrimeC
+      (fun C hC => let h := hCurves C hC; ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.2, htr_K1 C hC⟩)
+  let tK0 : Poly4 := tK1 + MvPolynomial.C (ιL lam4) * (MvPolynomial.X 0 * MvPolynomial.X 2)
+  have hcap_Z0 : HasCap4 tZ0 Z0Class4 :=
+    hasCap4_add (hasCap4_mono (by simp [leClass4, leCap4, Y0Class4, Z0Class4, ray2]) hasCap4_X_0)
+      (hasCap4_C_mul _ (hasCap4_mono (by simp [leClass4, leCap4, Z0Class4, ray2]) hasCap4_X_1))
+  have hcap_J0 : HasCap4 tJ0 J0Class4 :=
+    hasCap4_add (hasCap4_mono (by simp [leClass4, leCap4, Z0Class4, J0Class4, ray2]) hcap_Z0)
+      (hasCap4_C_mul _ (hasCap4_mono (by simp [leClass4, leCap4, J0Class4]) hasCap4_X_2))
+  have hcap_K1 : HasCap4 tK1 K0Class4 :=
+    hasCap4_add
+      (hasCap4_mono (by simp [leClass4, leCap4, scaleClass4, scaleCap4, Z0Class4, K0Class4, ray2, ray4])
+        (hasCap4_pow hcap_Z0 2))
+      (hasCap4_C_mul _ (hasCap4_mono (by simp [leClass4, leCap4, J0Class4, K0Class4, ray4]) hasCap4_X_2))
+  have hcap_K0 : HasCap4 tK0 K0Class4 :=
+    hasCap4_add hcap_K1
+      (hasCap4_C_mul _
+        (hasCap4_mono (by simp [leClass4, leCap4, addClass4, addCap4, Y0Class4, J0Class4, K0Class4, ray4])
+          (hasCap4_mul hasCap4_X_0 hasCap4_X_2)))
+  have hsep_Y0_U := separating_of_adjoin2_lt_char hS Y0Class4 chamber4_Y0 (MvPolynomial.X 0) hasCap4_X_0 halg_Y0 hguard_Y0
+  have hsep_Z0 := separating_of_adjoin2_lt_char hS Z0Class4 chamber4_Z0 tZ0 hcap_Z0 halg_Z0 hguard_Z0
+  have hsep_J0 := separating_of_adjoin2_lt_char hS J0Class4 chamber4_J0 tJ0 hcap_J0 halg_J0 hguard_J0
+  have hsep_K0 := separating_of_adjoin2_lt_char hS K0Class4 chamber4_K0 tK0 hcap_K0 halg_K0 hguard_K0
   have htr_of_halg : ∀ t : Poly4,
       (∀ q : MvPolynomial (Fin 2) BaseField, q ≠ 0 → MvPolynomial.eval₂ MvPolynomial.C ![t, MvPolynomial.X 3] q ∉ S) →
       ∀ q : Polynomial BaseField, q ≠ 0 → Polynomial.eval₂ MvPolynomial.C t q ∉ S := fun t ht q hq => by
@@ -7141,44 +7296,45 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
       haveI : C.IsPrime := h.1
       exact exists_curve_place_U hS hguard_Y0 h.2.1 h.2.2.1 h.2.2.2.1
   choose w0 hw0_le hw0_lt using hex_w0
-  let ts : Fin 4 → Poly4 := ![MvPolynomial.X 3, MvPolynomial.X 0, tZ0, tJ0]
-  let gens : Fin 4 → Class3 := ![UClass, Y0Class, Z0Class, J0Class]
-  have htr_C : ∀ idx : Fin 4, ∀ C ∈ Curves, ∀ q : Polynomial BaseField, q ≠ 0 →
+  let ts : Fin 5 → Poly4 := ![MvPolynomial.X 3, MvPolynomial.X 0, tZ0, tJ0, tK0]
+  let gens : Fin 5 → Class4 := ![UClass4, Y0Class4, Z0Class4, J0Class4, K0Class4]
+  have htr_C : ∀ idx : Fin 5, ∀ C ∈ Curves, ∀ q : Polynomial BaseField, q ≠ 0 →
       Polynomial.eval₂ MvPolynomial.C (ts idx) q ∉ C := fun idx C hC => by
     fin_cases idx
     · exact (hCurves C hC).2.2.2.1
     · exact (hCurves C hC).2.2.2.2.1
     · exact htr_Z0 C hC
     · exact htr_J0 C hC
-  have hdom_val_all : ∀ idx : Fin 4, ∀ C (hC : C ∈ Curves),
+    · exact htr_K0 C hC
+  have hdom_val_all : ∀ idx : Fin 5, ∀ C (hC : C ∈ Curves),
       letI : C.IsPrime := (hCurves C hC).1
       ∀ (w : Place BaseField (FractionRing (Poly4 ⧸ C))) (u : Fin 4 →₀ ℕ),
-        u ∈ Support3Cap (gens idx).1.1 (gens idx).1.2.1 (gens idx).1.2.2 (gens idx).2 →
+        u ∈ Support4Cap (gens idx).1.1 (gens idx).1.2.1 (gens idx).1.2.2.1 (gens idx).1.2.2.2 (gens idx).2 →
         w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C (ts idx))) := fun idx C hC => by
     letI : C.IsPrime := (hCurves C hC).1
     intro w u hu
     have hmon_X : ∀ i : Fin 4, MvPolynomial.monomial (Finsupp.single i 1) (1 : BaseField) = MvPolynomial.X i := fun i => by
       rw [MvPolynomial.X]
     fin_cases idx
-    · -- `UClass`: `u0=u1=u2=0, u3 ≤ 1`
-      change u ∈ Support3Cap 0 0 0 1 at hu
+    · -- `UClass4`: `u0=u1=u2=0, u3 ≤ 1`
+      change u ∈ Support4Cap 0 0 0 0 1 at hu
       change w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C (MvPolynomial.X 3)))
-      simp only [Support3Cap, Set.mem_ofPred_eq] at hu
-      rcases hu with ⟨hu1, hu2, hu3, hu4⟩
+      simp only [Support4Cap, Set.mem_ofPred_eq] at hu
+      rcases hu with ⟨hu3, hu2, hu12, hu122, hu012⟩
       have h0 : u 0 = 0 := by omega
       have h1 : u 1 = 0 := by omega
       have h2 : u 2 = 0 := by omega
-      have h3 : u 3 ≤ 1 := hu4
+      have h3 : u 3 ≤ 1 := hu3
       rcases Nat.le_one_iff_eq_zero_or_eq_one.mp h3 with h3' | h3'
       · have hu0 : u = 0 := by ext j; fin_cases j <;> simp [h0, h1, h2, h3']
         rw [hu0]; simp
       · have hus : u = Finsupp.single 3 1 := by ext j; fin_cases j <;> simp [h0, h1, h2, h3']
         rw [hus, hmon_X]; exact le_max_right _ _
-    · -- `Y0Class`: `u0 ≤ 1, u1=u2=u3=0`
-      change u ∈ Support3Cap 1 0 0 0 at hu
+    · -- `Y0Class4`: `u0 ≤ 1, u1=u2=u3=0`
+      change u ∈ Support4Cap 1 0 0 0 0 at hu
       change w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C (MvPolynomial.X 0)))
-      simp only [Support3Cap, Set.mem_ofPred_eq] at hu
-      rcases hu with ⟨hu1, hu2, hu3, hu4⟩
+      simp only [Support4Cap, Set.mem_ofPred_eq] at hu
+      rcases hu with ⟨hu3, hu2, hu12, hu122, hu012⟩
       have h1 : u 1 = 0 := by omega
       have h2 : u 2 = 0 := by omega
       have h3 : u 3 = 0 := by omega
@@ -7188,11 +7344,11 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
         rw [hu0]; simp
       · have hus : u = Finsupp.single 0 1 := by ext j; fin_cases j <;> simp [h0', h1, h2, h3]
         rw [hus, hmon_X]; exact le_max_right _ _
-    · -- `Z0Class`: `u0 + u1 ≤ 1, u2 = u3 = 0`
-      change u ∈ Support3Cap 1 1 0 0 at hu
+    · -- `Z0Class4`: `u0 + u1 ≤ 1, u2 = u3 = 0`
+      change u ∈ Support4Cap 1 1 0 1 0 at hu
       change w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C tZ0))
-      simp only [Support3Cap, Set.mem_ofPred_eq] at hu
-      rcases hu with ⟨hu1, hu2, hu3, hu4⟩
+      simp only [Support4Cap, Set.mem_ofPred_eq] at hu
+      rcases hu with ⟨hu3, hu2, hu12, hu122, hu012⟩
       have h2 : u 2 = 0 := by omega
       have h3 : u 3 = 0 := by omega
       have h01 : u 0 + u 1 ≤ 1 := by omega
@@ -7206,13 +7362,12 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
           rw [hus, hmon_X]; exact (le_max_right _ _).trans (hval_Z0 C hC w)
         · have hu0 : u = 0 := by ext j; fin_cases j <;> simp <;> omega
           rw [hu0]; simp
-    · -- `J0Class`: `u0 + u1 + u2 ≤ 1, u3 = 0`
-      change u ∈ Support3Cap 1 1 1 0 at hu
+    · -- `J0Class4`: `u0 + u1 + u2 ≤ 1, u3 = 0`
+      change u ∈ Support4Cap 1 1 1 2 0 at hu
       change w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C tJ0))
-      simp only [Support3Cap, Set.mem_ofPred_eq] at hu
-      rcases hu with ⟨hu1, hu2, hu3, hu4⟩
+      simp only [Support4Cap, Set.mem_ofPred_eq] at hu
+      rcases hu with ⟨hu3, hu2, hu12, hu122, hu012⟩
       have h3 : u 3 = 0 := by omega
-      have h012 : u 0 + u 1 + u 2 ≤ 1 := hu1
       have hZ_le_J : max 1 (w.val (mkFrac C tZ0)) ≤ max 1 (w.val (mkFrac C tJ0)) :=
         max_le (le_max_left _ _) ((le_max_left _ _).trans (hval_J0 C hC w))
       by_cases h0 : u 0 = 1
@@ -7226,23 +7381,85 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
             rw [hus, hmon_X]; exact (le_max_right _ _).trans (hval_J0 C hC w)
           · have hu0 : u = 0 := by ext j; fin_cases j <;> simp <;> omega
             rw [hu0]; simp
+    · -- `K0Class4 = ((2, 2, 1, 2), 0)`: `{1, X 0, X 1, X 0^2, X 0 X 1, X 1^2, X 2, X 0 X 2}`
+      change u ∈ Support4Cap 2 2 1 2 0 at hu
+      change w.val (mkFrac C (MvPolynomial.monomial u 1)) ≤ max 1 (w.val (mkFrac C tK0))
+      simp only [Support4Cap, Set.mem_ofPred_eq] at hu
+      rcases hu with ⟨hu3, hu2, hu12, hu122, hu012⟩
+      have h3 : u 3 = 0 := by omega
+      have hK1_le_K0 : max 1 (w.val (mkFrac C tK1)) ≤ max 1 (w.val (mkFrac C tK0)) :=
+        max_le (le_max_left _ _) ((le_max_left _ _).trans (hval_K0 C hC w))
+      have hZsq_le_K1 : max 1 (w.val (mkFrac C (tZ0 ^ 2))) ≤ max 1 (w.val (mkFrac C tK1)) :=
+        max_le (le_max_left _ _) ((le_max_left _ _).trans (hval_K1 C hC w))
+      by_cases h2 : u 2 = 1
+      · have h1 : u 1 = 0 := by omega
+        have h0_le : u 0 ≤ 1 := by omega
+        rcases Nat.le_one_iff_eq_zero_or_eq_one.mp h0_le with h0 | h0
+        · have hus : u = Finsupp.single 2 1 := by ext j; fin_cases j <;> simp [h0, h1, h2, h3]
+          rw [hus, hmon_X]
+          exact ((le_max_right _ _).trans (hval_K1 C hC w)).trans hK1_le_K0
+        · have hus : u = Finsupp.single 0 1 + Finsupp.single 2 1 := by
+            ext j; fin_cases j <;> simp [h0, h1, h2, h3]
+          rw [hus, show MvPolynomial.monomial (Finsupp.single (0 : Fin 4) 1 + Finsupp.single 2 1) (1 : BaseField) =
+              MvPolynomial.X 0 * MvPolynomial.X 2 by
+            rw [MvPolynomial.X, MvPolynomial.X, MvPolynomial.monomial_mul_monomial, one_mul]]
+          exact (le_max_right _ _).trans (hval_K0 C hC w)
+      · have h20 : u 2 = 0 := by omega
+        have h01 : u 0 + u 1 ≤ 2 := by omega
+        let M := max (1 : WithZero (Multiplicative ℤ)) (w.val (mkFrac C tZ0))
+        have h1M : (1 : WithZero (Multiplicative ℤ)) ≤ M := le_max_left _ _
+        have hX0_le : w.val (mkFrac C (MvPolynomial.X 0)) ≤ M := (le_max_left _ _).trans (hval_Z0 C hC w)
+        have hX1_le : w.val (mkFrac C (MvPolynomial.X 1)) ≤ M := (le_max_right _ _).trans (hval_Z0 C hC w)
+        have hM_sq : M ^ 2 ≤ max 1 (w.val (mkFrac C (tZ0 ^ 2))) := by
+          dsimp only [M]
+          rcases le_total (1 : WithZero (Multiplicative ℤ)) (w.val (mkFrac C tZ0)) with hle | hle
+          · rw [max_eq_right hle, map_pow, map_pow]; exact le_max_right _ _
+          · rw [max_eq_left hle, one_pow]; exact le_max_left _ _
+        have hpow_le : ∀ (a : WithZero (Multiplicative ℤ)) (n : ℕ), a ≤ M → a ^ n ≤ M ^ n := by
+          intro a n ha
+          induction n with
+          | zero => simp
+          | succ n ih => rw [pow_succ, pow_succ]; exact mul_le_mul' ih ha
+        have hM_pow : ∀ n ≤ 2, M ^ n ≤ M ^ 2 := by
+          intro n hn
+          rcases Nat.le_succ_iff.mp hn with h1 | rfl
+          · rcases Nat.le_one_iff_eq_zero_or_eq_one.mp h1 with rfl | rfl
+            · simpa [pow_two] using mul_le_mul' h1M h1M
+            · simpa [pow_two] using mul_le_mul' le_rfl h1M
+          · exact le_rfl
+        have hmon_eq : MvPolynomial.monomial u (1 : BaseField) =
+            (MvPolynomial.X 0 : Poly4) ^ (u 0) * (MvPolynomial.X 1 : Poly4) ^ (u 1) := by
+          rw [MvPolynomial.monomial_eq, map_one, one_mul,
+            Finsupp.prod_of_support_subset _ (Finset.subset_univ _) _ (fun _ _ => pow_zero _),
+            Fin.prod_univ_four, h20, h3, pow_zero, pow_zero, mul_one, mul_one]
+        rw [hmon_eq, map_mul, map_pow, map_pow, map_mul, map_pow, map_pow]
+        calc w.val (mkFrac C (MvPolynomial.X 0)) ^ u 0 * w.val (mkFrac C (MvPolynomial.X 1)) ^ u 1
+            ≤ M ^ u 0 * M ^ u 1 := mul_le_mul' (hpow_le _ _ hX0_le) (hpow_le _ _ hX1_le)
+          _ = M ^ (u 0 + u 1) := (pow_add M _ _).symm
+          _ ≤ M ^ 2 := hM_pow (u 0 + u 1) h01
+          _ ≤ max 1 (w.val (mkFrac C (tZ0 ^ 2))) := hM_sq
+          _ ≤ max 1 (w.val (mkFrac C tK1)) := hZsq_le_K1
+          _ ≤ max 1 (w.val (mkFrac C tK0)) := hK1_le_K0
   refine ⟨{
     t := ts
     gen := gens
     gen_eq := rfl
-    t_cap := fun idx => by fin_cases idx <;> first | exact hasCap3_X_3 | exact hasCap3_X_0 | exact hcap_Z0 | exact hcap_J0
+    t_cap := fun idx => by
+      fin_cases idx <;> first | exact hasCap4_X_3 | exact hasCap4_X_0 | exact hcap_Z0 | exact hcap_J0 | exact hcap_K0
     t_trans_S := fun idx => by
       fin_cases idx
       · intro q hq; have := hS.domZ q hq; rwa [Polynomial.aeval_def, MvPolynomial.algebraMap_eq] at this
       · exact htr_of_halg (MvPolynomial.X 0) halg_Y0
       · exact htr_of_halg tZ0 halg_Z0
       · exact htr_of_halg tJ0 halg_J0
+      · exact htr_of_halg tK0 halg_K0
     sep_S := fun idx => by
       fin_cases idx
       · exact ⟨_, hsep_Y0_U.2⟩
       · exact ⟨_, hsep_Y0_U.1⟩
       · exact ⟨_, hsep_Z0.1⟩
       · exact ⟨_, hsep_J0.1⟩
+      · exact ⟨_, hsep_K0.1⟩
     w0 := w0
     w0_le := hw0_le
     w0_lt := hw0_lt
@@ -7250,33 +7467,34 @@ theorem exists_four_slice_data {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
     curveDeg_le_res := fun idx C hC => by
       have h := hCurves C hC
       haveI : C.IsPrime := h.1
-      have hch : Chamber3 (gens idx).1 := by
-        fin_cases idx <;> first | exact chamber3_U | exact chamber3_Y0 | exact chamber3_Z0 | exact chamber3_J0
-      have hcap : HasCap3 (gens idx) (ts idx) := by
-        fin_cases idx <;> first | exact hasCap3_X_3 | exact hasCap3_X_0 | exact hcap_Z0 | exact hcap_J0
+      have hch : Chamber4 (gens idx).1 := by
+        fin_cases idx <;> first | exact chamber4_U | exact chamber4_Y0 | exact chamber4_Z0 | exact chamber4_J0 | exact chamber4_K0
+      have hcap : HasCap4 (ts idx) (gens idx) := by
+        fin_cases idx <;> first | exact hasCap4_X_3 | exact hasCap4_X_0 | exact hcap_Z0 | exact hcap_J0 | exact hcap_K0
       have hsep : ∃ u : FractionRing (Poly4 ⧸ S), Separating (SliceField S (ts idx)) (FractionRing (Poly4 ⧸ S)) u := by
         fin_cases idx
         · exact ⟨_, hsep_Y0_U.2⟩
         · exact ⟨_, hsep_Y0_U.1⟩
         · exact ⟨_, hsep_Z0.1⟩
         · exact ⟨_, hsep_J0.1⟩
-      exact curveDeg_le_residueDegree_restrict (gens idx) hch (ts idx) hcap h.2.1 h.2.2.1
+        · exact ⟨_, hsep_K0.1⟩
+      exact curveDeg4_le_residueDegree_restrict (gens idx) hch (ts idx) hcap h.2.1 h.2.2.1
         h.2.2.2.1 h.2.2.2.2.2 (htr_C idx C hC) (hdom_val_all idx C hC) hsep (w0 C hC) (hw0_le C hC) (hw0_lt C hC)
   }⟩
 
 /-- Full predicate for a curve `C ∈ Curves` relative to `(F5, g)` using `data.w0 C hC`. -/
 def CurveFull {S : Ideal Poly4} [S.IsPrime] {Curves : Finset (Ideal Poly4)}
-    (data : FourSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) : Prop :=
+    (data : FiveSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) : Prop :=
   IsFullAt (data.w0 C hC) ((mkFrac S (MvPolynomial.X 3)) ^ p7000) (F5.map (mkFrac S).toRingHom) g
 
 /-- Good predicate for a curve `C ∈ Curves` relative to `(F5, g)` using `data.w0 C hC`. -/
 def CurveGood {S : Ideal Poly4} [S.IsPrime] {Curves : Finset (Ideal Poly4)}
-    (data : FourSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) : Prop :=
+    (data : FiveSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) : Prop :=
   IsGoodAt (data.w0 C hC) ((mkFrac S (MvPolynomial.X 3)) ^ p7000) (F5.map (mkFrac S).toRingHom) g
 
 /-- Characterization of `CurveFull` via `specFrob (hasseDeriv j F5) ∈ C`. -/
 theorem curveFull_iff_forall_hasseDeriv_mem {S : Ideal Poly4} [S.IsPrime] {Curves : Finset (Ideal Poly4)}
-    (data : FourSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) :
+    (data : FiveSliceData S Curves) (F5 : Poly5) (g : ℕ) (C : Ideal Poly4) (hC : C ∈ Curves) :
     CurveFull data F5 g C hC ↔ ∀ j ≤ g, specFrob (Polynomial.hasseDeriv j F5) ∈ C := by
   unfold CurveFull IsFullAt
   refine forall₂_congr fun j _ => ?_
@@ -7286,50 +7504,50 @@ theorem curveFull_iff_forall_hasseDeriv_mem {S : Ideal Poly4} [S.IsPrime] {Curve
     exact eval_map_mkFrac_specFrob (Polynomial.hasseDeriv j F5)
   rw [heq]; exact data.w0_lt C hC _
 
-/-- Helper: `HasCap3` of `specFrob F5` when `F5.natDegree ≤ B` and `∀ j, HasCap3 R_F (F5.coeff j)`. -/
-theorem hasCap3_specFrob {R_F : Class3} {B : ℕ} {F5 : Poly5}
-    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap3 R_F (F5.coeff j)) :
-    HasCap3 (addClass3 R_F (scaleClass3 (B * p7000) UClass)) (specFrob F5) := by
+/-- Helper: `HasCap4` of `specFrob F5` when `F5.natDegree ≤ B` and `∀ j, HasCap4 (F5.coeff j) R_F`. -/
+theorem hasCap4_specFrob {R_F : Class4} {B : ℕ} {F5 : Poly5}
+    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F) :
+    HasCap4 (specFrob F5) (addClass4 R_F (scaleClass4 (B * p7000) UClass4)) := by
   dsimp only [specFrob]; rw [Polynomial.coe_evalRingHom, Polynomial.eval_eq_sum_range]
-  refine hasCap3_sum (Finset.range (F5.natDegree + 1)) _ fun j hj => ?_
+  refine hasCap4_sum (Finset.range (F5.natDegree + 1)) _ fun j hj => ?_
   have hjle : j ≤ B := le_trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hdeg
-  have hmul : HasCap3 (addClass3 R_F (scaleClass3 (j * p7000) UClass))
-      (F5.coeff j * ((MvPolynomial.X 3 : Poly4) ^ p7000) ^ j) := by
+  have hmul : HasCap4 (F5.coeff j * ((MvPolynomial.X 3 : Poly4) ^ p7000) ^ j)
+      (addClass4 R_F (scaleClass4 (j * p7000) UClass4)) := by
     rw [← pow_mul, mul_comm p7000 j]
-    exact hasCap3_mul (hcap j) (hasCap3_pow hasCap3_X_3 (j * p7000))
-  refine hasCap3_mono hmul ?_
-  rcases R_F with ⟨⟨d, t, u⟩, a⟩
-  simp only [leClass3, leCap3, addClass3, addCap3, scaleClass3, scaleCap3, UClass]
-  refine ⟨⟨by omega, by omega, by omega⟩, ?_⟩
+    exact hasCap4_mul (hcap j) (hasCap4_pow hasCap4_X_3 (j * p7000))
+  refine hasCap4_mono ?_ hmul
+  rcases R_F with ⟨⟨d, t, u, w⟩, a⟩
+  simp only [leClass4, leCap4, addClass4, addCap4, scaleClass4, scaleCap4, UClass4]
+  refine ⟨⟨by omega, by omega, by omega, by omega⟩, ?_⟩
   have : j * p7000 ≤ B * p7000 := Nat.mul_le_mul_right p7000 hjle
   omega
 
 /-- Helper: `hasseDeriv r F5` has `natDegree ≤ B - r` and coefficients of class `R_F`. -/
-lemma hasseDeriv_natDegree_and_cap {R_F : Class3} {B r : ℕ} {F5 : Poly5}
-    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap3 R_F (F5.coeff j)) :
+lemma hasseDeriv_natDegree_and_cap {R_F : Class4} {B r : ℕ} {F5 : Poly5}
+    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F) :
     (Polynomial.hasseDeriv r F5).natDegree ≤ B - r ∧
-    ∀ j, HasCap3 R_F ((Polynomial.hasseDeriv r F5).coeff j) := by
+    ∀ j, HasCap4 ((Polynomial.hasseDeriv r F5).coeff j) R_F := by
   refine ⟨Polynomial.natDegree_le_iff_coeff_eq_zero.mpr fun k hk => ?_, fun j => ?_⟩
   · rw [Polynomial.hasseDeriv_coeff]
     have hgt : F5.natDegree < k + r := by omega
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt hgt, mul_zero]
   · rw [Polynomial.hasseDeriv_coeff, ← MvPolynomial.C_eq_natCast]
-    exact hasCap3_C_mul _ (hcap (j + r))
+    exact hasCap4_C_mul _ (hcap (j + r))
 
 /-- **Surface Cycle Multiplicity Bound (`surface_cycle_mult_gen`):**
-On any of the 4 generator slices `idx : Fin 4` (`U, Y0, Z0, J0`), for disjoint subsets
+On any of the 5 generator slices `idx : Fin 5` (`U, Y0, Z0, J0, K0`), for disjoint subsets
 `C_non, C_good ⊆ Curves` (where `specFrob F5 ∈ C` on `C_non`, and `CurveGood data F5 g` on `C_good`),
-`∑_{C_non} curveDeg C (gen idx) + (g + 1) ∑_{C_good} curveDeg C (gen idx) ≤ mixedDeg3 ![gen idx, A_spec, unit, unit] S {0, 1}`. -/
+`∑_{C_non} curveDeg4 C (gen idx) + (g + 1) ∑_{C_good} curveDeg4 C (gen idx) ≤ mixedDeg4 ![gen idx, A_spec, unit, unit] S {0, 1}`. -/
 theorem surface_cycle_mult_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    {Curves : Finset (Ideal Poly4)} (data : FourSliceData S Curves) (idx : Fin 4)
-    {R_F : Class3} (hR_ch : Chamber3 R_F.1) {B g : ℕ} {F5 : Poly5}
-    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap3 R_F (F5.coeff j)) (hprop : specFrob F5 ∉ S)
+    {Curves : Finset (Ideal Poly4)} (data : FiveSliceData S Curves) (idx : Fin 5)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ} {F5 : Poly5}
+    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F) (hprop : specFrob F5 ∉ S)
     {C_non C_good : Finset (Ideal Poly4)} (hsub_non : C_non ⊆ Curves) (hsub_good : C_good ⊆ Curves)
     (hdisj : Disjoint C_non C_good)
     (hnon : ∀ C ∈ C_non, specFrob F5 ∈ C)
     (hgood : ∀ C (hC : C ∈ C_good), CurveGood data F5 g C (hsub_good hC)) :
-    ∑ C ∈ C_non, curveDeg C (data.gen idx) + ((g + 1 : ℕ) : ℚ) * ∑ C ∈ C_good, curveDeg C (data.gen idx) ≤
-      mixedDeg3 ![data.gen idx, addClass3 R_F (scaleClass3 (B * p7000) UClass), unitClass3, unitClass3] S {0, 1} := by
+    ∑ C ∈ C_non, curveDeg4 C (data.gen idx) + ((g + 1 : ℕ) : ℚ) * ∑ C ∈ C_good, curveDeg4 C (data.gen idx) ≤
+      mixedDeg4 ![data.gen idx, addClass4 R_F (scaleClass4 (B * p7000) UClass4), unitClass4, unitClass4] S {0, 1} := by
   classical
   let K_S := FractionRing (Poly4 ⧸ S)
   let mkS := mkFrac S
@@ -7363,22 +7581,23 @@ theorem surface_cycle_mult_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
       fun i => by rw [Polynomial.coeff_map]; exact data.w0_le C (hsub_good hC) (F5.coeff i),
       hgood C hC⟩
   have hmult := slice1D_cycle_mult hFS_ne heva hdisjW hnonW hgoodW
-  have hch_idx : Chamber3 (data.gen idx).1 := by
-    rw [data.gen_eq]; fin_cases idx <;> first | exact chamber3_U | exact chamber3_Y0 | exact chamber3_Z0 | exact chamber3_J0
-  have hch_spec : Chamber3 (addClass3 R_F (scaleClass3 (B * p7000) UClass)).1 :=
-    chamber3_add hR_ch (chamber3_scale chamber3_U _)
+  have hch_idx : Chamber4 (data.gen idx).1 := by
+    rw [data.gen_eq]
+    fin_cases idx <;> first | exact chamber4_U | exact chamber4_Y0 | exact chamber4_Z0 | exact chamber4_J0 | exact chamber4_K0
+  have hch_spec : Chamber4 (addClass4 R_F (scaleClass4 (B * p7000) UClass4)).1 :=
+    chamber4_add hR_ch (chamber4_scale chamber4_U _)
   have hpkg := (slice_package_of_linear_element hS (data.gen idx) hch_idx (data.t idx) (data.t_cap idx)
-    (data.t_trans_S idx) (data.sep_S idx)).1 _ hch_spec (specFrob F5) hprop (hasCap3_specFrob hdeg hcap) (W_non ∪ W_good)
+    (data.t_trans_S idx) (data.sep_S idx)).1 _ hch_spec (specFrob F5) hprop (hasCap4_specFrob hdeg hcap) (W_non ∪ W_good)
     (fun w hw f => by
       rcases Finset.mem_union.mp hw with hw' | hw'
       · obtain ⟨⟨C, hC⟩, _, rfl⟩ := Finset.mem_image.mp hw'; exact data.w0_le C (hsub_non hC) f
       · obtain ⟨⟨C, hC⟩, _, rfl⟩ := Finset.mem_image.mp hw'; exact data.w0_le C (hsub_good hC) f)
-  have hsum_non : ∑ C ∈ C_non, curveDeg C (data.gen idx) ≤ ((∑ w ∈ W_non, residueDegree w : ℕ) : ℚ) := by
+  have hsum_non : ∑ C ∈ C_non, curveDeg4 C (data.gen idx) ≤ ((∑ w ∈ W_non, residueDegree w : ℕ) : ℚ) := by
     have hinj : Set.InjOn (fun C : {x // x ∈ C_non} => wD C.1 (hsub_non C.2)) (C_non.attach : Set _) :=
       fun a _ b _ h => Subtype.ext (hwD_inj a.1 (hsub_non a.2) b.1 (hsub_non b.2) h)
     rw [Finset.sum_image hinj, Nat.cast_sum, ← Finset.sum_attach C_non]
     exact Finset.sum_le_sum fun C _ => data.curveDeg_le_res idx C.1 (hsub_non C.2)
-  have hsum_good : ∑ C ∈ C_good, curveDeg C (data.gen idx) ≤ ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) := by
+  have hsum_good : ∑ C ∈ C_good, curveDeg4 C (data.gen idx) ≤ ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) := by
     have hinj : Set.InjOn (fun C : {x // x ∈ C_good} => wD C.1 (hsub_good C.2)) (C_good.attach : Set _) :=
       fun a _ b _ h => Subtype.ext (hwD_inj a.1 (hsub_good a.2) b.1 (hsub_good b.2) h)
     rw [Finset.sum_image hinj, Nat.cast_sum, ← Finset.sum_attach C_good]
@@ -7386,25 +7605,25 @@ theorem surface_cycle_mult_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSur
   rw [eval_map_mkFrac_specFrob F5] at hmult
   have hmult_Q : ((∑ w ∈ W_non, residueDegree w : ℕ) : ℚ) + ((g + 1 : ℕ) : ℚ) * ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) ≤
       (zeroDegree (W_non ∪ W_good) (mkS (specFrob F5)) : ℚ) := by exact_mod_cast hmult
-  calc ∑ C ∈ C_non, curveDeg C (data.gen idx) + ((g + 1 : ℕ) : ℚ) * ∑ C ∈ C_good, curveDeg C (data.gen idx)
+  calc ∑ C ∈ C_non, curveDeg4 C (data.gen idx) + ((g + 1 : ℕ) : ℚ) * ∑ C ∈ C_good, curveDeg4 C (data.gen idx)
       ≤ ((∑ w ∈ W_non, residueDegree w : ℕ) : ℚ) + ((g + 1 : ℕ) : ℚ) * ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) :=
         add_le_add hsum_non (mul_le_mul_of_nonneg_left hsum_good (Nat.cast_nonneg _))
     _ ≤ (zeroDegree (W_non ∪ W_good) (mkS (specFrob F5)) : ℚ) := hmult_Q
-    _ ≤ mixedDeg3 ![data.gen idx, addClass3 R_F (scaleClass3 (B * p7000) UClass), unitClass3, unitClass3] S {0, 1} := hpkg
+    _ ≤ mixedDeg4 ![data.gen idx, addClass4 R_F (scaleClass4 (B * p7000) UClass4), unitClass4, unitClass4] S {0, 1} := hpkg
 
 /-- **Surface `25.V` Exceptional-Full Curve Bound (`surface_25V_exc_gen`):**
-On any of the 4 generator slices `idx : Fin 4`, the sum of `curveDeg C (gen idx)` over all
+On any of the 5 generator slices `idx : Fin 5`, the sum of `curveDeg4 C (gen idx)` over all
 full-but-not-good curves `C ∈ C_exc` satisfies
-`∑_{C_exc} curveDeg C (gen idx) ≤ max 1 ((2 * B - 2) / g) * mixedDeg3 ![gen idx, R_F, unit, unit] S {0, 1}`. -/
+`∑_{C_exc} curveDeg4 C (gen idx) ≤ max 1 ((2 * B - 2) / g) * mixedDeg4 ![gen idx, R_F, unit, unit] S {0, 1}`. -/
 theorem surface_25V_exc_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    {Curves : Finset (Ideal Poly4)} (data : FourSliceData S Curves) (idx : Fin 4)
-    {R_F : Class3} (hR_ch : Chamber3 R_F.1) {B g : ℕ} (hBp : B < p7000) (hg : 1 ≤ g)
-    {F5 : Poly5} (hF_nz : ∃ j, F5.coeff j ∉ S) (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap3 R_F (F5.coeff j))
+    {Curves : Finset (Ideal Poly4)} (data : FiveSliceData S Curves) (idx : Fin 5)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ} (hBp : B < p7000) (hg : 1 ≤ g)
+    {F5 : Poly5} (hF_nz : ∃ j, F5.coeff j ∉ S) (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F)
     {C_exc : Finset (Ideal Poly4)} (hsub_exc : C_exc ⊆ Curves)
     (hexc : ∀ C (hC : C ∈ C_exc), CurveFull data F5 g C (hsub_exc hC) ∧ ¬ CurveGood data F5 g C (hsub_exc hC)) :
-    ∑ C ∈ C_exc, curveDeg C (data.gen idx) ≤
+    ∑ C ∈ C_exc, curveDeg4 C (data.gen idx) ≤
       max (1 : ℚ) (((2 * B : ℚ) - 2) / (g : ℚ)) *
-        mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} := by
+        mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} := by
   classical
   let K_S := FractionRing (Poly4 ⧸ S)
   let mkS := mkFrac S
@@ -7422,15 +7641,16 @@ theorem surface_25V_exc_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S
     rw [Polynomial.coeff_zero, Polynomial.coeff_map] at hc
     exact hj ((mkFrac_eq_zero_iff _).mp hc)
   have hFS_deg : F_S.natDegree ≤ B := Polynomial.natDegree_map_le.trans hdeg
-  have hch_idx : Chamber3 (data.gen idx).1 := by
-    rw [data.gen_eq]; fin_cases idx <;> first | exact chamber3_U | exact chamber3_Y0 | exact chamber3_Z0 | exact chamber3_J0
+  have hch_idx : Chamber4 (data.gen idx).1 := by
+    rw [data.gen_eq]
+    fin_cases idx <;> first | exact chamber4_U | exact chamber4_Y0 | exact chamber4_Z0 | exact chamber4_J0 | exact chamber4_K0
   have hpkg := (slice_package_of_linear_element hS (data.gen idx) hch_idx (data.t idx) (data.t_cap idx)
     (data.t_trans_S idx) (data.sep_S idx)).2.1 R_F hR_ch F5 hF_nz hcap
   have : CharP (SliceField S (data.t idx)) p7000 :=
     charP_of_injective_algebraMap (algebraMap BaseField _).injective p7000
-  have hmd_nn : 0 ≤ mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} :=
-    mixedDeg3_nonneg _ S {0, 1} (by simpa using hS.dim2)
-  have hfl_nn : 0 ≤ Int.floor (mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1}) :=
+  have hmd_nn : 0 ≤ mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} :=
+    mixedDeg4_nonneg _ S {0, 1} (by simpa using hS.dim2)
+  have hfl_nn : 0 ≤ Int.floor (mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1}) :=
     Int.floor_nonneg.mpr hmd_nn
   have hexcW : ∀ w ∈ W_exc, w.val (mkS (MvPolynomial.X 3)) ≤ 1 ∧ (∀ i, w.val (F_S.coeff i) ≤ 1) ∧
       IsFullAt w ((mkS (MvPolynomial.X 3)) ^ p7000) F_S g ∧ ¬ IsGoodAt w ((mkS (MvPolynomial.X 3)) ^ p7000) F_S g := by
@@ -7440,30 +7660,30 @@ theorem surface_25V_exc_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S
       (hexc C hC).1, (hexc C hC).2⟩
   have h25v := slice1D_25V (data.sep_S idx) (q := p7000) (Fact.out : Nat.Prime p7000) hBp hg
     hFS_ne hFS_deg hfl_nn hpkg hexcW
-  have hsum_exc : ∑ C ∈ C_exc, curveDeg C (data.gen idx) ≤ ((∑ w ∈ W_exc, residueDegree w : ℕ) : ℚ) := by
+  have hsum_exc : ∑ C ∈ C_exc, curveDeg4 C (data.gen idx) ≤ ((∑ w ∈ W_exc, residueDegree w : ℕ) : ℚ) := by
     have hinj : Set.InjOn (fun C : {x // x ∈ C_exc} => wD C.1 (hsub_exc C.2)) (C_exc.attach : Set _) :=
       fun a _ b _ h => Subtype.ext (hwD_inj a.1 (hsub_exc a.2) b.1 (hsub_exc b.2) h)
     rw [Finset.sum_image hinj, Nat.cast_sum, ← Finset.sum_attach C_exc]
     exact Finset.sum_le_sum fun C _ => data.curveDeg_le_res idx C.1 (hsub_exc C.2)
-  have hfl_le : (Int.floor (mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1}) : ℚ) ≤
-      mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} := Int.floor_le _
+  have hfl_le : (Int.floor (mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1}) : ℚ) ≤
+      mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} := Int.floor_le _
   have hcoef_nn : (0 : ℚ) ≤ max (1 : ℚ) (((2 * B : ℚ) - 2) / (g : ℚ)) := le_trans (by norm_num) (le_max_left _ _)
   exact hsum_exc.trans (h25v.trans (mul_le_mul_of_nonneg_left hfl_le hcoef_nn))
 
 /-- **Surface `26.F` Floor-Before-Frobenius Bound (`surface_26F_good_gen`):**
-On any of the 4 generator slices `idx : Fin 4`, the sum of `curveDeg C (gen idx)` over all
+On any of the 5 generator slices `idx : Fin 5`, the sum of `curveDeg4 C (gen idx)` over all
 good curves `C ∈ C_good` satisfies
-`∑_{C_good} curveDeg C (gen idx) ≤ mixedDeg3 ![gen idx, R_F, unit, unit] S {0, 1} / (g + 1) + ⌊B / (g + 1)⌋ * p7000 * mixedDeg3 ![gen idx, UClass, unit, unit] S {0, 1}`. -/
+`∑_{C_good} curveDeg4 C (gen idx) ≤ mixedDeg4 ![gen idx, R_F, unit, unit] S {0, 1} / (g + 1) + ⌊B / (g + 1)⌋ * p7000 * mixedDeg4 ![gen idx, UClass4, unit, unit] S {0, 1}`. -/
 theorem surface_26F_good_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf S)
-    {Curves : Finset (Ideal Poly4)} (data : FourSliceData S Curves) (idx : Fin 4)
-    {R_F : Class3} (hR_ch : Chamber3 R_F.1) {B g : ℕ}
+    {Curves : Finset (Ideal Poly4)} (data : FiveSliceData S Curves) (idx : Fin 5)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ}
     {F5 : Poly5} (hF_nz : ∃ j, F5.coeff j ∉ S) (hdeg : F5.natDegree ≤ B)
-    (hcap : ∀ j, HasCap3 R_F (F5.coeff j)) (hprop : specFrob F5 ∉ S)
+    (hcap : ∀ j, HasCap4 (F5.coeff j) R_F) (hprop : specFrob F5 ∉ S)
     {C_good : Finset (Ideal Poly4)} (hsub_good : C_good ⊆ Curves)
     (hgood : ∀ C (hC : C ∈ C_good), CurveGood data F5 g C (hsub_good hC)) :
-    ∑ C ∈ C_good, curveDeg C (data.gen idx) ≤
-      mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} / ((g + 1 : ℕ) : ℚ) +
-        ((B / (g + 1) * p7000 : ℕ) : ℚ) * mixedDeg3 ![data.gen idx, UClass, unitClass3, unitClass3] S {0, 1} := by
+    ∑ C ∈ C_good, curveDeg4 C (data.gen idx) ≤
+      mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} / ((g + 1 : ℕ) : ℚ) +
+        ((B / (g + 1) * p7000 : ℕ) : ℚ) * mixedDeg4 ![data.gen idx, UClass4, unitClass4, unitClass4] S {0, 1} := by
   classical
   let K_S := FractionRing (Poly4 ⧸ S)
   let mkS := mkFrac S
@@ -7479,18 +7699,19 @@ theorem surface_26F_good_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf 
     rw [eval_map_mkFrac_specFrob F5]; exact mt (mkFrac_eq_zero_iff _).mp hprop
   have hFS_ne : F_S ≠ 0 := fun h0 => heva (by rw [h0, Polynomial.eval_zero])
   have hFS_deg : F_S.natDegree ≤ B := Polynomial.natDegree_map_le.trans hdeg
-  have hch_idx : Chamber3 (data.gen idx).1 := by
-    rw [data.gen_eq]; fin_cases idx <;> first | exact chamber3_U | exact chamber3_Y0 | exact chamber3_Z0 | exact chamber3_J0
+  have hch_idx : Chamber4 (data.gen idx).1 := by
+    rw [data.gen_eq]
+    fin_cases idx <;> first | exact chamber4_U | exact chamber4_Y0 | exact chamber4_Z0 | exact chamber4_J0 | exact chamber4_K0
   have hpkg := slice_package_of_linear_element hS (data.gen idx) hch_idx (data.t idx) (data.t_cap idx)
     (data.t_trans_S idx) (data.sep_S idx)
   have hγ := hpkg.2.1 R_F hR_ch F5 hF_nz hcap
-  have hmdF_nn : 0 ≤ mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} :=
-    mixedDeg3_nonneg _ S {0, 1} (by simpa using hS.dim2)
-  have hflF_nn : 0 ≤ Int.floor (mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1}) :=
+  have hmdF_nn : 0 ≤ mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} :=
+    mixedDeg4_nonneg _ S {0, 1} (by simpa using hS.dim2)
+  have hflF_nn : 0 ≤ Int.floor (mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1}) :=
     Int.floor_nonneg.mpr hmdF_nn
-  have hmdU_nn : 0 ≤ mixedDeg3 ![data.gen idx, UClass, unitClass3, unitClass3] S {0, 1} :=
-    mixedDeg3_nonneg _ S {0, 1} (by simpa using hS.dim2)
-  let d_z : ℕ := Nat.floor (mixedDeg3 ![data.gen idx, UClass, unitClass3, unitClass3] S {0, 1})
+  have hmdU_nn : 0 ≤ mixedDeg4 ![data.gen idx, UClass4, unitClass4, unitClass4] S {0, 1} :=
+    mixedDeg4_nonneg _ S {0, 1} (by simpa using hS.dim2)
+  let d_z : ℕ := Nat.floor (mixedDeg4 ![data.gen idx, UClass4, unitClass4, unitClass4] S {0, 1})
   have hdz : ∀ T : Finset (Place (SliceField S (data.t idx)) K_S), poleDegree T (mkS (MvPolynomial.X 3)) ≤ d_z :=
     fun T => Nat.le_floor (hpkg.2.2 T)
   have hgoodW : ∀ w ∈ W_good, w.val (mkS (MvPolynomial.X 3)) ≤ 1 ∧
@@ -7498,24 +7719,24 @@ theorem surface_26F_good_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf 
     intro w hw; obtain ⟨⟨C, hC⟩, _, rfl⟩ := Finset.mem_image.mp hw
     exact ⟨data.w0_le C (hsub_good hC) (MvPolynomial.X 3), hgood C hC⟩
   have h26f := slice1D_26F (data.sep_S idx) (q := p7000) hFS_ne hFS_deg heva hflF_nn hγ hdz hgoodW
-  have hsum_good : ∑ C ∈ C_good, curveDeg C (data.gen idx) ≤ ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) := by
+  have hsum_good : ∑ C ∈ C_good, curveDeg4 C (data.gen idx) ≤ ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) := by
     have hinj : Set.InjOn (fun C : {x // x ∈ C_good} => wD C.1 (hsub_good C.2)) (C_good.attach : Set _) :=
       fun a _ b _ h => Subtype.ext (hwD_inj a.1 (hsub_good a.2) b.1 (hsub_good b.2) h)
     rw [Finset.sum_image hinj, Nat.cast_sum, ← Finset.sum_attach C_good]
     exact Finset.sum_le_sum fun C _ => data.curveDeg_le_res idx C.1 (hsub_good C.2)
-  have hflF_le : (Int.floor (mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1}) : ℚ) ≤
-      mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} := Int.floor_le _
-  have hdz_le : (d_z : ℚ) ≤ mixedDeg3 ![data.gen idx, UClass, unitClass3, unitClass3] S {0, 1} :=
+  have hflF_le : (Int.floor (mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1}) : ℚ) ≤
+      mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} := Int.floor_le _
+  have hdz_le : (d_z : ℚ) ≤ mixedDeg4 ![data.gen idx, UClass4, unitClass4, unitClass4] S {0, 1} :=
     Nat.floor_le hmdU_nn
   have hcast_r : ((g + 1 : ℕ) : ℚ) = (g : ℚ) + 1 := by push_cast; ring
   have hcast_prod : ((B / (g + 1) * p7000 * d_z : ℕ) : ℚ) = ((B / (g + 1) * p7000 : ℕ) : ℚ) * (d_z : ℚ) := by
     push_cast; ring
-  calc ∑ C ∈ C_good, curveDeg C (data.gen idx)
+  calc ∑ C ∈ C_good, curveDeg4 C (data.gen idx)
       ≤ ((∑ w ∈ W_good, residueDegree w : ℕ) : ℚ) := hsum_good
-    _ ≤ (Int.floor (mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1}) : ℚ) / ((g : ℚ) + 1) +
+    _ ≤ (Int.floor (mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1}) : ℚ) / ((g : ℚ) + 1) +
           ((B / (g + 1) * p7000 * d_z : ℕ) : ℚ) := h26f
-    _ ≤ mixedDeg3 ![data.gen idx, R_F, unitClass3, unitClass3] S {0, 1} / ((g + 1 : ℕ) : ℚ) +
-          ((B / (g + 1) * p7000 : ℕ) : ℚ) * mixedDeg3 ![data.gen idx, UClass, unitClass3, unitClass3] S {0, 1} := by
+    _ ≤ mixedDeg4 ![data.gen idx, R_F, unitClass4, unitClass4] S {0, 1} / ((g + 1 : ℕ) : ℚ) +
+          ((B / (g + 1) * p7000 : ℕ) : ℚ) * mixedDeg4 ![data.gen idx, UClass4, unitClass4, unitClass4] S {0, 1} := by
         rw [hcast_r, hcast_prod]
         refine add_le_add (div_le_div_of_nonneg_right hflF_le (by positivity))
           (mul_le_mul_of_nonneg_left hdz_le (Nat.cast_nonneg _))
@@ -7523,26 +7744,26 @@ theorem surface_26F_good_gen {S : Ideal Poly4} [S.IsPrime] (hS : IsResidualSurf 
 /-- **Non-Full Curve Shift Count (`curve_nonfull_count`):**
 For any 1D prime `C ∈ Curves` that is NOT full for `(F5, g)`, every retained shift set `Γ_C ⊆ Γ`
 on `C` annihilating `specFrob (hasseDeriv r F5)` for all `r ≤ g` satisfies:
-- `(Γ_C.card : ℚ) ≤ curveDeg C (addClass3 R_F (scaleClass3 (B * p7000) UClass))` in general (`specFrob F5 ∉ C`),
-- `(Γ_C.card : ℚ) ≤ curveDeg C (addClass3 R_F (scaleClass3 ((B - 1) * p7000) UClass))` when `specFrob F5 ∈ C`! -/
+- `(Γ_C.card : ℚ) ≤ curveDeg4 C (addClass4 R_F (scaleClass4 (B * p7000) UClass4))` in general (`specFrob F5 ∉ C`),
+- `(Γ_C.card : ℚ) ≤ curveDeg4 C (addClass4 R_F (scaleClass4 ((B - 1) * p7000) UClass4))` when `specFrob F5 ∈ C`! -/
 theorem curve_nonfull_count {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) {S : Ideal Poly4} [S.IsPrime] {Curves : Finset (Ideal Poly4)}
-    (data : FourSliceData S Curves) {C : Ideal Poly4} (hC : C ∈ Curves) (hCP : C.IsPrime) (hdimC : DimLE4 C 1)
-    {R_F : Class3} (hR_ch : Chamber3 R_F.1) {B g : ℕ} {F5 : Poly5}
-    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap3 R_F (F5.coeff j))
+    (data : FiveSliceData S Curves) {C : Ideal Poly4} (hC : C ∈ Curves) (hCP : C.IsPrime) (hdimC : DimLE4 C 1)
+    {R_F : Class4} (hR_ch : Chamber4 R_F.1) {B g : ℕ} {F5 : Poly5}
+    (hdeg : F5.natDegree ≤ B) (hcap : ∀ j, HasCap4 (F5.coeff j) R_F)
     (hnotFull : ¬ CurveFull data F5 g C hC)
     (hinj : Set.InjOn (jetPoint M F) (Γ : Set K))
     {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
     (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (jetPoint M F γ))
     (hvan : ∀ r ≤ g, ∀ γ ∈ Γ_C, MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r F5)) = 0) :
-    (specFrob F5 ∉ C → (Γ_C.card : ℚ) ≤ curveDeg C (addClass3 R_F (scaleClass3 (B * p7000) UClass))) ∧
-    (specFrob F5 ∈ C → (Γ_C.card : ℚ) ≤ curveDeg C (addClass3 R_F (scaleClass3 ((B - 1) * p7000) UClass))) := by
+    (specFrob F5 ∉ C → (Γ_C.card : ℚ) ≤ curveDeg4 C (addClass4 R_F (scaleClass4 (B * p7000) UClass4))) ∧
+    (specFrob F5 ∈ C → (Γ_C.card : ℚ) ≤ curveDeg4 C (addClass4 R_F (scaleClass4 ((B - 1) * p7000) UClass4))) := by
   refine ⟨fun hnot0 => ?_, fun hmem0 => ?_⟩
   · have hvan0 : ∀ γ ∈ Γ_C, MvPolynomial.eval (jetPoint M F γ) (specFrob F5) = 0 := fun γ hγ => by
       simpa [Polynomial.hasseDeriv_zero] using hvan 0 (Nat.zero_le g) γ hγ
     exact Koala7000.StaticDiff.curve_proper_cut_count M F hCP hdimC
-      (c := addClass3 R_F (scaleClass3 (B * p7000) UClass))
-      (chamber3_add hR_ch (chamber3_scale chamber3_U _)) (hasCap3_specFrob hdeg hcap) hnot0
+      (c := addClass4 R_F (scaleClass4 (B * p7000) UClass4))
+      (chamber4_add hR_ch (chamber4_scale chamber4_U _)) (hasCap4_specFrob hdeg hcap) hnot0
       (jetPoint M F) hinj hsub honC hvan0
   · rw [curveFull_iff_forall_hasseDeriv_mem] at hnotFull; push Not at hnotFull
     obtain ⟨r, hr_le, hr_not⟩ := hnotFull
@@ -7552,8 +7773,8 @@ theorem curve_nonfull_count {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : F
     obtain ⟨hdeg_r, hcap_r⟩ := hasseDeriv_natDegree_and_cap (r := r) hdeg hcap
     have hdeg_r' : (Polynomial.hasseDeriv r F5).natDegree ≤ B - 1 := hdeg_r.trans (by omega)
     exact Koala7000.StaticDiff.curve_proper_cut_count M F hCP hdimC
-      (c := addClass3 R_F (scaleClass3 ((B - 1) * p7000) UClass))
-      (chamber3_add hR_ch (chamber3_scale chamber3_U _)) (hasCap3_specFrob hdeg_r' hcap_r) hr_not
+      (c := addClass4 R_F (scaleClass4 ((B - 1) * p7000) UClass4))
+      (chamber4_add hR_ch (chamber4_scale chamber4_U _)) (hasCap4_specFrob hdeg_r' hcap_r) hr_not
       (jetPoint M F) hinj hsub honC (hvan r hr_le)
 
 end

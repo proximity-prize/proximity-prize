@@ -129,3 +129,4 @@ theorem bill85 {p:ℕ} {B:Shape} (sp:Proof05.SplitAt 350 W H n a)
 end Retained
 end
 end Koala6979.Proof07
+

@@ -1118,13 +1118,13 @@ theorem bank_box : Part41.BankColumns jetColumns24000 := by
 /-- Adapter for either low rank calculation, using only the two outputs
 that enter the simultaneous filtration. -/
 theorem source_of_rows
-    (mass : 588000000000000000 ≤
-      ∑ i ∈ Icc 1 92313, Module.finrank GenericField (U i))
+    (mass : 586102793702348689 ≤
+      ∑ i ∈ Icc 1 90855, Module.finrank GenericField (U i))
     (rows : ∀ i, ∀ x ∈ U i, x.support ⊆ jetColumns24000 ∧
       ∀ γ ∈ Γ, Part09.TranslatedOrder x (nativePoint (extend (s γ))) i) :
     Source jetColumns24000 U Γ s := by
   refine ⟨bank_down,bank_box,jetColumns24000_card,
-    fun i x hx => (rows i x hx).1,?_,92313,?_⟩
+    fun i x hx => (rows i x hx).1,?_,90855,?_⟩
   · intro i x hx γ hγ
     exact (rows i x hx).2 γ hγ
   · apply le_trans mass
@@ -1216,7 +1216,7 @@ structure RegularPair (g q : NativeJets) (Γ : Labels) (s : Messages) (e : ℕ) 
     extends Pair g q where
   box : InBox (shape4 q) Part41.bank
   contact : ∀ γ ∈ Γ, q ∈ point s γ ^ e
-  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4337385599
+  physical : ∃ Q : Row 4, toGen Q = q ∧ K1_13.TrueWeightLE Q 4358884799
 
 theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
     (h : RegularPair g q Γ s e) :
@@ -1228,7 +1228,7 @@ theorem RegularPair.weight {Γ : Labels} {s : Messages} {e : ℕ}
 witness occurs at an index above the characteristic. -/
 theorem Source.from_generator (H : Source J U Γ s) (hg : Irreducible g)
     (hb : g.totalDegree ≤ 338) (ht : 0 < g.degreeOf 3)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4337385599)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4358884799)
     (he : 1 ≤ e) (hd : ¬ g^(i-(e-1)) ∣ toGen W) :
     ∃ a, a + e ≤ i ∧ a < K1.p ∧
       RegularPair g (toGen ((pderiv 3)^[a] W)) Γ s e := by
@@ -1752,7 +1752,7 @@ the actual remaining primes of this factor. Stable integration can
 discard further labels by taking a subset L before assignment. -/
 theorem Source.regular_factor (H : Source J U Γ s) (w : Slope g b j) (hg : Irreducible g)
     (hb : InBox (shape4 g) chartBox) (ht : 0 < g.degreeOf 3) (he : 11 ≤ e)
-    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4337385599)
+    {i : ℕ} {W : Row 4} (hW : toGen W ∈ U i) (hw : K1_13.TrueWeightLE W 4358884799)
     (hd : ¬ g^(i-(e-1)) ∣ toGen W) (sub : Δ ⊆ Γ)
     (reg : ∀ γ ∈ Δ, g ∈ point s γ ∧ pderiv 3 g ∉ point s γ) :
     ∃ q : NativeJets, RegularPair g q Γ s e ∧ (components g q).card ≤ b*32160 ∧
