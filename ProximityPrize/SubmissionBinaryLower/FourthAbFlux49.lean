@@ -42,6 +42,7 @@ variable {b:Batch g p i} (l:Pen b)
 
 theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
+    (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree)
     (x:F):
       95*(2*v4 i x (b.row z (l.sub hz)).J+2*v4 i x (b.row z (l.sub hz)).Δ+7*v4 i x (loc (Twin.triple49 (b.row z (l.sub hz)).D))) ≤
       95*(4*v4 i x (b.cross z y)+3*v4 i x b.B+5*v4 i x r.l+
@@ -62,7 +63,7 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
   have j:=a.j_even i x
   by_cases h:0< v4 i x b.T
   · by_cases s:v4 i x Ndom+v4 i x a.E< v4 i x a.J
-    · obtain ⟨A,an,fd,dd,pay⟩:=l.cheap49 hq hz hy dn U card sub x h
+    · obtain ⟨A,an,fd,dd,pay⟩:=l.cheap49 hq hz hy dn U card sub same x h
       have u:=a.high i x s an fd dd
       have v:=b.bv z (l.sub hz) x h
       unfold a at *
@@ -80,14 +81,12 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
     omega
 
 theorem flux_sum49 (U:Finset K) (card:U.card=100) (sub:U⊆l.V) (G:Finset F):
-    (∑x∈G,∑w∈U,l.flux49 x w)≤23827300:=by
+    (∑x∈G,∑w∈U,l.flux49 x w)≤8546000:=by
   rw [Finset.sum_comm]
-  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤238273:=by
+  have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤85460:=by
     have h:=sub hw
-    have dA:l.L w ∣ (b.row w (l.sub h)).A:=by rw [←b.ae (l.sub h),l.ae w h];exact dvd_mul_right _ _
-    have dB:l.L w ∣ (b.row w (l.sub h)).β:=by rw [←b.βe (l.sub h),l.ce w h];exact dvd_mul_right _ _
-    have dd:l.L w ∣ (b.row w (l.sub h)).u b.k:=dvd_add dA (dvd_mul_of_dvd_right dB _)
-    have m:=((b.row w (l.sub h)).ldiv b.k (l.L w) dd dB).2
+    have m:=l.ld _ h
+    have e:=(b.row _ (l.sub h)).acaps.2.2.1
     unfold flux49 e49
     simp only [dite_eq_left h,Finset.sum_add_distrib,←Finset.mul_sum]
     have:=vSum i (l.L w) G
@@ -96,14 +95,15 @@ theorem flux_sum49 (U:Finset K) (card:U.card=100) (sub:U⊆l.V) (G:Finset F):
   exact (Finset.sum_le_sum bd).trans (by rw [Finset.sum_const,card];norm_num)
 
 theorem bound49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
-    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y):
+    (dn:b.cross z y≠0) (U:Finset K) (card:U.card=100) (sub:U⊆(l.V.erase z).erase y)
+    (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree):
     95*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+7*(b.row z (l.sub hz)).D.n3) ≤
     95*(4*(b.cross z y).natDegree+3*b.B.natDegree+5*r.l.natDegree+
-      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+23827300:=by
+      5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+8546000:=by
   let a:=b.row z (l.sub hz)
   let T:=loc (Twin.triple49 a.D)
   let G:Finset F:=((a.J.map i).roots.toFinset ∪ (a.Δ.map i).roots.toFinset) ∪ (T.map i).roots.toFinset
-  have fr:=Finset.sum_le_sum (s:=G) (fun x _=>l.point49 hq hz hy dn U card sub x)
+  have fr:=Finset.sum_le_sum (s:=G) (fun x _=>l.point49 hq hz hy dn U card sub same x)
   simp only [Finset.sum_add_distrib,←Finset.mul_sum] at fr
   have hs:U⊆l.V:=fun v h=>Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (sub h))
   have fl:=l.flux_sum49 U card hs G

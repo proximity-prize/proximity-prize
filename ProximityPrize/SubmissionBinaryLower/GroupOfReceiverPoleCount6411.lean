@@ -106,7 +106,7 @@ theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
     unfold T KerD45Data.n2 KerD45Data.n3
     exact high_count Finset.univ d₀.D.k
   have plane:=(native_representative_beta_gates d₀ low geom).2
-  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<473270 at plane
+  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<475601 at plane
   have part:=d₀.D.n_sum_eq_N
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have lo:=d₀.D.hWF_lo
@@ -247,7 +247,7 @@ theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     unfold KerD45Data.n2 KerD45Data.n3
     exact countHigh _ _
   have plane:=(native_representative_beta_gates d₀ low geom).2
-  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<473270 at plane
+  change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<475601 at plane
   have part:=d₀.D.n_sum_eq_N
   change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
   have wf:d.D.W_F=d₀.D.W_F:=d.weight.trans d₀.weight.symm

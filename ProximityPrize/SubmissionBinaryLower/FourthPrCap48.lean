@@ -38,11 +38,11 @@ variable (u:v.Equiv w)
 variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
-    (many:90000010000<(W.image u.tag47).card) (wh:g.WF≤5552000)
+    (many:90000010000<(W.image u.tag47).card) (wh:g.WF≤5556000)
     (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
-    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V):
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248) (hc:IsCoprime (p.r u.z) V):
     let D:=(x.d u.z u.hz.mem).D
-    D.n0+D.n1+D.n3≤13000∧D.n0+Tloss47 D v.t≤4000 ∧
+    D.n0+D.n1+D.n3≤16800∧D.n0+Tloss47 D v.t≤4280 ∧
     AlphaTerminalLog6430.Ledger51 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U:=by
   obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have a:=all y hy

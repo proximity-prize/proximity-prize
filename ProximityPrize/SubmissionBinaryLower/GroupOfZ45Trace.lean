@@ -392,7 +392,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     (other : ∀ x ∉ s, H.rootMultiplicity x = 0 →
       z43other (a.rootMultiplicity x) (J.rootMultiplicity x))
     (unit : ∀ x, H.rootMultiplicity x = 0 → 0 < J.rootMultiplicity x → D₀.eval x ≠ 0) :
-    4 * J.natDegree + 12 * ex + 325 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
+    4 * J.natDegree + 12 * ex + 450 * triples.card ≤ 12 * a.natDegree + 52 * s.card + 64 * H.natDegree + 5 * (D₀.natDegree+b) ∨
     32 * s.card ≤ 2*b ∨
     (128 * s.card ≤ J.natDegree ∧ ∀ i, i < 7 → hasseD (2^i) J D₀=0) ∨
     (272 * s.card + 16 * ex ≤ 16 * a.natDegree + 6*b ∧
@@ -408,7 +408,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     let roots := J.roots.toFinset ∪ exc ∪ triples
     have pt (x : F) (_ : x ∈ roots) :
         4 * J.rootMultiplicity x + (if x ∈ exc then 12 else 0) +
-          (if x ∈ triples then 325 else 0) ≤
+          (if x ∈ triples then 450 else 0) ≤
           12 * a.rootMultiplicity x + (if x ∈ s then 52 else 0) +
           64 * H.rootMultiplicity x + 5 * (hasseD (2^k) J D₀).rootMultiplicity x := by
       have loss := order43_R x J D₀ _ nr
@@ -429,7 +429,7 @@ theorem probe {F : Type} [Field F] [CharP F 2] [IsAlgClosed F]
     have exsum : (∑ x ∈ roots, if x ∈ exc then (12:ℕ) else 0) = ex*12 := by
       have eq : roots.filter (fun x => x ∈ exc)=exc := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul,eCount]
-    have trsum : (∑ x ∈ roots, if x ∈ triples then (325:ℕ) else 0) = triples.card*325 := by
+    have trsum : (∑ x ∈ roots, if x ∈ triples then (450:ℕ) else 0) = triples.card*450 := by
       have eq : roots.filter (fun x => x ∈ triples)=triples := by ext x; simp [roots];tauto
       rw [← Finset.sum_filter,eq,Finset.sum_const,smul_eq_mul]
     have hcard : (∑ x ∈ roots, if x ∈ s then (52:ℕ) else 0) ≤ s.card * 52 := by

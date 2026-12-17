@@ -26,7 +26,7 @@ local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 
 theorem band_values47 (k den mid e g p d c l h r x w a t:ℕ)
-    (pick:k≤309000∧265000≤ den∧l≤13000)
+    (pick:k≤312200∧257830≤ den∧l≤16790)
     (hl:h+l=2097152) (ad:e+p+l≤ k) (bd:g+d≤ k) (cd:c+l≤4194300+k)
     (ps:den+p+l≤ k) (wide:den+e+p+l≤ k+t) (wide2:den+g+d≤ k+t)
     (ub:t≤ e) (md:mid+e+p+l≤ k+g+d) (rd:r+h+d≤ c+p∨r=0)

@@ -17,7 +17,7 @@ variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:9000≤ w
     (m:Measure L) (f:Factors g m) [Infinite L]
 
 def Ink (g:Curve L) (n B w:ℕ):Prop:=
-  ∃d:Deck L,5*d.cost≤
+  ∃d:Deck L,5*d.cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤
     9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(9425*n*w)) ∧
     [0]∈d.keys∧d.wt [0]=9425*n+w ∧
     ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then w else 0) ∧
@@ -28,7 +28,7 @@ theorem ink (hn:g.h≠0):Ink g n B w:=
   ⟨boost p n w hw,boost_cost a p w hw hn m f,boost_key p w hw,boost_wt a p w hw,boost_earn a p w hw⟩
 
 theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m):
-    ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
+    ∃d:Deck L,5*d.cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
       5*(32831^2+2*(9425*4*32831))+5*(9425^2*9) ∧
       [0]∈d.keys∧d.wt [0]=70531 ∧
       ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then 42256 else 0) ∧
@@ -57,27 +57,27 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
 
 end Curve
 
-def Rate (d:Deck L) (n r:ℕ):Prop:=
-  5*(d.cost+3104700318*(if n=0 then 1 else 0)+1214000000*(if n=1∨n=2 then 1 else 0)) ≤
+def Rate (d:Deck L) (n r e:ℕ):Prop:=
+  5*(d.cost+3104700318*(if n=0 then 1 else 0)+1214000000*(if n=1∨n=2 then 1 else 0))+9425^2*e ≤
   9425^2*(4*r+45+31*(if n≤2 then 1 else 0))+5*(3997485086+3426426789*(if n=5 then 1 else 0))
 
-theorem inkN0 (d:Deck L) (n r:ℕ) (nn:n≤3)
-    (b:5*d.cost≤9425^2*(4*r+25)+5*(42256^2+2*(9425*n*42256))):Rate d n r:=by
+theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n≤3)
+    (b:5*d.cost+9425^2*e≤9425^2*(4*r+25)+5*(42256^2+2*(9425*n*42256))):Rate d n r e:=by
   interval_cases n <;> norm_num [Rate] at * <;> omega
 theorem inkN4_eq (b q y r:ℕ) (v:q^2+8*b*q+5*b^2=y):
     b^2*(4*r+25)+5*(q^2+2*(b*4*q))+5*(b^2*9)=
     b^2*(4*r+45)+5*y:=by rw [←v];ring
-theorem inkN4 (d:Deck L) (r:ℕ)
-    (b:5*d.cost≤9425^2*(4*r+25)+5*(32831^2+2*(9425*4*32831))+5*(9425^2*9)):
-    Rate d 4 r:=by
+theorem inkN4 {e:ℕ} (d:Deck L) (r:ℕ)
+    (b:5*d.cost+9425^2*e≤9425^2*(4*r+25)+5*(32831^2+2*(9425*4*32831))+5*(9425^2*9)):
+    Rate d 4 r e:=by
   simp only [Rate,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide,show ¬(4:ℕ)≤2 by decide,
     ite_false,mul_zero,add_zero]
   apply le_trans b
   rw [ite_eq_right (by decide:(4:ℕ)≠5),mul_zero,add_zero]
   exact (inkN4_eq 9425 32831 3997485086 r (by decide)).le
-theorem inkN5 (d:Deck L) (r:ℕ)
-    (b:5*d.cost≤9425^2*(4*r+25)+5*(52875^2+2*(9425*5*52875))):
-    Rate d 5 r:=by
+theorem inkN5 {e:ℕ} (d:Deck L) (r:ℕ)
+    (b:5*d.cost+9425^2*e≤9425^2*(4*r+25)+5*(52875^2+2*(9425*5*52875))):
+    Rate d 5 r e:=by
   simp only [Rate,show ¬(5:ℕ)=0 by decide,show ¬((5:ℕ)=1∨5=2) by decide,show ¬(5:ℕ)≤2 by decide,
     ite_false,mul_zero,add_zero]
   apply le_trans b
@@ -91,7 +91,7 @@ theorem inkT (n t r:ℕ) (v:Prop) [Decidable v] (l:n≤3∨n=5)
 
 theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (an:g.a≠0)
     (rn:resultant g.f g.h 5 4≠0):
-    ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) ∧
+    ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b) ∧
       (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70531) ∧
       ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then (if n=5 then 52875 else 42256) else 0) ∧
         d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by

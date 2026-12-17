@@ -11,8 +11,8 @@ set_option maxRecDepth 6300
 
 theorem Core48.Layer8 {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z)
 :
-    8*(325223020740072-1085524375*x 1-3104700318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*240)+1308960000*x 4≤8*2770000000000:=by
+    (325223020740072-1085524375*x 1-3104700318*x 4-1214000000*x 5+
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*320)+700000000*x 4≤3420000000000:=by
   unfold Core48.still Grows48 at ar
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1

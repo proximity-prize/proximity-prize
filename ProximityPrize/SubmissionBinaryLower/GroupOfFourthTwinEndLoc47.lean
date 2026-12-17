@@ -820,7 +820,7 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
     (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (mid:D.gj 1≠0) (qn:q≠0)
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400000+1195*D.n3)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
     (ne:OpSite S κ≠0):Nonempty (Twin S):=by
   obtain ⟨md,mn,_⟩:=locator_structure

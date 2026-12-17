@@ -74,7 +74,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (hl:5242874≤ f.WF) (hu:f.WF < 5534675)
+    (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
     (gap: ∀ P∈S,64601≤ G_val f.WF f.k (fits u P)):
     S.card≤14840:=by
   by_cases nonempty:S.Nonempty

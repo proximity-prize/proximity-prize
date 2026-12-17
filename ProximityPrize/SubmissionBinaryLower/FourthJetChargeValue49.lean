@@ -41,9 +41,9 @@ theorem NativeAlphaData.TerminalData.paypoint49 {D:KerD45Data} {s:KerD45Syzygy D
       4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
   rw [extended_polynomial_order,extended_polynomial_order] at ro
   unfold refund49
+  apply le_trans _ (Int.ofNat_le.mpr B6407Prefix.Jet49.guard_base51)
   rw [extended_polynomial_order,extended_polynomial_order,low]
-  unfold n at *
-  omega
+  simpa only [add_zero] using minRefund51 (a:=rootMultiplicity x (cut.map jK)) (o:=rootMultiplicity x (pole.map jK)) det sr ln sn b0 ro (Or.inl rfl) rfl
 
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

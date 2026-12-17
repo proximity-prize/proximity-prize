@@ -45,7 +45,7 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
 /-- The actual nonflat ratio produces the polynomial derivative payer and
 the native degree at infinity bound. -/
 theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
-    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (q r:K[X]) (qn:q≠0)
     (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
     (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -110,7 +110,7 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
     have dom:spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2):=by
       rw [spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
         spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-      change D.W_F+1-5242875+2*(D.n0+D.n1)<473270 at width
+      change D.W_F+1-5242875+2*(D.n0+D.n1)<475601 at width
       have lo:=D.hWF_lo
       change 5242875≤ D.W_F+1 at lo
       dsimp only [ell,t] at lower fw

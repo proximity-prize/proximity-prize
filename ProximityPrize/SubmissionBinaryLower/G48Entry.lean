@@ -55,17 +55,17 @@ theorem Spec47.ledger48 {s:KerD45Syzygy D} {wR:f.Rich}
     (b:Reduced.Equiv.Agree wR y s) (h:GInput47 s) (g:p.Good y)
     (a:p.Spec47 z m) (flat:p.d z y=0) (c:IsCoprime (p.r y) (p.wj47 z m))
     {T₀ U V:K[X]} (tp:TInput47 D T₀) (cp:IsCoprime (p.r y) T₀)
-    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^84573)
+    (hu:j.h y=U*V) (cv:IsCoprime (p.r y) V) (du:U∣p.r y^93248)
     (ix:ℕ) (e:JetRoof48 D ix)
     (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
     (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000)
-    :Ledger48 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U:=by
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000)
+    :Ledger51 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U:=by
   obtain ⟨u,v,w,R,T,A,B,input,sh,tg,bad,zero,⟨data⟩⟩:=move_fit47 h
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn y g.mem)
-  have moved (d:A.TerminalData B w):ChargeSupport47 d (p.r y) (T₀^2*U):=by
+  have moved (d:A.TerminalData B w):TSupport51 d (p.r y) (T₀^2*U) T₀:=by
     apply a.support47 b input d g flat c tp.tn cp hu cv du
     intro x h kind site pr hx
     exact tp.price d input.p0 input.bn input.qn input.p2 input.q2 input.r2 x h kind site pr

@@ -92,8 +92,8 @@ set_option maxHeartbeats 480000 in
 
 theorem pr_data (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
-    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573) (hc:IsCoprime (p.r u.z) V)
-    {loss:ℕ} (lostB:∀y∈W,240+(u.lost x y).card≤ loss):
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248) (hc:IsCoprime (p.r u.z) V)
+    {loss:ℕ} (lostB:∀y∈W,320+(u.lost x y).card≤ loss):
     Projective47 (x.d u.z u.hz.mem).D W u.numer p.r (p.r u.z) v.t U (excess v u.z) loss:=by
   obtain ⟨l,hl⟩:=Finset.card_pos.mp (by omega:0< W.card)
   have un:U≠0:=left_ne_zero_of_mul (show U*V≠0 from hu ▸ j.hn u.z u.hz.mem)

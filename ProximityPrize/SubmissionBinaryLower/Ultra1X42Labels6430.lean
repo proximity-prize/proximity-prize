@@ -25,14 +25,14 @@ local notation "I" => BinaryIRSProfile.Index
 /-- Large-gap payment for retained native labels at agreement 1,478,901. -/
 theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (lo:5242874≤f.WF) (hi:f.WF < 5872020)
-    (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f < 190893)
+    (height:mixed q f.F≤42*q) (charge:B6407LabelAlphabet.charge f < 194529)
     (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
     (hl:5242874≤f.WF) (hu:f.WF < 5872020)
     (profile:429000+0*orderCount f.k 3 ≤
       f.WF - 5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-    (gap: ∀ z∈S,(43100 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (Az z)):
+    (gap: ∀ z∈S,(44380 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k (Az z)):
     S.card≤495000000000000000*q:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨z₀,hz₀⟩:=nonempty
@@ -51,8 +51,8 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     have forced (z:K) (hz:z∈S) (i:I) (h:f.k i=3):i∈Az z:=by
       rw [← (d z hz).fitSet]
       exact (d z hz).forcedFits i ((d z hz).orders ▸ h)
-    have hv:orderCount f.k 3≤63631:=by
-      change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3 < 190893 at charge
+    have hv:orderCount f.k 3≤64843:=by
+      change (B6407LabelAlphabet.exceptions f).card+3*orderCount f.k 3 < 194529 at charge
       omega
     have cap:=model_order_cap f
     obtain ⟨Q,cert⟩:=capture hq f lo hi hl hu height profile
@@ -62,10 +62,10 @@ theorem labels {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     have defBound (z:K) (hz:z∈S):
         (weightedSupportDegree Q wY:ℤ) -
           (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-          2*(1632:ℤ)*((Az z).card - (A:ℤ))≤1406753196:=
+          2*(1632:ℤ)*((Az z).card - (A:ℤ))≤1407014316:=
       deficit f.WF _ lo hi f.k (Az z) _ cert.spatial (fit_order f.k cap (Az z) (forced z hz) _ cert.order)
     have ticket:SliceTicket u₀ u₁ q S P Az (495000000000000000*q):=
-      .lineOrder Q 1632 5296 (9145552*q) 5871220000 1406753196 priceWitness
+      .lineOrder Q 1632 5296 (9144352*q) 5872380747 1407014316 priceWitness
         (allowance_receipt q hq) cert.nonzero cert.degree cert.seed
         (weight_cap f.WF _ _ hi hv cert.spatial) van defBound
     exact ticket.card_le hq deg many agree bad

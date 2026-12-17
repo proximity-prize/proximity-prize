@@ -124,7 +124,7 @@ theorem native_alpha_small_power_place {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φzero : A.secondPhi B=0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (cap : ∀ i,D.k i≤3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

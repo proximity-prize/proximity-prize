@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionPrice44
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushTrial51
 import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthProjectiveGrid47
-import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
+import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertLow51
 import ProximityPrize.SubmissionBinaryLower.DarbouxMotionNode51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushFinish51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushTaylor51
@@ -250,7 +250,7 @@ local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 def excess44 (z:ℝ) (x:Option L):ℝ:=
   let n:ℝ:=Fintype.card (↥t.labels)
-  let p:=wage t.P t.Q (target D) (marks D)
+  let p:=wage t.P t.Q (target D) (marksLow D T)
   let η:=z*141/200-3
   6*(z/n)*(∑i,(valueG W₀ H₀ 4 h₀ t.P t.Q x i:ℝ))+
   6*(z/n)*η*(∑i,(p x i:ℝ))+(29-3*(z*141/200)^2)*(token D x:ℝ)+
@@ -258,7 +258,7 @@ def excess44 (z:ℝ) (x:Option L):ℝ:=
   (varRes W₀ H₀ t.tier.J t.tier.e h₀ A x:ℝ)-
   3*(z/n)^2*(∑i,∑j,metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p (token D) x i j)
 theorem totalMetricW:
-    let p:=wage t.P t.Q (target D) (marks D)
+    let p:=wage t.P t.Q (target D) (marksLow D T)
     (∑x∈places t.W,∑i,∑j,metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p (token D) x i j)≤
     3*massV H₀ 4 t.Q+2*(Fintype.card (↥t.labels):ℝ)*t.tier.G+
        2*massK t.W p+(Fintype.card (↥t.labels):ℝ)*(2097152-(D.n0:ℝ)-D.n1)+areaD W₀ t.Q:=by
@@ -372,9 +372,9 @@ theorem tr_type51 (j:I):
    rw [tr_eval51,tr_dvd51,tr_dvd51]
    rfl
 theorem fees51 (j:I) (kj:2≤ D.k j) (i:↥t.labels):
-    wage t.P t.Q (target D) (marks D) (some (point j)) i =
+    wage t.P t.Q (target D) (marksLow D T) (some (point j)) i =
     if (t.P i).eval (point j)=ι (D.y j)*(t.Q i).eval (point j) then 1 else 0:=by
-  rw [wage,target_eq,marks_eq,badge,if_pos kj]
+  rw [wage,target_eq,marksLow_eq,badgeLow,if_pos (Or.inl kj)]
 end
 section
 include NL in
@@ -384,7 +384,7 @@ theorem bench44 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
     Bench (Push.chart W₀ H₀ h₀ x) (Push.chart W₀ t.tier.J A x) t.tier.e
      (up W₀ t.P t.Q x) (dn t.Q x)
      (valueG W₀ H₀ 4 h₀ t.P t.Q x)
-     (wage t.P t.Q (target D) (marks D) x) (ι (D.y j)) (varG W₀ t.tier.G a x):=by
+     (wage t.P t.Q (target D) (marksLow D T) x) (ι (D.y j)) (varG W₀ t.tier.G a x):=by
    intro x
    apply t.frame.bench51 _ _ _ t.tier.low (t.fees51 j kj)
    intro i
@@ -402,7 +402,7 @@ theorem paint44 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
     (fac:Push.chart W₀ H₀ h₀ (some (point j))=C (X^d)*u) (lo:0< d):
     let x:=some (point j)
     Nonempty (Paint (up W₀ t.P t.Q x) (dn t.Q x)
-      (wage t.P t.Q (target D) (marks D) x) u (ι (D.y j)) d):=by
+      (wage t.P t.Q (target D) (marksLow D T) x) u (ι (D.y j)) d):=by
    intro x
    obtain ⟨r,er⟩:=Nat.exists_eq_succ_of_ne_zero lo.ne'
    subst d
@@ -415,7 +415,7 @@ theorem scope_eq51 (z:ℝ) (j:I) (kj:2≤ D.k j):
     t.excess44 z x=
     scope (Push.chart W₀ H₀ h₀ x) (Push.chart W₀ t.tier.J A x) t.tier.e
      (up W₀ t.P t.Q x) (dn t.Q x) (valueG W₀ H₀ 4 h₀ t.P t.Q x)
-      (wage t.P t.Q (target D) (marks D) x) (varG W₀ t.tier.G a x) z:=by
+      (wage t.P t.Q (target D) (marksLow D T) x) (varG W₀ t.tier.G a x) z:=by
    simp only [excess44,scope,metricW,varRes,token,marks_eq,badge,if_pos kj,Nat.cast_one,mul_one]
 include NL in
 theorem single44 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
@@ -423,7 +423,7 @@ theorem single44 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
     t.excess44 z (some (point j))≤
      2*(if j∈tags47 D then (1:ℝ) else 0)+
       16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
-        11*(if 3≤ D.k j then 1 else 0)+(if j∈off s then 1 else 0))+
+        11*(if 3≤ D.k j then 1 else 0))+
        28*(if 3≤ D.k j then 1 else 0):=by
    letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<2000000) t.n) |>.to_subtype
    let x:=some (point j)
@@ -437,6 +437,41 @@ theorem single44 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    rw [t.scope_eq51 z j hj]
    exact q.trans (f.m4All t.ct j hj (t.cap j) d (tr_deg51 j fac))
 #print axioms single44
+
+include NL in
+theorem lowSingle44 (z:ℝ) (hz:z=13/2∨z=7) (j:I) (hj:D.k j=1)
+    (cl:T.eval (BinaryIRSProfile.domain j)≠0):
+    ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
+      t.excess44 z (some (point j))≤lowCharge z+48*d+
+        (if d=0 ∧ markFour51 D j then 16 else 0):=by
+   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
+      (lt_of_lt_of_le (by decide:0<2000000) t.n) |>.to_subtype
+   let x:=some (point j)
+   have b:Bench (Push.chart W₀ H₀ h₀ x) (Push.chart W₀ t.tier.J A x) t.tier.e
+       (up W₀ t.P t.Q x) (dn t.Q x)
+       (valueG W₀ H₀ 4 h₀ t.P t.Q x)
+       (wage t.P t.Q (target D) (marksLow D T) x) (ι (D.y j)) (varG W₀ t.tier.G a x):=by
+     apply t.frame.bench51 _ _ _ t.tier.low
+     · intro i
+       rw [wage,target_eq,marksLow_eq,badgeLow,if_pos (Or.inr ⟨hj,cl⟩)]
+     intro i
+     have r:=t.raw NL x i
+     have tp:tord (μ T) x=0:=by
+       apply rootMultiplicity_eq_zero
+       change eval (ι (BinaryIRSProfile.domain j)) (T.map ι)≠0
+       rw [eval_map_apply]
+       exact (_root_.map_ne_zero_iff ι (ι).injective).mpr cl
+     rw [tp,mul_zero,pow_zero,one_mul] at r
+     exact r
+   obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn
+   obtain ⟨rk,y,ye,sl,recov⟩:=t.frame.graph51 (point j) (f:=D.f0.map μ) NL t.eq
+   have q:=b.lowQuote NL hz fac pr (tr_src51 j) (natDegree_map_le.trans t.ct.fc) rk y ye sl recov
+   dsimp only [x] at q fac
+   simp only [tr_type51] at q
+   refine ⟨d,⟨u,fac⟩,?_⟩
+   have H:¬2≤D.k j:=by omega
+   simpa only [excess44,lowScope,metricW,varRes,token,marks_eq,badge,if_neg H,Nat.cast_zero,
+      mul_zero,add_zero] using q
 end
 end Survey
 end Field44
@@ -504,7 +539,7 @@ local notation "h₀" => (D.f1.map μ)
 include t in
 theorem excessSum44 (z:ℝ):
     let n:ℝ:=Fintype.card (↥t.labels)
-    let p:=wage t.P t.Q (target D) (marks D)
+    let p:=wage t.P t.Q (target D) (marksLow D T)
     let η:=z*141/200-3
     let N₀:=2097152-(D.n0:ℝ)-D.n1
     6*(z/n)*massV H₀ 4 t.Q+6*(z/n)*η*massK t.W p+(29-3*(z*141/200)^2)*N₀+
@@ -587,30 +622,30 @@ local notation "h₀" => (D.f1.map μ)
 open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 include t in
 theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-    (price:2400*cost D+62400*D.n0+13320*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<808397425)
-    (quota520:98000*cost D+217438*D.n0+155720*D.n1+2000*(tags47 D).card+16000*(off s).card <
-         29673347000+148000*D.n3+94500*r.natDegree+148500*T.natDegree+120250*ix+19000*U.natDegree+18282*Tloss47 D T)
-    (quota521:101385*cost D+246478*D.n0+165208*D.n1+2000*(tags47 D).card+16000*(off s).card+1270*Tloss47 D T <
-         30713686000+148000*D.n3+66000*r.natDegree+120000*T.natDegree+113795*ix+19000*U.natDegree)
-    (prices:∀ z:ℝ,z=13/2∨z=7→ (∑x∈places t.W,t.excess44 z x) ≤29*((U.natDegree:ℝ)+5*ix+T.natDegree)+13*T.natDegree+
+    (price:2400*cost D+26200*D.n0+8160*D.n1+51042*r.natDegree+51042*T.natDegree+
+          30281*ix+36200*Tloss47 D T<809691425)
+    (quota520:98000*cost D+155720*D.n0+131003*D.n1+2000*(tags47 D).card+43435*Tloss47 D T <
+         29668410000+148000*D.n3+78500*r.natDegree+129500*T.natDegree+120250*ix)
+    (quota521:101390*cost D+165208*D.n0+130938*D.n1+2000*(tags47 D).card+82540*Tloss47 D T <
+         30708800000+148000*D.n3+50000*r.natDegree+101000*T.natDegree+113795*ix)
+    (prices:∀ z:ℝ,z=13/2∨z=7→ (∑x∈places t.W,t.excess44 z x) ≤48*((U.natDegree:ℝ)+T.natDegree)+145*ix+13*T.natDegree+16*r.natDegree+
       16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
         (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
          5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-      2*(tags47 D).card+16*(off s).card+28*D.n3):False:=by
-  let budget:ℝ:=29*((U.natDegree:ℝ)+5*ix+T.natDegree)+13*T.natDegree+
+      2*(tags47 D).card+28*D.n3+lowCharge z*D.n1):False:=by
+  let budget:ℝ:=48*((U.natDegree:ℝ)+T.natDegree)+145*ix+13*T.natDegree+16*r.natDegree+
       16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
         (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
          5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-      2*(tags47 D).card+16*(off s).card+28*D.n3
+      2*(tags47 D).card+28*D.n3
   have xx:13≤ t.tier.e:=t.tier.low
   have xy:t.tier.e≤15:=t.tier.high
   have eu:(t.tier.e:ℝ)=13∨(t.tier.e:ℝ)=14∨(t.tier.e:ℝ)=15:=by
     exact_mod_cast (show t.tier.e=13∨t.tier.e=14∨t.tier.e=15 by omega)
-  have pl:2400*(cost D:ℝ)+62400*D.n0+13320*D.n1+51042*r.natDegree+51042*T.natDegree+
-          30281*ix+36200*Tloss47 D T<808397425:=by exact_mod_cast price
+  have pl:2400*(cost D:ℝ)+26200*D.n0+8160*D.n1+51042*r.natDegree+51042*T.natDegree+
+          30281*ix+36200*Tloss47 D T<809691425:=by exact_mod_cast price
   apply price520 (cost D) D.n0 D.n1 D.n3 r.natDegree T.natDegree ix U.natDegree (Tloss47 D T)
-     (tags47 D).card (off s).card t.tier.e t.tier.G t.tier.J budget
+     (tags47 D).card t.tier.e t.tier.G t.tier.J budget
      (by positivity) (by positivity) (by positivity) (by positivity) (by positivity) eu (by positivity)
   · intro l
     exact_mod_cast t.tier.lower (by exact_mod_cast l)
@@ -624,7 +659,7 @@ theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
   have z1:13/2≤ z:=by rcases hz with h|h<;> linarith
   have z2:z≤7:=by rcases hz with h|h<;> linarith
   have bound:=(t.excessSum44 z).trans (prices z hz)
-  let p:=wage t.P t.Q (target D) (marks D)
+  let p:=wage t.P t.Q (target D) (marksLow D T)
   have ne:2000000≤(Fintype.card (↥t.labels):ℝ):=by
     rw [Fintype.card_coe]
     exact_mod_cast t.n
@@ -633,19 +668,20 @@ theorem impossible44 (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
     linarith only [pl,Nat.cast_nonneg (α:=ℝ) ix,Nat.cast_nonneg (α:=ℝ) r.natDegree,
       Nat.cast_nonneg (α:=ℝ) T.natDegree,Nat.cast_nonneg (α:=ℝ) D.n0,Nat.cast_nonneg (α:=ℝ) D.n1,
       Nat.cast_nonneg (α:=ℝ) (cost D),Nat.cast_nonneg (α:=ℝ) (Tloss47 D T)]
-  have ll:0≤2097152-(D.n0:ℝ)-D.n1:=by unfold need at au;linarith
+  have ll:0≤2097152-(D.n0:ℝ)-D.n1:=by linarith
   have nu:2097152-(D.n0:ℝ)-D.n1≤2097152:=by linarith
-  have high:need D T≤1478901:=by unfold need;linarith
-  have maxh:4*(1048575+(ix:ℝ))+(cost D:ℝ)≤4500000:=by
-    have d1:(ix:ℝ)≤500:=by exact_mod_cast fund.ilo
-    have d2:(cost D:ℝ)≤303000:=by exact_mod_cast fund.thi
+  have high:need D T≤1478821:=by unfold need;linarith
+  have maxh:4*(1048575+(ix:ℝ))+(cost D:ℝ)≤4505000:=by
+    have d1:(ix:ℝ)≤900:=by exact_mod_cast fund.ilo
+    have d2:(cost D:ℝ)≤305000:=by exact_mod_cast fund.thi
     linarith only [d1,d2]
   dsimp only
   apply scale519 z (Fintype.card (↥t.labels)) _ _ t.tier.G _ (massK t.W p) _ (need D T)
     _ _ z1 z2 ne (by positivity) (by positivity) maxh (by positivity) ll nu au high
-    (by exact_mod_cast Nat.add_le_add fund.blo fund.zlo) _ t.totalQ t.totalP
+    (by exact_mod_cast fund.mix) _ t.totalQ t.totalP
   · norm_num only [massV,areaD,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at bound
     dsimp only [budget,p]
+    unfold lowCharge at bound
     linarith only [bound]
   · exact Finset.sum_nonneg fun _ _=>Nat.cast_nonneg _
 #print axioms impossible44
@@ -713,20 +749,23 @@ local notation "W₀" => (1048575+ix)
 local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 include NL in
-theorem unsite (z:ℝ) (ze:z=13/2∨z=7) (x:Option L) (hx:¬token D x=1):
+theorem unsite (z:ℝ) (ze:z=13/2∨z=7) (x:Option L) (hx:¬token D x=1)
+    (zero:∀y,x=some y→ marksLow D T y=0):
     ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.excess44 z x≤29*c+13*tord (μ T) x:=by
    have tx:token D x=0:=by have:=token_le D x;omega
-   let p:=wage t.P t.Q (target D) (marks D)
+   let p:=wage t.P t.Q (target D) (marksLow D T)
    have px:p x=fun _=>0:=by
      funext i
-     exact Nat.eq_zero_of_le_zero ((wage_le D t.P t.Q x i).trans tx.le)
+     cases x with
+     | none=>rfl
+     | some y=>simp only [p,wage,zero y rfl,ite_self]
    have n:0< Fintype.card (↥t.labels):=by
      rw [Fintype.card_coe]
      exact lt_of_lt_of_le (by decide:0<2000000) t.n
    obtain ⟨c,div,fee⟩:=t.frame.unmarked n ze t.tier.low t.tier.high x (μ T) (t.raw NL x) p px
    refine ⟨c,div,?_⟩
    unfold excess44
-   simp only [←show p=wage t.P t.Q (target D) (marks D) from rfl,metricW,capW,tx,
+   simp only [←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
       Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero]
    simp only [metric,px] at fee
    exact fee

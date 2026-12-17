@@ -60,7 +60,6 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   exact mul_dvd_mul dvd_rfl (op_local_dvd A B G δ R M κ hκ flat x y dom on
     (dvd_iff_isRoot.mp mb) rc)
 
-def peaks (D:KerD45Data):=Finset.univ.filter fun i:I=>3≤ D.k i
 
 theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
   let S:=s
@@ -124,53 +123,6 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
       _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
       _=1:=by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
   exact dv
-theorem peaks_Q (S:KerD45Syzygy D):
-    (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4 *loc (peaks D)^8 ∣ S.Q2.comp (X^2):=by
-  let G:=highPlaneSites S
-  let O:=off S
-  let w (i:I):=(if i∈O then 8 else 0)+(if i∈G then 4 else 0)+(if 3≤ D.k i then 8 else 0)
-  have he:(∏ i:I,(X-C (BinaryIRSProfile.domain i))^w i) =
-      (loc O*loc G)^4*(loc O)^4*loc (peaks D)^8:=by
-    have ofil:Finset.univ.filter (fun i=> i∈O)=O:=by ext;simp
-    have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
-    simp only [w,pow_add,Finset.prod_mul_distrib]
-    have pi (x:K[X]) (h:Prop) [Decidable h] (k:ℕ):
-        x^(if h then k else 0)=(if h then x^k else 1):=by split <;> simp
-    simp only [pi]
-    rw [← Finset.prod_filter, ← Finset.prod_filter, ← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow,Finset.prod_pow]
-    unfold loc peaks;ring
-  rw [←he]
-  apply Finset.prod_dvd_of_coprime
-  · intro i _ j _ hij
-    apply IsCoprime.pow
-    let x:=BinaryIRSProfile.domain i
-    let y:=BinaryIRSProfile.domain j
-    have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-    refine ⟨C (y-x)⁻¹, -C (y-x)⁻¹, ?_⟩
-    change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
-    calc
-      _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
-      _=1:=by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
-  intro i _
-  by_cases out:i∈O
-  · obtain ⟨hi,hn⟩:=(Finset.mem_filter.mp out).2
-    have ng:i∉G:=fun h=> hn (Finset.mem_filter.mp h).1
-    have no: ¬S.isU0 i:=fun h=> hn (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
-    have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U1 i no)
-    apply (pow_dvd_pow _ _).trans d
-    simp [w,out,ng]
-    split_ifs <;> omega
-  by_cases inn:i∈G
-  · have hi:=(Finset.mem_filter.mp inn).2
-    have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U0 i)
-    apply (pow_dvd_pow _ _).trans d
-    simp [w,out,inn]
-    split_ifs <;> omega
-  have low:D.k i<2:=by
-    by_contra! h
-    exact out (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h,fun hi=>inn (Finset.mem_filter.mpr ⟨hi,h⟩)⟩)
-  simp [w,out,inn,show ¬3≤ D.k i by omega]
-
 theorem peaks_C (f:Twin s):loc (peaks D)^8 ∣ f.C0^2:=by
   obtain ⟨ab,ac,bc⟩:=native_Wronskians s
   have hh:(f.p^2+f.q*f.r)^2=(delta s)^2*s.Q2.comp (X^2):=by

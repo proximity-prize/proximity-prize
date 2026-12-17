@@ -18,8 +18,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 
-abbrev agreement:ℕ:=1478901
-abbrev weight:ℕ:=20704613
+abbrev agreement:ℕ:=1478821
+abbrev weight:ℕ:=20703493
 
 def Agrees (u:I→K) (P:K[X]):Prop:=
   P.natDegree≤wY ∧
@@ -36,7 +36,7 @@ theorem scalar_first_surplus:
     rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ,
         Finset.sum_range_succ,Finset.sum_range_zero]
     norm_num
-  have hv:varsKerDExact wY weight 3=333028267:=by
+  have hv:varsKerDExact wY weight 3=332991307:=by
     unfold varsKerDExact wY weight
     simp only [Finset.sum_range_succ,Finset.sum_range_zero,show (2:ℕ)=1+1 by rfl]
     norm_num

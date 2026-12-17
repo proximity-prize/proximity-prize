@@ -16,19 +16,19 @@ def GInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
     NativeInputs A r∧rationalOdd (nativeBetaCoefficient D)≠0 ∧
     3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ) ∧
-    1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤301747000+1195*(D.n3:ℤ) ∧
-    1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤303021000+1142*(D.n3:ℤ) ∧
+    1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤302400000+1195*(D.n3:ℤ) ∧
+    1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤303730000+1142*(D.n3:ℤ) ∧
     ¬ CrossObjective6430 D
 
 theorem GInput47.boundStrong {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤309000)∧D.n0+D.n1≤7200 ∧
-    D.n3≤6100∧265000≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤312200)∧D.n0+D.n1≤9800 ∧
+    D.n3≤8200∧257830≤(denominator (D.gj 2)).natDegree:=by
   obtain ⟨p,q,r,R,T,A,B,input,odd,g,i,j,bad⟩:=h
   exact (second_objective_or_cap_6430 A B r input odd g i j).resolve_left bad
 
 theorem GInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:GInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤309000)∧D.n0+D.n1≤13000 ∧
-    D.n3≤6100∧265000≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤312200)∧D.n0+D.n1≤16790 ∧
+    D.n3≤8200∧257830≤(denominator (D.gj 2)).natDegree:=by
   have:=h.boundStrong
   omega
 

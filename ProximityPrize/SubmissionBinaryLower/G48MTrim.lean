@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionBinaryLower.G48MEff
 import ProximityPrize.SubmissionBinaryLower.G48Move
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -11,11 +10,11 @@ set_option maxRecDepth 6300
 theorem Move48.Trim {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
     {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
     {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4) (sm:db≤36)
-    (gate:Move48.limit x dt j (7624*loss) 0 0):
+    (gate:Move48.limit51 x dt j (6224*loss) 0 0 ix):
     325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
-      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*240+
-      8223387500*db+9665000000*dt+8580000000*ix+1086000000*(sl+du)+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5100000000000:=by
-  unfold Move48.limit at gate
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*320+
+      8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)≤17766125*back+5100000000000:=by
+  unfold Move48.limit51 at gate
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof
@@ -51,13 +50,13 @@ theorem Move48.Trim {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z e
       cases ar
       case pe hh=> cases hh <;> linarith
       all_goals linarith
-  unfold EvenExtra50 EvenRow50 qDegree uDegree yDegree at new
+  clear ar
   unfold wall1RowIII qDegree uDegree yDegree at ri
   unfold lossEven72 qDegree uDegree yDegree at le
   rcases disj with cc | ⟨c,p,bb⟩
-  · cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
+  · cases new <;> simp only [EvenRow50,EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
   · unfold terminalSmall.Predicate33 at c
     unfold terminalSmall.Predicate35 at p
-    cases ar <;> simp only [EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
+    cases new <;> simp only [EvenRow50,EvenRow49,qDegree,uDegree,yDegree] at * <;> linarith
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

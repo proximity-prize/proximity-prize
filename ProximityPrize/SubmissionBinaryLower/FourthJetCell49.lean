@@ -39,10 +39,28 @@ theorem Uniform47.window49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
   exact ⟨5,at_three ((nh.ord (by decide:5≤8)).mpr ho) (fun v=>he ((nh.ord (by decide)).mp v))
     (((nf.corr nh).ord (by decide:7≤8)).mpr ko)⟩
 
+def tag51 (D:KerD45Data) (v:L) (threshold:ℕ) :=
+  17766125*cash51 v ((D.gj 2).map ι) ((D.gj 1).map ι) (rootMultiplicity v (resultant47 D)) threshold
+
+theorem scale_profit51 (D:KerD45Data) (v:L) {u:K[X]} (cv:(u.map ι).eval v≠0) (R:ℕ):
+    profit51 v R ((H47 D u).coeff 4) ((H47 D u).coeff 2) =
+    profit51 v R ((D.gj 2).map ι) ((D.gj 1).map ι):=by
+  have ha:D.f1.coeff 4=D.gj 2:=D.f1_coeff_even 2
+  have hb:D.f1.coeff 2=D.gj 1:=D.f1_coeff_even 1
+  have un:(u.map ι)^2≠0:=pow_ne_zero _ (fun h=>cv (by rw [h,eval_zero]))
+  have nt:¬IsRoot ((u.map ι)^2) v:=by rw [IsRoot,eval_pow];exact pow_ne_zero _ cv
+  rw [H47,large47,coeff_map,coeff_map,scale_coeff47 _ D.f1_natDegree_eq.le,
+    scale_coeff47 _ D.f1_natDegree_eq.le,ha,hb,coe_mapRingHom,
+    show (4:ℕ)-4=0 by decide,pow_zero,mul_one,Polynomial.map_mul,Polynomial.map_pow,show (4:ℕ)-2=2 by decide]
+  by_cases z:(D.gj 1).map ι=0
+  · simp [z,profit51]
+  have nz:=mul_ne_zero z un
+  simp only [profit51,ite_eq_right nz,ite_eq_right z,rootMultiplicity_mul nz,rootMultiplicity_eq_zero nt,add_zero]
+
 theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
     (k:D.k i≤3) (B:ℕ) :
     ∃d c,ScaledCell47 D i u B d c ∧
-      d.cost+bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1214000000*one D i ≤
+      d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1214000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c:=by
   by_cases big:45+31*(if D.k i≤1 then 1 else 0)≤ rootMultiplicity (x i) (resultant47 D)
   · obtain ⟨fc,hc⟩:=e.upper D
@@ -53,10 +71,12 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
     have h:Shift (F47 D u) (H47 D u) (x i) (y D i):=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
     obtain ⟨n,a⟩:=e.window49 ct k
     obtain ⟨d,c,m,w⟩:=h.strong B _ _ a k (by rw [rr];exact big) (e.force ct)
-    rw [rr] at c
-    have pay:d.cost+bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+
+    rw [rr,scale_profit51 D (x i) (by rw [e.unit];exact one_ne_zero)] at c
+    have pay:d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+
       1214000000*one D i≤9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*0:=by
       rw [mul_zero,add_zero]
+      rw [tag51,cash51,ite_eq_left big,mul_add,←add_assoc]
+      unfold bump at c
       simp only [zero,one,three,flag]
       split_ifs at c ⊢ <;> exact c
     refine ⟨d,0,⟨?_,fun v=>m (Finset.mem_filter.mp v).2,?_⟩,pay⟩
@@ -68,7 +88,7 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
     split_ifs at v ⊢ <;> exact v
   obtain ⟨d,c,r⟩:=e.build ct k B
   refine ⟨d,c,r,?_⟩
-  rw [bump,Nat.sub_eq_zero_of_le (le_of_not_ge big),mul_zero,add_zero]
+  rw [tag51,(cash_cap51).2 (lt_of_not_ge big),mul_zero,add_zero]
   exact r.spend
 
 theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i≤3)
@@ -76,7 +96,7 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
     (qn:∀y∈V,(Q y).eval (BinaryIRSProfile.domain i)≠0)
     (g:∀y∈V,liftC D (P y) (Q y)=0 ∧ liftH D (P y) (Q y)≠0) :
     ∃(d:Deck L) (c:ℕ) (u:L[X]) (z:K → Polynomial L), u.eval (x i)=1 ∧
-    d.cost+bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1214000000*one D i ≤
+    d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1214000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531) ∧
     ∀j∈V, z j * (Q j).map ι=u*(P j).map ι ∧

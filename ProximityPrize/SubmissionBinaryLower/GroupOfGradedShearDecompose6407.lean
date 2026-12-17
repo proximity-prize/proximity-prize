@@ -342,11 +342,11 @@ structure Geometry {u₀ u₁ : I→ K} {q : ℕ} (f : Model u₀ u₁ q) : Prop
   determinant : DeterminantGate f
   fourth : ∀ {z : K} {P : K[X]} {Az : Finset I} (d : NativeAt f z P Az),
     (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
-  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<473270
-  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<473270
-  middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 309281000+1051*count f.k 3
-  short39 : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 301747000+1195*count f.k 3
-  tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 303021000+1142*count f.k 3
+  plane : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<475601
+  plane6408 : (f.WF-5242874)+2*(count f.k 0+count f.k 1)<475601
+  middle38 : 1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤ 310224000+1051*count f.k 3
+  short39 : 1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1) ≤ 302400000+1195*count f.k 3
+  tight42 : 1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1) ≤ 303730000+1142*count f.k 3
   height : (f.WF-5242874)+(count f.k 0+count f.k 1)<524288
   ramification : 5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
 
@@ -1555,7 +1555,7 @@ theorem native_representative_beta_gates {u₀ u₁ : I→ K} {q : ℕ} {f : Mod
     {z : K} {P : K[X]} {Az : Finset I} (native : NativeAt f z P Az)
     (low : GeometricRepresentative native) (geometry : B6407SmallGateOrdinary.Geometry f) :
     FourthForm47 native.D ∧
-      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<473270 := by
+      native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<475601 := by
   have cap (i : I) : f.k i≤3 := native.orders ▸ low.orderCap i
   have hs := B6407GateOrdinary.same_counts native cap
   constructor
@@ -1722,7 +1722,7 @@ theorem native_differentiated_branch_excluded {D : KerD45Data} (S : KerD45Syzygy
     (r2 : r^2=(D.gj 1*D.gj 0).derivative)
     (R T : E) (norm : (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (cap : ∀ i,D.k i≤3) (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (gate : 3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
     (ds : nativeDifferentiatedProduct D q≠0) : False := by
   let t : ℤ := (D.W_F:ℤ)-5242874

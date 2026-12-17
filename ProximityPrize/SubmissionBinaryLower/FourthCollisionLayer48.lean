@@ -42,16 +42,16 @@ def LayerPrice48:Prop:=
   ∀{D:KerD45Data},ChartNative47 D→(∀i,D.k i≤3)→Area D →
     ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
     (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
-    ∀(m loss drop:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→drop≤ C.card →
-      (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+loss) →
-      2*loss≤ D.n0+480→LayerBudget47 D m loss drop→U.card≤ LayerBound47 m
+    ∀(m l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→m*l≤C.card →
+      (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+320)) →
+      (m=4∨m=32)→m*l≤D.n0→U.card≤(if m=4 then 2500000000000000 else if D.n0≤500 then 1650000000000000 else if D.n0≤930 then 850000000000000 else 90000010000)
 
 theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
     (td:v.t.natDegree=0) (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree)
-    (m k:ℕ) (lo:2≤ m)
-    (side:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D k (l+240) (m*l)):
-    (hits u.tag47 U m).card≤ LayerBound47 k:=by
+    (m:ℕ) (sel:m=4∨m=32):
+    (hits u.tag47 U m).card ≤ (if m=4 then 2500000000000000 else if (x.d u.z u.hz.mem).D.n0≤500 then 1650000000000000 else if (x.d u.z u.hz.mem).D.n0≤930 then 850000000000000 else 90000010000):=by
+  have lo:2≤ m:=by omega
   obtain ⟨W,sub,inj,eq,pick⟩:=Layer47.select u.tag47 U m (fun y=>(u.bad47 x y).card)
   rw [←eq]
   by_cases ne:W.Nonempty
@@ -73,7 +73,7 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
   have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
     fun y h=>u.shift_graph47 x ha (sv h) (move y h)
   let loss:=(u.bad47 x a).card
-  have fits:∀y∈W,1478901≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+  have fits:∀y∈W,1478821≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
     intro y hy
     refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
       (Nat.add_le_add_left (mx y hy) _))
@@ -81,10 +81,12 @@ theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
 
   obtain ⟨cm,smC,c0⟩:=u.bad_mass47 x hq ch all sz td ha m (pick a ma).1 (pick a ma).2
   have lm:m*loss≤ d.n0:=cm.trans smC
-  have sm:loss≤ d.n0:=(Nat.le_mul_of_pos_left _ (by omega:0< m)).trans lm
-  apply price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph k (loss+240) (m*loss) (u.drop50 g) c0 cm
-    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 240) (by change 2*(loss+240)≤ d.n0+480;have mm:2*loss≤ d.n0:=(Nat.mul_le_mul_right _ lo).trans lm;omega)
-  exact side a hm loss lm
+  have same:d.n0=(x.d u.z u.hz.mem).D.n0:=by
+    unfold d KerD45Data.n0
+    rw [(x.d a _).orders,(x.d u.z _).orders]
+  rw [←same]
+  exact price (x.chart a hm) (x.kcap a hm) (x.area a hm) W Q eqQ deg graph m loss (u.drop50 g) c0 cm
+    (fun y hy=>by rw [←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 320) sel lm
 
 end Equiv
 

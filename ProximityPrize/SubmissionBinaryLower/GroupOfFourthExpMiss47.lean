@@ -64,12 +64,12 @@ set_option maxHeartbeats 42000000
 theorem g_billed48 (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
-    D.n0+D.n1≤7200∧D.n3≤6100∧D.n0+D.n1+D.n3≤15000 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+5772860000*(D.n0:ℤ)≤3*4270000000000 ∧
-    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+1308960000*(D.n0:ℤ)≤8*2770000000000 ∧
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000):
+    D.n0+D.n1+D.n3≤18000 ∧
+    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+1220020000*(D.n0:ℤ)≤3600000000000 ∧
+    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+700000000*(D.n0:ℤ)≤3420000000000 ∧
     ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
   by_cases zero:A.secondPhi B=0
@@ -104,14 +104,12 @@ theorem g_billed48 (unpaid:GInput47 s)
       linarith only [h₃]
 
   obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
-  have lo:=core.Low ar
-  have hi:=core.High ar
   have de:=core.Area ar
   have db:=core.Dense ar
   have l3:=core.Layer3 ar
   have l8:=core.Layer8 ar
-  simp only [terminalCoordinates] at lo hi de l3 l8 db
-  refine ⟨by exact_mod_cast lo,by exact_mod_cast hi,by exact_mod_cast de,?_,?_,?_⟩
+  simp only [terminalCoordinates] at de l3 l8 db
+  refine ⟨by exact_mod_cast de,?_,?_,?_⟩
   · apply (Int.cast_le (R:=ℚ)).mp
     push_cast at l3 ⊢
     linarith only [l3,Nat.cast_nonneg (α:=ℚ) D.n0]
@@ -123,28 +121,7 @@ theorem g_billed48 (unpaid:GInput47 s)
     push_cast at db ⊢
     linarith only [db]
 
-theorem g_layers_cap48 (unpaid:GInput47 s)
-    (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
-    D.n0+D.n1≤7200∧D.n3≤6100∧D.n0+D.n1+D.n3≤15000 ∧
-    3*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+5772860000*(D.n0:ℤ)≤3*4270000000000 ∧
-    8*(325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240)+1308960000*(D.n0:ℤ)≤8*2770000000000:=by
-  obtain ⟨l,h,d,aa,b,_⟩:=g_billed48 unpaid tail
-  exact ⟨l,h,d,aa,b⟩
 
-theorem g_area_cap47 (unpaid:GInput47 s)
-    (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
-     1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):
-    D.n0+D.n1+D.n3≤15000 ∧
-    325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
-      1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*240≤2770000000000 ∧
-    ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
-  obtain ⟨_,_,cap,_,l8,db⟩:=g_billed48 unpaid tail
-  exact ⟨cap,by omega,db⟩
 
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
@@ -191,17 +168,20 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
     (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279381000000):Area D:=by
-  obtain ⟨u,l,r,_⟩:=unpaid.bound
-  obtain ⟨en,ee,db⟩:=AlphaTerminalLog6430.g_area_cap47 unpaid tail
-  exact ⟨by omega,by omega,en,by unfold H;omega,ee,by unfold H;omega⟩
+     23848*(B6407H16Total.nativeExceptional D:ℤ) < 279981000000):Area D:=by
+  obtain ⟨u,l,r,_⟩:=unpaid.boundStrong
+  obtain ⟨en,ea,eb,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_,_⟩:=unpaid
+  exact ⟨by omega,by omega,en,by unfold H;omega,⟨ea,eb,by unfold H;omega⟩,by unfold H;omega⟩
 
 private theorem ab_bound (t n m r:ℤ)
     (pn:0≤ n) (pm:0≤ m) (pr:0≤ r)
-    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤13000):
+    (big:2097163+11*r≤7*t+8*(n+m)) (cnt:n+m≤16790):
     325223020740072-1085524375*t-3104700318*n-1214000000*m+
-      1302626789*r+7000000*(n+m+r)+8451200000*240≤2770000000000:=by
-  linarith
+      1302626789*r+7000000*(n+m+r)+8451200000*320+1220020000*n≤3600000000000 ∧
+    325223020740072-1085524375*t-3104700318*n-1214000000*m+
+      1302626789*r+7000000*(n+m+r)+8451200000*320+700000000*n≤3420000000000:=by
+  constructor <;> linarith
 
 theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
   obtain ⟨u,l,r,_⟩:=unpaid.narrow
@@ -209,8 +189,10 @@ theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
   have lo:=D.hWF_lo
   unfold cost at high short
   norm_num [wY] at high lo short
-  refine ⟨by omega,by omega,by omega,by unfold H;omega,?_,by unfold H;omega⟩
-  apply ab_bound _ _ _ _ (by omega) (by omega) (by omega) (by omega) (by omega)
+  have en:D.n0+D.n1+D.n3≤18000:=by omega
+  obtain ⟨ea,eb⟩:=ab_bound ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3 (by omega)
+    (by omega) (by omega) (by omega) (by omega)
+  exact ⟨by omega,by omega,en,by unfold H;omega,⟨ea,eb,by unfold H;omega⟩,by unfold H;omega⟩
 
 end
 section

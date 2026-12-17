@@ -173,13 +173,19 @@ end
 section
 noncomputable abbrev err (D:KerD45Data) := ∑i,exceptional D i
 
+def Prices51 (D:KerD45Data):Prop:=
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+    1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+1220020000*(D.n0:ℤ)≤3600000000000 ∧
+  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1214000000*(D.n1:ℤ)+
+    1302626789*(D.n3:ℤ)+7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+8451200000*320+700000000*(D.n0:ℤ)≤3420000000000 ∧
+  2*(H D+4*(D.n0+D.n1))+D.n0≤ min 9084000 (8993400+6*(D.n0+D.n1+D.n3))
+
 structure Area (D:KerD45Data) : Prop where
-  low : D.n0+D.n1≤13000
-  high : D.n3≤6100
-  exc : D.n0+D.n1+D.n3≤15000
+  low : D.n0+D.n1≤16790
+  high : D.n3≤8300
+  exc : D.n0+D.n1+D.n3≤18000
   cap : H D≤4510000
-  ok : 325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-
-     1214000000*(D.n1:ℤ)+1302626789*(D.n3:ℤ)+7000000*(D.n0+D.n1+D.n3)+8451200000*240≤2770000000000
+  ok : Prices51 D
   dense : H D+6*(D.n0+D.n1)≤4717000
 
 theorem flag_sum (p:I→ Prop) [DecidablePred p] : (∑i,flag (p i))=(Finset.univ.filter p).card := by
@@ -215,7 +221,7 @@ theorem sumsR (D:KerD45Data) :
       split_ifs <;> omega
     _ = _ := by simp [BinaryIRSProfile.card_index]
 
-theorem reg_card (ar:Area D) : 2082152 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
+theorem reg_card (ar:Area D) : 2079152 ≤ (regular D).card ∧ (regular D).card≤2097152 := by
   have := sumsR D
   obtain ⟨l,h,e,_⟩:=ar
   omega

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthCollisionLayer48
+import ProximityPrize.SubmissionBinaryLower.Sphere51Bad
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -35,15 +36,11 @@ open B6407Prefix.Sphere47
 
 theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
     (u:v.Equiv w) (ch:Chosen u g B) (U:Finset K) (all:∀y∈U,u.Admit B g y)
-    (m k n rate cost:ℕ) (lo:2≤ m) (hi:m< k)
-    (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤ rate)
-    (scarce:∀a h l,m*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D n (l+240) (m*l))
-    (many:∀a h l,k*l≤(x.d a h).D.n0→ LayerBudget47 (x.d a h).D 12 (l+240) (k*l))
-    (fee:(m-1)*rate+(k-m)*LayerBound47 n≤ cost):
-    ∃D⊆U,U.card≤ D.card+cost∧(D.image u.tag47).card≤90000010000:=by
+    (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
+    (first:∀W⊆U,Set.InjOn u.tag47 W→W.card≤138000000000000000):
+    ∃D⊆U,U.card≤D.card+1310000000000000000 ∧ (D.image u.tag47).card≤90000010000:=by
   by_cases coll:Set.InjOn u.tag47 U
   · have s:=first U (Finset.Subset.refl U) coll
-    have:=Nat.le_mul_of_pos_left rate (by omega:0< m-1)
     exact ⟨∅,Finset.empty_subset _,by simp;omega,by simp⟩
   by_cases sz:6≤ U.card
   case neg=>
@@ -53,9 +50,37 @@ theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1�
     exact coll (fun y hy a ha e=>h y hy a ha e)
   obtain ⟨y,hy,a,ha,e,ne⟩:=pair
   obtain ⟨td,cap⟩:=u.collision_cap47 hq (all y hy).mem (all a ha).mem e ne
-  exact Layer47.dispose48 u.tag47 U m k n rate cost lo hi first
-    (u.collision_layer48 price x hq ch all sz td cap m n lo scarce)
-    (u.collision_layer48 price x hq ch all sz td cap k 12 (by omega) many) fee
+  have few:=u.collision_layer48 price x hq ch all sz td cap 4 (Or.inl rfl)
+  have many:=u.collision_layer48 price x hq ch all sz td cap 32 (Or.inr rfl)
+  let tag:=u.tag47
+  have cnt:=Layer47.peel48 tag U 4 32 (by decide) (by decide)
+  obtain ⟨R,sr,ir,cr,_⟩:=Layer47.select tag U 1 (fun _=>0)
+  have ss:(Layer47.hits tag U 1).card≤138000000000000000:=by rw [←cr];exact first R sr ir
+  have f4:(Layer47.hits tag U 4).card≤2500000000000000:=few
+  have paid: U.card≤(Layer47.keep tag U 32).card+484000000000000000:=by clear * - cnt ss f4;omega
+  obtain ⟨sub,im,cs⟩:=Layer47.keep_spec tag U 32
+  by_cases low:(x.d u.z u.hz.mem).D.n0≤500
+  · have tags:(Layer47.hits tag U 32).card≤1650000000000000:=by simpa only [show (32:ℕ)≠4 by decide,if_false,low,if_true] using many
+    have kept:(Layer47.keep tag U 32).card≤825000000000000000:=by
+      rw [cs]
+      calc
+        _ ≤ ∑_a∈Layer47.hits tag U 32, (500:ℕ) := by
+          refine Finset.sum_le_sum fun j hj=>?_
+          exact (u.widthBad51 x hq bad ch all sz td j (le_trans (by decide:2≤32) (Finset.mem_filter.mp hj).2)).trans low
+        _ ≤ _ :=by rw [Finset.sum_const,smul_eq_mul];omega
+    exact ⟨∅,Finset.empty_subset _,by rw[Finset.card_empty];omega,by simp⟩
+  by_cases mid:(x.d u.z u.hz.mem).D.n0≤930
+  · have tags:(Layer47.hits tag U 32).card≤850000000000000:=by simpa only [show (32:ℕ)≠4 by decide,if_false,low,mid,if_true] using many
+    have kept:(Layer47.keep tag U 32).card≤825000000000000000:=by
+      rw [cs]
+      calc
+        _ ≤ ∑_a∈Layer47.hits tag U 32, (930:ℕ) := by
+          refine Finset.sum_le_sum fun j hj=>?_
+          exact (u.widthBad51 x hq bad ch all sz td j (le_trans (by decide:2≤32) (Finset.mem_filter.mp hj).2)).trans mid
+        _ ≤ _ :=by rw [Finset.sum_const,smul_eq_mul];omega
+    exact ⟨∅,Finset.empty_subset _,by rw[Finset.card_empty];omega,by simp⟩
+  have tags:(Layer47.hits tag U 32).card≤90000010000:=by simpa only [show (32:ℕ)≠4 by decide,low,mid,if_false] using many
+  exact ⟨_,sub,by omega,(Finset.card_le_card im).trans tags⟩
 
 end LinearJet.Pencil.Reduced
 end

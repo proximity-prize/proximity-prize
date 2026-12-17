@@ -238,7 +238,7 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 
 theorem scale514 (w G L β n b k:ℝ)
-    (wl:0≤ w) (wu:w≤1049075) (bl:0≤ b) (bu:b≤ n*1800)
+    (wl:0≤ w) (wu:w≤1049475) (bl:0≤ b) (bu:b≤ n*1800)
     (ll:14700000≤ L) (lu:L≤14789010) (be:β≤209715200)
     (nn:3498600≤ n) (gl:0≤ G) (kk:n*L≤ k)
     (bill:2*(18/n)*(4*(n*G)+k) ≤
@@ -272,12 +272,12 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 
 theorem scale501 (N d z r G w k L budget:ℝ)
     (n:3498600≤ N) (dl:1≤ d) (du:d≤55) (sl:0≤ z) (su:z≤4*d+16)
-    (rl:0≤ r) (ru:r≤1800) (wl:0≤ w) (wu:w≤1049075)
+    (rl:0≤ r) (ru:r≤1800) (wl:0≤ w) (wu:w≤1049475)
     (gl:0≤ G-d*w) (ll:0≤ L) (lu:L≤14789010) (kl:N*L≤ k)
     (win:2*(z/N)*(4*(N*G+d*(N*r))+k) ≤
        budget+(z/N)^2*(2*(N*G+d*(N*r))+k+(N-1)*(N*w+2*(N*r)))):
     2*z*(4*(G+d*r)+L) ≤
-       budget+z^2*(w+2*r)+(G-d*w)/25+44000*d:=by
+       budget+z^2*(w+2*r)+(G-d*w)/25+44000*(d-1)+2100:=by
   have nn:0< N:=by linarith
   have dn:0≤ d:=by linarith
   have gn:0≤ G:=by linarith [mul_nonneg dn wl]
@@ -291,16 +291,18 @@ theorem scale501 (N d z r G w k L budget:ℝ)
   have norm:2*z*(4*(G+d*r)+L)≤budget+z^2*(w+2*r)+(z^2/N)*(2*(G+d*r)+L):=by
     field_simp at base ⊢
     linarith only [base]
-  have dec:z^2/N≤ d/3000:=by
+  have dec:z^2/N≤ (15*(d-1)+6)/50000:=by
     apply (div_le_iff₀ nn).mpr
     have q:=mul_nonneg (sub_nonneg.mpr du) (sub_nonneg.mpr dl)
     have h:=mul_le_mul su su sl (by positivity)
-    linarith only [q,h,mul_le_mul_of_nonneg_right n dn,dn]
+    linarith only [q,h,mul_le_mul_of_nonneg_right n (sub_nonneg.mpr dl),n,dl]
   have prod:=mul_le_mul_of_nonneg_right dec (show 0≤2*(G+d*r)+L by positivity)
   have bot:2*(G+d*r)+L≤2*(G-d*w)+132000000:=by
-    linarith only [lu,mul_le_mul_of_nonneg_left (show w+r≤1050875 by linarith) dn,du]
-  have end1:=mul_le_mul_of_nonneg_left bot (show 0≤ d/3000 by positivity)
-  linarith only [norm,prod,end1,mul_le_mul_of_nonneg_right du gl,gl]
+    linarith only [lu,mul_le_mul_of_nonneg_left (show w+r≤1051275 by linarith) dn,du]
+  have bot1:2*(G+d*r)+L≤2*(G-d*w)+17000000+2103000*(d-1):=by
+    linarith only [lu,mul_le_mul_of_nonneg_left (show w+r≤1051275 by linarith) dn,dl]
+  have end1:=mul_le_mul_of_nonneg_left bot (sub_nonneg.mpr dl)
+  linarith only [norm,prod,end1,bot1,mul_le_mul_of_nonneg_right du gl,gl,dl]
 #print axioms scale501
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -314,14 +316,14 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 
 theorem finish502 (t w r G J d e L β n b k:ℝ)
-    (tl:t≤303000) (wl:0≤ w) (wu:w≤1049075)
+    (tl:t≤305000) (wl:0≤ w) (wu:w≤1049475)
     (rl:0≤ r) (ru:r≤1800) (ll:14700000≤ L) (lu:L≤14789010)
-    (price:30281*w+2400*t+51042*r+100*β+4399200<3620*L)
     (nn:3498600≤ n) (dl:1≤ d) (du:d≤55)
-    (em:e=2*d+14∨(e=2*d+15∧d*w+593000≤ G))
+    (em:(e=2*d+14∧30281*w+2400*t+51042*r+100*β+209200<3620*L+80000000*(d-1)) ∨
+       (e=2*d+15∧d*w+591000≤ G∧360*w+24*t+640*r+β+2092<40*L+4704360))
     (gl:d*w≤ G) (ju:J+1≤2*G+3*(4*w+t)+w)
     (bl:0≤ b) (bu:b≤ n*r) (kk:n*L≤ k)
-    (bill:∀s:ℝ,2*s*(4*(n*G+d*b)+k) ≤
+    (bill:∀s:ℝ,(d=1→e=16→0≤s∧s*n≤19)→2*s*(4*(n*G+d*b)+k) ≤
              8*(e*G+d*J-d*e*w)+β+s^2*(2*(n*G+d*b)+k+(n-1)*(n*w+2*b))):
     False:=by
    have n0:0< n:=by linarith
@@ -329,21 +331,23 @@ theorem finish502 (t w r G J d e L β n b k:ℝ)
    let f:=b/n
    have fl:0≤ f:=div_nonneg bl n0.le
    have fr:f≤ r:=(div_le_iff₀ n0).mpr (by rwa [mul_comm])
-   have small (z:ℝ) (sl:0≤ z) (su:z≤4*d+16):
+   have small (z:ℝ) (sl:0≤ z) (su:z≤4*d+16) (safe:d=1→e=16→z≤19):
        2*z*(4*(G+d*f)+L) ≤
-        8*(e*G+d*J-d*e*w)+β+z^2*(w+2*f)+(G-d*w)/25+44000*d:=by
+        8*(e*G+d*J-d*e*w)+β+z^2*(w+2*f)+(G-d*w)/25+44000*(d-1)+2100:=by
      apply scale501 n d z f G w k L _ nn dl du sl su fl (fr.trans ru) wl wu
        (sub_nonneg.mpr gl) (by linarith) lu kk
      rw [show n*f=b from mul_div_cancel₀ _ n0.ne']
-     exact bill _
+     apply bill
+     intro d1 e16
+     exact ⟨div_nonneg sl n0.le,(div_mul_cancel₀ _ n0.ne').trans_le (safe d1 e16)⟩
    have bj:=mul_le_mul_of_nonneg_left ju d0
-   have zb:0≤8*L-104*w-24*t+8-128*f-44000:=by linarith
+   have zb:0≤8*L-104*w-24*t+8-128*f-44000-800000:=by linarith
    have zn:=mul_nonneg (sub_nonneg.mpr dl) zb
-   rcases em with rfl|⟨rfl,x⟩
-   · have a:=small (4*d+141/10) (by linarith) (by linarith)
+   rcases em with ⟨rfl,price⟩|⟨rfl,x,price⟩
+   · have a:=small (4*d+141/10) (by linarith) (by linarith) (by intros;linarith)
      linarith only [a,bj,zn,price,gl,fr,fl,mul_nonneg (sub_nonneg.mpr dl) fl]
-   · have a:=small (4*d+16) (by linarith) (by linarith)
-     linarith only [a,bj,zn,price,x,fr,wu,ru,ll]
+   · have a:=small (4*d+16) (by linarith) (by linarith) (by intros;linarith)
+     linarith only [a,bj,zn,price,x,fr,dl,fl,mul_nonneg (sub_nonneg.mpr dl) fl]
 #print axioms finish502
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

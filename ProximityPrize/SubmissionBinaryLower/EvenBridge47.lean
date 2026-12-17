@@ -46,16 +46,13 @@ theorem fourth47 (data:A.TerminalData B r) (input:NativeInputs A r)
   apply even_global47 data input 3 (by decide) J e Jn en df gPow dPow he _ _ _ _ _ _ _ _ _ (by decide) (by decide)
   exact fun st=> by rw [zero_mul,add_zero,one_mul];exact AstraLog6430.evenAux48 (by decide) st
 
-def EvenExtra50 (x:ℕ→ℚ) (z db dt back:ℚ):Prop:=
-  EvenRow50 251 28 224 102 84 14 107 0 28 0 2 x z 0 db dt back
-
 theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
     (j:ℕ) (level:4≤ j)
     (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
-    (EvenRow47 1068 226 776 374 272 92 372 53 98 (terminalCoordinates A B r)
+    (EvenSmall51 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
     EvenRows49 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree ∧
@@ -84,8 +81,14 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
   dsimp only at fl
   by_cases sm:j≤6
   · have ps:((2^j:ℕ):ℤ)=16∨((2^j:ℕ):ℤ)=32∨((2^j:ℕ):ℤ)=64:=by interval_cases j <;> decide
-    exact .inl (row 1068 226 776 374 272 92 372 53 98
-      (by decide) (by decide) (fun st=> AstraLog6430.evenSmall47 ps st))
+    left
+    rcases ps with ps|ps|ps
+    · exact .inl (row 14 0 14 7 5 2 7 1 2 (by decide) (by decide)
+        (fun st=>AstraLog6430.evenSmall16 ps st))
+    · exact .inr (.inl (row 332 165 153 79 49 16 74 9 21 (by decide) (by decide)
+        (fun st=>AstraLog6430.evenSmall32 ps st)))
+    · exact .inr (.inr (row 300 149 139 66 50 18 67 10 18 (by decide) (by decide)
+        (fun st=>AstraLog6430.evenSmall64 ps st)))
   have mid:7≤ j:=by omega
   have ps:((2^j:ℕ):ℤ)=128∨((2^j:ℕ):ℤ)=256∨((2^j:ℕ):ℤ)=512 ∨
       ((2^j:ℕ):ℤ)=1024∨2048≤((2^j:ℕ):ℤ):=by
@@ -105,17 +108,14 @@ theorem third50 (data:A.TerminalData B r) (input:NativeInputs A r)
     have d:(3:ℕ) ∣ 2^j:=by exact_mod_cast Int.dvd_iff_emod_eq_zero.mpr hz
     exact (by decide: ¬(3:ℕ) ∣ 2) (Nat.prime_three.dvd_of_dvd_pow d)
   right
-  refine ⟨?_,?_⟩
-  swap
-  ·
-    have pp:((2^j:ℕ):ℤ)=128∨130≤((2^j:ℕ):ℤ):=by omega
-    simpa only [EvenExtra50,EvenRow50,Int.cast_zero,zero_mul,add_zero] using
-      paid 251 28 224 102 84 14 107 0 28 0 2 (by decide) (by decide) (by decide) (by decide) (by decide)
-        (fun st nn rb=>by simp only [zero_mul,add_zero];exact AstraLog6430.evenCut50 pp st nn rb)
-  refine ticket_rows49 ps ?_ ?_ ?_ cap mp my paid.old
-  · exact_mod_cast fl
-  · push_cast;exact dy
-  · push_cast;exact yy
+  have full : EvenExtra50 (terminalCoordinates A B r)
+      ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
+      (rebate49 D cut pole) := by
+    refine ticket_rows51 ps ?_ ?_ ?_ cap mp my paid
+    · exact_mod_cast fl
+    · push_cast; exact dy
+    · push_cast; exact yy
+  exact ⟨full.rows, full⟩
 
 theorem third47 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
@@ -123,7 +123,7 @@ theorem third47 (data:A.TerminalData B r) (input:NativeInputs A r)
     (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
-    (EvenRow47 1068 226 776 374 272 92 372 53 98 (terminalCoordinates A B r)
+    (EvenSmall51 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
     EvenRows49 (terminalCoordinates A B r)
       ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree:=by

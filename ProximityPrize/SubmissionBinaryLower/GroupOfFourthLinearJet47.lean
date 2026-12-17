@@ -56,10 +56,22 @@ theorem nonconstant (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0):False:=by
   obtain ⟨y,h⟩:=Finset.card_pos.mp (by omega:0<(l.V.erase z).card)
   have card1:=Finset.card_erase_of_mem h
   obtain ⟨ne,hy⟩:=Finset.mem_erase.mp h
-  obtain ⟨U,sub,card⟩:=Finset.exists_subset_card_eq
-    (by omega:100≤((l.V.erase z).erase y).card)
+  let M:=fun j=>(b.m j).natDegree
+  let V:=(l.V.erase z).erase y
+  have bound (j:K) (hj:j∈V):M j∈Finset.range 166831:=by
+    have fv:=Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hj)
+    have:=b.mdg (l.sub fv)
+    rw [Finset.mem_range]
+    unfold M
+    omega
+  obtain ⟨a,_,big⟩:=Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to bound
+    (n:=99) (by rw [Finset.card_range]; unfold V;omega)
+  obtain ⟨U,ss,card⟩:=Finset.exists_subset_card_eq (show 100≤(V.filter fun j=>M j=a).card from big)
+  have sub:U⊆V:=fun _ hj=>(Finset.mem_filter.mp (ss hj)).1
+  have co:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree:=
+    fun _ hj _ hk=>(Finset.mem_filter.mp (ss hj)).2.trans (Finset.mem_filter.mp (ss hk)).2.symm
   have dn:=l.cross_ne hq ok hz hy ne
-  have pay:=l.bound49 hq hz hy dn U card sub
+  have pay:=l.bound49 hq hz hy dn U card sub co
   have dr:=b.cross_degree (l.sub hz) (l.sub hy) (maxb y hy)
   have cap:=(b.row z (l.sub hz)).acaps
   have bill:=measure_stage2 (b.meas z (l.sub hz))
@@ -354,8 +366,8 @@ variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 
 theorem normLinear (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
     ∃ U⊆S,S.card≤ U.card+30000000 ∧ ∃ A B0 B1 C0 C1 C2 C3:K[X],
-      A≠0∧A.natDegree≤309000∧B0.natDegree≤309000∧B1.natDegree≤309000 ∧
-      C0.natDegree≤4503300∧C1.natDegree≤4503300∧C2.natDegree≤4503300∧C3.natDegree≤4503300 ∧
+      A≠0∧A.natDegree≤312200∧B0.natDegree≤312200∧B1.natDegree≤312200 ∧
+      C0.natDegree≤4506500∧C1.natDegree≤4506500∧C2.natDegree≤4506500∧C3.natDegree≤4506500 ∧
       ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1) ∧
         f.c z=h*cubic47 (zc47 q z) C0 C1 C2 C3) ∧
         f.H^3 ∣ cubic47 (zc47 q z) C0 C1 C2 C3+A*(f.Y0+C (z^q)*f.Y1)^4+
@@ -415,12 +427,12 @@ structure LinearJet where
   P:K[X]
   h:K→K[X]
   an:A≠0
-  ad:A.natDegree≤309000
-  b0d:B₀.natDegree≤309000
-  b1d:B₁.natDegree≤309000
-  c0d:C₀.natDegree≤4503300
-  c1d:C₁.natDegree≤4503300
-  pd:P.natDegree≤2419148
+  ad:A.natDegree≤312200
+  b0d:B₀.natDegree≤312200
+  b1d:B₁.natDegree≤312200
+  c0d:C₀.natDegree≤4506500
+  c1d:C₁.natDegree≤4506500
+  pd:P.natDegree≤2426138
   ea: ∀z∈S,f.a z=h z*A
   eb: ∀z∈S,f.b z=h z*(B₀+zc47 q z*B₁)
   ec: ∀z∈S,f.c z=h z*(C₀+zc47 q z*f.H*P+zc47 q z^2*C₁)
@@ -453,7 +465,7 @@ theorem linearJet (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
     rw [show D1-f.H*(B0*f.Y1^2+B1*f.Y0^2)=C1 by unfold D1;ring] at dv
     exact dv
   obtain ⟨P,ep⟩:=hp
-  have pd:P.natDegree≤2419148:=by
+  have pd:P.natDegree≤2426138:=by
     by_cases pn:P=0
     · simp [pn]
     rw [ep,natDegree_mul f.hn pn] at e1

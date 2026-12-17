@@ -421,30 +421,27 @@ include N in
 theorem extractFour (p:Plane51 h f) (hn:h≠0)
     (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
     (hm:h.natDegree≤ m) (fm:f.natDegree≤ m)
-    (s:Finset E) (many:2*(40*n+63*m)< s.card) (extra:l+4*n< s.card) (il:i≤ l)
+    (s:Finset E) (many:2*(40*n+63*m)< s.card) (extra:207≤s.card) (nc:n≤124) (ic:i≤82) (lc:l≤96)
     (dy: ∀y∈s,V(y) f=V(y) h*d.d1 y) (ny: ∀y∈s,V(y) h≠0)
     (F:Four K M) (inj:F.faithful) (flat:F.flat h f)
     (q:∀u,∀y∈s,F.out y (value51 h f d y) u=0)
     (tc:∀u,(F.shift (S51 h f) u).cap n)
     (ac:∀u,(F.a u).natDegree≤ i) (bc:∀u,(F.shift (S51 h f) u).b.natDegree≤ l)
-    (kp:0< k) (jp:0< j)
+    (cc:∀u,(F.shift (S51 h f) u).c.natDegree≤110) (kp:0< k)
     (d1:∀y:E,∀_hy:y∈s,paid k (F.one y (value51 h f d y)))
-    (d2:∀y:E,∀_hy:y∈s,paid j (F.two y (value51 h f d y)))
-    (room:(l+1)*k+(i+1)*j< finrank K M):
+    (room:207*k< finrank K M):
     ∃ T:Finset E,T⊆s∧s.card≤2*T.card ∧
       ∃A g:BiPoly K,Recovered d h f A g (10*n+12*m) T:=by
-  refine recoveredByCubic N p hn root hm fm s many extra il dy (F.shift (S51 h f))
-    (F.shiftInj _ inj) (fun u=>F.ok u (q u)) tc ac bc ?_ ?_ room
+  refine recoveredByCubic N p hn root hm fm s many extra (by omega) dy (F.shift (S51 h f))
+    (F.shiftInj _ inj) (fun u=>F.ok u (q u)) tc ?_ ?_ room
+  · intro u
+    exact da ((dm (ac u) (tc u).2.2.2).trans (by omega))
+      ((dm (bc u) (cc u)).trans (by omega))
   · intro y hy
     obtain ⟨v,e⟩:=packetPair N kp y (value51 h f d y^2) (dy y hy) (ny y hy) (d.sq1 _)
       F.c F.a (fun u=>(flat u).2.2) (fun u=>(flat u).1) (d1 y hy)
     refine ⟨v,fun u hu=>?_⟩
     rw [F.dOne];exact e u hu
-  · intro y hy
-    obtain ⟨v,e⟩:=packetPair N jp y (value51 h f d y) (dy y hy) (ny y hy)
-      (evFlat N p y (dy y hy)) F.b F.a (fun u=>(flat u).2.1) (fun u=>(flat u).1) (d2 y hy)
-    refine ⟨v,fun u hu=>?_⟩
-    rw [F.dTwo];exact e u hu
 
 end
 section
@@ -736,13 +733,12 @@ namespace Layout
 variable (b:Layout)
 variable (r μ:K[X]) (u:b.space K)
 
-theorem cc (hd:h.natDegree≤4) (fd:f.natDegree≤5) (nc:b.ceiling≤124):
-    ((b.family h f r μ).shift (S51 h f) u).c.natDegree≤111:=by
+theorem cc (hd:h.natDegree≤4) (fd:f.natDegree≤5) (ic:b.i≤82) (yc:b.col 1≤110):
+    ((b.family h f r μ).shift (S51 h f) u).c.natDegree≤110:=by
   have a:=b.ac r μ u hd fd
   have c:=b.colDeg r μ u hd fd 1
   have s:=S_le hd fd
   have s2:(S51 h f^2).natDegree≤26:=by rw [natDegree_pow];omega
-  unfold ceiling at nc
   exact (natDegree_add_le _ _).trans (max_le
       (c.trans (by omega)) ((natDegree_mul_le.trans (Nat.add_le_add a s2)).trans (by omega)))
 end Layout

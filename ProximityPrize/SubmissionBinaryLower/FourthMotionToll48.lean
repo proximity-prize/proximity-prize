@@ -56,11 +56,11 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
 
 def Toll (dt B:ℕ):Prop:=
   2072*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8288*dt+B ≤
-    2072*(242403+2*count f.k 3)+138824000
+    2072*(242163+2*count f.k 3)+146300000
 
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
     (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-    2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤138824000:=by
+    2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤146300000:=by
   let a i:=(Az.filter fun j=>f.k j=i).card
   have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩

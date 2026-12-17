@@ -57,9 +57,9 @@ theorem Move48.Few {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee
 end
 section
 theorem Move48.TollPass {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
-    (hi:2072*(242403+2*x 6)+138824000≤2072*(x 1+4*x 4+2*x 5)+0*x 4+8288*dt+7624*x 4+6640*db):
-    30172200000000+120220000*x 6+5050000000+415600000*db+1 ≤
-      100000000*x 1+92870000*x 4+130230000*x 5+139000000*dt+84298*(2072*(242403+2*x 6)+138824000-(2072*(x 1+4*x 4+2*x 5)+0*x 4+8288*dt)):=by
+    (hi:2072*(242163+2*x 6)+142300000≤2072*(x 1+4*x 4+2*x 5)+0*x 4+8288*dt+6224*x 4+6640*db):
+    30231500000000+120076010*x 6+2783000000+415500000*db+1 ≤
+      100000000*x 1+136891850*x 4+130236400*x 5+139079610*dt+84298*(2072*(242163+2*x 6)+142300000-(2072*(x 1+4*x 4+2*x 5)+0*x 4+8288*dt)):=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof
@@ -107,8 +107,8 @@ end
 section
 theorem Move48.Blend {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
     {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5):
-    9176*1478901+312*(2097152-x 4-x 5-x 6-ee)+2556*x 6+10346*j-1+8288*dt+7624*x 4+
-      6640*db+2072*(4194300+x 1) +15392*(x 4+x 5+x 6)≤23571000000+15392*11400:=by
+    9176*1478821+312*(2097152-x 4-x 5-x 6-ee)+2300*x 6+10346*j-1+8288*dt+6224*x 4+
+      6640*db+2072*(4194300+x 1) +15392*(x 4+x 5+x 6)≤23580000000+15392*13000:=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

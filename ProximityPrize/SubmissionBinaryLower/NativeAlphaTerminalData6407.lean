@@ -78,7 +78,7 @@ theorem native_terminal_data (A:NativeAlphaData s p q R T)
     (Tn:T≠0) (zero:A.secondPhi B=0)
     (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601):
     Nonempty (TerminalData A B r):=by
   obtain ⟨U,rr,tt,ph⟩:=A.common_companion_of_secondPhi_zero B zero
   have Un:U≠0:=fun e=> Tn (by rw [tt,e,mul_zero])

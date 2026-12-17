@@ -468,7 +468,7 @@ structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix
   tn : t≠0
   un : u≠0
   gn : g≠0
-  ur : u∣r^84573
+  ur : u∣r^93248
   gt : g∣t
   rt : IsCoprime r t
   rc : IsCoprime r Ndom
@@ -870,7 +870,7 @@ theorem grid_hit (i:I) (j:K) (ht:t.eval (BinaryIRSProfile.domain i)≠0)
 
 theorem at_grid (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (ht:t.eval (BinaryIRSProfile.domain i)≠0) :
     ∃ (d:Slot47) (c:ℕ),
-    d.d.cost+Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i)+3104700318*zero D i+1214000000*one D i ≤
+    d.d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1214000000*one D i ≤
       9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
     (i∈regular D → [y D i]∈d.d.keys ∧ ∀j∈U,
       (70531:ℤ)^2 ≤ d.value j [y D i]*d.value j [y D i]+4106200000*(getFit D P S t j i:ℤ)) ∧

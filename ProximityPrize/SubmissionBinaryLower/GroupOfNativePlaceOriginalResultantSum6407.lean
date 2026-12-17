@@ -45,7 +45,7 @@ theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
     (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (Ds:nativeDifferentiatedProduct D q≠0) (cap: ∀ i,D.k i≤3)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601):
     1048576+2*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
       spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
         spatialDegree (nativeDifferentiatedProduct D q)+4*((D.n0+D.n1:ℕ):ℤ):=by

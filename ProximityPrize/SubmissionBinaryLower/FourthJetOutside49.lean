@@ -48,7 +48,7 @@ theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
     (fc:f.natDegree≤5) (hc:h.natDegree=4)
     (prim:residue (shiftBi x 0 f)≠0∨residue (shiftBi x 0 h)≠0)
     (rn:resultant f h 5 4≠0) (p:Parity47 (shiftBi x 0 f) (shiftBi x 0 h)):
-    ∃d:Deck L,d.cost+bonus (rootMultiplicity x (resultant f h 5 4))≤9425^2*rootMultiplicity x (resultant f h 5 4) ∧
+    ∃d:Deck L,d.cost+17766125*cash51 x (h.coeff 4) (h.coeff 2) (rootMultiplicity x (resultant f h 5 4)) 25≤9425^2*rootMultiplicity x (resultant f h 5 4) ∧
       ∀P:L[X],h.eval P≠0→f.eval P=h.eval P*P.derivative →
         rootMultiplicity x (h.eval P)≤ B →
         9425*rootMultiplicity x (h.eval P)≤ d.reward (taylor x P) ∧
@@ -56,11 +56,11 @@ theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
   by_cases big:25≤ rootMultiplicity x (resultant f h 5 4)
   · have s:Shift f h x 0:=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
     obtain ⟨d,c,r⟩:=s.base B
-    refine ⟨d,by unfold bonus;omega,?_⟩
+    refine ⟨d,by rw [cash51,ite_eq_left big];omega,?_⟩
     intro P hn eq cap
     obtain ⟨rw,m⟩:=r P hn eq cap
     exact ⟨rw.ge,m⟩
-  rw [bonus,Nat.sub_eq_zero_of_le (le_of_not_ge big),mul_zero]
+  rw [(cash_cap51).2 (lt_of_not_ge big),mul_zero]
   simp only [add_zero]
   exact outside_deck47 B f h x fc hc prim rn
 
@@ -71,7 +71,7 @@ variable (a:Graph47 D U P S r t u g ix loss)
 include a
 
 theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
-    ∃d:Slot47,d.d.cost+bonus (rootMultiplicity v (resultant47 D))≤9425^2*rootMultiplicity v (resultant47 D) ∧
+    ∃d:Slot47,d.d.cost+tag51 D v 25≤9425^2*rootMultiplicity v (resultant47 D) ∧
       (∀i∈U,9425*ord v (hval D P S t i)≤ d.credit i∧d.cnt i i≤ ord v (hval D P S t i)) ∧
       (∀i∈U,∀j∈U,i≠j→ d.cnt i j≤ ord v (dif P S i j)):=by
   let V:=U.filter fun i=>zmap v (S i*t)≠0
@@ -88,10 +88,10 @@ theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
   let m (i:K):=ord v (hval D P S t i)
   obtain ⟨d,fee,gain⟩:=outside_deck49 (V.sup m) (F47 D c) (H47 D c) v w.1 w.2 hh rn (scaled_parity49 der D 0)
   rw [scalar_scale47,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ (mapped cn)) ct.rn),
-    rootMultiplicity_eq_zero nt,zero_add] at fee
+    rootMultiplicity_eq_zero nt,zero_add,cash51,scale_profit51 D v cv] at fee
   let z (i:K):=(b i*P i).map ι
   let e:Slot47:=⟨d,(·∈V),fun i=>taylor v (z i)⟩
-  refine ⟨e,fee,?_,?_⟩
+  refine ⟨e,by rw [tag51,cash51];exact fee,?_,?_⟩
   · intro i hi
     rw [Slot47.self]
     by_cases vi:i∈V

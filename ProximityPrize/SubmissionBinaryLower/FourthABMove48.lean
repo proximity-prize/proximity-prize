@@ -49,7 +49,7 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
     {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
     (d:Twin σ₀) (h:f.H=loc (nativeHighSites D₀))
     (cop:IsCoprime (p.r u.z) (delta σ*p.r y*v.t))
-    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573):
+    (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248):
     p.r u.z^12*U^3∣d.E*d.C0^2:=by
   let κ:=d.κ
   have mh:=d.mh

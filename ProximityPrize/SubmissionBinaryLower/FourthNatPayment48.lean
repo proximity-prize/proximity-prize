@@ -46,7 +46,7 @@ open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
 
 theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
-    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+    (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     {U₀:K[X]} {ix:ℕ} (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
     (safe:Bound50 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree)
     {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
@@ -55,14 +55,14 @@ theorem payment (u:v.Equiv w) (x:Pin f w g P Az)
     (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
     (o d B:ℕ) (tax:K→ℕ)
     (pass:Pulse48 (x.d u.z u.hz.mem).D v.t B o d)
-    (cost:B≤7624*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
+    (cost:B≤6224*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
     (tl:2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242403+2*(x.d u.z u.hz.mem).D.n3)+138824000)
-    (low:∀ z∈W,B≤7624*mass g Az z+tax z)
+      0*(x.d u.z u.hz.mem).D.n0+8288*v.t.natDegree+B≤2072*(242163+2*(x.d u.z u.hz.mem).D.n3)+146300000)
+    (low:∀ z∈W,B≤6224*mass g Az z+tax z)
     (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤2000 ∧
-       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤309000 ∧
+       ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤312200 ∧
          a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) 1328 tax)):
-    FamilyPayment u₀ u₁ q W P Az (1650000000000000000*q):=by
+    FamilyPayment u₀ u₁ q W P Az (3130000000000000000*q):=by
   let a:=x.d u.z u.hz.mem
   have cap:∀ i,g.k i≤3:=by rw [←a.orders];exact x.kcap _ _
   obtain ⟨n0,n1,_,n3⟩:=same_counts a cap

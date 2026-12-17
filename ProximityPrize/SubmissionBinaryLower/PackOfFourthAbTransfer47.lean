@@ -71,10 +71,10 @@ def μ (u v w a:Fin 4→ K[X]):=
     (Matrix.of fun j:Fin 4=> ![a j,u j,v j,w j]).det
 
 theorem μd (u v w a:Fin 4→ K[X])
-    (ud:∀j,(u j).natDegree≤15886) (vd:∀j,(v j).natDegree≤15886)
-    (wd:∀j,(w j).natDegree≤15886) (ad:∀j,(a j).natDegree≤162900):
-    (μ u v w a).natDegree≤210558:=by
-  apply (det_degree _ ![162900,15886,15886,15886] ?_).trans (by decide)
+    {m d t:ℕ} (ud:∀j,(u j).natDegree≤ d) (vd:∀j,(v j).natDegree≤ d)
+    (wd:∀j,(w j).natDegree≤ t) (ad:∀j,(a j).natDegree≤ m):
+    (μ u v w a).natDegree≤ m+d+d+t:=by
+  apply (det_degree _ ![m,d,d,t] ?_).trans (by simp [Fin.sum_univ_succ];omega)
   intro j k
   fin_cases k <;> simp
   · exact ad j
@@ -119,34 +119,113 @@ def P1 (w:Fin 4→ K) (j:Fin 4):=C ((w j)^q)*b.m (w j)
 def m0 (w:Fin 4→ K) (c:Fin 4→ K[X]):=μ (l.X0 w) (l.X1 w) c (P0 (b:=b) w)
 def m1 (w:Fin 4→ K) (c:Fin 4→ K[X]):=μ (l.X0 w) (l.X1 w) c (P1 (b:=b) w)
 
-theorem orth (w:Fin 4→ K) (hw:∀j,w j∈l.V) (c:Fin 4→ K[X])
-    (cd:∀j,(c j).natDegree≤15886) (ci:∀j,l.u2*c j=l.u2*l.X2 w j):
+theorem tripleB51 {z:K} (hz:z∈b.W) : 2*(b.row z hz).D.n3≤b.B.natDegree:=by
+  let a:=b.row z hz
+  let D:=loc (Twin.triple49 a.D)
+  have nz:D≠0:=loc_nonzero _
+  have d:D^2∣b.B:=by
+    apply at4_dvd47 i (pow_ne_zero _ nz)
+    intro x _
+    rw [vpow i x nz]
+    by_cases h:0<v4 i x D
+    · have t:=Twin.vtriple49 i x h
+      have lo:=(a.w.v_bound49 i x h).2.1
+      rw [←a.b,vmul i x f.hn a.b_ne] at lo
+      have s0:=congrArg (v4 i x) r.hl
+      rw [vmul i x f.hn (AbRow.low (r:=r))] at s0
+      have s1:=vnn i x r.l
+      have ht:0<v4 i x b.T:=by
+        rw [b.sp,vmul i x (mul_ne_zero ndomN g.tn) (p.fn g _ b.hy),vmul i x ndomN g.tn]
+        have:=vnn i x g.t
+        have:=vnn i x (p.FF b.y)
+        omega
+      have gl:=b.bv _ hz x ht
+      unfold D at *
+      omega
+    have:=vnn i x b.B
+    omega
+  have lim:=natDegree_le_of_dvd d b.bn
+  rw [natDegree_pow] at lim
+  unfold D at lim
+  rw [Twin.triple_degree49] at lim
+  exact lim
+
+theorem payMu51 {z:K} (hz:z∈l.V) :
+    4*(b.m z).natDegree+24*(l.L z).natDegree+4*b.κ+2*r.l.natDegree≤2097155+b.B.natDegree:=by
+  let a:=b.row z (l.sub hz)
+  have dA:l.L z∣a.A:=by unfold a;rw [←b.ae (l.sub hz),l.ae z hz];exact dvd_mul_right _ _
+  have dB:l.L z∣a.β:=by unfold a;rw [←b.βe (l.sub hz),l.ce z hz];exact dvd_mul_right _ _
+  have dd:l.L z∣a.u b.k:=dvd_add dA (dvd_mul_of_dvd_right dB _)
+  have cap:=(a.ldiv b.k (l.L z) dd dB).2
+  have bd:=tripleB51 (b:=b) (l.sub hz)
+  have st:cost a.D+r.l.natDegree=b.κ:=b.sameκ _ (l.sub hz)
+  have cn : (cost a.D:ℤ)=(a.D.W_F:ℤ)-5242874:=by
+    have low:=a.D.hWF_lo
+    change 5242875≤a.D.W_F+1 at low
+    change ((a.D.W_F+1-5242875:ℕ):ℤ)=(a.D.W_F:ℤ)-5242874
+    omega
+  have fee : 924463*cost a.D+1205709*r.l.natDegree+75537*(Twin.core47 (a.D.gj 2)).natDegree≤
+      279665000000+1110330*a.D.n3:=by
+    have card:r.l.natDegree=a.D.n0+a.D.n1:=by rw [a.lh,loc_deg,low_card]
+    have pay:=a.unpaid
+    unfold FourthRow47 at pay
+    have deg:=Twin.deggcd47 _ a.D.g2_ne_zero
+    have d:=(degABC a.D).1
+    omega
+  have m : 2*(b.m z).natDegree≤b.κ+r.l.natDegree+a.E.natDegree:=by
+    rw [b.me (l.sub hz)]
+    change 2*a.m.natDegree≤_
+    have sm:=a.w.deg_m
+    rw [←a.lh] at sm
+    have me:=congrArg natDegree a.c.m2
+    rw [natDegree_pow,natDegree_mul a.w.m0 a.w.en] at me
+    rw [AbRow.m,natDegree_mul a.w.γn a.c.nn,natDegree_C,zero_add]
+    unfold AbRow.E
+    omega
+  have m0:=b.meas _ (l.sub hz)
+  have h:=m0.caps.2.2.2
+  have w:=m0.wid
+  have j:=m0.joint
+  unfold a at *
+  linarith only [fee,st,cap,bd,m,w,j,h,Nat.zero_le r.l.natDegree]
+
+theorem orth (w:Fin 4→ K) (hw:∀j,w j∈l.V) (c:Fin 4→ K[X]) {d t m:ℕ}
+    (ld:∀j,2*(l.L (w j)).natDegree≤ d) (md:∀j,(b.m (w j)).natDegree≤ m)
+    (cd:∀j,(c j).natDegree≤ t) (ci:∀j,l.u2*c j=l.u2*l.X2 w j)
+    (charge:4*(m+d+d+t)+4*b.κ+2*r.l.natDegree≤2097155+b.B.natDegree):
     Orth g p (l.m0 w c) (l.m1 w c):=by
-  have x0 (j:Fin 4):(l.X0 w j).natDegree≤15886:=by
-    unfold X0;rw [natDegree_pow];have:=l.ld _ (hw j);omega
-  have x1 (j:Fin 4):(l.X1 w j).natDegree≤15886:=by
+  have x0 (j:Fin 4):(l.X0 w j).natDegree≤ d:=by
+    unfold X0;rw [natDegree_pow];exact ld j
+  have x1 (j:Fin 4):(l.X1 w j).natDegree≤ d:=by
     apply natDegree_mul_le.trans
-    rw [natDegree_pow,natDegree_C,natDegree_pow];have:=l.ld _ (hw j);omega
-  have p0 (j:Fin 4):(P0 (b:=b) w j).natDegree≤162900:=b.mdg (l.sub (hw j))
-  have p1 (j:Fin 4):(P1 (b:=b) w j).natDegree≤162900:=by
+    rw [natDegree_pow,natDegree_C,natDegree_pow];have:=ld j;omega
+  have p0 (j:Fin 4):(P0 (b:=b) w j).natDegree≤ m:=md j
+  have p1 (j:Fin 4):(P1 (b:=b) w j).natDegree≤ m:=by
     apply natDegree_mul_le.trans
     rw [natDegree_C,zero_add];exact p0 j
-  have md:=μd _ _ c _ x0 x1 cd p0
+  have md0:=μd _ _ c _ x0 x1 cd p0
   have nd:=μd _ _ c _ x0 x1 cd p1
   have h:g.t∣l.m0 w c*g.h 0+l.m1 w c*g.h 1:=by
     refine μlin _ _ _ _ _ l.u0 l.u1 l.u2 _ _ _ g.tn ?_
     intro j
     rw [ci j]
     exact l.second _ (hw j)
-  have e:=p.vanish g (b.row _ (l.sub (hw 0))) _ _ md nd b.B b.bn b.κ b.vd (b.sameκ _ (l.sub (hw 0))) h
+  have e:=p.vanish g (b.row _ (l.sub (hw 0))) _ _ md0 nd b.B b.bn b.κ b.vd charge h
   exact ⟨h,e.1,e.2⟩
 
-theorem orth_std (w:Fin 4→ K) (hw:∀j,w j∈l.V):
+theorem orth_std (w:Fin 4→ K) (hw:∀j,w j∈l.V)
+    (same:∀j k,(b.m (w j)).natDegree=(b.m (w k)).natDegree):
     Orth g p (l.m0 w (l.X2 w)) (l.m1 w (l.X2 w)):=by
-  refine l.orth w hw _ ?_ (fun _=>rfl)
-  intro j
-  apply natDegree_mul_le.trans
-  rw [natDegree_pow,natDegree_C,natDegree_pow];have:=l.ld _ (hw j);omega
+  obtain ⟨j,_,lim⟩:=Finset.exists_max_image Finset.univ (fun a:Fin 4=>(l.L (w a)).natDegree)
+    Finset.univ_nonempty
+  have ld (a:Fin 4):2*(l.L (w a)).natDegree≤2*(l.L (w j)).natDegree:=
+    Nat.mul_le_mul_left _ (lim a (Finset.mem_univ _))
+  refine l.orth w hw _ ld (fun a=>(same a j).le) (t:=2*(l.L (w j)).natDegree) ?_ (fun _=>rfl) ?_
+  · intro a
+    apply natDegree_mul_le.trans
+    rw [natDegree_pow,natDegree_C,natDegree_pow];have:=ld a;omega
+  · have:=l.payMu51 (hw j)
+    omega
 end
 section
 def mask:Fin 4→ K[X]:= ![0,0,0,1]
@@ -176,9 +255,15 @@ theorem interpolate3 (k:l.a1=0∧l.c1=0)
    Rz (b:=b) z*l.weight y v+Rz (b:=b) y*l.weight v z+Rz (b:=b) v*l.weight z y=0:=by
   let w:Fin 4→ K:=![z,y,v,z]
   have hw (j:Fin 4):w j∈l.V:=by fin_cases j <;> simp [w,hz,hy,hv]
-  have md (j:Fin 4):(mask j).natDegree≤15886:=by fin_cases j <;> simp [mask]
+  have md (j:Fin 4):(mask j).natDegree≤0:=by fin_cases j <;> simp [mask]
   have zero:l.u2=0:=by simp [u2,k.1,k.2]
-  have eq:=(l.orth w hw mask md (by simp [zero])).bb
+  have ld (j:Fin 4):2*(l.L (w j)).natDegree≤20370:=by have:=l.ld _ (hw j);omega
+  have mc (j:Fin 4):(b.m (w j)).natDegree≤166830:=by have:=b.mdg (l.sub (hw j));omega
+  have eq:=(l.orth w hw mask ld mc md (by simp [zero]) (by
+    have wt:=(b.row _ (l.sub hz)).w.weight50
+    have st:=b.sameκ _ (l.sub hz)
+    rw [←(b.row _ (l.sub hz)).lh] at wt
+    omega)).bb
   rw [m0,m1,minor,minor] at eq
   simp [X0,X1,P0,P1,w,Rz,weight,Parts.BB,part,-map_pow] at eq ⊢
   linear_combination eq
@@ -252,13 +337,13 @@ def cross (z y:K):=b.A z*b.β y-b.A y*b.β z
 
 theorem cross_degree {z y:K} (hz:z∈b.W) (hy:y∈b.W)
     (le:(b.β y).natDegree≤(b.β z).natDegree):
-    (b.cross z y).natDegree≤81439+(b.β z).natDegree:=by
+    (b.cross z y).natDegree≤83420+(b.β z).natDegree:=by
   have e:b.cross z y=b.u z*b.β y-b.u y*b.β z:=by
     rw [cross,b.au hz,b.au hy];ring
   rw [e]
   apply (natDegree_sub_le _ _).trans
-  exact max_le (natDegree_mul_le.trans (Nat.add_le_add (b.udg hz) le))
-    (natDegree_mul_le.trans (Nat.add_le_add (b.udg hy) le_rfl))
+  exact max_le (natDegree_mul_le.trans (Nat.add_le_add (show (b.u z).natDegree≤83420 by have:=b.udg hz;omega) le))
+    (natDegree_mul_le.trans (Nat.add_le_add (show (b.u y).natDegree≤83420 by have:=b.udg hy;omega) le_rfl))
 
 theorem cross_inside {z y:K} (hz:z∈b.W) (hy:y∈b.W)
     (dn:b.cross z y≠0) (x:F) (ht:0< v4 i x b.T):

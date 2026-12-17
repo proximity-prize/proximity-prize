@@ -10,7 +10,7 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Core48.High {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z):
-    x 6≤6100:=by
+    x 6≤8200:=by
   unfold Core48.still Grows48 at ar
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1

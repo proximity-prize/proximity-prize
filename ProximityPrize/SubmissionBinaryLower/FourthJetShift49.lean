@@ -59,17 +59,39 @@ theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
     rw [eq];exact order_shift h x
   exact ⟨⟨R,un,sol,r.le.trans b⟩,rfl,r⟩
 
+/-- The two even nonconstant coefficients survive the change of centre. -/
+theorem profit_shift51 (g:Curve L) (gh:g.h=shiftBi x y q) (r:ℕ):
+    profit51 x r (q.coeff 4) (q.coeff 2) = profit51 0 r g.a g.b := by
+  have h (j:ℕ):(g.h.comp (X+C (C y))).coeff j=taylor x (q.coeff j):=by
+    rw [gh,shiftBi,comp_assoc,add_comp,C_comp,X_comp,←add_assoc,add_right_comm,
+      CharTwo.add_self_eq_zero,zero_add,comp_X,coeff_map]
+    simp [taylor_apply,add_comm]
+  have h4:=h 4
+  have h2:=h 2
+  have sq0:(X+C (C y))^2=X^2+(C (C y))^2:=CharTwo.add_sq _ _
+  have q4:(X+C (C y))^4=X^4+(C (C y))^4:=add_pow_char_pow _ _ 2 2
+  simp only [Curve.h,add_comp,mul_comp,pow_comp,C_comp,X_comp,sq0,q4,
+    coeff_add,coeff_C_mul,coeff_X_pow,←C_pow,coeff_C] at h4 h2
+  norm_num at h4 h2
+  have rot (P:L[X]):(taylor x P).rootMultiplicity 0=P.rootMultiplicity x:=by
+    by_cases z:P=0
+    · simp [z]
+    exact order_shift z x
+  have iff0 (P:L[X]):taylor x P=0↔P=0:=
+    ⟨fun e=>(taylorEquiv x).injective (by simpa using e),fun e=>by simp [e]⟩
+  simp only [profit51,h4,h2,iff0,rot]
+
 include s in
 theorem base (B:ℕ):
-    ∃d:Deck L,5*d.cost≤9425^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
+    ∃d:Deck L,5*d.cost+9425^2*profit51 x ((resultant p q 5 4).rootMultiplicity x) (q.coeff 4) (q.coeff 2)≤9425^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
       ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
         (q.eval P).rootMultiplicity x≤ B→
         d.reward (taylor x P)=9425*(q.eval P).rootMultiplicity x ∧
         d.count (taylor x P)≤(q.eval P).rootMultiplicity x:=by
   obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
-  obtain ⟨d,v,f⟩:=raw g hp B an rn
+  obtain ⟨d,v,f⟩:=raw51 g hp B an rn
   obtain ⟨a,c,_,_,m⟩:=translate d y
-  refine ⟨a,by rwa [c,←h],?_⟩
+  refine ⟨a,by rwa [c,profit_shift51 g gh,←h],?_⟩
   intro P qn e b
   obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
   rw [(m _).1,(m _).2,←r,←u]
@@ -79,7 +101,7 @@ include s in
 theorem make (n B:ℕ) (nn:n≤5)
     (pf:OrdinaryOrder (shiftBi x y p) n) (ph:OrdinaryOrder (shiftBi x y q) n)
     (ex:¬OrdinaryOrder (shiftBi x y p) (n+1)∨¬OrdinaryOrder (shiftBi x y q) (n+1)):
-    ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) ∧
+    ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (profit51 x ((resultant p q 5 4).rootMultiplicity x) (q.coeff 4) (q.coeff 2)) ∧
       (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70531) ∧
       ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
         (q.eval P).rootMultiplicity x≤ B→
@@ -91,7 +113,7 @@ theorem make (n B:ℕ) (nn:n≤5)
   have a:g.Core n:=⟨by rw [gf];exact pf,by rw [gh];exact ph,by rw [gf,gh];exact ex,nn⟩
   obtain ⟨d,v,j,f⟩:=g.mint n B a hp an rn
   obtain ⟨a,c,k,w,m⟩:=translate d y
-  refine ⟨a,by rw [Rate,c,←h];exact v,fun i l=>⟨k (j i l).1,w.trans (j i l).2⟩,?_⟩
+  refine ⟨a,by rw [Rate,c,profit_shift51 g gh,←h];exact v,fun i l=>⟨k (j i l).1,w.trans (j i l).2⟩,?_⟩
   intro P qn e b
   obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
   have y0:t.P.eval 0=0↔P.eval x=y:=by

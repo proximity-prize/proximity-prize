@@ -74,9 +74,9 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (hl:5534675≤ f.WF) (hu:f.WF < 5549999)
+    (hl:5242874≤ f.WF) (hu:f.WF < 5552374)
     (gap: ∀ P∈S,67801≤ G_val f.WF f.k (fits u P)):
-    S.card≤14520:=by
+    S.card≤14518:=by
   by_cases nonempty:S.Nonempty
   · obtain ⟨P₀,hP₀⟩:=nonempty
     have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetMark49
+import ProximityPrize.SubmissionBinaryLower.Sphere51Root
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2800000
@@ -68,10 +69,10 @@ theorem boost_earn (s:g.Sect B):
 
 include a in
 theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m):
-    5*(boost p n w hw).cost ≤
+    5*(boost p n w hw).cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b ≤
       9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(9425*n*w)):=by
   rw [boost,Deck.overlay_cost,p.cost]
-  have z:=p.budget f
+  have z:=p.budget51 f
   simp only [singleton,Deck.cost,Finset.sum_singleton]
   by_cases h:[0]∈p.deck.keys
   · rw [ite_eq_left h,a.key_head p h,mark,ite_eq_left h]
@@ -80,7 +81,7 @@ theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m):
   by_cases b:n=0
   · rw [b];simp;linarith
   have e:p.Empty:=fun s k=>h (a.head_mem p s k (by omega))
-  linarith [p.budget_empty f e hn a.pf a.ph a.top]
+  linarith [p.budget_empty51 f e hn a.pf a.ph a.top]
 end Curve
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end

@@ -17,12 +17,12 @@ open Fourth47
 def abTail48 (D:KerD45Data):Prop:=
   1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
      1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-     23848*(((tags47 D).card:ℤ)-D.n3) < 279381000000
+     23848*(((tags47 D).card:ℤ)-D.n3) < 279981000000
 
 def AbInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
   ∃f:Twin s,f.C0.derivative=0 ∧ ¬ CrossObjective6430 D ∧
   2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
-  1000*cost D+1310*(2*D.n0+D.n1)≤301747000+1195*D.n3∧D.gj 1≠0∧abTail48 D
+  1000*cost D+1310*(2*D.n0+D.n1)≤302400000+1195*D.n3∧D.gj 1≠0∧abTail48 D
 
 theorem AbInput47.nonzero {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
     D.gj 1≠0:=by
@@ -41,15 +41,15 @@ theorem AbInput47.high49 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
 private theorem ab_num47 (t n m v d:ℤ)
     (nn:0≤ n) (mn:0≤ m) (vn:0≤ v)
     (h:2097166+11*v≤7*t+8*(n+m))
-    (sh:1000*t+1310*(2*n+m)≤301747000+1195*v)
-    (no: ¬ 279071*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
-    t+n+m≤308600∧n+m≤12900∧v≤5750∧271600≤ d:=by
+    (sh:1000*t+1310*(2*n+m)≤302400000+1195*v)
+    (no: ¬ 279665*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
+    t+n+m≤311310∧n+m≤16790∧v≤7455∧263840≤ d:=by
   push Not at no
   refine ⟨?_,?_,?_,?_⟩ <;> linarith
 
 theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤308600)∧D.n0+D.n1≤12900 ∧
-    D.n3≤5750∧271600≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤311310)∧D.n0+D.n1≤16790 ∧
+    D.n3≤7455∧263840≤(denominator (D.gj 2)).natDegree:=by
   have high:=h.high49
   obtain ⟨_,_,bad,_,sh,_⟩:=h
   have nrow: ¬FourthRow47 D:=by
@@ -68,8 +68,8 @@ theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   exact ⟨b.1,by omega,by omega,by omega⟩
 
 theorem AbInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤309000)∧D.n0+D.n1≤13000 ∧
-    D.n3≤6100∧265000≤(denominator (D.gj 2)).natDegree:=by
+    ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤311310)∧D.n0+D.n1≤16790 ∧
+    D.n3≤7455∧263840≤(denominator (D.gj 2)).natDegree:=by
   have:=h.narrow
   omega
 

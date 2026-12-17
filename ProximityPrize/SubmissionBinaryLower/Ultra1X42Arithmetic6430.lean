@@ -190,7 +190,7 @@ private def cofactorDimension (q T H:ℕ) (W WF:ℤ):ℤ:=
     (((T:ℤ) - H+1)*2848003379413290 - q*6989310183664562145)
 
 private def margin (q H:ℕ) (W WF n₀ n₁ v:ℤ):ℤ:=
-  let T:=9128500*q
+  let T:=9127300*q
   sourceDimension q T W - cofactorDimension q T H W WF - 2*groupedCost q T H n₀ n₁ v
 
 private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
@@ -265,14 +265,14 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
     (lo:5242874≤WF) (hl:5242874≤WF) (hi:WF < 5872020) (k:I→ℕ) (cap: ∀ i,k i≤3)
     (gap:429000+0*orderCount k 3≤WF - 5242874+4*orderCount k 0+2*orderCount k 1):
     let W:=sourceWeight (WF - 5242874) (orderCount k 3)
-    let T:=9128500*q
+    let T:=9127300*q
     (∑ i,Fintype.card (Seeds (depth (k i)) 406 q T)) +
         Fintype.card (TotalSlots wY (W - WF) 405 q (T - H) 3667) <
       Fintype.card (TotalSlots wY W 406 q T 3672) +
         ∑ i,Fintype.card (Seeds (depth (k i) - k i) 405 q (T - H)):=by
   dsimp only
   let W:=sourceWeight (WF - 5242874) (orderCount k 3)
-  let T:=9128500*q
+  let T:=9127300*q
   change (∑ i,Fintype.card (Seeds (depth (k i)) 406 q T)) +
       Fintype.card (TotalSlots wY (W - WF) 405 q (T - H) 3667) <
     Fintype.card (TotalSlots wY W 406 q T 3672) +

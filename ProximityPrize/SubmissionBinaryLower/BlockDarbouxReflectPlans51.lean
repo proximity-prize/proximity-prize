@@ -80,7 +80,10 @@ theorem tagFour51 (x:Pin f w g P Az)
         ∀y∈U,let r:=u.tag47 y
              let z:=value51 D.f1 D.f0 d r
              (∀a,F.out r z a=0)∧paid k (F.one r z)∧paid k₂ (F.two r z))
-    (room:(l+1)*k+(i+1)*k₂< finrank K M):
+    (room:207*k< finrank K M)
+    (nc:n=124) (ic:i≤82) (lc:l≤96)
+    (cc:let D:=(x.d u.z u.hz.mem).D
+        ∀a,(F.shift (S51 D.f1 D.f0) a).c.natDegree≤110):
     let D:=(x.d u.z u.hz.mem).D
     ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤2*T.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g (10*n+60) T:=by
@@ -92,7 +95,7 @@ theorem tagFour51 (x:Pin f w g P Az)
     contradiction
   refine extractFour N (nativePlane51 D) hn (fun a=>(derivative_eq_zero_iff_sq a).mp)
     (D.f1_natDegree_eq.trans_le (by decide:4≤5)) D.f0_natDegree_le (U.image u.tag47) many
-    extra il ?_ ?_ F inj flat ?_ tc ac bc kp jp ?_ ?_ room
+    (by omega) nc.le ic lc ?_ ?_ F inj flat ?_ tc ac bc cc kp ?_ room
   · intro y hy
     obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
     exact u.tagD51 N x (sub hz)
@@ -105,9 +108,6 @@ theorem tagFour51 (x:Pin f w g P Az)
   · intro y hy
     obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
     exact (ok z hz).2.1
-  · intro y hy
-    obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
-    exact (ok z hz).2.2
 end
 section
 open Module
@@ -129,16 +129,16 @@ theorem tagSharp51 (x:Pin f w g P Az)
         ∀y∈U,let r:=u.tag47 y
              let z:=value51 D.f1 D.f0 d r
              (∀a,F.out r z a=0)∧paid k (F.one r z)∧paid k₂ (F.two r z))
-    (room:(l+1)*k+(i+1)*k₂< finrank K M)
-    (nc:n=124) (lc:l≤111)
+    (room:207*k< finrank K M)
+    (nc:n=124) (ic:i≤82) (lc:l≤96)
     (cc:let D:=(x.d u.z u.hz.mem).D
-        ∀a,(F.shift (S51 D.f1 D.f0) a).c.natDegree≤111):
+        ∀a,(F.shift (S51 D.f1 D.f0) a).c.natDegree≤110):
     let D:=(x.d u.z u.hz.mem).D
     ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤2*T.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g (10*n+60) T∧g.natDegree≤55∧A.natDegree≤124:=by
   let D:=(x.d u.z u.hz.mem).D
   have m:2*(40*n+315)<(U.image u.tag47).card:=by omega
-  obtain ⟨T,ts,tl,A,a,recov⟩:=u.tagFour51 N x U sub m extra il F inj flat tc ac bc kp jp ok room
+  obtain ⟨T,ts,tl,A,a,recov⟩:=u.tagFour51 N x U sub m extra il F inj flat tc ac bc kp jp ok room nc ic lc cc
   haveI:Nontrivial M:=finrank_pos_iff.mp (by omega:0< finrank K M)
   obtain ⟨v,vn⟩:=exists_ne (0:M)
   let Q:=F.shift (S51 D.f1 D.f0) v
@@ -148,8 +148,8 @@ theorem tagSharp51 (x:Pin f w g P Az)
     obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp (ts hy)
     exact (ok z hz).1 v
   have qa:Q.a.natDegree≤111:=(ac v).trans (by omega)
-  have qb:Q.b.natDegree≤111:=(bc v).trans lc
-  have qc:Q.c.natDegree≤111:=cc v
+  have qb:Q.b.natDegree≤111:=(bc v).trans (by omega)
+  have qc:Q.c.natDegree≤111:=(cc v).trans (by omega)
   have nz:Q.a=0→ Q.b=0→ Q.c=0→ Q.e≠0:=fun za zb zc ze=>vn (F.shiftInj _ inj v za zb zc ze)
   exact ⟨T,ts,tl,A,a,recov,recov.small (by omega) Q q (tc v) qa qb qc nz,
            (recov.boundB (by omega) Q q (tc v) nz).trans nc.le⟩
@@ -270,7 +270,7 @@ theorem tagLayoutSharp51 (x:Pin f w g P Az)
              let z:=value51 D.f1 D.f0 d r
              (∀a:V,F.out r z a.val=0)∧paid k (fun a:V=>F.one r z a.val) ∧
              paid k₂ (fun a:V=>F.two r z a.val))
-    (room:(b.l+1)*k+(b.i+1)*k₂< finrank K V) (nc:b.ceiling=124) (lc:b.l≤111):
+    (room:207*k< finrank K V) (nc:b.ceiling=124) (ic:b.i≤82) (lc:b.l≤96) (yc:b.col 1≤110):
     let D:=(x.d u.z u.hz.mem).D
     ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤2*T.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g (10*b.ceiling+60) T∧g.natDegree≤55∧A.natDegree≤124:=by
@@ -287,7 +287,7 @@ theorem tagLayoutSharp51 (x:Pin f w g P Az)
   have n:=nativePlane51 D
   have hd:=D.f1_natDegree_eq.le
   have fd:=D.f0_natDegree_le
-  refine u.tagSharp51 N x U sub many extra il Fv ?_ ?_ ?_ ?_ ?_ kp jp ok room nc lc ?_
+  refine u.tagSharp51 N x U sub many extra il Fv ?_ ?_ ?_ ?_ ?_ kp jp ok room nc ic lc ?_
   · intro a ha hb hc he
     exact Subtype.ext (b.faithful (p.r u.z) μ n hn u.hz.rn a.val ha hb hc he)
   · exact fun a=> b.flat (p.r u.z) μ n a.val
@@ -295,7 +295,7 @@ theorem tagLayoutSharp51 (x:Pin f w g P Az)
   · exact fun a=> b.ac (p.r u.z) μ a.val hd fd
   · exact fun a=> b.bc (p.r u.z) μ a.val hd fd
 
-  · exact fun a=> b.cc (p.r u.z) μ a.val hd fd nc.le
+  · exact fun a=> b.cc (p.r u.z) μ a.val hd fd ic yc
 #print axioms tagLayoutSharp51
 end
 section
@@ -445,7 +445,7 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by
    intro D
-   obtain ⟨Q,k,j,ws,dd,rr,ww,mm,ce,iq,lq,kp,jp,p₀,p₁,p₂,rk⟩:=offer
+   obtain ⟨Q,k,j,ws,dd,rr,ww,mm,ce,iq,lq,cc,kp,jp,p₀,p₁,p₂,rk⟩:=offer
    obtain ⟨m,md,tt⟩:=u.travel44 N x ch U sub A E' divs
    let ι:=algebraMap K L
    let a:=mapRingHom ι
@@ -456,10 +456,10 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
    let V:Submodule K (Q.space K):=Q.projSub W
    have le:finrank L W≤ finrank K V:=Q.projSub_bound W
    rw [Layout.dim] at wd
-   have rank:(Q.l+1)*k+(Q.i+1)*j< finrank K V:=by omega
+   have rank:207*k< finrank K V:=by omega
    have extra:Q.l+4*Q.ceiling<(U.image u.tag47).card:=by omega
    rw [show 1300=10*Q.ceiling+60 by omega]
-   refine u.tagLayoutSharp51 N x Q m V U sub many extra kp jp ?_ rank ce (by omega)
+   refine u.tagLayoutSharp51 N x Q m V U sub many extra kp jp ?_ rank ce (by omega) (by omega) cc
    intro _ _ y hy
    have mt:Nonempty (Travel51 d D.f1 D.f0 (p.r u.z) m (E' y) (u.tag47 y)
        Q.D Q.ws Q.R Q.W):=by
@@ -490,9 +490,9 @@ theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
     (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
     (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-    (e:E₀+3*1478901=4*1048575+cost (x.d u.z u.hz.mem).D)
-    (s:S₀+Debt=44*1478901+8*E₀) (sd:Debt≤20000)
-    (tr:5*1478901+2*E₀+Debt≤ T+120000) (tmax:T≤12000000)
+    (e:E₀+3*1478821=4*1048575+cost (x.d u.z u.hz.mem).D)
+    (s:S₀+Debt=44*1478821+8*E₀) (sd:Debt≤30000)
+    (tr:5*1478821+2*E₀+Debt+34*v.t.natDegree≤ T+100000) (tmax:T≤12000000)
     (tax:145*(P₀.cost+R₀.cost)+263*(P₁.cost+R₁.cost)+408*408*Debt≤408*(foldBill44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree+
       reserve44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z)))
     (pay₀:let D:=(x.d u.z u.hz.mem).D
@@ -500,7 +500,7 @@ theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
               (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ S₀ T)
     (pay₁:let D:=(x.d u.z u.hz.mem).D
           ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
-              (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478901+2*E₀)) T):
+              (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478821+2*E₀)) T):
     let D:=(x.d u.z u.hz.mem).D
     ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
       ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by

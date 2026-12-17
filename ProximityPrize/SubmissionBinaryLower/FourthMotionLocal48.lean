@@ -57,12 +57,12 @@ theorem local_4742_2071:
     rankKerD 4742 2071=37896947467∧localMoment 4742 2071=148033728618068:=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
-theorem local_5866_2072:
-    rankKerD 5866 2072=60211384443∧localMoment 5866 2072=279667585901228:=
+theorem local_5738_2072:
+    rankKerD 5738 2072=57407706427∧localMoment 5738 2072=261806237276204:=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
-theorem local_5863_2071:
-    rankKerD 5863 2071=60120518000∧localMoment 5863 2071=279104058361822:=
+theorem local_5735_2071:
+    rankKerD 5735 2071=57319651120∧localMoment 5735 2071=261269784301790:=
   B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 
 end Motion48

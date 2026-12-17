@@ -89,26 +89,27 @@ noncomputable section
 
 /-- Sufficient inequalities for a common coefficient layout in the folded branch. -/
 structure Funds44 (t b z ix:ℕ):Prop where
-  tlo:295000≤t
-  thi:t≤303000
-  blo:b≤1300
-  zlo:z≤500
-  ilo:ix≤500
-  gain:660144287+18984*b+49309*z+21385*ix+800000≤2281*t
+  tlo:287600≤t
+  thi:t≤305000
+  blo:b≤1650
+  zlo:z≤900
+  ilo:ix≤900
+  mix:b+z≤1800
+  gain:662159207+19208*b+46453*z+21441*ix+800000≤2337*t
 
 def Offer44 (t b z ix S T c:ℕ):Prop:=
   ∃ (q:Layout) (k jp:ℕ),
     q.ws=1048575+b+2*z+ix∧q.D=b+z ∧
     q.R=q.ws+(4*1048575+t+4*z)∧q.W=q.ws+3*(4*1048575+t+4*z)-2 ∧
-    q.M=65∧q.ceiling=124∧q.i=82∧q.l=96 ∧
+    q.M=65∧q.ceiling=124∧q.i=82∧q.l=96∧q.col 1≤110 ∧
     0< k∧0< jp∧2*q.L+12*q.D<2*S ∧
     2*q.L+12*q.D<2*(k+(S-T))+q.W+3*q.D ∧
     2*q.L+12*q.D<2*(jp+(S-2*T))+2*(q.W+3*q.D) ∧
-    (q.l+1)*k+(q.i+1)*jp+c< q.count
+    207*k+c<q.count
 
 def foldBill44 (t b:ℕ):=10888410304+1080*t-2400*b
 
-def reserve44 (t b z ix:ℕ):=(2281*t-(660144287+18984*b+49309*z+21385*ix+2))/2
+def reserve44 (t b z ix:ℕ):=(2337*t-(662159207+19208*b+46453*z+21441*ix+2))/2
 
 namespace Funds44
 
@@ -122,19 +123,19 @@ private def pp (t b z ix S:ℕ) (j:Fin 4) (k:Fin 2):ℕ:=
   (2*S-2+(13*j.val+5*k.val)*(b+z)-
     (2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix))/2
 
-private theorem fit (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000)
+private theorem fit (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000)
     (j:Fin 4) (k:Fin 2):nn j k*(ws b z ix-2*(b+z))≤ pp t b z ix S j k:=by
-  rcases f with ⟨ta,tb,bb,zz,ii,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
   fin_cases j <;> fin_cases k <;> norm_num [nn,pp,W,R,ws] <;> ring_nf <;> omega
 
-private theorem pay (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000)
+private theorem pay (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000)
     (j:Fin 4) (k:Fin 2):
     2*pp t b z ix S j k+2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix ≤
     2*(S-1-6*(b+z))+12*(b+z)+(13*j.val+5*k.val)*(b+z):=by
-  rcases f with ⟨ta,tb,bb,zz,ii,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
   fin_cases j <;> fin_cases k <;> norm_num [pp,W,R,ws] <;> ring_nf <;> omega
 
-private def lay (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000):Layout where
+private def lay (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):Layout where
   D:=b+z
   ws:=ws b z ix
   R:=R t b z ix
@@ -144,14 +145,14 @@ private def lay (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000):Layou
   n:=nn
   P:=pp t b z ix S
   wide:=by have:=f.blo;unfold ws;omega
-  room:=by rcases f with ⟨ta,tb,bb,zz,ii,h⟩;unfold W;omega
+  room:=by rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩;unfold W;omega
   den:=by intro j k;fin_cases j <;> fin_cases k <;> decide
   fit:=fit f s
   pay:=pay f s
 
-private theorem dim (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000):
-    (lay f s).ceiling=124∧(lay f s).i=82∧(lay f s).l=96:=by
-  exact ⟨rfl,rfl,rfl⟩
+private theorem dim (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):
+    (lay f s).ceiling=124∧(lay f s).i=82∧(lay f s).l=96∧(lay f s).col 1≤110:=by
+  exact ⟨rfl,rfl,rfl,by change 110 ≤ (110:ℕ);exact le_rfl⟩
 
 private def fee (t b z ix:ℕ):=30349954124+24836*b+53780*z+1824*t+21648*ix
 
@@ -170,7 +171,7 @@ private theorem cents (N U S V C:ℕ):
   have z:=(show ∀ x y:ℕ,x≤ x-y+y from by omega) ((N+1)*((2*S-2+V-C)/2+1)) (((N+1)*N/2)*U)
   linarith only [y,z]
 
-private theorem cells (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000):
+private theorem cells (f:Funds44 t b z ix) (s:65068124+8*t≤ S+8*242163+120000):
     816*S≤2*(lay f s).count+fee t b z ix:=by
   have each (j:Fin 4) (k:Fin 2):2*(nn j k+1)*S+(nn j k+1)*((13*j.val+5*k.val)*(b+z))
       ≤2*cell (lay f s) j k+(nn j k+1)*(1+(2*65*(b+z)+j.val*W t b z ix+k.val*R t b z ix))
@@ -192,19 +193,19 @@ private theorem cells (f:Funds44 t b z ix) (s:65071644+8*t≤ S+8*242403+120000)
   linarith only [bu,a00,a01,a10,a11,a20,a21,a30,a31]
 
 private def amt (t b z ix T:ℕ):=2*T-(W t b z ix+3*(b+z))
-private theorem positive (f:Funds44 t b z ix) (tr:7394505+2*t≤ T+484806+120000):
+private theorem positive (f:Funds44 t b z ix) (tr:7394105+2*t≤ T+484326+120000):
     2≤ amt t b z ix T:=by
-  rcases f with ⟨ta,tb,bb,zz,ii,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
   unfold amt W
   omega
 
 private theorem offer {c:ℕ} (f:Funds44 t b z ix)
-    (s:65071644+8*t≤ S+8*242403+120000)
-    (tr:7394505+2*t≤ T+484806+120000)
-    (room:2*c+263*amt t b z ix T+fee t b z ix<816*S):Offer44 t b z ix S T c:=by
-  obtain ⟨ht,hi,hl⟩:=dim f s
+    (s:65068124+8*t≤ S+8*242163+120000)
+    (tr:7394105+2*t≤ T+484326+120000)
+    (room:2*c+207*amt t b z ix T+fee t b z ix<816*S):Offer44 t b z ix S T c:=by
+  obtain ⟨ht,hi,hl,hc⟩:=dim f s
   have hk:=positive f tr
-  refine ⟨lay f s,amt t b z ix T/2,amt t b z ix T,rfl,rfl,rfl,?_,rfl,ht,hi,hl,
+  refine ⟨lay f s,amt t b z ix T/2,amt t b z ix T,rfl,rfl,rfl,?_,rfl,ht,hi,hl,hc,
     by omega,by omega, ?_, ?_, ?_, ?_⟩
   · change W t b z ix=ws b z ix+3*(4*1048575+t+4*z)-2
     unfold W ws
@@ -224,20 +225,19 @@ private theorem offer {c:ℕ} (f:Funds44 t b z ix)
     have:=f.zlo
     have:=f.tlo
     omega
-  · rw [hl,hi]
-    have:=cells f s
+  · have:=cells f s
     omega
 
-theorem offers (f:Funds44 t b z ix) (e:E+3*1478901=4*1048575+t)
-    {Debt:ℕ} (s:S+Debt=44*1478901+8*E) (sd:Debt≤20000) (tr:5*1478901+2*E+Debt≤ T+120000)
+theorem offers (f:Funds44 t b z ix) (e:E+3*1478821=4*1048575+t)
+    {Debt:ℕ} (s:S+Debt=44*1478821+8*E) (sd:Debt≤30000) (tr:5*1478821+2*E+Debt+34*z≤ T+100000)
     (cost:145*c₀+263*c₁+408*408*Debt≤408*(foldBill44 t b+reserve44 t b z ix)):
-    Offer44 t b z ix S T c₀∨Offer44 t b z ix (S+T-(5*1478901+2*E)) T c₁:=by
-  have ht:7394505+2*t≤ T+484806+120000:=by omega
-  by_cases a:2*c₀+263*amt t b z ix T+fee t b z ix<816*S
+    Offer44 t b z ix S T c₀∨Offer44 t b z ix (S+T-(5*1478821+2*E)) T c₁:=by
+  have ht:7394105+2*t≤ T+484326+120000:=by omega
+  by_cases a:2*c₀+207*amt t b z ix T+fee t b z ix<816*S
   · exact Or.inl (offer f (by omega) ht a)
   refine Or.inr (offer f (by omega) ht ?_)
   have:=positive f ht
-  rcases f with ⟨ta,tb,bb,zz,ii,h⟩
+  rcases f with ⟨ta,tb,bb,zz,ii,bz,h⟩
   unfold foldBill44 reserve44 at cost
   unfold amt W at this
   unfold fee amt W at a ⊢
@@ -325,56 +325,4 @@ end Sections51
 
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
-end
-section
-set_option Elab.async false
-set_option autoImplicit false
-set_option maxHeartbeats 5000000
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51
-theorem tightPrice44 (t n m v e b u z i a J l gap hG:ℤ)
-    (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
-    (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a) (hm:a≤ i)
-    (jp:0≤ J) (jn:J≤ m) (jt:J≤ z) (ln:0≤ l) (lm:l≤ n) (gn:0≤ gap)
-    (big:2097163+11*v≤ 7*t+8*(n+m))
-    (small:1000*t+1310*(2*n+m)≤ 301747000+1195*v)
-    (cap:12*b+3*u+18*z+18*i+2*a+11*v+5*J+5*hG≤7*t-2097166+8*(n+m))
-    (off:ℤ) (op:0≤ off)
-    (wide:12*b+3*u+18*z+18*i+2*a+10*v+off+5*J+5*hG≤7*t-2097166+8*(n+m))
-    (du:u≤ b) (jG:J≤ hG) (gT:hG≤ z)
-    (τ E tags:ℤ)
-    (tl:1000000*t+2417031*n+1208394*m-1109437*v-74473*τ+23848*(tags-v)<279381000000)
-    (dτ:τ≤ t) (dE:E≤7*t-2097166+8*(n+m)-8*v) (hE:3*v≤ E)
-    (t0:0≤ tags) (foldcredit:36≤ b→295000≤ t→t≤303000→b≤1300→z≤500→i≤500 →
-       t+2*n+m≤362403 →
-       660144287+18984*b+49309*z+21385*i+800000≤2281*t →
-       660144287+18984*b+49309*z+21385*i+2 +
-         2*(408*(22*(n+J)+8*(u+z)+z+5)+2400*v+1400*off+2400*i+100000)≤2281*t+6000*z+1200*u →
-       22*(n+J)+8*(u+z)+z+5≤19800 →
-       22*(n+J)+8*(u+z)+z+5+t+4*n+2*m+2*J+4*b+u+z≤120000+242403 →
-       2400*t+62400*n+13320*m+51042*b+51042*z+30281*i+36200*J<808397425 →
-       98000*t+217438*n+155720*m+2000*tags+16000*off <
-         29673347000+148000*v+94500*b+148500*z+120250*i+19000*u+18282*J →
-       101385*t+246478*n+165208*m+2000*tags+16000*off+1270*J <
-         30713686000+148000*v+66000*b+120000*z+113795*i+19000*u →
-       10315670+6*τ<37*t+51*E+57*(n+m)+12*tags)
-    (gate:(100000000*t+92870000*n+130230000*m+241260000*J+150200000*z+165600000*i+84298*(7624*l)≤
-      30172200000000+120220000*v∧b≤36) ∨
-      (100000000*t+92870000*n+130230000*m+212460000*J+139000000*z+149000000*i+84298*(7624*l)≤
-      30172200000000+120220000*v∧gap=b) ∨
-      (36≤ b∧100000000*t+92870000*n+130230000*m+241260000*J+150200000*z+165600000*i+
-      84298*(7624*l+6640*b-5312*gap)≤ 30172200000000+120220000*v+5050000000+415600000*b)):
-    325223020740072-1085524375*t-3997480318*n-1214000000*m+1302626789*v+
-      7000000*(n+m+v)+8223387500*b+9665000000*z+8578710000*i+1086000000*u+
-      8451200000*(240+l+J)≤ 1352000000*(z-hG)+5100000000000+12460000000*gap+2783000000*J:=by
-  rcases gate with ⟨g,h⟩|⟨g,h⟩|⟨h,g⟩
-  · linarith
-  · linarith
-  · by_contra ng
-    have:=foldcredit h (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith) (by linarith)
-    linarith
-
-#print axioms tightPrice44
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51
 end

@@ -49,7 +49,7 @@ variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     (ok:∀y∈U,u.Admit B g y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
@@ -57,15 +57,15 @@ theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
     {o d:ℕ} {tax:K→ℕ} (plan:Plan u x V o d tax) (us:U⊆V)
     (no:∀y∈U,¬Bill u x U₀ ix y):
-    FamilyPayment u₀ u₁ q U P Az (1650000000000000000*q):=by
-  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>7624*mass g Az y+tax y)
+    FamilyPayment u₀ u₁ q U P Az (3130000000000000000*q):=by
+  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6224*mass g Az y+tax y)
     (Finset.card_pos.mp (by omega))
   have a:=plan.1 y (us hy)
   have lm:mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
     obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw [←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
     rw [e]
     exact mass_low Az
-  have pass:Pulse48 (x.d u.z u.hz.mem).D v.t (7624*mass g Az y+tax y) o d:=by
+  have pass:Pulse48 (x.d u.z u.hz.mem).D v.t (6224*mass g Az y+tax y) o d:=by
     by_contra ng
     apply no y hy
     refine led.offer _ _ lm ?_
@@ -76,7 +76,7 @@ theorem escape (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     rcases plan.2 with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
     · simp
     · exact ⟨le_rfl,le_rfl,a⟩
-  have bd:7624*mass g Az y+tax y≤7624*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
+  have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
   have safe:=led.active _ _ lm (no y hy) _ _ _ ck.1 ck.2.1 bd pass
   obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass bd ck.1 ck.2.1
   refine payment u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) sz p0 ed dd o d C

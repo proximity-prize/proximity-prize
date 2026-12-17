@@ -39,7 +39,7 @@ namespace Family47
 variable {S : Finset K} {q : ℕ} {f:Family47 S q}
 
 theorem Hard.bands50 (hard:f.Hard) (wide:f.Wider) :
-    Nonempty (f.Bands 309000 265000 0) ∧ ∀ z∈S,f.b z≠0 := by
+    Nonempty (f.Bands 312200 257830 0) ∧ ∀ z∈S,f.b z≠0 := by
   obtain ⟨_,_,r,w⟩ := hard
   have ln : r.l≠0 := right_ne_zero_of_mul (show f.H*r.l≠0 by rw [r.hl];exact ndomN)
   have hn := congrArg natDegree r.hl
@@ -223,11 +223,11 @@ structure GRecord47 {D : KerD45Data} (s : KerD45Syzygy D) where
   data : A.TerminalData B r
   variation : gterm47 A B<0
   volume : 2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 59000
+    2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 63900
   joint : 3*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
       6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
       8*((D.n0:ℤ)+(D.n1:ℤ))+
-      5*((D.W_F:ℤ)-5242874+D.n0+D.n1) ≤ 1722303
+      13*((D.W_F:ℤ)-5242874+D.n0+D.n1) ≤ 4194303
 
 theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
   obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
@@ -747,7 +747,7 @@ def nz (z : K) := g.t*f.msg z+f.H*g.hz z
 theorem tn : g.t≠0 := by
   intro h
   exact s.dn (by rw [g.dn,h,zero_pow (by decide : 2≠0)])
-theorem td : g.t.natDegree≤618000 := by
+theorem td : g.t.natDegree≤624400 := by
   have b := s.dd
   rw [g.dn,natDegree_pow] at b
   omega
@@ -756,7 +756,7 @@ theorem uz_sq (z : K) : s.uz z=(g.hz z)^2 := by
 theorem nz_sq (z : K) : part s.U (C (z^q)^2)=(g.nz z)^2 := by
   rw [s.u_part,g.dn,show part s.u (C (z^q)^2)=(g.hz z)^2 from g.uz_sq z,
     nz,add_pow_char (g.t*f.msg z) (f.H*g.hz z) 2,mul_pow,mul_pow,msg]
-theorem nd (z : K) : (g.nz z).natDegree≤1669149 := by
+theorem nd (z : K) : (g.nz z).natDegree≤1672974 := by
   have b := part_deg s.ud (z^q) 2
   rw [g.nz_sq,natDegree_pow] at b
   omega
@@ -809,12 +809,12 @@ variable {f} (s : f.Span47)
 
 theorem msg_bound (t B H N y h zz : K[X])
     (m1 : H^2∣zz+(H*B*y).derivative) (e : N=t*y+H*h)
-    (td : t.natDegree≤618000) (bd : B.natDegree≤309000)
-    (hd : 2084152≤ H.natDegree) (hu : H.natDegree≤2097152)
-    (nd : N.natDegree≤1669149) (zd : zz.natDegree≤3454724)
+    (td : t.natDegree≤624400) (bd : B.natDegree≤312200)
+    (hd : 2080362≤ H.natDegree) (hu : H.natDegree≤2097152)
+    (nd : N.natDegree≤1672974) (zd : zz.natDegree≤3457924)
     (zflat : zz.derivative=0) :
     ∃R:K[X], R.derivative=0 ∧ H^2*R=t^2*zz+(H*B*t*N).derivative ∧ t∣R+t.derivative*B*h ∧
-      (R≠0 → R.natDegree+95000≤ t.natDegree) := by
+      (R≠0 → R.natDegree+78400≤ t.natDegree) := by
   obtain ⟨P,ep⟩ := m1
   have hn : H≠0 := by intro k;rw [k,natDegree_zero] at hd;omega
   have eq : H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative := by
@@ -852,7 +852,7 @@ theorem msg_bound (t B H N y h zz : K[X])
 namespace Square
 variable {s} (g : s.Square) (r : f.Rich)
 def Mz (z : K) := L g.κ (r.l*s.wz z)
-theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+809156≤2*g.t.natDegree := by
+theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+781196≤2*g.t.natDegree := by
   refine cubic_deg g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
     g.kd g.mh ?_ (part_deg s.vd (z^q) 4) r.ld mn
   rw [←r.hl]

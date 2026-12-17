@@ -637,37 +637,37 @@ set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 
-theorem price520 (t n m v b z i u J tags off e G j budget:ℝ)
+theorem price520 (t n m v b z i u J tags e G j budget:ℝ)
    (tl:0≤ t) (nl:0≤ n) (ml:0≤ m) (il:0≤ i) (jl:0≤ J)
    (el:e=13∨e=14∨e=15) (gl:0≤ G)
    (ge:13< e→ e*(1048575+i)≤ j)
    (jhi:j+1≤2*G+3*(4*(1048575+i)+t)+(1048575+i))
-   (a:98000*t+217438*n+155720*m+2000*tags+16000*off <
-         29673347000+148000*v+94500*b+148500*z+120250*i+19000*u+18282*J)
-   (c:101385*t+246478*n+165208*m+2000*tags+16000*off+1270*J <
-         30713686000+148000*v+66000*b+120000*z+113795*i+19000*u)
-   (be:budget≤29*(u+5*i+z)+13*z+
-         16*(7*t-2097166+8*(n+m)-11*v-(12*b+3*u+18*z+18*i)-5*J)+2*tags+16*off+28*v)
+   (a:98000*t+155720*n+131003*m+2000*tags+43435*J <
+         29668410000+148000*v+78500*b+129500*z+120250*i)
+   (c:101390*t+165208*n+130938*m+2000*tags+82540*J <
+         30708800000+148000*v+50000*b+101000*z+113795*i)
+   (be:budget≤48*(u+z)+145*i+13*z+16*b+
+         16*(7*t-2097166+8*(n+m)-11*v-(12*b+3*u+18*z+18*i)-5*J)+2*tags+28*v)
    (pay:∀q:ℝ,q=13/2∨q=7 →
     let w:=1048575+i
     let H:=4*w+t
     let r:=b+z
-    6*q*(H+4*r+(q*141/200-3)*(1478901-2*n-J-m))-3*q^2*(w+2*r) ≤
-      budget-(29-3*(q*141/200)^2)*(2097152-n-m)-
+    6*q*(H+4*r+(q*141/200-3)*(1478821-n-2*J))-3*q^2*(w+2*r) ≤
+      budget+(if q=13/2 then 37 else 47)*m-(29-3*(q*141/200)^2)*(2097152-n-m)-
        (38/3+4*q*(1-141/200)-2*e/3)*G+(e*H+4*j-4*e*w)+1500+G/5000):
     False:=by
    rcases el with eq|eq|eq <;> subst e
    · have w:=pay _ (.inl rfl)
-     dsimp only at w
+     norm_num at w
      linarith only [w,a,be,jhi,nl,ml,jl,gl]
    · have w:=pay _ (.inr rfl)
-     dsimp only at w
+     norm_num at w
      have x:=ge (by norm_num)
-     linarith only [w,c,be,jhi,x,nl,ml,gl]
+     linarith only [w,c,be,jhi,x,nl,ml,gl,il,tl,jl]
    · have w:=pay _ (.inr rfl)
-     dsimp only at w
+     norm_num at w
      have x:=ge (by norm_num)
-     linarith only [w,c,be,jhi,x,nl,ml,gl,il,tl]
+     linarith only [w,c,be,jhi,x,nl,ml,gl,il,tl,jl]
 #print axioms price520
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -682,8 +682,8 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 
 theorem scale519 (z n w H G q p N A r budget:ℝ)
    (zl:13/2≤ z) (zu:z≤7) (nn:2000000≤ n) (wl:0≤ w) (hl:0≤ H)
-   (hu:H≤4500000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-   (al:0≤ A) (au:A≤1478901) (ru:r≤1800)
+   (hu:H≤4505000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+   (al:0≤ A) (au:A≤1478821) (ru:r≤1800)
    (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
    (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*(z*141/200-3)*p-
     3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):

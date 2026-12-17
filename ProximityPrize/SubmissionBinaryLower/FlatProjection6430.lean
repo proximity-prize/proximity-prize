@@ -37,7 +37,7 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
     (pole:2*a+4*ρ≤ max k e)
     (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
     (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a):
-    286762*1000000≤1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z:=by
+    287465*1000000≤1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z:=by
   rcases le_max_iff.mp pole with h|h <;> rcases cmp with h'|h' <;> linarith
 
 theorem flat_objective6430 {D:KerD45Data}
@@ -49,7 +49,7 @@ theorem flat_objective6430 {D:KerD45Data}
     (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
     (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨

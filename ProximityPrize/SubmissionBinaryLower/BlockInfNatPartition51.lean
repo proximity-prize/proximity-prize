@@ -56,7 +56,7 @@ def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (V:Finset K) (o d β:ℕ) (tax:K→�
    (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u∧β=0 ∧
     ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
 
-theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5552000) {U:Finset K} {B:K→ K[X]}
+theorem prepare51 (hq:q=1∨q=2) (wh:g.WF≤5556000) {U:Finset K} {B:K→ K[X]}
     (ok:∀y∈U,u.Admit B g y):
     ∃V⊆U,U.card≤ V.card+30000000 ∧ ∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x V o d β tax:=by
   by_cases z:(p.r₀*p.r₁).derivative=0
@@ -84,7 +84,7 @@ variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     (ok:∀y∈U,u.Admit B g y)
     (sz:100000000000≤ U.card)
     (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
@@ -94,8 +94,8 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
     {o d β:ℕ} {tax:K→ℕ} (plan:Plan51 u x V o d β tax) (us:U⊆V)
     (no:∀y∈U,¬Bill u x U₀ ix y):
-    FamilyPayment u₀ u₁ q U P Az (1650000000000000000*q):=by
-  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>7624*mass g Az y+tax y)
+    FamilyPayment u₀ u₁ q U P Az (3130000000000000000*q):=by
+  obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6224*mass g Az y+tax y)
     (Finset.card_pos.mp (by omega))
   obtain ⟨bl,flat,price,plan⟩:=plan
   have a:=price y (us hy)
@@ -103,7 +103,7 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw [←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
     rw [e]
     exact mass_low Az
-  have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (7624*mass g Az y+tax y) o d ix β:=by
+  have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (6224*mass g Az y+tax y) o d ix β:=by
     by_contra ng
     apply no y hy
     refine led.offer _ _ lm ?_
@@ -116,7 +116,7 @@ theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
     rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
     · simp
     · exact ⟨le_rfl,le_rfl,a⟩
-  have bd:7624*mass g Az y+tax y≤7624*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
+  have bd:6224*mass g Az y+tax y≤6224*(x.d u.z u.hz.mem).D.n0+6640*d:=by omega
   have safe:=led.active _ _ lm (no y hy)
   obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass bd ck.1 ck.2.1
   have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
@@ -138,11 +138,11 @@ variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     (ok:∀y∈U,u.Admit B g y)
     (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
     : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-        FamilyPayment u₀ u₁ q E P Az (1650000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
+        FamilyPayment u₀ u₁ q E P Az (3130000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
   by_cases large:110000000000≤ U.card
   case neg=>
     exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,

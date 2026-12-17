@@ -30,7 +30,7 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
     (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
     (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
     (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
-    (s:ℤ) (B:ℕ) (sl:s≤516) (ts:Graph47.Ledger.tier D s B)
+    (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=137000000000000000)
     (excl50:Finset I) (cn:excl50.card=D.n0) (zero:∀i∈excl50,D.k i=0)
     (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
       (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧

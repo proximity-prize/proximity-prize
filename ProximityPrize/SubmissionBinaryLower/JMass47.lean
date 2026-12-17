@@ -64,6 +64,7 @@ end NewGrid
 
 structure Caps47 (H z y m:ℤ):Prop extends Caps46 H z y m where
   level64_47:H=64→(y≤8320∧5*m≤8192+3*y)∨65536+z≤8*y
+  level32_51:H=32→y≤15744→384*m≤2097152+16*z+131*y
 
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq47 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
@@ -80,7 +81,7 @@ theorem caps47 (A:NativeAlphaData s p q R T)
     Caps47 ((2^j:ℕ):ℤ) (B.den.natDegree:ℤ) (U.natDegree:ℤ)
       (Mass (A.secondG B) U sites):=by
   intro U
-  refine ⟨caps46 A B j J e jn en gd ed num sites,?_⟩
+  refine ⟨caps46 A B j J e jn en gd ed num sites,?_,?_⟩
   · intro hh
     have h6:j=6:=pow_eq47 _ 6 hh
     subst j
@@ -100,6 +101,26 @@ theorem caps47 (A:NativeAlphaData s p q R T)
     by_cases md:S.U.natDegree<4480
     · have:=bound _ (f.witness (mid47 f (by omega) md))
       omega
+    omega
+  · intro hh hy
+    have h5:j=5:=pow_eq47 _ 5 hh
+    subst j
+    obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+      (by decide) (linear_degree emb low5 6 (by decide) (by decide +kernel)) split5
+    change S.U.natDegree=U.natDegree at dy
+    change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+    have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
+    by_cases sm:S.U.natDegree≤8192
+    · have:=bound _ (f.witness (f.direct _ le_rfl))
+      omega
+    have j0:S.J.natDegree=S.e.natDegree+16384:=f.jd
+    let c:=S.e.natDegree+S.U.natDegree/128
+    let M:=(S.J.natDegree+S.U.natDegree+3*c)/3
+    have q:=f.smallSquare c (3*c) M
+      (by unfold c;omega) (by unfold c;omega) (by unfold c;omega)
+      (by decide) (by unfold M;omega) (by omega)
+    have:=bound _ (f.witness q)
+    unfold M c at this
     omega
 
 end

@@ -77,7 +77,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (hl:5549999≤ f.WF) (hu:f.WF < 5872020)
+    (hl:5552374≤ f.WF) (hu:f.WF < 5872020)
     (gap: ∀ P∈S,67801≤ G_val f.WF f.k (fits u P)):
     S.card≤12758:=by
   by_cases nonempty:S.Nonempty
@@ -131,11 +131,11 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     (deg: ∀ P∈S,P.natDegree≤ wY)
     (many: ∀ P∈S,A≤(fits u P).card)
     (roots: ∀ P∈S,evalContact F₀ P=0)
-    (gap: ∀ P∈S,(if f.WF < 5534675 then 64601 else 67801)≤ G_val f.WF f.k (fits u P)):
+    (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 64601 else 67801)≤ G_val f.WF f.k (fits u P)):
     S.card≤16000:=by
-  by_cases h0:f.WF < 5534675
-  · exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_pos h0] using gap)).trans (by decide)
-  by_cases h1:f.WF < 5549999
+  by_cases h0:BLarge0X42.shortBand f.WF f.k
+  · exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
+  by_cases h1:f.WF < 5552374
   · exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
   exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
 

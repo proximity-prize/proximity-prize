@@ -348,15 +348,14 @@ include N in
 theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     (root : ∀ a : K[X],a.derivative=0 → ∃ z,a=z^2)
     (hm:h.natDegree≤ m) (fm:f.natDegree≤ m)
-    (s:Finset E) (many : 2*(40*n+63*m)< s.card) (extra:l+4*n< s.card) (il:i≤ l)
+    (s:Finset E) (many : 2*(40*n+63*m)< s.card) (extra:207≤s.card) (ip:n≤206)
     (dy : ∀y∈s,V(y) f=V(y) h*d.d1 y)
     (P:M→ Block K)
     (inj : ∀u,(P u).a=0→(P u).b=0→(P u).c=0→(P u).e=0→ u=0)
     (q:∀u,(P u).holds h d s) (tc:∀u,(P u).cap n)
-    (ac:∀u,(P u).a.natDegree≤ i) (bc:∀u,(P u).b.natDegree≤ l)
+    (dc:∀u,(P u).discr.natDegree≤206)
     (d1:∀y:E,∀_hy:y∈s, ∃ t:Packet K M k, ∀u,t.pull u=0→(P u).d₁ h d y=0)
-    (d2:∀y:E,∀_hy:y∈s, ∃ t:Packet K M j, ∀u,t.pull u=0→(P u).d₂ h d y=0)
-    (room:(l+1)*k+(i+1)*j< finrank K M) :
+    (room:207*k< finrank K M) :
     ∃ T:Finset E,T⊆s ∧ s.card≤2*T.card ∧
       ∃F g:BiPoly K,Recovered d h f F g (10*n+12*m) T := by
   by_contra no
@@ -372,34 +371,28 @@ theorem recoveredByCubic (p:Plane51 h f) (hn:h≠0)
     · intro b
       by_contra a
       exact no ⟨t,ts,big,cl (.inr (.inl ⟨b,a⟩))⟩
-  obtain ⟨U,un,uc,test⟩:=guardTests guard (by omega) P inj q tc (by omega)
-  let zeros:=s.filter (fun y=>V(y) U=0)
-  have zcnt:zeros.card≤4*n:=by
-    by_contra! h
-    exact un (sep (uc.trans_lt h) (fun y hy=>(Finset.mem_filter.mp hy).2))
-  have big:l+1≤(s\zeros).card:=by
-    have hs:zeros⊆s:=Finset.filter_subset _ _
-    rw [Finset.card_sdiff_of_subset hs]
-    omega
-  obtain ⟨t,ts,tl⟩:=Finset.exists_subset_card_eq big
-  obtain ⟨r,rt,ri⟩:=Finset.exists_subset_card_eq (by omega : i+1≤ t.card)
-  have ys {y:E} (hy:y∈t) := (Finset.mem_sdiff.mp (ts hy)).1
-  have nz {y:E} (hy:y∈t):V(y) U≠0 :=
-    fun z=>(Finset.mem_sdiff.mp (ts hy)).2 (Finset.mem_filter.mpr ⟨ys hy,z⟩)
-  choose e1 hp1 using (fun (y:E) (hy:y∈t)=>d1 y (ys hy))
-  choose e2 hp2 using (fun (y:E) (hy:y∈r)=>d2 y (ys (rt hy)))
-  obtain ⟨u,nn,h1,h2⟩:=twoRankWitness t r e1 e2 (by rwa [tl,ri])
-  have both (y:E) (hy:y∈t) := test y (ys hy) (nz hy) u (hp1 y hy u (h1 y hy))
+  -- A first derivative packet kills the discriminant at the same point.
+  obtain ⟨t,ts,tl⟩:=Finset.exists_subset_card_eq extra
+  choose e1 hp1 using (fun (y:E) (hy:y∈t)=>d1 y (ts hy))
+  obtain ⟨u,nn,h1,_⟩:=twoRankWitness (j:=0) t ∅ e1
+    (fun _ hy=>False.elim (Finset.notMem_empty _ hy)) (by simpa [tl] using room)
+  have test (y:E) (hy:y∈t) := hp1 y hy u (h1 y hy)
+  have dead:(P u).discr=0:=by
+    apply sep (c:=t) ((dc u).trans_lt (by omega))
+    intro y hy
+    rw [Block.dde _ (q u) (ts hy),test y hy,zero_mul]
   have a:(P u).a=0:=by
-    apply sep (c:=r) ((ac u).trans_lt (by omega))
+    by_contra nz
+    exact (P u).clearFirst guard (q u) (tc u) nz dead
+  have c:(P u).c=0:=by
+    apply sep (c:=t) ((tc u).2.2.1.trans_lt (by omega))
     intro y hy
-    exact (both y (rt hy)).1 (hp2 y hy u (h2 y hy))
-  have b:(P u).b=0:=by
-    apply sep (c:=t) ((bc u).trans_lt (by omega))
-    intro y hy
-    exact (both y hy).2 (by rw [a,map_zero])
-  have z:=blockZero guard (by omega) (P u) (q u) (tc u) a b
-  exact nn (inj u a b z.1 z.2)
+    simpa only [Block.d₁,a,map_zero,zero_mul,add_zero] using test y hy
+  have pc:=tc u
+  have b:=(guard s (Finset.Subset.refl _) (by omega) _ _ _ ((P u).drop (q u) a)
+    (pc.2.1.trans (by omega)) (pc.2.2.1.trans (by omega)) (pc.2.2.2.trans (by omega))).mpr c
+  have z:=blockZero guard (by omega) (P u) (q u) pc a b
+  exact nn (inj u a b c z.2)
 
 end
 section

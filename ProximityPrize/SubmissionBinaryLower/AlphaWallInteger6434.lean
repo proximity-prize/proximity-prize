@@ -43,7 +43,7 @@ theorem WallPoint6434.zero (q : WallPoint6434 K r w e v i a H 0)
     (neg : w < 0 → -w ≤ K)
     (vh : v = 1 → 2 ≤ r ∧ w ≤ 0 ∧ (w < 0 → 1-w ≤ K))
     (cost : -4*(K-r+w) ≤ L ∨ 4*(K-r+w) ≤ L) :
-    52*v - 53*i ≤ 16*K + 29*r - 2*w - 18*e + 4*L := by
+    53*v - 53*i ≤ 16*K + 29*r - 2*w - 18*e + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
   have re : e≤ r := by omega
   have kw : -i≤ K+w := by by_cases h : w<0 <;> omega
@@ -81,7 +81,7 @@ theorem WallPoint6434.near (q : WallPoint6434 K r w e v i a H G)
     (l0 : 0 ≤ L) (l1 : G = H → 2 * H ≤ L)
     (l2 : 4*(2*G-w-r) ≤ L+H ∨ 4*G-2*(r+i) ≤ L+H)
     (l3 : G = H → 4*(2*G-w-r) ≤ 3*H ∨ 4*G-2*(r+i) ≤ 3*H ∨ 6*H ≤ L) :
-    52*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
+    53*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
   have rw : 3*w≤2*r+3*i-4*v := by linarith only [kr,so]
   have re : e+2*v≤ r := by
@@ -128,7 +128,7 @@ theorem WallPoint6434.main (q : WallPoint6434 K r w e v i a H G)
     (l0 : -H ≤ L)
     (g1 : G = H → 4*(K-r+w) ≤ G ∨ (K-r+w = G ∧ 0 ≤ L) ∨
       4*(K-r+w) = 5*G ∨ 2*G ≤ K-r+w) :
-    52*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
+    53*v - 53*i ≤ 16*K + 29*r - 2*w - 24*G - 18*e + 15*c + 4*L := by
   rcases q with ⟨hH, ha, hi, hv, he, hr, hp, hK, hshift, hv1, hm, _⟩
   rcases casesG with h|h
   · rcases g1 h with p|p|p|p
@@ -136,7 +136,7 @@ theorem WallPoint6434.main (q : WallPoint6434 K r w e v i a H G)
     · linarith only [h,p.1,p.2,so,hc,he.1,he.2,ha,hH,we,hv.1,hv.2,hi.1]
     · have low : 7*H+6*a+8*v-6*i ≤ 10*r := by
         linarith only [h,p,we,so]
-      have cut : 52*v - 53*i ≤ 63*r - 44*H - 18*a - 18*e := by
+      have cut : 53*v - 53*i ≤ 63*r - 44*H - 18*a - 18*e := by
         have va : v≤ a := by
           by_cases h1 : v=1
           · have := (hv1 h1).2.1; omega

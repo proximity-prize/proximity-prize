@@ -60,15 +60,15 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
     (eq:M=linear η low5+(linear η high5)^(2^7))
     (deg:M.natDegree=2097152) (jn:J≠0) (mn:M≠0) (nn:μ≠0)
     (h:ℕ) (s R:Finset F)
-    (triples:Finset F) (dis:Disjoint s triples)
+    (triples exc:Finset F) (sep:Disjoint s exc) (dis:Disjoint (s ∪ exc) triples)
     (bn:B≠0) (derB:D=B.derivative) (hit3: ∀ x∈triples,16≤ B.rootMultiplicity x)
     (bd:B.natDegree≤ s.card+h)
     (small:s.card+h ≤200000)
     (der:D.derivative=0)
     (id:J=M*D+C μ*B) (zero: ∀ i,i < 7→hasseD (2^i) J D=0)
     (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)
-    (first: ∀ x∈s,x∉R→B.eval x=0∧D.eval x=0):
-    R.card=0∨R.card+s.card+8*triples.card≤18600+h:=by
+    (first: ∀ x∈s ∪ exc,x∉R→B.eval x=0∧D.eval x=0):
+    R.card=0∨R.card+s.card+2*exc.card+8*triples.card≤18600+h:=by
   by_cases empty:R.card=0
   · omega
   obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
@@ -98,7 +98,7 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
       rw [cast,C_0,zero_mul,zero_mul]
     rw [hd,derivative_mul,pd,mul_zero,add_zero] at der
     exact (mul_eq_zero.mp der).resolve_right ep
-  have lost (y:F) (hy:y∈s \ R):0< g.rootMultiplicity y:=by
+  have lost (y:F) (hy:y∈(s ∪ exc) \ R):0< g.rootMultiplicity y:=by
     obtain ⟨ins,out⟩:=Finset.mem_sdiff.mp hy
     obtain ⟨b,d⟩:=first y ins out
     have j:J.eval y=0:=by rw [id,eval_add,eval_mul,eval_mul,d,b,mul_zero,mul_zero,add_zero]
@@ -113,7 +113,7 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
     have t:=congrArg (eval y) w
     simp only [eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
     exact zero_ne_one t
-  have lost2 (y:F) (hy:y∈s \ R):2≤ g.rootMultiplicity y:=by
+  have lost2 (y:F) (hy:y∈(s ∪ exc) \ R):2≤ g.rootMultiplicity y:=by
     have gv:g.IsRoot y:=(rootMultiplicity_pos gn).mp (lost y hy)
     obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr gv
     have qv:=congrArg (eval y) gd
@@ -152,13 +152,14 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
     have t:=congrArg (eval y) w
     simp only [eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
     exact zero_ne_one t
-  have dis3:Disjoint (s \ R) triples:=
+  have dis3:Disjoint ((s ∪ exc) \ R) triples:=
     Finset.disjoint_left.mpr fun _ hy ht=> Finset.disjoint_left.mp dis (Finset.mem_sdiff.mp hy).1 ht
-  have total:=sum_multiplicities_le_degree g ((s \ R) ∪ triples)
+  have total:=sum_multiplicities_le_degree g (((s ∪ exc) \ R) ∪ triples)
   rw [Finset.sum_union dis3] at total
   have low:=(Nat.add_le_add (Finset.sum_le_sum lost2) (Finset.sum_le_sum highloss)).trans total
   rw [Finset.sum_const,smul_eq_mul,Finset.card_sdiff,Finset.sum_const,smul_eq_mul] at low
-  have inter:=Finset.card_le_card (show R ∩ s ⊆ R from Finset.inter_subset_left)
+  have inter:=Finset.card_le_card (show R ∩ (s ∪ exc) ⊆ R from Finset.inter_subset_left)
+  rw [Finset.card_union_of_disjoint sep] at low
   have high:=finish_joint f joint
   omega
 

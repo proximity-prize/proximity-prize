@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionBinaryLower.G48MFold
 import ProximityPrize.SubmissionBinaryLower.G48Move
 
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -9,9 +8,11 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Move48.Wide {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ} (m:Move48 x z ee db dt du ix sl back)
-    {B:ℚ} (bn0:0≤ B) (bc:B≤7624*x 4+6640*db)
-    (need:30172200000000+120220000*x 6≤100000000*x 1+92870000*x 4+130230000*x 5+351460000*dt+84298*B):
-    312*(x 4+x 5+x 6+ee)≤312*92000+B:=by
+    (need:17766125*back+5100000000000 ≤
+      325223020740072-1085524375*x 1-3997480318*x 4-1214000000*x 5+
+      1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*(320+x 4)+
+      8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+5668200000*dt+17766125*(du+9*dt)):
+    312*(x 4+x 5+x 6+ee)≤312*92000+8288*dt:=by
   obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
   have disj:=roof.cut base.row
   obtain ⟨ixn,r0,r1,r2,r3,_,_,r4,r5⟩:=roof

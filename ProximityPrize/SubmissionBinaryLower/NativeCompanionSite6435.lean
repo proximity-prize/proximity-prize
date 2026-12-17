@@ -26,17 +26,40 @@ local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
 
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
-  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 
-def score (route:Case) (k l pole₀ a d o z i _b P V:ℤ):ℤ:=
+def score (route:Case) (k l _pole₀ _a d o _z i b P V:ℤ):ℤ:=
   match route with
   | .product=> 2*k-8*d+5*o+8*i+2*P+2*V
-  | .flat=> k-l-d+o-z+5*i+P
-  | .logarithm=> 17*k-6*l-14*pole₀+3*a+7*d-2*o-z+62*i+2*V+3*P
+  | .flat | .logarithm=> k-l+3*d-o+6*i-2*b+P
 
 def scoreB (route:Case) (k l pole₀ a d o z i b P V:ℤ):ℤ:=
   4*k-l-4*pole₀+a+d-z+14*i+P
+
+private theorem shared51 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P b:ℤ}
+    (p:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e)
+    (ke:k%2=0) (ps:0 ≤ P+d) (pe:(P+d)%2=0)
+    (pay:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ P)
+    (par:l%2=j) (bi:b ≤ i) (boost:b=1→(a=0∨0 < m)→m+1 ≤ k+2*i):
+    0 ≤ k-l+3*d-o+6*i-2*b+P:=by
+  have hm:=p.plane
+  have mt:=p.plane_upper
+  have hk:=p.determinant
+  have hl:=p.companion
+  have ha:=p.leading
+  have hd:=p.second_factor
+  have hi:0 ≤ i∧i ≤ 1:=by have hs:=p.site;clear * - hs;omega
+  have cb:((m+1)/2-j)/2  ≤  P+d+R+i:=by
+    have wk:=p.wronskian
+    have mh:=p.middle
+    have hq:max 0 (θ-(m+1)/2-h-i)  ≤  θ-(m+1)/2:=max_le (by omega) (by omega)
+    clear * - wk hd hq pay
+    omega
+  by_cases active:θ-m<(m+1)/2
+  · have r:=p.polar active
+    clear * - hm mt hk hl ha hd hi cb r par bi boost ke ps pe
+    omega
+  clear * - hm mt hk hl ha hd hi cb active par bi boost ke ps pe
+  omega
 
 theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -47,7 +70,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn:A.P≠0) (x:L):
@@ -65,7 +88,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
       t.point k θ a g (ord x (ext R)) (ord x (ext T)) v →
       0≤score t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v ∧
       0≤scoreB t k l pole₀ a d o (a%2) i b (ord x (ext A.P)) v:=by
-  obtain ⟨e,m,piBound,data,pa47,_,sharp41,_,pay,node,boost⟩:=native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
+  obtain ⟨e,m,piBound,data,_,_,sharp41,_,pay,node,boost⟩:=native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
     Rn Tn Φn norm width cap primitive x
   have phin:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
   have ueq:=congrArg ext (A.shifted_eq r p2 q2 r2 norm)
@@ -103,24 +126,6 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
       ord x (ext (nativeDeterminantValue p q r))+3*squarePolarAllowance D x at low
     clear * - low
     omega
-  have lower: -ord x (ext (nativeShiftedQuotient s q r))+ord x (ext A.layer.next)+
-      2*min (ord x (ext R)) (ord x (ext T))≤0:=by
-    have fn:planeMap A.G≠0:=by
-      intro z
-      have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
-      exact nz _ qn (by rw [h,z,zero_pow (by decide),mul_zero])
-    have dn:=(_root_.map_ne_zero ext).mpr (nz _ A.layer.den_ne)
-    have gn:=(_root_.map_ne_zero ext).mpr fn
-    have rn:=(_root_.map_ne_zero ext).mpr Rn
-    have tn:=(_root_.map_ne_zero ext).mpr Tn
-    have eq:ext A.phi=ext (planeMap A.layer.den)*ext R+ext (planeMap A.G)*ext T:=by
-      rw [NativeAlphaData.phi,map_add,map_mul,map_mul]
-    have z0:0≤ord x (ext (planeMap A.layer.den)):=by rw [extended_polynomial_order];positivity
-    have h:=min_le_ord_add x (mul_ne_zero dn rn) (mul_ne_zero gn tn)
-      (show ext (planeMap A.layer.den)*ext R+ext (planeMap A.G)*ext T≠0 by rwa [←eq])
-    rw [←eq,ord_mul x dn rn,ord_mul x gn tn] at h
-    clear * - uord h z0 g0
-    omega
   dsimp only
   intro t v ke pt
   have pe:(ord x (ext A.P)+ord x (ext B.next))%2=0:=by clear * - order;omega
@@ -130,19 +135,13 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     clear * - fact f0 nn src pe low
     omega
   have pd:ord x (ext B.next)≤ord x (ext A.P):=by clear * - order pos;omega
-  have price:=logarithm41 data g0 g1 te pd ps pe (pay Pn) par sharp41
+  have common:=shared51 data ke ps pe (pay Pn) par bs.2 boost
   have gain:=location48 data g0 g1 te pd ps pe (pay Pn) par node sharp41
   cases t with
   | product=>
     have hp:=product data te ke pe (pay Pn) pt
     exact ⟨hp,gain⟩
-  | flat=>
-    have hp:=flat data te ps pe (pay Pn) lower pt.1 pt.2
-    exact ⟨hp,gain⟩
-  | logarithm=>
-    obtain ⟨A47,C47⟩:=logarithm data g0 g1 ke te bs (fun b z=> boost b (.inl z)) par lower pt.1 pt.2.1 pt.2.2
-    exact ⟨logarithm47 data ke g0 g1 te ps pd pe pt.2.1 pt.2.2 pa47
-      (fun hv=> (node hv).2) sharp41 (by linarith only [A47,bs.1]) price C47,gain⟩
+  | flat | logarithm=> exact ⟨common,gain⟩
 
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
 

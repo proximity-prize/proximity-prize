@@ -18,8 +18,8 @@ open B6407IntFarkas (CapWitness)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6407NativeLabelAssembly B6407HybridP64 P64LineOrder P64Caps.Weighted
 
-/-- Target agreement threshold for `64.50` (`A = 1,478,901`). -/
-abbrev A6430:ℕ:=1478901
+/-- Target agreement threshold for `64.51` (`A = 1,478,821`). -/
+abbrev A6430:ℕ:=1478821
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430
 
@@ -126,10 +126,10 @@ abbrev priceWeight:ℕ:=16847169037
 abbrev priceGap:ℕ:=175267999
 abbrev auxSeed (q:ℕ):=676446000*q
 abbrev priceSeed (q:ℕ):=676543860*q
-abbrev priceBudget (q:ℕ):=5639100000000000000*q
+abbrev priceBudget (q:ℕ):=5646800000000000000*q
 
 def priceWitness6430 (q:ℕ):CapWitness:=
-  ⟨true,816,10782045635,100,148,430178,8334625197,10782109901*q,0,0⟩
+  ⟨true,816,25671537226,42,140,430106,8336174938,25671601492*q,0,0⟩
 
 theorem priced_check_6430 (q:ℕ) (hq:q=1∨q=2):
     Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
@@ -145,7 +145,7 @@ def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
   2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite) - 1
 
 theorem cleaned_weight {W WF nReg nThree nFinite:ℕ}
-    (wf:WF≤5616000) (three:nFinite≤45000) (hv:nThree≤63632)
+    (wf:WF≤5616000) (three:nFinite≤45000) (hv:nThree≤64843)
     (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF - 1048574)):
     W≤ priceWeight:=by
   have raw':=raw.trans (Nat.add_le_add_left
@@ -593,7 +593,7 @@ private theorem tail_debt (n₁ n₂ T H:ℕ) (ht:H≤ T):
   exact add_le_add a b
 
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
-  10449984379 - 2086*(n₀+n₁+E) - 1440*n₃+550*f
+  10449655739 - 2086*(n₀+n₁+E) - 1440*n₃+550*f
 
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
   let T:ℤ:=676446000*q
@@ -845,7 +845,7 @@ theorem conservative_of_encodedCorner (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
     {t n₀ n₁ n₃ E f tau:ℤ}
     (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau:0≤ tau)
     (hf:0≤ f) (hfail:encodedCorner q corner t n₀ n₁ n₃ E f tau≤0):
-    -260978000000+1000000*t+1866468*n₀+930347*n₁ - 948726*n₃ - 184295*tau+41657*f - 5179*E≤0:=by
+    -261327000000+1000000*t+1866468*n₀+930347*n₁ - 948726*n₃ - 184295*tau+41657*f - 5179*E≤0:=by
   rcases hq with rfl | rfl <;> fin_cases corner <;>
     norm_num [rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,encodedCorner,
       localForcedS.1,localForcedS.2,localShallowC.1,localShallowC.2,
@@ -858,9 +858,9 @@ theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
     {t n₀ n₁ n₃ E f tau:ℤ}
     (ht0:0≤ t) (hthi:t≤373126)
     (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-    (h01:t+2*(n₀+n₁)≤473269) (hEn3:E+n₃≤190893) (htau_le:tau≤ t)
-    (hf:0≤ f) (mid47:1000*t+1360*(n₀+n₁)≤309281000+1051*n₃) (ev47:E+3*n₃ ≤190893)
-    (hineq:3982400*262144+10000000+737180*tau≤4000000*t+7465872*n₀+3721388*n₁-3794904*n₃+166628*f-20716*E):
+    (h01:t+2*(n₀+n₁)≤475600) (hEn3:E+n₃≤194529) (htau_le:tau≤ t)
+    (hf:0≤ f) (mid47:1000*t+1360*(n₀+n₁)≤310224000+1051*n₃) (ev47:E+3*n₃ ≤194529)
+    (hineq:3987500*262144+10000000+737180*tau≤4000000*t+7465872*n₀+3721388*n₁-3794904*n₃+166628*f-20716*E):
     AffinePass q t n₀ n₁ n₃ E f tau:=by
   by_contra hfail
   rw [affine_failure q hq] at hfail
@@ -876,7 +876,7 @@ theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
 
 private theorem reserved_room {u₀ u₁:I→K} {q:ℕ} (_f:Model u₀ u₁ q):
     2097152*(42*q)+priceBudget q ≤
-      5640000000000000000*q - 500000000*q - escapeReserve q - denominatorReserve q:=by
+      5647000000000000000*q - 500000000*q - escapeReserve q - denominatorReserve q:=by
   unfold escapeReserve denominatorReserve
   simp only [priceBudget]
   omega
@@ -889,14 +889,14 @@ theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1�
     (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5616000)
     (height:mixed q f.F≤42*q)
     (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-    (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤190893)
-    (smallOnes:count f.k 1≤236634)
+    (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤194529)
+    (smallOnes:count f.k 1≤237800)
     (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z) < 64601)
     (surplus:NativeSurplus f den marks):
     FamilyPayment u₀ u₁ q S P Az
-      (5640000000000000000*q - 500000000*q - escapeReserve q - denominatorReserve q):=by
+      (5647000000000000000*q - 500000000*q - escapeReserve q - denominatorReserve q):=by
   have many: ∀ z∈S,A6430≤(Az z).card:=by
     intro z hz
     obtain ⟨d⟩:=native z hz

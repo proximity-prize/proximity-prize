@@ -37,7 +37,7 @@ at every seed. There are no regular or exceptional miss conditions. -/
 structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Polynomial K)):Prop where
   nonzero:Q≠0
   degree:Q.natDegree≤5296
-  seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤9145552*q
+  seed: ∀ j a,((Q.coeff j).coeff a).natDegree≤9144352*q
   spatial:weightedSupportDegree Q wY ≤
     sourceWeight (f.WF - 5242874) (orderCount f.k 3)+406*(f.WF - (wY - 1))
   order: ∀ i,resultantOrder (depth (f.k i)) (f.k i) 406 ≤
@@ -45,8 +45,8 @@ structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Pol
   roots: ∀ (z:K) (P:K[X]) (Az:Finset I),P.natDegree≤wY →
     evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈Az↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
-    1478901≤Az.card→(∀ i,f.k i=3→i∈Az) →
-    (43100 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k Az→triEval Q z P=0
+    1478821≤Az.card→(∀ i,f.k i=3→i∈Az) →
+    (44380 - (orderCount f.k 3:ℤ)/3)≤G_val f.WF f.k Az→triEval Q z P=0
 
 theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (f:Model u₀ u₁ q) (lo:5242874≤f.WF) (hi:f.WF < 5872020) (hl:5242874≤f.WF) (band:f.WF < 5872020)
@@ -55,7 +55,7 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
       f.WF - 5242874+4*orderCount f.k 0+2*orderCount f.k 1):
     ∃ Q,Capture f Q:=by
   let H:=mixed q f.F
-  let T:=9128500*q
+  let T:=9127300*q
   let W:=sourceWeight (f.WF - 5242874) (orderCount f.k 3)
   let m:=fun i=> depth (f.k i)
   let JB:=W/(wY - 1)
@@ -107,7 +107,7 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have he:E = ∅ :=by
     apply Finset.card_eq_zero.mp
     simpa only [Fintype.card_empty,zero_mul,nonpos_iff_eq_zero] using ecard
-  have hseed:T+406*H≤9145552*q:=by
+  have hseed:T+406*H≤9144352*q:=by
     calc
       T+406*H≤T+406*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 406 height) _
       _=_:=by unfold T;ring

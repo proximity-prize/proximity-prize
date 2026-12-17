@@ -45,6 +45,300 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
+theorem frame510 {o g a y m k l R d pole₀ π₀ zd i e b H : ℤ}
+    (s0 : o = 2*d+y)
+    (s4 : i ≤ e)
+    (s6 : H ≥ 0)
+    (s9 : y ≥ 0)
+    (s15 : (a%2) ≤ 1)
+    (s16 : (a%2) ≤ a)
+    (s18 : m ≥ 0)
+    (s19 : 2*(o+2*g) ≥ m)
+    (s20 : k ≥ m-2*i)
+    (s22 : d ≥ -i)
+    (s24 : zd ≥ 0)
+    (s27 : 4*pole₀ ≤ π₀+1-y)
+    (s31 : 9*k-l-10*pole₀+2*a+4*d-o-3*(a%2)+31*i+3*H ≥ 0)
+    (s32 : 17*k-l-20*pole₀+5*a+10*d-3*o-3*(a%2)+56*i-8*b+zd+2*R+4*H ≥ 0)
+    (s37 : π₀ ≤ 2*m+a+3*i ∨ π₀ ≤ 4*m+4*i-e)
+    (s39 : 4*R ≥ m-2*i-2*a ∨ 2*R ≥ o+2*g-m-i-a)
+    (s43 : pole₀ ≤ 0 ∨ l = 2*pole₀-o)
+    (s44 : 2*R ≥ 2*d+2*y-2*g-2*a ∨ 4*R ≥ 2*y-8*g-2*a+m-2)
+    (s47 : i = 0 ∧ b = 0 ∨ i = 1 ∧ (b = 0 ∨ b = 1))
+    (s61 : (a%2) = 0 ∨ k = -2 ∨ k = 2 ∨ k ≥ 6) :
+    0 ≤ 17*k-22*pole₀+5*a+6*d-5*(a%2)+58*i-8*b+zd+2*R+5*H := by
+  omega
+
+theorem frame511 {o g a y m k l R d pole₀ zd i e b v H : ℤ}
+    (s0 : o = 2*d+y)
+    (s4 : i ≤ e)
+    (s7 : H+i ≤ 1)
+    (s10 : y ≤ 1)
+    (s11 : g ≥ 0)
+    (s16 : (a%2) ≤ a)
+    (s18 : m ≥ 0)
+    (s19 : 2*(o+2*g) ≥ m)
+    (s20 : k ≥ m-2*i)
+    (s31 : 2*k-3*pole₀+a+2*d-(a%2)+8*i-b+2*zd+v ≥ 0)
+    (s32 : 10*k-2*l-10*pole₀+3*a+6*d-2*o-(a%2)+34*i-2*b+4*zd+2*v+H ≥ 0)
+    (s34 : 3*k-5*pole₀+2*a+4*d-2*(a%2)+13*i-2*b+7*zd+3*v ≥ 0)
+    (s39 : l ≤ 2*i ∨ l ≤ 2*m-(o+2*g)+2*i)
+    (s41 : a ≥ 1 ∨ k ≥ m-2*i+b)
+    (s42 : pole₀ ≤ 0 ∨ l = 2*pole₀-o)
+    (s43 : 2*R ≥ 2*d+2*y-2*g-2*a ∨ 4*R ≥ 2*y-8*g-2*a+m-2)
+    (s44 : (a%2) = 0 ∨ (a%2) = 1)
+    (s46 : i = 0 ∧ b = 0 ∨ i = 1 ∧ (b = 0 ∨ b = 1))
+    (s53 : d = -1 ∨ d = 0 ∨ d ≥ 1)
+    (s55 : zd = 0 ∨ zd ≥ 1)
+    (s58 : e = 0 ∨ g = 0 ∧ y = 0 ∨ g ≥ 1 ∧ y = 1)
+    (s63 : 2*(o+2*g) ≥ 3*m ∨ 2*R = o+2*g-m-i-a)
+    (s74 : g-zd = v ∨ g-zd = v+2)
+    (s77 : k+2*(a%2)-4*v ≤ 12 ∨ k+2*(a%2)-4*v ≥ 16)
+    (s79 : v ≤ -4 ∨ v ≥ 0)
+    (s81 : d ≤ 2 ∨ d ≥ 3)
+    (s83 : k+2*(a%2)-4*v ≤ 16 ∨ k+2*(a%2)-4*v ≥ 20)
+    (s87 : d ≤ 5 ∨ d ≥ 6)
+    (s94 : zd ≤ 1 ∨ zd ≥ 2) :
+    0 ≤ 11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v := by
+  rcases s42 with s42 | s42
+  · rcases s46 with s46 | s46
+    · clear * - s18 s20 s31 s42 s44 s46; omega
+    · clear * - s18 s20 s31 s42 s44 s46; omega
+  · rcases s83 with s83 | s83
+    · rcases s94 with s94 | s94
+      · rcases s79 with s79 | s79
+        · clear * - s11 s74 s79 s94; omega
+        · rcases s39 with s39 | s39
+          · rcases s46 with s46 | s46
+            · rcases s53 with s53 | s53 | s53
+              · clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
+              · clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
+              · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+            · rcases s53 with s53 | s53 | s53
+              · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+              · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+              · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+          · rcases s44 with s44 | s44
+            · rcases s63 with s63 | s63
+              · rcases s46 with s46 | s46
+                · rcases s53 with s53 | s53 | s53
+                  · clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
+                  · clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
+                  · clear * - s0 s7 s10 s16 s20 s32 s39 s42 s44 s46 s53 s55 s63 s79; omega
+                · clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+              · rcases s46 with s46 | s46
+                · rcases s74 with s74 | s74
+                  · rcases s53 with s53 | s53 | s53
+                    · clear * - s0 s10 s19 s20 s31 s39 s42 s44 s46 s53; omega
+                    · clear * - s0 s19 s20 s31 s34 s39 s42 s43 s44 s46 s53 s63 s74; omega
+                    · clear * - s0 s7 s16 s19 s32 s39 s42 s43 s44 s46 s53 s55 s63 s74; omega
+                  · rcases s77 with s77 | s77
+                    · clear * - s20 s34 s39 s42 s44 s46 s74 s77; omega
+                    · rcases s55 with s55 | s55
+                      · clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s83 s87; omega
+                      · clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s81 s83 s94; omega
+                · rcases s74 with s74 | s74
+                  · clear * - s0 s7 s16 s19 s32 s34 s39 s42 s43 s44 s46 s63 s74; omega
+                  · rcases s58 with s58 | s58 | s58
+                    · clear * - s4 s46 s58; omega
+                    · clear * - s55 s58 s74 s79; omega
+                    · rcases s41 with s41 | s41
+                      · rcases s53 with s53 | s53 | s53
+                        · clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s74 s94; omega
+                        · rcases s55 with s55 | s55
+                          · clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s55 s74; omega
+                          · clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+                        · rcases s43 with s43 | s43
+                          · clear * - s0 s7 s32 s34 s39 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+                          · rcases s55 with s55 | s55
+                            · clear * - s0 s7 s32 s34 s39 s41 s42 s43 s44 s46 s55 s63 s74 s81; omega
+                            · clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s63 s74; omega
+                      · clear * - s0 s7 s16 s19 s32 s34 s39 s41 s42 s43 s44 s46 s63 s74; omega
+            · rcases s63 with s63 | s63
+              · rcases s46 with s46 | s46
+                · clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+                · rcases s55 with s55 | s55
+                  · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
+                  · clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
+              · rcases s46 with s46 | s46
+                · clear * - s0 s16 s19 s20 s34 s39 s42 s43 s44 s46 s63 s74 s83; omega
+                · rcases s77 with s77 | s77
+                  · clear * - s7 s32 s34 s42 s44 s46 s77; omega
+                  · rcases s43 with s43 | s43
+                    · clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s77; omega
+                    · clear * - s0 s7 s16 s32 s34 s39 s42 s43 s44 s46 s63 s74 s77; omega
+      · rcases s46 with s46 | s46
+        · clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
+        · clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
+    · rcases s39 with s39 | s39
+      · rcases s46 with s46 | s46
+        · clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+        · rcases s44 with s44 | s44
+          · clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+          · clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+      · rcases s63 with s63 | s63
+        · rcases s46 with s46 | s46
+          · clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
+          · clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
+        · rcases s43 with s43 | s43
+          · rcases s46 with s46 | s46
+            · clear * - s0 s7 s19 s20 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+            · rcases s44 with s44 | s44
+              · clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+              · clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+          · rcases s46 with s46 | s46
+            · clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
+            · clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
+
+theorem frame512 {o g a y m k l R T d pole₀ zd i b v H : ℤ}
+    (s0 : o = 2*d+y)
+    (s1 : i ≥ 0)
+    (s3 : b ≥ 0)
+    (s6 : H ≥ 0)
+    (s10 : y ≤ 1)
+    (s15 : (a%2) ≤ 1)
+    (s16 : (a%2) ≤ a)
+    (s17 : (a%2) ≤ d+y+i)
+    (s20 : k ≥ m-2*i)
+    (s21 : 2*o+y-a ≥ -i)
+    (s23 : l ≤ 2*pole₀-o)
+    (s24 : zd ≥ 0)
+    (s25 : 4*R ≥ -m-2*i-2*a)
+    (s30 : 15*k-20*pole₀+3*a+6*d+2*o-(a%2)+50*i-2*b ≥ 0)
+    (s33 : 17*k-6*l+4*a-4*(a%2)+58*i+4*zd+8*v+4*T ≥ 0)
+    (s35 : 4*k-2*l+a+13*i+zd+2*v ≥ 0)
+    (s36 : v ≥ T-1)
+    (s37 : 4*v ≥ 4*T+k+4*H-(o+2*g)+l-4)
+    (s39 : pole₀ ≤ 0 ∨ pole₀ ≤ -zd-R ∨ pole₀ ≤ -g-T) :
+    0 ≤ 4*k-2*l+a-(a%2)+14*i+zd+2*v := by
+  omega
+
+theorem frame513 {o g a y m k R T d pole₀ π₀ i e b v : ℤ}
+    (s0 : o = 2*d+y)
+    (s1 : i ≥ 0)
+    (s2 : b ≤ i)
+    (s4 : i ≤ e)
+    (s5 : e ≤ 1)
+    (s18 : m ≥ 0)
+    (s20 : k ≥ m-2*i)
+    (s21 : 2*o+y-a ≥ -i)
+    (s26 : T+k+3*i ≥ 0)
+    (s28 : 4*T ≥ -π₀-1)
+    (s29 : 4*R ≥ -π₀-1+e)
+    (s32 : 21*k-20*pole₀+6*a+4*d+68*i-4*b+8*v ≥ 0)
+    (s36 : 2*v ≥ R+T-2)
+    (s37 : π₀ ≤ 2*m+a+3*i ∨ π₀ ≤ 4*m+4*i-e)
+    (s39 : 4*R ≥ m-2*i-2*a ∨ 2*R ≥ o+2*g-m-i-a)
+    (s42 : a ≥ 1 ∨ k ≥ m-2*i+b)
+    (s44 : 2*R ≥ 2*d+2*y-2*g-2*a ∨ 4*R ≥ 2*y-8*g-2*a+m-2)
+    (s46 : y = 0 ∨ y = 1)
+    (s52 : (a%2) = 0 ∨ a ≥ 1)
+    (s53 : (a%2) = 1 ∨ a = 0 ∨ a ≥ 2)
+    (s54 : d = -1 ∨ d = 0 ∨ d ≥ 1)
+    (s55 : g = 0 ∨ g ≥ 1)
+    (s61 : (a%2) = 0 ∨ k = -2 ∨ k = 2 ∨ k ≥ 6)
+    (s62 : (a%2) = 1 ∨ k = 0 ∨ k ≥ 4)
+    (s81 : v-T ≤ -2 ∨ v-T ≥ 0)
+    (s88 : v-T ≤ 0 ∨ v-T ≥ 2) :
+    0 ≤ 6*k-3*pole₀+2*a+d+22*i-4*b+5*v := by
+  rcases s52 with s52 | s52
+  · rcases s62 with s62 | s62 | s62
+    · clear * - s52 s62; omega
+    · rcases s53 with s53 | s53 | s53
+      · clear * - s52 s53; omega
+      · rcases s42 with s42 | s42
+        · clear * - s42 s53; omega
+        · rcases s54 with s54 | s54 | s54
+          · rcases s46 with s46 | s46
+            · clear * - s0 s4 s5 s21 s46 s53 s54; omega
+            · clear * - s0 s2 s4 s20 s21 s28 s29 s32 s36 s37 s42 s46 s53 s54 s62 s81; omega
+          · clear * - s1 s2 s4 s5 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
+          · clear * - s1 s2 s4 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
+      · rcases s54 with s54 | s54 | s54
+        · clear * - s0 s4 s5 s21 s46 s53 s54; omega
+        · clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+        · clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+    · rcases s53 with s53 | s53 | s53
+      · clear * - s52 s53; omega
+      · rcases s44 with s44 | s44
+        · rcases s39 with s39 | s39
+          · clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
+          · clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s62 s88; omega
+        · rcases s42 with s42 | s42
+          · clear * - s42 s53; omega
+          · rcases s39 with s39 | s39
+            · clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
+            · clear * - s0 s1 s2 s21 s26 s32 s36 s39 s42 s44 s46 s53 s62 s88; omega
+      · rcases s39 with s39 | s39
+        · clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
+        · rcases s46 with s46 | s46
+          · clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
+          · rcases s55 with s55 | s55
+            · clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
+            · clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+  · rcases s37 with s37 | s37
+    · rcases s54 with s54 | s54 | s54
+      · clear * - s0 s4 s5 s21 s46 s52 s54; omega
+      · clear * - s1 s2 s4 s5 s18 s20 s28 s29 s32 s36 s37 s52 s54 s81; omega
+      · clear * - s1 s2 s4 s5 s18 s20 s26 s28 s29 s32 s36 s37 s52 s54 s81; omega
+    · rcases s88 with s88 | s88
+      · rcases s61 with s61 | s61 | s61 | s61
+        · rcases s53 with s53 | s53 | s53
+          · clear * - s53 s61; omega
+          · clear * - s52 s53; omega
+          · rcases s62 with s62 | s62 | s62
+            · clear * - s61 s62; omega
+            · rcases s54 with s54 | s54 | s54
+              · clear * - s0 s4 s5 s21 s46 s53 s54; omega
+              · clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+              · clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+            · rcases s39 with s39 | s39
+              · clear * - s1 s2 s4 s20 s28 s32 s36 s37 s39 s53 s54 s62; omega
+              · rcases s44 with s44 | s44
+                · clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+                · clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+        · rcases s54 with s54 | s54 | s54
+          · clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
+          · clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
+          · clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
+        · rcases s55 with s55 | s55
+          · rcases s81 with s81 | s81
+            · clear * - s0 s1 s2 s4 s20 s21 s29 s32 s36 s37 s44 s52 s55 s61 s81; omega
+            · rcases s54 with s54 | s54 | s54
+              · clear * - s0 s4 s5 s21 s46 s52 s54; omega
+              · clear * - s0 s2 s4 s21 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81 s88; omega
+              · clear * - s2 s4 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81; omega
+          · rcases s54 with s54 | s54 | s54
+            · clear * - s0 s4 s5 s21 s46 s52 s54; omega
+            · clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s46 s52 s54 s55 s61 s88; omega
+            · clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s52 s54 s55 s61; omega
+        · rcases s39 with s39 | s39
+          · clear * - s0 s1 s2 s4 s20 s21 s28 s32 s36 s37 s39 s46 s61 s88; omega
+          · clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s61 s88; omega
+      · rcases s54 with s54 | s54 | s54
+        · clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
+        · clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
+        · clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
+
+theorem frame514 {o a m k l R T d pole₀ π₀ i e b v : ℤ}
+    (s1 : i ≥ 0)
+    (s2 : b ≤ i)
+    (s4 : i ≤ e)
+    (s15 : (a%2) ≤ 1)
+    (s18 : m ≥ 0)
+    (s20 : k ≥ m-2*i)
+    (s25 : 4*R ≥ -m-2*i-2*a)
+    (s26 : T+k+3*i ≥ 0)
+    (s29 : 4*R ≥ -π₀-1+e)
+    (s31 : 9*k-4*pole₀+3*a+2*d-(a%2)+30*i-2*b+4*v ≥ 0)
+    (s32 : 12*k-l-6*pole₀+4*a-o-(a%2)+40*i-3*b+4*v ≥ 0)
+    (s33 : 6*k+3*a-(a%2)+20*i-2*b+4*v ≥ 0)
+    (s35 : v ≥ R+T-1)
+    (s36 : π₀ ≤ 2*m+a+3*i ∨ π₀ ≤ 4*m+4*i-e)
+    (s42 : pole₀ ≤ 0 ∨ l = 2*pole₀-o) :
+    0 ≤ 9*k-4*pole₀+3*a+d-(a%2)+30*i-2*b+4*v := by
+  omega
+
 def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho H : ℤ) : ℤ :=
   match t with
   | .even => if flag then 9*k-l-2*pole₀+3*a+3*d-2*o-z+33*i-5*b+zd+8*v else 9*k-4*pole₀+4*a-2*z+32*i-4*b+8*v+4*Ex
@@ -56,11 +350,11 @@ def score (flag : Bool) (t : Route) (k l pole₀ a d o z i b zd v Ex rho H : ℤ
   | .logarithm => k-l+d+5*i-b+zd+v
 def bonus43 (flag : Bool) (t : Route) (k l pole₀ a d z i b zd v H rho T : ℤ) : ℤ :=
   match t with
-  | .fourth => if flag then 9*k-12*pole₀+2*a+4*d-2*z+30*i+2*H else 10*k-13*pole₀+3*a+4*d-2*z+33*i-4*b+rho+H
-  | .root41 => if flag then 3*k-l-3*pole₀+2*a+2*d-3*z+13*i-b+6*zd+3*v else 3*k-5*pole₀+2*a+4*d-2*z+13*i-2*b+7*zd+3*v
-  | .product => if flag then 6*k+4*a+2*d-4*z+22*i-2*b+4*v else 9*k-4*pole₀+3*a+2*d-z+30*i-2*b+4*v
-  | .tilt41 => if flag then 17*k-6*l+4*a-4*z+58*i+4*zd+8*v+4*T else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
-  | .even => if flag then 3*k-4*pole₀+2*a+2*d-4*z+12*i else 21*k-20*pole₀+6*a+4*d+68*i-4*b+8*v
+  | .fourth => if flag then 9*k-12*pole₀+2*a+4*d-2*z+30*i+2*H else 17*k-22*pole₀+5*a+6*d-5*z+58*i-8*b+zd+2*rho+5*H
+  | .root41 => if flag then 3*k-l-3*pole₀+2*a+2*d-3*z+13*i-b+6*zd+3*v else 11*k-16*pole₀+4*a+8*d-2*z+40*i-4*b+8*zd+4*v
+  | .product => if flag then 6*k+4*a+2*d-4*z+22*i-2*b+4*v else 9*k-4*pole₀+3*a+d-z+30*i-2*b+4*v
+  | .tilt41 => if flag then 4*k-2*l+a-z+14*i+zd+2*v else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
+  | .even => if flag then 3*k-4*pole₀+2*a+2*d-4*z+12*i else 6*k-3*pole₀+2*a+d+22*i-4*b+5*v
   | _ => 0
 section
 variable {o g a h y m k Q l R T θ g₂ j d pole₀ π₀ zd i e b : ℤ}
@@ -147,8 +441,46 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     obtain ⟨we0,_,flat,_,go,angle,til⟩ := pt
     have even : (k+2*a)%4=0 := by clear * - we we0; omega
     cases flag
-    · exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc
-        (by clear * - angle we; omega)
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hw := p.wronskian
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have hy := p.source
+      have hz := p.denominator
+      have pl := p.polar_lower
+      have ft := p.fourth
+      have hp := p.quartic
+      have bo := p.leading_odd
+      have hq := p.second_wronskian
+      have pc := p.second_companion
+      have hi := p.site
+      apply frame510 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - hn; omega
+      · clear * - hy; omega
+      · clear * - hn; omega
+      · clear * - ha; omega
+      · clear * - hm; omega
+      · clear * - hu hw; omega
+      · clear * - kd; omega
+      · clear * - hi hy ha hf ho hh yy; omega
+      · clear * - hz; omega
+      · by_cases pos : 0 < pole₀
+        · have cap := (pc pos).2; clear * - cap ft hz yy hy; omega
+        · clear * - pos hp hi ha hy; omega
+      · exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+      · clear * - hp hm hh; omega
+      · clear * - pl hw; omega
+      · clear * - pole; omega
+      · clear * - bo hw hq gg ho yy; omega
+      · clear * - hi bs; omega
+      · clear * - even kd hi hm; omega
     · have c := row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
       change 0 ≤ 9*k-12*pole₀+2*a+4*d-2*(a%2)+30*i+2*H
       linarith only [c]
@@ -156,18 +488,137 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     obtain ⟨we0,flat,go,pay⟩ := pt
     have even : (k+2*a)%4=0 := by clear * - we we0; omega
     cases flag
-    · exact row49R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hw := p.wronskian
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have hl := p.companion
+      have hy := p.source
+      have hz := p.denominator
+      have po := p.polar
+      have bo := p.leading_odd
+      have hq := p.second_wronskian
+      have hi := p.site
+      let vn : ℤ := g-zd-(g-zd)%4
+      have de : vn = g-zd-(g-zd)%4 := rfl
+      have vb : vn ≤ v := pay
+      suffices cur : 0 ≤ 11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*vn by
+        change 0 ≤ 11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v
+        clear * - cur vb; omega
+      apply frame511 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - hc; omega
+      · clear * - hy; omega
+      · clear * - g0; omega
+      · clear * - ha; omega
+      · clear * - hm; omega
+      · clear * - hu hw; omega
+      · clear * - kd; omega
+      · exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+      · exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+      · exact row49R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4 ≤ vn from le_rfl)
+      · clear * - hl hw; omega
+      · clear * - ha bs hi boost48 kd; omega
+      · clear * - pole; omega
+      · clear * - bo hw hq gg ho yy; omega
+      · clear * - hn; omega
+      · clear * - hi bs; omega
+      · clear * - ha hh hf ho hy hi yy; omega
+      · clear * - hz; omega
+      · have nod := fun (h : e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg : 0 < g <;> simp only [hg, ite_true, ite_false] at nod <;> omega
+      · clear * - po hw; omega
+      · clear * - de go; omega
+      · clear * - de even; omega
+      · clear * - de; omega
+      · clear * - hn; omega
+      · clear * - de even; omega
+      · clear * - hn; omega
+      · clear * - hn; omega
     · exact row46RB p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
   | product =>
     have ke : k%2=0 := by clear * - we; omega
     cases flag
-    · exact row46P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
+    · have hh := p.middle
+      have hm := p.plane
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have pl := p.polar_lower
+      have hp := p.quartic
+      have hi := p.site
+      change R+T-(R+T)%2 ≤ v at pt
+      apply frame514 (o:=o) (a:=a) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=v)
+      · clear * - hi; omega
+      · clear * - bs; omega
+      · clear * - hi; omega
+      · clear * - hn; omega
+      · clear * - hm; omega
+      · clear * - kd; omega
+      · clear * - pl hu hm; omega
+      · clear * - tp; omega
+      · clear * - ro; omega
+      · exact row46P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
+      · exact row47P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
+      · exact row50P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp ke pt
+      · clear * - pt; omega
+      · clear * - hp hm hh; omega
+      · clear * - pole; omega
     · exact product45 p yy bs ke (product41 p yy bs ke tp boost (fun e => (at_node e).1) ro pt)
   | even =>
     obtain ⟨we0,rt,go,ju,U,eq,u⟩ := pt
     have even : (k+2*a)%4=0 := by clear * - we we0; omega
     cases flag
-    · exact row47E2 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hw := p.wronskian
+      have kd := p.determinant
+      have hy := p.source
+      have pl := p.polar_lower
+      have ft := p.fourth
+      have hp := p.quartic
+      have bo := p.leading_odd
+      have hq := p.second_wronskian
+      have hi := p.site
+      let vn : ℤ := T+U-U%2
+      have de : vn = T+U-U%2 := rfl
+      have vb : vn ≤ v := u
+      suffices cur : 0 ≤ 6*k-3*pole₀+2*a+d+22*i-4*b+5*vn by
+        change 0 ≤ 6*k-3*pole₀+2*a+d+22*i-4*b+5*v
+        clear * - cur vb; omega
+      apply frame513 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=vn)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - bs; omega
+      · clear * - hi; omega
+      · clear * - hi; omega
+      · clear * - hm; omega
+      · clear * - kd; omega
+      · clear * - hf hh; omega
+      · clear * - tp; omega
+      · clear * - ft; omega
+      · clear * - ro; omega
+      · exact row47E2 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2 ≤ vn from le_rfl)
+      · clear * - de eq; omega
+      · clear * - hp hm hh; omega
+      · clear * - pl hw; omega
+      · clear * - ha bs hi boost48 kd; omega
+      · clear * - bo hw hq gg ho yy; omega
+      · clear * - hy; omega
+      · clear * - ha; omega
+      · clear * - ha; omega
+      · clear * - ha hh hf ho hy hi yy; omega
+      · clear * - g0; omega
+      · clear * - even kd hi hm; omega
+      · clear * - even kd hi hm; omega
+      · clear * - de; omega
+      · clear * - de; omega
     · exact row47E1 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
   | tilt41 =>
     obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩ := pt
@@ -175,8 +626,38 @@ private theorem combine (p : Rows) (bs : 0 ≤ b ∧ b ≤ i)
     have hθ := p.wronskian
     cases flag
     · exact row46TB (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv
-    · exact tiltplus45 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc
-        (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
+    · have ha := p.leading
+      have hh := p.middle
+      have hm := p.plane
+      have hf := p.factor
+      have ho := p.second_factor
+      have hu := p.plane_upper
+      have kd := p.determinant
+      have hy := p.source
+      have hz := p.denominator
+      have pl := p.polar_lower
+      have pc := p.second_companion
+      have hi := p.site
+      apply frame512 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (b:=b) (v:=v) (H:=H)
+      · clear * - ho yy; omega
+      · clear * - hi; omega
+      · clear * - bs; omega
+      · clear * - hn; omega
+      · clear * - hy; omega
+      · clear * - hn; omega
+      · clear * - ha; omega
+      · clear * - cheap ho yy; omega
+      · clear * - kd; omega
+      · clear * - hf hh; omega
+      · clear * - rel; omega
+      · clear * - hz; omega
+      · clear * - pl hu hm; omega
+      · exact rowBase p bs g0 gg yy at_node rel par z0 boost tiny
+      · exact tiltplus45 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
+      · exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
+      · clear * - lc; omega
+      · clear * - lv xe we ye je hθ; omega
+      · clear * - pc gg; omega
   | _ => exact le_rfl
 end
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -246,7 +727,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     (Rn : R≠0) (Tn : T≠0) (Φn : A.secondPhi B≠0)
     (norm : (D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
       (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (width : D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (cap : ∀ i,D.k i ≤ 3)
     (primitive : ∀ i, D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
       D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x : L) :
@@ -316,7 +797,7 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
     have phiEq : ord x (ext (A.secondPhi B))=ord x (ext A.phi) := by
       rw [phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
     have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
-        2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by omega
+        2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next) := by clear * - uord phiEq; omega
     have h0 : 0 ≤ alphaThreeCredit D x := by unfold alphaThreeCredit; split <;> decide
     have te : ord x (ext T)+(ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)+
         3*squarePolarAllowance D x ≥ 0 := by
@@ -332,7 +813,8 @@ theorem site {D : KerD45Data} {s : KerD45Syzygy D}
         have so := data.source
         have wr := data.wronskian
         have pol := data.polar_lower
-        apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> omega)
+        apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;>
+          clear * - g0 i0 m0 a3 h1 z1 rel f so wr pol <;> omega)
       _ h0 (exCredit37 D x+alphaThreeCredit D x)
       (add_nonneg (by unfold exCredit37; split <;> decide) h0)
       (fun he hi ha => highRoot37 cap x (me.trans he) hi ha)

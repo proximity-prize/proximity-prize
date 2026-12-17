@@ -228,11 +228,11 @@ set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
-abbrev threshold:ℕ:=1483000
-private abbrev m:ℕ:=3610
-private abbrev W:ℕ:=5353629999
-private abbrev J:ℕ:=5105
-private abbrev T (q:ℕ):ℕ:=12258079*q
+abbrev threshold:ℕ:=1483005
+private abbrev m:ℕ:=3412
+private abbrev W:ℕ:=5060013059
+private abbrev J:ℕ:=4825
+private abbrev T (q:ℕ):ℕ:=11033417*q
 
 private theorem sum6_int (n:ℕ) (A B C D:ℤ):
     6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
@@ -266,7 +266,7 @@ private theorem budget (q:ℕ) (hq:q=1∨q=2):
       ∑ j∈Finset.range (J+1),(W-1048575*j+1)*(T r-r*j+1):=by
     have qe (j:ℕ) (h:j≤ J):r*j≤ T r:=by
       unfold T
-      rw [mul_comm 12258079]
+      rw [mul_comm 11033417]
       apply Nat.mul_le_mul_left
       exact h.trans (by decide)
     have early (j:ℕ) (h:j< m):r*j≤ T r:=
@@ -302,7 +302,7 @@ private theorem budget (q:ℕ) (hq:q=1∨q=2):
 
 private theorem price (q:ℕ) (hq:q=1∨q=2):
     max ((T q:ℕ):ℚ) (B6407HybridP64.arklibBoundPowQ q J (T q))≤
-      ((q*640000000000000000:ℕ):ℚ):=by
+      ((q*545000000000000000:ℕ):ℚ):=by
   rcases hq with rfl|rfl <;> decide +kernel
 
 /-- Price an entire high-agreement family without using a factor or a representative. -/
@@ -311,7 +311,7 @@ theorem card_le {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
     (pd: ∀ z∈S,(P z).natDegree≤ wY) (pa: ∀ z∈S,threshold≤(Az z).card)
     (fits: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
     (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
-    S.card≤ q*640000000000000000:=by
+    S.card≤ q*545000000000000000:=by
   classical
   have qpos:1≤ q:=by omega
   have qw:q*J≤ T q:=by unfold T J;omega

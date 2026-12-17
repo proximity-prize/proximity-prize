@@ -116,20 +116,26 @@ private theorem re49 (D:KerD45Data) (v:L) :
   rfl
 
 theorem on_grid49 (D:KerD45Data) (r t u:K[X]) (i:I):
-    gain49 D r t u (x i)≤ Jet49.bump (rootMultiplicity (x i) (resultant47 D)) (D.k i):=by
+    gain49 D r t u (x i)≤ tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0)):=by
   have node:=square_polar_order_locator (x i) ⟨i,rfl⟩
   rw [extended_polynomial_order] at node
   have lo:=terminal_allowance_at (D:=D) (x:=x i) (j:=i) rfl
-  unfold gain49 refund49 Jet49.bump
+  unfold gain49 refund49 tag51
   rw [re49,lo]
   unfold ord ι
+  apply Nat.mul_le_mul_left
+  apply le_trans (Nat.sub_le _ _)
+  apply Jet49.guard_mono51
   split_ifs <;> omega
 
 theorem off_grid49 (D:KerD45Data) (r t u:K[X]) (v:L):
-    gain49 D r t u v≤ Jet49.bonus (rootMultiplicity v (resultant47 D)):=by
-  unfold gain49 refund49 Jet49.bonus
+    gain49 D r t u v≤ tag51 D v 25:=by
+  unfold gain49 refund49 tag51
   rw [re49]
   unfold ord ι
+  apply Nat.mul_le_mul_left
+  apply le_trans (Nat.sub_le _ _)
+  apply Jet49.guard_mono51
   omega
 
 include a
@@ -139,11 +145,14 @@ theorem covered_fee49 (v:L)
   have pole:=ord_add v (mul_ne_zero (pow_ne_zero 2 a.tn) a.un)
   rw [ord_pow v a.tn] at pole
   have tg:=ord_dvd v a.tn a.gt
-  unfold gain49 refund49
+  unfold gain49
+  rw [show (9425:ℕ)^2=17766125*5 by decide, mul_assoc,mul_assoc,←Nat.mul_add]
+  apply Nat.mul_le_mul_left
+  unfold refund49
   rw [re49] at e ⊢
   unfold fee at e ⊢
   unfold ord ι at *
-  omega
+  apply Jet49.guard_due51 (by omega) (by omega) e
 
 theorem finite_grid47 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) :
     ∃ (d:Slot47) (c:ℕ),

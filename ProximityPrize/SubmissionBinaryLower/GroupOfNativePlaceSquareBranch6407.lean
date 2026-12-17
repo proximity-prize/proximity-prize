@@ -358,7 +358,7 @@ squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (bn:D.gj 1≠0)
     (highGate:FourthForm47 D)
-    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (rd:r^2=(D.gj 1*D.gj 0).derivative):
     (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -396,7 +396,7 @@ This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
     (p0:S.P0=0) (bn:D.gj 1≠0)
     (highGate:FourthForm47 D)
-    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270)
+    (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601)
     (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
     (rd:r^2=(D.gj 1*D.gj 0).derivative):
     (∃ u:E,nativeBetaCoefficient D=u^2) ∨

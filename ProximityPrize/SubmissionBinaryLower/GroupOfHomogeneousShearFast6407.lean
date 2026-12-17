@@ -41,16 +41,16 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
   exact spatialDegree_extend jK u un
 
 def BetaObjective (D:KerD45Data):Prop:=
-    261966629668 < 1000000*((D.W_F:ℤ)-5242874)+1866468*(D.n0:ℤ)+930347*(D.n1:ℤ)-
-      933189*(D.n3:ℤ)-184295*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
+    522654000000 < 1994821*((D.W_F:ℤ)-5242874)+3732936*(D.n0:ℤ)+1860694*(D.n1:ℤ)-
+      1897452*(D.n3:ℤ)-373769*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 
 private theorem project (t k e l n m v z:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-    (hw:t+2*(n+m)<473270) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
+    (hw:t+2*(n+m)<475601) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
     (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-    (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2501795*n+1250811*m-1061750*v-56231*z < 286762*1000000)
-    (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z < 283331*1000000)
+    (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2501795*n+1250811*m-1061750*v-56231*z < 287465*1000000)
+    (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z < 283982*1000000)
     (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
-    261966629668 < 1000000*t+1866468*n+930347*m-933189*v-184295*z:=by
+    522654000000 < 1994821*t+3732936*n+1860694*m-1897452*v-373769*z:=by
   rcases cap with c|c <;> linarith
 
 private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
@@ -101,7 +101,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     (cap: ∀ i,D.k i≤3)
     (zcap:(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<473270):
+      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<475601):
     CrossObjective6430 D∨BetaObjective D:=by
   let a:=planeMap (D.gj 2)
   let k:=nativeDeterminantValue p q r
@@ -156,7 +156,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     unfold t;linarith only [hk]
   have ep:ε≤1048576:=by
     have hk: -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree k:=native_determinant_degree_lower s p q r p2 q2 r2
-    change D.W_F+1-5242875+2*(D.n0+D.n1)<473270 at width
+    change D.W_F+1-5242875+2*(D.n0+D.n1)<475601 at width
     unfold t at kc
     clear * - kc hk width;omega
   have qc:(q.natDegree:ℤ)≤ t:=by
@@ -179,10 +179,10 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     have lo:=D.hWF_lo
     change 5242875≤D.W_F+1 at lo
     unfold z t;clear * - zcap lo;omega
-  by_cases matchCross:286762*1000000≤1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
+  by_cases matchCross:287465*1000000≤1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
       1061750*(D.n3:ℤ)-56231*z
   · exact Or.inl (Or.inl matchCross)
-  by_cases matchLead:283331*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
+  by_cases matchLead:283982*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
   · exact Or.inl (Or.inr (Or.inl matchLead))
   right
   exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z

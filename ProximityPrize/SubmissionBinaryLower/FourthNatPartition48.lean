@@ -49,10 +49,10 @@ variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
 variable (led:Ledger48 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀)
 
 include led in
-theorem slice (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5552000)
+theorem slice (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5556000)
     (ok:∀y∈U,u.Admit B g y)
     : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+31000000 ∧
-        FamilyPayment u₀ u₁ q E P Az (1650000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
+        FamilyPayment u₀ u₁ q E P Az (3130000000000000000*q) ∧ ∀y∈V,Bill u x U₀ ix y:=by
   by_cases large:110000000000≤ U.card
   case neg=>
     exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,

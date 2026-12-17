@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushRank51
+import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
 import ProximityPrize.SubmissionBinaryLower.FourthABHigh48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.GroupOfHighThreeProfile6407
@@ -37,6 +38,32 @@ theorem peakOrd51 (ct:ChartNative47 D) (i:I) (k:D.k i=3):
     simp
   exact (B6407HighThreeProfile.order_three_fibre i k b).2.2.2
 namespace Twin
+theorem m4LowOp (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
+    (flat:δ.derivative=0) (dom:M.eval x=0)
+    (mid:(X-C x)^2∣b) (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+    X-C x∣op a κ (M*(b*R^2+c*δ^2)):=by
+  let l:=X-C x
+  have lod:l∣M:=dvd_iff_isRoot.mpr dom
+  let d:=a*(C y)^4+b*(C y)^2+c
+  let J:=M*(b*(R+δ*C y)^2+d*δ^2)
+  have h3:l^3∣J:=by
+    rw [show (3:ℕ)=1+2 by decide,pow_add,pow_one]
+    exact mul_dvd_mul lod (dvd_add (dvd_mul_of_dvd_left mid _)
+      (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(2:ℕ)≤4)).trans root) _))
+  have eq:J=M*(b*R^2+c*δ^2)+(δ*C y^2)^2*(a*M):=by
+    unfold J d
+    rw [add_pow_char _ _ 2]
+    linear_combination CharTwo.two_eq_zero (R:=K[X])*M*b*δ^2*C y^2
+  have e:op a κ J=op a κ (M*(b*R^2+c*δ^2)):=by
+    have d0:(δ*C y^2).derivative=0:=by rw [derivative_mul,flat,derivative_square];ring
+    rw [eq,op_add,op_mul_flat a κ _ _ (derivative_square _) (by rw [hasse2_square,d0];simp),
+      op_aM _ _ _ hκ,mul_zero,add_zero]
+  obtain ⟨W,hz⟩:=h3
+  rw [←e,hz,show l^3*W=l^2*(l*W) by ring,op,hasse2_mul,hasse2_square,
+    derivative_square,derivative_mul (f:=l^2),derivative_square]
+  apply dvd_iff_isRoot.mpr
+  simp [IsRoot,l]
+
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f
 theorem paid51 (i:I) (n:ℕ)
@@ -87,7 +114,7 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
     (if 0< d then (2:ℝ) else 0)+(if markFour51 D i then debt d else 0) ≤
      2*(if i∈tags47 D then (1:ℝ) else 0)+
       16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
-        11*(if 3≤ D.k i then 1 else 0)+(if i∈off s then 1 else 0))+
+        11*(if 3≤ D.k i then 1 else 0))+
        28*(if 3≤ D.k i then 1 else 0):=by
    let x:=BinaryIRSProfile.domain i
    let l:=X-C x
@@ -115,15 +142,14 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
    by_cases m:markFour51 D i
    case neg=>
      rw [if_neg m]
-     split_ifs <;> norm_num <;> positivity
+     norm_num <;> positivity
    rw [if_pos m]
    by_cases hd:d=0
-   · by_cases os:i∈off s
-     · rw [if_pos os,hd]
-       norm_num [debt]
-     have hq:1≤ q:=by
+   · have hq:1≤ q:=by
        refine f.paid51 i 1 ?_
        rw [pow_one]
+       by_cases os:i∈off s
+       · exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Twin.Cool.Link.Root.Route51.off_dvd f)) _
        have inc:i∈baseFour51 s:=Finset.mem_filter.mpr
          ⟨Finset.mem_filter.mpr ⟨by
           by_contra nf
@@ -131,7 +157,7 @@ theorem m4All (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d:ℕ)
        exact (loc_factor _ _ inc).trans f.baseFour51_dvd
      have hq':(1:ℝ)≤ q:=by exact_mod_cast hq
      dsimp only [q,x] at hq'
-     rw [if_neg os,hd]
+     rw [hd]
      norm_num [debt]
      linarith
    have hh:3≤ q:=f.m4Triple i hi m ((dvd_pow_self _ hd).trans (div 2))

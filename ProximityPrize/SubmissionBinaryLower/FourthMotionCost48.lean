@@ -32,16 +32,16 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 
-def A48:ℕ:=1478901
+def A48:ℕ:=1478821
 
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
-  9176*A48+312*(regular f).card+7624*L+2556*(three f).card+10346*(U).card - 1
+  9176*A48+312*(regular f).card+6224*L+2300*(three f).card+10346*(U).card - 1
 
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
   if f.k i=0 then 0
   else if f.k i=1 then (if i∈U then 0 else 4588)
   else if f.k i=2 then (if i∈regular f then 4744 else 4588)
-  else 5866
+  else 5738
 
 noncomputable def gate2Miss {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
   if i∈regular f then 156 else 0
@@ -55,7 +55,7 @@ def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ M:ℕ):ℤ:=
   (n₁:ℤ)*gate2LocalCost q T H 4588 1 +
   (nₑ:ℤ)*gate2LocalCost q T H 4588 2 +
   (nᵣ:ℤ)*gate2LocalCost q T H 4744 2 +
-  (n₃:ℤ)*gate2LocalCost q T H 5866 3 +
+  (n₃:ℤ)*gate2LocalCost q T H 5738 3 +
   (M:ℤ)*(gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1)
 
 theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
@@ -75,7 +75,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
       (if i∈s1 then gate2LocalCost q T H 4588 1 else 0) +
       (if i∈s2e then gate2LocalCost q T H 4588 2 else 0) +
       (if i∈s2r then gate2LocalCost q T H 4744 2 else 0) +
-      (if i∈s3 then gate2LocalCost q T H 5866 3 else 0) +
+      (if i∈s3 then gate2LocalCost q T H 5738 3 else 0) +
       (if i∈U then gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1 else 0):=by
     intro i
     have hk:=kcap i

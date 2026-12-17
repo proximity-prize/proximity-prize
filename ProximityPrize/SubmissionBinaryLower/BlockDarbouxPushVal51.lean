@@ -102,7 +102,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
    low:2*d+14≤ e
    high:e≤2*d+15
    dm:d≤55
-   bg:(e=2*d+15→ d*w+593000≤ G)
+   bg:(e=2*d+15→ d*w+591000≤ G)
    ge:2*G+3*(4*w+t)+w≤ J+2
    le:J+1≤2*G+3*(4*w+t)+w
    lead:d*w≤ G
@@ -130,7 +130,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
 
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤55) (bd:B.natDegree≤124)
-    (wl:1048575≤ w) (tu:t≤303000):Nonempty (Tier w t g B):=by
+    (wl:1048575≤ w) (tu:t≤305000):Nonempty (Tier w t g B):=by
    let d:=max g.natDegree ((B.natDegree-14)/2)
    let e:=max B.natDegree (2*d+14)
    let z:=3*(4*w+t)+w

@@ -44,8 +44,8 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
     (derivativeGate:B6407SmallGateOrdinary.DerivativeGate f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤309281000+1051*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
+    (middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤310224000+1051*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -57,7 +57,7 @@ theorem payment_of_flat_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   have ev:=window_charge6430 window
   have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
   have counts:=same_counts d cap
-  have width:d.D.W_F+1 - 5*wY+2*(d.D.n0+d.D.n1) < 473270:=by
+  have width:d.D.W_F+1 - 5*wY+2*(d.D.n0+d.D.n1) < 475601:=by
     rw [d.weight,counts.1,counts.2.1]
     norm_num [wY]
     omega
@@ -82,8 +82,8 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
     (gate:DerivativeGate f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303021000+1142*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
+    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303730000+1142*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -223,12 +223,43 @@ local notation "I" => BinaryIRSProfile.Index
 
 open BetaDirect6430.UnifiedPayer42
 
+open BetaKernel.NativeTypes in
+private theorem square_double (D:KerD45Data):
+    2*(nativeExceptionalTwoSites D).card≤(D.gj 2).natDegree+(denominator (D.gj 2)).natDegree:=by
+  let L:=AlgebraicClosure K
+  let g:=algebraMap K L
+  let p:=(D.gj 2).map g
+  let S:=(nativeExceptionalTwoSites D).map nativeDomainEmbedding
+  have hsub:S⊆p.roots.toFinset:=by
+    intro x hx
+    obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
+    apply Multiset.mem_toFinset.mpr
+    have nz:p≠0:=(Polynomial.map_ne_zero_iff g.injective).mpr D.g2_ne_zero
+    apply (mem_roots nz).mpr
+    change eval (g (BinaryIRSProfile.domain i)) ((D.gj 2).map g)=0
+    rw [eval_map_apply,(Finset.mem_filter.mp hi).2.2,map_zero]
+  have d:=reduced_leading_degree_eq_odd_sum g (D.gj 2) D.g2_ne_zero p.roots.toFinset
+    (Finset.Subset.refl _)
+  have h:=sum_multiplicities_le_degree p p.roots.toFinset
+  have le:2*S.card≤(∑x∈S,p.rootMultiplicity x)+(∑x∈S,p.rootMultiplicity x%2):=by
+    rw [←Finset.sum_add_distrib,show 2*S.card=∑_x∈S, (2:ℕ) by simp [mul_comm]]
+    apply Finset.sum_le_sum
+    intro x hx
+    have b:=Multiset.mem_toFinset.mp (hsub hx)
+    have c:p.rootMultiplicity x>0:=by rw [←count_roots];exact Multiset.count_pos.mpr b
+    omega
+  have eq:S.card=(nativeExceptionalTwoSites D).card:=Finset.card_map _
+  have np:p.natDegree=(D.gj 2).natDegree:=natDegree_map_eq_of_injective g.injective _
+  rw [d,←np,←eq]
+  exact le.trans (Nat.add_le_add ((Finset.sum_le_sum_of_subset hsub).trans h)
+    (Finset.sum_le_sum_of_subset hsub))
+
 private theorem square_pass (q:ℕ) (hq:q=1∨q=2)
     {t n₀ n₁ n₃ E f tau:ℤ}
     (ht0:0≤ t) (hthi:t≤373126)
     (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-    (h01:t+2*(n₀+n₁)≤473269) (hEn3:E+3*n₃≤190892) (mid:1000*t+1360*(n₀+n₁)≤309281000+1051*n₃) (htau_le:tau≤ t)
-    (hf:0≤ f) (hineq:261966629668 < 1000000*t+1866468*n₀+930347*n₁-933189*n₃-184295*tau):
+    (h01:t+2*(n₀+n₁)≤475600) (hEn3:E+3*n₃≤194528) (mid:1000*t+1360*(n₀+n₁)≤310224000+1051*n₃) (htau_le:tau≤ t)
+    (double:2*E≤t+tau) (hf:0≤ f) (hineq:522654000000 < 1994821*t+3732936*n₀+1860694*n₁-1897452*n₃-373769*tau):
     AffinePass q t n₀ n₁ n₃ E f tau:=by
   by_contra hfail
   rw [affine_failure q hq] at hfail
@@ -236,18 +267,18 @@ private theorem square_pass (q:ℕ) (hq:q=1∨q=2)
   · unfold affineWeight at hS;linarith
   · unfold affineWeight at hC;linarith
   · have hc:=conservative_of_encodedCorner q hq 0 hn0 hn1 hn3 hE htau0 hf h0
-    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf]
+    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf,double]
   · have hc:=conservative_of_encodedCorner q hq 1 hn0 hn1 hn3 hE htau0 hf h1
-    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf]
+    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf,double]
   · have hc:=conservative_of_encodedCorner q hq 2 hn0 hn1 hn3 hE htau0 hf h2
-    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf]
+    linarith only [hc,hineq,hn0,hn1,hn3,hE,hEn3,htau0,hf,double]
 
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 
 theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤309281000+1051*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
+    (mid:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤310224000+1051*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -267,10 +298,18 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   have height:=window.height
   have ht:=window.lower
   have eq:(three f).card=count f.k 3:=rfl
+  have ex:(nativeExceptionalTwoSites d.D).card=exceptionalCount f:=by
+    rw [nativeExceptionalTwoSites_fibre,B6407H16Total.exceptional_eq_native d]
+    rfl
+  have two:=square_double d.D
+  rw [ex,stable] at two
+  have a:=d.D.natDegree_gj_le 2
+  change (d.D.gj 2).natDegree≤d.D.W_F+1-5242875 at a
+  rw [d.weight] at a
   have hpass:AffinePassFor f den.natDegree false:=
     square_pass q hq (by omega) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
       (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-      (by omega) (by omega) (by omega) (by omega) (Int.natCast_nonneg _) row
+      (by omega) (by omega) (by omega) (by omega) (by omega) (Int.natCast_nonneg _) row
   exact payment_6430_of_surplus hq f window.lower window.weightCap height den red cap (by omega) (by omega)
     S P Az native gap (surplus_of_affine hq f window.lower height cap den red hpass)
 

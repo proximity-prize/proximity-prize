@@ -77,8 +77,8 @@ variable {D:KerD45Data}
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 190893):
-    (tags47 d.D).card≤190892:=by
+    (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 194529):
+    (tags47 d.D).card≤194528:=by
   have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
     intro i hi
     obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -93,7 +93,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
   omega
 
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<473270)
+    (sh:cost D+2*(D.n0+D.n1)<475601)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
   by_contra hn
@@ -119,7 +119,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
   omega
 
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-    (sh:cost D+2*(D.n0+D.n1)<473270)
+    (sh:cost D+2*(D.n0+D.n1)<475601)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   unfold OpSite
@@ -128,8 +128,8 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
     middle_zero_op D κ mid sh mh kd,mul_zero]
 
 theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-    (sh:1000*cost D+1310*(D.n0+D.n1)≤301747000+1195*D.n3)
-    (plane:cost D+2*(D.n0+D.n1)<473270) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
+    (sh:1000*cost D+1310*(D.n0+D.n1)≤302400000+1195*D.n3)
+    (plane:cost D+2*(D.n0+D.n1)<475601) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤120000)
     (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
     OpSite S κ=0:=by
   by_cases mid:D.gj 1=0

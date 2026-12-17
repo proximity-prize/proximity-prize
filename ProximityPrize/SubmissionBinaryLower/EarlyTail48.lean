@@ -27,18 +27,18 @@ variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 private theorem early_row48 (t a b v e τ:ℤ)
     (an:0≤ a) (bn:0≤ b) (vn:0≤ v) (d:τ≤ t)
     (pe:0≤ e) (tg:120000 < e+v) (up:2097163+11*v≤7*t+8*(a+b)):
-    279381*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
+    279981*1000000≤1000000*t+2417031*a+1208394*b - 1109437*v - 74473*τ+23848*e:=by
   linarith
 
 theorem early_tail48 (hq:q=1∨q=2) (window:ResidualWindow f)
-    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤473269)
-    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303021000+1142*count f.k 3)
+    (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤475600)
+    (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤303730000+1142*count f.k 3)
     (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
     (gap: ∀ z∈S,G_val f.WF f.k (Az z)<64601)
     (cap: ∀ i,f.k i≤3)
     (up:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1))
     (many: ¬ (exceptionalCount f+count f.k 3≤120000)):
-    FamilyPayment u₀ u₁ q S P Az (5640000000000000000*q - 500000000*q):=by
+    FamilyPayment u₀ u₁ q S P Az (5647000000000000000*q - 500000000*q):=by
   have ev:=window_charge6430 window
   have h:=window.height
   obtain ⟨den,_,red,_⟩:=stable_denominator_small f window.weightCap (by omega)

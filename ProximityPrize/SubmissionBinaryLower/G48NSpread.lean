@@ -9,7 +9,7 @@ set_option maxHeartbeats 42000000
 set_option maxRecDepth 6300
 
 theorem Core48.Spread {x:ℕ→ℚ} {z:ℚ} (base:Core48 x z) (ar:Core48.still x z):
-    3*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+5*(x 1+x 4+x 5)≤1722303:=by
+    3*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+13*(x 1+x 4+x 5)≤4194303:=by
   unfold Core48.still Grows48 at ar
   obtain ⟨row,hz,short39,tight42,cor,op1,op2,op3⟩:=base
   unfold evenObjective47 at op1

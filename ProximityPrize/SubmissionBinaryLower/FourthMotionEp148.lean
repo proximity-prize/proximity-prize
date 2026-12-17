@@ -33,7 +33,7 @@ theorem ep_1_5
     (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d:ℕ)
     (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
     (pass:Pressure t n₀ n₁ n₃ L M dt B o d):
-    0 < gate2ExactMargin 1 (9176*A48-1+312*(nᵣ:ℤ)+7624*L+2556*n₃+10346*M+8288*dt+B)
+    0 < gate2ExactMargin 1 (9176*A48-1+312*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
         ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d:=by
   have nr:(nᵣ:ℤ)=2097152 - (n₀:ℤ) - n₁ - n₃ - nₑ:=by omega
   unfold Pressure at pass
@@ -45,15 +45,15 @@ theorem ep_1_5
       local_4586_2071.1,local_4586_2071.2,
       local_4744_2072.1,local_4744_2072.2,
       local_4742_2071.1,local_4742_2071.2,
-      local_5866_2072.1,local_5866_2072.2,
-      local_5863_2071.1,local_5863_2071.2,nr]
+      local_5738_2072.1,local_5738_2072.2,
+      local_5735_2071.1,local_5735_2071.2,nr]
   omega
 
 theorem ep_1_42
     (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d:ℕ)
     (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
     (pass:Pressure t n₀ n₁ n₃ L M dt B o d):
-    0 < gate2ExactMargin 1 (9176*A48-1+312*(nᵣ:ℤ)+7624*L+2556*n₃+10346*M+8288*dt+B)
+    0 < gate2ExactMargin 1 (9176*A48-1+312*(nᵣ:ℤ)+6224*L+2300*n₃+10346*M+8288*dt+B)
         ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d:=by
   have nr:(nᵣ:ℤ)=2097152 - (n₀:ℤ) - n₁ - n₃ - nₑ:=by omega
   unfold Pressure at pass
@@ -65,8 +65,8 @@ theorem ep_1_42
       local_4586_2071.1,local_4586_2071.2,
       local_4744_2072.1,local_4744_2072.2,
       local_4742_2071.1,local_4742_2071.2,
-      local_5866_2072.1,local_5866_2072.2,
-      local_5863_2071.1,local_5863_2071.2,nr]
+      local_5738_2072.1,local_5738_2072.2,
+      local_5735_2071.1,local_5735_2071.2,nr]
   omega
 
 end Motion48

@@ -72,7 +72,7 @@ private theorem finalize {x y u v W R C cheap paid:ℕ} {ct dt:ℤ}
     (p:(v:ℤ)+2*(((W:ℤ)-R)+C+dt)+ct<(u:ℤ)):
     W+C+(cheap+paid)+y< x+R:=by omega
 
-theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
+theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5556000)
     (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
     (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
     (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
@@ -80,18 +80,18 @@ theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
     (small:312*(count f.k 0+count f.k 1+count f.k 3+exceptional f)≤312*92000+B∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
     (pass:Pressure (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d):
     let H:=mixed q f.F
-    let T:=246247809*q
+    let T:=446245000*q
     let W:=workload f U L t.natDegree B
     let R:=↥(regular f);
 
         (∑ i,Fintype.card (Seeds (gate2Depth f U i) 2072 q T)) +
           (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2072 156 13537 (T+2072*H))) +
-          Fintype.card (E⊕p.Charge 2072 13537 (T+2072*H) 8400 9761) +
+          Fintype.card (E⊕p.Charge 2072 13537 (T+2072*H) 7700 9761) +
           Fintype.card (TotalSlots wY (W - wdeg wY f.F) 2071 q (T - H) 13532) <
         Fintype.card (TotalSlots wY W 2072 q T 13537) +
           ∑ i,Fintype.card (Seeds (gate2Depth f U i - f.k i) 2071 q (T - H)):=by
     let H:=mixed q f.F
-    let T:=246247809*q
+    let T:=446245000*q
     let W:=workload f U L t.natDegree B
     have hpos:=positive f hq wfLo U L t.natDegree B o d height lower _ (part f kcap) pass
     have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
@@ -150,7 +150,7 @@ theorem surplus (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5552000)
         push_cast;ring
 
     have hx:=charge f U S P t p ed dd
-    change (Fintype.card (p.Charge 2072 13537 (T+2072*H) 8400 9761):ℤ)
+    change (Fintype.card (p.Charge 2072 13537 (T+2072*H) 7700 9761):ℤ)
       ≤ slot q H (count f.k 0) U.card t.natDegree at hx
     rw [←hcast] at hlin
     exact finalize hlow hhigh cheap hx hlin

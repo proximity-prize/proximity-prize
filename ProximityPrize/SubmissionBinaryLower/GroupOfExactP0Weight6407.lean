@@ -1199,7 +1199,7 @@ structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop w
   weightCap:f.WF≤5616000
   seed:wYZ q f.F≤1902
   height:mixed q f.F≤42*q
-  charge:B6407LabelAlphabet.charge f<190893
+  charge:B6407LabelAlphabet.charge f<194529
 
 theorem gap_native (D:KerD45Data):
     G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
@@ -1207,9 +1207,9 @@ theorem gap_native (D:KerD45Data):
   simp only [KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
   rfl
 
-private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1482999)
+private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
     (gap:G_val D.W_F D.k D.Az<64601):
-    D.W_F≤5562171+2*D.n3:=by
+    D.W_F≤5562186+2*D.n3:=by
   have a:=D.a_sum_eq_card
   have b:=D.a_le_n.2.2.2
   rw [gap_native] at gap
@@ -1231,21 +1231,21 @@ private theorem nonnegative_gap (D:KerD45Data):0≤ G_val D.W_F D.k D.Az:=by
 ordinary high-agreement ticket handles the case where no such seed exists. -/
 structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
-  shell:d.D.Az.card≤1482999
+  shell:d.D.Az.card≤1483004
   gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
   gapHi:G_val d.D.W_F d.D.k d.D.Az≤64600
   density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
   orderCap: ∀ i,d.D.k i≤3
-  weightHi:d.D.W_F≤5562171+2*d.D.n3
-  n3Cap:d.D.n3≤63631
+  weightHi:d.D.W_F≤5562186+2*d.D.n3
+  n3Cap:d.D.n3≤64843
   degreeHi:d.D.W_F≤5616000
 
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-    (low:Az.card<1483000) (gap:G_val f.WF f.k Az<64601)
+    (low:Az.card<1483005) (gap:G_val f.WF f.k Az<64601)
     (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
     LowRepresentative d:=by
-  have low':d.D.Az.card≤1482999:=by rw [d.fitSet];omega
+  have low':d.D.Az.card≤1483004:=by rw [d.fitSet];omega
   have gp:G_val d.D.W_F d.D.k d.D.Az<64601:=by rw [d.weight,d.orders,d.fitSet];exact gap
   have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
     rw [d.weight,d.orders,d.fitSet]
@@ -1260,7 +1260,7 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
     simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
     have cap:=kcap i
     omega
-  have n3cap:d.D.n3≤63631:=by
+  have n3cap:d.D.n3≤64843:=by
     have a:=window.charge
     unfold B6407LabelAlphabet.charge at a
     omega

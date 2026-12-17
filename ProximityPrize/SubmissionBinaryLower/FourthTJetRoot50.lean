@@ -70,7 +70,7 @@ theorem primitive50 (ct:ChartNative47 D) (E:K[X])
       (by rw [BF64.card_ext3];decide)
 
 theorem u_dvd50 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
-    {y:K} (a:u.Admit B g y) {U V:K[X]} (hu:j.h u.z=U*V) (ur:U∣p.r u.z^84573):
+    {y:K} (a:u.Admit B g y) {U V:K[X]} (hu:j.h u.z=U*V) (ur:U∣p.r u.z^93248):
     U∣p.r u.z:=by
   obtain ⟨c,E,R,cn,hU,hR,cp⟩:=reduce47 U (p.r u.z) (.inr u.hz.rn)
   have pr:IsCoprime U (p.xh y*p.r y^4*v.t^6):=
