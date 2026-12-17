@@ -146,7 +146,7 @@ theorem subproduct (h:H.state b j):State b j:=by
 
 /-- A single factor has stricter admissibility than a compound head. -/
 def Solo (b j : ℕ) : Prop :=
-  State b j ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤22) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10)
+  State b j ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤21) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10)
 
 theorem solo_factor {w:Word} {H:Head w} {g:Jets} (hg:g∈H.factors) :
     Solo (shape4 g).b (shape4 g).j:=by
@@ -194,6 +194,12 @@ theorem solo_factor {w:Word} {H:Head w} {g:Jets} (hg:g∈H.factors) :
       rw [hj] at hz
       exact hz
     interval_cases he:(shape4 g).b
+    · simp [gate91,he,hj] at hd
+      refine Proof08.block108 (source w) ⟨_,source_mass108 w⟩ hn (fits95 w)
+        (b:=22) (j:=11) he.ge hj.ge ht (fun i => i-4) hd 1269 ?_ ?_
+      · intro k hk
+        exact Or.inr (by omega)
+      · decide +kernel
     · simp [gate91,he,hj] at hd
       exact Proof08.clear95 (source w) hn hd (fits95 w) he.ge hj.ge ht _ Proof08.ex95_23_11
     · simp [gate91,he,hj] at hd

@@ -51,7 +51,7 @@ variable (hm:Messages6979 w Δ s) (geo:Geometry F u hb hj)
   (inc: ∀ a ∈ Δ,Through s F u a)
   (A:Prefix F (Solve14.field91 F hb hj) s Δ)
   (hv:A.D = Solve14.vector F) (hr:A.row = Solve14.testRow F)
-  (light:TrueWeightLE F 33759987)
+  (light:TrueWeightLE F 33761604)
 
 include hm geo inc hv hr light in
 theorem charge_faces (hx:A.row 0 ∉ graph F) :

@@ -16,7 +16,7 @@ open KoalaRect (axisDegree axisDegree_le_iff axisDegree_mul axisDegree_pow)
 open scoped Classical
 variable {q : Surface} {H F : Equation} {P Q : Jet}
 
-private theorem decrement (m e K:ℕ) :
+theorem decrement (m e K:ℕ) :
     2*e*(∑ k∈range K,(m-e*(k+1))) ≤ m^2 := by
   induction K generalizing m with
   | zero => simp
@@ -33,8 +33,8 @@ private theorem decrement (m e K:ℕ) :
 
 private theorem billBound (d e K i:ℕ) :
     6*e*(∑ k∈range K, bill d e (k+1) i) ≤ term d e i := by
-  let m:=60001+900*d-2*d*i
-  let a:=if i=0 then 0 else (60001-d*i)*(901-i)
+  let m:=36501+900*d-2*d*i
+  let a:=if i=0 then 0 else (36501-d*i)*(901-i)
   let f (k:ℕ):=if i≤k then m-e*(k+1-i) else 0
   have sm:(∑ k∈range K,bill d e (k+1) i) ≤ (∑ k∈range K,f k)+a:=by
     calc
@@ -54,25 +54,25 @@ private theorem billBound (d e K i:ℕ) :
       apply sum_eq_zero
       intro k hk
       exact if_neg (Nat.not_le_of_lt (mem_range.mp hk))
-    have step(k:ℕ):f (i+k)=m-e*(k+1):=by
+    have stepP(k:ℕ):f (i+k)=m-e*(k+1):=by
       unfold f
       rw [if_pos (by omega),show i+k+1-i=k+1 by omega]
     rw [sum_range_add,base,zero_add]
-    simpa only [step] using (show 2*e*(∑ k∈range K, f (i+k))≤m^2 by
-      simp only [step];exact decrement _ _ _)
+    simpa only [stepP] using (show 2*e*(∑ k∈range K, f (i+k))≤m^2 by
+      simp only [stepP];exact decrement _ _ _)
   have pay:term d e i=3*m^2+6*e*a:=by unfold term a m;split_ifs <;>ring
   rw [pay]
   exact (Nat.mul_le_mul_left _ sm).trans (by nlinarith [sf])
 
-theorem e0_cap (d:ℕ) : 2100 ≤ e0 d ∧ 2*d ≤ e0 d ∧ (e0 d=2100 ∨ e0 d=2*d) := by
+theorem e0_cap (d:ℕ) : 1370 ≤ e0 d ∧ 2*d ≤ e0 d ∧ (e0 d=1370 ∨ e0 d=2*d) := by
   unfold e0
-  by_cases h:2*d≤2100
+  by_cases h:2*d≤1370
   · rw [Nat.ble_eq_true_of_le h]; simp [h]
-  · have ne:Nat.ble (2*d) 2100=false:=by simpa [Bool.eq_false_iff,Nat.ble_eq] using h
+  · have ne:Nat.ble (2*d) 1370=false:=by simpa [Bool.eq_false_iff,Nat.ble_eq] using h
     rw [ne];simp;omega
 
-theorem highBound (d K:ℕ) (lo:160≤d) (hi:d≤6000) :
-    ∑ k∈range K,high d (e0 d) (k+1) ≤ 13890000000 := by
+theorem highBound (d K:ℕ) (lo:78≤d) (hi:d≤514) :
+    ∑ k∈range K,high d (e0 d) (k+1) ≤ 7300000000 := by
   have p := (e0_cap d).1
   apply Nat.le_of_mul_le_mul_left _ (show 0<6*e0 d by omega)
   simp only [high]

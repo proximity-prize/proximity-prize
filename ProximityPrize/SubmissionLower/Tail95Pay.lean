@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.Tail95Mixed
+import ProximityPrize.SubmissionLower.Band108
 import ProximityPrize.SubmissionLower.Solve12Profile
 import ProximityPrize.SubmissionLower.Critical01
 import ProximityPrize.SubmissionLower.Pressure88
@@ -115,35 +116,63 @@ theorem hot_price95 (D:Proof07.Retained hm) (branches:∀ P∈D.T,Branch w P)
   let b:=(shape4 f).b
   let j:=(shape4 f).j
   by_contra! hbad
-  refine Proof08.block95 (source w) hf.ne_zero (fits95 w) (le_refl b) (le_refl j) ht
-    (Tail95.force b j) ?_ 1560 (fun k hk=>Or.inr (Tail95.obsolete h hk)) (Tail95.impossible h)
-  intro k W hw
-  by_contra bad
-  obtain ⟨a,ha,g,rfl,hg⟩:=truncate95 W f _ bad
-  have gn:g≠0:=fun he=>hg (he.symm ▸ dvd_zero _)
-  have hc:InBox (Part42.caps (f^a*g)) Part41.bank:=(source w).box k _ hw
-  rw [Part42.caps_mul (pow_ne_zero _ hf.ne_zero) gn,Part42.caps_pow hf.ne_zero] at hc
-  change InBox (((shape4 f).scale a).plus (shape4 g)) Part41.bank at hc
-  have hb:a*b+(shape4 g).b≤32160:=hc.1
-  have hj:a*j+(shape4 g).j≤13920:=hc.2.1
-  obtain ⟨hlt,limit⟩:=Tail95.loss h (show a*j≤13920 by omega) ha
-  obtain ⟨hb₀,hb₁,hj₀,hj₁,_⟩:=Tail95.limits h
-  have hh:a*9≤a*j:=Nat.mul_le_mul_left a hj₀
-  have hmin:=Nat.mul_le_mul_left a (min_le_left b 20)
-  have hmax:=Nat.mul_le_mul_left a (min_le_right b 20)
-  have billG:=D.mixed95 hf ht hp h gn (hf.isRelPrime_iff_not_dvd.mpr hg)
-    (B:=32160-a*min b 20) (J:=13920-a*j) (by omega) (by omega) (by omega)
-  rw [Tail95.bill_diff (show a*b≤32160 by omega) (show a*j≤13920 by omega)] at billG
-  have hdf:=Part41.proper_partial hf.ne_zero 3 ht hp
-  have dn:pderiv 3 f ≠ 0:=fun he=>hdf (he.symm ▸ dvd_zero _)
-  have db:=db95 f
-  have large:j=13 ∨ 13≤b:=by unfold b j; unfold Tail95.Hot at h;omega
-  have billD:=D.mixed95 hf ht hp h dn (hf.isRelPrime_iff_not_dvd.mpr hdf)
-    (B:=max b j) (J:=max j 11) (by omega) (db.1.trans (le_max_left _ _)) (db.2.1.trans (le_max_left _ _))
-  apply hbad.not_ge
-  apply Nat.le_of_mul_le_mul_left _ (show 0<k-3-a by omega)
-  exact (accounting95 D branches hf.ne_zero dn gn hw).trans
-    ((Nat.add_le_add billG (Nat.mul_le_mul_left _ billD)).trans limit)
+  have hd:∀ k,∀ W∈Part21.U w k,f^(Tail95.force b j k)∣W:=by
+    intro k W hw
+    by_contra bad
+    obtain ⟨a,ha,g,rfl,hg⟩:=truncate95 W f _ bad
+    have gn:g≠0:=fun he=>hg (he.symm ▸ dvd_zero _)
+    have hc:InBox (Part42.caps (f^a*g)) Part41.bank:=(source w).box k _ hw
+    rw [Part42.caps_mul (pow_ne_zero _ hf.ne_zero) gn,Part42.caps_pow hf.ne_zero] at hc
+    change InBox (((shape4 f).scale a).plus (shape4 g)) Part41.bank at hc
+    have hb:a*b+(shape4 g).b≤32160:=hc.1
+    have hj:a*j+(shape4 g).j≤13920:=hc.2.1
+    obtain ⟨hlt,limit⟩:=Tail95.loss h (show a*j≤13920 by omega) ha
+    obtain ⟨hb₀,hb₁,hj₀,hj₁,_⟩:=Tail95.limits h
+    have hh:a*9≤a*j:=Nat.mul_le_mul_left a hj₀
+    have hmin:=Nat.mul_le_mul_left a (min_le_left b 20)
+    have hmax:=Nat.mul_le_mul_left a (min_le_right b 20)
+    have billG:=D.mixed95 hf ht hp h gn (hf.isRelPrime_iff_not_dvd.mpr hg)
+      (B:=32160-a*min b 20) (J:=13920-a*j) (by omega) (by omega) (by omega)
+    rw [Tail95.bill_diff (show a*b≤32160 by omega) (show a*j≤13920 by omega)] at billG
+    have hdf:=Part41.proper_partial hf.ne_zero 3 ht hp
+    have dn:pderiv 3 f ≠ 0:=fun he=>hdf (he.symm ▸ dvd_zero _)
+    have db:=db95 f
+    have large:j=13 ∨ 13≤b:=by unfold b j; unfold Tail95.Hot at h;omega
+    have billD:=D.mixed95 hf ht hp h dn (hf.isRelPrime_iff_not_dvd.mpr hdf)
+      (B:=max b j) (J:=max j 11) (by omega) (db.1.trans (le_max_left _ _)) (db.2.1.trans (le_max_left _ _))
+    apply hbad.not_ge
+    apply Nat.le_of_mul_le_mul_left _ (show 0<k-3-a by omega)
+    exact (accounting95 D branches hf.ne_zero dn gn hw).trans
+      ((Nat.add_le_add billG (Nat.mul_le_mul_left _ billD)).trans limit)
+  by_cases e:b=22 ∧ j=11
+  · obtain ⟨hb,hj⟩:=e
+    have ht':(shape4 f).t≤3:=by
+      have hh:=(Proof07.index_range f).2
+      unfold j at hj
+      omega
+    rw [hb,hj] at hd
+    refine Proof08.block108b (source w) ⟨_,source_mass108 w⟩ hf.ne_zero (fits95 w) hb hj ht ht' hd ?_
+    intro k a hka g hw hgb hgj
+    by_contra hg
+    have gn:g≠0:=fun he=>hg (he.symm ▸ dvd_zero _)
+    have billG:=D.mixed95 hf ht hp h gn (hf.isRelPrime_iff_not_dvd.mpr hg)
+      (B:=20000) (J:=9500) (by decide) hgb hgj
+    have hdf:=Part41.proper_partial hf.ne_zero 3 ht hp
+    have dn:pderiv 3 f ≠ 0:=fun he=>hdf (he.symm ▸ dvd_zero _)
+    have db:=db95 f
+    have large:j=13 ∨ 13≤b:=by unfold b j; unfold Tail95.Hot at h;omega
+    have billD:=D.mixed95 hf ht hp h dn (hf.isRelPrime_iff_not_dvd.mpr hdf)
+      (B:=max b j) (J:=max j 11) (by omega) (db.1.trans (le_max_left _ _)) (db.2.1.trans (le_max_left _ _))
+    have limit : Tail95.bill b j 20000 9500 + (k-3-a) * Tail95.order b j ≤
+        (k-3-a)*Tail95.fee b j:=by
+      rw [hka,hb,hj]
+      decide +kernel
+    apply hbad.not_ge
+    apply Nat.le_of_mul_le_mul_left _ (show 0<k-3-a by omega)
+    exact (accounting95 D branches hf.ne_zero dn gn hw).trans
+      ((Nat.add_le_add billG (Nat.mul_le_mul_left _ billD)).trans limit)
+  exact Proof08.block95 (source w) hf.ne_zero (fits95 w) (le_refl b) (le_refl j) ht
+    (Tail95.force b j) hd 1560 (fun k hk=>Or.inr (Tail95.obsolete h hk)) (Tail95.impossible h e)
 
 end
 end Koala6979.Solve12

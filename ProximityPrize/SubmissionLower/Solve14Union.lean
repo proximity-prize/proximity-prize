@@ -247,13 +247,13 @@ theorem Pair.early_geometry (A:Pair Γ E s) (hf:f ∈ H.factors)
   exact hgeo.reindex (row_deg h) (row_idx h) hb hj
 
 theorem physical (hf:f ∈ H.factors) (h:Represents f F) :
-    (shape4 f).b ≤ 126 ∧ TrueWeightLE F 33759987 ∧ TrueWeightLE F (K1.p-1):=by
+    (shape4 f).b ≤ 126 ∧ TrueWeightLE F 33761604 ∧ TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   have hd:f ^ 255 ∣ Part21.generic W:=
     (pow_dvd_pow_of_dvd (dvd_prod_of_mem (fun g:Four => g) hf) 255).trans
       (H.early 269 W hW)
   obtain ⟨_,hb,hl,hp⟩:=h.early_weight (H.top f hf).1 hn hd
-    (Part21.generator_weight_deep (r:=269) (by decide) hW) (Part21.generator_shape hW).1
+    (Part21.generator_weight (r:=269) hW) (Part21.generator_shape hW).1
   rw [h.shape_eq] at hb
   exact ⟨hb,hl,hp⟩
 

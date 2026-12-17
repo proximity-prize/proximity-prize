@@ -55,14 +55,14 @@ theorem standard96 (full : H.Full) (hi : Irreducible f)
       swap; exact good
       apply H.delay_test hi hnot prior
       unfold ν
-      rcases h with ⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩ <;> rw [hb,hj] <;> decide
+      rcases h with ⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩ <;> rw [hb,hj] <;> decide
     have low:gate91 (shape4 f) < delay w f:=lt_of_not_ge (fun hh=>hnot (full f hi ht hh))
     unfold Crit01.live91 at h
     unfold Proof08.floor85
     unfold gate91 at low
     simp only [not_or] at h
-    obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14⟩:=h
-    rw [ite_eq_right h0,ite_eq_right h1,ite_eq_right h2,ite_eq_right h3,ite_eq_right h4,ite_eq_right h5,ite_eq_right h6,ite_eq_right h7,ite_eq_right h8,ite_eq_right h9,ite_eq_right h10,ite_eq_right h11,ite_eq_right h12,ite_eq_right h13,ite_eq_right h14] at low
+    obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12,h13,h14,h15⟩:=h
+    rw [ite_eq_right h0,ite_eq_right h1,ite_eq_right h2,ite_eq_right h3,ite_eq_right h4,ite_eq_right h5,ite_eq_right h6,ite_eq_right h7,ite_eq_right h8,ite_eq_right h9,ite_eq_right h10,ite_eq_right h11,ite_eq_right h12,ite_eq_right h13,ite_eq_right h14,ite_eq_right h15] at low
     split_ifs at low ⊢ <;> omega
   exact max_le (Proof08.base_of_rows (Crit01.row_source w) hi.ne_zero (Proof08.positive_weight ht) H.ne he
     (hi.isRelPrime_iff_not_dvd.mpr hnot) hd (le_trans (by unfold Proof08.floor85; split <;> decide) hl) hv)

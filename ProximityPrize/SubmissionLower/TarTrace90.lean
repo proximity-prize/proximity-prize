@@ -25,7 +25,7 @@ variable (b:Frame A W)
 abbrev paramAt (A:RegularChart U s g H n) : U → Fin n → L :=fun a=>A.parameter a.val
 abbrev shifted (s:K→Polynomial K) (z:K) (a:U):Polynomial L:=
   Polynomial.taylor (algebraMap K L z) (liftPoly (s a.val))
-theorem compress (A:RegularChart U s g H n) (gc:g≤80) (dc:d≤133690)
+theorem compress (A:RegularChart U s g H n) (gc:g≤80) (dc:d≤133774)
     (hu:U.Nonempty) (sd:∀a∈U,(s a).natDegree≤d) (z:K) :
     ∃ B, Narrow (paramAt A) (shifted s z) g 1800000000 B ∧
       ∃ k a,(B k a).coeff 0≠0:=by

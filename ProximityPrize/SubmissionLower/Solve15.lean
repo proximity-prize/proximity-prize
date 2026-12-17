@@ -48,7 +48,7 @@ theorem interval (x:Shape) (h:1 ≤ x.b) (hb:InBox x ⟨386,167,51⟩) (hj:x.j �
     have hx : (x.b:ℝ)≤386:=by exact_mod_cast hb.1
     unfold curve lam
     calc
-      _ ≤ (386:ℝ)*(386^2*(2*(262144*133500/179516)+1)):=by gcongr
+      _ ≤ (386:ℝ)*(386^2*(2*(262144*133500/179497)+1)):=by gcongr
       _ ≤ _:=by
         have h1 : (1:ℝ) ≤ x.b:=by exact_mod_cast h
         norm_num [wall96]
@@ -97,6 +97,20 @@ theorem prices (w:Word) (hi:Irreducible f) (hb:InBox (shape4 f) ⟨386,167,51⟩
   simpa only [deletionCap,Proof05.plus95,Part27.adjust95,if_neg (show ¬delay w f ≤10 by omega),ν,baseCap,fee,base,extra] using aux
 
 set_option maxHeartbeats 12000000 in
+private theorem low108 (b j e:ℕ) (which : b=22 ∧ j=11) (lo:5≤e) (hi:e≤10):
+    highCost b j e ≤ ((286230000000000*(b+36*j)/121 +
+        if e≤89 then 1500000000000000*Part27.adjust95 (b+5*j) e / 63 else 0:ℕ):ℝ):=by
+  have h:j≤3*b:=by omega
+  have sing:=polar_bound (le_refl b) (le_refl j) (le_refl b) (le_refl j) h
+    (le_refl 1) (le_refl (b-1)) (le_refl (j-3)) (le_refl (b-1)) (le_refl (j-3))
+  have reg:=polar_bound (le_refl b) (le_refl j) (le_refl b) (le_refl j) h
+    (le_refl 1) (le_refl 32160) (le_refl 13920) (le_refl 32160) (le_refl 13920)
+  rcases which with ⟨rfl,rfl⟩; interval_cases e
+  all_goals
+    norm_num [highCost,edge93,wall96,price93,sr,rr,lam,singularSize,companionSize,curve,Part26.q0,
+      Part27.adjust95,polBound,headTerm,tailTerm,wall] at sing reg ⊢
+    linarith only [sing,reg]
+
 private theorem low95 (b j e:ℕ) (which : (b=32 ∧ j=9) ∨ (b=28 ∧ j=10) ∨ (b=23 ∧ j=11) ∨ (b=24 ∧ j=11) ∨ (b=17 ∧ j=12) ∨ (b=18 ∧ j=12)) (lo:7≤e) (hi:e≤10):
     highCost b j e ≤ ((286230000000000*(b+36*j)/121 +
         if e≤89 then 1500000000000000*Part27.adjust95 (b+5*j) e / 63 else 0:ℕ):ℝ):=by
@@ -122,12 +136,15 @@ theorem top_le (full:H.Full) (hi:Irreducible f)
   · exact (prices w hi hb).top big
   have below:Join03.gate91 (shape4 f)<delay w f:=lt_of_not_ge fun h =>
     (mem_filter.mp ha).2 ((mark s a).mem_of_dvd (full f hi ht h) (on_factor ha))
+  by_cases special : (shape4 f).b=22 ∧ (shape4 f).j=11
+  · unfold deletionCap Proof05.plus95 Proof05.baseCap ν
+    exact low108 _ _ _ special he (by omega)
   have which : ((shape4 f).b=32 ∧ (shape4 f).j=9) ∨ ((shape4 f).b=28 ∧ (shape4 f).j=10) ∨ ((shape4 f).b=23 ∧ (shape4 f).j=11) ∨ ((shape4 f).b=24 ∧ (shape4 f).j=11) ∨ ((shape4 f).b=17 ∧ (shape4 f).j=12) ∨ ((shape4 f).b=18 ∧ (shape4 f).j=12):=by
     by_contra h
     simp only [not_or] at h
     obtain ⟨h0,h1,h2,h3,h4,h5⟩:=h
     unfold Join03.gate91 at below
-    rw [if_neg h0,if_neg h1,if_neg h2,if_neg h3,if_neg h4,if_neg h5] at below
+    rw [if_neg h0,if_neg h1,if_neg h2,if_neg h3,if_neg h4,if_neg special,if_neg h5] at below
     split_ifs at below <;> omega
   unfold deletionCap Proof05.plus95 Proof05.baseCap ν
   apply low95 _ _ _ which _ (by omega)
@@ -145,8 +162,8 @@ theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
 assignment to point factors. In particular, a shared incidence is tested
 by every list that contains its label. -/
 theorem family_inputs {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt 34203 u del} (F:P1.FamilyAt 179506 M Γ)
-    (hi:M.overhead ≤ 2411) (seed:Finset K) :
+    {M:P1.ModelAt 34221 u del} (F:P1.FamilyAt 179497 M Γ)
+    (hi:M.overhead ≤ 2400) (seed:Finset K) :
     ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
     (∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a) ∧

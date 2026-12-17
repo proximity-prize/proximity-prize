@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Low93Part01
+import ProximityPrize.SubmissionLower.Port79_01
 import ProximityPrize.SubmissionLower.Port79_19
 import ProximityPrize.SubmissionLower.Port79_20
 import ProximityPrize.SubmissionLower.Port79_21
@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179506 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179497 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -80,7 +80,7 @@ def Occupancy (w:Word) (Γ:Finset K) (s:Messages):Prop:=
 theorem occupancy (h:Part19.Messages6979 w Γ s):Occupancy w Γ s:=by
   intro Δ hΔ u hu ht
   have m:=h.mono hΔ
-  exact Part42.message_capacity Δ s w hu m.degreeClipped m.distinct m.hits ht
+  exact Part42.message_capacity Δ s w hu m.degree m.distinct m.hits ht
 
 theorem columns_down:Part41.Down jetColumns24000:=by
   intro x hx y hy
@@ -115,6 +115,25 @@ theorem columns_card:jetColumns24000.card = Part41.supportSize:=
 
 def dim (w:Word) (i:ℕ):=Module.finrank GenericField (Part21.U w i)
 
+theorem source_mass108 (w:Word) :
+    515300000000000000 ≤ Part41.prefixMass (dim w) Part21.layers:=by
+  have h:Part41.prefixMass (dim w) Part21.layers =
+      ∑ i ∈ Icc 1 Part21.layers,dim w i:=by
+    unfold Part41.prefixMass
+    refine Finset.sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
+    · intro i hi
+      have:=mem_range.mp hi
+      exact mem_Icc.mpr ⟨by omega,by omega⟩
+    · intro i _ j _ hij
+      omega
+    · intro j hj
+      obtain ⟨hl,hu⟩:=mem_Icc.mp hj
+      exact ⟨j-1,mem_range.mpr (by omega),by omega⟩
+    · intro i _
+      rfl
+  rw [h]
+  exact Part21.layer_mass108 w
+
 theorem source_mass (w:Word) :
     Part41.sourceMass ≤ Part41.prefixMass (dim w) Part21.layers:=by
   have h:Part41.prefixMass (dim w) Part21.layers =
@@ -135,10 +154,10 @@ theorem source_mass (w:Word) :
   exact Part21.layer_mass w
 
 theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 93587,dim w (14+i+1):=by
+    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 93578,dim w (14+i+1):=by
   have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 14+93587 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 14+93578 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
     _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
@@ -235,7 +254,7 @@ def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E
     intro i j hij
     exact Part21.nested w (show 14+i+1 ≤ 14+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨93587,shifted_mass_fixed w⟩
+  supply:= ⟨93578,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
     simpa only [show 14+k+1-14 = k+1 by omega] using hE.span (14+k+1) hW
@@ -444,6 +463,7 @@ def gate91 (x:Shape) : ℕ :=
   if x.b=28 ∧ x.j=10 then 6 else
   if x.b=29 ∧ x.j=10 then 10 else
   if x.b=30 ∧ x.j=10 then 14 else
+  if x.b=22 ∧ x.j=11 then 4 else
   if x.b=23 ∧ x.j=11 then 6 else
   if x.b=24 ∧ x.j=11 then 9 else
   if x.b=25 ∧ x.j=11 then 12 else
@@ -475,6 +495,10 @@ theorem gate91_le (x:Shape) : gate91 x ≤ if 9 ≤ x.j ∧ x.j≠11 then 14 els
   rw [ite_eq_right h]
   clear h
   by_cases h : x.b=30 ∧ x.j=10
+  · rw [ite_eq_left h]; rw [h.2]; decide
+  rw [ite_eq_right h]
+  clear h
+  by_cases h : x.b=22 ∧ x.j=11
   · rw [ite_eq_left h]; rw [h.2]; decide
   rw [ite_eq_right h]
   clear h
@@ -538,6 +562,10 @@ theorem gate91_min (x:Shape) : 4 ≤ gate91 x:=by
   clear h
   by_cases h : x.b=30 ∧ x.j=10
   · rw [ite_eq_left h]; decide
+  rw [ite_eq_right h]
+  clear h
+  by_cases h : x.b=22 ∧ x.j=11
+  · rw [ite_eq_left h] <;> decide
   rw [ite_eq_right h]
   clear h
   by_cases h : x.b=23 ∧ x.j=11

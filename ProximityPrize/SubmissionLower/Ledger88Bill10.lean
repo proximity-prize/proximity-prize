@@ -8,108 +8,108 @@ set_option maxRecDepth 18000
 namespace Koala6979.Solve12
 noncomputable section
 private theorem line10_5:Settled 5 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_6:Settled 6 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_7:Settled 7 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_8:Settled 8 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_9:Settled 9 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_10:Settled 10 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_11:Settled 11 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_12:Settled 12 10:=
-  ⟨by decide,Route.direct95 (by decide) 5 144776878483438215 ⟨74,38,11⟩
+  ⟨by decide,Route.direct95 (by decide) 5 142318428409017147 ⟨74,38,11⟩
       Proof08.ack95_10_5__cert 1392 fit95_5_10 (by decide)⟩
 
 private theorem line10_13:Settled 13 10:=
-  ⟨by decide,Route.direct95 (by decide) 13 102094323764716434 ⟨66,34,10⟩
+  ⟨by decide,Route.direct95 (by decide) 13 98770941717828278 ⟨66,34,10⟩
       Proof08.ack95_10_13__cert 1392 fit95_13_10 (by decide)⟩
 
 private theorem line10_14:Settled 14 10:=
-  ⟨by decide,Route.direct95 (by decide) 13 102094323764716434 ⟨66,34,10⟩
+  ⟨by decide,Route.direct95 (by decide) 13 98770941717828278 ⟨66,34,10⟩
       Proof08.ack95_10_13__cert 1392 fit95_13_10 (by decide)⟩
 
 private theorem line10_15:Settled 15 10:=
-  ⟨by decide,Route.direct95 (by decide) 13 102094323764716434 ⟨66,34,10⟩
+  ⟨by decide,Route.direct95 (by decide) 13 98770941717828278 ⟨66,34,10⟩
       Proof08.ack95_10_13__cert 1392 fit95_13_10 (by decide)⟩
 
 private theorem line10_16:Settled 16 10:=
-  ⟨by decide,Route.direct95 (by decide) 13 102094323764716434 ⟨66,34,10⟩
+  ⟨by decide,Route.direct95 (by decide) 13 98770941717828278 ⟨66,34,10⟩
       Proof08.ack95_10_13__cert 1392 fit95_13_10 (by decide)⟩
 
 private theorem line10_17:Settled 17 10:=
-  ⟨by decide,Route.direct95 (by decide) 13 102094323764716434 ⟨66,34,10⟩
+  ⟨by decide,Route.direct95 (by decide) 13 98770941717828278 ⟨66,34,10⟩
       Proof08.ack95_10_13__cert 1392 fit95_13_10 (by decide)⟩
 
 private theorem line10_18:Settled 18 10:=
-  ⟨by decide,Route.direct95 (by decide) 18 56308486308338451 ⟨54,32,3⟩
+  ⟨by decide,Route.direct95 (by decide) 18 61655114499639896 ⟨54,32,3⟩
       Proof08.ack95_10_18__cert 1392 fit95_18_10 (by decide)⟩
 
 private theorem line10_19:Settled 19 10:=
-  ⟨by decide,Route.direct95 (by decide) 18 56308486308338451 ⟨54,32,3⟩
+  ⟨by decide,Route.direct95 (by decide) 18 61655114499639896 ⟨54,32,3⟩
       Proof08.ack95_10_18__cert 1392 fit95_18_10 (by decide)⟩
 
 private theorem line10_20:Settled 20 10:=
-  ⟨by decide,Route.direct95 (by decide) 18 56308486308338451 ⟨54,32,3⟩
+  ⟨by decide,Route.direct95 (by decide) 18 61655114499639896 ⟨54,32,3⟩
       Proof08.ack95_10_18__cert 1392 fit95_18_10 (by decide)⟩
 
 private theorem line10_21:Settled 21 10:=
-  ⟨by decide,Route.direct95 (by decide) 18 56308486308338451 ⟨54,32,3⟩
+  ⟨by decide,Route.direct95 (by decide) 18 61655114499639896 ⟨54,32,3⟩
       Proof08.ack95_10_18__cert 1392 fit95_18_10 (by decide)⟩
 
 private theorem line10_22:Settled 22 10:=
-  ⟨by decide,Route.direct95 (by decide) 18 56308486308338451 ⟨54,32,3⟩
-      Proof08.ack95_10_18__cert 1392 fit95_18_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 22 33375237777476087 ⟨65,29,1⟩
+      Proof08.ack95_10_22__cert 1392 fit95_22_10 (by decide)⟩
 
 private theorem line10_23:Settled 23 10:=
-  ⟨by decide,Route.direct95 (by decide) 23 28581952987100588 ⟨70,25,1⟩
-      Proof08.ack95_10_23__cert 1392 fit95_23_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 22 33375237777476087 ⟨65,29,1⟩
+      Proof08.ack95_10_22__cert 1392 fit95_22_10 (by decide)⟩
 
 private theorem line10_24:Settled 24 10:=
-  ⟨by decide,Route.direct95 (by decide) 23 28581952987100588 ⟨70,25,1⟩
-      Proof08.ack95_10_23__cert 1392 fit95_23_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 22 33375237777476087 ⟨65,29,1⟩
+      Proof08.ack95_10_22__cert 1392 fit95_22_10 (by decide)⟩
 
 private theorem line10_25:Settled 25 10:=
-  ⟨by decide,Route.direct95 (by decide) 23 28581952987100588 ⟨70,25,1⟩
-      Proof08.ack95_10_23__cert 1392 fit95_23_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 25 14490227472321587 ⟨27,19,5⟩
+      Proof08.ack95_10_25__cert 1392 fit95_25_10 (by decide)⟩
 
 private theorem line10_26:Settled 26 10:=
-  ⟨by decide,Route.direct95 (by decide) 26 13960757237615876 ⟨40,14,3⟩
-      Proof08.ack95_10_26__cert 1392 fit95_26_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 25 14490227472321587 ⟨27,19,5⟩
+      Proof08.ack95_10_25__cert 1392 fit95_25_10 (by decide)⟩
 
 private theorem line10_27:Settled 27 10:=
-  ⟨by decide,Route.direct95 (by decide) 26 13960757237615876 ⟨40,14,3⟩
-      Proof08.ack95_10_26__cert 1392 fit95_26_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 27 8927151377378778 ⟨40,14,3⟩
+      Proof08.ack95_10_27__cert 1392 fit95_27_10 (by decide)⟩
 
 private theorem line10_28:Settled 28 10:=
-  ⟨by decide,Route.direct95 (by decide) 26 13960757237615876 ⟨40,14,3⟩
-      Proof08.ack95_10_26__cert 1392 fit95_26_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 27 8927151377378778 ⟨40,14,3⟩
+      Proof08.ack95_10_27__cert 1392 fit95_27_10 (by decide)⟩
 
 private theorem line10_29:Settled 29 10:=
-  ⟨by decide,Route.direct95 (by decide) 26 13960757237615876 ⟨40,14,3⟩
-      Proof08.ack95_10_26__cert 1392 fit95_26_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 27 8927151377378778 ⟨40,14,3⟩
+      Proof08.ack95_10_27__cert 1392 fit95_27_10 (by decide)⟩
 
 private theorem line10_30:Settled 30 10:=
-  ⟨by decide,Route.direct95 (by decide) 26 13960757237615876 ⟨40,14,3⟩
-      Proof08.ack95_10_26__cert 1392 fit95_26_10 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 27 8927151377378778 ⟨40,14,3⟩
+      Proof08.ack95_10_27__cert 1392 fit95_27_10 (by decide)⟩
 
 theorem bill10 {b:ℕ} (h₁:10 ≤ 3*b) (h₂:b ≤ lastB 10):Settled b 10:=by
   have lo : 4 ≤ b:=by omega

@@ -77,7 +77,7 @@ private theorem planar_ok (f v n e:ℕ) (hn:0<n) (l:ℕ) :
 
 private theorem sweep (t l:ℕ) (act:s.active t=true) :
     (∑ i∈range l,s.row t (i+1)) =
-    s.left t * (∑ i∈range (l-t), (s.ordinate t-s.n*(i+1))*(s.right t-s.e*(i+1)))+
+    s.left t * (∑ i∈range (l-t), (s.ordinate t-s.n*s.z-s.n*(i+1))*(s.right t-s.e*s.z-s.e*(i+1)))+
       if 0<t ∧ t≤l then s.full t else 0 := by
   induction l with
   | zero=>simp;omega
@@ -85,7 +85,7 @@ private theorem sweep (t l:ℕ) (act:s.active t=true) :
     rw [sum_range_succ,ih,row,act,Bool.cond_true]
     by_cases h:t≤l
     · rw [if_pos (show t<l+1 by omega),show l+1-t=l-t+1 by omega,sum_range_succ]
-      simp only [earlier,show l+1-t=l-t+1 by omega,
+      simp only [projected,show l+1-t=l-t+1 by omega,
         show (0<t∧t≤l+1)=(0<t∧t≤l) by simp only [h,show t≤l+1 by omega]]
       ring
     · rw [if_neg (show ¬t<l+1 by omega),if_neg (show ¬(0<t∧t≤l) by omega)]
@@ -109,18 +109,30 @@ theorem dense_ok (hn:0<s.n) (l t:ℕ) :
       split<;>omega
 
 theorem cook_ok (hn:0<s.n) (lite:Bool) :
-    (∑ i∈range 1022,s.cost lite (i+1)) ≤ s.cook lite := by
+    (∑ i∈range 1061,s.cost lite (i+1)) ≤ s.cook lite := by
   cases lite with
   | true=>
     simp only [cost,cook,Bool.cond_true,sumCount_eq,vertex,edge,sparse,mass_ok]
     exact le_rfl
   | false=>
-    simp only [cost,cook,Bool.cond_false,sumCount_eq,fee]
-    rw [sum_comm]
-    exact sum_le_sum (fun t _=>s.dense_ok hn 1022 t)
+
+    simp only [cost,cook,Bool.cond_false,sumCount_eq]
+    refine le_trans (b:=∑ i∈range (s.z+1061), if i+1≤s.z then s.edge 0 else s.fee (i+1-s.z)) ?_ ?_
+    · exact sum_le_sum_of_subset (range_mono (Nat.le_add_left ..))
+    rw [sum_range_add]
+    refine Nat.add_le_add ?_ ?_
+    · rw [show s.z*s.mass 0=∑ _∈range s.z,s.mass 0 by simp]
+      apply sum_le_sum
+      intro i h
+      rw [if_pos (show i+1≤s.z by have:=mem_range.mp h;omega)]
+      simp [edge,mass_ok,active]
+    · have eq (i:ℕ) : (if s.z+i+1≤s.z then s.edge 0 else s.fee (s.z+i+1-s.z)) = s.fee (i+1) := by
+        rw [if_neg (by omega),show s.z+i+1-s.z=i+1 by omega]
+      simp_rw [eq,fee]
+      rw [sum_comm]
+      exact sum_le_sum (fun t _=>s.dense_ok hn 1061 t)
 
 end Slice
 
 end Research6966.AxisWitness89.Ray90
 end
-

@@ -7,53 +7,57 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 18000
 namespace Koala6979.Solve12
 noncomputable section
+private theorem line5_31:Settled 31 5:=
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
+
 private theorem line5_32:Settled 32 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_33:Settled 33 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_34:Settled 34 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_35:Settled 35 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_36:Settled 36 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_37:Settled 37 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_38:Settled 38 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_39:Settled 39 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_40:Settled 40 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_41:Settled 41 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_42:Settled 42 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 private theorem line5_43:Settled 43 5:=
-  ⟨by decide,Route.direct95 (by decide) 32 209101760513611177 ⟨50,49,15⟩
-      Proof08.ack95_5_32__cert 2784 fit95_32_5 (by decide)⟩
+  ⟨by decide,Route.direct95 (by decide) 31 207970079281466530 ⟨50,49,15⟩
+      Proof08.ack95_5_31__cert 2784 fit95_31_5 (by decide)⟩
 
 theorem bill5 {b:ℕ} (h₁:5 ≤ 3*b) (h₂:b ≤ lastB 5):Settled b 5:=by
   have lo : 2 ≤ b:=by omega
@@ -88,7 +92,7 @@ theorem bill5 {b:ℕ} (h₁:5 ≤ 3*b) (h₂:b ≤ lastB 5):Settled b 5:=by
   · exact wideP 28 5 (by unfold Budget88; decide)
   · exact wideP 29 5 (by unfold Budget88; decide)
   · exact wideP 30 5 (by unfold Budget88; decide)
-  · exact wideP 31 5 (by unfold Budget88; decide)
+  · exact line5_31
   · exact line5_32
   · exact line5_33
   · exact line5_34

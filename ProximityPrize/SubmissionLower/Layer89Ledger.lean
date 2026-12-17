@@ -420,7 +420,7 @@ abbrev gap (w:Tile):=w.q-w.old
 abbrev a (w:Tile):=w.test.b+w.base.b
 abbrev j (w:Tile):=w.test.j+w.base.j
 abbrev sz (w:Tile):=w.test.u+w.base.u
-abbrev wt (w:Tile):=128451*w.a
+abbrev wt (w:Tile) (r:ℕ):=(131070-r)*w.a
 abbrev top (w:Tile) (h:ℕ):=ceiling w.b w.q h
 abbrev box (w:Tile) : Shape:=
   ⟨w.b.m,w.b.B-w.gap*w.base.b,w.b.J-w.gap*w.base.j,w.b.U-w.gap*w.base.u⟩
@@ -472,10 +472,10 @@ private theorem orient_axis (i:Fin 2) {u v:ℕ} (a:Fin 2→ℕ)
   refine ⟨min u (a i),u-a i,by omega,by omega,?_⟩
   intro z;fin_cases i <;>fin_cases z <;>simp [byAxis] <;>omega
 
-private theorem cells_one {W k:ℕ} {a b d:ℕ}
+private theorem cells_one {W k r:ℕ} {a b d:ℕ}
     (ae:k*w.a+w.gap*w.base.b≤a) (be:k*w.j+w.gap*w.base.j≤b)
-    (le:k*w.wt≤d):
-    cells w.b h W 1 a b d⊆cells w.box h W k w.a w.j w.wt:=by
+    (le:k*(w.wt r)≤d):
+    cells w.b h W 1 a b d⊆cells w.box h W k w.a w.j (w.wt r):=by
   intro p hp
   unfold cells at hp ⊢
   simp only [one_mul] at hp
@@ -501,12 +501,12 @@ private theorem power_seed {N:Jet} (nz:N≠0) (t:ℕ) : seedDegree (N^t)=t*seedD
   | succ t ih=>rw [pow_succ,seedDegree_mul (pow_ne_zero _ nz) nz,ih,Nat.succ_mul]
 
 
-theorem compressed {W k:ℕ} (hp:0<h) (hl:h≤2619)
+theorem compressed {W k r:ℕ} (hp:0<h) (hl:h≤2703) (toR:h≤r)
     (en:E≠0) (gn:G≠0) (ep:Above w.base (grade E)) (gp:Above w.test (grade G))
     (axisCost:w.xseed≤axis G i) (axisLow:w.xseed≤w.test.u)
     (force:∀P∈rectComplete Crt word w.b W (byAxis i w.x w.y), E^(k+w.gap)*G^k∣centerEval P):
     finrank FX (rectEvaluated Crt word w.b W (byAxis i w.x w.y))≤
-      (cells w.box h W k w.a w.j w.wt).card*w.count k:=by
+      (cells w.box h W k w.a w.j (w.wt r)).card*w.count k:=by
   let L:=E^(k+w.gap)*G^k
   have ln:L≠0:=mul_ne_zero (pow_ne_zero _ en) (pow_ne_zero _ gn)
   simp only [Above,grade] at ep gp
@@ -529,10 +529,10 @@ theorem compressed {W k:ℕ} (hp:0<h) (hl:h≤2619)
     unfold L
     rw [seedDegree_mul (pow_ne_zero _ en) (pow_ne_zero _ gn),power_seed en,power_seed gn]
     exact add _ _ _ _ ep.2.2 gp.2.2
-  have wtC:k*w.wt≤(131071-h-1)*jetDegree L:=by
+  have wtC:k*(w.wt r)≤(131071-h-1)*jetDegree L:=by
     unfold wt
     rw [mul_left_comm]
-    exact Nat.mul_le_mul (by omega:128451≤131071-h-1) (le_trans (Nat.le_add_right ..) jb)
+    exact Nat.mul_le_mul (by omega:131070-r≤131071-h-1) (le_trans (Nat.le_add_right ..) jb)
 
   have ax:k*w.xseed≤axis L i:=by
     unfold L
@@ -598,7 +598,7 @@ def width (w:Tile):=area3 w.b.U w.x w.y
 def limit (w:Tile):=w.box.J/w.j
 def check (w:Tile) (lo hi:ℕ):Prop :=
   w.width*w.input.base.nodeRows + hi*(w.x+w.y+2)*w.input.base.poleMoment +
-    bound w.box agreement (w.q-1) lo hi w.a w.j w.wt w.limit w.count <
+    bound w.box agreement (w.q-1) lo hi w.a w.j (w.wt hi) w.limit w.count <
   w.width*volume (w.top hi) w.b.B w.b.J (131071-lo)
 
 def countF (w:Tile) (k:ℕ):ℕ:=
@@ -616,8 +616,8 @@ def evalF (w:Tile) (lo hi:ℕ):Bool:=
   Nat.blt
     (Nat.add (Nat.add (Nat.mul s w.input.base.nodeRows)
       (Nat.mul (Nat.mul hi (Nat.add (Nat.add w.x w.y) 2)) w.input.base.poleMoment))
-       (boundG w.countF w.box.m w.box.B w.box.J r lo hi w.a w.j w.wt w.limit))
-    (Nat.mul s (volF (Nat.sub (Nat.mul w.b.m 179536) (Nat.mul (Nat.mul 2 hi) r))
+       (boundG w.countF w.box.m w.box.B w.box.J r lo hi w.a w.j (w.wt hi) w.limit))
+    (Nat.mul s (volF (Nat.sub (Nat.mul w.b.m 179497) (Nat.mul (Nat.mul 2 hi) r))
       w.b.B w.b.J (Nat.sub 131071 lo)))
 
 def validate (w:Tile) (last:ℕ):ℕ→List ℕ→Bool
@@ -645,17 +645,17 @@ theorem cover {w:Tile} {last first:ℕ} {ends:List ℕ}
     simp only [validate,Bool.and_eq_true,Nat.ble_eq] at h
     exact ⟨h.1.1.1,h.1.1.2,ok w first hi h.1.2,ih h.2⟩
 
-def margin (w:Tile) (h:ℕ):Prop :=
+def margin (w:Tile) (h r:ℕ):Prop :=
   w.width*w.input.base.nodeRows + h*(w.x+w.y+2)*w.input.base.poleMoment +
-    (∑ W∈range (w.top h),debitAt w.box h (w.top h) W w.a w.j w.wt w.count) <
+    (∑ W∈range (w.top h),debitAt w.box h (w.top h) W w.a w.j (w.wt r) w.count) <
   w.width*shapeSum w.b (fun q j=> w.top h+j-q*(131071-h))
 
 theorem gt (w:Tile) {lo hi h:ℕ} (hh:0<h) (hl:lo≤h) (high:h≤hi) (narrow:w.b.J<131071-hi)
-    (pos:0<w.j) (cert:w.check lo hi):w.margin h:=by
+    (pos:0<w.j) (cert:w.check lo hi):w.margin h hi:=by
   have n':w.box.J<131071-hi:=(Nat.sub_le ..).trans_lt narrow
   have tail (k:ℕ) (gt:w.limit<k): w.count k=0 ∨ w.box.B<k*w.a ∨ w.box.J<k*w.j:=by
     exact Or.inr (Or.inr ((Nat.div_lt_iff_lt_mul pos).mp gt))
-  have pay:=debit_le w.box agreement (w.q-1) lo hi h w.a w.j w.wt w.limit w.count hh hl high n' tail
+  have pay:=debit_le w.box agreement (w.q-1) lo hi h w.a w.j (w.wt hi) w.limit w.count hh hl high n' tail
   have pole:=Nat.mul_le_mul_right w.input.base.poleMoment (Nat.mul_le_mul_right (w.x+w.y+2) high)
   have cut:cutoff w.b agreement hi (w.q-1)≤cutoff w.b agreement h (w.q-1):=
     Nat.sub_le_sub_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 high)) _
@@ -671,7 +671,7 @@ theorem gt (w:Tile) {lo hi h:ℕ} (hh:0<h) (hl:lo≤h) (high:h≤hi) (narrow:w.b
 variable {w:Tile} {E G:Jet} {i:Fin 2}
 
 def Valid (w:Tile) (ends:List ℕ):Prop :=
-  w.x≤w.y∧w.y≤w.b.U∧w.xseed≤w.test.u∧0<w.j∧w.validate 2619 2402 ends=true
+  w.x≤w.y∧w.y≤w.b.U∧w.xseed≤w.test.u∧0<w.j∧w.validate 2703 2401 ends=true
 
 instance (w:Tile) (ends:List ℕ):Decidable (w.Valid ends):=by unfold Valid;infer_instance
 private theorem as_width {h N:ℕ} {s:Shape} (nz:0<N) (wide:s.B*(131071-h)≤N) :
@@ -682,7 +682,7 @@ private theorem as_width {h N:ℕ} {s:Shape} (nz:0<N) (wide:s.B*(131071-h)≤N) 
 
 
 theorem reject {ends:List ℕ} (ok:w.Valid ends) (good:P3_7_1.BankOK w.input.base)
-    (lo:2402≤h) (hi:h≤2619) (fit:w.input.Fit w.q)
+    (lo:2401≤h) (hi:h≤2703) (fit:w.input.Fit w.q)
     (en:E≠0) (gn:G≠0) (ep:Above w.base (grade E)) (gp:Above w.test (grade G))
     (axisCost:w.xseed≤axis G i)
     (force:∀ W,W<w.top h→∀P∈rectComplete Crt word w.b W (byAxis i w.x w.y),
@@ -690,8 +690,8 @@ theorem reject {ends:List ℕ} (ok:w.Valid ends) (good:P3_7_1.BankOK w.input.bas
   obtain ⟨xy,yu,au,jp,v⟩:=ok
   obtain ⟨l,r,lh,hr,rl,ck⟩:=covered (cover v) lo hi
   have narrow:w.b.J<131071-r:=fit.1.trans_le (by omega)
-  have mar:w.margin h:=w.gt (by omega) lh hr narrow jp ck
-  have hw:=Lower6960.HelperSource.width_at_height w.input.base agreement 2402 h (w.q-1)
+  have mar:w.margin h r:=w.gt (by omega) lh hr narrow jp ck
+  have hw:=Lower6960.HelperSource.width_at_height w.input.base agreement 2401 h (w.q-1)
     lo (by omega) fit.2.2.2.1 fit.2.2.2.2
   have cap:∀ z,byAxis i w.x w.y z≤w.b.U:=by
     intro z; unfold byAxis;split <;>omega
@@ -701,8 +701,8 @@ theorem reject {ends:List ℕ} (ok:w.Valid ends) (good:P3_7_1.BankOK w.input.bas
   rw [Nat.sub_add_cancel hn,area_axis,debit_axis] at floor
   have cost (W:ℕ) (hw:W∈range (w.top h)):
       finrank FX (rectEvaluated Crt word w.b W (byAxis i w.x w.y))≤
-      debitAt w.box h (w.top h) W w.a w.j w.wt w.count:=
-    compressed (by omega) hi en gn ep gp axisCost au (force W (mem_range.mp hw))
+      debitAt w.box h (w.top h) W w.a w.j (w.wt r) w.count:=
+    compressed (by omega) hi hr en gn ep gp axisCost au (force W (mem_range.mp hw))
   exact (Nat.not_lt_of_ge (floor.trans (Nat.add_le_add_left (sum_le_sum cost) _))) mar
 
 end Tile
@@ -826,8 +826,8 @@ variable {G E:Jet} {q0:ℕ} {u:Bank} {e g:Point} {v:ℕ}
 structure Given (P:Jet) (Crt:CRTLift D) (word:K1.I→L)
     (u:Bank) (x:Fin 2→ℕ) (q0:ℕ) (e:Point) (E:Jet) :Prop where
   good:P3_7_1.BankOK u.base
-  lo:2402≤h
-  hi:h≤2619
+  lo:2401≤h
+  hi:h≤2703
   old:0<q0
   en:E≠0
   rel:IsRelPrime E P

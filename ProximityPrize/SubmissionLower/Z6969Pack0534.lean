@@ -572,9 +572,9 @@ open scoped Classical Differential
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1100000
 
-abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179536*U⌉₊+4
-abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179536*r+
-  ((Fintype.card I-d:ℕ):ℚ)/(179536-d:ℕ)⌉₊+4
+abbrev seedWeight (d U:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179497*U⌉₊+4
+abbrev ordWeight (d r:ℕ):ℕ:=⌈MarkedAdaptive.price (Fintype.card I) d 179497*r+
+  ((Fintype.card I-d:ℕ):ℚ)/(179497-d:ℕ)⌉₊+4
 
 theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = (a + b - 1) / b := by
   have hbq : (0 : ℚ) < b := by exact_mod_cast hb
@@ -596,24 +596,24 @@ theorem natCeil_div (a b : ℕ) (hb : 0 < b) : ⌈(a : ℚ) / (b : ℚ)⌉₊ = 
     omega
 
 theorem seedWeight_eq (d U : ℕ) :
-    seedWeight d U = (2 * 262144 * d * U + 179536 - 1) / 179536 + 4 := by
+    seedWeight d U = (2 * 262144 * d * U + 179497 - 1) / 179497 + 4 := by
   unfold seedWeight
   rw [show Fintype.card K1.I = 262144 from Fintype.card_fin (2^18)]
   unfold Research6969.MarkedAdaptive.price
-  have : (2 * ((262144 : ℕ) : ℚ) * d / (179536 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179536 : ℕ) : ℚ) := by
+  have : (2 * ((262144 : ℕ) : ℚ) * d / (179497 : ℕ) * U) = ((2 * 262144 * d * U : ℕ) : ℚ) / ((179497 : ℕ) : ℚ) := by
     push_cast; ring
   rw [this, natCeil_div _ _ (by norm_num)]
 
 
 /-- At a regular rescue mark the exclusive polynomial and the graph law
 hold on the same word. Either counting theorem applies to this same set. -/
-theorem invoice_optional {u del} {M:P1.ModelAt 34143 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179536 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2823)
+theorem invoice_optional {u del} {M:P1.ModelAt 34221 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179497 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2823)
     {A B:Finset Surface} {f g h:Equation} (main:JointProjection.Product A f)
     (rescue:JointProjection.Product B g) (union:JointProjection.Product (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179536) (tame:degree<p)
+    (gap:degree<179497) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)
@@ -655,13 +655,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 34143 u del} {Γ S:Finset K}
   have priceE:=JointMarked.owned_count F (esub.trans sub) hi e prim sep (le'.trans_lt grade) le_rfl
     ((Nat.mul_le_mul (Nat.sub_le_sub_right (Nat.mul_le_mul_left 2 le') 1) seed).trans_lt smallG)
     (fun z hz=>(read z e).symm.trans (cell z hz))
-  have fit:179536≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
+  have fit:179497≤Fintype.card I:=by rw [show Fintype.card I=262144 from Fintype.card_fin (2^18)]; decide
   have charged:=regular_equation F (esub.trans sub) enz N gp nonlinear pos width
     ((K1_14_4.seedDegree_le_iff ..).mp le_rfl) phys dp gap fit tame
     (fun z hz=>law z (esub hz) (outside z hz)) (fun z hz=>cell z hz)
     (fun z hz=>regular z (esub hz) (outside z hz))
   have q:=round_price (bad:=0) (g:=e.natDegree) (v:=K1_14_4.seedDegree e) (r:=G.graphDegree-1) (u:=U)
-    (n:=Fintype.card I) (a:=179536) (d:=degree) (by simpa using charged)
+    (n:=Fintype.card I) (a:=179497) (d:=degree) (by simpa using charged)
   simp only [Nat.zero_add] at q
   have priceBoth:=le_min priceE q
   refine ⟨_,_,sum,natDegree_le_of_dvd dvd rescue.primitive.ne_zero,seed,?_⟩
@@ -669,13 +669,13 @@ theorem invoice_optional {u del} {M:P1.ModelAt 34143 u del} {Γ S:Finset K}
   rw [←part,Nat.add_comm E.card]
   exact Nat.add_le_add priceP priceBoth
 
-theorem invoice {u del} {M:P1.ModelAt 34143 u del} {Γ S:Finset K}
-    (F:P1.FamilyAt 179536 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2823)
+theorem invoice {u del} {M:P1.ModelAt 34221 u del} {Γ S:Finset K}
+    (F:P1.FamilyAt 179497 M Γ) (sub:S⊆Γ) (hi:M.overhead.toNat≤2823)
     {A B:Finset Surface} {f g h:Equation} (main:ProjectedProduct A f)
     (rescue:ProjectedProduct B g) (union:ProjectedProduct (A∪B) h)
     {G:Pade.Row SeedField} (N:Native G) (gp:G.primitive) (nonlinear:2≤G.graphDegree)
     {degree U:ℕ} (pos:0<U) (dp:0<degree) (phys:131071+M.overhead≤(degree:ℤ))
-    (gap:degree<179536) (tame:degree<p)
+    (gap:degree<179497) (tame:degree<p)
     (width:∀ j i,((N.poly.coeff j).coeff i).totalDegree≤U)
     (grade:h.natDegree<64)
     (smallF:(2*h.natDegree-1)*K1_14_4.seedDegree f<p)

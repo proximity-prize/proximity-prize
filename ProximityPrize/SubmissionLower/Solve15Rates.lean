@@ -20,7 +20,7 @@ def base (b j:ℕ):=286230000000000 * (b + 36*j) / 121
 def extra (b j:ℕ):=1500000000000000 * (b + 5*j) / 63
 def fee (b j e:ℕ):=base b j + if e ≤ 89 then extra b j else 0
 
-def lam:ℝ:=262144 * 133500 / 179516
+def lam:ℝ:=262144 * 133500 / 179497
 def curve (b:ℕ):ℝ:= (b:ℝ)^2 * (2*lam+1)
 def sr (b j:ℕ):ℝ:=2*lam*(Part26.q0 b j:ℝ)/4
 def rr (b j e:ℕ):ℝ:=2*lam*((Part26.q0 b j:ℝ)+2) / ((e:ℝ)-1)
@@ -29,7 +29,7 @@ def graphSize (b j:ℕ):=pol4 ![b,j] ![b,j] ![b,j+1]
 def singularSize (b j:ℕ):=pol4 ![b,j+1] ![b,j] ![b-1,j-3]
 def companionSize (b j:ℕ):=pol4 ![b,j+1] ![b,j] ![32160,13920]
 
-def wall96 (b:ℕ) : ℕ := 265447009706168+b*319277887589
+def wall96 (b:ℕ) : ℕ := 265460319215298+b*319293896178
 
 def edge93 (b:ℕ):ℝ:=min ((↑(b^2:ℕ):ℝ)*curve b) (wall96 b)
 def price93 (b j e:ℕ):ℝ:=if e≤89 then sr b j else lam*(Part26.q0 b j:ℝ)/4
@@ -146,8 +146,8 @@ section Numbers
 
 def den (a i:ℕ):=a * max 1 i
 def num (a i:ℕ):=max (32160 * max 1 i) (13920 * a)
-def scale (a i:ℕ):=144 * 179516 * den a i
-def unitCost (a i b:ℕ):=b*b*144*(2*(262144*133500)+179516)*den a i
+def scale (a i:ℕ):=144 * 179497 * den a i
+def unitCost (a i b:ℕ):=b*b*144*(2*(262144*133500)+179497)*den a i
 def shortCost (a i n:ℕ):=2*(262144*133500)*num a i*n
 def longCost (a i n:ℕ):=8*(262144*133500)*(num a i+2*den a i)*n
 
@@ -199,8 +199,8 @@ private theorem curve_bound (a i:ℕ) (hb:x ≤ b) :
     (scale a i:ℝ) * curve x ≤ unitCost a i b:=by
   unfold curve unitCost scale lam
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
-  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*133500)+179516)*(den a i:ℝ) ≤
-    (b:ℝ)*b*144*(2*(262144*133500)+179516)*(den a i:ℝ) by gcongr)
+  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*133500)+179497)*(den a i:ℝ) ≤
+    (b:ℝ)*b*144*(2*(262144*133500)+179497)*(den a i:ℝ) by gcongr)
   exact le_of_eq (by ring)
 
 private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)

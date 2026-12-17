@@ -62,7 +62,7 @@ theorem branch (hs:Proof06.Survivor (Part21.U w) P):Branch w P:=by
 theorem leading_rows (H:Head w) :
     ∃ W:Row 4,W ≠ 0 ∧ W ∈ Part21.bank w (Part21.limit 269) ∧
       ∀ f ∈ H.factors,∃ F:Row 4,Proof05.Represents f F ∧
-        F^255 ∣ W ∧ (shape F).b ≤ 126 ∧ TrueWeightLE F 33759987 ∧
+        F^255 ∣ W ∧ (shape F).b ≤ 126 ∧ TrueWeightLE F 33761604 ∧
         TrueWeightLE F (K1.p-1):=by
   obtain ⟨W,hn,hW,_⟩:=Part21.deep_generator w
   refine ⟨W,hn,hW,?_⟩
@@ -72,7 +72,7 @@ theorem leading_rows (H:Head w) :
   have hp:f^255 ∣ Part21.generic W:=
     (pow_dvd_pow_of_dvd hd 255).trans (H.early 269 W hW)
   exact ⟨F,hF,hF.early_weight (H.top f hf).1 hn hp
-    (Part21.generator_weight_deep (r:=269) (by decide) hW) (Part21.generator_shape hW).1⟩
+    (Part21.generator_weight (r:=269) hW) (Part21.generator_shape hW).1⟩
 
 theorem factor_box (hp:Point Γ s R) (hs:RadicalFactors (Part21.generic R) S)
     (hg:g ∈ S) :
@@ -108,8 +108,7 @@ theorem companion (h:Part19.Messages6979 w Γ s) (hp:Point Γ s R)
     (Join14.native_row_degree F).trans (show (shape F).b ≤ 386 by rw [hF.shape_eq]; exact hb.1)
   have hQb: (toGen Q).totalDegree ≤ 32160:= (Join14.native_row_degree Q).trans hQ.box.1
   refine ⟨F,Q,hF,hF.point_weight ht hp.1 hd hp.2.2.1,hQ,
-    ⟨hi',Join14.native_row_rel hF.irr hQ.proper,Nat.mul_le_mul hFb hQb⟩,?_,?_,Q,rfl,
-    hQ.weight⟩
+    ⟨hi',Join14.native_row_rel hF.irr hQ.proper,Nat.mul_le_mul hFb hQb⟩,?_,?_,Q,rfl,hQ.weight⟩
   · change InBox (shape4 (Part25.nativeRow Q)) _
     rw [Proof05.row_shape]
     exact hQ.box
@@ -451,7 +450,7 @@ end Cycle
 section Sites
 open Part23 (Slices Upper delta)
 
-def lambda:ℝ:=262144 * 133500 / 179516
+def lambda:ℝ:=262144 * 133500 / 179497
 
 theorem lambda_pos:0 < lambda:=by unfold lambda; norm_num
 
@@ -476,23 +475,23 @@ theorem pay_integral (h:Occupancy w Γ s) (sub:Δ ⊆ Γ)
 /-- The common set is recalculated after every restriction, and all
 weights may vary on that same subset. The scaled estimate in
 Part19.weighted_site keeps the coefficient of lambda while using
-133483 minus the common-hit count for the Taylor prefix. -/
+133472 minus the common-hit count for the Taylor prefix. -/
 theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
     {D:ℝ}
     (single:Δ.card ≤ 1 → ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤ lambda*D)
     (tests: ∀ i,miss w s Δ i →
       ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ) ≤
-        ((133483 - (Part19.commonHits w Δ s).card:ℕ):ℝ)*D) :
+        ((133472 - (Part19.commonHits w Δ s).card:ℕ):ℝ)*D) :
     ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤ lambda*D:=by
   by_cases hm:1 < Δ.card
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
-    let l:=133483 - (Part19.commonHits w Δ s).card
+    let l:=133472 - (Part19.commonHits w Δ s).card
     have hl:0 < l:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (h.common_le hm))
-    have hcast:179516 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
+    have hcast:179497 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
         133500 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
     have step:=hcast.trans (mul_le_mul_of_nonneg_left (tests i hi) (by norm_num))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179516 * (l:ℝ) by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179497 * (l:ℝ) by positivity)
     exact step.trans_eq (by unfold lambda; dsimp only [l]; ring)
   exact single (le_of_not_gt hm)
 
@@ -528,7 +527,7 @@ def SiteTests (V:Slices k A) (M:K → Ideal A) («Z» :Ideal A)
     (w:Word) (s:Messages) (L:Finset K) (r:K → ℕ) (t:ℕ):Prop:=
   (L.card ≤ 1 → Test V M «Z» L r 4) ∧
   ∀ i,miss w s L i → Test V M «Z» (hits w s L i) r
-    ((133483 - (Part19.commonHits w L s).card)*t)
+    ((133472 - (Part19.commonHits w L s).card)*t)
 
 theorem pay_curve (hm:Part19.Messages6979 w Δ s)
     (one:1 ∈ V.space 0) (hz: «Z».IsPrime) (hb:Upper V «Z» 1 B)
@@ -556,7 +555,7 @@ theorem pay_curve (hm:Part19.Messages6979 w Δ s)
         exact hno (by rw [card_le_one.mp hs a ha b hb']; exact hit)
       rw [he,sum_empty,Nat.cast_zero]
       exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hb.delta_nonneg)
-    have hl:0 < 133483 - (Part19.commonHits w Δ s).card:=
+    have hl:0 < 133472 - (Part19.commonHits w Δ s).card:=
       Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
     have h:=test_count one hz hb inj hp hi (filter_subset _ Δ) (Nat.mul_pos hl ht) (tests.2 i hi')
     rwa [Nat.cast_mul,mul_assoc] at h
@@ -1244,7 +1243,7 @@ def Equations (V:Slices k A) (M:K → Ideal A) («Z» :Ideal A)
     (w:Word) (s:Messages) (L:Finset K) (t:ℕ):Prop:=
   (L.card ≤ 1 → Equation V M «Z» L 4) ∧
   ∀ i,miss w s L i → Equation V M «Z» (hits w s L i)
-    ((133483 - (Part19.commonHits w L s).card)*t)
+    ((133472 - (Part19.commonHits w L s).card)*t)
 
 theorem equations_tests (one:1 ∈ V.space 0)
     (hz: «Z».IsPrime) (hb:Upper V «Z» 1 B)
@@ -1296,7 +1295,7 @@ def DoubleSites (V:Slices k A) (M:K → Ideal A) (w:Word) (s:Messages)
     («Z» :Ideal A) (L:Finset K):Prop:=
   (L.card ≤ 1 → DoubleSite V M w s «Z» L 4) ∧
     ∀ i,miss w s L i → DoubleSite V M w s «Z» (hits w s L i)
-      (133483 - (Part19.commonHits w L s).card)
+      (133472 - (Part19.commonHits w L s).card)
 
 theorem pay_double (hm:Part19.Messages6979 w Δ s)
     (one:1 ∈ V.space 0) (inj:Set.InjOn M (Δ:Set K))
@@ -1322,7 +1321,7 @@ theorem pay_double (hm:Part19.Messages6979 w Δ s)
   have hw:=pay_weighted hm (fun _ => 1) (D:=lambda * delta V «Z» 2)
     (fun e => (hs e).elim) (by
       intro i hi
-      have hl:0 < 133483 - (Part19.commonHits w Δ s).card:=
+      have hl:0 < 133472 - (Part19.commonHits w Δ s).card:=
         Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
       simpa only [hits,sum_const,smul_eq_mul,mul_one] using
         oneStep _ (filter_subset _ Δ) _ hl (h.2 i hi))
@@ -2139,7 +2138,7 @@ def EarlyTests (w:Word) (s:Messages) (Δ:Finset K) (F:Row 4) (u:Three)
 
 def HeadTests (A:Bank Γ seed s) (H:Head w):Prop:=
   ∀ g ∈ H.factors,∀ F:Row 4,Proof05.Represents g F →
-    TrueWeightLE F 33759987 → TrueWeightLE F (K1.p-1) →
+    TrueWeightLE F 33761604 → TrueWeightLE F (K1.p-1) →
     ∀ (hb:2 ≤ deg (rowMap F)) (hj:3 ≤ idx (rowMap F)),
       EarlyTests w s (incident Γ seed s g) F A.u hb hj
 
@@ -2149,7 +2148,7 @@ theorem pay_head (hm:Part19.Messages6979 w Γ s)
     (A:Bank Γ seed s) (tests:HeadTests A H)
     (hg:g ∈ H.factors) (hw:W ≠ 0) (hW:W ∈ Part21.bank w (Part21.limit 269))
     (hf:Proof05.Represents g F) (dvd:F^255 ∣ W)
-    (light:TrueWeightLE F 33759987) (small:TrueWeightLE F (K1.p-1)) :
+    (light:TrueWeightLE F 33761604) (small:TrueWeightLE F (K1.p-1)) :
     (incident Γ seed s g).card ≤ firstPrice (shape4 g).b (shape4 g).j:=by
   let L:=incident Γ seed s g
   have sub:L ⊆ Γ \ seed:=filter_subset _ _
@@ -2568,8 +2567,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34203 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179506 M Γ),1 ≤ M.overhead → M.overhead ≤ 2411 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34221 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179497 M Γ),1 ≤ M.overhead → M.overhead ≤ 2400 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -2582,7 +2581,7 @@ theorem geometric (h:LocalInput):Join03.GeometricInput:=by
   intro u del M Γ F lo hi hm occ pole al res R hp H full S hs hc
   exact populate hm hp full hs hc (h u del M Γ F lo hi hm occ pole al res R hp H full S hs hc)
 
-theorem low_window (h:LocalInput):Koala6993.LowPart01.WindowBound 1 2411 274662973133441317:=by
+theorem low_window (h:LocalInput):Part01.WindowBound 1 2400 274662973133441317:=by
   intro u del M Γ F lo hi
   exact (Join03.low (geometric h) u del M Γ F lo hi).trans (by decide)
 

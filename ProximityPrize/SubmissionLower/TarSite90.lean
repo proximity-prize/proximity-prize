@@ -37,7 +37,7 @@ theorem specialise_base {a:K} (ha:a∈U) (ds:d<K1.p) (sd:(s a).natDegree≤d)
     rw [flow_mark _ _ _ ds sd] at eq
     exact eq
 include b in
-theorem occupancy (hg:0<g) (gc:g≤80) (hd:100≤d) (dc:d≤133690)
+theorem occupancy (hg:0<g) (gc:g≤80) (hd:100≤d) (dc:d≤133774)
     (ub:fee g d*H<U.card) (sd:∀a∈U,(s a).natDegree≤d)
     (z w:K) (hm:∃γ∈U,(s γ).eval z≠w) :
     (U.filter fun γ=>(s γ).eval z=w).card ≤192*(g*H)+H:=by

@@ -8,35 +8,35 @@ set_option maxRecDepth 18000
 namespace Koala6979.Solve12
 noncomputable section
 private theorem line13_6:Settled 6 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_7:Settled 7 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_8:Settled 8 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_9:Settled 9 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_10:Settled 10 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_11:Settled 11 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_12:Settled 12 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 private theorem line13_13:Settled 13 13:=
-  ⟨by decide,Route.direct95 (by decide) 6 34961733948717037 ⟨40,23,6⟩
+  ⟨by decide,Route.direct95 (by decide) 6 30039795564168111 ⟨40,23,6⟩
       Proof08.ack95_13_6__cert 1070 fit95_6_13 (by decide)⟩
 
 theorem bill13 {b:ℕ} (h₁:13 ≤ 3*b) (h₂:b ≤ lastB 13):Settled b 13:=by

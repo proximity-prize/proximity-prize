@@ -5,7 +5,7 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 18000
 namespace Koala6979.Proof08
 noncomputable section
-def ack95_10_5_:Plan:=pref 5 10 74 38 11 144776878483438215
+def ack95_10_5_:Plan:=pref 5 10 74 38 11 142318428409017147
 private theorem uack95_10_5_1:Covers ack95_10_5_ 1 3 10 5:=
   checked 14 3408047238319069 rfl (by decide) (by unfold Allows; decide)
 private theorem uack95_10_5_2:Covers ack95_10_5_ 1 6 10 7:=
@@ -92,22 +92,30 @@ private theorem uack95_10_5_42:Covers ack95_10_5_ 57 35 65 38:=
   checked 240 126495366075729622 rfl (by decide) (by unfold Allows; decide)
 private theorem uack95_10_5_43:Covers ack95_10_5_ 66 35 74 36:=
   checked 241 125143047188309724 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_5_44:Covers ack95_10_5_ 66 37 74 38:=
-  checked 243 139842969843026115 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_5_45:Covers ack95_10_5_ 66 35 74 38:=
-  byIndex 36 uack95_10_5_43 uack95_10_5_44
-private theorem uack95_10_5_46:Covers ack95_10_5_ 57 35 74 38:=
-  byTotal 65 uack95_10_5_42 uack95_10_5_45
-private theorem uack95_10_5_47:Covers ack95_10_5_ 57 30 74 38:=
-  byIndex 34 uack95_10_5_41 uack95_10_5_46
-private theorem uack95_10_5_48:Covers ack95_10_5_ 38 30 74 38:=
-  byTotal 56 uack95_10_5_36 uack95_10_5_47
-private theorem uack95_10_5_49:Covers ack95_10_5_ 38 21 74 38:=
-  byIndex 29 uack95_10_5_33 uack95_10_5_48
-private theorem uack95_10_5_50:Covers ack95_10_5_ 1 21 74 38:=
-  byTotal 37 uack95_10_5_28 uack95_10_5_49
-private theorem uack95_10_5_51:Covers ack95_10_5_ 1 3 74 38:=
-  byIndex 20 uack95_10_5_25 uack95_10_5_50
+private theorem uack95_10_5_44:Covers ack95_10_5_ 66 37 70 38:=
+  checked 243 133114966626112490 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_5_45:Covers ack95_10_5_ 71 37 74 37:=
+  checked 243 131773734548772054 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_5_46:Covers ack95_10_5_ 71 38 74 38:=
+  checked 244 139180424763414130 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_5_47:Covers ack95_10_5_ 71 37 74 38:=
+  byIndex 37 uack95_10_5_45 uack95_10_5_46
+private theorem uack95_10_5_48:Covers ack95_10_5_ 66 37 74 38:=
+  byTotal 70 uack95_10_5_44 uack95_10_5_47
+private theorem uack95_10_5_49:Covers ack95_10_5_ 66 35 74 38:=
+  byIndex 36 uack95_10_5_43 uack95_10_5_48
+private theorem uack95_10_5_50:Covers ack95_10_5_ 57 35 74 38:=
+  byTotal 65 uack95_10_5_42 uack95_10_5_49
+private theorem uack95_10_5_51:Covers ack95_10_5_ 57 30 74 38:=
+  byIndex 34 uack95_10_5_41 uack95_10_5_50
+private theorem uack95_10_5_52:Covers ack95_10_5_ 38 30 74 38:=
+  byTotal 56 uack95_10_5_36 uack95_10_5_51
+private theorem uack95_10_5_53:Covers ack95_10_5_ 38 21 74 38:=
+  byIndex 29 uack95_10_5_33 uack95_10_5_52
+private theorem uack95_10_5_54:Covers ack95_10_5_ 1 21 74 38:=
+  byTotal 37 uack95_10_5_28 uack95_10_5_53
+private theorem uack95_10_5_55:Covers ack95_10_5_ 1 3 74 38:=
+  byIndex 20 uack95_10_5_25 uack95_10_5_54
 private theorem lack95_10_5_1:LowCovers ack95_10_5_ 1 2 74 20:=
   checkedLow 2731744200321646 rfl (by unfold Allows; decide)
 private theorem lack95_10_5_2:LowCovers ack95_10_5_ 1 21 74 38:=
@@ -115,9 +123,9 @@ private theorem lack95_10_5_2:LowCovers ack95_10_5_ 1 21 74 38:=
 private theorem lack95_10_5_3:LowCovers ack95_10_5_ 1 2 74 38:=
   lowIndex 20 lack95_10_5_1 lack95_10_5_2
 theorem ack95_10_5__cert:Certified ack95_10_5_ ∧ LowCertified ack95_10_5_:=
-  ⟨uack95_10_5_51,lack95_10_5_3⟩
+  ⟨uack95_10_5_55,lack95_10_5_3⟩
 
-def ack95_10_13_:Plan:=pref 13 10 66 34 10 102094323764716434
+def ack95_10_13_:Plan:=pref 13 10 66 34 10 98770941717828278
 private theorem uack95_10_13_1:Covers ack95_10_13_ 1 3 9 4:=
   checked 14 2641921644873490 rfl (by decide) (by unfold Allows; decide)
 private theorem uack95_10_13_2:Covers ack95_10_13_ 1 5 9 6:=
@@ -217,7 +225,7 @@ private theorem lack95_10_13_3:LowCovers ack95_10_13_ 1 2 66 34:=
 theorem ack95_10_13__cert:Certified ack95_10_13_ ∧ LowCertified ack95_10_13_:=
   ⟨uack95_10_13_45,lack95_10_13_3⟩
 
-def ack95_10_18_:Plan:=pref 18 10 54 32 3 56308486308338451
+def ack95_10_18_:Plan:=pref 18 10 54 32 3 61655114499639896
 private theorem uack95_10_18_1:Covers ack95_10_18_ 1 3 14 6:=
   checked 62 3130371271809364 rfl (by decide) (by unfold Allows; decide)
 private theorem uack95_10_18_2:Covers ack95_10_18_ 1 7 14 10:=
@@ -252,58 +260,34 @@ private theorem uack95_10_18_16:Covers ack95_10_18_ 28 3 54 17:=
   byIndex 10 uack95_10_18_14 uack95_10_18_15
 private theorem uack95_10_18_17:Covers ack95_10_18_ 1 3 54 17:=
   byTotal 27 uack95_10_18_7 uack95_10_18_16
-private theorem uack95_10_18_18:Covers ack95_10_18_ 1 18 27 25:=
-  checked 233 18658417731116398 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_19:Covers ack95_10_18_ 1 26 27 32:=
-  checked 244 31423430212706525 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_20:Covers ack95_10_18_ 1 18 27 32:=
-  byIndex 25 uack95_10_18_18 uack95_10_18_19
-private theorem uack95_10_18_21:Covers ack95_10_18_ 28 18 41 25:=
+private theorem uack95_10_18_18:Covers ack95_10_18_ 1 18 27 32:=
+  checked 233 33197702530180263 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_18_19:Covers ack95_10_18_ 28 18 41 25:=
   checked 241 27622547084570301 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_22:Covers ack95_10_18_ 42 18 54 21:=
+private theorem uack95_10_18_20:Covers ack95_10_18_ 42 18 54 21:=
   checked 244 25140772254410036 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_23:Covers ack95_10_18_ 42 22 54 25:=
+private theorem uack95_10_18_21:Covers ack95_10_18_ 42 22 54 25:=
   checked 247 35555646120505483 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_24:Covers ack95_10_18_ 42 18 54 25:=
-  byIndex 21 uack95_10_18_22 uack95_10_18_23
-private theorem uack95_10_18_25:Covers ack95_10_18_ 28 18 54 25:=
-  byTotal 41 uack95_10_18_21 uack95_10_18_24
-private theorem uack95_10_18_26:Covers ack95_10_18_ 28 26 41 32:=
+private theorem uack95_10_18_22:Covers ack95_10_18_ 42 18 54 25:=
+  byIndex 21 uack95_10_18_20 uack95_10_18_21
+private theorem uack95_10_18_23:Covers ack95_10_18_ 28 18 54 25:=
+  byTotal 41 uack95_10_18_19 uack95_10_18_22
+private theorem uack95_10_18_24:Covers ack95_10_18_ 28 26 41 32:=
   checked 248 42593613797443971 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_27:Covers ack95_10_18_ 42 26 48 29:=
-  checked 250 41578877136294777 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_28:Covers ack95_10_18_ 49 26 54 27:=
-  checked 250 40889535219384786 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_29:Covers ack95_10_18_ 49 28 54 29:=
-  checked 251 46832496535726365 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_30:Covers ack95_10_18_ 49 26 54 29:=
-  byIndex 27 uack95_10_18_28 uack95_10_18_29
-private theorem uack95_10_18_31:Covers ack95_10_18_ 42 26 54 29:=
-  byTotal 48 uack95_10_18_27 uack95_10_18_30
-private theorem uack95_10_18_32:Covers ack95_10_18_ 42 30 48 32:=
-  checked 252 49592445318437493 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_33:Covers ack95_10_18_ 49 30 51 31:=
-  checked 252 49867581589056607 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_34:Covers ack95_10_18_ 52 30 54 31:=
-  checked 253 52745234405655821 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_35:Covers ack95_10_18_ 49 30 54 31:=
-  byTotal 51 uack95_10_18_33 uack95_10_18_34
-private theorem uack95_10_18_36:Covers ack95_10_18_ 49 32 54 32:=
-  checked 253 56024368135368812 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_18_37:Covers ack95_10_18_ 49 30 54 32:=
-  byIndex 31 uack95_10_18_35 uack95_10_18_36
-private theorem uack95_10_18_38:Covers ack95_10_18_ 42 30 54 32:=
-  byTotal 48 uack95_10_18_32 uack95_10_18_37
-private theorem uack95_10_18_39:Covers ack95_10_18_ 42 26 54 32:=
-  byIndex 29 uack95_10_18_31 uack95_10_18_38
-private theorem uack95_10_18_40:Covers ack95_10_18_ 28 26 54 32:=
-  byTotal 41 uack95_10_18_26 uack95_10_18_39
-private theorem uack95_10_18_41:Covers ack95_10_18_ 28 18 54 32:=
-  byIndex 25 uack95_10_18_25 uack95_10_18_40
-private theorem uack95_10_18_42:Covers ack95_10_18_ 1 18 54 32:=
-  byTotal 27 uack95_10_18_20 uack95_10_18_41
-private theorem uack95_10_18_43:Covers ack95_10_18_ 1 3 54 32:=
-  byIndex 17 uack95_10_18_17 uack95_10_18_42
+private theorem uack95_10_18_25:Covers ack95_10_18_ 42 26 54 29:=
+  checked 250 47058395083765662 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_18_26:Covers ack95_10_18_ 42 30 54 32:=
+  checked 252 56292543123264611 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_18_27:Covers ack95_10_18_ 42 26 54 32:=
+  byIndex 29 uack95_10_18_25 uack95_10_18_26
+private theorem uack95_10_18_28:Covers ack95_10_18_ 28 26 54 32:=
+  byTotal 41 uack95_10_18_24 uack95_10_18_27
+private theorem uack95_10_18_29:Covers ack95_10_18_ 28 18 54 32:=
+  byIndex 25 uack95_10_18_23 uack95_10_18_28
+private theorem uack95_10_18_30:Covers ack95_10_18_ 1 18 54 32:=
+  byTotal 27 uack95_10_18_18 uack95_10_18_29
+private theorem uack95_10_18_31:Covers ack95_10_18_ 1 3 54 32:=
+  byIndex 17 uack95_10_18_17 uack95_10_18_30
 private theorem lack95_10_18_1:LowCovers ack95_10_18_ 1 2 54 17:=
   checkedLow 1374381631660257 rfl (by unfold Allows; decide)
 private theorem lack95_10_18_2:LowCovers ack95_10_18_ 1 18 54 32:=
@@ -311,319 +295,375 @@ private theorem lack95_10_18_2:LowCovers ack95_10_18_ 1 18 54 32:=
 private theorem lack95_10_18_3:LowCovers ack95_10_18_ 1 2 54 32:=
   lowIndex 17 lack95_10_18_1 lack95_10_18_2
 theorem ack95_10_18__cert:Certified ack95_10_18_ ∧ LowCertified ack95_10_18_:=
-  ⟨uack95_10_18_43,lack95_10_18_3⟩
+  ⟨uack95_10_18_31,lack95_10_18_3⟩
 
-def ack95_10_23_:Plan:=pref 23 10 70 25 1 28581952987100588
-private theorem uack95_10_23_1:Covers ack95_10_23_ 1 3 18 8:=
-  checked 142 1095084172517098 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_2:Covers ack95_10_23_ 1 9 5 10:=
-  checked 225 471907700090282 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_3:Covers ack95_10_23_ 1 11 5 11:=
-  checked 233 592570044985722 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_4:Covers ack95_10_23_ 1 9 5 11:=
-  byIndex 10 uack95_10_23_2 uack95_10_23_3
-private theorem uack95_10_23_5:Covers ack95_10_23_ 6 9 9 10:=
-  checked 229 532098589713098 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_6:Covers ack95_10_23_ 6 11 9 11:=
-  checked 236 670178510362228 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_7:Covers ack95_10_23_ 6 9 9 11:=
-  byIndex 10 uack95_10_23_5 uack95_10_23_6
-private theorem uack95_10_23_8:Covers ack95_10_23_ 1 9 9 11:=
-  byTotal 5 uack95_10_23_4 uack95_10_23_7
-private theorem uack95_10_23_9:Covers ack95_10_23_ 1 12 9 14:=
-  checked 236 1287699843435994 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_10:Covers ack95_10_23_ 1 9 9 14:=
-  byIndex 11 uack95_10_23_8 uack95_10_23_9
-private theorem uack95_10_23_11:Covers ack95_10_23_ 10 9 14 10:=
-  checked 232 782550173244087 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_12:Covers ack95_10_23_ 10 11 14 11:=
-  checked 238 923653786217793 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_13:Covers ack95_10_23_ 10 9 14 11:=
-  byIndex 10 uack95_10_23_11 uack95_10_23_12
-private theorem uack95_10_23_14:Covers ack95_10_23_ 15 9 18 10:=
-  checked 235 1018756303266345 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_15:Covers ack95_10_23_ 15 11 18 11:=
-  checked 240 1218379737535751 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_16:Covers ack95_10_23_ 15 9 18 11:=
-  byIndex 10 uack95_10_23_14 uack95_10_23_15
-private theorem uack95_10_23_17:Covers ack95_10_23_ 10 9 18 11:=
-  byTotal 14 uack95_10_23_13 uack95_10_23_16
-private theorem uack95_10_23_18:Covers ack95_10_23_ 10 12 18 14:=
-  checked 240 1965735224936867 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_19:Covers ack95_10_23_ 10 9 18 14:=
-  byIndex 11 uack95_10_23_17 uack95_10_23_18
-private theorem uack95_10_23_20:Covers ack95_10_23_ 1 9 18 14:=
-  byTotal 9 uack95_10_23_10 uack95_10_23_19
-private theorem uack95_10_23_21:Covers ack95_10_23_ 1 3 18 14:=
-  byIndex 8 uack95_10_23_1 uack95_10_23_20
-private theorem uack95_10_23_22:Covers ack95_10_23_ 19 3 35 8:=
-  checked 209 1398210158051774 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_23:Covers ack95_10_23_ 19 9 23 10:=
-  checked 237 1315465593226508 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_24:Covers ack95_10_23_ 19 11 23 11:=
-  checked 241 1590516827612144 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_25:Covers ack95_10_23_ 19 9 23 11:=
-  byIndex 10 uack95_10_23_23 uack95_10_23_24
-private theorem uack95_10_23_26:Covers ack95_10_23_ 24 9 27 10:=
-  checked 239 1545456126520508 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_27:Covers ack95_10_23_ 24 11 27 11:=
-  checked 243 1874036097108307 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_28:Covers ack95_10_23_ 24 9 27 11:=
-  byIndex 10 uack95_10_23_26 uack95_10_23_27
-private theorem uack95_10_23_29:Covers ack95_10_23_ 19 9 27 11:=
-  byTotal 23 uack95_10_23_25 uack95_10_23_28
-private theorem uack95_10_23_30:Covers ack95_10_23_ 19 12 27 14:=
-  checked 243 3116592085010995 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_31:Covers ack95_10_23_ 19 9 27 14:=
-  byIndex 11 uack95_10_23_29 uack95_10_23_30
-private theorem uack95_10_23_32:Covers ack95_10_23_ 28 9 31 10:=
-  checked 241 1770578877415715 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_33:Covers ack95_10_23_ 28 11 31 11:=
-  checked 244 2162799181548123 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_34:Covers ack95_10_23_ 28 9 31 11:=
-  byIndex 10 uack95_10_23_32 uack95_10_23_33
-private theorem uack95_10_23_35:Covers ack95_10_23_ 32 9 35 10:=
-  checked 242 2001324989144549 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_36:Covers ack95_10_23_ 32 11 35 11:=
-  checked 246 2436297799919910 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_37:Covers ack95_10_23_ 32 9 35 11:=
-  byIndex 10 uack95_10_23_35 uack95_10_23_36
-private theorem uack95_10_23_38:Covers ack95_10_23_ 28 9 35 11:=
-  byTotal 31 uack95_10_23_34 uack95_10_23_37
-private theorem uack95_10_23_39:Covers ack95_10_23_ 28 12 35 14:=
-  checked 246 4103813475683463 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_40:Covers ack95_10_23_ 28 9 35 14:=
-  byIndex 11 uack95_10_23_38 uack95_10_23_39
-private theorem uack95_10_23_41:Covers ack95_10_23_ 19 9 35 14:=
-  byTotal 27 uack95_10_23_31 uack95_10_23_40
-private theorem uack95_10_23_42:Covers ack95_10_23_ 19 3 35 14:=
-  byIndex 8 uack95_10_23_22 uack95_10_23_41
-private theorem uack95_10_23_43:Covers ack95_10_23_ 1 3 35 14:=
-  byTotal 18 uack95_10_23_21 uack95_10_23_42
-private theorem uack95_10_23_44:Covers ack95_10_23_ 1 15 35 25:=
-  checked 242 12602971118700125 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_45:Covers ack95_10_23_ 1 3 35 25:=
-  byIndex 14 uack95_10_23_43 uack95_10_23_44
-private theorem uack95_10_23_46:Covers ack95_10_23_ 36 3 53 8:=
-  checked 229 1914733691836537 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_47:Covers ack95_10_23_ 36 9 40 10:=
-  checked 244 2277708084580939 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_48:Covers ack95_10_23_ 36 11 40 11:=
-  checked 247 2791377705255479 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_49:Covers ack95_10_23_ 36 9 40 11:=
-  byIndex 10 uack95_10_23_47 uack95_10_23_48
-private theorem uack95_10_23_50:Covers ack95_10_23_ 41 9 44 10:=
-  checked 245 2502455361291122 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_51:Covers ack95_10_23_ 41 11 44 11:=
-  checked 248 3069914623233925 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_52:Covers ack95_10_23_ 41 9 44 11:=
-  byIndex 10 uack95_10_23_50 uack95_10_23_51
-private theorem uack95_10_23_53:Covers ack95_10_23_ 36 9 44 11:=
-  byTotal 40 uack95_10_23_49 uack95_10_23_52
-private theorem uack95_10_23_54:Covers ack95_10_23_ 36 12 44 14:=
-  checked 248 5215208396043190 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_55:Covers ack95_10_23_ 36 9 44 14:=
-  byIndex 11 uack95_10_23_53 uack95_10_23_54
-private theorem uack95_10_23_56:Covers ack95_10_23_ 45 9 49 10:=
-  checked 246 2783320825864021 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_57:Covers ack95_10_23_ 45 11 49 11:=
-  checked 249 3417927950965487 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_58:Covers ack95_10_23_ 45 9 49 11:=
-  byIndex 10 uack95_10_23_56 uack95_10_23_57
-private theorem uack95_10_23_59:Covers ack95_10_23_ 50 9 53 10:=
-  checked 247 3003310334873732 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_60:Covers ack95_10_23_ 50 11 53 11:=
-  checked 250 3690627226965296 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_61:Covers ack95_10_23_ 50 9 53 11:=
-  byIndex 10 uack95_10_23_59 uack95_10_23_60
-private theorem uack95_10_23_62:Covers ack95_10_23_ 45 9 53 11:=
-  byTotal 49 uack95_10_23_58 uack95_10_23_61
-private theorem uack95_10_23_63:Covers ack95_10_23_ 45 12 53 14:=
-  checked 250 6303899798944715 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_64:Covers ack95_10_23_ 45 9 53 14:=
-  byIndex 11 uack95_10_23_62 uack95_10_23_63
-private theorem uack95_10_23_65:Covers ack95_10_23_ 36 9 53 14:=
-  byTotal 44 uack95_10_23_55 uack95_10_23_64
-private theorem uack95_10_23_66:Covers ack95_10_23_ 36 3 53 14:=
-  byIndex 8 uack95_10_23_46 uack95_10_23_65
-private theorem uack95_10_23_67:Covers ack95_10_23_ 54 3 70 8:=
-  checked 239 2411379287945954 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_68:Covers ack95_10_23_ 54 9 58 10:=
-  checked 248 3279254283806122 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_69:Covers ack95_10_23_ 54 11 58 11:=
-  checked 250 4052275984856080 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_70:Covers ack95_10_23_ 54 9 58 11:=
-  byIndex 10 uack95_10_23_68 uack95_10_23_69
-private theorem uack95_10_23_71:Covers ack95_10_23_ 59 9 62 10:=
-  checked 249 3494173354755976 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_72:Covers ack95_10_23_ 59 11 62 11:=
-  checked 251 4320554484219587 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_73:Covers ack95_10_23_ 59 9 62 11:=
-  byIndex 10 uack95_10_23_71 uack95_10_23_72
-private theorem uack95_10_23_74:Covers ack95_10_23_ 54 9 62 11:=
-  byTotal 58 uack95_10_23_70 uack95_10_23_73
-private theorem uack95_10_23_75:Covers ack95_10_23_ 54 12 62 14:=
-  checked 251 7408002542776041 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_76:Covers ack95_10_23_ 54 9 62 14:=
-  byIndex 11 uack95_10_23_74 uack95_10_23_75
-private theorem uack95_10_23_77:Covers ack95_10_23_ 63 9 66 10:=
-  checked 250 3707402806696728 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_78:Covers ack95_10_23_ 63 11 66 11:=
-  checked 252 4585553711357444 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_79:Covers ack95_10_23_ 63 9 66 11:=
-  byIndex 10 uack95_10_23_77 uack95_10_23_78
-private theorem uack95_10_23_80:Covers ack95_10_23_ 67 9 70 10:=
-  checked 251 3918537162186748 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_81:Covers ack95_10_23_ 67 11 70 11:=
-  checked 252 4872037962701690 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_82:Covers ack95_10_23_ 67 9 70 11:=
-  byIndex 10 uack95_10_23_80 uack95_10_23_81
-private theorem uack95_10_23_83:Covers ack95_10_23_ 63 9 70 11:=
-  byTotal 66 uack95_10_23_79 uack95_10_23_82
-private theorem uack95_10_23_84:Covers ack95_10_23_ 63 12 70 14:=
-  checked 252 8374563695408352 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_85:Covers ack95_10_23_ 63 9 70 14:=
-  byIndex 11 uack95_10_23_83 uack95_10_23_84
-private theorem uack95_10_23_86:Covers ack95_10_23_ 54 9 70 14:=
-  byTotal 62 uack95_10_23_76 uack95_10_23_85
-private theorem uack95_10_23_87:Covers ack95_10_23_ 54 3 70 14:=
-  byIndex 8 uack95_10_23_67 uack95_10_23_86
-private theorem uack95_10_23_88:Covers ack95_10_23_ 36 3 70 14:=
-  byTotal 53 uack95_10_23_66 uack95_10_23_87
-private theorem uack95_10_23_89:Covers ack95_10_23_ 36 15 53 20:=
-  checked 251 13125819851430937 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_90:Covers ack95_10_23_ 36 21 53 25:=
-  checked 254 19904298148537861 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_91:Covers ack95_10_23_ 36 15 53 25:=
-  byIndex 20 uack95_10_23_89 uack95_10_23_90
-private theorem uack95_10_23_92:Covers ack95_10_23_ 54 15 62 20:=
-  checked 253 15485509290333606 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_93:Covers ack95_10_23_ 63 15 70 17:=
-  checked 254 12578869688435465 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_94:Covers ack95_10_23_ 63 18 70 20:=
-  checked 256 17441763122248462 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_95:Covers ack95_10_23_ 63 15 70 20:=
-  byIndex 17 uack95_10_23_93 uack95_10_23_94
-private theorem uack95_10_23_96:Covers ack95_10_23_ 54 15 70 20:=
-  byTotal 62 uack95_10_23_92 uack95_10_23_95
-private theorem uack95_10_23_97:Covers ack95_10_23_ 54 21 62 25:=
-  checked 256 23686206717104000 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_98:Covers ack95_10_23_ 63 21 70 23:=
-  checked 257 22993039282414841 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_99:Covers ack95_10_23_ 63 24 70 25:=
-  checked 258 26957125018878243 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_23_100:Covers ack95_10_23_ 63 21 70 25:=
-  byIndex 23 uack95_10_23_98 uack95_10_23_99
-private theorem uack95_10_23_101:Covers ack95_10_23_ 54 21 70 25:=
-  byTotal 62 uack95_10_23_97 uack95_10_23_100
-private theorem uack95_10_23_102:Covers ack95_10_23_ 54 15 70 25:=
-  byIndex 20 uack95_10_23_96 uack95_10_23_101
-private theorem uack95_10_23_103:Covers ack95_10_23_ 36 15 70 25:=
-  byTotal 53 uack95_10_23_91 uack95_10_23_102
-private theorem uack95_10_23_104:Covers ack95_10_23_ 36 3 70 25:=
-  byIndex 14 uack95_10_23_88 uack95_10_23_103
-private theorem uack95_10_23_105:Covers ack95_10_23_ 1 3 70 25:=
-  byTotal 35 uack95_10_23_45 uack95_10_23_104
-private theorem lack95_10_23_1:LowCovers ack95_10_23_ 1 2 70 13:=
-  checkedLow 1062442107896225 rfl (by unfold Allows; decide)
-private theorem lack95_10_23_2:LowCovers ack95_10_23_ 1 14 70 25:=
-  checkedLow 3943602450826073 rfl (by unfold Allows; decide)
-private theorem lack95_10_23_3:LowCovers ack95_10_23_ 1 2 70 25:=
-  lowIndex 13 lack95_10_23_1 lack95_10_23_2
-theorem ack95_10_23__cert:Certified ack95_10_23_ ∧ LowCertified ack95_10_23_:=
-  ⟨uack95_10_23_105,lack95_10_23_3⟩
+def ack95_10_22_:Plan:=pref 22 10 65 29 1 33375237777476087
+private theorem uack95_10_22_1:Covers ack95_10_22_ 1 3 33 9:=
+  checked 126 3123079320373892 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_2:Covers ack95_10_22_ 1 10 3 11:=
+  empty_tile (by decide)
+private theorem uack95_10_22_3:Covers ack95_10_22_ 4 10 5 10:=
+  checked 227 468870407499384 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_4:Covers ack95_10_22_ 4 11 5 11:=
+  checked 230 604457367926388 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_5:Covers ack95_10_22_ 4 10 5 11:=
+  byIndex 10 uack95_10_22_3 uack95_10_22_4
+private theorem uack95_10_22_6:Covers ack95_10_22_ 1 10 5 11:=
+  byTotal 3 uack95_10_22_2 uack95_10_22_5
+private theorem uack95_10_22_7:Covers ack95_10_22_ 6 10 9 10:=
+  checked 228 536842274257111 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_8:Covers ack95_10_22_ 6 11 9 11:=
+  checked 231 690276599885490 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_9:Covers ack95_10_22_ 6 10 9 11:=
+  byIndex 10 uack95_10_22_7 uack95_10_22_8
+private theorem uack95_10_22_10:Covers ack95_10_22_ 1 10 9 11:=
+  byTotal 5 uack95_10_22_6 uack95_10_22_9
+private theorem uack95_10_22_11:Covers ack95_10_22_ 1 12 9 13:=
+  checked 231 1088215343975422 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_12:Covers ack95_10_22_ 1 10 9 13:=
+  byIndex 11 uack95_10_22_10 uack95_10_22_11
+private theorem uack95_10_22_13:Covers ack95_10_22_ 10 10 13 10:=
+  checked 231 725190388489850 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_14:Covers ack95_10_22_ 10 11 13 11:=
+  checked 234 866946154874013 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_15:Covers ack95_10_22_ 10 10 13 11:=
+  byIndex 10 uack95_10_22_13 uack95_10_22_14
+private theorem uack95_10_22_16:Covers ack95_10_22_ 14 10 17 10:=
+  checked 233 968626828993705 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_17:Covers ack95_10_22_ 14 11 17 11:=
+  checked 236 1168561816411645 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_18:Covers ack95_10_22_ 14 10 17 11:=
+  byIndex 10 uack95_10_22_16 uack95_10_22_17
+private theorem uack95_10_22_19:Covers ack95_10_22_ 10 10 17 11:=
+  byTotal 13 uack95_10_22_15 uack95_10_22_18
+private theorem uack95_10_22_20:Covers ack95_10_22_ 10 12 17 13:=
+  checked 236 1632041600517206 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_21:Covers ack95_10_22_ 10 10 17 13:=
+  byIndex 11 uack95_10_22_19 uack95_10_22_20
+private theorem uack95_10_22_22:Covers ack95_10_22_ 1 10 17 13:=
+  byTotal 9 uack95_10_22_12 uack95_10_22_21
+private theorem uack95_10_22_23:Covers ack95_10_22_ 1 14 17 16:=
+  checked 237 2359173149193582 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_24:Covers ack95_10_22_ 1 10 17 16:=
+  byIndex 13 uack95_10_22_22 uack95_10_22_23
+private theorem uack95_10_22_25:Covers ack95_10_22_ 18 10 21 10:=
+  checked 235 1206922871108804 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_26:Covers ack95_10_22_ 18 11 21 11:=
+  checked 238 1463869667690865 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_27:Covers ack95_10_22_ 18 10 21 11:=
+  byIndex 10 uack95_10_22_25 uack95_10_22_26
+private theorem uack95_10_22_28:Covers ack95_10_22_ 22 10 25 10:=
+  checked 237 1440282037449934 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_29:Covers ack95_10_22_ 22 11 25 11:=
+  checked 239 1762194983429516 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_30:Covers ack95_10_22_ 22 10 25 11:=
+  byIndex 10 uack95_10_22_28 uack95_10_22_29
+private theorem uack95_10_22_31:Covers ack95_10_22_ 18 10 25 11:=
+  byTotal 21 uack95_10_22_27 uack95_10_22_30
+private theorem uack95_10_22_32:Covers ack95_10_22_ 18 12 25 13:=
+  checked 240 2497837761881081 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_33:Covers ack95_10_22_ 18 10 25 13:=
+  byIndex 11 uack95_10_22_31 uack95_10_22_32
+private theorem uack95_10_22_34:Covers ack95_10_22_ 26 10 29 10:=
+  checked 239 1669034805211449 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_35:Covers ack95_10_22_ 26 11 29 11:=
+  checked 241 2046943651537575 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_36:Covers ack95_10_22_ 26 10 29 11:=
+  byIndex 10 uack95_10_22_34 uack95_10_22_35
+private theorem uack95_10_22_37:Covers ack95_10_22_ 30 10 33 10:=
+  checked 240 1902452277985337 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_38:Covers ack95_10_22_ 30 11 33 11:=
+  checked 242 2337821229804941 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_39:Covers ack95_10_22_ 30 10 33 11:=
+  byIndex 10 uack95_10_22_37 uack95_10_22_38
+private theorem uack95_10_22_40:Covers ack95_10_22_ 26 10 33 11:=
+  byTotal 29 uack95_10_22_36 uack95_10_22_39
+private theorem uack95_10_22_41:Covers ack95_10_22_ 26 12 33 13:=
+  checked 242 3362885043529702 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_42:Covers ack95_10_22_ 26 10 33 13:=
+  byIndex 11 uack95_10_22_40 uack95_10_22_41
+private theorem uack95_10_22_43:Covers ack95_10_22_ 18 10 33 13:=
+  byTotal 25 uack95_10_22_33 uack95_10_22_42
+private theorem uack95_10_22_44:Covers ack95_10_22_ 18 14 33 16:=
+  checked 243 5125861493437261 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_45:Covers ack95_10_22_ 18 10 33 16:=
+  byIndex 13 uack95_10_22_43 uack95_10_22_44
+private theorem uack95_10_22_46:Covers ack95_10_22_ 1 10 33 16:=
+  byTotal 17 uack95_10_22_24 uack95_10_22_45
+private theorem uack95_10_22_47:Covers ack95_10_22_ 1 3 33 16:=
+  byIndex 9 uack95_10_22_1 uack95_10_22_46
+private theorem uack95_10_22_48:Covers ack95_10_22_ 34 3 65 9:=
+  checked 222 3276388595400001 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_49:Covers ack95_10_22_ 34 10 37 10:=
+  checked 242 2123069339866394 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_50:Covers ack95_10_22_ 34 11 37 11:=
+  checked 243 2625432083132547 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_51:Covers ack95_10_22_ 34 10 37 11:=
+  byIndex 10 uack95_10_22_49 uack95_10_22_50
+private theorem uack95_10_22_52:Covers ack95_10_22_ 38 10 41 10:=
+  checked 243 2350608514352783 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_53:Covers ack95_10_22_ 38 11 41 11:=
+  checked 244 2910484121444118 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_54:Covers ack95_10_22_ 38 10 41 11:=
+  byIndex 10 uack95_10_22_52 uack95_10_22_53
+private theorem uack95_10_22_55:Covers ack95_10_22_ 34 10 41 11:=
+  byTotal 37 uack95_10_22_51 uack95_10_22_54
+private theorem uack95_10_22_56:Covers ack95_10_22_ 34 12 41 13:=
+  checked 245 4189326139027221 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_57:Covers ack95_10_22_ 34 10 41 13:=
+  byIndex 11 uack95_10_22_55 uack95_10_22_56
+private theorem uack95_10_22_58:Covers ack95_10_22_ 42 10 45 10:=
+  checked 244 2576139235433366 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_59:Covers ack95_10_22_ 42 11 45 11:=
+  checked 245 3192698971146853 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_60:Covers ack95_10_22_ 42 10 45 11:=
+  byIndex 10 uack95_10_22_58 uack95_10_22_59
+private theorem uack95_10_22_61:Covers ack95_10_22_ 46 10 49 10:=
+  checked 245 2799421252141795 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_62:Covers ack95_10_22_ 46 11 49 11:=
+  checked 246 3471626373311428 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_63:Covers ack95_10_22_ 46 10 49 11:=
+  byIndex 10 uack95_10_22_61 uack95_10_22_62
+private theorem uack95_10_22_64:Covers ack95_10_22_ 42 10 49 11:=
+  byTotal 45 uack95_10_22_60 uack95_10_22_63
+private theorem uack95_10_22_65:Covers ack95_10_22_ 42 12 49 13:=
+  checked 246 5040257096081032 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_66:Covers ack95_10_22_ 42 10 49 13:=
+  byIndex 11 uack95_10_22_64 uack95_10_22_65
+private theorem uack95_10_22_67:Covers ack95_10_22_ 34 10 49 13:=
+  byTotal 41 uack95_10_22_57 uack95_10_22_66
+private theorem uack95_10_22_68:Covers ack95_10_22_ 34 14 49 16:=
+  checked 247 7806216883864231 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_69:Covers ack95_10_22_ 34 10 49 16:=
+  byIndex 13 uack95_10_22_67 uack95_10_22_68
+private theorem uack95_10_22_70:Covers ack95_10_22_ 50 10 53 10:=
+  checked 246 3020088270475377 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_71:Covers ack95_10_22_ 50 11 53 11:=
+  checked 247 3748229405421991 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_72:Covers ack95_10_22_ 50 10 53 11:=
+  byIndex 10 uack95_10_22_70 uack95_10_22_71
+private theorem uack95_10_22_73:Covers ack95_10_22_ 54 10 57 10:=
+  checked 247 3238924957406415 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_74:Covers ack95_10_22_ 54 11 57 11:=
+  checked 248 4022098961487917 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_75:Covers ack95_10_22_ 54 10 57 11:=
+  byIndex 10 uack95_10_22_73 uack95_10_22_74
+private theorem uack95_10_22_76:Covers ack95_10_22_ 50 10 57 11:=
+  byTotal 53 uack95_10_22_72 uack95_10_22_75
+private theorem uack95_10_22_77:Covers ack95_10_22_ 50 12 57 13:=
+  checked 248 5854703567170613 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_78:Covers ack95_10_22_ 50 10 57 13:=
+  byIndex 11 uack95_10_22_76 uack95_10_22_77
+private theorem uack95_10_22_79:Covers ack95_10_22_ 58 10 61 10:=
+  checked 248 3455595120297609 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_80:Covers ack95_10_22_ 58 11 61 11:=
+  checked 249 4292658272074741 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_81:Covers ack95_10_22_ 58 10 61 11:=
+  byIndex 10 uack95_10_22_79 uack95_10_22_80
+private theorem uack95_10_22_82:Covers ack95_10_22_ 62 10 65 10:=
+  checked 248 3688116619317621 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_83:Covers ack95_10_22_ 62 11 65 11:=
+  checked 249 4583390151516109 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_84:Covers ack95_10_22_ 62 10 65 11:=
+  byIndex 10 uack95_10_22_82 uack95_10_22_83
+private theorem uack95_10_22_85:Covers ack95_10_22_ 58 10 65 11:=
+  byTotal 61 uack95_10_22_81 uack95_10_22_84
+private theorem uack95_10_22_86:Covers ack95_10_22_ 58 12 65 13:=
+  checked 250 6652137939963043 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_87:Covers ack95_10_22_ 58 10 65 13:=
+  byIndex 11 uack95_10_22_85 uack95_10_22_86
+private theorem uack95_10_22_88:Covers ack95_10_22_ 50 10 65 13:=
+  byTotal 57 uack95_10_22_78 uack95_10_22_87
+private theorem uack95_10_22_89:Covers ack95_10_22_ 50 14 65 16:=
+  checked 250 10431967429167260 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_90:Covers ack95_10_22_ 50 10 65 16:=
+  byIndex 13 uack95_10_22_88 uack95_10_22_89
+private theorem uack95_10_22_91:Covers ack95_10_22_ 34 10 65 16:=
+  byTotal 49 uack95_10_22_69 uack95_10_22_90
+private theorem uack95_10_22_92:Covers ack95_10_22_ 34 3 65 16:=
+  byIndex 9 uack95_10_22_48 uack95_10_22_91
+private theorem uack95_10_22_93:Covers ack95_10_22_ 1 3 65 16:=
+  byTotal 33 uack95_10_22_47 uack95_10_22_92
+private theorem uack95_10_22_94:Covers ack95_10_22_ 1 17 33 29:=
+  checked 242 14768416325914917 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_95:Covers ack95_10_22_ 34 17 49 23:=
+  checked 250 15821871425671591 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_96:Covers ack95_10_22_ 50 17 65 20:=
+  checked 252 16404806761967049 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_97:Covers ack95_10_22_ 50 21 65 23:=
+  checked 254 21480577711614314 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_98:Covers ack95_10_22_ 50 17 65 23:=
+  byIndex 20 uack95_10_22_96 uack95_10_22_97
+private theorem uack95_10_22_99:Covers ack95_10_22_ 34 17 65 23:=
+  byTotal 49 uack95_10_22_95 uack95_10_22_98
+private theorem uack95_10_22_100:Covers ack95_10_22_ 34 24 49 29:=
+  checked 254 23713776655275652 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_101:Covers ack95_10_22_ 50 24 65 26:=
+  checked 255 27120941023748790 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_102:Covers ack95_10_22_ 50 27 57 29:=
+  checked 257 28199985427310764 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_103:Covers ack95_10_22_ 58 27 61 29:=
+  checked 257 30613428534880092 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_104:Covers ack95_10_22_ 62 27 65 28:=
+  checked 257 30924573339388960 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_105:Covers ack95_10_22_ 62 29 65 29:=
+  checked 258 32864371513184647 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_22_106:Covers ack95_10_22_ 62 27 65 29:=
+  byIndex 28 uack95_10_22_104 uack95_10_22_105
+private theorem uack95_10_22_107:Covers ack95_10_22_ 58 27 65 29:=
+  byTotal 61 uack95_10_22_103 uack95_10_22_106
+private theorem uack95_10_22_108:Covers ack95_10_22_ 50 27 65 29:=
+  byTotal 57 uack95_10_22_102 uack95_10_22_107
+private theorem uack95_10_22_109:Covers ack95_10_22_ 50 24 65 29:=
+  byIndex 26 uack95_10_22_101 uack95_10_22_108
+private theorem uack95_10_22_110:Covers ack95_10_22_ 34 24 65 29:=
+  byTotal 49 uack95_10_22_100 uack95_10_22_109
+private theorem uack95_10_22_111:Covers ack95_10_22_ 34 17 65 29:=
+  byIndex 23 uack95_10_22_99 uack95_10_22_110
+private theorem uack95_10_22_112:Covers ack95_10_22_ 1 17 65 29:=
+  byTotal 33 uack95_10_22_94 uack95_10_22_111
+private theorem uack95_10_22_113:Covers ack95_10_22_ 1 3 65 29:=
+  byIndex 16 uack95_10_22_93 uack95_10_22_112
+private theorem lack95_10_22_1:LowCovers ack95_10_22_ 1 2 65 15:=
+  checkedLow 1319716147694943 rfl (by unfold Allows; decide)
+private theorem lack95_10_22_2:LowCovers ack95_10_22_ 1 16 65 29:=
+  checkedLow 4735726391143228 rfl (by unfold Allows; decide)
+private theorem lack95_10_22_3:LowCovers ack95_10_22_ 1 2 65 29:=
+  lowIndex 15 lack95_10_22_1 lack95_10_22_2
+theorem ack95_10_22__cert:Certified ack95_10_22_ ∧ LowCertified ack95_10_22_:=
+  ⟨uack95_10_22_113,lack95_10_22_3⟩
 
-def ack95_10_26_:Plan:=pref 26 10 40 14 3 13960757237615876
-private theorem uack95_10_26_1:Covers ack95_10_26_ 1 3 20 8:=
-  checked 190 1536178417820854 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_2:Covers ack95_10_26_ 1 9 5 10:=
-  checked 241 1199839422619105 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_3:Covers ack95_10_26_ 1 11 5 11:=
-  checked 246 1266014302341906 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_4:Covers ack95_10_26_ 1 9 5 11:=
-  byIndex 10 uack95_10_26_2 uack95_10_26_3
-private theorem uack95_10_26_5:Covers ack95_10_26_ 6 9 10 10:=
-  checked 244 1356710047006637 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_6:Covers ack95_10_26_ 6 11 10 11:=
-  checked 248 1425011566548115 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_7:Covers ack95_10_26_ 6 9 10 11:=
-  byIndex 10 uack95_10_26_5 uack95_10_26_6
-private theorem uack95_10_26_8:Covers ack95_10_26_ 1 9 10 11:=
-  byTotal 5 uack95_10_26_4 uack95_10_26_7
-private theorem uack95_10_26_9:Covers ack95_10_26_ 1 12 10 14:=
-  checked 248 2454779381072721 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_10:Covers ack95_10_26_ 1 9 10 14:=
-  byIndex 11 uack95_10_26_8 uack95_10_26_9
-private theorem uack95_10_26_11:Covers ack95_10_26_ 11 9 15 10:=
-  checked 246 1723991771329217 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_12:Covers ack95_10_26_ 11 11 15 11:=
-  checked 250 1804664810580955 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_13:Covers ack95_10_26_ 11 9 15 11:=
-  byIndex 10 uack95_10_26_11 uack95_10_26_12
-private theorem uack95_10_26_14:Covers ack95_10_26_ 16 9 20 10:=
-  checked 248 2258516870775687 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_15:Covers ack95_10_26_ 16 11 20 11:=
-  checked 251 2376830962126557 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_16:Covers ack95_10_26_ 16 9 20 11:=
-  byIndex 10 uack95_10_26_14 uack95_10_26_15
-private theorem uack95_10_26_17:Covers ack95_10_26_ 11 9 20 11:=
-  byTotal 15 uack95_10_26_13 uack95_10_26_16
-private theorem uack95_10_26_18:Covers ack95_10_26_ 11 12 20 14:=
-  checked 251 3653074678267693 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_19:Covers ack95_10_26_ 11 9 20 14:=
-  byIndex 11 uack95_10_26_17 uack95_10_26_18
-private theorem uack95_10_26_20:Covers ack95_10_26_ 1 9 20 14:=
-  byTotal 10 uack95_10_26_10 uack95_10_26_19
-private theorem uack95_10_26_21:Covers ack95_10_26_ 1 3 20 14:=
-  byIndex 8 uack95_10_26_1 uack95_10_26_20
-private theorem uack95_10_26_22:Covers ack95_10_26_ 21 3 40 8:=
-  checked 234 2396584311050581 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_23:Covers ack95_10_26_ 21 9 25 10:=
-  checked 250 2782482291822403 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_24:Covers ack95_10_26_ 21 11 25 11:=
-  checked 252 2943376179490870 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_25:Covers ack95_10_26_ 21 9 25 11:=
-  byIndex 10 uack95_10_26_23 uack95_10_26_24
-private theorem uack95_10_26_26:Covers ack95_10_26_ 26 9 30 10:=
-  checked 251 3312428565550916 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_27:Covers ack95_10_26_ 26 11 30 11:=
-  checked 253 3504415976931475 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_28:Covers ack95_10_26_ 26 9 30 11:=
-  byIndex 10 uack95_10_26_26 uack95_10_26_27
-private theorem uack95_10_26_29:Covers ack95_10_26_ 21 9 30 11:=
-  byTotal 25 uack95_10_26_25 uack95_10_26_28
-private theorem uack95_10_26_30:Covers ack95_10_26_ 21 12 30 14:=
-  checked 253 5386069485791082 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_31:Covers ack95_10_26_ 21 9 30 14:=
-  byIndex 11 uack95_10_26_29 uack95_10_26_30
-private theorem uack95_10_26_32:Covers ack95_10_26_ 31 9 35 10:=
-  checked 252 3837155789641169 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_33:Covers ack95_10_26_ 31 11 35 11:=
-  checked 254 4059995512781664 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_34:Covers ack95_10_26_ 31 9 35 11:=
-  byIndex 10 uack95_10_26_32 uack95_10_26_33
-private theorem uack95_10_26_35:Covers ack95_10_26_ 36 9 40 10:=
-  checked 253 4356777550227745 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_36:Covers ack95_10_26_ 36 11 40 11:=
-  checked 255 4610132994835761 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_37:Covers ack95_10_26_ 36 9 40 11:=
-  byIndex 10 uack95_10_26_35 uack95_10_26_36
-private theorem uack95_10_26_38:Covers ack95_10_26_ 31 9 40 11:=
-  byTotal 35 uack95_10_26_34 uack95_10_26_37
-private theorem uack95_10_26_39:Covers ack95_10_26_ 31 12 40 14:=
-  checked 255 7085428352149006 rfl (by decide) (by unfold Allows; decide)
-private theorem uack95_10_26_40:Covers ack95_10_26_ 31 9 40 14:=
-  byIndex 11 uack95_10_26_38 uack95_10_26_39
-private theorem uack95_10_26_41:Covers ack95_10_26_ 21 9 40 14:=
-  byTotal 30 uack95_10_26_31 uack95_10_26_40
-private theorem uack95_10_26_42:Covers ack95_10_26_ 21 3 40 14:=
-  byIndex 8 uack95_10_26_22 uack95_10_26_41
-private theorem uack95_10_26_43:Covers ack95_10_26_ 1 3 40 14:=
-  byTotal 20 uack95_10_26_21 uack95_10_26_42
-private theorem lack95_10_26_1:LowCovers ack95_10_26_ 1 2 40 14:=
+def ack95_10_25_:Plan:=pref 25 10 27 19 5 14490227472321587
+private theorem uack95_10_25_1:Covers ack95_10_25_ 1 3 14 7:=
+  checked 174 1089849780573385 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_2:Covers ack95_10_25_ 1 8 14 11:=
+  checked 232 1858596756676798 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_3:Covers ack95_10_25_ 1 3 14 11:=
+  byIndex 7 uack95_10_25_1 uack95_10_25_2
+private theorem uack95_10_25_4:Covers ack95_10_25_ 15 3 27 7:=
+  checked 218 1607097214179045 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_5:Covers ack95_10_25_ 15 8 27 11:=
+  checked 241 3361909476352009 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_6:Covers ack95_10_25_ 15 3 27 11:=
+  byIndex 7 uack95_10_25_4 uack95_10_25_5
+private theorem uack95_10_25_7:Covers ack95_10_25_ 1 3 27 11:=
+  byTotal 14 uack95_10_25_3 uack95_10_25_6
+private theorem uack95_10_25_8:Covers ack95_10_25_ 1 12 14 19:=
+  checked 244 7188815218712531 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_9:Covers ack95_10_25_ 15 12 27 15:=
+  checked 249 8063592294767215 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_10:Covers ack95_10_25_ 15 16 27 19:=
+  checked 253 10171583624322482 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_25_11:Covers ack95_10_25_ 15 12 27 19:=
+  byIndex 15 uack95_10_25_9 uack95_10_25_10
+private theorem uack95_10_25_12:Covers ack95_10_25_ 1 12 27 19:=
+  byTotal 14 uack95_10_25_8 uack95_10_25_11
+private theorem uack95_10_25_13:Covers ack95_10_25_ 1 3 27 19:=
+  byIndex 11 uack95_10_25_7 uack95_10_25_12
+private theorem lack95_10_25_1:LowCovers ack95_10_25_ 1 2 27 19:=
+  checkedLow 684508374650653 rfl (by unfold Allows; decide)
+theorem ack95_10_25__cert:Certified ack95_10_25_ ∧ LowCertified ack95_10_25_:=
+  ⟨uack95_10_25_13,lack95_10_25_1⟩
+
+def ack95_10_27_:Plan:=pref 27 10 40 14 3 8927151377378778
+private theorem uack95_10_27_1:Covers ack95_10_27_ 1 3 20 8:=
+  checked 205 1401560798826927 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_2:Covers ack95_10_27_ 1 9 5 10:=
+  checked 247 1156791059837313 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_3:Covers ack95_10_27_ 1 11 5 11:=
+  checked 251 1227028819985484 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_4:Covers ack95_10_27_ 1 9 5 11:=
+  byIndex 10 uack95_10_27_2 uack95_10_27_3
+private theorem uack95_10_27_5:Covers ack95_10_27_ 6 9 10 10:=
+  checked 249 1315999391339202 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_6:Covers ack95_10_27_ 6 11 10 11:=
+  checked 252 1389261883710582 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_7:Covers ack95_10_27_ 6 9 10 11:=
+  byIndex 10 uack95_10_27_5 uack95_10_27_6
+private theorem uack95_10_27_8:Covers ack95_10_27_ 1 9 10 11:=
+  byTotal 5 uack95_10_27_4 uack95_10_27_7
+private theorem uack95_10_27_9:Covers ack95_10_27_ 1 12 10 14:=
+  checked 252 2392355751172947 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_10:Covers ack95_10_27_ 1 9 10 14:=
+  byIndex 11 uack95_10_27_8 uack95_10_27_9
+private theorem uack95_10_27_11:Covers ack95_10_27_ 11 9 15 10:=
+  checked 251 1674546002387804 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_12:Covers ack95_10_27_ 11 11 15 11:=
+  checked 253 1770483352630468 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_13:Covers ack95_10_27_ 11 9 15 11:=
+  byIndex 10 uack95_10_27_11 uack95_10_27_12
+private theorem uack95_10_27_14:Covers ack95_10_27_ 16 9 20 10:=
+  checked 252 2207237441195477 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_15:Covers ack95_10_27_ 16 11 20 11:=
+  checked 255 2322980637068148 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_16:Covers ack95_10_27_ 16 9 20 11:=
+  byIndex 10 uack95_10_27_14 uack95_10_27_15
+private theorem uack95_10_27_17:Covers ack95_10_27_ 11 9 20 11:=
+  byTotal 15 uack95_10_27_13 uack95_10_27_16
+private theorem uack95_10_27_18:Covers ack95_10_27_ 11 12 20 14:=
+  checked 255 3567965239168629 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_19:Covers ack95_10_27_ 11 9 20 14:=
+  byIndex 11 uack95_10_27_17 uack95_10_27_18
+private theorem uack95_10_27_20:Covers ack95_10_27_ 1 9 20 14:=
+  byTotal 10 uack95_10_27_10 uack95_10_27_19
+private theorem uack95_10_27_21:Covers ack95_10_27_ 1 3 20 14:=
+  byIndex 8 uack95_10_27_1 uack95_10_27_20
+private theorem uack95_10_27_22:Covers ack95_10_27_ 21 3 30 8:=
+  checked 241 1730872068069245 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_23:Covers ack95_10_27_ 31 3 40 5:=
+  checked 247 531167864454514 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_24:Covers ack95_10_27_ 31 6 40 8:=
+  checked 252 2186155382930808 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_25:Covers ack95_10_27_ 31 3 40 8:=
+  byIndex 5 uack95_10_27_23 uack95_10_27_24
+private theorem uack95_10_27_26:Covers ack95_10_27_ 21 3 40 8:=
+  byTotal 30 uack95_10_27_22 uack95_10_27_25
+private theorem uack95_10_27_27:Covers ack95_10_27_ 21 9 25 10:=
+  checked 253 2734746302306752 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_28:Covers ack95_10_27_ 21 11 25 11:=
+  checked 256 2878800126591218 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_29:Covers ack95_10_27_ 21 9 25 11:=
+  byIndex 10 uack95_10_27_27 uack95_10_27_28
+private theorem uack95_10_27_30:Covers ack95_10_27_ 26 9 30 10:=
+  checked 255 3241233070548100 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_31:Covers ack95_10_27_ 26 11 30 11:=
+  checked 256 3445952224983431 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_32:Covers ack95_10_27_ 26 9 30 11:=
+  byIndex 10 uack95_10_27_30 uack95_10_27_31
+private theorem uack95_10_27_33:Covers ack95_10_27_ 21 9 30 11:=
+  byTotal 25 uack95_10_27_29 uack95_10_27_32
+private theorem uack95_10_27_34:Covers ack95_10_27_ 21 12 30 14:=
+  checked 256 5293938311965158 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_35:Covers ack95_10_27_ 21 9 30 14:=
+  byIndex 11 uack95_10_27_33 uack95_10_27_34
+private theorem uack95_10_27_36:Covers ack95_10_27_ 31 9 35 10:=
+  checked 256 3756095900685522 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_37:Covers ack95_10_27_ 31 11 35 11:=
+  checked 257 3993695099648594 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_38:Covers ack95_10_27_ 31 9 35 11:=
+  byIndex 10 uack95_10_27_36 uack95_10_27_37
+private theorem uack95_10_27_39:Covers ack95_10_27_ 36 9 40 10:=
+  checked 256 4286701788063686 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_40:Covers ack95_10_27_ 36 11 40 11:=
+  checked 258 4536121408689266 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_41:Covers ack95_10_27_ 36 9 40 11:=
+  byIndex 10 uack95_10_27_39 uack95_10_27_40
+private theorem uack95_10_27_42:Covers ack95_10_27_ 31 9 40 11:=
+  byTotal 35 uack95_10_27_38 uack95_10_27_41
+private theorem uack95_10_27_43:Covers ack95_10_27_ 31 12 40 14:=
+  checked 258 6969401627910888 rfl (by decide) (by unfold Allows; decide)
+private theorem uack95_10_27_44:Covers ack95_10_27_ 31 9 40 14:=
+  byIndex 11 uack95_10_27_42 uack95_10_27_43
+private theorem uack95_10_27_45:Covers ack95_10_27_ 21 9 40 14:=
+  byTotal 30 uack95_10_27_35 uack95_10_27_44
+private theorem uack95_10_27_46:Covers ack95_10_27_ 21 3 40 14:=
+  byIndex 8 uack95_10_27_26 uack95_10_27_45
+private theorem uack95_10_27_47:Covers ack95_10_27_ 1 3 40 14:=
+  byTotal 20 uack95_10_27_21 uack95_10_27_46
+private theorem lack95_10_27_1:LowCovers ack95_10_27_ 1 2 40 14:=
   checkedLow 655639137839525 rfl (by unfold Allows; decide)
-theorem ack95_10_26__cert:Certified ack95_10_26_ ∧ LowCertified ack95_10_26_:=
-  ⟨uack95_10_26_43,lack95_10_26_1⟩
+theorem ack95_10_27__cert:Certified ack95_10_27_ ∧ LowCertified ack95_10_27_:=
+  ⟨uack95_10_27_47,lack95_10_27_1⟩
 
 
 end

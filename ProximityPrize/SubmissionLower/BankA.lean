@@ -1,17 +1,9 @@
 import ProximityPrize.SubmissionLower.TrimBankCore
-
-/-!
-Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
-(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
-`H = 34,203`, `h ≤ 2411`, `g = 48437`).
--/
-
 -- Layer6971LayerBanks
 set_option autoImplicit false
 section
 set_option Elab.async false
-namespace Koala6993.TrimBank
-open Koala6971
+namespace Koala6971.TrimBank
 open K1 K1_13 K1_13_4 K1_13_4_2 K1_13_4_2_1
 noncomputable section
 set_option maxRecDepth 30000
@@ -265,5 +257,5 @@ theorem layerFee6789 : LayerCard.cost (Bank.first).box 18 10690 0 = 452959190847
   rw [show (56:ℕ)=0+56 by decide,sumN_add,lay6789block0]
   rfl
 end
-end Koala6993.TrimBank
+end Koala6971.TrimBank
 end

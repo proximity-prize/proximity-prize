@@ -122,7 +122,7 @@ theorem avoiding (row:Request) (x y first last:ℕ) (ends:List ℕ)
     (xy:x≤y) (yu:y≤row.shape.U) (cert:Cover (Check row x y) last first ends)
     (rank:P3_7_1.BankOK row.bank) (narrow:row.shape.J<131071-last)
     (seedChar:row.shape.U<K1.p) (push:2*row.reserve≤row.shape.B)
-    (wide:Lower6960.HelperSource.WidthGuard row.bank 179536 first row.reserve)
+    (wide:Lower6960.HelperSource.WidthGuard row.bank 179497 first row.reserve)
     (slp:0<row.slope) {h:ℕ} (lo:first≤h) (hi:h≤last) (hp:0<h) (hl:h≤131070)
     {D:PoleData h} (Crt:CRTLift D) (word:K1.I→L) {G:Jet} (M:HelperPhysicalModel.Model Crt G)
     (irr:Irreducible G) (sl:0<G.natDegree) (us:UsesSeed G) (jd:row.jet≤jetDegree G)
@@ -133,7 +133,7 @@ theorem avoiding (row:Request) (x y first last:ℕ) (ends:List ℕ)
   classical
   obtain ⟨l,r,lh,hr,rl,ck⟩ := covered cert lo hi
   have margin := positive row x y hp lh hr (narrow.trans_le (Nat.sub_le_sub_left rl _)) slp ck
-  have hw := Lower6960.HelperSource.width_at_height row.bank 179536 first h row.reserve lo (by omega) push wide
+  have hw := Lower6960.HelperSource.width_at_height row.bank 179497 first h row.reserve lo (by omega) push wide
   have nz : 0 < row.top h := (Nat.zero_le _).trans_lt hw
   by_contra! common
   apply contradiction row x y xy yu hp hl Crt word M irr.ne_zero td jd sd wd rank.moment.2 nz hw.le

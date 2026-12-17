@@ -158,14 +158,14 @@ theorem pay_off96 (D:Proof07.Retained hm) (full:H.Full)
     {a y b n r₀:ℕ} (hj:(shape4 f).j=y)
     (ha:a≤(shape4 f).b) (hb:b<K1.p) (heavy:8≤ν f)
     (fit:test96 ⟨a,y,1⟩ ⟨b,r₀,1⟩ n=true)
-    (cert:Certified (Proof08.flat96 b r₀ 1 90000000000000000) ∧
-        LowCertified (Proof08.flat96 b r₀ 1 90000000000000000)) :
-    D.paid.card≤90000000000000000:=by
+    (cert:Certified (Proof08.flat96 b r₀ 1 52700000000000000) ∧
+        LowCertified (Proof08.flat96 b r₀ 1 52700000000000000)) :
+    D.paid.card≤52700000000000000:=by
   subst y
   let r:Shape:=⟨b,r₀,1⟩
   obtain ⟨G,hg,hgB,hon⟩:=delayedChart96 (fun P => (D.bin P).card) branches f hn early
     off ht (Proof07.index_range f).2 ha fit
-  have paid:=cut (cap:=90000000000000000) (root:=r) D full avoid (fun g hg hit live => Or.inr (off_late99 D off hn early heavy g hg hit live))
+  have paid:=cut (cap:=52700000000000000) (root:=r) D full avoid (fun g hg hit live => Or.inr (off_late99 D off hn early heavy g hg hit live))
     (priceFlat96 r cert hb (head_weight H) le_rfl)
   obtain ⟨fee,cuts⟩:=paid.cuts branches avoid D.mixed
   have fits:Part27.Fits r.b r.j r.t G:=by
@@ -190,23 +190,23 @@ theorem exceptional96 (D:Proof07.Retained hm) (full:H.Full)
   have htarget:Early w f:=by
     intro k W hW
     exact (pow_dvd_pow _ (Nat.sub_le_sub_left early k)).trans (delay_spec w f k W hW)
-  have he:E.paid.card≤90000000000000000:=by
+  have he:E.paid.card≤52700000000000000:=by
     have heavy:8≤ν f:=by unfold ν; unfold Tail95.Hot at hot;omega
-    have cand:(32≤(shape4 f).b ∧ (shape4 f).j=9) ∨ (28≤(shape4 f).b ∧ (shape4 f).j=10) ∨ (23≤(shape4 f).b ∧ (shape4 f).j=11) ∨ (17≤(shape4 f).b ∧ (shape4 f).j=12) ∨ (11≤(shape4 f).b ∧ (shape4 f).j=13):=by unfold Tail95.Hot at hot;omega
+    have cand:(32≤(shape4 f).b ∧ (shape4 f).j=9) ∨ (28≤(shape4 f).b ∧ (shape4 f).j=10) ∨ (22≤(shape4 f).b ∧ (shape4 f).j=11) ∨ (17≤(shape4 f).b ∧ (shape4 f).j=12) ∨ (11≤(shape4 f).b ∧ (shape4 f).j=13):=by unfold Tail95.Hot at hot;omega
     rcases cand with ⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩|⟨hb,hj⟩
     · exact pay_off96 E full branch away far hf.ne_zero htarget ht hj hb
         (by decide:29<K1.p) heavy fit96_32 Proof08.free96_29_cert
     · exact pay_off96 E full branch away far hf.ne_zero htarget ht hj hb
         (by decide:29<K1.p) heavy fit96_28 Proof08.free96_29_cert
     · exact pay_off96 E full branch away far hf.ne_zero htarget ht hj hb
-        (by decide:29<K1.p) heavy fit96_23 Proof08.free96_29_cert
+        (by decide:29<K1.p) heavy fit96_22 Proof08.free96_29_cert
     · exact pay_off96 E full branch away far hf.ne_zero htarget ht hj hb
         (by decide:29<K1.p) heavy fit96_17 Proof08.free96_29_cert
     · exact pay_off96 E full branch away far hf.ne_zero htarget ht hj hb
         (by decide:29<K1.p) heavy fit96_11 Proof08.free96_29_cert
   have hi:=hot_price95 D branches hf ht hp hot
   unfold Tail95.fee at hi
-  have hmass:Part41.mass D.data D.data.T f≤165000000000000000:=Nat.le_of_mul_le_mul_left hi (by decide)
+  have hmass:Part41.mass D.data D.data.T f≤204000000000000000:=Nat.le_of_mul_le_mul_left hi (by decide)
   exact (off96_count D hf.ne_zero).trans ((Nat.add_le_add he hmass).trans (by decide))
 
 end

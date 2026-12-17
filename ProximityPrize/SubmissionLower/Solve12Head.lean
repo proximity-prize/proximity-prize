@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Solve14Bank
 
 /-!
-Head prices at orders 13768, 20138, 20851, 21207, 21411 and 21562. Each of the three volume formulae
+Head prices at orders 13439, 19731, 20437, 20789, 20988 and 21142. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -191,16 +191,16 @@ theorem Rmax_eq (b j:ℕ):Proof04.Rmax91 b j = (rmax regime87.tier b j:ℝ)/3456
     rfl
   exact R_eq b j
 
-def denominator:ℤ:=741153370443623210944302770227178884608
+def denominator:ℤ:=35922138424638816486015674730335321856
 def common (b j:ℕ):ℤ:=
-  288972970596985689749529169649712930155908608*((b:ℤ)^2-1)*(b:ℤ)^2 + 97802881461163421165683050666677696987136000000*y b j
+  14007392065891993120066840287600773876825856*((b:ℤ)^2-1)*(b:ℤ)^2 + 4741302675502934003009269558548803616768000000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 27900998492951014331637827066196115103094900000*zmax b j
-def rent (i:ℕ):ℤ:= if i = 1 then 20900762315510824004056294945906584000900 else if i = 2 then 20186060693000670173789538517129480054200 else if i = 3 then 19847199109244917894736910813442108200600 else if i = 4 then 19658098711398672355036461053695146822200 else if i = 5 then 19520431848147526843228163789104294064100 else 30570856443183975435334519728404037522525
+  common b j + 1352302465344672967002493596767316677263050000*zmax b j
+def rent (i:ℕ):ℤ:= if i = 1 then 1033911725250913448873339031472947219900 else if i = 2 then 998195050688739700529424691979875793700 else if i = 3 then 981293580784346205191199789792328712100 else if i = 4 then 971989339190288415271576730988789860675 else if i = 5 then 964909291974542297782605828681899611950 else 1517978439684929924824752766574352377100
 def second (i b j:ℕ):ℤ:=
-  common b j + 22314541760776108705254797757727427788800000000*zmax b j + rent i*rmax i b j
+  common b j + 1081767683859108711720224032790308454400000000*zmax b j + rent i*rmax i b j
 def third (b j:ℕ):ℤ:=
-  common b j + 3057643670460385132234282418213272888010400000*zmax b j
+  common b j + 148197530448731284055067791426555252302800000*zmax b j
 
 def surcharge (_ : ℕ) : ℕ := 0
 
@@ -215,7 +215,7 @@ def test (i b j:ℕ):=decide
     second i b j < ceiling b j)
 
 def row (i j:ℕ):=
-  every (fun b => if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤22) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) (lastB j)
+  every (fun b => if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤21) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) (lastB j)
 
 set_option maxHeartbeats 6000000 in
 theorem checked99_0 {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 13):row 0 j = true:=by
@@ -275,7 +275,7 @@ theorem numerator (i:ℕ) {b j:ℕ} (h:Solo b j) (hb:2 ≤ b) :
     have hc:=checked h hj hj'
     unfold row at hc
     have htest:=every_spec hc hl
-    change (if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤22) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) = true at htest
+    change (if 2 ≤ b ∧ j ≤ 3*b ∧ (j=9 → b≤31) ∧ (j=10 → b≤27) ∧ (j=11 → b≤21) ∧ (j=12 → b≤16) ∧ (j=13 → b≤10) then test i b j else true) = true at htest
     rw [ite_eq_left ⟨hb,hi,h9,h10,h11,h12,h13⟩] at htest
     exact of_decide_eq_true htest
   rcases le_or_gt i 5 with he|he
@@ -283,8 +283,8 @@ theorem numerator (i:ℕ) {b j:ℕ} (h:Solo b j) (hb:2 ≤ b) :
   rw [second_default i b j he]
   exact hh 0 (by decide)
 
-def lam:ℝ:=262144*133500/179516
-def rho:ℝ:= (262144-133499:ℝ)/(179516-133499)
+def lam:ℝ:=262144*133500/179497
+def rho:ℝ:= (262144-133499:ℝ)/(179497-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
 def g₁ (b j:ℕ):=Proof04.Zmax91 b j*73*(133500:ℝ)^2

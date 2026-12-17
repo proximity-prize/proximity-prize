@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Low93Part01
+import ProximityPrize.SubmissionLower.Port79_01
 import ProximityPrize.SubmissionLower.LowFactors6979
 set_option autoImplicit false
 set_option maxRecDepth 12000
@@ -150,8 +150,8 @@ end Splitting
 
 /-- Unconditional low-family output before geometric payments. The
 physical rows, generic factors and mark ideals all use F.scalar. -/
-theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34203 u del)
-    (F:P1.FamilyAt 179506 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2411) :
+theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34221 u del)
+    (F:P1.FamilyAt 179497 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 2400) :
     Part19.Messages6979 M.word Γ F.scalar ∧ Occupancy M.word Γ F.scalar ∧
     ∃ P:PoleData Γ F.scalar,Part20.Aligned M P ∧ Restored M.word P ∧
     ∃ R:Row 4,Point Γ F.scalar R ∧
@@ -173,8 +173,8 @@ theorem low_data {u:P1.Words} {del:Finset I} (M:P1.ModelAt 34203 u del)
 product, radical factor cover, restored hits, and the occupancy test are
 available before constructing the local deletion sets and prices. -/
 def GeometricInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34203 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179506 M Γ),1 ≤ M.overhead → M.overhead ≤ 2411 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34221 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179497 M Γ),1 ≤ M.overhead → M.overhead ≤ 2400 →
     Part19.Messages6979 M.word Γ F.scalar → Occupancy M.word Γ F.scalar →
     ∀ P:PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -186,15 +186,15 @@ def GeometricInput:Prop:=
 /-- A payable removal already covers the seed and the entire head fee
 within the original budget. This bound is conditional on that payment. -/
 theorem low_paper (h:GeometricInput) :
-    Koala6993.LowPart01.WindowBound 1 2411 274662973133441317:=by
+    Part01.WindowBound 1 2400 274662973133441317:=by
   intro u del M Γ F lo hi
   obtain ⟨hm,occ,P,al,res,R,hp,H,hH,_,_,S,hS,hcov⟩:=low_data M F lo hi
   obtain ⟨D,pay⟩:=h u del M Γ F lo hi hm occ P al res R hp H hH S hS hcov
   exact (D.settle hp pay).1
 
-/-- Express the conditional bound at the ceiling for the 179516 low window. -/
+/-- Express the conditional bound at the ceiling for the 179497 low window. -/
 theorem low (h:GeometricInput) :
-    Koala6993.LowPart01.WindowBound 1 2411 274662973133441317:=by
+    Part01.WindowBound 1 2400 274662973133441317:=by
   intro u del M Γ F lo hi
   exact (low_paper h u del M Γ F lo hi).trans (by decide)
 

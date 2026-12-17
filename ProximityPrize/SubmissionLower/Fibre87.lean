@@ -62,16 +62,14 @@ private theorem word_div {F : Type*} [Field F] {f g : MvPolynomial (Fin 2) F}
       pow_dvd_pow _ (show n-(w.length+1) ≤ n-w.length by omega)
     exact dvd_mul_of_dvd_left hi _
 
-/-- On a nondual fibre the argument applies for every order whose preceding
-derivative order is below the characteristic. -/
-theorem distribute_le {I : Ideal Ambient} (act:Active I) (dualI:¬dual I)
+theorem distribute {I : Ideal Ambient} (act:Active I) (dualI:¬dual I)
     {P Q:Jet} {s:Shape} (cap:RowCaps (P*Q) s) (small:s.U<K1.p)
-    {n:ℕ} (le:n ≤ K1.p) (nat:Native I n (P*Q)) :
+    {n:ℕ} (le:n ≤ 10) (nat:Native I n (P*Q)) :
     ∃ a b:ℕ, a+b=n ∧ Native I a P ∧ Native I b Q:=by
   cases n with
   | zero => exact ⟨0,0,rfl,fun _ h => by omega,fun _ h => by omega⟩
   | succ r =>
-    have rs:r<K1.p:=Nat.lt_of_succ_le le
+    have rs:r<K1.p:=lt_of_lt_of_le (by omega:r<10) (by decide)
     letI : I.IsPrime := act.prime
     letI : (I.comap jetInclude).IsPrime := Ideal.comap_isPrime jetInclude I
     let F := imageFibreMap I
@@ -115,12 +113,6 @@ theorem distribute_le {I : Ideal Ambient} (act:Active I) (dualI:¬dual I)
       exact ⟨0,r+1,by omega,fun _ h => by omega,native (h.symm ▸ dvd_zero _)⟩
     obtain ⟨a,b,h,hp,hq⟩:=pieces (fibre_prime I) hg zero (r+1) high
     exact ⟨a,b,h,native hp,native hq⟩
-
-theorem distribute {I : Ideal Ambient} (act:Active I) (dualI:¬dual I)
-    {P Q:Jet} {s:Shape} (cap:RowCaps (P*Q) s) (small:s.U<K1.p)
-    {n:ℕ} (le:n ≤ 10) (nat:Native I n (P*Q)) :
-    ∃ a b:ℕ, a+b=n ∧ Native I a P ∧ Native I b Q :=
-  distribute_le act dualI cap small (le.trans (by decide)) nat
 
 end
 end Rank87

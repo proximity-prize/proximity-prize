@@ -1,13 +1,6 @@
 import ProximityPrize.SubmissionLower.Finish14Joint
 import ProximityPrize.SubmissionLower.Tax99
 
-/-!
-Adapted from `gunjoh001`'s Apache-2.0 submission `c11d6c77-7fbc-45c1-8195-5d4181863d49`
-(commit `bddd19ea54ab6e7bc3d43ce37fd911525cefce78`, GPT-6) for 69.93 (`A = 179,506`,
-`H = 34,203`, `h ≤ 2411`, `g = 48437`).
--/
-
-
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 20000
@@ -15,16 +8,16 @@ namespace Koala6980.Height2415
 section ContactElimRay80
 noncomputable section
 open Polynomial Finset
-open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6993Fat
+open K1 K1_13 K1_13_4_3 K1_13_4_5 Low6969Fat
 open K1_13_4 hiding firstOrder secondOrder firstCut secondCut mixedWeight MixedOrder PairOrders CommonPair toGeneric
 open P0_9_4 (line eval_line coeff_contact order_of_locator_lines translate_map)
 open P3_6_4 (moving_lower total_prod index_prod eval_prod_factor_ne_zero resultant_taylor_formal)
-open Koala6993.HeightContact (seed_motion)
+open Koala6971.HeightContact (seed_motion)
 open FrobeniusLocator ProximityPrize.Benchmark
 open scoped BigOperators
 
 def weightAt80 (cap:ℕ) (a:SeedVar →₀ ℕ):ℕ:=
-  (3 * cap) * a none + 48437 * a.some.degree
+  (3 * cap) * a none + 48428 * a.some.degree
 
 theorem weightAt80_add (cap:ℕ) (a b:SeedVar →₀ ℕ) :
     weightAt80 cap (a + b) = weightAt80 cap a + weightAt80 cap b:=by
@@ -37,8 +30,8 @@ theorem weightAt80_add (cap:ℕ) (a b:SeedVar →₀ ℕ) :
   omega
 
 theorem weightAt80_le_71 (cap:ℕ) (a:SeedVar →₀ ℕ) :
-    weightAt80 cap a ≤ Koala6993.HeightContact.weightAt cap a:=by
-  change (3 * cap) * a none + 48437 * a.some.degree ≤ (3 * cap) * a none + 48437 * a.some.degree
+    weightAt80 cap a ≤ Koala6971.HeightContact.weightAt cap a:=by
+  change (3 * cap) * a none + 48428 * a.some.degree ≤ (3 * cap) * a none + 48651 * a.some.degree
   omega
 
 def OrderAtHeight80 (cap:ℕ) (F:GenericRow) (z:GenericX) (y:Fin 3 → GenericX) (d:ℕ):Prop:=
@@ -68,7 +61,7 @@ theorem mixedHasse_order80 {cap d:ℕ} {F:PhysicalRow} {z:GenericX}
   exact coeff_partial_eq_zero _ _ _ hz
 
 def Bounded80L (F:Polynomial (Polynomial Geom)) (b:ℕ):Prop:=
-  ∀ j,(F.coeff j).natDegree ≤ b + 48437 * j
+  ∀ j,(F.coeff j).natDegree ≤ b + 48428 * j
 
 theorem bounded80L_mul {F G:Polynomial (Polynomial Geom)} {a b:ℕ}
     (hF:Bounded80L F a) (hG:Bounded80L G b):Bounded80L (F * G) (a + b):=by
@@ -108,8 +101,8 @@ theorem bounded80L_pow {f:Polynomial (Polynomial Geom)} {b:ℕ}
     exact bounded80L_mul ih hf
 
 theorem line_degree_80L (Q:Row 3) (T U:Polynomial Geom) (t:ℕ)
-    (hQ:RawCut t Q) (hT:T.natDegree ≤ 131071) (hU:U.natDegree ≤ 179508)
-    (j:ℕ): ((line Q T U).coeff j).natDegree ≤ t + 48437 * j:=by
+    (hQ:RawCut t Q) (hT:T.natDegree ≤ 131071) (hU:U.natDegree ≤ 179499)
+    (j:ℕ): ((line Q T U).coeff j).natDegree ≤ t + 48428 * j:=by
   let b (i:Fin 3):ℕ:=131071 - i.val
   let F (i:Fin 3):Polynomial (Polynomial Geom):=
     Polynomial.C (K1_13.jet T i) + Polynomial.C (K1_13.jet U i) * Polynomial.X
@@ -117,12 +110,12 @@ theorem line_degree_80L (Q:Row 3) (T U:Polynomial Geom) (t:ℕ)
     intro k
     have ht: (K1_13.jet T i).natDegree ≤ b i:=
       (natDegree_hasseDeriv_le T i.val).trans (Nat.sub_le_sub_right hT _)
-    have hu: (K1_13.jet U i).natDegree ≤ b i + 48437:=by
+    have hu: (K1_13.jet U i).natDegree ≤ b i + 48428:=by
       refine (natDegree_hasseDeriv_le U i.val).trans ((Nat.sub_le_sub_right hU _).trans ?_)
       have hi:=i.isLt
-      change 179508 - i.val ≤ (131071 - i.val) + 48437
+      change 179499 - i.val ≤ (131071 - i.val) + 48428
       omega
-    change ((F i).coeff k).natDegree ≤ b i + 48437 * k
+    change ((F i).coeff k).natDegree ≤ b i + 48428 * k
     rw [show F i = _ from rfl,Polynomial.coeff_add,Polynomial.coeff_C,Polynomial.coeff_C_mul_X]
     by_cases h0:k = 0
     · simpa [h0] using ht
@@ -140,10 +133,10 @@ theorem line_degree_80L (Q:Row 3) (T U:Polynomial Geom) (t:ℕ)
 
 theorem raw_locator_order_80L (w:I → K) (H res T:Polynomial Geom) (t k:ℕ) (Q:Row 3)
     (hT:T.natDegree ≤ 131071)
-    (hhits: ∃ A:Finset I,179506 ≤ A.card ∧
+    (hhits: ∃ A:Finset I,179497 ≤ A.card ∧
       ∀ i ∈ A,(H * T + res).eval (embed (node i)) = embed (w i))
     (hc:RawContact 5032 w H res Q) (hQ:RawCut t Q)
-    (hcut:t + 48437 * k < 5032 * 179506) :
+    (hcut:t + 48428 * k < 5032 * 179497) :
     LowerOrder (MvPolynomial.map inclX Q) (trajectory T) (k + 1):=by
   classical
   obtain ⟨B,hB,hhits⟩:=hhits
@@ -154,7 +147,7 @@ theorem raw_locator_order_80L (w:I → K) (H res T:Polynomial Geom) (t k:ℕ) (Q
     intro V hV j hj
     let L:=locator x A
     let U:=L * V
-    have hU:U.natDegree ≤ 179508:=
+    have hU:U.natDegree ≤ 179499:=
       natDegree_mul_le.trans (by rw [locator_natDegree,hA]; omega)
     have hcontact (i:I) (hi:i ∈ A) (c:Geom) :
         (Polynomial.X - C (x i)) ^ 5032 ∣ (line Q T U).eval (C c):=by
@@ -178,10 +171,10 @@ theorem raw_locator_order_80L (w:I → K) (H res T:Polynomial Geom) (t k:ℕ) (Q
   exact ho a (MvPolynomial.support_map_subset _ _ ha)
 
 theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179506 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179497 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (L:ResidueChart P)
-    {box t F} (hF:Low93Node5032.Source5032 w P L box t F) {γ} (hγ:γ ∈ Γ)
-    (hh:P.H.natDegree ≤ cap) {d:ℕ} (hd:t + d ≤ 5032 * 179506) :
+    {box t F} (hF:Source w P L box t F) {γ} (hγ:γ ∈ Γ)
+    (hh:P.H.natDegree ≤ cap) {d:ℕ} (hd:t + d ≤ 5032 * 179497) :
     OrderAtHeight80 cap (K1_13_4.toGeneric F) (inclConst (P.z γ)) (trajectory (extend (s γ))) d:=by
   set z:=inclConst (P.z γ)
   set y:=trajectory (extend (s γ))
@@ -193,16 +186,16 @@ theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial
     ext i; cases i <;> simp [a,b]
   have hdis: ∀ i,i ∉ a.support ∨ i ∉ b.support:=by
     intro i; cases i <;> simp [a,b,Finsupp.mem_support_iff]
-  have hlt:t + (3 * cap) * m none + 48437 * m.some.degree < 5032 * 179506:=by
-    change (3 * cap) * m none + 48437 * m.some.degree < d at hm
+  have hlt:t + (3 * cap) * m none + 48428 * m.some.degree < 5032 * 179497:=by
+    change (3 * cap) * m none + 48428 * m.some.degree < d at hm
     omega
   have hD:=seed_motion w P L hh box t F hF (m none)
   let res:=residueAt L.numerator L.denominator (P.z γ)
-  obtain ⟨Q,hQ,hrestore⟩:=Low93Node5032.restore_of_source5032 P L hD hγ
+  obtain ⟨Q,hQ,hrestore⟩:=K1_13_4_3_2.proof w Γ s P L _ _ _ hD γ hγ
   obtain ⟨T,hT,hST⟩:=L.quotient γ hγ
   change extend (s γ) = P.H * T + res at hST
   obtain ⟨A,hA,hhits⟩:=hw γ hγ
-  have hhit: ∃ B:Finset I,179506 ≤ B.card ∧
+  have hhit: ∃ B:Finset I,179497 ≤ B.card ∧
       ∀ i ∈ B,(P.H * T + res).eval (embed (node i)) = embed (w i):=by
     refine ⟨A,hA,fun i hi => ?_⟩
     rw [← hST,extend,Polynomial.eval_map,Polynomial.eval₂_at_apply,hhits i hi]
@@ -231,10 +224,10 @@ theorem source_order_80L {cap:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial
   exact hcoef
 
 theorem filtered_order_80L {cap cut d:ℕ} {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
-    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179506 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
+    (hw: ∀ γ ∈ Γ,∃ T:Finset I,179497 ≤ T.card ∧ ∀ i ∈ T,(s γ).eval (node i) = w i)
     (P:PoleData Γ s) (L:ResidueChart P) (hh:P.H.natDegree ≤ cap)
-    (bound:cut + d ≤ 5032 * 179506) (G:PhysicalRow)
-    (hG:G ∈ Koala6993.HeightContact.filteredRows w P L cap cut) {γ} (hγ:γ ∈ Γ) :
+    (bound:cut + d ≤ 5032 * 179497) (G:PhysicalRow)
+    (hG:G ∈ Koala6971.HeightContact.filteredRows w P L cap cut) {γ} (hγ:γ ∈ Γ) :
     OrderAtHeight80 cap (K1_13_4.toGeneric G) (inclConst (P.z γ)) (trajectory (extend (s γ))) d:=by
   let z:=inclConst (P.z γ)
   let y:=trajectory (extend (s γ))
@@ -245,7 +238,7 @@ theorem filtered_order_80L {cap cut d:ℕ} {w:I → K} {Γ:Finset K} {s:K → Po
       apply mixedHasse_order80
       apply source_order_80L hw P L hF.1 hγ hh
       have hle:=weightAt80_le_71 cap a
-      change t + Koala6993.HeightContact.weightAt cap a ≤ cut at ht
+      change t + Koala6971.HeightContact.weightAt cap a ≤ cut at ht
       omega
   | zero =>
     exact orderAtHeight80_iff_coeff.mpr (fun _ _ => by simp [K1_13_4.toGeneric])
@@ -267,7 +260,7 @@ theorem filtered_order_80L {cap cut d:ℕ} {w:I → K} {Γ:Finset K} {s:K → Po
 theorem mixedWeight80_pos {cap:ℕ} (positive:0 < 3 * cap) {a:SeedVar →₀ ℕ} (ha:a ≠ 0) :
     0 < weightAt80 cap a:=by
   by_contra! h
-  change (3 * cap) * a none + 48437 * a.some.degree ≤ 0 at h
+  change (3 * cap) * a none + 48428 * a.some.degree ≤ 0 at h
   have hn:a none = 0:=by
     by_contra hn
     have:=Nat.mul_pos positive (Nat.pos_of_ne_zero hn)
@@ -364,7 +357,7 @@ theorem line_translation80 (F:GenericRow) (z:GenericX) (y v:Fin 3 → GenericX) 
 
 theorem line_order80 (cap:ℕ) (F:GenericRow) (z:GenericX) (y v:Fin 3 → GenericX)
     (d:ℕ) (hF:OrderAtHeight80 cap F z y d) :
-    ∀ i j,(3 * cap) * i + 48437 * j < d →
+    ∀ i j,(3 * cap) * i + 48428 * j < d →
       ((((asSeedPoly F).map ((ray80 v).comp (K1_13_4.translate y))).taylor (C z)).coeff i).coeff j = 0:=by
   intro i j h
   change ((((asSeedPoly F).map ((ray80 v).comp (K1_13_4.translate y))).comp
@@ -378,8 +371,8 @@ theorem line_order80 (cap:ℕ) (F:GenericRow) (z:GenericX) (y v:Fin 3 → Generi
   have hmem:a.optionElim i ∈ (K1_13_4.translate (atPoint z y) F).support:=by
     rw [← MvPolynomial.mem_support_coeff_optionEquivLeft]; exact ha
   have hb:=hF _ hmem
-  have hweight:weightAt80 cap (a.optionElim i) = (3 * cap) * i + 48437 * j:=by
-    change (3 * cap) * a.optionElim i none + 48437 * (a.optionElim i).some.degree = _
+  have hweight:weightAt80 cap (a.optionElim i) = (3 * cap) * i + 48428 * j:=by
+    change (3 * cap) * a.optionElim i none + 48428 * (a.optionElim i).some.degree = _
     rw [Finsupp.optionElim_apply_none,Finsupp.some_optionElim,hj]
   rw [hweight] at hb
   exact (Nat.not_lt_of_ge hb) h
@@ -448,8 +441,8 @@ theorem auxDet99 {R : Type*} [CommRing R] (F G : Polynomial (Polynomial R))
     · exact dvd_zero _
 
 theorem aux_order99 (cap : ℕ) (f G : GenericRow) (z : GenericX) (y : Fin 3 → GenericX)
-    (hcap : 0 < 3*cap) (hlt : 3*cap ≤ 48437) (hs : 0 < seedDegree f)
-    (hz : MvPolynomial.eval (atPoint z y) f = 0) (r d : ℕ) (hr : 48437*(r-1) < d)
+    (hcap : 0 < 3*cap) (hlt : 3*cap ≤ 48428) (hs : 0 < seedDegree f)
+    (hz : MvPolynomial.eval (atPoint z y) f = 0) (r d : ℕ) (hr : 48428*(r-1) < d)
     (hg : OrderAtHeight80 cap G z y d) : LowerOrder (actualSeedResultant f G) y r := by
   have hf : OrderAtHeight80 cap f z y 1 := by
     intro a ha
@@ -475,8 +468,8 @@ theorem aux_order99 (cap : ℕ) (f G : GenericRow) (z : GenericX) (y : Fin 3 →
 
 def RayOrder (h a b r:ℕ):Prop:=
   ∀ F G:Polynomial (Polynomial GenericX),
-    (∀ i t:ℕ,(3*h)*i + 48437*t < a → (F.coeff i).coeff t = 0) →
-    (∀ i t:ℕ,(3*h)*i + 48437*t < b → (G.coeff i).coeff t = 0) →
+    (∀ i t:ℕ,(3*h)*i + 48428*t < a → (F.coeff i).coeff t = 0) →
+    (∀ i t:ℕ,(3*h)*i + 48428*t < b → (G.coeff i).coeff t = 0) →
     (Polynomial.X:Polynomial GenericX)^r ∣ resultant F G 10690 15205
 
 end

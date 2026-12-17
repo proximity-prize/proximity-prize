@@ -5,7 +5,7 @@ set_option maxHeartbeats 16000000
 set_option maxRecDepth 18000
 namespace Koala6979.Proof08
 noncomputable section
-def ack95_13_6_:Plan:=pref 6 13 40 23 6 34961733948717037
+def ack95_13_6_:Plan:=pref 6 13 40 23 6 30039795564168111
 private theorem uack95_13_6_1:Covers ack95_13_6_ 1 3 20 8:=
   checked 110 2864615844629812 rfl (by decide) (by unfold Allows; decide)
 private theorem uack95_13_6_2:Covers ack95_13_6_ 1 9 5 10:=

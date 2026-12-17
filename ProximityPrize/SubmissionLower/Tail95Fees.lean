@@ -16,7 +16,7 @@ open Proof08
 def bill (b j B J:ℕ) : ℕ :=
   if j=13 then Jet91.Polar97.bill B J else if j=12 then Jet91.Polar95.bill b B J else Jet91.Polar95B.bill b B J
 
-def fee (_b _j:ℕ):ℕ:=1920*165000000000000000
+def fee (_b _j:ℕ):ℕ:=1920*204000000000000000
 
 def full (b j:ℕ):=bill b j 32160 13920
 def moving (b j:ℕ):=bill b j (min b 20) j
@@ -28,12 +28,12 @@ def force (b j k:ℕ):ℕ:=
   if full b j ≤ (k-3)*room b j then ((k-3)*room b j - full b j) / step b j + 1 else 0
 
 def Hot (b j:ℕ):Prop :=
-  b=32 ∧ j=9 ∨ b=33 ∧ j=9 ∨ b=28 ∧ j=10 ∨ b=29 ∧ j=10 ∨ b=30 ∧ j=10 ∨ b=23 ∧ j=11 ∨ b=24 ∧ j=11 ∨ b=25 ∧ j=11 ∨ b=17 ∧ j=12 ∨ b=18 ∧ j=12 ∨ b=19 ∧ j=12 ∨ b=20 ∧ j=12 ∨ b=11 ∧ j=13 ∨ b=12 ∧ j=13 ∨ b=13 ∧ j=13
+  b=32 ∧ j=9 ∨ b=33 ∧ j=9 ∨ b=28 ∧ j=10 ∨ b=29 ∧ j=10 ∨ b=30 ∧ j=10 ∨ b=22 ∧ j=11 ∨ b=23 ∧ j=11 ∨ b=24 ∧ j=11 ∨ b=25 ∧ j=11 ∨ b=17 ∧ j=12 ∨ b=18 ∧ j=12 ∨ b=19 ∧ j=12 ∨ b=20 ∧ j=12 ∨ b=11 ∧ j=13 ∨ b=12 ∧ j=13 ∨ b=13 ∧ j=13
 
 theorem limits {b j:ℕ} (h:Hot b j) :
     11≤b ∧ b≤33 ∧ 9≤j ∧ j≤13 ∧ 0<step b j ∧ order b j + moving b j < fee b j ∧
     13920/j * moving b j < full b j := by
-  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
+  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
 
 theorem loss {b j k a:ℕ} (h:Hot b j) (hj:a*j≤13920) (ha:a<force b j k) :
     a<k-3 ∧ full b j - a*moving b j + (k-3-a)*order b j ≤ (k-3-a)*fee b j:=by
@@ -69,7 +69,7 @@ theorem bill_diff {b j a:ℕ} (hb:a*b≤32160) (hj:a*j≤13920) :
       ← mul_add,← mul_add,Nat.sub_add_cancel h₁,Nat.sub_add_cancel hj]
 
 theorem late {b j:ℕ} (h:Hot b j) : 13920 < force b j 1561*j:=by
-  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
+  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
 
 theorem obsolete {b j k:ℕ} (h:Hot b j) (hk:1560<k) : 13920 < force b j k*j:=by
   have hh:force b j 1561≤force b j k:=by
@@ -82,8 +82,9 @@ theorem obsolete {b j k:ℕ} (h:Hot b j) (hk:1560<k) : 13920 < force b j k*j:=by
     exact Nat.zero_le _
   exact (late h).trans_le (Nat.mul_le_mul_right _ hh)
 
-theorem impossible {b j:ℕ} (h:Hot b j) : total95 b j (force b j) 1560 < Part28.mass:=by
-  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> decide +kernel
+theorem impossible {b j:ℕ} (h:Hot b j) (hn:¬(b=22 ∧ j=11)) : total95 b j (force b j) 1560 < Part28.mass:=by
+  rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  all_goals first | exact (hn ⟨rfl,rfl⟩).elim | decide +kernel
 
 end
 end Koala6979.Tail95

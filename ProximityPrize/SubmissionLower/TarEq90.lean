@@ -23,7 +23,7 @@ namespace Frame
 variable (b:Frame A W)
 
 def base (z:K) (d:ℕ) : W := (flow b.D (b.ι (center-seedEmbedding z)) (b.φ ordinate) d).eval 0
-theorem root_equation (hg:0<g) (gc:g≤80) (hd:100≤d) (dc:d≤133690)
+theorem root_equation (hg:0<g) (gc:g≤80) (hd:100≤d) (dc:d≤133774)
     (ub:fee g d*H<U.card) (sd:∀a∈U,(s a).natDegree≤d)
     (z:K) : ∃ q:Fin (g+1)→SourceRing n,
       (∀k,q k∈box n 0 192) ∧ (∃k,b.φ (q k)≠0) ∧

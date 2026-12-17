@@ -132,7 +132,7 @@ namespace Koala6979.Solve12
 open Part41.Slices88
 theorem fit96_32 : test96 ⟨32,9,1⟩ ⟨29,13,1⟩ 1546=true:=by decide +kernel
 theorem fit96_28 : test96 ⟨28,10,1⟩ ⟨29,13,1⟩ 1392=true:=by decide +kernel
-theorem fit96_23 : test96 ⟨23,11,1⟩ ⟨29,13,1⟩ 1265=true:=by decide +kernel
+theorem fit96_22 : test96 ⟨22,11,1⟩ ⟨29,13,1⟩ 1265=true:=by decide +kernel
 theorem fit96_17 : test96 ⟨17,12,1⟩ ⟨29,13,1⟩ 1160=true:=by decide +kernel
 theorem fit96_11 : test96 ⟨11,13,1⟩ ⟨29,13,1⟩ 1070=true:=by decide +kernel
 

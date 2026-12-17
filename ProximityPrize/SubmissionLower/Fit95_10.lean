@@ -8,6 +8,7 @@ open Part41.Slices88
 theorem fit95_5_10 : test96 ⟨5,10,1⟩ ⟨74,38,11⟩ 1392 = true:=by decide +kernel
 theorem fit95_13_10 : test96 ⟨13,10,1⟩ ⟨66,34,10⟩ 1392 = true:=by decide +kernel
 theorem fit95_18_10 : test96 ⟨18,10,1⟩ ⟨54,32,3⟩ 1392 = true:=by decide +kernel
-theorem fit95_23_10 : test96 ⟨23,10,1⟩ ⟨70,25,1⟩ 1392 = true:=by decide +kernel
-theorem fit95_26_10 : test96 ⟨26,10,1⟩ ⟨40,14,3⟩ 1392 = true:=by decide +kernel
+theorem fit95_22_10 : test96 ⟨22,10,1⟩ ⟨65,29,1⟩ 1392 = true:=by decide +kernel
+theorem fit95_25_10 : test96 ⟨25,10,1⟩ ⟨27,19,5⟩ 1392 = true:=by decide +kernel
+theorem fit95_27_10 : test96 ⟨27,10,1⟩ ⟨40,14,3⟩ 1392 = true:=by decide +kernel
 end Koala6979.Solve12

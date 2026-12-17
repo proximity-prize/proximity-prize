@@ -29,8 +29,8 @@ private theorem nullity (U:Submodule FX Jet) [Module.Finite FX U] (f:U→ₗ[FX]
 theorem advance (gp:G.primitive) (r:Ready s N H)
     (wh:NativeWitnessBank.witnessed N parents H) (hi:Within s N)
     (on:s.active t=true) (less:t<k)
-    {V:Submodule FX Jet} [Module.Finite FX V] (w:Uses s parents N k t V) :
-    ∃ V':Submodule FX Jet, Module.Finite FX V' ∧ Uses s parents N k (t+1) V' ∧
+    {V:Submodule FX Jet} [Module.Finite FX V] (w:Uses s parents N (k+s.z) t V) :
+    ∃ V':Submodule FX Jet, Module.Finite FX V' ∧ Uses s parents N (k+s.z) (t+1) V' ∧
       finrank FX V ≤ s.row t k + finrank FX V' := by
   let f:V→ₗ[FX] Equation :=(proj N (s.j t)).comp V.subtype
   let ker:f.ker→ₗ[FX] Jet:=V.subtype.comp f.ker.subtype
@@ -43,12 +43,15 @@ theorem advance (gp:G.primitive) (r:Ready s N H)
     rw [pow_succ,mul_assoc,←eq]
     exact w _ p.val.property
   · rw [←nullity V f,LinearMap.finrank_range_of_inj inj,Slice.row,on,Bool.cond_true,if_pos less]
-    exact Nat.add_le_add_right (proj_bound gp r wh hi w) _
+    have pay:=proj_bound gp r wh hi w
+    rw [show k+s.z-t=s.z+(k-t) by omega, Slice.earlier, Nat.mul_add, Nat.mul_add,
+      ←Nat.sub_sub, ←Nat.sub_sub] at pay
+    exact Nat.add_le_add_right pay _
 
 theorem chain (gp:G.primitive) (r:Ready s N H)
     (wh:NativeWitnessBank.witnessed N parents H) (hi:Within s N)
     (m:ℕ) (cap:t+m=901) (tk:t≤k)
-    {V:Submodule FX Jet} [Module.Finite FX V] (w:Uses s parents N k t V) :
+    {V:Submodule FX Jet} [Module.Finite FX V] (w:Uses s parents N (k+s.z) t V) :
     finrank FX V ≤ ∑ i∈range m, s.row (t+i) k := by
   induction m generalizing t V with
   | zero=>
@@ -124,8 +127,12 @@ theorem count (gp:G.primitive) (r:Ready s N H)
   cases lite with
   | false=>
     have h:Uses s parents N k 0 V:=by intro P p;rw [pow_zero,one_mul];exact w _ p
-    have b:=chain gp r wh (hi rfl) 901 (by omega) (by omega) h
-    simpa only [Slice.cost,Slice.fee,Bool.cond_false,zero_add] using b
+    rw [Slice.cost,Bool.cond_false]
+    split
+    · exact slot_cap gp r h
+    · have h' : Uses s parents N (k-s.z+s.z) 0 V:=by rwa [Nat.sub_add_cancel (by omega)]
+      have b:=chain gp r wh (hi rfl) 901 (by omega) (by omega) h'
+      simpa only [Slice.fee,zero_add] using b
   | true=>
     let t:=s.force k
     obtain ⟨f,inj,eq⟩:= quotient_map V.subtype V.subtype_injective (pow_ne_zero t N.primitive.ne_zero)

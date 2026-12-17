@@ -6811,21 +6811,6 @@ theorem moment_eq (B c a d e value : ℕ) (hB : 2300 ≤ B)
     moment B c a d e = value := by
   have h := (evaluate B c a d e hB).trans cert
   omega
-set_option maxHeartbeats 300000 in
-theorem bank_moments :
-    raw .first = 2848464690003971460 ∧ raw .second = 2898200139399208787 ∧
-      extra 6789 = 129644787051371740 ∧ extra 6820 = 131501361258434295 := by
-  have h₁ := moment_eq 6789 9102927 1 131071 0 2848464690003971460 (by decide) (by decide)
-  have h₂ := moment_eq 6820 11621387 1 131071 0 2898200139399208787 (by decide) (by decide)
-  have h₃ := moment_eq 6789 0 0 2300 1 129644787051371740 (by decide) (by decide)
-  have h₄ := moment_eq 6820 0 0 2300 1 131501361258434295 (by decide) (by decide)
-  have r₁ : rawBase .first = 9102927 := by decide
-  have r₂ : rawBase .second = 11621387 := by decide
-  have e₁ : raw .first = moment 6789 9102927 1 131071 0 :=
-    congrArg (fun base => moment 6789 base 1 131071 0) r₁
-  have e₂ : raw .second = moment 6820 11621387 1 131071 0 :=
-    congrArg (fun base => moment 6820 base 1 131071 0) r₂
-  exact ⟨e₁.trans h₁, e₂.trans h₂, h₃, h₄⟩
 end K1_13_4_2_1
 end
 section
