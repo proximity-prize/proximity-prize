@@ -40,7 +40,7 @@ open Koala7000.TriNodeRank (triLayerCount triLayerIndex triCount triDegreeSum tr
   triDegSqSum triLayerRank triRank)
 open scoped BigOperators
 
-/-! ### 1. Group Dispatch for LO (`976 ≤ m ≤ 2800`, 441 profiles) and HI (`2801 ≤ m ≤ 3607`, 672 profiles) -/
+/-! ### 1. Group Dispatch for LO (`976 ≤ m ≤ 2600`, 441 profiles) and HI (`2601 ≤ m ≤ 3517`, 672 profiles) -/
 
 theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
     (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9) (hd1 : r - h ≤ d) (hd2 : d ≤ 28) :

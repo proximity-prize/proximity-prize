@@ -48,11 +48,11 @@ theorem price_contact {s : K → K[X]} {w : I → K} {r : ℕ} (high : 10076 ≤
   have used : (Γ ∩ E).card ≤ 59600 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179264 ≤ N)
+theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179254 ≤ N)
     (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 975) : Contact Γ F.scalar 10076 :=
   Koala7000.Height1640.family_contact1640 M F ha lo (by omega)
 
-theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179264 ≤ N)
+theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179254 ≤ N)
     (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 975) :
     Γ.card ≤ 274145586787903766 :=
   by

@@ -21,7 +21,7 @@ def base (b j:ℕ):=Part28.pointBase b j
 def extra (b j:ℕ):=660000000000000 * (b + 5*j) / 63
 def fee (b j e:ℕ):=base b j + if e ≤ 89 then extra b j else 0
 
-def lam:ℝ:=262144 * 132616 / 179264
+def lam:ℝ:=262144 * 132616 / 179254
 def curve (b:ℕ):ℝ:= (b:ℝ)^2 * (2*lam+1)
 def sr (b j:ℕ):ℝ:=2*lam*(Part26.q0 b j:ℝ)/4
 def rr (b j e:ℕ):ℝ:=2*lam*((Part26.q0 b j:ℝ)+2) / ((e:ℝ)-1)
@@ -142,8 +142,8 @@ section Numbers
 
 def den (a i:ℕ):=a * max 1 i
 def num (a i:ℕ):=max (32160 * max 1 i) (13920 * a)
-def scale (a i:ℕ):=144 * 179264 * den a i
-def unitCost (a i b:ℕ):=b*b*144*(2*(262144*132616)+179264)*den a i
+def scale (a i:ℕ):=144 * 179254 * den a i
+def unitCost (a i b:ℕ):=b*b*144*(2*(262144*132616)+179254)*den a i
 def shortCost (a i n:ℕ):=2*(262144*132616)*num a i*n
 def longCost (a i n:ℕ):=8*(262144*132616)*(num a i+2*den a i)*n
 
@@ -192,8 +192,8 @@ private theorem curve_bound (a i:ℕ) (hb:x ≤ b) :
     (scale a i:ℝ) * curve x ≤ unitCost a i b:=by
   unfold curve unitCost scale lam
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat]
-  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*132616)+179264)*(den a i:ℝ) ≤
-    (b:ℝ)*b*144*(2*(262144*132616)+179264)*(den a i:ℝ) by gcongr)
+  refine le_trans ?_ (show (x:ℝ)*x*144*(2*(262144*132616)+179254)*(den a i:ℝ) ≤
+    (b:ℝ)*b*144*(2*(262144*132616)+179254)*(den a i:ℝ) by gcongr)
   exact le_of_eq (by ring)
 
 private theorem short_bound {n:ℕ} {p:ℝ} (h:0 < a) (ha:a ≤ x) (hi:i ≤ y)

@@ -17,8 +17,8 @@ open scoped Polynomial BigOperators
 def DonorSurplus (w:Node→K) :Prop :=
   Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
 structure Allocation (a :Jn) :Prop where
-  total:a.B≤177
-  index :a.J≤56
+  total:a.B≤183
+  index :a.J≤57
   top:a.C≤25
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
@@ -112,7 +112,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179266 - i.val ≤ (131071 - i.val) + 48195
+      change 179256 - i.val ≤ (131071 - i.val) + 48185
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k

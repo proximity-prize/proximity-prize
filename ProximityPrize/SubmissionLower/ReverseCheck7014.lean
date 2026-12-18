@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.CascadePair7014
 import ProximityPrize.SubmissionLower.MiddleBanks7000Core
 
 /- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
-jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.18 cover separately
+jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.19 cover separately
 budgets static content and the remaining moving degrees. -/
 
 set_option Elab.async false
@@ -175,7 +175,7 @@ lemma leCap4_qHat_le (q1 Xstar : Cap4) : leCap4 (qHat q1 Xstar) q1 := by
 /-- Tier parameters `(tA, tB1, tB2, mB1, mB2, excHi)` matching `Anchor25QCertTypes.tierBankLo/Hi`.
 Each tier bank `(D, w, u, A)` yields partner cap `((D + m_d, w + m_w, u + m_u, w + m_w), A + m_a)`
 matching `TriWeightedAmbient (D + d) (w + r) (w + r) (u + h) (A + a - 1)`. -/
-def isHiWindow (W : WindowCert) : Bool := decide (2801 ≤ W.lo)
+def isHiWindow (W : WindowCert) : Bool := decide (2601 ≤ W.lo)
 
 def tierABank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
   if isHiWindow W then (274, 91, 42, 2000000) else (210, 71, 31, 4000000)
@@ -184,7 +184,7 @@ def tierB1Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
   if isHiWindow W then (390, 116, 53, 2000000) else (360, 108, 48, 5400000)
 
 def tierB2Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (358, 122, 55, 6000000) else (265, 92, 39, 4000000)
+  if isHiWindow W then (349, 122, 54, 4000000) else (265, 92, 39, 4000000)
 
 def tierB1Max (W : WindowCert) : Class4 :=
   if isHiWindow W then ((4, 2, 1, 2), 398) else ((5, 2, 1, 2), 398)
@@ -1088,7 +1088,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   let r9 := W.ones ⟨9, by decide⟩
   let c2 := cap4OfRow r2.D r2.w r2.t r2.u
   let W8 := r8.S * T7000 + W.hi * (r8.D + r8.w)
-  let hMax := if isHiWindow W then 4400000 else 3920000
+  let hMax := if isHiWindow W then 4485000 else 3930000
   let dMax := if isHiWindow W then 32 else 28
   let wMax := if isHiWindow W then 10 else 9
   let uMax := if isHiWindow W then 4 else 3
@@ -1114,7 +1114,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   decide (u1.1.1 ≤ c2.1 ∧ u1.1.2.1 + 1 ≤ c2.2.1 ∧ u1.1.2.2.1 + 1 ≤ c2.2.2.1 ∧
     u1.1.2.2.2 + 1 ≤ c2.2.2.2 ∧ u1.2 ≤ r2.A) &&
   -- LO/HI window boundary & Anchor25Q ceiling bounds from row 8 (`g = 8`) + row 9 (`g = 1`, `A ≤ 398`):
-  decide (976 ≤ W.lo ∧ W.hi ≤ 3607 ∧ (W.hi ≤ 2800 ∨ 2801 ≤ W.lo)) &&
+  decide (976 ≤ W.lo ∧ W.hi ≤ 3517 ∧ (W.hi ≤ 2600 ∨ 2601 ≤ W.lo)) &&
   decide (r8.D / 9 ≤ dMax ∧ r8.w / 9 ≤ wMax ∧ r8.u / 9 ≤ uMax ∧ r9.A / 2 ≤ 398 ∧
     (W8 - 1) / 9 ≤ hMax ∧ u9.2 ≤ 398) &&
   -- `pairGuardsBool` on stages 1..9:

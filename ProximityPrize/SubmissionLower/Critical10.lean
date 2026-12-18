@@ -164,7 +164,7 @@ theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
     K1_13.TrueWeightLE Q 4337245410:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hq.1.1 m hm).1
-  have hw: (Q.coeff m).natDegree + Part21.wt m < 4302196044:=
+  have hw: (Q.coeff m).natDegree + Part21.wt m < 4301956074:=
     hq.2 m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold Part21.wt at hw
@@ -174,7 +174,7 @@ theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (Q.coeff m).natDegree +
-    (132615*m 0 + 132614*m 1 + 132613*m 2 + 132612*m 3) < 4302196044 at hw
+    (132615*m 0 + 132614*m 1 + 132613*m 2 + 132612*m 3) < 4301956074 at hw
   change (Q.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4337245410
   omega

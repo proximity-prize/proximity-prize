@@ -8,7 +8,7 @@ set_option maxHeartbeats 6000000
 set_option linter.constructorNameAsVariable false
 
 /-! Zero-Hall-cut order-two scalar source `(m = 100, B = 136, J = 42, C = 18)`
-for KoalaBear 70.18 bits (`A = 179,264`, `radius = 1725 / 5456`). -/
+for KoalaBear 70.19 bits (`A = 179,254`, `radius = 443 / 1401`). -/
 
 namespace Koala7000.ScalarCore
 open CJ1 (total total_eq_sum)
@@ -16,20 +16,20 @@ open CJ0 (Jet blockRows blockCols blockMatrix ShapeOK mem_fullBox fullBox)
 open Finset
 open scoped BigOperators
 
-def fullSource : CJ0.Source := ⟨130, 177, 56, 25, CJ0.fullBox 177 56 25⟩
-def cut (q : ℕ) := 56
+def fullSource : CJ0.Source := ⟨134, 183, 57, 25, CJ0.fullBox 183 57 25⟩
+def cut (q : ℕ) := 57
 def source : CJ0.Source := {fullSource with
   E := fullSource.E.filter fun j => j.b + j.c ≤ cut j.q}
 
-def rowLo (q u h : ℕ) := u + 2*q + h + 1 - 186
-def rowHi (q u h : ℕ) := min (q + 1 - h) (u + 2*q + h + 1 - 56)
+def rowLo (q u h : ℕ) := u + 2*q + h + 1 - 191
+def rowHi (q u h : ℕ) := min (q + 1 - h) (u + 2*q + h + 1 - 57)
 def rowLen (q u h : ℕ) := rowHi q u h - rowLo q u h
-def colLo (u b : ℕ) := (57 - (u + b)) / 2
-def colHiCut (q b : ℕ) := min (cut q + 1 - b) (min 26 (min (q - b + 1) ((56 - b) / 2 + 1)))
+def colLo (u b : ℕ) := (58 - (u + b)) / 2
+def colHiCut (q b : ℕ) := min (cut q + 1 - b) (min 26 (min (q - b + 1) ((57 - b) / 2 + 1)))
 def colLenCut (q u b : ℕ) := colHiCut q b - colLo u b
 
 abbrev Row (q u : ℕ) := (h : Fin (q + 1)) × Fin (rowLen q u h)
-abbrev ColCut (q u : ℕ) := (b : Fin (min q 56 + 1)) × Fin (colLenCut q u b)
+abbrev ColCut (q u : ℕ) := (b : Fin (min q 57 + 1)) × Fin (colLenCut q u b)
 
 def rowAt (q u h i : ℕ) : CJ0.Jet :=
   let d := rowLo q u h + i
@@ -44,11 +44,11 @@ def packetCut (q u : ℕ) : Matrix (Row q u) (ColCut q u) (ZMod CJ0.p) :=
   fun r s => CJ0.blockEntry (rowJet q u r) (colJetCut q u s)
 
 def rows (q u : ℕ) := total (rowLen q u) (q + 1)
-def colsCut (q u : ℕ) := total (colLenCut q u) (min q 56 + 1)
+def colsCut (q u : ℕ) := total (colLenCut q u) (min q 57 + 1)
 def nominalCut (q u : ℕ) := min (rows q u) (colsCut q u)
 
 private theorem row_bounds (q u c d h : ℕ)
-    (hr : (⟨c, d, h⟩ : Jet) ∈ blockRows 130 q ((u : ℤ) - 56)) :
+    (hr : (⟨c, d, h⟩ : Jet) ∈ blockRows 134 q ((u : ℤ) - 57)) :
     h < q + 1 ∧ rowLo q u h ≤ d ∧ d < rowHi q u h ∧ q - (h + d) = c := by
   simp only [blockRows, Finset.mem_filter, Finset.mem_sigma, Finset.mem_range,
     Finset.mem_singleton, Jet.v, Jet.b, Jet.c, Jet.a, Nat.cast_add, Nat.cast_mul,
@@ -57,11 +57,11 @@ private theorem row_bounds (q u c d h : ℕ)
   omega
 
 private theorem col_bounds_cut (q u c b a : ℕ)
-    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols source q ((u : ℤ) - 56)) :
-    b < min q 56 + 1 ∧ colLo u b ≤ c ∧ c < colHiCut q b ∧ q - (b + c) = a := by
+    (hs : (⟨c, b, a⟩ : Jet) ∈ blockCols source q ((u : ℤ) - 57)) :
+    b < min q 57 + 1 ∧ colLo u b ≤ c ∧ c < colHiCut q b ∧ q - (b + c) = a := by
   obtain ⟨hE, hq, hpos⟩ := Finset.mem_filter.mp hs
   obtain ⟨hbase, hcut⟩ := Finset.mem_filter.mp hE
-  change (⟨c, b, a⟩ : Jet) ∈ CJ0.fullBox 177 56 25 at hbase
+  change (⟨c, b, a⟩ : Jet) ∈ CJ0.fullBox 183 57 25 at hbase
   rw [CJ0.mem_fullBox (by decide) (by decide)] at hbase
   rw [hq] at hcut
   simp only [Jet.q, Jet.v, Jet.a, Jet.b, Jet.c, Nat.cast_add, Nat.cast_mul,
@@ -70,7 +70,7 @@ private theorem col_bounds_cut (q u c b a : ℕ)
   omega
 
 private def rowIndex (q u : ℕ) :
-    ↥(blockRows 130 q ((u : ℤ) - 56)) → Row q u
+    ↥(blockRows 134 q ((u : ℤ) - 57)) → Row q u
   | ⟨⟨c, d, h⟩, hr⟩ =>
     let H := row_bounds q u c d h hr
     ⟨⟨h, H.1⟩, ⟨d - rowLo q u h, by
@@ -79,7 +79,7 @@ private def rowIndex (q u : ℕ) :
       omega⟩⟩
 
 private def colIndexCut (q u : ℕ) :
-    ↥(blockCols source q ((u : ℤ) - 56)) → ColCut q u
+    ↥(blockCols source q ((u : ℤ) - 57)) → ColCut q u
   | ⟨⟨c, b, a⟩, hs⟩ =>
     let H := col_bounds_cut q u c b a hs
     ⟨⟨b, H.1⟩, ⟨c - colLo u b, by
@@ -87,14 +87,14 @@ private def colIndexCut (q u : ℕ) :
       obtain ⟨_, hlo, hhi, _⟩ := H
       omega⟩⟩
 
-private theorem rowJet_index (q u : ℕ) (r : ↥(blockRows 130 q ((u : ℤ) - 56))) :
+private theorem rowJet_index (q u : ℕ) (r : ↥(blockRows 134 q ((u : ℤ) - 57))) :
     rowJet q u (rowIndex q u r) = r.val := by
   rcases r with ⟨⟨c, d, h⟩, hr⟩
   obtain ⟨_, hlo, _, hc⟩ := row_bounds q u c d h hr
   change (⟨q - (h + (rowLo q u h + (d - rowLo q u h))), rowLo q u h + (d - rowLo q u h), h⟩ : Jet) = _
   rw [Nat.add_sub_of_le hlo, hc]
 
-private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : ℤ) - 56))) :
+private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : ℤ) - 57))) :
     colJetCut q u (colIndexCut q u s) = s.val := by
   rcases s with ⟨⟨c, b, a⟩, hs⟩
   obtain ⟨_, hlo, _, ha⟩ := col_bounds_cut q u c b a hs
@@ -102,8 +102,8 @@ private theorem colJet_index_cut (q u : ℕ) (s : ↥(blockCols source q ((u : �
   rw [Nat.add_sub_of_le hlo, ha]
 
 theorem block_rank_le_cut (q u : ℕ) :
-    (blockMatrix source q ((u : ℤ) - 56)).rank ≤ (packetCut q u).rank := by
-  have he : blockMatrix source q ((u : ℤ) - 56) =
+    (blockMatrix source q ((u : ℤ) - 57)).rank ≤ (packetCut q u).rank := by
+  have he : blockMatrix source q ((u : ℤ) - 57) =
       (packetCut q u).submatrix (rowIndex q u) (colIndexCut q u) := by
     ext r s
     change CJ0.blockEntry r.val s.val =
@@ -127,13 +127,13 @@ theorem rank_le_nominal_cut (q u : ℕ) : (packetCut q u).rank ≤ nominalCut q 
     ((packetCut q u).rank_le_card_width.trans_eq (card_col_cut q u))
 
 theorem full_shape : ShapeOK fullSource := by
-  have hmem := mem_fullBox (B := 177) (J := 56) (C := 25) (by decide) (by decide)
+  have hmem := mem_fullBox (B := 183) (J := 57) (C := 25) (by decide) (by decide)
   refine ⟨by decide, by decide, by decide, by decide, by decide, fun j hj => (hmem j).mp hj, ?_⟩
   intro j hj _
   obtain ⟨hq, hv, hc⟩ := (hmem j).mp hj
   apply (hmem _).mpr
   refine ⟨?_, hv, hc⟩
-  change j.a - 1 + j.b + j.c ≤ 177
+  change j.a - 1 + j.b + j.c ≤ 183
   unfold Jet.q at hq
   omega
 
@@ -150,13 +150,13 @@ theorem native_shape : ShapeOK source := by
     unfold cut at *
     omega
 
-private def runLength (c b : ℕ) := 177 - (b + c) + 1
-private def bRange (c : ℕ) := range (56 - 2*c + 1)
+private def runLength (c b : ℕ) := 183 - (b + c) + 1
+private def bRange (c : ℕ) := range (57 - 2*c + 1)
 private theorem explicit_box : source.E = (range 26).sigma fun c =>
       (bRange c).sigma fun b => range (runLength c b) := by
   ext x
   obtain ⟨c, b, a⟩ := x
-  change (⟨c, b, a⟩ : CJ0.Jet) ∈ ((CJ0.fullBox 177 56 25).filter
+  change (⟨c, b, a⟩ : CJ0.Jet) ∈ ((CJ0.fullBox 183 57 25).filter
        fun j => j.b + j.c ≤ cut j.q) ↔ _
   rw [mem_filter, mem_fullBox (by decide) (by decide)]
   simp only [mem_sigma, mem_range, bRange, runLength, cut, Jet.q, Jet.v, Jet.a, Jet.b, Jet.c]
@@ -175,36 +175,36 @@ private theorem box_total : (∑ j ∈ source.E, j.q) = ∑ c ∈ range 26, tota
 private theorem box_index : (∑ j ∈ source.E, j.v) = ∑ c ∈ range 26, indexRow c := by
   simp only [explicit_box, sum_sigma, indexRow, bRange, runLength, Jet.v, Jet.b, Jet.c,
     sum_const, card_range, smul_eq_mul]
-private theorem row0 : countRow 0 = 8550 ∧ totalRow 0 = 868661 ∧ indexRow 0 = 223972 := by decide +kernel
-private theorem row1 : countRow 1 = 8250 ∧ totalRow 1 = 838695 ∧ indexRow 1 = 225390 := by decide +kernel
-private theorem row2 : countRow 2 = 7950 ∧ totalRow 2 = 808674 ∧ indexRow 2 = 226098 := by decide +kernel
-private theorem row3 : countRow 3 = 7650 ∧ totalRow 3 = 778600 ∧ indexRow 3 = 226100 := by decide +kernel
-private theorem row4 : countRow 4 = 7350 ∧ totalRow 4 = 748475 ∧ indexRow 4 = 225400 := by decide +kernel
-private theorem row5 : countRow 5 = 7050 ∧ totalRow 5 = 718301 ∧ indexRow 5 = 224002 := by decide +kernel
-private theorem row6 : countRow 6 = 6750 ∧ totalRow 6 = 688080 ∧ indexRow 6 = 221910 := by decide +kernel
-private theorem row7 : countRow 7 = 6450 ∧ totalRow 7 = 657814 ∧ indexRow 7 = 219128 := by decide +kernel
-private theorem row8 : countRow 8 = 6150 ∧ totalRow 8 = 627505 ∧ indexRow 8 = 215660 := by decide +kernel
-private theorem row9 : countRow 9 = 5850 ∧ totalRow 9 = 597155 ∧ indexRow 9 = 211510 := by decide +kernel
-private theorem row10 : countRow 10 = 5550 ∧ totalRow 10 = 566766 ∧ indexRow 10 = 206682 := by decide +kernel
-private theorem row11 : countRow 11 = 5250 ∧ totalRow 11 = 536340 ∧ indexRow 11 = 201180 := by decide +kernel
-private theorem row12 : countRow 12 = 4950 ∧ totalRow 12 = 505879 ∧ indexRow 12 = 195008 := by decide +kernel
-private theorem row13 : countRow 13 = 4650 ∧ totalRow 13 = 475385 ∧ indexRow 13 = 188170 := by decide +kernel
-private theorem row14 : countRow 14 = 4350 ∧ totalRow 14 = 444860 ∧ indexRow 14 = 180670 := by decide +kernel
-private theorem row15 : countRow 15 = 4050 ∧ totalRow 15 = 414306 ∧ indexRow 15 = 172512 := by decide +kernel
-private theorem row16 : countRow 16 = 3750 ∧ totalRow 16 = 383725 ∧ indexRow 16 = 163700 := by decide +kernel
-private theorem row17 : countRow 17 = 3450 ∧ totalRow 17 = 353119 ∧ indexRow 17 = 154238 := by decide +kernel
-private theorem row18 : countRow 18 = 3150 ∧ totalRow 18 = 322490 ∧ indexRow 18 = 144130 := by decide +kernel
-private theorem row19 : countRow 19 = 2850 ∧ totalRow 19 = 291840 ∧ indexRow 19 = 133380 := by decide +kernel
-private theorem row20 : countRow 20 = 2550 ∧ totalRow 20 = 261171 ∧ indexRow 20 = 121992 := by decide +kernel
-private theorem row21 : countRow 21 = 2250 ∧ totalRow 21 = 230485 ∧ indexRow 21 = 109970 := by decide +kernel
-private theorem row22 : countRow 22 = 1950 ∧ totalRow 22 = 199784 ∧ indexRow 22 = 97318 := by decide +kernel
-private theorem row23 : countRow 23 = 1650 ∧ totalRow 23 = 169070 ∧ indexRow 23 = 84040 := by decide +kernel
-private theorem row24 : countRow 24 = 1350 ∧ totalRow 24 = 138345 ∧ indexRow 24 = 70140 := by decide +kernel
-private theorem row25 : countRow 25 = 1050 ∧ totalRow 25 = 107611 ∧ indexRow 25 = 55622 := by decide +kernel
+private theorem row0 : countRow 0 = 9019 ∧ totalRow 0 = 945632 ∧ indexRow 0 = 240787 := by decide +kernel
+private theorem row1 : countRow 1 = 8708 ∧ totalRow 1 = 913556 ∧ indexRow 1 = 242256 := by decide +kernel
+private theorem row2 : countRow 2 = 8397 ∧ totalRow 2 = 881424 ∧ indexRow 2 = 242991 := by decide +kernel
+private theorem row3 : countRow 3 = 8086 ∧ totalRow 3 = 849238 ∧ indexRow 3 = 242996 := by decide +kernel
+private theorem row4 : countRow 4 = 7775 ∧ totalRow 4 = 817000 ∧ indexRow 4 = 242275 := by decide +kernel
+private theorem row5 : countRow 5 = 7464 ∧ totalRow 5 = 784712 ∧ indexRow 5 = 240832 := by decide +kernel
+private theorem row6 : countRow 6 = 7153 ∧ totalRow 6 = 752376 ∧ indexRow 6 = 238671 := by decide +kernel
+private theorem row7 : countRow 7 = 6842 ∧ totalRow 7 = 719994 ∧ indexRow 7 = 235796 := by decide +kernel
+private theorem row8 : countRow 8 = 6531 ∧ totalRow 8 = 687568 ∧ indexRow 8 = 232211 := by decide +kernel
+private theorem row9 : countRow 9 = 6220 ∧ totalRow 9 = 655100 ∧ indexRow 9 = 227920 := by decide +kernel
+private theorem row10 : countRow 10 = 5909 ∧ totalRow 10 = 622592 ∧ indexRow 10 = 222927 := by decide +kernel
+private theorem row11 : countRow 11 = 5598 ∧ totalRow 11 = 590046 ∧ indexRow 11 = 217236 := by decide +kernel
+private theorem row12 : countRow 12 = 5287 ∧ totalRow 12 = 557464 ∧ indexRow 12 = 210851 := by decide +kernel
+private theorem row13 : countRow 13 = 4976 ∧ totalRow 13 = 524848 ∧ indexRow 13 = 203776 := by decide +kernel
+private theorem row14 : countRow 14 = 4665 ∧ totalRow 14 = 492200 ∧ indexRow 14 = 196015 := by decide +kernel
+private theorem row15 : countRow 15 = 4354 ∧ totalRow 15 = 459522 ∧ indexRow 15 = 187572 := by decide +kernel
+private theorem row16 : countRow 16 = 4043 ∧ totalRow 16 = 426816 ∧ indexRow 16 = 178451 := by decide +kernel
+private theorem row17 : countRow 17 = 3732 ∧ totalRow 17 = 394084 ∧ indexRow 17 = 168656 := by decide +kernel
+private theorem row18 : countRow 18 = 3421 ∧ totalRow 18 = 361328 ∧ indexRow 18 = 158191 := by decide +kernel
+private theorem row19 : countRow 19 = 3110 ∧ totalRow 19 = 328550 ∧ indexRow 19 = 147060 := by decide +kernel
+private theorem row20 : countRow 20 = 2799 ∧ totalRow 20 = 295752 ∧ indexRow 20 = 135267 := by decide +kernel
+private theorem row21 : countRow 21 = 2488 ∧ totalRow 21 = 262936 ∧ indexRow 21 = 122816 := by decide +kernel
+private theorem row22 : countRow 22 = 2177 ∧ totalRow 22 = 230104 ∧ indexRow 22 = 109711 := by decide +kernel
+private theorem row23 : countRow 23 = 1866 ∧ totalRow 23 = 197258 ∧ indexRow 23 = 95956 := by decide +kernel
+private theorem row24 : countRow 24 = 1555 ∧ totalRow 24 = 164400 ∧ indexRow 24 = 81555 := by decide +kernel
+private theorem row25 : countRow 25 = 1244 ∧ totalRow 25 = 131532 ∧ indexRow 25 = 66512 := by decide +kernel
 private theorem sum_rows (f : ℕ → ℕ) : (∑ i ∈ range 26, f i) =
     f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 + f 13 + f 14 + f 15 + f 16 + f 17 + f 18 + f 19 + f 20 + f 21 + f 22 + f 23 + f 24 + f 25 := by
   simp only [sum_range_succ, sum_range_zero, zero_add]
-theorem moments : source.E.card = 124800 ∧ (∑ j ∈ source.E, j.q) = 12733136 ∧ (∑ j ∈ source.E, j.v) = 4497922 := by
+theorem moments : source.E.card = 133419 ∧ (∑ j ∈ source.E, j.q) = 14046032 ∧ (∑ j ∈ source.E, j.v) = 4889287 := by
   refine ⟨?_, ?_, ?_⟩
   · rw [box_count, sum_rows, row0.1, row1.1, row2.1, row3.1, row4.1, row5.1, row6.1, row7.1, row8.1, row9.1, row10.1, row11.1, row12.1, row13.1, row14.1, row15.1, row16.1, row17.1, row18.1, row19.1, row20.1, row21.1, row22.1, row23.1, row24.1, row25.1]
   · rw [box_total, sum_rows, row0.2.1, row1.2.1, row2.2.1, row3.2.1, row4.2.1, row5.2.1, row6.2.1, row7.2.1, row8.2.1, row9.2.1, row10.2.1, row11.2.1, row12.2.1, row13.2.1, row14.2.1, row15.2.1, row16.2.1, row17.2.1, row18.2.1, row19.2.1, row20.2.1, row21.2.1, row22.2.1, row23.2.1, row24.2.1, row25.2.1]

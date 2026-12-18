@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.AdaptiveMiddle
 import ProximityPrize.SubmissionLower.Cascade26A
 import ProximityPrize.SubmissionLower.MasterBridge7000
 import ProximityPrize.SubmissionLower.MiddleWindow7014W1
@@ -14,9 +15,15 @@ import ProximityPrize.SubmissionLower.MiddleWindow7014W11
 import ProximityPrize.SubmissionLower.MiddleWindow7014W12
 import ProximityPrize.SubmissionLower.MiddleWindow7014W13
 import ProximityPrize.SubmissionLower.MiddleWindow7014W14
+import ProximityPrize.SubmissionLower.MiddleWindow7014W15
+import ProximityPrize.SubmissionLower.MiddleWindow7014W16
+import ProximityPrize.SubmissionLower.MiddleWindow7014W17
+import ProximityPrize.SubmissionLower.MiddleWindow7014W18
+import ProximityPrize.SubmissionLower.MiddleWindow7014W19
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20
 
 /- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
-jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.18 cover separately
+jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.19 cover separately
 budgets static content and the remaining moving degrees. -/
 
 set_option Elab.async false
@@ -25,10 +32,10 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 24000
 
 /-!
-# Middle Window Assembly (`[976, 3607]`) for KoalaBear `70.18` Bits
+# Middle Window Assembly (`[976, 3517]`) for KoalaBear `70.19` Bits
 
-Instantiates `MiddleBanks7000.middle_banks_7000` across all 14 middle windows `win1`..`win14`
-covering every overhead `976 ≤ M.overhead ≤ 3607`, strips static content from the two-pole
+Instantiates `MiddleBanks7000.middle_banks_7000` across all 20 middle windows `win1`..`win20`
+covering every overhead `976 ≤ M.overhead ≤ 3517`, strips static content from the two-pole
 donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`, applies the 14 kernel-verified
 4-cap reverse-assignment + 3-tier terminal certificates `MiddleWindow7014W1`..`W14` (splitting the static degree of H0 in LO and the static degree and width of H1 in HI), and exports `middle_window_3215 : IsolatedJet22JSpec7014 → MiddleWindow3215`.
 -/
@@ -45,7 +52,7 @@ open Koala7000.FloorBeforeFrob (Poly5 hasseZ5 sourceToPoly5 specFrob stripStatic
 open Koala7000.Cascade26A (cascade_reverse_bound)
 open Koala7000.IsolatedJet22J (p7000 Poly4 jetPoint)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014)
-open Koala7014.ReverseCheck (PriceCover movingWindow rowClass4)
+open Koala7014.ReverseCheck (PriceCover AdaptiveCover reuseWindow movingWindow rowClass4)
 open Koala7014.MiddleWindowCerts
 open Koala7000.Closing (MiddleWindow3215 midBudget7000)
 open Koala6971.Order2 (Source2 evalAt2 sourceHasse2)
@@ -68,7 +75,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -86,7 +93,7 @@ private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34687 u del) {Γ 
     rw [aeval_jetPoint_specFrob, hzero γ hγ r0 hr0 r1 hr1, map_zero]
   exact (mul_eq_zero.mp hprod0).resolve_left hS_nz
 
-private lemma all_win_prices (wIdx : Fin 14) : PriceCover (win wIdx) midBudget7000 := by
+private lemma all_win_prices (wIdx : Fin 20) : AdaptiveCover (win wIdx) midBudget7000 := by
   fin_cases wIdx
   · exact price_w1
   · exact price_w2
@@ -102,16 +109,22 @@ private lemma all_win_prices (wIdx : Fin 14) : PriceCover (win wIdx) midBudget70
   · exact price_w12
   · exact price_w13
   · exact price_w14
+  · exact price_w15
+  · exact price_w16
+  · exact price_w17
+  · exact price_w18
+  · exact price_w19
+  · exact price_w20
 
-private lemma all_win_weights (wIdx : Fin 14) :
+private lemma all_win_weights (wIdx : Fin 20) :
     let W := win wIdx
     W.h0.S * T7000 + 2 * W.hi * (W.h0.D + W.h0.w) ≤ p7000 ∧
     W.h1.S * T7000 + 2 * W.hi * (W.h1.D + W.h1.w) ≤ p7000 := by
   fin_cases wIdx <;> decide +kernel
 
 /-- **Middle-Band Closure Theorem (`middle_window_3215`):**
-Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.18`-bit family with pole
-overhead `976 ≤ M.overhead ≤ 3607` has cardinality at most `midBudget7000 = 274,491,936,719,154,755`. -/
+Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.19`-bit family with pole
+overhead `976 ≤ M.overhead ≤ 3517` has cardinality at most `midBudget7000 = 274,473,304,723,012,459`. -/
 theorem middle_window_3215 (h22J : IsolatedJet22JSpec7014) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi
   obtain ⟨banks⟩ := middle_banks_7000 M hFam hlo hhi
@@ -130,25 +143,46 @@ theorem middle_window_3215 (h22J : IsolatedJet22JSpec7014) : MiddleWindow3215 :=
   have hS1_wt : TrueWeightLT S1_stat (b7000 + M.overhead.toNat) p7000 :=
     trueWeightLT_mono hS1_wt0 <|
       (Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 banks.hhi)) _).trans hwt_hi.2
-  obtain ⟨a, b, f, g, limit, hs0, hs1, hm0, hm1, hf, hg, hf_lt, hg_lt, hp, guards, rev⟩ :=
+  rcases
     all_win_prices banks.wIdx (exactCap4 S0_stat) (cap4OfPoly5 H0') (exactCap4 S1_stat) (cap4OfPoly5 H1')
       (chamber4_exactCap4 _) (chamber4_cap4OfPoly5 _) (chamber4_exactCap4 _) (chamber4_cap4OfPoly5 _)
-      hcap0_le hcap1_le
-  let V := movingWindow W a b
-  have hS0_cap : HasCap4 S0_stat (f, 0) :=
-    hasCap4_mono (c1 := (exactCap4 S0_stat, 0)) ⟨hs0, le_rfl⟩ (hasCap4_exactCap4 hS0_Z)
-  have hS1_cap : HasCap4 S1_stat (g, 0) :=
-    hasCap4_mono (c1 := (exactCap4 S1_stat, 0)) ⟨hs1, le_rfl⟩ (hasCap4_exactCap4 hS1_Z)
-  have hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (rowClass4 V.h0) :=
-    fun j => hasCap4_mono (c1 := (cap4OfPoly5 H0', W.h0.A)) ⟨hm0, le_rfl⟩ (hH0'_cap0 j)
-  have hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (rowClass4 V.h1) :=
-    fun j => hasCap4_mono (c1 := (cap4OfPoly5 H1', W.h1.A)) ⟨hm1, le_rfl⟩ (hH1'_cap0 j)
-  exact cascade_reverse_bound M hFam hlo hhi h22J V
-    banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
-    hf hg hf_lt hg_lt hp
-    hS0_ne hS0_Z hS0_cap hS0_wt hS1_ne hS1_Z hS1_cap hS1_wt
-    hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap
-    hH0_van hH1_van guards rev
+      hcap0_le hcap1_le with h | h
+  · obtain ⟨a, b, f, g, limit, hs0, hs1, hm0, hm1, hf, hg, hf_lt, hg_lt, hp, guards, rev⟩ := h
+    let V := movingWindow W a b
+    have hS0_cap : HasCap4 S0_stat (f, 0) :=
+      hasCap4_mono (c1 := (exactCap4 S0_stat, 0)) ⟨hs0, le_rfl⟩ (hasCap4_exactCap4 hS0_Z)
+    have hS1_cap : HasCap4 S1_stat (g, 0) :=
+      hasCap4_mono (c1 := (exactCap4 S1_stat, 0)) ⟨hs1, le_rfl⟩ (hasCap4_exactCap4 hS1_Z)
+    have hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (rowClass4 V.h0) :=
+      fun j => hasCap4_mono (c1 := (cap4OfPoly5 H0', W.h0.A)) ⟨hm0, le_rfl⟩ (hH0'_cap0 j)
+    have hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (rowClass4 V.h1) :=
+      fun j => hasCap4_mono (c1 := (cap4OfPoly5 H1', W.h1.A)) ⟨hm1, le_rfl⟩ (hH1'_cap0 j)
+    exact cascade_reverse_bound M hFam hlo hhi h22J V
+      banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
+      hf hg hf_lt hg_lt hp
+      hS0_ne hS0_Z hS0_cap hS0_wt hS1_ne hS1_Z hS1_cap hS1_wt
+      hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap
+      (fun γ hγ h0 _ => hH0_van γ hγ h0) hH1_van guards rev
+  · obtain ⟨a, b, f, g, limit, hs0, hs1, hm0, hm1, hf, hg, hf_lt, hg_lt, hp, guards, rev⟩ := h
+    let V := movingWindow (reuseWindow W) a b
+    have hS0_cap : HasCap4 (1 : Poly4) (f, 0) := by
+      simpa using Koala7014.Bezout4Cap.hasCap4_C (f, 0) 1
+    have hS0_Z' : IsZFree (1 : Poly4) := by simp [IsZFree]
+    have hS0_wt' : TrueWeightLT (1 : Poly4) (b7000 + M.overhead.toNat) p7000 := by
+      refine ⟨1, 1, one_ne_zero, by simp, ?_⟩
+      simp [p7000]
+    have hS1_cap : HasCap4 S1_stat (g, 0) :=
+      hasCap4_mono (c1 := (exactCap4 S1_stat, 0)) ⟨hs1, le_rfl⟩ (hasCap4_exactCap4 hS1_Z)
+    have hH0'_cap : ∀ j, HasCap4 (H1'.coeff j) (rowClass4 V.h0) :=
+      fun j => hasCap4_mono (c1 := (cap4OfPoly5 H1', W.h1.A)) ⟨hm0, le_rfl⟩ (hH1'_cap0 j)
+    have hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (rowClass4 V.h1) :=
+      fun j => hasCap4_mono (c1 := (cap4OfPoly5 H1', W.h1.A)) ⟨hm1, le_rfl⟩ (hH1'_cap0 j)
+    exact cascade_reverse_bound M hFam hlo hhi h22J V
+      banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
+      hf hg hf_lt hg_lt hp
+      one_ne_zero hS0_Z' hS0_cap hS0_wt' hS1_ne hS1_Z hS1_cap hS1_wt
+      hH1'_ne hH1'_ne hH1'_prim hH1'_prim hH1'_deg hH0'_cap hH1'_deg hH1'_cap
+      (fun γ hγ _ h1 => hH1_van γ hγ h1) hH1_van guards rev
 
 end
 

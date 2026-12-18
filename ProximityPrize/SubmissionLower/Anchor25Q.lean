@@ -9,13 +9,13 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.18 Bits (`Anchor25Q.lean`)
+# Adaptive 1-Pole Quotient Theorem for KoalaBear 70.19 Bits (`Anchor25Q.lean`)
 
 Proves Theorem 25.Q (adaptive 1-pole quotient + index-2 bonus) over both bands at
-`T = 179,264`, `H = 34,687`, `aMax = 398`:
-- **LO (`976 ≤ m ≤ 2800`)**: `1 ≤ h ≤ 3`, `2h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`,
+`T = 179,254`, `H = 34,707`, `aMax = 398`:
+- **LO (`976 ≤ m ≤ 2600`)**: `1 ≤ h ≤ 3`, `2h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`,
   zero bonus, zero kink, multi-bank pool bounded by `tierBankLo d r h`.
-- **HI (`2801 ≤ m ≤ 3607`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,410,000`,
+- **HI (`2601 ≤ m ≤ 3517`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,490,000`,
   zero bonus on Tier A, `thm:index2` bonus (`Anchor25QIndex2.lean`) on `r = 2, h = 1, d ≤ 5`,
   exact pole-saving lower bound subsuming the `d = 7` kink, multi-bank pool bounded by
   `tierBankHi d r h`.
@@ -52,10 +52,10 @@ open Koala7000.Anchor25QCert (T7014 n7014 b7014 p7014 aMax7014 mLoLo mHiLo hMaxL
   cert_covers_lo cert_covers_hi b7000 p7000 n7000)
 open scoped Polynomial BigOperators
 
-/-- LO tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`976 ≤ m ≤ 2800`). -/
+/-- LO tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`976 ≤ m ≤ 2600`). -/
 abbrev tierBankLo (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankLo d r h
 
-/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`2801 ≤ m ≤ 3607`). -/
+/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`2601 ≤ m ≤ 3517`). -/
 abbrev tierBankHi (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankHi d r h
 
 /-! ### 5. Global Assembly (`anchor_25q_of_poleData`, `anchor_25q_lo_7014`, `anchor_25q_hi_7014`) -/
@@ -494,7 +494,7 @@ private theorem anchor_25q_bonus_or_mcost
             have hcast_def : (∑ j ∈ I_star, (def1 (vx j) : ℤ)) = ((∑ j ∈ I_star, def1 (vx j) : ℕ) : ℤ) := by push_cast; rfl
             rw [hcast_def]
             have hn : n7014 = 262144 := rfl
-            have hT : T7014 = 179264 := rfl
+            have hT : T7014 = 179254 := rfl
             have hb : b7014 = 131071 := rfl
             omega
           have hmul_p2 := mul_le_mul_of_nonneg_left hdef_ge hp2_nn
@@ -1353,8 +1353,8 @@ private theorem anchor_25q_sol_partner
       rw [hev_mul_G, hM_zero, zero_mul]
 
 /-- **Unified Adaptive 1-Pole Quotient Theorem (`anchor_25q_of_poleData`):**
-Handles both LO (`isHi = false`, `976 ≤ m ≤ 2800`, zero bonus) and HI (`isHi = true`,
-`2801 ≤ m ≤ 3607`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 179,264`. -/
+Handles both LO (`isHi = false`, `976 ≤ m ≤ 2600`, zero bonus) and HI (`isHi = true`,
+`2601 ≤ m ≤ 3517`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 179,254`. -/
 theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
     (hmLo : (if isHi then mLoHi else mLoLo) ≤ m)
     (hmHi : m ≤ (if isHi then mHiHi else mHiLo))
@@ -1657,12 +1657,12 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
       exact ⟨∅, G, by simp, by simp, hGne, hG1p, hGndvd, hGamb,
         fun z S hits hres hS hcard hhits hθ0 => Or.inr (hGvan z S hits hres hS hcard hhits hθ0)⟩
 
-/-- **Family-Level Adaptive 1-Pole Quotient Theorem (LO Band, `976 ≤ m ≤ 2800`, 70.18 Bits):**
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (LO Band, `976 ≤ m ≤ 2600`, 70.19 Bits):**
 Zero bonus, zero kink! Wraps `anchor_25q_of_poleData false` for any anchored model/family `(M, F)`
-at `T = 179,264`, `H = 34,687`. -/
-theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179264 M Γ)
-    (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 2800)
+at `T = 179,254`, `H = 34,707`. -/
+theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179254 M Γ)
+    (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 28)
@@ -1709,13 +1709,13 @@ theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
   · rw [hVs_empty] at hV; exact absurd hV (Finset.notMem_empty V)
   · exact hG0
 
-/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `2801 ≤ m ≤ 3607`, 70.18 Bits):**
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `2601 ≤ m ≤ 3517`, 70.19 Bits):**
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
-`T = 179,264`, `H = 34,687`. -/
-theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179264 M Γ)
-    (hlo : 2801 ≤ M.overhead) (hhi : M.overhead ≤ 3607)
+`T = 179,254`, `H = 34,707`. -/
+theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179254 M Γ)
+    (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3517)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 32)
@@ -1724,7 +1724,7 @@ theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
     (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 4)
     (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 398)
-    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4410000) :
+    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4490000) :
     let (d, r, h, a, _) := exactCaps (b7000 + M.overhead.toNat) θ
     let (D_t, w_t, u_t, A_t) := tierBankHi d r h
     ∃ (Vs : Finset Source2) (G : Source2),
