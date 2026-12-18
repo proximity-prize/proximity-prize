@@ -91,13 +91,13 @@ theorem slope_lift (F:Row 4):openCoord F = 4 * lifted (separant F):=by
   rw [slope_eq,map_mul,map_ofNat,map_mul,map_ofNat]
 
 theorem test_iff (hp:P.IsPrime) (le:graph F ≤ P) (ho:openCoord F ∉ P)
-    (i:ℕ):Solve14.testRow F i ∈ P ↔ rowMap (jetNumerator F (132616+i)) ∈ P.comap up:=by
+    (i:ℕ):Solve14.testRow F i ∈ P ↔ rowMap (jetNumerator F (133500+i)) ∈ P.comap up:=by
   have hn: (4:Five) ∉ P:=
     fun h => ho (by rw [slope_lift]; exact P.mul_mem_right _ h)
   have hs:lifted (separant F) ∉ P:=
     fun h => ho (by rw [slope_lift]; exact P.mul_mem_left _ h)
-  have h:=graph_prime_iff (rowMap (n:=5)) hp (F:=F) hs (base_pair le).2 (132612+i)
-  rw [show 132612+i+4 = 132616+i by omega] at h
+  have h:=graph_prime_iff (rowMap (n:=5)) hp (F:=F) hs (base_pair le).2 (133496+i)
+  rw [show 133496+i+4 = 133500+i by omega] at h
   rw [Solve14.testRow,num_eq,map_mul,map_pow,map_ofNat,← old_mem]
   refine Iff.trans ?_ h
   exact ⟨fun hh => (hp.mem_or_mem hh).resolve_left (fun e => hn (hp.mem_of_pow_mem _ e)),
@@ -137,7 +137,7 @@ theorem chart_branch (hp:P.IsPrime) (le:graph F ≤ P) (ho:openCoord F ∉ P)
     (st:Stable (vector F) P) (hx:Solve14.testRow F 0 ∈ P) :
     ∃ «Z» :Ideal GeoJets,«Z».IsPrime ∧ «Z».comap genToGeo = P.comap up ∧
       toGeneric F ∈ «Z» ∧ toGeneric (separant F) ∉ «Z» ∧
-      toGeneric (jetNumerator F 132616) ∈ «Z» ∧ Invariant F «Z» :=by
+      toGeneric (jetNumerator F 133500) ∈ «Z» ∧ Invariant F «Z» :=by
   obtain ⟨«Z»,hz,«over»⟩:=Crit10.above (hp.comap up)
   refine ⟨«Z»,hz,«over»,(above_mem «over» F).mpr (base_pair le).1,?_,?_,invariant hp le ho st «over»⟩
   · intro h

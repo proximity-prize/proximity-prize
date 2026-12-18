@@ -3,6 +3,34 @@ import ProximityPrize.SubmissionLower.R6960RescueSourceReceipt2
 
 set_option Elab.async false
 
+namespace K710
+open Lower6960
+def widths (rect : Fin 4) (i : Fin 17) : ℕ :=
+  (([
+    [67442, 68770, 68183, 80636, 86323, 95410, 113407, 212780, 177675, 383366, 469125, 164058, 338877, 731338, 655123, 283247, 332220],
+    [63949, 65190, 64682, 76429, 81947, 90534, 107661, 201887, 168575, 363934, 443109, 155010, 321731, 693933, 621654, 268825, 315316],
+    [46655, 47478, 47360, 55578, 60248, 66383, 84081, 147731, 123434, 267049, 313576, 110533, 257567, 507703, 455533, 197932, 232460],
+    [24471, 23074, 23686, 26253, 32039, 37177, 42252, 58878, 62055, 64644, 76939, 61400, 107283, 164057, 218222, 151789, 190745]] : List (List ℕ)).getD rect.val []).getD i.val 0
+def bank (rect : Fin 4) (i : Fin 17) : P1_7.Bank :=
+  let b := RescueSource.bank rect i
+  { b with shape := { b.shape with U := widths rect i } }
+def reserve (i : Fin 17) := ([0, 1, 1, 2, 3, 4, 6, 12, 12, 14, 20, 2, 27, 46, 60, 14, 3] : List ℕ).getD i.val 0
+def freeBank (i : Fin 17) : P1_7.Bank :=
+  let b := FreeSource.bank i
+  { b with shape := { b.shape with U := ([984, 1074, 1384, 1243, 1593, 1665, 1653, 2036, 2918, 2006, 3255, 3993, 4305, 5322, 7729, 8859, 10730] : List ℕ).getD i.val 0 } }
+def free (i : Fin 17) : Research6966.FarSourceArithmetic.Request :=
+  ⟨freeBank i, FreeSource.reserve i, (freeBank i).shape.J+1, 0, 0⟩
+theorem freeRank (i : Fin 17) : P3_7_1.BankOK (freeBank i) := by
+  have ok := (FreeSource.checked i).debit_ok
+  exact ⟨ok.nodes, ok.moment⟩
+def rescue (rect : Fin 4) (i : Fin 17) : Research6966.FarSourceArithmetic.Request :=
+  ⟨bank rect i, reserve i, 1, RescueSource.excess rect, RescueSource.seed rect⟩
+theorem rank (rect : Fin 4) (i : Fin 17) : P3_7_1.BankOK (bank rect i) := by
+  have ok := (RescueSource.checked rect i).bank_ok
+  exact ⟨ok.nodes, ok.moment⟩
+end K710
+
+
 -- merged module Z7000FarBanksPack
 section Merged_Z7000FarBanksPack
 
@@ -12,9 +40,9 @@ set_option autoImplicit true
 namespace Research6969.Far7000ProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 179264
-abbrev firstHeight : ℕ := 3608
-abbrev heightCap : ℕ := 34687
+abbrev agreement : ℕ := 179215
+abbrev firstHeight : ℕ := 3658
+abbrev heightCap : ℕ := 34785
 
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
@@ -62,175 +90,177 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 0
 namespace Research6969.Far7000Sources
 open Far7000ProfileArithmetic (value Checked)
-open Research6966.FarSourceData (free helper rescue)
+open Research6966.FarSourceData (helper)
+open K710 (free)
+open K710 (rescue)
 open Lower6960
 
 
 
-private theorem free0_first : value (free 0) 3608 = 44403099976260 := by decide +kernel
-private theorem free0_next : value (free 0) 3609 = 44511363002730 := by decide +kernel
+private theorem free0_first : value (free 0) 3658 = 41780204817135 := by decide +kernel
+private theorem free0_next : value (free 0) 3659 = 41888467843605 := by decide +kernel
 theorem free0 : Checked (free 0) := by
-  refine ⟨(Lower6960.FreeSource.checked 0).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free0_first]; decide
   · rw [free0_first, free0_next]; decide
 
-private theorem free1_first : value (free 1) 3608 = 62756925013200 := by decide +kernel
-private theorem free1_next : value (free 1) 3609 = 62920730864400 := by decide +kernel
+private theorem free1_first : value (free 1) 3658 = 58400682372000 := by decide +kernel
+private theorem free1_next : value (free 1) 3659 = 58564488223200 := by decide +kernel
 theorem free1 : Checked (free 1) := by
-  refine ⟨(Lower6960.FreeSource.checked 1).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free1_first]; decide
   · rw [free1_first, free1_next]; decide
 
-private theorem free2_first : value (free 2) 3608 = 98486816431520 := by decide +kernel
-private theorem free2_next : value (free 2) 3609 = 98738313939000 := by decide +kernel
+private theorem free2_first : value (free 2) 3658 = 91985390826400 := by decide +kernel
+private theorem free2_next : value (free 2) 3659 = 92236888333880 := by decide +kernel
 theorem free2 : Checked (free 2) := by
-  refine ⟨(Lower6960.FreeSource.checked 2).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free2_first]; decide
   · rw [free2_first, free2_next]; decide
 
-private theorem free3_first : value (free 3) 3608 = 118632925139230 := by decide +kernel
-private theorem free3_next : value (free 3) 3609 = 118983684421080 := by decide +kernel
+private theorem free3_first : value (free 3) 3658 = 107911496229890 := by decide +kernel
+private theorem free3_next : value (free 3) 3659 = 108262255511740 := by decide +kernel
 theorem free3 : Checked (free 3) := by
-  refine ⟨(Lower6960.FreeSource.checked 3).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free3_first]; decide
   · rw [free3_first, free3_next]; decide
 
-private theorem free4_first : value (free 4) 3608 = 177529243304292 := by decide +kernel
-private theorem free4_next : value (free 4) 3609 = 178033259020556 := by decide +kernel
+private theorem free4_first : value (free 4) 3658 = 162752480975422 := by decide +kernel
+private theorem free4_next : value (free 4) 3659 = 163256496691686 := by decide +kernel
 theorem free4 : Checked (free 4) := by
-  refine ⟨(Lower6960.FreeSource.checked 4).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free4_first]; decide
   · rw [free4_first, free4_next]; decide
 
-private theorem free5_first : value (free 5) 3608 = 222608898545572 := by decide +kernel
-private theorem free5_next : value (free 5) 3609 = 223286948407096 := by decide +kernel
+private theorem free5_first : value (free 5) 3658 = 201293997284492 := by decide +kernel
+private theorem free5_next : value (free 5) 3659 = 201972047146016 := by decide +kernel
 theorem free5 : Checked (free 5) := by
-  refine ⟨(Lower6960.FreeSource.checked 5).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free5_first]; decide
   · rw [free5_first, free5_next]; decide
 
-private theorem free6_first : value (free 6) 3608 = 333192251790082 := by decide +kernel
-private theorem free6_next : value (free 6) 3609 = 334379994004876 := by decide +kernel
+private theorem free6_first : value (free 6) 3658 = 290811928100702 := by decide +kernel
+private theorem free6_next : value (free 6) 3659 = 291999670315496 := by decide +kernel
 theorem free6 : Checked (free 6) := by
-  refine ⟨(Lower6960.FreeSource.checked 6).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free6_first]; decide
   · rw [free6_first, free6_next]; decide
 
-private theorem free7_first : value (free 7) 3608 = 640425042700674 := by decide +kernel
-private theorem free7_next : value (free 7) 3609 = 642929610871317 := by decide +kernel
+private theorem free7_first : value (free 7) 3658 = 545595908798094 := by decide +kernel
+private theorem free7_next : value (free 7) 3659 = 548100476968737 := by decide +kernel
 theorem free7 : Checked (free 7) := by
-  refine ⟨(Lower6960.FreeSource.checked 7).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free7_first]; decide
   · rw [free7_first, free7_next]; decide
 
-private theorem free8_first : value (free 8) 3608 = 1950008937545256 := by decide +kernel
-private theorem free8_next : value (free 8) 3609 = 1958845881155688 := by decide +kernel
+private theorem free8_first : value (free 8) 3658 = 1588086857025816 := by decide +kernel
+private theorem free8_next : value (free 8) 3659 = 1596923800636248 := by decide +kernel
 theorem free8 : Checked (free 8) := by
-  refine ⟨(Lower6960.FreeSource.checked 8).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free8_first]; decide
   · rw [free8_first, free8_next]; decide
 
-private theorem free9_first : value (free 9) 3608 = 631838189183904 := by decide +kernel
-private theorem free9_next : value (free 9) 3609 = 634308191885358 := by decide +kernel
+private theorem free9_first : value (free 9) 3658 = 538321307837436 := by decide +kernel
+private theorem free9_next : value (free 9) 3659 = 540791310538890 := by decide +kernel
 theorem free9 : Checked (free 9) := by
-  refine ⟨(Lower6960.FreeSource.checked 9).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free9_first]; decide
   · rw [free9_first, free9_next]; decide
 
-private theorem free10_first : value (free 10) 3608 = 3266593256923216 := by decide +kernel
-private theorem free10_next : value (free 10) 3609 = 3283560753507188 := by decide +kernel
+private theorem free10_first : value (free 10) 3658 = 2529367423860816 := by decide +kernel
+private theorem free10_next : value (free 10) 3659 = 2546334920444788 := by decide +kernel
 theorem free10 : Checked (free 10) := by
-  refine ⟨(Lower6960.FreeSource.checked 10).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free10_first]; decide
   · rw [free10_first, free10_next]; decide
 
-private theorem free11_first : value (free 11) 3608 = 11010755997992888 := by decide +kernel
-private theorem free11_next : value (free 11) 3609 = 11094283453766124 := by decide +kernel
+private theorem free11_first : value (free 11) 3658 = 6932763963310888 := by decide +kernel
+private theorem free11_next : value (free 11) 3659 = 7016291419084124 := by decide +kernel
 theorem free11 : Checked (free 11) := by
-  refine ⟨(Lower6960.FreeSource.checked 11).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free11_first]; decide
   · rw [free11_first, free11_next]; decide
 
-private theorem free12_first : value (free 12) 3608 = 10549147846780741 := by decide +kernel
-private theorem free12_next : value (free 12) 3609 = 10623325003570100 := by decide +kernel
+private theorem free12_first : value (free 12) 3658 = 6996118385723316 := by decide +kernel
+private theorem free12_next : value (free 12) 3659 = 7070295542512675 := by decide +kernel
 theorem free12 : Checked (free 12) := by
-  refine ⟨(Lower6960.FreeSource.checked 12).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free12_first]; decide
   · rw [free12_first, free12_next]; decide
 
-private theorem free13_first : value (free 13) 3608 = 29387437062260772 := by decide +kernel
-private theorem free13_next : value (free 13) 3609 = 29665357821901862 := by decide +kernel
+private theorem free13_first : value (free 13) 3658 = 15179188671916112 := by decide +kernel
+private theorem free13_next : value (free 13) 3659 = 15457109431557202 := by decide +kernel
 theorem free13 : Checked (free 13) := by
-  refine ⟨(Lower6960.FreeSource.checked 13).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free13_first]; decide
   · rw [free13_first, free13_next]; decide
 
-private theorem free14_first : value (free 14) 3608 = 149170235378391965 := by decide +kernel
-private theorem free14_next : value (free 14) 3609 = 151456389256055520 := by decide +kernel
+private theorem free14_first : value (free 14) 3658 = 24107198592793960 := by decide +kernel
+private theorem free14_next : value (free 14) 3659 = 26393352470457515 := by decide +kernel
 theorem free14 : Checked (free 14) := by
-  refine ⟨(Lower6960.FreeSource.checked 14).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free14_first]; decide
   · rw [free14_first, free14_next]; decide
 
-private theorem free15_first : value (free 15) 3608 = 179925380905758200 := by decide +kernel
-private theorem free15_next : value (free 15) 3609 = 182613095922115680 := by decide +kernel
+private theorem free15_first : value (free 15) 3658 = 33300371985623200 := by decide +kernel
+private theorem free15_next : value (free 15) 3659 = 35988087001980680 := by decide +kernel
 theorem free15 : Checked (free 15) := by
-  refine ⟨(Lower6960.FreeSource.checked 15).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free15_first]; decide
   · rw [free15_first, free15_next]; decide
 
-private theorem free16_first : value (free 16) 3608 = 473878718792840856 := by decide +kernel
-private theorem free16_next : value (free 16) 3609 = 484203137723010792 := by decide +kernel
+private theorem free16_first : value (free 16) 3658 = 14962653373880268 := by decide +kernel
+private theorem free16_next : value (free 16) 3659 = 25626545055528354 := by decide +kernel
 theorem free16 : Checked (free 16) := by
-  refine ⟨(Lower6960.FreeSource.checked 16).debit_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.freeRank 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [free16_first]; decide
   · rw [free16_first, free16_next]; decide
 
 
 
-private theorem helper_twoSlopes_first : value (helper .twoSlopes) 3608 = 22368553185829800 := by decide +kernel
-private theorem helper_twoSlopes_next : value (helper .twoSlopes) 3609 = 22502880107389530 := by decide +kernel
+private theorem helper_twoSlopes_first : value (helper .twoSlopes) 3658 = 16223983573637310 := by decide +kernel
+private theorem helper_twoSlopes_next : value (helper .twoSlopes) 3659 = 16358310495197040 := by decide +kernel
 theorem helper_twoSlopes : Checked (helper .twoSlopes) := by
   refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [helper_twoSlopes_first]; decide
   · rw [helper_twoSlopes_first, helper_twoSlopes_next]; decide
 
-private theorem helper_seedBoundary_first : value (helper .seedBoundary) 3608 = 23820199812168104 := by decide +kernel
-private theorem helper_seedBoundary_next : value (helper .seedBoundary) 3609 = 23954929074810522 := by decide +kernel
+private theorem helper_seedBoundary_first : value (helper .seedBoundary) 3658 = 17695747254110014 := by decide +kernel
+private theorem helper_seedBoundary_next : value (helper .seedBoundary) 3659 = 17830476516752432 := by decide +kernel
 theorem helper_seedBoundary : Checked (helper .seedBoundary) := by
   refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [helper_seedBoundary_first]; decide
   · rw [helper_seedBoundary_first, helper_seedBoundary_next]; decide
 
-private theorem helper_mixedBoundary_first : value (helper .mixedBoundary) 3608 = 23537742404608392 := by decide +kernel
-private theorem helper_mixedBoundary_next : value (helper .mixedBoundary) 3609 = 23672393380829646 := by decide +kernel
+private theorem helper_mixedBoundary_first : value (helper .mixedBoundary) 3658 = 17409375525492102 := by decide +kernel
+private theorem helper_mixedBoundary_next : value (helper .mixedBoundary) 3659 = 17544026501713356 := by decide +kernel
 theorem helper_mixedBoundary : Checked (helper .mixedBoundary) := by
   refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [helper_mixedBoundary_first]; decide
   · rw [helper_mixedBoundary_first, helper_mixedBoundary_next]; decide
 
-private theorem helper_jetBoundary_first : value (helper .jetBoundary) 3608 = 32844075306524376 := by decide +kernel
-private theorem helper_jetBoundary_next : value (helper .jetBoundary) 3609 = 32981305643306028 := by decide +kernel
+private theorem helper_jetBoundary_first : value (helper .jetBoundary) 3658 = 26844676455427986 := by decide +kernel
+private theorem helper_jetBoundary_next : value (helper .jetBoundary) 3659 = 26981906792209638 := by decide +kernel
 theorem helper_jetBoundary : Checked (helper .jetBoundary) := by
   refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
@@ -239,562 +269,562 @@ theorem helper_jetBoundary : Checked (helper .jetBoundary) := by
 
 
 
-private theorem rescue0_0_first : value (rescue 0 0) 3608 = 20333883647783445745 := by decide +kernel
-private theorem rescue0_0_next : value (rescue 0 0) 3609 = 20622947103696223764 := by decide +kernel
+private theorem rescue0_0_first : value (rescue 0 0) 3658 = 4701301596835094636 := by decide +kernel
+private theorem rescue0_0_next : value (rescue 0 0) 3659 = 4990362006585588622 := by decide +kernel
 theorem rescue0_0 : Checked (rescue 0 0) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 0).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_0_first]; decide
   · rw [rescue0_0_first, rescue0_0_next]; decide
 
-private theorem rescue0_1_first : value (rescue 0 1) 3608 = 28961440610427540014 := by decide +kernel
-private theorem rescue0_1_next : value (rescue 0 1) 3609 = 29393629017622874232 := by decide +kernel
+private theorem rescue0_1_first : value (rescue 0 1) 3658 = 575548561133020613 := by decide +kernel
+private theorem rescue0_1_next : value (rescue 0 1) 3659 = 927176767396363013 := by decide +kernel
 theorem rescue0_1 : Checked (rescue 0 1) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 1).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_1_first]; decide
   · rw [rescue0_1_first, rescue0_1_next]; decide
 
-private theorem rescue0_2_first : value (rescue 0 2) 3608 = 40815472767641423519 := by decide +kernel
-private theorem rescue0_2_next : value (rescue 0 2) 3609 = 41424493917872151517 := by decide +kernel
+private theorem rescue0_2_first : value (rescue 0 2) 3658 = 572208647007707928 := by decide +kernel
+private theorem rescue0_2_next : value (rescue 0 2) 3659 = 928557218865180384 := by decide +kernel
 theorem rescue0_2 : Checked (rescue 0 2) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 2).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_2_first]; decide
   · rw [rescue0_2_first, rescue0_2_next]; decide
 
-private theorem rescue0_3_first : value (rescue 0 3) 3608 = 61226007405798892844 := by decide +kernel
-private theorem rescue0_3_next : value (rescue 0 3) 3609 = 62148279171985536240 := by decide +kernel
+private theorem rescue0_3_first : value (rescue 0 3) 3658 = 783753790417109402 := by decide +kernel
+private theorem rescue0_3_next : value (rescue 0 3) 3659 = 1266642981757948264 := by decide +kernel
 theorem rescue0_3 : Checked (rescue 0 3) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 3).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_3_first]; decide
   · rw [rescue0_3_first, rescue0_3_next]; decide
 
-private theorem rescue0_4_first : value (rescue 0 4) 3608 = 97252122099323506362 := by decide +kernel
-private theorem rescue0_4_next : value (rescue 0 4) 3609 = 98629664195645795752 := by decide +kernel
+private theorem rescue0_4_first : value (rescue 0 4) 3658 = 1057365393151141698 := by decide +kernel
+private theorem rescue0_4_next : value (rescue 0 4) 3659 = 1691811057307098114 := by decide +kernel
 theorem rescue0_4 : Checked (rescue 0 4) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 4).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_4_first]; decide
   · rw [rescue0_4_first, rescue0_4_next]; decide
 
-private theorem rescue0_5_first : value (rescue 0 5) 3608 = 103847237248213797210 := by decide +kernel
-private theorem rescue0_5_next : value (rescue 0 5) 3609 = 105668834897072854281 := by decide +kernel
+private theorem rescue0_5_first : value (rescue 0 5) 3658 = 2083965772064036850 := by decide +kernel
+private theorem rescue0_5_next : value (rescue 0 5) 3659 = 3483767184197107698 := by decide +kernel
 theorem rescue0_5 : Checked (rescue 0 5) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 5).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_5_first]; decide
   · rw [rescue0_5_first, rescue0_5_next]; decide
 
-private theorem rescue0_6_first : value (rescue 0 6) 3608 = 192828248239458252703 := by decide +kernel
-private theorem rescue0_6_next : value (rescue 0 6) 3609 = 196129796419659507564 := by decide +kernel
+private theorem rescue0_6_first : value (rescue 0 6) 3658 = 3688553483992514167 := by decide +kernel
+private theorem rescue0_6_next : value (rescue 0 6) 3659 = 6104722469244414508 := by decide +kernel
 theorem rescue0_6 : Checked (rescue 0 6) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 6).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_6_first]; decide
   · rw [rescue0_6_first, rescue0_6_next]; decide
 
-private theorem rescue0_7_first : value (rescue 0 7) 3608 = 339876186150249804621 := by decide +kernel
-private theorem rescue0_7_next : value (rescue 0 7) 3609 = 347398824010677979998 := by decide +kernel
+private theorem rescue0_7_first : value (rescue 0 7) 3658 = 22826142732301527771 := by decide +kernel
+private theorem rescue0_7_next : value (rescue 0 7) 3659 = 39742548700188468618 := by decide +kernel
 theorem rescue0_7 : Checked (rescue 0 7) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 7).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_7_first]; decide
   · rw [rescue0_7_first, rescue0_7_next]; decide
 
 
 
-private theorem rescue0_8_first : value (rescue 0 8) 3608 = 1067874156838888785554 := by decide +kernel
-private theorem rescue0_8_next : value (rescue 0 8) 3609 = 1094718860793229706082 := by decide +kernel
+private theorem rescue0_8_first : value (rescue 0 8) 3658 = 24364371156465690919 := by decide +kernel
+private theorem rescue0_8_next : value (rescue 0 8) 3659 = 43305655332417156839 := by decide +kernel
 theorem rescue0_8 : Checked (rescue 0 8) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 8).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_8_first]; decide
   · rw [rescue0_8_first, rescue0_8_next]; decide
 
-private theorem rescue0_9_first : value (rescue 0 9) 3608 = 391275707125838685486 := by decide +kernel
-private theorem rescue0_9_next : value (rescue 0 9) 3609 = 398637057929361365922 := by decide +kernel
+private theorem rescue0_9_first : value (rescue 0 9) 3658 = 62096086259394263352 := by decide +kernel
+private theorem rescue0_9_next : value (rescue 0 9) 3659 = 104565257195367671208 := by decide +kernel
 theorem rescue0_9 : Checked (rescue 0 9) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 9).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_9_first]; decide
   · rw [rescue0_9_first, rescue0_9_next]; decide
 
-private theorem rescue0_10_first : value (rescue 0 10) 3608 = 1268922504016180797243 := by decide +kernel
-private theorem rescue0_10_next : value (rescue 0 10) 3609 = 1342389338908927959080 := by decide +kernel
+private theorem rescue0_10_first : value (rescue 0 10) 3658 = 292830818714707686370 := by decide +kernel
+private theorem rescue0_10_next : value (rescue 0 10) 3659 = 577918216036048712831 := by decide +kernel
 theorem rescue0_10 : Checked (rescue 0 10) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 10).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_10_first]; decide
   · rw [rescue0_10_first, rescue0_10_next]; decide
 
-private theorem rescue0_11_first : value (rescue 0 11) 3608 = 4006446676312570530414 := by decide +kernel
-private theorem rescue0_11_next : value (rescue 0 11) 3609 = 4390009723417738633898 := by decide +kernel
+private theorem rescue0_11_first : value (rescue 0 11) 3658 = 93472818044895750144 := by decide +kernel
+private theorem rescue0_11_next : value (rescue 0 11) 3659 = 191901766791810862278 := by decide +kernel
 theorem rescue0_11 : Checked (rescue 0 11) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 11).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_11_first]; decide
   · rw [rescue0_11_first, rescue0_11_next]; decide
 
-private theorem rescue0_12_first : value (rescue 0 12) 3608 = 8816836364177435036101 := by decide +kernel
-private theorem rescue0_12_next : value (rescue 0 12) 3609 = 9070009098812790011176 := by decide +kernel
+private theorem rescue0_12_first : value (rescue 0 12) 3658 = 342296007347246915446 := by decide +kernel
+private theorem rescue0_12_next : value (rescue 0 12) 3659 = 615274422980745422939 := by decide +kernel
 theorem rescue0_12 : Checked (rescue 0 12) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 12).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_12_first]; decide
   · rw [rescue0_12_first, rescue0_12_next]; decide
 
-private theorem rescue0_13_first : value (rescue 0 13) 3608 = 24322242930400185160179 := by decide +kernel
-private theorem rescue0_13_next : value (rescue 0 13) 3609 = 25319653460781597797995 := by decide +kernel
+private theorem rescue0_13_first : value (rescue 0 13) 3658 = 3859941159519646384316 := by decide +kernel
+private theorem rescue0_13_next : value (rescue 0 13) 3659 = 7343645866614142022743 := by decide +kernel
 theorem rescue0_13 : Checked (rescue 0 13) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 13).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_13_first]; decide
   · rw [rescue0_13_first, rescue0_13_next]; decide
 
-private theorem rescue0_14_first : value (rescue 0 14) 3608 = 166803409694135642011662 := by decide +kernel
-private theorem rescue0_14_next : value (rescue 0 14) 3609 = 175295619721540519960532 := by decide +kernel
+private theorem rescue0_14_first : value (rescue 0 14) 3658 = 10873155165966889468136 := by decide +kernel
+private theorem rescue0_14_next : value (rescue 0 14) 3659 = 21194919455314214996119 := by decide +kernel
 theorem rescue0_14 : Checked (rescue 0 14) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 14).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_14_first]; decide
   · rw [rescue0_14_first, rescue0_14_next]; decide
 
-private theorem rescue0_15_first : value (rescue 0 15) 3608 = 196950536387770972537068 := by decide +kernel
-private theorem rescue0_15_next : value (rescue 0 15) 3609 = 206959353746272745202252 := by decide +kernel
+private theorem rescue0_15_first : value (rescue 0 15) 3658 = 2034831999711004168152 := by decide +kernel
+private theorem rescue0_15_next : value (rescue 0 15) 3659 = 3964879385261528294616 := by decide +kernel
 theorem rescue0_15 : Checked (rescue 0 15) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 15).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_15_first]; decide
   · rw [rescue0_15_first, rescue0_15_next]; decide
 
 
 
-private theorem rescue0_16_first : value (rescue 0 16) 3608 = 684383691773294239641446 := by decide +kernel
-private theorem rescue0_16_next : value (rescue 0 16) 3609 = 724060660130992722232748 := by decide +kernel
+private theorem rescue0_16_first : value (rescue 0 16) 3658 = 6987419805665082326831 := by decide +kernel
+private theorem rescue0_16_next : value (rescue 0 16) 3659 = 13797352432543908574363 := by decide +kernel
 theorem rescue0_16 : Checked (rescue 0 16) := by
-  refine ⟨(Lower6960.RescueSource.checked 0 16).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 0 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue0_16_first]; decide
   · rw [rescue0_16_first, rescue0_16_next]; decide
 
-private theorem rescue1_0_first : value (rescue 1 0) 3608 = 18288346671518917520 := by decide +kernel
-private theorem rescue1_0_next : value (rescue 1 0) 3609 = 18548249643843047217 := by decide +kernel
+private theorem rescue1_0_first : value (rescue 1 0) 3658 = 4233185259880331824 := by decide +kernel
+private theorem rescue1_0_next : value (rescue 1 0) 3659 = 4493085524176073822 := by decide +kernel
 theorem rescue1_0 : Checked (rescue 1 0) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 0).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_0_first]; decide
   · rw [rescue1_0_first, rescue1_0_next]; decide
 
-private theorem rescue1_1_first : value (rescue 1 1) 3608 = 26043976622151780955 := by decide +kernel
-private theorem rescue1_1_next : value (rescue 1 1) 3609 = 26432510001320404021 := by decide +kernel
+private theorem rescue1_1_first : value (rescue 1 1) 3658 = 516845894432914174 := by decide +kernel
+private theorem rescue1_1_next : value (rescue 1 1) 3659 = 832823813304780659 := by decide +kernel
 theorem rescue1_1 : Checked (rescue 1 1) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 1).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_1_first]; decide
   · rw [rescue1_1_first, rescue1_1_next]; decide
 
-private theorem rescue1_2_first : value (rescue 1 2) 3608 = 36732019892781211023 := by decide +kernel
-private theorem rescue1_2_next : value (rescue 1 2) 3609 = 37280093406553888719 := by decide +kernel
+private theorem rescue1_2_first : value (rescue 1 2) 3658 = 514695043291711692 := by decide +kernel
+private theorem rescue1_2_next : value (rescue 1 2) 3659 = 835388891075913468 := by decide +kernel
 theorem rescue1_2 : Checked (rescue 1 2) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 2).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_2_first]; decide
   · rw [rescue1_2_first, rescue1_2_next]; decide
 
-private theorem rescue1_3_first : value (rescue 1 3) 3608 = 55030399764969211318 := by decide +kernel
-private theorem rescue1_3_next : value (rescue 1 3) 3609 = 55859193618670919874 := by decide +kernel
+private theorem rescue1_3_first : value (rescue 1 3) 3658 = 704252927702753060 := by decide +kernel
+private theorem rescue1_3_next : value (rescue 1 3) 3659 = 1138075690255299010 := by decide +kernel
 theorem rescue1_3 : Checked (rescue 1 3) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 3).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_3_first]; decide
   · rw [rescue1_3_first, rescue1_3_next]; decide
 
-private theorem rescue1_4_first : value (rescue 1 4) 3608 = 87673704855196606722 := by decide +kernel
-private theorem rescue1_4_next : value (rescue 1 4) 3609 = 88915405181393658450 := by decide +kernel
+private theorem rescue1_4_first : value (rescue 1 4) 3658 = 953102254694152503 := by decide +kernel
+private theorem rescue1_4_next : value (rescue 1 4) 3659 = 1524860120676491007 := by decide +kernel
 theorem rescue1_4 : Checked (rescue 1 4) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 4).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_4_first]; decide
   · rw [rescue1_4_first, rescue1_4_next]; decide
 
-private theorem rescue1_5_first : value (rescue 1 5) 3608 = 93510669100364104494 := by decide +kernel
-private theorem rescue1_5_next : value (rescue 1 5) 3609 = 95150879813687898333 := by decide +kernel
+private theorem rescue1_5_first : value (rescue 1 5) 3658 = 1875871023871412086 := by decide +kernel
+private theorem rescue1_5_next : value (rescue 1 5) 3659 = 3136255000418465558 := by decide +kernel
 theorem rescue1_5 : Checked (rescue 1 5) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 5).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_5_first]; decide
   · rw [rescue1_5_first, rescue1_5_next]; decide
 
-private theorem rescue1_6_first : value (rescue 1 6) 3608 = 173879402558634431905 := by decide +kernel
-private theorem rescue1_6_next : value (rescue 1 6) 3609 = 176855821091679999189 := by decide +kernel
+private theorem rescue1_6_first : value (rescue 1 6) 3658 = 3325344892139830100 := by decide +kernel
+private theorem rescue1_6_next : value (rescue 1 6) 3659 = 5502903279868758250 := by decide +kernel
 theorem rescue1_6 : Checked (rescue 1 6) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 6).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_6_first]; decide
   · rw [rescue1_6_first, rescue1_6_next]; decide
 
 
 
-private theorem rescue1_7_first : value (rescue 1 7) 3608 = 306024131632458805500 := by decide +kernel
-private theorem rescue1_7_next : value (rescue 1 7) 3609 = 312797229677474319510 := by decide +kernel
+private theorem rescue1_7_first : value (rescue 1 7) 3658 = 20546661009836966976 := by decide +kernel
+private theorem rescue1_7_next : value (rescue 1 7) 3659 = 35775386851049664498 := by decide +kernel
 theorem rescue1_7 : Checked (rescue 1 7) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 7).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_7_first]; decide
   · rw [rescue1_7_first, rescue1_7_next]; decide
 
-private theorem rescue1_8_first : value (rescue 1 8) 3608 = 961325108109598446554 := by decide +kernel
-private theorem rescue1_8_next : value (rescue 1 8) 3609 = 985490383780377577314 := by decide +kernel
+private theorem rescue1_8_first : value (rescue 1 8) 3658 = 21932736906998824950 := by decide +kernel
+private theorem rescue1_8_next : value (rescue 1 8) 3659 = 38983489150086306282 := by decide +kernel
 theorem rescue1_8 : Checked (rescue 1 8) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 8).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_8_first]; decide
   · rw [rescue1_8_first, rescue1_8_next]; decide
 
-private theorem rescue1_9_first : value (rescue 1 9) 3608 = 352864913437635988195 := by decide +kernel
-private theorem rescue1_9_next : value (rescue 1 9) 3609 = 359502073916311751198 := by decide +kernel
+private theorem rescue1_9_first : value (rescue 1 9) 3658 = 55963184598584659497 := by decide +kernel
+private theorem rescue1_9_next : value (rescue 1 9) 3659 = 94236286665272413329 := by decide +kernel
 theorem rescue1_9 : Checked (rescue 1 9) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 9).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_9_first]; decide
   · rw [rescue1_9_first, rescue1_9_next]; decide
 
-private theorem rescue1_10_first : value (rescue 1 10) 3608 = 1132457564097923243770 := by decide +kernel
-private theorem rescue1_10_next : value (rescue 1 10) 3609 = 1198015089690937944953 := by decide +kernel
+private theorem rescue1_10_first : value (rescue 1 10) 3658 = 261243251657009807455 := by decide +kernel
+private theorem rescue1_10_next : value (rescue 1 10) 3659 = 515587690439655329624 := by decide +kernel
 theorem rescue1_10 : Checked (rescue 1 10) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 10).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_10_first]; decide
   · rw [rescue1_10_first, rescue1_10_next]; decide
 
-private theorem rescue1_11_first : value (rescue 1 11) 3608 = 3576542146867610250063 := by decide +kernel
-private theorem rescue1_11_next : value (rescue 1 11) 3609 = 3918878175797708231754 := by decide +kernel
+private theorem rescue1_11_first : value (rescue 1 11) 3658 = 83400110394999033402 := by decide +kernel
+private theorem rescue1_11_next : value (rescue 1 11) 3659 = 171271584915808192926 := by decide +kernel
 theorem rescue1_11 : Checked (rescue 1 11) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 11).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_11_first]; decide
   · rw [rescue1_11_first, rescue1_11_next]; decide
 
-private theorem rescue1_12_first : value (rescue 1 12) 3608 = 7953520910533456418054 := by decide +kernel
-private theorem rescue1_12_next : value (rescue 1 12) 3609 = 8181812313443821497138 := by decide +kernel
+private theorem rescue1_12_first : value (rescue 1 12) 3658 = 308558383546308643566 := by decide +kernel
+private theorem rescue1_12_next : value (rescue 1 12) 3659 = 554614628400087604352 := by decide +kernel
 theorem rescue1_12 : Checked (rescue 1 12) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 12).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_12_first]; decide
   · rw [rescue1_12_first, rescue1_12_next]; decide
 
-private theorem rescue1_13_first : value (rescue 1 13) 3608 = 21903163465222446621611 := by decide +kernel
-private theorem rescue1_13_next : value (rescue 1 13) 3609 = 22801306586159709869727 := by decide +kernel
+private theorem rescue1_13_first : value (rescue 1 13) 3658 = 3475231491451598034878 := by decide +kernel
+private theorem rescue1_13_next : value (rescue 1 13) 3659 = 6611695118229945810919 := by decide +kernel
 theorem rescue1_13 : Checked (rescue 1 13) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 13).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_13_first]; decide
   · rw [rescue1_13_first, rescue1_13_next]; decide
 
-private theorem rescue1_14_first : value (rescue 1 14) 3608 = 150216518108532404561943 := by decide +kernel
-private theorem rescue1_14_next : value (rescue 1 14) 3609 = 157863637118185657006722 := by decide +kernel
+private theorem rescue1_14_first : value (rescue 1 14) 3658 = 9791382520558630468539 := by decide +kernel
+private theorem rescue1_14_next : value (rescue 1 14) 3659 = 19085450391601988140728 := by decide +kernel
 theorem rescue1_14 : Checked (rescue 1 14) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 14).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_14_first]; decide
   · rw [rescue1_14_first, rescue1_14_next]; decide
 
 
 
-private theorem rescue1_15_first : value (rescue 1 15) 3608 = 177364333391533922532851 := by decide +kernel
-private theorem rescue1_15_next : value (rescue 1 15) 3609 = 186377148083353058030137 := by decide +kernel
+private theorem rescue1_15_first : value (rescue 1 15) 3658 = 1833189847699941484485 := by decide +kernel
+private theorem rescue1_15_next : value (rescue 1 15) 3659 = 3571698714846044992050 := by decide +kernel
 theorem rescue1_15 : Checked (rescue 1 15) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 15).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_15_first]; decide
   · rw [rescue1_15_first, rescue1_15_next]; decide
 
-private theorem rescue1_16_first : value (rescue 1 16) 3608 = 616331436306535713145625 := by decide +kernel
-private theorem rescue1_16_next : value (rescue 1 16) 3609 = 652059958199629548281141 := by decide +kernel
+private theorem rescue1_16_first : value (rescue 1 16) 3658 = 6296369462333772993227 := by decide +kernel
+private theorem rescue1_16_next : value (rescue 1 16) 3659 = 12430931068110658435171 := by decide +kernel
 theorem rescue1_16 : Checked (rescue 1 16) := by
-  refine ⟨(Lower6960.RescueSource.checked 1 16).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 1 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue1_16_first]; decide
   · rw [rescue1_16_first, rescue1_16_next]; decide
 
-private theorem rescue2_0_first : value (rescue 2 0) 3608 = 9757334320291536169 := by decide +kernel
-private theorem rescue2_0_next : value (rescue 2 0) 3609 = 9895697689605229710 := by decide +kernel
+private theorem rescue2_0_first : value (rescue 2 0) 3658 = 2276425764688969268 := by decide +kernel
+private theorem rescue2_0_next : value (rescue 2 0) 3659 = 2414787808774201558 := by decide +kernel
 theorem rescue2_0 : Checked (rescue 2 0) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 0).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_0_first]; decide
   · rw [rescue2_0_first, rescue2_0_next]; decide
 
-private theorem rescue2_1_first : value (rescue 2 1) 3608 = 13877189703674069730 := by decide +kernel
-private theorem rescue2_1_next : value (rescue 2 1) 3609 = 14083752900913885876 := by decide +kernel
+private theorem rescue2_1_first : value (rescue 2 1) 3658 = 274481160769563385 := by decide +kernel
+private theorem rescue2_1_next : value (rescue 2 1) 3659 = 442108886771699540 := by decide +kernel
 theorem rescue2_1 : Checked (rescue 2 1) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 1).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_1_first]; decide
   · rw [rescue2_1_first, rescue2_1_next]; decide
 
-private theorem rescue2_2_first : value (rescue 2 2) 3608 = 19655281335112124589 := by decide +kernel
-private theorem rescue2_2_next : value (rescue 2 2) 3609 = 19948501560572096589 := by decide +kernel
+private theorem rescue2_2_first : value (rescue 2 2) 3658 = 275880769770369618 := by decide +kernel
+private theorem rescue2_2_next : value (rescue 2 2) 3659 = 447811877913932976 := by decide +kernel
 theorem rescue2_2 : Checked (rescue 2 2) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 2).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_2_first]; decide
   · rw [rescue2_2_first, rescue2_2_next]; decide
 
-private theorem rescue2_3_first : value (rescue 2 3) 3608 = 29151292421584838996 := by decide +kernel
-private theorem rescue2_3_next : value (rescue 2 3) 3609 = 29589737195336568258 := by decide +kernel
+private theorem rescue2_3_first : value (rescue 2 3) 3658 = 372668682649003970 := by decide +kernel
+private theorem rescue2_3_next : value (rescue 2 3) 3659 = 602097447607012792 := by decide +kernel
 theorem rescue2_3 : Checked (rescue 2 3) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 3).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_3_first]; decide
   · rw [rescue2_3_first, rescue2_3_next]; decide
 
-private theorem rescue2_4_first : value (rescue 2 4) 3608 = 47417908999703368590 := by decide +kernel
-private theorem rescue2_4_next : value (rescue 2 4) 3609 = 48088856813389577079 := by decide +kernel
+private theorem rescue2_4_first : value (rescue 2 4) 3658 = 515140240200528467 := by decide +kernel
+private theorem rescue2_4_next : value (rescue 2 4) 3659 = 824215215950172998 := by decide +kernel
 theorem rescue2_4 : Checked (rescue 2 4) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 4).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_4_first]; decide
   · rw [rescue2_4_first, rescue2_4_next]; decide
 
-private theorem rescue2_5_first : value (rescue 2 5) 3608 = 50253036357480715072 := by decide +kernel
-private theorem rescue2_5_next : value (rescue 2 5) 3609 = 51134224718065278699 := by decide +kernel
+private theorem rescue2_5_first : value (rescue 2 5) 3658 = 1009282425488237462 := by decide +kernel
+private theorem rescue2_5_next : value (rescue 2 5) 3659 = 1686923186547194896 := by decide +kernel
 theorem rescue2_5 : Checked (rescue 2 5) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 5).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_5_first]; decide
   · rw [rescue2_5_first, rescue2_5_next]; decide
 
 
 
-private theorem rescue2_6_first : value (rescue 2 6) 3608 = 85908515614446030246 := by decide +kernel
-private theorem rescue2_6_next : value (rescue 2 6) 3609 = 87514576354091806200 := by decide +kernel
+private theorem rescue2_6_first : value (rescue 2 6) 3658 = 1904837484262084921 := by decide +kernel
+private theorem rescue2_6_next : value (rescue 2 6) 3659 = 3222738243540179660 := by decide +kernel
 theorem rescue2_6 : Checked (rescue 2 6) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 6).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_6_first]; decide
   · rw [rescue2_6_first, rescue2_6_next]; decide
 
-private theorem rescue2_7_first : value (rescue 2 7) 3608 = 164427064129215195362 := by decide +kernel
-private theorem rescue2_7_next : value (rescue 2 7) 3609 = 168064994310978975191 := by decide +kernel
+private theorem rescue2_7_first : value (rescue 2 7) 3658 = 11003577377474430618 := by decide +kernel
+private theorem rescue2_7_next : value (rescue 2 7) 3659 = 19157994504053277519 := by decide +kernel
 theorem rescue2_7 : Checked (rescue 2 7) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 7).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_7_first]; decide
   · rw [rescue2_7_first, rescue2_7_next]; decide
 
-private theorem rescue2_8_first : value (rescue 2 8) 3608 = 515063648887370873960 := by decide +kernel
-private theorem rescue2_8_next : value (rescue 2 8) 3609 = 528007435651281542166 := by decide +kernel
+private theorem rescue2_8_first : value (rescue 2 8) 3658 = 11759285818515051183 := by decide +kernel
+private theorem rescue2_8_next : value (rescue 2 8) 3659 = 20901047876691791449 := by decide +kernel
 theorem rescue2_8 : Checked (rescue 2 8) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 8).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_8_first]; decide
   · rw [rescue2_8_first, rescue2_8_next]; decide
 
-private theorem rescue2_9_first : value (rescue 2 9) 3608 = 191507725093963634103 := by decide +kernel
-private theorem rescue2_9_next : value (rescue 2 9) 3609 = 195103915339589232036 := by decide +kernel
+private theorem rescue2_9_first : value (rescue 2 9) 3658 = 30140917892502318237 := by decide +kernel
+private theorem rescue2_9_next : value (rescue 2 9) 3659 = 50749267534247202564 := by decide +kernel
 theorem rescue2_9 : Checked (rescue 2 9) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 9).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_9_first]; decide
   · rw [rescue2_9_first, rescue2_9_next]; decide
 
-private theorem rescue2_10_first : value (rescue 2 10) 3608 = 570389462871232843261 := by decide +kernel
-private theorem rescue2_10_next : value (rescue 2 10) 3609 = 603377912500432938855 := by decide +kernel
+private theorem rescue2_10_first : value (rescue 2 10) 3658 = 130845764357833684766 := by decide +kernel
+private theorem rescue2_10_next : value (rescue 2 10) 3659 = 258222045957917712307 := by decide +kernel
 theorem rescue2_10 : Checked (rescue 2 10) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 10).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_10_first]; decide
   · rw [rescue2_10_first, rescue2_10_next]; decide
 
-private theorem rescue2_11_first : value (rescue 2 11) 3608 = 1805342924865028536186 := by decide +kernel
-private theorem rescue2_11_next : value (rescue 2 11) 3609 = 1977896043965832340734 := by decide +kernel
+private theorem rescue2_11_first : value (rescue 2 11) 3658 = 42445844516465759483 := by decide +kernel
+private theorem rescue2_11_next : value (rescue 2 11) 3659 = 87126168705549317365 := by decide +kernel
 theorem rescue2_11 : Checked (rescue 2 11) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 11).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_11_first]; decide
   · rw [rescue2_11_first, rescue2_11_next]; decide
 
-private theorem rescue2_12_first : value (rescue 2 12) 3608 = 3628482184655433044924 := by decide +kernel
-private theorem rescue2_12_next : value (rescue 2 12) 3609 = 3751764959024078434822 := by decide +kernel
+private theorem rescue2_12_first : value (rescue 2 12) 3658 = 182343755147046447900 := by decide +kernel
+private theorem rescue2_12_next : value (rescue 2 12) 3659 = 338752449771510079230 := by decide +kernel
 theorem rescue2_12 : Checked (rescue 2 12) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 12).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_12_first]; decide
   · rw [rescue2_12_first, rescue2_12_next]; decide
 
-private theorem rescue2_13_first : value (rescue 2 13) 3608 = 11775649013659762453651 := by decide +kernel
-private theorem rescue2_13_next : value (rescue 2 13) 3609 = 12258273392209097377821 := by decide +kernel
+private theorem rescue2_13_first : value (rescue 2 13) 3658 = 1860300279350580224588 := by decide +kernel
+private theorem rescue2_13_next : value (rescue 2 13) 3659 = 3539202769256362036879 := by decide +kernel
 theorem rescue2_13 : Checked (rescue 2 13) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 13).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_13_first]; decide
   · rw [rescue2_13_first, rescue2_13_next]; decide
 
 
 
-private theorem rescue2_14_first : value (rescue 2 14) 3608 = 80783836322983600267587 := by decide +kernel
-private theorem rescue2_14_next : value (rescue 2 14) 3609 = 84893927878900989252666 := by decide +kernel
+private theorem rescue2_14_first : value (rescue 2 14) 3658 = 5257584008079744112469 := by decide +kernel
+private theorem rescue2_14_next : value (rescue 2 14) 3659 = 10248139900833149856610 := by decide +kernel
 theorem rescue2_14 : Checked (rescue 2 14) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 14).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_14_first]; decide
   · rw [rescue2_14_first, rescue2_14_next]; decide
 
-private theorem rescue2_15_first : value (rescue 2 15) 3608 = 95333425591993721724121 := by decide +kernel
-private theorem rescue2_15_next : value (rescue 2 15) 3609 = 100175331413364893882023 := by decide +kernel
+private theorem rescue2_15_first : value (rescue 2 15) 3658 = 993383456261227644561 := by decide +kernel
+private theorem rescue2_15_next : value (rescue 2 15) 3659 = 1935861648016469577798 := by decide +kernel
 theorem rescue2_15 : Checked (rescue 2 15) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 15).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_15_first]; decide
   · rw [rescue2_15_first, rescue2_15_next]; decide
 
-private theorem rescue2_16_first : value (rescue 2 16) 3608 = 331495117807160462239955 := by decide +kernel
-private theorem rescue2_16_next : value (rescue 2 16) 3609 = 350699633476373965667996 := by decide +kernel
+private theorem rescue2_16_first : value (rescue 2 16) 3658 = 3421845583837250354831 := by decide +kernel
+private theorem rescue2_16_next : value (rescue 2 16) 3659 = 6756028674554827322863 := by decide +kernel
 theorem rescue2_16 : Checked (rescue 2 16) := by
-  refine ⟨(Lower6960.RescueSource.checked 2 16).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 2 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue2_16_first]; decide
   · rw [rescue2_16_first, rescue2_16_next]; decide
 
-private theorem rescue3_0_first : value (rescue 3 0) 3608 = 1399031307165719064 := by decide +kernel
-private theorem rescue3_0_next : value (rescue 3 0) 3609 = 1413681465528894256 := by decide +kernel
+private theorem rescue3_0_first : value (rescue 3 0) 3658 = 636854991847789864 := by decide +kernel
+private theorem rescue3_0_next : value (rescue 3 0) 3659 = 651505150210965056 := by decide +kernel
 theorem rescue3_0 : Checked (rescue 3 0) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 0).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_0_first]; decide
   · rw [rescue3_0_first, rescue3_0_next]; decide
 
-private theorem rescue3_1_first : value (rescue 3 1) 3608 = 1996375622932189312 := by decide +kernel
-private theorem rescue3_1_next : value (rescue 3 1) 3609 = 2018534481859208324 := by decide +kernel
+private theorem rescue3_1_first : value (rescue 3 1) 3658 = 30090737691718808 := by decide +kernel
+private theorem rescue3_1_next : value (rescue 3 1) 3659 = 46137584772602284 := by decide +kernel
 theorem rescue3_1 : Checked (rescue 3 1) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 1).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_1_first]; decide
   · rw [rescue3_1_first, rescue3_1_next]; decide
 
-private theorem rescue3_2_first : value (rescue 3 2) 3608 = 2776933639480988918 := by decide +kernel
-private theorem rescue3_2_next : value (rescue 3 2) 3609 = 2809457161162376697 := by decide +kernel
+private theorem rescue3_2_first : value (rescue 3 2) 3658 = 37926481648481208 := by decide +kernel
+private theorem rescue3_2_next : value (rescue 3 2) 3659 = 58683154682340108 := by decide +kernel
 theorem rescue3_2 : Checked (rescue 3 2) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 2).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_2_first]; decide
   · rw [rescue3_2_first, rescue3_2_next]; decide
 
-private theorem rescue3_3_first : value (rescue 3 3) 3608 = 3778077817383020789 := by decide +kernel
-private theorem rescue3_3_next : value (rescue 3 3) 3609 = 3824584596798597141 := by decide +kernel
+private theorem rescue3_3_first : value (rescue 3 3) 3658 = 54696497101600261 := by decide +kernel
+private theorem rescue3_3_next : value (rescue 3 3) 3659 = 85589519027282033 := by decide +kernel
 theorem rescue3_3 : Checked (rescue 3 3) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 3).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_3_first]; decide
   · rw [rescue3_3_first, rescue3_3_next]; decide
 
-private theorem rescue3_4_first : value (rescue 3 4) 3608 = 4953575655406077776 := by decide +kernel
-private theorem rescue3_4_next : value (rescue 3 4) 3609 = 5049729367049594628 := by decide +kernel
+private theorem rescue3_4_first : value (rescue 3 4) 3658 = 126326496676741856 := by decide +kernel
+private theorem rescue3_4_next : value (rescue 3 4) 3659 = 215295980717432188 := by decide +kernel
 theorem rescue3_4 : Checked (rescue 3 4) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 4).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_4_first]; decide
   · rw [rescue3_4_first, rescue3_4_next]; decide
 
 
 
-private theorem rescue3_5_first : value (rescue 3 5) 3608 = 8781680071239293383 := by decide +kernel
-private theorem rescue3_5_next : value (rescue 3 5) 3609 = 8993208507295407846 := by decide +kernel
+private theorem rescue3_5_first : value (rescue 3 5) 3658 = 284547257890281801 := by decide +kernel
+private theorem rescue3_5_next : value (rescue 3 5) 3659 = 502535137505301900 := by decide +kernel
 theorem rescue3_5 : Checked (rescue 3 5) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 5).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_5_first]; decide
   · rw [rescue3_5_first, rescue3_5_next]; decide
 
-private theorem rescue3_6_first : value (rescue 3 6) 3608 = 11994767420132528108 := by decide +kernel
-private theorem rescue3_6_next : value (rescue 3 6) 3609 = 12313043255044068264 := by decide +kernel
+private theorem rescue3_6_first : value (rescue 3 6) 3658 = 430303936112084962 := by decide +kernel
+private theorem rescue3_6_next : value (rescue 3 6) 3659 = 771658920327135050 := by decide +kernel
 theorem rescue3_6 : Checked (rescue 3 6) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 6).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_6_first]; decide
   · rw [rescue3_6_first, rescue3_6_next]; decide
 
-private theorem rescue3_7_first : value (rescue 3 7) 3608 = 26823267111381495415 := by decide +kernel
-private theorem rescue3_7_next : value (rescue 3 7) 3609 = 27725668430035111365 := by decide +kernel
+private theorem rescue3_7_first : value (rescue 3 7) 3658 = 1552052099011762100 := by decide +kernel
+private theorem rescue3_7_next : value (rescue 3 7) 3659 = 2878722321068017030 := by decide +kernel
 theorem rescue3_7 : Checked (rescue 3 7) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 7).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_7_first]; decide
   · rw [rescue3_7_first, rescue3_7_next]; decide
 
-private theorem rescue3_8_first : value (rescue 3 8) 3608 = 56442847664571659933 := by decide +kernel
-private theorem rescue3_8_next : value (rescue 3 8) 3609 = 58760057171813566194 := by decide +kernel
+private theorem rescue3_8_first : value (rescue 3 8) 3658 = 2622893947344091216 := by decide +kernel
+private theorem rescue3_8_next : value (rescue 3 8) 3659 = 4989244584326653808 := by decide +kernel
 theorem rescue3_8 : Checked (rescue 3 8) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 8).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_8_first]; decide
   · rw [rescue3_8_first, rescue3_8_next]; decide
 
-private theorem rescue3_9_first : value (rescue 3 9) 3608 = 21394774229928469622 := by decide +kernel
-private theorem rescue3_9_next : value (rescue 3 9) 3609 = 22059654289741198356 := by decide +kernel
+private theorem rescue3_9_first : value (rescue 3 9) 3658 = 1469528732031068142 := by decide +kernel
+private theorem rescue3_9_next : value (rescue 3 9) 3659 = 2698044290000864266 := by decide +kernel
 theorem rescue3_9 : Checked (rescue 3 9) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 9).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_9_first]; decide
   · rw [rescue3_9_first, rescue3_9_next]; decide
 
-private theorem rescue3_10_first : value (rescue 3 10) 3608 = 170961516493854946966 := by decide +kernel
-private theorem rescue3_10_next : value (rescue 3 10) 3609 = 174419003996040022818 := by decide +kernel
+private theorem rescue3_10_first : value (rescue 3 10) 3658 = 5212496628788790348 := by decide +kernel
+private theorem rescue3_10_next : value (rescue 3 10) 3659 = 8943356970182451654 := by decide +kernel
 theorem rescue3_10 : Checked (rescue 3 10) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 10).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_10_first]; decide
   · rw [rescue3_10_first, rescue3_10_next]; decide
 
-private theorem rescue3_11_first : value (rescue 3 11) 3608 = 805391285108715019272 := by decide +kernel
-private theorem rescue3_11_next : value (rescue 3 11) 3609 = 824619893440576925556 := by decide +kernel
+private theorem rescue3_11_first : value (rescue 3 11) 3658 = 8853982791972545640 := by decide +kernel
+private theorem rescue3_11_next : value (rescue 3 11) 3659 = 15617570127589538610 := by decide +kernel
 theorem rescue3_11 : Checked (rescue 3 11) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 11).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_11_first]; decide
   · rw [rescue3_11_first, rescue3_11_next]; decide
 
-private theorem rescue3_12_first : value (rescue 3 12) 3608 = 291943321635290007952 := by decide +kernel
-private theorem rescue3_12_next : value (rescue 3 12) 3609 = 314355054639104352396 := by decide +kernel
+private theorem rescue3_12_first : value (rescue 3 12) 3658 = 27139225315612132172 := by decide +kernel
+private theorem rescue3_12_next : value (rescue 3 12) 3659 = 54941513902756562056 := by decide +kernel
 theorem rescue3_12 : Checked (rescue 3 12) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 12).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_12_first]; decide
   · rw [rescue3_12_first, rescue3_12_next]; decide
 
 
 
-private theorem rescue3_13_first : value (rescue 3 13) 3608 = 871129767404362538963 := by decide +kernel
-private theorem rescue3_13_next : value (rescue 3 13) 3609 = 980834550605746326029 := by decide +kernel
+private theorem rescue3_13_first : value (rescue 3 13) 3658 = 164614894837215899004 := by decide +kernel
+private theorem rescue3_13_next : value (rescue 3 13) 3659 = 344138703661886217330 := by decide +kernel
 theorem rescue3_13 : Checked (rescue 3 13) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 13).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_13_first]; decide
   · rw [rescue3_13_first, rescue3_13_next]; decide
 
-private theorem rescue3_14_first : value (rescue 3 14) 3608 = 2832047914694495734992 := by decide +kernel
-private theorem rescue3_14_next : value (rescue 3 14) 3609 = 3788135616677797852236 := by decide +kernel
+private theorem rescue3_14_first : value (rescue 3 14) 3658 = 1009969246943578109484 := by decide +kernel
+private theorem rescue3_14_next : value (rescue 3 14) 3659 = 2182856633421491026314 := by decide +kernel
 theorem rescue3_14 : Checked (rescue 3 14) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 14).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_14_first]; decide
   · rw [rescue3_14_first, rescue3_14_next]; decide
 
-private theorem rescue3_15_first : value (rescue 3 15) 3608 = 2950450266871340066208 := by decide +kernel
-private theorem rescue3_15_next : value (rescue 3 15) 3609 = 3957986933441172431208 := by decide +kernel
+private theorem rescue3_15_first : value (rescue 3 15) 3658 = 489354496457373389376 := by decide +kernel
+private theorem rescue3_15_next : value (rescue 3 15) 3659 = 1056969459578776898988 := by decide +kernel
 theorem rescue3_15 : Checked (rescue 3 15) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 15).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_15_first]; decide
   · rw [rescue3_15_first, rescue3_15_next]; decide
 
-private theorem rescue3_16_first : value (rescue 3 16) 3608 = 2122524945984932831540 := by decide +kernel
-private theorem rescue3_16_next : value (rescue 3 16) 3609 = 6673363946772457845420 := by decide +kernel
+private theorem rescue3_16_first : value (rescue 3 16) 3658 = 1913103091892615919561 := by decide +kernel
+private theorem rescue3_16_next : value (rescue 3 16) 3659 = 4212107286707690506953 := by decide +kernel
 theorem rescue3_16 : Checked (rescue 3 16) := by
-  refine ⟨(Lower6960.RescueSource.checked 3 16).bank_ok, (by unfold Lower6960.HelperSource.WidthGuard; decide),
+  refine ⟨K710.rank 3 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
     (by decide), (by decide), (by decide), ?_, ?_⟩
   · rw [rescue3_16_first]; decide
   · rw [rescue3_16_first, rescue3_16_next]; decide
@@ -912,11 +942,11 @@ open K1_14 (L)
 open K1_14_1 (PoleData CRTLift evaluated)
 open P1_7 (debit)
 open HelperSource (WidthGuard cutoffCount)
-open Research6966.FarSourceData (free)
+open K710 (free)
 open Research6969.Far7000Sources (free_checked)
 open Research6969.Far7000ProfileArithmetic (agreement)
 
-abbrev bank := FreeSource.bank
+abbrev bank := K710.freeBank
 abbrev reserve := FreeSource.reserve
 def cutoff (h : ℕ) (i : Fin 17) : ℕ := cutoffCount (bank i).shape agreement h (reserve i)-1
 
@@ -925,12 +955,12 @@ theorem shape_guards (i : Fin 17) :
       (bank i).shape.B<K1.p ∧ (bank i).shape.U<K1.p ∧ (bank i).shape.m*agreement<K1.p := by
   fin_cases i <;> decide +kernel
 
-theorem cutoff_fit {h : ℕ} (lo : 3608≤h) (hi : h≤34687) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 3658≤h) (hi : h≤34785) (i : Fin 17) :
     cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) (i : Fin 17) :
+    (lo : 3658≤h) (hi : h≤34785) (i : Fin 17) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P≠0 := by
   have cert := free_checked i
   have positive := cert.gain lo hi
@@ -957,11 +987,11 @@ set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
 
-theorem helper_width {h : ℕ} (lo : 3608≤h) (hi : h≤34687) : WidthGuard helperBank agreement h 10 :=
+theorem helper_width {h : ℕ} (lo : 3658≤h) (hi : h≤34785) : WidthGuard helperBank agreement h 10 :=
   (helper_checked .twoSlopes).window lo hi
 
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 3658≤h) (hi : h≤34785) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q := by
@@ -971,7 +1001,7 @@ theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I 
     (by decide) (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) :
+    (lo : 3658≤h) (hi : h≤34785) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
   have cert := helper_checked .twoSlopes
   have sup := HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -986,7 +1016,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   omega
 
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) {G : Jet} (irr : Irreducible G)
+    (lo : 3658≤h) (hi : h≤34785) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -1016,7 +1046,7 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
       (by change G.natDegree+1≤jetDegree G; omega)
 
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 3658≤h) (hi : h≤34785) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
@@ -1048,8 +1078,8 @@ open HelperSource (cutoffCount)
 open Research6969.Far7000Sources (rescue_checked)
 open Research6969.Far7000ProfileArithmetic (agreement)
 
-abbrev bank := RescueSource.bank
-abbrev reserve := RescueSource.reserve
+abbrev bank := K710.bank
+abbrev reserve := K710.reserve
 abbrev excess := RescueSource.excess
 abbrev seed := RescueSource.seed
 abbrev jetCap := RescueSource.jetCap
@@ -1061,12 +1091,12 @@ theorem shape_guards (rect : Fin 4) (i : Fin 17) :
       (bank rect i).shape.B<K1.p ∧ (bank rect i).shape.U<K1.p ∧ (bank rect i).shape.m*agreement<K1.p := by
   fin_cases rect <;> fin_cases i <;> decide +kernel
 
-theorem cutoff_fit {h : ℕ} (lo : 3608≤h) (hi : h≤34687) (rect : Fin 4) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 3658≤h) (hi : h≤34785) (rect : Fin 4) (i : Fin 17) :
     cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 
 theorem rescue_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) (rect : Fin 4) (i : Fin 17) {G : Jet}
+    (lo : 3658≤h) (hi : h≤34785) (rect : Fin 4) (i : Fin 17) {G : Jet}
     (irr : Irreducible G) (seeded : UsesSeed G) (slope : 1≤G.natDegree)
     (hs : seed rect≤seedDegree G) (hj : G.natDegree+excess rect≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q := by
@@ -1095,7 +1125,7 @@ private theorem fits_rectangle {j u : ℕ} (loJ : 1≤j) (hiJ : j≤7)
         omega
 
 theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 3608≤h) (hi : h≤34687) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
+    (lo : 3658≤h) (hi : h≤34785) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (slope : 0<G.natDegree)
     (common : ∀ P ∈ evaluated Crt word Far7000HelperSource.helperBank.shape (Far7000HelperSource.helperCutoff h), G∣P) :
     ∃ rect : Fin 4, G.natDegree=1 ∧ jetDegree G≤jetCap rect ∧ seedDegree G≤seedCap rect ∧
@@ -1135,8 +1165,8 @@ open scoped Classical
 open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
-abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34687 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179264 M Γ
+abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 34785 u deleted
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 179215 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1148,6 +1178,8 @@ theorem prime_shape_fit (rect : Fin 4) : (primeShape rect).J≤(primeShape rect)
   fin_cases rect <;> decide
 theorem initial_small (rect : Fin 4) (k : Fin 4) : initialCap rect k<K1.p := by
   fin_cases rect <;> fin_cases k <;> decide +kernel
+theorem free_reserve_small (i : Fin 17) : Far7000FreeSource.reserve i<K1.p := by
+  fin_cases i <;> decide +kernel
 theorem reserve_small (i : Fin 17) : reserve i<K1.p := by
   fin_cases i <;> decide +kernel
 theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
@@ -1155,7 +1187,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.overhead.toNat*r<s.m*179264)
+    (width : W+2*M.overhead.toNat*r<s.m*179215)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1408,7 +1440,7 @@ structure Run {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
       ∀ γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 3608≤M.overhead.toNat) (hi : M.overhead.toNat≤34687)
+    (lo : 3658≤M.overhead.toNat) (hi : M.overhead.toNat≤34785)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1460,18 +1492,18 @@ open Far7000RescueSource (bank reserve)
 open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
-def terminalShape : Shape := ⟨4500,6286,1329,748778⟩
-def terminalCutoff : ℕ := terminalShape.m*179264-1
+def terminalShape : Shape := ⟨3141,4400,899,558307⟩
+def terminalCutoff : ℕ := terminalShape.m*179215-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179264-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179215-1),toJet P∈J
 
 /-- A parent that fails any terminal bank provides a proper row inside
 the single envelope used by the geometric cut bill. -/
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179264-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*179215-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1551,7 +1583,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179264)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<179215)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1642,7 +1674,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179264-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*179215-1),P∈q.asIdeal
 
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
@@ -1862,7 +1894,7 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
 
 theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 3608≤M.overhead.toNat) (hi : M.overhead.toNat≤34687)
+    (lo : 3658≤M.overhead.toNat) (hi : M.overhead.toNat≤34785)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common

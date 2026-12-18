@@ -320,8 +320,8 @@ private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
   exact hcast.trans (z3b (zBI _ hF.count) _)
 private theorem tariff_shape {a :Jn} (ha :Allocation a) :Rz (tariffShape a) := by
   obtain ⟨hB,hJ,_,_,hc,_,_⟩:=ha
-  have hbound:max 2 (max a.B a.J)≤177:= by omega
-  have hchar :max N (177*(177-1))<p:= by decide
+  have hbound:max 2 (max a.B a.J)≤199:= by omega
+  have hchar :max N (199*(199-1))<p:= by decide
   refine ⟨Nat.zero_lt_one,?_,?_,?_,?_,?_,?_⟩
   · change 0< max 1 a.C
     omega
@@ -422,5 +422,3 @@ end Koala7000.ProfileList
 end
 
 end Z7000KListCore
-
-#print axioms Koala7000.ProfileList.scalar_list_of_interpolation

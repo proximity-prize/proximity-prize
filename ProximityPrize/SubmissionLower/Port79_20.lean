@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
-/-! One-block input for Koala Lower 70.18 at overheads 1 through 975. -/
+/-! One-block input for Koala Lower 69.80 at overheads 1 through 1057. -/
 set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 800000
@@ -19,8 +19,8 @@ variable {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
 /-- The word and the polynomial map stay fixed on passing to any subfamily. -/
 structure Messages (w:I → K) (Γ:Finset K) (s:K → Polynomial K):Prop where
   distinct:Set.InjOn s (Γ:Set K)
-  degree: ∀ γ ∈ Γ,(s γ).natDegree ≤ 132615
-  hits: ∀ γ ∈ Γ,∃ B:Finset I,179264 ≤ B.card ∧
+  degree: ∀ γ ∈ Γ,(s γ).natDegree ≤ 132171
+  hits: ∀ γ ∈ Γ,∃ B:Finset I,179215 ≤ B.card ∧
     ∀ i ∈ B,(s γ).eval (node i) = w i
 
 theorem Messages.mono (m:Messages w Γ s) {Δ:Finset K} (sub:Δ ⊆ Γ) :
@@ -46,7 +46,7 @@ theorem height_budget (M:P1.ModelAt cap u del) (lo:1 ≤ M.overhead) :
   unfold P1.ModelAt.overhead at lo ⊢
   constructor <;> omega
 
-theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
+theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179215 M Γ)
     (γ:K) (hγ:γ ∈ Γ) :
     (F.scalar γ).natDegree ≤ 131071 + M.overhead.toNat:=by
   rcases (F.mark γ hγ).scalar_degree with hz | hd
@@ -56,8 +56,8 @@ theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
 
 /-- Choose one divisor over the algebraic closure, counting root multiplicities.
 Every unit is pulled back along this same divisor. -/
-theorem of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
-    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
+theorem of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179215 M Γ)
+    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1057) :
     Messages M.word Γ F.scalar ∧ ∃ P:PoleData Γ F.scalar,Aligned M P:=by
   have deg:=scalar_degree M F
   refine ⟨⟨F.distinct,?_,?_⟩,?_⟩
@@ -113,7 +113,7 @@ theorem sub_hit_iff (f T:Polynomial K) (i:I) (v:K) :
   rw [Polynomial.eval_sub,sub_left_inj]
 
 theorem Messages.shift (m:Messages w Γ s) (T:Polynomial K)
-    (bound:T.natDegree ≤ 132615) :
+    (bound:T.natDegree ≤ 132171) :
     Messages (fun i => w i - T.eval (node i)) Γ (fun γ => s γ - T):=by
   refine ⟨?_,?_,?_⟩
   · intro a ha b hb e
@@ -165,8 +165,8 @@ def shiftPole (P:PoleData Γ s) (T:Polynomial K) (dv:P.H ∣ extend T)
   regular:=P.regular
   residue:=fun _ hγ => (shift_residue_iff P hγ T).mpr dv
 
-theorem shifted_of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
-    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975)
+theorem shifted_of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179215 M Γ)
+    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1057)
     (T:Polynomial K) (multiple:M.E ∣ T) (bound:T.natDegree ≤ 131071 + M.overhead.toNat) :
     Messages (fun i => M.word i - T.eval (node i)) Γ (fun γ => F.scalar γ - T) ∧
       ∃ P:PoleData Γ (fun γ => F.scalar γ - T),Aligned M P:=by
@@ -236,8 +236,8 @@ def recenterPole (P:PoleData Γ s) {a:K} (ha:a ∈ Γ) :
         simp only [multiplier,extend,Polynomial.map_sub,map_sub]
         ring
 
-theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
-    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) {a:K} (ha:a ∈ Γ) :
+theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179215 M Γ)
+    (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 1057) {a:K} (ha:a ∈ Γ) :
     Messages (fun i => M.word i - (F.scalar a).eval (node i)) Γ
       (fun γ => F.scalar γ - F.scalar a) ∧
     ∃ P:PoleData Γ (fun γ => F.scalar γ - F.scalar a),
@@ -255,7 +255,7 @@ theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179264 M Γ)
 Any perturbation vanishing on the support preserves all of these contacts. -/
 theorem Messages.restored_hits (m:Messages w Γ s) {γ:K} (hγ:γ ∈ Γ)
     {H T R:Polynomial Geom} (eq:extend (s γ) = H * T + R) :
-    ∃ B:Finset I,179264 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179215 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (H * (T + U) + R).eval (embed (node i)) = embed (w i):=by
   obtain ⟨B,size,hits⟩:=m.hits γ hγ
@@ -296,32 +296,32 @@ other label contributes at least A - D, and every such site is proper. -/
 theorem section_capacity (m:Messages w Γ s) (d:ℕ)
     (bound: ∀ i:I,(∃ γ ∈ Γ,(s γ).eval (node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (node i) = w i).card ≤ d) :
-    46649 * Γ.card ≤ 82880 * d + 46649:=by
+    47044 * Γ.card ≤ 82929 * d + 47044:=by
   classical
   rcases Γ.eq_empty_or_nonempty with e | ⟨a,ha⟩
   · simp [e]
   let hits (b:K):=univ.filter fun i:I => (s b).eval (node i) = w i
   let miss:=univ \ hits a
-  have many (b:K) (hb:b ∈ Γ):179264 ≤ (hits b).card:=by
+  have many (b:K) (hb:b ∈ Γ):179215 ≤ (hits b).card:=by
     obtain ⟨B,size,hit⟩:=m.hits b hb
     exact size.trans (card_le_card fun i hi => mem_filter.mpr ⟨mem_univ _,hit i hi⟩)
-  have few:miss.card ≤ 82880:=by
+  have few:miss.card ≤ 82929:=by
     dsimp only [miss]
     rw [card_sdiff_of_subset (subset_univ _),card_univ,IRSProfile.card_index]
     have:=many a ha
     omega
   have row (b:K) (hb:b ∈ Γ.erase a) :
-      46649 ≤ (miss.filter fun i => (s b).eval (node i) = w i).card:=by
+      47044 ≤ (miss.filter fun i => (s b).eval (node i) = w i).card:=by
     obtain ⟨ne,hb'⟩:=mem_erase.mp hb
     have hn:s b - s a ≠ 0:=sub_ne_zero.mpr (fun eq => ne (m.distinct hb' ha eq))
-    have meet: (hits b ∩ hits a).card ≤ 132615:=by
+    have meet: (hits b ∩ hits a).card ≤ 132171:=by
       refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
         (s b - s a) hn _ ?_).trans ((natDegree_sub_le ..).trans
           (max_le (m.degree b hb') (m.degree a ha)))
       intro i hi
       obtain ⟨ib,ia⟩:=mem_inter.mp hi
       rw [eval_sub,(mem_filter.mp ib).2,(mem_filter.mp ia).2,sub_self]
-    have diff:46649 ≤ (hits b \ hits a).card:=by
+    have diff:47044 ≤ (hits b \ hits a).card:=by
       have eq:=card_sdiff_add_card_inter (hits b) (hits a)
       have:=many b hb'
       omega
@@ -336,9 +336,9 @@ theorem section_capacity (m:Messages w Γ s) (d:ℕ)
     exact (card_le_card (filter_subset_filter (fun b => (s b).eval (node i) = w i)
       (erase_subset a Γ))).trans
       (bound i ⟨a,ha,bad⟩)
-  have count: (Γ.card - 1) * 46649 ≤ 82880 * d:=by
+  have count: (Γ.card - 1) * 47044 ≤ 82929 * d:=by
     calc
-      _ = ∑ _b ∈ Γ.erase a,46649:=by simp [card_erase_of_mem ha]
+      _ = ∑ _b ∈ Γ.erase a,47044:=by simp [card_erase_of_mem ha]
       _ ≤ ∑ b ∈ Γ.erase a,(miss.filter fun i => (s b).eval (node i) = w i).card:=
         sum_le_sum row
       _ = ∑ i ∈ miss,((Γ.erase a).filter fun b => (s b).eval (node i) = w i).card:=by

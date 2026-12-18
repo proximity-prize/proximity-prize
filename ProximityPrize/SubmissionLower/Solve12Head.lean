@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at order 10076. Each of the three volume formulae
+Head prices at order 13072. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -26,32 +26,6 @@ theorem factor_state {w:Word} {H:Head w} {g:Jets} (hg:g ∈ H.factors) :
   have h: ({g}:Finset Jets) ⊆ H.factors:=Finset.singleton_subset_iff.mpr hg
   refine ⟨?_,{g},h,by simp,by simp⟩
   simpa only [Finset.sum_singleton] using H.feasible {g} h
-
-/-- The row for b ≥ 12 and j ≥ 7 exhausts the available weight
-after 1988 layers, before it supplies the required mass. -/
-theorem factor_tight {w:Word} {H:Head w} {g:Jets} (hg:g ∈ H.factors) :
-    (shape4 g).b + 5*(shape4 g).j ≤ 47 ∧ ((shape4 g).b < 12 ∨ (shape4 g).j < 7):=by
-  have early:Early w g:=fun r W hW =>
-    (pow_dvd_pow_of_dvd (Finset.dvd_prod_of_mem (fun f:Jets => f) hg) _).trans (H.early r W hW)
-  have hn:=(H.irr g hg).ne_zero
-  refine ⟨early_weight_tight hn early,?_⟩
-  by_contra! bad
-  let d:=Part28.earlyLayer (shape4 g).b (shape4 g).j
-  have hd:Proof08.Caps 12 7 d:=Proof08.early_caps bad.1 bad.2
-  have h:=Proof08.rect_segment hd.box 32160 12 0 1988 (by decide)
-    (by decide) (by decide) (by intros; omega)
-  rw [show Part41.prefixMass d 0 = 0 by simp [Part41.prefixMass]] at h
-  have p:=Proof08.stop_segment hd 1988 (by decide) 92299
-  have term:(∑ i ∈ Finset.range 92299,dim w (14+i+1)) ≤ Part41.prefixMass d 92299:=by
-    apply Finset.sum_le_sum
-    intro i _
-    rw [Nat.add_assoc]
-    exact Proof08.individual_rank (source w) hn (H.top g hg).1
-      (d:=14) (fun r _ h => early.span r h) (i+1)
-  have t:=strong_shifted_mass w
-  have num:51840 * (14*Part27.sourceSize) + Proof08.rectSum 32160 12 7 0 1988 <
-      51840*857501823622682453:=by decide
-  omega
 
 namespace Vol
 open Part23 (Caps graphDirection firstCap graphCap lowerCap)
@@ -164,76 +138,58 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/10076:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/13072:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=225047601173236003997935607238251520
+def denominator:ℤ:=33596813509445034712813188529914624
 def common (b j:ℕ):ℤ:=
-  87286738668286421898449678687499147432960*((b:ℤ)^2-1)*(b:ℤ)^2 + 29387823816118484507263650660872919806115840*y b j
+  13093366016205420785395476255196167930624*((b:ℤ)^2-1)*(b:ℤ)^2 + 4429450170376644123287577324234473472000000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 2489000514528522472692194415049287975148000*z b j
+  common b j + 376547153978698557513766541208439869531250*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 15369003655996707646937452557396111963193344*z b j + 12299740175461769702668324697179817097*r b j
+  common b j + 2051089447220650371609944557954007040000000*z b j + 1448889444082226446190885377739230875*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 916183550832919272457250773464025022601216*z b j
+  common b j + 138604354066830270812600659554923821200000*z b j
 
-def surcharge (j : ℕ) : ℕ :=
-  1000000000000 * match j with
-  | 3 => 600
-  | 4 => 3230
-  | 5 => 7100
-  | 6 => 11300
-  | 7 | 8 => 12290
-  | 9 => 21000
-  | 10 => 26000
-  | 11 => 31000
-  | 12 => 38000
-  | _ => 0
+def surcharge (_ : ℕ) : ℕ := 0
 
-theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 12) :
-    surcharge i + surcharge j ≤ surcharge (i+j):=by
-  have tab : ∀ a b : Fin 13, a.val + b.val ≤ 12 →
-      surcharge a.val + surcharge b.val ≤ surcharge (a.val+b.val) := by decide +kernel
-  exact tab ⟨i,by omega⟩ ⟨j,by omega⟩ h
+theorem surcharge_sub {i j:ℕ} (_h:i+j ≤ 12) :
+    surcharge i + surcharge j ≤ surcharge (i+j):=by simp [surcharge]
 
-theorem surcharge_le {j:ℕ} (h:j ≤ 8) : surcharge j ≤ 12290000000000000:=by
-  interval_cases j <;> decide
-
-def premium (b j:ℕ):=surcharge j + 12500000000000*(b+5*j)
+theorem surcharge_le {j:ℕ} (_h:j ≤ 12) : surcharge j ≤ 0:=le_refl _
 
 def test (b j:ℕ):=decide
   (first b j ≤ second b j ∧ third b j ≤ second b j ∧
-    second b j < denominator*((price b j:ℤ) + (premium b j:ℤ) + 1))
+    second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1))
 
 def row (j:ℕ):=
-  every (fun b => if 2 ≤ b ∧ j ≤ 3*b ∧ b + 5*j ≤ 47 ∧ (b < 12 ∨ j < 7) then test b j else true) (lastB j)
+  every (fun b => if 2 ≤ b ∧ j ≤ 3*b then test b j else true) (lastB j)
 
 set_option maxHeartbeats 6000000 in
 theorem checked {j:ℕ} (hj:3 ≤ j) (hj' :j ≤ 12):row j = true:=by
   interval_cases j <;> decide +kernel
 
-theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b)
-    (hw:b + 5*j ≤ 47 ∧ (b < 12 ∨ j < 7)) :
+theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     first b j ≤ second b j ∧ third b j ≤ second b j ∧
-      second b j < denominator*((price b j:ℤ) + (premium b j:ℤ) + 1):=by
+      second b j < denominator*((price b j:ℤ) + (surcharge j:ℤ) + 1):=by
   rcases h with h | ⟨hj,hj',hi,hl⟩
   · omega
   have hc:=checked hj hj'
   unfold row at hc
   have htest:=every_spec hc hl
-  change (if 2 ≤ b ∧ j ≤ 3*b ∧ b + 5*j ≤ 47 ∧ (b < 12 ∨ j < 7) then test b j else true) = true at htest
-  rw [if_pos (And.intro hb (And.intro hi hw))] at htest
+  change (if 2 ≤ b ∧ j ≤ 3*b then test b j else true) = true at htest
+  rw [if_pos (And.intro hb hi)] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*132616/179264
+def lam:ℝ:=262144*133500/179597
 def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
-def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(132616:ℝ)^2
-def g₂ (b j:ℕ):=Proof04.R₀ b j*(132616+3345)*(132616+7365) +
-    Proof04.Z b j*132616*(lam^2/3346+(132616+3345)*(lam/4021))
-def g₃ (b j:ℕ):=8*(132616:ℝ)^2*Proof04.Z b j
+def g₁ (b j:ℕ):=Proof04.Z b j*rho^3*(133500:ℝ)^2
+def g₂ (b j:ℕ):=Proof04.R₀ b j*(133500+3800)*(133500+8400) +
+    Proof04.Z b j*133500*(lam^2/3801+(133500+3800)*(lam/4601))
+def g₃ (b j:ℕ):=8*(133500:ℝ)^2*Proof04.Z b j
 
 theorem first_eq (b j:ℕ) :
     g₁ b j + singular b j + edge b = (first b j:ℝ)/(denominator:ℝ):=by
@@ -256,16 +212,15 @@ theorem third_eq (b j:ℕ) :
   push_cast
   ring
 
-theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b)
-    (hw:b + 5*j ≤ 47 ∧ (b < 12 ∨ j < 7)) :
+theorem bound {b j:ℕ} (h:State b j) (hb:2 ≤ b) :
     max (g₁ b j) (g₂ b j) + singular b j + edge b <
-      (price b j:ℝ) + (premium b j:ℝ) + 1 ∧
+      (price b j:ℝ) + (surcharge j:ℝ) + 1 ∧
     edge b + singular b j + max (g₃ b j) (g₂ b j) <
-      (price b j:ℝ) + (premium b j:ℝ) + 1:=by
-  obtain ⟨h₁,h₃,hs⟩:=numerator h hb hw
+      (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
+  obtain ⟨h₁,h₃,hs⟩:=numerator h hb
   have pos:0 < (denominator:ℝ):=by unfold denominator; norm_num
   have coe (a:ℤ) (ha:a ≤ second b j) :
-      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (premium b j:ℝ) + 1:=by
+      (a:ℝ)/(denominator:ℝ) < (price b j:ℝ) + (surcharge j:ℝ) + 1:=by
     rw [div_lt_iff₀ pos,mul_comm _ (denominator:ℝ)]
     exact_mod_cast ha.trans_lt hs
   have h₁' :=first_eq b j |>.trans_lt (coe _ h₁)

@@ -291,9 +291,9 @@ structure LocalPayments (Γ:Finset K) (s:Messages) (H:Head w) (S:Finset Jets) wh
   base:Jets → ℕ
   extra:Jets → ℕ
   base_rate: ∀ f ∈ S,121 * base f ≤
-    1860000000000000 * ((shape4 f).b + 5*(shape4 f).j)
+    1966000000000000 * ((shape4 f).b + 5*(shape4 f).j)
   extra_rate: ∀ f ∈ S,delay w f ≤ 89 →
-    63 * extra f ≤ 660000000000000 * ν f
+    63 * extra f ≤ 478500000000000 * ν f
   deleted:Jets → Finset K
   del_cost: ∀ f ∈ S,(deleted f).card ≤
     base f + if delay w f ≤ 89 then extra f else 0

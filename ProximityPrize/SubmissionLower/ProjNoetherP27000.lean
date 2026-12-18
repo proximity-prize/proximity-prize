@@ -3408,4 +3408,3 @@ end HyperplanePositivity
 end
 
 end ProjNoetherP27000
-

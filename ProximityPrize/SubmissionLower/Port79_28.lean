@@ -16,31 +16,6 @@ noncomputable section
 open Finset
 open scoped BigOperators
 
-/-- The smaller box of point factors admits a lower base rate.  The larger
-rate remains available in the rest of the rectangle certificate. -/
-def pointBase (b j:ℕ) : ℕ :=
-  if b ≤ 231 ∧ j ≤ 100 then 834000000000000*(b+5*j)/121
-  else 1860000000000000*(b+5*j)/121
-
-theorem pointBase_mono {a i b j:ℕ} (ha:a ≤ b) (hi:i ≤ j) :
-    pointBase a i ≤ pointBase b j:=by
-  unfold pointBase
-  split <;> split <;> omega
-
-theorem pointBase_bound (b j:ℕ) :
-    121 * pointBase b j ≤ 1860000000000000*(b+5*j):=by
-  unfold pointBase
-  split <;> omega
-
-theorem pointBase_small {b j:ℕ} (hb:b ≤ 231) (hj:j ≤ 100) :
-    121 * pointBase b j ≤ 834000000000000*(b+5*j):=by
-  rw [pointBase,ite_eq_left ⟨hb,hj⟩]
-  omega
-
-theorem pointBase_min {b j:ℕ} (hb:1 ≤ b) : 1000000000000 ≤ pointBase b j:=by
-  unfold pointBase
-  split <;> omega
-
 abbrev Exp4:=Fin 4 →₀ ℕ
 abbrev Row (K:Type*) [CommSemiring K]:=MvPolynomial (Fin 4) K
 
@@ -632,16 +607,16 @@ end Prefix
 
 section Rates
 
-/-- The stable graph prices fit the 3346 and 4021 divisors. The last
+/-- The stable graph prices fit the 3801 and 4601 divisors. The last
     two inequalities pay the stable direct and lower charts at q₀ = 95.
-    All fractions are cleared using A = 179264 and D = 132615. -/
+    All fractions are cleared using A = 179597 and D = 133499. -/
 theorem low_rates :
-    let a:ℕ:=179264
-    let d:ℕ:=132616
+    let a:ℕ:=179215
+    let d:ℕ:=132172
     let l:=262144*d
     let s:=262144-(d-1)
     let t:=a-(d-1)
-    3346*s^2*d*a^2 ≤ l^2*t^2 ∧ 4021*s*a ≤ l*t ∧
+    3801*s^2*d*a^2 ≤ l^2*t^2 ∧ 4601*s*a ≤ l*t ∧
     4*4*s^2*133672*a ≤ 2*l*95*t^2 ∧ 4*s^2*133672*a ≤ l*95*t^2:=by
   decide
 
@@ -741,16 +716,16 @@ theorem delay_test [DecidableEq α] (s:Finset α) (a:α) (ha:a ∉ s)
 theorem deletion_bound (s:Finset α) (b j e base fee:α → ℕ)
     (hb: ∑ a ∈ s,b a ≤ 338) (hj: ∑ a ∈ s,j a ≤ 146)
     (hdelay:DelayBudget s (fun a => b a + 5*j a) e)
-    (hbase: ∀ a ∈ s,121 * base a ≤ 1860000000000000 * (b a + 5*j a))
-    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 660000000000000 * (b a + 5*j a))
+    (hbase: ∀ a ∈ s,121 * base a ≤ 1966000000000000 * (b a + 5*j a))
+    (hextra: ∀ a ∈ s,63 * (fee a - base a) ≤ 478500000000000 * (b a + 5*j a))
     (hhigh: ∀ a ∈ s,90 ≤ e a → fee a ≤ base a) :
     (∑ a ∈ s,fee a) ≤ 18066745769382132:=by
   have hw:=delay_weight s (fun a => b a + 5*j a) e hdelay 89 94 (by decide)
   have h₁: (∑ a ∈ s,121 * base a) ≤
-      ∑ a ∈ s,1860000000000000 * (b a + 5*j a):=sum_le_sum hbase
+      ∑ a ∈ s,1966000000000000 * (b a + 5*j a):=sum_le_sum hbase
   rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h₁
   have h₂:63 * (∑ a ∈ s,(fee a - base a)) ≤
-      660000000000000 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
+      478500000000000 * (∑ a ∈ s,if e a ≤ 89 then b a + 5*j a else 0):=by
     rw [mul_sum,mul_sum]
     apply sum_le_sum
     intro a ha
@@ -761,8 +736,8 @@ theorem deletion_bound (s:Finset α) (b j e base fee:α → ℕ)
   have h₃: (∑ a ∈ s,fee a) ≤ (∑ a ∈ s,base a) + ∑ a ∈ s,(fee a - base a):=by
     rw [← sum_add_distrib]
     exact sum_le_sum fun a _ => by omega
-  have h₄: (∑ a ∈ s,base a) ≤ 16500000000000000:=by omega
-  have h₅: (∑ a ∈ s,(fee a - base a)) ≤ 990000000000000:=by omega
+  have h₄: (∑ a ∈ s,base a) ≤ 17432231404958677:=by omega
+  have h₅: (∑ a ∈ s,(fee a - base a)) ≤ 716936507936507:=by omega
   omega
 
 /-- The head table need only dominate single factors and binary splits on

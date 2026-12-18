@@ -59,4 +59,3 @@ theorem factor_small85 (hb:BankColumns J)
   omega
 end
 end Koala6979.Part41
-
