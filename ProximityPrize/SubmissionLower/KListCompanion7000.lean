@@ -17,9 +17,9 @@ open scoped Polynomial BigOperators
 def DonorSurplus (w:Node→K) :Prop :=
   Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
 structure Allocation (a :Jn) :Prop where
-  total:a.B≤177
-  index :a.J≤56
-  top:a.C≤25
+  total:a.B≤199
+  index :a.J≤62
+  top:a.C≤27
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
   index_total:a.J≤a.B+a.C
@@ -112,7 +112,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179266 - i.val ≤ (131071 - i.val) + 48195
+      change 179217 - i.val≤(131071 - i.val)+48146
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -220,16 +220,16 @@ private theorem choose_row {w:Node→K} {Q:Equation} (hQ:ato small Q)
   have hprod: (∏ F∈bad,F)∣Q :=
     ((Finset.prod_dvd_prod_of_subset _ _ id (Finset.filter_subset _ _)).trans
       (Multiset.toFinset_prod_dvd_prod factors)).trans (prod_normalizedFactors hQ.1).dvd
-  have hcard:bad.card≤small.B:= calc
+  have hcard:bad.card≤199:= calc
     bad.card = ∑ _F∈bad,(1 :ℕ) := by simp
     _ ≤ ∑ F∈bad,jetTotalDegree F :=
       Finset.sum_le_sum fun F hF=>(Finset.mem_filter.mp hF).2.1
     _≤jetTotalDegree Q :=
       sum_weightedTotalDegree_le_of_prod_dvd jetDegreeWeight bad id hQ.1 hprod
-    _≤small.B:=hQ.2.1
-  have hfield :small.B≤Nat.card K:= by
+    _≤199:=hQ.2.1
+  have hfield :199≤Nat.card K:= by
     rw [Nat.card_eq_fintype_card]
-    exact (show small.B≤Fintype.card Node by rw [IRSProfile.card_index]; decide).trans
+    exact (show 199≤Fintype.card Node by rw [IRSProfile.card_index]; decide).trans
       (Fintype.card_le_of_injective node node.injective)
   let blocked (F:Equation) :Submodule K S :=
     ((Ideal.span ({F} : Set Equation)).restrictScalars K).comap S.subtype

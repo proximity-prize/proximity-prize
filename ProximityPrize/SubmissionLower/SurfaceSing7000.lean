@@ -4171,4 +4171,3 @@ theorem exists_snc_base_with_cyclic_quotient_cover
 end SingularityClassification
 
 end SurfaceSing7000
-

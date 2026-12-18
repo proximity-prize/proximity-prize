@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179264 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179215 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -115,8 +115,8 @@ theorem columns_card:jetColumns24000.card = Part41.supportSize:=
 
 def dim (w:Word) (i:ℕ):=Module.finrank GenericField (Part21.U w i)
 
-theorem strong_source_mass (w:Word) :
-    857501823622682453 ≤ Part41.prefixMass (dim w) Part21.layers:=by
+theorem source_mass (w:Word) :
+    Part41.sourceMass ≤ Part41.prefixMass (dim w) Part21.layers:=by
   have h:Part41.prefixMass (dim w) Part21.layers =
       ∑ i ∈ Icc 1 Part21.layers,dim w i:=by
     unfold Part41.prefixMass
@@ -132,29 +132,18 @@ theorem strong_source_mass (w:Word) :
     · intro i _
       rfl
   rw [h]
-  have h := (Part21.bank_rank w).trans (Part21.bank_le_layers w)
-  unfold Part21.sourceNeed Part21.width at h
-  unfold dim
-  omega
+  exact Part21.layer_mass w
 
-theorem source_mass (w:Word) :
-    Part41.sourceMass ≤ Part41.prefixMass (dim w) Part21.layers:=
-  le_trans (by decide) (strong_source_mass w)
-
-theorem strong_shifted_mass (w:Word) :
-    857501823622682453 ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=by
-  have h:=strong_source_mass w
+theorem shifted_mass_fixed (w:Word) :
+    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 91409,dim w (14+i+1):=by
+  have h:=source_mass w
   unfold Part41.prefixMass at h
-  rw [show Part21.layers = 14+92299 by rfl,sum_range_add] at h
+  rw [show Part21.layers = 14+91409 by rfl,sum_range_add] at h
   refine h.trans (Nat.add_le_add_right ?_ _)
   calc
     _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
       sum_le_sum fun i _ => Part21.dim_le w (i+1)
     _ = 14*Part27.sourceSize:=by rw [sum_const,card_range,smul_eq_mul]
-
-theorem shifted_mass_fixed (w:Word) :
-    Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=
-  le_trans (by decide) (strong_shifted_mass w)
 
 /-- A retention test on bounded generators suffices. This extends it to
 the full rational span and does not attach physical weights to that span. -/
@@ -246,7 +235,7 @@ def prefixLayers (hE:Early w E) (hn:E ≠ 0) (ht:1 ≤ Part27.wd Part27.topExp E
     intro i j hij
     exact Part21.nested w (show 14+i+1 ≤ 14+j+1 by omega)
   size k:=Part21.dim_le w _
-  supply:= ⟨92299,shifted_mass_fixed w⟩
+  supply:= ⟨91409,shifted_mass_fixed w⟩
   divisible:=by
     intro k W hW
     simpa only [show 14+k+1-14 = k+1 by omega] using hE.span (14+k+1) hW

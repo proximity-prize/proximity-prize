@@ -292,7 +292,7 @@ private theorem simple_segment {b j:ℕ} {d:ℕ → ℕ} (hd:Caps b j d)
   rw [eq] at hi
   exact (Nat.le_add_right _ _).trans hi
 
-theorem stop_segment {b j:ℕ} {d:ℕ → ℕ} (hd:Caps b j d)
+private theorem stop_segment {b j:ℕ} {d:ℕ → ℕ} (hd:Caps b j d)
     (r:ℕ) (hr:32160 < (r+1)*b ∨ 13920 < (r+1)*j) (n:ℕ) :
     Part41.prefixMass d n ≤ Part41.prefixMass d r:=by
   induction n with

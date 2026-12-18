@@ -194,7 +194,7 @@ open scoped Polynomial BigOperators
 open K1_13_4_3_1 (coeff_scalar support_seed weight_shift)
 open K1_13_4_3 (coeff_eq_zero_of_lowerOrder)
 def weightAt (h : ℕ) (a : SeedVar →₀ ℕ) : ℕ :=
-  (3*h) * a none + 48243 * a.some.degree
+  (3*h) * a none + 48651 * a.some.degree
 theorem weightAt_add (h : ℕ) (a b : SeedVar →₀ ℕ) :
     weightAt h (a+b) = weightAt h a + weightAt h b := by
   simp only [weightAt, Finsupp.add_apply, Finsupp.some_add, map_add, Nat.mul_add]
@@ -281,8 +281,8 @@ structure Profile where
   rank : ℕ
   positive : 0 < 3*height
   top : (3*height)*54156843732223125 < rank
-  fixB : 48243*(19101*21445461275685) < rank*75
-  fixJ : 48243*(19101*6053692758425) < rank*22
+  fixB : 48651*(19101*21445461275685) < rank*75
+  fixJ : 48651*(19101*6053692758425) < rank*22
   moveB : (3*height)*(19101*21445461275685) < rank*8
   moveJ : (3*height)*(19101*6053692758425) < rank*3
   moveS : (3*height)*1370470749681553050 < rank*26
@@ -369,7 +369,7 @@ theorem telescope (w : I → K) (Γ : Finset K) (s : K → (Polynomial K)) (P : 
         (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
     have heq : (fun i => boundary P.H.natDegree t (e i).val) = fun i => (b i).val := funext he
     rwa [heq]
-def reserveCost (moving : Bool) : ℕ := if moving then (3*cfg.height) else 48243
+def reserveCost (moving : Bool) : ℕ := if moving then (3*cfg.height) else 48651
 def layerPower (e t : ℕ) : ℕ := 1 + (cfg.cut - t) / e
 private theorem choose_coordinate {moving : Bool} {A : Finset GenericRow}
     (hA : FactorsFor moving A) {F f : GenericRow} (hF : F ≠ 0) (hcap : Caps secondBox F)
@@ -728,7 +728,7 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
       cfg.rank * (factorProduct A).weightedTotalDegree v ≤
         reserveCost cfg moving * ∑ x ∈ Low6969FatQuotient.axisBox,
           (V - Low6969FatQuotient.axisWeight v x) :=
-    axis_resource cfg (by cases moving; exact (by decide : 0 < 48243); exact cfg.positive) (product_ne_zero hA) hr hb
+    axis_resource cfg (by cases moving; exact (by decide : 0 < 48651); exact cfg.positive) (product_ne_zero hA) hr hb
       (hdiv moving A hA hcomm) v V hc
   have hbcap (R : GenericRow) (h : Caps27 secondBox R) :
       R.weightedTotalDegree Low6969FatQuotient.totalAxis ≤ 6820 := h.1.1
@@ -745,8 +745,8 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     have hji := hbound false A hA hcomm _ _ hjcap
     rw [total_room] at hbt
     rw [index_room] at hji
-    change cfg.rank * jetTotal (factorProduct A) ≤ 48243 * (19101 * 21445461275685) at hbt
-    change cfg.rank * jetIndex (factorProduct A) ≤ 48243 * (19101 * 6053692758425) at hji
+    change cfg.rank * jetTotal (factorProduct A) ≤ 48651 * (19101 * 21445461275685) at hbt
+    change cfg.rank * jetIndex (factorProduct A) ≤ 48651 * (19101 * 6053692758425) at hji
     have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.fixB)
     have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.fixJ)
     exact ⟨by omega, by omega⟩
