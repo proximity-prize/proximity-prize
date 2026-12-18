@@ -422,3 +422,5 @@ end Koala7000.ProfileList
 end
 
 end Z7000KListCore
+
+#print axioms Koala7000.ProfileList.scalar_list_of_interpolation

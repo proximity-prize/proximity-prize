@@ -126,3 +126,4 @@ theorem one_plan85 {m u:ℕ} {r:Shape} (ws:List Cell85)
   exact ok_rows85 h (Nat.zero_le j) (by omega)
 end
 end Koala6979.Part41
+

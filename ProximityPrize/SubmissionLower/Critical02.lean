@@ -210,9 +210,9 @@ theorem retained_groups (h:Part19.Messages6979 w Γ s)
 section Ledger
 
 def baseFee (g:Jets):=
-  1966000000000000 * ((shape4 g).b + 5*(shape4 g).j) / 121
+  Part28.pointBase (shape4 g).b (shape4 g).j
 
-def extraFee (g:Jets):=478500000000000 * ν g / 63
+def extraFee (g:Jets):=660000000000000 * ν g / 63
 
 def rate (w:Word) (g:Jets):=
   baseFee g + if delay w g ≤ 89 then extraFee g else 0
@@ -290,9 +290,7 @@ theorem assemble (h:Part19.Messages6979 w Γ s)
     merge:=B.merge
     base:=baseFee
     extra:=extraFee
-    base_rate:=fun g _ => by
-      rw [Nat.mul_comm]
-      exact Nat.div_mul_le_self _ _
+    base_rate:=fun g _ => Part28.pointBase_bound (shape4 g).b (shape4 g).j
     extra_rate:=fun g _ _ => by
       rw [Nat.mul_comm]
       exact Nat.div_mul_le_self _ _
@@ -448,7 +446,7 @@ end Cycle
 section Sites
 open Part23 (Slices Upper delta)
 
-def lambda:ℝ:=262144 * 132322 / 179273
+def lambda:ℝ:=262144 * 132616 / 179264
 
 theorem lambda_pos:0 < lambda:=by unfold lambda; norm_num
 
@@ -473,23 +471,23 @@ theorem pay_integral (h:Occupancy w Γ s) (sub:Δ ⊆ Γ)
 /-- The common set is recalculated after every restriction, and all
 weights may vary on that same subset. The scaled estimate in
 Part19.weighted_site keeps the coefficient of lambda while using
-132322 minus the common-hit count for the Taylor prefix. -/
+132616 minus the common-hit count for the Taylor prefix. -/
 theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
     {D:ℝ}
     (single:Δ.card ≤ 1 → ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤ lambda*D)
     (tests: ∀ i,miss w s Δ i →
       ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ) ≤
-        ((132322 - (Part19.commonHits w Δ s).card:ℕ):ℝ)*D) :
+        ((132616 - (Part19.commonHits w Δ s).card:ℕ):ℝ)*D) :
     ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤ lambda*D:=by
   by_cases hm:1 < Δ.card
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
-    let l:=132322 - (Part19.commonHits w Δ s).card
+    let l:=132616 - (Part19.commonHits w Δ s).card
     have hl:0 < l:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (h.common_le hm))
-    have hcast:179273 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
-        132322 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
+    have hcast:179264 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
+        132616 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
     have step:=hcast.trans (mul_le_mul_of_nonneg_left (tests i hi) (by norm_num))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179273 * (l:ℝ) by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179264 * (l:ℝ) by positivity)
     exact step.trans_eq (by unfold lambda; dsimp only [l]; ring)
   exact single (le_of_not_gt hm)
 
@@ -525,7 +523,7 @@ def SiteTests (V:Slices k A) (M:K → Ideal A) («Z» :Ideal A)
     (w:Word) (s:Messages) (L:Finset K) (r:K → ℕ) (t:ℕ):Prop:=
   (L.card ≤ 1 → Test V M «Z» L r 4) ∧
   ∀ i,miss w s L i → Test V M «Z» (hits w s L i) r
-    ((132322 - (Part19.commonHits w L s).card)*t)
+    ((132616 - (Part19.commonHits w L s).card)*t)
 
 theorem pay_curve (hm:Part19.Messages6979 w Δ s)
     (one:1 ∈ V.space 0) (hz: «Z».IsPrime) (hb:Upper V «Z» 1 B)
@@ -553,7 +551,7 @@ theorem pay_curve (hm:Part19.Messages6979 w Δ s)
         exact hno (by rw [card_le_one.mp hs a ha b hb']; exact hit)
       rw [he,sum_empty,Nat.cast_zero]
       exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hb.delta_nonneg)
-    have hl:0 < 132322 - (Part19.commonHits w Δ s).card:=
+    have hl:0 < 132616 - (Part19.commonHits w Δ s).card:=
       Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
     have h:=test_count one hz hb inj hp hi (filter_subset _ Δ) (Nat.mul_pos hl ht) (tests.2 i hi')
     rwa [Nat.cast_mul,mul_assoc] at h
@@ -1151,48 +1149,48 @@ def Through (V:Slices k A) (M:K → Ideal A) (p:ℕ)
     Layer («Z» ⊔ Ideal.span {y}) M Δ m next
 
 def Last (V:Slices k A) (M:K → Ideal A)
-    (C:Ideal A) (L:Finset K) (m:K → ℕ):=Test V M C L m 141900
+    (C:Ideal A) (L:Finset K) (m:K → ℕ):=Test V M C L m 139981
 
 /-- On the lower equation, the order at *each mark* flows through
 the two successive cuts. The divisor weights are used only by summation. -/
 theorem pay_last (one:1 ∈ V.space 0)
     (inj:Set.InjOn M (Δ:Set K)) (hp: ∀ a ∈ Δ,(M a).IsPrime)
-    {D:ℝ} (hb:Upper V J 2 (13072*D))
-    (h:Layer J M Δ (fun _ => 13072) (Through V M 137300 (Last V M))) :
-    (Δ.card:ℝ) ≤ D*137300*141900:=by
-  have ht:=pay_layer hb h (show (0:ℝ) ≤ 141900*137300 by norm_num)
-  have step: ((∑ _a ∈ Δ,13072:ℕ):ℝ) ≤ 141900*137300*(13072*D):=by
+    {D:ℝ} (hb:Upper V J 2 (10076*D))
+    (h:Layer J M Δ (fun _ => 10076) (Through V M 135961 (Last V M))) :
+    (Δ.card:ℝ) ≤ D*135961*139981:=by
+  have ht:=pay_layer hb h (show (0:ℝ) ≤ 139981*135961 by norm_num)
+  have step: ((∑ _a ∈ Δ,10076:ℕ):ℝ) ≤ 139981*135961*(10076*D):=by
     apply ht
     rintro «Z» hz L sub _ _ m ⟨y,hy,sy,_,layer⟩
     have hu:=shift_cut (d:=1) (hb.of_le hz.le) hz.isPrime hy
-      (by decide:0 < 137300) sy
+      (by decide:0 < 135961) sy
     rw [mul_assoc]
     refine pay_layer hu layer (by norm_num) ?_
     intro C hc N inc _ onC n hn
     exact test_count one hc.isPrime (hu.of_le hc.le) (inj.mono (inc.trans sub))
-      (fun a ha => hp a (sub (inc ha))) onC (Subset.refl N) (by decide:0 < 141900) hn
+      (fun a ha => hp a (sub (inc ha))) onC (Subset.refl N) (by decide:0 < 139981) hn
   rw [sum_const,smul_eq_mul,Nat.cast_mul,Nat.cast_ofNat] at step
   linarith only [step]
 
 def CurveEnd (V:Slices k A) (M:K → Ideal A) (w:Word) (s:Messages)
     (C:Ideal A) (L:Finset K) (m:K → ℕ):Prop:=
   SiteTests V M C w s L m 1 ∨
-    ((∀ a ∈ L,m a ≤ 4601) ∧ CurveSections w s L (delta V C 1))
+    ((∀ a ∈ L,m a ≤ 4021) ∧ CurveSections w s L (delta V C 1))
 
-/-- The length 4601 can be shared across branches of the pair. A
+/-- The length 4021 can be shared across branches of the pair. A
 continued curve uses its coefficient section and the integral occupancy. -/
 theorem pay_middle (hm:Part19.Messages6979 w Δ s)
     (one:1 ∈ V.space 0) (inj:Set.InjOn M (Δ:Set K))
     (hp: ∀ a ∈ Δ,(M a).IsPrime) (hb:Upper V J 2 B)
-    (h:Layer J M Δ (fun _ => 4601) (Through V M 137300 (CurveEnd V M w s))) :
-    (Δ.card:ℝ) ≤ (lambda/4601)*137300*B:=by
+    (h:Layer J M Δ (fun _ => 4021) (Through V M 135961 (CurveEnd V M w s))) :
+    (Δ.card:ℝ) ≤ (lambda/4021)*135961*B:=by
   have ht:=pay_layer hb h
-    (mul_nonneg lambda_pos.le (show (0:ℝ) ≤ 137300 by norm_num))
-  have step: ((∑ _a ∈ Δ,4601:ℕ):ℝ) ≤ lambda*137300*B:=by
+    (mul_nonneg lambda_pos.le (show (0:ℝ) ≤ 135961 by norm_num))
+  have step: ((∑ _a ∈ Δ,4021:ℕ):ℝ) ≤ lambda*135961*B:=by
     apply ht
     rintro «Z» hz L sub _ _ m ⟨y,hy,sy,_,layer⟩
     have hu:=shift_cut (d:=1) (hb.of_le hz.le) hz.isPrime hy
-      (by decide:0 < 137300) sy
+      (by decide:0 < 135961) sy
     rw [mul_assoc]
     refine pay_layer hu layer lambda_pos.le ?_
     intro C hc N inc _ onC n hn
@@ -1201,9 +1199,9 @@ theorem pay_middle (hm:Part19.Messages6979 w Δ s)
     rcases hn with site | ⟨bound,steps⟩
     · simpa only [Nat.cast_one,one_mul] using pay_curve (hm.mono hN) one hc.isPrime u
         (inj.mono hN) (fun a ha => hp a (hN ha)) onC (by decide:0 < 1) site
-    have hcount: ∑ a ∈ N,n a ≤ N.card * 4601:=by
+    have hcount: ∑ a ∈ N,n a ≤ N.card * 4021:=by
       simpa only [sum_const,smul_eq_mul] using
-        (sum_le_sum bound: ∑ a ∈ N,n a ≤ ∑ _a ∈ N,4601)
+        (sum_le_sum bound: ∑ a ∈ N,n a ≤ ∑ _a ∈ N,4021)
     have hx:= (Nat.cast_le (α:=ℝ)).mpr hcount
     rw [Nat.cast_mul,Nat.cast_ofNat] at hx
     have hz' :=pay_integral (occupancy hm) hN steps.1 steps.2
@@ -1242,7 +1240,7 @@ def Equations (V:Slices k A) (M:K → Ideal A) («Z» :Ideal A)
     (w:Word) (s:Messages) (L:Finset K) (t:ℕ):Prop:=
   (L.card ≤ 1 → Equation V M «Z» L 4) ∧
   ∀ i,miss w s L i → Equation V M «Z» (hits w s L i)
-    ((132322 - (Part19.commonHits w L s).card)*t)
+    ((132616 - (Part19.commonHits w L s).card)*t)
 
 theorem equations_tests (one:1 ∈ V.space 0)
     (hz: «Z».IsPrime) (hb:Upper V «Z» 1 B)
@@ -1294,7 +1292,7 @@ def DoubleSites (V:Slices k A) (M:K → Ideal A) (w:Word) (s:Messages)
     («Z» :Ideal A) (L:Finset K):Prop:=
   (L.card ≤ 1 → DoubleSite V M w s «Z» L 4) ∧
     ∀ i,miss w s L i → DoubleSite V M w s «Z» (hits w s L i)
-      (132322 - (Part19.commonHits w L s).card)
+      (132616 - (Part19.commonHits w L s).card)
 
 theorem pay_double (hm:Part19.Messages6979 w Δ s)
     (one:1 ∈ V.space 0) (inj:Set.InjOn M (Δ:Set K))
@@ -1320,7 +1318,7 @@ theorem pay_double (hm:Part19.Messages6979 w Δ s)
   have hw:=pay_weighted hm (fun _ => 1) (D:=lambda * delta V «Z» 2)
     (fun e => (hs e).elim) (by
       intro i hi
-      have hl:0 < 132322 - (Part19.commonHits w Δ s).card:=
+      have hl:0 < 132616 - (Part19.commonHits w Δ s).card:=
         Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
       simpa only [hits,sum_const,smul_eq_mul,mul_one] using
         oneStep _ (filter_subset _ Δ) _ hl (h.2 i hi))
@@ -1330,8 +1328,8 @@ def SurfaceEnd (V:Slices k A) (M:K → Ideal A) (w:Word) (s:Messages)
     (J:Ideal A) (Δ:Finset K) (u:A) (select:Ideal A → Prop):Prop:=
   ∀ «Z» :Ideal A,J.IsMinimalPrime «Z» → u ∉ «Z» → select «Z» →
     ∀ L ⊆ Δ,L.Nonempty → (∀ a ∈ L,«Z» ≤ M a) →
-      SurfaceSections w s L (133500 * delta V «Z» 2) ∨
-        (3801 ≤ cycleWeight J «Z» ∧ DoubleSites V M w s «Z» L)
+      SurfaceSections w s L (132616 * delta V «Z» 2) ∨
+        (3346 ≤ cycleWeight J «Z» ∧ DoubleSites V M w s «Z» L)
 
 /-- Continual components and components of high length are counted
 in the same saturated divisor, with their original local lengths. -/
@@ -1342,7 +1340,7 @@ theorem pay_first (hm:Part19.Messages6979 w Δ s)
     (inc: ∀ a ∈ Δ,∃ «Z»,J.IsMinimalPrime «Z» ∧ select «Z» ∧ «Z» ≤ M a)
     (hu: ∀ a ∈ Δ,u ∉ M a)
     (h:SurfaceEnd V M w s J Δ u select) :
-    (Δ.card:ℝ) ≤ lambda^2/3801 * B:=by
+    (Δ.card:ℝ) ≤ lambda^2/3346 * B:=by
   refine cycle_pay hb M u select inc hu (by positivity) ?_
   intro «Z» hz ho sel L sub ne onZ
   have hZ:=hb.of_le hz.le
@@ -1357,7 +1355,7 @@ theorem pay_first (hm:Part19.Messages6979 w Δ s)
   · have h' :=pay_double (hm.mono sub) one (inj.mono sub) (fun a ha => hp a (sub ha))
       hz.isPrime hZ onZ sites
     refine h'.trans (mul_le_mul_of_nonneg_right ?_ hZ.delta_nonneg)
-    have hn: (3801:ℝ) ≤ cycleWeight J «Z» :=by exact_mod_cast high
+    have hn: (3346:ℝ) ≤ cycleWeight J «Z» :=by exact_mod_cast high
     unfold lambda
     linarith only [hn]
 
@@ -1425,29 +1423,29 @@ structure Bank (Γ seed:Finset K) (s:Messages) where
   hb:h.totalDegree ≤ 338
   hj:idx h ≤ 101
   contact: ∀ a ∈ Γ \ seed,h ∉ Proof04.mark3 (extend (s a)) →
-    r ∈ Proof04.mark3 (extend (s a)) ^ 13072
+    r ∈ Proof04.mark3 (extend (s a)) ^ 10076
 
 variable {seed:Finset K} {F W:Row 4} {b j:ℕ}
 
 def Bank.u (A:Bank Γ seed s):=Proof04.lowerProduct A.r A.h
 
 theorem Bank.sizes (A:Bank Γ seed s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 214564236 ∧ idx A.u ≤ 72390274:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 213551588 ∧ idx A.u ≤ 72087676:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 def Marked (s:Messages) (F:Row 4) (u:Three) (a:K):Prop:=
   graph F ≤ at5 s a ∧ rowMap (liftRow (slope F)) ∉ at5 s a ∧
-    up (up u) ∈ at5 s a ^ 13072 ∧
+    up (up u) ∈ at5 s a ^ 10076 ∧
     ∃ «Z» ∈ (divisor F u).minimalPrimesFinset,«Z» ≤ at5 s a
 
 theorem Bank.marked (A:Bank Γ seed s) {a:K} (ha:a ∈ Γ \ seed)
     (here:atJet F (extend (s a)) = 0)
     (reg:atJet (slope F) (extend (s a)) ≠ 0) :
     Marked s F A.u a:=by
-  have ho:A.u ∈ Proof04.mark3 (extend (s a)) ^ 13072:=by
+  have ho:A.u ∈ Proof04.mark3 (extend (s a)) ^ 10076:=by
     unfold Bank.u Proof04.lowerProduct
     have hc:=A.contact a ha
-    generalize (13072:ℕ) = n at hc ⊢
+    generalize (10076:ℕ) = n at hc ⊢
     exact Proof04.lower_product_order hc
   have he:rowMap (liftRow (slope F)) ∉ at5 s a:=by
     rw [row5,atJet_liftRow]
@@ -1455,8 +1453,8 @@ theorem Bank.marked (A:Bank Γ seed s) {a:K} (ha:a ∈ Γ \ seed)
   refine ⟨Proof04.sat_le (prime5 _ _) he ?_,he,
     ?_⟩
   swap
-  · have hn:1 ≤ (13072:ℕ):=by decide
-    generalize (13072:ℕ) = n at ho hn ⊢
+  · have hn:1 ≤ (10076:ℕ):=by decide
+    generalize (10076:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn here reg ho
   rw [Part23.pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,
     Ideal.span_singleton_le_iff_mem,row5,row5,atJet_liftRow]
@@ -1472,7 +1470,7 @@ theorem Bank.upper (A:Bank Γ seed s)
     let j:=idx (rowMap F)
     (graph F).IsPrime ∧
     Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j) ∧
-    Upper (chartSlices GenericField hb hj) (divisor F A.u) 2 (13072 * Proof04.R₀ b j):=by
+    Upper (chartSlices GenericField hb hj) (divisor F A.u) 2 (10076 * Proof04.R₀ b j):=by
   have ht' :0 < (rowMap F).degreeOf 3:=by rw [Proof04.rowMap_deg]; exact ht
   have hd:rowMap F ∣ Part21.generic W:=
     map_dvd Part25.nativeRow ((dvd_pow_self F (by decide:293 ≠ 0)).trans dvd)
@@ -1501,9 +1499,9 @@ theorem Bank.upper (A:Bank Γ seed s)
 
 /-- Paid graph incidences before the singular part. -/
 def graphPrice (b j:ℕ):=
-  max (8*(133500:ℝ)^2*Proof04.Z b j)
-    (Proof04.R₀ b j*137300*141900 +
-      (lambda^2/3801+lambda/4601*137300)*(133500*Proof04.Z b j))
+  max (8*(132616:ℝ)^2*Proof04.Z b j)
+    (Proof04.R₀ b j*135961*139981 +
+      (lambda^2/3346+lambda/4021*135961)*(132616*Proof04.Z b j))
 
 def throughSurface (J:Ideal Five) (sel:Ideal Five → Prop) (s:Messages) (a:K):Prop:=
   ∃ «Z»,J.IsMinimalPrime «Z» ∧ sel «Z» ∧ «Z» ≤ at5 s a
@@ -1513,18 +1511,18 @@ first two stages is tested again on the lower equation. -/
 def GraphTests (w:Word) (s:Messages) (Δ:Finset K) (F:Row 4) (u:Three)
     (hb:2 ≤ b) (hj:3 ≤ j):Prop:=
   let V:=chartSlices GenericField hb hj
-  ∃ x:Five,Shift V x 133500 ∧ (∀ a ∈ Δ,x ∈ at5 s a) ∧
-    (x ∈ graph F → Solid w s Δ (133500^2 * delta V (graph F) 3)) ∧
+  ∃ x:Five,Shift V x 132616 ∧ (∀ a ∈ Δ,x ∈ at5 s a) ∧
+    (x ∈ graph F → Solid w s Δ (132616^2 * delta V (graph F) 3)) ∧
     (x ∉ graph F →
       let J:=graph F ⊔ Ideal.span {x}
       ∃ (sel:Ideal Five → Prop) (middle:K → Prop),
         let first:=Δ.filter (throughSurface J sel s)
         let rest:=Δ \ first
         SurfaceEnd V (at5 s) w s J first (rowMap (liftRow (slope F))) sel ∧
-        Layer J (at5 s) (rest.filter middle) (fun _ => 4601)
-          (Through V (at5 s) 137300 (CurveEnd V (at5 s) w s)) ∧
-        Layer (divisor F u) (at5 s) (rest \ rest.filter middle) (fun _ => 13072)
-          (Through V (at5 s) 137300 (Last V (at5 s))))
+        Layer J (at5 s) (rest.filter middle) (fun _ => 4021)
+          (Through V (at5 s) 135961 (CurveEnd V (at5 s) w s)) ∧
+        Layer (divisor F u) (at5 s) (rest \ rest.filter middle) (fun _ => 10076)
+          (Through V (at5 s) 135961 (Last V (at5 s))))
 
 theorem splitCard {L T:Finset K} (sub:T ⊆ L) :
     (L.card:ℝ) = (T.card:ℝ) + ((L \ T).card:ℝ):=by
@@ -1536,7 +1534,7 @@ theorem graph_payment (hm:Part19.Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) {u:Three}
     (hp: (graph F).IsPrime)
     (hg:Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j))
-    (hd:Upper (chartSlices GenericField hb hj) (divisor F u) 2 (13072 * Proof04.R₀ b j))
+    (hd:Upper (chartSlices GenericField hb hj) (divisor F u) 2 (10076 * Proof04.R₀ b j))
     (inc: ∀ a ∈ Δ,Marked s F u a)
     (tests:GraphTests w s Δ F u hb hj) :
     (Δ.card:ℝ) ≤ graphPrice b j:=by
@@ -1550,8 +1548,8 @@ theorem graph_payment (hm:Part19.Messages6979 w Δ s)
     exact h.trans (mul_le_mul_of_nonneg_left hg.delta_le (by norm_num))
   apply le_max_of_le_right
   let J:=graph F ⊔ Ideal.span {x}
-  have hJ:Upper V J 2 (133500 * Proof04.Z b j):=by
-    have hu:=shift_cut (d:=2) hg hp hx (by decide:0 < 133500) sx
+  have hJ:Upper V J 2 (132616 * Proof04.Z b j):=by
+    have hu:=shift_cut (d:=2) hg hp hx (by decide:0 < 132616) sx
     exact fun a ha => (hu a ha).trans (mul_le_mul_of_nonneg_left hg.delta_le (by norm_num))
   obtain ⟨sel,middle,hs,hc,hl⟩:=proper hx
   let first:=Δ.filter (throughSurface J sel s)
@@ -2360,8 +2358,7 @@ variable {seed:Finset K} {F Q:Row 4} {b j:ℕ}
 
 theorem min_fee (hb:0 < (shape4 g).b):1000000000000 ≤ rate w g:=by
   refine le_trans ?_ (Nat.le_add_right (baseFee g) _)
-  unfold baseFee
-  omega
+  exact Part28.pointBase_min hb
 
 theorem small_fee (hb:0 < (shape4 g).b) (hc: (shape4 g).b ≤ 338) :
     «Y» (shape4 g).b ≤ (rate w g:ℝ):=by
@@ -2566,8 +2563,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34377 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179273 M Γ),1 ≤ M.overhead → M.overhead ≤ 1250 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34687 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179264 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -2580,7 +2577,7 @@ theorem geometric (h:LocalInput):Join03.GeometricInput:=by
   intro u del M Γ F lo hi hm occ pole al res R hp H full S hs hc
   exact populate hm hp full hs hc (h u del M Γ F lo hi hm occ pole al res R hp H full S hs hc)
 
-theorem low_window (h:LocalInput):Part01.WindowBound 1 1250 274666745780426394:=by
+theorem low_window (h:LocalInput):Part01.WindowBound 1 975 274666745780426394:=by
   intro u del M Γ F lo hi
   exact (Join03.low (geometric h) u del M Γ F lo hi).trans (by decide)
 

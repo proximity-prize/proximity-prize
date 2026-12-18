@@ -1,6 +1,10 @@
 import ProximityPrize.SubmissionLower.CascadePair7014
 import ProximityPrize.SubmissionLower.MiddleBanks7000Core
 
+/- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
+jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.18 cover separately
+budgets static content and the remaining moving degrees. -/
+
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -171,16 +175,16 @@ lemma leCap4_qHat_le (q1 Xstar : Cap4) : leCap4 (qHat q1 Xstar) q1 := by
 /-- Tier parameters `(tA, tB1, tB2, mB1, mB2, excHi)` matching `Anchor25QCertTypes.tierBankLo/Hi`.
 Each tier bank `(D, w, u, A)` yields partner cap `((D + m_d, w + m_w, u + m_u, w + m_w), A + m_a)`
 matching `TriWeightedAmbient (D + d) (w + r) (w + r) (u + h) (A + a - 1)`. -/
-def isHiWindow (W : WindowCert) : Bool := decide (2851 ≤ W.lo)
+def isHiWindow (W : WindowCert) : Bool := decide (2801 ≤ W.lo)
 
 def tierABank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (274, 90, 42, 8400000) else (210, 71, 31, 4000000)
+  if isHiWindow W then (274, 91, 42, 2000000) else (210, 71, 31, 4000000)
 
 def tierB1Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (390, 116, 53, 12000000) else (360, 108, 48, 5400000)
+  if isHiWindow W then (390, 116, 53, 2000000) else (360, 108, 48, 5400000)
 
 def tierB2Bank (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
-  if isHiWindow W then (358, 122, 55, 12000000) else (265, 92, 39, 4000000)
+  if isHiWindow W then (358, 122, 55, 6000000) else (265, 92, 39, 4000000)
 
 def tierB1Max (W : WindowCert) : Class4 :=
   if isHiWindow W then ((4, 2, 1, 2), 398) else ((5, 2, 1, 2), 398)
@@ -261,10 +265,9 @@ def penCoord (W : WindowCert) (i : Fin 4) (x : ℕ) : ℕ :=
     (c ⟨j.1 + 2, by omega⟩ i.castSucc - c ⟨j.1 + 1, by omega⟩ i.castSucc) *
       (coord5 (cur ⟨j.1 + 1, by omega⟩) i.castSucc - x)
 
-/-- A conditional cap on the second argument of the stage-one mixed intersection.
-When a surviving divisor has u-degree at least two, each copy accounts for
-d,t,u,w degrees of at least 2,2,2,4, independently of the box. -/
-def cutLevel (W : WindowCert) : ℕ := if isHiWindow W then 3 else 2
+/-- A surviving divisor of u-degree at least c contributes at least
+(c,c,c,2c) in the chamber. -/
+def cutLevel (W : WindowCert) : ℕ := if isHiWindow W then 3 else 1
 
 def cutPoint (W : WindowCert) : Cap4 :=
   (cutLevel W, cutLevel W, cutLevel W, 2 * cutLevel W)
@@ -1085,8 +1088,8 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   let r9 := W.ones ⟨9, by decide⟩
   let c2 := cap4OfRow r2.D r2.w r2.t r2.u
   let W8 := r8.S * T7000 + W.hi * (r8.D + r8.w)
-  let hMax := if isHiWindow W then 4250000 else 3905000
-  let dMax := if isHiWindow W then 31 else 28
+  let hMax := if isHiWindow W then 4400000 else 3920000
+  let dMax := if isHiWindow W then 32 else 28
   let wMax := if isHiWindow W then 10 else 9
   let uMax := if isHiWindow W then 4 else 3
   -- Static weight caps for `H0` and `H1`:
@@ -1111,7 +1114,7 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   decide (u1.1.1 ≤ c2.1 ∧ u1.1.2.1 + 1 ≤ c2.2.1 ∧ u1.1.2.2.1 + 1 ≤ c2.2.2.1 ∧
     u1.1.2.2.2 + 1 ≤ c2.2.2.2 ∧ u1.2 ≤ r2.A) &&
   -- LO/HI window boundary & Anchor25Q ceiling bounds from row 8 (`g = 8`) + row 9 (`g = 1`, `A ≤ 398`):
-  decide (1251 ≤ W.lo ∧ W.hi ≤ 3476 ∧ (W.hi ≤ 2850 ∨ 2851 ≤ W.lo)) &&
+  decide (976 ≤ W.lo ∧ W.hi ≤ 3607 ∧ (W.hi ≤ 2800 ∨ 2801 ≤ W.lo)) &&
   decide (r8.D / 9 ≤ dMax ∧ r8.w / 9 ≤ wMax ∧ r8.u / 9 ≤ uMax ∧ r9.A / 2 ≤ 398 ∧
     (W8 - 1) / 9 ≤ hMax ∧ u9.2 ≤ 398) &&
   -- `pairGuardsBool` on stages 1..9:
@@ -1130,5 +1133,34 @@ def reverseGuardsBool (W : WindowCert) : Bool :=
   pairGuardsBool k u9 (tierPartnerCap (tierABank W) u9) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
   pairGuardsBool k (tierB1Max W) (tierPartnerCap (tierB1Bank W) (tierB1Max W)) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g &&
   pairGuardsBool k tierB2Max (tierPartnerCap (tierB2Bank W) tierB2Max) C0 W.h0.A W.h0.g C1 W.h1.A W.h1.g
+
+
+/-- Change the geometric caps used by the pair estimate after removing static content.
+The degrees in z and the two Hasse orders stay unchanged. -/
+def movingRow (r : BankRow) (c : Cap4) : BankRow :=
+  { r with D := c.1, t := c.2.1, u := c.2.2.1, w := c.2.2.2 }
+
+def movingWindow (W : WindowCert) (a b : Cap4) : WindowCert :=
+  { W with h0 := movingRow W.h0 a, h1 := movingRow W.h1 b }
+
+/-- Each allowed split of the two auxiliary donors admits a price certificate.
+The box checker includes a fixed charge for its moving comparison caps. Replace
+that charge by the one for the static caps when comparing with the total budget. -/
+def PriceCover (W : WindowCert) (budget : ℕ) : Prop :=
+  ∀ (s₀ m₀ s₁ m₁ : Cap4),
+    Chamber4 s₀ → Chamber4 m₀ → Chamber4 s₁ → Chamber4 m₁ →
+    leCap4 (addCap4 s₀ m₀) (rowClass4 W.h0).1 →
+    leCap4 (addCap4 s₁ m₁) (rowClass4 W.h1).1 →
+    ∃ (a b f g : Cap4) (limit : ℕ),
+      let V := movingWindow W a b
+      leCap4 s₀ f ∧ leCap4 s₁ g ∧
+      leCap4 m₀ (rowClass4 V.h0).1 ∧ leCap4 m₁ (rowClass4 V.h1).1 ∧
+      Chamber4 f ∧ Chamber4 g ∧ f.1 < p7000 ∧ g.1 < p7000 ∧
+      fixedCostNat (b7000 + V.hi) V.ones f g + limit ≤
+        budget + fixedCostNat (b7000 + V.hi) V.ones (rowClass4 V.h0).1 (rowClass4 V.h1).1 ∧
+      reverseGuardsBool V = true ∧
+      ∀ {Xstar : Cap4}, Chamber4 Xstar →
+        leCap4 Xstar (curOfOnes V.ones ⟨1, by decide⟩).1 →
+        reverseExpr (priceAt V Xstar) Xstar ≤ (limit : ℤ)
 
 end Koala7014.ReverseCheck

@@ -66,3 +66,4 @@ theorem full_fee85 (u:ℕ) (v:Shape) (fees:Fees85 u v):
 end Retained
 end
 end Koala6979.Proof07
+

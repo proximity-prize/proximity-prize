@@ -601,9 +601,9 @@ structure DeletionData (I:Finset ι) where
   jsum: (∑ i ∈ I,j i) ≤ 146
   massBound: (10 * 131^3) * (∑ i ∈ I,(b i + 5*j i)*(mass-delay i*sourceSize))
     ≤ 81 * 101794^5
-  baseRate: ∀ i ∈ I,121 * base i ≤ 1966000000000000 * (b i + 5*j i)
+  baseRate: ∀ i ∈ I,121 * base i ≤ 1860000000000000 * (b i + 5*j i)
   extraRate: ∀ i ∈ I,delay i ≤ 89 →
-    63 * extra i ≤ 478500000000000 * (b i + 5*j i)
+    63 * extra i ≤ 660000000000000 * (b i + 5*j i)
 
 namespace DeletionData
 
@@ -628,13 +628,13 @@ theorem slow_budget: (∑ i ∈ D.slow,(D.b i + 5*D.j i)) ≤ 94:=by
   omega
 
 theorem price_sum: (∑ i ∈ I,D.fee i) ≤ delBudget:=by
-  have base:121 * (∑ i ∈ I,D.base i) ≤ 1966000000000000 * 1068:=by
+  have base:121 * (∑ i ∈ I,D.base i) ≤ 1860000000000000 * 1068:=by
     have h:=sum_le_sum D.baseRate
     rw [← mul_sum,← mul_sum,sum_add_distrib,← mul_sum] at h
     have hb:=D.bsum
     have hj:=D.jsum
     omega
-  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 478500000000000 * 94:=by
+  have extra:63 * (∑ i ∈ D.slow,D.extra i) ≤ 660000000000000 * 94:=by
     refine le_trans ?_ (Nat.mul_le_mul_left _ D.slow_budget)
     rw [mul_sum,mul_sum]
     exact sum_le_sum fun i hi =>

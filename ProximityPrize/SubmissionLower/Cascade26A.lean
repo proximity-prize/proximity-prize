@@ -2,9 +2,13 @@ import ProximityPrize.SubmissionLower.ReverseCheck7014
 import ProximityPrize.SubmissionLower.MiddleBanks7000
 import ProximityPrize.SubmissionLower.Anchor25Q
 
+/- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
+jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.18 cover separately
+budgets static content and the remaining moving degrees. -/
+
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 8000000
 set_option maxRecDepth 56000
 set_option backward.isDefEq.respectTransparency false
 
@@ -12,7 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 # Stage-1 Reverse Cofactor Assignment & 3-Tier Terminal Cascade (`Cascade26A.lean`)
 
 Formalizes the 10-row 4-cap reverse cofactor assignment bound (`thm:reverse`) and zero-knapsack
-3-tier terminal closure for KoalaBear 70.17 bits (`T = 179273`, `1251 ≤ M.overhead ≤ 3476`),
+3-tier terminal closure for KoalaBear 70.18 bits (`T = 179264`, `976 ≤ M.overhead ≤ 3607`),
 parameterized by `Koala7014.IsolatedJet22J.IsolatedJet22JSpec7014`:
 
 1. Exact 5-coordinate polynomial cap `exactClass4` (additive on nonzero products via `exactCap4_mul`
@@ -24,7 +28,7 @@ parameterized by `Koala7014.IsolatedJet22J.IsolatedJet22JSpec7014`:
 3. Main theorem `cascade_reverse_bound`: strips static content `(S0_stat, S1_stat)` from `(H0, H1)`,
    factors `F_one 0`, splits `Γ_clean` by priority into `Γ_early` (Stage-1 cofactor `P = F_one 1 / D^2`
    and `hasseZ4 1 P` via `cascade_pair_bound_mat`) and `Γ_late` (stages `2..9` + 3-tier terminal
-   zero-knapsack excess via `le_termExcessAux`), proving `(Γ.card : ℤ) ≤ reverseExpr (priceAt W Xstar) Xstar ≤ budget`.
+   zero-knapsack excess via `le_termExcessAux`), with separate geometric caps for the two stripped factors.
 -/
 
 namespace Koala7000.Cascade26A
@@ -783,15 +787,15 @@ private lemma prep_anchor25q_source2 {k : ℕ} (hk2 : 2 ≤ k)
   · rw [exactClass4, MvPolynomial.degreeOf_eq_sup]
     exact hsup_match (fun s => s 3) (fun s => s 3) (fun _ => rfl) (fun _ _ => rfl)
 
-/-- **Terminal Moving Positive-`E` Partner (LO Band `1251 ≤ m ≤ 2850`):**
+/-- **Terminal Moving Positive-`E` Partner (LO Band `976 ≤ m ≤ 2800`):**
 Wraps `Anchor25Q.anchor_25q_lo_7014`, returning a coprime 4-cap partner of cap
 `tierPartnerCap (tierBankLo d w u) (exactClass4 θ)` with zero exception polynomials. -/
-theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 2850)
+theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 2800)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / 9 ≤ 28) (hw8 : w8 / 9 ≤ 9) (hu8 : u8 / 9 ≤ 3) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 9 ≤ 3910000)
+    (hD8 : D8 / 9 ≤ 28) (hw8 : w8 / 9 ≤ 9) (hu8 : u8 / 9 ≤ 3) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 9 ≤ 3930000)
     {θ : Poly4} (hθ_irr : Irreducible θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
     (hdvd8 : θ ^ 9 ∣ sourceToPoly4 P8) (hdvd9 : θ ^ 2 ∣ sourceToPoly4 P9) :
@@ -853,16 +857,16 @@ theorem anchor25q_partner_of_posE_prime_lo {u del} (M : P1.ModelAt 34669 u del) 
     change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
     rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
 
-/-- **Terminal Moving Positive-`E` Partner (HI Band `2851 ≤ m ≤ 3476`):**
+/-- **Terminal Moving Positive-`E` Partner (HI Band `2801 ≤ m ≤ 3607`):**
 Wraps `Anchor25Q.anchor_25q_hi_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` of cap `tierPartnerCap (tierBankHi d w u) (exactClass4 θ)`. -/
-theorem anchor25q_partner_of_posE_prime_hi {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 2851 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+theorem anchor25q_partner_of_posE_prime_hi {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 2801 ≤ M.overhead) (hhi : M.overhead ≤ 3607)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / 9 ≤ 31) (hw8 : w8 / 9 ≤ 10) (hu8 : u8 / 9 ≤ 4) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 9 ≤ 4260000)
+    (hD8 : D8 / 9 ≤ 32) (hw8 : w8 / 9 ≤ 10) (hu8 : u8 / 9 ≤ 4) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 9 ≤ 4410000)
     {θ : Poly4} (hθ_irr : Irreducible θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
     (hdvd8 : θ ^ 9 ∣ sourceToPoly4 P8) (hdvd9 : θ ^ 2 ∣ sourceToPoly4 P9) :
@@ -1010,8 +1014,8 @@ private lemma residual_bound (uB n0 n1 n2 n3 n4 e0 e1 e2 e3 e4 E x0 x1 x2 x3 x4 
     have m4 := Nat.mul_le_mul_left e4 h4
     omega
 
-private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
+theorem cascade_reverse_bound {u del} (M : P1.ModelAt 34687 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3607)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -1023,12 +1027,16 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
         (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
     (hP1_zero : ∀ idx (γ : K), γ ∈ Γ → ∀ s ≤ (W.ones idx).g,
       evalAt2 (sourceHasse2 0 s (P1 idx)) (M.label γ) (F.scalar γ) = 0)
-    {S0_stat S1_stat : Poly4} {H0' H1' : Poly5} {budget : ℕ}
+    {S0_stat S1_stat : Poly4} {H0' H1' : Poly5} {budget limit : ℕ}
+    {F0 F1 : Cap4} (hF0_ch : Chamber4 F0) (hF1_ch : Chamber4 F1)
+    (hF0_lt : F0.1 < p7000) (hF1_lt : F1.1 < p7000)
+    (hprice : fixedCostNat (b7000 + W.hi) W.ones F0 F1 + limit ≤
+      budget + fixedCostNat (b7000 + W.hi) W.ones (rowClass4 W.h0).1 (rowClass4 W.h1).1)
     (hS0_ne : S0_stat ≠ 0) (hS0_Z : IsZFree S0_stat)
-    (hS0_cap : HasCap4 S0_stat (cap4OfRow W.h0.D W.h0.w W.h0.t W.h0.u, 0))
+    (hS0_cap : HasCap4 S0_stat (F0, 0))
     (hS0_wt : TrueWeightLT S0_stat (b7000 + M.overhead.toNat) p7000)
     (hS1_ne : S1_stat ≠ 0) (hS1_Z : IsZFree S1_stat)
-    (hS1_cap : HasCap4 S1_stat (cap4OfRow W.h1.D W.h1.w W.h1.t W.h1.u, 0))
+    (hS1_cap : HasCap4 S1_stat (F1, 0))
     (hS1_wt : TrueWeightLT S1_stat (b7000 + M.overhead.toNat) p7000)
     (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
@@ -1046,7 +1054,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
     (hguards : reverseGuardsBool W = true)
     (hrev : ∀ {Xstar : Cap4}, Chamber4 Xstar →
       leCap4 Xstar (curOfOnes W.ones ⟨1, by decide⟩).1 →
-      reverseExpr (priceAt W Xstar) Xstar ≤ (budget : ℤ)) :
+      reverseExpr (priceAt W Xstar) Xstar ≤ (limit : ℤ)) :
     Γ.card ≤ budget := by
   classical
   set kM := b7000 + M.overhead.toNat
@@ -1069,7 +1077,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
   set c9 := c ⟨9, by decide⟩
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134547 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 134678 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
@@ -1099,25 +1107,25 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0 := fun γ hγ => by
     have hmem := Finset.mem_sdiff.mp hγ
     exact hH1_van γ hmem.1 fun h0 => hmem.2 (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hmem.1, h0⟩))
-  have hstat_s0 : (Γ_s0.card : ℚ) ≤ (cpConst kW : ℚ) * (C0.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 C0 : ℚ) := by
-    have h1 := static_surface_product_count M F hlo hhi hC0_ch hC0_ok.2.2.2.2 hS0_ne hS0_cap hS0_wt
+  have hstat_s0 : (Γ_s0.card : ℚ) ≤ (cpConst kW : ℚ) * (F0.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 F0 : ℚ) := by
+    have h1 := static_surface_product_count M F hlo hhi hF0_ch hF0_lt hS0_ne hS0_cap hS0_wt
       (Finset.filter_subset _ _) (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hS0_Z]; exact (Finset.mem_filter.mp hγ).2)
-    have hJnn : (0 : ℚ) ≤ (J4 C0 : ℚ) := by exact_mod_cast J4_nonneg hC0_ch
+    have hJnn : (0 : ℚ) ≤ (J4 F0 : ℚ) := by exact_mod_cast J4_nonneg hF0_ch
     have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
     have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
     exact h1.trans (add_le_add (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
       (mul_le_mul_of_nonneg_right hcsQ hJnn))
-  have hstat_s1 : (Γ_s1.card : ℚ) ≤ (cpConst kW : ℚ) * (C1.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 C1 : ℚ) := by
-    have h1 := static_surface_product_count M F hlo hhi hC1_ch hC1_ok.2.2.2.2 hS1_ne hS1_cap hS1_wt
+  have hstat_s1 : (Γ_s1.card : ℚ) ≤ (cpConst kW : ℚ) * (F1.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 F1 : ℚ) := by
+    have h1 := static_surface_product_count M F hlo hhi hF1_ch hF1_lt hS1_ne hS1_cap hS1_wt
       (Finset.filter_subset _ _) (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hS1_Z]; exact (Finset.mem_filter.mp hγ).2)
-    have hJnn : (0 : ℚ) ≤ (J4 C1 : ℚ) := by exact_mod_cast J4_nonneg hC1_ch
+    have hJnn : (0 : ℚ) ≤ (J4 F1 : ℚ) := by exact_mod_cast J4_nonneg hF1_ch
     have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
     have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
     exact h1.trans (add_le_add (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
       (mul_le_mul_of_nonneg_right hcsQ hJnn))
   have hstat_union : ((Γ_s0 ∪ Γ_s1).card : ℚ) ≤
-      (cpConst kW : ℚ) * ((C0.1 : ℚ) ^ 2 + (C1.1 : ℚ) ^ 2) +
-      (csConst kW : ℚ) * ((J4 C0 : ℚ) + (J4 C1 : ℚ)) := by
+      (cpConst kW : ℚ) * ((F0.1 : ℚ) ^ 2 + (F1.1 : ℚ) ^ 2) +
+      (csConst kW : ℚ) * ((J4 F0 : ℚ) + (J4 F1 : ℚ)) := by
     have hu : ((Γ_s0 ∪ Γ_s1).card : ℚ) ≤ (Γ_s0.card : ℚ) + (Γ_s1.card : ℚ) := by exact_mod_cast Finset.card_union_le _ _
     linarith only [hu, hstat_s0, hstat_s1]
   -- Step 3: Lift all 10 one-pole donors `P1 0..9` to `Poly4` and factor `F_one 0`.
@@ -1769,7 +1777,7 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
   set exA := tp.1
   set EB := tp.2
   have hW8_le_hi : ((W.ones ⟨8, by decide⟩).S * T7000 + M.overhead.toNat * ((W.ones ⟨8, by decide⟩).D + (W.ones ⟨8, by decide⟩).w) - 1) / 9 ≤
-      (if isHiWindow W then 4250000 else 3905000) := by
+      (if isHiWindow W then 4400000 else 3920000) := by
     have hmul : M.overhead.toNat * ((W.ones ⟨8, by decide⟩).D + (W.ones ⟨8, by decide⟩).w) ≤
         W.hi * ((W.ones ⟨8, by decide⟩).D + (W.ones ⟨8, by decide⟩).w) :=
       Nat.mul_le_mul_right _ hW_hi
@@ -1828,10 +1836,10 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
           (fun γ hγ => (Finset.mem_filter.mp (hsub hγ)).2) hvanG
           (fun γ hγ => hclean_H0 γ (Finset.mem_filter.mp (hsub hγ)).1)
           (fun γ hγ => hclean_H1 γ (Finset.mem_filter.mp (hsub hγ)).1)
-      -- Split LO (`W.hi ≤ 2850`) vs HI (`2851 ≤ W.lo`)!
+      -- Split LO (`W.hi ≤ 2800`) vs HI (`2801 ≤ W.lo`)!
       rcases hwin_bd.2.2 with hlo_win | hhi_win
-      · -- LO band (`1251 ≤ M.overhead ≤ 2850`, `isHiWindow W = false`, zero exceptions!):
-        have hM_hi_lo : M.overhead ≤ 2850 := by have := hW_hi; omega
+      · -- LO band (`976 ≤ M.overhead ≤ 2800`, `isHiWindow W = false`, zero exceptions!):
+        have hM_hi_lo : M.overhead ≤ 2800 := by have := hW_hi; omega
         have hnotHi : isHiWindow W = false := by
           unfold isHiWindow; rw [decide_eq_false_iff_not]; omega
         simp only [hnotHi, Bool.false_eq_true, ↓reduceIte] at h89_ok hW8_le_hi
@@ -1931,8 +1939,8 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
                 dsimp only [EB, tp, termParams]; exact (Nat.le_add_right _ _).trans (le_max_right _ _)
               exact_mod_cast hnat
             exact hcnt.trans (hstep1.trans (add_le_add le_rfl hEB2))
-      · -- HI band (`2851 ≤ M.overhead ≤ 3476`, `isHiWindow W = true`, `≤ 2` moving-value exceptions on `r=2,h=1,d≤5`!):
-        have hM_lo_hi : 2851 ≤ M.overhead := by have := hW_lo; omega
+      · -- HI band (`2801 ≤ M.overhead ≤ 3607`, `isHiWindow W = true`, `≤ 2` moving-value exceptions on `r=2,h=1,d≤5`!):
+        have hM_lo_hi : 2801 ≤ M.overhead := by have := hW_lo; omega
         have hIsHi : isHiWindow W = true := by unfold isHiWindow; rw [decide_eq_true_iff]; exact hhi_win
         simp only [hIsHi, ↓reduceIte] at h89_ok hW8_le_hi
         obtain ⟨Vs, G4, hVs_card, hVs_spec, hndG, hcapG, hvanG⟩ := anchor25q_partner_of_posE_prime_hi M F hM_lo_hi hhi
@@ -2471,17 +2479,18 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
     exact_mod_cast hnat
   have hfixed_le : ((Γ_s0 ∪ Γ_s1).card : ℚ) + ((P_zonly.biUnion Γ_θ).card : ℚ) +
       ((P_statLo.biUnion Γ_θ).card : ℚ) + ((P_movVal.biUnion Γ_θ).card : ℚ) ≤
-      (fixedCostNat kW W.ones C0 C1 : ℚ) := by
+      (fixedCostNat kW W.ones F0 F1 : ℚ) := by
     unfold fixedCostNat
-    have hJ0 : ((J4 C0).toNat : ℚ) = (J4 C0 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hC0_ch)
-    have hJ1 : ((J4 C1).toNat : ℚ) = (J4 C1 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hC1_ch)
+    have hJ0 : ((J4 F0).toNat : ℚ) = (J4 F0 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF0_ch)
+    have hJ1 : ((J4 F1).toNat : ℚ) = (J4 F1 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF1_ch)
     have hu0d : (u0.1.1 : ℚ) = ((W.ones 0).D : ℚ) := rfl
     have hp_eq : (p7000 : ℚ) = 2130706433 := rfl
     dsimp only [cap4OfRow]
     simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, hJ0, hJ1]
     simp only [sq, hu0d, hp_eq] at hstat_union hstatLo_cnt hmovVal_cnt
     linarith only [hstat_union, hzonly_cnt, hstatLo_cnt, hmovVal_cnt]
-  have hrev_leQ : (Γ.card : ℚ) ≤ (reverseExpr (priceAt W Xstar) Xstar : ℚ) := by
+  have hrev_leQ : (Γ.card : ℚ) + (fixedCostNat kW W.ones C0 C1 : ℚ) ≤
+      (reverseExpr (priceAt W Xstar) Xstar : ℚ) + (fixedCostNat kW W.ones F0 F1 : ℚ) := by
     as_aux_lemma =>
       have hrev_cast : (reverseExpr (priceAt W Xstar) Xstar : ℚ) =
           (fixedCostNat kW W.ones C0 C1 : ℚ) +
@@ -2541,49 +2550,15 @@ private theorem cascade_reverse_bound_aux {u del} (M : P1.ModelAt 34669 u del) {
       rw [Fin.sum_univ_five] at hearly_tot hlate_tot
       rw [hrev_cast, hsum_c1, hsum_j]
       linarith only [hΓ_card, hfixed_le, hearly_tot, hlate_tot, ha0, ha1, ha2, ha3, haxis4]
-  have hrev_bud : (reverseExpr (priceAt W Xstar) Xstar : ℚ) ≤ (budget : ℚ) := by
+  have hrev_bud : (reverseExpr (priceAt W Xstar) Xstar : ℚ) ≤ (limit : ℚ) := by
     exact_mod_cast hrev hXstar_ch hXstar_le_u1
-  exact_mod_cast hrev_leQ.trans hrev_bud
+  have hpQ : (fixedCostNat kW W.ones F0 F1 : ℚ) + (limit : ℚ) ≤
+      (budget : ℚ) + (fixedCostNat kW W.ones C0 C1 : ℚ) := by
+    exact_mod_cast hprice
+  have hfinal : (Γ.card : ℚ) ≤ (budget : ℚ) := by
+    linarith only [hrev_leQ, hrev_bud, hpQ]
+  exact_mod_cast hfinal
 
-
-/-- **Master 10-Row 4-Cap Reverse-Assignment Cascade Theorem (`cascade_reverse_bound`):**
-Given a window `W = win banks.wIdx`, stripped static-free two-pole donors `(H0', H1')`, verified
-`reverseGuardsBool W = true`, and a verified reverse-assignment ceiling `reverseExpr (priceAt W Xstar) Xstar ≤ budget`
-over all `Chamber4` caps `Xstar ≤ u_1`, proves `Γ.card ≤ budget`. -/
-theorem cascade_reverse_bound {u del} (M : P1.ModelAt 34669 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 1251 ≤ M.overhead) (hhi : M.overhead ≤ 3476)
-    (h22J : IsolatedJet22JSpec7014)
-    (banks : MiddleBanksData M F)
-    {S0_stat S1_stat : Poly4} {H0' H1' : Poly5} {budget : ℕ}
-    (hS0_ne : S0_stat ≠ 0) (hS0_Z : IsZFree S0_stat)
-    (hS0_cap : HasCap4 S0_stat (cap4OfRow (win banks.wIdx).h0.D (win banks.wIdx).h0.w (win banks.wIdx).h0.t (win banks.wIdx).h0.u, 0))
-    (hS0_wt : TrueWeightLT S0_stat (b7000 + M.overhead.toNat) p7000)
-    (hS1_ne : S1_stat ≠ 0) (hS1_Z : IsZFree S1_stat)
-    (hS1_cap : HasCap4 S1_stat (cap4OfRow (win banks.wIdx).h1.D (win banks.wIdx).h1.w (win banks.wIdx).h1.t (win banks.wIdx).h1.u, 0))
-    (hS1_wt : TrueWeightLT S1_stat (b7000 + M.overhead.toNat) p7000)
-    (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
-    (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
-    (hH0'_deg : H0'.natDegree ≤ (win banks.wIdx).h0.A)
-    (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (cap4OfRow (win banks.wIdx).h0.D (win banks.wIdx).h0.w (win banks.wIdx).h0.t (win banks.wIdx).h0.u, (win banks.wIdx).h0.A))
-    (hH1'_deg : H1'.natDegree ≤ (win banks.wIdx).h1.A)
-    (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (cap4OfRow (win banks.wIdx).h1.D (win banks.wIdx).h1.w (win banks.wIdx).h1.t (win banks.wIdx).h1.u, (win banks.wIdx).h1.A))
-    (hH0_van : ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) S0_stat ≠ 0 →
-      ∀ r0 ≤ (win banks.wIdx).h0.g, ∀ r1 ≤ (win banks.wIdx).h0.g,
-        MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hH1_van : ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) S1_stat ≠ 0 →
-      ∀ r0 ≤ (win banks.wIdx).h1.g, ∀ r1 ≤ (win banks.wIdx).h1.g,
-        MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0)
-    (hguards : reverseGuardsBool (win banks.wIdx) = true)
-    (hrev : ∀ {Xstar : Cap4}, Chamber4 Xstar →
-      leCap4 Xstar (curOfOnes (win banks.wIdx).ones ⟨1, by decide⟩).1 →
-      reverseExpr (priceAt (win banks.wIdx) Xstar) Xstar ≤ (budget : ℤ)) :
-    Γ.card ≤ budget :=
-  cascade_reverse_bound_aux M F hlo hhi h22J (win banks.wIdx)
-    banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
-    hS0_ne hS0_Z hS0_cap hS0_wt hS1_ne hS1_Z hS1_cap hS1_wt
-    hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap hH1'_deg hH1'_cap
-    hH0_van hH1_van hguards hrev
 
 end
 end Koala7000.Cascade26A

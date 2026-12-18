@@ -26,9 +26,13 @@ variable {w:Word} {s:Messages} {Γ seed:Finset K} {R:Row 4}
 
 theorem single_delay (w:Word) (hf:f ≠ 0) :
     delayed (shape4 f).b (shape4 f).j (delay w f):=by
-  have hm:=Join03.delay_budget (w:=w) {f} (delay w)
-    (by simpa using hf) (by simp) (fun _ _ => Join03.delay_spec w _)
-  simpa only [Part28.DelayBudget,sum_singleton,ν,delayed] using hm
+  have hm:=Join03.common_delay_weight w {f} (delay w f)
+    (by simpa using hf) (by simp) (by simpa using Join03.delay_spec w f)
+  rw [sum_singleton] at hm
+  unfold Join03.scale Join03.ν at hm
+  unfold delayed delayMass
+  rw [Nat.mul_sub, Nat.mul_sub, ← Nat.mul_assoc _ (delay w f)]
+  omega
 
 theorem index_le (f:Jets): (shape4 f).j ≤ 3*(shape4 f).b:=by
   have h:=Koala6978.Jet4.Subcase2bSound.shape4_j_le_two_b_add_t f
@@ -70,8 +74,8 @@ theorem lower_le {x:Shape} (h:1 ≤ x.b) (hb:InBox x ⟨338,146,45⟩)
 /-- All prices are at the factor itself. The delay comes from one
 application of the mass inequality, before summing over distinct factors. -/
 structure Prices (w:Word) (f:Jets):Prop where
-  base_rate:121*baseCap f ≤ 1966000000000000*((shape4 f).b+5*(shape4 f).j)
-  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 478500000000000*ν f
+  base_rate:121*baseCap f ≤ 1860000000000000*((shape4 f).b+5*(shape4 f).j)
+  extra_rate:delay w f ≤ 89 → 63*extraCap f ≤ 660000000000000*ν f
   vertical: ((shape4 f).b:ℝ)*curve (shape4 f).b ≤ baseCap f
   graph: ((shape4 f).b:ℝ)*curve (shape4 f).b +
     sr (shape4 f).b (shape4 f).j * graphSize (shape4 f).b (shape4 f).j ≤ baseCap f
@@ -98,14 +102,14 @@ theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
   have n:1 ≤ (shape4 f).b:=one_le_totalDegree_of_irreducible hi
   have hc: (outside Γ seed s H f).card ≤ 8:=
     Proof05.linear_fibre hm outside_sub hi hb ht (fun _ ha => on_factor ha)
-  exact hc.trans (le_trans (show 8 ≤ baseCap f by unfold baseCap; omega) (Nat.le_add_right _ _))
+  exact hc.trans (le_trans (show 8 ≤ baseCap f by exact le_trans (by decide:8 ≤ 1000000000000) (Part28.pointBase_min (j:=(shape4 f).j) n)) (Nat.le_add_right _ _))
 
 /-- This is on the entire incidence set at each f, not a disjoint
 assignment to point factors. In particular, a shared incidence is tested
 by every list that contains its label. -/
 theorem family_inputs {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt 34377 u del} (F:P1.FamilyAt 179273 M Γ)
-    (hi:M.overhead ≤ 1250) (seed:Finset K) :
+    {M:P1.ModelAt 34687 u del} (F:P1.FamilyAt 179264 M Γ)
+    (hi:M.overhead ≤ 975) (seed:Finset K) :
     ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧
     (∀ a ∈ Γ,∃ f ∈ S,f ∈ mark F.scalar a) ∧

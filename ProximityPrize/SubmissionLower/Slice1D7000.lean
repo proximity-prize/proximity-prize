@@ -3273,3 +3273,4 @@ theorem isGoodAt_iff_map_ratFunc {F K F' : Type} [Field F] [Field K] [Field F']
 end
 
 end Koala7000.Slice1D
+

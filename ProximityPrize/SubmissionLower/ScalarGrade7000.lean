@@ -12,10 +12,9 @@ open CJ0 (blockMatrix)
 open Finset
 open scoped BigOperators
 
-private def grade (q : ℕ) : ℕ := total (nominalCut q) (185 - q)
+private def grade (q : ℕ) : ℕ := total (nominalCut q) (186 - q)
 
-private def gradeTable (q : Fin 178) : ℕ :=
-  match q.val with
+private def gradeTable : Fin 178 → ℕ
   | 0 => 130
   | 1 => 387
   | 2 => 768
@@ -41,159 +40,159 @@ private def gradeTable (q : Fin 178) : ℕ :=
   | 22 => 29808
   | 23 => 32100
   | 24 => 34450
-  | 25 => 36750
-  | 26 => 39000
-  | 27 => 41201
-  | 28 => 43352
-  | 29 => 45454
-  | 30 => 47507
-  | 31 => 49511
-  | 32 => 51366
-  | 33 => 53075
-  | 34 => 54641
-  | 35 => 56068
-  | 36 => 57359
-  | 37 => 58517
-  | 38 => 59545
-  | 39 => 60446
-  | 40 => 61222
-  | 41 => 61877
-  | 42 => 62414
-  | 43 => 62836
-  | 44 => 63146
-  | 45 => 63347
-  | 46 => 63442
-  | 47 => 63434
-  | 48 => 63326
-  | 49 => 63121
-  | 50 => 62822
-  | 51 => 62432
-  | 52 => 61954
-  | 53 => 61391
-  | 54 => 60746
-  | 55 => 60022
-  | 56 => 59222
-  | 57 => 58422
-  | 58 => 57622
-  | 59 => 56822
-  | 60 => 56022
-  | 61 => 55222
-  | 62 => 54422
-  | 63 => 53622
-  | 64 => 52822
-  | 65 => 52022
-  | 66 => 51222
-  | 67 => 50422
-  | 68 => 49622
-  | 69 => 48822
-  | 70 => 48022
-  | 71 => 47222
-  | 72 => 46422
-  | 73 => 45622
-  | 74 => 44822
-  | 75 => 44022
-  | 76 => 43223
-  | 77 => 42425
-  | 78 => 41629
-  | 79 => 40835
-  | 80 => 40044
-  | 81 => 39256
-  | 82 => 38472
-  | 83 => 37688
-  | 84 => 36908
-  | 85 => 36133
-  | 86 => 35363
-  | 87 => 34599
-  | 88 => 33841
-  | 89 => 33085
-  | 90 => 32334
-  | 91 => 31590
-  | 92 => 30854
-  | 93 => 30125
-  | 94 => 29397
-  | 95 => 28678
-  | 96 => 27968
-  | 97 => 27266
-  | 98 => 26566
-  | 99 => 25876
-  | 100 => 25197
-  | 101 => 24521
-  | 102 => 23853
-  | 103 => 23197
-  | 104 => 22547
-  | 105 => 21903
-  | 106 => 21272
-  | 107 => 20647
-  | 108 => 20029
-  | 109 => 19425
-  | 110 => 18825
-  | 111 => 18235
-  | 112 => 17659
-  | 113 => 17084
-  | 114 => 16524
-  | 115 => 15972
-  | 116 => 15428
-  | 117 => 14899
-  | 118 => 14371
-  | 119 => 13860
-  | 120 => 13354
-  | 121 => 12860
-  | 122 => 12376
-  | 123 => 11900
-  | 124 => 11438
-  | 125 => 10980
-  | 126 => 10539
-  | 127 => 10100
-  | 128 => 9680
-  | 129 => 9260
-  | 130 => 8860
-  | 131 => 8460
-  | 132 => 8080
-  | 133 => 7700
-  | 134 => 7339
-  | 135 => 6980
-  | 136 => 6638
-  | 137 => 6300
-  | 138 => 5976
-  | 139 => 5660
-  | 140 => 5354
-  | 141 => 5060
-  | 142 => 4771
-  | 143 => 4499
-  | 144 => 4228
-  | 145 => 3972
-  | 146 => 3724
-  | 147 => 3484
-  | 148 => 3259
-  | 149 => 3035
-  | 150 => 2825
-  | 151 => 2625
-  | 152 => 2429
-  | 153 => 2247
-  | 154 => 2072
-  | 155 => 1903
-  | 156 => 1747
-  | 157 => 1597
-  | 158 => 1453
-  | 159 => 1321
-  | 160 => 1196
-  | 161 => 1075
-  | 162 => 965
-  | 163 => 865
-  | 164 => 765
-  | 165 => 675
-  | 166 => 594
-  | 167 => 519
-  | 168 => 447
-  | 169 => 383
-  | 170 => 327
-  | 171 => 277
-  | 172 => 228
-  | 173 => 186
-  | 174 => 150
-  | 175 => 120
-  | 176 => 95
-  | 177 => 70
+  | 25 => 36855
+  | 26 => 39208
+  | 27 => 41509
+  | 28 => 43759
+  | 29 => 45957
+  | 30 => 48104
+  | 31 => 50200
+  | 32 => 52145
+  | 33 => 53942
+  | 34 => 55595
+  | 35 => 57107
+  | 36 => 58481
+  | 37 => 59719
+  | 38 => 60825
+  | 39 => 61802
+  | 40 => 62653
+  | 41 => 63381
+  | 42 => 63989
+  | 43 => 64480
+  | 44 => 64857
+  | 45 => 65123
+  | 46 => 65281
+  | 47 => 65334
+  | 48 => 65285
+  | 49 => 65137
+  | 50 => 64893
+  | 51 => 64556
+  | 52 => 64129
+  | 53 => 63615
+  | 54 => 63017
+  | 55 => 62338
+  | 56 => 61581
+  | 57 => 60749
+  | 58 => 59917
+  | 59 => 59085
+  | 60 => 58253
+  | 61 => 57421
+  | 62 => 56589
+  | 63 => 55757
+  | 64 => 54925
+  | 65 => 54093
+  | 66 => 53261
+  | 67 => 52429
+  | 68 => 51597
+  | 69 => 50765
+  | 70 => 49933
+  | 71 => 49101
+  | 72 => 48269
+  | 73 => 47437
+  | 74 => 46605
+  | 75 => 45774
+  | 76 => 44944
+  | 77 => 44116
+  | 78 => 43290
+  | 79 => 42467
+  | 80 => 41647
+  | 81 => 40831
+  | 82 => 40019
+  | 83 => 39207
+  | 84 => 38400
+  | 85 => 37598
+  | 86 => 36802
+  | 87 => 36012
+  | 88 => 35228
+  | 89 => 34445
+  | 90 => 33669
+  | 91 => 32901
+  | 92 => 32141
+  | 93 => 31385
+  | 94 => 30634
+  | 95 => 29892
+  | 96 => 29160
+  | 97 => 28431
+  | 98 => 27709
+  | 99 => 26998
+  | 100 => 26296
+  | 101 => 25596
+  | 102 => 24908
+  | 103 => 24232
+  | 104 => 23556
+  | 105 => 22893
+  | 106 => 22243
+  | 107 => 21593
+  | 108 => 20957
+  | 109 => 20332
+  | 110 => 19710
+  | 111 => 19103
+  | 112 => 18503
+  | 113 => 17911
+  | 114 => 17335
+  | 115 => 16759
+  | 116 => 16199
+  | 117 => 15647
+  | 118 => 15104
+  | 119 => 14575
+  | 120 => 14049
+  | 121 => 13541
+  | 122 => 13035
+  | 123 => 12545
+  | 124 => 12061
+  | 125 => 11590
+  | 126 => 11128
+  | 127 => 10676
+  | 128 => 10235
+  | 129 => 9803
+  | 130 => 9383
+  | 131 => 8971
+  | 132 => 8571
+  | 133 => 8180
+  | 134 => 7800
+  | 135 => 7430
+  | 136 => 7069
+  | 137 => 6721
+  | 138 => 6379
+  | 139 => 6053
+  | 140 => 5729
+  | 141 => 5423
+  | 142 => 5120
+  | 143 => 4831
+  | 144 => 4551
+  | 145 => 4279
+  | 146 => 4023
+  | 147 => 3767
+  | 148 => 3527
+  | 149 => 3295
+  | 150 => 3070
+  | 151 => 2860
+  | 152 => 2653
+  | 153 => 2457
+  | 154 => 2275
+  | 155 => 2093
+  | 156 => 1924
+  | 157 => 1768
+  | 158 => 1612
+  | 159 => 1468
+  | 160 => 1336
+  | 161 => 1206
+  | 162 => 1085
+  | 163 => 975
+  | 164 => 871
+  | 165 => 771
+  | 166 => 681
+  | 167 => 600
+  | 168 => 522
+  | 169 => 450
+  | 170 => 386
+  | 171 => 330
+  | 172 => 278
+  | 173 => 229
+  | 174 => 187
+  | 175 => 151
+  | 176 => 121
+  | 177 => 95
   | _ => 0
 
 private theorem grade_0 : grade 0 = 130 := by decide +kernel
@@ -221,159 +220,159 @@ private theorem grade_21 : grade 21 = 27577 := by decide +kernel
 private theorem grade_22 : grade 22 = 29808 := by decide +kernel
 private theorem grade_23 : grade 23 = 32100 := by decide +kernel
 private theorem grade_24 : grade 24 = 34450 := by decide +kernel
-private theorem grade_25 : grade 25 = 36750 := by decide +kernel
-private theorem grade_26 : grade 26 = 39000 := by decide +kernel
-private theorem grade_27 : grade 27 = 41201 := by decide +kernel
-private theorem grade_28 : grade 28 = 43352 := by decide +kernel
-private theorem grade_29 : grade 29 = 45454 := by decide +kernel
-private theorem grade_30 : grade 30 = 47507 := by decide +kernel
-private theorem grade_31 : grade 31 = 49511 := by decide +kernel
-private theorem grade_32 : grade 32 = 51366 := by decide +kernel
-private theorem grade_33 : grade 33 = 53075 := by decide +kernel
-private theorem grade_34 : grade 34 = 54641 := by decide +kernel
-private theorem grade_35 : grade 35 = 56068 := by decide +kernel
-private theorem grade_36 : grade 36 = 57359 := by decide +kernel
-private theorem grade_37 : grade 37 = 58517 := by decide +kernel
-private theorem grade_38 : grade 38 = 59545 := by decide +kernel
-private theorem grade_39 : grade 39 = 60446 := by decide +kernel
-private theorem grade_40 : grade 40 = 61222 := by decide +kernel
-private theorem grade_41 : grade 41 = 61877 := by decide +kernel
-private theorem grade_42 : grade 42 = 62414 := by decide +kernel
-private theorem grade_43 : grade 43 = 62836 := by decide +kernel
-private theorem grade_44 : grade 44 = 63146 := by decide +kernel
-private theorem grade_45 : grade 45 = 63347 := by decide +kernel
-private theorem grade_46 : grade 46 = 63442 := by decide +kernel
-private theorem grade_47 : grade 47 = 63434 := by decide +kernel
-private theorem grade_48 : grade 48 = 63326 := by decide +kernel
-private theorem grade_49 : grade 49 = 63121 := by decide +kernel
-private theorem grade_50 : grade 50 = 62822 := by decide +kernel
-private theorem grade_51 : grade 51 = 62432 := by decide +kernel
-private theorem grade_52 : grade 52 = 61954 := by decide +kernel
-private theorem grade_53 : grade 53 = 61391 := by decide +kernel
-private theorem grade_54 : grade 54 = 60746 := by decide +kernel
-private theorem grade_55 : grade 55 = 60022 := by decide +kernel
-private theorem grade_56 : grade 56 = 59222 := by decide +kernel
-private theorem grade_57 : grade 57 = 58422 := by decide +kernel
-private theorem grade_58 : grade 58 = 57622 := by decide +kernel
-private theorem grade_59 : grade 59 = 56822 := by decide +kernel
-private theorem grade_60 : grade 60 = 56022 := by decide +kernel
-private theorem grade_61 : grade 61 = 55222 := by decide +kernel
-private theorem grade_62 : grade 62 = 54422 := by decide +kernel
-private theorem grade_63 : grade 63 = 53622 := by decide +kernel
-private theorem grade_64 : grade 64 = 52822 := by decide +kernel
-private theorem grade_65 : grade 65 = 52022 := by decide +kernel
-private theorem grade_66 : grade 66 = 51222 := by decide +kernel
-private theorem grade_67 : grade 67 = 50422 := by decide +kernel
-private theorem grade_68 : grade 68 = 49622 := by decide +kernel
-private theorem grade_69 : grade 69 = 48822 := by decide +kernel
-private theorem grade_70 : grade 70 = 48022 := by decide +kernel
-private theorem grade_71 : grade 71 = 47222 := by decide +kernel
-private theorem grade_72 : grade 72 = 46422 := by decide +kernel
-private theorem grade_73 : grade 73 = 45622 := by decide +kernel
-private theorem grade_74 : grade 74 = 44822 := by decide +kernel
-private theorem grade_75 : grade 75 = 44022 := by decide +kernel
-private theorem grade_76 : grade 76 = 43223 := by decide +kernel
-private theorem grade_77 : grade 77 = 42425 := by decide +kernel
-private theorem grade_78 : grade 78 = 41629 := by decide +kernel
-private theorem grade_79 : grade 79 = 40835 := by decide +kernel
-private theorem grade_80 : grade 80 = 40044 := by decide +kernel
-private theorem grade_81 : grade 81 = 39256 := by decide +kernel
-private theorem grade_82 : grade 82 = 38472 := by decide +kernel
-private theorem grade_83 : grade 83 = 37688 := by decide +kernel
-private theorem grade_84 : grade 84 = 36908 := by decide +kernel
-private theorem grade_85 : grade 85 = 36133 := by decide +kernel
-private theorem grade_86 : grade 86 = 35363 := by decide +kernel
-private theorem grade_87 : grade 87 = 34599 := by decide +kernel
-private theorem grade_88 : grade 88 = 33841 := by decide +kernel
-private theorem grade_89 : grade 89 = 33085 := by decide +kernel
-private theorem grade_90 : grade 90 = 32334 := by decide +kernel
-private theorem grade_91 : grade 91 = 31590 := by decide +kernel
-private theorem grade_92 : grade 92 = 30854 := by decide +kernel
-private theorem grade_93 : grade 93 = 30125 := by decide +kernel
-private theorem grade_94 : grade 94 = 29397 := by decide +kernel
-private theorem grade_95 : grade 95 = 28678 := by decide +kernel
-private theorem grade_96 : grade 96 = 27968 := by decide +kernel
-private theorem grade_97 : grade 97 = 27266 := by decide +kernel
-private theorem grade_98 : grade 98 = 26566 := by decide +kernel
-private theorem grade_99 : grade 99 = 25876 := by decide +kernel
-private theorem grade_100 : grade 100 = 25197 := by decide +kernel
-private theorem grade_101 : grade 101 = 24521 := by decide +kernel
-private theorem grade_102 : grade 102 = 23853 := by decide +kernel
-private theorem grade_103 : grade 103 = 23197 := by decide +kernel
-private theorem grade_104 : grade 104 = 22547 := by decide +kernel
-private theorem grade_105 : grade 105 = 21903 := by decide +kernel
-private theorem grade_106 : grade 106 = 21272 := by decide +kernel
-private theorem grade_107 : grade 107 = 20647 := by decide +kernel
-private theorem grade_108 : grade 108 = 20029 := by decide +kernel
-private theorem grade_109 : grade 109 = 19425 := by decide +kernel
-private theorem grade_110 : grade 110 = 18825 := by decide +kernel
-private theorem grade_111 : grade 111 = 18235 := by decide +kernel
-private theorem grade_112 : grade 112 = 17659 := by decide +kernel
-private theorem grade_113 : grade 113 = 17084 := by decide +kernel
-private theorem grade_114 : grade 114 = 16524 := by decide +kernel
-private theorem grade_115 : grade 115 = 15972 := by decide +kernel
-private theorem grade_116 : grade 116 = 15428 := by decide +kernel
-private theorem grade_117 : grade 117 = 14899 := by decide +kernel
-private theorem grade_118 : grade 118 = 14371 := by decide +kernel
-private theorem grade_119 : grade 119 = 13860 := by decide +kernel
-private theorem grade_120 : grade 120 = 13354 := by decide +kernel
-private theorem grade_121 : grade 121 = 12860 := by decide +kernel
-private theorem grade_122 : grade 122 = 12376 := by decide +kernel
-private theorem grade_123 : grade 123 = 11900 := by decide +kernel
-private theorem grade_124 : grade 124 = 11438 := by decide +kernel
-private theorem grade_125 : grade 125 = 10980 := by decide +kernel
-private theorem grade_126 : grade 126 = 10539 := by decide +kernel
-private theorem grade_127 : grade 127 = 10100 := by decide +kernel
-private theorem grade_128 : grade 128 = 9680 := by decide +kernel
-private theorem grade_129 : grade 129 = 9260 := by decide +kernel
-private theorem grade_130 : grade 130 = 8860 := by decide +kernel
-private theorem grade_131 : grade 131 = 8460 := by decide +kernel
-private theorem grade_132 : grade 132 = 8080 := by decide +kernel
-private theorem grade_133 : grade 133 = 7700 := by decide +kernel
-private theorem grade_134 : grade 134 = 7339 := by decide +kernel
-private theorem grade_135 : grade 135 = 6980 := by decide +kernel
-private theorem grade_136 : grade 136 = 6638 := by decide +kernel
-private theorem grade_137 : grade 137 = 6300 := by decide +kernel
-private theorem grade_138 : grade 138 = 5976 := by decide +kernel
-private theorem grade_139 : grade 139 = 5660 := by decide +kernel
-private theorem grade_140 : grade 140 = 5354 := by decide +kernel
-private theorem grade_141 : grade 141 = 5060 := by decide +kernel
-private theorem grade_142 : grade 142 = 4771 := by decide +kernel
-private theorem grade_143 : grade 143 = 4499 := by decide +kernel
-private theorem grade_144 : grade 144 = 4228 := by decide +kernel
-private theorem grade_145 : grade 145 = 3972 := by decide +kernel
-private theorem grade_146 : grade 146 = 3724 := by decide +kernel
-private theorem grade_147 : grade 147 = 3484 := by decide +kernel
-private theorem grade_148 : grade 148 = 3259 := by decide +kernel
-private theorem grade_149 : grade 149 = 3035 := by decide +kernel
-private theorem grade_150 : grade 150 = 2825 := by decide +kernel
-private theorem grade_151 : grade 151 = 2625 := by decide +kernel
-private theorem grade_152 : grade 152 = 2429 := by decide +kernel
-private theorem grade_153 : grade 153 = 2247 := by decide +kernel
-private theorem grade_154 : grade 154 = 2072 := by decide +kernel
-private theorem grade_155 : grade 155 = 1903 := by decide +kernel
-private theorem grade_156 : grade 156 = 1747 := by decide +kernel
-private theorem grade_157 : grade 157 = 1597 := by decide +kernel
-private theorem grade_158 : grade 158 = 1453 := by decide +kernel
-private theorem grade_159 : grade 159 = 1321 := by decide +kernel
-private theorem grade_160 : grade 160 = 1196 := by decide +kernel
-private theorem grade_161 : grade 161 = 1075 := by decide +kernel
-private theorem grade_162 : grade 162 = 965 := by decide +kernel
-private theorem grade_163 : grade 163 = 865 := by decide +kernel
-private theorem grade_164 : grade 164 = 765 := by decide +kernel
-private theorem grade_165 : grade 165 = 675 := by decide +kernel
-private theorem grade_166 : grade 166 = 594 := by decide +kernel
-private theorem grade_167 : grade 167 = 519 := by decide +kernel
-private theorem grade_168 : grade 168 = 447 := by decide +kernel
-private theorem grade_169 : grade 169 = 383 := by decide +kernel
-private theorem grade_170 : grade 170 = 327 := by decide +kernel
-private theorem grade_171 : grade 171 = 277 := by decide +kernel
-private theorem grade_172 : grade 172 = 228 := by decide +kernel
-private theorem grade_173 : grade 173 = 186 := by decide +kernel
-private theorem grade_174 : grade 174 = 150 := by decide +kernel
-private theorem grade_175 : grade 175 = 120 := by decide +kernel
-private theorem grade_176 : grade 176 = 95 := by decide +kernel
-private theorem grade_177 : grade 177 = 70 := by decide +kernel
+private theorem grade_25 : grade 25 = 36855 := by decide +kernel
+private theorem grade_26 : grade 26 = 39208 := by decide +kernel
+private theorem grade_27 : grade 27 = 41509 := by decide +kernel
+private theorem grade_28 : grade 28 = 43759 := by decide +kernel
+private theorem grade_29 : grade 29 = 45957 := by decide +kernel
+private theorem grade_30 : grade 30 = 48104 := by decide +kernel
+private theorem grade_31 : grade 31 = 50200 := by decide +kernel
+private theorem grade_32 : grade 32 = 52145 := by decide +kernel
+private theorem grade_33 : grade 33 = 53942 := by decide +kernel
+private theorem grade_34 : grade 34 = 55595 := by decide +kernel
+private theorem grade_35 : grade 35 = 57107 := by decide +kernel
+private theorem grade_36 : grade 36 = 58481 := by decide +kernel
+private theorem grade_37 : grade 37 = 59719 := by decide +kernel
+private theorem grade_38 : grade 38 = 60825 := by decide +kernel
+private theorem grade_39 : grade 39 = 61802 := by decide +kernel
+private theorem grade_40 : grade 40 = 62653 := by decide +kernel
+private theorem grade_41 : grade 41 = 63381 := by decide +kernel
+private theorem grade_42 : grade 42 = 63989 := by decide +kernel
+private theorem grade_43 : grade 43 = 64480 := by decide +kernel
+private theorem grade_44 : grade 44 = 64857 := by decide +kernel
+private theorem grade_45 : grade 45 = 65123 := by decide +kernel
+private theorem grade_46 : grade 46 = 65281 := by decide +kernel
+private theorem grade_47 : grade 47 = 65334 := by decide +kernel
+private theorem grade_48 : grade 48 = 65285 := by decide +kernel
+private theorem grade_49 : grade 49 = 65137 := by decide +kernel
+private theorem grade_50 : grade 50 = 64893 := by decide +kernel
+private theorem grade_51 : grade 51 = 64556 := by decide +kernel
+private theorem grade_52 : grade 52 = 64129 := by decide +kernel
+private theorem grade_53 : grade 53 = 63615 := by decide +kernel
+private theorem grade_54 : grade 54 = 63017 := by decide +kernel
+private theorem grade_55 : grade 55 = 62338 := by decide +kernel
+private theorem grade_56 : grade 56 = 61581 := by decide +kernel
+private theorem grade_57 : grade 57 = 60749 := by decide +kernel
+private theorem grade_58 : grade 58 = 59917 := by decide +kernel
+private theorem grade_59 : grade 59 = 59085 := by decide +kernel
+private theorem grade_60 : grade 60 = 58253 := by decide +kernel
+private theorem grade_61 : grade 61 = 57421 := by decide +kernel
+private theorem grade_62 : grade 62 = 56589 := by decide +kernel
+private theorem grade_63 : grade 63 = 55757 := by decide +kernel
+private theorem grade_64 : grade 64 = 54925 := by decide +kernel
+private theorem grade_65 : grade 65 = 54093 := by decide +kernel
+private theorem grade_66 : grade 66 = 53261 := by decide +kernel
+private theorem grade_67 : grade 67 = 52429 := by decide +kernel
+private theorem grade_68 : grade 68 = 51597 := by decide +kernel
+private theorem grade_69 : grade 69 = 50765 := by decide +kernel
+private theorem grade_70 : grade 70 = 49933 := by decide +kernel
+private theorem grade_71 : grade 71 = 49101 := by decide +kernel
+private theorem grade_72 : grade 72 = 48269 := by decide +kernel
+private theorem grade_73 : grade 73 = 47437 := by decide +kernel
+private theorem grade_74 : grade 74 = 46605 := by decide +kernel
+private theorem grade_75 : grade 75 = 45774 := by decide +kernel
+private theorem grade_76 : grade 76 = 44944 := by decide +kernel
+private theorem grade_77 : grade 77 = 44116 := by decide +kernel
+private theorem grade_78 : grade 78 = 43290 := by decide +kernel
+private theorem grade_79 : grade 79 = 42467 := by decide +kernel
+private theorem grade_80 : grade 80 = 41647 := by decide +kernel
+private theorem grade_81 : grade 81 = 40831 := by decide +kernel
+private theorem grade_82 : grade 82 = 40019 := by decide +kernel
+private theorem grade_83 : grade 83 = 39207 := by decide +kernel
+private theorem grade_84 : grade 84 = 38400 := by decide +kernel
+private theorem grade_85 : grade 85 = 37598 := by decide +kernel
+private theorem grade_86 : grade 86 = 36802 := by decide +kernel
+private theorem grade_87 : grade 87 = 36012 := by decide +kernel
+private theorem grade_88 : grade 88 = 35228 := by decide +kernel
+private theorem grade_89 : grade 89 = 34445 := by decide +kernel
+private theorem grade_90 : grade 90 = 33669 := by decide +kernel
+private theorem grade_91 : grade 91 = 32901 := by decide +kernel
+private theorem grade_92 : grade 92 = 32141 := by decide +kernel
+private theorem grade_93 : grade 93 = 31385 := by decide +kernel
+private theorem grade_94 : grade 94 = 30634 := by decide +kernel
+private theorem grade_95 : grade 95 = 29892 := by decide +kernel
+private theorem grade_96 : grade 96 = 29160 := by decide +kernel
+private theorem grade_97 : grade 97 = 28431 := by decide +kernel
+private theorem grade_98 : grade 98 = 27709 := by decide +kernel
+private theorem grade_99 : grade 99 = 26998 := by decide +kernel
+private theorem grade_100 : grade 100 = 26296 := by decide +kernel
+private theorem grade_101 : grade 101 = 25596 := by decide +kernel
+private theorem grade_102 : grade 102 = 24908 := by decide +kernel
+private theorem grade_103 : grade 103 = 24232 := by decide +kernel
+private theorem grade_104 : grade 104 = 23556 := by decide +kernel
+private theorem grade_105 : grade 105 = 22893 := by decide +kernel
+private theorem grade_106 : grade 106 = 22243 := by decide +kernel
+private theorem grade_107 : grade 107 = 21593 := by decide +kernel
+private theorem grade_108 : grade 108 = 20957 := by decide +kernel
+private theorem grade_109 : grade 109 = 20332 := by decide +kernel
+private theorem grade_110 : grade 110 = 19710 := by decide +kernel
+private theorem grade_111 : grade 111 = 19103 := by decide +kernel
+private theorem grade_112 : grade 112 = 18503 := by decide +kernel
+private theorem grade_113 : grade 113 = 17911 := by decide +kernel
+private theorem grade_114 : grade 114 = 17335 := by decide +kernel
+private theorem grade_115 : grade 115 = 16759 := by decide +kernel
+private theorem grade_116 : grade 116 = 16199 := by decide +kernel
+private theorem grade_117 : grade 117 = 15647 := by decide +kernel
+private theorem grade_118 : grade 118 = 15104 := by decide +kernel
+private theorem grade_119 : grade 119 = 14575 := by decide +kernel
+private theorem grade_120 : grade 120 = 14049 := by decide +kernel
+private theorem grade_121 : grade 121 = 13541 := by decide +kernel
+private theorem grade_122 : grade 122 = 13035 := by decide +kernel
+private theorem grade_123 : grade 123 = 12545 := by decide +kernel
+private theorem grade_124 : grade 124 = 12061 := by decide +kernel
+private theorem grade_125 : grade 125 = 11590 := by decide +kernel
+private theorem grade_126 : grade 126 = 11128 := by decide +kernel
+private theorem grade_127 : grade 127 = 10676 := by decide +kernel
+private theorem grade_128 : grade 128 = 10235 := by decide +kernel
+private theorem grade_129 : grade 129 = 9803 := by decide +kernel
+private theorem grade_130 : grade 130 = 9383 := by decide +kernel
+private theorem grade_131 : grade 131 = 8971 := by decide +kernel
+private theorem grade_132 : grade 132 = 8571 := by decide +kernel
+private theorem grade_133 : grade 133 = 8180 := by decide +kernel
+private theorem grade_134 : grade 134 = 7800 := by decide +kernel
+private theorem grade_135 : grade 135 = 7430 := by decide +kernel
+private theorem grade_136 : grade 136 = 7069 := by decide +kernel
+private theorem grade_137 : grade 137 = 6721 := by decide +kernel
+private theorem grade_138 : grade 138 = 6379 := by decide +kernel
+private theorem grade_139 : grade 139 = 6053 := by decide +kernel
+private theorem grade_140 : grade 140 = 5729 := by decide +kernel
+private theorem grade_141 : grade 141 = 5423 := by decide +kernel
+private theorem grade_142 : grade 142 = 5120 := by decide +kernel
+private theorem grade_143 : grade 143 = 4831 := by decide +kernel
+private theorem grade_144 : grade 144 = 4551 := by decide +kernel
+private theorem grade_145 : grade 145 = 4279 := by decide +kernel
+private theorem grade_146 : grade 146 = 4023 := by decide +kernel
+private theorem grade_147 : grade 147 = 3767 := by decide +kernel
+private theorem grade_148 : grade 148 = 3527 := by decide +kernel
+private theorem grade_149 : grade 149 = 3295 := by decide +kernel
+private theorem grade_150 : grade 150 = 3070 := by decide +kernel
+private theorem grade_151 : grade 151 = 2860 := by decide +kernel
+private theorem grade_152 : grade 152 = 2653 := by decide +kernel
+private theorem grade_153 : grade 153 = 2457 := by decide +kernel
+private theorem grade_154 : grade 154 = 2275 := by decide +kernel
+private theorem grade_155 : grade 155 = 2093 := by decide +kernel
+private theorem grade_156 : grade 156 = 1924 := by decide +kernel
+private theorem grade_157 : grade 157 = 1768 := by decide +kernel
+private theorem grade_158 : grade 158 = 1612 := by decide +kernel
+private theorem grade_159 : grade 159 = 1468 := by decide +kernel
+private theorem grade_160 : grade 160 = 1336 := by decide +kernel
+private theorem grade_161 : grade 161 = 1206 := by decide +kernel
+private theorem grade_162 : grade 162 = 1085 := by decide +kernel
+private theorem grade_163 : grade 163 = 975 := by decide +kernel
+private theorem grade_164 : grade 164 = 871 := by decide +kernel
+private theorem grade_165 : grade 165 = 771 := by decide +kernel
+private theorem grade_166 : grade 166 = 681 := by decide +kernel
+private theorem grade_167 : grade 167 = 600 := by decide +kernel
+private theorem grade_168 : grade 168 = 522 := by decide +kernel
+private theorem grade_169 : grade 169 = 450 := by decide +kernel
+private theorem grade_170 : grade 170 = 386 := by decide +kernel
+private theorem grade_171 : grade 171 = 330 := by decide +kernel
+private theorem grade_172 : grade 172 = 278 := by decide +kernel
+private theorem grade_173 : grade 173 = 229 := by decide +kernel
+private theorem grade_174 : grade 174 = 187 := by decide +kernel
+private theorem grade_175 : grade 175 = 151 := by decide +kernel
+private theorem grade_176 : grade 176 = 121 := by decide +kernel
+private theorem grade_177 : grade 177 = 95 := by decide +kernel
 
 private theorem grade_table (q : Fin 178) : grade q.val = gradeTable q := by
   fin_cases q
@@ -556,16 +555,16 @@ private theorem grade_table (q : Fin 178) : grade q.val = gradeTable q := by
   · exact grade_176
   · exact grade_177
 
-theorem prefix_bound : CJ0.prefixRank source 178 ≤ 4575989 := by
-  change (∑ q ∈ range 178, ∑ u ∈ range (185 - q),
-    (CJ0.blockMatrix source q ((u : ℤ) - 55)).rank) ≤ _
+theorem prefix_bound : CJ0.prefixRank source 178 ≤ 4728014 := by
+  change (∑ q ∈ range 178, ∑ u ∈ range (186 - q),
+    (CJ0.blockMatrix source q ((u : ℤ) - 56)).rank) ≤ _
   calc
-    _ ≤ ∑ q ∈ range 178, ∑ u ∈ range (185 - q), nominalCut q u :=
+    _ ≤ ∑ q ∈ range 178, ∑ u ∈ range (186 - q), nominalCut q u :=
       Finset.sum_le_sum fun q _ => Finset.sum_le_sum fun u _ =>
         (block_rank_le_cut q u).trans (rank_le_nominal_cut q u)
     _ = ∑ q : Fin 178, grade q.val := by
       rw [Fin.sum_univ_eq_sum_range]
       simp only [grade, total_eq_sum]
     _ = ∑ q : Fin 178, gradeTable q := Finset.sum_congr rfl fun q _ => grade_table q
-    _ = 4575989 := by decide +kernel
+    _ = 4728014 := by decide +kernel
 end Koala7000.ScalarCore
