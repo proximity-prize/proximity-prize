@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthMotionMargin48
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -16,54 +15,39 @@ open B6407IntFarkas (CapWitness)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
-set_option autoImplicit false
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 attribute [local irreducible] rankKerD localMoment
-
 open Tangent47
 namespace Motion48
-
 theorem local_0_2072:
-    rankKerD 0 2072=0∧localMoment 0 2072=0:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 0 2072=0∧localMoment 0 2072=0:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_0_2071:
-    rankKerD 0 2071=0∧localMoment 0 2071=0:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 0 2071=0∧localMoment 0 2071=0:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_4588_2072:
-    rankKerD 4588 2072=35264365002∧localMoment 4588 2072=134213233239254:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 4588 2072=35264365002∧localMoment 4588 2072=134213233239254:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_4587_2071:
-    rankKerD 4587 2071=35233808922∧localMoment 4587 2071=134060166925158:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 4587 2071=35233808922∧localMoment 4587 2071=134060166925158:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_4586_2071:
-    rankKerD 4586 2071=35216950537∧localMoment 4586 2071=133973012706176:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
-theorem local_4744_2072:
-    rankKerD 4744 2072=37946787264∧localMoment 4744 2072=148292802939762:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
-theorem local_4742_2071:
-    rankKerD 4742 2071=37896947467∧localMoment 4742 2071=148033728618068:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 4586 2071=35216950537∧localMoment 4586 2071=133973012706176:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_4747_2072:
+  rankKerD 4747 2072=37999360890∧localMoment 4747 2072=148572842730886:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_4745_2071:
+  rankKerD 4745 2071=37949473975∧localMoment 4745 2071=148313397406790:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_5738_2072:
-    rankKerD 5738 2072=57407706427∧localMoment 5738 2072=261806237276204:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 5738 2072=57407706427∧localMoment 5738 2072=261806237276204:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_5735_2071:
-    rankKerD 5735 2071=57319651120∧localMoment 5735 2071=261269784301790:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+  rankKerD 5735 2071=57319651120∧localMoment 5735 2071=261269784301790:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

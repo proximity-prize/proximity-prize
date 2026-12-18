@@ -1,9 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthShiftOrder47
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTwinEndLoc47
-set_option autoImplicit false
-section
 set_option Elab.async false
+section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -12,78 +9,30 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} (v:Link p)
 structure Bridge (v:Link p) where
-  W:K[X]
-  H:K[X]
-  U:K[X]
-  HH:H^2=(D.gj 2*(p.n*loc (low D))).derivative
-  UU:U^2=(loc (off S)*W).derivative
-  gw:v.G*v.w=delta S*(W+p.n*loc (low D)*f.E^2*loc (low D)*loc (off S)^2*f.Δ*p.c)
-
-theorem bridge:Nonempty (Bridge v):=by
-  obtain ⟨V,hV⟩:=v.gwDiv (algebraMap K (AlgebraicClosure K))
-  let C0:=p.n*loc (low D)*f.E^2*loc (low D)*loc (off S)^2*f.Δ*p.c
-  let W:=V+C0
-  obtain ⟨H,h⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (D.gj 2*(p.n*loc (low D))))
-  obtain ⟨U,u⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (loc (off S)*W))
-  refine ⟨⟨W,H,U,h.symm,u.symm,?_⟩⟩
-  change _=delta S*(V+C0+C0)
-  rw [add_assoc,CharTwo.add_self_eq_zero,add_zero,hV]
-
+ W:K[X]
+ H:K[X]
+ U:K[X]
+ HH:H^2=(D.gj 2*(p.n*loc (low D))).derivative
+ UU:U^2=(loc (off S)*W).derivative
+ gw:v.G*v.w=delta S*(W+p.n*loc (low D)*f.E^2*loc (low D)*loc (off S)^2*f.Δ*p.c)
 namespace Bridge
 variable {v:Link p} (b:Bridge v)
-
-theorem squareW:
-   v.G^2=delta S*(D.gj 2*(p.n*loc (low D))*(loc (off S)*b.W)).derivative:=by
-  let Xn:=p.n*loc (low D)
-  let O:=loc (off S)
-  let T:=D.gj 2*loc (low D)*O*f.Δ*p.c
-  have e:D.gj 2*Xn*O*v.w*v.G=delta S*(D.gj 2*Xn*(O*b.W))+
-       delta S*(Xn*f.E*O)^2*T:=by
-    unfold Xn O T
-    unfold O
-    linear_combination D.gj 2*(p.n*loc (low D))*loc (off S)*b.gw
-  have h:=v.gsig
-  rw [e,derivative_add,derivative_mul (f:=delta S),
-      derivative_mul (f:=delta S*(Xn*f.E*O)^2),
-      derivative_mul (f:=delta S) (g:=(Xn*f.E*O)^2),
-      derivative_square,←f.dd,derivative_square] at h
-  unfold Xn O T at h
-  unfold O at h
-  rw [←f.dd]
-  linear_combination h+f.Δ^2*(p.n*loc (low D))^2*f.E^2*loc (off S)^2*
-    (D.gj 2*loc (low D)*loc (off S)*f.Δ*p.c).derivative*CharTwo.two_eq_zero (R:=K[X])
-
-theorem ak:f.E*p.α*v.G=delta S*(D.gj 2*b.U^2+
-   f.E^2*loc (low D)*loc (off S)^3*f.Δ*p.c*b.H^2):=by
-  have h:=b.squareW
-  rw [derivative_mul,←b.HH,←b.UU] at h
-  have k:v.G= p.n*loc (low D)*f.E*p.α+loc (off S)*b.H^2*v.w:=by rw [b.HH];rfl
-  have g:=b.gw
-  apply mul_left_cancel₀ (mul_ne_zero p.nn (loc_nonzero (low D)))
-  linear_combination h-v.G*k-loc (off S)*b.H^2*g-
-    (delta S*f.E^2*p.n*loc (low D)^2*loc (off S)^3*f.Δ*p.c*b.H^2)*CharTwo.two_eq_zero (R:=K[X])
 end Bridge
 end Twin.Cool.Link
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -92,94 +41,35 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 320000 in
-theorem ph_just47 (S:KerD45Syzygy D):
-   loc (highPlaneSites S)^3∣ph S:=by
-  apply loc_dvd_pow
-  intro j hj
-  let u:=X-C (BinaryIRSProfile.domain j)
-  let y:=C (D.y j)
-  let W:=S.R+delta S*y
-  obtain ⟨hit,k⟩:=Finset.mem_filter.mp hj
-  have hw:u∣W:=by
-    have e:=(Finset.mem_filter.mp hit).2
-    rw [KerD45Syzygy.isU0,U_eval] at e
-    unfold u W y delta
-    rw [dvd_iff_isRoot,IsRoot,eval_add,eval_mul,eval_C,eval_comp,eval_pow,eval_X,add_comm]
-    exact e
-  have hb:u∣D.gj 1:=by
-    rw [←pow_one u]
-    exact (pow_dvd_pow _ (by omega:1≤2*D.k j-3)).trans
-      (B6407HighThreeProfile.native_middle_contact (D:=D) j)
-  have hc:u^3∣D.gj 2*y^4+D.gj 1*y^2+D.gj 0:=
-    (pow_dvd_pow _ (by omega:3≤2*D.k j-1)).trans (recv47 D j)
-  have e:ph S=D.gj 2*W^4+D.gj 1*(delta S)^2*W^2+
-      (delta S)^4*(D.gj 2*y^4+D.gj 1*y^2+D.gj 0):=by
-    unfold ph polyF W
-    rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
-    linear_combination -((delta S)^4*(D.gj 2*y^4+D.gj 1*y^2))*CharTwo.two_eq_zero (R:=K[X])
-  rw [e]
-  apply dvd_add _ (dvd_mul_of_dvd_right hc _)
-  apply dvd_add (dvd_mul_of_dvd_right ((pow_dvd_pow _ (by decide:3≤4)).trans (pow_dvd_pow_of_dvd hw 4)) _)
-  have hb2:=mul_dvd_mul (dvd_mul_of_dvd_left hb ((delta S)^2)) (pow_dvd_pow_of_dvd hw 2)
-  rw [←pow_succ' u 2] at hb2
-  exact hb2
-
 theorem at4_dvd47 {F:Type*} [Field F] [IsAlgClosed F] (i:K →+* F)
-    {A B:K[X]} (an:A≠0) (v: ∀ x:F,At4 i x B (v4 i x A)):A∣B:=by
-  by_cases z:B=0
-  · rw [z];exact dvd_zero _
-  apply (Polynomial.map_dvd_map' i).mp
-  apply ((IsAlgClosed.splits _).dvd_iff_roots_le_roots (mapN i an) (mapN i z)).mpr
-  rw [Multiset.le_iff_count]
-  intro y
-  rw [count_roots,count_roots]
-  have h:=v y z
-  unfold v4 mult at h
-  omega
-
+  {A B:K[X]} (an:A≠0) (v: ∀ x:F,At4 i x B (v4 i x A)):A∣B:=by
+ by_cases z:B=0
+ ·rw [z];exact dvd_zero _
+ apply (Polynomial.map_dvd_map' i).mp
+ apply ((IsAlgClosed.splits _).dvd_iff_roots_le_roots (mapN i an) (mapN i z)).mpr
+ rw [Multiset.le_iff_count]
+ intro y
+ rw [count_roots,count_roots]
+ have h:=v y z
+ unfold v4 mult at h
+ omega
 namespace Twin.Cool
 variable {S:KerD45Syzygy D} {f:Twin S} (p:Cool f)
-
-theorem fnorm (ρ:K[X]) (pf:ph S=loc (highPlaneSites S)^3*ρ):
-   (p.n*p.α^2)^2*ρ =
-      D.gj 2*f.E^2*loc (low D)^2*loc (highPlaneSites S)*(f.Δ*loc (off S)*f.Z0)^2+
-      p.n^2*f.E*loc (low D)*loc (off S)^3*(delta S)^2*(f.Δ*f.B)^2:=by
-  have ff:=polyFt _ _ _ (delta S) S.R f.p f.q f.r f.p2 f.q2 f.r2
-  rw [f.by0,f.za] at ff
-  have g:D.gj 1*loc (low D)^2*f.E=loc (low D)*loc (off S)*loc (highPlaneSites S)*p.n^2:=by
-    rw [f.mm,loc_split S,p.m2];ring
-  have qh:=p.qh
-  unfold Q at qh
-  rw [←qh]
-  apply mul_left_cancel₀ (pow_ne_zero 3 (loc_nonzero (highPlaneSites S)))
-  unfold ph at pf
-  linear_combination (f.E*loc (low D))^2*ff-
-    (f.E*loc (low D)*f.q)^2*pf+
-    f.E*(delta S)^2*(f.Δ*loc (highPlaneSites S)*loc (off S)*f.B)^2*g
-
 noncomputable def Uden:=
-   C f.γ*D.gj 2*f.E*loc (low D)*loc (off S)*f.Δ*f.Z0+
-   p.n*p.β^2*loc (low D)*loc (off S)^2*delta S*f.Δ*f.B
-
+  C f.γ*D.gj 2*f.E*loc (low D)*loc (off S)*f.Δ*f.Z0+
+  p.n*p.β^2*loc (low D)*loc (off S)^2*delta S*f.Δ*f.B
 end Twin.Cool
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -188,52 +78,25 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} (v:Link p)
-theorem dnrm:
-   p.n*f.E*p.Uden=C f.γ*D.gj 2*f.E*v.w^2+p.n^2*p.β^2*loc (off S)*delta S*
-      (p.α*v.w+f.E*f.Δ*loc (low D)*loc (off S)^2*delta S*p.c):=by
-  rw [Uden,v.ws,«Y»,v.wa]
-  linear_combination -(p.n^2*p.β^2*f.E*f.Δ*loc (low D)*loc (off S)^3*(delta S)^2*p.c)*
-      CharTwo.two_eq_zero (R:=K[X])
-
 namespace Bridge
 variable {v:Link p} (b:Bridge v)
-
 noncomputable def Fdual (θ:K[X]):=
-    θ*f.E*b.H*v.w+p.n*p.β*delta S*b.U
-
-theorem dual_id (θ:K[X]) (ht:θ^2=C f.γ):
-   D.gj 2*(b.Fdual θ)^2 =
-     (p.n*f.E*p.α)^2*(p.n*p.β^2*delta S*loc (low D))+
-       f.E^2*b.H^2*p.n*p.Uden:=by
-  have k:v.G= p.n*loc (low D)*f.E*p.α+loc (off S)*b.H^2*v.w:=by rw [b.HH];rfl
-  rw [Fdual,add_pow_char _ _ 2,mul_pow (θ*f.E*b.H),mul_pow (θ*f.E),mul_pow θ,ht]
-  linear_combination -f.E*b.H^2*v.dnrm-
-    p.n^2*p.β^2*delta S*b.ak+
-    p.n^2*p.β^2*delta S*f.E*p.α*k-
-    p.n^2*p.β^2*(delta S)^2*loc (off S)^3*b.H^2*f.E^2*loc (low D)*f.Δ*p.c*
-      CharTwo.two_eq_zero (R:=K[X])
-
+  θ*f.E*b.H*v.w+p.n*p.β*delta S*b.U
 end Bridge
 end Twin.Cool.Link
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -242,63 +105,52 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin
-
 theorem core47_flat {F:Type*} [Field F] [CharP F 2] (a:F[X]):
-    (core47 a).derivative=0:=by
-  let g:=core47 a
-  have ga:g∣a:=EuclideanDomain.gcd_dvd_left a a.derivative
-  have gd:g∣a.derivative:=EuclideanDomain.gcd_dvd_right a a.derivative
-  have eg:=congrArg derivative (EuclideanDomain.gcd_eq_gcd_ab a a.derivative)
-  simp only [derivative_add,derivative_mul,derivative_twice_zero,zero_mul,zero_add] at eg
-  have dg:g∣g.derivative:=by
-    change g∣(EuclideanDomain.gcd a a.derivative).derivative
-    rw [eg]
-    exact dvd_add (dvd_add (dvd_mul_of_dvd_left gd _) (dvd_mul_of_dvd_left ga _))
-      (dvd_mul_of_dvd_left gd _)
-  by_cases h:g.natDegree=0
-  · exact derivative_of_natDegree_zero h
-  by_contra nz
-  exact ((Nat.not_le_of_lt (natDegree_derivative_lt h)) (natDegree_le_of_dvd dg nz))
-
+  (core47 a).derivative=0:=by
+ let g:=core47 a
+ have ga:g∣a:=EuclideanDomain.gcd_dvd_left a a.derivative
+ have gd:g∣a.derivative:=EuclideanDomain.gcd_dvd_right a a.derivative
+ have eg:=congrArg derivative (EuclideanDomain.gcd_eq_gcd_ab a a.derivative)
+ simp only [derivative_add,derivative_mul,derivative_twice_zero,zero_mul,zero_add] at eg
+ have dg:g∣g.derivative:=by
+  change g∣(EuclideanDomain.gcd a a.derivative).derivative
+  rw [eg]
+  exact dvd_add (dvd_add (dvd_mul_of_dvd_left gd _) (dvd_mul_of_dvd_left ga _))
+   (dvd_mul_of_dvd_left gd _)
+ by_cases h:g.natDegree=0
+ ·exact derivative_of_natDegree_zero h
+ by_contra nz
+ exact ((Nat.not_le_of_lt (natDegree_derivative_lt h)) (natDegree_le_of_dvd dg nz))
 theorem core47_nonzero {F:Type*} [Field F] {a:F[X]} (an:a≠0):core47 a≠0:=by
-  have d:core47 a∣a:=EuclideanDomain.gcd_dvd_left a a.derivative
-  intro h;rw [h] at d;exact an (zero_dvd_iff.mp d)
-
+ have d:core47 a∣a:=EuclideanDomain.gcd_dvd_left a a.derivative
+ intro h;rw [h] at d;exact an (zero_dvd_iff.mp d)
 theorem core47_square {F:Type*} [Field F] [CharP F 2] {a b c g:F[X]}
-    (gs:g^2=core47 a) (dv:c^2∣a*b^2):c∣g*b:=by
-  obtain ⟨r,h⟩:=dv
-  have e:=congrArg derivative h
-  rw [derivative_mul,derivative_square,mul_zero,add_zero,derivative_mul,
-    derivative_square,zero_mul,zero_add] at e
-  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-  rw [mul_pow,gs,core47,EuclideanDomain.gcd_eq_gcd_ab,add_mul,
-      mul_right_comm a _ (b^2),mul_right_comm a.derivative _ (b^2),h,e]
-  exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
-      (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
-
+  (gs:g^2=core47 a) (dv:c^2∣a*b^2):c∣g*b:=by
+ obtain ⟨r,h⟩:=dv
+ have e:=congrArg derivative h
+ rw [derivative_mul,derivative_square,mul_zero,add_zero,derivative_mul,
+  derivative_square,zero_mul,zero_add] at e
+ apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
+ rw [mul_pow,gs,core47,EuclideanDomain.gcd_eq_gcd_ab,add_mul,
+   mul_right_comm a _ (b^2),mul_right_comm a.derivative _ (b^2),h,e]
+ exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
+   (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
 namespace Cool.Link.Bridge
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p} (b:Bridge v)
-
 end Cool.Link.Bridge
 end Twin
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -307,59 +159,34 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Bridge
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (b:Bridge v)
 structure Fuse (b:Bridge v) where
-  θ:K
-  g:K[X]
-  h:K[X]
-  D0:K[X]
-  ht:(C θ)^2=C f.γ
-  gs:g^2=core47 (D.gj 2)
-  gn:g≠0
-  lh:g*b.Fdual (C θ)=p.n*f.E*p.α*h
-  norm:p.Uden=p.n*p.α^2*D0
-
+ θ:K
+ g:K[X]
+ h:K[X]
+ D0:K[X]
+ ht:(C θ)^2=C f.γ
+ gs:g^2=core47 (D.gj 2)
+ gn:g≠0
+ lh:g*b.Fdual (C θ)=p.n*f.E*p.α*h
+ norm:p.Uden=p.n*p.α^2*D0
 namespace Fuse
 variable {b:Bridge v} (z:Fuse b)
-
-theorem ah:D.gj 2*z.h^2=z.g^2*(p.n*p.β^2*delta S*loc (low D)+b.H^2*z.D0):=by
-  apply mul_left_cancel₀ (pow_ne_zero 2 (mul_ne_zero (mul_ne_zero p.nn f.en) p.an))
-  have h:=congrArg (fun x:K[X]=> x^2) z.lh
-  rw [mul_pow,mul_pow] at h
-  have d:=b.dual_id (C z.θ) z.ht
-  rw [z.norm] at d
-  linear_combination z.g^2*d-D.gj 2*h
-
-theorem mh:
-   f.E*p.α*(Ndom*z.h+C z.θ*z.g*b.H*loc (low D)*loc (off S)*S.R)=
-    z.g*delta S*(C z.θ*f.E*b.H*loc (low D)*loc (off S)*v.r+Ndom*p.β*b.U):=by
-  apply mul_left_cancel₀ p.nn
-  have h:=z.lh
-  unfold Fdual at h
-  linear_combination -Ndom*h+z.g*C z.θ*f.E*b.H*v.mw+
-    (z.g*C z.θ*f.E*b.H*p.n*loc (low D)*loc (off S)*p.α*S.R)*CharTwo.two_eq_zero (R:=K[X])
-
 end Fuse
 end Twin.Cool.Link.Bridge
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -368,101 +195,38 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool
 variable {S:KerD45Syzygy D} {f:Twin S} (p:Cool f)
-
 theorem a4:p.α^4=C f.μ*D.gj 2*f.E+Ndom*p.β^4:=by
-  have h:=f.Hsq
-  rw [p.hh,p.jj,←pow_mul,←pow_mul] at h
-  norm_num at h
-  linear_combination -h - Ndom*p.β^4*CharTwo.two_eq_zero (R:=K[X])
-
+ have h:=f.Hsq
+ rw [p.hh,p.jj,←pow_mul,←pow_mul] at h
+ norm_num at h
+ linear_combination -h - Ndom*p.β^4*CharTwo.two_eq_zero (R:=K[X])
 theorem meb:Ndom*f.E*D.gj 1*loc (low D)^2=(Ndom*p.n)^2:=by
-  rw [mul_pow,p.m2]
-  linear_combination Ndom*f.E*f.mm
-
-theorem mea:(Ndom*f.E*D.gj 2).derivative=p.α^4:=by
-  have β:=f.js
-  rw [p.jj,←pow_mul] at β
-  change p.β^4=(D.gj 2*f.E).derivative at β
-  rw [show Ndom*f.E*D.gj 2=Ndom*(D.gj 2*f.E) by ring,derivative_mul,f.md,←β,p.a4];ring
-
-include p in
-theorem meb_d:(Ndom*f.E*D.gj 1).derivative=0:=by
-  have h:=congrArg derivative p.meb
-  rw [derivative_mul,derivative_square,mul_zero,add_zero,derivative_square] at h
-  exact (mul_eq_zero.mp h).resolve_right (pow_ne_zero _ (loc_nonzero _))
-
+ rw [mul_pow,p.m2]
+ linear_combination Ndom*f.E*f.mm
 namespace Link
 variable {p:Cool f} (v:Link p)
-theorem mec:(Ndom*f.E*D.gj 0).derivative=v.r^4:=by
-  have h:=congrArg (fun x:K[X]=> x^2) v.rs
-  rw [mul_pow,mul_pow,mul_pow,f.r2, ←pow_mul] at h
-  change (D.gj 1*D.gj 0).derivative*loc (low D)^2*f.E^2=p.n^2*v.r^4 at h
-  have m:(D.gj 1*D.gj 0)*(loc (low D)*f.E)^2=p.n^2*(Ndom*f.E*D.gj 0):=by
-    rw [p.m2];linear_combination D.gj 0*f.E^2*f.mm
-  have e:=congrArg derivative m
-  rw [derivative_mul,derivative_square,mul_zero,add_zero,
-     derivative_mul (f:=p.n^2),derivative_square,zero_mul,zero_add,mul_pow] at e
-  apply mul_left_cancel₀ (pow_ne_zero 2 p.nn)
-  linear_combination h-e
-
-theorem norm_rho (ρ:K[X]) (pf:ph S=loc (highPlaneSites S)^3*ρ):
-    p.n^4*(f.E*loc (low D)*loc (off S)*ρ).derivative=v.w^4:=by
-  have e:Ndom*f.E*ph S=
-      Ndom*f.E*D.gj 2*S.R^4+Ndom*f.E*D.gj 1*(delta S*S.R)^2+
-         Ndom*f.E*D.gj 0*(delta S)^4:=by unfold ph polyF;ring
-  have d:=congrArg derivative e
-  have k:Ndom*f.E*ph S=loc (highPlaneSites S)^4*(f.E*loc (low D)*loc (off S)*ρ):=by
-    rw [loc_split S,pf];ring
-  rw [k,derivative_mul,derivative_fourth,zero_mul,zero_add,derivative_add,derivative_add,
-    derivative_mul (g:=S.R^4),derivative_fourth,mul_zero,add_zero,derivative_mul (g:=(delta S*S.R)^2),derivative_square,
-    mul_zero,add_zero,derivative_mul (g:=(delta S)^4),derivative_fourth,mul_zero,add_zero,
-    p.mea,p.meb_d,zero_mul,add_zero,v.mec] at d
-  have mm:loc (highPlaneSites S)*v.w=p.n*(p.α*S.R+delta S*v.r):=by
-    apply mul_left_cancel₀ (mul_ne_zero (loc_nonzero (low D)) (loc_nonzero (off S)))
-    have mw:=v.mw
-    rw [loc_split S] at mw
-    linear_combination mw
-  apply mul_left_cancel₀ (pow_ne_zero 4 (loc_nonzero (highPlaneSites S)))
-  rw [←mul_pow _ v.w,mm,mul_pow,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,mul_pow,mul_pow]
-  linear_combination p.n^4*d
-
 structure Root (v:Link p) where
-  ρ:K[X]
-  V:K[X]
-  vn:V≠0
-  pf:ph S=loc (highPlaneSites S)^3*ρ
-  vw:v.w=p.n*V
-  dv:(f.E*loc (low D)*loc (off S)*ρ).derivative=V^4
-
-theorem root:Nonempty (Root v):=by
-  obtain ⟨ρ,pf⟩:=ph_just47 S
-  have q:=v.norm_rho ρ pf
-  have dv:p.n∣v.w:=
-    (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:4≠0)).mp ⟨_,q.symm⟩
-  obtain ⟨V,vw⟩:=dv
-  rw [vw,mul_pow] at q
-  exact ⟨⟨ρ,V,right_ne_zero_of_mul (vw ▸ v.wn),pf,vw,mul_left_cancel₀ (pow_ne_zero _ p.nn) q⟩⟩
+ ρ:K[X]
+ V:K[X]
+ vn:V≠0
+ pf:ph S=loc (highPlaneSites S)^3*ρ
+ vw:v.w=p.n*V
+ dv:(f.E*loc (low D)*loc (off S)*ρ).derivative=V^4
 end Link
 end Twin.Cool
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -471,87 +235,23 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v) (b:Bridge v)
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
-theorem mvr:loc (highPlaneSites S)*s.V=p.α*S.R+delta S*v.r:=by
-  apply mul_left_cancel₀ (mul_ne_zero p.nn (mul_ne_zero (loc_nonzero (low D)) (loc_nonzero (off S))))
-  have h:=v.mw
-  rw [s.vw,loc_split S] at h
-  linear_combination h
-
-theorem vv (sm:v4 i x p.n+v4 i x s.V< v4 i x (delta S)):
-    v4 i x p.α≤ v4 i x s.V:=by
-  have g:=vsplit i x S
-  have u:=vnode i x
-  have m:=vnn i x (loc (low D))
-  have o:=vnn i x (loc (off S))
-  have n:=vnn i x p.n
-  have w:=vnn i x s.V
-  have d:0< v4 i x f.Δ:=by have:=f.vΔ i x;omega
-  have h₁:=(Fourth47.a4 i x p.α).mul (f.vR i x d)
-  have h₂:=(Fourth47.a4 i x (delta S)).mul (v.vnr i x d)
-  let z:=min (v4 i x p.α+v4 i x (loc (highPlaneSites S))) (v4 i x (delta S)+(1-v4 i x p.n))
-  have h:At4 i x (loc (highPlaneSites S)*s.V) z:=by
-    rw [s.mvr]
-    exact (h₁.weaken (min_le_left _ _)).add (h₂.weaken (min_le_right _ _))
-  have t:=h (mul_ne_zero (loc_nonzero _) s.vn)
-  rw [vmul i x (loc_nonzero _) s.vn] at t
-  unfold z at t
-  omega
-
-noncomputable def g1:=loc (low D)*f.E*p.α+loc (off S)*(D.gj 2*(p.n*loc (low D))).derivative*s.V
-theorem gn:v.G=p.n*s.g1:=by rw [G,s.vw,g1];ring
-
-include b in
-theorem evg:delta S∣f.E*s.V*v.G:=by
-  let i:=algebraMap K (AlgebraicClosure K)
-  apply at4_dvd47 i (delta_nonzero S)
-  intro x nz
-  have gn:=right_ne_zero_of_mul nz
-  rw [vmul i x (mul_ne_zero f.en s.vn) gn,vmul i x f.en s.vn]
-  by_cases sm:v4 i x p.n+v4 i x s.V< v4 i x (delta S)
-  · have j:=s.vv i x sm
-    have d:=vdvd i x (mul_ne_zero (mul_ne_zero f.en p.an) gn) (show delta S∣f.E*p.α*v.G from ⟨_,b.ak⟩)
-    rw [vmul i x (mul_ne_zero f.en p.an) gn,vmul i x f.en p.an] at d
-    omega
-  · have k:=vdvd i x gn (show p.n∣v.G from ⟨_,s.gn⟩)
-    have:=vnn i x f.E
-    omega
-
 noncomputable def lp (p:Cool f):=loc (low D)^2*f.E^3*loc (off S)^2*f.Δ*p.c
-include s in
-theorem cexist: ∃ C1:K[X],f.E*b.W=p.n*C1∧s.V*f.E*v.G=delta S*(C1+lp p):=by
-  obtain ⟨R1,h⟩:=s.evg b
-  have gw:=b.gw
-  rw [s.vw] at gw
-  refine ⟨R1+lp p,?_,?_⟩
-  · apply mul_left_cancel₀ (delta_nonzero S)
-    unfold lp
-    linear_combination -f.E*gw+p.n*h-
-      delta S*p.n*loc (low D)^2*f.E^3*loc (off S)^2*f.Δ*p.c*CharTwo.two_eq_zero (R:=K[X])
-  · rw [add_assoc,CharTwo.add_self_eq_zero,add_zero,←h,mul_comm s.V f.E]
-
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -560,78 +260,32 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v) (b:Bridge v)
-
+noncomputable def g1:=loc (low D)*f.E*p.α+loc (off S)*(D.gj 2*(p.n*loc (low D))).derivative*s.V
 structure Small (s:Root v) (b:Bridge v) where
-  C1:K[X]
-  Z1:K[X]
-  cw:f.E*b.W=p.n*C1
-  cq:s.V*f.E*v.G=delta S*(C1+lp p)
-  gz:f.E*s.g1=f.Δ*Z1
-  zd:Z1^2=(D.gj 2*f.E*loc (low D)*loc (off S)*C1).derivative
-
-set_option maxHeartbeats 260000 in
-theorem sqeg (C1:K[X]) (cw:f.E*b.W=p.n*C1):(f.E*s.g1)^2=delta S*(D.gj 2*f.E*loc (low D)*loc (off S)*C1).derivative:=by
-    have d:=b.squareW
-    rw [s.gn,mul_pow] at d
-    have aux:p.n^2*(D.gj 2*f.E*loc (low D)*loc (off S)*C1)=
-       f.E^2*(D.gj 2*(p.n*loc (low D))*(loc (off S)*b.W)):=by
-      linear_combination -p.n*D.gj 2*f.E*loc (low D)*loc (off S)*cw
-    have h:=congrArg derivative aux
-    rw [derivative_mul,derivative_square,zero_mul,zero_add,derivative_mul (f:=f.E^2),
-        derivative_square,zero_mul,zero_add] at h
-    apply mul_left_cancel₀ (pow_ne_zero 2 p.nn)
-    linear_combination f.E^2*d-delta S*h
-set_option maxHeartbeats 260000 in
-theorem small:Nonempty (Small s b):=by
-  obtain ⟨C1,cw,cq⟩:=s.cexist b
-  have e:=s.sqeg b C1 cw
-  have dv:f.Δ∣f.E*s.g1:=by
-    apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-    rw [f.dd,e]
-    exact dvd_mul_right _ _
-  obtain ⟨Z1,gz⟩:=dv
-  rw [gz,mul_pow,f.dd] at e
-  exact ⟨⟨C1,Z1,cw,cq,gz,mul_left_cancel₀ (delta_nonzero S) e⟩⟩
-
+ C1:K[X]
+ Z1:K[X]
+ cw:f.E*b.W=p.n*C1
+ cq:s.V*f.E*v.G=delta S*(C1+lp p)
+ gz:f.E*s.g1=f.Δ*Z1
+ zd:Z1^2=(D.gj 2*f.E*loc (low D)*loc (off S)*C1).derivative
 namespace Small
 variable {s:Root v} {b:Bridge v} (h:Small s b)
-
-theorem aZ:f.E^2*loc (low D)*p.α+f.E*loc (off S)*b.H^2*s.V=f.Δ*h.Z1:=by
-  rw [←h.gz,g1,b.HH];ring
-
-theorem nVZ:p.n*s.V*h.Z1=f.Δ*(h.C1+lp p):=by
-  apply mul_left_cancel₀ f.dn
-  have u:=h.cq
-  rw [s.gn,←f.dd] at u
-  linear_combination u-p.n*s.V*h.gz
-
-theorem nUC:(f.E*b.U)^2=(f.E*p.n*loc (off S)*h.C1).derivative:=by
-  have d:f.E*p.n*loc (off S)*h.C1=f.E^2*(loc (off S)*b.W):=by
-    linear_combination -f.E*loc (off S)*h.cw
-  rw [d,derivative_mul,derivative_square,zero_mul,zero_add,←b.UU,mul_pow]
-
 end Small
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -640,177 +294,57 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
+attribute [local irreducible] Ndom
+namespace Twin.Cool.Link.Root
+variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
+variable (s:Root v)
+end Twin.Cool.Link.Root
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
 noncomputable def F:=C f.μ*(f.E*loc (low D)*loc (off S)*s.ρ)
-noncomputable def T (f:Twin S):=f.E*loc (low D)*loc (off S)^2*f.Δ*f.B
-noncomputable def a (f:Twin S):=C f.μ*D.gj 2*f.E
-
-theorem vnz:p.n*s.V^2=f.E*f.Δ*loc (low D)*loc (off S)*f.Z0:=by
-  apply mul_left_cancel₀ p.nn
-  have ws:=v.ws
-  rw [s.vw,«Y»,mul_pow] at ws
-  linear_combination ws
-
-theorem zraw: ∃ ZZ:K[X],ZZ^2=s.F+Ndom*s.V^4:=by
-  apply Exists.imp (fun _ x=> Eq.symm x)
-  apply (derivative_eq_zero_iff_sq _).mp
-  rw [F,map_add,derivative_mul,derivative_C,zero_mul,zero_add,s.dv,
-      derivative_mul,f.md,derivative_fourth,mul_zero,add_zero,CharTwo.add_self_eq_zero]
-
-theorem ac:p.α^4*s.F=a f*Ndom*s.V^4+C f.μ*(delta S*T f)^2:=by
-  apply mul_left_cancel₀ (pow_ne_zero 2 p.nn)
-  have e:=p.fnorm s.ρ s.pf
-  have y:=congrArg (fun x:K[X]=> x^2) s.vnz
-  rw [mul_pow,←pow_mul] at y
-  unfold F a T
-  rw [loc_split S]
-  linear_combination C f.μ*(f.E*loc (low D)*loc (off S))*e-
-    C f.μ*D.gj 2*f.E*loc (low D)*loc (off S)*loc (highPlaneSites S)*y
-
-theorem high (ZZ:K[X]) (zs:ZZ^2=s.F+Ndom*s.V^4):
-    p.α^2*ZZ+Ndom*p.β^2*s.V^2=C f.γ*delta S*T f:=by
-  apply sq_inj47
-  rw [add_pow_char _ _ 2,mul_pow,zs,mul_pow (C f.γ*delta S),mul_pow (C f.γ),←map_pow,f.mg]
-  have h:=s.ac
-  unfold a at h
-  linear_combination h+Ndom*s.V^4*p.a4+
-      ((Ndom*p.β^2*s.V^2)^2+Ndom*s.V^4*C f.μ*D.gj 2*f.E)*CharTwo.two_eq_zero (R:=K[X])
-
-include p in
-theorem derivT:a f*(T f).derivative=C f.μ*(f.E^2*p.α^2+p.β^4*T f):=by
-  have h:(a f*T f).derivative=C f.μ*f.E^2*p.α^2:=by
-    rw [show a f*T f=C f.μ*(f.E*loc (off S))^2*(D.gj 2*f.Δ*loc (low D)*f.B) by unfold a T;ring,
-      derivative_mul,derivative_mul,derivative_C,derivative_square,mul_zero,zero_mul,zero_add,zero_mul,zero_add,
-      ←p.hh,H]
-    ring
-  have d:(a f).derivative=C f.μ*p.β^4:=by
-    rw [a,mul_assoc,derivative_mul,derivative_C,zero_mul,zero_add,←f.js,p.jj,←pow_mul]
-  rw [derivative_mul,d] at h
-  linear_combination h-C f.μ*p.β^4*T f*CharTwo.two_eq_zero (R:=K[X])
-
-theorem zh (ZZ:K[X]) (high:p.α^2*ZZ+Ndom*p.β^2*s.V^2=C f.γ*delta S*T f):
-   a f*ZZ.derivative=C f.μ*(C f.γ*f.E^2*delta S+p.β^4*ZZ+p.β^2*p.α^2*s.V^2):=by
-  have g:=congrArg derivative high
-  rw [derivative_add,derivative_mul,derivative_square,zero_mul,zero_add,
-     derivative_mul (f:=Ndom*p.β^2),derivative_mul (f:=Ndom),derivative_square,f.md,mul_zero,add_zero,
-     derivative_square,mul_zero,add_zero,derivative_mul (g:=T f),derivative_mul (g:=delta S),derivative_C,
-     zero_mul,←f.dd,derivative_square,mul_zero,zero_add,zero_mul,zero_add,f.dd] at g
-  apply mul_left_cancel₀ (pow_ne_zero 2 p.an)
-  have aa:p.α^4=a f+Ndom*p.β^4:=p.a4
-  linear_combination a f*g+C f.γ*delta S*(derivT (p:=p))-C f.μ*p.β^4*high-
-    C f.μ*p.β^2*s.V^2*aa-
-    C f.μ*p.β^2*s.V^2*a f*CharTwo.two_eq_zero (R:=K[X])
-end Twin.Cool.Link.Root
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-section
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option autoImplicit false
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-set_option Elab.async false
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-
-variable {D:KerD45Data}
-
-attribute [local irreducible] Ndom
-namespace Twin.Cool.Link.Root
-variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
-variable (s:Root v)
 structure Jet (s:Root v) where
-  ZZ:K[X]
-  Rr:K[X]
-  J:K[X]
-  θ:K
-  ht:(C θ)^2=C f.γ
-  zs:ZZ^2=s.F+Ndom*s.V^4
-  zd:ZZ.derivative=C f.μ*J^2
-  zr:ZZ=Rr^2+Ndom*J^2
-
-theorem jet:Nonempty (Jet s):=by
-  let θ:=(frobeniusEquiv K 2).symm f.γ
-  have ht:(C θ)^2=C (R:=K) f.γ:=by rw [←map_pow,show θ^2=f.γ from frobeniusEquiv_symm_pow_p _ _ _]
-  obtain ⟨ZZ,zs⟩:=s.zraw
-  have zf:(C f.μ⁻¹*ZZ.derivative).derivative=0:=by
-    rw [derivative_mul,derivative_C,derivative_twice_zero,mul_zero,zero_mul,zero_add]
-  obtain ⟨J,hj⟩:=(derivative_eq_zero_iff_sq _).mp zf
-  have zd:ZZ.derivative=C f.μ*J^2:=by rw [←hj,←mul_assoc,←map_mul,mul_inv_cancel₀ f.mn,map_one,one_mul]
-  have zf:(ZZ+Ndom*J^2).derivative=0:=by
-    rw [derivative_add,zd,derivative_mul,f.md,derivative_square,mul_zero,add_zero,CharTwo.add_self_eq_zero]
-  obtain ⟨Rr,r⟩:=(derivative_eq_zero_iff_sq _).mp zf
-  refine ⟨⟨ZZ,Rr,J,θ,ht,zs,zd,?_⟩⟩
-  rw [←r,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-
+ ZZ:K[X]
+ Rr:K[X]
+ J:K[X]
+ θ:K
+ ht:(C θ)^2=C f.γ
+ zs:ZZ^2=s.F+Ndom*s.V^4
+ zd:ZZ.derivative=C f.μ*J^2
+ zr:ZZ=Rr^2+Ndom*J^2
 namespace Jet
 variable {s:Root v} (j:Jet s)
-theorem top:p.α^2*j.ZZ+Ndom*p.β^2*s.V^2=C f.γ*delta S*T f:=
-    s.high j.ZZ j.zs
-
-theorem adr:
-  a f*j.J^2=C f.γ*f.E^2*delta S+p.β^4*j.ZZ+p.β^2*p.α^2*s.V^2:=by
-  have h:=s.zh j.ZZ j.top
-  rw [j.zd,mul_left_comm] at h
-  exact mul_left_cancel₀ (C_ne_zero.mpr f.mn) h
-
-theorem delta_repr:
-   C j.θ*f.E*f.Δ=p.β^2*j.Rr+p.β*p.α*s.V+p.α^2*j.J:=by
-  apply sq_inj47
-  have h:=j.adr
-  rw [j.zr] at h
-  rw [mul_pow,mul_pow,j.ht,f.dd,add_pow_char _ _ 2,add_pow_char _ _ 2]
-  have aa:p.α^4=a f+Ndom*p.β^4:=p.a4
-  linear_combination -h-j.J^2*aa-
-    (p.β^4*j.Rr^2+p.β^2*p.α^2*s.V^2+Ndom*p.β^4*j.J^2)*CharTwo.two_eq_zero (R:=K[X])
-
-theorem form:
-    (p.α*j.Rr)^2+Ndom*(p.α*j.J+p.β*s.V)^2=C f.γ*delta S*T f:=by
-  rw [add_pow_char _ _ 2,←j.top,j.zr];ring
-
-theorem q_dvd:f.Δ∣p.α*j.J+p.β*s.V:=by
-  have h:=congrArg derivative j.form
-  rw [derivative_add,derivative_square,zero_add,derivative_mul,f.md,
-     derivative_square,mul_zero,add_zero,derivative_mul (g:=T f),
-     derivative_mul (g:=delta S),derivative_C,zero_mul,←f.dd,derivative_square,mul_zero,zero_add,
-     zero_mul,zero_add] at h
-  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-  refine ⟨C f.μ⁻¹*C f.γ*(T f).derivative,?_⟩
-  apply mul_left_cancel₀ (C_ne_zero.mpr f.mn)
-  rw [h,show C f.μ*(f.Δ^2*(C f.μ⁻¹*C f.γ*(T f).derivative))=
-    C f.μ*C f.μ⁻¹*(C f.γ*f.Δ^2*(T f).derivative) by ring,←map_mul,mul_inv_cancel₀ f.mn,map_one,one_mul]
-
 end Jet
 end Twin.Cool.Link.Root
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -819,60 +353,36 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Jet
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable {s:Root v} (j:Jet s)
 structure Low (j:Jet s) where
-  m:K[X]
-  m0:K[X]
-  u:K[X]
-  t:K[X]
-  y:K[X]
-  mm:Ndom=m0+m^4
-  md:m.derivative.natDegree≤0
-  m0d:m0.natDegree<4
-  al:p.α=u+m*p.β
-  rt:j.Rr=t+m*s.V+m^2*j.J
-  qy:p.α*j.J+p.β*s.V=f.Δ*y
-
-theorem ready:Nonempty (Low j):=by
-  obtain ⟨m0,m,_,m0d,md,mm⟩:=native_locator_power_split 2 (by decide)
-  obtain ⟨y,e⟩:=j.q_dvd
-  exact ⟨⟨m,m0,p.α-m*p.β,j.Rr-m^2*j.J-m*s.V,y,mm,md,m0d,by ring,by ring,e⟩⟩
-
+ m:K[X]
+ m0:K[X]
+ u:K[X]
+ t:K[X]
+ y:K[X]
+ mm:Ndom=m0+m^4
+ md:m.derivative.natDegree≤0
+ m0d:m0.natDegree<4
+ al:p.α=u+m*p.β
+ rt:j.Rr=t+m*s.V+m^2*j.J
+ qy:p.α*j.J+p.β*s.V=f.Δ*y
 namespace Low
 variable {j:Jet s} (r:Low j)
-
-theorem lowA:a f=r.u^4+r.m0*p.β^4:=by
-  have aa:p.α^4=a f+Ndom*p.β^4:=p.a4
-  rw [r.al,r.mm,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,mul_pow] at aa
-  linear_combination -aa-r.m0*p.β^4*CharTwo.two_eq_zero (R:=K[X])
-
-theorem lowDelta:
-   C j.θ*f.E*f.Δ=p.β^2*r.t+p.β*r.u*s.V+r.u^2*j.J:=by
-  have h:=j.delta_repr
-  rw [r.al,r.rt,add_pow_char _ _ 2] at h
-  linear_combination h+(r.m*p.β^2*s.V+r.m^2*p.β^2*j.J)*CharTwo.two_eq_zero (R:=K[X])
-
 end Low
 end Twin.Cool.Link.Root.Jet
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 section
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -881,47 +391,25 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 variable {S:KerD45Syzygy D} {f:Twin S} {p:Cool f} {v:Link p}
 variable (s:Root v)
 section
-noncomputable def polar:=(loc (low D)*f.E*loc (off S)*p.α*s.V).derivative
-noncomputable def stag (f:Twin S) (p:Cool f) (r:K[X]):=
-  p.α^2*loc (low D)^2*f.E^2*(D.Pj 1).comp (X^2)+p.n^2*(Ndom*f.E*p.α*r).derivative
-
-theorem pp:
-   loc (highPlaneSites S)^2*p.n^2*s.polar=delta S*stag f p v.r:=by
-  have g:=v.mt
-  rw [s.vw,show p.n*loc (low D)*f.E*loc (off S)*p.α*(p.n*s.V)=
-     p.n^2*(loc (low D)*f.E*loc (off S)*p.α*s.V) by ring,
-     derivative_mul,derivative_square,zero_mul,zero_add] at g
-  rw [show Ndom^2=(loc (low D)*loc (off S)*loc (highPlaneSites S))^2 by rw [←loc_split S]] at g
-  apply mul_left_cancel₀ (pow_ne_zero 2 (mul_ne_zero (loc_nonzero (low D)) (loc_nonzero (off S))))
-  unfold polar stag
-  linear_combination g
-
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 end
 section
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-
 end
 section
 noncomputable def ga (p:Cool f):=EuclideanDomain.gcd f.Δ p.n
-
 end
 end Twin.Cool.Link.Root
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

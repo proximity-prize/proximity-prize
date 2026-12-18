@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfLocatorSpectrum6422
-set_option autoImplicit false
-section
 set_option Elab.async false
-set_option autoImplicit false
+section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -10,270 +8,238 @@ open Polynomial
 open scoped BigOperators
 noncomputable section
 variable {F R ι:Type} [Field F] [CommRing R] [Fintype ι]
-
 open B6444Field
-
 section
 variable {P:ℕ} {E p q f g:F[X]}
 structure Pattern (P:ℕ) (E p f:F[X]):Prop where
-  sparse:Sparse f
-  at_off: ∀ i, ¬ P ∣ i→p.coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
-
+ sparse:Sparse f
+ at_off: ∀ i, ¬ P ∣ i→p.coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
 theorem Pattern.add (a:Pattern P E p f) (b:Pattern P E q g):
-    Pattern P E (p+q) (f+g):=by
-  refine ⟨a.sparse.add b.sparse,?_⟩
-  intro i hi
-  rw [coeff_add,coeff_add,a.at_off i hi,b.at_off i hi,mul_add]
-
+  Pattern P E (p+q) (f+g):=by
+ refine ⟨a.sparse.add b.sparse,?_⟩
+ intro i hi
+ rw [coeff_add,coeff_add,a.at_off i hi,b.at_off i hi,mul_add]
 theorem Pattern.scale (a:Pattern P E p f) (z:F):
-    Pattern P E (C z*p) (C z*f):=by
-  constructor
-  · intro i hi hn
-    rw [coeff_C_mul] at hn
-    exact a.sparse i hi (right_ne_zero_of_mul hn)
-  intro i hi
-  rw [coeff_C_mul,coeff_C_mul,a.at_off i hi,mul_left_comm]
-
-theorem Pattern.zero (P:ℕ) (E:F[X]):Pattern P E 0 0:=by
-  exact ⟨fun i _ ne=> False.elim (ne (coeff_zero _)),by intros;simp⟩
-
+  Pattern P E (C z*p) (C z*f):=by
+ constructor
+ ·intro i hi hn
+  rw [coeff_C_mul] at hn
+  exact a.sparse i hi (right_ne_zero_of_mul hn)
+ intro i hi
+ rw [coeff_C_mul,coeff_C_mul,a.at_off i hi,mul_left_comm]
 theorem Pattern.degree (a:Pattern P E p f) (i:ℕ) (di:p.natDegree=E.natDegree+i)
-    (ip:0 < i) (np: ¬ P ∣ i): ∃ t,i=2^t:=by
-  have pn:p≠0:=by intro z;rw [z,natDegree_zero] at di;omega
-  have hc:p.coeff p.natDegree≠0:=leadingCoeff_ne_zero.mpr pn
-  rw [di,a.at_off i np] at hc
-  exact a.sparse i ip (right_ne_zero_of_mul hc)
-
+  (ip:0 < i) (np: ¬ P ∣ i): ∃ t,i=2^t:=by
+ have pn:p≠0:=by intro z;rw [z,natDegree_zero] at di;omega
+ have hc:p.coeff p.natDegree≠0:=leadingCoeff_ne_zero.mpr pn
+ rw [di,a.at_off i np] at hc
+ exact a.sparse i ip (right_ne_zero_of_mul hc)
 theorem Pattern.skip (a:Pattern P E p f) (u v:ℕ)
-    (cap:p.natDegree < E.natDegree+v)
-    (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
-    p.natDegree≤E.natDegree+u:=by
-  by_contra! h
-  obtain ⟨np,nj⟩:=gap (p.natDegree-E.natDegree) (by omega) (by omega)
-  exact nj (a.degree _ (by omega) (by omega) np)
-
+  (cap:p.natDegree < E.natDegree+v)
+  (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+  p.natDegree≤E.natDegree+u:=by
+ by_contra! h
+ obtain ⟨np,nj⟩:=gap (p.natDegree-E.natDegree) (by omega) (by omega)
+ exact nj (a.degree _ (by omega) (by omega) np)
 theorem Pattern.cancel (a:Pattern P E p f) (b:Pattern P E q g)
-    (u v:ℕ) (cap:p.natDegree≤E.natDegree+v) (dq:q.natDegree=E.natDegree+v)
-    (pos:0< v) (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
-    ∃ z,(p+C z*q).natDegree≤E.natDegree+u:=by
-  let z:= -p.coeff (E.natDegree+v)/q.leadingCoeff
-  refine ⟨z,(a.add (b.scale z)).skip u v ?_ gap⟩
-  have le:(p+C z*q).natDegree≤E.natDegree+v:=
-    (natDegree_add_le _ _).trans (max_le cap ((natDegree_C_mul_le _ _).trans dq.le))
-  by_contra! h
-  have eq:(p+C z*q).natDegree=E.natDegree+v:=by omega
-  have n:p+C z*q≠0:=by intro hn;rw [hn,natDegree_zero] at eq;omega
-  have nz:(p+C z*q).coeff (p+C z*q).natDegree≠0:=leadingCoeff_ne_zero.mpr n
-  apply nz
-  have qn:q≠0:=by intro z;rw [z,natDegree_zero] at dq;omega
-  rw [eq,coeff_add,coeff_C_mul,show q.coeff (E.natDegree+v)=q.leadingCoeff by rw [←dq];rfl,
-    div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr qn),add_neg_cancel]
-
+  (u v:ℕ) (cap:p.natDegree≤E.natDegree+v) (dq:q.natDegree=E.natDegree+v)
+  (pos:0< v) (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+  ∃ z,(p+C z*q).natDegree≤E.natDegree+u:=by
+ let z:= -p.coeff (E.natDegree+v)/q.leadingCoeff
+ refine ⟨z,(a.add (b.scale z)).skip u v ?_ gap⟩
+ have le:(p+C z*q).natDegree≤E.natDegree+v:=
+  (natDegree_add_le _ _).trans (max_le cap ((natDegree_C_mul_le _ _).trans dq.le))
+ by_contra! h
+ have eq:(p+C z*q).natDegree=E.natDegree+v:=by omega
+ have n:p+C z*q≠0:=by intro hn;rw [hn,natDegree_zero] at eq;omega
+ have nz:(p+C z*q).coeff (p+C z*q).natDegree≠0:=leadingCoeff_ne_zero.mpr n
+ apply nz
+ have qn:q≠0:=by intro z;rw [z,natDegree_zero] at dq;omega
+ rw [eq,coeff_add,coeff_C_mul,show q.coeff (E.natDegree+v)=q.leadingCoeff by rw [←dq];rfl,
+  div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr qn),add_neg_cancel]
 variable [CharP F 2]
-
 theorem pure_coeff (E:F[X]) (j i:ℕ) (ni: ¬ 2^j∣i):(E^(2^j)).coeff i=0:=by
-  by_contra ne
-  obtain ⟨r,h,_⟩:=support_pow _ _ _ ne
-  exact ni ⟨r,by rwa [Nat.mul_comm]⟩
-
+ by_contra ne
+ obtain ⟨r,h,_⟩:=support_pow _ _ _ ne
+ exact ni ⟨r,by rwa [Nat.mul_comm]⟩
 theorem pattern_pow (e f:F[X]) (j:ℕ) (sf:Sparse f):
-    Pattern (2^j) (e^(2^j)) (e^(2^j)*f) f:=by
-  let E:=e^(2^j)
-  have pd:2^j ∣ E.natDegree:=by rw [show E.natDegree=2^j*e.natDegree from natDegree_pow _ _];exact dvd_mul_right _ _
-  refine ⟨sf,?_⟩
-  intro i ni
-  change (E*f).coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
-  rw [coeff_mul,Finset.sum_eq_single (E.natDegree,i)]
-  · rfl
-  · rintro ⟨u,v⟩ mem ne
-    have eq:u+v=E.natDegree+i:=Finset.mem_antidiagonal.mp mem
-    change E.coeff u*f.coeff v=0
-    by_cases c:E.coeff u=0
-    · rw [c,zero_mul]
-    by_cases d:f.coeff v=0
-    · rw [d,mul_zero]
-    have vu:u < E.natDegree:=by
-      have:=le_natDegree_of_ne_zero c
-      by_contra! h
-      apply ne
-      exact Prod.ext (by dsimp;omega) (by dsimp;omega)
-    obtain ⟨r,hr,_⟩:=support_pow _ _ _ c
-    have ud:2^j∣u:=⟨r,by rwa [Nat.mul_comm]⟩
-    have dv:2^j ∣ E.natDegree-u:=Nat.dvd_sub pd ud
-    have ll:=Nat.le_of_dvd (show 0< E.natDegree-u by omega) dv
-    obtain ⟨k,hk⟩:=sf v (by omega) d
-    have le:j≤k:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp (by omega)
-    have vd:2^j∣v:=by rw [hk];exact pow_dvd_pow _ le
-    have m:=dvd_add ud vd
-    rw [eq] at m
-    exact False.elim (ni ((Nat.dvd_add_right pd).mp m))
-  · intro notMem
-    exact False.elim (notMem (Finset.mem_antidiagonal.mpr rfl))
-
+  Pattern (2^j) (e^(2^j)) (e^(2^j)*f) f:=by
+ let E:=e^(2^j)
+ have pd:2^j ∣ E.natDegree:=by rw [show E.natDegree=2^j*e.natDegree from natDegree_pow _ _];exact dvd_mul_right _ _
+ refine ⟨sf,?_⟩
+ intro i ni
+ change (E*f).coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
+ rw [coeff_mul,Finset.sum_eq_single (E.natDegree,i)]
+ ·rfl
+ ·rintro ⟨u,v⟩ mem ne
+  have eq:u+v=E.natDegree+i:=Finset.mem_antidiagonal.mp mem
+  change E.coeff u*f.coeff v=0
+  by_cases c:E.coeff u=0
+  ·rw [c,zero_mul]
+  by_cases d:f.coeff v=0
+  ·rw [d,mul_zero]
+  have vu:u < E.natDegree:=by
+   have:=le_natDegree_of_ne_zero c
+   by_contra! h
+   apply ne
+   exact Prod.ext (by dsimp;omega) (by dsimp;omega)
+  obtain ⟨r,hr,_⟩:=support_pow _ _ _ c
+  have ud:2^j∣u:=⟨r,by rwa [Nat.mul_comm]⟩
+  have dv:2^j ∣ E.natDegree-u:=Nat.dvd_sub pd ud
+  have ll:=Nat.le_of_dvd (show 0< E.natDegree-u by omega) dv
+  obtain ⟨k,hk⟩:=sf v (by omega) d
+  have le:j≤k:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp (by omega)
+  have vd:2^j∣v:=by rw [hk];exact pow_dvd_pow _ le
+  have m:=dvd_add ud vd
+  rw [eq] at m
+  exact False.elim (ni ((Nat.dvd_add_right pd).mp m))
+ ·intro notMem
+  exact False.elim (notMem (Finset.mem_antidiagonal.mpr rfl))
 end
 section
 variable {S:Source F} {P D r:ℕ} {h l p:F[X]} [CharP F 2]
-
 def denom (S:Source F) (r:ℕ):=(S.e^S.ℓ)^r
 def jet (S:Source F) (r i:ℕ):=(S.e^S.ℓ)^(r-i)*S.U^i
-
 omit [CharP F 2] in
 theorem denom_deg (S:Source F) (r:ℕ):
-    (denom S r).natDegree=r*(S.ℓ*S.e.natDegree):=by
-  rw [denom,natDegree_pow,natDegree_pow]
-
+  (denom S r).natDegree=r*(S.ℓ*S.e.natDegree):=by
+ rw [denom,natDegree_pow,natDegree_pow]
 omit [CharP F 2] in
 theorem denom_ne (S:Source F) (r:ℕ) (en:S.e≠0):denom S r≠0:=
-  pow_ne_zero _ (pow_ne_zero _ en)
-
+ pow_ne_zero _ (pow_ne_zero _ en)
 omit [CharP F 2] in
 theorem Frame.jet_deg (f:Frame S P D h l p) {T i r:ℕ}
-    (dt:S.U.natDegree=P*S.e.natDegree+T) (le:i≤ r):
-    (jet S r i).natDegree=(denom S r).natDegree+i*T:=by
-  rw [jet,natDegree_mul (pow_ne_zero _ (pow_ne_zero _ f.en)) (pow_ne_zero _ f.un),natDegree_pow,
-    natDegree_pow,natDegree_pow,dt,denom_deg,f.len,Nat.mul_add,← Nat.add_assoc,← Nat.add_mul,
-    Nat.sub_add_cancel le]
-
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (le:i≤ r):
+  (jet S r i).natDegree=(denom S r).natDegree+i*T:=by
+ rw [jet,natDegree_mul (pow_ne_zero _ (pow_ne_zero _ f.en)) (pow_ne_zero _ f.un),natDegree_pow,
+  natDegree_pow,natDegree_pow,dt,denom_deg,f.len,Nat.mul_add,← Nat.add_assoc,← Nat.add_mul,
+  Nat.sub_add_cancel le]
 omit [CharP F 2] in
 theorem Frame.jet_pack (f:Frame S P D h l p) {i r:ℕ} (le:i≤ r):
-    Packed S 0 (r*S.ℓ) 0 (jet S r i):=by
-  obtain ⟨_,_,u,e⟩:=f.pack le_rfl
-  have t:=(e.pow (r-i)).mul (u.pow i)
-  rw [Nat.mul_zero,Nat.mul_zero,zero_add,←Nat.add_mul,Nat.sub_add_cancel le] at t
-  exact t
-
+  Packed S 0 (r*S.ℓ) 0 (jet S r i):=by
+ obtain ⟨_,_,u,e⟩:=f.pack le_rfl
+ have t:=(e.pow (r-i)).mul (u.pow i)
+ rw [Nat.mul_zero,Nat.mul_zero,zero_add,←Nat.add_mul,Nat.sub_add_cancel le] at t
+ exact t
 omit [CharP F 2] in
 theorem Frame.denom_pack (f:Frame S P D h l p) (r:ℕ):
-    Packed S 0 (r*S.ℓ) 0 (denom S r):=by
-  obtain ⟨_,_,_,e⟩:=f.pack le_rfl
-  simpa [denom] using e.pow r
-
+  Packed S 0 (r*S.ℓ) 0 (denom S r):=by
+ obtain ⟨_,_,_,e⟩:=f.pack le_rfl
+ simpa [denom] using e.pow r
 theorem Frame.pattern (f:Frame S P D h l p) {q:F[X]} (sq:Sparse q) (r:ℕ):
-    Pattern P (denom S r) (denom S r*q) q:=by
-  obtain ⟨j,hj⟩:=f.pow
-  unfold denom
-  rw [f.len,hj,←pow_mul,Nat.mul_comm,pow_mul]
-  exact pattern_pow _ _ _ sq
-
+  Pattern P (denom S r) (denom S r*q) q:=by
+ obtain ⟨j,hj⟩:=f.pow
+ unfold denom
+ rw [f.len,hj,←pow_mul,Nat.mul_comm,pow_mul]
+ exact pattern_pow _ _ _ sq
 theorem Frame.jet_pattern (f:Frame S P D h l p) (sl:Sparse l) (i r:ℕ) (le:2^i≤ r):
-    Pattern P (denom S r) (jet S r (2^i)) (l^(2^i)):=by
-  let V:=(S.e^(r-2^i))*p^(2^i)
-  have eq:jet S r (2^i)=denom S r*l^(2^i)+V^S.ℓ:=by
-    unfold jet denom V
-    rw [f.eu,add_pow_char_pow _ _ 2,mul_pow,mul_add,mul_pow]
-    congr 1
-    · rw [mul_left_comm _ (l^(2^i)),←pow_add,Nat.sub_add_cancel le,mul_comm]
-    · rw [←pow_mul S.e,←pow_mul p,←pow_mul S.e,←pow_mul p,Nat.mul_comm S.ℓ,
-        Nat.mul_comm S.ℓ]
-  rw [eq]
-  have zero:Pattern P (denom S r) (V^S.ℓ) 0:=by
-    refine ⟨fun i _ ne=> False.elim (ne (coeff_zero _)),?_⟩
-    intro k nk
-    rw [coeff_zero,mul_zero]
-    obtain ⟨j,hj⟩:=f.pow
-    rw [f.len,hj]
-    apply pure_coeff
-    rw [denom_deg,f.len,←hj]
-    have div:P ∣ r*(P*S.e.natDegree):=dvd_mul_of_dvd_right (dvd_mul_right _ _) _
-    exact fun z=> nk ((Nat.dvd_add_right div).mp z)
-  simpa only [add_zero] using (f.pattern (sl.twist i) r).add zero
-
+  Pattern P (denom S r) (jet S r (2^i)) (l^(2^i)):=by
+ let V:=(S.e^(r-2^i))*p^(2^i)
+ have eq:jet S r (2^i)=denom S r*l^(2^i)+V^S.ℓ:=by
+  unfold jet denom V
+  rw [f.eu,add_pow_char_pow _ _ 2,mul_pow,mul_add,mul_pow]
+  congr 1
+  ·rw [mul_left_comm _ (l^(2^i)),←pow_add,Nat.sub_add_cancel le,mul_comm]
+  ·rw [←pow_mul S.e,←pow_mul p,←pow_mul S.e,←pow_mul p,Nat.mul_comm S.ℓ,
+    Nat.mul_comm S.ℓ]
+ rw [eq]
+ have zero:Pattern P (denom S r) (V^S.ℓ) 0:=by
+  refine ⟨fun i _ ne=> False.elim (ne (coeff_zero _)),?_⟩
+  intro k nk
+  rw [coeff_zero,mul_zero]
+  obtain ⟨j,hj⟩:=f.pow
+  rw [f.len,hj]
+  apply pure_coeff
+  rw [denom_deg,f.len,←hj]
+  have div:P ∣ r*(P*S.e.natDegree):=dvd_mul_of_dvd_right (dvd_mul_right _ _) _
+  exact fun z=> nk ((Nat.dvd_add_right div).mp z)
+ simpa only [add_zero] using (f.pattern (sl.twist i) r).add zero
 def Offset (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
-    (w:List BF64) (v:ℕ):Prop:=
-  ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-    Pattern P (denom S r) (denom S r*h+q) g∧readVec η 6 w g=1 ∧
-    (denom S r*h+q).natDegree≤(denom S r).natDegree+v
-
+  (w:List BF64) (v:ℕ):Prop:=
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
+  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 6 w g=1 ∧
+  (denom S r*h+q).natDegree≤(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
-
 theorem Frame.start (f:Frame S P D h l p) (sh:Sparse h)
-    (hd:h.natDegree≤D) (id:readVec η 6 w h=1) (r:ℕ):Offset S P r h η w D:=by
-  have z:Packed S 0 (r*S.ℓ) 0 (0:F[X]):=by simpa using (f.denom_pack r).scale 0
-  refine ⟨0,h,z,by simpa using f.pattern sh r,id,?_⟩
-  rw [add_zero]
-  exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
-
+  (hd:h.natDegree≤D) (id:readVec η 6 w h=1) (r:ℕ):Offset S P r h η w D:=by
+ have z:Packed S 0 (r*S.ℓ) 0 (0:F[X]):=by simpa using (f.denom_pack r).scale 0
+ refine ⟨0,h,z,by simpa using f.pattern sh r,id,?_⟩
+ rw [add_zero]
+ exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
 theorem Frame.reduce (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
-    (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
-    (drop:readVec η 6 w (l^(2^i))=0)
-    (u:ℕ) (off:Offset S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-    (gap: ∀ m:ℕ,u < m→m < v → ¬P∣m ∧ ¬∃ j,m=2^j):
-    Offset S P r h η w u:=by
-  obtain ⟨q,g,z,pt,rd,d⟩:=off
-  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw [eq,f.jet_deg dt le]) pos gap
-  let Q:=jet S r (2^i)
-  refine ⟨q+C a*Q,g+C a*(l^(2^i)),z.add ((f.jet_pack le).scale a),?_,?_,?_⟩
-  · rw [←add_assoc]
-    exact pt.add ((f.jet_pattern sl i r le).scale a)
-  · rw [read_add,rd,read_scale,drop,mul_zero,add_zero]
-  rw [←add_assoc]
-  exact da
-
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
+  (drop:readVec η 6 w (l^(2^i))=0)
+  (u:ℕ) (off:Offset S P r h η w v) (eq:v=2^i*T) (pos:0< v)
+  (gap: ∀ m:ℕ,u < m→m < v → ¬P∣m ∧ ¬∃ j,m=2^j):
+  Offset S P r h η w u:=by
+ obtain ⟨q,g,z,pt,rd,d⟩:=off
+ obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw [eq,f.jet_deg dt le]) pos gap
+ let Q:=jet S r (2^i)
+ refine ⟨q+C a*Q,g+C a*(l^(2^i)),z.add ((f.jet_pack le).scale a),?_,?_,?_⟩
+ ·rw [←add_assoc]
+  exact pt.add ((f.jet_pattern sl i r le).scale a)
+ ·rw [read_add,rd,read_scale,drop,mul_zero,add_zero]
+ rw [←add_assoc]
+ exact da
 end
 section
 variable {S:Source F} {P D r:ℕ} {h l p:F[X]} {η:BF64 →+* F} {w:List BF64}
 theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (len:2^(6+w.length)≤ P) (off:Offset S P r h η w v):
-    ∃ T:ℕ,64≤ T∧T≤ v∧Offset S P r h η w T∧Axis S 1 (r*P) c (d+r*(P*d)) T:=by
-  obtain ⟨q,g,z,pt,rd,dg⟩:=off
-  let E:=denom S r
-  let H:=E*h+q
-  have en:E≠0:=denom_ne S r f.en
-  have de:E.natDegree=r*(P*d):=by unfold E;rw [denom_deg,f.len,ed]
-  have low:E.natDegree+64≤ H.natDegree:=by
-    by_contra! sm
-    have eq:readVec η 6 w g=readVec η 6 w 0:=by
-      apply read_agree
-      intro i lo hi
-      have m:(2:ℕ)^i < P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
-      have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
-      have ll:64≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
-      have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
-      have c0:E.leadingCoeff*g.coeff (2^i)=0:=(pt.at_off _ np).symm.trans top
-      rw [coeff_zero]
-      exact (mul_eq_zero.mp c0).resolve_left (leadingCoeff_ne_zero.mpr en)
-    rw [rd,read_zero] at eq
-    exact one_ne_zero eq
-  let T:=H.natDegree-E.natDegree
-  have hd:H.natDegree=E.natDegree+T:=by unfold T;omega
-  have tlo:64≤ T:=by omega
-  have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
-  have hn:H≠0:=by intro z;rw [z,natDegree_zero] at low;omega
-  obtain ⟨a,b,_,_⟩:=f.pack (c:=c) (by rwa [ed])
-  have base:Packed S 1 (r*P) c (S.e*E):=by
-    simpa only [add_zero,zero_add,f.len] using b.mul (f.denom_pack r)
-  have both:Packed S 1 (r*P) c (S.J*E+S.e*q):=by
-    simpa only [add_zero,zero_add,f.len] using (a.mul (f.denom_pack r)).add (b.mul z)
-  have top:(S.J*E+S.e*q).natDegree=d+r*(P*d)+T:=by
-    have id:S.J*E+S.e*q=S.e*H+p*E:=by unfold H;rw [f.ej];ring
-    have dl:(S.e*H).natDegree=d+r*(P*d)+T:=by
-      rw [natDegree_mul f.en hn,hd,ed,de,add_assoc]
-    have lt:(p*E).natDegree < (S.e*H).natDegree:=
-      natDegree_mul_le.trans_lt (by rw [dl,de];omega)
-    rw [id,natDegree_add_eq_left_of_natDegree_lt lt,dl]
-  have nz:S.J*E+S.e*q≠0:=by intro ht;rw [ht,natDegree_zero] at top;omega
-  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw [natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
-
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (len:2^(6+w.length)≤ P) (off:Offset S P r h η w v):
+  ∃ T:ℕ,64≤ T∧T≤ v∧Offset S P r h η w T∧Axis S 1 (r*P) c (d+r*(P*d)) T:=by
+ obtain ⟨q,g,z,pt,rd,dg⟩:=off
+ let E:=denom S r
+ let H:=E*h+q
+ have en:E≠0:=denom_ne S r f.en
+ have de:E.natDegree=r*(P*d):=by unfold E;rw [denom_deg,f.len,ed]
+ have low:E.natDegree+64≤ H.natDegree:=by
+  by_contra! sm
+  have eq:readVec η 6 w g=readVec η 6 w 0:=by
+   apply read_agree
+   intro i lo hi
+   have m:(2:ℕ)^i < P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
+   have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
+   have ll:64≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
+   have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
+   have c0:E.leadingCoeff*g.coeff (2^i)=0:=(pt.at_off _ np).symm.trans top
+   rw [coeff_zero]
+   exact (mul_eq_zero.mp c0).resolve_left (leadingCoeff_ne_zero.mpr en)
+  rw [rd,read_zero] at eq
+  exact one_ne_zero eq
+ let T:=H.natDegree-E.natDegree
+ have hd:H.natDegree=E.natDegree+T:=by unfold T;omega
+ have tlo:64≤ T:=by omega
+ have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
+ have hn:H≠0:=by intro z;rw [z,natDegree_zero] at low;omega
+ obtain ⟨a,b,_,_⟩:=f.pack (c:=c) (by rwa [ed])
+ have base:Packed S 1 (r*P) c (S.e*E):=by
+  simpa only [add_zero,zero_add,f.len] using b.mul (f.denom_pack r)
+ have both:Packed S 1 (r*P) c (S.J*E+S.e*q):=by
+  simpa only [add_zero,zero_add,f.len] using (a.mul (f.denom_pack r)).add (b.mul z)
+ have top:(S.J*E+S.e*q).natDegree=d+r*(P*d)+T:=by
+  have id:S.J*E+S.e*q=S.e*H+p*E:=by unfold H;rw [f.ej];ring
+  have dl:(S.e*H).natDegree=d+r*(P*d)+T:=by
+   rw [natDegree_mul f.en hn,hd,ed,de,add_assoc]
+  have lt:(p*E).natDegree < (S.e*H).natDegree:=
+   natDegree_mul_le.trans_lt (by rw [dl,de];omega)
+  rw [id,natDegree_add_eq_left_of_natDegree_lt lt,dl]
+ have nz:S.J*E+S.e*q≠0:=by intro ht;rw [ht,natDegree_zero] at top;omega
+ exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw [natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
 theorem Offset.skip {u v:ℕ} (a:Offset S P r h η w u) (k:ℕ) (lt:u < v)
-    (gap: ∀ i:ℕ,k < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
-    Offset S P r h η w k:=by
-  obtain ⟨q,g,z,pt,rd,dg⟩:=a
-  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
-
+  (gap: ∀ i:ℕ,k < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+  Offset S P r h η w k:=by
+ obtain ⟨q,g,z,pt,rd,dg⟩:=a
+ exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
 theorem power_gap (j n:ℕ) (lo:2^j< n) (hi:n<2^(j+1)): ¬∃ k,n=2^k:=by
-  rintro ⟨k,rfl⟩
-  have hj:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp lo
-  have hk:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp hi
-  omega
-
+ rintro ⟨k,rfl⟩
+ have hj:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp lo
+ have hk:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp hi
+ omega
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
@@ -321,51 +287,46 @@ theorem step17:succ row17 (elt (2^17))=row18:=by decide +kernel
 theorem step18:succ row18 (elt (2^18))=row19:=by decide +kernel
 theorem step19:succ row19 (elt (2^19))=row20:=by decide +kernel
 theorem step20:succ row20 (elt (2^20))=row21:=by decide +kernel
-
 theorem tower_row:tower 21=row21:=by
-  have zero:tower 0=row0:=rfl
-  have p0:tower 1=row1:=by rw [tower,zero,step0]
-  have p1:tower 2=row2:=by rw [tower,p0,step1]
-  have p2:tower 3=row3:=by rw [tower,p1,step2]
-  have p3:tower 4=row4:=by rw [tower,p2,step3]
-  have p4:tower 5=row5:=by rw [tower,p3,step4]
-  have p5:tower 6=row6:=by rw [tower,p4,step5]
-  have p6:tower 7=row7:=by rw [tower,p5,step6]
-  have p7:tower 8=row8:=by rw [tower,p6,step7]
-  have p8:tower 9=row9:=by rw [tower,p7,step8]
-  have p9:tower 10=row10:=by rw [tower,p8,step9]
-  have p10:tower 11=row11:=by rw [tower,p9,step10]
-  have p11:tower 12=row12:=by rw [tower,p10,step11]
-  have p12:tower 13=row13:=by rw [tower,p11,step12]
-  have p13:tower 14=row14:=by rw [tower,p12,step13]
-  have p14:tower 15=row15:=by rw [tower,p13,step14]
-  have p15:tower 16=row16:=by rw [tower,p14,step15]
-  have p16:tower 17=row17:=by rw [tower,p15,step16]
-  have p17:tower 18=row18:=by rw [tower,p16,step17]
-  have p18:tower 19=row19:=by rw [tower,p17,step18]
-  have p19:tower 20=row20:=by rw [tower,p18,step19]
-  have p20:tower 21=row21:=by rw [tower,p19,step20]
-  exact p20
+ have zero:tower 0=row0:=rfl
+ have p0:tower 1=row1:=by rw [tower,zero,step0]
+ have p1:tower 2=row2:=by rw [tower,p0,step1]
+ have p2:tower 3=row3:=by rw [tower,p1,step2]
+ have p3:tower 4=row4:=by rw [tower,p2,step3]
+ have p4:tower 5=row5:=by rw [tower,p3,step4]
+ have p5:tower 6=row6:=by rw [tower,p4,step5]
+ have p6:tower 7=row7:=by rw [tower,p5,step6]
+ have p7:tower 8=row8:=by rw [tower,p6,step7]
+ have p8:tower 9=row9:=by rw [tower,p7,step8]
+ have p9:tower 10=row10:=by rw [tower,p8,step9]
+ have p10:tower 11=row11:=by rw [tower,p9,step10]
+ have p11:tower 12=row12:=by rw [tower,p10,step11]
+ have p12:tower 13=row13:=by rw [tower,p11,step12]
+ have p13:tower 14=row14:=by rw [tower,p12,step13]
+ have p14:tower 15=row15:=by rw [tower,p13,step14]
+ have p15:tower 16=row16:=by rw [tower,p14,step15]
+ have p16:tower 17=row17:=by rw [tower,p15,step16]
+ have p17:tower 18=row18:=by rw [tower,p16,step17]
+ have p18:tower 19=row19:=by rw [tower,p17,step18]
+ have p19:tower 20=row20:=by rw [tower,p18,step19]
+ have p20:tower 21=row21:=by rw [tower,p19,step20]
+ exact p20
 end
 section
 open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
-
 def low7:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983]
 def high7:List BF64:=[elt 7749400760350612682,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,1]
 private theorem row_eq7:row21=plus low7 (shift 9 high7):=by decide +kernel
 theorem split7:Ndom=linear emb low7+(linear emb high7)^(2^9):=by
-  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
-  rw [tower_row,row_eq7,lplus,lshift,subDomPoly_21] at t
-  simpa only [linear,eval₂_C_X] using t.symm
-
+ have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
+ rw [tower_row,row_eq7,lplus,lshift,subDomPoly_21] at t
+ simpa only [linear,eval₂_C_X] using t.symm
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -376,241 +337,225 @@ local notation "Hi" => (linear η high7)
 section
 private def w7:List BF64:=[elt 3749696054181710260,elt 7573532065838105382,elt 12873321131225831073]
 private theorem wH7:readVec η 6 w7 Hi=1:=by
-  rw [read_linear,show dot 6 w7 high7=1 by decide +kernel,map_one]
+ rw [read_linear,show dot 6 w7 high7=1 by decide +kernel,map_one]
 private theorem wL7_0:readVec η 6 w7 (Lo^(2^0))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w7 (shift 0 low7)=0 by decide +kernel,map_zero]
+ rw [linear_shift,read_linear,show dot 6 w7 (shift 0 low7)=0 by decide +kernel,map_zero]
 private theorem wL7_1:readVec η 6 w7 (Lo^(2^1))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
-
+ rw [linear_shift,read_linear,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
 theorem extra7_2048 (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):
-    ∃ V:ℕ,64≤ V∧(V≤1984∨2112≤ V∧V≤3584)∧Axis S 1 (2*512) c (d+2*(512*d)) V:=by
-  have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
-  have st:=f.start (sparse_linear η high7) hd (wH7 η) 2
-  have st1:=f.reduce (sparse_linear η low7) dt 1 (by decide)
-    (wL7_1 η) 3584 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
-  by_cases sm:Offset S 512 2 Hi η w7 2048
-  · have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
-        (wL7_0 η) 1984 sm (by decide) (by decide) (by
-          intro m lo hi
-          exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
-    obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-    exact ⟨V,l,Or.inl u,a⟩
-  obtain ⟨V,l,u,off,a⟩:=f.finish ed cc pd (by decide) st1
-  refine ⟨V,l,Or.inr ⟨?_,u⟩,a⟩
-  by_contra! hV
-  exact sm (off.skip 2048 hV (by
-    intro m lo hi
-    exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
-
-theorem extra7_4096 (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=512*S.e.natDegree+4096):
-    ∃ V:ℕ,64≤ V∧V≤4032∧Axis S 1 (1*512) c (d+1*(512*d)) V:=by
-  have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
-  have st:=f.start (sparse_linear η high7) hd (wH7 η) 1
-  have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
-    (wL7_0 η) 4032 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (dt:S.U.natDegree=512*S.e.natDegree+2048):
+  ∃ V:ℕ,64≤ V∧(V≤1984∨2112≤ V∧V≤3584)∧Axis S 1 (2*512) c (d+2*(512*d)) V:=by
+ have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
+ have st:=f.start (sparse_linear η high7) hd (wH7 η) 2
+ have st1:=f.reduce (sparse_linear η low7) dt 1 (by decide)
+  (wL7_1 η) 3584 st (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
+ by_cases sm:Offset S 512 2 Hi η w7 2048
+ ·have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
+    (wL7_0 η) 1984 sm (by decide) (by decide) (by
+     intro m lo hi
+     exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
   obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-  exact ⟨V,l,by omega,a⟩
+  exact ⟨V,l,Or.inl u,a⟩
+ obtain ⟨V,l,u,off,a⟩:=f.finish ed cc pd (by decide) st1
+ refine ⟨V,l,Or.inr ⟨?_,u⟩,a⟩
+ by_contra! hV
+ exact sm (off.skip 2048 hV (by
+  intro m lo hi
+  exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
+theorem extra7_4096 (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (dt:S.U.natDegree=512*S.e.natDegree+4096):
+  ∃ V:ℕ,64≤ V∧V≤4032∧Axis S 1 (1*512) c (d+1*(512*d)) V:=by
+ have hd:(Hi).natDegree≤4096:=linear_degree_le η high7 12 (by decide)
+ have st:=f.start (sparse_linear η high7) hd (wH7 η) 1
+ have st0:=f.reduce (sparse_linear η low7) dt 0 (by decide)
+  (wL7_0 η) 4032 st (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
+ obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
+ exact ⟨V,l,by omega,a⟩
 end
 section
-
 private theorem block7_256 (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
-    (dt:S.U.natDegree=512*S.e.natDegree+256):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 255 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
+  (dt:S.U.natDegree=512*S.e.natDegree+256):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 255 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_512 (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
-    (dt:S.U.natDegree=512*S.e.natDegree+512):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤15:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
+  (dt:S.U.natDegree=512*S.e.natDegree+512):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤15:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_1024 (f:Frame S 512 4096 Hi Lo p)
-    (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤6)
-    (dt:S.U.natDegree=512*S.e.natDegree+1024):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤6)
+  (dt:S.U.natDegree=512*S.e.natDegree+1024):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_1536 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤5)
-    (dt:S.U.natDegree=512*S.e.natDegree+1536):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤13:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤5)
+  (dt:S.U.natDegree=512*S.e.natDegree+1536):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤13:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_2048a (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤6:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra7_2048 η f rfl cc (by omega) dt
-  apply grid u v w 1 1 1 63 6 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤6:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ obtain ⟨V,lV,uV,w⟩:=extra7_2048 η f rfl cc (by omega) dt
+ apply grid u v w 1 1 1 63 6 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  have hk:k.val=0∨k.val=1:=by omega
+  have hk':k'.val=0∨k'.val=1:=by omega
+  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_2048b (f:Frame S 512 4096 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤4)
-    (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤12:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 8 1 0 2047 17 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤4)
+  (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤12:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 8 1 0 2047 17 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_2560 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤3)
-    (dt:S.U.natDegree=512*S.e.natDegree+2560):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤11:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤3)
+  (dt:S.U.natDegree=512*S.e.natDegree+2560):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤11:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_3072 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤2)
-    (dt:S.U.natDegree=512*S.e.natDegree+3072):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 1023 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤2)
+  (dt:S.U.natDegree=512*S.e.natDegree+3072):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 1023 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_3584 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=512*S.e.natDegree+3584):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤9:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 2 0 511 5 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (dt:S.U.natDegree=512*S.e.natDegree+3584):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤9:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 2 0 511 5 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block7_4096 (f:Frame S 512 4096 Hi Lo p)
-    (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤0)
-    (dt:S.U.natDegree=512*S.e.natDegree+4096):Cut S (430+59*S.U.natDegree/100):=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤8:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra7_4096 η f rfl cc (by omega) dt
-  apply grid u v w 1 0 1 63 3 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤0)
+  (dt:S.U.natDegree=512*S.e.natDegree+4096):Cut S (430+59*S.U.natDegree/100):=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤8:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ obtain ⟨V,lV,uV,w⟩:=extra7_4096 η f rfl cc (by omega) dt
+ apply grid u v w 1 0 1 63 3 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  have hk:k.val=0∨k.val=1:=by omega
+  have hk':k'.val=0∨k'.val=1:=by omega
+  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 theorem cap128 (f:Frame S 512 4096 Hi Lo p) (le:S.U.natDegree≤4096):
-    Cut S (430+59*S.U.natDegree/100):=by
-  by_cases sm:S.U.natDegree≤1024
-  · exact f.direct _ (by omega)
-  have:=f.top
-  have options:S.U.natDegree=512*S.e.natDegree+256 ∨
-      S.U.natDegree=512*S.e.natDegree+512∨S.U.natDegree=512*S.e.natDegree+1024 ∨
-      S.U.natDegree=512*S.e.natDegree+1536∨S.U.natDegree=512*S.e.natDegree+2048 ∨
-      S.U.natDegree=512*S.e.natDegree+2560∨S.U.natDegree=512*S.e.natDegree+3072 ∨
-      S.U.natDegree=512*S.e.natDegree+3584∨S.U.natDegree=512*S.e.natDegree+4096:=by omega
-  rcases options with a|a|a|a|a|a|a|a|a
-  · exact block7_256 η f (by omega) (by omega) a
-  · exact block7_512 η f (by omega) (by omega) a
-  · exact block7_1024 η f (by omega) (by omega) a
-  · exact block7_1536 η f (by omega) (by omega) a
-  · by_cases s:S.e.natDegree≤1
-    · exact block7_2048a η f (by omega) s a
-    exact block7_2048b η f (by omega) (by omega) a
-  · exact block7_2560 η f (by omega) (by omega) a
-  · exact block7_3072 η f (by omega) (by omega) a
-  · exact block7_3584 η f (by omega) (by omega) a
-  · exact block7_4096 η f (by omega) (by omega) a
+  Cut S (430+59*S.U.natDegree/100):=by
+ by_cases sm:S.U.natDegree≤1024
+ ·exact f.direct _ (by omega)
+ have:=f.top
+ have options:S.U.natDegree=512*S.e.natDegree+256 ∨
+   S.U.natDegree=512*S.e.natDegree+512∨S.U.natDegree=512*S.e.natDegree+1024 ∨
+   S.U.natDegree=512*S.e.natDegree+1536∨S.U.natDegree=512*S.e.natDegree+2048 ∨
+   S.U.natDegree=512*S.e.natDegree+2560∨S.U.natDegree=512*S.e.natDegree+3072 ∨
+   S.U.natDegree=512*S.e.natDegree+3584∨S.U.natDegree=512*S.e.natDegree+4096:=by omega
+ rcases options with a|a|a|a|a|a|a|a|a
+ ·exact block7_256 η f (by omega) (by omega) a
+ ·exact block7_512 η f (by omega) (by omega) a
+ ·exact block7_1024 η f (by omega) (by omega) a
+ ·exact block7_1536 η f (by omega) (by omega) a
+ ·by_cases s:S.e.natDegree≤1
+  ·exact block7_2048a η f (by omega) s a
+  exact block7_2048b η f (by omega) (by omega) a
+ ·exact block7_2560 η f (by omega) (by omega) a
+ ·exact block7_3072 η f (by omega) (by omega) a
+ ·exact block7_3584 η f (by omega) (by omega) a
+ ·exact block7_4096 η f (by omega) (by omega) a
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
-
 def low8:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
 def high8:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,1]
 private theorem row_eq8:row21=plus low8 (shift 10 high8):=by decide +kernel
 theorem split8:Ndom=linear emb low8+(linear emb high8)^(2^10):=by
-  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
-  rw [tower_row,row_eq8,lplus,lshift,subDomPoly_21] at t
-  simpa only [linear,eval₂_C_X] using t.symm
+ have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
+ rw [tower_row,row_eq8,lplus,lshift,subDomPoly_21] at t
+ simpa only [linear,eval₂_C_X] using t.symm
 private def gcd8_0:List BF64:=[elt 8023611419828257198,elt 15496331426493277230,elt 3983138598748324736,elt 6486432394599536975,elt 7871826886595794322,elt 11434050849481393488,elt 5218785821797915994,elt 2019656138857911864,elt 17792075274585515218,elt 13793397697191645284,elt 10992138083848580492]
 private theorem certgcd8_0:combine 2 (elt 7964994287021530980) (elt 1) high8 low8=gcd8_0 ++ List.replicate 1 0:=by decide +kernel
 private def gcd8_1:List BF64:=[elt 12022342012464679240,elt 3765246438564583022,elt 15352514495927204067,elt 15018607495016361476,elt 4316056968003480980,elt 2105357866329667394,elt 11821592617826972818,elt 8763763656291616426,elt 12753455511853641064,elt 13760659346073318837]
@@ -649,37 +594,33 @@ private def gcd8_17:List BF64:=[elt 953252214942775579,elt 13653576612002085950]
 private theorem certgcd8_17:combine 1 (elt 4208632859304114264) (elt 18041708073999792425) gcd8_14 gcd8_16=gcd8_17 ++ List.replicate 1 0:=by decide +kernel
 private def gcd8_18:List BF64:=[elt 1822571376588062092]
 private theorem certgcd8_18:combine 0 (elt 15132544855476990307) (elt 13653576612002085950) gcd8_17 gcd8_16=gcd8_18 ++ List.replicate 1 0:=by decide +kernel
-
 theorem inject8 {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
-    (x:E) (xlow8:leval ι low8 x=0) (xhigh8:leval ι high8 x=0):x=0:=by
-  have xgcd8_0:=lcombine ι 2 1 (elt 7964994287021530980) (elt 1) gcd8_0 certgcd8_0 xhigh8 xlow8
-  have xgcd8_1:=lcombine ι 1 1 (elt 3017810787958839846) (elt 10992138083848580492) gcd8_1 certgcd8_1 xgcd8_0 xlow8
-  have xgcd8_2:=lcombine ι 0 1 (elt 2605943247650469149) (elt 13760659346073318837) gcd8_2 certgcd8_2 xgcd8_1 xlow8
-  have xgcd8_3:=lcombine ι 1 1 (elt 10009827946220542674) (elt 2605943247650469149) gcd8_3 certgcd8_3 xlow8 xgcd8_2
-  have xgcd8_4:=lcombine ι 0 1 (elt 10744884571575548174) (elt 3319523978784946515) gcd8_4 certgcd8_4 xgcd8_3 xgcd8_2
-  have xgcd8_5:=lcombine ι 1 1 (elt 10122031133997695304) (elt 10744884571575548174) gcd8_5 certgcd8_5 xgcd8_2 xgcd8_4
-  have xgcd8_6:=lcombine ι 0 1 (elt 11359217903074289047) (elt 1876056464561394485) gcd8_6 certgcd8_6 xgcd8_5 xgcd8_4
-  have xgcd8_7:=lcombine ι 1 1 (elt 9625383184792504062) (elt 11359217903074289047) gcd8_7 certgcd8_7 xgcd8_4 xgcd8_6
-  have xgcd8_8:=lcombine ι 0 1 (elt 9786595720063876742) (elt 9669685854822903759) gcd8_8 certgcd8_8 xgcd8_7 xgcd8_6
-  have xgcd8_9:=lcombine ι 1 1 (elt 15187306392787442282) (elt 9786595720063876742) gcd8_9 certgcd8_9 xgcd8_6 xgcd8_8
-  have xgcd8_10:=lcombine ι 0 1 (elt 8632100778682765713) (elt 14787020356446964386) gcd8_10 certgcd8_10 xgcd8_9 xgcd8_8
-  have xgcd8_11:=lcombine ι 1 1 (elt 2578622705197232000) (elt 8632100778682765713) gcd8_11 certgcd8_11 xgcd8_8 xgcd8_10
-  have xgcd8_12:=lcombine ι 0 1 (elt 14549935952594245169) (elt 4559679653912166718) gcd8_12 certgcd8_12 xgcd8_11 xgcd8_10
-  have xgcd8_13:=lcombine ι 1 1 (elt 14260907265476560436) (elt 14549935952594245169) gcd8_13 certgcd8_13 xgcd8_10 xgcd8_12
-  have xgcd8_14:=lcombine ι 0 1 (elt 8815311992271809434) (elt 1004256705034496717) gcd8_14 certgcd8_14 xgcd8_13 xgcd8_12
-  have xgcd8_15:=lcombine ι 1 1 (elt 1512607261676870087) (elt 8815311992271809434) gcd8_15 certgcd8_15 xgcd8_12 xgcd8_14
-  have xgcd8_16:=lcombine ι 0 1 (elt 18041708073999792425) (elt 7099362576155548104) gcd8_16 certgcd8_16 xgcd8_15 xgcd8_14
-  have xgcd8_17:=lcombine ι 1 1 (elt 4208632859304114264) (elt 18041708073999792425) gcd8_17 certgcd8_17 xgcd8_14 xgcd8_16
-  have xgcd8_18:=lcombine ι 0 1 (elt 15132544855476990307) (elt 13653576612002085950) gcd8_18 certgcd8_18 xgcd8_17 xgcd8_16
-  have nz:ι (elt 1822571376588062092)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
-  change ι (elt 1822571376588062092)*x+0=0 at xgcd8_18
-  exact (mul_eq_zero.mp (by simpa using xgcd8_18:ι (elt 1822571376588062092)*x=0)).resolve_left nz
-
+  (x:E) (xlow8:leval ι low8 x=0) (xhigh8:leval ι high8 x=0):x=0:=by
+ have xgcd8_0:=lcombine ι 2 1 (elt 7964994287021530980) (elt 1) gcd8_0 certgcd8_0 xhigh8 xlow8
+ have xgcd8_1:=lcombine ι 1 1 (elt 3017810787958839846) (elt 10992138083848580492) gcd8_1 certgcd8_1 xgcd8_0 xlow8
+ have xgcd8_2:=lcombine ι 0 1 (elt 2605943247650469149) (elt 13760659346073318837) gcd8_2 certgcd8_2 xgcd8_1 xlow8
+ have xgcd8_3:=lcombine ι 1 1 (elt 10009827946220542674) (elt 2605943247650469149) gcd8_3 certgcd8_3 xlow8 xgcd8_2
+ have xgcd8_4:=lcombine ι 0 1 (elt 10744884571575548174) (elt 3319523978784946515) gcd8_4 certgcd8_4 xgcd8_3 xgcd8_2
+ have xgcd8_5:=lcombine ι 1 1 (elt 10122031133997695304) (elt 10744884571575548174) gcd8_5 certgcd8_5 xgcd8_2 xgcd8_4
+ have xgcd8_6:=lcombine ι 0 1 (elt 11359217903074289047) (elt 1876056464561394485) gcd8_6 certgcd8_6 xgcd8_5 xgcd8_4
+ have xgcd8_7:=lcombine ι 1 1 (elt 9625383184792504062) (elt 11359217903074289047) gcd8_7 certgcd8_7 xgcd8_4 xgcd8_6
+ have xgcd8_8:=lcombine ι 0 1 (elt 9786595720063876742) (elt 9669685854822903759) gcd8_8 certgcd8_8 xgcd8_7 xgcd8_6
+ have xgcd8_9:=lcombine ι 1 1 (elt 15187306392787442282) (elt 9786595720063876742) gcd8_9 certgcd8_9 xgcd8_6 xgcd8_8
+ have xgcd8_10:=lcombine ι 0 1 (elt 8632100778682765713) (elt 14787020356446964386) gcd8_10 certgcd8_10 xgcd8_9 xgcd8_8
+ have xgcd8_11:=lcombine ι 1 1 (elt 2578622705197232000) (elt 8632100778682765713) gcd8_11 certgcd8_11 xgcd8_8 xgcd8_10
+ have xgcd8_12:=lcombine ι 0 1 (elt 14549935952594245169) (elt 4559679653912166718) gcd8_12 certgcd8_12 xgcd8_11 xgcd8_10
+ have xgcd8_13:=lcombine ι 1 1 (elt 14260907265476560436) (elt 14549935952594245169) gcd8_13 certgcd8_13 xgcd8_10 xgcd8_12
+ have xgcd8_14:=lcombine ι 0 1 (elt 8815311992271809434) (elt 1004256705034496717) gcd8_14 certgcd8_14 xgcd8_13 xgcd8_12
+ have xgcd8_15:=lcombine ι 1 1 (elt 1512607261676870087) (elt 8815311992271809434) gcd8_15 certgcd8_15 xgcd8_12 xgcd8_14
+ have xgcd8_16:=lcombine ι 0 1 (elt 18041708073999792425) (elt 7099362576155548104) gcd8_16 certgcd8_16 xgcd8_15 xgcd8_14
+ have xgcd8_17:=lcombine ι 1 1 (elt 4208632859304114264) (elt 18041708073999792425) gcd8_17 certgcd8_17 xgcd8_14 xgcd8_16
+ have xgcd8_18:=lcombine ι 0 1 (elt 15132544855476990307) (elt 13653576612002085950) gcd8_18 certgcd8_18 xgcd8_17 xgcd8_16
+ have nz:ι (elt 1822571376588062092)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
+ change ι (elt 1822571376588062092)*x+0=0 at xgcd8_18
+ exact (mul_eq_zero.mp (by simpa using xgcd8_18:ι (elt 1822571376588062092)*x=0)).resolve_left nz
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -690,316 +631,305 @@ local notation "Lo" => (linear η low8)
 local notation "Hi" => (linear η high8)
 private def w8:List BF64:=[elt 8579163616932992086,elt 14201539980197455030,elt 380895073862046077,elt 15005724791827166294]
 private theorem wH8:readVec η 6 w8 Hi=1:=by
-  rw [read_linear,show dot 6 w8 high8=1 by decide +kernel,map_one]
+ rw [read_linear,show dot 6 w8 high8=1 by decide +kernel,map_one]
 private theorem wL8_0:readVec η 6 w8 (Lo^(2^0))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w8 (shift 0 low8)=0 by decide +kernel,map_zero]
+ rw [linear_shift,read_linear,show dot 6 w8 (shift 0 low8)=0 by decide +kernel,map_zero]
 private theorem wL8_1:readVec η 6 w8 (Lo^(2^1))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w8 (shift 1 low8)=0 by decide +kernel,map_zero]
+ rw [linear_shift,read_linear,show dot 6 w8 (shift 1 low8)=0 by decide +kernel,map_zero]
 private theorem wL8_2:readVec η 6 w8 (Lo^(2^2))=0:=by
-  rw [linear_shift,read_linear,show dot 6 w8 (shift 2 low8)=0 by decide +kernel,map_zero]
-
+ rw [linear_shift,read_linear,show dot 6 w8 (shift 2 low8)=0 by decide +kernel,map_zero]
 theorem extra8_512 (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=1024*S.e.natDegree+512):
-    ∃ V:ℕ,64≤ V∧V≤448∧Axis S 1 (4*1024) c (d+4*(1024*d)) V:=by
-  have hd:(Hi).natDegree≤2048:=linear_degree_le η high8 11 (by decide)
-  have st:=f.start (sparse_linear η high8) hd (wH8 η) 4
-  have st2:=f.reduce (sparse_linear η low8) dt 2 (by decide)
-    (wL8_2 η) 1024 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
-  have st1:=f.reduce (sparse_linear η low8) dt 1 (by decide)
-    (wL8_1 η) 512 st2 (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 9 m (by omega) hi⟩)
-  have st0:=f.reduce (sparse_linear η low8) dt 0 (by decide)
-    (wL8_0 η) 256 st1 (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 8 m (by omega) hi⟩)
-  obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-  exact ⟨V,l,by omega,a⟩
-
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (dt:S.U.natDegree=1024*S.e.natDegree+512):
+  ∃ V:ℕ,64≤ V∧V≤448∧Axis S 1 (4*1024) c (d+4*(1024*d)) V:=by
+ have hd:(Hi).natDegree≤2048:=linear_degree_le η high8 11 (by decide)
+ have st:=f.start (sparse_linear η high8) hd (wH8 η) 4
+ have st2:=f.reduce (sparse_linear η low8) dt 2 (by decide)
+  (wL8_2 η) 1024 st (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
+ have st1:=f.reduce (sparse_linear η low8) dt 1 (by decide)
+  (wL8_1 η) 512 st2 (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 9 m (by omega) hi⟩)
+ have st0:=f.reduce (sparse_linear η low8) dt 0 (by decide)
+  (wL8_0 η) 256 st1 (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 8 m (by omega) hi⟩)
+ obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
+ exact ⟨V,l,by omega,a⟩
 theorem extra8_1024 (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
-    (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-    (dt:S.U.natDegree=1024*S.e.natDegree+1024):
-    ∃ V:ℕ,64≤ V∧V≤960∧Axis S 1 (2*1024) c (d+2*(1024*d)) V:=by
-  have hd:(Hi).natDegree≤2048:=linear_degree_le η high8 11 (by decide)
-  have st:=f.start (sparse_linear η high8) hd (wH8 η) 2
-  have st1:=f.reduce (sparse_linear η low8) dt 1 (by decide)
-    (wL8_1 η) 1024 st (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
-  have st0:=f.reduce (sparse_linear η low8) dt 0 (by decide)
-    (wL8_0 η) 512 st1 (by decide) (by decide) (by
-      intro m lo hi
-      exact ⟨by omega,power_gap 9 m (by omega) hi⟩)
-  obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
-  exact ⟨V,l,by omega,a⟩
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (dt:S.U.natDegree=1024*S.e.natDegree+1024):
+  ∃ V:ℕ,64≤ V∧V≤960∧Axis S 1 (2*1024) c (d+2*(1024*d)) V:=by
+ have hd:(Hi).natDegree≤2048:=linear_degree_le η high8 11 (by decide)
+ have st:=f.start (sparse_linear η high8) hd (wH8 η) 2
+ have st1:=f.reduce (sparse_linear η low8) dt 1 (by decide)
+  (wL8_1 η) 1024 st (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
+ have st0:=f.reduce (sparse_linear η low8) dt 0 (by decide)
+  (wL8_0 η) 512 st1 (by decide) (by decide) (by
+   intro m lo hi
+   exact ⟨by omega,power_gap 9 m (by omega) hi⟩)
+ obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
+ exact ⟨V,l,by omega,a⟩
 end
 section
 local notation "Ix" => Fin 4 ⊕ Fin 3
 private def decoder81:Ix→List BF64:=
-  Sum.elim ![[elt 3588624828873588184,elt 5169134972333140334,elt 16971389588830080728,elt 11792631485743486955,elt 10386046512210650852,elt 14995553081382800438,elt 17800498664020636800],[elt 13767561714091501299,elt 14768566523668399931,elt 2893516192924277633,elt 6311834781500111559,elt 15623191972071181581,elt 17971181085661819073,elt 11520655424634289050],[elt 14872057499024389787,elt 1024833062310412998,elt 3140663442048161407,elt 10160225335214557839,elt 4734591189661903525,elt 5352982608075774690,elt 15020282345682843249],[elt 14218218244273931882,elt 14052713436980921650,elt 6817704813838100578,elt 17894702517007483437,elt 4119777309342711676,elt 9879751955386482975,elt 15704366526159270244]] ![[elt 7267308637626284011,elt 13260422829945667220,elt 8710237627475597,elt 5538646643823027305,elt 5305620909273797320,elt 16525301714034602818,elt 17362734454545539582],[elt 6449247061280614815,elt 5656250260250526002,elt 2728594588782144646,elt 6462756218582892302,elt 16559308753804588182,elt 1107523507961879035,elt 17352033092534914529],[elt 5468574900411099338,elt 8972921183576353376,elt 13778192495888343646,elt 10115447652774329872,elt 7962445016656765021,elt 17672100388916833072,elt 10032844236630593256]]
+ Sum.elim ![[elt 3588624828873588184,elt 5169134972333140334,elt 16971389588830080728,elt 11792631485743486955,elt 10386046512210650852,elt 14995553081382800438,elt 17800498664020636800],[elt 13767561714091501299,elt 14768566523668399931,elt 2893516192924277633,elt 6311834781500111559,elt 15623191972071181581,elt 17971181085661819073,elt 11520655424634289050],[elt 14872057499024389787,elt 1024833062310412998,elt 3140663442048161407,elt 10160225335214557839,elt 4734591189661903525,elt 5352982608075774690,elt 15020282345682843249],[elt 14218218244273931882,elt 14052713436980921650,elt 6817704813838100578,elt 17894702517007483437,elt 4119777309342711676,elt 9879751955386482975,elt 15704366526159270244]] ![[elt 7267308637626284011,elt 13260422829945667220,elt 8710237627475597,elt 5538646643823027305,elt 5305620909273797320,elt 16525301714034602818,elt 17362734454545539582],[elt 6449247061280614815,elt 5656250260250526002,elt 2728594588782144646,elt 6462756218582892302,elt 16559308753804588182,elt 1107523507961879035,elt 17352033092534914529],[elt 5468574900411099338,elt 8972921183576353376,elt 13778192495888343646,elt 10115447652774329872,elt 7962445016656765021,elt 17672100388916833072,elt 10032844236630593256]]
 private def col81_0:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
 private theorem colEq81_0:labels 3 2 low8 high8 (Sum.inl 0)=col81_0:=by
-  decide +kernel
+ decide +kernel
 private def col81_1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846]
 private theorem colEq81_1:labels 3 2 low8 high8 (Sum.inl 1)=col81_1:=by
-  decide +kernel
+ decide +kernel
 private def col81_2:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235,elt 7964994287021530980]
 private theorem colEq81_2:labels 3 2 low8 high8 (Sum.inl 2)=col81_2:=by
-  decide +kernel
+ decide +kernel
 private def col81_3:List BF64:=[0,0,0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329,elt 6907510793186970840,elt 11195828344439769511]
 private theorem colEq81_3:labels 3 2 low8 high8 (Sum.inl 3)=col81_3:=by
-  decide +kernel
+ decide +kernel
 private def col81_4:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,1]
 private theorem colEq81_4:labels 3 2 low8 high8 (Sum.inr 0)=col81_4:=by
-  decide +kernel
+ decide +kernel
 private def col81_5:List BF64:=[0,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,1]
 private theorem colEq81_5:labels 3 2 low8 high8 (Sum.inr 1)=col81_5:=by
-  decide +kernel
+ decide +kernel
 private def col81_6:List BF64:=[0,0,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,1]
 private theorem colEq81_6:labels 3 2 low8 high8 (Sum.inr 2)=col81_6:=by
-  decide +kernel
+ decide +kernel
 private theorem rowEq81_0: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inl 0)) (labels 3 2 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inl 0)) (labels 3 2 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_1: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inl 1)) (labels 3 2 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inl 1)) (labels 3 2 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_2: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inl 2)) (labels 3 2 low8 high8 t)=if (Sum.inl 2)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inl 2)) (labels 3 2 low8 high8 t)=if (Sum.inl 2)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_3: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inl 3)) (labels 3 2 low8 high8 t)=if (Sum.inl 3)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inl 3)) (labels 3 2 low8 high8 t)=if (Sum.inl 3)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_4: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inr 0)) (labels 3 2 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inr 0)) (labels 3 2 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_5: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inr 1)) (labels 3 2 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inr 1)) (labels 3 2 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_6: ∀ t:Ix,
-    dot 3 (decoder81 (Sum.inr 2)) (labels 3 2 low8 high8 t)=if (Sum.inr 2)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq81_0];decide +kernel
-  · erw [colEq81_1];decide +kernel
-  · erw [colEq81_2];decide +kernel
-  · erw [colEq81_3];decide +kernel
-  · erw [colEq81_4];decide +kernel
-  · erw [colEq81_5];decide +kernel
-  · erw [colEq81_6];decide +kernel
+  dot 3 (decoder81 (Sum.inr 2)) (labels 3 2 low8 high8 t)=if (Sum.inr 2)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq81_0];decide +kernel
+ ·erw [colEq81_1];decide +kernel
+ ·erw [colEq81_2];decide +kernel
+ ·erw [colEq81_3];decide +kernel
+ ·erw [colEq81_4];decide +kernel
+ ·erw [colEq81_5];decide +kernel
+ ·erw [colEq81_6];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank81 (η:BF64 →+* F)
-    (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-    (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
-  have t:=f.top
-  have d:=f.jd
-  apply affine_rank η low8 high8 3 2 7 6 3 10 f e0 (by omega)
-    (by omega) (by omega) (by omega) (by decide) decoder81
-  · rintro (i|i) <;> fin_cases i <;> decide
-  rintro (i|i) <;> fin_cases i
-  · exact rowEq81_0
-  · exact rowEq81_1
-  · exact rowEq81_2
-  · exact rowEq81_3
-  · exact rowEq81_4
-  · exact rowEq81_5
-  · exact rowEq81_6
+  (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
+  (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
+ have t:=f.top
+ have d:=f.jd
+ apply affine_rank η low8 high8 3 2 7 6 3 10 f e0 (by omega)
+  (by omega) (by omega) (by omega) (by decide) decoder81
+ ·rintro (i|i) <;> fin_cases i <;> decide
+ rintro (i|i) <;> fin_cases i
+ ·exact rowEq81_0
+ ·exact rowEq81_1
+ ·exact rowEq81_2
+ ·exact rowEq81_3
+ ·exact rowEq81_4
+ ·exact rowEq81_5
+ ·exact rowEq81_6
 end
 section
 local notation "Ix" => Fin 2 ⊕ Fin 2
 private def decoder82:Ix→List BF64:=
-  Sum.elim ![[elt 17667960874858998651,elt 10222163192008529290,elt 566900593965011653,elt 12335971137544215713],[elt 7595817283527586272,elt 5305454126669465531,elt 14476824895346066785,elt 17300480422021242606]] ![[elt 8827010858862947841,elt 14673720135696365510,elt 221557620987993063,elt 17666297574205994482],[elt 4004104384764102944,elt 447037324403372686,elt 15623481589688944599,elt 11798349003050982099]]
+ Sum.elim ![[elt 17667960874858998651,elt 10222163192008529290,elt 566900593965011653,elt 12335971137544215713],[elt 7595817283527586272,elt 5305454126669465531,elt 14476824895346066785,elt 17300480422021242606]] ![[elt 8827010858862947841,elt 14673720135696365510,elt 221557620987993063,elt 17666297574205994482],[elt 4004104384764102944,elt 447037324403372686,elt 15623481589688944599,elt 11798349003050982099]]
 private def col82_0:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
 private theorem colEq82_0:labels 1 1 low8 high8 (Sum.inl 0)=col82_0:=by
-  decide +kernel
+ decide +kernel
 private def col82_1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846]
 private theorem colEq82_1:labels 1 1 low8 high8 (Sum.inl 1)=col82_1:=by
-  decide +kernel
+ decide +kernel
 private def col82_2:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,1]
 private theorem colEq82_2:labels 1 1 low8 high8 (Sum.inr 0)=col82_2:=by
-  decide +kernel
+ decide +kernel
 private def col82_3:List BF64:=[0,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,1]
 private theorem colEq82_3:labels 1 1 low8 high8 (Sum.inr 1)=col82_3:=by
-  decide +kernel
+ decide +kernel
 private theorem rowEq82_0: ∀ t:Ix,
-    dot 3 (decoder82 (Sum.inl 0)) (labels 1 1 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq82_0];decide +kernel
-  · erw [colEq82_1];decide +kernel
-  · erw [colEq82_2];decide +kernel
-  · erw [colEq82_3];decide +kernel
+  dot 3 (decoder82 (Sum.inl 0)) (labels 1 1 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq82_0];decide +kernel
+ ·erw [colEq82_1];decide +kernel
+ ·erw [colEq82_2];decide +kernel
+ ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_1: ∀ t:Ix,
-    dot 3 (decoder82 (Sum.inl 1)) (labels 1 1 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq82_0];decide +kernel
-  · erw [colEq82_1];decide +kernel
-  · erw [colEq82_2];decide +kernel
-  · erw [colEq82_3];decide +kernel
+  dot 3 (decoder82 (Sum.inl 1)) (labels 1 1 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq82_0];decide +kernel
+ ·erw [colEq82_1];decide +kernel
+ ·erw [colEq82_2];decide +kernel
+ ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_2: ∀ t:Ix,
-    dot 3 (decoder82 (Sum.inr 0)) (labels 1 1 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq82_0];decide +kernel
-  · erw [colEq82_1];decide +kernel
-  · erw [colEq82_2];decide +kernel
-  · erw [colEq82_3];decide +kernel
+  dot 3 (decoder82 (Sum.inr 0)) (labels 1 1 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq82_0];decide +kernel
+ ·erw [colEq82_1];decide +kernel
+ ·erw [colEq82_2];decide +kernel
+ ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_3: ∀ t:Ix,
-    dot 3 (decoder82 (Sum.inr 1)) (labels 1 1 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq82_0];decide +kernel
-  · erw [colEq82_1];decide +kernel
-  · erw [colEq82_2];decide +kernel
-  · erw [colEq82_3];decide +kernel
+  dot 3 (decoder82 (Sum.inr 1)) (labels 1 1 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq82_0];decide +kernel
+ ·erw [colEq82_1];decide +kernel
+ ·erw [colEq82_2];decide +kernel
+ ·erw [colEq82_3];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank82 (η:BF64 →+* F)
-    (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-    (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 512:=by
-  have t:=f.top
-  have d:=f.jd
-  apply affine_rank η low8 high8 1 1 9 3 3 10 f e0 (by omega)
-    (by omega) (by omega) (by omega) (by decide) decoder82
-  · rintro (i|i) <;> fin_cases i <;> decide
-  rintro (i|i) <;> fin_cases i
-  · exact rowEq82_0
-  · exact rowEq82_1
-  · exact rowEq82_2
-  · exact rowEq82_3
+  (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
+  (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 512:=by
+ have t:=f.top
+ have d:=f.jd
+ apply affine_rank η low8 high8 1 1 9 3 3 10 f e0 (by omega)
+  (by omega) (by omega) (by omega) (by decide) decoder82
+ ·rintro (i|i) <;> fin_cases i <;> decide
+ rintro (i|i) <;> fin_cases i
+ ·exact rowEq82_0
+ ·exact rowEq82_1
+ ·exact rowEq82_2
+ ·exact rowEq82_3
 end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 local notation "Lo" => (linear η low8)
 local notation "Hi" => (linear η high8)
-
 private theorem block8_512a (f:Frame S 1024 2048 Hi Lo p)
-    (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 480:=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤2:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra8_512 η f rfl cc (by omega) dt
-  apply grid u v w 8 3 1 63 56 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 480:=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤2:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ obtain ⟨V,lV,uV,w⟩:=extra8_512 η f rfl cc (by omega) dt
+ apply grid u v w 8 3 1 63 56 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  have hk:k.val=0∨k.val=1:=by omega
+  have hk':k'.val=0∨k'.val=1:=by omega
+  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block8_1024 (f:Frame S 1024 2048 Hi Lo p)
-    (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
-    (dt:S.U.natDegree=1024*S.e.natDegree+1024):Cut S 880:=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤3:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  obtain ⟨V,lV,uV,w⟩:=extra8_1024 η f rfl cc (by omega) dt
-  apply grid u v w 6 1 1 63 21 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by omega
-    have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-      simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (dt:S.U.natDegree=1024*S.e.natDegree+1024):Cut S 880:=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤3:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ obtain ⟨V,lV,uV,w⟩:=extra8_1024 η f rfl cc (by omega) dt
+ apply grid u v w 6 1 1 63 21 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  have hk:k.val=0∨k.val=1:=by omega
+  have hk':k'.val=0∨k'.val=1:=by omega
+  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 private theorem block8_512b (f:Frame S 1024 2048 Hi Lo p)
-    (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤2)
-    (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 1600:=by
-  have t:=f.top
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by omega
-  obtain ⟨u,v⟩:=f.axes rfl dt cc
-  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
-    (by rw [f.len];decide)
-  · rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-    dsimp only at eq
-    ext <;> dsimp only <;> omega
-  · omega
-  · decide
-
+  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤2)
+  (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 1600:=by
+ have t:=f.top
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by omega
+ obtain ⟨u,v⟩:=f.axes rfl dt cc
+ apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
+  (by rw [f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext <;> dsimp only <;> omega
+ ·omega
+ ·decide
 theorem cap256a (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=1536):
-    S.e.natDegree=1∧Cut S 480:=by
-  have:=f.top
-  exact ⟨by omega,block8_512a η f (by omega) (by omega) (by omega)⟩
-
+  S.e.natDegree=1∧Cut S 480:=by
+ have:=f.top
+ exact ⟨by omega,block8_512a η f (by omega) (by omega) (by omega)⟩
 theorem cap256b (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2048):
-    Cut S 880:=by
-  have:=f.top
-  by_cases ed:S.e.natDegree=0
-  · obtain ⟨r,hr,q,hq,dq,uq⟩:=rank82 η f ed (by omega)
-    exact ⟨r,hr,q,hq,by omega,uq⟩
-  exact block8_1024 η f (by omega) (by omega) (by omega)
-
+  Cut S 880:=by
+ have:=f.top
+ by_cases ed:S.e.natDegree=0
+ ·obtain ⟨r,hr,q,hq,dq,uq⟩:=rank82 η f ed (by omega)
+  exact ⟨r,hr,q,hq,by omega,uq⟩
+ exact block8_1024 η f (by omega) (by omega) (by omega)
 theorem cap256c (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2560):
-    S.e.natDegree=2∧Cut S 1600:=by
-  have:=f.top
-  exact ⟨by omega,block8_512b η f (by omega) (by omega) (by omega)⟩
+  S.e.natDegree=2∧Cut S 1600:=by
+ have:=f.top
+ exact ⟨by omega,block8_512b η f (by omega) (by omega) (by omega)⟩
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Field
 open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
-
 def low9:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859]
 def high9:List BF64:=[elt 12238678262416052052,elt 4434217453538490520,elt 14863800344385871798,elt 831718630394178969,elt 15588305590881227224,elt 14402229958428825785,elt 6916148002011163310,elt 13931752214822562026,elt 868989363384747198,elt 6105703808822424813,1]
 private theorem row_eq9:row21=plus low9 (shift 11 high9):=by decide +kernel
 theorem split9:Ndom=linear emb low9+(linear emb high9)^(2^11):=by
-  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
-  rw [tower_row,row_eq9,lplus,lshift,subDomPoly_21] at t
-  simpa only [linear,eval₂_C_X] using t.symm
+ have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
+ rw [tower_row,row_eq9,lplus,lshift,subDomPoly_21] at t
+ simpa only [linear,eval₂_C_X] using t.symm
 private def gcd9_0:List BF64:=[elt 2965773271857134808,elt 14830113658102449335,elt 12606144044349538219,elt 2712140143000951831,elt 2108085534447500666,elt 1630042510800448314,elt 14607096675300502726,elt 13275755839452550174,elt 9674186458234542773,elt 691425109751840650]
 private theorem certgcd9_0:combine 0 (elt 1) (elt 6281003321732852859) low9 high9=gcd9_0 ++ List.replicate 1 0:=by decide +kernel
 private def gcd9_1:List BF64:=[elt 7307143293663004981,elt 7105805389691805290,elt 6514088910426802306,elt 7197470772878239397,elt 861634525883846288,elt 15916180157988488735,elt 6905726152392137968,elt 11267931178360231890,elt 13521812639405465738,elt 220147927177851869]
@@ -1038,113 +968,109 @@ private def gcd9_17:List BF64:=[elt 2570078555882365100,elt 15666807891620373542
 private theorem certgcd9_17:combine 1 (elt 13246646581563053305) (elt 18348015003172011475) gcd9_14 gcd9_16=gcd9_17 ++ List.replicate 1 0:=by decide +kernel
 private def gcd9_18:List BF64:=[elt 1764378676776814964]
 private theorem certgcd9_18:combine 0 (elt 13228325527750462454) (elt 15666807891620373542) gcd9_17 gcd9_16=gcd9_18 ++ List.replicate 1 0:=by decide +kernel
-
 theorem inject9 {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
-    (x:E) (xlow9:leval ι low9 x=0) (xhigh9:leval ι high9 x=0):x=0:=by
-  have xgcd9_0:=lcombine ι 0 1 (elt 1) (elt 6281003321732852859) gcd9_0 certgcd9_0 xlow9 xhigh9
-  have xgcd9_1:=lcombine ι 1 1 (elt 1713792852205732255) (elt 1) gcd9_1 certgcd9_1 xhigh9 xgcd9_0
-  have xgcd9_2:=lcombine ι 0 1 (elt 691425109751840650) (elt 220147927177851869) gcd9_2 certgcd9_2 xgcd9_1 xgcd9_0
-  have xgcd9_3:=lcombine ι 1 1 (elt 10316779212622565888) (elt 691425109751840650) gcd9_3 certgcd9_3 xgcd9_0 xgcd9_2
-  have xgcd9_4:=lcombine ι 0 1 (elt 7890738044964678128) (elt 1219850321375011152) gcd9_4 certgcd9_4 xgcd9_3 xgcd9_2
-  have xgcd9_5:=lcombine ι 1 1 (elt 910679886473386569) (elt 7890738044964678128) gcd9_5 certgcd9_5 xgcd9_2 xgcd9_4
-  have xgcd9_6:=lcombine ι 0 1 (elt 1960824430895488031) (elt 6265438011573304803) gcd9_6 certgcd9_6 xgcd9_5 xgcd9_4
-  have xgcd9_7:=lcombine ι 1 1 (elt 15431791595302929873) (elt 1960824430895488031) gcd9_7 certgcd9_7 xgcd9_4 xgcd9_6
-  have xgcd9_8:=lcombine ι 0 1 (elt 8240350888729775909) (elt 1409171011294041334) gcd9_8 certgcd9_8 xgcd9_7 xgcd9_6
-  have xgcd9_9:=lcombine ι 1 1 (elt 7172267687691861376) (elt 8240350888729775909) gcd9_9 certgcd9_9 xgcd9_6 xgcd9_8
-  have xgcd9_10:=lcombine ι 0 1 (elt 14552022480054234689) (elt 15836903093216871350) gcd9_10 certgcd9_10 xgcd9_9 xgcd9_8
-  have xgcd9_11:=lcombine ι 1 1 (elt 5760096507350381276) (elt 14552022480054234689) gcd9_11 certgcd9_11 xgcd9_8 xgcd9_10
-  have xgcd9_12:=lcombine ι 0 1 (elt 16906520933885926697) (elt 18045020719206333081) gcd9_12 certgcd9_12 xgcd9_11 xgcd9_10
-  have xgcd9_13:=lcombine ι 1 1 (elt 268835537142999935) (elt 16906520933885926697) gcd9_13 certgcd9_13 xgcd9_10 xgcd9_12
-  have xgcd9_14:=lcombine ι 0 1 (elt 784415428903883654) (elt 2978791575670816178) gcd9_14 certgcd9_14 xgcd9_13 xgcd9_12
-  have xgcd9_15:=lcombine ι 1 1 (elt 6128252710871140952) (elt 784415428903883654) gcd9_15 certgcd9_15 xgcd9_12 xgcd9_14
-  have xgcd9_16:=lcombine ι 0 1 (elt 18348015003172011475) (elt 12040540191351600240) gcd9_16 certgcd9_16 xgcd9_15 xgcd9_14
-  have xgcd9_17:=lcombine ι 1 1 (elt 13246646581563053305) (elt 18348015003172011475) gcd9_17 certgcd9_17 xgcd9_14 xgcd9_16
-  have xgcd9_18:=lcombine ι 0 1 (elt 13228325527750462454) (elt 15666807891620373542) gcd9_18 certgcd9_18 xgcd9_17 xgcd9_16
-  have nz:ι (elt 1764378676776814964)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
-  change ι (elt 1764378676776814964)*x+0=0 at xgcd9_18
-  exact (mul_eq_zero.mp (by simpa using xgcd9_18:ι (elt 1764378676776814964)*x=0)).resolve_left nz
-
+  (x:E) (xlow9:leval ι low9 x=0) (xhigh9:leval ι high9 x=0):x=0:=by
+ have xgcd9_0:=lcombine ι 0 1 (elt 1) (elt 6281003321732852859) gcd9_0 certgcd9_0 xlow9 xhigh9
+ have xgcd9_1:=lcombine ι 1 1 (elt 1713792852205732255) (elt 1) gcd9_1 certgcd9_1 xhigh9 xgcd9_0
+ have xgcd9_2:=lcombine ι 0 1 (elt 691425109751840650) (elt 220147927177851869) gcd9_2 certgcd9_2 xgcd9_1 xgcd9_0
+ have xgcd9_3:=lcombine ι 1 1 (elt 10316779212622565888) (elt 691425109751840650) gcd9_3 certgcd9_3 xgcd9_0 xgcd9_2
+ have xgcd9_4:=lcombine ι 0 1 (elt 7890738044964678128) (elt 1219850321375011152) gcd9_4 certgcd9_4 xgcd9_3 xgcd9_2
+ have xgcd9_5:=lcombine ι 1 1 (elt 910679886473386569) (elt 7890738044964678128) gcd9_5 certgcd9_5 xgcd9_2 xgcd9_4
+ have xgcd9_6:=lcombine ι 0 1 (elt 1960824430895488031) (elt 6265438011573304803) gcd9_6 certgcd9_6 xgcd9_5 xgcd9_4
+ have xgcd9_7:=lcombine ι 1 1 (elt 15431791595302929873) (elt 1960824430895488031) gcd9_7 certgcd9_7 xgcd9_4 xgcd9_6
+ have xgcd9_8:=lcombine ι 0 1 (elt 8240350888729775909) (elt 1409171011294041334) gcd9_8 certgcd9_8 xgcd9_7 xgcd9_6
+ have xgcd9_9:=lcombine ι 1 1 (elt 7172267687691861376) (elt 8240350888729775909) gcd9_9 certgcd9_9 xgcd9_6 xgcd9_8
+ have xgcd9_10:=lcombine ι 0 1 (elt 14552022480054234689) (elt 15836903093216871350) gcd9_10 certgcd9_10 xgcd9_9 xgcd9_8
+ have xgcd9_11:=lcombine ι 1 1 (elt 5760096507350381276) (elt 14552022480054234689) gcd9_11 certgcd9_11 xgcd9_8 xgcd9_10
+ have xgcd9_12:=lcombine ι 0 1 (elt 16906520933885926697) (elt 18045020719206333081) gcd9_12 certgcd9_12 xgcd9_11 xgcd9_10
+ have xgcd9_13:=lcombine ι 1 1 (elt 268835537142999935) (elt 16906520933885926697) gcd9_13 certgcd9_13 xgcd9_10 xgcd9_12
+ have xgcd9_14:=lcombine ι 0 1 (elt 784415428903883654) (elt 2978791575670816178) gcd9_14 certgcd9_14 xgcd9_13 xgcd9_12
+ have xgcd9_15:=lcombine ι 1 1 (elt 6128252710871140952) (elt 784415428903883654) gcd9_15 certgcd9_15 xgcd9_12 xgcd9_14
+ have xgcd9_16:=lcombine ι 0 1 (elt 18348015003172011475) (elt 12040540191351600240) gcd9_16 certgcd9_16 xgcd9_15 xgcd9_14
+ have xgcd9_17:=lcombine ι 1 1 (elt 13246646581563053305) (elt 18348015003172011475) gcd9_17 certgcd9_17 xgcd9_14 xgcd9_16
+ have xgcd9_18:=lcombine ι 0 1 (elt 13228325527750462454) (elt 15666807891620373542) gcd9_18 certgcd9_18 xgcd9_17 xgcd9_16
+ have nz:ι (elt 1764378676776814964)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
+ change ι (elt 1764378676776814964)*x+0=0 at xgcd9_18
+ exact (mul_eq_zero.mp (by simpa using xgcd9_18:ι (elt 1764378676776814964)*x=0)).resolve_left nz
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 section
-set_option Elab.async false
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial B6444Field
 local notation "Ix" => Fin 2 ⊕ Fin 3
 private def decoder91:Ix→List BF64:=
-  Sum.elim ![[elt 14943414790241983043,elt 9678200114328713996,elt 12165346537347089041,elt 13517365985709969938,elt 7594455597225043027],[elt 8078993282897727215,elt 10304786536638588792,elt 4714285595706218962,elt 9281303366966958590,elt 12388728238473782000]] ![[elt 14925935544483551346,elt 17416631816040880364,elt 16526701197067976076,elt 298331657196516569,elt 11144918135274077190],[elt 14086827018131592007,elt 16607943474620175258,elt 13396899446897285682,elt 15871985637246531712,elt 1255416619765575848],[elt 15192246823412035097,elt 1517506637905838187,elt 3625338510154865795,elt 8633734311472575656,elt 18313121798313150136]]
+ Sum.elim ![[elt 14943414790241983043,elt 9678200114328713996,elt 12165346537347089041,elt 13517365985709969938,elt 7594455597225043027],[elt 8078993282897727215,elt 10304786536638588792,elt 4714285595706218962,elt 9281303366966958590,elt 12388728238473782000]] ![[elt 14925935544483551346,elt 17416631816040880364,elt 16526701197067976076,elt 298331657196516569,elt 11144918135274077190],[elt 14086827018131592007,elt 16607943474620175258,elt 13396899446897285682,elt 15871985637246531712,elt 1255416619765575848],[elt 15192246823412035097,elt 1517506637905838187,elt 3625338510154865795,elt 8633734311472575656,elt 18313121798313150136]]
 private def col91_0:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859]
 private theorem colEq91_0:labels 1 2 low9 high9 (Sum.inl 0)=col91_0:=by
-  decide +kernel
+ decide +kernel
 private def col91_1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846,elt 12666161745327777090]
 private theorem colEq91_1:labels 1 2 low9 high9 (Sum.inl 1)=col91_1:=by
-  decide +kernel
+ decide +kernel
 private def col91_2:List BF64:=[elt 12238678262416052052,elt 4434217453538490520,elt 14863800344385871798,elt 831718630394178969,elt 15588305590881227224,elt 14402229958428825785,elt 6916148002011163310,elt 13931752214822562026,elt 868989363384747198,elt 6105703808822424813,1]
 private theorem colEq91_2:labels 1 2 low9 high9 (Sum.inr 0)=col91_2:=by
-  decide +kernel
+ decide +kernel
 private def col91_3:List BF64:=[0,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,1]
 private theorem colEq91_3:labels 1 2 low9 high9 (Sum.inr 1)=col91_3:=by
-  decide +kernel
+ decide +kernel
 private def col91_4:List BF64:=[0,0,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,1]
 private theorem colEq91_4:labels 1 2 low9 high9 (Sum.inr 2)=col91_4:=by
-  decide +kernel
+ decide +kernel
 private theorem rowEq91_0: ∀ t:Ix,
-    dot 3 (decoder91 (Sum.inl 0)) (labels 1 2 low9 high9 t)=if (Sum.inl 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq91_0];decide +kernel
-  · erw [colEq91_1];decide +kernel
-  · erw [colEq91_2];decide +kernel
-  · erw [colEq91_3];decide +kernel
-  · erw [colEq91_4];decide +kernel
+  dot 3 (decoder91 (Sum.inl 0)) (labels 1 2 low9 high9 t)=if (Sum.inl 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq91_0];decide +kernel
+ ·erw [colEq91_1];decide +kernel
+ ·erw [colEq91_2];decide +kernel
+ ·erw [colEq91_3];decide +kernel
+ ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_1: ∀ t:Ix,
-    dot 3 (decoder91 (Sum.inl 1)) (labels 1 2 low9 high9 t)=if (Sum.inl 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq91_0];decide +kernel
-  · erw [colEq91_1];decide +kernel
-  · erw [colEq91_2];decide +kernel
-  · erw [colEq91_3];decide +kernel
-  · erw [colEq91_4];decide +kernel
+  dot 3 (decoder91 (Sum.inl 1)) (labels 1 2 low9 high9 t)=if (Sum.inl 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq91_0];decide +kernel
+ ·erw [colEq91_1];decide +kernel
+ ·erw [colEq91_2];decide +kernel
+ ·erw [colEq91_3];decide +kernel
+ ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_2: ∀ t:Ix,
-    dot 3 (decoder91 (Sum.inr 0)) (labels 1 2 low9 high9 t)=if (Sum.inr 0)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq91_0];decide +kernel
-  · erw [colEq91_1];decide +kernel
-  · erw [colEq91_2];decide +kernel
-  · erw [colEq91_3];decide +kernel
-  · erw [colEq91_4];decide +kernel
+  dot 3 (decoder91 (Sum.inr 0)) (labels 1 2 low9 high9 t)=if (Sum.inr 0)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq91_0];decide +kernel
+ ·erw [colEq91_1];decide +kernel
+ ·erw [colEq91_2];decide +kernel
+ ·erw [colEq91_3];decide +kernel
+ ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_3: ∀ t:Ix,
-    dot 3 (decoder91 (Sum.inr 1)) (labels 1 2 low9 high9 t)=if (Sum.inr 1)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq91_0];decide +kernel
-  · erw [colEq91_1];decide +kernel
-  · erw [colEq91_2];decide +kernel
-  · erw [colEq91_3];decide +kernel
-  · erw [colEq91_4];decide +kernel
+  dot 3 (decoder91 (Sum.inr 1)) (labels 1 2 low9 high9 t)=if (Sum.inr 1)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq91_0];decide +kernel
+ ·erw [colEq91_1];decide +kernel
+ ·erw [colEq91_2];decide +kernel
+ ·erw [colEq91_3];decide +kernel
+ ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_4: ∀ t:Ix,
-    dot 3 (decoder91 (Sum.inr 2)) (labels 1 2 low9 high9 t)=if (Sum.inr 2)=t then 1 else 0:=by
-  rintro (t|t) <;> fin_cases t
-  · erw [colEq91_0];decide +kernel
-  · erw [colEq91_1];decide +kernel
-  · erw [colEq91_2];decide +kernel
-  · erw [colEq91_3];decide +kernel
-  · erw [colEq91_4];decide +kernel
+  dot 3 (decoder91 (Sum.inr 2)) (labels 1 2 low9 high9 t)=if (Sum.inr 2)=t then 1 else 0:=by
+ rintro (t|t) <;> fin_cases t
+ ·erw [colEq91_0];decide +kernel
+ ·erw [colEq91_1];decide +kernel
+ ·erw [colEq91_2];decide +kernel
+ ·erw [colEq91_3];decide +kernel
+ ·erw [colEq91_4];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank91 (η:BF64 →+* F)
-    (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
-    (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 256:=by
-  have t:=f.top
-  have d:=f.jd
-  apply affine_rank η low9 high9 1 2 8 4 3 11 f e0 (by omega)
-    (by omega) (by omega) (by omega) (by decide) decoder91
-  · rintro (i|i) <;> fin_cases i <;> decide
-  rintro (i|i) <;> fin_cases i
-  · exact rowEq91_0
-  · exact rowEq91_1
-  · exact rowEq91_2
-  · exact rowEq91_3
-  · exact rowEq91_4
+  (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
+  (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 256:=by
+ have t:=f.top
+ have d:=f.jd
+ apply affine_rank η low9 high9 1 2 8 4 3 11 f e0 (by omega)
+  (by omega) (by omega) (by omega) (by decide) decoder91
+ ·rintro (i|i) <;> fin_cases i <;> decide
+ rintro (i|i) <;> fin_cases i
+ ·exact rowEq91_0
+ ·exact rowEq91_1
+ ·exact rowEq91_2
+ ·exact rowEq91_3
+ ·exact rowEq91_4
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end

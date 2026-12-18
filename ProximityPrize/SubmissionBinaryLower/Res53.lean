@@ -1,0 +1,220 @@
+import ProximityPrize.SubmissionBinaryLower.PayD53
+set_option Elab.async false
+set_option maxHeartbeats 5500000
+set_option maxRecDepth 3600
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "jK" => (algebraMap K L)
+noncomputable section
+open B6407ExteriorNative
+local notation "E" => FractionRing K[X]
+local notation "ext" => (extend jK)
+open B6430Wall1R B6407Prefix.Jet49
+/- On a fixed pole of order 2d, the normalized middle and leading
+orders subtract 2d and 4d-2(d mod 2), respectively.  The refund is
+measured before charging the common pole polynomial. -/
+structure Reserve53 (k r w e v i a G ρ T u:ℤ) : Prop where
+ pos : 0≤ρ
+ pole : 0≤T ∧ T%2=0 ∧ (T>0 → v=0) ∧ (u=0 ∨ (u=1 ∧ 3≤a ∧ 1≤k+i ∧ 2≤r+i)) ∧
+  (u=1 → T%4=2) ∧ (u=0 → T%4=0)
+ floor : 8*k-4*w-34-31*i+a+e≤ρ
+ large : 0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*T+4*u)
+ fixed : 0<T → 5*(8*k-4*w+a+e)-18*T+10*u≤ρ
+ tight : G=0 → 2*w-2*i≤a ∧ a≤2*r+1+i
+ zero : G=0 → T=0 → 0≤8*k-4*w-34-31*i+a+e →
+  5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(ρ+34+31*i)
+ mid : 0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
+  5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*(ρ+8*T)
+ direct : 0<G → r+i<w → T=0 → e=0 → 34≤8*k-4*w+a+e →
+  5*(8*k-4*w+a+e)-104-20*(2*r-w)-10*a≤3*ρ
+theorem Reserve53.raw {ρ:ℤ} (pos:0≤ρ): Reserve53 0 0 0 0 0 0 0 0 ρ 0 0:=by
+ constructor <;> intros <;> omega
+theorem tight53 {i a h u y g G e p m k w r:ℤ} (s:TShape47 i a h u y g G e p m k w r)
+  (z:G=0) : 2*w-2*i≤a ∧ a≤2*r+1+i := by
+ have wk:=(s.atZero z).1
+ have low:=s.low
+ have pol:=s.poly
+ have fac:=s.factor
+ have pay:=s.pay
+ have num:=s.num
+ have mid:=s.mid
+ have tr:=s.triP
+ have org:=s.org
+ have bk:=(s.basic z.ge).2.1
+ clear * - z wk low pol fac pay num mid tr org bk
+ omega
+private theorem guardCases53 {A B R due P:ℕ} {ρ:ℤ}
+  (paid:((min ((R-due)+(if due≤R then extra51 R A B else 0))
+      ((R-due)+4*(R-due+34-9*P)):ℕ):ℤ)≤ρ) :
+  (R:ℤ)-due ≤ ρ ∧ (due≤R →
+  5*((R:ℤ)-due)+2*due+18-20*B-10*A≤3*ρ ∨ 15*((R:ℤ)-due)+408-108*P≤3*ρ) := by
+ refine ⟨by omega,fun ok=>?_⟩
+ rw [ite_eq_left ok] at paid
+ unfold extra51 at paid
+ omega
+private theorem guard53 {A B R N P:ℕ} {a h k r w e i d G ρ:ℤ}
+  (low:i=0 ∨ i=1) (rn:0≤r) (lead:0≤a) (src:e=0 ∨ e=1)
+  (add:a+h≤2*r+1) (hm: -i≤h) (dn:0≤d) (pole:(P:ℤ)=2*d)
+  (aa:(A:ℤ)=a+4*d-2*(d%2)) (bb:(B:ℤ)=h+2*d+N)
+  (ro:(R:ℤ)=11*N+8*k-4*w+a+e+16*d+2*(d%2))
+  (pm:0<G → r+i<w → r-e<2*(w-G-i) → 2*h+w≤2*r ∧ w≤2*r+i)
+  (paid:let due:=34+11*N+31*i.toNat+8*P
+     ((min ((R-due)+(if due≤R then extra51 R A B else 0))
+      ((R-due)+4*(R-due+34-9*P)):ℕ):ℤ)≤ρ) :
+  8*k-4*w-34-31*i+a+e≤ρ ∧
+  (0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*P+4*(d%2))) ∧
+  (P=0 → 0≤8*k-4*w-34-31*i+a+e →
+   5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(ρ+34+31*i)) ∧
+  (0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
+   5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*(ρ+8*P)) := by
+ let due:=34+11*N+31*i.toNat+8*P
+ have hd:(due:ℤ)=34+11*N+31*i+8*P:=by unfold due;omega
+ have paid':((min ((R-due)+(if due≤R then extra51 R A B else 0))
+      ((R-due)+4*(R-due+34-9*P)):ℕ):ℤ)≤ρ:=paid
+ clear paid
+ obtain ⟨base,more⟩:=guardCases53 paid'
+ have da:0≤d%2:=by omega
+ have ee:0≤e:=by omega
+ have ia:0≤ i:=by omega
+ have iu:i≤1:=by omega
+ have sn:0≤(N:ℤ):=by omega
+ have pn:0≤(P:ℤ):=by omega
+ have a0:a≤2*r+1+i:=by
+  have h0: -i≤h:=hm
+  omega
+ clear paid' low src dn hm
+ have floor:8*k-4*w-34-31*i+a+e≤ρ:=by linarith only [hd,base,ro,pole,da]
+ refine ⟨floor,?_,?_,?_⟩
+ ·intro pos
+  have ok:due≤R:=by omega
+  rcases more ok with cash|cap
+  ·linarith only [cash,ro,hd,pole,da,lead,ee,add,aa,bb,ia,sn]
+  ·linarith only [cap,floor,ro,hd,pole,da,lead,ee,pos,rn]
+ ·intro z hi
+  have ok:due≤R:=by omega
+  have zz:(P:ℤ)=0:=by omega
+  rcases more ok with cash|cap
+  ·linarith only [cash,ro,hd,pole,da,add,aa,bb,sn,zz]
+  ·linarith only [cap,ro,hd,pole,da,zz,a0,rn,iu,hi]
+ intro gp up bill hi
+ obtain ⟨mh,wc⟩:=pm gp up bill
+ have ok:due≤R:=by omega
+ rcases more ok with cash|cap
+ ·linarith only [cash,ro,hd,pole,da,ee,mh,aa,bb,ia,sn]
+ ·linarith only [cap,floor,ro,hd,pole,da,ee,wc,iu,lead,hi]
+def Ticket53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
+  ∀d m:ℤ, c=0 → p=2*d → 0≤d → (0<d → kind.threeCredit=0) →
+   (d%2=1 → 4*d+d%2≤n.leading ∧ 2*d+d%2≤n.middle+kind.lowAllowance ∧
+    2*d+d%2≤n.determinantRoot+kind.lowAllowance) →
+   TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
+    (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
+    n.crossPolynomial m (n.determinantRoot-2*d)
+    (n.secondNumerator-n.firstDirection-d+d%2) (2*n.terminalDenominator+n.finalSource-3*d+d%2) →
+   Reserve53 (n.determinantRoot-2*d) (2*n.terminalDenominator+n.finalSource-3*d+d%2)
+    (n.secondNumerator-n.firstDirection-d+d%2) n.finalSource kind.threeCredit kind.lowAllowance
+    (n.leading-4*d+2*(d%2)) n.secondNumerator ρ (2*d) (d%2)
+theorem Ticket53.free {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
+  (pr:TerminalPointRows kind n) (d:Ticket53 kind n 0 0 ρ):
+  Reserve53 n.determinantRoot (2*n.terminalDenominator+n.finalSource) (n.secondNumerator-n.firstDirection)
+   n.finalSource kind.threeCredit kind.lowAllowance n.leading n.secondNumerator ρ 0 0 := by
+ have sh:=plainShape52 pr
+ specialize d 0 n.effectivePole rfl rfl (by decide) (by intro h;omega) (by intro h;omega)
+ simpa using d (by simpa using sh)
+theorem Ticket53.fixed {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ d B m:ℤ}
+  (pr:TerminalPointRows kind n) (raw:TPoint47 d kind n B m) (pay:Ticket53 kind n 0 (2*d) ρ):
+  Reserve53 (n.determinantRoot-2*d) (2*n.terminalDenominator+n.finalSource-3*d+d%2)
+   (n.secondNumerator-n.firstDirection-d+d%2) n.finalSource kind.threeCredit kind.lowAllowance
+   (n.leading-4*d+2*(d%2)) n.secondNumerator ρ (2*d) (d%2):=
+ pay d _ rfl rfl (le_trans (by decide) raw.pos) (fun _=>raw.three)
+  (fun _=>⟨raw.a,raw.b,raw.det⟩) (raw.normalize pr)
+private theorem ticketCore53 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
+  {x:L} {A B:Polynomial L} {R c p N ρ:ℕ} (bn:B≠0)
+  (pr:TerminalPointRows kind n)
+  (aa:(A.rootMultiplicity x:ℤ)=n.leading) (bb:(B.rootMultiplicity x:ℤ)=n.middle+N)
+  (ro:(R:ℤ)=11*(N:ℤ)+n.leading+n.finalSource+4*n.resultantDirection)
+  (ni:kind.lowAllowance≤N)
+  (guard:guarded51 x A B R (34+11*N+31*kind.lowAllowance.toNat+20*c+8*p) (9*p)≤ρ)
+  (pole:p≠0 → poleCash53 R c p kind.lowAllowance.toNat≤ρ)
+  (direct:Direct53 kind n c p ρ) : Ticket53 kind n c p ρ := by
+ intro d m c0 p2 dn v0 odd sh
+ have cp:c=0:=Int.ofNat_eq_zero.mp c0
+ have de:=pr.det_eq
+ have sr:=pr.S_eq
+ have rn:=(sh.basic pr.second_numerator_nonneg).1
+ have add: n.leading-4*d+2*(d%2)+(n.middle-2*d)≤
+   2*(2*n.terminalDenominator+n.finalSource-3*d+d%2)+1:=by
+  have eq:=sh.factor
+  have ur:=sh.pay
+  have poly:=sh.poly
+  have org:=sh.org
+  clear * - eq ur poly org
+  omega
+ simp only [guarded51,cash51,profit51,ite_eq_right bn,cp,mul_zero,add_zero] at guard
+ have po:=guard53 (A:=A.rootMultiplicity x) (B:=B.rootMultiplicity x) (R:=R) (N:=N)
+  (ρ:=(ρ:ℤ)) (k:=n.determinantRoot-2*d) (i:=kind.lowAllowance) (d:=d)
+  sh.low rn sh.lead sh.src add sh.mid dn p2 (by clear * - aa;omega) (by clear * - bb;omega)
+  (by clear * - ro sr de;omega) (middleHigh52 sh) (Int.ofNat_le.mpr guard)
+ obtain ⟨floor,large,z,mid⟩:=po
+ rw [p2] at large mid
+ refine ⟨by omega,?_,floor,large,?_,tight53 sh,fun _ h=>z (by omega),mid,?_⟩
+ ·have lo:=sh.low
+  clear * - add odd v0 dn lo
+  refine ⟨by omega,by omega,fun h=>v0 (by omega),?_,by omega,by omega⟩
+  by_cases h:d%2=1
+  ·have := odd h
+   right
+   omega
+  left
+  omega
+ ·intro hp
+  have hn:p≠0:=by omega
+  have h:=pole hn
+  rw [poleCash53,ite_eq_right hn,cp] at h
+  clear * - ro sr de p2 h ni
+  omega
+ ·intro gp up zz fe hi
+  have dz:d=0:=by omega
+  subst d
+  simp only [Int.zero_emod,mul_zero,sub_zero,add_zero] at up hi ⊢
+  exact direct c0 (by omega) gp up fe hi
+theorem NativeAlphaData.TerminalData.ticket53 {D:KerD45Data} {s:KerD45Syzygy D}
+  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
+  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
+  (data:A.TerminalData B r)
+  (p2:p^2=(D.gj 2*D.gj 0).derivative)
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
+  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
+  (bn:D.gj 1≠0)
+  (direct:Direct53 kind (data.pointNumbers x m) (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
+   (refund49 D cut pole x))
+  : Ticket53 kind (data.pointNumbers x m) (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
+   (refund49 D cut pole x) := by
+ let n:=data.pointNumbers x m
+ have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
+   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
+ have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
+ have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
+  change _ = _-_+_
+  exact (sub_add_cancel _ _).symm
+ obtain ⟨node,low,_⟩:=atSite.site_values
+ rw [extended_polynomial_order] at aa
+ rw [extended_polynomial_order,extended_polynomial_order] at bb ro
+ rw [extended_polynomial_order,extended_polynomial_order] at direct ⊢
+ have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
+ rw [extended_polynomial_order] at node
+ have ni:kind.lowAllowance≤kind.isNode:=by cases kind <;> decide
+ apply ticketCore53 nb pr aa bb ro (ni.trans node.ge) _ _ direct
+ ·unfold refund49
+  rw [low]
+  exact le_max_left _ _
+ intro pn
+ unfold refund49
+ rw [low,ite_eq_right (by simp [pn])]
+ exact le_max_right _ _
+end
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

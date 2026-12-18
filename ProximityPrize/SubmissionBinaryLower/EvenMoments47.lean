@@ -1,14 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfCrossCompanionPayer6432
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6447Even
-
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
 open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
@@ -26,75 +18,60 @@ open B6407H16Total (exceptionalCount nativeExceptional)
 open P64LineOrder (evalXAt lineOrd)
 open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-
-set_option autoImplicit false
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 12272
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 private theorem sourcePrefix2733:affineMoments 1048575 2732 18073 2733 = ![3736011,6804521368,0,7135047591189916,14621496276245935363,0,0,0]:=
-  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-
+ earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem sourcePrefix18091:affineMoments 1048575 2732 18073 18073 = ![45652561,442841436578,0,464352398709985586,5632720309710515268443,0,0,0]:=by
-  apply extendPairReceipt 1048575 2732 18073 2733 7670 0 2732 0 2733 0 0 (by decide) _ _ sourcePrefix2733
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · decide +kernel
-
+ apply extendPairReceipt 1048575 2732 18073 2733 7670 0 2732 0 2733 0 0 (by decide) _ _ sourcePrefix2733
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·decide +kernel
 private theorem sourcePrefix18092:affineMoments 1048575 2732 18073 18074 = ![45655293,442890812014,0,464404172554058740,5633656018394449380685,0,0,0]:=by
-  rw [show (18074:ℕ)=18073+1 by decide,momentsNext,sourcePrefix18091]
-  decide +kernel
-
+ rw [show (18074:ℕ)=18073+1 by decide,momentsNext,sourcePrefix18091]
+ decide +kernel
 theorem source_moments:affineMoments 1048575 2732 18073 20806 = ![49387205,513738050952,3400393362,538692809326415912,7045586500757400282358,69311949976139732117,66101096195428,4645786964002]:=by
-  apply extendPairReceipt 1048575 2732 18073 18074 1366 1 2732 2 2730 2 (-2) (by decide) _ _ sourcePrefix18092
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · decide +kernel
-
+ apply extendPairReceipt 1048575 2732 18073 18074 1366 1 2732 2 2730 2 (-2) (by decide) _ _ sourcePrefix18092
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·decide +kernel
 private theorem cofactorPrefix2732:affineMoments 1048575 2731 18069 2732 = ![3733278,6797054812,0,7127218350965494,14600106791952814459,0,0,0]:=
-  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-
+ earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactorPrefix18088:affineMoments 1048575 2731 18069 18070 = ![45629025,442533775320,0,464029792859471085,5627858278179331632685,0,0,0]:=by
-  apply extendPairReceipt 1048575 2731 18069 2732 7669 0 2731 0 2732 0 0 (by decide) _ _ cofactorPrefix2732
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · decide +kernel
-
+ apply extendPairReceipt 1048575 2731 18069 2732 7669 0 2731 0 2732 0 0 (by decide) _ _ cofactorPrefix2732
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·decide +kernel
 private theorem cofactorPrefix20818:affineMoments 1048575 2731 18069 20800 = ![49358205,513312990190,3396661450,538247101302187615,7038110677502140980900,69219853071364367645,66013265649240,4638989909190]:=by
-  apply extendPairReceipt 1048575 2731 18069 18070 1365 1 2730 2 2730 2 (-2) (by decide) _ _ cofactorPrefix18088
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
-  · decide +kernel
-
+ apply extendPairReceipt 1048575 2731 18069 18070 1365 1 2730 2 2730 2 (-2) (by decide) _ _ cofactorPrefix18088
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·intro j hj;constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+ ·decide +kernel
 theorem cofactor_moments:affineMoments 1048575 2731 18069 20801 = ![49358205,513312990190,3396661450,538247101302187615,7038110677502140980900,69219853071364367645,66013265649240,4638989909190]:=by
-  rw [show (20801:ℕ)=20800+1 by decide,momentsNext,cofactorPrefix20818]
-  decide +kernel
-
+ rw [show (20801:ℕ)=20800+1 by decide,momentsNext,cofactorPrefix20818]
+ decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
-  ⟨true,824,6929755485,285,170,429996,8419517778,6929873203*q,0,0⟩
-
+ ⟨true,837,(if q=1 then 7025056189 else 5250108482),(if q=1 then 281 else 376),(if q=1 then 167 else 179),(if q=1 then 429919 else 429907),8554021459,(if q=1 then 7026407672 else 10539905700),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-    Binary6407NativeCaps.allowance 6136 29001 30859066312 176883528 q (670401397*q)
-      (5644999993673341406*q) (priceWitness q)=true:=by
-  rcases hq with rfl | rfl <;> decide +kernel
-
+  Binary6407NativeCaps.allowance 6136 29001 30844504291 179622800 q (659859387*q)
+   (5644999993673341406*q) (priceWitness q)=true:=by
+ rcases hq with rfl | rfl <;> decide +kernel
 theorem local_6136_2732:rankKerD 6136 2732=83387880538∧localMoment 6136 2732=423190097333003:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6136_2731:rankKerD 6136 2731=83363256912∧localMoment 6136 2731=423032670147711:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6137_2732:rankKerD 6137 2732=83417685965∧localMoment 6137 2732=423395894560161:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_6135_2731:rankKerD 6135 2731=83333466490∧localMoment 6135 2731=422827015278485:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7318_2732:rankKerD 7321 2732=122541118333∧localMoment 7321 2732=717139551808033:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7316_2731:rankKerD 7319 2731=122431261706∧localMoment 7319 2731=716289098960149:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7864_2732:rankKerD 7864 2732=143046137914∧localMoment 7864 2732=888278875258187:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem local_7861_2731:rankKerD 7861 2731=142884366387∧localMoment 7861 2731=886938078136761:=
-  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_7318_2732:rankKerD 7324 2732=122649979084∧localMoment 7324 2732=718018646622167:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_7316_2731:rankKerD 7322 2731=122540053937∧localMoment 7322 2731=717167392083793:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_7864_2732:rankKerD 7671 2732=135573401408∧localMoment 7671 2732=824637836911333:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
+theorem local_7861_2731:rankKerD 7668 2731=135417264130∧localMoment 7668 2731=823369459372907:=
+ B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.B6447Even

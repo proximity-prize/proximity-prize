@@ -11,45 +11,35 @@ open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B
 open B6407ProfileTowerMinors
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 6300
-set_option Elab.async false
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-
 variable {D:KerD45Data}
-
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-
 noncomputable section
 open LinearJet.Pencil.Reduced Sphere47
-
 theorem live_finance48:LinearJet.Pencil.Funding48:=by
-  intro D S q f j p z y m s w b h g sp flat c T₀ U V tp cp hu cv du ix H
-  exact sp.ledger48 b h.1 g flat c tp cp hu cv du _ H H.1 H.2.1 h.2
-
+ intro D S q f j p z y m s w b h g sp flat c T₀ U V tp cp hu cv du ix H
+ exact sp.ledger48 b h.1 g flat c tp cp hu cv du _ H H.1 H.2.1 h.2
 theorem close_main47:Close47:=by
-  constructor
-  · intro u₀ u₁ q hq g win P Az V n gs
-    exact Equiv.split_ab49 hq win n gs
-  refine ⟨Sphere47.scalar51,?_⟩
-  intro u₀ u₁ q hq g win S P Az _ gap52 ⟨nn,stable⟩ bad W sub large cap side
-  rcases side with ⟨gl,rfl⟩|⟨ab,rfl⟩
-  · exact close_side48 @Sphere47.layered51 live_finance48 hq win
-      1700000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
-  · exact close_side48 @Sphere47.layered51 live_finance48 hq win
-      280000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
-
+ constructor
+ ·intro u₀ u₁ q hq g win P Az V n gs
+  exact Equiv.split_ab49 hq win n gs
+ refine ⟨Sphere47.scalar51,?_⟩
+ intro u₀ u₁ q hq g win S P Az _ gap52 ⟨nn,stable⟩ bad W sub large cap side
+ rcases side with ⟨gl,rfl⟩|⟨ab,rfl⟩
+ ·exact close_side48 @Sphere47.layered51 live_finance48 hq win
+   1700000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inl ⟨gl,rfl,rfl⟩)
+ ·exact close_side48 @Sphere47.layered51 live_finance48 hq win
+   280000000000000000 5080000000000000000 W large (fun z hz=>gap52 z (sub hz)) (fun z hz=>bad z (sub hz)) ⟨nn,fun z hz=> stable z (sub hz)⟩ (Or.inr ⟨ab,rfl,rfl⟩)
 end
 end Family47
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-

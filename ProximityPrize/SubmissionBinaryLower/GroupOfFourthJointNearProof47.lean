@@ -1,45 +1,34 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCapture47
-import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFiniteChart6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
-import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-set_option autoImplicit false
-section
 set_option Elab.async false
+section
 namespace ProximityPrize.SubmissionBinaryLower.Tangent47
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
 open P64Found P64LineOrder
 open scoped BigOperators Classical
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-
 section
-
 open B6407Prefix
-
 end
 section
-
 end
 section
 open B6401KerDOrders B6407Prefix
 theorem zero_site (x:K) (P:K[X]) (f:BiPoly K):
-    ((shiftBi x (P.eval x) f).coeff 0).coeff 0=(f.eval P).eval x:=by
-  let Q:=P.comp (C x+X) - C (P.eval x)
-  have q:Q.eval 0=0:=by simp [Q,eval_comp]
-  have r:=congrArg (fun p:K[X]=>p.eval 0) (sd_e x (P.eval x) P f)
-  change ((shiftBi x _ f).eval Q).eval 0=_ at r
-  have b (R:BiPoly K):(R.eval Q).eval 0=(R.map (evalRingHom 0)).eval (Q.eval 0):=
-    (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=R) Q).symm
-  rw [b,q,←coeff_zero_eq_eval_zero,
-    coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at r
-  exact r
-
+  ((shiftBi x (P.eval x) f).coeff 0).coeff 0=(f.eval P).eval x:=by
+ let Q:=P.comp (C x+X) - C (P.eval x)
+ have q:Q.eval 0=0:=by simp [Q,eval_comp]
+ have r:=congrArg (fun p:K[X]=>p.eval 0) (sd_e x (P.eval x) P f)
+ change ((shiftBi x _ f).eval Q).eval 0=_ at r
+ have b (R:BiPoly K):(R.eval Q).eval 0=(R.map (evalRingHom 0)).eval (Q.eval 0):=
+  (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=R) Q).symm
+ rw [b,q,←coeff_zero_eq_eval_zero,
+  coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at r
+ exact r
 open B6402HardFactor B6407NativeLabelAssembly B6407Table4Common
 open B6407HybridP64 (linePow eval_linePow)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -48,48 +37,45 @@ local notation "I" => BinaryIRSProfile.Index
 variable {u₀ u₁:I→ F} {q:ℕ} {g:Model u₀ u₁ q}
 variable {z:F} {P:F[X]} {A:Finset I} (d:NativeAt g z P A)
 private theorem slope47:d.D.F.natDegree≤1:=by
-  rw [d.contact]
-  exact natDegree_map_le.trans g.slope.le
-
+ rw [d.contact]
+ exact natDegree_map_le.trans g.slope.le
 private theorem shape47:d.D.F=C d.D.f0+C d.D.f1*X:=by
-  apply Polynomial.ext
-  intro j
-  rcases j with _|⟨j⟩
-  · simp [KerD45Data.f0,KerD45Data.f1]
-  rcases j with _|⟨j⟩
-  · simp [KerD45Data.f0,KerD45Data.f1,coeff_mul_X]
-  rw [coeff_eq_zero_of_natDegree_lt ((slope47 d).trans_lt (by omega))]
-  simp [coeff_mul_X]
-
+ apply Polynomial.ext
+ intro j
+ rcases j with _|⟨j⟩
+ ·simp [KerD45Data.f0,KerD45Data.f1]
+ rcases j with _|⟨j⟩
+ ·simp [KerD45Data.f0,KerD45Data.f1,coeff_mul_X]
+ rw [coeff_eq_zero_of_natDegree_lt ((slope47 d).trans_lt (by omega))]
+ simp [coeff_mul_X]
 set_option maxHeartbeats 270000 in
 include d in
 theorem fit_unit (i:I) (hk:g.k i=0) (hit:i∈A):
-    (fibre g.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0:=by
-  let x:=BinaryIRSProfile.domain i
-  have fit:d.D.P.eval x=d.D.y i:=(d.fullFits i).mp (d.fitSet.symm ▸ hit)
-  have fity:(linePow u₀ u₁ q i).eval z=d.D.y i:=by rw [eval_linePow,d.received]
-  unfold fibre
-  rw [←sd_coeff,sd_F,←d.contact,fity]
-  rw [←KerD45Data.f1]
-  intro hn
-  rw [←fit,zero_site] at hn
-  have hv:=d.D.hFvan
-  rw [←KerD45Data.F] at hv
-  rw [shape47 d] at hv
-  simp only [evalContact,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
-      eval_add,eval_mul,eval_C,eval_X,Polynomial.coe_evalRingHom] at hv
-  have fz:=congrArg (fun p:F[X]=>p.eval x) hv
-  rw [eval_add,eval_mul,hn,zero_mul,add_zero,eval_zero] at fz
-  apply d.exactOrder i
-  rw [d.orders,hk]
-  apply native_order_converse (k:=0) x (d.D.y i) d.D.f_coord d.D.f0 d.D.f1 (by simpa only [KerD45Data.F] using shape47 d)
-  · intro j k jk
-    rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
-    exact fz
-  · intro j k jk
-    rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
-    exact hn
-
+  (fibre g.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0:=by
+ let x:=BinaryIRSProfile.domain i
+ have fit:d.D.P.eval x=d.D.y i:=(d.fullFits i).mp (d.fitSet.symm ▸ hit)
+ have fity:(linePow u₀ u₁ q i).eval z=d.D.y i:=by rw [eval_linePow,d.received]
+ unfold fibre
+ rw [←sd_coeff,sd_F,←d.contact,fity]
+ rw [←KerD45Data.f1]
+ intro hn
+ rw [←fit,zero_site] at hn
+ have hv:=d.D.hFvan
+ rw [←KerD45Data.F] at hv
+ rw [shape47 d] at hv
+ simp only [evalContact,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
+   eval_add,eval_mul,eval_C,eval_X,Polynomial.coe_evalRingHom] at hv
+ have fz:=congrArg (fun p:F[X]=>p.eval x) hv
+ rw [eval_add,eval_mul,hn,zero_mul,add_zero,eval_zero] at fz
+ apply d.exactOrder i
+ rw [d.orders,hk]
+ apply native_order_converse (k:=0) x (d.D.y i) d.D.f_coord d.D.f0 d.D.f1 (by simpa only [KerD45Data.F] using shape47 d)
+ ·intro j k jk
+  rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
+  exact fz
+ ·intro j k jk
+  rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
+  exact hn
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Tangent47
