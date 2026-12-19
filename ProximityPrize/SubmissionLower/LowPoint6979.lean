@@ -267,7 +267,7 @@ private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at ht ⊢
   change (P.coeff m).natDegree +
-    (132615*m 0 + 132614*m 1 + 132613*m 2 + 132612*m 3) < 202380000000 at ht
+    (132550*m 0 + 132549*m 1 + 132548*m 2 + 132547*m 3) < 202380000000 at ht
   change (P.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 202417109045
   omega

@@ -6,13 +6,8 @@ import ProximityPrize.SubmissionLower.RankFourBank7000
 
 set_option Elab.async false
 
-/-!
-# Rank 1..4 Direction Step at `A = 179,643`, `H = 33,929` (`69.79` bits)
-
-Retunes PR #714's `Front6969` + `Front6969_1..4` + `direction_of_rankThree`
-to `agreement = 179,643`, `errors = 82,501`, `L = 48,571`, `heightCap = 33,929`,
-closing `Koala7000.RankStep.rank_direction_step` completely and unconditionally.
--/
+/-! Rank-one through rank-four direction bounds at agreement 179205, excess 48133
+and height cap 34805. -/
 
 section Z7000RankStep0
 set_option autoImplicit true
@@ -35,7 +30,7 @@ export P0 (K I Words node p blockLength k Frac Bivar TypeAtMostOne coefficientBl
   extendSeed IsCommonGCD atSlope seed liftX twist amplitudeDegree sixNorm columnRank
   threeU threeV sameDirection relationOn)
 abbrev Rung := P1.Rung
-abbrev target : Rung := ⟨179254, 443, 1401, 975, 274583189515520169, 397538595874918⟩
+abbrev target : Rung := ⟨179205, 305, 964, 975, 274450790457547347, 529937653847740⟩
 abbrev agreement := target.agreement
 abbrev radiusNumerator := target.numerator
 abbrev radiusDenominator := target.denominator
@@ -45,8 +40,8 @@ abbrev listCap := target.listBound
 abbrev t : ℕ := blockLength - agreement
 abbrev L : ℕ := agreement - k
 abbrev heightCap : ℕ := t + 1 - L - 2
-abbrev rankFee : ℕ := 73950428218313
-abbrev anchorFee : ℕ := 73950428501691
+abbrev rankFee : ℕ := 74159237448698
+abbrev anchorFee : ℕ := 74159237732321
 abbrev budget : ℕ := 274980728111395087
 def queryRadius : ℝ≥0 := claimedRadius radiusNumerator radiusDenominator
 def radius : ℝ := queryRadius
@@ -177,8 +172,8 @@ abbrev AnchorModel.label {u deleted} (M : AnchorModel u deleted) := ModelAt.labe
 abbrev AnchorModel.amplitude {u deleted} (M : AnchorModel u deleted) := ModelAt.amplitude M
 abbrev AnchorModel.decoder {u deleted} (M : AnchorModel u deleted) {γ : K} (B : BadMark u γ) :=
   ModelAt.decoder M B
-abbrev lowCap : ℕ := 274472264938273155
-abbrev highCap : ℕ := 274472264938273155
+abbrev lowCap : ℕ := 274339552666454633
+abbrev highCap : ℕ := 274339552666454633
 end
 end Front7000
 end
@@ -409,8 +404,8 @@ theorem relation_height_le {u : Words} (hu : FrontRemainder u) (T : TwoActive u)
     T.height ≤ heightCap := by
   have h := relation_height_balance T
   have hr := hu.1
-  change 48182 + T.height + nullity u = 82891 at h
-  change T.height ≤ 34707
+  change 48133 + T.height + nullity u = 82940 at h
+  change T.height ≤ 34805
   omega
 def relation_of_two_active {u : Words} (hu : FrontRemainder u) (T : TwoActive u) :
     Relation T := by
@@ -437,7 +432,7 @@ theorem rank_exceptions (u : Words) (hu : FrontRemainder u) (Γ : Finset K) :
       exact (Finset.mem_filter.mp hγ).2)
   have hs : t + 1 - nullity u - L ≤ heightCap := by
     have hr := hu.1
-    change 82891 - nullity u - 48182 ≤ 34707
+    change 82940 - nullity u - 48133 ≤ 34805
     omega
   exact h.trans ((Nat.add_le_add_left (Nat.mul_le_mul_left p hs) L).trans_eq rank_fee_exact)
 open P0 (type_one_bad_count_of_syndromes)
@@ -447,14 +442,14 @@ theorem type_one_count (u : Words) (htype : TypeAtMostOne u)
   exact type_one_bad_count_of_syndromes node (u 0) (u 1) node.injective
     k agreement p hk (by decide) htype Γ (fun γ hγ => bad_slope u γ (hΓ γ hγ))
 theorem deficient_count (u : Words) (Γ : Finset K) (hrank : firstRank u < L)
-    (hΓ : BadFamily u Γ) : Γ.card ≤ 310325 := by
+    (hΓ : BadFamily u Γ) : Γ.card ≤ 310276 := by
   have h := K1_3.deficient_hankel_count node (u 0) (u 1) node.injective
     k L t (firstRank u) (by rw [IRSProfile.card_index]; decide) hrank rfl Γ
     (fun γ hγ => bad_slope u γ (hΓ γ hγ))
   rw [IRSProfile.card_index] at h
   exact h.trans (Nat.add_le_add_left (Nat.le_of_lt_succ hrank) blockLength)
 theorem principal_count (u : Words) (Γ : Finset K) (hprincipal : HomogeneousPrincipal u)
-    (hΓ : BadFamily u Γ) : Γ.card ≤ 735166163403722 := by
+    (hΓ : BadFamily u Γ) : Γ.card ≤ 735270568018939 := by
   obtain ⟨a, g, hg, hga, ha, hkernel⟩ := hprincipal
   have hsum : a + (t - a) = t := by omega
   let φ := algebraMap (Polynomial K) Frac
@@ -483,7 +478,7 @@ theorem principal_count (u : Words) (Γ : Finset K) (hprincipal : HomogeneousPri
   exact h.trans ((Nat.mul_le_mul_left p (Nat.add_le_add_left ha blockLength)).trans (by decide))
 open P0 (constantRankCount nativeMoments independent_nativeMoments)
 theorem constant_count (u : Words) (Γ : Finset K) (hu : ConstantKernel u)
-    (hΓ : BadFamily u Γ) : Γ.card ≤ 176616386937803 := by
+    (hΓ : BadFamily u Γ) : Γ.card ≤ 176720791553020 := by
   let φ := algebraMap (Polynomial K) Frac
   have hrank : ((twoBlock u).map φ).rank = stackRank u := rfl
   have hconstant : (coefficientBlocks p node (u 0) (u 1) L t).rank = stackRank u := hu.symm
@@ -547,14 +542,14 @@ private theorem bad_excludes_full_rank (u : Words) (γ : K) (M : BadMark u γ) :
     dsimp [S]
     rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, IRSProfile.card_index]
     have := M.agreement
-    change 179254 ≤ _ at this
-    change 262144 - _ ≤ 82890
+    change 179205 ≤ _ at this
+    change 262144 - _ ≤ 82939
     omega
   exact excludes_full_rank p node node.injective Native.native_domain_fixed (u 0) (u 1) γ k L t
     (by rw [IRSProfile.card_index]; decide) M.decoder M.degree S hs
     (fun i hi => (M.hits i (by simpa [S] using hi)).symm)
 theorem full_column_count (u : Words) (Γ : Finset K) (hfirst : firstRank u = L)
-    (hz : nullity u = 0) (hΓ : BadFamily u Γ) : Γ.card ≤ 73954689631179 := by
+    (hz : nullity u = 0) (hΓ : BadFamily u Γ) : Γ.card ≤ 74163498861564 := by
   have hr := actual_stackRank u
   rw [hz] at hr
   apply (Strata.two_block_rank_exception_count p node (u 0) (u 1) L t 0 hr hfirst Γ ?_).trans_eq
@@ -567,8 +562,8 @@ theorem shortened_guards {u T R} (D : Reduction u T R) (hu : FrontRemainder u) :
     k + D.height ≤ agreement ∧ D.height < p - 1 := by
   have hb := relation_height_le hu T
   have he := D.height_eq
-  change T.height ≤ 34707 at hb
-  change 131072 + 3 * D.height ≤ 262144 - _ ∧ 131072 + D.height ≤ 179254 ∧ D.height < 0x7f000000
+  change T.height ≤ 34805 at hb
+  change 131072 + 3 * D.height ≤ 262144 - _ ∧ 131072 + D.height ≤ 179205 ∧ D.height < 0x7f000000
   omega
 end
 end Front7000
@@ -735,12 +730,12 @@ private theorem certificate_shifts_annihilate {u : Words} {T : TwoActive u} (R :
     (s : ℕ) (hL : T.height + s = L) :
     (K1_6.shifts (fun b => Principal.assemble (fun j => R.coefficients (b, j))) L s).transpose *
       twoBlock u = 0 := by
-  have hsize : k + (48181 + 1) + t ≤ Fintype.card I := by
+  have hsize : k + (48132 + 1) + t ≤ Fintype.card I := by
     rw [IRSProfile.card_index]
     decide
   exact certificate_shifts_annihilate_generic p node (u 0) (u 1) IRSProfile.domain.injective
     Native.native_domain_fixed (algebraMap (Polynomial K) Frac) (IsFractionRing.injective (Polynomial K) Frac)
-    k T.height 48181 t s hL hsize R _ (fun _ => rfl)
+    k T.height 48132 t s hL hsize R _ (fun _ => rfl)
 private theorem moving_has_new_node {u : Words} {T : TwoActive u} (R : Relation T)
     (hMoving : MovingGCD R) {γ : K} {M : BadMark u γ} (hSat : SaturatedAt R M) :
     ∃ i ∉ fixedNodes R,
@@ -777,18 +772,18 @@ private theorem moving_has_new_node {u : Words} {T : TwoActive u} (R : Relation 
   exact ⟨i, hiFixed, by rw [hAU, eval_mul, hi, zero_mul], by rw [hBV, eval_mul, hi, zero_mul]⟩
 open P1 (count_bound)
 private theorem normal_growth_count {u : Words} {T : TwoActive u} (R : Relation T)
-    (hHeight : ∀ i, (R.coefficients i).natDegree ≤ 7618678842)
+    (hHeight : ∀ i, (R.coefficients i).natDegree ≤ 7694874909)
     (hMoving : MovingGCD R) (hSat : NormalSaturation R) (Γ : Finset K)
     (hBad : BadFamily u Γ) (hNormal : ∀ γ ∈ Γ, Normal u γ) :
-    Γ.card ≤ 1997190946357248 := by
+    Γ.card ≤ 2017165288144896 := by
   classical
   let U (i : I) := (leftU R).eval (C (node i))
   let V (i : I) := (leftV R).eval (C (node i))
-  have hU (i) : (U i).natDegree ≤ 7618678842 := by
+  have hU (i) : (U i).natDegree ≤ 7694874909 := by
     dsimp only [U, leftU]
     rw [Strata.assemble_nodePolynomial]
     exact Principal.nodePolynomial_natDegree_le _ (fun j => hHeight (0, j)) _
-  have hV (i) : (V i).natDegree ≤ 7618678842 := by
+  have hV (i) : (V i).natDegree ≤ 7694874909 := by
     dsimp only [V, leftV]
     rw [Strata.assemble_nodePolynomial]
     exact Principal.nodePolynomial_natDegree_le _ (fun j => hHeight (1, j)) _
@@ -801,26 +796,26 @@ private theorem normal_growth_count {u : Words} {T : TwoActive u} (R : Relation 
     exact ⟨i, hNZ, (eval_atSlope (leftU R) γ (node i)).symm.trans hu,
       (eval_atSlope (leftV R) γ (node i)).symm.trans hv⟩
   exact count_bound (c := Γ.card) (n := Fintype.card I) (n' := 262144)
-    (H := 7618678842) (b := 1997190946357248) IRSProfile.card_index
-    (common_node_count U V 7618678842 Γ hU hV hNew) rfl
+    (H := 7694874909) (b := 2017165288144896) IRSProfile.card_index
+    (common_node_count U V 7694874909 Γ hU hV hNew) rfl
 theorem moving_count (u : Words) (front : FrontRemainder u) (T : TwoActive u)
     (R : Relation T) (moving : MovingGCD R) (saturated : NormalSaturation R)
     (Γ : Finset K) (bad : BadFamily u Γ) (normal : ∀ γ ∈ Γ, Normal u γ) :
-    Γ.card ≤ 1997190946357248 := by
+    Γ.card ≤ 2017165288144896 := by
   let P (b : Fin 2) : Bivar := Principal.assemble (fun j => R.coefficients (b, j))
   let s := L - T.height
   have hP : ∀ b, (P b).natDegree ≤ T.height := R.x_degree
   have hBalance := relation_height_balance T
   have hHeight := relation_height_le front T
-  change T.height ≤ 34707 at hHeight
-  have hsDef : s = 48182 - T.height := rfl
-  have hSum : T.height + s = L := by change T.height + s = 48182; omega
-  have hs : 13475 ≤ s := by omega
+  change T.height ≤ 34805 at hHeight
+  have hsDef : s = 48133 - T.height := rfl
+  have hSum : T.height + s = L := by change T.height + s = 48133; omega
+  have hs : 13328 ≤ s := by omega
   have hRank : GenericLayer.genericRank (twoBlock u) + s = 2 * L := by
     change stackRank u + s = _
     rw [actual_stackRank u]
-    change 48182 + T.height + nullity u = 82891 at hBalance
-    change 82891 - nullity u + s = 96364
+    change 48133 + T.height + nullity u = 82940 at hBalance
+    change 82940 - nullity u + s = 96266
     omega
   have hCoordinates : K1_6.pairCoordinates P T.height = R.coefficients := by
     funext i
@@ -834,10 +829,10 @@ theorem moving_count (u : Words) (front : FrontRemainder u) (T : TwoActive u)
   have hBound := K1_6_2.proof K L (t + 1) s p (twoBlock u) (K1_6.shifts P L s)
     (by decide) hRank hKernel (stacked_entry_natDegree p node (u 0) (u 1) L t) hMinors rows
   rw [hRows] at hBound
-  have hProduct : 13475 * H ≤ s * H := Nat.mul_le_mul_right H hs
-  have hCeiling : L * (p + 1) = 102661697402988 := rfl
+  have hProduct : 13328 * H ≤ s * H := Nat.mul_le_mul_right H hs
+  have hCeiling : L * (p + 1) = 102557292787722 := rfl
   rw [hCeiling] at hBound
-  have hCap : H ≤ 7618678842 := by omega
+  have hCap : H ≤ 7694874909 := by omega
   apply normal_growth_count R _ moving saturated Γ bad normal
   intro i
   rw [← hCoordinates]
@@ -859,11 +854,11 @@ def c3 : Prop :=
   ∀ u, FrontRemainder u → ∀ (T : TwoActive u) (R : Relation T)
     (D : Reduction u T R) (B : RankThree u T R D),
     NormalSaturation R → Nonparallel B →
-    ∀ Γ, BadFamily u Γ → (∀ γ ∈ Γ, Normal u γ) → Γ.card ≤ 270000000000000000
+    ∀ Γ, BadFamily u Γ → (∀ γ ∈ Γ, Normal u γ) → Γ.card ≤ 272000000000000000
 def c4 : Prop :=
   ∀ u, FrontRemainder u → ∀ (T : TwoActive u) (R : Relation T) (D : Reduction u T R),
     NormalSaturation R → columnRank D.U D.V = 4 →
-    ∀ Γ, BadFamily u Γ → (∀ γ ∈ Γ, Normal u γ) → Γ.card ≤ 270000000000000000
+    ∀ Γ, BadFamily u Γ → (∀ γ ∈ Γ, Normal u γ) → Γ.card ≤ 272000000000000000
 def c5 : Prop :=
   ∀ u, FrontRemainder u → ∀ (T : TwoActive u) (R : Relation T)
     (D : Reduction u T R) (B : RankThree u T R D),
@@ -1042,10 +1037,10 @@ theorem proof : Front7000.c1 := by
       IRSProfile.card_index] at h
     exact h.trans (Nat.sub_le_sub_left M.agreement blockLength)
   have hheight : T.height ≤ heightCap := relation_height_le hfront T
-  have hH : T.height < L := hheight.trans_lt (by change 34707 < 48182; decide)
+  have hH : T.height < L := hheight.trans_lt (by change 34805 < 48133; decide)
   have hfit : k + T.height ≤ M.support.card :=
     have hcap : k + heightCap ≤ agreement := by
-      change 165779 ≤ 179254
+      change 165877 ≤ 179205
       decide
     ((Nat.add_le_add_left hheight k).trans hcap).trans M.agreement
   have hfix (i : I) : frobenius K p (node i) = node i := Native.native_domain_fixed i
@@ -1485,8 +1480,8 @@ private theorem pencil_count {u : Words} (Γ : Finset K)
   have he := Finset.card_erase_add_one hr
   have hS : agreement ≤ S.card := (M r hr).agreement
   rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, IRSProfile.card_index] at hcard
-  change 179254 ≤ S.card at hS
-  change Γ.card ≤ 82891
+  change 179205 ≤ S.card at hS
+  change Γ.card ≤ 82940
   omega
 theorem proof : Front7000.c2 := by
   intro u hu T R D B _ hp hn Γ hΓ _
@@ -1532,43 +1527,43 @@ def quotientSurplus (bank : Bank) (n h : ℕ) : Prop :=
     K1_10.sourceDim sourceCutoff 5 bank.first bank.second -
       K1_10.sourceDim (sourceCutoff - (k - 1) - h) 4
         (bank.first - 1) (bank.second - 1)
-private theorem source_st : K1_10.sourceDim sourceCutoff 5 22 22 = 2806383720 := by
-  let rows : Fin 6 → ℕ := ![1154194694, 776820550, 480193560, 259649080, 109998182, 25527654]
+private theorem source_st : K1_10.sourceDim sourceCutoff 5 22 23 = 2932976046 := by
+  let rows : Fin 6 → ℕ := ![1207341875, 811964560, 501517590, 270942520, 114656621, 26552880]
   unfold K1_10.sourceDim
   calc
     _ = ∑ i : Fin 6, rows i := by
       refine sum_rows _ rows ?_
       intro i
       fin_cases i <;> decide
-    _ = 2806383720 := by decide
-private theorem multiple_st : K1_10.sourceDim 561853 4 21 21 = 1423306996 := by
-  let rows : Fin 5 → ℕ := ![688202020, 417014388, 217730500, 85482368, 14877720]
+    _ = 2932976046 := by decide
+private theorem multiple_st : K1_10.sourceDim 561681 4 21 22 = 1489505611 := by
+  let rows : Fin 5 → ℕ := ![720773020, 436374582, 227621920, 89253317, 15482772]
   unfold K1_10.sourceDim
   calc
     _ = ∑ i : Fin 5, rows i := by
       refine sum_rows _ rows ?_
       intro i
       fin_cases i <;> decide
-    _ = 1423306996 := by decide
+    _ = 1489505611 := by decide
 private theorem source_corner (bank : Bank) :
-    K1_10.sourceDim sourceCutoff 5 bank.first bank.second = 2806383720 := by
+    K1_10.sourceDim sourceCutoff 5 bank.first bank.second = 2932976046 := by
   cases bank <;> exact source_st
 private theorem multiple_corner (bank : Bank) :
-    K1_10.sourceDim 561853 4 (bank.first - 1) (bank.second - 1) = 1423306996 := by
+    K1_10.sourceDim 561681 4 (bank.first - 1) (bank.second - 1) = 1489505611 := by
   cases bank <;> exact multiple_st
 theorem minimum_surplus (bank : Bank) :
     K1_10.sourceDim sourceCutoff 5 bank.first bank.second -
-      K1_10.sourceDim 561853 4 (bank.first - 1) (bank.second - 1) =
-      blockLength * 5275 + 267124 := by
+      K1_10.sourceDim 561681 4 (bank.first - 1) (bank.second - 1) =
+      blockLength * 5505 + 367715 := by
   rw [source_corner, multiple_corner]
   decide
-theorem rank_three_bank_surplus (bank : Bank) (n h : ℕ) (hn : n ≤ blockLength) (hh : 24091 ≤ h) :
+theorem rank_three_bank_surplus (bank : Bank) (n h : ℕ) (hn : n ≤ blockLength) (hh : 24067 ≤ h) :
     quotientSurplus bank n h := by
   let s := bank.first - 1
   let t := bank.second - 1
   have hm : K1_10.sourceDim (sourceCutoff - (k - 1) - h) 4 s t ≤
-      K1_10.sourceDim 561853 4 s t := by
-    have hcut : sourceCutoff - (k - 1) - 24091 = 561853 := by decide
+      K1_10.sourceDim 561681 4 s t := by
+    have hcut : sourceCutoff - (k - 1) - 24067 = 561681 := by decide
     rw [← hcut]
     unfold K1_10.sourceDim
     apply Finset.sum_le_sum
@@ -1580,24 +1575,24 @@ theorem rank_three_bank_surplus (bank : Bank) (n h : ℕ) (hn : n ≤ blockLengt
   unfold quotientSurplus
   rw [jet_quotient]
   have hd := minimum_surplus bank
-  have hs : n * 5275 ≤ blockLength * 5275 := Nat.mul_le_mul_right _ hn
+  have hs : n * 5505 ≤ blockLength * 5505 := Nat.mul_le_mul_right _ hn
   calc
-    n * 5275 ≤ blockLength * 5275 := hs
-    _ < blockLength * 5275 + 267124 := Nat.lt_add_of_pos_right (by decide)
+    n * 5505 ≤ blockLength * 5505 := hs
+    _ < blockLength * 5505 + 367715 := Nat.lt_add_of_pos_right (by decide)
     _ = _ := hd.symm
     _ ≤ _ := Nat.sub_le_sub_left hm _
 def incidenceRatio : ℚ :=
   (((blockLength - (k - 1)) * cutDegree : ℕ) : ℚ) / ((Front7000.agreement - (k - 1) : ℕ) : ℚ)
 
-def regularPrice : ℕ := ⌈((226 : ℕ) : ℚ) * incidenceRatio ^ 2⌉₊
+def regularPrice : ℕ := ⌈((231 : ℕ) : ℚ) * incidenceRatio ^ 2⌉₊
 
-theorem regularPrice_exact : regularPrice = 253870907151894305 := by
+theorem regularPrice_exact : regularPrice = 271198322832774967 := by
   unfold regularPrice incidenceRatio
-  exact ceil_sq_div_eq 0x177ffa3ff74 48183 226 253870907151894305
+  exact ceil_sq_div_eq 0x17fffa1ff71 48134 231 271198322832774967
     (by decide) (by decide) (by decide) (by decide)
 
 theorem bank_price_le (bank : Bank) :
-    regularPrice + bank.graphFee ≤ 270000000000000000 := by
+    regularPrice + bank.graphFee ≤ 272000000000000000 := by
   rw [regularPrice_exact]
   cases bank <;> decide
 
@@ -1611,34 +1606,34 @@ open P2_4At7000 (Bank)
 abbrev heightCap := Front7000.heightCap
 
 def originalFloor : Bank → ℕ
-  | .w12 | .w21 | .w22 | .w22Swapped => 24091
-  | _ => 32122
+  | .w12 | .w21 | .w22 | .w22Swapped => 24067
+  | _ => 32089
 
 open K1_11 (V J)
 open P0_7 (countRow gradeRow count grade contactRow V_affine rational_fee)
 open P1_4 (dims_5_16_10 dims_4_15_8 jets_4_16_10 jets_3_15_8 dims_5_8_7 dims_4_7_4 jets_4_8_7 jets_3_7_4 dims_5_10_16 dims_4_8_15 jets_4_10_16 jets_3_8_15 dims_5_11_10 dims_4_9_8 jets_4_11_10 jets_3_9_8 dims_5_8_6 dims_4_6_3 jets_4_8_6 jets_3_6_3 dims_5_7_8 dims_4_4_7 jets_4_7_8 jets_3_4_7 dims_5_6_8 dims_4_3_6 jets_4_6_8 jets_3_3_6 dims_4_3_5 jets_3_3_5)
 open P2_4At7000 (dims_5_10_11 jets_4_10_11 dims_4_8_9 jets_3_8_9 dims_4_5_3 jets_3_5_3)
 private theorem surplus_of_stats (h H e N lo s t ds dt c g c' g' j : ℕ)
-    (hlo : lo ≤ h) (hmax : h ≤ 34707) (hH : H + e = h) (hN : N + e = 262144)
+    (hlo : lo ≤ h) (hmax : h ≤ 34805) (hH : H + e = h) (hN : N + e = 262144)
     (hc : count 5 s t = c) (hg : grade 5 s t = g)
     (hc' : count 4 (s-ds) (t-dt) = c') (hg' : grade 4 (s-ds) (t-dt) = g')
     (hj : J 4 s t - J 3 (s-ds) (t-dt) = j) (hgain : c' ≤ j)
-    (hmargin : 262144 * j + (585945 - lo) * c' + 131071 * g <
-      717016 * c + 131071 * g') :
-    N * (J 4 s t - J 3 (s-ds) (t-dt)) + V (717015 - 131071 - H) 131071 4 (s-ds) (t-dt)
-      < V 717015 131071 5 s t := by
-  have hv := V_affine 717015 131071 5 s t (by decide)
-  have hv' := V_affine (717015 - 131071 - H) 131071 4 (s-ds) (t-dt) (by omega)
+    (hmargin : 262144 * j + (585749 - lo) * c' + 131071 * g <
+      716820 * c + 131071 * g') :
+    N * (J 4 s t - J 3 (s-ds) (t-dt)) + V (716819 - 131071 - H) 131071 4 (s-ds) (t-dt)
+      < V 716819 131071 5 s t := by
+  have hv := V_affine 716819 131071 5 s t (by decide)
+  have hv' := V_affine (716819 - 131071 - H) 131071 4 (s-ds) (t-dt) (by omega)
   rw [hc, hg] at hv
   rw [hc', hg'] at hv'
-  have hw : 717015 - 131071 - H + 1 ≤ (585945 - lo) + e := by omega
-  have hm : N * j + (717015 - 131071 - H + 1) * c' ≤
-      262144 * j + (585945 - lo) * c' := by
+  have hw : 716819 - 131071 - H + 1 ≤ (585749 - lo) + e := by omega
+  have hm : N * j + (716819 - 131071 - H + 1) * c' ≤
+      262144 * j + (585749 - lo) * c' := by
     calc
-      _ ≤ N * j + ((585945 - lo) + e) * c' :=
+      _ ≤ N * j + ((585749 - lo) + e) * c' :=
         Nat.add_le_add_left (Nat.mul_le_mul_right _ hw) _
-      _ = N * j + e * c' + (585945 - lo) * c' := by ring
-      _ ≤ N * j + e * j + (585945 - lo) * c' :=
+      _ = N * j + e * c' + (585749 - lo) * c' := by ring
+      _ ≤ N * j + e * j + (585749 - lo) * c' :=
         Nat.add_le_add_right (Nat.add_le_add_left (Nat.mul_le_mul_left _ hgain) _) _
       _ = _ := by rw [← Nat.add_mul, hN]
   rw [hj]
@@ -1650,73 +1645,73 @@ theorem rank_four_bank_surplus (b : Bank) (h H e N : ℕ) (hlo : originalFloor b
       V weightedCutoff 131071 5 b.s b.t := by
   cases b with
   | w12 =>
-    exact surplus_of_stats h H e N 24091 19 12 1 2 4340 13734 2550 6464 2770
+    exact surplus_of_stats h H e N 24067 20 12 1 2 4578 14504 2695 6839 2910
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w13 =>
-    exact surplus_of_stats h H e N 32122 10 6 1 3 1022 3024 335 744 945
+    exact surplus_of_stats h H e N 32089 10 6 1 3 1022 3024 335 744 945
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w21 =>
-    exact surplus_of_stats h H e N 24091 12 19 2 1 4340 13734 2550 6464 2770
+    exact surplus_of_stats h H e N 24067 12 20 2 1 4578 14504 2695 6839 2910
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w22 =>
-    exact surplus_of_stats h H e N 24091 13 12 2 2 2912 9114 1535 3839 2035
+    exact surplus_of_stats h H e N 24067 13 12 2 2 2912 9114 1535 3839 2035
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w22Swapped =>
-    exact surplus_of_stats h H e N 24091 13 12 2 2 2912 9114 1535 3839 2035
+    exact surplus_of_stats h H e N 24067 13 12 2 2 2912 9114 1535 3839 2035
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w23 =>
-    exact surplus_of_stats h H e N 32122 9 7 2 3 1085 3234 355 809 1000
+    exact surplus_of_stats h H e N 32089 9 7 2 3 1085 3234 355 809 1000
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w31 =>
-    exact surplus_of_stats h H e N 32122 6 10 3 1 1022 3024 335 744 945
+    exact surplus_of_stats h H e N 32089 6 10 3 1 1022 3024 335 744 945
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w32 =>
-    exact surplus_of_stats h H e N 32122 7 9 3 2 1085 3234 355 809 1000
+    exact surplus_of_stats h H e N 32089 7 9 3 2 1085 3234 355 809 1000
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w33 =>
-    exact surplus_of_stats h H e N 32122 8 7 3 3 952 2814 245 539 945
+    exact surplus_of_stats h H e N 32089 8 7 3 3 952 2814 245 539 945
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
   | w33Swapped =>
-    exact surplus_of_stats h H e N 32122 8 7 3 3 952 2814 245 539 945
+    exact surplus_of_stats h H e N 32089 8 7 3 3 952 2814 245 539 945
       hlo hmax hH hN (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide) (by decide)
-def chartRate (b : Bank) : ℚ := (131073 / 48183 : ℚ) * b.M
+def chartRate (b : Bank) : ℚ := (131073 / 48134 : ℚ) * b.M
 def chartFee (b : Bank) : ℚ := b.E * chartRate b ^ 2
-abbrev tariff : ℕ := 270000000000000000
+abbrev tariff : ℕ := 272000000000000000
 private theorem priced (E M zeroFee cap : ℕ)
-    (h : zeroFee * 48183^2 + 5 * E * (131073*M)^2 ≤ cap * 48183^2)
+    (h : zeroFee * 48134^2 + 5 * E * (131073*M)^2 ≤ cap * 48134^2)
     (hc : cap ≤ tariff) :
-    (zeroFee : ℚ) + 5 * ((E : ℚ) * ((131073 / 48183 : ℚ) * M)^2) ≤ tariff :=
-  (rational_fee E M zeroFee cap 131073 48183 (by decide) h).trans (by exact_mod_cast hc)
+    (zeroFee : ℚ) + 5 * ((E : ℚ) * ((131073 / 48134 : ℚ) * M)^2) ≤ tariff :=
+  (rational_fee E M zeroFee cap 131073 48134 (by decide) h).trans (by exact_mod_cast hc)
 local notation "fee!" e "," m "," z "," c => priced e m z c (by decide) (by decide)
 theorem bank_fee (b : Bank) : (b.zeroFee : ℚ) + 5 * chartFee b ≤ tariff := by
   cases b with
-  | w12 => exact fee! 41, 10485641, 0x86f000029, 270000000000000000
-  | w21 => exact fee! 41, 10485641, 0x96d000029, 270000000000000000
-  | w22Swapped => exact fee! 40, 10223500, 0x86f000028, 270000000000000000
-  | w13 => exact fee! 31, 7864231, 0x7f000001f, 270000000000000000
-  | w31 => exact fee! 31, 7864231, 0x4f600001f, 270000000000000000
-  | w23 => exact fee! 36, 9174936, 0x86f000024, 270000000000000000
-  | w32 => exact fee! 36, 9174936, 0x6f2000024, 270000000000000000
-  | w33 => exact fee! 40, 10223500, 0x86f000028, 270000000000000000
-  | w22 => exact fee! 40, 10223500, 0x86f000028, 270000000000000000
-  | w33Swapped => exact fee! 40, 10223500, 0x86f000028, 270000000000000000
+  | w12 => exact fee! 42, 10747782, 0x86f00002a, 272000000000000000
+  | w21 => exact fee! 42, 10747782, 0x9ec00002a, 272000000000000000
+  | w22Swapped => exact fee! 40, 10223500, 0x86f000028, 272000000000000000
+  | w13 => exact fee! 31, 7864231, 0x7f000001f, 272000000000000000
+  | w31 => exact fee! 31, 7864231, 0x4f600001f, 272000000000000000
+  | w23 => exact fee! 36, 9174936, 0x86f000024, 272000000000000000
+  | w32 => exact fee! 36, 9174936, 0x6f2000024, 272000000000000000
+  | w33 => exact fee! 40, 10223500, 0x86f000028, 272000000000000000
+  | w22 => exact fee! 40, 10223500, 0x86f000028, 272000000000000000
+  | w33Swapped => exact fee! 40, 10223500, 0x86f000028, 272000000000000000
 
 theorem bank_rate_ge (b : Bank) : (262144 : ℚ) ≤ chartRate b := by
   have hm : (262144 : ℕ) ≤ b.M := by cases b <;> decide
-  have hr : (1 : ℚ) ≤ 131073 / 48183 := by
-    apply (le_div_iff₀ (by positivity : (0 : ℚ) < 48183)).mpr
+  have hr : (1 : ℚ) ≤ 131073 / 48134 := by
+    apply (le_div_iff₀ (by positivity : (0 : ℚ) < 48134)).mpr
     rw [one_mul]
-    exact_mod_cast (show (48183 : ℕ) ≤ 131073 by decide)
+    exact_mod_cast (show (48134 : ℕ) ≤ 131073 by decide)
   exact (by exact_mod_cast hm : (262144 : ℚ) ≤ b.M).trans
     (by simpa only [one_mul, chartRate] using
       mul_le_mul_of_nonneg_right hr (by positivity : (0 : ℚ) ≤ b.M))
@@ -1749,7 +1744,7 @@ def quotientSurplus (bank : Bank) (n h : ℕ) : Prop :=
         (bank.first - 1) (bank.second - 1)
 def incidenceRatio : ℚ :=
   (((blockLength - (k - 1)) * cutDegree : ℕ) : ℚ) / ((agreement - (k - 1) : ℕ) : ℚ)
-def regularPrice : ℕ := ⌈((226 : ℕ) : ℚ) * incidenceRatio ^ 2⌉₊
+def regularPrice : ℕ := ⌈((231 : ℕ) : ℚ) * incidenceRatio ^ 2⌉₊
 end
 end Front7000_3
 end
@@ -1862,12 +1857,12 @@ open P1_3At7000 (Bank)
 open scoped BigOperators
 open P1_3At7000 (jet_quotient)
 open P0_6 (sum_rows ceil_sq_div_eq)
-theorem bank_surplus (bank : Bank) (n h : ℕ) (hn : n ≤ blockLength) (hh : 24091 ≤ h) :
+theorem bank_surplus (bank : Bank) (n h : ℕ) (hn : n ≤ blockLength) (hh : 24067 ≤ h) :
     quotientSurplus bank n h :=
   Koala7000.ProfileBanks.RankThree.rank_three_bank_surplus bank n h hn hh
 
 theorem bank_price_le (bank : Bank) :
-    regularPrice + bank.graphFee ≤ 270000000000000000 :=
+    regularPrice + bank.graphFee ≤ 272000000000000000 :=
   Koala7000.ProfileBanks.RankThree.bank_price_le bank
 end
 end Front7000_3
@@ -2050,7 +2045,7 @@ noncomputable section
 open Front7000 Polynomial
 open P1_3At7000 (Bank Plane ScalarSource)
 def c1 : Prop :=
-  ∀ bank u deleted h U V, Plane u deleted h U V → 24091 ≤ h →
+  ∀ bank u deleted h U V, Plane u deleted h U V → 24067 ≤ h →
     h + deleted.card ≤ heightCap → quotientSurplus bank (blockLength - deleted.card) h →
     ∃ A : ScalarSource bank, ∀ γ (M : BadMark u γ), Disjoint M.support deleted →
       A.atDecoder γ M.decoder = 0
@@ -2085,8 +2080,8 @@ private theorem count_with_bank (h1 : c1) (h2 : c2) (bank : Bank) : Front7000.c3
       obtain ⟨M⟩ := bad_mark u Γ hΓ γ hγ
       exact no_small_normal T D J hsmall (hn γ hγ) M)
     simp [hempty]
-  have hmin : 24091 ≤ D.height := by
-    change ¬ 2 * D.height < 48182 at hsmall
+  have hmin : 24067 ≤ D.height := by
+    change ¬ 2 * D.height < 48133 at hsmall
     omega
   obtain ⟨A, hA⟩ := h1 bank u _ D.height _ _ W hmin hh
     (bank_surplus bank _ _ (Nat.sub_le _ _) hmin)
@@ -2131,11 +2126,11 @@ private def nodeMap (i : Fin N) : Source F bank →ₗ[F] LocalSpace bank C hdeg
     (sourceToJet sourceCutoff 131071 5 bank.first bank.second 3 (C.x i) (C.first i) (C.firstSlope i)
       (C.second i) (C.secondSlope i))
 include hdeg in
-theorem quotientSource (hL : L ≠ 0) (hh : h ≤ 34707) (hs : Front7000_3.quotientSurplus bank N h) :
+theorem quotientSource (hL : L ≠ 0) (hh : h ≤ 34805) (hs : Front7000_3.quotientSurplus bank N h) :
     ∃ G : Source F bank, ¬ L ∣ G.val ∧ ∀ i, ∃ R : Multipliers F bank,
       C.shifted i G.val - C.shifted i L * R.val ∈ restrictWeightedOrder contactWeight 4 := by
   have hfit : ∀ j, relationBounds h j ≤ sourceBounds sourceCutoff 5 bank.first bank.second j := by
-    have hcapacity : 131071 + 34707 ≤ sourceCutoff := by decide
+    have hcapacity : 131071 + 34805 ≤ sourceCutoff := by decide
     intro j
     cases bank <;> fin_cases j <;> simp [relationBounds, sourceBounds, P1_3At7000.Bank.first, P1_3At7000.Bank.second] <;> omega
   have hshift : (fun j => sourceBounds sourceCutoff 5 bank.first bank.second j - relationBounds h j) =
@@ -2208,7 +2203,7 @@ private theorem correctOn_mark {u : Words} {deleted : Finset I} (P : Puncture de
 private theorem relation_at_decoder {u : Words} {deleted : Finset I} {h : ℕ}
     {U V : Fin 2 → Polynomial K} (W : Plane u deleted h U V) (P : Puncture deleted)
     (hdeg : (planeRelation U V W.output).weightedTotalDegree (sourceWeights 131071 0) ≤ 131071 + h)
-    (hh : h ≤ 34707) (Q Q' : Polynomial K) (hq : Q.natDegree ≤ 131071)
+    (hh : h ≤ 34805) (Q Q' : Polynomial K) (hq : Q.natDegree ≤ 131071)
     (hq' : Q'.natDegree ≤ 131071) (s t : K) (S : Finset (Fin P.N)) (hS : agreement ≤ S.card)
     (hc : correctOn u P Q Q' s t S) :
     aeval (decoderImages Q Q' s t) (planeRelation U V W.output) = 0 := by
@@ -2224,13 +2219,13 @@ private theorem relation_at_decoder {u : Words} {deleted : Finset I} {h : ℕ}
     linear_combination W.nodes _ hi 0 0 + s * W.nodes _ hi 1 0 +
       t * W.nodes _ hi 0 1 + (s * t) * W.nodes _ hi 1 1
   · have hd := decoder_eval_degree 131071 (131071 + h) _ hdeg Q Q' hq hq' s t
-    have hcapacity : 131071 + 34707 < agreement := by decide
+    have hcapacity : 131071 + 34805 < agreement := by decide
     omega
 theorem proof : Front7000_3.c1 := by
   intro bank u deleted h U V W _ hh hs
-  have hheight : h ≤ 34707 := by
+  have hheight : h ≤ 34805 := by
     have hh' : h + deleted.card ≤ heightCap := hh
-    change h + deleted.card ≤ 34707 at hh'
+    change h + deleted.card ≤ 34805 at hh'
     omega
   let P := nativePuncture deleted
   let L := planeRelation U V W.output
@@ -2273,7 +2268,7 @@ theorem proof : Front7000_3.c1 := by
   have ht' : Q.weightedTotalDegree scalarWeightT ≤ bank.second :=
     clearedEval_weight_bound scalarWeightT 5 bank.second 1 1 0 (polynomialView G.val) a b
       (by simpa using hT) haT hbT (by decide)
-  have htotal : Q.weightedTotalDegree scalarWeightTotal ≤ 49 :=
+  have htotal : Q.weightedTotalDegree scalarWeightTotal ≤ 50 :=
     (scalar_total_weight_le Q _ _ hs' ht').trans (by cases bank <;> decide)
   refine ⟨toScalarSource Q hne hy hs' ht' htotal, ?_⟩
   intro γ M hdis
@@ -2322,7 +2317,7 @@ open K1_10_2 (derivativeOrder_degree eval_toGeneric)
 private abbrev Marks (u : Words) (Γ : Finset K) := ∀ γ ∈ Γ, BadMark u γ
 private def cutAt (v : ℕ) := 262141 * v + 1
 private def ratioAt (v : ℕ) : ℚ :=
-  (((131073 : ℕ) * cutAt v : ℕ) : ℚ) / ((48183 : ℕ) : ℚ)
+  (((131073 : ℕ) * cutAt v : ℕ) : ℚ) / ((48134 : ℕ) : ℚ)
 private structure TaylorCuts (v : ℕ) {u : Words} {Γ : Finset K} (F : Marks u Γ) where
   equation : I → GenericRow
   degree : ∀ i, (equation i).totalDegree ≤ cutAt v
@@ -2332,7 +2327,7 @@ private structure TaylorCuts (v : ℕ) {u : Words} {Γ : Finset K} (F : Marks u 
 private theorem pencil_count {u : Words} (Γ : Finset K) (F : Marks u Γ)
     (P Q : (Polynomial K)) (hP : P.degree < 131072) (hQ : Q.degree < 131072)
     (hpencil : ∀ γ (hγ : γ ∈ Γ), (F γ hγ).decoder = P + Polynomial.C γ * Q) :
-    Γ.card ≤ 82891 := by
+    Γ.card ≤ 82940 := by
   classical
   rcases Γ.eq_empty_or_nonempty with rfl | ⟨r, hr⟩
   · simp
@@ -2379,7 +2374,7 @@ private theorem pencil_count {u : Words} (Γ : Finset K) (F : Marks u Γ)
       (Finset.mem_erase.mp δ.property).2 (hindex γ) hδ (hmismatch γ))
   have hcard := Finset.card_le_card_of_injective hf
   have he := Finset.card_erase_add_one hr
-  have hS : 179254 ≤ S.card := (F r hr).agreement
+  have hS : 179205 ≤ S.card := (F r hr).agreement
   rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
     IRSProfile.card_index] at hcard
   omega
@@ -2387,7 +2382,7 @@ private theorem persistent_count {v : ℕ} {u : Words} {Γ : Finset K} {F : Mark
     (C : TaylorCuts v F) (J : Ideal GenericRow) (W : Finset K) (hW : W ⊆ Γ)
     (hzero : ∀ γ (hγ : γ ∈ W), point γ (F γ (hW hγ)).decoder ∈ zeroLocus Frac J)
     (hpersistent : 131072 ≤ {i | C.equation i ∈ J}.ncard) :
-    W.card ≤ 82891 := by
+    W.card ≤ 82940 := by
   classical
   let keep := Finset.univ.filter fun i => C.equation i ∈ J
   have hk : 131072 ≤ keep.card := by
@@ -2418,27 +2413,27 @@ private theorem persistent_count {v : ℕ} {u : Words} {Γ : Finset K} {F : Mark
     exact (C.agrees γ (hW hγ) i).mp hz |>.trans (by
       rw [Lagrange.eval_interpolate_at_node _ hinj hi, Lagrange.eval_interpolate_at_node _ hinj hi])
 private theorem terminal_price_le {v : ℕ} (hv : 0 < v) :
-    (82891 : ℚ) ≤ ratioAt v := by
-  change ((82891 : ℕ) : ℚ) ≤ (((131073 : ℕ) * cutAt v : ℕ) : ℚ) / ((48183 : ℕ) : ℚ)
+    (82940 : ℚ) ≤ ratioAt v := by
+  change ((82940 : ℕ) : ℚ) ≤ (((131073 : ℕ) * cutAt v : ℕ) : ℚ) / ((48134 : ℕ) : ℚ)
   apply (le_div_iff₀ (by positivity)).mpr
-  have hn : (82891 : ℕ) * 48183 ≤ 131073 * cutAt v := by
+  have hn : (82940 : ℕ) * 48134 ≤ 131073 * cutAt v := by
     unfold cutAt
     omega
   exact_mod_cast hn
 private theorem node_incidence (v : ℕ) (m : ℕ) (hm : m < 131072) :
     (((Fintype.card I - m) * (cutAt v) : ℕ) : ℚ) ≤
-      (ratioAt v) * ((179254 - m : ℕ) : ℚ) := by
+      (ratioAt v) * ((179205 - m : ℕ) : ℚ) := by
   rw [IRSProfile.card_index, Nat.cast_mul]
-  have hn : (262144 - m) * 48183 ≤ 131073 * (179254 - m) := by omega
-  have hq : ((262144 - m : ℕ) : ℚ) * 48183 ≤ 131073 * ((179254 - m : ℕ) : ℚ) := by
+  have hn : (262144 - m) * 48134 ≤ 131073 * (179205 - m) := by omega
+  have hq : ((262144 - m : ℕ) : ℚ) * 48134 ≤ 131073 * ((179205 - m : ℕ) : ℚ) := by
     exact_mod_cast hn
   change ((262144 - m : ℕ) : ℚ) * ((cutAt v) : ℚ) ≤
-    (((131073 : ℕ) * (cutAt v) : ℕ) : ℚ) / 48183 * ((179254 - m : ℕ) : ℚ)
+    (((131073 : ℕ) * (cutAt v) : ℕ) : ℚ) / 48134 * ((179205 - m : ℕ) : ℚ)
   rw [Nat.cast_mul, div_mul_eq_mul_div]
   apply (le_div_iff₀ (by positivity)).mpr
   calc
-    _ = (((262144 - m : ℕ) : ℚ) * 48183) * ((cutAt v) : ℚ) := by ring
-    _ ≤ (131073 * ((179254 - m : ℕ) : ℚ)) * ((cutAt v) : ℚ) :=
+    _ = (((262144 - m : ℕ) : ℚ) * 48134) * ((cutAt v) : ℚ) := by ring
+    _ ≤ (131073 * ((179205 - m : ℕ) : ℚ)) * ((cutAt v) : ℚ) :=
       mul_le_mul_of_nonneg_right hq (Nat.cast_nonneg _)
     _ = _ := by push_cast; ring
 private theorem count_chart {v : ℕ} (hv : 0 < v) {u : Words} {Γ : Finset K} (F : Marks u Γ) (C : TaylorCuts v F)
@@ -2458,8 +2453,8 @@ private theorem count_chart {v : ℕ} (hv : 0 < v) {u : Words} {Γ : Finset K} (
   have hcard : S.card = Γ.card := by
     simp only [S, Finset.card_image_of_injective _ hinj, Finset.card_attach]
   rw [← hcard]
-  refine surface_count_with_terminal g s hg C.equation (L := 131072) (A := 179254)
-    (by decide) hdeg C.degree ((by norm_num : (1 : ℚ) ≤ 82891).trans (terminal_price_le hv))
+  refine surface_count_with_terminal g s hg C.equation (L := 131072) (A := 179205)
+    (by decide) hdeg C.degree ((by norm_num : (1 : ℚ) ≤ 82940).trans (terminal_price_le hv))
     (node_incidence v) S
     (fun y hy => ?_) (fun y hy => ?_) (fun J hJ => ?_)
   · obtain ⟨γ, -, rfl⟩ := Finset.mem_image.mp hy
@@ -2489,7 +2484,7 @@ private theorem count_chart {v : ℕ} (hv : 0 < v) {u : Words} {Γ : Finset K} (
       · rintro ⟨γ, ⟨hγ, h⟩, rfl⟩
         exact ⟨⟨γ, hγ, rfl⟩, h⟩
     rw [he, Set.ncard_coe_finset, Finset.card_image_of_injective _ hinj, hW]
-    exact (by exact_mod_cast hcount : (V.card : ℚ) ≤ 82891).trans (terminal_price_le hv)
+    exact (by exact_mod_cast hcount : (V.card : ℚ) ≤ 82940).trans (terminal_price_le hv)
 theorem proof : Front7000_3.c2 := by
   classical
   intro bank u A Γ hΓ
@@ -2506,7 +2501,7 @@ theorem proof : Front7000_3.c2 := by
     obtain ⟨j, hj⟩ := hassign γ hγ
     exact Finset.mem_biUnion.mpr
       ⟨j, Finset.mem_univ _, Finset.mem_filter.mpr ⟨hγ, hγ, hj⟩⟩
-  have hchart (j : Fin 5) : ((charts j).card : ℚ) ≤ ((48 - j.val + 1 : ℕ) : ℚ) * ratioAt (48 - j.val) ^ 2 := by
+  have hchart (j : Fin 5) : ((charts j).card : ℚ) ≤ ((49 - j.val + 1 : ℕ) : ℚ) * ratioAt (49 - j.val) ^ 2 := by
     rcases (charts j).eq_empty_or_nonempty with hempty | ⟨γ₀, hγ₀⟩
     · simp only [hempty, Finset.card_empty, Nat.cast_zero]
       positivity
@@ -2515,10 +2510,10 @@ theorem proof : Front7000_3.c2 := by
     have hregular (γ : K) (hγ : γ ∈ charts j) : RegularRoot G γ (M γ hγ).decoder := by
       obtain ⟨_, hr⟩ := (Finset.mem_filter.mp hγ).2
       exact hr
-    have hv : 0 < 48 - j.val := by omega
-    have hG : G.totalDegree ≤ 48 - j.val + 1 :=
+    have hv : 0 < 49 - j.val := by omega
+    have hG : G.totalDegree ≤ 49 - j.val + 1 :=
       (P1_3_2At7000.degree_after_jets g j).trans (by omega)
-    let C : TaylorCuts (48 - j.val) M :=
+    let C : TaylorCuts (49 - j.val) M :=
       ⟨nodeCut u G, nodeCut_degree hv u G hG, fun γ hγ i =>
         eval_nodeCut u G γ (M γ hγ).decoder (hregular γ hγ) (M γ hγ).degree i⟩
     have hinj := IsFractionRing.injective (Polynomial K) Frac
@@ -2529,7 +2524,7 @@ theorem proof : Front7000_3.c2 := by
       intro h
       exact hGne (MvPolynomial.map_injective (algebraMap (Polynomial K) Frac) hinj
         (by simpa [toGeneric] using h))
-    have hgd : (toGeneric G).totalDegree ≤ 48 - j.val + 1 := by
+    have hgd : (toGeneric G).totalDegree ≤ 49 - j.val + 1 := by
       simpa only [toGeneric, totalDegree, support_map_of_injective G hinj] using hG
     apply count_chart hv M C (toGeneric G) (toGeneric (MvPolynomial.pderiv 0 G)) hgne hgd
     intro γ hγ
@@ -2538,13 +2533,13 @@ theorem proof : Front7000_3.c2 := by
     exact ⟨rfl, by simpa only [map_zero] using hinj.ne hs⟩
   have hnat : Γ.card ≤ ∑ j : Fin 5, (charts j).card :=
     (Finset.card_le_card hcover).trans Finset.card_biUnion_le
-  have hrat : (Γ.card : ℚ) ≤ ((226 : ℕ) : ℚ) * incidenceRatio ^ 2 := by
+  have hrat : (Γ.card : ℚ) ≤ ((231 : ℕ) : ℚ) * incidenceRatio ^ 2 := by
     calc
       (Γ.card : ℚ) ≤ ∑ j : Fin 5, ((charts j).card : ℚ) := by exact_mod_cast hnat
-      _ ≤ ∑ j : Fin 5, (((48 - j.val + 1 : ℕ) : ℚ) * ratioAt (48 - j.val) ^ 2) :=
+      _ ≤ ∑ j : Fin 5, (((49 - j.val + 1 : ℕ) : ℚ) * ratioAt (49 - j.val) ^ 2) :=
         Finset.sum_le_sum fun j _ => hchart j
       _ ≤ _ := by
-        rw [show incidenceRatio = ratioAt 47 by rfl]
+        rw [show incidenceRatio = ratioAt 48 by rfl]
         norm_num [Fin.sum_univ_succ, ratioAt, cutAt]
   have hrounded : (Γ.card : ℚ) ≤ (Front7000_3.regularPrice : ℚ) := by
     unfold Front7000_3.regularPrice
@@ -2909,8 +2904,8 @@ structure ReducedPair {u : Words} {T : TwoActive u} {R : Relation T}
   graphV : K1_11_2.graph p V = Polynomial.C A.content * D.V
 abbrev weightedCutoff : ℕ := 4 * agreement - 1
 def originalFloor : P2_4At7000.Bank → ℕ
-  | .w22 | .w22Swapped | .w12 | .w21 => 24091
-  | _ => 32122
+  | .w22 | .w22Swapped | .w12 | .w21 => 24067
+  | _ => 32089
 end
 end Front7000_4
 end
@@ -2963,11 +2958,11 @@ private theorem reduced_boxes {u : Words} {T : TwoActive u} {R : Relation T}
     B.U.degreeOf 3 ≤ 2 ∧ B.U.degreeOf 4 ≤ 3 ∧
       B.V.degreeOf 3 ≤ 3 ∧ B.V.degreeOf 4 ≤ 2 := by
   obtain ⟨hUS, hUT, hVS, hVT⟩ := reduced_bounds B
-  have hh : T.height ≤ 34707 := hH
-  exact ⟨Nat.le_of_lt_succ (degree_lt_of_product _ _ 3 _ hUS (by change _ < (48182 - _) * 3; omega)),
-    Nat.le_of_lt_succ (degree_lt_of_product _ _ 4 _ hUT (by change 48182 < (48182 - _) * 4; omega)),
-    Nat.le_of_lt_succ (degree_lt_of_product _ _ 4 _ hVS (by change 48182 < (48182 - _) * 4; omega)),
-    Nat.le_of_lt_succ (degree_lt_of_product _ _ 3 _ hVT (by change _ < (48182 - _) * 3; omega))⟩
+  have hh : T.height ≤ 34805 := hH
+  exact ⟨Nat.le_of_lt_succ (degree_lt_of_product _ _ 3 _ hUS (by change _ < (48133 - _) * 3; omega)),
+    Nat.le_of_lt_succ (degree_lt_of_product _ _ 4 _ hUT (by change 48133 < (48133 - _) * 4; omega)),
+    Nat.le_of_lt_succ (degree_lt_of_product _ _ 4 _ hVS (by change 48133 < (48133 - _) * 4; omega)),
+    Nat.le_of_lt_succ (degree_lt_of_product _ _ 3 _ hVT (by change _ < (48133 - _) * 3; omega))⟩
 private theorem no_pair_one_one {u : Words} {T : TwoActive u} {R : Relation T}
     {D : Reduction u T R} {A : IndependentLift R} (B : ReducedPair D A)
     (hr : columnRank D.U D.V = 4) (hs : sWeight B.U B.V = 1) (ht : tWeight B.U B.V = 1) :
@@ -2986,27 +2981,27 @@ private theorem actual_bank {u : Words} {T : TwoActive u} {R : Relation T}
       originalFloor bank ≤ T.height := by
   obtain ⟨pUS, pUT, pVS, pVT⟩ := reduced_bounds B
   obtain ⟨bUS, bUT, bVS, bVT⟩ := reduced_boxes B hH
-  have hlo : 24091 ≤ T.height := by
+  have hlo : 24067 ≤ T.height := by
     by_contra! h
     have hs₁ : B.U.degreeOf 3 < 1 :=
-      degree_lt_of_product _ _ 1 _ pUS (by change _ < (48182 - _) * 1; omega)
+      degree_lt_of_product _ _ 1 _ pUS (by change _ < (48133 - _) * 1; omega)
     have hs₂ : B.V.degreeOf 3 < 2 :=
-      degree_lt_of_product _ _ 2 _ pVS (by change 48182 < (48182 - _) * 2; omega)
+      degree_lt_of_product _ _ 2 _ pVS (by change 48133 < (48133 - _) * 2; omega)
     have ht₁ : B.U.degreeOf 4 < 2 :=
-      degree_lt_of_product _ _ 2 _ pUT (by change 48182 < (48182 - _) * 2; omega)
+      degree_lt_of_product _ _ 2 _ pUT (by change 48133 < (48133 - _) * 2; omega)
     have ht₂ : B.V.degreeOf 4 < 1 :=
-      degree_lt_of_product _ _ 1 _ pVT (by change _ < (48182 - _) * 1; omega)
+      degree_lt_of_product _ _ 1 _ pVT (by change _ < (48133 - _) * 1; omega)
     exact no_pair_one_one B hr (by unfold sWeight; omega) (by unfold tWeight; omega)
-  have hhi (hw : sWeight B.U B.V = 3 ∨ tWeight B.U B.V = 3) : 32122 ≤ T.height := by
+  have hhi (hw : sWeight B.U B.V = 3 ∨ tWeight B.U B.V = 3) : 32089 ≤ T.height := by
     by_contra! h
     have hs₁ : B.U.degreeOf 3 < 2 :=
-      degree_lt_of_product _ _ 2 _ pUS (by change _ < (48182 - _) * 2; omega)
+      degree_lt_of_product _ _ 2 _ pUS (by change _ < (48133 - _) * 2; omega)
     have hs₂ : B.V.degreeOf 3 < 3 :=
-      degree_lt_of_product _ _ 3 _ pVS (by change 48182 < (48182 - _) * 3; omega)
+      degree_lt_of_product _ _ 3 _ pVS (by change 48133 < (48133 - _) * 3; omega)
     have ht₁ : B.U.degreeOf 4 < 3 :=
-      degree_lt_of_product _ _ 3 _ pUT (by change 48182 < (48182 - _) * 3; omega)
+      degree_lt_of_product _ _ 3 _ pUT (by change 48133 < (48133 - _) * 3; omega)
     have ht₂ : B.V.degreeOf 4 < 2 :=
-      degree_lt_of_product _ _ 2 _ pVT (by change _ < (48182 - _) * 2; omega)
+      degree_lt_of_product _ _ 2 _ pVT (by change _ < (48133 - _) * 2; omega)
     unfold sWeight tWeight at hw
     omega
   have hs : sWeight B.U B.V = 1 ∨ sWeight B.U B.V = 2 ∨ sWeight B.U B.V = 3 := by
@@ -3068,7 +3063,7 @@ private theorem plane_output {u : Words} {T : TwoActive u} {R : Relation T}
   have hs : W.degreeOf 3 ≤ sWeight B.U B.V := by simpa [degreeOf_X] using hdeg 3
   have ht : W.degreeOf 4 ≤ tWeight B.U B.V := by simpa [degreeOf_X] using hdeg 4
   have hbound : 131072 + D.height ≤ P.N := by
-    have hh : T.height ≤ 34707 := hH
+    have hh : T.height ≤ 34805 := hH
     have hD := D.height_eq
     have hP := P.size
     omega
@@ -3172,7 +3167,7 @@ theorem bank_surplus (b : Bank) (h H e N : ℕ) (hlo : originalFloor b ≤ h)
   apply Koala7000.ProfileBanks.RankFour.rank_four_bank_surplus b h H e N _ hmax hH hN
   cases b <;> exact hlo
 
-def chartRate (b : Bank) : ℚ := (131073 / 48183 : ℚ) * b.M
+def chartRate (b : Bank) : ℚ := (131073 / 48134 : ℚ) * b.M
 def chartFee (b : Bank) : ℚ := b.E * chartRate b ^ 2
 abbrev tariff := Koala7000.ProfileBanks.RankFour.tariff
 theorem bank_fee (b : Bank) : (b.zeroFee : ℚ) + 5 * chartFee b ≤ tariff :=
@@ -3217,10 +3212,10 @@ theorem exists_quotient_source (h e : ℕ) (hmin : originalFloor b ≤ h) (hmax 
     (hdeg : ∀ j, L.weightedTotalDegree (sourceWeights 131071 j) = b.relationBounds H j) :
     ∃ Q : Source F b, ¬ L ∣ Q.val ∧ ∀ i, ∃ R : Multipliers F b,
       D.shifted i Q.val - D.shifted i L * R.val ∈ restrictWeightedOrder contactWeight 4 := by
-  have hupper : H ≤ 34707 := by
-    have hh : h ≤ 34707 := hmax
+  have hupper : H ≤ 34805 := by
+    have hh : h ≤ 34805 := hmax
     omega
-  have hD : weightedCutoff = 717015 := rfl
+  have hD : weightedCutoff = 716819 := rfl
   have hfit : ∀ i, b.relationBounds H i ≤ sourceBounds weightedCutoff 5 b.s b.t i := by
     intro i
     cases b <;> fin_cases i <;>
@@ -3273,7 +3268,7 @@ open K1_11 (scalar_total_weight_le)
 open P2_4At7000 (asContactData bank_cancel contact_order_one_mem)
 variable {u : Words} {deleted : Finset I} {P : Puncture deleted} {b : Bank} {H : ℕ}
     (D : ContactInput u P b H)
-private theorem relation_on_support (hH : H ≤ 34707) (Q Q' : Polynomial K)
+private theorem relation_on_support (hH : H ≤ 34805) (Q Q' : Polynomial K)
     (hQ : Q.natDegree ≤ 131071) (hQ' : Q'.natDegree ≤ 131071)
     (s t : K) (S : Finset (Fin P.N)) (hS : agreement ≤ S.card) (hc : correctOn u P Q Q' s t S) :
     aeval (decoderImages Q Q' s t) D.L = 0 := by
@@ -3289,7 +3284,7 @@ private theorem relation_on_support (hH : H ≤ 34707) (Q Q' : Polynomial K)
   · have hdeg : D.L.weightedTotalDegree (sourceWeights 131071 0) ≤ 131071+H :=
       le_of_eq (D.degrees 0)
     have hd := decoder_eval_degree 131071 (131071+H) D.L hdeg Q Q' hQ hQ' s t
-    change 179254 ≤ S.card at hS
+    change 179205 ≤ S.card at hS
     omega
 theorem exists_two_decoder_source (h : ℕ) (hmin : originalFloor b ≤ h) (hmax : h ≤ heightCap)
     (hH : H + deleted.card = h) :
@@ -3300,7 +3295,7 @@ theorem exists_two_decoder_source (h : ℕ) (hmin : originalFloor b ≤ h) (hmax
   obtain ⟨G, hnot, hnode⟩ := exists_quotient_source (asContactData D) h deleted.card hmin hmax hH P.size D.degrees
   refine ⟨G, hnot, ?_⟩
   intro Q Q' hQ hQ' s t S hS hc
-  have hmax' : h ≤ 34707 := hmax
+  have hmax' : h ≤ 34805 := hmax
   have hrel := relation_on_support D (by omega) Q Q' hQ hQ' s t S hS hc
   apply eq_zero_of_many_contacts S P.nodes nodes_injective 4
   · intro i hi
@@ -3309,8 +3304,8 @@ theorem exists_two_decoder_source (h : ℕ) (hmin : originalFloor b ≤ h) (hmax
       (hc i hi).1 (hc i hi).2 hrel hR
   · have hd := decoder_eval_degree 131071 weightedCutoff G.val
       ((mem_filtered _ _ _).mp G.property 0) Q Q' hQ hQ' s t
-    change _ ≤ 717015 at hd
-    change 179254 ≤ S.card at hS
+    change _ ≤ 716819 at hd
+    change 179205 ≤ S.card at hS
     omega
 def SupportAt {u : Words} {deleted : Finset I} {Γ : Finset K} (F : Marks u deleted Γ) : Prop :=
   ∀ γ (hγ : γ ∈ Γ), agreement ≤ (F.mark γ hγ).support.card
@@ -3355,7 +3350,7 @@ theorem exists_annihilator {u : Words} {deleted : Finset I} {P : Puncture delete
   have hd' : (M.decoder.map twist).natDegree ≤ 131071 :=
     Polynomial.natDegree_map_le.trans hd
   have hcorrect := correctOn_mark P M
-  have hmax' : h ≤ 34707 := hmax
+  have hmax' : h ≤ 34805 := hmax
   have hrel := relation_on_support C (by omega) _ _ hd hd' γ (γ ^ p) S hS hcorrect
   exact scalarEliminant_annihilates weightedCutoff 131071 5 b.s b.t G.val C.L G.property
     C.numerator C.denominator C.linear _ _ γ (γ^p) hrel
@@ -3377,7 +3372,7 @@ open K1_11 (ncard_inter_filter surface_count_with_terminal)
 variable {u : Words} {deleted : Finset I} {P : Puncture deleted}
   {Γ Λ : Finset K} {F : Marks u deleted Γ} {b : Bank}
 private theorem chart_agreements (chart : TaylorChart u P F b Λ) (hF : SupportAt F) (γ : K) (hγ : γ ∈ Λ) :
-    179254 ≤ {i | MvPolynomial.eval (chart.point γ) (nodeCut u P chart.numerator chart.denominator i) = 0}.ncard := by
+    179205 ≤ {i | MvPolynomial.eval (chart.point γ) (nodeCut u P chart.numerator chart.denominator i) = 0}.ncard := by
   let M := F.mark γ (chart.subset hγ)
   have hsub : (indexedSupport P M.support : Set (Fin P.N)) ⊆
       {i | MvPolynomial.eval (chart.point γ) (nodeCut u P chart.numerator chart.denominator i) = 0} := by
@@ -3404,17 +3399,17 @@ theorem chart_count {u : Words} {deleted : Finset I} {P : Puncture deleted}
   have hcard : S.card = Λ.card := Finset.card_image_of_injOn hinj
   let cuts := nodeCut u P chart.numerator chart.denominator
   have hratio (m : ℕ) (hm : m < 131072) :
-      (((Fintype.card (Fin P.N) - m) * b.M : ℕ) : ℚ) ≤ R * ((179254 - m : ℕ) : ℚ) := by
-    have hnat : (P.N - m) * 48183 ≤ 131073 * (179254 - m) := by omega
-    have hrat : ((P.N - m : ℕ) : ℚ) * 48183 ≤ 131073 * ((179254 - m : ℕ) : ℚ) := by
+      (((Fintype.card (Fin P.N) - m) * b.M : ℕ) : ℚ) ≤ R * ((179205 - m : ℕ) : ℚ) := by
+    have hnat : (P.N - m) * 48134 ≤ 131073 * (179205 - m) := by omega
+    have hrat : ((P.N - m : ℕ) : ℚ) * 48134 ≤ 131073 * ((179205 - m : ℕ) : ℚ) := by
       exact_mod_cast hnat
-    have hh : ((P.N - m : ℕ) : ℚ) ≤ (131073/48183 : ℚ) * ((179254 - m : ℕ) : ℚ) := by
+    have hh : ((P.N - m : ℕ) : ℚ) ≤ (131073/48134 : ℚ) * ((179205 - m : ℕ) : ℚ) := by
       linarith
     rw [Fintype.card_fin, Nat.cast_mul]
     exact (mul_le_mul_of_nonneg_right hh (by positivity : 0 ≤ (b.M : ℚ))).trans_eq (by dsimp [R, chartRate]; ring)
   rw [← hcard]
   refine surface_count_with_terminal chart.equation chart.denominator chart.equation_ne cuts
-    (L := 131072) (A := 179254) (by decide) chart.equation_degree chart.cut_degree hR hratio S
+    (L := 131072) (A := 179205) (by decide) chart.equation_degree chart.cut_degree hR hratio S
     (fun x hx => ?_) (fun x hx => ?_) (fun J hJ => ?_)
   · obtain ⟨γ, hγ, rfl⟩ := Finset.mem_image.mp hx
     exact ⟨chart.on_equation γ hγ, chart.regular γ hγ⟩
@@ -3708,9 +3703,9 @@ open K1_11_2_1 (divide_plane planeLocator degreeOf_le_of_dvd omits_of_dvd native
 open Front7000_4 (degree_lt_of_product)
 private theorem seed_degree_lt {h d : ℕ} (hmax : h ≤ heightCap)
     (hd : (L - h) * d ≤ L) : d < p := by
-  have hh : h ≤ 34707 := hmax
+  have hh : h ≤ 34805 := hmax
   have hd' : d < 4 := degree_lt_of_product _ _ 4 _ hd (by
-    change 48182 < (48182 - h) * 4
+    change 48133 < (48133 - h) * 4
     omega)
   exact hd'.trans_le (by change 4 ≤ 2130706433; decide)
 private theorem reduced_relPrime {u : Words} {T : TwoActive u} {R : Relation T}
@@ -3740,8 +3735,8 @@ private theorem reduced_relPrime {u : Words} {T : TwoActive u} {R : Relation T}
     (rename (![3, 4] : Fin 2 → Fin 5))
 theorem proof : Front7000_4.c2 := by
   intro u T R D hmax A
-  have hhcap : T.height ≤ 34707 := hmax
-  have hh : T.height ≤ L := hhcap.trans (by decide : 34707 ≤ 48182)
+  have hhcap : T.height ≤ 34805 := hmax
+  have hh : T.height ≤ L := hhcap.trans (by decide : 34805 ≤ 48133)
   have hASU := seed_degree_lt hmax (A.bounds.1.trans hh)
   have hASV := seed_degree_lt hmax A.bounds.2.2.1
   obtain ⟨U, hfU, hU, hgU⟩ := divide_plane (fixedNodes R) A.U D.U A.content D.U_ne
@@ -3954,10 +3949,10 @@ open Front7000
 /-- Complete Rank 1..4 specialization at `A = 179,643`, `H = 33,929`. -/
 theorem rank_direction_step :
     ∀ (u : P1.Words) (Γ : Finset P1.K),
-      (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt 179254 u γ)) →
-      Γ.card ≤ 274583189515520169 ∨
+      (∀ γ ∈ Γ, Nonempty (P1.BadMarkAt 179205 u γ)) →
+      Γ.card ≤ 274450790457547347 ∨
         ∃ (D : Finset P1.I) (F : Koala7000Direction.Direction u D) (N : Finset P1.K),
-          N ⊆ Γ ∧ Γ.card ≤ N.card + 73950428218313 ∧
+          N ⊆ Γ ∧ Γ.card ≤ N.card + 74159237448698 ∧
           ∀ γ ∈ N, ∃ m : Koala7000Front.BadMark u γ, Disjoint m.support D := by
   intro u Γ hΓ
   rcases Front7000.rank_step_of_children
