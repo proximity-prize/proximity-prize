@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Four-Cap Mode-1 Two-Donor Decoupled Cascade (`CascadePair7014.lean`)
 
-Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.19` bits
-(`T = 179254`, `H = 34707`, `976 ≤ M.overhead ≤ 3517`), using:
+Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.20` bits
+(`T = 179244`, `H = 34727`, `1401 ≤ M.overhead ≤ 3539`), using:
 
 1. Four-cap intersection combinatorics (`Koala7014.Bezout4Cap`: `Cap4`, `Class4`, `Chamber4`,
    `env4`, `M4`, `I4`, `mixedDeg4`, `curveDeg4`, `deg4Cap`, `HasCap4`) and 5-coordinate axis
@@ -1411,33 +1411,33 @@ lemma Kcost1_mono_k {kM k : ℕ} {L0 : Cap4} (hk : kM ≤ k)
   have hsub : 40000 * D * (D + n1) + n1 * n1 - 1 = 40000 * D * (D + n1) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 
-lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134588) (hk : kM ≤ k) :
+lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134610) (hk : kM ≤ k) :
     Cstat kM ≤ Cstat k := by
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 179254 := rfl
-    have hdiff : n7000 - T7000 = 82890 := by decide
+    have hT : T7000 = 179244 := rfl
+    have hdiff : n7000 - T7000 = 82900 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 44666 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 44634 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44666 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44634 := by
         rw [hdiff]
-        have h1 : 2 * kM * 82890 + 89332 ≤ 4 * kM * 44666 := by
-          have hA : 2 * kM * 82890 = 165780 * kM := by ring
-          have hB : 4 * kM * 44666 = 178664 * kM := by ring
+        have h1 : 2 * kM * 82900 + 89268 ≤ 4 * kM * 44634 := by
+          have hA : 2 * kM * 82900 = 165800 * kM := by ring
+          have hB : 4 * kM * 44634 = 178536 * kM := by ring
           rw [hA, hB]
-          have hC : 89332 ≤ 12884 * kM :=
-            le_trans (by decide : 89332 ≤ 12884 * 131071) (Nat.mul_le_mul_left 12884 hkM_lo)
-          calc 165780 * kM + 89332 ≤ 165780 * kM + 12884 * kM := Nat.add_le_add_left hC _
-            _ = 178664 * kM := by ring
-        have h2 : (4 * kM - 2) * 44666 + 89332 = 4 * kM * 44666 := by
-          calc (4 * kM - 2) * 44666 + 89332
-              = (4 * kM - 2) * 44666 + 2 * 44666 := rfl
-            _ = (4 * kM - 2 + 2) * 44666 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 44666 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 89268 ≤ 12736 * kM :=
+            le_trans (by decide : 89268 ≤ 12736 * 131071) (Nat.mul_le_mul_left 12736 hkM_lo)
+          calc 165800 * kM + 89268 ≤ 165800 * kM + 12736 * kM := Nat.add_le_add_left hC _
+            _ = 178536 * kM := by ring
+        have h2 : (4 * kM - 2) * 44634 + 89268 = 4 * kM * 44634 := by
+          calc (4 * kM - 2) * 44634 + 89268
+              = (4 * kM - 2) * 44634 + 2 * 44634 := rfl
+            _ = (4 * kM - 2 + 2) * 44634 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 44634 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1446,21 +1446,21 @@ lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 1345
     omega
   rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk) (le_max_left _ _)
 
-lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134588) :
+lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134610) :
     cpConst kM ≤ cpConst k := by
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 179254 := rfl
-    have hdiff : n7000 - T7000 = 82890 := by decide
+    have hT : T7000 = 179244 := rfl
+    have hdiff : n7000 - T7000 = 82900 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 44666 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 44634 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44666 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44634 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 82890 (show 2 * kM + 8 ≤ 2 * 134588 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 82900 (show 2 * kM + 8 ≤ 2 * 134610 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega
@@ -1472,8 +1472,8 @@ lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134588) :
 Bounds `(Γ_pair.card : ℚ)` directly by `pairCostQ k x y xbar ybar C0 B0 g0 C1 B1 g1` for ANY
 actual classes `x ≤ xbar`, `y ≤ ybar` in `Chamber4` (with NO `u_y ≥ 1` restriction on `y`, so
 Stage-1 reverse assignment cofactors with arbitrary `qHat X_*` apply directly). -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3517)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1401 ≤ M.overhead) (hhi : M.overhead ≤ 3539)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -2601,8 +2601,8 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K
 
 /-- **Standard Stage-`s` 4-Cap Mode-1 Pair Bound (`cascade_pair_bound`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i : Fin 5, pairRatesNat k xbar ybar ... i * coord5 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3517)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1401 ≤ M.overhead) (hhi : M.overhead ≤ 3539)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -2640,8 +2640,8 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
 /-- **Stage-1 Bilinear Matrix 4-Cap Mode-1 Pair Bound (`cascade_pair_bound_mat`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i, (∑ j, pairMatInt k xbar ybar ... i j * coord5 y j) * coord5 x i`
 for any actual partner class `y ≤ ybar` (used by Stage-1 reverse cofactor assignment). -/
-theorem cascade_pair_bound_mat {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3517)
+theorem cascade_pair_bound_mat {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 1401 ≤ M.overhead) (hhi : M.overhead ≤ 3539)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

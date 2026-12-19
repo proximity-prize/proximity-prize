@@ -1,8 +1,23 @@
 import ProximityPrize.SubmissionLower.AdaptiveMiddle
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_00
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_01
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_02
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_03
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_04
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_05
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_06
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_07
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_08
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_09
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_10
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_11
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_12
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_13
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20_14
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 64000000
+set_option maxHeartbeats 128000000
 set_option maxRecDepth 24000
 
 namespace Koala7014.MiddleWindowCerts
@@ -12,156 +27,985 @@ open Koala7014.Bezout4Cap (Cap4 Chamber4 leCap4 addCap4 cap4OfRow)
 open Koala7014.ReverseCheck
 
 /- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
-jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.19 cover separately
+jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.20 cover separately
 budgets static content and the remaining moving degrees. -/
 
-private def moving_w20_0 := movingWindow win20 (46, 14, 6, 14) (138, 44, 21, 44)
-
-private def data_w20_0 : FastRevData :=
-  { B := 340660200988818902, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 688330915829416, c11 := 73989836484447, c12 := 680607022334927, c13 := 2929305448384403, c14 := 624146497, m00 := 0, m01 := 147018743945, m02 := 2362935425786, m03 := 11772063538585, m04 := 1458167, m10 := 147018743945, m11 := -57376717148524, m12 := 0, m13 := 57229698404580, m14 := 33, m20 := 2362935425786, m21 := 0, m22 := -140366459312113, m23 := 69001761943165, m24 := 1594798, m30 := 11772063538585, m31 := 57229698404580, m32 := 69001761943165, m33 := -69001761943164, m34 := 6487056, m40 := 1458167, m41 := 33, m42 := 1594798, m43 := 6487056, m44 := 0, e0 := 164821965245807, e1 := 0, e2 := 228494167187588, e3 := 502261134905171, e4 := 137141049, EB := 10046095956726711, p0 := ⟨0, 83, 58356971613736, 61, 91489792196920, 51, 101339917879698, 44, 110638954735281, 40, 106513916986724, 36, 137451324667401, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 34960830445654, 7, 256448303931781, 6, 55002315100780, 5, 0, 5, 188987523013889, 5, 0, 4⟩, p3 := ⟨0, 26, 380656059931024, 19, 351957926471365, 16, 372022552556123, 14, 481115640196497, 12, 647739244572160, 11, 389218380284791, 11, 0, 10⟩ }
-
-private def tight_w20_0 : FastRevData :=
-  { B := 340660200988818902, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 688330915829416, c11 := 73989836484447, c12 := 680607022334927, c13 := 2929305448384403, c14 := 624146497, m00 := 0, m01 := 147018743945, m02 := 2541987314882, m03 := 10530172045053, m04 := 1299276, m10 := 147018743945, m11 := -57977949587844, m12 := 0, m13 := 57830930843900, m14 := 33, m20 := 2541987314882, m21 := 0, m22 := -139264193092786, m23 := 68361102888953, m24 := 1653545, m30 := 10530172045053, m31 := 57830930843900, m32 := 68361102888953, m33 := -68361102888952, m34 := 6068893, m40 := 1299276, m41 := 33, m42 := 1653545, m43 := 6068893, m44 := 0, e0 := 164821965245807, e1 := 0, e2 := 228494167187588, e3 := 502261134905171, e4 := 137141049, EB := 10046095956726711, p0 := ⟨0, 83, 58356971613736, 61, 91489792196920, 51, 101339917879698, 44, 110638954735281, 40, 106513916986724, 36, 137451324667401, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 34960830445654, 7, 256448303931781, 6, 55002315100780, 5, 0, 5, 188987523013889, 5, 0, 4⟩, p3 := ⟨0, 26, 380656059931024, 19, 351957926471365, 16, 372022552556123, 14, 481115640196497, 12, 647739244572160, 11, 389218380284791, 11, 0, 10⟩ }
-
-private theorem hdata_w20_0 : mkFastRevData { moving_w20_0 with tight := false } = data_w20_0 := by decide +kernel
-
-private theorem htight_w20_0 : mkFastRevData { moving_w20_0 with tight := true } = tight_w20_0 := by decide +kernel
-
-private theorem guards_w20_0_ok : reverseGuardsBool moving_w20_0 = true := by decide +kernel
-
-private theorem rev_w20_0_lo :
-    checkBoxFuel data_w20_0 285253056863242987 23 0 data_w20_0.u1d 0 data_w20_0.u1t 0 (cutLevel moving_w20_0 - 1) 0 data_w20_0.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_0_hi :
-    checkBoxFuel tight_w20_0 285253056863242987 23 0 tight_w20_0.u1d 0 tight_w20_0.u1t (cutLevel moving_w20_0) tight_w20_0.u1u 0 tight_w20_0.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_0_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
-    (hle : leCap4 Xstar (curOfOnes moving_w20_0.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w20_0 Xstar) Xstar ≤ 285253056863242987 :=
-  reverse_check_cut (W := moving_w20_0) hdata_w20_0 htight_w20_0 rev_w20_0_lo rev_w20_0_hi hch hle
-
-private def moving_w20_1 := movingWindow (reuseWindow win20) (52, 11, 5, 11) (52, 11, 5, 11)
-
-private def data_w20_1 : FastRevData :=
-  { B := 315466981015868576, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 660683073834973, c11 := 97427115845655, c12 := 666027100796975, c13 := 2979292024487874, c14 := 129990287, m00 := 0, m01 := 304691020061, m02 := 2087656085072, m03 := 11221239118051, m04 := 252579, m10 := 304691020061, m11 := -62997028962223, m12 := 0, m13 := 62692337942163, m14 := 42, m20 := 2087656085072, m21 := 0, m22 := -149914810205498, m23 := 73913577060214, m24 := 313114, m30 := 11221239118051, m31 := 62692337942163, m32 := 73913577060214, m33 := -73913577060213, m34 := 1519724, m40 := 252579, m41 := 42, m42 := 313114, m43 := 1519724, m44 := 0, e0 := 158358034847649, e1 := 0, e2 := 227132003857027, e3 := 502679290938399, e4 := 29524333, EB := 9932600766030197, p0 := ⟨0, 83, 52534799329278, 61, 88246973976929, 51, 98338716923202, 44, 107337793223981, 40, 103552522948369, 36, 134322354208849, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 22480600542526, 7, 261421620011826, 6, 51001890049321, 5, 0, 5, 185433443536947, 5, 0, 4⟩, p3 := ⟨2678357880815, 26, 397381429809982, 19, 361102400216201, 16, 374776761899031, 14, 489861187133874, 12, 653707873714895, 11, 395183782925378, 11, 0, 10⟩ }
-
-private def tight_w20_1 : FastRevData :=
-  { B := 315466981015868576, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 660683073834973, c11 := 97427115845655, c12 := 666027100796975, c13 := 2979292024487874, c14 := 129990287, m00 := 0, m01 := 304691020061, m02 := 2268161067882, m03 := 9981293296702, m04 := 224437, m10 := 304691020061, m11 := -63584198571717, m12 := 0, m13 := 63279507551657, m14 := 42, m20 := 2268161067882, m21 := 0, m22 := -148789762764596, m23 := 73260800848358, m24 := 330416, m30 := 9981293296702, m31 := 63279507551657, m32 := 73260800848358, m33 := -73260800848357, m34 := 1400189, m40 := 224437, m41 := 42, m42 := 330416, m43 := 1400189, m44 := 0, e0 := 158358034847649, e1 := 0, e2 := 227132003857027, e3 := 502679290938399, e4 := 29524333, EB := 9932600766030197, p0 := ⟨0, 83, 52534799329278, 61, 88246973976929, 51, 98338716923202, 44, 107337793223981, 40, 103552522948369, 36, 134322354208849, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 22480600542526, 7, 261421620011826, 6, 51001890049321, 5, 0, 5, 185433443536947, 5, 0, 4⟩, p3 := ⟨2678357880815, 26, 397381429809982, 19, 361102400216201, 16, 374776761899031, 14, 489861187133874, 12, 653707873714895, 11, 395183782925378, 11, 0, 10⟩ }
-
-private theorem hdata_w20_1 : mkFastRevData { moving_w20_1 with tight := false } = data_w20_1 := by decide +kernel
-
-private theorem htight_w20_1 : mkFastRevData { moving_w20_1 with tight := true } = tight_w20_1 := by decide +kernel
-
-private theorem guards_w20_1_ok : reverseGuardsBool moving_w20_1 = true := by decide +kernel
-
-private theorem rev_w20_1_lo :
-    checkBoxFuel data_w20_1 260567787628541871 23 0 data_w20_1.u1d 0 data_w20_1.u1t 0 (cutLevel moving_w20_1 - 1) 0 data_w20_1.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_1_hi :
-    checkBoxFuel tight_w20_1 260567787628541871 23 0 tight_w20_1.u1d 0 tight_w20_1.u1t (cutLevel moving_w20_1) tight_w20_1.u1u 0 tight_w20_1.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_1_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
-    (hle : leCap4 Xstar (curOfOnes moving_w20_1.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w20_1 Xstar) Xstar ≤ 260567787628541871 :=
-  reverse_check_cut (W := moving_w20_1) hdata_w20_1 htight_w20_1 rev_w20_1_lo rev_w20_1_hi hch hle
-
-private def moving_w20_2 := movingWindow (reuseWindow win20) (43, 10, 5, 10) (43, 10, 5, 10)
-
-private def data_w20_2 : FastRevData :=
-  { B := 303844183375179531, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 646704525638441, c11 := 93125840883394, c12 := 569706066319980, c13 := 2876851037710548, c14 := 111553335, m00 := 0, m01 := 304691020061, m02 := 1561742276175, m03 := 11195659979298, m04 := 228613, m10 := 304691020061, m11 := -58695754307874, m12 := 0, m13 := 58391063287814, m14 := 34, m20 := 1561742276175, m21 := 0, m22 := -140735188810397, m23 := 69586723267112, m24 := 131123, m30 := 11195659979298, m31 := 58391063287814, m32 := 69586723267112, m33 := -69586723267111, m34 := 1329339, m40 := 228613, m41 := 34, m42 := 131123, m43 := 1329339, m44 := 0, e0 := 156265756551974, e1 := 0, e2 := 215796927534222, e3 := 487942430806238, e4 := 25399418, EB := 9700254918897334, p0 := ⟨0, 83, 49457037050550, 61, 86472184499609, 51, 97042481856238, 44, 105475144687888, 40, 101679873304815, 36, 132895405581562, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 0, 7, 242106970369202, 6, 43309935036507, 5, 0, 5, 164972792942243, 5, 0, 4⟩, p3 := ⟨0, 26, 371119881453859, 19, 347716260499260, 16, 365364731050316, 14, 475888407794170, 12, 639202582547874, 11, 385452736496671, 11, 0, 10⟩ }
-
-private def tight_w20_2 : FastRevData :=
-  { B := 303844183375179531, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 76203, u1d := 83, u1t := 26, u1u := 12, u1w := 26, u9d := 32, u9t := 10, u9u := 4, u9w := 10, u9a := 398, q1d := 166, q1t := 52, q1u := 24, q1w := 53, A1 := 38489, b00 := 76079070194400, b01 := 0, b02 := 70137657093504, b03 := 330183164643696, b04 := 0, c10 := 646704525638441, c11 := 93125840883394, c12 := 569706066319980, c13 := 2876851037710548, c14 := 111553335, m00 := 0, m01 := 304691020061, m02 := 1743325396778, m03 := 9959212779009, m04 := 203300, m10 := 304691020061, m11 := -59294623630062, m12 := 0, m13 := 58989932610002, m14 := 34, m20 := 1743325396778, m21 := 0, m22 := -139641616174798, m23 := 68949145389011, m24 := 146368, m30 := 9959212779009, m31 := 58989932610002, m32 := 68949145389011, m33 := -68949145389010, m34 := 1232144, m40 := 203300, m41 := 34, m42 := 146368, m43 := 1232144, m44 := 0, e0 := 156265756551974, e1 := 0, e2 := 215796927534222, e3 := 487942430806238, e4 := 25399418, EB := 9700254918897334, p0 := ⟨0, 83, 49457037050550, 61, 86472184499609, 51, 97042481856238, 44, 105475144687888, 40, 101679873304815, 36, 132895405581562, 34, 0, 32⟩, p1 := ⟨0, 26, 0, 19, 0, 16, 0, 14, 0, 12, 0, 11, 0, 11, 0, 10⟩, p2 := ⟨0, 12, 0, 9, 0, 7, 242106970369202, 6, 43309935036507, 5, 0, 5, 164972792942243, 5, 0, 4⟩, p3 := ⟨0, 26, 371119881453859, 19, 347716260499260, 16, 365364731050316, 14, 475888407794170, 12, 639202582547874, 11, 385452736496671, 11, 0, 10⟩ }
-
-private theorem hdata_w20_2 : mkFastRevData { moving_w20_2 with tight := false } = data_w20_2 := by decide +kernel
-
-private theorem htight_w20_2 : mkFastRevData { moving_w20_2 with tight := true } = tight_w20_2 := by decide +kernel
-
-private theorem guards_w20_2_ok : reverseGuardsBool moving_w20_2 = true := by decide +kernel
-
-private theorem rev_w20_2_lo :
-    checkBoxFuel data_w20_2 250941821931097325 23 0 data_w20_2.u1d 0 data_w20_2.u1t 0 (cutLevel moving_w20_2 - 1) 0 data_w20_2.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_2_hi :
-    checkBoxFuel tight_w20_2 250941821931097325 23 0 tight_w20_2.u1d 0 tight_w20_2.u1t (cutLevel moving_w20_2) tight_w20_2.u1u 0 tight_w20_2.u1w = true := by
-  decide +kernel
-
-private theorem rev_w20_2_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
-    (hle : leCap4 Xstar (curOfOnes moving_w20_2.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w20_2 Xstar) Xstar ≤ 250941821931097325 :=
-  reverse_check_cut (W := moving_w20_2) hdata_w20_2 htight_w20_2 rev_w20_2_lo rev_w20_2_hi hch hle
-
-theorem price_w20 : AdaptiveCover win20 274473304723012459 := by
+theorem price_w20 : AdaptiveCover win20 274453460353445415 := by
   intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  change leCap4 (addCap4 s₀ m₀) (46, 14, 6, 14) at h₀
-  change leCap4 (addCap4 s₁ m₁) (138, 44, 21, 44) at h₁
+  change leCap4 (addCap4 s₀ m₀) (44, 12, 5, 12) at h₀
+  change leCap4 (addCap4 s₁ m₁) (170, 55, 25, 55) at h₁
   simp only [Chamber4, leCap4, addCap4] at hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  by_cases h0_0 : s₁.1 ≤ 85
+  by_cases h_0 : s₁.1 ≤ 42
   · left
-    refine ⟨(46, 14, 6, 14), (138, 44, 21, 44), (46, 14, 6, 14), (85, 44, 21, 44),
-      285253056863242987, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+    refine ⟨(44, 12, 5, 12), (170, 55, 25, 55), (44, 12, 5, 12), (42, 42, 25, 55),
+      316042687225829615, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
       by decide +kernel, guards_w20_0_ok, fun hch hle => rev_w20_0_ok hch hle⟩
     · simp only [leCap4]; omega
     · simp only [leCap4]; omega
-    · change leCap4 m₀ (46, 14, 6, 14)
+    · change leCap4 m₀ (44, 12, 5, 12)
       simp only [leCap4]; omega
-    · change leCap4 m₁ (138, 44, 21, 44)
+    · change leCap4 m₁ (170, 55, 25, 55)
       simp only [leCap4]; omega
     · unfold Chamber4; decide
     · unfold Chamber4; decide
-  by_cases h0_1 : s₁.2.2.2 ≤ 32
+  by_cases h_1 : s₁.2.2.2 ≤ 16
   · left
-    refine ⟨(46, 14, 6, 14), (138, 44, 21, 44), (46, 14, 6, 14), (138, 32, 16, 32),
-      285253056863242987, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w20_0_ok, fun hch hle => rev_w20_0_ok hch hle⟩
-    · simp only [leCap4]; omega
-    · simp only [leCap4]; omega
-    · change leCap4 m₀ (46, 14, 6, 14)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (138, 44, 21, 44)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  by_cases h1_0 : s₁.1 ≤ 94
-  · right
-    refine ⟨(52, 11, 5, 11), (52, 11, 5, 11), (0, 0, 0, 0), (94, 44, 21, 44),
-      260567787628541871, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+    refine ⟨(44, 12, 5, 12), (127, 55, 25, 55), (44, 12, 5, 12), (170, 16, 8, 16),
+      302397516518199090, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
       by decide +kernel, guards_w20_1_ok, fun hch hle => rev_w20_1_ok hch hle⟩
+    · simp only [leCap4]; omega
+    · simp only [leCap4]; omega
+    · change leCap4 m₀ (44, 12, 5, 12)
+      simp only [leCap4]; omega
+    · change leCap4 m₁ (127, 55, 25, 55)
+      simp only [leCap4]; omega
+    · unfold Chamber4; decide
+    · unfold Chamber4; decide
+  by_cases h_2 : s₁.1 ≤ 74
+  · left
+    refine ⟨(44, 12, 5, 12), (127, 38, 19, 38), (44, 12, 5, 12), (74, 55, 25, 55),
+      276242126737590450, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_2_ok, fun hch hle => rev_w20_2_ok hch hle⟩
+    · simp only [leCap4]; omega
+    · simp only [leCap4]; omega
+    · change leCap4 m₀ (44, 12, 5, 12)
+      simp only [leCap4]; omega
+    · change leCap4 m₁ (127, 38, 19, 38)
+      simp only [leCap4]; omega
+    · unfold Chamber4; decide
+    · unfold Chamber4; decide
+  by_cases h_3 : s₁.2.2.2 ≤ 30
+  · left
+    refine ⟨(44, 12, 5, 12), (95, 38, 19, 38), (44, 12, 5, 12), (170, 30, 15, 30),
+      271218378734495730, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_3_ok, fun hch hle => rev_w20_3_ok hch hle⟩
+    · simp only [leCap4]; omega
+    · simp only [leCap4]; omega
+    · change leCap4 m₀ (44, 12, 5, 12)
+      simp only [leCap4]; omega
+    · change leCap4 m₁ (95, 38, 19, 38)
+      simp only [leCap4]; omega
+    · unfold Chamber4; decide
+    · unfold Chamber4; decide
+  by_cases h_4 : s₁.1 ≤ 99
+  · left
+    refine ⟨(44, 12, 5, 12), (95, 24, 12, 24), (44, 12, 5, 12), (99, 55, 25, 55),
+      256330718949755615, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_4_ok, fun hch hle => rev_w20_4_ok hch hle⟩
+    · simp only [leCap4]; omega
+    · simp only [leCap4]; omega
+    · change leCap4 m₀ (44, 12, 5, 12)
+      simp only [leCap4]; omega
+    · change leCap4 m₁ (95, 24, 12, 24)
+      simp only [leCap4]; omega
+    · unfold Chamber4; decide
+    · unfold Chamber4; decide
+  by_cases h_5 : s₁.2.2.2 ≤ 37
+  · left
+    refine ⟨(44, 12, 5, 12), (70, 24, 12, 24), (44, 12, 5, 12), (170, 37, 18, 37),
+      255553140441645975, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_5_ok, fun hch hle => rev_w20_5_ok hch hle⟩
+    · simp only [leCap4]; omega
+    · simp only [leCap4]; omega
+    · change leCap4 m₀ (44, 12, 5, 12)
+      simp only [leCap4]; omega
+    · change leCap4 m₁ (70, 24, 12, 24)
+      simp only [leCap4]; omega
+    · unfold Chamber4; decide
+    · unfold Chamber4; decide
+  by_cases h_6 : s₁.2.2.2 ≤ 46
+  · by_cases h_7 : s₁.1 ≤ 127
+    · left
+      refine ⟨(44, 12, 5, 12), (70, 17, 8, 17), (44, 12, 5, 12), (127, 46, 23, 46),
+        252453760454707500, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+        by decide +kernel, guards_w20_6_ok, fun hch hle => rev_w20_6_ok hch hle⟩
+      · simp only [leCap4]; omega
+      · simp only [leCap4]; omega
+      · change leCap4 m₀ (44, 12, 5, 12)
+        simp only [leCap4]; omega
+      · change leCap4 m₁ (70, 17, 8, 17)
+        simp only [leCap4]; omega
+      · unfold Chamber4; decide
+      · unfold Chamber4; decide
+    by_cases h_8 : s₁.1 ≤ 163
+    · by_cases h_9 : s₁.2.2.2 ≤ 39
+      · left
+        refine ⟨(44, 12, 5, 12), (42, 17, 8, 17), (44, 12, 5, 12), (163, 39, 19, 39),
+          251788386570142420, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w20_7_ok, fun hch hle => rev_w20_7_ok hch hle⟩
+        · simp only [leCap4]; omega
+        · simp only [leCap4]; omega
+        · change leCap4 m₀ (44, 12, 5, 12)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (42, 17, 8, 17)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      by_cases h_10 : s₁.2.2.2 ≤ 43
+      · by_cases h_11 : s₁.1 ≤ 141
+        · left
+          refine ⟨(44, 12, 5, 12), (42, 15, 7, 15), (44, 12, 5, 12), (141, 43, 21, 43),
+            251284364947378500, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_8_ok, fun hch hle => rev_w20_8_ok hch hle⟩
+          · simp only [leCap4]; omega
+          · simp only [leCap4]; omega
+          · change leCap4 m₀ (44, 12, 5, 12)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (42, 15, 7, 15)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        by_cases h_12 : s₁.1 ≤ 152
+        · by_cases h_13 : s₁.2.2.2 ≤ 41
+          · left
+            refine ⟨(44, 12, 5, 12), (28, 15, 7, 15), (44, 12, 5, 12), (152, 41, 20, 41),
+              250934284335908535, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_9_ok, fun hch hle => rev_w20_9_ok hch hle⟩
+            · simp only [leCap4]; omega
+            · simp only [leCap4]; omega
+            · change leCap4 m₀ (44, 12, 5, 12)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (28, 15, 7, 15)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          by_cases h_14 : s₁.1 ≤ 149
+          · by_cases h_15 : s₁.1 ≤ 148
+            · by_cases h_16 : s₁.2.2.2 ≤ 42
+              · by_cases h_17 : s₁.1 ≤ 146
+                · left
+                  refine ⟨(44, 12, 5, 12), (28, 13, 6, 13), (44, 12, 5, 12), (146, 42, 21, 42),
+                    250873402230574875, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_10_ok, fun hch hle => rev_w20_10_ok hch hle⟩
+                  · simp only [leCap4]; omega
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₀ (44, 12, 5, 12)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (28, 13, 6, 13)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                by_cases h_18 : s₁.1 ≤ 147
+                · right
+                  refine ⟨(23, 13, 6, 13), (23, 13, 6, 13), (0, 0, 0, 0), (147, 42, 21, 42),
+                    250891667166020710, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_11_ok, fun hch hle => rev_w20_11_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (23, 13, 6, 13)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (23, 13, 6, 13)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                right
+                refine ⟨(22, 13, 6, 13), (22, 13, 6, 13), (0, 0, 0, 0), (148, 42, 21, 42),
+                  250663355107381535, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_12_ok, fun hch hle => rev_w20_12_ok hch hle⟩
+                · exact Koala7014.Bezout4Cap.leCap4_refl _
+                · simp only [leCap4]; omega
+                · change leCap4 m₁ (22, 13, 6, 13)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (22, 13, 6, 13)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              by_cases h_19 : s₁.1 ≤ 144
+              · by_cases h_20 : s₁.1 ≤ 143
+                · by_cases h_21 : s₁.1 ≤ 142
+                  · by_cases h_22 : s₁.2.2.1 ≤ 20
+                    · left
+                      refine ⟨(44, 12, 5, 12), (28, 12, 6, 12), (44, 12, 5, 12), (142, 43, 20, 43),
+                        250692492959779995, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                        by decide +kernel, guards_w20_13_ok, fun hch hle => rev_w20_13_ok hch hle⟩
+                      · simp only [leCap4]; omega
+                      · simp only [leCap4]; omega
+                      · change leCap4 m₀ (44, 12, 5, 12)
+                        simp only [leCap4]; omega
+                      · change leCap4 m₁ (28, 12, 6, 12)
+                        simp only [leCap4]; omega
+                      · unfold Chamber4; decide
+                      · unfold Chamber4; decide
+                    right
+                    refine ⟨(28, 12, 4, 12), (28, 12, 4, 12), (0, 0, 0, 0), (142, 43, 21, 43),
+                      250855573300577915, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_14_ok, fun hch hle => rev_w20_14_ok hch hle⟩
+                    · exact Koala7014.Bezout4Cap.leCap4_refl _
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₁ (28, 12, 4, 12)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (28, 12, 4, 12)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(27, 12, 6, 12), (27, 12, 6, 12), (0, 0, 0, 0), (143, 43, 21, 43),
+                    250699886142799870, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_15_ok, fun hch hle => rev_w20_15_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (27, 12, 6, 12)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (27, 12, 6, 12)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                right
+                refine ⟨(26, 12, 6, 12), (26, 12, 6, 12), (0, 0, 0, 0), (144, 43, 21, 43),
+                  250467660162333295, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_16_ok, fun hch hle => rev_w20_16_ok hch hle⟩
+                · exact Koala7014.Bezout4Cap.leCap4_refl _
+                · simp only [leCap4]; omega
+                · change leCap4 m₁ (26, 12, 6, 12)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (26, 12, 6, 12)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              right
+              refine ⟨(25, 12, 6, 12), (25, 12, 6, 12), (0, 0, 0, 0), (148, 43, 21, 43),
+                249632690428922645, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_17_ok, fun hch hle => rev_w20_17_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (25, 12, 6, 12)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (25, 12, 6, 12)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(21, 13, 6, 13), (21, 13, 6, 13), (0, 0, 0, 0), (149, 43, 21, 43),
+              249366543673601590, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_18_ok, fun hch hle => rev_w20_18_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (21, 13, 6, 13)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (21, 13, 6, 13)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          right
+          refine ⟨(20, 13, 6, 13), (20, 13, 6, 13), (0, 0, 0, 0), (152, 43, 21, 43),
+            248727269964026615, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_19_ok, fun hch hle => rev_w20_19_ok hch hle⟩
+          · exact Koala7014.Bezout4Cap.leCap4_refl _
+          · simp only [leCap4]; omega
+          · change leCap4 m₁ (20, 13, 6, 13)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (20, 13, 6, 13)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        by_cases h_23 : s₁.2.2.2 ≤ 41
+        · by_cases h_24 : s₁.2.2.2 ≤ 40
+          · by_cases h_25 : s₁.1 ≤ 158
+            · left
+              refine ⟨(44, 12, 5, 12), (17, 15, 7, 15), (44, 12, 5, 12), (158, 40, 20, 40),
+                250679443459833570, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_20_ok, fun hch hle => rev_w20_20_ok hch hle⟩
+              · simp only [leCap4]; omega
+              · simp only [leCap4]; omega
+              · change leCap4 m₀ (44, 12, 5, 12)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (17, 15, 7, 15)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            by_cases h_26 : s₁.1 ≤ 162
+            · by_cases h_27 : s₀.2.2.2 ≤ 6
+              · by_cases h_28 : s₁.1 ≤ 161
+                · left
+                  refine ⟨(44, 12, 5, 12), (11, 11, 7, 15), (44, 6, 3, 6), (161, 40, 20, 40),
+                    250434025699171455, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_21_ok, fun hch hle => rev_w20_21_ok hch hle⟩
+                  · simp only [leCap4]; omega
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₀ (44, 12, 5, 12)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (11, 11, 7, 15)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                by_cases h_29 : s₀.2.2.2 ≤ 3
+                · by_cases h_30 : s₁.2.2.1 ≤ 19
+                  · left
+                    refine ⟨(44, 12, 5, 12), (8, 8, 7, 15), (44, 3, 1, 3), (162, 40, 19, 40),
+                      250392494466475235, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_22_ok, fun hch hle => rev_w20_22_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 12, 5, 12)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (8, 8, 7, 15)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(8, 8, 5, 13), (8, 8, 5, 13), (0, 0, 0, 0), (162, 40, 20, 40),
+                    249822584682056635, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_23_ok, fun hch hle => rev_w20_23_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (8, 8, 5, 13)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (8, 8, 5, 13)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                left
+                refine ⟨(44, 8, 4, 8), (8, 8, 7, 15), (44, 6, 3, 6), (162, 40, 20, 40),
+                  249907168742434595, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_24_ok, fun hch hle => rev_w20_24_ok hch hle⟩
+                · simp only [leCap4]; omega
+                · simp only [leCap4]; omega
+                · change leCap4 m₀ (44, 8, 4, 8)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (8, 8, 7, 15)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              left
+              refine ⟨(44, 5, 2, 5), (11, 11, 7, 15), (44, 12, 5, 12), (162, 40, 20, 40),
+                249372049328388410, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_25_ok, fun hch hle => rev_w20_25_ok hch hle⟩
+              · simp only [leCap4]; omega
+              · simp only [leCap4]; omega
+              · change leCap4 m₀ (44, 5, 2, 5)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (11, 11, 7, 15)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(7, 7, 7, 14), (7, 7, 7, 14), (0, 0, 0, 0), (163, 40, 20, 40),
+              249628048296262550, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_26_ok, fun hch hle => rev_w20_26_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (7, 7, 7, 14)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (7, 7, 7, 14)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          by_cases h_31 : s₁.1 ≤ 155
+          · right
+            refine ⟨(17, 14, 7, 14), (17, 14, 7, 14), (0, 0, 0, 0), (155, 41, 20, 41),
+              250313275489547030, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_27_ok, fun hch hle => rev_w20_27_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (17, 14, 7, 14)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (17, 14, 7, 14)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          right
+          refine ⟨(14, 14, 7, 14), (14, 14, 7, 14), (0, 0, 0, 0), (163, 41, 20, 41),
+            248724223531820720, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_28_ok, fun hch hle => rev_w20_28_ok hch hle⟩
+          · exact Koala7014.Bezout4Cap.leCap4_refl _
+          · simp only [leCap4]; omega
+          · change leCap4 m₁ (14, 14, 7, 14)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (14, 14, 7, 14)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        right
+        refine ⟨(17, 13, 6, 13), (17, 13, 6, 13), (0, 0, 0, 0), (163, 43, 21, 43),
+          246407619580150070, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w20_29_ok, fun hch hle => rev_w20_29_ok hch hle⟩
+        · exact Koala7014.Bezout4Cap.leCap4_refl _
+        · simp only [leCap4]; omega
+        · change leCap4 m₁ (17, 13, 6, 13)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (17, 13, 6, 13)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      by_cases h_32 : s₁.1 ≤ 148
+      · by_cases h_33 : s₁.1 ≤ 143
+        · by_cases h_34 : s₁.2.2.2 ≤ 45
+          · by_cases h_35 : s₁.1 ≤ 132
+            · left
+              refine ⟨(44, 12, 5, 12), (42, 11, 5, 11), (44, 12, 5, 12), (132, 45, 22, 45),
+                250834265920387635, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_30_ok, fun hch hle => rev_w20_30_ok hch hle⟩
+              · simp only [leCap4]; omega
+              · simp only [leCap4]; omega
+              · change leCap4 m₀ (44, 12, 5, 12)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (42, 11, 5, 11)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            by_cases h_36 : s₁.1 ≤ 140
+            · by_cases h_37 : s₁.1 ≤ 139
+              · by_cases h_38 : s₁.2.2.2 ≤ 44
+                · by_cases h_39 : s₁.1 ≤ 136
+                  · left
+                    refine ⟨(44, 12, 5, 12), (37, 11, 5, 11), (44, 12, 5, 12), (136, 44, 22, 44),
+                      250869490313048790, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_31_ok, fun hch hle => rev_w20_31_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 12, 5, 12)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (37, 11, 5, 11)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  by_cases h_40 : s₁.1 ≤ 137
+                  · by_cases h_41 : s₀.2.2.2 ≤ 6
+                    · left
+                      refine ⟨(44, 12, 5, 12), (33, 11, 5, 11), (44, 6, 3, 6), (137, 44, 22, 44),
+                        251024742034428055, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                        by decide +kernel, guards_w20_32_ok, fun hch hle => rev_w20_32_ok hch hle⟩
+                      · simp only [leCap4]; omega
+                      · simp only [leCap4]; omega
+                      · change leCap4 m₀ (44, 12, 5, 12)
+                        simp only [leCap4]; omega
+                      · change leCap4 m₁ (33, 11, 5, 11)
+                        simp only [leCap4]; omega
+                      · unfold Chamber4; decide
+                      · unfold Chamber4; decide
+                    left
+                    refine ⟨(44, 5, 2, 5), (33, 11, 5, 11), (44, 12, 5, 12), (137, 44, 22, 44),
+                      250136717725744375, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_33_ok, fun hch hle => rev_w20_33_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 5, 2, 5)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (33, 11, 5, 11)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(32, 11, 5, 11), (32, 11, 5, 11), (0, 0, 0, 0), (139, 44, 22, 44),
+                    250518542324710280, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_34_ok, fun hch hle => rev_w20_34_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (32, 11, 5, 11)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (32, 11, 5, 11)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                by_cases h_42 : s₁.1 ≤ 135
+                · by_cases h_43 : s₁.1 ≤ 133
+                  · by_cases h_44 : s₀.2.2.2 ≤ 6
+                    · left
+                      refine ⟨(44, 12, 5, 12), (37, 10, 5, 10), (44, 6, 3, 6), (133, 45, 22, 45),
+                        250903846281765735, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                        by decide +kernel, guards_w20_35_ok, fun hch hle => rev_w20_35_ok hch hle⟩
+                      · simp only [leCap4]; omega
+                      · simp only [leCap4]; omega
+                      · change leCap4 m₀ (44, 12, 5, 12)
+                        simp only [leCap4]; omega
+                      · change leCap4 m₁ (37, 10, 5, 10)
+                        simp only [leCap4]; omega
+                      · unfold Chamber4; decide
+                      · unfold Chamber4; decide
+                    left
+                    refine ⟨(44, 5, 2, 5), (37, 10, 5, 10), (44, 12, 5, 12), (133, 45, 22, 45),
+                      250015821973082055, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_36_ok, fun hch hle => rev_w20_36_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 5, 2, 5)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (37, 10, 5, 10)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(36, 10, 5, 10), (36, 10, 5, 10), (0, 0, 0, 0), (135, 45, 22, 45),
+                    250371988835298000, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_37_ok, fun hch hle => rev_w20_37_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (36, 10, 5, 10)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (36, 10, 5, 10)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                right
+                refine ⟨(34, 10, 5, 10), (34, 10, 5, 10), (0, 0, 0, 0), (139, 45, 22, 45),
+                  249448303584706160, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_38_ok, fun hch hle => rev_w20_38_ok hch hle⟩
+                · exact Koala7014.Bezout4Cap.leCap4_refl _
+                · simp only [leCap4]; omega
+                · change leCap4 m₁ (34, 10, 5, 10)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (34, 10, 5, 10)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              right
+              refine ⟨(30, 11, 5, 11), (30, 11, 5, 11), (0, 0, 0, 0), (140, 45, 22, 45),
+                249236951595202015, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_39_ok, fun hch hle => rev_w20_39_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (30, 11, 5, 11)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (30, 11, 5, 11)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(29, 11, 5, 11), (29, 11, 5, 11), (0, 0, 0, 0), (143, 45, 22, 45),
+              248550710890645310, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_40_ok, fun hch hle => rev_w20_40_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (29, 11, 5, 11)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (29, 11, 5, 11)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          by_cases h_45 : s₁.1 ≤ 128
+          · right
+            refine ⟨(42, 9, 4, 9), (42, 9, 4, 9), (0, 0, 0, 0), (128, 46, 23, 46),
+              250950380441888335, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_41_ok, fun hch hle => rev_w20_41_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (42, 9, 4, 9)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (42, 9, 4, 9)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          by_cases h_46 : s₁.1 ≤ 132
+          · by_cases h_47 : s₁.1 ≤ 130
+            · right
+              refine ⟨(41, 9, 4, 9), (41, 9, 4, 9), (0, 0, 0, 0), (130, 46, 23, 46),
+                250472882151598505, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_42_ok, fun hch hle => rev_w20_42_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (41, 9, 4, 9)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (41, 9, 4, 9)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(39, 9, 4, 9), (39, 9, 4, 9), (0, 0, 0, 0), (132, 46, 23, 46),
+              249977988578931765, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_43_ok, fun hch hle => rev_w20_43_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (39, 9, 4, 9)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (39, 9, 4, 9)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          right
+          refine ⟨(37, 9, 4, 9), (37, 9, 4, 9), (0, 0, 0, 0), (143, 46, 23, 46),
+            247412631385504910, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_44_ok, fun hch hle => rev_w20_44_ok hch hle⟩
+          · exact Koala7014.Bezout4Cap.leCap4_refl _
+          · simp only [leCap4]; omega
+          · change leCap4 m₁ (37, 9, 4, 9)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (37, 9, 4, 9)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        right
+        refine ⟨(26, 11, 5, 11), (26, 11, 5, 11), (0, 0, 0, 0), (148, 46, 23, 46),
+          246231931383089855, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w20_45_ok, fun hch hle => rev_w20_45_ok hch hle⟩
+        · exact Koala7014.Bezout4Cap.leCap4_refl _
+        · simp only [leCap4]; omega
+        · change leCap4 m₁ (26, 11, 5, 11)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (26, 11, 5, 11)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      right
+      refine ⟨(21, 11, 5, 11), (21, 11, 5, 11), (0, 0, 0, 0), (163, 46, 23, 46),
+        242650694194171030, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+        by decide +kernel, guards_w20_46_ok, fun hch hle => rev_w20_46_ok hch hle⟩
+      · exact Koala7014.Bezout4Cap.leCap4_refl _
+      · simp only [leCap4]; omega
+      · change leCap4 m₁ (21, 11, 5, 11)
+        simp only [leCap4]; omega
+      · change leCap4 m₁ (21, 11, 5, 11)
+        simp only [leCap4]; omega
+      · unfold Chamber4; decide
+      · unfold Chamber4; decide
+    right
+    refine ⟨(6, 6, 6, 12), (6, 6, 6, 12), (0, 0, 0, 0), (170, 46, 23, 46),
+      240667206124379635, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_47_ok, fun hch hle => rev_w20_47_ok hch hle⟩
     · exact Koala7014.Bezout4Cap.leCap4_refl _
     · simp only [leCap4]; omega
-    · change leCap4 m₁ (52, 11, 5, 11)
+    · change leCap4 m₁ (6, 6, 6, 12)
       simp only [leCap4]; omega
-    · change leCap4 m₁ (52, 11, 5, 11)
+    · change leCap4 m₁ (6, 6, 6, 12)
       simp only [leCap4]; omega
     · unfold Chamber4; decide
     · unfold Chamber4; decide
-  by_cases h1_1 : s₁.2.2.2 ≤ 33
-  · right
-    refine ⟨(52, 11, 5, 11), (52, 11, 5, 11), (0, 0, 0, 0), (138, 33, 16, 33),
-      260567787628541871, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w20_1_ok, fun hch hle => rev_w20_1_ok hch hle⟩
+  by_cases h_48 : s₁.1 ≤ 154
+  · by_cases h_49 : s₁.1 ≤ 147
+    · by_cases h_50 : s₁.2.2.2 ≤ 51
+      · by_cases h_51 : s₁.1 ≤ 110
+        · left
+          refine ⟨(44, 12, 5, 12), (70, 8, 4, 8), (44, 12, 5, 12), (110, 51, 25, 51),
+            251026922587265655, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_48_ok, fun hch hle => rev_w20_48_ok hch hle⟩
+          · simp only [leCap4]; omega
+          · simp only [leCap4]; omega
+          · change leCap4 m₀ (44, 12, 5, 12)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (70, 8, 4, 8)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        by_cases h_52 : s₁.1 ≤ 137
+        · by_cases h_53 : s₁.1 ≤ 133
+          · by_cases h_54 : s₁.2.2.2 ≤ 49
+            · by_cases h_55 : s₁.1 ≤ 116
+              · left
+                refine ⟨(44, 12, 5, 12), (59, 8, 4, 8), (44, 12, 5, 12), (116, 49, 24, 49),
+                  250961254125795990, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_49_ok, fun hch hle => rev_w20_49_ok hch hle⟩
+                · simp only [leCap4]; omega
+                · simp only [leCap4]; omega
+                · change leCap4 m₀ (44, 12, 5, 12)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (59, 8, 4, 8)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              by_cases h_56 : s₁.1 ≤ 129
+              · by_cases h_57 : s₁.2.2.2 ≤ 48
+                · by_cases h_58 : s₁.1 ≤ 120
+                  · left
+                    refine ⟨(44, 12, 5, 12), (53, 8, 4, 8), (44, 12, 5, 12), (120, 48, 24, 48),
+                      250747292373720230, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_50_ok, fun hch hle => rev_w20_50_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 12, 5, 12)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (53, 8, 4, 8)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  by_cases h_59 : s₁.1 ≤ 126
+                  · by_cases h_60 : s₁.2.2.2 ≤ 47
+                    · by_cases h_61 : s₁.1 ≤ 124
+                      · left
+                        refine ⟨(44, 12, 5, 12), (49, 8, 4, 8), (44, 12, 5, 12), (124, 47, 23, 47),
+                          250641180918785550, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                          by decide +kernel, guards_w20_51_ok, fun hch hle => rev_w20_51_ok hch hle⟩
+                        · simp only [leCap4]; omega
+                        · simp only [leCap4]; omega
+                        · change leCap4 m₀ (44, 12, 5, 12)
+                          simp only [leCap4]; omega
+                        · change leCap4 m₁ (49, 8, 4, 8)
+                          simp only [leCap4]; omega
+                        · unfold Chamber4; decide
+                        · unfold Chamber4; decide
+                      right
+                      refine ⟨(45, 8, 4, 8), (45, 8, 4, 8), (0, 0, 0, 0), (126, 47, 23, 47),
+                        250418523196849065, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                        by decide +kernel, guards_w20_52_ok, fun hch hle => rev_w20_52_ok hch hle⟩
+                      · exact Koala7014.Bezout4Cap.leCap4_refl _
+                      · simp only [leCap4]; omega
+                      · change leCap4 m₁ (45, 8, 4, 8)
+                        simp only [leCap4]; omega
+                      · change leCap4 m₁ (45, 8, 4, 8)
+                        simp only [leCap4]; omega
+                      · unfold Chamber4; decide
+                      · unfold Chamber4; decide
+                    by_cases h_62 : s₁.1 ≤ 122
+                    · right
+                      refine ⟨(49, 7, 3, 7), (49, 7, 3, 7), (0, 0, 0, 0), (122, 48, 24, 48),
+                        250380254809090265, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                        by decide +kernel, guards_w20_53_ok, fun hch hle => rev_w20_53_ok hch hle⟩
+                      · exact Koala7014.Bezout4Cap.leCap4_refl _
+                      · simp only [leCap4]; omega
+                      · change leCap4 m₁ (49, 7, 3, 7)
+                        simp only [leCap4]; omega
+                      · change leCap4 m₁ (49, 7, 3, 7)
+                        simp only [leCap4]; omega
+                      · unfold Chamber4; decide
+                      · unfold Chamber4; decide
+                    right
+                    refine ⟨(47, 7, 3, 7), (47, 7, 3, 7), (0, 0, 0, 0), (126, 48, 24, 48),
+                      249357416991221305, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_54_ok, fun hch hle => rev_w20_54_ok hch hle⟩
+                    · exact Koala7014.Bezout4Cap.leCap4_refl _
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₁ (47, 7, 3, 7)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (47, 7, 3, 7)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(43, 8, 4, 8), (43, 8, 4, 8), (0, 0, 0, 0), (129, 48, 24, 48),
+                    248694659485242670, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_55_ok, fun hch hle => rev_w20_55_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (43, 8, 4, 8)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (43, 8, 4, 8)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                by_cases h_63 : s₁.1 ≤ 118
+                · right
+                  refine ⟨(53, 6, 3, 6), (53, 6, 3, 6), (0, 0, 0, 0), (118, 49, 24, 49),
+                    250448097082297385, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_56_ok, fun hch hle => rev_w20_56_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (53, 6, 3, 6)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (53, 6, 3, 6)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                by_cases h_64 : s₁.1 ≤ 120
+                · right
+                  refine ⟨(51, 6, 3, 6), (51, 6, 3, 6), (0, 0, 0, 0), (120, 49, 24, 49),
+                    249910585272700485, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_57_ok, fun hch hle => rev_w20_57_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (51, 6, 3, 6)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (51, 6, 3, 6)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                right
+                refine ⟨(49, 6, 3, 6), (49, 6, 3, 6), (0, 0, 0, 0), (129, 49, 24, 49),
+                  247546577775626590, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_58_ok, fun hch hle => rev_w20_58_ok hch hle⟩
+                · exact Koala7014.Bezout4Cap.leCap4_refl _
+                · simp only [leCap4]; omega
+                · change leCap4 m₁ (49, 6, 3, 6)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (49, 6, 3, 6)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              right
+              refine ⟨(40, 8, 4, 8), (40, 8, 4, 8), (0, 0, 0, 0), (133, 49, 24, 49),
+                246643766001561800, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_59_ok, fun hch hle => rev_w20_59_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (40, 8, 4, 8)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (40, 8, 4, 8)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            by_cases h_65 : s₁.1 ≤ 120
+            · by_cases h_66 : s₁.1 ≤ 115
+              · by_cases h_67 : s₁.2.2.2 ≤ 50
+                · by_cases h_68 : s₁.1 ≤ 112
+                  · left
+                    refine ⟨(44, 12, 5, 12), (59, 5, 2, 5), (44, 12, 5, 12), (112, 50, 25, 50),
+                      250954296586475910, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                      by decide +kernel, guards_w20_60_ok, fun hch hle => rev_w20_60_ok hch hle⟩
+                    · simp only [leCap4]; omega
+                    · simp only [leCap4]; omega
+                    · change leCap4 m₀ (44, 12, 5, 12)
+                      simp only [leCap4]; omega
+                    · change leCap4 m₁ (59, 5, 2, 5)
+                      simp only [leCap4]; omega
+                    · unfold Chamber4; decide
+                    · unfold Chamber4; decide
+                  right
+                  refine ⟨(57, 5, 2, 5), (57, 5, 2, 5), (0, 0, 0, 0), (115, 50, 25, 50),
+                    250275885655881190, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                    by decide +kernel, guards_w20_61_ok, fun hch hle => rev_w20_61_ok hch hle⟩
+                  · exact Koala7014.Bezout4Cap.leCap4_refl _
+                  · simp only [leCap4]; omega
+                  · change leCap4 m₁ (57, 5, 2, 5)
+                    simp only [leCap4]; omega
+                  · change leCap4 m₁ (57, 5, 2, 5)
+                    simp only [leCap4]; omega
+                  · unfold Chamber4; decide
+                  · unfold Chamber4; decide
+                right
+                refine ⟨(59, 4, 2, 4), (59, 4, 2, 4), (0, 0, 0, 0), (115, 51, 25, 51),
+                  249352636365519590, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_62_ok, fun hch hle => rev_w20_62_ok hch hle⟩
+                · exact Koala7014.Bezout4Cap.leCap4_refl _
+                · simp only [leCap4]; omega
+                · change leCap4 m₁ (59, 4, 2, 4)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (59, 4, 2, 4)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              right
+              refine ⟨(54, 5, 2, 5), (54, 5, 2, 5), (0, 0, 0, 0), (120, 51, 25, 51),
+                248009726556845295, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_63_ok, fun hch hle => rev_w20_63_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (54, 5, 2, 5)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (54, 5, 2, 5)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(49, 5, 2, 5), (49, 5, 2, 5), (0, 0, 0, 0), (133, 51, 25, 51),
+              244308897934840550, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_64_ok, fun hch hle => rev_w20_64_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (49, 5, 2, 5)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (49, 5, 2, 5)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          right
+          refine ⟨(36, 8, 4, 8), (36, 8, 4, 8), (0, 0, 0, 0), (137, 51, 25, 51),
+            243380862763432240, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_65_ok, fun hch hle => rev_w20_65_ok hch hle⟩
+          · exact Koala7014.Bezout4Cap.leCap4_refl _
+          · simp only [leCap4]; omega
+          · change leCap4 m₁ (36, 8, 4, 8)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (36, 8, 4, 8)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        right
+        refine ⟨(32, 8, 4, 8), (32, 8, 4, 8), (0, 0, 0, 0), (147, 51, 25, 51),
+          240498478250228200, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w20_66_ok, fun hch hle => rev_w20_66_ok hch hle⟩
+        · exact Koala7014.Bezout4Cap.leCap4_refl _
+        · simp only [leCap4]; omega
+        · change leCap4 m₁ (32, 8, 4, 8)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (32, 8, 4, 8)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      by_cases h_69 : s₁.1 ≤ 123
+      · by_cases h_70 : s₁.1 ≤ 113
+        · by_cases h_71 : s₁.1 ≤ 109
+          · by_cases h_72 : s₁.2.2.2 ≤ 53
+            · by_cases h_73 : s₁.1 ≤ 105
+              · left
+                refine ⟨(44, 12, 5, 12), (70, 3, 1, 3), (44, 12, 5, 12), (105, 53, 25, 53),
+                  250616396799663020, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                  by decide +kernel, guards_w20_67_ok, fun hch hle => rev_w20_67_ok hch hle⟩
+                · simp only [leCap4]; omega
+                · simp only [leCap4]; omega
+                · change leCap4 m₀ (44, 12, 5, 12)
+                  simp only [leCap4]; omega
+                · change leCap4 m₁ (70, 3, 1, 3)
+                  simp only [leCap4]; omega
+                · unfold Chamber4; decide
+                · unfold Chamber4; decide
+              right
+              refine ⟨(64, 3, 1, 3), (64, 3, 1, 3), (0, 0, 0, 0), (109, 53, 25, 53),
+                249447876527261720, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w20_68_ok, fun hch hle => rev_w20_68_ok hch hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (64, 3, 1, 3)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (64, 3, 1, 3)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            right
+            refine ⟨(70, 1, 0, 1), (70, 1, 0, 1), (0, 0, 0, 0), (109, 55, 25, 55),
+              247871438627797760, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w20_69_ok, fun hch hle => rev_w20_69_ok hch hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (70, 1, 0, 1)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (70, 1, 0, 1)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          right
+          refine ⟨(60, 3, 1, 3), (60, 3, 1, 3), (0, 0, 0, 0), (113, 55, 25, 55),
+            246668559381695680, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w20_70_ok, fun hch hle => rev_w20_70_ok hch hle⟩
+          · exact Koala7014.Bezout4Cap.leCap4_refl _
+          · simp only [leCap4]; omega
+          · change leCap4 m₁ (60, 3, 1, 3)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (60, 3, 1, 3)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        right
+        refine ⟨(56, 3, 1, 3), (56, 3, 1, 3), (0, 0, 0, 0), (123, 55, 25, 55),
+          243400001768104600, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w20_71_ok, fun hch hle => rev_w20_71_ok hch hle⟩
+        · exact Koala7014.Bezout4Cap.leCap4_refl _
+        · simp only [leCap4]; omega
+        · change leCap4 m₁ (56, 3, 1, 3)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (56, 3, 1, 3)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      right
+      refine ⟨(46, 3, 1, 3), (46, 3, 1, 3), (0, 0, 0, 0), (147, 55, 25, 55),
+        235554767318730400, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+        by decide +kernel, guards_w20_72_ok, fun hch hle => rev_w20_72_ok hch hle⟩
+      · exact Koala7014.Bezout4Cap.leCap4_refl _
+      · simp only [leCap4]; omega
+      · change leCap4 m₁ (46, 3, 1, 3)
+        simp only [leCap4]; omega
+      · change leCap4 m₁ (46, 3, 1, 3)
+        simp only [leCap4]; omega
+      · unfold Chamber4; decide
+      · unfold Chamber4; decide
+    right
+    refine ⟨(22, 8, 4, 8), (22, 8, 4, 8), (0, 0, 0, 0), (154, 55, 25, 55),
+      233444727952177715, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w20_73_ok, fun hch hle => rev_w20_73_ok hch hle⟩
     · exact Koala7014.Bezout4Cap.leCap4_refl _
     · simp only [leCap4]; omega
-    · change leCap4 m₁ (52, 11, 5, 11)
+    · change leCap4 m₁ (22, 8, 4, 8)
       simp only [leCap4]; omega
-    · change leCap4 m₁ (52, 11, 5, 11)
+    · change leCap4 m₁ (22, 8, 4, 8)
       simp only [leCap4]; omega
     · unfold Chamber4; decide
     · unfold Chamber4; decide
   right
-  refine ⟨(43, 10, 5, 10), (43, 10, 5, 10), (0, 0, 0, 0), (138, 44, 21, 44),
-    250941821931097325, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-    by decide +kernel, guards_w20_2_ok, fun hch hle => rev_w20_2_ok hch hle⟩
+  refine ⟨(15, 8, 4, 8), (15, 8, 4, 8), (0, 0, 0, 0), (170, 55, 25, 55),
+    228128755382616745, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+    by decide +kernel, guards_w20_74_ok, fun hch hle => rev_w20_74_ok hch hle⟩
   · exact Koala7014.Bezout4Cap.leCap4_refl _
   · simp only [leCap4]; omega
-  · change leCap4 m₁ (43, 10, 5, 10)
+  · change leCap4 m₁ (15, 8, 4, 8)
     simp only [leCap4]; omega
-  · change leCap4 m₁ (43, 10, 5, 10)
+  · change leCap4 m₁ (15, 8, 4, 8)
     simp only [leCap4]; omega
   · unfold Chamber4; decide
   · unfold Chamber4; decide

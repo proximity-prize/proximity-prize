@@ -40,7 +40,12 @@ open Koala7000.TriNodeRank (triLayerCount triLayerIndex triCount triDegreeSum tr
   triDegSqSum triLayerRank triRank)
 open scoped BigOperators
 
-/-! ### 1. Group Dispatch for LO (`976 ≤ m ≤ 2600`, 441 profiles) and HI (`2601 ≤ m ≤ 3517`, 672 profiles) -/
+/-! ### 1. Group Dispatch for LO (`1401 ≤ m ≤ 2600`, 441 profiles) and HI (`2601 ≤ m ≤ 3539`, 667 shared + 5 split profiles) -/
+
+/-- The five HI profiles split across `HI_lo [2601, 3460]` and `HI_hi [3461, 3539]`. -/
+def isSplitHiProfile (d r h : ℕ) : Prop :=
+  (d = 4 ∧ r = 2 ∧ h = 1) ∨ (d = 6 ∧ r = 2 ∧ h = 1) ∨ (d = 7 ∧ r = 2 ∧ h = 1) ∨
+  (d = 8 ∧ r = 2 ∧ h = 1) ∨ (d = 8 ∧ r = 3 ∧ h = 1)
 
 theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
     (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9) (hd1 : r - h ≤ d) (hd2 : d ≤ 28) :
@@ -73,17 +78,22 @@ theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
   | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 10 => omega
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 10 => omega
 
-theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
-    (hr1 : 2 * h ≤ r) (hr10 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 32) :
+theorem lookupProfileHiShared_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
+    (hr1 : 2 * h ≤ r) (hr10 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 32)
+    (hns : ¬ isSplitHiProfile d r h) :
     ∃ ivs : List AQInterval, checkProfileCanon true d r h ivs = true := by
   match h, r with
   | 1, 2 =>
-    by_cases h4 : d ≤ 4
-    · exact groupHi_2_1_a_ok d hd1 h4
-    · by_cases h7 : d ≤ 7
-      · exact groupHi_2_1_b_ok d (by omega) h7
-      · exact groupHi_2_1_c_ok d (by omega) hd2
-  | 1, 3 => exact groupHi_3_1_ok d hd1 hd2
+    by_cases h3 : d ≤ 3
+    · exact groupHi_2_1_a_ok d hd1 h3
+    · by_cases h5 : d = 5
+      · subst h5; exact groupHi_2_1_b_5_ok
+      · by_cases h9 : 9 ≤ d
+        · exact groupHi_2_1_c_ok d h9 hd2
+        · exfalso
+          rcases (show d = 4 ∨ d = 6 ∨ d = 7 ∨ d = 8 by omega) with rfl | rfl | rfl | rfl <;>
+            exact hns (by simp [isSplitHiProfile])
+  | 1, 3 => exact groupHi_3_1_ok d hd1 hd2 (fun hd8 => hns (by subst hd8; simp [isSplitHiProfile]))
   | 1, 4 => exact groupHi_4_1_ok d hd1 hd2
   | 1, 5 => exact groupHi_5_1_ok d hd1 hd2
   | 1, 6 => exact groupHi_6_1_ok d hd1 hd2
@@ -112,6 +122,24 @@ theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
   | 2, 0 | 2, 1 | 2, 2 | 2, 3 | 2, _ + 11 => omega
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 11 => omega
   | 4, 0 | 4, 1 | 4, 2 | 4, 3 | 4, 4 | 4, 5 | 4, 6 | 4, 7 | 4, _ + 11 => omega
+
+theorem lookupProfileHiLoSplit_ok {d r h : ℕ} (hs : isSplitHiProfile d r h) :
+    ∃ ivs : List AQInterval, checkProfileCanonHiLo d r h ivs = true := by
+  rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+  · exact groupHiLo_2_1_a_4_ok
+  · exact groupHiLo_2_1_b_ok 6 (by decide) (by decide)
+  · exact groupHiLo_2_1_b_ok 7 (by decide) (by decide)
+  · exact groupHiLo_2_1_c_8_ok
+  · exact groupHiLo_3_1_8_ok
+
+theorem lookupProfileHiHiSplit_ok {d r h : ℕ} (hs : isSplitHiProfile d r h) :
+    ∃ ivs : List AQInterval, checkProfileCanonHiHi d r h ivs = true := by
+  rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+  · exact groupHiHi_2_1_a_4_ok
+  · exact groupHiHi_2_1_b_ok 6 (by decide) (by decide)
+  · exact groupHiHi_2_1_b_ok 7 (by decide) (by decide)
+  · exact groupHiHi_2_1_c_8_ok
+  · exact groupHiHi_3_1_8_ok
 
 /-! ### 2. Pure-`ℤ` Interpolation Helpers (`evalMaxPair`, `evalBonus1`, `evalBonus2`, Convexity) -/
 
@@ -319,12 +347,8 @@ private lemma find_interval_in_list {mLo mHi hMax : ℕ} {allowBonus : Bool} {D_
 
 /-! ### 3. Main Certified Multi-Bank Surplus Theorem (`cert_covers_lo` and `cert_covers_hi`) -/
 
-/-- Certified multi-bank quotient witness for `(isHi, d, r, h, a, lam)`. -/
-def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
-  let mLo := if isHi then mLoHi else mLoLo
-  let mHi := if isHi then mHiHi else mHiLo
-  let hMax := if isHi then hMaxHi else hMaxLo
-  let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
+/-- Parameterized certified multi-bank quotient witness for `(mLo, mHi, hMax, isHi, D_t, w_t, u_t, A_t, d, r, h, a, lam)`. -/
+def CertWitnessGen (mLo mHi hMax : ℕ) (isHi : Bool) (D_t w_t u_t A_t d r h a lam : ℕ) : Prop :=
   ∃ (bk : BankSpec) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
     bk.D ≤ D_t ∧ bk.w ≤ w_t ∧ bk.u ≤ u_t ∧ bk.A ≤ A_t ∧
     d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧ bk.D + bk.w ≤ bk.L ∧
@@ -379,23 +403,21 @@ def CertWitness (isHi : Bool) (d r h a lam : ℕ) : Prop :=
                cofactorLossDirect L_bk mLo D2 w2 u2 d r W lam) -
            (mHi : ℤ) * fee) - mcostNum)
 
-private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : ℕ}
+private theorem cert_covers_of_checkIntervalListCore
+    {mLo mHi hMax : ℕ} {isHi : Bool} {D_t w_t u_t A_t d r h a lam : ℕ}
     {ivs : List AQInterval}
-    (hprof : checkProfileCanon isHi d r h ivs = true)
+    (hprof : checkIntervalListCore mLo mHi hMax isHi D_t w_t u_t A_t
+      (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
+      (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
+      (fun i => let bk := getBank i; statsWU bk.D bk.w bk.u)
+      (fun i => let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
+      d r h (lamStartExact d r mLo mHi) ivs = true)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
-    (hlam1 : lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo) ≤ lam)
-    (hlam2 : lam ≤ (if isHi then hMaxHi else hMaxLo)) :
-    CertWitness isHi d r h a lam := by
-  unfold checkProfileCanon at hprof
-  unfold CertWitness
+    (hlam1 : lamStartExact d r mLo mHi ≤ lam)
+    (hlam2 : lam ≤ hMax) :
+    CertWitnessGen mLo mHi hMax isHi D_t w_t u_t A_t d r h a lam := by
+  unfold CertWitnessGen
   dsimp only at hprof ⊢
-  set mLo := if isHi then mLoHi else mLoLo
-  set mHi := if isHi then mHiHi else mHiLo
-  set hMax := if isHi then hMaxHi else hMaxLo
-  set D_t := (if isHi then tierBankHi d r h else tierBankLo d r h).1
-  set w_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.1
-  set u_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.1
-  set A_t := (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.2
   obtain ⟨iv, hiv_lo, hiv_hi, hiv_ok⟩ := find_interval_in_list hprof hlam1 hlam2
   unfold checkIntervalCore at hiv_ok
   dsimp only at hiv_ok
@@ -791,17 +813,46 @@ theorem cert_covers_lo {d r h a lam : ℕ}
     (hd1 : r - h ≤ d) (hd2 : d ≤ 28)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
     (hlam1 : lamStartExact d r mLoLo mHiLo ≤ lam) (hlam2 : lam ≤ hMaxLo) :
-    CertWitness false d r h a lam := by
+    CertWitnessGen mLoLo mHiLo hMaxLo false
+      (tierBankLo d r h).1 (tierBankLo d r h).2.1 (tierBankLo d r h).2.2.1 (tierBankLo d r h).2.2.2
+      d r h a lam := by
   obtain ⟨ivs, hprof⟩ := lookupProfileLo_ok hh1 hh3 hr1 hr9 hd1 hd2
-  exact cert_covers_of_checkProfileCanon hprof ha1 ha2 hlam1 hlam2
+  unfold checkProfileCanon at hprof; dsimp only at hprof
+  exact cert_covers_of_checkIntervalListCore hprof ha1 ha2 hlam1 hlam2
 
-theorem cert_covers_hi {d r h a lam : ℕ}
+theorem cert_covers_hi_shared {d r h a lam : ℕ}
     (hh1 : 1 ≤ h) (hh4 : h ≤ 4) (hr1 : 2 * h ≤ r) (hr10 : r ≤ 10)
     (hd1 : r - h ≤ d) (hd2 : d ≤ 32)
+    (hns : ¬ isSplitHiProfile d r h)
     (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
     (hlam1 : lamStartExact d r mLoHi mHiHi ≤ lam) (hlam2 : lam ≤ hMaxHi) :
-    CertWitness true d r h a lam := by
-  obtain ⟨ivs, hprof⟩ := lookupProfileHi_ok hh1 hh4 hr1 hr10 hd1 hd2
-  exact cert_covers_of_checkProfileCanon hprof ha1 ha2 hlam1 hlam2
+    CertWitnessGen mLoHi mHiHi hMaxHi true
+      (tierBankHi d r h).1 (tierBankHi d r h).2.1 (tierBankHi d r h).2.2.1 (tierBankHi d r h).2.2.2
+      d r h a lam := by
+  obtain ⟨ivs, hprof⟩ := lookupProfileHiShared_ok hh1 hh4 hr1 hr10 hd1 hd2 hns
+  unfold checkProfileCanon at hprof; dsimp only at hprof
+  exact cert_covers_of_checkIntervalListCore hprof ha1 ha2 hlam1 hlam2
+
+theorem cert_covers_hi_lo_split {d r h a lam : ℕ}
+    (hs : isSplitHiProfile d r h)
+    (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
+    (hlam1 : lamStartExact d r mLoHi mHiHiLo ≤ lam) (hlam2 : lam ≤ hMaxHi) :
+    CertWitnessGen mLoHi mHiHiLo hMaxHi true
+      (tierBankHi d r h).1 (tierBankHi d r h).2.1 (tierBankHi d r h).2.2.1 (tierBankHi d r h).2.2.2
+      d r h a lam := by
+  obtain ⟨ivs, hprof⟩ := lookupProfileHiLoSplit_ok hs
+  unfold checkProfileCanonHiLo at hprof; dsimp only at hprof
+  exact cert_covers_of_checkIntervalListCore hprof ha1 ha2 hlam1 hlam2
+
+theorem cert_covers_hi_hi_split {d r h a lam : ℕ}
+    (hs : isSplitHiProfile d r h)
+    (ha1 : 1 ≤ a) (ha2 : a ≤ aMax7014)
+    (hlam1 : lamStartExact d r mLoHiHi mHiHi ≤ lam) (hlam2 : lam ≤ hMaxHi) :
+    CertWitnessGen mLoHiHi mHiHi hMaxHi true
+      (tierBankHiHi d r h).1 (tierBankHiHi d r h).2.1 (tierBankHiHi d r h).2.2.1 (tierBankHiHi d r h).2.2.2
+      d r h a lam := by
+  obtain ⟨ivs, hprof⟩ := lookupProfileHiHiSplit_ok hs
+  unfold checkProfileCanonHiHi at hprof; dsimp only at hprof
+  exact cert_covers_of_checkIntervalListCore hprof ha1 ha2 hlam1 hlam2
 
 end Koala7000.Anchor25QCert
