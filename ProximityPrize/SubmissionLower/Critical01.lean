@@ -1718,8 +1718,8 @@ theorem construction {seed : Finset K} {r h : Three} {S : Finset Jets}
 purely numerical. The other arguments are local to the lower banks,
 early factors and point factors respectively. -/
 theorem geometric {price : ℕ → ℕ → ℕ} (tab : HeadTable price) (dt : DeleteTable)
-    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34727 u del) (Γ : Finset K)
-      (F : P1.FamilyAt 179244 M Γ), 1 ≤ M.overhead → M.overhead ≤ 1400 →
+    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 34805 u del) (Γ : Finset K)
+      (F : P1.FamilyAt 179205 M Γ), 1 ≤ M.overhead → M.overhead ≤ 975 →
       ∀ P : K1_13.PoleData Γ F.scalar, Part20.Aligned M P → Restored M.word P →
       ∃ seed r h, LowerBanks Γ seed F.scalar r h)
     (early : ∀ {w Γ s}, Part19.Messages6979 w Γ s → Part21.Good w Γ s →
@@ -1850,15 +1850,15 @@ theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
     exact mul_nonneg (mul_nonneg (Nat.cast_nonneg d) lam_pos.le) hδ
   by_cases many : 1 < A.card
   · let k := 132616-(commonHits w A s).card
-    have hk : 0 < k := Nat.sub_pos_of_lt (Nat.lt_succ_of_le ((hm.mono sub).common_le many))
+    have hk : 0 < k := Nat.sub_pos_of_lt (((hm.mono sub).common_le many).trans_lt (by decide))
     obtain ⟨i,miss,_,hi⟩ := Part19.weighted_site (hm.mono sub) many n
     obtain ⟨y,hp',box,hit⟩ := values.2 many i miss
     have charge := point_mass hv hm (A := hitSet w s A i) ((filter_subset _ _).trans sub)
       hp fin n (fun _ ha => ord _ (mem_filter.mp ha).1) (Nat.mul_pos hd hk) hp' box hit
     -- The scaled vote keeps the coefficients of lowLambda at the shorter length k.
-    have raw : (179244 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
+    have raw : (179205 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
         (132616 : ℝ)*262144 * (∑ a ∈ hitSet w s A i, n a : ℕ) := by exact_mod_cast hi
-    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 179244*k by positivity)
+    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 179205*k by positivity)
     refine raw.trans ((mul_le_mul_of_nonneg_left charge (by norm_num)).trans_eq ?_)
     change 132616 * (262144 : ℝ) * (↑(d*k) * delta (slices hv) C 1) = _
     unfold lam Part25.lowLambda
@@ -2014,7 +2014,7 @@ theorem functional (hm : Part19.Messages6979 w A s) (i : I) :
   have hd : (extend (s a)).degree < 132616 := by
     refine Polynomial.degree_le_natDegree.trans_lt ?_
     exact_mod_cast (show (extend (s a)).natDegree < 132616 by
-      simpa only [extend,Polynomial.natDegree_map] using Nat.lt_succ_of_le (hm.degree a ha))
+      simpa only [extend,Polynomial.natDegree_map] using ((hm.degree a ha).trans_lt (by decide : 132550 < 132616)))
   let p : Polynomial.degreeLT GenericField 132616 :=
     ⟨(extend (s a)).map constant,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hd)⟩
   let entry (j : Fin m) := physical (Polynomial.hasseDeriv j.val (extend (s a)))
@@ -2118,7 +2118,7 @@ theorem value_section (hm : Part19.Messages6979 w A s) (many : 1 < A.card)
   have len : m ≤ 132616 :=
     (Nat.sub_le 132616 (commonHits w A s).card).trans (by decide)
   exact value_section_at (w := w) read sub i miss m
-    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le many))) len c v hv
+    (Nat.sub_pos_of_lt ((hm.common_le many).trans_lt (by decide))) len c v hv
 
 theorem coordinate (hv : Positive b j) (h : C < mark s a) :
     ∃ y ∉ C, y ∈ four.box GenericField (3 • ray b j) ∧ y ∈ mark s a := by

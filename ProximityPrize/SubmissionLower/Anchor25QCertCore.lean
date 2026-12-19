@@ -8,19 +8,19 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.20 Bits (`Anchor25QCertCore.lean`)
+# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.24 Bits (`Anchor25QCertCore.lean`)
 
-Provides the multi-bank certificate verification kernel for KoalaBear `70.20`
-(`T = 179,244`, `H = 34,727`, `aMax = 398`) across both ranges:
-- **LO (`1401 ≤ m ≤ 2600`)**: `1 ≤ h ≤ 3`, `2*h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`
-  (100% supporting-line, ZERO bonus, ZERO kink; Tier A ≤ `(210, 71, 31, 4000000)`,
-   Tier B2 ≤ `(265, 92, 39, 4000000)`, Tier B1 ≤ `(360, 108, 48, 5400000)`).
-- **HI (`2601 ≤ m ≤ 3539`)**: `1 ≤ h ≤ 4`, `2*h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,500,000`
-  (Tier A ≤ `(274, 91, 42, 2000000)` with ZERO bonus; Tier B2 ≤ `(349, 122, 54, 4000000)`;
-   Tier B1 `d = 4` ≤ `(390, 116, 53, 2000000)`, with Theorem `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`).
+Provides the multi-bank certificate verification kernel for KoalaBear `70.24`
+(`T = 179,205`, `H = 34,805`, `aMax = 398`) across both ranges:
+- **LO (`976 ≤ m ≤ 2600`)**: `1 ≤ h ≤ 3`, `2*h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`
+  (100% supporting-line, ZERO bonus, ZERO kink; Tier A ≤ `(350, 118, 54, 4000000)`,
+   Tier B2 ≤ `(509, 178, 79, 6500000)`, Tier B1 ≤ `(535, 152, 69, 6500000)`).
+- **HI (`2601 ≤ m ≤ 3623`)**: `1 ≤ h ≤ 4`, `2*h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,490,000`
+  (Tier A ≤ `(350, 118, 54, 4000000)` with ZERO bonus; Tier B2 ≤ `(509, 178, 79, 6500000)`;
+   Tier B1 `d ≤ 5` ≤ `(535, 152, 69, 6500000)`, with Theorem `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`).
 
-Uses a compact 18-bank pool (15 distinct `(w, u)` pairs) with balanced binary trees `BTree`
-of depth 9 (512 leaves, `SMAX = 400`) and compositional per-leaf table/stat caching so every
+Uses a compact 26-bank pool (24 distinct `(w, u)` pairs) with balanced binary trees `BTree`
+of depth 9 (512 leaves, `SMAX = 512`) and compositional per-leaf table/stat caching so every
 leaf module verifies in seconds with low RSS under `leanchecker`.
 -/
 

@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Merge03Price
 import ProximityPrize.SubmissionLower.Port79_01
 
 /-!
-One contact estimate covers all positive overheads through 1400.
+One contact estimate covers all positive overheads through 975.
 The pair and the message bound use the same family of scalar polynomials.
 -/
 set_option Elab.async false
@@ -48,12 +48,12 @@ theorem price_contact {s : K → K[X]} {w : I → K} {r : ℕ} (high : 10076 ≤
   have used : (Γ ∩ E).card ≤ 59600 := (Finset.card_le_card Finset.inter_subset_right).trans size
   omega
 
-theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179244 ≤ N)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1400) : Contact Γ F.scalar 10076 :=
+theorem family_contact {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179205 ≤ N)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 975) : Contact Γ F.scalar 10076 :=
   Koala7000.Height1640.family_contact1640 M F ha lo (by omega)
 
-theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179244 ≤ N)
-    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 1400) :
+theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ) (ha : 179205 ≤ N)
+    (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 975) :
     Γ.card ≤ 274145586787903766 :=
   by
     have hm : Part19.Messages6979 M.word Γ F.scalar := by
@@ -66,7 +66,7 @@ theorem priced {C₀ N : ℕ} (M : P1.ModelAt C₀ u D) (F : P1.FamilyAt N M Γ)
           (F.mark γ hγ).scalar_hits⟩
     exact price_contact (le_refl 10076) hm (family_contact M F ha lo hi)
 
-theorem through1640 : Part01.WindowBound 1 1400 274145586787903766 :=
+theorem through1640 : Part01.WindowBound 1 975 274145586787903766 :=
   fun _ _ M _ F lo hi => priced M F (by decide) lo hi
 
 end
@@ -76,7 +76,7 @@ end Koala7000.Finish14
 
 namespace Koala7000.Closing
 
-theorem low_window_975 : WindowBound 1 1400 lowBudget7000 := by
+theorem low_window_975 : WindowBound 1 975 lowBudget7000 := by
   intro u D M Γ F hlo hhi
   exact (Koala7000.Finish14.priced M F (by decide) hlo hhi).trans (by decide)
 

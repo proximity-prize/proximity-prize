@@ -7,465 +7,361 @@ set_option maxRecDepth 24000
 
 namespace Koala7000.MiddleBanks
 
--- Row win5.o0: S=108, D=147, w=47, t=47, u=21, g=0, A=26311
-private def cML_o0 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 275, 297, 319, 341, 363, 384, 404, 423, 441, 458, 474, 489, 503, 516, 528, 539, 549, 558, 566, 573, 579, 584, 588, 591, 593]
-private def rIL_o0 : List ℕ := [1, 2, 4, 6, 9, 12, 16, 20, 25, 30, 36, 42, 49, 56, 64, 72, 81, 90, 100, 110, 121, 132, 144, 156, 169, 182, 196, 210, 225, 240, 256, 272, 289, 306, 324, 342, 361, 380, 400, 420, 441, 462, 484, 506, 529, 552, 576]
-private theorem hMF_o0 : cFastB 47 47 21 194 47 47 = 594 := by decide +kernel
-private theorem hsB_o0 : Nat.sqrt 594 = 24 := by decide +kernel
-private theorem hML_o0 : buildCMid 47 47 21 194 (nmin (147 + 1) 47) 0 = cML_o0 := by decide +kernel
-private theorem hRL_o0 : buildRInf 0 594 200 1 = rIL_o0 := by decide +kernel
-private theorem hTS_o0 : triStatsFast 147 47 47 21 = (73953, 6274521, 2233968) := by decide +kernel
-private theorem hTR_o0_0 : triRankChunk 108 47 47 21 80 68 0 = 635134 := by decide +kernel
-private theorem hTR_o0_1 : triRankChunk 108 47 47 21 68 0 635134 = 2323843 := by decide +kernel
-private theorem hTR_o0 : triRankFastB 108 147 47 47 21 = 2323843 := by
+private def cML_o4 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 665, 700, 735, 770, 805, 839, 872, 904, 935, 965, 994, 1022, 1049, 1075, 1100, 1124, 1147, 1169, 1190, 1210, 1229, 1247, 1264, 1280, 1295, 1309, 1322, 1334, 1345, 1355, 1364, 1372, 1379, 1385, 1390, 1394, 1397, 1399]
+private def rIL_o4 : List ℕ := [1, 3, 7, 12, 19, 26, 34, 42, 51, 60, 70, 80, 91, 102, 114, 126, 139, 152, 166, 180, 195, 210, 226, 242, 259, 276, 294, 312, 331, 350, 370, 390, 411, 432, 454, 476, 499, 522, 546, 570, 595, 620, 646, 672, 699, 726, 754, 782, 811, 840, 870, 900, 931, 962, 994, 1026, 1059, 1092, 1126, 1160, 1195, 1230, 1266, 1302, 1339, 1376]
+private theorem hMF_o4 : cFastB 73 73 34 300 73 73 = 1400 := by decide +kernel
+private theorem hsB_o4 : Nat.sqrt 1400 = 37 := by decide +kernel
+private theorem hML_o4 : buildCMid 73 73 34 300 (nmin (227 + 1) 73) 0 = cML_o4 := by decide +kernel
+private theorem hRL_o4 : buildRInf 4 1400 200 1 = rIL_o4 := by decide +kernel
+private theorem hTS_o4 : triStatsFast 227 73 73 34 = (268100, 35157500, 12646690) := by decide +kernel
+private theorem hTR_o4_0 : triRankChunk 167 73 73 34 80 148 0 = 955110 := by decide +kernel
+private theorem hTR_o4_1 : triRankChunk 167 73 73 34 80 68 955110 = 7745325 := by decide +kernel
+private theorem hTR_o4_2 : triRankChunk 167 73 73 34 68 0 7745325 = 12995955 := by decide +kernel
+private theorem hTR_o4 : triRankFastB 167 227 73 73 34 = 12995955 := by
   apply triRankFastB_of_chunk
-  rw [show 147 + 1 = 80 + 68 by decide, triRankChunk_add, Nat.zero_add, hTR_o0_0]
-  exact hTR_o0_1
-private theorem hPK_o0_0 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 201 0 0 = (770301, 3099717) := by decide +kernel
-private theorem hPK_o0_1 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 161 770301 3099717 = (3353636, 36429657) := by decide +kernel
-private theorem hPK_o0_2 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 121 3353636 36429657 = (5217920, 118765777) := by decide +kernel
-private theorem hPK_o0_3 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 81 5217920 118765777 = (6133624, 193988405) := by decide +kernel
-private theorem hPK_o0_4 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 41 6133624 193988405 = (6273670, 210007311) := by decide +kernel
-private theorem hPK_o0_5 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 40 1 6273670 210007311 = (6273670, 210007311) := by decide +kernel
-private theorem hPK_o0_6 : pluckerChunk 147 47 47 21 194 0 24 cML_o0 rIL_o0 594 1 0 6273670 210007311 = (6273670, 210007311) := by decide +kernel
-private theorem hPK_o0 : pluckerUGFast 147 47 47 21 194 0 = (6273670, 210007311) := by
-  apply pluckerUGFast_of_chunk hMF_o0 hsB_o0 hML_o0 hRL_o0
-  rw [show 47 + 194 = 40 + 201 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_0]
-  rw [show 201 = 40 + 161 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_1]
-  rw [show 161 = 40 + 121 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_2]
-  rw [show 121 = 40 + 81 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_3]
-  rw [show 81 = 40 + 41 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_4]
-  rw [show 41 = 40 + 1 by decide, pluckerChunk_add, Nat.zero_add, hPK_o0_5]
-  exact hPK_o0_6
-private theorem row_o0_ok : rowCheck win5.lo win5.hi 1 (win5.ones 0) = true := by
-  change rowCheck 2201 2400 1 ⟨108, 147, 47, 47, 21, 0, 26311⟩ = true
-  exact rowCheck_of_vals hTS_o0 hTR_o0 hPK_o0 (by decide +kernel)
-
--- Row win5.o1: S=119, D=162, w=51, t=51, u=23, g=1, A=60035
-private def cML_o1 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 324, 348, 372, 396, 420, 443, 465, 486, 506, 525, 543, 560, 576, 591, 605, 618, 630, 641, 651, 660, 668, 675, 681, 686, 690, 693, 695]
-private def rIL_o1 : List ℕ := [1, 3, 6, 9, 13, 17, 22, 27, 33, 39, 46, 53, 61, 69, 78, 87, 97, 107, 118, 129, 141, 153, 166, 179, 193, 207, 222, 237, 253, 269, 286, 303, 321, 339, 358, 377, 397, 417, 438, 459, 481, 503, 526, 549, 573, 597, 622, 647, 673]
-private theorem hMF_o1 : cFastB 51 51 23 213 51 51 = 696 := by decide +kernel
-private theorem hsB_o1 : Nat.sqrt 696 = 26 := by decide +kernel
-private theorem hML_o1 : buildCMid 51 51 23 213 (nmin (162 + 1) 51) 0 = cML_o1 := by decide +kernel
-private theorem hRL_o1 : buildRInf 1 696 200 1 = rIL_o1 := by decide +kernel
-private theorem hTS_o1 : triStatsFast 162 51 51 23 = (95700, 8930840, 3142580) := by decide +kernel
-private theorem hTR_o1_0 : triRankChunk 119 51 51 23 80 83 0 = 665666 := by decide +kernel
-private theorem hTR_o1_1 : triRankChunk 119 51 51 23 80 3 665666 = 3317836 := by decide +kernel
-private theorem hTR_o1_2 : triRankChunk 119 51 51 23 3 0 3317836 = 3319011 := by decide +kernel
-private theorem hTR_o1 : triRankFastB 119 162 51 51 23 = 3319011 := by
-  apply triRankFastB_of_chunk
-  rw [show 162 + 1 = 80 + 83 by decide, triRankChunk_add, Nat.zero_add, hTR_o1_0]
-  rw [show 83 = 80 + 3 by decide, triRankChunk_add, Nat.zero_add, hTR_o1_1]
-  exact hTR_o1_2
-private theorem hPK_o1_0 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 224 0 0 = (853601, 4284264) := by decide +kernel
-private theorem hPK_o1_1 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 184 853601 4284264 = (4139355, 46840838) := by decide +kernel
-private theorem hPK_o1_2 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 144 4139355 46840838 = (6736118, 157660258) := by decide +kernel
-private theorem hPK_o1_3 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 104 6736118 157660258 = (8222798, 278512098) := by decide +kernel
-private theorem hPK_o1_4 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 64 8222798 278512098 = (8658217, 329282331) := by decide +kernel
-private theorem hPK_o1_5 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 40 24 8658217 329282331 = (8663572, 330077822) := by decide +kernel
-private theorem hPK_o1_6 : pluckerChunk 162 51 51 23 213 1 26 cML_o1 rIL_o1 696 24 0 8663572 330077822 = (8663572, 330077822) := by decide +kernel
-private theorem hPK_o1 : pluckerUGFast 162 51 51 23 213 1 = (8663572, 330077822) := by
-  apply pluckerUGFast_of_chunk hMF_o1 hsB_o1 hML_o1 hRL_o1
-  rw [show 51 + 213 = 40 + 224 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_0]
-  rw [show 224 = 40 + 184 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_1]
-  rw [show 184 = 40 + 144 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_2]
-  rw [show 144 = 40 + 104 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_3]
-  rw [show 104 = 40 + 64 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_4]
-  rw [show 64 = 40 + 24 by decide, pluckerChunk_add, Nat.zero_add, hPK_o1_5]
-  exact hPK_o1_6
-private theorem row_o1_ok : rowCheck win5.lo win5.hi 1 (win5.ones 1) = true := by
-  change rowCheck 2201 2400 1 ⟨119, 162, 51, 51, 23, 1, 60035⟩ = true
-  exact rowCheck_of_vals hTS_o1 hTR_o1 hPK_o1 (by decide +kernel)
-
--- Row win5.o2: S=130, D=177, w=55, t=55, u=26, g=2, A=80045
-private def cML_o2 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 405, 432, 459, 485, 510, 534, 557, 579, 600, 620, 639, 657, 674, 690, 705, 719, 732, 744, 755, 765, 774, 782, 789, 795, 800, 804, 807, 809]
-private def rIL_o2 : List ℕ := [1, 3, 7, 11, 16, 21, 27, 33, 40, 47, 55, 63, 72, 81, 91, 101, 112, 123, 135, 147, 160, 173, 187, 201, 216, 231, 247, 263, 280, 297, 315, 333, 352, 371, 391, 411, 432, 453, 475, 497, 520, 543, 567, 591, 616, 641, 667, 693, 720, 747, 775, 803]
-private theorem hMF_o2 : cFastB 55 55 26 232 55 55 = 810 := by decide +kernel
-private theorem hsB_o2 : Nat.sqrt 810 = 28 := by decide +kernel
-private theorem hML_o2 : buildCMid 55 55 26 232 (nmin (177 + 1) 55) 0 = cML_o2 := by decide +kernel
-private theorem hRL_o2 : buildRInf 2 810 200 1 = rIL_o2 := by decide +kernel
-private theorem hTS_o2 : triStatsFast 177 55 55 26 = (121905, 12409875, 4334292) := by decide +kernel
-private theorem hTR_o2_0 : triRankChunk 130 55 55 26 80 98 0 = 696324 := by decide +kernel
-private theorem hTR_o2_1 : triRankChunk 130 55 55 26 80 18 696324 = 4491384 := by decide +kernel
-private theorem hTR_o2_2 : triRankChunk 130 55 55 26 18 0 4491384 = 4625049 := by decide +kernel
-private theorem hTR_o2 : triRankFastB 130 177 55 55 26 = 4625049 := by
-  apply triRankFastB_of_chunk
-  rw [show 177 + 1 = 80 + 98 by decide, triRankChunk_add, Nat.zero_add, hTR_o2_0]
-  rw [show 98 = 80 + 18 by decide, triRankChunk_add, Nat.zero_add, hTR_o2_1]
-  exact hTR_o2_2
-private theorem hPK_o2_0 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 247 0 0 = (936901, 5635411) := by decide +kernel
-private theorem hPK_o2_1 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 207 936901 5635411 = (4998741, 58560404) := by decide +kernel
-private theorem hPK_o2_2 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 167 4998741 58560404 = (8506374, 202202384) := by decide +kernel
-private theorem hPK_o2_3 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 127 8506374 202202384 = (10727214, 379318444) := by decide +kernel
-private theorem hPK_o2_4 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 87 10727214 379318444 = (11665842, 489142986) := by decide +kernel
-private theorem hPK_o2_5 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 47 11665842 489142986 = (11750752, 501766645) := by decide +kernel
-private theorem hPK_o2_6 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 40 7 11750752 501766645 = (11750752, 501766645) := by decide +kernel
-private theorem hPK_o2_7 : pluckerChunk 177 55 55 26 232 2 28 cML_o2 rIL_o2 810 7 0 11750752 501766645 = (11750752, 501766645) := by decide +kernel
-private theorem hPK_o2 : pluckerUGFast 177 55 55 26 232 2 = (11750752, 501766645) := by
-  apply pluckerUGFast_of_chunk hMF_o2 hsB_o2 hML_o2 hRL_o2
-  rw [show 55 + 232 = 40 + 247 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_0]
-  rw [show 247 = 40 + 207 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_1]
-  rw [show 207 = 40 + 167 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_2]
-  rw [show 167 = 40 + 127 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_3]
-  rw [show 127 = 40 + 87 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_4]
-  rw [show 87 = 40 + 47 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_5]
-  rw [show 47 = 40 + 7 by decide, pluckerChunk_add, Nat.zero_add, hPK_o2_6]
-  exact hPK_o2_7
-private theorem row_o2_ok : rowCheck win5.lo win5.hi 1 (win5.ones 2) = true := by
-  change rowCheck 2201 2400 1 ⟨130, 177, 55, 55, 26, 2, 80045⟩ = true
-  exact rowCheck_of_vals hTS_o2 hTR_o2 hPK_o2 (by decide +kernel)
-
--- Row win5.o3: S=137, D=186, w=60, t=60, u=29, g=3, A=76978
-private def cML_o3 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 495, 525, 554, 582, 609, 635, 660, 684, 707, 729, 750, 770, 789, 807, 824, 840, 855, 869, 882, 894, 905, 915, 924, 932, 939, 945, 950, 954, 957, 959]
-private def rIL_o3 : List ℕ := [1, 3, 7, 12, 18, 24, 31, 38, 46, 54, 63, 72, 82, 92, 103, 114, 126, 138, 151, 164, 178, 192, 207, 222, 238, 254, 271, 288, 306, 324, 343, 362, 382, 402, 423, 444, 466, 488, 511, 534, 558, 582, 607, 632, 658, 684, 711, 738, 766, 794, 823, 852, 882, 912, 943]
-private theorem hMF_o3 : cFastB 60 60 29 246 60 60 = 960 := by decide +kernel
-private theorem hsB_o3 : Nat.sqrt 960 = 30 := by decide +kernel
-private theorem hML_o3 : buildCMid 60 60 29 246 (nmin (186 + 1) 60) 0 = cML_o3 := by decide +kernel
-private theorem hRL_o3 : buildRInf 3 960 200 1 = rIL_o3 := by decide +kernel
-private theorem hTS_o3 : triStatsFast 186 60 60 29 = (150720, 16200880, 5847565) := by decide +kernel
-private theorem hTR_o3_0 : triRankChunk 137 60 60 29 80 107 0 = 816425 := by decide +kernel
-private theorem hTR_o3_1 : triRankChunk 137 60 60 29 80 27 816425 = 5578025 := by decide +kernel
-private theorem hTR_o3_2 : triRankChunk 137 60 60 29 27 0 5578025 = 6007370 := by decide +kernel
-private theorem hTR_o3 : triRankFastB 137 186 60 60 29 = 6007370 := by
-  apply triRankFastB_of_chunk
-  rw [show 186 + 1 = 80 + 107 by decide, triRankChunk_add, Nat.zero_add, hTR_o3_0]
-  rw [show 107 = 80 + 27 by decide, triRankChunk_add, Nat.zero_add, hTR_o3_1]
-  exact hTR_o3_2
-private theorem hPK_o3_0 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 266 0 0 = (984501, 6904224) := by decide +kernel
-private theorem hPK_o3_1 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 226 984501 6904224 = (5745546, 68830949) := by decide +kernel
-private theorem hPK_o3_2 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 186 5745546 68830949 = (10265938, 241512386) := by decide +kernel
-private theorem hPK_o3_3 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 146 10265938 241512386 = (13275698, 472321786) := by decide +kernel
-private theorem hPK_o3_4 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 106 13275698 472321786 = (14753313, 641851254) := by decide +kernel
-private theorem hPK_o3_5 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 66 14753313 641851254 = (15005899, 679256955) := by decide +kernel
-private theorem hPK_o3_6 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 40 26 15005899 679256955 = (15005899, 679256955) := by decide +kernel
-private theorem hPK_o3_7 : pluckerChunk 186 60 60 29 246 3 30 cML_o3 rIL_o3 960 26 0 15005899 679256955 = (15005899, 679256955) := by decide +kernel
-private theorem hPK_o3 : pluckerUGFast 186 60 60 29 246 3 = (15005899, 679256955) := by
-  apply pluckerUGFast_of_chunk hMF_o3 hsB_o3 hML_o3 hRL_o3
-  rw [show 60 + 246 = 40 + 266 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_0]
-  rw [show 266 = 40 + 226 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_1]
-  rw [show 226 = 40 + 186 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_2]
-  rw [show 186 = 40 + 146 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_3]
-  rw [show 146 = 40 + 106 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_4]
-  rw [show 106 = 40 + 66 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_5]
-  rw [show 66 = 40 + 26 by decide, pluckerChunk_add, Nat.zero_add, hPK_o3_6]
-  exact hPK_o3_7
-private theorem row_o3_ok : rowCheck win5.lo win5.hi 1 (win5.ones 3) = true := by
-  change rowCheck 2201 2400 1 ⟨137, 186, 60, 60, 29, 3, 76978⟩ = true
-  exact rowCheck_of_vals hTS_o3 hTR_o3 hPK_o3 (by decide +kernel)
-
--- Row win5.o4: S=146, D=199, w=64, t=64, u=31, g=4, A=58015
-private def cML_o4 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 560, 592, 623, 653, 682, 710, 737, 763, 788, 812, 835, 857, 878, 898, 917, 935, 952, 968, 983, 997, 1010, 1022, 1033, 1043, 1052, 1060, 1067, 1073, 1078, 1082, 1085, 1087]
-private def rIL_o4 : List ℕ := [1, 3, 7, 12, 19, 26, 34, 42, 51, 60, 70, 80, 91, 102, 114, 126, 139, 152, 166, 180, 195, 210, 226, 242, 259, 276, 294, 312, 331, 350, 370, 390, 411, 432, 454, 476, 499, 522, 546, 570, 595, 620, 646, 672, 699, 726, 754, 782, 811, 840, 870, 900, 931, 962, 994, 1026, 1059]
-private theorem hMF_o4 : cFastB 64 64 31 263 64 64 = 1088 := by decide +kernel
-private theorem hsB_o4 : Nat.sqrt 1088 = 32 := by decide +kernel
-private theorem hML_o4 : buildCMid 64 64 31 263 (nmin (199 + 1) 64) 0 = cML_o4 := by decide +kernel
-private theorem hRL_o4 : buildRInf 4 1088 200 1 = rIL_o4 := by decide +kernel
-private theorem hTS_o4 : triStatsFast 199 64 64 31 = (182784, 21012816, 7568160) := by decide +kernel
-private theorem hTR_o4_0 : triRankChunk 146 64 64 31 80 120 0 = 841075 := by decide +kernel
-private theorem hTR_o4_1 : triRankChunk 146 64 64 31 80 40 841075 = 6402225 := by decide +kernel
-private theorem hTR_o4_2 : triRankChunk 146 64 64 31 40 0 6402225 = 7723403 := by decide +kernel
-private theorem hTR_o4 : triRankFastB 146 199 64 64 31 = 7723403 := by
-  apply triRankFastB_of_chunk
-  rw [show 199 + 1 = 80 + 120 by decide, triRankChunk_add, Nat.zero_add, hTR_o4_0]
-  rw [show 120 = 80 + 40 by decide, triRankChunk_add, Nat.zero_add, hTR_o4_1]
+  rw [show 227 + 1 = 80 + 148 by decide, triRankChunk_add, Nat.zero_add, hTR_o4_0]
+  rw [show 148 = 80 + 68 by decide, triRankChunk_add, Nat.zero_add, hTR_o4_1]
   exact hTR_o4_2
-private theorem hPK_o4_0 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 287 0 0 = (1055901, 8457993) := by decide +kernel
-private theorem hPK_o4_1 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 247 1055901 8457993 = (6544971, 81776455) := by decide +kernel
-private theorem hPK_o4_2 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 207 6544971 81776455 = (12226062, 289634889) := by decide +kernel
-private theorem hPK_o4_3 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 167 12226062 289634889 = (16212982, 587639409) := by decide +kernel
-private theorem hPK_o4_4 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 127 16212982 587639409 = (18459141, 842516433) := by decide +kernel
-private theorem hPK_o4_5 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 87 18459141 842516433 = (19108781, 939427376) := by decide +kernel
-private theorem hPK_o4_6 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 47 19108781 939427376 = (19120061, 941484503) := by decide +kernel
-private theorem hPK_o4_7 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 40 7 19120061 941484503 = (19120061, 941484503) := by decide +kernel
-private theorem hPK_o4_8 : pluckerChunk 199 64 64 31 263 4 32 cML_o4 rIL_o4 1088 7 0 19120061 941484503 = (19120061, 941484503) := by decide +kernel
-private theorem hPK_o4 : pluckerUGFast 199 64 64 31 263 4 = (19120061, 941484503) := by
+private theorem hPK_o4_0 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 333 0 0 = (1222501, 9786285) := by decide +kernel
+private theorem hPK_o4_1 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 293 1222501 9786285 = (8291721, 96448817) := by decide +kernel
+private theorem hPK_o4_2 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 253 8291721 96448817 = (17347587, 362599349) := by decide +kernel
+private theorem hPK_o4_3 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 213 17347587 362599349 = (24365256, 818323100) := by decide +kernel
+private theorem hPK_o4_4 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 173 24365256 818323100 = (29144736, 1316840420) := by decide +kernel
+private theorem hPK_o4_5 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 133 29144736 1316840420 = (31688435, 1679854492) := by decide +kernel
+private theorem hPK_o4_6 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 93 31688435 1679854492 = (32327195, 1793665627) := by decide +kernel
+private theorem hPK_o4_7 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 53 32327195 1793665627 = (32332635, 1794825818) := by decide +kernel
+private theorem hPK_o4_8 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 40 13 32332635 1794825818 = (32332635, 1794825818) := by decide +kernel
+private theorem hPK_o4_9 : pluckerChunk 227 73 73 34 300 4 37 cML_o4 rIL_o4 1400 13 0 32332635 1794825818 = (32332635, 1794825818) := by decide +kernel
+private theorem hPK_o4 : pluckerUGFast 227 73 73 34 300 4 = (32332635, 1794825818) := by
   apply pluckerUGFast_of_chunk hMF_o4 hsB_o4 hML_o4 hRL_o4
-  rw [show 64 + 263 = 40 + 287 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_0]
-  rw [show 287 = 40 + 247 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_1]
-  rw [show 247 = 40 + 207 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_2]
-  rw [show 207 = 40 + 167 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_3]
-  rw [show 167 = 40 + 127 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_4]
-  rw [show 127 = 40 + 87 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_5]
-  rw [show 87 = 40 + 47 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_6]
-  rw [show 47 = 40 + 7 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_7]
-  exact hPK_o4_8
+  rw [show 73 + 300 = 40 + 333 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_0]
+  rw [show 333 = 40 + 293 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_1]
+  rw [show 293 = 40 + 253 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_2]
+  rw [show 253 = 40 + 213 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_3]
+  rw [show 213 = 40 + 173 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_4]
+  rw [show 173 = 40 + 133 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_5]
+  rw [show 133 = 40 + 93 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_6]
+  rw [show 93 = 40 + 53 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_7]
+  rw [show 53 = 40 + 13 by decide, pluckerChunk_add, Nat.zero_add, hPK_o4_8]
+  exact hPK_o4_9
 private theorem row_o4_ok : rowCheck win5.lo win5.hi 1 (win5.ones 4) = true := by
-  change rowCheck 2201 2400 1 ⟨146, 199, 64, 64, 31, 4, 58015⟩ = true
+  change rowCheck 2601 3010 1 ⟨167, 227, 73, 73, 34, 4, 88279⟩ = true
   exact rowCheck_of_vals hTS_o4 hTR_o4 hPK_o4 (by decide +kernel)
 
--- Row win5.o5: S=157, D=214, w=67, t=67, u=32, g=5, A=68763
-private def cML_o5 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 594, 627, 660, 692, 723, 753, 782, 810, 837, 863, 888, 912, 935, 957, 978, 998, 1017, 1035, 1052, 1068, 1083, 1097, 1110, 1122, 1133, 1143, 1152, 1160, 1167, 1173, 1178, 1182, 1185, 1187]
-private def rIL_o5 : List ℕ := [1, 3, 7, 12, 19, 27, 36, 45, 55, 65, 76, 87, 99, 111, 124, 137, 151, 165, 180, 195, 211, 227, 244, 261, 279, 297, 316, 335, 355, 375, 396, 417, 439, 461, 484, 507, 531, 555, 580, 605, 631, 657, 684, 711, 739, 767, 796, 825, 855, 885, 916, 947, 979, 1011, 1044, 1077, 1111, 1145, 1180]
-private theorem hMF_o5 : cFastB 67 67 32 281 67 67 = 1188 := by decide +kernel
-private theorem hsB_o5 : Nat.sqrt 1188 = 34 := by decide +kernel
-private theorem hML_o5 : buildCMid 67 67 32 281 (nmin (214 + 1) 67) 0 = cML_o5 := by decide +kernel
-private theorem hRL_o5 : buildRInf 5 1188 200 1 = rIL_o5 := by decide +kernel
-private theorem hTS_o5 : triStatsFast 214 67 67 32 = (215622, 26565264, 9351276) := by decide +kernel
-private theorem hTR_o5_0 : triRankChunk 157 67 67 32 80 135 0 = 824460 := by decide +kernel
-private theorem hTR_o5_1 : triRankChunk 157 67 67 32 80 55 824460 = 6792728 := by decide +kernel
-private theorem hTR_o5_2 : triRankChunk 157 67 67 32 55 0 6792728 = 9839445 := by decide +kernel
-private theorem hTR_o5 : triRankFastB 157 214 67 67 32 = 9839445 := by
+private def cML_o5 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 702, 738, 774, 810, 846, 882, 918, 954, 989, 1023, 1056, 1088, 1119, 1149, 1178, 1206, 1233, 1259, 1284, 1308, 1331, 1353, 1374, 1394, 1413, 1431, 1448, 1464, 1479, 1493, 1506, 1518, 1529, 1539, 1548, 1556, 1563, 1569, 1574, 1578, 1581, 1583]
+private def rIL_o5 : List ℕ := [1, 3, 7, 12, 19, 27, 36, 45, 55, 65, 76, 87, 99, 111, 124, 137, 151, 165, 180, 195, 211, 227, 244, 261, 279, 297, 316, 335, 355, 375, 396, 417, 439, 461, 484, 507, 531, 555, 580, 605, 631, 657, 684, 711, 739, 767, 796, 825, 855, 885, 916, 947, 979, 1011, 1044, 1077, 1111, 1145, 1180, 1215, 1251, 1287, 1324, 1361, 1399, 1437, 1476, 1515, 1555]
+private theorem hMF_o5 : cFastB 78 78 35 327 78 78 = 1584 := by decide +kernel
+private theorem hsB_o5 : Nat.sqrt 1584 = 39 := by decide +kernel
+private theorem hML_o5 : buildCMid 78 78 35 327 (nmin (249 + 1) 78) 0 = cML_o5 := by decide +kernel
+private theorem hRL_o5 : buildRInf 5 1584 200 1 = rIL_o5 := by decide +kernel
+private theorem hTS_o5 : triStatsFast 249 78 78 35 = (334224, 47915076, 16817826) := by decide +kernel
+private theorem hTR_o5_0 : triRankChunk 183 78 78 35 80 170 0 = 936330 := by decide +kernel
+private theorem hTR_o5_1 : triRankChunk 183 78 78 35 80 90 936330 = 7977959 := by decide +kernel
+private theorem hTR_o5_2 : triRankChunk 183 78 78 35 80 10 7977959 = 17765660 := by decide +kernel
+private theorem hTR_o5_3 : triRankChunk 183 78 78 35 10 0 17765660 = 17804435 := by decide +kernel
+private theorem hTR_o5 : triRankFastB 183 249 78 78 35 = 17804435 := by
   apply triRankFastB_of_chunk
-  rw [show 214 + 1 = 80 + 135 by decide, triRankChunk_add, Nat.zero_add, hTR_o5_0]
-  rw [show 135 = 80 + 55 by decide, triRankChunk_add, Nat.zero_add, hTR_o5_1]
-  exact hTR_o5_2
-private theorem hPK_o5_0 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 308 0 0 = (1139201, 10261340) := by decide +kernel
-private theorem hPK_o5_1 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 268 1139201 10261340 = (7343795, 96846114) := by decide +kernel
-private theorem hPK_o5_2 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 228 7343795 96846114 = (14227436, 344201708) := by decide +kernel
-private theorem hPK_o5_3 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 188 14227436 344201708 = (19276556, 717097268) := by decide +kernel
-private theorem hPK_o5_4 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 148 19276556 717097268 = (22424876, 1072895228) := by decide +kernel
-private theorem hPK_o5_5 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 108 22424876 1072895228 = (23712566, 1266417141) := by decide +kernel
-private theorem hPK_o5_6 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 68 23712566 1266417141 = (23830964, 1288084456) := by decide +kernel
-private theorem hPK_o5_7 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 40 28 23830964 1288084456 = (23830964, 1288084456) := by decide +kernel
-private theorem hPK_o5_8 : pluckerChunk 214 67 67 32 281 5 34 cML_o5 rIL_o5 1188 28 0 23830964 1288084456 = (23830964, 1288084456) := by decide +kernel
-private theorem hPK_o5 : pluckerUGFast 214 67 67 32 281 5 = (23830964, 1288084456) := by
+  rw [show 249 + 1 = 80 + 170 by decide, triRankChunk_add, Nat.zero_add, hTR_o5_0]
+  rw [show 170 = 80 + 90 by decide, triRankChunk_add, Nat.zero_add, hTR_o5_1]
+  rw [show 90 = 80 + 10 by decide, triRankChunk_add, Nat.zero_add, hTR_o5_2]
+  exact hTR_o5_3
+private theorem hPK_o5_0 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 365 0 0 = (1347451, 12129955) := by decide +kernel
+private theorem hPK_o5_1 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 325 1347451 12129955 = (9365405, 116611644) := by decide +kernel
+private theorem hPK_o5_2 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 285 9365405 116611644 = (20959010, 439080572) := by decide +kernel
+private theorem hPK_o5_3 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 245 20959010 439080572 = (30334418, 1020527315) := by decide +kernel
+private theorem hPK_o5_4 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 205 30334418 1020527315 = (37182978, 1715455995) := by decide +kernel
+private theorem hPK_o5_5 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 165 37182978 1715455995 = (41497138, 2322135075) := by decide +kernel
+private theorem hPK_o5_6 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 125 41497138 2322135075 = (43345914, 2651532305) := by decide +kernel
+private theorem hPK_o5_7 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 85 43345914 2651532305 = (43576927, 2700511938) := by decide +kernel
+private theorem hPK_o5_8 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 45 43576927 2700511938 = (43576927, 2700511938) := by decide +kernel
+private theorem hPK_o5_9 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 40 5 43576927 2700511938 = (43576927, 2700511938) := by decide +kernel
+private theorem hPK_o5_10 : pluckerChunk 249 78 78 35 327 5 39 cML_o5 rIL_o5 1584 5 0 43576927 2700511938 = (43576927, 2700511938) := by decide +kernel
+private theorem hPK_o5 : pluckerUGFast 249 78 78 35 327 5 = (43576927, 2700511938) := by
   apply pluckerUGFast_of_chunk hMF_o5 hsB_o5 hML_o5 hRL_o5
-  rw [show 67 + 281 = 40 + 308 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_0]
-  rw [show 308 = 40 + 268 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_1]
-  rw [show 268 = 40 + 228 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_2]
-  rw [show 228 = 40 + 188 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_3]
-  rw [show 188 = 40 + 148 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_4]
-  rw [show 148 = 40 + 108 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_5]
-  rw [show 108 = 40 + 68 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_6]
-  rw [show 68 = 40 + 28 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_7]
-  exact hPK_o5_8
+  rw [show 78 + 327 = 40 + 365 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_0]
+  rw [show 365 = 40 + 325 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_1]
+  rw [show 325 = 40 + 285 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_2]
+  rw [show 285 = 40 + 245 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_3]
+  rw [show 245 = 40 + 205 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_4]
+  rw [show 205 = 40 + 165 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_5]
+  rw [show 165 = 40 + 125 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_6]
+  rw [show 125 = 40 + 85 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_7]
+  rw [show 85 = 40 + 45 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_8]
+  rw [show 45 = 40 + 5 by decide, pluckerChunk_add, Nat.zero_add, hPK_o5_9]
+  exact hPK_o5_10
 private theorem row_o5_ok : rowCheck win5.lo win5.hi 1 (win5.ones 5) = true := by
-  change rowCheck 2201 2400 1 ⟨157, 214, 67, 67, 32, 5, 68763⟩ = true
+  change rowCheck 2601 3010 1 ⟨183, 249, 78, 78, 35, 5, 115732⟩ = true
   exact rowCheck_of_vals hTS_o5 hTR_o5 hPK_o5 (by decide +kernel)
 
--- Row win5.o6: S=169, D=230, w=72, t=72, u=35, g=6, A=8389
-private def cML_o6 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 702, 738, 773, 807, 840, 872, 903, 933, 962, 990, 1017, 1043, 1068, 1092, 1115, 1137, 1158, 1178, 1197, 1215, 1232, 1248, 1263, 1277, 1290, 1302, 1313, 1323, 1332, 1340, 1347, 1353, 1358, 1362, 1365, 1367]
-private def rIL_o6 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 47, 58, 69, 81, 93, 106, 119, 133, 147, 162, 177, 193, 209, 226, 243, 261, 279, 298, 317, 337, 357, 378, 399, 421, 443, 466, 489, 513, 537, 562, 587, 613, 639, 666, 693, 721, 749, 778, 807, 837, 867, 898, 929, 961, 993, 1026, 1059, 1093, 1127, 1162, 1197, 1233, 1269, 1306, 1343]
-private theorem hMF_o6 : cFastB 72 72 35 302 72 72 = 1368 := by decide +kernel
-private theorem hsB_o6 : Nat.sqrt 1368 = 36 := by decide +kernel
-private theorem hML_o6 : buildCMid 72 72 35 302 (nmin (230 + 1) 72) 0 = cML_o6 := by decide +kernel
-private theorem hRL_o6 : buildRInf 6 1368 200 1 = rIL_o6 := by decide +kernel
-private theorem hTS_o6 : triStatsFast 230 72 72 35 = (266760, 35323014, 12444378) := by decide +kernel
-private theorem hTR_o6_0 : triRankChunk 169 72 72 35 80 151 0 = 883445 := by decide +kernel
-private theorem hTR_o6_1 : triRankChunk 169 72 72 35 80 71 883445 = 7415409 := by decide +kernel
-private theorem hTR_o6_2 : triRankChunk 169 72 72 35 71 0 7415409 = 13125653 := by decide +kernel
-private theorem hTR_o6 : triRankFastB 169 230 72 72 35 = 13125653 := by
+private def cML_o6 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 703, 741, 780, 820, 861, 903, 946, 990, 1034, 1078, 1122, 1166, 1210, 1254, 1297, 1339, 1380, 1420, 1459, 1497, 1534, 1570, 1605, 1639, 1672, 1704, 1735, 1765, 1794, 1822, 1849, 1875, 1900, 1924, 1947, 1969, 1990, 2010, 2029, 2047, 2064, 2080, 2095, 2109, 2122, 2134, 2145, 2155, 2164, 2172, 2179, 2185, 2190, 2194, 2197, 2199]
+private def rIL_o6 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 47, 58, 69, 81, 93, 106, 119, 133, 147, 162, 177, 193, 209, 226, 243, 261, 279, 298, 317, 337, 357, 378, 399, 421, 443, 466, 489, 513, 537, 562, 587, 613, 639, 666, 693, 721, 749, 778, 807, 837, 867, 898, 929, 961, 993, 1026, 1059, 1093, 1127, 1162, 1197, 1233, 1269, 1306, 1343, 1381, 1419, 1458, 1497, 1537, 1577, 1618, 1659, 1701, 1743, 1786, 1829, 1873, 1917, 1962, 2007, 2053, 2099, 2146, 2193]
+private theorem hMF_o6 : cFastB 92 92 43 373 92 92 = 2200 := by decide +kernel
+private theorem hsB_o6 : Nat.sqrt 2200 = 46 := by decide +kernel
+private theorem hML_o6 : buildCMid 92 92 43 373 (nmin (281 + 1) 92) 0 = cML_o6 := by decide +kernel
+private theorem hRL_o6 : buildRInf 6 2200 200 1 = rIL_o6 := by decide +kernel
+private theorem hTS_o6 : triStatsFast 281 92 92 43 = (519200, 84482750, 30884260) := by decide +kernel
+private theorem hTR_o6_0 : triRankChunk 207 92 92 43 50 232 0 = 317159 := by decide +kernel
+private theorem hTR_o6_1 : triRankChunk 207 92 92 43 50 182 317159 = 2434573 := by decide +kernel
+private theorem hTR_o6_2 : triRankChunk 207 92 92 43 50 132 2434573 = 8289550 := by decide +kernel
+private theorem hTR_o6_3 : triRankChunk 207 92 92 43 50 82 8289550 = 19319141 := by decide +kernel
+private theorem hTR_o6_4 : triRankChunk 207 92 92 43 50 32 19319141 = 30018236 := by decide +kernel
+private theorem hTR_o6_5 : triRankChunk 207 92 92 43 32 0 30018236 = 31117796 := by decide +kernel
+private theorem hTR_o6 : triRankFastB 207 281 92 92 43 = 31117796 := by
   apply triRankFastB_of_chunk
-  rw [show 230 + 1 = 80 + 151 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_0]
-  rw [show 151 = 80 + 71 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_1]
-  exact hTR_o6_2
-private theorem hPK_o6_0 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 334 0 0 = (1228451, 12290626) := by decide +kernel
-private theorem hPK_o6_1 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 294 1228451 12290626 = (8296633, 113870073) := by decide +kernel
-private theorem hPK_o6_2 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 254 8296633 113870073 = (17104126, 409325240) := by decide +kernel
-private theorem hPK_o6_3 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 214 17104126 409325240 = (23849240, 885126364) := by decide +kernel
-private theorem hPK_o6_4 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 174 23849240 885126364 = (28405760, 1386162564) := by decide +kernel
-private theorem hPK_o6_5 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 134 28405760 1386162564 = (30777246, 1737995512) := by decide +kernel
-private theorem hPK_o6_6 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 94 30777246 1737995512 = (31317156, 1837104529) := by decide +kernel
-private theorem hPK_o6_7 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 54 31317156 1837104529 = (31318965, 1837502275) := by decide +kernel
-private theorem hPK_o6_8 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 40 14 31318965 1837502275 = (31318965, 1837502275) := by decide +kernel
-private theorem hPK_o6_9 : pluckerChunk 230 72 72 35 302 6 36 cML_o6 rIL_o6 1368 14 0 31318965 1837502275 = (31318965, 1837502275) := by decide +kernel
-private theorem hPK_o6 : pluckerUGFast 230 72 72 35 302 6 = (31318965, 1837502275) := by
+  rw [show 281 + 1 = 50 + 232 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_0]
+  rw [show 232 = 50 + 182 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_1]
+  rw [show 182 = 50 + 132 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_2]
+  rw [show 132 = 50 + 82 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_3]
+  rw [show 82 = 50 + 32 by decide, triRankChunk_add, Nat.zero_add, hTR_o6_4]
+  exact hTR_o6_5
+private theorem hPK_o6_0 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 425 0 0 = (1531901, 15316915) := by decide +kernel
+private theorem hPK_o6_1 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 385 1531901 15316915 = (10785091, 144603155) := by decide +kernel
+private theorem hPK_o6_2 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 345 10785091 144603155 = (28934424, 552240870) := by decide +kernel
+private theorem hPK_o6_3 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 305 28934424 552240870 = (45259135, 1366457118) := by decide +kernel
+private theorem hPK_o6_4 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 265 45259135 1366457118 = (58189611, 2503463508) := by decide +kernel
+private theorem hPK_o6_5 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 225 58189611 2503463508 = (67600251, 3703380948) := by decide +kernel
+private theorem hPK_o6_6 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 185 67600251 3703380948 = (73490930, 4684636959) := by decide +kernel
+private theorem hPK_o6_7 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 145 73490930 4684636959 = (76026430, 5202493506) := by decide +kernel
+private theorem hPK_o6_8 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 105 76026430 5202493506 = (76392959, 5290178442) := by decide +kernel
+private theorem hPK_o6_9 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 65 76392959 5290178442 = (76392959, 5290178442) := by decide +kernel
+private theorem hPK_o6_10 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 40 25 76392959 5290178442 = (76392959, 5290178442) := by decide +kernel
+private theorem hPK_o6_11 : pluckerChunk 281 92 92 43 373 6 46 cML_o6 rIL_o6 2200 25 0 76392959 5290178442 = (76392959, 5290178442) := by decide +kernel
+private theorem hPK_o6 : pluckerUGFast 281 92 92 43 373 6 = (76392959, 5290178442) := by
   apply pluckerUGFast_of_chunk hMF_o6 hsB_o6 hML_o6 hRL_o6
-  rw [show 72 + 302 = 40 + 334 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_0]
-  rw [show 334 = 40 + 294 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_1]
-  rw [show 294 = 40 + 254 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_2]
-  rw [show 254 = 40 + 214 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_3]
-  rw [show 214 = 40 + 174 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_4]
-  rw [show 174 = 40 + 134 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_5]
-  rw [show 134 = 40 + 94 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_6]
-  rw [show 94 = 40 + 54 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_7]
-  rw [show 54 = 40 + 14 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_8]
-  exact hPK_o6_9
+  rw [show 92 + 373 = 40 + 425 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_0]
+  rw [show 425 = 40 + 385 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_1]
+  rw [show 385 = 40 + 345 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_2]
+  rw [show 345 = 40 + 305 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_3]
+  rw [show 305 = 40 + 265 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_4]
+  rw [show 265 = 40 + 225 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_5]
+  rw [show 225 = 40 + 185 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_6]
+  rw [show 185 = 40 + 145 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_7]
+  rw [show 145 = 40 + 105 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_8]
+  rw [show 105 = 40 + 65 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_9]
+  rw [show 65 = 40 + 25 by decide, pluckerChunk_add, Nat.zero_add, hPK_o6_10]
+  exact hPK_o6_11
 private theorem row_o6_ok : rowCheck win5.lo win5.hi 1 (win5.ones 6) = true := by
-  change rowCheck 2201 2400 1 ⟨169, 230, 72, 72, 35, 6, 8389⟩ = true
+  change rowCheck 2601 3010 1 ⟨207, 281, 92, 92, 43, 6, 3154⟩ = true
   exact rowCheck_of_vals hTS_o6 hTR_o6 hPK_o6 (by decide +kernel)
 
--- Row win5.o7: S=181, D=246, w=77, t=77, u=37, g=7, A=5025
-private def cML_o7 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 703, 741, 779, 817, 855, 892, 928, 963, 997, 1030, 1062, 1093, 1123, 1152, 1180, 1207, 1233, 1258, 1282, 1305, 1327, 1348, 1368, 1387, 1405, 1422, 1438, 1453, 1467, 1480, 1492, 1503, 1513, 1522, 1530, 1537, 1543, 1548, 1552, 1555, 1557]
-private def rIL_o7 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 60, 72, 85, 98, 112, 126, 141, 156, 172, 188, 205, 222, 240, 258, 277, 296, 316, 336, 357, 378, 400, 422, 445, 468, 492, 516, 541, 566, 592, 618, 645, 672, 700, 728, 757, 786, 816, 846, 877, 908, 940, 972, 1005, 1038, 1072, 1106, 1141, 1176, 1212, 1248, 1285, 1322, 1360, 1398, 1437, 1476, 1516, 1556]
-private theorem hMF_o7 : cFastB 77 77 37 323 77 77 = 1558 := by decide +kernel
-private theorem hsB_o7 : Nat.sqrt 1558 = 39 := by decide +kernel
-private theorem hML_o7 : buildCMid 77 77 37 323 (nmin (246 + 1) 77) 0 = cML_o7 := by decide +kernel
-private theorem hRL_o7 : buildRInf 7 1558 200 1 = rIL_o7 := by decide +kernel
-private theorem hTS_o7 : triStatsFast 246 77 77 37 = (324843, 46006182, 16205100) := by decide +kernel
-private theorem hTR_o7_0 : triRankChunk 181 77 77 37 80 167 0 = 940829 := by decide +kernel
-private theorem hTR_o7_1 : triRankChunk 181 77 77 37 80 87 940829 = 7968022 := by decide +kernel
-private theorem hTR_o7_2 : triRankChunk 181 77 77 37 80 7 7968022 = 17129037 := by decide +kernel
-private theorem hTR_o7_3 : triRankChunk 181 77 77 37 7 0 17129037 = 17143863 := by decide +kernel
-private theorem hTR_o7 : triRankFastB 181 246 77 77 37 = 17143863 := by
+private def cML_o7 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 703, 741, 780, 820, 861, 903, 946, 990, 1034, 1078, 1122, 1166, 1209, 1251, 1292, 1332, 1371, 1409, 1446, 1482, 1517, 1551, 1584, 1616, 1647, 1677, 1706, 1734, 1761, 1787, 1812, 1836, 1859, 1881, 1902, 1922, 1941, 1959, 1976, 1992, 2007, 2021, 2034, 2046, 2057, 2067, 2076, 2084, 2091, 2097, 2102, 2106, 2109, 2111]
+private def rIL_o7 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 60, 72, 85, 98, 112, 126, 141, 156, 172, 188, 205, 222, 240, 258, 277, 296, 316, 336, 357, 378, 400, 422, 445, 468, 492, 516, 541, 566, 592, 618, 645, 672, 700, 728, 757, 786, 816, 846, 877, 908, 940, 972, 1005, 1038, 1072, 1106, 1141, 1176, 1212, 1248, 1285, 1322, 1360, 1398, 1437, 1476, 1516, 1556, 1597, 1638, 1680, 1722, 1765, 1808, 1852, 1896, 1941, 1986, 2032, 2078]
+private theorem hMF_o7 : cFastB 90 90 43 369 90 90 = 2112 := by decide +kernel
+private theorem hsB_o7 : Nat.sqrt 2112 = 45 := by decide +kernel
+private theorem hML_o7 : buildCMid 90 90 43 369 (nmin (279 + 1) 90) 0 = cML_o7 := by decide +kernel
+private theorem hRL_o7 : buildRInf 7 2112 200 1 = rIL_o7 := by decide +kernel
+private theorem hTS_o7 : triStatsFast 279 90 90 43 = (496320, 80030896, 28924742) := by decide +kernel
+private theorem hTR_o7_0 : triRankChunk 205 90 90 43 80 200 0 = 1153001 := by decide +kernel
+private theorem hTR_o7_1 : triRankChunk 205 90 90 43 80 120 1153001 = 9578780 := by decide +kernel
+private theorem hTR_o7_2 : triRankChunk 205 90 90 43 80 40 9578780 = 27417335 := by decide +kernel
+private theorem hTR_o7_3 : triRankChunk 205 90 90 43 40 0 27417335 = 29434945 := by decide +kernel
+private theorem hTR_o7 : triRankFastB 205 279 90 90 43 = 29434945 := by
   apply triRankFastB_of_chunk
-  rw [show 246 + 1 = 80 + 167 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_0]
-  rw [show 167 = 80 + 87 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_1]
-  rw [show 87 = 80 + 7 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_2]
+  rw [show 279 + 1 = 80 + 200 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_0]
+  rw [show 200 = 80 + 120 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_1]
+  rw [show 120 = 80 + 40 by decide, triRankChunk_add, Nat.zero_add, hTR_o7_2]
   exact hTR_o7_3
-private theorem hPK_o7_0 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 360 0 0 = (1317701, 14498412) := by decide +kernel
-private theorem hPK_o7_1 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 320 1317701 14498412 = (9137451, 132154387) := by decide +kernel
-private theorem hPK_o7_2 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 280 9137451 132154387 = (20153631, 478292346) := by decide +kernel
-private theorem hPK_o7_3 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 240 20153631 478292346 = (28893314, 1065900935) := by decide +kernel
-private theorem hPK_o7_4 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 200 28893314 1065900935 = (35142314, 1733124955) := by decide +kernel
-private theorem hPK_o7_5 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 160 35142314 1733124955 = (38898514, 2280808175) := by decide +kernel
-private theorem hPK_o7_6 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 120 38898514 2280808175 = (40286164, 2534616377) := by decide +kernel
-private theorem hPK_o7_7 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 80 40286164 2534616377 = (40383950, 2555779242) := by decide +kernel
-private theorem hPK_o7_8 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 40 40383950 2555779242 = (40383950, 2555779242) := by decide +kernel
-private theorem hPK_o7_9 : pluckerChunk 246 77 77 37 323 7 39 cML_o7 rIL_o7 1558 40 0 40383950 2555779242 = (40383950, 2555779242) := by decide +kernel
-private theorem hPK_o7 : pluckerUGFast 246 77 77 37 323 7 = (40383950, 2555779242) := by
+private theorem hPK_o7_0 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 419 0 0 = (1514051, 16652949) := by decide +kernel
+private theorem hPK_o7_1 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 379 1514051 16652949 = (10649791, 153453579) := by decide +kernel
+private theorem hPK_o7_2 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 339 10649791 153453579 = (27998982, 575862339) := by decide +kernel
+private theorem hPK_o7_3 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 299 27998982 575862339 = (43255113, 1395579258) := by decide +kernel
+private theorem hPK_o7_4 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 259 43255113 1395579258 = (55206993, 2499999458) := by decide +kernel
+private theorem hPK_o7_5 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 219 55206993 2499999458 = (63779673, 3631290058) := by decide +kernel
+private theorem hPK_o7_6 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 179 63779673 3631290058 = (68973409, 4519164642) := by decide +kernel
+private theorem hPK_o7_7 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 139 68973409 4519164642 = (71007279, 4942984559) := by decide +kernel
+private theorem hPK_o7_8 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 99 71007279 4942984559 = (71215194, 4993490161) := by decide +kernel
+private theorem hPK_o7_9 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 59 71215194 4993490161 = (71215194, 4993490161) := by decide +kernel
+private theorem hPK_o7_10 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 40 19 71215194 4993490161 = (71215194, 4993490161) := by decide +kernel
+private theorem hPK_o7_11 : pluckerChunk 279 90 90 43 369 7 45 cML_o7 rIL_o7 2112 19 0 71215194 4993490161 = (71215194, 4993490161) := by decide +kernel
+private theorem hPK_o7 : pluckerUGFast 279 90 90 43 369 7 = (71215194, 4993490161) := by
   apply pluckerUGFast_of_chunk hMF_o7 hsB_o7 hML_o7 hRL_o7
-  rw [show 77 + 323 = 40 + 360 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_0]
-  rw [show 360 = 40 + 320 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_1]
-  rw [show 320 = 40 + 280 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_2]
-  rw [show 280 = 40 + 240 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_3]
-  rw [show 240 = 40 + 200 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_4]
-  rw [show 200 = 40 + 160 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_5]
-  rw [show 160 = 40 + 120 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_6]
-  rw [show 120 = 40 + 80 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_7]
-  rw [show 80 = 40 + 40 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_8]
-  exact hPK_o7_9
+  rw [show 90 + 369 = 40 + 419 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_0]
+  rw [show 419 = 40 + 379 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_1]
+  rw [show 379 = 40 + 339 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_2]
+  rw [show 339 = 40 + 299 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_3]
+  rw [show 299 = 40 + 259 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_4]
+  rw [show 259 = 40 + 219 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_5]
+  rw [show 219 = 40 + 179 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_6]
+  rw [show 179 = 40 + 139 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_7]
+  rw [show 139 = 40 + 99 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_8]
+  rw [show 99 = 40 + 59 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_9]
+  rw [show 59 = 40 + 19 by decide, pluckerChunk_add, Nat.zero_add, hPK_o7_10]
+  exact hPK_o7_11
 private theorem row_o7_ok : rowCheck win5.lo win5.hi 1 (win5.ones 7) = true := by
-  change rowCheck 2201 2400 1 ⟨181, 246, 77, 77, 37, 7, 5025⟩ = true
+  change rowCheck 2601 3010 1 ⟨205, 279, 90, 90, 43, 7, 16885⟩ = true
   exact rowCheck_of_vals hTS_o7 hTR_o7 hPK_o7 (by decide +kernel)
 
--- Row win5.o8: S=181, D=246, w=79, t=79, u=35, g=8, A=196122
-private def cML_o8 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 702, 738, 774, 810, 846, 882, 918, 954, 990, 1025, 1059, 1092, 1124, 1155, 1185, 1214, 1242, 1269, 1295, 1320, 1344, 1367, 1389, 1410, 1430, 1449, 1467, 1484, 1500, 1515, 1529, 1542, 1554, 1565, 1575, 1584, 1592, 1599, 1605, 1610, 1614, 1617, 1619]
-private def rIL_o8 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 61, 74, 88, 102, 117, 132, 148, 164, 181, 198, 216, 234, 253, 272, 292, 312, 333, 354, 376, 398, 421, 444, 468, 492, 517, 542, 568, 594, 621, 648, 676, 704, 733, 762, 792, 822, 853, 884, 916, 948, 981, 1014, 1048, 1082, 1117, 1152, 1188, 1224, 1261, 1298, 1336, 1374, 1413, 1452, 1492, 1532, 1573, 1614]
-private theorem hMF_o8 : cFastB 79 79 35 325 79 79 = 1620 := by decide +kernel
-private theorem hsB_o8 : Nat.sqrt 1620 = 40 := by decide +kernel
-private theorem hML_o8 : buildCMid 79 79 35 325 (nmin (246 + 1) 79) 0 = cML_o8 := by decide +kernel
-private theorem hRL_o8 : buildRInf 8 1620 200 1 = rIL_o8 := by decide +kernel
-private theorem hTS_o8 : triStatsFast 246 79 79 35 = (336150, 47761380, 17100210) := by decide +kernel
-private theorem hTR_o8_0 : triRankChunk 181 79 79 35 80 167 0 = 1013064 := by decide +kernel
-private theorem hTR_o8_1 : triRankChunk 181 79 79 35 80 87 1013064 = 8338440 := by decide +kernel
-private theorem hTR_o8_2 : triRankChunk 181 79 79 35 80 7 8338440 = 17646984 := by decide +kernel
-private theorem hTR_o8_3 : triRankChunk 181 79 79 35 7 0 17646984 = 17661810 := by decide +kernel
-private theorem hTR_o8 : triRankFastB 181 246 79 79 35 = 17661810 := by
+private def cML_o8 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 703, 741, 780, 820, 861, 903, 946, 990, 1035, 1081, 1128, 1176, 1225, 1274, 1323, 1372, 1421, 1470, 1519, 1568, 1617, 1665, 1712, 1758, 1803, 1847, 1890, 1932, 1973, 2013, 2052, 2090, 2127, 2163, 2198, 2232, 2265, 2297, 2328, 2358, 2387, 2415, 2442, 2468, 2493, 2517, 2540, 2562, 2583, 2603, 2622, 2640, 2657, 2673, 2688, 2702, 2715, 2727, 2738, 2748, 2757, 2765, 2772, 2778, 2783, 2787, 2790]
+private def rIL_o8 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 61, 75, 91, 107, 124, 141, 159, 177, 196, 215, 235, 255, 276, 297, 319, 341, 364, 387, 411, 435, 460, 485, 511, 537, 564, 591, 619, 647, 676, 705, 735, 765, 796, 827, 859, 891, 924, 957, 991, 1025, 1060, 1095, 1131, 1167, 1204, 1241, 1279, 1317, 1356, 1395, 1435, 1475, 1516, 1557, 1599, 1641, 1684, 1727, 1771, 1815, 1860, 1905, 1951, 1997, 2044, 2091, 2139, 2187, 2236, 2285, 2335, 2385, 2436, 2487, 2539, 2591, 2644, 2697, 2751]
+private theorem hMF_o8 : cFastB 104 103 48 426 103 104 = 2792 := by decide +kernel
+private theorem hsB_o8 : Nat.sqrt 2792 = 52 := by decide +kernel
+private theorem hML_o8 : buildCMid 104 103 48 426 (nmin (322 + 1) 103) 0 = cML_o8 := by decide +kernel
+private theorem hRL_o8 : buildRInf 10 2792 200 1 = rIL_o8 := by decide +kernel
+private theorem hTS_o8 : triStatsFast 322 104 103 48 = (756684, 140836928, 50875680) := by decide +kernel
+private theorem hTR_o8_0 : triRankChunk 237 104 103 48 50 273 0 = 337295 := by decide +kernel
+private theorem hTR_o8_1 : triRankChunk 237 104 103 48 50 223 337295 = 2617467 := by decide +kernel
+private theorem hTR_o8_2 : triRankChunk 237 104 103 48 50 173 2617467 = 9027339 := by decide +kernel
+private theorem hTR_o8_3 : triRankChunk 237 104 103 48 50 123 9027339 = 21562580 := by decide +kernel
+private theorem hTR_o8_4 : triRankChunk 237 104 103 48 50 73 21562580 = 40187535 := by decide +kernel
+private theorem hTR_o8_5 : triRankChunk 237 104 103 48 50 23 40187535 = 51455810 := by decide +kernel
+private theorem hTR_o8_6 : triRankChunk 237 104 103 48 23 0 51455810 = 51962960 := by decide +kernel
+private theorem hTR_o8 : triRankFastB 237 322 104 103 48 = 51962960 := by
   apply triRankFastB_of_chunk
-  rw [show 246 + 1 = 80 + 167 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_0]
-  rw [show 167 = 80 + 87 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_1]
-  rw [show 87 = 80 + 7 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_2]
-  exact hTR_o8_3
-private theorem hPK_o8_0 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 364 0 0 = (1311751, 15744874) := by decide +kernel
-private theorem hPK_o8_1 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 324 1311751 15744874 = (9101801, 140633153) := by decide +kernel
-private theorem hPK_o8_2 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 284 9101801 140633153 = (20472286, 501993803) := by decide +kernel
-private theorem hPK_o8_3 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 244 20472286 501993803 = (29488471, 1109541869) := by decide +kernel
-private theorem hPK_o8_4 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 204 29488471 1109541869 = (35915471, 1796739069) := by decide +kernel
-private theorem hPK_o8_5 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 164 35915471 1796739069 = (39750472, 2356576437) := by decide +kernel
-private theorem hPK_o8_6 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 124 39750472 2356576437 = (41135592, 2610291881) := by decide +kernel
-private theorem hPK_o8_7 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 84 41135592 2610291881 = (41225906, 2629890416) := by decide +kernel
-private theorem hPK_o8_8 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 44 41225906 2629890416 = (41225906, 2629890416) := by decide +kernel
-private theorem hPK_o8_9 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 40 4 41225906 2629890416 = (41225906, 2629890416) := by decide +kernel
-private theorem hPK_o8_10 : pluckerChunk 246 79 79 35 325 8 40 cML_o8 rIL_o8 1620 4 0 41225906 2629890416 = (41225906, 2629890416) := by decide +kernel
-private theorem hPK_o8 : pluckerUGFast 246 79 79 35 325 8 = (41225906, 2629890416) := by
+  rw [show 322 + 1 = 50 + 273 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_0]
+  rw [show 273 = 50 + 223 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_1]
+  rw [show 223 = 50 + 173 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_2]
+  rw [show 173 = 50 + 123 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_3]
+  rw [show 123 = 50 + 73 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_4]
+  rw [show 73 = 50 + 23 by decide, triRankChunk_add, Nat.zero_add, hTR_o8_5]
+  exact hTR_o8_6
+private theorem hPK_o8_0 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 502 0 0 = (640405, 8318706) := by decide +kernel
+private theorem hPK_o8_1 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 474 640405 8318706 = (4546475, 69774376) := by decide +kernel
+private theorem hPK_o8_2 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 446 4546475 69774376 = (14283850, 253343183) := by decide +kernel
+private theorem hPK_o8_3 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 418 14283850 253343183 = (31440795, 641609863) := by decide +kernel
+private theorem hPK_o8_4 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 390 31440795 641609863 = (49799535, 1308653832) := by decide +kernel
+private theorem hPK_o8_5 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 362 49799535 1308653832 = (66352422, 2286100377) := by decide +kernel
+private theorem hPK_o8_6 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 334 66352422 2286100377 = (80795015, 3525744692) := by decide +kernel
+private theorem hPK_o8_7 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 306 80795015 3525744692 = (93049887, 4919528888) := by decide +kernel
+private theorem hPK_o8_8 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 278 93049887 4919528888 = (103115831, 6345055676) := by decide +kernel
+private theorem hPK_o8_9 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 250 103115831 6345055676 = (110992847, 7679745088) := by decide +kernel
+private theorem hPK_o8_10 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 222 110992847 7679745088 = (116680935, 8801017156) := by decide +kernel
+private theorem hPK_o8_11 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 194 116680935 8801017156 = (120199466, 9590899988) := by decide +kernel
+private theorem hPK_o8_12 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 166 120199466 9590899988 = (121823893, 9999788710) := by decide +kernel
+private theorem hPK_o8_13 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 138 121823893 9999788710 = (122199996, 10104870645) := by decide +kernel
+private theorem hPK_o8_14 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 110 122199996 10104870645 = (122204122, 10106145516) := by decide +kernel
+private theorem hPK_o8_15 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 82 122204122 10106145516 = (122204122, 10106145516) := by decide +kernel
+private theorem hPK_o8_16 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 54 122204122 10106145516 = (122204122, 10106145516) := by decide +kernel
+private theorem hPK_o8_17 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 28 26 122204122 10106145516 = (122204122, 10106145516) := by decide +kernel
+private theorem hPK_o8_18 : pluckerChunk 322 104 103 48 426 10 52 cML_o8 rIL_o8 2792 26 0 122204122 10106145516 = (122204122, 10106145516) := by decide +kernel
+private theorem hPK_o8 : pluckerUGFast 322 104 103 48 426 10 = (122204122, 10106145516) := by
   apply pluckerUGFast_of_chunk hMF_o8 hsB_o8 hML_o8 hRL_o8
-  rw [show 79 + 325 = 40 + 364 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_0]
-  rw [show 364 = 40 + 324 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_1]
-  rw [show 324 = 40 + 284 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_2]
-  rw [show 284 = 40 + 244 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_3]
-  rw [show 244 = 40 + 204 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_4]
-  rw [show 204 = 40 + 164 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_5]
-  rw [show 164 = 40 + 124 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_6]
-  rw [show 124 = 40 + 84 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_7]
-  rw [show 84 = 40 + 44 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_8]
-  rw [show 44 = 40 + 4 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_9]
-  exact hPK_o8_10
+  rw [show 104 + 426 = 28 + 502 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_0]
+  rw [show 502 = 28 + 474 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_1]
+  rw [show 474 = 28 + 446 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_2]
+  rw [show 446 = 28 + 418 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_3]
+  rw [show 418 = 28 + 390 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_4]
+  rw [show 390 = 28 + 362 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_5]
+  rw [show 362 = 28 + 334 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_6]
+  rw [show 334 = 28 + 306 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_7]
+  rw [show 306 = 28 + 278 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_8]
+  rw [show 278 = 28 + 250 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_9]
+  rw [show 250 = 28 + 222 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_10]
+  rw [show 222 = 28 + 194 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_11]
+  rw [show 194 = 28 + 166 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_12]
+  rw [show 166 = 28 + 138 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_13]
+  rw [show 138 = 28 + 110 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_14]
+  rw [show 110 = 28 + 82 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_15]
+  rw [show 82 = 28 + 54 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_16]
+  rw [show 54 = 28 + 26 by decide, pluckerChunk_add, Nat.zero_add, hPK_o8_17]
+  exact hPK_o8_18
 private theorem row_o8_ok : rowCheck win5.lo win5.hi 1 (win5.ones 8) = true := by
-  change rowCheck 2201 2400 1 ⟨181, 246, 79, 79, 35, 8, 196122⟩ = true
+  change rowCheck 2601 3010 1 ⟨237, 322, 104, 103, 48, 10, 253966⟩ = true
   exact rowCheck_of_vals hTS_o8 hTR_o8 hPK_o8 (by decide +kernel)
 
--- Row win5.o9: S=141, D=192, w=61, t=61, u=28, g=1, A=795
-private def cML_o9 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 464, 493, 522, 551, 580, 608, 635, 661, 686, 710, 733, 755, 776, 796, 815, 833, 850, 866, 881, 895, 908, 920, 931, 941, 950, 958, 965, 971, 976, 980, 983, 985]
-private def rIL_o9 : List ℕ := [1, 3, 6, 9, 13, 17, 22, 27, 33, 39, 46, 53, 61, 69, 78, 87, 97, 107, 118, 129, 141, 153, 166, 179, 193, 207, 222, 237, 253, 269, 286, 303, 321, 339, 358, 377, 397, 417, 438, 459, 481, 503, 526, 549, 573, 597, 622, 647, 673, 699, 726, 753, 781, 809, 838, 867, 897, 927, 958]
-private theorem hMF_o9 : cFastB 61 61 28 253 61 61 = 986 := by decide +kernel
-private theorem hsB_o9 : Nat.sqrt 986 = 31 := by decide +kernel
-private theorem hML_o9 : buildCMid 61 61 28 253 (nmin (192 + 1) 61) 0 = cML_o9 := by decide +kernel
-private theorem hRL_o9 : buildRInf 1 986 200 1 = rIL_o9 := by decide +kernel
-private theorem hTS_o9 : triStatsFast 192 61 61 28 = (160225, 17743070, 6306340) := by decide +kernel
-private theorem hTR_o9_0 : triRankChunk 141 61 61 28 80 113 0 = 787539 := by decide +kernel
-private theorem hTR_o9_1 : triRankChunk 141 61 61 28 80 33 787539 = 5799305 := by decide +kernel
-private theorem hTR_o9_2 : triRankChunk 141 61 61 28 33 0 5799305 = 6562875 := by decide +kernel
-private theorem hTR_o9 : triRankFastB 141 192 61 61 28 = 6562875 := by
+private def cML_o9 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 435, 465, 496, 528, 561, 595, 630, 666, 703, 740, 777, 814, 851, 888, 924, 959, 993, 1026, 1058, 1089, 1119, 1148, 1176, 1203, 1229, 1254, 1278, 1301, 1323, 1344, 1364, 1383, 1401, 1418, 1434, 1449, 1463, 1476, 1488, 1499, 1509, 1518, 1526, 1533, 1539, 1544, 1548, 1551, 1553]
+private def rIL_o9 : List ℕ := [1, 3, 6, 9, 13, 17, 22, 27, 33, 39, 46, 53, 61, 69, 78, 87, 97, 107, 118, 129, 141, 153, 166, 179, 193, 207, 222, 237, 253, 269, 286, 303, 321, 339, 358, 377, 397, 417, 438, 459, 481, 503, 526, 549, 573, 597, 622, 647, 673, 699, 726, 753, 781, 809, 838, 867, 897, 927, 958, 989, 1021, 1053, 1086, 1119, 1153, 1187, 1222, 1257, 1293, 1329, 1366, 1403, 1441, 1479, 1518]
+private theorem hMF_o9 : cFastB 77 77 36 315 77 77 = 1554 := by decide +kernel
+private theorem hsB_o9 : Nat.sqrt 1554 = 39 := by decide +kernel
+private theorem hML_o9 : buildCMid 77 77 36 315 (nmin (238 + 1) 77) 0 = cML_o9 := by decide +kernel
+private theorem hRL_o9 : buildRInf 1 1554 200 1 = rIL_o9 := by decide +kernel
+private theorem hTS_o9 : triStatsFast 238 77 77 36 = (311577, 42872788, 15507218) := by decide +kernel
+private theorem hTR_o9_0 : triRankChunk 175 77 77 36 80 159 0 = 1012724 := by decide +kernel
+private theorem hTR_o9_1 : triRankChunk 175 77 77 36 80 79 1012724 = 8243819 := by decide +kernel
+private theorem hTR_o9_2 : triRankChunk 175 77 77 36 79 0 8243819 = 15794446 := by decide +kernel
+private theorem hTR_o9 : triRankFastB 175 238 77 77 36 = 15794446 := by
   apply triRankFastB_of_chunk
-  rw [show 192 + 1 = 80 + 113 by decide, triRankChunk_add, Nat.zero_add, hTR_o9_0]
-  rw [show 113 = 80 + 33 by decide, triRankChunk_add, Nat.zero_add, hTR_o9_1]
+  rw [show 238 + 1 = 80 + 159 by decide, triRankChunk_add, Nat.zero_add, hTR_o9_0]
+  rw [show 159 = 80 + 79 by decide, triRankChunk_add, Nat.zero_add, hTR_o9_1]
   exact hTR_o9_2
-private theorem hPK_o9_0 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 274 0 0 = (1032101, 5171934) := by decide +kernel
-private theorem hPK_o9_1 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 234 1032101 5171934 = (6137371, 58806180) := by decide +kernel
-private theorem hPK_o9_2 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 194 6137371 58806180 = (11212988, 225926484) := by decide +kernel
-private theorem hPK_o9_3 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 154 11212988 225926484 = (14764868, 477003624) := by decide +kernel
-private theorem hPK_o9_4 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 114 14764868 477003624 = (16739432, 692804652) := by decide +kernel
-private theorem hPK_o9_5 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 74 16739432 692804652 = (17284252, 771571089) := by decide +kernel
-private theorem hPK_o9_6 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 40 34 17284252 771571089 = (17290707, 772718386) := by decide +kernel
-private theorem hPK_o9_7 : pluckerChunk 192 61 61 28 253 1 31 cML_o9 rIL_o9 986 34 0 17290707 772718386 = (17290707, 772718386) := by decide +kernel
-private theorem hPK_o9 : pluckerUGFast 192 61 61 28 253 1 = (17290707, 772718386) := by
+private theorem hPK_o9_0 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 352 0 0 = (1305801, 6533028) := by decide +kernel
+private theorem hPK_o9_1 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 312 1305801 6533028 = (9044653, 76446618) := by decide +kernel
+private theorem hPK_o9_2 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 272 9044653 76446618 = (20144229, 318837556) := by decide +kernel
+private theorem hPK_o9_3 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 232 20144229 318837556 = (29241558, 801606389) := by decide +kernel
+private theorem hPK_o9_4 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 192 29241558 801606389 = (35874878, 1412922649) := by decide +kernel
+private theorem hPK_o9_5 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 152 35874878 1412922649 = (40021803, 1956926079) := by decide +kernel
+private theorem hPK_o9_6 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 112 40021803 1956926079 = (41772583, 2251854407) := by decide +kernel
+private theorem hPK_o9_7 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 72 41772583 2251854407 = (41982615, 2294268732) := by decide +kernel
+private theorem hPK_o9_8 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 40 32 41982615 2294268732 = (41982615, 2294268732) := by decide +kernel
+private theorem hPK_o9_9 : pluckerChunk 238 77 77 36 315 1 39 cML_o9 rIL_o9 1554 32 0 41982615 2294268732 = (41982615, 2294268732) := by decide +kernel
+private theorem hPK_o9 : pluckerUGFast 238 77 77 36 315 1 = (41982615, 2294268732) := by
   apply pluckerUGFast_of_chunk hMF_o9 hsB_o9 hML_o9 hRL_o9
-  rw [show 61 + 253 = 40 + 274 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_0]
-  rw [show 274 = 40 + 234 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_1]
-  rw [show 234 = 40 + 194 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_2]
-  rw [show 194 = 40 + 154 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_3]
-  rw [show 154 = 40 + 114 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_4]
-  rw [show 114 = 40 + 74 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_5]
-  rw [show 74 = 40 + 34 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_6]
-  exact hPK_o9_7
+  rw [show 77 + 315 = 40 + 352 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_0]
+  rw [show 352 = 40 + 312 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_1]
+  rw [show 312 = 40 + 272 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_2]
+  rw [show 272 = 40 + 232 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_3]
+  rw [show 232 = 40 + 192 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_4]
+  rw [show 192 = 40 + 152 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_5]
+  rw [show 152 = 40 + 112 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_6]
+  rw [show 112 = 40 + 72 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_7]
+  rw [show 72 = 40 + 32 by decide, pluckerChunk_add, Nat.zero_add, hPK_o9_8]
+  exact hPK_o9_9
 private theorem row_o9_ok : rowCheck win5.lo win5.hi 1 (win5.ones 9) = true := by
-  change rowCheck 2201 2400 1 ⟨141, 192, 61, 61, 28, 1, 795⟩ = true
+  change rowCheck 2601 3010 1 ⟨175, 238, 77, 77, 36, 1, 778⟩ = true
   exact rowCheck_of_vals hTS_o9 hTR_o9 hPK_o9 (by decide +kernel)
 
--- Row win5.h0: S=47, D=64, w=20, t=20, u=10, g=1, A=75
-private def cML_h0 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 76, 85, 93, 100, 106, 111, 115, 118, 120]
-private def rIL_h0 : List ℕ := [1, 3, 6, 9, 13, 17, 22, 27, 33, 39, 46, 53, 61, 69, 78, 87, 97, 107, 118]
-private theorem hMF_h0 : cFastB 20 20 10 84 20 20 = 121 := by decide +kernel
-private theorem hsB_h0 : Nat.sqrt 121 = 11 := by decide +kernel
-private theorem hML_h0 : buildCMid 20 20 10 84 (nmin (64 + 1) 20) 0 = cML_h0 := by decide +kernel
-private theorem hRL_h0 : buildRInf 1 121 200 1 = rIL_h0 := by decide +kernel
-private theorem hTS_h0 : triStatsFast 64 20 20 10 = (6655, 245025, 85305) := by decide +kernel
-private theorem hTR_h0_0 : triRankChunk 47 20 20 10 65 0 0 = 92319 := by decide +kernel
-private theorem hTR_h0 : triRankFastB 47 64 20 20 10 = 92319 := by
+private def cML_h0 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 44, 52, 59, 65, 70, 74, 77, 79]
+private def rIL_h0 : List ℕ := [1, 3, 6, 9, 13, 17, 22, 27, 33, 39, 46, 53, 61, 69, 78]
+private theorem hMF_h0 : cFastB 16 16 7 69 16 16 = 80 := by decide +kernel
+private theorem hsB_h0 : Nat.sqrt 80 = 8 := by decide +kernel
+private theorem hML_h0 : buildCMid 16 16 7 69 (nmin (53 + 1) 16) 0 = cML_h0 := by decide +kernel
+private theorem hRL_h0 : buildRInf 1 80 200 1 = rIL_h0 := by decide +kernel
+private theorem hTS_h0 : triStatsFast 53 16 16 7 = (3680, 111700, 37376) := by decide +kernel
+private theorem hTR_h0_0 : triRankChunk 39 16 16 7 54 0 0 = 42883 := by decide +kernel
+private theorem hTR_h0 : triRankFastB 39 53 16 16 7 = 42883 := by
   apply triRankFastB_of_chunk
   exact hTR_h0_0
-private theorem hPK_h0_0 : pluckerChunk 64 20 20 10 84 1 11 cML_h0 rIL_h0 121 40 64 0 0 = (152069, 1250529) := by decide +kernel
-private theorem hPK_h0_1 : pluckerChunk 64 20 20 10 84 1 11 cML_h0 rIL_h0 121 40 24 152069 1250529 = (228369, 3681914) := by decide +kernel
-private theorem hPK_h0_2 : pluckerChunk 64 20 20 10 84 1 11 cML_h0 rIL_h0 121 24 0 228369 3681914 = (228389, 3683153) := by decide +kernel
-private theorem hPK_h0 : pluckerUGFast 64 20 20 10 84 1 = (228389, 3683153) := by
+private theorem hPK_h0_0 : pluckerChunk 53 16 16 7 69 1 8 cML_h0 rIL_h0 80 40 45 0 0 = (83691, 804213) := by decide +kernel
+private theorem hPK_h0_1 : pluckerChunk 53 16 16 7 69 1 8 cML_h0 rIL_h0 80 40 5 83691 804213 = (102851, 1417587) := by decide +kernel
+private theorem hPK_h0_2 : pluckerChunk 53 16 16 7 69 1 8 cML_h0 rIL_h0 80 5 0 102851 1417587 = (102851, 1417587) := by decide +kernel
+private theorem hPK_h0 : pluckerUGFast 53 16 16 7 69 1 = (102851, 1417587) := by
   apply pluckerUGFast_of_chunk hMF_h0 hsB_h0 hML_h0 hRL_h0
-  rw [show 20 + 84 = 40 + 64 by decide, pluckerChunk_add, Nat.zero_add, hPK_h0_0]
-  rw [show 64 = 40 + 24 by decide, pluckerChunk_add, Nat.zero_add, hPK_h0_1]
+  rw [show 16 + 69 = 40 + 45 by decide, pluckerChunk_add, Nat.zero_add, hPK_h0_0]
+  rw [show 45 = 40 + 5 by decide, pluckerChunk_add, Nat.zero_add, hPK_h0_1]
   exact hPK_h0_2
 private theorem row_h0_ok : rowCheck win5.lo win5.hi 2 (win5.h0) = true := by
-  change rowCheck 2201 2400 2 ⟨47, 64, 20, 20, 10, 1, 75⟩ = true
+  change rowCheck 2601 3010 2 ⟨39, 53, 16, 16, 7, 1, 90⟩ = true
   exact rowCheck_of_vals hTS_h0 hTR_h0 hPK_h0 (by decide +kernel)
 
--- Row win5.h1: S=119, D=162, w=52, t=52, u=25, g=15, A=159
-private def cML_h1 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 377, 403, 428, 452, 475, 497, 518, 538, 557, 575, 592, 608, 623, 637, 650, 662, 673, 683, 692, 700, 707, 713, 718, 722, 725, 727]
-private def rIL_h1 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 61, 75, 91, 108, 127, 147, 169, 192, 216, 240, 265, 290, 316, 342, 369, 396, 424, 452, 481, 510, 540, 570, 601, 632, 664, 696]
-private theorem hMF_h1 : cFastB 52 52 25 214 52 52 = 728 := by decide +kernel
-private theorem hsB_h1 : Nat.sqrt 728 = 26 := by decide +kernel
-private theorem hML_h1 : buildCMid 52 52 25 214 (nmin (162 + 1) 52) 0 = cML_h1 := by decide +kernel
-private theorem hRL_h1 : buildRInf 15 728 200 1 = rIL_h1 := by decide +kernel
-private theorem hTS_h1 : triStatsFast 162 52 52 25 = (99736, 9330958, 3350659) := by decide +kernel
-private theorem hTR_h1_0 : triRankChunk 119 52 52 25 80 83 0 = 704193 := by decide +kernel
-private theorem hTR_h1_1 : triRankChunk 119 52 52 25 80 3 704193 = 3445759 := by decide +kernel
-private theorem hTR_h1_2 : triRankChunk 119 52 52 25 3 0 3445759 = 3446934 := by decide +kernel
-private theorem hTR_h1 : triRankFastB 119 162 52 52 25 = 3446934 := by
+private def cML_h1 : List ℕ := [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 190, 210, 231, 253, 276, 300, 325, 351, 378, 406, 434, 462, 490, 518, 545, 571, 596, 620, 643, 665, 686, 706, 725, 743, 760, 776, 791, 805, 818, 830, 841, 851, 860, 868, 875, 881, 886, 890, 893, 895]
+private def rIL_h1 : List ℕ := [1, 3, 7, 12, 19, 27, 37, 48, 61, 75, 91, 108, 127, 147, 169, 192, 217, 243, 270, 297, 325, 353, 382, 411, 441, 471, 502, 533, 565, 597, 630, 663, 697, 731, 766, 801, 837, 873]
+private theorem hMF_h1 : cFastB 58 58 27 239 58 58 = 896 := by decide +kernel
+private theorem hsB_h1 : Nat.sqrt 896 = 29 := by decide +kernel
+private theorem hML_h1 : buildCMid 58 58 27 239 (nmin (181 + 1) 58) 0 = cML_h1 := by decide +kernel
+private theorem hRL_h1 : buildRInf 17 896 200 1 = rIL_h1 := by decide +kernel
+private theorem hTS_h1 : triStatsFast 181 58 58 27 = (137088, 14326816, 5132330) := by decide +kernel
+private theorem hTR_h1_0 : triRankChunk 133 58 58 27 80 102 0 = 770563 := by decide +kernel
+private theorem hTR_h1_1 : triRankChunk 133 58 58 27 80 22 770563 = 5057507 := by decide +kernel
+private theorem hTR_h1_2 : triRankChunk 133 58 58 27 22 0 5057507 = 5294821 := by decide +kernel
+private theorem hTR_h1 : triRankFastB 133 181 58 58 27 = 5294821 := by
   apply triRankFastB_of_chunk
-  rw [show 162 + 1 = 80 + 83 by decide, triRankChunk_add, Nat.zero_add, hTR_h1_0]
-  rw [show 83 = 80 + 3 by decide, triRankChunk_add, Nat.zero_add, hTR_h1_1]
+  rw [show 181 + 1 = 80 + 102 by decide, triRankChunk_add, Nat.zero_add, hTR_h1_0]
+  rw [show 102 = 80 + 22 by decide, triRankChunk_add, Nat.zero_add, hTR_h1_1]
   exact hTR_h1_2
-private theorem hPK_h1_0 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 226 0 0 = (770301, 14654232) := by decide +kernel
-private theorem hPK_h1_1 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 186 770301 14654232 = (3675516, 102730430) := by decide +kernel
-private theorem hPK_h1_2 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 146 3675516 102730430 = (5683676, 236207150) := by decide +kernel
-private theorem hPK_h1_3 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 106 5683676 236207150 = (6528821, 324379740) := by decide +kernel
-private theorem hPK_h1_4 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 66 6528821 324379740 = (6582192, 331684818) := by decide +kernel
-private theorem hPK_h1_5 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 40 26 6582192 331684818 = (6582192, 331684818) := by decide +kernel
-private theorem hPK_h1_6 : pluckerChunk 162 52 52 25 214 15 26 cML_h1 rIL_h1 728 26 0 6582192 331684818 = (6582192, 331684818) := by decide +kernel
-private theorem hPK_h1 : pluckerUGFast 162 52 52 25 214 15 = (6582192, 331684818) := by
+private theorem hPK_h1_0 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 257 0 0 = (871451, 18316247) := by decide +kernel
+private theorem hPK_h1_1 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 217 871451 18316247 = (4770215, 134444084) := by decide +kernel
+private theorem hPK_h1_2 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 177 4770215 134444084 = (7934655, 335564044) := by decide +kernel
+private theorem hPK_h1_3 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 137 7934655 335564044 = (9665495, 513154404) := by decide +kernel
+private theorem hPK_h1_4 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 97 9665495 513154404 = (10062866, 567941812) := by decide +kernel
+private theorem hPK_h1_5 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 57 10062866 567941812 = (10062971, 567960371) := by decide +kernel
+private theorem hPK_h1_6 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 40 17 10062971 567960371 = (10062971, 567960371) := by decide +kernel
+private theorem hPK_h1_7 : pluckerChunk 181 58 58 27 239 17 29 cML_h1 rIL_h1 896 17 0 10062971 567960371 = (10062971, 567960371) := by decide +kernel
+private theorem hPK_h1 : pluckerUGFast 181 58 58 27 239 17 = (10062971, 567960371) := by
   apply pluckerUGFast_of_chunk hMF_h1 hsB_h1 hML_h1 hRL_h1
-  rw [show 52 + 214 = 40 + 226 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_0]
-  rw [show 226 = 40 + 186 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_1]
-  rw [show 186 = 40 + 146 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_2]
-  rw [show 146 = 40 + 106 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_3]
-  rw [show 106 = 40 + 66 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_4]
-  rw [show 66 = 40 + 26 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_5]
-  exact hPK_h1_6
+  rw [show 58 + 239 = 40 + 257 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_0]
+  rw [show 257 = 40 + 217 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_1]
+  rw [show 217 = 40 + 177 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_2]
+  rw [show 177 = 40 + 137 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_3]
+  rw [show 137 = 40 + 97 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_4]
+  rw [show 97 = 40 + 57 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_5]
+  rw [show 57 = 40 + 17 by decide, pluckerChunk_add, Nat.zero_add, hPK_h1_6]
+  exact hPK_h1_7
 private theorem row_h1_ok : rowCheck win5.lo win5.hi 2 (win5.h1) = true := by
-  change rowCheck 2201 2400 2 ⟨119, 162, 52, 52, 25, 15, 159⟩ = true
+  change rowCheck 2601 3010 2 ⟨133, 181, 58, 58, 27, 17, 179⟩ = true
   exact rowCheck_of_vals hTS_h1 hTR_h1 hPK_h1 (by decide +kernel)
 
 theorem win5_ok : windowCheck win5 = true :=
   windowCheck_of_rows (by decide) (by decide) (by decide)
-    row_o0_ok row_o1_ok row_o2_ok row_o3_ok row_o4_ok row_o5_ok row_o6_ok row_o7_ok row_o8_ok row_o9_ok
+    row_o4_ok row_o4_ok row_o4_ok row_o4_ok row_o4_ok row_o5_ok row_o6_ok row_o7_ok row_o8_ok row_o9_ok
     row_h0_ok row_h1_ok
 
 end Koala7000.MiddleBanks

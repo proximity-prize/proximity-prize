@@ -4,35 +4,33 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.20 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.24 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 22-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the 26-bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. The bank and leaf modules use only this core
 and other pure Lean certificates to bound kernel replay memory.
 -/
 
 namespace Koala7000.Anchor25QCert
 
-/-! ### 1. Exact Constants, 22-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
+/-! ### 1. Exact Constants, 26-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179244
+def T7014 : Nat := 179205
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
 def aMax7014 : Nat := 398
 
-def mLoLo : Nat := 1401
+def mLoLo : Nat := 976
 def mHiLo : Nat := 2600
 def hMaxLo : Nat := 3930000
 
 def mLoHi : Nat := 2601
-def mHiHiLo : Nat := 3460
-def mLoHiHi : Nat := 3461
-def mHiHi : Nat := 3539
-def hMaxHi : Nat := 4500000
+def mHiHi : Nat := 3623
+def hMaxHi : Nat := 4490000
 
-def SMAX : Nat := 400
+def SMAX : Nat := 512
 
 -- Compatibility aliases for shared KoalaBear field/code constants
 def b7000 : Nat := 131071
@@ -48,51 +46,49 @@ structure BankSpec where
   L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 22
+def NUM_BANKS : Nat := 26
 
-/-- Compact 22-bank pool (18 distinct `(w, u)` pairs) covering all 441 LO + 667 HI + 5 HI_lo + 5 HI_hi profiles. -/
+/-- Compact 26-bank pool (24 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
   | 0 => ⟨180, 58, 25, 4000000, 838⟩
-  | 1 => ⟨195, 58, 25, 4000000, 853⟩
-  | 2 => ⟨210, 63, 29, 4000000, 873⟩
-  | 3 => ⟨265, 68, 28, 2000000, 933⟩
-  | 4 => ⟨210, 71, 31, 4000000, 881⟩
-  | 5 => ⟨246, 73, 34, 2000000, 919⟩
-  | 6 => ⟨274, 78, 42, 2000000, 952⟩
-  | 7 => ⟨230, 80, 34, 2000000, 910⟩
-  | 8 => ⟨274, 82, 42, 2000000, 956⟩
-  | 9 => ⟨274, 84, 42, 2000000, 958⟩
-  | 10 => ⟨242, 91, 42, 2000000, 933⟩
-  | 11 => ⟨274, 91, 42, 2000000, 965⟩
-  | 12 => ⟨265, 92, 39, 4000000, 957⟩
-  | 13 => ⟨345, 98, 43, 4000000, 443⟩
-  | 14 => ⟨349, 106, 53, 4000000, 1055⟩
-  | 15 => ⟨390, 106, 53, 2000000, 1096⟩
-  | 16 => ⟨360, 108, 48, 5400000, 1068⟩
-  | 17 => ⟨348, 121, 54, 4000000, 1069⟩
-  | 18 => ⟨370, 126, 57, 4000000, 496⟩
-  | 19 => ⟨390, 106, 53, 5000000, 1096⟩
-  | 20 => ⟨248, 95, 44, 2000000, 343⟩
-  | _ => ⟨285, 86, 43, 2000000, 371⟩
+  | 1 => ⟨265, 68, 28, 2000000, 933⟩
+  | 2 => ⟨210, 71, 31, 4000000, 881⟩
+  | 3 => ⟨242, 91, 42, 2000000, 933⟩
+  | 4 => ⟨274, 91, 42, 2000000, 965⟩
+  | 5 => ⟨265, 92, 39, 4000000, 957⟩
+  | 6 => ⟨390, 106, 53, 2000000, 1096⟩
+  | 7 => ⟨360, 108, 48, 5400000, 1068⟩
+  | 8 => ⟨348, 121, 54, 4000000, 1069⟩
+  | 9 => ⟨390, 108, 47, 2000000, 1698⟩
+  | 10 => ⟨284, 88, 43, 2000000, 1572⟩
+  | 11 => ⟨504, 178, 79, 6500000, 682⟩
+  | 12 => ⟨509, 177, 77, 6500000, 686⟩
+  | 13 => ⟨302, 104, 49, 4000000, 1500⟩
+  | 14 => ⟨299, 108, 49, 4000000, 1500⟩
+  | 15 => ⟨305, 100, 47, 4000000, 1500⟩
+  | 16 => ⟨300, 93, 43, 4000000, 1500⟩
+  | 17 => ⟨299, 88, 40, 4000000, 1500⟩
+  | 18 => ⟨430, 134, 61, 6500000, 1500⟩
+  | 19 => ⟨421, 128, 57, 6500000, 581⟩
+  | 20 => ⟨421, 128, 57, 6500000, 1500⟩
+  | 21 => ⟨284, 113, 49, 4000000, 1047⟩
+  | 22 => ⟨307, 118, 54, 4000000, 1075⟩
+  | 23 => ⟨350, 108, 53, 4000000, 1108⟩
+  | 24 => ⟨533, 151, 67, 6500000, 1734⟩
+  | _ => ⟨534, 151, 66, 6500000, 1054⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (360, 108, 48, 5400000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (265, 92, 39, 4000000)
-  else (210, 71, 31, 4000000)
+  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
+  else (350, 118, 54, 4000000)
 
-/-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)` (`2601 ≤ m ≤ 3460` and shared HI). -/
+/-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 2000000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (349, 122, 54, 4000000)
-  else (274, 91, 42, 2000000)
-
-/-- Exact HI_hi tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)` (`3461 ≤ m ≤ 3539`). -/
-def tierBankHiHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 5000000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (370, 126, 57, 4000000)
-  else (285, 95, 44, 2000000)
+  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
+  else (350, 118, 54, 4000000)
 
 /-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
 - For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`
@@ -161,7 +157,7 @@ def BTree.toList {α : Type} : BTree α → List α
 
 /-! ### 3. Difference-Array Rank Tables (`buildWUTables`) -/
 
-def TDEPTH : Nat := 9 -- 2^9 = 512 > SMAX = 400
+def TDEPTH : Nat := 9 -- 2^9 = 512 = SMAX
 
 def addDiff (t : BTree Int) (idx : Nat) (δ : Int) : BTree Int :=
   if Nat.ble 512 idx then t else t.addAt TDEPTH idx δ
@@ -475,56 +471,6 @@ theorem checkProfileCanon_of_cache {isHi : Bool} {d r h : Nat} {ivs : List AQInt
       yTbl pTbl ySt pSt d r h (lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo)) ivs = true) :
     checkProfileCanon isHi d r h ivs = true := by
   unfold checkProfileCanon
-  dsimp only
-  exact checkIntervalListCore_of_cache hhyT hhyS hmask hhpT hhpS hok
-
-/-- Canonical (uncached) interval list check for a split HI_lo profile (`2601 ≤ m ≤ 3460`). -/
-def checkProfileCanonHiLo (d r h : Nat) (ivs : List AQInterval) : Bool :=
-  let (D_t, w_t, u_t, A_t) := tierBankHi d r h
-  checkIntervalListCore mLoHi mHiHiLo hMaxHi true D_t w_t u_t A_t
-    (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
-    (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
-    (fun i => let bk := getBank i; statsWU bk.D bk.w bk.u)
-    (fun i => let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
-    d r h (lamStartExact d r mLoHi mHiHiLo) ivs
-
-/-- Canonical (uncached) interval list check for a split HI_hi profile (`3461 ≤ m ≤ 3539`). -/
-def checkProfileCanonHiHi (d r h : Nat) (ivs : List AQInterval) : Bool :=
-  let (D_t, w_t, u_t, A_t) := tierBankHiHi d r h
-  checkIntervalListCore mLoHiHi mHiHi hMaxHi true D_t w_t u_t A_t
-    (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
-    (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
-    (fun i => let bk := getBank i; statsWU bk.D bk.w bk.u)
-    (fun i => let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
-    d r h (lamStartExact d r mLoHiHi mHiHi) ivs
-
-theorem checkProfileCanonHiLo_of_cache {d r h : Nat} {ivs : List AQInterval}
-    {yTbl pTbl : Nat → BTree Nat × BTree Nat} {ySt pSt : Nat → Nat × Nat × Nat × Nat} {mask : Nat → Bool}
-    (hhyT : ∀ i < NUM_BANKS, yTbl i = let bk := getBank i; buildWUTables bk.w bk.u)
-    (hhyS : ∀ i < NUM_BANKS, ySt i = let bk := getBank i; statsWU bk.D bk.w bk.u)
-    (hmask : ivs.all (fun iv => mask iv.bankIdx) = true)
-    (hhpT : ∀ i, mask i = true → pTbl i = let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
-    (hhpS : ∀ i, mask i = true → pSt i = let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
-    (hok : checkIntervalListCore mLoHi mHiHiLo hMaxHi true
-      (tierBankHi d r h).1 (tierBankHi d r h).2.1 (tierBankHi d r h).2.2.1 (tierBankHi d r h).2.2.2
-      yTbl pTbl ySt pSt d r h (lamStartExact d r mLoHi mHiHiLo) ivs = true) :
-    checkProfileCanonHiLo d r h ivs = true := by
-  unfold checkProfileCanonHiLo
-  dsimp only
-  exact checkIntervalListCore_of_cache hhyT hhyS hmask hhpT hhpS hok
-
-theorem checkProfileCanonHiHi_of_cache {d r h : Nat} {ivs : List AQInterval}
-    {yTbl pTbl : Nat → BTree Nat × BTree Nat} {ySt pSt : Nat → Nat × Nat × Nat × Nat} {mask : Nat → Bool}
-    (hhyT : ∀ i < NUM_BANKS, yTbl i = let bk := getBank i; buildWUTables bk.w bk.u)
-    (hhyS : ∀ i < NUM_BANKS, ySt i = let bk := getBank i; statsWU bk.D bk.w bk.u)
-    (hmask : ivs.all (fun iv => mask iv.bankIdx) = true)
-    (hhpT : ∀ i, mask i = true → pTbl i = let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
-    (hhpS : ∀ i, mask i = true → pSt i = let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
-    (hok : checkIntervalListCore mLoHiHi mHiHi hMaxHi true
-      (tierBankHiHi d r h).1 (tierBankHiHi d r h).2.1 (tierBankHiHi d r h).2.2.1 (tierBankHiHi d r h).2.2.2
-      yTbl pTbl ySt pSt d r h (lamStartExact d r mLoHiHi mHiHi) ivs = true) :
-    checkProfileCanonHiHi d r h ivs = true := by
-  unfold checkProfileCanonHiHi
   dsimp only
   exact checkIntervalListCore_of_cache hhyT hhyS hmask hhpT hhpS hok
 

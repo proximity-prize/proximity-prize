@@ -446,7 +446,7 @@ end Cycle
 section Sites
 open Part23 (Slices Upper delta)
 
-def lambda:ℝ:=262144 * 132616 / 179244
+def lambda:ℝ:=262144 * 132616 / 179205
 
 theorem lambda_pos:0 < lambda:=by unfold lambda; norm_num
 
@@ -482,12 +482,12 @@ theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
   by_cases hm:1 < Δ.card
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
     let l:=132616 - (Part19.commonHits w Δ s).card
-    have hl:0 < l:=Nat.sub_pos_of_lt (Nat.lt_succ_of_le (h.common_le hm))
-    have hcast:179244 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
+    have hl:0 < l:=Nat.sub_pos_of_lt ((h.common_le hm).trans_lt (by decide))
+    have hcast:179205 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
         132616 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
     have step:=hcast.trans (mul_le_mul_of_nonneg_left (tests i hi) (by norm_num))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179244 * (l:ℝ) by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179205 * (l:ℝ) by positivity)
     exact step.trans_eq (by unfold lambda; dsimp only [l]; ring)
   exact single (le_of_not_gt hm)
 
@@ -552,7 +552,7 @@ theorem pay_curve (hm:Part19.Messages6979 w Δ s)
       rw [he,sum_empty,Nat.cast_zero]
       exact mul_nonneg (Nat.cast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hb.delta_nonneg)
     have hl:0 < 132616 - (Part19.commonHits w Δ s).card:=
-      Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
+      Nat.sub_pos_of_lt ((hm.common_le (lt_of_not_ge hs)).trans_lt (by decide))
     have h:=test_count one hz hb inj hp hi (filter_subset _ Δ) (Nat.mul_pos hl ht) (tests.2 i hi')
     rwa [Nat.cast_mul,mul_assoc] at h
 
@@ -1319,7 +1319,7 @@ theorem pay_double (hm:Part19.Messages6979 w Δ s)
     (fun e => (hs e).elim) (by
       intro i hi
       have hl:0 < 132616 - (Part19.commonHits w Δ s).card:=
-        Nat.sub_pos_of_lt (Nat.lt_succ_of_le (hm.common_le (lt_of_not_ge hs)))
+        Nat.sub_pos_of_lt ((hm.common_le (lt_of_not_ge hs)).trans_lt (by decide))
       simpa only [hits,sum_const,smul_eq_mul,mul_one] using
         oneStep _ (filter_subset _ Δ) _ hl (h.2 i hi))
   simpa only [sum_const,smul_eq_mul,mul_one] using hw
@@ -2563,8 +2563,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34727 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179244 M Γ),1 ≤ M.overhead → M.overhead ≤ 1400 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34805 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179205 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →
@@ -2577,7 +2577,7 @@ theorem geometric (h:LocalInput):Join03.GeometricInput:=by
   intro u del M Γ F lo hi hm occ pole al res R hp H full S hs hc
   exact populate hm hp full hs hc (h u del M Γ F lo hi hm occ pole al res R hp H full S hs hc)
 
-theorem low_window (h:LocalInput):Part01.WindowBound 1 1400 274666745780426394:=by
+theorem low_window (h:LocalInput):Part01.WindowBound 1 975 274666745780426394:=by
   intro u del M Γ F lo hi
   exact (Join03.low (geometric h) u del M Γ F lo hi).trans (by decide)
 

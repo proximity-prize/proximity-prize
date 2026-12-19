@@ -21,7 +21,7 @@ theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w 
     K1_13.TrueWeightLE P 4337385599 := by
   intro m hm
   have hb : m.weight gradeWeight ≤ 32160 := (hp.1 m hm).1
-  have hw : (P.coeff m).natDegree + wt m < 4301856000 :=
+  have hw : (P.coeff m).natDegree + wt m < 4300920000 :=
     (hp.2.1 m hm).trans_le (Nat.sub_le _ _)
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold wt at hw
@@ -31,7 +31,7 @@ theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w 
   simp only [Fin.sum_univ_four, gradeWeight, one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (P.coeff m).natDegree +
-    (132615*m 0 + 132614*m 1 + 132613*m 2 + 132612*m 3) < 4301856000 at hw
+    (132550*m 0 + 132549*m 1 + 132548*m 2 + 132547*m 3) < 4300920000 at hw
   change (P.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4337385599
   omega
@@ -40,7 +40,7 @@ theorem generator_weight {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w 
 theorem generator_coeff_degree {w : I → K} {r : ℕ} {P : Row 4} (hp : P ∈ bank w (limit r)) :
     ∀ m ∈ P.support, (P.coeff m).natDegree ≤ 4315869119 := by
   intro m hm
-  have hw : (P.coeff m).natDegree + wt m < 4301856000 :=
+  have hw : (P.coeff m).natDegree + wt m < 4300920000 :=
     (hp.2.1 m hm).trans_le (Nat.sub_le _ _)
   omega
 
@@ -94,7 +94,7 @@ def Good (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop :=
     ∃ A : Finset I, agreement ≤ A.card ∧ ∀ i ∈ A, (s γ).eval (node i) = w i
 
 theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset K}
-    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179244 M Γ) (h : M.overhead ≤ 1400) :
+    {M : P1.ModelAt cap u del} (F : P1.FamilyAt 179205 M Γ) (h : M.overhead ≤ 975) :
     Good M.word Γ F.scalar := by
   intro γ hγ
   let b := F.mark γ hγ
@@ -102,7 +102,7 @@ theorem good_of_family {cap : ℕ} {u : P1.Words} {del : Finset I} {Γ : Finset 
   rcases b.scalar_degree with hz | hd
   · simp [hz]
   · change ((F.scalar γ).natDegree : ℤ) ≤ 131071 + M.overhead at hd
-    change (F.scalar γ).natDegree ≤ 132615
+    change (F.scalar γ).natDegree ≤ 132550
     omega
 
 variable {w : I → K} {Γ : Finset K} {s : K → Polynomial K}
