@@ -67,7 +67,7 @@ theorem native_lower {b j d:ℕ} {hb:2 ≤ b} {hj:3 ≤ j} {B:ℝ}
 theorem degree_mark (hm:Messages6979 w Δ s) (ha:a ∈ Δ) :
     (extend (s a)).natDegree < 132616:=by
   rw [extend,Polynomial.natDegree_map]
-  have hd: (s a).natDegree < 132616:=Nat.lt_succ_of_le (hm.degree a ha)
+  have hd: (s a).natDegree < 132616:=(hm.degree a ha).trans_lt (by decide)
   -- The cleared expansion in Link14Read still covers all degrees below 132616.
   exact hd
 

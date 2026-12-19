@@ -16,12 +16,8 @@ def SplitPrice (W : WindowCert) (budget : ℕ) (s₀ m₀ s₁ m₁ : Cap4) : Pr
       leCap4 s₀ f ∧ leCap4 s₁ g ∧
       leCap4 m₀ (rowClass4 V.h0).1 ∧ leCap4 m₁ (rowClass4 V.h1).1 ∧
       Chamber4 f ∧ Chamber4 g ∧ f.1 < p7000 ∧ g.1 < p7000 ∧
-      fixedCostNat (b7000 + V.hi) V.ones f g + limit ≤
-        budget + fixedCostNat (b7000 + V.hi) V.ones (rowClass4 V.h0).1 (rowClass4 V.h1).1 ∧
-      reverseGuardsBool V = true ∧
-      ∀ {Xstar : Cap4}, Chamber4 Xstar →
-        leCap4 Xstar (curOfOnes V.ones ⟨1, by decide⟩).1 →
-        reverseExpr (priceAt V Xstar) Xstar ≤ (limit : ℤ)
+      staticFee (b7000 + V.hi) f g + limit ≤ budget ∧
+      common V ∧ allChecks V limit
 
 /-- The second donor can supply both cuts. In that case its static factor is
 charged only once, and the clean set does not need to exclude the first locus. -/
@@ -34,10 +30,5 @@ def AdaptiveCover (W : WindowCert) (budget : ℕ) : Prop :=
     leCap4 (addCap4 s₁ m₁) (rowClass4 W.h1).1 →
     SplitPrice W budget s₀ m₀ s₁ m₁ ∨
     SplitPrice (reuseWindow W) budget (0,0,0,0) m₁ s₁ m₁
-
-theorem PriceCover.adaptive {W : WindowCert} {budget : ℕ} (h : PriceCover W budget) :
-    AdaptiveCover W budget := by
-  intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  exact Or.inl (h s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁)
 
 end Koala7014.ReverseCheck

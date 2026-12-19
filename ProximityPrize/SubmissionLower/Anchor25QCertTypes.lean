@@ -4,19 +4,19 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.19 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.24 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 18-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the 26-bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. The bank and leaf modules use only this core
 and other pure Lean certificates to bound kernel replay memory.
 -/
 
 namespace Koala7000.Anchor25QCert
 
-/-! ### 1. Exact Constants, 18-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
+/-! ### 1. Exact Constants, 26-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179254
+def T7014 : Nat := 179205
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
@@ -27,10 +27,10 @@ def mHiLo : Nat := 2600
 def hMaxLo : Nat := 3930000
 
 def mLoHi : Nat := 2601
-def mHiHi : Nat := 3517
+def mHiHi : Nat := 3623
 def hMaxHi : Nat := 4490000
 
-def SMAX : Nat := 400
+def SMAX : Nat := 512
 
 -- Compatibility aliases for shared KoalaBear field/code constants
 def b7000 : Nat := 131071
@@ -46,41 +46,49 @@ structure BankSpec where
   L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 18
+def NUM_BANKS : Nat := 26
 
-/-- Compact 18-bank pool (15 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
+/-- Compact 26-bank pool (24 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
   | 0 => ⟨180, 58, 25, 4000000, 838⟩
-  | 1 => ⟨195, 58, 25, 4000000, 853⟩
-  | 2 => ⟨210, 63, 29, 4000000, 873⟩
-  | 3 => ⟨265, 68, 28, 2000000, 933⟩
-  | 4 => ⟨210, 71, 31, 4000000, 881⟩
-  | 5 => ⟨246, 73, 34, 2000000, 919⟩
-  | 6 => ⟨274, 78, 42, 2000000, 952⟩
-  | 7 => ⟨230, 80, 34, 2000000, 910⟩
-  | 8 => ⟨274, 82, 42, 2000000, 956⟩
-  | 9 => ⟨274, 84, 42, 2000000, 958⟩
-  | 10 => ⟨242, 91, 42, 2000000, 933⟩
-  | 11 => ⟨274, 91, 42, 2000000, 965⟩
-  | 12 => ⟨265, 92, 39, 4000000, 957⟩
-  | 13 => ⟨345, 98, 43, 4000000, 443⟩
-  | 14 => ⟨349, 106, 53, 4000000, 1055⟩
-  | 15 => ⟨390, 106, 53, 2000000, 1096⟩
-  | 16 => ⟨360, 108, 48, 5400000, 1068⟩
-  | _ => ⟨348, 121, 54, 4000000, 1069⟩
+  | 1 => ⟨265, 68, 28, 2000000, 933⟩
+  | 2 => ⟨210, 71, 31, 4000000, 881⟩
+  | 3 => ⟨242, 91, 42, 2000000, 933⟩
+  | 4 => ⟨274, 91, 42, 2000000, 965⟩
+  | 5 => ⟨265, 92, 39, 4000000, 957⟩
+  | 6 => ⟨390, 106, 53, 2000000, 1096⟩
+  | 7 => ⟨360, 108, 48, 5400000, 1068⟩
+  | 8 => ⟨348, 121, 54, 4000000, 1069⟩
+  | 9 => ⟨390, 108, 47, 2000000, 1698⟩
+  | 10 => ⟨284, 88, 43, 2000000, 1572⟩
+  | 11 => ⟨504, 178, 79, 6500000, 682⟩
+  | 12 => ⟨509, 177, 77, 6500000, 686⟩
+  | 13 => ⟨302, 104, 49, 4000000, 1500⟩
+  | 14 => ⟨299, 108, 49, 4000000, 1500⟩
+  | 15 => ⟨305, 100, 47, 4000000, 1500⟩
+  | 16 => ⟨300, 93, 43, 4000000, 1500⟩
+  | 17 => ⟨299, 88, 40, 4000000, 1500⟩
+  | 18 => ⟨430, 134, 61, 6500000, 1500⟩
+  | 19 => ⟨421, 128, 57, 6500000, 581⟩
+  | 20 => ⟨421, 128, 57, 6500000, 1500⟩
+  | 21 => ⟨284, 113, 49, 4000000, 1047⟩
+  | 22 => ⟨307, 118, 54, 4000000, 1075⟩
+  | 23 => ⟨350, 108, 53, 4000000, 1108⟩
+  | 24 => ⟨533, 151, 67, 6500000, 1734⟩
+  | _ => ⟨534, 151, 66, 6500000, 1054⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (360, 108, 48, 5400000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (265, 92, 39, 4000000)
-  else (210, 71, 31, 4000000)
+  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
+  else (350, 118, 54, 4000000)
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 2000000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (349, 122, 54, 4000000)
-  else (274, 91, 42, 2000000)
+  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
+  else (350, 118, 54, 4000000)
 
 /-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
 - For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`
@@ -149,7 +157,7 @@ def BTree.toList {α : Type} : BTree α → List α
 
 /-! ### 3. Difference-Array Rank Tables (`buildWUTables`) -/
 
-def TDEPTH : Nat := 9 -- 2^9 = 512 > SMAX = 400
+def TDEPTH : Nat := 9 -- 2^9 = 512 = SMAX
 
 def addDiff (t : BTree Int) (idx : Nat) (δ : Int) : BTree Int :=
   if Nat.ble 512 idx then t else t.addAt TDEPTH idx δ
