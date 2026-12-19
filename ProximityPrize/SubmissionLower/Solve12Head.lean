@@ -168,15 +168,15 @@ theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/10076:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=230423033774996230145639225184018478080
+def denominator:ℤ:=4207709207809677829710327646049280
 def common (b j:ℕ):ℤ:=
-  89376634350558593639503479777031009300362240*((b:ℤ)^2-1)*(b:ℤ)^2 + 30093131587705328135437978276733869881462620160*y b j
+  1632180004105364261138898655934964618240*((b:ℤ)^2-1)*(b:ℤ)^2 + 549586010440962234922893897960659468943360*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 2548452179162332225255060003840316987370892000*z b j
+  common b j + 46536778568738638760337838560636081772000*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 15737536279338095503171940524697377077498740736*z b j + 12593528796125459756917697097817574395713*r b j
+  common b j + 287406180417407450797719512576176775233536*z b j + 229967925541754103466989193244037033*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 938067289662699867119983434407522039342782464*z b j
+  common b j + 17129860273053663467907896247676164839424*z b j
 
 def surcharge (j : ℕ) : ℕ :=
   1000000000000 * match j with
@@ -226,7 +226,7 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b)
   rw [if_pos (And.intro hb (And.intro hi hw))] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*132616/179254
+def lam:ℝ:=262144*132616/179244
 def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j
