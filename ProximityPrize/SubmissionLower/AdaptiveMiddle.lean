@@ -19,9 +19,10 @@ def SplitPrice (W : WindowCert) (budget : ℕ) (s₀ m₀ s₁ m₁ : Cap4) : Pr
       fixedCostNat (b7000 + V.hi) V.ones f g + limit ≤
         budget + fixedCostNat (b7000 + V.hi) V.ones (rowClass4 V.h0).1 (rowClass4 V.h1).1 ∧
       reverseGuardsBool V = true ∧
-      ∀ {Xstar : Cap4}, Chamber4 Xstar →
+      ∀ {n2 : ℕ} {Xstar : Cap4}, n2 ≤ maxN2 V → Chamber4 Xstar →
+        leCap4 (x9Lb n2) Xstar →
         leCap4 Xstar (curOfOnes V.ones ⟨1, by decide⟩).1 →
-        reverseExpr (priceAt V Xstar) Xstar ≤ (limit : ℤ)
+        reverseExprN2 (priceAt V Xstar) n2 Xstar ≤ (limit : ℤ)
 
 /-- The second donor can supply both cuts. In that case its static factor is
 charged only once, and the clean set does not need to exclude the first locus. -/

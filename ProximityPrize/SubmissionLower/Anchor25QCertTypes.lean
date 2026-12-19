@@ -16,7 +16,7 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 18-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179254
+def T7014 : Nat := 179244
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
@@ -27,8 +27,8 @@ def mHiLo : Nat := 2600
 def hMaxLo : Nat := 3930000
 
 def mLoHi : Nat := 2601
-def mHiHi : Nat := 3517
-def hMaxHi : Nat := 4490000
+def mHiHi : Nat := 3539
+def hMaxHi : Nat := 4500000
 
 def SMAX : Nat := 400
 
@@ -61,14 +61,14 @@ def getBank (idx : Nat) : BankSpec :=
   | 7 => ⟨230, 80, 34, 2000000, 910⟩
   | 8 => ⟨274, 82, 42, 2000000, 956⟩
   | 9 => ⟨274, 84, 42, 2000000, 958⟩
-  | 10 => ⟨242, 91, 42, 2000000, 933⟩
-  | 11 => ⟨274, 91, 42, 2000000, 965⟩
+  | 10 => ⟨250, 94, 42, 4000000, 944⟩
+  | 11 => ⟨282, 88, 43, 4000000, 970⟩
   | 12 => ⟨265, 92, 39, 4000000, 957⟩
   | 13 => ⟨345, 98, 43, 4000000, 443⟩
   | 14 => ⟨349, 106, 53, 4000000, 1055⟩
-  | 15 => ⟨390, 106, 53, 2000000, 1096⟩
+  | 15 => ⟨390, 106, 53, 4000000, 1096⟩
   | 16 => ⟨360, 108, 48, 5400000, 1068⟩
-  | _ => ⟨348, 121, 54, 4000000, 1069⟩
+  | _ => ⟨374, 128, 54, 6000000, 1102⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
@@ -78,9 +78,9 @@ def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (390, 116, 53, 2000000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (349, 122, 54, 4000000)
-  else (274, 91, 42, 2000000)
+  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (390, 106, 53, 4000000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (374, 128, 54, 6000000)
+  else (282, 94, 43, 4000000)
 
 /-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
 - For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`

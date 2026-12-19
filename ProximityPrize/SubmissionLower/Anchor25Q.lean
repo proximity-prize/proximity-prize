@@ -494,7 +494,7 @@ private theorem anchor_25q_bonus_or_mcost
             have hcast_def : (∑ j ∈ I_star, (def1 (vx j) : ℤ)) = ((∑ j ∈ I_star, def1 (vx j) : ℕ) : ℤ) := by push_cast; rfl
             rw [hcast_def]
             have hn : n7014 = 262144 := rfl
-            have hT : T7014 = 179254 := rfl
+            have hT : T7014 = 179244 := rfl
             have hb : b7014 = 131071 := rfl
             omega
           have hmul_p2 := mul_le_mul_of_nonneg_left hdef_ge hp2_nn
@@ -1660,8 +1660,8 @@ theorem anchor_25q_of_poleData (isHi : Bool) {m : ℕ}
 /-- **Family-Level Adaptive 1-Pole Quotient Theorem (LO Band, `976 ≤ m ≤ 2600`, 70.19 Bits):**
 Zero bonus, zero kink! Wraps `anchor_25q_of_poleData false` for any anchored model/family `(M, F)`
 at `T = 179,254`, `H = 34,707`. -/
-theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179254 M Γ)
+theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179244 M Γ)
     (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
@@ -1713,9 +1713,9 @@ theorem anchor_25q_lo_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
 `T = 179,254`, `H = 34,707`. -/
-theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179254 M Γ)
-    (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3517)
+theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179244 M Γ)
+    (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3539)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hirr : Irreducible (MvPolynomial.map (algebraMap (Polynomial L) (FractionRing (Polynomial L))) (toPoly4 θ)))
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 32)
@@ -1724,7 +1724,7 @@ theorem anchor_25q_hi_7014 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
     (hh : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.1 ≤ 4)
     (ha_pos : 1 ≤ (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1)
     (ha : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.1 ≤ 398)
-    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4490000) :
+    (hH : (exactCaps (b7000 + M.overhead.toNat) θ).2.2.2.2 ≤ 4500000) :
     let (d, r, h, a, _) := exactCaps (b7000 + M.overhead.toNat) θ
     let (D_t, w_t, u_t, A_t) := tierBankHi d r h
     ∃ (Vs : Finset Source2) (G : Source2),

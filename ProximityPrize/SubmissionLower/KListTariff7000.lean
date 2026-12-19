@@ -19,59 +19,63 @@ open scoped BigOperators
 private theorem excluded {b j n v : ℕ}
     (h : Gq ⟨b, j, 0⟩ = ∑ i ∈ range n, capRow b j i)
     (hs : (∑ i ∈ range n, capRow b j i) = v)
-    (hv : 48185 * v < donorMargin) : (gap A + 2) * Gq ⟨b, j, 0⟩ < donorMargin := by
+    (hv : 48175 * v < donorMargin) : (gap A + 2) * Gq ⟨b, j, 0⟩ < donorMargin := by
   rw [h, hs]
   exact hv
 
 private theorem cutoff_0 : (gap A + 2) * Gq ⟨45, 0, 0⟩ < donorMargin := by
   refine excluded (n := 138) (v := 296132396532) (cofactor_zero 45) ?_ (by decide)
   decide +kernel
-private theorem cutoff_1 : (gap A + 2) * Gq ⟨43, 1, 0⟩ < donorMargin := by
-  refine excluded (n := 145) (v := 300233376399) (cofactor_index 43 1 (by decide)) ?_ (by decide)
+private theorem cutoff_1 : (gap A + 2) * Gq ⟨44, 1, 0⟩ < donorMargin := by
+  refine excluded (n := 142) (v := 293570368199) (cofactor_index 44 1 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_2 : (gap A + 2) * Gq ⟨42, 2, 0⟩ < donorMargin := by
-  refine excluded (n := 148) (v := 296900204502) (cofactor_index 42 2 (by decide)) ?_ (by decide)
+private theorem cutoff_2 : (gap A + 2) * Gq ⟨43, 2, 0⟩ < donorMargin := by
+  refine excluded (n := 145) (v := 290405511854) (cofactor_index 43 2 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_3 : (gap A + 2) * Gq ⟨40, 3, 0⟩ < donorMargin := by
-  refine excluded (n := 156) (v := 299399675587) (cofactor_index 40 3 (by decide)) ?_ (by decide)
+private theorem cutoff_3 : (gap A + 2) * Gq ⟨41, 3, 0⟩ < donorMargin := by
+  refine excluded (n := 152) (v := 292849079334) (cofactor_index 41 3 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_4 : (gap A + 2) * Gq ⟨38, 4, 0⟩ < donorMargin := by
-  refine excluded (n := 164) (v := 300773316989) (cofactor_index 38 4 (by decide)) ?_ (by decide)
+private theorem cutoff_4 : (gap A + 2) * Gq ⟨39, 4, 0⟩ < donorMargin := by
+  refine excluded (n := 160) (v := 294257149848) (cofactor_index 39 4 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_5 : (gap A + 2) * Gq ⟨36, 5, 0⟩ < donorMargin := by
-  refine excluded (n := 173) (v := 300648621661) (cofactor_index 36 5 (by decide)) ?_ (by decide)
+private theorem cutoff_5 : (gap A + 2) * Gq ⟨37, 5, 0⟩ < donorMargin := by
+  refine excluded (n := 168) (v := 294293524368) (cofactor_index 37 5 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_6 : (gap A + 2) * Gq ⟨34, 6, 0⟩ < donorMargin := by
-  refine excluded (n := 183) (v := 298571979454) (cofactor_index 34 6 (by decide)) ?_ (by decide)
+private theorem cutoff_6 : (gap A + 2) * Gq ⟨35, 6, 0⟩ < donorMargin := by
+  refine excluded (n := 178) (v := 292548598686) (cofactor_index 35 6 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_7 : (gap A + 2) * Gq ⟨31, 7, 0⟩ < donorMargin := by
-  refine excluded (n := 201) (v := 299646824625) (cofactor_index 31 7 (by decide)) ?_ (by decide)
+private theorem cutoff_7 : (gap A + 2) * Gq ⟨32, 7, 0⟩ < donorMargin := by
+  refine excluded (n := 195) (v := 294036178925) (cofactor_index 32 7 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_8 : (gap A + 2) * Gq ⟨27, 8, 0⟩ < donorMargin := by
-  refine excluded (n := 231) (v := 300924549805) (cofactor_index 27 8 (by decide)) ?_ (by decide)
+private theorem cutoff_8 : (gap A + 2) * Gq ⟨28, 8, 0⟩ < donorMargin := by
+  refine excluded (n := 223) (v := 296122590850) (cofactor_index 28 8 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_9 : (gap A + 2) * Gq ⟨22, 9, 0⟩ < donorMargin := by
-  refine excluded (n := 217) (v := 299060079050) (cofactor_index 22 9 (by decide)) ?_ (by decide)
+private theorem cutoff_9 : (gap A + 2) * Gq ⟨23, 9, 0⟩ < donorMargin := by
+  refine excluded (n := 217) (v := 295256655940) (cofactor_index 23 9 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_10 : (gap A + 2) * Gq ⟨14, 10, 0⟩ < donorMargin := by
-  refine excluded (n := 195) (v := 301078432200) (cofactor_index 14 10 (by decide)) ?_ (by decide)
+private theorem cutoff_10 : (gap A + 2) * Gq ⟨16, 10, 0⟩ < donorMargin := by
+  refine excluded (n := 195) (v := 294916922300) (cofactor_index 16 10 (by decide)) ?_ (by decide)
   decide +kernel
-private theorem cutoff_11 : (gap A + 2) * Gq ⟨6, 11, 0⟩ < donorMargin := by
-  refine excluded (n := 178) (v := 297411344767) (cofactor_index 6 11 (by decide)) ?_ (by decide)
+private theorem cutoff_11 : (gap A + 2) * Gq ⟨7, 11, 0⟩ < donorMargin := by
+  refine excluded (n := 178) (v := 294865278246) (cofactor_index 7 11 (by decide)) ?_ (by decide)
+  decide +kernel
+private theorem cutoff_12 : (gap A + 2) * Gq ⟨6, 12, 0⟩ < donorMargin := by
+  refine excluded (n := 163) (v := 273583529280) (cofactor_index 6 12 (by decide)) ?_ (by decide)
   decide +kernel
 
 private def cutoff : ℕ → ℕ
   | 0 => 45
-  | 1 => 43
-  | 2 => 42
-  | 3 => 40
-  | 4 => 38
-  | 5 => 36
-  | 6 => 34
-  | 7 => 31
-  | 8 => 27
-  | 9 => 22
-  | _ => 14
+  | 1 => 44
+  | 2 => 43
+  | 3 => 41
+  | 4 => 39
+  | 5 => 37
+  | 6 => 35
+  | 7 => 32
+  | 8 => 28
+  | 9 => 23
+  | 10 => 16
+  | _ => 7
 
 private theorem reject {a : Jn}
     (capacity : 0 < a.B → donorMargin ≤ (gap A + 2) * Gq a) {b j : ℕ}
@@ -82,11 +86,11 @@ private theorem reject {a : Jn}
 
 private theorem limits {b j c : ℕ}
     (capacity : 0 < b → donorMargin ≤ (gap A + 2) * Gq ⟨b, j, c⟩)
-    (top : c ≤ b) (index : j ≤ b + c) : j ≤ 10 ∧ b < cutoff j := by
-  have hj : j ≤ 10 := by
+    (top : c ≤ b) (index : j ≤ b + c) : j ≤ 11 ∧ b < cutoff j := by
+  have hj : j ≤ 11 := by
     by_contra! h
     exact reject (a := ⟨b, j, c⟩) capacity (by decide : 0 < 6)
-      (show 6 ≤ b by omega) (show 11 ≤ j by omega) cutoff_11
+      (show 6 ≤ b by omega) (show 12 ≤ j by omega) cutoff_12
   have hc : (gap A + 2) * Gq ⟨cutoff j, j, 0⟩ < donorMargin := by
     interval_cases j
     all_goals simp only [cutoff]
@@ -101,6 +105,7 @@ private theorem limits {b j c : ℕ}
     · exact cutoff_8
     · exact cutoff_9
     · exact cutoff_10
+    · exact cutoff_11
   have hp : 0 < cutoff j := by interval_cases j <;> decide
   exact ⟨hj, Nat.lt_of_not_ge fun hb => reject (a := ⟨b, j, c⟩) capacity hp hb le_rfl hc⟩
 
@@ -113,44 +118,44 @@ def offCommonFee (a : Jn) : ℕ :=
   errors A * properDegree a + gap A * componentCap a
 
 private theorem exact_chart :
-    chartCaps = ⟨47708935, 14548606, 6422358⟩ := by
-  have ha : a₀ small = 47708935 := rfl
-  have hd : D small = 14548606 := rfl
-  have he : e small = 6422358 := by
-    have hx : t * (small.C - 1) + k - 2 = 6422358 := rfl
-    have hy : D small / 2 = 7274303 := by rw [hd]
+    chartCaps = ⟨47971072, 14810743, 6684495⟩ := by
+  have ha : a₀ small = 47971072 := rfl
+  have hd : D small = 14810743 := rfl
+  have he : e small = 6684495 := by
+    have hx : t * (small.C - 1) + k - 2 = 6684495 := rfl
+    have hy : D small / 2 = 7405371 := by rw [hd]
     rw [e, hx, hy]
     exact min_eq_left (by decide)
   unfold chartCaps
   rw [ha, hd, he]
 
-private theorem low_eq : lowFee small = 507534122478186402 := by decide +kernel
+private theorem low_eq : lowFee small = 551668567953045072 := by decide +kernel
 
-private def fee (r n : ℕ) := 82890 * r + 48183 * n
+private def fee (r n : ℕ) := 82900 * r + 48173 * n
 
 private def total (a : Jn) : ℕ :=
   let s := tariffShape a
   fee (R₁ s) (H s ^ 2) + (if a.C = 0 then 0 else fee (2 * R₂ s) s.B) +
     fee (tW (smallCaps.wD a).repair (donorCaps.wD a).repair
-      ⟨47708935, 14548606, 6422358⟩) (componentCap a) + 507534122478186402
+      ⟨47971072, 14810743, 6684495⟩) (componentCap a) + 551668567953045072
 
 private theorem total_eq (a : Jn) :
     commonFee a + offCommonFee a + lowFee small = total a := by
-  have herr : errors A = 82890 := rfl
-  have hgap : gap A = 48183 := rfl
+  have herr : errors A = 82900 := rfl
+  have hgap : gap A = 48173 := rfl
   rw [low_eq]
   simp only [total, commonFee, offCommonFee, properDegree, exact_chart, lowFee, regularFee,
     herr, hgap, fee]
 
 private def Band (b stop j c : ℕ) : Prop :=
-  ∀ i, b ≤ i → i < stop → total ⟨i, j, c⟩ ≤ 19154602165041185703
+  ∀ i, b ≤ i → i < stop → total ⟨i, j, c⟩ ≤ 20046827264062691924
 
 private theorem done {b j c : ℕ} : Band b b j c := by
   intro i hl hu
   omega
 
 private theorem bandCons {b stop j c v : ℕ}
-    (he : total ⟨b, j, c⟩ = v) (hv : v ≤ 19154602165041185703)
+    (he : total ⟨b, j, c⟩ = v) (hv : v ≤ 20046827264062691924)
     (ht : Band (b + 1) stop j c) : Band b stop j c := by
   intro i hl hu
   by_cases h : i = b
@@ -160,81 +165,83 @@ private theorem bandCons {b stop j c v : ℕ}
 local notation:65 val:66 " |+| " tail:65 => bandCons (v := val) rfl (by decide) tail
 
 private theorem cost_0_0 : Band 0 45 0 0 :=
-  0xea69f31b457d631 |+| 0xea24e24901c61aa |+| 0xe9dfd176be26591 |+| 0xe99ac1bfca55259 |+| 0xe955b208d6b2ffd |+| 0xe910a251e33fe7d |+| 0xe8cb929aeffbdd9 |+| 0xe88682e3fce6e11 |+| 0xe841732d0a00f25 |+| 0xe7fc6376174a115 |+| 0xe7b753bf24c23e1 |+| 0xe77244083269789 |+| 0xe72d3451403fc0d |+| 0xe6e8249a4e4516d |+| 0xe6a314e35c797a9 |+| 0xe65e052c6adcec1 |+| 0xe618f575796f6b5 |+| 0xe5d3e5be8830f85 |+| 0xe58ed6079721931 |+| 0xe549c650a6413b9 |+| 0xe504b699b58ff1d |+| 0xe4bfa6e2c50db5d |+| 0xe47a972bd4ba879 |+| 0xe4358774e496671 |+| 0xe3f077bdf4a1545 |+| 0xe3ab680704db4f5 |+| 0xe36658501544581 |+| 0xe321489925dc6e9 |+| 0xe2dc38e236a392d |+| 0xe297292b4799c4d |+| 0xe252197458bf049 |+| 0xe20d09bd6a13521 |+| 0xe1c7fa067b96ad5 |+| 0xe182ea4f8d49165 |+| 0xe13dda989f2a8d1 |+| 0xe0f8cae1b13b119 |+| 0xe0b3bb2ac37aa3d |+| 0xe06eab73d5e943d |+| 0xe0299bbce886f19 |+| 0xdfe48c05fb53ad1 |+| 0xdf9f7c4f0e4f765 |+| 0xdf5a6c98217a4d5 |+| 0xdf155ce134d4321 |+| 0xded04d2a485d249 |+| 0xde8b3d735c1524d |+| done
-private theorem cost_1_0 : Band 1 43 1 0 :=
-  0xe8e3f9298a91606 |+| 0xe89ef7d596911a5 |+| 0xe859f79cf25f625 |+| 0xe814f7644e5cb81 |+| 0xe7cff72baa891b9 |+| 0xe78af6f306e48cd |+| 0xe745f6ba636f0bd |+| 0xe700f681c028989 |+| 0xe6bbf6491d11331 |+| 0xe676f6107a28db5 |+| 0xe631f5d7d76f915 |+| 0xe5ecf59f34e5551 |+| 0xe5a7f566928a269 |+| 0xe562f52df05e05d |+| 0xe51df4f54e60f2d |+| 0xe4d8f4bcac92ed9 |+| 0xe493f4840af3f61 |+| 0xe44ef44b69840c5 |+| 0xe409f412c843305 |+| 0xe3c4f3da2731621 |+| 0xe37ff3a1864ea19 |+| 0xe33af368e59aeed |+| 0xe2f5f330451649d |+| 0xe2b0f2f7a4c0b29 |+| 0xe26bf2bf049a291 |+| 0xe226f28664a2ad5 |+| 0xe1e1f24dc4da3f5 |+| 0xe19cf2152540df1 |+| 0xe157f1dc85d68c9 |+| 0xe112f1a3e69b47d |+| 0xe0cdf16b478f10d |+| 0xe088f132a8b1e79 |+| 0xe043f0fa0a03cc1 |+| 0xdffef0c16b84be5 |+| 0xdfb9f088cd34be5 |+| 0xdf74f0502f13cc1 |+| 0xdf2ff0179121e79 |+| 0xdeeaefdef35f10d |+| 0xdea5efa655cb47d |+| 0xde60ef6db8668c9 |+| 0xde1bef351b30df1 |+| 0xddd6eefc7e2a3f5 |+| done
-private theorem cost_2_0 : Band 2 42 2 0 :=
-  0xe75bdf5e41e7583 |+| 0xe716f0b211f236f |+| 0xe6d20205e22c237 |+| 0xe68d1359b2951db |+| 0xe64824ad832d25b |+| 0xe603360153f43b7 |+| 0xe5be475524ea5ef |+| 0xe57958a8f60f903 |+| 0xe53469fcc763cf3 |+| 0xe4ef7b5098e71bf |+| 0xe4aa8ca46a99767 |+| 0xe4659df83c7adeb |+| 0xe420af4c0e8b54b |+| 0xe3dbc09fe0cad87 |+| 0xe396d1f3b33969f |+| 0xe351e34785d7093 |+| 0xe30cf49b58a3b63 |+| 0xe2c805ef2b9f70f |+| 0xe2831742feca397 |+| 0xe23e2896d2240fb |+| 0xe1f939eaa5acf3b |+| 0xe1b44b3e7964e57 |+| 0xe16f5c924d4be4f |+| 0xe12a6de62161f23 |+| 0xe0e57f39f5a70d3 |+| 0xe0a0908dca1b35f |+| 0xe05ba1e19ebe6c7 |+| 0xe016b3357390b0b |+| 0xdfd1c489489202b |+| 0xdf8cd5dd1dc2627 |+| 0xdf47e730f321cff |+| 0xdf02f884c8b04b3 |+| 0xdebe09d89e6dd43 |+| 0xde791b2c745a6af |+| 0xde342c804a760f7 |+| 0xddef3dd420c0c1b |+| 0xddaa4f27f73a81b |+| 0xdd65607bcde34f7 |+| 0xdd2071cfa4bb2af |+| 0xdcdb83237bc2143 |+| done
-private theorem cost_2_1 : Band 1 42 2 1 :=
-  0xe9ace8e6d4a4e6c |+| 0xe967fb2d797e52b |+| 0xebfb8f0d70e8b1a |+| 0xee8f22ed68821e5 |+| 0xf122b6cd604a98c |+| 0xf3b64aad584220f |+| 0xf649de8d5068b6e |+| 0xf8dd726d48be5a9 |+| 0xfb71064d41430c0 |+| 0xfe049a2d39f6cb3 |+| 0x100982e0d32d9982 |+| 0x1032bc1ed2beb72d |+| 0x105bf55cd252c5b4 |+| 0x10852e9ad1e9c517 |+| 0x10ae67d8d183b556 |+| 0x10d7a116d1209671 |+| 0x1100da54d0c06868 |+| 0x112a1392d0632b3b |+| 0x11534cd0d008deea |+| 0x117c860ecfb18375 |+| 0x11a5bf4ccf5d18dc |+| 0x11cef88acf0b9f1f |+| 0x11f831c8cebd163e |+| 0x12216b06ce717e39 |+| 0x124aa444ce28d710 |+| 0x1273dd82cde320c3 |+| 0x129d16c0cda05b52 |+| 0x12c64ffecd6086bd |+| 0x12ef893ccd23a304 |+| 0x1318c27acce9b027 |+| 0x1341fbb8ccb2ae26 |+| 0x136b34f6cc7e9d01 |+| 0x13946e34cc4d7cb8 |+| 0x13bda772cc1f4d4b |+| 0x13e6e0b0cbf40eba |+| 0x141019eecbcbc105 |+| 0x1439532ccba6642c |+| 0x14628c6acb83f82f |+| 0x148bc5a8cb647d0e |+| 0x14b4fee6cb47f2c9 |+| 0x14de3824cb2e5960 |+| done
-private theorem cost_3_0 : Band 3 40 3 0 :=
-  0xe5d63779c9b2763 |+| 0xe59158edcdc17ff |+| 0xe54c7a61d1ff977 |+| 0xe5079bd5d66cbcb |+| 0xe4c2bd49db08efb |+| 0xe47ddebddfd4307 |+| 0xe4390031e4ce7ef |+| 0xe3f421a5e9f7db3 |+| 0xe3af4319ef50453 |+| 0xe36a648df4d7bcf |+| 0xe3258601fa8e427 |+| 0xe2e0a7760073d5b |+| 0xe29bc8ea068876b |+| 0xe256ea5e0ccc257 |+| 0xe2120bd2133ee1f |+| 0xe1cd2d4619e0ac3 |+| 0xe1884eba20b1843 |+| 0xe143702e27b169f |+| 0xe0fe91a22ee05d7 |+| 0xe0b9b316363e5eb |+| 0xe074d48a3dcb6db |+| 0xe02ff5fe45878a7 |+| 0xdfeb17724d72b4f |+| 0xdfa638e6558ced3 |+| 0xdf615a5a5dd6333 |+| 0xdf1c7bce664e86f |+| 0xded79d426ef5e87 |+| 0xde92beb677cc57b |+| 0xde4de02a80d1d4b |+| 0xde09019e8a065f7 |+| 0xddc423129369f7f |+| 0xdd7f44869cfc9e3 |+| 0xdd3a65faa6be523 |+| 0xdcf5876eb0af13f |+| 0xdcb0a8e2bacee37 |+| 0xdc6bca56c51dc0b |+| 0xdc26ebcacf9babb |+| done
-private theorem cost_3_1 : Band 2 40 3 1 :=
-  0xf661d87f413ca8b |+| 0xf61cfa4435cd170 |+| 0x1027ddd189672ac7 |+| 0x10edebfecf7474fa |+| 0x11b3fa2c1584b009 |+| 0x127a08595b97dbf4 |+| 0x13401686a1adf8bb |+| 0x140624b3e7c7065e |+| 0x14cc32e12de304dd |+| 0x1592410e7401f438 |+| 0x16584f3bba23d46f |+| 0x171e5d690048a582 |+| 0x17e46b9646706771 |+| 0x18aa79c38c9b1a3c |+| 0x197087f0d2c8bde3 |+| 0x1a36961e18f95266 |+| 0x1afca44b5f2cd7c5 |+| 0x1bc2b278a5634e00 |+| 0x1c88c0a5eb9cb517 |+| 0x1d4eced331d90d0a |+| 0x1e14dd00781855d9 |+| 0x1edaeb2dbe5a8f84 |+| 0x1fa0f95b049fba0b |+| 0x206707884ae7d56e |+| 0x212d15b59132e1ad |+| 0x21f323e2d780dec8 |+| 0x22b932101dd1ccbf |+| 0x237f403d6425ab92 |+| 0x24454e6aaa7c7b41 |+| 0x250b5c97f0d63bcc |+| 0x25d16ac53732ed33 |+| 0x269778f27d928f76 |+| 0x275d871fc3f52295 |+| 0x2823954d0a5aa690 |+| 0x28e9a37a50c31b67 |+| 0x29afb1a7972e811a |+| 0x2a75bfd4dd9cd7a9 |+| 0x2b3bce02240e1f14 |+| done
-private theorem cost_4_0 : Band 4 38 4 0 :=
-  0xe44ed3f75d2a4c9 |+| 0xe40a0799b9da9c9 |+| 0xe3c53b3c16b9fa5 |+| 0xe3806ede73c865d |+| 0xe33ba280d105df1 |+| 0xe2f6d6232e72661 |+| 0xe2b209c58c0dfad |+| 0xe26d3d67e9d89d5 |+| 0xe228710a47d24d9 |+| 0xe1e3a4aca5fb0b9 |+| 0xe19ed84f0452d75 |+| 0xe15a0bf162d9b0d |+| 0xe1153f93c18f981 |+| 0xe0d0733620748d1 |+| 0xe08ba6d87f888fd |+| 0xe046da7adecba05 |+| 0xe0020e1d3e3dbe9 |+| 0xdfbd41bf9ddeea9 |+| 0xdf787561fdaf245 |+| 0xdf33a9045dae6bd |+| 0xdeeedca6bddcc11 |+| 0xdeaa10491e3a241 |+| 0xde6543eb7ec694d |+| 0xde20778ddf82135 |+| 0xdddbab30406c9f9 |+| 0xdd96ded2a186399 |+| 0xdd52127502cee15 |+| 0xdd0d4617644696d |+| 0xdcc879b9c5ed5a1 |+| 0xdc83ad5c27c32b1 |+| 0xdc3ee0fe89c809d |+| 0xdbfa14a0ebfbf65 |+| 0xdbb548434e5ef09 |+| 0xdb707be5b0f0f89 |+| done
-private theorem cost_4_1 : Band 3 38 4 1 :=
-  0x10d83cace8bde634 |+| 0x10d3efe1ff4c2ef3 |+| 0x123be23840c62bb6 |+| 0x13a3d48e82431955 |+| 0x150bc6e4c3c2f7d0 |+| 0x1673b93b0545c727 |+| 0x17dbab9146cb875a |+| 0x19439de788543869 |+| 0x1aab903dc9dfda54 |+| 0x1c1382940b6e6d1b |+| 0x1d7b74ea4cfff0be |+| 0x1ee367408e94653d |+| 0x204b5996d02bca98 |+| 0x21b34bed11c620cf |+| 0x231b3e43536367e2 |+| 0x2483309995039fd1 |+| 0x25eb22efd6a6c89c |+| 0x27531546184ce243 |+| 0x28bb079c59f5ecc6 |+| 0x2a22f9f29ba1e825 |+| 0x2b8aec48dd50d460 |+| 0x2cf2de9f1f02b177 |+| 0x2e5ad0f560b77f6a |+| 0x2fc2c34ba26f3e39 |+| 0x312ab5a1e429ede4 |+| 0x3292a7f825e78e6b |+| 0x33fa9a4e67a81fce |+| 0x35628ca4a96ba20d |+| 0x36ca7efaeb321528 |+| 0x383271512cfb791f |+| 0x399a63a76ec7cdf2 |+| 0x3b0255fdb09713a1 |+| 0x3c6a4853f2694a2c |+| 0x3dd23aaa343e7193 |+| 0x3f3a2d00761689d6 |+| done
-private theorem cost_4_2 : Band 2 38 4 2 :=
-  0x12096af0a88fc219 |+| 0x12051e46a166641e |+| 0x1200d19c9a3e7e91 |+| 0x140fb62d97a7dc40 |+| 0x161e9abe951fee3b |+| 0x182d7f4f92a6b482 |+| 0x1a3c63e0903c2f15 |+| 0x1c4b48718de05df4 |+| 0x1e5a2d028b93411f |+| 0x206911938954d896 |+| 0x2277f62487252459 |+| 0x2486dab585042468 |+| 0x2695bf4682f1d8c3 |+| 0x28a4a3d780ee416a |+| 0x2ab388687ef95e5d |+| 0x2cc26cf97d132f9c |+| 0x2ed1518a7b3bb527 |+| 0x30e0361b7972eefe |+| 0x32ef1aac77b8dd21 |+| 0x34fdff3d760d7f90 |+| 0x370ce3ce7470d64b |+| 0x391bc85f72e2e152 |+| 0x3b2aacf07163a0a5 |+| 0x3d3991816ff31444 |+| 0x3f4876126e913c2f |+| 0x41575aa36d3e1866 |+| 0x43663f346bf9a8e9 |+| 0x457523c56ac3edb8 |+| 0x47840856699ce6d3 |+| 0x4992ece76884943a |+| 0x4ba1d178677af5ed |+| 0x4db0b60966800bec |+| 0x4fbf9a9a6593d637 |+| 0x51ce7f2b64b654ce |+| 0x53dd63bc63e787b1 |+| 0x55ec484d63276ee0 |+| done
-private theorem cost_5_0 : Band 5 36 5 0 :=
-  0xe2c97e20278c8b3 |+| 0xe284c1e2b841063 |+| 0xe24005a549248ef |+| 0xe1fb4967da37257 |+| 0xe1b68d2a6b78c9b |+| 0xe171d0ecfce97bb |+| 0xe12d14af8e893b7 |+| 0xe0e85872205808f |+| 0xe0a39c34b255e43 |+| 0xe05edff74482cd3 |+| 0xe01a23b9d6dec3f |+| 0xdfd5677c6969c87 |+| 0xdf90ab3efc23dab |+| 0xdf4bef018f0cfab |+| 0xdf0732c42225287 |+| 0xdec27686b56c63f |+| 0xde7dba4948e2ad3 |+| 0xde38fe0bdc88043 |+| 0xddf441ce705c68f |+| 0xddaf8591045fdb7 |+| 0xdd6ac95398925bb |+| 0xdd260d162cf3e9b |+| 0xdce150d8c184857 |+| 0xdc9c949b56442ef |+| 0xdc57d85deb32e63 |+| 0xdc131c208050ab3 |+| 0xdbce5fe3159d7df |+| 0xdb89a3a5ab195e7 |+| 0xdb44e76840c44cb |+| 0xdb002b2ad69e48b |+| 0xdabb6eed6ca7527 |+| done
-private theorem cost_5_1 : Band 4 36 5 1 :=
-  0x12ec65ec420e10bd |+| 0x12e81a193d97c9a2 |+| 0x14f1f0779837981d |+| 0x16fbc6d5f2da5774 |+| 0x19059d344d8007a7 |+| 0x1b0f7392a828a8b6 |+| 0x1d1949f102d43aa1 |+| 0x1f23204f5d82bd68 |+| 0x212cf6adb834310b |+| 0x2336cd0c12e8958a |+| 0x2540a36a6d9feae5 |+| 0x274a79c8c85a311c |+| 0x295450272317682f |+| 0x2b5e26857dd7901e |+| 0x2d67fce3d89aa8e9 |+| 0x2f71d3423360b290 |+| 0x317ba9a08e29ad13 |+| 0x33857ffee8f59872 |+| 0x358f565d43c474ad |+| 0x37992cbb9e9641c4 |+| 0x39a30319f96affb7 |+| 0x3bacd9785442ae86 |+| 0x3db6afd6af1d4e31 |+| 0x3fc0863509fadeb8 |+| 0x41ca5c9364db601b |+| 0x43d432f1bfbed25a |+| 0x45de09501aa53575 |+| 0x47e7dfae758e896c |+| 0x49f1b60cd07ace3f |+| 0x4bfb8c6b2b6a03ee |+| 0x4e0562c9865c2a79 |+| 0x500f3927e15141e0 |+| done
-private theorem cost_5_2 : Band 3 36 5 2 :=
-  0x169b041d42deb646 |+| 0x1696b86b20b0c871 |+| 0x16926cb8fe84530a |+| 0x1a30fab8454fac69 |+| 0x1dcf88b78c29ba14 |+| 0x216e16b6d3127c0b |+| 0x250ca4b61a09f24e |+| 0x28ab32b561101cdd |+| 0x2c49c0b4a824fbb8 |+| 0x2fe84eb3ef488edf |+| 0x3386dcb3367ad652 |+| 0x37256ab27dbbd211 |+| 0x3ac3f8b1c50b821c |+| 0x3e6286b10c69e673 |+| 0x420114b053d6ff16 |+| 0x459fa2af9b52cc05 |+| 0x493e30aee2dd4d40 |+| 0x4cdcbeae2a7682c7 |+| 0x507b4cad721e6c9a |+| 0x5419daacb9d50ab9 |+| 0x57b868ac019a5d24 |+| 0x5b56f6ab496e63db |+| 0x5ef584aa91511ede |+| 0x629412a9d9428e2d |+| 0x6632a0a92142b1c8 |+| 0x69d12ea8695189af |+| 0x6d6fbca7b16f15e2 |+| 0x710e4aa6f99b5661 |+| 0x74acd8a641d64b2c |+| 0x784b66a58a1ff443 |+| 0x7be9f4a4d27851a6 |+| 0x7f8882a41adf6355 |+| 0x832710a363552950 |+| done
-private theorem cost_6_0 : Band 6 34 6 0 :=
-  0xe142d044b2b9177 |+| 0xe0fe26359c0ed8b |+| 0xe0b97c268593a7b |+| 0xe074d2176f47847 |+| 0xe0302808592a6ef |+| 0xdfeb7df9433c673 |+| 0xdfa6d3ea2d7d6d3 |+| 0xdf6229db17ed80f |+| 0xdf1d7fcc028ca27 |+| 0xded8d5bced5ad1b |+| 0xde942badd8580eb |+| 0xde4f819ec384597 |+| 0xde0ad78faedfb1f |+| 0xddc62d809a6a183 |+| 0xdd81837186238c3 |+| 0xdd3cd962720c0df |+| 0xdcf82f535e239d7 |+| 0xdcb385444a6a3ab |+| 0xdc6edb3536dfe5b |+| 0xdc2a312623849e7 |+| 0xdbe58717105864f |+| 0xdba0dd07fd5b393 |+| 0xdb5c32f8ea8d1b3 |+| 0xdb1788e9d7ee0af |+| 0xdad2dedac57e087 |+| 0xda8e34cbb33d13b |+| 0xda498abca12b2cb |+| 0xda04e0ad8f48537 |+| done
-private theorem cost_6_1 : Band 5 34 6 1 :=
-  0x15a25677d1fe95d4 |+| 0x159e0bbd94cd9093 |+| 0x1849c644eadd027a |+| 0x1af580cc40ef653d |+| 0x1da13b539704b8dc |+| 0x204cf5daed1cfd57 |+| 0x22f8b062433832ae |+| 0x25a46ae9995658e1 |+| 0x28502570ef776ff0 |+| 0x2afbdff8459b77db |+| 0x2da79a7f9bc270a2 |+| 0x30535506f1ec5a45 |+| 0x32ff0f8e481934c4 |+| 0x35aaca159e49001f |+| 0x3856849cf47bbc56 |+| 0x3b023f244ab16969 |+| 0x3dadf9aba0ea0758 |+| 0x4059b432f7259623 |+| 0x43056eba4d6415ca |+| 0x45b12941a3a5864d |+| 0x485ce3c8f9e9e7ac |+| 0x4b089e50503139e7 |+| 0x4db458d7a67b7cfe |+| 0x5060135efcc8b0f1 |+| 0x530bcde65318d5c0 |+| 0x55b7886da96beb6b |+| 0x586342f4ffc1f1f2 |+| 0x5b0efd7c561ae955 |+| 0x5dbab803ac76d194 |+| done
-private theorem cost_6_2 : Band 4 34 6 2 :=
-  0x1ccb510d206eb095 |+| 0x1cc70673c586049a |+| 0x1cc2bbda6a9ed10d |+| 0x21f60281afa81620 |+| 0x27294928f4c00f7f |+| 0x2c5c8fd039e6bd2a |+| 0x318fd6777f1c1f21 |+| 0x36c31d1ec4603564 |+| 0x3bf663c609b2fff3 |+| 0x4129aa6d4f147ece |+| 0x465cf1149484b1f5 |+| 0x4b9037bbda039968 |+| 0x50c37e631f913527 |+| 0x55f6c50a652d8532 |+| 0x5b2a0bb1aad88989 |+| 0x605d5258f092422c |+| 0x65909900365aaf1b |+| 0x6ac3dfa77c31d056 |+| 0x6ff7264ec217a5dd |+| 0x752a6cf6080c2fb0 |+| 0x7a5db39d4e0f6dcf |+| 0x7f90fa449421603a |+| 0x84c440ebda4206f1 |+| 0x89f78793207161f4 |+| 0x8f2ace3a66af7143 |+| 0x945e14e1acfc34de |+| 0x99915b88f357acc5 |+| 0x9ec4a23039c1d8f8 |+| 0xa3f7e8d7803ab977 |+| 0xa92b2f7ec6c24e42 |+| done
-private theorem cost_6_3 : Band 3 34 6 3 :=
-  0x1ea371cd6275f5f7 |+| 0x1e9f2754e9d5a342 |+| 0x1e9adcdc7136c8fb |+| 0x1e969263f8996722 |+| 0x2470cc2493a0e7bb |+| 0x2a4b05e52ecea380 |+| 0x30253fa5ca229a71 |+| 0x35ff7966659ccc8e |+| 0x3bd9b327013d39d7 |+| 0x41b3ece79d03e24c |+| 0x478e26a838f0c5ed |+| 0x4d686068d503e4ba |+| 0x53429a29713d3eb3 |+| 0x591cd3ea0d9cd3d8 |+| 0x5ef70daaaa22a429 |+| 0x64d1476b46ceafa6 |+| 0x6aab812be3a0f64f |+| 0x7085baec80997824 |+| 0x765ff4ad1db83525 |+| 0x7c3a2e6dbafd2d52 |+| 0x8214682e586860ab |+| 0x87eea1eef5f9cf30 |+| 0x8dc8dbaf93b178e1 |+| 0x93a31570318f5dbe |+| 0x997d4f30cf937dc7 |+| 0x9f5788f16dbdd8fc |+| 0xa531c2b20c0e6f5d |+| 0xab0bfc72aa8540ea |+| 0xb0e6363349224da3 |+| 0xb6c06ff3e7e59588 |+| 0xbc9aa9b486cf1899 |+| done
-private theorem cost_7_0 : Band 7 31 7 0 :=
-  0xdfbdcc7abfb276b |+| 0xdf79328bdd0c62f |+| 0xdf34989cfa955cf |+| 0xdeeffeae184d64b |+| 0xdeab64bf36347a3 |+| 0xde66cad0544a9d7 |+| 0xde2230e1728fce7 |+| 0xdddd96f291040d3 |+| 0xdd98fd03afa759b |+| 0xdd546314ce79b3f |+| 0xdd0fc925ed7b1bf |+| 0xdccb2f370cab91b |+| 0xdc8695482c0b153 |+| 0xdc41fb594b99a67 |+| 0xdbfd616a6b57457 |+| 0xdbb8c77b8b43f23 |+| 0xdb742d8cab5facb |+| 0xdb2f939dcbaa74f |+| 0xdaeaf9aeec244af |+| 0xdaa65fc00ccd2eb |+| 0xda61c5d12da5203 |+| 0xda1d2be24eac1f7 |+| 0xd9d891f36fe22c7 |+| 0xd993f8049147473 |+| done
-private theorem cost_7_1 : Band 6 31 7 1 :=
-  0x18fa4ae42b435077 |+| 0x18f60121d30dbb5c |+| 0x1c439fb14242fefb |+| 0x1f913e40b17b3376 |+| 0x22dedcd020b658cd |+| 0x262c7b5f8ff46f00 |+| 0x297a19eeff35760f |+| 0x2cc7b87e6e796dfa |+| 0x3015570dddc056c1 |+| 0x3362f59d4d0a3064 |+| 0x36b0942cbc56fae3 |+| 0x39fe32bc2ba6b63e |+| 0x3d4bd14b9af96275 |+| 0x40996fdb0a4eff88 |+| 0x43e70e6a79a78d77 |+| 0x4734acf9e9030c42 |+| 0x4a824b8958617be9 |+| 0x4dcfea18c7c2dc6c |+| 0x511d88a837272dcb |+| 0x546b2737a68e7006 |+| 0x57b8c5c715f8a31d |+| 0x5b0664568565c710 |+| 0x5e5402e5f4d5dbdf |+| 0x61a1a1756448e18a |+| 0x64ef4004d3bed811 |+| done
-private theorem cost_7_2 : Band 5 31 7 2 :=
-  0x24907c966573020c |+| 0x248c32f4ef85c637 |+| 0x2487e953799a02d0 |+| 0x2b4fe881da9761e3 |+| 0x3217e7b03ba37542 |+| 0x38dfe6de9cbe3ced |+| 0x3fa7e60cfde7b8e4 |+| 0x466fe53b5f1fe927 |+| 0x4d37e469c066cdb6 |+| 0x53ffe39821bc6691 |+| 0x5ac7e2c68320b3b8 |+| 0x618fe1f4e493b52b |+| 0x6857e12346156aea |+| 0x6f1fe051a7a5d4f5 |+| 0x75e7df800944f34c |+| 0x7cafdeae6af2c5ef |+| 0x8377dddcccaf4cde |+| 0x8a3fdd0b2e7a8819 |+| 0x9107dc39905477a0 |+| 0x97cfdb67f23d1b73 |+| 0x9e97da9654347392 |+| 0xa55fd9c4b63a7ffd |+| 0xac27d8f3184f40b4 |+| 0xb2efd8217a72b5b7 |+| 0xb9b7d74fdca4df06 |+| 0xc07fd67e3ee5bca1 |+| done
-private theorem cost_7_3 : Band 4 31 7 3 :=
-  0x29d3d434b5314e10 |+| 0x29cf8ab4218c6b81 |+| 0x29cb41338de90160 |+| 0x29c6f7b2fa470fad |+| 0x3223afb1d3a5688e |+| 0x3a8067b0ad29fc9b |+| 0x42dd1faf86d4cbd4 |+| 0x4b39d7ae60a5d639 |+| 0x53968fad3a9d1bca |+| 0x5bf347ac14ba9c87 |+| 0x644fffaaeefe5870 |+| 0x6cacb7a9c9684f85 |+| 0x75096fa8a3f881c6 |+| 0x7d6627a77eaeef33 |+| 0x85c2dfa6598b97cc |+| 0x8e1f97a5348e7b91 |+| 0x967c4fa40fb79a82 |+| 0x9ed907a2eb06f49f |+| 0xa735bfa1c67c89e8 |+| 0xaf9277a0a2185a5d |+| 0xb7ef2f9f7dda65fe |+| 0xc04be79e59c2accb |+| 0xc8a89f9d35d12ec4 |+| 0xd105579c1205ebe9 |+| 0xd9620f9aee60e43a |+| 0xe1bec799cae217b7 |+| 0xea1b7f98a7898660 |+| done
-private theorem cost_8_0 : Band 8 27 8 0 :=
-  0xde0d597e1bad487 |+| 0xddc8d3cbb645963 |+| 0xdd844e19510cf1b |+| 0xdd3fc866ec035af |+| 0xdcfb42b48728d1f |+| 0xdcb6bd02227d56b |+| 0xdc72374fbe00e93 |+| 0xdc2db19d59b3897 |+| 0xdbe92beaf595377 |+| 0xdba4a63891a5f33 |+| 0xdb6020862de5bcb |+| 0xdb1b9ad3ca5493f |+| 0xdad7152166f278f |+| 0xda928f6f03bf6bb |+| 0xda4e09bca0bb6c3 |+| 0xda09840a3de67a7 |+| 0xd9c4fe57db40967 |+| 0xd98078a578c9c03 |+| 0xd93bf2f31681f7b |+| done
-private theorem cost_8_1 : Band 7 27 8 1 :=
-  0x1cf40cd6567a3efc |+| 0x1cefc42cc589ebbb |+| 0x20df46e5302ed2c6 |+| 0x24cec99d9ad6aaad |+| 0x28be4c5605817370 |+| 0x2cadcf0e702f2d0f |+| 0x309d51c6dadfd78a |+| 0x348cd47f459372e1 |+| 0x387c5737b049ff14 |+| 0x3c6bd9f01b037c23 |+| 0x405b5ca885bfea0e |+| 0x444adf60f07f48d5 |+| 0x483a62195b419878 |+| 0x4c29e4d1c606d8f7 |+| 0x5019678a30cf0a52 |+| 0x5408ea429b9a2c89 |+| 0x57f86cfb06683f9c |+| 0x5be7efb37139438b |+| 0x5fd7726bdc0d3856 |+| 0x63c6f52446e41dfd |+| done
-private theorem cost_8_2 : Band 6 27 8 2 :=
-  0x2dea43eae3e5f659 |+| 0x2de5fb62353dfc5e |+| 0x2de1b2d986977ad1 |+| 0x363e6aafe5d2c598 |+| 0x3e9b2286451cc4ab |+| 0x46f7da5ca475780a |+| 0x4f54923303dcdfb5 |+| 0x57b14a096352fbac |+| 0x600e01dfc2d7cbef |+| 0x686ab9b6226b507e |+| 0x70c7718c820d8959 |+| 0x79242962e1be7680 |+| 0x8180e139417e17f3 |+| 0x89dd990fa14c6db2 |+| 0x923a50e6012977bd |+| 0x9a9708bc61153614 |+| 0xa2f3c092c10fa8b7 |+| 0xab5078692118cfa6 |+| 0xb3ad303f8130aae1 |+| 0xbc09e815e1573a68 |+| 0xc4669fec418c7e3b |+| done
-private theorem cost_8_3 : Band 5 27 8 3 :=
-  0x379ace4812b4a733 |+| 0x379685e04655067e |+| 0x37923d7879f6de37 |+| 0x378df510ad9a2e5e |+| 0x42723a877a2b4f8b |+| 0x4d567ffe46e2abe4 |+| 0x583ac57513c04369 |+| 0x631f0aebe0c4161a |+| 0x6e035062adee23f7 |+| 0x78e795d97b3e6d00 |+| 0x83cbdb5048b4f135 |+| 0x8eb020c71651b096 |+| 0x9994663de414ab23 |+| 0xa478abb4b1fde0dc |+| 0xaf5cf12b800d51c1 |+| 0xba4136a24e42fdd2 |+| 0xc5257c191c9ee50f |+| 0xd009c18feb210778 |+| 0xdaee0706b9c9650d |+| 0xe5d24c7d8897fdce |+| 0xf0b691f4578cd1bb |+| 0xfb9ad76b26a7e0d4 |+| done
-private theorem cost_8_4 : Band 4 27 8 4 :=
-  0x3a19e43c7817fd85 |+| 0x3a159bf58e00b616 |+| 0x3a1153aea3eae715 |+| 0x3a0d0b67b9d69082 |+| 0x3a08c320cfc3b25d |+| 0x4593fccc4211f67c |+| 0x511f3677b4a9c017 |+| 0x5caa7023278b0f2e |+| 0x6835a9ce9ab5e3c1 |+| 0x73c0e37a0e2a3dd0 |+| 0x7f4c1d2581e81d5b |+| 0x8ad756d0f5ef8262 |+| 0x9662907c6a406ce5 |+| 0xa1edca27dedadce4 |+| 0xad7903d353bed25f |+| 0xb9043d7ec8ec4d56 |+| 0xc48f772a3e634dc9 |+| 0xd01ab0d5b423d3b8 |+| 0xdba5ea812a2ddf23 |+| 0xe731242ca081700a |+| 0xf2bc5dd8171e866d |+| 0xfe4797838e05224c |+| 0x109d2d12f053543a7 |+| done
-private theorem cost_9_0 : Band 9 22 9 0 :=
-  0xdc88d98e45cc92f |+| 0xdc4463fc14690bb |+| 0xdbffee69e334923 |+| 0xdbbb78d7b22f267 |+| 0xdb7703458158c87 |+| 0xdb328db350b1783 |+| 0xdaee1821203935b |+| 0xdaa9a28eeff000f |+| 0xda652cfcbfd5d9f |+| 0xda20b76a8feac0b |+| 0xd9dc41d8602eb53 |+| 0xd997cc4630a1b77 |+| 0xd95356b40143c77 |+| done
-private theorem cost_9_1 : Band 8 22 9 1 :=
-  0x218fcc6fafb389b9 |+| 0x218b84be03bea69e |+| 0x261ceb7e87895f61 |+| 0x2aae523f0b570900 |+| 0x2f3fb8ff8f27a37b |+| 0x33d11fc012fb2ed2 |+| 0x3862868096d1ab05 |+| 0x3cf3ed411aab1814 |+| 0x418554019e8775ff |+| 0x4616bac22266c4c6 |+| 0x4aa82182a6490469 |+| 0x4f3988432a2e34e8 |+| 0x53caef03ae165643 |+| 0x585c55c43201687a |+| done
-private theorem cost_9_2 : Band 7 22 9 2 :=
-  0x38d8e39f2e7b687a |+| 0x38d49c0e64cedea5 |+| 0x38d0547d9b23cd3e |+| 0x42c1c4db16533205 |+| 0x4cb3353891914b18 |+| 0x56a4a5960cde1877 |+| 0x609615f388399a22 |+| 0x6a87865103a3d019 |+| 0x7478f6ae7f1cba5c |+| 0x7e6a670bfaa458eb |+| 0x885bd769763aabc6 |+| 0x924d47c6f1dfb2ed |+| 0x9c3eb8246d936e60 |+| 0xa6302881e955de1f |+| 0xb02198df6527022a |+| done
-private theorem cost_9_3 : Band 6 22 9 3 :=
-  0x47e97bc4cca13416 |+| 0x47e53454e53d0387 |+| 0x47e0ece4fdda4b66 |+| 0x47dca57516790bb3 |+| 0x55487842f3f32378 |+| 0x62b44b10d1937669 |+| 0x70201ddeaf5a0486 |+| 0x7d8bf0ac8d46cdcf |+| 0x8af7c37a6b59d244 |+| 0x98639648499311e5 |+| 0xa5cf691627f28cb2 |+| 0xb33b3be4067842ab |+| 0xc0a70eb1e52433d0 |+| 0xce12e17fc3f66021 |+| 0xdb7eb44da2eec79e |+| 0xe8ea871b820d6a47 |+| done
-private theorem cost_9_4 : Band 5 22 9 4 :=
-  0x4ec190484b8f6e46 |+| 0x4ebd48f9467396fd |+| 0x4eb901aa41593822 |+| 0x4eb4ba5b3c4051b5 |+| 0x4eb0730c3728e3b6 |+| 0x5db10016cee97105 |+| 0x6cb18d2166f383d0 |+| 0x7bb21a2bff471c17 |+| 0x8ab2a73697e439da |+| 0x99b3344130cadd19 |+| 0xa8b3c14bc9fb05d4 |+| 0xb7b44e566374b40b |+| 0xc6b4db60fd37e7be |+| 0xd5b5686b9744a0ed |+| 0xe4b5f576319adf98 |+| 0xf3b68280cc3aa3bf |+| 0x102b70f8b6723ed62 |+| done
-private theorem cost_10_0 : Band 10 14 10 0 :=
-  0xdad8ee880827867 |+| 0xda948d32540260b |+| 0xda502bdca00c48b |+| 0xda0bca86ec453e7 |+| done
-private theorem cost_10_1 : Band 9 14 10 1 :=
-  0x26cab81bf3c27aa6 |+| 0x26c671a3f15cab19 |+| 0x2bf9bcae52e0d8fc |+| 0x312d07b8b467f7bb |+| 0x366052c315f20756 |+| done
-private theorem cost_10_2 : Band 8 14 10 2 :=
-  0x455c25584dd156c5 |+| 0x4557dee04b6a0eca |+| 0x4553986849043f3d |+| 0x50d9c16dc2718fb8 |+| 0x5c5fea733bed947f |+| 0x67e61378b5784d92 |+| done
-private theorem cost_10_3 : Band 7 14 10 3 :=
-  0x5abf99dcb4f14067 |+| 0x5abb538594d251b2 |+| 0x5ab70d2e74b4db6b |+| 0x5ab2c6d75498dd92 |+| 0x6aa6271d2545bda3 |+| 0x7a998762f618d8e0 |+| 0x8a8ce7a8c7122f49 |+| done
-private theorem cost_10_4 : Band 6 14 10 4 :=
-  0x66f7b839e37c6f49 |+| 0x66f37203a5a5d9da |+| 0x66ef2bcd67d0bcd9 |+| 0x66eae59729fd1846 |+| 0x66e69f60ec2aec21 |+| 0x79618f045e39b2a4 |+| 0x8bdc7ea7d091fea3 |+| 0x9e576e4b4333d01e |+| done
-private theorem cost_10_5 : Band 5 14 10 5 :=
-  0x6a1dc72dc6488c57 |+| 0x6a1981186aba502e |+| 0x6a153b030f2d8c73 |+| 0x6a10f4edb3a24126 |+| 0x6a0caed858186e47 |+| 0x6a0868c2fc9013d6 |+| 0x7d2a4e0756531e2f |+| 0x904c334bb08ebbc4 |+| 0xa36e18900b42ec95 |+| done
+  0xf78fbaf96c0d44c |+| 0xf7495e312b31fc2 |+| 0xf7030168ea6e392 |+| 0xf6bca5bc0238f5d |+| 0xf6764a0f1a32bdc |+| 0xf62fee62325b90f |+| 0xf5e992b54ab36f6 |+| 0xf5a33708633a591 |+| 0xf55cdb5b7bf04e0 |+| 0xf5167fae94d54e3 |+| 0xf4d02401ade959a |+| 0xf489c854c72c705 |+| 0xf4436ca7e09e924 |+| 0xf3fd10fafa3fbf7 |+| 0xf3b6b54e140ff7e |+| 0xf37059a12e0f3b9 |+| 0xf329fdf4483d8a8 |+| 0xf2e3a247629ae4b |+| 0xf29d469a7d274a2 |+| 0xf256eaed97e2bad |+| 0xf2108f40b2cd36c |+| 0xf1ca3393cde6bdf |+| 0xf183d7e6e92f506 |+| 0xf13d7c3a04a6ee1 |+| 0xf0f7208d204d970 |+| 0xf0b0c4e03c234b3 |+| 0xf06a693358280aa |+| 0xf0240d86745bd55 |+| 0xefddb1d990beab4 |+| 0xef97562cad508c7 |+| 0xef50fa7fca1178e |+| 0xef0a9ed2e701709 |+| 0xeec443260420738 |+| 0xee7de779216e81b |+| 0xee378bcc3eeb9b2 |+| 0xedf1301f5c97bfd |+| 0xedaad4727a72efc |+| 0xed6478c5987d2af |+| 0xed1e1d18b6b6716 |+| 0xecd7c16bd51ec31 |+| 0xec9165bef3b6200 |+| 0xec4b0a12127c883 |+| 0xec04ae653171fba |+| 0xebbe52b850967a5 |+| 0xeb77f70b6fea044 |+| done
+private theorem cost_1_0 : Band 1 44 1 0 :=
+  0xf60188cef9370f6 |+| 0xf5bb3c276b7699e |+| 0xf574f09b3644a41 |+| 0xf52ea50f0141b98 |+| 0xf4e85982cc6dda3 |+| 0xf4a20df697c9062 |+| 0xf45bc26a63533d5 |+| 0xf41576de2f0c7fc |+| 0xf3cf2b51faf4cd7 |+| 0xf388dfc5c70c266 |+| 0xf342943993528a9 |+| 0xf2fc48ad5fc7fa0 |+| 0xf2b5fd212c6c74b |+| 0xf26fb194f93ffaa |+| 0xf2296608c6428bd |+| 0xf1e31a7c9374284 |+| 0xf19ccef060d4cff |+| 0xf15683642e6482e |+| 0xf11037d7fc23411 |+| 0xf0c9ec4bca110a8 |+| 0xf083a0bf982ddf3 |+| 0xf03d55336679bf2 |+| 0xeff709a734f4aa5 |+| 0xefb0be1b039ea0c |+| 0xef6a728ed277a27 |+| 0xef242702a17faf6 |+| 0xeedddb7670b6c79 |+| 0xee978fea401ceb0 |+| 0xee51445e0fb219b |+| 0xee0af8d1df7653a |+| 0xedc4ad45af6998d |+| 0xed7e61b97f8be94 |+| 0xed38162d4fdd44f |+| 0xecf1caa1205dabe |+| 0xecab7f14f10d1e1 |+| 0xec653388c1eb9b8 |+| 0xec1ee7fc92f9243 |+| 0xebd89c706435b82 |+| 0xeb9250e435a1575 |+| 0xeb4c0558073c01c |+| 0xeb05b9cbd905b77 |+| 0xeabf6e3faafe786 |+| 0xea7922b37d26449 |+| done
+private theorem cost_2_0 : Band 2 43 2 0 :=
+  0xf471972d68f59a2 |+| 0xf42b5d7f27319d1 |+| 0xf3e523d0e59cab4 |+| 0xf39eea22a436c4b |+| 0xf358b07462ffe96 |+| 0xf31276c621f8195 |+| 0xf2cc3d17e11f548 |+| 0xf2860369a0759af |+| 0xf23fc9bb5ffaeca |+| 0xf1f9900d1faf499 |+| 0xf1b3565edf92b1c |+| 0xf16d1cb09fa5253 |+| 0xf126e3025fe6a3e |+| 0xf0e0a95420572dd |+| 0xf09a6fa5e0f6c30 |+| 0xf05435f7a1c5637 |+| 0xf00dfc4962c30f2 |+| 0xefc7c29b23efc61 |+| 0xef8188ece54b884 |+| 0xef3b4f3ea6d655b |+| 0xeef5159068902e6 |+| 0xeeaedbe22a79125 |+| 0xee68a233ec91018 |+| 0xee226885aed7fbf |+| 0xeddc2ed7714e01a |+| 0xed95f52933f3129 |+| 0xed4fbb7af6c72ec |+| 0xed0981ccb9ca563 |+| 0xecc3481e7cfc88e |+| 0xec7d0e70405dc6d |+| 0xec36d4c203ee100 |+| 0xebf09b13c7ad647 |+| 0xebaa61658b9bc42 |+| 0xeb6427b74fb92f1 |+| 0xeb1dee091405a54 |+| 0xead7b45ad88126b |+| 0xea917aac9d2bb36 |+| 0xea4b40fe62054b5 |+| 0xea050750270dee8 |+| 0xe9becda1ec459cf |+| 0xe97893f3b1ac56a |+| done
+private theorem cost_2_1 : Band 1 43 2 1 :=
+  0xf6ca7ec0f184c40 |+| 0xf68445b4979cf28 |+| 0xf916a4c16986168 |+| 0xfba903ce3b9e45c |+| 0xfe3b62db0de5804 |+| 0x100cdc1e7e05bc60 |+| 0x1036020f4b301170 |+| 0x105f2800185d5734 |+| 0x10884df0e58d8dac |+| 0x10b173e1b2c0b4d8 |+| 0x10da99d27ff6ccb8 |+| 0x1103bfc34d2fd54c |+| 0x112ce5b41a6bce94 |+| 0x11560ba4e7aab890 |+| 0x117f3195b4ec9340 |+| 0x11a8578682315ea4 |+| 0x11d17d774f791abc |+| 0x11faa3681cc3c788 |+| 0x1223c958ea116508 |+| 0x124cef49b761f33c |+| 0x1276153a84b57224 |+| 0x129f3b2b520be1c0 |+| 0x12c8611c1f654210 |+| 0x12f1870cecc19314 |+| 0x131aacfdba20d4cc |+| 0x1343d2ee87830738 |+| 0x136cf8df54e82a58 |+| 0x13961ed022503e2c |+| 0x13bf44c0efbb42b4 |+| 0x13e86ab1bd2937f0 |+| 0x141190a28a9a1de0 |+| 0x143ab693580df484 |+| 0x1463dc842584bbdc |+| 0x148d0274f2fe73e8 |+| 0x14b62865c07b1ca8 |+| 0x14df4e568dfab61c |+| 0x150874475b7d4044 |+| 0x15319a382902bb20 |+| 0x155ac028f68b26b0 |+| 0x1583e619c41682f4 |+| 0x15ad0c0a91a4cfec |+| 0x15d631fb5f360d98 |+| done
+private theorem cost_3_0 : Band 3 41 3 0 :=
+  0xf2e3b856935b669 |+| 0xf29d8f6aedff5dc |+| 0xf257667f48d2603 |+| 0xf2113d93a3d46de |+| 0xf1cb14a7ff0586d |+| 0xf184ebbc5a65ab0 |+| 0xf13ec2d0b5f4da7 |+| 0xf0f899e511b3152 |+| 0xf0b270f96da05b1 |+| 0xf06c480dc9bcac4 |+| 0xf0261f22260808b |+| 0xefdff6368282706 |+| 0xef99cd4adf2be35 |+| 0xef53a45f3c04618 |+| 0xef0d7b73990beaf |+| 0xeec75287f6427fa |+| 0xee81299c53a81f9 |+| 0xee3b00b0b13ccac |+| 0xedf4d7c50f00813 |+| 0xedaeaed96cf342e |+| 0xed6885edcb150fd |+| 0xed225d022965e80 |+| 0xecdc341687e5cb7 |+| 0xec960b2ae694ba2 |+| 0xec4fe23f4572b41 |+| 0xec09b953a47fb94 |+| 0xebc3906803bbc9b |+| 0xeb7d677c6326e56 |+| 0xeb373e90c2c10c5 |+| 0xeaf115a5228a3e8 |+| 0xeaaaecb982827bf |+| 0xea64c3cde2a9c4a |+| 0xea1e9ae24300189 |+| 0xe9d871f6a38577c |+| 0xe992490b0439e23 |+| 0xe94c201f651d57e |+| 0xe905f733c62fd8d |+| 0xe8bfce482771650 |+| done
+private theorem cost_3_1 : Band 2 41 3 1 :=
+  0x10377a744d091b1e |+| 0x103317e5929c4b38 |+| 0x10f917a7bdacd92c |+| 0x11bf1769e8c057d4 |+| 0x1285172c13d6c730 |+| 0x134b16ee3ef02740 |+| 0x141116b06a0c7804 |+| 0x14d71672952bb97c |+| 0x159d1634c04deba8 |+| 0x166315f6eb730e88 |+| 0x172915b9169b221c |+| 0x17ef157b41c62664 |+| 0x18b5153d6cf41b60 |+| 0x197b14ff98250110 |+| 0x1a4114c1c358d774 |+| 0x1b071483ee8f9e8c |+| 0x1bcd144619c95658 |+| 0x1c9314084505fed8 |+| 0x1d5913ca7045980c |+| 0x1e1f138c9b8821f4 |+| 0x1ee5134ec6cd9c90 |+| 0x1fab1310f21607e0 |+| 0x207112d31d6163e4 |+| 0x2137129548afb09c |+| 0x21fd12577400ee08 |+| 0x22c312199f551c28 |+| 0x238911dbcaac3afc |+| 0x244f119df6064a84 |+| 0x2515116021634ac0 |+| 0x25db11224cc33bb0 |+| 0x26a110e478261d54 |+| 0x276710a6a38befac |+| 0x282d1068cef4b2b8 |+| 0x28f3102afa606678 |+| 0x29b90fed25cf0aec |+| 0x2a7f0faf5140a014 |+| 0x2b450f717cb525f0 |+| 0x2c0b0f33a82c9c80 |+| 0x2cd10ef5d3a703c4 |+| done
+private theorem cost_4_0 : Band 4 39 4 0 :=
+  0xf1547e47523b46c |+| 0xf10e67db89b1dd7 |+| 0xf0c8516fc1577f6 |+| 0xf0823b03f92c2c9 |+| 0xf03c2498312fe50 |+| 0xeff60e2c6962a8b |+| 0xefaff7c0a1c477a |+| 0xef69e154da5551d |+| 0xef23cae91315374 |+| 0xeeddb47d4c0427f |+| 0xee979e11852223e |+| 0xee5187a5be6f2b1 |+| 0xee0b7139f7eb3d8 |+| 0xedc55ace31965b3 |+| 0xed7f44626b70842 |+| 0xed392df6a579b85 |+| 0xecf3178adfb1f7c |+| 0xecad011f1a19427 |+| 0xec66eab354af986 |+| 0xec20d4478f74f99 |+| 0xebdabddbca69660 |+| 0xeb94a770058cddb |+| 0xeb4e910440df60a |+| 0xeb087a987c60eed |+| 0xeac2642cb811884 |+| 0xea7c4dc0f3f12cf |+| 0xea3637552fffdce |+| 0xe9f020e96c3d981 |+| 0xe9aa0a7da8aa5e8 |+| 0xe963f411e546303 |+| 0xe91ddda622110d2 |+| 0xe8d7c73a5f0af55 |+| 0xe891b0ce9c33e8c |+| 0xe84b9a62d98be77 |+| 0xe80583f71712f16 |+| done
+private theorem cost_4_1 : Band 3 39 4 1 :=
+  0x11a928561017c1c0 |+| 0x11a4c6e534e349c0 |+| 0x130cafd564069cbc |+| 0x147498c5932ce06c |+| 0x15dc81b5c25614d0 |+| 0x17446aa5f18239e8 |+| 0x18ac539620b14fb4 |+| 0x1a143c864fe35634 |+| 0x1b7c25767f184d68 |+| 0x1ce40e66ae503550 |+| 0x1e4bf756dd8b0dec |+| 0x1fb3e0470cc8d73c |+| 0x211bc9373c099140 |+| 0x2283b2276b4d3bf8 |+| 0x23eb9b179a93d764 |+| 0x25538407c9dd6384 |+| 0x26bb6cf7f929e058 |+| 0x282355e828794de0 |+| 0x298b3ed857cbac1c |+| 0x2af327c88720fb0c |+| 0x2c5b10b8b6793ab0 |+| 0x2dc2f9a8e5d46b08 |+| 0x2f2ae29915328c14 |+| 0x3092cb8944939dd4 |+| 0x31fab47973f7a048 |+| 0x33629d69a35e9370 |+| 0x34ca8659d2c8774c |+| 0x36326f4a02354bdc |+| 0x379a583a31a51120 |+| 0x3902412a6117c718 |+| 0x3a6a2a1a908d6dc4 |+| 0x3bd2130ac0060524 |+| 0x3d39fbfaef818d38 |+| 0x3ea1e4eb1f000600 |+| 0x4009cddb4e816f7c |+| 0x4171b6cb7e05c9ac |+| done
+private theorem cost_4_2 : Band 2 39 4 2 :=
+  0x12dadcb83458a1c2 |+| 0x12d67b632d295c1c |+| 0x12d21a0e25fb8ed0 |+| 0x14e0fa5bf28b27c0 |+| 0x16efdaa9bf297434 |+| 0x18febaf78bd6742c |+| 0x1b0d9b45589227a8 |+| 0x1d1c7b93255c8ea8 |+| 0x1f2b5be0f235a92c |+| 0x213a3c2ebf1d7734 |+| 0x23491c7c8c13f8c0 |+| 0x2557fcca59192dd0 |+| 0x2766dd18262d1664 |+| 0x2975bd65f34fb27c |+| 0x2b849db3c0810218 |+| 0x2d937e018dc10538 |+| 0x2fa25e4f5b0fbbdc |+| 0x31b13e9d286d2604 |+| 0x33c01eeaf5d943b0 |+| 0x35ceff38c35414e0 |+| 0x37dddf8690dd9994 |+| 0x39ecbfd45e75d1cc |+| 0x3bfba0222c1cbd88 |+| 0x3e0a806ff9d25cc8 |+| 0x401960bdc796af8c |+| 0x4228410b9569b5d4 |+| 0x44372159634b6fa0 |+| 0x464601a7313bdcf0 |+| 0x4854e1f4ff3afdc4 |+| 0x4a63c242cd48d21c |+| 0x4c72a2909b6559f8 |+| 0x4e8182de69909558 |+| 0x5090632c37ca843c |+| 0x529f437a061326a4 |+| 0x54ae23c7d46a7c90 |+| 0x56bd0415a2d08600 |+| 0x58cbe463714542f4 |+| done
+private theorem cost_5_0 : Band 5 37 5 0 :=
+  0xefc6f2c419bd14f |+| 0xef80ed1aed9b9fe |+| 0xef3ae771c1a9361 |+| 0xeef4e1c895e5d78 |+| 0xeeaedc1f6a51843 |+| 0xee68d6763eec3c2 |+| 0xee22d0cd13b5ff5 |+| 0xeddccb23e8aecdc |+| 0xed96c57abdd6a77 |+| 0xed50bfd1932d8c6 |+| 0xed0aba2868b37c9 |+| 0xecc4b47f3e68780 |+| 0xec7eaed6144c7eb |+| 0xec38a92cea5f90a |+| 0xebf2a383c0a1add |+| 0xebac9dda9712d64 |+| 0xeb6698316db309f |+| 0xeb209288448248e |+| 0xeada8cdf1b80931 |+| 0xea948735f2ade88 |+| 0xea4e818cca0a493 |+| 0xea087be3a195b52 |+| 0xe9c2763a79502c5 |+| 0xe97c70915139aec |+| 0xe9366ae829523c7 |+| 0xe8f0653f0199d56 |+| 0xe8aa5f95da10799 |+| 0xe86459ecb2b6290 |+| 0xe81e54438b8ae3b |+| 0xe7d84e9a648ea9a |+| 0xe79248f13dc17ad |+| 0xe74c43481723574 |+| done
+private theorem cost_5_1 : Band 4 37 5 1 :=
+  0x13bcdf60667fa57a |+| 0x13b87ef1967cdaac |+| 0x15c250f3f5ac47fc |+| 0x17cc22f654dea600 |+| 0x19d5f4f8b413f4b8 |+| 0x1bdfc6fb134c3424 |+| 0x1de998fd72876444 |+| 0x1ff36affd1c58518 |+| 0x21fd3d02310696a0 |+| 0x24070f04904a98dc |+| 0x2610e106ef918bcc |+| 0x281ab3094edb6f70 |+| 0x2a24850bae2843c8 |+| 0x2c2e570e0d7808d4 |+| 0x2e3829106ccabe94 |+| 0x3041fb12cc206508 |+| 0x324bcd152b78fc30 |+| 0x34559f178ad4840c |+| 0x365f7119ea32fc9c |+| 0x3869431c499465e0 |+| 0x3a73151ea8f8bfd8 |+| 0x3c7ce72108600a84 |+| 0x3e86b92367ca45e4 |+| 0x40908b25c73771f8 |+| 0x429a5d2826a78ec0 |+| 0x44a42f2a861a9c3c |+| 0x46ae012ce5909a6c |+| 0x48b7d32f45098950 |+| 0x4ac1a531a48568e8 |+| 0x4ccb773404043934 |+| 0x4ed549366385fa34 |+| 0x50df1b38c30aabe8 |+| 0x52e8ed3b22924e50 |+| done
+private theorem cost_5_2 : Band 3 37 5 2 :=
+  0x176c17557fa519ee |+| 0x1767b70283a7817a |+| 0x176356af87ab6160 |+| 0x1b01eccd9d3b5184 |+| 0x1ea082ebb2d9f52c |+| 0x223f1909c8874c58 |+| 0x25ddaf27de435708 |+| 0x297c4545f40e153c |+| 0x2d1adb6409e786f4 |+| 0x30b971821fcfac30 |+| 0x345807a035c684f0 |+| 0x37f69dbe4bcc1134 |+| 0x3b9533dc61e050fc |+| 0x3f33c9fa78034448 |+| 0x42d260188e34eb18 |+| 0x4670f636a475456c |+| 0x4a0f8c54bac45344 |+| 0x4dae2272d12214a0 |+| 0x514cb890e78e8980 |+| 0x54eb4eaefe09b1e4 |+| 0x5889e4cd14938dcc |+| 0x5c287aeb2b2c1d38 |+| 0x5fc7110941d36028 |+| 0x6365a7275889569c |+| 0x67043d456f4e0094 |+| 0x6aa2d36386215e10 |+| 0x6e4169819d036f10 |+| 0x71dfff9fb3f43394 |+| 0x757e95bdcaf3ab9c |+| 0x791d2bdbe201d728 |+| 0x7cbbc1f9f91eb638 |+| 0x805a5818104a48cc |+| 0x83f8ee3627848ee4 |+| 0x879784543ecd8880 |+| done
+private theorem cost_6_0 : Band 6 35 6 0 :=
+  0xee386fa53e51296 |+| 0xedf27c7bef0253d |+| 0xedac89529fe2898 |+| 0xed66962950f1ca7 |+| 0xed20a300023016a |+| 0xecdaafd6b39d6e1 |+| 0xec94bcad6539d0c |+| 0xec4ec98417053eb |+| 0xec08d65ac8ffb7e |+| 0xebc2e3317b293c5 |+| 0xeb7cf0082d81cc0 |+| 0xeb36fcdee00966f |+| 0xeaf109b592c00d2 |+| 0xeaab168c45a5be9 |+| 0xea652362f8ba7b4 |+| 0xea1f3039abfe433 |+| 0xe9d93d105f71166 |+| 0xe99349e71312f4d |+| 0xe94d56bdc6e3de8 |+| 0xe90763947ae3d37 |+| 0xe8c1706b2f12d3a |+| 0xe87b7d41e370df1 |+| 0xe8358a1897fdf5c |+| 0xe7ef96ef4cba17b |+| 0xe7a9a3c601a544e |+| 0xe763b09cb6bf7d5 |+| 0xe71dbd736c08c10 |+| 0xe6d7ca4a21810ff |+| 0xe691d720d7286a2 |+| done
+private theorem cost_6_1 : Band 5 35 6 1 :=
+  0x167268bd3c74c580 |+| 0x166e096c4baa5298 |+| 0x1919c49caeec84f0 |+| 0x1bc57fcd1231a7fc |+| 0x1e713afd7579bbbc |+| 0x211cf62dd8c4c030 |+| 0x23c8b15e3c12b558 |+| 0x26746c8e9f639b34 |+| 0x292027bf02b771c4 |+| 0x2bcbe2ef660e3908 |+| 0x2e779e1fc967f100 |+| 0x312359502cc499ac |+| 0x33cf14809024330c |+| 0x367acfb0f386bd20 |+| 0x39268ae156ec37e8 |+| 0x3bd24611ba54a364 |+| 0x3e7e01421dbfff94 |+| 0x4129bc72812e4c78 |+| 0x43d577a2e49f8a10 |+| 0x468132d34813b85c |+| 0x492cee03ab8ad75c |+| 0x4bd8a9340f04e710 |+| 0x4e8464647281e778 |+| 0x51301f94d601d894 |+| 0x53dbdac53984ba64 |+| 0x568795f59d0a8ce8 |+| 0x5933512600935020 |+| 0x5bdf0c56641f040c |+| 0x5e8ac786c7ada8ac |+| 0x613682b72b3f3e00 |+| done
+private theorem cost_6_2 : Band 4 35 6 2 :=
+  0x1d9c188c0d37e3fe |+| 0x1d97b956f072a370 |+| 0x1d935a21d3aedb3c |+| 0x22c6b56cd85febe8 |+| 0x27fa10b7dd1fb018 |+| 0x2d2d6c02e1ee27cc |+| 0x3260c74de6cb5304 |+| 0x37942298ebb731c0 |+| 0x3cc77de3f0b1c400 |+| 0x41fad92ef5bb09c4 |+| 0x472e3479fad3030c |+| 0x4c618fc4fff9afd8 |+| 0x5194eb10052f1028 |+| 0x56c8465b0a7323fc |+| 0x5bfba1a60fc5eb54 |+| 0x612efcf115276630 |+| 0x6662583c1a979490 |+| 0x6b95b38720167674 |+| 0x70c90ed225a40bdc |+| 0x75fc6a1d2b4054c8 |+| 0x7b2fc56830eb5138 |+| 0x806320b336a5012c |+| 0x85967bfe3c6d64a4 |+| 0x8ac9d74942447ba0 |+| 0x8ffd3294482a4620 |+| 0x95308ddf4e1ec424 |+| 0x9a63e92a5421f5ac |+| 0x9f9744755a33dab8 |+| 0xa4ca9fc060547348 |+| 0xa9fdfb0b6683bf5c |+| 0xaf3156566cc1bef4 |+| done
+private theorem cost_6_3 : Band 3 35 6 3 :=
+  0x1f74c48887ebee0f |+| 0x1f70656f3f2bdfdb |+| 0x1f6c0655f66d4a01 |+| 0x1f67a73cadb02c81 |+| 0x2541fac3f0bc5177 |+| 0x2b1c4e4b33eeaf91 |+| 0x30f6a1d2774746cf |+| 0x36d0f559bac61731 |+| 0x3cab48e0fe6b20b7 |+| 0x42859c6842366361 |+| 0x485fefef8627df2f |+| 0x4e3a4376ca3f9421 |+| 0x541496fe0e7d8237 |+| 0x59eeea8552e1a971 |+| 0x5fc93e0c976c09cf |+| 0x65a39193dc1ca351 |+| 0x6b7de51b20f375f7 |+| 0x715838a265f081c1 |+| 0x77328c29ab13c6af |+| 0x7d0cdfb0f05d44c1 |+| 0x82e7333835ccfbf7 |+| 0x88c186bf7b62ec51 |+| 0x8e9bda46c11f15cf |+| 0x94762dce07017871 |+| 0x9a5081554d0a1437 |+| 0xa02ad4dc9338e921 |+| 0xa6052863d98df72f |+| 0xabdf7beb20093e61 |+| 0xb1b9cf7266aabeb7 |+| 0xb79422f9ad727831 |+| 0xbd6e7680f4606acf |+| 0xc348ca083b749691 |+| done
+private theorem cost_7_0 : Band 7 32 7 0 :=
+  0xec876d040fe2f85 |+| 0xec418c5a9d66c24 |+| 0xebfbabb12b19977 |+| 0xebb5cb07b8fb77e |+| 0xeb6fea5e470c639 |+| 0xeb2a09b4d54c5a8 |+| 0xeae4290b63bb5cb |+| 0xea9e4861f2596a2 |+| 0xea5867b8812682d |+| 0xea12870f1022a6c |+| 0xe9cca6659f4dd5f |+| 0xe986c5bc2ea8106 |+| 0xe940e512be31561 |+| 0xe8fb04694de9a70 |+| 0xe8b523bfddd1033 |+| 0xe86f43166de76aa |+| 0xe829626cfe2cdd5 |+| 0xe7e381c38ea15b4 |+| 0xe79da11a1f44e47 |+| 0xe757c070b01778e |+| 0xe711dfc74119189 |+| 0xe6cbff1dd249c38 |+| 0xe6861e7463a979b |+| 0xe6403dcaf5383b2 |+| 0xe5fa5d2186f607d |+| done
+private theorem cost_7_1 : Band 6 32 7 1 :=
+  0x19c9f508d9399f76 |+| 0x19c596b9f3a0d9c0 |+| 0x1d133afc86ef266c |+| 0x2060df3f1a4063cc |+| 0x23ae8381ad9491e0 |+| 0x26fc27c440ebb0a8 |+| 0x2a49cc06d445c024 |+| 0x2d97704967a2c054 |+| 0x30e5148bfb02b138 |+| 0x3432b8ce8e6592d0 |+| 0x37805d1121cb651c |+| 0x3ace0153b534281c |+| 0x3e1ba596489fdbd0 |+| 0x416949d8dc0e8038 |+| 0x44b6ee1b6f801554 |+| 0x4804925e02f49b24 |+| 0x4b5236a0966c11a8 |+| 0x4e9fdae329e678e0 |+| 0x51ed7f25bd63d0cc |+| 0x553b236850e4196c |+| 0x5888c7aae46752c0 |+| 0x5bd66bed77ed7cc8 |+| 0x5f2410300b769784 |+| 0x6271b4729f02a2f4 |+| 0x65bf58b532919f18 |+| 0x690cfcf7c6238bf0 |+| done
+private theorem cost_7_2 : Band 5 32 7 2 :=
+  0x2560feea193246a6 |+| 0x255ca0b7079eb34a |+| 0x25584283f60c9848 |+| 0x2c2062e015d81ec8 |+| 0x32e8833c35b258cc |+| 0x39b0a398559b4654 |+| 0x4078c3f47592e760 |+| 0x4740e45095993bf0 |+| 0x4e0904acb5ae4404 |+| 0x54d12508d5d1ff9c |+| 0x5b994564f6046eb8 |+| 0x626165c116459158 |+| 0x6929861d3695677c |+| 0x6ff1a67956f3f124 |+| 0x76b9c6d577612e50 |+| 0x7d81e73197dd1f00 |+| 0x844a078db867c334 |+| 0x8b1227e9d9011aec |+| 0x91da4845f9a92628 |+| 0x98a268a21a5fe4e8 |+| 0x9f6a88fe3b25572c |+| 0xa632a95a5bf97cf4 |+| 0xacfac9b67cdc5640 |+| 0xb3c2ea129dcde310 |+| 0xba8b0a6ebece2364 |+| 0xc1532acadfdd173c |+| 0xc81b4b2700fabe98 |+| done
+private theorem cost_7_3 : Band 4 32 7 3 :=
+  0x2aa4fcc24a6b22c7 |+| 0x2aa09eab0cdcc1c5 |+| 0x2a9c4093cf4fd91d |+| 0x2a97e27c91c468cf |+| 0x32f4c823fd85d109 |+| 0x3b51adcb696d7267 |+| 0x43ae9372d57b4ce9 |+| 0x4c0b791a41af608f |+| 0x54685ec1ae09ad59 |+| 0x5cc544691a8a3347 |+| 0x65222a108730f259 |+| 0x6d7f0fb7f3fdea8f |+| 0x75dbf55f60f11be9 |+| 0x7e38db06ce0a8667 |+| 0x8695c0ae3b4a2a09 |+| 0x8ef2a655a8b006cf |+| 0x974f8bfd163c1cb9 |+| 0x9fac71a483ee6bc7 |+| 0xa809574bf1c6f3f9 |+| 0xb0663cf35fc5b54f |+| 0xb8c3229acdeaafc9 |+| 0xc12008423c35e367 |+| 0xc97cede9aaa75029 |+| 0xd1d9d391193ef60f |+| 0xda36b93887fcd519 |+| 0xe2939edff6e0ed47 |+| 0xeaf0848765eb3e99 |+| 0xf34d6a2ed51bc90f |+| done
+private theorem cost_8_0 : Band 8 28 8 0 :=
+  0xeaf970c47649d30 |+| 0xeab3a29ae0a03c7 |+| 0xea6dd4714b25b12 |+| 0xea280647b5da311 |+| 0xe9e2381e20bdbc4 |+| 0xe99c69f48bd052b |+| 0xe9569bcaf711f46 |+| 0xe910cda16282a15 |+| 0xe8caff77ce22598 |+| 0xe885314e39f11cf |+| 0xe83f6324a5eeeba |+| 0xe7f994fb121bc59 |+| 0xe7b3c6d17e77aac |+| 0xe76df8a7eb029b3 |+| 0xe7282a7e57bc96e |+| 0xe6e25c54c4a59dd |+| 0xe69c8e2b31bdb00 |+| 0xe656c0019f04cd7 |+| 0xe610f1d80c7af62 |+| 0xe5cb23ae7a202a1 |+| done
+private theorem cost_8_1 : Band 7 28 8 1 :=
+  0x1dc359e0c21538e0 |+| 0x1dbefcafbbb4cb10 |+| 0x21ae8a205315dcc4 |+| 0x259e1790ea79df2c |+| 0x298da50181e0d248 |+| 0x2d7d3272194ab618 |+| 0x316cbfe2b0b78a9c |+| 0x355c4d5348274fd4 |+| 0x394bdac3df9a05c0 |+| 0x3d3b6834770fac60 |+| 0x412af5a50e8843b4 |+| 0x451a8315a603cbbc |+| 0x490a10863d824478 |+| 0x4cf99df6d503ade8 |+| 0x50e92b676c88080c |+| 0x54d8b8d8040f52e4 |+| 0x58c846489b998e70 |+| 0x5cb7d3b93326bab0 |+| 0x60a76129cab6d7a4 |+| 0x6496ee9a6249e54c |+| 0x68867c0af9dfe3a8 |+| done
+private theorem cost_8_2 : Band 6 28 8 2 :=
+  0x2eba93998fc8411a |+| 0x2eb636845d6d05a4 |+| 0x2eb1d96f2b134288 |+| 0x370ebef839ffe990 |+| 0x3f6ba48148fb441c |+| 0x47c88a0a5805522c |+| 0x50256f93671e13c0 |+| 0x5882551c764588d8 |+| 0x60df3aa5857bb174 |+| 0x693c202e94c08d94 |+| 0x719905b7a4141d38 |+| 0x79f5eb40b3766060 |+| 0x8252d0c9c2e7570c |+| 0x8aafb652d267013c |+| 0x930c9bdbe1f55ef0 |+| 0x9b698164f1927028 |+| 0xa3c666ee013e34e4 |+| 0xac234c7710f8ad24 |+| 0xb480320020c1d8e8 |+| 0xbcdd17893099b830 |+| 0xc539fd1240804afc |+| 0xcd96e29b5075914c |+| done
+private theorem cost_8_3 : Band 5 28 8 3 :=
+  0x386be72600ffb413 |+| 0x38678a2ca2a9aaf7 |+| 0x38632d3344551a35 |+| 0x385ed039e60201cd |+| 0x4343575e2099769f |+| 0x4e27de825b572495 |+| 0x590c65a6963b0baf |+| 0x63f0eccad1452bed |+| 0x6ed573ef0c75854f |+| 0x79b9fb1347cc17d5 |+| 0x849e82378348e37f |+| 0x8f83095bbeebe84d |+| 0x9a67907ffab5263f |+| 0xa54c17a436a49d55 |+| 0xb0309ec872ba4d8f |+| 0xbb1525ecaef636ed |+| 0xc5f9ad10eb58596f |+| 0xd0de343527e0b515 |+| 0xdbc2bb59648f49df |+| 0xe6a7427da16417cd |+| 0xf18bc9a1de5f1edf |+| 0xfc7050c61b805f15 |+| 0x10754d7ea58c7d86f |+| done
+private theorem cost_8_4 : Band 4 28 8 4 :=
+  0x3aeb8d7488c96d14 |+| 0x3ae73096fe789652 |+| 0x3ae2d3b9742937ea |+| 0x3ade76dbe9db51dc |+| 0x3ada19fe5f8ee428 |+| 0x46659a7a31004498 |+| 0x51f11af602bb269c |+| 0x5d7c9b71d4bf8a34 |+| 0x69081beda70d6f60 |+| 0x74939c6979a4d620 |+| 0x801f1ce54c85be74 |+| 0x8baa9d611fb0285c |+| 0x97361ddcf32413d8 |+| 0xa2c19e58c6e180e8 |+| 0xae4d1ed49ae86f8c |+| 0xb9d89f506f38dfc4 |+| 0xc5641fcc43d2d190 |+| 0xd0efa04818b644f0 |+| 0xdc7b20c3ede339e4 |+| 0xe806a13fc359b06c |+| 0xf39221bb9919a888 |+| 0xff1da2376f232238 |+| 0x10aa922b345761d7c |+| 0x11634a32f1c129a54 |+| done
+private theorem cost_9_0 : Band 9 23 9 0 :=
+  0xe948f50289ae683 |+| 0xe9033958d0d7712 |+| 0xe8bd7daf182f855 |+| 0xe877c2055fb6a4c |+| 0xe832065ba76ccf7 |+| 0xe7ec4ab1ef52056 |+| 0xe7a68f083766469 |+| 0xe760d35e7fa9930 |+| 0xe71b17b4c81beab |+| 0xe6d55c0b10bd4da |+| 0xe68fa061598dbbd |+| 0xe649e4b7a28d354 |+| 0xe604290debbbb9f |+| 0xe5be6d64351949e |+| done
+private theorem cost_9_1 : Band 8 23 9 1 :=
+  0x225c7ec68c064902 |+| 0x225822b364de3318 |+| 0x26e99952005209d4 |+| 0x2b7b0ff09bc8d144 |+| 0x300c868f37428968 |+| 0x349dfd2dd2bf3240 |+| 0x392f73cc6e3ecbcc |+| 0x3dc0ea6b09c1560c |+| 0x42526109a546d100 |+| 0x46e3d7a840cf3ca8 |+| 0x4b754e46dc5a9904 |+| 0x5006c4e577e8e614 |+| 0x54983b84137a23d8 |+| 0x5929b222af0e5250 |+| 0x5dbb28c14aa5717c |+| done
+private theorem cost_9_2 : Band 7 23 9 2 :=
+  0x39a90736b83c50fe |+| 0x39a4ab239112c2ba |+| 0x39a04f1069eaacd0 |+| 0x4391f9aa93f1c9ac |+| 0x4d83a444be079a0c |+| 0x57754edee82c1df0 |+| 0x6166f979125f5558 |+| 0x6b58a4133ca14044 |+| 0x754a4ead66f1deb4 |+| 0x7f3bf947915130a8 |+| 0x892da3e1bbbf3620 |+| 0x931f4e7be63bef1c |+| 0x9d10f91610c75b9c |+| 0xa702a3b03b617ba0 |+| 0xb0f44e4a660a4f28 |+| 0xbae5f8e490c1d634 |+| done
+private theorem cost_9_3 : Band 6 23 9 3 :=
+  0x48ba930115b0ca07 |+| 0x48b63709c28c6e1d |+| 0x48b1db126f698a8d |+| 0x48ad7f1b1c481f57 |+| 0x5619a7a051aef60d |+| 0x6385d025873c05e7 |+| 0x70f1f8aabcef4ee5 |+| 0x7e5e212ff2c8d107 |+| 0x8bca49b528c88c4d |+| 0x9936723a5eee80b7 |+| 0xa6a29abf953aae45 |+| 0xb40ec344cbad14f7 |+| 0xc17aebca0245b4cd |+| 0xcee7144f39048dc7 |+| 0xdc533cd46fe99fe5 |+| 0xe9bf6559a6f4eb27 |+| 0xf72b8ddede266f8d |+| done
+private theorem cost_9_4 : Band 5 23 9 4 :=
+  0x4f935a345aab2a0c |+| 0x4f8efe58db8c007c |+| 0x4f8aa27d5c6e4f46 |+| 0x4f8646a1dd52166a |+| 0x4f81eac65e3755e8 |+| 0x5e82da032cb9763c |+| 0x6d83c93ffb851824 |+| 0x7c84b87cca9a3ba0 |+| 0x8b85a7b999f8e0b0 |+| 0x9a8696f669a10754 |+| 0xa98786333992af8c |+| 0xb888757009cdd958 |+| 0xc78964acda5284b8 |+| 0xd68a53e9ab20b1ac |+| 0xe58b43267c386034 |+| 0xf48c32634d999050 |+| 0x1038d21a01f444200 |+| 0x1128e10dcf1387544 |+| done
+private theorem cost_10_0 : Band 10 16 10 0 :=
+  0xe7bb7fa231e8092 |+| 0xe775d67855e3b19 |+| 0xe7302d4e7a0e654 |+| 0xe6ea84249e68243 |+| 0xe6a4dafac2f0ee6 |+| 0xe65f31d0e7a8c3d |+| done
+private theorem cost_10_1 : Band 9 16 10 1 :=
+  0x2799bc18758a44f0 |+| 0x279561232d9a86ec |+| 0x2cc8c0efcd2122b0 |+| 0x31fc20bc6caaaf28 |+| 0x372f80890c372c54 |+| 0x3c62e055abc69a34 |+| 0x419640224b58f8c8 |+| done
+private theorem cost_10_2 : Band 8 16 10 2 :=
+  0x462c2f5f17d57bd6 |+| 0x4627d469cfe44578 |+| 0x4623797487f48774 |+| 0x51a9e93ba11cc4d8 |+| 0x5d305902ba53b5c0 |+| 0x68b6c8c9d3995a2c |+| 0x743d3890ecedb21c |+| 0x7fc3a8580650bd90 |+| done
+private theorem cost_10_3 : Band 7 16 10 3 :=
+  0x5b90c97d74b263d7 |+| 0x5b8c6ea400c65fd3 |+| 0x5b8813ca8cdbd429 |+| 0x5b83b8f118f2c0d9 |+| 0x6b7782f31d2fa427 |+| 0x7b6b4cf52192c099 |+| 0x8b5f16f7261c162f |+| 0x9b52e0f92acba4e9 |+| 0xab46aafb2fa16cc7 |+| done
+private theorem cost_10_4 : Band 6 16 10 4 :=
+  0x67c9c4ffc717ded8 |+| 0x67c56a4227310d2e |+| 0x67c10f84874bb3de |+| 0x67bcb4c6e767d2e8 |+| 0x67b85a0947856a4c |+| 0x7a33c763b93913d8 |+| 0x8caf34be2b363ef8 |+| 0x9f2aa2189d7cebac |+| 0xb1a60f73100d19f4 |+| 0xc4217ccd82e6c9d0 |+| done
+private theorem cost_10_5 : Band 5 16 10 5 :=
+  0x6af0696bd403cc4d |+| 0x6aec0eca08222cfd |+| 0x6ae7b4283c420607 |+| 0x6ae359867063576b |+| 0x6adefee4a4862129 |+| 0x6adaa442d8aa6341 |+| 0x7dfd0c612e6f0487 |+| 0x911f747f84ac32a1 |+| 0xa441dc9ddb61ed8f |+| 0xb76444bc32903551 |+| 0xca86acda8a3709e7 |+| done
+private theorem cost_11_5 : Band 6 7 11 5 :=
+  0x8be863079a6567c1 |+| done
 
-private theorem total_le {b j c : ℕ} (hj : j ≤ 10) (hb : b < cutoff j)
+private theorem total_le {b j c : ℕ} (hj : j ≤ 11) (hb : b < cutoff j)
     (hc : 2 * c ≤ j) (ht : c ≤ b) (hi : j ≤ b + c) :
-    total ⟨b, j, c⟩ ≤ 19154602165041185703 := by
+    total ⟨b, j, c⟩ ≤ 20046827264062691924 := by
   have hc' : c ≤ j / 2 := by omega
   interval_cases j
   all_goals interval_cases c
@@ -274,6 +281,12 @@ private theorem total_le {b j c : ℕ} (hj : j ≤ 10) (hb : b < cutoff j)
   · exact cost_10_3 b (by omega) hb
   · exact cost_10_4 b (by omega) hb
   · exact cost_10_5 b (by omega) hb
+  · simp only [cutoff] at hb; omega
+  · simp only [cutoff] at hb; omega
+  · simp only [cutoff] at hb; omega
+  · simp only [cutoff] at hb; omega
+  · simp only [cutoff] at hb; omega
+  · exact cost_11_5 b (by omega) hb
 
 theorem list_tariff (a : Jn)
     (capacity : 0 < a.B → donorMargin ≤ (gap A + 2) * Gq a)

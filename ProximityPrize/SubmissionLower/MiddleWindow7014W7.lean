@@ -11,159 +11,236 @@ open Koala7000.MiddleBanks (win7)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 leCap4 addCap4 cap4OfRow)
 open Koala7014.ReverseCheck
 
-/- Adapted from RKursatV 6235e6d6-824c-4261-ba34-5b5b8fb9b73b and
-jonashertner 22378562-11d8-401a-b77d-04949e35212d. The 70.19 cover separately
-budgets static content and the remaining moving degrees. -/
+/- 70.20 middle-window cover for win7 [2191, 2400] using
+5-bucket Tier-B2 reverse cofactor stripping across stages 3..9 and
+separate static/moving degree budgets. -/
 
-private def moving_w7_0 := movingWindow win7 (63, 19, 9, 19) (158, 51, 24, 51)
-
-private def data_w7_0 : FastRevData :=
-  { B := 340603821490324249, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 665449694925858, c11 := 18684166832205, c12 := 553383822900033, c13 := 2993081835799993, c14 := 850600565, m00 := 0, m01 := 168325808285, m02 := 1950496610231, m03 := 12241492094775, m04 := 2074250, m10 := 168325808285, m11 := -58962669443876, m12 := 0, m13 := 58794343635592, m14 := 45, m20 := 1950496610231, m21 := 0, m22 := -144022168070963, m23 := 71035835730367, m24 := 1532565, m30 := 12241492094775, m31 := 58794343635592, m32 := 71035835730367, m33 := -71035835730366, m34 := 9627902, m40 := 2074250, m41 := 45, m42 := 1532565, m43 := 9627902, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8493275506884622, p0 := ⟨0, 80, 24801298131431, 57, 335860818301403, 47, 113596970692500, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨1009954110720, 25, 2019908568345, 18, 58634727583626, 15, 5320514163295, 15, 3483759587845, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨39143449670232, 11, 84391352125768, 8, 0, 6, 913315768489523, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 9460230650007, 18, 1236203362547185, 15, 189978528636274, 15, 297317393185986, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private def tight_w7_0 : FastRevData :=
-  { B := 340603821490324249, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 665449694925858, c11 := 18684166832205, c12 := 553383822900033, c13 := 2993081835799993, c14 := 850600565, m00 := 0, m01 := 168325808285, m02 := 1946061115094, m03 := 11863663847540, m04 := 1994931, m10 := 168325808285, m11 := -59190676522039, m12 := 0, m13 := 59022350713755, m14 := 45, m20 := 1946061115094, m21 := 0, m22 := -143718090237681, m23 := 70886014561294, m24 := 1528288, m30 := 11863663847540, m31 := 59022350713755, m32 := 70886014561294, m33 := -70886014561293, m34 := 9435061, m40 := 1994931, m41 := 45, m42 := 1528288, m43 := 9435061, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8493275506884622, p0 := ⟨0, 80, 24801298131431, 57, 335860818301403, 47, 113596970692500, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨1009954110720, 25, 2019908568345, 18, 58634727583626, 15, 5320514163295, 15, 3483759587845, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨39143449670232, 11, 84391352125768, 8, 0, 6, 913315768489523, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 9460230650007, 18, 1236203362547185, 15, 189978528636274, 15, 297317393185986, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private theorem hdata_w7_0 : mkFastRevData { moving_w7_0 with tight := false } = data_w7_0 := by decide +kernel
-
-private theorem htight_w7_0 : mkFastRevData { moving_w7_0 with tight := true } = tight_w7_0 := by decide +kernel
+private def moving_w7_0 := movingWindow win7 (63, 19, 9, 19) (162, 52, 25, 52)
 
 private theorem guards_w7_0_ok : reverseGuardsBool moving_w7_0 = true := by decide +kernel
 
-private theorem rev_w7_0_lo :
-    checkBoxFuel data_w7_0 292758832323878743 23 0 data_w7_0.u1d 0 data_w7_0.u1t 0 (cutLevel moving_w7_0 - 1) 0 data_w7_0.u1w = true := by
+private def data_w7_0_n0 : FastRevData :=
+  { B := 354227493945151301, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 691918001711513, c11 := 19157184249558, c12 := 672822723762193, c13 := 3031621297150309, c14 := 898502761, m00 := 0, m01 := 172587221153, m02 := 2248116273354, m03 := 12378026375357, m04 := 2165970, m10 := 172587221153, m11 := -59840754787837, m12 := 0, m13 := 59668167566685, m14 := 45, m20 := 2248116273354, m21 := 0, m22 := -146340504157435, m23 := 72046193942042, m24 := 1725528, m30 := 12378026375357, m31 := 59668167566685, m32 := 72046193942042, m33 := -72046193942041, m34 := 9959338, m40 := 2165970, m41 := 45, m42 := 1725528, m43 := 9959338, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8534839330151885, EB2 := 766641855817537, p0 := ⟨0, 81, 4147529713978, 58, 337446188047550, 47, 114396450500440, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨1725900006230, 25, 1380668005459, 18, 59168283301795, 15, 5384955125935, 15, 3534948373609, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 911570997340330, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 5978311091173, 18, 1238823518594667, 15, 191231531169070, 15, 299276999769700, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private def tight_w7_0_n0 : FastRevData :=
+  { B := 354227493945151301, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 691918001711513, c11 := 19157184249558, c12 := 672822723762193, c13 := 3031621297150309, c14 := 898502761, m00 := 0, m01 := 172587221153, m02 := 2242695112454, m03 := 11999454072441, m04 := 2084464, m10 := 172587221153, m11 := -60068520251156, m12 := 0, m13 := 59895933030004, m14 := 45, m20 := 2242695112454, m21 := 0, m22 := -146033469317340, m23 := 71895387102444, m24 := 1720723, m30 := 11999454072441, m31 := 59895933030004, m32 := 71895387102444, m33 := -71895387102443, m34 := 9760874, m40 := 2084464, m41 := 45, m42 := 1720723, m43 := 9760874, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8534839330151885, EB2 := 766641855817537, p0 := ⟨0, 81, 4147529713978, 58, 337446188047550, 47, 114396450500440, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨1725900006230, 25, 1380668005459, 18, 59168283301795, 15, 5384955125935, 15, 3534948373609, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 911570997340330, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 5978311091173, 18, 1238823518594667, 15, 191231531169070, 15, 299276999769700, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private theorem hdata_w7_0_n0 : mkFastRevDataN2 { moving_w7_0 with tight := false } 0 = data_w7_0_n0 := by decide +kernel
+
+private theorem htight_w7_0_n0 : mkFastRevDataN2 { moving_w7_0 with tight := true } 0 = tight_w7_0_n0 := by decide +kernel
+
+private theorem rev_w7_0_n0_lo :
+    checkBoxFuel data_w7_0_n0 300639098321774959 23 0 data_w7_0_n0.u1d 0 data_w7_0_n0.u1t 0 (cutLevel moving_w7_0 - 1) 0 data_w7_0_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_0_hi :
-    checkBoxFuel tight_w7_0 292758832323878743 23 0 tight_w7_0.u1d 0 tight_w7_0.u1t (cutLevel moving_w7_0) tight_w7_0.u1u 0 tight_w7_0.u1w = true := by
+private theorem rev_w7_0_n0_hi :
+    checkBoxFuel tight_w7_0_n0 300639098321774959 23 0 tight_w7_0_n0.u1d 0 tight_w7_0_n0.u1t (max 0 (cutLevel moving_w7_0)) tight_w7_0_n0.u1u 0 tight_w7_0_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_0_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
+private theorem rev_w7_0_ok {n2 : ℕ} {Xstar : Cap4}
+    (hn2 : n2 ≤ maxN2 moving_w7_0) (hch : Chamber4 Xstar)
+    (hlb : leCap4 (x9Lb n2) Xstar)
     (hle : leCap4 Xstar (curOfOnes moving_w7_0.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w7_0 Xstar) Xstar ≤ 292758832323878743 :=
-  reverse_check_cut (W := moving_w7_0) hdata_w7_0 htight_w7_0 rev_w7_0_lo rev_w7_0_hi hch hle
+    reverseExprN2 (priceAt moving_w7_0 Xstar) n2 Xstar ≤ 300639098321774959 := by
+  have hmax : maxN2 moving_w7_0 = 0 := by decide
+  rw [hmax] at hn2
+  match n2 with
+  | 0 => exact reverse_check_cut_n2 (W := moving_w7_0) (n2 := 0) hdata_w7_0_n0 htight_w7_0_n0 rev_w7_0_n0_lo rev_w7_0_n0_hi hch hlb hle
+  | _ + 1 => omega
 
-private def moving_w7_1 := movingWindow (reuseWindow win7) (65, 15, 7, 15) (65, 15, 7, 15)
-
-private def data_w7_1 : FastRevData :=
-  { B := 300434439224546893, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 631688036370906, c11 := 37841348661975, c12 := 570993870944466, c13 := 2996613002932548, c14 := 148464834, m00 := 0, m01 := 340913029439, m02 := 1954950346101, m03 := 11393274466913, m04 := 315333, m10 := 340913029439, m11 := -64246541265067, m12 := 0, m13 := 63905628235629, m14 := 51, m20 := 1954950346101, m21 := 0, m22 := -152552755751183, m23 := 75298902702542, m24 := 321910, m30 := 11393274466913, m31 := 63905628235629, m32 := 75298902702542, m33 := -75298902702541, m34 := 1805798, m40 := 315333, m41 := 51, m42 := 321910, m43 := 1805798, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8213480054986358, p0 := ⟨0, 80, 18849320188090, 57, 322455707714655, 47, 109233466785651, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨2045477339112, 25, 4090955071383, 18, 68061250774905, 15, 7912193836635, 15, 5549294296580, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨43505953040575, 11, 88754199715595, 8, 0, 6, 942909218446241, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 13199109364874, 18, 1252396573827400, 15, 172592783197572, 15, 291374372595790, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private def tight_w7_1 : FastRevData :=
-  { B := 300434439224546893, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 631688036370906, c11 := 37841348661975, c12 := 570993870944466, c13 := 2996613002932548, c14 := 148464834, m00 := 0, m01 := 340913029439, m02 := 1950532111696, m03 := 11017191439530, m04 := 302852, m10 := 340913029439, m11 := -64471422492803, m12 := 0, m13 := 64130509463365, m14 := 51, m20 := 1950532111696, m21 := 0, m22 := -152245933917485, m23 := 75147700902895, m24 := 321014, m30 := 11017191439530, m31 := 64130509463365, m32 := 75147700902895, m33 := -75147700902894, m34 := 1762092, m40 := 302852, m41 := 51, m42 := 321014, m43 := 1762092, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8213480054986358, p0 := ⟨0, 80, 18849320188090, 57, 322455707714655, 47, 109233466785651, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨2045477339112, 25, 4090955071383, 18, 68061250774905, 15, 7912193836635, 15, 5549294296580, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨43505953040575, 11, 88754199715595, 8, 0, 6, 942909218446241, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 13199109364874, 18, 1252396573827400, 15, 172592783197572, 15, 291374372595790, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private theorem hdata_w7_1 : mkFastRevData { moving_w7_1 with tight := false } = data_w7_1 := by decide +kernel
-
-private theorem htight_w7_1 : mkFastRevData { moving_w7_1 with tight := true } = tight_w7_1 := by decide +kernel
+private def moving_w7_1 := movingWindow win7 (63, 19, 9, 19) (90, 23, 11, 23)
 
 private theorem guards_w7_1_ok : reverseGuardsBool moving_w7_1 = true := by decide +kernel
 
-private theorem rev_w7_1_lo :
-    checkBoxFuel data_w7_1 255200996688117746 23 0 data_w7_1.u1d 0 data_w7_1.u1t 0 (cutLevel moving_w7_1 - 1) 0 data_w7_1.u1w = true := by
+private def data_w7_1_n0 : FastRevData :=
+  { B := 309485358899286987, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 668318017668875, c11 := 19157184249558, c12 := 663234148055862, c13 := 2936166028210059, c14 := 776929493, m00 := 0, m01 := 172587221153, m02 := 2248116273354, m03 := 11915663079185, m04 := 1841894, m10 := 172587221153, m11 := -58387612999870, m12 := 0, m13 := 58215025778718, m14 := 45, m20 := 2248116273354, m21 := 0, m22 := -142509493989158, m23 := 70130688857903, m24 := 1541464, m30 := 11915663079185, m31 := 58215025778718, m32 := 70130688857903, m33 := -70130688857902, m34 := 8687977, m40 := 1841894, m41 := 45, m42 := 1541464, m43 := 8687977, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8333260932196565, EB2 := 704110485756910, p0 := ⟨0, 81, 1467696183, 58, 328665116780259, 47, 111622286831375, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨1725900006230, 25, 1380668005459, 18, 57715141513827, 15, 5384955125936, 15, 3534948373609, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 896257714608968, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1200093366022998, 15, 186211691778376, 15, 291812202542167, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private def tight_w7_1_n0 : FastRevData :=
+  { B := 309485358899286987, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 668318017668875, c11 := 19157184249558, c12 := 663234148055862, c13 := 2936166028210059, c14 := 776929493, m00 := 0, m01 := 172587221153, m02 := 2242695112454, m03 := 11537090776269, m04 := 1772568, m10 := 172587221153, m11 := -58615378463189, m12 := 0, m13 := 58442791242037, m14 := 45, m20 := 2242695112454, m21 := 0, m22 := -142202459149063, m23 := 69979882018306, m24 := 1537172, m30 := 11537090776269, m31 := 58442791242037, m32 := 69979882018306, m33 := -69979882018305, m34 := 8509776, m40 := 1772568, m41 := 45, m42 := 1537172, m43 := 8509776, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8333260932196565, EB2 := 704110485756910, p0 := ⟨0, 81, 1467696183, 58, 328665116780259, 47, 111622286831375, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨1725900006230, 25, 1380668005459, 18, 57715141513827, 15, 5384955125936, 15, 3534948373609, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 896257714608968, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1200093366022998, 15, 186211691778376, 15, 291812202542167, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private theorem hdata_w7_1_n0 : mkFastRevDataN2 { moving_w7_1 with tight := false } 0 = data_w7_1_n0 := by decide +kernel
+
+private theorem htight_w7_1_n0 : mkFastRevDataN2 { moving_w7_1 with tight := true } 0 = tight_w7_1_n0 := by decide +kernel
+
+private theorem rev_w7_1_n0_lo :
+    checkBoxFuel data_w7_1_n0 257699616786390878 23 0 data_w7_1_n0.u1d 0 data_w7_1_n0.u1t 0 (cutLevel moving_w7_1 - 1) 0 data_w7_1_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_1_hi :
-    checkBoxFuel tight_w7_1 255200996688117746 23 0 tight_w7_1.u1d 0 tight_w7_1.u1t (cutLevel moving_w7_1) tight_w7_1.u1u 0 tight_w7_1.u1w = true := by
+private theorem rev_w7_1_n0_hi :
+    checkBoxFuel tight_w7_1_n0 257699616786390878 23 0 tight_w7_1_n0.u1d 0 tight_w7_1_n0.u1t (max 0 (cutLevel moving_w7_1)) tight_w7_1_n0.u1u 0 tight_w7_1_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_1_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
+private theorem rev_w7_1_ok {n2 : ℕ} {Xstar : Cap4}
+    (hn2 : n2 ≤ maxN2 moving_w7_1) (hch : Chamber4 Xstar)
+    (hlb : leCap4 (x9Lb n2) Xstar)
     (hle : leCap4 Xstar (curOfOnes moving_w7_1.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w7_1 Xstar) Xstar ≤ 255200996688117746 :=
-  reverse_check_cut (W := moving_w7_1) hdata_w7_1 htight_w7_1 rev_w7_1_lo rev_w7_1_hi hch hle
+    reverseExprN2 (priceAt moving_w7_1 Xstar) n2 Xstar ≤ 257699616786390878 := by
+  have hmax : maxN2 moving_w7_1 = 0 := by decide
+  rw [hmax] at hn2
+  match n2 with
+  | 0 => exact reverse_check_cut_n2 (W := moving_w7_1) (n2 := 0) hdata_w7_1_n0 htight_w7_1_n0 rev_w7_1_n0_lo rev_w7_1_n0_hi hch hlb hle
+  | _ + 1 => omega
 
-private def moving_w7_2 := movingWindow (reuseWindow win7) (52, 13, 6, 13) (52, 13, 6, 13)
-
-private def data_w7_2 : FastRevData :=
-  { B := 280958625913892075, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 602531490163856, c11 := 37841348145569, c12 := 543093218630347, c13 := 2776922726305303, c14 := 120490928, m00 := 0, m01 := 340913029439, m02 := 1948478323047, m03 := 10813166128603, m04 := 266921, m10 := 340913029439, m11 := -58075330736093, m12 := 0, m13 := 57734417706655, m14 := 40, m20 := 1948478323047, m21 := 0, m22 := -139043645993561, m23 := 68547583835258, m24 := 274246, m30 := 10813166128603, m31 := 57734417706655, m32 := 68547583835258, m33 := -68547583835257, m34 := 1424144, m40 := 266921, m41 := 40, m42 := 274246, m43 := 1424144, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 7854864531604496, p0 := ⟨0, 80, 13730482035199, 57, 310883074847261, 47, 105465463937373, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨2045477519754, 25, 4090955347868, 18, 61922958439581, 15, 7884510837680, 15, 5549236761381, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨37144411788643, 11, 82050424680073, 8, 1238616642267, 6, 892450575229392, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1154546225607353, 15, 169441409399502, 15, 277672981474804, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private def tight_w7_2 : FastRevData :=
-  { B := 280958625913892075, u0d := 144, u0t := 46, u0u := 21, u0w := 46, u0a := 49724, u1d := 80, u1t := 25, u1u := 11, u1w := 25, u9d := 26, u9t := 8, u9u := 3, u9w := 8, u9a := 183, q1d := 161, q1t := 50, q1u := 23, q1w := 50, A1 := 46946, b00 := 74821493510400, b01 := 0, b02 := 68978291160064, b03 := 324725281835136, b04 := 0, c10 := 602531490163856, c11 := 37841348145569, c12 := 543093218630347, c13 := 2776922726305303, c14 := 120490928, m00 := 0, m01 := 340913029439, m02 := 1944077347370, m03 := 10439102372413, m04 := 256162, m10 := 340913029439, m11 := -58304651292236, m12 := 0, m13 := 57963738262798, m14 := 40, m20 := 1944077347370, m21 := 0, m22 := -138749758617789, m23 := 68402840635211, m24 := 273482, m30 := 10439102372413, m31 := 57963738262798, m32 := 68402840635211, m33 := -68402840635210, m34 := 1390132, m40 := 256162, m41 := 40, m42 := 273482, m43 := 1390132, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 7854864531604496, p0 := ⟨0, 80, 13730482035199, 57, 310883074847261, 47, 105465463937373, 46, 0, 42, 0, 37, 0, 28, 0, 26⟩, p1 := ⟨2045477519754, 25, 4090955347868, 18, 61922958439581, 15, 7884510837680, 15, 5549236761381, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨37144411788643, 11, 82050424680073, 8, 1238616642267, 6, 892450575229392, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1154546225607353, 15, 169441409399502, 15, 277672981474804, 14, 0, 11, 0, 9, 0, 8⟩ }
-
-private theorem hdata_w7_2 : mkFastRevData { moving_w7_2 with tight := false } = data_w7_2 := by decide +kernel
-
-private theorem htight_w7_2 : mkFastRevData { moving_w7_2 with tight := true } = tight_w7_2 := by decide +kernel
+private def moving_w7_2 := movingWindow (reuseWindow win7) (62, 14, 7, 14) (62, 14, 7, 14)
 
 private theorem guards_w7_2_ok : reverseGuardsBool moving_w7_2 = true := by decide +kernel
 
-private theorem rev_w7_2_lo :
-    checkBoxFuel data_w7_2 239397832183761135 23 0 data_w7_2.u1d 0 data_w7_2.u1t 0 (cutLevel moving_w7_2 - 1) 0 data_w7_2.u1w = true := by
+private def data_w7_2_n0 : FastRevData :=
+  { B := 302862325492378131, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 639417086628646, c11 := 37841349209444, c12 := 618260623395001, c13 := 2981568002059900, c14 := 143530022, m00 := 0, m01 := 340913029439, m02 := 1764093978633, m03 := 11400753249110, m04 := 298908, m10 := 340913029439, m11 := -63547908422831, m12 := 0, m13 := 63206995393393, m14 := 49, m20 := 1764093978633, m21 := 0, m22 := -150979591263634, m23 := 74607748642502, m24 := 213495, m30 := 11400753249110, m31 := 63206995393393, m32 := 74607748642502, m33 := -74607748642501, m34 := 1768513, m40 := 298908, m41 := 49, m42 := 213495, m43 := 1768513, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8082555709102521, EB2 := 617676765327757, p0 := ⟨0, 81, 0, 58, 312578032832944, 47, 109612366972189, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨3409160559730, 25, 2727271826079, 18, 66924129594735, 15, 7905905905047, 15, 5548832152923, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 893945054230001, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 1619501563184, 18, 1236085501324147, 15, 173387473931481, 15, 290052734734822, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private def tight_w7_2_n0 : FastRevData :=
+  { B := 302862325492378131, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 639417086628646, c11 := 37841349209444, c12 := 618260623395001, c13 := 2981568002059900, c14 := 143530022, m00 := 0, m01 := 340913029439, m02 := 1759165652929, m03 := 11024279023889, m04 := 287235, m10 := 340913029439, m11 := -63772590216375, m12 := 0, m13 := 63431677186937, m14 := 49, m20 := 1759165652929, m21 := 0, m22 := -150671078074578, m23 := 74455956210825, m24 := 212899, m30 := 11024279023889, m31 := 63431677186937, m32 := 74455956210825, m33 := -74455956210824, m34 := 1726412, m40 := 287235, m41 := 49, m42 := 212899, m43 := 1726412, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 8082555709102521, EB2 := 617676765327757, p0 := ⟨0, 81, 0, 58, 312578032832944, 47, 109612366972189, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨3409160559730, 25, 2727271826079, 18, 66924129594735, 15, 7905905905047, 15, 5548832152923, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 893945054230001, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 1619501563184, 18, 1236085501324147, 15, 173387473931481, 15, 290052734734822, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private theorem hdata_w7_2_n0 : mkFastRevDataN2 { moving_w7_2 with tight := false } 0 = data_w7_2_n0 := by decide +kernel
+
+private theorem htight_w7_2_n0 : mkFastRevDataN2 { moving_w7_2 with tight := true } 0 = tight_w7_2_n0 := by decide +kernel
+
+private theorem rev_w7_2_n0_lo :
+    checkBoxFuel data_w7_2_n0 251274314818341946 23 0 data_w7_2_n0.u1d 0 data_w7_2_n0.u1t 0 (cutLevel moving_w7_2 - 1) 0 data_w7_2_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_2_hi :
-    checkBoxFuel tight_w7_2 239397832183761135 23 0 tight_w7_2.u1d 0 tight_w7_2.u1t (cutLevel moving_w7_2) tight_w7_2.u1u 0 tight_w7_2.u1w = true := by
+private theorem rev_w7_2_n0_hi :
+    checkBoxFuel tight_w7_2_n0 251274314818341946 23 0 tight_w7_2_n0.u1d 0 tight_w7_2_n0.u1t (max 0 (cutLevel moving_w7_2)) tight_w7_2_n0.u1u 0 tight_w7_2_n0.u1w = true := by
   decide +kernel
 
-private theorem rev_w7_2_ok {Xstar : Cap4} (hch : Chamber4 Xstar)
+private theorem rev_w7_2_ok {n2 : ℕ} {Xstar : Cap4}
+    (hn2 : n2 ≤ maxN2 moving_w7_2) (hch : Chamber4 Xstar)
+    (hlb : leCap4 (x9Lb n2) Xstar)
     (hle : leCap4 Xstar (curOfOnes moving_w7_2.ones ⟨1, by decide⟩).1) :
-    reverseExpr (priceAt moving_w7_2 Xstar) Xstar ≤ 239397832183761135 :=
-  reverse_check_cut (W := moving_w7_2) hdata_w7_2 htight_w7_2 rev_w7_2_lo rev_w7_2_hi hch hle
+    reverseExprN2 (priceAt moving_w7_2 Xstar) n2 Xstar ≤ 251274314818341946 := by
+  have hmax : maxN2 moving_w7_2 = 0 := by decide
+  rw [hmax] at hn2
+  match n2 with
+  | 0 => exact reverse_check_cut_n2 (W := moving_w7_2) (n2 := 0) hdata_w7_2_n0 htight_w7_2_n0 rev_w7_2_n0_lo rev_w7_2_n0_hi hch hlb hle
+  | _ + 1 => omega
 
-theorem price_w7 : AdaptiveCover win7 274473304723012459 := by
+private def moving_w7_3 := movingWindow (reuseWindow win7) (47, 10, 5, 10) (47, 10, 5, 10)
+
+private theorem guards_w7_3_ok : reverseGuardsBool moving_w7_3 = true := by decide +kernel
+
+private def data_w7_3_n0 : FastRevData :=
+  { B := 273286278063011095, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 581123144893353, c11 := 37841348549059, c12 := 579946785727868, c13 := 2685386164383757, c14 := 100862350, m00 := 0, m01 := 340913029439, m02 := 1754026387215, m03 := 10262386122322, m04 := 204569, m10 := 340913029439, m11 := -57304004130908, m12 := 0, m13 := 56963091101470, m14 := 38, m20 := 1754026387215, m21 := 0, m22 := -136204980834795, m23 := 67225477223791, m24 := 162102, m30 := 10262386122322, m31 := 56963091101470, m32 := 67225477223791, m33 := -67225477223790, m34 := 1254746, m40 := 204569, m41 := 38, m42 := 162102, m43 := 1254746, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 7542837996361280, EB2 := 538795711397854, p0 := ⟨0, 81, 0, 58, 281103945051472, 47, 102313843709518, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨3409153765470, 25, 2727279101666, 18, 60728319789375, 15, 7873039535146, 15, 5546678639313, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 833258862415335, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1095554700863193, 15, 162055677105069, 15, 269040126152944, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private def tight_w7_3_n0 : FastRevData :=
+  { B := 273286278063011095, n2 := 0, u0d := 147, u0t := 47, u0u := 21, u0w := 47, u0a := 26311, u1d := 81, u1t := 25, u1u := 11, u1w := 25, u9d := 27, u9t := 8, u9u := 3, u9w := 8, u9a := 205, q1d := 162, q1t := 51, q1u := 23, q1w := 51, A1 := 60035, b00 := 77814353250816, b01 := 0, b02 := 88004328081280, b03 := 330711001315968, b04 := 0, c10 := 581123144893353, c11 := 37841348549059, c12 := 579946785727868, c13 := 2685386164383757, c14 := 100862350, m00 := 0, m01 := 340913029439, m02 := 1749174766969, m03 := 9889263925634, m04 := 196305, m10 := 340913029439, m11 := -57534003530357, m12 := 0, m13 := 57193090500919, m14 := 38, m20 := 1749174766969, m21 := 0, m22 := -135913883620073, m23 := 67082354426553, m24 := 161654, m30 := 9889263925634, m31 := 57193090500919, m32 := 67082354426553, m33 := -67082354426552, m34 := 1222794, m40 := 196305, m41 := 38, m42 := 161654, m43 := 1222794, m44 := 0, e0 := 0, e1 := 0, e2 := 0, e3 := 0, e4 := 0, EB := 7542837996361280, EB2 := 538795711397854, p0 := ⟨0, 81, 0, 58, 281103945051472, 47, 102313843709518, 46, 0, 42, 0, 37, 0, 29, 0, 27⟩, p1 := ⟨3409153765470, 25, 2727279101666, 18, 60728319789375, 15, 7873039535146, 15, 5546678639313, 14, 0, 11, 0, 9, 0, 8⟩, p2 := ⟨0, 11, 0, 8, 0, 6, 833258862415335, 6, 0, 6, 0, 5, 0, 4, 0, 3⟩, p3 := ⟨0, 25, 0, 18, 1095554700863193, 15, 162055677105069, 15, 269040126152944, 14, 0, 11, 0, 9, 0, 8⟩ }
+
+private theorem hdata_w7_3_n0 : mkFastRevDataN2 { moving_w7_3 with tight := false } 0 = data_w7_3_n0 := by decide +kernel
+
+private theorem htight_w7_3_n0 : mkFastRevDataN2 { moving_w7_3 with tight := true } 0 = tight_w7_3_n0 := by decide +kernel
+
+private theorem rev_w7_3_n0_lo :
+    checkBoxFuel data_w7_3_n0 231299977927244031 23 0 data_w7_3_n0.u1d 0 data_w7_3_n0.u1t 0 (cutLevel moving_w7_3 - 1) 0 data_w7_3_n0.u1w = true := by
+  decide +kernel
+
+private theorem rev_w7_3_n0_hi :
+    checkBoxFuel tight_w7_3_n0 231299977927244031 23 0 tight_w7_3_n0.u1d 0 tight_w7_3_n0.u1t (max 0 (cutLevel moving_w7_3)) tight_w7_3_n0.u1u 0 tight_w7_3_n0.u1w = true := by
+  decide +kernel
+
+private theorem rev_w7_3_ok {n2 : ℕ} {Xstar : Cap4}
+    (hn2 : n2 ≤ maxN2 moving_w7_3) (hch : Chamber4 Xstar)
+    (hlb : leCap4 (x9Lb n2) Xstar)
+    (hle : leCap4 Xstar (curOfOnes moving_w7_3.ones ⟨1, by decide⟩).1) :
+    reverseExprN2 (priceAt moving_w7_3 Xstar) n2 Xstar ≤ 231299977927244031 := by
+  have hmax : maxN2 moving_w7_3 = 0 := by decide
+  rw [hmax] at hn2
+  match n2 with
+  | 0 => exact reverse_check_cut_n2 (W := moving_w7_3) (n2 := 0) hdata_w7_3_n0 htight_w7_3_n0 rev_w7_3_n0_lo rev_w7_3_n0_hi hch hlb hle
+  | _ + 1 => omega
+
+theorem price_w7 : AdaptiveCover win7 274454637009550341 := by
   intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
   change leCap4 (addCap4 s₀ m₀) (63, 19, 9, 19) at h₀
-  change leCap4 (addCap4 s₁ m₁) (158, 51, 24, 51) at h₁
+  change leCap4 (addCap4 s₁ m₁) (162, 52, 25, 52) at h₁
   simp only [Chamber4, leCap4, addCap4] at hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  by_cases h0_0 : s₁.1 ≤ 92
+  by_cases h_0 : s₁.1 ≤ 71
   · left
-    refine ⟨(63, 19, 9, 19), (158, 51, 24, 51), (63, 19, 9, 19), (92, 51, 24, 51),
-      292758832323878743, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w7_0_ok, fun hch hle => rev_w7_0_ok hch hle⟩
+    refine ⟨(63, 19, 9, 19), (162, 52, 25, 52), (63, 19, 9, 19), (71, 52, 25, 52),
+      300639098321774959, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+      by decide +kernel, guards_w7_0_ok, fun hn2 hch hlb hle => rev_w7_0_ok hn2 hch hlb hle⟩
     · simp only [leCap4]; omega
     · simp only [leCap4]; omega
     · change leCap4 m₀ (63, 19, 9, 19)
       simp only [leCap4]; omega
-    · change leCap4 m₁ (158, 51, 24, 51)
+    · change leCap4 m₁ (162, 52, 25, 52)
       simp only [leCap4]; omega
     · unfold Chamber4; decide
     · unfold Chamber4; decide
-  by_cases h0_1 : s₁.2.2.2 ≤ 35
-  · left
-    refine ⟨(63, 19, 9, 19), (158, 51, 24, 51), (63, 19, 9, 19), (158, 35, 17, 35),
-      292758832323878743, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w7_0_ok, fun hch hle => rev_w7_0_ok hch hle⟩
-    · simp only [leCap4]; omega
-    · simp only [leCap4]; omega
-    · change leCap4 m₀ (63, 19, 9, 19)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (158, 51, 24, 51)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  by_cases h1_0 : s₁.1 ≤ 105
-  · right
-    refine ⟨(65, 15, 7, 15), (65, 15, 7, 15), (0, 0, 0, 0), (105, 51, 24, 51),
-      255200996688117746, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w7_1_ok, fun hch hle => rev_w7_1_ok hch hle⟩
-    · exact Koala7014.Bezout4Cap.leCap4_refl _
-    · simp only [leCap4]; omega
-    · change leCap4 m₁ (65, 15, 7, 15)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (65, 15, 7, 15)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  by_cases h1_1 : s₁.2.2.2 ≤ 37
-  · right
-    refine ⟨(65, 15, 7, 15), (65, 15, 7, 15), (0, 0, 0, 0), (158, 37, 18, 37),
-      255200996688117746, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-      by decide +kernel, guards_w7_1_ok, fun hch hle => rev_w7_1_ok hch hle⟩
-    · exact Koala7014.Bezout4Cap.leCap4_refl _
-    · simp only [leCap4]; omega
-    · change leCap4 m₁ (65, 15, 7, 15)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (65, 15, 7, 15)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  right
-  refine ⟨(52, 13, 6, 13), (52, 13, 6, 13), (0, 0, 0, 0), (158, 51, 24, 51),
-    239397832183761135, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
-    by decide +kernel, guards_w7_2_ok, fun hch hle => rev_w7_2_ok hch hle⟩
-  · exact Koala7014.Bezout4Cap.leCap4_refl _
-  · simp only [leCap4]; omega
-  · change leCap4 m₁ (52, 13, 6, 13)
-    simp only [leCap4]; omega
-  · change leCap4 m₁ (52, 13, 6, 13)
-    simp only [leCap4]; omega
-  · unfold Chamber4; decide
-  · unfold Chamber4; decide
+  · by_cases h_2 : s₁.2.2.2 ≤ 28
+    · left
+      refine ⟨(63, 19, 9, 19), (162, 52, 25, 52), (63, 19, 9, 19), (162, 28, 14, 28),
+        300639098321774959, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+        by decide +kernel, guards_w7_0_ok, fun hn2 hch hlb hle => rev_w7_0_ok hn2 hch hlb hle⟩
+      · simp only [leCap4]; omega
+      · simp only [leCap4]; omega
+      · change leCap4 m₀ (63, 19, 9, 19)
+        simp only [leCap4]; omega
+      · change leCap4 m₁ (162, 52, 25, 52)
+        simp only [leCap4]; omega
+      · unfold Chamber4; decide
+      · unfold Chamber4; decide
+    · by_cases h_4 : s₁.1 ≤ 99
+      · left
+        refine ⟨(63, 19, 9, 19), (90, 23, 11, 23), (63, 19, 9, 19), (99, 52, 25, 52),
+          257699616786390878, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+          by decide +kernel, guards_w7_1_ok, fun hn2 hch hlb hle => rev_w7_1_ok hn2 hch hlb hle⟩
+        · simp only [leCap4]; omega
+        · simp only [leCap4]; omega
+        · change leCap4 m₀ (63, 19, 9, 19)
+          simp only [leCap4]; omega
+        · change leCap4 m₁ (90, 23, 11, 23)
+          simp only [leCap4]; omega
+        · unfold Chamber4; decide
+        · unfold Chamber4; decide
+      · by_cases h_6 : s₁.2.2.2 ≤ 37
+        · left
+          refine ⟨(63, 19, 9, 19), (90, 23, 11, 23), (63, 19, 9, 19), (162, 37, 18, 37),
+            257699616786390878, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+            by decide +kernel, guards_w7_1_ok, fun hn2 hch hlb hle => rev_w7_1_ok hn2 hch hlb hle⟩
+          · simp only [leCap4]; omega
+          · simp only [leCap4]; omega
+          · change leCap4 m₀ (63, 19, 9, 19)
+            simp only [leCap4]; omega
+          · change leCap4 m₁ (90, 23, 11, 23)
+            simp only [leCap4]; omega
+          · unfold Chamber4; decide
+          · unfold Chamber4; decide
+        · by_cases h_8 : s₁.1 ≤ 114
+          · right
+            refine ⟨(62, 14, 7, 14), (62, 14, 7, 14), (0, 0, 0, 0), (114, 52, 25, 52),
+              251274314818341946, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+              by decide +kernel, guards_w7_2_ok, fun hn2 hch hlb hle => rev_w7_2_ok hn2 hch hlb hle⟩
+            · exact Koala7014.Bezout4Cap.leCap4_refl _
+            · simp only [leCap4]; omega
+            · change leCap4 m₁ (62, 14, 7, 14)
+              simp only [leCap4]; omega
+            · change leCap4 m₁ (62, 14, 7, 14)
+              simp only [leCap4]; omega
+            · unfold Chamber4; decide
+            · unfold Chamber4; decide
+          · by_cases h_10 : s₁.2.2.2 ≤ 41
+            · right
+              refine ⟨(62, 14, 7, 14), (62, 14, 7, 14), (0, 0, 0, 0), (162, 41, 20, 41),
+                251274314818341946, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w7_2_ok, fun hn2 hch hlb hle => rev_w7_2_ok hn2 hch hlb hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (62, 14, 7, 14)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (62, 14, 7, 14)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
+            · right
+              refine ⟨(47, 10, 5, 10), (47, 10, 5, 10), (0, 0, 0, 0), (162, 52, 25, 52),
+                231299977927244031, ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide,
+                by decide +kernel, guards_w7_3_ok, fun hn2 hch hlb hle => rev_w7_3_ok hn2 hch hlb hle⟩
+              · exact Koala7014.Bezout4Cap.leCap4_refl _
+              · simp only [leCap4]; omega
+              · change leCap4 m₁ (47, 10, 5, 10)
+                simp only [leCap4]; omega
+              · change leCap4 m₁ (47, 10, 5, 10)
+                simp only [leCap4]; omega
+              · unfold Chamber4; decide
+              · unfold Chamber4; decide
 
 end Koala7014.MiddleWindowCerts
