@@ -1,36 +1,38 @@
+import ProximityPrize.SubmissionLower.AnchorRankKernel
+
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.24 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.29 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 26-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the 35-bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. The bank and leaf modules use only this core
 and other pure Lean certificates to bound kernel replay memory.
 -/
 
 namespace Koala7000.Anchor25QCert
 
-/-! ### 1. Exact Constants, 26-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
+/-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179205
+def T7014 : Nat := 179157
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
 def aMax7014 : Nat := 398
 
-def mLoLo : Nat := 976
+def mLoLo : Nat := 901
 def mHiLo : Nat := 2600
 def hMaxLo : Nat := 3930000
 
 def mLoHi : Nat := 2601
-def mHiHi : Nat := 3623
+def mHiHi : Nat := 3726
 def hMaxHi : Nat := 4490000
 
-def SMAX : Nat := 512
+def SMAX : Nat := 1024
 
 -- Compatibility aliases for shared KoalaBear field/code constants
 def b7000 : Nat := 131071
@@ -46,215 +48,70 @@ structure BankSpec where
   L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 26
+def NUM_BANKS : Nat := 35
 
-/-- Compact 26-bank pool (24 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
+/-- Compact 35-bank pool (35 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
   | 0 => ⟨180, 58, 25, 4000000, 838⟩
   | 1 => ⟨265, 68, 28, 2000000, 933⟩
   | 2 => ⟨210, 71, 31, 4000000, 881⟩
-  | 3 => ⟨242, 91, 42, 2000000, 933⟩
+  | 3 => ⟨274, 78, 42, 2000000, 952⟩
   | 4 => ⟨274, 91, 42, 2000000, 965⟩
   | 5 => ⟨265, 92, 39, 4000000, 957⟩
-  | 6 => ⟨390, 106, 53, 2000000, 1096⟩
-  | 7 => ⟨360, 108, 48, 5400000, 1068⟩
-  | 8 => ⟨348, 121, 54, 4000000, 1069⟩
-  | 9 => ⟨390, 108, 47, 2000000, 1698⟩
-  | 10 => ⟨284, 88, 43, 2000000, 1572⟩
-  | 11 => ⟨504, 178, 79, 6500000, 682⟩
-  | 12 => ⟨509, 177, 77, 6500000, 686⟩
-  | 13 => ⟨302, 104, 49, 4000000, 1500⟩
-  | 14 => ⟨299, 108, 49, 4000000, 1500⟩
-  | 15 => ⟨305, 100, 47, 4000000, 1500⟩
-  | 16 => ⟨300, 93, 43, 4000000, 1500⟩
-  | 17 => ⟨299, 88, 40, 4000000, 1500⟩
-  | 18 => ⟨430, 134, 61, 6500000, 1500⟩
-  | 19 => ⟨421, 128, 57, 6500000, 581⟩
-  | 20 => ⟨421, 128, 57, 6500000, 1500⟩
-  | 21 => ⟨284, 113, 49, 4000000, 1047⟩
-  | 22 => ⟨307, 118, 54, 4000000, 1075⟩
-  | 23 => ⟨350, 108, 53, 4000000, 1108⟩
-  | 24 => ⟨533, 151, 67, 6500000, 1734⟩
-  | _ => ⟨534, 151, 66, 6500000, 1054⟩
+  | 6 => ⟨360, 108, 48, 5400000, 1068⟩
+  | 7 => ⟨348, 121, 54, 4000000, 1069⟩
+  | 8 => ⟨284, 88, 43, 2000000, 1572⟩
+  | 9 => ⟨302, 104, 49, 4000000, 1500⟩
+  | 10 => ⟨299, 108, 49, 4000000, 1500⟩
+  | 11 => ⟨304, 107, 49, 4000000, 1500⟩
+  | 12 => ⟨305, 100, 47, 4000000, 1500⟩
+  | 13 => ⟨300, 93, 43, 4000000, 1500⟩
+  | 14 => ⟨299, 88, 40, 4000000, 1500⟩
+  | 15 => ⟨284, 113, 49, 4000000, 1047⟩
+  | 16 => ⟨350, 108, 53, 4000000, 1108⟩
+  | 17 => ⟨533, 151, 67, 6500000, 1734⟩
+  | 18 => ⟨444, 120, 48, 6500000, 1353⟩
+  | 19 => ⟨744, 208, 92, 6500000, 1041⟩
+  | 20 => ⟨716, 216, 96, 6500000, 932⟩
+  | 21 => ⟨804, 264, 120, 6500000, 1068⟩
+  | 22 => ⟨958, 338, 151, 9500000, 1340⟩
+  | 23 => ⟨369, 110, 51, 6500000, 1979⟩
+  | 24 => ⟨413, 122, 57, 6500000, 2035⟩
+  | 25 => ⟨384, 120, 55, 6500000, 2004⟩
+  | 26 => ⟨392, 148, 68, 6500000, 2040⟩
+  | 27 => ⟨1004, 280, 134, 6500000, 2963⟩
+  | 28 => ⟨520, 160, 72, 6500000, 2372⟩
+  | 29 => ⟨500, 168, 82, 6500000, 2378⟩
+  | 30 => ⟨370, 116, 54, 6500000, 1658⟩
+  | 31 => ⟨410, 124, 61, 6500000, 734⟩
+  | 32 => ⟨1056, 298, 137, 7500000, 2244⟩
+  | 33 => ⟨492, 151, 74, 6500000, 643⟩
+  | _ => ⟨492, 186, 84, 6500000, 678⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
-  else (350, 118, 54, 4000000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (533, 151, 67, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (520, 168, 82, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (305, 108, 49, 4000000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (299, 108, 49, 4000000)
+  else if d = 8 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (299, 113, 49, 4000000)
+  else (305, 100, 47, 4000000)
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d ≤ 5 then (535, 152, 69, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 7 then (509, 178, 79, 6500000)
-  else (350, 118, 54, 4000000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (1056, 298, 137, 7500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (744, 216, 96, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (804, 264, 120, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (958, 338, 151, 9500000)
+  else if d = 8 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (500, 186, 84, 6500000)
+  else (413, 124, 61, 6500000)
 
-/-- Exact lower bound on `λ = H - ∑ [ν_α - e_α - 2]_+` when `k = b + m` (`mLo ≤ m ≤ mHi`):
-- For `r = 2`: `H ≥ (b + m)d - 2` and `poleSave ≤ m(d - 1)` give `λ ≥ b*d + mLo - 2`
-  (subsuming the `d = 7` kink automatically!).
-- For `r ≥ 3`: `H ≥ (b + m)d - r` and `poleSave ≤ m(d + r - 3)` give `λ ≥ b*d - r - (r - 3)*mHi`. -/
-def lamStartExact (d r mLo mHi : Nat) : Nat :=
-  if r = 2 then b7014 * d + mLo - 2
+/-- The bounded parameter λ allows the unused pole budget mHi - m.
+For r = 2 it reaches b*d + mHi - 2. For r ≥ 3 use the unshifted lower bound. -/
+def lamStartExact (d r _mLo mHi : Nat) : Nat :=
+  if r = 2 then b7014 * d + mHi - 2
   else b7014 * d - (r + (r - 3) * mHi)
-
-def nmin (a b : Nat) : Nat := if Nat.ble a b then a else b
-def nmax (a b : Nat) : Nat := if Nat.ble a b then b else a
-
-/-- Pure-`Nat` stats `(triCount, triDegreeSum, triIndexSum, triDegSqSum)` for `t = w`. -/
-def statsWU (D w u : Nat) : Nat × Nat × Nat × Nat :=
-  let rec loopI (e w : Nat) : Nat → Nat → Nat → Nat × Nat
-    | 0, ac, ai => (ac, ai)
-    | i + 1, ac, ai =>
-      let m := nmin (e - i) (w - 2 * i)
-      loopI e w i (ac + (m + 1)) (ai + (m * (m + 1) / 2 + 2 * i * (m + 1)))
-  let rec loopQ : Nat → Nat → Nat → Nat → Nat → Nat × Nat × Nat × Nat
-    | 0, ac, ad, ai, aj => (ac, ad, ai, aj)
-    | q + 1, ac, ad, ai, aj =>
-      let e := nmin q w
-      let iMax := nmin e (nmin (w / 2) u)
-      let (lc, li) := loopI e w (iMax + 1) 0 0
-      loopQ q (ac + lc) (ad + q * lc) (ai + li) (aj + q * q * lc)
-  loopQ (D + 1) 0 0 0 0
-
-/-! ### 2. Balanced Binary Tree (`BTree`, Depth 9 = 512 Leaves) -/
-
-inductive BTree (α : Type) where
-  | leaf : α → BTree α
-  | node : BTree α → BTree α → BTree α
-  deriving DecidableEq
-
-def BTree.mkConst {α : Type} (v : α) : Nat → BTree α
-  | 0 => .leaf v
-  | d + 1 => let t := BTree.mkConst v d; .node t t
-
-def BTree.get {α : Type} (defVal : α) : Nat → BTree α → Nat → α
-  | 0, .leaf v, _ => v
-  | d + 1, .node l r, idx =>
-    let half := 1 <<< d
-    if Nat.ble half idx then r.get defVal d (idx - half) else l.get defVal d idx
-  | _, _, _ => defVal
-
-def BTree.addAt : Nat → BTree Int → Nat → Int → BTree Int
-  | 0, .leaf v, 0, δ => .leaf (v + δ)
-  | d + 1, .node l r, idx, δ =>
-    let half := 1 <<< d
-    if Nat.ble half idx then .node l (r.addAt d (idx - half) δ) else .node (l.addAt d idx δ) r
-  | _, t, _, _ => t
-
-def BTree.ofList {α : Type} (defVal : α) : Nat → List α → BTree α
-  | 0, x :: _ => .leaf x
-  | 0, [] => .leaf defVal
-  | d + 1, xs =>
-    let half := 1 <<< d
-    let l := xs.take half
-    let r := xs.drop half
-    .node (BTree.ofList defVal d l) (BTree.ofList defVal d r)
-
-def BTree.toList {α : Type} : BTree α → List α
-  | .leaf v => [v]
-  | .node l r => l.toList ++ r.toList
-
-/-! ### 3. Difference-Array Rank Tables (`buildWUTables`) -/
-
-def TDEPTH : Nat := 9 -- 2^9 = 512 = SMAX
-
-def addDiff (t : BTree Int) (idx : Nat) (δ : Int) : BTree Int :=
-  if Nat.ble 512 idx then t else t.addAt TDEPTH idx δ
-
-def stride2List (xs : List Int) : List Int :=
-  let rec go : List Int → Int → Int → List Int
-    | [], _, _ => []
-    | x :: rest, a, b =>
-      let cur := a + x
-      cur :: go rest b cur
-  go xs 0 0
-
-def stride3List (xs : List Int) : List Int :=
-  let rec go : List Int → Int → Int → Int → List Int
-    | [], _, _, _ => []
-    | x :: rest, a, b, c =>
-      let cur := a + x
-      cur :: go rest b c cur
-  go xs 0 0 0
-
-def zipAdd (xs ys : List Int) : List Int :=
-  match xs, ys with
-  | x :: xr, y :: yr => (x + y) :: zipAdd xr yr
-  | _, _ => []
-
-def prefSumZ (xs : List Int) : List Int :=
-  let rec go : List Int → Int → List Int
-    | [], _ => []
-    | x :: rest, acc =>
-      let acc' := acc + x
-      acc' :: go rest acc'
-  go xs 0
-
-/-- Builds `(baseTree, tailTree)` of depth 9 (`Nat` trees):
-- `baseTree.get 0 9 S = ∑_{q < w} triLayerRank S q w w u` for `S < 512`,
-- `tailTree.get 0 9 S = ∑_{m ≤ S} triLayerRank m w w w u` for `S < 512`. -/
-def buildWUTables (w u : Nat) : BTree Nat × BTree Nat :=
-  let rec loopA (q : Nat) : Nat → BTree Int → BTree Int → BTree Int × BTree Int
-    | 0, h2, h3 => (h2, h3)
-    | a + 1, h2, h3 =>
-      let r := nmin a (nmin (w - a) u)
-      let z := if Nat.ble w (q + r) then nmin (q + r - w + 1) (r + 1) else 0
-      let h2' :=
-        if z == 0 then h2
-        else
-          let t2 := q + 2 * a + 1 - w - r
-          addDiff (addDiff h2 t2 1) (t2 + 2 * z) (-1)
-      let h3' :=
-        if Nat.ble z r then
-          let t3 := 2 * (a - r) + 1
-          addDiff (addDiff h3 (t3 + 3 * z) 1) (t3 + 3 * (r + 1)) (-1)
-        else h3
-      loopA q a h2' h3'
-  let rec loopQ : Nat → BTree Int → BTree Int → BTree Int × BTree Int
-    | 0, h2, h3 => (h2, h3)
-    | q + 1, h2, h3 =>
-      let (h2', h3') := loopA q (q + 1) h2 h3
-      loopQ q h2' h3'
-  let emptyT := BTree.mkConst (0 : Int) TDEPTH
-  let (bh2, bh3) := loopQ w emptyT emptyT
-  let baseRaw := zipAdd (stride2List bh2.toList) (stride3List bh3.toList)
-  let baseN := (prefSumZ (prefSumZ baseRaw)).map Int.toNat
-  let rec loopTail : Nat → BTree Int → BTree Int
-    | 0, th2 => th2
-    | a + 1, th2 =>
-      let r := nmin a (nmin (w - a) u)
-      let t2 := 2 * a + 1 - r
-      loopTail a (addDiff (addDiff th2 t2 1) (t2 + 2 * (r + 1)) (-1))
-  let th2 := loopTail (w + 1) emptyT
-  let tailRaw := stride2List th2.toList
-  let tailN := (prefSumZ (prefSumZ (prefSumZ tailRaw))).map Int.toNat
-  (BTree.ofList 0 TDEPTH baseN, BTree.ofList 0 TDEPTH tailN)
-
-/-- Process the top `count` layers of the difference arrays before checking the rest.
-Factoring the largest rank tables this way bounds peak kernel memory. -/
-def upperLayers (w u cut : Nat) : Nat → BTree Int → BTree Int → BTree Int × BTree Int
-  | 0, a, b => (a, b)
-  | n + 1, a, b =>
-    let ab := buildWUTables.loopA w u (cut + n) (cut + n + 1) a b
-    upperLayers w u cut n ab.1 ab.2
-
-theorem loopQ_split (w u cut count : Nat) (a b : BTree Int) :
-    buildWUTables.loopQ w u (cut + count) a b =
-      let ab := upperLayers w u cut count a b
-      buildWUTables.loopQ w u cut ab.1 ab.2 := by
-  induction count generalizing a b with
-  | zero => rfl
-  | succ n ih =>
-    rw [Nat.add_succ, buildWUTables.loopQ, upperLayers]
-    exact ih _ _
-
-def rankFromTables (baseT tailT : BTree Nat) (D w S : Nat) : Nat :=
-  let span := D + 1 - w
-  let bVal := baseT.get 0 TDEPTH S
-  let tVal := tailT.get 0 TDEPTH S
-  let subVal := if Nat.ble span S then tailT.get 0 TDEPTH (S - span) else 0
-  bVal + tVal - subVal
 
 /-! ### 4. Multi-Bank Interval Checker (Supporting Line + Index-2 Bonus `1` and `2`) -/
 

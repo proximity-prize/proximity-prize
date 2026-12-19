@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 
 /-!
-The one-block input for heights 1 through 975 at 179205 agreements.
+The one-block input for heights 1 through 975 at 179157 agreements.
 The labels stay indexed by their original slopes. Their seed coordinates
 are the embedded differences from the shift of the model.
 -/
@@ -23,8 +23,8 @@ open scoped Polynomial BigOperators Classical
 /-- Incidence hypotheses for the low window. Each witness can have extra hits. -/
 structure Messages6979 (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Prop where
   distinct : Set.InjOn s (Γ : Set K)
-  degree : ∀ γ ∈ Γ, (s γ).natDegree ≤ 132550
-  hits : ∀ γ ∈ Γ, ∃ B : Finset I, 179205 ≤ B.card ∧
+  degree : ∀ γ ∈ Γ, (s γ).natDegree ≤ 132505
+  hits : ∀ γ ∈ Γ, ∃ B : Finset I, 179157 ≤ B.card ∧
     ∀ i ∈ B, (s γ).eval (node i) = w i
 
 theorem Messages6979.mono {w Γ s} (h : Messages6979 w Γ s)
@@ -38,7 +38,7 @@ theorem Messages6979.extend_injective {w Γ s} (h : Messages6979 w Γ s) :
 
 section Family
 variable {u : P1.Words} {del : Finset I} {Γ : Finset K}
-variable (M : P1.ModelAt 34805 u del) (F : P1.FamilyAt 179205 M Γ)
+variable (M : P1.ModelAt 34901 u del) (F : P1.FamilyAt 179157 M Γ)
 
 /-- The bound is valid even if a marked scalar is zero. -/
 theorem scalar_degree (γ : K) (hγ : γ ∈ Γ) :
@@ -114,7 +114,7 @@ chosen support is sufficient for a hit but is not required. -/
 theorem Messages6979.equal_sites {w Γ s} (h : Messages6979 w Γ s)
     {a b : K} (ha : a ∈ Γ) (hb : b ∈ Γ) (ne : a ≠ b) (T : Finset I)
     (agree : ∀ i ∈ T, (s a).eval (node i) = (s b).eval (node i)) :
-    T.card ≤ 132550 := by
+    T.card ≤ 132505 := by
   have nz : s a - s b ≠ 0 := sub_ne_zero.mpr fun e => ne (h.distinct ha hb e)
   refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
     (s a - s b) nz T ?_).trans ((natDegree_sub_le _ _).trans
@@ -127,7 +127,7 @@ abbrev commonHits (w : I → K) (Γ : Finset K) (s : K → Polynomial K) : Finse
   univ.filter fun i => ∀ γ ∈ Γ, (s γ).eval (node i) = w i
 
 theorem Messages6979.common_le {w Γ s} (h : Messages6979 w Γ s) (many : 1 < Γ.card) :
-    (commonHits w Γ s).card ≤ 132550 := by
+    (commonHits w Γ s).card ≤ 132505 := by
   obtain ⟨a, ha, b, hb, ne⟩ := one_lt_card.mp many
   apply h.equal_sites ha hb ne
   intro i hi
@@ -143,17 +143,17 @@ theorem weighted_site {w Γ s} (h : Messages6979 w Γ s) (many : 1 < Γ.card)
     let total := ∑ γ ∈ Γ, weight γ
     let occ := fun i : I => ∑ γ ∈ Γ.filter (fun γ => (s γ).eval (node i) = w i), weight γ
     ∃ i : I, (∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i) ∧
-      (179205 - r) * total ≤ (262144 - r) * occ i ∧
-      179205 * (132616 - r) * total ≤ 132616 * 262144 * occ i := by
+      (179157 - r) * total ≤ (262144 - r) * occ i ∧
+      179157 * (132616 - r) * total ≤ 132616 * 262144 * occ i := by
   intro r total occ
   let B := commonHits w Γ s
   let J := univ \ B
-  have hr : r ≤ 132550 := h.common_le many
+  have hr : r ≤ 132505 := h.common_le many
   have size : J.card = 262144 - r := by
     change (univ \ B).card = 262144 - B.card
     rw [card_sdiff_of_subset (subset_univ B), card_univ, IRSProfile.card_index]
   have row (γ : K) (hγ : γ ∈ Γ) :
-      179205 - r ≤ (J.filter fun i => (s γ).eval (node i) = w i).card := by
+      179157 - r ≤ (J.filter fun i => (s γ).eval (node i) = w i).card := by
     obtain ⟨T, ht, hits⟩ := h.hits γ hγ
     have sub : T \ B ⊆ J.filter (fun i => (s γ).eval (node i) = w i) := by
       intro i hi
@@ -162,14 +162,14 @@ theorem weighted_site {w Γ s} (h : Messages6979 w Γ s) (many : 1 < Γ.card)
     have common : (T ∩ B).card ≤ r :=
       card_le_card (show T ∩ B ⊆ B from fun _ hi => (mem_inter.mp hi).2)
     have split := card_sdiff_add_card_inter T B
-    exact le_trans (by omega : 179205 - r ≤ (T \ B).card) (card_le_card sub)
+    exact le_trans (by omega : 179157 - r ≤ (T \ B).card) (card_le_card sub)
   obtain ⟨i, hi, best⟩ := Finset.exists_max_image J occ (Finset.card_pos.mp (by omega))
   have miss : ∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i := by
     by_contra! fixed
     exact (mem_sdiff.mp hi).2 (mem_filter.mpr ⟨mem_univ _, fixed⟩)
-  have raw : (179205 - r) * total ≤ (262144 - r) * occ i := by
+  have raw : (179157 - r) * total ≤ (262144 - r) * occ i := by
     calc
-      _ = ∑ γ ∈ Γ, (179205 - r) * weight γ := by simp only [total, Finset.mul_sum]
+      _ = ∑ γ ∈ Γ, (179157 - r) * weight γ := by simp only [total, Finset.mul_sum]
       _ ≤ ∑ γ ∈ Γ, ∑ _j ∈ J.filter (fun j => (s γ).eval (node j) = w j), weight γ := by
         refine sum_le_sum fun γ hγ => ?_
         rw [sum_const, smul_eq_mul]
@@ -180,38 +180,38 @@ theorem weighted_site {w Γ s} (h : Messages6979 w Γ s) (many : 1 < Γ.card)
       _ ≤ ∑ _j ∈ J, occ i := sum_le_sum best
       _ = (262144 - r) * occ i := by rw [sum_const, smul_eq_mul, size]
   refine ⟨i, miss, raw, ?_⟩
-  have scale : 179205 * (132616 - r) ≤ 132616 * (179205 - r) := by omega
+  have scale : 179157 * (132616 - r) ≤ 132616 * (179157 - r) := by omega
   calc
-    _ ≤ 132616 * (179205 - r) * total := Nat.mul_le_mul_right _ scale
-    _ = 132616 * ((179205 - r) * total) := Nat.mul_assoc _ _ _
+    _ ≤ 132616 * (179157 - r) * total := Nat.mul_le_mul_right _ scale
+    _ = 132616 * ((179157 - r) * total) := Nat.mul_assoc _ _ _
     _ ≤ 132616 * (262144 * occ i) := Nat.mul_le_mul_left _
       (raw.trans (Nat.mul_le_mul_right _ (Nat.sub_le _ _)))
     _ = _ := (Nat.mul_assoc _ _ _).symm
 
-/-- Fix one label b. Each other label hits at least 46655 of the at most
-82939 sites missed by b. Each such site contributes at most d. -/
+/-- Fix one label b. Each other label hits at least 46652 of the at most
+82987 sites missed by b. Each such site contributes at most d. -/
 theorem section_capacity_79 {w Γ s} (h : Messages6979 w Γ s) (d : ℕ)
     (sections : ∀ i : I, (∃ γ ∈ Γ, (s γ).eval (node i) ≠ w i) →
       (Γ.filter fun γ => (s γ).eval (node i) = w i).card ≤ d) :
-    46655 * Γ.card ≤ 82939 * d + 46655 := by
+    46652 * Γ.card ≤ 82987 * d + 46652 := by
   classical
   by_cases small : Γ.card ≤ 1
   · omega
   obtain ⟨b, hb⟩ := Finset.card_pos.mp (by omega : 0 < Γ.card)
   let hits (a : K) := univ.filter fun i : I => (s a).eval (node i) = w i
   let misses := univ \ hits b
-  have many (a : K) (ha : a ∈ Γ) : 179205 ≤ (hits a).card := by
+  have many (a : K) (ha : a ∈ Γ) : 179157 ≤ (hits a).card := by
     obtain ⟨B, hB, he⟩ := h.hits a ha
     exact hB.trans (card_le_card fun i hi => mem_filter.mpr ⟨mem_univ _, he i hi⟩)
-  have few : misses.card ≤ 82939 := by
+  have few : misses.card ≤ 82987 := by
     dsimp only [misses]
     rw [card_sdiff_of_subset (subset_univ (hits b)), card_univ, IRSProfile.card_index]
     have := many b hb
     omega
   have row (a : K) (ha : a ∈ Γ.erase b) :
-      46655 ≤ (misses.filter fun i => i ∈ hits a).card := by
+      46652 ≤ (misses.filter fun i => i ∈ hits a).card := by
     have ha' := mem_of_mem_erase ha
-    have overlap : (hits a ∩ hits b).card ≤ 132550 := by
+    have overlap : (hits a ∩ hits b).card ≤ 132505 := by
       apply h.equal_sites ha' hb (ne_of_mem_erase ha)
       intro i hi
       have ea : (s a).eval (node i) = w i := (mem_filter.mp (mem_inter.mp hi).1).2
@@ -232,9 +232,9 @@ theorem section_capacity_79 {w Γ s} (h : Messages6979 w Γ s) (d : ℕ)
     intro a ha
     obtain ⟨ha, hit⟩ := mem_filter.mp ha
     exact mem_filter.mpr ⟨mem_of_mem_erase ha, (mem_filter.mp hit).2⟩
-  have bound : (Γ.card - 1) * 46655 ≤ 82939 * d := by
+  have bound : (Γ.card - 1) * 46652 ≤ 82987 * d := by
     calc
-      _ = ∑ _a ∈ Γ.erase b, (46655 : ℕ) := by
+      _ = ∑ _a ∈ Γ.erase b, (46652 : ℕ) := by
         rw [sum_const, smul_eq_mul, card_erase_of_mem hb]
       _ ≤ ∑ a ∈ Γ.erase b, (misses.filter fun i => i ∈ hits a).card := sum_le_sum row
       _ = ∑ i ∈ misses, ((Γ.erase b).filter fun a => i ∈ hits a).card := by
@@ -242,20 +242,20 @@ theorem section_capacity_79 {w Γ s} (h : Messages6979 w Γ s) (d : ℕ)
         rw [Finset.sum_comm]
       _ ≤ ∑ _i ∈ misses, d := sum_le_sum col
       _ = misses.card * d := by rw [sum_const, smul_eq_mul]
-      _ ≤ 82939 * d := Nat.mul_le_mul_right d few
+      _ ≤ 82987 * d := Nat.mul_le_mul_right d few
   omega
 
 /-- One may also give the section bounds off any prescribed common set. -/
 theorem off_common_capacity {w Γ s} (h : Messages6979 w Γ s) (d : ℕ)
     (B : Finset I) (fixed : ∀ i ∈ B, ∀ γ ∈ Γ, (s γ).eval (node i) = w i)
     (cap : ∀ i ∉ B, (Γ.filter fun γ => (s γ).eval (node i) = w i).card ≤ d) :
-    46655 * Γ.card ≤ 82939 * d + 46655 := by
+    46652 * Γ.card ≤ 82987 * d + 46652 := by
   apply section_capacity_79 h d
   rintro i ⟨γ, hγ, miss⟩
   exact cap i (fun hi => miss (fixed i hi γ hγ))
 
 theorem curve_capacity_79 {w Γ s d} (h : Messages6979 w Γ s)
-    (hc : CurveSections Γ s d) : 46655 * Γ.card ≤ 82939 * d + 46655 :=
+    (hc : CurveSections Γ s d) : 46652 * Γ.card ≤ 82987 * d + 46652 :=
   section_capacity_79 h d (fun i => hc (node i) (w i))
 
 theorem curve_capacity_integral_79 {w Γ s d} (h : Messages6979 w Γ s)
@@ -340,8 +340,8 @@ theorem reindex {w Γ s} (h : Messages6979 w Γ s) (P : PoleData Γ s)
 
 /-- As a set of shifted slopes, every subfamily has the same cardinality,
 scalar incidences and pole data. Its seed map is just coefficient inclusion. -/
-theorem shifted_incidence {u del Γ} (M : P1.ModelAt 34805 u del)
-    (F : P1.FamilyAt 179205 M Γ) (P : PoleData Γ F.scalar)
+theorem shifted_incidence {u del Γ} (M : P1.ModelAt 34901 u del)
+    (F : P1.FamilyAt 179157 M Γ) (P : PoleData Γ F.scalar)
     (seeds : P.z = (fun γ => embed (M.label γ))) (hi : M.overhead ≤ 975)
     {Δ : Finset K} (sub : Δ ⊆ Γ) :
     (Δ.image M.label).card = Δ.card ∧
@@ -447,7 +447,7 @@ end Residues
 
 section Input
 variable {u : P1.Words} {del : Finset I} {Γ : Finset K}
-variable (M : P1.ModelAt 34805 u del) (F : P1.FamilyAt 179205 M Γ)
+variable (M : P1.ModelAt 34901 u del) (F : P1.FamilyAt 179157 M Γ)
 
 /-- Common input to the two low sources. The last clause uses the support
 of the original mark, so no new choice of hits is needed for the quotient. -/
@@ -459,7 +459,7 @@ theorem low_input (lo : 1 ≤ M.overhead) (hi : M.overhead ≤ 975) :
         R.natDegree < P.H.natDegree ∧
         P.H ∣ multiplier P γ * R + C (P.z γ) * P.q ∧
         T.natDegree ≤ 131071 ∧ extend (F.scalar γ) = P.H * T + R ∧
-        179205 ≤ (F.mark γ hγ).bad.support.card ∧
+        179157 ≤ (F.mark γ hγ).bad.support.card ∧
         ∀ i ∈ (F.mark γ hγ).bad.support,
           (P.H * T + R).eval (embed (node i)) = embed (M.word i) := by
   obtain ⟨P, deg, div, labels, _⟩ := pole_of_family M F lo hi

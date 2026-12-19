@@ -8,20 +8,11 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.24 Bits (`Anchor25QCertCore.lean`)
+# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.29 Bits (`Anchor25QCertCore.lean`)
 
-Provides the multi-bank certificate verification kernel for KoalaBear `70.24`
-(`T = 179,205`, `H = 34,805`, `aMax = 398`) across both ranges:
-- **LO (`976 ≤ m ≤ 2600`)**: `1 ≤ h ≤ 3`, `2*h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`
-  (100% supporting-line, ZERO bonus, ZERO kink; Tier A ≤ `(350, 118, 54, 4000000)`,
-   Tier B2 ≤ `(509, 178, 79, 6500000)`, Tier B1 ≤ `(535, 152, 69, 6500000)`).
-- **HI (`2601 ≤ m ≤ 3623`)**: `1 ≤ h ≤ 4`, `2*h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,490,000`
-  (Tier A ≤ `(350, 118, 54, 4000000)` with ZERO bonus; Tier B2 ≤ `(509, 178, 79, 6500000)`;
-   Tier B1 `d ≤ 5` ≤ `(535, 152, 69, 6500000)`, with Theorem `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`).
-
-Uses a compact 26-bank pool (24 distinct `(w, u)` pairs) with balanced binary trees `BTree`
-of depth 9 (512 leaves, `SMAX = 512`) and compositional per-leaf table/stat caching so every
-leaf module verifies in seconds with low RSS under `leanchecker`.
+Provides the multi-bank certificate verification kernel for KoalaBear `70.29`
+(`T = 179,157`, `H = 34,901`, `aMax = 398`) across both ranges:
+The two ranges use the caps in `tierBankLo` and `tierBankHi`.
 -/
 
 namespace Koala7000.Anchor25QCert
@@ -221,13 +212,13 @@ private lemma addDiff_balanced {t : BTree ℤ} (ht : t.Balanced TDEPTH) (idx : �
   · exact BTree.balanced_addAt ht idx δ
 
 private lemma get_addDiff {t : BTree ℤ} (ht : t.Balanced TDEPTH) (idx j : ℕ) (δ : ℤ)
-    (hj : j < 512) :
+    (hj : j < 1024) :
     (addDiff t idx δ).get 0 TDEPTH j = t.get 0 TDEPTH j + if j = idx then δ else 0 := by
   unfold addDiff; rw [ble_eq_ite]
-  by_cases hge : 512 ≤ idx
+  by_cases hge : 1024 ≤ idx
   · rw [if_pos hge, if_neg (by omega), add_zero]
   · rw [if_neg hge]
-    exact BTree.get_addAt ht idx j δ (by change idx < 2 ^ 9; omega) (by change j < 2 ^ 9; omega)
+    exact BTree.get_addAt ht idx j δ (by change idx < 2 ^ 10; omega) (by change j < 2 ^ 10; omega)
 
 private lemma stride2List_length (xs : List ℤ) : (stride2List xs).length = xs.length := by
   unfold stride2List
@@ -509,20 +500,20 @@ private lemma triLayerRank_zero_layer (w u : ℕ) : triLayerRank 0 w w w u = 0 :
   apply Finset.sum_eq_zero; intro i hi
   rw [Finset.mem_range] at ha hi; omega
 
-/-- Master equivalence: for ANY `w ≤ D` and `S < 512`, `rankFromTables` equals `triRank`. -/
-theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512) :
+/-- Master equivalence: for ANY `w ≤ D` and `S < 1024`, `rankFromTables` equals `triRank`. -/
+theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024) :
     rankFromTables (buildWUTables w u).1 (buildWUTables w u).2 D w S = triRank S D w w u := by
   have hA_spec : ∀ q m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → q < w → m ≤ q + 1 →
       (buildWUTables.loopA w u q m h2 h3).1.Balanced TDEPTH ∧
       (buildWUTables.loopA w u q m h2 h3).2.Balanced TDEPTH ∧
-      (∀ j < 512, (buildWUTables.loopA w u q m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
+      (∀ j < 1024, (buildWUTables.loopA w u q m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
           if z = 0 then 0 else
             let t2 := q + 2 * a + 1 - w - r
             (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * z then (-1 : ℤ) else 0)) ∧
-      (∀ j < 512, (buildWUTables.loopA w u q m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
+      (∀ j < 1024, (buildWUTables.loopA w u q m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
@@ -582,14 +573,14 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
   have hQ_spec : ∀ m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → m ≤ w →
       (buildWUTables.loopQ w u m h2 h3).1.Balanced TDEPTH ∧
       (buildWUTables.loopQ w u m h2 h3).2.Balanced TDEPTH ∧
-      (∀ j < 512, (buildWUTables.loopQ w u m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
+      (∀ j < 1024, (buildWUTables.loopQ w u m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
         ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
           if z = 0 then 0 else
             let t2 := q + 2 * a + 1 - w - r
             (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * z then (-1 : ℤ) else 0)) ∧
-      (∀ j < 512, (buildWUTables.loopQ w u m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
+      (∀ j < 1024, (buildWUTables.loopQ w u m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
         ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
@@ -610,7 +601,7 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
       · rw [Finset.sum_range_succ, hG2 j hj, hgA2 j hj]; ring
   have hTail_spec : ∀ m th2, th2.Balanced TDEPTH → m ≤ w + 1 →
       (buildWUTables.loopTail w u m th2).Balanced TDEPTH ∧
-      (∀ j < 512, (buildWUTables.loopTail w u m th2).get 0 TDEPTH j = th2.get 0 TDEPTH j +
+      (∀ j < 1024, (buildWUTables.loopTail w u m th2).get 0 TDEPTH j = th2.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let t2 := 2 * a + 1 - r
@@ -636,21 +627,21 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
   set bh2 := (buildWUTables.loopQ w u w emptyT emptyT).1
   set bh3 := (buildWUTables.loopQ w u w emptyT emptyT).2
   set th2 := buildWUTables.loopTail w u (w + 1) emptyT
-  have hlen_bh2 : bh2.toList.length = 512 := by simpa [TDEPTH] using BTree.toList_length hbh2_bal
-  have hlen_bh3 : bh3.toList.length = 512 := by simpa [TDEPTH] using BTree.toList_length hbh3_bal
-  have hlen_th2 : th2.toList.length = 512 := by simpa [TDEPTH] using BTree.toList_length hth2_bal
-  have hlen_baseRaw : (zipAdd (stride2List bh2.toList) (stride3List bh3.toList)).length = 512 := by
+  have hlen_bh2 : bh2.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hbh2_bal
+  have hlen_bh3 : bh3.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hbh3_bal
+  have hlen_th2 : th2.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hth2_bal
+  have hlen_baseRaw : (zipAdd (stride2List bh2.toList) (stride3List bh3.toList)).length = 1024 := by
     rw [zipAdd_length _ _ (by rw [stride2List_length, stride3List_length, hlen_bh2, hlen_bh3]),
       stride2List_length, hlen_bh2]
-  have hlen_baseN : ((prefSumZ (prefSumZ (zipAdd (stride2List bh2.toList) (stride3List bh3.toList)))).map Int.toNat).length = 512 := by
+  have hlen_baseN : ((prefSumZ (prefSumZ (zipAdd (stride2List bh2.toList) (stride3List bh3.toList)))).map Int.toNat).length = 1024 := by
     rw [List.length_map, prefSumZ_length, prefSumZ_length, hlen_baseRaw]
-  have hlen_tailN : ((prefSumZ (prefSumZ (prefSumZ (stride2List th2.toList)))).map Int.toNat).length = 512 := by
+  have hlen_tailN : ((prefSumZ (prefSumZ (prefSumZ (stride2List th2.toList)))).map Int.toNat).length = 1024 := by
     rw [List.length_map, prefSumZ_length, prefSumZ_length, prefSumZ_length, stride2List_length, hlen_th2]
-  have hBase_val : ∀ k < 512,
+  have hBase_val : ∀ k < 1024,
       (BTree.ofList 0 TDEPTH ((prefSumZ (prefSumZ (zipAdd (stride2List bh2.toList) (stride3List bh3.toList)))).map Int.toNat)).get 0 TDEPTH k =
       ∑ q ∈ Finset.range w, triLayerRank k q w w u := by
     intro k hk
-    rw [BTree.get_ofList 0 TDEPTH _ k (by change k < 2 ^ 9; omega) (by rw [hlen_baseN]; exact hk)]
+    rw [BTree.get_ofList 0 TDEPTH _ k (by change k < 2 ^ 10; omega) (by rw [hlen_baseN]; exact hk)]
     rw [List.getElem_map]
     set baseRaw := zipAdd (stride2List bh2.toList) (stride3List bh3.toList)
     have hpref2 : (prefSumZ (prefSumZ baseRaw))[k]'(by rw [prefSumZ_length, prefSumZ_length, hlen_baseRaw]; exact hk) =
@@ -659,9 +650,9 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
       have h1 : ∀ m ∈ Finset.range (k + 1),
           (prefSumZ baseRaw).getD m 0 = ∑ j ∈ Finset.range (m + 1), baseRaw.getD j 0 := by
         intro m hm
-        have hm512 : m < (prefSumZ baseRaw).length := by
+        have hm1024 : m < (prefSumZ baseRaw).length := by
           rw [prefSumZ_length, hlen_baseRaw]; rw [Finset.mem_range] at hm; omega
-        rw [List.getD_eq_getElem _ _ hm512, getElem_prefSumZ baseRaw m (by rw [hlen_baseRaw]; rw [Finset.mem_range] at hm; omega)]
+        rw [List.getD_eq_getElem _ _ hm1024, getElem_prefSumZ baseRaw m (by rw [hlen_baseRaw]; rw [Finset.mem_range] at hm; omega)]
       rw [Finset.sum_congr rfl h1, double_pref_eq]
     rw [hpref2]
     have hraw_j : ∀ j ∈ Finset.range (k + 1),
@@ -677,11 +668,11 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
             if t3 + 3 * z ≤ j ∧ j < t3 + 3 * (r + 1) ∧ (j - t3) % 3 = 0 then 1 else 0
           else 0) := by
       intro j hj
-      have hj512 : j < 512 := by rw [Finset.mem_range] at hj; omega
-      rw [List.getD_eq_getElem _ _ (by rw [hlen_baseRaw]; exact hj512)]
-      rw [getElem_zipAdd _ _ (by rw [stride2List_length, stride3List_length, hlen_bh2, hlen_bh3]) j (by rw [stride2List_length, hlen_bh2]; exact hj512)]
-      rw [getElem_stride2List bh2.toList j (by rw [hlen_bh2]; exact hj512),
-        getElem_stride3List bh3.toList j (by rw [hlen_bh3]; exact hj512)]
+      have hj1024 : j < 1024 := by rw [Finset.mem_range] at hj; omega
+      rw [List.getD_eq_getElem _ _ (by rw [hlen_baseRaw]; exact hj1024)]
+      rw [getElem_zipAdd _ _ (by rw [stride2List_length, stride3List_length, hlen_bh2, hlen_bh3]) j (by rw [stride2List_length, hlen_bh2]; exact hj1024)]
+      rw [getElem_stride2List bh2.toList j (by rw [hlen_bh2]; exact hj1024),
+        getElem_stride3List bh3.toList j (by rw [hlen_bh3]; exact hj1024)]
       have h2_eq :
           ∑ m ∈ (Finset.range (j + 1)).filter (fun m => m % 2 = j % 2), bh2.toList.getD m 0 =
           ∑ q ∈ Finset.range w, ∑ a ∈ Finset.range (q + 1),
@@ -699,10 +690,10 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
                 let t2 := q + 2 * a + 1 - w - r
                 (if m = t2 then (1 : ℤ) else 0) + (if m = t2 + 2 * z then (-1 : ℤ) else 0) := by
           intro m hm
-          have hm512 : m < 512 := by rw [Finset.mem_filter, Finset.mem_range] at hm; omega
-          rw [List.getD_eq_getElem _ _ (by rw [hlen_bh2]; exact hm512),
-            BTree.getElem_toList 0 hbh2_bal m (by change m < 2 ^ 9; omega), hbh2_get m hm512,
-            BTree.get_mkConst 0 0 TDEPTH m (by change m < 2 ^ 9; omega), zero_add]
+          have hm1024 : m < 1024 := by rw [Finset.mem_filter, Finset.mem_range] at hm; omega
+          rw [List.getD_eq_getElem _ _ (by rw [hlen_bh2]; exact hm1024),
+            BTree.getElem_toList 0 hbh2_bal m (by change m < 2 ^ 10; omega), hbh2_get m hm1024,
+            BTree.get_mkConst 0 0 TDEPTH m (by change m < 2 ^ 10; omega), zero_add]
         rw [Finset.sum_congr rfl hm_val, Finset.sum_comm]
         refine Finset.sum_congr rfl fun q _ => ?_
         rw [Finset.sum_comm]
@@ -732,10 +723,10 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
                 (if m = t3 + 3 * z then (1 : ℤ) else 0) + (if m = t3 + 3 * (r + 1) then (-1 : ℤ) else 0)
               else 0 := by
           intro m hm
-          have hm512 : m < 512 := by rw [Finset.mem_filter, Finset.mem_range] at hm; omega
-          rw [List.getD_eq_getElem _ _ (by rw [hlen_bh3]; exact hm512),
-            BTree.getElem_toList 0 hbh3_bal m (by change m < 2 ^ 9; omega), hbh3_get m hm512,
-            BTree.get_mkConst 0 0 TDEPTH m (by change m < 2 ^ 9; omega), zero_add]
+          have hm1024 : m < 1024 := by rw [Finset.mem_filter, Finset.mem_range] at hm; omega
+          rw [List.getD_eq_getElem _ _ (by rw [hlen_bh3]; exact hm1024),
+            BTree.getElem_toList 0 hbh3_bal m (by change m < 2 ^ 10; omega), hbh3_get m hm1024,
+            BTree.get_mkConst 0 0 TDEPTH m (by change m < 2 ^ 10; omega), zero_add]
         rw [Finset.sum_congr rfl hm_val, Finset.sum_comm]
         refine Finset.sum_congr rfl fun q _ => ?_
         rw [Finset.sum_comm]
@@ -822,15 +813,15 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
         dsimp only [r]; push_cast; rfl
       simp only [hr_cast]
     rw [hZ_eq, Int.toNat_natCast]
-  have hTail_val : ∀ k < 512,
+  have hTail_val : ∀ k < 1024,
       (BTree.ofList 0 TDEPTH ((prefSumZ (prefSumZ (prefSumZ (stride2List th2.toList)))).map Int.toNat)).get 0 TDEPTH k =
       ∑ m ∈ Finset.range (k + 1), triLayerRank m w w w u := by
     intro k hk
-    rw [BTree.get_ofList 0 TDEPTH _ k (by change k < 2 ^ 9; omega) (by rw [hlen_tailN]; exact hk)]
+    rw [BTree.get_ofList 0 TDEPTH _ k (by change k < 2 ^ 10; omega) (by rw [hlen_tailN]; exact hk)]
     rw [List.getElem_map]
     set tailRaw := stride2List th2.toList
-    have hlen_tailRaw : tailRaw.length = 512 := by rw [stride2List_length, hlen_th2]
-    have hlayer_val : ∀ m (hm : m < 512),
+    have hlen_tailRaw : tailRaw.length = 1024 := by rw [stride2List_length, hlen_th2]
+    have hlayer_val : ∀ m (hm : m < 1024),
         (prefSumZ (prefSumZ tailRaw))[m]'(by rw [prefSumZ_length, prefSumZ_length, hlen_tailRaw]; exact hm) =
         (triLayerRank m w w w u : ℤ) := by
       intro m hm
@@ -838,9 +829,9 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
       have h1 : ∀ p ∈ Finset.range (m + 1),
           (prefSumZ tailRaw).getD p 0 = ∑ j ∈ Finset.range (p + 1), tailRaw.getD j 0 := by
         intro p hp
-        have hp512 : p < (prefSumZ tailRaw).length := by
+        have hp1024 : p < (prefSumZ tailRaw).length := by
           rw [prefSumZ_length, hlen_tailRaw]; rw [Finset.mem_range] at hp; omega
-        rw [List.getD_eq_getElem _ _ hp512, getElem_prefSumZ tailRaw p (by rw [hlen_tailRaw]; rw [Finset.mem_range] at hp; omega)]
+        rw [List.getD_eq_getElem _ _ hp1024, getElem_prefSumZ tailRaw p (by rw [hlen_tailRaw]; rw [Finset.mem_range] at hp; omega)]
       rw [Finset.sum_congr rfl h1, double_pref_eq]
       have hraw_j : ∀ j ∈ Finset.range (m + 1),
           tailRaw.getD j 0 =
@@ -849,9 +840,9 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
             let t2 := 2 * a + 1 - r
             if t2 ≤ j ∧ j < t2 + 2 * (r + 1) ∧ (j - t2) % 2 = 0 then (1 : ℤ) else 0 := by
         intro j hj
-        have hj512 : j < 512 := by rw [Finset.mem_range] at hj; omega
-        rw [List.getD_eq_getElem _ _ (by rw [hlen_tailRaw]; exact hj512)]
-        rw [getElem_stride2List th2.toList j (by rw [hlen_th2]; exact hj512)]
+        have hj1024 : j < 1024 := by rw [Finset.mem_range] at hj; omega
+        rw [List.getD_eq_getElem _ _ (by rw [hlen_tailRaw]; exact hj1024)]
+        rw [getElem_stride2List th2.toList j (by rw [hlen_th2]; exact hj1024)]
         have hm_val : ∀ p ∈ (Finset.range (j + 1)).filter (fun p => p % 2 = j % 2),
             th2.toList.getD p 0 =
             ∑ a ∈ Finset.range (w + 1),
@@ -859,10 +850,10 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
               let t2 := 2 * a + 1 - r
               (if p = t2 then (1 : ℤ) else 0) + (if p = t2 + 2 * (r + 1) then (-1 : ℤ) else 0) := by
           intro p hp
-          have hp512 : p < 512 := by rw [Finset.mem_filter, Finset.mem_range] at hp; omega
-          rw [List.getD_eq_getElem _ _ (by rw [hlen_th2]; exact hp512),
-            BTree.getElem_toList 0 hth2_bal p (by change p < 2 ^ 9; omega), hth2_get p hp512,
-            BTree.get_mkConst 0 0 TDEPTH p (by change p < 2 ^ 9; omega), zero_add]
+          have hp1024 : p < 1024 := by rw [Finset.mem_filter, Finset.mem_range] at hp; omega
+          rw [List.getD_eq_getElem _ _ (by rw [hlen_th2]; exact hp1024),
+            BTree.getElem_toList 0 hth2_bal p (by change p < 2 ^ 10; omega), hth2_get p hp1024,
+            BTree.get_mkConst 0 0 TDEPTH p (by change p < 2 ^ 10; omega), zero_add]
         rw [Finset.sum_congr rfl hm_val, Finset.sum_comm]
         refine Finset.sum_congr rfl fun a _ => stride2_indicator _ _ j
       rw [Finset.sum_congr rfl (fun j hj => by rw [hraw_j j hj, Finset.mul_sum]), Finset.sum_comm]
@@ -878,9 +869,9 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 512)
         ((∑ m ∈ Finset.range (k + 1), triLayerRank m w w w u : ℕ) : ℤ) := by
       push_cast
       refine Finset.sum_congr rfl fun m hm => ?_
-      have hm512 : m < 512 := by rw [Finset.mem_range] at hm; omega
-      rw [List.getD_eq_getElem _ _ (by rw [prefSumZ_length, prefSumZ_length, hlen_tailRaw]; exact hm512)]
-      exact hlayer_val m hm512
+      have hm1024 : m < 1024 := by rw [Finset.mem_range] at hm; omega
+      rw [List.getD_eq_getElem _ _ (by rw [prefSumZ_length, prefSumZ_length, hlen_tailRaw]; exact hm1024)]
+      exact hlayer_val m hm1024
     rw [hsum, Int.toNat_natCast]
   rw [hBase_val S hS, hTail_val S hS, ble_eq_ite]
   unfold triRank

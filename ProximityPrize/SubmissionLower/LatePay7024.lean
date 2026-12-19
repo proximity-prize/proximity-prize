@@ -79,7 +79,7 @@ lemma late_pay (W : WindowCert) (e : Reserve) (L : Poly4 → ℕ) (S : ℕ → F
     (hl : ∀ j < 5, ∀ p ∈ S j \ S (j+1), L p ≤ fee (laterRate W e j) (exactClass4 p))
     (ht : ∀ p ∈ S 5, L p ≤ fee (terminalRate W e) (exactClass4 p)) :
     (∑ p ∈ S 0, L p) ≤
-      5 * fee ((pricing W).early (firstCap W e)) (volume (S 0)) + tailFee W e := by
+      order W * fee ((pricing W).early (firstCap W e)) (volume (S 0)) + tailFee W e := by
   have hprev : ∀ j ≤ 5,
       (∑ p ∈ S 0, L p) + fee (prefixRate W e j) (volume (S j)) ≤
       (∑ p ∈ S j, L p) + fee (prefixRate W e 0) (volume (S 0)) + increment W e j := by
@@ -98,7 +98,7 @@ lemma late_pay (W : WindowCert) (e : Reserve) (L : Poly4 → ℕ) (S : ℕ → F
     (terminalRate W e) (by simpa only [Finset.sdiff_empty] using ht) (hs 5 le_rfl) (hb 5 le_rfl)
   rw [Finset.sum_empty] at he
   have hfirst : fee (prefixRate W e 0) (volume (S 0)) =
-      5 * fee ((pricing W).early (firstCap W e)) (volume (S 0)) := by
+      order W * fee ((pricing W).early (firstCap W e)) (volume (S 0)) := by
     rw [prefixRate,fee_scale]
   unfold tailFee
   omega

@@ -31,6 +31,7 @@ structure Pricing where
   C1 : Cap4
   B1 : ℕ
   g1 : ℕ
+  depth : ℕ
 
 def Pricing.rates (R : Pricing) (xCap yCap : Class4) : Rate :=
   pairRatesNat R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
@@ -42,7 +43,7 @@ def Pricing.static (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
   csConst R.k * (M4 (eAxis i).1 Q.1 Q.1).toNat
 
 def Pricing.early (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
-  max (R.static Q i) ((R.rates Q Q i + 3 * (extraCost R.k (eAxis i) Q Q Q).toNat + 3) / 4)
+  max (R.static Q i) ((R.rates Q Q i + (R.depth - 1) * (extraCost R.k (eAxis i) Q Q Q).toNat + (R.depth - 1)) / R.depth)
 
 def fee (r : Rate) (x : Class4) : ℕ :=
   r 0 * x.1.1 + r 1 * x.1.2.1 + r 2 * x.1.2.2.1 + r 3 * x.1.2.2.2 + r 4 * x.2
@@ -133,7 +134,7 @@ def Pricing.bill (R : Pricing) (xCap yCap x y : Class4) : ℚ :=
   pairCostQ R.k x y xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
 
 def Pricing.pair (R : Pricing) (Q x y : Class4) : ℚ :=
-  R.bill Q Q x y + 3 * (extraCost R.k x y Q Q : ℚ)
+  R.bill Q Q x y + ((R.depth - 1 : ℕ) : ℚ) * (extraCost R.k x y Q Q : ℚ)
 
 variable {R : Pricing} {Q xCap yCap x y : Class4}
 
@@ -230,20 +231,23 @@ lemma extra_axis (k : ℕ) (x Q : Class4) :
   exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right
     (by exact_mod_cast Int.self_le_toNat (extraCost k (eAxis i) Q Q Q)) (Nat.cast_nonneg _)
 
-lemma four_fee (h0 : Chamber4 R.C0) (h1 : Chamber4 R.C1) (hg : R.guards Q Q = true)
+lemma depth_fee (hd : 1 ≤ R.depth) (h0 : Chamber4 R.C0) (h1 : Chamber4 R.C1) (hg : R.guards Q Q = true)
     (hQ : Chamber4 Q.1) (hx : Chamber4 x.1) (hy : Chamber4 y.1) (hle : leClass4 y Q) :
-    R.pair Q x y ≤ 4 * (fee (R.early Q) x : ℚ) := by
+    R.pair Q x y ≤ R.depth * (fee (R.early Q) x : ℚ) := by
   have he : (extraCost R.k x y Q Q : ℚ) ≤ (extraCost R.k x Q Q Q : ℚ) := by
     exact_mod_cast extra_mono R.k hx hy hQ hle
   refine (add_le_add (bill_le h0 h1 hg hQ hQ hx hy hle)
-    (mul_le_mul_of_nonneg_left (he.trans (extra_axis _ _ _)) (by norm_num : (0:ℚ) ≤ 3))).trans ?_
+    (mul_le_mul_of_nonneg_left (he.trans (extra_axis _ _ _)) (Nat.cast_nonneg (R.depth - 1)))).trans ?_
   rw [fee_cast, fee_cast, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun i _ => ?_
   rw [← mul_assoc, ← mul_assoc, ← add_mul]
   refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
-  have hi : R.rates Q Q i + 3 * (extraCost R.k (eAxis i) Q Q Q).toNat ≤ 4 * R.early Q i := by
-    unfold Pricing.early
-    omega
+  have hi : R.rates Q Q i + (R.depth - 1) * (extraCost R.k (eAxis i) Q Q Q).toNat ≤ R.depth * R.early Q i := by
+    let a := R.rates Q Q i + (R.depth - 1) * (extraCost R.k (eAxis i) Q Q Q).toNat
+    have l := Nat.mod_lt (a + (R.depth - 1)) hd
+    have eq := Nat.mod_add_div (a + (R.depth - 1)) R.depth
+    exact (show a ≤ R.depth * ((a + (R.depth - 1)) / R.depth) by omega).trans
+      (Nat.mul_le_mul_left _ (le_max_right _ _))
   exact_mod_cast hi
 
 end

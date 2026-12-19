@@ -164,15 +164,15 @@ lemma leading_prod (hS : S.IsPrime) (t : Finset Poly4) (m n : Poly4 → ℕ)
     exact leading_mul D hmul hS (leading_pow D h0 hmul hS (ht p (Finset.mem_insert_self _ _)) _)
       (ih (fun q hq => ht q (Finset.mem_insert_of_mem hq)))
 
-def seedWeight (S : Ideal Poly4) (p : Poly4) : ℕ := weight (fun i => D (i+1) p) 4 S
+def seedWeight (depth : ℕ) (S : Ideal Poly4) (p : Poly4) : ℕ := weight (fun i => D (i+1) p) depth S
 
 include hmul h0 in
-theorem order_five {P : Poly4} (A : Factors P) (hS : S.IsPrime)
-    (hvan : ∀ i ≤ 4, D i P ∈ S) :
-    5 ≤ ∑ p ∈ A.s.filter (fun p => p ∈ S), A.m p * (seedWeight D S p + 1) := by
+theorem order_bound {depth : ℕ} {P : Poly4} (A : Factors P) (hS : S.IsPrime)
+    (hvan : ∀ i ≤ depth, D i P ∈ S) :
+    depth + 1 ≤ ∑ p ∈ A.s.filter (fun p => p ∈ S), A.m p * (seedWeight D depth S p + 1) := by
   classical
-  let n (p : Poly4) := if p ∈ S then seedWeight D S p + 1 else 0
-  have he : ∑ p ∈ A.s.filter (fun p => p ∈ S), A.m p * (seedWeight D S p + 1) =
+  let n (p : Poly4) := if p ∈ S then seedWeight D depth S p + 1 else 0
+  have he : ∑ p ∈ A.s.filter (fun p => p ∈ S), A.m p * (seedWeight D depth S p + 1) =
       ∑ p ∈ A.s, A.m p * n p := by simp only [Finset.sum_filter, n, mul_ite, mul_zero]
   rw [he]
   by_contra! hlt
@@ -182,20 +182,20 @@ theorem order_five {P : Poly4} (A : Factors P) (hS : S.IsPrime)
     · have hle : n p ≤ ∑ q ∈ A.s, A.m q * n q :=
         (Nat.le_mul_of_pos_left _ (A.pos p hp)).trans
           (Finset.single_le_sum (f := fun q => A.m q * n q) (fun _ _ => Nat.zero_le _) hp)
-      have hn : n p = seedWeight D S p + 1 := ite_eq_left h
+      have hn : n p = seedWeight D depth S p + 1 := ite_eq_left h
       rw [hn] at hle ⊢
-      have hd : seedWeight D S p < 4 := by omega
+      have hd : seedWeight D depth S p < depth := by omega
       constructor
       · rintro (_|i) hi
         · rwa [h0]
-        · exact weight_spec (fun j => D (j+1) p) 4 S i (Nat.lt_of_succ_lt_succ hi)
+        · exact weight_spec (fun j => D (j+1) p) depth S i (Nat.lt_of_succ_lt_succ hi)
       · intro he'
-        have hle' : seedWeight D S p + 1 ≤ seedWeight D S p := by
-          apply le_weight (D := fun j => D (j+1) p) (g := 4) (S := S) hd
+        have hle' : seedWeight D depth S p + 1 ≤ seedWeight D depth S p := by
+          apply le_weight (D := fun j => D (j+1) p) (g := depth) (S := S) hd
           intro i hi
-          by_cases hi' : i = seedWeight D S p
+          by_cases hi' : i = seedWeight D depth S p
           · rwa [hi']
-          · exact weight_spec _ _ _ i (show i < seedWeight D S p by omega)
+          · exact weight_spec _ _ _ i (show i < seedWeight D depth S p by omega)
         omega
     · rw [show n p = 0 from ite_eq_right h]
       exact leading_zero D h0 h

@@ -1,61 +1,46 @@
-import ProximityPrize.SubmissionLower.AdaptiveMiddle
+import ProximityPrize.SubmissionLower.PriceSchedule7029
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 32000000
-set_option maxRecDepth 48000
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
 
-/-! Adaptive cover for overheads 2221 through 2600. -/
+/-! Three rectangular helpers with shared static content. -/
 
-namespace Koala7014.MiddleWindowCerts
+namespace Koala7014.ReverseCheck
+
+open Koala7000.IsolatedJet22J (p7000)
+open Koala7014.Bezout4Cap
+open Koala7000.StaticDiff (T7000 b7000 Cstat csConst cpConst)
+open Koala7000.MiddleBanks (BankRow WindowCert)
+open Koala7000.Cascade26A (bankCap)
+open Koala7014.CascadePair (eAxis coord5 extraGuards)
+open Koala7024
 
 open Koala7000.MiddleBanks (win4)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 leCap4 addCap4)
-open Koala7014.ReverseCheck
 
-private def moving_w4_0 := movingWindow win4 (60, 18, 8, 18) (178, 58, 26, 58)
+private theorem checked_plain : ordinaryProof win4 := by decide +kernel
 
-private theorem rows_w4_0 : common moving_w4_0 := by decide +kernel
-private theorem price_w4_0_plain : checks moving_w4_0 .plain 222417390011809477 := by decide +kernel
-private theorem price_w4_0_small : checks moving_w4_0 .small 222417390011809477 := by decide +kernel
-private theorem price_w4_0_large : checks moving_w4_0 .large 222417390011809477 := by decide +kernel
+private theorem checked_small : exceptionalProof win4 .small := by decide +kernel
 
-private def moving_w4_1 := movingWindow win4 (60, 18, 8, 18) (149, 1, 0, 1)
+private theorem checked_four : exceptionalProof win4 .four := by decide +kernel
 
-private theorem rows_w4_1 : common moving_w4_1 := by decide +kernel
-private theorem price_w4_1_plain : checks moving_w4_1 .plain 219429276944285893 := by decide +kernel
-private theorem price_w4_1_small : checks moving_w4_1 .small 219429276944285893 := by decide +kernel
-private theorem price_w4_1_large : checks moving_w4_1 .large 219429276944285893 := by decide +kernel
+private theorem checked_six : exceptionalProof win4 .six := by decide +kernel
 
-theorem price_w4 : AdaptiveCover win4 274340592451193937 := by
-  intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  change leCap4 (addCap4 s₀ m₀) (60, 18, 8, 18) at h₀
-  change leCap4 (addCap4 s₁ m₁) (178, 58, 26, 58) at h₁
-  simp only [Chamber4, leCap4, addCap4] at hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  by_cases part0 : s₁.2.2.2 ≤ 56
-  · left
-    refine ⟨(60, 18, 8, 18), (178, 58, 26, 58), (60, 18, 8, 18), (178, 56, 26, 56), 222417390011809477,
-      ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-      rows_w4_0, price_w4_0_plain, price_w4_0_small, price_w4_0_large⟩
-    · simp only [leCap4] <;> omega
-    · simp only [leCap4] <;> omega
-    · change leCap4 m₀ (60, 18, 8, 18)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (178, 58, 26, 58)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  · left
-    refine ⟨(60, 18, 8, 18), (149, 1, 0, 1), (60, 18, 8, 18), (178, 58, 26, 58), 219429276944285893,
-      ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-      rows_w4_1, price_w4_1_plain, price_w4_1_small, price_w4_1_large⟩
-    · simp only [leCap4] <;> omega
-    · simp only [leCap4] <;> omega
-    · change leCap4 m₀ (60, 18, 8, 18)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (149, 1, 0, 1)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
+private theorem checked_large : exceptionalProof win4 .large := by decide +kernel
 
-end Koala7014.MiddleWindowCerts
+private theorem checked_wide : exceptionalProof win4 .wide := by decide +kernel
+
+theorem win4_budget : Budget win4 := by
+  refine ⟨checked_plain,?_⟩
+  intro e hne
+  cases e with
+  | plain => exact False.elim (hne rfl)
+  | small => exact checked_small
+  | four => exact checked_four
+  | six => exact checked_six
+  | large => exact checked_large
+  | wide => exact checked_wide
+
+end Koala7014.ReverseCheck

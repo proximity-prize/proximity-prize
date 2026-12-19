@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.Anchor25QCertCore
-import ProximityPrize.SubmissionLower.Anchor25QCertBanks
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -372,8 +371,8 @@ private theorem cert_covers_of_checkProfileCanon {isHi : Bool} {d r h a lam : �
     intro a0 v
     unfold evalFv
     dsimp only [yT, pT]
-    have h1 : iv.s - iv.c * v < 512 := by unfold SMAX at hs_le; omega
-    have h2 : iv.s - iv.c * v - v < 512 := by omega
+    have h1 : iv.s - iv.c * v < 1024 := by unfold SMAX at hs_le; omega
+    have h2 : iv.s - iv.c * v - v < 1024 := by omega
     rw [rankFromTables_eq_triRank hwD_bk h1, rankFromTables_eq_triRank hwD2 h2]
   -- Define `(a1p1, a1p2, a1p3)` and `(a2p1, a2p2, a2p3)` matching `checkIntervalCore`:
   set t1 : ℤ × ℤ × ℤ :=

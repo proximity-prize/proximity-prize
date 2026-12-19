@@ -43,13 +43,21 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-private theorem bank_eq (x : Class4) :
-    (tier x).bank = bankCap (Koala7000.Anchor25QCert.tierBankHi x.1.1 x.1.2.2.2 x.1.2.2.1) := by
-  unfold tier bonus Koala7000.Anchor25QCert.tierBankHi
+private theorem bank_lo (x : Class4) {W : WindowCert} (h : W.hi ≤ 2600) :
+    leClass4 (bankCap (Koala7000.Anchor25QCert.tierBankLo x.1.1 x.1.2.2.2 x.1.2.2.1))
+      ((tier x).bank W) := by
+  rw [Reserve.bank.eq_def, ite_eq_left h]
+  unfold tier wideCase Koala7000.Anchor25QCert.tierBankLo
+  split_ifs <;> unfold leClass4 leCap4 <;> decide
+
+private theorem bank_hi (x : Class4) {W : WindowCert} (h : 2600 < W.hi) :
+    (tier x).bank W = bankCap (Koala7000.Anchor25QCert.tierBankHi x.1.1 x.1.2.2.2 x.1.2.2.1) := by
+  rw [Reserve.bank.eq_def, ite_eq_right (not_le_of_gt h)]
+  unfold tier wideCase Koala7000.Anchor25QCert.tierBankHi
   split_ifs <;> rfl
 
-theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -60,27 +68,28 @@ theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1
         (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
     {A : Finset K} (hA : A ⊆ Γ)
     (D : Donors W A (fun γ => pointKer4 (jetPoint M F γ)))
-    (hG : ∀ j, D.G j = sourceToPoly4 (P1 j)) : Oracle D := by
+    (hG8 : D.G 8 = sourceToPoly4 (P1 8)) (hG9 : D.G 9 = sourceToPoly4 (P1 9)) : Oracle D := by
   classical
   constructor
   · intro p hp
     have h8 := hp.div8
     have h9 := hp.div9
-    rw [hG] at h8 h9
+    rw [hG8] at h8
+    rw [hG9] at h9
     have hW :
-        ((W.ones 8).S * T7000 + M.overhead.toNat * ((W.ones 8).D + (W.ones 8).w) - 1) / 11 ≤
-        ((W.ones 8).S * T7000 + W.hi * ((W.ones 8).D + (W.ones 8).w) - 1) / 11 :=
+        ((W.ones 8).S * T7000 + M.overhead.toNat * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) ≤
+        ((W.ones 8).S * T7000 + W.hi * ((W.ones 8).D + (W.ones 8).w) - 1) / ((W.ones 8).g + 1) :=
       Nat.div_le_div_right (Nat.sub_le_sub_right
         (Nat.add_le_add_left (Nat.mul_le_mul_right _ hW_hi) _) _)
-    obtain ⟨_,_,ha,hband⟩ := anchor_info D
-    rcases hband with ⟨hlo',hd,hw,hu,hm⟩ | ⟨hhi',hd,hw,hu,hm⟩
+    obtain ⟨ha,hband⟩ := anchor_info D
+    rcases hband with ⟨hlo',hd,hw,hu,hm⟩ | ⟨hhi',hgt,hd,hw,hu,hm⟩
     · obtain ⟨G,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
         terminal_partner_lo cov M F hlo (by omega) (hP1_ne 8) (hP1_amb 8)
           (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9
       subst G
       refine ⟨∅,U,V, Nat.zero_le _, fun q hq => False.elim (Finset.notMem_empty _ hq),
         hn,?_,hV,?_⟩
-      · rw [bank_eq]; exact hU
+      · exact hasCap4_mono (bank_lo (exactClass4 p) hlo') hU
       · intro γ hγ hmem
         exact Or.inr (RingHom.mem_ker.mpr (hv γ (hA hγ) (RingHom.mem_ker.mp hmem)))
     · obtain ⟨Vs,G,hc,hvals,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
@@ -88,13 +97,13 @@ theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1
           (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9
       subst G
       refine ⟨Vs,U,V,hc,hvals,hn,?_,hV,?_⟩
-      · rw [bank_eq]; exact hU
+      · rw [bank_hi _ hgt]; exact hU
       · intro γ hγ hmem
         rcases hv γ (hA hγ) (RingHom.mem_ker.mp hmem) with ⟨q,hq,hv⟩ | hv
         · exact Or.inl ⟨q,hq,RingHom.mem_ker.mpr hv⟩
         · exact Or.inr (RingHom.mem_ker.mpr hv)
   · intro q hn hcap
-    rw [mul_comm 7]
+    rw [mul_comm 8]
     exact moving_value_count M F (by omega) Dpole hres (by unfold p7000; decide : 398 < p7000)
       hn hcap ((Finset.filter_subset _ _).trans hA)
       (fun γ hγ => RingHom.mem_ker.mp (Finset.mem_filter.mp hγ).2)

@@ -22,15 +22,13 @@ open Koala7024
 
 def rowClass4 (r : BankRow) : Class4 := (cap4OfRow r.D r.w r.t r.u, r.A)
 
-def movingRow (r : BankRow) (c : Cap4) : BankRow :=
-  { r with D := c.1, t := c.2.1, u := c.2.2.1, w := c.2.2.2 }
-
-def movingWindow (W : WindowCert) (a b : Cap4) : WindowCert :=
-  { W with h0 := movingRow W.h0 a, h1 := movingRow W.h1 b }
-
 def pricing (W : WindowCert) : Pricing :=
   ⟨b7000 + W.hi, (rowClass4 W.h0).1, W.h0.A, W.h0.g,
-    (rowClass4 W.h1).1, W.h1.A, W.h1.g⟩
+    (rowClass4 W.h1).1, W.h1.A, W.h1.g, (W.ones 4).g⟩
+
+def depth (W : WindowCert) : ℕ := (W.ones 4).g
+
+def order (W : WindowCert) : ℕ := depth W + 1
 
 def base (W : WindowCert) := rowClass4 (W.ones 4)
 
@@ -80,66 +78,97 @@ lemma coord_sub (x y : Class4) (i : Fin 5) :
 lemma coord_min (x y : Class4) (i : Fin 5) :
     coord5 (minClass x y) i = min (coord5 x i) (coord5 y i) := by fin_cases i <;> rfl
 
-inductive Reserve | plain | small | large
+inductive Reserve | plain | small | four | six | large | wide
+  deriving DecidableEq
 
 def Reserve.loss : Reserve → Class4
   | .plain => zeroClass4
   | .small => ((1,1,1,2),1)
-  | .large => ((6,1,1,2),1)
+  | .four => ((4,1,1,2),1)
+  | .six => ((6,1,1,2),1)
+  | .large => ((7,1,1,2),1)
+  | .wide => ((8,1,1,2),1)
 
 def Reserve.upper : Reserve → Class4
   | .plain => zeroClass4
   | .small => ((5,2,1,2),398)
+  | .four => ((4,2,1,2),398)
+  | .six => ((6,2,1,2),398)
   | .large => ((7,2,1,2),398)
+  | .wide => ((8,3,1,3),398)
 
-def Reserve.bank : Reserve → Class4
-  | .plain => bankCap (350,118,54,4000000)
-  | .small => bankCap (535,152,69,6500000)
-  | .large => bankCap (509,178,79,6500000)
+def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
+  if W.hi ≤ 2600 then
+    match e with
+    | .plain => bankCap (305,100,47,4000000)
+    | .small | .four => bankCap (533,168,82,6500000)
+    | .six | .large => bankCap (305,108,49,4000000)
+    | .wide => bankCap (305,113,49,4000000)
+  else
+    match e with
+    | .plain => bankCap (413,124,61,6500000)
+    | .small => bankCap (744,216,96,6500000)
+    | .four => bankCap (1056,298,137,7500000)
+    | .six => bankCap (804,264,120,6500000)
+    | .large => bankCap (958,338,151,9500000)
+    | .wide => bankCap (500,186,84,6500000)
 
-lemma Reserve.ch (e : Reserve) : Chamber4 e.upper.1 ∧ Chamber4 e.bank.1 := by
-  cases e <;> unfold Chamber4 <;> decide
+lemma Reserve.ch (e : Reserve) (W : WindowCert) :
+    Chamber4 e.upper.1 ∧ Chamber4 (e.bank W).1 := by
+  unfold Reserve.bank
+  split <;> cases e <;> unfold Chamber4 <;> decide
 
-def Reserve.fee (e : Reserve) (R : Pricing) : ℕ :=
-  match e with
-  | .plain => 0
-  | .small | .large =>
-    Koala7024.fee (R.rates e.upper e.bank) e.upper +
-    Koala7024.fee (R.rates e.upper e.upper) e.upper + 2 * (398 + 7 * p7000)
+def Reserve.fee (e : Reserve) (W : WindowCert) (R : Pricing) : ℕ :=
+  Koala7024.fee (R.rates e.upper (e.bank W)) e.upper +
+  Koala7024.fee (R.rates e.upper e.upper) e.upper + 2 * (398 + 8 * p7000)
+
+def Reserve.guards (e : Reserve) (W : WindowCert) (R : Pricing) : Prop :=
+  R.guards e.upper (e.bank W) = true ∧ R.guards e.upper e.upper = true
+
+instance (e : Reserve) (W : WindowCert) (R : Pricing) : Decidable (e.guards W R) := by
+  unfold Reserve.guards; infer_instance
+
+/-- A residual pass knows a prime in the later rows. The first row may
+lack its full power, so it receives no initial credit for that prime. -/
+def debit (W : WindowCert) (e : Reserve) : Class4 :=
+  if W.residual then zeroClass4 else e.loss
 
 def firstCap (W : WindowCert) (e : Reserve) : Class4 :=
-  trim (subClass (base W) (scaleClass4 5 e.loss))
+  trim (subClass (base W) (scaleClass4 (order W) (debit W e)))
 
-/-- The smaller partner may come from a product containing the exceptional
-prime, so it uses the full row-eight allowance before removing the reserve. -/
 def partnerCap (W : WindowCert) : Class4 :=
-  trim ((divClass (rowClass4 (W.ones 8)) 11).1, 398)
+  trim ((divClass (rowClass4 (W.ones 8)) ((W.ones 8).g+1)).1, 398)
 
 def later (j : ℕ) : Fin 10 := ⟨min (5+j) 9, by omega⟩
 
 def remaining (W : WindowCert) (e : Reserve) : ℕ → Class4
-  | 0 => trim (divClass (base W) 5)
+  | 0 => trim (subClass (trim (divClass (base W) (order W))) (debit W e))
   | j+1 =>
     let row := W.ones (later j)
-    let available := subClass (divClass (rowClass4 row) (row.g+1)) e.loss
+    let available := subClass (divClass (rowClass4 row) (row.g+1)) (debit W e)
     trim (minClass (remaining W e j) available)
 
 lemma remaining_ch (W : WindowCert) (e : Reserve) (j : ℕ) :
     Chamber4 (remaining W e j).1 := by
   cases j <;> rw [remaining] <;> exact trim_ch _
 
+/-- The exceptional product can be stripped before taking the detecting derivative. -/
+def laterCap (W : WindowCert) (e : Reserve) (j : ℕ) : Class4 :=
+  let row := W.ones (later j)
+  trim (subClass (rowClass4 row) (scaleClass4 (if W.residual then row.g else row.g+1) e.loss))
+
 def laterRate (W : WindowCert) (e : Reserve) (j : ℕ) : Rate :=
-  (pricing W).rates (remaining W e j) (rowClass4 (W.ones (later j)))
+  (pricing W).rates (remaining W e j) (laterCap W e j)
 
 def terminalRate (W : WindowCert) (e : Reserve) : Rate :=
   let R := pricing W
   let x := remaining W e 5
-  fun i => R.rates x Reserve.plain.bank i + R.rates x (partnerCap W) i
+  fun i => R.rates x (Reserve.plain.bank W) i + R.rates x (partnerCap W) i
 
 def diff (a b : Rate) : Rate := fun i => b i - a i
 
 def prefixRate (W : WindowCert) (e : Reserve) : ℕ → Rate
-  | 0 => fun i => 5 * (pricing W).early (firstCap W e) i
+  | 0 => fun i => order W * (pricing W).early (firstCap W e) i
   | j+1 => fun i => max (prefixRate W e j i) (laterRate W e j i)
 
 def increment (W : WindowCert) (e : Reserve) : ℕ → ℕ
@@ -152,7 +181,7 @@ def tailFee (W : WindowCert) (e : Reserve) : ℕ :=
 
 def cost (W : WindowCert) (e : Reserve) : ℕ :=
   basicFee W + fee ((pricing W).early (firstCap W e)) (firstCap W e) +
-    tailFee W e + e.fee (pricing W)
+    tailFee W e
 
 def rowGood (r : BankRow) : Prop :=
   r.u ≤ r.t ∧ r.t ≤ r.D ∧ r.t ≤ r.w ∧ 2 * r.u ≤ r.w ∧ r.D < p7000
@@ -172,43 +201,61 @@ def anchorsOK (W : WindowCert) : Prop :=
   let a := W.ones 8
   let b := W.ones 9
   let w := a.S * T7000 + W.hi * (a.D + a.w)
-  a.g = 10 ∧ b.g = 1 ∧ b.A / 2 ≤ 398 ∧
-    ((W.hi ≤ 2600 ∧ a.D / 11 ≤ 28 ∧ a.w / 11 ≤ 9 ∧ a.u / 11 ≤ 3 ∧ (w-1) / 11 ≤ 3930000) ∨
-     (2601 ≤ W.lo ∧ a.D / 11 ≤ 32 ∧ a.w / 11 ≤ 10 ∧ a.u / 11 ≤ 4 ∧ (w-1) / 11 ≤ 4490000))
+  b.A / (b.g+1) ≤ 398 ∧
+    ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 28 ∧ a.w / (a.g+1) ≤ 9 ∧
+       a.u / (a.g+1) ≤ 3 ∧ (w-1) / (a.g+1) ≤ 3930000) ∨
+     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 32 ∧ a.w / (a.g+1) ≤ 10 ∧
+       a.u / (a.g+1) ≤ 4 ∧ (w-1) / (a.g+1) ≤ 4490000))
 
 instance (W : WindowCert) : Decidable (anchorsOK W) := by unfold anchorsOK; infer_instance
 
 def common (W : WindowCert) : Prop :=
   rowGood W.h0 ∧ rowGood W.h1 ∧ (∀ i, rowGood (W.ones i)) ∧
-  (W.ones 4).g = 4 ∧ (base W).2 < p7000 ∧
-  (W.ones 4).S * T7000 + W.hi * ((W.ones 4).D + (W.ones 4).w) < p7000 ∧
-  slopeOK (trim (divClass (base W) 5)) (rowClass4 (W.ones 5)) ∧ anchorsOK W ∧
-  (pricing W).guards Reserve.small.upper Reserve.small.bank = true ∧
-  (pricing W).guards Reserve.small.upper Reserve.small.upper = true ∧
-  (pricing W).guards Reserve.large.upper Reserve.large.bank = true ∧
-  (pricing W).guards Reserve.large.upper Reserve.large.upper = true
+  1 ≤ depth W ∧ (base W).2 < p7000 ∧ anchorsOK W
 
 instance (W : WindowCert) : Decidable (common W) := by unfold common; infer_instance
 
-def checks (W : WindowCert) (e : Reserve) (limit : ℕ) : Prop :=
+def baseChecks (W : WindowCert) (e : Reserve) : Prop :=
   let R := pricing W
   let Q := firstCap W e
-  let x := remaining W e 5
-  R.guards Q Q = true ∧ extraGuards R.k Q = true ∧
-  (∀ j : Fin 5, R.guards (remaining W e j.val) (rowClass4 (W.ones (later j.val))) = true) ∧
-  R.guards x Reserve.plain.bank = true ∧ R.guards x (partnerCap W) = true ∧ cost W e ≤ limit
+  R.guards Q Q = true ∧ extraGuards R.k Q = true
 
-instance (W : WindowCert) (e : Reserve) (limit : ℕ) : Decidable (checks W e limit) := by
+instance (W : WindowCert) (e : Reserve) : Decidable (baseChecks W e) := by
+  unfold baseChecks; infer_instance
+
+def checks (W : WindowCert) (e : Reserve) : Prop :=
+  let R := pricing W
+  let x := remaining W e 5
+  baseChecks W e ∧
+    (∀ j : Fin 5, R.guards (remaining W e j.val) (laterCap W e j.val) = true) ∧
+    slopeOK (remaining W e 0) (laterCap W e 0) ∧
+    R.guards x (Reserve.plain.bank W) = true ∧ R.guards x (partnerCap W) = true
+
+instance (W : WindowCert) (e : Reserve) : Decidable (checks W e) := by
   unfold checks; infer_instance
 
-def allChecks (W : WindowCert) (limit : ℕ) : Prop :=
-  checks W .plain limit ∧ checks W .small limit ∧ checks W .large limit
+def slopeX (x : Class4) : Class4 :=
+  ((x.1.1, x.1.2.1, 1, max x.1.2.2.2 2), x.2)
 
-lemma allChecks.at_reserve {W : WindowCert} {limit : ℕ} (h : allChecks W limit) (e : Reserve) :
-    checks W e limit := by
-  cases e
-  · exact h.1
-  · exact h.2.1
-  · exact h.2.2
+def slopeY (x : Class4) : Class4 :=
+  ((x.1.1, x.1.2.1+1, 1, x.1.2.2.2+1), x.2)
+
+def slopeRate (W : WindowCert) (e : Reserve) : Rate :=
+  let x := remaining W e 0
+  (pricing W).rates (slopeX x) (slopeY x)
+
+def slopeFee (W : WindowCert) (e : Reserve) : ℕ :=
+  fee (diff (prefixRate W e 0) (slopeRate W e)) (remaining W e 0)
+
+def slopeCost (W : WindowCert) (e : Reserve) : ℕ :=
+  basicFee W + fee ((pricing W).early (firstCap W e)) (firstCap W e) + slopeFee W e
+
+def slopeChecks (W : WindowCert) (e : Reserve) : Prop :=
+  let x := remaining W e 0
+  baseChecks W e ∧ x.1.2.2.1 = 0 ∧ Chamber4 (slopeX x).1 ∧ Chamber4 (slopeY x).1 ∧
+    (pricing W).guards (slopeX x) (slopeY x) = true
+
+instance (W : WindowCert) (e : Reserve) : Decidable (slopeChecks W e) := by
+  unfold slopeChecks Chamber4; infer_instance
 
 end Koala7014.ReverseCheck

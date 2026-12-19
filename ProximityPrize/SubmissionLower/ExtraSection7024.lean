@@ -86,8 +86,8 @@ lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
 
 /-- Bound one additional proper section on a residual surface. Its equation
 avoids all minimal components through the marked points being counted. -/
-lemma extra_section {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+lemma extra_section {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
@@ -283,8 +283,8 @@ lemma extra_section {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
       (by norm_num)
   exact hAllC_part.trans (add_le_add (add_le_add hVertC_le hConstYC_le) hCurves_le)
 
-lemma jump_count {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+lemma jump_count {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)

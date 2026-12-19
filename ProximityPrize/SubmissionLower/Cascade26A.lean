@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.QuotientOracle7024
-import ProximityPrize.SubmissionLower.SourcePrices7024
+import ProximityPrize.SubmissionLower.HelperSources7029
 
-/-! Middle-range bound using a fourth-order first row. Each positive
-multiplicity is charged once in the degree budget. The two static
-factors are stripped before applying the per-prime estimates. -/
+/-! Lift the rectangular interpolants and apply the partition on the
+complement of the static part of the common isolator. -/
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -44,8 +43,22 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+open Koala7014.CascadePair (lastCut_of_symmetric)
+
+def wt2 (h : ℕ) (r : BankRow) := r.S * T7000 + 2 * h * (r.D + r.w)
+
+def sizeOK (W : WindowCert) : Prop :=
+  wt2 W.hi W.h0 ≤ p7000 ∧
+  (W.ones 4).S * T7000 + W.hi * ((W.ones 4).D + (W.ones 4).w) < p7000 ∧
+  wt2 W.hi W.skI < p7000 ∧ wt2 W.hi W.skT < p7000
+
+instance (W : WindowCert) : Decidable (sizeOK W) := by unfold sizeOK; infer_instance
+
+lemma wt2_mono (r : BankRow) {h H : ℕ} (hle : h ≤ H) : wt2 h r ≤ wt2 H r :=
+  Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 hle)) _
+
+theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -57,62 +70,55 @@ theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (
         (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
     (hP1_zero : ∀ idx (γ : K), γ ∈ Γ → ∀ s ≤ (W.ones idx).g,
       evalAt2 (sourceHasse2 0 s (P1 idx)) (M.label γ) (F.scalar γ) = 0)
-    {S0_stat S1_stat : Poly4} {H0' H1' : Poly5} {budget limit : ℕ}
-    {F0 F1 : Cap4} (hF0_ch : Chamber4 F0) (hF1_ch : Chamber4 F1)
-    (hF0_lt : F0.1 < p7000) (hF1_lt : F1.1 < p7000)
-    (hprice : staticFee (b7000 + W.hi) F0 F1 + limit ≤ budget)
+    {HI : Source2} (hHI : HI ≠ 0)
+    (hHI_amb : let r := W.skI; HI ∈ Koala7000.Plucker.TriWeightedAmbient
+      r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat) (wt2 M.overhead.toNat r))
+    (hHI_zero : ∀ γ ∈ Γ, ∀ i ≤ W.mI, ∀ k ≤ W.skI.g,
+      evalAt2 (sourceHasse2 1 k (sourceHasse2 0 i HI)) (M.label γ) (F.scalar γ) = 0)
+    {HT : Source2} (hHT : HT ≠ 0)
+    (hHT_amb : let r := W.skT; HT ∈ Koala7000.Plucker.TriWeightedAmbient
+      r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat) (wt2 M.overhead.toNat r))
+    (hHT_zero : ∀ γ ∈ Γ, ∀ i ≤ W.mT, ∀ k ≤ W.skT.g,
+      evalAt2 (sourceHasse2 1 k (sourceHasse2 0 i HT)) (M.label γ) (F.scalar γ) = 0)
+    {HU : Source2} (hHU : HU ≠ 0)
+    (hHU_amb : let r := W.skU; HU ∈ Koala7000.Plucker.TriWeightedAmbient
+      r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat) (wt2 M.overhead.toNat r))
+    (hHU_zero : ∀ γ ∈ Γ, ∀ i ≤ W.mU, ∀ k ≤ W.skU.g,
+      evalAt2 (sourceHasse2 1 k (sourceHasse2 0 i HU)) (M.label γ) (F.scalar γ) = 0)
+    {S0_stat : Poly4} {H0' : Poly5}
     (hS0_ne : S0_stat ≠ 0) (hS0_Z : IsZFree S0_stat)
-    (hS0_cap : HasCap4 S0_stat (F0, 0))
+    (hS0_cap : HasCap4 S0_stat ((rowClass4 W.h0).1, 0))
     (hS0_wt : TrueWeightLT S0_stat (b7000 + M.overhead.toNat) p7000)
-    (hS1_ne : S1_stat ≠ 0) (hS1_Z : IsZFree S1_stat)
-    (hS1_cap : HasCap4 S1_stat (F1, 0))
-    (hS1_wt : TrueWeightLT S1_stat (b7000 + M.overhead.toNat) p7000)
-    (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
+    (hH0'_ne : H0' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ W.h0.A)
-    (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (cap4OfRow W.h0.D W.h0.w W.h0.t W.h0.u, W.h0.A))
-    (hH1'_deg : H1'.natDegree ≤ W.h1.A)
-    (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (cap4OfRow W.h1.D W.h1.w W.h1.t W.h1.u, W.h1.A))
+    (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (rowClass4 W.h0))
     (hH0_van : ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) S0_stat ≠ 0 →
-      MvPolynomial.eval (jetPoint M F γ) S1_stat ≠ 0 →
       ∀ r0 ≤ W.h0.g, ∀ r1 ≤ W.h0.g,
         MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hH1_van : ∀ γ ∈ Γ, MvPolynomial.eval (jetPoint M F γ) S1_stat ≠ 0 →
-      ∀ r0 ≤ W.h1.g, ∀ r1 ≤ W.h1.g,
-        MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0)
-    (hguards : common W) (hrev : allChecks W limit) :
-    Γ.card ≤ budget := by
+    (hsz : sizeOK W) (b : Budget W) : Γ.card ≤ middleCap := by
   classical
+  obtain ⟨hrow,hA0,_,hx,hy,ht,hi,hup,_⟩ := b.plain
+  let F0 := (rowClass4 W.h0).1
+  have hF0_ch : Chamber4 F0 := ch_row hx.1
+  have hF0_lt : F0.1 < p7000 := hx.1.2.2.2.2
   set kM := b7000 + M.overhead.toNat
   set kW := b7000 + W.hi
-  set C0 := cap4OfRow W.h0.D W.h0.w W.h0.t W.h0.u
-  set C1 := cap4OfRow W.h1.D W.h1.w W.h1.t W.h1.u
-  set B0 := W.h0.A
   set g0 := W.h0.g
-  set B1 := W.h1.A
-  set g1 := W.h1.g
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134694 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 134797 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
   have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
-  -- Step 2: Strip `Γ_s0 ∪ Γ_s1` via `static_surface_product_count`.
   let Γ_s0 : Finset K := Γ.filter fun γ => MvPolynomial.eval (jetPoint M F γ) S0_stat = 0
-  let Γ_s1 : Finset K := Γ.filter fun γ => MvPolynomial.eval (jetPoint M F γ) S1_stat = 0
-  let Γ_clean : Finset K := Γ \ (Γ_s0 ∪ Γ_s1)
+  let Γ_clean : Finset K := Γ \ Γ_s0
   have hclean_H0 : ∀ γ ∈ Γ_clean, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0 := fun γ hγ => by
     have hmem := Finset.mem_sdiff.mp hγ
     exact hH0_van γ hmem.1
-      (fun h0 => hmem.2 (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hmem.1, h0⟩)))
-      (fun h1 => hmem.2 (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hmem.1, h1⟩)))
-  have hclean_H1 : ∀ γ ∈ Γ_clean, ∀ r0 ≤ g1, ∀ r1 ≤ g1,
-      MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0 := fun γ hγ => by
-    have hmem := Finset.mem_sdiff.mp hγ
-    exact hH1_van γ hmem.1 fun h0 => hmem.2 (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hmem.1, h0⟩))
+      (fun h0 => hmem.2 (Finset.mem_filter.mpr ⟨hmem.1, h0⟩))
   have hstat_s0 : (Γ_s0.card : ℚ) ≤ (cpConst kW : ℚ) * (F0.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 F0 : ℚ) := by
     have h1 := static_surface_product_count M F hlo hhi hF0_ch hF0_lt hS0_ne hS0_cap hS0_wt
       (Finset.filter_subset _ _) (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hS0_Z]; exact (Finset.mem_filter.mp hγ).2)
@@ -121,20 +127,13 @@ theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (
     have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
     exact h1.trans (add_le_add (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
       (mul_le_mul_of_nonneg_right hcsQ hJnn))
-  have hstat_s1 : (Γ_s1.card : ℚ) ≤ (cpConst kW : ℚ) * (F1.1 : ℚ) ^ 2 + (csConst kW : ℚ) * (J4 F1 : ℚ) := by
-    have h1 := static_surface_product_count M F hlo hhi hF1_ch hF1_lt hS1_ne hS1_cap hS1_wt
-      (Finset.filter_subset _ _) (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hS1_Z]; exact (Finset.mem_filter.mp hγ).2)
-    have hJnn : (0 : ℚ) ≤ (J4 F1 : ℚ) := by exact_mod_cast J4_nonneg hF1_ch
-    have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
-    have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
-    exact h1.trans (add_le_add (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
-      (mul_le_mul_of_nonneg_right hcsQ hJnn))
-  have hstat_union : ((Γ_s0 ∪ Γ_s1).card : ℚ) ≤
-      (cpConst kW : ℚ) * ((F0.1 : ℚ) ^ 2 + (F1.1 : ℚ) ^ 2) +
-      (csConst kW : ℚ) * ((J4 F0 : ℚ) + (J4 F1 : ℚ)) := by
-    have hu : ((Γ_s0 ∪ Γ_s1).card : ℚ) ≤ (Γ_s0.card : ℚ) + (Γ_s1.card : ℚ) := by exact_mod_cast Finset.card_union_le _ _
-    linarith only [hu, hstat_s0, hstat_s1]
-  -- Step 3: Lift all 10 one-pole donors `P1 0..9` to `Poly4` and factor `F_one 4`.
+  have hstatic : Γ_s0.card ≤ staticPrice W := by
+    have hj0 : ((J4 F0).toNat : ℚ) = (J4 F0 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF0_ch)
+    change Γ_s0.card ≤ csConst kW * (J4 F0).toNat + cpConst kW * (F0.1 * F0.1)
+    rw [← Nat.cast_le (α := ℚ)]
+    push_cast
+    rw [hj0,add_comm]
+    simpa only [sq] using hstat_s0
   let F_one (j : Fin 10) : Poly4 := sourceToPoly4 (P1 j)
   have h1p_one : ∀ j : Fin 10, Koala7000.Anchor25Q.IsOnePole (P1 j) := fun j =>
     Koala7000.Anchor25Q.isOnePole_of_rect (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ (hP1_amb j))
@@ -157,42 +156,85 @@ theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (
     rw [hP1_zero j γ hγ r hr, map_zero]
   have hclean : Γ_clean ⊆ Γ := Finset.sdiff_subset
   let J : Marks := fun γ => pointKer4 (jetPoint M F γ)
-  have hest : Estimates (pricing W) Γ_clean J :=
-    estimates M F hlo hhi Dpole hres h22J (R := pricing W) hk_le
-      (ch_row hguards.1) (ch_row hguards.2.1) hH0'_ne hH1'_ne hH0'_prim hH1'_prim
-      hH0'_deg hH0'_cap hH1'_deg hH1'_cap hclean hclean_H0 hclean_H1
-  let D : Donors W Γ_clean J := {
-    G := F_one
-    ne := hne_one
-    cap := hcap_one
-    van := fun j r hr γ hγ => RingHom.mem_ker.mpr (hvan_one j r hr γ (hclean hγ))
+  let ix (j : Fin 10) : Fin 10 := if j = 5 then 4 else j
+  have hir : ∀ j : Fin 10, W.ones (ix j) = W.ones j := by
+    intro j
+    by_cases hj : j = 5
+    · subst j; exact hrow
+    · simp only [ix,ite_eq_right hj]
+  let D : Donors (xPlan W) Γ_clean J := {
+    G := fun j => F_one (ix j)
+    ne := fun j => hne_one (ix j)
+    cap := fun j => by
+      change HasCap4 _ (rowClass4 (W.ones j))
+      rw [← hir j]
+      exact hcap_one (ix j)
+    van := fun j r hr γ hγ => RingHom.mem_ker.mpr
+      (hvan_one (ix j) r (by rw [hir j]; exact hr) γ (hclean hγ))
     slope := by
       intro p hi ht hlt hu
       obtain ⟨hc,hn,hv⟩ := D2_partner_of_slope_prime M F hi ht hlt hu
       exact ⟨D2 p,hn,hc,fun γ hγ hp => RingHom.mem_ker.mpr
         (hv γ (hclean hγ) (RingHom.mem_ker.mp hp))⟩
-    good := hguards }
-  obtain ⟨f⟩ := factors_exist (D.ne 4)
-  have ho := quotient_oracle cov M F hlo hhi W hW_lo hW_hi Dpole hres P1 hP1_ne hP1_amb
-    hclean D (fun _ => rfl)
-  obtain ⟨hb,hf⟩ := source_prices M F hlo hhi W hW_lo hW_hi Dpole hres P1 hP1_ne hP1_amb
-    hclean D rfl f
-  have hresidual := clean_count D f hest ho hb hf hrev
-  have hstatic : (Γ_s0 ∪ Γ_s1).card ≤ staticFee kW F0 F1 := by
-    have hj0 : ((J4 F0).toNat : ℚ) = (J4 F0 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF0_ch)
-    have hj1 : ((J4 F1).toNat : ℚ) = (J4 F1 : ℚ) := by exact_mod_cast Int.toNat_of_nonneg (J4_nonneg hF1_ch)
-    rw [← Nat.cast_le (α := ℚ)]
-    unfold staticFee
-    push_cast
-    rw [hj0,hj1,add_comm]
-    simpa only [sq] using hstat_union
-  have hu : Γ ⊆ (Γ_s0 ∪ Γ_s1) ∪ Γ_clean := by
+    good := hx }
+  have ho := quotient_oracle cov M F hlo hhi (xPlan W) hW_lo hW_hi Dpole hres P1 hP1_ne hP1_amb
+    hclean D rfl rfl
+  have hstart : startingPrice W Γ_clean J (D.G 4) := by
+    change startingPrice W Γ_clean J (sourceToPoly4 (P1 4))
+    rw [← sourceToPoly5_coeff_zero]
+    exact price_source (F := F) hlo hhi hW_lo hW_hi Dpole hres (hP1_amb 4)
+      (lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right _ hW_hi) _) hsz.2.1) hclean
+  obtain ⟨aI,jI,hqI,hvI⟩ := helper_source (F := F) (r := W.skI) (n := W.mI)
+    hHI hHI_amb hHI_zero
+  have hpriceI : startingPrice W Γ_clean J aI.q := by
+    rw [hqI]
+    exact price_source (F := F) hlo hhi hW_lo hW_hi Dpole hres hHI_amb
+      (lt_of_le_of_lt (wt2_mono _ hW_hi) hsz.2.2.1) hclean
+  obtain ⟨aT,jT,hqT,hvT⟩ := helper_source (F := F) (r := W.skT) (n := W.mT)
+    hHT hHT_amb hHT_zero
+  have hpriceT : startingPrice W Γ_clean J aT.q := by
+    rw [hqT]
+    exact price_source (F := F) hlo hhi hW_lo hW_hi Dpole hres hHT_amb
+      (lt_of_le_of_lt (wt2_mono _ hW_hi) hsz.2.2.2) hclean
+  obtain ⟨aU,jU,hqU,hvU⟩ := helper_source (F := F) (r := W.skU) (n := W.mU)
+    hHU hHU_amb hHU_zero
+  have hsymmetric := lastCut_of_symmetric (F := F) hclean hA0 hH0'_ne hH0'_prim
+    hH0'_deg hH0'_cap hclean_H0
+  have hresidual : staticPrice W + Γ_clean.card ≤ middleCap := by
+    refine partition_count (A := Γ_clean) (J := J)
+      ⟨D,rfl,ho,aI,aT,aU,hstart,hpriceI,hpriceT,?_,?_,?_,?_,?_⟩ b
+    · intro B hs hsv
+      exact estimates M F hlo hhi Dpole hres h22J (R := pricing (xPlan W))
+        hx.2.2.2.1 hk_le (ch_row hx.1) (ch_row hx.2.1)
+        hH0'_ne hH0'_prim hH0'_deg hH0'_cap (hs.trans hclean)
+        (fun γ hγ => hclean_H0 γ (hs hγ)) (hvI B (hs.trans hclean) hsv)
+    · intro B hs hsv
+      exact estimates M F hlo hhi Dpole hres h22J (R := pricing (yPlan W))
+        hy.2.2.2.1 hk_le (ch_row hy.1) (ch_row hy.2.1)
+        hH0'_ne hH0'_prim hH0'_deg hH0'_cap (hs.trans hclean)
+        (fun γ hγ => hclean_H0 γ (hs hγ)) (hvT B (hs.trans hclean) hsv)
+    · intro B hs hsv
+      exact estimates M F hlo hhi Dpole hres h22J (R := pricing (uPlan W))
+        hup.2.2.2.1 hk_le (ch_row hup.1) (ch_row hup.2.1)
+        hH0'_ne hH0'_prim hH0'_deg hH0'_cap (hs.trans hclean)
+        (fun γ hγ => hclean_H0 γ (hs hγ)) (hvU B (hs.trans hclean) hsv)
+    · intro B hs
+      exact estimates M F hlo hhi Dpole hres h22J (R := pricing (tPlan W))
+        ht.2.2.2.1 hk_le (ch_row ht.1) (ch_row ht.2.1)
+        hH0'_ne hH0'_prim hH0'_deg hH0'_cap (hs.trans hclean)
+        (fun γ hγ => hclean_H0 γ (hs hγ)) (hsymmetric.subset hs)
+    · intro B hs
+      exact estimates M F hlo hhi Dpole hres h22J (R := pricing (iPlan W))
+        hi.2.2.2.1 hk_le (ch_row hi.1) (ch_row hi.2.1)
+        hH0'_ne hH0'_prim hH0'_deg hH0'_cap (hs.trans hclean)
+        (fun γ hγ => hclean_H0 γ (hs hγ)) (hsymmetric.subset hs)
+  have hu : Γ ⊆ Γ_s0 ∪ Γ_clean := by
     intro γ hγ
-    by_cases h : γ ∈ Γ_s0 ∪ Γ_s1
+    by_cases h : γ ∈ Γ_s0
     · exact Finset.mem_union_left _ h
     · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hγ,h⟩)
   exact (Finset.card_le_card hu).trans ((Finset.card_union_le _ _).trans
-    ((Nat.add_le_add hstatic hresidual).trans hprice))
+    ((Nat.add_le_add_right hstatic _).trans hresidual))
 
 end
 end Koala7000.Cascade26A

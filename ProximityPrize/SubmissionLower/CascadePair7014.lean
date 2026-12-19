@@ -72,8 +72,8 @@ lemma extraCost_eq (k : ℕ) (x y xbar ybar : Class4) :
   push_cast
   ring
 
-theorem weighted_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+theorem weighted_pair_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -84,19 +84,16 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
     {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
     (hP1_cap : HasCap4 P1 x) (hP2_cap : HasCap4 P2 y)
     {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ} (hC0 : Chamber4 C0) (hC1 : Chamber4 C1)
-    {H0' H1' : Poly5} (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
+    {H0' : Poly5} (hH0'_ne : H0' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ B0) (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (C0, B0))
-    (hH1'_deg : H1'.natDegree ≤ B1) (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (C1, B1))
     (hguards : pairGuardsBool k xbar ybar C0 B0 g0 C1 B1 g1 = true)
     {Γ_pair : Finset K} (hsub : Γ_pair ⊆ Γ)
     (hvan1 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P1 = 0)
     (hvan2 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P2 = 0)
     (hvanH0 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hvanH1 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g1, ∀ r1 ≤ g1,
-      MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0)
+    (hvanH1 : LastCut M F Γ_pair C1 B1 g1)
     {D : ℕ → Poly4} {g : ℕ} (hg : 1 ≤ g) (hD0 : D 0 = P2) (hDcap : ∀ i < g, HasCap4 (D i) ybar)
     (hextra : 1 < g → xbar = ybar ∧ extraGuards k ybar = true)
     (hlen : ∀ S, ∀ hm : (Ideal.span {P1,P2}).IsMinimalPrime S, IsResidualSurf S →
@@ -160,8 +157,8 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
       hrest γ (Finset.mem_filter.mp hγ).1 R hR hle⟩
     exact ⟨hr,(Finset.mem_filter.mp hγ).2.2 R hr hle⟩
   have hper := incident_bound M F hlo hhi h22J hk hx hy hxbar hybar hle_x hle_y
-    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap
-    hH1'_deg hH1'_cap hguard_copy hsub hvanH0 hvanH1 hg hD0 hDcap
+    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH0'_prim hH0'_deg hH0'_cap
+    hguard_copy hsub hvanH0 hvanH1 hg hD0 hDcap
     Surfs hSurf_min hSurfs_res G hGsub hon hpri
   let T := Surfs.sigma fun S => Finset.range (W S)
   have hsumW : ∀ E0 E1 : Class4, Chamber4 E0.1 → Chamber4 E1.1 →
@@ -225,8 +222,8 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
   exact le_of_eq (by ring)
 
 /-- Ordinary pair bound via one auxiliary equation. -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -237,25 +234,22 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K
     {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
     (hP1_cap : HasCap4 P1 x) (hP2_cap : HasCap4 P2 y)
     {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ} (hC0 : Chamber4 C0) (hC1 : Chamber4 C1)
-    {H0' H1' : Poly5} (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
+    {H0' : Poly5} (hH0'_ne : H0' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ B0) (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (C0, B0))
-    (hH1'_deg : H1'.natDegree ≤ B1) (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (C1, B1))
     (hguards : pairGuardsBool k xbar ybar C0 B0 g0 C1 B1 g1 = true)
     {Γ_pair : Finset K} (hsub : Γ_pair ⊆ Γ)
     (hvan1 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P1 = 0)
     (hvan2 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P2 = 0)
     (hvanH0 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hvanH1 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g1, ∀ r1 ≤ g1,
-      MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0) :
+    (hvanH1 : LastCut M F Γ_pair C1 B1 g1) :
     (Γ_pair.card : ℚ) ≤ pairCostQ k x y xbar ybar C0 B0 g0 C1 B1 g1 := by
   classical
   let D := fun _ : ℕ => P2
   have hQ := weighted_pair_bound M F hlo hhi Dpole hres h22J hk hx hy hxbar hybar hle_x hle_y
-    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap
-    hH1'_deg hH1'_cap hguards hsub hvan1 hvan2 hvanH0 hvanH1
+    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH0'_prim hH0'_deg hH0'_cap
+    hguards hsub hvan1 hvan2 hvanH0 hvanH1
     (D := D) (g := 1) le_rfl rfl (fun _ _ => hasCap4_mono hle_y hP2_cap)
     (by omega) (fun S hm _ => by
       rw [weight_one (D := D) (show D 0 ∈ S from hm.le (Ideal.subset_span (by simp [D])))]
@@ -267,8 +261,8 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K
 
 /-- **Standard Stage-`s` 4-Cap Mode-1 Pair Bound (`cascade_pair_bound`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i : Fin 5, pairRatesNat k xbar ybar ... i * coord5 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -279,24 +273,21 @@ theorem cascade_pair_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
     {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
     (hP1_cap : HasCap4 P1 x) (hP2_cap : HasCap4 P2 y)
     {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ} (hC0 : Chamber4 C0) (hC1 : Chamber4 C1)
-    {H0' H1' : Poly5} (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
+    {H0' : Poly5} (hH0'_ne : H0' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ B0) (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (C0, B0))
-    (hH1'_deg : H1'.natDegree ≤ B1) (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (C1, B1))
     (hguards : pairGuardsBool k xbar ybar C0 B0 g0 C1 B1 g1 = true)
     {Γ_pair : Finset K} (hsub : Γ_pair ⊆ Γ)
     (hvan1 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P1 = 0)
     (hvan2 : ∀ γ ∈ Γ_pair, MvPolynomial.eval (jetPoint M F γ) P2 = 0)
     (hvanH0 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hvanH1 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g1, ∀ r1 ≤ g1,
-      MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0) :
+    (hvanH1 : LastCut M F Γ_pair C1 B1 g1) :
     (Γ_pair.card : ℚ) ≤
       ∑ i : Fin 5, (pairRatesNat k xbar ybar C0 B0 g0 C1 B1 g1 i : ℚ) * (coord5 x i : ℚ) := by
   have hQ := cascade_pair_bound_Q M F hlo hhi Dpole hres h22J hk hx hy hxbar hybar hle_x hle_y
-    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH1'_ne hH0'_prim hH1'_prim hH0'_deg hH0'_cap
-    hH1'_deg hH1'_cap hguards hsub hvan1 hvan2 hvanH0 hvanH1
+    hP1_irr hndvd hP1_cap hP2_cap hC0 hC1 hH0'_ne hH0'_prim hH0'_deg hH0'_cap
+    hguards hsub hvan1 hvan2 hvanH0 hvanH1
   unfold pairGuardsBool at hguards
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hguards
   rcases hguards with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hg0, hg1⟩, hB0_pos⟩, _⟩, hB1_pos⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩

@@ -1,41 +1,46 @@
-import ProximityPrize.SubmissionLower.AdaptiveMiddle
+import ProximityPrize.SubmissionLower.PriceSchedule7029
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 32000000
-set_option maxRecDepth 48000
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
 
-/-! Adaptive cover for overheads 1341 through 1770. -/
+/-! Three rectangular helpers with shared static content. -/
 
-namespace Koala7014.MiddleWindowCerts
+namespace Koala7014.ReverseCheck
+
+open Koala7000.IsolatedJet22J (p7000)
+open Koala7014.Bezout4Cap
+open Koala7000.StaticDiff (T7000 b7000 Cstat csConst cpConst)
+open Koala7000.MiddleBanks (BankRow WindowCert)
+open Koala7000.Cascade26A (bankCap)
+open Koala7014.CascadePair (eAxis coord5 extraGuards)
+open Koala7024
 
 open Koala7000.MiddleBanks (win2)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 leCap4 addCap4)
-open Koala7014.ReverseCheck
 
-private def moving_w2_0 := movingWindow win2 (88, 28, 13, 28) (191, 62, 28, 62)
+private theorem checked_plain : ordinaryProof win2 := by decide +kernel
 
-private theorem rows_w2_0 : common moving_w2_0 := by decide +kernel
-private theorem price_w2_0_plain : checks moving_w2_0 .plain 203717816263597562 := by decide +kernel
-private theorem price_w2_0_small : checks moving_w2_0 .small 203717816263597562 := by decide +kernel
-private theorem price_w2_0_large : checks moving_w2_0 .large 203717816263597562 := by decide +kernel
+private theorem checked_small : exceptionalProof win2 .small := by decide +kernel
 
-theorem price_w2 : AdaptiveCover win2 274340592451193937 := by
-  intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  change leCap4 (addCap4 s₀ m₀) (88, 28, 13, 28) at h₀
-  change leCap4 (addCap4 s₁ m₁) (191, 62, 28, 62) at h₁
-  simp only [Chamber4, leCap4, addCap4] at hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  left
-  refine ⟨(88, 28, 13, 28), (191, 62, 28, 62), (88, 28, 13, 28), (191, 62, 28, 62), 203717816263597562,
-    ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-    rows_w2_0, price_w2_0_plain, price_w2_0_small, price_w2_0_large⟩
-  · simp only [leCap4] <;> omega
-  · simp only [leCap4] <;> omega
-  · change leCap4 m₀ (88, 28, 13, 28)
-    simp only [leCap4]; omega
-  · change leCap4 m₁ (191, 62, 28, 62)
-    simp only [leCap4]; omega
-  · unfold Chamber4; decide
-  · unfold Chamber4; decide
+private theorem checked_four : exceptionalProof win2 .four := by decide +kernel
 
-end Koala7014.MiddleWindowCerts
+private theorem checked_six : exceptionalProof win2 .six := by decide +kernel
+
+private theorem checked_large : exceptionalProof win2 .large := by decide +kernel
+
+private theorem checked_wide : exceptionalProof win2 .wide := by decide +kernel
+
+theorem win2_budget : Budget win2 := by
+  refine ⟨checked_plain,?_⟩
+  intro e hne
+  cases e with
+  | plain => exact False.elim (hne rfl)
+  | small => exact checked_small
+  | four => exact checked_four
+  | six => exact checked_six
+  | large => exact checked_large
+  | wide => exact checked_wide
+
+end Koala7014.ReverseCheck

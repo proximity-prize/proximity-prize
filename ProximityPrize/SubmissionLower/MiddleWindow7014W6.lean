@@ -1,121 +1,46 @@
-import ProximityPrize.SubmissionLower.AdaptiveMiddle
+import ProximityPrize.SubmissionLower.PriceSchedule7029
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 32000000
-set_option maxRecDepth 48000
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 24000
+set_option backward.isDefEq.respectTransparency false
 
-/-! Adaptive cover for overheads 3011 through 3340. -/
+/-! Three rectangular helpers with shared static content. -/
 
-namespace Koala7014.MiddleWindowCerts
+namespace Koala7014.ReverseCheck
+
+open Koala7000.IsolatedJet22J (p7000)
+open Koala7014.Bezout4Cap
+open Koala7000.StaticDiff (T7000 b7000 Cstat csConst cpConst)
+open Koala7000.MiddleBanks (BankRow WindowCert)
+open Koala7000.Cascade26A (bankCap)
+open Koala7014.CascadePair (eAxis coord5 extraGuards)
+open Koala7024
 
 open Koala7000.MiddleBanks (win6)
-open Koala7014.Bezout4Cap (Cap4 Chamber4 leCap4 addCap4)
-open Koala7014.ReverseCheck
 
-private def moving_w6_0 := movingWindow win6 (49, 14, 6, 14) (185, 60, 28, 60)
+private theorem checked_plain : ordinaryProof win6 := by decide +kernel
 
-private theorem rows_w6_0 : common moving_w6_0 := by decide +kernel
-private theorem price_w6_0_plain : checks moving_w6_0 .plain 243509376820475699 := by decide +kernel
-private theorem price_w6_0_small : checks moving_w6_0 .small 243509376820475699 := by decide +kernel
-private theorem price_w6_0_large : checks moving_w6_0 .large 243509376820475699 := by decide +kernel
+private theorem checked_small : exceptionalProof win6 .small := by decide +kernel
 
-private def moving_w6_1 := movingWindow win6 (49, 14, 6, 14) (164, 18, 9, 18)
+private theorem checked_four : exceptionalProof win6 .four := by decide +kernel
 
-private theorem rows_w6_1 : common moving_w6_1 := by decide +kernel
-private theorem price_w6_1_plain : checks moving_w6_1 .plain 231508347976383550 := by decide +kernel
-private theorem price_w6_1_small : checks moving_w6_1 .small 231508347976383550 := by decide +kernel
-private theorem price_w6_1_large : checks moving_w6_1 .large 231508347976383550 := by decide +kernel
+private theorem checked_six : exceptionalProof win6 .six := by decide +kernel
 
-private def moving_w6_2 := movingWindow win6 (49, 14, 6, 14) (46, 18, 9, 18)
+private theorem checked_large : exceptionalProof win6 .large := by decide +kernel
 
-private theorem rows_w6_2 : common moving_w6_2 := by decide +kernel
-private theorem price_w6_2_plain : checks moving_w6_2 .plain 226861936841896307 := by decide +kernel
-private theorem price_w6_2_small : checks moving_w6_2 .small 226861936841896307 := by decide +kernel
-private theorem price_w6_2_large : checks moving_w6_2 .large 226861936841896307 := by decide +kernel
+private theorem checked_wide : exceptionalProof win6 .wide := by decide +kernel
 
-private def moving_w6_3 := movingWindow (reuseWindow win6) (46, 7, 3, 7) (46, 7, 3, 7)
+theorem win6_budget : Budget win6 := by
+  refine ⟨checked_plain,?_⟩
+  intro e hne
+  cases e with
+  | plain => exact False.elim (hne rfl)
+  | small => exact checked_small
+  | four => exact checked_four
+  | six => exact checked_six
+  | large => exact checked_large
+  | wide => exact checked_wide
 
-private theorem rows_w6_3 : common moving_w6_3 := by decide +kernel
-private theorem price_w6_3_plain : checks moving_w6_3 .plain 216065428007632737 := by decide +kernel
-private theorem price_w6_3_small : checks moving_w6_3 .small 216065428007632737 := by decide +kernel
-private theorem price_w6_3_large : checks moving_w6_3 .large 216065428007632737 := by decide +kernel
-
-private def moving_w6_4 := movingWindow (reuseWindow win6) (4, 4, 3, 7) (4, 4, 3, 7)
-
-private theorem rows_w6_4 : common moving_w6_4 := by decide +kernel
-private theorem price_w6_4_plain : checks moving_w6_4 .plain 214122922088675722 := by decide +kernel
-private theorem price_w6_4_small : checks moving_w6_4 .small 214122922088675722 := by decide +kernel
-private theorem price_w6_4_large : checks moving_w6_4 .large 214122922088675722 := by decide +kernel
-
-theorem price_w6 : AdaptiveCover win6 274340592451193937 := by
-  intro s₀ m₀ s₁ m₁ hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  change leCap4 (addCap4 s₀ m₀) (49, 14, 6, 14) at h₀
-  change leCap4 (addCap4 s₁ m₁) (185, 60, 28, 60) at h₁
-  simp only [Chamber4, leCap4, addCap4] at hs₀ hm₀ hs₁ hm₁ h₀ h₁
-  by_cases part0 : s₁.2.2.2 ≤ 41
-  · left
-    refine ⟨(49, 14, 6, 14), (185, 60, 28, 60), (49, 14, 6, 14), (185, 41, 20, 41), 243509376820475699,
-      ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-      rows_w6_0, price_w6_0_plain, price_w6_0_small, price_w6_0_large⟩
-    · simp only [leCap4] <;> omega
-    · simp only [leCap4] <;> omega
-    · change leCap4 m₀ (49, 14, 6, 14)
-      simp only [leCap4]; omega
-    · change leCap4 m₁ (185, 60, 28, 60)
-      simp only [leCap4]; omega
-    · unfold Chamber4; decide
-    · unfold Chamber4; decide
-  · by_cases part2 : s₁.1 ≤ 138
-    · left
-      refine ⟨(49, 14, 6, 14), (164, 18, 9, 18), (49, 14, 6, 14), (138, 60, 28, 60), 231508347976383550,
-        ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-        rows_w6_1, price_w6_1_plain, price_w6_1_small, price_w6_1_large⟩
-      · simp only [leCap4] <;> omega
-      · simp only [leCap4] <;> omega
-      · change leCap4 m₀ (49, 14, 6, 14)
-        simp only [leCap4]; omega
-      · change leCap4 m₁ (164, 18, 9, 18)
-        simp only [leCap4]; omega
-      · unfold Chamber4; decide
-      · unfold Chamber4; decide
-    · by_cases part4 : s₁.2.2.2 ≤ 52
-      · left
-        refine ⟨(49, 14, 6, 14), (46, 18, 9, 18), (49, 14, 6, 14), (185, 52, 26, 52), 226861936841896307,
-          ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-          rows_w6_2, price_w6_2_plain, price_w6_2_small, price_w6_2_large⟩
-        · simp only [leCap4] <;> omega
-        · simp only [leCap4] <;> omega
-        · change leCap4 m₀ (49, 14, 6, 14)
-          simp only [leCap4]; omega
-        · change leCap4 m₁ (46, 18, 9, 18)
-          simp only [leCap4]; omega
-        · unfold Chamber4; decide
-        · unfold Chamber4; decide
-      · by_cases part6 : s₁.1 ≤ 180
-        · right
-          refine ⟨(46, 7, 3, 7), (46, 7, 3, 7), (0, 0, 0, 0), (180, 60, 28, 60), 216065428007632737,
-            ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-            rows_w6_3, price_w6_3_plain, price_w6_3_small, price_w6_3_large⟩
-          · simp only [leCap4] <;> omega
-          · simp only [leCap4] <;> omega
-          · change leCap4 m₁ (46, 7, 3, 7)
-            simp only [leCap4]; omega
-          · change leCap4 m₁ (46, 7, 3, 7)
-            simp only [leCap4]; omega
-          · unfold Chamber4; decide
-          · unfold Chamber4; decide
-        · right
-          refine ⟨(4, 4, 3, 7), (4, 4, 3, 7), (0, 0, 0, 0), (185, 60, 28, 60), 214122922088675722,
-            ?_, ?_, ?_, ?_, ?_, ?_, by decide, by decide, by decide +kernel,
-            rows_w6_4, price_w6_4_plain, price_w6_4_small, price_w6_4_large⟩
-          · simp only [leCap4] <;> omega
-          · simp only [leCap4] <;> omega
-          · change leCap4 m₁ (4, 4, 3, 7)
-            simp only [leCap4]; omega
-          · change leCap4 m₁ (4, 4, 3, 7)
-            simp only [leCap4]; omega
-          · unfold Chamber4; decide
-          · unfold Chamber4; decide
-
-end Koala7014.MiddleWindowCerts
+end Koala7014.ReverseCheck

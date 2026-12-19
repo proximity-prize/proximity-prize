@@ -34,14 +34,14 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-/-- Common preparation for terminal `Anchor25Q` partner extraction: pulls `θ^11 ∣ P8` and `θ^2 ∣ P9`
+/-- Common preparation for terminal `Anchor25Q` partner extraction: pulls `θ^(g8+1) ∣ P8` and `θ^(g9+1) ∣ P9`
 to a primitive 1-pole `θ0 : Source2` matching `exactClass4 θ` on `(d, w, u, a)`. -/
 private lemma prep_anchor25q_source2 {k : ℕ} (hk2 : 2 ≤ k)
-    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
+    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 k W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 k W9)
     {θ : Poly4} (hθne : θ ≠ 0) (hcan : CancelZ θ)
-    (hdvd8 : θ ^ 11 ∣ sourceToPoly4 P8) (hdvd9 : θ ^ 2 ∣ sourceToPoly4 P9) :
+    (hdvd8 : θ ^ (g8+1) ∣ sourceToPoly4 P8) (hdvd9 : θ ^ (g9+1) ∣ sourceToPoly4 P9) :
     ∃ (θ0 : Source2) (c : BaseField),
       c ≠ 0 ∧ Koala7000.Anchor25Q.IsOnePole θ0 ∧ Koala7000.Anchor25Q.IsPrimitiveX θ0 ∧
       Koala7000.Anchor25Q.CancelSource θ0 ∧ sourceToPoly4 θ0 = MvPolynomial.C c * θ ∧
@@ -49,11 +49,11 @@ private lemma prep_anchor25q_source2 {k : ℕ} (hk2 : 2 ≤ k)
       (Koala7000.Anchor25Q.exactCaps k θ0).2.1 = (exactClass4 θ).1.2.2.2 ∧
       (Koala7000.Anchor25Q.exactCaps k θ0).2.2.1 = (exactClass4 θ).1.2.2.1 ∧
       (Koala7000.Anchor25Q.exactCaps k θ0).2.2.2.1 = (exactClass4 θ).2 ∧
-      11 * (Koala7000.Anchor25Q.exactCaps k θ0).1 ≤ D8 ∧
-      11 * (Koala7000.Anchor25Q.exactCaps k θ0).2.1 ≤ w8 ∧
-      11 * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.1 ≤ u8 ∧
-      2 * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.2.1 ≤ A9 ∧
-      11 * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.2.2 < W8 := by
+      (g8+1) * (Koala7000.Anchor25Q.exactCaps k θ0).1 ≤ D8 ∧
+      (g8+1) * (Koala7000.Anchor25Q.exactCaps k θ0).2.1 ≤ w8 ∧
+      (g8+1) * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.1 ≤ u8 ∧
+      (g9+1) * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.2.1 ≤ A9 ∧
+      (g8+1) * (Koala7000.Anchor25Q.exactCaps k θ0).2.2.2.2 < W8 := by
   obtain ⟨θ0, c, hc_ne, hθ0_1p, hθ0_prim, hθ0_eq⟩ := exists_primitive_source2_of_poly4 hθne
   have hP8_1p : Koala7000.Anchor25Q.IsOnePole P8 :=
     Koala7000.Anchor25Q.isOnePole_of_rect (Koala7000.Plucker.triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hP8_amb)
@@ -96,18 +96,18 @@ private lemma prep_anchor25q_source2 {k : ℕ} (hk2 : 2 ≤ k)
         exact ⟨q, mul_left_cancel₀ hθ0_map_ne hq⟩
       obtain ⟨Q2, hQ2_1p, hQ1_eq⟩ := ih Q1 hQ1_1p hdn
       exact ⟨Q2, hQ2_1p, by rw [hM0_eq, hQ1_eq, pow_succ', mul_assoc]⟩
-  obtain ⟨Q8, hQ8_1p, hP8_fac⟩ := hpull 11 P8 hP8_1p hdvd8
-  obtain ⟨Q9, hQ9_1p, hP9_fac⟩ := hpull 2 P9 hP9_1p hdvd9
+  obtain ⟨Q8, hQ8_1p, hP8_fac⟩ := hpull (g8+1) P8 hP8_1p hdvd8
+  obtain ⟨Q9, hQ9_1p, hP9_fac⟩ := hpull (g9+1) P9 hP9_1p hdvd9
   have hQ8_ne : Q8 ≠ 0 := fun h0 => hP8_ne (by rw [hP8_fac, h0, mul_zero])
   have hQ9_ne : Q9 ≠ 0 := fun h0 => hP9_ne (by rw [hP9_fac, h0, mul_zero])
-  have hP8_amb' : θ0 ^ 11 * Q8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 w8 u8 A8 0 k W8 := by
+  have hP8_amb' : θ0 ^ (g8+1) * Q8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 w8 u8 A8 0 k W8 := by
     intro e a s hcond; rw [← hP8_fac]
     exact hP8_amb e a s fun hc => hcond ⟨⟨hc.1.1, by have := hc.1.2.2.2; omega, hc.1.2.2.1, hc.1.2.2.2⟩, hc.2.1, hc.2.2⟩
-  have hP9_amb' : θ0 ^ 2 * Q9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 w9 u9 A9 0 k W9 := by
+  have hP9_amb' : θ0 ^ (g9+1) * Q9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 w9 u9 A9 0 k W9 := by
     intro e a s hcond; rw [← hP9_fac]
     exact hP9_amb e a s fun hc => hcond ⟨⟨hc.1.1, by have := hc.1.2.2.2; omega, hc.1.2.2.1, hc.1.2.2.2⟩, hc.2.1, hc.2.2⟩
-  obtain ⟨h9d, h9r, h9h, _, h9H⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne 11 D8 w8 u8 A8 W8 Q8 hQ8_1p hQ8_ne hP8_amb'
-  obtain ⟨_, _, _, h2a, _⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne 2 D9 w9 u9 A9 W9 Q9 hQ9_1p hQ9_ne hP9_amb'
+  obtain ⟨h9d, h9r, h9h, _, h9H⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne (g8+1) D8 w8 u8 A8 W8 Q8 hQ8_1p hQ8_ne hP8_amb'
+  obtain ⟨_, _, _, h2a, _⟩ := cofactor_pow_bounds hk2 hθ0_1p hθ0_ne (g9+1) D9 w9 u9 A9 W9 Q9 hQ9_1p hQ9_ne hP9_amb'
   have hsupp_eq : (sourceToPoly4 θ0).support = θ.support := by
     rw [hθ0_eq]; ext m; simp only [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul]
     exact ⟨right_ne_zero_of_mul, fun h => mul_ne_zero hc_ne h⟩
@@ -176,17 +176,17 @@ private lemma splitPartner_of_source {θ : Poly4} {θ0 G : Source2} {c : BaseFie
     · refine hasCap4_mono ?_ (hasCap4_of_sourceToPoly4_tight hB)
       exact ⟨⟨le_rfl, min_le_left _ _, le_rfl, min_le_left _ _⟩, le_rfl⟩
 
-/-- **Terminal Moving Positive-`E` Partner (LO Band `976 ≤ m ≤ 2600`):**
+/-- **Terminal Moving Positive-`E` Partner (LO Band `901 ≤ m ≤ 2600`):**
 Wraps `Anchor25Q.anchor_25q_lo_7014`, returning a 4-cap partner with separate factor bounds with zero exception polynomials. -/
-theorem terminal_partner_lo (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
-    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
+theorem terminal_partner_lo (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
+    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / 11 ≤ 28) (hw8 : w8 / 11 ≤ 9) (hu8 : u8 / 11 ≤ 3) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 11 ≤ 3930000)
+    (hD8 : D8 / (g8+1) ≤ 28) (hw8 : w8 / (g8+1) ≤ 9) (hu8 : u8 / (g8+1) ≤ 3) (hA9 : A9 / (g9+1) ≤ 398) (hW8 : (W8 - 1) / (g8+1) ≤ 3930000)
     {θ : Poly4} (hθne : θ ≠ 0) (hcan : CancelZ θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
-    (hdvd8 : θ ^ 11 ∣ sourceToPoly4 P8) (hdvd9 : θ ^ 2 ∣ sourceToPoly4 P9) :
+    (hdvd8 : θ ^ (g8+1) ∣ sourceToPoly4 P8) (hdvd9 : θ ^ (g9+1) ∣ sourceToPoly4 P9) :
     let bk := Koala7000.Anchor25Q.tierBankLo (exactClass4 θ).1.1 (exactClass4 θ).1.2.2.2 (exactClass4 θ).1.2.2.1
     ∃ G4 : Poly4,
       ¬ (θ ∣ G4) ∧
@@ -197,6 +197,13 @@ theorem terminal_partner_lo (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M 
   obtain ⟨θ0, c, hc_ne, hθ0_1p, hθ0_prim, hθ0_can, hθ0_eq, hsd, hsw, hsu, hsa, h9d, h9r, h9h, h2a, h9H⟩ :=
     prep_anchor25q_source2 hk2 hP8_ne hP8_amb hP9_ne hP9_amb hθne hcan hdvd8 hdvd9
   have hb_eq : Koala7000.Anchor25QCert.b7000 = b7000 := rfl
+  have divBound {x a g : ℕ} (h : (g+1) * x ≤ a) : x ≤ a / (g+1) :=
+    (Nat.le_div_iff_mul_le (Nat.succ_pos g)).mpr (by rwa [mul_comm])
+  have hu8' := (divBound h9h).trans hu8
+  have hw8' := (divBound h9r).trans hw8
+  have hd8' := (divBound h9d).trans hD8
+  have ha9' := (divBound h2a).trans hA9
+  have hh8' := (divBound (a := W8 - 1) (g := g8) (Nat.le_sub_one_of_lt h9H)).trans hW8
   obtain ⟨G, _, hG_1p, hG_ndvd, hG_amb, hG_van⟩ :=
     Koala7000.Anchor25Q.anchor_25q_lo_7014 cov M F hlo hhi hθ0_1p hθ0_prim hθ0_can
       (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)
@@ -228,19 +235,19 @@ theorem terminal_partner_lo (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M 
     change MvPolynomial.aeval (jetPoint M F γ) (sourceToPoly4 G) = 0
     rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
 
-/-- **Terminal Moving Positive-`E` Partner (HI Band `2601 ≤ m ≤ 3623`):**
+/-- **Terminal Moving Positive-`E` Partner (HI Band `2601 ≤ m ≤ 3726`):**
 Wraps `Anchor25Q.anchor_25q_hi_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` with separate factor bounds. -/
-theorem terminal_partner_hi (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
-    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 : ℕ} {P8 P9 : Source2}
+theorem terminal_partner_hi (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+    {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / 11 ≤ 32) (hw8 : w8 / 11 ≤ 10) (hu8 : u8 / 11 ≤ 4) (hA9 : A9 / 2 ≤ 398) (hW8 : (W8 - 1) / 11 ≤ 4490000)
+    (hD8 : D8 / (g8+1) ≤ 32) (hw8 : w8 / (g8+1) ≤ 10) (hu8 : u8 / (g8+1) ≤ 4) (hA9 : A9 / (g9+1) ≤ 398) (hW8 : (W8 - 1) / (g8+1) ≤ 4490000)
     {θ : Poly4} (hθne : θ ≠ 0) (hcan : CancelZ θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
-    (hdvd8 : θ ^ 11 ∣ sourceToPoly4 P8) (hdvd9 : θ ^ 2 ∣ sourceToPoly4 P9) :
+    (hdvd8 : θ ^ (g8+1) ∣ sourceToPoly4 P8) (hdvd9 : θ ^ (g9+1) ∣ sourceToPoly4 P9) :
     let d := (exactClass4 θ).1.1
     let r := (exactClass4 θ).1.2.2.2
     let h := (exactClass4 θ).1.2.2.1
@@ -259,6 +266,13 @@ theorem terminal_partner_hi (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M 
   obtain ⟨θ0, c, hc_ne, hθ0_1p, hθ0_prim, hθ0_can, hθ0_eq, hsd, hsw, hsu, hsa, h9d, h9r, h9h, h2a, h9H⟩ :=
     prep_anchor25q_source2 hk2 hP8_ne hP8_amb hP9_ne hP9_amb hθne hcan hdvd8 hdvd9
   have hb_eq : Koala7000.Anchor25QCert.b7000 = b7000 := rfl
+  have divBound {x a g : ℕ} (h : (g+1) * x ≤ a) : x ≤ a / (g+1) :=
+    (Nat.le_div_iff_mul_le (Nat.succ_pos g)).mpr (by rwa [mul_comm])
+  have hu8' := (divBound h9h).trans hu8
+  have hw8' := (divBound h9r).trans hw8
+  have hd8' := (divBound h9d).trans hD8
+  have ha9' := (divBound h2a).trans hA9
+  have hh8' := (divBound (a := W8 - 1) (g := g8) (Nat.le_sub_one_of_lt h9H)).trans hW8
   obtain ⟨Vs0, G, hVs_card, hVs_spec, _, hG_1p, hG_ndvd, hG_amb, hG_van⟩ :=
     Koala7000.Anchor25Q.anchor_25q_hi_7014 cov M F hlo hhi hθ0_1p hθ0_prim hθ0_can
       (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega) (by rw [hb_eq]; omega)

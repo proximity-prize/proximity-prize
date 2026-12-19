@@ -63,10 +63,10 @@ noncomputable section
 def surfaceCost (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 : ℕ) (S : Ideal Poly4) : ℚ :=
   let L0 : Cap4 := pairL0 xbar.1 ybar.1 C0
   let R0 : Class4 := (C0, B0)
-  let R1 : Class4 := (C1, B1)
+  let R1 : Class4 := (C1, 25000)
   let A0 : Class4 := (C0, B0 * (p7000 + 1))
   let a1 : Class4 := (C0, B0 + (B0 - 1) * p7000)
-  let A1 : Class4 := (C1, B1 * (p7000 + 1))
+  let A1 : Class4 := (C1, 25000 + B1 * p7000)
   let r0 : ℕ := g0 + 1
   let r1 : ℕ := g1 + 1
   let Dcl : Class4 := pairDcl C0 B0 g0 C1 B1
@@ -112,10 +112,10 @@ lemma sum_surfaceCost {ι : Type*} (T : Finset ι) (idx : ι → Ideal Poly4)
   classical
   let L0 : Cap4 := pairL0 xbar.1 ybar.1 C0
   let R0 : Class4 := (C0, B0)
-  let R1 : Class4 := (C1, B1)
+  let R1 : Class4 := (C1, 25000)
   let A0 : Class4 := (C0, B0 * (p7000 + 1))
   let a1 : Class4 := (C0, B0 + (B0 - 1) * p7000)
-  let A1 : Class4 := (C1, B1 * (p7000 + 1))
+  let A1 : Class4 := (C1, 25000 + B1 * p7000)
   let r0 : ℕ := g0 + 1
   let r1 : ℕ := g1 + 1
   let Dcl : Class4 := pairDcl C0 B0 g0 C1 B1
@@ -256,7 +256,7 @@ lemma sum_surfaceCost {ι : Type*} (T : Finset ι) (idx : ι → Ideal Poly4)
     hsym34 (C0, B0 * (p7000 + 1)) (pairDcl C0 B0 g0 C1 B1),
     hsym34 (pairA1hat C1 B1 g1) (pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1, 0),
     hsym34 (C0, B0) (pairL0 xbar.1 ybar.1 C0, 0),
-    hsym34 (C1, B1) (pairL0 xbar.1 ybar.1 C0, 0)]
+    hsym34 (C1, 25000) (pairL0 xbar.1 ybar.1 C0, 0)]
   ring
 
 end

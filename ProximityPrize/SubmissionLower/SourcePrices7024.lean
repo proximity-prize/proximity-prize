@@ -42,19 +42,18 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem source_prices {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+theorem source_prices {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
-    (P1 : Fin 10 → Source2) (hP1_ne : ∀ idx, P1 idx ≠ 0)
-    (hP1_amb : ∀ idx, let r := W.ones idx;
-      P1 idx ∈ Koala7000.Plucker.TriWeightedAmbient r.D r.w r.t r.u r.A 0 (b7000 + M.overhead.toNat)
-        (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
+    {d w t v a b wt j : ℕ} {P : Source2}
+    (hP_amb : P ∈ Koala7000.Plucker.TriWeightedAmbient d w t v a b
+      (b7000 + M.overhead.toNat) wt) (hW0_lt : wt < p7000)
     {Γ_clean : Finset K} (hclean : Γ_clean ⊆ Γ)
     (D : Donors W Γ_clean (fun γ => pointKer4 (jetPoint M F γ)))
-    (hG : D.G 4 = sourceToPoly4 (P1 4)) (f : Factors (D.G 4)) :
+    (hG : D.G 4 = (sourceToPoly5 P).coeff j) (f : Factors (D.G 4)) :
     (cheap f Γ_clean (fun γ => pointKer4 (jetPoint M F γ))).card ≤ basicFee W ∧
       staticPrices D f := by
   classical
@@ -63,13 +62,12 @@ theorem source_prices {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
   set u0 := base W
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134694 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 134797 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
   have hrow_D_lt : ∀ j : Fin 10, (W.ones j).D < p7000 := fun j => (D.good.2.2.1 j).2.2.2.2
   have hA0_lt := D.good.2.2.2.2.1
-  have hW0_hi := D.good.2.2.2.2.2.1
   have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
   let Primes := f.s
   have hP_irr : ∀ θ ∈ Primes, Irreducible θ := f.irr
@@ -213,11 +211,11 @@ theorem source_prices {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
       have hθ_Z : IsZFree θ := isZFree_of_hasCap4 (hasCap4_mono (leClass4_mk le_rfl le_rfl le_rfl le_rfl (le_of_eq ha0)) (hasCap4_exactClass4 θ))
       have hθ_wt : TrueWeightLT θ kM p7000 := by
         obtain ⟨i0, hi0⟩ := Koala7000.StaticDiff.exists_zCoeff_ne_zero (D.ne 4)
-        have hcoeff_eq : zCoeff i0 (D.G 4) = embedL4 (zvCoeff4 (P1 4) i0 0) := by
+        have hcoeff_eq : zCoeff i0 (D.G 4) = embedL4 (zvCoeff4 P i0 j) := by
           rw [hG]
-          rw [← sourceToPoly5_coeff_zero (P1 4), zCoeff_coeff_sourceToPoly5]
-        have hzv_ne : zvCoeff4 (P1 4) i0 0 ≠ 0 := fun h0 => hi0 (by rw [hcoeff_eq, h0, map_zero])
-        have hdvd_i0 : θ ∣ embedL4 (zvCoeff4 (P1 4) i0 0) := by
+          rw [zCoeff_coeff_sourceToPoly5]
+        have hzv_ne : zvCoeff4 P i0 j ≠ 0 := fun h0 => hi0 (by rw [hcoeff_eq, h0, map_zero])
+        have hdvd_i0 : θ ∣ embedL4 (zvCoeff4 P i0 j) := by
           rw [← hcoeff_eq]
           obtain ⟨q, hq⟩ := hP_dvd0 θ hθP
           refine ⟨zCoeff i0 q, ?_⟩
@@ -264,12 +262,8 @@ theorem source_prices {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
             · have ha3 : ab.1 3 ≠ 0 := fun h0 => hm3 (by have := congrArg (fun u : Fin 4 →₀ ℕ => u 3) (Finset.mem_antidiagonal.mp hab); simp [h0, hb3] at this; exact this.symm)
               rw [show θ.coeff ab.1 = 0 from by by_contra hne; exact ha3 (hθ_Z _ (MvPolynomial.mem_support_iff.mpr hne)), zero_mul]
             · rw [ite_eq_right hb3, mul_zero]
-        have hW0_lt : (W.ones 4).S * T7000 + M.overhead.toNat * ((W.ones 4).D + (W.ones 4).w) < p7000 := by
-          have hmul : M.overhead.toNat * ((W.ones 4).D + (W.ones 4).w) ≤ W.hi * ((W.ones 4).D + (W.ones 4).w) :=
-            Nat.mul_le_mul_right _ hW_hi
-          exact lt_of_le_of_lt (Nat.add_le_add_left hmul _) hW0_hi
         obtain ⟨Q_L, c_L, hc_L, hQ_eq, hQ_bd⟩ :=
-          trueWeightLT_of_dvd_zvCoeff4 (by change 2 ≤ b7000 + M.overhead.toNat; unfold b7000; omega) (hP1_amb 4) hzv_ne hθ_Z hθ_irr.ne_zero hdvd_i0
+          trueWeightLT_of_dvd_zvCoeff4 (by change 2 ≤ b7000 + M.overhead.toNat; unfold b7000; omega) hP_amb hzv_ne hθ_Z hθ_irr.ne_zero hdvd_i0
         exact ⟨Q_L, c_L, hc_L, hQ_eq, fun m hm => (hQ_bd m hm).trans hW0_lt⟩
       have hRE : 1 ≤ θ.degreeOf 2 := by
         have hne_s : θ.support.Nonempty := MvPolynomial.support_nonempty.mpr hθ_irr.ne_zero

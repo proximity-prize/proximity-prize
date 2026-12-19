@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.LastCut7029
 import ProximityPrize.SubmissionLower.AccountSurfaces7024
 import ProximityPrize.SubmissionLower.IsolateContact7024
 
@@ -64,8 +65,8 @@ noncomputable section
 /-- The usual per-surface estimate remains valid under priority by contact
 length. On the isolated-curve step we replace the second equation to remove
 interference by components of lower priority. -/
-lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 976 ≤ M.overhead) (hhi : M.overhead ≤ 3623)
+lemma incident_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x y xbar ybar : Class4}
@@ -74,17 +75,14 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
     {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
     (hP1_cap : HasCap4 P1 x) (hP2_cap : HasCap4 P2 y)
     {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ} (hC0 : Chamber4 C0) (hC1 : Chamber4 C1)
-    {H0' H1' : Poly5} (hH0'_ne : H0' ≠ 0) (hH1'_ne : H1' ≠ 0)
+    {H0' : Poly5} (hH0'_ne : H0' ≠ 0)
     (hH0'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H0'.coeff j))
-    (hH1'_prim : ∀ p : Poly3, Irreducible p → ¬ ∀ j i, emb34 p ∣ zCoeff i (H1'.coeff j))
     (hH0'_deg : H0'.natDegree ≤ B0) (hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (C0, B0))
-    (hH1'_deg : H1'.natDegree ≤ B1) (hH1'_cap : ∀ j, HasCap4 (H1'.coeff j) (C1, B1))
     (hguards : pairGuardsBool k xbar ybar C0 B0 g0 C1 B1 g1 = true)
     {Γ_pair : Finset K} (hsub : Γ_pair ⊆ Γ)
     (hvanH0 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hvanH1 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g1, ∀ r1 ≤ g1,
-      MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H1'))) = 0)
+    (hvanH1 : LastCut M F Γ_pair C1 B1 g1)
     {D : ℕ → Poly4} {g : ℕ} (hg : 1 ≤ g) (hD0 : D 0 = P2) (hDcap : ∀ i < g, HasCap4 (D i) ybar)
     (Surfs : Finset (Ideal Poly4))
     (hSurf_min : ∀ S ∈ Surfs, (Ideal.span {P1,P2}).IsMinimalPrime S)
@@ -104,10 +102,10 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
   let kM : ℕ := b7000 + M.overhead.toNat
   let L0 : Cap4 := pairL0 xbar.1 ybar.1 C0
   let R0 : Class4 := (C0, B0)
-  let R1 : Class4 := (C1, B1)
+  let R1 : Class4 := (C1, 25000)
   let A0 : Class4 := (C0, B0 * (p7000 + 1))
   let a1 : Class4 := (C0, B0 + (B0 - 1) * p7000)
-  let A1 : Class4 := (C1, B1 * (p7000 + 1))
+  let A1 : Class4 := (C1, 25000 + B1 * p7000)
   let r0 : ℕ := g0 + 1
   let r1 : ℕ := g1 + 1
   let Dcl : Class4 := pairDcl C0 B0 g0 C1 B1
@@ -128,9 +126,6 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
     select_typeI_typeII hH0'_ne hH0'_prim hH0'_deg hH0'_cap Surfs hSurfs_res
   obtain ⟨c_comb, F0_comb, hc_comb_ne, hF0comb_eq, hF0comb_deg, hF0comb_cap, hF0comb_nz⟩ :=
     exists_combined_H0_cut hF0I_deg hF0I_cap hF0II_deg hF0II_cap Surfs hF0I_I hF0I_II hF0II_II
-  obtain ⟨F1_I, F1_II, c1I, c1II, hF1I_eq, hF1II_eq, hF1I_deg, hF1I_cap, hF1II_deg, hF1II_cap,
-    hF1I_I, hF1I_II, hF1II_II⟩ :=
-    select_typeI_typeII hH1'_ne hH1'_prim hH1'_deg hH1'_cap Surfs hSurfs_res
   -- Guards on EVERY `S ∈ Surfs` (including the 5th ray `K0Class4`!):
   have hS_guard : ∀ S ∈ Surfs,
       mixedDeg4 ![Y0Class4, UClass4, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ) ∧
@@ -238,7 +233,8 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
     haveI : S.IsPrime := hRes.isPrime
     obtain ⟨hgYU, hgZU, hgJU, hgKU, hgYR0, hgYR1, hgUA0⟩ := hS_guard S hS
     let F0_S : Poly5 := if IsTypeI H0' g0 S then F0_I else F0_II
-    let F1_S : Poly5 := if IsTypeI H1' g1 S then F1_I else F1_II
+    obtain ⟨F1_S,hF1_deg,hF1_cap,hF1_nz,hF1_van⟩ := hvanH1 S hRes
+    change ∀ j, HasCap4 (F1_S.coeff j) R1 at hF1_cap
     have hF0_deg : F0_S.natDegree ≤ B0 := by dsimp only [F0_S]; split_ifs <;> assumption
     have hF0_cap : ∀ j, HasCap4 (F0_S.coeff j) R0 := fun j => by
       dsimp only [F0_S]; split_ifs
@@ -249,15 +245,6 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
       · exact hF0I_I S hS hI
       · exact hF0II_II S hS hI
     have hF0_prop : specFrob F0_S ∉ S := surface_proper_cut hRes hC0 hF0_nz hF0_cap hgYU hgYR0
-    have hF1_deg : F1_S.natDegree ≤ B1 := by dsimp only [F1_S]; split_ifs <;> assumption
-    have hF1_cap : ∀ j, HasCap4 (F1_S.coeff j) R1 := fun j => by
-      dsimp only [F1_S]; split_ifs
-      · exact hF1I_cap j
-      · exact hasCap4_mono (c1 := (C1, 0)) (c2 := R1) ⟨leCap4_refl C1, Nat.zero_le B1⟩ (hF1II_cap j)
-    have hF1_nz : ∃ j, F1_S.coeff j ∉ S := by
-      dsimp only [F1_S]; split_ifs with hI
-      · exact hF1I_I S hS hI
-      · exact hF1II_II S hS hI
     have hF1_prop : specFrob F1_S ∉ S := surface_proper_cut hRes hC1 hF1_nz hF1_cap hgYU hgYR1
     have hΓS_sub_pair : Γ_S_of S ⊆ Γ_pair := hsubS S hS
     have hΓS_onS : ∀ γ ∈ Γ_S_of S, S ≤ pointKer4 (jetPoint M F γ) := honS S hS
@@ -268,9 +255,7 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
       · exact hvan_FII hF0II_eq hI γ (hΓS_sub_pair hγ) (hΓS_onS γ hγ) r hr
     have hΓS_vanF1 : ∀ r ≤ g1, ∀ γ ∈ Γ_S_of S,
         MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r F1_S)) = 0 := fun r hr γ hγ => by
-      dsimp only [F1_S]; split_ifs with hI
-      · exact hvan_FI hF1I_eq hvanH1 γ (hΓS_sub_pair hγ) r hr
-      · exact hvan_FII hF1II_eq hI γ (hΓS_sub_pair hγ) (hΓS_onS γ hγ) r hr
+      exact hF1_van γ (hΓS_sub_pair hγ) (hΓS_onS γ hγ) r hr
     let JC := S ⊔ Ideal.span {specFrob F0_S}
     let Γ_onC (C : Ideal Poly4) : Finset K1.K := (Γ_S_of S).filter fun γ => C ≤ pointKer4 (jetPoint M F γ)
     let AllC := JC.minimalPrimesFinset.filter fun C => (Γ_onC C).Nonempty
@@ -526,13 +511,11 @@ lemma incident_bound {u del} (M : P1.ModelAt 34805 u del) {Γ : Finset K}
         (fun r hr γ hγ => hΓS_vanF1 r hr γ (Finset.mem_filter.mp hγ).1)
       have hA1_eq : addClass4 R1 (scaleClass4 (B1 * p7000) UClass4) = A1 := by
         simp only [R1, A1, addClass4, addCap4, scaleClass4, scaleCap4, UClass4, mul_zero, add_zero, mul_one]
-        exact Prod.ext rfl (by rw [Nat.mul_add, mul_one, Nat.add_comm])
       have ha1'_le : leClass4 (addClass4 R1 (scaleClass4 ((B1 - 1) * p7000) UClass4)) A1 := by
         simp only [R1, A1, addClass4, addCap4, scaleClass4, scaleCap4, UClass4, leClass4, leCap4, mul_zero, add_zero, mul_one]
         refine ⟨⟨le_rfl, le_rfl, le_rfl, le_rfl⟩, ?_⟩
         have hsub1 : (B1 - 1) * p7000 ≤ B1 * p7000 := Nat.mul_le_mul_right _ (Nat.sub_le _ _)
-        rw [Nat.mul_add, mul_one, Nat.add_comm]
-        exact Nat.add_le_add_right hsub1 B1
+        exact Nat.add_le_add_left hsub1 25000
       have hleA1 : ((Γ_onC C).card : ℚ) ≤ curveDeg4 C A1 := by
         by_cases hm : specFrob F1_S ∈ C
         · exact (hnf.2 hm).trans (curveDeg4_mono hprops.2.2.1 (chamber4_add hC1 (chamber4_scale chamber4_U _)) hC1 ha1'_le)
