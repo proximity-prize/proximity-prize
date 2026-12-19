@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179254 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179244 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 

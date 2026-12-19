@@ -150,8 +150,8 @@ private lemma rowCheck_implies {lo hi l h : ℕ} {r : BankRow}
 noncomputable section
 
 /-- Complete packaged middle-band donor system for a fixed anchored model/family on `[976, 3517]`. -/
-structure MiddleBanksData {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179254 M Γ) where
+structure MiddleBanksData {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179244 M Γ) where
   wIdx : Fin 20
   hlo : (win wIdx).lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ (win wIdx).hi
@@ -202,7 +202,7 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
   H1_zero : ∀ γ ∈ Γ, ∀ r0 ≤ (win wIdx).h1.g, ∀ r1 ≤ (win wIdx).h1.g,
     evalAt2 (sourceHasse2 1 r1 (sourceHasse2 0 r0 H1)) (M.label γ) (F.scalar γ) = 0
 
-private lemma select_window {h : ℕ} (hlo : 976 ≤ h) (hhi : h ≤ 3517) :
+private lemma select_window {h : ℕ} (hlo : 976 ≤ h) (hhi : h ≤ 3539) :
     ∃ wIdx : Fin 20, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
   by_cases h1 : h ≤ 1100
   · exact ⟨0, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
@@ -270,14 +270,14 @@ For every anchored model/family at `T = 179254` with overhead `976 ≤ M.overhea
 constructs all 10 one-pole donors and both symmetric two-pole donors (`H0`, `H1`) in the
 active window, nonzero after Frobenius postgraph specialization, vanishing on all retained
 shifts and all active Hasse derivatives. -/
-theorem middle_banks_7000 {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179254 M Γ)
-    (hlo_int : 976 ≤ M.overhead) (hhi_int : M.overhead ≤ 3517) :
+theorem middle_banks_7000 {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179244 M Γ)
+    (hlo_int : 976 ≤ M.overhead) (hhi_int : M.overhead ≤ 3539) :
     Nonempty (MiddleBanksData M F) := by
   classical
   set h := M.overhead.toNat
   have hh_lo : 976 ≤ h := by omega
-  have hh_hi : h ≤ 3517 := by omega
+  have hh_hi : h ≤ 3539 := by omega
   obtain ⟨wIdx, hw_lo, hw_hi⟩ := select_window hh_lo hh_hi
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract (win_ok wIdx)
   have hh_pos : 0 < h := by omega

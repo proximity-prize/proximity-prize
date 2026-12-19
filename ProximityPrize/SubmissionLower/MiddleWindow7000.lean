@@ -32,12 +32,13 @@ set_option maxHeartbeats 1000000
 set_option maxRecDepth 24000
 
 /-!
-# Middle Window Assembly (`[976, 3517]`) for KoalaBear `70.19` Bits
+# Middle Window Assembly (`[976, 3539]`) for KoalaBear `70.20` Bits
 
 Instantiates `MiddleBanks7000.middle_banks_7000` across all 20 middle windows `win1`..`win20`
-covering every overhead `976 ≤ M.overhead ≤ 3517`, strips static content from the two-pole
-donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`, applies the 14 kernel-verified
-4-cap reverse-assignment + 3-tier terminal certificates `MiddleWindow7014W1`..`W14` (splitting the static degree of H0 in LO and the static degree and width of H1 in HI), and exports `middle_window_3215 : IsolatedJet22JSpec7014 → MiddleWindow3215`.
+covering every overhead `976 ≤ M.overhead ≤ 3539`, strips static content from the two-pole
+donors `(H0, H1)` via `FloorBeforeFrob7000.stripStaticContent5`, applies the 20 kernel-verified
+4-cap reverse-assignment + 5-bucket Tier-B2 cofactor stripping + 3-tier terminal certificates
+`MiddleWindow7014W1`..`W20`, and exports `middle_window_3215 : IsolatedJet22JSpec7014 → MiddleWindow3215`.
 -/
 
 namespace Koala7000.MiddleWindow7000
@@ -75,7 +76,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34707 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34727 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -123,8 +124,8 @@ private lemma all_win_weights (wIdx : Fin 20) :
   fin_cases wIdx <;> decide +kernel
 
 /-- **Middle-Band Closure Theorem (`middle_window_3215`):**
-Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.19`-bit family with pole
-overhead `976 ≤ M.overhead ≤ 3517` has cardinality at most `midBudget7000 = 274,473,304,723,012,459`. -/
+Assuming `IsolatedJet22JSpec7014`, every anchored KoalaBear `70.20`-bit family with pole
+overhead `976 ≤ M.overhead ≤ 3539` has cardinality at most `midBudget7000 = 274,454,637,009,550,341`. -/
 theorem middle_window_3215 (h22J : IsolatedJet22JSpec7014) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi
   obtain ⟨banks⟩ := middle_banks_7000 M hFam hlo hhi
