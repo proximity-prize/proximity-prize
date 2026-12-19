@@ -29,7 +29,11 @@ def yTblLit (idx : Nat) : BTree Nat × BTree Nat :=
   | 14 => (yB_u12, yT_u12)
   | 15 => (yB_u12, yT_u12)
   | 16 => (yB_u13, yT_u13)
-  | _ => (yB_u14, yT_u14)
+  | 17 => (yB_u14, yT_u14)
+  | 18 => (yB_u15, yT_u15)
+  | 19 => (yB_u12, yT_u12)
+  | 20 => (yB_u16, yT_u16)
+  | _ => (yB_u17, yT_u17)
 
 theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildWUTables bk.w bk.u := by
   intro i hi
@@ -52,7 +56,11 @@ theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildW
   | 15 => exact hyWU_12.symm
   | 16 => exact hyWU_13.symm
   | 17 => exact hyWU_14.symm
-  | _ + 18 => unfold NUM_BANKS at hi; omega
+  | 18 => exact hyWU_15.symm
+  | 19 => exact hyWU_12.symm
+  | 20 => exact hyWU_16.symm
+  | 21 => exact hyWU_17.symm
+  | _ + 22 => unfold NUM_BANKS at hi; omega
 
 private theorem hySt_0 : statsWU 180 58 25 = (134368, 13974051, 4996862, 1722182059) := by decide +kernel
 private theorem hySt_1 : statsWU 195 58 25 = (147628, 16466931, 5503277, 2191091019) := by decide +kernel
@@ -72,6 +80,10 @@ private theorem hySt_14 : statsWU 349 106 53 = (866052, 173368107, 59642649, 412
 private theorem hySt_15 : statsWU 390 106 53 = (985608, 217603827, 68071716, 57665004435) := by decide +kernel
 private theorem hySt_16 : statsWU 360 108 48 = (917623, 189185766, 64033004, 46444684104) := by decide +kernel
 private theorem hySt_17 : statsWU 348 121 54 = (1078990, 219192050, 84031090, 52354180560) := by decide +kernel
+private theorem hySt_18 : statsWU 370 126 57 = (1250480, 269331265, 101610838, 68323461325) := by decide +kernel
+private theorem hySt_19 : statsWU 390 106 53 = (985608, 217603827, 68071716, 57665004435) := by decide +kernel
+private theorem hySt_20 : statsWU 248 95 44 = (471510, 69204720, 28789410, 11845094430) := by decide +kernel
+private theorem hySt_21 : statsWU 285 86 43 = (470448, 76841292, 26271366, 14941551900) := by decide +kernel
 
 def yStLit (idx : Nat) : Nat × Nat × Nat × Nat :=
   match idx with
@@ -92,7 +104,11 @@ def yStLit (idx : Nat) : Nat × Nat × Nat × Nat :=
   | 14 => (866052, 173368107, 59642649, 41281050195)
   | 15 => (985608, 217603827, 68071716, 57665004435)
   | 16 => (917623, 189185766, 64033004, 46444684104)
-  | _ => (1078990, 219192050, 84031090, 52354180560)
+  | 17 => (1078990, 219192050, 84031090, 52354180560)
+  | 18 => (1250480, 269331265, 101610838, 68323461325)
+  | 19 => (985608, 217603827, 68071716, 57665004435)
+  | 20 => (471510, 69204720, 28789410, 11845094430)
+  | _ => (470448, 76841292, 26271366, 14941551900)
 
 theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU bk.D bk.w bk.u := by
   intro i hi
@@ -115,6 +131,10 @@ theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU 
   | 15 => exact hySt_15.symm
   | 16 => exact hySt_16.symm
   | 17 => exact hySt_17.symm
-  | _ + 18 => unfold NUM_BANKS at hi; omega
+  | 18 => exact hySt_18.symm
+  | 19 => exact hySt_19.symm
+  | 20 => exact hySt_20.symm
+  | 21 => exact hySt_21.symm
+  | _ + 22 => unfold NUM_BANKS at hi; omega
 
 end Koala7000.Anchor25QCert
