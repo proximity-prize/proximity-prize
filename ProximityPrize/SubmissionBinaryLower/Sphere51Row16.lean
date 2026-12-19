@@ -37,10 +37,10 @@ theorem Point39.validSphere51row16:Valid51 0 gSpec45 ⟨292821341,707180859,1654
   norm_num [Range43] at range
   have hh:512≤H:=by clear * - range;omega
   obtain ⟨va,re,rG,rh⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
-  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have rb2:=polePositive51 pd (by clear * - hH rh he0;omega)
   unfold Point39.Far45 at hY
-  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩ <;> rcases hcase with hcase|hcase
+  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩<;>rcases hcase with hcase|hcase
   ·linarith only [hh,hc,hL,hX,he1a,hv0,hv1a,bi,rp,rf,uu,uk,hG,ty,hcase]
   ·linarith only [hh,hc,hL,hX,he1a,hv0,hv1a,ha,bi,so,rp,hG,tq,ty,hcase,va0]
   ·linarith only [hh,hc,hL,hX,he1a,hv0,hv1a,bi,so,rp,um,hG,tq,ty,hcase]
@@ -65,10 +65,10 @@ theorem Point39.validSphere51row16:Valid51 0 gSpec45 ⟨292821341,707180859,1654
   simp only [Near,gSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨vre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
-  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have ku:e+2*v≤K+i:=by clear * - hkw hs3 hp he0 he1a hv0 hi hv1a hrv hr;omega
   rcases hG with hg | ⟨hg,cg⟩ | ⟨hg,cg⟩
-  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩ <;> rcases hM with hcase|hcase
+  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩<;>rcases hM with hcase|hcase
    ·linarith only [hh,hc,he1a,hv0,hv1a,bi,so,rp,uu,hkw,hX0,hML,hg,tm,ty,hcase,va0]
    ·linarith only [hh,hc,he1a,hv0,bi,so,rp,um,hkw,iv,hML,hMX,hg,tm,ty,hcase]
    ·linarith only [hh,hc,he1a,hv0,hv1a,ha,bi,so,rp,hkw,hg,tm,tl,tx,ty,hcase,va0]
@@ -123,4 +123,3 @@ theorem Point39.validSphere51row16:Valid51 0 gSpec45 ⟨292821341,707180859,1654
    ·linarith only [hh,hL,hX,he1a,hv0,hv1a,bi,rf,hwr,h2r,hy3,hg,cg,ty,va0,limit]
   ·have ty:=hmt (by clear * - hH hg;omega)
    linarith only [hh,hL,hX,he1a,hv0,hv1a,bi,rp,h2r,hy,hy3,ext,hg,cg,ty,va0]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

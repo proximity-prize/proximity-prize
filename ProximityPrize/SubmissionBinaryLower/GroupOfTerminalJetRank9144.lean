@@ -13,7 +13,7 @@ section
 variable {P:ℕ} {E p q f g:F[X]}
 structure Pattern (P:ℕ) (E p f:F[X]):Prop where
  sparse:Sparse f
- at_off: ∀ i, ¬ P ∣ i→p.coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
+ at_off: ∀ i,¬ P∣i→p.coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
 theorem Pattern.add (a:Pattern P E p f) (b:Pattern P E q g):
   Pattern P E (p+q) (f+g):=by
  refine ⟨a.sparse.add b.sparse,?_⟩
@@ -28,21 +28,21 @@ theorem Pattern.scale (a:Pattern P E p f) (z:F):
  intro i hi
  rw [coeff_C_mul,coeff_C_mul,a.at_off i hi,mul_left_comm]
 theorem Pattern.degree (a:Pattern P E p f) (i:ℕ) (di:p.natDegree=E.natDegree+i)
-  (ip:0 < i) (np: ¬ P ∣ i): ∃ t,i=2^t:=by
+  (ip:0 < i) (np: ¬ P∣i): ∃ t,i=2^t:=by
  have pn:p≠0:=by intro z;rw [z,natDegree_zero] at di;omega
  have hc:p.coeff p.natDegree≠0:=leadingCoeff_ne_zero.mpr pn
  rw [di,a.at_off i np] at hc
  exact a.sparse i ip (right_ne_zero_of_mul hc)
 theorem Pattern.skip (a:Pattern P E p f) (u v:ℕ)
-  (cap:p.natDegree < E.natDegree+v)
-  (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+  (cap:p.natDegree<E.natDegree+v)
+  (gap: ∀ i:ℕ,u < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
   p.natDegree≤E.natDegree+u:=by
  by_contra! h
  obtain ⟨np,nj⟩:=gap (p.natDegree-E.natDegree) (by omega) (by omega)
  exact nj (a.degree _ (by omega) (by omega) np)
 theorem Pattern.cancel (a:Pattern P E p f) (b:Pattern P E q g)
   (u v:ℕ) (cap:p.natDegree≤E.natDegree+v) (dq:q.natDegree=E.natDegree+v)
-  (pos:0< v) (gap: ∀ i:ℕ,u < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+  (pos:0< v) (gap: ∀ i:ℕ,u < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
   ∃ z,(p+C z*q).natDegree≤E.natDegree+u:=by
  let z:= -p.coeff (E.natDegree+v)/q.leadingCoeff
  refine ⟨z,(a.add (b.scale z)).skip u v ?_ gap⟩
@@ -64,7 +64,7 @@ theorem pure_coeff (E:F[X]) (j i:ℕ) (ni: ¬ 2^j∣i):(E^(2^j)).coeff i=0:=by
 theorem pattern_pow (e f:F[X]) (j:ℕ) (sf:Sparse f):
   Pattern (2^j) (e^(2^j)) (e^(2^j)*f) f:=by
  let E:=e^(2^j)
- have pd:2^j ∣ E.natDegree:=by rw [show E.natDegree=2^j*e.natDegree from natDegree_pow _ _];exact dvd_mul_right _ _
+ have pd:2^j∣E.natDegree:=by rw [show E.natDegree=2^j*e.natDegree from natDegree_pow _ _];exact dvd_mul_right _ _
  refine ⟨sf,?_⟩
  intro i ni
  change (E*f).coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
@@ -77,14 +77,14 @@ theorem pattern_pow (e f:F[X]) (j:ℕ) (sf:Sparse f):
   ·rw [c,zero_mul]
   by_cases d:f.coeff v=0
   ·rw [d,mul_zero]
-  have vu:u < E.natDegree:=by
+  have vu:u<E.natDegree:=by
    have:=le_natDegree_of_ne_zero c
    by_contra! h
    apply ne
    exact Prod.ext (by dsimp;omega) (by dsimp;omega)
   obtain ⟨r,hr,_⟩:=support_pow _ _ _ c
   have ud:2^j∣u:=⟨r,by rwa [Nat.mul_comm]⟩
-  have dv:2^j ∣ E.natDegree-u:=Nat.dvd_sub pd ud
+  have dv:2^j∣E.natDegree-u:=Nat.dvd_sub pd ud
   have ll:=Nat.le_of_dvd (show 0< E.natDegree-u by omega) dv
   obtain ⟨k,hk⟩:=sf v (by omega) d
   have le:j≤k:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp (by omega)
@@ -150,7 +150,7 @@ theorem Frame.jet_pattern (f:Frame S P D h l p) (sl:Sparse l) (i r:ℕ) (le:2^i�
   rw [f.len,hj]
   apply pure_coeff
   rw [denom_deg,f.len,←hj]
-  have div:P ∣ r*(P*S.e.natDegree):=dvd_mul_of_dvd_right (dvd_mul_right _ _) _
+  have div:P∣r*(P*S.e.natDegree):=dvd_mul_of_dvd_right (dvd_mul_right _ _) _
   exact fun z=> nk ((Nat.dvd_add_right div).mp z)
  simpa only [add_zero] using (f.pattern (sl.twist i) r).add zero
 def Offset (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
@@ -169,7 +169,7 @@ theorem Frame.reduce (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
   (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
   (drop:readVec η 6 w (l^(2^i))=0)
   (u:ℕ) (off:Offset S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m < v → ¬P∣m ∧ ¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
   Offset S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw [eq,f.jet_deg dt le]) pos gap
@@ -197,7 +197,7 @@ theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
   have eq:readVec η 6 w g=readVec η 6 w 0:=by
    apply read_agree
    intro i lo hi
-   have m:(2:ℕ)^i < P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
+   have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
    have ll:64≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
@@ -220,13 +220,13 @@ theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
   have id:S.J*E+S.e*q=S.e*H+p*E:=by unfold H;rw [f.ej];ring
   have dl:(S.e*H).natDegree=d+r*(P*d)+T:=by
    rw [natDegree_mul f.en hn,hd,ed,de,add_assoc]
-  have lt:(p*E).natDegree < (S.e*H).natDegree:=
+  have lt:(p*E).natDegree<(S.e*H).natDegree:=
    natDegree_mul_le.trans_lt (by rw [dl,de];omega)
   rw [id,natDegree_add_eq_left_of_natDegree_lt lt,dl]
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw [ht,natDegree_zero] at top;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw [natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
-theorem Offset.skip {u v:ℕ} (a:Offset S P r h η w u) (k:ℕ) (lt:u < v)
-  (gap: ∀ i:ℕ,k < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+theorem Offset.skip {u v:ℕ} (a:Offset S P r h η w u) (k:ℕ) (lt:u<v)
+  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
   Offset S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -389,7 +389,7 @@ private theorem block7_256 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_512 (f:Frame S 512 4096 Hi Lo p)
@@ -402,7 +402,7 @@ private theorem block7_512 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_1024 (f:Frame S 512 4096 Hi Lo p)
@@ -415,7 +415,7 @@ private theorem block7_1024 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_1536 (f:Frame S 512 4096 Hi Lo p)
@@ -428,7 +428,7 @@ private theorem block7_1536 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_2048a (f:Frame S 512 4096 Hi Lo p)
@@ -444,8 +444,8 @@ private theorem block7_2048a (f:Frame S 512 4096 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_2048b (f:Frame S 512 4096 Hi Lo p)
@@ -458,7 +458,7 @@ private theorem block7_2048b (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_2560 (f:Frame S 512 4096 Hi Lo p)
@@ -471,7 +471,7 @@ private theorem block7_2560 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_3072 (f:Frame S 512 4096 Hi Lo p)
@@ -484,7 +484,7 @@ private theorem block7_3072 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_3584 (f:Frame S 512 4096 Hi Lo p)
@@ -497,7 +497,7 @@ private theorem block7_3584 (f:Frame S 512 4096 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block7_4096 (f:Frame S 512 4096 Hi Lo p)
@@ -513,8 +513,8 @@ private theorem block7_4096 (f:Frame S 512 4096 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem cap128 (f:Frame S 512 4096 Hi Lo p) (le:S.U.natDegree≤4096):
@@ -702,7 +702,7 @@ private theorem colEq81_6:labels 3 2 low8 high8 (Sum.inr 2)=col81_6:=by
  decide +kernel
 private theorem rowEq81_0: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inl 0)) (labels 3 2 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -712,7 +712,7 @@ private theorem rowEq81_0: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_1: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inl 1)) (labels 3 2 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -722,7 +722,7 @@ private theorem rowEq81_1: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_2: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inl 2)) (labels 3 2 low8 high8 t)=if (Sum.inl 2)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -732,7 +732,7 @@ private theorem rowEq81_2: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_3: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inl 3)) (labels 3 2 low8 high8 t)=if (Sum.inl 3)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -742,7 +742,7 @@ private theorem rowEq81_3: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_4: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inr 0)) (labels 3 2 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -752,7 +752,7 @@ private theorem rowEq81_4: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_5: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inr 1)) (labels 3 2 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -762,7 +762,7 @@ private theorem rowEq81_5: ∀ t:Ix,
  ·erw [colEq81_6];decide +kernel
 private theorem rowEq81_6: ∀ t:Ix,
   dot 3 (decoder81 (Sum.inr 2)) (labels 3 2 low8 high8 t)=if (Sum.inr 2)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq81_0];decide +kernel
  ·erw [colEq81_1];decide +kernel
  ·erw [colEq81_2];decide +kernel
@@ -778,8 +778,8 @@ theorem rank81 (η:BF64 →+* F)
  have d:=f.jd
  apply affine_rank η low8 high8 3 2 7 6 3 10 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) decoder81
- ·rintro (i|i) <;> fin_cases i <;> decide
- rintro (i|i) <;> fin_cases i
+ ·rintro (i|i)<;>fin_cases i<;>decide
+ rintro (i|i)<;>fin_cases i
  ·exact rowEq81_0
  ·exact rowEq81_1
  ·exact rowEq81_2
@@ -806,28 +806,28 @@ private theorem colEq82_3:labels 1 1 low8 high8 (Sum.inr 1)=col82_3:=by
  decide +kernel
 private theorem rowEq82_0: ∀ t:Ix,
   dot 3 (decoder82 (Sum.inl 0)) (labels 1 1 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq82_0];decide +kernel
  ·erw [colEq82_1];decide +kernel
  ·erw [colEq82_2];decide +kernel
  ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_1: ∀ t:Ix,
   dot 3 (decoder82 (Sum.inl 1)) (labels 1 1 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq82_0];decide +kernel
  ·erw [colEq82_1];decide +kernel
  ·erw [colEq82_2];decide +kernel
  ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_2: ∀ t:Ix,
   dot 3 (decoder82 (Sum.inr 0)) (labels 1 1 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq82_0];decide +kernel
  ·erw [colEq82_1];decide +kernel
  ·erw [colEq82_2];decide +kernel
  ·erw [colEq82_3];decide +kernel
 private theorem rowEq82_3: ∀ t:Ix,
   dot 3 (decoder82 (Sum.inr 1)) (labels 1 1 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq82_0];decide +kernel
  ·erw [colEq82_1];decide +kernel
  ·erw [colEq82_2];decide +kernel
@@ -840,8 +840,8 @@ theorem rank82 (η:BF64 →+* F)
  have d:=f.jd
  apply affine_rank η low8 high8 1 1 9 3 3 10 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) decoder82
- ·rintro (i|i) <;> fin_cases i <;> decide
- rintro (i|i) <;> fin_cases i
+ ·rintro (i|i)<;>fin_cases i<;>decide
+ rintro (i|i)<;>fin_cases i
  ·exact rowEq82_0
  ·exact rowEq82_1
  ·exact rowEq82_2
@@ -864,8 +864,8 @@ private theorem block8_512a (f:Frame S 1024 2048 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block8_1024 (f:Frame S 1024 2048 Hi Lo p)
@@ -881,8 +881,8 @@ private theorem block8_1024 (f:Frame S 1024 2048 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem block8_512b (f:Frame S 1024 2048 Hi Lo p)
@@ -895,7 +895,7 @@ private theorem block8_512b (f:Frame S 1024 2048 Hi Lo p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem cap256a (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=1536):
@@ -1019,7 +1019,7 @@ private theorem colEq91_4:labels 1 2 low9 high9 (Sum.inr 2)=col91_4:=by
  decide +kernel
 private theorem rowEq91_0: ∀ t:Ix,
   dot 3 (decoder91 (Sum.inl 0)) (labels 1 2 low9 high9 t)=if (Sum.inl 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq91_0];decide +kernel
  ·erw [colEq91_1];decide +kernel
  ·erw [colEq91_2];decide +kernel
@@ -1027,7 +1027,7 @@ private theorem rowEq91_0: ∀ t:Ix,
  ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_1: ∀ t:Ix,
   dot 3 (decoder91 (Sum.inl 1)) (labels 1 2 low9 high9 t)=if (Sum.inl 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq91_0];decide +kernel
  ·erw [colEq91_1];decide +kernel
  ·erw [colEq91_2];decide +kernel
@@ -1035,7 +1035,7 @@ private theorem rowEq91_1: ∀ t:Ix,
  ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_2: ∀ t:Ix,
   dot 3 (decoder91 (Sum.inr 0)) (labels 1 2 low9 high9 t)=if (Sum.inr 0)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq91_0];decide +kernel
  ·erw [colEq91_1];decide +kernel
  ·erw [colEq91_2];decide +kernel
@@ -1043,7 +1043,7 @@ private theorem rowEq91_2: ∀ t:Ix,
  ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_3: ∀ t:Ix,
   dot 3 (decoder91 (Sum.inr 1)) (labels 1 2 low9 high9 t)=if (Sum.inr 1)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq91_0];decide +kernel
  ·erw [colEq91_1];decide +kernel
  ·erw [colEq91_2];decide +kernel
@@ -1051,7 +1051,7 @@ private theorem rowEq91_3: ∀ t:Ix,
  ·erw [colEq91_4];decide +kernel
 private theorem rowEq91_4: ∀ t:Ix,
   dot 3 (decoder91 (Sum.inr 2)) (labels 1 2 low9 high9 t)=if (Sum.inr 2)=t then 1 else 0:=by
- rintro (t|t) <;> fin_cases t
+ rintro (t|t)<;>fin_cases t
  ·erw [colEq91_0];decide +kernel
  ·erw [colEq91_1];decide +kernel
  ·erw [colEq91_2];decide +kernel
@@ -1065,12 +1065,10 @@ theorem rank91 (η:BF64 →+* F)
  have d:=f.jd
  apply affine_rank η low9 high9 1 2 8 4 3 11 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) decoder91
- ·rintro (i|i) <;> fin_cases i <;> decide
- rintro (i|i) <;> fin_cases i
+ ·rintro (i|i)<;>fin_cases i<;>decide
+ rintro (i|i)<;>fin_cases i
  ·exact rowEq91_0
  ·exact rowEq91_1
  ·exact rowEq91_2
  ·exact rowEq91_3
  ·exact rowEq91_4
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end

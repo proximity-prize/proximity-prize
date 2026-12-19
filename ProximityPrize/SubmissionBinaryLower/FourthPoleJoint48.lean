@@ -57,5 +57,3 @@ theorem shift_cap (Q R M:Tri K) (x:K) (y:K[X]) {q h:ℕ}
  have hh:=P64C6Weights.lineShift_weight Q x y q h hp hy i j l hn
  simp only [zero_mul,zero_add,one_mul] at hh
  omega
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

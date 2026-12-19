@@ -1,4 +1,3 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
 namespace ProximityPrize.SubmissionBinaryLower.Tangent47
 open B6407Table4Common
-end ProximityPrize.SubmissionBinaryLower.Tangent47

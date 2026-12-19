@@ -11,7 +11,7 @@ theorem plus128Lower49 (pp:P=128) (st:EvenReal48 P i b v kd r e w a G c):
  have emod:a%2≤1:=by clear * - a;omega
  have ae:0≤ a-a%2:=by clear * - an;omega
  rcases cases with hw|⟨we,wu,wp,gr⟩
- ·have jt:0≤(if 0< G then e else 0):=by clear * - en;split <;> omega
+ ·have jt:0≤(if 0< G then e else 0):=by clear * - en;split<;>omega
   rcases split48 pos hm with ht|ht|ht
   ·by_cases gp:0< G
    ·rw [ite_eq_left gp]
@@ -28,9 +28,9 @@ theorem plus128Lower49 (pp:P=128) (st:EvenReal48 P i b v kd r e w a G c):
     omega
    by_cases iz:i=1
    ·have:=ei iz
-    by_cases bb:b=1 <;> by_cases rr:r=0 <;> omega
+    by_cases bb:b=1<;>by_cases rr:r=0<;>omega
    by_cases ee:e=1
-   ·by_cases rr:r=1 <;> omega
+   ·by_cases rr:r=1<;>omega
    omega
   ·linarith only [ht,pp,so,hw,ii,bn,bi,iv,vn,eu,rn,ae,cn,jt]
   linarith only [ht,pp,so,hw,ii,bn,bi,iv,vn,eu,rn,ae,cn,jt]
@@ -124,4 +124,3 @@ theorem plus128Lower49 (pp:P=128) (st:EvenReal48 P i b v kd r e w a G c):
    unfold y at cut
    linarith only [cut,we,cn,big]
  linarith only [pp,gg,gc,ii,bi,bn,vn,iv,en,eu,src,so,an,ae,emod,we,wu,wp]
-end AstraLog6430

@@ -35,10 +35,10 @@ theorem Point39.validSphere51row2:Valid51 32 gSpec45 ⟨342977477,488534454,2022
   norm_num [Range43] at range
   have hh:=range
   obtain ⟨va,re,rG,rh⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
-  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have rb2:=polePositive51 pd (by clear * - hH rh he0;omega)
   unfold Point39.Far45 at hY
-  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩ <;> rcases hcase with hcase|hcase
+  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩<;>rcases hcase with hcase|hcase
   ·linarith only [hh,hc,hL,hX,he1a,hi,hK,bi,rp,rf,uu,uv,hG,ty,hcase]
   ·linarith only [hh,hc,hL,hX,he1a,hi,hv0,b0,so,rp,hG,va,tq,ty,hcase,va0]
   ·linarith only [hh,hc,hL,hX,he1a,hv1a,b0,so,rp,um,uv,hG,tq,ty,hcase]
@@ -64,10 +64,10 @@ theorem Point39.validSphere51row2:Valid51 32 gSpec45 ⟨342977477,488534454,2022
   simp only [Near,gSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨vre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
-  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have ku:e+2*v≤K+i:=by clear * - hkw hs3 hp he0 he1a hv0 hi hv1a hrv hr;omega
   rcases hG with hg | ⟨hg,cg⟩ | ⟨hg,cg⟩
-  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩ <;> rcases hM with hcase|hcase
+  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩<;>rcases hM with hcase|hcase
    ·linarith only [hh,hc,he1a,hi,hv0,b0,so,rp,uu,hs3,hL0,hX0,hg,tm,ty,hcase,va0]
    ·linarith only [hh,hc,he1a,hv1a,b0,so,rp,um,uv,hs3,hL0,hX0,hg,tm,ty,hcase]
    ·linarith only [hh,hc,he1a,hi,hv0,b0,so,rp,uu,hs3,hg,tm,tl,tx,ty,hcase,va0]
@@ -164,10 +164,10 @@ theorem Point39.validSphere51row2a:Valid51 32 gSpec45 ⟨349914442,481586452,217
   norm_num [Range43] at range
   have hh:=range
   obtain ⟨va,re,rG,rh⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
-  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by clear * - src sv hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have rb2:=polePositive51 pd (by clear * - hH rh he0;omega)
   unfold Point39.Far45 at hY
-  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩ <;> rcases hcase with hcase|hcase
+  rcases hY with ⟨tq,ty⟩|⟨tq,ty⟩|⟨tq,tu,ty⟩|⟨tq,tu,ty⟩|⟨tq,ty⟩<;>rcases hcase with hcase|hcase
   ·linarith only [hh,hc,hL,hX,he1a,hi,bi,so,rp,uu,uk,hG,iv,ty,hcase]
   ·linarith only [hh,hc,hL,hX,he0,hi,hv0,b0,so,rp,uu,hG,tq,ty,hcase,va0]
   ·linarith only [hh,hc,hL,hX,he1a,b0,so,rp,um,uv,hG,iv,tq,ty,hcase]
@@ -193,10 +193,10 @@ theorem Point39.validSphere51row2a:Valid51 32 gSpec45 ⟨349914442,481586452,217
   simp only [Near,gSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨vre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
-  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1 <;> by_cases v0:v=1 <;> omega
+  have iv:i+v≤e:=by have vx:=hv3.2;clear * - src vx hi hv0 hv1a he0;by_cases u0:i=1<;>by_cases v0:v=1<;>omega
   have ku:e+2*v≤K+i:=by clear * - hkw hs3 hp he0 he1a hv0 hi hv1a hrv hr;omega
   rcases hG with hg | ⟨hg,cg⟩ | ⟨hg,cg⟩
-  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩ <;> rcases hM with hcase|hcase
+  ·rcases hY1 hg with ⟨tm,ty⟩|⟨tm,tl,tx,ty⟩|⟨tm,tl,tx,ty⟩|⟨tl,tx,ty⟩<;>rcases hM with hcase|hcase
    ·linarith only [hh,hc,he0,hi,hv0,b0,so,rp,uu,ua,hs3,hL0,hX0,hg,tm,ty,hcase]
    ·linarith only [hh,hc,he1a,b0,so,rp,um,uv,hs3,iv,hL0,hX0,hg,tm,ty,hcase]
    ·linarith only [hh,hc,he0,hi,hv0,b0,so,rp,uu,ua,hs3,hg,tm,tl,tx,ty,hcase]
@@ -265,4 +265,3 @@ theorem Point39.validSphere51row2a:Valid51 32 gSpec45 ⟨349914442,481586452,217
    ·linarith only [hh,hL,hX,hi,bi,rf,uv,hwr,h2r,hy3,iv,hg,cg,ty,va0,limit]
   ·have ty:=hmt (by clear * - hH hg;omega)
    linarith only [hh,hL,hX,he0,hi,b0,so,rp,ua,hwr,h2r,hy3,ext,hg,cg,ty]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

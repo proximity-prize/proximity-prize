@@ -38,21 +38,21 @@ lemma paidC (a:A):Paid (locC a):=by
  ·simp [hz]
  exfalso
  apply h
- by_cases hj:j=0 <;> by_cases hv:v=0 <;> simp [locC,c3,coeff_C,hj,hv,hz]
+ by_cases hj:j=0<;>by_cases hv:v=0<;>simp [locC,c3,coeff_C,hj,hv,hz]
 lemma paidW:Paid (locW:U):=by
  intro j u v l h
  by_cases hz:u=0
  ·simp [hz]
  exfalso
  apply h
- by_cases hj:j=0 <;> by_cases hv:1=v <;> simp [locW,c3,coeff_C,coeff_X,coeff_one,hj,hv,hz]
+ by_cases hj:j=0<;>by_cases hv:1=v<;>simp [locW,c3,coeff_C,coeff_X,coeff_one,hj,hv,hz]
 lemma paidX:Paid (X:U):=by
  intro j u v l h
  by_cases hz:u=0
  ·simp [hz]
  exfalso
  apply h
- by_cases hj:1=j <;> by_cases hv:v=0 <;> simp [c3,coeff_one,coeff_X,hj,hv,hz]
+ by_cases hj:1=j<;>by_cases hv:v=0<;>simp [c3,coeff_one,coeff_X,hj,hv,hz]
 lemma paidXR:Paid (X*locR:U):=by
  intro j u v l h
  have eq:(X*locR:U).coeff j=if j=1 then C X else 0:=by
@@ -94,7 +94,7 @@ lemma paid_bi (x:K) (y:A) (p:BiPoly A):Paid (bi x y p):=by
 lemma paid_contact (x:K) (y:A) (F:ContactPoly A)
   (slope:F.natDegree=1) (bad:evalXAt (F.coeff 1) x=0):
   Paid (contact x y F):=by
- have div:C (X-C (C x)) ∣ F.coeff 1:=by
+ have div:C (X-C (C x))∣F.coeff 1:=by
   rw [C_dvd_iff_dvd_coeff]
   intro k
   apply Polynomial.dvd_iff_isRoot.mpr
@@ -151,5 +151,3 @@ theorem shifted_factor49 {w WF q H:ℕ} (hw:0< w) (x:K) (y:A) (hy:y.natDegree≤
  have hh:=paid_contact x y F slope bad (2*(j+1))
  rw [heq,←expanded,coeff_expand_mul' (by decide:0<2)] at hh
  exact hh
-end
-end ProximityPrize.SubmissionBinaryLower.B6402LocalInput.Sharp

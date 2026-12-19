@@ -30,14 +30,14 @@ variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open Family47.LinearJet.Pencil.Reduced.Equiv
 theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
-  (td:v.t.natDegree≤2000) (large:100001000000≤ V.card):
-  ∃U⊆V,V.card≤ U.card+168000 ∧
+  (td:v.t.natDegree≤2260) (large:100001000000≤ V.card):
+  ∃U⊆V,V.card≤ U.card+190000 ∧
    ∀W⊆U,6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
    z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
     (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
  let t:=normalize v.t
  have tm:t.Monic:=monic_normalize v.tn
- have tn:t.natDegree≤2000:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
+ have tn:t.natDegree≤2260:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
  have subS:V⊆S:=fun z h=>(u.good z (sub h)).mem
  obtain ⟨U,us,b,A,am,gc⟩:=cohort x hq win subS t tm.ne_zero (by omega)
  refine ⟨U,us,by omega,?_⟩
@@ -66,6 +66,3 @@ theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindo
  obtain ⟨z,a,b,zt⟩:=data sz t tm (fun y h=>x.d y (subS (us (ws h))))
   (fun z hz=>charges u x hq (sub (us (ws hz))) (rt z (us (ws hz)))) A am gd tight duo
  exact ⟨z,a,b,fun h k=>zt.trans (decide_eq_true ⟨h,k⟩)⟩
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

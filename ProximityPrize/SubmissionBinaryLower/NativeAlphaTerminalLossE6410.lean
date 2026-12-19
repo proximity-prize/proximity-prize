@@ -30,10 +30,10 @@ private theorem lossE6410_exterior_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(0):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg)≤0 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -451,10 +451,10 @@ private theorem lossE6410_high_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(0):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg)≤0 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -830,10 +830,10 @@ private theorem lossE6410_exception_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(0):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg)≤0 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -1216,10 +1216,10 @@ private theorem lossE6410_three_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(-13):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg) ≤ -13 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -1566,10 +1566,10 @@ private theorem lossE6410_one_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(28):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg)≤28 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -1917,10 +1917,10 @@ private theorem lossE6410_zero_int
   (hrg:16*az≤5*H∨6*H≤16*az):
   11*(g1 - R)≤3*k+30*x+6*zz+3*chg+(30):=by
  suffices hgoal:11*(g1 - R) - (3*k+30*x+6*zz+3*chg)≤30 by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
@@ -2275,7 +2275,7 @@ private theorem hpe_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
   (n.halfPole≤n.wronskianOrder - n.effectivePole ∧
    n.halfPole - k.lowAllowance≤n.leading+2*n.firstDirection) ∨
   n.wronskianOrder - n.effectivePole - k.lowAllowance - n.leading=2*n.firstDirection:=by
- by_cases h:n.halfPole > n.wronskianOrder - n.effectivePole
+ by_cases h:n.halfPole>n.wronskianOrder - n.effectivePole
  ·exact Or.inr (data.polar_exact h)
  ·left
   have hle:n.halfPole≤n.wronskianOrder - n.effectivePole:=le_of_not_gt h
@@ -2317,7 +2317,7 @@ theorem TerminalPointRows.loss_E_6410 {k:TerminalSiteKind} {n:TerminalPointNumbe
    rcases data.second_source_simple with hz | hz
    ·exact Or.inl ⟨h0',hz⟩
    ·exact Or.inr (Or.inl ⟨h0',hz⟩)
-  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h <;> omega
+  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h<;>omega
    have hzz:=data.exteriorY1 hk (by omega)
    rcases g1HOr2H with hle | hge
    ·exact Or.inr (Or.inr (Or.inl ⟨by omega,hzd,hzz⟩))
@@ -2332,7 +2332,7 @@ theorem TerminalPointRows.loss_E_6410 {k:TerminalSiteKind} {n:TerminalPointNumbe
   rcases g1ZeroOrH with h0 | h1
   ·have h0':n.secondNumerator=0:=by omega
    rw [h0'] at hzz;simp at hzz;exact Or.inl ⟨h0',hzz⟩
-  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h <;> omega
+  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h<;>omega
    rw [if_pos (by omega)] at hzz
    rcases g1HOr2H with hle | hge
    ·exact Or.inr (Or.inl ⟨by omega,hzd,hzz⟩)
@@ -2463,4 +2463,3 @@ theorem TerminalPointRows.loss_E_6410 {k:TerminalSiteKind} {n:TerminalPointNumbe
    (by have:=data.zero_resultant rfl;omega)
    charge orderH az hH chargeNonnegative chargeLower ratioOrder (hg1_node rfl) ratioGap
   simpa [TerminalPointNumbers.signedCost] using hgoal
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

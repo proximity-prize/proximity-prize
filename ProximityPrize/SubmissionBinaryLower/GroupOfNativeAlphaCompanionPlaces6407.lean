@@ -85,7 +85,7 @@ theorem second_phi_cross_zero_infinity (A:NativeAlphaData s p q R T)
   (r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
   -2*spatialDegree (A.secondPhi B)=
@@ -129,7 +129,7 @@ private theorem Mn:Ndom≠0:=fun z=> by
 private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
   (sep:source.Separable) (Gn:G₀≠0)
   (loc:Ndom*d^4=(C γ)^4*source+G₀^4) (node:ord x (ext (planeMap Ndom))=1):
-  ord x (ext (planeMap source))=(if 0 < ord x (ext (planeMap G₀)) then 1 else 0):=by
+  ord x (ext (planeMap source))=(if 0<ord x (ext (planeMap G₀)) then 1 else 0):=by
  let μ:=jK γ
  let yy:=(source.map jK).eval x
  let gg:=(G₀.map jK).eval x
@@ -173,7 +173,7 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -194,7 +194,7 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
     (ord x (ext B.next)) pole piBound (ord x (ext (planeMap B.den))) i e ∧
    ord x (ext A.layer.next)+g-a-ρ-(max 0 (θ-(m+1)/2-a-e+i)+1)/2≤ord x (ext A.Q) ∧
    (-piBound-1+e≤4*ρ) ∧
-   (0 < g→m+i-e≤ a+2*ord x (ext A.Q)) ∧
+   (0<g→m+i-e≤ a+2*ord x (ext A.Q)) ∧
    ord x (ext (planeMap Ndom))=e ∧
    (A.P≠0→g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ord x (ext A.P)) ∧
    (e=1→y=(if 0< g then 1 else 0)∧z=(if 0< g₁ then 1 else 0)) ∧
@@ -313,9 +313,9 @@ theorem native_alpha_companion_order_rows40 {D:KerD45Data} {s:KerD45Syzygy D}
  have sh:i≤e:=by
   change (e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1) at site
   rcases site with h|h|h
-  ·rw [h.1,h.2] <;> decide
-  ·rw [h.1,h.2] <;> decide
-  ·rw [h.1,h.2] <;> decide
+  ·rw [h.1,h.2]<;>decide
+  ·rw [h.1,h.2]<;>decide
+  ·rw [h.1,h.2]<;>decide
  have ad:rationalOdd (a*V)=rationalOdd (a*P/Q₀)+γ*a*R₀/(f₁*g)*ext A.Q:=by
   have e:=congrArg ext a₀
   simp only [map_mul,map_add,map_div₀,←rationalOdd_extend] at e
@@ -426,7 +426,7 @@ theorem native_alpha_companion_order_rows {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -499,7 +499,7 @@ theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -569,8 +569,6 @@ theorem native_alpha_nonzero_phi_places6430 {D:KerD45Data} {s:KerD45Syzygy D}
     have so:=data.source
     have wr:=data.wronskian
     have pol:=data.polar_lower
-    apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;> (clear * - f so wr pol i0 m0 a3 h1 z1 yEq gEq g0 uord phiEq; omega))
+    apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3<;>(clear * - f so wr pol i0 m0 a3 h1 z1 yEq gEq g0 uord phiEq; omega))
   try dsimp only
   linarith only [h]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

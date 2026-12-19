@@ -83,6 +83,3 @@ theorem mix {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K)) (A B:K[
  have e:(evalRingHom w).comp C=RingHom.id K:=by ext x;simp
  rw [e,Polynomial.map_id]
  exact dvd_mul_right _ _
-end Mandatory
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

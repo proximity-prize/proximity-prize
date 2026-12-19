@@ -61,7 +61,7 @@ theorem native_terminal_data (A:NativeAlphaData s p q R T)
   (Tn:T≠0) (zero:A.secondPhi B=0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   Nonempty (TerminalData A B r):=by
  obtain ⟨U,rr,tt,ph⟩:=A.common_companion_of_secondPhi_zero B zero
  have Un:U≠0:=fun e=> Tn (by rw [tt,e,mul_zero])
@@ -155,5 +155,3 @@ theorem TerminalData.companion {A:NativeAlphaData s p q R T}
   (A.terminalCross B) ((planeMap (C A.gamma))^2*planeMap (D.gj 2))
   (planeMap A.layer.den) (planeMap B.den) data.root_ne data.den_ne data.det rfl rfl rfl rfl
   B.factor data.cross_eq data.K_eq
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

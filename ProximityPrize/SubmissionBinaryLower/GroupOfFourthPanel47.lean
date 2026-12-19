@@ -19,7 +19,7 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 section
-noncomputable def low (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=> D.k i < 2)
+noncomputable def low (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=> D.k i<2)
 noncomputable def off (S:KerD45Syzygy D):Finset I:=
  Finset.univ.filter (fun i=> 2≤D.k i∧i ∉ planeIndices S)
 noncomputable def loc (A:Finset I):K[X]:= ∏ i∈A,(X-C (BinaryIRSProfile.domain i))
@@ -30,11 +30,11 @@ theorem loc_deg (A:Finset I):(loc A).natDegree=A.card:=by
  rw [natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero (BinaryIRSProfile.domain i))]
  simp
 private theorem pair_count {J:Type*} [Fintype J] [DecidableEq J] (k:J→ℕ):
-  (Finset.univ.filter fun i=> k i < 2).card =
+  (Finset.univ.filter fun i=> k i<2).card =
    (Finset.univ.filter fun i=> k i=0).card+(Finset.univ.filter fun i=> k i=1).card:=by
  let s:=Finset.univ.filter fun i=> k i=0
  let t:=Finset.univ.filter fun i=> k i=1
- have he:(Finset.univ.filter fun i=> k i < 2)=s ∪ t:=by ext i;simp [s,t];omega
+ have he:(Finset.univ.filter fun i=> k i<2)=s ∪ t:=by ext i;simp [s,t];omega
  have hd:Disjoint s t:=by
   refine Finset.disjoint_left.mpr ?_
   intro i hi hj
@@ -60,8 +60,8 @@ theorem loc_split (S:KerD45Syzygy D):
   ·exact (Finset.mem_filter.mp a).2.2 hm
  have he:(Finset.univ:Finset I)=(low D ∪ off S) ∪ highPlaneSites S:=by
   ext i
-  by_cases h:i∈planeIndices S <;> by_cases q:2≤D.k i <;>
-   simp [highPlaneSites,low,off,h,q] <;> omega
+  by_cases h:i∈planeIndices S<;>by_cases q:2≤D.k i <;>
+   simp [highPlaneSites,low,off,h,q]<;>omega
  unfold Ndom loc
  rw [he,Finset.prod_union hf,Finset.prod_union hd]
 theorem loc_sum (S:KerD45Syzygy D):
@@ -71,7 +71,7 @@ theorem loc_sum (S:KerD45Syzygy D):
   natDegree_mul (loc_nonzero _) (loc_nonzero _),loc_deg,loc_deg,loc_deg] at h
  exact h
 theorem loc_dvd_pow {P:K[X]} (A:Finset I) (k:ℕ)
-  (div: ∀ i∈A,(X-C (BinaryIRSProfile.domain i))^k ∣ P):(loc A)^k ∣ P:=by
+  (div: ∀ i∈A,(X-C (BinaryIRSProfile.domain i))^k∣P):(loc A)^k∣P:=by
  unfold loc
  rw [← Finset.prod_pow]
  apply Finset.prod_dvd_of_coprime
@@ -80,25 +80,25 @@ theorem loc_dvd_pow {P:K[X]} (A:Finset I) (k:ℕ)
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹, -C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
    _=1:=by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
  ·exact div
 theorem loc_factor (i:I) (A:Finset I) (hi:i∈A):
-  X-C (BinaryIRSProfile.domain i) ∣ loc A:=
+  X-C (BinaryIRSProfile.domain i)∣loc A:=
  Finset.dvd_prod_of_mem _ hi
 theorem middle_m (D:KerD45Data):
   ∃ m:K[X],D.gj 1*(loc (low D))^2=Ndom*m:=by
  have eq:Ndom=loc Finset.univ:=rfl
  rw [eq]
- change loc Finset.univ ∣ D.gj 1*(loc (low D))^2
+ change loc Finset.univ∣D.gj 1*(loc (low D))^2
  rw [← pow_one (loc Finset.univ)]
  apply loc_dvd_pow
  intro i _
  rw [pow_one]
- by_cases hi:D.k i < 2
+ by_cases hi:D.k i<2
  ·exact dvd_mul_of_dvd_right (dvd_pow (loc_factor i _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩)) (by decide)) _
  ·apply dvd_mul_of_dvd_left
   simpa only [pow_one] using (pow_dvd_pow (X-C (BinaryIRSProfile.domain i)) (by omega:1≤2*D.k i-3)).trans
@@ -131,9 +131,9 @@ from an incident plane point available independently. -/
 private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
-  (root:(X-C x)^4 ∣ a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3 ∣ op a κ (M*(b*R^2+c*δ^2)) ∧
-  (R.eval x=δ.eval x*y→(X-C x)^7 ∣ op a κ (M*(b*R^2+c*δ^2))):=by
+  (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
@@ -179,11 +179,11 @@ theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
  let P:=op a κ H
  let w (i:I):=(if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
  have dv (i:I) (_:i∈(Finset.univ:Finset I)):
-   (X-C (BinaryIRSProfile.domain i))^(w i) ∣ P:=by
+   (X-C (BinaryIRSProfile.domain i))^(w i)∣P:=by
   have rb:=recv47 D i
   have md:=B6407HighThreeProfile.native_middle_contact (D:=D) i
   by_cases three:3≤ D.k i
-  ·have ad:(X-C (BinaryIRSProfile.domain i)) ∣ a:=by
+  ·have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-5)).trans (D.pow_dvd_g2_of_k i)
    have dd:=order46 a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
     (derivative_comp_square _) (locator_root i) ad
@@ -196,7 +196,7 @@ theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
     exact dd.1
   by_cases good:i∈G
   ·obtain ⟨on,high⟩:=Finset.mem_filter.mp good
-   have bd:(X-C (BinaryIRSProfile.domain i)) ∣ b:=by
+   have bd:(X-C (BinaryIRSProfile.domain i))∣b:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans md
    simp only [w,if_pos good,if_neg three]
    exact op_local_dvd a b c δ S.R Ndom κ hκ (derivative_comp_square _)
@@ -209,7 +209,7 @@ theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
   unfold KerD45Data.n3
   exact weight_sum46 G D.k
  rw [eq] at low
- have div4:(loc G)^4 ∣ P:=by
+ have div4:(loc G)^4∣P:=by
   apply loc_dvd_pow
   intro i hi
   have d:=dv i (Finset.mem_univ _)
@@ -246,7 +246,7 @@ private theorem card_plane47 {D:KerD45Data} (S:KerD45Syzygy D):
    by_cases h₂:D.k i=2
    ·exact Or.inl ⟨h₂,hu⟩
    ·exact Or.inr ⟨by omega,hu⟩
-  ·rintro (⟨hi,hu⟩ | ⟨hi,hu⟩) <;> exact ⟨hu,by omega⟩
+  ·rintro (⟨hi,hu⟩ | ⟨hi,hu⟩)<;>exact ⟨hu,by omega⟩
  rw [e,Finset.card_union_of_disjoint dis]
  have s_card:s.card=S.n2U:=by
   unfold n2U
@@ -289,7 +289,7 @@ theorem Q2_lower47 (S:KerD45Syzygy D):
  omega
 theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤303665000+1195*D.n3):
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤304300000+1195*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -344,7 +344,7 @@ theorem syz_num (S:KerD45Syzygy D) (p q r:K[X])
    linear_combination -v
   exact (eq_neg_of_add_eq_zero_left (sq_eq_zero_iff.mp vv)).trans (CharTwo.neg_eq _)
  have dn:=delta_nonzero S
- have div:delta S ∣ q*S.R:=by
+ have div:delta S∣q*S.R:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
   use q*r
   calc
@@ -386,7 +386,7 @@ theorem polyF_id (a b c δ R p q r P:K[X]) (p2:p^2=(a*c).derivative)
 end
 section
 theorem loc_nonlow (S:KerD45Syzygy D):
-  (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4 ∣ S.Q2.comp (X^2):=by
+  (loc (off S)*loc (highPlaneSites S))^4*(loc (off S))^4∣S.Q2.comp (X^2):=by
  let G:=highPlaneSites S
  let O:=off S
  let w (i:I):=(if i∈O then 8 else 0)+(if i∈G then 4 else 0)
@@ -396,9 +396,9 @@ theorem loc_nonlow (S:KerD45Syzygy D):
   have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
   simp only [w,pow_add,Finset.prod_mul_distrib]
   have pi (x:K[X]) (h:Prop) [Decidable h] (k:ℕ):
-    x^(if h then k else 0)=(if h then x^k else 1):=by split <;> simp
+    x^(if h then k else 0)=(if h then x^k else 1):=by split<;>simp
   simp only [pi]
-  rw [← Finset.prod_filter, ← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow]
+  rw [← Finset.prod_filter,← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow]
   unfold loc;ring
  rw [←he]
  apply Finset.prod_dvd_of_coprime
@@ -407,7 +407,7 @@ theorem loc_nonlow (S:KerD45Syzygy D):
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹, -C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
@@ -420,25 +420,25 @@ theorem loc_nonlow (S:KerD45Syzygy D):
   have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U1 i no)
   apply (pow_dvd_pow _ _).trans d
   simp [w,out,ng]
-  split_ifs <;> omega
+  split_ifs<;>omega
  by_cases inn:i∈G
  ·have hi:=(Finset.mem_filter.mp inn).2
   have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_Q2_U0 i)
   apply (pow_dvd_pow _ _).trans d
   simp [w,out,inn]
-  split_ifs <;> omega
+  split_ifs<;>omega
  simp [w,out,inn]
 theorem split_num (S:KerD45Syzygy D) (P:K[X]) (np:P≠0)
   (dp:P^4=(delta S)^2*(S.Q2.comp (X^2))):
   ∃ B:K[X],B≠0∧P=loc (off S)*loc (highPlaneSites S)*B ∧
-   delta S*(loc (off S))^2 ∣ B^2 ∧
+   delta S*(loc (off S))^2∣B^2 ∧
    2*B.natDegree+5+over47 S≤2*cost D+2*(loc (low D)).natDegree:=by
  let G:=loc (highPlaneSites S)
  let O:=loc (off S)
  have gon:O*G≠0:=mul_ne_zero (loc_nonzero _) (loc_nonzero _)
  obtain ⟨Zq,hz⟩:=loc_nonlow S
  rw [hz] at dp
- have div:O*G ∣ P:=by
+ have div:O*G∣P:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:4≠0)).mp
   rw [dp];exact dvd_mul_of_dvd_right (dvd_mul_of_dvd_left (dvd_mul_right _ _) _) _
  obtain ⟨B,hb⟩:=div
@@ -482,7 +482,7 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 theorem loc_nonlow_P47 (S:KerD45Syzygy D):
-  (loc (highPlaneSites S))^4*(loc (off S))^2 ∣ S.P0.comp (X^2):=by
+  (loc (highPlaneSites S))^4*(loc (off S))^2∣S.P0.comp (X^2):=by
  let G:=highPlaneSites S
  let O:=off S
  let w (i:I):=(if i∈O then 2 else 0)+(if i∈G then 4 else 0)
@@ -492,9 +492,9 @@ theorem loc_nonlow_P47 (S:KerD45Syzygy D):
   have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
   simp only [w,pow_add,Finset.prod_mul_distrib]
   have pi (x:K[X]) (h:Prop) [Decidable h] (k:ℕ):
-    x^(if h then k else 0)=(if h then x^k else 1):=by split <;> simp
+    x^(if h then k else 0)=(if h then x^k else 1):=by split<;>simp
   simp only [pi]
-  rw [← Finset.prod_filter, ← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow]
+  rw [← Finset.prod_filter,← Finset.prod_filter,ofil,gfil,Finset.prod_pow,Finset.prod_pow]
   unfold loc;ring
  rw [←he]
  apply Finset.prod_dvd_of_coprime
@@ -503,7 +503,7 @@ theorem loc_nonlow_P47 (S:KerD45Syzygy D):
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹, -C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
@@ -516,13 +516,13 @@ theorem loc_nonlow_P47 (S:KerD45Syzygy D):
   have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_P0_U1 i no)
   apply (pow_dvd_pow _ _).trans d
   simp [w,out,ng]
-  split_ifs <;> omega
+  split_ifs<;>omega
  by_cases inn:i∈G
  ·have hi:=(Finset.mem_filter.mp inn).2
   have d:=(pow_dvd_comp_X_sq_iff _ _ _).mpr (S.pow_dvd_P0_U0 i (Finset.mem_filter.mp (Finset.mem_filter.mp inn).1).2)
   apply (pow_dvd_pow _ _).trans d
   simp [w,out,inn]
-  split_ifs <;> omega
+  split_ifs<;>omega
  simp [w,out,inn]
 theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -544,7 +544,7 @@ theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
   rw [h,zero_pow (by decide:2≠0)] at hh
   exact mul_ne_zero (pow_ne_zero _ dn) Qn hh.symm
  obtain ⟨B,hb⟩:=loc_nonlow S
- have div:delta S*loc (highPlaneSites S)^2*loc (off S)^4 ∣ p^2+q*r:=by
+ have div:delta S*loc (highPlaneSites S)^2*loc (off S)^4∣p^2+q*r:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
   use B
   rw [hh,hb]
@@ -581,7 +581,7 @@ theorem upper_R47 (S:KerD45Syzygy D) (q:K[X]) (q2:q^2=(D.gj 2*D.gj 1).derivative
  rw [add_assoc]
  refine Nat.add_le_add le_rfl ?_
  apply (natDegree_add_le _ _).trans
- apply max_le <;> apply natDegree_mul_le.trans <;> rw [natDegree_comp_X_sq] <;> unfold cost at * <;> omega
+ apply max_le<;>apply natDegree_mul_le.trans<;>rw [natDegree_comp_X_sq]<;>unfold cost at *<;>omega
 theorem split_A47 (S:KerD45Syzygy D) (q r Δ:K[X]) (p0:S.P0≠0)
   (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -602,7 +602,7 @@ theorem split_A47 (S:KerD45Syzygy D) (q r Δ:K[X]) (p0:S.P0≠0)
   rw [h,zero_pow (by decide:2≠0)] at hh
   exact mul_ne_zero dn pn hh.symm
  obtain ⟨B,hb⟩:=loc_nonlow_P47 S
- have div:Δ*loc (highPlaneSites S)^2*loc (off S) ∣ r*(delta S)^2+q*S.R^2:=by
+ have div:Δ*loc (highPlaneSites S)^2*loc (off S)∣r*(delta S)^2+q*S.R^2:=by
   apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
   use B
   rw [hh,hb,←dd]
@@ -733,7 +733,7 @@ theorem get_flatJ (M a Q H Jy E:K[X]) (μ:K) (mn:μ≠0)
   rw [derivative_mul]
   linear_combination d
  have div:=(UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
-  (show (Q^2)^2 ∣ Jy^2 from ⟨_,e.symm⟩)
+  (show (Q^2)^2∣Jy^2 from ⟨_,e.symm⟩)
  obtain ⟨J,hj⟩:=div
  rw [hj,mul_pow] at e
  rw [hj,derivative_mul,derivative_square,zero_mul,zero_add] at yd
@@ -772,11 +772,11 @@ theorem polyFt (a b c δ R p q r:K[X]) (p2:p^2=(a*c).derivative)
  rw [add_pow_char _ _ 2,add_pow_char _ _ 2]
  linear_combination δ^4*syz - a*r^2*δ^4*CharTwo.two_eq_zero (R:=K[X])
 theorem delta_qq (S:KerD45Syzygy D) (q Δ:K[X])
-  (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative):Δ ∣ q:=by
+  (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative):Δ∣q:=by
  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
  rw [dd,q2,(native_Wronskians S).1]
  exact dvd_mul_right _ _
-theorem loc_sq (A:Finset I) (P:K[X]) (h:loc A ∣ P^2):loc A ∣ P:=by
+theorem loc_sq (A:Finset I) (P:K[X]) (h:loc A∣P^2):loc A∣P:=by
  rw [←pow_one (loc A)]
  apply loc_dvd_pow
  intro i hi
@@ -795,7 +795,7 @@ theorem split_B47 (Δ δ G p q q1 r R C0 Z0:K[X]) (A:Finset I)
     rw [add_pow_char _ _ 2]
     linear_combination -q*r*δ^2*CharTwo.two_eq_zero (R:=K[X])
    _=_:=by rw [az,kz,dq,←dd];ring
- have div:Δ*G ∣ p*δ+q*R:=
+ have div:Δ*G∣p*δ+q*R:=
   (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp ⟨_,t⟩
  obtain ⟨V,hv⟩:=div
  rw [hv,mul_pow] at t
@@ -1058,7 +1058,7 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
  qz:q*S.R=delta S*(P+p)
  bn:B≠0
  pe:P=loc (off S)*loc (highPlaneSites S)*B
- bd:delta S*(loc (off S))^2 ∣ B^2
+ bd:delta S*(loc (off S))^2∣B^2
  bh:2*B.natDegree+5+over47 S≤2*cost D+2*(loc (low D)).natDegree
  cap:Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree
@@ -1067,7 +1067,7 @@ structure Frame {D:KerD45Data} (S:KerD45Syzygy D) where
 theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤303665000+1195*D.n3)
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤304300000+1195*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1082,7 +1082,7 @@ noncomputable def H:=flatH (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B
 noncomputable def Q:=f.q*loc (low D)
 noncomputable def Yj (g:K[X]):=
  flatJ (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B g f.Q
-theorem hdiv:delta S*(loc (off S))^2 ∣ f.H:=dvd_mul_right _ _
+theorem hdiv:delta S*(loc (off S))^2∣f.H:=dvd_mul_right _ _
 theorem hflat:f.H.derivative=0:=
  flatH_flat _ _ _ _ _ (derivative_comp_square _)
 theorem yflat (g:K[X]):(f.Yj g).derivative=0:=by
@@ -1126,13 +1126,13 @@ theorem polyF_deg (a b c δ R:K[X]) (t T:ℕ)
   norm_num [wY] at dr;omega
  have dh:(a*R^4).natDegree=a.natDegree+4*R.natDegree:=by
   rw [natDegree_mul an (pow_ne_zero _ rn),natDegree_pow]
- have dl:(b*δ^2*R^2).natDegree < (a*R^4).natDegree:=by
+ have dl:(b*δ^2*R^2).natDegree<(a*R^4).natDegree:=by
   refine natDegree_mul_le.trans_lt ?_
   have d:=natDegree_mul_le (p:=b) (q:=δ^2)
   rw [natDegree_pow] at d
   rw [natDegree_pow]
   omega
- have dl2:(c*δ^4).natDegree < (a*R^4).natDegree:=by
+ have dl2:(c*δ^4).natDegree<(a*R^4).natDegree:=by
   refine natDegree_mul_le.trans_lt ?_
   rw [natDegree_pow]
   omega
@@ -1197,13 +1197,13 @@ theorem triple_B53 (j:I) (hj:3≤D.k j):
  ·exact pr.dvd_of_dvd_pow (h.trans ((dvd_mul_right _ _).trans f.bd))
  exact h
 theorem hdiv53:
-  delta S*(loc (off S))^2*(loc (Finset.univ.filter (fun j:I=>3≤D.k j)))^2 ∣ f.H:=by
+  delta S*(loc (off S))^2*(loc (Finset.univ.filter (fun j:I=>3≤D.k j)))^2∣f.H:=by
  let U:=Finset.univ.filter (fun j:I=>3≤D.k j)
  have a:loc U∣D.gj 2:=by
   rw [←pow_one (loc U)]
   apply loc_dvd_pow
   intro j hj
-  have := (Finset.mem_filter.mp hj).2
+  have:=(Finset.mem_filter.mp hj).2
   exact (pow_dvd_pow _ (by omega:1≤2*D.k j-5)).trans (D.pow_dvd_g2_of_k j)
  have b:loc U∣f.B:=by
   rw [←pow_one (loc U)]
@@ -1219,8 +1219,8 @@ theorem hdiv53:
  rw [e,derivative_mul,derivative_square,zero_mul,zero_add]
  exact dvd_mul_right _ _
 theorem high_lost (hh:C f.μ*D.gj 2*f.E=f.H^2):
-  0 < over47 S∧cost D < (D.gj 2).natDegree+2*over47 S ∧
-  3*2097152+2*cost D < 2*(D.gj 2).natDegree+4*wY+5*over47 S+5:=by
+  0<over47 S∧cost D<(D.gj 2).natDegree+2*over47 S ∧
+  3*2097152+2*cost D<2*(D.gj 2).natDegree+4*wY+5*over47 S+5:=by
  have nz:C f.μ*D.gj 2*f.E≠0:=
   mul_ne_zero (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en
  have hn:f.H≠0:=by intro h;rw [h,zero_pow (by decide)] at hh;exact nz hh
@@ -1325,6 +1325,3 @@ theorem panel_nonzero (b1:D.gj 1≠0) (qn:f.q≠0):Nonempty (Panel f):=by
   rw [qq] at ff
   linear_combination ff
  exact ⟨⟨m,g,J,qn,mn,gn,mm,gg,qq,ff,jy,js,jd,hj⟩⟩
-end Frame
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

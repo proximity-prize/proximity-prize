@@ -35,14 +35,14 @@ private theorem point50 {D:K[X]} (h:IsCoprime D Ndom) (i:I):
  simp only [eval_add,eval_mul,e,locator_root,mul_zero,add_zero,eval_one,zero_ne_one] at t
 theorem clean_fit50 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (y:K) (hy:y∈W):
-  1478661≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
+  1478581≤((fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t)\
     (Finset.univ.filter fun i=>g.k i=0)).card+
    Motion48.mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t:=by
  let d:=x.d y (all y hy).good.mem
  let A:=Finset.univ.filter fun i=>g.k i=0
  let H:=(Az y).filter fun i:I=>g.k i=0
  let T:=Finset.univ.filter fun i:I=>g.k i=1∧v.t.eval (BinaryIRSProfile.domain i)=0
- have n:1478661≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1478581≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have h:d.D.Az⊆(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t\A)∪(H∪T):=by
   intro i hi
   have sub:W⊆u.V:=fun z h=>(all z h).mem
@@ -72,8 +72,8 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (pa:Span47.Param47 S 84 f.a)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (inj:Set.InjOn u.tag47 W)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
-  (room:(p.r u.z).natDegree+v.t.natDegree+excess v u.z≤2680)
-  (low:(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t≤5000)
+  (room:(p.r u.z).natDegree+v.t.natDegree+excess v u.z≤3040)
+  (low:(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t≤5760)
   (bill:∀y∈W,Motion48.Bill u x U (excess v u.z) y):
   W.card≤137900000000000000:=by
  let d:=x.d u.z u.hz.mem
@@ -87,12 +87,12 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   have cp:=x.kcap u.z u.hz.mem
   have cap:∀i,g.k i≤3:=fun i=>by rw [←d.orders];exact cp i
   exact (Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
- have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=480+d.D.n0+Tloss47 d.D v.t)
+ have data:=u.pr_data x hq ch all sz inj hu ur hc (loss:=560+d.D.n0+Tloss47 d.D v.t)
   (fun y hy=>by have:=ls y hy;have:=lm y;lia)
  have pair:∀i∈W,∀l∈W,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
   fun _ _ _ _ ne=>u.pr_cop hq ch ne
  obtain ⟨ha,hb⟩:=u.pr_ha x ch
- change d.D.n0+Tloss47 d.D v.t≤5000 at low
+ change d.D.n0+Tloss47 d.D v.t≤5760 at low
  obtain ⟨σ,_⟩:=x.route u.z u.hz.mem
  have tjet50:=u.jet50 x hq ch.rt
  refine le_trans (shade_count49 (x.chart u.z u.hz.mem) (x.kcap u.z u.hz.mem) (x.area u.z u.hz.mem)
@@ -102,12 +102,8 @@ theorem g_small48 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (by unfold KerD45Data.n0;rw [(x.d u.z u.hz.mem).orders])
   (fun i hi=>by rw [(x.d u.z u.hz.mem).orders];exact (Finset.mem_filter.mp hi).2) ?_) (by decide)
  intro y hy
- refine ⟨480+Motion48.mass g Az y+Tloss47 d.D v.t,bill y hy,by have:=lm y;lia,?_⟩
+ refine ⟨560+Motion48.mass g Az y+Tloss47 d.D v.t,bill y hy,by have:=lm y;lia,?_⟩
  have h:=u.clean_fit50 x hq ch all sz y hy
  unfold denom at h
  have:=ls y hy
  lia
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

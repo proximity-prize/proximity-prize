@@ -81,7 +81,7 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
  have lc:g.leadingCoeff≠0:=leadingCoeff_ne_zero.mpr hg
  have squareOrder i:=biMult_even_of_in_X2_Y2 (x i) (y i) g₀ even
  have point i (_:i∈(Finset.univ:Finset J)):
-   (X-C (x i))^max (r i-g.natDegree) (r i%2) ∣ g.leadingCoeff:=by
+   (X-C (x i))^max (r i-g.natDegree) (r i%2)∣g.leadingCoeff:=by
   rcases le_total (r i-g.natDegree) (r i%2) with h | h
   ·rw [max_eq_right h]
    by_cases par:r i%2=0
@@ -99,7 +99,7 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
      omega
     have one:r i%2=1:=by omega
     rw [one,pow_one]
-    change X-C (x i) ∣ (C p*g₀).leadingCoeff
+    change X-C (x i)∣(C p*g₀).leadingCoeff
     rw [leadingCoeff_mul,leadingCoeff_C]
     exact dvd_mul_of_dvd_left (dvd_iff_isRoot.mpr root) _
   ·rw [max_eq_left h]
@@ -251,12 +251,12 @@ namespace B6407IntSmallCerts
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
 /-! ### Part 0: Global convexity of `rankKerD` in `m` and exact `resOrdWeighted` large-`mf` closed form -/
-lemma linear_interp_eq {a b x:ℚ} (h:a < b):
+lemma linear_interp_eq {a b x:ℚ} (h:a<b):
   x=(1 - (x - a)/(b - a))*a+((x - a)/(b - a))*b:=by
  have hne:b - a≠0:=(sub_pos.mpr h).ne'
  field_simp [hne];ring
 lemma resOrdExact_4_2_grow (a0 d0 p q2 r:ℕ)
-  (ha:0 < p+r→5≤a0) (hd:0 < q2+r→2≤d0):
+  (ha:0<p+r→5≤a0) (hd:0<q2+r→2≤d0):
   resOrdExact 4 (a0 - 1) 2 d0+2*p+4*q2+6*r ≤
    resOrdExact 4 (a0+p+r - 1) 2 (d0+q2+r):=by
  unfold resOrdExact;simp only [OfNat.ofNat_ne_zero, ↓reduceIte]
@@ -278,13 +278,13 @@ lemma resOrdExact_4_2_grow (a0 d0 p q2 r:ℕ)
   ·have hd2:=hd (Nat.pos_of_ne_zero hqr)
    rw [show 4 - (a0 - 1)=0 by omega,show 4 - (a0+p+r - 1)=0 by omega]
    simp only [zero_mul,add_zero];omega
-lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a < B) (hb:b < B):
-  (1 - t)*a+t*b < B:=by
+lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a<B) (hb:b<B):
+  (1 - t)*a+t*b<B:=by
  by_cases ht:t=0
  ·subst ht;linarith
- ·have htpos:0 < t:=lt_of_le_of_ne ht0 (Ne.symm ht)
+ ·have htpos:0<t:=lt_of_le_of_ne ht0 (Ne.symm ht)
   have h1:(1 - t)*a≤(1 - t)*B:=mul_le_mul_of_nonneg_left ha.le (by linarith)
-  have h2:t*b < t*B:=mul_lt_mul_of_pos_left hb htpos
+  have h2:t*b<t*B:=mul_lt_mul_of_pos_left hb htpos
   linarith
 lemma rankKerD_mono_s {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKerD m s₂:=by
  unfold rankKerD
@@ -320,7 +320,7 @@ lemma rankKerD_succ_eq (m s:ℕ):
  by_cases hsm:s+1≤m
  ·have h1:min (s+1) (m+1)=s+1:=min_eq_left (by omega)
   have h2:min (s+1) m=s+1:=min_eq_left hsm
-  rw [h1,h2, ← Finset.sum_add_distrib]
+  rw [h1,h2,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl;intro q hq
   have hqm:q < m:=by simp only [Finset.mem_range] at hq;omega
   have htri:(m+1 - q)*(m+1 - q+1)/2=(m - q)*(m - q+1)/2+(m+1 - q):=by
@@ -332,7 +332,7 @@ lemma rankKerD_succ_eq (m s:ℕ):
    have heq:m+1 - q=(m - q)+1:=by omega
    rw [heq,Nat.mul_succ]
   simp only [htri,hlin]
-  split_ifs <;> omega
+  split_ifs<;>omega
  ·have h1:min (s+1) (m+1)=m+1:=min_eq_right (by omega)
   have h2:min (s+1) m=m:=min_eq_right (by omega)
   rw [h1,h2,Finset.sum_range_succ,Finset.sum_range_succ]
@@ -360,11 +360,11 @@ lemma rankKerD_succ_eq (m s:ℕ):
     have heq:m+1 - q=(m - q)+1:=by omega
     rw [heq,Nat.mul_succ]
    simp only [htri,hlin]
-   split_ifs <;> omega
+   split_ifs<;>omega
   rw [hsum]
   have hm1:m+1 - m=1:=by omega
   simp only [hm1,Nat.mul_one,show 1*(1+1)/2=1 by rfl]
-  split_ifs <;> omega
+  split_ifs<;>omega
 lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
  unfold rankKerDStep
  have hsub:Finset.range (min (s+1) (m+1)) ⊆ Finset.range (min (s+1) (m+2)):=
@@ -375,7 +375,7 @@ lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
      ((m+2 - q)+(if q+1≤s then (m+2 - q) else 0) +
       if q+2≤s then (s - 1 - q) else 0):=by
     apply Finset.sum_le_sum;intro q _
-    split_ifs <;> omega
+    split_ifs<;>omega
   _ ≤ ∑ q∈Finset.range (min (s+1) (m+2)),_:=
     Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=> Nat.zero_le _)
 /-- Monotonicity of `rankKerD m s` in `m`. -/
@@ -427,7 +427,7 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
   | zero=>
    have hK:K0=(K0 - 1)+1:=by omega
    have hK1:K0+1=(K0 - 1)+2:=by omega
-   simpa only [Nat.add_zero, ← hK, ← hK1] using hstep_dec (K0 - 1)
+   simpa only [Nat.add_zero,← hK,← hK1] using hstep_dec (K0 - 1)
   | succ t ih=>
    have h1:=hstep_dec (K0+t)
    have h2:K0+(t+1)=K0+t+1:=by omega
@@ -459,8 +459,8 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
   have hle_K0m:rankKerD (m - (K0 - 1)) (s - d)≤rankKerD m s:=
    (rankKerD_mono_m (Nat.sub_le m (K0 - 1))).trans (rankKerD_mono_s (Nat.sub_le s d))
   rw [Nat.cast_sub hle_k,Nat.cast_sub hle_K0,Nat.cast_sub hle_K0m]
-  have hm2:(0:ℚ) < (m:ℚ)*(m:ℚ):=by
-   have:(0:ℚ) < (m:ℚ):=by exact_mod_cast Nat.pos_of_ne_zero hm0
+  have hm2:(0:ℚ)<(m:ℚ)*(m:ℚ):=by
+   have:(0:ℚ)<(m:ℚ):=by exact_mod_cast Nat.pos_of_ne_zero hm0
    positivity
   rw [show (((rankKerD m s:ℚ) - (rankKerD (m - K0) (s - d):ℚ))/((m:ℚ)*(m:ℚ)) +
     (((rankKerD m s:ℚ) - (rankKerD (m - K0) (s - d):ℚ))/((m:ℚ)*(m:ℚ)) -
@@ -473,7 +473,7 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
 /-- Exact closed form of `resOrdWeighted df mf dg mg 2` whenever `0 < df`, `0 < dg`, and `2 * df ≤ mf`!
 All `df * dg` gains from `f` equal `2`, and EVERY gain in `allGainsSorted` is `≤ 2`, so the top
 `df * dg` gains sum to `2 * df * dg`! -/
-theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_pos:0 < dg)
+theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0<df) (hdg_pos:0<dg)
   (hmf:2*df≤mf):
   resOrdWeighted df mf dg mg 2=dg*mf+df*mg - 2*df*dg:=by
  have hdf:df≠0:=Nat.ne_of_gt hdf_pos
@@ -490,12 +490,12 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_
   intro x hx
   have hx':=hperm.subset hx
   simp only [List.mem_append,List.mem_flatMap,List.mem_range,List.mem_replicate] at hx'
-  rcases hx' with ⟨i,_,_,rfl⟩ | ⟨j,_,_,rfl⟩ <;> (unfold stepGain;omega)
+  rcases hx' with ⟨i,_,_,rfl⟩ | ⟨j,_,_,rfl⟩<;>(unfold stepGain;omega)
  have hgf_eq:(List.range df).flatMap (fun i=> List.replicate dg (stepGain mf 2 i)) =
    List.replicate (df*dg) 2:=by
   have hstep: ∀ i∈List.range df,List.replicate dg (stepGain mf 2 i)=List.replicate dg 2:=by
    intro i hi
-   have hi':i < df:=List.mem_range.mp hi
+   have hi':i<df:=List.mem_range.mp hi
    congr 1;unfold stepGain;omega
   rw [List.flatMap_congr hstep]
   have hrep: ∀ n:ℕ,(List.range n).flatMap (fun _=> List.replicate dg 2)=List.replicate (n*dg) 2:=by
@@ -504,7 +504,7 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0 < df) (hdg_
    | zero=> simp
    | succ n ih=>
     rw [List.range_succ,List.flatMap_append,List.flatMap_cons,List.flatMap_nil,
-     List.append_nil,ih, ← List.replicate_add]
+     List.append_nil,ih,← List.replicate_add]
     congr 1;ring
   exact hrep df
  have hlen_ge:df*dg≤L.length:=by
@@ -546,10 +546,10 @@ def rankKerDFast (m s:ℕ):ℕ:=
  let n1:=min s m
  let n2:=min (s - 1) m
  (sumTri m - sumTri (m - n0))+(sumTri m - sumTri (m - n1))+sumProd (s - 1) m n2
-lemma two_dvd_mul_succ (n:ℕ):2 ∣ n*(n+1):=by
+lemma two_dvd_mul_succ (n:ℕ):2∣n*(n+1):=by
  obtain ⟨k,hk⟩:=Nat.even_mul_succ_self n
  exact ⟨k,by omega⟩
-lemma six_dvd_tri (n:ℕ):6 ∣ n*(n+1)*(n+2):=by
+lemma six_dvd_tri (n:ℕ):6∣n*(n+1)*(n+2):=by
  induction n with
  | zero=> exact ⟨0,rfl⟩
  | succ n ih=>
@@ -588,7 +588,7 @@ lemma sum_tri_range (m n:ℕ) (hn:n≤m):
   have hmono1:sumTri (m - n)≤sumTri m:=sumTri_mono (by omega)
   have hmono2:sumTri (m - (n+1))≤sumTri m:=sumTri_mono (by omega)
   omega
-lemma six_dvd_sqsum (n:ℕ):6 ∣ n*(n - 1)*(2*n - 1):=by
+lemma six_dvd_sqsum (n:ℕ):6∣n*(n - 1)*(2*n - 1):=by
  induction n with
  | zero=> exact ⟨0,rfl⟩
  | succ n ih=>
@@ -604,7 +604,7 @@ lemma six_dvd_sqsum (n:ℕ):6 ∣ n*(n - 1)*(2*n - 1):=by
    rw [h2b] at ha
    have hid:(k+2)*(k+1)*(2*k+3)=(k+1)*k*(2*k+1)+6*((k+1)*(k+1)):=by ring
    linarith
-lemma two_dvd_linsum (n:ℕ):2 ∣ n*(n - 1):=by
+lemma two_dvd_linsum (n:ℕ):2∣n*(n - 1):=by
  cases n with
  | zero=> exact ⟨0,rfl⟩
  | succ k=>
@@ -730,19 +730,19 @@ def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
  else
   let k:=df*dg
   let c2:=dg*min df (mf/2)+df*min dg (mg/2)
-  let c1:=(if mf % 2 == 1 && mf/2 < df then dg else 0) +
-       (if mg % 2 == 1 && mg/2 < dg then df else 0)
+  let c1:=(if mf % 2 == 1 && mf/2<df then dg else 0) +
+       (if mg % 2 == 1 && mg/2<dg then df else 0)
   let t2:=min k c2
   let t1:=min (k - t2) c1
   dg*mf+df*mg - (2*t2+t1)
 lemma stepGain_two_eq (m i:ℕ):
   stepGain m 2 i=if i < m/2 then 2 else if i=m/2∧m % 2=1 then 1 else 0:=by
- unfold stepGain;split_ifs <;> omega
+ unfold stepGain;split_ifs<;>omega
 lemma flatMap_stepGain2_counts (d m r:ℕ):
   let L:=(List.range d).flatMap fun i=> List.replicate r (stepGain m 2 i)
   L.length=d*r ∧
   L.count 2=r*min d (m/2) ∧
-  L.count 1=(if m % 2=1∧m/2 < d then r else 0) ∧
+  L.count 1=(if m % 2=1∧m/2<d then r else 0) ∧
   (∀ a,a≠0→a≠1→a≠2→L.count a=0):=by
  induction d with
  | zero=> simp
@@ -768,14 +768,14 @@ lemma flatMap_stepGain2_counts (d m r:ℕ):
     ·simp [hlt,heq]
   ·rw [hsg]
    by_cases hlt:d < m/2
-   ·have h1: ¬ (m % 2=1∧m/2 < d):=by omega
+   ·have h1: ¬ (m % 2=1∧m/2<d):=by omega
     have h2: ¬ (m % 2=1∧m/2≤d):=by omega
     simp [hlt,h1,h2]
    ·by_cases heq:d=m/2∧m % 2=1
-    ·have h1: ¬ (m % 2=1∧m/2 < d):=by omega
+    ·have h1: ¬ (m % 2=1∧m/2<d):=by omega
      have h2:m % 2=1∧m/2≤d:=by omega
      simp [hlt,heq,h1,h2]
-    ·have hiff:(m % 2=1∧m/2≤d)↔(m % 2=1∧m/2 < d):=by omega
+    ·have hiff:(m % 2=1∧m/2≤d)↔(m % 2=1∧m/2<d):=by omega
      simp [hlt,heq,hiff]
   ·intro a ha0 ha1 ha2
    rw [hco a ha0 ha1 ha2,zero_add,hsg]
@@ -802,20 +802,20 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
  set gf:=(List.range df).flatMap fun i=> List.replicate dg (stepGain mf 2 i)
  set gg:=(List.range dg).flatMap fun j=> List.replicate df (stepGain mg 2 j)
  set c2:=dg*min df (mf/2)+df*min dg (mg/2)
- set c1:=(if mf % 2 == 1 && mf/2 < df then dg else 0) +
-      (if mg % 2 == 1 && mg/2 < dg then df else 0)
+ set c1:=(if mf % 2 == 1 && mf/2<df then dg else 0) +
+      (if mg % 2 == 1 && mg/2<dg then df else 0)
  set c0:=(gf ++ gg).count 0
  set S:=List.replicate c2 2 ++ List.replicate c1 1 ++ List.replicate c0 0
  have hgf:=flatMap_stepGain2_counts df mf dg
  have hgg:=flatMap_stepGain2_counts dg mg df
  have hgf2:gf.count 2=dg*min df (mf/2):=hgf.2.1
- have hgf1:gf.count 1=(if mf % 2=1∧mf/2 < df then dg else 0):=hgf.2.2.1
+ have hgf1:gf.count 1=(if mf % 2=1∧mf/2<df then dg else 0):=hgf.2.2.1
  have hgfo: ∀ a,a≠0→a≠1→a≠2→gf.count a=0:=hgf.2.2.2
  have hgg2:gg.count 2=df*min dg (mg/2):=hgg.2.1
- have hgg1:gg.count 1=(if mg % 2=1∧mg/2 < dg then df else 0):=hgg.2.2.1
+ have hgg1:gg.count 1=(if mg % 2=1∧mg/2<dg then df else 0):=hgg.2.2.1
  have hggo: ∀ a,a≠0→a≠1→a≠2→gg.count a=0:=hgg.2.2.2
- have hc1_eq:c1=(if mf % 2=1∧mf/2 < df then dg else 0) +
-   (if mg % 2=1∧mg/2 < dg then df else 0):=by
+ have hc1_eq:c1=(if mf % 2=1∧mf/2<df then dg else 0) +
+   (if mg % 2=1∧mg/2<dg then df else 0):=by
   dsimp [c1];simp only [Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq]
  have hperm_raw:(gf ++ gg).Perm S:=by
   rw [List.perm_iff_count]
@@ -992,7 +992,7 @@ lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3�
    have hm0:max 0 (d1+1)=d1+1:=by omega
    rw [hm0] at h0;rw [hdp_eq];exact h0
   ·intro d0 hd0
-   have hd0_le:d0 < d1+2:=List.mem_range.mp hd0
+   have hd0_le:d0<d1+2:=List.mem_range.mp hd0
    have hmd:max d0 (d1+1)=d1+1:=by omega
    have h0:=resYKerD1Ord_ge_tail d0 d1 k hd1 (by omega)
    rw [hmd] at h0;rw [hdp_eq];exact h0
@@ -1090,7 +1090,3 @@ def t3Vrf0Ord (mode dg dStarEff k rr:ℕ):ℕ:=
   max vk vp
  else
   resOrdWeighted2Fast dStarEff (4*k+4) (dg/2) rr - 2*dg
-end B6407IntSmallCerts
-end ProximityPrize.SubmissionBinaryLower
-end
-end

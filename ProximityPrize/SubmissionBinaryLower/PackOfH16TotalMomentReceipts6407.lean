@@ -50,14 +50,14 @@ theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
    have on:k+r≤ s∧k+r+2*i≤ J∧k*(w-1)+r*w+2*i*w≤ W:=
     ⟨valid.1,valid.2,weight⟩
    simp only [ite_eq_left valid,spatialWidth,ite_eq_left on,←mul_assoc]
-   constructor <;> apply Nat.mul_le_mul_right <;> omega
+   constructor<;>apply Nat.mul_le_mul_right<;>omega
   ·have neg: ¬(k+r≤ s∧k+r+2*i≤ J∧k*(w-1)+r*w+2*i*w≤ W):=
     fun hh=> valid ⟨hh.1,hh.2.1⟩
    simp [valid,spatialWidth,neg]
  constructor <;>
-  apply Finset.sum_le_sum <;> intro k _ <;>
-  apply Finset.sum_le_sum <;> intro r _ <;>
-  apply Finset.sum_le_sum <;> intro i _
+  apply Finset.sum_le_sum<;>intro k _ <;>
+  apply Finset.sum_le_sum<;>intro r _ <;>
+  apply Finset.sum_le_sum<;>intro i _
  ·exact (bounds k r i).1
  ·exact (bounds k r i).2
 end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
@@ -273,6 +273,3 @@ open B6407TotalDegree
 open scoped BigOperators
 set_option maxRecDepth 6000
 set_option maxHeartbeats 2500000
-end ProximityPrize.SubmissionBinaryLower.B6407H16Moments
-end
-end

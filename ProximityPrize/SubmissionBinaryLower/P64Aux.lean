@@ -65,5 +65,3 @@ variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-end P64Aux
-end ProximityPrize.SubmissionBinaryLower

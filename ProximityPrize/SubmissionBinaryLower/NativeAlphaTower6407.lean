@@ -204,4 +204,3 @@ theorem alpha_phi_fourth {c l ν M yn yd:F[X]}
  simp only [map_add,map_mul,map_pow] at h
  rw [four,mul_pow,mul_pow]
  linear_combination -T^4*h
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -70,8 +70,8 @@ theorem dxEqFour51 (g:Curve L):g.f.derivative=dXBi g.h:=by
   intro k
   rw [coeff_derivative,coeff_dXBi,←Nat.cast_succ,CharTwo.natCast_eq_mod]
   by_cases e:k≤4
-  ·interval_cases k <;> norm_num [Curve.f,Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C,
-    coeff_C_mul,coeff_X,CharTwo.two_eq_zero] <;> ring_nf
+  ·interval_cases k<;>norm_num [Curve.f,Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C,
+    coeff_C_mul,coeff_X,CharTwo.two_eq_zero]<;>ring_nf
   have x:k≠4:=by omega
   have y:k≠2:=by omega
   have z:k≠0:=by omega
@@ -284,7 +284,7 @@ theorem basicQuartic44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
   let z:=m.dist s.P (f.θ i)
   have big:=f.quartic51 a ha t i
   by_cases zero:B=0
-  ·simp [Curve.Sect.wfee51,zero];split_ifs <;> linarith
+  ·simp [Curve.Sect.wfee51,zero];split_ifs<;>linarith
   change 5*s.wfee51 _ _ z+_≤_
   have l:1≤ B:=by omega
   rw [s.wfeeQuartic51 z B l]
@@ -301,7 +301,7 @@ theorem basicQuartic44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
    rw [ff]
    have le:=mul_le_mul_of_nonneg_right (by exact_mod_cast cap:(s.m 0:ℝ)≤4) nn
    rw [show s.fee 0 z=0 by simp [Curve.Sect.fee]]
-   split_ifs <;> linarith
+   split_ifs<;>linarith
   by_cases e:s.m 0=0
   ·have k (j:ℕ):s.m j=0:=by
     induction j with
@@ -309,7 +309,7 @@ theorem basicQuartic44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
     | succ j ih=>have r:=s.conc (j+1) (Nat.succ_pos j);simp [ih] at r;exact r
    have b:s.fee B z=0:=by simp [Curve.Sect.fee,k]
    rw [b,e,Nat.cast_zero,zero_mul,sub_zero]
-   split_ifs <;> linarith
+   split_ifs<;>linarith
   have fit:s.P.eval 0=0:=by
    have av:=s.leR 1
    rw [Curve.Sect.m,s.zero,Nat.sub_zero,Nat.zero_add] at e
@@ -326,7 +326,7 @@ theorem basicQuartic44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
   have ff:frac 0 z=1:=by simp [frac,min_eq_left hi,min_eq_left nn]
   rw [ff,k]
   have ds:z≤5/4∨3/2≤ z:=f.quarter44 s ha i
-  interval_cases d <;> norm_num at b ⊢ <;> first|linarith|rcases ds with u|u<;> linarith
+  interval_cases d<;>norm_num at b ⊢<;>first|linarith|rcases ds with u|u<;> linarith
 end Factors
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m)
@@ -339,7 +339,7 @@ theorem four44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
   have vert:(∑s∈p.S 0,(s.m 0:ℝ))≤5:=by
    have h:(∑s∈p.S 0,s.m 0)≤5:=by
     have u:=Sect.head_sum p.hp (p.S 0) (p.row 0).inj
-    unfold firstCap at u;split_ifs at u <;> omega
+    unfold firstCap at u;split_ifs at u<;>omega
    exact_mod_cast h
   let c:ℕ:=if d≤1 then 10 else if d=2 then 7 else if d=3 then 2 else 1
   have root (i:Fin 4):5*(∑j∈Finset.range B,pay51 1 j*p.root m (f.θ i) j)+c≤25*f.F i:=by
@@ -352,7 +352,7 @@ theorem four44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
     rintro ⟨s,hs⟩
     exact active ⟨s,Finset.mem_biUnion.mpr ⟨j,hj,hs⟩⟩
    rw [Finset.sum_eq_zero (fun j hj=>by simp [root,empty j hj])]
-   have cc:(c:ℝ)≤10:=by exact_mod_cast (show c≤10 by unfold c;split_ifs <;> omega)
+   have cc:(c:ℝ)≤10:=by exact_mod_cast (show c≤10 by unfold c;split_ifs<;>omega)
    linarith [f.quartic51 a ha t i]
   have h:=(p.flow51 f 1 p.unmarked51)
   rw [p.base51 f 1 (by decide),←Finset.sum_mul] at h
@@ -365,7 +365,7 @@ theorem four44 [Infinite L] (a:g.Core 4) (ha:g.a.eval 0≠0)
    rw [f.many]
    unfold Factors.F at q
    simp only [Nat.cast_ofNat] at q
-   split_ifs at h <;> linarith [f.zero]
+   split_ifs at h<;>linarith [f.zero]
   unfold E at y
   exact_mod_cast y
 end Curve.Forest
@@ -464,7 +464,7 @@ def disc51 (j:ℕ):ℕ:=if 4≤ j then 58850 else if 3≤ j then 55000 else if 2
 theorem limbBound51 (j:ℕ) (h:j≤4):
   145*limb51 false j+263*limb51 true j+disc51 j ≤
    117504*(j+1)+58752*j^2:=by
-  interval_cases j <;> decide +kernel
+  interval_cases j<;>decide +kernel
 theorem faceBound51:
   145*fee 0 0 0 44 6 3+263*fee 0 0 0 43 6 3=1892812:=by decide +kernel
 variable (p:Forest g B) (f:Factors g m)
@@ -507,7 +507,7 @@ theorem fourCharge51 [Infinite L] (a:g.Core 4) (off:Bool)
   rw [ite_eq_right ha]
   refine Or.inr ⟨rfl,?_⟩
   by_cases active:off=false
-  case neg=> exact Or.inl (by cases off <;> first | contradiction | rfl)
+  case neg=> exact Or.inl (by cases off<;>first | contradiction | rfl)
   have save (s:g.Sect B) (v:s.P.eval 0=0) (k:2≤ s.m 1):
     disc51 (s.m 1) ≤ ∑r∈S,disc51 (r.m 1):=by
    obtain ⟨r,hr,q⟩:=cover s v k
@@ -522,14 +522,14 @@ theorem fourCharge51 [Infinite L] (a:g.Core 4) (off:Bool)
   rw [disc51] at gain
   by_cases c₂:∀s:g.Sect B,s.P.eval 0=0→ s.m 1≤2
   ·have k:=p.four44 f a ha (on active ha) (by decide:2≤4) c₂
-   exact Or.inr (Or.inr (Or.inl ⟨by norm_num at k;omega,by split_ifs at gain <;> omega⟩))
+   exact Or.inr (Or.inr (Or.inl ⟨by norm_num at k;omega,by split_ifs at gain<;>omega⟩))
   push_neg at c₂
   obtain ⟨r,rv,rk⟩:=c₂
   have extra:=save r rv (by omega)
   rw [disc51] at extra
   by_cases c₃:∀s:g.Sect B,s.P.eval 0=0→ s.m 1≤3
   ·have k:=p.four44 f a ha (on active ha) (by decide:3≤4) c₃
-   exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by norm_num at k;omega,by split_ifs at extra <;> omega⟩)))
+   exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by norm_num at k;omega,by split_ifs at extra<;>omega⟩)))
   push_neg at c₃
   obtain ⟨b,bv,bk⟩:=c₃
   have last:=save b bv (by omega)
@@ -780,8 +780,3 @@ theorem Scene.load [Infinite K] (a:Scene v cap h f) (grid:Bool) (n:ℕ) (off:Boo
  have y:=w.compare a
  unfold Stands.balanced at x
  omega
-end Grove
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

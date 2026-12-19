@@ -78,6 +78,3 @@ theorem mixed [Fintype K] (D s a J:ℕ) (A:K[X]) (L:ℕ→ K[X]) (m n:ℕ→ℕ)
    (fun l hl=>hi l hl z hz)
  ·ext v
   exact congrFun zero ⟨i,v⟩
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

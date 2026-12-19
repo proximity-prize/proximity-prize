@@ -51,9 +51,9 @@ theorem m4_discr51 (a b c y l:K[X])
 theorem vtag_m4 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
-  (root:(X-C x)^4 ∣ a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3 ∣ op a κ (M*(b*R^2+c*δ^2)) ∧
-  (R.eval x=δ.eval x*y→(X-C x)^7 ∣ op a κ (M*(b*R^2+c*δ^2))):=by
+  (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
@@ -289,6 +289,3 @@ theorem capNative51 (ct:ChartNative47 D) (ix:ℕ):
    have e:=ct.fw j ne
    have a:j≤5:=(le_natDegree_of_ne_zero ne).trans ct.fc
    exact weightRaiseF D.W_F j _ ix a e
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

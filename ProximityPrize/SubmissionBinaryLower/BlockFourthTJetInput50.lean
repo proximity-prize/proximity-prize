@@ -149,8 +149,3 @@ theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
   (mul_dvd_mul_iff_left v.tn).mp (by rwa [←pow_two])
  exact ⟨A,B,M,E,_,_,(x.a u.z u.hz.mem).symm.trans pa,(x.b u.z u.hz.mem).symm.trans pb,
   pm,pe,rt.symm.mul_right v.cop,sols 5,sols 3,sols 1,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

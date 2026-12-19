@@ -16,7 +16,7 @@ lemma comp_X_sq_coeff_even {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
  induction p using Polynomial.induction_on' with
  | add a b ha hb=> rw [add_comp,coeff_add,coeff_add,ha,hb]
  | monomial m c=>
-   rw [monomial_comp, ← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial,coeff_monomial]
+   rw [monomial_comp,← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial,coeff_monomial]
    by_cases h:m=n
    ·subst h;simp
    ·have h2:2*m≠2*n:=by omega
@@ -26,7 +26,7 @@ lemma comp_X_sq_coeff_odd {R:Type*} [CommRing R] (p:R[X]) (n:ℕ):
  induction p using Polynomial.induction_on' with
  | add a b ha hb=> rw [add_comp,coeff_add,ha,hb,add_zero]
  | monomial m c=>
-   rw [monomial_comp, ← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial]
+   rw [monomial_comp,← pow_mul,C_mul_X_pow_eq_monomial,coeff_monomial]
    have h:2*m≠2*n+1:=by omega
    simp [h]
 lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0:=by
@@ -36,5 +36,3 @@ lemma comp_X_sq_eq_zero_iff {R:Type*} [CommRing R] (p:R[X]):p.comp (X^2)=0↔p=0
   rw [comp_X_sq_coeff_even,coeff_zero] at this
   exact this
  ·rintro rfl;simp
-end B6401Table4Common
-end ProximityPrize.SubmissionBinaryLower

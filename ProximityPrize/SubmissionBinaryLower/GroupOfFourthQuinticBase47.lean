@@ -17,16 +17,16 @@ noncomputable section
 variable {D:KerD45Data}
 open B6401KerD2 (wdegBi natDegree_resultant_le_wdegBi)
 section
-theorem weighted_chart47 (w W H D : ℕ) (f h:BiPoly L)
+theorem weighted_chart47 (w W H D:ℕ) (f h:BiPoly L)
   (wpos:0< w) (balanceW:W=H+(w-1)) (balance:W*4+H*5=D+w*(5*4))
   (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (fw:WeightedCap w W f) (hw:WeightedCap w H h)
   (rn:resultant f h 5 4≠0) :
-  ∃ (d:Deck L) (v:ℕ),v+wdegBi w f≤ W ∧ v+wdegBi w h≤ H ∧
+  ∃ (d:Deck L) (v:ℕ),v+wdegBi w f≤ W∧v+wdegBi w h≤ H ∧
    d.cost+9*9425^2*v≤9425^2*(D-(resultant f h 5 4).natDegree) ∧
    ∀P:L[X],P.natDegree≤ w → h.eval P≠0 → f.eval P=h.eval P*P.derivative →
     9425*(H-(h.eval P).natDegree)≤ d.reward (reflect w P)+9425*v ∧
-    d.count (reflect w P)≤ H-(h.eval P).natDegree := by
+    d.count (reflect w P)≤ H-(h.eval P).natDegree:=by
  let v:=min (W-wdegBi w f) (H-wdegBi w h)
  have wf:=(tight_weight47 f w W).mp fw
  have wh:=(tight_weight47 h w H).mp hw
@@ -34,14 +34,14 @@ theorem weighted_chart47 (w W H D : ℕ) (f h:BiPoly L)
  have vh:v+wdegBi w h≤ H:=by unfold v;omega
  have nf:WeightedCap w (W-v) f:=(tight_weight47 f _ _).mpr (by omega)
  have nh:WeightedCap w (H-v) h:=(tight_weight47 h _ _).mpr (by omega)
- have pr:residue (infinityChart w (W-v) f)≠0 ∨ residue (infinityChart w (H-v) h)≠0:=by
+ have pr:residue (infinityChart w (W-v) f)≠0∨residue (infinityChart w (H-v) h)≠0:=by
   rcases le_total (W-wdegBi w f) (H-wdegBi w h) with t|t
   ·have n:f≠0:=by intro e;apply rn;rw [e,resultant_zero_left];simp
    exact Or.inl (infinity_cap_primitive _ _ _ (attained47 n _ _ (by unfold v;omega)))
   ·have n:h≠0:=by intro e;apply rn;rw [e,resultant_zero_right];simp
    exact Or.inr (infinity_cap_primitive _ _ _ (attained47 n _ _ (by unfold v;omega)))
  have top:=nh h.natDegree (by
-  rw [coeff_natDegree, ne_eq,leadingCoeff_eq_zero]
+  rw [coeff_natDegree,ne_eq,leadingCoeff_eq_zero]
   intro e
   simp [e] at hc)
  rw [hc] at top
@@ -54,11 +54,11 @@ theorem weighted_chart47 (w W H D : ℕ) (f h:BiPoly L)
  intro P pd hn eq
  have lim:=eval_degree_le_of_cap _ _ h P pd nh
  obtain ⟨x,y⟩:=r P pd hn eq (by omega)
- constructor <;> omega
+ constructor<;>omega
 end
 section
 theorem weighted_scale47 (u:K[X]) (D:KerD45Data) :
-  resultant (F47 D u) (H47 D u) 5 4=(u.map ι)^20*resultant47 D := by
+  resultant (F47 D u) (H47 D u) 5 4=(u.map ι)^20*resultant47 D:=by
  have m:=S47.scaled D u 0
  rw [taylor_zero,taylor_zero] at m
  unfold F47 H47 large47
@@ -67,7 +67,7 @@ theorem weighted_scale47 (u:K[X]) (D:KerD45Data) :
  rw [resultant_map_map,map_mul,map_pow]
  rfl
 theorem weighted_upper47 (u:K[X]) (D:KerD45Data) :
-  (F47 D u).natDegree≤5 ∧ (H47 D u).natDegree=4 := by
+  (F47 D u).natDegree≤5∧(H47 D u).natDegree=4:=by
  constructor
  ·apply natDegree_map_le.trans
   unfold S47.sc
@@ -86,7 +86,7 @@ theorem weighted_inf47 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix:ℕ) (small:
   (F47 D u).eval P=(H47 D u).eval P*P.derivative→
   let m:=H D+4*(ix+u.natDegree)-((H47 D u).eval P).natDegree
   9425*m≤ d.reward (reflect (1048575+ix+u.natDegree) P)+9425*v ∧
-  d.count (reflect (1048575+ix+u.natDegree) P)≤ m := by
+  d.count (reflect (1048575+ix+u.natDegree) P)≤ m:=by
  have low:5242875≤ D.W_F+1:=D.hWF_lo
  obtain ⟨fc,hc⟩:=weighted_upper47 u D
  have up:(u.map ι)^20≠0:=pow_ne_zero _ (map_ne_zero un)
@@ -130,44 +130,44 @@ variable (a:Graph47 D U P S r t u g ix loss)
 section
 def stones (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]):Finset K[X] :=
  insert r (insert t (insert u (insert g (insert D.ResY (U.image (hval D P S t))))))
-def site (pool0:Finset K[X]) : Finset L :=
+def site (pool0:Finset K[X]):Finset L :=
  (Finset.univ.image x) ∪ pool0.biUnion (fun p=>(p.map ι).roots.toFinset)
-def away (M:Finset L) := M \ (Finset.univ.image x)
-def places (M:Finset L) : Finset (Option L) := insert none (M.image some)
+def away (M:Finset L):=M \ (Finset.univ.image x)
+def places (M:Finset L):Finset (Option L):=insert none (M.image some)
 theorem split_fin (M:Finset L) (sub:Finset.univ.image x⊆M) (f:L→ℕ) :
-  (∑v∈M,f v)=(∑i,f (x i))+(∑v∈away M,f v) := by
+  (∑v∈M,f v)=(∑i,f (x i))+(∑v∈away M,f v):=by
  rw [←Finset.sum_image x_inj.injOn,away,add_comm,Finset.sum_sdiff sub]
 theorem split_inf (M:Finset L) (f:Option L→ℕ) :
-  (∑v∈places M,f v)=f none+(∑v∈M,f (some v)) := by
+  (∑v∈places M,f v)=f none+(∑v∈M,f (some v)):=by
  rw [places,Finset.sum_insert (by simp),Finset.sum_image (show Function.Injective (some:L→ Option L) from
   fun _ _ h=>Option.some.inj h).injOn]
 theorem sum_roots (B:Finset L) (p:L[X]) (inc:p.roots.toFinset⊆B) :
-  (∑z∈B,rootMultiplicity z p)=p.natDegree := by
+  (∑z∈B,rootMultiplicity z p)=p.natDegree:=by
  simp_rw [←count_roots]
  rw [←Finset.sum_subset inc]
  ·rw [Multiset.toFinset_sum_count_eq,(IsAlgClosed.splits p).natDegree_eq_card_roots]
  ·intro z _ hz
   exact Multiset.count_eq_zero.mpr (fun hm=>hz (Multiset.mem_toFinset.mpr hm))
 theorem upto (B:Finset L) (p:L[X]) :
-  (∑z∈B,rootMultiplicity z p)≤ p.natDegree := by
+  (∑z∈B,rootMultiplicity z p)≤ p.natDegree:=by
  let V:=B∪p.roots.toFinset
  rw [←sum_roots V p Finset.subset_union_right]
  exact Finset.sum_le_sum_of_subset Finset.subset_union_left
 theorem upto_ord (B:Finset L) (p:K[X]) :
-  (∑z∈B,ord z p)≤ p.natDegree := (upto B _).trans_eq (natDegree_map ι)
+  (∑z∈B,ord z p)≤ p.natDegree:=(upto B _).trans_eq (natDegree_map ι)
 theorem whole (pool0:Finset K[X]) {p:K[X]} (hp:p∈pool0) :
-  (∑z∈site pool0,ord z p)=p.natDegree := by
- have inc : (p.map ι).roots.toFinset⊆site pool0 :=
+  (∑z∈site pool0,ord z p)=p.natDegree:=by
+ have inc:(p.map ι).roots.toFinset⊆site pool0 :=
   fun z hz=>Finset.mem_union.mpr (Or.inr (Finset.mem_biUnion.mpr ⟨p,hp,hz⟩))
  exact (sum_roots _ _ inc).trans (natDegree_map _)
-structure Ground (M:Finset L) (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) : Prop where
- grid : Finset.univ.image x⊆M
- cash : (D.ResY.map ι).roots.toFinset⊆M
- dr : (∑v∈M,ord v r)=r.natDegree
- spend : (∑v∈M,fee r t u g v)=20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree
- debit : (∑v∈M,take r t u g v)=4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree
- hdeg : ∀j∈U,(∑v∈M,ord v (hval D P S t j))=(hval D P S t j).natDegree
-theorem ground : ∃M:Finset L,Ground M U D P S r t u g := by
+structure Ground (M:Finset L) (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]):Prop where
+ grid:Finset.univ.image x⊆M
+ cash:(D.ResY.map ι).roots.toFinset⊆M
+ dr:(∑v∈M,ord v r)=r.natDegree
+ spend:(∑v∈M,fee r t u g v)=20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree
+ debit:(∑v∈M,take r t u g v)=4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree
+ hdeg:∀j∈U,(∑v∈M,ord v (hval D P S t j))=(hval D P S t j).natDegree
+theorem ground:∃M:Finset L,Ground M U D P S r t u g:=by
  let V:=stones U D P S r t u g
  have a0:=whole V (show r∈V by simp [V,stones])
  have b0:=whole V (show t∈V by simp [V,stones])
@@ -184,8 +184,8 @@ theorem ground : ∃M:Finset L,Ground M U D P S r t u g := by
   (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hj)))))
 theorem infReady47 (ct:ChartNative47 D) (sm:ix≤9000)
   (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
-  (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F) : InfReady D ix :=
- fun c cn=>⟨weighted_height47 ct c cn ix sm, weighted_inf47 ct c cn ix sm ha hb⟩
+  (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F):InfReady D ix :=
+ fun c cn=>⟨weighted_height47 ct c cn ix sm,weighted_inf47 ct c cn ix sm ha hb⟩
 end
 section
 structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:ℕ) (C:Finset I) where
@@ -200,20 +200,20 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
  inp:∀i∈U,∀j∈U,i≠j→(d none).cnt i j≤ width S t ix i j-(dif P S i j).natDegree
  spend:∀i,(d (some (x i))).d.cost+gain49 D r t u (x i)+9425^2*fee r t u g (x i)+3104700318*zero D i+1330000000*one D i+2783000000*pilot D t i+892780000*flag (i∈C) ≤
    9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c i
- mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys ∧ ∀j∈U,
-   (70531:ℤ)^2 ≤ (d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4106200000*(kept50 D P S t j C i:ℤ)
+ mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys∧∀j∈U,
+   (70531:ℤ)^2≤(d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4106200000*(kept50 D P S t j C i:ℤ)
  earn:∀i,∀j∈U,9425*ord (x i) (hval D P S t j)+42256*kept50 D P S t j C i+10619*three D i+c i ≤
     (d (some (x i))).credit j+9425*take r t u g (x i) ∧
-    (d (some (x i))).cnt j j+2*kept50 D P S t j C i ≤ ord (x i) (hval D P S t j)+4*(zero D i+one D i)
+    (d (some (x i))).cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)
  atp:∀i,∀j∈U,∀k∈U,j≠k→(d (some (x i))).cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)
  out:∀v∉Finset.univ.image x,(d (some v)).d.cost+gain49 D r t u v+9425^2*fee r t u g v≤9425^2*rootMultiplicity v (resultant47 D) ∧
    (∀i∈U,9425*ord v (hval D P S t i)≤(d (some v)).credit i+9425*take r t u g v ∧
     (d (some v)).cnt i i≤ ord v (hval D P S t i)) ∧
    (∀i∈U,∀j∈U,i≠j→(d (some v)).cnt i j+ord v r≤ ord v (dif P S i j))
 private theorem assemble {α β γ:Type} [Fintype α] (x:α→β) (x_inj:Function.Injective x) (de:γ) (q0:α→γ) (q1:β→γ) :
-  ∃d:Option β→γ,d none=de ∧ (∀i,d (some (x i))=q0 i) ∧ (∀v∉Finset.univ.image x,d (some v)=q1 v) := by
+  ∃d:Option β→γ,d none=de∧(∀i,d (some (x i))=q0 i)∧(∀v∉Finset.univ.image x,d (some v)=q1 v):=by
  let onF (v:β):γ:=if h:∃i,x i=v then q0 h.choose else q1 v
- have onX (i:α) : onF (x i)=q0 i:=by
+ have onX (i:α):onF (x i)=q0 i:=by
   simp only [onF,dite_eq_left (show ∃j,x j=x i from ⟨i,rfl⟩)]
   exact congrArg q0 (x_inj (Exists.choose_spec (show ∃j,x j=x i from ⟨i,rfl⟩)))
  let d:Option β→γ:=fun v=>Option.elim v de onF
@@ -223,7 +223,7 @@ private theorem assemble {α β γ:Type} [Fintype α] (x:α→β) (x_inj:Functio
  simp only [d,Option.elim,onF,dite_eq_right hh]
 include a
 theorem ledger (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ready:InfReady D ix) (C:Finset I) (lo:∀j∈C,D.k j=0) :
-  Nonempty (Ledger U D P S r t u g ix C) := by
+  Nonempty (Ledger U D P S r t u g ix C):=by
  obtain ⟨de,l,lc,inf,ina,inp⟩:=a.infinite47 ready
  choose q0 c sp mk er ap using fun i=>a.grid50 ct i (cap i) C lo
  choose q1 out using fun v=>a.finite_out47 ct v
@@ -272,13 +272,13 @@ def tally (M:Finset L) (i j:K) := ∑v∈places M,(b.d v).cnt i j
 def charge := ∑i,b.c i
 def good (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) (C:Finset I):=((fitsProjective47 D (P j) (S j*t) t)\C).card
 theorem fits_sum (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) :
-  (∑i,kept50 D P S t j C i)=good D P S t j C := by
+  (∑i,kept50 D P S t j C i)=good D P S t j C:=by
  simp only [kept50,flag_sum,good,Finset.filter_mem_eq_inter,Finset.univ_inter]
 include w
 theorem left49 (ct:ChartNative47 D) :
   b.funds M+17766125*back49 D r t u+9425^2*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree+9*b.l)+
    3104700318*D.n0+1330000000*D.n1+2783000000*Tloss47 D t+892780000*C.card ≤
-  9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge := by
+  9425^2*(R D+20*ix)+3997485086*2097152+3426426789*D.n3+200000*b.charge:=by
  have grid:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b.spend i
  have far0:=Finset.sum_le_sum (s:=away M) fun v hv=>(b.out v (Finset.mem_sdiff.mp hv).2).1
  simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,pilot_sum,saved50,Finset.sum_const,
@@ -306,7 +306,7 @@ theorem left49 (ct:ChartNative47 D) :
 theorem right (j:K) (hj:j∈U) :
   9425*heightH D S t ix j+42256*good D P S t j C+10619*D.n3+b.charge ≤
    b.reward M j+9425*(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree+b.l) ∧
-  b.tally M j j+2*good D P S t j C ≤ heightH D S t ix j+4*(D.n0+D.n1) := by
+  b.tally M j j+2*good D P S t j C≤heightH D S t ix j+4*(D.n0+D.n1):=by
  have g1:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>(b.earn i j hj).1
  have g2:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>(b.earn i j hj).2
  have f1:=Finset.sum_le_sum (s:=away M) fun v hv=>((b.out v (Finset.mem_sdiff.mp hv).2).2.1 j hj).1
@@ -323,7 +323,7 @@ theorem right (j:K) (hj:j∈U) :
   omega
 include a
 theorem pair (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
-  b.tally M j k+r.natDegree ≤ width S t ix j k := by
+  b.tally M j k+r.natDegree≤width S t ix j k:=by
  have g1:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b.atp i j hj k hk ne
  have f1:=Finset.sum_le_sum (s:=away M) fun v hv=>(b.out v (Finset.mem_sdiff.mp hv).2).2.2 j hj k hk ne
  simp only [Finset.sum_add_distrib] at g1 f1
@@ -336,22 +336,22 @@ theorem pair (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
  omega
 end
 section
-def sites (M:Finset L) := active (places M) fun v=>(b.d v).d
-def row (j:K) (k:Coord L) := (b.d k.1).value j k.2
-def bad (D:KerD45Data) := D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D) : bad D≤24350 := by
+def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
+def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
+def bad (D:KerD45Data):=D.n0+D.n1+D.n3
+theorem bad_cap (ar:Area D):bad D≤28150:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw [bad]
  omega
 theorem gs (M:Finset L) (i j:K) :
-  gram (b.sites M) b.row i j = (b.funds M:ℤ)+10000000000*(b.tally M i j:ℤ)-
-   100000*((b.reward M i:ℤ)+(b.reward M j:ℤ)) := by
+  gram (b.sites M) b.row i j=(b.funds M:ℤ)+10000000000*(b.tally M i j:ℤ)-
+   100000*((b.reward M i:ℤ)+(b.reward M j:ℤ)):=by
  unfold gram sites active row funds tally reward
  rw [Finset.sum_sigma]
  push_cast
  simp only [Slot47.trace,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
 include w
-theorem sub : targets D⊆b.sites M := by
+theorem sub:targets D⊆b.sites M:=by
  intro k hk
  obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hk
  have hm:x i∈M:=w.grid (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩)
@@ -359,13 +359,13 @@ theorem sub : targets D⊆b.sites M := by
  exact Finset.mem_sigma.mpr ⟨ss,(b.mark i hi).1⟩
 omit w in
 theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
-  4355000000000000-5000000000*(bad D:ℤ) ≤ gram (targets D) b.row j j := by
+  4355000000000000-5000000000*(bad D:ℤ)≤gram (targets D) b.row j j:=by
  have sz:=sumsR D
  have g:=Finset.sum_le_sum (s:=regular D) fun i hi=>(b.mark i hi).2 j hj
- have hits : (∑i∈regular D,kept50 D P S t j C i) ≤ good D P S t j C := by
+ have hits:(∑i∈regular D,kept50 D P S t j C i)≤good D P S t j C:=by
   rw [←fits_sum]
   exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
- have hits' : (∑i∈regular D,(kept50 D P S t j C i:ℤ))≤1480000 := by
+ have hits':(∑i∈regular D,(kept50 D P S t j C i:ℤ))≤1480000:=by
   exact_mod_cast hits.trans lim
  rw [Finset.sum_const,nsmul_eq_mul,Finset.sum_add_distrib,←Finset.mul_sum] at g
  unfold gram targets
@@ -374,7 +374,7 @@ theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
  omega
 end
 section
-def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ) : Prop :=
+def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ):Prop :=
  325223020740072-1085524375*((D.W_F:ℤ)-5242874)-3104700318*(D.n0:ℤ)-1330000000*(D.n1:ℤ)+
   1302626789*(D.n3:ℤ)+
   7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
@@ -388,7 +388,7 @@ variable (fm:∀j∈U,1479141≤ good D P S t j C+loss)
 include a w ct ok fm
 theorem fee_bound (j:K) (hj:j∈U) :
   b.bill M j+8451200000*((good D P S t j C:ℤ)+(loss:ℤ)-1479141) ≤
-   s*10000000000-7000000*(bad D:ℤ) := by
+   s*10000000000-7000000*(bad D:ℤ):=by
  have sp:=b.left49 w ct
  have er:=(b.right w j hj).1
  have sz:=D.hWF_lo
@@ -404,7 +404,7 @@ theorem fee_bound (j:K) (hj:j∈U) :
 theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
   gram (b.sites M) b.row j k ≤ s*10000000000-7000000*(bad D:ℤ) ∧
   (s≤516 → 1480000< good D P S t j C → 1480000< good D P S t k C →
-   gram (b.sites M) b.row j k ≤ -1000000000000) := by
+   gram (b.sites M) b.row j k ≤ -1000000000000):=by
  have jp:=b.fee_bound a w ct ok fm j hj
  have kp:=b.fee_bound a w ct ok fm k hk
  have js:1479141≤ good D P S t j C+loss:=fm j hj
@@ -417,7 +417,7 @@ theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
 theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
   (sl:s≤516) (j:K) (hj:j∈U) :
   gram (b.sites M) b.row j j≤7250000000000000 ∧
-  (bad D≤24350 → gram (b.sites M) b.row j j≤6100000000000000) := by
+  (bad D≤28150 → gram (b.sites M) b.row j j≤6100000000000000):=by
  have jp:=b.fee_bound a w ct ok fm j hj
  have js:1479141≤ good D P S t j C+loss:=fm j hj
  have er:=(b.right w j hj).2
@@ -429,9 +429,3 @@ theorem top (ar:Area D) (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000
  rw [gs]
  rw [bad] at jp ⊢
  omega
-end
-end Ledger
-end
-end Graph47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end

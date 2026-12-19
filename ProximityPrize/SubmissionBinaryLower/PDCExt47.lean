@@ -70,5 +70,3 @@ theorem ordinaryC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  exact inverseC47 s y u d du inv un hg yn p A an us aa (by omega) go l1 l2 l3
   ((Z.div yn).weaken (by omega)) ((Y5.div yn).weaken (by omega))
   ((Y6.div yn).weaken (by omega)) ((Y7.div yn).weaken (by omega))
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

@@ -81,7 +81,3 @@ theorem frame {A μ V:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime r (D.gj 2))
   exact he
  ·rw [e0]
   exact fe
-end Shift
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

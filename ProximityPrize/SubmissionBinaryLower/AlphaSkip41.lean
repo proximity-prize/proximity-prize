@@ -8,7 +8,7 @@ def twoWeight:Weight:=⟨97,150,111,32,99,63,0,0,0,22,291,328,0,0,11⟩
 theorem twoInfo {m b ν y z:ℤ} (h:FifthJet.Trial.Skip41 m b ν y) (no:m=1→b≠6):
   Info twoSpec m b ν y z:=by
  obtain ⟨lo,p,q⟩:=h
- constructor <;> try simp [twoSpec]
+ constructor<;>try simp [twoSpec]
  all_goals grind
 theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec twoWeight:=by
  constructor
@@ -58,9 +58,9 @@ theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec tw
    linarith
   rcases hG with h|h|h
   ·rcases hY1 h with p|p|p|p
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    linarith
@@ -73,7 +73,7 @@ theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec tw
   simp only [Main,twoSpec] at hmt ht
   have hx:H=32∨H=64∨128≤ H:=by
    clear * - range H64
-   cases t <;> simp only [Window.bound] at range <;> omega
+   cases t<;>simp only [Window.bound] at range<;>omega
   rcases hmc with h|h|h|h
   ·rcases ht h with p|p|p|p|p|p|⟨_,_,_,bad⟩|p
    all_goals try cases bad
@@ -85,12 +85,11 @@ theorem twoValid (t:Window) (high: ∀ H,t.bound H→32≤ H):Valid t twoSpec tw
      all_goals try linarith
      all_goals
       have flags:(i=0∧v=0)∨(i=1∧v=0)∨(i=0∧v=1):=by omega
-      rcases flags with flags|flags|flags <;> by_cases afl:a≤1
+      rcases flags with flags|flags|flags<;>by_cases afl:a≤1
       all_goals
        first
        | linarith
-       | by_cases eq:a=0 <;> omega
+       | by_cases eq:a=0<;>omega
   all_goals
    have hY:=hmt (by clear * - h hH;omega)
    linarith
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

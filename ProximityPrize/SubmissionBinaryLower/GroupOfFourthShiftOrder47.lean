@@ -27,7 +27,7 @@ namespace Project
 variable {a} {l:a.Link} (b:a.Project l)
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 theorem price_end (hq:q=1∨q=2) (hs:100000000≤ S.card)
-  (bn: ∀z∈S,f.b z≠0) (pick:k≤318976∧243996≤ den∧5*k≤1048577+2*den)
+  (bn: ∀z∈S,f.b z≠0) (pick:k≤323318∧236330≤ den∧5*k≤1048577+2*den∧100*k+105*p.r.l.natDegree≤32553000)
   (flat: ∀ i,(a.p i).derivative=0)
   {w:K[X]} (e: ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (wn:w≠0)
   (s: ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2)
@@ -56,7 +56,7 @@ end Project
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 include a p in
 theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
-  (bn: ∀z∈S,f.b z≠0) (pick:k≤318976∧243996≤ den∧5*k≤1048577+2*den):False:=by
+  (bn: ∀z∈S,f.b z≠0) (pick:k≤323318∧236330≤ den∧5*k≤1048577+2*den∧100*k+105*p.r.l.natDegree≤32553000):False:=by
  obtain ⟨l⟩:=a.link
  by_cases flat:(a.p false*a.p true).derivative=0
  ·have fl:=a.flat_of flat
@@ -102,7 +102,7 @@ private theorem nontrivial {R T U V:K[X]} (hq:q=1∨q=2) (hs:4≤ S.card)
   R≠0∨T≠0:=by
  by_contra! h
  have j (z:K) (hz:z∈S):
-   0 ∣ cubic47 (zc47 q z) U 0 V 0:=by
+   0∣cubic47 (zc47 q z) U 0 V 0:=by
   have e:=rel z hz
   rw [ax47,h.1,h.2,mul_zero,add_zero,mul_zero] at e
   simpa [cubic47,bx47] using (mul_eq_zero.mp e).resolve_left (f.an z hz)
@@ -112,7 +112,7 @@ private theorem nontrivial {R T U V:K[X]} (hq:q=1∨q=2) (hs:4≤ S.card)
 private theorem lin_slope {R T U V:K[X]} (hq:q=1∨q=2) (hs:4≤ S.card)
   (nz:U≠0∨V≠0∨R≠0∨T≠0) (e:rs47 R T U 0 V=0)
   (rel:∀z∈S,f.a z*bx47 (zc47 q z) U 0 V=f.b z*ax47 (zc47 q z) R T):
-  ∃A B D:K[X],D≠0 ∧ ∀z∈S,ax47 (zc47 q z) R T≠0 →
+  ∃A B D:K[X],D≠0∧∀z∈S,ax47 (zc47 q z) R T≠0 →
     f.a z*(A+zc47 q z*B)=f.b z*D:=by
  have hn:=f.nontrivial hq hs nz rel
  unfold rs47 at e
@@ -146,7 +146,7 @@ private theorem ax_lost {R T:K[X]} (hq:q=1∨q=2) (n:R≠0∨T≠0):
  rw [ax47,tz,mul_zero,add_zero] at r
  simp [tz,r] at n
 theorem to_linear (hq:q=1∨q=2) (hs:100000001≤ S.card) (dep:f.Dependent):
-  Nonempty (f.Duo47) ∨ ∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Linear:=by
+  Nonempty (f.Duo47)∨∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Linear:=by
  obtain ⟨U,V,R,T,nz,rel⟩:=dep
  have r (z:K) (hz:z∈S):
    f.a z*bx47 (zc47 q z) U 0 V=f.b z*ax47 (zc47 q z) R T:=by
@@ -344,7 +344,3 @@ variable {F:Type*} [Field F] (i:K →+* F) (x:F)
 end
 section
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-end
-end Twin.Cool.Link
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

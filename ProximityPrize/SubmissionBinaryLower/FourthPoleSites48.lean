@@ -45,6 +45,3 @@ theorem site_clip (Q:BiPoly (Polynomial K)) (D J W top h k j u:ℕ)
  intro z hz
  rw [shiftSpec,←spec_coeff]
  exact dvd_sub_comm.mp (tail_change (specialize Q z) _ _ _ (fun l hl=>hi l hl z hz))
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

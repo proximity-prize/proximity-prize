@@ -16,7 +16,7 @@ theorem hasse2_mul (P Q:K[X]):
  rw [hasseDeriv_mul]
  have e:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
  rw [e]
- simp [hasseDeriv_zero,hasseDeriv_one] <;> ring
+ simp [hasseDeriv_zero,hasseDeriv_one]<;>ring
 theorem derivative_square (P:K[X]):(P^2).derivative=0:=by
  rw [pow_two,derivative_mul,mul_comm (derivative P) P]
  exact CharTwo.add_self_eq_zero _
@@ -203,5 +203,3 @@ theorem denominator_factor (a:K[X]) (an:a≠0):
    linear_combination d*dg+df-e
   exact ((mul_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right dn)).resolve_right dn)
  exact ⟨g,gn,flat,fact⟩
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
-end

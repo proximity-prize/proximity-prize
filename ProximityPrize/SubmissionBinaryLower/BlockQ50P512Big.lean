@@ -16,8 +16,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:512≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -67,11 +67,11 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
   have hiH:H≤512:=by clear * - range;omega
   rcases hY with hY|hY
   ·have hq:=hfar (by clear * - hH hY;omega)
-   rcases hq with xf|xf <;> rcases hcase with h|h <;>
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
     first | linarith | omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -99,8 +99,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -122,7 +122,7 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -131,7 +131,7 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -164,8 +164,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
@@ -179,8 +179,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+0-5*e)%10=0:=by
@@ -194,8 +194,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+4-5*e)%10=0:=by
@@ -209,8 +209,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+8-5*e)%10=0:=by
@@ -224,8 +224,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+2-5*e)%10=0:=by
@@ -239,8 +239,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+1024)%3=0:=by clear * - yi h range;omega
@@ -251,8 +251,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
    ·rcases h7 h u.1 with h7|h7
@@ -264,8 +264,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
     ·have modH:(y+1024)%3=0:=by clear * - yi h range;omega
@@ -276,8 +276,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
   ·have vm:=hmt (by omega)
@@ -289,8 +289,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189780*s+368100*a+389520*H+741000*e+759120*v+1214760*i+189780*b:=by
@@ -300,8 +300,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+2048)%3=0:=by clear * - yi h range;omega
@@ -312,8 +312,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -325,8 +325,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189780*s+368100*a+425340*H+741000*e+759120*v+1214760*i+189780*b:=by
@@ -336,8 +336,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+3072)%3=0:=by clear * - yi h range;omega
@@ -348,8 +348,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -361,8 +361,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
    ·have cut:0≤10062*s+10062*a+14860*y+77938*H+74100*e+40248*v+148224*i+10062*b:=by
@@ -372,8 +372,8 @@ theorem Point39.validQ50P512One:ValidP50 (-512) pSpec45 ⟨3354,9107,0,7215,1235
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
 end
@@ -387,8 +387,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:512≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -438,11 +438,11 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
   have hiH:H≤512:=by clear * - range;omega
   rcases hY with hY|hY
   ·have hq:=hfar (by clear * - hH hY;omega)
-   rcases hq with xf|xf <;> rcases hcase with h|h <;>
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
     first | linarith | omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -470,8 +470,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -493,7 +493,7 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -502,7 +502,7 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -535,8 +535,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
@@ -550,8 +550,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+0-5*e)%10=0:=by
@@ -565,8 +565,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+4-5*e)%10=0:=by
@@ -580,8 +580,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+8-5*e)%10=0:=by
@@ -595,8 +595,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+2-5*e)%10=0:=by
@@ -610,8 +610,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+1024)%3=0:=by clear * - yi h range;omega
@@ -622,8 +622,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
    ·rcases h7 h u.1 with h7|h7
@@ -635,8 +635,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
     ·have modH:(y+1024)%3=0:=by clear * - yi h range;omega
@@ -647,8 +647,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
   ·have vm:=hmt (by omega)
@@ -660,8 +660,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤376740*s+732420*a+757080*H+1482000*e+1506960*v+2428620*i+376740*b:=by
@@ -671,8 +671,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+2048)%3=0:=by clear * - yi h range;omega
@@ -683,8 +683,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -696,8 +696,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤376740*s+732420*a+817860*H+1482000*e+1506960*v+2428620*i+376740*b:=by
@@ -707,8 +707,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+3072)%3=0:=by clear * - yi h range;omega
@@ -719,8 +719,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -732,8 +732,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
    ·have cut:0≤19890*s+19890*a+29640*y+150378*H+148200*e+79560*v+296214*i+19890*b:=by
@@ -743,8 +743,8 @@ theorem Point39.validQ50P512Two:ValidP50 (-512) pSpec45 ⟨6630,18135,0,14509,24
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
 end
@@ -758,8 +758,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:1024≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -809,11 +809,11 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
   have hiH:H≤1024:=by clear * - range;omega
   rcases hY with hY|hY
   ·have hq:=hfar (by clear * - hH hY;omega)
-   rcases hq with xf|xf <;> rcases hcase with h|h <;>
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
     first | linarith | omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -841,8 +841,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -864,7 +864,7 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -873,7 +873,7 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -906,8 +906,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+2-5*e)%10=0:=by
@@ -921,8 +921,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+0-5*e)%10=0:=by
@@ -936,8 +936,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+8-5*e)%10=0:=by
@@ -951,8 +951,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
@@ -966,8 +966,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modL:(s+3*a-3*i+4*v+b+4-5*e)%10=0:=by
@@ -981,8 +981,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+2048)%3=0:=by clear * - yi h range;omega
@@ -993,8 +993,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
    ·rcases h7 h u.1 with h7|h7
@@ -1006,8 +1006,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
     ·have modH:(y+2048)%3=0:=by clear * - yi h range;omega
@@ -1018,8 +1018,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
   ·have vm:=hmt (by omega)
@@ -1031,8 +1031,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189756*s+368148*a+393612*H+543240*e+759024*v+1186272*i+189756*b:=by
@@ -1042,8 +1042,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+4096)%3=0:=by clear * - yi h range;omega
@@ -1054,8 +1054,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -1067,8 +1067,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189756*s+368148*a+430320*H+543240*e+759024*v+1186272*i+189756*b:=by
@@ -1078,8 +1078,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have modH:(y+6144)%3=0:=by clear * - yi h range;omega
@@ -1090,8 +1090,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -1103,8 +1103,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
    ·have cut:0≤10056*s+10056*a+14866*y+78958*H+54324*e+40224*v+145386*i+10056*b:=by
@@ -1114,8 +1114,8 @@ theorem Point39.validQ50P1024One:ValidP50 1024 pSpec45 ⟨3352,9109,0,7200,12350
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
 end
@@ -1129,8 +1129,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:512≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -1179,11 +1179,11 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
   have lo:512≤H:=by clear * - range;omega
   rcases hY with hY|hY
   ·have hq:=hfar (by clear * - hH hY;omega)
-   rcases hq with xf|xf <;> rcases hcase with h|h <;>
+   rcases hq with xf|xf<;>rcases hcase with h|h <;>
     first | linarith | omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -1210,8 +1210,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -1233,7 +1233,7 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -1242,7 +1242,7 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -1270,8 +1270,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+182763*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1281,8 +1281,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+212370*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1292,8 +1292,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+16737*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1303,8 +1303,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+108264*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1314,8 +1314,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+5511*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1325,8 +1325,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤-120708*a+189216*y+3186*H-444600*e+1058868*i:=by
@@ -1336,8 +1336,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
    ·rcases h7 h u.1 with h7|h7
@@ -1348,8 +1348,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
     ·have cut:0≤-120708*a+189216*y+19188*H-444600*e+1058868*i:=by
@@ -1359,8 +1359,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
       ·have:=va vv
        omega
       by_cases ii:i=1
-      ·by_cases bb:b=1 <;> omega
-      by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+      ·by_cases bb:b=1<;>omega
+      by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
      unfold y at cut
      linarith
   ·have vm:=hmt (by omega)
@@ -1372,8 +1372,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+389982*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1383,8 +1383,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤-120708*a+189216*y+195903*H-444600*e+1058868*i:=by
@@ -1394,8 +1394,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -1407,8 +1407,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤189216*s+366468*a+425100*H-741000*e+756864*v+1197132*i+189216*b:=by
@@ -1418,8 +1418,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s at cut
     linarith
    ·have cut:0≤-120708*a+189216*y+254817*H-444600*e+1058868*i:=by
@@ -1429,8 +1429,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold y at cut
     linarith
   ·have vm:=hmt (by omega)
@@ -1442,8 +1442,8 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
    ·have cut:0≤10059*s+10059*a+14771*y+78128*H-74100*e+40236*v+146301*i+10059*b:=by
@@ -1453,10 +1453,7 @@ theorem Point39.validQ50P512Big:ValidP50 0 pSpec45 ⟨3353,9062,0,7199,12350,231
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> omega
-     by_cases ee:e=1 <;> first | omega | (rcases numA4 ha with av|av|av|av|av <;> omega)
+     ·by_cases bb:b=1<;>omega
+     by_cases ee:e=1<;>first | omega | (rcases numA4 ha with av|av|av|av|av<;>omega)
     unfold s y at cut
     linarith
-end
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end

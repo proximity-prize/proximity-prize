@@ -30,7 +30,7 @@ theorem tnode_up (h g v A B F l m n N κ:K[X])
   let a:=t^4*(g*A)
   let b:=t^2*(g*B)
   let c:=g*F
-  t^18*g^5*h^5 ∣ op a κ (N*(b*mix a b c l (t*(g*m)) (t^3*(g*n))+c*base a b c)):=by
+  t^18*g^5*h^5∣op a κ (N*(b*mix a b c l (t*(g*m)) (t^3*(g*n))+c*base a b c)):=by
  dsimp only
  rw [mix_pow,base_pow]
  let J:=N*g^2*(B*mix A B F (t*l) (g*m) (g*n)+g^2*F*base A B F)
@@ -53,7 +53,7 @@ theorem tnode_move {H m t g h J F L₀ v:K[X]}
   ((cp.of_isCoprime_of_dvd_left gt).dvd_of_dvd_mul_left gf)
  refine ⟨a,ma,(mul_dvd_mul_iff_left gn).mp ?_⟩
  rw [tv,ma] at pm
- convert pm using 1 <;> ring
+ convert pm using 1<;>ring
 open B6407Prefix
 theorem formula50 (s:KerD45Syzygy D):
   let a:=D.gj 2
@@ -93,7 +93,7 @@ theorem formula50 (s:KerD45Syzygy D):
 theorem tnode_price (s:KerD45Syzygy D) (tp:TInput47 D t) (ct:ChartNative47 D)
   (h g:K[X]) (hd:h.derivative=1) (hm:h∣Ndom) (ht:h∣t) (hf:h∣D.gj 0) (ge:g=EuclideanDomain.gcd t (D.gj 0))
   (p:Node50 D t h):
-  (∀f:Twin s,f.C0.derivative=0→t^18*g^5*h^5∣f.E*f.C0^2) ∧ t^19*g^6*h^6∣D.ResY:=by
+  (∀f:Twin s,f.C0.derivative=0→t^18*g^5*h^5∣f.E*f.C0^2)∧t^19*g^6*h^6∣D.ResY:=by
  have hg:h∣g:=by rw [ge];exact EuclideanDomain.dvd_gcd ht hf
  obtain ⟨r,re,rt,_,rc,rp⟩:=g_factor50 tp ct
  rw [←ge] at re
@@ -233,8 +233,3 @@ theorem nodeLimit50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet
  have a:=nodeWeighted50 f fc tp jet ct nodes rn un ur rt cp d
  have b:=roof_sum49 f H M
  omega
-end
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

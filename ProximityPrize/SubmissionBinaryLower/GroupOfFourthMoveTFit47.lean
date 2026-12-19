@@ -145,9 +145,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.devi
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-  1478661≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1478581≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1478661≤(Az y).card:=by rw [←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1478581≤(Az y).card:=by rw [←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.deviation47 g i=0
@@ -221,10 +221,3 @@ theorem shift_injective47 (a:K) (ha:a∈u.V) (Q:K→ K[X])
  rw [move y hy,move b hb,e,mul_right_comm (u.denom y),
   mul_right_comm (u.denom b) (Q b),mul_comm (u.denom b) (u.denom y),CharTwo.add_self_eq_zero] at E
  exact mul_ne_zero (u.dn ha) (u.detne (all y hy) (all b hb) n) E.symm
-end
-end Equiv
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

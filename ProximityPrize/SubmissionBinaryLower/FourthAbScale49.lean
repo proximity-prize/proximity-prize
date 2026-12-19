@@ -52,7 +52,7 @@ private theorem one_scale49 (i:K→+*F) (x:F) {U V:K[X]} (un:U≠0) (vn:V≠0)
  ring
 theorem scale49 (i:K→+*F) (x:F) (L:Fin 6→ K[X])
   (ln:∀j,L j≠0) (le:∀j,v4 i x (L j)≤ v4 i x (L 0)):
-  ∃R:K[X],R≠0∧v4 i x R=0 ∧ ∀j,L j^2∣L 0^2*R:=by
+  ∃R:K[X],R≠0∧v4 i x R=0∧∀j,L j^2∣L 0^2*R:=by
  choose r rn rv rd using fun j=> one_scale49 i x (ln j) (ln 0) (le j)
  let R:=∏j,r j
  have n:R≠0:=Finset.prod_ne_zero_iff.mpr (fun j _=>rn j)
@@ -96,10 +96,3 @@ theorem choose_six49 (U:Finset K) (card:U.card=2000) (cost val:K→ℤ) (nn:∀y
   fun a=>sub (j (Equiv.swap 0 k a)).prop,?_,?_⟩
  ·intro a;rw [e];exact maxv _ (Finset.mem_univ _)
  ·rw [e];exact (Finset.mem_filter.mp (j k).prop).2
-end Pen
-end Batch
-end Square
-end Span47
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

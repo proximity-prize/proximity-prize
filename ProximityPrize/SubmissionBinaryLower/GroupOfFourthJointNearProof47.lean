@@ -76,7 +76,3 @@ theorem fit_unit (i:I) (hk:g.k i=0) (hit:i∈A):
  ·intro j k jk
   rw [show j=0 by omega,show k=0 by omega,←fit,zero_site]
   exact hn
-end
-end
-end ProximityPrize.SubmissionBinaryLower.Tangent47
-end

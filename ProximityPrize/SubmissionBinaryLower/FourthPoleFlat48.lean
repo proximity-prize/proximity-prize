@@ -64,6 +64,3 @@ theorem jet_lift (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
  rw [e,mul_zero,zero_add] at eq
  have cp:IsCoprime (g.r z^(j+1)) (g.B^D):=(g.pr z hz).pow_left.pow_right
  exact cp.dvd_of_dvd_mul_left ⟨R,eq⟩
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

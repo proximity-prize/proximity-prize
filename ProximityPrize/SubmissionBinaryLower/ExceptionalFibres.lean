@@ -37,10 +37,9 @@ theorem miss_dvd {T:Type*} [CommRing T] (ev:S[X] →+* T) (π:T)
   (F G:S[X]) (d L:S) (hF:F.coeff 0=d*L) (n:ℕ)
   (rows:remainderConditions F d L n G)
   (hf:ev F=0) (ht:ev X=π^2) (hu:IsCoprime π (ev (C d))):
-  π^(2*n) ∣ ev G:=by
+  π^(2*n)∣ev G:=by
  obtain ⟨U,V,h⟩:=cleared_identity F d L hF n G rows
  have hv:=congrArg ev h
  simp only [map_mul,map_pow,map_add,hf,zero_mul,zero_add,ht,←pow_mul] at hv
  have hcop:IsCoprime (π^(2*n)) (ev (C d)^n):=hu.pow
  exact hcop.dvd_of_dvd_mul_left ⟨_,hv⟩
-end ProximityPrize.SubmissionBinaryLower.B6402ExceptionalFibres

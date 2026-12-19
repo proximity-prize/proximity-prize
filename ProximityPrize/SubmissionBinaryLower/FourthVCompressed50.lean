@@ -98,7 +98,3 @@ theorem compressed50 {w:K[X]} (fl: ∀ i,(a.p i).derivative=0)
    rw [natDegree_pow]
   ·exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
     (Nat.add_le_add_left (at_le _ _) _)) (at_le _ _))
-end Project
-end Duo47
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

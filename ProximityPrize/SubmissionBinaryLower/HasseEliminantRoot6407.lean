@@ -43,5 +43,3 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => AlgebraicClosure BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-end ProximityPrize.SubmissionBinaryLower.B6407HasseEliminant
-end

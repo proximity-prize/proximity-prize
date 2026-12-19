@@ -293,7 +293,7 @@ theorem second (s:v.Sect cap) (hs:s∈w.all 1)
  have st:=s.step 1
  unfold mix cost
  rw [ht,eq,←st,eq]
- rcases (show s.m 1=1∨s.m 1=2 by omega) with u|u <;> rw [u]<;> decide +kernel
+ rcases (show s.m 1=1∨s.m 1=2 by omega) with u|u<;>rw [u]<;> decide +kernel
 end
 section
 variable (w:Stands v cap grid n off) (a:Scene v cap h f)
@@ -302,11 +302,11 @@ def budget (j:ℕ) (s:v.Sect cap):=9792*(pay51 1 j*(s.m j)^2)
 def hitSet (j:ℕ):=(w.all j).filter (fun s=>fit51 grid s.P=true)
 theorem lowFirst (x:ℕ) (le:x≤5):
   145*cfee false false x 0 0 x+263*cfee true false x 0 0 x≤48960*x^2:=by
- interval_cases x <;> decide +kernel
+ interval_cases x<;>decide +kernel
 theorem hitFirst (x:ℕ) (le:x≤5) (k:x≠3) (v:x≠4) (off:Bool):
   145*cfee false true x 0 0 x+263*cfee true true x 0 0 x≤
    48960*x^2+408*bounty true x off:=by
- interval_cases x <;> cases off<;> first|contradiction|decide +kernel
+ interval_cases x<;>cases off<;> first|contradiction|decide +kernel
 include w in
 theorem early (s:v.Sect cap) (miss:fit51 grid s.P=false):
   mix grid 0 s≤ budget 0 s:=by
@@ -323,11 +323,11 @@ theorem late {j:ℕ} (s:v.Sect cap) (hs:s∈w.all (j+1))
  have v: ¬ (fit51 grid s.P=true∧s.M 1=4∧j=0):=by
   rintro ⟨ft,eq,rfl⟩
   have e:=markedLevel w.u s ft
-  rcases ok with a|a|a <;> first|contradiction|omega|simp_all
+  rcases ok with a|a|a<;>first|contradiction|omega|simp_all
  have h: ¬peer grid (j+1) s:=by
   rintro ⟨ft,eq,k,_⟩
   have e:=markedLevel w.u s ft
-  rcases ok with a|a|a <;> first|omega|simp_all
+  rcases ok with a|a|a<;>first|omega|simp_all
  rw [budget,show pay51 1 (j+1)=6 by unfold pay51;split_ifs<;> omega]
  have:=w.ordinary j s hs v h
  omega
@@ -425,7 +425,7 @@ theorem lit (s:v.Sect cap) (hs:s∈w.hitSet 0):
  have eq:=markedLevel w.u s v
  simp only [premiumCost,premiumBase,w.firstSolo s hs,Finset.sum_singleton,mix,cost,budget,
   v,show 0+1=1 by decide,eq,s.zero,show pay51 1 0=5 from rfl,Curve.Sect.m,Nat.sub_zero]
- constructor <;> first|trivial|ring
+ constructor<;>first|trivial|ring
 def balanced:=
  w.gross+w.premiumCost 0+w.premiumCost 1 ≤
   408*(bounty grid n off+120*(resultant v.f v.h 5 4).rootMultiplicity 0)+w.premiumBase 0+w.premiumBase 1
@@ -563,9 +563,9 @@ variable [IsAlgClosed L] [IsGalois K L]
 variable {q:Layout} {w H b z δ:ℕ} {r m B:K[X]} {h f:BiPoly K} {h' f':BiPoly L} {y:FractionRing K[X]}
 variable (a:Span q w H b z δ) (v:View w (H+δ) (h.map (mapRingHom (algebraMap K L))) (f.map (mapRingHom (algebraMap K L))) h' f')
 def earns44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
-   (r B:K[X]) (dL:Hasse EL) (y:E) (w D z δ S T:ℕ):=
+   (r B t:K[X]) (dL:Hasse EL) (y:E) (w D z δ S T:ℕ):=
   ∃ c A F C G:ℕ,B.natDegree+c=D ∧
-   P.provided h f r dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
+   t∣B∧P.provided h f (r*t) dL y A F∧paidUp R h' f' dL (revTag w (σ y)) C G ∧
    S+5*δ+z+2≤A+C+49*c∧F+G≤ T
 def work44 (P:Planting L I J) (R:Rack L) (h f:BiPoly K) (h' f':BiPoly L)
    (r m:K[X]) (dL:Hasse EL) (q:Layout) (w H z δ:ℕ) (u:q.space L):=
@@ -579,25 +579,26 @@ theorem reserve44' (P:Planting L I J) (R:Rack L) (r m:K[X]):
    (reserveUp NL a R h' f' (μ r) (μ m))
 include N NL a v in
 theorem pay44 (P:Planting L I J) (R:Rack L) {k j S T:ℕ} (kp:0< k) (jp:0< j)
+  {t:K[X]} (tn:t≠0) (tz:t.natDegree=z)
   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
   (dy:equiv44 h f y dL) (st:2*T≤ S)
-  (p₀:2*q.L+12*q.D<2*S)
-  (p₁:2*q.L+12*q.D<2*(k+(S-T))+q.W+3*q.D)
-  (p₂:2*q.L+12*q.D<2*(j+(S-2*T))+2*(q.W+3*q.D))
-  (ok:earns44 P R h f h' f' r B dL y w q.D z δ S T)
-  (U:Submodule L (q.space L)) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
+  (p₀:2*q.L+12*q.D<2*S+42*z)
+  (p₁:2*q.L+12*q.D<2*(k+(S-T))+q.W+3*q.D+42*z)
+  (p₂:2*q.L+12*q.D<2*(j+(S-2*T))+2*(q.W+3*q.D)+42*z)
+  (ok:earns44 P R h f h' f' r B t dL y w q.D z δ S T)
+  (U:Submodule L (q.space L)) (pad:∀a∈U,q.Padded (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
   let F:=q.family h f r m
   let z:=value51 h f d y
   let V:=q.projSub (K:=K) U
   (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
     paid j (fun a:V=>F.two y z a.val):=by
-  obtain ⟨c,X₀,Y₀,X₁,Y₁,bd,⟨B',fee,sc⟩,up,lower,cap⟩:=ok
+  obtain ⟨c,X₀,Y₀,X₁,Y₁,bd,tb,⟨B',fee,sc⟩,up,lower,cap⟩:=ok
   obtain ⟨A₀,n₀,c₀,d₀,v₀⟩:=B'.realize fee 0
   obtain ⟨A₁,n₁,c₁,d₁,v₁⟩:=B'.realize fee 1
   obtain ⟨A₂,n₂,c₂,d₂,v₂⟩:=B'.realize fee 2
-  refine clipTall N NL a v kp jp tt md rn bn rd bd dy n₀ n₁ n₂ c₀ c₁ c₂
-    (S:=X₁) (T:=Y₁) ?_ ?_ ?_ U ?_ (fun u hu=>(all u hu).2 _ _ _ up)
+  refine clipTall N NL a v kp jp tb tn tz tt md rn bn rd bd dy n₀ n₁ n₂ c₀ c₁ c₂
+    (S:=X₁) (T:=Y₁) ?_ ?_ ?_ U pad ?_ (fun u hu=>(all u hu).2 _ _ _ up)
   ·norm_num [tilt44,cut44];omega
   ·norm_num [tilt44,cut44];omega
   ·norm_num [tilt44,cut44];omega
@@ -608,8 +609,3 @@ theorem pay44 (P:Planting L I J) (R:Rack L) {k j S T:ℕ} (kp:0< k) (jp:0< j)
   ·intro x hx;simpa only [Bill.scale,zero_mul,Nat.sub_zero] using (e x hx).1
   ·intro x hx;simpa only [Bill.scale,one_mul] using (e x hx).2.1
   ·exact fun x hx=>(e x hx).2.2
-end Mirror51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

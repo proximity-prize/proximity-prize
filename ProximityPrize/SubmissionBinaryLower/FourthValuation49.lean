@@ -23,7 +23,7 @@ private theorem emb_inj (L:Type) [Field L]:Function.Injective (emb L):=
  (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
   (IsFractionRing.injective L[X] (FractionRing L[X]))
 private theorem valuation_of_X (L:Type) [Field L]:
-  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X) < 1 ∧
+  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X)<1 ∧
    ∀ p:L[X],B.valuation (emb L p)≤1:=by
  let f:=(emb L).rangeRestrict
  have hn: ¬ IsUnit (f X):=by
@@ -41,7 +41,7 @@ private theorem valuation_of_X (L:Type) [Field L]:
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
-private theorem valuation_of_poly (h:v (emb L X) < 1)
+private theorem valuation_of_poly (h:v (emb L X)<1)
   (bd: ∀ p:L[X],v (emb L p)≤1) (p:L[X]) (hp:p≠0):
   v (emb L p)=v (emb L X)^p.rootMultiplicity 0:=by
  obtain ⟨q,e,nd⟩:=p.exists_eq_pow_rootMultiplicity_mul_and_not_dvd hp 0
@@ -51,13 +51,13 @@ private theorem valuation_of_poly (h:v (emb L X) < 1)
   refine le_antisymm (bd _) ?_
   have f:=mul_le_mul_of_nonneg_left (bd (C (q.coeff 0)⁻¹))
    (show 0≤v (emb L (C (q.coeff 0))) from zero_le)
-  rw [← map_mul, ← map_mul, ← map_mul,mul_inv_cancel₀ hn,
+  rw [← map_mul,← map_mul,← map_mul,mul_inv_cancel₀ hn,
    map_one,map_one,map_one,mul_one] at f
   exact f
  have hq:v (emb L q)=1:=by
   apply Eq.trans _ hc
   apply v.map_eq_of_sub_lt
-  rw [hc, ← map_sub]
+  rw [hc,← map_sub]
   obtain ⟨r,hr⟩:=X_dvd_sub_C (p:=q)
   rw [hr,map_mul,map_mul]
   exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le (bd r)) h
@@ -71,34 +71,34 @@ private def Represents {Γ:Type*} [LinearOrderedCommGroupWithZero Γ] (g u:Γ) (
 section
 variable {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable {g u v:Γ} {r s:ℝ}
-private theorem Represents.compare (hg:0 < g) (ht:g < 1)
+private theorem Represents.compare (hg:0<g) (ht:g<1)
   (hu:Represents g u r) (hv:Represents g v s) (h:u≤v):s≤r:=by
  obtain ⟨m,z,hm,hu,hr⟩:=hu
  obtain ⟨n,w,hn,hv,hs⟩:=hv
  have hp:g^(z*n)≤g^(w*m):=by
-  rw [zpow_mul,zpow_mul,zpow_natCast,zpow_natCast, ← hu, ← hv,
-   ← pow_mul, ← pow_mul,Nat.mul_comm n m]
+  rw [zpow_mul,zpow_mul,zpow_natCast,zpow_natCast,← hu,← hv,
+   ← pow_mul,← pow_mul,Nat.mul_comm n m]
   exact pow_le_pow_left₀ zero_le h _
  have hz:(w:ℝ)*m≤(z:ℝ)*n:=by
   exact_mod_cast (zpow_le_zpow_iff_right_of_lt_one₀ hg ht).mp hp
  apply le_of_mul_le_mul_right _ (show (0:ℝ) < m*(n:ℝ) by positivity)
- rw [← hs, ← hr] at hz
+ rw [← hs,← hr] at hz
  linarith
-private theorem Represents.product (hg:0 < g)
+private theorem Represents.product (hg:0<g)
   (hu:Represents g u r) (hv:Represents g v s):Represents g (u*v) (r+s):=by
  obtain ⟨m,z,hm,hu,hr⟩:=hu
  obtain ⟨n,w,hn,hv,hs⟩:=hv
  refine ⟨m*n,z*n+w*m,Nat.mul_pos hm hn,?_,?_⟩
  ·rw [mul_pow,zpow_add₀ hg.ne',zpow_mul,zpow_mul,zpow_natCast,
-   zpow_natCast, ← hu, ← hv, ← pow_mul, ← pow_mul,Nat.mul_comm n m]
+   zpow_natCast,← hu,← hv,← pow_mul,← pow_mul,Nat.mul_comm n m]
  ·push_cast
-  rw [← hr, ← hs]
+  rw [← hr,← hs]
   ring
 end
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
-private theorem valuation_fraction (h:v (emb L X) < 1)
+private theorem valuation_fraction (h:v (emb L X)<1)
   (bd: ∀ p:L[X],v (emb L p)≤1) (u:Ext L) (hu:u≠0):
   ∃ r:ℝ,Represents (v (emb L X)) (v u) r:=by
  obtain ⟨m,t,hm,_,hv⟩:=v.exists_map_pow_eq_map_algebraMap_of_isAlgebraic
@@ -124,11 +124,11 @@ theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
  obtain ⟨B,h,bd⟩:=valuation_of_X L
  let v:=B.valuation
  let g:=v (emb L X)
- have hg:0 < g:=by
+ have hg:0<g:=by
   refine pos_of_ne_zero ((v.ne_zero_iff).mpr ?_)
   intro hx
   exact X_ne_zero (emb_inj L (hx.trans (map_zero _).symm))
- have spec: ∀ u:Ext L, ∃ r:ℝ,u≠0→Represents g (v u) r:=by
+ have spec: ∀ u:Ext L,∃ r:ℝ,u≠0→Represents g (v u) r:=by
   intro u
   by_cases hn:u≠0
   ·obtain ⟨r,hr⟩:=valuation_fraction v h bd u hn
@@ -169,5 +169,3 @@ theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
   ·rw [pow_one,zpow_natCast]
    exact valuation_of_poly v h bd p hp
   ·simp
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

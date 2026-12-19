@@ -11,7 +11,7 @@ theorem Trial.native_certificate41 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
   (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (f1:f+1≠0) (fd:rationalDerivative f≠0)
-  (H Z Y:ℤ) (hh:0 < H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y)
   (deg:e.natDegree≤J.natDegree):
   ∃ (mode:Branch) (jet:E),jet≠0∧H*spatialDegree jet≤Price mode Z Y ∧
@@ -242,7 +242,7 @@ theorem clear45 (hu:u≠0) (he:e*u=J) {t:F} (hc:Coordinate d t):
   rw [show a^7=a^4*a^2*a by ring]
   simp only [d.m1,d.m2,(d.pow4 a).1,(d.pow4 a).2.1,d.sq1,d.sq2,da,
    zero_pow (by decide:2≠0),zero_mul,mul_zero,add_zero]
-  constructor <;> first | trivial | ring
+  constructor<;>first | trivial | ring
  have der:d.d1 (y4 s u)*u^4=d.d1 (g (lower45 s) u) ∧
    d.d2 (y4 s u)*u^4=d.d2 (g (lower45 s) u):=by
   have hx:y4 s u*u^4=g (lower45 s) u:=div_mul_cancel₀ _ (pow_ne_zero 4 hu)
@@ -419,7 +419,7 @@ theorem simple45 (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
  ·let n:=min (1-p.ord f) 1
   have pr:Floor45 n (3*n):=by
    unfold Floor45
-   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;> omega
+   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩<;>omega
   have h:=pay (min_le_left _ _) (min_le_right _ _) pr
   unfold n at h
   omega
@@ -842,7 +842,7 @@ variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
 theorem global_jet45 (p:Place E)
-  (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
+  (src: ∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (infty: ∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (hg:g s (φ J/φ e)≠0) (P:ℤ)
@@ -873,7 +873,7 @@ theorem global_jet45 (p:Place E)
  ·rw [N.map4,N.map4]
   exact q 4
 theorem finite_jet45 (p:Place E)
-  (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
+  (src: ∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (x:F) (place: ∀ a:F[X],p.ord (φ a)=(a.rootMultiplicity x:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (ha:φ ((J*e).derivative)≠0)
@@ -985,7 +985,7 @@ theorem Trial.native_certificate45 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
   (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (f1:f+1≠0)
-  (H Z Y:ℤ) (hh:0 < H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y)
   (deg:e.natDegree≤J.natDegree):
   Zero45 J e f ∨
@@ -1041,5 +1041,3 @@ theorem Trial.native_certificate45 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   exact N.finite_jet45 (finite x) rational_square_parity x (ep x)
    s J e (hx J hJ) (hx e he) hn du ns hg (fun t=> by rw [ep];rw [ep] at t;exact cop x t)
    f fn f1 hs.symm z
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end

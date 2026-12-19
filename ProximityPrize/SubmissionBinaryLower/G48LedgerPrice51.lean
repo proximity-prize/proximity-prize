@@ -40,7 +40,7 @@ theorem Move48.needCold51 {gain o d:ℕ} {x:ℕ→ℚ}
   (wt:x 1=(D.W_F:ℚ)-5242874) (l0:x 4=D.n0) (l1:x 5=D.n1) (l3:x 6=D.n3)
   (h:¬Pulse51 D t gain o d ix 1):
   Move48.limitCold51 x t.natDegree (Tloss47 D t) gain o d ix:=by
- simp only [Pulse51,Pressure51,if_neg (by decide:(1:ℕ) ≠ 0)] at h
+ simp only [Pulse51,Pressure51,if_neg (by decide:(1:ℕ)≠0)] at h
  have b:=Nat.cast_le (α:=ℚ) |>.mpr (le_of_not_gt h)
  push_cast [Nat.cast_sub (show 5242874≤ D.W_F by have wf:=D.hWF_lo;norm_num [wY] at wf;omega)] at b
  unfold Move48.limitCold51
@@ -53,8 +53,8 @@ theorem Move48.offer {x:ℕ→ℚ}
   (loss gap:ℕ) (lm:loss≤ D.n0)
   (win:(¬Pulse51 D t (6224*loss) 0 0 ix 0)∧db≤36 ∨
    (¬Pulse51 D t (6224*loss) 0 0 ix 1)∧gap=db ∨
-   (36≤ db ∧ ¬Pulse51 D t (6224*loss+(6640*db-5312*gap)) 1 db ix 0)) :
-  Graph47.Ledger.shade49 D cut t U ix (480+loss+Tloss47 D t) gap 510:=by
+   (36≤ db∧¬Pulse51 D t (6224*loss+(6640*db-5312*gap)) 1 db ix 0)) :
+  Graph47.Ledger.shade49 D cut t U ix (560+loss+Tloss47 D t) gap 510:=by
  unfold Route48 at m
  have jn:(0:ℚ)≤(Tloss47 D t:ℚ):=by positivity
  have jt:(Tloss47 D t:ℚ)≤(t.natDegree:ℚ):=by exact_mod_cast Tloss47_t D tn
@@ -148,4 +148,3 @@ theorem Move48.ledger {x:ℕ→ℚ}
   apply (Nat.cast_le (α:=ℚ)).mp
   push_cast [Nat.cast_sub (show 1048574≤ D.W_F by omega)]
   linarith only [h]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -99,7 +99,7 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   unfold V u
   change planeMap S.R/planeMap δ+planeMap y=_
   rw [map_add,map_mul,add_div]
-  field_simp [nz _ dn] <;> ring
+  field_simp [nz _ dn]<;>ring
  have un:u≠0:=fun z=> Vn (by rw [eq,z,map_zero,zero_div])
  have jets:(X-C x)^8∣y-C (D.y i):=by
   unfold y
@@ -117,7 +117,7 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   rw [ord_algebraMap]
   apply le_trans _ h
   have b:=cc cn
-  apply le_min <;> omega
+  apply le_min<;>omega
  have Rmix:planeMap R=0∨9≤2*ord x (planeMap R)+ord x V:=by
   by_cases rn:R=0
   ·exact Or.inl (by rw [rn,map_zero])
@@ -129,7 +129,7 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   rw [ord_algebraMap]
   apply le_trans _ h
   have b:=cc cn
-  apply le_min <;> omega
+  apply le_min<;>omega
  have Qmix:5≤2*ord x (planeMap q)+ord x V:=by
   let a:=planeMap (D.gj 2)
   let b:=planeMap (D.gj 1)
@@ -145,4 +145,3 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   rw [←qP,ord_mul x (pow_ne_zero 2 (nz _ qn)) Vn,ord_pow x (nz _ qn)] at h
   exact h
  exact ⟨Pmix,Qmix,Rmix⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -284,4 +284,3 @@ theorem log_base_sum41 (f:E) (fn:f≠0) (df: ∂ f≠0) (baseq:Finset L)
  rw [eq]
  exact (Finset.sum_le_sum_of_subset_of_nonneg (s:=baseq) (t:=V) Finset.subset_union_left point).trans
   (h.trans (by decide))
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

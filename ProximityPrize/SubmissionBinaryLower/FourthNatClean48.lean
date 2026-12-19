@@ -57,6 +57,3 @@ theorem unramified (R:KerD45Data) {N T:K[X]} (x:L₀)
  rw [taylor_zero,taylor_zero] at h
  rw [h,map_mul,map_pow] at e
  exact mul_ne_zero (pow_ne_zero 20 tx) rn e
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

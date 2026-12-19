@@ -7,7 +7,7 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
+private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
  obtain ⟨m,rfl⟩:=hd
  rw [Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
@@ -75,8 +75,8 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
    (by linarith only [hb]) hL0 (hh0 h0) fresh
   have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
   exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz ρ n0 n1
- have gp:0 < G:=by clear * - hH hg;omega
- have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
+ have gp:0<G:=by clear * - hH hg;omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
  have hgh:H≤G:=by clear * - hH hg;omega
  have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
  have hm:=charge37 hH hGdiv hc hgh
@@ -93,7 +93,7 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
  ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
   exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp n0)
  have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
- by_cases hLf:0 < a+2*G-w-r
+ by_cases hLf:0<a+2*G-w-r
  ·have eq:n.leading+2*G-w₀-r₀=a+2*G-w-r:=by unfold a w r;ring
   rw [eq] at hnear
   obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
@@ -125,7 +125,7 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
  have h2r:w≤2*r+δ-4*v:=by rw [v0,mul_zero,sub_zero];exact h2r₀
  ·have ht:H*b=4*(K-r+w):=by linarith only [zz,hb]
-  have hw':r < w:=lt_of_not_ge hw
+  have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
   have bt:0≤b:=by by_contra! h';nlinarith only [ht,ht0,h',hH]
@@ -160,4 +160,3 @@ theorem MoveAt48.charge49 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  ·exact MoveCharge49.free pr
  ·exact h.charge49 pr
  ·exact h.price49 pr
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

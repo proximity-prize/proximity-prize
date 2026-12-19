@@ -51,7 +51,7 @@ theorem locator_structure:
    obtain ⟨d,e⟩:=hlin (i+2) h
    have dp:2≤ d:=by
     by_contra! q
-    interval_cases d <;> norm_num at e <;> omega
+    interval_cases d<;>norm_num at e<;>omega
    have dd:4∣i+2:=by
     rw [e]
     exact pow_dvd_pow (2:ℕ) dp
@@ -70,4 +70,3 @@ theorem locator_root (i:I):Ndom.eval (BinaryIRSProfile.domain i)=0:=by
  unfold Ndom
  simp only [eval_prod,eval_sub,eval_X,eval_C]
  exact Finset.prod_eq_zero (Finset.mem_univ i) (sub_self _)
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorNative

@@ -101,8 +101,3 @@ theorem mirror_lift49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  change (Mi D 2).natDegree+4*(wY+e)+(D.gj 2).natDegree+4*(wY+e)+wY+HeightSlack47 D e≤2*D.W_F+1
  clear * - last
  omega
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -32,4 +32,3 @@ theorem RoofRows48.cut {x:ℕ→ℚ} {e:ℚ} (h:RoofRows48 x e) (row:DegreeRows 
  rcases h.fst with c|c
  ·linarith only [c,h.lphi]
  linarith only [c,h.lbs]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

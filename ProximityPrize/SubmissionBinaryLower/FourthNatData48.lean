@@ -78,6 +78,3 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
   exact loc_deg (sites g t)
  ·dsimp only
   exact bd
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

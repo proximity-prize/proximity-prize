@@ -268,62 +268,64 @@ open Jet51
 namespace Move51
 local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
-def Bounded (q:Layout) (r b:K[X]) (i:ℕ) (v:E):Prop:=
- ∃G:K[X],G.natDegree+i*(q.W+3*q.D)≤2*q.L+12*q.D ∧
+def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
+ ∀(j:Fin 4) (k:Fin 2) (l:ℕ),l≤q.n j k→
+  t^(2*(21-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
+def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
+ ∃G:K[X],t^(2*21)∣G ∧
   φ G*φ r^(2*(q.M-6*i))=φ b^(2*(q.M-8*i))*v
-variable {q:Layout} {r b:K[X]} {i:ℕ}
+variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in
-theorem Bounded.add {v z:E} (a:q.Bounded r b i v) (c:q.Bounded r b i z):
-  q.Bounded r b i (v+z):=by
+theorem Bounded.add {v z:E} (a:q.Bounded r b t i v) (c:q.Bounded r b t i z):
+  q.Bounded r b t i (v+z):=by
  obtain ⟨A,ad,ae⟩:=a
  obtain ⟨C,cd,ce⟩:=c
- have t:=natDegree_add_le A C
- refine ⟨A+C,by omega,?_⟩
+ refine ⟨A+C,dvd_add ad cd,?_⟩
  rw [map_add,add_mul,ae,ce,mul_add]
 variable {h f:BiPoly K} {μ:K[X]} {y:FractionRing K[X]}
 variable (u:Travel51 d h f r μ b y q.D q.ws q.R q.W)
-variable (a:q.space K)
-include u in
+variable (a:q.space K) (tb:t∣b) (pd:q.Padded t a)
+include u tb pd in
 theorem mono (j:Fin 4) (k:Fin 2) (hi:i≤ j.val):
-  q.Bounded r b i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(j.val-i)):=by
+  q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(j.val-i)):=by
  have t:=j.isLt
  have m:i≤3:=by omega
  unfold Bounded pol
  simpa only [LinearMap.comp_apply,mul_assoc] using u.clear _ _ _ _ _ _ _ hi
-   ((Nat.mul_le_mul_right _ m).trans q.room) (q.base_price j k a)
-include u in
+   tb (pd j k) (q.base_price j k a)
+include u tb pd in
 theorem part (j:Fin 4) (hi:i≤ j.val):
-  q.Bounded r b i (V(y) (q.combined h f r μ j a)*(value51 h f d y)^(j.val-i)):=by
-  have e:=(mono u a j 0 hi).add (mono u a j 1 hi)
-  change q.Bounded r b i
+  q.Bounded r b t i (V(y) (q.combined h f r μ j a)*(value51 h f d y)^(j.val-i)):=by
+  have e:=(mono u a tb pd j 0 hi).add (mono u a tb pd j 1 hi)
+  change q.Bounded r b t i
    (V(y) (q.pol r μ j 0 a+R51 h f*q.pol r μ j 1 a)*(value51 h f d y)^(j.val-i))
   rw [map_add,map_mul,add_mul,mul_comm (V(y) (R51 h f))]
   simpa only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one] using e
 theorem out (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
-  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K):
-  q.Bounded r b 0 ((q.family h f r μ).out y (value51 h f d y) a):=by
- have t (j:Fin 4):=part (q:=q) u a j (Nat.zero_le _)
- have e:q.Bounded r b 0 (V(y) (q.combined h f r μ 3 a)*value51 h f d y^3+
+  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
+  q.Bounded r b t 0 ((q.family h f r μ).out y (value51 h f d y) a):=by
+ have hpart (j:Fin 4):=part (q:=q) u a tb pd j (Nat.zero_le _)
+ have e:q.Bounded r b t 0 (V(y) (q.combined h f r μ 3 a)*value51 h f d y^3+
    V(y) (q.combined h f r μ 2 a)*value51 h f d y^2+
    V(y) (q.combined h f r μ 1 a)*value51 h f d y^1+
    V(y) (q.combined h f r μ 0 a)*value51 h f d y^0):=
-  (((t 3).add (t 2)).add (t 1)).add (t 0)
+  (((hpart 3).add (hpart 2)).add (hpart 1)).add (hpart 0)
  rw [pow_one,pow_zero,mul_one] at e
  exact e
 theorem one (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
-  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K):
-  q.Bounded r b 1 ((q.family h f r μ).one y (value51 h f d y) a):=by
- have e:q.Bounded r b 1 (V(y) (q.combined h f r μ 1 a)*value51 h f d y^0+
+  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
+  q.Bounded r b t 1 ((q.family h f r μ).one y (value51 h f d y) a):=by
+ have e:q.Bounded r b t 1 (V(y) (q.combined h f r μ 1 a)*value51 h f d y^0+
    V(y) (q.combined h f r μ 3 a)*value51 h f d y^2):=
-  (part (q:=q) u a 1 (i:=1) (by decide)).add (part u a 3 (i:=1) (by decide))
+  (part (q:=q) u a tb pd 1 (i:=1) (by decide)).add (part u a tb pd 3 (i:=1) (by decide))
  rw [pow_zero,mul_one] at e
  exact e
 theorem two (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
-  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K):
-  q.Bounded r b 2 ((q.family h f r μ).two y (value51 h f d y) a):=by
- have e:q.Bounded r b 2 (V(y) (q.combined h f r μ 2 a)*value51 h f d y^0+
+  (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
+  q.Bounded r b t 2 ((q.family h f r μ).two y (value51 h f d y) a):=by
+ have e:q.Bounded r b t 2 (V(y) (q.combined h f r μ 2 a)*value51 h f d y^0+
    V(y) (q.combined h f r μ 3 a)*value51 h f d y^1):=
-  (part (q:=q) u a 2 (i:=2) (by decide)).add (part u a 3 (i:=2) (by decide))
+  (part (q:=q) u a tb pd 2 (i:=2) (by decide)).add (part u a tb pd 3 (i:=2) (by decide))
  rw [pow_zero,pow_one,mul_one] at e
  exact e
 end Layout
@@ -402,7 +404,7 @@ theorem shadowStream (p:L→ₗ[K]K) {n:ℕ} (a:Fin n→ L):
   apply Finset.sum_congr rfl
   intro j _
   rw [coeff_C_mul_X_pow,coeff_C_mul_X_pow]
-  split <;> simp
+  split<;>simp
 namespace Layout
 variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
@@ -479,7 +481,7 @@ theorem rowFirst (F:Box K M) (u:M) (y R:E) (G:BiPoly K):
    ![row F u y R 0+row F u y R 1*V(y) G+row F u y R 2*V(y) G^2+row F u y R 3*V(y) G^3,
     row F u y R 1+row F u y R 3*V(y) G^2,row F u y R 2+row F u y R 3*V(y) G,row F u y R 3]:=by
  funext i
- fin_cases i <;> simp [first,row,scale_apply] <;> ring
+ fin_cases i<;>simp [first,row,scale_apply]<;>ring
 omit [FiniteDimensional K M] in
 theorem valsFirst (F:Box K M) (u:M) (y R V₀:E) (G:BiPoly K):
   vals (first F G) u y R (V₀+V(y) G)=vals F u y R V₀:=by
@@ -490,7 +492,7 @@ theorem valsFirst (F:Box K M) (u:M) (y R V₀:E) (G:BiPoly K):
  generalize row F u y R 2=C
  generalize row F u y R 3=D
  funext i
- fin_cases i <;> simp [CharTwo.add_sq]
+ fin_cases i<;>simp [CharTwo.add_sq]
  ·linear_combination (B*q+C*q^2+D*(q^3*2+V₀*q^2*2+q*V₀^2*2))*
    CharTwo.two_eq_zero (R:=E)
  ·linear_combination D*q^2*CharTwo.two_eq_zero (R:=E)
@@ -517,7 +519,7 @@ theorem smooth.tilt {F:Box K M} (h:smooth F) (R:BiPoly K) (e:∃W:BiPoly K,A=W^2
  have m:∃x:BiPoly K,(W^2)^3*R^4=x^2:=⟨W^3*R^2,by ring⟩
  have n:∃x:BiPoly K,(W^2)^3*R^2=x^2:=⟨W^3*R,by ring⟩
  intro i j
- fin_cases i <;> fin_cases j
+ fin_cases i<;>fin_cases j
  ·exact (((h 0 0).add ((h 1 1).scale v)).add ((h 2 0).scale z)).add ((h 3 1).scale m)
  ·exact (((h 0 1).add ((h 1 0).scale ⟨W,rfl⟩)).add ((h 2 1).scale z)).add ((h 3 0).scale n)
  ·exact (h 1 0).add ((h 3 0).scale z)
@@ -530,7 +532,7 @@ omit [CharP K 2] [FiniteDimensional K M] in
 theorem rowTilt (F:Box K M) (H R:BiPoly K) (u:M) (y:E):
   row (tilt F H R) u y (V(y) R)=row (first F (H*R)) u y (V(y) R):=by
  funext i
- fin_cases i <;> simp [tilt,row,first,scale_apply] <;> ring
+ fin_cases i<;>simp [tilt,row,first,scale_apply]<;>ring
 omit [FiniteDimensional K M] in
 theorem valsTilt (F:Box K M) (H R:BiPoly K) (u:M) (y w:E):
   vals (tilt F H R) u y (V(y) R) (w+V(y) (H*R))=vals F u y (V(y) R) w:=by
@@ -666,8 +668,3 @@ theorem Stamp.finish (p:Stamp K) (a:p.wants F u)
  intro j
  rw [←valsCenter F u y U V₀ p.G p.W]
  exact target.done a hy hr ht j
-end Grove
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

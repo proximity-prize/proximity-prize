@@ -21,19 +21,19 @@ theorem alpha_companion_exterior_nonzero (o g a h yy m k P Q loss R T th ep pb p
   (h13:(Q=(e2+(2*g1))))
   (h14:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
   (h15:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h16:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h16:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h17:(Q≥((o+g) - a - R - pa)))
   (h18:(wp≥0))
   (h19:(P=(e2+(2*wp))))
   (h20:(P≥(g - 0 - R - pb)))
   (h21:(Pi=(max a (max (4*m) (((2*m)+a) - h)))))
   (h22:((4*T)≥(-(Pi+1))))
-  (h23:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h23:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((2*loss)+(2*Z))≤((4*k)+P+e2+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h16 branch0
   clear h16
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h23 branch1
    clear h23
    by_cases branch2:(0≤((2*m) - th))
@@ -197,7 +197,7 @@ theorem alpha_companion_exterior_nonzero (o g a h yy m k P Q loss R T th ep pb p
     clear * - branch32 branch0 h6 h5
     omega
  ·clear h16
-  by_cases branch33:(Z > 0)
+  by_cases branch33:(Z>0)
   ·obtain ⟨premise33_0,premise33_1⟩:=h23 branch33
    clear h23
    by_cases branch34:(0≤((2*m) - th))
@@ -717,19 +717,19 @@ theorem alpha_companion_high_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1
   (h13:(Q=(e2+(2*g1))))
   (h14:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
   (h15:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h16:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h16:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h17:(Q≥((o+g) - a - R - pa)))
   (h18:(wp≥0))
   (h19:(P=(e2+(2*wp))))
   (h20:(P≥(g - 0 - R - pb)))
   (h21:(Pi=(max a (max ((4*m) - 1) (((2*m)+a) - h)))))
   (h22:((4*T)≥(-(Pi+1))))
-  (h23:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h23:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((2*loss)+(2*Z))≤((4*k)+P+e2+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h16 branch0
   clear h16
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h23 branch1
    clear h23
    by_cases branch2:(0≤((2*m) - th))
@@ -893,7 +893,7 @@ theorem alpha_companion_high_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1
     clear * - branch32 branch0 h6 h5
     omega
  ·clear h16
-  by_cases branch33:(Z > 0)
+  by_cases branch33:(Z>0)
   ·obtain ⟨premise33_0,premise33_1⟩:=h23 branch33
    clear h23
    by_cases branch34:(0≤((2*m) - th))
@@ -1468,19 +1468,19 @@ theorem alpha_companion_low_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 
   (h13:(Q=(e2+(2*g1))))
   (h14:(pb=(((max 0 (th - ep - h - 1))+1)/2)))
   (h15:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h16:((ep > (th - m))→((th - m - 1 - a)=(2*R))))
+  (h16:((ep>(th - m))→((th - m - 1 - a)=(2*R))))
   (h17:(Q≥((o+g) - a - R - pa)))
   (h18:(wp≥0))
   (h19:(P=(e2+(2*wp))))
   (h20:(P≥(g - 1 - R - pb)))
   (h21:(Pi=(max (a+3) (max ((4*m)+3) (((2*m)+a+2) - h)))))
   (h22:((4*T)≥(-(Pi+1))))
-  (h23:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h23:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((2*loss)+(2*Z))≤((4*k)+P+e2+14)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h16 branch0
   clear h16
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h23 branch1
    clear h23
    by_cases branch2:(0≤((2*m) - th))
@@ -1644,7 +1644,7 @@ theorem alpha_companion_low_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 
     clear * - branch32 branch0 h6 h5
     omega
  ·clear h16
-  by_cases branch33:(Z > 0)
+  by_cases branch33:(Z>0)
   ·obtain ⟨premise33_0,premise33_1⟩:=h23 branch33
    clear h23
    by_cases branch34:(0≤((2*m) - th))
@@ -2127,4 +2127,3 @@ theorem alpha_companion_low_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 
    ·rw [max_eq_left (le_of_not_ge branch128)] at h8
     clear * - branch33 h19 h18 h12 h10 h9 h8 h7 h6 h4 h2 h1 h0
     omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

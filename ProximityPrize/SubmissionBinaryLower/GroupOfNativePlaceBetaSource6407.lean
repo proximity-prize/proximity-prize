@@ -152,7 +152,7 @@ theorem native_middle_root_of_high_site {D:KerD45Data} (i:I) (hi:2≤ D.k i):
 /-- If the leading-middle product were a square, its square root would
 contain one root for every native high site. -/
 theorem native_middle_wronskian_nonzero {D:KerD45Data} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 480221):
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   (D.gj 2*D.gj 1).derivative≠0:=by
  intro deriv
  let a:=D.gj 2
@@ -163,7 +163,7 @@ theorem native_middle_wronskian_nonzero {D:KerD45Data} (bn:D.gj 1≠0)
   rw [h,zero_pow (by decide:2≠0)] at sq
   exact (mul_ne_zero D.g2_ne_zero bn) sq
  let high:=nativeHighSites D
- have roots (i:I) (hi:i∈high):(X-C (BinaryIRSProfile.domain i))^1 ∣ g:=by
+ have roots (i:I) (hi:i∈high):(X-C (BinaryIRSProfile.domain i))^1∣g:=by
   let x:=BinaryIRSProfile.domain i
   have oi:2≤D.k i:=(Finset.mem_filter.mp hi).2
   have bv:=native_middle_root_of_high_site i oi
@@ -184,7 +184,7 @@ theorem native_middle_wronskian_nonzero {D:KerD45Data} (bn:D.gj 1≠0)
  norm_num [wY,N] at gate la lb lo num
  omega
 theorem native_M21_nonzero_of_middle {D:KerD45Data} (S:KerD45Syzygy D)
-  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 480221):S.M21≠0:=by
+  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):S.M21≠0:=by
  intro m
  have p:=(native_Wronskians S).1
  rw [m,zero_comp,mul_zero] at p
@@ -203,7 +203,7 @@ theorem native_P0_zero_of_middle_zero {D:KerD45Data} (S:KerD45Syzygy D) (bz:D.gj
  apply (comp_X_sq_eq_zero_iff _).mp
  simp only [native_P0_comp S,m21,m10,zero_comp,mul_zero,add_zero]
 theorem native_wronskian_square_roots {D:KerD45Data} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1) < 480221):
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
    q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative:=by
  have square (A:K[X]): ∃ Q:K[X],A.derivative=Q^2:=
@@ -228,7 +228,7 @@ noncomputable def nativeBetaCoefficient (D:KerD45Data):E:=
 /-- Actual squarefree source polynomial and degrees for the native flat beta
 ratio, using the high sites to bound the signed degree of its odd part. -/
 theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (q:K[X]) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (nonsquare:rationalDerivative (nativeBetaCoefficient D)≠0)
   (L:E) (ratio:L^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
@@ -260,7 +260,7 @@ theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
  obtain ⟨d,e,MnPoly,dn,en,cop,le,eq,Md,sqf,qform',src⟩:=beta_denominator_normal_form
   Ndom (Ndom.coeff 1) lam_ne (planeMap q) O f L On (nz _ qn) Mdot rfl qform ratio flat
  let f₁:=O/(planeMap e)^4
- have fdeg:spatialDegree f < (Ndom.natDegree:ℤ)+2*spatialDegree O:=by
+ have fdeg:spatialDegree f<(Ndom.natDegree:ℤ)+2*spatialDegree O:=by
   let high:=(nativeHighSites D).map BinaryIRSProfile.domain
   have ph (x:K) (hx:x∈high):((D.gj 2*D.gj 1)).eval x=0:=by
    obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
@@ -278,8 +278,8 @@ theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
   change (D.gj 1).natDegree≤ D.W_F+1-3145725 at degb
   change 5242875≤ D.W_F+1 at lo
   change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<480221 at gate
-  change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom) < _
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<482481 at gate
+  change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom)<_
   rw [spatialDegree_div (nz _ ABnon) Mn',spatialDegree_algebraMap,spatialDegree_algebraMap,
    natDegree_mul D.g2_ne_zero bn,Mdeg]
   omega
@@ -298,6 +298,3 @@ theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
  refine ⟨d,e,MnPoly,dn,en,cop,le,eq,Md,sqf,dd,md,qform',src,?_⟩
  change (q.natDegree:ℤ)=1048576+spatialDegree f₁+4*e.natDegree
  omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

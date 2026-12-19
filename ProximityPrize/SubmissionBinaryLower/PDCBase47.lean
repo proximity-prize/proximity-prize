@@ -20,7 +20,7 @@ private theorem eqs47 (u g G H I:F) (hu:u≠0) (hg:g≠0):
    u^2*g^3*weightB47 u (G/g) (H/g) ∧
   g^2*(g+u*G)=u*g^3*weightC47 u (G/g):=by
  unfold weightA47 weightB47 weightC47
- refine ⟨?_,?_,?_⟩ <;> field_simp
+ refine ⟨?_,?_,?_⟩<;>field_simp
  ·linear_combination CharTwo.two_eq_zero (R:=F)*(g^3+2*g^2*u*G+g*u^2*G^2)
  ·linear_combination CharTwo.two_eq_zero (R:=F)*(g^2+g*u*G)
 private theorem from_bound47 (p:Place F)
@@ -81,5 +81,3 @@ theorem directC47 (p:Place F) (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0)
  ·rw [show u^7=u^3*u^4 by ring,mul_assoc (u^3) (u^4),y7,mul_div_cancel₀ _ (pow_ne_zero 4 hu)]
   unfold g3 lower45 c3
   simp only [zero_pow (by decide:8≠0),mul_zero,add_zero]
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

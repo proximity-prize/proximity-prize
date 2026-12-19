@@ -94,6 +94,3 @@ theorem count (t:g.Sect B):p.deck.count t.P≤ t.r:=by
   have:=(p.row j).pos s hs
   omega
  simp
-end Curve.Forest
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

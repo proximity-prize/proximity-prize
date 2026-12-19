@@ -25,7 +25,7 @@ theorem active:
  have h:=p.flip
  rw [same.crit (B:=B) (by omega),same.crit (B:=B) (by omega)] at h
  change s.M j+1≤ a g B+4*j↔s.M j+1≤ b g B+2*j at h
- by_cases aa:s.M j < a g B+4*j
+ by_cases aa:s.M j<a g B+4*j
  ·have bb:=h.mp aa
   have pe:=(s.fsquare t same hs ht aa bb).flip
   rw [same.crit (B:=B) (by omega),same.crit (B:=B) (by omega)] at pe
@@ -59,6 +59,3 @@ theorem two (u:g.Sect B) (su:Exact (s.P+u.P) j) (tu:Exact (t.P+u.P) j)
    (s.fsquare u su hs hu av bv)
   change s.M j+j≤ s.e+4*j at r
   omega
-end Curve.Sect
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

@@ -21,7 +21,7 @@ theorem small_a (g:Curve L):1<(rootMultiplicity 0 g.a)→g.a.derivative.eval 0=0
  rw [hq,eval_mul,eval_pow,eval_X];simp
 def firstCap (g:Curve L):ℕ:=if 1< rootMultiplicity 0 g.a then 4 else 5
 theorem head_poly_plus (g:Curve L) (hp:g.Prim):
-  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap∧(p=residue g.f∨p=residue g.h) ∧ ∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
+  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap∧(p=residue g.f∨p=residue g.h)∧∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
  rcases hp with h|h
  ·refine ⟨_,h,?_,Or.inl rfl,fun s=>s.first_f⟩
   simp only [firstCap,residue,f,Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,
@@ -35,9 +35,9 @@ theorem head_poly_plus (g:Curve L) (hp:g.Prim):
    simp only [residue,Curve.h,Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,
      Polynomial.map_C,Polynomial.map_X,coe_evalRingHom]
    compute_degree!
-  exact d.trans (by unfold firstCap;split_ifs <;> decide)
+  exact d.trans (by unfold firstCap;split_ifs<;>decide)
 theorem head_poly (g:Curve L) (hp:g.Prim):
-  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap ∧ ∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
+  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap∧∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
  obtain ⟨p,h,d,_,s⟩:=g.head_poly_plus hp
  exact ⟨p,h,d,s⟩
 namespace Sect
@@ -88,7 +88,7 @@ theorem head_sum (hp:g.Prim) (S:Finset (g.Sect B))
 theorem le_first (hp:g.Prim):s.m 0 ≤5:=by
  have t:=head_sum hp {s} (by simp)
  simp only [Finset.sum_singleton] at t
- exact t.trans (by unfold firstCap;split_ifs <;> decide)
+ exact t.trans (by unfold firstCap;split_ifs<;>decide)
 theorem growth (hp:g.Prim) (j:ℕ):s.M j≤4*j+1:=by
  induction j with
  | zero=>simp
@@ -101,7 +101,3 @@ theorem growth (hp:g.Prim) (j:ℕ):s.M j≤4*j+1:=by
   have h0:s.M j=min s.r (min (Sect.a g B+4*j) (min (Sect.b g B+2*j) (min (s.e+3*j+1) (s.d+j+1)))):=
    ite_eq_right z
   omega
-end Sect
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

@@ -133,7 +133,7 @@ theorem scale_eq (f:Split S η p) (e0:S.e.natDegree=0)
 theorem scalar_eq (η:BF64 →+* F) (q:F[X]) (qd:q.natDegree≤160)
   (u v:F[X]) (un:u≠0) (vn:v≠0)
   (eq:u*(linear η high5+q)=v*(linear η low5+q^(2^7))) (cop:IsCoprime u v)
-  (pur: ∀ i,0 < i→i < 128→hasseDeriv i u=0∧hasseDeriv i v=0):False:=by
+  (pur: ∀ i,0 < i→i<128→hasseDeriv i u=0∧hasseDeriv i v=0):False:=by
  let L:=linear η low5
  let H:=linear η high5
  have ld:=hasseDeriv_linearized_natDegree_le_zero _ (linear_shape η low5) 64 (by decide)
@@ -151,7 +151,7 @@ theorem scalar_eq (η:BF64 →+* F) (q:F[X]) (qd:q.natDegree≤160)
    zero_mul,zero_mul,add_zero,add_zero,map_add,map_add,
    hasseDeriv_pow_two_pow_of_not_dvd 7 64 (by decide),add_zero] at d
  have ud:u.natDegree=0:=by
-  have dv:u ∣ hasseDeriv 64 L:=cop.dvd_of_dvd_mul_left ⟨_,d.symm⟩
+  have dv:u∣hasseDeriv 64 L:=cop.dvd_of_dvd_mul_left ⟨_,d.symm⟩
   exact Nat.eq_zero_of_le_zero ((natDegree_le_of_dvd dv ln).trans ld)
  have vd:v.natDegree≤96:=by
   have t:=congrArg natDegree d
@@ -263,7 +263,7 @@ theorem three_terms [IsAlgClosed F] (f:Split S η p) (ad:a.natDegree≤900)
   have z:a*S.U+b*S.e^(2^7)=0:=by
    apply mul_right_cancel₀ f.jn
    linear_combination eq
-  have dv:S.U ∣ b:=cp.dvd_of_dvd_mul_right ⟨-a,by linear_combination z⟩
+  have dv:S.U∣b:=cp.dvd_of_dvd_mul_right ⟨-a,by linear_combination z⟩
   have hi:=natDegree_le_of_dvd dv bn
   omega
  obtain ⟨Zp,W,t⟩:=build_link f az bn cn ad bd cd large eq
@@ -272,7 +272,7 @@ def Joint (S:Source F) (R:Finset F):Prop:=
  ∀ x∈R,S.J.eval x=0∧S.U.eval x=0∧S.e.eval x≠0
 omit [CharP F 2] in
 theorem vanish_on (r:F[X]) (R:Finset F)
-  (small:r.natDegree < R.card) (z: ∀ x∈R,r.eval x=0):r=0:=by
+  (small:r.natDegree<R.card) (z: ∀ x∈R,r.eval x=0):r=0:=by
  by_contra rn
  have sub:R ⊆ r.roots.toFinset:=by
   intro x hx
@@ -333,7 +333,7 @@ theorem full_square [IsAlgClosed F] (f:Split S η p) {R:Finset F} (rt:Joint S R)
  apply hn
  funext ⟨i,j,t⟩
  have zr:r i j=0:=by
-  cases i <;> cases j
+  cases i<;>cases j
   ·exact dd
   ·exact cc
   ·exact bb
@@ -372,8 +372,8 @@ theorem new_square_cut (S:Source F) (c k M:ℕ)
   (de:S.e.natDegree≤S.J.natDegree) (dv:(S.e^S.ℓ).natDegree≤S.U.natDegree)
   (ind: ∀ (w:Bool × Bool × Fin (k+1)→F),w≠0 →
     (∑ i,C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0)
-  (low:3≤ S.ℓ) (high:S.J.natDegree+S.U.natDegree+k < (M+1)*3)
-  (count:(c+k+1)*3 < 4*(k+1)):Cut S M:=by
+  (low:3≤ S.ℓ) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
+  (count:(c+k+1)*3<4*(k+1)):Cut S M:=by
  let P:=square S.J S.e S.U (S.e^S.ℓ) k
  have pk (z):Packed S 1 S.ℓ (c+k) (P z):=by
   have a:Packed S 1 0 c (pick S.J S.e z.1):=by unfold pick;split;exact pj;exact pe
@@ -387,7 +387,7 @@ theorem new_square_cut (S:Source F) (c k M:ℕ)
    exact Nat.add_le_add (by unfold pick;split;exact le_rfl;exact de)
     (by unfold pick;split;exact le_rfl;exact dv)
   ·rw [natDegree_X_pow];omega
- have count':(c+k+1)*3 < Fintype.card (Bool × Bool × Fin (k+1)):=by
+ have count':(c+k+1)*3<Fintype.card (Bool × Bool × Fin (k+1)):=by
   simp only [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool]
   omega
  obtain ⟨p,hp,dp,cut⟩:=interpolateWith S P 1 S.ℓ (c+k) 3 _ pk top
@@ -490,7 +490,7 @@ theorem make_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (deg:M.natDegree=2097152) (dn:D≠0) (jn:J≠0)
   (mn:M≠0) (nn:μ≠0)
   (small:B.natDegree≤200000)
-  (id:J=M*D+C μ*B) (zero: ∀ i,i < 7→hasseD (2^i) J D=0):
+  (id:J=M*D+C μ*B) (zero: ∀ i,i<7→hasseD (2^i) J D=0):
   ∃ (S:Source F) (p g:F[X]),Split S η p∧g≠0 ∧
    J=g*S.J^(2^7)∧D=g*S.e^(2^7)∧S.U.natDegree+g.natDegree=B.natDegree:=by
  obtain ⟨g,u,v,gn,un,vn,cop,hj,hd⟩:=pair_frob J D jn dn 7 zero
@@ -511,7 +511,3 @@ theorem make_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
  have degs:=congrArg natDegree src
  rw [natDegree_mul f.un gn,natDegree_C_mul nn] at degs
  exact ⟨S,p,g,f,gn,by rw [us,hj],by rw [vs,hd],degs⟩
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero
-end

@@ -135,5 +135,3 @@ theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   exact (((invLower47 p un (q:= -p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
  apply directC47 p s u A un hg ns zero
  exact multipleOrd47 p s u A un an am hm (by omega) t1s t2s t3s z4 y5 y6 y7 cc
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

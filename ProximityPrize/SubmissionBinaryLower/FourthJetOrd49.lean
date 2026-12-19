@@ -59,7 +59,7 @@ theorem from_pair (p q:BiPoly L) (pc:p.natDegree≤5) (qc:q.natDegree=4)
   have f3:p.coeff 3=(q.coeff 2).derivative:=fe 1
   have f5:p.coeff 5=(q.coeff 4).derivative:=fe 2
   by_cases h5:j≤5
-  ·interval_cases j <;> norm_num [f1,f3,f5]
+  ·interval_cases j<;>norm_num [f1,f3,f5]
   rw [coeff_eq_zero_of_natDegree_lt (by omega:p.natDegree< j)]
   simp [show 1≠j by omega,show j≠0 by omega,show j≠2 by omega,show j≠3 by omega,
    show j≠4 by omega,show j≠5 by omega]
@@ -68,11 +68,8 @@ theorem from_pair (p q:BiPoly L) (pc:p.natDegree≤5) (qc:q.natDegree=4)
   intro j
   rw [coeff_add,coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,coeff_C]
   by_cases h4:j≤4
-  ·interval_cases j <;> norm_num [he 1 (by decide),he 3 (by decide)]
+  ·interval_cases j<;>norm_num [he 1 (by decide),he 3 (by decide)]
   rw [coeff_eq_zero_of_natDegree_lt (by omega:q.natDegree< j)]
-  split_ifs <;> first | omega | simp
+  split_ifs<;>first | omega | simp
  ·change q.coeff 4≠0
   rw [←qc];exact leadingCoeff_ne_zero.mpr (by intro z;simp [z] at qc)
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

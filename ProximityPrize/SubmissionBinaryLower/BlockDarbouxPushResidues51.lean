@@ -202,7 +202,7 @@ theorem same {i j:I} (meet:(P i*Q j-Q i*P j).eval 0=0):p i=p j:=by
  ·rw [h0,h0]
  rw [hp,hp]
  rw [eval_sub,eval_mul,eval_mul,sub_eq_zero] at meet
- split <;> split
+ split<;>split
  ·rfl
  ·rename_i u v
   have q:(Q i).eval 0≠0:=by
@@ -347,7 +347,7 @@ theorem palette (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
-  by_cases hy:r i=l <;> simp [hy]
+  by_cases hy:r i=l<;>simp [hy]
  have bi:(∑i,v i*b (r i))=∑l∈s,c l*b l:=by
   rw [sum_by rs]
   apply Finset.sum_congr rfl
@@ -356,7 +356,7 @@ theorem palette (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
-  by_cases hy:r i=l <;> simp [hy]
+  by_cases hy:r i=l<;>simp [hy]
  apply le_trans _ (add_le_add_right (initial P Q M pq v) _)
  rw [fi,bi,Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_add_distrib]
  exact Finset.sum_nonneg fun l _=>by nlinarith [sq_nonneg (b l+c l)]
@@ -429,7 +429,7 @@ theorem Cluster.gram {n:ℕ} (u:Cluster P Q p n)
  let b:=fun x=>if x=u.root then η+ζ else ζ
  have act (i:I):b (u.y i)=η*p i+ζ:=by
   simp only [u.match',b]
-  split <;> simp
+  split<;>simp
  have pay:=palette pq pos u.mem u.same b v
  simp only [act] at pay
  have nc:(u.cols.erase u.root).card≤ n:=by
@@ -471,7 +471,7 @@ theorem hue51 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (trial:Trial g d P Q p w) (u:Cluster P Q p n)
   (ks:∀i,k i=a i+c)
   (η ζ z:ℝ) (le:(c:ℝ)≤6*η+6*ζ)
-  (exceed:(6*ζ≤(c:ℝ)) ∨ ∀i,p i=0→ a i=0):
+  (exceed:(6*ζ≤(c:ℝ))∨∀i,p i=0→ a i=0):
   6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)+6*z*ζ*Fintype.card I-
    3*((η+ζ)^2+(n:ℝ)*ζ^2)+((c:ℝ)-6*η-6*ζ)*w≤
    ((resultant g B d e).rootMultiplicity 0:ℝ)+3*z^2*∑i,∑j,kernel P Q M i j:=by
@@ -510,7 +510,7 @@ theorem hue51 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   apply Finset.sum_le_sum
   intro i _
   rw [u.match']
-  split <;> simp [ln i]
+  split<;>simp [ln i]
  apply le_of_eq
  congr 1
  apply Finset.sum_congr rfl
@@ -650,6 +650,3 @@ theorem boundResidues (f:L[X]) (x:L) (fn:f≠0) (fd:f.natDegree≤5)
  intro z fz
  rw [e,te,u] at fz
  simpa [nz,sub_eq_zero] using fz
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

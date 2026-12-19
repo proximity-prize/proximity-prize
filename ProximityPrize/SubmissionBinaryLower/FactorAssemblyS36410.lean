@@ -24,18 +24,18 @@ def lineCap (linearCap1 linearCap2 quadCap cubicCap:ℕ):ℕ:=
  1000000000000+degreeBudget linearCap1 linearCap2 quadCap cubicCap 3
 private lemma degreeBudget_le_three (l₁ l₂ q c:ℕ) {d:ℕ} (h:d≤3):
   degreeBudget l₁ l₂ q c d≤degreeBudget l₁ l₂ q c 3:=by
- interval_cases d <;> simp [degreeBudget] <;> omega
+ interval_cases d<;>simp [degreeBudget]<;>omega
 private lemma degreeBudget_add (l₁ l₂ q c:ℕ) {a b:ℕ} (h:a+b≤3):
   degreeBudget l₁ l₂ q c a+degreeBudget l₁ l₂ q c b≤degreeBudget l₁ l₂ q c (a+b):=by
  have ha:a≤3:=by omega
  have hb:b≤3:=by omega
- interval_cases a <;> interval_cases b <;> simp_all [degreeBudget] <;> omega
+ interval_cases a<;>interval_cases b<;>simp_all [degreeBudget]<;>omega
 private lemma factorPrice_le (l₁ l₂ q c:ℕ) {F:Poly}
   (hp:1≤F.natDegree) (hd:F.natDegree≤3):
   factorPrice l₁ l₂ q c F≤degreeBudget l₁ l₂ q c F.natDegree:=by
  classical
  rcases (show F.natDegree=1∨F.natDegree=2∨F.natDegree=3 by omega) with h|h|h <;>
-  simp [factorPrice,h,degreeBudget] <;> (try split_ifs) <;> omega
+  simp [factorPrice,h,degreeBudget]<;>(try split_ifs)<;>omega
 private theorem union_degree (l₁ l₂ q c:ℕ) (m:Multiset Poly) (f:Poly→Finset Fld)
   (hn: ∀ x∈m,x≠0) (hp: ∀ x∈m,1≤x.natDegree) (hd:m.prod.natDegree≤3)
   (hc: ∀ x∈m,(f x).card≤factorPrice l₁ l₂ q c x):
@@ -76,9 +76,9 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
   have hPspec: ∀ z∈S,(P z).natDegree≤wY∧A≤(Az z).card∧BadOn6410 u₀ u₁ (Az z):=by
    intro z hz;simp only [P,Az,dite_eq_left hz]
    exact Classical.choose_spec ((hS_mem z).mp hz)
-  have hmatch: ∀ z∈S, ∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
+  have hmatch: ∀ z∈S,∀ i:Idx,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
    fun z _ i=> by simp only [Az,agr,mem_polynomialAgreementSet]
-  let W0:ℕ:=20701253
+  let W0:ℕ:=20700133
   obtain ⟨Q,hQ_ne,hQ_D,hQ_deg,hQ_wdeg,hQ_wYZ,van⟩:=
    BinaryHeadroom.first_6410 BinaryIRSProfile.card_index
     BinaryIRSProfile.domain (linePow u₀ u₁ 1) (fun i=> linePow_natDegree_le u₀ u₁ 1 i)
@@ -98,7 +98,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    ·simp [h0,show 1≤F.natDegree by omega]
   obtain ⟨uQ,huQ⟩:=UniqueFactorizationMonoid.prod_normalizedFactors (a:=Q) hQ_ne
   have hQ_fac:facs0.prod*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q:=by
-   rw [← Multiset.prod_add, ← hfacs_split];exact huQ
+   rw [← Multiset.prod_add,← hfacs_split];exact huQ
   have hfacs0_deg0:facs0.prod.natDegree=0:=by
    have hgen: ∀ m:Multiset (ContactPoly (Polynomial Fld)),(∀ F∈m,F.natDegree=0)→m.prod.natDegree=0:=by
     intro m;induction m using Multiset.induction_on with
@@ -120,17 +120,17 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    have h1:wdegBiDom wY G0≤W0:=by simpa using wdegBiDom_le_of_wdeg_coeff hG0_wdeg 0
    have h2:=wdegBiDom_ge_natDegree_mul wY G0 hG0_ne
    have hle:=h2.trans h1
-   have hW0:W0=20701253:=by norm_num [W0,A]
+   have hW0:W0=20700133:=by norm_num [W0,A]
    have hw:wY=1048575:=rfl
    rw [hw] at hle;omega
-  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤381:=by
+  have hG0_wYZ:wYZ 1 (Polynomial.C G0)≤390:=by
    have h1:=wYZ_mul 1 (Polynomial.C_ne_zero.mpr hG0_ne) (mul_ne_zero hf1p_ne uQ.ne_zero)
    rw [← mul_assoc,show Polynomial.C G0*facs1.prod*(uQ:ContactPoly (Polynomial Fld))=Q by
     rw [← hfacs0_eq,hQ_fac]] at h1;omega
   -- Bound `S0` (roots of `G0`): `≤ 10^12`!
   let S0:=S.filter fun z=> triEval G0 z (P z)=0
   have hS0_card:(S0.card:ℚ)≤(1000000000000:ℚ):=by
-   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 381 hG0_ne hG0_deg
+   have hark:=B6410CubicCase.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl G0 19 390 hG0_ne hG0_deg
     (fun j a=> by simpa only [Polynomial.coeff_C_zero] using natDegree_Z_le_of_wYZ hG0_wYZ 0 j a) S0 P Az
     (fun z hz=> (hPspec z (Finset.mem_filter.mp hz).1).1)
     (fun z hz=> (Finset.mem_filter.mp hz).2)
@@ -141,7 +141,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
    unfold B6410CubicCase.arklibBoundPowQ;norm_num [N,wY,A]
   -- Every `z ∈ S` lies in `S0` or `SF F` for some `F ∈ facs1`!
   let SF (F:ContactPoly (Polynomial Fld)):Finset Fld:=S.filter fun z=> evalContact (evalZContact F z) (P z)=0
-  have hS_cover: ∀ z∈S,z∈S0 ∨ ∃ F∈facs1,z∈SF F:=by
+  have hS_cover: ∀ z∈S,z∈S0∨∃ F∈facs1,z∈SF F:=by
    intro z hz
    have h0:=hQ_eval z hz
    rw [← hQ_fac] at h0
@@ -211,11 +211,11 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
   exact hz ((hS_mem z).mpr ⟨P,hPnat,hA,hbad⟩)
  unfold BadOn6410 B6407HybridP64.BadOn6407 at hnot_bad;push Not at hnot_bad
  obtain ⟨P₀,P₁,hP₀_deg,hP₁_deg,hagree⟩:=hnot_bad
- have hP₀_lt:P₀.degree < (wY+1:ℕ):=by
+ have hP₀_lt:P₀.degree<(wY+1:ℕ):=by
   by_cases h0:P₀=0
   ·simp [h0]
   ·exact (Polynomial.natDegree_lt_iff_degree_lt h0).mp (by omega)
- have hP₁_lt:P₁.degree < (wY+1:ℕ):=by
+ have hP₁_lt:P₁.degree<(wY+1:ℕ):=by
   by_cases h0:P₁=0
   ·simp [h0]
   ·exact (Polynomial.natDegree_lt_iff_degree_lt h0).mp (by omega)
@@ -260,4 +260,3 @@ theorem assemble_s3 {linearCap1 linearCap2 quadCap cubicCap listCap:ℕ}
   ∃ mcaCap:ℕ,mcaCap+listCap≤2^64 ∧
    LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ):=
  ⟨_,hbudget,line_bound_of_factors (positive_s3 linearBound quadraticBound cubicBound hlinear1 hlinear2)⟩
-end ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly

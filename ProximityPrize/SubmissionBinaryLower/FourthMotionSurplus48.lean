@@ -41,7 +41,7 @@ theorem part (kcap:∀i,f.k i≤3):
    interval_cases hki:f.k i
    ·simp [notreg (by decide)]
    ·simp [notreg (by decide)]
-   ·by_cases hr:i∈regular f <;> simp [hr]
+   ·by_cases hr:i∈regular f<;>simp [hr]
    ·simp [notreg (by decide)]
   have hs:=Finset.sum_congr (s₁:=Finset.univ) rfl (fun i (_:i∈Finset.univ)=> hp i)
   simp only [Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
@@ -50,5 +50,3 @@ theorem part (kcap:∀i,f.k i≤3):
   rw [hreg] at hs
   exact hs
  exact hpart
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

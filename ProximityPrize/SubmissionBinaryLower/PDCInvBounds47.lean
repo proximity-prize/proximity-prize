@@ -75,5 +75,3 @@ theorem inverseBounds47 (p:Place F) (u P Q R S T U V x y A:F)
    have t19:=(hV.mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
    exact (((((((((((((((((((t0.add t1).add t2).add t3).add t4).add t5).add t6).add t7).add t8).add t9).add t10).add t11).add t12).add t13).add t14).add t15).add t16).add t17).add t18).add t19)
   exact (ah.mul (m.mul (P₃.power 3 (by decide)))).weaken (by omega)
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

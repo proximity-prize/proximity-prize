@@ -71,4 +71,3 @@ theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzyg
   intro se
   rw [ge,se,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero] at eq
   exact mul_ne_zero me' (pow_ne_zero 4 (no_common ge)) eq
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

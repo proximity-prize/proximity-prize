@@ -7,7 +7,7 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 6200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
-structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ) : Prop where
+structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ):Prop where
  hz:z≤x 8
  n0:0≤x 4
  n1:0≤x 5
@@ -24,15 +24,15 @@ structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ) : Prop where
  p17:x 8+(x 15-2*x 19)+4*(x 10+x 14-(524288+(x 18-x 19)/2))+2097176≤9*x 1
  odd:2*x 18+1≤x 15
  s:4*x 6-2*x 5-3*x 4≤x 10+x 14-(524288+(x 18-x 19)/2)
- short39:1000*x 1+1310*(2*x 4+x 5)≤303665000+1195*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤305140000+1142*x 6
+ short39:1000*x 1+1310*(2*x 4+x 5)≤304300000+1195*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤305860000+1142*x 6
  cor:524288+(x 18-x 19)/2+2*(x 15-2*x 19)≤x 10/2+(x 17+x 15-x 19)+x 14+2*x 6+2*(x 4+x 5)
- op3:(1000000*x 1+2501795*x 4+1250811*x 5-1061750*x 6-56231*z)/1000000<288873
- op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<285285
- op1:(1000000*x 1+2411625*x 4+1205709*x 5-1110330*x 6-75537*z)/1000000<280710
+ op3:(1000000*x 1+2501795*x 4+1250811*x 5-1061750*x 6-56231*z)/1000000<289577
+ op2:(1000000*x 1+2486881*x 4+1243338*x 5-1104114*x 6-63521*z)/1000000<285937
+ op1:(1000000*x 1+2411625*x 4+1205709*x 5-1110330*x 6-75537*z)/1000000<281289
  bn:0≤back
  en:0≤ee
- tail:1000000*x 1+2417031*x 4+1208394*x 5-1109437*x 6-74473*z+29000*ee<281121000000
+ tail:1000000*x 1+2417031*x 4+1208394*x 5-1109437*x 6-74473*z+29000*ee<281706000000
  dn:0≤db
  tn:0≤dt
  un:0≤du
@@ -51,28 +51,28 @@ structure Base53 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ) : Prop where
  r5:2*x 13+7*ix+3≤2*x 1
  r6:52+8*x 11+16*x 17+28*ix≤17*x 1+7*x 8+4*x 12+16*x 16
  r7:70+16*x 11+9*x 17+3*x 18+25*ix≤22*x 1+3*x 8+15*x 12+13*x 13+6*x 16
-inductive Miss53 (x:ℕ→ℚ) (db dt du ix back:ℚ) : Prop where
+inductive Miss53 (x:ℕ→ℚ) (db dt du ix back:ℚ):Prop where
  | full {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
   {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4)
   (gate:Move48.limitCold51 x dt j (6224*loss) 0 0 ix)
   (lost:17766125*back+5100000000000+12460000000*db ≤
    325223020740072-1085524375*x 1-3997480318*x 4-1330000000*x 5+
-   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*480+
-   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)) : Miss53 x db dt du ix back
+   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*560+
+   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)):Miss53 x db dt du ix back
  | fold {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
   {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4) {gap:ℚ} (gn:0≤ gap) (ge:36≤ db)
   (gate:Move48.limit51 x dt j (6224*loss+6640*db-5312*gap) 1 db ix)
   (lost:17766125*back+5100000000000+12460000000*gap ≤
    325223020740072-1085524375*x 1-3997480318*x 4-1330000000*x 5+
-   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*480+
-   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)) : Miss53 x db dt du ix back
+   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*560+
+   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)):Miss53 x db dt du ix back
  | trim {j:ℚ} (jn:0≤ j) (jt:j≤ dt) (jo:j≤ x 5)
   {loss:ℚ} (ln:0≤ loss) (lm:loss≤ x 4) (sm:db≤36)
   (gate:Move48.limit51 x dt j (6224*loss) 0 0 ix)
   (lost:17766125*back+5100000000000 ≤
    325223020740072-1085524375*x 1-3997480318*x 4-1330000000*x 5+
-   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*480+
-   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)) : Miss53 x db dt du ix back
+   1302626789*x 6+7000000*(x 4+x 5+x 6)+8451200000*560+
+   8223387500*db+9665000000*dt+8578710000*ix+1086000000*du+8451200000*loss+5668200000*j+17766125*(du+9*dt)):Miss53 x db dt du ix back
 variable {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
 theorem Move48.base53 (m:Move48 x z ee db dt du ix sl back):Base53 x z ee db dt du ix sl back:=by
  obtain ⟨base,⟨en,tail⟩,roof,dn,tn,un,sn,si,ht,ha,hb,hm,bn,ar⟩:=m
@@ -109,4 +109,3 @@ theorem Move48.base53 (m:Move48 x z ee db dt du ix sl back):Base53 x z ee db dt 
   unfold terminalSmall.Predicate33 at c1
   unfold terminalSmall.Predicate35 at c2
   linarith only [p12,p13,p16,r1,c1,c2,c3]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

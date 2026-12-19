@@ -23,16 +23,16 @@ local notation "I" => BinaryIRSProfile.Index
 attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
-def A48:ℕ:=1478661
+def A48:ℕ:=1478581
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
- 9176*A48+318*(regular f).card+6224*L+2300*(three f).card+10346*(U).card - 1
+ 9176*A48+320*(regular f).card+6224*L+2300*(three f).card+10346*(U).card - 1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
  if f.k i=0 then 0
  else if f.k i=1 then (if i∈U then 0 else 4588)
- else if f.k i=2 then (if i∈regular f then 4747 else 4588)
+ else if f.k i=2 then (if i∈regular f then 4748 else 4588)
  else 5738
 noncomputable def gate2Miss {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
- if i∈regular f then 159 else 0
+ if i∈regular f then 160 else 0
 def gate2LocalCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 2072:ℤ)*(T+1) - q*localMoment m 2072 -
   ((rankKerD (m - k) 2071:ℤ)*((T:ℤ) - H+1) - q*localMoment (m - k) 2071)
@@ -40,7 +40,7 @@ def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ M:ℕ):ℤ:=
  (n₀:ℤ)*gate2LocalCost q T H 0 0 +
  (n₁:ℤ)*gate2LocalCost q T H 4588 1 +
  (nₑ:ℤ)*gate2LocalCost q T H 4588 2 +
- (nᵣ:ℤ)*gate2LocalCost q T H 4747 2 +
+ (nᵣ:ℤ)*gate2LocalCost q T H 4748 2 +
  (n₃:ℤ)*gate2LocalCost q T H 5738 3 +
  (M:ℤ)*(gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1)
 theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
@@ -59,7 +59,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
    (if i∈s0 then gate2LocalCost q T H 0 0 else 0) +
    (if i∈s1 then gate2LocalCost q T H 4588 1 else 0) +
    (if i∈s2e then gate2LocalCost q T H 4588 2 else 0) +
-   (if i∈s2r then gate2LocalCost q T H 4747 2 else 0) +
+   (if i∈s2r then gate2LocalCost q T H 4748 2 else 0) +
    (if i∈s3 then gate2LocalCost q T H 5738 3 else 0) +
    (if i∈U then gate2LocalCost q T H 0 1-gate2LocalCost q T H 4588 1 else 0):=by
   intro i
@@ -72,10 +72,8 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
   interval_cases hki:f.k i
   ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth,hj]
   ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth,hj]
-  ·by_cases hr:i∈regular f <;> simp [s0,s1,s2e,s2r,s3,hki,hr,gate2Depth,hj]
+  ·by_cases hr:i∈regular f<;>simp [s0,s1,s2e,s2r,s3,hki,hr,gate2Depth,hj]
   ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth,hj]
- simp only [hpart,Finset.sum_add_distrib, ← Finset.sum_filter,
+ simp only [hpart,Finset.sum_add_distrib,← Finset.sum_filter,
   Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
  rfl
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

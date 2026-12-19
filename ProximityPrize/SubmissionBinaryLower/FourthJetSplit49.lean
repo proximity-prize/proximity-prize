@@ -93,6 +93,3 @@ theorem fsquare (ha:s.M j< a g B+4*j) (hb:s.M j< b g B+2*j):
      simp [CharTwo.add_self_eq_zero]
    _=_:=by ring
  exact eq.symm ▸ ((zd.add h0).add bc).add ac
-end Curve.Sect
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

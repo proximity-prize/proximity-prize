@@ -55,7 +55,6 @@ theorem location48 (p:Rows) (g0:0≤ g) (gp:0≤ G)
    clear * - force r wk hd hj active ha pos pd gp apr hm sm act hi ps pq
    omega
   have n:=(nd hit.1).2
-  clear * - hit n;split at n <;> omega
+  clear * - hit n;split at n<;>omega
  exact pole_far48 gp g0 hm mt wk hi ha hh hj hd hk far0 te (by omega)
   ps pd pp (by have:=p.factor;have hy:=p.source;omega) pq par (p.polar active) pa sharp p.factor nd active
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

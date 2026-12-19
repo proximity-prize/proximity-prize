@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FourthLocal51
+import ProximityPrize.SubmissionBinaryLower.Drop54
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401Params B6407ExteriorNative
@@ -13,13 +13,14 @@ private theorem caps {t l v D u T e A B:ℤ}
   (b:Caps t l v D u T e) (top:2*T≤ t+l)
   (da:2*A≤ D+2*(l+u)+2*t)
   (db:2*B≤ D+2*(l+u)+2*t-1048576):
-  t+e+8*B < 2*(D+2*u) ∧
-  t+e+8*B < 4*(D+2*u-2*131620-2*(e+l)) ∧
-  t+e+8*B < 4*(2*(D+2*u)-A-4*e) ∧
-  11*(t+e+8*B) < 4*(120*(D+2*u)-90*A-64*e) ∧
-  13*A+12*B+7*l < 16*(D+2*u)+13*v:=by
+  t+e+8*B<2*(D+2*u) ∧
+  t+e+8*B<4*(D+2*u+2*v-(2*e+2*131620)) ∧
+  t+e+8*B<4*(2*(D+2*u)-A-4*e) ∧
+  t+e+8*B<4*(12*(D+2*u)+20*v-(9*A+13*B+8*e)) ∧
+  t+e+8*B<4*(8*(D+2*u)+21*v-(6*A+8*B+8*e)) ∧
+  13*A+19*B+3*e<16*(D+2*u)+32*v:=by
  obtain ⟨t0,l0,v0,D0,u0,T0,h,s,y,r⟩:=b
- refine ⟨?_,?_,?_,?_,?_⟩ <;> linarith
+ refine ⟨?_,?_,?_,?_,?_,?_⟩<;>linarith
 omit [CharP F 2] [IsAlgClosed F] in
 private theorem ldeg (i:K →+* F):(Ndom.map i).natDegree=2097152:=by
  rw [natDegree_map,locator_degree]
@@ -98,74 +99,7 @@ private theorem site_tri (i:K →+* F) (a E A B:F[X]) (μ:F)
   mult_pow x an,mult_mul x ln (pow_ne_zero 4 bn),mult_pow x bn] at hh
  norm_num only [Nat.cast_ofNat] at hh
  exact hh
-omit [CharP F 2] [IsAlgClosed F] in
-private theorem exact_site53 (i:K →+* F) (a E A B:F[X]) (μ:F)
-  (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
-  (pell:C μ*a*E=A^4+Ndom.map i*B^4) (x:F) (node:mult x (Ndom.map i)=1):
-  min (4*mult x A) (1+4*mult x B)=mult x a+mult x E:=by
- have ln:Ndom.map i≠0:=by
-  intro e
-  have:=ldeg i
-  rw [e,natDegree_zero] at this
-  omega
- have cn:=C_ne_zero.mpr mn
- have hh:=(mult_triangle x (mul_ne_zero (mul_ne_zero cn aa) en) (pow_ne_zero 4 an)
-  (mul_ne_zero ln (pow_ne_zero 4 bn)) pell).2
- rw [mult_mul x (mul_ne_zero cn aa) en,mult_mul x cn aa,mult_C,zero_add,
-  mult_pow x an,mult_mul x ln (pow_ne_zero 4 bn),mult_pow x bn] at hh
- norm_num only [Nat.cast_ofNat] at hh
- rw [node] at hh
- exact (hh (by omega)).symm
-set_option maxHeartbeats 2200000 in
-private theorem tripleDrop52 {d h e n l u a r A B y s : ℤ}
-  (p : Site d h e n l u a r A B y s)
-  (tri : min (4*A) (n+4*B) ≤ a+e)
-  (pos : 1≤ B) (tr : 3+u≤ e) (na : n=1) (ag : 1≤ a) :
-  16*(d+2*u)+6 ≤ 13*A+12*B := by
- obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩ := p
- subst n
- by_cases dd : 0< d
- ·have c := co dd
-  specialize pole dd
-  specialize odd dd
-  specialize ev dd
-  have rr : 0< u → r=0 := fun h => off h dd
-  clear co off out
-  rcases (show r=0 ∨ r=1 by omega) with rfl | rfl <;>
-   rcases (show u=0 ∨ u=1 by omega) with rfl | rfl <;>
-   rcases (show l=0 ∨ l=1 by omega) with rfl | rfl <;>
-   by_cases big : 9 ≤ A
-  all_goals first | omega | (interval_cases A <;> omega)
- ·omega
-set_option maxHeartbeats 4500000 in
-private theorem tripleDrop53 {d h e n l u a r A B y s : ℤ}
-  (p : Site d h e n l u a r A B y s)
-  (tri : min (4*A) (n+4*B) ≤ a+e)
-  (pos : 1≤ B) (tr : 3+u≤ e) (na : n=1) (ag : 1≤ a)
-  (ex:min (4*A) (1+4*B)=a+e) (par:(A+B)%2=0) :
-  16*(d+2*u)+13 ≤ 13*A+12*B+7*l := by
- by_cases ll:l=0
- case neg =>
-  have h:=tripleDrop52 p tri pos tr na ag
-  have:=p.low
-  omega
- subst l
- obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩ := p
- subst n
- by_cases dd : 0< d
- ·have c := co dd
-  specialize pole dd
-  specialize odd dd
-  specialize ev dd
-  have rr : 0< u → r=0 := fun h => off h dd
-  clear co off out
-  rcases (show r=0 ∨ r=1 by omega) with rfl | rfl <;>
-   rcases (show u=0 ∨ u=1 by omega) with rfl | rfl <;>
-   omega
- ·by_cases big:4≤A
-  ·omega
-  interval_cases A <;> omega
-set_option maxHeartbeats 3900000 in
+set_option maxHeartbeats 5700000 in
 theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
   (pell:C μ*a*E=A^4+Ndom.map i*B^4)
@@ -176,14 +110,14 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (upper:2*(A.natDegree:ℤ)≤(δ.natDegree:ℤ)+2*((L.natDegree:ℤ)+O.natDegree)+2*t)
   (mark:marked.card≤131620)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
-  (triple:∀x:F,0<mult x P→ mult x P=1 ∧ 1≤mult x B ∧
-   3+mult x O≤mult x E ∧ mult x (Ndom.map i)=1 ∧ 1≤mult x a)
-  (sites: ∀ x:F, ∃ h r y:ℤ,
+  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
+   3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)
+  (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
   False:=by
  have db:=lower i a E A B μ bn pell cap ad upper
- obtain ⟨first,second,fourth,eighth,last⟩:=caps cap top upper db
+ obtain ⟨first,second,fourth,eighth,next16,last⟩:=caps cap top upper db
  let s:=δ.roots.toFinset ∪ O.roots.toFinset ∪ P.roots.toFinset
  have ds:=sum_exact δ s (Finset.Subset.trans Finset.subset_union_left Finset.subset_union_left)
  have os:=sum_exact O s (Finset.Subset.trans Finset.subset_union_right Finset.subset_union_left)
@@ -202,25 +136,26 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   have h:=Finset.sum_le_sum est
   rw [Finset.sum_add_distrib,← Finset.mul_sum,← Finset.mul_sum,ds,os] at h
   omega
+ have tri (x:F):Site.Triple54 (mult x B) (mult x O) (mult x E) (mult x (Ndom.map i)) (mult x a) (mult x P) :=
+  (mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x)
+ have su:=sum_bound A s
+ have sv:=sum_bound B s
  have step2:hasseD 2 A B=0:=by
   by_contra hn
   have bd:=cost i a E A B μ pell ad 2
-  have su:=sum_bound (hasseD 2 A B) s
+  have sf:=sum_bound (hasseD 2 A B) s
   have est (x:F) (_:x∈s):
-    mult x δ+2*mult x O-2*(if x∈marked then 1 else 0:ℤ)-2*(mult x E+mult x L)
-     ≤ mult x (hasseD 2 A B):=by
+    mult x δ+2*mult x O+2*mult x P≤2*mult x E+2*(if x∈marked then 1 else 0:ℤ)+mult x (hasseD 2 A B):=by
    obtain ⟨h,r,y,p⟩:=sites x
-   apply p.second _ (mult_nonneg x _) (hasseD_loss x A B 2 hn)
-   exact order_zero x A B an bn 1 (by
-    intro j hj
-    have:j=0:=by omega
-    subst j
-    exact step1)
+   apply p.drop2 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 2 hn)
+   refine order_zero x A B an bn 1 ?_
+   intro j hj
+   have:j=0:=by omega
+   subst j
+   exact step1
   have h:=Finset.sum_le_sum est
-  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
   omega
- have su:=sum_bound A s
- have sv:=sum_bound B s
  have o4 (x:F):mult x B=0→mult x A % 4=0:=by
   refine order_zero x A B an bn 2 ?_
   intro j hj
@@ -239,56 +174,45 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   have h:=Finset.sum_le_sum est
   simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
   omega
- have o8 (x:F):mult x B=0→mult x A % 8=0:=by
-  refine order_zero x A B an bn 3 ?_
-  intro j hj
-  rcases (show j=0∨j=1∨j=2 by omega) with rfl|rfl|rfl
-  ·exact step1
-  ·exact step2
-  ·exact step4
  have step8:hasseD 8 A B=0:=by
   by_contra hn
   have bd:=cost i a E A B μ pell ad 8
   have sf:=sum_bound (hasseD 8 A B) s
   have est (x:F) (_:x∈s):
-    120*(mult x δ+2*mult x O)-90*mult x A-64*mult x E≤11*mult x (hasseD 8 A B):=by
+    12*(mult x δ+2*mult x O)+20*mult x P≤9*mult x A+13*mult x B+8*mult x E+mult x (hasseD 8 A B):=by
    obtain ⟨h,r,y,p⟩:=sites x
-   exact p.step8 (site_tri i a E A B μ an bn aa en mn pell x) (o8 x) _
-    (mult_nonneg x _) (hasseD_loss x A B 8 hn)
+   apply p.drop8 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 8 hn)
+   refine order_zero x A B an bn 3 ?_
+   intro j hj
+   rcases (show j=0∨j=1∨j=2 by omega) with rfl|rfl|rfl
+   ·exact step1
+   ·exact step2
+   ·exact step4
   have h:=Finset.sum_le_sum est
-  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,ds,os] at h
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
   omega
- have parity (x:F):(mult x A+mult x B)%2=0:=by
-  rw [←mult_mul x an bn]
-  apply order_zero x (A*B) 1 (mul_ne_zero an bn) one_ne_zero 1
-  ·intro k hk
-   have : k=0:=by omega
-   subst k
-   simp only [pow_zero,hasseD,hasseDeriv_one,derivative_mul,derivative_one,mul_zero,
-    one_mul,add_zero] at step1 ⊢
-   rw [mul_comm B] at step1
-   exact step1
-  simp [mult]
+ have step16:hasseD 16 A B=0:=by
+  by_contra hn
+  have bd:=cost i a E A B μ pell ad 16
+  have sf:=sum_bound (hasseD 16 A B) s
+  have est (x:F) (_:x∈s):
+    8*(mult x δ+2*mult x O)+21*mult x P≤6*mult x A+8*mult x B+8*mult x E+mult x (hasseD 16 A B):=by
+   obtain ⟨h,r,y,p⟩:=sites x
+   apply p.drop16 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) _ _ (mult_nonneg x _) (hasseD_loss x A B 16 hn)
+   refine order_zero x A B an bn 4 ?_
+   intro j hj
+   rcases (show j=0∨j=1∨j=2∨j=3 by omega) with rfl|rfl|rfl|rfl
+   ·exact step1
+   ·exact step2
+   ·exact step4
+   ·exact step8
+  have h:=Finset.sum_le_sum est
+  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
+  omega
  have est (x:F) (_:x∈s):
-   16*(mult x δ+2*mult x O)+13*mult x P≤13*mult x A+12*mult x B+7*mult x L:=by
+   16*(mult x δ+2*mult x O)+32*mult x P≤13*mult x A+19*mult x B+3*mult x E:=by
   obtain ⟨h,r,y,p⟩:=sites x
-  by_cases ht : 0<mult x P
-  ·obtain ⟨hp,hb,he,hn,ha⟩:=triple x ht
-   rw [hp,mul_one]
-   exact tripleDrop53 p (site_tri i a E A B μ an bn aa en mn pell x) hb he hn ha
-    (exact_site53 i a E A B μ an bn aa en mn pell x hn) (parity x)
-  have hz:mult x P=0:=by have:=mult_nonneg x P;omega
-  rw [hz,mul_zero,add_zero]
-  apply le_trans _ (le_add_of_nonneg_right (mul_nonneg (by decide) (mult_nonneg x L)))
-  apply p.step16 (site_tri i a E A B μ an bn aa en mn pell x)
-  refine order_zero x A B an bn 4 ?_
-  intro j hj
-  rcases (show j=0∨j=1∨j=2∨j=3 by omega) with rfl|rfl|rfl|rfl
-  ·exact step1
-  ·exact step2
-  ·exact step4
-  ·exact step8
+  exact p.drop32 (site_tri i a E A B μ an bn aa en mn pell x) (tri x) (difference54 x A B an bn step1 step2 step4 step8 step16)
  have h:=Finset.sum_le_sum est
  simp only [Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

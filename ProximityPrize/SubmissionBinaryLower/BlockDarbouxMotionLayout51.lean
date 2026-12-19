@@ -175,7 +175,7 @@ theorem twiceFirst (F:Box K M) (A B:BiPoly K):
   first (first F A) B=first F (A+B):=by
  funext i j
  ext1 u
- fin_cases i <;> simp [first,scale_apply,CharTwo.add_sq]
+ fin_cases i<;>simp [first,scale_apply,CharTwo.add_sq]
  ·rw [show (A+B)^3=(A+B)*(A^2+B^2) by rw [←CharTwo.add_sq];ring]
   ring
  all_goals ring
@@ -184,14 +184,14 @@ theorem twiceSecond (F:Box K M) (A B:BiPoly K):
   second (second F A) B=second F (A+B):=by
  funext i j
  ext1 u
- fin_cases j <;> simp [second,scale_apply]
+ fin_cases j<;>simp [second,scale_apply]
  ring
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem change (F:Box K M) (G W:BiPoly K):
   second (first F G) W=first (second F W) G:=by
  funext i j
  ext1 u
- fin_cases i <;> fin_cases j <;> simp [first,second,scale_apply] <;> ring
+ fin_cases i<;>fin_cases j<;>simp [first,second,scale_apply]<;>ring
 omit [FiniteDimensional K M] in
 theorem recenter (F:Box K M) (G W G' W':BiPoly K):
   center (center F G W) (G+G') (W+W')=center F G' W':=by
@@ -306,7 +306,7 @@ theorem single (a:p.link q) (F:Box K M) (sm:smooth F):
 end Stamp
 theorem forest {I:Type} (s:Finset I) (p q:I→ Stamp K) (F:Box K M) (sm:smooth F)
   (link:∀i∈s,(p i).link (q i))
-  (prev:∀i∈s,(p i).mass=0 ∨ ∃j∈s,q j=p i):
+  (prev:∀i∈s,(p i).mass=0∨∃j∈s,q j=p i):
   Budget K (∑i∈s,(p i).charge (q i)) (fun u=>∀i∈s,(q i).wants F u):=by
  refine (Budget.all (p:=fun i u=>(p i).wants F u→(q i).wants F u)
   s (fun i hi=>(p i).single (q i) (link i hi) F sm)).map ?_
@@ -572,36 +572,27 @@ structure Travel51 (d:Hasse E) (h f:BiPoly K) (r μ b:K[X]) (y:E) (D ws R W:ℕ)
 variable {h f:BiPoly K} {r μ b:K[X]} {y:FractionRing K[X]} {D ws R W:ℕ}
 variable (u:Travel51 d h f r μ b y D ws R W)
 def price (D ws R W n M j k L:ℕ) (A:BiPoly K):Prop:=
- n+3*k+8*j≤ M ∧ ∀ l≤ n,A.coeff (2*l)≠0 →
+ n+3*k+8*j≤ M∧∀ l≤ n,A.coeff (2*l)≠0 →
   (A.coeff (2*l)).natDegree+2*l*(ws-D)+2*(M-l-3*k-8*j)*D+k*(R+D)+j*(W+3*D)≤2*L+12*D
 include u in
 theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
-  (room:i*(W+3*D)≤2*L+12*D) (pay:price D ws R W n M j k L A):
-  ∃ G:K[X],G.natDegree+i*(W+3*D)≤2*L+12*D ∧
+  {t:K[X]} (tb:t∣b)
+  (pd:∀l≤n,t^(2*(21-(n-l)))∣A.coeff (2*l))
+  (pay:price D ws R W n M j k L A):
+  ∃ G:K[X],t^(2*21)∣G ∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
     V(y) (R51 h f)^k*(value51 h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
  refine ⟨∑ l∈Finset.range (n+1),T l,?_,?_⟩
- ·rw [←Nat.le_sub_iff_add_le room]
-  apply natDegree_sum_le_of_forall_le
+ ·refine Finset.dvd_sum ?_
   intro l hl
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
-  by_cases hn:A.coeff (2*l)=0
-  ·simp [T,hn]
-  have p:=pay.2 l le hn
-  rw [Nat.le_sub_iff_add_le room]
-  unfold T
-  have r1:=Nat.mul_le_mul_left (2*l) u.ad
-  have r2:=Nat.mul_le_mul_left (2*(M-l-3*k-8*j)) u.bd
-  have r3:=Nat.mul_le_mul_left k u.ed
-  have r4:=Nat.mul_le_mul_left (j-i) u.gd
-  have r5:(j-i)*(W+3*D)+i*(W+3*D)=j*(W+3*D):=by rw [←add_mul,Nat.sub_add_cancel hi]
-  have m1:=natDegree_mul_le (p:=A.coeff (2*l)) (q:=u.a^(2*l))
-  have m2:=natDegree_mul_le (p:=A.coeff (2*l)*u.a^(2*l)) (q:=b^(2*(M-l-3*k-8*j)))
-  have m3:=natDegree_mul_le (p:=A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))) (q:=u.e^k)
-  have m4:=natDegree_mul_le (p:=A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k) (q:=u.g^(j-i))
-  rw [natDegree_pow] at m1 m2 m3 m4
-  omega
+  have m:=pay.1
+  have o:2*21≤2*(21-(n-l))+2*(M-l-3*k-8*j):=by omega
+  apply (pow_dvd_pow t o).trans
+  rw [pow_add]
+  exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
+   (dvd_mul_of_dvd_left (pd l le) _) (pow_dvd_pow_of_dvd tb _)) _) _
  ·simp only [map_sum,Finset.sum_mul,T,map_mul,map_pow,turn,LinearMap.coe_mk,AddHom.coe_mk,
    Finset.mul_sum,map_add,evX,evC]
   apply Finset.sum_congr rfl
@@ -789,9 +780,3 @@ def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 4):
   rw [RingHom.id_apply,map_smul,map_smul,Move51.mulScalar,Move51.mulScalar,Move51.mulScalar];ring
 def family (b:Layout) (h f:BiPoly K) (r μ:K[X]):Four K (b.space K):=
  ⟨b.combined h f r μ 3,b.combined h f r μ 2,b.combined h f r μ 1,b.combined h f r μ 0⟩
-end Layout
-end Move51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

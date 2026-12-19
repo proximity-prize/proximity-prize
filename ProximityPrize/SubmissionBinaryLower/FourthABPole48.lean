@@ -66,6 +66,3 @@ theorem mix_wit (f:Twin s):
  apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero s))
  rw [←e,base_wit]
  ring
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

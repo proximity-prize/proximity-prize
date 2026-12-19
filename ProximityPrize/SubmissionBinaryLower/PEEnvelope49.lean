@@ -2,14 +2,14 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 inductive PERows49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
- | ec32m0 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15744) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-   (guard52 : 24538845184+141824*db+81408*dt+30800*zDen+15551*degY+113920*nThree≤6144*nOne+75776*nLow+19200*degK+43008*degU+22016*degR) : PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
- | ec32m1 (b0 : 4*zDen+64 ≤ degY) (b1 : degY ≤ 15744) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-   (guard52 : 24538845184+141824*db+81408*dt+16464*zDen+15551*degY+113920*nThree≤6144*nOne+75776*nLow+22784*degK+35840*degU+14848*degR) : PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
- | ec33m0 (b0 : 4*zDen+64 ≤ degY) (b1 : 15808 ≤ degY) (sign : 8*zDen+2*degK-4*degU-4*degR≤0)
-   (guard52 : 362808192+2144*db+1250*dt+494*zDen+1165*degY+1700*nThree≤2*nOne+1474*nLow+280*degK+690*degU+334*degR) : PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
- | ec33m1 (b0 : 4*zDen+64 ≤ degY) (b1 : 15808 ≤ degY) (sign : 0≤8*zDen+2*degK-4*degU-4*degR)
-   (guard52 : 362808192+2144*db+1250*dt+270*zDen+1165*degY+1700*nThree≤2*nOne+1474*nLow+336*degK+578*degU+222*degR) : PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
+ | ec32m0 (b0:4*zDen+64≤degY) (b1:degY≤15744) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
+   (guard52:24538845184+141824*db+81408*dt+30800*zDen+15551*degY+113920*nThree≤6144*nOne+75776*nLow+19200*degK+43008*degU+22016*degR):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
+ | ec32m1 (b0:4*zDen+64≤degY) (b1:degY≤15744) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
+   (guard52:24538845184+141824*db+81408*dt+16464*zDen+15551*degY+113920*nThree≤6144*nOne+75776*nLow+22784*degK+35840*degU+14848*degR):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
+ | ec33m0 (b0:4*zDen+64≤degY) (b1:15808≤degY) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
+   (guard52:362808192+2144*db+1250*dt+494*zDen+1165*degY+1700*nThree≤2*nOne+1474*nLow+280*degK+690*degU+334*degR):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
+ | ec33m1 (b0:4*zDen+64≤degY) (b1:15808≤degY) (sign:0≤8*zDen+2*degK-4*degU-4*degR)
+   (guard52:362808192+2144*db+1250*dt+270*zDen+1165*degY+1700*nThree≤2*nOne+1474*nLow+336*degK+578*degU+222*degR):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
  | pep0m0 (b0:4*zDen+64≤degY) (b1:degY≤15744) (sign:8*zDen+2*degK-4*degU-4*degR≤0)
    (row0:89169374080+75888*zDen+66566*degY+473808*nThree+230652*nOne≤67710*(degK-4*db-2*dt)+161712*(degU-db-dt)+56172*(degR-db)+527784*nLow)
    (moreQ:45766824960+28968*zDen+57960*degY+0*nThree+0*nOne≤19110*(degK-4*db-2*dt)+111312*(degU-db-dt)+0*(degR-db)+744588*nLow+16416*back)
@@ -511,4 +511,3 @@ inductive PERows49 (db dt back degR zDen degK degU degY nLow nOne nThree:ℚ):Pr
    (row0:88432005120+66468*zDen+275654*degY+435828*nThree+204924*nOne≤84166*(degK-4*db-2*dt)+128472*(degU-db-dt)+38512*(degR-db)+524024*nLow)
    (moreQ:14873540608+18108*zDen+47502*degY+0*nThree+0*nOne≤9982*(degK-4*db-2*dt)+29696*(degU-db-dt)-2464*(degR-db)+125932*nLow+2520*back)
    (guard51:415248384+1460*db+1256*dt+20*degR+68*nOne≤176*back+120*zDen+112*degK+1032*degU+187*degY+620*nLow):PERows49 db dt back degR zDen degK degU degY nLow nOne nThree
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

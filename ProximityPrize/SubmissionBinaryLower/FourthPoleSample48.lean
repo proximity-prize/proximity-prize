@@ -35,7 +35,7 @@ theorem reconstruction {ι:Type*} [Fintype ι] (z:ι↪K) (P:K[X][X])
 theorem interpolate {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K)) (t:K[X])
   (size:∀k i,((Q.coeff k).coeff i).natDegree< Fintype.card ι)
   (div:∀i:ι,C t∣specialize Q (z i)):
-  C (t.map C) ∣ Q:=by
+  C (t.map C)∣Q:=by
  refine (C_dvd_iff_dvd_coeff _ _).mpr ?_
  intro k
  rw [reconstruction z _ (size k)]
@@ -45,6 +45,3 @@ theorem interpolate {ι:Type*} [Fintype ι] (z:ι↪K) (Q:BiPoly (Polynomial K))
  obtain ⟨U,hu⟩:=h
  rw [hu,Polynomial.map_mul]
  exact dvd_mul_right _ _
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

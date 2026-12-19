@@ -16,5 +16,4 @@ def residue (m r:ℕ) (p:K[X]):K[X]:=
   residue m r (p+q)=residue m r p+residue m r q:=by
  ext j
  simp only [coeff_residue,coeff_add]
- split_ifs <;> simp
-end ProximityPrize.SubmissionBinaryLower.B6407SeedResidue
+ split_ifs<;>simp

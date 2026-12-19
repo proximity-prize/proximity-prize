@@ -112,7 +112,7 @@ private lemma checkSideP64_card_le
   (hP: ∀ z∈S,(P z).natDegree≤wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
   (hcard: ∀ z∈S,B6407HybridP64.A≤(Az z).card)
-  (hmatch: ∀ z∈S, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
+  (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
   (hΦgap: ∀ z∈S,
    (P64Caps.Weighted.weightedSupportDegree Φ wY:ℤ) -
@@ -131,13 +131,13 @@ private lemma checkSideP64_card_le
  set N_eff:ℕ:=(B6407HybridP64.A - wY)+DeltaMax
  set tNum:ℕ:=N - wY
  set tDen:ℕ:=B6407HybridP64.A - wY
- have htDen:0 < tDen:=by norm_num [tDen,B6407HybridP64.A,wY]
- have htDenQ:(0:ℚ) < (tDen:ℚ):=by exact_mod_cast htDen
- have hM0Q:(0:ℚ) < (w.M0:ℚ):=by exact_mod_cast hM0pos
+ have htDen:0<tDen:=by norm_num [tDen,B6407HybridP64.A,wY]
+ have htDenQ:(0:ℚ)<(tDen:ℚ):=by exact_mod_cast htDen
+ have hM0Q:(0:ℚ)<(w.M0:ℚ):=by exact_mod_cast hM0pos
  have hFld:Fintype.card Fld=2^192:=BF64.card_ext3
- have hFΦ':2*B*W_Phi < Fintype.card Fld:=by
+ have hFΦ':2*B*W_Phi<Fintype.card Fld:=by
   rw [hFld];exact lt_trans hFΦ (by norm_num)
- have hFaux':(4*W_Phi/wY+B)*(4*W_Phi) < Fintype.card Fld:=by
+ have hFaux':(4*W_Phi/wY+B)*(4*W_Phi)<Fintype.card Fld:=by
   rw [hFld];exact lt_trans hFaux (by norm_num)
  have hP0Z:8*(wY:ℤ)*w.slack*(w.h0+1:ℤ)^2 +
    16*(wY:ℤ)*((B6407HybridP64.A:ℤ) - wY+10000)*(w.h0+1:ℤ)+((wY:ℤ)+2)^2 ≤
@@ -212,7 +212,7 @@ private lemma arklib_alg (B H q₀ tNum tDen psi c0:ℚ) (htDen:tDen≠0):
   ((tNum*q₀*B+q₀*c0*B*tDen)/tDen):=by
  field_simp [htDen];ring
 private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
-  (hB1:1≤B) (h2wY1:1≤2*wY_) (htDen:0 < A_ - wY_):
+  (hB1:1≤B) (h2wY1:1≤2*wY_) (htDen:0<A_ - wY_):
   let tNum:ℕ:=N_ - wY_
   let tDen:ℕ:=A_ - wY_
   let psi:ℕ:=1+(2*wY_ - 1)*(2*B - 1)+2*(B - (2*wY_+1))
@@ -224,7 +224,7 @@ private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
    (q₀:ℚ)*((N_ - wY_ - 1:ℕ):ℚ)*(B:ℚ) =
   (((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  intro tNum tDen psi kHNum k0Num
- have htDenQ:(0:ℚ) < (tDen:ℚ):=by exact_mod_cast htDen
+ have htDenQ:(0:ℚ)<(tDen:ℚ):=by exact_mod_cast htDen
  have h2B1:1≤2*B:=by omega
  have hpsiQ:1+(2*(wY_:ℚ) - 1)*(2*(B:ℚ) - 1)+2*((B - (2*wY_+1):ℕ):ℚ)=(psi:ℚ):=by
   dsimp only [psi]
@@ -240,7 +240,7 @@ private lemma arklib_eq_ratio (wY_ N_ A_ B H q₀:ℕ)
  rw [hpsiQ,hkH_cast,hk0_cast]
  exact arklib_alg (B:ℚ) (H:ℚ) (q₀:ℚ) (tNum:ℚ) (tDen:ℚ) (psi:ℚ) ((N_ - wY_ - 1:ℕ):ℚ) htDenQ.ne'
 private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
-  (hB1:1≤B) (htDen:0 < A_ - wY_):
+  (hB1:1≤B) (htDen:0<A_ - wY_):
   let tNum:ℕ:=N_ - wY_
   let tDen:ℕ:=A_ - wY_
   let psi:ℕ:=1+(2*wY_ - 1)*(2*B - 1)+2*(B - (2*wY_+1))
@@ -248,7 +248,7 @@ private lemma arklib_H_le_ratio (wY_ N_ A_ B H q₀:ℕ)
   let k0Num:ℕ:=tNum*q₀*B+q₀*(N_ - wY_ - 1)*B*tDen
   (H:ℚ)≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  intro tNum tDen psi kHNum k0Num
- have htDenQ:(0:ℚ) < (tDen:ℚ):=by exact_mod_cast htDen
+ have htDenQ:(0:ℚ)<(tDen:ℚ):=by exact_mod_cast htDen
  have h1:(1:ℚ)≤((kHNum:ℕ):ℚ)/(tDen:ℚ):=by
   rw [le_div_iff₀ htDenQ,one_mul]
   have h2B_ge:1≤2*B - 1:=by omega
@@ -268,7 +268,7 @@ private lemma checkArklib_card_le
   (hP: ∀ z∈S,(P z).natDegree≤wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
   (hcard: ∀ z∈S,B6407HybridP64.A≤(Az z).card)
-  (hmatch: ∀ z∈S, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
+  (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
   let tNum:ℕ:=N - wY
   let tDen:ℕ:=B6407HybridP64.A - wY
@@ -278,7 +278,7 @@ private lemma checkArklib_card_le
   (S.card:ℚ)≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  have hark:=card_le_of_biPoly_pow u₀ u₁ q₀ hq₀pos Φ B H hΦ hB hH S P Az
   hP hcurve hcard (fun z hz i hi=> (hmatch z hz i).mp hi) hbad
- have htDen:0 < B6407HybridP64.A - wY:=by norm_num [B6407HybridP64.A,wY]
+ have htDen:0<B6407HybridP64.A - wY:=by norm_num [B6407HybridP64.A,wY]
  have h2wY1:1≤2*wY:=by norm_num [wY]
  have hark_eq:arklibBoundPowQ q₀ B H=_:=arklib_eq_ratio wY N B6407HybridP64.A B H q₀ hB1 h2wY1 htDen
  rw [hark_eq] at hark
@@ -296,7 +296,7 @@ theorem priced_labels
   (hP: ∀ z∈S,(P z).natDegree≤wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
   (hcard: ∀ z∈S,B6407HybridP64.A≤(Az z).card)
-  (hmatch: ∀ z∈S, ∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
+  (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
   (hΦgap: ∀ z∈S,
    (P64Caps.Weighted.weightedSupportDegree Φ wY:ℤ) -
@@ -394,7 +394,7 @@ theorem index_card:Fintype.card I=N:=by
  rw [BinaryIRSProfile.card_index]
  rfl
 def profileOf (sites fitted:ℕ→ℕ) (W:ℕ) (j:Fin 23):ℚ:=
- if j.val < 4 then (sites j.val:ℚ)/N
+ if j.val<4 then (sites j.val:ℚ)/N
  else if 5≤j.val∧j.val≤8 then (fitted (j.val-5):ℚ)/N
  else if j.val=22 then (W:ℚ)/wY else 0
 noncomputable def profile (k:I→ℕ) (S:Finset I) (W:ℕ):Fin 23→ℚ:=
@@ -493,14 +493,14 @@ private def order8:Fin 4 ⊕ Fin 4 ≃ Fin 8 where
  toFun:=Sum.elim (fun i=> ⟨2*i.val,by omega⟩) (fun i=> ⟨2*i.val+1,by omega⟩)
  invFun i:=if i.val % 2=0 then Sum.inl ⟨i.val/2,by omega⟩
   else Sum.inr ⟨i.val/2,by omega⟩
- left_inv:=by rintro (i|i) <;> fin_cases i <;> decide
- right_inv:=by intro i;fin_cases i <;> decide
+ left_inv:=by rintro (i|i)<;>fin_cases i<;>decide
+ right_inv:=by intro i;fin_cases i<;>decide
 private theorem block_exact (a b c A B D:R):
   Matrix.reindex order8.symm order8.symm
    (Polynomial.sylvester (quartic a b c) (quartic A B D) 4 4)=
    Matrix.fromBlocks (block a b c A B D) 0 0 (block a b c A B D):=by
  ext i j
- rcases i with i|i <;> rcases j with j|j <;> fin_cases i <;> fin_cases j <;>
+ rcases i with i|i<;>rcases j with j|j<;>fin_cases i<;>fin_cases j <;>
   norm_num [Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks,order8,
    Polynomial.sylvester,Fin.addCases,block,quartic,Matrix.of_apply,coeff_C_mul_X_pow,
    coeff_add,coeff_C,Set.mem_Icc]
@@ -707,6 +707,3 @@ theorem mapped_native_terminal_factorization {D:KerD45Data} (S:KerD45Syzygy D)
   planeMap D.ResY=lam*M^11*planeMap (D.gj 2)*U*(k*T₁)^4:=by
  rw [mapped_native_resultant S p q r M k pa qb rc keq,van]
  ring
-end ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
-end
-end

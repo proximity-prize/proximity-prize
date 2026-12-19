@@ -61,8 +61,3 @@ theorem solve48 {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
    linear_combination Q₁^2*Q₂^2*M₁*CharTwo.two_eq_zero (R:=K[X])
   rw [e,natDegree_mul (pow_ne_zero 2 dn) n,natDegree_pow,dd] at h
   lia
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

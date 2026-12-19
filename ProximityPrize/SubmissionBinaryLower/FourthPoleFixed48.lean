@@ -73,6 +73,3 @@ theorem proj_coprime (e t:K[X]) (h:BiPoly K)
  obtain ⟨U,eq⟩:=dv
  rw [sub_eq_iff_eq_add.mp eq,add_comm,mul_comm (C t)]
  exact (cop.map C).add_mul_right_right U
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

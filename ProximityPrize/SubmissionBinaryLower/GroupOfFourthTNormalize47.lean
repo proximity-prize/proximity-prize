@@ -159,7 +159,7 @@ theorem safe_from (X₀:Pin f w g P Az) (hq:q=1∨q=2) (u:p.FlatFamily) {z y x:K
  unfold excess at e ⊢
  omega
 theorem roof (X₀:Pin f w g P Az) (hq:q=1∨q=2) (u:p.FlatFamily):
-  ∃U⊆u.U,u.U.card≤ U.card+2 ∧ ∀z∈U,safe v g z:=by
+  ∃U⊆u.U,u.U.card≤ U.card+2∧∀z∈U,safe v g z:=by
  let L:=u.U.filter (fun z=>¬safe v g z)
  have k:L.card≤2:=by
   by_contra! h
@@ -212,8 +212,8 @@ noncomputable section
 namespace Anchor47
 theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
   (ok:K→ K→ Prop) [∀z y,Decidable (ok z y)]
-  (v:∀y∈L,∃V⊆L,L.card≤ V.card+M ∧ ∀z∈V,ok z y):
-  ∃z∈L,∃V⊆L,L.card≤ V.card+M ∧ ∀y∈V,ok z y:=by
+  (v:∀y∈L,∃V⊆L,L.card≤ V.card+M∧∀z∈V,ok z y):
+  ∃z∈L,∃V⊆L,L.card≤ V.card+M∧∀y∈V,ok z y:=by
  let c:=fun z=> (L.filter (fun y=>ok z y)).card
  let d:=fun y=> (L.filter (fun z=>ok z y)).card
  have eq:(∑z∈L,c z)=∑y∈L,d y:=by
@@ -234,7 +234,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
  exact ⟨z,hz,L.filter (fun y=>ok z y),Finset.filter_subset _ _,
   Nat.le_of_mul_le_mul_left e (Finset.card_pos.mpr l),fun _ h=>(Finset.mem_filter.mp h).2⟩
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4513278:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4517620:=by
  apply (natDegree_add_le _ _).trans
  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
  ·apply natDegree_mul_le.trans
@@ -278,7 +278,7 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
  rw [natDegree_mul nn (mul_ne_zero v.tn j.an),natDegree_mul v.tn j.an,locator_degree] at szl
  have lu:L⊆u.U:=sl.trans sub
  have lo (y:K) (hy:y∈L):
-   ∃W⊆L,L.card≤ W.card+44700000 ∧ ∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
+   ∃W⊆L,L.card≤ W.card+44720000∧∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
   have gh:=u.good y (lu hy)
   have xn:p.xh y≠0:=mul_ne_zero (j.hn y gh.mem) gh.rn
   have fn:graph w y≠0:=w.fn y gh.mem
@@ -288,7 +288,7 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
   have:=p.xhd gh
   have:=Anchor47.deg w y gh.mem
   exact ⟨V,st,by omega,l⟩
- obtain ⟨z,hzL,V,sv,szv,gv⟩:=Anchor47.swap L (Finset.card_pos.mp (by omega)) 44700000
+ obtain ⟨z,hzL,V,sv,szv,gv⟩:=Anchor47.swap L (Finset.card_pos.mp (by omega)) 44720000
   (fun z y=> IsCoprime (p.r z) (p.xh y*graph w y*B y)) lo
  have hz':=sl hzL
  have hz:=sub hz'
@@ -419,7 +419,7 @@ theorem hu_four (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
 theorem hprofile (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B) {y:K} (hy:y∈u.V)
   (cop:IsCoprime (p.r u.z) (graph w y)) {U l:K[X]} (hu:j.h u.z=U*l) (hc:IsCoprime (p.r u.z) l):
   let b:=liftH (x.d u.z u.hz.mem).D (u.numer y) (u.denom y)
-  b≠0 ∧ ∃M:K[X],b=p.r u.z^4*U*M∧IsCoprime M (p.r u.z):=by
+  b≠0∧∃M:K[X],b=p.r u.z^4*U*M∧IsCoprime M (p.r u.z):=by
  have n:=w.fn y (u.good y hy).mem
  change graph w y≠0 at n
  rw [formGraph p w (u.good y hy).mem] at n cop
@@ -429,8 +429,3 @@ theorem hprofile (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B) {y:K} (hy:y�
   (mul_ne_zero (pow_ne_zero 4 u.hz.rn) (pow_ne_zero 4 v.tn)) (right_ne_zero_of_mul n)),
   l*v.t^4*p.form y (w.P y) 1,by rw [hu];ring,?_⟩
  exact ((hc.mul_right ch.rt.pow_right).mul_right cop.of_mul_right_right).symm
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

@@ -53,4 +53,3 @@ noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
  right_inv a:=by
   obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
   rfl
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree

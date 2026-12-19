@@ -23,13 +23,13 @@ private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (hx:kind.threeCredit=1):
   n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
  apply pr.originY1
- cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
+ cases kind<;>simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
 private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (hg:n.secondNumerator=0) (he:n.finalSource=1):
   n.secondNumerator-n.firstDirection≤2*n.terminalDenominator+n.finalSource:=by
  obtain ⟨wf,hr,src,hw,_,_⟩:=wall1_caseA_bounds pr hg
  have hi:kind.lowAllowance=0:=by
-  have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind <;> decide
+  have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
   rcases hh with h|h
   ·exact h
   exact (by have:=src h;omega)
@@ -40,9 +40,9 @@ theorem evenReal48 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
   (s:AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
    (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
   (p0:P=8∨16≤ P)
-  (hg:P ∣ n.secondNumerator)
+  (hg:P∣n.secondNumerator)
   (hc:c=n.secondNumerator - P*((n.secondNumerator/P)%2))
-  (hp:P ∣ 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+  (hp:P∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
    (n.secondNumerator-n.firstDirection))):
   AstraLog6430.EvenReal48 P kind.lowAllowance b kind.threeCredit n.determinantRoot
    (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
@@ -66,4 +66,3 @@ theorem evenReal48 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
  have h4:=s.ii
  have h5:=src h
  clear * - h1 h2 h3 h4 h5 hv;omega
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

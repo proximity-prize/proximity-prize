@@ -241,6 +241,3 @@ theorem reduced_coprime (a:K[X]) (an:a≠0):
     rw [←mul_assoc,←mul_assoc,fact,gd]
   _=g:=(EuclideanDomain.gcd_eq_gcd_ab _ _).symm
   _=_:=(mul_one _).symm
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-end
-end

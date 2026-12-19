@@ -54,4 +54,3 @@ theorem negative_pole48 (data:A.TerminalData B r) (x:L) (m:ℤ)
  rcases min_le_iff.mp hm with q|q
  ·left;omega
  exact Or.inr q
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

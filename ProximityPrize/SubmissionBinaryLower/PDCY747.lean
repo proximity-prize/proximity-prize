@@ -63,5 +63,3 @@ theorem y7regular {t:F} (hc:Coordinate d t) (ht:t≠0)
  dsimp only
  rw [clear7 s u d J e un hu]
  exact ((den.power 2 (by decide)).mul z1).weaken (by decide)
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

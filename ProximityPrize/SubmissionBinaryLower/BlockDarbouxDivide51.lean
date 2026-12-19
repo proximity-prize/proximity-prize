@@ -224,11 +224,11 @@ def near (u:Γ) (v:Γ):ℝ:=if 0< p.d u v then 1 else 0
 def count (u:Γ) (β:F→Γ):ℝ:=∑ l,p.near u (β l)
 theorem residue {u z v:Γ} (l:0< p.d u z) (r:0< p.d v z):
   0< p.d u v:=
- (lt_min l ((p.sym v z) ▸ r:0 < p.d z v)).trans_le (p.tree u z v)
+ (lt_min l ((p.sym v z) ▸ r:0<p.d z v)).trans_le (p.tree u z v)
 def asks (q:I→ℝ) (u:Γ) (b:ℝ) (β:F→Γ):Prop:=
  ∀i,0< p.d u (y i)→q i≤b + ∑ l,p.d (y i) (β l)
 def basal (q:I→ℝ) (β:F→Γ):Prop:=
- ∀ u, ∃β':F→Γ,p.asks y q u 0 β'∧p.count u β'≤ p.count u β
+ ∀ u,∃β':F→Γ,p.asks y q u 0 β'∧p.count u β'≤ p.count u β
 def hit (q:I→ℝ) (u:Γ) (price:ℝ) (F:Type) [Fintype F]:Prop:=
  ∃ (b:ℝ) (β:F→Γ),0≤ b∧p.asks y q u b β∧b+∑l,p.d u (β l)≤ price
 theorem absorb {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
@@ -243,7 +243,7 @@ theorem absorb {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
    intro i _
    rcases (vn i).eq_or_lt with qi|qi
    ·simp [←qi]
-   have positive:0 < p.d a (y i):=by
+   have positive:0<p.d a (y i):=by
     rw [p.sym,←ve]
     exact lt_of_lt_of_le (mul_pos (p.self _) qi) (Finset.single_le_sum
      (f:=fun j=>p.d (y i) (y j)*v j) (fun j _=>mul_nonneg (p.nn _ _) (vn j))
@@ -321,7 +321,7 @@ theorem absorbAny {q v:I→ℝ} {β:F→Γ}
   ·rename_i ht
    obtain ⟨i,hi,lt⟩:=ht
    rw [if_pos (show ∃i∈T,0< p.d (y i) (β l) from ⟨i,ss.1 hi,lt⟩)]
-  ·split <;> norm_num
+  ·split<;>norm_num
 theorem absorbZero {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
   ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
     ∑i,q i*v i≤(Fintype.card F:ℝ):=by
@@ -331,7 +331,7 @@ theorem absorbZero {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
  apply Finset.sum_le_sum
  intro i _
  unfold around
- split <;> norm_num
+ split<;>norm_num
 theorem project (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
   (ae:∀i,a i=u+∑j,p.d (y i) (α j))
   (hf:∀j,p.hit y q (α j) (price j) F)
@@ -384,7 +384,7 @@ theorem bill {D:I→ I→ℝ} {a k:I→ℝ} {b res:ℝ}
  let c:I→ℝ:=fun i=>4*v i-s
  have act (i:I):(∑j,D i j*c j)=4*a i-s*(∑j,D i j):=by
   simp only [←a₀ i,potential,c,mul_sub,Finset.sum_sub_distrib,Finset.mul_sum]
-  congr 1 <;> apply Finset.sum_congr rfl <;> intros <;> ring
+  congr 1<;>apply Finset.sum_congr rfl<;>intros<;>ring
  have av:(∑i,v i*(∑j,D i j))=∑i,a i:=by
   simp only [Finset.mul_sum]
   rw [Finset.sum_comm]
@@ -397,7 +397,7 @@ theorem bill {D:I→ I→ℝ} {a k:I→ℝ} {b res:ℝ}
  have e:(2*(∑i,c i*k i)+∑i,c i*(∑j,D i j*c j)) =
    8*(∑i,(2*a i+k i)*v i)+s^2*(∑i,∑j,D i j)-2*s*(∑i,(4*a i+k i))
     -4*s*((∑i,v i*(∑j,D i j))-(∑i,a i)):=by
-  simp only [act,←Finset.sum_sub_distrib,Finset.mul_sum, ←Finset.sum_add_distrib]
+  simp only [act,←Finset.sum_sub_distrib,Finset.mul_sum,←Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i _
   simp only [c,←Finset.mul_sum]
@@ -437,7 +437,7 @@ theorem absorbPlus {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
    intro i _
    rcases (vn i).eq_or_lt with qi|qi
    ·simp [←qi]
-   have positive:0 < p.d a (y i):=by
+   have positive:0<p.d a (y i):=by
     rw [p.sym,←ve]
     exact lt_of_lt_of_le (mul_pos (p.self _) qi) (Finset.single_le_sum
      (f:=fun j=>p.d (y i) (y j)*v j) (fun j _=>mul_nonneg (p.nn _ _) (vn j))
@@ -460,7 +460,7 @@ theorem absorbZeroPlus {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
  apply Finset.sum_le_sum
  intro i _
  unfold around
- split <;> norm_num
+ split<;>norm_num
 theorem projectPlus (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
   (ae:∀i,a i=u+∑j,p.d (y i) (α j))
   (hf:∀j,p.hit y q (α j) (price j) F)
@@ -514,6 +514,3 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

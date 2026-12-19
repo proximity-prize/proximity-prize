@@ -49,5 +49,3 @@ open scoped Classical BigOperators
 set_option maxHeartbeats 1600000
 local notation (priority := high) "X" => Polynomial.X
 variable {R:Type*} [CommRing R] [IsDomain R] [CharP R 2]
-end ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil
-end

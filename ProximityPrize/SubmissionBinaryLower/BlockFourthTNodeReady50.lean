@@ -32,7 +32,7 @@ theorem res_power50 (t h A B F l m n H L₀:K[X]) (tn:t≠0) (ht:h∣t)
   let c:=h*F
   let M:=mix a b c l (t*m) (t^3*n)
   let L₁:=base a b c
-  t^19*h^6 ∣ a*M^2+b*M*L₁+c*L₁^2:=by
+  t^19*h^6∣a*M^2+b*M*L₁+c*L₁^2:=by
  dsimp only
  rw [mix_pow,base_pow]
  have hn:=ne_zero_of_dvd_ne_zero tn ht
@@ -123,8 +123,3 @@ theorem nodesReady50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v
     Nonempty (Node50 (x.d u.z u.hz.mem).D v.t (X-C (BinaryIRSProfile.domain i))):=by
  intro i hk ht
  exact u.nodeInput x hq rt pa tp i (by rwa [←(x.d u.z u.hz.mem).orders]) ht
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

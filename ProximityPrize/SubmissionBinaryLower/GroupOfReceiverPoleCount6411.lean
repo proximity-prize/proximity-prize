@@ -16,28 +16,28 @@ set_option maxHeartbeats 1500000
 set_option linter.unusedSimpArgs false
 private theorem fourth_add (a b:K):(a+b)^4=a^4+b^4:=by
  rw [show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,
-  ← pow_mul, ← pow_mul]
-private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4572426)
-  (ha:a.natDegree≤378126) (hb:b.natDegree≤378126):(C l*c*a*b).natDegree≤5328678:=by
+  ← pow_mul,← pow_mul]
+private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4573926)
+  (ha:a.natDegree≤379626) (hb:b.natDegree≤379626):(C l*c*a*b).natDegree≤5333178:=by
  have t:=natDegree_mul_le (p:=C l*c*a) (q:=b)
  have u:=natDegree_mul_le (p:=C l*c) (q:=a)
  have v:=natDegree_C_mul_le l c
  omega
 private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
-  (degA:A.natDegree≤4572426) (degB:B.natDegree≤4572426) (degC:C₀.natDegree≤4572426)
-  (dega:a.natDegree≤378126) (degb:b.natDegree≤378126) (degc:c.natDegree≤378126)
-  (T:Finset I) (many:5328678<3*T.card)
-  (atSite:∀ i∈T, ∃ y₀ y₁ y₂:K,
-   (X-C (BinaryIRSProfile.domain i))^3 ∣ A+a*C y₀ ∧
-   (X-C (BinaryIRSProfile.domain i))^3 ∣ B+b*C y₁ ∧
-   (X-C (BinaryIRSProfile.domain i))^3 ∣ C₀+c*C y₂∧l*y₀+m*y₁+n*y₂=0):
+  (degA:A.natDegree≤4573926) (degB:B.natDegree≤4573926) (degC:C₀.natDegree≤4573926)
+  (dega:a.natDegree≤379626) (degb:b.natDegree≤379626) (degc:c.natDegree≤379626)
+  (T:Finset I) (many:5333178<3*T.card)
+  (atSite:∀ i∈T,∃ y₀ y₁ y₂:K,
+   (X-C (BinaryIRSProfile.domain i))^3∣A+a*C y₀ ∧
+   (X-C (BinaryIRSProfile.domain i))^3∣B+b*C y₁ ∧
+   (X-C (BinaryIRSProfile.domain i))^3∣C₀+c*C y₂∧l*y₀+m*y₁+n*y₂=0):
   C l*A*b*c+C m*B*c*a+C n*C₀*a*b=0:=by
  let Q:=C l*A*b*c+C m*B*c*a+C n*C₀*a*b
- have deg:Q.natDegree≤5328678:=
+ have deg:Q.natDegree≤5333178:=
   (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
    (max_le (term_bound l A b c degA degb degc) (term_bound m B c a degB degc dega)))
     (term_bound n C₀ a b degC dega degb))
- have van (i:I) (hi:i∈T):(X-C (BinaryIRSProfile.domain i))^3 ∣ Q:=by
+ have van (i:I) (hi:i∈T):(X-C (BinaryIRSProfile.domain i))^3∣Q:=by
   obtain ⟨u,v,w,du,dv,dw,zero⟩:=atSite i hi
   have z:=congrArg (fun k:K=> (C k:K[X])) zero
   simp only [map_add,map_mul,map_zero] at z
@@ -53,8 +53,8 @@ private theorem determinant_zero (A B C₀ a b c:K[X]) (l m n:K)
   Q bad (fun _=> 3) van
  have exactCount:T.card*3≤ Q.natDegree:=by simpa using h
  omega
-private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5621000):
-  (D.gj 0).natDegree≤4572426∧(D.gj 2).natDegree≤378126:=by
+private theorem source_degrees (D:KerD45Data) (hi:D.W_F≤5622500):
+  (D.gj 0).natDegree≤4573926∧(D.gj 2).natDegree≤379626:=by
  have c:=D.natDegree_gj_le 0
  have a:=D.natDegree_gj_le 2
  change (D.gj 0).natDegree≤ D.W_F+1-1048575 at c
@@ -67,14 +67,14 @@ private theorem high_count {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
  ·apply congrArg Finset.card
   ext i
   simp only [Finset.mem_union,Finset.mem_filter]
-  by_cases hi:i∈T <;> simp only [hi,false_and,true_and,or_self] <;> omega
+  by_cases hi:i∈T<;>simp only [hi,false_and,true_and,or_self]<;>omega
  ·apply Finset.disjoint_left.mpr
   intro i x y
   have a:=(Finset.mem_filter.mp x).2
   have b:=(Finset.mem_filter.mp y).2
   omega
 private theorem local_cube {D:KerD45Data} (mid:D.gj 1=0) (i:I) (hi:2≤ D.k i):
-  (X-C (BinaryIRSProfile.domain i))^3 ∣ D.gj 0+D.gj 2*C ((D.y i)^4):=by
+  (X-C (BinaryIRSProfile.domain i))^3∣D.gj 0+D.gj 2*C ((D.y i)^4):=by
  have h:=native_receiver_power D mid i
  rw [add_comm,←map_pow] at h
  exact (pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans h
@@ -93,17 +93,17 @@ theorem zero_middle_seed_secant6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u�
   unfold T KerD45Data.n2 KerD45Data.n3
   exact high_count Finset.univ d₀.D.k
  have plane:=(native_representative_beta_gates d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<480221 at plane
+ change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<482481 at plane
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have lo:=d₀.D.hWF_lo
  change 5242875≤ d₀.D.W_F+1 at lo
- have many:5328678<3*T.card:=by omega
+ have many:5333178<3*T.card:=by omega
  have hz:=d₀.generic_middle_zero clean mid
  have m₁:d₁.D.gj 1=0:=by rw [d₁.middle_specialization,hz,Polynomial.map_zero]
  have m₂:d₂.D.gj 1=0:=by rw [d₂.middle_specialization,hz,Polynomial.map_zero]
  have b₀:=source_degrees d₀.D low.degreeHi
- have cap:f.WF≤5621000:=d₀.weight ▸ low.degreeHi
+ have cap:f.WF≤5622500:=d₀.weight ▸ low.degreeHi
  have b₁:=source_degrees d₁.D (d₁.weight.trans_le cap)
  have b₂:=source_degrees d₂.D (d₂.weight.trans_le cap)
  apply determinant_zero _ _ _ _ _ _ _ _ _ b₀.1 b₁.1 b₂.1 b₀.2 b₁.2 b₂.2 T many
@@ -196,7 +196,7 @@ private theorem countHigh {A:Type*} [DecidableEq A] (T:Finset A) (k:A→ℕ):
  ·apply congrArg Finset.card
   ext i
   simp only [Finset.mem_union,Finset.mem_filter]
-  by_cases hi:i∈T <;> simp only [hi,false_and,true_and,or_self] <;> omega
+  by_cases hi:i∈T<;>simp only [hi,false_and,true_and,or_self]<;>omega
  ·apply Finset.disjoint_left.mpr
   intro i x y
   have a:=(Finset.mem_filter.mp x).2
@@ -218,7 +218,7 @@ theorem receiver_at_seed {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   unfold KerD45Data.n2 KerD45Data.n3
   exact countHigh _ _
  have plane:=(native_representative_beta_gates d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<480221 at plane
+ change d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<482481 at plane
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have wf:d.D.W_F=d₀.D.W_F:=d.weight.trans d₀.weight.symm
@@ -246,8 +246,8 @@ variable {F T:Type*} [Field F] [Field T]
 /-- A common X-divisor observed on enough labels persists at every label, including exceptional labels. -/
 theorem divisor_interpolate (ι:F →+* T) (A:F[X][X]) (g:T[X]) (s:Finset F)
   (short: ∀ n:ℕ,(A.coeff n).natDegree< s.card)
-  (good: ∀ z∈s,g ∣ (A.map (evalRingHom z)).map ι) (t:F):
-  g ∣ (A.map (evalRingHom t)).map ι:=by
+  (good: ∀ z∈s,g∣(A.map (evalRingHom z)).map ι) (t:F):
+  g∣(A.map (evalRingHom t)).map ι:=by
  classical
  have interp (n:ℕ):=Lagrange.eq_interpolate (s:=s) (v:=id) (f:=A.coeff n)
   (Function.injective_id.injOn) ((degree_le_natDegree).trans_lt (by exact_mod_cast short n))
@@ -307,8 +307,8 @@ with the seed an indeterminate over L. -/
 theorem generic_divisor_interpolate6411 {F L:Type*} [Field F] [Field L]
   (ι:F→+*L) (A:F[X][X]) (g:L[X]) (s:Finset F)
   (short: ∀ i:ℕ,(A.coeff i).natDegree< s.card)
-  (good: ∀ z∈s,g ∣ (A.map (evalRingHom z)).map ι):
-  g.map (C:L→+*L[X]) ∣ A.map (Polynomial.mapRingHom ι):=by
+  (good: ∀ z∈s,g∣(A.map (evalRingHom z)).map ι):
+  g.map (C:L→+*L[X])∣A.map (Polynomial.mapRingHom ι):=by
  classical
  let B (z:F):=((A.map (evalRingHom z)).map ι).map (C:L→+*L[X])
  let w (z:F):=(Lagrange.basis s id z).map ι
@@ -407,6 +407,3 @@ theorem receiver_odd_exterior_pole (a c N b d u:L[X]) (μ x:L) (hn:μ≠0)
   rw [rootMultiplicity_eq_zero none] at count
   omega
  ·omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

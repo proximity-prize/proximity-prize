@@ -30,7 +30,7 @@ theorem Frame.reduce52 (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
   (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
   (drop:readVec η 5 w (l^(2^i))=0)
   (u:ℕ) (off:Offset52 S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m < v → ¬P∣m ∧ ¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
   Offset52 S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw [eq,f.jet_deg dt le]) pos gap
@@ -58,7 +58,7 @@ theorem Frame.finish52 (f:Frame S P D h l p) {d c v:ℕ}
   have eq:readVec η 5 w g=readVec η 5 w 0:=by
    apply read_agree
    intro i lo hi
-   have m:(2:ℕ)^i < P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
+   have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
    have ll:32≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
@@ -81,13 +81,13 @@ theorem Frame.finish52 (f:Frame S P D h l p) {d c v:ℕ}
   have id:S.J*E+S.e*q=S.e*H+p*E:=by unfold H;rw [f.ej];ring
   have dl:(S.e*H).natDegree=d+r*(P*d)+T:=by
    rw [natDegree_mul f.en hn,hd,ed,de,add_assoc]
-  have lt:(p*E).natDegree < (S.e*H).natDegree:=
+  have lt:(p*E).natDegree<(S.e*H).natDegree:=
    natDegree_mul_le.trans_lt (by rw [dl,de];omega)
   rw [id,natDegree_add_eq_left_of_natDegree_lt lt,dl]
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw [ht,natDegree_zero] at top;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw [natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
-theorem Offset52.skip {u v:ℕ} (a:Offset52 S P r h η w u) (k:ℕ) (lt:u < v)
-  (gap: ∀ i:ℕ,k < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+theorem Offset52.skip {u v:ℕ} (a:Offset52 S P r h η w u) (k:ℕ) (lt:u<v)
+  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
   Offset52 S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -95,25 +95,25 @@ end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 private def vec6:List BF64:=[elt 9189679522729037190,elt 9095027375779743277,elt 3835939462963569642]
-private theorem hi6 : readVec η 5 vec6 (linear η high6)=1:=by
+private theorem hi6:readVec η 5 vec6 (linear η high6)=1:=by
  rw [read_linear,show dot 5 vec6 high6=1 by decide +kernel,map_one]
-private theorem lo6_0 : readVec η 5 vec6 ((linear η low6)^(2^0))=0:=by
+private theorem lo6_0:readVec η 5 vec6 ((linear η low6)^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 5 vec6 (shift 0 low6)=0 by decide +kernel,map_zero]
-private theorem lo6_1 : readVec η 5 vec6 ((linear η low6)^(2^1))=0:=by
+private theorem lo6_1:readVec η 5 vec6 ((linear η low6)^(2^1))=0:=by
  rw [linear_shift,read_linear,show dot 5 vec6 (shift 1 low6)=0 by decide +kernel,map_zero]
 private def bigVec6:List BF64:=[elt 1337159863974963634,elt 16724387586854035051]
-private theorem bigHi6 : readVec η 6 bigVec6 (linear η high6)=1:=by
+private theorem bigHi6:readVec η 6 bigVec6 (linear η high6)=1:=by
  rw [read_linear,show dot 6 bigVec6 high6=1 by decide +kernel,map_one]
-private theorem bigLo6_0 : readVec η 6 bigVec6 ((linear η low6)^(2^0))=0:=by
+private theorem bigLo6_0:readVec η 6 bigVec6 ((linear η low6)^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 6 bigVec6 (shift 0 low6)=0 by decide +kernel,map_zero]
 private def vec7:List BF64:=[elt 1023422884874218265,elt 9407229660284169416,elt 7806951999081927768,elt 2382128017496103213]
-private theorem hi7 : readVec η 5 vec7 (linear η high7)=1:=by
+private theorem hi7:readVec η 5 vec7 (linear η high7)=1:=by
  rw [read_linear,show dot 5 vec7 high7=1 by decide +kernel,map_one]
-private theorem lo7_0 : readVec η 5 vec7 ((linear η low7)^(2^0))=0:=by
+private theorem lo7_0:readVec η 5 vec7 ((linear η low7)^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 5 vec7 (shift 0 low7)=0 by decide +kernel,map_zero]
-private theorem lo7_1 : readVec η 5 vec7 ((linear η low7)^(2^1))=0:=by
+private theorem lo7_1:readVec η 5 vec7 ((linear η low7)^(2^1))=0:=by
  rw [linear_shift,read_linear,show dot 5 vec7 (shift 1 low7)=0 by decide +kernel,map_zero]
-private theorem lo7_2 : readVec η 5 vec7 ((linear η low7)^(2^2))=0:=by
+private theorem lo7_2:readVec η 5 vec7 ((linear η low7)^(2^2))=0:=by
  rw [linear_shift,read_linear,show dot 5 vec7 (shift 2 low7)=0 by decide +kernel,map_zero]
 theorem step6 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<32)
@@ -166,8 +166,8 @@ private theorem digit52 {x y u v n:ℕ} (a:u<n) (b:v<n)
  exact ⟨e,by omega⟩
 private theorem sep52 {m n l k D T V:ℕ}
   (s₁:k<V) (s₂:l*V+k<T) (s₃:n*T+l*V+k<D):
-  Function.Injective (fun z : Fin (m+1) × Fin (n+1) × Fin (l+1) × Fin (k+1) =>
-   z.1.val*D + z.2.1.val*T + z.2.2.1.val*V + z.2.2.2.val):=by
+  Function.Injective (fun z:Fin (m+1) × Fin (n+1) × Fin (l+1) × Fin (k+1) =>
+   z.1.val*D+z.2.1.val*T+z.2.2.1.val*V+z.2.2.2.val):=by
  rintro ⟨i,j,a,x⟩ ⟨i',j',a',x'⟩ eq
  dsimp only at eq
  have ha:=Nat.mul_le_mul_right V (show a.val≤l by omega)
@@ -178,7 +178,7 @@ private theorem sep52 {m n l k D T V:ℕ}
  obtain ⟨ei,ej⟩:=digit52 (by omega) (by omega) eq
  obtain ⟨ej,ea⟩:=digit52 (by omega) (by omega) ej
  obtain ⟨ea,ex⟩:=digit52 (by omega) (by omega) ea
- ext <;> dsimp only <;> omega
+ ext<;>dsimp only<;>omega
 theorem price64mid (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   (limit:S.U.natDegree≤6528):Cut S ((3*S.U.natDegree+11880-64*S.e.natDegree)/6):=by
  have t:=f.top
@@ -189,7 +189,7 @@ theorem price64mid (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt4:S.U.natDegree=256*S.e.natDegree+4096
@@ -209,8 +209,8 @@ theorem price64mid (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  let t₀:=S.U.natDegree-256*S.e.natDegree
@@ -224,8 +224,8 @@ theorem price64mid (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   dsimp only at eq
   have hj:j.val=0∨j.val=1∨j.val=2:=by omega
   have hj':j'.val=0∨j'.val=1∨j'.val=2:=by omega
-  rcases hj with hj|hj|hj <;> rcases hj' with hj'|hj'|hj' <;>
-   simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj|hj<;>rcases hj' with hj'|hj'|hj' <;>
+   simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem price64big (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
@@ -238,7 +238,7 @@ theorem price64big (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt8:S.U.natDegree=256*S.e.natDegree+8192
@@ -254,8 +254,8 @@ theorem price64big (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  let t₀:=S.U.natDegree-256*S.e.natDegree
@@ -269,8 +269,8 @@ theorem price64big (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 local notation "Lo" => (linear η low7)
@@ -372,8 +372,8 @@ private theorem step7_1024 (f:Frame S 512 4096 Hi Lo p)
   intro m lo hi
   exact ⟨by omega,power_gap 10 m lo (by omega)⟩))
 theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
-  (level:S.U.natDegree≤4352 ∧ S.U.natDegree+680≤2*M+1 ∨
-    4608≤S.U.natDegree ∧ S.U.natDegree<5376 ∧ S.U.natDegree+520≤2*M+1):Cut S M:=by
+  (level:S.U.natDegree≤4352∧S.U.natDegree+680≤2*M+1 ∨
+    4608≤S.U.natDegree∧S.U.natDegree<5376∧S.U.natDegree+520≤2*M+1):Cut S M:=by
  have t:=f.top
  by_cases dt256:S.U.natDegree=512*S.e.natDegree+256
  ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤18:=by omega
@@ -382,7 +382,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt512:S.U.natDegree=512*S.e.natDegree+512
@@ -392,7 +392,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt1024:S.U.natDegree=512*S.e.natDegree+1024
@@ -406,8 +406,8 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
     dsimp only at eq
     have hk:k.val=0∨k.val=1:=by omega
     have hk':k'.val=0∨k'.val=1:=by omega
-    rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-     simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+    rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+     simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
    ·omega
    ·decide
   by_cases one:S.e.natDegree=1
@@ -417,7 +417,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
     (by rw [f.len];decide)
    ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
-    ext <;> dsimp only <;> omega
+    ext<;>dsimp only<;>omega
    ·omega
    ·decide
   have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤18:=by omega
@@ -426,7 +426,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt1536:S.U.natDegree=512*S.e.natDegree+1536
@@ -436,7 +436,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt2048:S.U.natDegree=512*S.e.natDegree+2048
@@ -447,7 +447,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
     (by rw [f.len];decide)
    ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
-    ext <;> dsimp only <;> omega
+    ext<;>dsimp only<;>omega
    ·omega
    ·decide
   have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by omega
@@ -462,8 +462,8 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt2560:S.U.natDegree=512*S.e.natDegree+2560
@@ -473,7 +473,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt3072:S.U.natDegree=512*S.e.natDegree+3072
@@ -483,7 +483,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt3584:S.U.natDegree=512*S.e.natDegree+3584
@@ -493,7 +493,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt4096:S.U.natDegree=512*S.e.natDegree+4096
@@ -509,8 +509,8 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases dt4608:S.U.natDegree=512*S.e.natDegree+4608
@@ -520,7 +520,7 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  have dt5120:S.U.natDegree=512*S.e.natDegree+5120:=by omega
@@ -530,9 +530,6 @@ theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

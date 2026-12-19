@@ -146,6 +146,3 @@ structure T4BBranch where
  odeCase:Nat
  deriving Repr,DecidableEq
 /-! ### Part 3: Bin-level bucket-ladder checker (`checkT4Bin`) -/
-end B6402T4Rows
-end ProximityPrize.SubmissionBinaryLower
-end

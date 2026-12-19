@@ -11,7 +11,7 @@ theorem exists_outside_bad {K U E Z C:Type*} [Field K]
   (rows:U →ₗ[K] E) (source:U →ₗ[K] Z) (bad:Submodule K Z)
   (cofactors:bad →ₗ[K] C) (hinj:Function.Injective cofactors)
   (unique: ∀ u,rows u=0→source u=0→u=0)
-  (surplus:Module.finrank K E+Module.finrank K C < Module.finrank K U):
+  (surplus:Module.finrank K E+Module.finrank K C<Module.finrank K U):
   ∃ u:U,rows u=0∧source u∉bad:=by
  have dim:=LinearMap.finrank_le_finrank_of_injective hinj
  obtain ⟨u,rowsZero,notRange⟩:=B6402QuotientDimension.exists_outside_multiples rows source
@@ -19,4 +19,3 @@ theorem exists_outside_bad {K U E Z C:Type*} [Field K]
  refine ⟨u,rowsZero,?_⟩
  intro hu
  exact notRange ⟨⟨source u,hu⟩,rfl⟩
-end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback

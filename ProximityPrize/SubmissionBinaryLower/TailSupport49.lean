@@ -111,4 +111,3 @@ theorem shifted_source49 {w W s q T:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegre
   have hh:=B6402Moments.global_grade_le w W s hw e
   unfold grade at hh;omega
  exact (h wt wy j).mono (by omega) le_rfl le_rfl
-end ProximityPrize.SubmissionBinaryLower.B6402LocalInput

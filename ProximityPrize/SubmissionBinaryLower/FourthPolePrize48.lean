@@ -52,6 +52,3 @@ theorem prize [Fintype K] (s J top d b q:ℕ) (G:ContactPoly (Polynomial K)) (Q:
    eq p.tm.ne_zero hV fit unit onF
  ·intro i hi
   exact dvd_mul_of_dvd_left (pow_dvd_pow_of_dvd (p.te i hi) _) _
-end FixedData
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

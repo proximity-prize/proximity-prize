@@ -56,6 +56,3 @@ theorem bridge {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
  rw [x.a _ u.hz.mem] at a
  exact ⟨hy.good.rn,dr,v.tn,mul_ne_zero u.hz.rn v.tn,hy.st,hy.sr.mul_right hy.st,
   z.of_mul_right_left,clean,a,x.chart _ _,u.hbridge x hy.mem,u.fbridge x hy.mem⟩
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

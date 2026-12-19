@@ -22,9 +22,9 @@ open scoped Classical BigOperators
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_early53 (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hv:0≤ n₃) (he:0≤ E) (hz:0≤ tau)
-  (plane:t+2*(n₀+n₁)≤480220) (ec:E+3*n₃≤201800)
-  (tight42:1000*t+1317*(n₀+n₁)≤305140000+1142*n₃) (upper:t≤378126) (ht:tau≤ t)
-  (row:281040*1000000≤1000000*t+2418287*n₀+1209023*n₁ - 1110541*n₃ - 74512*tau+28636*E):
+  (plane:t+2*(n₀+n₁)≤482480) (ec:E+3*n₃≤205379)
+  (tight42:1000*t+1317*(n₀+n₁)≤305860000+1142*n₃) (upper:t≤379626) (ht:tau≤ t)
+  (row:281661*1000000≤1000000*t+2416731*n₀+1208247*n₁ - 1107785*n₃ - 74464*tau+33279*E):
   AffinePassH41 q t n₀ n₁ n₃ E tau:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight
@@ -67,14 +67,14 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 private theorem early_row48 (t a b v e τ:ℤ)
   (an:0≤ a) (bn:0≤ b) (vn:0≤ v) (d:τ≤ t)
-  (pe:0≤ e) (tg:131620 < e+v) (up:2097163+11*v≤7*t+8*(a+b)):
-  281040*1000000≤1000000*t+2418287*a+1209023*b - 1110541*v - 74512*τ+28636*e:=by
+  (pe:0≤ e) (tg:131620<e+v) (up:2097163+11*v≤7*t+8*(a+b)):
+  281661*1000000≤1000000*t+2416731*a+1208247*b - 1107785*v - 74464*τ+33279*e:=by
  linarith
 theorem early_tail48 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤480220)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤305140000+1142*count f.k 3)
+  (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤482480)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤305860000+1142*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<65601)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<66601)
   (cap: ∀ i,f.k i≤3)
   (up:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1))
   (many: ¬ (exceptionalCount f+count f.k 3≤131620)):
@@ -98,4 +98,3 @@ theorem early_tail48 (hq:q=1∨q=2) (window:ResidualWindow f)
   B6447Tail.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap pass
  refine ⟨E',n,parts,bill,sub,cov,tickets,tot.trans ?_⟩
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

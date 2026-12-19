@@ -22,7 +22,7 @@ section Order
 variable {K:Type*} [CommSemiring K]
 /-- The order (least total degree of a monomial `U^a V^b`) of `f` is at least `k`. -/
 def OrdAtLeast (k:ℕ) (f:Polynomial (Polynomial K)):Prop:=
- ∀ a b,a+b < k→(f.coeff b).coeff a=0
+ ∀ a b,a+b<k→(f.coeff b).coeff a=0
 /-- Superadditivity of the order. -/
 theorem ordAtLeast_mul {k l:ℕ} {f g:Polynomial (Polynomial K)} (hf:OrdAtLeast k f)
   (hg:OrdAtLeast l g):OrdAtLeast (k+l) (f*g):=by
@@ -32,7 +32,7 @@ theorem ordAtLeast_mul {k l:ℕ} {f g:Polynomial (Polynomial K)} (hf:OrdAtLeast 
  rw [coeff_mul]
  refine Finset.sum_eq_zero fun aa haa=> ?_
  simp only [Finset.HasAntidiagonal.mem_antidiagonal] at hij haa
- by_cases h1:aa.1+ij.1 < k
+ by_cases h1:aa.1+ij.1<k
  ·rw [hf _ _ h1,zero_mul]
  ·rw [hg _ _ (by omega),mul_zero]
 end Order
@@ -105,27 +105,27 @@ lemma c3_cut (T:Finset (ℕ × ℕ × ℕ)) (R:Tri) (a b l:ℕ):
   c3 (cut T R) a b l=if (a,b,l)∈T then c3 R a b l else 0:=by
  classical
  rw [cut,LinearMap.comp_apply,c3_comb3]
- split_ifs <;> rfl
+ split_ifs<;>rfl
 lemma cut_mem (T:Finset (ℕ × ℕ × ℕ)) (R:Tri):cut T R∈supp T:=
  comb3_mem_supp T (extr3 T R)
 lemma U_pow_dvd_iff (s:ℕ) (R:Tri):
-  U^s ∣ R ↔ ∀ a b,a < s→(R.coeff b).coeff a=0:=by
- rw [U, ← Polynomial.C_pow,Polynomial.C_dvd_iff_dvd_coeff]
+  U^s∣R↔∀ a b,a<s→(R.coeff b).coeff a=0:=by
+ rw [U,← Polynomial.C_pow,Polynomial.C_dvd_iff_dvd_coeff]
  constructor
  ·intro h a b ha
   exact Polynomial.X_pow_dvd_iff.mp (h b) a ha
  ·intro h b
   exact Polynomial.X_pow_dvd_iff.mpr (fun a ha=> h a b ha)
 lemma eq_zero_of_U_pow_dvd (s:ℕ) (T:Finset (ℕ × ℕ × ℕ)) (R:Tri)
-  (hT: ∀ p∈T,p.1 < s) (hR:R∈supp T) (hd:U^s ∣ R):R=0:=by
+  (hT: ∀ p∈T,p.1<s) (hR:R∈supp T) (hd:U^s∣R):R=0:=by
  ext b a l
- by_cases ha:a < s
+ by_cases ha:a<s
  ·have hz:=(U_pow_dvd_iff s R).mp hd a b ha
   simp [hz]
  ·exact hR a b l (fun hp=> ha (hT _ hp))
 lemma U_pow_dvd_sub_cut (s:ℕ) (T:Finset (ℕ × ℕ × ℕ)) (R:Tri)
-  (hcover: ∀ a b l,a < s→c3 R a b l≠0→(a,b,l)∈T):
-  U^s ∣ R - cut T R:=by
+  (hcover: ∀ a b l,a<s→c3 R a b l≠0→(a,b,l)∈T):
+  U^s∣R - cut T R:=by
  classical
  apply (U_pow_dvd_iff s _).mpr
  intro a b ha
@@ -143,7 +143,7 @@ lemma U_pow_dvd_sub_cut (s:ℕ) (T:Finset (ℕ × ℕ × ℕ)) (R:Tri)
 lemma prime_U:Prime (U:Tri):=
  Polynomial.prime_C_iff.mpr Polynomial.prime_X
 lemma not_U_dvd (S:Tri)
-  (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0): ¬ U ∣ S:=by
+  (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0): ¬ U∣S:=by
  intro hd
  apply hS
  refine Polynomial.ext_iff.2 fun b=> ?_
@@ -159,9 +159,9 @@ lemma multipleMap_val (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)) (G:supp (F:=F) 
   (multipleMap S BT MT G).1=cut BT (S*G.1):=rfl
 theorem multipleMap_injective (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
   (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
-  (hMT: ∀ p∈MT,p.1 < s)
-  (hcover: ∀ G∈supp (F:=F) MT, ∀ a b l,
-   a < s→c3 (S*G) a b l≠0→(a,b,l)∈BT):
+  (hMT: ∀ p∈MT,p.1<s)
+  (hcover: ∀ G∈supp (F:=F) MT,∀ a b l,
+   a<s→c3 (S*G) a b l≠0→(a,b,l)∈BT):
   Function.Injective (multipleMap S BT MT):=by
  apply (injective_iff_map_eq_zero (multipleMap S BT MT)).mpr
  intro G hG
@@ -169,7 +169,7 @@ theorem multipleMap_injective (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
  have hc:cut BT (S*G.1)=0:=congrArg Subtype.val hG
  have hd:=U_pow_dvd_sub_cut s BT (S*G.1) (hcover G.1 G.2)
  rw [hc,sub_zero] at hd
- have hdiv:U^s ∣ G.1:=prime_U.pow_dvd_of_dvd_mul_left s (not_U_dvd S hS) hd
+ have hdiv:U^s∣G.1:=prime_U.pow_dvd_of_dvd_mul_left s (not_U_dvd S hS) hd
  exact eq_zero_of_U_pow_dvd s MT G.1 hMT G.2 hdiv
 noncomputable def residualIdeal (s:ℕ) (S:Tri):Ideal Tri:=
  Ideal.span {U^s,S}
@@ -178,8 +178,8 @@ lemma residual_U_mem (s:ℕ) (S:Tri):U^s∈residualIdeal s S:=
 lemma residual_S_mem (s:ℕ) (S:Tri):S∈residualIdeal s S:=
  Ideal.subset_span (by simp)
 theorem multipleMap_mem (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
-  (hcover: ∀ G∈supp (F:=F) MT, ∀ a b l,
-   a < s→c3 (S*G) a b l≠0→(a,b,l)∈BT) (G:supp (F:=F) MT):
+  (hcover: ∀ G∈supp (F:=F) MT,∀ a b l,
+   a<s→c3 (S*G) a b l≠0→(a,b,l)∈BT) (G:supp (F:=F) MT):
   (multipleMap S BT MT G).1∈residualIdeal s S:=by
  have hs:S*G.1∈residualIdeal s S:=Ideal.mul_mem_right _ _ (residual_S_mem s S)
  obtain ⟨Q,hQ⟩:=U_pow_dvd_sub_cut s BT (S*G.1) (hcover G.1 G.2)
@@ -235,7 +235,7 @@ lemma pow_mem {n:ℤ} {x:B} (hx:G.mem n x) (k:ℕ):G.mem (k*n) (x^k):=by
    exact G.congr_mem (by push_cast;ring) (G.mul_mem ih hx)
 /-- The grading by divisibility by powers of `π`. -/
 def ord (π:B):Grading B where
- mem n x:=π^n.toNat ∣ x
+ mem n x:=π^n.toNat∣x
  zero_mem _:=dvd_zero _
  add_mem h h':=dvd_add h h'
  neg_mem h:=(dvd_neg).mpr h
@@ -323,7 +323,7 @@ noncomputable def Ev (x y:B⟦X⟧):Polynomial (Polynomial B) →+* B⟦X⟧ :=
  Polynomial.eval₂RingHom (Polynomial.eval₂RingHom C y) x
 lemma Ev_apply (x y:B⟦X⟧) (g:Polynomial (Polynomial B)):
   Ev x y g=g.eval₂ (Polynomial.eval₂RingHom C y) x:=rfl
-lemma Ev_eq_sum (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (N:ℕ) (hN:g.natDegree < N):
+lemma Ev_eq_sum (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (N:ℕ) (hN:g.natDegree<N):
   Ev x y g = ∑ a∈Finset.range N, ∑ b∈Finset.range ((g.coeff a).natDegree+1),
    C ((g.coeff a).coeff b)*y^b*x^a:=by
  rw [Ev_apply,Polynomial.eval₂_eq_sum_range' _ hN]
@@ -403,10 +403,10 @@ theorem red_spec (f:Polynomial (Polynomial B)) (s:B) (h00:(f.coeff 0).coeff 0=0)
   intro a b
   by_cases h2:2≤a+2*b
   ·have hne: ¬ (a=1∧b=0):=by omega
-   rw [if_neg hne,add_zero,redCoeff,if_pos h2,mul_pow,mul_pow, ← map_pow, ← map_pow,
+   rw [if_neg hne,add_zero,redCoeff,if_pos h2,mul_pow,mul_pow,← map_pow,← map_pow,
     ← pow_mul]
    have:s^(2*b)*s^a=s^2*s^(a+2*b - 2):=by
-    rw [← pow_add, ← pow_add];congr 1;omega
+    rw [← pow_add,← pow_add];congr 1;omega
    calc
     C ((f.coeff a).coeff b)*(C (s^(2*b))*y^b)*(C (s^a)*x^a)
      = C ((f.coeff a).coeff b*(s^(2*b)*s^a))*y^b*x^a:=by
@@ -418,7 +418,7 @@ theorem red_spec (f:Polynomial (Polynomial B)) (s:B) (h00:(f.coeff 0).coeff 0=0)
    ·simp only [h10,pow_two,map_mul,map_zero,mul_zero,zero_add,true_and,if_true,
      pow_zero,pow_one,mul_one]
     ring
- simp_rw [hterm,Finset.sum_add_distrib, ← Finset.mul_sum]
+ simp_rw [hterm,Finset.sum_add_distrib,← Finset.mul_sum]
  rw [mul_add,add_comm]
  congr 1
  rw [Finset.sum_eq_single 1]
@@ -431,18 +431,18 @@ theorem red_spec (f:Polynomial (Polynomial B)) (s:B) (h00:(f.coeff 0).coeff 0=0)
 term, and `g` has no `V`-linear term at `t⁰`, then `g(x, y) ≡ g(x', y) (mod t^(k+1))`. -/
 theorem contract (g:Polynomial (Polynomial B)) (hg:((g.coeff 1).coeff 0)=0) (y:B⟦X⟧)
   (hy:constantCoeff y=0) {k:ℕ} (hk:1≤k) {x x':B⟦X⟧} (hx':constantCoeff x'=0)
-  (hxx:(X:B⟦X⟧)^k ∣ x - x'):(X:B⟦X⟧)^(k+1) ∣ Ev x y g - Ev x' y g:=by
+  (hxx:(X:B⟦X⟧)^k∣x - x'):(X:B⟦X⟧)^(k+1)∣Ev x y g - Ev x' y g:=by
  set Gp:Polynomial B⟦X⟧ :=g.map (Polynomial.eval₂RingHom C y) with hGp
  have hev: ∀ u,Ev u y g=Gp.eval u:=fun u=> by
   rw [Ev_apply,hGp,Polynomial.eval_map]
  obtain ⟨c,hc⟩:=Polynomial.binomExpansion Gp x' (x - x')
  rw [hev,hev,show x=x'+(x - x') by ring,hc]
- have hd:(X:B⟦X⟧) ∣ Gp.derivative.eval x':=by
+ have hd:(X:B⟦X⟧)∣Gp.derivative.eval x':=by
   rw [X_dvd_iff]
   have h1:constantCoeff (Gp.derivative.eval x') =
     (Gp.derivative.map constantCoeff).eval (constantCoeff x'):=by
    rw [Polynomial.eval_map,Polynomial.eval₂_hom]
-  rw [h1,hx', ← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_map,
+  rw [h1,hx',← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_map,
    Polynomial.coeff_derivative]
   simp only [hGp,Polynomial.coeff_map,Polynomial.coe_eval₂RingHom]
   rw [map_mul,constantCoeff_eval₂_C _ _ hy,hg,zero_mul]
@@ -469,7 +469,7 @@ lemma constantCoeff_iter (m:ℕ):constantCoeff (iter g m)=0:=by
  | succ m=>
    rw [iter,map_neg,constantCoeff_Ev (iter g m) X g (constantCoeff_iter m) (by simp),h00,neg_zero]
 include h10
-lemma iter_succ_sub (m:ℕ):(X:B⟦X⟧)^(m+1) ∣ iter g (m+1) - iter g m:=by
+lemma iter_succ_sub (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g (m+1) - iter g m:=by
  induction m with
  | zero=>
    rw [zero_add,pow_one,X_dvd_iff,iter,iter,sub_zero,map_neg,
@@ -480,7 +480,7 @@ lemma iter_succ_sub (m:ℕ):(X:B⟦X⟧)^(m+1) ∣ iter g (m+1) - iter g m:=by
     -(Ev (iter g (m+1)) X g - Ev (iter g m) X g) by simp only [iter];ring]
    exact (dvd_neg).mpr this
 /-- The iterate solves `φ + g(φ, t) ≡ 0 (mod t^(m+1))`. -/
-lemma iter_residual (m:ℕ):(X:B⟦X⟧)^(m+1) ∣ iter g m+Ev (iter g m) X g:=by
+lemma iter_residual (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g m+Ev (iter g m) X g:=by
  have:=iter_succ_sub g h00 h10 m
  rw [show iter g m+Ev (iter g m) X g = -(iter g (m+1) - iter g m) by simp only [iter];ring]
  exact (dvd_neg).mpr this
@@ -488,9 +488,9 @@ omit h00 in
 /-- **Uniqueness**: two solutions of `φ + g(φ, t) ≡ 0 (mod t^(m+1))` without constant term agree
 modulo `t^(m+1)`. -/
 theorem eq_mod_of_residual (m:ℕ) {x x':B⟦X⟧} (hx:constantCoeff x=0)
-  (hx':constantCoeff x'=0) (hr:(X:B⟦X⟧)^(m+1) ∣ x+Ev x X g)
-  (hr':(X:B⟦X⟧)^(m+1) ∣ x'+Ev x' X g):(X:B⟦X⟧)^(m+1) ∣ x - x':=by
- have key: ∀ k,1≤k→k≤m+1→(X:B⟦X⟧)^k ∣ x - x':=by
+  (hx':constantCoeff x'=0) (hr:(X:B⟦X⟧)^(m+1)∣x+Ev x X g)
+  (hr':(X:B⟦X⟧)^(m+1)∣x'+Ev x' X g):(X:B⟦X⟧)^(m+1)∣x - x':=by
+ have key: ∀ k,1≤k→k≤m+1→(X:B⟦X⟧)^k∣x - x':=by
   intro k hk1 hkm
   induction k with
   | zero=> omega
@@ -498,9 +498,9 @@ theorem eq_mod_of_residual (m:ℕ) {x x':B⟦X⟧} (hx:constantCoeff x=0)
     rcases Nat.eq_zero_or_pos k with rfl | hk
     ·rw [zero_add,pow_one,X_dvd_iff,map_sub,hx,hx',sub_zero]
     have hc:=contract g h10 X (by simp) hk hx' (ih hk (by omega))
-    have h1:(X:B⟦X⟧)^(k+1) ∣ x+Ev x X g:=
+    have h1:(X:B⟦X⟧)^(k+1)∣x+Ev x X g:=
      dvd_trans (pow_dvd_pow _ hkm) hr
-    have h2:(X:B⟦X⟧)^(k+1) ∣ x'+Ev x' X g:=
+    have h2:(X:B⟦X⟧)^(k+1)∣x'+Ev x' X g:=
      dvd_trans (pow_dvd_pow _ hkm) hr'
     have:=dvd_sub (dvd_sub h1 h2) hc
     rwa [show x+Ev x X g - (x'+Ev x' X g) - (Ev x X g - Ev x' X g)=x - x' by ring]
@@ -546,8 +546,8 @@ lemma constantCoeff_jet (f H:Polynomial (Polynomial B)) (s:B) (m:ℕ):
 /-- The defining equation vanishes to the requested truncation order. -/
 theorem X_pow_dvd_jet_self (f:Polynomial (Polynomial B)) (s:B) (m:ℕ)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
-  (X:B⟦X⟧)^(m+1) ∣ jet f s m f:=by
- change X^(m+1) ∣ Ev (C s*iter (red f s) m) (C (s^2)*X) f
+  (X:B⟦X⟧)^(m+1)∣jet f s m f:=by
+ change X^(m+1)∣Ev (C s*iter (red f s) m) (C (s^2)*X) f
  rw [red_spec f s h00 h10]
  exact dvd_mul_of_dvd_right
   (iter_residual _ (red_coeff_zero_zero f s) (red_coeff_one_zero f s) m) _
@@ -579,7 +579,3 @@ theorem prof_jet {G:Grading B} {u v W:ℤ} {f H:Polynomial (Polynomial B)} {s:B}
   Prof G W (2*v) (jet f s m H):=by
  refine prof_Ev (prof_flow hs hf m) (prof_parameter hs) H fun a b=> ?_
  simpa using hH a b
-end P64C6Theta
-end ProximityPrize.SubmissionBinaryLower
-end
-end

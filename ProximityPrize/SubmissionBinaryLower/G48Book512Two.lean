@@ -34,4 +34,3 @@ theorem branch512Two {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ x
   have q1:14725769216-17702*zDen+43917*degY+59520*nThree+25622*nOne≤16850*(degK-4*db-2*dt)+15734*(degU-db-dt)+1436*(degR-db)+77086*nLow:=by
    linarith only [hk,hc,hl,hi,paid1,hs41,level,cm]
   exact .c14m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

@@ -34,11 +34,8 @@ private theorem pure_arithmetic (k a t n m v z:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:
   (resultant:10*k-2*a≤8*t-2097176) (lower: -n≤ k)
   (finite:3*a≤10*k+9*(n+m)+4*n-27*v) (den:z≤ k+2*n):
   Square6430.squareBounds53 t n m v z:=by
- intro e₂ dbl
- by_cases sh:t+4*n+2*m≤270000
- ·exact .inl ⟨sh,by linarith⟩
- right
- linarith
+ intro e₂ f₁ sz nn high nf cash
+ rcases cash with paid|paid<;>linarith
 theorem pure_pricing6430:PureSquarePricing:=by
  intro u₀ u₁ q hq f window geom gate plane S P Az native gap z hz d low s p0 bn flat den red stable
  apply payment_of_square_beta6430 hq window (Nat.le_of_lt_succ geom.plane6408) geom.middle38 native gap d low den red stable
@@ -51,4 +48,3 @@ theorem pure_pricing6430:PureSquarePricing:=by
  exact pure_arithmetic _ _ _ _ _ _ _ (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (pure_resultant data) lower finite zle
 theorem native_pricing6430 (close:Close47):JetStabilizedPricing:=⟨native_cases6430 pure_pricing6430,close⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

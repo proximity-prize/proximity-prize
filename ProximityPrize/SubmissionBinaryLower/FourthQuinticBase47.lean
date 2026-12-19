@@ -67,6 +67,3 @@ theorem cube_form (w:I→ℝ):
  simp_rw [eq]
  rw [form]
  simp only [Finset.sum_product,h]
-end
-end Quintic47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix

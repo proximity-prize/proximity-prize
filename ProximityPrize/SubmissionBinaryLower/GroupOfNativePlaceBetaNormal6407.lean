@@ -120,7 +120,7 @@ theorem ord_neg (x:F) {v:FractionRing F[X]} (hv:v≠0):
   show -p=C (-1:F)*p by simp,rootMultiplicity_mul (mul_ne_zero un hp),
   rootMultiplicity_C,zero_add]
 theorem ord_add_of_lt (x:F) {v w:FractionRing F[X]}
-  (hv:v≠0) (hw:w≠0) (h:ord x v < ord x w):
+  (hv:v≠0) (hw:w≠0) (h:ord x v<ord x w):
   v+w≠0∧ord x (v+w)=ord x v:=by
  have hn:v+w≠0:=by
   intro hz
@@ -164,7 +164,7 @@ theorem ord_extend (x:F) (v:FractionRing F[X]) (hv:v≠0):
  have pL:p.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr hp
  have qL:q.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr hn
  rw [← hvq,map_div₀,extend_algebraMap,extend_algebraMap,ord_fraction _ pL qL,
-  ord_fraction _ hp hn, ← eq_rootMultiplicity_map f.injective, ← eq_rootMultiplicity_map f.injective]
+  ord_fraction _ hp hn,← eq_rootMultiplicity_map f.injective,← eq_rootMultiplicity_map f.injective]
 end Extension
 open scoped Classical in
 theorem sum_multiplicities_le_degree (p:F[X]) (s:Finset F):
@@ -189,7 +189,7 @@ theorem sum_ord_eq_intDegree [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
   (hn:(ratModel v).num.roots.toFinset ⊆ s)
   (hd:(ratModel v).denom.roots.toFinset ⊆ s):
   (∑ x∈s,ord x v)=(ratModel v).intDegree:=by
- simp only [ord,Finset.sum_sub_distrib, ← Nat.cast_sum,
+ simp only [ord,Finset.sum_sub_distrib,← Nat.cast_sum,
   sum_multiplicities_eq_degree _ _ hn,sum_multiplicities_eq_degree _ _ hd,RatFunc.intDegree]
 theorem sum_pos_ord_le_num_degree (v:FractionRing F[X]) (s:Finset F):
   (∑ x∈s,(ord x v).toNat)≤(ratModel v).num.natDegree:=by
@@ -204,11 +204,11 @@ private theorem reduced_orders (x:F) (v:FractionRing F[X]):
   simp [h]
  let R:=ratModel v
  by_contra! pos
- have hn:X - C x ∣ R.num:=by
-  rw [← pow_one (X - C x), ← le_rootMultiplicity_iff (RatFunc.num_ne_zero (ratModel_ne_zero h))]
+ have hn:X - C x∣R.num:=by
+  rw [← pow_one (X - C x),← le_rootMultiplicity_iff (RatFunc.num_ne_zero (ratModel_ne_zero h))]
   exact Nat.pos_of_ne_zero pos.1
- have hd:X - C x ∣ R.denom:=by
-  rw [← pow_one (X - C x), ← le_rootMultiplicity_iff R.denom_ne_zero]
+ have hd:X - C x∣R.denom:=by
+  rw [← pow_one (X - C x),← le_rootMultiplicity_iff R.denom_ne_zero]
   exact Nat.pos_of_ne_zero pos.2
  exact (irreducible_X_sub_C x).not_isUnit (R.isCoprime_num_denom.isUnit_of_dvd' hn hd)
 theorem neg_ord_eq_denom_mult (x:F) (v:FractionRing F[X]):
@@ -257,7 +257,7 @@ theorem spatialDegree_add_le {u v:E} (hn:u+v≠0):
  simpa only [spatialDegree,map_add] using RatFunc.intDegree_add_le h
 /-- At infinity the strictly larger degree cannot cancel. -/
 theorem spatialDegree_add_of_lt {u v:E} (_un:u≠0) (vn:v≠0)
-  (h:spatialDegree u < spatialDegree v):
+  (h:spatialDegree u<spatialDegree v):
   u+v≠0∧spatialDegree (u+v)=spatialDegree v:=by
  have neg (z:E):spatialDegree (-z)=spatialDegree z:=by simp [spatialDegree]
  have hn:u+v≠0:=by
@@ -356,7 +356,7 @@ theorem rational_parts_of_form {u a b:E} (form:u=a^2+Xf*b^2):
 square of its odd part in characteristic two. -/
 noncomputable def rationalDerivative (u:E):E:=(rationalOdd u)^2
 theorem rational_derivative_eq_zero_iff_square (u:E):
-  rationalDerivative u=0 ↔ ∃ v:E,u=v^2:=by
+  rationalDerivative u=0↔∃ v:E,u=v^2:=by
  constructor
  ·intro flat
   have h:=rational_even_add_odd u
@@ -497,13 +497,13 @@ theorem beta_denominator_degree_links (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
   (q O f:E) (qn:q≠0) (on:O≠0) (fn:f≠0) (dn:d≠0) (en:e≠0) (mn:M≠0)
   (qId:q^2=ι (C lam)*f+ι M*O^2) (ratio:q/O=(ι d/ι e)^4)
   (Mdeg:M.natDegree=2097152) (Md:Mn.derivative=C lam*e^8)
-  (dom:spatialDegree f < (M.natDegree:ℤ)+2*spatialDegree O):
+  (dom:spatialDegree f<(M.natDegree:ℤ)+2*spatialDegree O):
   d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree ∧
    spatialDegree q=1048576+spatialDegree O:=by
  have nz (p:F[X]) (pn:p≠0):ι p≠0:=fun z=> pn
   ((IsFractionRing.injective F[X] E) (by simpa using z))
  have lc:=nz _ (C_ne_zero.mpr lam_ne)
- have dom':spatialDegree (ι (C lam)*f) < spatialDegree (ι M*O^2):=by
+ have dom':spatialDegree (ι (C lam)*f)<spatialDegree (ι M*O^2):=by
   rw [spatialDegree_mul lc fn,spatialDegree_mul (nz _ mn) (pow_ne_zero 2 on),
    spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add,spatialDegree_pow on]
   exact dom
@@ -593,6 +593,3 @@ theorem beta_source_root_classification (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
   have hd:d.eval x≠0:=fun d=> sep ⟨d,he⟩
   rw [form,eval_add,eval_mul,eval_pow,eval_pow,he,zero_pow (by decide:8≠0),mul_zero,zero_add]
   exact pow_ne_zero 8 hd
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

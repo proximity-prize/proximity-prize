@@ -124,7 +124,7 @@ private theorem pure_polar_arithmetic (t l a φ ρ k Δ v:ℤ)
   (φMin:v-l≤φ) (kMin:4*v-2*l≤ k) (Jmin: -Δ≤ a+2*ρ)
   (mass:2*Δ+2*v≤ k+4*l) (res:a+4*ρ+4*k+2097152≤9*t-24)
   (degree:1048576+2*φ+2*ρ≤ k∨1048576+2*φ+2*ρ≤2*a+4*ρ):False:=by
- rcases degree with h|h <;> omega
+ rcases degree with h|h<;>omega
 theorem native_odd_degree_lower41 {D:KerD45Data}
   (bn:D.gj 1≠0) (cap: ∀ i,D.k i≤3) (O₀:rationalOdd (nativeBetaCoefficient D)≠0):
   (D.n3:ℤ)-((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd (nativeBetaCoefficient D)):=by
@@ -162,7 +162,7 @@ theorem native_odd_degree_lower41 {D:KerD45Data}
    omega
   have nn:0≤ squarePolarAllowance D x:=by
    unfold squarePolarAllowance
-   split <;> omega
+   split<;>omega
   let m:=2*(threeSiteIndicator D x - squarePolarAllowance D x)
   have h:m≤ord x f:=by
    unfold m threeSiteIndicator
@@ -233,7 +233,7 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (R:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
-  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ)):False:=by
  let a:=planeMap (D.gj 2)
  let M:=planeMap Ndom
@@ -332,5 +332,3 @@ theorem native_nonsquare_Tzero_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   simpa only [Nat.cast_zero,Nat.cast_ofNat,zero_add] using b
  exact pure_polar_arithmetic t l _ _ _ _ Δ (D.n3:ℤ) gate (by positivity) (by unfold l;positivity) aCap
   φMin kMin Jlower mass resCap (le_max_iff.mp castb)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

@@ -30,7 +30,7 @@ theorem floor (kcap:∀i,f.k i≤3):
  have hp (i:I):(if f.k i=0 then 1 else 0)+(if f.k i=1 then 1 else 0)+
    (if f.k i=3 then 1 else 0)+(if f.k i=2 then 1 else 0)=1:=by
   have:=kcap i
-  interval_cases v:f.k i <;> simp [v]
+  interval_cases v:f.k i<;>simp [v]
  have h:=Finset.sum_congr (s₁:=Finset.univ) rfl (fun i (_:i∈Finset.univ)=>hp i)
  simp only [Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
   Finset.sum_const,smul_eq_mul,mul_one,Finset.card_univ,BinaryLargeGap.index_card] at h
@@ -42,13 +42,13 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
   15392≤ resultantOrder (gate2Depth f U i) (f.k i) 2072:=by
  have h:f.k i=2:=(Finset.mem_filter.mp hi).2
  simp [gate2Depth,resultantOrder,h]
- split_ifs <;> decide
+ split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2072*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8288*dt+B ≤
-  2072*(241683+2*count f.k 3)+151500000
+  2072*(241443+2*count f.k 3)+159300000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-  2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤151500000:=by
+  2072*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8288*dt+B≤159300000:=by
  let a i:=(Az.filter fun j=>f.k j=i).card
  have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩
@@ -64,7 +64,7 @@ theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f 
   have hp (i:I):(if f.k i=0 then 1 else 0)+(if f.k i=1 then 1 else 0)+
     (if f.k i=2 then 1 else 0)+(if f.k i=3 then 1 else 0)=1:=by
    have:=kcap i
-   interval_cases v:f.k i <;> simp [v]
+   interval_cases v:f.k i<;>simp [v]
   have h:=Finset.sum_congr (s₁:=Az) rfl (fun i (_:i∈Az)=>hp i)
   simp only [Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
    Finset.sum_const,smul_eq_mul,mul_one] at h
@@ -78,5 +78,3 @@ theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f 
  unfold a at h0 h1 a3 hpart ⊢
  rw [show wY-1=1048574 by decide]
  omega
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

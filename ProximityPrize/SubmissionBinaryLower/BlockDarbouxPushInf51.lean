@@ -450,7 +450,7 @@ theorem ratio2_bound (P Q:L[X]) (nz:ratio2 P Q≠0):
   apply nz
   simp only [ratio2,hasseDeriv_eq_zero_of_lt_natDegree P 2 p,
    hasseDeriv_eq_zero_of_lt_natDegree Q 1 (by omega),
-   hasseDeriv_eq_zero_of_lt_natDegree Q 2 (by omega)] <;> simp
+   hasseDeriv_eq_zero_of_lt_natDegree Q 2 (by omega)]<;>simp
  have l (P Q R:L[X]) (a b c:ℕ)
    (de:P.natDegree+Q.natDegree+R.natDegree=D) (su:a+b+c=2):
    (hasseDeriv a P*hasseDeriv b Q*hasseDeriv c R).natDegree≤ D-2:=by
@@ -534,13 +534,9 @@ theorem infFix {k:Option L→ I→ℕ} (hc:WeightedCap w H h)
  ·simp [bn,reflect_eq_zero_iff.mpr (rfl:(0:L[X])=0)]
  have n:=uni_ne bn (J+e*(Q j).natDegree) none
  rw [uni] at n
- rw [←sub_zero (X:L[X]), ←C_0 (R:=L)]
+ rw [←sub_zero (X:L[X]),←C_0 (R:=L)]
  apply (le_rootMultiplicity_iff (a:=0) n).mp
  rw [reflection_order _ _ (v.fn j) (form_deg v.gc (v.pd j)),
   reflection_order _ _ bn (form_deg v.bc (v.pd j))]
  have de:=v.excess N hd eq j hc bj bn
  omega
-end Sheet
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

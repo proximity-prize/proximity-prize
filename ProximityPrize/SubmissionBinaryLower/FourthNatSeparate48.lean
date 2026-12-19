@@ -83,6 +83,3 @@ theorem full_gap {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
   simp [map_mul,map_add,ex,d] at z
  have ed:e.natDegree=0:=natDegree_eq_zero_of_isUnit (isCoprime_zero_right.mp cq)
  rw [u.same y hy.mem,re,natDegree_mul gn (right_ne_zero_of_mul hn),ed,add_zero]
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

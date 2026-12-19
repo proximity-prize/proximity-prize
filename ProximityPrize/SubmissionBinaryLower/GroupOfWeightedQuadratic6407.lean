@@ -68,5 +68,3 @@ structure Model (u₀ u₁:I→K) where
  ord: ∀ i,twOrdGE (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ 1 i) fc) (k i)
  exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ 1 i) fc) a b≠0
  lower:2*(wY-1)≤ WF
-end ProximityPrize.SubmissionBinaryLower.B6407WeightedQuadratic
-end

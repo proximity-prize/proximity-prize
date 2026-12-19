@@ -43,7 +43,7 @@ def row (t A B c M₁ M₂:K[X]):Fin 7→ K[X]:=
  ![0,t^4*(t.derivative*c),t^4*M₁,t^4*(t.derivative*B),t^2*M₂,t^4*(t.derivative*A),0]
 theorem divis (D:KerD45Data) (t A B:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (graph:liftC D (a i) (b i*t)=0):
-  t^5 ∣ (projVandermonde a b i ⬝ᵥ row t A B (D.gj 0) (Mi D 1) (Mi D 2)):=by
+  t^5∣(projVandermonde a b i ⬝ᵥ row t A B (D.gj 0) (Mi D 1) (Mi D 2)):=by
  have e:(projVandermonde a b i ⬝ᵥ row t A B (D.gj 0) (Mi D 1) (Mi D 2)) =
    t^4*(t.derivative*D.gj 0)*(a i)*(b i)^5+t^4*Mi D 1*(a i)^2*(b i)^4+
    t^4*(t.derivative*B)*(a i)^3*(b i)^3+t^2*Mi D 2*(a i)^4*(b i)^2+
@@ -109,7 +109,7 @@ theorem ncomp (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t) {a b:K} (ne:a≠b):
  rw [e]
  exact (c.mul_right v.cop).add_mul_left_right _
 theorem tcharges47 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
-  v.t^3∣w.M2 u.z∧v.t∣w.M1 u.z ∧ ∃A B:K[X],f.a u.z=v.t^4*A∧f.H*f.b u.z=v.t^2*B ∧
+  v.t^3∣w.M2 u.z∧v.t∣w.M1 u.z∧∃A B:K[X],f.a u.z=v.t^4*A∧f.H*f.b u.z=v.t^2*B ∧
    v.t∣v.t.derivative*A∧v.t∣v.t.derivative*B∧v.t∣v.t.derivative*f.c u.z:=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨A,pa⟩:v.t^4∣f.a u.z:=by rw [j.ea _ u.hz.mem];exact dvd_mul_of_dvd_right v.at4 _
@@ -252,7 +252,7 @@ private theorem paid (x:L) {t a:K[X]} (tn:t≠0) (an:a≠0) (h:t∣t.derivative*
  omega
 theorem tval47 (x:L) {t a b c m2 m1:K[X]} (tn:t≠0) (an:a≠0) (bn:b≠0)
   (m2ev:ord x (ext (planeMap m2))%2=0) (m1ev:ord x (ext (planeMap m1))%2=0)
-  (charges:t^3∣m2∧t∣m1 ∧ ∃A B:K[X],a=t^4*A∧b=t^2*B∧t∣t.derivative*A ∧
+  (charges:t^3∣m2∧t∣m1∧∃A B:K[X],a=t^4*A∧b=t^2*B∧t∣t.derivative*A ∧
    t∣t.derivative*B∧t∣t.derivative*c):
   let d:=ord x (ext (planeMap t))
   4*d+d%2≤ ord x (ext (planeMap a))∧2*d+d%2≤ ord x (ext (planeMap b)) ∧
@@ -277,5 +277,3 @@ theorem tval47 (x:L) {t a b c m2 m1:K[X]} (tn:t≠0) (an:a≠0) (bn:b≠0)
   intro n
   have e:=vdvd ii x n d1
   omega
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end

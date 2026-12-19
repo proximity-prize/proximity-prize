@@ -14,11 +14,11 @@ set_option maxHeartbeats 500000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-def A:ℕ:=1478661
+def A:ℕ:=1478581
 /-- The lifted multiplicity with a configurable knee. At the two smallest
 knees the flat multiplicity already satisfies the load inequality. -/
 def mult (m d knee k:ℕ):ℕ:=
- if knee < 2 then m else m - d+(knee - min k knee)*d
+ if knee<2 then m else m - d+(knee - min k knee)*d
 theorem mult_le (m d knee k:ℕ) (hd:d≤m):
   mult m d knee k≤m+(knee - 1)*d:=by
  unfold mult
@@ -176,7 +176,7 @@ theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
   omega
  have vanG:evalContact (evalZContact G z) P=0:=by
   by_contra no
-  have ords (i:I) (hi:i∈S):(Polynomial.X-C (axis i))^(2*μ i) ∣ evalContact (evalZContact G z) P:=by
+  have ords (i:I) (hi:i∈S):(Polynomial.X-C (axis i))^(2*μ i)∣evalContact (evalZContact G z) P:=by
    apply fitted (axis i) (y i) z P f.fc (decode (width 1 T) u) _ _ (primary i) (f.eq ▸ van)
    simpa only [y,axis,B6407HybridP64.eval_linePow,pow_one] using hit i hi
   have le:=sum_ord_univariate_le axis S _ no _ ords
@@ -229,7 +229,7 @@ theorem card_le_of_biPoly_pow
   (hP: ∀ z∈Vs,(P z).natDegree≤wY)
   (hcurve: ∀ z∈Vs,triEval R z (P z)=0)
   (hcard: ∀ z∈Vs,A≤(Az z).card)
-  (hmatch: ∀ z∈Vs, ∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+  (hmatch: ∀ z∈Vs,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (hbad: ∀ z∈Vs,BadOn6407 u₀ u₁ (Az z)):
   (Vs.card:ℚ)≤max (H:ℚ) (arklibBoundPowQ q B H):=by
  let dom:Fin BinaryIRSProfile.domainSize ↪ Fld:=BinaryIRSProfile.domain
@@ -265,7 +265,7 @@ theorem card_le_of_biPoly_pow
  have hsub:Vs ⊆ ex:=by
   intro z hz
   by_contra hzex
-  have hPdeg:(P z).degree < (wY+1:ℕ):=by
+  have hPdeg:(P z).degree<(wY+1:ℕ):=by
    by_cases h0:P z=0
    ·simp [h0]
    ·exact (Polynomial.degree_lt_iff_coeff_zero _ _).mpr fun m hm=>
@@ -302,4 +302,3 @@ theorem card_le_of_biPoly_pow
  have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by
   simpa only [show BinaryIRSProfile.domainSize=N from rfl] using hexcard
  exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
-end ProximityPrize.SubmissionBinaryLower.B6410ArkLib

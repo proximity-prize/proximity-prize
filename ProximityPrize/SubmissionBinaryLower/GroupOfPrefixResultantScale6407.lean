@@ -463,6 +463,3 @@ theorem regular_opening_resultant (f h V W:BiPoly K) (hd:h.natDegree≤4)
  have eq:(X:K[X])^24*(X^11*resultant V W 4 5)=X^24*resultant h f 4 5:=by
   simpa only [l,rr,pow_add,mul_assoc] using r
  exact mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) eq
-end Original
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

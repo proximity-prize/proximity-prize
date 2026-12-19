@@ -24,15 +24,15 @@ def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pr
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
@@ -59,15 +59,15 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
@@ -107,4 +107,3 @@ theorem MoveRaw47.charge49 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumb
  intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
  exact Point39.move_full49 pr db raw j hj b Λ h c t bc V S P pzero Q qp val
   ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

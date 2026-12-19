@@ -110,5 +110,3 @@ theorem jetC47_nonzero (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0) (an:A≠0)
  exact mul_ne_zero (div_ne_zero (pow_ne_zero 24 an)
   (mul_ne_zero (pow_ne_zero 15 hu) (pow_ne_zero 11 hg)))
   (div_ne_zero (pow_ne_zero 3 nz) (pow_ne_zero 2 mn))
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

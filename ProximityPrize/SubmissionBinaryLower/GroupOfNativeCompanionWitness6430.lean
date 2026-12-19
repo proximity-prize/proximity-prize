@@ -97,7 +97,7 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D:KerD45Data} {s:KerD45Syzyg
   rw [alphaThreeCredit_at D j x ix,credit_at_node D j x ix]
   by_cases three:D.k j=3
   ·have lower:=data.order_three_S_order A B p2 q2 r2 j three (primitive j) x ix
-   have nonneg:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split <;> omega
+   have nonneg:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
    simp only [three,show (3:ℕ)≠1 by decide,ite_true,ite_false]
    omega
   by_cases one:D.k j=1
@@ -134,7 +134,7 @@ theorem NativeAlphaData.TerminalData.S_order_lower_basic {D:KerD45Data} {s:KerD4
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
   4*alphaThreeCredit D x-3*squarePolarAllowance D x≤ ord x (ext data.S):=by
  have h:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
- have z:0≤ orderOneCredit D x:=by unfold orderOneCredit;split <;> decide
+ have z:0≤ orderOneCredit D x:=by unfold orderOneCredit;split<;>decide
  linarith only [h,z]
 theorem NativeAlphaData.TerminalData.S_degree_lower {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -197,7 +197,7 @@ theorem one_allowance6430 (D:KerD45Data) (x:L):
   have mem:x∈squarePolarLowNodes D:=
    Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix⟩
   rw [if_pos mem];decide
- ·split <;> decide
+ ·split<;>decide
 /-- A shift by a constant preserves the pole and its exact order. -/
 private theorem change_shift6430 (v:E) (x:L) (y z:K) (m:ℤ) (pos:0 < m)
   (vn:ext (v+planeMap (C y))≠0) (vo:ord x (ext (v+planeMap (C y))) = -m):
@@ -211,7 +211,7 @@ private theorem change_shift6430 (v:E) (x:L) (y z:K) (m:ℤ) (pos:0 < m)
  exact ⟨n,o.trans vo⟩
 /-- Differentiating a multiple of the square leaves a root even for the zero multiple. -/
 private theorem double_shift6430 (x:L) (u:K) (ix:x=jK u) (a c w:K[X])
-  (hc:(X-C u)^2 ∣ c) (hw:w^2=(a*c).derivative):
+  (hc:(X-C u)^2∣c) (hw:w^2=(a*c).derivative):
   ext (planeMap w)=0∨1≤ord x (ext (planeMap w)):=by
  obtain ⟨d,hd⟩:=hc
  have vanish:w.eval u=0:=by
@@ -223,7 +223,7 @@ private theorem double_shift6430 (x:L) (u:K) (ix:x=jK u) (a c w:K[X])
  ·left;rw [wz,map_zero,map_zero]
  right
  rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
- have hv:0 < w.rootMultiplicity u:=(rootMultiplicity_pos wz).mpr vanish
+ have hv:0<w.rootMultiplicity u:=(rootMultiplicity_pos wz).mpr vanish
  omega
 -- Use the determinant budget of NativeAlphaFirstPlaneOrders6407 at an arbitrary integer.
 private theorem determinant_budget6430 (x:L) {p q r M k:FractionRing L[X]}
@@ -292,7 +292,7 @@ theorem one_determinant48 {D:KerD45Data} (s:KerD45Syzygy D)
    have reg:(D.gj 2).eval (BinaryIRSProfile.domain j)≠0:=by
     rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at a
     intro h
-    have hj':0 < (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j):=
+    have hj':0<(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j):=
      (rootMultiplicity_pos D.g2_ne_zero).mpr h
     omega
    have dbl:=B6407OrderOneProfile.order_one_double_of_fourth_normal_form s j one reg R T norm
@@ -371,7 +371,7 @@ theorem one_regular39 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
    rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at a
    exact (rootMultiplicity_pos D.g2_ne_zero).mp (by omega)
   have vc:(D.f1.eval z).eval (BinaryIRSProfile.domain j)=0:=by
-   have dv:(X-C (BinaryIRSProfile.domain j))^(2*D.k j-1) ∣ D.f1.eval z:=native_shifted_slope_contact j
+   have dv:(X-C (BinaryIRSProfile.domain j))^(2*D.k j-1)∣D.f1.eval z:=native_shifted_slope_contact j
    rw [one,show 2*(1:ℕ)-1=1 by decide,pow_one] at dv
    exact dvd_iff_isRoot.mp dv
   have vanish:(p+q*z).eval (BinaryIRSProfile.domain j)=0:=by
@@ -395,5 +395,3 @@ theorem one_regular39 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   ord_pow x (mul_ne_zero gn rn),ord_mul x gn rn] at w
  clear * - w a go loc
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

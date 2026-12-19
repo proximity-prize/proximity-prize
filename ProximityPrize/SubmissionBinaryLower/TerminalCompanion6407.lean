@@ -31,7 +31,6 @@ theorem identity (K k S D V Z G G₁ Y₁ T₁ f₁ f₂ W a yd zd:E)
  have h:=cleared K D G G₁ Y₁ T₁ f₂ W a yd zd hd hw he
  rw [hv,hz,hs,hk]
  calc
-  _=(K^3/D^4)*(D^2*T₁*Y₁+zd*K):=by field_simp <;> ring
+  _=(K^3/D^4)*(D^2*T₁*Y₁+zd*K):=by field_simp<;>ring
   _=(K^3/D^4)*(zd*a*G₁^2*T₁^2+G₁*D*T₁*Y₁*yd*f₂):=by rw [h]
-  _=_:=by field_simp <;> ring
-end ProximityPrize.SubmissionBinaryLower.B6407TerminalCompanion
+  _=_:=by field_simp<;>ring

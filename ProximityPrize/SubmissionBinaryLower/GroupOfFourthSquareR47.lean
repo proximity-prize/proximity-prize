@@ -16,45 +16,48 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 namespace Family47
-variable {S : Finset K} {q : ℕ} {f:Family47 S q}
+variable {S:Finset K} {q:ℕ} {f:Family47 S q}
 theorem Hard.bands52 (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
   (stable:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
-  (∃k den:ℕ,Nonempty (f.Bands k den 0) ∧
-   k≤318976 ∧ 243996≤den ∧ 5*k≤1048577+2*den) ∧ ∀ z∈S,f.b z≠0 := by
+  (∃k den:ℕ,∃p:f.Bands k den 0,
+   k≤323318∧236330≤den∧5*k≤1048577+2*den∧100*k+105*p.r.l.natDegree≤32553000)∧∀ z∈S,f.b z≠0:=by
  obtain ⟨den,st⟩:=stable
- let k:=min 318976 ((1048577+2*den)/5)
- obtain ⟨_,_,r,w⟩ := hard
- have ln : r.l≠0 := right_ne_zero_of_mul (show f.H*r.l≠0 by rw [r.hl];exact ndomN)
- have hn := congrArg natDegree r.hl
+ obtain ⟨_,_,r,w⟩:=hard
+ let k:=min (min 323318 ((1048577+2*den)/5)) ((32553000-105*r.l.natDegree)/100)
+ have ln:r.l≠0:=right_ne_zero_of_mul (show f.H*r.l≠0 by rw [r.hl];exact ndomN)
+ have hn:=congrArg natDegree r.hl
  rw [natDegree_mul f.hn ln,locator_degree] at hn
- have wd:243996≤den:=by
+ have wd:236330≤den:=by
   obtain ⟨z,hz⟩:=hs
   rw [←st z hz]
   exact wide z hz
  have costs (z:K) (hz:z∈S): (f.a z).natDegree+r.l.natDegree≤k ∧
-   (f.b z).natDegree≤k ∧ (f.c z).natDegree+r.l.natDegree≤4194300+k:=by
-  obtain ⟨D,s,ha,hb,hc,hh,cap,_⟩ := (w z hz).2
+   (f.b z).natDegree≤k∧(f.c z).natDegree+r.l.natDegree≤4194300+k:=by
+  obtain ⟨D,s,ha,hb,hc,hh,cap,_⟩:=(w z hz).2
   have v:=st z hz
   rw [ha] at v
+  have hl:=congrArg natDegree hh
+  rw [loc_deg,nativeHighSites_card] at hl
+  have:=D.n_sum_eq_N
+  norm_num [N] at this
   have bound:cost D+(D.n0+D.n1)≤k:=by unfold k;omega
   obtain ⟨a,b,c⟩:=degABC D
   rw [←ha] at a
   rw [←hb,natDegree_mul f.hn (w z hz).1] at b
   rw [←hc] at c
-  have hl:=congrArg natDegree hh
-  rw [loc_deg,nativeHighSites_card] at hl
-  have := D.n_sum_eq_N
-  norm_num [N,wY] at this b c
+  norm_num [wY] at b c
   omega
- refine ⟨⟨k,den,⟨⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
+ refine ⟨⟨k,den,⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
    fun z hz=>(costs z hz).2.2,fun z hz=>le_of_eq (st z hz).symm,
-   fun z _=>Nat.zero_le _,fun _=>r.ld⟩⟩,?_⟩,fun z h=>(w z h).1⟩
+   fun z _=>Nat.zero_le _,fun _=>r.ld⟩,?_⟩,fun z h=>(w z h).1⟩
+ change _∧_∧_∧100*k+105*r.l.natDegree≤32553000
+ have:=r.ld
  unfold k
  omega
 end Family47
@@ -75,22 +78,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 960000
 namespace Family47
 open V47
-variable {S : Finset K} {q : ℕ} (f : Family47 S q)
-theorem lower47 (hq:q=1∨q=2) (hs : 100000001≤ S.card) (dep:f.Dependent)
-  (hard:f.Hard) (wide:f.Wider) (choice:f.GHard47 ∨ f.AbHard47)
-  (stable49 : ∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
-  ∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card ∧ (f.restrict sub).Hard ∧
-    (f.restrict sub).Wider ∧ ((f.restrict sub).GHard47 ∨ (f.restrict sub).AbHard47) ∧
-    (f.restrict sub).Linear := by
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
+theorem lower47 (hq:q=1∨q=2) (hs:100000001≤ S.card) (dep:f.Dependent)
+  (hard:f.Hard) (wide:f.Wider) (choice:f.GHard47∨f.AbHard47)
+  (stable49:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
+  ∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Hard ∧
+    (f.restrict sub).Wider∧((f.restrict sub).GHard47∨(f.restrict sub).AbHard47) ∧
+    (f.restrict sub).Linear:=by
  rcases f.to_linear hq hs dep with aa|⟨U,sub,big,lin⟩
- ·obtain ⟨a⟩ := aa
+ ·obtain ⟨a⟩:=aa
   exfalso
-  obtain ⟨⟨k,den,⟨p⟩,pick⟩,bn⟩ := hard.bands52 wide (Finset.card_pos.mp (by omega)) stable49
+  obtain ⟨⟨k,den,p,pick⟩,bn⟩:=hard.bands52 wide (Finset.card_pos.mp (by omega)) stable49
   exact a.impossible p hq (by omega) wide bn pick
  ·refine ⟨U,sub,big,hard.restrict sub,wide.restrict sub,?_,lin⟩
   exact choice.imp (fun g => g.restrict sub) (fun ab => ab.restrict sub)
@@ -112,20 +115,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 namespace Family47
-variable {S : Finset K} {q : ℕ} {f : Family47 S q}
-theorem Linear.dependent47 (h : f.Linear) (hb:∀z∈S,f.b z≠0) (hn:S.Nonempty) :
-  f.Dependent := by
+variable {S:Finset K} {q:ℕ} {f:Family47 S q}
+theorem Linear.dependent47 (h:f.Linear) (hb:∀z∈S,f.b z≠0) (hn:S.Nonempty) :
+  f.Dependent:=by
  obtain ⟨U,V,R,rn,e⟩:=h
  refine ⟨U^2,V^2,R*U,R*V,?_,?_⟩
  ·obtain ⟨z,hz⟩:=hn
   by_cases u:U=0
-  ·have v:V≠0 := by
+  ·have v:V≠0:=by
     intro vz
     have b:=e z hz
     rw [u,vz,mul_zero,zero_add,mul_zero] at b
@@ -138,10 +141,10 @@ theorem Linear.dependent47 (h : f.Linear) (hb:∀z∈S,f.b z≠0) (hn:S.Nonempty
     pow_two (U+C (z^q)^2*V),←mul_assoc,e z hz]
   ring
 variable (f)
-theorem spanReduce47 (hard : f.Hard) (hq : q=1∨q=2) (hs : 10000000000≤ S.card)
+theorem spanReduce47 (hard:f.Hard) (hq:q=1∨q=2) (hs:10000000000≤ S.card)
   (flat:∀s:f.Span47,(∀i,s.T i=0) →
-   ∃U : Finset K,∃sub:U⊆S,100000000≤ U.card ∧ (f.restrict sub).Dependent) :
-  ∃U : Finset K,∃sub:U⊆S,100000000≤ U.card ∧ (f.restrict sub).Dependent := by
+   ∃U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Dependent) :
+  ∃U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Dependent:=by
  by_cases dep:f.Dependent
  ·exact ⟨S,Finset.Subset.rfl,by omega,dep⟩
  obtain ⟨s,root⟩:=f.span47 dep
@@ -174,47 +177,47 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {A:NativeAlphaData s p q R T}
+variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 section
 open B6407ScaledShearPullback (denominator)
-noncomputable def gterm47 (A : NativeAlphaData s p q R T)
-  (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : ℤ :=
+noncomputable def gterm47 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):ℤ :=
    4*spatialDegree (ext A.terminalK)+4*(2*spatialDegree (ext (A.terminalD B))+
     spatialDegree (ext (A.terminalY B)))+spatialDegree (ext R)-
     5*spatialDegree (ext (planeMap (A.secondG B)))+
     4*(B.den.natDegree:ℤ)+10*((D.n0:ℤ)+(D.n1:ℤ))
-structure GRecord47 {D : KerD45Data} (s : KerD45Syzygy D) where
- p : K[X]
- q : K[X]
- r : K[X]
- R : E
- T : E
- A : NativeAlphaData s p q R T
- B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q
- input : NativeInputs A r
- data : A.TerminalData B r
- variation : gterm47 A B<0
- volume : 2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-  2*(D.n0:ℤ)+2*(D.n1:ℤ) ≤ 72054
- joint : 3*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
+structure GRecord47 {D:KerD45Data} (s:KerD45Syzygy D) where
+ p:K[X]
+ q:K[X]
+ r:K[X]
+ R:E
+ T:E
+ A:NativeAlphaData s p q R T
+ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q
+ input:NativeInputs A r
+ data:A.TerminalData B r
+ variation:gterm47 A B<0
+ volume:2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
+  2*(D.n0:ℤ)+2*(D.n1:ℤ)≤80231
+ joint:3*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
    6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
    8*((D.n0:ℤ)+(D.n1:ℤ))+
-   13*((D.W_F:ℤ)-5242874+D.n0+D.n1) ≤ 4194303+4*(D.n3:ℤ)
-theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
+   13*((D.W_F:ℤ)-5242874+D.n0+D.n1)≤4194303+8*(D.n3:ℤ)
+theorem grecord47 (unpaid:GInput47 s):Nonempty (GRecord47 s):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
- by_cases zero : A.secondPhi B = 0
+ by_cases zero:A.secondPhi B=0
  swap
  ·exfalso
   apply bad
-  have hComp := native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
+  have hComp:=native_companion_bound6430 s input.p0 p q r input.qn input.p2 input.q2 input.r2
    On R T input.Tn input.norm A B zero input.width gate short39 input.cap input.primitive
   unfold CrossObjective6430
   exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
    (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
- have no : ¬ terminalPrices (terminalCoordinates A B r)
-   ((denominator (D.gj 2)).natDegree : ℚ) := by
+ have no:¬ terminalPrices (terminalCoordinates A B r)
+   ((denominator (D.gj 2)).natDegree:ℚ):=by
   intro obj
   apply bad
   unfold terminalPrices directObjective leadingObjective evenObjective47 at obj
@@ -229,28 +232,28 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₂ ⊢
    linarith only [h₂]
-  ·right;right;right;right;right;right;right;right;right;right
+  ·right;right;right;right;right;right;right;right;right;right;left
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₃ ⊢
    linarith only [h₃]
- obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
- obtain ⟨data⟩ := A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
+ obtain ⟨core,ar⟩:=core_leading48 input zero short39 (fun h=>bad (cross54 D h)) tight42 no
+ obtain ⟨data⟩:=A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
  have var:=core.Variation ar
  have vol:=core.Volume ar
  have peak:=core.Spread ar
- have cu := u_coordinate (A:=A) (B:=B) (r:=r)
- have cy := source_coordinate (A:=A) (B:=B) (r:=r)
+ have cu:=u_coordinate (A:=A) (B:=B) (r:=r)
+ have cy:=source_coordinate (A:=A) (B:=B) (r:=r)
  unfold uDegree yDegree at cu
  unfold yDegree at cy
  rw [← cu,← denominator_coordinate (A:=A) (B:=B) (r:=r),← cy] at var
  rw [← cy] at vol peak
- obtain ⟨hg,hk,hy,hr,hd⟩ := wall1_global_degrees data input.bn input.qn input.q2 input.width
+ obtain ⟨hg,hk,hy,hr,hd⟩:=wall1_global_degrees data input.bn input.qn input.q2 input.width
  refine ⟨⟨p,q,r,R,T,A,B,input,data,?_,?_,?_⟩⟩
- ·have t : 2*spatialDegree (nativeDeterminantValue p q r)+
+ ·have t:2*spatialDegree (nativeDeterminantValue p q r)+
     4*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))+
     spatialDegree R-5*(524288+(B.den.natDegree:ℤ))+4*(B.den.natDegree:ℤ)+
-    10*((D.n0:ℤ)+(D.n1:ℤ))<0 := by
+    10*((D.n0:ℤ)+(D.n1:ℤ))<0:=by
    apply (Int.cast_lt (R:=ℚ)).mp
    simp only [terminalCoordinates] at var
    push_cast at var ⊢
@@ -267,36 +270,36 @@ theorem grecord47 (unpaid : GInput47 s) : Nonempty (GRecord47 s) := by
   exact peak
 end
 section
-noncomputable def den47 (a b G e : K[X]) :=
+noncomputable def den47 (a b G e:K[X]) :=
   e^4*(a*b).derivative*Ndom^2+G^4*(a*b*Ndom).derivative
-noncomputable def qden47 (a b G e t : K[X]) := den47 a b G e^2*t^4
-noncomputable def qnum47 (a b G e H t m : K[X]) :=
+noncomputable def qden47 (a b G e t:K[X]):=den47 a b G e^2*t^4
+noncomputable def qnum47 (a b G e H t m:K[X]) :=
   e^4*((C (Ndom.coeff 1))^2*a^4*G^8*H^4*m^4+
     (a*b).derivative*den47 a b G e*Ndom^2*t^4)
-noncomputable def j47 (A : NativeAlphaData s p q R T)
-  (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :=
+noncomputable def j47 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :=
   A.layer.next*(A.terminalCross B)^2
-theorem j_ne47 (data : A.TerminalData B r) : j47 A B≠0 :=
+theorem j_ne47 (data:A.TerminalData B r):j47 A B≠0 :=
  mul_ne_zero A.layer.next_ne (pow_ne_zero _ data.terminalCross_ne)
-theorem j_square47 (data : A.TerminalData B r) :
+theorem j_square47 (data:A.TerminalData B r) :
   (j47 A B)^2=(planeMap B.den)^4*(planeMap q)^2+
-   (planeMap (A.secondG B))^4*(rationalOdd (nativeBetaCoefficient D))^2 := by
- have qeq : planeMap q=A.layer.next*(planeMap A.G)^2 := A.layer.wronskian
+   (planeMap (A.secondG B))^4*(rationalOdd (nativeBetaCoefficient D))^2:=by
+ have qeq:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
  conv_rhs =>
   lhs
   rhs
   arg 1
   rw [qeq]
- have oe : rationalOdd (nativeBetaCoefficient D)=A.layer.next*(planeMap A.layer.den)^2 := A.layer.odd_eq
+ have oe:rationalOdd (nativeBetaCoefficient D)=A.layer.next*(planeMap A.layer.den)^2:=A.layer.odd_eq
  rw [j47,data.cross_eq,oe,add_pow_char _ _ 2]
  rw [mul_pow A.layer.next,add_pow_char _ _ 2]
  ring
-theorem j_product47 (data : A.TerminalData B r) (input : NativeInputs A r) :
+theorem j_product47 (data:A.TerminalData B r) (input:NativeInputs A r) :
   planeMap (den47 (D.gj 2) (D.gj 1) (A.secondG B) B.den)=
-   (planeMap Ndom)^2*(j47 A B)^2 := by
- have n : planeMap Ndom≠0 := plane_ne (by intro h;have d := B6407ExteriorNative.locator_degree;rw [h,natDegree_zero] at d;omega)
- have h : (rationalOdd (nativeBetaCoefficient D))^2 =
-   planeMap ((D.gj 2*D.gj 1)*Ndom).derivative/(planeMap Ndom)^2 := by
+   (planeMap Ndom)^2*(j47 A B)^2:=by
+ have n:planeMap Ndom≠0:=plane_ne (by intro h;have d:=B6407ExteriorNative.locator_degree;rw [h,natDegree_zero] at d;omega)
+ have h:(rationalOdd (nativeBetaCoefficient D))^2 =
+   planeMap ((D.gj 2*D.gj 1)*Ndom).derivative/(planeMap Ndom)^2:=by
   change rationalDerivative (planeMap (D.gj 2*D.gj 1)/planeMap Ndom)=_
   rw [rationalDerivative_div _ _ n,rationalDerivative_algebraMap,
    rationalDerivative_algebraMap,derivative_mul (g:=Ndom)]
@@ -305,11 +308,11 @@ theorem j_product47 (data : A.TerminalData B r) (input : NativeInputs A r) :
  simp only [map_add,map_mul,map_pow]
  field_simp
  <;> ring
-theorem k_square47 (data : A.TerminalData B r) :
+theorem k_square47 (data:A.TerminalData B r) :
   A.terminalK^2=planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*
-   (planeMap (A.secondG B))^4*data.direction^4 + planeMap q*j47 A B*data.direction^2 := by
- have qeq : planeMap q=A.layer.next*(planeMap A.G)^2 := A.layer.wronskian
- have gam : planeMap (C (Ndom.coeff 1))=planeMap (C A.gamma)^4 := by
+   (planeMap (A.secondG B))^4*data.direction^4+planeMap q*j47 A B*data.direction^2:=by
+ have qeq:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
+ have gam:planeMap (C (Ndom.coeff 1))=planeMap (C A.gamma)^4:=by
   rw [←map_pow,←C_pow,A.gamma_eq]
  conv_rhs =>
   rhs
@@ -318,65 +321,65 @@ theorem k_square47 (data : A.TerminalData B r) :
   rw [qeq]
  rw [data.K_eq,add_pow_char _ _ 2,gam,j47]
  ring
-theorem rho_native47 (data : A.TerminalData B r) :
-  rho data=ext (planeMap B.den*A.terminalK/(j47 A B*data.direction)) := by
- have fact : A.terminalD B ^2*A.terminalY B=j47 A B := by
+theorem rho_native47 (data:A.TerminalData B r) :
+  rho data=ext (planeMap B.den*A.terminalK/(j47 A B*data.direction)):=by
+ have fact:A.terminalD B ^2*A.terminalY B=j47 A B:=by
   rw [j47,NativeAlphaData.terminalD,NativeAlphaData.terminalY,mul_pow,
     mul_right_comm,←B.factor]
- have e : planeMap B.den*(A.terminalD B*A.terminalV B)^4/
-    (A.terminalV B*data.S*A.terminalY B)=planeMap B.den*A.terminalK/(j47 A B*data.direction) := by
+ have e:planeMap B.den*(A.terminalD B*A.terminalV B)^4/
+    (A.terminalV B*data.S*A.terminalY B)=planeMap B.den*A.terminalK/(j47 A B*data.direction):=by
   rw [←fact,NativeAlphaData.terminalV,NativeAlphaData.TerminalData.S,data.det]
   field_simp [data.den_ne,data.root_ne,data.direction_ne,A.terminalY_ne B]
  rw [←e]
  simp only [rho,map_mul,map_pow,map_div₀]
 end
 section
-private theorem g_weigh (e G P m M H l t a b d k j q F : E)
-  (jn : j≠0) (dn : d≠0)
-  (hl : H*l=M) (pm : P*m=t*l*d)
-  (kd : k^2=b*a^2*G^4*d^4+q*j*d^2)
-  (fd : F=P^4*(M^2*j^2)) :
+private theorem g_weigh (e G P m M H l t a b d k j q F:E)
+  (jn:j≠0) (dn:d≠0)
+  (hl:H*l=M) (pm:P*m=t*l*d)
+  (kd:k^2=b*a^2*G^4*d^4+q*j*d^2)
+  (fd:F=P^4*(M^2*j^2)) :
   (e*P)^4*(b^2*a^4*(G*P)^8*H^4*m^4+q^2*F*M^2*t^4)=
-   (e*k/(j*d))^4*(F^2*t^4) := by
- have k4 : k^4=b^2*a^4*G^8*d^8+q^2*j^2*d^4 := by
+   (e*k/(j*d))^4*(F^2*t^4):=by
+ have k4:k^4=b^2*a^4*G^8*d^8+q^2*j^2*d^4:=by
   rw [show k^4=(k^2)^2 by ring,kd,add_pow_char _ _ 2];ring
- have pm4 := congrArg (fun x : E => x^4) pm
+ have pm4:=congrArg (fun x:E => x^4) pm
  rw [fd,←hl,div_pow,mul_pow e k,k4]
  field_simp [jn,dn]
  linear_combination e^4*P^8*H^4*b^2*a^4*G^8*pm4
-theorem den47_scale (a b G e P : K[X]) :
-  den47 a b (G*P) (e*P)=P^4*den47 a b G e := by
+theorem den47_scale (a b G e P:K[X]) :
+  den47 a b (G*P) (e*P)=P^4*den47 a b G e:=by
  unfold den47
  ring
-theorem qnum47_weight (data : A.TerminalData B r) (input : NativeInputs A r)
-  {G e H l t m P : K[X]} (pn : P≠0)
-  (g : G=A.secondG B*P) (e0 : e=B.den*P)
-  (hl : H*l=Ndom) (tn : t≠0)
-  (pm : planeMap (P*m)=planeMap (t*l)*data.direction) :
+theorem qnum47_weight (data:A.TerminalData B r) (input:NativeInputs A r)
+  {G e H l t m P:K[X]} (pn:P≠0)
+  (g:G=A.secondG B*P) (e0:e=B.den*P)
+  (hl:H*l=Ndom) (tn:t≠0)
+  (pm:planeMap (P*m)=planeMap (t*l)*data.direction) :
   qden47 (D.gj 2) (D.gj 1) G e t≠0 ∧
    ext (planeMap (qnum47 (D.gj 2) (D.gj 1) G e H t m))=
-    (rho data)^4*ext (planeMap (qden47 (D.gj 2) (D.gj 1) G e t)) := by
- have dn : Ndom≠0 := by
+    (rho data)^4*ext (planeMap (qden47 (D.gj 2) (D.gj 1) G e t)):=by
+ have dn:Ndom≠0:=by
   intro h
-  have d := B6407ExteriorNative.locator_degree
+  have d:=B6407ExteriorNative.locator_degree
   rw [h,natDegree_zero] at d
   omega
- have jn := j_ne47 data
- have h : planeMap H*planeMap l=planeMap Ndom := by rw [←map_mul,hl]
- have fd : planeMap (den47 (D.gj 2) (D.gj 1) G e)=
-   planeMap P^4*(planeMap Ndom^2*j47 A B^2) := by
+ have jn:=j_ne47 data
+ have h:planeMap H*planeMap l=planeMap Ndom:=by rw [←map_mul,hl]
+ have fd:planeMap (den47 (D.gj 2) (D.gj 1) G e)=
+   planeMap P^4*(planeMap Ndom^2*j47 A B^2):=by
   rw [g,e0,den47_scale,map_mul,map_pow,j_product47 data input]
  constructor
- ·have an : planeMap (den47 (D.gj 2) (D.gj 1) G e)≠0 := by
+ ·have an:planeMap (den47 (D.gj 2) (D.gj 1) G e)≠0:=by
    rw [fd]
    exact mul_ne_zero (pow_ne_zero _ (plane_ne pn))
     (mul_ne_zero (pow_ne_zero _ (plane_ne dn)) (pow_ne_zero _ jn))
-  have nt : den47 (D.gj 2) (D.gj 1) G e≠0 := by intro n;exact an (by rw [n,map_zero])
+  have nt:den47 (D.gj 2) (D.gj 1) G e≠0:=by intro n;exact an (by rw [n,map_zero])
   exact mul_ne_zero (pow_ne_zero 2 nt) (pow_ne_zero 4 tn)
  ·rw [rho_native47,←map_pow,←map_mul]
   apply congrArg ext
   rw [map_mul,map_mul] at pm
-  have u := g_weigh (planeMap B.den) _ _ _ _ _ _ _ _ _ _ _ _ _ _ jn data.direction_ne h pm
+  have u:=g_weigh (planeMap B.den) _ _ _ _ _ _ _ _ _ _ _ _ _ _ jn data.direction_ne h pm
    (k_square47 data) fd
   rw [qnum47,qden47,←input.q2]
   simp only [map_mul,map_add,map_pow]
@@ -384,98 +387,98 @@ theorem qnum47_weight (data : A.TerminalData B r) (input : NativeInputs A r)
   exact u
 end
 section
-theorem g_local_zero {k u w i : ℤ} (ui : 0 ≤ i) (ku : -i ≤ k) (un : 0 ≤ u)
-  (wu : w ≤ u+i) (neg : w<0 → -w ≤ k) :
-  4*|k-u+w| ≤ 4*k+4*u-w+10*i := by
- by_cases z : 0 ≤ k-u+w
+theorem g_local_zero {k u w i:ℤ} (ui:0 ≤ i) (ku : -i≤k) (un:0≤u)
+  (wu:w≤u+i) (neg:w<0 → -w≤k) :
+  4*|k-u+w|≤4*k+4*u-w+10*i:=by
+ by_cases z:0≤k-u+w
  ·rw [abs_of_nonneg z];omega
  rw [abs_of_nonpos (le_of_not_ge z)]
  omega
-theorem g_local_pos {k u w i g h : ℤ}
-  (ui : 0 ≤ i) (ku : -i ≤ k) (un : 0 ≤ u)
-  (wu : w ≤ 2*u+i) (so : w-3*i ≤ 2*k)
-  (mn : min (4*(2*g-w-u)) (4*g-2*(u+i))  ≤  4*h)
-  (eq : 0< h → k=u-w) :
-  0 ≤ 4*k+4*u-w-4*g+10*i+4*max 0 h := by
+theorem g_local_pos {k u w i g h:ℤ}
+  (ui:0 ≤ i) (ku : -i≤k) (un:0≤u)
+  (wu:w≤2*u+i) (so:w-3*i≤2*k)
+  (mn:min (4*(2*g-w-u)) (4*g-2*(u+i))  ≤  4*h)
+  (eq:0< h → k=u-w) :
+  0≤4*k+4*u-w-4*g+10*i+4*max 0 h:=by
  omega
-theorem g_local_w {kind : TerminalSiteKind} {n : TerminalPointNumbers}
-  (pr : TerminalPointRows kind n) (gp : 0< n.secondNumerator)
-  (rn : 0≤2*n.terminalDenominator+n.finalSource) :
-  n.secondNumerator-n.firstDirection≤2*(2*n.terminalDenominator+n.finalSource)+kind.lowAllowance := by
- have ip : 0≤ kind.lowAllowance := by cases kind <;> decide
- by_cases hc : n.crossPolynomial< n.secondNumerator
- ·have eq := (wall1_caseB_lt pr gp hc).2.1
-  have cap := pr.effective_pole_cap
-  have sh := pr.shift_cap
-  have loss := pr.loss
-  have phi := pr.phi_eq
-  have co := pr.second_factor
-  have d := pr.D_eq
+theorem g_local_w {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  (pr:TerminalPointRows kind n) (gp:0< n.secondNumerator)
+  (rn:0≤2*n.terminalDenominator+n.finalSource) :
+  n.secondNumerator-n.firstDirection≤2*(2*n.terminalDenominator+n.finalSource)+kind.lowAllowance:=by
+ have ip:0≤ kind.lowAllowance:=by cases kind<;>decide
+ by_cases hc:n.crossPolynomial< n.secondNumerator
+ ·have eq:=(wall1_caseB_lt pr gp hc).2.1
+  have cap:=pr.effective_pole_cap
+  have sh:=pr.shift_cap
+  have loss:=pr.loss
+  have phi:=pr.phi_eq
+  have co:=pr.second_factor
+  have d:=pr.D_eq
   omega
- ·have e := (wall1_caseB_ge pr gp (le_of_not_gt hc)).2.2
+ ·have e:=(wall1_caseB_ge pr gp (le_of_not_gt hc)).2.2
   omega
-theorem g_local_error (data : A.TerminalData B r) (x : L)
-  {kind : TerminalSiteKind} {m : ℤ} (pr : TerminalPointRows kind (data.pointNumbers x m))
-  (hz : (data.pointNumbers x m).secondDenominator=0)
-  (h1 : rho data+1 ≠ 0) :
-  let n := data.pointNumbers x m
+theorem g_local_error (data:A.TerminalData B r) (x:L)
+  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
+  (hz:(data.pointNumbers x m).secondDenominator=0)
+  (h1:rho data+1≠0) :
+  let n:=data.pointNumbers x m
   min (4*(2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-
    (2*n.terminalDenominator+n.finalSource)))
    (4*n.secondNumerator-2*(2*n.terminalDenominator+n.finalSource+kind.lowAllowance))
-   ≤4*ord x (rho data+1) := by
- let n := data.pointNumbers x m
- have ea : ext (rhoErrorA data) ≠ 0 := extend_ne
+   ≤4*ord x (rho data+1):=by
+ let n:=data.pointNumbers x m
+ have ea:ext (rhoErrorA data)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (plane_ne B.den_ne)
    (mul_ne_zero (pow_ne_zero _ (plane_ne (C_ne_zero.mpr A.gamma_ne))) (plane_ne D.g2_ne_zero)))
    (pow_ne_zero _ data.terminalZ_ne)) data.S_ne)
    (mul_ne_zero (pow_ne_zero _ data.terminalV_ne) (A.terminalY_ne B)))
- have eb : ext (rhoErrorB A B) ≠ 0 := extend_ne
+ have eb:ext (rhoErrorB A B)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (plane_ne data.secondG_ne) (plane_ne A.layer.den_ne)) data.terminalCross_ne)
- have es : ext (rhoErrorA data)+ext (rhoErrorB A B) ≠ 0 := by
+ have es:ext (rhoErrorA data)+ext (rhoErrorB A B)≠0:=by
   rw [← rho_add_one data]
   exact h1
- have hm := min_le_ord_add x ea eb es
+ have hm:=min_le_ord_add x ea eb es
  rw [← rho_add_one data] at hm
- have ⟨oa, ob⟩ := rho_error_orders data x
- change ord x (ext (rhoErrorA data)) = n.secondDenominator+n.leading+
+ have ⟨oa,ob⟩:=rho_error_orders data x
+ change ord x (ext (rhoErrorA data))=n.secondDenominator+n.leading+
   2*(n.secondNumerator-3*n.terminalDenominator)+n.resultantDirection-2*n.terminalVOrder-n.finalSource at oa
- change ord x (ext (rhoErrorB A B)) = n.secondNumerator+n.firstDenominator-n.crossPolynomial at ob
- have oa' : ord x (ext (rhoErrorA data)) = n.leading+2*n.secondNumerator-
-   (n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) := by
-  linarith only [oa, hz, pr.V_eq, pr.S_eq, pr.det_eq]
- rw [oa', ob] at hm
+ change ord x (ext (rhoErrorB A B))=n.secondNumerator+n.firstDenominator-n.crossPolynomial at ob
+ have oa':ord x (ext (rhoErrorA data))=n.leading+2*n.secondNumerator-
+   (n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource):=by
+  linarith only [oa,hz,pr.V_eq,pr.S_eq,pr.det_eq]
+ rw [oa',ob] at hm
  change TerminalPointRows kind n at pr
- have l := pr.leading_nonneg
- have d := pr.first_denominator_nonneg
- have e := pr.D_eq
- have c := pr.source_lower
- have f := pr.second_factor
+ have l:=pr.leading_nonneg
+ have d:=pr.first_denominator_nonneg
+ have e:=pr.D_eq
+ have c:=pr.source_lower
+ have f:=pr.second_factor
  dsimp only
  unfold n at *
  omega
 end
 section
-noncomputable def fee47 (A : NativeAlphaData s p q R T)
-  (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x : L) : ℤ :=
+noncomputable def fee47 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ :=
    4*ord x (ext A.terminalK)+4*(2*ord x (ext (A.terminalD B))+
     ord x (ext (A.terminalY B)))+ord x (ext R)-
     5*ord x (ext (planeMap (A.secondG B)))+
     4*ord x (ext (planeMap B.den))+10*squarePolarAllowance D x
-theorem g_cost_away (data : A.TerminalData B r) (input : NativeInputs A r) (x : L)
-  (zero : ord x (ext (planeMap (A.secondG B)))=0) :
-  |ord x ((rho data)^4)| ≤ fee47 A B x := by
- obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
- obtain ⟨m, pr⟩ := data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+theorem g_cost_away (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (zero:ord x (ext (planeMap (A.secondG B)))=0) :
+  |ord x ((rho data)^4)|≤fee47 A B x:=by
+ obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
- obtain ⟨_, ai, _⟩ := atSite.site_values
- let n := data.pointNumbers x m
+ obtain ⟨_,ai,_⟩:=atSite.site_values
+ let n:=data.pointNumbers x m
  change TerminalPointRows kind n at pr
  change n.secondNumerator=0 at zero
- have si := arithmetic_site data input atSite pr
- obtain ⟨_,_,_,wu,neg,_⟩ := wall1_caseA_bounds pr zero
- have bound := g_local_zero si.ii si.k si.rn wu neg
- have zd := pr.second_denominator_nonneg
- have o := rho_order data x m pr
+ have si:=arithmetic_site data input atSite pr
+ obtain ⟨_,_,_,wu,neg,_⟩:=wall1_caseA_bounds pr zero
+ have bound:=g_local_zero si.ii si.k si.rn wu neg
+ have zd:=pr.second_denominator_nonneg
+ have o:=rho_order data x m pr
  dsimp only at o
  rw [ord_pow x (rho_ne data),o,fee47,ai]
  change |((4:ℕ):ℤ)*(n.secondDenominator+n.determinantRoot-
@@ -483,157 +486,157 @@ theorem g_cost_away (data : A.TerminalData B r) (input : NativeInputs A r) (x : 
   4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)+n.firstDirection-
    5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance
  rw [abs_le]
- have ba := abs_le.mp (show |n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+ have ba:=abs_le.mp (show |n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection)| ≤
     (4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)-
     (n.secondNumerator-n.firstDirection)+10*kind.lowAllowance)/4 from
-    by apply (Int.le_ediv_iff_mul_le (by decide : (0:ℤ)<4)).mpr;rw [mul_comm];exact bound)
+    by apply (Int.le_ediv_iff_mul_le (by decide:(0:ℤ)<4)).mpr;rw [mul_comm];exact bound)
  omega
-theorem g_cost_inside (data : A.TerminalData B r) (input : NativeInputs A r) (x : L)
-  (nz : ord x (ext (planeMap (A.secondG B)))≠0)
-  (sn : (rho data)^4+1≠0) :
-  0 ≤ fee47 A B x + max 0 (ord x ((rho data)^4+1)) := by
- obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
- obtain ⟨m, pr⟩ := data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+theorem g_cost_inside (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (nz:ord x (ext (planeMap (A.secondG B)))≠0)
+  (sn:(rho data)^4+1≠0) :
+  0≤fee47 A B x+max 0 (ord x ((rho data)^4+1)):=by
+ obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
- obtain ⟨_, ai, _⟩ := atSite.site_values
- let n := data.pointNumbers x m
+ obtain ⟨_,ai,_⟩:=atSite.site_values
+ let n:=data.pointNumbers x m
  change TerminalPointRows kind n at pr
  change n.secondNumerator≠0 at nz
- have si := arithmetic_site data input atSite pr
- have gp := lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm nz)
- have sw := g_local_w pr gp si.rn
- have pw : (rho data)^4+1=(rho data+1)^4 := by
+ have si:=arithmetic_site data input atSite pr
+ have gp:=lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm nz)
+ have sw:=g_local_w pr gp si.rn
+ have pw:(rho data)^4+1=(rho data+1)^4:=by
   rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,one_pow]
- have h1 : rho data+1≠0 := by
+ have h1:rho data+1≠0:=by
   intro e
-  exact sn (by rw [pw,e,zero_pow (by decide : 4≠0)])
- have hz : n.secondDenominator=0 := pr.coprime_second.resolve_left nz
- have mn := g_local_error data x pr hz h1
- have so := si.so
- have vn := si.vn
- have bn := si.bn
- have bound := g_local_pos si.ii si.k si.rn sw
+  exact sn (by rw [pw,e,zero_pow (by decide:4≠0)])
+ have hz:n.secondDenominator=0:=pr.coprime_second.resolve_left nz
+ have mn:=g_local_error data x pr hz h1
+ have so:=si.so
+ have vn:=si.vn
+ have bn:=si.bn
+ have bound:=g_local_pos si.ii si.k si.rn sw
   (by linarith only [so,vn,bn]) mn
- have hunit (h : 0< ord x (rho data+1)) : ord x (rho data)=0 := by
-  have e : (1:EL)+(rho data+1)=rho data := by
+ have hunit (h:0< ord x (rho data+1)):ord x (rho data)=0:=by
+  have e:(1:EL)+(rho data+1)=rho data:=by
    rw [add_comm 1,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have eq := ord_add_of_lt x (one_ne_zero : (1:EL)≠0) h1 (by simpa only [ord_one] using h)
+  have eq:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using h)
   rw [e,ord_one] at eq
   exact eq.2
- have o := rho_order data x m pr
+ have o:=rho_order data x m pr
  change ord x (rho data)=n.secondDenominator+n.determinantRoot-
   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection) at o
- specialize bound (by intro h;have := hunit h;unfold n at *;omega)
+ specialize bound (by intro h;have:=hunit h;unfold n at *;omega)
  rw [fee47,ai,pw,ord_pow x h1]
- change 0 ≤ 4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)+n.firstDirection-
+ change 0≤4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)+n.firstDirection-
    5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance+
     max 0 (((4:ℕ):ℤ)*ord x (rho data+1))
  unfold n at *
  omega
 end
 section
-noncomputable def score47 (G : K[X]) (P : EL) (x : L) : ℤ :=
+noncomputable def score47 (G:K[X]) (P:EL) (x:L):ℤ :=
   if ord x (ext (planeMap G))=0 then -|ord x P| else max 0 (ord x (P+1))
-def Profit47 (G : K[X]) (P : EL) : Prop :=
- P≠0 ∧ (P+1≠0 → ∃ A : Finset L, ∀ S : Finset L, A⊆S → 0 < ∑ x∈S,score47 G P x)
-theorem g_score47 (data : A.TerminalData B r) (input : NativeInputs A r)
-  (var : gterm47 A B<0) :
-  Profit47 (A.secondG B) ((rho data)^4) := by
+def Profit47 (G:K[X]) (P:EL):Prop :=
+ P≠0∧(P+1≠0 → ∃ A:Finset L,∀ S:Finset L,A⊆S → 0 < ∑ x∈S,score47 G P x)
+theorem g_score47 (data:A.TerminalData B r) (input:NativeInputs A r)
+  (var:gterm47 A B<0) :
+  Profit47 (A.secondG B) ((rho data)^4):=by
  refine ⟨pow_ne_zero _ (rho_ne data),?_⟩
  intro sn
- let g := ext (planeMap (A.secondG B))
- let rv := ext R
- let k := ext A.terminalK
- let d := ext (A.terminalD B)
- let y := ext (A.terminalY B)
- let e := ext (planeMap B.den)
- let U := (terminalSupport g ∪ terminalSupport rv) ∪
+ let g:=ext (planeMap (A.secondG B))
+ let rv:=ext R
+ let k:=ext A.terminalK
+ let d:=ext (A.terminalD B)
+ let y:=ext (A.terminalY B)
+ let e:=ext (planeMap B.den)
+ let U:=(terminalSupport g ∪ terminalSupport rv) ∪
   (terminalSupport k ∪ terminalSupport d) ∪ (terminalSupport y ∪ terminalSupport e)
  refine ⟨U,?_⟩
  intro S hs
- have sg : terminalSupport g ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have sr : terminalSupport rv ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have sk : terminalSupport k ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have sd : terminalSupport d ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have sy : terminalSupport y ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have se : terminalSupport e ⊆ S := Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
- have point (x : L) (_ : x∈S) :
-   0 ≤ fee47 A B x + score47 (A.secondG B) ((rho data)^4) x := by
+ have sg:terminalSupport g ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have sr:terminalSupport rv ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have sk:terminalSupport k ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have sd:terminalSupport d ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have sy:terminalSupport y ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have se:terminalSupport e ⊆ S:=Finset.Subset.trans (by intro x hx;simp [U,hx]) hs
+ have point (x:L) (_:x∈S) :
+   0≤fee47 A B x+score47 (A.secondG B) ((rho data)^4) x:=by
   unfold score47
   split
   ·rename_i h
    exact sub_nonneg.mpr (g_cost_away data input x h)
   ·rename_i h
    exact g_cost_inside data input x h sn
- have sm := Finset.sum_le_sum point
- have av := sum_allowance_le D S
- have ed : spatialDegree e = (B.den.natDegree:ℤ) := by
+ have sm:=Finset.sum_le_sum point
+ have av:=sum_allowance_le D S
+ have ed:spatialDegree e=(B.den.natDegree:ℤ):=by
   rw [show e=ext (planeMap B.den) from rfl,spatialDegree_extend _ _ (plane_ne B.den_ne),
    spatialDegree_algebraMap]
  change ∑ _x∈S,(0:ℤ) ≤ ∑ x∈S,(4*ord x k+4*(2*ord x d+ord x y)+ord x rv-
    5*ord x g+4*ord x e+10*squarePolarAllowance D x+
    score47 (A.secondG B) ((rho data)^4) x) at sm
- simp only [Finset.sum_const_zero, Finset.sum_sub_distrib,
-   Finset.sum_add_distrib, ← Finset.mul_sum,
-   terminal_sum_degree g S sg, terminal_sum_degree rv S sr, terminal_sum_degree k S sk,
-   terminal_sum_degree d S sd, terminal_sum_degree y S sy, terminal_sum_degree e S se] at sm
+ simp only [Finset.sum_const_zero,Finset.sum_sub_distrib,
+   Finset.sum_add_distrib,← Finset.mul_sum,
+   terminal_sum_degree g S sg,terminal_sum_degree rv S sr,terminal_sum_degree k S sk,
+   terminal_sum_degree d S sd,terminal_sum_degree y S sy,terminal_sum_degree e S se] at sm
  change 4*spatialDegree k+4*(2*spatialDegree d+spatialDegree y)+spatialDegree rv-
     5*spatialDegree g+4*(B.den.natDegree:ℤ)+10*((D.n0:ℤ)+(D.n1:ℤ))<0 at var
  push_cast at av
  linarith only [sm,ed,var,av]
 end
 section
-private theorem g_compare (G : K[X]) (P Q : EL) (pn : P≠0) (qn : Q≠0)
-  (ps : P+1≠0) (qs : Q+1≠0) (n : P+Q≠0) (x : L)
-  (same : ord x (ext (planeMap G))≠0 →
-    ord x P=ord x Q ∧ ord x (P+1)=ord x (Q+1)) :
-  score47 G P x+score47 G Q x ≤ 2*ord x (P+Q)-ord x P-ord x Q := by
- have t := min_le_ord_add x pn qn n
+private theorem g_compare (G:K[X]) (P Q:EL) (pn:P≠0) (qn:Q≠0)
+  (ps:P+1≠0) (qs:Q+1≠0) (n:P+Q≠0) (x:L)
+  (same:ord x (ext (planeMap G))≠0 →
+    ord x P=ord x Q∧ord x (P+1)=ord x (Q+1)) :
+  score47 G P x+score47 G Q x≤2*ord x (P+Q)-ord x P-ord x Q:=by
+ have t:=min_le_ord_add x pn qn n
  unfold score47
- by_cases z : ord x (ext (planeMap G))=0
+ by_cases z:ord x (ext (planeMap G))=0
  ·rw [ite_eq_left z,ite_eq_left z]
-  have a := neg_abs_le (ord x P)
-  have b := neg_abs_le (ord x Q)
-  have c := le_abs_self (ord x P)
-  have d := le_abs_self (ord x Q)
+  have a:=neg_abs_le (ord x P)
+  have b:=neg_abs_le (ord x Q)
+  have c:=le_abs_self (ord x P)
+  have d:=le_abs_self (ord x Q)
   omega
  rw [ite_eq_right z,ite_eq_right z]
- obtain ⟨pq,pq1⟩ := same z
- have eq : P+1+(Q+1)=P+Q := by rw [add_add_add_comm,CharTwo.add_self_eq_zero,add_zero]
- have s := min_le_ord_add x ps qs (show P+1+(Q+1)≠0 by rw [eq];exact n)
+ obtain ⟨pq,pq1⟩:=same z
+ have eq:P+1+(Q+1)=P+Q:=by rw [add_add_add_comm,CharTwo.add_self_eq_zero,add_zero]
+ have s:=min_le_ord_add x ps qs (show P+1+(Q+1)≠0 by rw [eq];exact n)
  rw [eq] at s
- by_cases v : 0< ord x (P+1)
- ·have e : (1:EL)+(P+1)=P := by
+ by_cases v:0< ord x (P+1)
+ ·have e:(1:EL)+(P+1)=P:=by
    rw [add_comm 1,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have g := ord_add_of_lt x (one_ne_zero : (1:EL)≠0) ps (by simpa only [ord_one] using v)
+  have g:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) ps (by simpa only [ord_one] using v)
   rw [e,ord_one] at g
   omega
  omega
-theorem g_equal47 {G : K[X]} {P Q : EL} (p : Profit47 G P) (q : Profit47 G Q)
-  (d : spatialDegree P=spatialDegree Q)
-  (m : P+1=0 ↔ Q+1=0)
-  (same : ∀x : L, ord x (ext (planeMap G))≠0 →
-    ord x P=ord x Q ∧ ord x (P+1)=ord x (Q+1)) :
-  P=Q := by
- by_cases ps : P+1=0
+theorem g_equal47 {G:K[X]} {P Q:EL} (p:Profit47 G P) (q:Profit47 G Q)
+  (d:spatialDegree P=spatialDegree Q)
+  (m:P+1=0↔Q+1=0)
+  (same:∀x:L,ord x (ext (planeMap G))≠0 →
+    ord x P=ord x Q∧ord x (P+1)=ord x (Q+1)) :
+  P=Q:=by
+ by_cases ps:P+1=0
  ·exact add_right_cancel (ps.trans (m.mp ps).symm)
- have qs : Q+1≠0 := mt m.mpr ps
+ have qs:Q+1≠0:=mt m.mpr ps
  by_contra neq
- have n : P+Q≠0 := fun h => neq ((eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _))
- obtain ⟨A,pa⟩ := p.2 ps
- obtain ⟨B,pb⟩ := q.2 qs
- let S := A ∪ B ∪ (terminalSupport P ∪ terminalSupport Q ∪ terminalSupport (P+Q))
- have p1 := pa S (by intro x hx;simp [S,hx])
- have p2 := pb S (by intro x hx;simp [S,hx])
- have sp : terminalSupport P ⊆ S := by intro x hx;simp [S,hx]
- have sq : terminalSupport Q ⊆ S := by intro x hx;simp [S,hx]
- have sr : terminalSupport (P+Q) ⊆ S := by intro x hx;simp [S,hx]
- have bound := Finset.sum_le_sum (s:=S) (fun x _ => g_compare G P Q p.1 q.1 ps qs n x (same x))
+ have n:P+Q≠0:=fun h => neq ((eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _))
+ obtain ⟨A,pa⟩:=p.2 ps
+ obtain ⟨B,pb⟩:=q.2 qs
+ let S:=A ∪ B ∪ (terminalSupport P ∪ terminalSupport Q ∪ terminalSupport (P+Q))
+ have p1:=pa S (by intro x hx;simp [S,hx])
+ have p2:=pb S (by intro x hx;simp [S,hx])
+ have sp:terminalSupport P ⊆ S:=by intro x hx;simp [S,hx]
+ have sq:terminalSupport Q ⊆ S:=by intro x hx;simp [S,hx]
+ have sr:terminalSupport (P+Q) ⊆ S:=by intro x hx;simp [S,hx]
+ have bound:=Finset.sum_le_sum (s:=S) (fun x _ => g_compare G P Q p.1 q.1 ps qs n x (same x))
  rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_sub_distrib,
    ←Finset.mul_sum,terminal_sum_degree P S sp,terminal_sum_degree Q S sq,
    terminal_sum_degree (P+Q) S sr] at bound
- have low := spatialDegree_add_le n
+ have low:=spatialDegree_add_le n
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -653,61 +656,61 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
-variable {S : Finset K} {q : ℕ} (f : Family47 S q)
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 noncomputable section
 namespace Span47
-variable {f} (s : f.Span47)
+variable {f} (s:f.Span47)
 structure Square where
- t : K[X]
- dn : s.D=t^2
- h : Fin 2 → K[X]
- flat : ∀ i, s.u i=(h i)^2
- κ : K[X]
- kd : κ.natDegree≤0
- mh : hasseDeriv 2 Ndom=κ*Ndom.derivative
-theorem square_of_flat (t : K[X]) (de : s.D=t^2) (flat : ∀i,s.T i=0) :
-  Nonempty s.Square := by
- obtain ⟨κ,kd,mh⟩ := locator_operator_coefficient
- have sq (i : Fin 2) : ∃h : K[X], s.u i=h^2 := by
+ t:K[X]
+ dn:s.D=t^2
+ h:Fin 2 → K[X]
+ flat:∀ i,s.u i=(h i)^2
+ κ:K[X]
+ kd:κ.natDegree≤0
+ mh:hasseDeriv 2 Ndom=κ*Ndom.derivative
+theorem square_of_flat (t:K[X]) (de:s.D=t^2) (flat:∀i,s.T i=0) :
+  Nonempty s.Square:=by
+ obtain ⟨κ,kd,mh⟩:=locator_operator_coefficient
+ have sq (i:Fin 2):∃h:K[X],s.u i=h^2:=by
   apply (derivative_eq_zero_iff_sq _).mp
-  have e := flat i
+  have e:=flat i
   rw [T,de,derivative_mul,derivative_square,zero_mul,zero_add] at e
   exact (mul_eq_zero.mp e).resolve_left (de ▸ s.dn)
  choose h hh using sq
  exact ⟨⟨t,de,h,hh,κ,kd,mh⟩⟩
 namespace Square
-variable {s} (g : s.Square)
-def hz (z : K) := part g.h (C (z^q))
-def nz (z : K) := g.t*f.msg z+f.H*g.hz z
-theorem tn : g.t≠0 := by
+variable {s} (g:s.Square)
+def hz (z:K):=part g.h (C (z^q))
+def nz (z:K):=g.t*f.msg z+f.H*g.hz z
+theorem tn:g.t≠0:=by
  intro h
- exact s.dn (by rw [g.dn,h,zero_pow (by decide : 2≠0)])
-theorem td : g.t.natDegree≤637952 := by
- have b := s.dd
+ exact s.dn (by rw [g.dn,h,zero_pow (by decide:2≠0)])
+theorem td:g.t.natDegree≤646636:=by
+ have b:=s.dd
  rw [g.dn,natDegree_pow] at b
  omega
-theorem uz_sq (z : K) : s.uz z=(g.hz z)^2 := by
+theorem uz_sq (z:K):s.uz z=(g.hz z)^2:=by
  rw [uz,hz,part,part,g.flat,g.flat,zc47,add_pow_char _ _ 2,mul_pow]
-theorem nz_sq (z : K) : part s.U (C (z^q)^2)=(g.nz z)^2 := by
+theorem nz_sq (z:K):part s.U (C (z^q)^2)=(g.nz z)^2:=by
  rw [s.u_part,g.dn,show part s.u (C (z^q)^2)=(g.hz z)^2 from g.uz_sq z,
   nz,add_pow_char (g.t*f.msg z) (f.H*g.hz z) 2,mul_pow,mul_pow,msg]
-theorem nd (z : K) : (g.nz z).natDegree≤1686526 := by
- have b := part_deg s.ud (z^q) 2
+theorem nd (z:K):(g.nz z).natDegree≤1695210:=by
+ have b:=part_deg s.ud (z^q) 2
  rw [g.nz_sq,natDegree_pow] at b
  omega
-theorem wz_formula (z : K) :
-  s.wz z=f.H*(g.hz z)^4+g.t^2*s.vz z := by
+theorem wz_formula (z:K) :
+  s.wz z=f.H*(g.hz z)^4+g.t^2*s.vz z:=by
  rw [s.wz_eq,g.uz_sq,g.dn,←pow_mul]
-theorem wz_main (z : K) :
-  f.H^3*s.wz z=(g.nz z)^4+g.t^2*part s.V (C (z^q)^4) := by
+theorem wz_main (z:K) :
+  f.H^3*s.wz z=(g.nz z)^4+g.t^2*part s.V (C (z^q)^4):=by
  rw [show (g.nz z)^4=((g.nz z)^2)^2 by ring,←g.nz_sq,←g.dn]
  rw [wz,part,part,part,zc47,add_pow_char _ _ 2,mul_pow,←pow_mul]
- linear_combination s.W_eq 0 + C (z^q)^4*s.W_eq 1
+ linear_combination s.W_eq 0+C (z^q)^4*s.W_eq 1
 end Square
 end Span47
 end
@@ -729,34 +732,34 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
-variable {S : Finset K} {q : ℕ} (f : Family47 S q)
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 noncomputable section
 namespace Span47
-variable {f} (s : f.Span47)
-theorem msg_bound (t B H N y h zz : K[X])
-  (m1 : H^2∣zz+(H*B*y).derivative) (e : N=t*y+H*h)
-  (td : t.natDegree≤637952) (bd : B.natDegree≤318976)
-  (hd : 2072802≤ H.natDegree) (hu : H.natDegree≤2097152)
-  (nd : N.natDegree≤1686526) (zd : zz.natDegree≤3464700)
-  (zflat : zz.derivative=0) :
-  ∃R:K[X], R.derivative=0 ∧ H^2*R=t^2*zz+(H*B*t*N).derivative ∧ t∣R+t.derivative*B*h ∧
-   (R≠0 → R.natDegree+42952≤ t.natDegree) := by
- obtain ⟨P,ep⟩ := m1
- have hn : H≠0 := by intro k;rw [k,natDegree_zero] at hd;omega
- have eq : H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative := by
+variable {f} (s:f.Span47)
+theorem msg_bound (t B H N y h zz:K[X])
+  (m1:H^2∣zz+(H*B*y).derivative) (e:N=t*y+H*h)
+  (td:t.natDegree≤646636) (bd:B.natDegree≤323318)
+  (hd:2069002≤ H.natDegree) (hu:H.natDegree≤2097152)
+  (nd:N.natDegree≤1695210) (zd:zz.natDegree≤3469042)
+  (zflat:zz.derivative=0) :
+  ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h ∧
+   (R≠0 → R.natDegree+22326≤ t.natDegree):=by
+ obtain ⟨P,ep⟩:=m1
+ have hn:H≠0:=by intro k;rw [k,natDegree_zero] at hd;omega
+ have eq:H^2*((t*(B*h)).derivative+t^2*P)=t^2*zz+(H*B*t*N).derivative:=by
   rw [e,show H*B*t*(t*y+H*h)=t^2*(H*B*y)+H^2*(t*(B*h)) by ring,derivative_add,
    derivative_mul (f:=t^2),derivative_square,zero_mul,zero_add,derivative_mul (f:=H^2),
    derivative_square,zero_mul,zero_add]
   linear_combination -t^2*ep
- let R := (t*(B*h)).derivative+t^2*P
+ let R:=(t*(B*h)).derivative+t^2*P
  refine ⟨R,?_,eq,?_,?_⟩
- ·have flat : P.derivative=0 := by
-   have de := congrArg derivative ep
+ ·have flat:P.derivative=0:=by
+   have de:=congrArg derivative ep
    rw [derivative_add,zflat,derivative_twice_zero,derivative_mul,
     derivative_square,zero_mul,zero_add,zero_add] at de
    exact (mul_eq_zero.mp de.symm).resolve_left (pow_ne_zero _ hn)
@@ -769,72 +772,66 @@ theorem msg_bound (t B H N y h zz : K[X])
   linear_combination t.derivative*B*h*CharTwo.two_eq_zero (R:=K[X])
  ·intro rn
   change H^2*R=_ at eq
-  have d := congrArg natDegree eq
+  have d:=congrArg natDegree eq
   rw [natDegree_mul (pow_ne_zero _ hn) rn,natDegree_pow] at d
-  have a := natDegree_add_le (t^2*zz) (H*B*t*N).derivative
-  have b := natDegree_mul_le (p:=t^2) (q:=zz)
+  have a:=natDegree_add_le (t^2*zz) (H*B*t*N).derivative
+  have b:=natDegree_mul_le (p:=t^2) (q:=zz)
   rw [natDegree_pow] at b
-  have c := natDegree_derivative_le (H*B*t*N)
-  have v := natDegree_mul_le (p:=H*B*t) (q:=N)
-  have w := natDegree_mul_le (p:=H*B) (q:=t)
-  have x := natDegree_mul_le (p:=H) (q:=B)
+  have c:=natDegree_derivative_le (H*B*t*N)
+  have v:=natDegree_mul_le (p:=H*B*t) (q:=N)
+  have w:=natDegree_mul_le (p:=H*B) (q:=t)
+  have x:=natDegree_mul_le (p:=H) (q:=B)
   omega
 namespace Square
-variable {s} (g : s.Square) (r : f.Rich)
-def Mz (z : K) := L g.κ (r.l*s.wz z)
-theorem md (z : K) (mn : g.Mz r z≠0) : (g.Mz r z).natDegree+723852≤2*g.t.natDegree := by
+variable {s} (g:s.Square) (r:f.Rich)
+def Mz (z:K):=L g.κ (r.l*s.wz z)
+theorem md (z:K) (mn:g.Mz r z≠0):(g.Mz r z).natDegree+691284≤2*g.t.natDegree:=by
  refine cubic_deg g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
   g.kd g.mh ?_ (part_deg s.vd (z^q) 4) r.ld mn
  rw [←r.hl]
  linear_combination r.l^4*g.wz_main z
-theorem coeff_dvd (z : K) (hz : z∈S) :
-  g.t^2 ∣ f.a z*g.Mz r z+r.l*f.b z*g.t.derivative^2*(g.hz z)^2 := by
- obtain ⟨k,e⟩ := s.vz_dvd z hz
+theorem coeff_dvd (z:K) (hz:z∈S) :
+  g.t^2∣f.a z*g.Mz r z+r.l*f.b z*g.t.derivative^2*(g.hz z)^2:=by
+ obtain ⟨k,e⟩:=s.vz_dvd z hz
  rw [g.dn,g.uz_sq] at e
- have eq : r.l*s.wz z=Ndom*(g.hz z)^4+g.t^2*(r.l*s.vz z) := by
+ have eq:r.l*s.wz z=Ndom*(g.hz z)^4+g.t^2*(r.l*s.vz z):=by
   rw [g.wz_formula,←r.hl]
   ring
  refine ⟨f.a z*L g.κ (r.l*s.vz z)+g.t.derivative^2*r.l*k,?_⟩
  rw [Mz,eq,delta_row _ _ _ _ _ _ g.mh]
  linear_combination g.t.derivative^2*r.l*e
-theorem coeff_square (z : K) (hz : z∈S) :
-  ∃R : K[X], R.derivative=0 ∧ f.H^2*R=g.t^2*r.M1 z+(f.H*f.b z*g.t*g.nz z).derivative ∧
-    f.a z*f.b z*g.Mz r z=r.l*R^2 := by
- obtain ⟨R,rf,main,⟨j,je⟩,rd⟩ := msg_bound g.t (f.b z) f.H (g.nz z) (f.msg z) (g.hz z)
+theorem coeff_square (z:K) (hz:z∈S) :
+  ∃R:K[X],R.derivative=0∧f.H^2*R=g.t^2*r.M1 z+(f.H*f.b z*g.t*g.nz z).derivative ∧
+    f.a z*f.b z*g.Mz r z=r.l*R^2:=by
+ obtain ⟨R,rf,main,⟨j,je⟩,rd⟩:=msg_bound g.t (f.b z) f.H (g.nz z) (f.msg z) (g.hz z)
   (r.M1 z) (r.m1 z hz) rfl g.td (f.bd z hz) f.hd f.hu (g.nd z) (r.md1 z hz) (r.flat1 z hz)
  refine ⟨R,rf,main,?_⟩
- have dvd : g.t^2∣f.a z*f.b z*g.Mz r z+r.l*R^2 := by
-  obtain ⟨k,ke⟩ := g.coeff_dvd r z hz
+ have dvd:g.t^2∣f.a z*f.b z*g.Mz r z+r.l*R^2:=by
+  obtain ⟨k,ke⟩:=g.coeff_dvd r z hz
   refine ⟨f.b z*k+r.l*j^2,?_⟩
-  have js := congrArg (fun x:K[X] => x^2) je
+  have js:=congrArg (fun x:K[X] => x^2) je
   rw [add_pow_char _ _ 2] at js
   linear_combination f.b z*ke+r.l*js-r.l*(g.t.derivative*f.b z*g.hz z)^2*CharTwo.two_eq_zero (R:=K[X])
- by_cases pos : 0< g.t.natDegree
- ·have low : (f.a z*f.b z*g.Mz r z+r.l*R^2).natDegree < (g.t^2).natDegree := by
+ by_cases pos:0< g.t.natDegree
+ ·have low:(f.a z*f.b z*g.Mz r z+r.l*R^2).natDegree<(g.t^2).natDegree:=by
    rw [natDegree_pow]
    apply lt_of_le_of_lt (natDegree_add_le _ _) (max_lt _ _)
-   ·by_cases mn : g.Mz r z=0
+   ·by_cases mn:g.Mz r z=0
     ·rw [mn,mul_zero,natDegree_zero];omega
-    have m := g.md r z mn
-    have a := natDegree_mul_le.trans (Nat.add_le_add (f.ad z hz) (f.bd z hz))
-    have b := natDegree_mul_le (p:=f.a z*f.b z) (q:=g.Mz r z)
+    have m:=g.md r z mn
+    have a:=natDegree_mul_le.trans (Nat.add_le_add (f.ad z hz) (f.bd z hz))
+    have b:=natDegree_mul_le (p:=f.a z*f.b z) (q:=g.Mz r z)
     omega
-   ·by_cases rn : R=0
-    ·rw [rn,zero_pow (by decide : 2≠0),mul_zero,natDegree_zero];omega
-    have a := rd rn
-    have b := natDegree_mul_le (p:=r.l) (q:=R^2)
+   ·by_cases rn:R=0
+    ·rw [rn,zero_pow (by decide:2≠0),mul_zero,natDegree_zero];omega
+    have a:=rd rn
+    have b:=natDegree_mul_le (p:=r.l) (q:=R^2)
     rw [natDegree_pow] at b
-    have := r.ld
+    have:=r.ld
     omega
-  have e : f.a z*f.b z*g.Mz r z+r.l*R^2=0 :=
+  have e:f.a z*f.b z*g.Mz r z+r.l*R^2=0 :=
    Classical.byContradiction fun n => (not_lt.mpr (natDegree_le_of_dvd dvd n)) low
   exact (eq_neg_of_add_eq_zero_left e).trans (CharTwo.neg_eq _)
- ·have mn : g.Mz r z=0 := by by_contra n;have := g.md r z n;omega
-  have rn : R=0 := by by_contra n;have := rd n;omega
-  rw [mn,rn,zero_pow (by decide : 2≠0),mul_zero,mul_zero]
-end Square
-end Span47
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
+ ·have mn:g.Mz r z=0:=by by_contra n;have:=g.md r z n;omega
+  have rn:R=0:=by by_contra n;have:=rd n;omega
+  rw [mn,rn,zero_pow (by decide:2≠0),mul_zero,mul_zero]

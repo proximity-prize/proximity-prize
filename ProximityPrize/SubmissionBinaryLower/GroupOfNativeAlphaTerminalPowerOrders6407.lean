@@ -24,7 +24,7 @@ private theorem Mn:Ndom≠0:=fun z=> by
 private theorem node_source_order (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
   (sep:source.Separable) (Gn:G₀≠0)
   (loc:Ndom*d^4=(C γ)^4*source+G₀^4) (node:ord x (ext (planeMap Ndom))=1):
-  ord x (ext (planeMap source))=(if 0 < ord x (ext (planeMap G₀)) then 1 else 0):=by
+  ord x (ext (planeMap source))=(if 0<ord x (ext (planeMap G₀)) then 1 else 0):=by
  let μ:=jK γ
  let yy:=(source.map jK).eval x
  let gg:=(G₀.map jK).eval x
@@ -67,7 +67,7 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
   (Rn:R≠0) (Tn:T≠0) (data:A.TerminalData B r)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
@@ -203,9 +203,9 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
  have sh:i≤e:=by
   change (e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1) at site
   rcases site with h|h|h
-  ·rw [h.1,h.2] <;> decide
-  ·rw [h.1,h.2] <;> decide
-  ·rw [h.1,h.2] <;> decide
+  ·rw [h.1,h.2]<;>decide
+  ·rw [h.1,h.2]<;>decide
+  ·rw [h.1,h.2]<;>decide
  have bd:rationalOdd (b*V)=rationalOdd (b*P/Q₀)+γ*M*R₀/g*ext A.P:=by
   have e:=congrArg ext b₀
   simp only [map_mul,map_add,map_div₀,←rationalOdd_extend] at e
@@ -293,8 +293,8 @@ gives the finite bound on the exponent, and the terminal derivative is
 nonzero by maximality. -/
 theorem second_exact_level (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
-  ∃ j:ℕ, ∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
+  ∃ j:ℕ,∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
    A.secondG B=a^(2^j)∧B.den=e^(2^j)∧(a*e).derivative≠0:=by
  obtain ⟨gn,gd⟩:=A.second_G_degree B bn width
  let Level (j:ℕ):Prop:= ∃ a e:K[X],A.secondG B=a^(2^j)∧B.den=e^(2^j)
@@ -408,5 +408,3 @@ theorem terminal_power_ratio_gap (j:ℕ) (level:4≤ j) (az z:ℤ)
    _=(16*((2^(j-4):ℕ):ℤ))*6:=by ring
    _≤(16*((2^(j-4):ℕ):ℤ))*z:=mul_le_mul_of_nonneg_left (by omega) pos
    _=_:=by ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

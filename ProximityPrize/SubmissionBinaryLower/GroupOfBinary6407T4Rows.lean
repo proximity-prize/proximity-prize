@@ -43,11 +43,11 @@ private lemma list_sum_range_eq_finset_sum (n:ℕ) (f:ℕ→ℤ):
  | succ k ih=>
    rw [List.range_succ,List.map_append,List.sum_append,ih,Finset.sum_range_succ]
    simp
-lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0 < wY) (Wnum Wden:ℤ) (hden:0 < Wden):
+lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
   (varsKerDUpperNum wY s Wnum Wden:ℚ)/((8*(wY:ℤ)*Wden*Wden:ℤ):ℚ) =
    varsKerDUpperQ wY ((Wnum:ℚ)/(Wden:ℚ)) s:=by
- have hwQ:(0:ℚ) < (wY:ℚ):=by exact_mod_cast hwY
- have hdQ:(0:ℚ) < (Wden:ℚ):=by exact_mod_cast hden
+ have hwQ:(0:ℚ)<(wY:ℚ):=by exact_mod_cast hwY
+ have hdQ:(0:ℚ)<(Wden:ℚ):=by exact_mod_cast hden
  -- Rewrite nested foldl to Finset double sum!
  let term (k r:ℕ):ℤ:=
   if k+r≤s then
@@ -75,7 +75,7 @@ lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0 < wY) (Wnum Wden:ℤ) (hden:0 < Wden
       let u1N:ℤ:=max 0 (uN+(wY:ℤ)*Wden)
       let u0N:ℤ:=max 0 uN
       acc2+(u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden)
-     else acc2)=acc2+term k r:=fun acc2 r=> by dsimp [term];split_ifs <;> ring
+     else acc2)=acc2+term k r:=fun acc2 r=> by dsimp [term];split_ifs<;>ring
    simp_rw [hite]
    rw [list_foldl_add,list_sum_range_eq_finset_sum]
   simp_rw [hinner]
@@ -152,9 +152,9 @@ def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
  let tDen:ℕ:=B6407HybridP64.A - wY
  let psi0:ℕ:=1+(2*wY - 1)*(2*w.h0 - 1)+2*(w.h0 - (2*wY+1))
  (d == 1) && (q₀ == 1 || q₀ == 2) &&
- (2*B*W_Phi < 2^64) &&
- ((M_W+B)*(4*W_Phi) < 2^64) &&
- (1≤w.h0) && (1≤w.q_aux) && (0 < w.M0) &&
+ (2*B*W_Phi<2^64) &&
+ ((M_W+B)*(4*W_Phi)<2^64) &&
+ (1≤w.h0) && (1≤w.q_aux) && (0<w.M0) &&
  (B≤2*m*(w.h0+1)) &&
  (B6407HybridP64.A+4*DeltaMax+1≤4*(w.h0+1)*wY) &&
  (4*B≤w.q_aux) &&
@@ -195,7 +195,7 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
   checkSideP64 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1478661-1048575
+  let den:=1478581-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))
@@ -246,6 +246,3 @@ structure T4BBranch where
  odeCase:Nat
  deriving Repr,DecidableEq
 /-! ### Part 3: Bin-level bucket-ladder checker (`checkT4Bin`) -/
-end B6407T4Rows
-end ProximityPrize.SubmissionBinaryLower
-end

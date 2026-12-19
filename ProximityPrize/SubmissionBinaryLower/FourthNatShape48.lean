@@ -111,7 +111,3 @@ theorem shape:Pole48.Fixed.Shape t D.F:=by
   left
   intro ux
   exact c.simple x (van_dvd ux ut) (van_dvd ux h) (van_dvd ux du)
-end Charges
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

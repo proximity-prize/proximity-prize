@@ -33,7 +33,7 @@ theorem vpow {p:K[X]} (pn:p≠0) (n:ℕ):
 theorem vconst (a:K):v4 i x (C a)=0:=by
  unfold v4;rw [Polynomial.map_C,mult_C]
 theorem vroot {p:K[X]} (pn:p≠0):
-  0 < v4 i x p↔(p.map i).eval x=0:=by
+  0<v4 i x p↔(p.map i).eval x=0:=by
  unfold v4 mult
  rw [Int.natCast_pos,rootMultiplicity_pos (mapN i pn)]
  rfl
@@ -43,7 +43,7 @@ theorem vunit {p:K[X]} (u:(p.map i).eval x≠0):v4 i x p=0:=by
  have pn:p≠0:=by intro z;rw [z,Polynomial.map_zero,eval_zero] at u;contradiction
  exact le_antisymm (not_lt.mp (mt (vroot i x pn).mp u)) (vnn i x p)
 theorem vtwo {p:K[X]} (pn:p≠0):
-  1 < v4 i x p↔(p.map i).eval x=0∧(p.derivative.map i).eval x=0:=by
+  1<v4 i x p↔(p.map i).eval x=0∧(p.derivative.map i).eval x=0:=by
  unfold v4 mult
  rw [← derivative_map]
  change _↔(p.map i).IsRoot x∧((p.map i).derivative).IsRoot x
@@ -102,7 +102,7 @@ theorem hasse [CharP F 2] (h:At4 i x p n) (k:ℕ):
  have pn:p≠0:=by intro z;simp [z] at nz
  have v:=h pn
  let a:=(p.map i).rootMultiplicity x
- have dv:(X-C x)^(a-k) ∣ (hasseDeriv k p).map i:=by
+ have dv:(X-C x)^(a-k)∣(hasseDeriv k p).map i:=by
   obtain ⟨P,eq⟩:=pow_rootMultiplicity_dvd (p.map i) x
   rw [←hasseDeriv_map,eq]
   exact order43_loss x P a k
@@ -136,7 +136,7 @@ theorem vnode:v4 i x Ndom≤1:=by
  have v:=((vtwo i x ndomN).mp h).2
  rw [locator_structure.1,Polynomial.map_C,eval_C] at v
  exact (_root_.map_ne_zero i).mpr locator_structure.2.1 v
-theorem vloc {A:Finset I} (h:0 < v4 i x (loc A)):
+theorem vloc {A:Finset I} (h:0<v4 i x (loc A)):
   ∃ j∈A,x=i (BinaryIRSProfile.domain j):=by
  have z:=(vroot i x (loc_nonzero A)).mp h
  rw [loc,Polynomial.map_prod,eval_prod,Finset.prod_eq_zero_iff] at z
@@ -480,7 +480,7 @@ theorem triple_degree49:(loc (triple49 D)).natDegree=D.n3:=by
  exact loc_deg (Finset.univ.filter fun j:I=> 3≤ D.k j)
 theorem vtriple49 (h:0< v4 i x (loc (triple49 D))):
   v4 i x Ndom=1∧v4 i x (loc (triple49 D))=1:=by
- have dvd:loc (triple49 D) ∣ Ndom:=by
+ have dvd:loc (triple49 D)∣Ndom:=by
   rw [v_univ47]
   exact Finset.prod_dvd_prod_of_subset _ _ _ (Finset.subset_univ _)
  have:=vdvd i x ndomN dvd
@@ -492,7 +492,7 @@ theorem shiftCore52 {S:KerD45Syzygy D} (bn:D.gj 1≠0) (j:I) (hj:x=i (BinaryIRSP
   3≤ v4 i x (D.gj 1)∧1≤ v4 i x (D.gj 2):=by
  let ℓ:=X-C (BinaryIRSProfile.domain j)
  have ln:ℓ≠0:=X_sub_C_ne_zero _
- have lt:0 < v4 i x ℓ:=by
+ have lt:0<v4 i x ℓ:=by
   apply (vroot i x ln).mpr
   rw [hj,veval];simp [ℓ]
  have div (n:ℕ) (g:K[X]) (d:ℓ^n∣g):At4 i x g (n:ℤ):=by
@@ -553,7 +553,7 @@ private theorem triple_price52 {h o d r z b p a:ℤ} (hg:0≤h) (oo:0≤o) (dd:0
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
 private theorem triple_info52 (hit:0<v4 i x (loc (Frame.triple49 D))):
-  1≤v4 i x (D.gj 2) ∧ 2≤v4 i x f.Δ+v4 i x f.q1 ∧
+  1≤v4 i x (D.gj 2)∧2≤v4 i x f.Δ+v4 i x f.q1 ∧
   min (4+4*v4 i x f.Δ) (v4 i x f.Δ+v4 i x f.q1+2*v4 i x (loc (highPlaneSites S))) ≤
    v4 i x f.Δ+2*v4 i x (loc (highPlaneSites S))+v4 i x (loc (off S))+v4 i x f.Z0:=by
  obtain ⟨j,hj,hx⟩:=vloc i x hit
@@ -596,7 +596,7 @@ private theorem triple_info52 (hit:0<v4 i x (loc (Frame.triple49 D))):
  have v:At4 i x (f.Δ*loc (highPlaneSites S)^2*loc (off S)*f.Z0)
    (min (4+4*v4 i x f.Δ) (v4 i x f.Δ+v4 i x f.q1+2*v4 i x (loc (highPlaneSites S)))):=by
   rw [←z0]
-  exact (va.weaken (by rw [f.vΔ];norm_num;omega)).add (vb.weaken (by rw [fq];norm_num <;> omega))
+  exact (va.weaken (by rw [f.vΔ];norm_num;omega)).add (vb.weaken (by rw [fq];norm_num<;>omega))
  have l:=v n
  rw [vmul i x (mul_ne_zero (mul_ne_zero f.dn (pow_ne_zero _ (loc_nonzero _))) (loc_nonzero _)) f.zn,
   vmul i x (mul_ne_zero f.dn (pow_ne_zero _ (loc_nonzero _))) (loc_nonzero _),
@@ -616,7 +616,7 @@ theorem vlocal (vn:f.V≠0):2*v4 i x f.q1+2*v4 i x (loc (Frame.triple49 D))≤2*
   have:=vnn i x (loc (low D))
   omega
  have pn:min (v4 i x f.Δ+(v4 i x f.Δ+v4 i x f.q1-1))
-   (v4 i x (D.gj 2)+v4 i x f.B) ≤ v4 i x f.V:=by
+   (v4 i x (D.gj 2)+v4 i x f.B)≤v4 i x f.V:=by
   have c:=((a4 i x f.Δ).mul (a40 i x f.C0)).mul (f.vk i x)
   have f0:=((a40 i x (C f.γ)).mul (a4 i x (D.gj 2))).mul (a40 i x (loc (low D)))
   have h:=(f0.mul (a4 i x f.B)).mul (a40 i x f.C0.derivative)
@@ -693,7 +693,7 @@ private theorem V_arith {t l v d u T e c z b g q r R k p y h dc:ℕ}
   zify at cd zd hq qr kk a ⊢
   push_cast at D0 sr rw
   linarith only [l0,T0,hg,sh,sr,rw,cd,zd,qr,kk,hq,a]
- rcases le_max_iff.mp za with az|az <;> rcases le_max_iff.mp bb with ab|ab
+ rcases le_max_iff.mp za with az|az<;>rcases le_max_iff.mp bb with ab|ab
  all_goals
   zify at cd zd qr rr rd hh der cdag a az ab ⊢
   push_cast at D0 sr rw
@@ -840,7 +840,7 @@ theorem twin47 (S:KerD45Syzygy D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤303665000+1195*D.n3)
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤304300000+1195*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=locator_structure
@@ -1042,8 +1042,8 @@ include p in
 theorem extra52 (A B:K[X]) (an:A≠0) (bn:B≠0)
   (eq:C f.μ*D.gj 2*f.E=A^4+Ndom*B^4)
   (ht:0<v4 i x (loc (triple49 D))):
-  v4 i x (loc (triple49 D))=1 ∧ 1≤v4 i x B ∧ 3+v4 i x (loc (off S))≤v4 i x f.E ∧
-   v4 i x Ndom=1 ∧ 1≤v4 i x (D.gj 2):=by
+  v4 i x (loc (triple49 D))=1∧1≤v4 i x B∧3+v4 i x (loc (off S))≤v4 i x f.E ∧
+   v4 i x Ndom=1∧1≤v4 i x (D.gj 2):=by
  obtain ⟨av,bv,ov⟩:=v_bound49 i x p ht
  obtain ⟨vn,vt⟩:=vtriple49 i x ht
  have l:=vnn i x (loc (low D))
@@ -1151,7 +1151,7 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
  ·intro d r
   have:=vparity i x S d
   omega
- ·split <;> omega
+ ·split<;>omega
  ·intro n l a
   rw [if_pos (marked_site i x n l a)]
 theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (small:(tags47 D).card≤131620):
@@ -1219,7 +1219,7 @@ theorem kc_num {d z n g u l a k b q cd s e j:ℤ}
   by_cases v:n=1∧l=0∧a≥1
   ·exact Or.inr (Or.inr (Or.inr (mark v.1 v.2.1 v.2.2)))
   ·omega
- rcases step with v|v|v|v <;> rcases pell with h|h <;> omega
+ rcases step with v|v|v|v<;>rcases pell with h|h<;>omega
 private theorem kg_num {t l v D u T e a h w z c r tags:ℤ}
   (cap:Caps t l v D u T e)
   (_ad:a≤ t)
@@ -1227,7 +1227,7 @@ private theorem kg_num {t l v D u T e a h w z c r tags:ℤ}
   (cd:c+D+2*u+T+5≤2*t+2*l) (rd:r≤ c)
   (hd:1048576≤ h) (hs:h≤ D+2*u+2*t+2*l)
   (wd:2*w≤ t+2*l+e)
-  (balance:925527*t+1208394*l+29000*tags≤281121000000+1138437*v)
+  (balance:925527*t+1208394*l+29000*tags≤281706000000+1138437*v)
   (zd:D+2*u≤ z+2*tags+2*e+2*l+2*r)
   (wz:2*w+D+2*c=2*(a+l+u+z+r)):False:=by
  rcases cap with ⟨_,_,_,_,_,_,_,_,_,_⟩
@@ -1259,7 +1259,7 @@ theorem smallW:2*f.W.natDegree≤cost D+2*(loc (low D)).natDegree+f.E.natDegree:
 theorem endDeg (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative)
-  (balance:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281121000000+1138437*D.n3)
+  (balance:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281706000000+1138437*D.n3)
   (zd:(delta S).natDegree+2*(loc (off S)).natDegree≤ f.Z0.natDegree+2*(tags47 D).card+
    2*f.E.natDegree+2*(loc (low D)).natDegree+2*f.C0.derivative.natDegree):False:=by
  have ln:=loc_nonzero (low D)
@@ -1384,7 +1384,7 @@ theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
   (vnn i x _) (vnn i x _) (vnode i x) (vnn i x _) (vnn i x _) (vnn i x _)
   (vsplit i x S) (vnn i x _) (vnn i x _) (vnn i x _) ?_ ?_ ?_
   (f.k_pell i x hk) (vnn i x _) (vnn i x _) (f.kprice i x nz kc) ?_ (f.zb_cost i x) (f.vz i x)
- ·split <;> omega
+ ·split<;>omega
  ·intro n l a
   rw [ite_eq_left (marked_site i x n l a)]
  ·have v:=f.ve_bound i x
@@ -1395,7 +1395,3 @@ theorem endLocal [CharP F 2] (nz:f.C0.derivative≠0)
    exact mul_ne_zero f.γn f.Hn hk
   rw [K0,Q,f.qd] at kn ⊢
   exact ((a40 i x _).mul (((a4 i x _).mul (a4 i x _)).mul (a4 i x _))).deriv.weaken (by omega) kn
-end
-end Twin
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

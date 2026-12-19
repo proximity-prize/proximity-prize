@@ -17,7 +17,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root.Shift51
 noncomputable section
@@ -25,7 +25,7 @@ open ProximityPrize.SubmissionBinaryLower.Darboux51 (Draft Raw)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51
-variable {S : KerD45Syzygy D} {f : Twin S} {k : Cool f} {v : Link k}
+variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
 section
 end
 section
@@ -51,17 +51,17 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open Jet51
-variable {S : KerD45Syzygy D} {B g : BiPoly K}
-def height51 (D:KerD45Data) := cost D < 1048575 ∧
+variable {S:KerD45Syzygy D} {B g:BiPoly K}
+def height51 (D:KerD45Data):=cost D<1048575 ∧
  B6407Prefix.WeightedCap 1048575 (4*1048575+cost D) D.f1 ∧
  B6407Prefix.WeightedCap 1048575 (5*1048575+cost D) D.f0
-def residual51 (S : KerD45Syzygy D) (B g : BiPoly K) (J : K[X]) :=
+def residual51 (S:KerD45Syzygy D) (B g:BiPoly K) (J:K[X]) :=
  GoodFactor (algebraMap K (AlgebraicClosure K)) B g (D.gj 2) (D.gj 1)
   (D.gj 0) (delta S) S.R J
 end
@@ -83,16 +83,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open Jet51
-variable {S : KerD45Syzygy D} {B g : BiPoly K}
+variable {S:KerD45Syzygy D} {B g:BiPoly K}
 namespace Route51
 theorem clean_loc (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.domain i)≠0) :
-  IsCoprime g (loc A) := by
+  IsCoprime g (loc A):=by
  apply IsCoprime.prod_right
  intro i hi
  let x:=BinaryIRSProfile.domain i
@@ -104,25 +104,25 @@ theorem clean_loc (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.do
  calc
   _=C (g.eval x)⁻¹*C (g.eval x):=by linear_combination -C (g.eval x)⁻¹*e
   _=1:=by rw [←map_mul,inv_mul_cancel₀ n,map_one]
-theorem off_dvd (f : Twin S) : loc (off S)∣f.E := by
- let i := algebraMap K (AlgebraicClosure K)
+theorem off_dvd (f:Twin S):loc (off S)∣f.E:=by
+ let i:=algebraMap K (AlgebraicClosure K)
  apply at4_dvd47 i (loc_nonzero _)
  intro x _
- by_cases u : 0< v4 i x (loc (off S))
- case neg => have := vnn i x f.E;omega
- have o := voff i x S u
+ by_cases u:0< v4 i x (loc (off S))
+ case neg => have:=vnn i x f.E;omega
+ have o:=voff i x S u
  by_contra! h
- have e := f.ve_bound i x
- have a : v4 i x (D.gj 2)=0 := by have := vnn i x (D.gj 2);omega
- have l := congrArg (v4 i x) f.Hsq
- have nn := mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero
- have al := mul_ne_zero nn f.en
- have n : f.H^2 + Ndom*f.J^2 ≠0 := f.Hsq ▸ al
- have b : At4 i x f.H 1 := by
+ have e:=f.ve_bound i x
+ have a:v4 i x (D.gj 2)=0:=by have:=vnn i x (D.gj 2);omega
+ have l:=congrArg (v4 i x) f.Hsq
+ have nn:=mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero
+ have al:=mul_ne_zero nn f.en
+ have n:f.H^2+Ndom*f.J^2 ≠0:=f.Hsq ▸ al
+ have b:At4 i x f.H 1:=by
   exact (((Fourth47.a4 i x (loc (off S))).pow 2).mul (a40 i x _)).weaken (by omega)
- have c : At4 i x (Ndom*f.J^2) 1 :=
+ have c:At4 i x (Ndom*f.J^2) 1 :=
   ((Fourth47.a4 i x Ndom).mul (a40 i x _)).weaken (by omega)
- have r := (((b.pow 2).weaken (by norm_num : (1:ℤ) ≤ (2:ℕ)*(1:ℤ))).add c) n
+ have r:=(((b.pow 2).weaken (by norm_num:(1:ℤ)≤(2:ℕ)*(1:ℤ))).add c) n
  rw [vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
  omega
 end Route51
@@ -145,7 +145,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
@@ -168,7 +168,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
@@ -176,7 +176,7 @@ open ProximityPrize.SubmissionBinaryLower.Darboux51 (Draft Raw)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51
-variable {S : KerD45Syzygy D} {B g:BiPoly K}
+variable {S:KerD45Syzygy D} {B g:BiPoly K}
 namespace Route51
 end Route51
 end
@@ -198,7 +198,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 namespace Twin.Cool.Link.Root
 noncomputable section
@@ -206,22 +206,22 @@ open ProximityPrize.SubmissionBinaryLower.Darboux51 (Draft Raw)
 open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51
-variable {S : KerD45Syzygy D} {B g:BiPoly K}
+variable {S:KerD45Syzygy D} {B g:BiPoly K}
 open FifthJet Sections51
-theorem nativePlane51 (D:KerD45Data) : Plane51 D.f1 D.f0 := by
+theorem nativePlane51 (D:KerD45Data):Plane51 D.f1 D.f0:=by
  refine ⟨?_,?_,nativeDifferential51 D⟩
  ·rw [nativeQuartic51,quartic_derivative]
  ·apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro j
   rw [coeff_dXBi,coeff_zero]
-  by_cases hj : 5< j
+  by_cases hj:5< j
   ·rw [coeff_eq_zero_of_natDegree_lt (D.f0_natDegree_le.trans_lt hj),derivative_zero]
   interval_cases j
-  ·have eq := D.f0_coeff_even 0; norm_num at eq; rw [eq,derivative_comp_square]
-  ·have eq := D.f0_coeff_odd 0; norm_num at eq; rw [eq,derivative_comp_square]
-  ·have eq := D.f0_coeff_even 1; norm_num at eq; rw [eq,derivative_comp_square]
-  ·have eq := D.f0_coeff_odd 1; norm_num at eq; rw [eq,derivative_comp_square]
-  ·have eq := D.f0_coeff_even 2; norm_num at eq; rw [eq,derivative_comp_square]
-  ·have eq := D.f0_coeff_odd 2; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 0; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 0; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 1; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 1; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 2; norm_num at eq; rw [eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 2; norm_num at eq; rw [eq,derivative_comp_square]
 local notation "φ" => algebraMap K[X] RatK
 local notation "V("y")" => eval₂RingHom φ y
 end
@@ -243,33 +243,33 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.Jet49 B6407Prefix.N47
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 namespace Twin.Cool.Link.Root
 local notation "L" => AlgebraicClosure K
 noncomputable section
-theorem plainSyzygy51 (S : KerD45Syzygy D) :
+theorem plainSyzygy51 (S:KerD45Syzygy D) :
   C (delta S)*D.f0+C S.R.derivative*D.f1=(C (delta S)*X+C S.R)*D.f0.derivative:=by
- have x : dXBi (line (delta S) S.R)=C S.R.derivative := by
+ have x:dXBi (line (delta S) S.R)=C S.R.derivative:=by
   apply AddMonoidAlgebra.ext
   apply Finsupp.ext
   intro k
   rw [coeff_dXBi,line,coeff_add,coeff_C_mul_X,coeff_C,coeff_C]
-  split <;> split <;> simp only [map_add,derivative_zero,zero_add,add_zero,delta,derivative_comp_square]
+  split<;>split<;>simp only [map_add,derivative_zero,zero_add,add_zero,delta,derivative_comp_square]
  have e:=nativeSyzygy51 S
  rw [x,line_derivative,line] at e
  rw [nativeDifferential51]
  linear_combination e
-theorem shiftedDiffFour51 (p:BiPoly L) (x y:L) : shiftBi x y p.derivative=(shiftBi x y p).derivative:=by
+theorem shiftedDiffFour51 (p:BiPoly L) (x y:L):shiftBi x y p.derivative=(shiftBi x y p).derivative:=by
  simp only [shiftBi,derivative_comp,derivative_add,derivative_C,derivative_X,zero_add,one_mul,
   derivative_map]
-theorem nativeTiltFour51 (S : KerD45Syzygy D) (i:I)
+theorem nativeTiltFour51 (S:KerD45Syzygy D) (i:I)
   (u:S.isU0 i) (g:Curve L) (gf:g.f=sf D i) (gh:g.h=sh D i)
   (a:g.Core 4) (ha:g.a.eval 0 ≠0) :
-  ∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5 := by
+  ∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5:=by
   let ζ:K[X] → L[X]:=fun p=>((mapRingHom N47.ι) p).comp (C (x i)+X)
-  have value (q:K[X]) : (ζ q).eval 0=(q.map N47.ι).eval (x i):=by simp [ζ,eval_comp]
+  have value (q:K[X]):(ζ q).eval 0=(q.map N47.ι).eval (x i):=by simp [ζ,eval_comp]
   let U:=ζ (delta S)*C (N47.y D i)+ζ S.R
   have un:U.eval 0=0:=by
    rw [show U=ζ (delta S)*C (N47.y D i)+ζ S.R from rfl,eval_add,eval_mul,eval_C,value,value]
@@ -289,7 +289,3 @@ theorem nativeTiltFour51 (S : KerD45Syzygy D) (i:I)
    unfold U ζ sf sh N47.f N47.h
    simp only [map_add,map_mul]
    linear_combination lineeq
-end
-end Twin.Cool.Link.Root
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

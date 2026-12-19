@@ -58,11 +58,11 @@ theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
  have sub:MT ⊆ multiplesBox s q d e:=by
   rintro ⟨a,b,l⟩ hp
   exact ((mem_mult s μ q d e a b l).mp hp).1
- have hMT: ∀ p∈MT,p.1 < s:=by
+ have hMT: ∀ p∈MT,p.1<s:=by
   rintro ⟨a,b,l⟩ hp
   exact ((mem_multiples s q d e a b l).mp (sub hp)).1
- have hcov: ∀ G∈supp (F:=F) MT, ∀ a b l,
-   a < s→c3 (S*G) a b l≠0→(a,b,l)∈BT:=by
+ have hcov: ∀ G∈supp (F:=F) MT,∀ a b l,
+   a<s→c3 (S*G) a b l≠0→(a,b,l)∈BT:=by
   intro G hG a b l ha hn
   refine (mem_wide s h q e a b l).mpr
    ⟨product_covered S G s h q d e hY hW (supp_mono sub hG) a b l ha hn,?_⟩
@@ -81,7 +81,7 @@ theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   rw [Ideal.Quotient.mkₐ_eq_mk]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (multipleMap_mem S s BT MT hcov G)
  have hk:MT.card≤finrank F (LinearMap.ker (quotientMap s S BT)):=by
-  rw [← finrank_supp (F:=F) MT, ← LinearMap.finrank_range_of_inj hinj]
+  rw [← finrank_supp (F:=F) MT,← LinearMap.finrank_range_of_inj hinj]
   exact Submodule.finrank_mono hsub
  have hi:LinearMap.range (phi S s h q e)≤LinearMap.range (quotientMap s S BT):=by
   rintro _ ⟨G,rfl⟩
@@ -182,9 +182,9 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
    Polynomial.X^ν*R'')
   (hu:R''.coeff 0≠0) (hY:R.natDegree≤h) (hW:WtLE 0 q 1 d R)
   (hμh:μ≤h) (hμs:μ≤s) (_hνs:ν≤s) (_hqd:q*μ≤d)
-  (hdim:upper s h d μ e < (auxiliary D W q e h).card):
+  (hdim:upper s h d μ e<(auxiliary D W q e h).card):
   ∃ H:Tri,H≠0∧P64Caps.Weighted.weightedSupportDegree H D≤W ∧
-   H.natDegree < h∧WtLE 0 q 1 e H∧Residual R H x y s:=by
+   H.natDegree<h∧WtLE 0 q 1 e H∧Residual R H x y s:=by
  classical
  let S:=lineShift R x y
  let f:=(phi S s h q e).comp (restriction x y D W q e h s)
@@ -231,10 +231,10 @@ theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
   (hr: ∀ z∈S,r z≤m+1)
-  (hμ: ∀ z∈S, ∀ j∈A z,1≤lineOrd R (ω j) (y j))
-  (hmatch: ∀ z∈S, ∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
+  (hμ: ∀ z∈S,∀ j∈A z,1≤lineOrd R (ω j) (y j))
+  (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hmiss: ∀ z∈S,(P z).eval (ω i)≠(y i).eval z)
-  (hb: ∀ z∈S, ∀ ρ < r z,
+  (hb: ∀ z∈S,∀ ρ < r z,
    2*(ρ:ℤ)*((w:ℤ) - D - ∑ j∈A z,((lineOrd R (ω j) (y j) - 1:ℕ):ℤ)) <
     (s:ℤ) - W):
   ∑ z∈S,r z≤(R.natDegree - 1)*d+R.natDegree*e:=by
@@ -254,16 +254,16 @@ theorem upper_scaled (T h d μ E σ:ℕ):
  unfold upper quad linear
  nlinarith only [he]
 theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
-  (hU:0 < U) (hE:0 < E) (hσ:0 < σ)
-  (hlead:quad h d μ E σ < 2*h*U*E):
-  ∃ T:ℕ,T₀≤T∧0 < T∧μ≤T*σ∧ν≤T*σ ∧
+  (hU:0<U) (hE:0<E) (hσ:0<σ)
+  (hlead:quad h d μ E σ<2*h*U*E):
+  ∃ T:ℕ,T₀≤T∧0<T∧μ≤T*σ∧ν≤T*σ ∧
    upper (T*σ) h d μ (T*E) <
     (auxiliary D (T*U) q (T*E) h).card:=by
  let A:=quad h d μ E σ
  let B:=linear h d μ E σ
  let L:=2*h*U*E
  let K:=2*h*h*(D*E+q*U)
- have hAL:(A:ℤ) < L:=by exact_mod_cast hlead
+ have hAL:(A:ℤ)<L:=by exact_mod_cast hlead
  obtain ⟨T,hT,hTpos,hgap⟩:=P64C6Scale.exists_large_scale A L (B+K) 0
   (T₀+h*D+q*h+μ+ν+1) hAL
  have hTU:h*D≤T*U:=by
@@ -299,15 +299,15 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
    Polynomial.X^ν*R'')
   (hu:R''.coeff 0≠0) (hμh:lineOrd R (ω i) (y i)≤R.natDegree)
   (hqd:q*lineOrd R (ω i) (y i)≤d)
-  (hU:0 < U) (hE:0 < E) (hC:0 < C) (hσU:U < σ)
+  (hU:0<U) (hE:0<E) (hC:0<C) (hσU:U<σ)
   (hlead:quad R.natDegree d (lineOrd R (ω i) (y i)) E σ <
    2*R.natDegree*U*E)
   (S:Finset F) (P:F→F[X]) (A:F→Finset ι) (a:F→ℕ)
   (hP: ∀ z∈S,(P z).natDegree≤D)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
-  (hμ: ∀ z∈S, ∀ j∈A z,1≤lineOrd R (ω j) (y j))
-  (hmatch: ∀ z∈S, ∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
+  (hμ: ∀ z∈S,∀ j∈A z,1≤lineOrd R (ω j) (y j))
+  (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hmiss: ∀ z∈S,(P z).eval (ω i)≠(y i).eval z)
   (hslope: ∀ z∈S,2*(a z:ℤ)*normalDefect R ω y (A z) w D≤C*((σ:ℤ) - U)):
   ∑ z∈S,a z≤R.natDegree*C*E:=by
@@ -320,8 +320,8 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
    unfold quad
    ring
   rw [he]
-  have hh:=Nat.mul_lt_mul_of_pos_left hlead (show 0 < C^2 by positivity)
-  convert hh using 1 <;> ring
+  have hh:=Nat.mul_lt_mul_of_pos_left hlead (show 0<C^2 by positivity)
+  convert hh using 1<;>ring
  let B:=(R.natDegree - 1)*d
  obtain ⟨T,hTB,hT,hμs,hνs,hdim⟩:=exists_dimension_scale D q d R.natDegree μ ν
   (C*U) (C*E) (C*σ) (B+1) (Nat.mul_pos hC hU) (Nat.mul_pos hC hE)
@@ -353,13 +353,11 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
    C T (a z) ρ (hN z hz) (sub_pos.mpr (by exact_mod_cast hσU))
    hC hT (hslope z hz) hρ
 def missingE (h d μ:ℕ):=2*h*d/μ+1
-theorem leading (h d μ:ℕ) (hh:0 < h) (hμ:0 < μ) (hμh:μ≤h):
-  quad h d μ (missingE h d μ) (2*h) < 2*h*(2*h-μ)*missingE h d μ:=by
- have he:2*h*d < μ*missingE h d μ:=Nat.lt_mul_div_succ _ hμ
+theorem leading (h d μ:ℕ) (hh:0<h) (hμ:0<μ) (hμh:μ≤h):
+  quad h d μ (missingE h d μ) (2*h)<2*h*(2*h-μ)*missingE h d μ:=by
+ have he:2*h*d<μ*missingE h d μ:=Nat.lt_mul_div_succ _ hμ
  have hm:=Nat.mul_lt_mul_of_pos_left he hh
  have ht:=congrArg (fun x=> h*x*missingE h d μ) (Nat.sub_add_cancel hμh)
  have hu:=congrArg (fun x=> h*x*missingE h d μ) (Nat.sub_add_cancel (by omega:μ≤2*h))
  unfold quad
  nlinarith only [hm,ht,hu]
-end ProximityPrize.SubmissionBinaryLower.P64Strip41
-end

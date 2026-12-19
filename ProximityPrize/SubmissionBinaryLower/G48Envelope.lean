@@ -140,4 +140,3 @@ inductive GrowsMove48 (db dt degR zDen degK degU degY nLow nOne nThree:ℚ):Prop
    (p2:29304926208-36688*zDen+87775*degY+118976*nThree-39336*nOne≤33834*(degK-4*db-2*dt)+31256*(degU-db-dt)+2468*(degR-db)+70196*nLow):GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree
  | pe {back:ℚ} (w:PERows49 db dt back degR zDen degK degU degY nLow nOne nThree):GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree
 abbrev Grows48:=GrowsMove48 0 0
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

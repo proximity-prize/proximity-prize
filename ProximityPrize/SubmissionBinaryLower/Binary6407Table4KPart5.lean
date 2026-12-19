@@ -48,7 +48,7 @@ structure KerD45KData {D:KerD45Data} (S:KerD45Syzygy D) where
  hP1s:D.Pj 1=K1*P1s
  hC1s:D.Cj 1=K1*C1s
  hB1s:D.Bj 1=K1*B1s
- hstar_cop: ∀ d:Fld[X],d ∣ P1s→d ∣ C1s→d ∣ B1s→IsUnit d
+ hstar_cop: ∀ d:Fld[X],d∣P1s→d∣C1s→d∣B1s→IsUnit d
  hM21_fac:S.M21=S.D2^2*p1^4*K1*Lam1
  hM10_fac:S.M10=q1^2*K1*Lam1
  hM20_fac:S.M20=Lam1*M20s
@@ -66,7 +66,7 @@ structure KerD45KData {D:KerD45Data} (S:KerD45Syzygy D) where
  hg2t_ne:g2t≠0
  hg1_ne:D.gj 1≠0
  hResY_fac:D.ResY=S.D1^4*Lam1.comp (X^2)^4*M0s.comp (X^2)^5*g2t
- hD1_dvd_g2t:S.D1 ∣ g2t
+ hD1_dvd_g2t:S.D1∣g2t
  hwr_g2t_g2:(g2t*D.gj 2).derivative=S.D1^6*p1.comp (X^2)^5*Lam1.comp (X^2)
  h4term_y0: ∀ y0:Fld,
    let Uy0:=S.p.comp (X^2)*C y0+S.R
@@ -92,7 +92,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   calc
    S.D2*(EuclideanDomain.gcdA S.p S.q*p1+EuclideanDomain.gcdB S.p S.q*q1)
     = (S.D2*p1)*EuclideanDomain.gcdA S.p S.q+(S.D2*q1)*EuclideanDomain.gcdB S.p S.q:=by ring
-   _=S.p*EuclideanDomain.gcdA S.p S.q+S.q*EuclideanDomain.gcdB S.p S.q:=by rw [← hp_fac, ← hq_fac]
+   _=S.p*EuclideanDomain.gcdA S.p S.q+S.q*EuclideanDomain.gcdB S.p S.q:=by rw [← hp_fac,← hq_fac]
    _=S.D2:=hbez.symm
    _=S.D2*1:=(mul_one S.D2).symm
  have hD2_q1_cop:IsCoprime S.D2 q1:=S.D2_coprime_q_div_D2
@@ -100,7 +100,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   (hD2_q1_cop.pow_left.mul_left hp1_q1_cop.pow_left).pow_right
  have hP0_red:S.D2^2*p1^4*S.M10=q1^2*S.M21:=by
   have h:=hP0;unfold KerD45Syzygy.P0 at h
-  have hadd:=congrArg (· + S.q^2*S.M21) h
+  have hadd:=congrArg (·+S.q^2*S.M21) h
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero,zero_add,hp_fac,hq_fac] at hadd
   apply mul_left_cancel₀ (pow_ne_zero 2 S.D2_ne_zero)
   calc
@@ -123,18 +123,18 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   have h2:=EuclideanDomain.gcd_eq_zero_iff.mp h1.2
   have hm:=S.p_mul_M21;rw [h2.1,h2.2,mul_zero,zero_mul,add_zero] at hm
   exact mul_ne_zero S.hp hM21 hm
- have hP1s_ex:K1 ∣ D.Pj 1:=by rw [hK1_eq];exact EuclideanDomain.gcd_dvd_left (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))
- have hC1s_ex:K1 ∣ D.Cj 1:=by rw [hK1_eq];exact (EuclideanDomain.gcd_dvd_right (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))).trans (EuclideanDomain.gcd_dvd_left (D.Cj 1) (D.Bj 1))
- have hB1s_ex:K1 ∣ D.Bj 1:=by rw [hK1_eq];exact (EuclideanDomain.gcd_dvd_right (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))).trans (EuclideanDomain.gcd_dvd_right (D.Cj 1) (D.Bj 1))
+ have hP1s_ex:K1∣D.Pj 1:=by rw [hK1_eq];exact EuclideanDomain.gcd_dvd_left (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))
+ have hC1s_ex:K1∣D.Cj 1:=by rw [hK1_eq];exact (EuclideanDomain.gcd_dvd_right (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))).trans (EuclideanDomain.gcd_dvd_left (D.Cj 1) (D.Bj 1))
+ have hB1s_ex:K1∣D.Bj 1:=by rw [hK1_eq];exact (EuclideanDomain.gcd_dvd_right (D.Pj 1) (EuclideanDomain.gcd (D.Cj 1) (D.Bj 1))).trans (EuclideanDomain.gcd_dvd_right (D.Cj 1) (D.Bj 1))
  let P1s:=Classical.choose hP1s_ex
  let C1s:=Classical.choose hC1s_ex
  let B1s:=Classical.choose hB1s_ex
  have hP1s:D.Pj 1=K1*P1s:=Classical.choose_spec hP1s_ex
  have hC1s:D.Cj 1=K1*C1s:=Classical.choose_spec hC1s_ex
  have hB1s:D.Bj 1=K1*B1s:=Classical.choose_spec hB1s_ex
- have hstar_cop: ∀ d:Fld[X],d ∣ P1s→d ∣ C1s→d ∣ B1s→IsUnit d:=by
+ have hstar_cop: ∀ d:Fld[X],d∣P1s→d∣C1s→d∣B1s→IsUnit d:=by
   intro d h1 h2 h3
-  have hd:K1*d ∣ K1:=by
+  have hd:K1*d∣K1:=by
    conv_rhs=> rw [hK1_eq]
    apply EuclideanDomain.dvd_gcd
    ·rw [hP1s];exact mul_dvd_mul_left K1 h1
@@ -145,7 +145,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   exact isUnit_iff_exists_inv.mpr ⟨u,mul_left_cancel₀ hK1_ne (by calc K1*(d*u)=K1*d*u:=by ring
    _=K1:=hu.symm
    _=K1*1:=(mul_one K1).symm)⟩
- have hdvd_of_pcb: ∀ {a W:Fld[X]},a ∣ S.p*W→a ∣ S.c*W→a ∣ S.b*W→a ∣ W:=by
+ have hdvd_of_pcb: ∀ {a W:Fld[X]},a∣S.p*W→a∣S.c*W→a∣S.b*W→a∣W:=by
   intro a W h1 h2 h3
   by_cases ha:a=0
   ·subst ha;simp at h1;exact ⟨0,by rw [mul_zero];exact h1.resolve_left S.hp⟩
@@ -161,10 +161,10 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     calc
      g*(EuclideanDomain.gcdA a W*a'+EuclideanDomain.gcdB a W*W')
       = (g*a')*EuclideanDomain.gcdA a W+(g*W')*EuclideanDomain.gcdB a W:=by ring
-     _=a*EuclideanDomain.gcdA a W+W*EuclideanDomain.gcdB a W:=by rw [← ha', ← hW']
+     _=a*EuclideanDomain.gcdA a W+W*EuclideanDomain.gcdB a W:=by rw [← ha',← hW']
      _=g:=hbez.symm
      _=g*1:=(mul_one g).symm
-   have hd_one: ∀ {y:Fld[X]},a ∣ y*W→a' ∣ y:=fun {y} hy=> by
+   have hd_one: ∀ {y:Fld[X]},a∣y*W→a'∣y:=fun {y} hy=> by
     rcases hy with ⟨w,hw⟩
     exact hcop.dvd_of_dvd_mul_right ⟨w,mul_left_cancel₀ hg_ne (by calc g*(y*W')=y*(g*W'):=by ring
      _=y*W:=by rw [← hW']
@@ -176,18 +176,18 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     W=g*W':=hW'
     _=g*(↑u * ↑u⁻¹)*W':=by rw [Units.mul_inv,mul_one]
     _=(g * ↑u)*(↑u⁻¹*W'):=by ring
-    _=a*(↑u⁻¹*W'):=by rw [hu', ← ha']
- have hK1_dvd_M21:K1 ∣ S.M21:=hdvd_of_pcb
+    _=a*(↑u⁻¹*W'):=by rw [hu',← ha']
+ have hK1_dvd_M21:K1∣S.M21:=hdvd_of_pcb
   (by rw [S.p_mul_M21,hC1s,hB1s];exact ⟨D.Cj 2*B1s+C1s*D.Bj 2,by ring⟩)
   (by rw [S.c_mul_M21,hP1s,hB1s];exact ⟨D.Pj 2*B1s+P1s*D.Bj 2,by ring⟩)
   (by rw [S.b_mul_M21,hP1s,hC1s];exact ⟨D.Pj 2*C1s+P1s*D.Cj 2,by ring⟩)
- have hK1_dvd_M10:K1 ∣ S.M10:=hdvd_of_pcb
+ have hK1_dvd_M10:K1∣S.M10:=hdvd_of_pcb
   (by rw [S.p_mul_M10,hC1s,hB1s];exact ⟨C1s*D.Bj 0+D.Cj 0*B1s,by ring⟩)
   (by rw [S.c_mul_M10,hP1s,hB1s];exact ⟨P1s*D.Bj 0+D.Pj 0*B1s,by ring⟩)
   (by rw [S.b_mul_M10,hP1s,hC1s];exact ⟨P1s*D.Cj 0+D.Pj 0*C1s,by ring⟩)
- have hK1_dvd_K:K1 ∣ K:=by
+ have hK1_dvd_K:K1∣K:=by
   rcases hD2p1_q1_cop with ⟨u,v,huv⟩
-  have h1:K1 ∣ u*S.M21+v*S.M10:=dvd_add (dvd_mul_of_dvd_right hK1_dvd_M21 u) (dvd_mul_of_dvd_right hK1_dvd_M10 v)
+  have h1:K1∣u*S.M21+v*S.M10:=dvd_add (dvd_mul_of_dvd_right hK1_dvd_M21 u) (dvd_mul_of_dvd_right hK1_dvd_M10 v)
   rw [hM21_K,hM10_K,show u*(S.D2^2*p1^4*K)+v*(q1^2*K) =
    (u*(S.D2^2*p1^4)+v*q1^2)*K by ring,huv,one_mul] at h1
   exact h1
@@ -198,35 +198,35 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
  have hM10_fac:S.M10=q1^2*K1*Lam1:=by rw [hM10_K,hK_fac];ring
  have hr21_p:D.Cj 2*B1s+C1s*D.Bj 2=S.p*(S.D2^2*p1^4*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(D.Cj 2*B1s+C1s*D.Bj 2)=D.Cj 2*(K1*B1s)+(K1*C1s)*D.Bj 2:=by ring
-   _=S.p*S.M21:=by rw [← hB1s, ← hC1s, ← S.p_mul_M21]
+   _=S.p*S.M21:=by rw [← hB1s,← hC1s,← S.p_mul_M21]
    _=K1*(S.p*(S.D2^2*p1^4*Lam1)):=by rw [hM21_fac];ring)
  have hr21_c:D.Pj 2*B1s+P1s*D.Bj 2=S.c*(S.D2^2*p1^4*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(D.Pj 2*B1s+P1s*D.Bj 2)=D.Pj 2*(K1*B1s)+(K1*P1s)*D.Bj 2:=by ring
-   _=S.c*S.M21:=by rw [← hB1s, ← hP1s, ← S.c_mul_M21]
+   _=S.c*S.M21:=by rw [← hB1s,← hP1s,← S.c_mul_M21]
    _=K1*(S.c*(S.D2^2*p1^4*Lam1)):=by rw [hM21_fac];ring)
  have hr21_b:D.Pj 2*C1s+P1s*D.Cj 2=S.b*(S.D2^2*p1^4*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(D.Pj 2*C1s+P1s*D.Cj 2)=D.Pj 2*(K1*C1s)+(K1*P1s)*D.Cj 2:=by ring
-   _=S.b*S.M21:=by rw [← hC1s, ← hP1s, ← S.b_mul_M21]
+   _=S.b*S.M21:=by rw [← hC1s,← hP1s,← S.b_mul_M21]
    _=K1*(S.b*(S.D2^2*p1^4*Lam1)):=by rw [hM21_fac];ring)
  have hr10_p:C1s*D.Bj 0+D.Cj 0*B1s=S.p*(q1^2*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(C1s*D.Bj 0+D.Cj 0*B1s)=(K1*C1s)*D.Bj 0+D.Cj 0*(K1*B1s):=by ring
-   _=S.p*S.M10:=by rw [← hB1s, ← hC1s, ← S.p_mul_M10]
+   _=S.p*S.M10:=by rw [← hB1s,← hC1s,← S.p_mul_M10]
    _=K1*(S.p*(q1^2*Lam1)):=by rw [hM10_fac];ring)
  have hr10_c:P1s*D.Bj 0+D.Pj 0*B1s=S.c*(q1^2*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(P1s*D.Bj 0+D.Pj 0*B1s)=(K1*P1s)*D.Bj 0+D.Pj 0*(K1*B1s):=by ring
-   _=S.c*S.M10:=by rw [← hB1s, ← hP1s, ← S.c_mul_M10]
+   _=S.c*S.M10:=by rw [← hB1s,← hP1s,← S.c_mul_M10]
    _=K1*(S.c*(q1^2*Lam1)):=by rw [hM10_fac];ring)
  have hr10_b:P1s*D.Cj 0+D.Pj 0*C1s=S.b*(q1^2*Lam1):=
   mul_left_cancel₀ hK1_ne (by calc K1*(P1s*D.Cj 0+D.Pj 0*C1s)=(K1*P1s)*D.Cj 0+D.Pj 0*(K1*C1s):=by ring
-   _=S.b*S.M10:=by rw [← hC1s, ← hP1s, ← S.b_mul_M10]
+   _=S.b*S.M10:=by rw [← hC1s,← hP1s,← S.b_mul_M10]
    _=K1*(S.b*(q1^2*Lam1)):=by rw [hM10_fac];ring)
  have hsyz1s:S.p*P1s+S.c*C1s+S.b*B1s=0:=
   mul_left_cancel₀ hK1_ne (by calc K1*(S.p*P1s+S.c*C1s+S.b*B1s)
     = S.p*(K1*P1s)+S.c*(K1*C1s)+S.b*(K1*B1s):=by ring
-   _=0:=by rw [← hP1s, ← hC1s, ← hB1s];exact S.hsyz 1
+   _=0:=by rw [← hP1s,← hC1s,← hB1s];exact S.hsyz 1
    _=K1*0:=(mul_zero K1).symm)
- have hLam1_dvd_M20:Lam1 ∣ S.M20:=by
-  have hC:Lam1 ∣ C1s*S.M20:=by
+ have hLam1_dvd_M20:Lam1∣S.M20:=by
+  have hC:Lam1∣C1s*S.M20:=by
    refine ⟨D.Cj 2*q1^2+D.Cj 0*(S.D2^2*p1^4),mul_left_cancel₀ S.hp ?_⟩
    have hz:=CharTwo.add_self_eq_zero (D.Cj 2*D.Cj 0*B1s)
    calc
@@ -234,7 +234,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     _=C1s*(D.Cj 2*D.Bj 0+D.Cj 0*D.Bj 2):=by rw [S.p_mul_M20]
     _=D.Cj 2*(C1s*D.Bj 0+D.Cj 0*B1s)+D.Cj 0*(D.Cj 2*B1s+C1s*D.Bj 2):=by linear_combination -hz
     _=S.p*(Lam1*(D.Cj 2*q1^2+D.Cj 0*(S.D2^2*p1^4))):=by rw [hr10_p,hr21_p];ring
-  have hB:Lam1 ∣ B1s*S.M20:=by
+  have hB:Lam1∣B1s*S.M20:=by
    refine ⟨D.Bj 2*q1^2+D.Bj 0*(S.D2^2*p1^4),mul_left_cancel₀ S.hp ?_⟩
    have hz:=CharTwo.add_self_eq_zero (C1s*D.Bj 2*D.Bj 0)
    calc
@@ -242,10 +242,10 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     _=B1s*(D.Cj 2*D.Bj 0+D.Cj 0*D.Bj 2):=by rw [S.p_mul_M20]
     _=D.Bj 0*(D.Cj 2*B1s+C1s*D.Bj 2)+D.Bj 2*(C1s*D.Bj 0+D.Cj 0*B1s):=by linear_combination -hz
     _=S.p*(Lam1*(D.Bj 2*q1^2+D.Bj 0*(S.D2^2*p1^4))):=by rw [hr10_p,hr21_p];ring
-  have hP:Lam1 ∣ P1s*S.M20:=by
+  have hP:Lam1∣P1s*S.M20:=by
    apply hdvd_of_pcb
    ·have hpP:S.p*P1s=S.c*C1s+S.b*B1s:=by
-     have hadd:=congrArg (· + (S.c*C1s+S.b*B1s)) hsyz1s
+     have hadd:=congrArg (·+(S.c*C1s+S.b*B1s)) hsyz1s
      have hz:=CharTwo.add_self_eq_zero (S.c*C1s+S.b*B1s)
      linear_combination hadd - hz
     rw [← mul_assoc,hpP,add_mul,mul_assoc,mul_assoc]
@@ -276,10 +276,10 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
    calc
     g*(EuclideanDomain.gcdA Lam1 S.M20*L'+EuclideanDomain.gcdB Lam1 S.M20*M')
      = (g*L')*EuclideanDomain.gcdA Lam1 S.M20+(g*M')*EuclideanDomain.gcdB Lam1 S.M20:=by ring
-    _=Lam1*EuclideanDomain.gcdA Lam1 S.M20+S.M20*EuclideanDomain.gcdB Lam1 S.M20:=by rw [← hL', ← hM']
+    _=Lam1*EuclideanDomain.gcdA Lam1 S.M20+S.M20*EuclideanDomain.gcdB Lam1 S.M20:=by rw [← hL',← hM']
     _=g:=hbez.symm
     _=g*1:=(mul_one g).symm
-  have hd_one: ∀ {y:Fld[X]},Lam1 ∣ y*S.M20→L' ∣ y:=fun {y} hy=> by
+  have hd_one: ∀ {y:Fld[X]},Lam1∣y*S.M20→L'∣y:=fun {y} hy=> by
    rcases hy with ⟨w,hw⟩
    exact hcop.dvd_of_dvd_mul_right ⟨w,mul_left_cancel₀ hg_ne (by calc g*(y*M')=y*(g*M'):=by ring
     _=y*S.M20:=by rw [← hM']
@@ -291,7 +291,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
    S.M20=g*M':=hM'
    _=g*(↑u * ↑u⁻¹)*M':=by rw [Units.mul_inv,mul_one]
    _=(g * ↑u)*(↑u⁻¹*M'):=by ring
-   _=Lam1*(↑u⁻¹*M'):=by rw [hu, ← hL']
+   _=Lam1*(↑u⁻¹*M'):=by rw [hu,← hL']
  let M20s:=Classical.choose hLam1_dvd_M20
  have hM20_fac:S.M20=Lam1*M20s:=Classical.choose_spec hLam1_dvd_M20
  let M0s:Fld[X]:=M20s+S.D2*p1^2*q1*K1
@@ -331,7 +331,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
      = (S.p*(S.D2^2*p1^4*K1*Lam1))*D.Cj 0 +
       (S.p*(Lam1*M20s))*(K1*C1s)+(S.p*(q1^2*K1*Lam1))*D.Cj 2:=by ring
     _=(S.p*S.M21)*D.Cj 0+(S.p*S.M20)*D.Cj 1+(S.p*S.M10)*D.Cj 2:=by
-      rw [← hM21_fac, ← hM20_fac, ← hC1s, ← hM10_fac]
+      rw [← hM21_fac,← hM20_fac,← hC1s,← hM10_fac]
     _=(D.Cj 2*D.Bj 1+D.Cj 1*D.Bj 2)*D.Cj 0 +
       (D.Cj 2*D.Bj 0+D.Cj 0*D.Bj 2)*D.Cj 1 +
       (D.Cj 1*D.Bj 0+D.Cj 0*D.Bj 1)*D.Cj 2:=by
@@ -348,7 +348,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
      = (S.p*(S.D2^2*p1^4*K1*Lam1))*D.Bj 0 +
       (S.p*(Lam1*M20s))*(K1*B1s)+(S.p*(q1^2*K1*Lam1))*D.Bj 2:=by ring
     _=(S.p*S.M21)*D.Bj 0+(S.p*S.M20)*D.Bj 1+(S.p*S.M10)*D.Bj 2:=by
-      rw [← hM21_fac, ← hM20_fac, ← hB1s, ← hM10_fac]
+      rw [← hM21_fac,← hM20_fac,← hB1s,← hM10_fac]
     _=(D.Cj 2*D.Bj 1+D.Cj 1*D.Bj 2)*D.Bj 0 +
       (D.Cj 2*D.Bj 0+D.Cj 0*D.Bj 2)*D.Bj 1 +
       (D.Cj 1*D.Bj 0+D.Cj 0*D.Bj 1)*D.Bj 2:=by
@@ -362,9 +362,9 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
  have hH1_fac:S.H1=S.D1^4*M0s.comp (X^2)*g2t:=by
   unfold KerD45Syzygy.H1
   have hp_c:S.p.comp (X^2)=S.D1^2*p1.comp (X^2):=by
-   rw [hp_fac,mul_comp, ← S.D1_sq]
+   rw [hp_fac,mul_comp,← S.D1_sq]
   have hR_c:S.R^2=S.D1^2*q1.comp (X^2):=by
-   rw [← S.q_comp_X_sq,hq_fac,mul_comp, ← S.D1_sq]
+   rw [← S.q_comp_X_sq,hq_fac,mul_comp,← S.D1_sq]
   have hR4_c:S.R^4=S.D1^4*q1.comp (X^2)^2:=by
    calc
     S.R^4=(S.R^2)^2:=by ring
@@ -374,11 +374,11 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     M20s.comp (X^2)*g2t:=by
    have hpl:=hplucker
    rw [← S.D1_sq] at hpl
-   have hadd:=congrArg (· + M20s.comp (X^2)*g2t) hpl
+   have hadd:=congrArg (·+M20s.comp (X^2)*g2t) hpl
    have hz:=CharTwo.add_self_eq_zero (M20s.comp (X^2)*g2t)
    linear_combination hadd - hz
   rw [hp_c,hR_c,hR4_c,hg1_fac]
-  dsimp [M0s];simp only [add_comp,mul_comp,pow_comp, ← S.D1_sq]
+  dsimp [M0s];simp only [add_comp,mul_comp,pow_comp,← S.D1_sq]
   calc
    (S.D1^2*p1.comp (X^2))^4*D.gj 0 +
      (S.D1^2*p1.comp (X^2))^2*(S.D1^2*q1.comp (X^2))*(K1.comp (X^2)*g2t) +
@@ -393,18 +393,18 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   rw [hg1_fac];exact mul_ne_zero (mt (comp_X_sq_eq_zero_iff K1).mp hK1_ne) hg2t_ne
  have hResY_fac:D.ResY=S.D1^4*Lam1.comp (X^2)^4*M0s.comp (X^2)^5*g2t:=by
   rw [S.ResY_eq_H1_mul_Q2_sq,hH1_fac,hQ2_fac,pow_comp,mul_comp];ring
- have hD1_dvd_g2t:S.D1 ∣ g2t:=by
+ have hD1_dvd_g2t:S.D1∣g2t:=by
   have heq:S.c.comp (X^2)*g2t =
     S.p.comp (X^2)*P1s.comp (X^2)+S.R*B1s.comp (X^2):=by
    have hc:=congrArg (fun f:Fld[X]=> f.comp (X^2)) hsyz1s
    simp only [add_comp,mul_comp,zero_comp] at hc
-   have hadd:=congrArg (· + S.c.comp (X^2)*C1s.comp (X^2)) hc
+   have hadd:=congrArg (·+S.c.comp (X^2)*C1s.comp (X^2)) hc
    have hz:=CharTwo.add_self_eq_zero (S.c.comp (X^2)*C1s.comp (X^2))
    dsimp [g2t];unfold KerD45Syzygy.R
    linear_combination -hadd+hz
-  have hd:S.D1 ∣ S.c.comp (X^2)*g2t:=by
+  have hd:S.D1∣S.c.comp (X^2)*g2t:=by
    rw [heq];apply dvd_add
-   ·exact ⟨S.D1*p1.comp (X^2)*P1s.comp (X^2),by rw [hp_fac,mul_comp, ← S.D1_sq];ring⟩
+   ·exact ⟨S.D1*p1.comp (X^2)*P1s.comp (X^2),by rw [hp_fac,mul_comp,← S.D1_sq];ring⟩
    ·exact dvd_mul_of_dvd_left S.D1_dvd_R _
   exact S.D1_coprime_c_comp_X_sq.dvd_of_dvd_mul_left hd
  have hwr_g2t_g2:(g2t*D.gj 2).derivative=S.D1^6*p1.comp (X^2)^5*Lam1.comp (X^2):=by
@@ -415,7 +415,7 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
   have hz:=CharTwo.add_self_eq_zero (X*B1s.comp (X^2)*(D.Bj 2).comp (X^2))
   have hc:=congrArg (fun f:Fld[X]=> f.comp (X^2)) hr21_p
   simp only [add_comp,mul_comp,pow_comp] at hc
-  rw [hp_fac,mul_comp, ← S.D1_sq] at hc
+  rw [hp_fac,mul_comp,← S.D1_sq] at hc
   calc
    B1s.comp (X^2)*D.gj 2+g2t*(D.Bj 2).comp (X^2)
     = (D.Cj 2).comp (X^2)*B1s.comp (X^2)+C1s.comp (X^2)*(D.Bj 2).comp (X^2):=by
@@ -430,17 +430,17 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
     p1.comp (X^2)^2*Uy0^2*D.gj 1=D.gj 2*U1_y0^4:=by
   intro y0 Uy0 U1_y0
   have hUfac:Uy0=S.D1*U1_y0:=by
-   dsimp [Uy0,U1_y0];rw [hp_fac,mul_comp, ← S.D1_sq,hR_fac];ring
+   dsimp [Uy0,U1_y0];rw [hp_fac,mul_comp,← S.D1_sq,hR_fac];ring
   have hH1_rew:S.H1 =
     S.p.comp (X^2)^4*(D.gj 0+C (y0^2)*D.gj 1+C (y0^4)*D.gj 2) +
     S.p.comp (X^2)^2*Uy0^2*D.gj 1+Uy0^4*D.gj 2:=by
    have h2:(2:Fld[X])=0:=CharTwo.two_eq_zero
    have hR:S.R=Uy0+S.p.comp (X^2)*C y0:=by
-    dsimp [Uy0];rw [add_assoc,add_comm S.R, ← add_assoc,CharTwo.add_self_eq_zero,zero_add]
+    dsimp [Uy0];rw [add_assoc,add_comm S.R,← add_assoc,CharTwo.add_self_eq_zero,zero_add]
    have hR2:S.R^2=Uy0^2+S.p.comp (X^2)^2*C (y0^2):=by
     rw [hR];calc (Uy0+S.p.comp (X^2)*C y0)^2
       = Uy0^2+2*Uy0*(S.p.comp (X^2)*C y0)+S.p.comp (X^2)^2*C y0^2:=by ring
-     _=Uy0^2+S.p.comp (X^2)^2*C (y0^2):=by rw [h2, ← map_pow];ring
+     _=Uy0^2+S.p.comp (X^2)^2*C (y0^2):=by rw [h2,← map_pow];ring
    have hR4:S.R^4=Uy0^4+S.p.comp (X^2)^4*C (y0^4):=by
     calc
      S.R^4=(S.R^2)^2:=by ring
@@ -448,16 +448,16 @@ noncomputable def mkKerD45KData {D:KerD45Data} (S:KerD45Syzygy D)
      _=Uy0^4+2*Uy0^2*(S.p.comp (X^2)^2*C (y0^2)) +
         S.p.comp (X^2)^4*C (y0^2)^2:=by ring
      _=Uy0^4+S.p.comp (X^2)^4*C (y0^4):=by
-        rw [h2, ← map_pow,show (y0^2)^2=y0^4 by ring];ring
+        rw [h2,← map_pow,show (y0^2)^2=y0^4 by ring];ring
    unfold KerD45Syzygy.H1;rw [hR2,hR4];ring
   have hEq:=hH1_fac.symm.trans hH1_rew
-  have hadd:=congrArg (· + (S.p.comp (X^2)^4*(D.gj 0+C (y0^2)*D.gj 1+C (y0^4)*D.gj 2) +
+  have hadd:=congrArg (·+(S.p.comp (X^2)^4*(D.gj 0+C (y0^2)*D.gj 1+C (y0^4)*D.gj 2) +
     S.p.comp (X^2)^2*Uy0^2*D.gj 1)) hEq
   have hz:=CharTwo.add_self_eq_zero
    (S.p.comp (X^2)^4*(D.gj 0+C (y0^2)*D.gj 1+C (y0^4)*D.gj 2) +
     S.p.comp (X^2)^2*Uy0^2*D.gj 1)
   have hp_c:S.p.comp (X^2)=S.D1^2*p1.comp (X^2):=by
-   rw [hp_fac,mul_comp, ← S.D1_sq]
+   rw [hp_fac,mul_comp,← S.D1_sq]
   apply mul_left_cancel₀ (pow_ne_zero 4 S.D1_ne_zero)
   rw [hp_c,hUfac] at hadd hz
   rw [show ((S.D1^2*p1.comp (X^2))^4*(D.gj 0+C (y0^2)*D.gj 1+C (y0^4)*D.gj 2) +
@@ -671,7 +671,3 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 namespace KerD45KData
 variable {D:KerD45Data} {S:KerD45Syzygy D} (K:KerD45KData S)
-end KerD45KData
-end B6407Table4K
-end ProximityPrize.SubmissionBinaryLower
-end

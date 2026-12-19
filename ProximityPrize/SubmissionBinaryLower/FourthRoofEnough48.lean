@@ -68,8 +68,3 @@ theorem ugap_degree48 (hq:q=1∨q=2) (vn:v.V≠0) {x y:K} (ne:x≠y):
   v.u x y≠0∧(v.u x y).natDegree=v.V.natDegree:=by
  change gap (q:=q) x y*v.V≠0∧(gap (q:=q) x y*v.V).natDegree=_
  exact ⟨mul_ne_zero (gapn hq ne) vn,by rw [natDegree_mul (gapn hq ne) vn,gapd,zero_add]⟩
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

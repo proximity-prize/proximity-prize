@@ -81,7 +81,3 @@ theorem imagecon (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
  exact (mul_eq_zero.mp E.symm).resolve_left (mul_ne_zero
   (mul_ne_zero (mul_ne_zero (xn _ u.hz) (xn _ (u.good y hy)))
    (pow_ne_zero 4 (u.good y hy).rn)) (pow_ne_zero 6 v.tn))
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

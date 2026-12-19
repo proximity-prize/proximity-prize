@@ -12,7 +12,7 @@ theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (x:I ↪ K) (y:I→K[X]) (hy: ∀ i,(y i).natDegree≤1)
   (w W m s A T:ℕ) (hw:1< w) (load:W<2*A*m)
   (capG:1*(W/(w-1))≤ T+1) (capL:1*(s+2*m)≤ T+1)
-  (budget:(Fintype.card I:ℤ)*localSize m s 1 T < sourceSize w W s 1 T):
+  (budget:(Fintype.card I:ℤ)*localSize m s 1 T<sourceSize w W s 1 T):
   ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0 ∧
    Q.natDegree≤ s∧wdeg w Q≤ W∧wYZ 1 Q≤ T ∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤ w→A≤ S.card →
@@ -26,8 +26,8 @@ theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
  let mat:Global K w W s 1 T →ₗ[K] (rows→K):=
   LinearMap.pi fun i=> (LinearMap.proj i.2).comp ((LinearMap.proj i.1).comp
    (sys.comp (LinearMap.inl K _ _)))
- have dim:Fintype.card rows < Fintype.card (Slots w W s 1 T):=by
-  change Fintype.card (I × Seeds m s 1 T) < _
+ have dim:Fintype.card rows<Fintype.card (Slots w W s 1 T):=by
+  change Fintype.card (I × Seeds m s 1 T)<_
   rw [Fintype.card_prod]
   rw [←localSize_eq m s 1 T capL,←sourceSize_eq w W s 1 T hw capG] at budget
   exact_mod_cast budget
@@ -55,5 +55,3 @@ theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
  refine ⟨G,ne,dg,gs,gw,seed,?_⟩
  intro z P S hP hS fit
  exact evalContact_eq_zero_of_global_coords x y (by omega) load (decode (width 1 T) u) ord z P hP S hS fit
-end ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
-end

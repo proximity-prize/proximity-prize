@@ -34,7 +34,7 @@ theorem factor_cap (r:F) (P:PP R) (lin:P.natDegree=1)
     simp [coeff_mul_X]
   change taylor (C r*X) (baseChange (F:=F) P)=_
   rw [shape]
-  simp [taylor_mul,mul_add,C_mul,add_comm,add_left_comm] <;> ring
+  simp [taylor_mul,mul_add,C_mul,add_comm,add_left_comm]<;>ring
  have q0:Q.coeff 0=(P.coeff 0).map loc+C r*X*(P.coeff 1).map loc:=by
   rw [eqQ]
   simp [coeff_mul_X]
@@ -81,7 +81,7 @@ theorem contact_coefficients (F:ContactPoly (Polynomial K)) (linear:F.natDegree�
   (F.coeff 1).derivative=0∧(F.coeff 0).derivative=dXPoly (F.coeff 1):=by
  have one:=congrArg (fun f:ContactPoly (Polynomial K)=> f.coeff 1) inv
  have two:=congrArg (fun f:ContactPoly (Polynomial K)=> f.coeff 2) inv
- rw [coeff_contactDeriv,coeff_zero,coeff_eq_zero_of_natDegree_lt (by omega:F.natDegree < 2)] at two
+ rw [coeff_contactDeriv,coeff_zero,coeff_eq_zero_of_natDegree_lt (by omega:F.natDegree<2)] at two
  have hz:(F.coeff 1).derivative=0:=by
   simpa [B6401ContactKerD.dXBi] using two
  refine ⟨hz,?_⟩
@@ -256,6 +256,3 @@ noncomputable def retained_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  refine ⟨D,rfl,rfl,?_,rfl,rfl⟩
  unfold KerD45Data.f1 KerD45Data.F
  exact coeff 1
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-end
-end

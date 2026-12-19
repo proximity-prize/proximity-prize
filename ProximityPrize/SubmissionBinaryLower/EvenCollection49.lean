@@ -33,7 +33,7 @@ structure Caps53 (H z y m:ℤ):Prop extends Caps48 H z y m where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -45,7 +45,7 @@ theorem caps53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps48 A B j J e jn en gd ed num sites
- refine ⟨cap,?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, (caps47 A B j J e jn en gd ed num sites).level32_51,?_⟩
+ refine ⟨cap,?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,(caps47 A B j J e jn en gd ed num sites).level32_51,?_⟩
  ·intro hh hy
   have hp:j=5:=pow_eq53 _ 5 hh
   subst j
@@ -211,63 +211,63 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend (algebraMap K L)
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-def Ticket49 (P:ℤ) (db dt:ℚ) (x : ℕ → ℚ) (z m : ℚ) : Prop :=
- ∀ (A0 A1 V D0 U F W AA C0 JT : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W →
-  (∀ {i b v k t y w a G c : ℤ},
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {A:NativeAlphaData s p q R T}
+variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+def Ticket49 (P:ℤ) (db dt:ℚ) (x:ℕ → ℚ) (z m:ℚ):Prop :=
+ ∀ (A0 A1 V D0 U F W AA C0 JT:ℤ),0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W →
+  (∀ {i b v k t y w a G c:ℤ},
     AstraLog6430.EvenReal48 P i b v k t y w a G c →
-     V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)) →
+     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)) →
   EvenRow49 A0 A1 V D0 U F W AA C0 JT x z m db dt
-def EvenRow50 (A0 A1 V D0 U F W AA C0 JT Q : ℤ) (x : ℕ → ℚ) (z m db dt back : ℚ) : Prop :=
- 2*(V*x 6 - A0*(x 4+x 5) + A1*x 5) + 2*(2*D0+U+W)*db + (2*D0+3*U-W)*dt ≤
+def EvenRow50 (A0 A1 V D0 U F W AA C0 JT Q:ℤ) (x:ℕ → ℚ) (z m db dt back:ℚ):Prop :=
+ 2*(V*x 6 - A0*(x 4+x 5)+A1*x 5)+2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
   2*(D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
-  F*yDegree x + AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m+Q*back)
-def Ticket50 (P:ℤ) (db dt:ℚ) (x : ℕ → ℚ) (z m back : ℚ) : Prop :=
- ∀ (A0 A1 V D0 U F W AA C0 JT Q lev52 : ℤ), 0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W → 0≤ Q → 0 ≤ lev52 →
-  (∀ {i b v k t y w a G c u τ : ℤ},
+  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+JT*m+Q*back)
+def Ticket50 (P:ℤ) (db dt:ℚ) (x:ℕ → ℚ) (z m back:ℚ):Prop :=
+ ∀ (A0 A1 V D0 U F W AA C0 JT Q lev52:ℤ),0≤ A0 → 0≤ C0 → 0≤ AA → U≤ W → 0≤ Q → 0≤lev52 →
+  (∀ {i b v k t y w a G c u τ:ℤ},
     AstraLog6430.EvenReal48 P i b v k t y w a G c → 0≤ u → 8*k-4*w-34-31*i≤ u →
-     0 ≤ τ → MidBill52 i k t w a y G (u+8*τ) →
-     V*v-A0*i+A1*b ≤ D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*(u+lev52*τ)) →
+     0≤τ → MidBill52 i k t w a y G (u+8*τ) →
+     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*(u+lev52*τ)) →
   EvenRow50 A0 A1 V D0 U F W AA C0 JT Q x z m db dt (back+lev52*dt)
 theorem Ticket50.old {P:ℤ} {db dt:ℚ} {x:ℕ→ℚ} {z m back:ℚ} (h:Ticket50 P db dt x z m back) :
-  Ticket49 P db dt x z m := by
+  Ticket49 P db dt x z m:=by
  intro A0 A1 V D0 U F W AA C0 JT hA hC hAA hW pay
  simpa only [EvenRow50,EvenRow49,Int.cast_zero,zero_mul,add_zero] using
   h A0 A1 V D0 U F W AA C0 JT 0 0 hA hC hAA hW le_rfl le_rfl (fun st _ _ _ _=>by simpa only [zero_mul,add_zero] using pay st)
-theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
+theorem even_global49 (data:A.TerminalData B r) (input:NativeInputs A r)
   (cut pole:K[X]) (cn:cut≠0) (pn:pole≠0) (moved:ChargeSupport47 data cut pole)
-  (j : ℕ) (level : 16≤((2^j:ℕ):ℤ))
-  (J e : K[X]) (Jn : J ≠ 0) (en : e ≠ 0) (df : (J*e).derivative ≠ 0)
-  (gPow : A.secondG B = J^(2^j)) (dPow : B.den = e^(2^j))
-  (hpower : EvenPowers47 data j)
-  : ∃ m : ℤ,
+  (j:ℕ) (level:16≤((2^j:ℕ):ℤ))
+  (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+  (hpower:EvenPowers47 data j)
+  : ∃ m:ℤ,
     B6444Jet.Caps53 ((2^j:ℕ):ℤ) B.den.natDegree (alphaY (C A.eta) B.num B.den).natDegree m ∧
     m≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
     Ticket50 ((2^j:ℕ):ℤ) cut.natDegree pole.natDegree (terminalCoordinates A B r)
-     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) m (rebate49 D cut pole) := by
- let H := ((2^j:ℕ):ℤ)
- let g := ext (planeMap (A.secondG B))
- let rv := ext R
- let k := ext A.terminalK
- let d := ext (A.terminalD B)
- let y := ext (A.terminalY B)
- let lead := planeMap (D.gj 2)
+     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) m (rebate49 D cut pole):=by
+ let H:=((2^j:ℕ):ℤ)
+ let g:=ext (planeMap (A.secondG B))
+ let rv:=ext R
+ let k:=ext A.terminalK
+ let d:=ext (A.terminalD B)
+ let y:=ext (A.terminalY B)
+ let lead:=planeMap (D.gj 2)
  let db:=ext (planeMap cut)
  let dt:=ext (planeMap pole)
- let sites : Finset L := ((
+ let sites:Finset L:=((
   ((((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
    (terminalSupport y ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪ terminalSupport (ext lead)) ∪
    ((D.gj 2).map jK).roots.toFinset) ∪ terminalSupport db) ∪ terminalSupport dt
  let joint:=B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites
- have num43 : 2^j * J.natDegree = 524288+B.den.natDegree := by
-  have d := (A.second_G_degree B input.bn input.width).2
+ have num43:2^j * J.natDegree=524288+B.den.natDegree:=by
+  have d:=(A.second_G_degree B input.bn input.width).2
   rw [gPow,natDegree_pow] at d
   exact d
  refine ⟨joint,B6444Jet.caps53 A B j J e Jn en gPow dPow num43 sites,?_,?_⟩
- ·have sy : terminalSupport y ⊆ sites := by intro x hx; simp [sites,hx]
-  have hy : spatialDegree y = ((alphaY (C A.eta) B.num B.den).natDegree:ℤ) :=
+ ·have sy:terminalSupport y ⊆ sites:=by intro x hx; simp [sites,hx]
+  have hy:spatialDegree y=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) :=
    (wall1_global_degrees data input.bn input.qn input.q2 input.width).2.2.1
   rw [←hy,←terminal_sum_degree y sites sy]
   unfold joint B6444Jet.Mass
@@ -275,60 +275,60 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
   intro x _
   split
   ·exact le_rfl
-  change 0 ≤ ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
+  change 0≤ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
   rw [extended_polynomial_order]
   exact Int.natCast_nonneg _
  intro A0 A1 V D0 U F W AA C0 JT Q lev52 hA hC hAA hW hQ hZ pay
- have sdb : terminalSupport db ⊆ sites := by intro x hx;simp [sites,hx]
- have sdt : terminalSupport dt ⊆ sites := by intro x hx;simp [sites,hx]
- have dgdb : spatialDegree db = cut.natDegree := by rw [spatialDegree_extend jK _ (plane_ne cn)]; exact spatialDegree_algebraMap _
- have dgdt : spatialDegree dt = pole.natDegree := by rw [spatialDegree_extend jK _ (plane_ne pn)]; exact spatialDegree_algebraMap _
- have sg : terminalSupport g ⊆ sites := by intro x hx; simp [sites, hx]
- have sr : terminalSupport rv ⊆ sites := by intro x hx; simp [sites, hx]
- have sk : terminalSupport k ⊆ sites := by intro x hx; simp [sites, hx]
- have sd : terminalSupport d ⊆ sites := by intro x hx; simp [sites, hx]
- have sy : terminalSupport y ⊆ sites := by intro x hx; simp [sites, hx]
- have sv : alphaThreeSites D ⊆ sites := by intro x hx; simp [sites, hx]
- have sb : orderOneSites D ⊆ sites := by intro x hx; simp [sites, hx]
- have sa : terminalSupport (ext lead) ⊆ sites := by intro x hx; simp [sites, hx]
- let odd (x : L) := ord x (ext lead)%2
- have osum : (∑ x∈sites,odd x)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) := by
-  have h := reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites (by intro x hx;simp [sites,hx])
+ have sdb:terminalSupport db ⊆ sites:=by intro x hx;simp [sites,hx]
+ have sdt:terminalSupport dt ⊆ sites:=by intro x hx;simp [sites,hx]
+ have dgdb:spatialDegree db=cut.natDegree:=by rw [spatialDegree_extend jK _ (plane_ne cn)]; exact spatialDegree_algebraMap _
+ have dgdt:spatialDegree dt=pole.natDegree:=by rw [spatialDegree_extend jK _ (plane_ne pn)]; exact spatialDegree_algebraMap _
+ have sg:terminalSupport g ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sr:terminalSupport rv ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sk:terminalSupport k ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sd:terminalSupport d ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sy:terminalSupport y ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sv:alphaThreeSites D ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sb:orderOneSites D ⊆ sites:=by intro x hx; simp [sites,hx]
+ have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx; simp [sites,hx]
+ let odd (x:L):=ord x (ext lead)%2
+ have osum:(∑ x∈sites,odd x)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
+  have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites (by intro x hx;simp [sites,hx])
   rw [h,Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro x _
   dsimp only [odd,lead]
   rw [extended_polynomial_order]; omega
- have asum : (∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ) := by
-  rw [terminal_sum_degree (ext lead) sites sa, spatialDegree_extend jK lead (plane_ne D.g2_ne_zero)]
+ have asum:(∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ):=by
+  rw [terminal_sum_degree (ext lead) sites sa,spatialDegree_extend jK lead (plane_ne D.g2_ne_zero)]
   exact spatialDegree_algebraMap _
- have hpoint (x : L) (_ : x ∈ sites) :
+ have hpoint (x:L) (_:x∈sites) :
    2*(V*alphaThreeCredit D x-A0*squarePolarAllowance D x+A1*orderOneCredit D x) +
     2*(2*D0+U+W)*ord x db+(2*D0+3*U-W)*ord x dt ≤
-    2*(D0*ord x k + U*(2*ord x d+ord x y) - W*(ord x g-ord x rv) - F*ord x y +
-    AA*(ord x (ext lead)-odd x) + C0*terminalDerivativeCharge j J x+JT*(if 0< ord x g then ord x y else 0)+Q*((refund49 D cut pole x:ℤ)+lev52*ord x dt)) := by
-  obtain ⟨kind, atSite⟩ := exists_terminalSiteAt D input.cap x
-  obtain ⟨m, pr⟩ := data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+    2*(D0*ord x k+U*(2*ord x d+ord x y) - W*(ord x g-ord x rv) - F*ord x y +
+    AA*(ord x (ext lead)-odd x)+C0*terminalDerivativeCharge j J x+JT*(if 0< ord x g then ord x y else 0)+Q*((refund49 D cut pole x:ℤ)+lev52*ord x dt)):=by
+  obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
    input.Tn input.norm input.width input.cap input.primitive x atSite
-  obtain ⟨_, ai, av⟩ := atSite.site_values
-  let n := data.pointNumbers x m
+  obtain ⟨_,ai,av⟩:=atSite.site_values
+  let n:=data.pointNumbers x m
   change TerminalPointRows kind n at pr
-  have hg := terminal_power_order j J Jn x
-  have hz := terminal_power_order j e en x
+  have hg:=terminal_power_order j J Jn x
+  have hz:=terminal_power_order j e en x
   dsimp only at hg hz
   rw [← gPow] at hg
   rw [← dPow] at hz
-  have hGdiv : H ∣ n.secondNumerator := Int.dvd_iff_emod_eq_zero.mpr hg.2.1
-  have hzdiv : H ∣ n.secondDenominator := Int.dvd_iff_emod_eq_zero.mpr hz.2.1
-  have hc : terminalDerivativeCharge j J x = n.secondNumerator - H * ((n.secondNumerator/H)%2) := by
+  have hGdiv:H∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
+  have hzdiv:H∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
+  have hc:terminalDerivativeCharge j J x=n.secondNumerator - H * ((n.secondNumerator/H)%2):=by
    change terminalDerivativeCharge j J x =
-    ord x (ext (planeMap (A.secondG B))) - H * (ord x (ext (planeMap (A.secondG B))) / H % 2)
-   have hd' : ((2^j:ℕ):ℤ) ∣ ord x (ext (planeMap (A.secondG B))) := hGdiv
+    ord x (ext (planeMap (A.secondG B))) - H * (ord x (ext (planeMap (A.secondG B)))/H % 2)
+   have hd':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
    dsimp only [H]
-   rw [hg.2.2.1, mul_sub, Int.mul_ediv_cancel' hd']
-  have km : H ∣ 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
-    (n.secondNumerator-n.firstDirection)) := by
-   have h := hpower x m pr
+   rw [hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
+  have km:H∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+    (n.secondNumerator-n.firstDirection)):=by
+   have h:=hpower x m pr
    dsimp only at h
    rw [show 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection)) =
@@ -336,8 +336,8 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
     (n.secondNumerator-n.firstDirection))-2*n.secondDenominator by ring]
    exact dvd_sub h (dvd_mul_of_dvd_right hzdiv 2)
   rw [ai,av]
-  have bcz : kind=.zero → orderOneCredit D x=0 := by intro h;subst kind;exact zero_site47 atSite
-  have hh : 16≤ H:=by exact level
+  have bcz:kind=.zero → orderOneCredit D x=0:=by intro h;subst kind;exact zero_site47 atSite
+  have hh:16≤ H:=by exact level
   have ss:=arithmetic_site data input atSite pr
   have rr:=evenReal48 (n:=n) (b:=orderOneCredit D x) (P:=H) (c:=terminalDerivativeCharge j J x)
    pr ss (Or.inr hh) hGdiv hc km
@@ -349,22 +349,22 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
    pr mv bcz rr hh hc hC hAA hW hQ (Int.natCast_nonneg _) rh
    (data.midTicket52 input.p2 input.q2 input.r2 cut pole x atSite pr input.bn) hZ pay
   exact zz
- have sum := Finset.sum_le_sum hpoint
- simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-  terminal_sum_degree g sites sg, terminal_sum_degree rv sites sr, terminal_sum_degree k sites sk,
-  terminal_sum_degree d sites sd, terminal_sum_degree y sites sy, sum_three_credit D input.cap sites sv,
-  sum_one_credit D sites sb, osum, asum, terminal_sum_degree db sites sdb,
-  terminal_sum_degree dt sites sdt, dgdb, dgdt] at sum
- change _ ≤ 2*(_ + JT*joint+Q*((∑x∈sites,(refund49 D cut pole x:ℤ))+lev52*(pole.natDegree:ℤ))) at sum
+ have sum:=Finset.sum_le_sum hpoint
+ simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+  terminal_sum_degree g sites sg,terminal_sum_degree rv sites sr,terminal_sum_degree k sites sk,
+  terminal_sum_degree d sites sd,terminal_sum_degree y sites sy,sum_three_credit D input.cap sites sv,
+  sum_one_credit D sites sb,osum,asum,terminal_sum_degree db sites sdb,
+  terminal_sum_degree dt sites sdt,dgdb,dgdt] at sum
+ change _≤2*(_+JT*joint+Q*((∑x∈sites,(refund49 D cut pole x:ℤ))+lev52*(pole.natDegree:ℤ))) at sum
  have bd:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(rebate49 D cut pole:ℤ):=by exact_mod_cast refund49_sum D cut pole sites
- have low := mul_le_mul_of_nonneg_left (sum_allowance_le D sites) hA
- have charge := mul_le_mul_of_nonneg_left (second_ratio_even_root_cap_tight A B j J e Jn en df gPow dPow sites) hC
- obtain ⟨hg, hk, hy, hr, hd⟩ := wall1_global_degrees data input.bn input.qn input.q2 input.width
- change spatialDegree g = _ at hg
- change 2*spatialDegree k = _ at hk
- change spatialDegree y = _ at hy
- change spatialDegree rv = _ at hr
- change 2*spatialDegree d = _ at hd
+ have low:=mul_le_mul_of_nonneg_left (sum_allowance_le D sites) hA
+ have charge:=mul_le_mul_of_nonneg_left (second_ratio_even_root_cap_tight A B j J e Jn en df gPow dPow sites) hC
+ obtain ⟨hg,hk,hy,hr,hd⟩:=wall1_global_degrees data input.bn input.qn input.q2 input.width
+ change spatialDegree g=_ at hg
+ change 2*spatialDegree k=_ at hk
+ change spatialDegree y=_ at hy
+ change spatialDegree rv=_ at hr
+ change 2*spatialDegree d=_ at hd
  rw [hg,hy,hr] at sum
  have row :
    4*(V*(D.n3:ℤ)-A0*((D.n0+D.n1:ℕ):ℤ)+A1*(D.n1:ℤ))+
@@ -374,15 +374,14 @@ theorem even_global49 (data : A.TerminalData B r) (input : NativeInputs A r)
    4*W*(524288+(B.den.natDegree:ℤ)-spatialDegree R)-
    4*F*(alphaY (C A.eta) B.num B.den).natDegree+
    4*AA*(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))+
-   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*JT*joint+4*Q*((rebate49 D cut pole:ℤ)+lev52*pole.natDegree) := by
-  linarith only [sum, mul_le_mul_of_nonneg_left bd hQ, low, charge, congrArg (D0*·) hk, congrArg (U*·) hd]
- have qRow := Int.cast_le (R := ℚ).mpr row
+   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*JT*joint+4*Q*((rebate49 D cut pole:ℤ)+lev52*pole.natDegree):=by
+  linarith only [sum,mul_le_mul_of_nonneg_left bd hQ,low,charge,congrArg (D0*·) hk,congrArg (U*·) hd]
+ have qRow:=Int.cast_le (R:=ℚ).mpr row
  push_cast at qRow
- rw [denominator_coordinate (A := A) (B := B) (r := r),
-  source_coordinate (A := A) (B := B) (r := r),
-  u_coordinate (A := A) (B := B) (r := r)] at qRow
+ rw [denominator_coordinate (A:=A) (B:=B) (r:=r),
+  source_coordinate (A:=A) (B:=B) (r:=r),
+  u_coordinate (A:=A) (B:=B) (r:=r)] at qRow
  unfold EvenRow50 qDegree
  simp only [terminalCoordinates] at qRow ⊢
  push_cast
  linarith only [qRow]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

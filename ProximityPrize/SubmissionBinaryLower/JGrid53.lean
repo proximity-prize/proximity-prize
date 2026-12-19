@@ -30,7 +30,7 @@ theorem Frame.reduce53 (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
   (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
   (drop:readVec η 4 w (l^(2^i))=0)
   (u:ℕ) (off:Offset53 S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m < v → ¬P∣m ∧ ¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
   Offset53 S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw [eq,f.jet_deg dt le]) pos gap
@@ -65,7 +65,7 @@ theorem Frame.axis53 (f:Frame S P D h l p) {d c T:ℕ} {q:F[X]}
   have id:S.J*E+S.e*q=S.e*H+p*E:=by unfold H;rw [f.ej];ring
   have dl:(S.e*H).natDegree=d+r*(P*d)+T:=by
    rw [natDegree_mul f.en hn,hd,ed,de,add_assoc]
-  have lt:(p*E).natDegree < (S.e*H).natDegree:=
+  have lt:(p*E).natDegree<(S.e*H).natDegree:=
    natDegree_mul_le.trans_lt (by rw [dl,de];omega)
   rw [id,natDegree_add_eq_left_of_natDegree_lt lt,dl]
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw [ht,natDegree_zero] at top;omega
@@ -84,7 +84,7 @@ theorem Frame.finish53 (f:Frame S P D h l p) {d c v:ℕ}
   have eq:readVec η 4 w g=readVec η 4 w 0:=by
    apply read_agree
    intro i lo hi
-   have m:(2:ℕ)^i < P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
+   have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
    have ll:16≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
@@ -98,8 +98,8 @@ theorem Frame.finish53 (f:Frame S P D h l p) {d c v:ℕ}
  have tlo:16≤ T:=by omega
  have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,f.axis53 ed cc pd tlo z hd⟩
-theorem Offset53.skip {u v:ℕ} (a:Offset53 S P r h η w u) (k:ℕ) (lt:u < v)
-  (gap: ∀ i:ℕ,k < i→i < v → ¬P∣i ∧ ¬∃ j,i=2^j):
+theorem Offset53.skip {u v:ℕ} (a:Offset53 S P r h η w u) (k:ℕ) (lt:u<v)
+  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
   Offset53 S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -112,7 +112,7 @@ local notation "Hi" => (linear η high6)
 private theorem high53 (f:Frame S 256 8192 Hi Lo p) {c:ℕ}
   (cc:max S.e.natDegree p.natDegree≤c):Axis S 1 0 c 0 8192:=by
  have hd:(Hi).natDegree=8192:=linear_degree η high6 13 (by decide) (by decide +kernel)
- have hn:Hi ≠ 0:=by intro e;rw [e,natDegree_zero] at hd;omega
+ have hn:Hi≠0:=by intro e;rw [e,natDegree_zero] at hd;omega
  refine ⟨⟨1,one_ne_zero,natDegree_one,here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩,
   ⟨Hi,hn,hd,here S.e*C Hi-here p,?_,?_⟩⟩
  ·intro R _ _ σ x y nil hJ hU he
@@ -124,18 +124,18 @@ private theorem high53 (f:Frame S 256 8192 Hi Lo p) {c:ℕ}
  intro R _ _ σ x y nil hJ hU he
  rw [f.ej,eval₂_add,eval₂_mul] at hJ
  simp only [pow_one,pow_zero,one_mul,map_sub,map_mul,see_here,see_eval]
- change S.e.eval₂ σ x * (Hi).eval₂ σ (x+y) = _
+ change S.e.eval₂ σ x * (Hi).eval₂ σ (x+y)=_
  rw [f.high R σ x y]
  linear_combination hJ
 private def vec53:List BF64:=[elt 10791671675667486613,elt 15333871742774600047,
  elt 4559076489600499328,elt 13685908500578007561]
-private theorem hi53 : readVec η 4 vec53 Hi=1:=by
+private theorem hi53:readVec η 4 vec53 Hi=1:=by
  rw [read_linear,show dot 4 vec53 high6=1 by decide +kernel,map_one]
-private theorem lo53_0 : readVec η 4 vec53 (Lo^(2^0))=0:=by
+private theorem lo53_0:readVec η 4 vec53 (Lo^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 4 vec53 (shift 0 low6)=0 by decide +kernel,map_zero]
-private theorem lo53_1 : readVec η 4 vec53 (Lo^(2^1))=0:=by
+private theorem lo53_1:readVec η 4 vec53 (Lo^(2^1))=0:=by
  rw [linear_shift,read_linear,show dot 4 vec53 (shift 1 low6)=0 by decide +kernel,map_zero]
-private theorem lo53_2 : readVec η 4 vec53 (Lo^(2^2))=0:=by
+private theorem lo53_2:readVec η 4 vec53 (Lo^(2^2))=0:=by
  rw [linear_shift,read_linear,show dot 4 vec53 (shift 2 low6)=0 by decide +kernel,map_zero]
 -- When the next occupied offset is 6144, the mixed jet has a forced
 -- coefficient at 4096 + 128, which survives cancellation of its pure part.
@@ -163,7 +163,7 @@ private theorem split53 (f:Frame S 256 8192 Hi Lo p)
  have jn:jet S 4 2≠0:=by intro e;rw [e,natDegree_zero] at jd;omega
  have left:(jet S 4 2*Lo).natDegree=(denom S 4).natDegree+4224:=by
   rw [natDegree_mul jn ln,ld,jd]
- have right:c.natDegree < (denom S 4).natDegree+4224:=by
+ have right:c.natDegree<(denom S 4).natDegree+4224:=by
   have t:=f.top
   have da:a.natDegree=256*S.e.natDegree:=by unfold a;rw [natDegree_pow,f.len]
   have db:b.natDegree=256*p.natDegree:=by unfold b;rw [natDegree_pow,f.len]
@@ -292,8 +292,8 @@ private theorem digit53 {x y u v n:ℕ} (a:u<n) (b:v<n)
  exact ⟨e,by omega⟩
 private theorem permute53 {m n k T a:ℕ} (div:(n+1)*(k+1)=8192)
   (offset:T=a*(k+1)) (cop:Nat.Coprime (n+1) a):
-  Function.Injective (fun z : Fin (m+1) × Fin (n+1) × Fin (0+1) × Fin (k+1) =>
-   z.1.val*8192 + z.2.1.val*T + z.2.2.1.val*0 + z.2.2.2.val):=by
+  Function.Injective (fun z:Fin (m+1) × Fin (n+1) × Fin (0+1) × Fin (k+1) =>
+   z.1.val*8192+z.2.1.val*T+z.2.2.1.val*0+z.2.2.2.val):=by
  rintro ⟨i,j,u,x⟩ ⟨i',j',u',x'⟩ eq
  dsimp only at eq
  simp only [Nat.mul_zero,Nat.add_zero,←div,offset,←Nat.mul_assoc,←Nat.add_mul] at eq
@@ -303,7 +303,7 @@ private theorem permute53 {m n k T a:ℕ} (div:(n+1)*(k+1)=8192)
  have je:=(Nat.ModEq.cancel_right_of_coprime cop h).eq_of_lt_of_lt j.isLt j'.isLt
  rw [je] at e
  have ie:=Nat.eq_of_mul_eq_mul_right (Nat.succ_pos n) (Nat.add_right_cancel e)
- ext <;> dsimp only <;> omega
+ ext<;>dsimp only<;>omega
 private theorem price2_53 (f:Frame S 256 8192 Hi Lo p)
   (dt:S.U.natDegree=256*S.e.natDegree+2048) (d:S.e.natDegree≤1):
   Cut S ((3*S.U.natDegree+1072)/4):=by
@@ -318,8 +318,8 @@ private theorem price2_53 (f:Frame S 256 8192 Hi Lo p)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid u v w 2 3 1 127 19 _ (by decide) (by rw [f.len];decide)
@@ -327,8 +327,8 @@ private theorem price2_53 (f:Frame S 256 8192 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem price4_53 (f:Frame S 256 8192 Hi Lo p)
@@ -345,8 +345,8 @@ private theorem price4_53 (f:Frame S 256 8192 Hi Lo p)
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid u v w 2 1 1 255 9 _ (by decide) (by rw [f.len];decide)
@@ -354,8 +354,8 @@ private theorem price4_53 (f:Frame S 256 8192 Hi Lo p)
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem price64_53 (f:Frame S 256 8192 Hi Lo p) (limit:S.U.natDegree≤6144):
@@ -404,6 +404,3 @@ theorem price64_53 (f:Frame S 256 8192 Hi Lo p) (limit:S.U.natDegree≤6144):
  ·exact price4_53 η f (by omega) small
  exact grid u v (flat S) 8 1 0 4095 17 _ (by decide) (by rw [f.len];decide)
   (permute53 (a:=1) (by decide) (by omega) (by decide)) (by omega) (by decide)
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

@@ -28,4 +28,3 @@ def momentFormula (M:Fin 8→ℕ) (W T q h tau a:ℤ):ℤ:=
   tau*((T+1)*M 2-q*M 6-h*M 7)
 def exteriorSlope6412 (M:Fin 8→ℕ) (T q h:ℤ):ℤ:=
  (T+1)*M 0-q*M 1-h*M 2
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid

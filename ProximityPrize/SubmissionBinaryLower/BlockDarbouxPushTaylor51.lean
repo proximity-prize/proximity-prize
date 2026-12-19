@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushResidues51
+import ProximityPrize.SubmissionBinaryLower.DarbouxSlope53
 set_option Elab.async false
 section
 set_option maxHeartbeats 1500000
@@ -42,7 +42,7 @@ theorem unique (fd:u.f.derivative=0) (i:I):u.y i=x:=by
   have g1:=(mul_eq_zero.mp h).resolve_left ne
   simpa [l] using congrArg (fun q:L[X]=>q.eval x) g1
  by_contra neq
- have dx:(X-C x)^4 ∣ u.f:=by
+ have dx:(X-C x)^4∣u.f:=by
   rw [e₁,show (4:ℕ)=3+1 by decide,pow_add,pow_one]
   exact mul_dvd_mul (dvd_refl _) (dvd_iff_isRoot.mpr e)
  have dy:=multi2 _ _ (u.pt i).2.2 (by rw [fd,eval_zero])
@@ -64,8 +64,8 @@ theorem nonscalar (fd:d=1) (v:Wall H B e P Q a) (i:I) (nz:u.f.derivative.eval (u
  exact mul_ne_zero (pow_ne_zero _ q) nz
 include u
 theorem classes (v:Wall H B e P Q a):
-  (d=1∧(Nonempty (Cluster P Q p 1)∨(Nonempty (Cluster P Q p 2) ∧ ∀i,p i=0→ a i=0))) ∨
-  (d≠1∧Nonempty (Cluster P Q p 0) ∧ ∀i,p i=1):=by
+  (d=1∧(Nonempty (Cluster P Q p 1)∨(Nonempty (Cluster P Q p 2)∧∀i,p i=0→ a i=0))) ∨
+  (d≠1∧Nonempty (Cluster P Q p 0)∧∀i,p i=1):=by
  by_cases fd:d=1
  case neg=>
   have root:=u.unique (u.t fd)
@@ -112,7 +112,7 @@ theorem walk51 (src:h=C A*X^4+C B*X^2+C D) (u v:L[X]):
  rw [ep,add_pow_char _ _ 2];ring
 theorem slope3 (src:h=C A*X^4+C B*X^2+C D)
   (thin:X^2∣B→¬X^4∣h.eval (C x)):
-  ∃T:L[X],T.eval 0=x ∧ ¬X^4∣h.eval T:=by
+  ∃T:L[X],T.eval 0=x∧¬X^4∣h.eval T:=by
  by_cases bad:X^4∣h.eval (C x)
  case neg=>exact ⟨C x,eval_C,bad⟩
  refine ⟨C x+X,by simp,fun dvd=>thin ?_ bad⟩
@@ -131,7 +131,7 @@ theorem split51 (src:h=C A*X^4+C B*X^2+C D) (fac:h=C (X^d)*H):
  simp [coeff_C_mul,coeff_X_pow,coeff_C]
 theorem slope4 [Infinite L] (src:h=C A*X^4+C B*X^2+C D)
   (pr:h.map (evalRingHom 0)≠0) (x:L):
-  ∃T:L[X],T.eval 0=x ∧ ¬X^5∣h.eval T:=by
+  ∃T:L[X],T.eval 0=x∧¬X^5∣h.eval T:=by
  by_contra! no
  have base:=no (C x) (by simp)
  have tilt (s:L):X^5∣A*(C s*X)^4+B*(C s*X)^2:=by
@@ -165,7 +165,7 @@ theorem slope4 [Infinite L] (src:h=C A*X^4+C B*X^2+C D)
  simp [src,a0,b0,c0]
 theorem makeTrial (hd:h.natDegree=4)
   (pm:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
-  (input:∃T:L[X],T.eval 0=x ∧ ¬X^(w+1)∣h.eval T):Trial h 4 P Q p w:=by
+  (input:∃T:L[X],T.eval 0=x∧¬X^(w+1)∣h.eval T):Trial h 4 P Q p w:=by
  obtain ⟨T,T₀,he⟩:=input
  have hn:h.eval T≠0:=by intro hz;exact he (hz ▸ dvd_zero _)
  have hc:(h.eval T).rootMultiplicity 0≤ w:=by
@@ -222,7 +222,7 @@ theorem hueScope [Infinite L] [Nonempty I] (v:Wall h B e P Q a)
   (trial:Trial H 4 P Q p w) (u:Cluster P Q p b)
   (η ζ z:ℝ) (hz:η=z*1413/2000-3)
   (le:(c:ℝ)≤6*η+6*ζ)
-  (exceed:(6*ζ≤(c:ℝ)) ∨ ∀i,p i=0→ shade a d i=0):
+  (exceed:(6*ζ≤(c:ℝ))∨∀i,p i=0→ shade a d i=0):
   scope h B e P Q a p 0 z≤6*z*(d-ζ) - (d:ℝ)*e +
    29-3*(η+3)^2+3*((η+ζ)^2+(b:ℝ)*ζ^2)-((c:ℝ)-6*η-6*ζ)*w:=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
@@ -256,29 +256,58 @@ theorem repaired (r:Repair h B e P Q a p w (2*g) c u)
   omega
  have pm (i:I):p i≤ capW a p g 1 i:=by unfold capW capV;omega
  have v:=r.tariff cap pm (z*1413/2000-3) (z/Fintype.card I)
-  (by subst z <;> linarith only [show (c:ℝ)≤2 by exact_mod_cast hc])
+  (by subst z<;>linarith only [show (c:ℝ)≤2 by exact_mod_cast hc])
  rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at v
  push_cast at v
  unfold scope
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  linarith only [v,congrArg (fun t:ℝ=>t*g) (div_mul_cancel₀ z n)]
-def debt (d:ℕ):ℝ:=if d=0 then 16 else if d=1 then 28 else if d=2 then 48 else 48*(d:ℝ)-64
+def tagFee (e:ℕ):ℝ:=if e=13 then 2 else 1
+theorem tagFeePay (he:13≤e):0≤tagFee e∧15-(e:ℝ)≤tagFee e:=by
+ unfold tagFee
+ split
+ ·subst e;norm_num
+ ·constructor
+  ·norm_num
+  ·linarith only [show (14:ℝ)≤e by exact_mod_cast show 14≤e by omega]
+def debt (d:ℕ) (deep:Prop):ℝ:=
+ if d=0 then 55/4 else if d=1 then 28 else if deep then 55/4*(3*(d:ℝ)-2)
+ else if d=2 then 165/4 else 55/4*(3*(d:ℝ)-4)
 theorem plainScope (r:Repair h B e P Q a p 3 (2*g) (u+1) u)
   (hu:u≤1) (hz:z=369/50):
   scope h B e P Q a p g z≤0:=by
  refine (repaired r (by omega) hz).trans ?_
- rcases show u=0∨u=1 by omega with rfl|rfl <;> norm_num <;>
+ rcases show u=0∨u=1 by omega with rfl|rfl<;>norm_num <;>
   linarith only [Nat.cast_nonneg (α:=ℝ) g]
 theorem plainFour (r:Repair h B e P Q a p (4+d) (2*g) c 0)
-  (hu:c≤1) (sg:c=0→ g≤1∧d=0) (hz:z=369/50):
-  scope h B e P Q a p g z≤ debt d:=by
- refine (repaired r (by omega) hz).trans ?_
+  (hu:c≤1) (sg:c=0→ g≤1∧d=0) (hz:z=369/50) (deep:Prop)
+  (fan:d=0→fan54 P Q p 5):
+  scope h B e P Q a p g z≤ debt d deep:=by
  rcases show c=0∨c=1 by omega with rfl|rfl
  ·obtain ⟨le,rfl⟩:=sg rfl
-  subst z <;> norm_num [debt] <;> linarith only [show (g:ℝ)≤1 by exact_mod_cast le]
- ·unfold debt
-  subst z <;> push_cast <;> split_ifs <;> try subst d
-  all_goals norm_num <;> linarith only [show (3:ℝ)≤(d:ℝ) by exact_mod_cast show 3≤ d by omega]
+  have cap (i:I):3*a i+2*g+0*p i≤capW a p g 1 i:=by unfold capW capV;omega
+  have pm (i:I):2*p i≤capW a p g 1 i:=by unfold capW capV;omega
+  have v:=r.tariff54 cap pm (fan rfl) (.inr rfl) (W:=4) (.inl (by norm_num))
+   (z*1413/2000-3) (z/Fintype.card I) (by subst z;norm_num)
+  rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at v
+  have n:(Fintype.card I:ℝ)≠0:=by positivity
+  have k:=congrArg (fun t:ℝ=>t*g) (div_mul_cancel₀ z n)
+  unfold scope
+  subst z
+  norm_num [debt] at v ⊢
+  linarith only [v,k,show (g:ℝ)≤1 by exact_mod_cast le]
+ refine (repaired r (by omega) hz).trans ?_
+ by_cases d0:d=0
+ ·subst d;subst z;norm_num [debt]
+ by_cases d1:d=1
+ ·subst d;subst z;norm_num [debt]
+ have dl:(2:ℝ)≤d:=by exact_mod_cast show 2≤d by omega
+ subst z
+ norm_num [debt,d0,d1]
+ split_ifs with H d2
+ ·linarith only [dl]
+ ·subst d;norm_num
+ ·linarith only [show (3:ℝ)≤d by exact_mod_cast show 3≤d by omega]
 theorem paintThree {x:L}
   (v:Wall h B e P Q a)
   (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
@@ -286,21 +315,22 @@ theorem paintThree {x:L}
   (unit:∀i,(Q i).eval 0≠0) (lo:0< d) (he:13≤ e)
   (trial:Trial H 4 P Q p w) (ww:w+d=3)
   (paint:Paint P Q p H x d) (hz:z=369/50):
-  scope h B e P Q a p 0 z≤2:=by
+  scope h B e P Q a p 0 z≤tagFee e:=by
  obtain ⟨v',eq,_⟩:=v.reduce fac
  have he':(13:ℝ)≤ e:=by exact_mod_cast he
+ obtain ⟨nn,tp⟩:=tagFeePay he
  rcases paint.classes v' with ⟨rfl,⟨u⟩|⟨⟨u⟩,s⟩⟩|⟨ne,⟨u⟩,s⟩
  ·have ew:w=2:=by omega
   refine (hueScope (c:=4) v fac pr fixed unit lo le_rfl trial u.some _ (2/3) z rfl
-    (by subst z <;> norm_num) (Or.inl (by norm_num))).trans ?_
-  subst z <;> norm_num [ew] <;> linarith
+    (by subst z<;>norm_num) (Or.inl (by norm_num))).trans ?_
+  subst z<;>norm_num [ew]<;>linarith
  ·have ew:w=2:=by omega
   refine (hueScope (c:=4) v fac pr fixed unit lo le_rfl trial u _ 1 z rfl
-    (by subst z <;> norm_num) (Or.inr s)).trans ?_
-  subst z <;> norm_num [ew] <;> linarith
+    (by subst z<;>norm_num) (Or.inr s)).trans ?_
+  subst z<;>norm_num [ew]<;>linarith
  ·refine (hueScope (c:=7) v fac pr fixed unit lo (by omega) trial u _ 4 z rfl
-    (by subst z <;> norm_num) (Or.inr fun i h=>by rw [s] at h;omega)).trans ?_
-  rcases show d=2∨d=3 by omega with rfl|rfl <;> subst z
+    (by subst z<;>norm_num) (Or.inr fun i h=>by rw [s] at h;omega)).trans ?_
+  rcases show d=2∨d=3 by omega with rfl|rfl<;>subst z
   all_goals first
    | rw [show w=1 by omega];norm_num;linarith
    | rw [show w=0 by omega];norm_num;linarith
@@ -309,26 +339,32 @@ theorem paintFour {x:L}
   (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (fixed:quotaV h B e P Q a)
   (unit:∀i,(Q i).eval 0≠0) (lo:0< d) (he:13≤ e)
-  (trial:Trial H 4 P Q p 4)
+  (deep:Prop) (trial:Trial H 4 P Q p w) (wh:w=4∨w=3) (wd:1<d→w=4→deep)
   (paint:Paint P Q p H x d) (hz:z=369/50):
-  scope h B e P Q a p 0 z≤2+debt d:=by
+  scope h B e P Q a p 0 z≤tagFee e+debt d deep:=by
  obtain ⟨v',eq,_⟩:=v.reduce fac
  have he':(13:ℝ)≤ e:=by exact_mod_cast he
+ obtain ⟨nn,tp⟩:=tagFeePay he
  rcases paint.classes v' with ⟨rfl,⟨u⟩|⟨⟨u⟩,s⟩⟩|⟨ne,⟨u⟩,s⟩
  ·refine (hueScope (c:=4) v fac pr fixed unit lo le_rfl trial u.some _ (2/3) z rfl
-    (by subst z <;> norm_num) (Or.inl (by norm_num))).trans ?_
-  subst z <;> norm_num [debt] <;> linarith
+    (by subst z<;>norm_num) (Or.inl (by norm_num))).trans ?_
+  rcases wh with rfl|rfl<;>subst z<;>norm_num [debt]<;>linarith
  ·refine (hueScope (c:=4) v fac pr fixed unit lo le_rfl trial u _ (2/5) z rfl
-    (by subst z <;> norm_num) (Or.inr s)).trans ?_
-  subst z <;> norm_num [debt] <;> linarith
+    (by subst z<;>norm_num) (Or.inr s)).trans ?_
+  rcases wh with rfl|rfl<;>subst z<;>norm_num [debt]<;>linarith
  ·refine (hueScope (c:=7) v fac pr fixed unit lo (by omega) trial u _ 1 z rfl
-    (by subst z <;> norm_num) (Or.inr fun i h=>by rw [s] at h;omega)).trans ?_
+    (by subst z<;>norm_num) (Or.inr fun i h=>by rw [s] at h;omega)).trans ?_
   have de:13*(d:ℝ)≤ d*e:=mul_le_mul_of_nonneg_right he' (Nat.cast_nonneg d) |>.trans_eq (mul_comm ..)
-  by_cases dd:d=2
-  ·subst d
-   subst z <;> norm_num [debt] <;> linarith
-  have d3:(3:ℝ)≤ d:=by exact_mod_cast show 3≤ d by omega
-  subst z <;> norm_num [debt,ne,dd,lo.ne'] <;> linarith
+  have dl:(2:ℝ)≤d:=by exact_mod_cast show 2≤d by omega
+  subst z
+  rcases wh with rfl|rfl
+  ·norm_num [debt,lo.ne',ne,wd (by omega) rfl]
+   linarith only [dl,de,nn]
+  norm_num [debt,lo.ne',ne]
+  split_ifs with H d2
+  ·linarith only [dl,de,nn]
+  ·subst d;norm_num at de ⊢;linarith only [de,nn]
+  ·linarith only [de,nn,show (3:ℝ)≤d by exact_mod_cast show 3≤d by omega]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -589,6 +625,3 @@ theorem markTaylor (c:L) (u:high 1 (y+φ (C c))):
   rw [map_pow] at w
   convert w using 1
   linear_combination (φ X*r+φ X^2*d.d1 r)*CharTwo.two_eq_zero (R:=E)
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

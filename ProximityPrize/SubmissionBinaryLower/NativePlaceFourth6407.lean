@@ -25,7 +25,7 @@ private theorem fourth_of_flat (P:K[X]) (hd:P.derivative=0)
  obtain ⟨Q,hq⟩:=(derivative_eq_zero_iff_sq P).mp hd
  rw [hq,hasse2_square] at h₂
  obtain ⟨U,hu⟩:=(derivative_eq_zero_iff_sq Q).mp (sq_eq_zero_iff.mp h₂)
- exact ⟨U,by rw [hq,hu, ← pow_mul]⟩
+ exact ⟨U,by rw [hq,hu,← pow_mul]⟩
 private theorem L_mul_cube (a κ J:K[X]):
   L κ (a^3*J)=a*op a κ J:=by
  unfold L op
@@ -50,11 +50,11 @@ theorem polynomial_fourth_components (P M κ:K[X]) (μ:K) (μn:μ≠0)
   simp [Q,hasse2_mul,hasseDeriv_C,hasse2_derivative_eq_hasse3,p3]
  obtain ⟨B,b⟩:=fourth_of_flat Q qd q₂
  have pd:P.derivative=M.derivative*B^4:=by
-  rw [md, ← b]
+  rw [md,← b]
   unfold Q
-  rw [← mul_assoc, ← map_mul,mul_inv_cancel₀ μn,map_one,one_mul]
+  rw [← mul_assoc,← map_mul,mul_inv_cancel₀ μn,map_one,one_mul]
  have p₂:hasseDeriv 2 P=hasseDeriv 2 M*B^4:=by
-  rw [mh,mul_assoc, ← pd]
+  rw [mh,mul_assoc,← pd]
   unfold L at flat
   exact eq_neg_of_add_eq_zero_left flat |>.trans (CharTwo.neg_eq _)
  let J:=P - M*B^4
@@ -136,7 +136,7 @@ private theorem card_highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):
    by_cases h₂:D.k i=2
    ·exact Or.inl ⟨h₂,hu⟩
    ·exact Or.inr ⟨by omega,hu⟩
-  ·rintro (⟨hi,hu⟩ | ⟨hi,hu⟩) <;> exact ⟨hu,by omega⟩
+  ·rintro (⟨hi,hu⟩ | ⟨hi,hu⟩)<;>exact ⟨hu,by omega⟩
  rw [e,Finset.card_union_of_disjoint dis]
  have s_card:s.card=S.n2U:=by
   unfold n2U
@@ -151,9 +151,9 @@ private theorem card_highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):
  rw [s_card,t_card]
 /-- The native raw-coordinate degree bound pays for the missing off-plane sites. -/
 theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
-  (gate:7*D.W_F+2097152+8 < 8*(D.n2+2*D.n3)+3*D.n3+23*wY):
+  (gate:7*D.W_F+2097152+8<8*(D.n2+2*D.n3)+3*D.n3+23*wY):
   2*(D.gj 2).natDegree +
-   (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree < 4*(highPlaneSites S).card+3*D.n3:=by
+   (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree<4*(highPlaneSites S).card+3*D.n3:=by
  classical
  let δ:=S.p.comp (X^2)
  let e:=max δ.natDegree (S.R.natDegree - wY)
@@ -188,6 +188,5 @@ theorem native_hasse_budget_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
   refine natDegree_mul_le.trans ?_
   rw [locator_degree]
   exact Nat.add_le_add_left ((natDegree_add_le _ _).trans (max_le t₁ t₂)) _
- change 2*(D.gj 2).natDegree+(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree < _
+ change 2*(D.gj 2).natDegree+(Ndom*(D.gj 1*S.R^2+D.gj 0*δ^2)).natDegree<_
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -81,4 +81,3 @@ theorem terminal_middle_charge_at_two {D:KerD45Data} (i:I) (two:D.k i=2) (x:L)
  ·rw [if_pos ⟨rfl,h⟩]
   exact_mod_cast (rootMultiplicity_pos D.g2_ne_zero).mpr h
  ·rw [if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

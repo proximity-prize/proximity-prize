@@ -132,13 +132,13 @@ noncomputable def extend (w W s q T d:ℕ):
   let pos:=grade i.1.val≤ d
   change (if h:pos then (u+v) ⟨i,h⟩ else 0) =
    (if h:pos then u ⟨i,h⟩ else 0)+(if h:pos then v ⟨i,h⟩ else 0)
-  by_cases h:pos <;> simp [h]
+  by_cases h:pos<;>simp [h]
  map_smul' a u:=by
   funext i
   let pos:=grade i.1.val≤ d
   change (if h:pos then (a • u) ⟨i,h⟩ else 0) =
    a • (if h:pos then u ⟨i,h⟩ else 0)
-  by_cases h:pos <;> simp [h]
+  by_cases h:pos<;>simp [h]
 noncomputable def restrict (w W s q T d:ℕ):
   (Slots w W s q T→ K)→ₗ[K](TotalSlots w W s q T d→ K) where
  toFun u i:=u i.val
@@ -178,7 +178,7 @@ private theorem basis_total {R:Type*} [CommRing R] (e:ℕ×ℕ×ℕ×ℕ) (hr:e.
   have r1:r=1:=by omega
   have e: ¬ ((l=k∧j=2*b+1∧i=2*a) ∨
     (l=k+1∧j=2*b∧i=2*a+1)):=by
-   rintro (⟨lh,jh,_⟩|⟨lh,jh,_⟩) <;> omega
+   rintro (⟨lh,jh,_⟩|⟨lh,jh,_⟩)<;>omega
   rw [if_neg e]
 theorem total_source {w W s q T d:ℕ} (hw:0< w) (u:TotalSlots w W s q T d→ K):
   totalDegree (source q T (extend w W s q T d u))≤ d:=by
@@ -255,5 +255,3 @@ theorem proper_total [CharP K 2] (F:ContactPoly (Polynomial K)) (w W s q T d:ℕ
   (B6402QuotientSpace.read w W s q T (F*source q (T-mixed q F) (extend w (W-wdeg w F) (s-F.natDegree) q (T-mixed q F) (d-totalDegree F) a)))=u
  rw [ea,←e,rd]
  exact restrict_extend w W s q T d u
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-end

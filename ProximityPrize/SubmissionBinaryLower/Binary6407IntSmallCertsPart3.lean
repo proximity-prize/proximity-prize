@@ -18,12 +18,12 @@ open scoped BigOperators
 /-- Exact closed form of `t3Vrf0Ord` whenever `k ≥ dStarEff + 3` and `dg` is even (and `dStarEff` even for mode 3):
 `t3Vrf0Ord mode dg dStarEff k rr = 2 * dg * k + dStarEff * rr - dStarEff * dg`! -/
 lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
-  (hdg_pos:0 < dg) (hds_pos:0 < dStarEff)
+  (hdg_pos:0<dg) (hds_pos:0<dStarEff)
   (hdg_even:2*(dg/2)=dg) (hds_even:mode=3→2*(dStarEff/2)=dStarEff)
   (hk:dStarEff+3≤k):
   t3Vrf0Ord mode dg dStarEff k rr=2*dg*k+dStarEff*rr - dStarEff*dg:=by
  have hk0:(k == 0)=false:=by simp;omega
- have hdg_half_pos:0 < dg/2:=by omega
+ have hdg_half_pos:0<dg/2:=by omega
  have h2km2:dStarEff+4≤2*k - 2:=by omega
  have hvp_le: ∀ (rre:ℕ),
    ((List.range (dStarEff+1)).map (fun d0=>
@@ -74,7 +74,7 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
  ·subst hm3
   simp only [beq_self_eq_true, ↓reduceIte]
   have hds2:2*(dStarEff/2)=dStarEff:=hds_even rfl
-  have hds_half_pos:0 < dStarEff/2:=by omega
+  have hds_half_pos:0<dStarEff/2:=by omega
   have hvk_eq: ∀ rq≤rr,
     (2*resOrdWeighted (dStarEff/2) (2*k+2) (dg/2) (rr - rq) 2 - 2*dg)+dStarEff*rq =
     2*dg*k+dStarEff*rr - dStarEff*dg:=by
@@ -160,7 +160,7 @@ def allNat:ℕ→(ℕ→Bool)→Bool
  | 0,_=> true
  | n+1,p=> p n && allNat n p
 lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
-  allNat n p=true ↔ ∀ i < n,p i=true:=by
+  allNat n p=true↔∀ i<n,p i=true:=by
  induction n with
  | zero=> simp [allNat]
  | succ n ih=>
@@ -230,5 +230,3 @@ lemma h1U_ge_h1 (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
    vg*rr+vh1*(2*k - 1 - rr)+vh2*(2*k - 2 - rr):=
   max_le (h1.trans (Nat.le_add_right _ _)) h2
  exact Nat.sub_le_sub_left hmax ua
-end B6407IntSmallCerts
-end ProximityPrize.SubmissionBinaryLower

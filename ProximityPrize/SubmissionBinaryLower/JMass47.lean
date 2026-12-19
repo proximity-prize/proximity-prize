@@ -30,7 +30,7 @@ private theorem mid47 (f:Frame S 256 8192 a b p)
     (by rw [f.len];decide)
    ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
-    ext <;> dsimp only <;> omega
+    ext<;>dsimp only<;>omega
    ·omega
    ·decide
   ·have step:S.U.natDegree=256*S.e.natDegree+256:=by omega
@@ -39,7 +39,7 @@ private theorem mid47 (f:Frame S 256 8192 a b p)
     (by rw [f.len];decide)
    ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
-    ext <;> dsimp only <;> omega
+    ext<;>dsimp only<;>omega
    ·omega
    ·decide
  ·let T:=S.U.natDegree-256*S.e.natDegree
@@ -53,8 +53,8 @@ private theorem mid47 (f:Frame S 256 8192 a b p)
    dsimp only at eq
    have hj:j.val=0∨j.val=1:=by omega
    have hj':j'.val=0∨j'.val=1:=by omega
-   rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-    simp only [hj,hj',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+    simp only [hj,hj',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
 end NewGrid
@@ -64,7 +64,7 @@ structure Caps47 (H z y m:ℤ):Prop extends Caps46 H z y m where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq47 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps47 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -115,5 +115,3 @@ theorem caps47 (A:NativeAlphaData s p q R T)
   have:=bound _ (f.witness q)
   unfold M c at this
   omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

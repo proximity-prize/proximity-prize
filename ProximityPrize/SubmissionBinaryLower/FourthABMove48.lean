@@ -89,8 +89,4 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
  apply (mul_dvd_mul_iff_left (pow_ne_zero 2 (delta_nonzero σ₀))).mp
  have dm:=mul_dvd_mul div rd
  rw [show OpSite σ₀ κ=loc (highPlaneSites σ₀)^4*d.E from d.oe] at dm
- convert dm using 1 <;> ring
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+ convert dm using 1<;>ring

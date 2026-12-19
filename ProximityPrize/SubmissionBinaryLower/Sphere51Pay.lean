@@ -21,14 +21,14 @@ private theorem guarded_mul51 {a b R c pole node:ℕ} {n r s:ℤ}
   (hp:2*(pole:ℤ)≤a) (hr:(pole:ℤ)≤4*r)
   (hb:(a:ℤ)+b≤2*r+2*pole+node+1)
   (hh:s+34+31*n+11*node+a+8*pole≤(R:ℤ)) :
-  5*s-40*r+boost51 s pole ≤ 3*((min ((R-(34+11*node+31*n.toNat+20*c+8*pole))+
+  5*s-40*r+boost51 s pole≤3*((min ((R-(34+11*node+31*n.toNat+20*c+8*pole))+
    (if 34+11*node+31*n.toNat+20*c+8*pole≤R then extra51 R a b else 0))
    ((R-(34+11*node+31*n.toNat+20*c+8*pole))+4*(R-(34+11*node+31*n.toNat+20*c+8*pole)+34-9*pole)):ℕ):ℤ):=by
  unfold extra51 boost51
- split_ifs <;> omega
+ split_ifs<;>omega
 private theorem point_floor51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (pr:TerminalPointRows kind n):
-  0≤2*n.terminalDenominator+n.finalSource ∧ n.firstCoefficient≤2*n.terminalDenominator+n.finalSource:=by
+  0≤2*n.terminalDenominator+n.finalSource∧n.firstCoefficient≤2*n.terminalDenominator+n.finalSource:=by
  have h:=pr.second_factor
  have u:=pr.D_eq
  have k:=pr.cross_polynomial_nonneg
@@ -36,7 +36,7 @@ private theorem point_floor51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
  have z:=pr.cross_nonneg
  have s:=pr.second_source_simple
  have l:=pr.source_lower
- have a:kind.lowAllowance≤1:=by cases kind <;> decide
+ have a:kind.lowAllowance≤1:=by cases kind<;>decide
  omega
 private theorem point_guard51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   {x:L} {A0 B0:Polynomial L} {R c pole node:ℕ}
@@ -61,14 +61,14 @@ private theorem point_guard51 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
  obtain ⟨r0,r1⟩:=point_floor51 pr
  rcases mov with ⟨cc,pp⟩|⟨pp,raw⟩|⟨cc,d,B,m,pp,raw⟩
  ·simp only [guarded51,cash51,profit51,ite_eq_right bn]
-  apply guarded_mul51 (by omega) lm.1 <;> omega
+  apply guarded_mul51 (by omega) lm.1<;>omega
  ·obtain ⟨u,v,w,z⟩:=raw.paid pr
-  unfold boost51;split_ifs <;> omega
+  unfold boost51;split_ifs<;>omega
  ·have l:=raw.a
   have u:=raw.b
   have k:=raw.pos
   simp only [guarded51,cash51,profit51,ite_eq_right bn]
-  apply guarded_mul51 (by omega) lm.1 <;> omega
+  apply guarded_mul51 (by omega) lm.1<;>omega
 theorem NativeAlphaData.TerminalData.paypointBoost51 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -91,7 +91,7 @@ theorem NativeAlphaData.TerminalData.paypointBoost51 {D:KerD45Data} {s:KerD45Syz
    4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
  have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
  have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
-  change _ = _-_+_
+  change _=_-_+_
   exact (sub_add_cancel _ _).symm
  obtain ⟨_,low,_⟩:=atSite.site_values
  rw [extended_polynomial_order] at aa
@@ -100,5 +100,3 @@ theorem NativeAlphaData.TerminalData.paypointBoost51 {D:KerD45Data} {s:KerD45Syz
  rw [extended_polynomial_order,extended_polynomial_order,low]
  have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
  exact (point_guard51 nb pr mov aa bb ro).trans (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr (le_max_left _ _)) (by decide))
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

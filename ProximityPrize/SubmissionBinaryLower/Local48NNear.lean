@@ -27,7 +27,7 @@ theorem pole_near48 (lo:a≤2*o+1+i) (ha:0≤ a) (hm:0≤ m) (hi:0≤ i∧i≤ e
    ·clear * - s cl;omega
    exfalso
    clear * - loss cap tq apr ps0 hk hm cl hi hj hd lo ps par pos sc s wk g0
-   rcases cap with q|q <;> omega
+   rcases cap with q|q<;>omega
  clear cl weak
  rcases cap with cap|cap
  ·have gain:a+d+P-a%2<2*m-θ:=by clear * - loss act hk cap;omega
@@ -42,4 +42,3 @@ theorem pole_near48 (lo:a≤2*o+1+i) (ha:0≤ a) (hm:0≤ m) (hi:0≤ i∧i≤ e
    omega
  ·clear * - loss cap tq apr ps0 hk hm act hi hj hd lo ps par pos wk g0
   omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

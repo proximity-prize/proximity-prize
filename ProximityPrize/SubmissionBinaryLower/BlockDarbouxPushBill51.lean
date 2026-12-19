@@ -154,7 +154,7 @@ theorem fac_any (m:Measure L) (ne:p≠0) (pd:p.natDegree≤ d):
  rw [Fin.prod_univ_add]
  simp only [Fin.append_left,Fin.append_right,far,mul_zero,mul_one,zero_sub,
   CharTwo.neg_eq,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
- rw [←mul_assoc, ←h.val _ _ vn]
+ rw [←mul_assoc,←h.val _ _ vn]
  have fd:=natDegree_map_eq_of_injective inject p
  rw [form_eval _ _ _ _ vn (fd.le.trans (Nat.le_add_right _ _)),
   form_eval _ _ _ _ vn fd.le,pow_add]
@@ -188,7 +188,7 @@ theorem seed_sep (m:Measure L) {x y:L} (hn:x≠y):
  rw [m.pol n,rootMultiplicity_eq_zero ne,Nat.cast_zero]
 variable {m:Measure L} {d:ℕ} {p:L[X][X]}
 theorem outside [Infinite L] {A:Type} [Fintype A] (α:A→ Pair m):
-  ∃x:L, ∀i,(seed m x).det (α i)≠0∧m.val ((seed m x).det (α i))=0:=by
+  ∃x:L,∀i,(seed m x).det (α i)≠0∧m.val ((seed m x).det (α i))=0:=by
  let r (a:Pair m):Point m:=⟨a,1,one_pos⟩
  let bad (i:A):Set L:={x:L | 0<(r (seed m x)).depth (r (α i))}
  have fb (i:A):(bad i).Finite:=by
@@ -277,7 +277,7 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
 theorem shallow (m:Measure L) {A:Type} [Fintype A] (r:A→ℝ) (rn:∀i,0< r i):
-  ∃ t:E,t≠0∧0< m.val t ∧ ∀i,m.val t< r i:=by
+  ∃ t:E,t≠0∧0< m.val t∧∀i,m.val t< r i:=by
  obtain ⟨n,hn⟩:=exists_nat_gt (∑i,(r i)⁻¹)
  have np:0<(n:ℝ):=lt_of_le_of_lt (Finset.sum_nonneg fun i _=>(inv_pos.mpr (rn i)).le) hn
  obtain ⟨t,te⟩:=IsAlgClosed.exists_pow_nat_eq (ι (X:L[X]))
@@ -293,7 +293,7 @@ theorem shallow (m:Measure L) {A:Type} [Fintype A] (r:A→ℝ) (rn:∀i,0< r i):
   rw [x,Nat.cast_one]
  refine ⟨t,ne,pos_of_mul_pos_right (v.symm ▸ zero_lt_one) np.le,?_⟩
  intro i
- have iw:(r i)⁻¹ < (n:ℝ):=lt_of_le_of_lt (Finset.single_le_sum
+ have iw:(r i)⁻¹<(n:ℝ):=lt_of_le_of_lt (Finset.single_le_sum
   (f:=fun i=>(r i)⁻¹) (fun j _=>(inv_pos.mpr (rn j)).le) (Finset.mem_univ _)) hn
  apply lt_of_mul_lt_mul_left _ np.le
  rw [v]
@@ -326,7 +326,7 @@ theorem probe [Infinite L] (u:Point m) {A:Type} [Fintype A] (β:A→ Point m) (e
  have sp:0< s:=by unfold s;positivity
  obtain ⟨t,tn,tp,tb⟩:=shallow m (fun i=>min s (r i)) (fun i=>by
   apply lt_min sp
-  dsimp [r];split <;> first | assumption | exact one_pos)
+  dsimp [r];split<;>first | assumption | exact one_pos)
  obtain ⟨c,hc⟩:=outside (fun i=>(γ i).pt)
  let a:=seed m c
  let x:=u.pt.x+t*a.x
@@ -421,7 +421,7 @@ theorem same [Infinite L] (h':Fac m q e)
   apply Finset.sum_le_sum
   intro i _
   unfold Paths.near
-  split <;> norm_num
+  split<;>norm_num
  have e':=(richV.strict m n (congr_one eq xo yo e) lim).2
  rw [add_comm,sub_add_cancel,v',v] at e'
  exact mul_right_cancel₀ tp.ne' e'
@@ -483,7 +483,7 @@ theorem fac_pad (m:Measure L) (ne:g≠0) (gd:g.natDegree≤ d):
   rw [Fin.prod_univ_add]
   simp only [f,z,far,mul_zero,mul_one,zero_sub,
    CharTwo.neg_eq,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
-  rw [←mul_assoc, ←h.val _ _ vn]
+  rw [←mul_assoc,←h.val _ _ vn]
   have fd:=natDegree_map_eq_of_injective inject g
   rw [form_eval _ _ _ _ vn (fd.le.trans (Nat.le_add_right _ _)),
    form_eval _ _ _ _ vn fd.le,pow_add]
@@ -803,7 +803,3 @@ theorem bill [Infinite L] (v:Inputs g B d e P Q a k M)
  rw [trim p _ sm,trim p _ sn]
  simp only [se]
  exact (v.restrict p).positive (fun i=>i.property) (cov.restrict p) s
-end Inputs
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

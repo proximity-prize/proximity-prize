@@ -51,7 +51,7 @@ theorem branchNet4932Big {db dt back δ H degR zDen degK degU degY nLow nOne nTh
    linarith only [hk,hc,hl,hi,paid4,hs41,level]
   have qs:967160957345536+397070560*zDen+2965391547*degY+5507006564*db+3182925452*dt+1073527748*δ+3999999992*nThree+154057772*nOne≤685954954*degK+1954137816*degU+809048932*degR+4000002048*nLow+17890284*back:=by
    linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-  have sharp:16768≤degY∨16000+4*zDen≤degY ∨ 485026569515280+191853824*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤349914442*degK+963172904*degU+435851522*degR+2000001024*nLow+9021438*back:=by
+  have sharp:16768≤degY∨16000+4*zDen≤degY∨485026569515280+191853824*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤349914442*degK+963172904*degU+435851522*degR+2000001024*nLow+9021438*back:=by
    rcases cm with far|far|cm
    ·exact .inl far
    ·exact .inr (.inl far)
@@ -73,7 +73,7 @@ theorem branchNet4932Big {db dt back δ H degR zDen degK degU degY nLow nOne nTh
    linarith only [hk,hc,hl,hi,paid4,hs41,level]
   have qs:967160957345536-1221866144*zDen+2965391547*degY+5507006564*db+3182925452*dt+1073527748*δ+3999999992*nThree+154057772*nOne≤1090689130*degK+1144669464*degU-419420*degR+4000002048*nLow+17890284*back:=by
    linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-  have sharp:16768≤degY∨16000+4*zDen≤degY ∨ 485026569515280-622611664*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤553530814*degK+555940160*degU+28618778*degR+2000001024*nLow+9021438*back:=by
+  have sharp:16768≤degY∨16000+4*zDen≤degY∨485026569515280-622611664*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤553530814*degK+555940160*degU+28618778*degR+2000001024*nLow+9021438*back:=by
    rcases cm with far|far|cm
    ·exact .inl far
    ·exact .inr (.inl far)
@@ -82,4 +82,3 @@ theorem branchNet4932Big {db dt back δ H degR zDen degK degU degY nLow nOne nTh
    simp only [Weight.score] at paid2S
    linarith only [hk,hc,hl,hi,hx,paid2S,hs41,level,cm]
   exact .c2m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs) (by exact_mod_cast sharp)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

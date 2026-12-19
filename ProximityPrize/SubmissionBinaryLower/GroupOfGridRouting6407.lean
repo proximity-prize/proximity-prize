@@ -51,14 +51,14 @@ lemma t3_2BVrf0Sub_eq_large (dSub k rSub:ℕ) (hd:dSub=2∨dSub=4) (hk:14≤k):
   simp only [Nat.sub_self,Nat.zero_mul,Nat.add_zero]
   unfold resOrdExact
   have h0:11 - (2*k - 2)=0:=by omega
-  rcases hd with rfl | rfl <;> (simp only [OfNat.ofNat_ne_zero, ↓reduceIte,h0,Nat.zero_mul,Nat.add_zero];omega)
+  rcases hd with rfl | rfl<;>(simp only [OfNat.ofNat_ne_zero, ↓reduceIte,h0,Nat.zero_mul,Nat.add_zero];omega)
  unfold t3_2BVrf0Sub
  simp only [hk0,Bool.false_eq_true, ↓reduceIte,resOrdWeighted2Fast_eq]
  have hvk:resOrdWeighted 11 (4*k+4) (dSub/2) rSub 2 - 2*dSub =
    2*dSub*k+11*rSub - 11*dSub:=by
   rw [resOrdWeighted_eq_of_two_mul_le 11 (4*k+4) (dSub/2) rSub (by omega)
-   (by rcases hd with rfl | rfl <;> omega) (by omega)]
-  rcases hd with rfl | rfl <;> omega
+   (by rcases hd with rfl | rfl<;>omega) (by omega)]
+  rcases hd with rfl | rfl<;>omega
  rw [hvk];exact Nat.max_eq_left hvp_le
 /-- Table 3 Subcase 2B certificate for `(8, 6, 10, 11)`. -/
 structure T3_2BCert where
@@ -94,5 +94,3 @@ open B6401Params
 open B6407T4Rows B6407IntFarkas B6407GridProfile B6407Table4Common B6407Table4K
 open Native6407Grid
 set_option maxHeartbeats 2400000
-end ProximityPrize.SubmissionBinaryLower.B6407GridRouting
-end

@@ -228,7 +228,7 @@ theorem stepBand (mode:Bool) (x j y:ℕ) (jy:j≤ x):
   t≤2*x∧r≤ x∧y≤2*(r'-r)∧2*(r'-r)≤ y+2 ∧
    3*y≤2*(t'-t)+1∧2*(t'-t)≤3*y+3:=by
  simp only [tStep,tRate,rRate]
- cases mode <;> simp only [ite_true,ite_false,Bool.false_eq_true] <;> split_ifs <;> omega
+ cases mode<;>simp only [ite_true,ite_false,Bool.false_eq_true]<;>split_ifs<;>omega
 theorem fixedBand (mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y):
   tStep mode j x≤ tStep mode (j+1) (x+y)∧rRate j x≤ rRate (j+1) (x+y):=by
  have:=stepBand mode x j y jy;dsimp only at this
@@ -293,34 +293,29 @@ theorem extraDue (x t r:ℕ) (xp:0< x) (x5:x≤5)
   have v:t≤3:=by omega
   have a:1≤ r:=by omega
   have b:r≤1:=by omega
-  interval_cases r <;> interval_cases t <;> decide +kernel
+  interval_cases r<;>interval_cases t<;>decide +kernel
  ·have u:3≤ t:=by omega
   have v:t≤4:=by omega
   have a:1≤ r:=by omega
   have b:r≤2:=by omega
-  interval_cases r <;> interval_cases t <;> decide +kernel
+  interval_cases r<;>interval_cases t<;>decide +kernel
  ·have u:4≤ t:=by omega
   have v:t≤6:=by omega
   have a:2≤ r:=by omega
   have b:r≤2:=by omega
-  interval_cases r <;> interval_cases t <;> decide +kernel
+  interval_cases r<;>interval_cases t<;>decide +kernel
  ·have u:6≤ t:=by omega
   have v:t≤7:=by omega
   have a:2≤ r:=by omega
   have b:r≤3:=by omega
-  interval_cases r <;> interval_cases t <;> decide +kernel
+  interval_cases r<;>interval_cases t<;>decide +kernel
  ·have u:7≤ t:=by omega
   have v:t≤9:=by omega
   have a:3≤ r:=by omega
   have b:r≤3:=by omega
-  interval_cases r <;> interval_cases t <;> decide +kernel
+  interval_cases r<;>interval_cases t<;>decide +kernel
 theorem extraPrice (hit mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y) (y5:y≤5):
   145*rising false hit mode x j y+263*rising true hit mode x j y ≤58752*y^2:=by
  rw [changeFee _ _ _ _ _ _ jy yp,changeFee _ _ _ _ _ _ jy yp]
  have:=stepBand mode x j y jy;dsimp only at this
  exact extraDue _ _ _ yp y5 this.2.2.1 this.2.2.2.1 this.2.2.2.2.1 this.2.2.2.2.2
-end Grove
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

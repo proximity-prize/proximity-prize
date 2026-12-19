@@ -47,7 +47,7 @@ theorem nodeWeighted51 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:
    ((q.pow_left.mul_left (q.of_isCoprime_of_dvd_left ht).pow_left).mul_left (q.of_isCoprime_of_dvd_left at').pow_left)
  have div:=r3.pow_right.mul_dvd (r2.mul_dvd d vd) (peaks_both f)
  let o:=off s \ peaks D
- have nco:loc o ∣ loc (nativeHighSites D):=
+ have nco:loc o∣loc (nativeHighSites D):=
   LinearJet.Pencil.site_dvd s _ (fun i hi=>Finset.mem_filter.mpr
    ⟨Finset.mem_univ _,(Finset.mem_filter.mp (Finset.mem_sdiff.mp hi).1).2.1⟩)
  have no:loc o∣f.E:=by
@@ -98,6 +98,3 @@ theorem nodeLimit51 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet
  have a:=nodeWeighted51 f fc tp jet ct nodes rn un ur rt cp d
  have b:=roof_sum49 f H M
  omega
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

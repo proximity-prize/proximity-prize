@@ -41,4 +41,3 @@ theorem six49 (V:Finset K) (card:7≤ V.card) (H:ℕ)
  have h5:=atj 5
  norm_num [p,coeff_add,coeff_C_mul,coeff_X_pow] at h1 h3 h5
  exact ⟨h1,h3,h5⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

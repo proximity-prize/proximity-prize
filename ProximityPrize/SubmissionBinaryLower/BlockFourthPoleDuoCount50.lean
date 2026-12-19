@@ -488,7 +488,7 @@ theorem pair_order50 (e:K[X]) (part:Pair50 t E H m U D n Q) (et:E∣t) {r:ℕ} (
   have hb:dXBi b=0:=by
    apply Polynomial.ext;intro k
    simp only [b,coeff_dXBi,coeff_C,coeff_zero]
-   split <;> simp only [even_pow,derivative_zero]
+   split<;>simp only [even_pow,derivative_zero]
   rw [eQ,projection,d,dXBi_mul,dXBi_mul b,hp,hb,projection,projection]
   unfold b
   ring
@@ -704,8 +704,3 @@ theorem prices50 (d l:ℕ) (le:l≤ d):
  rw [show 2*2072=4144 by decide]
  zify [le,E.1,E.2,E.1.trans E.2]
  ring
-end
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48
-end

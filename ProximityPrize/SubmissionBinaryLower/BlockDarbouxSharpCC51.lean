@@ -361,7 +361,7 @@ theorem extractFour (p:Plane51 h f) (hn:h≠0)
   (ac:∀u,(F.a u).natDegree≤ i) (bc:∀u,(F.shift (S51 h f) u).b.natDegree≤ l)
   (cc:∀u,(F.shift (S51 h f) u).c.natDegree≤110) (kp:0< k)
   (d1:∀y:E,∀_hy:y∈s,paid k (F.one y (value51 h f d y)))
-  (rows:∃t⊆s,t.card≤190 ∧ ∀u,(∀y∈t,F.one y (value51 h f d y) u=0)→
+  (rows:∃t⊆s,t.card≤190∧∀u,(∀y∈t,F.one y (value51 h f d y) u=0)→
    ∀y∈s,F.one y (value51 h f d y) u=0)
   (room:190*k< finrank K M):
   ∃ T:Finset E,T⊆s∧s.card≤2*T.card ∧
@@ -638,9 +638,3 @@ theorem cc (hd:h.natDegree≤4) (fd:f.natDegree≤5) (ic:b.i≤82) (yc:b.col 1�
  have s2:(S51 h f^2).natDegree≤26:=by rw [natDegree_pow];omega
  exact (natDegree_add_le _ _).trans (max_le
    (c.trans (by omega)) ((natDegree_mul_le.trans (Nat.add_le_add a s2)).trans (by omega)))
-end Layout
-end Move51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

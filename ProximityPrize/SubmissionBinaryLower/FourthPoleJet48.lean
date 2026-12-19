@@ -22,7 +22,7 @@ theorem swap_coeff (P:K[X][X]) (i j:ℕ):
   | add p r hp hr=> simp only [map_add,coeff_add,hp,hr]
   | monomial m a=>
    rw [Bivariate.swap_monomial_monomial]
-   by_cases h:n=j <;> by_cases k:m=i <;> simp [coeff_monomial,h,k,eq_comm]
+   by_cases h:n=j<;>by_cases k:m=i<;>simp [coeff_monomial,h,k,eq_comm]
 theorem swap_bd (P:K[X][X]) (D:ℕ) (H:∀i,(P.coeff i).natDegree≤ D):
   (Bivariate.swap P).natDegree≤ D:=by
  rw [natDegree_le_iff_coeff_eq_zero]
@@ -76,6 +76,3 @@ theorem jet_dvd (D j u:ℕ) (P:K[X][X]) (r:K[X])
  intro k hk
  rw [map_mul,Bivariate.swap_map_C,coeff_C_mul]
  exact dvd_mul_of_dvd_left (dvd_mul_right _ _) _
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -119,7 +119,7 @@ theorem native_wronskian_sum_cap {D:KerD45Data} (S:KerD45Syzygy D)
   change 2*(r.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY at hr
   linarith only [hq,hr]
  have sumBound:((p^2+q*r).natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY:=by
-  rcases pBound with z|h <;> rcases qrBound with e|k
+  rcases pBound with z|h<;>rcases qrBound with e|k
   ·exact False.elim (det_ne (by rw [z,e,zero_pow (by decide:(2:ℕ)≠0),zero_add]))
   ·rw [z,zero_pow (by decide:(2:ℕ)≠0),zero_add]
    have b:((q*r).natDegree:ℤ)≤(q.natDegree:ℤ)+r.natDegree:=by exact_mod_cast natDegree_mul_le
@@ -150,4 +150,3 @@ theorem native_wronskian_quotient_cap {D:KerD45Data} (S:KerD45Syzygy D)
  have w:(2:ℤ)*wY+2=2097152:=by decide
  push_cast
  linarith only [cap,w]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

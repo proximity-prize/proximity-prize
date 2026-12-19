@@ -65,5 +65,3 @@ lemma map_mem {A:Type*} [CommRing A] {G:Grading A} {H:Grading B}
  intro a
  rw [Polynomial.coeff_map]
  exact hf _ _ (hp a)
-end P64C6Flow.Grading
-end ProximityPrize.SubmissionBinaryLower

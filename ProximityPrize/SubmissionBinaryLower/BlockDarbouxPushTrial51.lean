@@ -319,7 +319,7 @@ theorem decompose (i j:I) (b:ℕ) (hb:M i≤ b):
   kernel P Q M i j = ∑n∈Finset.range b,if tie P Q M n i j then (1:ℝ) else 0:=by
  let p:=P i*Q j-Q i*P j
  let d:=if p=0 then min (M i) (M j) else min (min (M i) (M j)) (p.rootMultiplicity 0)
- have bd:d≤ b:=by unfold d;split <;> omega
+ have bd:d≤ b:=by unfold d;split<;>omega
  have eq:(Finset.range b).filter (fun n=>tie P Q M n i j)=Finset.range d:=by
   ext n
   rw [Finset.mem_filter,Finset.mem_range,Finset.mem_range]
@@ -336,7 +336,7 @@ theorem decompose (i j:I) (b:ℕ) (hb:M i≤ b):
  rw [←Finset.sum_filter,eq,Finset.sum_const,Finset.card_range,nsmul_eq_mul,mul_one]
  change ((if p=0 then (min (M i) (M j):ℕ) else (min (min (M i) (M j))
   (p.rootMultiplicity 0):ℕ)):ℝ)=_
- unfold d;split <;> rfl
+ unfold d;split<;>rfl
 set_option maxHeartbeats 270000 in
 theorem initial (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   (c:I→ℝ):fee (tie P Q M 0) c Finset.univ ≤
@@ -414,7 +414,7 @@ theorem Cover.scaled (cov:Cover D p 1) (η:ℝ) (nz:η≠0) (t:I→ℝ):
   0≤η^2+2*η*(∑i,t i*p i)+∑i,t i*(∑j,D i j*t j):=by
  have h:=mul_nonneg (sq_nonneg η) (cov (fun i=>t i/η))
  have a₀ (i:I):(∑j,D i j*(t j/η))=(∑j,D i j*t j)/η:=by
-  simp only [← mul_div_assoc, ←Finset.sum_div]
+  simp only [← mul_div_assoc,←Finset.sum_div]
  rw [show (η^2+2*η*(∑i,t i*p i)+∑i,t i*(∑j,D i j*t j))=
   η^2*(1+2*(∑i,t i/η*p i)+∑i,t i/η*(∑j,D i j*(t j/η))) by
   simp only [a₀,mul_add,Finset.mul_sum,mul_one]
@@ -481,7 +481,7 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ}
 def Trial (g:L[X][X]) (d:ℕ) (P Q:I→ L[X]) (p:I→ℕ) (w:ℕ):Prop:=
- (∀i,p i=0) ∨ ∃T:L[X],form g d T 1≠0∧(form g d T 1).rootMultiplicity 0≤ w ∧
+ (∀i,p i=0)∨∃T:L[X],form g d T 1≠0∧(form g d T 1).rootMultiplicity 0≤ w ∧
   ∀i,p i=if (P i).eval 0=T.eval 0*(Q i).eval 0 then 1 else 0
 namespace Trial
 variable {w:ℕ}
@@ -540,7 +540,3 @@ theorem covered [Fintype I] (t:Trial g d P Q p w)
  have cv:Cover (kernel P Q M) (fun i=>(p i:ℝ)) 1:=by
   simpa using cover51 pq pm (T.eval 0) 1 eq
  exact cv.scaled η nz u
-end Trial
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

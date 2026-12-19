@@ -217,7 +217,7 @@ private lemma char2_det3_cofactor_syzygy {R:Type*} [CommRing R] [CharP R 2]
   ·by_cases hj2:j=r2
    ·rw [hj2]
     linear_combination (P r2*C r1*B r2+P r2*C r2*B r1+P r1*C r2*B r2)*h2
-   ·fin_cases r1 <;> fin_cases r2 <;> fin_cases j <;>
+   ·fin_cases r1<;>fin_cases r2<;>fin_cases j <;>
      try (exfalso;first | exact h12 rfl | exact hj1 rfl | exact hj2 rfl)
     all_goals (dsimp [P,C,B];linear_combination hdet)
 private lemma char2_det3_eq_sum {R:Type*} [CommRing R] [CharP R 2] (M:Matrix (Fin 3) (Fin 3) R):
@@ -322,7 +322,7 @@ theorem remove_escapes {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
    dsimp only [Function.comp_apply]
    have sm (v:ℤˣ) (p:K[X][X]):((v•p).coeff a).natDegree≤(p.coeff a).natDegree:=by
     rw [Units.smul_def]
-    rcases Int.units_eq_one_or v with rfl|rfl <;> simp
+    rcases Int.units_eq_one_or v with rfl|rfl<;>simp
    refine (sm _ _).trans ?_
    refine (degZ_prod_poly_le Finset.univ (fun i=> MZ (σ i) i) 1902 (fun i _ b=> ?_) a).trans (by simp)
    dsimp only [MZ,Matrix.of_apply]
@@ -378,11 +378,11 @@ theorem remove_escapes {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
    (CjZ f.fc 0) (CjZ f.fc 1) (CjZ f.fc 2)
    (BjZ f.fc 0) (BjZ f.fc 1) (BjZ f.fc 2) (by simpa [MZ] using sum.symm) r₁ 2
   have pe (i:Fin 3):(![PjZ f.fc 0,PjZ f.fc 1,PjZ f.fc 2]:Fin 3→_) i=PjZ f.fc i:=by
-   fin_cases i <;> rfl
+   fin_cases i<;>rfl
   have ce (i:Fin 3):(![CjZ f.fc 0,CjZ f.fc 1,CjZ f.fc 2]:Fin 3→_) i=CjZ f.fc i:=by
-   fin_cases i <;> rfl
+   fin_cases i<;>rfl
   have be (i:Fin 3):(![BjZ f.fc 0,BjZ f.fc 1,BjZ f.fc 2]:Fin 3→_) i=BjZ f.fc i:=by
-   fin_cases i <;> rfl
+   fin_cases i<;>rfl
   simpa [pZ,cZ,bZ,pe,ce,be] using h j
  let Q:=makeEscapeUZ pZ cZ bZ
  let E₀:=S.filter fun z=> pZ.map (evalRingHom z)=0
@@ -397,7 +397,7 @@ theorem remove_escapes {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (fun z hz=> agree z (Finset.mem_filter.mp hz).1)
   (fun z hz=> bad z (Finset.mem_filter.mp hz).1)
  have fee:max ((2*1902:ℕ):ℚ) (arklibBoundPowQ q 1 (2*1902))≤((q*19999990000:ℕ):ℚ):=by
-  rcases hq with rfl|rfl <;> decide +kernel
+  rcases hq with rfl|rfl<;>decide +kernel
  have ec:=(Nat.cast_le (α:=ℚ)).mp (esc.trans fee)
  refine ⟨E₀∪E₁,(Finset.card_union_le _ _).trans (by omega),?_⟩
  intro z hz out es
@@ -432,12 +432,12 @@ theorem remove_escapes {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
 /-- The actual fit set and low signed gap make the first-component test
 automatic. The order-three count may include larger orders. -/
 theorem fit_load_of_low_gap (D:KerD45Data) (upper:D.W_F<5872020)
-  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<65601):
+  (gap:B6401FactorBound.G_val D.W_F D.k D.Az<66601):
   2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i:=by
  have g:=B6401FactorBound.sum_2k_sub_1_le_G_val D.W_F D.k D.Az
  have h:=D.hWF_lo
  have many:=D.hAz_card
- change 1478661≤ D.Az.card at many
+ change 1478581≤ D.Az.card at many
  rw [Finset.sum_sub_distrib,Finset.sum_const] at g
  simp only [nsmul_eq_mul,Nat.cast_id,mul_one] at g
  have cast:((∑ i∈D.Az,2*D.k i:ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ):=by
@@ -451,7 +451,7 @@ theorem remove_escapes_of_low_gap {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (d: ∀ z∈S,NativeAt f z (P z) (Az z))
   (detLoad:3*f.WF-8*wY+1<2*(∑ i:I,KerD45Data.detOrd (f.k i)))
-  (gap: ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<65601)
+  (gap: ∀ z∈S,B6401FactorBound.G_val f.WF f.k (Az z)<66601)
   (pd: ∀ z∈S,(P z).natDegree≤ wY)
   (agree: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
@@ -500,7 +500,7 @@ set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 noncomputable def regular {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- Finset.univ.filter fun i=> f.k i=2 ∧ ¬ exceptional f i
+ Finset.univ.filter fun i=> f.k i=2∧¬ exceptional f i
 noncomputable def three {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i=> f.k i=3
 end ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
@@ -589,7 +589,7 @@ private theorem source_lower (g M m l:E) (k:ℕ)
  rw [show (g+m^k)^4=g^4+(m^k)^4 from add_pow_char_pow _ _ 2 2,split]
  rw [add_assoc,add_comm l,add_assoc,CharTwo.add_self_eq_zero,add_zero]
 theorem g_degree {g M m l:E} {s:ℤ} (s0:0≤s)
-  (small:deg l < 8) (split:M=l+m^8) (source:deg (g^4+M)≤s)
+  (small:deg l<8) (split:M=l+m^8) (source:deg (g^4+M)≤s)
   (n: ∂ g≠0):4*deg (∂ g)≤s:=by
  let v:=g+m^2
  have v4:v^4=(g^4+M)+l:=source_lower g M m l 2 (by rw [split,←pow_mul])
@@ -666,7 +666,7 @@ theorem product_degree39 (R T ν:E) (n:ℤ) (tn:T≠0)
 one square root of the quotient. -/
 theorem square_degree39 (R T ν U:E) (n:ℤ) (tn:T≠0)
   (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
-  (low: ∃ h:E,deg (ν+h^4) < 4)
+  (low: ∃ h:E,deg (ν+h^4)<4)
   (eq:R/T=U^2) (dn: ∂ U≠0):
   8*deg (T*∂ U)≤n+4*deg T:=by
  obtain ⟨h,hh⟩:=low
@@ -720,7 +720,7 @@ def Route.point (t:Route) (G J W R T v:ℤ):Prop:=
  match t with
  | .product=> R+T-(R+T)%2≤v
  | .quotient=> (R+T)%2=0∧G-G%2≤v
- | .even=> W%2=0∧(R+T)%2=0∧G%2=0∧J%2=0 ∧ ∃ U:ℤ,2*U=R-T∧T+U-U%2≤ v
+ | .even=> W%2=0∧(R+T)%2=0∧G%2=0∧J%2=0∧∃ U:ℤ,2*U=R-T∧T+U-U%2≤ v
  | .fourth=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧R+T-(R-T)%8≤v∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
  | .eighth52=> W%2=0∧(R+T)%2=0∧(R-T)%4=0∧(R-T)%8=0∧G%4=0∧(W-2*R)%4=0∧(G+J-2*R)%4=0
  | .root41=> W%2=0∧(R-T)%4=0∧G%2=0∧G-G%4≤v
@@ -832,7 +832,7 @@ private theorem fourth_split41 (R T ν g J r w:E) (n u:ℤ)
    have dy: ∂ ψ=0:=by
     have d: ∂ (1:E)=0:=(rational_derivative_eq_zero_iff_square _).mpr ⟨1,by simp⟩
     unfold ψ;rw [rationalDerivative_add,dx,d,add_zero]
-   have extras (x:F): (ord x w-2*ord x R)%4=0 ∧ (ord x g+ord x J-2*ord x R)%4=0:=by
+   have extras (x:F): (ord x w-2*ord x R)%4=0∧(ord x g+ord x J-2*ord x R)%4=0:=by
     have yo:=flat_order yn dy x
     have yl:=oy x
     have xo:=flat_order xn dx x
@@ -882,7 +882,7 @@ theorem geometry (R T ν g J r w:E) (n u:ℤ)
   (eq:w=r^2+g*J)
   (dν: ∂ ν≠0→deg (∂ ν)≤0) (dg: ∂ g≠0→deg (∂ g)≤u)
   (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
-  (low: ∃ h:E,deg (ν+h^4) < 4)
+  (low: ∃ h:E,deg (ν+h^4)<4)
   (low8: ∃ h:E,deg (ν+h^8)<8)
   (gu:g+ν≠0→deg (g+ν)≤ u) (u0:0≤ u)
   (r0:r≠0) (ro: ∀ x:F,ord x r=ord x R):
@@ -975,7 +975,7 @@ theorem derivative_mul_zero_iff_coprime {d e:F[X]} (cop:IsCoprime d e):
  ·intro h
   have side (f g:F[X]) (c:IsCoprime f g) (z:(f*g).derivative=0):f.derivative=0:=by
    rw [derivative_mul] at z
-   have dv:f ∣ f.derivative*g:=by
+   have dv:f∣f.derivative*g:=by
     refine ⟨-g.derivative,?_⟩
     linear_combination z
    have d:=c.dvd_of_dvd_mul_right dv
@@ -1056,8 +1056,8 @@ theorem linearized_power_split [PerfectRing F 2] (j:ℕ) (jp:0< j) (M:F[X])
   (linearized: ∀ n:ℕ,M.coeff n≠0 → ∃ j:ℕ,n=2^j) (lc:M.coeff 1≠0):
   ∃ low high:F[X],0< low.natDegree∧low.natDegree<2^j∧high.derivative.natDegree≤0 ∧
    M=low+high^(2^j):=by
- have jp':0 < (2:ℕ)^j:=by positivity
- have jt:1 < (2:ℕ)^j:=Nat.one_lt_pow (Nat.ne_of_gt jp) (by decide)
+ have jp':0<(2:ℕ)^j:=by positivity
+ have jt:1<(2:ℕ)^j:=Nat.one_lt_pow (Nat.ne_of_gt jp) (by decide)
  let small:=M.support.filter (fun n=> n<2^j)
  let large:=M.support.filter (fun n=> 2^j≤ n)
  let co (n:ℕ):=((frobeniusEquiv F 2).symm^[j]) (M.coeff n)
@@ -1129,7 +1129,7 @@ theorem linearized_power_split [PerfectRing F 2] (j:ℕ) (jp:0< j) (M:F[X])
   ext n
   simp only [small,large,Finset.mem_union,Finset.mem_filter]
   constructor
-  ·rintro (⟨h,_⟩|⟨h,_⟩) <;> exact h
+  ·rintro (⟨h,_⟩|⟨h,_⟩)<;>exact h
   ·intro h
    by_cases lo:n<2^j
    ·exact Or.inl ⟨h,lo⟩
@@ -1196,7 +1196,7 @@ theorem nu_low {D:KerD45Data} {s:KerD45Syzygy D}
    rw [h,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
   rw [←map_pow,←map_add,q]
  have spl:planeMap Ndom=planeMap l+(planeMap m)^8:=by rw [split,map_add,map_pow]
- have lo:deg (planeMap l) < 8:=by rw [spatialDegree_algebraMap];omega
+ have lo:deg (planeMap l)<8:=by rw [spatialDegree_algebraMap];omega
  have hi:deg ((planeMap A.nu)^4+planeMap Ndom)≤2:=by
   rw [form,spatialDegree_algebraMap]
   exact_mod_cast sd
@@ -1204,7 +1204,7 @@ theorem nu_low {D:KerD45Data} {s:KerD45Syzygy D}
  omega
 theorem nu_split39 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^4) < 4:=by
+  : ∃ h:G,deg (ext (planeMap A.nu)+h^4)<4:=by
  obtain ⟨l,m,_,bound,_,split⟩:=native_locator_power_split 4 (by decide)
  change l.natDegree<16 at bound
  change Ndom=l+m^16 at split
@@ -1221,7 +1221,7 @@ theorem nu_split39 {D:KerD45Data} {s:KerD45Syzygy D}
   rw [show (A.nu+m^4)^4=A.nu^4+(m^4)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
   rw [split] at h
   linear_combination -h+((m^16)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^4).natDegree < 4:=by
+ have sm:(A.nu+m^4).natDegree<4:=by
   have dc:=natDegree_add_le l P
   rw [← form,natDegree_pow] at dc
   omega
@@ -1234,7 +1234,7 @@ theorem nu_split39 {D:KerD45Data} {s:KerD45Syzygy D}
  exact_mod_cast sm
 theorem nu_split52 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^8) < 8:=by
+  : ∃ h:G,deg (ext (planeMap A.nu)+h^8)<8:=by
  obtain ⟨l,m,_,bound,_,split⟩:=native_locator_power_split 5 (by decide)
  change l.natDegree<32 at bound
  change Ndom=l+m^32 at split
@@ -1251,7 +1251,7 @@ theorem nu_split52 {D:KerD45Data} {s:KerD45Syzygy D}
   rw [show (A.nu+m^8)^4=A.nu^4+(m^8)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
   rw [split] at h
   linear_combination -h+((m^32)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^8).natDegree < 8:=by
+ have sm:(A.nu+m^8).natDegree<8:=by
   have dc:=natDegree_add_le l P
   rw [← form,natDegree_pow] at dc
   omega
@@ -1424,5 +1424,3 @@ theorem normalized
  ·have site:=pt x
   rw [ge,←z] at site
   exact site
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end

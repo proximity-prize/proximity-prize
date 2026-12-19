@@ -20,9 +20,9 @@ private theorem swap_coeff {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ):
   | monomial i c=>
    rw [Polynomial.Bivariate.swap_monomial_monomial]
    simp only [coeff_monomial,Finsupp.single_apply]
-   by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
+   by_cases a=i<;>by_cases b=j<;>simp [*,eq_comm]
 theorem ydeg_le_iff {A:Type*} [CommRing A] (P:ContactPoly A) (d:ℕ):
-  ydeg P≤ d ↔ ∀ k,(P.coeff k).natDegree≤ d:=by
+  ydeg P≤ d↔∀ k,(P.coeff k).natDegree≤ d:=by
  constructor
  ·intro h k
   apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -165,8 +165,8 @@ theorem dehom_baseChange (p:PP R):
 factor. The power divisibility descends integrally through Gauss's lemma. -/
 theorem primitive_line_power {a b:R} (an:a≠0) (hab:(line a b).IsPrimitive)
   (P:R[X]) (ell:ℕ):
-  line a b^ell ∣ P ↔
-   (X:F[X])^ell ∣ taylor (loc b/loc a) (P.map loc):=by
+  line a b^ell∣P ↔
+   (X:F[X])^ell∣taylor (loc b/loc a) (P.map loc):=by
  letI:NormalizedGCDMonoid R:=Classical.choice inferInstance
  have ae:(loc a:F)≠0:=fun h=> an ((IsFractionRing.injective R F)
   (h.trans (map_zero _).symm))
@@ -182,10 +182,10 @@ theorem primitive_line_power {a b:R} (an:a≠0) (hab:(line a b).IsPrimitive)
    LinearMap.map_add,taylor_mul,taylor_C,taylor_X]
   rw [mul_add,←C_mul,mul_div_cancel₀ (loc b) ae,add_assoc,←map_add,CharTwo.add_self_eq_zero,
    map_zero,add_zero]
- change _↔X^ell ∣ e (P.map loc)
+ change _↔X^ell∣e (P.map loc)
  have ee:=map_dvd_iff (a:=((line a b).map loc)^ell) (b:=P.map loc) e
  rw [←ee,map_pow]
- change e ((line a b).map loc)^ell ∣ _↔_
+ change e ((line a b).map loc)^ell∣_↔_
  rw [moved,mul_pow]
  rw [mul_comm]
  exact ((isUnit_C.mpr (isUnit_iff_ne_zero.mpr ae)).pow ell).mul_right_dvd
@@ -318,7 +318,7 @@ local notation "CP" => ContactPoly (Polynomial K)
 local notation "R" => Polynomial (Polynomial K)
 noncomputable def seedDegree (a:R):ℕ:=mixed 0 (C (C a):CP)
 theorem seedDegree_le (a:R) (h:ℕ):
-  seedDegree a≤ h ↔ ∀ i,(a.coeff i).natDegree≤ h:=by
+  seedDegree a≤ h↔∀ i,(a.coeff i).natDegree≤ h:=by
  rw [seedDegree,mixed_le_iff]
  constructor
  ·intro h i
@@ -348,7 +348,7 @@ theorem linear_coeffs (a b:R) (k j:ℕ):
    if k=1∧j=0 then a else if k=0∧j=1 then b else 0:=by
  unfold nativeLinear
  simp only [coeff_add,coeff_C_mul_X,coeff_C]
- split_ifs <;> simp_all [coeff_C,coeff_C_mul_X,coeff_X] <;> (intro eq;omega)
+ split_ifs<;>simp_all [coeff_C,coeff_C_mul_X,coeff_X]<;>(intro eq;omega)
 theorem linear_slope {a b:R} (an:a≠0):(nativeLinear a b).natDegree=1:=by
  apply Nat.le_antisymm
  ·apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -417,7 +417,7 @@ private theorem contact_constant (p:R):
  intro k
  apply Polynomial.ext
  intro j
- rcases k with _|(_|k) <;> rcases j with _|j <;>
+ rcases k with _|(_|k)<;>rcases j with _|j <;>
   simp [coeff_contactDeriv,coeff_dXBi,coeff_C,Finsupp.single_apply]
 theorem linear_contact (a:R):contactDeriv (nativeLinear a a.derivative)=0:=by
  have eq:nativeLinear a a.derivative=C (C a)*cR+C (C a.derivative)*cY:=by
@@ -461,7 +461,7 @@ theorem exceptional_miss {w WF W s d:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X])
   (rows:remainderConditions (localized x y fc) ((Polynomial.X:Fibre K)^h) L b (localized x y gc))
   (onF:evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0)
   (miss:P.eval x≠y.eval z):
-  ((Polynomial.X:K[X])-C x)^(2*b) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P:=by
+  ((Polynomial.X:K[X])-C x)^(2*b)∣evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P:=by
  let ev:=evAt x y z P
  have hw:ev locW=P-C (y.eval z)-(Polynomial.X-C x)*P.derivative:=by
   change evalLocal x (y.eval z) P (evalZLocal locW z)=_
@@ -506,9 +506,9 @@ theorem fitted {w W WF s d:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X])
   (fc:KerDIdx w WF d→K[X]) (gc:KerDIdx w W s→K[X]) (V:LocalPoly (Polynomial K))
   (m:ℕ) (hc:twOrdGE (localized x y gc-localized x y fc*V) m)
   (onF:evalContact (evalZContact (∑ e,cC (fc e)*kerDBasisPoly e.1) z) P=0) (fit:P.eval x=y.eval z):
-  (Polynomial.X-C x)^(2*m) ∣ evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P:=by
+  (Polynomial.X-C x)^(2*m)∣evalContact (evalZContact (∑ e,cC (gc e)*kerDBasisPoly e.1) z) P:=by
  have h:=pow_two_mul_dvd_evalLocal_of_twOrdGE x (y.eval z) P fit (twOrdGE_evalZLocal hc z)
- change (Polynomial.X-C x)^(2*m) ∣ evAt x y z P (localized x y gc - localized x y fc*V) at h
+ change (Polynomial.X-C x)^(2*m)∣evAt x y z P (localized x y gc - localized x y fc*V) at h
  rwa [map_sub,map_mul,ev_localized,ev_localized,onF,zero_mul,sub_zero] at h
 end ProximityPrize.SubmissionBinaryLower.B6402WitnessRootLoad
 end
@@ -536,5 +536,3 @@ theorem zero_of_root_orders (x:I↪K) (Q:K[X]) (n:I→ℕ)
  rw [natDegree_prod _ _ (fun i _=> pow_ne_zero _ (X_sub_C_ne_zero _))] at d
  simp only [natDegree_pow,natDegree_X_sub_C,mul_one] at d
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407MixedRegular
-end

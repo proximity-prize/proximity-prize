@@ -7,7 +7,7 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
+private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
  obtain ⟨m,rfl⟩:=hd
  rw [Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
@@ -37,19 +37,19 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
  have n0:0≤ρ:=by have:=raw.pos;unfold ρ;omega
  have n1:8*K-4*w-34-31*δ≤ρ:=by
   unfold ρ K w
-  have := raw.pos
+  have:=raw.pos
   omega
  have paid:Reserve51 K r w a v δ (d%2) ρ:=by
   have h:=raw.pos
   refine ⟨n0,n1,?_,?_,?_⟩
   ·unfold ρ K w r
    unfold boost51 at boost
-   split_ifs at boost <;> omega
+   split_ifs at boost<;>omega
   ·intro hi
    unfold ρ K w r
    unfold K w at hi
    unfold boost51 at boost
-   split_ifs at boost <;> omega
+   split_ifs at boost<;>omega
   by_cases off:d%2=0
   ·exact Or.inl off
   have aa:=raw.a
@@ -62,8 +62,8 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
   have cr:=pr.cross_polynomial_nonneg
   have rr:n.firstCoefficient≤r₀:=by unfold r₀;omega
   unfold a r K
-  change _ ≤ K₀+δ at cc
-  change _ ≤ n.middle+δ at bb
+  change _≤K₀+δ at cc
+  change _≤n.middle+δ at bb
   omega
  suffices hh:(P.B-P.C-4*Q)*(d%2)≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
    (if 0< G then e else 0) (H*S)+Q*ρ by
@@ -100,8 +100,8 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
    (by linarith only [hb]) hL0 (hh0 h0) fresh
   have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
   exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz (d%2) ρ paid
- have gp:0 < G:=by clear * - hH hg;omega
- have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
+ have gp:0<G:=by clear * - hH hg;omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
  have hgh:H≤G:=by clear * - hH hg;omega
  have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
  have hm:=charge37 hH hGdiv hc hgh
@@ -118,7 +118,7 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
  ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
   exact far hw (Or.inl h2g)
  have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
- by_cases hLf:0 < a+2*G-w-r
+ by_cases hLf:0<a+2*G-w-r
  ·have eq:n.leading+2*G-w₀-r₀=a+2*G-w-r:=by unfold a w r;ring
   rw [eq] at hnear
   obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
@@ -150,7 +150,7 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
  have h2r:w≤2*r+δ-4*v:=by rw [v0,mul_zero,sub_zero];exact h2r₀
  ·have ht:H*b=4*(K-r+w):=by linarith only [zz,hb]
-  have hw':r < w:=lt_of_not_ge hw
+  have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
   have bt:0≤b:=by by_contra! h';nlinarith only [ht,ht0,h',hH]
@@ -179,4 +179,3 @@ theorem TPoint47.price51 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
    have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
    exact .inl ⟨by rw [←b7] at ht;omega,by nlinarith only [hH,py]⟩
   exact .inr (by nlinarith only [ht,hH,show 8≤ b by omega])
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

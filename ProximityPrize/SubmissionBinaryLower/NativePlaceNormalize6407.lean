@@ -19,7 +19,7 @@ private theorem cleared_fourth_normalization {F:Type*} [Field F] [CharP F 2]
  simp only [derivative_add,derivative_mul (f:=a*b),derivative_mul (f:=a*c),
   derivative_mul (f:=a^2*(M^2*M)),derivative_mul (f:=a^2),derivative_mul (f:=M^2),
   derivative_square,derivative_fourth,zero_mul,mul_zero,zero_add,add_zero,
-  md, ← pd, ← qd] at e
+  md,← pd,← qd] at e
  have sq:(q*v*d+p*d^2)^2=(a*M*(γ*R)^2)^2:=by
   rw [add_pow_char _ _ 2]
   linear_combination e
@@ -145,4 +145,3 @@ theorem native_beta_determinant_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
   exact mul_ne_zero (pow_ne_zero 2 dn) qn k4.symm
  have Un:U≠0:=fun h=> kn (by simp [rootK,h])
  exact ⟨U,rootK,Un,kn,rfl,det⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -72,4 +72,3 @@ theorem branchNet4964Mid {db dt back δ H degR zDen degK degU degY nLow nOne nTh
   have qs:220696726964576-172906466*zDen+167064490*degY+1226344597*db+700351211*dt+222456681*δ+958761190*nThree+217479787*nOne≤242370567*degK+247675981*degU+9186348*degR+1000000512*nLow+4008238*back:=by
    linarith only [hk,hc,hl,hi,hx,paidS,hs41,level,newcm]
   exact .c3m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast q5) (by exact_mod_cast qs)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

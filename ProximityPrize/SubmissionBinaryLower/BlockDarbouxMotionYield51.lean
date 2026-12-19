@@ -216,15 +216,83 @@ def impact (q:Layout) (h f:BiPoly K) (r m T₀ T₁ T₂:K[X]) (y z:E) (a:q.spac
  let F:=q.family h f r m
  highAt T₀ (F.out y z a)∧highAt T₁ (F.one y z a)∧highAt T₂ (F.two y z a)
 variable {q:Layout} {T₀ T₁ T₂:K[X]}
+open Grove
+/- Enforce the common denominator only on the highest layers of each row. -/
+omit [CharP K 2] in
+theorem remainder54 {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
+  (A:M→ₗ[K] K[X]) {B:K[X]} (bn:B≠0):
+  Budget K B.natDegree (fun u=>B∣A u):=by
+ let p:=normalize B
+ have mp:p.Monic:=monic_normalize bn
+ let f:Fin B.natDegree→M→ₗ[K] K:=fun i=>
+  (lcoeff K i.val).comp ((modByMonicHom p).comp A)
+ have h:=Budget.tests (Fin B.natDegree) f
+ rw [Fintype.card_fin] at h
+ refine h.map ?_
+ intro a ha
+ rw [←normalize_dvd_iff,←modByMonic_eq_zero_iff_dvd mp]
+ by_contra n
+ have d:=natDegree_lt_natDegree n (degree_modByMonic_lt (A a) mp)
+ rw [show p=normalize B from rfl,natDegree_normalize] at d
+ exact leadingCoeff_ne_zero.mpr n (ha ⟨_,d⟩)
+theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0):
+  Budget K (3696*t.natDegree) (q.Padded t):=by
+ let n (l:ℕ):=2*(21-l)*t.natDegree
+ let test (j:Fin 4) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
+   t^(2*(21-l))∣(q.base j k a).coeff (2*(q.n j k-l))
+ have col (j:Fin 4) (k:Fin 2) (l:ℕ):Budget K (n l) (test j k l):=by
+  let A:q.space K→ₗ[K] K[X]:={
+   toFun:=fun a=>(q.base j k a).coeff (2*(q.n j k-l))
+   map_add':=by intros;rw [map_add,coeff_add]
+   map_smul':=by intros;rw [map_smul,AddMonoidAlgebra.coeff_smul_apply];rfl}
+  have c:=remainder54 A (pow_ne_zero (2*(21-l)) tn)
+  rw [natDegree_pow] at c
+  exact c
+ let v (j:Fin 4) (k:Fin 2) (a:q.space K):Prop:=∀l∈Finset.range 21,test j k l a
+ have each (j:Fin 4) (k:Fin 2):Budget K (462*t.natDegree) (v j k):=by
+  have p:=Budget.all (n:=n) (p:=test j k) (Finset.range 21) fun l _=>col j k l
+  unfold n at p
+  rw [← Finset.sum_mul,← Finset.mul_sum,triEq,show 2*tri 21=462 by decide] at p
+  exact p
+ have row (j:Fin 4):Budget K (924*t.natDegree)
+   (fun a=>∀k∈Finset.univ,v j k a):=by
+  have e:=Budget.all (n:=fun _=>462*t.natDegree) (p:=v j) Finset.univ fun k _=>each j k
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at e
+  exact e
+ have H:=Budget.all (n:=fun _=>924*t.natDegree) (p:=fun j a=>∀k∈Finset.univ,v j k a)
+   Finset.univ fun j _=>row j
+ simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at H
+ have H':Budget K (3696*t.natDegree) _:=H
+ refine H'.map ?_
+ intro a ha j k l hl
+ by_cases sm:q.n j k-l<21
+ ·have e:=ha j (Finset.mem_univ j) k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
+  unfold test at e
+  rwa [Nat.sub_sub_self hl] at e
+ rw [Nat.sub_eq_zero_of_le (le_of_not_gt sm),mul_zero,pow_zero]
+ exact one_dvd _
 theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
+  {t:K[X]} (tb:t∣b) (rn:r≠0)
   (n₀:T₀≠0) (n₁:T₁≠0) (n₂:T₂≠0)
-  (c₀:IsCoprime T₀ r) (c₁:IsCoprime T₁ r) (c₂:IsCoprime T₂ r) (a:q.space K)
+  (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t)) (c₂:IsCoprime T₂ (r*t))
+  (a:q.space K) (pd:q.Padded t a)
   (hig:q.impact h f r m T₀ T₁ T₂ y (value51 h f d y) a):
-  q.constraints h f r m b T₀ T₁ T₂ y (value51 h f d y) a:=by
-  obtain ⟨G,_,eg⟩:=q.out tt a
-  obtain ⟨J,_,ej⟩:=q.one tt a
-  obtain ⟨S,_,es⟩:=q.two tt a
-  exact ⟨contact_of_high n₀ c₀ eg hig.1,contact_of_high n₁ c₁ ej hig.2.1,contact_of_high n₂ c₂ es hig.2.2⟩
+  q.constraints h f r m b (T₀*t^21) (T₁*t^21) (T₂*t^21) y (value51 h f d y) a:=by
+  have combine {T G:K[X]} {mr mb:ℕ} {v:E} (tn:T≠0) (cop:IsCoprime T (r*t))
+    (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*21)∣G) (hh:highAt T v):
+    Contact r b (T*t^21) mr mb v:=by
+   obtain ⟨F,dF,eF⟩:=contact_of_high tn cop.of_mul_right_left eq hh
+   have gr:φ F*φ r^(2*mr)=φ G*φ r^(2*mr):=eF.trans eq.symm
+   have e:F=G:=IsFractionRing.injective K[X] E (mul_right_cancel₀
+    (pow_ne_zero _ ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr rn)) gr)
+   subst F
+   refine ⟨G,?_,eq⟩
+   rw [mul_pow,←pow_mul,show 21*2=2*21 by decide]
+   exact (show IsCoprime (T^2) (t^(2*21)) from cop.of_mul_right_right.pow).mul_dvd dF g
+  obtain ⟨G,gd,eg⟩:=q.out tt a tb pd
+  obtain ⟨J,jd,ej⟩:=q.one tt a tb pd
+  obtain ⟨S,sd,es⟩:=q.two tt a tb pd
+  exact ⟨combine n₀ c₀ eg gd hig.1,combine n₁ c₁ ej jd hig.2.1,combine n₂ c₂ es sd hig.2.2⟩
 end Layout
 end Move51
 end Sections51
@@ -525,7 +593,7 @@ theorem valsShift (a:q.space K) (y:E):
   unfold w
   rw [vals]
   simp only [rowShift,Four.out,Four.one,Four.two,family,F,map_add,map_mul,map_pow]
-  funext i;fin_cases i <;> simp
+  funext i;fin_cases i<;>simp
   all_goals ring
 end Layout
 end Move51
@@ -628,9 +696,3 @@ def provided (h f:BiPoly K) (r:K[X]) (dL:Hasse EL) (y:E) (S T:ℕ):=
   ∃b:Bill K L,b.funded r S T ∧
    ∀x∈b.sites,P.provides (h.map μ) (f.map μ) dL (σ y) x (b.mass x) (b.rate x)
 variable [IsAlgClosed L] [IsGalois K L]
-end Planting
-end Move51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

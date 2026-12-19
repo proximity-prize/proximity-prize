@@ -122,7 +122,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
  rw [me] at abO
  have o0: -1≤ ord x f₁:=by
   have h:=(A.factor_orders bn x).1
-  have lo:squarePolarAllowance D x≤1:=by unfold squarePolarAllowance;split <;> decide
+  have lo:squarePolarAllowance D x≤1:=by unfold squarePolarAllowance;split<;>decide
   change -squarePolarAllowance D x≤ ord x f₁ at h
   linarith only [h,lo]
  have poly0 (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw [extended_polynomial_order];positivity
@@ -207,4 +207,3 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD4
  have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29≤ rv) (hi:z≤1):4≤ sv:=by
   omega
  exact scalar _ _ _ v lb y1
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

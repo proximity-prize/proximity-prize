@@ -74,8 +74,3 @@ theorem crossing_cap48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V)
   natDegree_pow,natDegree_pow,natDegree_pow,LinearJet.Pencil.xh,LinearJet.Pencil.xh,
   natDegree_mul hn rn,natDegree_mul (j.hn y yn.mem) yn.rn,natDegree_mul rn v.tn] at L
  lia
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

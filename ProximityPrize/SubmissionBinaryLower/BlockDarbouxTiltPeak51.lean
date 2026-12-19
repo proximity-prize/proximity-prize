@@ -26,7 +26,7 @@ structure Garden (K:Type) [Field K] (I:Type) where
  prev:I→ Stamp K
  node:I→ Stamp K
  link: ∀i∈rows,(prev i).link (node i)
- before: ∀i∈rows,(prev i).mass=0 ∨ ∃j∈rows,node j=prev i
+ before: ∀i∈rows,(prev i).mass=0∨∃j∈rows,node j=prev i
  H:BiPoly K
  sq: ∃W:BiPoly K,H=W^2
 namespace Garden
@@ -250,7 +250,7 @@ theorem tiltAtSq (mode:Bool) (h:BiPoly K): ∃A:BiPoly K,tiltAt mode h=A^2:=by
  exact ⟨_,rfl⟩
 omit [CharP K 2] in
 theorem shiftAtSq (mode:Bool) (h f W:BiPoly K): ∃A:BiPoly K,shiftAt mode h f W=A^2:=by
- cases mode <;> exact ⟨_,rfl⟩
+ cases mode<;>exact ⟨_,rfl⟩
 include N in
 theorem alignEq (p:Plane51 h f) (dy:V(y) f=V(y) h*d.d1 y) (mode:Bool) (W:BiPoly K):
   value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)=
@@ -610,10 +610,10 @@ theorem Gauge.shield (g:Gauge h f P k m) (p:Plane51 h f) (W:BiPoly K)
     exact dvd_add (u.2 q) (grow (combine (t.2 z) v) (by omega))
    apply order.weaken (kick 1 (m+r+1) _ h0)
    unfold r tRate
-   split_ifs <;> omega
+   split_ifs<;>omega
   apply low.weaken
   unfold r evenRate tRate at *
-  split_ifs at * <;> omega
+  split_ifs at *<;>omega
  rw [tStep,ite_eq_right z]
  exact low
 end Grove
@@ -690,7 +690,7 @@ theorem marks (p₀:Plane51 h f) (mode:Bool) (y:E)
  have c:=credits N p₀ dy mode p.W a b
  refine ⟨c.1,c.2.down ?_⟩
  unfold tStep tRate
- split_ifs <;> omega
+ split_ifs<;>omega
 end Patch
 def empty (K:Type) [Field K]:Stamp K where
  P:=0
@@ -757,9 +757,3 @@ theorem seven (u:high 5 (a+φ (X:K[X])*c)) (v:high 6 b) (w:high 3 c):
  convert z using 1
  rw [CharTwo.add_sq]
  linear_combination -(φ (X:K[X])^2*c^2*d.d2 b)*CharTwo.two_eq_zero (R:=E)
-end high
-end Grove
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

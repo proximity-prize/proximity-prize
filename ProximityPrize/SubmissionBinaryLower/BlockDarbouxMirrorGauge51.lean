@@ -28,8 +28,8 @@ variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 section
 abbrev Patch51:=Planting L (ℕ×L[X]) (L×L)
 def hit51 (D:KerD45Data) (P Q:K[X]) (v:L) :=
- decide (∃i:I,x i=v ∧ P.eval (BinaryIRSProfile.domain i)=D.y i*Q.eval (BinaryIRSProfile.domain i))
-def r51 (D:KerD45Data) (P Q:K[X]) (v:L) := Graph47.ord v (liftH D P Q)
+ decide (∃i:I,x i=v∧P.eval (BinaryIRSProfile.domain i)=D.y i*Q.eval (BinaryIRSProfile.domain i))
+def r51 (D:KerD45Data) (P Q:K[X]) (v:L):=Graph47.ord v (liftH D P Q)
 def speed51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) :=
  rate51 (hit51 D P Q v) (mass51 D P Q B v) (r51 D P Q v) B
 def weight51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool) :=
@@ -58,7 +58,7 @@ theorem hit_galois (D:KerD45Data) (P Q:K[X]) (v:L) (σ:L≃ₐ[K]L):
   hit51 D P Q (σ v)=hit51 D P Q v:=by
   have e (i:I):x i=σ v ↔x i=v:=by
    have z:σ (x i)=x i:=σ.commutes _
-   exact (show x i=σ v ↔ σ (x i)=σ v by rw [z]).trans σ.injective.eq_iff
+   exact (show x i=σ v↔σ (x i)=σ v by rw [z]).trans σ.injective.eq_iff
   unfold hit51
   rw [decide_eq_decide]
   exact ⟨fun ⟨i,h,k⟩=>⟨i,(e i).mp h,k⟩,fun ⟨i,h,k⟩=>⟨i,(e i).mpr h,k⟩⟩
@@ -79,7 +79,7 @@ include N NL in
 theorem loc_graph (D:KerD45Data) (v:L) (u:FractionRing K[X])
   (e:eval₂RingHom φ u D.f0=eval₂RingHom φ u D.f1*d.d1 u) :
   let z:=move v (liftRat K L u)
-  V(z) ((f D).map (shifted v))=V(z) ((h D).map (shifted v))*dL.d1 z := by
+  V(z) ((f D).map (shifted v))=V(z) ((h D).map (shifted v))*dL.d1 z:=by
   intro z
   have e:=congrArg (move v) (congrArg (liftRat K L) e)
   rw [map_mul,liftRat_eval,liftRat_eval,(liftRat_d12 N NL u).1,map_mul,move_eval,move_eval,
@@ -88,7 +88,7 @@ theorem loc_graph (D:KerD45Data) (v:L) (u:FractionRing K[X])
 end
 section
 theorem top_five {p q:BiPoly L} (h:OrdinaryOrder q 5) (m:OrdinaryOrder (corrected p q) 7):
-  OrdinaryOrder p 5 := by
+  OrdinaryOrder p 5:=by
   intro i j k
   have e:=m (i+1) j (by omega)
   rw [corrected,coeff_add,coeff_C_mul,coeff_add,coeff_X_mul] at e
@@ -98,23 +98,23 @@ theorem top_five {p q:BiPoly L} (h:OrdinaryOrder q 5) (m:OrdinaryOrder (correcte
    rwa [coeff_X_mul,h (i+1) j (by omega),add_zero] at e
 theorem on_stamp (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I) (k:D.k i≤3)
   (g:Curve L) (gf:Near47 g.f (sf D i)) (gh:Near47 g.h (sh D i)) :
-  ∃n:ℕ, g.Core n ∧ (n=3→ OrdinaryOrder (corrected g.f g.h) 5) ∧
-   (n=4 → decide (i∈off S)=false→ g.a.eval 0 ≠ 0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5) ∧
-   bounty true n (decide (i∈off S)) ≤ area51 S i ∧ (2≤ D.k i→3≤ n) := by
+  ∃n:ℕ,g.Core n∧(n=3→ OrdinaryOrder (corrected g.f g.h) 5) ∧
+   (n=4 → decide (i∈off S)=false→ g.a.eval 0≠0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5) ∧
+   bounty true n (decide (i∈off S))≤area51 S i∧(2≤ D.k i→3≤ n):=by
   by_cases lo:D.k i≤1
   ·obtain ⟨m,shape,a,b,e⟩:=ct.low i lo
    have m2:m≤2:=by omega
    refine ⟨m,⟨(gf.ord (by omega)).mpr a,(gh.ord (by omega)).mpr b,?_,by omega⟩,
     by intro q;omega,by intro q;omega,?_,by omega⟩
-   ·rw [gf.ord (by omega : m+1≤8),gh.ord (by omega : m+1≤8)];exact e
-   ·simp only [bounty,area51,ite_true];split_ifs <;> omega
+   ·rw [gf.ord (by omega:m+1≤8),gh.ord (by omega:m+1≤8)];exact e
+   ·simp only [bounty,area51,ite_true];split_ifs<;>omega
   by_cases two:D.k i=2
   ·obtain ⟨_,a,b,c,ex⟩:=ct.two i two
-   have h3:OrdinaryOrder g.h 3:=(gh.ord (by decide : 3≤8)).mpr b
-   have f3:OrdinaryOrder g.f 3:=(gf.ord (by decide : 3≤8)).mpr a
-   by_cases four:OrdinaryOrder g.f 4 ∧ OrdinaryOrder g.h 4
+   have h3:OrdinaryOrder g.h 3:=(gh.ord (by decide:3≤8)).mpr b
+   have f3:OrdinaryOrder g.f 3:=(gf.ord (by decide:3≤8)).mpr a
+   by_cases four:OrdinaryOrder g.f 4∧OrdinaryOrder g.h 4
    ·refine ⟨4,⟨four.1,four.2,?_,by decide⟩,by simp,?_,?_,by intro;decide⟩
-    ·rw [gf.ord (by decide : 4+1≤8),gh.ord (by decide : 4+1≤8)];exact ex
+    ·rw [gf.ord (by decide:4+1≤8),gh.ord (by decide:4+1≤8)];exact ex
     ·intro _ off0
      have u:S.isU0 i:=by
       by_contra v
@@ -122,23 +122,23 @@ theorem on_stamp (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I) (k:D.k i≤3)
        fun h=>v (Finset.mem_filter.mp h).2⟩
       simp [o] at off0
      exact tilted51 ct S i u g gf gh ⟨four.1,four.2,by
-      rw [gf.ord (by decide : 4+1≤8),gh.ord (by decide : 4+1≤8)];exact ex,by decide⟩
-    ·by_cases s:i∈off S <;> simp [bounty,area51,two,s]
-   refine ⟨3,⟨f3,h3,?_,by decide⟩,fun _=>((gf.corr gh).ord (by decide : 5≤8)).mpr c,
+      rw [gf.ord (by decide:4+1≤8),gh.ord (by decide:4+1≤8)];exact ex,by decide⟩
+    ·by_cases s:i∈off S<;>simp [bounty,area51,two,s]
+   refine ⟨3,⟨f3,h3,?_,by decide⟩,fun _=>((gf.corr gh).ord (by decide:5≤8)).mpr c,
     by simp,?_,by intro;decide⟩
    ·exact not_and_or.mp four
-   ·by_cases s:i∈off S <;> simp [bounty,area51,two,s]
+   ·by_cases s:i∈off S<;>simp [bounty,area51,two,s]
   have three:D.k i=3:=by omega
   obtain ⟨a,b,c⟩:=ct.three i three
-  refine ⟨5,⟨(gf.ord (by decide : 5≤8)).mpr (top_five a c),
-   (gh.ord (by decide : 5≤8)).mpr a,Or.inr (fun q=>b ((gh.ord (by decide : 6≤8)).mp q)),by decide⟩,
+  refine ⟨5,⟨(gf.ord (by decide:5≤8)).mpr (top_five a c),
+   (gh.ord (by decide:5≤8)).mpr a,Or.inr (fun q=>b ((gh.ord (by decide:6≤8)).mp q)),by decide⟩,
    by simp,by simp,by simp [bounty,area51,three],by intro;decide⟩
 theorem target (D:KerD45Data) (v:L):
   ∃(grid:Bool) (z:L),(∀ P Q:K[X],hit51 D P Q v=(grid && decide ((P.map ι).eval v=z*(Q.map ι).eval v))) ∧
   ∀(S:KerD45Syzygy D) (ct:ChartNative47 D) (k:∀i,D.k i≤3) (g:Curve L),
    g.a≠0→ g.Prim→ resultant g.f g.h 5 4≠0→ Near47 g.f (shiftBi v z (f D))→ Near47 g.h (shiftBi v z (h D))→
-   ∃(n:ℕ) (u:Bool), Scene.inputs g grid n u ∧ bounty grid n u≤ bounty51 S v ∧
-    (∀i:I,x i=v→2≤ D.k i→ g.Core n ∧ 3≤ n) := by
+   ∃(n:ℕ) (u:Bool),Scene.inputs g grid n u∧bounty grid n u≤ bounty51 S v ∧
+    (∀i:I,x i=v→2≤ D.k i→ g.Core n∧3≤ n):=by
   by_cases e:∃i:I,x i=v
   ·obtain ⟨i,rfl⟩:=e
    refine ⟨true,y D i,?_,?_⟩
@@ -161,10 +161,10 @@ variable {d: Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 def earns51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) :=
   let r:=r51 D P Q v
   let t:=speed51 D P Q B v
-  3*r≤2*t ∧ t≤2*r ∧ (∀i:I,x i=v→2≤ D.k i→ hit51 D P Q v=true→3≤ r)
+  3*r≤2*t∧t≤2*r∧(∀i:I,x i=v→2≤ D.k i→ hit51 D P Q v=true→3≤ r)
 def works51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L)
   (dL:Hasse (FractionRing L[X])) :=
- earns51 D P Q B v ∧ ∀plan:Bool,0< weight51 D P Q B v plan→ (a plan).pays
+ earns51 D P Q B v∧∀plan:Bool,0< weight51 D P Q B v plan→ (a plan).pays
     ((h D).map (shifted v)) ((f D).map (shifted v)) dL
     (move v (liftRat K L (φ P/φ Q))) (weight51 D P Q B v plan) (speed51 D P Q B v)
 variable {v:L} {B:ℕ} {grid:Bool} {z:L} {g:Curve L}
@@ -176,13 +176,13 @@ theorem hit_eq {P Q:K[X]}
 include N NL in
 theorem works (P Q:K[X]) (s:g.Sect B) (hp:g.Prim) (h:hit51 D P Q v=fit51 grid s.P)
   (r:s.r=r51 D P Q v) (M:∀j,s.M j=mass51 D P Q B v j)
-  {n:ℕ} (size:∀i:I,x i=v→2≤ D.k i→ g.Core n ∧ 3≤ n)
+  {n:ℕ} (size:∀i:I,x i=v→2≤ D.k i→ g.Core n∧3≤ n)
   (scene:Scene g B ((N47.h D).map (shifted v)) ((f D).map (shifted v)))
   (y:high (8*B+100) (move v (liftRat K L (φ P/φ Q))-ψ (scene.point s)))
   (e:eval₂RingHom φ (φ P/φ Q) D.f0=eval₂RingHom φ (φ P/φ Q) D.f1*d.d1 (φ P/φ Q))
   {a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L} {T:Finset (g.Sect B)} (hs:s∈T)
   (ok:Rack.built a grid scene dL T):
-  works51 D P Q B v a dL := by
+  works51 D P Q B v a dL:=by
   have ht:speed51 D P Q B v=rate51 (fit51 grid s.P) s.M s.r B:=by
    rw [speed51,h,←r,←funext M]
   have b:=rateBounds51 (fit51 grid s.P) s hp
@@ -214,14 +214,14 @@ include N NL in
 theorem one_site (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:ℕ)
   (U:Finset K) (P Q:K→ K[X]) (v:L)
   (qn:∀j∈U,((Q j).map ι).eval v≠0)
-  (c:∀j∈U,liftC D (P j) (Q j)=0 ∧ liftH D (P j) (Q j)≠0)
+  (c:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
   (cap:∀j∈U,r51 D (P j) (Q j) v≤ B)
   (graph:∀j∈U,eval₂RingHom φ (φ (P j)/φ (Q j)) D.f0 =
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
   ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L,145*(a false).cost+263*(a true).cost≤
    408*(bounty51 S v+120*rootMultiplicity v (resultant47 D)) ∧
-    ∀j∈U,works51 D (P j) (Q j) B v a dL := by
+    ∀j∈U,works51 D (P j) (Q j) B v a dL:=by
   obtain ⟨grid,z,hh,stamp⟩:=target D v
   obtain ⟨g,an,hp,rn,e,gf,gh,b⟩:=chart51 ct v z U P Q B qn c cap
   obtain ⟨n,o,input,price,size⟩:=stamp S ct k g an hp rn (near51 gf) (near51 gh)
@@ -238,17 +238,17 @@ theorem one_site (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:�
    (r i) (m i) size scene (h0 i) (graph j hj) (Finset.mem_image_of_mem s (Finset.mem_attach U i)) d
 end
 section
-def edge (v:Σ _ : L,L) : L×L:=(v.fst,v.snd)
+def edge (v:Σ _:L,L):L×L:=(v.fst,v.snd)
 theorem edge_inj:Function.Injective edge:=by
  rintro ⟨x,y⟩ ⟨a,b⟩ e
  have t:x=a:=congrArg Prod.fst e
  have q:y=b:=congrArg Prod.snd e
  subst a b
  rfl
-def gather (W:Finset L) (a:L→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) : Patch51 where
-  rows := (W.sigma (fun v=>(a v).roots)).map ⟨edge,edge_inj⟩
-  site := Prod.fst
-  plot := fun v=>(a v.1).bed v.2
+def gather (W:Finset L) (a:L→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L):Patch51 where
+  rows:=(W.sigma (fun v=>(a v).roots)).map ⟨edge,edge_inj⟩
+  site:=Prod.fst
+  plot:=fun v=>(a v.1).bed v.2
 theorem gather_cost (W:Finset L) (a:L→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) :
   (gather W a).cost = ∑v∈W,(a v).cost:=by
   rw [Planting.cost,gather]
@@ -256,7 +256,7 @@ theorem gather_cost (W:Finset L) (a:L→ _root_.ProximityPrize.SubmissionBinaryL
   rfl
 theorem gather_provides (W:Finset L) (a:L→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) {h f:BiPoly L} {v:L} (hv:v∈W)
   {z:EL} {m t:ℕ} (e:(a v).pays (h.map (shifted v)) (f.map (shifted v)) dL (move v z) m t) :
-  (gather W a).provides h f dL z v m t := by
+  (gather W a).provides h f dL z v m t:=by
   obtain ⟨k,hk,p⟩:=e
   exact ⟨(v,k),Finset.mem_map.mpr ⟨⟨v,k⟩,Finset.mem_sigma.mpr ⟨hv,hk⟩,rfl⟩,rfl,p⟩
 theorem speed_inv (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (σ:L≃ₐ[K]L):
@@ -273,7 +273,7 @@ theorem gather_plan (D:KerD45Data) (P Q:K[X]) (B:ℕ) (W:Finset L)
     ((h D).map (shifted v)) ((f D).map (shifted v)) dL
     (move v (liftRat K L (φ P/φ Q))) (weight51 D P Q B v plan) (speed51 D P Q B v)):
   (gather W a).provided D.f1 D.f0 r dL (φ P/φ Q)
-    (∑v∈W,weight51 D P Q B v plan) (∑v∈W,speed51 D P Q B v) := by
+    (∑v∈W,weight51 D P Q B v plan) (∑v∈W,speed51 D P Q B v):=by
   let T:=W.filter (fun v=>0< weight51 D P Q B v plan)
   have hw:T⊆W:=Finset.filter_subset _ _
   let b: Bill K L:=⟨T,fun v=>weight51 D P Q B v plan,speed51 D P Q B,by
@@ -301,7 +301,7 @@ theorem fill (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:ℕ)
   (U:Finset K) (P Q:K→ K[X]) (r:K[X]) (W:Finset L)
   (closed:∀σ:L≃ₐ[K]L,∀v∈W,σ v∈W) (opn:∀v∈W,(r.map ι).eval v≠0)
   (qn:∀v∈W,∀j∈U,((Q j).map ι).eval v≠0)
-  (c:∀j∈U,liftC D (P j) (Q j)=0 ∧ liftH D (P j) (Q j)≠0)
+  (c:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
   (cap:∀v∈W,∀j∈U,r51 D (P j) (Q j) v≤ B)
   (graph:∀j∈U,eval₂RingHom φ (φ (P j)/φ (Q j)) D.f0 =
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
@@ -310,7 +310,7 @@ theorem fill (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:ℕ)
    145*(F false).cost+263*(F true).cost≤408*∑v∈W,(bounty51 S v+120*rootMultiplicity v (resultant47 D)) ∧
    (∀j∈U,∀v∈W,earns51 D (P j) (Q j) B v) ∧
    (∀j∈U,∀plan,(F plan).provided D.f1 D.f0 r dL (φ (P j)/φ (Q j))
-    (∑v∈W,weight51 D (P j) (Q j) B v plan) (∑v∈W,speed51 D (P j) (Q j) B v)) := by
+    (∑v∈W,weight51 D (P j) (Q j) B v plan) (∑v∈W,speed51 D (P j) (Q j) B v)):=by
   let empty:Stamp L:=⟨0,0,0,0,0,0,0⟩
   let base:Garden L (ℕ×L[X]):=⟨∅,fun _=>empty,fun _=>empty,by simp,by simp,0,0,by simp⟩
   letI:Nonempty (_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L):=⟨∅,fun _=>base⟩
@@ -351,13 +351,13 @@ namespace Crop51
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-structure Gauge51 (B:ℕ) (u:L[X]) : Prop where
+structure Gauge51 (B:ℕ) (u:L[X]):Prop where
  un:u≠0
  unit:u.eval 0=1
  eig:u.derivative=0
  jet:X^(8*B+100)∣u-1
-theorem clean51 (B:ℕ) (U:Finset K) (Q : K → L[X]) (qn:∀j∈U,(Q j).eval 0≠0) :
-  ∃u, Gauge51 B u ∧ ∀j∈U,Q j∣u:=by
+theorem clean51 (B:ℕ) (U:Finset K) (Q:K → L[X]) (qn:∀j∈U,(Q j).eval 0≠0) :
+  ∃u,Gauge51 B u∧∀j∈U,Q j∣u:=by
  let w:=∏j∈U,Q j
  have n:w.eval 0≠0:=by
   change evalRingHom 0 (∏j∈U,Q j)≠0
@@ -379,7 +379,7 @@ theorem clean51 (B:ℕ) (U:Finset K) (Q : K → L[X]) (qn:∀j∈U,(Q j).eval 0�
  intro j hj
  exact dvd_pow (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem Q hj) s) (by decide)
 theorem clear51 (B:ℕ) (U:Finset K) (y:K→ EL) (reg:∀ j∈U,high 0 (y j)):
- ∃u, Gauge51 B u ∧ ∀j∈U,∃P:L[X], ψ P=ψ u*y j ∧ high (8*B+100) (y j-ψ P):=by
+ ∃u,Gauge51 B u∧∀j∈U,∃P:L[X],ψ P=ψ u*y j∧high (8*B+100) (y j-ψ P):=by
  choose! A Q qn q using reg
  obtain ⟨u,e,d⟩:=clean51 B U Q qn
  refine ⟨u,e,?_⟩
@@ -423,20 +423,20 @@ namespace Crop51
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-def remodel (v:Curve L) (u:L[X]) : Curve L :=
+def remodel (v:Curve L) (u:L[X]):Curve L :=
  ⟨v.a,v.b*u^2,v.c*u^4,v.u*u,v.v*u^3,v.w*u^5⟩
 namespace Gauge51
 variable {B:ℕ} {u:L[X]} (e:Gauge51 B u) (v:Curve L)
 include e
 theorem maps :
   (remodel v u).h.comp (C u*X)=C (u^4)*v.h ∧
-  (remodel v u).f.comp (C u*X)=C (u^5)*v.f := by
+  (remodel v u).f.comp (C u*X)=C (u^5)*v.f:=by
   simp only [remodel,Curve.h,Curve.f,add_comp,mul_comp,C_comp,pow_comp,X_comp,
     derivative_mul,derivative_pow,e.eig,mul_zero,add_zero,map_mul,map_pow]
-  constructor <;> ring
+  constructor<;>ring
 theorem result (rn:resultant v.f v.h 5 4≠0) :
   let g:=remodel v u
-  resultant g.f g.h 5 4 ≠ 0 ∧
+  resultant g.f g.h 5 4≠0 ∧
    rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity 0 (resultant v.f v.h 5 4):=by
   intro g
   have r:=resultant_scale_variable g.f g.h 5 4 u e.un
@@ -489,7 +489,7 @@ theorem Gauge51.cut {a b:BiPoly L} {n:ℕ} (d:a.comp (C u*X)=C (u^n)*b) :
   rw [comp_C_mul_X_coeff,coeff_C_mul] at z
   rw [coeff_sub,show a.coeff j-b.coeff j=(u^n-1)*b.coeff j-(u^j-1)*a.coeff j by linear_combination z]
   exact dvd_sub (dvd_mul_of_dvd_left (pow_mod51 e.jet n) _) (dvd_mul_of_dvd_left (pow_mod51 e.jet j) _)
-theorem Gauge51.prim (p:v.Prim) : (remodel v u).Prim:=by
+theorem Gauge51.prim (p:v.Prim):(remodel v u).Prim:=by
   rw [Curve.Prim,(near51 (e.cut (e.maps v).1)).res,(near51 (e.cut (e.maps v).2)).res]
   exact p
 theorem Gauge51.ev {a b:BiPoly L} {n:ℕ} (d:a.comp (C u*X)=C (u^n)*b)
@@ -528,12 +528,12 @@ local notation "V("y")" => eval₂RingHom ψ y
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 theorem val_eq51 {p a:L[X]} {u:EL} {r:ℕ} (e:ψ p=ψ a*u) (an:a.eval 0≠0)
   (hr:high r u) (hn:¬high (r+1) u) :
-  p≠0 ∧ rootMultiplicity 0 p=r:=by
+  p≠0∧rootMultiplicity 0 p=r:=by
   have n:p≠0:=by
    intro z
    apply hn
    rw [z,map_zero] at e
-   have m:ψ a ≠ 0:= (_root_.map_ne_zero_iff ψ (IsFractionRing.injective L[X] EL)).mpr
+   have m:ψ a≠0:= (_root_.map_ne_zero_iff ψ (IsFractionRing.injective L[X] EL)).mpr
     (fun w=>an (by rw [w,eval_zero]))
    rw [(mul_eq_zero.mp e.symm).resolve_left m]
    exact high.vanish _
@@ -560,10 +560,10 @@ theorem rationalChart51 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f
   (hr:∀j∈U,high (r j) (V(y j) v.h))
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h))
   (cap:∀j∈U,r j≤ B) :
-  ∃g:Curve L, g.a≠0 ∧ g.Prim ∧ resultant g.f g.h 5 4≠0 ∧
+  ∃g:Curve L,g.a≠0∧g.Prim∧resultant g.f g.h 5 4≠0 ∧
    rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity 0 (resultant v.f v.h 5 4) ∧
-   bcut (g.f-v.f) (8*B+100) ∧ bcut (g.h-v.h) (8*B+100) ∧
-   ∀j∈U,∃s:g.Sect B, s.r=r j ∧ high (8*B+100) (y j-ψ s.P) := by
+   bcut (g.f-v.f) (8*B+100)∧bcut (g.h-v.h) (8*B+100) ∧
+   ∀j∈U,∃s:g.Sect B,s.r=r j∧high (8*B+100) (y j-ψ s.P):=by
   obtain ⟨u,e,g⟩:=clear51 B U y reg
   have m:=e.maps v
   obtain ⟨n,d⟩:=e.result v rn
@@ -574,7 +574,7 @@ theorem rationalChart51 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f
   have f:=e.ev m.2 t
   have hh:ψ ((remodel v u).h.eval P)=ψ (u^4)*V(y j) v.h:=by rw [map_pow];exact h
   obtain ⟨hn,rp⟩:=val_eq51 hh (by rw [eval_pow,e.unit,one_pow];exact one_ne_zero) (hr _ hj) (he _ hj)
-  have test : (remodel v u).f.eval P=(remodel v u).h.eval P*P.derivative :=by
+  have test:(remodel v u).f.eval P=(remodel v u).h.eval P*P.derivative :=by
    apply IsFractionRing.injective L[X] EL
    have dp:ψ P.derivative=ψ u*dL.d1 (y j):=by
     have b:=congrArg dL.d1 t
@@ -582,7 +582,3 @@ theorem rationalChart51 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f
    rw [f,map_mul,h,dp,graph _ hj]
    ring
   exact ⟨⟨P,hn,test,rp.le.trans (cap _ hj)⟩,rp,z⟩
-end Crop51
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end

@@ -32,4 +32,3 @@ theorem NativeAlphaData.TerminalData.cross_order {D:KerD45Data} {s:KerD45Syzygy 
  unfold NativeAlphaData.terminalCross
  rw [map_mul,ord_mul x gn wn,extended_constant_order,zero_add]
  exact o
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

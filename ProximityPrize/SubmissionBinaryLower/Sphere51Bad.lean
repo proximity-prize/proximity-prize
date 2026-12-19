@@ -33,7 +33,7 @@ open B6407HybridP64 (BadOn6407)
 theorem positiveBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (td:v.t.natDegree=0)
   {a y:K} (ya:y≠a) (hy:u.Admit B g y) (ha:u.Admit B g a)
-  (e:u.tag47 y=u.tag47 a) : 0<(u.bad47 x y).card:=by
+  (e:u.tag47 y=u.tag47 a):0<(u.bad47 x y).card:=by
  by_contra nh
  have no:=Finset.card_eq_zero.mp (le_antisymm (le_of_not_gt nh) (Nat.zero_le _))
  have ny:=hy.good.mem
@@ -72,7 +72,7 @@ theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
   (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
   (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
   (j:RatK) (hit:2≤(group u.tag47 U j).card) :
-  (group u.tag47 U j).card≤(x.d u.z u.hz.mem).D.n0:=by
+  (group u.tag47 U j).card≤(u.drop50 g).card:=by
  obtain ⟨y,hy,minimal⟩:=Finset.exists_min_image (group u.tag47 U j)
   (fun y=>(u.bad47 x y).card) (Finset.card_pos.mp (by omega))
  obtain ⟨a,ha,neq⟩:=Finset.exists_mem_ne (show 1<(group u.tag47 U j).card from hit) y
@@ -81,12 +81,4 @@ theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
  have pos:=u.positiveBad51 x hq bad td neq.symm (all _ my) (all _ ma) (ey.trans ea.symm)
  have cost:=u.bad_mass47 x hq ch all sz td (a:=y) (y:=y) (all _ my).mem
   (group u.tag47 U j).card (by rw [ey]) (by rw [ey];exact minimal)
- have same:(x.d y (all y my).good.mem).D.n0=(x.d u.z u.hz.mem).D.n0:=by
-  unfold KerD45Data.n0
-  rw [(x.d y _).orders,(x.d u.z _).orders]
- exact (Nat.le_mul_of_pos_right _ pos).trans ((cost.1.trans cost.2.1).trans same.le)
-end Equiv
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+ exact (Nat.le_mul_of_pos_right _ pos).trans cost.1

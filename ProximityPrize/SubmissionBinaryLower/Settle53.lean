@@ -24,16 +24,15 @@ theorem Move48.settle53 (m:Move48 x z ee db dt du ix sl back)
   cases mode with
   | even=>exact ne rfl
   | g=>
-   have rg:=regular53 m b bad ri le
    have guard:=guards rfl
    rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
-   ·exact capsG32x53 b c rg ri le guard w
-   ·exact capsG64x53 b c rg ri le guard w
-   ·exact capsG128x53 b c rg ri le guard w
-   ·exact capsG256x53 b c rg ri le w
-   ·exact capsG512x53 b c rg ri le w
-   ·exact capsG1024x53 b c rg ri le w
-   ·exact capsG2048x53 b c rg ri le w
+   ·exact capsG32x53 b c ri le guard w
+   ·exact capsG64x53 m b c bad ri le guard w
+   ·exact capsG128x53 b c ri le guard w
+   ·exact capsG256x53 b c ri le w
+   ·exact capsG512x53 b c ri le w
+   ·exact capsG1024x53 b c ri le w
+   ·exact capsG2048x53 b c ri le w
   | f=>
    rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
    ·exact capsF32x53 b c ri le w
@@ -64,11 +63,10 @@ theorem Move48.settle53 (m:Move48 x z ee db dt du ix sl back)
  obtain ⟨P,lev,large,w⟩:=ev
  unfold uDegree yDegree at w
  rcases lev with rfl|rfl|rfl|rfl|rfl|rfl|rfl
- ·omega
- ·omega
+ ·exact capsE32x53 m b c bad ri le w
+ ·exact capsE64x53 b c ri le w
  ·exact capsE128x53 b c ri le w
  ·exact capsE256x53 b c ri le w
- ·exact capsE512x53 b c ri le w
+ ·exact capsE512x53 m b c bad ri le w
  ·exact capsE1024x53 b c ri le w
  ·exact capsE2048x53 b c ri le w
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -70,7 +70,7 @@ theorem quartic_dx (a b c:K[X]):
   apply Finsupp.ext
   intro k
   rw [coeff_dXBi,coeff_X_pow,coeff_zero]
-  split <;> simp
+  split<;>simp
  simp only [quartic,dXBi_add,dXBi_mul,dxC,powdx,mul_zero,add_zero]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -96,7 +96,7 @@ structure Plane51 (h f:BiPoly K):Prop where
 structure Jet51 (h f B g:BiPoly K):Prop extends Plane51 h f where
  hn:h≠0
  gn:g≠0
- aligned:h*g^2 ∣ B.derivative+g^2*J51 h f h+h*(D51 h f g)^2
+ aligned:h*g^2∣B.derivative+g^2*J51 h f h+h*(D51 h f g)^2
  db:D51 h f B=g^2*μ51 h f
  fit:B*(B.derivative+g^2*J51 h f h+h*(D51 h f g)^2) +
   h*g^2*(J51 h f B+dXBi h*g^2*μ51 h f)=0
@@ -154,7 +154,7 @@ theorem hmul {R:Type} [CommRing R] (P Q:R[X]):
  rw [hasseDeriv_mul]
  have e:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
  rw [e]
- simp [hasseDeriv_zero,hasseDeriv_one] <;> ring
+ simp [hasseDeriv_zero,hasseDeriv_one]<;>ring
 omit [CharP K 2] in
 theorem xxmul (P Q:BiPoly K):
   Hxx51 (P*Q)=Hxx51 P*Q+dXBi P*dXBi Q+P*Hxx51 Q:=by
@@ -285,7 +285,7 @@ include u
 omit u in
 theorem square_of_flat (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (A:BiPoly K) (ay:A.derivative=0) (ax:dXBi A=0): ∃ U,A=U^2:=by
- have term: ∀ n:ℕ, ∃ U:BiPoly K,monomial n (A.coeff n)=U^2:=by
+ have term: ∀ n:ℕ,∃ U:BiPoly K,monomial n (A.coeff n)=U^2:=by
   intro n
   by_cases pn:n%2=0
   ·have h:=congrArg (·.coeff n) ax
@@ -296,7 +296,7 @@ theorem square_of_flat (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
    rw [coeff_derivative,←Nat.cast_succ,show Nat.succ (n-1)=n by omega,CharTwo.natCast_eq_mod,
     show n%2=1 by omega,Nat.cast_one,mul_one,coeff_zero,show n-1+1=n by omega] at h
    exact ⟨0,by rw [h,map_zero,zero_pow (by decide:(2:ℕ)≠0)]⟩
- have sum: ∀ s:Finset ℕ, ∃ U:BiPoly K,(∑ n∈s,monomial n (A.coeff n))=U^2:=by
+ have sum: ∀ s:Finset ℕ,∃ U:BiPoly K,(∑ n∈s,monomial n (A.coeff n))=U^2:=by
   intro s
   induction s using Finset.induction_on with
   | empty=> exact ⟨0,by simp⟩
@@ -395,6 +395,3 @@ set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6401ContactKerD
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

@@ -69,6 +69,3 @@ theorem mass_eq {y:K} (d:NativeAt g y (P y) (Az y)):d.D.a0=mass g Az y:=by
  rw [d.fitSet,d.orders]
 theorem mass_low {y:K} (Az:K→ Finset I):mass g Az y≤ count g.k 0:=by
  exact Finset.card_le_card fun i hi=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

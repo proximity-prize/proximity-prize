@@ -159,7 +159,7 @@ theorem triEval_frobLift (A:Polynomial (Polynomial (Polynomial F))) (t:F)
   ·intro b
    simp only [RingHom.comp_apply,Polynomial.coe_mapRingHom,Polynomial.map_C,
     AlgHom.toRingHom_eq_coe,RingHom.coe_coe,Polynomial.expand_C,
-    Polynomial.coe_evalRingHom,frobenius_def, ← Polynomial.C_pow]
+    Polynomial.coe_evalRingHom,frobenius_def,← Polynomial.C_pow]
    congr 1
    have h:=Polynomial.hom_eval₂ b (RingHom.id F) (frobenius F 2) t
    rw [Polynomial.eval_map]
@@ -169,7 +169,7 @@ theorem triEval_frobLift (A:Polynomial (Polynomial (Polynomial F))) (t:F)
   ·simp [frobenius_def]
  unfold triEval
  rw [frobLift_eq,Polynomial.map_expand,Polynomial.expand_eval,Polynomial.map_map,
-  Polynomial.map_map,hhom, ← Polynomial.map_map]
+  Polynomial.map_map,hhom,← Polynomial.map_map]
  exact eval_map_frobenius_sq _ P
 theorem natDegree_frobLift (A:Polynomial (Polynomial (Polynomial F))):
   (frobLift A).natDegree=A.natDegree*2:=by
@@ -254,5 +254,3 @@ theorem eval_linear (F:ContactPoly K) (linear:F.natDegree≤1) (P:K[X]):
    simp [coeff_mul_X]
  conv=> lhs;rw [e]
  simp [evalContact]
-end ProximityPrize.SubmissionBinaryLower.B6407ScalarSecant
-end

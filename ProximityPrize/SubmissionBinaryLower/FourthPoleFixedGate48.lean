@@ -64,6 +64,3 @@ theorem gate [Fintype K] (s J top d b q:ℕ)
  intro i hi
  apply Tangent.sufficient F _ _ _ d top q H (hy i) hf (ss i)
  exact funext fun r=>congrFun tk (⟨i,hi⟩,r)
-end FixedData
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

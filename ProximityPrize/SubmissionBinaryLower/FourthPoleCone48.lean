@@ -84,5 +84,3 @@ theorem from_shape (s:ℕ) (μ r:K[X]) (H J L:K[X][X]) (F G:K[X][X][X])
  change Span2 _ _ (pull μ r (G.coeff i)*(pull μ r (F.coeff 0))^i*(pull μ r (F.coeff 1))^(s-i))
  rw [h,f]
  exact Span2.power _ _ _ _ _ _ _ _ (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

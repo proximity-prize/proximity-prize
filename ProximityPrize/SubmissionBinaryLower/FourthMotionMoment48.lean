@@ -32,9 +32,9 @@ private theorem g2_src_long:
    ![25908841,188397664644,0,197549055110824788,1795158605351198347050,0,0,0]:=by
  apply extendPairReceipt 1048575 2072 13538 2073 5732 0 2072 0 2073 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
-  constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
-  constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_src_full:
   affineMoments 1048575 2072 13538 13538 =
@@ -54,9 +54,9 @@ private theorem g2_cof_long:
    ![25887018,188168012342,0,197308247482728524,1792305423830972974604,0,0,0]:=by
  apply extendPairReceipt 1048575 2071 13533 2072 5730 0 2071 0 2072 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
-  constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
-  constructor <;> simp only [diagonalWidth,diagonalTop,cut] <;> (try split_ifs) <;> omega
+  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_cof_full:
   affineMoments 1048575 2071 13533 13533 =
@@ -88,5 +88,3 @@ theorem gate2_cof_linear_eq (W WF q T H:ℕ) (hW:WF≤ W) (hT:H≤ T)
  dsimp only at cs
  zify [hW,hT] at cs
  linear_combination cs
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

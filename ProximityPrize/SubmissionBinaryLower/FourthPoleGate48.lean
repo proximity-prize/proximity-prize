@@ -30,7 +30,7 @@ theorem gate [Fintype K] (D s a J w W top h:ℕ) (A:K[X]) (n:ℕ→ℕ)
    T Q=0 → ∀z∈g.S,∀k,g.r z^(5*a)∣(specialize Q z).coeff k:=by
  let L:=siteLoc x U h
  have adeg (k:ℕ):(A^(k%2)).natDegree≤ A.natDegree:=by
-  rcases (show k%2=0∨k%2=1 by omega) with e|e <;> simp [e]
+  rcases (show k%2=0∨k%2=1 by omega) with e|e<;>simp [e]
  have pos (k:ℕ) (_:k≤ J):A^(k%2)*L k≠0:=mul_ne_zero (pow_ne_zero _ nz) (siteLoc_nz _ _ _ _)
  have size' (k:ℕ) (_:k≤ J):d+2*((A^(k%2)).natDegree+(W-w*k+D*d))< g.S.card*d:=by
   have:=adeg k
@@ -50,6 +50,3 @@ theorem gate [Fintype K] (D s a J w W top h:ℕ) (A:K[X]) (n:ℕ→ℕ)
  refine g.site_clip Q D J W top h k j u x y U ord yd qd
   (fun i=>(xm i).trans (Nat.sub_le _ _)) zm dt (by omega) (by omega) hu ?_
  exact fun i hh z hz=>(pow_dvd_pow _ (by omega:j+1≤5*a)).trans (hi i hh z hz)
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

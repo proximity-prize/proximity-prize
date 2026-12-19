@@ -25,15 +25,15 @@ def ScalarListBound (L:ℕ):Prop:=
   T.card≤L
 private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
   [Fintype ι] [Nonempty ι] (T':Finset α) (P:α→ι→Polynomial F)
-  (hsep: ∀ c1∈T', ∀ c2∈T',c1≠c2 → ∃ ab:ι,P c1 ab≠P c2 ab)
-  (hsmall:T'.card*(T'.card - 1) < Fintype.card F):
+  (hsep: ∀ c1∈T',∀ c2∈T',c1≠c2 → ∃ ab:ι,P c1 ab≠P c2 ab)
+  (hsmall:T'.card*(T'.card - 1)<Fintype.card F):
   ∃ w:ι→F,Set.InjOn (fun c=> ∑ ab:ι,Polynomial.C (w ab)*P c ab) (T':Set α):=by
  classical
  let W:=ι→F
  let badPair (c1 c2:α):Finset W:=
   Finset.univ.filter fun w:W=>
    (∑ ab:ι,Polynomial.C (w ab)*P c1 ab)=(∑ ab:ι,Polynomial.C (w ab)*P c2 ab)
- have hbad_card: ∀ c1∈T', ∀ c2∈T',c1≠c2 →
+ have hbad_card: ∀ c1∈T',∀ c2∈T',c1≠c2 →
    (badPair c1 c2).card*Fintype.card F≤Fintype.card W:=by
   intro c1 hc1 c2 hc2 hne
   obtain ⟨ab0,hab0⟩:=hsep c1 hc1 c2 hc2 hne
@@ -74,7 +74,7 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
     exact (Finset.mem_filter.mp h1).2 (Finset.mem_filter.mp h2).2
    have hunion:pairs ∪ ((T' ×ˢ T').filter fun p=> p.1=p.2)=T' ×ˢ T':=by
     ext p;simp only [pairs,Finset.mem_union,Finset.mem_filter]
-    by_cases he:p.1=p.2 <;> simp [he]
+    by_cases he:p.1=p.2<;>simp [he]
    have hdiag:((T' ×ˢ T').filter fun p=> p.1=p.2).card=T'.card:=by
     rw [show ((T' ×ˢ T').filter fun p=> p.1=p.2)=T'.image (fun c=> (c,c)) from by
      ext ⟨a,b⟩;simp only [Finset.mem_filter,Finset.mem_product,Finset.mem_image,Prod.mk.injEq]
@@ -82,13 +82,13 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
      ·rintro ⟨⟨ha,_⟩,rfl⟩;exact ⟨a,ha,rfl,rfl⟩
      ·rintro ⟨c,hc,rfl,rfl⟩;exact ⟨⟨hc,hc⟩,rfl⟩]
     exact Finset.card_image_of_injective _ (fun _ _ h=> (Prod.mk.inj h).1)
-   rw [← hdiag, ← Finset.card_union_of_disjoint hdisj,hunion]
+   rw [← hdiag,← Finset.card_union_of_disjoint hdisj,hunion]
   rw [Finset.card_product] at h1
   cases hT:T'.card with
   | zero=> rw [hT] at h1;omega
   | succ k=> rw [hT] at h1;simp only [Nat.add_sub_cancel];nlinarith
  let allBad:=pairs.biUnion fun p=> badPair p.1 p.2
- have hallBad_lt:allBad.card < Fintype.card W:=by
+ have hallBad_lt:allBad.card<Fintype.card W:=by
   have h1:allBad.card*Fintype.card F≤pairs.card*Fintype.card W:=by
    calc
     allBad.card*Fintype.card F
@@ -100,10 +100,10 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
       have hprod:=Finset.mem_product.mp hmem.1
       exact hbad_card p.1 hprod.1 p.2 hprod.2 hmem.2
     _=pairs.card*Fintype.card W:=by simp
-  have hWpos:0 < Fintype.card W:=Fintype.card_pos
-  have h2:pairs.card*Fintype.card W < Fintype.card F*Fintype.card W:=
+  have hWpos:0<Fintype.card W:=Fintype.card_pos
+  have h2:pairs.card*Fintype.card W<Fintype.card F*Fintype.card W:=
    Nat.mul_lt_mul_of_pos_right (lt_of_le_of_lt hpairs_card hsmall) hWpos
-  have h3:allBad.card*Fintype.card F < Fintype.card W*Fintype.card F:=by linarith
+  have h3:allBad.card*Fintype.card F<Fintype.card W*Fintype.card F:=by linarith
   exact Nat.lt_of_mul_lt_mul_right h3
  have hex_w: ∃ w:W,w ∉ allBad:=by
   by_contra hall;push Not at hall
@@ -118,7 +118,7 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
  exact Finset.mem_biUnion.mpr ⟨(c1,c2),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hc1,hc2⟩,hne⟩,
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,heq⟩⟩
 theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
-  (hLsmall:(L+1)*L < Fintype.card Fld):
+  (hLsmall:(L+1)*L<Fintype.card Fld):
   Code.Lambda SquaredCode (radius:ℝ)≤(L:ℕ∞):=by
  classical
  apply Code.Lambda_le_of_forall_finset_card_le
@@ -126,8 +126,8 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
  by_contra hgt
  push Not at hgt
  obtain ⟨T',hT'sub,hT'card⟩:=Finset.exists_subset_card_eq (Nat.succ_le_of_lt hgt)
- have hpoly: ∀ c∈T', ∀ (a:Fin 2) (b:Fin BinaryIRSProfile.interleaving),
-   ∃ p:Polynomial Fld,p.natDegree≤wY ∧ ∀ i:Idx,p.eval (BinaryIRSProfile.domain i)=c i a b:=by
+ have hpoly: ∀ c∈T',∀ (a:Fin 2) (b:Fin BinaryIRSProfile.interleaving),
+   ∃ p:Polynomial Fld,p.natDegree≤wY∧∀ i:Idx,p.eval (BinaryIRSProfile.domain i)=c i a b:=by
   intro c hc a b
   have hmem:c∈SquaredCode:=(Code.mem_closeCodewordsRel_iff.mp (hT c (hT'sub hc))).1
   have hrow:(fun i=> c i a)∈(BinaryIRSProfile.code:Set _):=hmem a
@@ -141,7 +141,7 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
   refine ⟨p, ?_, ?_⟩
   ·by_cases hp0:p=0
    ·simp [hp0]
-   ·have hlt:p.natDegree < BinaryIRSProfile.baseDimension:=
+   ·have hlt:p.natDegree<BinaryIRSProfile.baseDimension:=
      (Polynomial.natDegree_lt_iff_degree_lt hp0).2 hpdeg
     norm_num [BinaryIRSProfile.baseDimension,wY] at hlt ⊢;omega
   ·intro i
@@ -150,16 +150,16 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
  let P (c:Idx→Fin 2→Fin BinaryIRSProfile.interleaving→Fld)
    (ab:Fin 2 × Fin BinaryIRSProfile.interleaving):Polynomial Fld:=
   if hc:c∈T' then Classical.choose (hpoly c hc ab.1 ab.2) else 0
- have hPspec: ∀ c∈T', ∀ (ab:Fin 2 × Fin BinaryIRSProfile.interleaving),(P c ab).natDegree≤wY ∧
+ have hPspec: ∀ c∈T',∀ (ab:Fin 2 × Fin BinaryIRSProfile.interleaving),(P c ab).natDegree≤wY ∧
    ∀ i:Idx,(P c ab).eval (BinaryIRSProfile.domain i)=c i ab.1 ab.2:=by
   intro c hc ab;simp only [P,dite_eq_left,hc];exact Classical.choose_spec (hpoly c hc ab.1 ab.2)
- have hsep: ∀ c1∈T', ∀ c2∈T',c1≠c2 →
+ have hsep: ∀ c1∈T',∀ c2∈T',c1≠c2 →
    ∃ ab:Fin 2 × Fin BinaryIRSProfile.interleaving,P c1 ab≠P c2 ab:=by
   intro c1 hc1 c2 hc2 hne
   by_contra hall;push Not at hall
   apply hne;funext i a b
-  rw [← (hPspec c1 hc1 (a,b)).2 i, ← (hPspec c2 hc2 (a,b)).2 i,hall (a,b)]
- have hsmall:T'.card*(T'.card - 1) < Fintype.card Fld:=by
+  rw [← (hPspec c1 hc1 (a,b)).2 i,← (hPspec c2 hc2 (a,b)).2 i,hall (a,b)]
+ have hsmall:T'.card*(T'.card - 1)<Fintype.card Fld:=by
   rw [hT'card,Nat.succ_eq_add_one,Nat.add_sub_cancel];exact hLsmall
  have:Nonempty (Fin 2 × Fin BinaryIRSProfile.interleaving):=⟨(0,⟨0,by norm_num [BinaryIRSProfile.interleaving]⟩)⟩
  obtain ⟨w,hinj_comb⟩:=separate_polynomials T' P hsep hsmall
@@ -188,10 +188,10 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
      rw [div_le_iff₀ (by norm_num)] at hdist
      rw [show ((2097152:ℕ):ℝ)=(N:ℝ) by norm_num [N],mul_comm] at hdist
      exact hdist
-    have hd_nat:hammingDist received c≤618491:=by
-     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ)) < 618492:=by
+    have hd_nat:hammingDist received c≤618571:=by
+     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ))<618572:=by
       norm_num [N,radNum,radDen]
-     have:hammingDist received c < 618492:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
+     have:hammingDist received c<618572:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
      omega
     have hcard_ag:(Finset.univ.filter fun i:Idx=> c i=received i).card =
       2097152 - hammingDist received c:=by
@@ -218,10 +218,10 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
   (hbudget:mcaCap+listCap≤2^64)
   (hLine:LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ))
   (hList:ScalarListBound listCap):
-  ProtocolClaim 6453 radNum radDen where
+  ProtocolClaim 6454 radNum radDen where
  admissible:=B6410Radius.admissible
  reduction:=by
-  have hLsmall:(listCap+1)*listCap < Fintype.card Fld:=by
+  have hLsmall:(listCap+1)*listCap<Fintype.card Fld:=by
    rw [show Fintype.card Fld=2^(192:ℕ) from BF64.card_ext3]
    have hle:listCap≤2^64:=by omega
    nlinarith
@@ -277,4 +277,3 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
   rw [ToyProblem.Impl.IRS.certifiedGammaError,hr,hc]
   exact hred
  score:=B6410Radius.score
-end ProximityPrize.SubmissionBinaryLower.B6410Protocol

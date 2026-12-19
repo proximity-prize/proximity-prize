@@ -36,10 +36,10 @@ theorem tail_bill_boundZ50 (s J T H depth d:ℕ) (hT:H≤ T) (hJ:d≤ J):
  nlinarith only [nn]
 private theorem class_regular {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (cap:f.k i≤3):
   i∈regularSites f↔pointClass f i=1∨pointClass f i=3:=by
- interval_cases k:f.k i <;> by_cases ex:exceptional f i <;> simp [regularSites,pointClass,k,ex]
+ interval_cases k:f.k i<;>by_cases ex:exceptional f i<;>simp [regularSites,pointClass,k,ex]
 private theorem class_exceptional {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (cap:f.k i≤3):
   i∈exceptionalSites f↔pointClass f i=2∨pointClass f i=4:=by
- interval_cases k:f.k i <;> by_cases ex:exceptional f i <;> simp [exceptionalSites,pointClass,k,ex]
+ interval_cases k:f.k i<;>by_cases ex:exceptional f i<;>simp [exceptionalSites,pointClass,k,ex]
 private theorem class_tail_values {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
   (cap:f.k i≤3) (ex:i∈exceptionalSites f):
   (pointClass f i=2∧tailDegree f i=4)∨(pointClass f i=4∧tailDegree f i=1):=by
@@ -88,14 +88,14 @@ theorem native_debt_leZ50 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁
   obtain ⟨o,m,pri⟩:=classify_site p f i (cap i)
   unfold regularDebt primaryTest
   rw [ite_eq_left selection,m,pri,←o]
-  rcases selection with eq|eq <;> simp [eq,classOrder,T]
+  rcases selection with eq|eq<;>simp [eq,classOrder,T]
  have rZero (i:I) (hi:i∉R₀):regularDebt p q H (pointClass f i)=0:=by
   exact ite_eq_right (fun h=> hi ((class_regular f i (cap i)).mpr h))
  have eFee (i:I) (hi:i∈E₀):
    tailBillZ50 p.s (p.J+p.s) T H (missed p f i) (tailDegree f i)=tailDebtZ50 p q H (pointClass f i):=by
   obtain ⟨_,m,_⟩:=classify_site p f i (cap i)
   rcases class_tail_values f i (cap i) hi with ⟨a,b⟩|⟨a,b⟩ <;>
-   rw [←m,a,b] <;> simp [tailDebtZ50,classMiss,T]
+   rw [←m,a,b]<;>simp [tailDebtZ50,classMiss,T]
  have eZero (i:I) (hi:i∉E₀):tailDebtZ50 p q H (pointClass f i)=0:=by
   have off: ¬(pointClass f i=2∨pointClass f i=4):=
    fun h=> hi ((class_exceptional f i (cap i)).mpr h)
@@ -119,7 +119,7 @@ theorem native_debt_leZ50 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁
     apply Finset.sum_le_sum
     intro i _
     apply (tail_bill_boundZ50 p.s (p.J+p.s) T H _ _ hT
-     ((show tailDegree f i.val≤4 by unfold tailDegree;split_ifs <;> decide).trans Jroom)).trans
+     ((show tailDegree f i.val≤4 by unfold tailDegree;split_ifs<;>decide).trans Jroom)).trans
     rw [eFee i.val i.property]
    _ = ∑ i∈E₀,tailDebtZ50 p q H (pointClass f i):=
     Finset.sum_coe_sort E₀ (fun i:I=> tailDebtZ50 p q H (pointClass f i))
@@ -169,11 +169,11 @@ private theorem exterior_generic_power6419 {K₀:Type} [Field K₀] [CharP K₀ 
 theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀ 2]
   {I₀ R E:Type*} [Fintype I₀] [DecidableEq I₀] [Fintype R] [Fintype E]
   {w W WF s q T H J JB:ℕ}
-  (hw:1 < w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w - 1)≤ JB∨J+s≤ JB)
+  (hw:1<w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w - 1)≤ JB∨J+s≤ JB)
   (x:I₀ ↪ K₀) (y:I₀→K₀[X]) (reg:R→I₀) (ex:E→I₀)
   (regularSites:Finset I₀) (depth:ℕ)
   (k m b:I₀→ℕ) (br:R→ℕ) (be er:E→ℕ)
-  (cover: ∀ i∈regularSites, ∃ r,reg r=i∧br r=depth)
+  (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
   (mark: ∀ i,b i≠0 →
    (∃ r:R,reg r=i∧br r=b i)∨(∃ r:E,ex r=i∧be r=b i))
   (fc:KerDIdx w WF 1→K₀[X]) (F:ContactPoly (Polynomial K₀))
@@ -184,7 +184,7 @@ theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀
   (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
   (fdeg: ∀ j,(F.coeff j).natDegree≤5)
   (hirrK:Irreducible (liftCRat F))
-  (exactOrd: ∀ i, ∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
+  (exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
   (hy: ∀ i,(y i).natDegree≤ q)
   (d:K₀[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
   (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
@@ -198,7 +198,7 @@ theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀
   (wide:W=old+2*depthE*rho.natDegree)
   (jetFactor: ∀ u:Global K₀ w W s q T,(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J →
    exteriorTests2 F rho depthE J (T+s*H) u=0 →
-   spatialEmbed6411 (rho^(2*depthE)) ∣ resultant F (source q T u) 1 s)
+   spatialEmbed6411 (rho^(2*depthE))∣resultant F (source q T u) 1 s)
   (bad0: ∀j,evalXAt (F.coeff 1) (x (ex j))=0)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r:R,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
@@ -214,21 +214,19 @@ theorem interpolate_cleared_exterior6419Z50 {K₀:Type} [Field K₀] [CharP K₀
    weightedSupportDegree Q' w+2*depth*regularSites.card≤ old+s*(WF - (w - 1)) ∧
    (∀ i,resultantOrder (m i) (k i) s ≤
     lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-   ∀ z ∉ excluded, ∀ (P:K₀[X]) (fits:Finset I₀),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
+   ∀ z ∉ excluded,∀ (P:K₀[X]) (fits:Finset I₀),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     IsCoprime rho (((evalZContact F z).coeff 1).eval P) →
-    old < (∑ i,if i∈fits then 2*m i else 2*b i) →
+    old<(∑ i,if i∈fits then 2*m i else 2*b i) →
     BCHKSSubstitutionVanish.triEval Q' z P=0:=by
  obtain ⟨u,v,paid,proper,capG,primary,rtests,etests⟩:=
   interpolate_with_exterior_rows6411Z50 hw hs hH hJB x y hy k m reg ex br (fun r=> m (reg r)) be
    fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i=> (X:Fibre K₀)^er i) L₀ db hd hLne
    (fun i=> exterior_generic_power6419 (er i) (er5 i)) hL bad0 (exteriorTests2 F rho depthE J (T+s*H)) surplus
- have gs:=(source_bounds ((by decide:0 < 1).trans hw) u).2.1
+ have gs:=(source_bounds ((by decide:0<1).trans hw) u).2.1
  have bound:(resultant F (source q T u) 1 s).natDegree≤ J+4*s:=
   B6407GradedShear.native_resultant_cap (R:=K₀[X][X]) (F:=FractionRing K₀[X][X])
    (shearRatio d) F (source q T u) s J slope gs cap.le capG
  exact cleared_from_exterior6411 hw hs x y reg ex regularSites depth k m b br be er cover mark
   fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v rho pn away (2*depthE) old wide
   (jetFactor u capG paid) proper bound primary rtests L₀ exForm etests
-end ProximityPrize.SubmissionBinaryLower.B6419ExteriorBreaker
-end

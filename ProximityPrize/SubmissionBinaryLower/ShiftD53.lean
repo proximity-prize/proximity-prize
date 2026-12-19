@@ -14,7 +14,7 @@ variable [Infinite L]
 namespace Shift
 variable {p q:BiPoly L} {x:L} (s:Shift p q x 0)
 theorem dshift53 (g:Curve L) (gf:g.f=shiftBi x 0 p) (gh:g.h=shiftBi x 0 q) (r:ℕ):
-  creditD53 x r (q.coeff 4) (q.coeff 2) (p.coeff 2) = creditD53 0 r g.a g.b g.v := by
+  creditD53 x r (q.coeff 4) (q.coeff 2) (p.coeff 2)=creditD53 0 r g.a g.b g.v:=by
  have shift (h:BiPoly L) (i:ℕ):(shiftBi x 0 h).coeff i=taylor x (h.coeff i):=by
   simp [shiftBi,taylor_apply,add_comm]
  have h4:=shift q 4
@@ -47,6 +47,3 @@ theorem baseD53 (B:ℕ) (big:25≤(resultant p q 5 4).rootMultiplicity x):
  rw [map_zero,sub_zero] at r
  rw [←r,←u]
  exact f t
-end Shift
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

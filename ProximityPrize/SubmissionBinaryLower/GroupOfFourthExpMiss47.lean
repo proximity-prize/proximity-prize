@@ -41,8 +41,8 @@ set_option maxHeartbeats 42000000
 theorem g_billed48 (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
    1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(B6407H16Total.nativeExceptional D:ℤ) < 281121000000):
-  D.n0+D.n1+D.n3≤20000 ∧
+   29000*(B6407H16Total.nativeExceptional D:ℤ)<281706000000):
+  D.n0+D.n1+D.n3≤22832 ∧
   ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad⟩:=unpaid
  by_cases zero:A.secondPhi B=0
@@ -70,11 +70,11 @@ theorem g_billed48 (unpaid:GInput47 s)
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₂ ⊢
    linarith only [h₂]
-  ·right;right;right;right;right;right;right;right;right;right
+  ·right;right;right;right;right;right;right;right;right;right;left
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₃ ⊢
    linarith only [h₃]
- obtain ⟨core,ar⟩:=core_leading48 input zero short39 tight42 no
+ obtain ⟨core,ar⟩:=core_leading48 input zero short39 (fun h=>bad (cross54 D h)) tight42 no
  have de:=core.Area ar
  have db:=core.Dense ar
  simp only [terminalCoordinates] at de db
@@ -120,7 +120,7 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
    1109437*(D.n3:ℤ)-74473*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(B6407H16Total.nativeExceptional D:ℤ) < 281121000000):Area D:=by
+   29000*(B6407H16Total.nativeExceptional D:ℤ)<281706000000):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.bound
  obtain ⟨en,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
  refine ⟨l,r,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩,by unfold H;omega⟩
@@ -136,7 +136,7 @@ theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
  have lo:=D.hWF_lo
  unfold cost at high short
  norm_num [wY] at high lo short
- have en:D.n0+D.n1+D.n3≤24350:=by omega
+ have en:D.n0+D.n1+D.n3≤28150:=by omega
  exact ⟨l,by omega,en,by unfold H;omega,⟨Or.inr (by omega),by unfold H;omega⟩,by unfold H;omega⟩
 end
 section
@@ -332,7 +332,7 @@ theorem tower (B:ℕ) (P:L[X]) (m:ℕ) (pos:0< m) (le:m≤2*(B+1)):
  | zero=>
   refine ⟨(P,m),rfl,le,?_,pos,?_⟩
   ·change m^2+_=_
-   interval_cases m <;> decide
+   interval_cases m<;>decide
   ·intro p h
    change C ((X:L[X])^m)∣p.comp (C P+C ((X:L[X])^1)*X)
    rw [pow_one]
@@ -341,7 +341,7 @@ theorem tower (B:ℕ) (P:L[X]) (m:ℕ) (pos:0< m) (le:m≤2*(B+1)):
   by_cases sm:m≤2
   ·refine ⟨(P,m,[]),rfl,sm,?_,⟨pos,by simp,by simp,by simp⟩,?_⟩
    ·change m^2+0+_=_
-    interval_cases m <;> decide
+    interval_cases m<;>decide
    intro p h
    obtain ⟨q,x⟩:=h.small sm
    exact ⟨q,x,by simp⟩
@@ -370,7 +370,7 @@ theorem key_iff (P Q:L[X]) (n:ℕ):
  exact e.trans (List.get_ofFn (fun j:Fin n=>P.coeff j.val) i).symm
 theorem rope (P:L[X]) (n:ℕ):
   ∃E:List (Event L),E.Pairwise (fun a b=>a.1≠b.1) ∧
-  (∀e∈E,0< e.2 ∧ ∃j,0< j∧j≤(n+1)/2∧e.1=key P j) ∧
+  (∀e∈E,0< e.2∧∃j,0< j∧j≤(n+1)/2∧e.1=key P j) ∧
   eventCost E+n%2=2*n ∧
   (∀Q:L[X],X^((n+1)/2)∣Q-P→ eventReward E Q=n) ∧
   (∀Q:L[X],Q.eval 0≠P.eval 0→ eventReward E Q=0):=by
@@ -466,12 +466,12 @@ structure Site (f h:BiPoly L) where
  dd:d.derivative=0
  fr:residue f≠0
  rn:resultant f h 5 4≠0
- ex: ¬OrdinaryOrder f 5 ∨ ¬OrdinaryOrder h 5
+ ex: ¬OrdinaryOrder f 5∨¬OrdinaryOrder h 5
 theorem site (f h:BiPoly L) (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultant f h 5 4≠0)
   (hr:residue h=0) (fr:residue f≠0)
   (fo:OrdinaryOrder f 3) (ho:OrdinaryOrder h 3)
   (ko:OrdinaryOrder (corrected f h) 5)
-  (ex:¬OrdinaryOrder f 5 ∨ ¬OrdinaryOrder h 5)
+  (ex:¬OrdinaryOrder f 5∨¬OrdinaryOrder h 5)
   (he:∀j,j%2=1→ h.coeff j=0)
   (fe:∀j,f.coeff (2*j+1)=(h.coeff (2*j)).derivative)
   (ec:∀j,(f.coeff (2*j)).derivative=0):
@@ -500,9 +500,9 @@ theorem site (f h:BiPoly L) (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultan
   intro j
   rw [coeff_add,coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,coeff_C]
   by_cases h4:j≤4
-  ·interval_cases j <;> norm_num [ha,hb,hc0,he 1 (by decide),he 3 (by decide)]
+  ·interval_cases j<;>norm_num [ha,hb,hc0,he 1 (by decide),he 3 (by decide)]
   rw [coeff_eq_zero_of_natDegree_lt (by omega:h.natDegree< j)]
-  split_ifs <;> first | omega | simp
+  split_ifs<;>first | omega | simp
  apply Polynomial.ext
  intro j
  rw [coeff_add,coeff_add,coeff_add,coeff_add,coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,
@@ -511,7 +511,7 @@ theorem site (f h:BiPoly L) (fc:f.natDegree≤5) (hc:h.natDegree=4) (rn:resultan
  have F3:f.coeff 3=(X*b).derivative:=(fe 1).trans (congrArg derivative hb)
  have F5:f.coeff 5=(X*a).derivative:=(fe 2).trans (congrArg derivative ha)
  by_cases h5:j≤5
- ·interval_cases j <;> norm_num [ha,hb,hc0,hg,he2,F1,F3,F5,coeff_C]
+ ·interval_cases j<;>norm_num [ha,hb,hc0,hg,he2,F1,F3,F5,coeff_C]
  rw [coeff_eq_zero_of_natDegree_lt (by omega:f.natDegree< j)]
  simp [show 1≠j by omega,show j≠0 by omega,show j≠2 by omega,show j≠3 by omega,
   show j≠4 by omega,show j≠5 by omega]
@@ -871,7 +871,7 @@ theorem boost {f h:BiPoly L} {N:ℕ} {e:Deck L} (o:Off N f h e) (w:ℕ) (hw:9000
     obtain ⟨v,hv,vw⟩:=wt k hk
     have vpos:0< v:=t.tree.entries_pos t.adm _ hv
     rw [if_neg no,if_neg no,vw]
-    split_ifs <;> omega))
+    split_ifs<;>omega))
    simp only [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_ite_eq,if_pos top] at z
    exact z
   have rr:=(r P).1
@@ -977,8 +977,3 @@ theorem simple (B:ℕ) (d:s.d.eval 0≠0):
  obtain ⟨r,j⟩:=p P hu
  rw [(s.hsol sol).2.2,ord_unit e0,r,j]
  norm_num
-end Site
-end Exception47
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

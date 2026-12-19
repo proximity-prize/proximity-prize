@@ -30,10 +30,10 @@ theorem sweep49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (hC:0≤ C0) (hAA:0≤ AA) (hW:U≤ W)
   (hQ:0≤ Q) (nn:0≤ρ)
   (rb:8*(n.determinantRoot-2*db-dt)-4*(n.secondNumerator-n.firstDirection+db)+n.leading-34-31*kind.lowAllowance≤ρ)
-  (mid:MidTicket52 kind n db dt (ρ+8*dt)) (hZ:0 ≤ lev52)
+  (mid:MidTicket52 kind n db dt (ρ+8*dt)) (hZ:0≤lev52)
   (pay:∀ {i b v k t y w a G c bck τ:ℤ},
     EvenReal48 P i b v k t y w a G c→0≤ bck→8*k-4*w-34-31*i≤ bck →
-     0 ≤ τ → MidBill52 i k t w a y G (bck+8*τ) →
+     0≤τ → MidBill52 i k t w a y G (bck+8*τ) →
      V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+JT*(if 0< G then y else 0)+Q*(bck+lev52*τ)):
   2*(V*kind.threeCredit-A0*kind.lowAllowance+A1*bc)+
    2*(2*D0+U+W)*db+(2*D0+3*U-W)*dt ≤
@@ -61,4 +61,3 @@ theorem sweep49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have aa:=mul_le_mul_of_nonneg_left (show n.leading-4*d+2*(d%2)-(n.leading-4*d+2*(d%2))%2≤ n.leading-n.leading%2 by
   have:=h.pos;omega) hAA
  linarith only [z,ss,aa]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

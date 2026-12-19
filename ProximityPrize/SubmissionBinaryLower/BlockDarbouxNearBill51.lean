@@ -146,7 +146,7 @@ theorem Layer.extra51 [Infinite L] (S:Finset (g.Sect B))
      by_contra! h
      exact s.two t (show 0< j+1 by omega) ex (act s hs) (act t ht) u
       (Layer.sibling S inj a hs hu h.1.symm) (Layer.sibling S inj a ht hu h.2.symm) (act u hu)
-    rintro (rfl|rfl) <;> assumption
+    rintro (rfl|rfl)<;>assumption
    rw [pair,Finset.sum_pair stn]
    have act1:=s.active t (show 0< j+1 by omega) ex (act s hs) (act t ht)
    have act2:=t.active s (show 0< j+1 by omega) (by rwa [add_comm]) (act t ht) (act s hs)
@@ -365,7 +365,7 @@ theorem simple51 [Infinite L]:
  ·have vert:(∑s∈p.S 0,(s.m 0:ℝ))≤5:=by
    have h:(∑s∈p.S 0,s.m 0)≤5:=by
     have u:=Sect.head_sum p.hp (p.S 0) (p.row 0).inj
-    unfold firstCap at u;split_ifs at u <;> omega
+    unfold firstCap at u;split_ifs at u<;>omega
    exact_mod_cast h
   have root (i:Fin 4):(∑j∈Finset.range B,pay51 1 j*p.root m (f.θ i) j)≤5*f.F i:=by
    obtain ⟨t,_,_,bound⟩:=p.best51 f 1 i active
@@ -378,7 +378,7 @@ theorem simple51 [Infinite L]:
   have t:(∑j∈Finset.range B,pay51 1 j*p.E j)≤5*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ):=by
    rw [f.many]
    unfold Factors.F at q
-   split_ifs at h <;> linarith [f.zero]
+   split_ifs at h<;>linarith [f.zero]
   unfold E at t
   exact_mod_cast t
  have empty (j:ℕ) (hj:j∈Finset.range B):p.S j=∅:=by
@@ -535,7 +535,7 @@ theorem tame51 (q:s.marked51) (i:Fin 4) (x:ℝ) (xq:x=m.dist s.P (f.θ i)) (lo:0
  rcases lo.eq_or_lt with rfl|a
  ·linarith [f.F_nn i]
  have h:(4:ℝ)≤(max 4 (s.M 2):ℕ):=by exact_mod_cast (le_max_left 4 (s.M 2))
- refine f.rise51 s i q (by rwa [←xq]) _ ?_ ?_ ?_ ?_ ?_ <;> rw [←xq] <;> linarith
+ refine f.rise51 s i q (by rwa [←xq]) _ ?_ ?_ ?_ ?_ ?_<;>rw [←xq]<;>linarith
 theorem middle51 (q:s.marked51) (i:Fin 4) (x:ℝ) (xq:x=m.dist s.P (f.θ i)) (lo:1≤ x)
   (hi:x≤2):4+(s.m 1:ℝ)*(x-1)≤ f.F i:=by
  have a:0< m.dist s.P (f.θ i):=by linarith
@@ -552,7 +552,7 @@ theorem middle51 (q:s.marked51) (i:Fin 4) (x:ℝ) (xq:x=m.dist s.P (f.θ i)) (lo
   have g:(5:ℝ)≤(max 4 (s.M 2):ℕ):=by exact_mod_cast (show 5≤ max 4 (s.M 2) by omega)
   linarith
  have v:5+(s.m 1:ℝ)*(x-1)≤1+f.F i:=by
-  refine f.rise51 s i q a _ ?_ ?_ ?_ ?_ ?_ <;> rw [←xq] <;> linarith
+  refine f.rise51 s i q a _ ?_ ?_ ?_ ?_ ?_<;>rw [←xq]<;>linarith
  linarith
 end
 section
@@ -570,11 +570,11 @@ theorem save51 (hp:g.Prim) (i:Fin 4) (q:s.marked51):
    | succ n le ih=>
     unfold Curve.Sect.wfee51 at *
     rw [Finset.sum_range_succ,Finset.sum_range_succ,ih]
-    rw [Curve.Forest.pay51,Curve.Forest.pay51,ite_eq_right (by omega: ¬ n < 1),ite_eq_right (by omega: ¬ n < 2)]
+    rw [Curve.Forest.pay51,Curve.Forest.pay51,ite_eq_right (by omega: ¬ n<1),ite_eq_right (by omega: ¬ n<2)]
     ring
   exact step B B2
  rw [bonus,add_right_comm]
- apply add_le_add <;> try exact le_rfl
+ apply add_le_add<;>try exact le_rfl
  apply (add_le_add (s.weighted51 hp 2 B z) le_rfl).trans
  rw [Nat.cast_ofNat]
  rcases le_total z 1 with lo|hi
@@ -598,8 +598,3 @@ theorem save51 (hp:g.Prim) (i:Fin 4) (q:s.marked51):
  have v:max 0 (min (B:ℝ) z-2)≤ z-2:=max_le (by linarith) (sub_le_sub_right lt _)
  have h:s.fee B z+z-1≤ f.F i:=f.gain s i (by change 0< z;linarith)
  linarith
-end
-end Factors
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end
-end

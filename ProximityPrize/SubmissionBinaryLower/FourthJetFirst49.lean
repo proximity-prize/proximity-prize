@@ -66,7 +66,3 @@ theorem first_f:(X-C (s.P.eval 0))^s.m 0∣residue g.f:=by
    ·exact at_zero (cutB _ B).deriv (by change s.M 1≤ b g B-1+3;omega)
   ·exact at_zero (cutB _ B) (by change s.M 1≤ s.e+4;omega)
  ·exact at_zero (cutB _ B).deriv (by change s.M 1≤ a g B-1+5;omega)
-end Sect
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

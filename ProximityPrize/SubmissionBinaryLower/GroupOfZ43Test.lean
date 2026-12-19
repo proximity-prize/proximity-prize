@@ -25,7 +25,7 @@ must have precisely the order of the second, even if a cancellation
 elsewhere made the order of the full right hand side large. -/
 theorem z43_second {F:Type*} [Field F] [CharP F 2] (x:F) (A B D:F[X])
   (An:A≠0) (eq:A=B+D)
-  (lt:A.rootMultiplicity x < B.rootMultiplicity x):
+  (lt:A.rootMultiplicity x<B.rootMultiplicity x):
   D≠0∧A.rootMultiplicity x=D.rootMultiplicity x:=by
  have eq2:D=A+B:=by
   rw [eq,add_comm B,add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -41,7 +41,7 @@ theorem z43_second {F:Type*} [Field F] [CharP F 2] (x:F) (A B D:F[X])
 theorem z43_fourth {F:Type*} [Field F] [CharP F 2] (x μ:F) (a c d v W M:F[X])
   (hn:μ≠0) (an:a≠0) (cn:c≠0) (dn:d≠0) (wn:W≠0) (mn:M≠0)
   (eq:C μ*(a*c*d^4)=W*M*d^4+C μ*(a^2*v^4))
-  (lt:a.rootMultiplicity x+c.rootMultiplicity x < W.rootMultiplicity x+M.rootMultiplicity x):
+  (lt:a.rootMultiplicity x+c.rootMultiplicity x<W.rootMultiplicity x+M.rootMultiplicity x):
   (c.rootMultiplicity x) % 4=(a.rootMultiplicity x) % 4:=by
  have hn':=C_ne_zero.mpr hn
  have n4:d^4≠0:=pow_ne_zero 4 dn
@@ -80,7 +80,7 @@ theorem z43_poly_ord {F:Type*} [Field F] (s:Finset F) (x:F):
   ·simp [he,ha]
   ·simp [he]
 theorem z43_dvd {F:Type*} [Field F] [IsAlgClosed F] {p q:F[X]} (pn:p≠0)
-  (qn:q≠0) (hh: ∀ x:F,p.rootMultiplicity x≤q.rootMultiplicity x):p ∣ q:=by
+  (qn:q≠0) (hh: ∀ x:F,p.rootMultiplicity x≤q.rootMultiplicity x):p∣q:=by
  apply ((IsAlgClosed.splits p).dvd_iff_roots_le_roots pn qn).mpr
  rw [Multiset.le_iff_count]
  intro x
@@ -111,15 +111,15 @@ end
 section
 /-- Local arithmetic at a simple k=1 root outside the residual factor. -/
 def z43clean (A m:ℕ):Prop:=
- 0 < A ∧ ∃ w:ℕ,A≤w∧m+2*A+2=5*w ∧
-  w % 4=(2*A+2) % 4∧(A < w→A % 4=1)
+ 0<A∧∃ w:ℕ,A≤w∧m+2*A+2=5*w ∧
+  w % 4=(2*A+2) % 4∧(A<w→A % 4=1)
 /-- Local arithmetic outside the roots of the k=1 and residual factors. -/
 def z43other (A m:ℕ):Prop:=
- m≤3*A∨(4 ∣ A ∧ ∃ q:ℕ,m=3*A+20*q)
-theorem z43_clean_32 (A m:ℕ) (h:z43clean A m) (dv:32 ∣ m):64≤m:=by
+ m≤3*A∨(4∣A∧∃ q:ℕ,m=3*A+20*q)
+theorem z43_clean_32 (A m:ℕ) (h:z43clean A m) (dv:32∣m):64≤m:=by
  obtain ⟨_,w,_,_,_,_⟩:=h
  omega
-theorem z43_clean_64 (A m:ℕ) (h:z43clean A m) (dv:64 ∣ m):464≤3*m+16*A:=by
+theorem z43_clean_64 (A m:ℕ) (h:z43clean A m) (dv:64∣m):464≤3*m+16*A:=by
  obtain ⟨_,w,_,_,_,_⟩:=h
  by_cases h64:m=64
  ·have hb:17≤A:=by omega
@@ -128,25 +128,41 @@ theorem z43_clean_64 (A m:ℕ) (h:z43clean A m) (dv:64 ∣ m):464≤3*m+16*A:=by
  ·have hb:5≤A:=by omega
   omega
  omega
-theorem z43_exterior_loss (A m k r:ℕ) (h:z43other A m) (hk:k < 5)
-  (dv:2^k ∣ m) (loss:m≤r+2^k):4*m≤12*A+5*r:=by
+theorem retain54 {F:Type*} [Field F] [CharP F 2]
+  (x:F) (J D:F[X]) (k i:ℕ) (lt:i<2^k) (ord:J.rootMultiplicity x=2^k)
+  (nr:hasseD i J D≠0):2^k≤(hasseD i J D).rootMultiplicity x:=by
+ obtain ⟨q,hq⟩:=pow_rootMultiplicity_dvd J x
+ rw [ord] at hq
+ apply (le_rootMultiplicity_iff nr).mpr
+ unfold hasseD
+ rw [hq,order43_frob _ _ k _ lt.le,ite_eq_right lt.ne,add_zero]
+ exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_right _ _) _) (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
+theorem z43_exterior_loss (A m k r:ℕ) (h:z43other A m) (hk:k<5)
+  (dv:2^k∣m) (loss:m≤r+2^k) (ret:k=4→m=32→32≤r):12*m≤32*A+15*r:=by
  rcases h with hu | ⟨ha,q,hq⟩
+ ·interval_cases k<;>norm_num at dv loss<;>omega
+ by_cases md:m=32
+ ·by_cases hd:k=4
+  ·have h:=ret hd md;omega
+  interval_cases k<;>norm_num at dv loss<;>omega
+ have cut:2^k≤16:=Nat.pow_le_pow_right (by decide:(0:ℕ)<2) (show k≤4 by omega)
+ by_cases high:8≤A
  ·omega
- have hk':2^k≤16:=Nat.pow_le_pow_right (by decide) (show k≤4 by omega)
- by_cases z:A=0
- ·interval_cases k <;> norm_num at dv loss <;> omega
- ·omega
-/-- Only use the first nonzero test. The vanishing tests of lower order
-force divisibility at unit roots by precisely the needed power of two. -/
+ have alt:A=0∨A=4:=by omega
+ rcases alt with eq|eq
+ ·interval_cases k<;>norm_num at dv loss<;>omega
+ by_cases hq:q=0
+ ·interval_cases k<;>norm_num at dv loss<;>omega
+ omega
 theorem z43_loc {F:Type*} [Field F] [CharP F 2]
   (x:F) (J D₀:F[X]) (k A e:ℕ) (p:Prop) [Decidable p]
-  (jn:J≠0) (hk:k < 5) (lt: ∀ i,i < k→hasseD (2^i) J D₀=0)
+  (jn:J≠0) (hk:k<5) (lt: ∀ i,i<k→hasseD (2^i) J D₀=0)
   (nr:hasseD (2^k) J D₀≠0)
   (good:p→z43clean A (J.rootMultiplicity x))
   (other: ¬p→e=0→z43other A (J.rootMultiplicity x))
-  (unit:e=0→0 < J.rootMultiplicity x→D₀.eval x≠0):
-  4*(J.rootMultiplicity x)≤12*A+(if p then 52 else 0) +
-   64*e+5*((hasseD (2^k) J D₀).rootMultiplicity x):=by
+  (unit:e=0→0<J.rootMultiplicity x→D₀.eval x≠0):
+  12*(J.rootMultiplicity x)≤32*A+(if p then 160 else 0) +
+   192*e+15*((hasseD (2^k) J D₀).rootMultiplicity x):=by
  have loss:=order43_R x J D₀ _ nr
  have hk':2^k≤16:=Nat.pow_le_pow_right (by decide) (show k≤4 by omega)
  by_cases he:e=0
@@ -154,22 +170,26 @@ theorem z43_loc {F:Type*} [Field F] [CharP F 2]
   ·have hA:=(good hp).1
    rw [ite_eq_left hp]
    omega
-  ·by_cases hz:0 < J.rootMultiplicity x
+  ·by_cases hz:0<J.rootMultiplicity x
    ·have d:=order43_div x J D₀ jn (unit he hz) k lt
-    have h:=z43_exterior_loss A _ k _ (other hp he) hk d loss
+    have ret:k=4→J.rootMultiplicity x=32→32≤(hasseD (2^k) J D₀).rootMultiplicity x:=by
+     intro eq mm
+     subst k
+     exact retain54 x J D₀ 5 16 (by decide) mm nr
+    have h:=z43_exterior_loss A _ k _ (other hp he) hk d loss ret
     omega
    ·omega
  ·omega
 theorem z43_unit1 {F:Type*} [Field F] (p:F[X]) (x:F)
   (hp:p≠0) (h1:p.rootMultiplicity x=1):
   p.derivative.eval x≠0:=by
- have hdvd:(X - C x)^1 ∣ p:=h1 ▸ pow_rootMultiplicity_dvd p x
+ have hdvd:(X - C x)^1∣p:=h1 ▸ pow_rootMultiplicity_dvd p x
  rw [pow_one] at hdvd
  rcases hdvd with ⟨q,hq⟩
  have hqn:q.eval x≠0:=by
   intro hqz
-  have hqdvd:X - C x ∣ q:=dvd_iff_isRoot.mpr hqz
-  have h2:(X - C x)^2 ∣ p:=by
+  have hqdvd:X - C x∣q:=dvd_iff_isRoot.mpr hqz
+  have h2:(X - C x)^2∣p:=by
    rw [hq,sq]
    exact mul_dvd_mul_left _ hqdvd
   have hle:=(Polynomial.le_rootMultiplicity_iff hp).mpr h2
@@ -179,6 +199,3 @@ theorem z43_unit1 {F:Type*} [Field F] (p:F[X]) (x:F)
    eval_add,eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul,add_zero]
   exact hqn
  exact hev
-end
-end ProximityPrize.SubmissionBinaryLower.B6443Zero
-end

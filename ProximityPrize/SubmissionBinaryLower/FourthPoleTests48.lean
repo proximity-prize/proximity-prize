@@ -50,6 +50,3 @@ theorem horizontal [Fintype K] (D j m n:ℕ) (a L:K[X])
   ((g.jet_degree D j u m P pm).trans_lt capacity) ?_
  ext i
  exact congrFun zero (⟨u,hu⟩,i)
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

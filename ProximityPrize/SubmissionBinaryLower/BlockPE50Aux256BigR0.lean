@@ -15,8 +15,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:32≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -80,7 +80,7 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
   have hiH:H≤32:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -108,8 +108,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -131,7 +131,7 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -140,7 +140,7 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -166,8 +166,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-16491060*a+14389404*y+1897176*H+24340716*e-31877820*v+69892272*i-34945560*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -176,8 +176,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤586134*a+545654*y+4736266*H+4056786*e-866778*v+8314068*i-4712712*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -186,8 +186,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -207,8 +207,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold s at cutUM5
     linarith
    ·have modH:(y+64)%3=0:=by clear * - yi h range;omega
@@ -219,8 +219,8 @@ theorem Point39.validPE50Aux32MidR0:Valid43 32 auxSpecE45 ⟨370516,370516,87569
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold y at cutWM1
     linarith
    ·linarith
@@ -248,8 +248,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:64≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -313,7 +313,7 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
   have hiH:H≤64:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -341,8 +341,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -364,7 +364,7 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -373,7 +373,7 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -399,8 +399,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-523188*a+470988*y+96354*H-889200*e-1421856*v+1581768*i-691956*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -409,8 +409,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤24024*a+16708*y+211586*H-148200*e-88680*v+152406*i-78252*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -419,8 +419,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -439,7 +439,7 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
      ·omega
      all_goals
-      rcases numA4 ha with av|av|av|av|av <;> omega
+      rcases numA4 ha with av|av|av|av|av<;>omega
     unfold s at cutUM5
     linarith
    ·have modH:(y+128)%3=0:=by clear * - yi h range;omega
@@ -451,8 +451,8 @@ theorem Point39.validPE50Aux64BigR0:Valid43 64 auxSpecE45 ⟨12358,12358,2175,11
       have:7≤ y:=by omega
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold y at cutWM1
     linarith
    ·linarith
@@ -480,8 +480,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:128≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -545,7 +545,7 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
   have hiH:H≤128:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -573,8 +573,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -596,7 +596,7 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -605,7 +605,7 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -631,8 +631,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-530640*a+473472*y+86454*H+358848*e-1778400*v+3295980*i-1946592*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -641,8 +641,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤22782*a+17122*y+204698*H+59808*e-148104*v+438108*i-287358*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -651,8 +651,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -670,8 +670,8 @@ theorem Point39.validPE50Aux128MidR2:Valid43 128 auxSpecE45 ⟨12358,12358,2382,
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold y at cutWM1
     linarith
    ·linarith
@@ -699,8 +699,8 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:128≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -764,7 +764,7 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
   have hiH:H≤128:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -788,8 +788,8 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -811,7 +811,7 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -820,7 +820,7 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -846,8 +846,8 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-523188*a+470988*y+7200*H-889200*e-1778400*v+3296088*i-1946664*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -856,8 +856,8 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤24024*a+16708*y+211586*H-148200*e-148104*v+438126*i-287370*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -866,8 +866,8 @@ theorem Point39.validPE50Aux128BigR1:Valid43 128 auxSpecE45 ⟨12358,12358,2175,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -903,8 +903,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:128≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -968,7 +968,7 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
   have hiH:H≤128:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -996,8 +996,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -1019,7 +1019,7 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -1028,7 +1028,7 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -1054,8 +1054,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-526644*a+472140*y+4392*H-889200*e-1062576*v+2054628*i-1164852*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -1064,8 +1064,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤23448*a+16900*y+205274*H-148200*e-28800*v+231216*i-157068*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -1074,8 +1074,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -1095,8 +1095,8 @@ theorem Point39.validPE50Aux128BigR2:Valid43 128 auxSpecE45 ⟨12358,12358,2271,
      ·have:=va vv
       omega
      by_cases ii:i=1
-     ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold s at cutUM5
     linarith
    ·linarith
@@ -1125,8 +1125,8 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
   simp only [Point39.Zero,auxSpecE45,zero_mul] at cost
   clear hsp
   have zlo:256≤H:=by clear * - range;omega
-  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1 <;> omega
-  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1 <;> omega
+  have vre:e+2*v≤r:=by clear * - hr hp he hv hv3 hi;by_cases h:v=1<;>omega
+  have vrw:e+2*v-i≤r-w:=by clear * - hi hv hw hv3 gap he;by_cases h:v=1<;>omega
   have vk:2*v-i≤K:=by clear * - hi hK hv hv1 hv3;omega
   have vw:v-i≤K+w:=by
    clear * - hi hK hn hv hv3 vk
@@ -1190,7 +1190,7 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
   have hiH:H≤256:=by clear * - range;omega
   rcases hcase with h|h
   ·linarith
-  ·rcases parity with pa|pa|pa <;> linarith
+  ·rcases parity with pa|pa|pa<;>linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -1218,8 +1218,8 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> linarith
-   ·rcases hM with hm|hm <;> linarith
+   ·rcases hM with hm|hm<;>linarith
+   ·rcases hM with hm|hm<;>linarith
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -1241,7 +1241,7 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -1250,7 +1250,7 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     linarith
    ·linarith
@@ -1276,8 +1276,8 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-1585944*a+1418568*y+7428*H-2667600*e-4252464*v+4745700*i-2075904*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -1286,8 +1286,8 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   rcases numA7 ha with av|av|av|av|av|av|av|av <;> by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤69396*a+51028*y+608390*H-444600*e-263784*v+457230*i-234744*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -1296,8 +1296,8 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -1316,7 +1316,7 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
      ·omega
      all_goals
-      rcases numA4 ha with av|av|av|av|av <;> omega
+      rcases numA4 ha with av|av|av|av|av<;>omega
     unfold s at cutUM5
     linarith
    ·linarith
@@ -1334,6 +1334,3 @@ theorem Point39.validPE50Aux256BigR0:Valid43 256 auxSpecE45 ⟨37080,37080,6974,
   ·have vm:=hmt (by linarith)
    by_cases lg:G≤5*H
    all_goals linarith
-end
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end

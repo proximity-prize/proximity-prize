@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushQuota51
+import ProximityPrize.SubmissionBinaryLower.DarbouxOrder53
 set_option Elab.async false
 section
 set_option maxHeartbeats 580000
@@ -100,7 +100,7 @@ theorem valPeak {I:Type} [Fintype I] {α:L} {a b c:L[X]} (src:h=C a*X^4+C b*X^2+
   (tag:I→ Prop) (val:I→ FractionRing L[X]) (k:I→ℕ)
   (hy:∀i,tag i→ high 0 (val i)∧high 1 (val i+φ (C α)))
   (ord:∀i,tag i→ high (k i) (V(val i) h)):
-  ∃T:L[X],T.eval 0=α ∧ ∀i,tag i→ high (k i+1) ((val i+φ T)^4):=by
+  ∃T:L[X],T.eval 0=α∧∀i,tag i→ high (k i+1) ((val i+φ T)^4):=by
   let s:=Finset.univ.filter tag
   by_cases sn:s.Nonempty
   ·obtain ⟨i,hi,top⟩:=Finset.exists_max_image s k sn
@@ -483,13 +483,14 @@ theorem Bench.quote [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
   scope h B e P Q a p g z≤
-   (if 0< d₀ then 2 else 0)+(if X^2∣A₂∧X^4∣h.eval (C x) then debt d₀ else 0):=by
+   (if 0< d₀ then tagFee e else 0)+(if X^2∣A₂∧X^4∣h.eval (C x) then
+      debt d₀ (X^(d₀+2)∣A₂∧X^(d₀+4)∣h.eval (C x)) else 0):=by
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
   rw [v.eq];simpa using pow_rootMultiplicity_dvd (form h 4 (P i) (Q i)) (0:L)
  have div(l:0< d₀):C X∣h:=by
   rw [fac,map_pow]
   exact dvd_mul_of_dvd_left (dvd_pow_self _ l.ne') _
- refine v.settle hz fac pr paint ?_ ?_ src ?_
+ refine v.settle hz fac pr paint ?_ ?_ src ?_ ?_
  ·intro l zero α
   obtain ⟨A,_,deg,pay⟩:=verticalFix N α P Q a v.hd.le fd v.bd v.room v.qn v.pq
    y ye slo recov (div l) rk kh
@@ -501,6 +502,9 @@ theorem Bench.quote [Infinite L] {I:Type} [Fintype I] [Nonempty I]
     y ye slo recov (div l) rk kh
   exact thickFix N x P Q a v.hd.le fd v.bd v.room v.qn v.pq
    y ye slo recov (by omega) rk kh
+ ·intro m h0
+  have ph:h.map (evalRingHom 0)≠0:=by simpa only [fac,h0,pow_zero,map_one,one_mul] using pr
+  exact slopeFan54 N src m.1 m.2 ph fd v.hd.le v.pq ye slo v.hit
  ·intro m
   exact regularFix N x P Q a v.hd.le fd v.bd v.room v.qn v.pq
    y ye slo recov src b0 h0 m rk kh (by omega)
@@ -596,37 +600,38 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 6300
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-theorem price520 (t n m v b z i u J tags hG e G j budget:ℝ)
+theorem price520 (t n m v b z i u J tags hG e G j budget limit width:ℝ)
+  (du:u≤b) (eqw:width+limit=b+z) (ll:0≤limit)
   (tl:0≤ t) (nl:0≤ n) (ml:0≤ m) (il:0≤ i) (jl:0≤ J) (bl:0≤ b) (zl:0≤ z) (hl:0≤ hG)
   (el:e=13∨e=14∨e=15) (gl:0≤ G)
   (ge:13< e→ e*(1048575+i)≤ j)
   (jhi:j+1≤2*G+3*(4*(1048575+i)+t)+(1048575+i))
-  (a:92720*t+173479*n+121444*m+2000*tags+116070*J <
-     28161803400+80000*hG+148000*v+26333*b+77333*z+89726*i)
-  (c:99716*t+173479*n+121444*m+2000*tags+116070*J <
-     30257515300+80000*hG+148000*v+26333*b+77333*z+91725*i)
-  (be:budget≤48*(u+z)+160*i+13*z+16*b+
-     16*(7*t-2097166+8*(n+m)-11*v-(12*b+3*u+18*z+18*i+5*hG)-5*J)+2*tags+28*v)
+  (a:76970*t+155479*n+100694*m+2000*tags+9417*b+127320*J <
+     23435337146+68750*hG+123250*v+149666*limit+36833*z+49226*i)
+  (c:83966*t+155479*n+100694*m+1000*tags+9417*b+127320*J <
+     25531049102+68750*hG+123250*v+149666*limit+36833*z+51225*i)
+  (be:budget≤48*(u+z)+160*i+13*z+18*b+
+     55/4*(7*t-2097166+8*(n+m)-11*v-(12*b+3*u+18*z+18*i+5*hG)-5*J)+(if e=13 then 2 else 1)*tags+28*v)
   (pay:∀q:ℝ,q=369/50 →
   let w:=1048575+i
   let H:=4*w+t
-  let r:=b+z
-  6*q*(H+4*r+(q*1413/2000-3)*(1478661-n-2*J))-3*q^2*(w+2*r) ≤
-   budget+46*m-(29-3*(q*1413/2000)^2)*(2097152-n-m)-
+  let r:=width
+  6*q*(H+4*r+(q*1413/2000-3)*(1478581-n-2*J))-3*q^2*(w+2*r) ≤
+   budget+173/4*m-(29-3*(q*1413/2000)^2)*(2097152-n-m)-
     (38/3+4*q*(1-1413/2000)-2*e/3)*G+(e*H+4*j-4*e*w)+1600+G/5000):
   False:=by
-  rcases el with eq|eq|eq <;> subst e
+  rcases el with eq|eq|eq<;>subst e
   ·have w:=pay _ rfl
-   norm_num at w
-   linarith only [w,a,be,jhi,nl,ml,jl,gl,bl,zl,il,tl,hl]
+   norm_num at w be
+   linarith only [du,eqw,ll,w,a,be,jhi,nl,ml,jl,gl,bl,zl,il,tl,hl]
   ·have w:=pay _ rfl
-   norm_num at w
+   norm_num at w be
    have x:=ge (by norm_num)
-   linarith only [w,c,be,jhi,x,nl,ml,gl,il,tl,jl,bl,zl,hl]
+   linarith only [du,eqw,ll,w,c,be,jhi,x,nl,ml,gl,il,tl,jl,bl,zl,hl]
   ·have w:=pay _ rfl
-   norm_num at w
+   norm_num at w be
    have x:=ge (by norm_num)
-   linarith only [w,c,be,jhi,x,nl,ml,gl,il,tl,jl,bl,zl,hl]
+   linarith only [du,eqw,ll,w,c,be,jhi,x,nl,ml,gl,il,tl,jl,bl,zl,hl]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -637,8 +642,8 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 theorem scale519 (z n w H G q p N A r budget:ℝ)
   (zl:13/2≤ z) (zu:z≤369/50) (nn:2000000≤ n) (wl:0≤ w) (hl:0≤ H)
-  (hu:H≤4510000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1478661) (ru:r≤2375)
+  (hu:H≤4513000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1478581) (ru:r≤2750)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*(z*1413/2000-3)*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -665,6 +670,3 @@ theorem scale519 (z n w H G q p N A r budget:ℝ)
  have dm:=mul_le_mul_of_nonneg_right dc (show 0≤3*(H+4*r)+2*G+2*A+N by positivity)
  have qz:=mul_nonneg (mul_nonneg z0 (show 0≤ z-4 by linarith)) (sub_nonneg.mpr qr)
  linarith only [pc,qz,dm,nu,au,hu,ru,gl]
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

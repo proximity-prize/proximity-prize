@@ -130,30 +130,17 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
    Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
    ValidD50 t' a (dSpec47 a) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db)
     (524288+zDen) degY c Λ xT V zDen nThree low nOne joint ((14-a)*S+a*S2)+Q*back)
-  (zscore:d=.z→(H≤32 → 0≤108*K+195*degU-14*(524288+zDen-degR)-162*(524288+zDen)-116*degY+81*c+27*Λ-355*nThree+369*low) ∧
-   (64≤H → 0≤184*K+320*degU-16*(524288+zDen-degR)-276*(524288+zDen)-192*degY+138*c+46*Λ-601*nThree+630*low))
+  (nskip:k≠.skip)
   (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
    ValidE50 t' (specE45 k) P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back):
   Erows45 degR zDen degK degU degY nLow nOne nThree ∨
   PERows49 db dt back degR zDen degK degU degY nLow nOne nThree:=by
  have hH:16≤ H:=by
   clear * - range
-  cases t <;> simp only [Window.bound] at range <;> omega
+  cases t<;>simp only [Window.bound] at range<;>omega
  have hzeta:4*zDen+32≤degY:=by linarith only [hH,minY]
  by_cases ks:k=.skip
- ·by_cases z:d=.z
-  ·rcases le_or_gt H 32 with small|large
-   ·have amount:369100480+380*zDen+383*degY+1420*nThree≤216*degK+780*degU+56*degR+1476*nLow:=by
-     linarith only [hk,hc,hl,hi,hH,(zscore z).1 small]
-    exact .inl (.znew (by exact_mod_cast hzeta) (by exact_mod_cast amount))
-   have high : 64≤ H:=by
-    clear * - range large
-    cases t <;> simp only [Window.bound] at range <;> omega
-   have amount:306190080+308*zDen+315*degY+1202*nThree≤184*degK+640*degU+32*degR+1260*nLow:=by
-    linarith only [hk,hc,hl,hi,high,(zscore z).2 high]
-   have floor : 4*zDen+128≤ degY:=by linarith only [minY,high]
-   exact .inl (.zhigh (by exact_mod_cast floor) (by exact_mod_cast amount))
-  exact .inl (.skip (by exact_mod_cast hzeta) (by exact_mod_cast skip41 z ks))
+ ·exact (nskip ks).elim
  by_cases hh:H=16
  ·cases k
   ·rcases pair with hα | ⟨hα,hs2⟩
@@ -167,7 +154,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     ·rw [max_eq_right cut] at hs41
      have am:30821943552+28696*zDen+22657*degY+118064*nThree+129428*nOne≤26358*degK+46216*degU+10784*degR+258984*nLow:=by linarith only [hk,hc,hl,hx,hi,paid,dbn,dtn,hs41,hh]
      exact .inl (.flat16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
-   ·have paid:=allD rfl 3 16 ⟨11438,13363,8002,6556,6876,1912,606,0,0,0,29516,64814,32357,0,50⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49High16BigR0.fee50 (by decide)
+   ·have paid:=allD rfl 3 16 ⟨11438,13363,8002,6556,6876,1912,606,0,0,0,29516,64814,32357,0,50⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49High16BigR0.fee50 (by decide)
     simp only [Weight.score] at paid
     simp only [FifthJet.Trial.price42] at hs41
     rcases le_total (8*zDen+2*degK-4*degU-4*degR) 0 with cut|cut
@@ -185,10 +172,10 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
   ·exact (ks rfl).elim
  have h32:32≤ H:=by
   clear * - range hh
-  cases t <;> simp only [Window.bound] at range <;> omega
+  cases t<;>simp only [Window.bound] at range<;>omega
  have sizes:H=32∨H=64∨H=128∨H=256∨H=512∨1024≤ H:=by
   clear * - range h32 hrange
-  cases t <;> simp [Window.bound] at range hrange <;> omega
+  cases t<;>simp [Window.bound] at range hrange<;>omega
  have high44:(H=512∨1024≤ H) →
    (H=512∧degY=1024∧zDen=0∧joint≤1) ∨
    (H=512∧degY=2048∧zDen=0∧joint≤256) ∨
@@ -280,7 +267,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     ·have paid0:=allD rfl 0 128 ⟨116446,130755,77442,64101,247000,12878,3015,8691,0,0,385997,439414,192213,313183,311⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Flat128MidR0.fee50 (by decide)
      have paid52:=allD rfl 0 128 ⟨166,321,39,247,183,3,37,5,0,0,0,867,80,0,1⟩ 12 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d0_128_128 (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      have paidQ:=allD rfl 0 128 ⟨276691,341290,96801,258761,186766,5343,36681,7931,0,0,430733,1178000,373252,0,1054⟩ 7453 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Flat128Mid (by decide)
      simp only [Weight.score] at paid0 paidQ
@@ -311,7 +298,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     ·have paid0:=allD rfl 0 128 ⟨116220,130789,76377,63469,247000,10721,2683,8790,0,0,385997,439222,192213,0,314⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Flat128BigR0.fee50 (by decide)
      have paid52:=allD rfl 0 128 ⟨166,321,39,247,183,3,37,5,0,0,0,867,80,0,1⟩ 12 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d0_128_128 (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      have paidQ:=allD rfl 0 128 ⟨8913,16028,0,14184,24700,0,2582,698,0,0,0,73350,4634,0,23⟩ 1388 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Flat128Big (by decide)
      simp only [Weight.score] at paid0 paidQ
@@ -339,7 +326,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       exact .inr (.pee37m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51))
    ·rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
     ·have paid0:=allD rfl 0 256 ⟨350968,390633,178692,245799,741000,18959,24669,13857,0,0,1109800,1324065,544384,1482000,1261⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Flat256OneR0.fee50 (by decide)
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      have hs41:=hs256 hh dy zz
      have hc:4*c≤4*zDen+degY-512:=by
@@ -365,7 +352,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid51,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee38m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount51))
     ·have paid0:=allD rfl 0 256 ⟨117190,130411,59564,81733,247000,6320,8223,4619,0,0,394846,439814,192213,494000,421⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Flat256TwoR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
      have paidQ:=allD rfl 0 256 ⟨114262,132979,51211,90450,247000,4667,10690,4273,0,0,297282,449203,201962,494000,417⟩ 1267 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Flat256Two (by decide)
      simp only [Weight.score] at paid0 paidQ
@@ -391,7 +378,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee39m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
     ·have paid0:=allD rfl 0 256 ⟨347933,393128,173921,250603,741000,16896,26482,12258,0,0,1130018,1310467,569406,960176,1285⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Flat256ThreeR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -412,7 +399,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee40m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount52))
     ·have paid0:=allD rfl 0 256 ⟨115792,131409,56601,84729,247000,5064,9342,3760,0,0,370109,436670,170854,228386,431⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Flat256FourR0.fee50 (by decide)
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -432,9 +419,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid51,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee41m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount51))
     ·have paid0:=allD rfl 0 256 ⟨115792,131409,56601,84729,247000,5064,9342,3760,0,0,376801,436670,170854,228386,431⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Flat256FiveR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -459,9 +446,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee42m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
     ·have paid0:=allD rfl 0 256 ⟨346755,394546,167470,254457,741000,13602,28071,11139,0,0,1223830,1317941,576640,0,1297⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Flat256BigR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨134,334,14,262,0,0,40,6,0,0,0,200,-1,0,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096L H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨134,334,14,262,0,0,40,6,0,0,0,200,-1,0,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096L H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -482,7 +469,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       exact .inr (.pee43m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount52))
    ·rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
     ·have paid0:=allD rfl 0 (-512) ⟨116055,131146,55861,85446,247000,4816,9574,3664,0,0,370216,444148,182163,494001,432⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE49Flat512OneR0.fee50 (by decide)
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -503,9 +490,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid51,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee44m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount51))
     ·have paid0:=allD rfl 0 (-512) ⟨116055,131146,55861,85446,247000,4816,9574,3664,0,0,394846,439414,192213,494000,432⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE50Flat512TwoR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -526,9 +513,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee45m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount52))
     ·have paid0:=allD rfl 0 1024 ⟨116133,131068,56573,84456,247000,4940,9151,3872,0,0,363190,436558,176859,363191,433⟩ 0 (by decide) hα.symm (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Flat1024OneR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨144,342,19,268,405,2,40,8,0,0,0,519,18,250,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      simp only [Weight.score] at paid0
      simp only [FifthJet.Trial.price42] at hs41
@@ -550,9 +537,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       exact .inr (.pee46m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount52))
     ·have hh:512≤ H:=by clear * - hg;omega
      have paid0:=allD rfl 0 0 ⟨34803,39398,16908,25257,74100,1384,2730,1162,0,0,108957,131006,51231,0,130⟩ 0 (by decide) hα.symm (by simpa [Range43] using hg) (fun h=> by omega) rfl book.PE49Flat512BigR0.fee50 (by decide)
-     have paid52:=allD rfl 0 H ⟨134,334,14,262,0,0,40,6,0,0,0,200,-1,0,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d0_256_4096L H (by clear * - hh; omega)) (by decide)
+     have paid52:=allD rfl 0 H ⟨134,334,14,262,0,0,40,6,0,0,0,200,-1,0,1⟩ 16 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d0_256_4096L H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 0 H ⟨0,314,51,147,0,34,6,13,0,0,0,155,17,0,1⟩ 44 (by decide) hα.symm (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced0128G H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
      have paidQ:=allD rfl 0 0 ⟨4375,8040,0,7091,12350,0,1287,358,0,0,0,31483,0,0,11⟩ 630 (by decide) hα.symm (by simpa [Range43] using hg) (fun h=> by omega) rfl book.Q50Flat512Big (by decide)
      simp only [Weight.score] at paid0 paidQ
@@ -580,12 +567,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       exact .inr (.pee47m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51))
   ·rcases sizes with hh|hh|hh|hh|hg
    ·rcases caps.level32_50 hh with ⟨dy,cm⟩|dy
-    ·have paid0:=allD rfl 3 32 ⟨34190,40111,27099,16950,68045,7967,826,844,0,0,124228,131952,57651,142146,134⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High32MidR0.fee50 (by decide)
-     have paid52:=allD rfl 3 32 ⟨211,272,178,109,413,52,4,3,0,0,537,500,7,818,1⟩ 3 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_32_32C (by decide)
+    ·have paid0:=allD rfl 3 32 ⟨34190,40111,27099,16950,68045,7967,826,844,0,0,124228,131952,57651,142146,134⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High32MidR0.fee50 (by decide)
+     have paid52:=allD rfl 3 32 ⟨211,272,178,109,413,52,4,3,0,0,537,500,7,818,1⟩ 3 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_32_32C (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 32 ⟨79,229,99,84,79,30,0,0,0,0,4,1337,0,0,1⟩ 27 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced332 (by decide)
+     have paid51:=allD rfl 3 32 ⟨79,229,99,84,79,30,0,0,0,0,4,1337,0,0,1⟩ 27 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced332 (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 32 ⟨57005,66736,44003,29571,111798,12911,1624,1834,0,0,148633,222881,96530,235299,211⟩ 587 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High32Mid (by decide)
+     have paidQ:=allD rfl 3 32 ⟨57005,66736,44003,29571,111798,12911,1624,1834,0,0,148633,222881,96530,235299,211⟩ 587 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High32Mid (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+64≤degY:=by linarith only [minY,hh]
@@ -611,10 +598,10 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:1748691584+10464*db+5796*dt+732*zDen+1099*degY+84*nOne+6444*nThree≤36*back+1464*degR+1602*degK+2592*degU+6000*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee0m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    have paid0:=allD rfl 3 32 ⟨318403,422698,259063,149164,741000,25615,306,0,0,0,1157992,1317741,576640,0,1762⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High32BigR0.fee50 (by decide)
-    have paid52:=allD rfl 3 32 ⟨233,297,180,114,516,26,0,10,0,0,619,781,58,0,1⟩ 3 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_32_32L (by decide)
+    have paid0:=allD rfl 3 32 ⟨318403,422698,259063,149164,741000,25615,306,0,0,0,1157992,1317741,576640,0,1762⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High32BigR0.fee50 (by decide)
+    have paid52:=allD rfl 3 32 ⟨233,297,180,114,516,26,0,10,0,0,619,781,58,0,1⟩ 3 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_32_32L (by decide)
     simp only [Weight.score] at paid52
-    have paidQ:=allD rfl 3 32 ⟨296867,321114,207187,133818,617500,21930,0,14918,0,0,682293,1206489,540703,0,1064⟩ 3756 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High32Big (by decide)
+    have paidQ:=allD rfl 3 32 ⟨296867,321114,207187,133818,617500,21930,0,14918,0,0,682293,1206489,540703,0,1064⟩ 3756 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High32Big (by decide)
     simp only [Weight.score] at paid0 paidQ
     simp only [FifthJet.Trial.price42] at hs41
     have b0:4*zDen+64≤degY:=by linarith only [minY,hh]
@@ -638,12 +625,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      exact .inr (.pee1m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·by_cases dy:degY≤8320∧5*joint≤8192+3*degY
     ·obtain ⟨dy,cm⟩:=dy
-     have paid0:=allD rfl 2 64 ⟨338821,402480,272116,154124,709664,60357,0,9000,0,0,1184587,1317841,576540,839878,1516⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High64MidR0.fee50 (by decide)
-     have paid52:=allD rfl 2 64 ⟨221,285,178,115,487,41,1,9,0,0,580,574,0,578,1⟩ 3 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d2_64_64C (by decide)
+     have paid0:=allD rfl 2 64 ⟨338821,402480,272116,154124,709664,60357,0,9000,0,0,1184587,1317841,576540,839878,1516⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High64MidR0.fee50 (by decide)
+     have paid52:=allD rfl 2 64 ⟨221,285,178,115,487,41,1,9,0,0,580,574,0,578,1⟩ 3 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d2_64_64C (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 2 64 ⟨199,261,167,99,451,39,0,5,0,0,510,485,-3,545,1⟩ 3 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced264C (by decide)
+     have paid51:=allD rfl 2 64 ⟨199,261,167,99,451,39,0,5,0,0,510,485,-3,545,1⟩ 3 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced264C (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 2 64 ⟨282303,335438,219015,137083,596143,48184,1531,10892,0,0,742994,1238100,610341,712446,1172⟩ 2938 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High64Mid (by decide)
+     have paidQ:=allD rfl 2 64 ⟨282303,335438,219015,137083,596143,48184,1531,10892,0,0,742994,1238100,610341,712446,1172⟩ 2938 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High64Mid (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+128≤degY:=by linarith only [minY,hh]
@@ -670,12 +657,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee2m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
     have dy:65536+zDen≤8*degY:=(caps.level64_47 hh).resolve_left dy
-    have paid0:=allD rfl 2 64 ⟨34263,39870,25887,15721,74100,3886,28,814,0,0,118453,131797,57664,0,157⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High64BigR0.fee50 (by decide)
-    have paid52:=allD rfl 2 64 ⟨181,269,139,118,353,24,4,6,0,0,259,622,0,0,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d2_64_64L (by decide)
+    have paid0:=allD rfl 2 64 ⟨34263,39870,25887,15721,74100,3886,28,814,0,0,118453,131797,57664,0,157⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High64BigR0.fee50 (by decide)
+    have paid52:=allD rfl 2 64 ⟨181,269,139,118,353,24,4,6,0,0,259,622,0,0,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d2_64_64L (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=allD rfl 2 64 ⟨3,44,4,24,46,4,3,4,0,0,0,306,-12,0,0⟩ 7 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced264L (by decide)
+    have paid51:=allD rfl 2 64 ⟨3,44,4,24,46,4,3,4,0,0,0,306,-12,0,0⟩ 7 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced264L (by decide)
     simp only [Weight.score] at paid51
-    have paidQ:=allD rfl 2 64 ⟨44143,79598,0,70583,123500,0,12139,3865,0,0,0,533793,68194,0,126⟩ 9799 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High64Big (by decide)
+    have paidQ:=allD rfl 2 64 ⟨44143,79598,0,70583,123500,0,12139,3865,0,0,0,533793,68194,0,126⟩ 9799 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High64Big (by decide)
     simp only [Weight.score] at paid0 paidQ
     simp only [FifthJet.Trial.price42] at hs41
     have b0:4*zDen+128≤degY:=by linarith only [minY,hh]
@@ -700,14 +687,14 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh]
      exact .inr (.pee3m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·rcases caps.level128_46 hh with ⟨dy,cm⟩|dy
-    ·have paid0:=allD rfl 3 128 ⟨33157,41004,26959,15481,74100,5621,75,146,0,0,89277,119037,32678,89310,176⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128MidR0.fee50 (by decide)
-     have paid52:=allD rfl 3 128 ⟨321,513,251,234,334,53,9,10,0,0,864,1376,2,0,2⟩ 13 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_128_128 (by decide)
+    ·have paid0:=allD rfl 3 128 ⟨33157,41004,26959,15481,74100,5621,75,146,0,0,89277,119037,32678,89310,176⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128MidR0.fee50 (by decide)
+     have paid52:=allD rfl 3 128 ⟨321,513,251,234,334,53,9,10,0,0,864,1376,2,0,2⟩ 13 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_128_128 (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 128 ⟨8,227,62,84,14,29,0,0,0,0,278,261,-1,0,1⟩ 30 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced3128 (by decide)
+     have paid51:=allD rfl 3 128 ⟨8,227,62,84,14,29,0,0,0,0,278,261,-1,0,1⟩ 30 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePriced3128 (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 128 ⟨55746,67819,38707,32618,122211,7416,1376,2866,0,0,150208,191278,19506,148920,221⟩ 1798 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High128Mid (by decide)
-     have paid1:=allD rfl 3 128 ⟨1104368,1366233,898158,517212,2433763,187071,2653,4607,0,0,2951650,5664524,3193923,2915414,5871⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE48High128MidR2.fee50 (by decide)
-     have paid2:=allD rfl 3 128 ⟨110190,136911,90190,51034,247000,18522,0,429,0,0,494000,646229,323074,435265,593⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128MidR2.fee50 (by decide)
+     have paidQ:=allD rfl 3 128 ⟨55746,67819,38707,32618,122211,7416,1376,2866,0,0,150208,191278,19506,148920,221⟩ 1798 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High128Mid (by decide)
+     have paid1:=allD rfl 3 128 ⟨1104368,1366233,898158,517212,2433763,187071,2653,4607,0,0,2951650,5664524,3193923,2915414,5871⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE48High128MidR2.fee50 (by decide)
+     have paid2:=allD rfl 3 128 ⟨110190,136911,90190,51034,247000,18522,0,429,0,0,494000,646229,323074,435265,593⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128MidR2.fee50 (by decide)
      simp only [Weight.score] at paid0 paid1 paid2 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+256≤degY:=by linarith only [minY,hh]
@@ -741,12 +728,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:1017126400+5624*db+3336*dt+304*zDen+993*degY+8*nOne+3456*nThree≤52*back+556*degR+866*degK+1604*degU+5504*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee4m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amount2) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 128 ⟨109304,137797,88412,51336,247000,15345,189,0,0,0,296385,395381,108403,0,603⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128BigR0.fee50 (by decide)
-     have paid52:=allD rfl 3 128 ⟨321,513,251,234,334,53,9,10,0,0,864,1376,2,0,2⟩ 13 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_128_128 (by decide)
+    ·have paid0:=allD rfl 3 128 ⟨109304,137797,88412,51336,247000,15345,189,0,0,0,296385,395381,108403,0,603⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128BigR0.fee50 (by decide)
+     have paid52:=allD rfl 3 128 ⟨321,513,251,234,334,53,9,10,0,0,864,1376,2,0,2⟩ 13 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52d3_128_128 (by decide)
      simp only [Weight.score] at paid52
-     have paidQ:=allD rfl 3 128 ⟨22232,27199,14485,13830,49400,2129,776,866,0,0,36701,98830,29463,0,97⟩ 759 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High128Big (by decide)
-     have paid1:=allD rfl 3 128 ⟨3311518,4098783,2648968,1533736,7410000,444415,0,15571,0,0,10965549,13311590,6971917,0,17705⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE48High128BigR0.fee50 (by decide)
-     have paid2:=allD rfl 3 128 ⟨34345,39856,26042,15512,74100,3923,0,601,0,0,148200,193839,96873,0,164⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128BigR2.fee50 (by decide)
+     have paidQ:=allD rfl 3 128 ⟨22232,27199,14485,13830,49400,2129,776,866,0,0,36701,98830,29463,0,97⟩ 759 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High128Big (by decide)
+     have paid1:=allD rfl 3 128 ⟨3311518,4098783,2648968,1533736,7410000,444415,0,15571,0,0,10965549,13311590,6971917,0,17705⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE48High128BigR0.fee50 (by decide)
+     have paid2:=allD rfl 3 128 ⟨34345,39856,26042,15512,74100,3923,0,601,0,0,148200,193839,96873,0,164⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High128BigR2.fee50 (by decide)
      simp only [Weight.score] at paid0 paid1 paid2 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+256≤degY:=by linarith only [minY,hh]
@@ -777,12 +764,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh]
       exact .inr (.pee5m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amount2) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
-    ·have paid0:=allD rfl 3 256 ⟨329470,411731,269700,153369,741000,54182,0,323,0,0,1184539,1317841,576640,882931,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256OneR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨329470,411731,269700,153369,741000,54182,0,323,0,0,1184539,1317841,576640,882931,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256OneR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 256 ⟨111013,136052,76033,66310,247000,13779,2791,6049,0,0,109224,452528,104631,494000,441⟩ 3740 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256One (by decide)
+     have paidQ:=allD rfl 3 256 ⟨111013,136052,76033,66310,247000,13779,2791,6049,0,0,109224,452528,104631,494000,441⟩ 3740 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256One (by decide)
      have hs41:=hs256 hh dy zz
      have hc:4*c≤4*zDen+degY-512:=by
       clear * - cdv hh dy zz hc
@@ -814,12 +801,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:259000770+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee6m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 256 ⟨32986,41147,26967,15333,74100,5416,0,50,0,0,118732,131797,57664,83111,181⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256TwoR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨32986,41147,26967,15333,74100,5416,0,50,0,0,118732,131797,57664,83111,181⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256TwoR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 256 ⟨110991,136250,77405,64722,247000,14209,2512,5481,0,0,138760,454610,120945,305724,457⟩ 3376 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Two (by decide)
+     have paidQ:=allD rfl 3 256 ⟨110991,136250,77405,64722,247000,14209,2512,5481,0,0,138760,454610,120945,305724,457⟩ 3376 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Two (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+512≤degY:=by linarith only [minY,hh]
@@ -846,12 +833,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:258927872+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee7m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 256 ⟨110046,137155,89569,51367,247000,17845,111,104,0,0,394846,439414,192213,247000,604⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256ThreeR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨110046,137155,89569,51367,247000,17845,111,104,0,0,394846,439414,192213,247000,604⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256ThreeR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 256 ⟨55600,67965,38351,32675,123500,6771,1419,2376,0,0,78778,227144,65409,93919,237⟩ 1576 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Three (by decide)
+     have paidQ:=allD rfl 3 256 ⟨55600,67965,38351,32675,123500,6771,1419,2376,0,0,78778,227144,65409,93919,237⟩ 1576 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Three (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+512≤degY:=by linarith only [minY,hh]
@@ -878,12 +865,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:258725824+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee8m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 256 ⟨1099608,1370693,895693,514529,2470000,178449,1107,1037,0,0,3948465,4392436,1922135,2470001,6038⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256FourR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨1099608,1370693,895693,514529,2470000,178449,1107,1037,0,0,3948465,4392436,1922135,2470001,6038⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256FourR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 256 ⟨22148,27363,14432,13951,49400,2256,832,765,0,0,25049,91090,23819,36526,100⟩ 713 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Four (by decide)
+     have paidQ:=allD rfl 3 256 ⟨22148,27363,14432,13951,49400,2256,832,765,0,0,25049,91090,23819,36526,100⟩ 713 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Four (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+512≤degY:=by linarith only [minY,hh]
@@ -909,13 +896,13 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:258496224+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee9m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 256 ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1175837,1133764,392663,0,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High256FiveR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1175837,1133764,392663,0,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High256FiveR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 256 ⟨55788,67953,37911,32742,123500,6115,1468,2124,0,0,141432,186450,27098,0,246⟩ 1525 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Five (by decide)
-     have paid1:=allD rfl 3 256 ⟨3298504,4112097,2652845,1558939,7410000,488150,9412,0,0,0,8917018,16232732,7010598,0,18115⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High256FiveR1.fee50 (by decide)
+     have paidQ:=allD rfl 3 256 ⟨55788,67953,37911,32742,123500,6115,1468,2124,0,0,141432,186450,27098,0,246⟩ 1525 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Five (by decide)
+     have paid1:=allD rfl 3 256 ⟨3298504,4112097,2652845,1558939,7410000,488150,9412,0,0,0,8917018,16232732,7010598,0,18115⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High256FiveR1.fee50 (by decide)
      simp only [Weight.score] at paid0 paid1 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+512≤degY:=by linarith only [minY,hh]
@@ -946,10 +933,10 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:258082944+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee10m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 256 ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1184539,1317741,576640,0,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256BigR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨143,252,112,117,263,21,6,3,0,0,120,491,0,0,1⟩ 7 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096L H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 256 ⟨329482,411619,266267,154546,741000,48903,440,104,0,0,1184539,1317741,576640,0,1816⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50High256BigR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨143,252,112,117,263,21,6,3,0,0,120,491,0,0,1⟩ 7 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096L H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paidQ:=allD rfl 3 256 ⟨55552,68013,36920,33841,123500,5626,1757,1923,0,0,75511,227113,65174,0,251⟩ 1615 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Big (by decide)
+     have paidQ:=allD rfl 3 256 ⟨55552,68013,36920,33841,123500,5626,1757,1923,0,0,75511,227113,65174,0,251⟩ 1615 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High256Big (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+512≤degY:=by linarith only [minY,hh]
@@ -972,12 +959,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh]
       exact .inr (.pee11m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
-    ·have paid0:=allD rfl 3 (-512) ⟨331773,409528,267447,155462,741000,52800,673,791,0,0,1231003,1317941,576640,1482000,1793⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE50High512OneR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 (-512) ⟨331773,409528,267447,155462,741000,52800,673,791,0,0,1231003,1317941,576640,1482000,1793⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE50High512OneR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 (-512) ⟨110740,136741,70849,71150,247000,10675,4512,3836,0,0,91976,453655,116796,494000,499⟩ 3606 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50High512One (by decide)
+     have paidQ:=allD rfl 3 (-512) ⟨110740,136741,70849,71150,247000,10675,4512,3836,0,0,91976,453655,116796,494000,499⟩ 3606 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50High512One (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+1024≤degY:=by linarith only [minY,hh]
@@ -1004,12 +991,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:259003842+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee12m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 (-512) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,396893,446006,198705,494000,598⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE50High512TwoR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 (-512) ⟨110691,136610,89149,51720,247000,17600,225,264,0,0,396893,446006,198705,494000,598⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE50High512TwoR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 (-512) ⟨55799,67812,38613,32390,123500,6916,1332,2550,0,0,82718,223281,63757,247000,232⟩ 1513 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50High512Two (by decide)
+     have paidQ:=allD rfl 3 (-512) ⟨55799,67812,38613,32390,123500,6916,1332,2550,0,0,82718,223281,63757,247000,232⟩ 1513 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50High512Two (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+1024≤degY:=by linarith only [minY,hh]
@@ -1034,12 +1021,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
       have amount52:258857472+1450*db+852*dt+78*zDen+735*degY+468*nThree≤12*back+154*degR+222*degK+408*degU+1166*nLow:=by
        linarith only [hs2,hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee13m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
-    ·have paid0:=allD rfl 3 1024 ⟨110229,136804,89380,51311,247000,17309,0,143,0,0,365849,448556,185361,294407,606⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High1024OneR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
+    ·have paid0:=allD rfl 3 1024 ⟨110229,136804,89380,51311,247000,17309,0,143,0,0,365849,448556,185361,294407,606⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49High1024OneR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨166,260,133,114,411,28,3,6,0,0,234,583,0,287,1⟩ 6 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096C H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 1024 ⟨43911,79654,0,71677,123500,0,12658,506,0,0,0,332074,0,203122,233⟩ 6701 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High1024One (by decide)
+     have paidQ:=allD rfl 3 1024 ⟨43911,79654,0,71677,123500,0,12658,506,0,0,0,332074,0,203122,233⟩ 6701 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50High1024One (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+2048≤degY:=by linarith only [minY,hh]
@@ -1065,12 +1052,12 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
        linarith only [hs2,hk,hc,hl,hx,hi,paid51,dbn,dtn,hs41,hh,cm]
       exact .inr (.pee14m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51))
     ·have hh:512≤ H:=by clear * - hg;omega
-     have paid0:=allD rfl 3 0 ⟨1100588,1369713,890075,512675,2470000,166888,0,971,0,0,3859975,4434581,1964280,0,6071⟩ 0 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hg) (fun h=> by omega) rfl book.PE50High512BigR0.fee50 (by decide)
-     have paid52:=allD rfl 3 H ⟨143,252,112,117,263,21,6,3,0,0,120,491,0,0,1⟩ 7 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52d3_256_4096L H (by clear * - hh; omega)) (by decide)
+     have paid0:=allD rfl 3 0 ⟨1100588,1369713,890075,512675,2470000,166888,0,971,0,0,3859975,4434581,1964280,0,6071⟩ 0 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hg) (fun h=> by omega) rfl book.PE50High512BigR0.fee50 (by decide)
+     have paid52:=allD rfl 3 H ⟨143,252,112,117,263,21,6,3,0,0,120,491,0,0,1⟩ 7 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52d3_256_4096L H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid52
-     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα <;> omega) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
+     have paid51:=allD rfl 3 H ⟨0,232,58,87,9,29,0,1,0,0,1,183,116,0,1⟩ 28 (by decide) (by clear * - hh hα;split at hα<;>omega) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePriced3256 H (by clear * - hh; omega)) (by decide)
      simp only [Weight.score] at paid51
-     have paidQ:=allD rfl 3 0 ⟨11055,13710,7083,7044,24700,1000,420,403,0,0,13187,44828,10773,0,50⟩ 370 (by decide) (by clear * - hh hα;split at hα <;> omega) (by simpa [Range43] using hg) (fun h=> by omega) rfl book.Q50High512Big (by decide)
+     have paidQ:=allD rfl 3 0 ⟨11055,13710,7083,7044,24700,1000,420,403,0,0,13187,44828,10773,0,50⟩ 370 (by decide) (by clear * - hh hα;split at hα<;>omega) (by simpa [Range43] using hg) (fun h=> by omega) rfl book.Q50High512Big (by decide)
      simp only [Weight.score] at paid0 paidQ
      simp only [FifthJet.Trial.price42] at hs41
      have b0:4*zDen+1024≤degY:=by linarith only [minY,hh]
@@ -1177,7 +1164,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
    ·have paid0:=all 128 ⟨370516,370516,71565,351976,741000,231344,18596,0,0,111048,1154962,1124033,383000,741000,18508⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux128MidR0.fee50 (by decide)
     have paid52:=all 128 ⟨44,69,1,65,58,38,5,0,0,18,67,204,10,0,3⟩ 2 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52a_128_128 (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     have paidQ:=all 128 ⟨9693,15072,0,14378,11858,7853,1247,0,0,3774,2656,46284,3222,0,629⟩ 776 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux128Mid (by decide)
     have paid1:=all 128 ⟨37066,37066,7255,35209,74100,22805,1966,0,0,10950,89182,162663,84592,74317,1825⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux128MidR1.fee50 (by decide)
@@ -1202,7 +1189,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
    ·have paid0:=all 128 ⟨37052,37052,6715,35195,74100,23162,1851,0,0,11118,115496,113574,39469,0,1853⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux128BigR0.fee50 (by decide)
     have paid52:=all 128 ⟨44,69,1,65,58,38,5,0,0,18,67,204,10,0,3⟩ 2 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl pePay52a_128_128 (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     have paidQ:=all 128 ⟨9732,14983,0,14340,24700,7849,1233,0,0,3768,0,49414,7131,0,628⟩ 757 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux128Big (by decide)
     have paid1:=all 128 ⟨12358,12358,2175,11723,24700,7734,613,0,0,3714,49400,91558,54074,0,619⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Aux128BigR1.fee50 (by decide)
@@ -1226,9 +1213,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     exact .inr (.pee21m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0) (by exact_mod_cast amount1) (by exact_mod_cast amount2) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
   ·rcases caps.level256 hh with ⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,zz,cm⟩|⟨dy,cm⟩|⟨dy,zz,cm⟩|dy
    ·have paid0:=all 256 ⟨12365,12368,2411,11721,24700,7631,646,0,0,3666,37429,43269,17640,34641,611⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux256OneR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     have paidQ:=all 256 ⟨3709,8656,0,7188,12350,3562,731,0,0,1710,0,25848,378,20999,285⟩ 506 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux256One (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1246,9 +1233,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee22m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
    ·have paid0:=all 256 ⟨12365,12368,2411,11721,24700,7631,646,0,0,3666,37622,43660,18031,34641,611⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux256TwoR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     have paidQ:=all 256 ⟨3709,8656,0,7188,12350,3562,731,0,0,1710,0,25470,0,20999,285⟩ 506 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux256Two (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1266,9 +1253,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee23m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
    ·have paid0:=all 256 ⟨37066,37066,7190,35218,74100,22691,2002,0,0,10896,112111,129744,51673,70163,1816⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux256ThreeR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     simp only [Weight.score] at paid0
     simp only [FifthJet.Trial.price42] at hs41
@@ -1283,9 +1270,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee24m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
    ·have paid0:=all 256 ⟨12352,12352,2396,11743,24700,7563,668,0,0,3630,37933,43271,17052,23187,605⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux256FourR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     simp only [Weight.score] at paid0
     simp only [FifthJet.Trial.price42] at hs41
@@ -1299,9 +1286,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee25m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
    ·have paid0:=all 256 ⟨37058,37058,6982,35226,74100,22698,2000,0,0,10896,112087,129818,51162,0,1816⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux256FiveR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     have paidQ:=all 256 ⟨4891,7524,0,7150,12350,3863,637,0,0,1860,0,24526,4447,4859,310⟩ 353 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux256Five (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1319,7 +1306,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee26m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
    ·have paid0:=all 256 ⟨37080,37080,6974,35201,74100,22726,1991,0,0,10914,118124,131825,57664,0,1819⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE50Aux256BigR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
     have paidQ:=all 256 ⟨9782,14983,0,14300,24700,7725,1266,0,0,3708,0,47054,7298,0,618⟩ 697 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux256Big (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1335,7 +1322,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     exact .inr (.pee27m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
   ·rcases high44 hg with ⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|⟨hh,dy,zz,cm⟩|dy
    ·have paid0:=all (-512) ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,37429,42827,17098,49400,603⟩ 0 (by decide) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE49Aux512OneR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
     have paidQ:=all (-512) ⟨4868,7513,0,7170,12350,3895,629,0,0,0,0,25676,6089,24700,312⟩ 342 (by decide) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50Aux512One (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1351,7 +1338,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee28m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·have paid0:=all (-512) ⟨12366,12366,2390,11731,24700,7527,679,0,0,0,37429,43660,17830,49400,603⟩ 0 (by decide) (by simpa [Range43] using hh) (fun _=> zz) rfl book.PE49Aux512TwoR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
     have paidQ:=all (-512) ⟨4868,7513,0,7170,12350,3895,629,0,0,0,0,23831,4244,24700,312⟩ 342 (by decide) (by simpa [Range43] using hh) (fun _=> zz) rfl book.Q50Aux512Two (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1367,7 +1354,7 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh,cm]
     exact .inr (.pee29m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·have paid0:=all 1024 ⟨12366,12366,2367,11725,24700,7604,655,0,0,3654,37429,43660,18030,34683,609⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.PE49Aux1024OneR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
     have paidQ:=all 1024 ⟨4881,7500,0,7155,12350,3932,614,0,0,1890,0,23869,4655,19835,315⟩ 333 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl book.Q50Aux1024One (by decide)
     simp only [Weight.score] at paid0 paidQ
@@ -1384,9 +1371,9 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
     exact .inr (.pee30m0 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2)  (by exact_mod_cast amount0) (by exact_mod_cast amountQ) (by exact_mod_cast amount52))
    ·have hh:512≤ H:=by clear * - hg;omega
     have paid0:=all 0 ⟨37066,37066,6978,35203,74100,22877,1942,0,0,10986,110202,127414,49343,0,1831⟩ 0 (by decide) (by simpa [Range43] using hg) (fun h=> by omega) rfl book.PE49Aux512BigR0.fee50 (by decide)
-    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
+    have paid52:=all H ⟨44,72,0,68,32,37,5,1,0,18,0,130,-28,0,3⟩ 3 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePay52a_256_4096 H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid52
-    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs <;> omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
+    have paid51:=all H ⟨78,124,0,118,113,75,7,0,0,36,243,330,6,0,6⟩ 7 (by decide) (by clear * - hH; unfold Range43; split_ifs<;>omega) (fun h=> by omega) rfl (pePricea128G H (by clear * - hh; omega)) (by decide)
     simp only [Weight.score] at paid51
     simp only [Weight.score] at paid0
     simp only [FifthJet.Trial.price42] at hs41
@@ -1400,4 +1387,3 @@ theorem rowE45_of_scores (book:PriceBookE45) (t:Window) (d:FifthJet.Branch) (k:F
      linarith only [hk,hc,hl,hx,hi,paid52,dbn,dtn,hs41,hh]
     exact .inr (.pee31m0 (by exact_mod_cast b0) (by exact_mod_cast b1)  (by exact_mod_cast amount0) (by exact_mod_cast amount51) (by exact_mod_cast amount52))
  ·exact (ks rfl).elim
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

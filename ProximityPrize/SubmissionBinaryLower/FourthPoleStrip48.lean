@@ -92,6 +92,3 @@ theorem col_count (d:ℕ):Fintype.card (Col50 2072 13537 d)=71354068*d:=by
  rw [Finset.sum_add_distrib,Finset.sum_add_distrib] at rest
  have tt:(∑k∈Finset.range 7048,(k+1)/2)=3524*3524:=twos50 3524
  omega
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

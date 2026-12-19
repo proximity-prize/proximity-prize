@@ -395,7 +395,7 @@ theorem travel44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B) (U:Finset K)
   let t:=v.t.natDegree
   let ws:=1048575+b+2*t+Roof47.excess v u.z
   let H:=4*1048575+cost D+4*t
-  ∃ μ:K[X],μ.natDegree≤ b ∧ ∀ y∈U,Nonempty (Move51.Travel51 d D.f1 D.f0 (p.r u.z) μ
+  ∃ μ:K[X],μ.natDegree≤ b∧∀ y∈U,Nonempty (Move51.Travel51 d D.f1 D.f0 (p.r u.z) μ
     (E₀ y) (u.tag47 y) (b+t) ws (ws+H) (ws+3*H-2)):=by
  intro D b t ws H
  obtain ⟨μ,md,hd⟩:=u.turnMu51 ch.rt
@@ -471,7 +471,7 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (offer:Offer44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree
    v.t.natDegree (Roof47.excess v u.z) S₀ T (F.cost+R.cost))
   (ok:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,earns44 F R D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
+     ∀y∈U,earns44 F R D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ S₀ T):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
@@ -484,7 +484,10 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   have span:Span Q (1048575+Roof47.excess v u.z) (4*1048575+cost D)
      (p.r u.z).natDegree v.t.natDegree δ:=
    ⟨by omega,mm,dd,by omega,rr,ww,bw,view.even⟩
-  obtain ⟨W,wd,valid⟩:=reserve44' N' span view F R (p.r u.z) m
+  have tn:a v.t≠0:=Polynomial.map_ne_zero v.tn
+  obtain ⟨W,wd,valid⟩:=(reserve44' N' span view F R (p.r u.z) m).add (Layout.pad54 Q tn)
+  have td:(a v.t).natDegree=v.t.natDegree:=natDegree_map ι
+  rw [td] at wd
   let V:Submodule K (Q.space K):=Q.projSub W
   have le:finrank L W≤ finrank K V:=Q.projSub_bound W
   rw [Layout.dim] at wd
@@ -505,8 +508,8 @@ theorem tagOffer44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   have hd:=u.cancel_eq44 (sub hy) (divs y hy)
   have plan:=ok y hy
   rw [←dd] at plan
-  exact pay44 N N' span view F R kp jp trav (md.trans bw) u.hz.rn hd.2.1 rfl dy st
-   p₀ p₁ p₂ plan W valid
+  exact pay44 N N' span view F R kp jp v.tn rfl trav (md.trans bw) u.hz.rn hd.2.1 rfl dy st
+   p₀ p₁ p₂ plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
 end
 section
 include N N' in
@@ -521,26 +524,20 @@ theorem tagPlans44 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   (bw:(p.r u.z).natDegree≤1048575+Roof47.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:Funds44 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (Roof47.excess v u.z))
-  (e:E₀+3*1478661=4*1048575+cost (x.d u.z u.hz.mem).D)
-  (s:44*1478661+8*E₀≤ S₀+Debt) (sd:Debt≤37000)
-  (tr:5*1478661+2*E₀+Debt≤ T+120200) (tmax:T≤12000000)
+  (e:E₀+3*1478581=4*1048575+cost (x.d u.z u.hz.mem).D)
+  (s:44*1478581+8*E₀≤ S₀+Debt) (sd:Debt≤37000)
+  (tr:5*1478581+2*E₀+Debt≤ T+120200) (tmax:T≤12000000)
   (tax:Funds44.scheme52 (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
    (Roof47.excess v u.z) S₀ T E₀ (P₀.cost+R₀.cost) (P₁.cost+R₁.cost))
   (pay₀:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
+     ∀y∈U,earns44 P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ S₀ T)
   (pay₁:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) dL (u.tag47 y)
-       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478661+2*E₀)) T):
+     ∀y∈U,earns44 P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
+       (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree δ (S₀+T-(5*1478581+2*E₀)) T):
   let D:=(x.d u.z u.hz.mem).D
   ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤2*V.card ∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤55∧A.natDegree≤124:=by
   rcases funds.offers e s sd tr tax with a|b
   ·exact u.tagOffer44 N N' x ch U sub many A E' divs δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
   ·exact u.tagOffer44 N N' x ch U sub many A E' divs δ h' f' view bw P₁ R₁ _ _ (by omega) b pay₁
-end
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

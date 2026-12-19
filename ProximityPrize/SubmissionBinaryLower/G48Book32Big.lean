@@ -49,4 +49,3 @@ theorem branch32Big {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT
   have q3:85832468736-116204*zDen+263453*degY+356840*nThree≤100896*(degK-4*db-2*dt)+94732*(degU-db-dt)+5232*(degR-db)+336576*nLow:=by
    linarith only [hk,hc,hl,hi,paid3,hs41,level]
   exact .c2m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

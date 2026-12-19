@@ -31,7 +31,7 @@ private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
 private theorem terminal_ordinary_payer (a e i p:ℤ) (a0:0≤ a)
   (site:(e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1))
   (bound:(a+3*(e-i))/2≤ p):a/2+2*(e-i)≤2*p:=by
- rcases site with s|s|s <;> omega
+ rcases site with s|s|s<;>omega
 private theorem terminal_ordinary_pole (m i c k:ℤ) (c0:0≤ c)
   (bound:2*((m+1)/2)-2*i+4*c≤ k):m≤ k+2*i:=by omega
 theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Syzygy D}
@@ -115,14 +115,14 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Sy
  obtain ⟨_,Wl,_⟩:=alpha_second_quartic_orders (a:=a) (b:=b) (c:=cY) (V:=V) (H:=H)
   (M:=M) (R:=R₀) (T:=T₀) x aN bN MN Tne Md Md0 Hnorm Hform e i m me vO cO
  change (e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1) at site
- have e0:0≤ e:=by rcases site with s|s|s <;> rw [s.1] <;> decide
+ have e0:0≤ e:=by rcases site with s|s|s<;>rw [s.1]<;>decide
  have i0:i=0∨i=1:=by
   rcases site with s|s|s
   ·exact Or.inl s.2
   ·exact Or.inl s.2
   ·exact Or.inr s.2
- have ie:i≤ e:=by rcases site with s|s|s <;> rw [s.1,s.2] <;> decide
- have c0:0≤ c:=by unfold c alphaThreeCredit;split <;> decide
+ have ie:i≤ e:=by rcases site with s|s|s<;>rw [s.1,s.2]<;>decide
+ have c0:0≤ c:=by unfold c alphaThreeCredit;split<;>decide
  have α0:0≤α:=by unfold α a;rw [extended_polynomial_order];positivity
  have ⟨pd,qd,rd⟩:=shifted_square_derivatives p q r (C y) p2 q2 r2
  change rationalDerivative (a*cY)=P^2 at pd
@@ -288,6 +288,3 @@ theorem alpha_deep_payer_orders (x:F) {a b p q v M g R gamma f P Q:E}
  refine ⟨by omega,?_,?_⟩
  ·exact alpha_middle_payer_order x bn qn mn gn γn Rn pn γ0 bEq e i m me pOrd bD
  ·exact alpha_leading_payer_order x an qn gn γn fn Rn Qn γ0 aEq e i m shift pOrd aD
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

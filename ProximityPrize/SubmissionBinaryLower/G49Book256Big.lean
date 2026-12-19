@@ -52,7 +52,7 @@ theorem branchNet49256Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
    linarith only [hk,hc,hl,hi,paid4,hs41,level]
   have qs:995008855800832+419735724*zDen+2959096443*degY+5507886704*db+3178746168*dt+1070339152*δ+3999999992*nThree+600521172*nOne≤677779428*degK+1970342992*degU+826426000*degR+4000002048*nLow+18394460*back:=by
    linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-  have sharp:3584≤degY ∨ 249033182980402+105097989*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤169875740*degK+491732476*degU+208759167*degR+1000000512*nLow+4569257*back:=by
+  have sharp:3584≤degY∨249033182980402+105097989*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤169875740*degK+491732476*degU+208759167*degR+1000000512*nLow+4569257*back:=by
    rcases cm with far|cm
    ·exact .inl far
    right
@@ -73,7 +73,7 @@ theorem branchNet49256Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
    linarith only [hk,hc,hl,hi,paid4,hs41,level]
   have qs:995008855800832-1170528852*zDen+2959096443*degY+5507886704*db+3178746168*dt+1070339152*δ+3999999992*nThree+600521172*nOne≤1075345572*degK+1175210704*degU+31293712*degR+4000002048*nLow+18394460*back:=by
    linarith only [hk,hc,hl,hi,hx,paidS,hs41,level]
-  have sharp:3584≤degY ∨ 249033182980402-293311947*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤269478224*degK+292527508*degU+9554199*degR+1000000512*nLow+4569257*back:=by
+  have sharp:3584≤degY∨249033182980402-293311947*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤269478224*degK+292527508*degU+9554199*degR+1000000512*nLow+4569257*back:=by
    rcases cm with far|cm
    ·exact .inl far
    right
@@ -81,4 +81,3 @@ theorem branchNet49256Big {db dt back δ H degR zDen degK degU degY nLow nOne nT
    simp only [Weight.score] at paid2S
    linarith only [hk,hc,hl,hi,hx,paid2S,hs41,level,cm]
   exact .c12m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2) (by exact_mod_cast q3) (by exact_mod_cast q4) (by exact_mod_cast qs) (by exact_mod_cast sharp)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

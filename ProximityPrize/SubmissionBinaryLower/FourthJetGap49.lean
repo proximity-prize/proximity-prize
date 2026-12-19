@@ -68,6 +68,3 @@ theorem plusV (hp:g.Prim) (S:Finset (g.Sect B))
   ·norm_num
   exact_mod_cast le_of_not_gt high)
  norm_num;linarith
-end Factors
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

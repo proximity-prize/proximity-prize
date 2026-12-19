@@ -136,7 +136,7 @@ private theorem k2_shape43 {a H ρ τ y θ γ m:ℤ}
  have hmin:=B.third_term_alternative
  have hy:y=1:=B.source_order.trans (ite_eq_left (by omega))
  norm_num [betaContactConstant,betaWronskianConstant] at hc hp hmin
- rcases hmin with h|h|h <;> omega
+ rcases hmin with h|h|h<;>omega
 theorem NativeFlatBetaData.k2_deep47 (B:NativeFlatBetaData S p q r) (i:I)
   (liftY:K[X]) (bn:D.gj 1≠0)
   (row:BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
@@ -193,4 +193,3 @@ theorem NativeFlatBetaData.k2_deep47 (B:NativeFlatBetaData S p q r) (i:I)
  ·rw [native_plane_coefficient_derivative,ord_algebraMap];positivity
  ·rw [ord_algebraMap];omega
  ·rw [ord_algebraMap,rootMultiplicity_eq_zero ev,Nat.cast_zero]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

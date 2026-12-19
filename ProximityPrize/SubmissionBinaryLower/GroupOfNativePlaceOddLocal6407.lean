@@ -12,12 +12,12 @@ at odd order. At even order it retains at least the same divisibility. -/
 theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
   let m:=P.rootMultiplicity x
   (m % 2=1→P.derivative≠0∧P.derivative.rootMultiplicity x=m - 1) ∧
-  (m % 2=0→(X-C x)^m ∣ P.derivative):=by
+  (m % 2=0→(X-C x)^m∣P.derivative):=by
  let z:=X-C x
  let m:=P.rootMultiplicity x
  obtain ⟨U,hU,hnot⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
  change P=z^m*U at hU
- have Un: ¬ z ∣ U:=hnot
+ have Un: ¬ z∣U:=hnot
  have eu:U.eval x≠0:=fun h=> Un (dvd_iff_isRoot.mpr h)
  have zd:z.derivative=1:=by simp [z,derivative_sub]
  have form:P.derivative=(m:F[X])*z^(m-1)*U+z^m*U.derivative:=by
@@ -36,9 +36,9 @@ theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
    ring
   have pn:=mul_ne_zero (pow_ne_zero (m-1) (X_sub_C_ne_zero x)) Te
   refine ⟨pde ▸ pn, ?_⟩
-  have e:=(le_rootMultiplicity_iff (pde ▸ pn)).mpr (show z^(m-1) ∣ P.derivative from
+  have e:=(le_rootMultiplicity_iff (pde ▸ pn)).mpr (show z^(m-1)∣P.derivative from
    ⟨T,pde⟩)
-  have hnot': ¬ z^m ∣ P.derivative:=by
+  have hnot': ¬ z^m∣P.derivative:=by
    intro dv
    rw [pde,show z^m=z^(m-1)*z by rw [← pow_succ];congr 1;omega] at dv
    exact (fun h=> tn (dvd_iff_isRoot.mp h))
@@ -69,7 +69,7 @@ theorem derivative_order_at_place (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0
 term divisible by the eighth spatial power while avoiding a prescribed finite
 collection of zero rational evaluations. -/
 theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
-  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8 ∣ Y-C y∧B.eval (ι Y)≠0:=by
+  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y∧B.eval (ι Y)≠0:=by
  let z:=X-C x
  let Y (j:ℕ):=C y+z^(8*(j+1))
  have inj:Function.Injective (fun j=> ι (Y j)):=by
@@ -93,7 +93,7 @@ theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
   rw [e,derivative_add,derivative_C,derivative_pow]
   have two:((2:ℕ):F)=0:=CharP.cast_eq_zero _ 2
   rw [two,map_zero,zero_mul,zero_mul,zero_add]
- ·change z^8 ∣ C y+z^(8*(j+1))-C y
+ ·change z^8∣C y+z^(8*(j+1))-C y
   rw [add_sub_cancel_left]
   exact pow_dvd_pow _ (by omega)
 /-- Mixed derivative contacts for a rational plane with cleared denominator.
@@ -101,8 +101,8 @@ Divisibility hypotheses also cover an identically zero differentiated row. -/
 theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
   (Un:U≠0) (δn:δ≠0) (Pn:P≠0)
   (sq:P^2=(A*C).derivative)
-  (hA:(X-Polynomial.C x)^da*δ ∣ (A*U).derivative)
-  (hC:(X-Polynomial.C x)^dc*δ ∣ (C*U).derivative):
+  (hA:(X-Polynomial.C x)^da*δ∣(A*U).derivative)
+  (hC:(X-Polynomial.C x)^dc*δ∣(C*U).derivative):
   min ((A.rootMultiplicity x:ℤ)+dc) ((C.rootMultiplicity x:ℤ)+da) ≤
    2*(P.rootMultiplicity x:ℤ)+ord x (ι U/ι δ):=by
  let z:=X-Polynomial.C x
@@ -110,15 +110,15 @@ theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
  have wr:P^2*U=A*(C*U).derivative+C*(A*U).derivative:=by
   rw [sq,derivative_mul,derivative_mul,derivative_mul]
   linear_combination -CharTwo.two_eq_zero (R:=F[X])*A*C*U.derivative
- have d₁:z^(A.rootMultiplicity x+dc)*δ ∣ A*(C*U).derivative:=by
+ have d₁:z^(A.rootMultiplicity x+dc)*δ∣A*(C*U).derivative:=by
   simpa only [pow_add,mul_assoc] using mul_dvd_mul (pow_rootMultiplicity_dvd A x) hC
- have d₂:z^(C.rootMultiplicity x+da)*δ ∣ C*(A*U).derivative:=by
+ have d₂:z^(C.rootMultiplicity x+da)*δ∣C*(A*U).derivative:=by
   simpa only [pow_add,mul_assoc] using mul_dvd_mul (pow_rootMultiplicity_dvd C x) hA
- have e₁:z^m*δ ∣ A*(C*U).derivative:=
+ have e₁:z^m*δ∣A*(C*U).derivative:=
   (mul_dvd_mul_right (pow_dvd_pow z (min_le_left _ _)) δ).trans d₁
- have e₂:z^m*δ ∣ C*(A*U).derivative:=
+ have e₂:z^m*δ∣C*(A*U).derivative:=
   (mul_dvd_mul_right (pow_dvd_pow z (min_le_right _ _)) δ).trans d₂
- obtain ⟨J,eq⟩:z^m*δ ∣ P^2*U:=by rw [wr];exact dvd_add e₁ e₂
+ obtain ⟨J,eq⟩:z^m*δ∣P^2*U:=by rw [wr];exact dvd_add e₁ e₂
  have Jn:=right_ne_zero_of_mul (eq ▸ mul_ne_zero (pow_ne_zero 2 Pn) Un)
  have zn:z≠0:=X_sub_C_ne_zero _
  have h:=congrArg (Polynomial.rootMultiplicity x) eq
@@ -168,12 +168,12 @@ theorem shifted_wronskian_squares (a b c p q r y:F[X])
  ·rw [add_pow_char _ _ 2,mul_pow,r2,q2]
   have e:b*(a*y^4+b*y^2+c)=(a*b)*y^4+(b*y)^2+b*c:=by ring
   rw [e,derivative_add,derivative_add,deriv_square,derivative_mul (f:=a*b),
-   deriv_fourth,mul_zero,add_zero,add_zero, ← pow_mul y]
+   deriv_fourth,mul_zero,add_zero,add_zero,← pow_mul y]
   ring
 /-- Select the flat ordinate lift so the orders of the translated plane,
 quartic constant, and both translated minor square roots are finite. -/
 theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0):
-  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8 ∣ Y-C y ∧
+  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y ∧
    v+ι Y≠0∧a*(ι Y)^4+b*(ι Y)^2+c≠0∧p+q*ι Y≠0∧r+q*(ι Y)^2≠0:=by
  let U:E[X]:=X+C v
  let H:E[X]:=C a*X^4+C b*X^2+C c
@@ -211,5 +211,3 @@ theorem polynomial_wronskian_relation (a b c p q r:F[X])
  rw [p2,q2,r2,derivative_mul,derivative_mul,derivative_mul]
  linear_combination CharTwo.two_eq_zero (R:=F[X]) *
   (a*derivative b*c+a*b*derivative c+b*derivative a*c)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

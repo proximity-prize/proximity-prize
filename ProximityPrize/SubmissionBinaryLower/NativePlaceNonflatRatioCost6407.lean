@@ -34,7 +34,7 @@ structure NativeNonflatRatioData {D:KerD45Data} (S:KerD45Syzygy D) (q:K[X]) wher
 /-- The actual nonflat ratio produces the polynomial derivative payer and
 the native degree at infinity bound. -/
 theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (q r:K[X]) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (O_ne:rationalOdd (nativeBetaCoefficient D)≠0)
@@ -99,7 +99,7 @@ theorem native_nonflat_ratio_data {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   have dom:spatialDegree (lam*f)< spatialDegree (planeMap Ndom*O^2):=by
    rw [spatialDegree_mul lamNe fne,lamDegree,zero_add,spatialDegree_mul Mne (pow_ne_zero 2 O_ne),
     spatialDegree_algebraMap,locator_degree,spatialDegree_pow O_ne,Nat.cast_ofNat]
-   change D.W_F+1-5242875+2*(D.n0+D.n1)<480221 at width
+   change D.W_F+1-5242875+2*(D.n0+D.n1)<482481 at width
    have lo:=D.hWF_lo
    change 5242875≤ D.W_F+1 at lo
    dsimp only [ell,t] at lower fw
@@ -259,7 +259,7 @@ private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X
   unfold V₀ v n₀
   rw [vRep,map_add,map_mul]
   have:=nz _ dn
-  field_simp <;> ring
+  field_simp<;>ring
  have V₀n:V₀≠0:=V₀f.symm ▸ div_ne_zero (nz _ n₀n) (nz _ dn)
  have V₀ord:ord x V₀=-(d.rootMultiplicity x:ℤ):=by
   rw [V₀f,ord_fraction _ n₀n dn,rootMultiplicity_eq_zero nEval,Nat.cast_zero,zero_sub]
@@ -282,7 +282,7 @@ private theorem high_miss_price {D:KerD45Data} (S:KerD45Syzygy D) (p q r n d:K[X
   unfold V₀ U v planeValue y
   simp only [map_add,map_mul]
   change planeMap S.R/planeMap δ+planeMap (C (D.y i))=_
-  field_simp <;> ring
+  field_simp<;>ring
  have un:U≠0:=fun z=> V₀n (by rw [Vq,z,map_zero,zero_div])
  have jets:(X-C x)^8∣y-C (D.y i):=by unfold y;rw [sub_self];exact dvd_zero _
  obtain ⟨hc,hb,_⟩:=native_derivative_contacts_of_flat_lift S i small y derivative_C jets
@@ -433,7 +433,7 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
    rw [locator_order_one_for_ratio i,Nat.cast_one]
    by_cases hi:2≤ D.k i
    ·have positive:=(rootMultiplicity_pos data.auxiliary_ne).mpr (data.auxiliary_high_roots i hi)
-    split_ifs <;> omega
+    split_ifs<;>omega
    ·have here:lift i∈low:=Finset.mem_map.mpr ⟨i,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,
      fun h=> hi (Finset.mem_filter.mp h).2⟩,rfl⟩
     rw [if_pos here]
@@ -441,13 +441,13 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
   ·have h:=map_locator_at x (fun i y=> original ⟨i,y⟩)
    change M₀.eval x≠0 at h
    rw [rootMultiplicity_eq_zero h,Nat.cast_zero,sub_zero]
-   split_ifs <;> omega
+   split_ifs<;>omega
  have negBudget:(ratModel aux).denom.natDegree≤ low.card:=by
   let support:=(ratModel aux).denom.roots.toFinset
   have e:=sum_neg_ord_eq_denom_degree aux support Finset.Subset.rfl
   have lo (x:L) (_:x∈support):(-ord x aux).toNat≤(if x∈low then 1 else 0):=by
    have h:=auxLower x
-   split_ifs at h ⊢ <;> omega
+   split_ifs at h ⊢<;>omega
   have h:=Finset.sum_le_sum lo
   rw [e,Finset.sum_ite,Finset.sum_const_zero,add_zero,Finset.sum_const,Nat.nsmul_eq_mul,mul_one] at h
   exact h.trans (Finset.card_le_card (fun x hx=> (Finset.mem_filter.mp hx).2))
@@ -476,5 +476,3 @@ theorem native_nonflat_plane_cost {D:KerD45Data} (S:KerD45Syzygy D) (dataq:K[X])
  have ph:=data.odd_degree
  have pc:=data.plane_excess
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

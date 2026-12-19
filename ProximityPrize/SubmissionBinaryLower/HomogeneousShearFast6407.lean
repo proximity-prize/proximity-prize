@@ -160,5 +160,3 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-end

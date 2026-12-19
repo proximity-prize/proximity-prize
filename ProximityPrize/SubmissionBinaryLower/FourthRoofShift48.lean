@@ -83,4 +83,3 @@ theorem roof_q_cap48 {D:KerD45Data} (q:K[X]) (qn:q≠0)
  rw [←q2,natDegree_pow] at d
  have l:=natDegree_mul_le (p:=D.gj 2) (q:=D.gj 1)
  lia
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

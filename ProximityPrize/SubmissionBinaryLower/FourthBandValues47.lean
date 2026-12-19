@@ -20,13 +20,12 @@ set_option maxHeartbeats 1550000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 theorem band_values47 (k den mid e g p d c l h r x w a t:ℕ)
-  (pick:k≤318976∧243996≤ den∧l≤24350∧5*k≤1048577+2*den)
+  (pick:k≤323318∧236330≤ den∧l≤28150∧5*k≤1048577+2*den∧100*k+105*l≤32553000)
   (hl:h+l=2097152) (ad:e+p+l≤ k) (bd:g+d≤ k) (cd:c+l≤4194300+k)
   (ps:den+p+l≤ k) (wide:den+e+p+l≤ k+t) (wide2:den+g+d≤ k+t)
   (ub:t≤ e) (md:mid+e+p+l≤ k+g+d) (rd:r+h+d≤ c+p∨r=0)
   (xd:x≤2*p+d) (aa:a+h≤ max (2*g+2*p+c) (e+p+2*r)∨a=0)
   (ww:w+3*h+3*p≤ max (max (6*g+2*x+c) (e+p+2*a)) (h+4*g+d+x+a)):
   2*e+l+2*x+2*w+max (2*g+x+c) (h+d+a)<3*h+3*p∧e+x+l+w<2*t:=by
- obtain ⟨hk,hd,ll,fee⟩:=pick
+ obtain ⟨hk,hd,ll,fee,fee2⟩:=pick
  lia
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

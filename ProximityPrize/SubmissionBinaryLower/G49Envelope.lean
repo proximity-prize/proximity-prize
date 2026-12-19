@@ -31,7 +31,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:43036821760+14786*zDen+131375*degY+178346*nThree+140662*nOne≤31136*(degK-4*db-2*dt)+85938*(degU-db-dt)+39196*(degR-db)+325544*nLow+700*back)
    (p4:717383135136+246988*zDen+2189673*degY+2972346*nThree+1418918*nOne≤518398*(degK-4*db-2*dt)+1433221*(degU-db-dt)+651879*(degR-db)+4492809*nLow+12299*back)
    (sphere:967160957345536+397070560*zDen+2965391547*degY+5507006564*db+3182925452*dt+1073527748*δ+3999999992*nThree+154057772*nOne≤685954954*degK+1954137816*degU+809048932*degR+4000002048*nLow+17890284*back)
-   (sharp:16768≤degY∨16000+4*zDen≤degY ∨ 485026569515280+191853824*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤349914442*degK+963172904*degU+435851522*degR+2000001024*nLow+9021438*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:16768≤degY∨16000+4*zDen≤degY∨485026569515280+191853824*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤349914442*degK+963172904*degU+435851522*degR+2000001024*nLow+9021438*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c2m1 (b0:4*zDen+64≤ degY) (b1:15808≤ degY) (b2:0≤8*zDen+2*degK-4*degU-4*degR)
    (p0:285406598016-332060*zDen+885629*degY+1180660*nThree+1294280*nOne≤334138*(degK-4*db-2*dt)+319760*(degU-db-dt)+12316*(degR-db)+1974892*nLow)
    (p1:14252294400-16604*zDen+44285*degY+98140*nThree+64714*nOne≤16701*(degK-4*db-2*dt)+16060*(degU-db-dt)+640*(degR-db)+129488*nLow)
@@ -39,7 +39,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:43036821760-60622*zDen+131375*degY+178346*nThree+140662*nOne≤49988*(degK-4*db-2*dt)+48234*(degU-db-dt)+1492*(degR-db)+325544*nLow+700*back)
    (p4:717383135136-1009532*zDen+2189673*degY+2972346*nThree+1418918*nOne≤832528*(degK-4*db-2*dt)+804961*(degU-db-dt)+23619*(degR-db)+4492809*nLow+12299*back)
    (sphere:967160957345536-1221866144*zDen+2965391547*degY+5507006564*db+3182925452*dt+1073527748*δ+3999999992*nThree+154057772*nOne≤1090689130*degK+1144669464*degU-419420*degR+4000002048*nLow+17890284*back)
-   (sharp:16768≤degY∨16000+4*zDen≤degY ∨ 485026569515280-622611664*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤553530814*degK+555940160*degU+28618778*degR+2000001024*nLow+9021438*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:16768≤degY∨16000+4*zDen≤degY∨485026569515280-622611664*zDen+1471168793*degY+2798682194*db+1590830284*dt+491235630*δ+1999999996*nThree+148908030*nOne≤553530814*degK+555940160*degU+28618778*degR+2000001024*nLow+9021438*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c3m0 (b0:4*zDen+128≤ degY) (b1:degY≤8576) (b2:8*zDen+2*degK-4*degU-4*degR≤0)
    (p0:88454650368+35100*zDen+76141*degY+592800*nThree+388284*nOne≤63246*(degK-4*db-2*dt)+170280*(degU-db-dt)+85524*(degR-db)+605136*nLow)
    (p1:887237406720+309096*zDen+753599*degY+3566088*nThree+3028992*nOne≤651090*(degK-4*db-2*dt)+1662192*(degU-db-dt)+836112*(degR-db)+6621144*nLow)
@@ -62,14 +62,14 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p2:87369973248+31440*zDen+262599*degY+356692*nThree+281392*nOne≤62240*(degK-4*db-2*dt)+171988*(degU-db-dt)+77736*(degR-db)+651196*nLow+1400*back)
    (p3:72835575104+25402*zDen+218620*degY+297164*nThree+266191*nOne≤51727*(degK-4*db-2*dt)+143563*(degU-db-dt)+64661*(degR-db)+487891*nLow+1246*back)
    (sphere:406219801698944+152509744*zDen+1219448469*degY+2278511324*db+1314132100*dt+439962756*δ+1652782300*nThree+554502292*nOne≤282280080*degK+809711860*degU+339679144*degR+2000001024*nLow+7517490*back)
-   (sharp:9216≤degY ∨ 610285108281796+228541980*zDen+1423782020*degY+3415618980*db+1960719705*dt+640862802*δ+2466365367*nThree+824876061*nOne≤423192072*degK+1204363809*degU+518486883*degR+3000001536*nLow+11253531*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:9216≤degY∨610285108281796+228541980*zDen+1423782020*degY+3415618980*db+1960719705*dt+640862802*δ+2466365367*nThree+824876061*nOne≤423192072*degK+1204363809*degU+518486883*degR+3000001536*nLow+11253531*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c4m1 (b0:4*zDen+128≤ degY) (b1:548864+16*zDen≤67*degY) (b2:0≤8*zDen+2*degK-4*degU-4*degR)
    (p0:14454704128-17174*zDen+44070*degY+98800*nThree+64714*nOne≤16301*(degK-4*db-2*dt)+16920*(degU-db-dt)+1910*(degR-db)+100916*nLow)
    (p1:87076353536-111696*zDen+263483*degY+356800*nThree+60124*nOne≤101024*(degK-4*db-2*dt)+94476*(degU-db-dt)+6752*(degR-db)+400892*nLow)
    (p2:87369973248-118512*zDen+262599*degY+356692*nThree+281392*nOne≤99728*(degK-4*db-2*dt)+97012*(degU-db-dt)+2760*(degR-db)+651196*nLow+1400*back)
    (p3:72835575104-99734*zDen+218620*degY+297164*nThree+266191*nOne≤83011*(degK-4*db-2*dt)+80995*(degU-db-dt)+2093*(degR-db)+487891*nLow+1246*back)
    (sphere:406219801698944-528291584*zDen+1219448469*degY+2278511324*db+1314132100*dt+439962756*δ+1652782300*nThree+554502292*nOne≤452480412*degK+469311196*degU-721520*degR+2000001024*nLow+7517490*back)
-   (sharp:9216≤degY ∨ 610285108281796-792033540*zDen+1423782020*degY+3415618980*db+1960719705*dt+640862802*δ+2466365367*nThree+824876061*nOne≤678335952*degK+694076049*degU+8199123*degR+3000001536*nLow+11253531*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:9216≤degY∨610285108281796-792033540*zDen+1423782020*degY+3415618980*db+1960719705*dt+640862802*δ+2466365367*nThree+824876061*nOne≤678335952*degK+694076049*degU+8199123*degR+3000001536*nLow+11253531*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c5m0 (b0:4*zDen+256≤ degY) (b1:degY≤4352) (b2:8*zDen+2*degK-4*degU-4*degR≤0)
    (p0:184155799450+85425*zDen+115518*degY+737900*nThree+516825*nOne≤137900*(degK-4*db-2*dt)+342475*(degU-db-dt)+170000*(degR-db)+962625*nLow)
    (p1:7351002479800+2701400*zDen+3133333*degY+49400000*nThree+32357000*nOne≤5444650*(degK-4*db-2*dt)+13813800*(degU-db-dt)+6765900*(degR-db)+64717000*nLow)
@@ -91,7 +91,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:22031385216+8189*zDen+65642*degY+89173*nThree+70362*nOne≤15564*(degK-4*db-2*dt)+42977*(degU-db-dt)+19334*(degR-db)+162799*nLow+350*back)
    (p4:293825217536+108784*zDen+875091*degY+1188952*nThree+563840*nOne≤207040*(degK-4*db-2*dt)+573956*(degU-db-dt)+257212*(degR-db)+1793304*nLow+4932*back)
    (sphere:819739617974784+340692436*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤568298260*degK+1614476876*degU+669871868*degR+4000002048*nLow+15067628*back)
-   (sharp:5376≤degY ∨ 822773033240256+340376156*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤567973920*degK+1606951168*degU+677056364*degR+4000002048*nLow+15074872*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:5376≤degY∨822773033240256+340376156*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤567973920*degK+1606951168*degU+677056364*degR+4000002048*nLow+15074872*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c6m1 (b0:4*zDen+256≤ degY) (b1:4608≤ degY) (b2:0≤8*zDen+2*degK-4*degU-4*degR)
    (p0:43681099008-48190*zDen+132556*degY+177098*nThree+123260*nOne≤50201*(degK-4*db-2*dt)+47832*(degU-db-dt)+5814*(degR-db)+229476*nLow)
    (p1:290519740928-379480*zDen+877601*degY+1976000*nThree+1294280*nOne≤339682*(degK-4*db-2*dt)+308672*(degU-db-dt)+18288*(degR-db)+2588592*nLow)
@@ -99,7 +99,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:22031385216-29059*zDen+65642*degY+89173*nThree+70362*nOne≤24876*(degK-4*db-2*dt)+24353*(degU-db-dt)+710*(degR-db)+162799*nLow+350*back)
    (p4:293825217536-388496*zDen+875091*degY+1188952*nThree+563840*nOne≤331360*(degK-4*db-2*dt)+325316*(degU-db-dt)+8572*(degR-db)+1793304*nLow+4932*back)
    (sphere:819739617974784-987934508*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back)
-   (sharp:5376≤degY ∨ 822773033240256-987931492*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤900050832*degK+942797344*degU+12902540*degR+4000002048*nLow+15074872*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:5376≤degY∨822773033240256-987931492*zDen+1517288961*degY+4555903212*db+2622300032*dt+869595316*δ+3298800128*nThree+1103979944*nOne≤900050832*degK+942797344*degU+12902540*degR+4000002048*nLow+15074872*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c7m0 (b0:4*zDen+512≤ degY) (b1:degY=512) (b2:zDen=0) (b3:8*zDen+2*degK-4*degU-4*degR≤0)
    (p0:14755819024+5756*zDen+43803*degY+98800*nThree+64714*nOne≤10884*(degK-4*db-2*dt)+27694*(degU-db-dt)+13512*(degR-db)+100856*nLow)
    (p1:147702161880+58102*zDen+438097*degY+594350*nThree+505528*nOne≤108700*(degK-4*db-2*dt)+276662*(degU-db-dt)+135124*(degR-db)+1104060*nLow)
@@ -175,7 +175,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:7375874560+2800*zDen+21883*degY+29724*nThree+23444*nOne≤5168*(degK-4*db-2*dt)+14381*(degU-db-dt)+6473*(degR-db)+54273*nLow+117*back)
    (p4:29509791744+11120*zDen+87509*degY+118892*nThree+56436*nOne≤20616*(degK-4*db-2*dt)+57636*(degU-db-dt)+25844*(degR-db)+179448*nLow+496*back)
    (sphere:995008855800832+419735724*zDen+2959096443*degY+5507886704*db+3178746168*dt+1070339152*δ+3999999992*nThree+600521172*nOne≤677779428*degK+1970342992*degU+826426000*degR+4000002048*nLow+18394460*back)
-   (sharp:3584≤degY ∨ 249033182980402+105097989*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤169875740*degK+491732476*degU+208759167*degR+1000000512*nLow+4569257*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:3584≤degY∨249033182980402+105097989*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤169875740*degK+491732476*degU+208759167*degR+1000000512*nLow+4569257*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c12m1 (b0:4*zDen+512≤ degY) (b1:3072≤ degY) (b2:0≤8*zDen+2*degK-4*degU-4*degR)
    (p0:29323094016-36028*zDen+87835*degY+189824*nThree+129428*nOne≤33646*(degK-4*db-2*dt)+31576*(degU-db-dt)+2728*(degR-db)+207256*nLow)
    (p1:14695635712-17547*zDen+43964*degY+54850*nThree+59572*nOne≤16772*(degK-4*db-2*dt)+15859*(degU-db-dt)+1439*(degR-db)+119137*nLow)
@@ -183,7 +183,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:7375874560-9536*zDen+21883*degY+29724*nThree+23444*nOne≤8252*(degK-4*db-2*dt)+8213*(degU-db-dt)+305*(degR-db)+54273*nLow+117*back)
    (p4:29509791744-38320*zDen+87509*degY+118892*nThree+56436*nOne≤32976*(degK-4*db-2*dt)+32916*(degU-db-dt)+1124*(degR-db)+179448*nLow+496*back)
    (sphere:995008855800832-1170528852*zDen+2959096443*degY+5507886704*db+3178746168*dt+1070339152*δ+3999999992*nThree+600521172*nOne≤1075345572*degK+1175210704*degU+31293712*degR+4000002048*nLow+18394460*back)
-   (sharp:3584≤degY ∨ 249033182980402-293311947*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤269478224*degK+292527508*degU+9554199*degR+1000000512*nLow+4569257*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:3584≤degY∨249033182980402-293311947*zDen+739200043*degY+1379994603*db+794929900*dt+264696281*δ+999999998*nThree+150239231*nOne≤269478224*degK+292527508*degU+9554199*degR+1000000512*nLow+4569257*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c13m0 (b0:4*zDen+1024≤ degY) (b1:degY=1024) (b2:zDen=0) (b3:8*zDen+2*degK-4*degU-4*degR≤0)
    (p0:14750963216+6202*zDen+43917*degY+98800*nThree+64714*nOne≤10874*(degK-4*db-2*dt)+27686*(degU-db-dt)+13388*(degR-db)+100828*nLow)
    (p1:14750963216+6202*zDen+43917*degY+59488*nThree-19592*nOne≤10874*(degK-4*db-2*dt)+27686*(degU-db-dt)+13388*(degR-db)+35152*nLow)
@@ -227,7 +227,7 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:29493737472+10592*zDen+87385*degY+118896*nThree+93788*nOne≤20718*(degK-4*db-2*dt)+57432*(degU-db-dt)+25884*(degR-db)+217104*nLow+468*back)
    (p4:29512615936+10540*zDen+87363*degY+118892*nThree+56456*nOne≤20650*(degK-4*db-2*dt)+57520*(degU-db-dt)+25832*(degR-db)+179420*nLow+496*back)
    (sphere:1223347416381440+509548168*zDen+3558938805*degY+5833009424*db+3133205536*dt+1733606544*δ+3999999992*nThree+2167004656*nOne≤585642682*degK+2828723436*degU+661715260*degR+4000022048*nLow+108350408*back)
-   (sharp:4096≤degY ∨ 995984372449148+431148424*zDen+2959557583*degY+5511207332*db+3176143908*dt+1065581140*δ+3999999992*nThree+303719136*nOne≤679106168*degK+1967598676*degU+827183984*degR+3446159860*nLow+18708388*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:4096≤degY∨995984372449148+431148424*zDen+2959557583*degY+5511207332*db+3176143908*dt+1065581140*δ+3999999992*nThree+303719136*nOne≤679106168*degK+1967598676*degU+827183984*degR+3446159860*nLow+18708388*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | c16m1 (b0:4*zDen+1024≤ degY) (b1:3072≤ degY) (b2:0≤8*zDen+2*degK-4*degU-4*degR)
    (p0:29304926208-36688*zDen+87775*degY+197600*nThree+129428*nOne≤33834*(degK-4*db-2*dt)+31256*(degU-db-dt)+2468*(degR-db)+201712*nLow)
    (p1:88135000064-109300*zDen+263339*degY+356608*nThree+303408*nOne≤101410*(degK-4*db-2*dt)+93648*(degU-db-dt)+7668*(degR-db)+662536*nLow)
@@ -235,6 +235,5 @@ inductive GrowsMove49 (db dt back δ degR zDen degK degU degY nLow nOne nThree:�
    (p3:29493737472-39520*zDen+87385*degY+118896*nThree+93788*nOne≤33246*(degK-4*db-2*dt)+32376*(degU-db-dt)+828*(degR-db)+217104*nLow+468*back)
    (p4:29512615936-39668*zDen+87363*degY+118892*nThree+56456*nOne≤33202*(degK-4*db-2*dt)+32416*(degU-db-dt)+728*(degR-db)+179420*nLow+496*back)
    (sphere:1223347416381440-1335499928*zDen+3558938805*degY+5833009424*db+3133205536*dt+1733606544*δ+3999999992*nThree+2167004656*nOne≤1046904706*degK+1906199388*degU-260808788*degR+4000022048*nLow+108350408*back)
-   (sharp:4096≤degY ∨ 995984372449148-1152359672*zDen+2959557583*degY+5511207332*db+3176143908*dt+1065581140*δ+3999999992*nThree+303719136*nOne≤1074983192*degK+1175844628*degU+35429936*degR+3446159860*nLow+18708388*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
+   (sharp:4096≤degY∨995984372449148-1152359672*zDen+2959557583*degY+5511207332*db+3176143908*dt+1065581140*δ+3999999992*nThree+303719136*nOne≤1074983192*degK+1175844628*degU+35429936*degR+3446159860*nLow+18708388*back):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
  | pe (w:PERows49 db dt back degR zDen degK degU degY nLow nOne nThree):GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

@@ -61,6 +61,3 @@ theorem local_order (R P:K[X]) (F:ContactPoly K) (Q:BiPoly K) (n:ℕ)
   rw [onF,CharTwo.add_self_eq_zero]
  ·have hh:=congrArg (fun W:BiPoly K=>W.coeff 0) gen
   simpa only [coeff_dXBi,coeff_derivative,Nat.cast_zero,zero_add,mul_one] using hh
-end Mandatory
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

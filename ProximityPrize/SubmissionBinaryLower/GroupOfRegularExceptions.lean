@@ -100,13 +100,13 @@ lemma evalContact_contactDeriv {F:Type*} [Field F] [CharP F 2]
   induction g using Polynomial.induction_on' with
   | add a b ha hb=>
     rw [dXBi_add,Polynomial.derivative_add,Polynomial.eval_add,Polynomial.eval_add,
-     Polynomial.eval_add,Polynomial.derivative_add, ← ha, ← hb]
+     Polynomial.eval_add,Polynomial.derivative_add,← ha,← hb]
     ring
   | monomial j p=>
     have hdX:dXBi (Polynomial.monomial j p)=Polynomial.monomial j p.derivative:=by
      apply Polynomial.ext;intro m
      rw [coeff_dXBi,Polynomial.coeff_monomial,Polynomial.coeff_monomial]
-     simp only [Finsupp.single_apply];split_ifs <;> simp
+     simp only [Finsupp.single_apply];split_ifs<;>simp
     rw [hdX,Polynomial.derivative_monomial,Polynomial.eval_monomial,Polynomial.eval_monomial,
      Polynomial.eval_monomial,Polynomial.derivative_mul,Polynomial.derivative_pow]
     cases j with
@@ -124,16 +124,16 @@ lemma evalContact_contactDeriv {F:Type*} [Field F] [CharP F 2]
     rw [coeff_contactDeriv,Polynomial.coeff_add]
     simp only [Polynomial.coeff_monomial,Finsupp.single_apply]
     cases m with
-    | zero=> simp only [↓reduceIte,add_zero,Nat.succ_ne_zero];split_ifs <;> simp [dXBi_zero]
+    | zero=> simp only [↓reduceIte,add_zero,Nat.succ_ne_zero];split_ifs<;>simp [dXBi_zero]
     | succ m'=>
       simp only [Nat.succ_ne_zero, ↓reduceIte,Nat.succ_sub_one,Nat.succ.injEq]
-      split_ifs <;> simp [dXBi_zero]
+      split_ifs<;>simp [dXBi_zero]
    have hev_mon: ∀ (m:ℕ) (h:BiPoly F),
      evalContact (Polynomial.monomial m h) P=h.eval P*P.derivative^m:=fun m h=> by
     unfold evalContact
     rw [Polynomial.map_monomial,Polynomial.eval_monomial,Polynomial.coe_evalRingHom]
    rw [hcd,evalContact_add,hev_mon,hev_mon,hev_mon,Polynomial.derivative_mul,
-    Polynomial.derivative_pow,hddP,mul_zero,mul_zero,add_zero, ← hbi g]
+    Polynomial.derivative_pow,hddP,mul_zero,mul_zero,add_zero,← hbi g]
    rw [pow_succ];ring
 /-- Table 4 exact integer gap `G_z = W_F - (wY - 1) - (a1 + 3 a2 + 5 a3) + a0`. -/
 def G_val (W_F:ℕ) (k:Idx→ℕ) (Az:Finset Idx):ℤ:=
@@ -158,7 +158,7 @@ lemma sum_2k_sub_1_le_G_val (W_F:ℕ) (k:Idx→ℕ) (Az:Finset Idx):
     Finset.sum_const_zero,add_zero,sub_zero,Finset.sum_const,nsmul_eq_mul]
    push_cast;ring
   rw [hrew]
-  apply Finset.sum_le_sum;intro i _;split_ifs <;> omega
+  apply Finset.sum_le_sum;intro i _;split_ifs<;>omega
  omega
 /-! ### Part 2: Global `Z`-Specialization & Table 4 Syzygy Helpers -/
 lemma card_evalZ_poly_eq_zero_le (P:Polynomial (Polynomial Fld)) {H:ℕ}
@@ -211,13 +211,13 @@ lemma degZ_mul_poly_le {A B:Polynomial (Polynomial Fld)} {DA DB:ℕ}
  refine (Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun x _=> ?_)
  exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add (hA x.1) (hB x.2))
 lemma degZ_prod_poly_le {ι:Type*} (s:Finset ι) (f:ι→Polynomial (Polynomial Fld)) (D:ℕ)
-  (hf: ∀ i∈s, ∀ a,((f i).coeff a).natDegree≤D) (a:ℕ):
+  (hf: ∀ i∈s,∀ a,((f i).coeff a).natDegree≤D) (a:ℕ):
   ((∏ i∈s,f i).coeff a).natDegree≤s.card*D:=by
  classical
  induction s using Finset.induction_on generalizing a with
  | empty=>
    simp only [Finset.prod_empty,Polynomial.coeff_one,Finset.card_empty,zero_mul]
-   split_ifs <;> simp
+   split_ifs<;>simp
  | insert i s hi ih=>
    rw [Finset.prod_insert hi,Finset.card_insert_of_notMem hi,Nat.add_one_mul]
    have h1:=degZ_mul_poly_le (hf i (Finset.mem_insert_self i s))
@@ -259,7 +259,7 @@ lemma degZ_PjZ_le {W_F D_ZF:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld)
  refine (Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun e _=> ?_)
  dsimp only [Function.comp_apply]
  split_ifs
- ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs <;> simp [hfc e]
+ ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs<;>simp [hfc e]
  ·simp
 lemma degZ_CjZ_le {W_F D_ZF:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld)
   (hfc: ∀ e,(f_coord e).natDegree≤D_ZF) (j:Fin 3) (a:ℕ):
@@ -268,7 +268,7 @@ lemma degZ_CjZ_le {W_F D_ZF:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld)
  refine (Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun e _=> ?_)
  dsimp only [Function.comp_apply]
  split_ifs
- ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs <;> simp [hfc e]
+ ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs<;>simp [hfc e]
  ·simp
 lemma degZ_BjZ_le {W_F D_ZF:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld)
   (hfc: ∀ e,(f_coord e).natDegree≤D_ZF) (j:Fin 3) (a:ℕ):
@@ -277,7 +277,7 @@ lemma degZ_BjZ_le {W_F D_ZF:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld)
  refine (Polynomial.natDegree_sum_le _ _).trans (Finset.sup_le fun e _=> ?_)
  dsimp only [Function.comp_apply]
  split_ifs
- ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs <;> simp [hfc e]
+ ·simp only [Polynomial.coeff_monomial,Finsupp.single_apply];split_ifs<;>simp [hfc e]
  ·simp
 /-- Convert `p(Z, T), c(Z, T), b(Z, T) ∈ Fld[Z][T]` into the linear-in-`Y` trivariate
 `U_Z(Z, X, Y) = (b(Z, X^2) + X * c(Z, X^2)) + p(Z, X^2) * Y : BiPoly (Polynomial Fld)`! -/
@@ -362,7 +362,7 @@ lemma cLiftZ_sum_kerDBasisPoly {W_F d:ℕ} (f_coord:KerDIdx wY W_F d→Fld):
 lemma cLiftZ_wdeg {F0:ContactPoly Fld}:wdeg wY (cLiftZ F0)=wdeg wY F0:=by
  have h1: ∀ W,wdeg wY (cLiftZ F0)≤W↔wdeg wY F0≤W:=fun W=> by
   rw [wdeg_le_iff,wdeg_le_iff]
-  constructor <;> intro h k j i hnz
+  constructor<;>intro h k j i hnz
   ·exact h k j i (by simpa [cLiftZ] using hnz)
   ·exact h k j i (by simpa [cLiftZ] using hnz)
  exact le_antisymm ((h1 _).mpr le_rfl) ((h1 _).mp le_rfl)
@@ -384,8 +384,8 @@ open scoped BigOperators
 set_option maxHeartbeats 1800000
 variable {K:Type*} [Field K] [CharP K 2]
 private theorem shift_dvd_iff (x:K) (y:K[X]) (n:ℕ) (p:BiPoly (Polynomial K)):
-  C (Polynomial.X:(Polynomial K)[X])^n ∣ lineShiftHom x y p ↔
-  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^n ∣ p:=by
+  C (Polynomial.X:(Polynomial K)[X])^n∣lineShiftHom x y p ↔
+  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^n∣p:=by
  let inv:=P64C6Coordinates.shiftHom (-(C x)) (-y)
  have unshift (f:BiPoly (Polynomial K)):inv (lineShiftHom x y f)=f:=by
   change P64C6Coordinates.shiftHom _ _ (P64C6Coordinates.shiftHom (C x) y f)=f
@@ -404,18 +404,18 @@ private theorem shift_dvd_iff (x:K) (y:K[X]) (n:ℕ) (p:BiPoly (Polynomial K)):
   exact dvd_mul_right _ _
 theorem locator_of_tests (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (b s J order:ℕ)
   (hF:F.natDegree≤1) (hG:G.natDegree≤ s) (dF:contactDeriv F=0) (dG:contactDeriv G=0)
-  (hreg: ¬C ((Polynomial.X:(Polynomial K)[X])-C (C x)) ∣ F.coeff 1)
+  (hreg: ¬C ((Polynomial.X:(Polynomial K)[X])-C (C x))∣F.coeff 1)
   (hdeg:(resultant F G 1 s).natDegree≤ J+4*s)
   (hord:OrdGE (resultant F G 1 s) x y (order))
-  (htest: ∀ i< b, ∀ j,order≤2*i+j→j≤ J+4*s →
+  (htest: ∀ i< b,∀ j,order≤2*i+j→j≤ J+4*s →
     (((lineShiftHom x y (resultant F G 1 s)).coeff j).coeff (2*i))=0):
-  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s:=by
+  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b)∣resultant F G 1 s:=by
  let r:=resultant F G 1 s
  let p:=lineShiftHom x y r
  have hcap:p.natDegree≤ J+4*s:=(P64C7Auxiliary.lineShift_degree_le r x y).trans hdeg
- have step (i:ℕ) (hi:i< b) (ih:C (Polynomial.X:(Polynomial K)[X])^(2*i) ∣ p):
-   C (Polynomial.X:(Polynomial K)[X])^(2*(i+1)) ∣ p:=by
-  have middle:C (Polynomial.X:(Polynomial K)[X])^(2*i+1) ∣ p:=by
+ have step (i:ℕ) (hi:i< b) (ih:C (Polynomial.X:(Polynomial K)[X])^(2*i)∣p):
+   C (Polynomial.X:(Polynomial K)[X])^(2*(i+1))∣p:=by
+  have middle:C (Polynomial.X:(Polynomial K)[X])^(2*i+1)∣p:=by
    rw [←map_pow,C_dvd_iff_dvd_coeff] at ih ⊢
    intro j
    rw [X_pow_dvd_iff]
@@ -432,19 +432,19 @@ theorem locator_of_tests (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (b s J 
   apply (shift_dvd_iff x y _ r).mpr
   simpa only [Nat.mul_add,Nat.mul_one] using hnext
  apply (shift_dvd_iff x y _ r).mp
- have all (j:ℕ) (hj:j≤ b):C (Polynomial.X:(Polynomial K)[X])^(2*j) ∣ p:=by
+ have all (j:ℕ) (hj:j≤ b):C (Polynomial.X:(Polynomial K)[X])^(2*j)∣p:=by
   induction j with
   | zero=> simp
   | succ j ih=> exact step j (by omega) (ih (by omega))
  exact all b le_rfl
 theorem regular_locator (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (m b s J:ℕ)
   (hF:F.natDegree≤1) (hG:G.natDegree≤ s) (dF:contactDeriv F=0) (dG:contactDeriv G=0)
-  (hreg: ¬C ((Polynomial.X:(Polynomial K)[X])-C (C x)) ∣ F.coeff 1)
+  (hreg: ¬C ((Polynomial.X:(Polynomial K)[X])-C (C x))∣F.coeff 1)
   (hdeg:(resultant F G 1 s).natDegree≤ J+4*s)
   (hord:OrdGE (resultant F G 1 s) x y (2*m+3*s))
-  (htest: ∀ i< b, ∀ j,2*m+3*s≤2*i+j→j≤ J+4*s →
+  (htest: ∀ i< b,∀ j,2*m+3*s≤2*i+j→j≤ J+4*s →
     (((lineShiftHom x y (resultant F G 1 s)).coeff j).coeff (2*i))=0):
-  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s:=
+  C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b)∣resultant F G 1 s:=
  locator_of_tests F G x y b s J (2*m+3*s) hF hG dF dG hreg hdeg hord htest
 end ProximityPrize.SubmissionBinaryLower.B6402RegularLocator
 end
@@ -503,7 +503,7 @@ theorem nonzero_slice (x:K) (y:A) (F:ContactPoly A) (hirr:Irreducible F)
  have hzero0:evalXAt (F.coeff 0) x=0:=by
   change taylor y (evalXAt (F.coeff 0) x)=0 at hf
   exact (taylor_eq_zero _ _).mp hf
- have div:C (C ((Polynomial.X:Polynomial A)-C (C x))) ∣ F:=by
+ have div:C (C ((Polynomial.X:Polynomial A)-C (C x)))∣F:=by
   rw [C_dvd_iff_dvd_coeff];intro j
   rw [C_dvd_iff_dvd_coeff];intro k
   have hzero:evalXAt (F.coeff j) x=0:=by
@@ -657,8 +657,8 @@ theorem regular_miss (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (z:K) (P:K[
   (hF:F.natDegree≤1) (hG:G.natDegree≤ s) (onF:evalContact (evalZContact F z) P=0)
   (quart:ordinateHom x y (F.coeff 1)=monomial 4 (quartic F x))
   (retained:(quartic F x).eval z≠0) (miss:P.eval x≠y.eval z)
-  (hd:C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b) ∣ resultant F G 1 s):
-  (Polynomial.X-C x)^(2*b) ∣ evalContact (evalZContact G z) P:=by
+  (hd:C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b)∣resultant F G 1 s):
+  (Polynomial.X-C x)^(2*b)∣evalContact (evalZContact G z) P:=by
  let φ:=Polynomial.mapRingHom (Polynomial.mapRingHom (evalRingHom z))
  apply missed_roots_of_resultant (evalZContact F z) (evalZContact G z) P x s b
   (natDegree_map_le.trans hF) (natDegree_map_le.trans hG) onF (unit_at_miss F x y z P quart retained miss)
@@ -687,7 +687,7 @@ theorem nonzero_quartic (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
  exact reg ((taylor_eq_zero _ _).mp form)
 theorem excluded (F:ContactPoly (Polynomial K)) (q H:ℕ) (height:mixed q F≤ H)
   (x:I→K) (good:Finset I) (nonzero: ∀ i∈good,quartic F (x i)≠0):
-  ∃ E:Finset K,E.card≤ good.card*H ∧ ∀ z∉E,∀ i∈good,(quartic F (x i)).eval z≠0:=by
+  ∃ E:Finset K,E.card≤ good.card*H∧∀ z∉E,∀ i∈good,(quartic F (x i)).eval z≠0:=by
  classical
  let E:=good.biUnion fun i=> (quartic F (x i)).roots.toFinset
  refine ⟨E,?_,?_⟩
@@ -700,6 +700,3 @@ theorem excluded (F:ContactPoly (Polynomial K)) (q H:ℕ) (height:mixed q F≤ H
  ·intro z hz i hi he
   apply hz;apply Finset.mem_biUnion.mpr
   exact ⟨i,hi,Multiset.mem_toFinset.mpr ((mem_roots (nonzero _ hi)).mpr he)⟩
-end ProximityPrize.SubmissionBinaryLower.B6402RegularExceptions
-end
-end

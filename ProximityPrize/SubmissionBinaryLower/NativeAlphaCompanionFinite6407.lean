@@ -34,7 +34,7 @@ theorem native_alpha_nonzero_phi_signed_bounds6430 {D:KerD45Data} {s:KerD45Syzyg
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -146,4 +146,3 @@ theorem native_alpha_nonzero_phi_signed_bounds6430 {D:KerD45Data} {s:KerD45Syzyg
    ←Finset.mul_sum,ks,←Finset.mul_sum,asum',←Finset.mul_sum,fs,←Finset.mul_sum,←Finset.mul_sum,three] at sum
   change -3*spatialDegree u+18*((ratModel Φ).denom.natDegree:ℤ)+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z)≤_
   linarith only [sum,slots,lower]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -36,4 +36,3 @@ theorem source_balance48 (A:NativeAlphaData s p q R T)
   spatialDegree_mul (pow_ne_zero 4 cn) yn,spatialDegree_pow B.next_ne,
   spatialDegree_pow cn,spatialDegree_algebraMap,natDegree_C] at sec
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData

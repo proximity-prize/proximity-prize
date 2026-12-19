@@ -71,7 +71,7 @@ theorem piece_contact (P:ContactPoly K) (d:ℕ):
  cases k with
  | zero=>
   simp only [coeff_contactDeriv,ite_true,add_zero,coeff_dXBi,piece_coeff,zero_add]
-  split_ifs <;> simp [*]
+  split_ifs<;>simp [*]
  | succ k=>
   simp only [coeff_contactDeriv,Nat.succ_ne_zero,ite_false,Nat.succ_sub_one,
    coeff_add,coeff_dXBi,coeff_derivative,piece_coeff]
@@ -124,7 +124,7 @@ theorem piece_homogeneous_eq {P:PP R} {d:ℕ} (h:Homogeneous d P) (e:ℕ):
 theorem piece_map_sum {ι:Type*} (S:Finset ι) (f:ι→ PP R) (d:ℕ):
   piece d (∑ i∈S,f i)=∑ i∈S,piece d (f i):=by
  ext k j
- by_cases h:k+j=d <;> simp [piece_coeff,finsetSum_coeff,h]
+ by_cases h:k+j=d<;>simp [piece_coeff,finsetSum_coeff,h]
 end Ring
 section Field
 variable {K:Type*} [Field K] [CharP K 2]
@@ -150,5 +150,3 @@ def cut (J d:ℕ):ℕ:=d-J
 def tax (w t J d:ℕ):ℕ:=cut J d*(w-1+t)
 abbrev Diagonal (w W s J t d:ℕ):=
  KerDIdx w (W-tax w t J d) (s-cut J d)
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-end

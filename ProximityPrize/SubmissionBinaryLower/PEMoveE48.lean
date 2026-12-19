@@ -7,7 +7,7 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H ∣ G)
+private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G - H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
  obtain ⟨m,rfl⟩:=hd
  rw [Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
@@ -51,25 +51,25 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   (G=0→b = -1 → -1≤h) →
   FifthJet.Local branch (G/H) b 0 (Λ/H) V →
-  (0 < n.secondDenominator→0≤V) →
+  (0<n.secondDenominator→0≤V) →
   FifthJet.Trial.HigherE45 k (G/H) b 0 S →
   (k=.psi→G/H=0→0< n.secondDenominator→min 0 b≤ S) →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Local branch (G/H) b ν (Λ/H) V∧FifthJet.Trial.HigherE45 k (G/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
   5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+
-  boost51 (8*(K-2*db-dt)-4*(w+db)-34-31*δ) dt ≤ 3*ρ →
+  boost51 (8*(K-2*db-dt)-4*(w+db)-34-31*δ) dt≤3*ρ →
   0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
  intro H r₀ w₀ δ v G K₀ e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp old pole fresh strong hnear ρ qn qh bo
  rcases a48 with ⟨rfl,rfl⟩|⟨rfl,raw⟩|⟨rfl,d,B,m,htd,raw⟩
@@ -172,8 +172,8 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
    (by linarith only [hb]) hL0 (hh0 h0) (hp h0) lp
   have mod16:H%16=0:=Int.emod_eq_zero_of_dvd h16
   exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz τρ qn' qh'
- have gp:0 < G:=by clear * - hH hg;omega
- have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> clear * - h gp <;> omega
+ have gp:0<G:=by clear * - hH hg;omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
  have hgh:H≤G:=by clear * - hH hg;omega
  have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw [one_mul];exact hgh)
  have hm:=charge37 hH hGdiv hc hgh
@@ -190,7 +190,7 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
   exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp qn')
  have hLs:=(wall1_caseB_lt pr gp (lt_of_not_ge hcG)).2.2.2.1
- by_cases hLf:0 < a+2*G-w-r
+ by_cases hLf:0<a+2*G-w-r
  ·have eq:n.leading+2*G-w₀-r₀=a+2*G-w-r:=by unfold a w r;ring
   rw [eq] at hnear
   obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,one,two⟩:=hnear gp hLf hLs
@@ -222,7 +222,7 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
  have h2r:w≤2*r+δ-4*v:=by rw [v0,mul_zero,sub_zero];exact h2r₀
  ·have ht:H*b=4*(K-r+w):=by linarith only [zz,hb]
-  have hw':r < w:=lt_of_not_ge hw
+  have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
   have m2:2*H≤ G→spec.rest*H≤H*τ:=by
@@ -242,4 +242,3 @@ theorem MoveAt48.applyE48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   exact val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _=> tm.1)
    (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
    (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) τρ qn' qh'.1
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

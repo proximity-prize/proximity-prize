@@ -56,7 +56,7 @@ theorem twig_eq (P:L[X]) (U:Finset L):
     exact ⟨Finset.mem_image_of_mem _ h.2,(H _).mpr ⟨h.1,rfl⟩⟩
    simp
  rw [Deck.reward,Deck.count,←Finset.sum_filter,F,←Finset.sum_filter,F]
- split_ifs <;> simp [twig]
+ split_ifs<;>simp [twig]
 theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
   (e:∀z∈U,(if [0,z]∈d.keys then d.wt [0,z] else 0)=9425*w z)
   (b:(∑z∈U,(w z+1))≤5):
@@ -72,7 +72,7 @@ theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
   intro z hz
   have h:=e z hz
   change (if [0,z]∈d.keys then d.wt [0,z]*9425 else 0)=_
-  split_ifs at * <;> omega
+  split_ifs at *<;>omega
  rw [Deck.overlay_cost,first,cross]
  rw [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,mul_one] at b
  by_cases z:U=∅
@@ -118,6 +118,3 @@ theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
  split_ifs with v
  ·rw [(same z v).2];rfl
  simp
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

@@ -121,4 +121,3 @@ theorem native_wronskian_mx49 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetR
    2*(D.W_F:ℤ)+1-2*(i.val:ℤ)*wY-2*(j.val:ℤ)*wY-2*wY+ix:=by
  rw [←max_add_add_left]
  exact max_le (native_wronskian_ax49 H i j u un sq) (native_wronskian_cap48 S H i j u un sq)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

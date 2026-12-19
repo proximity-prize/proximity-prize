@@ -18,19 +18,19 @@ theorem alpha_companion_exterior_zero (o g a h yy m k Q loss R T th ep pa g1 zz 
   (h10:(o=((2*e2)+zz)))
   (h11:(Q=(e2+(2*g1))))
   (h12:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h13:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h14:((a+(2*R))≥((min ep (th - m)) - 0)))
   (h15:(Q≥((o+g) - a - R - pa)))
   (h16:(g=g1))
   (h17:(yy=zz))
   (h18:(Pi=(max a (max (4*m) (((2*m)+a) - h)))))
   (h19:((4*T)≥(-(Pi+1))))
-  (h20:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h20:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((3*loss)+(18*Z))≤((18*k)+(4*a)+(6*e2)+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h13 branch0
   clear h13
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h20 branch1
    clear h20
    by_cases branch2:(0≤((2*m) - th))
@@ -143,7 +143,7 @@ theorem alpha_companion_exterior_zero (o g a h yy m k Q loss R T th ep pa g1 zz 
     clear * - branch16 branch0 h5 h4
     omega
  ·clear h13
-  by_cases branch18:(Z > 0)
+  by_cases branch18:(Z>0)
   ·obtain ⟨premise18_0,premise18_1⟩:=h20 branch18
    clear h20
    by_cases branch19:(0≤((2*m) - th))
@@ -431,18 +431,18 @@ theorem alpha_companion_high_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z
   (h11:(o=((2*e2)+zz)))
   (h12:(Q=(e2+(2*g1))))
   (h13:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h14:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h15:((a+(2*R))≥((min ep (th - m)) - 0)))
   (h16:(Q≥((o+g) - a - R - pa)))
   (h17:(g=g1))
   (h18:(Pi=(max a (max ((4*m) - 1) (((2*m)+a) - h)))))
   (h19:((4*T)≥(-(Pi+1))))
-  (h20:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h20:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((3*loss)+(18*Z))≤((18*k)+(4*a)+(6*e2)+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h14 branch0
   clear h14
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h20 branch1
    clear h20
    by_cases branch2:(0≤((2*m) - th))
@@ -531,7 +531,7 @@ theorem alpha_companion_high_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z
     clear * - branch16 branch0 h5 h4
     omega
  ·clear h14
-  by_cases branch18:(Z > 0)
+  by_cases branch18:(Z>0)
   ·obtain ⟨premise18_0,premise18_1⟩:=h20 branch18
    clear h20
    by_cases branch19:(0≤((2*m) - th))
@@ -832,25 +832,25 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
   (h9:(o=((2*e2)+zz)))
   (h10:(Q=(e2+(2*g1))))
   (h11:(pa=(((max 0 (th - ep - a))+1)/2)))
-  (h12:((ep > (th - m))→((th - m - 1 - a)=(2*R))))
+  (h12:((ep>(th - m))→((th - m - 1 - a)=(2*R))))
   (h13:((a+(2*R))≥((min ep (th - m)) - 1)))
   (h14:(Q≥((o+g) - a - R - pa)))
-  (h15:(yy=(if (g > 0) then 1 else 0)))
-  (h16:(zz=(if (g1 > 0) then 1 else 0)))
+  (h15:(yy=(if (g>0) then 1 else 0)))
+  (h16:(zz=(if (g1>0) then 1 else 0)))
   (h17:(g=g1))
   (h18:(Pi=(max (a+3) (max ((4*m)+3) (((2*m)+a+2) - h)))))
   (h19:((4*T)≥(-(Pi+1))))
-  (h20:((Z > 0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
+  (h20:((Z>0)→((Z≤(max (-(zd+R)) (-(g1+T))))∧((4*Z)≤(max (Pi - (4*zd)) (-(zz+(4*T))))))))
   :(((3*loss)+(18*Z))≤((18*k)+(4*a)+(6*e2)+60)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h12 branch0
   clear h12
-  by_cases branch1:(Z > 0)
+  by_cases branch1:(Z>0)
   ·obtain ⟨premise1_0,premise1_1⟩:=h20 branch1
    clear h20
-   by_cases branch2:(g > 0)
+   by_cases branch2:(g>0)
    ·rw [if_pos branch2] at h15
-    by_cases branch3:(g1 > 0)
+    by_cases branch3:(g1>0)
     ·rw [if_pos branch3] at h16
      by_cases branch4:(0≤((2*m) - th))
      ·rw [max_eq_right branch4] at h7
@@ -918,7 +918,7 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
      clear * - branch3 branch2 h17
      omega
    ·rw [if_neg branch2] at h15
-    by_cases branch16:(g1 > 0)
+    by_cases branch16:(g1>0)
     ·rw [if_pos branch16] at h16
      clear * - branch16 branch2 h17
      omega
@@ -976,9 +976,9 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
       clear * - branch17 branch0 h5 h4
       omega
   ·clear h20
-   by_cases branch27:(g > 0)
+   by_cases branch27:(g>0)
    ·rw [if_pos branch27] at h15
-    by_cases branch28:(g1 > 0)
+    by_cases branch28:(g1>0)
     ·rw [if_pos branch28] at h16
      by_cases branch29:(0≤((2*m) - th))
      ·rw [max_eq_right branch29] at h7
@@ -991,7 +991,7 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
      clear * - branch28 branch27 h17
      omega
    ·rw [if_neg branch27] at h15
-    by_cases branch30:(g1 > 0)
+    by_cases branch30:(g1>0)
     ·rw [if_pos branch30] at h16
      clear * - branch30 branch27 h17
      omega
@@ -1009,12 +1009,12 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
       clear * - branch1 h16 h15 h9 h7 h6 h5 h4 h2 h1 h0
       omega
  ·clear h12
-  by_cases branch33:(Z > 0)
+  by_cases branch33:(Z>0)
   ·obtain ⟨premise33_0,premise33_1⟩:=h20 branch33
    clear h20
-   by_cases branch34:(g > 0)
+   by_cases branch34:(g>0)
    ·rw [if_pos branch34] at h15
-    by_cases branch35:(g1 > 0)
+    by_cases branch35:(g1>0)
     ·rw [if_pos branch35] at h16
      by_cases branch36:(0≤((2*m) - th))
      ·rw [max_eq_right branch36] at h7
@@ -1197,7 +1197,7 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
      clear * - branch35 branch34 h17
      omega
    ·rw [if_neg branch34] at h15
-    by_cases branch71:(g1 > 0)
+    by_cases branch71:(g1>0)
     ·rw [if_pos branch71] at h16
      clear * - branch71 branch34 h17
      omega
@@ -1430,9 +1430,9 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
         clear * - branch102 branch0
         omega
   ·clear h20
-   by_cases branch117:(g > 0)
+   by_cases branch117:(g>0)
    ·rw [if_pos branch117] at h15
-    by_cases branch118:(g1 > 0)
+    by_cases branch118:(g1>0)
     ·rw [if_pos branch118] at h16
      by_cases branch119:(0≤((2*m) - th))
      ·rw [max_eq_right branch119] at h7
@@ -1445,7 +1445,7 @@ theorem alpha_companion_low_zero (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z 
      clear * - branch118 branch117 h17
      omega
    ·rw [if_neg branch117] at h15
-    by_cases branch120:(g1 > 0)
+    by_cases branch120:(g1>0)
     ·rw [if_pos branch120] at h16
      clear * - branch120 branch117 h17
      omega
@@ -1483,7 +1483,7 @@ structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piB
  leading_odd:o+g-a-R-(max 0 (θ-(m+1)/2-a)+1)/2≤Q
  quartic:piBound=max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h))
  fourth: -(piBound+1)≤4*T
- second_companion:0 < Z →
+ second_companion:0<Z →
   Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-z-4*T)
 namespace AlphaCompanionOrderRows
 variable {o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e:ℤ}
@@ -1494,7 +1494,7 @@ theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ 
  let ep:=(m+1)/2
  let pa:=(max 0 (θ-ep-a)+1)/2
  let pb:=(max 0 (θ-ep-h-i)+1)/2
- have ZB:0 < Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
+ have ZB:0<Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
   simpa only [show -(z+4*T)= -z-4*T by ring] using data.second_companion
  rcases data.site with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
  ·have b:=alpha_companion_exterior_nonzero o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
@@ -1521,7 +1521,7 @@ theorem zero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g�
   3*loss+18*Z≤18*k+4*a+6*d₂+60*i:=by
  let ep:=(m+1)/2
  let pa:=(max 0 (θ-ep-a)+1)/2
- have ZB:0 < Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
+ have ZB:0<Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
   simpa only [show -(z+4*T)= -z-4*T by ring] using data.second_companion
  rcases data.site with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
  ·have b:=alpha_companion_exterior_zero o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
@@ -1552,7 +1552,7 @@ set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaCompanionOrderRows
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-private theorem split6430 (p:Rows) (z:0 < Z):
+private theorem split6430 (p:Rows) (z:0<Z):
   4*(Z-i)≤a-i+1-j ∨
   ((Z-i≤m)∧(Z ≤ -R∨Z-i≤m-G)) ∨
   4*(Z-i)≤2*m+a-h-2*i+1-j:=by
@@ -1569,7 +1569,7 @@ private theorem split6430 (p:Rows) (z:0 < Z):
  ·have ht: -m-i≤T:=by omega
   right;left;omega
  ·right;right;omega
-private theorem polar6430 (p:Rows) (low:θ-m < (m+1)/2):
+private theorem polar6430 (p:Rows) (low:θ-m<(m+1)/2):
   θ-m-i-a=2*R∧j+m+i-a-2*((max 0 (θ-(m+1)/2-a)+1)/2)≤4*G:=by
  have hr:=p.polar low
  exact ⟨hr,by linarith only [hr,p.wronskian,p.second_factor,p.second_wronskian,p.leading_odd]⟩
@@ -1588,10 +1588,10 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
  let r:=(m+1)/2
  have cap:l-2*i+j≤max 0 (2*m-θ+j):=by omega
  have c4:l-2*i+j≤4*r:=by dsimp [r];omega
- by_cases z:0 < Z
+ by_cases z:0<Z
  ·rcases split6430 p z with hA | ⟨wm,br⟩ | hC
   ·have strict:2*(Z-i)≤2*r+a-a%2:=by
-    dsimp [r];by_cases tiny:a≤1 <;> omega
+    dsimp [r];by_cases tiny:a≤1<;>omega
    dsimp [r] at c4 strict;omega
   ·by_cases hi:m+j≤θ
    ·omega
@@ -1607,18 +1607,18 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
     have aux:j+2*(a%2)+2*pa≤2*(θ-r)+a+i+7*(2*r-m) ∨
       (θ=r∧i=0∧2*r=m∧a=1∧j=1∧pa=0):=by
      dsimp [pa]
-     by_cases hx:θ-r > a
+     by_cases hx:θ-r>a
      ·have hp:2*((max 0 (θ-r-a)+1)/2)≤θ-r-a+1:=by omega
       omega
      ·have hp:(max 0 (θ-r-a)+1)/2=0:=by omega
-      by_cases tiny:a≤1 <;> omega
+      by_cases tiny:a≤1<;>omega
     have kr:2*r≤k+2*i:=sub_le_iff_le_add.mp kd
     rcases aux with aux | ⟨x0,i0,m0,a1,j1,p0⟩
     ·omega
     ·have gr:r+1≤2*G:=by omega
      omega
   ·have strict:2*(Z-i)≤2*r+a-a%2:=by
-    dsimp [r];by_cases tiny:a≤1 <;> omega
+    dsimp [r];by_cases tiny:a≤1<;>omega
    dsimp [r] at c4 strict;omega
  ·omega
 theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
@@ -1655,14 +1655,14 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
   dsimp [D,u,w,s] at good
   omega
  have lo: -1≤d:=by omega
- by_cases z:0 < Z
+ by_cases z:0<Z
  ·have split:=split6430 p z
   by_cases neg:d=-1
   ·have si1:i=1∧a=0∧h = -1∧y=1:=by omega
    have k1:=plus si1.2.1
    have pl:=p.polar_lower
    dsimp [D,w,u] at *
-   rcases split with ac|⟨wm,hr|hg⟩|ac <;> omega
+   rcases split with ac|⟨wm,hr|hg⟩|ac<;>omega
   have dp:0≤d:=by omega
   by_cases wp:1≤w
   ·have first (aa:4*w≤a-i+1-y):s≤D:=by
@@ -1711,7 +1711,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
       ·have:=plus a0;omega
       by_cases bb:b=1
       ·have hhg:=(at_node (by omega)).1
-       by_cases gp:0< g <;> omega
+       by_cases gp:0< g<;>omega
       ·have save:=sb (by omega);omega
      obtain ⟨eq,g4⟩:=polar6430 p (by omega)
      by_cases pa:θ-(m+1)/2≤a
@@ -1740,5 +1740,3 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
   by_cases a0:a=0
   ·have:=plus a0;omega
   ·omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaCompanionOrderRows
-end

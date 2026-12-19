@@ -100,7 +100,7 @@ theorem beta_pole_source_one_bound (pole leading:ℤ) (pos:0< pole) (row:20*pole
  by_cases large:4≤ pole
  ·omega
  have h:pole=1∨pole=2∨pole=3:=by omega
- rcases h with h|h|h <;> rw [h] at row ⊢ <;> omega
+ rcases h with h|h|h<;>rw [h] at row ⊢<;>omega
 omit [PerfectRing F 2] in
 /-- Off-numerator pole inequality at an original node. The contact constants
 give the high, order-one, and order-zero versions by integer substitution. -/
@@ -210,4 +210,3 @@ theorem beta_original_numerator_root (x:F) (a b c V M d e R:E) (c₀:ℤ)
     (mul_ne_zero bn (pow_ne_zero 2 vn)) sum low
    rw [BOrd] at tie
    exact Or.inr (by omega)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

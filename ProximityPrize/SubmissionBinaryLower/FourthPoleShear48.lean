@@ -56,6 +56,3 @@ theorem sufficient (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (Q:Tri K) (d to
   simp
  rw [zero_add,add_assoc,←Nat.add_mul]
  exact Nat.add_le_add (le_refl _) (Nat.mul_le_mul_right _ (by omega))
-end Tangent
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

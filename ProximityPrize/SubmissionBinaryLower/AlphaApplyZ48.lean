@@ -24,16 +24,16 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   (G=0→b = -1 → -1≤h) →
   FifthJet.Local .z (G/H) b 0 (Λ/H) V →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Local .z (G/H) b ν (Λ/H) V) →
@@ -50,7 +50,7 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hr0:0≤r:=by
   by_cases h:n.secondNumerator=0
   ·exact (wall1_caseA_bounds pr h).2.1
-  have hgp:0 < n.secondNumerator:=by have:=pr.second_numerator_nonneg;omega
+  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
   ·have:=(wall1_caseB_ge pr hgp hd).2.1
    omega
@@ -78,8 +78,8 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    (by linarith only [hb]) hL0 (hh0 h0) (hp h0) lp
   have mod16:H%16=0:=by omega
   exact q.zero48_z h16m bc0 bci so' src0 hz (by intro h;cases h) mod16 hw hn hv3 zz vl
- have gp:0 < G:=by omega
- have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h <;> omega
+ have gp:0<G:=by omega
+ have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>omega
  have hgh:H≤G:=by omega
  have hm:=charge37 hH hGdiv hc hgh
  have he':=src gp
@@ -92,12 +92,12 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
   exact far hw (Or.inl h2g)
  obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (by omega)
- by_cases hLf:0 < n.leading+2*G-w-r
+ by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,lnear⟩:=hnear gp hLf hLs
   have hkw:K=r-w:=by rw [hb0,zz] at hb;linarith only [hb]
   have h3w:3*w≤2*r+3*δ-4*v:=by
    rcases hv with h|h
-   ·by_cases hgt:2*w > r+2*δ
+   ·by_cases hgt:2*w>r+2*δ
     ·linarith only [hshift hgt,hθ,hkw,h]
     linarith only [hgt,hkw,hK,hi',h]
    have:=(hv1 h).2.2.1
@@ -126,7 +126,7 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by omega) (by omega)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
  ·have ht:H*b=4*(K-r+w):=by linarith only [zz,hb]
-  have hw':r < w:=by omega
+  have hw':r<w:=by omega
   have ht0:0≤K-r+w:=by omega
   have tm:=costMainMult37 hH ht hL0 hh4
   have m2:2*H≤ G → -2*H≤H*V:=multiLower37 hH lp
@@ -134,4 +134,3 @@ theorem local_z48 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (fun hq=> costMain37_z hH ht ht0 hL0 hh4 (hh1 hq) lp hq) vl
  have:=bad.2.2.2.2.2.1
  omega
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

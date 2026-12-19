@@ -80,12 +80,9 @@ theorem linear_zero (P Q:K[X]) {e:ℕ} (size:d+2*e< g.S.card*d)
   intro z hz
   have H:=ident z
   rw [hy,zero_sub,CharTwo.neg_eq] at H
-  have dv:g.r z^2 ∣ g.r z *Q^2:=by
+  have dv:g.r z^2∣g.r z *Q^2:=by
    rw [H]
    exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (div z hz) 2) _
   rw [sq] at dv
   exact (mul_dvd_mul_iff_left (g.nz z hz)).mp dv
  exact red (eq_zero_of_pow_eq_zero V)
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

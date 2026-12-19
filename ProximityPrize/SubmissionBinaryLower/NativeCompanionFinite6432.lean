@@ -31,7 +31,7 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -49,7 +49,7 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
   (A.P≠0→0≤6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P) ∧
   (A.P=0 →
    0≤15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b∧z≤o-d+i ∧
-   ∃ (t:Route) (aux:Bool), ∀ flag:Bool,(0≤score flag t k l pole a d o z i b y
+   ∃ (t:Route) (aux:Bool),∀ flag:Bool,(0≤score flag t k l pole a d o z i b y
     (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ) ∧
     0≤bonus43 flag t k l pole a d z i b y
     (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) D.n3 (spatialDegree R) (spatialDegree T)) ∧
@@ -213,7 +213,7 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
       ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R))
      ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ)
     have ex:=exSum37 D set
-    cases t <;> cases flag <;>
+    cases t<;>cases flag <;>
      simp only [score,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
       ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs] at total ⊢ <;>
      linarith only [total,slots,bound,ex]
@@ -231,7 +231,7 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
       ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R))
      D.n3 (spatialDegree R) (spatialDegree T)
-    cases t <;> cases flag <;>
+    cases t<;>cases flag <;>
      simp only [bonus43,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
       ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,tsT] at total ⊢ <;>
      first | exact le_rfl | linarith only [total,slots,bound]
@@ -251,8 +251,7 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
       ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R))
      (secondCap53 aux ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T))
-    cases t <;> cases aux <;>
+    cases t<;>cases aux <;>
      simp only [extra53,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
       ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,dw] at total ⊢ <;>
      first | exact le_rfl | linarith only [total,slots,bound,wcap]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

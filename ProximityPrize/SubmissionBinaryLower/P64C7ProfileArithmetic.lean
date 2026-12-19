@@ -36,7 +36,7 @@ theorem mbox_quadratic_lower (W:ℕ):
  let r:=W % 1048575
  have he:(W:ℤ)=1048575*J+r:=by
   exact_mod_cast (Nat.div_add_mod W 1048575).symm
- have hr:(r:ℤ) < 1048575:=by exact_mod_cast Nat.mod_lt W (by norm_num:0 < 1048575)
+ have hr:(r:ℤ)<1048575:=by exact_mod_cast Nat.mod_lt W (by norm_num:0<1048575)
  have hp:(0:ℤ)≤(1048575 - r)*(r+2):=mul_nonneg (by omega) (by positivity)
  have hs:=twice_mbox W
  change 2*(P64Surf.Mbox W:ℤ)=((J:ℤ)+1)*(2*W+2 - 1048575*J) at hs
@@ -57,5 +57,3 @@ theorem con_term (μ:ℕ):
  rw [Nat.cast_sub hsub]
  push_cast
  ring
-end P64C7ProfileArithmetic
-end ProximityPrize.SubmissionBinaryLower

@@ -40,7 +40,7 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
   clear qn50
   have lo:128≤H:=by clear * - range;omega
   have hiH:H≤128:=by clear * - range;omega
-  rcases hY with hY|hY|hY|hY|hY <;> rcases hcase with h|h
+  rcases hY with hY|hY|hY|hY|hY<;>rcases hcase with h|h
   ·first | linarith | omega
   ·first | linarith | omega
   ·first | linarith | omega
@@ -57,14 +57,14 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    rcases (show r=141∨r=142∨r=143∨144≤ r by omega) with rr|rr|rr|rr
    all_goals
     by_cases ii:i=1
-    ·by_cases bb:b=1 <;> omega
+    ·by_cases bb:b=1<;>omega
     by_cases vv:v=1
     ·omega
     by_cases ee:e=1
     all_goals
      first | linarith | omega
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
   all_goals first | linarith | omega
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
@@ -101,8 +101,8 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·have wr:3*w≤2*r+3*i-4*v-b:=by linarith
     have ve:i+v≤ e:=by
      have vp:=hv3.2
@@ -124,7 +124,7 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -133,7 +133,7 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -159,8 +159,8 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> omega
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>omega
+   by_cases ee:e=1<;>omega
   unfold s at cutU
   have cutW:0≤-641952*a+510756*y+2208*H+173412*e-1062576*v+1386180*i-744228*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -169,8 +169,8 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> omega
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>omega
+   by_cases ee:e=1<;>omega
   unfold y at cutW
   have cutY:0≤-7704*a+29966*y+3754*H+28902*e-44712*v+131742*i-90942*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
@@ -179,8 +179,8 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
    ·have:=va vv
     omega
    by_cases ii:i=1
-   ·by_cases bb:b=1 <;> omega
-   by_cases ee:e=1 <;> omega
+   ·by_cases bb:b=1<;>omega
+   by_cases ee:e=1<;>omega
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -199,7 +199,7 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
      rcases numOpt50 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
      ·omega
      all_goals
-      rcases numA4 ha with av|av|av|av|av <;> omega
+      rcases numA4 ha with av|av|av|av|av<;>omega
     unfold s at cutUM5
     linarith
    ·linarith
@@ -219,4 +219,3 @@ theorem Point39.validG48128MidK2:Valid45 128 gSpec45 ⟨11032,13699,6800,7274,24
   ·have vm:=hmt (by linarith)
    by_cases lg:G≤5*H
    all_goals linarith
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

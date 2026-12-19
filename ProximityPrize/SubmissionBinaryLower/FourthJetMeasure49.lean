@@ -77,7 +77,7 @@ theorem test {c:L} (cn:c≠0) (j:ℕ):
  conv_lhs=> rw [←sub_zero (X:L[X]),←C_0]
  simp only [rootMultiplicity_mul_X_sub_C_pow n,rootMultiplicity_C,zero_add,add_zero]
 theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→ Ext L):
-  ∃q:L[X],cut (p+q) j∧H.eval q≠0 ∧ ∀i,m.dist q (θ i)≤ j:=by
+  ∃q:L[X],cut (p+q) j∧H.eval q≠0∧∀i,m.dist q (θ i)≤ j:=by
  let u:=fun c:L=>p+C c*X^j
  have inj:Function.Injective u:=by
   intro a b h
@@ -99,6 +99,3 @@ theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→
  obtain ⟨a,ok⟩:=bad.exists_notMem
  refine ⟨u a,?_,fun h=>ok (Or.inr h),fun i=>le_of_not_gt (fun h=>ok (Or.inl (Set.mem_iUnion.mpr ⟨i,h⟩)))⟩
  unfold u;rw [←add_assoc,CharTwo.add_self_eq_zero,zero_add];exact dvd_mul_left _ _
-end Measure
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

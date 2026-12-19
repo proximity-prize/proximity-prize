@@ -192,7 +192,7 @@ theorem shiftDerivative47 (v w:K) (j:ℕ):
  ·apply Finset.sum_eq_zero
   intro k _
   rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,if_neg (by omega:2*j≠2*k.val+1),add_zero]
-  split <;> simp [derivative_comp_X_sq_char2]
+  split<;>simp [derivative_comp_X_sq_char2]
 theorem sfMap:sf D i=(shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0).map (mapRingHom ι):=
  (map_shiftBi _ _ _ _).symm
 theorem shMap:sh D i=(shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1).map (mapRingHom ι):=
@@ -281,7 +281,7 @@ theorem thirdBase47 (D:KerD45Data) (i:I) (three:D.k i=3)
 theorem thirds47 (three:D.k i=3)
   (both:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
-  (OrdinaryOrder (sh D i) 5 ∧ ¬OrdinaryOrder (sh D i) 6 ∧
+  (OrdinaryOrder (sh D i) 5∧¬OrdinaryOrder (sh D i) 6 ∧
    OrdinaryOrder (corrected (sf D i) (sh D i)) 7) ∧
   ∀P:L[X],(f D).eval P=(h D).eval P*P.derivative →
    P.eval (x i)=y D i:=by
@@ -325,7 +325,7 @@ namespace N47
 variable {u₀ u₁:I→ K} {q:ℕ} {g:Model u₀ u₁ q}
 variable {z:K} {P:K[X]} {A:Finset I} (d:NativeAt g z P A) (i:I)
 theorem lowEnds47:
-  ¬OrdinaryOrder (sf d.D i) (2*d.D.k i+1) ∨ ¬OrdinaryOrder (sh d.D i) (2*d.D.k i+1):=by
+  ¬OrdinaryOrder (sf d.D i) (2*d.D.k i+1)∨¬OrdinaryOrder (sh d.D i) (2*d.D.k i+1):=by
  rw [sfMap,shMap,ordLift47,ordLift47]
  by_contra! h
  apply d.exactOrder i
@@ -333,7 +333,7 @@ theorem lowEnds47:
 theorem lowSite47:
   ∃m:ℕ,(m=2*d.D.k i-1∨m=2*d.D.k i) ∧
   OrdinaryOrder (sf d.D i) m∧OrdinaryOrder (sh d.D i) m ∧
-  (¬OrdinaryOrder (sf d.D i) (m+1) ∨ ¬OrdinaryOrder (sh d.D i) (m+1)):=by
+  (¬OrdinaryOrder (sf d.D i) (m+1)∨¬OrdinaryOrder (sh d.D i) (m+1)):=by
  by_cases z:d.D.k i=0
  ·have u:=lowEnds47 d i
   rw [z] at u
@@ -347,7 +347,7 @@ theorem lowSite47:
 theorem twoSite47 (two:d.D.k i=2):residue (sh d.D i)=monomial 4 (a d.D i) ∧
   OrdinaryOrder (sf d.D i) 3∧OrdinaryOrder (sh d.D i) 3 ∧
   OrdinaryOrder (corrected (sf d.D i) (sh d.D i)) 5 ∧
-  (¬OrdinaryOrder (sf d.D i) 5 ∨ ¬OrdinaryOrder (sh d.D i) 5):=by
+  (¬OrdinaryOrder (sf d.D i) 5∨¬OrdinaryOrder (sh d.D i) 5):=by
  have ex:=lowEnds47 d i
  rw [two] at ex
  refine ⟨?_,?_,?_,?_,ex⟩
@@ -367,6 +367,3 @@ theorem chart47 (clean:Clean g z):ChartNative47 d.D:=by
   fun i j=> (fDerivative47 d.D i j).2,
   fun i hi=> (thirds47 d.D i hi (d.primitiveFibre i)).1,
   fun i hi=> (thirds47 d.D i hi (d.primitiveFibre i)).2⟩
-end N47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

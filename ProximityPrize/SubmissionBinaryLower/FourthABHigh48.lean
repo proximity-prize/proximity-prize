@@ -25,9 +25,9 @@ variable {s:KerD45Syzygy D} {t:K[X]}
 private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
-  (root:(X-C x)^4 ∣ a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3 ∣ op a κ (M*(b*R^2+c*δ^2)) ∧
-  (R.eval x=δ.eval x*y→(X-C x)^7 ∣ op a κ (M*(b*R^2+c*δ^2))):=by
+  (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
@@ -51,7 +51,7 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
  rw [show (7:ℕ)=3+4 by decide,pow_add]
  exact mul_dvd_mul dvd_rfl (op_local_dvd A B G δ R M κ hκ flat x y dom on
   (dvd_iff_isRoot.mp mb) rc)
-theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
+theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
  let S:=s
  let κ:=f.κ
  have hκ:=f.mh
@@ -64,11 +64,11 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
  let P:=op a κ H
  let w (i:I):=(if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
  have dv (i:I) (_:i∈(Finset.univ:Finset I)):
-   (X-C (BinaryIRSProfile.domain i))^(w i) ∣ P:=by
+   (X-C (BinaryIRSProfile.domain i))^(w i)∣P:=by
   have rb:=recv47 D i
   have md:=B6407HighThreeProfile.native_middle_contact (D:=D) i
   by_cases three:3≤ D.k i
-  ·have ad:(X-C (BinaryIRSProfile.domain i)) ∣ a:=by
+  ·have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-5)).trans (D.pow_dvd_g2_of_k i)
    have dd:=order46 a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
     (derivative_comp_square _) (locator_root i) ad
@@ -81,7 +81,7 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
     exact dd.1
   by_cases good:i∈G
   ·obtain ⟨on,high⟩:=Finset.mem_filter.mp good
-   have bd:(X-C (BinaryIRSProfile.domain i)) ∣ b:=by
+   have bd:(X-C (BinaryIRSProfile.domain i))∣b:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans md
    simp only [w,if_pos good,if_neg three]
    exact op_local_dvd a b c δ S.R Ndom κ hκ (derivative_comp_square _)
@@ -93,12 +93,12 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
   have gfil:Finset.univ.filter (fun i=> i∈G)=G:=by ext;simp
   simp only [w,pow_add,Finset.prod_mul_distrib]
   have pi (x:K[X]) (h:Prop) [Decidable h] (k:ℕ):
-    x^(if h then k else 0)=(if h then x^k else 1):=by split <;> simp
+    x^(if h then k else 0)=(if h then x^k else 1):=by split<;>simp
   simp only [pi]
-  rw [← Finset.prod_filter, ← Finset.prod_filter,gfil,Finset.prod_pow,Finset.prod_pow]
+  rw [← Finset.prod_filter,← Finset.prod_filter,gfil,Finset.prod_pow,Finset.prod_pow]
   rfl
  apply (mul_dvd_mul_iff_left (pow_ne_zero 4 (loc_nonzero G))).mp
- change _ ∣ loc (highPlaneSites s)^4*f.E
+ change _∣loc (highPlaneSites s)^4*f.E
  rw [←f.oe,←he]
  apply Finset.prod_dvd_of_coprime
  ·intro i _ j _ hij
@@ -106,13 +106,13 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3 ∣ f.E:=by
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹, -C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw [map_sub];ring
    _=1:=by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
  exact dv
-theorem peaks_C (f:Twin s):loc (peaks D)^8 ∣ f.C0^2:=by
+theorem peaks_C (f:Twin s):loc (peaks D)^8∣f.C0^2:=by
  obtain ⟨ab,ac,bc⟩:=native_Wronskians s
  have hh:(f.p^2+f.q*f.r)^2=(delta s)^2*s.Q2.comp (X^2):=by
   rw [add_pow_char _ _ 2,mul_pow,f.p2,f.q2,f.r2,ab,ac,bc]
@@ -127,8 +127,5 @@ theorem peaks_C (f:Twin s):loc (peaks D)^8 ∣ f.C0^2:=by
   (pow_ne_zero 4 (loc_nonzero (off s)))))
  rw [←mul_pow,hh]
  ring
-theorem peaks_both (f:Twin s):loc (peaks D)^11 ∣ f.E*f.C0^2:=
+theorem peaks_both (f:Twin s):loc (peaks D)^11∣f.E*f.C0^2:=
  by rw [show (11:ℕ)=3+8 by decide,pow_add];exact mul_dvd_mul (peaks_E f) (peaks_C f)
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

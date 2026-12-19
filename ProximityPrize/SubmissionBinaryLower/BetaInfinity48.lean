@@ -85,4 +85,3 @@ theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   ·left;omega
   ·right;omega
  ·left;omega
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430

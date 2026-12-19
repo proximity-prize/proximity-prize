@@ -88,4 +88,3 @@ theorem mirror_grade49 (T R V M a b:K[X]) (W w e d L s:ℕ)
  rw [natDegree_mul (mul_ne_zero tn an) (mul_ne_zero h (pow_ne_zero _ vn)),
   natDegree_mul tn an,natDegree_mul h (pow_ne_zero _ vn),natDegree_pow] at up
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

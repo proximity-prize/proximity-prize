@@ -33,9 +33,9 @@ private theorem axis256
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis512
   (f:Frame S 512 4096 a b p)
@@ -49,9 +49,9 @@ private theorem axis512
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis1024
   (f:Frame S 512 4096 a b p)
@@ -65,9 +65,9 @@ private theorem axis1024
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis1536
   (f:Frame S 512 4096 a b p)
@@ -81,9 +81,9 @@ private theorem axis1536
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis2560
   (f:Frame S 512 4096 a b p)
@@ -97,9 +97,9 @@ private theorem axis2560
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis3072
   (f:Frame S 512 4096 a b p)
@@ -113,9 +113,9 @@ private theorem axis3072
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis1024top
   (f:Frame S 512 4096 a b p)
@@ -129,9 +129,9 @@ private theorem axis1024top
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·unfold Limit48
-  split <;> omega
+  split<;>omega
  ·decide
 private theorem axis2048d0
   (f:Frame S 512 4096 Hi Lo p)
@@ -150,10 +150,10 @@ private theorem axis2048d0
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
  ·
   apply grid u v w 3 1 1 240 15 _ (by decide)
@@ -162,10 +162,10 @@ private theorem axis2048d0
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
 private theorem axis2048d1
   (f:Frame S 512 4096 Hi Lo p)
@@ -184,10 +184,10 @@ private theorem axis2048d1
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
  ·
   apply grid u v w 3 1 1 192 14 _ (by decide)
@@ -196,10 +196,10 @@ private theorem axis2048d1
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
 private theorem axis2048d2
   (f:Frame S 512 4096 Hi Lo p)
@@ -218,10 +218,10 @@ private theorem axis2048d2
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
  ·
   apply grid u v w 3 1 1 96 12 _ (by decide)
@@ -230,15 +230,15 @@ private theorem axis2048d2
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
   ·unfold Limit48
-   split <;> omega
+   split<;>omega
   ·decide
 private theorem limit48 (f:Frame S 512 4096 Hi Lo p)
   (hi:S.U.natDegree<3584):Cut S (Limit48 S.U.natDegree):=by
  by_cases sm:S.U.natDegree≤1024
- ·exact f.direct _ (by unfold Limit48;split <;> omega)
+ ·exact f.direct _ (by unfold Limit48;split<;>omega)
  have:=f.top
  have t:S.U.natDegree=512*S.e.natDegree+256 ∨
    S.U.natDegree=512*S.e.natDegree+512∨S.U.natDegree=512*S.e.natDegree+1024 ∨
@@ -265,7 +265,7 @@ structure Caps48 (H z y m:ℤ):Prop extends Caps46 H z y m where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq48 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps48 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -292,6 +292,4 @@ theorem caps48 (A:NativeAlphaData s p q R T)
   omega
  have cut:=bound _ (f.witness (limit48 emb f (by omega)))
  unfold Limit48 at cut
- split at cut <;> omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+ split at cut<;>omega

@@ -121,7 +121,7 @@ theorem discriminant_degree_cap (A:NativeAlphaData s p q R T) (Cn:A.discriminant
 theorem first_plane_degree_cap (A:NativeAlphaData s p q R T)
   (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   let dp:=spatialDegree A.P
   let dy:ℤ:=A.layer.den.natDegree
@@ -213,5 +213,3 @@ theorem first_plane_degree_cap (A:NativeAlphaData s p q R T)
    2*((((D.gj 1).natDegree:ℤ)-2097152)+((D.W_F:ℤ)-5242874)-
      spatialDegree (rationalOdd (nativeBetaCoefficient D)))-max 0 (spatialDegree v-wY)-7
   omega
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

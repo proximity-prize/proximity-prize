@@ -68,7 +68,3 @@ theorem side48 (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k):
  unfold width at pair
  rw [gs]
  lia
-end Ledger
-end
-end Graph47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

@@ -74,7 +74,7 @@ private theorem make3072 {x y:F[X]} (dy:y.natDegree=4096)
   (sx:∀ j,2048<j→x.coeff j≠0→j=3072∨j=4096)
   (sy:∀ j,2048<j→y.coeff j≠0→j=4096)
   (hit:x.coeff 3072≠0):
-  ∃ w:F[X],w.natDegree=3072 ∧ Packed S 0 0 8 w ∧
+  ∃ w:F[X],w.natDegree=3072∧Packed S 0 0 8 w ∧
    ∀ j,2048<j→w.coeff j≠0→j=3072:=by
  obtain ⟨z,cancel⟩:=trim (topHit dy (by decide)) x
  let w:=x+C z*y
@@ -82,7 +82,7 @@ private theorem make3072 {x y:F[X]} (dy:y.natDegree=4096)
   intro j lo nz
   have ne:j≠4096:=by intro h;subst j;exact nz cancel
   by_contra bad
-  have zx:x.coeff j=0:=by by_contra h;rcases sx j lo h with k|k <;> omega
+  have zx:x.coeff j=0:=by by_contra h;rcases sx j lo h with k|k<;>omega
   have zy:y.coeff j=0:=by by_contra h;exact ne (sy j lo h)
   apply nz
   rw [show w=x+C z*y from rfl,coeff_add,coeff_C_mul,zx,zy,mul_zero,add_zero]
@@ -121,12 +121,12 @@ private theorem front {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   (sy:∀ j,2048<j→y.coeff j≠0→j=3072)
   (px:Packed S 0 0 4 x) (py:Packed S 0 0 8 y) (g:ℕ)
   (sx:∀ j,g<j→x.coeff j≠0→j=2048):
-  ∃ w:F[X],Packed S 0 0 16 w ∧ w.natDegree<6144 ∧
+  ∃ w:F[X],Packed S 0 0 16 w∧w.natDegree<6144 ∧
    ∀ j,4096<j→j<6144→2*g+2048<j→
     w.coeff j=(x^2).coeff 4096*x.coeff (j-4096):=by
  have dt:(y^2).natDegree=6144:=by norm_num [natDegree_pow,dy]
  obtain ⟨z,cancel⟩:=trim (topHit dt (by decide)) (x^3)
- refine ⟨x^3+C z*y^2, ((px.pow 3).raise (by decide)).add ((py.pow 2).scale z),?_,?_⟩
+ refine ⟨x^3+C z*y^2,((px.pow 3).raise (by decide)).add ((py.pow 2).scale z),?_,?_⟩
  ·have bound:(x^3+C z*y^2).natDegree≤6144:=by
    apply (natDegree_add_le _ _).trans
    apply max_le
@@ -211,7 +211,7 @@ private theorem grid4608 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
  apply grid u v w 2 4 1 511 27 _ (by decide) lim
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·decide
  ·decide
 private theorem grid5632 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
@@ -219,7 +219,7 @@ private theorem grid5632 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
  apply grid u v w 2 4 1 511 27 _ (by decide) lim
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·decide
  ·decide
 private theorem powerWindow (j:ℕ) (le:j≤4096) (lo:512<j) (e:∃ k,j=2^k):
@@ -297,7 +297,7 @@ theorem cut84 (η:BF64 →+* F)
   (by decide) (by rw [f.len];decide)
  ·rintro ⟨i,j,k,z⟩ ⟨i',j',k',z'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·decide
  ·decide
 theorem cut74 (η:BF64 →+* F)
@@ -332,6 +332,3 @@ theorem cut74 (η:BF64 →+* F)
  obtain ⟨v,dv,pv,sv⟩:=make3072 dy sq (x.pow 2) y sxx sy hit2
  exact grid5632 (axis x dx (by decide)) (axis pv dv (by decide))
   (firstMix dx dv x pv sx hit sv) (by rw [f.len];decide)
-end Mixed53
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

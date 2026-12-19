@@ -34,15 +34,15 @@ theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u
   (pa:Span47.Param47 S 84 f.a)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
-  (wh:g.WF≤5561900) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
+  (wh:g.WF≤5566192) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
   ∃A:Finset K,A⊆u.V∧A⊆W∧60000000000≤ A.card∧Set.InjOn u.tag47 A ∧
    (∀n:Projective47.Normal D v.t,Power52 D v.t n.G) ∧
-   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (480+D.n0+Tloss47 D v.t) ∧
-   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (480+ℓ+Tloss47 D v.t) ∧
+   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (560+D.n0+Tloss47 D v.t) ∧
+   Projective47 D A u.numer p.r (p.r u.z) v.t U (excess v u.z) (560+ℓ+Tloss47 D v.t) ∧
    (∀i∈A,∀l∈A,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i)) ∧
    (∀y∈A,IsCoprime (p.r y) D.ResY) ∧
-   ∀y∈A,1478661≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+   ∀y∈A,1478581≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
      (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t:=by
  let d:=x.d u.z u.hz.mem
  obtain ⟨L,sl,inj,eq,_⟩:=Layer47.select u.tag47 W 0 (fun _=>0)
@@ -64,9 +64,9 @@ theorem selectInitial51 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u
   have cp:=x.kcap u.z u.hz.mem
   have cap:∀i,g.k i≤3:=fun i=>by rw [←d.orders];exact cp i
   exact (Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge
- have data:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=480+d.D.n0+Tloss47 d.D v.t)
+ have data:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=560+d.D.n0+Tloss47 d.D v.t)
   (fun y hy=>by have:=ls y hy;have:=lm y;lia)
- have tight:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=480+ℓ+Tloss47 d.D v.t)
+ have tight:=u.pr_data x hq ch ok six inj' hu ur hc (loss:=560+ℓ+Tloss47 d.D v.t)
   (fun y hy=>by have:=ls y hy;have:=lmass y (sl (sa hy));lia)
  have pair:∀i∈A,∀l∈A,i≠l→ IsCoprime v.t (u.numer i*p.r l+u.numer l*p.r i):=
   fun _ _ _ _ ne=>u.pr_cop hq ch ne
@@ -130,23 +130,24 @@ set_option maxHeartbeats 1350000
 def research44 {D:KerD45Data} (s:KerD45Syzygy D) (t r U:K[X]) (i limit ℓ:ℕ):Prop:=
   ∀f:Twin s,f.C0.derivative=0→
     Funds44 (cost D) r.natDegree t.natDegree i →
-    615318684+4800*D.n3+336*(off s).card+26258*i+19860*r.natDegree+4514*U.natDegree+
-     46806*t.natDegree+5234*(EuclideanDomain.gcd t (D.gj 0)).natDegree+17952*ℓ+18244*Tloss47 D t <
+    616689724+4800*D.n3+336*(off s).card+26258*i+19860*r.natDegree+4514*U.natDegree+
+     37062*t.natDegree+5234*(EuclideanDomain.gcd t (D.gj 0)).natDegree+17952*ℓ+18244*Tloss47 D t <
      2208*cost D+868*D.n1+13872*limit+3988*D.n0 →
     22*(ℓ+Tloss47 D t)+8*(U.natDegree+t.natDegree)+t.natDegree+5≤36800 →
     22*(ℓ+Tloss47 D t)+8*(U.natDegree+t.natDegree)+t.natDegree+5+cost D+
-     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+U.natDegree+35*t.natDegree ≤120000+241683 →
-    Prices52 (cost D) D.n0 D.n1 (r.natDegree+t.natDegree-limit) i (Tloss47 D t) ℓ →
-    92720*cost D+173479*D.n0+121444*D.n1+2000*(tags47 D).card+116070*Tloss47 D t <
-     28161803400+80000*(EuclideanDomain.gcd t (D.gj 0)).natDegree+148000*D.n3+26333*r.natDegree+77333*t.natDegree+89726*i →
-    99716*cost D+173479*D.n0+121444*D.n1+2000*(tags47 D).card+116070*Tloss47 D t <
-     30257515300+80000*(EuclideanDomain.gcd t (D.gj 0)).natDegree+148000*D.n3+26333*r.natDegree+77333*t.natDegree+91725*i →
+     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+U.natDegree+35*t.natDegree ≤120000+241443 →
+    Prices52 (cost D) D.n0 D.n1 (r.natDegree+t.natDegree-limit) i (Tloss47 D t) ℓ r.natDegree →
+    limit≤r.natDegree →
+    76970*cost D+155479*D.n0+100694*D.n1+2000*(tags47 D).card+9417*r.natDegree+127320*Tloss47 D t <
+     23435337146+68750*(EuclideanDomain.gcd t (D.gj 0)).natDegree+123250*D.n3+149666*limit+36833*t.natDegree+49226*i →
+    83966*cost D+155479*D.n0+100694*D.n1+1000*(tags47 D).card+9417*r.natDegree+127320*Tloss47 D t <
+     25531049102+68750*(EuclideanDomain.gcd t (D.gj 0)).natDegree+123250*D.n3+149666*limit+36833*t.natDegree+51225*i →
     False
 theorem activate44 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (lmass:∀y∈W,Motion48.mass g Az y≤ℓ)
   (all:∀y∈W,u.Admit B g y) (many:90000010000<(W.image u.tag47).card)
   (ltop:ℓ≤(x.d u.z u.hz.mem).D.n0) (limit:ℕ) (cut:∀y∈W,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
-  (wh:g.WF≤5561900) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
+  (wh:g.WF≤5566192) (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
   (pa:Span47.Param47 S 84 f.a)
   (s:KerD45Syzygy (x.d u.z u.hz.mem).D)
   (tp:TInput47 (x.d u.z u.hz.mem).D v.t)
@@ -154,7 +155,7 @@ theorem activate44 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (cp:IsCoprime (p.r u.z) (loc (nativeHighSites (x.d u.z u.hz.mem).D)))
   (dsp:∀t:Twin s,p.r u.z^12*U^3∣t.E*t.C0^2):
   research44 s v.t (p.r u.z) U (excess v u.z) limit ℓ:=by
-  intro t fc fund reserve lim time price quota520 quota521
+  intro t fc fund reserve lim time price db quota520 quota521
   obtain ⟨d,N⟩:=FifthJet.native_exists K
   obtain ⟨dL,NL⟩:=FifthJet.native_exists L
   obtain ⟨Z₀,sub,sw,sz,inj,res50,pr,tight,pair,clean,strong⟩:=u.selectInitial51 x hq ch pa lmass all many wh hu ur hc
@@ -171,9 +172,4 @@ theorem activate44 {ℓ:ℕ} (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
    refine ⟨V*j.A,?_,hc.mul_right ch.ra⟩
    rw [←x.a _ u.hz.mem,j.ea _ u.hz.mem,hu];ring
   exact t₀.solve44 NL t fc tp (u.jet50 x hq ch.rt) (u.nodesReady50 x hq ch.rt pa tp)
-    u.hz.rn un ur ch.rt cp (dsp t) H mir aux fund price.small quota520 quota521
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
+    u.hz.rn un ur ch.rt cp (dsp t) H mir aux fund price.small db du quota520 quota521

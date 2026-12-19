@@ -44,4 +44,3 @@ theorem irreducible (f:ContactPoly K) (hi:Irreducible f):Irreducible (cLiftZ f):
   rcases hi.isUnit_or_isUnit hh with ua|ub
   ·exact Or.inl (aa ▸ ua.map lift)
   ·exact Or.inr (bb ▸ ub.map lift)
-end ProximityPrize.SubmissionBinaryLower.B6402ScalarLift

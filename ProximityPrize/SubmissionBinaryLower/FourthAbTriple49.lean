@@ -29,7 +29,7 @@ theorem triple_degree49:(loc (triple49 D)).natDegree=D.n3:=by
 omit [CharP F 2] in
 theorem vtriple49 (h:0< v4 i x (loc (triple49 D))):
   v4 i x Ndom=1∧v4 i x (loc (triple49 D))=1:=by
- have dvd:loc (triple49 D) ∣ Ndom:=by
+ have dvd:loc (triple49 D)∣Ndom:=by
   rw [v_univ47]
   exact Finset.prod_dvd_prod_of_subset _ _ _ (Finset.subset_univ _)
  have:=vdvd i x ndomN dvd
@@ -56,7 +56,7 @@ theorem v_shift49 (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
   3≤ v4 i x (D.gj 1)∧1≤ v4 i x (D.gj 2):=by
  let ℓ:=X-C (BinaryIRSProfile.domain j)
  have ln:ℓ≠0:=X_sub_C_ne_zero _
- have lt:0 < v4 i x ℓ:=by
+ have lt:0<v4 i x ℓ:=by
   apply (vroot i x ln).mpr
   rw [hj,veval];simp [ℓ]
  have div (n:ℕ) (g:K[X]) (d:ℓ^n∣g):At4 i x g (n:ℤ):=by
@@ -140,5 +140,3 @@ theorem price_triple49 (p:Cool f) (h:0< v4 i x (loc (triple49 D))):
  have de:=f.vΔ i x
  norm_num at me qe
  omega
-end Twin
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

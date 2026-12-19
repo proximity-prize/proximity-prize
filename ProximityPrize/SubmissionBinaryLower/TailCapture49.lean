@@ -25,7 +25,7 @@ theorem interpolate_cleared49 {w W WF s q T H J JB:ℕ}
   (x:I↪K) (y:I→ K[X]) (reg:R→ I) (ex:E→ I)
   (regularSites:Finset I) (depth:ℕ)
   (k m b:I→ℕ) (br:R→ℕ) (be er:E→ℕ)
-  (cover: ∀ i∈regularSites, ∃ r,reg r=i∧br r=depth)
+  (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
   (mark: ∀ i,b i≠0 →
    (∃ r:R,reg r=i∧br r=b i)∨(∃ r:E,ex r=i∧be r=b i))
   (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
@@ -74,4 +74,3 @@ theorem interpolate_cleared49 {w W WF s q T H J JB:ℕ}
    (shearRatio d) F (source q T u) s J slope gs cap.le capG
  exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
   fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear

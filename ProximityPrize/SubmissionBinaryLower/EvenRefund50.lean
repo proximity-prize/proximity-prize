@@ -30,7 +30,7 @@ theorem NativeAlphaData.TerminalData.paypoint50 {D:KerD45Data} {s:KerD45Syzygy D
  have sr:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
  have ln:0≤ n.leading:=pr.leading_nonneg
  have sn:0≤ n.finalSource:=by
-  rcases pr.second_source_simple with h|h <;> change n.finalSource=_ at h <;> omega
+  rcases pr.second_source_simple with h|h<;>change n.finalSource=_ at h<;>omega
  have (k:TerminalSiteKind):0≤ k.lowAllowance:=by cases k<;> decide
  have b0:=this kind
  obtain ⟨node,low,_⟩:=atSite.site_values
@@ -42,5 +42,3 @@ theorem NativeAlphaData.TerminalData.paypoint50 {D:KerD45Data} {s:KerD45Syzygy D
  apply le_trans _ (Int.ofNat_le.mpr B6407Prefix.Jet49.guard_base51)
  rw [extended_polynomial_order,extended_polynomial_order,low]
  exact minRefund51 det sr ln sn b0 ro (Or.inr rfl) rfl
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

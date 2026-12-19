@@ -35,4 +35,3 @@ theorem lattice_budget_indices {R V:Type*} [CommRing R] [IsDomain R]
  calc
   S.det=(S.det*↑unit)*↑unit⁻¹:=by rw [mul_assoc,Units.mul_inv,mul_one]
   _=_:=by rw [core];ring
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix

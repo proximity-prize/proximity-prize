@@ -21,7 +21,7 @@ theorem solved (F:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (d:ℕ)
   (lf:F.natDegree≤1) (df:contactDeriv F=0) (test:Sheared F x y Q d)
   (z:K) (hn:(fibre F x y 1).eval z≠0)
   (fl:flow ((evalZContact F z).coeff 0) ((evalZContact F z).coeff 1) (specialize Q z)=0):
-  OrdinaryOrder (sd47 x y z Q) d ∧ ∀P:K[X],P.eval x=y.eval z →
+  OrdinaryOrder (sd47 x y z Q) d∧∀P:K[X],P.eval x=y.eval z →
    evalContact (evalZContact F z) P=0 →
    (X-C x)^(2*d)∣(specialize Q z).eval P:=by
  let A:=evalZContact F z
@@ -54,6 +54,3 @@ theorem solved (F:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (d:ℕ)
  simp only [map_pow,coe_compRingHom,X_comp,comp_assoc,add_comp,C_comp,X_comp,
    add_sub_cancel,comp_X] at ts
  exact ts
-end Tangent
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

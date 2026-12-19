@@ -47,6 +47,3 @@ theorem site_low (f:Twin s) (fc:f.C0.derivative=0):
  rw [f.oe]
  unfold cap
  ring
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

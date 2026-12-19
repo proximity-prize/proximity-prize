@@ -23,9 +23,9 @@ theorem evenSite {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
   (s:AstraLog6430.Site kind.lowAllowance b kind.threeCredit n.determinantRoot
    (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection))
   (p0:P=8∨16≤ P)
-  (hg:P ∣ n.secondNumerator)
+  (hg:P∣n.secondNumerator)
   (hc:c=n.secondNumerator - P*((n.secondNumerator/P)%2))
-  (hp:P ∣ 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+  (hp:P∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
    (n.secondNumerator-n.firstDirection))):
   AstraLog6430.EvenSite47 P kind.lowAllowance b kind.threeCredit n.determinantRoot
    (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
@@ -54,18 +54,8 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z:ℚ):Prop:=
  V*x 6 - A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)
 abbrev FourthRow47:=EvenRow47 13 0 15 6 6 2 7 1 2
-def EvenJoint32 (x:ℕ→ℚ) (z:ℚ):Prop:=
- 20656*x 6-44882*(x 4+x 5)+22451*x 5≤10533*(x 10/2)+6666*uDegree x-
-  10000*(qDegree x-x 14)-3163*yDegree x+1407*(x 8-z)+
-  2801*((qDegree x-524288)+yDegree x/4)+2644*((2097152+16*(qDegree x-524288)+131*yDegree x)/384)
-def EvenJoint64 (x:ℕ→ℚ) (z:ℚ):Prop:=
- 20726*x 6-45015*(x 4+x 5)+22510*x 5≤9793*(x 10/2)+7463*uDegree x-
-  10000*(qDegree x-x 14)-11221*yDegree x+1409*(x 8-z)+
-  2744*((qDegree x-524288)+yDegree x/4)+11490*((3*yDegree x+1072)/4)
-def EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- EvenRow47 14 0 14 7 5 2 7 1 2 x z ∨
- (EvenJoint32 x z ∨ (15808≤yDegree x ∧ EvenRow47 46067 23035 21210 10655 7005 11670 10000 1443 2523 x z)) ∨
- (EvenJoint64 x z ∨ (8192≤yDegree x ∧ EvenRow47 45716 22860 21048 9924 7600 12696 10000 1432 2576 x z))
+abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
+ EvenRow47 14 0 14 7 5 2 7 1 2 x z
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -85,7 +75,7 @@ theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
 def EvenPowers47 (data:A.TerminalData B r) (j:ℕ):Prop:=
  ∀ (x:L) (m:ℤ) {kind:TerminalSiteKind},TerminalPointRows kind (data.pointNumbers x m) →
   let n:=data.pointNumbers x m
-  ((2^j:ℕ):ℤ) ∣ 2*(n.secondDenominator+n.determinantRoot-
+  ((2^j:ℕ):ℤ)∣2*(n.secondDenominator+n.determinantRoot-
    (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection))
 theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (level:((2^j:ℕ):ℤ)=8∨16≤((2^j:ℕ):ℤ))
@@ -144,15 +134,15 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
   dsimp only at hg hz
   rw [← gPow] at hg
   rw [← dPow] at hz
-  have hGdiv:H ∣ n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
-  have hzdiv:H ∣ n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
+  have hGdiv:H∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
+  have hzdiv:H∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
   have hc:terminalDerivativeCharge j J x=n.secondNumerator - H*((n.secondNumerator/H)%2):=by
    change terminalDerivativeCharge j J x =
     ord x (ext (planeMap (A.secondG B))) - H*(ord x (ext (planeMap (A.secondG B)))/H % 2)
-   have hd':((2^j:ℕ):ℤ) ∣ ord x (ext (planeMap (A.secondG B))):=hGdiv
+   have hd':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
    dsimp only [H]
    rw [hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
-  have km:H ∣ 2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
+  have km:H∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection)):=by
    have h:=hpower x m pr
    dsimp only at h
@@ -164,7 +154,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
   rw [ai,av]
   exact pay (evenSite pr (arithmetic_site data input atSite pr) level hGdiv hc km)
  have sum:=Finset.sum_le_sum hpoint
- simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib, ← Finset.mul_sum,
+ simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
   terminal_sum_degree g sites sg,terminal_sum_degree rv sites sr,terminal_sum_degree k sites sk,
   terminal_sum_degree d sites sd,terminal_sum_degree y sites sy,sum_three_credit D input.cap sites sv,
   sum_one_credit D sites sb,osum,asum] at sum
@@ -195,4 +185,3 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  simp only [terminalCoordinates] at qRow ⊢
  push_cast
  linarith only [qRow]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

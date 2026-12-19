@@ -23,18 +23,18 @@ abbrev Idx:=BinaryIRSProfile.Index
 def N:ℕ:=2097152
 def wY:ℕ:=1048575
 /-! ### Linearized vanishing polynomial of the additive binary domain -/
-lemma baseDomain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
+lemma baseDomain_xor {a b:ℕ} (ha:a<2^21) (hb:b<2^21):
   BinaryIRSProfile.baseDomain ⟨a ^^^ b,Nat.xor_lt_two_pow ha hb⟩ =
    BinaryIRSProfile.baseDomain ⟨a,ha⟩+BinaryIRSProfile.baseDomain ⟨b,hb⟩:=by
  apply BF64.toBitVec_injective
  change BitVec.ofNat 64 (a ^^^ b)=BitVec.ofNat 64 a ^^^ BitVec.ofNat 64 b
  apply BitVec.eq_of_toNat_eq
- have ha64:a < 2^64:=lt_trans ha (by norm_num)
- have hb64:b < 2^64:=lt_trans hb (by norm_num)
- have hab64:a ^^^ b < 2^64:=lt_trans (Nat.xor_lt_two_pow ha hb) (by norm_num)
+ have ha64:a<2^64:=lt_trans ha (by norm_num)
+ have hb64:b<2^64:=lt_trans hb (by norm_num)
+ have hab64:a ^^^ b<2^64:=lt_trans (Nat.xor_lt_two_pow ha hb) (by norm_num)
  simp only [BitVec.toNat_ofNat,BitVec.toNat_xor,
   Nat.mod_eq_of_lt ha64,Nat.mod_eq_of_lt hb64,Nat.mod_eq_of_lt hab64]
-lemma domain_xor {a b:ℕ} (ha:a < 2^21) (hb:b < 2^21):
+lemma domain_xor {a b:ℕ} (ha:a<2^21) (hb:b<2^21):
   BinaryIRSProfile.domain ⟨a ^^^ b,Nat.xor_lt_two_pow ha hb⟩ =
    BinaryIRSProfile.domain ⟨a,ha⟩+BinaryIRSProfile.domain ⟨b,hb⟩:=by
  change CompPoly.Extension.Ext.ofBase (BinaryIRSProfile.baseDomain ⟨a ^^^ b,_⟩) =
@@ -56,18 +56,18 @@ lemma subDomPoly_21:subDomPoly 21 le_rfl=Ndom:=by
  rfl
 lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
   let vk:Fld:=BinaryIRSProfile.domain ⟨2^k,
-   lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k < 21)) le_rfl⟩
+   lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k<21)) le_rfl⟩
   subDomPoly (k+1) hk =
    subDomPoly k (by omega)*(subDomPoly k (by omega)).comp ((Polynomial.X:Fld[X])+C vk):=by
  intro vk
  have hk21:k≤21:=by omega
  unfold subDomPoly
  let f1:ℕ→Fld[X]:=fun m=>
-  if hm:m < 2^(k+1) then
+  if hm:m<2^(k+1) then
    (Polynomial.X:Fld[X]) - C (BinaryIRSProfile.domain ⟨m,lt_of_lt_of_le hm (Nat.pow_le_pow_right (by norm_num) hk)⟩)
   else 1
  let f0:ℕ→Fld[X]:=fun m=>
-  if hm:m < 2^k then
+  if hm:m<2^k then
    (Polynomial.X:Fld[X]) - C (BinaryIRSProfile.domain ⟨m,lt_of_lt_of_le hm (Nat.pow_le_pow_right (by norm_num) hk21)⟩)
   else 1
  have hL:(∏ i:Fin (2^(k+1)),((Polynomial.X:Fld[X]) - C (BinaryIRSProfile.domain ⟨i.val,
@@ -84,14 +84,14 @@ lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
  congr 1
  ·apply Finset.prod_congr rfl
   intro m hm
-  have hm':m < 2^k:=Finset.mem_range.mp hm
-  have hm2:m < 2^(k+1):=lt_of_lt_of_le hm' (Nat.pow_le_pow_right (by norm_num) (by omega))
+  have hm':m<2^k:=Finset.mem_range.mp hm
+  have hm2:m<2^(k+1):=lt_of_lt_of_le hm' (Nat.pow_le_pow_right (by norm_num) (by omega))
   simp [f1,f0,hm',hm2]
  ·rw [Polynomial.prod_comp]
   apply Finset.prod_congr rfl
   intro m hm
-  have hm':m < 2^k:=Finset.mem_range.mp hm
-  have hm2:2^k+m < 2^(k+1):=by rw [pow_succ];omega
+  have hm':m<2^k:=Finset.mem_range.mp hm
+  have hm2:2^k+m<2^(k+1):=by rw [pow_succ];omega
   have hxor:2^k+m=2^k ^^^ m:=by
    have hor:2^k+m=2^k ||| m:=by
     simpa using Nat.two_pow_add_eq_or_of_lt hm' 1
@@ -105,9 +105,9 @@ lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
     ·subst hbk
      simp [Nat.testBit_lt_two_pow hm']
     ·simp [hbk]
-   cases h1:Nat.testBit (2^k) b <;> cases h2:Nat.testBit m b <;> simp_all
-  have hpow_lt:2^k < 2^21:=Nat.pow_lt_pow_right (by norm_num) (by omega)
-  have hm_lt:m < 2^21:=lt_trans hm' hpow_lt
+   cases h1:Nat.testBit (2^k) b<;>cases h2:Nat.testBit m b<;>simp_all
+  have hpow_lt:2^k<2^21:=Nat.pow_lt_pow_right (by norm_num) (by omega)
+  have hm_lt:m<2^21:=lt_trans hm' hpow_lt
   have hdom:BinaryIRSProfile.domain ⟨2^k+m,
     lt_of_lt_of_le hm2 (Nat.pow_le_pow_right (by norm_num) hk)⟩ =
     vk+BinaryIRSProfile.domain ⟨m,hm_lt⟩:=by
@@ -115,7 +115,7 @@ lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
      ⟨2^k ^^^ m,Nat.xor_lt_two_pow hpow_lt hm_lt⟩:=Fin.ext hxor
    rw [heq,domain_xor hpow_lt hm_lt]
   simp only [f1,f0,hm',hm2, ↓reduceDIte,hdom,sub_comp,X_comp,C_comp,map_add]
-  have hneg: ∀ x:Fld[X], -x=x:=CharTwo.neg_eq
+  have hneg: ∀ x:Fld[X],-x=x:=CharTwo.neg_eq
   simp only [sub_eq_add_neg,hneg]
   ring
 /-- A polynomial over a char-2 field is `𝔽₂`-linearized if every nonzero term has degree `2^j`. -/
@@ -129,7 +129,7 @@ lemma linearized_comp_add (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
   intro n hn
   obtain ⟨j,rfl⟩:=hp n (mem_support_iff.mp hn)
   simp only [mul_comp,C_comp,pow_comp,X_comp,map_mul]
-  rw [add_pow_char_pow (R:=Fld[X]) (Polynomial.X:Fld[X]) (C a) 2 j, ← C_pow,mul_add]
+  rw [add_pow_char_pow (R:=Fld[X]) (Polynomial.X:Fld[X]) (C a) 2 j,← C_pow,mul_add]
  calc
   p.comp ((Polynomial.X:Fld[X])+C a)
    = (∑ n∈p.support,C (p.coeff n)*(Polynomial.X:Fld[X])^n).comp ((Polynomial.X:Fld[X])+C a):=by
@@ -141,11 +141,11 @@ lemma linearized_comp_add (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
   _=(∑ n∈p.support,C (p.coeff n)*(Polynomial.X:Fld[X])^n) + ∑ n∈p.support,C (p.coeff n*a^n):=
      Finset.sum_add_distrib
   _=p+C (p.eval a):=by
-     rw [← as_sum_support_C_mul_X_pow, ← map_sum,Polynomial.eval_eq_sum]
+     rw [← as_sum_support_C_mul_X_pow,← map_sum,Polynomial.eval_eq_sum]
      rfl
 lemma linearized_sq (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
  intro n hn
- have hfr: ∀ s:Finset ℕ, ∀ f:ℕ→Fld[X],
+ have hfr: ∀ s:Finset ℕ,∀ f:ℕ→Fld[X],
    (∑ k∈s,f k)^2 = ∑ k∈s,(f k)^2:=fun s f=> by
   have h:=map_sum (frobenius Fld[X] 2) f s
   simp only [frobenius_def] at h
@@ -155,7 +155,7 @@ lemma linearized_sq (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
   rw [hfr]
   apply Finset.sum_congr rfl
   intro k _
-  rw [mul_pow, ← C_pow, ← pow_mul,mul_comm k 2]
+  rw [mul_pow,← C_pow,← pow_mul,mul_comm k 2]
  have hcoeff_sum: ∀ (s:Finset ℕ) (f:ℕ→Fld[X]) (m:ℕ),
    (∑ k∈s,f k).coeff m = ∑ k∈s,(f k).coeff m:=fun s f m=> by
   simp
@@ -208,7 +208,7 @@ theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
  | succ k ih=>
    obtain ⟨hlin,hc1⟩:=ih (by omega)
    set vk:Fld:=BinaryIRSProfile.domain ⟨2^k,
-    lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k < 21)) le_rfl⟩
+    lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k<21)) le_rfl⟩
    have hrec:=subDomPoly_add_one k hk
    change subDomPoly (k+1) hk =
     subDomPoly k (by omega)*(subDomPoly k (by omega)).comp ((Polynomial.X:Fld[X])+C vk) at hrec
@@ -243,7 +243,7 @@ theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
     exact mul_ne_zero hvk_ne hc1
 private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.coeff 1≠0):
   ∃ c0 c1:Fld,c0≠0 ∧
-   ∀ n,(P - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4 ∣ n:=by
+   ∀ n,(P - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
  refine ⟨P.coeff 1,P.coeff 2,hc1,fun n hn=> ?_⟩
  have h1:n≠1:=by
   intro h;subst h
@@ -270,14 +270,12 @@ private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.c
   ·exact h1 rfl
   ·exact h2 rfl
  refine ⟨2^(j - 2), ?_⟩
- rw [show (4:ℕ)=2^2 from rfl, ← pow_add,Nat.add_sub_of_le hj]
+ rw [show (4:ℕ)=2^2 from rfl,← pow_add,Nat.add_sub_of_le hj]
 /-- Main domain theorem: `Ndom(X) = c₀ X + c₁ X² + tail(X)` with `c₀ ≠ 0` and every nonzero
 coefficient of `tail` at degree divisible by `4`. -/
 theorem Ndom_structure:
   ∃ c0 c1:Fld,c0≠0 ∧
-   ∀ n,(Ndom - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4 ∣ n:=by
+   ∀ n,(Ndom - C c0*(Polynomial.X:Fld[X]) - C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
  have ⟨hlin,hc1⟩:=subDomPoly_linearized_and_coeff1 21 le_rfl
  rw [subDomPoly_21] at hlin hc1
  exact linearized_tail_dvd_four Ndom hlin hc1
-end B6401Params
-end ProximityPrize.SubmissionBinaryLower

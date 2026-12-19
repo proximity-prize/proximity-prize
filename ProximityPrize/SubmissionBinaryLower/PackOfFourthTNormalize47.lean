@@ -8,19 +8,19 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) : Prop where
- low : kind.lowAllowance=0
- three : kind.threeCredit=0
- middle : n.middle=n.leading+2*d
- det : n.determinant=2*n.leading+4*d
- wr : n.wronskianOrder=n.leading+d
- cross : 2*n.crossOrder=n.leading+d
- noG : n.secondNumerator=0
+structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop where
+ low:kind.lowAllowance=0
+ three:kind.threeCredit=0
+ middle:n.middle=n.leading+2*d
+ det:n.determinant=2*n.leading+4*d
+ wr:n.wronskianOrder=n.leading+d
+ cross:2*n.crossOrder=n.leading+d
+ noG:n.secondNumerator=0
 theorem MoveRaw47.paid {d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (raw:MoveRaw47 d kind n) (pr:TerminalPointRows kind n) :
   n.determinantRoot-2*d=n.leading ∧
   2*n.terminalDenominator+n.finalSource-d=n.leading ∧
-  n.secondNumerator-n.firstDirection+d=0 ∧ n.finalSource=0 := by
+  n.secondNumerator-n.firstDirection+d=0∧n.finalSource=0:=by
  obtain ⟨_,_,a,b,c,e,f⟩:=raw
  have a1:=pr.first_factor
  have a2:=pr.first_source_simple
@@ -61,16 +61,16 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-variable {D : KerD45Data} {s : KerD45Syzygy D} {p q r : K[X]} {R T : E}
-variable {A : NativeAlphaData s p q R T}
-variable {B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero) : orderOneCredit D x=0 := by
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {A:NativeAlphaData s p q R T}
+variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
+theorem zero_site47 {x:L} (site:TerminalSiteAt D x .zero):orderOneCredit D x=0:=by
  cases site with
  | zero i hx hi =>
   rw [orderOneCredit,ite_eq_right]
   intro h
   obtain ⟨j,hj,h⟩:=Finset.mem_map.mp h
-  have e : j=i := BinaryIRSProfile.domain.injective
+  have e:j=i:=BinaryIRSProfile.domain.injective
    ((jK).injective (h.trans hx))
   subst j
   have hj:=(Finset.mem_filter.mp hj).2
@@ -86,34 +86,34 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-structure TShape47 (i a h u y g G e p m K w r : ℤ) : Prop where
- low : i=0 ∨ i=1
- lead : 0≤ a
+structure TShape47 (i a h u y g G e p m K w r:ℤ):Prop where
+ low:i=0∨i=1
+ lead:0≤ a
  mid : -i≤ h
  first : -i≤ u
- org : y=0 ∨ y=1
- src : e=0 ∨ e=1
- num : 0≤ g
- poly : 0≤ p
- nonneg : 0≤ m
- factor : a+h=2*u+y
- pay : r=u+2*p
- parity : (r-e)%2=0
- wr : m≤2*(u+2*g)
- det : m≤2*K+2*i
- shift : 2*w-r≤ max 0 (2*m-(u+2*g))+2*i
- midpay : g-i-G+w-(max 0 (u+2*g-(m+1)/2-h-i)+1)/2≤(u-e)/2+2*p
- origin : i=1 → y=(if 0< g then 1 else 0)
- zero : G=0 → i=1 → e=0
- pos : 0< G → i=1 → e=1
- cross : 0< G → (p< G → g=p) ∧ (G≤ p → G≤ g)
- triP : min K (u+g+p-w)≤ a+2*G-2*w
- triK : min (a+2*G-2*w) (u+g+p-w)≤ K
- triS : min K (a+2*G-2*w)≤ u+g+p-w
+ org:y=0∨y=1
+ src:e=0∨e=1
+ num:0≤ g
+ poly:0≤ p
+ nonneg:0≤ m
+ factor:a+h=2*u+y
+ pay:r=u+2*p
+ parity:(r-e)%2=0
+ wr:m≤2*(u+2*g)
+ det:m≤2*K+2*i
+ shift:2*w-r≤ max 0 (2*m-(u+2*g))+2*i
+ midpay:g-i-G+w-(max 0 (u+2*g-(m+1)/2-h-i)+1)/2≤(u-e)/2+2*p
+ origin:i=1 → y=(if 0< g then 1 else 0)
+ zero:G=0 → i=1 → e=0
+ pos:0< G → i=1 → e=1
+ cross:0< G → (p< G → g=p)∧(G≤ p → G≤ g)
+ triP:min K (u+g+p-w)≤ a+2*G-2*w
+ triK:min (a+2*G-2*w) (u+g+p-w)≤ K
+ triS:min K (a+2*G-2*w)≤ u+g+p-w
 namespace TShape47
-variable {i a h u y g G e p m K w r : ℤ} (s:TShape47 i a h u y g G e p m K w r)
+variable {i a h u y g G e p m K w r:ℤ} (s:TShape47 i a h u y g G e p m K w r)
 include s
-theorem basic (gn : 0≤ G) : 0≤ r ∧ -i≤ K ∧ 2*w-r-6*i≤4*K := by
+theorem basic (gn:0≤ G):0≤ r ∧ -i≤ K∧2*w-r-6*i≤4*K:=by
  have i0:=s.low
  have m0:=s.nonneg
  have d:=s.det
@@ -125,44 +125,44 @@ theorem basic (gn : 0≤ G) : 0≤ r ∧ -i≤ K ∧ 2*w-r-6*i≤4*K := by
  have p0:=s.poly
  have e0:=s.src
  have par:=s.parity
- have ge : 0≤ r := by
+ have ge:0≤ r:=by
   rcases eq_or_lt_of_le gn with z|l
   ·have h:=s.zero z.symm
    omega
-  by_cases h : p< G
+  by_cases h:p< G
   ·have :=(s.cross l).1 h
    omega
   omega
  omega
 theorem atZero (z:G=0) :
-  w≤ r+i ∧ (e=1 → w< r) ∧ (w<0 → -w≤ K) := by
- have h0 := s.basic z.ge
- have a0 := s.lead
- have b0 := s.mid
- have u0 := s.first
- have p0 := s.poly
- have g0 := s.num
- have i0 := s.low
- have y0 := s.org
- have e0 := s.src
- have o := s.origin
- have d := s.zero z
- have m0 := s.nonneg
- have fa := s.factor
- have ur := s.pay
- have pe := s.parity
- have mp := s.midpay
- have t := s.triP
- have k := s.triK
- have sh := s.shift
- have wr := s.wr
- have nn : 0≤ u := by omega
+  w≤ r+i∧(e=1 → w< r)∧(w<0 → -w≤ K):=by
+ have h0:=s.basic z.ge
+ have a0:=s.lead
+ have b0:=s.mid
+ have u0:=s.first
+ have p0:=s.poly
+ have g0:=s.num
+ have i0:=s.low
+ have y0:=s.org
+ have e0:=s.src
+ have o:=s.origin
+ have d:=s.zero z
+ have m0:=s.nonneg
+ have fa:=s.factor
+ have ur:=s.pay
+ have pe:=s.parity
+ have mp:=s.midpay
+ have t:=s.triP
+ have k:=s.triK
+ have sh:=s.shift
+ have wr:=s.wr
+ have nn:0≤ u:=by omega
  refine ⟨?_,?_,?_⟩
- ·split_ifs at o <;> omega
+ ·split_ifs at o<;>omega
  ·intro he
   omega
  ·omega
-theorem atFar (pos : 0< G) (pg:G≤ p) : 2*G-i≤ r ∧ w≤ r := by
+theorem atFar (pos:0< G) (pg:G≤ p):2*G-i≤ r∧w≤ r:=by
  have h0:=s.basic pos.le
  have gg:=(s.cross pos).2 pg
  have i0:=s.low
@@ -173,7 +173,7 @@ theorem atFar (pos : 0< G) (pg:G≤ p) : 2*G-i≤ r ∧ w≤ r := by
  have ur:=s.pay
  have t:=s.triP
  omega
-theorem atNear (pos : 0< G) (pg:p< G) (kw:K=r-w) : 3*w≤2*r+3*i := by
+theorem atNear (pos:0< G) (pg:p< G) (kw:K=r-w):3*w≤2*r+3*i:=by
  have gg:=(s.cross pos).1 pg
  have ur:=s.pay
  have sh:=s.shift
@@ -181,8 +181,8 @@ theorem atNear (pos : 0< G) (pg:p< G) (kw:K=r-w) : 3*w≤2*r+3*i := by
  have nn:=s.nonneg
  have i0:=s.low
  omega
-theorem atMain (pos : 16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
-  w=2*G+a-r ∧ w≤2*r+i ∧ 5*w≤4*G+4*r-2*e+5*i+2 := by
+theorem atMain (pos:16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
+  w=2*G+a-r∧w≤2*r+i∧5*w≤4*G+4*r-2*e+5*i+2:=by
  have gg:=(s.cross (by omega)).1 pg
  have ur:=s.pay
  have sh:=s.shift
@@ -195,10 +195,10 @@ theorem atMain (pos : 16≤ G) (pg:p< G) (lf:a+2*G-w-r≤0) (rw:r< w) :
  have he:=s.mid
  have mp:=s.midpay
  have par:=s.parity
- have eq : w=2*G+a-r := by omega
- have mw : w-i≤ m := by omega
+ have eq:w=2*G+a-r:=by omega
+ have mw:w-i≤ m:=by omega
  refine ⟨eq,by omega,?_⟩
- have mp4 : 4*((max 0 (u+2*g-(m+1)/2-h-i)+1)/2)≤2*r-m+2 := by omega
+ have mp4:4*((max 0 (u+2*g-(m+1)/2-h-i)+1)/2)≤2*r-m+2:=by omega
  omega
 end TShape47
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -211,27 +211,27 @@ open Point39
 open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-theorem t_s47 (d L i B a b u y wr m K w e : ℤ)
-  (l0:0 ≤ L) (l1:L ≤ 1) (i0:0 ≤ i) (i1:i ≤ 1) (bc:0 ≤ B) (bi:B ≤ i)
-  (al:4*d+L ≤ a) (bl:2*d+L ≤ b+i)
-  (ff:a+b=2*u+y) (ya:y ≤ 1) (wy:u ≤ wr) (wl:i=1 → y=1 → u+2 ≤ wr)
-  (pe:(u-3*d+L-e)%2=0) (e0:0 ≤ e) (e1:e ≤ 1)
-  (k0:2*d+L ≤ K+i)
-  (km:m+3*d+L+B ≤ 2*K+2*i)
-  (ka:min (a-1+max L B) (wr+(b+i+max L B)/2) ≤ 2*K+2*i)
-  (qw:4*w ≤ e+max (a+3*i-max L B) (max (4*m+3*i) (2*m+a+2*i-b))) :
-  B-3*i ≤ 2*(K-2*d)-(w-d+L) := by
- have wu : a+b+i ≤ 2*wr+1 := by omega
- have ak : a-4*d+2*L ≤ 4*(K-2*d)+4*i+1 := by
+theorem t_s47 (d L i B a b u y wr m K w e:ℤ)
+  (l0:0≤L) (l1:L≤1) (i0:0 ≤ i) (i1:i≤1) (bc:0≤B) (bi:B ≤ i)
+  (al:4*d+L≤a) (bl:2*d+L≤b+i)
+  (ff:a+b=2*u+y) (ya:y≤1) (wy:u≤wr) (wl:i=1 → y=1 → u+2≤wr)
+  (pe:(u-3*d+L-e)%2=0) (e0:0≤e) (e1:e≤1)
+  (k0:2*d+L≤K+i)
+  (km:m+3*d+L+B≤2*K+2*i)
+  (ka:min (a-1+max L B) (wr+(b+i+max L B)/2)≤2*K+2*i)
+  (qw:4*w≤e+max (a+3*i-max L B) (max (4*m+3*i) (2*m+a+2*i-b))) :
+  B-3*i≤2*(K-2*d)-(w-d+L):=by
+ have wu:a+b+i≤2*wr+1:=by omega
+ have ak:a-4*d+2*L≤4*(K-2*d)+4*i+1:=by
   clear * - al bl k0 ka wu l0 bc i1
   omega
- have ex : B=1 → K-2*d= -1 → a-4*d+e ≤ 1 := by
+ have ex:B=1 → K-2*d= -1 → a-4*d+e≤1:=by
   intro b1 k
-  have := min_le_iff.mp ka
-  have wr0 : 3*d-1 ≤ u := by omega
-  have wr1 : a>4*d → wr ≤ 3*d := by omega
-  by_cases gt : a>4*d
-  ·have uu : u=3*d := by omega
+  have:=min_le_iff.mp ka
+  have wr0:3*d-1≤u:=by omega
+  have wr1:a>4*d → wr≤3*d:=by omega
+  by_cases gt:a>4*d
+  ·have uu:u=3*d:=by omega
    omega
   omega
  rcases le_total (max (4*m+3*i) (2*m+a+2*i-b)) (a+3*i-max L B) with h|h
@@ -241,56 +241,56 @@ theorem t_s47 (d L i B a b u y wr m K w e : ℤ)
  rw [max_eq_right h] at qw
  clear * - qw ak k0 km bl i1 i0 bc bi e1 l0 l1
  omega
-structure TPoint47 (d : ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) (B m : ℤ) : Prop where
- low : kind.isNode=kind.lowAllowance
- three : kind.threeCredit=0
- b0 : 0 ≤ B
- bi : B ≤ kind.lowAllowance
- one : kind=.one → B=1
- pos : 1 ≤ d
- a : 4*d+d%2 ≤ n.leading
- b : 2*d+d%2 ≤ n.middle+kind.lowAllowance
- m0 : 0 ≤ m
- wr : 3*d+d%2 ≤ n.wronskianOrder
- wrm : m+5*d+2*(d%2) ≤ 2*n.wronskianOrder
- det : 2*d+d%2 ≤ n.determinantRoot+kind.lowAllowance
- detm : m+3*d+d%2+B ≤ 2*n.determinantRoot+2*kind.lowAllowance
- deta : min (n.leading-1+max (d%2) B) (n.wronskianOrder+(n.middle+kind.lowAllowance+max (d%2) B)/2) ≤
+structure TPoint47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers) (B m:ℤ):Prop where
+ low:kind.isNode=kind.lowAllowance
+ three:kind.threeCredit=0
+ b0:0≤B
+ bi:B≤kind.lowAllowance
+ one:kind=.one → B=1
+ pos:1≤d
+ a:4*d+d%2≤n.leading
+ b:2*d+d%2≤n.middle+kind.lowAllowance
+ m0:0 ≤ m
+ wr:3*d+d%2≤n.wronskianOrder
+ wrm:m+5*d+2*(d%2)≤2*n.wronskianOrder
+ det:2*d+d%2≤n.determinantRoot+kind.lowAllowance
+ detm:m+3*d+d%2+B≤2*n.determinantRoot+2*kind.lowAllowance
+ deta:min (n.leading-1+max (d%2) B) (n.wronskianOrder+(n.middle+kind.lowAllowance+max (d%2) B)/2) ≤
   2*n.determinantRoot+2*kind.lowAllowance
- slope : 4*(n.secondNumerator-n.firstDirection) ≤ n.finalSource+
+ slope:4*(n.secondNumerator-n.firstDirection)≤n.finalSource+
   max (n.leading+3*kind.lowAllowance-max (d%2) B)
    (max (4*m+3*kind.lowAllowance) (2*m+n.leading+2*kind.lowAllowance-n.middle))
- shift : n.shiftedLoss ≤ max (-d-d%2) (2*m-n.wronskianOrder)+2*kind.lowAllowance
- middle : n.firstNumerator-kind.lowAllowance-n.firstDirection+
+ shift:n.shiftedLoss ≤ max (-d-d%2) (2*m-n.wronskianOrder)+2*kind.lowAllowance
+ middle:n.firstNumerator-kind.lowAllowance-n.firstDirection+
   min ((d+1)/2) ((n.middle+kind.lowAllowance+max (2*d) ((m+3*d+2*(d%2)+1)/2)-n.wronskianOrder)/2)
     ≤ n.crossOrder
 namespace TPoint47
 variable {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   (raw:TPoint47 d kind n B m) (pr:TerminalPointRows kind n)
 include raw pr
-theorem so (bc:ℤ) (bci:bc ≤ kind.lowAllowance) (bcz:kind=.zero → bc=0) :
+theorem so (bc:ℤ) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0) :
   4*kind.threeCredit-3*kind.lowAllowance+bc ≤
-  2*(n.determinantRoot-2*d)-(n.secondNumerator-n.firstDirection-d+d%2) := by
+  2*(n.determinantRoot-2*d)-(n.secondNumerator-n.firstDirection-d+d%2):=by
  have bi:=raw.bi
  have b0:=raw.b0
  have bo:=raw.one
- have le : bc ≤ B := by
+ have le:bc≤B:=by
   clear * - bi b0 bo bci bcz
-  cases kind <;> simp [TerminalSiteKind.lowAllowance] at * <;> omega
- have i0 : 0 ≤ kind.lowAllowance := by cases kind <;> decide
- have i1 : kind.lowAllowance ≤ 1 := by cases kind <;> decide
- have org := pr.originY
- have low := raw.low
- have wf := pr.wronskian
- have oo := pr.first_numerator_nonneg
- have sf := pr.second_factor
+  cases kind<;>simp [TerminalSiteKind.lowAllowance] at *<;>omega
+ have i0:0≤kind.lowAllowance:=by cases kind<;>decide
+ have i1:kind.lowAllowance≤1:=by cases kind<;>decide
+ have org:=pr.originY
+ have low:=raw.low
+ have wf:=pr.wronskian
+ have oo:=pr.first_numerator_nonneg
+ have sf:=pr.second_factor
  have y:=pr.first_source_simple
  have e:=pr.second_source_simple
- have s := t_s47 d (d%2) _ _ _ _ _ _ _ _ _ _ _ (by omega) (by omega)
+ have s:=t_s47 d (d%2) _ _ _ _ _ _ _ _ _ _ _ (by omega) (by omega)
   i0 i1 b0 bi raw.a raw.b pr.first_factor (by omega) (by omega) (by
    intro one hy
    have z:=org (by omega)
-   split_ifs at z <;> omega) (by omega) (by omega) (by omega) raw.det raw.detm raw.deta raw.slope
+   split_ifs at z<;>omega) (by omega) (by omega) (by omega) raw.det raw.detm raw.deta raw.slope
  rw [raw.three]
  omega
 end TPoint47
@@ -312,7 +312,7 @@ theorem normalize :
   TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
    (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
    n.crossPolynomial (max 0 (m-d+d%2)) (n.determinantRoot-2*d)
-   (n.secondNumerator-n.firstDirection-d+d%2) (2*n.terminalDenominator+n.finalSource-3*d+d%2) := by
+   (n.secondNumerator-n.firstDirection-d+d%2) (2*n.terminalDenominator+n.finalSource-3*d+d%2):=by
  obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
  have pe:=pr.second_factor
  have org:=pr.first_source_simple
@@ -354,6 +354,3 @@ theorem normalize :
   | have t:=pr.polar_triangle; clear * - x y z t; omega
   | have t:=pr.root_triangle; clear * - x y z t; omega
   | have t:=pr.shift_triangle; clear * - x y z t; omega
-end TPoint47
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end

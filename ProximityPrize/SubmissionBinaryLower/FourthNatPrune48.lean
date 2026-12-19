@@ -38,7 +38,7 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 variable (u:v.Equiv w) (x:Pin f w g P Az)
 theorem derivative_size:
-  (p.r₀*p.r₁).derivative.natDegree≤318976:=by
+  (p.r₀*p.r₁).derivative.natDegree≤323318:=by
  by_cases a:p.r₀=0
  ·simp [a]
  by_cases b:p.r₁=0
@@ -52,7 +52,4 @@ theorem derivative_size:
  omega
 def Bill (u:v.Equiv w) (x:Pin f w g P Az) (U₀:K[X]) (ix:ℕ) (y:K):=
  Sphere47.Graph47.Ledger.shade49 (x.d u.z u.hz.mem).D (p.r u.z) v.t U₀ ix
-  (480+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+  (560+mass g Az y+Tloss47 (x.d u.z u.hz.mem).D v.t) (gap u y).natDegree 510

@@ -50,5 +50,3 @@ theorem reduced_flow (F G:ContactPoly (Polynomial K)) (s:ℕ)
  rw [spec_multiple _ R z _ e] at E
  exact subflow _ _ _ _ (pow_ne_zero _ tn)
   (by rw [show 4*s=2*(2*s) by omega];exact Fixed.even_pow _ _) E
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

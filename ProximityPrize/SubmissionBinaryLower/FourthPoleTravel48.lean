@@ -70,6 +70,3 @@ theorem travel [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:�
   rw [eq] at all
   simp only [spec_res] at all
   exact (p.cone (evalZContact G z) s).boost a al all (P z) b e h' _ br bp ch ew
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

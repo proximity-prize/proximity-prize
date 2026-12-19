@@ -18,4 +18,3 @@ def Price (k:Branch) (Z Y:ℤ):ℤ:=
  | .e=> 16*Z+2*Y
  | .d=> 8*Z+Y
  | .z=> 0
-end ProximityPrize.SubmissionBinaryLower.FifthJet

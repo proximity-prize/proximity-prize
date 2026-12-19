@@ -103,4 +103,3 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
    apply mul_left_cancel₀ (grid_unit47 h k)
    rw [e]
    ring
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

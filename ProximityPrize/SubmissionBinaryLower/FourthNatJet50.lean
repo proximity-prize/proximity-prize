@@ -49,7 +49,3 @@ theorem joint_jet50 (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2)
   (mul_dvd_mul_iff_left v.tn).mp (by rwa [←pow_two])
  exact ⟨A,B,M,E,_,_,(x.a a₀ (u.good a₀ h₀).mem).symm.trans pa,(x.b a₀ (u.good a₀ h₀).mem).symm.trans pb,
   pm,pe,rt.symm.mul_right v.cop,sols 5,sols 3,sols 1,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

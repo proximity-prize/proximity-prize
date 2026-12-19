@@ -126,4 +126,3 @@ theorem checkedBookE45:PriceBookE45:=
   validQ50Aux512One,
   validQ50Aux512Two,
   validQ50Aux1024One⟩
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

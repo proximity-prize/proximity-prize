@@ -65,6 +65,3 @@ theorem fitted (F G:ContactPoly (Polynomial K)) (Q:Tri K) (x:K) (y:K[X]) (z:K)
  have q:=mul_left_cancel₀ (pow_ne_zero _ tn) e
  rw [q] at ord
  exact (slope_unit F x y z P hit hn).pow.dvd_of_dvd_mul_left ord
-end Tangent
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -68,6 +68,3 @@ theorem slice_cancel (e P t:K[X]) (l n:ℕ) (de:e.derivative=1)
     CharTwo.two_eq_zero (R:=K),zero_mul,zero_add,mul_one] at h
    rwa [hm]
  exact leadingCoeff_ne_zero.mpr rn eq
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

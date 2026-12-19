@@ -81,5 +81,3 @@ theorem components47 (x0 x1 x2 x3 x6 x7:F) (g0:Gpoly x0 x1 x2 x3 x6 x7=0)
  have q:=cubic_id47 a b c d e x3 g z
  rw [h6,h0,h7] at q
  exact ⟨g,z,q⟩
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

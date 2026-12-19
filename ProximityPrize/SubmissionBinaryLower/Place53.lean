@@ -8,20 +8,20 @@ open B6401Params B6407Table4Common B6407TerminalResultant
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 structure Point39.Place53 (k r w a e G C v i b p T u:ℤ):Prop where
- basic : 0≤r ∧ -i≤k ∧ 2*w-r-6*i≤4*k
- lead : 0≤a
- src : e=0 ∨ e=1
- par : (r-e)%2=0
- low : 0≤ i ∧ 0≤v ∧ i+v≤1
- three : v=1 → a=1 ∧ w+4≤2*k ∧ 1≤r
- so : 4*v-3*i+b≤2*k-w
- zero : G=0 → Zero53 k r e w v i
- pos : 0<G → i+v≤e ∧ 2*C≤r+i
- far : 0<G → G≤C → 2*G-i≤r ∧ w≤r
- near : 0<G → C<G → k=r-w → 3*w≤2*r+3*i-4*v ∧ (v=1 → 2≤r)
- peak : 16≤G → r<w → (a+2*G-w-r≤0 ∨ r+i<w) →
-  w=2*G+a-r ∧ w≤2*r+i-4*v ∧ 5*w≤4*G+4*r-2*e+5*i+2
- pay : Reserve53 k r w e v i a G p T u
+ basic:0≤r ∧ -i≤k∧2*w-r-6*i≤4*k
+ lead:0≤a
+ src:e=0∨e=1
+ par:(r-e)%2=0
+ low:0≤ i∧0≤v∧i+v≤1
+ three:v=1 → a=1∧w+4≤2*k∧1≤r
+ so:4*v-3*i+b≤2*k-w
+ zero:G=0 → Zero53 k r e w v i
+ pos:0<G → i+v≤e∧2*C≤r+i
+ far:0<G → G≤C → 2*G-i≤r∧w≤r
+ near:0<G → C<G → k=r-w → 3*w≤2*r+3*i-4*v∧(v=1 → 2≤r)
+ peak:16≤G → r<w → (a+2*G-w-r≤0∨r+i<w) →
+  w=2*G+a-r∧w≤2*r+i-4*v∧5*w≤4*G+4*r-2*e+5*i+2
+ pay:Reserve53 k r w e v i a G p T u
 theorem Point39.Place53.frame {k r w a e G C v i b p T u H c z L xT:ℤ}
   (q:Place53 k r w a e G C v i b p T u)
   (hH:16≤H) (h16:16∣H) (hg:H∣G) (hc:c=G-H*((G/H)%2)) (cn:0≤c)
@@ -34,10 +34,10 @@ theorem Point39.Place53.frame {k r w a e G C v i b p T u H c z L xT:ℤ}
   fun _=>by omega,hp⟩,b0,bi,q.so,zn,hg,hc,h16,q.pay⟩
 private theorem placeShape53 {i a h o y g G e C m k w r v b p T u:ℤ}
   (s:TShape47 i a h o y g G e C m k w r) (gn:0≤G)
-  (vl:0≤v ∧ i+v≤1)
-  (three:v=1 → a=1 ∧ w+4≤2*k ∧ 1≤r)
+  (vl:0≤v∧i+v≤1)
+  (three:v=1 → a=1∧w+4≤2*k∧1≤r)
   (so:4*v-3*i+b≤2*k-w)
-  (z:G=0 → v=1 → e=0 ∧ 2≤r ∧ w≤0 ∧ (w<0 → 1-w≤k))
+  (z:G=0 → v=1 → e=0∧2≤r∧w≤0∧(w<0 → 1-w≤k))
   (pos:0<G → v=1 → e=1)
   (nr:0<G → C<G → v=1 → 2≤r)
   (main:16≤G → r<w → a+2*G-w-r≤0 → v=1 → w≤2*r+i-4*v)
@@ -93,7 +93,7 @@ private theorem free53 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b p:ℤ
  obtain ⟨_,_,_,_,_,_,hi,hv,hv1,_⟩:=wall1_basic pr
  have oo (v:kind.threeCredit=1):n.finalSource=(if 0<n.secondNumerator then 1 else 0):=by
   apply pr.originY1
-  cases kind <;> simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at v ⊢
+  cases kind<;>simp [TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at v ⊢
  apply placeShape53 (plainShape52 pr) pr.second_numerator_nonneg _ _ _ _ _ _ _ (ticket.free pr)
  ·by_cases v:kind.threeCredit=1
   ·have :=(hv1 v).1;omega
@@ -127,7 +127,7 @@ theorem TMove51.place53 {db dt d b p:ℤ} {kind:TerminalSiteKind} {n:TerminalPoi
     n.leading-(n.determinantRoot+2*(n.secondNumerator-n.firstDirection))=a-(k+2*w)):=by
  dsimp only
  rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·refine ⟨n.leading,?_,by omega,by intro;constructor <;> omega⟩
+ ·refine ⟨n.leading,?_,by omega,by intro;constructor<;>omega⟩
   simpa using free53 pr so ticket
  ·obtain ⟨dk,dr,dw,de⟩:=raw.paid pr
   have z:=raw.noG
@@ -138,7 +138,7 @@ theorem TMove51.place53 {db dt d b p:ℤ} {kind:TerminalSiteKind} {n:TerminalPoi
   refine ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,
    fun _=>⟨by decide,by decide,by decide,by decide,by decide⟩,?_,?_,?_,?_,Reserve53.raw pn⟩
   all_goals intro z;omega
- ·refine ⟨n.leading-4*d+2*(d%2),?_,by omega,by intro;constructor <;> omega⟩
+ ·refine ⟨n.leading-4*d+2*(d%2),?_,by omega,by intro;constructor<;>omega⟩
   rw [mul_zero,sub_zero,sub_zero,add_zero,show
    2*n.terminalDenominator+n.finalSource-2*d-d=2*n.terminalDenominator+n.finalSource-3*d by ring]
   have h:=raw.three
@@ -146,4 +146,3 @@ theorem TMove51.place53 {db dt d b p:ℤ} {kind:TerminalSiteKind} {n:TerminalPoi
   apply placeShape53 (raw.normalize pr) pr.second_numerator_nonneg (by omega) _
    (raw.so pr b bi bcz) _ _ _ _ (ticket.fixed pr raw)
   all_goals intros;omega
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

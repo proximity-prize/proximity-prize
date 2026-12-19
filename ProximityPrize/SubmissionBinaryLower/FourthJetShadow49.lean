@@ -12,8 +12,8 @@ set_option linter.unusedSectionVars false
 namespace Measure
 variable (m:Measure L) (θ:Ext L)
 def depth (m:Measure L) (θ:Ext L):ℝ:=if θ=0 then 1 else min 1 (m.dist 0 θ)
-lemma depth_hi:m.depth θ≤1:=by unfold depth;split_ifs <;> first |exact min_le_left _ _|exact le_rfl
-lemma depth_lo:0≤ m.depth θ:=by unfold depth;split_ifs <;> first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
+lemma depth_hi:m.depth θ≤1:=by unfold depth;split_ifs<;>first |exact min_le_left _ _|exact le_rfl
+lemma depth_lo:0≤ m.depth θ:=by unfold depth;split_ifs<;>first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
 lemma depth_pos (v:0< m.depth θ):m.low θ (m.depth θ):=by
  by_cases z:θ=0
  ·exact Or.inl z
@@ -83,6 +83,3 @@ theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
  have e:m.depth (f.θ i)=0:=le_antisymm (le_of_not_gt z) (m.depth_lo _)
  rw [e,mul_zero,mul_zero]
  linarith [f.F_nn i]
-end Factors
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

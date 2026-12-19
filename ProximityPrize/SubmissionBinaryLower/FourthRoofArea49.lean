@@ -137,6 +137,3 @@ theorem roof_sum49 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix):
  unfold cost wY
  unfold L at v
  omega
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

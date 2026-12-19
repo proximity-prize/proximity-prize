@@ -46,7 +46,7 @@ private theorem ordinary47 {u₀ u₁:I→ K} {q:ℕ} {S:Finset K}
     simp
    ·have d:Q.natDegree≤1:=(natDegree_sub_le _ _).trans
      (max_le (natDegree_mul_le.trans (by simp)) (by simp))
-    rw [coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree < j)]
+    rw [coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree<j)]
     simp
  ·intro z hz
   have comp:((Polynomial.evalRingHom z).comp (C:K →+* K[X]))=RingHom.id K:=by
@@ -57,7 +57,7 @@ theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁:I→ K} {q:ℕ} 
   {P:K→ K[X]} {Az:K→ Finset I} (hq:q=1∨q=2)
   (sub:V⊆S) (rate cap:ℕ) (hcap:rate+600000000000000000≤ cap) (loss:S.card≤ V.card+rate+30000000000000000)
   (index:K→α) (size:(V.image index).card≤90000010000)
-  (hit:∀y∈V,∃R D E:K[X],R≠0 ∧ ∀z∈V,index z=index y→ R*P z=D+C (z^q)*E):
+  (hit:∀y∈V,∃R D E:K[X],R≠0∧∀z∈V,index z=index y→ R*P z=D+C (z^q)*E):
   FamilyPayment u₀ u₁ q S P Az (cap*q):=by
  classical
  let J:=V.image index
@@ -84,7 +84,7 @@ theorem pool_curve_cost47 {α:Type} [DecidableEq α] {u₀ u₁:I→ K} {q:ℕ} 
  ·have j:=Finset.card_sdiff_add_card_eq_card sub
   have sz:Fintype.card (↥J)≤90000010000:=by simpa using size
   simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
-  rcases hq with rfl|rfl <;> omega
+  rcases hq with rfl|rfl<;>omega
 end Pay47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -113,11 +113,11 @@ theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
   (rate:ℕ)
   (lab:((∀z∈S,Labels47 g P Az (@GTame47) z)∧rate=1700000000000000000) ∨
    ((∀z∈S,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000)):
-  ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47)∧∃w:f.Rich, ∃x:Pin f w g P Az,
-  ((∀z h, ∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧rate=1700000000000000000) ∨
-  ((∀z h, ∃s:KerD45Syzygy (x.d z h).D,AbInput47 s)∧rate=280000000000000000):=by
+  ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47)∧∃w:f.Rich,∃x:Pin f w g P Az,
+  ((∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧rate=1700000000000000000) ∨
+  ((∀z h,∃s:KerD45Syzygy (x.d z h).D,AbInput47 s)∧rate=280000000000000000):=by
  have start: ∃ T:KerD45Data→Prop,(((∀D,T D→∃s:KerD45Syzygy D,GTame47 s)∧rate=1700000000000000000) ∨
-   ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s)∧rate=280000000000000000)) ∧ ∃ f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47) ∧
+   ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s)∧rate=280000000000000000))∧∃ f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47) ∧
    ∃ r:f.Rich,∀z∈S,∃d:NativeAt g z (P z) (Az z),
    T d.D∧f.a z=d.D.gj 2∧f.H*f.b z=d.D.gj 1∧f.c z=d.D.gj 0 ∧
    r.M0 z=Mi d.D 0∧r.M1 z=Mi d.D 1∧r.M2 z=Mi d.D 2∧r.P z=d.D.P ∧
@@ -149,5 +149,3 @@ theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
   rw [(d z hz).orders]
   exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
  ·exact side.imp (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩) (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩)
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

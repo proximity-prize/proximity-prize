@@ -25,6 +25,3 @@ def raw (F:ContactPoly (Polynomial K)) (w W s q T:ℕ):Global K w W s q T →ₗ
   rw [RingHom.id_apply,Algebra.smul_def];rfl
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
-end FixedData
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -17,12 +17,12 @@ lemma sub_mul_three_mod_three_ne_zero (r H:ℤ) (hH3:H % 3≠0):
   (3*r - 2*H) % 3≠0:=by omega
 lemma H_properties (j:ℕ) (hj:4≤j):
   let H:ℤ:=((2^j:ℕ):ℤ)
-  16≤H∧16 ∣ H∧H % 3≠0∧(H=16∨H=32∨64≤H):=by
+  16≤H∧16∣H∧H % 3≠0∧(H=16∨H=32∨64≤H):=by
  intro H
- have h16:(16:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0 < 2) hj
- have hdvd:(16:ℕ) ∣ 2^j:=by
+ have h16:(16:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) hj
+ have hdvd:(16:ℕ)∣2^j:=by
   have:2^j=16*2^(j - 4):=by
-   rw [show (16:ℕ)=2^4 by decide, ← pow_add,Nat.add_sub_of_le hj]
+   rw [show (16:ℕ)=2^4 by decide,← pow_add,Nat.add_sub_of_le hj]
   exact ⟨2^(j - 4),this⟩
  have hcases:j=4∨j=5∨6≤j:=by omega
  refine ⟨by dsimp only [H];exact_mod_cast h16,by dsimp only [H];exact_mod_cast hdvd,
@@ -31,14 +31,14 @@ lemma H_properties (j:ℕ) (hj:4≤j):
  ·left;decide
  ·right;left;decide
  ·right;right
-  have h64:(64:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0 < 2) h6
+  have h64:(64:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) h6
   dsimp only [H];exact_mod_cast h64
 lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
-  (hGdiv:H ∣ G) (hc:c=G - H*((G/H) % 2)):
+  (hGdiv:H∣G) (hc:c=G - H*((G/H) % 2)):
   0≤c∧(G=0∨G=H∨2*H≤G) ∧
   (2*H≤G→2*G≤3*c∧15*G+12*H≤30*c):=by
  obtain ⟨q,rfl⟩:=hGdiv
- have hHpos:0 < H:=by linarith only [hH]
+ have hHpos:0<H:=by linarith only [hH]
  have hq0:0≤q:=by nlinarith only [hHpos,hG0]
  have hdiv:H*q/H=q:=Int.mul_ediv_cancel_left q (ne_of_gt hHpos)
  rw [hdiv] at hc
@@ -57,9 +57,9 @@ lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
   have hq2:2≤q:=by nlinarith only [hHpos,h2H]
   have hcases:q=2∨q=3∨4≤q:=by omega
   rcases hcases with rfl | rfl | h4
-  ·rw [hc];norm_num;constructor <;> linarith only [hHpos]
-  ·rw [hc];norm_num;constructor <;> linarith only [hHpos]
-  ·rcases hqmod with h | h <;> rw [hc,h] <;> constructor <;> nlinarith only [hHpos,h4]
+  ·rw [hc];norm_num;constructor<;>linarith only [hHpos]
+  ·rw [hc];norm_num;constructor<;>linarith only [hHpos]
+  ·rcases hqmod with h | h<;>rw [hc,h]<;>constructor<;>nlinarith only [hHpos,h4]
 /-! ## Section 2: `TerminalPointRows` structural lemmas (Cases A, B, C) -/
 lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n):
@@ -71,13 +71,13 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   0≤n.wronskianOrder ∧
   -δ≤n.determinantRoot ∧
   2*w - r - 6*δ≤4*n.determinantRoot ∧
-  (2*w > r+2*δ→2*w - r+n.wronskianOrder - 6*δ≤4*n.determinantRoot) ∧
+  (2*w>r+2*δ→2*w - r+n.wronskianOrder - 6*δ≤4*n.determinantRoot) ∧
   (δ=0→n.finalSource=1→1≤r) ∧
   (δ=0∨δ=1) ∧
   (v=0∨v=1) ∧
   (v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot ∧
    1≤r∧n.effectivePole+4≤2*n.wronskianOrder) ∧
-  (0 < n.secondNumerator→δ=1→n.finalSource=1):=by
+  (0<n.secondNumerator→δ=1→n.finalSource=1):=by
  intro r w δ v
  have hr:r=n.firstCoefficient+2*n.crossPolynomial:=by
   have hD:=pr.D_eq;have hf:=pr.second_factor;dsimp only [r];omega
@@ -91,7 +91,7 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have:=pr.effective_pole_nonneg;omega
  have hloss:n.shiftedLoss=2*w - r:=by
   have h1:=pr.loss;have h2:=pr.phi_eq;dsimp only [w,r];omega
- have hshift_gt:2*w > r+2*δ →
+ have hshift_gt:2*w>r+2*δ →
    2*w - r+n.wronskianOrder - 6*δ≤4*n.determinantRoot:=by
   intro hgt
   have hsc:=pr.shift_cap
@@ -101,11 +101,11 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    omega
   omega
  have hshift:2*w - r - 6*δ≤4*n.determinantRoot:=by
-  by_cases hgt:2*w > r+2*δ
+  by_cases hgt:2*w>r+2*δ
   ·have:=hshift_gt hgt;omega
   ·omega
- have hδ01:δ=0∨δ=1:=by cases kind <;> simp [δ,TerminalSiteKind.lowAllowance]
- have hv01:v=0∨v=1:=by cases kind <;> simp [v,TerminalSiteKind.threeCredit]
+ have hδ01:δ=0∨δ=1:=by cases kind<;>simp [δ,TerminalSiteKind.lowAllowance]
+ have hv01:v=0∨v=1:=by cases kind<;>simp [v,TerminalSiteKind.threeCredit]
  have he1:δ=0→n.finalSource=1→1≤r:=by
   intro hδ0 he1
   have ho:=pr.source_lower
@@ -116,7 +116,7 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hv1:v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot ∧
    1≤r∧n.effectivePole+4≤2*n.wronskianOrder:=by
   intro hv1
-  have hkind:kind = .three:=by cases kind <;> simp_all [v,TerminalSiteKind.threeCredit]
+  have hkind:kind = .three:=by cases kind<;>simp_all [v,TerminalSiteKind.threeCredit]
   have hδ0:δ=0:=by subst hkind;rfl
   have ha1:=pr.three_leading hkind
   have hm2:=pr.three_middle hkind
@@ -132,10 +132,10 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   refine ⟨hδ0,ha1, ?_, ?_,hcap⟩
   ·omega
   ·omega
- have hGpos_δ1:0 < n.secondNumerator→δ=1→n.finalSource=1:=by
+ have hGpos_δ1:0<n.secondNumerator→δ=1→n.finalSource=1:=by
   intro hGpos hδ1
   have hnode:kind.isNode=1:=by
-   cases kind <;> simp_all [δ,TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode]
+   cases kind<;>simp_all [δ,TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode]
   have hy1:=pr.originY1 hnode
   rw [ite_eq_left hGpos] at hy1
   exact hy1
@@ -150,12 +150,12 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   0≤r ∧
   (δ=1→n.finalSource=0) ∧
   w≤r+δ ∧
-  (w < 0 → -w≤n.determinantRoot) ∧
-  (v=1→2≤r∧w≤0∧(w < 0→1 - w≤n.determinantRoot)):=by
+  (w<0 → -w≤n.determinantRoot) ∧
+  (v=1→2≤r∧w≤0∧(w<0→1 - w≤n.determinantRoot)):=by
  intro r w δ v
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,_,hv1,_⟩:=wall1_basic pr
  have hδ1_node:δ=1→kind.isNode=1:=by
-  cases kind <;> simp [δ,TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode]
+  cases kind<;>simp [δ,TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode]
  have hδ1_e0:δ=1→n.finalSource=0:=by
   intro hδ1
   have hy1:=pr.originY1 (hδ1_node hδ1)
@@ -190,7 +190,7 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   push Not at hgt
   rcases hδ01 with hδ0 | hδ1
   ·have hK0:0≤n.determinantRoot:=by omega
-   have hpol_lt_K:n.polarOrder < n.determinantRoot:=by omega
+   have hpol_lt_K:n.polarOrder<n.determinantRoot:=by omega
    have hsh_le_pol:n.shiftedRoot≤n.polarOrder:=by
     have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
     omega
@@ -213,22 +213,22 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw [hδ0] at hmp hpb_le
    omega
   ·have hK1: -1≤n.determinantRoot:=by omega
-   have ha_cap:n.leading≤2*n.firstCoefficient+1+(if 0 < n.firstNumerator then 1 else 0):=by
+   have ha_cap:n.leading≤2*n.firstCoefficient+1+(if 0<n.firstNumerator then 1 else 0):=by
     have hy0:=pr.originY (hδ1_node hδ1)
-    split_ifs at hy0 ⊢ <;> omega
-   have hpol_lt_K:n.polarOrder < n.determinantRoot:=by
-    split_ifs at ha_cap <;> omega
-   have hpol_lt_sh:n.polarOrder < n.shiftedRoot:=by
-    split_ifs at ha_cap <;> omega
+    split_ifs at hy0 ⊢<;>omega
+   have hpol_lt_K:n.polarOrder<n.determinantRoot:=by
+    split_ifs at ha_cap<;>omega
+   have hpol_lt_sh:n.polarOrder<n.shiftedRoot:=by
+    split_ifs at ha_cap<;>omega
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
    omega
- have hw_neg:w < 0 → -w≤n.determinantRoot:=by
+ have hw_neg:w<0 → -w≤n.determinantRoot:=by
   intro hneg
   have:min n.polarOrder n.shiftedRoot≤n.determinantRoot:=htri_r
   omega
- have hv1_A:v=1→2≤r∧w≤0∧(w < 0→1 - w≤n.determinantRoot):=by
+ have hv1_A:v=1→2≤r∧w≤0∧(w<0→1 - w≤n.determinantRoot):=by
   intro hv
-  have hkind:kind = .three:=by cases kind <;> simp_all [v,TerminalSiteKind.threeCredit]
+  have hkind:kind = .three:=by cases kind<;>simp_all [v,TerminalSiteKind.threeCredit]
   have hnode:kind.isNode=1:=by subst hkind;rfl
   have hδ0:δ=0:=by subst hkind;rfl
   have he0:n.finalSource=0:=by
@@ -240,7 +240,7 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hr2:2≤r:=by omega
   have hm_zero:n.effectivePole=0:=by
    by_contra hne
-   have hmpos:0 < n.effectivePole:=by have:=pr.effective_pole_nonneg;omega
+   have hmpos:0<n.effectivePole:=by have:=pr.effective_pole_nonneg;omega
    have hqf:=pr.quartic_first hmpos
    have hql:=pr.quartic_limit
    rw [hnode,hG] at hqf hql
@@ -255,14 +255,14 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw [hhp0,hm_zero,hδ0,ha1] at hpl
    dsimp only [w]
    omega
-  have hw_neg3:w < 0→1 - w≤n.determinantRoot:=by
+  have hw_neg3:w<0→1 - w≤n.determinantRoot:=by
    intro hneg
    have:min n.polarOrder n.shiftedRoot≤n.determinantRoot:=htri_r
    omega
   exact ⟨hr2,hw0,hw_neg3⟩
  exact ⟨ho0,hr0,hδ1_e0,hw_le,hw_neg,hv1_A⟩
 lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hG:0 < n.secondNumerator)
+  (pr:TerminalPointRows kind n) (hG:0<n.secondNumerator)
   (hC:n.secondNumerator≤n.crossPolynomial):
   let r:=2*n.terminalDenominator+n.finalSource
   let w:=n.secondNumerator - n.firstDirection
@@ -273,7 +273,7 @@ lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  intro r w δ
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,_,_,_⟩:=wall1_basic pr
  have hz0:n.secondDenominator=0:=by
-  rcases pr.coprime_second with h | h <;> omega
+  rcases pr.coprime_second with h | h<;>omega
  have huf:=pr.cross_upper_first
  have hyd:=pr.first_denominator_nonneg
  have huG:n.secondNumerator≤n.firstNumerator:=by omega
@@ -298,19 +298,19 @@ lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   omega
  exact ⟨huG,hr2G,hw_le⟩
 lemma wall1_caseB_lt {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n) (hG:0 < n.secondNumerator)
-  (hC:n.crossPolynomial < n.secondNumerator):
+  (pr:TerminalPointRows kind n) (hG:0<n.secondNumerator)
+  (hC:n.crossPolynomial<n.secondNumerator):
   let r:=2*n.terminalDenominator+n.finalSource
   let v:=kind.threeCredit
   n.firstNumerator=n.crossPolynomial ∧
   n.wronskianOrder=r ∧
   0≤r ∧
-  0 < n.secondNumerator+n.firstDenominator - n.crossPolynomial ∧
+  0<n.secondNumerator+n.firstDenominator - n.crossPolynomial ∧
   (v=1→2≤r):=by
  intro r v
  obtain ⟨hr,hθ0,_,_,_,_,_,_,hv1,_⟩:=wall1_basic pr
  have hz0:n.secondDenominator=0:=by
-  rcases pr.coprime_second with h | h <;> omega
+  rcases pr.coprime_second with h | h<;>omega
  have hcl:=pr.cross_low
  have huf:=pr.cross_upper_first
  have hyd:=pr.first_denominator_nonneg
@@ -324,12 +324,12 @@ lemma wall1_caseB_lt {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  exact ⟨huC,hθr,by omega,by omega,hv2⟩
 lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (hG8:8≤n.secondNumerator)
-  (hwr:2*n.terminalDenominator+n.finalSource < n.secondNumerator - n.firstDirection):
+  (hwr:2*n.terminalDenominator+n.finalSource<n.secondNumerator - n.firstDirection):
   let r:=2*n.terminalDenominator+n.finalSource
   let w:=n.secondNumerator - n.firstDirection
   let δ:=kind.lowAllowance
   let v:=kind.threeCredit
-  n.crossPolynomial < n.secondNumerator ∧
+  n.crossPolynomial<n.secondNumerator ∧
   n.firstNumerator=n.crossPolynomial ∧
   n.wronskianOrder=r ∧
   0≤r ∧
@@ -340,11 +340,11 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    5*w≤4*n.secondNumerator+4*r - 2*n.finalSource+5*δ+2 ∧
    (δ=0→w % 2=1→w+1≤2*n.determinantRoot)) ∨
    (δ=1∧v=0∧w=r+1∧n.determinantRoot = -1∧r≤1 ∧
-   0 < n.leading+2*n.secondNumerator - w - r ∧
-   0 < n.secondNumerator+n.firstDenominator - n.crossPolynomial)):=by
+   0<n.leading+2*n.secondNumerator - w - r ∧
+   0<n.secondNumerator+n.firstDenominator - n.crossPolynomial)):=by
  intro r w δ v
- have hG:0 < n.secondNumerator:=by omega
- have hC:n.crossPolynomial < n.secondNumerator:=by
+ have hG:0<n.secondNumerator:=by omega
+ have hC:n.crossPolynomial<n.secondNumerator:=by
   by_contra hge
   push Not at hge
   have hwle:=(wall1_caseB_ge pr hG hge).2.2
@@ -371,7 +371,7 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw [hloss,hθr] at hsc
    dsimp only [δ] at hδ01 ⊢
    omega
-  have hhp_gt:n.halfPole > n.wronskianOrder - n.effectivePole:=by
+  have hhp_gt:n.halfPole>n.wronskianOrder - n.effectivePole:=by
    unfold TerminalPointNumbers.halfPole
    dsimp only [δ] at hδ01 hm_ge ⊢
    omega
@@ -425,12 +425,12 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rcases hv01 with h | h
    ·exact h
    ·have:=(hv1 h).1;omega
-  have hLF_pos:0 < n.leading+2*n.secondNumerator - w - r:=by
+  have hLF_pos:0<n.leading+2*n.secondNumerator - w - r:=by
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
    omega
   have hr_le1:r≤1:=by
    have hkind_oz:kind = .one∨kind = .zero:=by
-    cases kind <;> simp_all [δ,TerminalSiteKind.lowAllowance]
+    cases kind<;>simp_all [δ,TerminalSiteKind.lowAllowance]
    have hres:0≤11+n.leading+n.finalSource+4*n.resultantDirection:=by
     rcases hkind_oz with hk | hk
     ·have:=pr.one_resultant hk;omega
@@ -475,13 +475,13 @@ lemma wall1_fourth_error_near
   (rn:root≠0) (hr1:root+1≠0) (x:L)
   (m:ℤ)
   (hz0:(data.pointNumbers x m).secondDenominator=0)
-  (hLF:0 < (data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
+  (hLF:0<(data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
    ((data.pointNumbers x m).secondNumerator - (data.pointNumbers x m).firstDirection) -
    (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
-  (hLS:0 < (data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
+  (hLS:0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
    (data.pointNumbers x m).crossPolynomial):
   ord x root=0 ∧
-  0 < ((ratModel root).num+(ratModel root).denom).rootMultiplicity x ∧
+  0<((ratModel root).num+(ratModel root).denom).rootMultiplicity x ∧
   4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
     ((data.pointNumbers x m).secondNumerator - (data.pointNumbers x m).firstDirection) -
     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
@@ -498,7 +498,7 @@ lemma wall1_fourth_error_near
  have cn:C₄≠0:=fun z=> mul_ne_zero (mul_ne_zero Vn Sn) Yn
   (by rw [← cPow,z,zero_pow (by decide)])
  have pw:(2:ℕ)^(j - 2)*4=2^j:=by
-  rw [← show (2:ℕ)^2=4 by decide, ← pow_add,Nat.sub_add_cancel (by omega)]
+  rw [← show (2:ℕ)^2=4 by decide,← pow_add,Nat.sub_add_cancel (by omega)]
  have zEq:((ext (planeMap e))^(2^(j - 2)))^4=ext (planeMap B.den):=by
   rw [← pow_mul,pw,dPow,map_pow,map_pow]
  have clearance:ext (A.terminalD B)=ext B.next*ext (A.terminalCross B):=by
@@ -573,13 +573,13 @@ lemma wall1_fourth_error_near
  have hord_u4:4*ord x ((u+1)^4)=((2^j:ℕ):ℤ)*ord x (root+1):=by
   rw [ord_pow x hu1_ne,hu1,ord_pow x hr1]
   have hpow:(2:ℕ)^j=16*2^(j - 4):=by
-   rw [show (16:ℕ)=2^4 by decide, ← pow_add,Nat.add_sub_of_le level]
+   rw [show (16:ℕ)=2^4 by decide,← pow_add,Nat.add_sub_of_le level]
   have hpowZ:((2^j:ℕ):ℤ)=16*((2^(j - 4):ℕ):ℤ):=by exact_mod_cast hpow
   rw [hpowZ];ring
- have hpos_r1:0 < ord x (root+1):=by
+ have hpos_r1:0<ord x (root+1):=by
   have hpos_min:0 < min (ord x (ext errA)) (ord x (ext errB)):=by
    rw [lt_min_iff,hordA,hordB];exact ⟨hLF,hLS⟩
-  have hHpos:(0:ℤ) < ((2^j:ℕ):ℤ):=by positivity
+  have hHpos:(0:ℤ)<((2^j:ℕ):ℤ):=by positivity
   nlinarith only [hpos_min,hmin_le,hord_u4,hHpos]
  have hb0:ord x root=0:=by
   have heq:(1:EL)+(root+1)=root:=by
@@ -596,7 +596,7 @@ lemma wall1_fourth_error_near
 lemma wall1_global_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221):
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
@@ -640,7 +640,7 @@ lemma wall1_local_b_eq
  have cn:C₄≠0:=fun z=> mul_ne_zero (mul_ne_zero Vn Sn) Yn
   (by rw [← cPow,z,zero_pow (by decide)])
  have pw:(2:ℕ)^(j - 2)*4=2^j:=by
-  rw [← show (2:ℕ)^2=4 by decide, ← pow_add,Nat.sub_add_cancel (by omega)]
+  rw [← show (2:ℕ)^2=4 by decide,← pow_add,Nat.sub_add_cancel (by omega)]
  have zEq:((ext (planeMap e))^(2^(j - 2)))^4=ext (planeMap B.den):=by
   rw [← pow_mul,pw,dPow,map_pow,map_pow]
  have hno:=terminal_normalized_order x (ext (A.terminalD B)) (ext (A.terminalV B)) (ext data.S)
@@ -650,7 +650,7 @@ lemma wall1_local_b_eq
   rw [ratioPow,ord_pow x rn]
  have hpow16:((2^j:ℕ):ℤ)*ord x root=4*(4*(((2^(j - 4):ℕ):ℤ)*ord x root)):=by
   have:(2:ℕ)^j=16*2^(j - 4):=by
-   rw [show (16:ℕ)=2^4 by decide, ← pow_add,Nat.add_sub_of_le level]
+   rw [show (16:ℕ)=2^4 by decide,← pow_add,Nat.add_sub_of_le level]
   have hZ:((2^j:ℕ):ℤ)=16*((2^(j - 4):ℕ):ℤ):=by exact_mod_cast this
   rw [hZ];ring
  have hV:=pr.V_eq;have hS:=pr.S_eq;have hdet:=pr.det_eq
@@ -658,5 +658,3 @@ lemma wall1_local_b_eq
  rw [hord_rat] at hno
  dsimp only [NativeAlphaData.TerminalData.pointNumbers,NativeAlphaData.terminalY] at hno hV hS hdet ⊢
  linarith only [hpow16,hno,hV,hS,hdet]
-end GlobalBridge
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

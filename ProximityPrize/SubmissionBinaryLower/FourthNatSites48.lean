@@ -31,7 +31,7 @@ def sites (g:Model u₀ u₁ q) (t:K[X]):=
  Finset.univ.filter fun i:I=> g.k i=1∧t.eval (BinaryIRSProfile.domain i)=0
 theorem at_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t)
   (i:I) (hi:i∈sites g t) (T:Finset K) (sz:6≤ T.card):
-  i∈Az z∧X-C (BinaryIRSProfile.domain i) ∣ d.D.gj 0:=by
+  i∈Az z∧X-C (BinaryIRSProfile.domain i)∣d.D.gj 0:=by
  obtain ⟨_,hk,ti⟩:=Finset.mem_filter.mp hi
  refine ⟨joint_force47 d i hk ti ((pow_dvd_pow t (show 2≤4 by decide)).trans c.a)
   c.b ((dvd_pow_self _ (by decide:3≠0)).trans c.m2) c.m1 T sz,?_⟩
@@ -77,6 +77,3 @@ theorem free_sites {z:K} (d:NativeAt g z (P z) (Az z)) {t:K[X]} (c:Charges d.D t
  have hi1:g.k i≠1:=fun e=>hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _,e,hx⟩)
  exact Fibre47.thole d.D i (by rw [d.orders];omega) _ c.m1 c.m2 c.a c.b
   (Fibre47.witness d i T sz) hx
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -61,13 +61,13 @@ theorem native_shifted_wronskians {D:KerD45Data} (p q r liftY:K[X])
  ·rw [form,add_pow_char _ _ 2,mul_pow,r2,q2]
   have e:b*(a*liftY^4+b*liftY^2+c)=(a*b)*liftY^4+(b*liftY)^2+b*c:=by ring
   rw [e,derivative_add,derivative_add,derivative_square,derivative_mul (f:=a*b),
-   derivative_fourth,mul_zero,add_zero,add_zero, ← pow_mul liftY]
+   derivative_fourth,mul_zero,add_zero,add_zero,← pow_mul liftY]
   ring
 /-- The two mixed order lower bounds at original coordinates are consequences
 of the actual differentiated free-row contacts, even for a plane with poles. -/
 theorem native_mixed_wronskian_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (small:D.k i≤4) (p q r liftY:K[X]) (flat:liftY.derivative=0)
-  (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i))
+  (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i))
   (un:S.R+(S.p.comp (X^2))*liftY≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -100,7 +100,7 @@ theorem native_mixed_wronskian_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   (2*D.k i-2) (2*D.k i) un dn rn rSq hb hc
  rw [V]
  dsimp only [x,planeMap] at mixP mixR ⊢
- constructor <;> omega
+ constructor<;>omega
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
@@ -322,7 +322,7 @@ squarefree source, with no chosen ratio in the hypotheses. -/
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -359,7 +359,7 @@ This rules out a nonzero derivative of `q*O` without any place estimates. -/
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -491,6 +491,3 @@ theorem native_zero_P0_square_normal_form {D:KerD45Data} (S:KerD45Syzygy D) (p0:
  change (a*v^4+b*v^2+c)/a=M^3*R^4
  rw [eq]
  field_simp [an]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end
-end

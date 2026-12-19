@@ -15,8 +15,8 @@ theorem relax {u v:ℕ} (h:Cut S u) (le:u≤v):Cut S v:=by
  obtain ⟨r,pos,g,gn,d,w⟩:=h
  exact ⟨r,pos,g,gn,d.trans_le (Nat.mul_le_mul_right _ (Nat.add_le_add_right le 1)),w⟩
 private theorem separate64 (y:ℕ) (lo:3328≤y) (dy:256∣y) (a:y≠4096) (b:y≠8192) :
-  Function.Injective (fun z : Fin (1+1) × Fin (16+1) × Fin (0+1) × Fin (255+1) =>
-   z.1.val*8192 + z.2.1.val*y + z.2.2.1.val*0 + z.2.2.2.val):=by
+  Function.Injective (fun z:Fin (1+1) × Fin (16+1) × Fin (0+1) × Fin (255+1) =>
+   z.1.val*8192+z.2.1.val*y+z.2.2.1.val*0+z.2.2.2.val):=by
  have aux (i j i' j' x x':ℕ) (li:i≤1) (lxx:x≤255) (lx:x'≤255)
    (h:i*8192+j*y+x=i'*8192+j'*y+x') (li':i'≤1):j≤j':=by
   by_contra! ne
@@ -27,13 +27,13 @@ private theorem separate64 (y:ℕ) (lo:3328≤y) (dy:256∣y) (a:y≠4096) (b:y�
    have bound:3*3328≤v*y:=Nat.mul_le_mul bad lo
    omega
   have big:1≤v:=by omega
-  interval_cases v <;> omega
+  interval_cases v<;>omega
  rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
  simp only [Nat.mul_zero,add_zero] at eq
  have jj:=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq (by omega)
  have jj':=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
  rw [le_antisymm jj jj'] at eq
- ext <;> dsimp only <;> omega
+ ext<;>dsimp only<;>omega
 private theorem special6a (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   (e:S.e.natDegree=0) (dy:S.U.natDegree=4096):Cut S 2650:=by
  have t:=f.top
@@ -47,8 +47,8 @@ private theorem special6a (f:Frame S 256 8192 (linear η high6) (linear η low6)
    dsimp only at eq
    have hj:j.val=0∨j.val=1:=by omega
    have hj':j'.val=0∨j'.val=1:=by omega
-   rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-    simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+    simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid v w (flat S) 6 1 0 255 13 _ (by decide) (by rw [f.len];decide)
@@ -56,8 +56,8 @@ private theorem special6a (f:Frame S 256 8192 (linear η high6) (linear η low6)
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem special6b (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
@@ -73,8 +73,8 @@ private theorem special6b (f:Frame S 256 8192 (linear η high6) (linear η low6)
    dsimp only at eq
    have hj:j.val=0∨j.val=1:=by omega
    have hj':j'.val=0∨j'.val=1:=by omega
-   rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-    simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+    simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid v w (flat S) 6 1 0 255 12 _ (by decide) (by rw [f.len];decide)
@@ -82,8 +82,8 @@ private theorem special6b (f:Frame S 256 8192 (linear η high6) (linear η low6)
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem price6a (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
@@ -129,8 +129,8 @@ private theorem special7 (f:Frame S 512 4096 (linear η high7) (linear η low7) 
    dsimp only at eq
    have hj:j.val=0∨j.val=1:=by omega
    have hj':j'.val=0∨j'.val=1:=by omega
-   rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-    simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+    simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid v w (flat S) 15 1 0 255 31 _ (by decide) (by rw [f.len];decide)
@@ -138,8 +138,8 @@ private theorem special7 (f:Frame S 512 4096 (linear η high7) (linear η low7) 
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 theorem price7a (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
@@ -166,7 +166,7 @@ theorem price7b (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 6 7 0 255 52 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d5:p.natDegree=5
@@ -174,7 +174,7 @@ theorem price7b (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 6 0 255 20 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d6:p.natDegree=6
@@ -182,7 +182,7 @@ theorem price7b (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 5 0 255 17 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d7:p.natDegree=7
@@ -190,7 +190,7 @@ theorem price7b (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 4 0 255 14 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  omega
@@ -208,7 +208,7 @@ theorem price7c (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d10:p.natDegree=10
@@ -216,7 +216,7 @@ theorem price7c (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d11:p.natDegree=11
@@ -224,7 +224,7 @@ theorem price7c (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 1 0 127 5 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases d12:p.natDegree=12
@@ -232,7 +232,7 @@ theorem price7c (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  omega
@@ -248,11 +248,11 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 theorem jointDirect53 (G U:K[X]) (sites:Finset L):Mass G U sites≤(U.natDegree:ℤ):=by
  unfold Mass
- apply le_trans (b:=∑ x ∈ sites, (((U.map jK).rootMultiplicity x):ℤ))
+ apply le_trans (b:=∑ x∈sites,(((U.map jK).rootMultiplicity x):ℤ))
  ·apply Finset.sum_le_sum
   intro x _
   rw [extended_polynomial_order,extended_polynomial_order]
-  split <;> omega
+  split<;>omega
  exact_mod_cast (sum_rootMultiplicity_le_natDegree (W:=U.map jK) sites).trans natDegree_map_le
 structure Joint53 (H z y m:ℤ):Prop where
  direct:m≤y
@@ -272,7 +272,7 @@ structure Joint53 (H z y m:ℤ):Prop where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem joint53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -489,5 +489,3 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    omega
   right
   omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

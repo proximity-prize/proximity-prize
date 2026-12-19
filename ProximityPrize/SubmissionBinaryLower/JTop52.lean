@@ -23,7 +23,7 @@ theorem split (η:BF64 →+* F) [CharP F 2]:
  rw [show (128:ℕ)=2^7 by decide,linear_shift,h]
  unfold linear
  rw [lplus]
-def BitForm (f:F[X]):Prop:= Sparse f ∧ f.natDegree≤128
+def BitForm (f:F[X]):Prop:= Sparse f∧f.natDegree≤128
 private theorem bits {f:F[X]} (sf:BitForm f) {n:ℕ} (hn:f.coeff n≠0):
   n≤8∨n=16∨n=32∨n=64∨n=128:=by
  by_cases h:n≤8
@@ -35,28 +35,28 @@ private theorem bits {f:F[X]} (sf:BitForm f) {n:ℕ} (hn:f.coeff n≠0):
   have w:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show i≤3 by omega)
   omega
  have b:i≤7:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp hi
- interval_cases i <;> decide
+ interval_cases i<;>decide
 private theorem factor {p q:F[X]} {m:ℕ} (h:(p*q).coeff m≠0):
-  ∃ i j:ℕ,i+j=m ∧ p.coeff i≠0 ∧ q.coeff j≠0:=by
+  ∃ i j:ℕ,i+j=m∧p.coeff i≠0∧q.coeff j≠0:=by
  rw [coeff_mul] at h
  obtain ⟨⟨i,j⟩,mem,ne⟩:=Finset.exists_ne_zero_of_sum_ne_zero h
  exact ⟨i,j,Finset.mem_antidiagonal.mp mem,left_ne_zero_of_mul ne,right_ne_zero_of_mul ne⟩
 private theorem pair {p q:F[X]} (hp:BitForm p) (hq:BitForm q)
-  (i j:ℕ) (ij:i=16∧j=32 ∨ i=16∧j=64 ∨ i=32∧j=64):
+  (i j:ℕ) (ij:i=16∧j=32∨i=16∧j=64∨i=32∧j=64):
   (p*q).coeff (i+j)=p.coeff i*q.coeff j+p.coeff j*q.coeff i:=by
  let s:Finset (ℕ×ℕ):={(i,j),(j,i)}
  have sub:s⊆Finset.antidiagonal (i+j):=by
   intro z mem
   simp only [s,Finset.mem_insert,Finset.mem_singleton] at mem
-  rcases mem with rfl|rfl <;> apply Finset.mem_antidiagonal.mpr <;> dsimp only;omega
+  rcases mem with rfl|rfl<;>apply Finset.mem_antidiagonal.mpr<;>dsimp only;omega
  rw [coeff_mul,←Finset.sum_subset sub]
  ·simp [s,show i≠j by omega]
  rintro ⟨u,v⟩ mem outside
  have eq:u+v=i+j:=Finset.mem_antidiagonal.mp mem
  simp only [s,Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at outside
  by_contra ne
- have := bits hp (left_ne_zero_of_mul ne : p.coeff u≠0)
- have := bits hq (right_ne_zero_of_mul ne : q.coeff v≠0)
+ have:=bits hp (left_ne_zero_of_mul ne:p.coeff u≠0)
+ have:=bits hq (right_ne_zero_of_mul ne:q.coeff v≠0)
  omega
 private theorem triple {p q r:F[X]} (hp:BitForm p) (hq:BitForm q) (hr:BitForm r):
   (p*q*r).coeff 112=
@@ -67,7 +67,7 @@ private theorem triple {p q r:F[X]} (hp:BitForm p) (hq:BitForm q) (hr:BitForm r)
  have sub:s⊆Finset.antidiagonal 112:=by
   intro z mem
   simp only [s,Finset.mem_insert,Finset.mem_singleton] at mem
-  rcases mem with rfl|rfl|rfl <;> apply Finset.mem_antidiagonal.mpr <;> decide
+  rcases mem with rfl|rfl|rfl<;>apply Finset.mem_antidiagonal.mpr<;>decide
  rw [coeff_mul,←Finset.sum_subset sub]
  ·have a:(p*q).coeff 48=_:=pair hp hq 16 32 (by decide)
   have b:(p*q).coeff 80=_:=pair hp hq 16 64 (by decide)
@@ -77,10 +77,10 @@ private theorem triple {p q r:F[X]} (hp:BitForm p) (hq:BitForm q) (hr:BitForm r)
  have eq:u+v=112:=Finset.mem_antidiagonal.mp mem
  simp only [s,Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq] at outside
  by_contra ne
- obtain ⟨i,j,e,hi,hj⟩:=factor (left_ne_zero_of_mul ne : (p*q).coeff u≠0)
+ obtain ⟨i,j,e,hi,hj⟩:=factor (left_ne_zero_of_mul ne:(p*q).coeff u≠0)
  have bi:=bits hp hi
  have bj:=bits hq hj
- have bv:=bits hr (right_ne_zero_of_mul ne : r.coeff v≠0)
+ have bv:=bits hr (right_ne_zero_of_mul ne:r.coeff v≠0)
  omega
 theorem topBits [CharP F 2] (η:BF64 →+* F):BitForm (linear η top52):=
  ⟨sparse_linear η _,linear_degree_le η _ 7 (by decide)⟩
@@ -100,7 +100,7 @@ theorem nonzero [CharP F 2] (η:BF64 →+* F):
  exact (map_ne_zero η).mpr (show minor top52 base52 low5≠0 by decide +kernel)
 variable [CharP F 2]
 private theorem tiny {a b:F[X]} (ha:a.natDegree≤4) {j:ℕ}
-  (nz:(a*b^128).coeff j≠0):∃ k:ℕ,128*k≤j ∧ j≤128*k+4:=by
+  (nz:(a*b^128).coeff j≠0):∃ k:ℕ,128*k≤j∧j≤128*k+4:=by
  obtain ⟨u,v,e,hu,hv⟩:=factor nz
  obtain ⟨k,hk,_⟩:=support_pow b 7 v hv
  have h: u≤4:=(le_natDegree_of_ne_zero hu).trans ha
@@ -119,7 +119,7 @@ private theorem zeroPair {a p q:F[X]} (ha:a.natDegree≤4) (hp:BitForm p) (hq:Bi
  have bj:i≤n:=by omega
  have bq:x+y≤256:=by omega
  have li:i=n∨i+1=n:=by omega
- rcases li with rfl|rfl <;> omega
+ rcases li with rfl|rfl<;>omega
 private theorem liveTriple {a p q r:F[X]} (ha:a.natDegree≤4) (an:a≠0)
   (hp:BitForm p) (hq:BitForm q) (hr:BitForm r) (nz:(p*q*r).coeff 112≠0):
   (a*a^128*(p*q*r)).coeff (129*a.natDegree+112)≠0:=by
@@ -131,8 +131,8 @@ private theorem liveTriple {a p q r:F[X]} (ha:a.natDegree≤4) (an:a≠0)
  ·rintro ⟨j,k⟩ mem outside
   have e:j+k=129*a.natDegree+112:=Finset.mem_antidiagonal.mp mem
   by_contra h
-  obtain ⟨i,lo,hi⟩:=tiny ha (left_ne_zero_of_mul h : (a*a^128).coeff j≠0)
-  obtain ⟨u,v,huv,hu,hv⟩:=factor (right_ne_zero_of_mul h : (p*q*r).coeff k≠0)
+  obtain ⟨i,lo,hi⟩:=tiny ha (left_ne_zero_of_mul h:(a*a^128).coeff j≠0)
+  obtain ⟨u,v,huv,hu,hv⟩:=factor (right_ne_zero_of_mul h:(p*q*r).coeff k≠0)
   obtain ⟨x,y,hxy,hx,hy⟩:=factor hu
   have bx:=bits hp hx
   have by':=bits hq hy
@@ -142,7 +142,7 @@ private theorem liveTriple {a p q r:F[X]} (ha:a.natDegree≤4) (an:a≠0)
   have li:i=a.natDegree∨i+1=a.natDegree∨i+2=a.natDegree:=by omega
   apply outside
   rw [Prod.mk.injEq]
-  rcases li with hi|hi|hi <;> omega
+  rcases li with hi|hi|hi<;>omega
  ·intro h
   exact False.elim (h (Finset.mem_antidiagonal.mpr rfl))
 theorem incompatible {a b c d p q r:F[X]}
@@ -179,6 +179,3 @@ theorem incompatible53 {b c d p q r:F[X]}
  simp only [coeff_add,zeroPair hc q2 hr b _ hb,zeroPair hd hq hr b _ hb,
   zeroPair hc hq r2 c _ hb,zeroPair hc hq hr d _ hb,add_zero] at z
  exact liveTriple hb bn hp hq hr nz z
-end Narrow52
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

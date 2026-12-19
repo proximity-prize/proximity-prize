@@ -25,7 +25,7 @@ noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
 theorem enough49 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
-  ∃L⊆u.V,7≤ L.card ∧ ∀x∈L,(j.h z).natDegree≤(j.h x).natDegree:=by
+  ∃L⊆u.V,7≤ L.card∧∀x∈L,(j.h z).natDegree≤(j.h x).natDegree:=by
  obtain ⟨F,fd,fe⟩:=a (f.a z).natDegree
  have n:(f.a z).coeff (f.a z).natDegree≠0:=leadingCoeff_ne_zero.mpr (f.an z hz)
  have fn:F≠0:=by
@@ -112,8 +112,3 @@ theorem samples49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   unfold T
   rw [natDegree_mul hz.rn v.tn]
   exact cap
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

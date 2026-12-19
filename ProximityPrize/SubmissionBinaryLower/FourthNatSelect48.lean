@@ -33,10 +33,10 @@ theorem cp (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g):
   rw [x.c z hz]
   exact (joint_special47 (x.d z hz) 0).1.symm
 def GCD (t h A:K[X]):Prop:=
- A∣t∧A∣h ∧ ∀b:K[X],b∣t→b∣h→b∣A
+ A∣t∧A∣h∧∀b:K[X],b∣t→b∣h→b∣A
 theorem cohort (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆S) (t:K[X]) (tn:t≠0) (large:t.natDegree*84< V.card):
-  ∃U⊆V,V.card≤ U.card+t.natDegree*84 ∧ ∃A:K[X],A.Monic ∧ ∀z∈U,GCD t (f.c z) A:=by
+  ∃U⊆V,V.card≤ U.card+t.natDegree*84∧∃A:K[X],A.Monic∧∀z∈U,GCD t (f.c z) A:=by
  have n (z:K) (h:z∈V):f.c z≠0:=fun e=>f.noRoot z (sub h) 0 1 one_ne_zero (by simp [e])
  obtain ⟨U,us,cc,A,an,at₁,gc⟩:=(cp x hq win).select_gcd sub n t tn large
  refine ⟨U,us,cc,normalize A,monic_normalize an,?_⟩
@@ -66,7 +66,3 @@ theorem split (unit:IsCoprime A h.derivative):
  have b:=((zcop _ _).mp unit x).resolve_left (not_not.mpr a)
  apply b
  rw [eq,derivative_mul,map_add,map_mul,map_mul,h.2,a,mul_zero,zero_mul,zero_add]
-end GCD
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

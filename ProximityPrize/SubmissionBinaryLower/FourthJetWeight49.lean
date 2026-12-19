@@ -68,6 +68,3 @@ theorem fee_e {z:ℝ} (zn:0≤ z):s.fee B z≤ s.e+1+3*z:=
  s.fee_le zn (by norm_num) (fun j=>by rw [add_right_comm];exact_mod_cast s.ce j)
 theorem fee_d {z:ℝ} (zn:0≤ z):s.fee B z≤ s.d+1+1*z:=
  s.fee_le zn (by norm_num) (fun j=>by rw [add_right_comm,one_mul];exact_mod_cast s.cd j)
-end Curve.Sect
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

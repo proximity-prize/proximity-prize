@@ -95,6 +95,3 @@ theorem budget_empty [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f
   linarith
  unfold E at H
  exact_mod_cast H
-end Curve.Forest
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

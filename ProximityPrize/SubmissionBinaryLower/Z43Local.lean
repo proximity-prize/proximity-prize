@@ -39,7 +39,7 @@ theorem order43_cap (M J E source:F[X]) (i:ℕ)
   apply natDegree_sum_le_of_forall_le
   intro k hk
   have hk1:1≤k:=(Finset.mem_Icc.mp hk).1
-  have hpos:0 < k*ℓ:=Nat.mul_pos (by omega) (by positivity)
+  have hpos:0<k*ℓ:=Nat.mul_pos (by omega) (by positivity)
   have hM0:=hasseDeriv_linearized_natDegree_le_zero M hlin (k*ℓ) hpos
   calc
    (hasseDeriv (k*ℓ) M*(hasseDeriv (i - k) E)^ℓ).natDegree
@@ -72,7 +72,7 @@ theorem order43_frob (P U:F[X]) (k i:ℕ) (hi:i≤2^k):
   hasseDeriv i (P^(2^k)*U) =
    P^(2^k)*hasseDeriv i U +
     if i=2^k then P.derivative^(2^k)*U else 0:=by
- have hp:0 < 2^k:=by positivity
+ have hp:0<2^k:=by positivity
  rw [hasseDeriv_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
  rw [Finset.sum_range_succ']
  simp only [hasseDeriv_zero,LinearMap.id_apply,Nat.sub_zero]
@@ -93,8 +93,8 @@ theorem order43_frob (P U:F[X]) (k i:ℕ) (hi:i≤2^k):
   rw [hasseDeriv_pow_two_pow_of_not_dvd k (a+1)
    (Nat.not_dvd_of_pos_of_lt (by omega) (by omega)),zero_mul]
 theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
-  (k:ℕ) (hd:2^k ∣ J.rootMultiplicity x) (hz:hasseD (2^k) J E=0):
-  2^(k+1) ∣ J.rootMultiplicity x:=by
+  (k:ℕ) (hd:2^k∣J.rootMultiplicity x) (hz:hasseD (2^k) J E=0):
+  2^(k+1)∣J.rootMultiplicity x:=by
  obtain ⟨U,hU⟩:=pow_rootMultiplicity_dvd J x
  have hu':U.eval x≠0:=by
   intro h
@@ -114,7 +114,7 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
  let A:=T^(d/2)
  have heq:J=A^(2^(k+1))*(T^(2^k)*U):=by
   change J=(T^(d/2))^(2^(k+1))*(T^(2^k)*U)
-  rw [← mul_assoc, ← pow_mul, ← pow_add]
+  rw [← mul_assoc,← pow_mul,← pow_add]
   have hh:d/2*2^(k+1)+2^k=J.rootMultiplicity x:=by
    rw [hd,pow_succ]
    calc
@@ -126,26 +126,26 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
   intro hc
   rw [heq,hc,zero_mul] at hn
   contradiction
- have hlt:2^k < 2^(k+1):=by
-  have hp:0 < 2^k:=by positivity
+ have hlt:2^k<2^(k+1):=by
+  have hp:0<2^k:=by positivity
   rw [pow_succ];omega
  unfold hasseD at hz
  rw [heq,order43_frob _ _ (k+1) _ hlt.le,ite_eq_right hlt.ne,add_zero,
   order43_frob _ _ k _ le_rfl,ite_eq_left rfl] at hz
  have ht:T.derivative=1:=by simp [T]
- rw [ht,one_pow,one_mul,mul_left_comm E,mul_assoc (A^_), ← mul_add] at hz
+ rw [ht,one_pow,one_mul,mul_left_comm E,mul_assoc (A^_),← mul_add] at hz
  have hcancel:=(mul_eq_zero.mp hz).resolve_left hnA
  have hp:2^k≠0:=by positivity
  have hx:=congrArg (eval x) hcancel
  simp [T,eval_mul,eval_pow,eval_add,eval_sub,zero_pow hp,hu,hu'] at hx
 theorem order43_div (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
-  (k:ℕ) (hz: ∀ i:ℕ,i < k→hasseD (2^i) J E=0):
-  2^k ∣ J.rootMultiplicity x:=by
+  (k:ℕ) (hz: ∀ i:ℕ,i<k→hasseD (2^i) J E=0):
+  2^k∣J.rootMultiplicity x:=by
  induction k with
  | zero=> simp
  | succ k ih=> exact order43_step x J E hn hu k (ih fun i hi=> hz i (by omega)) (hz k (by omega))
 theorem order43_loss (x:F) (U:F[X]) (n i:ℕ):
-  (X-C x)^(n-i) ∣ hasseDeriv i ((X-C x)^n*U):=by
+  (X-C x)^(n-i)∣hasseDeriv i ((X-C x)^n*U):=by
  induction n generalizing i with
  | zero=> simp
  | succ n ih=>
@@ -157,7 +157,7 @@ theorem order43_loss (x:F) (U:F[X]) (n i:ℕ):
    apply Finset.dvd_sum
    rintro ⟨a,b⟩ hab
    have h:a+b=i+1:=Finset.mem_antidiagonal.mp hab
-   change (X-C x)^(n+1-(i+1)) ∣ hasseDeriv a (X-C x)*hasseDeriv b ((X-C x)^n*U)
+   change (X-C x)^(n+1-(i+1))∣hasseDeriv a (X-C x)*hasseDeriv b ((X-C x)^n*U)
    rcases a with _|(_|a)
    ·have hb:b=i+1:=by omega
     rw [hasseDeriv_zero,LinearMap.id_apply,hb]
@@ -179,5 +179,3 @@ theorem order43_R (x:F) (J E:F[X]) (i:ℕ) (hn:hasseD i J E≠0):
   have hh:=order43_loss x U (J.rootMultiplicity x) i
   rwa [← hu] at hh
  ·exact dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.sub_le _ _)).trans (pow_rootMultiplicity_dvd J x)) _
-end CharTwoHasse
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2

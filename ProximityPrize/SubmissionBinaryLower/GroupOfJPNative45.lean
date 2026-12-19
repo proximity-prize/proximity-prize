@@ -494,5 +494,3 @@ def Trial.HigherE45 (k:Trial) (m b ν T:ℤ):Prop:=
 theorem Trial.HigherE45.forget {k:Trial} {m b ν T:ℤ}
   (h:HigherE45 k m b ν T):HigherE45 k m b 0 T:=
  ⟨Higher42.forget h.1,h.2.1,fun _ _ _=> by omega,fun _ _ _=> by omega⟩
-end ProximityPrize.SubmissionBinaryLower.FifthJet
-end

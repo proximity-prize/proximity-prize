@@ -86,7 +86,3 @@ theorem fbase:C (J*t*c^6)*D.f0=C j*(C (t*c)*fstar R (r*t) (C c*X-C b)+
  simp only [eps,eval_mul,eval_C,eval_add,eval_sub,eval_X,
   hstar_eval _ (mul_ne_zero s.rn s.tn),fstar_eval _ (mul_ne_zero s.rn s.tn)]
  exact s.ferr W
-end Shift
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

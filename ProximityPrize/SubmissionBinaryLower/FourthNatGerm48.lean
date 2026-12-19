@@ -62,7 +62,3 @@ theorem simple_h {R:K[X]} (rt:R∣t) (rc:R∣D.gj 0) (W:K[X]):
   rw [sub_eq_zero.mp e]
   exact c.simple x (van_dvd h rt) (van_dvd h rc)
  ·exact Or.inl h
-end Charges
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

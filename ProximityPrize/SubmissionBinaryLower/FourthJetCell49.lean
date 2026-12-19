@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.LightChart54
 import ProximityPrize.SubmissionBinaryLower.FourthJetRule49
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 set_option Elab.async false
@@ -35,7 +36,8 @@ theorem Uniform47.window49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
  exact ⟨5,at_three ((nh.ord (by decide:5≤8)).mpr ho) (fun v=>he ((nh.ord (by decide)).mp v))
   (((nf.corr nh).ord (by decide:7≤8)).mpr ko)⟩
 def tag51 (D:KerD45Data) (v:L) (threshold:ℕ) :=
- 17766125*cash51 v ((D.gj 2).map ι) ((D.gj 1).map ι) (rootMultiplicity v (resultant47 D)) threshold
+ 17766125*max (cash51 v ((D.gj 2).map ι) ((D.gj 1).map ι) (rootMultiplicity v (resultant47 D)) threshold)
+  (B6407NativePlace.Light54.cash D v (rootMultiplicity v (resultant47 D)) threshold)
 theorem scale_profit51 (D:KerD45Data) (v:L) {u:K[X]} (cv:(u.map ι).eval v≠0) (R:ℕ):
   profit51 v R ((H47 D u).coeff 4) ((H47 D u).coeff 2) =
   profit51 v R ((D.gj 2).map ι) ((D.gj 1).map ι):=by
@@ -64,37 +66,38 @@ theorem Uniform47.gain49 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D)
   have h:Shift (F47 D u) (H47 D u) (x i) (y D i):=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
   obtain ⟨n,a⟩:=e.window49 ct k
   obtain ⟨d,c,m,w⟩:=h.strong B _ _ a k (by rw [rr];exact big) (e.force ct)
+   (Lit54.grant D e.eig (by rw [e.unit];exact one_ne_zero) (Lit54.grid a.cap) fc hc)
   rw [rr,scale_profit51 D (x i) (by rw [e.unit];exact one_ne_zero)] at c
   have pay:d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+
    1330000000*one D i≤9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*0:=by
    rw [mul_zero,add_zero]
-   rw [tag51,cash51,ite_eq_left big,mul_add,←add_assoc]
+   rw [tag51,cash51,B6407NativePlace.Light54.cash,ite_eq_left big,ite_eq_left big,max_add_add_left,mul_add,←add_assoc]
    unfold bump at c
    simp only [zero,one,three,flag]
-   split_ifs at c ⊢ <;> exact c
+   split_ifs at c ⊢<;>exact c
   refine ⟨d,0,⟨?_,fun v=>m (Finset.mem_filter.mp v).2,?_⟩,pay⟩
   ·exact le_trans (Nat.add_le_add_right (Nat.add_le_add_right (Nat.le_add_right _ _) _) _) pay
   intro P pn eq b
   rw [add_zero]
   have v:=w P pn eq b
   simp only [zero,one,three,hit,flag]
-  split_ifs at v ⊢ <;> exact v
+  split_ifs at v ⊢<;>exact v
  obtain ⟨d,c,r⟩:=e.build ct k B
  refine ⟨d,c,r,?_⟩
- rw [tag51,(cash_cap51).2 (lt_of_not_ge big),mul_zero,add_zero]
+ rw [tag51,(cash_cap51).2 (lt_of_not_ge big),B6407NativePlace.Light54.cash,if_neg big,max_self,mul_zero,add_zero]
  exact r.spend
 theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i≤3)
   (V:Finset K) (P Q:K→ K[X])
   (qn:∀y∈V,(Q y).eval (BinaryIRSProfile.domain i)≠0)
-  (g:∀y∈V,liftC D (P y) (Q y)=0 ∧ liftH D (P y) (Q y)≠0) :
-  ∃(d:Deck L) (c:ℕ) (u:L[X]) (z:K → Polynomial L), u.eval (x i)=1 ∧
+  (g:∀y∈V,liftC D (P y) (Q y)=0∧liftH D (P y) (Q y)≠0) :
+  ∃(d:Deck L) (c:ℕ) (u:L[X]) (z:K → Polynomial L),u.eval (x i)=1 ∧
   d.cost+tag51 D (x i) (45+31*(if D.k i≤1 then 1 else 0))+3104700318*zero D i+1330000000*one D i ≤
    9425^2*rootMultiplicity (x i) (resultant47 D)+3997485086+3426426789*three D i+200000*c ∧
-  (i∈regular D → [y D i]∈d.keys ∧ d.wt [y D i]=70531) ∧
-  ∀j∈V, z j * (Q j).map ι=u*(P j).map ι ∧
+  (i∈regular D → [y D i]∈d.keys∧d.wt [y D i]=70531) ∧
+  ∀j∈V,z j * (Q j).map ι=u*(P j).map ι ∧
    (let m:=rootMultiplicity (x i) ((liftH D (P j) (Q j)).map ι)
-    9425*m+42256*hit D (z j) i+10619*three D i+c ≤ d.reward (taylor (x i) (z j)) ∧
-    d.count (taylor (x i) (z j))+2*hit D (z j) i ≤ m+4*(zero D i+one D i)) := by
+    9425*m+42256*hit D (z j) i+10619*three D i+c≤d.reward (taylor (x i) (z j)) ∧
+    d.count (taylor (x i) (z j))+2*hit D (z j) i ≤ m+4*(zero D i+one D i)):=by
  obtain ⟨u,e,m⟩:=uniform47 i V Q qn
  choose! b hb using fun j h=>show ∃b,u=Q j*b from m j h
  let w (j:K):=rootMultiplicity (x i) ((liftH D (P j) (Q j)).map ι)
@@ -108,5 +111,3 @@ theorem projective_cell49 {D:KerD45Data} (ct:ChartNative47 D) (i:I) (cap:D.k i�
  ·dsimp only
   rw [←t]
   exact r.earn _ n eq (t.le.trans (Finset.le_sup (f:=w) h))
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

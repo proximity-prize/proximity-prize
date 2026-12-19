@@ -95,7 +95,7 @@ theorem Extraction.resultant_budget_right {B:ℕ} {p q:BiPoly K} {d e:ℕ}
 theorem extract_local_budget_roots [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
   (dp:0< d) (ep:0< e) (pd:p.natDegree≤ d) (qd:q.natDegree≤ e)
   (pn:p≠0) (qn:q≠0) (prim:residue p≠0∨residue q≠0):
-  ∃ cap,cap≤ max d e ∧ ∃ E:ExtractionRoots B p q cap,
+  ∃ cap,cap≤ max d e∧∃ E:ExtractionRoots B p q cap,
    (X:K[X])^((E.core.trees.map JetTree.squareMass).sum)∣resultant p q d e:=by
  have site (s:K[X]) (ne:s≠0): ∃ c,s.eval c≠0:=by
   by_contra! all
@@ -282,6 +282,3 @@ theorem forest_entries_distinct {h:ℕ} (L:List (JetTree K[X] h))
  apply pairwise_concat
  ·exact fun t ht=> t.entries_distinct (good t ht)
  ·exact List.Pairwise.imp (fun {t u} d=> different_heads t u d) distinct
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

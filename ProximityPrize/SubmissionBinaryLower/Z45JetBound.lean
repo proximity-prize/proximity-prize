@@ -15,11 +15,11 @@ theorem der_order48 (p:F[X]) (x:F) (hp':p.derivative≠0):
  set k:=p.rootMultiplicity x with hk
  by_cases h0:k=0
  ·omega
- ·have hdvd:(Polynomial.X - Polynomial.C x)^k ∣ p:=hk ▸ pow_rootMultiplicity_dvd p x
+ ·have hdvd:(Polynomial.X - Polynomial.C x)^k∣p:=hk ▸ pow_rootMultiplicity_dvd p x
   rcases hdvd with ⟨q,hq⟩
   have hpow:(Polynomial.X - Polynomial.C x)^k=(Polynomial.X - Polynomial.C x)^(k - 1)*(Polynomial.X - Polynomial.C x):=by
    conv_lhs=> rw [← Nat.sub_add_cancel (Nat.pos_of_ne_zero h0),pow_succ]
-  have hderiv:(Polynomial.X - Polynomial.C x)^(k - 1) ∣ p.derivative:=by
+  have hderiv:(Polynomial.X - Polynomial.C x)^(k - 1)∣p.derivative:=by
    rw [hq,derivative_mul,derivative_pow]
    refine dvd_add ?_ ?_
    ·refine ⟨C (k:F)*(Polynomial.X - Polynomial.C x).derivative*q, ?_⟩
@@ -64,10 +64,12 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   (bd:B.natDegree≤ s.card+h)
   (small:s.card+h ≤200000)
   (der:D.derivative=0)
-  (id:J=M*D+C μ*B) (zero: ∀ i,i < 7→hasseD (2^i) J D=0)
+  (id:J=M*D+C μ*B) (zero: ∀ i,i<7→hasseD (2^i) J D=0)
   (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)
+  (dirty: ∀ x∈s,x∉R→4≤B.rootMultiplicity x)
   (first: ∀ x∈s ∪ exc,x∉R→B.eval x=0∧D.eval x=0):
-  R.card=0∨R.card+s.card+2*exc.card+8*triples.card≤18600+h:=by
+  R.card=0∨R.card+s.card+2*exc.card+8*triples.card≤18600+h ∧
+    2*s.card+2*exc.card+8*triples.card≤18600+h:=by
  by_cases empty:R.card=0
  ·omega
  obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
@@ -120,16 +122,15 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
    eval_add,eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul,add_zero,eval_zero] at qv
   rw [le_rootMultiplicity_iff gn,_root_.sq,hq]
   exact mul_dvd_mul_left _ (dvd_iff_isRoot.mpr qv)
- have highloss (y:F) (hy:y∈triples):8≤g.rootMultiplicity y:=by
-  have lowD:8≤D.rootMultiplicity y:=by
+ have deep (y:F) (k:ℕ) (hy:k+1≤B.rootMultiplicity y):k≤g.rootMultiplicity y:=by
+  have lowD:k≤D.rootMultiplicity y:=by
    rw [derB]
    have d':=der_order48 B y (by rwa [← derB])
-   have zz:=hit3 y hy
    omega
-  have lowJ:8≤J.rootMultiplicity y:=by
+  have lowJ:k≤J.rootMultiplicity y:=by
    rw [le_rootMultiplicity_iff jn,id]
    exact dvd_add (dvd_mul_of_dvd_right ((le_rootMultiplicity_iff dn).mp lowD) _)
-    (dvd_mul_of_dvd_right ((le_rootMultiplicity_iff bn).mp (by have:=hit3 y hy;omega)) _)
+    (dvd_mul_of_dvd_right ((le_rootMultiplicity_iff bn).mp (by omega)) _)
   by_contra ng
   have e0:S.e.eval y=0:=by
    by_contra nz
@@ -151,6 +152,13 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
   have t:=congrArg (eval y) w
   simp only [eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
   exact zero_ne_one t
+ have highloss (y:F) (hy:y∈triples):8≤g.rootMultiplicity y:=
+  deep y 8 (by have:=hit3 y hy;omega)
+ have plus (y:F) (hy:y∈(s ∪ exc) \ R):
+   2+(if y∈s then 1 else 0)≤g.rootMultiplicity y:=by
+  split
+  next hh=>exact deep y 3 (dirty y hh (Finset.mem_sdiff.mp hy).2)
+  next=>exact lost2 y hy
  have dis3:Disjoint ((s ∪ exc) \ R) triples:=
   Finset.disjoint_left.mpr fun _ hy ht=> Finset.disjoint_left.mp dis (Finset.mem_sdiff.mp hy).1 ht
  have total:=sum_multiplicities_le_degree g (((s ∪ exc) \ R) ∪ triples)
@@ -159,7 +167,11 @@ theorem finish_jet [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
  rw [Finset.sum_const,smul_eq_mul,Finset.card_sdiff,Finset.sum_const,smul_eq_mul] at low
  have inter:=Finset.card_le_card (show R ∩ (s ∪ exc) ⊆ R from Finset.inter_subset_left)
  rw [Finset.card_union_of_disjoint sep] at low
+ have more:=(Nat.add_le_add (Finset.sum_le_sum plus) (Finset.sum_le_sum highloss)).trans total
+ rw [Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,←Finset.sum_filter,
+   Finset.sum_const,smul_eq_mul,mul_one,Finset.sum_const,smul_eq_mul] at more
+ have eq:((s ∪ exc) \ R).filter (fun y=>y∈s)=s \ R:=by ext;simp;tauto
+ rw [eq,Finset.card_sdiff,Finset.card_sdiff,Finset.card_union_of_disjoint sep] at more
+ have inter2:=Finset.card_le_card (show R ∩ s ⊆ R from Finset.inter_subset_left)
  have high:=finish_joint f joint
  omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6445Zero

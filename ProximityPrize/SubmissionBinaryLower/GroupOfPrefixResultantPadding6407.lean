@@ -14,9 +14,9 @@ def JetTree.map (φ:R→+*S):{h:ℕ}→ JetTree R h→ JetTree S h
  | 0,t=> (φ t.1,t.2)
  | _+1,t=> (φ t.1,t.2.1,t.2.2.map (JetTree.map φ))
 @[simp] theorem JetTree.map_center (φ:R→+*S) {h:ℕ} (t:JetTree R h):
-  (t.map φ).center=φ t.center:=by cases h <;> rfl
+  (t.map φ).center=φ t.center:=by cases h<;>rfl
 @[simp] theorem JetTree.map_mass (φ:R→+*S) {h:ℕ} (t:JetTree R h):
-  (t.map φ).mass=t.mass:=by cases h <;> rfl
+  (t.map φ).mass=t.mass:=by cases h<;>rfl
 @[simp] theorem JetTree.map_squareMass (φ:R→+*S) {h:ℕ} (t:JetTree R h):
   (t.map φ).squareMass=t.squareMass:=by
  induction h with
@@ -118,9 +118,6 @@ theorem forest_resultant_budget_pad_left (π:R) (pn:π≠0)
  have H:=forest_resultant_budget π pn red redπ units F ad separated
   (f*p) g (d+e) e (by omega) ep le gd (by omega) fits_e
   (fun i=> JetTree.mul_right π _ _ p (hf i)) hg
- change _ ∣ resultant (f*(X-C c)^e) g (d+e) e at H
+ change _∣resultant (f*(X-C c)^e) g (d+e) e at H
  rw [padded_resultant_mul_linear f g d e fne fd gd c e] at H
  exact (IsUnit.dvd_mul_right (reg.pow e)).mp H
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

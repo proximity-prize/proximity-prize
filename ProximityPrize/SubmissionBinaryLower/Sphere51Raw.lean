@@ -23,15 +23,15 @@ def MoveCharge51 (db dt d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
@@ -45,9 +45,9 @@ theorem MoveCharge51.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  simp only [mul_zero,sub_zero,add_zero] at floor more ⊢
  have aux:Reserve51 K r w n.leading v δ 0 ρ:=by
   refine ⟨pos,floor,?_,?_,Or.inl rfl⟩
-  ·unfold boost51 at more;split_ifs at more <;> omega
+  ·unfold boost51 at more;split_ifs at more<;>omega
   intro h
-  unfold boost51 at more;split_ifs at more <;> omega
+  unfold boost51 at more;split_ifs at more<;>omega
  have z:=Point39.apply51 pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp
   g0 z0 ch bh hl hl0 hh h0 h4 h1 fr nr ρ aux
  simpa only [mul_zero] using z
@@ -67,15 +67,15 @@ theorem Point39.move_full51 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   -H≤Λ→(b % 2=0→0≤Λ) →
-  -2≤h→(G=0→4 ∣ b→0≤h)→(4 ∣ b → -1≤h) →
-  (G=H→0 < b→b % 4=1→0≤h) →
+  -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
+  (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
-  (0 < G→0 < n.leading+2*G - w - r→0 < G+n.firstDenominator - n.crossPolynomial →
-   b=0 ∧ ∃ ν:ℤ,0 < ν ∧
+  (0<G→0<n.leading+2*G - w - r→0<G+n.firstDenominator - n.crossPolynomial →
+   b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G - w - r) (G+n.firstDenominator - n.crossPolynomial)≤H*ν ∧
     H*(ν - ν % 2)≤Λ∧ν - 2≤h∧(4≤ν→3≤h) ∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
@@ -119,4 +119,3 @@ theorem MoveRaw47.charge51 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumb
  simp only [sub_zero,mul_zero,add_zero]
  exact z.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
   (le_add_of_nonneg_right (mul_nonneg (by decide) pr.leading_nonneg)) qp))
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

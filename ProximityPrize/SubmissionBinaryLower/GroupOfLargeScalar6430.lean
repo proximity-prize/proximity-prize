@@ -45,7 +45,7 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
  have hne:leading f i≠0:=leading_ne f i hex
  have hdeg:(leading f i).natDegree≤106*1:=
   leading_seed_cap f ((scalar_mixed_le_five f lift).trans (by decide)) i
- have hlt:(leading f i).roots.toFinset.card < Fintype.card K:=by
+ have hlt:(leading f i).roots.toFinset.card<Fintype.card K:=by
   rw [BF64.card_ext3]
   exact ((Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans hdeg)).trans_lt (by norm_num)
  obtain ⟨z,hz⟩: ∃ z:K,z ∉ (leading f i).roots.toFinset:=by
@@ -61,13 +61,13 @@ equation. A good specialization bounds the number of roots by its ordinate
 degree, uniformly over the entire weight window. -/
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
-  (lo:5242874≤ f.WF) (hi:f.WF < 5872020)
+  (lo:5242874≤ f.WF) (hi:f.WF<5872020)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5552374≤ f.WF) (hu:f.WF < 5872020)
-  (gap: ∀ P∈S,70701≤ G_val f.WF f.k (fits u P)):
+  (hl:5552374≤ f.WF) (hu:f.WF<5872020)
+  (gap: ∀ P∈S,71701≤ G_val f.WF f.k (fits u P)):
   S.card≤12756:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -84,7 +84,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw [eval_linePow];simp [fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+50320863*1 < Fintype.card K:=by
+  have room:(∅ :Finset K).card+48786371*1<Fintype.card K:=by
    rw [BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -109,17 +109,15 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
-  (lo:5242874≤ f.WF) (hi:f.WF < 5872020)
+  (lo:5242874≤ f.WF) (hi:f.WF<5872020)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 65601 else 70701)≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 66601 else 71701)≤ G_val f.WF f.k (fits u P)):
   S.card≤16000:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF < 5552374
+ by_cases h1:f.WF<5552374
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
-end ProximityPrize.SubmissionBinaryLower.B6430Large
-end

@@ -154,7 +154,7 @@ variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
 open B6401KerDOrders B6407Prefix
 theorem peelShift (x:L):compRingHom (C x+X)=shifted x:=by
- ext z <;> simp [shifted,taylor_apply,add_comm]
+ ext z<;>simp [shifted,taylor_apply,add_comm]
 theorem gridOrd (x c:L) {s:ℕ} (u:high 1 (y+φ (C c)))
   (ord:OrdinaryOrder (shiftBi x c h) s):
   high s (V(y) (h.map (shifted x))):=by
@@ -209,7 +209,7 @@ variable {h f A B g:BiPoly L} {P Q:L[X]} {a m e:ℕ} {y:FractionRing L[X]}
 open B6401KerDOrders B6407Prefix
 variable {I:Type}
 def RankGrid (x α:L) (c:ℕ) (h:BiPoly L):Prop:=
- c=0 ∨ ∃s:ℕ,s%2=0∧c=3*s+4∧OrdinaryOrder (shiftBi x α h) (s+1) ∧
+ c=0∨∃s:ℕ,s%2=0∧c=3*s+4∧OrdinaryOrder (shiftBi x α h) (s+1) ∧
     ∀j:ℕ,j%2=1→(shiftBi x α h).coeff j=0
 include N in
 theorem finiteCorr (x α:L) (c:ℕ) (P Q:I→ L[X]) (k:I→ℕ)
@@ -369,7 +369,7 @@ open B6401KerD2
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤310900):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤313600):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤124) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_⟩⟩
@@ -436,7 +436,7 @@ end
 section
 omit [CharP L 2] in
 theorem co_deriv (hy:h.derivative=0)
-  (bez:∃t:L[X],t≠0 ∧ ∃m n:L[X][X],C t=h*m+dXBi h*n)
+  (bez:∃t:L[X],t≠0∧∃m n:L[X][X],C t=h*m+dXBi h*n)
   (div:p∣h):p.derivative=0:=by
   obtain ⟨t,tn,m,n,be⟩:=bez
   have e:p∣C t*p.derivative:=by
@@ -454,7 +454,7 @@ theorem co_deriv (hy:h.derivative=0)
 omit [CharP L 2] in
 theorem common_part (ag:h*g^2∣B.derivative+g^2*J51 h f h+h*(D51 h f g)^2)
   (hy:h.derivative=0)
-  (bez:∃t:L[X],t≠0 ∧ ∃m n:L[X][X],C t=h*m+dXBi h*n)
+  (bez:∃t:L[X],t≠0∧∃m n:L[X][X],C t=h*m+dXBi h*n)
   (hd:p∣h) (bd:p∣B):
   p∣g^2*(f^2*hasseDeriv 2 h):=by
   have d:p∣B.derivative:=by
@@ -475,7 +475,7 @@ theorem common_part (ag:h*g^2∣B.derivative+g^2*J51 h f h+h*(D51 h f g)^2)
 end
 section
 theorem jet_res {e:ℕ} (j:Jet51 h f B g) (cp:IsRelPrime B (g^2))
-  (bez:∃t:L[X],t≠0 ∧ ∃m n:L[X][X],C t=h*m+dXBi h*n)
+  (bez:∃t:L[X],t≠0∧∃m n:L[X][X],C t=h*m+dXBi h*n)
   (mid:∃b:L[X],b≠0∧hasseDeriv 2 h=C b)
   (hd:h.natDegree=4) (fd:f.natDegree≤5) (rn:resultant f h 5 4≠0)
   (bd:B.natDegree≤ e):
@@ -538,18 +538,19 @@ theorem repair (pr:g=0→ h.map (evalRingHom 0)≠0)
 theorem plain [Infinite L] [Fintype I] [Nonempty I]
   (hz:z=369/50)
   (pr:g=0→ h.map (evalRingHom 0)≠0)
-  (src:∃T:L[X],T.eval 0=x ∧ ¬X^4∣h.eval T)
+  (src:∃T:L[X],T.eval 0=x∧¬X^4∣h.eval T)
   (pay:let u:ℕ:=if 2*g=0 then 1 else 0;PatchFee h B e P Q a x (2*g) (u+1) u):
   scope h B e P Q a p g z≤0:=by
  refine plainScope (v.repair (u:=if 2*g=0 then 1 else 0) (c:=(if 2*g=0 then 1 else 0)+1) pr (makeTrial v.hd v.hit src) ?_ (fun _=>pay)) ?_ hz
- all_goals split_ifs <;> intros <;> omega
+ all_goals split_ifs<;>intros<;>omega
 theorem four [Infinite L] [Fintype I] [Nonempty I]
   (hz:z=369/50)
   (pr:g=0→ h.map (evalRingHom 0)≠0)
   (fac:h=C (X^d)*H)
-  (src:∃T:L[X],T.eval 0=x ∧ ¬X^5∣H.eval T)
+  (src:∃T:L[X],T.eval 0=x∧¬X^5∣H.eval T)
   (pay:1< g∨0< d→ PatchFee h B e P Q a x (2*g) 1 0):
-  scope h B e P Q a p g z≤ debt d:=by
+  ∀deep:Prop,(d=0→fan54 P Q p 5)→scope h B e P Q a p g z≤ debt d deep:=by
+ intro deep fan
  obtain ⟨T,eq,no⟩:=src
  have tr:Trial h 4 P Q p (4+d):=by
   apply makeTrial v.hd v.hit
@@ -557,8 +558,8 @@ theorem four [Infinite L] [Fintype I] [Nonempty I]
   rwa [fac,eval_mul,eval_C,show 4+d+1=d+5 by omega,pow_add,
      mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)]
  by_cases hg:1< g∨0< d
- ·exact plainFour (v.repair pr tr (fun _=>rfl) (fun _=>pay hg)) le_rfl (by omega) hz
- ·exact plainFour (c:=0) (v.repair pr tr (fun _=>rfl) (by omega)) (by omega) (by omega) hz
+ ·exact plainFour (v.repair pr tr (fun _=>rfl) (fun _=>pay hg)) le_rfl (by omega) hz deep fan
+ ·exact plainFour (c:=0) (v.repair pr tr (fun _=>rfl) (by omega)) (by omega) (by omega) hz deep fan
 theorem settle [Infinite L] [Fintype I] [Nonempty I]
   (hz:z=369/50)
   (fac:h=C (X^d)*H)
@@ -567,18 +568,37 @@ theorem settle [Infinite L] [Fintype I] [Nonempty I]
   (alt:0< d→ g=0→ quotaV h B e P Q a)
   (top:1< g∨0< d→ PatchFee h B e P Q a x (2*g) 1 0)
   {A₄ A₂ A₀:L[X]} (src:h=C A₄*X^4+C A₂*X^2+C A₀)
+  (fan:X^2∣A₂∧X^4∣h.eval (C x)→d=0→fan54 P Q p 5)
   (reg:(X^2∣A₂→¬X^4∣h.eval (C x))→
     let u:ℕ:=if 2*g=0 then 1 else 0
     PatchFee h B e P Q a x (2*g) (u+1) u):
   scope h B e P Q a p g z≤
-   (if 0< d then 2 else 0)+(if X^2∣A₂∧X^4∣h.eval (C x) then debt d else 0):=by
+   (if 0< d then tagFee e else 0)+(if X^2∣A₂∧X^4∣h.eval (C x) then
+     debt d (X^(d+2)∣A₂∧X^(d+4)∣h.eval (C x)) else 0):=by
+ have nn:0≤(if 0< d then tagFee e else 0):=by split;exact (tagFeePay v.room).1;exact le_rfl
  obtain ⟨red,eq,rc⟩:=v.toWall.reduce fac
  by_cases iv:0< d∧g=0
  ·rcases iv with ⟨lo,rfl⟩
   rw [if_pos lo]
   split_ifs with m
-  ·exact paintFour v.toWall fac pr (alt lo rfl) (fun i=>((paint lo).some.pt i).2.1) lo v.room
-    (makeTrial red.hd v.hit (slope4 (split51 src fac) pr x)) (paint lo).some hz
+  ·let deep:Prop:=X^(d+2)∣A₂∧X^(d+4)∣h.eval (C x)
+   have app:=paintFour (w:=4) (p:=p) (z:=z) (x:=x) v.toWall fac pr (alt lo rfl) (fun i=>((paint lo).some.pt i).2.1) lo v.room deep
+   have hs:=split51 src fac
+   by_cases dd:deep
+   ·exact app (makeTrial red.hd v.hit (slope4 hs pr x)) (.inl rfl) (fun _ _=>dd) (paint lo).some hz
+   have no:X^2∣H.coeff 2→¬X^4∣H.eval (C x):=by
+    intro y z
+    apply dd
+    constructor
+    ·have eq:X^d*H.coeff 2=A₂:=by
+      rw [←coeff_C_mul,←fac,src]
+      simp [coeff_C_mul,coeff_X_pow]
+     rw [pow_add,←eq]
+     exact mul_dvd_mul dvd_rfl y
+    rw [pow_add,fac,eval_mul,eval_C]
+    exact mul_dvd_mul dvd_rfl z
+   exact paintFour v.toWall fac pr (alt lo rfl) (fun i=>((paint lo).some.pt i).2.1) lo v.room deep
+    (makeTrial red.hd v.hit (slope3 hs no)) (.inr rfl) (by omega) (paint lo).some hz
   rw [add_zero]
   obtain ⟨T,eq,no⟩:=slope3 (x:=x) src (fun l h=>m ⟨l,h⟩)
   rw [fac,eval_mul,eval_C] at no
@@ -593,12 +613,8 @@ theorem settle [Infinite L] [Fintype I] [Nonempty I]
    simpa only [fac,show d=0 by omega,pow_zero,map_one,one_mul] using pr
  by_cases m:X^2∣A₂∧X^4∣h.eval (C x)
  ·rw [if_pos m]
-  exact (v.four hz p0 fac (slope4 (split51 src fac) pr x) top).trans
-   (le_add_of_nonneg_left (by split_ifs <;> norm_num))
+  exact (v.four hz p0 fac (slope4 (split51 src fac) pr x) top _ (fan m)).trans
+   (le_add_of_nonneg_left nn)
  rw [if_neg m,add_zero]
  have h3:X^2∣A₂→¬X^4∣h.eval (C x):=fun l h=>m ⟨l,h⟩
- exact (v.plain hz p0 (slope3 src h3) (reg h3)).trans (by split_ifs <;> norm_num)
-end Bench
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end
+ exact (v.plain hz p0 (slope3 src h3) (reg h3)).trans nn

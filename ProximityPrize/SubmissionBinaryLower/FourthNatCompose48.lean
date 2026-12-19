@@ -72,7 +72,4 @@ theorem compose (lite:Bool) {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
   have hn:gap u y*e≠0:=by rw [←re];exact hy.good.rn
   rw [natDegree_mul (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)] at eq
   rw [gain,u.same _ hy.mem]
-  cases lite <;> norm_num [Pole48.Count.factor53] <;> omega
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+  cases lite<;>norm_num [Pole48.Count.factor53]<;>omega

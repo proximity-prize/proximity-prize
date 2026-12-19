@@ -33,7 +33,7 @@ theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Ds:nativeDifferentiatedProduct D q≠0) (cap: ∀ i,D.k i≤3)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   1048576+2*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
    spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
     spatialDegree (nativeDifferentiatedProduct D q)+4*((D.n0+D.n1:ℕ):ℤ):=by
@@ -50,7 +50,7 @@ theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
    2*threeSiteIndicator D x≤ord x g+4*squarePolarAllowance D x:=by
   have nn:0≤ squarePolarAllowance D x:=by
    unfold squarePolarAllowance
-   split <;> omega
+   split<;>omega
   unfold threeSiteIndicator
   by_cases hx:x∈threePolarNodes D
   ·rw [if_pos hx]
@@ -84,6 +84,3 @@ open scoped BigOperators
 set_option maxRecDepth 3400
 set_option maxHeartbeats 1000000
 local notation "I" => BinaryIRSProfile.Index
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

@@ -42,7 +42,7 @@ theorem tEven49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {bc c P d B m:�
  refine ⟨⟨⟨st.ii,st.bi,st.bn,st.vn,st.iv,st.en,st.eu,sh.parity,bp.1,bp.2.1,raw.so pr bc st.bi bcz⟩,
   sh.lead,fun h=> by omega,st.cn,?_,st.gdiv,?_⟩,st.gnon,st.zsrc,fun z=>(sh.atZero z).2.2,fun _ h=> by omega,
   fun z hz=>((sh.atZero z).2.1 hz).le,st.gsrc⟩
- ·change P ∣ 2*(kd-r+w)
+ ·change P∣2*(kd-r+w)
   rw [show kd-r+w=n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection) by unfold kd r w;ring]
   exact st.gap
  by_cases hw:w≤ r+δ
@@ -84,4 +84,3 @@ theorem tEven49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {bc c P d B m:�
  ·exact False.elim (by change G=0 at h;omega)
  ·exact Or.inl h
  exact Or.inr ⟨h,(hc h).1⟩
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

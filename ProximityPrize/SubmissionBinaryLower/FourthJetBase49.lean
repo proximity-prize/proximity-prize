@@ -75,5 +75,3 @@ theorem cut.deriv {p:L[X]} {n:ℕ} (h:cut p n):cut p.derivative (n-1):=by
  obtain ⟨q,rfl⟩:=h
  rw [derivative_mul,derivative_X_pow]
  exact dvd_add (dvd_mul_of_dvd_left (dvd_mul_left _ _) _) (dvd_mul_of_dvd_left (pow_dvd_pow _ (by omega)) _)
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

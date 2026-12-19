@@ -28,7 +28,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
   let G:=n.secondNumerator
   let K:=n.determinantRoot
   let e:=n.finalSource
-  H ∣ G→H ∣ n.secondDenominator →
+  H∣G→H∣n.secondDenominator →
   c=G - H*((G/H) % 2) →
   H*b=4*(n.secondDenominator+K - r+w) →
   b % 2=0 →
@@ -38,11 +38,11 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
  obtain ⟨hc0,hG_cases,hG_2H⟩:=charge_properties H G c hH16 pr.second_numerator_nonneg hGdiv hc
  obtain ⟨hr_eq,hθ0,hK_lo,hshift,hshift_gt,he1,hδ01,hv01,hv1,hGpos_δ1⟩:=wall1_basic pr
  have he01:e=0∨e=1:=pr.second_source_simple
- have he_ge0:0≤e:=by rcases he01 with h' | h' <;> linarith only [h']
- have he_le1:e≤1:=by rcases he01 with h' | h' <;> linarith only [h']
+ have he_ge0:0≤e:=by rcases he01 with h' | h'<;>linarith only [h']
+ have he_le1:e≤1:=by rcases he01 with h' | h'<;>linarith only [h']
  have ha0:0≤n.leading:=pr.leading_nonneg
- have hδ_ge0:0≤δ:=by rcases hδ01 with h' | h' <;> linarith only [h']
- have hδ_le1:δ≤1:=by rcases hδ01 with h' | h' <;> linarith only [h']
+ have hδ_ge0:0≤δ:=by rcases hδ01 with h' | h'<;>linarith only [h']
+ have hδ_le1:δ≤1:=by rcases hδ01 with h' | h'<;>linarith only [h']
  have hr_lo: -δ≤r:=by
   have ho:=pr.source_lower;have hC:=pr.cross_polynomial_nonneg
   linarith only [hr_eq,ho,hC]
@@ -57,7 +57,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
      have hθ1:1≤n.wronskianOrder:=by
       have:=pr.wronskian;have:=pr.first_numerator_nonneg
       have:=pr.second_factor;omega
-     by_cases h2w:2*w > r
+     by_cases h2w:2*w>r
      ·have hsg:=hshift_gt (by linarith only [h2w,hδ0])
       linarith only [hc0,hsg,hw_le,hr1,hθ1,hv0,hδ0,he1']
      ·linarith only [hc0,hshift,h2w,hr1,hv0,hδ0,he1']
@@ -67,8 +67,8 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
    obtain ⟨hr2,hwle0,_⟩:=hv1_A hv1'
    linarith only [hc0,h2Kw,hr2,hwle0,hv1',hδ0,he_le1]
  ·-- G > 0
-  have hGpos:0 < G:=by rcases hG_pos_cases with h' | h' <;> linarith only [h',hH16]
-  have hz0:n.secondDenominator=0:=by rcases pr.coprime_second with h' | h' <;> omega
+  have hGpos:0<G:=by rcases hG_pos_cases with h' | h'<;>linarith only [h',hH16]
+  have hz0:n.secondDenominator=0:=by rcases pr.coprime_second with h' | h'<;>omega
   by_cases hwr:w≤r
   ·-- CASE B: G > 0, w ≤ r
    rcases hv01 with hv0 | hv1'
@@ -79,18 +79,18 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
       have hθ1:1≤n.wronskianOrder:=by
        have:=pr.wronskian;have:=pr.first_numerator_nonneg
        have:=pr.source_lower;have:=pr.second_factor;omega
-      by_cases h2w:2*w > r
+      by_cases h2w:2*w>r
       ·have hsg:=hshift_gt (by linarith only [h2w,hδ0])
        linarith only [hc0,hsg,hwr,hr1,hθ1,hv0,hδ0,he1']
       ·linarith only [hc0,hshift,h2w,hr1,hv0,hδ0,he1']
     ·linarith only [hc0,hshift,hwr,hr_lo,hv0,hδ1,he_le1]
    ·obtain ⟨hδ0,_,h2Kw,_,_⟩:=hv1 hv1'
     have hr2:2≤r:=by
-     by_cases hC:n.crossPolynomial < G
+     by_cases hC:n.crossPolynomial<G
      ·exact (wall1_caseB_lt pr hGpos hC).2.2.2.2 hv1'
      ·push Not at hC
       have hr2G:=(wall1_caseB_ge pr hGpos hC).2.1
-      rcases hG_pos_cases with h' | h' <;> linarith only [hr2G,h',hH16,hδ0]
+      rcases hG_pos_cases with h' | h'<;>linarith only [hr2G,h',hH16,hδ0]
     have hb_ev_split:2≤b∨b≤0:=by omega
     rcases hb_ev_split with hb2 | hb0
     ·have hHb2:2*H≤H*b:=by nlinarith only [hb2,hH16]
@@ -101,7 +101,7 @@ theorem local_wall1_lossEven72_6430 {kind:TerminalSiteKind} {n:TerminalPointNumb
      linarith only [hc0,hKrw0,h2Kw,hr2,hv1',hδ0,he_le1]
   ·-- CASE C: G > 0, r < w
    push Not at hwr
-   have hG16:16≤G:=by rcases hG_pos_cases with h' | h' <;> linarith only [h',hH16]
+   have hG16:16≤G:=by rcases hG_pos_cases with h' | h'<;>linarith only [h',hH16]
    obtain ⟨hC,huC,hθr,hr0,hmain_or_corner⟩:=wall1_caseC_dichotomy pr (by omega) hwr
    rcases hmain_or_corner with ⟨hw_eq,hm_eq,hw_2r,h2K,h5w,h2K_odd⟩ |
      ⟨hδ1,hv0,hw_r1,hK_m1,hr_le1,_,_⟩
@@ -184,7 +184,7 @@ theorem native_terminal_wall1_lossEven72_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -243,22 +243,22 @@ theorem native_terminal_wall1_lossEven72_global_6430
   dsimp only at hpowG hpowE
   rw [← gPow] at hpowG
   rw [← dPow] at hpowE
-  have hGdiv:H ∣ (data.pointNumbers x m).secondNumerator:=
+  have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
-  have hzdiv:H ∣ (data.pointNumbers x m).secondDenominator:=
+  have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
   have hc_eq:terminalDerivativeCharge j J x =
     (data.pointNumbers x m).secondNumerator - H*((data.pointNumbers x m).secondNumerator/H % 2):=by
    change terminalDerivativeCharge j J x =
     ord x (ext (planeMap (A.secondG B))) - H*(ord x (ext (planeMap (A.secondG B)))/H % 2)
-   have hGdiv':((2^j:ℕ):ℤ) ∣ ord x (ext (planeMap (A.secondG B))):=hGdiv
+   have hGdiv':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
    dsimp only [H]
    rw [hpowG.2.2.1,mul_sub,Int.mul_ediv_cancel' hGdiv']
   have hb_eq:=wall1_local_b_eq data j level e en dPow C₄ root cPow ratioPow rn x m pr
   exact local_wall1_lossEven72_6430 pr j level (ord x root) (terminalDerivativeCharge j J x)
    hGdiv hzdiv hc_eq hb_eq (hb_even_all x)
  have hsum:=Finset.sum_le_sum hpoint
- simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib, ← Finset.mul_sum,
+ simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
   terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
   terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,
   terminal_sum_degree yV sites hsub_y] at hsum
@@ -285,7 +285,7 @@ theorem native_terminal_wall1_complete_global_6436
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -336,4 +336,3 @@ def Wall1RowIII_x38 (x:ℕ→ℚ):Prop:=
 /-- `Wall1RowLossEven72_6430` expressed on `terminalCoordinates` `x : ℕ → ℚ`. -/
 def Wall1RowLossEven72_x (x:ℕ→ℚ):Prop:=
  Wall1RowLossEven72_6430 (x 14) ((x 18 - x 19)/2) (x 10) (x 17+x 15 - x 19) (x 15 - 2*x 19) (x 4+x 5) (x 6)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1Cuts

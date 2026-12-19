@@ -44,13 +44,9 @@ theorem jcop:IsCoprime r j:=by
 theorem fit_mu: ∃μ V:K[X],c*μ-b=r*V:=by
  obtain ⟨a,k,h⟩:=s.rc
  exact ⟨k*b,-a*b,by linear_combination b*h⟩
-theorem fit_eps: ∃L W:K[X], -(b.derivative*c+b*c.derivative)-c^2*L=r*W:=by
+theorem fit_eps: ∃L W:K[X],-(b.derivative*c+b*c.derivative)-c^2*L=r*W:=by
  obtain ⟨a,k,h⟩:=show IsCoprime r (c^2) from s.rc.pow_right
  let e:=b.derivative*c+b*c.derivative
  refine ⟨-k*e,-a*e,?_⟩
  change -e-c^2*(-k*e)=r*(-a*e)
  linear_combination e*h
-end Shift
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

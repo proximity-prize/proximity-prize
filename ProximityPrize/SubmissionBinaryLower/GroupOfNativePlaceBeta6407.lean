@@ -58,7 +58,7 @@ private theorem locator_simple (i:I):
  exact ⟨nn,by omega⟩
 private theorem square_derivative_dvd {F:Type*} [Field F] (x:F)
   (p q:F[X]) (m:ℕ) (hs:q^2=p.derivative)
-  (hd:(X-C x)^(2*m) ∣ p):(X-C x)^m ∣ q:=by
+  (hd:(X-C x)^(2*m)∣p):(X-C x)^m∣q:=by
  by_cases hq:q=0
  ·simp [hq]
  have d:p.derivative≠0:=hs ▸ pow_ne_zero _ hq
@@ -74,7 +74,7 @@ private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  (X-C (BinaryIRSProfile.domain i))^6 ∣ p^2+q*r:=by
+  (X-C (BinaryIRSProfile.domain i))^6∣p^2+q*r:=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
  let a:=D.gj 2
@@ -87,13 +87,13 @@ private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
   rw [D.f1_eq_sum,Fin.sum_univ_three]
   simp [eval_add,eval_mul,eval_C,eval_pow,eval_X,a,b,c]
   ring
- have hd:z^5 ∣ h:=(order_three_horizontal_orders i three).1
- have bd:z^3 ∣ b:=order_three_middle_dvd i three
+ have hd:z^5∣h:=(order_three_horizontal_orders i three).1
+ have bd:z^3∣b:=order_three_middle_dvd i three
  have as:a.rootMultiplicity x=1:=(order_three_fibre i three primitive).2.2.2
- have ad:z^1 ∣ a:=(le_rootMultiplicity_iff D.g2_ne_zero).mp as.ge
- have ab:z^(2*2) ∣ a*b:=by simpa only [← pow_add] using mul_dvd_mul ad bd
- have ah:z^(2*3) ∣ a*h:=by simpa only [← pow_add] using mul_dvd_mul ad hd
- have bh:z^(2*4) ∣ b*h:=by simpa only [← pow_add] using mul_dvd_mul bd hd
+ have ad:z^1∣a:=(le_rootMultiplicity_iff D.g2_ne_zero).mp as.ge
+ have ab:z^(2*2)∣a*b:=by simpa only [← pow_add] using mul_dvd_mul ad bd
+ have ah:z^(2*3)∣a*h:=by simpa only [← pow_add] using mul_dvd_mul ad hd
+ have bh:z^(2*4)∣b*h:=by simpa only [← pow_add] using mul_dvd_mul bd hd
  change p^2=(a*c).derivative at p2
  change q^2=(a*b).derivative at q2
  change r^2=(b*c).derivative at r2
@@ -107,7 +107,7 @@ private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
   rw [he,add_pow_char _ _ 2,mul_pow,r2,q2]
   have e:b*(a*y^4+b*y^2+c)=(a*b)*y^4+(b*y)^2+b*c:=by ring
   rw [e,derivative_add,derivative_add,derivative_square,derivative_mul (f:=a*b),
-   derivative_fourth,mul_zero,add_zero,add_zero, ← pow_mul y]
+   derivative_fourth,mul_zero,add_zero,add_zero,← pow_mul y]
   ring
  have dq:=square_derivative_dvd x (a*b) q 2 q2 ab
  have dp:=square_derivative_dvd x (a*h) (p+q*y) 3 psh ah
@@ -151,5 +151,3 @@ theorem beta_order_three_rational_row {D:KerD45Data} (i:I) (three:D.k i=3)
  rw [ord_algebraMap,a1,ord_fraction _ bn Mn,M1]
  dsimp only [x] at detOrd ordK
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

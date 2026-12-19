@@ -14,11 +14,11 @@ open Fourth47
 def abTail48 (D:KerD45Data):Prop:=
  1000000*((D.W_F:ℤ)-5242874)+2417031*(D.n0:ℤ)+1208394*(D.n1:ℤ)-
    1109437*(D.n3:ℤ)-74473*((denominator (D.gj 2)).natDegree:ℤ)+
-   29000*(((tags47 D).card:ℤ)-D.n3) < 281121000000
+   29000*(((tags47 D).card:ℤ)-D.n3)<281706000000
 def AbInput47 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
- ∃f:Twin s,f.C0.derivative=0 ∧ ¬ CrossObjective6430 D ∧
+ ∃f:Twin s,f.C0.derivative=0∧¬ CrossObjective6430 D ∧
  2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
- 1000*cost D+1310*(2*D.n0+D.n1)≤303665000+1195*D.n3∧D.gj 1≠0∧abTail48 D
+ 1000*cost D+1310*(2*D.n0+D.n1)≤304300000+1195*D.n3∧D.gj 1≠0∧abTail48 D
 theorem AbInput47.nonzero {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   D.gj 1≠0:=by
  obtain ⟨_,_,_,_,_,mid,_⟩:=h
@@ -34,21 +34,21 @@ theorem AbInput47.high49 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
 private theorem ab_num47 (t n m v d:ℤ)
   (nn:0≤ n) (mn:0≤ m) (vn:0≤ v)
   (h:2097166+11*v≤7*t+8*(n+m))
-  (sh:1000*t+1310*(2*n+m)≤303665000+1195*v)
-  (no: ¬ 280710*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
-  t+n+m≤316586∧n+m≤24350∧v≤10812∧250011≤ d:=by
+  (sh:1000*t+1310*(2*n+m)≤304300000+1195*v)
+  (no: ¬ 281289*1000000≤1000000*t+2411625*n+1205709*m-1110330*v-75537*d):
+  t+n+m≤319236∧n+m≤28150∧v≤12499∧242346≤ d:=by
  push Not at no
- refine ⟨?_,?_,?_,?_⟩ <;> linarith
+ refine ⟨?_,?_,?_,?_⟩<;>linarith
 theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤316586)∧D.n0+D.n1≤24350 ∧
-  D.n3≤10812∧250011≤(denominator (D.gj 2)).natDegree:=by
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤319236)∧D.n0+D.n1≤28150 ∧
+  D.n3≤12499∧242346≤(denominator (D.gj 2)).natDegree:=by
  have high:=h.high49
  obtain ⟨_,_,bad,_,sh,_⟩:=h
  have nrow: ¬FourthRow47 D:=by
   intro paid
   apply bad
   unfold CrossObjective6430
-  right;right;right;right;right;right;right;right;right;right
+  right;right;right;right;right;right;right;right;right;right;left
   unfold FourthRow47 at paid
   omega
  have lo:=D.hWF_lo
@@ -59,8 +59,8 @@ theorem AbInput47.narrow {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
    (by omega) (by omega) nrow
  exact ⟨b.1,by omega,by omega,by omega⟩
 theorem AbInput47.bound {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
-  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤316586)∧D.n0+D.n1≤24350 ∧
-  D.n3≤10812∧250011≤(denominator (D.gj 2)).natDegree:=by
+  ((D.W_F:ℤ)-5242874+(D.n0:ℤ)+(D.n1:ℤ)≤319236)∧D.n0+D.n1≤28150 ∧
+  D.n3≤12499∧242346≤(denominator (D.gj 2)).natDegree:=by
  have:=h.narrow
  omega
 theorem AbInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
@@ -71,7 +71,7 @@ theorem AbInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
   intro paid
   apply bad
   unfold CrossObjective6430
-  right;right;right;right;right;right;right;right;right;right
+  right;right;right;right;right;right;right;right;right;right;left
   unfold FourthRow47 at paid
   omega
  have lo:=D.hWF_lo
@@ -79,4 +79,3 @@ theorem AbInput47.weighted52 {D:KerD45Data} {s:KerD45Syzygy D} (h:AbInput47 s):
  norm_num [wY] at high sh lo ⊢
  unfold FourthRow47 at nrow
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

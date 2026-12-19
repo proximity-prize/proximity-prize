@@ -224,12 +224,12 @@ private theorem fourth_degree_separation (u v L:EF) (vn:v≠0) (Ln:L≠0)
   omega
  by_cases h:u=0
  ·rw [h,zero_pow (by decide),zero_add]
-  rcases ldeg with h|h <;> exact ⟨lv,by omega,Or.inl rfl⟩
+  rcases ldeg with h|h<;>exact ⟨lv,by omega,Or.inl rfl⟩
  have uu:=pow_ne_zero 4 h
  have e:spatialDegree (u^4)=4*spatialDegree u:=by rw [spatialDegree_pow h];omega
  have unequal:spatialDegree (u^4)≠spatialDegree (L*v^4):=by
   rw [d,e]
-  rcases ldeg with z|z <;> omega
+  rcases ldeg with z|z<;>omega
  rcases lt_or_gt_of_ne unequal with small|large
  ·obtain ⟨n,eq⟩:=spatialDegree_add_of_lt uu lv small
   exact ⟨n,by omega,Or.inr (by omega)⟩
@@ -241,7 +241,7 @@ theorem alphaY_degree_lower (c n d:F[X]) (hc:c.natDegree=0) (dn:d≠0):
  have e:=fourth_degree_separation (ι n) (ι d) (ι (X+c^2*X^2))
   (mapped_nonzero d dn) (mapped_nonzero _ (low_nonzero c hc)) (by
    rw [spatialDegree_algebraMap]
-   rcases low_degree c hc with h|h <;> simp [h])
+   rcases low_degree c hc with h|h<;>simp [h])
  have form:ι (alphaY c n d)=(ι n)^4+ι (X+c^2*X^2)*(ι d)^4:=by
   simp only [alphaY,map_add,map_mul,map_pow]
   ring
@@ -456,6 +456,3 @@ theorem second_phi_infinity (A:NativeAlphaData s p q R T)
    omega
  rw [←eq] at b
  omega
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

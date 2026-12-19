@@ -86,7 +86,7 @@ private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (on
   unfold V u
   change planeMap s.R/planeMap δ+planeMap y=_
   rw [map_add,map_mul,add_div]
-  field_simp [nz _ dn] <;> ring
+  field_simp [nz _ dn]<;>ring
  have un:u≠0:=fun z=> Vn (by change V=0;rw [eq,z,map_zero,zero_div])
  have jet:(X-C x)^8∣y-C (D.y i):=by unfold y;rw [sub_self];exact dvd_zero _
  obtain ⟨dc,db,da⟩:=native_derivative_contacts_of_flat_lift s i (by omega) y derivative_C jet
@@ -129,4 +129,3 @@ theorem native_order_one_mixed_extension {D:KerD45Data} (s:KerD45Syzygy D)
  ·by_cases z:planeMap (r+q*(C (D.y i))^2)=0
   ·exact Or.inl (by rw [z,map_zero])
   exact Or.inr (by rw [ord_extend jK _ _ z];exact ra.resolve_left z)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -16,61 +16,53 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
-def score (_route:Case) (k l pole₀ _a d _o _z i b P _V:ℤ):ℤ:=
- 3*k-2*l-2*pole₀+3*d+14*i-2*b+3*P
+def score (_route:Case) (k l pole₀ a d _o z i _b P _V:ℤ):ℤ:=
+ 6*k-2*l-6*pole₀+a+3*d-z+22*i+3*P
 def scoreB (route:Case) (k l pole₀ a d o z i b P V:ℤ):ℤ:=
  4*k-l-4*pole₀+a+3*d-o-z+14*i+P
-private theorem shared52 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P b:ℤ}
+
+private theorem add54 {o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e P:ℤ}
   (p:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ j d z₀ π₀ zd i e)
-  (ke:k%2=0) (ps:0 ≤ P+d) (pe:(P+d)%2=0) (pd:d ≤ P)
-  (pay:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2 ≤ P)
-  (par:l%2=j) (bi:b ≤ i) (boost:b=1→(a=0∨0 < m)→m+1 ≤ k+2*i)
-  (gain:0 ≤ 4*k-l-4*z₀+a+d-a%2+14*i+P) :
-  0 ≤ 3*k-2*l-2*z₀+3*d+14*i-2*b+3*P:=by
+  (g0:0≤ g) (gp:0≤ g₁)
+  (te:T+k+3*i≥0) (pd:d≤ P) (ps:0≤ P+d)
+  (pp:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P)
+  (par:l%2=j) (sharp:0< g→m+i-e≤ a+2*Q):
+  0≤2*k-l-2*z₀+o+8*i+2*P:=by
+ have hk:=p.determinant
+ have cl:=p.companion
  have hm:=p.plane
  have mt:=p.plane_upper
- have hk:=p.determinant
- have hl:=p.companion
- have ha:=p.leading
+ have hj:=p.second_source
+ have hh:=p.middle
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have wk:=p.wronskian
  have hd:=p.second_factor
- have hi : 0 ≤ i ∧ i ≤ 1 := by have hs:=p.site;clear * - hs;omega
- have hc : -3 ≤ 2*k-3*l-a+a%2+14*i-4*b+5*(P+d) := by
-  by_cases active:θ-m<(m+1)/2
-  ·have hp:=p.polar active
-   have wr:=p.wronskian
-   have mid:=p.middle
-   have extra : 2*(P+d) ≥ m+a-j-i-2*((θ-(m+1)/2+1)/2) := by
-    have bound : max 0 (θ-(m+1)/2-h-i) ≤ θ-(m+1)/2 := max_le (by omega) (by omega)
-    clear * - bound hp wr hd pay
-    omega
-   have mp : 0<m := by omega
-   have jlo : j≤1 := by omega
-   have small : θ ≤ 2*m := by omega
-   have cheap : l≤2*m-θ+2*i := by omega
-   have hi' : b=1 → m+1≤k+2*i := fun bb=>boost bb (Or.inr mp)
-   have q : -4 ≤ 6*(θ-(m+1)/2)-10*((θ-(m+1)/2+1)/2) := by omega
-   have ap : 0 ≤ a%2 := by omega
-   by_contra! bad
-   have force : 4*(k-m+2*i)+3*(2*((m+1)/2)-m)+3*i-8*b+3*a ≤ 1 := by
-    linarith only [bad,cheap,extra,q,jlo,ap]
-   have mm : 2*((m+1)/2)=m ∧ i=0 ∧ a=0 := by
-    clear * - force hi bi ha hk hi' ke
-    by_cases hv : b=1
-    ·have := hi' hv
-     omega
-    omega
-   have ee : 2*(P+d) ≥ m-2*((θ-(m+1)/2+1)/2) := by
-    clear * - mm extra jlo
-    omega
-   linarith only [bad,cheap,ee,q,ap,mm.1,mm.2.1,mm.2.2,hk,bi]
-  have lo : a≤4*d+2*j+1+i := by
-   have := p.middle
-   have := p.factor
-   have := p.source
-   omega
-  clear * - hi bi hm hk hl lo par ps pd active
+ have ha:=p.leading
+ have hy:=p.source
+ have hf:=p.factor
+ by_cases z:z₀≤0
+ ·clear * - hk cl hm mt hi z ps hd hj;omega
+ by_cases nr:z₀≤-R
+ ·by_cases sm:l≤2*i
+  ·have b:=p.polar_lower
+   clear * - hh hf hm mt hk hy hd b par pd nr sm hi;omega
+  clear * - hk cl hm mt hy hj hd ha hh hf wk pp ps pd hi nr sm
   omega
- clear * - hc pe ke gain
+ have far:z₀≤-g₁-T:=by
+  have q:=(p.second_companion (by omega)).1
+  have den:=p.denominator
+  clear * - q nr den;omega
+ by_cases sm:l≤2*i
+ ·clear * - far gp ps sm te hd hj;omega
+ have act:l≤2*m-θ+2*i:=by clear * - sm cl;omega
+ have sh:g≤0∨m+i-e≤a+2*Q:=or_iff_not_imp_left.mpr fun h=>sharp (lt_of_not_ge h)
+ have hp:=p.second_wronskian
+ by_cases active:θ-m<(m+1)/2
+ ·have rr:=p.polar active
+  have odd:=p.leading_odd
+  clear * - far hi ha hh hf wk mt act hy hj hd hp rr odd te sh pp active
+  omega
+ clear * - far hi hh hf wk act hy hp gp te sh pd ps active g0 ha hi
  omega
 /-- The unreduced bound is odd on the second source. Rebate one unit there. -/
 private theorem sourceParity53 {k l r a d i P j o:ℤ}
@@ -87,7 +79,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (Pn:A.P≠0) (x:L):
@@ -148,11 +140,13 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
  have pe:(ord x (ext A.P)+ord x (ext B.next))%2=0:=by clear * - order;omega
  have ps:0≤ord x (ext A.P)+ord x (ext B.next):=by
   have low:0≤squarePolarAllowance D x∧squarePolarAllowance D x≤1:=by
-   unfold squarePolarAllowance;split <;> omega
+   unfold squarePolarAllowance;split<;>omega
   clear * - fact f0 nn src pe low
   omega
  have pd:ord x (ext B.next)≤ord x (ext A.P):=by clear * - order pos;omega
  have gain:=location48 data g0 g1 te pd ps pe (pay Pn) par node sharp41
- exact ⟨shared52 data ke ps pe pd (pay Pn) par bs.2 boost gain,
-  sourceParity53 gain pe par fact⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35
+ have gB:=sourceParity53 gain pe par fact
+ have up:=add54 data g0 g1 te pd ps (pay Pn) par sharp41
+ refine ⟨?_,gB⟩
+ unfold score
+ linarith only [gB,up]

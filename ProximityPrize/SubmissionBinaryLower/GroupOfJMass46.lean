@@ -32,7 +32,7 @@ structure Caps (H z y m:ℤ):Prop where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -175,12 +175,12 @@ private theorem short46 (f:Frame S 256 8192 a b p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem long46 (f:Frame S 256 8192 a b p)
   (lt:7808< S.U.natDegree)
-  (upper:8*S.U.natDegree < 65536+64*S.e.natDegree)
+  (upper:8*S.U.natDegree<65536+64*S.e.natDegree)
   (dt:S.U.natDegree=256*p.natDegree):
   Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
@@ -196,12 +196,12 @@ private theorem long46 (f:Frame S 256 8192 a b p)
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem cap64_46 (f:Frame S 256 8192 a b p)
-  (upper:8*S.U.natDegree < 65536+64*S.e.natDegree):
+  (upper:8*S.U.natDegree<65536+64*S.e.natDegree):
   S.U.natDegree≤8320∧Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  refine ⟨by omega,?_⟩
@@ -220,7 +220,7 @@ private theorem cap128_46 (f:Frame S 512 4096 a b p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem cap32_50 (f:Frame S 128 16384 a b p) (y:S.U.natDegree≤15744):
@@ -241,7 +241,7 @@ private theorem short50 (f:Frame S 256 8192 a b p)
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem long50 (f:Frame S 256 8192 a b p)
@@ -260,16 +260,16 @@ private theorem long50 (f:Frame S 256 8192 a b p)
   dsimp only at eq
   have hj:j.val=0∨j.val=1:=by omega
   have hj':j'.val=0∨j'.val=1:=by omega
-  rcases hj with hj|hj <;> rcases hj' with hj'|hj' <;>
-   simp only [hj,hj',zero_mul,one_mul] at eq <;> ext <;> dsimp only <;> omega
+  rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
+   simp only [hj,hj',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem cap64_50 (f:Frame S 256 8192 a b p)
-  (small:67*S.U.natDegree < 548864+16*(64*S.e.natDegree)):
+  (small:67*S.U.natDegree<548864+16*(64*S.e.natDegree)):
   S.U.natDegree≤8576∧Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  refine ⟨by omega,?_⟩
- by_cases upper:8*S.U.natDegree < 65536+64*S.e.natDegree
+ by_cases upper:8*S.U.natDegree<65536+64*S.e.natDegree
  ·exact (cap64_46 f upper).2
  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
  ·exact short50 f (by omega) dt
@@ -283,7 +283,7 @@ structure Caps46 (H z y m:ℤ):Prop extends Caps H z y m where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq46 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps46 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -347,6 +347,3 @@ theorem caps46 (A:NativeAlphaData s p q R T)
   obtain ⟨upper,cut⟩:=cap64_50 f (by omega)
   have:=bound _ (f.witness cut)
   exact .inl (by omega)
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end

@@ -29,4 +29,3 @@ theorem op_common_factor (g a κ J:K[X]):
  linear_combination two*(g^2*a^2*g.derivative*J.derivative+
   (g^2*a^2*hasseDeriv 2 g+g*a^2*g.derivative^2+
    2*g^2*a*a.derivative*g.derivative+κ*g^2*a^2*g.derivative)*J)
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle

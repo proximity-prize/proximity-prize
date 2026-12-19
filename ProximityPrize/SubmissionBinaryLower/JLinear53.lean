@@ -13,12 +13,12 @@ variable {F:Type} [Field F] [CharP F 2] {S:Source F} {D:ℕ} {p:F[X]}
   slope can be any element of the ambient field. -/
 section
 variable (η:BF64 →+* F)
-private def evalList (a:F) : List BF64 → F
+private def evalList (a:F):List BF64 → F
  | [] => 0
  | b::bs => η b+a*evalList a bs
-private def probe (a:F) (P:F[X]) : List (List BF64) → F
+private def probe (a:F) (P:F[X]):List (List BF64) → F
  | [] => 0
- | v::vs => readVec η 0 v P + a*probe a P vs
+ | v::vs => readVec η 0 v P+a*probe a P vs
 private theorem addProbe (a:F) (p q:F[X]) (W:List (List BF64)):
   probe η a (p+q) W=probe η a p W+probe η a q W:=by
  induction W with
@@ -58,13 +58,13 @@ private theorem readMonomial (n:ℕ) (v:List BF64) (i:ℕ):
     rw [←read_zero η (n+1) cs]
     apply read_agree
     intro j lo hi
-    have hlt:=Nat.pow_lt_pow_right (by decide : 1<(2:ℕ)) (show n+0<j by omega)
+    have hlt:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show n+0<j by omega)
     rw [coeff_zero]
     exact coeff_eq_zero_of_natDegree_lt (by rw [natDegree_X_pow];exact hlt)
    rw [h]
    simp [coeff_X_pow,atIndex]
   | succ i=>
-   have hlt:=Nat.pow_lt_pow_right (by decide : 1<(2:ℕ)) (show n<n+i.succ by omega)
+   have hlt:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show n<n+i.succ by omega)
    have z:(Polynomial.X^(2^(n+i.succ)):F[X]).coeff (2^n)=0:=by
     simp [coeff_X_pow,hlt.ne,hlt.ne']
    rw [z,show n+i.succ=n+1+i by omega,ih,mul_zero,zero_add]
@@ -205,14 +205,14 @@ private def chain (u v:F[X]) (a b c d e f g h i:F) :=
   C f*v^(2^0)+C g*v^(2^1)+C h*v^(2^2)+C i*v^(2^3)
 private theorem terminus {u v:F[X]} (du:u.natDegree≤1024) (dv:v.natDegree=2048)
   (a b c d f g h i:F) (eq:chain u v a b c d 0 f g h i=0):i=0:=by
- have su (j:ℕ) (le:j≤3) : (u^(2^j)).coeff 16384=0:=by
+ have su (j:ℕ) (le:j≤3):(u^(2^j)).coeff 16384=0:=by
   apply coeff_eq_zero_of_natDegree_lt
   rw [natDegree_pow]
-  interval_cases j <;> omega
- have sv (j:ℕ) (le:j≤2) : (v^(2^j)).coeff 16384=0:=by
+  interval_cases j<;>omega
+ have sv (j:ℕ) (le:j≤2):(v^(2^j)).coeff 16384=0:=by
   apply coeff_eq_zero_of_natDegree_lt
   rw [natDegree_pow,dv]
-  interval_cases j <;> decide
+  interval_cases j<;>decide
  have vn:v≠0:=by intro z;rw [z,natDegree_zero] at dv;omega
  have live:(v^(2^3)).coeff 16384≠0:=by
   rw [show 16384=(v^(2^3)).natDegree by rw [natDegree_pow,dv];decide]
@@ -230,7 +230,7 @@ private theorem independent (q:F[X]) (dq:q.natDegree≤1)
  let u:=linear η low8+q^1024
  let v:=linear η high8+q
  have step (a b c d e f g h i:F) (eq:chain u v a b c d e f g h i=0):
-   e=0 ∧ i=0 ∧ chain u v 0 (a^2) (b^2) (c^2) (d^2) 0 (f^2) (g^2) (h^2)=0:=by
+   e=0∧i=0∧chain u v 0 (a^2) (b^2) (c^2) (d^2) 0 (f^2) (g^2) (h^2)=0:=by
   have z:=congrArg (fun p:F[X]=>probe η (q.coeff 1) p rows53) eq
   have ez:e=0:=by
    simp only [chain,addProbe,scaleProbe,zeroProbe,u,v,
@@ -259,8 +259,8 @@ private theorem independent (q:F[X]) (dq:q.natDegree≤1)
  apply ne
  funext i
  rcases i with i|i
- ·fin_cases i <;> first | exact a0 | exact a1 | exact a2 | exact a3 | exact a4
- fin_cases i <;> first | exact b0 | exact b1 | exact b2 | exact b3
+ ·fin_cases i<;>first | exact a0 | exact a1 | exact a2 | exact a3 | exact a4
+ fin_cases i<;>first | exact b0 | exact b1 | exact b2 | exact b3
 theorem rank81sharp (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 64:=by
  obtain ⟨q,dq,dv,du,zv,zu⟩:=normalize f e0
@@ -288,7 +288,3 @@ theorem rank81sharp (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
     zero_pow (by positivity)]
  ·exact independent η q (dq.trans dp) up vp
  ·simp
-end
-end Affine53
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

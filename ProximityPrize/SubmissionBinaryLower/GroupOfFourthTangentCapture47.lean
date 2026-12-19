@@ -82,6 +82,3 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
-end
-end ProximityPrize.SubmissionBinaryLower.Tangent47
-end

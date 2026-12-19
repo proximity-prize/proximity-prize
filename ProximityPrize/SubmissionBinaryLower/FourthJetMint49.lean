@@ -12,17 +12,17 @@ set_option linter.unusedSectionVars false
 namespace Curve
 variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:9000≤ w)
   (m:Measure L) (f:Factors g m) [Infinite L]
-def Ink (g:Curve L) (n B w:ℕ):Prop:=
- ∃d:Deck L,5*d.cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤
+def Ink (g:Curve L) (n B w bon:ℕ):Prop:=
+ ∃d:Deck L,5*d.cost+9425^2*bon≤
   9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(9425*n*w)) ∧
   [0]∈d.keys∧d.wt [0]=9425*n+w ∧
   ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then w else 0) ∧
    d.count s.P+(if s.P.eval 0=0 then n else 0)≤ s.r+(if s.P.eval 0=0 then 1 else 0)
 include a p hw f in
-theorem ink (hn:g.h≠0):Ink g n B w:=
- ⟨boost p n w hw,boost_cost a p w hw hn m f,boost_key p w hw,boost_wt a p w hw,boost_earn a p w hw⟩
-theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m):
-  ∃d:Deck L,5*d.cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
+theorem ink (hn:g.h≠0) {bon:ℕ} (permit:Fit54 g n B bon):Ink g n B w bon:=
+ ⟨boost p n w hw,boost_cost a p w hw hn m f permit,boost_key p w hw,boost_wt a p w hw,boost_earn a p w hw⟩
+theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m) {bon:ℕ} (permit:Fit54 g 4 B bon):
+  ∃d:Deck L,5*d.cost+9425^2*bon≤9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
    5*(32831^2+2*(9425*4*32831))+5*(9425^2*9) ∧
    [0]∈d.keys∧d.wt [0]=70531 ∧
    ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then 42256 else 0) ∧
@@ -33,7 +33,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
  have old:[0]∈d.keys:=boost_key p _ _
  have val:d.wt [0]=70531:=boost_wt t p _ _
  refine ⟨d.overlay (twig U),?_,Finset.mem_union.mpr (Or.inl old),?_,?_⟩
- ·have u:=boost_cost t p 32831 (by decide) hn m f
+ ·have u:=boost_cost t p 32831 (by decide) hn m f permit
   unfold d at c ⊢
   omega
  ·simp [Deck.overlay,old,val,twig]
@@ -54,7 +54,7 @@ def Rate (d:Deck L) (n r e:ℕ):Prop:=
  9425^2*(4*r+45+31*(if n≤2 then 1 else 0))+5*(3997485086+3426426789*(if n=5 then 1 else 0))
 theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n≤3)
   (b:5*d.cost+9425^2*e≤9425^2*(4*r+25)+5*(42256^2+2*(9425*n*42256))):Rate d n r e:=by
- interval_cases n <;> norm_num [Rate] at * <;> omega
+ interval_cases n<;>norm_num [Rate] at *<;>omega
 theorem inkN4_eq (b q y r:ℕ) (v:q^2+8*b*q+5*b^2=y):
   b^2*(4*r+25)+5*(q^2+2*(b*4*q))+5*(b^2*9)=
   b^2*(4*r+45)+5*y:=by rw [←v];ring
@@ -80,8 +80,8 @@ theorem inkT (n t r:ℕ) (v:Prop) [Decidable v] (l:n≤3∨n=5)
   t+(if v then 2 else 0)≤ r+(if n≤2 then 4 else 0):=by
  split_ifs at *<;> omega
 theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (an:g.a≠0)
-  (rn:resultant g.f g.h 5 4≠0):
-  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b) ∧
+  (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (permit:Curve.Fit54 g n B bon):
+  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) ∧
    (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70531) ∧
    ∀s:g.Sect B,d.reward s.P=9425*s.r+(if s.P.eval 0=0 then (if n=5 then 52875 else 42256) else 0) ∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by
@@ -91,20 +91,20 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
  let p:=g.plant B hp
  by_cases e:n=4
  ·subst n
-  obtain ⟨d,c,k,w,j⟩:=ink4 a hp B hn m f
+  obtain ⟨d,c,k,w,j⟩:=ink4 a hp B hn m f permit
   refine ⟨d,?_,fun _ _=>⟨k,w⟩,?_⟩
   ·exact inkN4 d _ c
   intro s
   simpa using j s
  by_cases h:n=5
  ·subst n
-  obtain ⟨d,c,k,w,j⟩:=ink a p 52875 (by decide) m f hn
+  obtain ⟨d,c,k,w,j⟩:=ink a p 52875 (by decide) m f hn permit
   refine ⟨d,?_,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤4) l),?_⟩
   ·exact inkN5 d _ c
   intro s
   obtain ⟨v,u⟩:=j s
   exact ⟨v,inkT 5 _ _ _ (Or.inr rfl) u⟩
- obtain ⟨d,c,k,w,j⟩:=ink a p 42256 (by decide) m f hn
+ obtain ⟨d,c,k,w,j⟩:=ink a p 42256 (by decide) m f hn permit
  have top:=a.top
  refine ⟨d,?_,?_,?_⟩
  ·exact inkN0 d n _ (by omega) c
@@ -116,5 +116,3 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
  obtain ⟨v,u⟩:=j s
  rw [ite_eq_right h]
  exact ⟨v,inkT _ _ _ _ (Or.inl (by omega)) u⟩
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

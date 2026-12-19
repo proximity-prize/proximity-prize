@@ -47,4 +47,3 @@ theorem odd49 (U:Finset K) (card:7≤ U.card)
  unfold W₀ W₁ W₂ W₃
  simp only [map_pow]
  ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

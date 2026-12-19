@@ -109,4 +109,3 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
  ·change 2*(φ:ℚ)+7*ix+3≤2*(t:ℚ)
   have h:2*φ+7*ix+3≤2*t:=by omega
   exact_mod_cast h
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

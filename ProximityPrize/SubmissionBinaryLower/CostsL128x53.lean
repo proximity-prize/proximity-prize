@@ -1,154 +1,144 @@
-import ProximityPrize.SubmissionBinaryLower.Normal53
+import ProximityPrize.SubmissionBinaryLower.Faces53
 import ProximityPrize.SubmissionBinaryLower.RatesL128x53
-set_option Elab.async false
+
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
-set_option maxHeartbeats 9500000
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxHeartbeats 18000000
 set_option maxRecDepth 6200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 variable {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+
 theorem capsA128x53 (b:Base53 x z ee db dt du ix sl back) (c:Faces53 x db dt du ix back)
-  (ri:wall1RowI x) (le:lossE x)
-  (w:Witness53 .a 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0) : False:=by
- unfold wall1RowI qDegree uDegree yDegree at ri
- unfold lossE at le
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- have mn:=band.mn
- norm_num at mn
- have pay0:=prices ⟨2071273835,1244155143,-1174045173,447735102,528473932,-926852197,-75616745,0,443436196,963454923,5213894,90370425,-486967814,147812216,29359451,0,24635345⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateA128_0x53⟩⟩
- norm_num [Line53.total] at pay0
- have pay1:=prices ⟨1566460244,1245996797,-1175701305,450366258,527237695,-977603653,-68814456,0,445685194,0,5275624,61492706,-488658553,148706024,29610415,0,24784313⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateA128_1x53⟩⟩
- norm_num [Line53.total] at pay1
- simp only [Fee53] at fee
- rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
- ·linarith only [b.n3,b.p9,b.p10,b.p14,b.p15,b.p16,b.un,b.r0,b.r3,b.r4,ri,band.cap,jj,pay0,c.f1,c.f21,c.f24,c.f25,c.f26,b.r6,cc0,xx0,fee]
- ·linarith only [b.n3,b.p9,b.p10,b.p14,b.p15,b.p16,b.un,b.r0,b.r3,b.r4,ri,ab,jj,pay0,c.f1,c.f21,c.f24,c.f25,c.f26,b.r6,cc0,band.xx,fee]
- ·linarith only [b.n3,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r3,b.r4,ri,mn,ab,jj,pay0,c.f1,c.f21,c.f24,c.f25,c.f26,b.r6,band.cc,band.xx,fee]
- ·linarith only [b.n3,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r3,b.r4,ri,mn,hi,jj,pay0,c.f1,c.f21,c.f24,c.f25,c.f26,b.r6,band.cc,band.xx,fee]
- ·linarith only [b.n3,b.p9,b.p10,b.p14,b.p15,b.p16,b.un,b.r0,b.r3,b.r4,ri,lo,jj,pay0,c.f1,c.f21,c.f24,c.f25,c.f26,b.r6,band.cc,band.xx,fee]
- ·linarith only [b.hz,b.n0,b.p9,b.p10,b.p15,b.p16,b.s,b.cor,b.op2,b.tn,b.un,b.r0,b.r3,b.r4,mn,lo,pay1,c.f1,c.f21,b.r6,band.cc,band.xx,fee]
+    (ri:wall1RowI x) (le:lossE x)
+    (w:Witness53 .a 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0):False:=by
+  unfold wall1RowI qDegree uDegree yDegree at ri
+  unfold lossE at le
+  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have mn:=band.mn
+  norm_num at mn
+  have pay0:=prices ⟨2085093439,1251714664,-1180657238,444277021,537459039,-495875492,-55707155,0,332202997,39773964,5259100,94630879,-510882500,159457589,28059764,0,26576240⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateA128_0x53⟩⟩
+  norm_num [Line53.total] at pay0
+  simp only [Fee53] at fee
+  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p14,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,band.cap,ab,pay0,b.r6,c.f9,c.f10,c.f17,cc0,xx0,fee]
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p14,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,ab,jj,pay0,b.r6,c.f9,c.f10,c.f17,cc0,band.xx,fee]
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,mn,ab,jj,pay0,b.r6,c.f9,c.f10,c.f17,band.cc,band.xx,fee]
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,mn,lo,jj,pay0,b.r6,c.f9,c.f10,c.f17,band.cc,band.xx,fee]
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,mn,lo,jj,pay0,b.r6,c.f9,c.f10,c.f17,band.cc,band.xx,fee]
+  · linarith only [b.n0,b.p8,b.p9,b.p10,b.p13,b.p15,b.p16,b.p17,b.s,b.cor,b.tn,b.un,b.ixn,band.cap,mn,lo,pay0,b.r6,c.f9,c.f10,c.f17,band.cc,band.xx,fee]
+
 theorem capsE128x53 (b:Base53 x z ee db dt du ix sl back) (c:Faces53 x db dt du ix back)
-  (ri:wall1RowIII x) (le:lossEven72 x)
-  (w:Witness53 .even 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)) : False:=by
- simp only [wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- have mn:=band.mn
- norm_num at mn
- have pay0:=prices ⟨2284822891,1133075936,-1284353782,603551574,464508378,-785074643,-615821580,4910424,163583508,1303790779,5308316,0,150,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_left rfl];exact ⟨by decide,rfl,rfl,rateE128_0x53⟩⟩
- norm_num [Line53.total] at pay0
- have pay1:=prices ⟨2213644639,1367147413,-1287463454,591422471,479224271,-802855994,-613119344,0,153890457,0,5306849,7337683,2528524,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_left rfl];exact ⟨by decide,rfl,rfl,rateE128_1x53⟩⟩
- norm_num [Line53.total] at pay1
- rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
- ·linarith only [b.hz,b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,ri,band.cap,ab,pay0,c.f9,c.f15,b.r7,cc0]
- ·linarith only [b.hz,b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,ri,ab,jj,pay0,c.f9,c.f15,b.r7,cc0]
- ·linarith only [b.hz,b.n1,b.n3,b.p13,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,ri,mn,ab,jj,pay0,c.f9,c.f15,b.r7,band.cc]
- ·linarith only [b.hz,b.n1,b.n3,b.p13,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,ri,mn,hi,jj,pay0,c.f9,c.f15,b.r7,band.cc]
- ·linarith only [b.hz,b.n1,b.n3,b.p13,b.p14,b.p16,b.p17,b.op1,b.dn,b.tn,b.un,b.sn,b.ha,b.r0,b.r4,ri,hi,jj,pay0,c.f9,c.f15,b.r7,band.cc]
- ·linarith only [b.n3,b.p9,b.p13,b.p16,b.p17,b.un,b.sn,b.ha,b.r0,ri,le,mn,lo,pay1,c.f1,c.f9,c.f24,c.f26,b.r6,b.r7,band.cc]
+    (ri:wall1RowIII x) (le:lossEven72 x)
+    (w:Witness53 .even 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):False:=by
+  simp only [wall1RowIII,lossEven72,qDegree,uDegree,yDegree] at ri le
+  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have mn:=band.mn
+  norm_num at mn
+  have pay0:=prices ⟨2192372159,1219824145,-1269320163,582142924,473398132,-782019350,-610158686,0,356336023,1161471140,5303556,29349529,150,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_left rfl];exact ⟨by decide,rfl,rfl,rateE128_0x53⟩⟩
+  norm_num [Line53.total] at pay0
+  have pay1:=prices ⟨2909306177,1744409073,-1634931580,737335688,622643580,-1126827830,-778301605,19541303,199178329,0,5329838,361349759,610816,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_left rfl];exact ⟨by decide,rfl,rfl,rateE128_1x53⟩⟩
+  norm_num [Line53.total] at pay1
+  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+  · linarith only [b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.un,b.ht,b.ixn,ri,band.cap,jj,pay0,b.r6,b.r7,c.f8,c.f9,cc0]
+  · linarith only [b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.un,b.ht,b.ixn,ri,ab,jj,pay0,b.r6,b.r7,c.f8,c.f9,cc0]
+  · linarith only [b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.un,b.ht,b.ixn,ri,mn,ab,jj,pay0,b.r6,b.r7,c.f8,c.f9,band.cc]
+  · linarith only [b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.op1,b.dn,b.un,b.ht,b.ixn,ri,mn,hi,jj,pay0,b.r6,b.r7,c.f8,c.f9,band.cc]
+  · linarith only [b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p14,b.p16,b.op1,b.dn,b.un,b.ht,b.ixn,ri,lo,jj,pay0,b.r6,b.r7,c.f8,c.f9,band.cc]
+  · linarith only [b.n0,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.op1,b.dn,b.un,b.ht,b.ixn,ri,le,mn,lo,pay1,b.r6,b.r7,c.f9,band.cc]
+
 theorem capsF128x53 (b:Base53 x z ee db dt du ix sl back) (c:Faces53 x db dt du ix back)
-  (ri:wall1RowI x) (le:lossE x)
-  (w:Witness53 .f 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0) : False:=by
- unfold wall1RowI qDegree uDegree yDegree at ri
- unfold lossE at le
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- have mn:=band.mn
- norm_num at mn
- have pay0:=prices ⟨2065526516,1088301402,-1161089403,405781365,559638037,-918370446,-144405708,0,253792176,1125760162,5277887,80601904,-411865909,67716748,29757234,0,9761238⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateF128_0x53⟩⟩
- norm_num [Line53.total] at pay0
- have pay1:=prices ⟨2060633617,1234167245,-1164746505,401115333,567383442,-968498475,-146306652,0,248093640,0,5213281,53468091,-404606380,150,29966491,0,9586391⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateF128_1x53⟩⟩
- norm_num [Line53.total] at pay1
- simp only [Fee53] at fee
- rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
- ·rw [max_eq_left cut] at fee
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·linarith only [b.n3,b.p9,b.p14,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,band.cap,ab,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p9,b.p14,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,ab,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,mn,ab,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,mn,hi,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p14,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,hi,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.p9,b.p15,b.p16,b.s,b.op2,b.un,b.sn,b.ht,b.ha,b.r0,b.r3,b.r4,mn,lo,pay1,c.f1,c.f9,c.f21,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
- ·rw [max_eq_right cut] at fee
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.un,b.r3,b.r4,ri,mn,cut,band.cap,ab,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.un,b.r3,b.r4,ri,cut,ab,jj,zz,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.un,b.r3,b.r4,ri,mn,cut,ab,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.un,b.r3,b.r4,ri,mn,cut,hi,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p14,b.p15,b.un,b.r3,b.r4,ri,cut,lo,jj,pay0,c.f1,c.f13,c.f21,c.f22,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.p9,b.p10,b.p15,b.s,b.op2,b.un,b.ht,b.r3,b.r4,mn,cut,lo,pay1,c.f1,c.f9,c.f21,c.f24,c.f26,band.cc,band.xx,fee]
+    (ri:wall1RowI x) (le:lossE x)
+    (w:Witness53 .f 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0):False:=by
+  unfold wall1RowI qDegree uDegree yDegree at ri
+  unfold lossE at le
+  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have mn:=band.mn
+  norm_num at mn
+  have pay0:=prices ⟨2069327552,1236537097,-1166670089,395786405,574300722,-390418128,-133341019,0,187553237,22455354,5260356,41350709,-426472632,150,28471014,0,10419625⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateF128_0x53⟩⟩
+  norm_num [Line53.total] at pay0
+  simp only [Fee53] at fee
+  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
+  · rw [max_eq_left cut] at fee
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.short39,b.tight42,b.op3,b.bn,b.dn,b.tn,b.un,b.ixn,band.cap,ab,pay0,b.r6,c.f10,c.f18,cc0,xx0,fee]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.short39,b.tight42,b.op3,b.bn,b.dn,b.tn,b.un,b.ixn,ab,jj,pay0,b.r6,c.f10,c.f18,cc0,band.xx,fee]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p15,b.p16,b.short39,b.tight42,b.op3,b.bn,b.dn,b.tn,b.un,b.ixn,mn,ab,jj,pay0,b.r6,c.f10,c.f18,band.cc,band.xx,fee]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p15,b.p16,b.short39,b.tight42,b.op3,b.bn,b.dn,b.tn,b.un,b.ixn,mn,lo,jj,pay0,b.r6,c.f10,c.f18,band.cc,band.xx,fee]
+    · linarith only [b.p9,b.p10,b.p13,b.p14,b.p15,b.p16,b.short39,b.bn,b.dn,b.tn,b.un,b.ixn,lo,jj,pay0,b.r6,c.f5,c.f10,band.cc,band.xx,fee,b.n0,b.n1,b.n3,b.hz,b.p8,b.p11,b.p12,b.p17,b.odd,b.s,b.tight42,b.cor,b.op3,b.op2,b.op1,b.en,b.tail,b.sn,b.si,b.ht,b.ha,b.hb,b.hm,b.r0,b.r1,b.r2,b.r3,b.r4,b.r5,b.r7,ri,le,band.cap,mn,band.zn]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p15,b.p16,b.short39,b.tight42,b.op3,b.bn,b.dn,b.tn,b.un,b.ixn,mn,band.cap,lo,pay0,b.r6,c.f10,c.f18,band.cc,band.xx,fee]
+  · rw [max_eq_right cut] at fee
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.s,b.op3,b.bn,b.dn,b.tn,b.un,b.r0,cut,band.cap,ab,pay0,c.f5,c.f10,cc0,xx0,fee]
+    · linarith only [b.p8,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.short39,b.bn,b.dn,b.tn,b.un,b.r0,cut,ab,jj,pay0,c.f5,c.f10,cc0,band.xx,fee,b.n0,b.n1,b.n3,b.hz,b.p12,b.p17,b.odd,b.s,b.tight42,b.cor,b.op3,b.op2,b.op1,b.en,b.tail,b.sn,b.si,b.ht,b.ha,b.hb,b.hm,b.ixn,b.r1,b.r2,b.r3,b.r4,b.r5,b.r6,b.r7,ri,le,band.cap,mn,band.zn]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.s,b.op3,b.bn,b.dn,b.tn,b.un,b.r0,mn,cut,ab,jj,pay0,c.f5,c.f10,band.cc,band.xx,fee]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.s,b.op3,b.bn,b.dn,b.tn,b.un,b.r0,mn,cut,lo,jj,pay0,c.f5,c.f10,band.cc,band.xx,fee]
+    · linarith only [b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.short39,b.bn,b.dn,b.tn,b.un,mn,cut,lo,jj,pay0,c.f5,c.f10,band.cc,band.xx,fee,b.n0,b.n1,b.n3,b.hz,b.p12,b.p14,b.p17,b.odd,b.s,b.tight42,b.cor,b.op3,b.op2,b.op1,b.en,b.tail,b.sn,b.si,b.ht,b.ha,b.hb,b.hm,b.ixn,b.r0,b.r1,b.r2,b.r3,b.r4,b.r5,b.r6,b.r7,ri,le,band.cap,band.zn]
+    · linarith only [b.hz,b.p8,b.p9,b.p10,b.p11,b.p13,b.p15,b.p16,b.s,b.op3,b.bn,b.dn,b.tn,b.un,mn,cut,band.cap,lo,pay0,c.f5,c.f10,band.cc,band.xx,fee,b.n0,b.n1,b.n3,b.p12,b.p14,b.p17,b.odd,b.short39,b.tight42,b.cor,b.op2,b.op1,b.en,b.tail,b.sn,b.si,b.ht,b.ha,b.hb,b.hm,b.ixn,b.r0,b.r1,b.r2,b.r3,b.r4,b.r5,b.r6,b.r7,ri,le,band.zn]
+
 theorem capsG128x53 (b:Base53 x z ee db dt du ix sl back) (c:Faces53 x db dt du ix back)
-  (rg:Regular53 x db dt du ix back) (ri:wall1RowI x) (le:lossE x)
-  (guards:Guard53 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6))
-  (w:Witness53 .g 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0) : False:=by
- unfold wall1RowI qDegree uDegree yDegree at ri
- unfold lossE at le
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- have mn:=band.mn
- norm_num at mn
- have pay0:=prices ⟨1350138787,1120761610,-1136390447,383073899,561777638,535896525,-241165989,0,50000000000,586242490,5324467,42299312,-303596048,150,30033604,752972,20133653⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_0x53⟩⟩
- norm_num [Line53.total] at pay0
- have pay1:=prices ⟨1020757203,892756351,-1132938865,380776139,561199349,-598622677,-240164799,0,50000000000,2101356502,5329838,19848138,-303079279,150,29934278,144619,20323163⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_1x53⟩⟩
- norm_num [Line53.total] at pay1
- have pay2:=prices ⟨928645093,893920016,-1132533605,381794686,559843299,-423217307,-240309917,0,50000000000,1742742845,5329838,17362689,-302595512,150,29944793,861353,20025827⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_2x53⟩⟩
- norm_num [Line53.total] at pay2
- have pay3:=prices ⟨2025169714,889532174,-1127010126,381003063,555507683,-936510446,-236715629,0,40100355,2032980620,5272307,35932834,-303019516,150,30614149,798457,19796412⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_3x53⟩⟩
- norm_num [Line53.total] at pay3
- have pay4:=prices ⟨2018595264,968316083,-1126969504,386381435,550622738,-937003873,-234478023,0,20726362,1141845141,5220881,22177621,-304824237,150,31806152,2766633,18811099⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_4x53⟩⟩
- norm_num [Line53.total] at pay4
- have pay5:=prices ⟨360276978,1500,-30726,-8437,24176,-15438,-8587,0,1933,0,19549,7945,271,150,0,0,0⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_5x53⟩⟩
- norm_num [Line53.total] at pay5
- simp only [Fee53] at fee
- rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
- ·rw [max_eq_left cut] at fee
-  have guard:=(guards.2.2 rfl).1 cut
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·rcases rg.tiny with alt|⟨alt,hot128⟩
-   ·linarith only [b.n0,b.p9,b.p15,b.p16,b.s,b.tight42,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,mn,band.cap,ab,pay1,alt.f4,c.f1,c.f9,c.f24,b.r6,cc0,xx0,fee]
-   ·linarith only [b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.un,b.r0,ri,mn,band.cap,ab,pay0,alt.f4,c.f13,c.f21,hot128,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.op1,b.un,b.ht,b.r0,ab,jj,zz,pay3,c.f13,c.f21,c.f25,c.f26,rg.h128,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,mn,ab,jj,pay3,c.f1,c.f13,c.f21,c.f22,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,mn,lo,jj,pay4,c.f0,c.f13,c.f15,c.f25,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p14,b.p15,b.p16,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,ri,lo,jj,pay4,c.f0,c.f13,c.f15,c.f25,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.p9,b.p15,b.p16,b.tight42,b.bn,b.un,b.sn,b.ha,b.r0,b.r3,b.r4,mn,guard,lo,pay5,c.f0,c.f1,c.f9,c.f24,b.r6,band.cc,band.xx,fee]
- ·rw [max_eq_right cut] at fee
-  have guard:=(guards.2.2 rfl).2 cut
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·rcases rg.tiny with alt|⟨alt,hot128⟩
-   ·linarith only [b.n0,b.p9,b.p10,b.p15,b.s,b.tight42,b.un,b.r3,b.r4,mn,cut,band.cap,ab,pay2,alt.f4,c.f1,c.f9,c.f24,cc0,xx0,fee]
-   ·linarith only [b.n0,b.n3,b.p8,b.p9,b.p15,b.bn,b.un,b.r0,b.r3,b.r4,ri,mn,band.cap,ab,pay0,alt.f4,alt.f13,c.f0,c.f1,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.tn,b.un,b.r3,b.r4,ri,ab,jj,zz,pay3,c.f0,c.f13,c.f21,c.f25,c.f26,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.tn,b.un,b.r3,b.r4,ri,mn,ab,jj,pay3,c.f0,c.f13,c.f21,c.f25,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p15,b.un,b.r3,b.r4,ri,mn,cut,lo,jj,pay4,c.f0,c.f13,c.f15,c.f25,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p9,b.p10,b.p14,b.p15,b.un,b.r3,b.r4,ri,cut,lo,jj,pay4,c.f0,c.f13,c.f15,c.f25,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.p9,b.p10,b.p15,b.tight42,b.bn,b.un,b.r3,b.r4,mn,cut,guard,lo,pay5,c.f0,c.f1,c.f9,c.f24,band.cc,band.xx,fee]
+    (ri:wall1RowI x) (le:lossE x)
+    (guards:Guard53 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6))
+    (w:Witness53 .g 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0):False:=by
+  unfold wall1RowI qDegree uDegree yDegree at ri
+  unfold lossE at le
+  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have mn:=band.mn
+  norm_num at mn
+  have pay0:=prices ⟨2024179120,917700063,-1132621171,371695222,570036286,-840468933,-237118918,0,24213590,1031359046,5215385,74676388,-307079392,26838108,30138412,2794443,19793619⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_0x53⟩⟩
+  norm_num [Line53.total] at pay0
+  have pay1:=prices ⟨2061841860,1030921680,-1164979561,386871212,581819473,-968690385,-240987809,0,19512327,0,5220818,111141778,-311161270,150,30181957,3639084,20116651⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateG128_1x53⟩⟩
+  norm_num [Line53.total] at pay1
+  simp only [Fee53] at fee
+  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
+  · rw [max_eq_left cut] at fee
+    have guard:=(guards.2.2 rfl).1 cut
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.p9,b.p13,b.p15,b.p16,b.s,b.tight42,b.op3,b.dn,b.un,b.ht,b.ixn,mn,band.cap,jj,pay0,b.r6,b.r7,c.f2,c.f5,c.f10,c.f14,c.f18,cc0,xx0,fee]
+    · linarith only [b.p9,b.p13,b.p15,b.p16,b.s,b.tight42,b.op3,b.dn,b.un,b.ht,b.ixn,ab,jj,zz,pay0,b.r6,b.r7,c.f2,c.f5,c.f10,c.f14,c.f18,cc0,band.xx,fee]
+    · linarith only [b.p9,b.p10,b.p13,b.p15,b.p16,b.tight42,b.op3,b.bn,b.dn,b.un,b.ht,b.ixn,mn,ab,jj,pay0,b.r6,b.r7,c.f2,c.f5,c.f14,c.f18,band.cc,band.xx,fee]
+    · linarith only [b.p9,b.p13,b.p15,b.p16,b.s,b.tight42,b.bn,b.dn,b.un,b.ixn,mn,hi,jj,pay0,b.r6,b.r7,c.f2,c.f5,c.f10,c.f14,c.f18,band.cc,band.xx,fee]
+    · linarith only [b.p9,b.p10,b.p14,b.p15,b.p16,b.s,b.tight42,b.bn,b.dn,b.un,b.ixn,hi,jj,pay0,b.r6,c.f7,c.f10,c.f14,c.f15,c.f18,band.cc,band.xx,fee]
+    · linarith only [b.p9,b.p13,b.p15,b.p16,b.s,b.op1,b.dn,b.un,b.ht,b.ixn,mn,guard,lo,pay1,b.r6,b.r7,c.f0,c.f3,c.f7,c.f12,c.f14,band.cc,band.xx,fee]
+  · rw [max_eq_right cut] at fee
+    have guard:=(guards.2.2 rfl).2 cut
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.un,ri,mn,band.cap,jj,pay0,c.f6,c.f7,c.f14,c.f15,cc0,xx0,fee]
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.un,ri,ab,jj,zz,pay0,c.f1,c.f6,c.f14,c.f15,cc0,band.xx,fee]
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.un,ri,mn,ab,jj,pay0,c.f1,c.f4,c.f6,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.un,ri,mn,hi,jj,pay0,c.f1,c.f6,c.f14,c.f15,band.cc,band.xx,fee]
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.bn,b.dn,b.un,ri,lo,jj,pay0,c.f0,c.f1,c.f4,c.f6,band.cc,band.xx,fee]
+    · linarith only [b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.bn,b.dn,b.un,ri,mn,lo,pay1,c.f0,c.f1,c.f4,c.f14,band.cc,band.xx,fee]
+
 theorem capsP128x53 (b:Base53 x z ee db dt du ix sl back) (c:Faces53 x db dt du ix back)
-  (ri:wall1RowI x) (le:lossE x)
-  (w:Witness53 .p 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0) : False:=by
- unfold wall1RowI qDegree uDegree yDegree at ri
- unfold lossE at le
- obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
- have mn:=band.mn
- norm_num at mn
- have pay0:=prices ⟨2097950738,1046983742,-1193415175,459975824,532362722,-992338246,-319441981,0,61393187,1490354941,5246515,106266769,-252620237,303745880,9279764,28060958,21886411⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateP128_0x53⟩⟩
- norm_num [Line53.total] at pay0
- have pay1:=prices ⟨2122803953,1163955695,-1214827333,465313780,544858849,-1010172329,-322426459,0,64857118,0,5249650,111751376,-250775109,42378688,10052931,27590665,22089494⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateP128_1x53⟩⟩
- norm_num [Line53.total] at pay1
- simp only [Fee53] at fee
- rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
- ·rw [max_eq_left cut] at fee
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r4,ri,mn,band.cap,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r4,ri,ab,jj,zz,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r4,ri,mn,ab,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r4,ri,mn,hi,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.un,b.r0,b.r4,ri,hi,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.un,b.r0,b.r4,ri,lo,pay1,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
- ·rw [max_eq_right cut] at fee
-  rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.un,b.r0,b.r4,ri,mn,cut,band.cap,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,cc0,xx0,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.un,b.r0,b.r4,ri,cut,ab,jj,zz,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,cc0,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.un,b.r0,b.r4,ri,mn,ab,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,b.r6,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.un,b.r0,b.r4,ri,mn,cut,hi,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.un,b.r0,b.r4,ri,cut,lo,jj,pay0,c.f1,c.f9,c.f15,c.f24,c.f26,band.cc,band.xx,fee]
-  ·linarith only [b.n3,b.p8,b.p9,b.p10,b.p15,b.un,b.r0,b.r4,ri,mn,cut,lo,pay1,c.f1,c.f9,c.f15,c.f24,c.f26,band.cc,band.xx,fee]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+    (ri:wall1RowI x) (le:lossE x)
+    (w:Witness53 .p 128 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) 0):False:=by
+  unfold wall1RowI qDegree uDegree yDegree at ri
+  unfold lossE at le
+  obtain ⟨joint,cr,xr,sr,band,fee,prices⟩:=w
+  have mn:=band.mn
+  norm_num at mn
+  have pay0:=prices ⟨2022193747,850143970,-1128888412,409866178,528736071,-790455263,-299977050,0,60008243,1060733462,5231680,36782722,-242041502,204146854,7119993,21911449,24637890⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateP128_0x53⟩⟩
+  norm_num [Line53.total] at pay0
+  have pay1:=prices ⟨2018055242,840880110,-1125431857,410660078,525063535,-935723312,-290306133,0,61181145,0,5230271,35351231,-242863463,18145871,9097082,19463516,25289268⟩ ⟨by decide,by decide,by decide,by rw [ite_eq_right (by decide)];exact ⟨rfl,rateP128_1x53⟩⟩
+  norm_num [Line53.total] at pay1
+  simp only [Fee53] at fee
+  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
+  · rw [max_eq_left cut] at fee
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,band.cap,jj,pay0,b.r6,b.r7,c.f7,c.f8,c.f11,c.f14,cc0,xx0,fee]
+    · linarith only [b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,ab,jj,zz,pay0,b.r6,b.r7,c.f7,c.f8,c.f11,c.f14,cc0,band.xx,fee]
+    · linarith only [b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,ab,jj,pay0,b.r6,b.r7,c.f7,c.f8,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n1,b.n3,b.p9,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,hi,jj,pay0,b.r6,b.r7,c.f7,c.f8,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n1,b.n3,b.p8,b.p9,b.p13,b.p14,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,hi,jj,pay0,b.r6,c.f7,c.f8,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p9,b.p10,b.p14,b.p15,b.p16,b.dn,b.un,b.ixn,ri,lo,pay1,b.r6,c.f6,c.f11,c.f18,band.cc,band.xx,fee]
+  · rw [max_eq_right cut] at fee
+    rcases band.p128 rfl with ⟨ab,jj,zz,cc0,xx0⟩|⟨ab,jj,zz,cc0⟩|⟨ab,jj⟩|⟨lo,hi,jj⟩|⟨lo,hi,jj,zz⟩|lo
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p10,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,band.cap,jj,pay0,b.r7,c.f6,c.f11,c.f14,cc0,xx0,fee]
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p10,b.p15,b.p17,b.dn,b.un,ri,cut,ab,jj,zz,pay0,c.f6,c.f11,c.f14,cc0,band.xx,fee]
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p10,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,ab,jj,pay0,b.r7,c.f6,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p10,b.p13,b.p15,b.p16,b.p17,b.dn,b.un,b.ixn,ri,mn,hi,jj,pay0,b.r7,c.f6,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n1,b.n3,b.p8,b.p11,b.p14,b.p15,b.dn,b.un,ri,cut,lo,jj,pay0,c.f0,c.f6,c.f7,c.f11,c.f14,band.cc,band.xx,fee]
+    · linarith only [b.n0,b.n1,b.n3,b.p8,b.p10,b.p15,b.p17,b.dn,b.un,ri,mn,cut,lo,pay1,c.f6,c.f11,c.f14,band.cc,band.xx,fee]

@@ -68,6 +68,3 @@ theorem transport (Q:BiPoly K) (A B R P:K[X]) (J n:ℕ) (qd:Q.natDegree≤ J)
  have e:=H k
  rw [scale_coeff _ _ _ _ cap] at e
  exact cop.pow.dvd_of_dvd_mul_right e
-end Mandatory
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -190,7 +190,7 @@ variable {W T:ℕ}
 theorem coeff_h (ct:ChartNative47 D) (j:ℕ):
   ((curve D W T).h).coeff (2*j)=top D W T j:=by
   by_cases bj:j≤2
-  ·interval_cases j <;> simp [curve,Curve.h,coeff_C]
+  ·interval_cases j<;>simp [curve,Curve.h,coeff_C]
   ·have k:(h D).natDegree<2*j:=by have:=ct.hc;omega
    simp [Curve.h,coeff_C,top,coeff_eq_zero_of_natDegree_lt k,
     show j≠0 by omega,show j≠1 by omega,show 2*j≠4 by omega]
@@ -201,7 +201,7 @@ theorem coeff_f (ct:ChartNative47 D) (j:ℕ):
   ((curve D W T).f).coeff (2*j)=bot D W T j ∧
   ((curve D W T).f).coeff (2*j+1)=(top D W T j).derivative:=by
   by_cases bj:j≤2
-  ·interval_cases j <;> simp [curve,Curve.f,coeff_C]
+  ·interval_cases j<;>simp [curve,Curve.f,coeff_C]
   ·have k:(h D).natDegree<2*j:=by have:=ct.hc;omega
    have r:(f D).natDegree<2*j:=by have:=ct.fc;omega
    rw [top,bot,coeff_eq_zero_of_natDegree_lt r,coeff_eq_zero_of_natDegree_lt k,
@@ -342,6 +342,3 @@ open Jet49
 namespace Mirror51
 end Mirror51
 open Mirror51
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end

@@ -54,7 +54,7 @@ private theorem rational_quartic_companion {F:Type*} [Field F] [CharP F 2] [Perf
   rw [e,rationalDerivative_add,rationalDerivative_add,rationalDerivative_mul (a*b) _,
    rationalDerivative_mul (b^2) _,rationalDerivative_fourth,rationalDerivative_square,
    rationalDerivative_square,qd,rd,mul_zero,zero_mul,mul_zero,add_zero,zero_add,
-   add_pow_char _ _ 2,mul_pow,←pow_mul] <;> ring
+   add_pow_char _ _ 2,mul_pow,←pow_mul]<;>ring
  have e₂:rationalDerivative (b*H)=(M^2*(O*R^2+q*T^2))^2:=by
   have e:b*H=M^4*f*R^4+M^5*f*T^4:=by
    unfold H
@@ -159,4 +159,3 @@ theorem native_shifted_main_polar_relation {D:KerD45Data} (S:KerD45Syzygy D)
  change nativeDeterminantValue p q r=b+qM*rationalOdd (nativeBetaCoefficient D)*R^2+qM^2*T^2 at k
  rw [bQ,k]
  linear_combination -b*CharTwo.two_eq_zero (R:=E)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -73,7 +73,7 @@ theorem f_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
   ((E.lift.mul (sz.pow 4)).down (by omega))).add
   ((A.deriv.lift.mul (sz.pow 5)).down (by omega))
 theorem head_exact {n:ℕ} (fit:s.P.eval 0=0)
-  (ex:¬OrdinaryOrder g.f (n+1) ∨ ¬OrdinaryOrder g.h (n+1)):s.m 0≤ n:=by
+  (ex:¬OrdinaryOrder g.f (n+1)∨¬OrdinaryOrder g.h (n+1)):s.m 0≤ n:=by
  by_contra! h
  have en:s.m 0=s.M 1:=by simp [m]
  let Z':BiPoly L:=C (X:L[X])*X
@@ -86,6 +86,3 @@ theorem head_exact {n:ℕ} (fit:s.P.eval 0=0)
  rw [e] at hh ff
  exact ex.elim (fun h=>h ((bcut.offset g.f r _).mp ff).ord)
   (fun h=>h ((bcut.offset g.h r _).mp hh).ord)
-end Curve.Sect
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

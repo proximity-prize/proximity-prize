@@ -94,27 +94,27 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   (diag:∀i∈S,D≤ Sphere47.gram T f i i)
   (top:∀i∈S,Sphere47.gram Q f i i≤M)
   (pair:∀i∈S,∀j∈S,i≠j→ Sphere47.gram Q f i j≤ s) :
-  S.card≤ B := by
- let c (i:I) := Real.sqrt ((D:ℝ)/(Sphere47.gram T f i i:ℝ))
+  S.card≤ B:=by
+ let c (i:I):=Real.sqrt ((D:ℝ)/(Sphere47.gram T f i i:ℝ))
  let p (i:I) (j:J):=c i*(f i j:ℝ)/100000
- have pos (i:I) (hi:i∈S) : 0<(Sphere47.gram T f i i:ℝ) := by
+ have pos (i:I) (hi:i∈S):0<(Sphere47.gram T f i i:ℝ):=by
   have d:0<(D:ℝ):=by linarith only [hl.1]
-  have b : (D:ℝ)≤(Sphere47.gram T f i i:ℝ):=by exact_mod_cast diag i hi
+  have b:(D:ℝ)≤(Sphere47.gram T f i i:ℝ):=by exact_mod_cast diag i hi
   linarith
- have le (i:I) (hi:i∈S): c i≤1 := by
+ have le (i:I) (hi:i∈S): c i≤1:=by
   apply Real.sqrt_le_one.mpr
   rw [div_le_iff₀ (pos i hi),one_mul]
   exact_mod_cast diag i hi
  have nonneg (i:I):0≤ c i:=Real.sqrt_nonneg _
  have eq (R:Finset J) (i j:I) :
-   dot R p i j=c i*c j*(Sphere47.gram R f i j:ℝ)/10000000000 := by
+   dot R p i j=c i*c j*(Sphere47.gram R f i j:ℝ)/10000000000:=by
   unfold dot p Sphere47.gram
   push_cast
   rw [Finset.mul_sum,Finset.sum_div]
   exact Finset.sum_congr rfl fun k _=>by ring
  have scaled (x m:ℝ) (i j:I) (hi:i∈S) (hj:j∈S) (mn:0≤ m)
-   (xm:x≤ m*10000000000) : c i*c j*x/10000000000≤ m := by
-  rw [div_le_iff₀ (by norm_num : (0:ℝ)<10000000000)]
+   (xm:x≤ m*10000000000):c i*c j*x/10000000000≤ m:=by
+  rw [div_le_iff₀ (by norm_num:(0:ℝ)<10000000000)]
   exact (mul_le_mul_of_nonneg_left xm (mul_nonneg (nonneg i) (nonneg j))).trans
    (mul_le_of_le_one_left (by positivity)
     ((mul_le_of_le_one_left (nonneg j) (le i hi)).trans (le j hj)))
@@ -128,13 +128,10 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
  ·intro i hi
   rw [eq]
   apply scaled _ _ _ _ hi hi hl.2.2.1
-  rw [div_mul_cancel₀ _ (by norm_num : (10000000000:ℝ)≠0)]
+  rw [div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
   exact_mod_cast top i hi
  ·intro i hi j hj ne
   rw [eq]
   apply scaled _ _ _ _ hi hj hl.2.1
-  rw [div_mul_cancel₀ _ (by norm_num : (10000000000:ℝ)≠0)]
+  rw [div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
   exact_mod_cast pair i hi j hj ne
-end
-end Sphere51
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix

@@ -71,7 +71,7 @@ theorem quartic_lower (q:ℕ) (f:CP) (hd:(f.coeff 1).natDegree=4):
 theorem cofactor_cap (q T:ℕ) {f g:CP} (hf:f≠0) (hg:g≠0)
   (h:mixed q (f*g)≤T):mixed q g≤T-mixed q f:=by
  rw [mixed_mul q hf hg] at h;omega
-lemma coordinate_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0 < wY)
+lemma coordinate_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0<wY)
   (c:KerDIdx wY W s→Polynomial F)
   (hw:mixed dy (∑ e:KerDIdx wY W s,cC (c e)*kerDBasisPoly e.1)≤D):
   ∀ e:KerDIdx wY W s,c e≠0→(c e).natDegree+dy*(2*e.1.2.2.1+e.1.2.1+e.1.1)≤D:=by
@@ -93,7 +93,7 @@ lemma coordinate_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0 
    simp [h1,h2,h3,h4,he]
   have hle:=(mixed_le_iff dy D _).mp hw k (2*b+1) (2*a) (hcoeff.symm ▸ hne)
   rw [hcoeff] at hle;simpa using hle
-lemma sum_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0 < wY)
+lemma sum_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0<wY)
   (c:KerDIdx wY W s→Polynomial F)
   (hc: ∀ e:KerDIdx wY W s,c e≠0→(c e).natDegree+dy*(2*e.1.2.2.1+e.1.2.1+e.1.1)≤D):
   mixed dy (∑ e:KerDIdx wY W s,cC (c e)*kerDBasisPoly e.1)≤D:=by
@@ -118,7 +118,7 @@ lemma sum_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0 < wY)
     rw [hj] at hle;exact hle
    ·exact absurd rfl hnz
   ·simp only [h10, ↓reduceIte] at hnz ⊢
-   by_cases h01:j % 2=0∧i % 2=1∧0 < k
+   by_cases h01:j % 2=0∧i % 2=1∧0<k
    ·simp only [h01,and_self, ↓reduceIte] at hnz ⊢
     split_ifs at hnz ⊢ with hm3
     ·have hle:=hc ⟨(k - 1,1,j/2,i/2),hm3⟩ hnz
@@ -322,7 +322,7 @@ theorem congruence_of_filtered_rows {wY W W_F d m s k dy H T:ℕ}
   (hf:B6402MixedDegree.mixed dy (∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1)≤H)
   (hg: ∀ e:KerDIdx wY W s,Fits (g e) (dy*(2*e.1.2.2.1+e.1.2.1+e.1.1)) T)
   (hv: ∀ i,Fits (v i) (dy*localWeight i.1) (T-H))
-  (tested: ∀ idx:LocalBasisIdx m s, ∀ n,n+dy*localWeight idx.1≤T →
+  (tested: ∀ idx:LocalBasisIdx m s,∀ n,n+dy*localWeight idx.1≤T →
     ((∑ e:KerDIdx wY W s,g e*kerDLocalNF m s (C x) y e.1 idx) -
      ∑ j:LocalBasisIdx (m-k) (s-d),v j*prodLocalNF (C x) y f_coord j.1 idx).coeff n=0):
   twOrdGE ((∑ e:KerDIdx wY W s,locC (g e)*kerDLocalPoly (C x) y e.1) -
@@ -347,7 +347,7 @@ theorem congruence_of_filtered_rows {wY W W_F d m s k dy H T:ℕ}
      (kerDLocalPoly (C x) y e.1 -
       ∑ idx:LocalBasisIdx m s,locC (kerDLocalNF m s (C x) y e.1 idx)*localBasisElem idx.1):=by
    simp_rw [locC,map_sum,Finset.sum_mul]
-   rw [Finset.sum_comm, ← Finset.sum_sub_distrib (G:=LocalPoly (Polynomial K))]
+   rw [Finset.sum_comm,← Finset.sum_sub_distrib (G:=LocalPoly (Polynomial K))]
    apply Finset.sum_congr rfl;intro e _
    have hms: ∀ a b c:LocalPoly (Polynomial K),a*(b - c)=a*b - a*c:=fun a b c=>
     eq_sub_of_add_eq (G:=LocalPoly (Polynomial K)) (by rw [← mul_add,sub_add_cancel (G:=LocalPoly (Polynomial K))])
@@ -382,7 +382,7 @@ theorem congruence_of_filtered_rows {wY W W_F d m s k dy H T:ℕ}
       locC (v b*prodLocalNF (C x) y f_coord b.1 idx)*localBasisElem idx.1
     ·apply Finset.sum_congr rfl;intro idx _;unfold locC;simp only [map_sum,Finset.sum_mul]
     ·exact Finset.sum_comm
-   rw [h2a,h2b, ← Finset.sum_sub_distrib (G:=LocalPoly (Polynomial K))]
+   rw [h2a,h2b,← Finset.sum_sub_distrib (G:=LocalPoly (Polynomial K))]
    apply Finset.sum_congr rfl;intro b _
    have hms: ∀ a b' c:LocalPoly (Polynomial K),a*(b' - c)=a*b' - a*c:=fun a b' c=>
     eq_sub_of_add_eq (G:=LocalPoly (Polynomial K)) (by rw [← mul_add,sub_add_cancel (G:=LocalPoly (Polynomial K))])
@@ -418,6 +418,3 @@ theorem multiplier_unique {A:Type*} [CommRing A] [IsDomain A] {F:LocalPoly A}
   have hm:m-k=0:=by omega
   have h:=((mem_localBasisFinset_iff (m-k) (s-d) _ _ _ _).mp j.2).2.1
   omega
-end ProximityPrize.SubmissionBinaryLower.B6402PrimaryContact
-end
-end

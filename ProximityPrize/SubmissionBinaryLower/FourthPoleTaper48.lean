@@ -48,6 +48,3 @@ theorem res (F G:ContactPoly K) (s J:ℕ) (sj:s≤ J)
  exact H k
 end Taper
 open B6402MissedFibres
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

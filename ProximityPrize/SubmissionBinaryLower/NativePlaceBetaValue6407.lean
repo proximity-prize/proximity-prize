@@ -54,4 +54,3 @@ theorem beta_value_of_companion (a b c q v M Mn O d e R T:F)
   ring
  dsimp only [hv] at h'
  linear_combination h' - CharTwo.two_eq_zero (R:=F)*(a*v^4+b*v^2)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

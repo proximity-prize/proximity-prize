@@ -40,11 +40,11 @@ open B6407Prefix.Sphere47 (Tloss47)
 open Tangent47 (fit_unit)
 set_option maxHeartbeats 3500000
 theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
-  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5561900)
+  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5566192)
   {U₀:K[X]} {ix:ℕ} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite)
   (safe:Bound51 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix)
   {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
-  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<65601)
+  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<66601)
   (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t))
   (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
   (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
@@ -53,12 +53,12 @@ theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
   (ready:Pole48.Infinity51.Ready g.F W (g.WF-1048574) ix β)
   (pass:Pulse51 (x.d u.z u.hz.mem).D v.t B o (Pole48.Count.charged53 lite d) ix β)
   (cost:B≤6224*(x.d u.z u.hz.mem).D.n0+6640*(p.r u.z).natDegree)
-  (tl:8288*v.t.natDegree+B≤15576800 ∨
+  (tl:8288*v.t.natDegree+B≤21304800 ∨
    2072*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-   8288*v.t.natDegree+B≤2072*(241683+2*(x.d u.z u.hz.mem).D.n3)+151500000)
+   8288*v.t.natDegree+B≤2072*(241443+2*(x.d u.z u.hz.mem).D.n3)+159300000)
   (low:∀ z∈W,B≤6224*mass g Az z+tax z)
-  (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤2680 ∧
-    ∃a:Pole48.Graph K q d,a.S=W ∧ ∃A:K[X],A≠0∧A.natDegree≤318976 ∧
+  (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤3040 ∧
+    ∃a:Pole48.Graph K q d,a.S=W∧∃A:K[X],A≠0∧A.natDegree≤323318 ∧
      a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count.factor53 lite) tax)):
   FamilyPayment u₀ u₁ q W P Az (3130000000000000000*q):=by
  let a:=x.d u.z u.hz.mem
@@ -125,6 +125,3 @@ theorem payment51 (u:v.Equiv w) (x:Pin f w g P Az)
   unfold effective workload gate2Weight A48
   rw [natDegree_normalize,te]
   omega
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

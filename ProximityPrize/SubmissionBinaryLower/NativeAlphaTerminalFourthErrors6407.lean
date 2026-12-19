@@ -40,5 +40,3 @@ theorem TerminalData.fourth_error_identity (data:TerminalData A B r):
    data.fourthErrA+data.fourthErrB:=by
  unfold TerminalData.fourthErrA TerminalData.fourthErrB terminalY
  exact data.companion
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

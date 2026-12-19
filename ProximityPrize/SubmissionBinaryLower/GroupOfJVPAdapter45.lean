@@ -92,7 +92,3 @@ theorem lowerCoordP45 (s:Coeff F) (u:F) (hu:u≠0) (us:p.ord u=1)
   have pw:=p.power_lb hu 7
   rw [us] at pw
   exact (pw.mul q0).weaken (by omega)
-end
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
-end

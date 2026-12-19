@@ -68,6 +68,3 @@ theorem jet_op50 {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
  refine ⟨H^2*A*L κ Z₀+J*W^2+A*H.derivative^2*Z₀,?_⟩
  linear_combination J*h2-A*(t.derivative^2*H^2+t^2*H.derivative^2)*hz-
   t^4*A*H.derivative^2*Z₀*CharTwo.two_eq_zero (R:=K[X])
-end
-end AbForce48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

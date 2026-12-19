@@ -212,6 +212,3 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   linarith only [e,qr]
  ·exact tri
  ·linarith only [rw₁,rw₂]
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

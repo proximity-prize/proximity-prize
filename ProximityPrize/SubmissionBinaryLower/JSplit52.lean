@@ -61,13 +61,13 @@ private theorem rootAux [PerfectRing F 2] (i:ℕ) (p:F[X]):
    rw [h,←C_mul_X_pow_eq_monomial,mul_pow,←map_pow,d,←pow_mul,mul_left_comm,←pow_add,
     show i+n/128*128=n by omega]
   refine ⟨0,?_⟩
-  rw [zero_pow (by decide : (128:ℕ)≠0),mul_zero]
+  rw [zero_pow (by decide:(128:ℕ)≠0),mul_zero]
   ext j
   by_cases k:n=j
   ·subst j;simp [coeff_residue,eq]
   simp [coeff_residue,coeff_monomial,k]
 private theorem root [PerfectRing F 2] (i:ℕ) (p:F[X]):
-  ∃ q:F[X],residue 128 i p=Polynomial.X^i*q^128 ∧ 128*q.natDegree≤p.natDegree:=by
+  ∃ q:F[X],residue 128 i p=Polynomial.X^i*q^128∧128*q.natDegree≤p.natDegree:=by
  obtain ⟨q,e⟩:=rootAux i p
  refine ⟨q,e,?_⟩
  by_cases zero:q=0
@@ -85,7 +85,7 @@ private theorem stratum {A B W p h a b w:F[X]} {i:ℕ}
   (ea:residue 128 i A=Polynomial.X^i*a^128) (eb:residue 128 i B=Polynomial.X^i*b^128)
   (ew:residue 128 i W=Polynomial.X^i*w^128)
   (db:128*b.natDegree≤B.natDegree) (dw:128*w.natDegree≤W.natDegree):
-  a*h+b=w*p ∧ w^128*A=W*a^128 ∧ w^128*B=W*b^128:=by
+  a*h+b=w*p∧w^128*A=W*a^128∧w^128*B=W*b^128:=by
  have sm:=congrArg (residue 128 i) e
  rw [residue_add,filterMul,filterMul,ea,eb,ew,mul_assoc,mul_assoc,←mul_add] at sm
  have s:=mul_left_cancel₀ (pow_ne_zero i (X_ne_zero (R:=F))) sm
@@ -125,7 +125,7 @@ private theorem obstruction [PerfectRing F 2]
   (sh:BitForm h) (sy:BitForm y) (sl:BitForm l) (nz:(h*y*l).coeff 112≠0)
   (dy:y.natDegree≤64) (dl:l.natDegree≤64):False:=by
  let T:=if A=0 then B else A
- have tn:T≠0:=by unfold T;split <;> tauto
+ have tn:T≠0:=by unfold T;split<;>tauto
  let i:=T.natDegree%128
  obtain ⟨a,ea,da⟩:=root i A
  obtain ⟨b,eb,db⟩:=root i B
@@ -149,7 +149,7 @@ private theorem obstruction [PerfectRing F 2]
  have rel:((a*h+c)*y+(b*h+d))*(a^128*l+b^128)=(a*h+c)*(c^128*l+d^128):=by
   rw [x₁,y₁]
   apply mul_left_cancel₀ wn
-  linear_combination w*w^128*mix - w*(e*y+p)*l*x₂ - w*(e*y+p)*y₂ + w*e*l*x₃ + w*e*y₃
+  linear_combination w*w^128*mix - w*(e*y+p)*l*x₂ - w*(e*y+p)*y₂+w*e*l*x₃+w*e*y₃
  by_cases az:a=0
  ·simp only [az,zero_pow (by decide:(128:ℕ)≠0),zero_mul,zero_add] at rel
   exact incompatible53 (b:=b) (c:=c) (d:=d) (by omega) (by omega) (by omega)
@@ -203,6 +203,3 @@ theorem projected [PerfectRing F 2] (η:BF64 →+* F)
  ·linear_combination e₁
  ·linear_combination e₂-l*e₁
  linear_combination mix
-end Narrow52
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

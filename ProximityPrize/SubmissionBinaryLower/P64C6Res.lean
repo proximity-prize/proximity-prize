@@ -19,7 +19,7 @@ lemma coeff_eval_scaled (p:B[X]) (a:B) (k:ℕ):
  induction p using Polynomial.induction_on' with
  | add p q hp hq=> simp [hp,hq,add_mul]
  | monomial n c=>
-   simp only [eval₂_monomial,mul_pow, ← map_pow,
+   simp only [eval₂_monomial,mul_pow,← map_pow,
     PowerSeries.coeff_C_mul,PowerSeries.coeff_X_pow,coeff_monomial,Finsupp.single_apply]
    by_cases h:n=k
    ·subst k;simp
@@ -35,8 +35,8 @@ variable [IsDomain B]
 theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
   (hv:(PowerSeries.X:PowerSeries B)^r ∣
    p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)):
-  (Polynomial.X - C z)^r ∣ p:=by
- have ht:Polynomial.X^r ∣ taylor z p:=by
+  (Polynomial.X - C z)^r∣p:=by
+ have ht:Polynomial.X^r∣taylor z p:=by
   rw [Polynomial.X_pow_dvd_iff]
   intro k hk
   have hc:=PowerSeries.X_pow_dvd_iff.mp hv k hk
@@ -62,16 +62,16 @@ lemma curveEval_C (p:B[X]) (y:PowerSeries B) (z a:B):
 theorem pow_sub_dvd_resultant (R H:Polynomial (Polynomial B))
   (m n:ℕ) (hR:R.natDegree≤m) (hH:H.natDegree≤n) (hmn:m≠0∨n≠0)
   (y:PowerSeries B) (z a:B) (ha:a≠0) (r:ℕ)
-  (hRv:(PowerSeries.X:PowerSeries B)^r ∣ curveEval y z a R)
-  (hHv:(PowerSeries.X:PowerSeries B)^r ∣ curveEval y z a H):
-  (Polynomial.X - C z)^r ∣ Polynomial.resultant R H m n:=by
+  (hRv:(PowerSeries.X:PowerSeries B)^r∣curveEval y z a R)
+  (hHv:(PowerSeries.X:PowerSeries B)^r∣curveEval y z a H):
+  (Polynomial.X - C z)^r∣Polynomial.resultant R H m n:=by
  obtain ⟨p,q,_,_,hpq⟩:=exists_mul_add_mul_eq_C_resultant R H hR hH hmn
  apply pow_sub_dvd_of_scaled _ z a ha r
- rw [← curveEval_C _ y z a, ← hpq,map_add,map_mul,map_mul]
+ rw [← curveEval_C _ y z a,← hpq,map_add,map_mul,map_mul]
  exact dvd_add (dvd_mul_of_dvd_left hRv _) (dvd_mul_of_dvd_left hHv _)
 variable [UniqueFactorizationMonoid B]
 lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
-  (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ H):
+  (hirr:Irreducible R) (hpos:0<R.natDegree) (hndvd: ¬ R∣H):
   Polynomial.resultant R H R.natDegree H.natDegree≠0:=by
  let A:=Polynomial B
  let K:=FractionRing A
@@ -79,7 +79,7 @@ lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
  have hprim:R.IsPrimitive:=hirr.isPrimitive (by omega)
  have hirrK:Irreducible (R.map (algebraMap A K)):=
   hprim.irreducible_iff_irreducible_map_fraction_map.mp hirr
- have hnotK: ¬ R.map (algebraMap A K) ∣ H.map (algebraMap A K):=
+ have hnotK: ¬ R.map (algebraMap A K)∣H.map (algebraMap A K):=
   fun h=> hndvd (hprim.dvd_of_fraction_map_dvd_fraction_map h)
  have hcop:IsCoprime (R.map (algebraMap A K)) (H.map (algebraMap A K)):=by
   by_contra hn
@@ -93,13 +93,13 @@ lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
   Polynomial.natDegree_map_eq_of_injective hinj]
 /-- Sum all forced parameter orders without choosing a spatial base point. -/
 theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
-  (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ H)
+  (hirr:Irreducible R) (hpos:0<R.natDegree) (hndvd: ¬ R∣H)
   (dR dH:ℕ) (hRdeg: ∀ j,(R.coeff j).natDegree≤dR)
   (hHdeg: ∀ j,(H.coeff j).natDegree≤dH)
   (zs:ι ↪ B) (S:Finset ι) (r:ι→ℕ) (y:ι→PowerSeries B) (a:ι→B)
   (ha: ∀ i∈S,a i≠0)
-  (hRv: ∀ i∈S,(PowerSeries.X:PowerSeries B)^r i ∣ curveEval (y i) (zs i) (a i) R)
-  (hHv: ∀ i∈S,(PowerSeries.X:PowerSeries B)^r i ∣ curveEval (y i) (zs i) (a i) H):
+  (hRv: ∀ i∈S,(PowerSeries.X:PowerSeries B)^r i∣curveEval (y i) (zs i) (a i) R)
+  (hHv: ∀ i∈S,(PowerSeries.X:PowerSeries B)^r i∣curveEval (y i) (zs i) (a i) H):
   ∑ i∈S,r i≤H.natDegree*dR+R.natDegree*dH:=by
  classical
  let res:=Polynomial.resultant R H R.natDegree H.natDegree
@@ -122,6 +122,3 @@ theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
   _=res.natDegree:=Polynomial.natDegree_map_eq_of_injective hf res
   _≤H.natDegree*dR+R.natDegree*dH:=
    Polynomial.natDegree_resultant_le_of_coeff_natDegree_le R H _ _ dR dH hRdeg hHdeg
-end Resultant
-end P64C6Res
-end ProximityPrize.SubmissionBinaryLower

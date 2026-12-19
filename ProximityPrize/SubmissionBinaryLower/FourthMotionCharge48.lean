@@ -28,11 +28,11 @@ abbrev Data (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]):=
 theorem charge50 (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
   {β:ℕ} (bl:β≤1) (tight:β=0→ p.tight=true):
-  (Fintype.card (p.Charge 2072 13537 (433500000*q+2072*mixed q f.F) 7700 9761):ℤ)+
-   (1-(β:ℤ))*(1460000*t.natDegree+3750000*U.card)*(433500000*q+2072*mixed q f.F+1)
+  (Fintype.card (p.Charge 2072 13537 (412000000*q+2072*mixed q f.F) 7700 9761):ℤ)+
+   (1-(β:ℤ))*(1460000*t.natDegree+3750000*U.card)*(412000000*q+2072*mixed q f.F+1)
    ≤ slot q (mixed q f.F) (count f.k 0) U.card t.natDegree:=by
  let H:=mixed q f.F
- let T:=433500000*q
+ let T:=412000000*q
  have le:p.E.natDegree≤ t.natDegree:=by omega
  have cap:(Fintype.card (Pole48.Fixed.DuoRows50 p.tight 2072 13537 t.natDegree p.E.natDegree):ℤ)+
    (1-(β:ℤ))*(1460000*t.natDegree+3750000*U.card)≤71354068*t.natDegree:=by
@@ -54,7 +54,7 @@ theorem charge50 (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S 
     Pole48.Fixed.prices50 _ _ le]
    omega
  have pc:=mul_le_mul_of_nonneg_right cap
-  (show (0:ℤ)≤433500000*q+2072*mixed q f.F+1 by positivity)
+  (show (0:ℤ)≤412000000*q+2072*mixed q f.F+1 by positivity)
  unfold Pole48.FixedData.Charge
  rw [Fintype.card_sum,Fintype.card_sum,Fintype.card_sum,
   Fintype.card_prod,Fintype.card_prod,Pole48.Mandatory.count,
@@ -64,11 +64,9 @@ theorem charge50 (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S 
  rw [ed] at dd
  have v:((p.D.natDegree:ℤ)+U.card)≤ t.natDegree:=by omega
  have h:=mul_le_mul_of_nonneg_right v
-  (show (0:ℤ)≤1036^2*((433500000:ℤ)*q+23897*H+1) by positivity)
+  (show (0:ℤ)≤1036^2*((412000000:ℤ)*q+23897*H+1) by positivity)
  dsimp only [H] at h
  rw [show (7700*(7700+1)/2:ℕ)=29648850 by decide,show (2072/2:ℕ)=1036 by decide]
  push_cast
  rw [ed] at pc ⊢
  linarith only [h,pc]
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

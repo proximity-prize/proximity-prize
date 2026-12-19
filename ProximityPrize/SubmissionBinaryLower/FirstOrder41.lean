@@ -48,4 +48,3 @@ theorem first_min41 (A:NativeAlphaData s p q R T) (x:L)
  have m:0≤ord x (ext (planeMap Ndom)):=by rw [extended_polynomial_order];positivity
  have y:0≤ord x (ext (planeMap A.Y)):=by rw [extended_polynomial_order];positivity
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData

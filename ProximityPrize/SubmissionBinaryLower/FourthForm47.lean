@@ -11,7 +11,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 def FourthRow47 (D:KerD45Data):Prop:=
- 280710*1000000≤1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
+ 281289*1000000≤1000000*((D.W_F:ℤ)-5242874)+2411625*(D.n0:ℤ)+1205709*(D.n1:ℤ)-
    1110330*(D.n3:ℤ)-75537*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=
  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
@@ -20,7 +20,7 @@ def FourthSquare47 (D:KerD45Data):Prop:=
  C (Ndom.coeff 1)*(D.gj 2*D.gj 1)=Ndom*(D.gj 2*D.gj 1).derivative
 /-- Only the nonsquare nonzero branch can require collective analysis. -/
 def FourthForm47 (D:KerD45Data):Prop:=
- ∀ S:KerD45Syzygy D,FourthGate47 S∨(S.P0≠0 ∧ ¬ FourthSquare47 D∧D.gj 1≠0 ∧ ¬ FourthGate47 S)
+ ∀ S:KerD45Syzygy D,FourthGate47 S∨(S.P0≠0∧¬ FourthSquare47 D∧D.gj 1≠0∧¬ FourthGate47 S)
 theorem fourth_gate47 {D:KerD45Data} (S:KerD45Syzygy D)
   (gate:FourthForm47 D) (special:S.P0=0∨FourthSquare47 D):
   FourthGate47 S:=by
@@ -33,4 +33,3 @@ theorem native_fourth_normal_form_of_47 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4:=by
  obtain ⟨κ,kd,mh,kill⟩:=fourth_gate47 S gate special
  exact native_fourth_normal_form_of_hasse_gate S κ kd mh kill
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

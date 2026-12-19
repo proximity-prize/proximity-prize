@@ -24,7 +24,7 @@ local notation "Idx" => BinaryIRSProfile.Index
 /-! ### Part 1: Shared `AlgebraicClosure Fld`, Squarefree Decomposition, and `N_dom` ODE Helpers -/
 /-- Any polynomial in `Fld[X]` whose nonzero coefficients occur only at indices divisible by 4
 is a fourth power `L ^ 4`! Kept abstract in `tail` so the kernel never unfolds `Ndom`. -/
-lemma exists_fourth_root_poly (tail:Fld[X]) (h4dvd: ∀ n,tail.coeff n≠0→4 ∣ n):
+lemma exists_fourth_root_poly (tail:Fld[X]) (h4dvd: ∀ n,tail.coeff n≠0→4∣n):
   ∃ L:Fld[X],L^4=tail:=by
  let rt4:Fld→Fld:=fun a=> (frobEquiv Fld).symm ((frobEquiv Fld).symm a)
  have hrt4: ∀ a:Fld,(rt4 a)^4=a:=fun a=> by
@@ -42,9 +42,9 @@ lemma exists_fourth_root_poly (tail:Fld[X]) (h4dvd: ∀ n,tail.coeff n≠0→4 �
  dsimp only [L];rw [hpow4_sum]
  apply Polynomial.ext;intro n
  rw [finset_sum_coeff]
- by_cases h4:4 ∣ n
+ by_cases h4:4∣n
  ·obtain ⟨q,rfl⟩:=h4
-  by_cases hq:q < tail.natDegree/4+1
+  by_cases hq:q<tail.natDegree/4+1
   ·rw [Finset.sum_eq_single q]
    ·rw [coeff_monomial,Finsupp.single_eq_same,hrt4]
    ·intro k _ hne;rw [coeff_monomial,Finsupp.single_eq_of_ne (by omega)]
@@ -89,7 +89,7 @@ theorem Ndom_decomp:
    (natDegree_add_le _ _).trans (max_le (((natDegree_C_mul_le _ _).trans natDegree_X_le).trans (by omega))
     ((natDegree_C_mul_le _ _).trans (natDegree_X_pow_le 2)))
   have htail_deg:(Ndom - C c0*X - C c1*X^2).natDegree=N:=by
-   have hNgt:2 < N:=by norm_num [N]
+   have hNgt:2<N:=by norm_num [N]
    have hrew:Ndom - C c0*X - C c1*X^2=Ndom - (C c0*X+C c1*X^2):=by ring
    rw [hrew,sub_eq_add_neg,natDegree_add_eq_left_of_natDegree_lt (by rw [natDegree_neg,hNdom_deg];omega),hNdom_deg]
   rw [← natDegree_pow,hL4,htail_deg]
@@ -133,5 +133,3 @@ theorem Ndom_decomp:
  exact ⟨c0,c1,L,hc0,hNdom_eq,hNdom_deg,hL4_deg,hNdom_ne,hd1,hd2,hmult1,heval_iff⟩
 /-! ### Part 2: `T4ABranch.p0` (10 valid branches, `nv = 23`) -/
 /-! ### Part 3: `T4ABranch.b1c1` (24 branches, `bCase ∈ 0..5`, `nv = 21`) -/
-end B6407Table4NonK
-end ProximityPrize.SubmissionBinaryLower

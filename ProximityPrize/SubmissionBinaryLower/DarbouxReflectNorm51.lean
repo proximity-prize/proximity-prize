@@ -84,4 +84,3 @@ theorem normalize44 (ct:ChartNative47 D) (tp:TInput47 D t)
    ring
   rw [eq] at nz v
   exact ⟨right_ne_zero_of_mul nz,((cr i hi).mul_left (cr j hj)).symm.dvd_of_dvd_mul_left v⟩
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

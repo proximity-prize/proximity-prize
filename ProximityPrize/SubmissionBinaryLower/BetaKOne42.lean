@@ -98,7 +98,7 @@ private theorem k1_shape42 {a H ρ τ y θ γ m:ℤ}
  ·have:=hp z (by omega);omega
  have hy:y=1:=B.source_order.trans (ite_eq_left (by omega))
  clear B
- have eq:m=2*τ-ρ-1:=by rcases hmin with h|h|h <;> omega
+ have eq:m=2*τ-ρ-1:=by rcases hmin with h|h|h<;>omega
  omega
 theorem NativeFlatBetaData.k1_lower42 (B:NativeFlatBetaData S p q r) (i:I)
   (liftY:K[X]) (bn:D.gj 1≠0)
@@ -149,4 +149,3 @@ theorem NativeFlatBetaData.k1_lower42 (B:NativeFlatBetaData S p q r) (i:I)
  ·exact vm
  ·omega
  ·rw [ord_algebraMap];omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -41,7 +41,7 @@ theorem rowMove48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
   GrowsMove48 db dt degR zDen degK degU degY nLow nOne nThree:=by
  have sizes:H=16∨H=32∨H=64∨H=128∨H=256∨H=512∨1024≤ H:=by
   clear * - range hrange
-  cases t <;> simp [Window.bound] at range hrange <;> omega
+  cases t<;>simp [Window.bound] at range hrange<;>omega
  have high44:(H=512∨1024≤ H) →
    (H=512∧degY=1024∧zDen=0∧joint≤1) ∨
    (H=512∧degY=2048∧zDen=0∧joint≤256) ∨
@@ -104,4 +104,3 @@ theorem row48_of_scores (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
   hk hc hl hx hv hi hzz hs41 h skip41 range hrange minY caps zscore ?_
  intro t' P rg zr nv _ val
  simpa only [mul_zero,sub_zero,add_zero] using all t' P rg zr nv val
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

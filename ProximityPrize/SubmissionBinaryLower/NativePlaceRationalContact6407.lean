@@ -54,7 +54,7 @@ theorem rationalDerivative_cube (v:E):rationalDerivative (v^3)=v^2*rationalDeriv
 /-- A differentiated contact divisible by a fixed denominator gives the
 corresponding rational lower order, or the differentiated row is zero. -/
 theorem rational_derivative_contact_of_dvd (x:F) (p q:F[X]) (qne:q≠0)
-  (flat:q.derivative=0) (n:ℕ) (divides:(X-C x)^n*q ∣ p.derivative):
+  (flat:q.derivative=0) (n:ℕ) (divides:(X-C x)^n*q∣p.derivative):
   rationalDerivative (ι p/ι q)=0∨(n:ℤ)≤ ord x (rationalDerivative (ι p/ι q)):=by
  have qn:ι q≠0:=fun z=> qne ((IsFractionRing.injective F[X] E) (by simpa using z))
  have d:rationalDerivative (ι p/ι q)=ι p.derivative/ι q:=by
@@ -76,10 +76,9 @@ omit [PerfectRing F 2] in
 /-- A uniquely least term controls the finite order of a three-term sum,
 even if the two higher-order terms cancel each other exactly. -/
 theorem ord_sum_three_unique_least (x:F) {a b c:E} (an:a≠0) (bn:b≠0) (cn:c≠0)
-  (h₁:ord x a < ord x b) (h₂:ord x a < ord x c):ord x (a+b+c)=ord x a:=by
+  (h₁:ord x a<ord x b) (h₂:ord x a<ord x c):ord x (a+b+c)=ord x a:=by
  rw [add_assoc]
  by_cases z:b+c=0
  ·rw [z,add_zero]
  have h:=min_le_ord_add x bn cn z
  exact (ord_add_of_lt x an z (by omega)).2
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

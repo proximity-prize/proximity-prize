@@ -182,7 +182,7 @@ theorem nativeSyzygy51 (S:KerD45Syzygy D):
   apply Finsupp.ext
   intro k
   rw [coeff_dXBi,Darboux51.line,coeff_add,coeff_C_mul_X,coeff_C,coeff_C]
-  split <;> split <;> simp only [map_add,derivative_zero,zero_add,add_zero,delta,derivative_comp_square]
+  split<;>split<;>simp only [map_add,derivative_zero,zero_add,add_zero,delta,derivative_comp_square]
  have r (j:Fin 3):C (D.gj j)*C S.R.derivative+C (Mi D j)*C (delta S) =
    C (D.gj j).derivative*C S.R:=by
   have e:(D.gj j*S.R).derivative=delta S*Mi D j:=syzygy_derivative S j
@@ -223,7 +223,3 @@ open Family47 (Mi)
 open Family47.Span47 Family47.Span47.Square
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 variable {S:KerD45Syzygy D} {f:Twin S} {k:Cool f} {v:Link k}
-end
-end Twin.Cool.Link.Root.Shift51
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

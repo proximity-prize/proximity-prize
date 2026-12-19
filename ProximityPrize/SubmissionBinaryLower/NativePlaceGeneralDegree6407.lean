@@ -49,7 +49,7 @@ theorem native_beta_coefficient_degree {D:KerD45Data} (bn:D.gj 1≠0):
  omega
 theorem native_nonsquare_q_degree {D:KerD45Data} (bn:D.gj 1≠0)
   (q:K[X]) (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   (q.natDegree:ℤ)=1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D)):=by
  let a:=D.gj 2
@@ -73,7 +73,7 @@ theorem native_nonsquare_q_degree {D:KerD45Data} (bn:D.gj 1≠0)
  change (((D.n2+D.n3):ℕ):ℤ)≤2097152+spatialDegree O at lower
  have part:=D.n_sum_eq_N
  change D.n0+D.n1+D.n2+D.n3=2097152 at part
- change D.W_F+1-5242875+2*(D.n0+D.n1)<480221 at width
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<482481 at width
  have wf:=D.hWF_lo
  change 5242875≤ D.W_F+1 at wf
  have bdd:spatialDegree f≤2*((D.W_F:ℤ)-5242874)-2:=native_beta_coefficient_degree bn
@@ -185,4 +185,3 @@ theorem native_differentiated_polar_cap {D:KerD45Data} (S:KerD45Syzygy D)
  rw [eq,spatialDegree_mul dn (pow_ne_zero _ Rn),spatialDegree_pow Rn] at cap
  change _≤ spatialDegree k-1
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

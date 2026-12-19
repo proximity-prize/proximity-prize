@@ -80,6 +80,3 @@ theorem fee_cap (hp:g.Prim) (i:Fin 4):
  rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
  ·rw [←z,s.fee_zero];linarith [f.F_nn i]
  linarith [s.small hp pos.le,f.gain s i pos]
-end Factors
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

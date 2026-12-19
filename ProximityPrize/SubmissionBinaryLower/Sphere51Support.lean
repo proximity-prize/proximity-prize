@@ -20,7 +20,7 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 def TMove51 (db dt d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
  (db=0∧dt=0∧d=0)∨(dt=n.leading∧d=0∧MoveRaw47 db kind n) ∨
-  (db=0 ∧ dt=2*d ∧ ∃B m:ℤ,TPoint47 d kind n B m)
+  (db=0∧dt=2*d∧∃B m:ℤ,TPoint47 d kind n B m)
 theorem TMove51.old {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (a:TMove51 db dt d kind n):MoveAt48 db dt kind n:=by
  rcases a with ⟨h,j,_⟩|⟨h,_,j⟩|⟨h,j,B,m,q⟩
@@ -41,5 +41,3 @@ def TSupport51 (data:A.TerminalData B r) (cut pole T₀:K[X]):Prop:=
 theorem TSupport51.old {data:A.TerminalData B r} {cut pole T₀:K[X]}
   (h:TSupport51 data cut pole T₀):ChargeSupport47 data cut pole:=
  fun x m kind site pr => (h x m kind site pr).old
-end GlobalBridge
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

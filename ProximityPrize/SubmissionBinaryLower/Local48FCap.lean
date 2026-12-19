@@ -12,7 +12,7 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
   (kd:2*((m+1)/2)-2*i≤k)
   (root0:m=0 → -a-3*i-1+e≤4*R) (rl: -m-2*i-2*a≤4*R)
   (one:b=1→a=1→k= -2→0≤ R) (boost:b=1→(a=0∨0< m)→m+1≤ k+2*i)
-  (br:12*k-15*Z+5*a+3*d-2*y-2*(a%2)+39*i-12*b+zd+3*R+H < 0)
+  (br:12*k-15*Z+5*a+3*d-2*y-2*(a%2)+39*i-12*b+zd+3*R+H<0)
   (angle:(k+4*H-2*a-4*R)%8=0) (tilt:(o+2*g-l-2*a-4*R)%8=0)
   (go:(g-zd)%4=0) (ho:o=2*d+y) (eq:l=2*Z-o)
   (h:Z≤ -(zd+R)) (pos:0< Z)
@@ -85,11 +85,10 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
    obtain ⟨_,_,_,small⟩:=d0
    clear * - bound small ze hm hi ha hy fee bs hn hc even kd root0 rl br angle ho pos tight
    by_cases mm:m=0
-   ·by_cases it:i=0 <;> grind (liaSteps:=900) -ring
+   ·by_cases it:i=0<;>grind (liaSteps:=900) -ring
    by_cases it:i=0
    ·grind (liaSteps:=900) -ring
    clear * - bound small ze hm hi ha hy fee bs hn even kd rl br pos mm it
    have mi:m=1:=by grind (liaSteps:=800) -ring
    have a4:a=0∨a=2∨a=4:=by clear * - small ze mi it hi bs kd even ha;omega
-   rcases a4 with u|u|u <;> grind (liaSteps:=800) -ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+   rcases a4 with u|u|u<;>grind (liaSteps:=800) -ring

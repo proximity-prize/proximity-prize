@@ -13,7 +13,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
   simp only [Window.bound,Weight.localPrice] at range ⊢
   simp only [Point39.Zero,eSpec,zero_mul,zero_add] at cost
   clear hsp
-  rcases cost with h|h|h|h|h|h|h|h <;> first | omega | grind (splits:=12) -ring
+  rcases cost with h|h|h|h|h|h|h|h<;>first | omega | grind (splits:=12) -ring
  ·intro K r w G e v i a H c L X Y b z q range b0 bi so src hz evenH hG hw hcase parity hY
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -25,7 +25,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
   have hiH:H≤16:=by clear * - range;omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L X Y b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -52,13 +52,13 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -67,7 +67,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -91,7 +91,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
    clear_value y
    by_cases h:i=1
    ·have:=src h
-    rcases numA4 ha with av|av|av|av|av <;> omega
+    rcases numA4 ha with av|av|av|av|av<;>omega
    have iz:i=0:=by omega
    omega
   have ext:e+b≤s+a+i:=by
@@ -113,7 +113,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
    have iz:i=0:=by omega
    have hye:e≤y:=by omega
    have ev:e=0∨e=1:=by omega
-   rcases ev with ev | ev <;> omega
+   rcases ev with ev | ev<;>omega
   unfold y at cutY
   have cutU:0≤2166*a+11604*i+1878*v-7278*b-1440*e+2652*s:=by
    clear * - hs0 ext ha hi hv he b0 bi src va
@@ -137,7 +137,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
    have iz:i=0:=by omega
    have hye:e≤y:=by omega
    have ev:e=0∨e=1:=by omega
-   rcases ev with ev | ev <;> omega
+   rcases ev with ev | ev<;>omega
   unfold y at cutW
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -159,12 +159,12 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb | hb <;> omega
+      rcases hb with hb | hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -173,7 +173,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       clear residue
       omega
      clear * - av ev residue range bad bz iz vz hs0
-     rcases av with av|av|av|av|av|av|av|av|av|av <;> rcases ev with ev|ev <;> omega
+     rcases av with av|av|av|av|av|av|av|av|av|av<;>rcases ev with ev|ev<;>omega
     unfold s at sharp
     linarith
    ·have residue:(2*s+6*a+8*H-6*i+8*v+2*b-10*e)%20=0:=by
@@ -191,12 +191,12 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb | hb <;> omega
+      rcases hb with hb | hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -205,7 +205,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       clear residue
       omega
      clear * - av ev residue range bad bz iz vz hs0
-     rcases av with av|av|av|av|av|av|av|av|av|av <;> rcases ev with ev|ev <;> omega
+     rcases av with av|av|av|av|av|av|av|av|av|av<;>rcases ev with ev|ev<;>omega
     unfold s at sharp
     linarith
    ·have residue:(2*s+6*a+7*H-6*i+8*v+2*b-10*e)%20=0:=by
@@ -223,12 +223,12 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb | hb <;> omega
+      rcases hb with hb | hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -237,7 +237,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       clear residue
       omega
      clear * - av ev residue range bad bz iz vz hs0
-     rcases av with av|av|av|av|av|av|av|av|av|av <;> rcases ev with ev|ev <;> omega
+     rcases av with av|av|av|av|av|av|av|av|av|av<;>rcases ev with ev|ev<;>omega
     unfold s at sharp
     linarith
    ·have res:(y-H)%3=0:=by
@@ -252,12 +252,12 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb|hb <;> omega
+      rcases hb with hb|hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -265,7 +265,7 @@ theorem Point39.validH16E:Valid .h16 eSpec ⟨120,129,73,72,48,14,10,8,2,0,291,6
      have ay:a=0∨a=1∨a=2∨a=3∨a=4∨a=5∨a=6∨a=7∨a=8∨a=9:=by
       clear res
       omega
-     rcases ay with ay|ay|ay|ay|ay|ay|ay|ay|ay|ay <;> rcases ev with ev|ev <;> omega
+     rcases ay with ay|ay|ay|ay|ay|ay|ay|ay|ay|ay<;>rcases ev with ev|ev<;>omega
     unfold y at sharp
     linarith
    ·linarith
@@ -290,7 +290,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
   simp only [Window.bound,Weight.localPrice] at range ⊢
   simp only [Point39.Zero,dSpec,zero_mul,zero_add] at cost
   clear hsp
-  rcases cost with h|h|h|h|h|h|h|h <;> first | omega | grind (splits:=12) -ring
+  rcases cost with h|h|h|h|h|h|h|h<;>first | omega | grind (splits:=12) -ring
  ·intro K r w G e v i a H c L X Y b z q range b0 bi so src hz evenH hG hw hcase parity hY
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -302,7 +302,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
   have hiH:H≤16:=by clear * - range;omega
   rcases hcase with h|h
   ·first | linarith | omega
-  ·rcases parity with pa|pa|pa <;> first | linarith | omega
+  ·rcases parity with pa|pa|pa<;>first | linarith | omega
  ·intro K r w G e v i a H c L X Y b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
@@ -329,13 +329,13 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
   ·have hd:=hY1 h
    clear hY0 hY1 hhi
    rcases hd with u|u|u|u
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
-   ·rcases hM with hm|hm <;> first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
+   ·rcases hM with hm|hm<;>first | linarith | omega
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -344,7 +344,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
    ·first | linarith | omega
   ·have hY:=hY0 (by clear * - h hH;omega)
    clear hY0 hY1
-   rcases hM with hm|hm <;> by_cases big:4*G-H < M
+   rcases hM with hm|hm<;>by_cases big:4*G-H<M
    ·have hh:=hhi big
     first | linarith | omega
    ·first | linarith | omega
@@ -368,7 +368,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
    clear_value y
    by_cases h:i=1
    ·have:=src h
-    rcases numA4 ha with av|av|av|av|av <;> omega
+    rcases numA4 ha with av|av|av|av|av<;>omega
    have iz:i=0:=by omega
    omega
   have ext:e+b≤s+a+i:=by
@@ -390,7 +390,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
    have iz:i=0:=by omega
    have hye:e≤y:=by omega
    have ev:e=0∨e=1:=by omega
-   rcases ev with ev | ev <;> omega
+   rcases ev with ev | ev<;>omega
   unfold y at cutY
   have cutU:0≤2094*a+11586*i+1902*v-7272*b-1500*e+2658*s:=by
    clear * - hs0 ext ha hi hv he b0 bi src va
@@ -414,7 +414,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
    have iz:i=0:=by omega
    have hye:e≤y:=by omega
    have ev:e=0∨e=1:=by omega
-   rcases ev with ev | ev <;> omega
+   rcases ev with ev | ev<;>omega
   unfold y at cutW
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -438,12 +438,12 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb | hb <;> omega
+      rcases hb with hb | hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -452,7 +452,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
       clear residue
       omega
      clear * - av ev residue range bad bz iz vz hs0
-     rcases av with av|av|av|av|av|av|av|av|av|av <;> rcases ev with ev|ev <;> omega
+     rcases av with av|av|av|av|av|av|av|av|av|av<;>rcases ev with ev|ev<;>omega
     unfold s at sharp
     linarith
    ·have res:(y-H)%3=0:=by
@@ -467,12 +467,12 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
       have vv:i=0:=by omega
       have bb:b=0:=by omega
       have ev:e=0∨e=1:=by omega
-      rcases ev with ev|ev <;> omega
+      rcases ev with ev|ev<;>omega
      have vz:v=0:=by omega
      by_cases i1:i=1
      ·have:=src i1
       have hb:b=0∨b=1:=by omega
-      rcases hb with hb|hb <;> omega
+      rcases hb with hb|hb<;>omega
      have iz:i=0:=by omega
      have bz:b=0:=by omega
      have ev:e=0∨e=1:=by omega
@@ -480,7 +480,7 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
      have ay:a=0∨a=1∨a=2∨a=3∨a=4∨a=5∨a=6∨a=7∨a=8∨a=9:=by
       clear res
       omega
-     rcases ay with ay|ay|ay|ay|ay|ay|ay|ay|ay|ay <;> rcases ev with ev|ev <;> omega
+     rcases ay with ay|ay|ay|ay|ay|ay|ay|ay|ay|ay<;>rcases ev with ev|ev<;>omega
     unfold y at sharp
     linarith
    ·linarith
@@ -496,6 +496,3 @@ theorem Point39.validH16D:Valid .h16 dSpec ⟨120,127,76,66,50,14,9,10,0,0,291,6
    ·linarith
   ·have vm:=hmt (by linarith)
    linarith
-end
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
-end

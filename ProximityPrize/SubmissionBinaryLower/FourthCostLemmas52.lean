@@ -21,7 +21,7 @@ theorem moments_eq_affineMoments (w s n:ℕ):
     (affineMomentAt w s n d 0,affineMomentAt w s n d 1,
      affineMomentAt w s n d 3,affineMomentAt w s n d 4):=by
   intro d hd
-  have hlt:d < n:=Finset.mem_range.mp hd
+  have hlt:d<n:=Finset.mem_range.mp hd
   have hcut:cut n d=0:=Nat.sub_eq_zero_of_le (Nat.le_of_lt hlt)
   have hdw:diagonalWidth s n d=gradeCount s d:=by
    simp [diagonalWidth,gradeCount,hcut]
@@ -52,7 +52,7 @@ theorem moments_eq_affineMoments (w s n:ℕ):
    (AddMonoidHom.snd ℕ (ℕ × ℕ × ℕ)))) (∑ d∈Finset.range n,momentsAt w s d)=_
   rw [map_sum,Finset.sum_apply]
   exact Finset.sum_congr rfl (fun d hd=> by rw [hterm d hd];rfl)
- ext <;> assumption
+ ext<;>assumption
 theorem charge_gap_identity {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   (kcap: ∀ i,f.k i≤3) (Az:Finset I):
   (f.WF:ℤ) - 1048574 - (∑ i∈Az,(B6402ResidualGap.charge (f.k i):ℤ)) =
@@ -61,7 +61,7 @@ theorem charge_gap_identity {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
    (if f.k i=0 then (-1:ℤ) else 0)+(if f.k i=1 then 1 else 0) +
    (if f.k i=2 then 3 else 0)+(if 3≤f.k i then 5 else 0):=by
   have hk:=kcap i
-  interval_cases h:f.k i <;> simp [B6402ResidualGap.charge]
+  interval_cases h:f.k i<;>simp [B6402ResidualGap.charge]
  have hsum:(∑ i∈Az,(B6402ResidualGap.charge (f.k i):ℤ)) =
    -((Az.filter fun i=> f.k i=0).card:ℤ)+((Az.filter fun i=> f.k i=1).card:ℤ) +
    3*((Az.filter fun i=> f.k i=2).card:ℤ)+5*((Az.filter fun i=> 3≤f.k i).card:ℤ):=by
@@ -116,5 +116,3 @@ theorem combine47 {u₀ u₁:I→ K} {q:ℕ} {S V:Finset K}
   simp only [Fin.append_left,Fin.append_right]
   have h:=Finset.card_union_le E F
   omega
-end B6407NativeLabelAssembly
-end ProximityPrize.SubmissionBinaryLower

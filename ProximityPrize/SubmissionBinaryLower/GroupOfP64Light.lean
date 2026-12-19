@@ -60,7 +60,7 @@ theorem natDegree_eval_C_le_of_coeff (c:Polynomial (Polynomial F)) (x:F) (D:ℕ)
  exact (Polynomial.natDegree_mul_le).trans (by simpa using h a)
 /-- Root counting restricted to the embedded constants. -/
 theorem exists_base_point_avoiding [Fintype F] (p:Polynomial (RatFunc F)) (hne:p≠0)
-  (hdeg:p.natDegree < Fintype.card F):
+  (hdeg:p.natDegree<Fintype.card F):
   ∃ x₀:F,Polynomial.eval (algebraMap F (RatFunc F) x₀) p≠0:=by
  by_contra hgood
  push Not at hgood
@@ -80,25 +80,25 @@ theorem fixed_resultant_eq_zero_of_common_root {P H:F[X]} {m n:ℕ} {y:F}
    simp [Polynomial.eval_add,Polynomial.eval_mul,hP,hH] at heval
   have hm:P.natDegree+(m - P.natDegree)=m:=Nat.add_sub_of_le hPdeg
   have hn:H.natDegree+(n - H.natDegree)=n:=Nat.add_sub_of_le hHdeg
-  rw [← hm, ← hn,Polynomial.resultant_add_left_deg]
+  rw [← hm,← hn,Polynomial.resultant_add_left_deg]
   ·rw [Polynomial.resultant_add_right_deg]
    ·simp [hstd]
    ·exact le_rfl
   ·exact le_rfl
  ·push Not at hne
   rcases hne with ⟨rfl,rfl⟩
-  rcases m with _ | m <;> rcases n with _ | n <;> simp_all
+  rcases m with _ | m<;>rcases n with _ | n<;>simp_all
 end Helpers
 section LemmaR
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
 /-- **Lemma R.** -/
 theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
-  (hirr:Irreducible R) (hpos:0 < R.natDegree) (hndvd: ¬ R ∣ G)
+  (hirr:Irreducible R) (hpos:0<R.natDegree) (hndvd: ¬ R∣G)
   (DZR DZG DX:ℕ)
   (hZR: ∀ j a,((R.coeff j).coeff a).natDegree≤DZR)
   (hZG: ∀ j a,((G.coeff j).coeff a).natDegree≤DZG)
   (hXR: ∀ j,(R.coeff j).natDegree≤DX) (hXG: ∀ j,(G.coeff j).natDegree≤DX)
-  (hF:(G.natDegree+R.natDegree)*DX < Fintype.card F)
+  (hF:(G.natDegree+R.natDegree)*DX<Fintype.card F)
   (S:Finset F) (P:F→Polynomial F)
   (hvan: ∀ z∈S,triEval R z (P z)=0∧triEval G z (P z)=0):
   S.card≤G.natDegree*DZR+R.natDegree*DZG:=by
@@ -112,7 +112,7 @@ theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
  let RK:K[X]:=R.map (algebraMap A K)
  let GK:K[X]:=G.map (algebraMap A K)
  have hirrK:Irreducible RK:=hprim.irreducible_iff_irreducible_map_fraction_map.mp hirr
- have hnotK: ¬ RK ∣ GK:=fun h=> hndvd (hprim.dvd_of_fraction_map_dvd_fraction_map h)
+ have hnotK: ¬ RK∣GK:=fun h=> hndvd (hprim.dvd_of_fraction_map_dvd_fraction_map h)
  have hcop:IsCoprime RK GK:=by
   by_contra hnot
   exact hnotK ((hirrK.dvd_iff_not_isCoprime).2 hnot)
@@ -132,12 +132,12 @@ theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
  let g:Polynomial F →+* RatFunc F:=algebraMap _ _
  have hg:Function.Injective g:=IsFractionRing.injective _ _
  have hpne:(Polynomial.resultant R G m n).map g≠0:=(Polynomial.map_ne_zero_iff hg).mpr hRes
- have hpdeg:((Polynomial.resultant R G m n).map g).natDegree < Fintype.card F:=by
+ have hpdeg:((Polynomial.resultant R G m n).map g).natDegree<Fintype.card F:=by
   rw [Polynomial.natDegree_map_eq_of_injective hg]
   calc
    _≤n*DX+m*DX:=hResdeg
    _=(n+m)*DX:=by ring
-   _ < _:=hF
+   _<_:=hF
  obtain ⟨x₁,hx₁⟩:=exists_base_point_avoiding _ hpne hpdeg
  let Res₁:Polynomial F:=(Polynomial.resultant R G m n).eval (Polynomial.C x₁)
  have hRes₁:Res₁≠0:=by
@@ -150,7 +150,7 @@ theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
   rw [hz,map_zero]
  have hRes₁eq:Res₁=Polynomial.resultant (triSpecializeX R x₁) (triSpecializeX G x₁) m n:=by
   simp only [Res₁,triSpecializeX]
-  rw [← Polynomial.coe_evalRingHom, ← Polynomial.resultant_map_map]
+  rw [← Polynomial.coe_evalRingHom,← Polynomial.resultant_map_map]
  have hZR': ∀ j,((triSpecializeX R x₁).coeff j).natDegree≤DZR:=by
   intro j
   simp only [triSpecializeX,Polynomial.coeff_map,Polynomial.coe_evalRingHom]
@@ -164,7 +164,7 @@ theorem card_common_le (R G:Polynomial (Polynomial (Polynomial F)))
   exact Polynomial.natDegree_resultant_le_of_coeff_natDegree_le _ _ m n DZR DZG hZR' hZG'
  have hroot: ∀ z∈S,Res₁.eval z=0:=by
   intro z hz
-  rw [hRes₁eq, ← Polynomial.coe_evalRingHom, ← Polynomial.resultant_map_map]
+  rw [hRes₁eq,← Polynomial.coe_evalRingHom,← Polynomial.resultant_map_map]
   apply fixed_resultant_eq_zero_of_common_root (y:=(P z).eval x₁)
   ·exact Polynomial.natDegree_map_le.trans Polynomial.natDegree_map_le
   ·exact Polynomial.natDegree_map_le.trans Polynomial.natDegree_map_le
@@ -203,11 +203,11 @@ theorem specializeZ_eq_zero_of_natDegree_eq_zero (Q R:Tri) (hR:R∈factors Q)
   simp [specializeZ,hRz]
  obtain ⟨c,hc⟩:=UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors (α:=Tri)
   (Multiset.mem_toFinset.mp hR)
- rw [hc, ← specializeZHom_apply,map_mul,specializeZHom_apply,hspec,zero_mul]
+ rw [hc,← specializeZHom_apply,map_mul,specializeZHom_apply,hspec,zero_mul]
 omit [Fintype F] in
 /-- Distinct normalized factors do not divide each other. -/
 theorem not_dvd_of_ne (Q R G:Tri) (hR:R∈factors Q) (hG:G∈factors Q) (hne:R≠G):
-  ¬ R ∣ G:=by
+  ¬ R∣G:=by
  intro hdvd
  have hR':=Multiset.mem_toFinset.mp hR
  have hG':=Multiset.mem_toFinset.mp hG
@@ -237,7 +237,7 @@ noncomputable def pairSet (Q:Tri) (S:Finset F) (P:F→F[X]) (e:Tri × Tri):Finse
  (casePair Q S P).filter fun z=> triEval e.1 z (P z)=0∧triEval e.2 z (P z)=0
 /-- **Lemma 3.1, case (P).** `|(P)| ≤ (Σ h)(Σ d) ≤ deg_Y Q · d_Q`. -/
 theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
-  (hF:2*Q.natDegree*P64Caps.Weighted.weightedSupportDegree Q k < Fintype.card F)
+  (hF:2*Q.natDegree*P64Caps.Weighted.weightedSupportDegree Q k<Fintype.card F)
   (S:Finset F) (P:F→F[X]):
   (casePair Q S P).card≤Q.natDegree*P64Caps.YZ.yzSupportDegree Q 1:=by
  classical
@@ -273,7 +273,7 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
    calc
     (G.natDegree+R.natDegree)*wQ≤(2*Q.natDegree)*wQ:=
       Nat.mul_le_mul_right _ (by simp only [hR] at h1 h2;omega)
-    _ < _:=hF
+    _<_:=hF
   ·intro z hz
    simp only [pairSet,Finset.mem_filter] at hz
    exact hz.2
@@ -330,7 +330,7 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
       exact Finset.mem_product.mpr ⟨he.1,he.2.1⟩) (by simp)
    _=(∑ R∈s,hR R) * ∑ R∈s,dR R:=by
      rw [Finset.sum_product]
-     simp only [← Finset.sum_mul, ← Finset.mul_sum]
+     simp only [← Finset.sum_mul,← Finset.mul_sum]
  have hb:=Finset.sum_le_sum hpair
  have hmul:(∑ R∈s,hR R) * ∑ R∈s,dR R≤Q.natDegree*P64Caps.YZ.yzSupportDegree Q 1:=
   Nat.mul_le_mul (sum_natDegree_le Q hQ) (sum_yz_le Q hQ 1)
@@ -365,19 +365,19 @@ noncomputable def lineEval (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F
 lemma eval_lineEval (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]) (z:F):
   (lineEval G x y).eval z=biEval (triSpecializeX G x) (y.eval z) z:=by
  unfold lineEval biEval
- rw [eval_map, ← coe_evalRingHom, ← Polynomial.eval₂_hom]
+ rw [eval_map,← coe_evalRingHom,← Polynomial.eval₂_hom]
 /-- A bad curve through the point `(x, y(z))` makes `g(z) = 0`. -/
 lemma lineEval_eval_eq_zero (G:Polynomial (Polynomial (Polynomial F))) (x z:F) (y P:F[X])
   (h0:triEval G z P=0) (hmatch:P.eval x=y.eval z):(lineEval G x y).eval z=0:=by
- rw [eval_lineEval, ← hmatch, ← eval_triEval_eq_biEval_triSpecializeX,h0,eval_zero]
+ rw [eval_lineEval,← hmatch,← eval_triEval_eq_biEval_triSpecializeX,h0,eval_zero]
 lemma lineEval_eq_coeff (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   lineEval G x y=((lineShift G x y).coeff 0).coeff 0:=by
  rw [lineShift_coeff_zero,coeff_zero_eq_eval_zero,eval_comp]
  simp [lineEval,evalXAt,triSpecializeX]
 /-- `g_i = 0` exactly on the lines on `G`. -/
 lemma lineEval_eq_zero_iff {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
-  (y:F[X]):lineEval G x y=0↔0 < lineOrd G x y:=by
- rw [lineEval_eq_coeff, ← Nat.one_le_iff_ne_zero.trans (Nat.pos_iff_ne_zero.symm),
+  (y:F[X]):lineEval G x y=0↔0<lineOrd G x y:=by
+ rw [lineEval_eq_coeff,← Nat.one_le_iff_ne_zero.trans (Nat.pos_iff_ne_zero.symm),
   ← ordGE_iff hG]
  constructor
  ·intro h a b hab
@@ -393,13 +393,13 @@ variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
 /-- The lines on `R`. -/
 noncomputable def lam (ω:ι ↪ F) (y:ι→F[X]) (R:Polynomial (Polynomial (Polynomial F))):
   Finset ι:=
- Finset.univ.filter fun i=> 0 < lineOrd R (ω i) (y i)
+ Finset.univ.filter fun i=> 0<lineOrd R (ω i) (y i)
 /-- Incidence count from a bound on the parameter degree of each line evaluation. -/
 theorem sum_card_sdiff_le_of_degree (ω:ι ↪ F) (y:ι→F[X])
   (R:Polynomial (Polynomial (Polynomial F))) (hR:R≠0) (d:ℕ)
   (hdeg: ∀ i,(lineEval R (ω i) (y i)).natDegree≤d) (Vs:Finset F) (P:F→F[X])
   (Az:F→Finset ι) (h0: ∀ z∈Vs,triEval R z (P z)=0)
-  (hmatch: ∀ z∈Vs, ∀ i∈Az z,(P z).eval (ω i)=(y i).eval z):
+  (hmatch: ∀ z∈Vs,∀ i∈Az z,(P z).eval (ω i)=(y i).eval z):
   ∑ z∈Vs,(Az z \ lam ω y R).card ≤
    (Finset.univ \ lam ω y R).card*d:=by
  classical
@@ -416,7 +416,7 @@ theorem sum_card_sdiff_le_of_degree (ω:ι ↪ F) (y:ι→F[X])
     ∑ z∈Vs,if i∈Az z then 1 else 0:=fun i=> Finset.card_filter _ _
   simp only [h1,h2]
   exact Finset.sum_comm
- rw [hdc, ← smul_eq_mul]
+ rw [hdc,← smul_eq_mul]
  apply Finset.sum_le_card_nsmul
  intro i hi
  have hg:lineEval R (ω i) (y i)≠0:=by
@@ -584,11 +584,11 @@ section Dead
 variable {F:Type} [Field F] [Fintype F] [DecidableEq F]
 theorem degreeX_dXPoly_lt (R:Polynomial (Polynomial (Polynomial F)))
   (hX:dXPoly R≠0):
-  Polynomial.Bivariate.degreeX (dXPoly R) < Polynomial.Bivariate.degreeX R:=by
+  Polynomial.Bivariate.degreeX (dXPoly R)<Polynomial.Bivariate.degreeX R:=by
  classical
  obtain ⟨j₀,hj₀⟩:=Polynomial.support_nonempty.mpr hX
  have hlt: ∀ j∈(dXPoly R).support,
-   ((dXPoly R).coeff j).natDegree < Polynomial.Bivariate.degreeX R:=by
+   ((dXPoly R).coeff j).natDegree<Polynomial.Bivariate.degreeX R:=by
   intro j hj
   have hne:(dXPoly R).coeff j≠0:=Polynomial.mem_support_iff.mp hj
   rw [coeff_dXPoly] at hne ⊢
@@ -606,14 +606,14 @@ theorem degreeX_dXPoly_lt (R:Polynomial (Polynomial (Polynomial F)))
    exact Finset.le_sup (f:=fun n=> (R.coeff n).natDegree)
     (Polynomial.mem_support_iff.mpr hc)
   omega
- have hpos:0 < Polynomial.Bivariate.degreeX R:=by
+ have hpos:0<Polynomial.Bivariate.degreeX R:=by
   have:=hlt j₀ hj₀
   omega
  unfold Polynomial.Bivariate.degreeX
  exact (Finset.sup_lt_iff (by exact hpos)).mpr hlt
 /-- An irreducible `R` does not divide its nonzero `X`-derivative. -/
 theorem not_dvd_dXPoly (R:Polynomial (Polynomial (Polynomial F)))
-  (hX:dXPoly R≠0): ¬ R ∣ dXPoly R:=by
+  (hX:dXPoly R≠0): ¬ R∣dXPoly R:=by
  rintro ⟨M,hM⟩
  have hR:R≠0:=by
   rintro rfl
@@ -629,9 +629,9 @@ theorem not_dvd_dXPoly (R:Polynomial (Polynomial (Polynomial F)))
  omega
 /-- **Section 4.10.2.** A factor with `∂_Y R = 0 ≠ ∂_X R` carries at most `2h·d` bad slopes. -/
 theorem card_le_of_inseparable (R:Polynomial (Polynomial (Polynomial F)))
-  (hirr:Irreducible R) (hpos:0 < R.natDegree) (hY:R.derivative=0)
+  (hirr:Irreducible R) (hpos:0<R.natDegree) (hY:R.derivative=0)
   (hX:dXPoly R≠0) (DX:ℕ) (hXcap: ∀ j,(R.coeff j).natDegree≤DX)
-  (hF:2*R.natDegree*DX < Fintype.card F) (S:Finset F) (P:F→Polynomial F)
+  (hF:2*R.natDegree*DX<Fintype.card F) (S:Finset F) (P:F→Polynomial F)
   (hvan: ∀ z∈S,triEval R z (P z)=0):
   S.card≤2*R.natDegree*P64Caps.YZ.yzSupportDegree R 1:=by
  classical
@@ -706,7 +706,7 @@ lemma nodal_mul_divByMonic (s:Finset ι) (ω:ι ↪ F) (f:F[X])
  rw [hr,zero_add] at h
  exact h
 omit [DecidableEq F] [Fintype ι] [DecidableEq ι] in
-lemma natDegree_le_of_degree_lt_nat {p:F[X]} {c D:ℕ} (h:p.degree < c) (hc:c≤D+1):
+lemma natDegree_le_of_degree_lt_nat {p:F[X]} {c D:ℕ} (h:p.degree<c) (hc:c≤D+1):
   p.natDegree≤D:=by
  by_cases hp:p=0
  ·simp [hp]
@@ -720,8 +720,8 @@ theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
   (hAn:A'≤n') (hB:B≤2*D'+1)
   (Vs:Finset F) (P:F→F[X]) (Az:F→Finset ι)
   (hdeg: ∀ z∈Vs,(P z).natDegree≤D) (hAz: ∀ z∈Vs,A≤(Az z).card)
-  (hag: ∀ z∈Vs, ∀ i∈Az z,(P z).eval (ω i)=u₀ i+z*u₁ i)
-  (hbad: ∀ z∈Vs, ¬ ∃ p₀ p₁:F[X],p₀.natDegree≤D∧p₁.natDegree≤D ∧
+  (hag: ∀ z∈Vs,∀ i∈Az z,(P z).eval (ω i)=u₀ i+z*u₁ i)
+  (hbad: ∀ z∈Vs,¬ ∃ p₀ p₁:F[X],p₀.natDegree≤D∧p₁.natDegree≤D ∧
    ∀ i∈Az z,p₀.eval (ω i)=u₀ i∧p₁.eval (ω i)=u₁ i):
   ((Vs.filter fun z=> Λs ⊆ Az z).card:ℚ) ≤
    johnsonWeightedRefinedExceptionCount n' D' A' B H:=by
@@ -753,8 +753,8 @@ theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
   Lagrange.eval_interpolate_at_node u₀ hinj hi
  have hp₁: ∀ i∈Λs,p₁.eval (ω i)=u₁ i:=fun i hi=>
   Lagrange.eval_interpolate_at_node u₁ hinj hi
- have hp₀deg:p₀.degree < Λs.card:=Lagrange.degree_interpolate_lt u₀ hinj
- have hp₁deg:p₁.degree < Λs.card:=Lagrange.degree_interpolate_lt u₁ hinj
+ have hp₀deg:p₀.degree<Λs.card:=Lagrange.degree_interpolate_lt u₀ hinj
+ have hp₁deg:p₁.degree<Λs.card:=Lagrange.degree_interpolate_lt u₁ hinj
  let f:Fin n'→F:=fun k=> (u₀ (idx k) - p₀.eval (ω (idx k)))/G.eval (ω (idx k))
  let g:Fin n'→F:=fun k=> (u₁ (idx k) - p₁.eval (ω (idx k)))/G.eval (ω (idx k))
  obtain ⟨ex,hexcard,hex⟩:=
@@ -778,7 +778,7 @@ theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
    have h1:(C z*p₁).natDegree≤D:=by
     exact (natDegree_C_mul_le z p₁).trans (natDegree_le_of_degree_lt_nat hp₁deg (by omega))
    simpa using natDegree_sub_le_of_le (natDegree_sub_le_of_le (hdeg z hzV) h0) h1
-  have hvdeg:v.degree < (D'+1:ℕ):=by
+  have hvdeg:v.degree<(D'+1:ℕ):=by
    have:v.natDegree≤D':=by
     simp only [v]
     rw [natDegree_divByMonic _ hGmon,hGdeg]
@@ -849,7 +849,7 @@ theorem card_filter_subset_le (ω:ι ↪ F) (u₀ u₁:ι→F) (Λs:Finset ι)
     have hG0:=hGne (idx k) (hidx_mem k)
     simp only [dom,Function.Embedding.coeFn_mk,f,g,Function.Embedding.trans_apply] at hk
     simp only [eval_add,eval_mul,hk.1,hk.2]
-    constructor <;> field_simp <;> ring
+    constructor<;>field_simp<;>ring
  exact_mod_cast Finset.card_le_card hsub
 /-! ### The two instances of PROOF.md (2.6) -/
 end P64Shorten
@@ -875,7 +875,3 @@ variable {F ι:Type} [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι]
 /-- The line `Y = u0 i + Z·u1 i`. -/
 noncomputable def lineOf (u₀ u₁:ι→F) (i:ι):F[X]:=
  (Polynomial.C (u₀ i):F[X])+Polynomial.X*Polynomial.C (u₁ i)
-end P64Light
-end ProximityPrize.SubmissionBinaryLower
-end
-end

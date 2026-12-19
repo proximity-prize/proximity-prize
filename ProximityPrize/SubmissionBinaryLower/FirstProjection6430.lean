@@ -36,7 +36,7 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
    spatialDegree A.layer.next+((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
@@ -121,7 +121,7 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
   (hn0:0≤n0) (hn1:0≤n1) (hn3:0≤n3) (hz:0≤z)
   (hzCap:z≤a) (hl:l=n0+n1)
   (h2:5*(1048576+phi)+2*d1+z≤5*e+5*k+2*dp+6*dc+22*l-n1-20*n3+a)
-  (short46:1000*t+1310*(2*n0+n1)≤303665000+1195*n3)
+  (short46:1000*t+1310*(2*n0+n1)≤304300000+1195*n3)
   (ha:a≤t) (hh:h+2≤t) (heps:0≤eps)
   (hk:k+eps+5≤2*t) (hphi:2*phi+eps+3≤2*t)
   (hfdeg:phi=d1+2*dy) (hdy:0≤dy)
@@ -132,12 +132,12 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
   (hpol:e≤k∨e≤2*a+4*rho)
   (hsp:2*(a+rho+fo-d1-dy)≤t-2∨4*(a+rho+fo-d1-dy)≤2*(a+t-phi)-eps-7)
   (hfp:2*(dp+rho)≤2*dy+t - 4∨4*(dp+rho)≤4*dy+2*(h+t - phi) - eps - 7):
-  285285*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*n3-63521*z:=by
+  285937*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*n3-63521*z:=by
  have sp:4*(a+rho+fo-d1-dy-t)+2*phi+eps+7≤0:=by
   rcases hsp with u | u
   ·linarith only [u,hphi]
   ·linarith only [u,ha]
- rcases hcomp with hc | hc <;> rcases hpol with hp | hp <;> rcases hfp with hf | hf <;> linarith
+ rcases hcomp with hc | hc<;>rcases hpol with hp | hp<;>rcases hfp with hf | hf<;>linarith
 theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (p0:s.P0≠0) (qn:q≠0) (r:K[X])
@@ -146,11 +146,11 @@ theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
-  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤303665000+1195*(D.n3:ℤ))
+  (short46:1000*((D.W_F:ℤ)-5242874)+1310*(2*(D.n0:ℤ)+(D.n1:ℤ))≤304300000+1195*(D.n3:ℤ))
   (cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
   CrossObjective6430 D:=by
  unfold CrossObjective6430
@@ -240,5 +240,3 @@ theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   Pcap Fcap Ccap Rlo fin10 companion polar (A.second_plane_degree_cap bn qn Rn p2 q2 width) plane
  right;left
  exact row
-end NativeGlobal311
-end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

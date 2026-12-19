@@ -17,8 +17,8 @@ theorem reduced_leading_root_order (f:F →+* L) (p:F[X]) (pn:p≠0) (x:L):
  let a:=p.map f
  let d:=(denominator p).map f
  let b:=g.map f
- have gp:g ∣ p:=EuclideanDomain.gcd_dvd_left _ _
- have gd:g ∣ p.derivative:=EuclideanDomain.gcd_dvd_right _ _
+ have gp:g∣p:=EuclideanDomain.gcd_dvd_left _ _
+ have gd:g∣p.derivative:=EuclideanDomain.gcd_dvd_right _ _
  have gn:g≠0:=fun z=> pn (by simpa [z] using gp)
  have an:a≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr pn
  have bn:b≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr gn
@@ -26,12 +26,12 @@ theorem reduced_leading_root_order (f:F →+* L) (p:F[X]) (pn:p≠0) (x:L):
  have ba:b*d=a:=by
   have fact:g*denominator p=p:=EuclideanDomain.mul_div_cancel' gn gp
   simpa only [a,b,d,Polynomial.map_mul] using congrArg (Polynomial.map f) fact
- have bda:b ∣ a:=⟨d,ba.symm⟩
- have bd:b ∣ a.derivative:=by
+ have bda:b∣a:=⟨d,ba.symm⟩
+ have bd:b∣a.derivative:=by
   simpa only [a,b,derivative_map,coe_mapRingHom] using _root_.map_dvd (Polynomial.mapRingHom f) gd
- have greatest (q:L[X]) (qa:q ∣ a) (qd:q ∣ a.derivative):q ∣ b:=by
+ have greatest (q:L[X]) (qa:q∣a) (qd:q∣a.derivative):q∣b:=by
   have e:=congrArg (Polynomial.map f) (EuclideanDomain.gcd_eq_gcd_ab p p.derivative)
-  simp only [Polynomial.map_add,Polynomial.map_mul, ← derivative_map] at e
+  simp only [Polynomial.map_add,Polynomial.map_mul,← derivative_map] at e
   change b=_ at e
   rw [e]
   exact dvd_add (dvd_mul_of_dvd_left qa _) (dvd_mul_of_dvd_left qd _)
@@ -41,7 +41,7 @@ theorem reduced_leading_root_order (f:F →+* L) (p:F[X]) (pn:p≠0) (x:L):
  have da:=pow_rootMultiplicity_dvd a x
  obtain ⟨odd,even⟩:=derivative_local_orders x a an
  change (m % 2=1→a.derivative≠0∧a.derivative.rootMultiplicity x=m-1) at odd
- change (m % 2=0→(X-C x)^m ∣ a.derivative) at even
+ change (m % 2=0→(X-C x)^m∣a.derivative) at even
  change d.rootMultiplicity x=m%2
  change b.rootMultiplicity x+d.rootMultiplicity x=m at e
  by_cases he:m%2=0
@@ -67,9 +67,8 @@ theorem reduced_leading_degree_eq_odd_sum [IsAlgClosed L] (f:F →+* L) (p:F[X])
   have hx':=(Multiset.mem_toFinset.mp hx)
   have pos:=(rootMultiplicity_pos dn).mpr ((mem_roots dn).mp hx')
   rw [reduced_leading_root_order f p pn x] at pos
-  have aPos:0 < (p.map f).rootMultiplicity x:=by omega
+  have aPos:0<(p.map f).rootMultiplicity x:=by omega
   exact cover (Multiset.mem_toFinset.mpr ((mem_roots an).mpr ((rootMultiplicity_pos an).mp aPos)))
  rw [← natDegree_map_eq_of_injective f.injective (denominator p),
   ← sum_multiplicities_eq_degree _ _ sub]
  exact Finset.sum_congr rfl (fun x _=> reduced_leading_root_order f p pn x)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

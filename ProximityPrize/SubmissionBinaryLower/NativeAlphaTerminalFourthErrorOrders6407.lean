@@ -58,7 +58,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have γ0:ord z γ=0:=extended_constant_order z _
  have ratio:Z₀=gVal/D₀^3:=by simp only [Z₀,gVal,D₀,terminalZ,map_div₀,map_pow]
  have Zord:ord z Z₀=ord z gVal-3*ord z D₀:=by
-  rw [ratio,ord_div z gn (pow_ne_zero 3 dn),ord_pow z dn] <;> rfl
+  rw [ratio,ord_div z gn (pow_ne_zero 3 dn),ord_pow z dn]<;>rfl
  have left:ext data.fourthErrA=zdVal*(γ^2*a)*Z₀^2*sVal^2/vVal:=by
   simp only [TerminalData.fourthErrA,zdVal,γ,a,Z₀,sVal,vVal,map_mul,map_pow,map_div₀]
  have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
@@ -85,5 +85,3 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
    ord_mul z (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn,
    ord_mul z (mul_ne_zero (div_ne_zero gn dn) sn) yn,
    ord_mul z (div_ne_zero gn dn) sn,ord_div z gn dn]
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

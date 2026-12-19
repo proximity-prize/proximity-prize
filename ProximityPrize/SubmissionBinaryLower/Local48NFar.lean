@@ -65,7 +65,7 @@ theorem pole_far48 (gp:0≤ G) (g0:0≤ g)
     have gap:2*i+j+2*θ-m-δ+2≤2*e+2*(a%2):=by
      linarith only [f1,force,alt,pos,bal1]
     clear * - gap hi big div ha hj h1;omega
-   have z0:G=0:=by clear * - v j1 gp;split at j1 <;> omega
+   have z0:G=0:=by clear * - v j1 gp;split at j1<;>omega
    clear * - v l0 base z0 active div
    omega
   ·have ce:a=0∧i=0∧j=0∧m%2=0∧2*L=δ+1∧2*(P+d)=m:=by
@@ -73,4 +73,3 @@ theorem pole_far48 (gp:0≤ G) (g0:0≤ g)
     omega
    clear * - ce ho wk div pq
    omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

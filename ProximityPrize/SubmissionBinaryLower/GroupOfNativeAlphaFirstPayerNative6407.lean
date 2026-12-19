@@ -27,7 +27,7 @@ theorem native_alpha_source_order_lower (D:KerD45Data) (bn:D.gj 1≠0) (x:L):
  have M:ext (planeMap Ndom)≠0:=(_root_.map_ne_zero ext).mpr (nz _ mn)
  have apos:0≤ ord x (ext (planeMap (D.gj 2))):=by rw [extended_polynomial_order];positivity
  have bpos:0≤ ord x (ext (planeMap (D.gj 1))):=by rw [extended_polynomial_order];positivity
- have nonneg:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split <;> omega
+ have nonneg:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
  unfold nativeBetaCoefficient
  rw [map_div₀,map_mul,map_mul,ord_div x (mul_ne_zero an bn') M,ord_mul x an bn']
  by_cases loc: ∃ i:I,x=jK (BinaryIRSProfile.domain i)
@@ -66,7 +66,7 @@ theorem factor_orders (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
  rw [fac,ord_mul x (pow_ne_zero 2 fne) yne,ord_pow x fne] at h
  have allow:squarePolarAllowance D x=0∨squarePolarAllowance D x=1:=by
   unfold squarePolarAllowance
-  split <;> simp
+  split<;>simp
  refine ⟨by omega,?_⟩
  rw [map_mul,ord_mul x fne yne]
  omega
@@ -105,11 +105,11 @@ theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:
  have fpos:=(A.factor_orders bn x).1
  change -squarePolarAllowance D x≤ ord x f at fpos
  change -squarePolarAllowance D x≤ ord x u
- have n:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split <;> omega
+ have n:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
  omega
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   A.G.natDegree=524288+A.layer.den.natDegree:=by
  have on:rationalOdd (nativeBetaCoefficient D)≠0:=by
   rw [A.layer.odd_eq]
@@ -138,7 +138,7 @@ private theorem degree_ge_minus_low (D:KerD45Data) (v:E) (vn:v≠0)
   intro x _
   have hx:=h x
   change -squarePolarAllowance D x≤ ord x V at hx
-  have low:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split <;> omega
+  have low:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
   omega
  have m:=Finset.sum_le_sum point
  rw [←Nat.cast_sum,hsum] at m
@@ -249,6 +249,3 @@ theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discrimina
   x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) ((_root_.map_ne_zero ext).mpr Cn) gn go
   (pol _) (pol _) (pol _) (pol _) (extend_polynomials_coprime_order x A.layer.coprime)
   vrepr Peq Qeq Ceq
-end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

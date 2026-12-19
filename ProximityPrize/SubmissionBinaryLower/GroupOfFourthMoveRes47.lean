@@ -118,7 +118,7 @@ theorem receiver (D:KerD45Data) (i:I) (hk:1≤ D.k i):val D i (D.y i):=by
   exact t
  exact ⟨eq _ (D.local_biMult_f0_f1 i).1,eq _ (D.local_biMult_f0_f1 i).2⟩
 theorem characterize (D:KerD45Data) (i:I) (b:K):
-  val D i b ↔ ∀B:K[X],B.eval (BinaryIRSProfile.domain i)=b →
+  val D i b↔∀B:K[X],B.eval (BinaryIRSProfile.domain i)=b →
    (liftC D B 1).eval (BinaryIRSProfile.domain i)=0:=by
  let a:=BinaryIRSProfile.domain i
  constructor
@@ -669,12 +669,3 @@ structure Head (p:j.Pencil) (z:K) (k:ℕ):Prop where
  low:(j.Pz z).natDegree≤ j.A.natDegree+4*wY+2*k+1
 end
 section
-end
-end Equiv
-end Reduced
-end Pencil
-end LinearJet
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

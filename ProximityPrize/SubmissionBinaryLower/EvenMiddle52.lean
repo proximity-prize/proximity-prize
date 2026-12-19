@@ -17,13 +17,13 @@ open B6430Wall1R B6407Prefix.Jet49
 theorem plainShape52 {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:TerminalPointRows kind n) :
   TShape47 kind.lowAllowance n.leading n.middle n.firstCoefficient n.initialSource
   n.firstNumerator n.secondNumerator n.finalSource n.crossPolynomial n.effectivePole
-  n.determinantRoot (n.secondNumerator-n.firstDirection) (2*n.terminalDenominator+n.finalSource) := by
+  n.determinantRoot (n.secondNumerator-n.firstDirection) (2*n.terminalDenominator+n.finalSource):=by
  obtain ⟨_,_,_,_,_,_,hi,_,_,src⟩:=wall1_basic pr
  have pe:=pr.second_factor
  have ow:=pr.wronskian
  have de:=pr.D_eq
- have node : kind.lowAllowance=1 → kind.isNode=1 := by
-  cases kind <;> decide
+ have node:kind.lowAllowance=1 → kind.isNode=1:=by
+  cases kind<;>decide
  refine ⟨hi,pr.leading_nonneg,pr.middle_lower,pr.source_lower,pr.first_source_simple,
   pr.second_source_simple,pr.first_numerator_nonneg,pr.cross_polynomial_nonneg,pr.effective_pole_nonneg,
   pr.first_factor,by omega,by omega,?_,?_,?_,?_,fun i=>pr.originY (node i),?_,src,?_,?_,?_,?_⟩
@@ -56,10 +56,10 @@ theorem plainShape52 {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:Termin
   | have t:=pr.root_triangle; clear * - x y z t; omega
   | have t:=pr.shift_triangle; clear * - x y z t; omega
 theorem middleHigh52 {i a h u y g G e p m k w r:ℤ} (s:TShape47 i a h u y g G e p m k w r)
-  (pos:0 < G) (up:r+i < w) (bill:r-e < 2*(w-G-i)) : 2*h+w ≤ 2*r ∧ w ≤ 2*r+i := by
+  (pos:0<G) (up:r+i<w) (bill:r-e<2*(w-G-i)):2*h+w≤2*r∧w≤2*r+i:=by
  have i0:=s.low
  have rn:=(s.basic pos.le).1
- have pg:p < G := by
+ have pg:p<G:=by
   by_contra! ge
   have lo:=(s.atFar pos ge).2
   omega
@@ -71,34 +71,34 @@ theorem middleHigh52 {i a h u y g G e p m k w r:ℤ} (s:TShape47 i a h u y g G e
  have mm:=s.wr
  clear * - mp mw gg ur bill i0 mm
  omega
-def MidBill52 (i k r w a e G σ : ℤ) : Prop :=
- 8*k-4*w-34-31*i+a+e ≤ σ ∧
- (0 < G → r+i < w → r-e < 2*(w-G-i) → 0 ≤ 8*k-4*w-34-31*i+a+e →
-  5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66 ≤ 3*σ)
+def MidBill52 (i k r w a e G σ:ℤ):Prop :=
+ 8*k-4*w-34-31*i+a+e≤σ ∧
+ (0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
+  5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*σ)
 private theorem cashMid52 {A B R node pole:ℕ} {i a h M e d r w G:ℤ}
-  (ia:0 ≤ i) (iu:i ≤ 1) (aa:0 ≤ a) (ee:0 ≤ e)
+  (ia:0 ≤ i) (iu:i≤1) (aa:0≤a) (ee:0≤e)
   (eqA:(A:ℤ)=a+4*d-2*(d%2)) (eqB:(B:ℤ)=h+2*d+node)
   (eqR:(R:ℤ)=11*node+A+e+M+34+31*i+12*d+4*(d%2))
   (dp:(pole:ℤ)=2*d)
-  (md:0 < G → r+i < w → r-e < 2*(w-G-i) → 2*h+w ≤ 2*r ∧ w ≤ 2*r+i) :
+  (md:0<G → r+i<w → r-e<2*(w-G-i) → 2*h+w≤2*r∧w≤2*r+i) :
   let due:=34+11*node+31*i.toNat+8*pole
-  let σ:ℤ:=((min ((R-due)+(if due ≤ R then extra51 R A B else 0))
+  let σ:ℤ:=((min ((R-due)+(if due≤R then extra51 R A B else 0))
   ((R-due)+4*(R-due+34-9*pole)):ℕ):ℤ)+8*pole
-  M+a+e ≤ σ ∧ (0 < G → r+i < w → r-e < 2*(w-G-i) → 0 ≤ M+a+e →
-  5*M-20*r+10*w-5*a+66 ≤ 3*σ):=by
+  M+a+e≤σ∧(0<G → r+i<w → r-e<2*(w-G-i) → 0≤M+a+e →
+  5*M-20*r+10*w-5*a+66≤3*σ):=by
  intro due σ
  have hd:(due:ℤ)=34+11*node+31*i+8*pole:=by unfold due; omega
- have v:M+a+e ≤ ((R-due:ℕ):ℤ):=by omega
+ have v:M+a+e≤((R-due:ℕ):ℤ):=by omega
  constructor
  ·unfold σ
   omega
  intro gp up bill nonneg
  have mh:=md gp up bill
- have rr:due ≤ R:=by omega
+ have rr:due≤R:=by omega
  unfold σ extra51
  rw [if_pos rr]
  omega
-def MidTicket52 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (db dt σ : ℤ) : Prop :=
+def MidTicket52 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (db dt σ:ℤ):Prop :=
  ∀ d m:ℤ,db=0 → dt=2*d →
   TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
    (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
@@ -112,7 +112,7 @@ private theorem midTicketCore52 {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (aa:(A.rootMultiplicity x:ℤ)=n.leading) (bb:(B.rootMultiplicity x:ℤ)=n.middle+node)
   (ro:(R:ℤ)=11*(node:ℤ)+n.leading+n.finalSource+4*n.resultantDirection) :
   MidTicket52 kind n c p
-   ((guarded51 x A B R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*p) (9*p):ℤ)+8*p) := by
+   ((guarded51 x A B R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*p) (9*p):ℤ)+8*p):=by
  intro d m hc hp sh
  have c0:c=0:=by omega
  have ia:=sh.low
@@ -132,13 +132,13 @@ theorem NativeAlphaData.TerminalData.midTicket52 {D:KerD45Data} {s:KerD45Syzygy 
   {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
   (bn:D.gj 1≠0)
   : MidTicket52 kind (data.pointNumbers x m) (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
-   ((refund49 D cut pole x:ℤ)+8*ord x (ext (planeMap pole))) := by
+   ((refund49 D cut pole x:ℤ)+8*ord x (ext (planeMap pole))):=by
  let n:=data.pointNumbers x m
  have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
    4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
  have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
  have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
-  change _ = _-_+_
+  change _=_-_+_
   exact (sub_add_cancel _ _).symm
  obtain ⟨_,low,_⟩:=atSite.site_values
  rw [extended_polynomial_order] at aa
@@ -152,5 +152,3 @@ theorem NativeAlphaData.TerminalData.midTicket52 {D:KerD45Data} {s:KerD45Syzygy 
  exact ⟨mid.1.trans (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _),
   fun g w h a=>(mid.2 g w h a).trans (mul_le_mul_of_nonneg_left
    (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _) (by decide))⟩
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

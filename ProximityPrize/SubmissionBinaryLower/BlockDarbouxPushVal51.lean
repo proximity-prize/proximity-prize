@@ -55,7 +55,7 @@ theorem skyRaw (i:I) (hc:WeightedCap w H h)
  ·simp [bn,reflect_eq_zero_iff.mpr (rfl:(0:L[X])=0)]
  have n:=uni_ne bn (J+e*(Q i).natDegree) none
  rw [uni] at n
- rw [←sub_zero (X:L[X]), ←C_0 (R:=L)]
+ rw [←sub_zero (X:L[X]),←C_0 (R:=L)]
  apply (le_rootMultiplicity_iff (a:=0) n).mp
  have a:=form_deg (d:=0) v.gc (v.pd i)
  have b:=form_deg (d:=4) hc (v.pd i)
@@ -92,7 +92,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   low:2*d+14≤ e
   high:e≤2*d+15
   dm:d≤55
-  bg:(e=2*d+15→ d*w+582200≤ G)
+  bg:(e=2*d+15→ d*w+578000≤ G)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
   lead:d*w≤ G
@@ -116,7 +116,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤55) (bd:B.natDegree≤124)
-  (wl:1048575≤ w) (tu:t≤310900):Nonempty (Tier w t g B):=by
+  (wl:1048575≤ w) (tu:t≤313600):Nonempty (Tier w t g B):=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w
@@ -578,7 +578,3 @@ theorem cross (a b c:Pair m) {t:ℝ} (ab:richV m (a.det b) t)
  ·apply aux yn ye
   rw [show b.y*a.det c=a.y*b.det c+c.y*a.det b by unfold det;ring]
   exact (a.oky.dot bc).add (c.oky.dot ab)
-end Pair
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

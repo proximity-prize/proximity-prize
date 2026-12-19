@@ -485,7 +485,7 @@ private theorem coeff_swap {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ):
   | monomial i c=>
    rw [Polynomial.Bivariate.swap_monomial_monomial]
    simp only [coeff_monomial,Finsupp.single_apply]
-   by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
+   by_cases a=i<;>by_cases b=j<;>simp [*,eq_comm]
 variable {K:Type*} [Field K] [CharP K 2]
 private theorem shifted_degree {w q W T d:ℕ} (v:Columns w q W T d→ K)
   (x:K) (y:K[X]):(P64LineOrder.lineShift (poly v) x y).natDegree≤ d:=by
@@ -606,6 +606,3 @@ theorem interpolate {I:Type*} [Fintype I] {w q W T d s H:ℕ}
   exact congrFun vord ⟨i,j,k,l⟩
  ·intro i hi l ls
   exact vjets (⟨i,hi⟩,⟨l,ls⟩)
-end ProximityPrize.SubmissionBinaryLower.B6407GradedTailInterpolation
-end
-end

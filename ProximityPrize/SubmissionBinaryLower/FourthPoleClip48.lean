@@ -36,7 +36,7 @@ theorem clip_zero (a L P:K[X]) (flat:(a*P).derivative=0)
    eval_one,sub_zero,one_mul,add_zero] at h
   rw [eval_mul] at ap
   exact (mul_eq_zero.mp h).resolve_left ap
- have dvs:(∏x∈E,(X-C x)^2) ∣ Q:=by
+ have dvs:(∏x∈E,(X-C x)^2)∣Q:=by
   refine Finset.prod_dvd_of_coprime ?_ dvd
   intro x _ y _ h
   exact (isCoprime_X_sub_C_of_isUnit_sub (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr h))).pow
@@ -68,5 +68,3 @@ theorem clip_tests [Fintype K] (a L:K[X]) (nz:a*L≠0) (n:ℕ)
  change aeval (J.symm (J ⟨x,hx⟩)).val P=0 at h
  rw [J.symm_apply_apply,coe_aeval_eq_eval] at h
  exact h
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -95,6 +95,3 @@ theorem inject10 {E:Type*} [Field E] [CharP E 2] (ι:BF64 →+* E)
  have nz:ι (elt 2627299341764893037)≠0:=(_root_.map_ne_zero ι).mpr (by decide +kernel)
  change ι (elt 2627299341764893037)*x+0=0 at xgcd10_18
  exact (mul_eq_zero.mp (by simpa using xgcd10_18:ι (elt 2627299341764893037)*x=0)).resolve_left nz
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Field
-end

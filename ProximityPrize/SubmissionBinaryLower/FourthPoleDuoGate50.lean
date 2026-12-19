@@ -14,7 +14,7 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Fixed
 def DuoRows50 (tight:Bool) (s J d l:ℕ):Type:=if tight then Price50 s J d l else Col50 s J d
 instance (tight:Bool) (s J d l:ℕ):Fintype (DuoRows50 tight s J d l):=by
- cases tight <;> unfold DuoRows50 <;> simp only [Bool.false_eq_true,if_false,if_true] <;> infer_instance
+ cases tight<;>unfold DuoRows50<;>simp only [Bool.false_eq_true,if_false,if_true]<;>infer_instance
 abbrev DuoIn50 (t E:K[X]) (F:ContactPoly K):=
  ∃H,Duo50 t E (F.coeff 0) (F.coeff 1) H
 theorem pointDuo [Fintype K] (t E:K[X]) (et:E∣t) (F:ContactPoly K) (s J:ℕ)
@@ -67,6 +67,3 @@ theorem gateDuo [Fintype K] (t E:K[X]) (et:E∣t) (tight:Bool) (F:ContactPoly (P
    omega
   ·ext v
    exact congrFun zero (i,v)
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

@@ -24,4 +24,3 @@ theorem sum6 (n A B C D:ℕ) (hB: ∀ j< n,B*j≤ A) (hD: ∀ j< n,D*j≤ C):
   have jn:=Finset.mem_range.mp hj
   rw [Nat.cast_mul,Nat.cast_sub (hB j jn),Nat.cast_sub (hD j jn),Nat.cast_mul,Nat.cast_mul]
  rw [eq,affine_sum]
-end ProximityPrize.SubmissionBinaryLower.B6407GradedTailPrice

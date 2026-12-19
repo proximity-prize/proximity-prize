@@ -33,7 +33,7 @@ theorem gapBound52 {y:K} (hy:y∈u.V):
  exact natDegree_le_of_dvd (EuclideanDomain.gcd_dvd_left _ _) (u.good _ hy).rn
 theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
   (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g) (ch:Chosen u g B)
-  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<65601)
+  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<66601)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:SideG x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
   ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (3130000000000000000*q) ∧
@@ -53,7 +53,7 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
  have H:=Roof47.roof48 u x hq pa u.hz.mem (.inl rfl) ch.safe rfl
  have ur:U∣p.r u.z^98000:=dvd_trans (u.u_dvd50 x ch (all y hy) hu ur0) (dvd_pow_self _ (by decide))
  have led:=finance b t u.hz sp flat c (u.pr_t x hq ch) ch.rt hu hc ur _ H
- have wh:g.WF≤5561900:=by
+ have wh:g.WF≤5566192:=by
   have gg:=(t.1.bound).1
   rw [(x.d u.z u.hz.mem).weight] at gg
   norm_num [wY] at gg
@@ -70,13 +70,13 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
  obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch M aw bad first
  exact ⟨E,subE,pay,A,sa.trans subM,by omega,im⟩
 private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
-  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤5000):
+  (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤5760):
   ∃U⊆W,(∀y∈U,cohort53 W tag gap mass (mass y) (gap y)) ∧
      ((W\U).image tag).card≤100000000000000:=by
  let U:=W.filter fun y=>cohort53 W tag gap mass (mass y) (gap y)
  refine ⟨U,Finset.filter_subset _ _,fun _ h=>(Finset.mem_filter.mp h).2,?_⟩
  let H (i:ℕ):=(W\U).filter fun y=>mass y/10=i
- have small (i:ℕ) (hi:i∈Finset.range 501):((H i).image tag).card≤90000010000:=by
+ have small (i:ℕ) (hi:i∈Finset.range 577):((H i).image tag).card≤90000010000:=by
   by_contra! hm
   obtain ⟨y,hy,le⟩:=Finset.exists_min_image (H i) gap
    (Finset.card_pos.mp (lt_of_lt_of_le (lt_trans (by decide) hm) Finset.card_image_le))
@@ -87,7 +87,7 @@ private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
   intro z hz
   have he:mass z/10=i:=(Finset.mem_filter.mp hz).2
   omega
- have sub:(W\U).image tag⊆(Finset.range 501).biUnion fun i=>(H i).image tag:=by
+ have sub:(W\U).image tag⊆(Finset.range 577).biUnion fun i=>(H i).image tag:=by
   intro v hv
   obtain ⟨y,hy,rfl⟩:=Finset.mem_image.mp hv
   have:=bound y (Finset.mem_sdiff.mp hy).1
@@ -134,7 +134,7 @@ private theorem joinByGap52 {α β:Type} [DecidableEq α] [DecidableEq β]
   omega
 theorem pickA48 (price:LayerPrice48)
   (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g) (ch:Chosen u g B)
-  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<65601)
+  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<66601)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:AbSide47 x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
   ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (3130000000000000000*q) ∧
@@ -145,7 +145,7 @@ theorem pickA48 (price:LayerPrice48)
   refine ⟨∅,Finset.empty_subset _,?_,W,by simp,by omega,le_of_not_gt many⟩
   exact ⟨∅,0,fun _=>∅,fun _=>0,fun i=>Fin.elim0 i,Finset.empty_subset _,fun i=>Fin.elim0 i,by simp⟩
  obtain ⟨U,V,hu,ur0,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
- have wh:g.WF≤5561900:=by
+ have wh:g.WF≤5566192:=by
   obtain ⟨_,input⟩:=side.1 u.z u.hz.mem
   have gg:=(input.narrow).1
   rw [(x.d u.z u.hz.mem).weight] at gg
@@ -155,7 +155,7 @@ theorem pickA48 (price:LayerPrice48)
  obtain ⟨sm,lo,led⟩:=u.ab_ledger49 x hq ch all sz wh side pa hu ur hc
  let d:=x.d u.z u.hz.mem
  have cap:∀i,g.k i≤3:=fun i=>by rw [←d.orders];exact x.kcap u.z u.hz.mem i
- have bound (y:K) (_:y∈W):Motion48.mass g Az y≤5000:=by
+ have bound (y:K) (_:y∈W):Motion48.mass g Az y≤5760:=by
   apply ((Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge).trans
   exact (Nat.le_add_right _ _).trans lo
  obtain ⟨Low,lowSub,lowCut,small⟩:=splitCohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree)
@@ -173,7 +173,3 @@ theorem pickA48 (price:LayerPrice48)
  have yW:joined⊆W:=sy.trans Finset.sdiff_subset
  obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch joined (fun _ h=>all _ (yW h)) bad iy
  exact ⟨E,subE.trans lowSub,pay,A,sa.trans sy,by omega,im⟩
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

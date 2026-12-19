@@ -75,6 +75,3 @@ theorem jet_zero (D j m:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
   have e:=(dvd_add_left (dvd_mul_right _ _)).mp dh
   rw [pow_succ] at e
   exact (mul_dvd_mul_iff_left (pow_ne_zero _ (g.nz z hz))).mp e
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

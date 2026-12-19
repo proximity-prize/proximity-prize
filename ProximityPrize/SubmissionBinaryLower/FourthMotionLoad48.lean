@@ -23,13 +23,13 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion48
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5561900)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5566192)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
  have hsplit (i:I):
    ((if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
-    (if i∈regular f then (318:ℤ) else 0) +
+    (if i∈regular f then (320:ℤ) else 0) +
     (if i∈three f then (2300:ℤ) else 0) +
     (if i∈Az then (9176:ℤ)+(if f.k i=0 then 6224 else 0) else 0) +
     (if i∈U then (10346:ℤ) else 0):=by
@@ -44,15 +44,15 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   ·interval_cases hki:f.k i
    ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth,Pole48.fitted,hj]
    ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth,Pole48.fitted,hj]
-   ·by_cases hr:i∈regular f <;> simp [hA,hr,three,hki,gate2Depth,Pole48.fitted,hj]
+   ·by_cases hr:i∈regular f<;>simp [hA,hr,three,hki,gate2Depth,Pole48.fitted,hj]
    ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth,Pole48.fitted,hj]
   ·have n3:i ∉ three f:=fun h3=> hA (forced h3)
-   by_cases hr:i∈regular f <;> simp [hA,hr,n3,gate2Miss,hj]
+   by_cases hr:i∈regular f<;>simp [hA,hr,n3,gate2Miss,hj]
  have hsum:((∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
-   318*((regular f).card:ℤ)+2300*((three f).card:ℤ)+9176*(Az.card:ℤ) +
+   320*((regular f).card:ℤ)+2300*((three f).card:ℤ)+9176*(Az.card:ℤ) +
    6224*((Az.filter fun i=> f.k i=0).card:ℤ)+10346*((U).card:ℤ):=by
   rw [Nat.cast_sum]
-  simp only [hsplit,Finset.sum_add_distrib, ← Finset.sum_filter,
+  simp only [hsplit,Finset.sum_add_distrib,← Finset.sum_filter,
    Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
   ring
  apply Int.ofNat_lt.mp
@@ -62,14 +62,14 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤21825 ∧
   E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤433587024*q) ∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤412087024*q) ∧
   weightedSupportDegree Q wY≤23310000000 ∧
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤151500000)
+   2*(4588:ℤ)*((Az z).card - (A48:ℤ))≤159300000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,706,(if q=1 then 5919960503 else 4439970378),(if q=1 then 252 else 336),(if q=1 then 188 else 198),(if q=1 then 429898 else 429888),7214419772,(if q=1 then 5929229422 else 8894051020),0,0⟩
+ ⟨true,743,(if q=1 then 6215958528 else 4661968896),(if q=1 then 240 else 320),(if q=1 then 178 else 188),(if q=1 then 429828 else 429818),7594193144,(if q=1 then 6234644585 else 9352184457),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -77,8 +77,8 @@ theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (3130000000000000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (3129999999900000000*q):=
-  SliceTicket.lineOrder Q 4588 21825 (433587024*q) 23310000000 151500000
-   (gateWitness q) (by rcases hq with rfl|rfl <;> decide +kernel) qn qd ht wt
+  SliceTicket.lineOrder Q 4588 21825 (412087024*q) 23310000000 159300000
+   (gateWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> by
     have h:=deficit z (Finset.mem_sdiff.mp hz).1
@@ -90,5 +90,3 @@ theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_left _ he
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw [Fin.sum_univ_one];omega
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

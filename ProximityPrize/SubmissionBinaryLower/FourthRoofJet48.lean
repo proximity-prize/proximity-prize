@@ -71,7 +71,7 @@ theorem energy48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  exact solve48 lo (ud _ _ zx) (cap _ hx) (ud _ _ zy) (cap _ hy)
   (dc.symm ▸ mul_ne_zero hn vn) (by rw [dc];exact dd) a b
 def Axis49 (D:KerD45Data) (e:ℕ):Prop:=
- e=0 ∨ ∃U:K[X],U≠0 ∧ ∀i:Fin 3,
+ e=0∨∃U:K[X],U≠0∧∀i:Fin 3,
   (U*D.gj i).derivative.natDegree+(wY+e)+2*i.val*(wY+e)≤ D.W_F+U.natDegree
 theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   (pa:Span47.Param47 S 84 f.a)
@@ -130,8 +130,3 @@ theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  refine ⟨?_,?_,?_,?_,axis49 u pin hq pa hz h0 h de⟩
  all_goals simp only [←pin.a,←pin.b,←pin.m1,←pin.m2,(pin.d z hz).weight]
  all_goals obtain ⟨a,b⟩:=h;simp only [wY] at *;lia
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

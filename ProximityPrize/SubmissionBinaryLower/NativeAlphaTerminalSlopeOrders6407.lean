@@ -99,4 +99,3 @@ theorem terminal_node_quartic_R_bound
   rw [e] at lower
   rw [lhs] at hi
   exact lower.trans hi.le
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

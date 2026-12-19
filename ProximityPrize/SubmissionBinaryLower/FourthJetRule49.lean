@@ -60,8 +60,8 @@ theorem earn_cap (r d c k n:ℕ) (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5)
 theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k n:ℕ)
   (a:At (shiftBi x y p) (shiftBi x y q) k n) (low:k≤3)
   (cap:45+31*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x)
-  (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y):
-  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x) k+17766125*profit51 x ((resultant p q 5 4).rootMultiplicity x) (q.coeff 4) (q.coeff 2)+
+  (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y) {bon:ℕ} (check:Shift.Check54 p q x y n B bon):
+  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x) k+17766125*bon+
    3104700318*(if k=0 then 1 else 0)+1330000000*(if k=1 then 1 else 0)≤
    9425^2*(resultant p q 5 4).rootMultiplicity x+3997485086+3426426789*(if 3≤ k then 1 else 0) ∧
    (k=2→ [y]∈d.keys∧d.wt [y]=70531) ∧
@@ -71,11 +71,9 @@ theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k 
      10619*(if 3≤ k then 1 else 0)≤ d.reward (taylor x P) ∧
     d.count (taylor x P)+2*(if P.eval x=y then 1 else 0)≤
      (q.eval P).rootMultiplicity x+4*((if k=0 then 1 else 0)+(if k=1 then 1 else 0)):=by
- obtain ⟨d,r,j,h⟩:=s.make n B a.cap a.fp a.fq a.ex
+ obtain ⟨d,r,j,h⟩:=s.make n B a.cap a.fp a.fq a.ex check
  have sh:=a.shape
  refine ⟨d,rate_cap d _ k n r cap low sh a.cap,fun v=>j (by omega) (by omega),?_⟩
  intro P qn e b
  obtain ⟨z,u⟩:=h P qn e b
  exact earn_cap _ _ _ k n low sh a.cap _ (fun h=>force h P e) z u
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

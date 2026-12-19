@@ -175,7 +175,7 @@ theorem far51 (q:s.marked51) (ac:cut g.a 1) (be:Exact g.b 1) (i:Fin 4)
  have h:=H.bound (mul_ne_zero bn (pow_ne_zero _ zn))
  rw [m.prod bn (pow_ne_zero _ zn),m.pol be.ne,be.order,sq,m.prod zn zn,val] at h
  norm_num at h
- rcases h with lo|hi <;> linarith
+ rcases h with lo|hi<;>linarith
 end Factors
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
@@ -252,7 +252,7 @@ theorem marked51 [Infinite L] (q:s.marked51) (a:s∈p.S 0)
   exact Or.inl (by norm_num)
  have h:(∑t∈p.S 0,(t.m 0:ℝ))≤5:=by
   have u:=Sect.head_sum p.hp (p.S 0) (p.row 0).inj
-  have v:(∑t∈p.S 0,t.m 0)≤5:=by unfold firstCap at u;split_ifs at u <;> omega
+  have v:(∑t∈p.S 0,t.m 0)≤5:=by unfold firstCap at u;split_ifs at u<;>omega
   exact_mod_cast v
  linarith [f.valBound51 s q bc,mul_le_mul_of_nonneg_right h f.zero]
 end
@@ -464,13 +464,8 @@ theorem correct51 [Infinite L] (q:s.marked51) (a:s∈p.S 0)
  refine p.brightoffset51 f s q a (fun i=>min 1 (m.dist s.P (f.θ i))) (fun _=>rfl) ac.low ?_
  have h:(∑t∈p.S 0,(t.m 0:ℝ))≤5:=by
   have u:=Sect.head_sum p.hp (p.S 0) (p.row 0).inj
-  have v:(∑t∈p.S 0,t.m 0)≤5:=by unfold firstCap at u;split_ifs at u <;> omega
+  have v:(∑t∈p.S 0,t.m 0)≤5:=by unfold firstCap at u;split_ifs at u<;>omega
   exact_mod_cast v
  have lim:=f.cap
  rw [ite_eq_right ac.ne,ac.order,Nat.cast_one] at lim
  linarith [mul_le_mul_of_nonneg_right h f.zero]
-end
-end Curve.Forest
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end
-end

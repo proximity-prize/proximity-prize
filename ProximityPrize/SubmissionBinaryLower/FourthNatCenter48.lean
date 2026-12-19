@@ -81,6 +81,3 @@ theorem charges (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
  exact ⟨(pow_dvd_pow_of_dvd n 4).trans ⟨_,pa⟩,(pow_dvd_pow_of_dvd n 2).trans ⟨_,pb⟩,
   n.trans m1,(pow_dvd_pow_of_dvd n 3).trans m2,x.chart z hz,
   ⟨v.t,n,(normalize_associated _).symm.dvd,v.tn,u.joint_jet50 x h hq rt⟩⟩
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

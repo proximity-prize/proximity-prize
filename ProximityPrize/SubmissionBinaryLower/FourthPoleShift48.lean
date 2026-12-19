@@ -14,7 +14,7 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 def shiftCol (Q:BiPoly (Polynomial K)) (y:K[X]) (k:ℕ):=(taylor (C y) Q).coeff k
 theorem shiftClip (Q:BiPoly (Polynomial K)) (x:K) (y:K[X]) (k h:ℕ)
   (ord:OrdGE Q x y h):
-  ((X-C x)^(h-k)).map C ∣ shiftCol Q y k:=by
+  ((X-C x)^(h-k)).map C∣shiftCol Q y k:=by
  have H:X^(h-k)∣ (shiftCol Q y k).comp (X+C (C x)):=by
   refine X_pow_dvd_iff.mpr fun i hi=>?_
   have e:=ord i k (by omega)
@@ -52,7 +52,7 @@ theorem shiftBounds (Q:BiPoly (Polynomial K)) (y:K[X]) (k m top J q:ℕ)
   (qd:Q.natDegree≤ J) (yd:y.natDegree≤ q)
   (bd:∀i,(Q.coeff i).natDegree≤ m)
   (zz:∀i j,((Q.coeff i).coeff j).natDegree≤ top):
-  (shiftCol Q y k).natDegree≤ m ∧ ∀j,((shiftCol Q y k).coeff j).natDegree≤ top+q*J:=by
+  (shiftCol Q y k).natDegree≤ m∧∀j,((shiftCol Q y k).coeff j).natDegree≤ top+q*J:=by
  rw [shiftExpand]
  constructor
  ·apply natDegree_sum_le_of_forall_le
@@ -68,5 +68,3 @@ theorem shiftBounds (Q:BiPoly (Polynomial K)) (y:K[X]) (k m top J q:ℕ)
  refine natDegree_mul_le.trans ?_
  rw [natDegree_natCast,zero_add,natDegree_pow,mul_comm q]
  exact Nat.mul_le_mul (by omega) yd
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

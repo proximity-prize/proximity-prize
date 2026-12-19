@@ -28,4 +28,3 @@ theorem branch16Big {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ xT
   have q0:30591220416-16680*zDen+23851*degY+118064*nThree+129428*nOne≤29704*(degK-4*db-2*dt)+39516*(degU-db-dt)+9880*(degR-db)+257920*nLow:=by
    linarith only [hk,hc,hl,hi,paid0,hs41,level]
   exact .c0m1 (by exact_mod_cast b0) (by exact_mod_cast cut) (by exact_mod_cast q0)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

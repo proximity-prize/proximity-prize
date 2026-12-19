@@ -21,7 +21,7 @@ local notation "Lo" => linear η low5
 attribute [local irreducible] linear
 private theorem packed (f:Frame S 128 16384 Hi Lo p)
   (de:S.e.natDegree≤145) (dp:p.natDegree≤145):
-  Packed S 1 0 145 Hi ∧ Packed S 1 0 145 1:=by
+  Packed S 1 0 145 Hi∧Packed S 1 0 145 1:=by
  constructor
  ·refine ⟨here S.e*C Hi-here p,?_,?_⟩
   ·apply (natDegree_sub_le _ _).trans
@@ -60,7 +60,7 @@ private theorem narrow (f:Frame S 128 16384 Hi Lo p)
   (lo:15808≤S.U.natDegree) (hi:S.e.natDegree≤145) (dp:p.natDegree≤145)
   (no: ¬ Cut S ((16819+S.U.natDegree)/3)) {A B C₀ D:F[X]}
   (dA:A.natDegree≤435) (dB:B.natDegree≤435) (dC:C₀.natDegree≤435) (dD:D.natDegree≤435)
-  (eq:(A*Hi+C₀)*S.U=(B*Hi+D)*S.e^S.ℓ):A=0 ∧ B=0 ∧ C₀=0 ∧ D=0:=by
+  (eq:(A*Hi+C₀)*S.U=(B*Hi+D)*S.e^S.ℓ):A=0∧B=0∧C₀=0∧D=0:=by
  have ex:S.e^S.ℓ∣A*Hi+C₀:= f.redU.symm.dvd_of_dvd_mul_right ⟨B*Hi+D,by rw [eq,mul_comm]⟩
  obtain ⟨W,hw⟩:=ex
  rw [mul_comm (S.e^S.ℓ)] at hw
@@ -89,10 +89,10 @@ private theorem independent (f:Frame S 128 16384 Hi Lo p)
   (lo:15808≤S.U.natDegree) (hi:S.e.natDegree≤145) (dp:p.natDegree≤145)
   (no: ¬ Cut S ((16819+S.U.natDegree)/3))
   (w:Bool × Bool × Fin (435+1) → F) (hn:w≠0):
-  (∑ i, C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)≠0:=by
- let r (i j : Bool) := row (fun t => w (i,j,t))
- let g (i : Bool) := ∑ j, pick S.U (S.e^S.ℓ) j * r i j
- have eq:(∑ i, C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)=∑ i,pick Hi 1 i*g i:=by
+  (∑ i,C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)≠0:=by
+ let r (i j:Bool):=row (fun t => w (i,j,t))
+ let g (i:Bool) := ∑ j,pick S.U (S.e^S.ℓ) j * r i j
+ have eq:(∑ i,C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)=∑ i,pick Hi 1 i*g i:=by
   rw [Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
@@ -138,7 +138,7 @@ theorem price32 (f:Frame S 128 16384 Hi Lo p)
   have a:Packed S 1 0 145 (pick Hi 1 z.1):=by unfold pick;split;exact ph;exact po
   have b:Packed S 0 S.ℓ 0 (pick S.U (S.e^S.ℓ) z.2.1):=by unfold pick;split;exact pu;exact pe
   simpa [P,square] using ((a.mul b).shift z.2.2.val).raise
-   (show 145+0+z.2.2.val ≤ 145+435 by omega)
+   (show 145+0+z.2.2.val≤145+435 by omega)
  have top (z):(P z).natDegree≤16384+S.U.natDegree+435:=by
   apply natDegree_mul_le.trans
   apply Nat.add_le_add
@@ -154,12 +154,9 @@ theorem price32 (f:Frame S 128 16384 Hi Lo p)
    rw [natDegree_pow,f.len]
    omega
   rw [natDegree_X_pow];omega
- have count:(145+435+1)*3 < Fintype.card (Bool × Bool × Fin (435+1)):=by
+ have count:(145+435+1)*3<Fintype.card (Bool × Bool × Fin (435+1)):=by
   simp only [Fintype.card_prod,Fintype.card_fin,Fintype.card_bool]
   decide
  obtain ⟨q,hq,dq,cut⟩:=interpolateWith S P 1 S.ℓ (145+435) 3 _ pk top
   (independent η f (by omega) de dp no) (by rw [f.len];decide) count
  exact no ⟨3,by decide,q,hq,by omega,cut⟩
-end Narrow52
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

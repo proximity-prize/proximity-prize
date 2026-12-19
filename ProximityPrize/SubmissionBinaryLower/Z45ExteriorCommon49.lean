@@ -86,7 +86,7 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
   (jetFactor: ∀ u:Global K wY (old+2*depthE*rho.natDegree) p.s q (q*p.seed),
    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤ p.J →
    exteriorTests2 f.F rho depthE p.J (q*p.seed+p.s*mixed q f.F) u=0 →
-   spatialEmbed6411 (rho^(2*depthE)) ∣ resultant f.F (source q (q*p.seed) u) 1 p.s)
+   spatialEmbed6411 (rho^(2*depthE))∣resultant f.F (source q (q*p.seed) u) 1 p.s)
   (test:
    (∑ i,Fintype.card (Seeds (primary p f i) p.s q (q*p.seed))) +
     (∑ i: ↥(regularSites f),Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (q*p.seed+p.s*mixed q f.F))) +
@@ -103,10 +103,10 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
     old+p.s*(f.WF - (wY - 1)) ∧
    (∀ i,resultantOrder (primary p f i) (f.k i) p.s ≤
     lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
-   ∀ z ∉ E, ∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
+   ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈fits↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
     IsCoprime rho (((evalZContact f.F z).coeff 1).eval P) →
-    old < (∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
+    old<(∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
     BCHKSSubstitutionVanish.triEval Q z P=0:=by
  classical
  let R:= ↥(regular f)
@@ -146,15 +146,15 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
   (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) d red.1 red.2.1 cap
   (fun r=> (Finset.mem_filter.mp r.property).2.1) (fun r=> (Finset.mem_filter.mp r.property).2.2)
   L (fun e=> tailDegree f e.val)
-  (fun e=> (show tailDegree f e.val≤4 by unfold tailDegree;split_ifs <;> decide).trans room)
-  Ln (fun e=> by unfold tailPower;split_ifs <;> decide) Lb Lf rho pn away depthE old
+  (fun e=> (show tailDegree f e.val≤4 by unfold tailDegree;split_ifs<;>decide).trans room)
+  Ln (fun e=> by unfold tailPower;split_ifs<;>decide) Lb Lf rho pn away depthE old
   rfl jetFactor (fun e=> (Finset.mem_filter.mp e.property).2.2) budget
  have card:Fintype.card R≤2097152:=by
   rw [Fintype.card_coe]
   exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
  exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
 theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset J)
-  (b extra A:ℕ) (hsub:(Finset.univ.filter fun i=> k i=3) ⊆ Az) (hbase:0 < b*A) (agreement:A≤ Az.card):
+  (b extra A:ℕ) (hsub:(Finset.univ.filter fun i=> k i=3) ⊆ Az) (hbase:0<b*A) (agreement:A≤ Az.card):
   2*(b*A+(∑ i,m i)+extra*(Finset.univ.filter fun i=> k i=3).card) - 1 <
   ∑ i,if i∈Az then 2*(b+m i+(if k i=3 then extra else 0)) else 2*m i:=by
  have hsplit (i:J):
@@ -164,10 +164,10 @@ theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset
   by_cases hf:i∈Az
   ·have h3:(k i=3)↔i∈(Finset.univ.filter fun i=> k i=3):=by simp
    simp only [hf,ite_true,h3]
-   split_ifs <;> ring
+   split_ifs<;>ring
   ·have n3:i ∉ (Finset.univ.filter fun i=> k i=3):=fun h=> hf (hsub h)
    simp [hf,n3]
- simp only [hsplit,Finset.sum_add_distrib, ← Finset.sum_filter,Finset.filter_mem_eq_inter,
+ simp only [hsplit,Finset.sum_add_distrib,← Finset.sum_filter,Finset.filter_mem_eq_inter,
   Finset.univ_inter,Finset.sum_const,nsmul_eq_mul,Nat.cast_id]
  have hmul:=Nat.mul_le_mul_left b agreement
  rw [← Finset.mul_sum,Nat.mul_left_comm Az.card 2 b,Nat.mul_comm Az.card b,
@@ -192,7 +192,7 @@ theorem width_gen49 (p:Plan) (hb:1≤ p.base*A6430) {J:Type} [Fintype J] (m:J→
  rw [Nat.cast_sub hpos,hmiss,h3]
  simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_sum,Nat.cast_ofNat,Nat.cast_one]
 private theorem count_le49 {α:Type} [Fintype α] (k:α→ℕ) (p:α→Prop) [DecidablePred p]:
-  (Finset.univ.filter (fun i=> k i=2 ∧ ¬ p i)).card≤(Finset.univ.filter fun i=> k i=2).card:=by
+  (Finset.univ.filter (fun i=> k i=2∧¬ p i)).card≤(Finset.univ.filter fun i=> k i=2).card:=by
  exact Finset.card_le_card (fun i hi=> Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩)
 private theorem counts_gen49 (cnt:Fin 6→ℕ) (n0 n1 n2 n3 e1 e2 reg:ℕ)
   (all:n0+n1+n2+n3=2097152) (fin:e1≤ n1) (regular:reg≤ n2)
@@ -226,4 +226,3 @@ theorem counts_native6430 {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q}
   (regLe.trans (le_of_eq a₂.symm)) ((congrArg (fun n:ℕ=> n - (regular f).card) a₂).trans exc)
   (c₀.trans a₀.symm) (cOne.trans (congrArg₂ Nat.sub a₁.symm fin)) (c₂.trans fin) c₃
   (c₄.trans exc) (c₅.trans a₃.symm)
-end ProximityPrize.SubmissionBinaryLower.B6445Fast49

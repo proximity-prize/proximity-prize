@@ -48,7 +48,7 @@ theorem childBound (S:Finset (g.Sect B))
      by_contra! e
      exact s.two t (Nat.succ_pos j) ex (act s hs) (act t ht) u
       (sibling S inj a hs hu e.1.symm) (sibling S inj a ht hu e.2.symm) (act u hu)
-    rintro (rfl|rfl) <;> assumption
+    rintro (rfl|rfl)<;>assumption
    rw [pair,Finset.sum_pair st]
    simpa using s.fork t (Nat.succ_pos j) ex (act s hs) (act t ht)
   push_neg at v
@@ -94,7 +94,7 @@ theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
   exact pos _ tm
  have ji:Set.InjOn (fun t:g.Sect B=>t.key j) ↑(insert s S):=by
   intro a ha b hb k
-  rcases Finset.mem_insert.mp ha with rfl|ha' <;> rcases Finset.mem_insert.mp hb with rfl|hb'
+  rcases Finset.mem_insert.mp ha with rfl|ha'<;>rcases Finset.mem_insert.mp hb with rfl|hb'
   ·rfl
   ·exact False.elim (h b hb' k.symm)
   ·exact False.elim (h a ha' k)
@@ -114,7 +114,3 @@ theorem exists_layer (g:Curve L) (hp:g.Prim) (B j:ℕ):
  | succ j ih=>
   obtain ⟨p,hp⟩:=ih
   exact build (fun S pos inj=>(p.next_bound S pos inj).trans hp)
-end Layer
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

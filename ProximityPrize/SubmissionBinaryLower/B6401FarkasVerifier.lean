@@ -28,5 +28,3 @@ open B6401Params B6401ContactKerD
 open scoped BigOperators
 /-! ### Exact ArkLib bound and quotient-interpolation surplus bridge -/
 /-! ### Multi-`(m, s)` Farkas + Pigeonhole core theorem -/
-end B6401FarkasVerifier
-end ProximityPrize.SubmissionBinaryLower

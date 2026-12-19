@@ -16,7 +16,7 @@ variable {h f A B g p:L[X][X]}
 section
 theorem quartic_bez (a b c u v z:L[X]) (p:u^2=(a*c).derivative)
   (q:v^2=(a*b).derivative) (r:z^2=(b*c).derivative) (n:u^2+v*z≠0):
-  ∃t:L[X],t≠0 ∧ ∃m l:L[X][X],C t=quartic a b c*m+dXBi (quartic a b c)*l:=by
+  ∃t:L[X],t≠0∧∃m l:L[X][X],C t=quartic a b c*m+dXBi (quartic a b c)*l:=by
   have e (x y s:L[X]) (a:s^2=(x*y).derivative):
     (C s:L[X][X])^2=C x*C y.derivative-C x.derivative*C y:=by
    rw [←map_pow,a,derivative_mul,map_add,map_mul,map_mul,CharTwo.sub_eq_add,add_comm]
@@ -41,7 +41,3 @@ theorem quartic_mid (a b c:L[X]):
     CharTwo.natCast_eq_mod (Nat.choose 4 2),show Nat.choose 4 2%2=0 by decide,
     Nat.cast_zero,zero_mul,monomial_zero_right,zero_add,add_zero,show Nat.choose 2 2=1 by decide,Nat.cast_one,one_mul]
   rfl
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end

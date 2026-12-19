@@ -42,4 +42,3 @@ theorem branch256Big {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ x
   have q2:29302119424-36244*zDen+87815*degY+119040*nThree-30784*nOne≤33674*(degK-4*db-2*dt)+31576*(degU-db-dt)+2696*(degR-db)+72200*nLow:=by
    linarith only [hk,hc,hl,hi,paid2,hs41,level]
   exact .c12m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

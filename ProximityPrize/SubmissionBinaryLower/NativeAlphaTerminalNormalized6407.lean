@@ -36,4 +36,3 @@ theorem terminal_normalized_order (x:F) (D V S Y zd z C₄:E)
   ord_mul x zn (mul_ne_zero Dn Vn),ord_mul x Dn Vn]
  push_cast at oz oc
  linarith only [oz,oc]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

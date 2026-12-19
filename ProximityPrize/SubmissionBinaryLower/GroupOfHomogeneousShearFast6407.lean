@@ -30,30 +30,23 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
  rw [sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
  exact spatialDegree_extend jK u un
-/-- A short deficit permits a larger interpolation at a smaller list cost.
-On the complement we reuse the ordinary beta estimate. -/
+/-- At most z exceptional sites can fail the linear-tail test. -/
 def squareBounds53 (t n m v z:ℤ):Prop:=
- ∀ e₂:ℤ,2*e₂≤t+z →
- (t+4*n+2*m≤270000 ∧
-  3967245*262144+10000000+799952*z≤4000000*t+7080884*n+3506988*m-3597236*v-65108*e₂) ∨
- 3999900*262144+10000000+729568*z≤4000000*t+7480432*n+3730192*m-3786776*v-17796*e₂
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂≤205380→0≤f₁→(45000≤f₁∨e₂-z≤f₁)→
+ 3999300*262144+10000000+747464*z≤4000000*t+7417000*n+3694412*m-3738644*v+165032*f₁-25948*e₂
 def BetaObjective (D:KerD45Data):Prop:=
   squareBounds53 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
    (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
 private theorem project (t k e l n m v z:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-  (hw:t+2*(n+m)<480221) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
+  (hw:t+2*(n+m)<482481) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
   (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2501795*n+1250811*m-1061750*v-56231*z < 288873*1000000)
-  (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z < 285285*1000000)
+  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2501795*n+1250811*m-1061750*v-56231*z<289577*1000000)
+  (noLead:1000000*t+2486881*n+1243338*m-1104114*v-63521*z<285937*1000000)
   (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
   squareBounds53 t n m v z:=by
- intro e₂ dbl
+ intro e₂ f₁ sz nn high nf cash
  subst l
- by_cases sh:t+4*n+2*m≤270000
- ·refine .inl ⟨sh,?_⟩
-  rcases cap with c|c <;> linarith
- right
- rcases cap with c|c <;> linarith
+ rcases cap with c|c<;>rcases cash with paid|paid<;>linarith
 private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
   (q r:K[X]) (qn:q≠0) (un:nativeShiftedQuotient S q r≠0)
   (capr:(r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1)
@@ -89,11 +82,11 @@ private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
    exact le_max_iff.mp h
  rcases hp with first|second
  ·have ep:=le_max_left (0:ℤ) (spatialDegree (planeValue S)-wY)
-  refine ⟨?_,Or.inr ?_⟩ <;> linarith only [kcap,first,capr,capq,nn,ep]
+  refine ⟨?_,Or.inr ?_⟩<;>linarith only [kcap,first,capr,capq,nn,ep]
  ·have ep:=le_max_right (0:ℤ) (spatialDegree v-wY)
   change k+max 0 (spatialDegree v-wY)+5≤2*((D.W_F:ℤ)-5242874) at kcap
   change max 0 (spatialDegree v-wY)≤1048576 at epcap
-  refine ⟨?_,Or.inl ?_⟩ <;> linarith only [second,capq,kcap,ep,epcap,nn,kl]
+  refine ⟨?_,Or.inl ?_⟩<;>linarith only [second,capq,kcap,ep,epcap,nn,kl]
 theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (d:NativeNonzeroSquareData s p q r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -101,7 +94,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (cap: ∀ i,D.k i≤3)
   (zcap:(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   CrossObjective6430 D∨BetaObjective D:=by
  let a:=planeMap (D.gj 2)
  let k:=nativeDeterminantValue p q r
@@ -156,7 +149,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   unfold t;linarith only [hk]
  have ep:ε≤1048576:=by
   have hk: -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree k:=native_determinant_degree_lower s p q r p2 q2 r2
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<480221 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<482481 at width
   unfold t at kc
   clear * - kc hk width;omega
  have qc:(q.natDegree:ℤ)≤ t:=by
@@ -179,15 +172,13 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have lo:=D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   unfold z t;clear * - zcap lo;omega
- by_cases matchCross:288873*1000000≤1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
+ by_cases matchCross:289577*1000000≤1000000*t+2501795*(D.n0:ℤ)+1250811*(D.n1:ℤ)-
    1061750*(D.n3:ℤ)-56231*z
  ·exact Or.inl (Or.inl matchCross)
- by_cases matchLead:285285*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
+ by_cases matchLead:285937*1000000≤1000000*t+2486881*(D.n0:ℤ)+1243338*(D.n1:ℤ)-1104114*(D.n3:ℤ)-63521*z
  ·exact Or.inl (Or.inr (Or.inl matchLead))
  right
  exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z
   (by positivity) (by positivity) (by positivity)
   (by unfold t;norm_num [wY] at width;omega) hz (by simp [l])
   (by linarith only [h,slots]) (by linarith only [h₂,slots]) hu (by linarith only [h₃,slots,ql]) (by linarith only [h₄,slots,ql]) (lt_of_not_ge matchCross) (lt_of_not_ge matchLead) hi.2
-end NativeGlobal311
-end ProximityPrize.SubmissionBinaryLower.Square6430

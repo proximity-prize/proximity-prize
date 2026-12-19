@@ -74,7 +74,7 @@ theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
    rw [← hf_eq,hE2_ord] at ha
    omega
   ·have ha:=(ord_add_of_lt x hT₁_ne hE2_ne hgt).2
-   rw [add_comm, ← hf_eq,hT₁_ord] at ha
+   rw [add_comm,← hf_eq,hT₁_ord] at ha
    omega
 /-- Exact characteristic-2 identity `γ² P + yd² Q = U G²` yields
 `min (ord x P) (ord x Q) ≤ ord x f / 2 + 2 * ord x G` whenever `ord x f` is odd. -/
@@ -166,5 +166,3 @@ theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
  have Geq:g=γ*y+nu*d:=by
   simpa only [g,γ,y,nu,d,map_add,map_mul] using congrArg (fun u=> ext (planeMap u)) hGdef
  exact alpha_odd_order_min_le x fn pn Qn gn Gn go dy Peq Qeq Geq hodd
-end NativeGlobal311
-end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430

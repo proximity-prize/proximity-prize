@@ -30,14 +30,14 @@ variable {B:K→ K[X]} {U V:K[X]} {W:Finset K}
 /-- Common witnesses for mass and cancellation. The nine units of
   tolerance allow a ten-wide partition, keeping all large fibers. -/
 def cohort53 {α β:Type} [DecidableEq β] (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (l c:ℕ):Prop:=
-  ∃cohortSet⊆W,90000010000<(cohortSet.image tag).card ∧ (∀y∈cohortSet,c≤gap y) ∧ (∀y∈cohortSet,mass y≤l+9)
+  ∃cohortSet⊆W,90000010000<(cohortSet.image tag).card∧(∀y∈cohortSet,c≤gap y)∧(∀y∈cohortSet,mass y≤l+9)
 theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card)
-  (wh:g.WF≤5561900)
+  (wh:g.WF≤5566192)
   (side:AbSide47 x p B) (pa:Span47.Param47 S 84 f.a)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V):
   let D:=(x.d u.z u.hz.mem).D
-  D.n0+D.n1+D.n3≤24350∧D.n0+Tloss47 D v.t≤5000 ∧
+  D.n0+D.n1+D.n3≤28150∧D.n0+Tloss47 D v.t≤5760 ∧
   AlphaTerminalLog6430.Ledger52 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U
    (fun l c=>c≤(p.r u.z).natDegree∧cohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree) (Motion48.mass g Az) l c) true:=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -80,7 +80,3 @@ theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  have jsmall:=Tloss47_t (x.d u.z u.hz.mem).D tp.tn
  have rsmall:=led.few
  exact ⟨sm,by omega,led⟩
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

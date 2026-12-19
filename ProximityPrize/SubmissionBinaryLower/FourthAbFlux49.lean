@@ -35,7 +35,7 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
   (dn:b.cross z y≠0) (U:Finset K) (card:U.card=2000) (sub:U⊆(l.V.erase z).erase y)
   (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree)
   (x:F):
-   1995*(2*v4 i x (b.row z (l.sub hz)).J+2*v4 i x (b.row z (l.sub hz)).Δ+7*v4 i x (loc (Twin.triple49 (b.row z (l.sub hz)).D))) ≤
+   1995*(2*v4 i x (b.row z (l.sub hz)).J+2*v4 i x (b.row z (l.sub hz)).Δ+12*v4 i x (loc (Twin.triple49 (b.row z (l.sub hz)).D))) ≤
    1995*(4*v4 i x (b.cross z y)+3*v4 i x b.B+5*v4 i x r.l+
     5*v4 i x (b.row z (l.sub hz)).E+4*v4 i x (p.BB z))+
     ∑w∈U,l.flux49 x w:=by
@@ -54,12 +54,26 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
  have j:=a.j_even i x
  by_cases h:0< v4 i x b.T
  ·by_cases s:v4 i x Ndom+v4 i x a.E< v4 i x a.J
-  ·obtain ⟨A,an,fd,dd,pay⟩:=l.cheap49 hq hz hy dn U card sub same x h
-   have u:=a.high i x s an fd dd
+  ·obtain ⟨A,an,fd,dd,dv,pay⟩:=l.cheap49 hq hz hy dn U card sub same x h
+   obtain ⟨M,eM⟩:=dv
+   let T:=loc (Twin.triple49 a.D)
+   have mn:M≠0:=right_ne_zero_of_mul (show T*M≠0 by rw [←eM];exact an)
+   have tn:T≠0:=loc_nonzero _
+   rw [eM,mul_assoc,mul_comm g.t] at fd dd
+   rw [eM,vmul i x tn mn] at pay
+   have u:=a.high i x s mn ((mul_dvd_mul_iff_left tn).mp fd) ((mul_dvd_mul_iff_left tn).mp dd)
    have v:=b.bv z (l.sub hz) x h
+   unfold T at pay
    unfold a at *
    omega
   have pay:=b.cross_inside (l.sub hz) (l.sub hy) dn x h
+  by_cases trp:0<v4 i x (loc (Twin.triple49 a.D))
+  ·obtain ⟨bm,bm3⟩:=b.triple_b52 (l.sub hz) x h trp
+   have bh:=b.bv z (l.sub hz) x h
+   unfold a at *
+   by_cases thr:v4 i x (b.row z (l.sub hz)).E=3
+   ·have:=bm3 thr;omega
+   omega
   unfold a at *
   omega
  ·have h0:v4 i x b.T=0:=by omega
@@ -71,9 +85,9 @@ theorem point49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
   unfold a at *
   omega
 theorem flux_sum49 (U:Finset K) (card:U.card=2000) (sub:U⊆l.V) (G:Finset F):
-  (∑x∈G,∑w∈U,l.flux49 x w)≤242728000:=by
+  (∑x∈G,∑w∈U,l.flux49 x w)≤280436000:=by
  rw [Finset.sum_comm]
- have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤121364:=by
+ have bd (w:K) (hw:w∈U):(∑x∈G,l.flux49 x w)≤140218:=by
   have h:=sub hw
   have m:=l.ld _ h
   have e:=(b.row _ (l.sub h)).acaps.2.2.1
@@ -86,9 +100,9 @@ theorem flux_sum49 (U:Finset K) (card:U.card=2000) (sub:U⊆l.V) (G:Finset F):
 theorem bound49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
   (dn:b.cross z y≠0) (U:Finset K) (card:U.card=2000) (sub:U⊆(l.V.erase z).erase y)
   (same:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree):
-  1995*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+7*(b.row z (l.sub hz)).D.n3) ≤
+  1995*(2*(b.row z (l.sub hz)).J.natDegree+2*(b.row z (l.sub hz)).Δ.natDegree+12*(b.row z (l.sub hz)).D.n3) ≤
   1995*(4*(b.cross z y).natDegree+3*b.B.natDegree+5*r.l.natDegree+
-   5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+242728000:=by
+   5*(b.row z (l.sub hz)).E.natDegree+4*(p.BB z).natDegree)+280436000:=by
  let a:=b.row z (l.sub hz)
  let T:=loc (Twin.triple49 a.D)
  let G:Finset F:=((a.J.map i).roots.toFinset ∪ (a.Δ.map i).roots.toFinset) ∪ (T.map i).roots.toFinset
@@ -108,10 +122,3 @@ theorem bound49 (hq:q=1∨q=2) {z y:K} (hz:z∈l.V) (hy:y∈l.V)
  have:=vSum i (p.BB z) G
  unfold a at *
  omega
-end Pen
-end Batch
-end Square
-end Span47
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

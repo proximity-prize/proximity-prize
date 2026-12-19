@@ -33,4 +33,3 @@ theorem shifted_graded_native49 {a:K[X][X]} (an:a≠0) (ab:(line a a.derivative)
   unfold coord
   rw [graded_ordinate_zero a w W s q T J hw0 u _ _ he,coeff_zero]
  exact (h wt wy j).mono (by omega) le_rfl le_rfl
-end ProximityPrize.SubmissionBinaryLower.B6407GradedShear

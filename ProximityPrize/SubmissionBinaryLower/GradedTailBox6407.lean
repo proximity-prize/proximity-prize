@@ -8,8 +8,8 @@ multiplication rules out a nonzero kernel vector with zero source. -/
 theorem exists_source_with_multipliers {K I J B:Type*} [Field K] [Fintype I] [Fintype J] [Fintype B]
   (source:(I→ K)→ₗ[K](J→ K)) (multipliers:(B→ K)→ₗ[K](J→ K))
   (injective:Function.Injective multipliers)
-  (surplus:Fintype.card J < Fintype.card I+Fintype.card B):
-  ∃ u:I→ K,u≠0 ∧ ∃ v:B→ K,source u=multipliers v:=by
+  (surplus:Fintype.card J<Fintype.card I+Fintype.card B):
+  ∃ u:I→ K,u≠0∧∃ v:B→ K,source u=multipliers v:=by
  let L:(I⊕B→ K)→ₗ[K](J→ K):=
   {toFun:=fun v=> source (fun i=> v (.inl i))-multipliers (fun b=> v (.inr b))
    map_add':=by
@@ -44,7 +44,7 @@ open Polynomial
 open scoped BigOperators
 variable {K:Type*} [Field K]
 def InBox (P:Polynomial K[X]) (D H:ℕ):Prop:=
- P.natDegree≤ D ∧ ∀ j,(P.coeff j).natDegree≤ H
+ P.natDegree≤ D∧∀ j,(P.coeff j).natDegree≤ H
 abbrev Box (D H:ℕ):=Fin (D+1) × Fin (H+1)
 theorem box_mul {P Q:Polynomial K[X]} {D H d h:ℕ}
   (p:InBox P D H) (q:InBox Q d h):InBox (P*Q) (D+d) (H+h):=by
@@ -61,7 +61,7 @@ theorem box_pow {P:Polynomial K[X]} {D H:ℕ} (p:InBox P D H) (e:ℕ):
   simp only [pow_zero,zero_mul]
   refine ⟨by simp,?_⟩
   intro j
-  by_cases zj:j=0 <;> simp [coeff_one,zj]
+  by_cases zj:j=0<;>simp [coeff_one,zj]
  | succ e ih=>
   simpa only [pow_succ,Nat.succ_mul] using box_mul ih p
 noncomputable def decode {D H:ℕ} (v:Box D H→ K):Polynomial K[X]:=
@@ -156,7 +156,7 @@ theorem exists_interpolant_with_tail_boxes {I J L:Type*} [Fintype I] [Fintype J]
   (jets: ∀ j u,InBox (jet j u) (D j+d j) (H j+h j))
   (surplus:Fintype.card J+(∑ j,(D j+d j+1)*(H j+h j+1)) <
    Fintype.card I+(∑ j,(D j+1)*(H j+1))):
-  ∃ u:I→ K,u≠0∧ord u=0 ∧ ∀ j,tail j∣jet j u:=by
+  ∃ u:I→ K,u≠0∧ord u=0∧∀ j,tail j∣jet j u:=by
  classical
  let Rows:=J ⊕ (Σ j:L,Box (D j+d j) (H j+h j))
  let Extras:=Σ j:L,Box (D j) (H j)
@@ -166,10 +166,10 @@ theorem exists_interpolant_with_tail_boxes {I J L:Type*} [Fintype I] [Fintype J]
     | .inr ⟨j,a⟩=> ((jet j u).coeff a.1.val).coeff a.2.val
    map_add':=fun u v=> by
     funext r
-    cases r <;> simp [Polynomial.coeff_add]
+    cases r<;>simp [Polynomial.coeff_add]
    map_smul':=fun c u=> by
     funext r
-    cases r <;> simp [Polynomial.coeff_smul] }
+    cases r<;>simp [Polynomial.coeff_smul] }
  let right:(Extras→ K)→ₗ[K](Rows→ K):=
   {toFun:=fun u r=> match r with
     | .inl _=> 0
@@ -213,5 +213,3 @@ theorem exists_interpolant_with_tail_boxes {I J L:Type*} [Fintype I] [Fintype J]
    exact congrFun eq (.inr ⟨j,k,a⟩)
   refine ⟨decode b,?_⟩
   rw [equal,mul_comm]
-end ProximityPrize.SubmissionBinaryLower.B6407GradedTailBox
-end

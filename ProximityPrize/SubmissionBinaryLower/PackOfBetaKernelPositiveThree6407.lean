@@ -45,6 +45,3 @@ theorem native_positive_at_three (data:NativeFlatBetaData s p q r)
  rw [ord_mul _ ge data.R_ne,ord_algebraMap,rootMultiplicity_C,Nat.cast_zero,zero_add] at rho
  rw [ord_algebraMap] at a
  exact ⟨a,rho⟩
-end
-end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-end

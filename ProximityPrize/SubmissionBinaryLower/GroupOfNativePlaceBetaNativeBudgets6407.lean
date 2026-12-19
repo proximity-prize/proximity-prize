@@ -61,8 +61,8 @@ theorem slope_fibre_zero_iff_of_positive {D:KerD45Data} (i:I) (pos:1≤ D.k i) (
   exact ⟨coeff4.symm,coeff2.symm⟩
  ·rintro ⟨az,bz⟩
   have dv:=native_horizontal_slope_contact_flat_lift (D:=D) i small (C y)
-   (by change (X-C x)^8 ∣ C y-C y;rw [sub_self];exact dvd_zero _)
-  have d:X-C x ∣ D.f1.eval (C y):=by
+   (by change (X-C x)^8∣C y-C y;rw [sub_self];exact dvd_zero _)
+  have d:X-C x∣D.f1.eval (C y):=by
    rw [←pow_one (X-C x)]
    exact (pow_dvd_pow _ (by omega:1≤2*D.k i-1)).trans dv
   have e:=dvd_iff_isRoot.mp d
@@ -150,7 +150,7 @@ theorem native_beta_source_root_partition {D:KerD45Data} {S:KerD45Syzygy D}
    obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp hx
    change (Ndom.map jK).eval (jK (BinaryIRSProfile.domain i))=0
    rw [eval_map,←map_zero jK,eval₂_at_apply,locator_root]
-  constructor <;> rintro ⟨p,inD⟩ <;> refine ⟨?_,inD⟩
+  constructor<;>rintro ⟨p,inD⟩<;>refine ⟨?_,inD⟩
   ·rw [df,eval_add,eval_mul,eval_pow,eval_pow,h inD,zero_mul,zero_add] at p
    by_contra z
    exact pow_ne_zero 8 z p
@@ -170,6 +170,3 @@ theorem native_beta_source_root_partition {D:KerD45Data} {S:KerD45Syzygy D}
   rw [sum_multiplicities_eq_degree d dr Finset.Subset.rfl]
   exact natDegree_map_eq_of_injective (jK).injective _
  exact ⟨c,inter,apart,deg⟩
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

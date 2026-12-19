@@ -15,7 +15,7 @@ variable {I J:Type*} (S:Finset I) (Q:Finset J) (f:I→ J→ℝ)
 def fee (b c:J) (x:ℝ):ℝ:=x^2+2*(if b=c then 0 else x^2)
 theorem fee_nonneg (b c:J) (x:ℝ):0≤ fee b c x:=by
  unfold fee
- split_ifs <;> positivity
+ split_ifs<;>positivity
 theorem row (b:J) (z:J→ℝ) (T:Finset J) (count:T.card≤2097152):
   3*(∑c∈T,z c)^2≤2097154*∑c∈T,fee b c (z c):=by
  let ys:=∑c∈T,z c
@@ -30,7 +30,7 @@ theorem row (b:J) (z:J→ℝ) (T:Finset J) (count:T.card≤2097152):
  simp only [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_const,nsmul_eq_mul,
   Finset.sum_ite_eq] at sum
  have ct:(T.card:ℝ)≤2097152:=by exact_mod_cast count
- have extra:(if b∈T then 6*ys^2 else 0)≤6*ys^2:=by split_ifs <;> first | exact le_rfl | positivity
+ have extra:(if b∈T then 6*ys^2 else 0)≤6*ys^2:=by split_ifs<;>first | exact le_rfl | positivity
  unfold ys at *
  linarith only [sum,extra,mul_le_mul_of_nonneg_right ct (sq_nonneg (∑c∈T,z c))]
 theorem triples (F:J→ J→ J→ℝ) (ab:∀b c d,F b c d=F c b d)
@@ -293,17 +293,17 @@ private theorem level_num (u s:ℤ) (B:ℕ) (n:0≤ u) (l:u≤57222) (t:Tier s B
  have q:(u:ℝ)≤57222:=by exact_mod_cast l
  rcases t with ⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩|⟨rfl,z⟩
  ·have c:(1600000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 516 10600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 516 10600000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
  ·have c:(489000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 510 23500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 510 23500000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
  ·have c:(274000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 501 42500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 501 42500000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
  ·have c:(164000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 486 73600000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 486 73600000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
  ·have c:(93000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 452 140500000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 452 140500000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
  ·have c:(66000000000000000:ℝ)≤(B:ℝ):=by exact_mod_cast z
-  apply num _ _ u 397 229400000000 B (by push_cast;ring) (by push_cast;ring) p q <;> first | norm_num1;done | linarith only [c]
+  apply num _ _ u 397 229400000000 B (by push_cast;ring) (by push_cast;ring) p q<;>first | norm_num1;done | linarith only [c]
 theorem cardinal (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   (s:ℤ) (B:ℕ) (tier:Tier s B) (u:ℤ) (n:0≤ u) (l:u≤57222)
   (diag:∀i∈S,4355000000000000-5000000000*u≤ Sphere47.gram T f i i)
@@ -338,8 +338,3 @@ theorem high (f:I→ J→ℤ)
  rw [Finset.sum_const,nsmul_eq_mul] at h
  by_contra fail
  exact not_lt.mpr h (mul_neg_of_pos_of_neg (by omega) (by omega))
-end
-end
-end Quintic47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

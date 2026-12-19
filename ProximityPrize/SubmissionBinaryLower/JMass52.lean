@@ -17,16 +17,16 @@ noncomputable section
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 private def vec8:List BF64:=[elt 8579163616932992086,elt 14201539980197455030,elt 380895073862046077,elt 15005724791827166294]
-private theorem hi8 : readVec η 6 vec8 (linear η high8)=1:=by
+private theorem hi8:readVec η 6 vec8 (linear η high8)=1:=by
  rw [read_linear,show dot 6 vec8 high8=1 by decide +kernel,map_one]
-private theorem lo8_0 : readVec η 6 vec8 ((linear η low8)^(2^0))=0:=by
+private theorem lo8_0:readVec η 6 vec8 ((linear η low8)^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 6 vec8 (shift 0 low8)=0 by decide +kernel,map_zero]
-private theorem lo8_1 : readVec η 6 vec8 ((linear η low8)^(2^1))=0:=by
+private theorem lo8_1:readVec η 6 vec8 ((linear η low8)^(2^1))=0:=by
  rw [linear_shift,read_linear,show dot 6 vec8 (shift 1 low8)=0 by decide +kernel,map_zero]
 private def vec9:List BF64:=[elt 12896990603122257228,elt 9652093818385525639]
-private theorem hi9 : readVec η 6 vec9 (linear η high9)=1:=by
+private theorem hi9:readVec η 6 vec9 (linear η high9)=1:=by
  rw [read_linear,show dot 6 vec9 high9=1 by decide +kernel,map_one]
-private theorem lo9_0 : readVec η 6 vec9 ((linear η low9)^(2^0))=0:=by
+private theorem lo9_0:readVec η 6 vec9 ((linear η low9)^(2^0))=0:=by
  rw [linear_shift,read_linear,show dot 6 vec9 (shift 0 low9)=0 by decide +kernel,map_zero]
 private theorem axis8_1024 (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
@@ -81,8 +81,8 @@ private theorem price1536 (f:Frame S 1024 2048 (linear η high8) (linear η low8
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem price2048 (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
@@ -102,8 +102,8 @@ private theorem price2048 (f:Frame S 1024 2048 (linear η high8) (linear η low8
    dsimp only at eq
    have hk:k.val=0∨k.val=1∨k.val=2:=by omega
    have hk':k'.val=0∨k'.val=1∨k'.val=2:=by omega
-   rcases hk with hk|hk|hk <;> rcases hk' with hk'|hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk|hk<;>rcases hk' with hk'|hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid u v w 11 1 1 319 43 _ (by decide)
@@ -112,8 +112,8 @@ private theorem price2048 (f:Frame S 1024 2048 (linear η high8) (linear η low8
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 omit [CharP F 2] in
@@ -127,7 +127,7 @@ private theorem price2560 (f:Frame S 1024 2048 (linear η high8) (linear η low8
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem price3072 (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
@@ -141,7 +141,7 @@ private theorem price3072 (f:Frame S 1024 2048 (linear η high8) (linear η low8
    (by rw [f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext <;> dsimp only <;> omega
+   ext<;>dsimp only<;>omega
   ·omega
   ·decide
  by_cases one:S.e.natDegree=1
@@ -155,8 +155,8 @@ private theorem price3072 (f:Frame S 1024 2048 (linear η high8) (linear η low8
    dsimp only at eq
    have hk:k.val=0∨k.val=1:=by omega
    have hk':k'.val=0∨k'.val=1:=by omega
-   rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤5:=by omega
@@ -166,7 +166,7 @@ private theorem price3072 (f:Frame S 1024 2048 (linear η high8) (linear η low8
   (by rw [f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext <;> dsimp only <;> omega
+  ext<;>dsimp only<;>omega
  ·omega
  ·decide
 private theorem price3072high (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
@@ -183,8 +183,8 @@ private theorem price3072high (f:Frame S 2048 1024 (linear η high9) (linear η 
    dsimp only at eq
    have hk:k.val=0∨k.val=1∨k.val=2:=by omega
    have hk':k'.val=0∨k'.val=1∨k'.val=2:=by omega
-   rcases hk with hk|hk|hk <;> rcases hk' with hk'|hk'|hk' <;>
-    simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+   rcases hk with hk|hk|hk<;>rcases hk' with hk'|hk'|hk' <;>
+    simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
   ·omega
   ·decide
  apply grid u (flat S) w 15 0 1 319 29 _ (by decide)
@@ -193,8 +193,8 @@ private theorem price3072high (f:Frame S 2048 1024 (linear η high9) (linear η 
   dsimp only at eq
   have hk:k.val=0∨k.val=1:=by omega
   have hk':k'.val=0∨k'.val=1:=by omega
-  rcases hk with hk|hk <;> rcases hk' with hk'|hk' <;>
-   simp only [hk,hk'] at eq <;> ext <;> dsimp only <;> omega
+  rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
+   simp only [hk,hk'] at eq<;>ext<;>dsimp only<;>omega
  ·omega
  ·decide
 end
@@ -208,7 +208,7 @@ structure Caps52 (H z y m:ℤ):Prop extends Caps46 H z y m where
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_eq52 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
- exact Nat.pow_right_injective (by decide:2 > (1:ℕ)) x
+ exact Nat.pow_right_injective (by decide:2>(1:ℕ)) x
 theorem caps52 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -309,5 +309,3 @@ theorem caps52 (A:NativeAlphaData s p q R T)
   by_cases upper:4096≤(U.natDegree:ℤ)
   ·exact .inl upper
   exact .inr (bound _ (f.witness (price3072high emb f (by omega))))
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

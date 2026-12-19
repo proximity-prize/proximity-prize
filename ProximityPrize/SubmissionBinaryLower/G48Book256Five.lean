@@ -41,4 +41,3 @@ theorem branch256Five {db dt H degR zDen degK degU degY nLow nOne nThree K c Λ 
   have q2:88093952256-106824*zDen+263397*degY+356840*nThree≤100970*(degK-4*db-2*dt)+94704*(degU-db-dt)+8968*(degR-db)+336696*nLow:=by
    linarith only [hk,hc,hl,hi,paid2,hs41,level,cm]
   exact .c11m1 (by exact_mod_cast b0) (by exact_mod_cast b1) (by exact_mod_cast b2) (by exact_mod_cast cut) (by exact_mod_cast q0) (by exact_mod_cast q1) (by exact_mod_cast q2)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

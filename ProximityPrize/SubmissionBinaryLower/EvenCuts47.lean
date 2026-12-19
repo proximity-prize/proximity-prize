@@ -6,8 +6,8 @@ set_option maxHeartbeats 41000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1310*(2*x 4+x 5)≤303665000+1195*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤305140000+1142*x 6)
+  (short39:1000*x 1+1310*(2*x 4+x 5)≤304300000+1195*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤305860000+1142*x 6)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z) ∨
    (wall1Fourth x∧wall1Correction x∧tsA x∧FourthRow47 x z)):
   terminalPrices x z:=by
@@ -38,20 +38,10 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   push Not at fail
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
-  ·rcases row with row|(row|⟨big,row⟩)|(row|⟨big,row⟩)
-   ·unfold EvenRow47 qDegree uDegree yDegree at row;linarith
-   ·unfold EvenJoint32 qDegree uDegree yDegree at row;linarith
-   ·unfold yDegree at big;unfold EvenRow47 qDegree uDegree yDegree at row;linarith
-   ·unfold EvenJoint64 qDegree uDegree yDegree at row;linarith
-   ·unfold yDegree at big;unfold EvenRow47 qDegree uDegree yDegree at row;linarith
+  ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;linarith
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
-   rcases row with row|(row|⟨big,row⟩)|(row|⟨big,row⟩)
-   ·unfold EvenRow47 qDegree uDegree yDegree at row;linarith
-   ·unfold EvenJoint32 qDegree uDegree yDegree at row;linarith
-   ·unfold yDegree at big;unfold EvenRow47 qDegree uDegree yDegree at row;linarith
-   ·unfold EvenJoint64 qDegree uDegree yDegree at row;linarith
-   ·unfold yDegree at big;unfold EvenRow47 qDegree uDegree yDegree at row;linarith
+   unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row;linarith
  ·by_contra fail
   push Not at fail
   obtain ⟨objD,objL,objE⟩:=fail
@@ -64,4 +54,3 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
    linarith only [n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,s,odd,r,c,p,bb,riii,mass,ta,hz,hzt,short39,tight42,row,objD,objL,objE]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -410,7 +410,3 @@ variable {F:Type*} [Field F] (i:K →+* F) (x:F)
 end
 section
 noncomputable def ga (p:Cool f):=EuclideanDomain.gcd f.Δ p.n
-end
-end Twin.Cool.Link.Root
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

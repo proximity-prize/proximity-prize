@@ -38,7 +38,7 @@ theorem invRefl (p:K[X]) {n:ℕ} (pc:p.natDegree≤ n):
  have cap:(reflect n p).natDegree≤ n:=natDegree_reflect_le.trans (max_le le_rfl pc)
  have e:=eval₂_reflect_mul_pow ((φ).comp (C:K→+*K[X])) ξ n (reflect n p) cap
  have eq:eval₂RingHom ((φ).comp (C:K→+*K[X])) ξ=φ:=by
-  apply ringHom_ext <;> simp
+  apply ringHom_ext<;>simp
  rw [reflect_reflect,invOf_eq_inv] at e
  change _*ξ^n=eval₂RingHom ((φ).comp C) ξ (reflect n p) at e
  rw [eq,mul_comm] at e
@@ -95,14 +95,14 @@ theorem revPoly (p:K[X]):
     map_zero,mul_zero,add_zero,and_self]
  | add p q hp hq=>
    simp only [map_add,hp.1,hp.2,hq.1,hq.2]
-   constructor <;> ring
+   constructor<;>ring
  | monomial n a h=>
    rw [pow_succ,←mul_assoc]
    generalize hb:C a*X^n=P at h ⊢
    obtain ⟨u,v⟩:=dx N
    obtain ⟨l,r⟩:=invdx N
    simp only [map_mul,map_add,revX,d.m1,d.m2,l,r,h.1,h.2,u,v,map_one,map_zero]
-   constructor <;> ring
+   constructor<;>ring
 end
 section
 local notation "ρ" => rev K
@@ -122,7 +122,7 @@ theorem revRat (y:E):
   have g (a x:E):d.d2 (a^4*x)=a^4*d.d2 x:=by
    rw [d.m2,(d.pow4 _).1,(d.pow4 _).2.1,zero_mul,zero_mul,add_zero,add_zero]
   simp only [e,f,g,map_mul,map_pow] at b
-  constructor <;> apply mul_left_cancel₀ (pow_ne_zero 4 n)
+  constructor<;>apply mul_left_cancel₀ (pow_ne_zero 4 n)
   ·exact b.1.trans (by ring)
   ·exact b.2.trans (by ring)
 include N in
@@ -659,15 +659,10 @@ theorem amplify_val (F:Box K M) (u:M) (y R z:E) (i:Fin 3):
    simp only [row,amplify,scale_apply,map_mul,map_pow,evC];ring
   rw [vals,vals]
   simp only [e]
-  fin_cases i <;> simp<;> ring
+  fin_cases i<;>simp<;> ring
 theorem Span.read (a:Span q w H b z δ) {r m:K[X]} (md:m.natDegree≤ w) (rd:r.natDegree≤ b)
   (u:q.space K) (j:Fin 4) (k:Fin 2) (y:E):
   V(revTag w y) (core q w H z δ r m j k u)=
    ξ^(bill q w H z δ j k)*ρ (V(y) (q.pol r m j k u)):=by
   rw [core,LinearMap.comp_apply,(turnLinear w (bill q w H z δ j k)).choose_spec]
   exact revChart _ _ (a.cap j k u md rd)
-end Mirror51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end

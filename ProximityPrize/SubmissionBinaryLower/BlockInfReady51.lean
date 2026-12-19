@@ -17,11 +17,11 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 theorem capture51
   {K':Type} [Field K'] [CharP K' 2] [Fintype K']
   {I' R':Type} [Fintype I'] [DecidableEq I'] [Fintype R']
-  {w W WF s q T H J d d1 h e β:ℕ} {bonus:K'→ℕ} (hw:1 < w) (hs:1≤ s) (hH:H≤ T)
+  {w W WF s q T H J d d1 h e β:ℕ} {bonus:K'→ℕ} (hw:1<w) (hs:1≤ s) (hH:H≤ T)
   (x:I' ↪ K') (y:I'→K'[X]) (hy: ∀ i,(y i).natDegree≤ q)
   (k m b:I'→ℕ) (reg:R'→I') (br:R'→ℕ)
   (R₀:Finset I') (extra:ℕ)
-  (cover: ∀ i∈R₀, ∃ r,reg r=i∧br r=extra)
+  (cover: ∀ i∈R₀,∃ r,reg r=i∧br r=extra)
   (marks: ∀ i,b i≠0 → ∃ r,reg r=i∧br r=b i)
   (fc:KerDIdx w WF 1→K'[X]) (F:ContactPoly (Polynomial K'))
   (heq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
@@ -30,7 +30,7 @@ theorem capture51
   (hirrK:Irreducible (liftCRat F)) (total:totalDegree F=5)
   (quartic:(F.coeff 1).natDegree=4) (fdeg: ∀ j,(F.coeff j).natDegree≤5)
   (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-  (exactOrd: ∀ i, ∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
+  (exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
   (kreg: ∀ r,k (reg r)=2) (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
   (U:Finset I') (S:Finset K') (P₀:K'→ K'[X]) (t:K'[X])
   (p:FixedData F x y k U S P₀ t H)
@@ -53,7 +53,7 @@ theorem capture51
    ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈Az↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →
-    W < (∑ i,if i∈Az then 2*fitted (k i) (m i) d d1 (i∈U) else 2*b i)+4*s*t.natDegree+bonus z →
+    W<(∑ i,if i∈Az then 2*fitted (k i) (m i) d d1 (i∈U) else 2*b i)+4*s*t.natDegree+bonus z →
     BCHKSSubstitutionVanish.triEval Q z (P₀ z)=0:=by
  let JB:=(W+10360*e)/(w - 1)
  have exRows:Fintype.card (ExceptionalRows Empty s JB T H Empty.elim)=0:=by
@@ -473,9 +473,3 @@ theorem ready51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  have ans:=native_roof ep jet (pin.chart z zS) sr cols b
  rw [(pin.d z zS).contact,(pin.d z zS).weight] at ans
  exact ans
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

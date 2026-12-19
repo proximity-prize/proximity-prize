@@ -64,6 +64,3 @@ theorem multiple_order (Q R:Tri K) (L:K[X][X]) (x:K) (y:K[X]) (n:ℕ)
  intro k
  rw [eq,shiftCol,taylor_mul,taylor_C,coeff_C_mul]
  exact dvd_mul_of_dvd_right (shiftClip _ x y k n ord) _
-end Mandatory
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

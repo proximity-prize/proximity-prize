@@ -39,8 +39,6 @@ theorem inverseMid47 (u a b c P Q R:F) (hu:u≠0)
   weightA47 u a b c=Q/u+R∧weightB47 u a b=P/u+Q∧weightC47 u a=u⁻¹+P:=by
  subst a b c
  unfold weightA47 weightB47 weightC47
- refine ⟨?_,?_,rfl⟩ <;> field_simp
+ refine ⟨?_,?_,rfl⟩<;>field_simp
  ·linear_combination CharTwo.two_eq_zero (R:=F)*(P^2+u*P^3)
  ·linear_combination CharTwo.two_eq_zero (R:=F)*(u*P^2)
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

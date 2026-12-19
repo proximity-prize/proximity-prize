@@ -59,7 +59,7 @@ theorem readVals (md:m.natDegree≤ w) (rd:r.natDegree≤ b)
   have b₂:=readRows N a v md rd u 2 y
   have b₃:=readRows N a v md rd u 3 y
   simp only [Fin.val_zero,Fin.val_one,show (2:Fin 4).val=2 by rfl,show (3:Fin 4).val=3 by rfl] at b₀ b₁ b₂ b₃
-  fin_cases i <;> simp [vals,tri,Four.out,Four.one,Four.two,Layout.family,-Polynomial.coe_eval₂RingHom]
+  fin_cases i<;>simp [vals,tri,Four.out,Four.one,Four.two,Layout.family,-Polynomial.coe_eval₂RingHom]
   ·linear_combination b₀+ρ Z₀*b₁+(ρ Z₀)^2*b₂+(ρ Z₀)^3*b₃
   ·linear_combination b₁+(ρ Z₀)^2*b₃
   ·linear_combination b₂+ρ Z₀*b₃
@@ -139,7 +139,7 @@ theorem toll {i:Fin 3} {d g t c:ℕ}
   rw [me,jWt] at e
   have hi:=i.isLt
   generalize i.val=k at e hi ⊢
-  interval_cases k <;> norm_num at e ⊢<;> omega
+  interval_cases k<;>norm_num at e ⊢<;> omega
 include N a v in
 theorem loss {P B:K[X]} {c n:ℕ} (md:m.natDegree≤ w)
   (rn:r≠0) (rd:r.natDegree=b) (bd:B.natDegree+c=q.D)
@@ -266,15 +266,17 @@ def equiv44 (h f:BiPoly K) (y:E) (dL:Hasse EL):=
   eval₂RingHom ψ (σ y) (f.map μ) =eval₂RingHom ψ (σ y) (h.map μ)*dL.d1 (σ y)
 include N NL a v in
 theorem clipTall {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
+  {t:K[X]} (tb:t∣B) (tn:t≠0) (tz:t.natDegree=z)
   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b) (bd:B.natDegree+c=q.D)
   (dy:equiv44 h f y dL)
   (n₀:T₀≠0) (n₁:T₁≠0) (n₂:T₂≠0)
-  (c₀:IsCoprime T₀ r) (c₁:IsCoprime T₁ r) (c₂:IsCoprime T₂ r)
-  (p₀:tilt44 q z δ<2*T₀.natDegree+cut44 q c S T 0)
-  (p₁:tilt44 q z δ<2*(k+T₁.natDegree)+cut44 q c S T 1)
-  (p₂:tilt44 q z δ<2*(j+T₂.natDegree)+cut44 q c S T 2)
+  (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t)) (c₂:IsCoprime T₂ (r*t))
+  (p₀:tilt44 q z δ<2*T₀.natDegree+cut44 q c S T 0+42*z)
+  (p₁:tilt44 q z δ<2*(k+T₁.natDegree)+cut44 q c S T 1+42*z)
+  (p₂:tilt44 q z δ<2*(j+T₂.natDegree)+cut44 q c S T 2+42*z)
   (U:Submodule L (q.space L))
+  (pad:∀u∈U,q.Padded (μ t) u)
   (ok:∀a∈U,q.impact (h.map μ) (f.map μ) (μ r) (μ m) (μ T₀) (μ T₁) (μ T₂)
     (σ y) (value51 (h.map μ) (f.map μ) dL (σ y)) a)
   (hi:∀u∈U,orders44 (upper q w H z δ (μ r) (μ m) h' f') h' f' dL u (revTag w (σ y)) S T):
@@ -284,7 +286,7 @@ theorem clipTall {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
   (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.one y z a.val) ∧
     paid j (fun a:V=>F.two y z a.val):=by
   have sub: ∀u∈q.projSub U,q.tallConstraints (tilt44 q z δ) (cut44 q c S T)
-    h f r m B T₀ T₁ T₂ y (value51 h f d y) u:=by
+    h f r m B (T₀*t^21) (T₁*t^21) (T₂*t^21) y (value51 h f d y) u:=by
    apply Layout.projSub_tall _ _ _ _ _ _ _ _ _ _ _ _ _ rn U
    obtain ⟨tl⟩:=tt.extend51 N NL
    intro u hu
@@ -294,13 +296,16 @@ theorem clipTall {T₀ T₁ T₂:K[X]} {c S T k j:ℕ} (kp:0< k) (jp:0< j)
     rw [natDegree_map,rd]
    ·change (B.map ι).natDegree+c=q.D
     rw [natDegree_map,bd]
-   exact Layout.constrain tl (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
-    (Polynomial.map_ne_zero n₂) (c₀.map μ) (c₁.map μ) (c₂.map μ) u (ok u hu)
-  exact ⟨fun u=>(sub _ u.property).1.vanish bn p₀,
-    Tall.pay rn bn n₁ kp p₁ (fun u=>(sub _ u.property).2.1),
-    Tall.pay rn bn n₂ jp p₂ (fun u=>(sub _ u.property).2.2)⟩
-end Mirror51
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end
+   simp only [map_mul,map_pow]
+   have r₀:μ r≠0:=Polynomial.map_ne_zero rn
+   have t₀:μ t∣μ B:=map_dvd μ tb
+   exact Layout.constrain tl t₀ r₀ (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
+    (Polynomial.map_ne_zero n₂) (by rw [←map_mul];exact c₀.map μ) (by rw [←map_mul];exact c₁.map μ)
+    (by rw [←map_mul];exact c₂.map μ) u (pad u hu) (ok u hu)
+  have n:=pow_ne_zero 21 tn
+  refine ⟨fun u=>(sub _ u.property).1.vanish bn ?_,
+    Tall.pay rn bn (mul_ne_zero n₁ n) kp ?_ (fun u=>(sub _ u.property).2.1),
+    Tall.pay rn bn (mul_ne_zero n₂ n) jp ?_ (fun u=>(sub _ u.property).2.2)⟩
+  ·rw [natDegree_mul n₀ n,natDegree_pow,tz];omega
+  ·rw [natDegree_mul n₁ n,natDegree_pow,tz];omega
+  ·rw [natDegree_mul n₂ n,natDegree_pow,tz];omega

@@ -126,4 +126,3 @@ theorem native_T_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
  change -(((ratModel t).num.natDegree:ℤ)-(ratModel t).denom.natDegree)+4*(D.n3:ℤ)≤_
  have n:0≤((ratModel t).num.natDegree:ℤ):=by positivity
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

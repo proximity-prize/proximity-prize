@@ -17,8 +17,8 @@ variable {ι:Type} [Fintype ι] [DecidableEq ι]
 def stack {A B V:Type} [AddCommMonoid V] [Module K V]
   (f:V →ₗ[K] (A→ K)) (g:V →ₗ[K] (B→ K)):V →ₗ[K] (A⊕B→ K) where
  toFun x:=Sum.elim (f x) (g x)
- map_add' x y:=by funext a;cases a <;> simp
- map_smul' c x:=by funext a;cases a <;> simp
+ map_add' x y:=by funext a;cases a<;>simp
+ map_smul' c x:=by funext a;cases a<;>simp
 omit [CharP K 2] in
 theorem stack_zero {A B V:Type} [AddCommMonoid V] [Module K V]
   (f:V →ₗ[K] (A→ K)) (g:V →ₗ[K] (B→ K)) (x:V)
@@ -66,6 +66,3 @@ abbrev Charge (s J top d b:ℕ):=
  (Fin (top+(J+4*s)*H+1) × Mandatory.Box (s/2) p.D.natDegree) ⊕
  (Fin (top+(J+4*s)*H+1) × Mandatory.Box (s/2+b) p.E.natDegree) ⊕
  ({i // k i=0} × Tangent47.Box d (top+2*d*H))
-end FixedData
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

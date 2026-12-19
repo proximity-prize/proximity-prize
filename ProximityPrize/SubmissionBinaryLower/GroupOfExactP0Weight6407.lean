@@ -31,7 +31,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 private lemma isCoprime_of_forall_dvd_isUnit_poly {L:Type*} [Field L] [DecidableEq L]
-  {a b:L[X]} (h: ∀ d:L[X],d ∣ a→d ∣ b→IsUnit d):IsCoprime a b:=by
+  {a b:L[X]} (h: ∀ d:L[X],d∣a→d∣b→IsUnit d):IsCoprime a b:=by
  have hu:=h (EuclideanDomain.gcd a b) (EuclideanDomain.gcd_dvd_left a b) (EuclideanDomain.gcd_dvd_right a b)
  obtain ⟨u,hu'⟩:=hu
  have hbez:=EuclideanDomain.gcd_eq_gcd_ab a b
@@ -40,7 +40,7 @@ private lemma isCoprime_of_forall_dvd_isUnit_poly {L:Type*} [Field L] [Decidable
  calc
   EuclideanDomain.gcdA a b * ↑u⁻¹*a+EuclideanDomain.gcdB a b * ↑u⁻¹*b
    = (a*EuclideanDomain.gcdA a b+b*EuclideanDomain.gcdB a b) * ↑u⁻¹:=by ring
-  _ = ↑u * ↑u⁻¹:=by rw [← hbez]
+  _=↑u * ↑u⁻¹:=by rw [← hbez]
   _=1:=Units.mul_inv u
 theorem zero_first_impossible (D:KerD45Data)
   (load:2*D.W_F-6*wY+2 < ∑ i∈D.Az,2*D.k i)
@@ -48,11 +48,11 @@ theorem zero_first_impossible (D:KerD45Data)
   (hcop: ∀ d:K[X],d∣c→d∣b→IsUnit d)
   (hsyz: ∀ j:Fin 3,c*D.Cj j+b*D.Bj j=0):False:=by
  have hcb_cop:IsCoprime c b:=isCoprime_of_forall_dvd_isUnit_poly hcop
- have hK: ∀ j:Fin 3, ∃ aux:K[X],D.Cj j=b*aux∧D.Bj j=c*aux:=by
+ have hK: ∀ j:Fin 3,∃ aux:K[X],D.Cj j=b*aux∧D.Bj j=c*aux:=by
   intro j
   have heq:c*D.Cj j=b*D.Bj j:=by
    have h:=hsyz j
-   have hadd:=congrArg (· + b*D.Bj j) h
+   have hadd:=congrArg (·+b*D.Bj j) h
    have hc:=CharTwo.add_self_eq_zero (b*D.Bj j)
    linear_combination hadd - hc
   by_cases hb0:b=0
@@ -64,7 +64,7 @@ theorem zero_first_impossible (D:KerD45Data)
    have hc_u:IsUnit c:=hcop c dvd_rfl (dvd_zero c)
    obtain ⟨u,rfl⟩:=hc_u
    exact ⟨(u⁻¹:K[X]ˣ)*D.Bj j,by rw [hC0,zero_mul],by rw [← mul_assoc,Units.mul_inv,one_mul]⟩
-  ·have hb_dvd:b ∣ D.Cj j:=hcb_cop.symm.dvd_of_dvd_mul_left ⟨D.Bj j,heq⟩
+  ·have hb_dvd:b∣D.Cj j:=hcb_cop.symm.dvd_of_dvd_mul_left ⟨D.Bj j,heq⟩
    rcases hb_dvd with ⟨aux,hK⟩
    refine ⟨aux,hK, ?_⟩
    apply mul_left_cancel₀ hb0
@@ -101,7 +101,7 @@ theorem zero_first_impossible (D:KerD45Data)
        = f 0^2+f 1^2+f 2^2+2*(f 0*f 1+f 0*f 2+f 1*f 2):=by ring
       _=f 0^2+f 1^2+f 2^2:=by rw [h2p];ring
     rw [hfr];apply Finset.sum_congr rfl;intro j _
-    rw [mul_pow,sqrtPoly_sq, ← pow_mul,mul_comm j.val 2]
+    rw [mul_pow,sqrtPoly_sq,← pow_mul,mul_comm j.val 2]
    rw [hS2,Finset.mul_sum];apply Finset.sum_congr rfl;intro j _
    rw [eval_mul,eval_C,eval_pow,eval_X,hgj_eq j];ring
   rw [hf1_eq];ring
@@ -488,7 +488,7 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
   (van: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
   (pa: ∀ z∈S,A≤(Az z).card)
   (agree: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i):
-  ∃ E:Finset K,E.card≤500000000*q ∧ ∀ z∈S\E,Nonempty (NativeAt f z (P z) (Az z)):=by
+  ∃ E:Finset K,E.card≤500000000*q∧∀ z∈S\E,Nonempty (NativeAt f z (P z) (Az z)):=by
  classical
  obtain ⟨a,b,j,piv⟩:=pivot_exists f
  let α (i:I):=pivot f i (a i) (b i) (j i)
@@ -718,10 +718,10 @@ def HeightWindow53 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5621000
+ weightCap:f.WF≤5622500
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<201801
+ charge:B6407LabelAlphabet.charge f<205380
  height53:HeightWindow53 f
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
@@ -729,8 +729,8 @@ theorem gap_native (D:KerD45Data):
  simp only [KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
  rfl
 private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
-  (gap:G_val D.W_F D.k D.Az<65601):
-  D.W_F≤5563186+2*D.n3:=by
+  (gap:G_val D.W_F D.k D.Az<66601):
+  D.W_F≤5564186+2*D.n3:=by
  have a:=D.a_sum_eq_card
  have b:=D.a_le_n.2.2.2
  rw [gap_native] at gap
@@ -752,19 +752,19 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  shell:d.D.Az.card≤1483004
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- gapHi:G_val d.D.W_F d.D.k d.D.Az≤65600
+ gapHi:G_val d.D.W_F d.D.k d.D.Az≤66600
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
- weightHi:d.D.W_F≤5563186+2*d.D.n3
- n3Cap:d.D.n3≤67267
- degreeHi:d.D.W_F≤5621000
+ weightHi:d.D.W_F≤5564186+2*d.D.n3
+ n3Cap:d.D.n3≤68460
+ degreeHi:d.D.W_F≤5622500
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<65601)
+  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<66601)
   (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
   LowRepresentative d:=by
  have low':d.D.Az.card≤1483004:=by rw [d.fitSet];omega
- have gp:G_val d.D.W_F d.D.k d.D.Az<65601:=by rw [d.weight,d.orders,d.fitSet];exact gap
+ have gp:G_val d.D.W_F d.D.k d.D.Az<66601:=by rw [d.weight,d.orders,d.fitSet];exact gap
  have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
   rw [d.weight,d.orders,d.fitSet]
   exact dense
@@ -778,12 +778,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤67267:=by
+ have n3cap:d.D.n3≤68460:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5621000:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5622500:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 /-- The determinant and first-component inequalities supply a genuine native
 primitive syzygy or its escape branch; neither object is a caller premise. -/
@@ -831,7 +831,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5621000
+ degreeHi:d.D.W_F≤5622500
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end
@@ -839,5 +839,3 @@ section
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight
 open Polynomial B6401Params B6407Table4Common
 set_option maxHeartbeats 600000
-end ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight
-end

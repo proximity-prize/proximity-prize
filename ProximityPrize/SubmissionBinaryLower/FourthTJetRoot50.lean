@@ -84,7 +84,3 @@ theorem u_dvd50 (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
   exact cp.dvd_of_dvd_mul_left ((mul_dvd_mul_iff_left cn).mp d)
  rw [hU,hR]
  exact mul_dvd_mul_left _ im.dvd
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

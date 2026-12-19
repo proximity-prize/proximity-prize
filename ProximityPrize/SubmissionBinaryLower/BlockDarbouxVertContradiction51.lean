@@ -15,19 +15,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
-variable {d : Hasse RatK} (N:Native (F:=K) d)
+variable {d:Hasse RatK} (N:Native (F:=K) d)
 open Move51 Module Mirror51 Grove
 local notation "L" => AlgebraicClosure K
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
@@ -112,19 +112,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
-variable {d : Hasse RatK} (N:Native (F:=K) d)
+variable {d:Hasse RatK} (N:Native (F:=K) d)
 open Move51 Module Mirror51 Grove
 local notation "L" => AlgebraicClosure K
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
@@ -220,19 +220,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
-variable {d : Hasse RatK} (N:Native (F:=K) d)
+variable {d:Hasse RatK} (N:Native (F:=K) d)
 open Move51 Module Mirror51 Grove
 local notation "L" => AlgebraicClosure K
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
@@ -284,34 +284,40 @@ theorem finite (ct:ChartNative47 D) (tp:TInput47 D T)
   omega
 theorem low_marker (rn:r≠0) (i:I) (hx:¬token D (some (point i))=1)
   (cl:T.eval (BinaryIRSProfile.domain i)≠0) (mark:markFour51 D i):
-  1≤ordK(point i,r)+ordK(point i,m.q):=by
+  (if (X-C (BinaryIRSProfile.domain i))^3∣D.gj 1 then 2 else 1)≤2*ordK(point i,r)+ordK(point i,m.q):=by
   have dn:zmap (point i) T≠0:=by
    rw [zapply,point,eval_map_apply]
    exact (_root_.map_ne_zero_iff ι (ι).injective).mpr cl
   by_cases xr:zmap (point i) r=0
   ·have hr:μ r≠0:=(_root_.map_ne_zero_iff μ (Polynomial.map_injective ι (ι).injective)).mpr rn
    have p:0<ordK(point i,r):=(rootMultiplicity_pos hr).mpr xr
-   omega
+   split<;>omega
   rw [←m.ord_eq _ (m.support _ xr dn)]
   have d0:(delta s).derivative=0:=by rw [←f.dd,derivative_square]
-  have w:X-C (BinaryIRSProfile.domain i)∣OpSite s f.κ:=Twin.m4LowOp
-    (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
+  let j:=if (X-C (BinaryIRSProfile.domain i))^3∣D.gj 1 then 2 else 1
+  have w:(X-C (BinaryIRSProfile.domain i))^j∣OpSite s f.κ:=by
+   unfold j
+   split
+   ·rename_i mid
+    exact (pow_dvd_pow _ (by decide:2≤4)).trans (Twin.m4LowOp
+     (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
+      _ (D.y i) f.mh d0 (locator_root i) (dvd_mul_of_dvd_left mid _) mark.2)
+   rw [pow_one]
+   exact Twin.m4Base54 (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
     _ (D.y i) f.mh d0 (locator_root i) mark.1 mark.2
-  have z:zmap (point i) (OpSite s f.κ)=0:=by
-   rw [zapply,point,eval_map_apply,show eval (BinaryIRSProfile.domain i) (OpSite s f.κ)=0
-    from dvd_iff_isRoot.mp w,map_zero]
-  rw [f.oe,map_mul,map_pow] at z
-  have hn:zmap (point i) (loc (highPlaneSites s))≠0:=miss_loc (A:=highPlaneSites s) hx
+  have n:zmap (point i) (loc (highPlaneSites s))≠0:=miss_loc (A:=highPlaneSites s) hx
    (fun j p=>(Finset.mem_filter.mp p).2)
-  have pe:zmap (point i) f.E=0:=(mul_eq_zero.mp z).resolve_left (pow_ne_zero _ hn)
-  have n:μ (f.E*f.C0^2)≠0:=
+  have cp:IsCoprime (X-C (point i)) (μ (loc (highPlaneSites s))):=anchor_ne' _ n
+  have e:(X-C (point i))^j∣μ (OpSite s f.κ):=by
+   simpa only [map_pow,map_sub,coe_mapRingHom,map_X,map_C,point] using map_dvd μ w
+  rw [f.oe,map_mul,map_pow] at e
+  have nz:μ (f.E*f.C0^2)≠0:=
     (_root_.map_ne_zero_iff μ (Polynomial.map_injective ι (ι).injective)).mpr
      (mul_ne_zero f.en (pow_ne_zero _ f.cn))
-  have p:0<ordK(point i,f.E*f.C0^2):=by
-   apply (rootMultiplicity_pos n).mpr
-   change zmap (point i) (f.E*f.C0^2)=0
-   rw [map_mul,pe,zero_mul]
-  omega
+  refine le_trans ?_ (Nat.le_add_left _ _)
+  apply (le_rootMultiplicity_iff nz).mpr
+  rw [map_mul]
+  exact dvd_mul_of_dvd_left ((cp.pow_left.pow_right).dvd_of_dvd_mul_left e) _
 theorem on_grid (i:I) (hi:i∈nativeHighSites D):
   rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2)=ordK(point i,m.q):=by
   have n:zmap (point i) m.p≠0:=by
@@ -372,13 +378,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 open Family47 B6430Wall1R
 namespace AbForce48
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s : KerD45Syzygy D} {t:K[X]}
+variable {s:KerD45Syzygy D} {t:K[X]}
 open Family47.LinearJet.Pencil.Reduced.Roof47 B6407Prefix.Sphere47
 private theorem area_raised51 (W e L l R O G d P Q R0 A B C x y z C0 E Z₁:ℕ)
   (mm:5242874≤ W)
@@ -391,7 +397,7 @@ private theorem area_raised51 (W e L l R O G d P Q R0 A B C x y z C0 E Z₁:ℕ)
   (qb:Q≤ max (A+y) (B+z))
   (rb:R0≤ max (B+x) (C+y))
   (h:d+2*G+4*O+C0+5*e+6*1048575≤2*W+1)
-  (hr:R=0 ∨ 2*(d+2*G+4*O+C0)+2*R≤2*d+max (2*P) (Q+R0))
+  (hr:R=0∨2*(d+2*G+4*O+C0)+2*R≤2*d+max (2*P) (Q+R0))
   (he:4*G+E≤2*A+2097152+max (B+2*R) (C+2*d)):
   E+2*C0+18*e+2*L+2097166+3*Z₁≤7*(W-5242874)+8*l:=by
  have hp:A+P+8*e+L+10485750+Z₁≤3*W+2:=by
@@ -408,21 +414,21 @@ private theorem area_raised51 (W e L l R O G d P Q R0 A B C x y z C0 E Z₁:ℕ)
   omega
  clear * - a b c h hr he k mm hu
  omega
-private def flip_vert51 (D:KerD45Data) (i j:Fin 3) := D.gj i*Mi D j+D.gj j*Mi D i
+private def flip_vert51 (D:KerD45Data) (i j:Fin 3):=D.gj i*Mi D j+D.gj j*Mi D i
 private theorem flipdeg_vert51 (D:KerD45Data) (i j:Fin 3) :
   (flip_vert51 D i j).natDegree≤ max ((D.gj i).natDegree+(Mi D j).natDegree)
    ((D.gj j).natDegree+(Mi D i).natDegree) :=
  (natDegree_add_le _ _).trans (max_le_max natDegree_mul_le natDegree_mul_le)
 private theorem flip_id_vert51 (s:KerD45Syzygy D) (i j:Fin 3) (z:K[X])
-  (h:z^2=(D.gj i*D.gj j).derivative) : z^2*s.R=delta s*flip_vert51 D i j:=by
- have g : (D.gj i*s.R).derivative=delta s*Mi D i:=syzygy_derivative s i
- have t : (D.gj j*s.R).derivative=delta s*Mi D j:=syzygy_derivative s j
+  (h:z^2=(D.gj i*D.gj j).derivative):z^2*s.R=delta s*flip_vert51 D i j:=by
+ have g:(D.gj i*s.R).derivative=delta s*Mi D i:=syzygy_derivative s i
+ have t:(D.gj j*s.R).derivative=delta s*Mi D j:=syzygy_derivative s j
  rw [h,derivative_mul]
  rw [derivative_mul] at g t
  unfold flip_vert51
  linear_combination D.gj j*g+D.gj i*t-D.gj i*D.gj j*s.R.derivative*CharTwo.two_eq_zero (R:=K[X])
 private theorem roof_det_vert51 (f:Twin s) :
-  s.R.natDegree=0 ∨ 2*((delta s).natDegree+2*(highPlaneSites s).card+4*(off s).card+f.C0.natDegree)+
+  s.R.natDegree=0∨2*((delta s).natDegree+2*(highPlaneSites s).card+4*(off s).card+f.C0.natDegree)+
    2*s.R.natDegree≤2*(delta s).natDegree+
     max (2*(flip_vert51 D 2 0).natDegree) ((flip_vert51 D 2 1).natDegree+(flip_vert51 D 1 0).natDegree):=by
  by_cases z:s.R=0
@@ -449,8 +455,8 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (ct:B6407Prefix.ChartNative47 D) {c:ℕ}
   (div:(C (X^c):BiPoly (AlgebraicClosure K))∣Darboux51.Push.chart (1048575+ix)
    (4*(1048575+ix)+cost D) (D.f1.map (mapRingHom (algebraMap K (AlgebraicClosure K)))) none) :
-  (f.E.natDegree:ℤ)+2*f.C0.natDegree +18*ix+2*HeightSlack47 D ix + 3*((c-5*ix:ℕ):ℤ) ≤
-   7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1) := by
+  (f.E.natDegree:ℤ)+2*f.C0.natDegree +18*ix+2*HeightSlack47 D ix+3*((c-5*ix:ℕ):ℤ) ≤
+   7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1):=by
  have n:f.p^2+f.q*f.r≠0:=by
   rw [f.ck]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero (delta_nonzero s)
@@ -463,8 +469,8 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (pow_ne_zero _ (loc_nonzero _)),natDegree_pow,natDegree_pow,loc_deg,loc_deg] at h
  have ls:=loc_sum s
  rw [low_card] at ls
- let J := Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
- have dj : J.natDegree ≤ 2097152+max ((D.gj 1).natDegree+2*s.R.natDegree)
+ let J:=Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
+ have dj:J.natDegree≤2097152+max ((D.gj 1).natDegree+2*s.R.natDegree)
    ((D.gj 0).natDegree+2*(delta s).natDegree):= by
   refine natDegree_mul_le.trans ?_
   rw [locator_degree]
@@ -473,8 +479,8 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
   apply max_le_max
   ·exact natDegree_mul_le.trans (by rw [natDegree_pow])
   exact natDegree_mul_le.trans (by rw [natDegree_pow])
- have od := op_degree (D.gj 2) f.κ J (D.gj 2).natDegree J.natDegree le_rfl f.kd le_rfl
- change (OpSite s f.κ).natDegree ≤ _ at od
+ have od:=op_degree (D.gj 2) f.κ J (D.gj 2).natDegree J.natDegree le_rfl f.kd le_rfl
+ change (OpSite s f.κ).natDegree≤_ at od
  rw [f.oe,natDegree_mul (pow_ne_zero _ (loc_nonzero _)) f.en,natDegree_pow,loc_deg] at od
  have wh:=D.hWF_lo
  have ha:=H.1
@@ -521,19 +527,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D : KerD45Data}
+variable {D:KerD45Data}
 attribute [local irreducible] Ndom
 open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
 namespace Family47
-variable {S : Finset K} {q : ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
 local notation "E("y")" => eval₂RingHom φ y
-variable {d : Hasse RatK} (N:Native (F:=K) d)
+variable {d:Hasse RatK} (N:Native (F:=K) d)
 open Move51 Module Mirror51 Grove
 local notation "L" => AlgebraicClosure K
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
@@ -562,8 +568,8 @@ theorem finite_one (z:ℝ) (ze:z=369/50)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (hx:¬token D (some x)=1):
   t.excess44 z (some x)≤(if x∈lowSet D then lowCharge z else 0)+
-   ((48*ordK(x,U)+61*ordK(x,T)+16*ordK(x,r)+16*ordK(x,m.q):ℕ):ℝ):=by
-  by_cases hx':∃j:I,point j=x ∧ D.k j=1 ∧ T.eval (BinaryIRSProfile.domain j)≠0
+   ((192*ordK(x,U)+244*ordK(x,T)+72*ordK(x,r)+55*ordK(x,m.q):ℕ):ℝ)/4:=by
+  by_cases hx':∃j:I,point j=x∧D.k j=1∧T.eval (BinaryIRSProfile.domain j)≠0
   ·obtain ⟨j,rfl,hj,cl⟩:=hx'
    have hj':point j∈lowSet D:=Finset.mem_image.mpr
     ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj⟩,rfl⟩
@@ -571,17 +577,29 @@ theorem finite_one (z:ℝ) (ze:z=369/50)
    obtain ⟨d,div,fee⟩:=t.lowSingle44 NL z ze j hj cl
    have b:=m.finite t.ct tp aux (point j) hx div
    refine fee.trans ?_
-   split_ifs with md
+   split_ifs with md deep
    ·obtain ⟨rfl,mt⟩:=md
     have p:=m.low_marker rn j hx cl mt
+    rw [if_pos deep] at p
     rw [Nat.cast_zero,mul_zero,add_zero]
     apply add_le_add le_rfl
-    exact_mod_cast (show 16≤48*ordK(point j,U)+61*ordK(point j,T)+
-     16*ordK(point j,r)+16*ordK(point j,m.q) by omega)
+    apply (le_div_iff₀ (by norm_num:0<(4:ℝ))).mpr
+    exact_mod_cast (show 18*4≤192*ordK(point j,U)+244*ordK(point j,T)+
+     72*ordK(point j,r)+55*ordK(point j,m.q) by omega)
+   ·obtain ⟨rfl,mt⟩:=md
+    have p:=m.low_marker rn j hx cl mt
+    rw [if_neg deep] at p
+    rw [Nat.cast_zero,mul_zero,add_zero]
+    apply add_le_add le_rfl
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    exact_mod_cast (show 55≤192*ordK(point j,U)+244*ordK(point j,T)+
+     72*ordK(point j,r)+55*ordK(point j,m.q) by omega)
    rw [add_zero]
    apply add_le_add le_rfl
-   exact_mod_cast (show 48*d≤48*ordK(point j,U)+61*ordK(point j,T)+
-    16*ordK(point j,r)+16*ordK(point j,m.q) by omega)
+   rw [div_mul_eq_mul_div]
+   apply div_le_div_of_nonneg_right _ (by norm_num)
+   exact_mod_cast (show 165*d≤192*ordK(point j,U)+244*ordK(point j,T)+
+    72*ordK(point j,r)+55*ordK(point j,m.q) by omega)
   have zero:∀y,some x=some y→marksLow D T y=0:=by
    intro y eq
    obtain rfl:=Option.some.inj eq
@@ -599,15 +617,16 @@ theorem finite_one (z:ℝ) (ze:z=369/50)
    unfold lowCharge;split_ifs<;>norm_num
   refine pay.trans (le_trans ?_ (le_add_of_nonneg_left dc))
   change 32*(d:ℝ)+13*ordK(x,T)≤_
-  exact_mod_cast (show 32*d+13*ordK(x,T)≤48*ordK(x,U)+61*ordK(x,T)+
-   16*ordK(x,r)+16*ordK(x,m.q) by omega)
+  apply (le_div_iff₀ (by norm_num:0<(4:ℝ))).mpr
+  exact_mod_cast (show (32*d+13*ordK(x,T))*4≤192*ordK(x,U)+244*ordK(x,T)+
+   72*ordK(x,r)+55*ordK(x,m.q) by omega)
 include NL in
 theorem finite_out (z:ℝ) (ze:z=369/50)
   {f:Twin s} (m:Clip f T r U) (tp:TInput47 D T) (rn:r≠0)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
   let S:=t.W.filter (fun x=>¬token D (some x)=1)
   ∃C₁:ℕ,(∑x∈S,t.excess44 z (some x))≤lowCharge z*D.n1+
-   48*U.natDegree+61*T.natDegree+16*r.natDegree+16*(C₁:ℝ) ∧
+   48*U.natDegree+61*T.natDegree+18*r.natDegree+55/4*(C₁:ℝ) ∧
    earmark D T r U+C₁+
    (∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2))
    ≤f.E.natDegree+2*f.C0.natDegree:=by
@@ -623,22 +642,14 @@ theorem finite_out (z:ℝ) (ze:z=369/50)
     refine (Finset.card_le_card c).trans ?_
     unfold lowSet n1
     exact Finset.card_image_le
-   rw [Finset.sum_add_distrib,←Nat.cast_sum] at a
-   refine a.trans ?_
-   rw [add_assoc,add_assoc,add_assoc]
-   refine add_le_add b ?_
-   simp only [Finset.sum_add_distrib,←Finset.mul_sum]
-   exact_mod_cast (show 48*(∑x∈S₁,ordK(x,U))+61*(∑x∈S₁,ordK(x,T))+
-    16*(∑x∈S₁,ordK(x,r))+16*(∑x∈S₁,ordK(x,m.q))≤48*U.natDegree+
-    (61*T.natDegree+(16*r.natDegree+16*(∑x∈S₁,ordK(x,m.q)))) by
-    have:=Clip.ord_bound S₁ U
-    have:=Clip.ord_bound S₁ T
-    have:=Clip.ord_bound S₁ r
-    omega)
+   rw [Finset.sum_add_distrib,←Finset.sum_div,←Nat.cast_sum] at a
+   simp only [Finset.sum_add_distrib,←Finset.mul_sum,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at a
+   have bound(p:K[X]):((∑x∈S₁,ordK(x,p):ℕ):ℝ)≤p.natDegree:=by exact_mod_cast Clip.ord_bound S₁ p
+   linarith only [a,b,bound U,bound T,bound r]
   rw [add_assoc]
   exact (Nat.add_le_add_left (m.pool S₁ no) _).trans m.deg.le
 theorem unmarked_split (z:ℝ) :
-  (∑x∈(places t.W).filter (fun x=>¬token D x=1), t.excess44 z x)=
+  (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess44 z x)=
   t.excess44 z none + ∑x∈t.W.filter (fun x=>¬token D (some x)=1),t.excess44 z (some x):=by
   rw [Finset.sum_filter,places,Finset.sum_insert (by simp),Finset.sum_image
    (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn,
@@ -653,16 +664,16 @@ open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 variable {s:KerD45Syzygy D} {r U:K[X]}
 theorem merge_prices (u b t i a h j f n e c g v q l:ℕ)
   (x y z:ℝ)
-  (fee:x≤lowCharge z*n+48*u+61*t+16*b+16*(q:ℝ))
+  (fee:x≤lowCharge z*n+48*u+61*t+18*b+55/4*(q:ℝ))
   (fin:12*b+3*u+18*t+5*g+5*j+q+l≤e+2*c)
   (sky:y≤32*(v:ℝ))
-  (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ) ≤ 7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
-  y+x+16*(l:ℝ)≤48*((u:ℝ)+t)+160*i+13*t+16*b+
-  16*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowCharge z*n:=by
-  have r:32*(v:ℤ)+16*q+16*l≤160*i+
-    16*(7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
-  have r':32*(v:ℝ)+16*q+16*l≤160*i+
-    16*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j):=by
+  (upper:(e:ℤ)+2*c+18*i+2*h+3*((v-5*i:ℕ):ℤ)≤7*(a:ℤ)-2097166+8*((f:ℤ)+n)):
+  y+x+55/4*(l:ℝ)≤48*((u:ℝ)+t)+160*i+13*t+18*b+
+  55/4*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j)+lowCharge z*n:=by
+  have r:128*(v:ℤ)+55*q+55*l≤640*i+
+    55*(7*(a:ℤ)-2097166+8*((f:ℤ)+n)-(12*b+3*(u:ℤ)+18*t+18*i+2*h+5*g)-5*j):=by omega
+  have r':128*(v:ℝ)+55*q+55*l≤640*i+
+    55*(7*(a:ℝ)-2097166+8*((f:ℝ)+n)-(12*b+3*(u:ℝ)+18*t+18*i+2*h+5*g)-5*j):=by
     exact_mod_cast r
   linarith only [fee,sky,r']
 include NL in
@@ -672,10 +683,10 @@ theorem unmarked44 (z:ℝ) (ze:z=369/50)
   (rn:r≠0) (un:U≠0) (ur:U∣r^98000) (rt:IsCoprime r T) (cp:IsCoprime r (loc (nativeHighSites D)))
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V) :
-  (∑x∈(places t.W).filter (fun x=>¬token D x=1), t.excess44 z x)+
-   16*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   ≤48*((U.natDegree:ℝ)+T.natDegree)+160*ix+13*T.natDegree+16*r.natDegree+
-   16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
+  (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.excess44 z x)+
+   55/4*((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
+   ≤48*((U.natDegree:ℝ)+T.natDegree)+160*ix+13*T.natDegree+18*r.natDegree+
+   55/4*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+lowCharge z*D.n1:=by
   obtain ⟨m⟩:=clip_of f fc tp jet t.ct nodes rn un ur rt cp d
@@ -696,14 +707,14 @@ local notation "h₀" => (D.f1.map μ)
 open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
 variable {s:KerD45Syzygy D} {r U:K[X]}
 theorem mark_sum_grid (z:ℝ):
-  (∑x∈(places t.W).filter (fun x=>token D x=1), t.excess44 z x)=
-  ∑i∈nativeHighSites D, t.excess44 z (some (point i)):=by
+  (∑x∈(places t.W).filter (fun x=>token D x=1),t.excess44 z x)=
+  ∑i∈nativeHighSites D,t.excess44 z (some (point i)):=by
   rw [Finset.sum_filter,Field44.on_grid t.inc _ (by simp [token])
    (fun x n=>by simp [token,off_marks D n]),←Finset.sum_filter]
   have e:Finset.univ.filter (fun i:I=>token D (some (point i))=1)=nativeHighSites D:=by
    ext i
    simp only [token,marks_eq,badge,nativeHighSites,Finset.mem_filter]
-   split_ifs <;> simp [*]
+   split_ifs<;>simp [*]
   rw [e]
 theorem hit_mass {α:Type} [DecidableEq α] (A B:Finset α):
   (∑x∈A,if x∈B then (1:ℝ) else 0)≤(B.card:ℝ):=by
@@ -725,18 +736,18 @@ theorem high_mass (D:KerD45Data):
   exact high_gen D.k
 theorem markedSum51 (z:ℝ) (f:Twin s)
   (single:∀j:I,2≤ D.k j→ t.excess44 z (some (point j)) ≤
-   2*(if j∈tags47 D then (1:ℝ) else 0)+
-   16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
+   tagFee t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
+   55/4*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
    28*(if 3≤ D.k j then 1 else 0)):
-  (∑x∈(places t.W).filter (fun x=>token D x=1), t.excess44 z x)≤
-  2*((tags47 D).card:ℝ)+16*(((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
+  (∑x∈(places t.W).filter (fun x=>token D x=1),t.excess44 z x)≤
+  tagFee t.tier.e*((tags47 D).card:ℝ)+55/4*(((∑i∈nativeHighSites D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
    -11*D.n3)+28*D.n3:=by
   rw [t.mark_sum_grid z]
   have b:=Finset.sum_le_sum (s:=nativeHighSites D) fun i hi=>single i (Finset.mem_filter.mp hi).2
   simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,high_mass,←Nat.cast_sum] at b
   have p:=hit_mass (nativeHighSites D) (tags47 D)
-  exact b.trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_left p (by norm_num)) le_rfl) le_rfl)
+  exact b.trans (add_le_add (add_le_add (mul_le_mul_of_nonneg_left p (tagFeePay t.tier.low).1) le_rfl) le_rfl)
 end
 section
 variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
@@ -753,16 +764,16 @@ theorem priced44 (z:ℝ) (ze:z=369/50)
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (single:∀j:I,2≤ D.k j→ t.excess44 z (some (point j)) ≤
-   2*(if j∈tags47 D then (1:ℝ) else 0)+
-   16*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
+   tagFee t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
+   55/4*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
    28*(if 3≤ D.k j then 1 else 0)):
   (∑x∈places t.W,t.excess44 z x)
-   ≤48*((U.natDegree:ℝ)+T.natDegree)+160*ix+13*T.natDegree+16*r.natDegree+
-   16*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
+   ≤48*((U.natDegree:ℝ)+T.natDegree)+160*ix+13*T.natDegree+18*r.natDegree+
+   55/4*(7*(cost D:ℝ)-2097166+8*((D.n0:ℝ)+D.n1)-11*D.n3-
     (12*(r.natDegree:ℝ)+3*U.natDegree+18*T.natDegree+18*ix+2*HeightSlack47 D ix+
      5*(EuclideanDomain.gcd T (D.gj 0)).natDegree)-5*Tloss47 D T)+
-   2*(tags47 D).card+28*D.n3+lowCharge z*D.n1:=by
+   tagFee t.tier.e*(tags47 D).card+28*D.n3+lowCharge z*D.n1:=by
   have a:=t.unmarked44 NL z ze f fc tp jet nodes rn un ur rt cp d H M aux
   have b:=t.markedSum51 z f single
   have c:=Finset.sum_filter_add_sum_filter_not (s:=places t.W)
@@ -775,7 +786,7 @@ local notation "W₀" => (1048575+ix)
 local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
-variable {s:KerD45Syzygy D} {r U:K[X]} (t:Survey D T ix r.natDegree dL a A)
+variable {s:KerD45Syzygy D} {r U:K[X]} {limit:ℕ} (t:Survey D T ix (r.natDegree-limit) dL a A)
 include NL t in
 theorem solve44
   (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D T) (jet:Jet50 D T)
@@ -784,19 +795,13 @@ theorem solve44
   (d:r^12*U^3∣f.E*f.C0^2) (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (fund:Funds44 (cost D) r.natDegree T.natDegree ix)
-  (price:10*D.n0+6*D.n1+10*Tloss47 D T≤110000)
-  (quota520:92720*cost D+173479*D.n0+121444*D.n1+2000*(tags47 D).card+116070*Tloss47 D T <
-     28161803400+80000*(EuclideanDomain.gcd T (D.gj 0)).natDegree+148000*D.n3+26333*r.natDegree+77333*T.natDegree+89726*ix)
-  (quota521:99716*cost D+173479*D.n0+121444*D.n1+2000*(tags47 D).card+116070*Tloss47 D T <
-     30257515300+80000*(EuclideanDomain.gcd T (D.gj 0)).natDegree+148000*D.n3+26333*r.natDegree+77333*T.natDegree+91725*ix)
+  (price:10*D.n0+6*D.n1+10*Tloss47 D T≤138000)
+  (db:limit≤r.natDegree) (du:U.natDegree≤r.natDegree)
+  (quota520:76970*cost D+155479*D.n0+100694*D.n1+2000*(tags47 D).card+9417*r.natDegree+127320*Tloss47 D T <
+     23435337146+68750*(EuclideanDomain.gcd T (D.gj 0)).natDegree+123250*D.n3+149666*limit+36833*T.natDegree+49226*ix)
+  (quota521:83966*cost D+155479*D.n0+100694*D.n1+1000*(tags47 D).card+9417*r.natDegree+127320*Tloss47 D T <
+     25531049102+68750*(EuclideanDomain.gcd T (D.gj 0)).natDegree+123250*D.n3+149666*limit+36833*T.natDegree+51225*ix)
   :False:=by
-  apply t.impossible44 (U:=U) fund price quota520 quota521
+  apply t.impossible44 (U:=U) fund price db du quota520 quota521
   intro z hz
   exact t.priced44 NL z hz f fc tp jet nodes rn un ur rt cp d H M aux (t.single44 NL tp.clear z hz f)
-end
-end Survey
-end Field44
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

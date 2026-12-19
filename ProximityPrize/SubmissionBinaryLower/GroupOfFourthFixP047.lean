@@ -22,7 +22,7 @@ attribute [local irreducible] Ndom
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
 include f
-theorem endContradiction (i:K →+* F) (small:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281121000000+1138437*D.n3)
+theorem endContradiction (i:K →+* F) (small:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281706000000+1138437*D.n3)
   (nz:f.C0.derivative≠0)
   (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
   (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative)
@@ -37,8 +37,8 @@ theorem endContradiction (i:K →+* F) (small:925527*cost D+1208394*(D.n0+D.n1)+
  have ms:(∑ x∈s,(if x∈marked47 i D then 1 else 0:ℤ))≤(tags47 D).card:=by
   rw [← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
   have ss:(s.filter fun x=> x∈marked47 i D) ⊆ marked47 i D:=fun _ hx=> (Finset.mem_filter.mp hx).2
-  have sc := Finset.card_le_card ss
-  have mc : (marked47 i D).card ≤ (tags47 D).card := by
+  have sc:=Finset.card_le_card ss
+  have mc:(marked47 i D).card≤(tags47 D).card:=by
    unfold marked47
    exact Finset.card_image_le
   omega
@@ -69,8 +69,8 @@ variable {D:KerD45Data}
 open B6407NativeLabelAssembly
 theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
-  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f < 201801):
-  (tags47 d.D).card≤201800:=by
+  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<205380):
+  (tags47 d.D).card≤205379:=by
  have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
   intro i hi
   obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
@@ -84,7 +84,7 @@ theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁
  unfold B6407LabelAlphabet.charge at charge
  omega
 theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<480221)
+  (sh:cost D+2*(D.n0+D.n1)<482481)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
  by_contra hn
@@ -109,7 +109,7 @@ theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
  norm_num [wY] at *
  omega
 theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
-  (sh:cost D+2*(D.n0+D.n1)<480221)
+  (sh:cost D+2*(D.n0+D.n1)<482481)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  unfold OpSite
@@ -117,8 +117,8 @@ theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
   op_mul_flat _ _ _ _ (derivative_square _) (by rw [hasse2_square,derivative_comp_square];simp),
   middle_zero_op D κ mid sh mh kd,mul_zero]
 theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤303665000+1195*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<480221) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤131620)
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤304300000+1195*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<482481) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤131620)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
   OpSite S κ=0:=by
  by_cases mid:D.gj 1=0
@@ -138,5 +138,3 @@ theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
  have raw:=f.cap.raw
  rw [loc_deg,low_card] at xs raw
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

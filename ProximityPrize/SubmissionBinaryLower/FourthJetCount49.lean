@@ -73,6 +73,3 @@ theorem budget [Infinite L]:
  have h:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)≤5 by norm_num)).trans (p.total_price f)
  unfold E at h
  exact_mod_cast h
-end Curve.Forest
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

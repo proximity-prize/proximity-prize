@@ -22,7 +22,7 @@ abbrev coreBudget6430 (q:ℕ):=
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem window_charge6430 (window:ResidualWindow f):
-  exceptionalCount f+3*(three f).card≤201800:=by
+  exceptionalCount f+3*(three f).card≤205379:=by
  let B:=Finset.univ.filter (fun i:I=> f.k i=2)
  have eq:=Finset.card_filter_add_card_filter_not (s:=B) (B6407LabelFibre.exceptional f)
  have e:B.filter (B6407LabelFibre.exceptional f)=B6407LabelAlphabet.exceptions f:=by
@@ -34,6 +34,5 @@ theorem window_charge6430 (window:ResidualWindow f):
  rw [e,r] at eq
  have he:exceptionalCount f=B.card - (regular f).card:=rfl
  have h:=window.charge
- change (B6407LabelAlphabet.exceptions f).card+3*(three f).card < 201801 at h
+ change (B6407LabelAlphabet.exceptions f).card+3*(three f).card<205380 at h
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

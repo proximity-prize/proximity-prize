@@ -33,7 +33,7 @@ private theorem all_even53 {u:G} (un:u≠0) (ev:∀ x:L,ord x u%2=0) : ∂ u=0:=
  omega
 def secondCap53 (flag:Bool) (n:ℤ):ℤ:=if flag then n/4 else 0
 def secondPoint53 (flag:Bool) (R T w:ℤ):Prop:=
- if flag then ∃ u:ℤ,2*u=R-T ∧ T+u-u%2≤w else (R-T)%4=0
+ if flag then ∃ u:ℤ,2*u=R-T∧T+u-u%2≤w else (R-T)%4=0
 /-- Take a second derivative test on the quotient branch.  If the root
 is flat, the test instead yields a congruence at every place. -/
 theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
@@ -42,10 +42,10 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (t:Route) (ev:A.P=0→t=.quotient→∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
-  ∃ (flag:Bool) (w:G), w≠0 ∧
+  ∃ (flag:Bool) (w:G),w≠0 ∧
    spatialDegree w≤secondCap53 flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) ∧
    (A.P=0→t=.quotient→∀ x:L,secondPoint53 flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
- by_cases pass:A.P=0 ∧ t=.quotient
+ by_cases pass:A.P=0∧t=.quotient
  ·have rn:=(_root_.map_ne_zero ext).mpr Rn
   have tn:=(_root_.map_ne_zero ext).mpr Tn
   have flat:∂ (ext R*ext T)=0:=by
@@ -84,7 +84,7 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   ·change _≤((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4
    clear * - hb
    omega
-  ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T) ∧ ord x (ext T)+u-u%2 ≤ ord x (ext T*∂ U)
+  ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T)∧ord x (ext T)+u-u%2≤ord x (ext T*∂ U)
    refine ⟨ord x U,(eo x).symm,?_⟩
    rw [ord_mul x tn du]
    have h:=rational_derivative_lower_order x un du
@@ -93,4 +93,3 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
  ·refine ⟨false,1,one_ne_zero,?_,fun he ht=> False.elim (pass ⟨he,ht⟩)⟩
   change spatialDegree (1:G)≤0
   exact le_of_eq (by simpa using spatialDegree_pow (one_ne_zero:(1:G)≠0) 0)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

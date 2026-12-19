@@ -44,7 +44,7 @@ theorem choose_shift [Fintype K] (t c:K[X]) (tn:t≠0) (room:t.natDegree< Fintyp
    change degree (b z)=0
    rw [degree_eq_natDegree (nz z),show (b z).natDegree=0 by omega]
    rfl
-  have dv:(∏z:K,b z) ∣ t:=
+  have dv:(∏z:K,b z)∣t:=
    Finset.prod_dvd_of_coprime (fun z _ y _ h=>cmp z y h) (fun z _=>bt z)
   have cap:=natDegree_le_of_dvd dv tn
   rw [natDegree_prod _ _ (fun z _=>nz z)] at cap
@@ -77,6 +77,3 @@ theorem point [Fintype K] (t:K[X]) (F:ContactPoly K) (s J:ℕ)
   fx (proj_coprime _ _ _ shape.high cop) cap
   (by rw [eq];exact Taper.res _ _ _ _ sj shape.th shape.tf td) even sj hs
    (fun n hn=>by rw [eq];exact hs.res hn sj td) zero
-end Fixed
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

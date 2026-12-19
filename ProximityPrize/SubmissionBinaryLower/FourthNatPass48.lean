@@ -48,7 +48,7 @@ theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:liftC R N (T*t)=0):
  exact Or.inl h
 theorem journey {μ V n e d:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime n e)
   (re:r=d*e) (de:c*D.P-b=d*n) (ce:liftC R (c*D.P-b) (r*t)=0):
-  d∣D.P-μ ∧ ∃h:K[X],IsCoprime r h∧D.f1.eval D.P=d^4*h:=by
+  d∣D.P-μ∧∃h:K[X],IsCoprime r h∧D.f1.eval D.P=d^4*h:=by
  have dn:d≠0:=left_ne_zero_of_mul (show d*e≠0 by rw [←re];exact s.rn)
  have strip {P:K[X]} (cq:IsCoprime r P):IsCoprime d P:=by rw [re] at cq;exact cq.of_mul_left_left
  have cop:=strip s.rc
@@ -65,7 +65,3 @@ theorem journey {μ V n e d:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime n e)
  have uv:=s.jcop.mul_right (s.hpass cp cn)
  rw [←val] at uv
  exact ⟨h,uv.of_mul_right_right,hh⟩
-end Shift
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

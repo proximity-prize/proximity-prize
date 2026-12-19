@@ -165,7 +165,7 @@ theorem differentialSpecialization_biPolyToDiffPoly {F:Type*} [CommRing F]
       rw [Polynomial.map_monomial]
       change (Polynomial.monomial j (Polynomial.map (Polynomial.evalRingHom z) (Polynomial.monomial i c))).eval P=_
       rw [Polynomial.map_monomial,Polynomial.eval_monomial,
-       Polynomial.coe_evalRingHom, ← Polynomial.C_mul_X_pow_eq_monomial]
+       Polynomial.coe_evalRingHom,← Polynomial.C_mul_X_pow_eq_monomial]
      rw [hLHS,hRHS]
      simp [challengeSpecialization,differentialSpecialization,differentialSpecializationHom]
 /-! ### Part 2: 15-line random-linear-combination reduction `ScalarList → Lambda(SquaredCode)` -/
@@ -187,5 +187,3 @@ lemma nat_div_le_inv_pow {m q t:ℕ} (hm:0 < m) (hq:m*2^t≤q):
   _=(m:ENNReal)/((m:ENNReal)*2^t):=by rw [hcast]
   _=(m:ENNReal)*1/((m:ENNReal)*2^t):=by rw [mul_one]
   _=1/2^t:=ENNReal.mul_div_mul_left 1 (2^t) hm0 hmtop
-end B6401ListAndMCA
-end ProximityPrize.SubmissionBinaryLower

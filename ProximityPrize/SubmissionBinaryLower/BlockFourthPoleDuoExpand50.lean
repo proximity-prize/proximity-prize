@@ -28,7 +28,7 @@ namespace T47
 open Matrix
 open Motion48
 theorem duoLift50 (A:Finset I) (y:I→ K):
-  ∃Yu:K[X],Yu.derivative=0 ∧ ∀i∈A,Yu.eval (BinaryIRSProfile.domain i)=y i:=by
+  ∃Yu:K[X],Yu.derivative=0∧∀i∈A,Yu.eval (BinaryIRSProfile.domain i)=y i:=by
  have sq:Function.Surjective (fun z:K=>z^2):=by
   apply Finite.surjective_of_injective
   intro x z eq
@@ -359,8 +359,3 @@ theorem duo_down50 {E:K[X]} {F G H:BiPoly K} (h:Duo50 t E F G H) {u:K[X]} (ut:u�
  have act {q:ℕ} {A:BiPoly K} (v:Taper t A q):Taper u A q:=fun k=>(pow_dvd_pow_of_dvd ut _).trans (v k)
  obtain ⟨g,A,Z₀,hm,fm,at₀,ad,zt,zd⟩:=h.lift
  exact ⟨act h.td,h.hd,h.cop.of_isCoprime_of_dvd_left ut,⟨g,A,Z₀,hm,fm,act at₀,ad,act zt,zd⟩⟩
-end
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

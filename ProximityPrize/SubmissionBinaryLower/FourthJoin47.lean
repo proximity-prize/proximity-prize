@@ -19,14 +19,14 @@ variable {D:KerD45Data}
 open B6407NativeLabelAssembly
 open B6407GateOrdinary (count)
 attribute [local irreducible] Ndom
-theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281121000000+1138437*D.n3):
+theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:925527*cost D+1208394*(D.n0+D.n1)+29000*(tags47 D).card≤281706000000+1138437*D.n3):
   f.C0.derivative=0:=by
  by_contra nz
  exact f.endContradiction (algebraMap K (AlgebraicClosure K)) small nz
   (f.HK nz) (f.KC nz) (f.WZ nz)
 theorem form47 (D:KerD45Data)
-  (sh:1000*cost D+1310*(D.n0+D.n1)≤303665000+1195*D.n3)
-  (plane:cost D+2*(D.n0+D.n1)<480221) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤131620):
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤304300000+1195*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<482481) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→(tags47 D).card≤131620):
   FourthForm47 D:=by
  intro S
  by_cases gate:FourthGate47 S
@@ -44,7 +44,7 @@ theorem form47 (D:KerD45Data)
  refine Or.inr ⟨p0,?_,mid,gate⟩
  intro sq
  unfold FourthSquare47 at sq
- have coeff : C (Ndom.coeff 1) = C f.μ := locator_structure.1.symm.trans f.md
+ have coeff:C (Ndom.coeff 1)=C f.μ:=locator_structure.1.symm.trans f.md
  rw [coeff,←f.q2] at sq
  have eq:(f.q*loc (low D))^2=C f.μ*D.gj 2*f.m:=by
   apply mul_left_cancel₀ ndomN
@@ -80,9 +80,9 @@ theorem tags_tight48 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
  change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
  omega
 theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
-  (charge:B6407LabelAlphabet.charge f < 201801)
-  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤303665000+1195*count f.k 3)
-  (pl:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤480220)
+  (charge:B6407LabelAlphabet.charge f<205380)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤304300000+1195*count f.k 3)
+  (pl:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤482480)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
    exceptionalCount f+count f.k 3≤131620)
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
@@ -100,4 +100,3 @@ theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q
   norm_num [wY] at j
   specialize save (by omega)
   omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

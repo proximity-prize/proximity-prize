@@ -11,4 +11,3 @@ theorem finiteOnes_le (D:KerD45Data):finiteOnes D≤D.n1:=by
  apply Finset.card_le_card
  intro i hi
  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩
-end ProximityPrize.SubmissionBinaryLower.BetaKernel.Table.ZeroMiddle

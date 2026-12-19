@@ -60,11 +60,11 @@ theorem boost_earn (s:g.Sect B):
  simp only [singleton,Deck.count,Finset.sum_singleton,Core.single,ite_eq_right v,add_zero]
  exact k
 include a in
-theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m):
-  5*(boost p n w hw).cost+9425^2*profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b ≤
+theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m) {bon:ℕ} (permit:Fit54 g n B bon):
+  5*(boost p n w hw).cost+9425^2*bon ≤
    9425^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(9425*n*w)):=by
  rw [boost,Deck.overlay_cost,p.cost]
- have z:=p.budget51 f
+ have z:=p.budget54 f permit
  simp only [singleton,Deck.cost,Finset.sum_singleton]
  by_cases h:[0]∈p.deck.keys
  ·rw [ite_eq_left h,a.key_head p h,mark,ite_eq_left h]
@@ -73,7 +73,4 @@ theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m):
  by_cases b:n=0
  ·rw [b];simp;linarith
  have e:p.Empty:=fun s k=>h (a.head_mem p s k (by omega))
- linarith [p.budget_empty51 f e hn a.pf a.ph a.top]
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end
+ linarith [p.budget_empty54 f e hn a.pf a.ph a.top permit]

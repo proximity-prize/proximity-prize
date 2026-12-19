@@ -14,7 +14,7 @@ namespace Curve
 structure Core (g:Curve L) (n:ℕ):Prop where
  pf:OrdinaryOrder g.f n
  ph:OrdinaryOrder g.h n
- ex:¬OrdinaryOrder g.f (n+1) ∨ ¬OrdinaryOrder g.h (n+1)
+ ex:¬OrdinaryOrder g.f (n+1)∨¬OrdinaryOrder g.h (n+1)
  top:n≤5
 namespace Core
 variable {g:Curve L} {n B:ℕ} (a:Core g n)
@@ -60,7 +60,3 @@ theorem head_count (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
    simp
   omega
  rw [p.reward s] at add;omega
-end Core
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

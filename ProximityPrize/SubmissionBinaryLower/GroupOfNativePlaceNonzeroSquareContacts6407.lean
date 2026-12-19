@@ -75,7 +75,7 @@ theorem native_plane_coefficient_derivative {D:KerD45Data} (S:KerD45Syzygy D) (j
  rw [←mul_div_assoc,←map_mul,rationalDerivative_div _ _ non,rationalDerivative_algebraMap,
   rationalDerivative_algebraMap,show δ.derivative=0 from derivative_comp_square S.p,
   map_zero,mul_zero,add_zero,syzygy_derivative S j,map_mul]
- field_simp <;> ring
+ field_simp<;>ring
 theorem native_plane_wronskian_product {D:KerD45Data} (S:KerD45Syzygy D) (i j:Fin 3):
   planeMap (D.gj i*D.gj j).derivative*planeValue S =
    planeMap (D.gj i*(D.Pj j).comp (X^2)+D.gj j*(D.Pj i).comp (X^2)):=by
@@ -390,7 +390,7 @@ theorem native_high_shifted_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   unfold V U
   change planeMap S.R/planeMap δ+planeMap y=_
   rw [map_add,map_mul,add_div]
-  field_simp [nz _ dn] <;> ring
+  field_simp [nz _ dn]<;>ring
  have j:(X-C x)^8∣y-C (D.y i):=by
   unfold y
   rw [sub_self]
@@ -446,6 +446,3 @@ theorem native_high_shifted_wronskian_orders {D:KerD45Data} (i:I) (hi:2≤ D.k i
   rw [←u2,pow_two,rootMultiplicity_mul (mul_ne_zero un un)] at lower
   exact Or.inr (by omega)
  exact ⟨cost (D.gj 2) P pe,cost (D.gj 1) R re⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end
-end

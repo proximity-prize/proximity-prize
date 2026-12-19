@@ -104,8 +104,3 @@ theorem split_ab49 (hq:q=1∨q=2) (win:ResidualWindow g) (many:1000≤ U.card)
  rw [ez,mul_zero,←f.q2,f.oe] at e
  exact mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ f.qn))
   (mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) f.en) e.symm
-end Equiv
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

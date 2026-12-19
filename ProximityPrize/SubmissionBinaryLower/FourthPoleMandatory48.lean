@@ -46,6 +46,3 @@ theorem Order.dvd (R:K[X]) (P:K[X]) (Q:BiPoly K) (m:ℕ)
   (ord:Order R (taylor P Q) m):R^m∣Q.eval P:=by
  simpa only [Nat.sub_zero,taylor_apply,coeff_zero_eq_eval_zero,eval_comp,
   eval_add,eval_X,eval_C,zero_add] using ord 0
-end Mandatory
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

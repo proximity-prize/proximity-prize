@@ -59,7 +59,3 @@ theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
  change J*t*c^6*(D.f0.eval Y₁-L*D.f1.eval Y₁)=
    r^5*(j*(t*c*liftF R B t+liftH R B t*((t.derivative*c-t*c.derivative)*B+t*M)))
  linear_combination fe-(L*t*c^2)*he
-end Shift
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

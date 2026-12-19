@@ -77,7 +77,7 @@ theorem pivot_eq (x l m:Fin 6→ K[X]):co x l m 0=pivot x l:=by
    diagonal (fun i:Fin 3=>l (pick i)^2)*vandermonde (sq x):=by
   ext i j:2
   rw [Matrix.diagonal_mul,vandermonde_apply]
-  fin_cases i <;> fin_cases j <;> simp [A,table,vec,pick,sq,Matrix.submatrix_apply] <;> ring
+  fin_cases i<;>fin_cases j<;>simp [A,table,vec,pick,sq,Matrix.submatrix_apply]<;>ring
  rw [Matrix.det_succ_row_zero,Fin.sum_univ_four]
  have e0:A 0 0=1:=rfl
  have e1:A 0 1=0:=rfl
@@ -94,7 +94,7 @@ theorem value_eq (x l m:Fin 6→ K[X]) (i:Fin 6):
  have eq:(Matrix.of fun k:Fin 4=>vec x l m (trial i k))=
    (table x l m).updateRow 0 (vec x l m i):=by
   ext k j:2
-  fin_cases k <;> simp [trial,table]
+  fin_cases k<;>simp [trial,table]
  rw [eq,update_eq]
  change co x l m ⬝ᵥ vec x l m i=_
  simp [dotProduct,Fin.sum_univ_four,vec,value,eval3,pivot_eq]
@@ -102,7 +102,7 @@ theorem value_eq (x l m:Fin 6→ K[X]) (i:Fin 6):
 theorem value_zero (x l m:Fin 6→ K[X]) (i:Fin 6) (h:i.val<3):
   value x l m i=0:=by
  rw [←value_eq]
- fin_cases i <;> norm_num at h
+ fin_cases i<;>norm_num at h
  ·exact Matrix.det_zero_of_row_eq (i:=0) (j:=1) (by decide) rfl
  ·exact Matrix.det_zero_of_row_eq (i:=0) (j:=2) (by decide) rfl
  ·exact Matrix.det_zero_of_row_eq (i:=0) (j:=3) (by decide) rfl
@@ -207,8 +207,3 @@ theorem ab_six47 (hq:q=1∨q=2) (z:Fin 6→ K) (inj:Function.Injective z)
  rw [show (vandermonde (sq x)).det*(G*m 0*(mass l*R))=
   G*R*(pivot x l*m 0) by unfold pivot;ring]
  exact interpolate x l m T G R rv dist ln h0 h1
-end Span47
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

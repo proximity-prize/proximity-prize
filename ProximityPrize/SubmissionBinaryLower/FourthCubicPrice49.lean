@@ -33,7 +33,7 @@ theorem upper (s:ℝ) (sn:0≤ s)
  simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum hp
 def level (B:ℕ) (D s:ℝ):Prop:=
  0< D∧0≤ s∧s≤680∧0≤3*D^2+2097154*(340^2-680*s) ∧
- 2097152*(725000*725340^2) < ((680-s)*D^2-2097152*340^2*s)*B
+ 2097152*(725000*725340^2)<((680-s)*D^2-2097152*340^2*s)*B
 theorem lower (T:Finset J) (sub:T⊆Q) (count:T.card≤2097152)
   (D:ℝ) (diag:∀i∈S,dot T f i i=D)
   (s:ℝ) (sl:s≤680) (sq:0≤3*D^2+2097154*(340^2-680*s)):
@@ -138,6 +138,3 @@ theorem cardinal (g:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤20971
  ·linarith only [p,q,sq_nonneg (u:ℝ)]
  ·push_cast
   linarith only [p,mul_nonneg p (sub_nonneg.mpr q),pow_nonneg p 3]
-end
-end Cubic49
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix

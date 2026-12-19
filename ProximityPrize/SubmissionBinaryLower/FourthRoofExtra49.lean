@@ -46,4 +46,3 @@ theorem power49 (T R V a b c:K[X]) (W w e d:ℕ)
  ·rw [h,natDegree_zero];omega
  rw [natDegree_mul (pow_ne_zero _ vn) h,natDegree_pow] at last
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47

@@ -29,7 +29,7 @@ theorem classify_site {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) 
   (cap:f.k i≤3):
   classOrder (pointClass f i)=f.k i∧classMiss p (pointClass f i)=missed p f i ∧
    classPrimary p (pointClass f i)=primary p f i:=by
- interval_cases v:f.k i <;> by_cases e:exceptional f i <;>
+ interval_cases v:f.k i<;>by_cases e:exceptional f i <;>
   simp [pointClass,classOrder,classMiss,classPrimary,primary,missed,v,e,add_assoc]
 private theorem sum_fibers {J M:Type} [Fintype J] [Semiring M] (classes:J→ Fin 6) (g:Fin 6→ M):
   (∑ i,g (classes i))=∑ c,((Finset.univ.filter fun i=> classes i=c).card:M)*g c:=by
@@ -60,10 +60,10 @@ theorem class_counts {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (cap: ∀ 
   omega
  have p (i:I) (c:Fin 6):
    pointClass f i=c ↔
-    ![f.k i=0,f.k i=1 ∧ ¬exceptional f i,f.k i=1∧exceptional f i,
-     f.k i=2 ∧ ¬exceptional f i,f.k i=2∧exceptional f i,f.k i=3] c:=by
+    ![f.k i=0,f.k i=1∧¬exceptional f i,f.k i=1∧exceptional f i,
+     f.k i=2∧¬exceptional f i,f.k i=2∧exceptional f i,f.k i=3] c:=by
   have h:=cap i
-  fin_cases c <;> interval_cases k:f.k i <;> by_cases ex:exceptional f i <;>
+  fin_cases c<;>interval_cases k:f.k i<;>by_cases ex:exceptional f i <;>
    simp [pointClass,k,ex]
  have eq (c:Fin 6):
    classSites f c=![Finset.univ.filter (fun i=> f.k i=0),
@@ -155,7 +155,7 @@ theorem odd_exterior_supply6411 (D:KerD45Data) (mid:D.gj 1=0):
  have an:a≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr D.g2_ne_zero
  have oCard:(denominator (D.gj 2)).natDegree=O.card:=by
   have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero U (Finset.Subset.refl _)
-  have e (x:L):a.rootMultiplicity x%2=(if a.rootMultiplicity x%2=1 then 1 else 0):=by split_ifs <;> omega
+  have e (x:L):a.rootMultiplicity x%2=(if a.rootMultiplicity x%2=1 then 1 else 0):=by split_ifs<;>omega
   change (denominator (D.gj 2)).natDegree=∑ x∈U,a.rootMultiplicity x%2 at h
   rw [h]
   calc
@@ -323,7 +323,7 @@ theorem native_receiver_pencil_full6411 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀
  have midata (z:↥S):C (jK (Ndom.coeff 1))*(cm z)^4 =
    ((am z)^3*(Ndom.map jK*((native z.val z.property).D.gj 0).map jK)).derivative:=by
   have hm:=congrArg (fun p:K[X]=> p.map jK) (recid z)
-  simp only [Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow, ←derivative_map] at hm
+  simp only [Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,←derivative_map] at hm
   exact hm
  have sq (z:↥S) (hz:z∉E):d^3∣am z:=
   coprime_den_cube (am z) (cm z) (u+C (tm z)*v) d _ _ (jK (Ndom.coeff 1))
@@ -397,7 +397,7 @@ theorem anchor_pole_persists6411 (a c N b d u a' c' b' u':L[X]) (μ x:L)
   (odd:a.rootMultiplicity x%2=1) (der:C μ*b^4=(a^3*(N*c)).derivative)
   (rep:u*a=d*b) (an':a'≠0) (cop:IsCoprime d u')
   (der':C μ*b'^4=(a'^3*(N*c')).derivative) (rep':u'*a'=d*b'):
-  (X-C x)^a.rootMultiplicity x ∣ a':=by
+  (X-C x)^a.rootMultiplicity x∣a':=by
  obtain ⟨dx,eq⟩:=receiver_odd_exterior_pole a c N b d u μ x hn an dn hx cx odd der rep
  have bo:b≠0:=by
   intro bz
@@ -499,14 +499,14 @@ theorem exterior_divisor_descends6411 (e:K→+*L) (rho:K[X]) (hr:rho.Monic)
   (roots:Finset L) (split:rho.map e=∏ a∈roots,(X-C a)) (b:ℕ)
   (Q:BiPoly (Polynomial K))
   (div: ∀ a∈roots,fibre a^(2*b)∣liftExterior6411 e Q):
-  spatialEmbed6411 (rho^(2*b)) ∣ Q:=by
+  spatialEmbed6411 (rho^(2*b))∣Q:=by
  classical
  let χ:K[X]→+*L[X]:=Polynomial.mapRingHom e
  have comm:χ.comp C=C.comp e:=by ext u;simp [χ]
  have pp:spatialEmbed6411 ((rho.map e)^(2*b))=locator (Function.Embedding.refl L) roots b:=by
   rw [split,←Finset.prod_pow]
   simp [spatialEmbed6411,locator,fibre]
- have mapped:spatialEmbed6411 ((rho.map e)^(2*b)) ∣ liftExterior6411 e Q:=by
+ have mapped:spatialEmbed6411 ((rho.map e)^(2*b))∣liftExterior6411 e Q:=by
   rw [pp]
   apply Finset.prod_dvd_of_coprime
   ·intro i _ j _ h
@@ -514,8 +514,8 @@ theorem exterior_divisor_descends6411 (e:K→+*L) (rho:K[X]) (hr:rho.Monic)
    have huu:IsUnit (C i-C j):=by rw [←map_sub];exact hu.map C
    exact ((isCoprime_X_sub_C_of_isUnit_sub huu).map C).pow
   ·exact div
- change C (((rho.map e)^(2*b)).map C) ∣ Q.map (Polynomial.mapRingHom χ) at mapped
- change C ((rho^(2*b)).map C) ∣ Q
+ change C (((rho.map e)^(2*b)).map C)∣Q.map (Polynomial.mapRingHom χ) at mapped
+ change C ((rho^(2*b)).map C)∣Q
  rw [C_dvd_iff_dvd_coeff] at mapped ⊢
  intro j
  apply (map_dvd_map χ (Polynomial.map_injective e e.injective) ((hr.pow _).map C)).mp
@@ -729,7 +729,7 @@ theorem native_exterior_family6430 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁
   (sep:z₀≠z₁) (low:LowRepresentative (native z₀ h₀))
   (geom:B6407SmallGateOrdinary.Geometry f) (clean:MiddleStable f z₀)
   (mid:(native z₀ h₀).D.gj 1=0) (large:2*(f.WF-5242874)< S.card)
-  (many:mixed q f.F+(f.WF-5242874)/3 < S.card)
+  (many:mixed q f.F+(f.WF-5242874)/3<S.card)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d):
   let D:=(native z₀ h₀).D
   ∃ ρ:K[X],ρ.Monic∧ρ.natDegree≤(D.gj 2).natDegree ∧
@@ -896,8 +896,8 @@ noncomputable def exteriorTests2 (F:ContactPoly (Polynomial K₀)) (rho:K₀[X])
     (((lcoeff (Polynomial (Polynomial K₀)) j.val).restrictScalars K₀).comp (nativeResMap6411 F))))))
 theorem exteriorTests2_dvd (F:ContactPoly (Polynomial K₀)) (rho:K₀[X]) (hm:rho.Monic)
   (b J cap:ℕ) (u:Global K₀ w W s q T) (hu:exteriorTests2 F rho b J cap u=0)
-  {h j l:ℕ} (hh:h < b) (hj:j≤ J+3*s+2*h) (hl:l≤ cap):
-  rho ∣ hasseDeriv (2*h) ((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l):=by
+  {h j l:ℕ} (hh:h<b) (hj:j≤ J+3*s+2*h) (hl:l≤ cap):
+  rho∣hasseDeriv (2*h) ((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l):=by
  by_cases one:rho=1
  ·rw [one];exact one_dvd _
  apply (modByMonic_eq_zero_iff_dvd hm).mp
@@ -909,7 +909,7 @@ theorem exteriorTests2_dvd (F:ContactPoly (Polynomial K₀)) (rho:K₀[X]) (hm:r
 theorem exteriorTests2_root {L₀:Type*} [Field L₀] (e:K₀ →+* L₀)
   (F:ContactPoly (Polynomial K₀)) (rho:K₀[X]) (hm:rho.Monic) (b J cap:ℕ)
   (u:Global K₀ w W s q T) (hu:exteriorTests2 F rho b J cap u=0)
-  {h j l:ℕ} (hh:h < b) (hj:j≤ J+3*s+2*h) (hl:l≤ cap)
+  {h j l:ℕ} (hh:h<b) (hj:j≤ J+3*s+2*h) (hl:l≤ cap)
   {x:L₀} (hx:(rho.map e).eval x=0):
   (taylor x ((((Polynomial.Bivariate.swap ((resultant F (source q T u) 1 s).coeff j)).coeff l)).map e)).coeff (2*h)=0:=by
  obtain ⟨v,hv⟩:=exteriorTests2_dvd F rho hm b J cap u hu hh hj hl
@@ -929,12 +929,12 @@ private theorem exterior_swap_coeff2 {R:Type*} [CommRing R] (P:Polynomial R[X]) 
   | monomial i c=>
    rw [Polynomial.Bivariate.swap_monomial_monomial]
    simp only [coeff_monomial,Finsupp.single_apply]
-   by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
+   by_cases a=i<;>by_cases b=j<;>simp [*,eq_comm]
 theorem exteriorTests2_low {L₀:Type} [Field L₀] [CharP L₀ 2] {H:ℕ}
   (e:K₀ →+* L₀) (F:ContactPoly (Polynomial K₀)) (rho:K₀[X]) (hr:rho.Monic)
-  (b J:ℕ) (u:Global K₀ w W s q T) (hw:0 < w) (height:B6402MixedDegree.mixed q F≤ H)
+  (b J:ℕ) (u:Global K₀ w W s q T) (hw:0<w) (height:B6402MixedDegree.mixed q F≤ H)
   (hu:exteriorTests2 F rho b J (T+s*H) u=0) {x:L₀} (hx:(rho.map e).eval x=0)
-  {h j:ℕ} (hh:h < b) (hj:j≤ J+3*s+2*h):
+  {h j:ℕ} (hh:h<b) (hj:j≤ J+3*s+2*h):
   ((lineShiftHom x 0 (liftExterior6411 e (resultant F (source q T u) 1 s))).coeff j).coeff (2*h)=0:=by
  ext l
  rw [coeff_zero,exterior_shift_coord6411]
@@ -952,7 +952,7 @@ theorem exteriorTests2_low {L₀:Type} [Field L₀] [CharP L₀ 2] {H:ℕ}
 end ExteriorTestsSlope2
 section TightJetCap1
 private def JetCap1 {R:Type*} [CommRing R] (p:R[X][X]) (n:ℕ):Prop:=
- ∀ (i j:ℕ),n+i < j→(p.coeff j).coeff i=0
+ ∀ (i j:ℕ),n+i<j→(p.coeff j).coeff i=0
 private theorem jet1_add {R:Type*} [CommRing R] {p q:R[X][X]} {n:ℕ}
   (hp:JetCap1 p n) (hq:JetCap1 q n):JetCap1 (p+q) n:=by
  intro i j e;simp only [coeff_add,hp i j e,hq i j e,zero_add]
@@ -967,7 +967,7 @@ private theorem jet1_mul {R:Type*} [CommRing R] {p q:R[X][X]} {m n:ℕ}
  apply Finset.sum_eq_zero
  intro xy hxy
  have eq':=Finset.HasAntidiagonal.mem_antidiagonal.mp hxy
- by_cases h:m+xy.1 < ab.1
+ by_cases h:m+xy.1<ab.1
  ·rw [hp _ _ h,zero_mul]
  ·rw [hq _ _ (by omega),mul_zero]
 private theorem jet1_pow {R:Type*} [CommRing R] {p:R[X][X]} {n:ℕ}
@@ -1016,7 +1016,7 @@ private theorem padded_mul1 {R:Type*} [CommRing R] (F G H:R[X]) (n m:ℕ)
  rw [lhs,resultant_add_right_deg _ _ _ _ _ natDegree_mul_le,mul]
  rw [nr,resultant_add_right_deg _ _ _ _ _ (by rfl:G.natDegree≤ g)]
  rw [mr,resultant_add_right_deg _ _ _ _ _ (by rfl:H.natDegree≤ h)]
- simp only [← nr, ← mr,pow_add]
+ simp only [← nr,← mr,pow_add]
  ring
 private theorem padded_pow1 {R:Type*} [CommRing R] (F H:R[X]) (n:ℕ)
   (hH:H.natDegree≤1) (hf:F.natDegree≤1):
@@ -1035,7 +1035,7 @@ private theorem diagonal_coeff1 {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ) (h:
  ·subst j;simp
  ·rw [coeff_monomial,Finsupp.single_apply,if_neg (Ne.symm e),h _ _ (by omega)]
 private theorem diagonal_vanish1 {R:Type*} [CommRing R] (G:R[X][X]) (d k:ℕ)
-  (h:Homogeneous d G) (dk:d < k):G.coeff k=0:=by
+  (h:Homogeneous d G) (dk:d<k):G.coeff k=0:=by
  apply Polynomial.ext
  intro j
  rw [h _ _ (by omega),coeff_zero]
@@ -1079,11 +1079,11 @@ private theorem resolved_graded_jets1 {R:Type*} [CommRing R] [CharP R 2]
  ·rw [diagonal_coeff1 G _ _ graded]
   have ej:=jet1_scored_block (F.coeff 0) (F.coeff 1) (C a*F.coeff 0+C b*X*F.coeff 1)
    ((G.coeff k).coeff (d - e - k)) J s d e k free slope shear ee ds (by omega) (by omega)
-  convert ej using 1 <;> ring
+  convert ej using 1<;>ring
  ·rw [diagonal_vanish1 G _ _ graded (by omega),zero_mul,zero_mul,mul_zero]
   intro i j _;simp
 private theorem native_graded_jet1_cap {R F:Type*} [CommRing R] [CharP R 2] [Field F] [CharP F 2]
-  (φ:F[X][X] →+* R[X]) (f:R[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0 < w)
+  (φ:F[X][X] →+* R[X]) (f:R[X][X][X]) (a:F[X][X]) (w W s q T J:ℕ) (hw:0<w)
   (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→F)
   (linear:f.natDegree≤1) (free:JetCap1 (f.coeff 0) 4) (slope:JetCap1 (f.coeff 1) 2)
   (shear:JetCap1 (C (φ a)*f.coeff 0+C (φ a.derivative)*X*f.coeff 1) 3):
@@ -1140,7 +1140,7 @@ theorem source_exterior_high_jetcap1 (e:K →+* L) (x:L) (F:ContactPoly (Polynom
   (van:((((F.coeff 1).coeff 4).map (Polynomial.mapRingHom e)).eval (C x))=0 ∧
       (((F.coeff 1).coeff 4).derivative.map (Polynomial.mapRingHom e)).eval (C x)=0 ∧
       (d.map (Polynomial.mapRingHom e)).eval (C x)=0)
-  (w W s q T J:ℕ) (hw:1 < w) (u:Global K w W s q T)
+  (w W s q T J:ℕ) (hw:1<w) (u:Global K w W s q T)
   (cap:(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J):
   JetCap1 ((resultant F (source q T u) 1 s).map (exteriorChart6411 e x)) (J+3*s):=by
  let φ:=exteriorChart6411 e x
@@ -1156,14 +1156,14 @@ theorem source_exterior_high_jetcap1 (e:K →+* L) (x:L) (F:ContactPoly (Polynom
   simp only [coeff_map,Polynomial.coe_mapRingHom]
   exact natDegree_map_le
  obtain ⟨one,three⟩:=slope_odd_coeffs1 F lin inv
- have fa (j:ℕ) (small:4 < j):((f.coeff 0).coeff j).coeff 0=0:=by
-  by_cases h:5 < j
+ have fa (j:ℕ) (small:4<j):((f.coeff 0).coeff j).coeff 0=0:=by
+  by_cases h:5<j
   ·rw [coeff_eq_zero_of_natDegree_lt ((top 0).trans_lt (f0.trans_lt h)),coeff_zero]
   ·have z:j=5:=by omega
    rw [z,Fcoef0,contact_leading F lin inv]
    exact van.2.1
- have fb0 (j:ℕ) (small:0 < j):((f.coeff 1).coeff j).coeff 0=0:=by
-  by_cases h:4 < j
+ have fb0 (j:ℕ) (small:0<j):((f.coeff 1).coeff j).coeff 0=0:=by
+  by_cases h:4<j
   ·rw [coeff_eq_zero_of_natDegree_lt ((top 1).trans_lt (f1.trans_lt h)),coeff_zero]
   ·rw [Fcoef0]
    have cases:j=1∨j=2∨j=3∨j=4:=by omega
@@ -1172,8 +1172,8 @@ theorem source_exterior_high_jetcap1 (e:K →+* L) (x:L) (F:ContactPoly (Polynom
    ·simp [mid]
    ·simp [three]
    ·exact van.1
- have fb1 (j:ℕ) (small:0 < j):((f.coeff 1).coeff j).coeff 1=0:=by
-  by_cases h:4 < j
+ have fb1 (j:ℕ) (small:0<j):((f.coeff 1).coeff j).coeff 1=0:=by
+  by_cases h:4<j
   ·rw [coeff_eq_zero_of_natDegree_lt ((top 1).trans_lt (f1.trans_lt h)),coeff_zero]
   ·rw [Fcoef1]
    have cases:j=1∨j=2∨j=3∨j=4:=by omega
@@ -1208,7 +1208,7 @@ theorem source_exterior_high_jetcap1 (e:K →+* L) (x:L) (F:ContactPoly (Polynom
    | i'+2=>
     rw [coeff_eq_zero_of_natDegree_lt ((top 0).trans_lt (f0.trans_lt (by omega))),mul_zero,coeff_zero]
   ·exact jet1_mono (jet1_mul (jet1_mul (jet1_constant (φ d.derivative)) jet1_Y) capB) (by decide)
- obtain ⟨ci,cs,cw,ct⟩:=source_bounds (show 0 < w by omega) u
+ obtain ⟨ci,cs,cw,ct⟩:=source_bounds (show 0<w by omega) u
  obtain ⟨v,ve⟩:=gradedSource_complete red.1 red.2.1 w W s q T J hw (source q T u) ci cw cs ct cap
  have bound:=native_graded_jet1_cap φ f d w W s q T J (by omega) v (natDegree_map_le.trans lin) capA capB capLin
  rw [ve] at bound
@@ -1250,7 +1250,7 @@ theorem native_exterior_factor_jetcap1 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u
   (u:Global K wY W s q T)
   (cap:(changedOrdinate (shearRatio den) (source q T u)).natDegree≤ J)
   (tests:exteriorTests2 f.F ρ depthE J (T+s*mixed q f.F) u=0):
-  spatialEmbed6411 (ρ^(2*depthE)) ∣ resultant f.F (source q T u) 1 s:=by
+  spatialEmbed6411 (ρ^(2*depthE))∣resultant f.F (source q T u) 1 s:=by
  classical
  let G:=source q T u
  let Q:=resultant f.F G 1 s
@@ -1277,7 +1277,7 @@ theorem native_exterior_factor_jetcap1 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u
  intro x hx
  have z:(ρ.map jK).eval x=0:=(mem_roots rn).mp (Multiset.mem_toFinset.mp hx)
  obtain ⟨un,van⟩:=root x z
- have regular: ¬C ((X:L[X][X]) - C (C x)) ∣ FL.coeff 1:=by
+ have regular: ¬C ((X:L[X][X]) - C (C x))∣FL.coeff 1:=by
   intro hyp
   rw [C_dvd_iff_dvd_coeff] at hyp
   have div:=hyp 0
@@ -1322,5 +1322,3 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
-end

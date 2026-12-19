@@ -90,4 +90,3 @@ theorem native_auxiliary_denominator_of_ratio {D:KerD45Data} (q d e:K[X]) (m:ℕ
  have eq:=D.n_sum_eq_N
  change D.n0+D.n1+D.n2+D.n3=2097152 at eq
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

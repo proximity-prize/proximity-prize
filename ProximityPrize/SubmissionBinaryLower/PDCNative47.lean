@@ -15,7 +15,7 @@ theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
   (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (f1:f+1≠0)
-  (H Z Y:ℤ) (hh:0 < H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y)
   (deg:e.natDegree≤J.natDegree) (gate:Zero45 J e f) (res: ¬ZeroE45 J e f):
   ExtraC47 J e f H Z Y (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ)))):=by
@@ -81,4 +81,3 @@ theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   exact N.finite_jetC47 (finite x) rational_square_parity x (ep x)
    s J e (hx J hJ) (hx e he) hn du ns hg (fun t=> by rw [ep];rw [ep] at t;exact cop x t)
    f fn f1 hs.symm tzero cn
-end ProximityPrize.SubmissionBinaryLower.FifthJet

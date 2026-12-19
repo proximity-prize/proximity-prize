@@ -23,7 +23,7 @@ structure Uniform51 (x:L) (B:ℕ) (u:K[X]):Prop where
  jet:(X-C x)^(8*B+100)∣u.map ι-1
 theorem uniform51 (x:L) (B:ℕ) (V:Finset K) (Q:K→ K[X])
   (qn:∀y∈V,((Q y).map ι).eval x≠0):
-  ∃u:K[X],Uniform51 x B u ∧ ∀y∈V,Q y∣u:=by
+  ∃u:K[X],Uniform51 x B u∧∀y∈V,Q y∣u:=by
  let w:=∏ y∈V,Q y
  let m:=minpoly K x
  have n:(w.map ι).eval x≠0:=by
@@ -306,7 +306,7 @@ local notation "ψ" => algebraMap L[X] (FractionRing L[X])
 theorem shift51 (p:BiPoly L) (x y:L):
   shiftBi x y p=(p.map (shifted x)).comp (C (C y)+X):=by
   have e:compRingHom (C x+X)=shifted x:=by
-   ext z <;> simp [shifted,taylor_apply,add_comm]
+   ext z<;>simp [shifted,taylor_apply,add_comm]
   rw [shiftBi,e]
 theorem Uniform51.high {x:L} {B:ℕ} {u:K[X]} (e:Uniform51 x B u) {P Q b:K[X]}
   (eq:u=Q*b) (qn:(Q.map ι).eval x≠0):
@@ -398,7 +398,3 @@ theorem tilted51 (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I)
    rw [add_sub_add_comm,←mul_sub]
    exact dvd_add nf (dvd_mul_of_dvd_right nh _)
   exact ⟨z,(n.ord (by decide:5≤8)).mpr e⟩
-end
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end

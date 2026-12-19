@@ -663,7 +663,7 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 open B6402MissedFibres
 /-- Extra restrictions on the same polynomial jointly constrained by Travel. -/
 def many (F:ContactPoly (Polynomial K)) (H e β top:ℕ):Prop:=
- e=0 ∨ ∃S:Finset K,top< S.card ∧ ∀z∈S,Roof (evalZContact F z) H e β
+ e=0∨∃S:Finset K,top< S.card∧∀z∈S,Roof (evalZContact F z) H e β
 def check (E H e β top:ℕ):Tri K →ₗ[K] (Rows e (β*2072) top→ K) where
  toFun Q r:=((Q.coeff r.1.1).coeff (index E H r.1.1 r.1.2)).coeff r.2
  map_add' _ _:=by funext r;simp
@@ -902,7 +902,7 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
   (x:I↪K) (y:I→ K[X]) (reg:R→ I)
   (regularSites:Finset I) (depth:ℕ)
   (k m b:I→ℕ) (br:R→ℕ)
-  (cover: ∀ i∈regularSites, ∃ r,reg r=i∧br r=depth)
+  (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
   (mark: ∀ i,b i≠0 →
    ∃ r:R,reg r=i∧br r=b i)
   (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
@@ -1031,5 +1031,3 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
    triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
   rw [eq,P64Cofactor.triEval_mul] at root
   exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
-end ProximityPrize.SubmissionBinaryLower.Pole48
-end

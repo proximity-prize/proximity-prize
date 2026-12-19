@@ -10,7 +10,7 @@ open scoped BigOperators
 set_option maxHeartbeats 1600000
 variable {Fld:Type*} [Field Fld]
 theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
-  ∃ d:Polynomial Fld, ∃ H:ContactPoly (Polynomial Fld),d≠0 ∧
+  ∃ d:Polynomial Fld,∃ H:ContactPoly (Polynomial Fld),d≠0 ∧
    cC (algebraMap (Polynomial Fld) (RatFunc Fld) d)*R=liftCRat H:=by
  classical
  let alg:Polynomial Fld →+* RatFunc Fld:=algebraMap (Polynomial Fld) (RatFunc Fld)
@@ -21,14 +21,14 @@ theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
   let coords:Finset (ℕ × ℕ × ℕ):=
    R.support.biUnion fun k=> (R.coeff k).support.biUnion fun j=>
     ((R.coeff k).coeff j).support.image fun i=> (k,j,i)
-  have hsurj: ∀ c:ℕ × ℕ × ℕ, ∃ (n d:Polynomial Fld),d≠0 ∧
+  have hsurj: ∀ c:ℕ × ℕ × ℕ,∃ (n d:Polynomial Fld),d≠0 ∧
     alg d*(((R.coeff c.1).coeff c.2.1).coeff c.2.2)=alg n:=fun c=> by
    obtain ⟨⟨n,d⟩,hd⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial Fld)) (((R.coeff c.1).coeff c.2.1).coeff c.2.2)
    exact ⟨n,d,nonZeroDivisors.ne_zero d.2,by simpa [mul_comm] using hd⟩
   choose nC dC hdC_ne hndC using hsurj
   let d:Polynomial Fld:= ∏ c∈coords,dC c
   have hd_ne:d≠0:=Finset.prod_ne_zero_iff.mpr fun c _=> hdC_ne c
-  have hnum: ∀ k j i, ∃ p:Polynomial Fld,alg d*(((R.coeff k).coeff j).coeff i)=alg p:=by
+  have hnum: ∀ k j i,∃ p:Polynomial Fld,alg d*(((R.coeff k).coeff j).coeff i)=alg p:=by
    intro k j i
    by_cases hnz:((R.coeff k).coeff j).coeff i=0
    ·exact ⟨0,by simp [hnz]⟩
@@ -80,7 +80,7 @@ theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
    ·intro k' hk';simp [Polynomial.coeff_monomial,show k'≠k from fun h=> hk (h ▸ hk')]
  exact clearAll R
 theorem true_polynomial_multiple {F G:ContactPoly (Polynomial Fld)} (hirr:Irreducible F)
-  (hR:0< F.natDegree) (hdiv:liftCRat F ∣ liftCRat G):F ∣ G:=by
+  (hR:0< F.natDegree) (hdiv:liftCRat F∣liftCRat G):F∣G:=by
  obtain ⟨C,hC⟩:=hdiv
  obtain ⟨d,H,hd,h⟩:=clear_seed_denominators C
  have hmap:liftCRat (cC d)=cC (algebraMap (Polynomial Fld) (RatFunc Fld) d):=by
@@ -89,20 +89,20 @@ theorem true_polynomial_multiple {F G:ContactPoly (Polynomial Fld)} (hirr:Irredu
   apply liftCRat_injective
   rw [map_mul,map_mul,hmap,hC,←h];ring
  have hp:Prime F:=UniqueFactorizationMonoid.irreducible_iff_prime.mp hirr
- have no: ¬F ∣ cC d:=by
+ have no: ¬F∣cC d:=by
   intro hh
   have hn:(cC d:ContactPoly (Polynomial Fld))≠0:=by
    unfold cC;exact C_ne_zero.mpr (C_ne_zero.mpr (C_ne_zero.mpr hd))
   have hl:=natDegree_le_of_dvd hh hn
   simp [cC] at hl
   omega
- exact (hp.dvd_or_dvd (show F ∣ cC d*G from ⟨H,he⟩)).resolve_left no
+ exact (hp.dvd_or_dvd (show F∣cC d*G from ⟨H,he⟩)).resolve_left no
 /-- A multiple in the generic seed field consumes the seed degree of F
 in the actual polynomial space used by the dimension argument. -/
 theorem bounded_cofactor {F G:ContactPoly (Polynomial Fld)} (hirr:Irreducible F)
   (hR:0< F.natDegree) (hn:G≠0) (dF:contactDeriv F=0) (dG:contactDeriv G=0)
   (q T w W s:ℕ) (hs:G.natDegree≤ s) (hw:wdeg w G≤ W) (hm:mixed q G≤ T)
-  (hdiv:liftCRat F ∣ liftCRat G):
+  (hdiv:liftCRat F∣liftCRat G):
   ∃ H,G=F*H∧contactDeriv H=0∧H.natDegree≤ s-F.natDegree ∧
    wdeg w H≤ W-wdeg w F∧mixed q H≤ T-mixed q F:=by
  obtain ⟨H,rfl⟩:=true_polynomial_multiple hirr hR hdiv
@@ -142,7 +142,7 @@ theorem decode_smul {ι:Type*} (width:ι→ℕ) (t:K) (a:Indices width→K) (i:�
  change ((degreeLTEquiv K (width i)).symm (t • fa)).val=_
  rw [map_smul];exact Polynomial.smul_eq_C_mul _
 theorem decode_of_polynomials {ι:Type*} (width:ι→ℕ) (f:ι→K[X])
-  (h: ∀ i,(f i).degree < (width i:WithBot ℕ)) (i:ι):
+  (h: ∀ i,(f i).degree<(width i:WithBot ℕ)) (i:ι):
   decode width (fun j=> (f j.1).coeff j.2.val) i=f i:=by
  let p:degreeLT K (width i):=⟨f i,mem_degreeLT.mpr (h i)⟩
  exact congrArg Subtype.val ((degreeLTEquiv K (width i)).symm_apply_apply p)
@@ -156,7 +156,7 @@ theorem decode_with_grade {ι:Type*} (weight:ι→ℕ) (T:ℕ)
   (hn:decode (fun i=> T+1-weight i) u i≠0):
   (decode (fun i=> T+1-weight i) u i).natDegree+weight i≤T:=by
  let w (j:ι):=T+1-weight j
- have h:(decode w u i).degree < (w i:WithBot ℕ):=
+ have h:(decode w u i).degree<(w i:WithBot ℕ):=
   mem_degreeLT.mp ((degreeLTEquiv K (w i)).symm (fun j=> u ⟨i,j⟩)).property
  rw [degree_eq_natDegree hn] at h
  have hh:=WithBot.coe_lt_coe.mp h
@@ -203,16 +203,14 @@ theorem source_spans [CharP K 2] {wY W s q T:ℕ} (hw:0< wY) (p:ContactPoly (Pol
   ∃ u:Indices (width (wY:=wY) (W:=W) (s:=s) q T)→K,source q T u=p:=by
  obtain ⟨f,he,_⟩:=(mem_kerD_iff_exists_unique_coords hw p).mp ⟨hf,hs,hW⟩
  have hfc:=coordinate_bound hw f (he ▸ hm)
- have hdeg (i:KerDIdx wY W s):(f i).degree < (width q T i:WithBot ℕ):=by
+ have hdeg (i:KerDIdx wY W s):(f i).degree<(width q T i:WithBot ℕ):=by
   by_cases hz:f i=0
   ·simp [hz]
   ·rw [degree_eq_natDegree hz]
    have hi:=hfc i hz
-   have bound:(f i).natDegree < width q T i:=by unfold width grade;omega
+   have bound:(f i).natDegree<width q T i:=by unfold width grade;omega
    exact_mod_cast bound
  refine ⟨fun i=> (f i.1).coeff i.2.val,?_⟩
  unfold source
  simp_rw [decode_of_polynomials (width q T) f hdeg]
  exact he.symm
-end ProximityPrize.SubmissionBinaryLower.B6402SeedCoordinates
-end

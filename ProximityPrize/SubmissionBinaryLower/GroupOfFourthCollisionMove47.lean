@@ -170,7 +170,7 @@ def hits (m:ℕ):=(U.image tag).filter (fun a=>m≤(group tag U a).card)
 def keep (m:ℕ):=(hits tag U m).biUnion (group tag U)
 theorem select (m:ℕ) (tilt:K→ℕ):
   ∃W⊆U,Set.InjOn tag W∧W.card=(hits tag U m).card ∧
-   ∀y∈W,m≤(group tag U (tag y)).card ∧ ∀b∈group tag U (tag y),tilt y≤ tilt b:=by
+   ∀y∈W,m≤(group tag U (tag y)).card∧∀b∈group tag U (tag y),tilt y≤ tilt b:=by
  let L:=hits tag U m
  have pick (a:T) (h:a∈L):
    ∃y∈group tag U a,∀b∈group tag U a,tilt y≤ tilt b:=by
@@ -214,9 +214,3 @@ theorem sizes:
   ∑a∈U.image tag,(group tag U a).card=U.card:=by
  simpa [group] using Finset.sum_fiberwise_of_maps_to
   (s:=U) (t:=U.image tag) (g:=tag) (fun y hy=>Finset.mem_image_of_mem tag hy) (fun _=>1:K→ℕ)
-end Layer47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

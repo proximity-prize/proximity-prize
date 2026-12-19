@@ -13,7 +13,7 @@ private theorem nz (p:F[X]) (pn:p≠0):ι p≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] E)).mpr pn
 theorem terminal_power_or_derivative (A:E) (j:ℕ):
   (∃ B:E,A=B^(2^j)) ∨
-   ∃ i< j, ∃ B:E,rationalDerivative B≠0∧A=B^(2^i):=by
+   ∃ i< j,∃ B:E,rationalDerivative B≠0∧A=B^(2^i):=by
  induction j generalizing A with
  | zero=> exact Or.inl ⟨A,by simp⟩
  | succ j ih=>
@@ -35,7 +35,7 @@ theorem terminal_log_degree {B:E} (Bn:B≠0) (dB:rationalDerivative B≠0):
   (by rw [←repr,rationalDerivative_fraction _ _ (nz _ qne),z,map_zero,zero_div])
  have eq:rationalDerivative B/B=ι ((p*q).derivative)/ι (p*q):=by
   rw [←repr,rationalDerivative_fraction _ _ (nz _ qne),map_mul ι p q]
-  field_simp [nz _ pne,nz _ qne] <;> ring
+  field_simp [nz _ pne,nz _ qne]<;>ring
  have hl:=natDegree_derivative_lt (fun z=> pd (derivative_of_natDegree_zero z))
  rw [eq,spatialDegree_div (nz _ pd) (nz _ (mul_ne_zero pne qne)),spatialDegree_algebraMap,
   spatialDegree_algebraMap]
@@ -184,8 +184,8 @@ theorem rho_order (data:A.TerminalData B r) (x:L) (m:ℤ)
   (n.terminalVOrder+n.resultantDirection+n.finalSource)=_
  linarith only [pr.V_eq,pr.S_eq,pr.det_eq]
 theorem rho_power_split (data:A.TerminalData B r) (j:ℕ) (j3:3≤j):
-  (j=3 ∧ ∃ f:EL,rho data=f^4) ∨
-  (4≤j ∧ ∃ f:EL,rho data=f^(2^(j-2))) ∨
+  (j=3∧∃ f:EL,rho data=f^4) ∨
+  (4≤j∧∃ f:EL,rho data=f^(2^(j-2))) ∨
   ∃ l:ℕ,(l+3≤j∨(j=3∧l=1)) ∧
    ∃ f:EL,rationalDerivative f≠0∧rho data=f^(2^l):=by
  by_cases h:j=3
@@ -210,9 +210,9 @@ theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
  have dn:den≠0:=mul_ne_zero (mul_ne_zero (extend_ne data.terminalV_ne) (extend_ne data.S_ne))
   (extend_ne (A.terminalY_ne B))
  have pw:(2:ℕ)^(j-2)*4=2^j:=by
-  rw [← show (2:ℕ)^2=4 by decide, ← pow_add,Nat.sub_add_cancel (by omega)]
+  rw [← show (2:ℕ)^2=4 by decide,← pow_add,Nat.sub_add_cancel (by omega)]
  have pw':(2:ℕ)^(j-4)*4=2^(j-2):=by
-  rw [← show (2:ℕ)^2=4 by decide, ← pow_add]
+  rw [← show (2:ℕ)^2=4 by decide,← pow_add]
   congr 1
   omega
  have t4:t^4=rho data*den:=by
@@ -220,10 +220,10 @@ theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
   change t^4=(_/den)*den
   rw [div_mul_cancel₀ _ dn]
   unfold t
-  rw [mul_pow, ← pow_mul,pw,dPow,map_pow,map_pow]
+  rw [mul_pow,← pow_mul,pw,dPow,map_pow,map_pow]
  have r4:root^4=rho data:=by
   unfold root
-  rw [← pow_mul,pw', ← he]
+  rw [← pow_mul,pw',← he]
  have tn:t≠0:=by
   intro z
   exact mul_ne_zero (rho_ne data) dn (by rw [← t4,z,zero_pow (by decide)])
@@ -233,5 +233,3 @@ theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
   field_simp [rho_ne data]
  ·change t/(t/root)=root
   field_simp
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-end

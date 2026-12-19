@@ -388,7 +388,3 @@ structure Park (w:Scale h y) where
   qx:Q=X0+C y.θ*weight y*p.n*loc (low D)^2*f.E^3*loc (off S)^2*p.c
 namespace Park
 variable {w:Scale h y} (r:Park w)
-end Park
-end Twin.Cool.Link.Root.Scale
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

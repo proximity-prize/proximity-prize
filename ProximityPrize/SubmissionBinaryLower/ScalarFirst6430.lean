@@ -12,22 +12,22 @@ set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-abbrev agreement:ℕ:=1478661
-abbrev weight:ℕ:=20701253
+abbrev agreement:ℕ:=1478581
+abbrev weight:ℕ:=20700133
 def Agrees (u:I→K) (P:K[X]):Prop:=
  P.natDegree≤wY ∧
   agreement≤(Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i).card
 def ScalarListBound (cap:ℕ):Prop:=
  ∀ (u:I→K) (T:Finset (K[X])),(∀ P∈T,Agrees u P)→T.card≤cap
 theorem scalar_first_surplus:
-  2097152*rankKerD 7 3 < varsKerDExact wY weight 3:=by
+  2097152*rankKerD 7 3<varsKerDExact wY weight 3:=by
  have hr:rankKerD 7 3=158:=by
   unfold rankKerD
   rw [show min (3+1) 7=4 by rfl]
   rw [Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ,
     Finset.sum_range_succ,Finset.sum_range_zero]
   norm_num
- have hv:varsKerDExact wY weight 3=332917387:=by
+ have hv:varsKerDExact wY weight 3=332880427:=by
   unfold varsKerDExact wY weight
   simp only [Finset.sum_range_succ,Finset.sum_range_zero,show (2:ℕ)=1+1 by rfl]
   norm_num
@@ -99,4 +99,3 @@ theorem scalar_first (u:I→K):
   (Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i) hPcard ?_
  intro i hi
  simpa [Polynomial.eval_C] using (Finset.mem_filter.mp hi).2
-end ProximityPrize.SubmissionBinaryLower.B6430ScalarFirst

@@ -86,5 +86,3 @@ theorem multipleOrd47 (hu:u≠0) (an:A≠0)
   (unscale47 p an h6 (k:=d-10*p.ord A-2) (by omega))
   (unscale47 p an h7 (k:=d-11*p.ord A-3) (by omega)) cc
  omega
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

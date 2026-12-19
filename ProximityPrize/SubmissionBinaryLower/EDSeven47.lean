@@ -128,5 +128,3 @@ theorem seven47 (d:Rules F) {A e f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
  rw [p.mul (mul_ne_zero (pow_ne_zero 7 hu) (pow_ne_zero 2 hg)) (pow_ne_zero 6 he),
   p.mul (pow_ne_zero 7 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,p.pow he,us,gp,ez] at z
  exact z.weaken (by decide)
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

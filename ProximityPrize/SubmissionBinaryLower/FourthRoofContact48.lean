@@ -81,8 +81,3 @@ theorem contact48 {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
   natDegree_mul (pow_ne_zero 2 qn) (pow_ne_zero 2 pn),natDegree_pow,natDegree_pow] at lp
  change L.natDegree+_+_≤_
  lia
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

@@ -285,6 +285,3 @@ theorem alpha_payer_local_orders (x:F) {f V P Q C yn yd nu gamma eta:E}
   rw [qU,ord_mul x gn Cn,g0,zero_add] at c
   omega
  exact ⟨pn,qn,pBound,qBound,cP,cQ⟩
-end Generic
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

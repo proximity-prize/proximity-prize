@@ -8,7 +8,7 @@ def Mode53.bare (m:Mode53) (b:ℤ):ℤ :=
  match m with
  | .g | .f => min 0 b
  | _ => 0
-def Mode53.book (m:Mode53) (H G z b ν S:ℤ) : Prop :=
+def Mode53.book (m:Mode53) (H G z b ν S:ℤ):Prop :=
  match m with
  | .g => FifthJet.Trial.Table45 (G/H) (z/H) b ν S
  | .f => FifthJet.Trial.TableC47 (G/H) (z/H) b ν S
@@ -25,7 +25,7 @@ theorem Mode53.book.info {m:Mode53} {H G z b ν S:ℤ}
 variable {m:Mode53} {H G z b h S L k r w a i t:ℤ}
 theorem Mode53.book.zero (book:m.book H 0 z b (m.bare b) S)
   (hH:16≤H) (hz:0≤z) (hzdiv:H∣z) (hb:H*b=4*(z+t)) (hl:b%2=0→0≤L)
-  (hx:4∣b→0≤h) (pole:m=.p ∨ m=.a → b= -1 → -1≤h):
+  (hx:4∣b→0≤h) (pole:m=.p∨m=.a → b= -1 → -1≤h):
   m.zero H t z L (H*h) (H*S):= by
  cases m with
  | g=>exact zero45 t hH hz hzdiv hb hl hx book
@@ -36,7 +36,7 @@ theorem Mode53.book.zero (book:m.book H 0 z b (m.bare b) S)
 theorem Mode53.book.far (book:m.book H G z b (m.bare b) S)
   (hH:16≤H) (hb:H*b=4*(k-r+w)) (mg:1≤G/H)
   (hx:G=H→0<b→b%4=1→0≤h)
-  (neg:m=.f → k-r+w<0 → a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w):
+  (neg:m=.f → k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w):
   m.far H (k-r+w) G a k r w i (H*h) (H*S):=by
  cases m with
  | g=>
@@ -49,7 +49,7 @@ theorem Mode53.book.far (book:m.book H G z b (m.bare b) S)
  | even=>exact False.elim book
 private theorem seven53 (book:m.book H G z b (m.bare b) S) (hH:16≤H) (hb:H*b=4*t)
   (eq:G=H) (seven:7*H≤4*t):
-  (4*t=7*H ∧ -(match m with | .g=>8 | .f=>9 | _=>6)*H≤H*S) ∨ 8*H≤4*t:=by
+  (4*t=7*H ∧ -(match m with | .g=>8 | .f=>9 | _=>6)*H≤H*S)∨8*H≤4*t:=by
  have bg:7≤ b:=by by_contra! h';nlinarith only [hb,h',hH,seven]
  rcases eq_or_lt_of_le bg with b7|b8
  ·have hp:G/H=1:=by rw [eq,Int.ediv_self (by omega:H≠0)]
@@ -70,17 +70,16 @@ private theorem seven53 (book:m.book H G z b (m.bare b) S) (hH:16≤H) (hb:H*b=4
 theorem Mode53.book.main (book:m.book H G z b (m.bare b) S)
   (hH:16≤H) (hb:H*b=4*t) (mg:1≤G/H) (ht:0≤t)
   (hL0:b%2=0→0≤L) (hh4:4∣b→ -1≤h) (hh1:G=H→0<b→b%4=1→0≤h):
-  m.main H t G L (H*h) (H*S) := by
+  m.main H t G L (H*h) (H*S):=by
  have tm:=costMainMult37 hH hb hL0 hh4
  have bt:0≤b:=by by_contra! h';nlinarith only [hb,ht,h',hH]
- have z0:m.bare b=0:=by cases m <;> simp [Mode53.bare,min_eq_left bt]
+ have z0:m.bare b=0:=by cases m<;>simp [Mode53.bare,min_eq_left bt]
  obtain ⟨_,lp⟩:=(show m.book H G z b 0 S from z0 ▸ book).info mg bt le_rfl
  refine ⟨?_,fun _=>tm.1,fun _=>tm.2,fun e=>mainCost hH hb ht hL0 hh4 (hh1 e) lp e,
-  by cases m <;> exact seven53 book hH hb⟩
+  by cases m<;>exact seven53 book hH hb⟩
  intro ge
  have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr ge
  nlinarith only [lp.mult mt bt,hH]
-theorem fourD53 (hz:H∣z) (hb:H*b=4*(z+k-r+w)) : H∣4*(k-r+w):=by
+theorem fourD53 (hz:H∣z) (hb:H*b=4*(z+k-r+w)):H∣4*(k-r+w):=by
  obtain ⟨s,rfl⟩:=hz
  exact ⟨b-4*s,by linarith only [hb]⟩
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

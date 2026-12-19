@@ -151,7 +151,7 @@ theorem normalized35
   rw [uo] at log
   refine ⟨ke x,rt x,log.1,?_⟩
   have kd:=wo x
-  have ht:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit;split <;> decide
+  have ht:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>decide
   have yt:ord x (ext (planeMap q))+ord x (ext R)-ord x (ext a)-ord x (ext e) ≤
     ord x (ext y):=by
    have dn0:0≤ord x (ext d):=by unfold d;rw [extended_polynomial_order];positivity
@@ -179,4 +179,3 @@ theorem normalized35
   have h:=rational_derivative_lower_order x (mul_ne_zero (ne _ Rn) (ne _ Tn)) prod
   rw [ord_mul x (ne _ Rn) (ne _ Tn)] at h
   exact ⟨ke x,h⟩
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion35

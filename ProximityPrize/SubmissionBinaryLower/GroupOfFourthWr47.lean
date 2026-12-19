@@ -36,12 +36,12 @@ theorem deg_m:p.m.natDegree+2≤cost D+2*(loc (low D)).natDegree:=by
 theorem deg_Q:f.Q.natDegree=1048576+p.g.natDegree:=by
  have ad:=(degABC D).1
  have md:=p.deg_m
- have less:cost D+(loc (low D)).natDegree < 1000000:=by
+ have less:cost D+(loc (low D)).natDegree<1000000:=by
   have e:=f.cap
   rcases e with ⟨_,_,_,_,_,_,_,_,_,_⟩
   omega
  have e:=congrArg natDegree p.qq
- have q:(C f.μ*D.gj 2*p.m).natDegree < (Ndom*p.g^2).natDegree:=by
+ have q:(C f.μ*D.gj 2*p.m).natDegree<(Ndom*p.g^2).natDegree:=by
   rw [natDegree_mul ndomN (pow_ne_zero _ p.gn),locator_degree,natDegree_pow]
   refine natDegree_mul_le.trans_lt ?_
   have d:=natDegree_mul_le (p:=C f.μ) (q:=D.gj 2)
@@ -133,12 +133,12 @@ theorem deg_m:f.m.natDegree+2≤cost D+2*(loc (low D)).natDegree:=by
 theorem deg_Q (gn:f.g≠0):f.Q.natDegree=1048576+f.g.natDegree:=by
  have ad:=(degABC D).1
  have md:=f.deg_m
- have less:cost D+(loc (low D)).natDegree < 1000000:=by
+ have less:cost D+(loc (low D)).natDegree<1000000:=by
   have e:=f.cap
   rcases e with ⟨_,_,_,_,_,_,_,_,_,_⟩
   omega
  have e:=congrArg natDegree f.Qsq
- have q:(C f.μ*D.gj 2*f.m).natDegree < (Ndom*f.g^2).natDegree:=by
+ have q:(C f.μ*D.gj 2*f.m).natDegree<(Ndom*f.g^2).natDegree:=by
   rw [natDegree_mul ndomN (pow_ne_zero _ gn),locator_degree,natDegree_pow]
   refine natDegree_mul_le.trans_lt ?_
   have d:=natDegree_mul_le (p:=C f.μ) (q:=D.gj 2)
@@ -177,7 +177,7 @@ theorem degK0:f.K0.natDegree≤ f.g.natDegree+cost D+(loc (low D)).natDegree:=by
  rw [natDegree_C] at s3 s5
  omega
 theorem nY:f.Y≠0:=mul_ne_zero (mul_ne_zero (mul_ne_zero f.dn (loc_nonzero _)) (loc_nonzero _)) f.zn
-theorem degY:f.Y.natDegree+cost D+(loc (low D)).natDegree < 1048576:=by
+theorem degY:f.Y.natDegree+cost D+(loc (low D)).natDegree<1048576:=by
  rw [«Y»,natDegree_mul (mul_ne_zero (mul_ne_zero f.dn (loc_nonzero _)) (loc_nonzero _)) f.zn,
   natDegree_mul (mul_ne_zero f.dn (loc_nonzero _)) (loc_nonzero _),natDegree_mul f.dn (loc_nonzero _)]
  have d:=congrArg natDegree f.dd
@@ -438,6 +438,3 @@ theorem wr_consequence (z:p.wr=0):
  rw [mul_pow,mul_pow] at vv
  apply mul_left_cancel₀ (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero)
  linear_combination f.Q^2*p.hj+f.H^2*p.qq+Ndom*vv+(Ndom*f.Q^2*p.J^2)*CharTwo.two_eq_zero (R:=K[X])
-end Panel
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

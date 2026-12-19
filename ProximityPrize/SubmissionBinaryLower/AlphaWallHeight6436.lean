@@ -30,7 +30,7 @@ theorem native_terminal_wall1_rows_global_6436
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -89,10 +89,10 @@ theorem native_terminal_wall1_rows_global_6436
  by_cases mid:j≤8
  ·have range:Point39.Window.h128.bound ((2^j:ℕ):ℤ):=by
    have h:j=7∨j=8:=by omega
-   rcases h with rfl|rfl <;> simp [Point39.Window.bound]
+   rcases h with rfl|rfl<;>simp [Point39.Window.bound]
   exact all _ range (fun h=> by cases h) (fun h=> by cases h)
  have h9:9≤j:=by omega
- have h512:(512:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0 < 2) h9
+ have h512:(512:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) h9
  have range:Point39.Window.h512.bound ((2^j:ℕ):ℤ):=by
   unfold Point39.Window.bound
   exact_mod_cast h512
@@ -101,7 +101,5 @@ theorem native_terminal_wall1_rows_global_6436
  by_cases hj9:j=9
  ·left;subst j;norm_num
  right
- have h1024:(1024:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0 < 2) (by omega:10≤ j)
+ have h1024:(1024:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) (by omega:10≤ j)
  exact_mod_cast h1024
-end GlobalBridge
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R

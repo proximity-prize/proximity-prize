@@ -13,12 +13,12 @@ namespace Pole53
   Reducing either power strictly decreases the weighted degree. -/
 variable {F R:Type} [Field F] [CommRing R] [Algebra F R]
 def Red (F:Type) [Field F] {R:Type} [CommRing R] [Algebra F R] (x y:R) (k m:ℕ) (z:R):Prop:=
- ∀ M:Submodule F R, (∀i:ℕ,i<k→x^i∈M) → (∀j:ℕ,j<m→y^j∈M) → z∈M
-def xy (x y:R) (k m:ℕ) (i:Fin k × Fin m) := x^i.1.val*y^i.2.val
+ ∀ M:Submodule F R,(∀i:ℕ,i<k→x^i∈M) → (∀j:ℕ,j<m→y^j∈M) → z∈M
+def xy (x y:R) (k m:ℕ) (i:Fin k × Fin m):=x^i.1.val*y^i.2.val
 theorem rectangular {k m:ℕ} (x y:R) (kp:0<k) (mp:0<m)
   (rx:Red F x y k m (x^k)) (ry:Red F x y k m (y^m))
   (gen:∀M:Submodule F R,(∀i:ℕ,x^i∈M)→⊤≤M)
-  (sz:k*m=Module.finrank F R) : LinearIndependent F (xy x y k m):=by
+  (sz:k*m=Module.finrank F R):LinearIndependent F (xy x y k m):=by
  let V:=Submodule.span F (Set.range (xy x y k m))
  have aux (n:ℕ) (i j:ℕ) (eq:i*m+j*k=n):x^i*y^j∈V:=by
   induction n using Nat.strong_induction_on generalizing i j with
@@ -69,12 +69,12 @@ theorem rectangular {k m:ℕ} (x y:R) (kp:0<k) (mp:0<m)
   intro i
   simpa using aux _ i 0 rfl
  ·simpa using sz
-def mix : List BF64 → List BF64 → List BF64
- | [], _ => []
- | c::cs, hs => plus (scale c hs) (mix cs (sq hs))
-def clean (a b:ℕ) : ℕ → List BF64 → Bool
- | _, [] => true
- | i, c::cs => (decide (i<a ∨ b≤ i ∨ c=0)) && clean a b (i+1) cs
+def mix:List BF64 → List BF64 → List BF64
+ | [],_ => []
+ | c::cs,hs => plus (scale c hs) (mix cs (sq hs))
+def clean (a b:ℕ):ℕ → List BF64 → Bool
+ | _,[] => true
+ | i,c::cs => (decide (i<a∨b≤ i∨c=0)) && clean a b (i+1) cs
 section
 variable [CharP R 2] (η:BF64 →+* F)
 theorem mix_val (η:BF64 →+* R) (x:R) (cs hs:List BF64) :
@@ -117,7 +117,7 @@ structure Certificate (a b:ℕ) (hs:List BF64) where
 theorem powers {a b:ℕ} {hs:List BF64} (cert:Certificate a b hs)
   (x:R) (α:F) (xp:x^(2^(a+b))=algebraMap F R α) :
   let y:=leval ((algebraMap F R).comp η) hs x
-  Red F x y (2^a) (2^b) (x^(2^a)) ∧ Red F x y (2^a) (2^b) (y^(2^b)):=by
+  Red F x y (2^a) (2^b) (x^(2^a))∧Red F x y (2^a) (2^b) (y^(2^b)):=by
  intro y
  have step (M:Submodule F R) (hx:∀i:ℕ,i<2^a→x^i∈M) (hy:∀j:ℕ,j<2^b→y^j∈M)
    (q cs:List BF64) (cl:cs.length≤b) (cc:clean a (a+b) 0 (plus q (mix cs hs))) :
@@ -148,8 +148,8 @@ theorem basis [CharP F 2] (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
  have hq:q.degree≠0:=fun z=>by
   have v:q.natDegree=0:=by rw [natDegree,z];rfl
   rw [deg] at v
-  exact (by positivity : 0 < (2:ℕ)^(a+b)).ne' v
- haveI : CharP (AdjoinRoot q) 2:=charP_of_injective_ringHom (AdjoinRoot.coe_injective hq) 2
+  exact (by positivity:0<(2:ℕ)^(a+b)).ne' v
+ haveI:CharP (AdjoinRoot q) 2:=charP_of_injective_ringHom (AdjoinRoot.coe_injective hq) 2
  have xp:(AdjoinRoot.root q)^(2^(a+b))=algebraMap F (AdjoinRoot q) (α^(2^(a+b))):=by
   have u:=AdjoinRoot.mk_self (f:=q)
   change AdjoinRoot.mk q ((Polynomial.X-C α)^(2^(a+b)))=0 at u
@@ -172,7 +172,7 @@ theorem basis [CharP F 2] (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
 theorem independent [CharP F 2] (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
   (cert:Certificate a b hs) {e:F[X]} (ep:0<e.natDegree)
   (c:Fin (2^a) × Fin (2^b) → F)
-  (dv:e^(2^(a+b)) ∣ ∑ i, C (c i)*xy Polynomial.X (linear η hs) (2^a) (2^b) i) :
+  (dv:e^(2^(a+b)) ∣ ∑ i,C (c i)*xy Polynomial.X (linear η hs) (2^a) (2^b) i) :
   ∀i,c i=0:=by
  let L:=AlgebraicClosure F
  let σ:=algebraMap F L
@@ -185,7 +185,7 @@ theorem independent [CharP F 2] (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
  let q: L[X]:=(Polynomial.X-C α)^(2^(a+b))
  let φ: F[X]→+*L[X]:=mapRingHom σ
  let ψ: L[X]→+*AdjoinRoot q:=AdjoinRoot.mk q
- have d':q ∣ φ (∑ i, C (c i)*xy Polynomial.X (linear η hs) (2^a) (2^b) i):=by
+ have d':q∣φ (∑ i,C (c i)*xy Polynomial.X (linear η hs) (2^a) (2^b) i):=by
   refine dvd_trans ?_ (map_dvd φ dv)
   rw [map_pow]
   exact pow_dvd_pow_of_dvd (dvd_iff_isRoot.mpr ar) _
@@ -209,7 +209,7 @@ theorem independent [CharP F 2] (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
  exact σ.injective ((Fintype.linearIndependent_iff.mp (basis (σ.comp η) cert α)
   (fun i=>σ (c i)) eq i).trans (map_zero σ).symm)
 theorem layers {u v:F[X]} (vn:v≠0) (cop:IsCoprime v u)
-  (n:ℕ) (w:Fin (n+1)→F[X]) (pass:∀i,v ∣ w i→w i=0)
+  (n:ℕ) (w:Fin (n+1)→F[X]) (pass:∀i,v∣w i→w i=0)
   (z:(∑ i:Fin (n+1),w i*u^i.val*v^(n-i.val))=0): ∀i,w i=0:=by
  induction n with
  | zero=>
@@ -260,7 +260,7 @@ theorem Frame.poleCut53 (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
   intro R _ _ σ x y nil hJ hU he
   rw [f.ej,eval₂_add,eval₂_mul] at hJ
   simp only [pow_one,pow_zero,one_mul,map_sub,map_mul,see_here,see_eval]
-  change S.e.eval₂ σ x * (h.eval₂ σ (x+y)) = _
+  change S.e.eval₂ σ x * (h.eval₂ σ (x+y))=_
   unfold h;rw [f.high R σ x y]
   linear_combination hJ
  obtain ⟨_,_,pu,pv⟩:=f.pack (le_refl _)
@@ -298,7 +298,7 @@ theorem Frame.poleCut53 (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
    rw [←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
  have inj (w:Fin (n+1) × I→F) (ne:w≠0) :(∑ z,C (w z)*R z)≠0:=by
   let W (j:Fin (n+1)):=∑i:I,C (w (j,i))*xy Polynomial.X h (2^a) (2^b) i
-  have red (j:Fin (n+1)) (e:v ∣ W j):∀i,w (j,i)=0:=by
+  have red (j:Fin (n+1)) (e:v∣W j):∀i,w (j,i)=0:=by
    unfold v at e
    rw [f.len] at e
    exact independent η cert ep (fun i=>w (j,i)) e
@@ -326,9 +326,9 @@ theorem Frame.poleCut53 (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
 /- Interpolation tables for nonconstant denominators. -/
 namespace Pole53
 set_option maxHeartbeats 4600000
-private def cert61 : Certificate 7 1 high6:=
+private def cert61:Certificate 7 1 high6:=
  ⟨[elt 2562227299748795566],
-  [elt 7162794615518869917], by decide,by decide,by decide +kernel,by decide +kernel⟩
+  [elt 7162794615518869917],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at6_9344 (η:BF64 →+* F)
   (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤9344):
@@ -345,9 +345,9 @@ theorem at6_10880 (η:BF64 →+* F)
  have hd:(linear η high6).natDegree=8192:=linear_degree η high6 13 (by decide) (by decide +kernel)
  exact Frame.poleCut53 η cert61 f hd ep 1 127 42 1 3 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
-private def cert73 : Certificate 6 3 high7:=
+private def cert73:Certificate 6 3 high7:=
  ⟨[elt 16521101737638755413,elt 2422357957737611825,elt 2990545450162614354],
-  [elt 522772852359635064,elt 14325103950853898170,elt 11365852732186767204], by decide,by decide,by decide +kernel,by decide +kernel⟩
+  [elt 522772852359635064,elt 14325103950853898170,elt 11365852732186767204],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at7_6400 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤6400):
@@ -356,9 +356,9 @@ theorem at7_6400 (η:BF64 →+* F)
  have hd:(linear η high7).natDegree=4096:=linear_degree η high7 12 (by decide) (by decide +kernel)
  exact Frame.poleCut53 η cert73 f hd ep 7 63 12 148 512 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
-private def cert84 : Certificate 6 4 high8:=
+private def cert84:Certificate 6 4 high8:=
  ⟨[elt 8542211722908621158,elt 10187867019154914841,elt 11861957741012952159,elt 14513158262217778723],
-  [elt 13311555161612622764,elt 11907540216788691547,elt 4127530190234881313,elt 1947129985300564261], by decide,by decide,by decide +kernel,by decide +kernel⟩
+  [elt 13311555161612622764,elt 11907540216788691547,elt 4127530190234881313,elt 1947129985300564261],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at8_2560 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤2560):
@@ -375,9 +375,9 @@ theorem at8_5120 (η:BF64 →+* F)
  have hd:(linear η high8).natDegree=2048:=linear_degree η high8 11 (by decide) (by decide +kernel)
  exact Frame.poleCut53 η cert84 f hd ep 15 63 5 139 1024 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
-private def cert95 : Certificate 6 5 high9:=
+private def cert95:Certificate 6 5 high9:=
  ⟨[elt 3348391879536572598,elt 3678514060265569777,elt 15922918161983411569,elt 6456572746628595978,elt 6557172239744273133],
-  [elt 9645992113161801127,elt 17795464645159555065,elt 11914166502144694313,elt 3464093762842752825,elt 11082509646057139594], by decide,by decide,by decide +kernel,by decide +kernel⟩
+  [elt 9645992113161801127,elt 17795464645159555065,elt 11914166502144694313,elt 3464093762842752825,elt 11082509646057139594],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at9_4096 (η:BF64 →+* F)
   (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤4096):
@@ -386,6 +386,3 @@ theorem at9_4096 (η:BF64 →+* F)
  have hd:(linear η high9).natDegree=1024:=linear_degree η high9 10 (by decide) (by decide +kernel)
  exact Frame.poleCut53 η cert95 f hd ep 31 63 2 126 2048 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
-end Pole53
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet

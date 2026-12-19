@@ -24,7 +24,7 @@ private theorem count_mixed_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function
  let ord:Nodes→ℕ:=Sum.elim inside (fun x=> r x.val)
  have distinct:Function.Injective point:=by
   intro a b e
-  rcases a with i|x <;> rcases b with k|y
+  rcases a with i|x<;>rcases b with k|y
   ·exact congrArg Sum.inl (BinaryIRSProfile.domain.injective (inj e))
   ·exact (apart y.val y.property i e).elim
   ·exact (apart x.val x.property k e.symm).elim
@@ -92,4 +92,3 @@ theorem exterior_content_card_le {D:KerD45Data} (T:Finset L)
  omega
 noncomputable def highPlaneSites {D:KerD45Data} (S:KerD45Syzygy D):Finset I:=
  (planeIndices S).filter (fun i=> 2≤ D.k i)
-end ProximityPrize.SubmissionBinaryLower.B6407P0Profile

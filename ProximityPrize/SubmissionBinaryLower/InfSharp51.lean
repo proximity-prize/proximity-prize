@@ -18,7 +18,7 @@ open B6401KerD2 (wdegBi natDegree_resultant_le_wdegBi)
 theorem native_top51 (D:KerD45Data)
   (tail:WeightedCap 1048575 (D.W_F-1048576) D.f0.divX)
   (slope:WeightedCap 1048575 (D.W_F-1048575) D.f1):
-  (D.f0.coeff 0).natDegree < D.W_F:=by
+  (D.f0.coeff 0).natDegree<D.W_F:=by
  have hp:D.P.natDegree≤1048575:=D.hPdeg
  have low:5242875≤ D.W_F+1:=D.hWF_lo
  have a:=eval_degree_le_of_cap _ _ _ _ hp tail
@@ -77,5 +77,3 @@ theorem weighted_slack51 (ct:ChartNative47 D) (u:K[X]) (un:u≠0) (ix v:ℕ)
   have lw:=large_lower47 u D.f1_natDegree_eq.le un ix 1048575 j jn
   unfold h at eq
   omega
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

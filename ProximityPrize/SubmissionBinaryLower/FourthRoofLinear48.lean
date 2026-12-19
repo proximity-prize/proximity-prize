@@ -64,8 +64,3 @@ theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  rw [(pin.d z hz.mem).weight] at wf
  refine contact48 pn qn pd qd (cap₀ z hz.mem) (A:=f.a z) (B:=f.H*f.b z) (C:=f.c z) ?_ ?_ ?_ cm
  all_goals simp only [wY] at *;lia
-end Roof47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

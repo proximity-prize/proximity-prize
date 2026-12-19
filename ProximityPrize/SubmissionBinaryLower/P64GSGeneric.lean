@@ -46,7 +46,7 @@ structure GSParams where
  DZ:ℕ
  hmDZ: ∀ i,m i≤DZ
  hDYDZ:DY≤DZ
- hDZpos:0 < DZ
+ hDZpos:0<DZ
 section Generic
 variable (p:GSParams)
 /-- Coefficients of `X^a Y^j Z^h`. -/
@@ -142,9 +142,9 @@ structure KernelWitness {F:Type} [Field F]
  c_ne_zero:c≠0
  constraints:constraintMap ω u₀ u₁ c=0
 theorem exists_kernelWitness {F:Type} [Field F]
-  (hcard:Fintype.card (ConIndex p) < Fintype.card (VarIndex p))
+  (hcard:Fintype.card (ConIndex p)<Fintype.card (VarIndex p))
   (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):Nonempty (KernelWitness ω u₀ u₁):=by
- have hfinrank:Module.finrank F ((ConIndex p)→F) < Module.finrank F ((VarIndex p)→F):=by
+ have hfinrank:Module.finrank F ((ConIndex p)→F)<Module.finrank F ((VarIndex p)→F):=by
   simpa only [Module.finrank_fintype_fun_eq_card] using hcard
  have hker:LinearMap.ker (constraintMap ω u₀ u₁) ≠ ⊥ :=
   LinearMap.ker_ne_bot_of_finrank_lt hfinrank
@@ -159,7 +159,7 @@ private theorem innerMonomial_shift_coeff {F:Type} [Field F]
  rw [Polynomial.monomial_comp,Polynomial.coeff_C_mul,
   Polynomial.coeff_X_add_C_pow]
  rw [← Polynomial.C_eq_natCast]
- rw [← map_pow, ← map_mul,Polynomial.monomial_mul_C,one_mul]
+ rw [← map_pow,← map_mul,Polynomial.monomial_mul_C,one_mul]
 private theorem outerAffine_map {F:Type} [Field F]
   (x y₀ y₁:F):
   Polynomial.map
@@ -186,7 +186,7 @@ private theorem basis_shift_coeff_formula {F:Type} [Field F] (q:(VarIndex p))
   Polynomial.map_pow,outerAffine_map]
  rw [Polynomial.coeff_C_mul,Polynomial.coeff_X_add_C_pow]
  rw [← Polynomial.C_eq_natCast]
- rw [← map_pow, ← map_mul,Polynomial.coeff_mul_C]
+ rw [← map_pow,← map_mul,Polynomial.coeff_mul_C]
  rw [Polynomial.coe_compRingHom_apply,innerMonomial_shift_coeff]
  rw [← Polynomial.C_eq_natCast]
  calc
@@ -242,11 +242,11 @@ private theorem shift_coeff_eq_sum {F:Type} [Field F] (c:(VarIndex p)→F)
     (Polynomial.monomial (q.2.1:ℕ) (Polynomial.monomial (q.2.2:ℕ) 1))))=_
  rw [Polynomial.finsetSum_coeff]
  rfl
-private theorem index_yz_lt (q:(VarIndex p)):(q.2.2:ℕ)+(q.1:ℕ) < p.DZ:=by
+private theorem index_yz_lt (q:(VarIndex p)):(q.2.2:ℕ)+(q.1:ℕ)<p.DZ:=by
  have h:=q.2.2.isLt
  omega
 private theorem shift_coeff_natDegree_lt {F:Type} [Field F] (c:(VarIndex p)→F)
-  (x y₀ y₁:F) (s t:ℕ) (ht:t < p.DZ):
+  (x y₀ y₁:F) (s t:ℕ) (ht:t<p.DZ):
   (((Polynomial.Bivariate.shift (polyMap c)
    (Polynomial.C x)
    (Polynomial.C y₀+Polynomial.X*Polynomial.C y₁)).coeff t).coeff s).natDegree <
@@ -257,8 +257,8 @@ private theorem shift_coeff_natDegree_lt {F:Type} [Field F] (c:(VarIndex p)→F)
     (Polynomial.monomial (q.1:ℕ)
      (Polynomial.monomial (q.2.1:ℕ) (Polynomial.monomial (q.2.2:ℕ) 1)))
     (Polynomial.C x)
-    (Polynomial.C y₀+Polynomial.X*Polynomial.C y₁)).coeff t).coeff s).natDegree < p.DZ - t
- have htDZ:t < p.DZ:=ht
+    (Polynomial.C y₀+Polynomial.X*Polynomial.C y₁)).coeff t).coeff s).natDegree<p.DZ - t
+ have htDZ:t<p.DZ:=ht
  apply lt_of_le_of_lt
  ·show _≤p.DZ - t - 1
   apply Polynomial.natDegree_sum_le_of_forall_le
@@ -277,7 +277,7 @@ private theorem shift_coeff_natDegree_lt {F:Type} [Field F] (c:(VarIndex p)→F)
     _≤p.DZ - t - 1:=by
      have hsum:=index_yz_lt q
      omega
-  ·have hjt:(q.1:ℕ) < t:=by omega
+  ·have hjt:(q.1:ℕ)<t:=by omega
    rw [basis_shift_coeff_formula]
    have hchoose:(q.1:ℕ).choose t=0:=Nat.choose_eq_zero_of_lt hjt
    rw [hchoose]
@@ -293,16 +293,16 @@ theorem constraintMap_apply {F:Type} [Field F]
  rfl
 private theorem witness_shift_vanish {F:Type} [Field F]
   (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F) (w:KernelWitness ω u₀ u₁):
-  ∀ i s t,s+t < p.m i →
+  ∀ i s t,s+t<p.m i →
    ((Polynomial.Bivariate.shift (polyMap w.c)
     (Polynomial.C (ω i))
     (Polynomial.C (u₀ i)+Polynomial.X*Polynomial.C (u₁ i))).coeff t).coeff s=0:=by
  intro i s t hst
  apply Polynomial.ext
  intro d
- by_cases hd:d < p.DZ - t
+ by_cases hd:d<p.DZ - t
  ·let ft:Fin (p.m i):=⟨t,by omega⟩
-  have hs:s < p.m i - (ft:ℕ):=by
+  have hs:s<p.m i - (ft:ℕ):=by
    apply Nat.lt_sub_of_add_lt
    simpa [ft] using hst
   let q:(ConIndex p):=
@@ -317,16 +317,16 @@ private theorem witness_shift_vanish {F:Type} [Field F]
 /-- The concrete BCHKS interpolation polynomial. Besides nonzeroness and all
 multiplicity equations, its support satisfies the three strict integer caps. -/
 theorem exists_interpolant_gen {F:Type} [Field F]
-  (hcard:Fintype.card (ConIndex p) < Fintype.card (VarIndex p))
+  (hcard:Fintype.card (ConIndex p)<Fintype.card (VarIndex p))
   (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):
   ∃ Q:Polynomial (Polynomial (Polynomial F)),
    Q≠0 ∧
-   (∀ i s t,s+t < p.m i →
+   (∀ i s t,s+t<p.m i →
     ((Polynomial.Bivariate.shift Q
      (Polynomial.C (ω i))
      (Polynomial.C (u₀ i)+Polynomial.X*Polynomial.C (u₁ i))).coeff t).coeff s=0) ∧
    (∀ j a,((Q.coeff j).coeff a)≠0 →
-    j < p.DY∧a+p.k*j < p.DX∧((Q.coeff j).coeff a).natDegree+j < p.DZ):=by
+    j<p.DY∧a+p.k*j<p.DX∧((Q.coeff j).coeff a).natDegree+j<p.DZ):=by
  obtain ⟨w⟩:=exists_kernelWitness hcard ω u₀ u₁
  refine ⟨polyMap w.c,polyMap_ne_zero w.c w.c_ne_zero,witness_shift_vanish ω u₀ u₁ w, ?_⟩
  intro j a hcoeff
@@ -339,14 +339,14 @@ theorem exists_interpolant_gen {F:Type} [Field F]
   rw [if_neg]
   exact fun he=> hn ⟨q,he⟩
  obtain ⟨q,hj,ha⟩:=hex
- have hjlt:j < p.DY:=by simpa [← hj] using q.1.isLt
- have halt:a+p.k*j < p.DX:=by
+ have hjlt:j<p.DY:=by simpa [← hj] using q.1.isLt
+ have halt:a+p.k*j<p.DX:=by
   have h:=q.2.1.isLt
-  rw [← hj, ← ha]
+  rw [← hj,← ha]
   omega
  refine ⟨hjlt,halt, ?_⟩
  rw [polyMap_coeff_pair]
- have hjDZ:j < p.DZ:=by have:=p.hDYDZ;omega
+ have hjDZ:j<p.DZ:=by have:=p.hDYDZ;omega
  have hzle:(∑ r:(VarIndex p),
    if (r.1:ℕ)=j∧(r.2.1:ℕ)=a then
     Polynomial.monomial (r.2.2:ℕ) (w.c r) else 0).natDegree≤p.DZ - j - 1:=by
@@ -375,7 +375,3 @@ theorem card_conIndex (p:GSParams):
  rw [Fintype.card_sigma]
  simp only [Fintype.card_prod,Fintype.card_fin]
  exact Fin.sum_univ_eq_sum_range (fun t=> (p.m i - t)*(p.DZ - t)) (p.m i)
-end Generic
-end P64GS
-end ProximityPrize.SubmissionBinaryLower
-end

@@ -72,7 +72,7 @@ set_option maxHeartbeats 800000
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478661`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1478581`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -95,7 +95,7 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
-def A:ℕ:=1478661
+def A:ℕ:=1478581
 def BadOn6407 (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
  ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
   ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧
@@ -113,7 +113,7 @@ lemma eval_linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx) (z:Fld):
 lemma expand_linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx):
   Polynomial.expand Fld 2 (linePow u₀ u₁ q i)=linePow u₀ u₁ (2*q) i:=by
  unfold linePow
- simp only [map_add,map_mul,map_pow,Polynomial.expand_C,Polynomial.expand_X, ← pow_mul]
+ simp only [map_add,map_mul,map_pow,Polynomial.expand_C,Polynomial.expand_X,← pow_mul]
 lemma linePow_one_eq_lineOf (u₀ u₁:Idx→Fld) (i:Idx):
   linePow u₀ u₁ 1 i=P64Light.lineOf u₀ u₁ i:=by
  simp [linePow,P64Light.lineOf]
@@ -151,7 +151,7 @@ theorem card_le_of_biPoly_pow
   (hP: ∀ z∈Vs,(P z).natDegree≤wY)
   (hcurve: ∀ z∈Vs,triEval R z (P z)=0)
   (hcard: ∀ z∈Vs,A≤(Az z).card)
-  (hmatch: ∀ z∈Vs, ∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+  (hmatch: ∀ z∈Vs,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (hbad: ∀ z∈Vs,BadOn6407 u₀ u₁ (Az z)):
   (Vs.card:ℚ)≤max (H:ℚ) (arklibBoundPowQ q B H):=by
  let dom:Fin BinaryIRSProfile.domainSize ↪ Fld:=BinaryIRSProfile.domain
@@ -187,7 +187,7 @@ theorem card_le_of_biPoly_pow
  have hsub:Vs ⊆ ex:=by
   intro z hz
   by_contra hzex
-  have hPdeg:(P z).degree < (wY+1:ℕ):=by
+  have hPdeg:(P z).degree<(wY+1:ℕ):=by
    by_cases h0:P z=0
    ·simp [h0]
    ·exact (Polynomial.degree_lt_iff_coeff_zero _ _).mpr fun m hm=>
@@ -225,7 +225,7 @@ theorem card_le_of_biPoly_pow
   simpa only [show BinaryIRSProfile.domainSize=N from rfl] using hexcard
  exact hle.trans (hexcard'.trans (ordinaryUnifiedPowerFactorAtOrHeight_le_pow q B H))
 theorem cert220000_6407:
-  ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1861320 812743 1242829 24 36 610:=by
+  ReedSolomon.HiddenDerivative.IsJohnsonWeightedCertificate 1860386 811809 1241815 24 36 610:=by
  refine ⟨by norm_num,by norm_num,by norm_num, ?_, ?_⟩
  ·simp only [ReedSolomon.HiddenDerivative.johnsonWeightedR,
    ReedSolomon.HiddenDerivative.johnsonWeightedU,
@@ -244,7 +244,7 @@ theorem cert220000_6407:
    Finset.sum_range_succ,Finset.sum_range_zero]
   norm_num
 theorem count220000_6407:
-  ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1861320 812743 1242829 36 610 ≤
+  ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount 1860386 811809 1241815 36 610 ≤
    174467966062:=by
  simp only [ReedSolomon.HiddenDerivative.johnsonWeightedRefinedExceptionCount]
  norm_num
@@ -297,5 +297,3 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 def fits (u:I→K) (P:K[X]):Finset I:=
  Finset.univ.filter fun i=> P.eval (BinaryIRSProfile.domain i)=u i
-end ProximityPrize.SubmissionBinaryLower.B6407HardScalarResidual
-end

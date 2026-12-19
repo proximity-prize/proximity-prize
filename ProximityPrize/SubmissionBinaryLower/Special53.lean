@@ -28,7 +28,7 @@ theorem beginG53 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
    Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt)):
   GrowsMove49 db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
   (Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree ∨
-   (32≤H ∧ Guard53 (min H 2048) db dt back δ degR zDen degK degU degY nLow nOne nThree)):=by
+   (32≤H∧Guard53 (min H 2048) db dt back δ degR zDen degK degU degY nLow nOne nThree)):=by
  refine ⟨rowMove49_of_scores t d k db dt back δ H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S Sold
   hk hc hl hx hv hi hzz hs41 h skip41 range hrange minY caps zscore all guard,?_⟩
  by_cases hh:H=16
@@ -48,7 +48,7 @@ theorem beginG53 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
    exact ⟨by exact_mod_cast b0,.inr ⟨by exact_mod_cast cut,by exact_mod_cast q0⟩⟩
  have h32:32≤ H:=by
   clear * - range hh
-  cases t <;> simp only [Window.bound] at range <;> omega
+  cases t<;>simp only [Window.bound] at range<;>omega
  right
  refine ⟨h32,?_,?_,?_⟩
  ·intro hp
@@ -126,10 +126,10 @@ theorem beginP53 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
   (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
    ValidP50 t' pSpec45 P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back):
   Prows45 degR zDen degK degU degY nLow nOne nThree ∨
-  (PERows49 db dt back degR zDen degK degU degY nLow nOne nThree ∧ 32≤H):=by
+  (PERows49 db dt back degR zDen degK degU degY nLow nOne nThree∧32≤H):=by
  have hH:16≤ H:=by
   clear * - range
-  cases t <;> simp only [Window.bound] at range <;> omega
+  cases t<;>simp only [Window.bound] at range<;>omega
  have hzeta:4*zDen+32≤degY:=by linarith only [hH,minY]
  by_cases hh:H=16
  ·have paid:=all 16 ⟨10603,14130,5188,9480,7667,3272,1012,0,0,0,29516,64746,32357,0,182⟩ 0 (by decide) (by simpa [Range43] using hh) (fun h=> by omega) rfl validPE49P16BigR0.fee50 (by decide)
@@ -143,6 +143,5 @@ theorem beginP53 (t:Window) (d:FifthJet.Branch) (k:FifthJet.Trial)
    exact .inl (.p16m1 (by exact_mod_cast hzeta) (by exact_mod_cast cut) (by exact_mod_cast am))
  have h32:32≤ H:=by
   clear * - range hh
-  cases t <;> simp only [Window.bound] at range <;> omega
+  cases t<;>simp only [Window.bound] at range<;>omega
  exact (rowP45_of_scores t d k H degR zDen degK degU degY nLow nOne nThree K c Λ xT V low joint S Sold db dt back dbn dtn hk hc hl hx hv hi hzz hs41 h skip41 range hrange minY caps zscore all).imp_right (fun r=>⟨r,h32⟩)
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

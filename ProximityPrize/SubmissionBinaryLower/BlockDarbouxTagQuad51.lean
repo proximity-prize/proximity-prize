@@ -48,7 +48,7 @@ theorem hom51 (D:KerD45Data) (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
   φ (liftH D a b)=φ b^4*E(y) D.f1∧φ (liftF D a b)=φ b^5*E(y) D.f0:=by
  rw [nativeQuintic51,nativeQuartic51,quartic_dx]
  simp only [Darboux51.quartic,liftH,liftF,map_add,map_mul,map_pow,evC,evX,eq]
- constructor <;> ring
+ constructor<;>ring
 include N in
 theorem homogeneousD51 (D:KerD45Data) {a b:K[X]} (bn:b≠0) (y:RatK)
   (eq:φ a=φ b*y) (z:liftC D a b=0):
@@ -106,8 +106,3 @@ local notation "E("y")" => eval₂RingHom φ y
 variable {d:Hasse RatK} (N:Native (F:=K) d)
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-end LinearJet.Pencil.Reduced.Equiv
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end

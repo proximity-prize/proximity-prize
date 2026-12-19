@@ -12,11 +12,11 @@ set_option linter.unusedSectionVars false
 /- If b vanishes to order two higher than v, the derivative in
 D(P) = v + (b P)' cannot change its initial term, for any section P. -/
 def creditD53 (x:L) (R:ℕ) (a b v:L[X]):ℕ :=
- if 25≤R ∧ v≠0 ∧ v.rootMultiplicity x+2≤b.rootMultiplicity x then
+ if 25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x then
   (5*R-(20*v.rootMultiplicity x+15*a.rootMultiplicity x+50))/2 else 0
 theorem creditDcap53 (x:L) (R:ℕ) (a b v:L[X]):creditD53 x R a b v≤5*R:=by
  unfold creditD53
- split <;> omega
+ split<;>omega
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
 variable (vn:g.v≠0) (high:g.v.rootMultiplicity 0+2≤g.b.rootMultiplicity 0)
@@ -113,5 +113,3 @@ theorem rawD53 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
  rw [p.cost,show (9425:ℕ)^2=17766125*5 from by decide]
  have:=p.budgetD53 f big
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

@@ -36,7 +36,3 @@ def Funding48:Prop:=
   ∀{T₀ U V:K[X]},TInput47 D T₀→IsCoprime (p.r y) T₀ →
   j.h y=U*V→IsCoprime (p.r y) V→U∣p.r y^98000 →
   ∀ix:ℕ,JetRoof48 D ix→Ledger51 D T₀ (p.r y).natDegree U.natDegree ix (p.r y) U
-end LinearJet.Pencil
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

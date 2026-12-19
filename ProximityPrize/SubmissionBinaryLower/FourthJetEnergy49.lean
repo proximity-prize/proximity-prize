@@ -66,13 +66,9 @@ theorem sum_step (j:ℕ):
  have loc (s:g.Sect B):(s.m j:ℝ)*(f.H s (j+1)-f.H s j)=
   (if j=0 then (s.m j:ℝ)*f.V else 0)+∑i,(s.m j:ℝ)*frac j (m.dist s.P (f.θ i)):=by
    simp only [Factors.H,Nat.succ_ne_zero,ite_false,frac,←Finset.mul_sum,Finset.sum_sub_distrib]
-   split_ifs <;> ring
+   split_ifs<;>ring
  unfold price
  rw [Finset.sum_congr (s₂:=p.S j) rfl (fun s _=>loc s),Finset.sum_add_distrib,Finset.sum_comm
   (s:=p.S j) (t:=Finset.univ)]
  unfold root
- by_cases z:j=0 <;> simp [z]
-end Forest
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end
+ by_cases z:j=0<;>simp [z]

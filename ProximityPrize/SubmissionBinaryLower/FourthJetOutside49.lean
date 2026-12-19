@@ -41,16 +41,19 @@ open Jet49
 theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
   (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (prim:residue (shiftBi x 0 f)≠0∨residue (shiftBi x 0 h)≠0)
-  (rn:resultant f h 5 4≠0) (p:Parity47 (shiftBi x 0 f) (shiftBi x 0 h)):
-  ∃d:Deck L,d.cost+17766125*max (cash51 x (h.coeff 4) (h.coeff 2) (rootMultiplicity x (resultant f h 5 4)) 25)
-   (creditD53 x (rootMultiplicity x (resultant f h 5 4)) (h.coeff 4) (h.coeff 2) (f.coeff 2))≤9425^2*rootMultiplicity x (resultant f h 5 4) ∧
+  (rn:resultant f h 5 4≠0) (p:Parity47 (shiftBi x 0 f) (shiftBi x 0 h)) {bon:ℕ}
+  (permit:Shift.Check54 f h x 0 0 B
+   (max (profit51 x (rootMultiplicity x (resultant f h 5 4)) (h.coeff 4) (h.coeff 2)) bon)):
+  ∃d:Deck L,d.cost+17766125*max (max (cash51 x (h.coeff 4) (h.coeff 2) (rootMultiplicity x (resultant f h 5 4)) 25)
+   (if 25≤rootMultiplicity x (resultant f h 5 4) then rootMultiplicity x (resultant f h 5 4)-25+bon else 0)) (creditD53 x (rootMultiplicity x (resultant f h 5 4)) (h.coeff 4) (h.coeff 2) (f.coeff 2))≤9425^2*rootMultiplicity x (resultant f h 5 4) ∧
    ∀P:L[X],h.eval P≠0→f.eval P=h.eval P*P.derivative →
     rootMultiplicity x (h.eval P)≤ B →
     9425*rootMultiplicity x (h.eval P)≤ d.reward (taylor x P) ∧
     d.count (taylor x P)≤ rootMultiplicity x (h.eval P):=by
  by_cases big:25≤ rootMultiplicity x (resultant f h 5 4)
  ·have s:Shift f h x 0:=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
-  by_cases high:cash51 x (h.coeff 4) (h.coeff 2) (rootMultiplicity x (resultant f h 5 4)) 25≤
+  by_cases high:max (cash51 x (h.coeff 4) (h.coeff 2) (rootMultiplicity x (resultant f h 5 4)) 25)
+   (if 25≤rootMultiplicity x (resultant f h 5 4) then rootMultiplicity x (resultant f h 5 4)-25+bon else 0)≤
    creditD53 x (rootMultiplicity x (resultant f h 5 4)) (h.coeff 4) (h.coeff 2) (f.coeff 2)
   ·rw [max_eq_right high]
    obtain ⟨d,c,r⟩:=s.baseD53 B big
@@ -59,19 +62,20 @@ theorem outside_deck49 (B:ℕ) (f h:BiPoly L) (x:L)
    obtain ⟨rw,m⟩:=r P hn eq cap
    exact ⟨rw.ge,m⟩
   rw [max_eq_left (le_of_not_ge high)]
-  obtain ⟨d,c,r⟩:=s.base B
-  refine ⟨d,by rw [cash51,ite_eq_left big];omega,?_⟩
+  obtain ⟨d,c,r⟩ :=s.base B permit
+  refine ⟨d,by rw [cash51,ite_eq_left big,ite_eq_left big,max_add_add_left];omega,?_⟩
   intro P hn eq cap
   obtain ⟨rw,m⟩:=r P hn eq cap
   exact ⟨rw.ge,m⟩
  have cz (a b c:L[X]):creditD53 x (rootMultiplicity x (resultant f h 5 4)) a b c=0:=by
   simp only [creditD53,big,false_and,ite_false]
- rw [(cash_cap51).2 (lt_of_not_ge big),cz,max_self,mul_zero]
+ rw [(cash_cap51).2 (lt_of_not_ge big),if_neg big,cz,max_self,max_self,mul_zero]
  simp only [add_zero]
  exact outside_deck47 B f h x fc hc prim rn
 noncomputable def tagD53 (D:KerD45Data) (v:L):ℕ :=
  17766125*max
-  (cash51 v ((D.gj 2).map ι) ((D.gj 1).map ι) (rootMultiplicity v (resultant47 D)) 25)
+  (max (cash51 v ((D.gj 2).map ι) ((D.gj 1).map ι) (rootMultiplicity v (resultant47 D)) 25)
+   (Light54.cash D v (rootMultiplicity v (resultant47 D)) 25))
   (creditD53 v (rootMultiplicity v (resultant47 D)) ((D.gj 2).map ι) ((D.gj 1).map ι)
    ((D.f0.coeff 2).map ι))
 theorem scaleD53 (D:KerD45Data) (v:L) {u:K[X]} (cv:(u.map ι).eval v≠0) (R:ℕ):
@@ -112,11 +116,12 @@ theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
  have nt:¬IsRoot ((c.map ι)^20) v:=by rw [IsRoot,eval_pow];exact pow_ne_zero _ cv
  let m (i:K):=ord v (hval D P S t i)
  obtain ⟨d,fee,gain⟩:=outside_deck49 (V.sup m) (F47 D c) (H47 D c) v w.1 w.2 hh rn (scaled_parity49 der D 0)
+   (Lit54.grant D der cv (Nat.zero_le _) w.1 w.2)
  rw [scalar_scale47,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ (mapped cn)) ct.rn),
   rootMultiplicity_eq_zero nt,zero_add,cash51,scale_profit51 D v cv,scaleD53 D v cv] at fee
  let z (i:K):=(b i*P i).map ι
  let e:Slot47:=⟨d,(·∈V),fun i=>taylor v (z i)⟩
- refine ⟨e,by rw [tagD53,cash51];exact fee,?_,?_⟩
+ refine ⟨e,by rw [tagD53,cash51,Light54.cash];exact fee,?_,?_⟩
  ·intro i hi
   rw [Slot47.self]
   by_cases vi:i∈V
@@ -146,6 +151,3 @@ theorem outside49 (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
    simp only [q,Polynomial.map_mul]
    ring
   exact a.match_bound hi hj ne cv (e0 i li) (e0 j lj) k dv
-end
-end Graph47
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

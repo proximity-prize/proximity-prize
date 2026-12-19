@@ -140,7 +140,7 @@ theorem local_moment (m s:ℕ):(∑ i:LocalBasisIdx m s,localWeight i.1)=localMo
             (Prod.mk.inj (Prod.mk.inj (Prod.mk.inj e).2).2).2
   have hc0:(∑ e∈S0,localWeight e)=basic q mq:=by simpa [S0] using small 0
   have hc1:(∑ e∈S1,localWeight e)=if q+1≤ s then basic (q+1) mq else 0:=by
-   dsimp [S1];split_ifs <;> simp [small]
+   dsimp [S1];split_ifs<;>simp [small]
   have hc2:(∑ e∈S2,localWeight e)=if q+2≤ s then high q mq (s-q+1-2) else 0:=by
    dsimp [S2];split_ifs with hk
    ·rw [Finset.sum_biUnion]
@@ -164,17 +164,17 @@ theorem local_moment (m s:ℕ):(∑ i:LocalBasisIdx m s,localWeight i.1)=localMo
    rcases Finset.mem_union.mp hx1 with h01 | h2
    ·rcases Finset.mem_union.mp h01 with h0 | h1
     ·simp only [Finset.mem_image] at h0;rcases h0 with ⟨_,_,rfl⟩;rfl
-    ·split_ifs at h1 <;> [skip;simp at h1]
+    ·split_ifs at h1<;>[skip;simp at h1]
      simp only [Finset.mem_image] at h1;rcases h1 with ⟨_,_,rfl⟩;rfl
-   ·split_ifs at h2 <;> [skip;simp at h2]
+   ·split_ifs at h2<;>[skip;simp at h2]
     simp only [Finset.mem_biUnion,Finset.mem_image] at h2;rcases h2 with ⟨_,_,_,_,rfl⟩;rfl
   have hq2:x.1=q2:=by
    rcases Finset.mem_union.mp hx2 with h01 | h2
    ·rcases Finset.mem_union.mp h01 with h0 | h1
     ·simp only [Finset.mem_image] at h0;rcases h0 with ⟨_,_,rfl⟩;rfl
-    ·split_ifs at h1 <;> [skip;simp at h1]
+    ·split_ifs at h1<;>[skip;simp at h1]
      simp only [Finset.mem_image] at h1;rcases h1 with ⟨_,_,rfl⟩;rfl
-   ·split_ifs at h2 <;> [skip;simp at h2]
+   ·split_ifs at h2<;>[skip;simp at h2]
     simp only [Finset.mem_biUnion,Finset.mem_image] at h2;rcases h2 with ⟨_,_,_,_,rfl⟩;rfl
   exact hne (hq1.symm.trans hq2)
 end ProximityPrize.SubmissionBinaryLower.B6402LocalMoments
@@ -239,10 +239,10 @@ theorem fmE_eq (wY W s:ℕ):varsKerDExact wY W s=fmE wY W s:=by
  rfl
 theorem fm_cond_ite_and (a b c d x:ℕ):
   (if a≤b∧c≤d then x else 0)=cond (Nat.ble a b) (cond (Nat.ble c d) x 0) 0:=by
- rw [← fm_cond_ite, ← fm_cond_ite]
- by_cases h1:a≤b <;> by_cases h2:c≤d <;> simp [h1,h2]
+ rw [← fm_cond_ite,← fm_cond_ite]
+ by_cases h1:a≤b<;>by_cases h2:c≤d<;>simp [h1,h2]
 theorem fm_min (a b:ℕ):min a b=cond (Nat.ble a b) a b:=by
- rw [← fm_cond_ite];by_cases h:a≤b <;> simp [h] <;> omega
+ rw [← fm_cond_ite];by_cases h:a≤b<;>simp [h]<;>omega
 -- yWeightSumClosed
 def fmYB (wY rem r:ℕ):ℕ:=
  Nat.add (Nat.mul r (Nat.sub (Nat.mul (Nat.add (Nat.div rem (Nat.mul 2 wY)) 1) (Nat.add (Nat.div rem 2) 1))
@@ -478,7 +478,7 @@ noncomputable def corrected (f h:BiPoly K):BiPoly K:=
 theorem corrected_exact_five (f h:BiPoly K) (a:K) (ne:a≠0)
   (regular:h.map (evalRingHom 0)=monomial 4 a)
   (order:OrdinaryOrder (corrected f h) 5):
-  OrdinaryOrder (corrected f h) 5 ∧ ¬OrdinaryOrder (corrected f h) 6:=by
+  OrdinaryOrder (corrected f h) 5∧¬OrdinaryOrder (corrected f h) 6:=by
  refine ⟨order,?_⟩
  intro fail
  have fibre:(corrected f h).map (evalRingHom 0)=monomial 5 a:=by
@@ -559,6 +559,3 @@ theorem chart_witness {f h:BiPoly K} (P:K[X]) (x y:K)
    rw [s1,show j+3=3+j by omega,pow_add] at z
    exact (mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)).mp z
   exact ⟨h,by rw [wv];exact dvd_mul_of_dvd_left h _⟩
-end Finite
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
-end

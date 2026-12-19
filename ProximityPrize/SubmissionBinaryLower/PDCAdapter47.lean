@@ -20,7 +20,7 @@ variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
 theorem global_jetC47 (p:Place E)
-  (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
+  (src: ∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (infty: ∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (hg:g s (φ J/φ e)≠0)
@@ -53,7 +53,7 @@ theorem global_jetC47 (p:Place E)
  ·rw [N.map4,N.map4]
   exact q 4
 theorem finite_jetC47 (p:Place E)
-  (src: ∀ v:E, ∃ a b:E,v=a^2+φ X*b^2)
+  (src: ∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (x:F) (place: ∀ a:F[X],p.ord (φ a)=(a.rootMultiplicity x:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (ha:φ ((J*e).derivative)≠0)
@@ -127,6 +127,3 @@ theorem finite_jetC47 (p:Place E)
   exact q
  ·intro hm2
   exact (multipleC47 s u d (φ J) (φ e) p hc xn xt heq un hg ns zero ha fh fp hm2 z0 rfl uo am B C' D).resolve_left hn
-end Native
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet

@@ -43,7 +43,7 @@ def layer (D j:ℕ) (P:K[X][X]) (z:K):=
 theorem layer_expand (D:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D) (z:K):
   g.B^D*P.map (evalRingHom z) =
    ∑j∈Finset.range (D+1),g.layer D j P z *g.r z^j:=by
- have qp:0< q:=by rcases g.hq with h|h <;> omega
+ have qp:0< q:=by rcases g.hq with h|h<;>omega
  have hd:(Bivariate.swap P).natDegree< q*(D+1):=by
   rw [Nat.mul_succ]
   exact (swap_bd P _ hP).trans_lt (by omega)
@@ -70,6 +70,3 @@ theorem layer_expand (D:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D) 
    apply Finset.sum_congr rfl
    intro j _
    ring
-end Graph
-end
-end ProximityPrize.SubmissionBinaryLower.Pole48

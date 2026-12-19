@@ -23,17 +23,17 @@ def m (s:g.Sect B) (j:ℕ):ℕ:=s.M (j+1) - s.M j
 variable (s:g.Sect B)
 @[simp] theorem zero:s.M 0=0:=by simp[M]
 theorem rc:s.r≤ B:=s.cap
-theorem leR (j:ℕ):s.M j≤ s.r:=by unfold M;split_ifs <;> omega
-theorem ca (j:ℕ):s.M j≤ a g B+4*j:=by unfold M;split_ifs <;> omega
-theorem cb (j:ℕ):s.M j≤ b g B+2*j:=by unfold M;split_ifs <;> omega
-theorem ce (j:ℕ):s.M j≤ s.e+3*j+1:=by unfold M;split_ifs <;> omega
-theorem cd (j:ℕ):s.M j≤ s.d+j+1:=by unfold M;split_ifs <;> omega
+theorem leR (j:ℕ):s.M j≤ s.r:=by unfold M;split_ifs<;>omega
+theorem ca (j:ℕ):s.M j≤ a g B+4*j:=by unfold M;split_ifs<;>omega
+theorem cb (j:ℕ):s.M j≤ b g B+2*j:=by unfold M;split_ifs<;>omega
+theorem ce (j:ℕ):s.M j≤ s.e+3*j+1:=by unfold M;split_ifs<;>omega
+theorem cd (j:ℕ):s.M j≤ s.d+j+1:=by unfold M;split_ifs<;>omega
 theorem mono (j:ℕ):s.M j≤ s.M (j+1):=by
  simp only [M,Nat.succ_ne_zero,ite_false]
- split <;> omega
+ split<;>omega
 theorem step (j:ℕ):s.M j+s.m j=s.M (j+1):=Nat.add_sub_of_le (s.mono j)
 theorem full:s.M B=s.r:=by
- have:=s.rc;unfold M;split_ifs <;> omega
+ have:=s.rc;unfold M;split_ifs<;>omega
 theorem conc (j:ℕ) (jp:0< j):s.m j≤ s.m (j-1):=by
  have h:=s.step j
  have h':=s.step (j-1)
@@ -81,7 +81,3 @@ theorem same_le (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j≤ t.M j:=by
  omega
 theorem same (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j=t.M j:=
  le_antisymm (s.same_le t j share) (t.same_le s j (by rwa[add_comm]))
-end Sect
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

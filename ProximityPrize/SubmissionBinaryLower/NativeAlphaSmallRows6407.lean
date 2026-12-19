@@ -16,30 +16,30 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
   (h8:(loss≤((max 0 ((2*m) - th))+0)))
   (h9:(g1≥0))
   (h10:(o=((2*e2)+zz)))
-  (h11:((zd > 0)→(zz=0)))
+  (h11:((zd>0)→(zz=0)))
   (h12:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
-  (h14:(zz=(if (g1 > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:(zz=(if (g1>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
   (h18:(yd≥0))
   (h19:((g+zd)≥(min wp (g1+yd))))
-  (h20:((m > 0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h20:((m>0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h21:((g1 % 1)=0))
   (h22:(charge≥0))
   (h23:(charge≥(g1 - 1)))
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(zd > 0)
+ by_cases branch0:(zd>0)
  ·have premise0:=h11 branch0
   clear h11
-  by_cases branch1:(ep > (th - m))
+  by_cases branch1:(ep>(th - m))
   ·have premise1:=h13 branch1
    clear h13
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h20 branch2
     clear h20
-    by_cases branch3:(g1 > 0)
+    by_cases branch3:(g1>0)
     ·rw [ite_eq_left branch3] at h14
      clear * - premise0 h14
      omega
@@ -120,10 +120,10 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch2 branch1 h6 h5
     omega
   ·clear h13
-   by_cases branch18:(m > 0)
+   by_cases branch18:(m>0)
    ·have premise18:=h20 branch18
     clear h20
-    by_cases branch19:(g1 > 0)
+    by_cases branch19:(g1>0)
     ·rw [ite_eq_left branch19] at h14
      clear * - premise0 h14
      omega
@@ -136,7 +136,7 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch18 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch21:(g1 > 0)
+    by_cases branch21:(g1>0)
     ·rw [ite_eq_left branch21] at h14
      clear * - premise0 h14
      omega
@@ -149,13 +149,13 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
       omega
  ·clear h11
-  by_cases branch23:(ep > (th - m))
+  by_cases branch23:(ep>(th - m))
   ·have premise23:=h13 branch23
    clear h13
-   by_cases branch24:(m > 0)
+   by_cases branch24:(m>0)
    ·have premise24:=h20 branch24
     clear h20
-    by_cases branch25:(g1 > 0)
+    by_cases branch25:(g1>0)
     ·rw [ite_eq_left branch25] at h14
      by_cases branch26:(0≤((2*m) - th))
      ·rw [max_eq_right branch26] at h8
@@ -561,10 +561,10 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch24 branch23 h6 h5
     omega
   ·clear h13
-   by_cases branch56:(m > 0)
+   by_cases branch56:(m>0)
    ·have premise56:=h20 branch56
     clear h20
-    by_cases branch57:(g1 > 0)
+    by_cases branch57:(g1>0)
     ·rw [ite_eq_left branch57] at h14
      by_cases branch58:(0≤((2*m) - th))
      ·rw [max_eq_right branch58] at h8
@@ -582,7 +582,7 @@ theorem high_1 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch56 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch60:(g1 > 0)
+    by_cases branch60:(g1>0)
     ·rw [ite_eq_left branch60] at h14
      by_cases branch61:(0≤((2*m) - th))
      ·rw [max_eq_right branch61] at h8
@@ -611,30 +611,30 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
   (h8:(loss≤((max 0 ((2*m) - th))+0)))
   (h9:(g1≥0))
   (h10:(o=((2*e2)+zz)))
-  (h11:((zd > 0)→(zz=0)))
+  (h11:((zd>0)→(zz=0)))
   (h12:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
-  (h14:(zz=(if (g1 > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:(zz=(if (g1>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
   (h18:(yd≥0))
   (h19:((g+zd)≥(min wp (g1+yd))))
-  (h20:((m > 0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h20:((m>0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h21:((g1 % 2)=0))
   (h22:(charge≥0))
   (h23:(charge≥(g1 - 2)))
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(zd > 0)
+ by_cases branch0:(zd>0)
  ·have premise0:=h11 branch0
   clear h11
-  by_cases branch1:(ep > (th - m))
+  by_cases branch1:(ep>(th - m))
   ·have premise1:=h13 branch1
    clear h13
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h20 branch2
     clear h20
-    by_cases branch3:(g1 > 0)
+    by_cases branch3:(g1>0)
     ·rw [ite_eq_left branch3] at h14
      clear * - premise0 h14
      omega
@@ -715,10 +715,10 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch2 branch1 h6 h5
     omega
   ·clear h13
-   by_cases branch18:(m > 0)
+   by_cases branch18:(m>0)
    ·have premise18:=h20 branch18
     clear h20
-    by_cases branch19:(g1 > 0)
+    by_cases branch19:(g1>0)
     ·rw [ite_eq_left branch19] at h14
      clear * - premise0 h14
      omega
@@ -731,7 +731,7 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch18 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch21:(g1 > 0)
+    by_cases branch21:(g1>0)
     ·rw [ite_eq_left branch21] at h14
      clear * - premise0 h14
      omega
@@ -744,13 +744,13 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
       omega
  ·clear h11
-  by_cases branch23:(ep > (th - m))
+  by_cases branch23:(ep>(th - m))
   ·have premise23:=h13 branch23
    clear h13
-   by_cases branch24:(m > 0)
+   by_cases branch24:(m>0)
    ·have premise24:=h20 branch24
     clear h20
-    by_cases branch25:(g1 > 0)
+    by_cases branch25:(g1>0)
     ·rw [ite_eq_left branch25] at h14
      by_cases branch26:(0≤((2*m) - th))
      ·rw [max_eq_right branch26] at h8
@@ -1124,10 +1124,10 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch24 branch23 h6 h5
     omega
   ·clear h13
-   by_cases branch56:(m > 0)
+   by_cases branch56:(m>0)
    ·have premise56:=h20 branch56
     clear h20
-    by_cases branch57:(g1 > 0)
+    by_cases branch57:(g1>0)
     ·rw [ite_eq_left branch57] at h14
      by_cases branch58:(0≤((2*m) - th))
      ·rw [max_eq_right branch58] at h8
@@ -1145,7 +1145,7 @@ theorem high_2 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch56 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch60:(g1 > 0)
+    by_cases branch60:(g1>0)
     ·rw [ite_eq_left branch60] at h14
      by_cases branch61:(0≤((2*m) - th))
      ·rw [max_eq_right branch61] at h8
@@ -1174,31 +1174,31 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
   (h8:(loss≤((max 0 ((2*m) - th))+0)))
   (h9:(g1≥0))
   (h10:(o=((2*e2)+zz)))
-  (h11:((zd > 0)→(zz=0)))
+  (h11:((zd>0)→(zz=0)))
   (h12:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
-  (h14:(zz=(if (g1 > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:(zz=(if (g1>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
   (h18:(yd≥0))
   (h19:((g+zd)≥(min wp (g1+yd))))
-  (h20:((m > 0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h20:((m>0)→(((a+4) - (4*m))≥(min 3 (min ((3+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h21:((g1 % 4)=0))
   (h22:(charge≥0))
   (h23:(charge≥(g1 - 4)))
   (aSourceLo:2*o≤ a+h)
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(zd > 0)
+ by_cases branch0:(zd>0)
  ·have premise0:=h11 branch0
   clear h11
-  by_cases branch1:(ep > (th - m))
+  by_cases branch1:(ep>(th - m))
   ·have premise1:=h13 branch1
    clear h13
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h20 branch2
     clear h20
-    by_cases branch3:(g1 > 0)
+    by_cases branch3:(g1>0)
     ·rw [ite_eq_left branch3] at h14
      clear * - premise0 h14
      omega
@@ -1279,10 +1279,10 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch2 branch1 h6 h5
     omega
   ·clear h13
-   by_cases branch18:(m > 0)
+   by_cases branch18:(m>0)
    ·have premise18:=h20 branch18
     clear h20
-    by_cases branch19:(g1 > 0)
+    by_cases branch19:(g1>0)
     ·rw [ite_eq_left branch19] at h14
      clear * - premise0 h14
      omega
@@ -1295,7 +1295,7 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch18 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch21:(g1 > 0)
+    by_cases branch21:(g1>0)
     ·rw [ite_eq_left branch21] at h14
      clear * - premise0 h14
      omega
@@ -1308,13 +1308,13 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - h22 h16 h15 h14 h10 h8 h7 h6 h4 h1
       omega
  ·clear h11
-  by_cases branch23:(ep > (th - m))
+  by_cases branch23:(ep>(th - m))
   ·have premise23:=h13 branch23
    clear h13
-   by_cases branch24:(m > 0)
+   by_cases branch24:(m>0)
    ·have premise24:=h20 branch24
     clear h20
-    by_cases branch25:(g1 > 0)
+    by_cases branch25:(g1>0)
     ·rw [ite_eq_left branch25] at h14
      by_cases branch26:(0≤((2*m) - th))
      ·rw [max_eq_right branch26] at h8
@@ -1946,10 +1946,10 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
     clear * - branch24 branch23 h6 h5
     omega
   ·clear h13
-   by_cases branch56:(m > 0)
+   by_cases branch56:(m>0)
    ·have premise56:=h20 branch56
     clear h20
-    by_cases branch57:(g1 > 0)
+    by_cases branch57:(g1>0)
     ·rw [ite_eq_left branch57] at h14
      by_cases branch58:(0≤((2*m) - th))
      ·rw [max_eq_right branch58] at h8
@@ -1967,7 +1967,7 @@ theorem high_4 (o g a h m k P loss R th ep pb g1 zz e2 wp zd yd charge:ℤ)
       clear * - branch56 h22 h16 h15 h14 h10 h8 h7 h6 h1
       omega
    ·clear h20
-    by_cases branch60:(g1 > 0)
+    by_cases branch60:(g1>0)
     ·rw [ite_eq_left branch60] at h14
      by_cases branch61:(0≤((2*m) - th))
      ·rw [max_eq_right branch61] at h8
@@ -1998,23 +1998,23 @@ theorem low_1 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
   (h10:(g1≥0))
   (h11:(o=((2*e2)+zz)))
   (h12:(pb=(((max 0 (th - ep - h - 1))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 1 - a)=(2*R))))
-  (h14:(yy=(if (g > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 1 - a)=(2*R))))
+  (h14:(yy=(if (g>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 1 - R - pb)))
-  (h18:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h18:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h19:((g1 % 1)=0))
   (h20:(charge≥0))
   (h21:(charge≥(g1 - 1)))
   :((2*loss)≤((2*k)+P+e2+charge+10)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h13 branch0
   clear h13
-  by_cases branch1:(m > 0)
+  by_cases branch1:(m>0)
   ·have premise1:=h18 branch1
    clear h18
-   by_cases branch2:(g > 0)
+   by_cases branch2:(g>0)
    ·rw [ite_eq_left branch2] at h14
     by_cases branch3:(0≤((2*m) - th))
     ·rw [max_eq_right branch3] at h8
@@ -2090,10 +2090,10 @@ theorem low_1 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
    clear * - branch1 branch0 h6 h5
    omega
  ·clear h13
-  by_cases branch16:(m > 0)
+  by_cases branch16:(m>0)
   ·have premise16:=h18 branch16
    clear h18
-   by_cases branch17:(g > 0)
+   by_cases branch17:(g>0)
    ·rw [ite_eq_left branch17] at h14
     by_cases branch18:(0≤((2*m) - th))
     ·rw [max_eq_right branch18] at h8
@@ -2111,7 +2111,7 @@ theorem low_1 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
      clear * - branch19 branch17 branch16 h20 h16 h15 h11 h9 h8 h7 h6 h3
      omega
   ·clear h18
-   by_cases branch20:(g > 0)
+   by_cases branch20:(g>0)
    ·rw [ite_eq_left branch20] at h14
     by_cases branch21:(0≤((2*m) - th))
     ·rw [max_eq_right branch21] at h8
@@ -2142,23 +2142,23 @@ theorem low_2 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
   (h10:(g1≥0))
   (h11:(o=((2*e2)+zz)))
   (h12:(pb=(((max 0 (th - ep - h - 1))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 1 - a)=(2*R))))
-  (h14:(yy=(if (g > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 1 - a)=(2*R))))
+  (h14:(yy=(if (g>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 1 - R - pb)))
-  (h18:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h18:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h19:((g1 % 2)=0))
   (h20:(charge≥0))
   (h21:(charge≥(g1 - 2)))
   :((2*loss)≤((2*k)+P+e2+charge+10)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h13 branch0
   clear h13
-  by_cases branch1:(m > 0)
+  by_cases branch1:(m>0)
   ·have premise1:=h18 branch1
    clear h18
-   by_cases branch2:(g > 0)
+   by_cases branch2:(g>0)
    ·rw [ite_eq_left branch2] at h14
     by_cases branch3:(0≤((2*m) - th))
     ·rw [max_eq_right branch3] at h8
@@ -2234,10 +2234,10 @@ theorem low_2 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
    clear * - branch1 branch0 h6 h5
    omega
  ·clear h13
-  by_cases branch16:(m > 0)
+  by_cases branch16:(m>0)
   ·have premise16:=h18 branch16
    clear h18
-   by_cases branch17:(g > 0)
+   by_cases branch17:(g>0)
    ·rw [ite_eq_left branch17] at h14
     by_cases branch18:(0≤((2*m) - th))
     ·rw [max_eq_right branch18] at h8
@@ -2255,7 +2255,7 @@ theorem low_2 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
      clear * - branch19 branch17 branch16 h20 h16 h15 h11 h9 h8 h7 h6 h3
      omega
   ·clear h18
-   by_cases branch20:(g > 0)
+   by_cases branch20:(g>0)
    ·rw [ite_eq_left branch20] at h14
     by_cases branch21:(0≤((2*m) - th))
     ·rw [max_eq_right branch21] at h8
@@ -2286,23 +2286,23 @@ theorem low_4 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
   (h10:(g1≥0))
   (h11:(o=((2*e2)+zz)))
   (h12:(pb=(((max 0 (th - ep - h - 1))+1)/2)))
-  (h13:((ep > (th - m))→((th - m - 1 - a)=(2*R))))
-  (h14:(yy=(if (g > 0) then 1 else 0)))
+  (h13:((ep>(th - m))→((th - m - 1 - a)=(2*R))))
+  (h14:(yy=(if (g>0) then 1 else 0)))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 1 - R - pb)))
-  (h18:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
+  (h18:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((1+h) - (2*m)) (a+3+zz+(4*(R - g1))))))))
   (h19:((g1 % 4)=0))
   (h20:(charge≥0))
   (h21:(charge≥(g1 - 4)))
   :((2*loss)≤((2*k)+P+e2+charge+10)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h13 branch0
   clear h13
-  by_cases branch1:(m > 0)
+  by_cases branch1:(m>0)
   ·have premise1:=h18 branch1
    clear h18
-   by_cases branch2:(g > 0)
+   by_cases branch2:(g>0)
    ·rw [ite_eq_left branch2] at h14
     by_cases branch3:(0≤((2*m) - th))
     ·rw [max_eq_right branch3] at h8
@@ -2976,10 +2976,10 @@ theorem low_4 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
    clear * - branch1 branch0 h6 h5
    omega
  ·clear h13
-  by_cases branch16:(m > 0)
+  by_cases branch16:(m>0)
   ·have premise16:=h18 branch16
    clear h18
-   by_cases branch17:(g > 0)
+   by_cases branch17:(g>0)
    ·rw [ite_eq_left branch17] at h14
     by_cases branch18:(0≤((2*m) - th))
     ·rw [max_eq_right branch18] at h8
@@ -2997,7 +2997,7 @@ theorem low_4 (o g a h yy m k P loss R th ep pb g1 zz e2 wp charge:ℤ)
      clear * - branch19 branch17 branch16 h20 h16 h15 h11 h9 h8 h7 h6 h3
      omega
   ·clear h18
-   by_cases branch20:(g > 0)
+   by_cases branch20:(g>0)
    ·rw [ite_eq_left branch20] at h14
     by_cases branch21:(0≤((2*m) - th))
     ·rw [max_eq_right branch21] at h8
@@ -3029,7 +3029,7 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h11:((g1=0)∨(zd=0)))
   (h12:(o=((2*e2)+zz)))
   (h13:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h14:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
@@ -3038,18 +3038,18 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h20:(Pi=(max a (max (4*m) (((2*m)+a) - h)))))
   (h21:(((4*R)≠(0+(4*T)))→(((4*R)≥(-Pi))∧((0+(4*T))≥(-Pi)))))
   (h22:((zd+R)=(g1+T)))
-  (h23:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
+  (h23:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
   (h24:((g1 % 1)=0))
   (h25:(charge≥0))
   (h26:(charge≥(g1 - 1)))
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h14 branch0
   clear h14
   by_cases branch1:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise1_0,premise1_1⟩:=h21 branch1
    clear h21
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h23 branch2
     clear h23
     by_cases branch3:(0≤((2*m) - th))
@@ -3178,7 +3178,7 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
     clear * - branch2 branch0 h6 h5
     omega
   ·clear h21
-   by_cases branch27:(m > 0)
+   by_cases branch27:(m>0)
    ·have premise27:=h23 branch27
     clear h23
     by_cases branch28:(0≤((2*m) - th))
@@ -3300,7 +3300,7 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   by_cases branch50:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise50_0,premise50_1⟩:=h21 branch50
    clear h21
-   by_cases branch51:(m > 0)
+   by_cases branch51:(m>0)
    ·have premise51:=h23 branch51
     clear h23
     by_cases branch52:(0≤((2*m) - th))
@@ -3319,7 +3319,7 @@ theorem exterior_1 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
      clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
      omega
   ·clear h21
-   by_cases branch54:(m > 0)
+   by_cases branch54:(m>0)
    ·have premise54:=h23 branch54
     clear h23
     by_cases branch55:(0≤((2*m) - th))
@@ -3352,7 +3352,7 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h11:((g1=0)∨(zd=0)))
   (h12:(o=((2*e2)+zz)))
   (h13:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h14:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
@@ -3361,18 +3361,18 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h20:(Pi=(max a (max (4*m) (((2*m)+a) - h)))))
   (h21:(((4*R)≠(0+(4*T)))→(((4*R)≥(-Pi))∧((0+(4*T))≥(-Pi)))))
   (h22:((zd+R)=(g1+T)))
-  (h23:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
+  (h23:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
   (h24:((g1 % 2)=0))
   (h25:(charge≥0))
   (h26:(charge≥(g1 - 2)))
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h14 branch0
   clear h14
   by_cases branch1:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise1_0,premise1_1⟩:=h21 branch1
    clear h21
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h23 branch2
     clear h23
     by_cases branch3:(0≤((2*m) - th))
@@ -3501,7 +3501,7 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
     clear * - branch2 branch0 h6 h5
     omega
   ·clear h21
-   by_cases branch27:(m > 0)
+   by_cases branch27:(m>0)
    ·have premise27:=h23 branch27
     clear h23
     by_cases branch28:(0≤((2*m) - th))
@@ -3623,7 +3623,7 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   by_cases branch50:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise50_0,premise50_1⟩:=h21 branch50
    clear h21
-   by_cases branch51:(m > 0)
+   by_cases branch51:(m>0)
    ·have premise51:=h23 branch51
     clear h23
     by_cases branch52:(0≤((2*m) - th))
@@ -3642,7 +3642,7 @@ theorem exterior_2 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
      clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
      omega
   ·clear h21
-   by_cases branch54:(m > 0)
+   by_cases branch54:(m>0)
    ·have premise54:=h23 branch54
     clear h23
     by_cases branch55:(0≤((2*m) - th))
@@ -3675,7 +3675,7 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h11:((g1=0)∨(zd=0)))
   (h12:(o=((2*e2)+zz)))
   (h13:(pb=(((max 0 (th - ep - h - 0))+1)/2)))
-  (h14:((ep > (th - m))→((th - m - 0 - a)=(2*R))))
+  (h14:((ep>(th - m))→((th - m - 0 - a)=(2*R))))
   (h15:(wp≥0))
   (h16:(P=(e2+(2*wp))))
   (h17:(P≥(g - 0 - R - pb)))
@@ -3684,18 +3684,18 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   (h20:(Pi=(max a (max (4*m) (((2*m)+a) - h)))))
   (h21:(((4*R)≠(0+(4*T)))→(((4*R)≥(-Pi))∧((0+(4*T))≥(-Pi)))))
   (h22:((zd+R)=(g1+T)))
-  (h23:((m > 0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
+  (h23:((m>0)→(((a+0) - (4*m))≥(min 0 (min ((0+h) - (2*m)) (a+0+zz+(4*(R - g1))))))))
   (h24:((g1 % 4)=0))
   (h25:(charge≥0))
   (h26:(charge≥(g1 - 4)))
   :((2*loss)≤((2*k)+P+e2+charge+0)):=by
- by_cases branch0:(ep > (th - m))
+ by_cases branch0:(ep>(th - m))
  ·have premise0:=h14 branch0
   clear h14
   by_cases branch1:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise1_0,premise1_1⟩:=h21 branch1
    clear h21
-   by_cases branch2:(m > 0)
+   by_cases branch2:(m>0)
    ·have premise2:=h23 branch2
     clear h23
     by_cases branch3:(0≤((2*m) - th))
@@ -5220,7 +5220,7 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
     clear * - branch2 branch0 h6 h5
     omega
   ·clear h21
-   by_cases branch27:(m > 0)
+   by_cases branch27:(m>0)
    ·have premise27:=h23 branch27
     clear h23
     by_cases branch28:(0≤((2*m) - th))
@@ -5342,7 +5342,7 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
   by_cases branch50:((4*R)≠(0+(4*T)))
   ·obtain ⟨premise50_0,premise50_1⟩:=h21 branch50
    clear h21
-   by_cases branch51:(m > 0)
+   by_cases branch51:(m>0)
    ·have premise51:=h23 branch51
     clear h23
     by_cases branch52:(0≤((2*m) - th))
@@ -5361,7 +5361,7 @@ theorem exterior_4 (o g a h m k P loss R T th ep pb g1 zz e2 wp Pi zd yd charge:
      clear * - h25 h16 h15 h12 h9 h8 h7 h6 h4 h1
      omega
   ·clear h21
-   by_cases branch54:(m > 0)
+   by_cases branch54:(m>0)
    ·have premise54:=h23 branch54
     clear h23
     by_cases branch55:(0≤((2*m) - th))
@@ -5491,7 +5491,7 @@ theorem alpha_small_scalar
     an (by omega) (by omega) qt mn mt rfl (by omega) (by simpa only [mul_zero,add_zero] using ul) gn fact zunit rfl
     (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) ydn tri hm gmod c0 c1
    have source:=(roots rfl).1
-   have aSourceLo:2*o≤ a+h:=by split_ifs at source <;> omega
+   have aSourceLo:2*o≤ a+h:=by split_ifs at source<;>omega
    have row:=row aSourceLo
    dsimp only [charge] at row
    omega
@@ -5526,5 +5526,3 @@ theorem alpha_small_scalar
     (by simpa only [sub_zero] using polar) yy wn wfac (by simpa only [pb,ep,sub_zero] using pay) hm gmod c0 c1
    dsimp only [charge] at row
    omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

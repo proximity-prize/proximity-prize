@@ -40,7 +40,7 @@ structure ExtractionRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
   ∃ t∈core.trees,t.center=C y
  exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y ∧
   OrdinaryOrder (shiftBi 0 y p) t.mass∧OrdinaryOrder (shiftBi 0 y q) t.mass ∧
-  (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1) ∨ ¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
+  (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1)∨¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
 private theorem sum_list_map {A:Type*} (T:Finset A) (f:A→ℕ):
   (T.toList.map f).sum=∑ a∈T,f a:=
  Multiset.sum_map_toList _ _
@@ -72,7 +72,7 @@ noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
     apply Finset.mem_filter.mpr
     refine ⟨Multiset.mem_toFinset.mpr ((mem_roots fn).mpr ?_),h⟩
     unfold IsRoot f
-    split_ifs <;> tauto
+    split_ifs<;>tauto
   have ex (y:S):=normalize_common_residue p q pn qn y.val
    ((root y.val).mp y.property).1 ((root y.val).mp y.property).2
   choose m v w props using ex
@@ -160,4 +160,3 @@ noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
   ·intro t ht
    obtain ⟨y,rfl⟩:=site t ht
    exact ⟨y.val,rfl,(props y).2.1,(props y).2.2.1,(props y).2.2.2.1⟩
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix

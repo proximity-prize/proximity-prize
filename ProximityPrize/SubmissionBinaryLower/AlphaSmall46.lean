@@ -95,7 +95,7 @@ theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -123,7 +123,7 @@ theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
    exact ((wall1_basic pr).2.2.2.2.2.2.2.2.1 hv).1
   have hb:orderOneCredit D x=0:=by
    have:=one_le_allowance (D:=D) x
-   have bn':0≤ orderOneCredit D x:=by unfold orderOneCredit;split <;> decide
+   have bn':0≤ orderOneCredit D x:=by unfold orderOneCredit;split<;>decide
    clear * - this bn' hi;omega
   have hn:n.secondNumerator=(H:ℤ)*nr:=by
    change ord x (ext (planeMap (A.secondG B)))=_
@@ -131,12 +131,12 @@ theorem native_alpha_small_power_place46 {D:KerD45Data} {s:KerD45Syzygy D}
   have hc:0≤(H:ℤ)*(nr-nr%2)∧n.secondNumerator-4≤(H:ℤ)*(nr-nr%2):=by
    have np:=pr.second_numerator_nonneg
    clear * - np hn Hcase
-   rcases Hcase with he|he|he <;> rw [he] at hn ⊢ <;> norm_num at hn ⊢ <;> omega
+   rcases Hcase with he|he|he<;>rw [he] at hn ⊢<;>norm_num at hn ⊢<;>omega
   rw [hi,hb,hv]
   rw [av] at hv
   simp only [mul_zero,add_zero,sub_zero,mul_one]
   exact smallTriple46 pr hv _ hc.1 hc.2
- have hz:alphaThreeCredit D x=0:=by unfold alphaThreeCredit at hv ⊢;by_cases hv':x∈alphaThreeSites D <;> simp [hv'] at hv ⊢
+ have hz:alphaThreeCredit D x=0:=by unfold alphaThreeCredit at hv ⊢;by_cases hv':x∈alphaThreeSites D<;>simp [hv'] at hv ⊢
  rw [hz] at h ⊢
  dsimp only [nr]
  clear * - h;omega
@@ -151,7 +151,7 @@ theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -176,7 +176,7 @@ theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
  have so:orderOneSites D⊆sites:=Finset.subset_union_right.trans Finset.subset_union_right
  have kn:=native_determinant_nonzero s p q r p2 q2 r2
  have pn:=A.cross_ne_of_secondPhi_zero B Φzero (A.phi_ne r p0 p2 q2 r2 normal)
- have hc:(2:ℕ)^j=1∨(2:ℕ)^j=2∨(2:ℕ)^j=4:=by interval_cases j <;> decide
+ have hc:(2:ℕ)^j=1∨(2:ℕ)^j=2∨(2:ℕ)^j=4:=by interval_cases j<;>decide
  have sum:=Finset.sum_le_sum (s:=sites) (fun x _=>
   native_alpha_small_power_place46 A B p0 bn qn r p2 q2 r2 Rn Tn Φzero normal width cap primitive data input a an _ hc gd x)
  simp only [Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_neg_distrib,←Finset.mul_sum] at sum
@@ -190,7 +190,7 @@ theorem native_alpha_small_power_finite46 {D:KerD45Data} {s:KerD45Syzygy D}
  have em:4*((2^j:ℕ):ℤ)*(∑ x∈sites,
    (ord x (ext (planeMap a))-ord x (ext (planeMap a))%2))≤4*(B.den.natDegree:ℤ)+
     (alphaY (C A.eta) B.num B.den).natDegree:=by
-  simpa only [extended_polynomial_order,terminalDerivativeCharge, ← Finset.mul_sum,mul_assoc] using ep
+  simpa only [extended_polynomial_order,terminalDerivativeCharge,← Finset.mul_sum,mul_assoc] using ep
  rw [Finset.sum_sub_distrib] at em
  have low:=sum_allowance_le D sites
  have deg:=A.second_layer_degree_eq B
@@ -206,7 +206,7 @@ theorem native_alpha_small_power_degree46 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φzero:A.secondPhi B=0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -230,4 +230,3 @@ theorem native_alpha_small_power_degree46 {D:KerD45Data} {s:KerD45Syzygy D}
  change 8*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))-
   (1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+spatialDegree u))+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤_
  linarith only [places]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

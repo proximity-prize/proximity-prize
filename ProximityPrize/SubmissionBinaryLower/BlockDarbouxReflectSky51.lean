@@ -200,7 +200,7 @@ theorem strip_bounty44 (s:KerD45Syzygy D) (r t:K[X]):
   have p (i:I):bounty51 s (x i)+2286*zero D i+580*one D i≤3992+2400*three D i+168*flag (i∈off s):=by
    rw [bounty_grid]
    unfold area51 zero one three flag
-   split_ifs <;> omega
+   split_ifs<;>omega
   have c:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>p i
   simp only [Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,flag_sum,
    Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,
@@ -340,7 +340,7 @@ def Base44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X])
    R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
       (liftH D (P j) (S j*t)).natDegree ∧
    T j≤2*R∧R+2*1479141≤ T j+2*(loss+D.n0+D.n1) ∧
-   ∀plan:Bool,(F plan).provided D.f1 D.f0 r dL (y j)
+   ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
       ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
 theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
@@ -363,8 +363,11 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
    have bn:φ (Q j)≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] EK)).mpr (a.qn hj)
    rw [eq j hj]
    exact mul_div_cancel_left₀ _ bn
-  obtain ⟨F,cost,work,paid⟩:=fill NL N ct s k B U P Q r W
-   (Graph47.strip_inv44 D r t) (fun _ hv=>(Finset.mem_filter.mp hv).2.1)
+  obtain ⟨F,cost,work,paid⟩:=fill NL N ct s k B U P Q (r*t) W
+   (Graph47.strip_inv44 D r t) (fun v hv=>by
+    obtain ⟨v₁,v₂⟩:=(Finset.mem_filter.mp hv).2
+    rw [Polynomial.map_mul,eval_mul]
+    exact mul_ne_zero v₁ v₂)
    (fun _ hv j hj=>a.strip_ne44 clean hv j hj) a.graph cap
    (fun j hj=>by rw [ev j hj];exact dy j hj) (Scene.load NL)
   refine ⟨F,(fun j=>∑v∈W,speed51 D (P j) (Q j) B v),?_,?_⟩
@@ -644,7 +647,7 @@ theorem sky44 (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
    rw [map_mul,liftRat_eval,liftRat_eval,(liftRat_d12 N NL _).1] at e
    exact e
   have p (j:K) (hj:j∈U):(A j).natDegree≤ H j ∧
-    high (s j) (V(zeta j) v.h) ∧ ¬high (s j+1) (V(zeta j) v.h):=by
+    high (s j) (V(zeta j) v.h)∧¬high (s j+1) (V(zeta j) v.h):=by
    have e:ψ ((A j).map ι)=ψ ((Q j).map ι)^4*V(σ (y j)) (N47.h D):=by
     simpa only [map_mul,map_pow,liftRat_map,liftRat_eval,coe_mapRingHom,A,Q,Polynomial.map_mul]
      using congrArg (σ) (hom51 D _ _ _ (eq j hj)).1
@@ -657,7 +660,3 @@ theorem sky44 (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
   refine ⟨δ,v.h,v.f,F,T,de,by omega,b,?_⟩
   intro j hj
   exact ⟨s j,Nat.sub_add_cancel (p j hj).1,pay j hj⟩
-end Crop51
-end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-end

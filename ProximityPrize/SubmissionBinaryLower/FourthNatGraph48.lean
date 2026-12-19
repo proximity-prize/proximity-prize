@@ -58,6 +58,3 @@ def path (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.derivative=0)
  ⟨p.r₀,p.r₁,U,hq,hd,(valence u hq).1,(valence u hq).2,m,n,
   fun z hz=>(u.same z (sub hz)).symm,
   fun z _=>p.cop.add_mul_right_left (C (z^q)),fun _ _ _ _ h=>p.pair_r hq h⟩
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

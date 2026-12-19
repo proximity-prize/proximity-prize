@@ -26,16 +26,16 @@ variable {F:Type*} [Field F] [CharP F 2] (i:K →+* F) (x:F)
 omit [CharP F 2] in
 theorem low_zero52 (h:0< v4 i x (loc (triple49 D))):v4 i x (loc (low D))=0:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
- have := vnn i x (loc (low D))
+ have:=vnn i x (loc (low D))
  by_contra! ne
  obtain ⟨w,hw,hwx⟩:=vloc i x (show 0< v4 i x (loc (low D)) by omega)
  have eq:w=j:=BinaryIRSProfile.domain.injective (i.injective (hwx.symm.trans hx))
  subst w
- exact (not_lt.mpr (le_trans (by decide : (2:ℕ)≤3) (Finset.mem_filter.mp hj).2))
+ exact (not_lt.mpr (le_trans (by decide:(2:ℕ)≤3) (Finset.mem_filter.mp hj).2))
   (Finset.mem_filter.mp hw).2
 include f in
 theorem triple_q52 (h:0< v4 i x (loc (triple49 D))):
-  v4 i x f.Δ+1 ≤ v4 i x f.q:=by
+  v4 i x f.Δ+1≤v4 i x f.q:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
  have hk:3≤D.k j:=(Finset.mem_filter.mp hj).2
  obtain ⟨av,bv,_⟩:=f.v_bound49 i x h
@@ -48,7 +48,7 @@ theorem triple_q52 (h:0< v4 i x (loc (triple49 D))):
   (jet_at47 D j (by omega) (C (D.y j)) (by simp)).2.1
  have u:At4 i x (Mi D 1+(D.gj 1*C (D.y j)).derivative) 2:=by
   intro n
-  have := vdvd i x n dv
+  have:=vdvd i x n dv
   rw [vpow i x pn] at this
   norm_num only [Nat.cast_ofNat] at this
   omega
@@ -81,5 +81,3 @@ theorem triple_q52 (h:0< v4 i x (loc (triple49 D))):
  have:=f.vΔ i x
  norm_num only [Nat.cast_ofNat] at qq
  omega
-end Twin
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

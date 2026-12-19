@@ -28,8 +28,8 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ:ℤ)
   (pole:2*a+4*ρ≤ max k e)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a):
-  288873*1000000≤1000000*t+2501795*n0+1250811*n1-1061750*v-56231*z:=by
- rcases le_max_iff.mp pole with h|h <;> rcases cmp with h'|h' <;> linarith
+  285937*1000000≤1000000*t+2486881*n0+1243338*n1-1104114*v-63521*z:=by
+ rcases le_max_iff.mp pole with h|h<;>rcases cmp with h'|h'<;>linarith
 theorem flat_objective6430 {D:KerD45Data}
   (s:KerD45Syzygy D) (p0:s.P0≠0)
   (p q r:K[X]) (qn:q≠0)
@@ -39,14 +39,14 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (gateI:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   CrossObjective6430 D:=by
  unfold CrossObjective6430
- left
+ right;left
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
  let a:ℤ:=(D.gj 2).natDegree
@@ -127,7 +127,7 @@ theorem flat_objective6430 {D:KerD45Data}
   have al:2*max 0 (-ord x J)≤ ord x (ext a₀)-odd x+2*i:=
    flat_leading6430 s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
   have aa:0≤ ord x (ext a₀):=by unfold a₀;rw [extended_polynomial_order];positivity
-  have ii:i=0∨i=1:=by unfold i squarePolarAllowance;split <;> simp
+  have ii:i=0∨i=1:=by unfold i squarePolarAllowance;split<;>simp
   change 8*threeSiteIndicator D x+odd x≤2*ord x (ext Kd)+2*ord x (ext u)+8*i+ord x (ext a₀)
   by_cases tr:x∈threePolarNodes D
   ·have ht:threeSiteIndicator D x=1:=if_pos tr
@@ -141,7 +141,7 @@ theorem flat_objective6430 {D:KerD45Data}
   rcases ii with i0|i1
   ·clear * - al h i0 ht
    omega
-  by_cases jp:ord x J < 0
+  by_cases jp:ord x J<0
   ·have h': -3≤ ord x (ext Kd)+(-ord x J)+ord x (ext u):=
     native_general_companion_place_low_neg_J s p0 p q r qn p2 q2 r2 x i1 jp
    clear * - al h' i1 jp ht
@@ -159,4 +159,3 @@ theorem flat_objective6430 {D:KerD45Data}
  exact flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ (by simp [l])
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
   aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

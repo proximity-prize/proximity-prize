@@ -22,4 +22,3 @@ theorem six_mul_sum_range (a b c d:ℤ) (N:ℕ):
    rw [Finset.sum_range_succ,mul_add,ih]
    push_cast
    ring
-end ProximityPrize.SubmissionBinaryLower.P64Interp

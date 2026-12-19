@@ -159,12 +159,12 @@ private theorem budget (q:ℕ) (hq:q=1∨q=2):
   rw [Nat.cast_mul]
   generalize (↑(∑ j∈Finset.range (J+1),(W-1048575*j+1)*(T r-r*j+1)):ℤ)=v at hc ⊢
   generalize (↑(∑ j∈Finset.range m,(m-j)*(T r-r*j+1)):ℤ)=u at ho ⊢
-  rcases hr with h|h <;> rw [h] at hc ho <;> norm_num [m,W,J,T] at hc ho ⊢ <;> omega
+  rcases hr with h|h<;>rw [h] at hc ho<;>norm_num [m,W,J,T] at hc ho ⊢<;>omega
  exact calc_q q hq
 private theorem price (q:ℕ) (hq:q=1∨q=2):
   max ((T q:ℕ):ℚ) (B6407HybridP64.arklibBoundPowQ q J (T q))≤
    ((q*545000000000000000:ℕ):ℚ):=by
- rcases hq with rfl|rfl <;> decide +kernel
+ rcases hq with rfl|rfl<;>decide +kernel
 /-- Price an entire high-agreement family without using a factor or a representative. -/
 theorem card_le {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
@@ -214,6 +214,3 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 open B6407GradedTailSource
 open scoped BigOperators
 set_option maxHeartbeats 1500000
-end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
-end
-end

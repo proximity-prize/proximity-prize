@@ -19,7 +19,7 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
  rw [z,natDegree_zero] at h
  omega)
 theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   A.Q≠0∧spatialDegree A.Q=1048576+spatialDegree (rationalOdd A.layer.next):=by
  let M:=planeMap Ndom
  let lam:=planeMap (C (Ndom.coeff 1))
@@ -49,7 +49,7 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
  change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
  have lo:=D.hWF_lo
  change 5242875≤ D.W_F+1 at lo
- change D.W_F+1-5242875+2*(D.n0+D.n1)<480221 at width
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<482481 at width
  have step:spatialDegree (lam*f)< spatialDegree (M*u^2):=by
   rw [ed,ud]
   omega
@@ -62,7 +62,7 @@ theorem second_Q_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
  omega
 theorem second_G_degree (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   A.secondG B≠0∧(A.secondG B).natDegree=524288+B.den.natDegree:=by
  obtain ⟨qn,eq⟩:=A.second_Q_degree bn width
  have e:A.Q=B.next*(planeMap (A.secondG B))^2:=B.wronskian
@@ -77,7 +77,7 @@ theorem second_G_degree (A:NativeAlphaData s p q R T)
 theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
   (bn:D.gj 1≠0) (qn:q≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481):
   let a:ℤ:=(D.gj 2).natDegree
   let t:ℤ:=(D.W_F:ℤ)-5242874
   let d1:=spatialDegree A.layer.next
@@ -166,4 +166,3 @@ theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
   have qd:=native_nonsquare_q_degree bn q qn q2 width On
   have rb:=rightB rn
   omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData

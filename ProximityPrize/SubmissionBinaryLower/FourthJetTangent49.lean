@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 namespace Curve
 variable {g:Curve L}
 theorem tangent_exact (p:OrdinaryOrder g.f 4) (q:OrdinaryOrder g.h 4)
-  (ex:¬OrdinaryOrder g.f 5 ∨ ¬OrdinaryOrder g.h 5): ¬OrdinaryOrder (corrected g.f g.h) 6:=by
+  (ex:¬OrdinaryOrder g.f 5∨¬OrdinaryOrder g.h 5): ¬OrdinaryOrder (corrected g.f g.h) 6:=by
  intro o
  have F0:(g.f.coeff 0).coeff 4=0:=by
   have r:=o 5 0 (by decide)
@@ -36,7 +36,7 @@ theorem tangent_exact (p:OrdinaryOrder g.f 4) (q:OrdinaryOrder g.h 4)
   ·exact p i j v
   have s:i+j=4:=by omega
   have hv:j≤4:=by omega
-  interval_cases j <;> norm_num at s <;> try subst i
+  interval_cases j<;>norm_num at s<;>try subst i
   all_goals first|assumption| (have d:i=3:=by omega;rw[d];exact F1) | (have d:i=2:=by omega;rw[d];exact F2) | (have d:i=1:=by omega;rw[d];exact F3)
  have H:OrdinaryOrder g.h 5:=by
   intro i j ij
@@ -96,13 +96,10 @@ theorem slope_order (fit:s.P.eval 0=0) (first:s.m 0=4)
    rw [map_add,map_mul] at z
    rw [z];ring
   rw [eq] at a
-  have e:compRingHom (C (0:L)+X)=RingHom.id L[X]:=by ext <;> simp
+  have e:compRingHom (C (0:L)+X)=RingHom.id L[X]:=by ext<;>simp
   unfold blow shiftBi
   rw [e,Polynomial.map_id,coe_compRingHom]
   dsimp only
   rw [comp_assoc,add_comp,C_comp,X_comp]
   exact a
  exact child_fibre_power _ _ _ t.ord
-end Curve
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-end

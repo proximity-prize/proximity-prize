@@ -12,7 +12,7 @@ private theorem y45q47:
  simp only [add_assoc _ (1:F) 1,CharTwo.add_self_eq_zero,add_zero,
   show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3,
   zero_pow (by decide:8≠0),mul_zero,add_zero]
- constructor <;> ring
+ constructor<;>ring
 theorem inverseC47 (du:d.d1 u≠0) (inv:g s u*g y u=1)
   (hu:u≠0) (hs:g s u≠0) (hy:g y u≠0)
   (p:Place F) (A:F) (an:A≠0)
@@ -62,5 +62,3 @@ theorem inverseC47 (du:d.d1 u≠0) (inv:g s u*g y u=1)
   (unscale47 p an h3 (by omega)) (unscale47 p an h4 (by omega))
   (unscale47 p an h5 (by omega)) (unscale47 p an h6 (by omega))
   (unscale47 p an h7 (by omega)) xy yy
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

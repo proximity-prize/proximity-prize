@@ -19,5 +19,3 @@ def rawP45 (s:Coeff F) (u:F):F:=
  VP45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^4*s.e^8)
   (u^5*s.h^8) (u^6*s.i^8) (u^7*s.j^8) u
 def jetP45 (s:Coeff F) (u A:F):F:=A^15*rawP45 s u/(u^9*(g s u)^5)
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

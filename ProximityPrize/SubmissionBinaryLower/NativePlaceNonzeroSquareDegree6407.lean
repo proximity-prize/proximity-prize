@@ -39,4 +39,3 @@ theorem three_term_degree {a b c:E} {da db dc:ℤ}
  by_cases z:a+b=0
  ·exact pair (Or.inl z) hc hn
  exact pair (Or.inr (pair ha hb z)) hc hn
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace

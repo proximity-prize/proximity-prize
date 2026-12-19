@@ -16,7 +16,7 @@ theorem evenAux48 (p:P=8) (s:EvenSite47 P i b v kd r e w a G c):
     linarith only [re4,so,ii,bn,cn,hw,am,vv]
    have disj:kd-r+w=0∨4≤ kd-r+w∨kd-r+w≤ -4:=by omega
    clear hm
-   interval_cases r <;> rcases disj with hh|hh|hh <;> omega
+   interval_cases r<;>rcases disj with hh|hh|hh<;>omega
   have:=show v=0 by omega
   linarith only [re,am,so,ii,bn,cn,hw,this]
  clear hg
@@ -24,8 +24,8 @@ theorem evenAux48 (p:P=8) (s:EvenSite47 P i b v kd r e w a G c):
  ·have gap:=gap47 (show 0< P by clear * - p;omega) hm
   clear hm
   subst G
-  subst P <;> rcases gap with lt|gt <;>
-   by_cases vv:v=1 <;> by_cases iz:i=1 <;> grind
+  subst P<;>rcases gap with lt|gt <;>
+   by_cases vv:v=1<;>by_cases iz:i=1<;>grind
  by_cases bad:a=0∧i=1∧e=1∧3*r-2*G= -1
  ·have grow:1≤2*kd-w+3*i-4*v:=by subst P; omega
   linarith only [bad.1,bad.2.1,bad.2.2.1,bad.2.2.2,show a%2=0 by rw [bad.1];decide,grow,gc,we,iv,vn]
@@ -45,7 +45,6 @@ theorem evenAux48 (p:P=8) (s:EvenSite47 P i b v kd r e w a G c):
   by_cases vv:v=1
   ·have:=av vv;omega
   by_cases small:a≤1
-  ·interval_cases a <;> interval_cases i <;> interval_cases e <;> omega
+  ·interval_cases a<;>interval_cases i<;>interval_cases e<;>omega
   omega
  linarith only [so,we,pos,bn,gc]
-end AstraLog6430

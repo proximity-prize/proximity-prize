@@ -29,7 +29,7 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
   let u:=(Ndom.map ι).rootMultiplicity x
   w % 4=(2*A+2*u) % 4 ∧
   A+T₀ - 1≤w∧(A+T₀=1→w=0) ∧
-  (A+T₀ < w+u→T₀ % 4=A % 4):=by
+  (A+T₀<w+u→T₀ % 4=A % 4):=by
  obtain ⟨μ,d,r,hμn,hdn,hrn,hWform,hcy⟩:=zero_middle_normal_form_clear43 S mid R T normal
  have hWn:(D.gj 2*D.gj 0).derivative≠0:=(zero_middle_resultant_identity S mid 0).2.2.1
  have hmap_ne: ∀ p:K[X],p≠0→p.map ι≠0:=
@@ -78,7 +78,7 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
     (D.gj 2*D.gj 0).derivative.map ι:=by
    rw [derivative_map,hAC]
   refine ⟨?_, ?_⟩
-  ·rw [← hPmul, ← hPd]
+  ·rw [← hPmul,← hPd]
    exact rootMultiplicity_derivative_ge _ x (hPd.symm ▸ hmap_ne _ hWn)
   ·intro h1
    rw [← hPd]
@@ -122,7 +122,7 @@ theorem z43_linear: ∀ i,(Ndom.map ι).coeff i≠0 → ∃ k:ℕ,i=2^k:=by
  exact linearMap53 Ndom h
 theorem z43_out_num (A c w f:ℕ) (hmod:w % 4=(2*A) % 4)
   (hlo:A+c-1≤w) (h1:A+c=1→w=0)
-  (hc:A+c < w→c % 4=A % 4)
+  (hc:A+c<w→c % 4=A % 4)
   (hl:min (5*A) (min (A+4*c) (c+4*w))≤f):
   A≤f∧(A=f → ∀ m,2*A+m=5*w→z43other A m):=by
  refine ⟨(arith_outside _ _ _ hlo hmod h1).trans hl,?_⟩
@@ -130,7 +130,7 @@ theorem z43_out_num (A c w f:ℕ) (hmod:w % 4=(2*A) % 4)
  by_cases le:w≤A
  ·exact Or.inl (by clear * - le hm;omega)
  right
- have ha:4 ∣ A:=by
+ have ha:4∣A:=by
   by_cases hz:A=0
   ·clear * - hz;omega
   have cz:c=0:=by clear * - hz hl hf le;omega
@@ -155,11 +155,11 @@ theorem z43_out {D:KerD45Data} (S:KerD45Syzygy D)
  exact z43_out_num _ _ _ _ u.1 u.2.1 u.2.2.1 u.2.2.2 l
 theorem z43_in_num (A c w f m:ℕ) (hmod:w % 4=(2*A+2) % 4)
   (hlo:A+c-1≤w) (h1:A+c=1→w=0)
-  (hc:A+c < w+1→c % 4=A % 4) (hC:1≤c)
+  (hc:A+c<w+1→c % 4=A % 4) (hC:1≤c)
   (hl:min (5*A+8) (min (A+4*c) (c+4*w))≤f) (hf:f=A+4)
   (hm:2*A+10+m=5*w+8):z43clean A m:=by
  have cs:c=1:=by clear * - hC hlo hl hf;omega
- have ha:0 < A:=by
+ have ha:0<A:=by
   by_contra! h
   have hw:=h1 (by clear * - cs h;omega)
   clear * - hw hm;omega

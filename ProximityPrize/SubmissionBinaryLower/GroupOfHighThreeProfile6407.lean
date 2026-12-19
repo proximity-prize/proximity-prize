@@ -309,7 +309,7 @@ theorem normal_form_excludes_simple_contact
   rootMultiplicity_mul (mul_ne_zero (mul_ne_zero an (pow_ne_zero _ dn)) nonzero),
   rootMultiplicity_mul (mul_ne_zero an (pow_ne_zero _ dn)),rootMultiplicity_eq_zero ax,
   zero_add,root_pow δ dn] at e
- rcases normal_form_order_mod_four M A B x M1 Mn nonzero with e₀|e₃ <;> omega
+ rcases normal_form_order_mod_four M A B x M1 Mn nonzero with e₀|e₃<;>omega
 end NormalForm
 open B6401Params
 private theorem native_locator_simple (i:I):
@@ -374,8 +374,8 @@ private theorem rational_clearing {F:Type*} [Field F] [CharP F 2] (d r a b c y M
   linear_combination CharTwo.add_self_eq_zero (d^4*a*y^4+d^4*b*y^2)
  rw [rest]
  calc
-  _=Q^4*d^4*a*((a*(r/d)^4+b*(r/d)^2+c)/a):=by field_simp <;> ring
-  _=_:=by rw [normal];field_simp <;> ring
+  _=Q^4*d^4*a*((a*(r/d)^4+b*(r/d)^2+c)/a):=by field_simp<;>ring
+  _=_:=by rw [normal];field_simp<;>ring
 /-- The same order-one statement formulated in the true fraction-field plane. -/
 theorem order_one_double_of_fourth_normal_form {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (one:D.k i=1) (reg:(D.gj 2).eval (BinaryIRSProfile.domain i)≠0)
@@ -531,7 +531,7 @@ private theorem horizontal_shift_odd_zero (D:KerD45Data) (x y:K) (j n:ℕ):
  apply Finset.sum_eq_zero
  intro k _
  rw [coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow]
- split_ifs <;> simp only [coeff_add,coeff_zero,zero_add,add_zero] <;>
+ split_ifs<;>simp only [coeff_add,coeff_zero,zero_add,add_zero] <;>
   first | exact comp_X_sq_coeff_odd _ n | rw [comp_X_sq_coeff_odd,comp_X_sq_coeff_odd,add_zero]
 private theorem order_three_even_ordinate_coefficient {D:KerD45Data}
   (i:I) (three:D.k i=3) (j:ℕ) (j₀:j=0∨j=2∨j=4):
@@ -546,23 +546,23 @@ private theorem order_three_even_ordinate_coefficient {D:KerD45Data}
   exact horizontal_shift_odd_zero D _ _ j (n/2)
 theorem native_even_ordinate_contact {D:KerD45Data} (i:I) (j:ℕ)
   (hj:j=0∨j=2∨j=4):
-  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j) ∣ (taylor (C (D.y i)) D.f0).coeff j:=by
+  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j)∣(taylor (C (D.y i)) D.f0).coeff j:=by
  apply pow_dvd_of_shift_coeff_zero
  intro n hn
  rw [spatial_shift_coeff]
  by_cases lo:n+j<2*D.k i-1
  ·exact (D.local_biMult_f0_f1 i).1 n j lo
- ·have e:n=2*(n/2)+1:=by rcases hj with rfl|rfl|rfl <;> omega
+ ·have e:n=2*(n/2)+1:=by rcases hj with rfl|rfl|rfl<;>omega
   rw [e]
   exact horizontal_shift_odd_zero D _ _ j (n/2)
 private theorem taylor_coeff_congr_dvd {R:Type*} [CommRing R] (P:R[X])
-  (liftY y z:R) (j:ℕ) (divides:z ∣ liftY-y) (h:z ∣ (taylor y P).coeff j):
-  z ∣ (taylor liftY P).coeff j:=by
+  (liftY y z:R) (j:ℕ) (divides:z∣liftY-y) (h:z∣(taylor y P).coeff j):
+  z∣(taylor liftY P).coeff j:=by
  rw [taylor_coeff] at h ⊢
  let H:=hasseDeriv j P
- change z ∣ H.eval y at h
+ change z∣H.eval y at h
  have d:=_root_.map_dvd (evalRingHom liftY) (X_sub_C_dvd_sub_C_eval (p:=H) (a:=y))
- have e:liftY-y ∣ H.eval liftY-H.eval y:=by
+ have e:liftY-y∣H.eval liftY-H.eval y:=by
   simpa only [map_sub,coe_evalRingHom,eval_X,eval_C] using d
  have e':=dvd_add (divides.trans e) h
  simpa only [sub_add_cancel] using e'
@@ -570,8 +570,8 @@ private theorem taylor_coeff_congr_dvd {R:Type*} [CommRing R] (P:R[X])
 preserves the even Taylor contacts of the native free row. -/
 theorem native_even_ordinate_contact_flat_lift {D:KerD45Data} (i:I) (j:ℕ)
   (hj:j=0∨j=2∨j=4) (small:D.k i≤4) (liftY:K[X])
-  (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
-  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j) ∣ (taylor liftY D.f0).coeff j:=by
+  (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
+  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j)∣(taylor liftY D.f0).coeff j:=by
  exact taylor_coeff_congr_dvd D.f0 liftY (C (D.y i)) _ j
   ((pow_dvd_pow _ (by omega)).trans lift) (native_even_ordinate_contact i j hj)
 theorem order_three_horizontal_orders {D:KerD45Data} (i:I) (three:D.k i=3):
@@ -595,12 +595,12 @@ theorem order_three_horizontal_orders {D:KerD45Data} (i:I) (three:D.k i=3):
  ·exact order_three_even_ordinate_coefficient i three 2 (Or.inr (Or.inl rfl))
  ·exact order_three_even_ordinate_coefficient i three 4 (Or.inr (Or.inr rfl))
 theorem native_middle_contact {D:KerD45Data} (i:I):
-  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-3) ∣ D.gj 1:=by
+  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-3)∣D.gj 1:=by
  let y:=D.y i
  have sq:(X+C (C y):BiPoly K)^2=X^2+C ((C y)^2):=by
   rw [add_pow_char _ _ 2,map_pow]
  have fourth:(X+C (C y):BiPoly K)^4=X^4+C ((C y)^4):=by
-  rw [show (4:ℕ)=2*2 by decide,pow_mul,sq,add_pow_char _ _ 2, ← pow_mul, ← map_pow,
+  rw [show (4:ℕ)=2*2 by decide,pow_mul,sq,add_pow_char _ _ 2,← pow_mul,← map_pow,
    ← pow_mul]
  have mid:(taylor (C y) D.f1).coeff 2=D.gj 1:=by
   have constCoeff (n:ℕ):(((C (C y):BiPoly K)^n).coeff 2)=0:=by
@@ -616,14 +616,14 @@ theorem native_middle_contact {D:KerD45Data} (i:I):
  rw [spatial_shift_coeff]
  exact (D.local_biMult_f0_f1 i).2 n 2 (by omega)
 theorem order_three_middle_dvd {D:KerD45Data} (i:I) (three:D.k i=3):
-  (X-C (BinaryIRSProfile.domain i))^3 ∣ D.gj 1:=by
+  (X-C (BinaryIRSProfile.domain i))^3∣D.gj 1:=by
  have h:=native_middle_contact (D:=D) i
  rw [three] at h
  exact h
 theorem native_horizontal_slope_contact_flat_lift {D:KerD45Data} (i:I)
   (small:D.k i≤4) (liftY:K[X])
-  (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
-  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1) ∣ D.f1.eval liftY:=by
+  (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
+  (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1)∣D.f1.eval liftY:=by
  rw [← taylor_coeff_zero]
  apply taylor_coeff_congr_dvd D.f1 liftY (C (D.y i)) _ 0 ((pow_dvd_pow _ (by omega)).trans lift)
  apply pow_dvd_of_shift_coeff_zero
@@ -639,18 +639,18 @@ private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
  rw [noShift 2,noShift 4,D.shiftBi_f0_eq,Fin.sum_univ_three]
  constructor <;>
   simp only [Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow] <;>
-  norm_num [gj_derivative,KerD45Data.A0sh,KerD45Data.Bsh,add_comp,mul_comp,C_comp] <;> ring
+  norm_num [gj_derivative,KerD45Data.A0sh,KerD45Data.Bsh,add_comp,mul_comp,C_comp]<;>ring
 /-- Preserve all three differentiated contact bounds while substituting a
 flat polynomial ordinate. The plane denominator may vanish at the node. -/
 theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (small:D.k i≤4) (liftY:K[X]) (flat:liftY.derivative=0)
-  (lift:(X-C (BinaryIRSProfile.domain i))^8 ∣ liftY-C (D.y i)):
+  (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
   let z:=X-C (BinaryIRSProfile.domain i)
   let δ:=S.p.comp (X^2)
   let U:=S.R+δ*liftY
-  (z^(2*D.k i)*δ ∣ ((D.f1.eval liftY)*U).derivative) ∧
-  (z^(2*D.k i-2)*δ ∣ (D.gj 1*U).derivative) ∧
-  (z^(2*D.k i-4)*δ ∣ (D.gj 2*U).derivative):=by
+  (z^(2*D.k i)*δ∣((D.f1.eval liftY)*U).derivative) ∧
+  (z^(2*D.k i-2)*δ∣(D.gj 1*U).derivative) ∧
+  (z^(2*D.k i-4)*δ∣(D.gj 2*U).derivative):=by
  dsimp only
  let z:=X-C (BinaryIRSProfile.domain i)
  let δ:=S.p.comp (X^2)
@@ -665,7 +665,7 @@ theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D
  have main:((D.f1.eval liftY)*U).derivative=δ*(D.f0.eval liftY):=by
   rw [D.f1_eq_sum,D.f0_eq_sum,Fin.sum_univ_three,Fin.sum_univ_three]
   simp only [Fin.val_zero,Fin.val_one,Fin.val_two,eval_add,eval_mul,eval_C,eval_pow,
-   eval_X, ← gj_derivative]
+   eval_X,← gj_derivative]
   norm_num only [Nat.reduceMul,Nat.reduceAdd,pow_zero,pow_one,mul_one]
   have eq:(D.gj 0+D.gj 1*liftY^2+D.gj 2*liftY^4)*U =
     D.gj 0*U+(D.gj 1*U)*liftY^2+(D.gj 2*U)*liftY^4:=by ring
@@ -677,11 +677,11 @@ theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D
  rw [taylor_coeff_zero,Nat.sub_zero] at dc
  obtain ⟨h1,h2⟩:=shifted_f0_coefficients D (D.y i)
  have dm (j:Fin 3) (n:ℕ) (nle:n≤8)
-   (h:z^n ∣ (D.Pj j).comp (X^2)+(D.gj j).derivative*C (D.y i)):
-   z^n ∣ (D.Pj j).comp (X^2)+(D.gj j).derivative*liftY:=by
-  have d:z^n ∣ (D.gj j).derivative*(liftY-C (D.y i)):=
+   (h:z^n∣(D.Pj j).comp (X^2)+(D.gj j).derivative*C (D.y i)):
+   z^n∣(D.Pj j).comp (X^2)+(D.gj j).derivative*liftY:=by
+  have d:z^n∣(D.gj j).derivative*(liftY-C (D.y i)):=
    dvd_mul_of_dvd_right ((pow_dvd_pow z nle).trans lift) _
-  convert dvd_add h d using 1 <;> ring
+  convert dvd_add h d using 1<;>ring
  refine ⟨?_, ?_, ?_⟩
  ·rw [main,mul_comm (z^(2*D.k i)) δ]
   exact mul_dvd_mul_left _ dc
@@ -700,6 +700,3 @@ variable {F:Type*} [Field F] [CharP F 2]
 end Chart
 section OriginalChart
 variable {F:Type*} [Field F] [CharP F 2]
-end OriginalChart
-end ProximityPrize.SubmissionBinaryLower.B6407HighThreeProfile
-end

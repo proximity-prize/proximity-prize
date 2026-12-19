@@ -47,14 +47,14 @@ theorem tags_tight47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u�
  change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
  omega
 def AbProto48 {D:KerD45Data} (s:KerD45Syzygy D):Prop:=
- ∃f:Twin s, ¬ CrossObjective6430 D ∧
+ ∃f:Twin s,¬ CrossObjective6430 D ∧
  2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1) ∧
- 1000*cost D+1310*(2*D.n0+D.n1)≤303665000+1195*D.n3∧D.gj 1≠0
+ 1000*cost D+1310*(2*D.n0+D.n1)≤304300000+1195*D.n3∧D.gj 1≠0
 theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤480220)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤305140000+1142*count f.k 3)
+  (plane:f.WF - 5242874+2*(count f.k 0+count f.k 1)≤482480)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤305860000+1142*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<65601)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<66601)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
   (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree)
@@ -75,7 +75,7 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
  norm_num [wY] at wu
  have wl:=window.lower
  by_cases sm:abTail48 d.D
- ·have hs:925527*cost d.D+1208394*(d.D.n0+d.D.n1)+29000*(tags47 d.D).card≤281121000000+1138437*d.D.n3:=by
+ ·have hs:925527*cost d.D+1208394*(d.D.n0+d.D.n1)+29000*(tags47 d.D).card≤281706000000+1138437*d.D.n3:=by
    unfold abTail48 at sm
    rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
    rw [cost,d.weight,counts.1,counts.2.1,counts.2.2.2]
@@ -85,7 +85,7 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
  left
  unfold abTail48 at sm
  rw [d.weight,counts.1,counts.2.1,counts.2.2.2,stable] at sm
- have row:281121*1000000≤1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
+ have row:281706*1000000≤1000000*((f.WF:ℤ)-5242874)+2417031*(count f.k 0:ℤ)+1208394*(count f.k 1:ℤ)
    -1109437*(count f.k 3:ℤ)-74473*(den.natDegree:ℤ)+29000*(exceptionalCount f:ℤ):=by omega
  have pass:=B6447Tail.cross_pass q hq _ _ _ _ (exceptionalCount f) _ (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
@@ -95,4 +95,3 @@ theorem payment_of_tail47 (hq:q=1∨q=2) (window:ResidualWindow f)
  refine ⟨E',n,parts,bill,sub,cov,tickets,tot.trans ?_⟩
  unfold coreBudget6430 escapeReserve denominatorReserve
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

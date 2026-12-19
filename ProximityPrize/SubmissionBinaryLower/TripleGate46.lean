@@ -39,9 +39,9 @@ from an incident plane point available independently. -/
 private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
-  (root:(X-C x)^4 ∣ a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3 ∣ op a κ (M*(b*R^2+c*δ^2)) ∧
-  (R.eval x=δ.eval x*y→(X-C x)^7 ∣ op a κ (M*(b*R^2+c*δ^2))):=by
+  (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
@@ -91,11 +91,11 @@ theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
  by_contra pn
  let w (i:I):=(if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
  have dv (i:I) (_:i∈(Finset.univ:Finset I)):
-   (X-C (BinaryIRSProfile.domain i))^(w i) ∣ P:=by
+   (X-C (BinaryIRSProfile.domain i))^(w i)∣P:=by
   have rb:=receiverOrder46 D i
   have md:=B6407HighThreeProfile.native_middle_contact (D:=D) i
   by_cases three:3≤ D.k i
-  ·have ad:(X-C (BinaryIRSProfile.domain i)) ∣ a:=by
+  ·have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-5)).trans (D.pow_dvd_g2_of_k i)
    have dd:=order46 a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
     (derivative_comp_square _) (locator_root i) ad
@@ -108,7 +108,7 @@ theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
     exact dd.1
   by_cases good:i∈G
   ·obtain ⟨on,high⟩:=Finset.mem_filter.mp good
-   have bd:(X-C (BinaryIRSProfile.domain i)) ∣ b:=by
+   have bd:(X-C (BinaryIRSProfile.domain i))∣b:=by
     simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans md
    simp only [w,if_pos good,if_neg three]
    exact op_local_dvd a b c δ S.R Ndom κ hκ (derivative_comp_square _)
@@ -122,4 +122,3 @@ theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
   exact weight_sum46 G D.k
  rw [eq] at low
  exact (not_le_of_gt ((op_degree a κ H a.natDegree H.natDegree le_rfl kd le_rfl).trans_lt budget)) low
-end ProximityPrize.SubmissionBinaryLower.B6407P0Profile

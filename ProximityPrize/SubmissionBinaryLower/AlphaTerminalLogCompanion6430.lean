@@ -51,7 +51,7 @@ private theorem hpe_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
   (n.halfPole≤n.wronskianOrder - n.effectivePole ∧
    n.halfPole - k.lowAllowance≤n.leading+2*n.firstDirection) ∨
   n.wronskianOrder - n.effectivePole - k.lowAllowance - n.leading=2*n.firstDirection:=by
- by_cases h:n.halfPole > n.wronskianOrder - n.effectivePole
+ by_cases h:n.halfPole>n.wronskianOrder - n.effectivePole
  ·exact Or.inr (data.polar_exact h)
  ·left
   have hle:n.halfPole≤n.wronskianOrder - n.effectivePole:=le_of_not_gt h
@@ -75,7 +75,7 @@ private theorem horigY_of_6419 {k:TerminalSiteKind} {n:TerminalPointNumbers}
   (n.firstNumerator=0∧n.initialSource=0)∨(1≤n.firstNumerator∧n.initialSource=1):=by
  have hy:=data.originY hk
  have hg:=data.first_numerator_nonneg
- by_cases h:0 < n.firstNumerator
+ by_cases h:0<n.firstNumerator
  ·right;rw [if_pos h] at hy;exact ⟨by omega,hy⟩
  ·left;rw [if_neg h] at hy;exact ⟨by omega,hy⟩
 private theorem tsA6419_exterior_int
@@ -97,10 +97,10 @@ private theorem tsA6419_exterior_int
   (hg1c:(g1=0∧zz=0)∨(g1=0∧zz=1)∨(g1=H∧zd=0∧zz=0)∨(2*H≤g1∧zd=0∧zz=0)):
   6*(loss - k)≤9*x+2*chg+3*zz+(0):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(0) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·linarith only [hDeq,hP,hcf,hchg,hdl,hep0,hm,ho,hsc2,hsf,hwp]
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
@@ -130,7 +130,7 @@ private theorem tsA6419_exterior_int
      ·linarith only [hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hloss,hmp,ho,hp,hpb1,hpb2,hpeq,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
      ·clear * - ha hh ho hg hg1_0 hzd hP hwp hm hmcap hyy hff hsf hwr hep hdl hsc1 hsc2 hp hmp hpb1 hpb2 hcf hcr1 hpeq hdeq hloss hDeq hchg hH hg1 hzd0 hzz he2_lo
-      rcases hyy with rfl | rfl <;> rcases hep with hep | hep <;> omega
+      rcases hyy with rfl | rfl<;>rcases hep with hep | hep<;>omega
      ·linarith only [hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hloss,ho,hp,hpeq,hsf,hwr,hyd,hyy1,hzd0,hzz]
      ·linarith only [hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hloss,ho,hp,hpeq,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
@@ -167,10 +167,10 @@ private theorem tsA6419_high_int
   (hg1c:(g1=0∧zz=0)∨(g1=H∧zd=0∧zz=1)∨(2*H≤g1∧zd=0∧zz=1)):
   6*(loss - k)≤9*x+2*chg+3*zz+(0):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(0) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·linarith only [hDeq,hP,hcf,hchg,hdl,hep0,hm,ho,hsc2,hsf,hwp]
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
@@ -220,10 +220,10 @@ private theorem tsA6419_exception_int
   (hg1c:(g1=0∧zz=0)∨(g1=H∧zd=0∧zz=1)∨(2*H≤g1∧zd=0∧zz=1)):
   6*(loss - k)≤9*x+2*chg+3*zz+(0):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(0) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·linarith only [hDeq,hP,hcf,hchg,hdl,hep0,hm,ho,hsc2,hsf,hwp]
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
@@ -281,10 +281,10 @@ private theorem tsA6419_three_int
   (hg1c:(g1=0∧zz=0)∨(g1=H∧zd=0∧zz=1)∨(2*H≤g1∧zd=0∧zz=1)):
   6*(loss - k)≤9*x+2*chg+3*zz+(-36):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(-36) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
   ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
@@ -407,10 +407,10 @@ private theorem tsA6419_one_int
   (hg1c:(g1=0∧zz=0)∨(g1=H∧zd=0∧zz=1)∨(2*H≤g1∧zd=0∧zz=1)):
   6*(loss - k)≤9*x+2*chg+3*zz+(24):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(24) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
   ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
@@ -492,10 +492,10 @@ private theorem tsA6419_zero_int
   (hg1c:(g1=0∧zz=0)∨(g1=H∧zd=0∧zz=1)∨(2*H≤g1∧zd=0∧zz=1)):
   6*(loss - k)≤9*x+2*chg+3*zz+(33):=by
  suffices hgoal:6*(loss - k) - 9*x - 2*chg - 3*zz≤(33) by linarith only [hgoal]
- have hyy0:0≤yy:=by rcases hyy with h | h <;> omega
- have hyy1:yy≤1:=by rcases hyy with h | h <;> omega
- have hep0:0≤2*ep - m:=by rcases hep with h | h <;> omega
- have hep1:2*ep - m≤1:=by rcases hep with h | h <;> omega
+ have hyy0:0≤yy:=by rcases hyy with h | h<;>omega
+ have hyy1:yy≤1:=by rcases hyy with h | h<;>omega
+ have hep0:0≤2*ep - m:=by rcases hep with h | h<;>omega
+ have hep1:2*ep - m≤1:=by rcases hep with h | h<;>omega
  rcases hsc with ⟨hsc1,hsc2⟩ | ⟨hsc1,hsc2⟩
  ·linarith only [hDeq,hP,hcf,hchg,hdl,hep0,hm,ho,hsc2,hsf,hwp]
  ·rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
@@ -539,7 +539,7 @@ private theorem tsA_place_row {k:TerminalSiteKind} {n:TerminalPointNumbers}
    rcases data.second_source_simple with hz | hz
    ·exact Or.inl ⟨h0',hz⟩
    ·exact Or.inr (Or.inl ⟨h0',hz⟩)
-  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h <;> omega
+  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h<;>omega
    have hzz:=data.exteriorY1 hk (by omega)
    rcases g1HOr2H with hle | hge
    ·exact Or.inr (Or.inr (Or.inl ⟨by omega,hzd,hzz⟩))
@@ -554,7 +554,7 @@ private theorem tsA_place_row {k:TerminalSiteKind} {n:TerminalPointNumbers}
   rcases g1ZeroOrH with h0 | h1
   ·have h0':n.secondNumerator=0:=by omega
    rw [h0'] at hzz;simp at hzz;exact Or.inl ⟨h0',hzz⟩
-  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h <;> omega
+  ·have hzd:n.secondDenominator=0:=by rcases data.coprime_second with h | h<;>omega
    rw [ite_eq_left (by omega)] at hzz
    rcases g1HOr2H with hle | hge
    ·exact Or.inr (Or.inl ⟨by omega,hzd,hzz⟩)
@@ -695,7 +695,7 @@ theorem terminalTsABonus6419_sum (D:KerD45Data) (cap: ∀ i,D.k i≤3) (s:Finset
   (hz:terminalMarkedSites (fun i=> D.k i=0) ⊆ s):
   (∑ x∈s,terminalTsABonus6419 D x) = -36*(D.n3:ℤ)+24*(D.n1:ℤ)+33*(D.n0:ℤ):=by
  unfold terminalTsABonus6419
- simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
+ simp only [Finset.sum_add_distrib,← Finset.mul_sum]
  rw [sum_three_credit D cap s ht,sum_terminalSiteCredit _ _ ho,sum_terminalSiteCredit _ _ hz,
   one_card_6419,zero_card_6419]
 theorem site_tsABonus6419 {D:KerD45Data} {z:L} {k:TerminalSiteKind}
@@ -760,7 +760,7 @@ private theorem native_terminal_tsA_place_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -771,7 +771,7 @@ private theorem native_terminal_tsA_place_6430
  obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D cap x
  obtain ⟨m,pr⟩:=data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
  have un:=native_shifted_quotient_nonzero s p0 q r q2 r2
- rw [terminalCost_order s p q r un data.det_ne, ← site_tsABonus6419 atSite]
+ rw [terminalCost_order s p q r un data.det_ne,← site_tsABonus6419 atSite]
  have nativeCharge:=terminal_power_order 3 J Jn x
  dsimp only at nativeCharge
  rw [← gPow] at nativeCharge
@@ -795,7 +795,7 @@ theorem native_terminal_tsA_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -826,7 +826,7 @@ theorem native_terminal_tsA_global_6430
     3*ord x (ext y)+terminalTsABonus6419 D x:=
   native_terminal_tsA_place_6430 data p0 bn qn p2 q2 r2 Tn norm width cap primitive J Jn gPow x
  have hsum:=Finset.sum_le_sum hpt
- simp only [Finset.sum_add_distrib, ← Finset.mul_sum,terminal_sum_degree (ext u) places hu,
+ simp only [Finset.sum_add_distrib,← Finset.mul_sum,terminal_sum_degree (ext u) places hu,
   terminal_sum_degree (ext v) places hv,terminal_sum_degree (ext y) places hy,marker] at hsum
  have uN:u≠0:=inv_ne_zero (mul_ne_zero (native_shifted_quotient_nonzero s p0 q r q2 r2) data.det_ne)
  rw [spatialDegree_extend _ _ uN,spatialDegree_extend _ _ data.den_ne,
@@ -856,7 +856,7 @@ private theorem native_terminal_loss_E_place_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -902,7 +902,7 @@ private theorem native_terminal_loss_E_place_6430
  dsimp only at nativeCharge
  rw [←gPow] at nativeCharge
  have hH:(16:ℤ)≤((2^j:ℕ):ℤ):=by
-  have base:16≤(2^j:ℕ):=Nat.pow_le_pow_right (by decide:0 < (2:ℕ)) level
+  have base:16≤(2^j:ℕ):=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) level
   exact_mod_cast base
  have h:=pr.loss_E_6410 (ord x ratio) ((2^j:ℕ):ℤ) (terminalDerivativeCharge j J x)
   hH ordR nativeCharge.2.2.2.1 nativeCharge.2.2.2.2.1 nativeCharge.2.2.2.2.2.1
@@ -919,7 +919,7 @@ theorem native_terminal_lossE_global_6430
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1) < 480221)
+  (width:D.W_F+1 - 5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -965,7 +965,7 @@ theorem native_terminal_lossE_global_6430
    unfold terminalDerivativeCharge;rw [extended_polynomial_order];ring
   linarith only [h,hc]
  have hsum:=Finset.sum_le_sum hpt
- simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib, ← Finset.mul_sum,
+ simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
   terminal_sum_degree (ext g) places hg,terminal_sum_degree (ext R) places hr,
   terminal_sum_degree (ext kd) places hk,terminal_sum_degree (ext v) places hv,
   terminal_sum_degree (ext y) places hy,marker] at hsum
@@ -995,4 +995,3 @@ theorem native_terminal_lossE_global_6430
  have hn1:terminalCoordinates A B r 5=(D.n1:ℚ):=rfl
  have hn3:terminalCoordinates A B r 6=(D.n3:ℚ):=rfl
  linarith only [hb,hG,V,YD,M,hR,hK,hn0,hn1,hn3]
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -252,7 +252,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -295,7 +295,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rw [map_mul,ord_mul x ((_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr A.gamma_ne)))
    ((_root_.map_ne_zero ext).mpr (nz _ data.cross_ne)),extended_constant_order,zero_add]
   exact pol _
- have third0:0≤ alphaThreeCredit D x:=by unfold alphaThreeCredit;split <;> decide
+ have third0:0≤ alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>decide
  have kLower:2*n.halfPole-2*kind.lowAllowance≤ n.determinant:=by
   have hh:=le_drop_credit _ _ _ _ third0 kC
   rw [allow] at hh
@@ -472,7 +472,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  ·intro h knd
   rw [h,mul_one] at ordRes
   rw [←ordRes]
-  rcases knd with hh|hh|hh <;> subst kind
+  rcases knd with hh|hh|hh<;>subst kind
   ·cases atSite with
    | high j jx two reg=>
     have t:=terminal_resultant_lower (D:=D) j x jx
@@ -516,5 +516,3 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
    change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
    rw [tc] at mθ
    linarith only [mθ]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-end

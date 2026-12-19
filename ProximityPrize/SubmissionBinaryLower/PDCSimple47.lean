@@ -152,5 +152,3 @@ theorem simpleC47 (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:
   have pr:PayC47 (5) (1) (6) (14) (13) (12) (56):=by unfold PayC47;decide
   have h:=pay (near b (by omega)) pr
   omega
-end
-end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

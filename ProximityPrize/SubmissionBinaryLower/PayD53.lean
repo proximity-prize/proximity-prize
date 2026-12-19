@@ -18,14 +18,14 @@ local notation (priority := high) "X" => Polynomial.X
 set_option maxHeartbeats 1100000
 private theorem cancel53 {x:L} {a b v u:L[X]} {o:ℤ}
   (nz:a*v+b*u≠0) (le:((a*v+b*u).rootMultiplicity x:ℤ)≤o)
-  (high:o+2≤b.rootMultiplicity x) : v≠0 ∧ (a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:= by
+  (high:o+2≤b.rootMultiplicity x):v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:= by
  let n:ℕ:=(o+1).toNat
- have small:¬ (X-C x)^n ∣ a*v+b*u := by
+ have small:¬ (X-C x)^n∣a*v+b*u:=by
   intro h
   have h':= (le_rootMultiplicity_iff nz).mpr h
   unfold n at h'
   omega
- have h:¬ (X-C x)^n ∣ a*v := fun d=>small (dvd_add d (dvd_mul_of_dvd_left
+ have h:¬ (X-C x)^n∣a*v:=fun d=>small (dvd_add d (dvd_mul_of_dvd_left
   ((pow_dvd_pow _ (show n≤b.rootMultiplicity x by unfold n; omega)).trans (pow_rootMultiplicity_dvd b x)) _))
  have av:a*v≠0:=fun z=>h (by rw [z];exact dvd_zero _)
  have hv:v≠0:=right_ne_zero_of_mul av
@@ -35,7 +35,7 @@ private theorem cancel53 {x:L} {a b v u:L[X]} {o:ℤ}
  exact ⟨hv,by omega⟩
 private theorem shift53 {s:FractionRing L[X]} {x:L} {c:K} {w:ℤ}
   (pos:0<w) (nz:s+ext (planeMap (C c))≠0)
-  (le:ord x (s+ext (planeMap (C c)))≤ -w): s≠0 ∧ ord x s≤ -w := by
+  (le:ord x (s+ext (planeMap (C c)))≤ -w): s≠0∧ord x s≤ -w:=by
  by_cases h:ext (planeMap (C c))=0
  ·rw [h,add_zero] at nz le
   exact ⟨nz,le⟩
@@ -46,9 +46,9 @@ private theorem shift53 {s:FractionRing L[X]} {x:L} {c:K} {w:ℤ}
 private theorem wronsk53 {D:KerD45Data} {s:KerD45Syzygy D} {q:K[X]}
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   {x:L} {w r:ℤ} (qnOrd:ord x (ext (planeMap q))=r)
-  (low:ext (planeValue s)≠0 ∧ ord x (ext (planeValue s))≤ -w)
+  (low:ext (planeValue s)≠0∧ord x (ext (planeValue s))≤ -w)
   (high:2*r-w+2≤(((D.gj 1).map jK).rootMultiplicity x:ℤ)) :
-  (D.f0.coeff 2).map jK≠0 ∧ (((D.gj 2).map jK).rootMultiplicity x:ℤ)+
+  (D.f0.coeff 2).map jK≠0∧(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
   ((D.f0.coeff 2).map jK).rootMultiplicity x≤2*r-w:= by
  have qq:ext (planeMap q)≠0:=(_root_.map_ne_zero ext).mpr
   ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr qn)
@@ -78,13 +78,13 @@ private theorem order53 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (up:2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection)
   (fe:n.finalSource=0) {m:ℤ}
   (uC:n.shiftedLoss≤max 0 (2*m-n.wronskianOrder)+2*kind.lowAllowance) :
-  kind.isNode=0 ∧ kind.lowAllowance=0 ∧ n.wronskianOrder=2*n.terminalDenominator+n.finalSource ∧
-  0<n.secondNumerator-n.firstDirection ∧ n.secondNumerator-n.firstDirection≤m := by
+  kind.isNode=0∧kind.lowAllowance=0∧n.wronskianOrder=2*n.terminalDenominator+n.finalSource ∧
+  0<n.secondNumerator-n.firstDirection∧n.secondNumerator-n.firstDirection≤m:=by
  have shape:=plainShape52 pr
- have nn:kind.isNode=0 ∧ kind.lowAllowance=0:= by
+ have nn:kind.isNode=0∧kind.lowAllowance=0:= by
   have o:=pr.originY1
   rw [ite_eq_left gp] at o
-  cases kind <;> simp [TerminalSiteKind.isNode, TerminalSiteKind.lowAllowance,fe] at o ⊢
+  cases kind<;>simp [TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance,fe] at o ⊢
  have pg:n.crossPolynomial<n.secondNumerator:=by
   by_contra! ge
   have lo:=(shape.atFar gp ge).2
@@ -99,12 +99,12 @@ private theorem order53 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  omega
 private theorem directCost53 {x:L} {R:ℕ} {a b v:L[X]} {o:ℤ}
   (bn:b≠0) (big:34≤R)
-  (pay:o+2≤(b.rootMultiplicity x:ℤ)→v≠0 ∧ (a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o):
+  (pay:o+2≤(b.rootMultiplicity x:ℤ)→v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o):
   5*(R:ℤ)-104-20*o-10*a.rootMultiplicity x≤
    3*(max (guarded51 x a b R 34 0) (creditD53 x R a b v):ℕ):= by
  by_cases hi:o+2≤(b.rootMultiplicity x:ℤ)
  ·obtain ⟨vn,lo⟩:=pay hi
-  have ok:25≤R ∧ v≠0 ∧ v.rootMultiplicity x+2≤b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
+  have ok:25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
   rw [creditD53,ite_eq_left ok]
   omega
  simp only [guarded51,cash51,profit51,ite_eq_left big,ite_eq_right bn,extra51]
@@ -124,7 +124,7 @@ theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<480221)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -149,7 +149,7 @@ theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
  have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
    4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
  have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
- rw [nn, extended_polynomial_order] at me'
+ rw [nn,extended_polynomial_order] at me'
  rw [extended_polynomial_order,extended_polynomial_order] at ro
  rw [extended_polynomial_order] at aa hc hp
  have rn:((D.ResY.map jK).rootMultiplicity x:ℤ)=xR:=by
@@ -168,7 +168,6 @@ theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
  have mn0:=Int.ofNat_eq_zero.mp me'
  have cn0:=Int.ofNat_eq_zero.mp hc
  have pn0:=Int.ofNat_eq_zero.mp hp
- simpa only [refund49,allow,ii,mn0,cn0,pn0,Int.toNat_zero,mul_zero,add_zero,
-  and_self,ite_true] using rs
-end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+ simp only [refund49,allow,ii,mn0,cn0,pn0,Int.toNat_zero,mul_zero,add_zero,and_self,ite_true]
+ exact rs.trans (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr
+   (max_le_max le_rfl (le_max_left _ _))) (by decide))

@@ -52,7 +52,7 @@ theorem net_count_le (s q d μ e:ℕ) (hμ:μ≤s) (he:q*s+d≤e):
  have hn:(0:ℤ)≤6*(d:ℤ)*s*μ+3*d*μ +
    (μ:ℤ)*(μ - 1)*(3*(e+1)+q*(μ+1)):=by positivity
  apply le_of_sub_nonneg
- convert hn using 1 <;> unfold netUpper6 <;> ring
+ convert hn using 1<;>unfold netUpper6<;>ring
 end P64C6Counts
 end ProximityPrize.SubmissionBinaryLower
 end
@@ -71,11 +71,11 @@ local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 theorem exists_auxiliary (R:Tri) (hR:R≠0) (D W q e h d:ℕ)
   (hRw:WtLE 0 q 1 d R) (hde:d≤e)
   (x:ι→F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (s:ι→ℕ)
-  (hdim:(∑ i,(conditions (s i) q e).card) < (auxiliary D W q e h).card +
+  (hdim:(∑ i,(conditions (s i) q e).card)<(auxiliary D W q e h).card +
    ∑ i,(conditions (s i - lineOrd R (x i) (y i)) q (e - d)).card):
   ∃ (H:Tri) (G:ι→Tri),H≠0 ∧
-   P64Caps.Weighted.weightedSupportDegree H D≤W∧H.natDegree < h ∧
-   WtLE 0 q 1 e H ∧ ∀ i,OrdGE (H+R*G i) (x i) (y i) (s i):=by
+   P64Caps.Weighted.weightedSupportDegree H D≤W∧H.natDegree<h ∧
+   WtLE 0 q 1 e H∧∀ i,OrdGE (H+R*G i) (x i) (y i) (s i):=by
  classical
  let C:ι→Finset (ℕ × ℕ × ℕ):=fun i=>
   conditions (s i - lineOrd R (x i) (y i)) q (e - d)
@@ -175,16 +175,16 @@ variable [Fintype ι]
 theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
   (D w W q e d m:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R) (hde:d≤e)
   (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (s:ι→ℕ)
-  (hdim:(∑ i,(conditions (s i) q e).card) < (auxiliary D W q e R.natDegree).card +
+  (hdim:(∑ i,(conditions (s i) q e).card)<(auxiliary D W q e R.natDegree).card +
    ∑ i,(conditions (s i - lineOrd R (ω i) (y i)) q (e - d)).card)
   (S:Finset F) (P:F→F[X]) (A:F→Finset ι) (r:F→ℕ)
   (hP: ∀ z∈S,(P z).natDegree≤D)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
   (hr: ∀ z∈S,r z≤m+1)
-  (hμ: ∀ z∈S, ∀ i∈A z,1≤lineOrd R (ω i) (y i))
-  (hmatch: ∀ z∈S, ∀ i∈A z,(P z).eval (ω i)=(y i).eval z)
-  (hb: ∀ z∈S, ∀ ρ < r z,
+  (hμ: ∀ z∈S,∀ i∈A z,1≤lineOrd R (ω i) (y i))
+  (hmatch: ∀ z∈S,∀ i∈A z,(P z).eval (ω i)=(y i).eval z)
+  (hb: ∀ z∈S,∀ ρ < r z,
    2*(ρ:ℤ)*((w:ℤ) - D - ∑ i∈A z,((lineOrd R (ω i) (y i) - 1:ℕ):ℤ)) <
     (∑ i∈A z,(s i:ℤ)) - W):
   ∑ z∈S,r z≤(R.natDegree - 1)*d+R.natDegree*e:=by
@@ -214,7 +214,7 @@ variable {F ι:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
-  (hH:H≠0) (hsmall:H.natDegree < R.natDegree)
+  (hH:H≠0) (hsmall:H.natDegree<R.natDegree)
   (D w W d e m s:ℕ) (hRw:wd R D≤w) (hHw:wd H D≤W)
   (hRdeg: ∀ j a,((R.coeff j).coeff a).natDegree≤d)
   (hHdeg: ∀ j a,((H.coeff j).coeff a).natDegree≤e)
@@ -225,12 +225,12 @@ theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
   (hr: ∀ z∈S,r z≤m+1)
-  (hμ: ∀ z∈S, ∀ j∈A z,1≤μ j)
-  (hRord: ∀ z∈S, ∀ j∈A z,OrdGE R (ω j) (y j) (μ j))
-  (hmatch: ∀ z∈S, ∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
+  (hμ: ∀ z∈S,∀ j∈A z,1≤μ j)
+  (hRord: ∀ z∈S,∀ j∈A z,OrdGE R (ω j) (y j) (μ j))
+  (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hmiss: ∀ z∈S,(P z).eval (ω i)≠(y i).eval z)
-  (hb: ∀ z∈S, ∀ ρ < r z,
-   2*(ρ:ℤ)*((w:ℤ) - D - ∑ j∈A z,((μ j - 1:ℕ):ℤ)) < (s:ℤ) - W):
+  (hb: ∀ z∈S,∀ ρ < r z,
+   2*(ρ:ℤ)*((w:ℤ) - D - ∑ j∈A z,((μ j - 1:ℕ):ℤ))<(s:ℤ) - W):
   ∑ z∈S,r z≤H.natDegree*d+R.natDegree*e:=by
  classical
  apply sum_theta_orders_le R H hirr hH hsmall d e hRdeg hHdeg S P r m hcurve hderiv hr
@@ -258,7 +258,7 @@ theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
    intro j hj
    have hji:j≠i:=fun he=> hi (he ▸ hj)
    simp [orders,hji]
-  rw [he, ← Finset.mul_sum]
+  rw [he,← Finset.mul_sum]
   simp only [orders,if_true]
   have hh:=hb z hz ρ hρ
   nlinarith
@@ -292,7 +292,7 @@ theorem net_count_le_all (s q d μ e:ℕ) (he:q*s+d≤e):
  have hp:(0:ℤ)≤((μ:ℤ) - s) *
    (6*s*e+3*d*(μ+s)+3*q*s*μ+6*s):=
   mul_nonneg (sub_nonneg.mpr (by exact_mod_cast hsm)) (by positivity)
- convert hp using 1 <;> unfold netUpper6 <;> ring
+ convert hp using 1<;>unfold netUpper6<;>ring
 def quadraticCost (q d E σ μ:ℕ):ℤ:=
  6*μ*σ*E+3*((d:ℤ) - q*μ)*σ^2
 def linearCost (q d σ μ:ℕ):ℕ:=
@@ -305,30 +305,30 @@ theorem netUpper6_scaled (T q d E σ μ:ℕ):
  push_cast
  ring
 /-- An integral positive leading gap dominates every fixed linear and constant cost. -/
-theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A < L):
-  ∃ T:ℕ,T₀≤T∧0 < T ∧
-   (T:ℤ)^2*A+T*B+C < (T:ℤ)^2*L:=by
+theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A<L):
+  ∃ T:ℕ,T₀≤T∧0<T ∧
+   (T:ℤ)^2*A+T*B+C<(T:ℤ)^2*L:=by
  let T:=T₀+B+C+1
- have hT:(0:ℤ) < T:=by dsimp [T];positivity
- have hBC:(B:ℤ)+C < T:=by dsimp [T];push_cast;omega
+ have hT:(0:ℤ)<T:=by dsimp [T];positivity
+ have hBC:(B:ℤ)+C<T:=by dsimp [T];push_cast;omega
  have hC:(C:ℤ)≤T*C:=by
   have hone:(1:ℤ)≤T:=by omega
   simpa using mul_le_mul_of_nonneg_right hone (Nat.cast_nonneg C)
- have hlower:(T:ℤ)*B+C < T^2:=by
+ have hlower:(T:ℤ)*B+C<T^2:=by
   have hm:=mul_lt_mul_of_pos_left hBC hT
   nlinarith
  have hlead:A+1≤(L:ℤ):=by omega
  refine ⟨T,by dsimp [T];omega,by dsimp [T];omega, ?_⟩
  calc
-  (T:ℤ)^2*A+T*B+C < T^2*A+T^2:=by linarith
+  (T:ℤ)^2*A+T*B+C<T^2*A+T^2:=by linarith
   _=T^2*(A+1):=by ring
   _≤T^2*L:=mul_le_mul_of_nonneg_left hlead (sq_nonneg _)
 /-- A positive leading dimension surplus gives arbitrarily large valid integral scales. -/
 theorem exists_dimension_scale {ι:Type*} [Fintype ι]
-  (D q d h U E T₀:ℕ) (σ μ:ι→ℕ) (hU:0 < U) (hE:0 < E)
-  (hσ: ∀ i,q*σ i < E)
-  (hlead:(∑ i,quadraticCost q d E (σ i) (μ i)) < 6*(h:ℤ)*U*E):
-  ∃ T:ℕ,T₀≤T∧0 < T∧d≤T*E ∧
+  (D q d h U E T₀:ℕ) (σ μ:ι→ℕ) (hU:0<U) (hE:0<E)
+  (hσ: ∀ i,q*σ i<E)
+  (hlead:(∑ i,quadraticCost q d E (σ i) (μ i))<6*(h:ℤ)*U*E):
+  ∃ T:ℕ,T₀≤T∧0<T∧d≤T*E ∧
    (∑ i,(conditions (T*σ i) q (T*E)).card) <
     (auxiliary D (T*U) q (T*E) h).card +
      ∑ i,(conditions (T*σ i - μ i) q (T*E - d)).card:=by
@@ -338,7 +338,7 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
  let B:ℕ:= ∑ i,linearCost q d (σ i) (μ i)
  let C:ℕ:= ∑ i,constantCost d (μ i)
  let K:ℕ:=6*h*h*(D*E+q*U)
- have hAL:A < (L:ℤ):=by simpa [A,L] using hlead
+ have hAL:A<(L:ℤ):=by simpa [A,L] using hlead
  obtain ⟨T,hT,hTpos,hgap⟩:=exists_large_scale A L (B+K) C
   (T₀+h*D+q*h+d+1) hAL
  have hTU:h*D≤T*U:=by
@@ -358,7 +358,7 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
    _≤T*E:=Nat.mul_le_mul_left T (Nat.succ_le_of_lt (hσ i))
  have hsum:(∑ i,netUpper6 (T*σ i) q d (μ i) (T*E)) =
    (T:ℤ)^2*A+T*B+C:=by
-  simp only [netUpper6_scaled,Finset.sum_add_distrib, ← Finset.mul_sum,A,B,C,
+  simp only [netUpper6_scaled,Finset.sum_add_distrib,← Finset.mul_sum,A,B,C,
    Nat.cast_sum]
  have hrect:6*(h:ℤ)*(T*U - h*D:ℕ)*(T*E - q*h:ℕ) =
    (T:ℤ)^2*L - T*K+6*q*(h:ℤ)^3*D:=by
@@ -375,7 +375,7 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
  refine ⟨T,by omega,hTpos,hde, ?_⟩
  have hn:=Finset.sum_le_sum fun i (_:i∈(Finset.univ:Finset ι))=>
   net_count_le_all (T*σ i) q d (μ i) (T*E) (he i)
- simp only [Finset.sum_sub_distrib, ← Finset.mul_sum] at hn
+ simp only [Finset.sum_sub_distrib,← Finset.mul_sum] at hn
  have hl:(h:ℤ)*(T*U - h*D:ℕ)*(T*E - q*h:ℕ) ≤
    (auxiliary D (T*U) q (T*E) h).card:=by
   exact_mod_cast auxiliary_lower D (T*U) q (T*E) h
@@ -397,15 +397,15 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Bessel
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Finite P64C6Scale
  BCHKSSubstitutionVanish
-lemma scaled_forcing (n b:ℤ) (C T a ρ:ℕ) (hn:0≤n) (hb:0 < b)
-  (hC:0 < C) (hT:0 < T) (ha:2*(a:ℤ)*n≤C*b) (hρ:ρ < T*a):
-  2*(ρ:ℤ)*n < T*C*b:=by
+lemma scaled_forcing (n b:ℤ) (C T a ρ:ℕ) (hn:0≤n) (hb:0<b)
+  (hC:0<C) (hT:0<T) (ha:2*(a:ℤ)*n≤C*b) (hρ:ρ<T*a):
+  2*(ρ:ℤ)*n<T*C*b:=by
  by_cases hn0:n=0
  ·rw [hn0,mul_zero]
   positivity
- have hn':0 < n:=by omega
- have hρ':(ρ:ℤ) < T*a:=by exact_mod_cast hρ
- have hm:=mul_lt_mul_of_pos_right hρ' (show 0 < 2*n by positivity)
+ have hn':0<n:=by omega
+ have hρ':(ρ:ℤ)<T*a:=by exact_mod_cast hρ
+ have hm:=mul_lt_mul_of_pos_right hρ' (show 0<2*n by positivity)
  have hl:=mul_le_mul_of_nonneg_left ha (Nat.cast_nonneg T)
  nlinarith
 variable {F ι:Type*} [Field F] [Fintype ι]
@@ -419,22 +419,22 @@ def bias (σ:ι→ℕ) (A:Finset ι) (U:ℕ):ℤ:=(∑ i∈A,(σ i:ℤ)) - U
 theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
   (D w q d U E C:ℕ) (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
   (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (σ:ι→ℕ)
-  (hU:0 < U) (hE:0 < E) (hC:0 < C) (hσ: ∀ i,q*σ i < E)
+  (hU:0<U) (hE:0<E) (hC:0<C) (hσ: ∀ i,q*σ i<E)
   (hlead:(∑ i,quadraticCost q d E (σ i) (lineOrd R (ω i) (y i))) <
    6*(R.natDegree:ℤ)*U*E)
   (S:Finset F) (P:F→F[X]) (A:F→Finset ι) (a:F→ℕ)
   (hP: ∀ z∈S,(P z).natDegree≤D)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
-  (hμ: ∀ z∈S, ∀ i∈A z,1≤lineOrd R (ω i) (y i))
-  (hmatch: ∀ z∈S, ∀ i∈A z,(P z).eval (ω i)=(y i).eval z)
-  (hb: ∀ z∈S,0 < bias σ (A z) U)
+  (hμ: ∀ z∈S,∀ i∈A z,1≤lineOrd R (ω i) (y i))
+  (hmatch: ∀ z∈S,∀ i∈A z,(P z).eval (ω i)=(y i).eval z)
+  (hb: ∀ z∈S,0<bias σ (A z) U)
   (hslope: ∀ z∈S,2*(a z:ℤ)*normalDefect R ω y (A z) w D ≤
    C*bias σ (A z) U):
   ∑ z∈S,a z≤R.natDegree*C*E:=by
  classical
  let μ:ι→ℕ:=fun i=> lineOrd R (ω i) (y i)
- have hqC: ∀ i,q*(C*σ i) < C*E:=by
+ have hqC: ∀ i,q*(C*σ i)<C*E:=by
   intro i
   simpa [Nat.mul_left_comm] using Nat.mul_lt_mul_of_pos_left (hσ i) hC
  have hscaled:(∑ i,quadraticCost q d (C*E) (C*σ i) (μ i)) <
@@ -445,9 +445,9 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
    unfold quadraticCost
    push_cast
    ring
-  rw [Finset.sum_congr rfl (fun i _=> heq i), ← Finset.mul_sum]
-  have hh:=mul_lt_mul_of_pos_left hlead (show 0 < (C:ℤ)^2 by positivity)
-  convert hh using 1 <;> push_cast <;> ring
+  rw [Finset.sum_congr rfl (fun i _=> heq i),← Finset.mul_sum]
+  have hh:=mul_lt_mul_of_pos_left hlead (show 0<(C:ℤ)^2 by positivity)
+  convert hh using 1<;>push_cast<;>ring
  let B:=(R.natDegree - 1)*d
  obtain ⟨T,hTB,hT,hde,hdim⟩:=exists_dimension_scale D q d R.natDegree
   (C*U) (C*E) (B+1) (fun i=> C*σ i) μ
@@ -475,7 +475,7 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
  ·have heq:(∑ i∈A z,((T*(C*σ i):ℕ):ℤ)) - (T*(C*U):ℕ) =
     (T:ℤ)*C*bias σ (A z) U:=by
    unfold bias
-   simp only [Nat.cast_mul, ← Finset.mul_sum]
+   simp only [Nat.cast_mul,← Finset.mul_sum]
    ring
   rw [heq]
   exact scaled_forcing (normalDefect R ω y (A z) w D) (bias σ (A z) U)
@@ -536,7 +536,7 @@ theorem exists_slice (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
  have hQ:Q≠0:=by
   rw [heq]
   exact comp_X_add_C_ne_zero_iff.mpr (evalXAt_ne_zero_of_irreducible hirr hh x)
- have hd:Polynomial.X^Q.natTrailingDegree ∣ Q:=
+ have hd:Polynomial.X^Q.natTrailingDegree∣Q:=
   Polynomial.X_pow_dvd_iff.mpr (fun _ hj=> Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hj)
  obtain ⟨R'',hR''⟩:=hd
  refine ⟨Q.natTrailingDegree,R'', ?_,hR'', ?_⟩
@@ -558,23 +558,23 @@ case. Each side costs at most `5*C*h^2*d` after clearing `2*N` denominators.
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7Parameters
 def positiveParameter (h q d μ:ℕ):ℕ:=2*h*d/(h - μ)+2*q*h+1
-lemma positive_above (h q d μ:ℕ) (hμ:μ < h):
-  2*h*d < (h - μ)*positiveParameter h q d μ:=by
+lemma positive_above (h q d μ:ℕ) (hμ:μ<h):
+  2*h*d<(h - μ)*positiveParameter h q d μ:=by
  have hh:=Nat.lt_mul_div_succ (2*h*d) (Nat.sub_pos_of_lt hμ)
  exact hh.trans_le (Nat.mul_le_mul_left _ (by unfold positiveParameter;omega))
-lemma positive_weight (h q d μ:ℕ):q*(2*h) < positiveParameter h q d μ:=by
+lemma positive_weight (h q d μ:ℕ):q*(2*h)<positiveParameter h q d μ:=by
  calc
   q*(2*h)=2*q*h:=by ring
   _≤2*h*d/(h - μ)+2*q*h:=Nat.le_add_left _ _
-  _ < positiveParameter h q d μ:=Nat.lt_succ_self _
-theorem positive_leading (h q d μ:ℕ) (hh:0 < h) (hμ:μ < h):
+  _<positiveParameter h q d μ:=Nat.lt_succ_self _
+theorem positive_leading (h q d μ:ℕ) (hh:0<h) (hμ:μ<h):
   P64C6Scale.quadraticCost q d (positiveParameter h q d μ) (2*h) μ <
    6*(h:ℤ)*(h+μ)*positiveParameter h q d μ:=by
- have he:2*(h:ℤ)*d < ((h:ℤ) - μ)*positiveParameter h q d μ:=by
+ have he:2*(h:ℤ)*d<((h:ℤ) - μ)*positiveParameter h q d μ:=by
   have hn:=positive_above h q d μ hμ
   zify [hμ.le] at hn
   exact hn
- have hm:=mul_lt_mul_of_pos_left he (show 0 < 6*(h:ℤ) by positivity)
+ have hm:=mul_lt_mul_of_pos_left he (show 0<6*(h:ℤ) by positivity)
  unfold P64C6Scale.quadraticCost
  push_cast
  have hp:(0:ℤ)≤12*h^2*q*μ:=by positivity
@@ -604,15 +604,15 @@ variable {F ι:Type*} [Field F] [Fintype ι]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 theorem matched_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
-  (D w q d C:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d) (hC:0 < C)
+  (D w q d C:ℕ) (hd:1≤d) (hqh:q*R.natDegree≤d) (hC:0<C)
   (hRw:wd R D≤w) (hRyz:WtLE 0 q 1 d R)
   (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ j,(y j).natDegree≤q) (i:ι)
   (S:Finset F) (P:F→F[X]) (A:F→Finset ι) (τ:F→ℕ)
   (hP: ∀ z∈S,(P z).natDegree≤D)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
-  (hμ: ∀ z∈S, ∀ j∈A z,1≤lineOrd R (ω j) (y j))
-  (hmatch: ∀ z∈S, ∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
+  (hμ: ∀ z∈S,∀ j∈A z,1≤lineOrd R (ω j) (y j))
+  (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hi: ∀ z∈S,i∈A z)
   (hτ: ∀ z∈S,2*(τ z:ℤ)*normalDefect R ω y (A z) w D≤C):
   ∑ z∈S,τ z*(R.natDegree - lineOrd R (ω i) (y i))^2 ≤
@@ -624,11 +624,11 @@ theorem matched_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
  have hμh:μ≤h:=lineOrd_le_natDegree_of_irreducible hirr hh (ω i) (y i)
  by_cases hfull:μ=h
  ·simp [hfull]
- have hμlt:μ < h:=by omega
+ have hμlt:μ<h:=by omega
  let σ:ι→ℕ:=fun j=> if j=i then 2*h else 0
  let U:=h+μ
  let E:=positiveParameter h q d μ
- have hσ: ∀ j,q*σ j < E:=by
+ have hσ: ∀ j,q*σ j<E:=by
   intro j
   by_cases hj:j=i
   ·simpa [σ,hj] using positive_weight h q d μ
@@ -641,7 +641,7 @@ theorem matched_bound (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
    have ht: ∀ j,P64C6Scale.quadraticCost q d E (σ j) (lineOrd R (ω j) (y j)) =
      if j=i then P64C6Scale.quadraticCost q d E (2*h) μ else 0:=by
     intro j
-    by_cases hj:j=i <;> simp [σ,hj,μ,P64C6Scale.quadraticCost]
+    by_cases hj:j=i<;>simp [σ,hj,μ,P64C6Scale.quadraticCost]
    simp_rw [ht]
    simp
   rw [he]
@@ -700,8 +700,8 @@ theorem positive_defect (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   (hcurve:triEval R z P=0) (hderiv:derivativeAlong R P z≠0)
   (hμ: ∀ j∈A,1≤lineOrd R (ω j) (y j))
   (hmatch: ∀ j∈A,P.eval (ω j)=(y j).eval z)
-  (i:ι) (hi:i∈A) (hnotfull:lineOrd R (ω i) (y i) < R.natDegree):
-  0 < normalDefect R ω y A w D:=by
+  (i:ι) (hi:i∈A) (hnotfull:lineOrd R (ω i) (y i)<R.natDegree):
+  0<normalDefect R ω y A w D:=by
  classical
  by_contra hn
  have hn':normalDefect R ω y A w D≤0:=le_of_not_gt hn
@@ -747,7 +747,7 @@ theorem mass_identity (h:ℕ) (μ:ι→ℕ) (A:Finset ι) (hμ: ∀ i,μ i≤h):
   ·simp [hi]
  simp only [mass,Nat.cast_sum,ht,Finset.sum_add_distrib,Finset.sum_ite_mem,
   Finset.univ_inter,Finset.sum_const_zero,add_zero,Finset.sum_sub_distrib,
-  Finset.sum_const,nsmul_eq_mul, ← Finset.mul_sum]
+  Finset.sum_const,nsmul_eq_mul,← Finset.mul_sum]
  ring
 theorem defect_identity (μ:ι→ℕ) (A:Finset ι) (w D:ℕ)
   (hμ: ∀ i∈A,1≤μ i):
@@ -791,22 +791,22 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Uniform
 open P64C6Scale
 def parameter (h q Q β:ℕ):ℕ:=8*h*Q/β+4*q*h+1
-lemma parameter_pos (h q Q β:ℕ):0 < parameter h q Q β:=by
+lemma parameter_pos (h q Q β:ℕ):0<parameter h q Q β:=by
  exact Nat.succ_pos _
-lemma parameter_weight (h q Q β:ℕ):q*(4*h) < parameter h q Q β:=by
+lemma parameter_weight (h q Q β:ℕ):q*(4*h)<parameter h q Q β:=by
  calc
   q*(4*h)=4*q*h:=by ring
   _≤8*h*Q/β+4*q*h:=Nat.le_add_left _ _
-  _ < parameter h q Q β:=Nat.lt_succ_self _
-lemma parameter_above (h q Q β:ℕ) (hβ:0 < β):8*h*Q < β*parameter h q Q β:=by
+  _<parameter h q Q β:=Nat.lt_succ_self _
+lemma parameter_above (h q Q β:ℕ) (hβ:0<β):8*h*Q<β*parameter h q Q β:=by
  have hm:=Nat.mod_lt (8*h*Q) hβ
  calc
   8*h*Q=β*(8*h*Q/β)+(8*h*Q) % β:=(Nat.div_add_mod _ _).symm
-  _ < β*(8*h*Q/β)+β:=Nat.add_lt_add_left hm _
+  _<β*(8*h*Q/β)+β:=Nat.add_lt_add_left hm _
   _=β*(8*h*Q/β+1):=by ring
   _≤β*parameter h q Q β:=Nat.mul_le_mul_left β (by unfold parameter;omega)
 theorem leading_positive {ι:Type*} [Fintype ι] (h q d Q β:ℕ) (μ:ι→ℕ)
-  (hh:0 < h) (hβ:0 < β)
+  (hh:0<h) (hβ:0<β)
   (hQ:(Q:ℤ) = ∑ i,((d:ℤ) - q*μ i)):
   (∑ i,quadraticCost q d (parameter h q Q β) (4*h) (μ i)) <
    6*(h:ℤ)*(4*(∑ i,μ i)+β)*parameter h q Q β:=by
@@ -817,11 +817,11 @@ theorem leading_positive {ι:Type*} [Fintype ι] (h q d Q β:ℕ) (μ:ι→ℕ)
   unfold quadraticCost
   push_cast
   ring
- change (∑ i,quadraticCost q d E (4*h) (μ i)) < _
+ change (∑ i,quadraticCost q d E (4*h) (μ i))<_
  rw [Finset.sum_congr rfl (fun i _=> heq i),Finset.sum_add_distrib,
-  ← Finset.mul_sum, ← Finset.mul_sum, ← hQ]
- have hp:8*(h:ℤ)*Q < β*E:=by exact_mod_cast parameter_above h q Q β hβ
- have hmul:=mul_lt_mul_of_pos_left hp (show 0 < 6*(h:ℤ) by positivity)
+  ← Finset.mul_sum,← Finset.mul_sum,← hQ]
+ have hp:8*(h:ℤ)*Q<β*E:=by exact_mod_cast parameter_above h q Q β hβ
+ have hmul:=mul_lt_mul_of_pos_left hp (show 0<6*(h:ℤ) by positivity)
  push_cast
  nlinarith
 end P64C6Uniform
@@ -869,7 +869,7 @@ theorem card_missing_le (R:Tri) (hR:R≠0) (q d n:ℕ) (hw:WtLE 0 q 1 d R)
   (hn:Fintype.card ι≤n) (ω:ι ↪ F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q)
   (S:Finset F) (P:F→F[X]) (A:F→Finset ι)
   (hcurve: ∀ z∈S,triEval R z (P z)=0)
-  (hmatch: ∀ z∈S, ∀ i∈A z,(P z).eval (ω i)=(y i).eval z):
+  (hmatch: ∀ z∈S,∀ i∈A z,(P z).eval (ω i)=(y i).eval z):
   (S.filter fun z=> ¬ A z ⊆ lam ω y R).card≤n*d:=by
  classical
  have hsum:=sum_card_sdiff_le_of_degree ω y R hR d
@@ -882,7 +882,7 @@ theorem card_missing_le (R:Tri) (hR:R≠0) (q d n:ℕ) (hw:WtLE 0 q 1 d R)
   by_cases hz:A z ⊆ lam ω y R
   ·simp [hz]
   ·have hne:(A z \ lam ω y R).Nonempty:=Finset.sdiff_nonempty.mpr hz
-   simpa [hz] using (Finset.card_pos.mpr hne:0 < (A z \ lam ω y R).card)
+   simpa [hz] using (Finset.card_pos.mpr hne:0<(A z \ lam ω y R).card)
  have hlines:(Finset.univ \ lam ω y R).card≤n:=(Finset.card_le_univ _).trans hn
  exact hcard.trans (hsum.trans (Nat.mul_le_mul_right d hlines))
 end P64C6Incidence
@@ -936,15 +936,15 @@ lemma derivative_X_cap (R:Tri) (w:ℕ) (hR: ∀ j,(R.coeff j).natDegree≤w) (j:
    simp
   _=w:=by omega
 variable [Fintype F] [DecidableEq F]
-theorem card_derivative_zero_le (R:Tri) (hirr:Irreducible R) (hh:0 < R.natDegree)
+theorem card_derivative_zero_le (R:Tri) (hirr:Irreducible R) (hh:0<R.natDegree)
   (hsep:Polynomial.derivative R≠0) (D w q d:ℕ)
   (hRw:P64Caps.Weighted.weightedSupportDegree R D≤w) (hRyz:WtLE 0 q 1 d R)
-  (hF:2*R.natDegree*w < Fintype.card F)
+  (hF:2*R.natDegree*w<Fintype.card F)
   (S:Finset F) (P:F→F[X]) (hcurve: ∀ z∈S,triEval R z (P z)=0):
   (S.filter fun z=> derivativeAlong R (P z) z=0).card≤2*R.natDegree*d:=by
- have hdeg:(Polynomial.derivative R).natDegree < R.natDegree:=
+ have hdeg:(Polynomial.derivative R).natDegree<R.natDegree:=
   Polynomial.natDegree_derivative_lt (by omega)
- have hndvd: ¬ R ∣ Polynomial.derivative R:=by
+ have hndvd: ¬ R∣Polynomial.derivative R:=by
   intro hd
   have hle:=Polynomial.natDegree_le_of_dvd hd hsep
   omega
@@ -963,7 +963,7 @@ theorem card_derivative_zero_le (R:Tri) (hirr:Irreducible R) (hh:0 < R.natDegree
  ·calc
    ((Polynomial.derivative R).natDegree+R.natDegree)*w≤(2*R.natDegree)*w:=
     Nat.mul_le_mul_right w (by omega)
-   _ < _:=hF
+   _<_:=hF
  ·obtain ⟨hz,hzero⟩:=Finset.mem_filter.mp hz
   exact ⟨hcurve z hz,hzero⟩
 end P64C6Exceptional
@@ -1059,7 +1059,7 @@ noncomputable def paramSquare:Tri →+* Tri:=
  Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.expand F 2).toRingHom)
 theorem paramSquare_frobLift (R:Tri):paramSquare (frobLift R)=R^2:=by
  have hh:paramSquare.comp frobLift=frobenius Tri 2:=by
-  ext c <;> simp [paramSquare,frobLift,frobenius_def]
+  ext c<;>simp [paramSquare,frobLift,frobenius_def]
  simpa [frobenius_def] using RingHom.congr_fun hh R
 lemma frobLift_ne_zero {R:Tri} (hR:R≠0):frobLift R≠0:=by
  intro hz
@@ -1119,7 +1119,7 @@ variable {F ι:Type} [Field F] [Fintype F] [DecidableEq F] [CharP F 2] [PerfectR
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "ev" => BCHKSSubstitutionVanish.triEval
-lemma yz_le_twice (R:Tri) (hR:R≠0) (q d:ℕ) (hq:0 < q)
+lemma yz_le_twice (R:Tri) (hR:R≠0) (q d:ℕ) (hq:0<q)
   (hw:WtLE 0 q 1 d R):P64Caps.YZ.yzSupportDegree R 1≤2*d:=by
  have hqh:=outer_weight_le R hR q d hw
  have hh:R.natDegree≤d:=by
@@ -1159,6 +1159,3 @@ lemma fullLines_frobLift (R:Tri) (hR:R≠0) (ω:ι ↪ F) (y:ι→F[X]):
  simp only [fullLines,Finset.mem_filter,Finset.mem_univ,true_and,
   natDegree_frobLift,lineOrd_frobLift R hR]
  omega
-end P64C7All
-end ProximityPrize.SubmissionBinaryLower
-end

@@ -32,9 +32,13 @@ theorem peel48 (m k:ℕ) (lo:2≤ m) (hi:m< k):
   U.card≤(keep tag U k).card+(m-1)*(hits tag U 1).card+(k-m)*(hits tag U m).card:=by
  rw [←sizes tag U,(keep_spec tag U k).2.2]
  simp only [hits,Finset.card_filter,Finset.sum_filter,Finset.mul_sum,←Finset.sum_add_distrib]
- exact Finset.sum_le_sum (fun a _=>by split_ifs <;> simp only [mul_zero,mul_one] <;> omega)
-end Layer47
-end LinearJet.Pencil.Reduced
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+ exact Finset.sum_le_sum (fun a _=>by split_ifs<;>simp only [mul_zero,mul_one]<;>omega)
+theorem charge54 (n:ℕ) (hn:35≤n)
+  (width:∀j:T,2≤(group tag U j).card→(group tag U j).card≤n):
+  U.card≤2*(hits tag U 1).card+5*(hits tag U 3).card+28*(hits tag U 8).card+
+   (n-35)*(hits tag U 36).card:=by
+ rw [←sizes tag U]
+ simp only [hits,Finset.card_filter,Finset.mul_sum,←Finset.sum_add_distrib]
+ refine Finset.sum_le_sum fun a _=>?_
+ have :=width a
+ split_ifs<;>simp only [mul_zero,mul_one]<;>omega

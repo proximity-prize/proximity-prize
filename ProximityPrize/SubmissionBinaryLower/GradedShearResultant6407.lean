@@ -21,9 +21,9 @@ private theorem swap_coefficient {R:Type*} [CommRing R] (P:Polynomial (Polynomia
   | monomial i c=>
    rw [Polynomial.Bivariate.swap_monomial_monomial]
    simp only [coeff_monomial,Finsupp.single_apply]
-   by_cases a=i <;> by_cases b=j <;> simp [*,eq_comm]
+   by_cases a=i<;>by_cases b=j<;>simp [*,eq_comm]
 theorem changedOrdinate_cap (r:F) (P:PP R) (J:ℕ):
-  (changedOrdinate r P).natDegree≤ J ↔ ∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J:=by
+  (changedOrdinate r P).natDegree≤ J↔∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J:=by
  change (Polynomial.Bivariate.swap (shift r (baseChange (F:=F) P))).natDegree≤ J↔_
  constructor
  ·intro wt k
@@ -68,4 +68,3 @@ theorem native_resultant_cap (r:F) (P G:PP R) (s J:ℕ)
    ((baseChange_slope (F:=F) P).trans lin) ((baseChange_slope (F:=F) G).le.trans slG)]
   exact resultant_map_map _ _ _ _ _
  rwa [e,natDegree_map_eq_of_injective loc_injective] at bound
-end ProximityPrize.SubmissionBinaryLower.B6407GradedShear

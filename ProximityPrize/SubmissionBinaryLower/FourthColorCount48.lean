@@ -22,7 +22,7 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
   (small:t.natDegree+ix≤9000)
-  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 20000 (12000+2*(D.n0+D.n1)))
+  (span:3*(r.natDegree+t.natDegree+ix)+2*loss≤ min 21800 (12000+2*(D.n0+D.n1)))
   (ha:(D.gj 2).natDegree+4*ix+5242874≤ D.W_F)
   (hb:(D.gj 1).natDegree+2*ix+2+5242874≤2097152+D.W_F)
   (s:ℤ) (B:ℕ) (sl:s=510) (ts:B=137000000000000000)
@@ -46,4 +46,3 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   obtain ⟨l,c,price,de,_,fit⟩:=news i hi
   exact ⟨l,c,price,de,fit⟩)
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
