@@ -94,13 +94,36 @@ lemma singleLift_zero_congr {h : ℕ} {Dpole : PoleData h} (Crt : CRTLift Dpole)
           rw [hmap]
     _ = (Dpole.block 0).map inc * (Polynomial.C (seedInField 0 (Crt.denominator 0))⁻¹ * q.map (seedInField 0).toRingHom) := by ring
 
-/-- Exact range rank of `localTrunc L (fwdLocal L 1 0)` on `LocalTri L L D w w u` when `D + w ≤ L`. -/
-lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
+lemma fwdLocal_grade2_le (e : ℕ) {D : ℕ} {P : LocalJet L}
+    (hP : ∀ m ∈ P.support, grade2 m ≤ D) :
+    ∀ m ∈ (fwdLocal L e 0 P).support, grade2 m ≤ D := by
+  intro m hm
+  conv at hm => pattern fwdLocal L e 0 P; rw [P.as_sum]
+  rw [map_sum] at hm
+  obtain ⟨t, ht, hm'⟩ := Finset.mem_biUnion.mp (MvPolynomial.support_sum hm)
+  rw [show MvPolynomial.monomial t (P.coeff t) =
+      MvPolynomial.C (P.coeff t) * (MvPolynomial.monomial t 1 : LocalJet L) by
+      rw [MvPolynomial.C_mul_monomial, mul_one], map_mul,
+      show fwdLocal L e 0 (MvPolynomial.C (P.coeff t)) = MvPolynomial.C (P.coeff t) by
+        simp [fwdLocal]] at hm'
+  have hs : m ∈ (fwdLocal L e 0 (MvPolynomial.monomial t 1)).support := by
+    rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul, mul_ne_zero_iff] at hm'
+    exact MvPolynomial.mem_support_iff.mpr hm'.2
+  obtain ⟨R, heq, hR⟩ := fwdLocal_zero_monomial_tri L e t
+  rw [heq] at hs
+  rcases Finset.mem_union.mp (MvPolynomial.support_add hs) with h | h
+  · by_cases hmt : t = m
+    · exact hmt ▸ hP _ ht
+    · exact False.elim <| MvPolynomial.mem_support_iff.mp h (by rw [MvPolynomial.coeff_monomial, if_neg hmt])
+  · rw [(hR m h).1]; exact hP _ ht
+
+/-- Exact range rank of `localTrunc L (fwdLocal L e 0)` on `LocalTri L L D w w u` when `e * D + w ≤ L`. -/
+lemma fwdLocal_range_finrank_eq (e D w u L_cap : ℕ) (hL : e * D + w ≤ L_cap) :
     let T_loc : LocalTri L L_cap D w w u →ₗ[L] LocalJet L :=
-      ((localTrunc L L_cap).comp ((fwdLocal L 1 0).restrictScalars L).toLinearMap).domRestrict
+      ((localTrunc L L_cap).comp ((fwdLocal L e 0).restrictScalars L).toLinearMap).domRestrict
         (LocalTri L L_cap D w w u)
     Module.Finite L (LinearMap.range T_loc) ∧
-    Module.finrank L (LinearMap.range T_loc) = L_cap * triCount D w w u - triDegreeSum D w w u := by
+    Module.finrank L (LinearMap.range T_loc) = L_cap * triCount D w w u - e * triDegreeSum D w w u := by
   classical
   -- Decompose `LocalTri L L_cap D w w u` into `Fin (D + 1)` homogeneous `grade2 = q` layers!
   let LayerQ (q : ℕ) : Finset (Fin 3 →₀ ℕ) := (triSupportFinset D w w u).filter (fun m => grade2 m = q)
@@ -108,7 +131,7 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
   let fromVec (q : ℕ) (v : LayerQ q → Polynomial L) : LocalJet L := ∑ m : LayerQ q, MvPolynomial.monomial m.1 (v m)
   let toVec (q : ℕ) (P : LocalJet L) : LayerQ q → Polynomial L := fun m => P.coeff m.1
   let Tq (q : ℕ) : (LayerQ q → Polynomial L) →ₗ[Polynomial L] (LayerQ q → Polynomial L) :=
-    { toFun := fun v => toVec q (fwdLocal L 1 0 (fromVec q v))
+    { toFun := fun v => toVec q (fwdLocal L e 0 (fromVec q v))
       map_add' := fun x y => by
         ext m; have h1 : fromVec q (x + y) = fromVec q x + fromVec q y := by
           simp only [fromVec, Pi.add_apply, map_add, Finset.sum_add_distrib]
@@ -210,31 +233,31 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
         · intro h'; exact (h' (Finset.mem_univ _)).elim }
   haveI : Module.Finite L (LocalTri L L_cap D w w u) := Module.Finite.equiv eDom.symm
   let T_loc : LocalTri L L_cap D w w u →ₗ[L] LocalJet L :=
-    ((localTrunc L L_cap).comp ((fwdLocal L 1 0).restrictScalars L).toLinearMap).domRestrict
+    ((localTrunc L L_cap).comp ((fwdLocal L e 0).restrictScalars L).toLinearMap).domRestrict
       (LocalTri L L_cap D w w u)
   have hfin_rng : Module.Finite L (LinearMap.range T_loc) := Module.Finite.range T_loc
   -- `eDom` maps `ker T_loc` isomorphically to `∀ q : Fin (D + 1), ker (TqL q.1)`!
-  have hpres (q : Fin (D + 1)) := (layer_g0_kernel_finrank_eq L D w u L_cap q.1 (by omega) hL).1
+  have hpres (q : Fin (D + 1)) := (layer_g0_kernel_finrank_eq L e D w u L_cap q.1 (by omega) hL).1
   have hker_dim (q : Fin (D + 1)) :
-      Module.finrank L (LinearMap.ker (TqL q.1)) = q.1 * triLayerCount q.1 w w u :=
-    (layer_g0_kernel_finrank_eq L D w u L_cap q.1 (by omega) hL).2
+      Module.finrank L (LinearMap.ker (TqL q.1)) = e * q.1 * triLayerCount q.1 w w u :=
+    (layer_g0_kernel_finrank_eq L e D w u L_cap q.1 (by omega) hL).2
   have hker_iff (P : LocalTri L L_cap D w w u) :
       P ∈ LinearMap.ker T_loc ↔ ∀ q : Fin (D + 1), eDom P q ∈ LinearMap.ker (TqL q.1) := by
     have hPeq : P.1 = ∑ q : Fin (D + 1), fromVec q.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q m a)) :=
       congrArg Subtype.val (eDom.left_inv P).symm
-    have hfwd_eq : fwdLocal L 1 0 P.1 =
-        ∑ q : Fin (D + 1), fwdLocal L 1 0 (fromVec q.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q m a))) := by
+    have hfwd_eq : fwdLocal L e 0 P.1 =
+        ∑ q : Fin (D + 1), fwdLocal L e 0 (fromVec q.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q m a))) := by
       conv_lhs => rw [hPeq, map_sum]
     constructor
     · intro hP q
       rw [LinearMap.mem_ker]; funext m a
       have h0 := congrArg (fun R : LocalJet L => (R.coeff m.1).coeff a.1) (LinearMap.mem_ker.mp hP)
-      change ((localTrunc L L_cap (fwdLocal L 1 0 P.1)).coeff m.1).coeff a.1 = 0 at h0
+      change ((localTrunc L L_cap (fwdLocal L e 0 P.1)).coeff m.1).coeff a.1 = 0 at h0
       rw [coeff_localTrunc, if_pos a.2, hfwd_eq, MvPolynomial.coeff_sum, Polynomial.finsetSum_coeff] at h0
       rw [Finset.sum_eq_single q] at h0
       · exact h0
       · intro q' _ hq'
-        have hnot : m.1 ∉ (fwdLocal L 1 0 (fromVec q'.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q' m a)))).support := by
+        have hnot : m.1 ∉ (fwdLocal L e 0 (fromVec q'.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q' m a)))).support := by
           intro hmem
           have := hpres q' _ m.1 hmem
           apply hq'; apply Fin.ext
@@ -245,16 +268,16 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
       · intro h'; exact (h' (Finset.mem_univ _)).elim
     · intro hall
       rw [LinearMap.mem_ker]
-      apply MvPolynomial.ext; intro e; apply Polynomial.ext; intro b
-      change ((localTrunc L L_cap (fwdLocal L 1 0 P.1)).coeff e).coeff b = 0
+      apply MvPolynomial.ext; intro ex; apply Polynomial.ext; intro b
+      change ((localTrunc L L_cap (fwdLocal L e 0 P.1)).coeff ex).coeff b = 0
       rw [coeff_localTrunc]
       split_ifs with hb
       · rw [hfwd_eq, MvPolynomial.coeff_sum, Polynomial.finsetSum_coeff]
         refine Finset.sum_eq_zero fun q _ => ?_
-        by_cases he : e ∈ LayerQ q.1
-        · exact congrFun (congrFun (LinearMap.mem_ker.mp (hall q)) ⟨e, he⟩) ⟨b, hb⟩
-        · have hnot : e ∉ (fwdLocal L 1 0 (fromVec q.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q m a)))).support :=
-            fun hmem => he (hpres q _ e hmem)
+        by_cases he : ex ∈ LayerQ q.1
+        · exact congrFun (congrFun (LinearMap.mem_ker.mp (hall q)) ⟨ex, he⟩) ⟨b, hb⟩
+        · have hnot : ex ∉ (fwdLocal L e 0 (fromVec q.1 (fun m => ∑ a : Fin L_cap, Polynomial.monomial a.1 (eDom P q m a)))).support :=
+            fun hmem => he (hpres q _ ex hmem)
           rw [MvPolynomial.notMem_support_iff.mp hnot, Polynomial.coeff_zero]
       · rfl
   let eKer : LinearMap.ker T_loc ≃ₗ[L] ((q : Fin (D + 1)) → LinearMap.ker (TqL q.1)) :=
@@ -265,11 +288,12 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
         have := congrFun (eDom.apply_symm_apply (fun q => (y q).1)) q; rw [this]; exact (y q).2⟩
       left_inv := fun x => Subtype.ext (eDom.left_inv x.1)
       right_inv := fun y => by funext q; exact Subtype.ext (congrFun (eDom.apply_symm_apply (fun q => (y q).1)) q) }
-  have hker_total : Module.finrank L (LinearMap.ker T_loc) = triDegreeSum D w w u := by
+  have hker_total : Module.finrank L (LinearMap.ker T_loc) = e * triDegreeSum D w w u := by
     rw [LinearEquiv.finrank_eq eKer, Module.finrank_pi_fintype]
     simp_rw [hker_dim]
-    rw [Fin.sum_univ_eq_sum_range (fun q => q * triLayerCount q w w u)]
-    rfl
+    rw [Fin.sum_univ_eq_sum_range (fun q => e * q * triLayerCount q w w u)]
+    unfold triDegreeSum; rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun q _ => by rw [mul_assoc])
   have hdom_total : Module.finrank L (LocalTri L L_cap D w w u) = L_cap * triCount D w w u := by
     rw [LinearEquiv.finrank_eq eDom, Module.finrank_pi_fintype]
     have hcard_lay (q : Fin (D + 1)) : (LayerQ q.1).card = triLayerCount q.1 w w u := by
@@ -317,13 +341,13 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
     obtain ⟨P0, hP0⟩ := P.2; obtain ⟨Q0, hQ0⟩ := Q.2
     have hbd (X0 : LocalTri L L_cap D w w u) (m : Fin 3 →₀ ℕ) (a : ℕ)
         (hnz : ((T_loc X0).coeff m).coeff a ≠ 0) : grade2 m ≤ D ∧ a < L_cap := by
-      change ((localTrunc L L_cap (fwdLocal L 1 0 X0.1)).coeff m).coeff a ≠ 0 at hnz
+      change ((localTrunc L L_cap (fwdLocal L e 0 X0.1)).coeff m).coeff a ≠ 0 at hnz
       rw [coeff_localTrunc] at hnz
       by_cases ha : a < L_cap
       · rw [if_pos ha] at hnz
-        have hm_supp : m ∈ (fwdLocal L 1 0 X0.1).support :=
+        have hm_supp : m ∈ (fwdLocal L e 0 X0.1).support :=
           MvPolynomial.mem_support_iff.mpr fun h0 => hnz (by rw [h0, Polynomial.coeff_zero])
-        refine ⟨fwdLocal1_grade2_le (fun m0 hm0 => ?_) m hm_supp, ha⟩
+        refine ⟨fwdLocal_grade2_le e (fun m0 hm0 => ?_) m hm_supp, ha⟩
         by_contra hgt
         apply MvPolynomial.mem_support_iff.mp hm0
         apply Polynomial.ext; intro b
@@ -375,13 +399,13 @@ lemma fwdLocal1_range_finrank_eq (D w u L_cap : ℕ) (hL : D + w ≤ L_cap) :
         left_inv := fun v => Subtype.ext (eDom.apply_symm_apply v.1)
         right_inv := fun x => Subtype.ext (eDom.symm_apply_apply x.1) }
     exact LinearEquiv.finrank_eq eKpi
-  have hge_N : triDegreeSum D w w u ≤ L_cap * triCount D w w u := by
-    unfold triDegreeSum triCount; rw [Finset.mul_sum]
+  have hge_N : e * triDegreeSum D w w u ≤ L_cap * triCount D w w u := by
+    unfold triDegreeSum triCount; rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_le_sum fun q hq => ?_; rw [Finset.mem_range] at hq
-    exact Nat.mul_le_mul_right _ (by omega)
+    rw [← mul_assoc]; exact Nat.mul_le_mul_right _ (le_trans (Nat.mul_le_mul_left e (show q ≤ D by omega)) (by omega))
   rw [hpi_rng, hpi_ker, hker_total, hpi_dom] at hrk_pi
   change Module.Finite L (LinearMap.range T_loc) ∧
-    Module.finrank L (LinearMap.range T_loc) = L_cap * triCount D w w u - triDegreeSum D w w u
+    Module.finrank L (LinearMap.range T_loc) = L_cap * triCount D w w u - e * triDegreeSum D w w u
   exact ⟨hfin_rng, by omega⟩
 
 /-- **Simple-Pole (`e = 1`) Cleared Local Quotient Theorem:**
@@ -709,9 +733,11 @@ theorem simple_pole_quotient_codim_le {m D w u A d r h a L_cap : ℕ}
   let T_sm : LocalTri L (L_cap - ν) D2 w2 w2 u2 →ₗ[L] LocalJet L :=
     ((localTrunc L (L_cap - ν)).comp ((fwdLocal L 1 0).restrictScalars L).toLinearMap).domRestrict
       (LocalTri L (L_cap - ν) D2 w2 w2 u2)
-  have hbig_stat := fwdLocal1_range_finrank_eq D w u L_cap hL
+  have hbig_stat := fwdLocal_range_finrank_eq 1 D w u L_cap (by omega)
+  simp only [one_mul] at hbig_stat
   have hL2 : D2 + w2 ≤ L_cap - ν := by omega
-  have hsm_stat := fwdLocal1_range_finrank_eq D2 w2 u2 (L_cap - ν) hL2
+  have hsm_stat := fwdLocal_range_finrank_eq 1 D2 w2 u2 (L_cap - ν) (by omega)
+  simp only [one_mul] at hsm_stat
   have hbig_ff : Module.Finite L (LinearMap.range T_big) ∧ Module.Free L (LinearMap.range T_big) := by
     refine range_localTrunc_free_finite L_cap D (LinearMap.range T_big) fun P hP m hm => ?_
     obtain ⟨Q, rfl⟩ := hP

@@ -90,27 +90,27 @@ lemma weight_at_all {depth : ℕ} {P : Poly4} (A : Factors P) (E : Finset Poly4)
     (hl : ∀ p ∈ E, A.m p ≤ depth) {α : Type*} (Γ : Finset α) (J : α → Ideal Poly4)
     (hJ : ∀ γ ∈ Γ, (J γ).IsPrime)
     (hvan : ∀ γ ∈ Γ, ∀ i ≤ depth, D i P ∈ J γ)
-    (hact : ∀ γ ∈ Γ, ∀ p ∈ A.s, p ∈ J γ → p ∈ E) :
-    depth * (Γ.card : ℚ) ≤
+    (hact : ∀ γ ∈ Γ, ∀ p ∈ A.s, p ∈ J γ → p ∈ E) (σ : α → ℚ) (hs : ∀ γ, 0 ≤ σ γ) :
+    (depth:ℚ) * (∑ γ ∈ Γ, σ γ) ≤
       ∑ p ∈ E, (A.m p : ℚ) * ∑ q ∈ E, (A.m q : ℚ) *
-        ∑ γ ∈ both Γ J p q, (entry D depth (J γ) p q : ℚ) := by
-  have hnat : depth * Γ.card ≤
-      ∑ p ∈ E, A.m p * ∑ q ∈ E, A.m q *
-        ∑ γ ∈ both Γ J p q, entry D depth (J γ) p q := by
-    calc
-      depth * Γ.card = ∑ _γ ∈ Γ, depth := by simp [mul_comm]
-      _ ≤ ∑ γ ∈ Γ, ∑ p ∈ E, A.m p * ∑ q ∈ E,
-          A.m q * (if p ∈ J γ ∧ q ∈ J γ then entry D depth (J γ) p q else 0) :=
-        Finset.sum_le_sum fun γ hγ =>
-          weight_at_mark D h0 hmul A E he hl (hJ γ hγ) (hvan γ hγ) (hact γ hγ)
-      _ = _ := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun p hp => ?_
-        rw [← Finset.mul_sum, Finset.sum_comm]
-        congr 1
-        refine Finset.sum_congr rfl fun q hq => ?_
-        rw [← Finset.mul_sum, both, Finset.sum_filter]
-  exact_mod_cast hnat
+        ∑ γ ∈ both Γ J p q, σ γ * (entry D depth (J γ) p q : ℚ) := by
+  rw [Finset.mul_sum]
+  calc
+    _ ≤ ∑ γ ∈ Γ, ∑ p ∈ E, (A.m p : ℚ) * ∑ q ∈ E,
+        (A.m q : ℚ) * (if p ∈ J γ ∧ q ∈ J γ then σ γ * (entry D depth (J γ) p q : ℚ) else 0) := by
+      refine Finset.sum_le_sum fun γ hγ => ?_
+      have h := weight_at_mark D h0 hmul A E he hl (hJ γ hγ) (hvan γ hγ) (hact γ hγ)
+      have hu := mul_le_mul_of_nonneg_right (Nat.cast_le (α:=ℚ) |>.mpr h) (hs γ)
+      push_cast at hu
+      simp only [Finset.sum_mul,mul_assoc,ite_mul,zero_mul] at hu
+      simpa only [mul_comm (σ γ)] using hu
+    _ = _ := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun p hp => ?_
+      rw [← Finset.mul_sum, Finset.sum_comm]
+      congr 1
+      refine Finset.sum_congr rfl fun q hq => ?_
+      rw [← Finset.mul_sum, both, Finset.sum_filter]
 
 end
 end Koala7024.Contact

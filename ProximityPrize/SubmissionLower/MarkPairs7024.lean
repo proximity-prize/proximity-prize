@@ -32,7 +32,7 @@ abbrev Marks := K → Ideal Poly4
 
 def locus (Γ : Finset K) (J : Marks) (p : Poly4) := Γ.filter fun γ => p ∈ J γ
 
-structure Estimates (R : Pricing) (A : Finset K) (J : Marks) : Prop where
+structure Estimates (σ : Share) (R : Pricing) (A : Finset K) (J : Marks) : Prop where
   depth_pos : 1 ≤ R.depth
   c0 : Chamber4 R.C0
   c1 : Chamber4 R.C1
@@ -41,15 +41,17 @@ structure Estimates (R : Pricing) (A : Finset K) (J : Marks) : Prop where
     Chamber4 xCap.1 → Chamber4 yCap.1 → Chamber4 y.1 → leClass4 (exactClass4 p) xCap →
     HasCap4 q y → leClass4 y yCap → R.guards xCap yCap = true →
     ∀ B ⊆ A, (∀ γ ∈ B, p ∈ J γ) → (∀ γ ∈ B, q ∈ J γ) →
-      (B.card : ℚ) ≤ R.bill xCap yCap (exactClass4 p) y
+      σ.total B ≤ R.bill xCap yCap (exactClass4 p) y
   diagonal : ∀ {p : Poly4} {Q : Class4}, Irreducible p → 1 ≤ p.degreeOf 3 →
     p.degreeOf 3 < p7000 → Chamber4 Q.1 → leClass4 (exactClass4 p) Q →
     R.guards Q Q = true → extraGuards R.k Q = true →
     ∀ B ⊆ A, (∀ γ ∈ B, p ∈ J γ) →
-      (∑ γ ∈ B, (seedWeight hasseZ4 R.depth (J γ) p : ℚ)) ≤ R.pair Q (exactClass4 p) (exactClass4 p)
+      (∑ γ ∈ B, σ γ * (seedWeight hasseZ4 R.depth (J γ) p : ℚ)) ≤ R.pair Q (exactClass4 p) (exactClass4 p)
 
-theorem estimates {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+variable {σ : Share}
+
+theorem estimates {u del} (M : P1.ModelAt 35095 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3934)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -61,8 +63,8 @@ theorem estimates {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
     {A : Finset K} (hA : A ⊆ Γ)
     (hv0 : ∀ γ ∈ A, ∀ i ≤ R.g0, ∀ j ≤ R.g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv j (hasseZ5 i H0))) = 0)
-    (hv1 : Koala7014.CascadePair.LastCut M F A R.C1 R.B1 R.g1) :
-    Estimates R A (fun γ => pointKer4 (jetPoint M F γ)) := by
+    (hv1 : Offer M F A σ R.off R.fl R.B0 R.g0 R.C1) :
+    Estimates σ R A (fun γ => pointKer4 (jetPoint M F γ)) := by
   classical
   refine ⟨hd,hC0,hC1,fun _ => RingHom.ker_isPrime _,?_,?_⟩
   · intro p q yCap xCap y hp hn hX hY hy hpx hq hqy hg B hb hvp hvq
@@ -76,9 +78,9 @@ theorem estimates {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
     let J := fun γ : K => pointKer4 (jetPoint M F γ)
     let C := B.filter fun γ => D 0 ∈ J γ
     have hCsub : C ⊆ A := (Finset.filter_subset _ _).trans hb
-    have hsum : ∑ γ ∈ C, (weight D R.depth (J γ) : ℚ) = ∑ γ ∈ B, (weight D R.depth (J γ) : ℚ) := by
+    have hsum : ∑ γ ∈ C, σ γ * (weight D R.depth (J γ) : ℚ) = ∑ γ ∈ B, σ γ * (weight D R.depth (J γ) : ℚ) := by
       refine Finset.sum_filter_of_ne fun γ _ hn => ?_
-      have hpos' : 0 < weight D R.depth (J γ) := Nat.pos_of_ne_zero fun h => hn (by rw [h,Nat.cast_zero])
+      have hpos' : 0 < weight D R.depth (J γ) := Nat.pos_of_ne_zero fun h => hn (by rw [h,Nat.cast_zero,mul_zero])
       exact weight_spec _ _ _ 0 hpos'
     have hcap : ∀ i, HasCap4 (D i) (exactClass4 p) := fun i =>
       hasCap4_mono (c1 := ((exactClass4 p).1,(exactClass4 p).2 - (i+1))) ⟨leCap4_refl _,Nat.sub_le _ _⟩
@@ -96,35 +98,35 @@ theorem estimates {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
         · rw [hasseZ4_zero]
           exact hm.le (Ideal.subset_span (by simp))
         · exact weight_spec D R.depth S i hi))
-    change (∑ γ ∈ B, (weight D R.depth (J γ) : ℚ)) ≤ _
+    change (∑ γ ∈ B, σ γ * (weight D R.depth (J γ) : ℚ)) ≤ _
     rw [← hsum]
-    simpa only [Pricing.pair, Pricing.bill] using hbound
+    simpa only [Pricing.pair, Pricing.bill, Pricing.B1, Pricing.g1] using hbound
 
 variable {R : Pricing} {A : Finset K} {J : Marks}
 
-lemma Estimates.simple (h : Estimates R A J) {p q : Poly4} {xCap yCap : Class4}
+lemma Estimates.simple (h : Estimates σ R A J) {p q : Poly4} {xCap yCap : Class4}
     (hp : Irreducible p) (hn : ¬ p ∣ q) (hX : Chamber4 xCap.1) (hY : Chamber4 yCap.1)
     (hx : leClass4 (exactClass4 p) xCap) (hy : HasCap4 q yCap) (hg : R.guards xCap yCap = true)
     {B : Finset K} (hb : B ⊆ A) (hvp : ∀ γ ∈ B, p ∈ J γ) (hvq : ∀ γ ∈ B, q ∈ J γ) :
-    B.card ≤ fee (R.rates xCap yCap) (exactClass4 p) := by
-  exact_mod_cast (h.ordinary hp hn hX hY hY hx hy (leClass4_refl yCap) hg B hb hvp hvq).trans
+    σ.total B ≤ fee (R.rates xCap yCap) (exactClass4 p) := by
+  exact (h.ordinary hp hn hX hY hY hx hy (leClass4_refl yCap) hg B hb hvp hvq).trans
     (bill_le h.c0 h.c1 hg hX hY (chamber4_exactClass4 p) hY (leClass4_refl yCap))
 
-lemma Estimates.split (h : Estimates R A J) {p q t : Poly4} {xCap yCap zCap : Class4}
+lemma Estimates.split (h : Estimates σ R A J) {p q t : Poly4} {xCap yCap zCap : Class4}
     (hp : Irreducible p) (hn : ¬ p ∣ q*t)
     (hX : Chamber4 xCap.1) (hY : Chamber4 yCap.1) (hZ : Chamber4 zCap.1)
     (hx : leClass4 (exactClass4 p) xCap) (hy : HasCap4 q yCap) (hz : HasCap4 t zCap)
     (hg : R.guards xCap yCap = true) (hg' : R.guards xCap zCap = true)
     {B : Finset K} (hb : B ⊆ A) (hvp : ∀ γ ∈ B, p ∈ J γ)
     (hv : ∀ γ ∈ B, q*t ∈ J γ) :
-    B.card ≤ fee (fun i => R.rates xCap yCap i + R.rates xCap zCap i) (exactClass4 p) := by
+    σ.total B ≤ fee (fun i => R.rates xCap yCap i + R.rates xCap zCap i) (exactClass4 p) := by
   have hu : B ⊆ locus B J q ∪ locus B J t := by
     intro γ hγ
     rcases (h.prime γ).mem_or_mem (hv γ hγ) with hq | ht
     · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hγ,hq⟩)
     · exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hγ,ht⟩)
-  rw [fee_add]
-  refine (Finset.card_le_card hu).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add ?_ ?_))
+  rw [fee_add,Nat.cast_add]
+  refine (σ.mono hu).trans ((σ.union _ _).trans (add_le_add ?_ ?_))
   · exact h.simple hp (fun hq => hn (dvd_mul_of_dvd_left hq t)) hX hY hx hy hg
       ((Finset.filter_subset _ _).trans hb) (fun γ hγ => hvp γ (Finset.mem_filter.mp hγ).1)
       (fun γ hγ => (Finset.mem_filter.mp hγ).2)
@@ -133,20 +135,20 @@ lemma Estimates.split (h : Estimates R A J) {p q t : Poly4} {xCap yCap zCap : Cl
       (fun γ hγ => (Finset.mem_filter.mp hγ).2)
 
 /-- Sum the ordered pair estimates before taking coordinate ceilings. -/
-theorem early_count (h : Estimates R A J) {P : Poly4} (f : Factors P)
+theorem early_count (h : Estimates σ R A J) {P : Poly4} (f : Factors P)
     (E : Finset Poly4) (hE : E ⊆ f.s) (hl : ∀ p ∈ E, f.m p ≤ R.depth)
     (hm : ∀ p ∈ E, 1 ≤ p.degreeOf 3 ∧ p.degreeOf 3 < p7000)
     {Q : Class4} (hQ : Chamber4 Q.1) (hc : leClass4 (mass E f.m) Q)
     (hg : R.guards Q Q = true) (he : extraGuards R.k Q = true)
     {B : Finset K} (hb : B ⊆ A) (hvan : ∀ γ ∈ B, ∀ i ≤ R.depth, hasseZ4 i P ∈ J γ)
     (hact : ∀ γ ∈ B, ∀ p ∈ f.s, p ∈ J γ → p ∈ E) :
-    B.card ≤ fee (R.early Q) (mass E f.m) := by
+    σ.total B ≤ fee (R.early Q) (mass E f.m) := by
   classical
   have hne : ∀ p ∈ E, p ≠ 0 := fun _ hp => (f.irr _ (hE hp)).ne_zero
   have hpQ : ∀ p ∈ E, leClass4 (exactClass4 p) Q := fun p hp =>
     leClass4_trans (mass_single hne hp (f.pos _ (hE hp))) hc
   have hentry : ∀ p ∈ E, ∀ q ∈ E,
-      ∑ γ ∈ both B J p q, (entry hasseZ4 R.depth (J γ) p q : ℚ) ≤
+      ∑ γ ∈ both B J p q, σ γ * (entry hasseZ4 R.depth (J γ) p q : ℚ) ≤
         R.pair Q (exactClass4 p) (exactClass4 q) := by
     intro p hp q hq
     have hs : both B J p q ⊆ A := (Finset.filter_subset _ _).trans hb
@@ -163,8 +165,8 @@ theorem early_count (h : Estimates R A J) {P : Poly4} (f : Factors P)
         exact_mod_cast extra_nonneg R.k (chamber4_exactClass4 p) (chamber4_exactClass4 q) hQ
       exact hcost.trans (le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg (R.depth - 1)) hex))
   have hpoint := weight_at_all hasseZ4 hasseZ4_zero hasseZ4_mul f E hE hl B J
-    (fun γ _ => h.prime γ) hvan hact
-  have htotal : (R.depth : ℚ) * (B.card : ℚ) ≤ R.depth * (fee (R.early Q) (mass E f.m) : ℚ) := by
+    (fun γ _ => h.prime γ) hvan hact σ σ.nn
+  have htotal : (R.depth : ℚ) * σ.total B ≤ R.depth * (fee (R.early Q) (mass E f.m) : ℚ) := by
     refine hpoint.trans ?_
     rw [fee_mass _ _ hne]
     push_cast
@@ -176,7 +178,7 @@ theorem early_count (h : Estimates R A J) {P : Poly4} (f : Factors P)
       (hentry p hp q hq) (Nat.cast_nonneg (f.m q))).trans ?_
     rw [pair_mass R Q (exactClass4 p) E f.m hne]
     exact depth_fee h.depth_pos h.c0 h.c1 hg hQ (chamber4_exactClass4 p) (chamber4_exactClass4 _) hc
-  exact_mod_cast (le_of_mul_le_mul_left htotal (Nat.cast_pos.mpr h.depth_pos : (0:ℚ) < R.depth))
+  exact (le_of_mul_le_mul_left htotal (Nat.cast_pos.mpr h.depth_pos : (0:ℚ) < R.depth))
 
 end
 end Koala7024

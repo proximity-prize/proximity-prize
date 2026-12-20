@@ -446,7 +446,7 @@ end Cycle
 section Sites
 open Part23 (Slices Upper delta)
 
-def lambda:ℝ:=262144 * 132616 / 179157
+def lambda:ℝ:=262144 * 132616 / 179060
 
 theorem lambda_pos:0 < lambda:=by unfold lambda; norm_num
 
@@ -483,11 +483,11 @@ theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
     let l:=132616 - (Part19.commonHits w Δ s).card
     have hl:0 < l:=Nat.sub_pos_of_lt ((h.common_le hm).trans_lt (by decide))
-    have hcast:179157 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
+    have hcast:179060 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
         132616 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
     have step:=hcast.trans (mul_le_mul_of_nonneg_left (tests i hi) (by norm_num))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179157 * (l:ℝ) by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179060 * (l:ℝ) by positivity)
     exact step.trans_eq (by unfold lambda; dsimp only [l]; ring)
   exact single (le_of_not_gt hm)
 
@@ -1155,11 +1155,11 @@ def Last (V:Slices k A) (M:K → Ideal A)
 the two successive cuts. The divisor weights are used only by summation. -/
 theorem pay_last (one:1 ∈ V.space 0)
     (inj:Set.InjOn M (Δ:Set K)) (hp: ∀ a ∈ Δ,(M a).IsPrime)
-    {D:ℝ} (hb:Upper V J 2 (10076*D))
-    (h:Layer J M Δ (fun _ => 10076) (Through V M 135961 (Last V M))) :
+    {D:ℝ} (hb:Upper V J 2 (10276*D))
+    (h:Layer J M Δ (fun _ => 10276) (Through V M 135961 (Last V M))) :
     (Δ.card:ℝ) ≤ D*135961*139981:=by
   have ht:=pay_layer hb h (show (0:ℝ) ≤ 139981*135961 by norm_num)
-  have step: ((∑ _a ∈ Δ,10076:ℕ):ℝ) ≤ 139981*135961*(10076*D):=by
+  have step: ((∑ _a ∈ Δ,10276:ℕ):ℝ) ≤ 139981*135961*(10276*D):=by
     apply ht
     rintro «Z» hz L sub _ _ m ⟨y,hy,sy,_,layer⟩
     have hu:=shift_cut (d:=1) (hb.of_le hz.le) hz.isPrime hy
@@ -1423,29 +1423,29 @@ structure Bank (Γ seed:Finset K) (s:Messages) where
   hb:h.totalDegree ≤ 338
   hj:idx h ≤ 101
   contact: ∀ a ∈ Γ \ seed,h ∉ Proof04.mark3 (extend (s a)) →
-    r ∈ Proof04.mark3 (extend (s a)) ^ 10076
+    r ∈ Proof04.mark3 (extend (s a)) ^ 10276
 
 variable {seed:Finset K} {F W:Row 4} {b j:ℕ}
 
 def Bank.u (A:Bank Γ seed s):=Proof04.lowerProduct A.r A.h
 
 theorem Bank.sizes (A:Bank Γ seed s) :
-    A.u ≠ 0 ∧ A.u.totalDegree ≤ 213551588 ∧ idx A.u ≤ 72087676:=
+    A.u ≠ 0 ∧ A.u.totalDegree ≤ 213619188 ∧ idx A.u ≤ 72107876:=
   Proof04.lower_product_bounds A.nr A.nh A.rb A.rj A.hb A.hj
 
 def Marked (s:Messages) (F:Row 4) (u:Three) (a:K):Prop:=
   graph F ≤ at5 s a ∧ rowMap (liftRow (slope F)) ∉ at5 s a ∧
-    up (up u) ∈ at5 s a ^ 10076 ∧
+    up (up u) ∈ at5 s a ^ 10276 ∧
     ∃ «Z» ∈ (divisor F u).minimalPrimesFinset,«Z» ≤ at5 s a
 
 theorem Bank.marked (A:Bank Γ seed s) {a:K} (ha:a ∈ Γ \ seed)
     (here:atJet F (extend (s a)) = 0)
     (reg:atJet (slope F) (extend (s a)) ≠ 0) :
     Marked s F A.u a:=by
-  have ho:A.u ∈ Proof04.mark3 (extend (s a)) ^ 10076:=by
+  have ho:A.u ∈ Proof04.mark3 (extend (s a)) ^ 10276:=by
     unfold Bank.u Proof04.lowerProduct
     have hc:=A.contact a ha
-    generalize (10076:ℕ) = n at hc ⊢
+    generalize (10276:ℕ) = n at hc ⊢
     exact Proof04.lower_product_order hc
   have he:rowMap (liftRow (slope F)) ∉ at5 s a:=by
     rw [row5,atJet_liftRow]
@@ -1453,8 +1453,8 @@ theorem Bank.marked (A:Bank Γ seed s) {a:K} (ha:a ∈ Γ \ seed)
   refine ⟨Proof04.sat_le (prime5 _ _) he ?_,he,
     ?_⟩
   swap
-  · have hn:1 ≤ (10076:ℕ):=by decide
-    generalize (10076:ℕ) = n at ho hn ⊢
+  · have hn:1 ≤ (10276:ℕ):=by decide
+    generalize (10276:ℕ) = n at ho hn ⊢
     exact Proof04.marked_section hn here reg ho
   rw [Part23.pairIdeal,sup_le_iff,Ideal.span_singleton_le_iff_mem,
     Ideal.span_singleton_le_iff_mem,row5,row5,atJet_liftRow]
@@ -1470,7 +1470,7 @@ theorem Bank.upper (A:Bank Γ seed s)
     let j:=idx (rowMap F)
     (graph F).IsPrime ∧
     Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j) ∧
-    Upper (chartSlices GenericField hb hj) (divisor F A.u) 2 (10076 * Proof04.R₀ b j):=by
+    Upper (chartSlices GenericField hb hj) (divisor F A.u) 2 (10276 * Proof04.R₀ b j):=by
   have ht' :0 < (rowMap F).degreeOf 3:=by rw [Proof04.rowMap_deg]; exact ht
   have hd:rowMap F ∣ Part21.generic W:=
     map_dvd Part25.nativeRow ((dvd_pow_self F (by decide:293 ≠ 0)).trans dvd)
@@ -1521,7 +1521,7 @@ def GraphTests (w:Word) (s:Messages) (Δ:Finset K) (F:Row 4) (u:Three)
         SurfaceEnd V (at5 s) w s J first (rowMap (liftRow (slope F))) sel ∧
         Layer J (at5 s) (rest.filter middle) (fun _ => 4021)
           (Through V (at5 s) 135961 (CurveEnd V (at5 s) w s)) ∧
-        Layer (divisor F u) (at5 s) (rest \ rest.filter middle) (fun _ => 10076)
+        Layer (divisor F u) (at5 s) (rest \ rest.filter middle) (fun _ => 10276)
           (Through V (at5 s) 135961 (Last V (at5 s))))
 
 theorem splitCard {L T:Finset K} (sub:T ⊆ L) :
@@ -1534,7 +1534,7 @@ theorem graph_payment (hm:Part19.Messages6979 w Δ s)
     (hb:2 ≤ b) (hj:3 ≤ j) {u:Three}
     (hp: (graph F).IsPrime)
     (hg:Upper (chartSlices GenericField hb hj) (graph F) 3 (Proof04.Z b j))
-    (hd:Upper (chartSlices GenericField hb hj) (divisor F u) 2 (10076 * Proof04.R₀ b j))
+    (hd:Upper (chartSlices GenericField hb hj) (divisor F u) 2 (10276 * Proof04.R₀ b j))
     (inc: ∀ a ∈ Δ,Marked s F u a)
     (tests:GraphTests w s Δ F u hb hj) :
     (Δ.card:ℝ) ≤ graphPrice b j:=by
@@ -2563,8 +2563,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 34901 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179157 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 35095 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179060 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →

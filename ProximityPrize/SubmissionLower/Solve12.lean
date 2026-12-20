@@ -355,8 +355,8 @@ theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=
   L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 34901 u del)
-    (F:P1.FamilyAt 179157 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 35095 u del)
+    (F:P1.FamilyAt 179060 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
       H.Full ∧ charge H ≤ 256600000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),

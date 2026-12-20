@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Rounded7039
 import ProximityPrize.SubmissionLower.DonorSteps7024
 import ProximityPrize.SubmissionLower.MarkPairs7024
 
@@ -37,7 +38,7 @@ structure Reserved (e : Reserve) (E : Finset Poly4) : Prop where
 
 structure Continuation (e : Reserve) (E : Finset Poly4) : Prop where
   sub : E ⊆ through D f 5
-  disc : Discount D f e
+  disc : Discount D f e E
   rest : ∀ p ∈ through D f 5, p ∉ E → ordinaryCert W A J p
 
 lemma reserved_empty {e : Reserve} (h : debit W e = zeroClass4) : Reserved D f e ∅ := by
@@ -45,14 +46,16 @@ lemma reserved_empty {e : Reserve} (h : debit W e = zeroClass4) : Reserved D f e
   rw [h]
   exact ⟨⟨Nat.zero_le _, Nat.zero_le _, Nat.zero_le _, Nat.zero_le _⟩, Nat.zero_le _⟩
 
-theorem late_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Poly4}
+variable {σ : Share}
+
+theorem late_count (h : Estimates σ (pricing W) A J) {e : Reserve} {E : Finset Poly4}
     (r : Reserved D f e E) (past : Continuation D f e E) (hc : checks W e) :
-    ((heavy W f).biUnion (locus A J)).card ≤
+    σ.bill ((heavy W f).biUnion (locus A J)) ≤
       order W * fee ((pricing W).early (firstCap W e)) (volume (heavy W f \ E)) +
-        tailFee W e + (∑ p ∈ E, (locus A J p).card) := by
+        tailFee W e + (∑ p ∈ E, σ.bill (locus A J p)) := by
   let S := fun j => through D f j \ E
   let B := A.filter fun γ => ∀ a ∈ E, a ∉ J γ
-  let L := fun p => (locus B J p).card
+  let L := fun p => σ.bill (locus B J p)
   have hBA : B ⊆ A := Finset.filter_subset _ _
   have hs : ∀ j ≤ 5, ∀ p ∈ S j, p ≠ 0 :=
     fun j _ p hp => through_ne D f j p (Finset.mem_sdiff.mp hp).1
@@ -69,6 +72,7 @@ theorem late_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Pol
     obtain ⟨hin,hout⟩ := Finset.mem_sdiff.mp hp
     obtain ⟨ht,he⟩ := Finset.mem_sdiff.mp hin
     obtain ⟨q,hn,hcap,hvan⟩ := leaves_partner D f hj past.sub r.loss past.disc hc.2.2.1 ht he (fun h' => hout (Finset.mem_sdiff.mpr ⟨h',he⟩))
+    apply σ.bill_le.mpr
     exact h.simple (f.irr p (through_f D f j ht)) hn (remaining_ch W e j)
       (trim_ch _) (hx j hj.le p hin) hcap (hc.2.1 ⟨j,hj⟩)
       ((Finset.filter_subset _ _).trans hBA) (fun γ hγ => (Finset.mem_filter.mp hγ).2)
@@ -78,6 +82,7 @@ theorem late_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Pol
     intro p hp
     obtain ⟨hm,hne⟩ := Finset.mem_sdiff.mp hp
     obtain ⟨U,V,hn,hU,hV,hvan⟩ := past.rest p hm hne
+    apply σ.bill_le.mpr
     exact h.split (f.irr p (through_f D f 5 hm)) hn (remaining_ch W e 5)
       (Reserve.plain.ch W).2 (trim_ch _) (hx 5 le_rfl p hp) hU hV hc.2.2.2.1 hc.2.2.2.2
       ((Finset.filter_subset _ _).trans hBA) (fun γ hγ => (Finset.mem_filter.mp hγ).2)
@@ -94,17 +99,17 @@ theorem late_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Pol
     · push Not at hb'
       obtain ⟨a,hE,hJ⟩ := hb'
       exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨a,hE,Finset.mem_filter.mpr ⟨ha,hJ⟩⟩)
-  refine (Finset.card_le_card hcover).trans ((Finset.card_union_le _ _).trans ?_)
-  exact Nat.add_le_add (Finset.card_biUnion_le.trans (late_pay W e L S hsub hs hb hl ht))
-    Finset.card_biUnion_le
+  refine (σ.bill_mono hcover).trans ((σ.bill_union _ _).trans ?_)
+  exact Nat.add_le_add (σ.bill_biUnion.trans (late_pay W e L S hsub hs hb hl ht))
+    σ.bill_biUnion
 
 /-- When the remaining second-order degree is zero, only the
 first-order differential partner is needed. -/
-theorem slope_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Poly4}
+theorem slope_count (h : Estimates σ (pricing W) A J) {e : Reserve} {E : Finset Poly4}
     (r : Reserved D f e E) (hc : slopeChecks W e) :
-    ((heavy W f).biUnion (locus A J)).card ≤
+    σ.bill ((heavy W f).biUnion (locus A J)) ≤
       order W * fee ((pricing W).early (firstCap W e)) (volume (heavy W f \ E)) +
-        slopeFee W e + (∑ p ∈ E, (locus A J p).card) := by
+        slopeFee W e + (∑ p ∈ E, σ.bill (locus A J p)) := by
   let S := heavy W f \ E
   let x := remaining W e 0
   have hs : ∀ p ∈ S, p ≠ 0 := fun p hp => through_ne D f 0 p (Finset.mem_sdiff.mp hp).1
@@ -112,7 +117,7 @@ theorem slope_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Po
   have hu : x.1.2.2.1 = 0 := hc.2.1
   have hchx := hc.2.2.1
   have hchy := hc.2.2.2.1
-  have hl : ∀ p ∈ S, (locus A J p).card ≤ fee (slopeRate W e) (exactClass4 p) := by
+  have hl : ∀ p ∈ S, σ.bill (locus A J p) ≤ fee (slopeRate W e) (exactClass4 p) := by
     intro p hp
     have ht := Finset.mem_filter.mp (Finset.mem_sdiff.mp hp).1
     have hirr := f.irr p ht.1
@@ -123,12 +128,13 @@ theorem slope_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Po
       ⟨⟨hle.1.1, hle.1.2.1, by rw [he]; exact Nat.zero_le _, hle.1.2.2.2.trans (le_max_left _ _)⟩, hle.2⟩
     have hy : HasCap4 q (slopeY x) :=
       hasCap4_mono (c1 := slopeY (exactClass4 p)) ⟨⟨hle.1.1, Nat.succ_le_succ hle.1.2.1, le_rfl, Nat.succ_le_succ hle.1.2.2.2⟩, hle.2⟩ hcap
+    apply σ.bill_le.mpr
     exact h.simple hirr hn hchx hchy hx hy hc.2.2.2.2 (Finset.filter_subset _ _)
       (fun _ hγ => (Finset.mem_filter.mp hγ).2)
       (fun γ hγ => hvan γ (Finset.mem_filter.mp hγ).1 (Finset.mem_filter.mp hγ).2)
   let a := prefixRate W e 0
   let b := diff a (slopeRate W e)
-  have hsum : (∑ p ∈ S, (locus A J p).card) ≤ fee a (volume S) + fee b x := by
+  have hsum : (∑ p ∈ S, σ.bill (locus A J p)) ≤ fee a (volume S) + fee b x := by
     refine (Finset.sum_le_sum hl).trans ?_
     rw [← fee_vol S hs]
     have hle : ∀ i, slopeRate W e i ≤ a i + b i := by
@@ -141,7 +147,7 @@ theorem slope_count (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Po
   have ha : fee a (volume S) = order W * fee ((pricing W).early (firstCap W e)) (volume S) := by
     rw [show a = (fun i => order W * (pricing W).early (firstCap W e) i) from rfl, fee_scale]
   rw [ha] at hsum
-  refine Finset.card_biUnion_le.trans ?_
+  refine σ.bill_biUnion.trans ?_
   rw [← Finset.sum_sdiff r.heavy]
   exact Nat.add_le_add hsum le_rfl
 

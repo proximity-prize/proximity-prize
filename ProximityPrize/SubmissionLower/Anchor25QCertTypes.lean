@@ -6,10 +6,10 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.29 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.39 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 35-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the 41-bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. The bank and leaf modules use only this core
 and other pure Lean certificates to bound kernel replay memory.
 -/
@@ -18,19 +18,19 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179157
+def T7014 : Nat := 179060
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
 def aMax7014 : Nat := 398
 
-def mLoLo : Nat := 901
+def mLoLo : Nat := 391
 def mHiLo : Nat := 2600
-def hMaxLo : Nat := 3930000
+def hMaxLo : Nat := 6000000
 
 def mLoHi : Nat := 2601
-def mHiHi : Nat := 3726
-def hMaxHi : Nat := 4490000
+def mHiHi : Nat := 3349
+def hMaxHi : Nat := 6560000
 
 def SMAX : Nat := 1024
 
@@ -48,64 +48,70 @@ structure BankSpec where
   L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 35
+def NUM_BANKS : Nat := 41
 
-/-- Compact 35-bank pool (35 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
+/-- Compact 41-bank pool (35 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
-  | 0 => ⟨180, 58, 25, 4000000, 838⟩
-  | 1 => ⟨265, 68, 28, 2000000, 933⟩
-  | 2 => ⟨210, 71, 31, 4000000, 881⟩
-  | 3 => ⟨274, 78, 42, 2000000, 952⟩
-  | 4 => ⟨274, 91, 42, 2000000, 965⟩
-  | 5 => ⟨265, 92, 39, 4000000, 957⟩
-  | 6 => ⟨360, 108, 48, 5400000, 1068⟩
-  | 7 => ⟨348, 121, 54, 4000000, 1069⟩
-  | 8 => ⟨284, 88, 43, 2000000, 1572⟩
-  | 9 => ⟨302, 104, 49, 4000000, 1500⟩
-  | 10 => ⟨299, 108, 49, 4000000, 1500⟩
-  | 11 => ⟨304, 107, 49, 4000000, 1500⟩
-  | 12 => ⟨305, 100, 47, 4000000, 1500⟩
-  | 13 => ⟨300, 93, 43, 4000000, 1500⟩
-  | 14 => ⟨299, 88, 40, 4000000, 1500⟩
-  | 15 => ⟨284, 113, 49, 4000000, 1047⟩
-  | 16 => ⟨350, 108, 53, 4000000, 1108⟩
-  | 17 => ⟨533, 151, 67, 6500000, 1734⟩
-  | 18 => ⟨444, 120, 48, 6500000, 1353⟩
-  | 19 => ⟨744, 208, 92, 6500000, 1041⟩
-  | 20 => ⟨716, 216, 96, 6500000, 932⟩
-  | 21 => ⟨804, 264, 120, 6500000, 1068⟩
-  | 22 => ⟨958, 338, 151, 9500000, 1340⟩
-  | 23 => ⟨369, 110, 51, 6500000, 1979⟩
-  | 24 => ⟨413, 122, 57, 6500000, 2035⟩
-  | 25 => ⟨384, 120, 55, 6500000, 2004⟩
-  | 26 => ⟨392, 148, 68, 6500000, 2040⟩
-  | 27 => ⟨1004, 280, 134, 6500000, 2963⟩
-  | 28 => ⟨520, 160, 72, 6500000, 2372⟩
-  | 29 => ⟨500, 168, 82, 6500000, 2378⟩
-  | 30 => ⟨370, 116, 54, 6500000, 1658⟩
-  | 31 => ⟨410, 124, 61, 6500000, 734⟩
-  | 32 => ⟨1056, 298, 137, 7500000, 2244⟩
-  | 33 => ⟨492, 151, 74, 6500000, 643⟩
-  | _ => ⟨492, 186, 84, 6500000, 678⟩
+  | 0 => ⟨305, 100, 47, 3200000, 1500⟩
+  | 1 => ⟨210, 71, 31, 3200000, 881⟩
+  | 2 => ⟨300, 93, 43, 3200000, 1500⟩
+  | 3 => ⟨269, 73, 36, 3200000, 2342⟩
+  | 4 => ⟨191, 55, 25, 3200000, 2246⟩
+  | 5 => ⟨259, 70, 34, 3200000, 2329⟩
+  | 6 => ⟨191, 60, 27, 3200000, 2251⟩
+  | 7 => ⟨223, 83, 38, 3200000, 2306⟩
+  | 8 => ⟨217, 80, 36, 3200000, 2297⟩
+  | 9 => ⟨191, 71, 32, 3200000, 2262⟩
+  | 10 => ⟨180, 58, 25, 3200000, 838⟩
+  | 11 => ⟨284, 88, 43, 2000000, 1572⟩
+  | 12 => ⟨269, 77, 38, 3200000, 2346⟩
+  | 13 => ⟨217, 63, 28, 3200000, 2280⟩
+  | 14 => ⟨274, 79, 36, 3200000, 2353⟩
+  | 15 => ⟨191, 66, 30, 3200000, 2257⟩
+  | 16 => ⟨267, 84, 38, 3200000, 2351⟩
+  | 17 => ⟨217, 68, 31, 3200000, 2285⟩
+  | 18 => ⟨274, 91, 43, 3200000, 1715⟩
+  | 19 => ⟨239, 69, 31, 3200000, 2308⟩
+  | 20 => ⟨255, 74, 34, 3200000, 2329⟩
+  | 21 => ⟨274, 91, 42, 2000000, 965⟩
+  | 22 => ⟨259, 74, 36, 3200000, 2333⟩
+  | 23 => ⟨289, 79, 39, 3200000, 2368⟩
+  | 24 => ⟨275, 112, 54, 4100000, 1987⟩
+  | 25 => ⟨309, 84, 41, 3200000, 2393⟩
+  | 26 => ⟨377, 112, 54, 4100000, 2089⟩
+  | 27 => ⟨346, 104, 50, 4100000, 2050⟩
+  | 28 => ⟨377, 122, 59, 4100000, 2099⟩
+  | 29 => ⟨377, 128, 62, 4100000, 2105⟩
+  | 30 => ⟨360, 122, 59, 4100000, 2082⟩
+  | 31 => ⟨289, 100, 48, 3200000, 2389⟩
+  | 32 => ⟨334, 99, 47, 4100000, 2033⟩
+  | 33 => ⟨384, 123, 57, 4200000, 507⟩
+  | 34 => ⟨255, 80, 36, 3200000, 2335⟩
+  | 35 => ⟨299, 85, 40, 3200000, 2384⟩
+  | 36 => ⟨303, 92, 44, 4100000, 1995⟩
+  | 37 => ⟨306, 99, 47, 3200000, 2405⟩
+  | 38 => ⟨306, 89, 40, 3200000, 2395⟩
+  | 39 => ⟨303, 112, 54, 4100000, 415⟩
+  | _ => ⟨303, 118, 57, 4100000, 421⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (533, 151, 67, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (520, 168, 82, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 6 then (305, 108, 49, 4000000)
-  else if r = 2 ∧ h = 1 ∧ d = 7 then (299, 108, 49, 4000000)
-  else if d = 8 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (299, 113, 49, 4000000)
-  else (305, 100, 47, 4000000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (535, 163, 74, 8500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (440, 145, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (470, 163, 75, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (545, 189, 90, 9500000)
+  else if 5 ≤ d ∧ d ≤ 11 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (355, 122, 55, 6500000)
+  else (323, 109, 54, 4200000)
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (1056, 298, 137, 7500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (744, 216, 96, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 6 then (804, 264, 120, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 7 then (958, 338, 151, 9500000)
-  else if d = 8 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (500, 186, 84, 6500000)
-  else (413, 124, 61, 6500000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (770, 217, 103, 9300000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (571, 177, 83, 6900000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (633, 213, 99, 8100000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (754, 262, 119, 11800000)
+  else if 5 ≤ d ∧ d ≤ 11 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (490, 165, 78, 7100000)
+  else (384, 129, 62, 4200000)
 
 /-- The bounded parameter λ allows the unused pole budget mHi - m.
 For r = 2 it reaches b*d + mHi - 2. For r ≥ 3 use the unshifted lower bound. -/
@@ -261,7 +267,7 @@ def checkProfileCanon (isHi : Bool) (d r h : Nat) (ivs : List AQInterval) : Bool
   let mHi := if isHi then mHiHi else mHiLo
   let hMax := if isHi then hMaxHi else hMaxLo
   let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
-  checkIntervalListCore mLo mHi hMax isHi D_t w_t u_t A_t
+  checkIntervalListCore mLo mHi hMax true D_t w_t u_t A_t
     (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
     (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
     (fun i => let bk := getBank i; statsWU bk.D bk.w bk.u)
@@ -320,7 +326,7 @@ theorem checkProfileCanon_of_cache {isHi : Bool} {d r h : Nat} {ivs : List AQInt
     (hhpS : ∀ i, mask i = true → pSt i = let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
     (hok : checkIntervalListCore
       (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo) (if isHi then hMaxHi else hMaxLo)
-      isHi
+      true
       (if isHi then tierBankHi d r h else tierBankLo d r h).1
       (if isHi then tierBankHi d r h else tierBankLo d r h).2.1
       (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.1

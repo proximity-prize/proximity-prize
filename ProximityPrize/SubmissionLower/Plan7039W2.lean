@@ -1,0 +1,23 @@
+import ProximityPrize.SubmissionLower.Sheet7039W2
+import ProximityPrize.SubmissionLower.Close7039
+
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxHeartbeats 27000000
+set_option maxRecDepth 24000
+
+namespace Koala7039
+open Koala7000.MiddleBanks Koala7014.ReverseCheck Koala7000.Cascade26A
+def path2 : List Stage := [
+  ⟨⟨141, 191, 62, 62, 31, 18, 208⟩, 31, 33, true⟩]
+
+theorem cells2 : sizeOK cell2 ∧ cell2.ones 4 = cell2.ones 5 ∧ common (xPlan cell2) ∧
+    cell2.h0.A ≤ 25000 := ⟨by decide +kernel, rfl, by decide +kernel, by decide +kernel⟩
+
+theorem pay2 : listOK cell2 .plain cell2.skI.A path2 ∧ checks (xPlan cell2) .plain ∧
+    payTotal cell2 .plain path2 + 50000000000 ≤ middleCap := by
+  refine ⟨?_,by decide +kernel, by decide +kernel⟩
+  unfold path2
+  refine ⟨by decide +kernel, ?_⟩; rw [listOK]; decide +kernel
+
+end Koala7039

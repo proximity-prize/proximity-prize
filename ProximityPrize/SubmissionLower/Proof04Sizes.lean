@@ -225,13 +225,13 @@ theorem flow_five {f:Row 4} (hb:0 < deg (rowMap f)) (hj:3 ≤ idx (rowMap f)) :
         rw [hw]
         simp [weightedTotalDegree,Finsupp.weight_apply])
 
-theorem lower_box {u:Jets k 3} (ht:u.totalDegree ≤ 213551588)
-    (hj:weightedTotalDegree Fin.val u ≤ 72087676) :
+theorem lower_box {u:Jets k 3} (ht:u.totalDegree ≤ 213619188)
+    (hj:weightedTotalDegree Fin.val u ≤ 72107876) :
     up (up u) ∈ five.box k lowerCap:=by
   rw [five.mem_box,deg_five]
   intro i
   fin_cases i
-  · change weightedTotalDegree (1:Fin 4 → ℕ) (up u) ≤ 213551588
+  · change weightedTotalDegree (1:Fin 4 → ℕ) (up u) ≤ 213619188
     rw [wt_up,show (1:Fin 4 → ℕ) ∘ Fin.castSucc = 1 from rfl,weightedTotalDegree_one]
     exact ht
   · exact (wt_up u Fin.val).le.trans hj

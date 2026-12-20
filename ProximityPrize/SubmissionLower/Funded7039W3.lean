@@ -1,0 +1,29 @@
+import ProximityPrize.SubmissionLower.Cell7039W3
+import ProximityPrize.SubmissionLower.Funding7039
+
+set_option Elab.async false
+set_option autoImplicit false
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 24000
+
+namespace Koala7039
+open Koala7000.MiddleBanks Koala7014.ReverseCheck Koala7000.Cascade26A
+theorem funding3 : Funding cell3 where
+  separated := by decide +kernel
+  lowTwo := fun _ h => False.elim ((by decide +kernel : ¬2031 ≤ cell3.hi) h)
+  lowThree := fun _ h => False.elim ((by decide +kernel : ¬2031 ≤ cell3.hi) h)
+  midSmall := fun _ h => False.elim ((by decide +kernel : ¬2601 ≤ cell3.hi) h)
+  midLarge := fun _ h => False.elim ((by decide +kernel : ¬2601 ≤ cell3.hi) h)
+  midThree := fun _ h => False.elim ((by decide +kernel : ¬2601 ≤ cell3.hi) h)
+  endSmall := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  endFive := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  endSeven := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  endEight := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  lateEight := fun _ h => False.elim ((by decide +kernel : ¬3001 ≤ cell3.hi) h)
+  endShort := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  endSix := fun _ h => False.elim ((by decide +kernel : ¬3201 ≤ cell3.hi) h)
+  endNine := fun _ h => False.elim ((by decide +kernel : ¬2901 ≤ cell3.hi) h)
+  lateNine := fun _ h => False.elim ((by decide +kernel : ¬3001 ≤ cell3.hi) h)
+  endLong := fun _ h => False.elim ((by decide +kernel : ¬3201 ≤ cell3.hi) h)
+
+end Koala7039

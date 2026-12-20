@@ -1,24 +1,30 @@
-import ProximityPrize.SubmissionLower.AnchorRankGroup1
 import ProximityPrize.SubmissionLower.AnchorRankGroup10
+import ProximityPrize.SubmissionLower.AnchorRankGroup11
+import ProximityPrize.SubmissionLower.AnchorRankGroup13
 import ProximityPrize.SubmissionLower.AnchorRankGroup14
 import ProximityPrize.SubmissionLower.AnchorRankGroup15
-import ProximityPrize.SubmissionLower.AnchorRankGroup18
-import ProximityPrize.SubmissionLower.AnchorRankGroup19
+import ProximityPrize.SubmissionLower.AnchorRankGroup16
+import ProximityPrize.SubmissionLower.AnchorRankGroup17
 import ProximityPrize.SubmissionLower.AnchorRankGroup2
-import ProximityPrize.SubmissionLower.AnchorRankGroup20
 import ProximityPrize.SubmissionLower.AnchorRankGroup21
 import ProximityPrize.SubmissionLower.AnchorRankGroup22
-import ProximityPrize.SubmissionLower.AnchorRankGroup23
-import ProximityPrize.SubmissionLower.AnchorRankGroup25
-import ProximityPrize.SubmissionLower.AnchorRankGroup27
 import ProximityPrize.SubmissionLower.AnchorRankGroup28
-import ProximityPrize.SubmissionLower.AnchorRankGroup29
 import ProximityPrize.SubmissionLower.AnchorRankGroup30
-import ProximityPrize.SubmissionLower.AnchorRankGroup4
+import ProximityPrize.SubmissionLower.AnchorRankGroup32
+import ProximityPrize.SubmissionLower.AnchorRankGroup34
+import ProximityPrize.SubmissionLower.AnchorRankGroup35
+import ProximityPrize.SubmissionLower.AnchorRankGroup36
+import ProximityPrize.SubmissionLower.AnchorRankGroup37
+import ProximityPrize.SubmissionLower.AnchorRankGroup38
+import ProximityPrize.SubmissionLower.AnchorRankGroup40
+import ProximityPrize.SubmissionLower.AnchorRankGroup41
+import ProximityPrize.SubmissionLower.AnchorRankGroup42
+import ProximityPrize.SubmissionLower.AnchorRankGroup43
+import ProximityPrize.SubmissionLower.AnchorRankGroup45
+import ProximityPrize.SubmissionLower.AnchorRankGroup46
 import ProximityPrize.SubmissionLower.AnchorRankGroup5
 import ProximityPrize.SubmissionLower.AnchorRankGroup6
 import ProximityPrize.SubmissionLower.AnchorRankGroup7
-import ProximityPrize.SubmissionLower.AnchorRankGroup8
 import ProximityPrize.SubmissionLower.Anchor25QCertTypes
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks0
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks1
@@ -26,7 +32,7 @@ import ProximityPrize.SubmissionLower.Anchor25QCertBanks2
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 
 namespace Koala7000.Anchor25QCert
@@ -59,15 +65,21 @@ def yTblLit (idx : Nat) : BTree Nat × BTree Nat :=
   | 23 => (yB_u23, yT_u23)
   | 24 => (yB_u24, yT_u24)
   | 25 => (yB_u25, yT_u25)
-  | 26 => (yB_u26, yT_u26)
-  | 27 => (yB_u27, yT_u27)
-  | 28 => (yB_u28, yT_u28)
-  | 29 => (yB_u29, yT_u29)
-  | 30 => (yB_u30, yT_u30)
-  | 31 => (yB_u31, yT_u31)
-  | 32 => (yB_u32, yT_u32)
-  | 33 => (yB_u33, yT_u33)
-  | _ => (yB_u34, yT_u34)
+  | 26 => (yB_u24, yT_u24)
+  | 27 => (yB_u26, yT_u26)
+  | 28 => (yB_u27, yT_u27)
+  | 29 => (yB_u28, yT_u28)
+  | 30 => (yB_u27, yT_u27)
+  | 31 => (yB_u29, yT_u29)
+  | 32 => (yB_u30, yT_u30)
+  | 33 => (yB_u31, yT_u31)
+  | 34 => (yB_u8, yT_u8)
+  | 35 => (yB_u32, yT_u32)
+  | 36 => (yB_u33, yT_u33)
+  | 37 => (yB_u30, yT_u30)
+  | 38 => (yB_u34, yT_u34)
+  | 39 => (yB_u24, yT_u24)
+  | _ => (yB_u35, yT_u35)
 
 theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildWUTables bk.w bk.u := by
   intro i hi
@@ -98,90 +110,108 @@ theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildW
   | 23 => exact hyWU_23.symm
   | 24 => exact hyWU_24.symm
   | 25 => exact hyWU_25.symm
-  | 26 => exact hyWU_26.symm
-  | 27 => exact hyWU_27.symm
-  | 28 => exact hyWU_28.symm
-  | 29 => exact hyWU_29.symm
-  | 30 => exact hyWU_30.symm
-  | 31 => exact hyWU_31.symm
-  | 32 => exact hyWU_32.symm
-  | 33 => exact hyWU_33.symm
-  | 34 => exact hyWU_34.symm
-  | _ + 35 => unfold NUM_BANKS at hi; omega
+  | 26 => exact hyWU_24.symm
+  | 27 => exact hyWU_26.symm
+  | 28 => exact hyWU_27.symm
+  | 29 => exact hyWU_28.symm
+  | 30 => exact hyWU_27.symm
+  | 31 => exact hyWU_29.symm
+  | 32 => exact hyWU_30.symm
+  | 33 => exact hyWU_31.symm
+  | 34 => exact hyWU_8.symm
+  | 35 => exact hyWU_32.symm
+  | 36 => exact hyWU_33.symm
+  | 37 => exact hyWU_30.symm
+  | 38 => exact hyWU_34.symm
+  | 39 => exact hyWU_24.symm
+  | 40 => exact hyWU_35.symm
+  | _ + 41 => unfold NUM_BANKS at hi; omega
 
-private theorem hySt_0 : statsWU 180 58 25 = (134368, 13974051, 4996862, 1722182059) := groupStats_180_58_25
-private theorem hySt_1 : statsWU 265 68 28 = (275848, 41114431, 12049094, 7394154389) := groupStats_265_68_28
-private theorem hySt_2 : statsWU 210 71 31 = (230256, 28116160, 10490000, 4050029200) := groupStats_210_71_31
-private theorem hySt_3 : statsWU 274 78 42 = (377600, 58881200, 19147440, 10984393200) := groupStats_274_78_42
-private theorem hySt_4 : statsWU 274 91 42 = (493425, 78435225, 28994427, 14722882875) := groupStats_274_91_42
-private theorem hySt_5 : statsWU 265 92 39 = (475200, 73487340, 27967880, 13370085540) := groupStats_265_92_39
-private theorem hySt_6 : statsWU 360 108 48 = (917623, 189185766, 64033004, 46444684104) := groupStats_360_108_48
-private theorem hySt_7 : statsWU 348 121 54 = (1078990, 219192050, 84031090, 52354180560) := groupStats_348_121_54
-private theorem hySt_8 : statsWU 284 88 43 = (487784, 79655026, 27846962, 15450598174) := groupStats_284_88_43
-private theorem hySt_9 : statsWU 302 104 49 = (702800, 123738300, 47222525, 25640019300) := groupStats_302_104_49
-private theorem hySt_10 : statsWU 299 108 49 = (738000, 129494750, 51285550, 26630472250) := groupStats_299_108_49
-private theorem hySt_11 : statsWU 304 107 49 = (741925, 131884175, 51162825, 27538401925) := groupStats_304_107_49
-private theorem hySt_12 : statsWU 305 100 47 = (663552, 117216936, 42927440, 24474067704) := groupStats_305_100_47
-private theorem hySt_13 : statsWU 300 93 43 = (571098, 98518706, 34375264, 20185283404) := groupStats_300_93_43
-private theorem hySt_14 : statsWU 299 88 40 = (514304, 87861606, 29293516, 17905867434) := groupStats_299_88_40
-private theorem hySt_15 : statsWU 284 113 49 = (742625, 125521500, 53573300, 24654181500) := groupStats_284_113_49
-private theorem hySt_16 : statsWU 350 108 53 = (898128, 180659556, 62982909, 43167488364) := groupStats_350_108_53
-private theorem hySt_17 : statsWU 533 151 67 = (2650130, 803448900, 259135216, 291315563370) := groupStats_533_151_67
-private theorem hySt_18 : statsWU 444 120 48 = (1377145, 345888746, 105830592, 104327647634) := groupStats_444_120_48
-private theorem hySt_19 : statsWU 744 208 92 = (6974721, 2947155120, 940032778, 1490605686648) := groupStats_744_208_92
-private theorem hySt_20 : statsWU 716 216 96 = (7147833, 2933146722, 998914536, 1431688954762) := groupStats_716_216_96
-private theorem hySt_21 : statsWU 804 264 120 = (11807785, 5499971510, 2016254460, 3025004437070) := groupStats_804_264_120
-private theorem hySt_22 : statsWU 958 338 151 = (22575040, 12651445336, 4918049832, 8318939838872) := groupStats_958_338_151
-private theorem hySt_23 : statsWU 369 110 51 = (982800, 207534340, 70097690, 52208109460) := groupStats_369_110_51
-private theorem hySt_24 : statsWU 413 122 57 = (1351284, 319023287, 107002199, 89783050511) := groupStats_413_122_57
-private theorem hySt_25 : statsWU 384 120 55 = (1201200, 265512940, 93288580, 69635641460) := groupStats_384_120_55
-private theorem hySt_26 : statsWU 392 148 68 = (1782891, 412777458, 169817878, 111522771864) := groupStats_392_148_68
-private theorem hySt_27 : statsWU 1004 280 134 = (17165925, 9785973015, 3132789705, 6677556593085) := groupStats_1004_280_134
-private theorem hySt_28 : statsWU 520 160 72 = (2865177, 855966756, 296600460, 303730669884) := groupStats_520_160_72
-private theorem hySt_29 : statsWU 500 168 82 = (3011157, 874908395, 327962299, 299650604833) := groupStats_500_168_82
-private theorem hySt_30 : statsWU 370 116 54 = (1084545, 231083160, 81491025, 58405959150) := groupStats_370_116_54
-private theorem hySt_31 : statsWU 410 124 61 = (1384832, 325507936, 111612989, 91024220704) := groupStats_410_124_61
-private theorem hySt_32 : statsWU 1056 298 137 = (20299248, 12188113011, 3933024610, 8750890181979) := groupStats_1056_298_137
-private theorem hySt_33 : statsWU 492 151 74 = (2442375, 690170325, 239709775, 231694061625) := groupStats_492_151_74
-private theorem hySt_34 : statsWU 492 186 84 = (3502000, 1017830035, 418824070, 345107610475) := groupStats_492_186_84
+private theorem hySt_0 : statsWU 305 100 47 = (663552, 117216936, 42927440, 24474067704) := groupStats_305_100_47
+private theorem hySt_1 : statsWU 210 71 31 = (230256, 28116160, 10490000, 4050029200) := groupStats_210_71_31
+private theorem hySt_2 : statsWU 300 93 43 = (571098, 98518706, 34375264, 20185283404) := groupStats_300_93_43
+private theorem hySt_3 : statsWU 269 73 36 = (328301, 49983300, 15593243, 9139861878) := groupStats_269_73_36
+private theorem hySt_4 : statsWU 191 55 25 = (132587, 14430221, 4712500, 1878510751) := groupStats_191_55_25
+private theorem hySt_5 : statsWU 259 70 34 = (291375, 42692265, 13265280, 7515886035) := groupStats_259_70_34
+private theorem hySt_6 : statsWU 191 60 27 = (154224, 16964878, 5963048, 2215853066) := groupStats_191_60_27
+private theorem hySt_7 : statsWU 223 83 38 = (327405, 43027595, 17461470, 6612745295) := groupStats_223_83_38
+private theorem hySt_8 : statsWU 217 80 36 = (296370, 37848225, 15217212, 5657636145) := groupStats_217_80_36
+private theorem hySt_9 : statsWU 191 71 32 = (206580, 23247400, 9406804, 3060776620) := groupStats_191_71_32
+private theorem hySt_10 : statsWU 180 58 25 = (134368, 13974051, 4996862, 1722182059) := groupStats_180_58_25
+private theorem hySt_11 : statsWU 284 88 43 = (487784, 79655026, 27846962, 15450598174) := groupStats_284_88_43
+private theorem hySt_12 : statsWU 269 77 38 = (361140, 55322540, 18072860, 10134431840) := groupStats_269_77_38
+private theorem hySt_13 : statsWU 217 63 28 = (194706, 24099348, 7916188, 3564468474) := groupStats_217_63_28
+private theorem hySt_14 : statsWU 274 79 36 = (383394, 59872956, 19610370, 11174625374) := groupStats_274_79_36
+private theorem hySt_15 : statsWU 191 66 30 = (182373, 20314517, 7742746, 2664654197) := groupStats_191_66_30
+private theorem hySt_16 : statsWU 267 84 38 = (414258, 63718135, 22467406, 11627995379) := groupStats_267_84_38
+private theorem hySt_17 : statsWU 217 68 31 = (223744, 27954928, 9821536, 4146890448) := groupStats_217_68_31
+private theorem hySt_18 : statsWU 274 91 43 = (494802, 78655192, 29116274, 14764067010) := groupStats_274_91_43
+private theorem hySt_19 : statsWU 239 69 31 = (256464, 34939216, 11437520, 5689552544) := groupStats_239_69_31
+private theorem hySt_20 : statsWU 255 74 34 = (314265, 45709055, 15059380, 7942209835) := groupStats_255_74_34
+private theorem hySt_21 : statsWU 274 91 42 = (493425, 78435225, 28994427, 14722882875) := groupStats_274_91_42
+private theorem hySt_22 : statsWU 259 74 36 = (321789, 47451131, 15469885, 8369284079) := groupStats_259_74_36
+private theorem hySt_23 : statsWU 289 79 39 = (410820, 67253120, 21119920, 13213871140) := groupStats_289_79_39
+private theorem hySt_24 : statsWU 275 112 54 = (713900, 117271055, 51396510, 22335623805) := groupStats_275_112_54
+private theorem hySt_25 : statsWU 309 84 41 = (495264, 86634086, 27077120, 18194899954) := groupStats_309_84_41
+private theorem hySt_26 : statsWU 377 112 54 = (1044890, 225339290, 76041240, 57906843280) := groupStats_377_112_54
+private theorem hySt_27 : statsWU 346 104 50 = (827475, 164010220, 55881465, 38701983760) := groupStats_346_104_50
+private theorem hySt_28 : statsWU 377 122 59 = (1217280, 265353280, 96292930, 68426512960) := groupStats_377_122_59
+private theorem hySt_29 : statsWU 377 128 62 = (1325394, 290762178, 109855536, 75141881808) := groupStats_377_128_62
+private theorem hySt_30 : statsWU 360 122 59 = (1152000, 241264960, 90996920, 59536356160) := groupStats_360_122_59
+private theorem hySt_31 : statsWU 289 100 48 = (623280, 105082411, 40291622, 20842890929) := groupStats_289_100_48
+private theorem hySt_32 : statsWU 334 99 47 = (726312, 138728560, 46677192, 31585420808) := groupStats_334_99_47
+private theorem hySt_33 : statsWU 384 123 57 = (1257121, 278752495, 100081813, 73183466113) := groupStats_384_123_57
+private theorem hySt_34 : statsWU 255 80 36 = (359640, 52811580, 18566304, 9204077820) := groupStats_255_80_36
+private theorem hySt_35 : statsWU 299 85 40 = (485645, 82625660, 26800265, 16817603450) := groupStats_299_85_40
+private theorem hySt_36 : statsWU 303 92 44 = (568890, 98864850, 33955170, 20441440740) := groupStats_303_92_44
+private theorem hySt_37 : statsWU 306 99 47 = (655080, 115898704, 41993128, 24263804072) := groupStats_306_99_47
+private theorem hySt_38 : statsWU 306 89 40 = (538125, 93949450, 30981650, 19585755350) := groupStats_306_89_40
+private theorem hySt_39 : statsWU 303 112 54 = (804760, 143575025, 58161730, 29956551735) := groupStats_303_112_54
+private theorem hySt_40 : statsWU 303 118 57 = (881020, 158384921, 66965147, 33143633477) := groupStats_303_118_57
 
 def yStLit (idx : Nat) : Nat × Nat × Nat × Nat :=
   match idx with
-  | 0 => (134368, 13974051, 4996862, 1722182059)
-  | 1 => (275848, 41114431, 12049094, 7394154389)
-  | 2 => (230256, 28116160, 10490000, 4050029200)
-  | 3 => (377600, 58881200, 19147440, 10984393200)
-  | 4 => (493425, 78435225, 28994427, 14722882875)
-  | 5 => (475200, 73487340, 27967880, 13370085540)
-  | 6 => (917623, 189185766, 64033004, 46444684104)
-  | 7 => (1078990, 219192050, 84031090, 52354180560)
-  | 8 => (487784, 79655026, 27846962, 15450598174)
-  | 9 => (702800, 123738300, 47222525, 25640019300)
-  | 10 => (738000, 129494750, 51285550, 26630472250)
-  | 11 => (741925, 131884175, 51162825, 27538401925)
-  | 12 => (663552, 117216936, 42927440, 24474067704)
-  | 13 => (571098, 98518706, 34375264, 20185283404)
-  | 14 => (514304, 87861606, 29293516, 17905867434)
-  | 15 => (742625, 125521500, 53573300, 24654181500)
-  | 16 => (898128, 180659556, 62982909, 43167488364)
-  | 17 => (2650130, 803448900, 259135216, 291315563370)
-  | 18 => (1377145, 345888746, 105830592, 104327647634)
-  | 19 => (6974721, 2947155120, 940032778, 1490605686648)
-  | 20 => (7147833, 2933146722, 998914536, 1431688954762)
-  | 21 => (11807785, 5499971510, 2016254460, 3025004437070)
-  | 22 => (22575040, 12651445336, 4918049832, 8318939838872)
-  | 23 => (982800, 207534340, 70097690, 52208109460)
-  | 24 => (1351284, 319023287, 107002199, 89783050511)
-  | 25 => (1201200, 265512940, 93288580, 69635641460)
-  | 26 => (1782891, 412777458, 169817878, 111522771864)
-  | 27 => (17165925, 9785973015, 3132789705, 6677556593085)
-  | 28 => (2865177, 855966756, 296600460, 303730669884)
-  | 29 => (3011157, 874908395, 327962299, 299650604833)
-  | 30 => (1084545, 231083160, 81491025, 58405959150)
-  | 31 => (1384832, 325507936, 111612989, 91024220704)
-  | 32 => (20299248, 12188113011, 3933024610, 8750890181979)
-  | 33 => (2442375, 690170325, 239709775, 231694061625)
-  | _ => (3502000, 1017830035, 418824070, 345107610475)
+  | 0 => (663552, 117216936, 42927440, 24474067704)
+  | 1 => (230256, 28116160, 10490000, 4050029200)
+  | 2 => (571098, 98518706, 34375264, 20185283404)
+  | 3 => (328301, 49983300, 15593243, 9139861878)
+  | 4 => (132587, 14430221, 4712500, 1878510751)
+  | 5 => (291375, 42692265, 13265280, 7515886035)
+  | 6 => (154224, 16964878, 5963048, 2215853066)
+  | 7 => (327405, 43027595, 17461470, 6612745295)
+  | 8 => (296370, 37848225, 15217212, 5657636145)
+  | 9 => (206580, 23247400, 9406804, 3060776620)
+  | 10 => (134368, 13974051, 4996862, 1722182059)
+  | 11 => (487784, 79655026, 27846962, 15450598174)
+  | 12 => (361140, 55322540, 18072860, 10134431840)
+  | 13 => (194706, 24099348, 7916188, 3564468474)
+  | 14 => (383394, 59872956, 19610370, 11174625374)
+  | 15 => (182373, 20314517, 7742746, 2664654197)
+  | 16 => (414258, 63718135, 22467406, 11627995379)
+  | 17 => (223744, 27954928, 9821536, 4146890448)
+  | 18 => (494802, 78655192, 29116274, 14764067010)
+  | 19 => (256464, 34939216, 11437520, 5689552544)
+  | 20 => (314265, 45709055, 15059380, 7942209835)
+  | 21 => (493425, 78435225, 28994427, 14722882875)
+  | 22 => (321789, 47451131, 15469885, 8369284079)
+  | 23 => (410820, 67253120, 21119920, 13213871140)
+  | 24 => (713900, 117271055, 51396510, 22335623805)
+  | 25 => (495264, 86634086, 27077120, 18194899954)
+  | 26 => (1044890, 225339290, 76041240, 57906843280)
+  | 27 => (827475, 164010220, 55881465, 38701983760)
+  | 28 => (1217280, 265353280, 96292930, 68426512960)
+  | 29 => (1325394, 290762178, 109855536, 75141881808)
+  | 30 => (1152000, 241264960, 90996920, 59536356160)
+  | 31 => (623280, 105082411, 40291622, 20842890929)
+  | 32 => (726312, 138728560, 46677192, 31585420808)
+  | 33 => (1257121, 278752495, 100081813, 73183466113)
+  | 34 => (359640, 52811580, 18566304, 9204077820)
+  | 35 => (485645, 82625660, 26800265, 16817603450)
+  | 36 => (568890, 98864850, 33955170, 20441440740)
+  | 37 => (655080, 115898704, 41993128, 24263804072)
+  | 38 => (538125, 93949450, 30981650, 19585755350)
+  | 39 => (804760, 143575025, 58161730, 29956551735)
+  | _ => (881020, 158384921, 66965147, 33143633477)
 
 theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU bk.D bk.w bk.u := by
   intro i hi
@@ -221,6 +251,12 @@ theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU 
   | 32 => exact hySt_32.symm
   | 33 => exact hySt_33.symm
   | 34 => exact hySt_34.symm
-  | _ + 35 => unfold NUM_BANKS at hi; omega
+  | 35 => exact hySt_35.symm
+  | 36 => exact hySt_36.symm
+  | 37 => exact hySt_37.symm
+  | 38 => exact hySt_38.symm
+  | 39 => exact hySt_39.symm
+  | 40 => exact hySt_40.symm
+  | _ + 41 => unfold NUM_BANKS at hi; omega
 
 end Koala7000.Anchor25QCert

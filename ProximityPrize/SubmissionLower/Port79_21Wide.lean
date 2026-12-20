@@ -224,9 +224,9 @@ instance pointFinite (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
   Module.Finite.of_injective (flatten Γ s r) (flatten_injective Γ s r)
 
 theorem point_upper (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
-    Module.finrank Geom (pointLayer Γ s r) ≤ 381995115465691601884534120 := by
-  have hd : Module.finrank Geom Padded = 381995115465691601884534120 :=
-    exact_finrank24000 8432500 132505 (by decide) (by decide) (by decide)
+    Module.finrank Geom (pointLayer Γ s r) ≤ 381999664686162736600256370 := by
+  have hd : Module.finrank Geom Padded = 381999664686162736600256370 :=
+    exact_finrank24000 8432500 132380 (by decide) (by decide) (by decide)
   exact (LinearMap.finrank_le_finrank_of_injective (f := flatten Γ s r)
     (flatten_injective Γ s r)).trans hd.le
 
@@ -234,7 +234,7 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4299768000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4297440000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
     have hj : j.val < 198073488001 := j.isLt
     rw [MvPolynomial.coeff_C_mul]
@@ -256,9 +256,9 @@ theorem point_lower (h : Good w Γ s) (r : ℕ) :
   simpa only [Fintype.card_prod, Fintype.card_fin] using hq.fintype_card_le_finrank
 
 theorem point_mass (h : Good w Γ s) :
-    183584444831460581725231829231 ≤
+    183896996538391446042528152935 ≤
       ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have strong : 926850163968101231 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
+  have strong : 928428122280872935 ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
     have h := (bank_rank w).trans (bank_le_layers w)
     unfold sourceNeed width at h
     omega
@@ -269,8 +269,8 @@ theorem point_mass (h : Good w Γ s) :
 theorem point_margin (h : Good w Γ s) :
     4 * 599 * Module.finrank Geom (pointLayer Γ s 0) <
       5 * ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have margin : 4 * 599 * 381995115465691601884534120 <
-      5 * 183584444831460581725231829231 := by decide
+  have margin : 4 * 599 * 381999664686162736600256370 <
+      5 * 183896996538391446042528152935 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (point_upper Γ s 0))
     (margin.trans_le (Nat.mul_le_mul_left 5 (point_mass h)))
 
