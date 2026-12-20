@@ -1,4 +1,6 @@
 import ProximityPrize.SubmissionLower.KListTariff7000
+open Koala7000.WiderDonor (wider widerShape wideCaps wideGq wideMonotone wideCofactorIndex wideCofactorZero wideCofactor wideCapRow wideRows mem_wideRows wideLayerBound wideLayerCost wideTelescope wideLayer wider_prefix wider_moments)
+
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
@@ -16,7 +18,7 @@ set_option autoImplicit true
 namespace Koala7000.ProfileList
 noncomputable section
 open i4 MvPolynomial Finset Filter
-open P5_8 (Jn Equation caps donorCaps)
+open P5_8 (Jn Equation caps )
 open P5_8_5
 open scoped BigOperators Polynomial
 open P5_8_5 (cp0)
@@ -93,7 +95,7 @@ theorem ePy {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w)
     (enK_7000 (F.charts i.1) i.2).2.trans
       (dOy (hn i.1) (hrel i.1) ((F.charts i.1).minimal i.2))
   let a :=(smallCaps.wD (caps d.common)).repair
-  let b:=(donorCaps.wD (caps d.common)).repair
+  let b:=(wideCaps.wD (caps d.common)).repair
   have hs :jetCaps (∏ i,p i)=sumCaps univ (jetCaps ∘ p) :=
     eOT _ _ (ne_zero_of_dvd_ne_zero hL F.bKQ)
   have ha :within (sumCaps univ (jetCaps ∘ p)) a := by
@@ -320,8 +322,8 @@ private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
   exact hcast.trans (z3b (zBI _ hF.count) _)
 private theorem tariff_shape {a :Jn} (ha :Allocation a) :Rz (tariffShape a) := by
   obtain ⟨hB,hJ,_,_,hc,_,_⟩:=ha
-  have hbound:max 2 (max a.B a.J)≤198:= by omega
-  have hchar :max N (198*(198-1))<p:= by decide
+  have hbound:max 2 (max a.B a.J)≤211:= by omega
+  have hchar :max N (211*(211-1))<p:= by decide
   refine ⟨Nat.zero_lt_one,?_,?_,?_,?_,?_,?_⟩
   · change 0< max 1 a.C
     omega

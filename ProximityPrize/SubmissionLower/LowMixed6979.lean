@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179147 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179050 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -80,7 +80,8 @@ def Occupancy (w:Word) (Γ:Finset K) (s:Messages):Prop:=
 theorem occupancy (h:Part19.Messages6979 w Γ s):Occupancy w Γ s:=by
   intro Δ hΔ u hu ht
   have m:=h.mono hΔ
-  exact Part42.message_capacity Δ s w hu m.degree m.distinct m.hits ht
+  exact Part42.message_capacity Δ s w hu
+    (fun γ hγ => (m.degree γ hγ).trans (by decide)) m.distinct m.hits ht
 
 theorem columns_down:Part41.Down jetColumns24000:=by
   intro x hx y hy

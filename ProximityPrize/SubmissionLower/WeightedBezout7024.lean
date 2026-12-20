@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Four-Cap Mode-1 Two-Donor Decoupled Cascade (`CascadePair7014.lean`)
 
-Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.29` bits
-(`T = 179147`, `H = 34921`, `859 ≤ M.overhead ≤ 3747`), using:
+Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.39` bits
+(`T = 179050`, `H = 35115`, `349 ≤ M.overhead ≤ 3955`), using:
 
 1. Four-cap intersection combinatorics (`Koala7014.Bezout4Cap`: `Cap4`, `Class4`, `Chamber4`,
    `env4`, `M4`, `I4`, `mixedDeg4`, `curveDeg4`, `deg4Cap`, `HasCap4`) and 5-coordinate axis
@@ -243,7 +243,7 @@ def pairRatesNat (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : 
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
   let b0n := max g0 (2 * B0 - 2)
-  let b1n := max g1 (2 * B1 - 2)
+  let b1n := max g1 (2 * B1 - 2) + 20*g1
   let den := r0 * r1 * g0 * g1 * 10000
   fun i =>
     let z := eAxis i
@@ -270,7 +270,7 @@ def pairMatInt (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Ca
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
   let b0n := max g0 (2 * B0 - 2)
-  let b1n := max g1 (2 * B1 - 2)
+  let b1n := max g1 (2 * B1 - 2) + 20*g1
   let den := r0 * r1 * g0 * g1 * 10000
   fun i j =>
     let xi := eAxis i
@@ -299,7 +299,7 @@ noncomputable def pairCostQ (k : ℕ) (x y xbar ybar : Class4) (C0 : Cap4) (B0 g
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
   let beta0 : ℚ := max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ))
-  let beta1 : ℚ := max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))
+  let beta1 : ℚ := (max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ)) + 20)
   (I4 x y J0Class4 J0Class4 : ℚ) + (I4 x y J0Class4 Y0Class4 : ℚ) +
     (p7000 : ℚ) * (I4 x y J0Class4 UClass4 : ℚ) +
     (Cstat k : ℚ) * (I4 x y UClass4 (xbar.1, 0) : ℚ) +
@@ -321,6 +321,14 @@ private lemma beta_eq_div {B g : ℕ} (hg : 1 ≤ g) (hB : 1 ≤ B) :
     rw [div_le_iff₀ hgQ, one_mul]
     have : ((2 * B - 2 : ℕ) : ℚ) ≤ (g : ℚ) := by exact_mod_cast hle
     rw [Nat.cast_sub (by omega)] at this; push_cast at this; linarith
+
+private lemma plus_beta {B g : ℕ} (hg : 1 ≤ g) (hB : 1 ≤ B) :
+    max (1 : ℚ) (((2 * B : ℚ) - 2) / (g : ℚ)) + 20 =
+    ((max g (2 * B - 2) + 20*g : ℕ) : ℚ) / (g : ℚ) := by
+  have hp : 0 < (g:ℚ) := by exact_mod_cast hg
+  rw [beta_eq_div hg hB,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
+  field_simp
+
 
 theorem pairCostQ_mono_y {k : ℕ} {x y ybar xbar : Class4} {C0 C1 : Cap4} {B0 g0 B1 g1 : ℕ}
     (hx : Chamber4 x.1) (hy : Chamber4 y.1) (hybar : Chamber4 ybar.1) (hxbar : Chamber4 xbar.1)
@@ -347,7 +355,7 @@ theorem pairCostQ_mono_y {k : ℕ} {x y ybar xbar : Class4} {C0 C1 : Cap4} {B0 g
   have h9 := hI (C0, B0) (pairL0 xbar.1 ybar.1 C0, 0) hC0 hL0
   have h10 := hI (C1, 25000) (pairL0 xbar.1 ybar.1 C0, 0) hC1 hL0
   have hb0_nn : 0 ≤ max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ)) := le_trans (by norm_num) (le_max_left _ _)
-  have hb1_nn : 0 ≤ max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ)) := le_trans (by norm_num) (le_max_left _ _)
+  have hb1_nn : 0 ≤ (max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ)) + 20) := by linarith [le_max_left (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))]
   have hK_nn : (0 : ℚ) ≤ (Kcost1 T7014 k (pairL0 xbar.1 ybar.1 C0) : ℚ) / 10000 := by positivity
   have hr0_nn : (0 : ℚ) ≤ ((g0 + 1 : ℕ) : ℚ) := by positivity
   have hr1_nn : (0 : ℚ) ≤ (((g1 + 1) * 10000 : ℕ) : ℚ) := by positivity
@@ -375,14 +383,14 @@ theorem pairCostQ_le_ratesNat {k : ℕ} {x xbar ybar : Class4} {C0 C1 : Cap4} {B
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
   let b0n := max g0 (2 * B0 - 2)
-  let b1n := max g1 (2 * B1 - 2)
+  let b1n := max g1 (2 * B1 - 2) + 20*g1
   let den := r0 * r1 * g0 * g1 * 10000
   have hden_pos : 0 < den := by dsimp only [den, r0, r1]; positivity
   have hL0_ch : Chamber4 L0 := chamber4_env4 _ _ _ _
   have hDcl_ch : Chamber4 Dcl.1 := chamber4_max (chamber4_scale hC0 r0) hC1
   have hN_ch : Chamber4 N := chamber4_env4 _ _ _ _
   have hb0 := beta_eq_div hg0 hB0
-  have hb1 := beta_eq_div hg1 hB1
+  have hb1 := plus_beta hg1 hB1
   have hterm : ∀ i : Fin 5,
       let z := eAxis i
       (I4 z ybar J0Class4 J0Class4 : ℚ) + (I4 z ybar J0Class4 Y0Class4 : ℚ) +
@@ -492,11 +500,11 @@ theorem pairCostQ_le_matInt {k : ℕ} {x y xbar ybar : Class4} {C0 C1 : Cap4} {B
   let N := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
   let A1hat := pairA1hat C1 B1 g1
   let b0n := max g0 (2 * B0 - 2)
-  let b1n := max g1 (2 * B1 - 2)
+  let b1n := max g1 (2 * B1 - 2) + 20*g1
   let den := r0 * r1 * g0 * g1 * 10000
   have hden_pos : 0 < den := by dsimp only [den, r0, r1]; positivity
   have hb0 := beta_eq_div hg0 hB0
-  have hb1 := beta_eq_div hg1 hB1
+  have hb1 := plus_beta hg1 hB1
   let exactEntry (i j : Fin 5) : ℚ :=
     let xi := eAxis i; let yj := eAxis j
     (I4 xi yj J0Class4 J0Class4 : ℚ) + (I4 xi yj J0Class4 Y0Class4 : ℚ) +
@@ -1425,33 +1433,33 @@ lemma Kcost1_mono_k {kM k : ℕ} {L0 : Cap4} (hk : kM ≤ k)
   have hsub : 40000 * D * (D + n1) + n1 * n1 - 1 = 40000 * D * (D + n1) + (n1 * n1 - 1) := by omega
   rw [hsub, mul_comm (n1 * n1) q2]; exact Nat.add_le_add_right hmul2 (n1 * n1 - 1)
 
-lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 134818) (hk : kM ≤ k) :
+lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 135026) (hk : kM ≤ k) :
     Cstat kM ≤ Cstat k := by
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 179147 := rfl
-    have hdiff : n7000 - T7000 = 82997 := by decide
+    have hT : T7000 = 179050 := rfl
+    have hdiff : n7000 - T7000 = 83094 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 44329 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 44024 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44329 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 44024 := by
         rw [hdiff]
-        have h1 : 2 * kM * 82997 + 88658 ≤ 4 * kM * 44329 := by
-          have hA : 2 * kM * 82997 = 165994 * kM := by ring
-          have hB : 4 * kM * 44329 = 177316 * kM := by ring
+        have h1 : 2 * kM * 83094 + 88048 ≤ 4 * kM * 44024 := by
+          have hA : 2 * kM * 83094 = 166188 * kM := by ring
+          have hB : 4 * kM * 44024 = 176096 * kM := by ring
           rw [hA, hB]
-          have hC : 88658 ≤ 11322 * kM :=
-            le_trans (by decide : 88658 ≤ 11322 * 131071) (Nat.mul_le_mul_left 11322 hkM_lo)
-          calc 165994 * kM + 88658 ≤ 165994 * kM + 11322 * kM := Nat.add_le_add_left hC _
-            _ = 177316 * kM := by ring
-        have h2 : (4 * kM - 2) * 44329 + 88658 = 4 * kM * 44329 := by
-          calc (4 * kM - 2) * 44329 + 88658
-              = (4 * kM - 2) * 44329 + 2 * 44329 := rfl
-            _ = (4 * kM - 2 + 2) * 44329 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 44329 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 88048 ≤ 9908 * kM :=
+            le_trans (by decide : 88048 ≤ 9908 * 131071) (Nat.mul_le_mul_left 9908 hkM_lo)
+          calc 166188 * kM + 88048 ≤ 166188 * kM + 9908 * kM := Nat.add_le_add_left hC _
+            _ = 176096 * kM := by ring
+        have h2 : (4 * kM - 2) * 44024 + 88048 = 4 * kM * 44024 := by
+          calc (4 * kM - 2) * 44024 + 88048
+              = (4 * kM - 2) * 44024 + 2 * 44024 := rfl
+            _ = (4 * kM - 2 + 2) * 44024 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 44024 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1460,21 +1468,21 @@ lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 1348
     omega
   rw [hC_eq]; exact le_trans (Nat.mul_le_mul_left 4 hk) (le_max_left _ _)
 
-lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 134818) :
+lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 135026) :
     cpConst kM ≤ cpConst k := by
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 179147 := rfl
-    have hdiff : n7000 - T7000 = 82997 := by decide
+    have hT : T7000 = 179050 := rfl
+    have hdiff : n7000 - T7000 = 83094 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 44329 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 44024 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44329 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 44024 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 82997 (show 2 * kM + 8 ≤ 2 * 134818 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 83094 (show 2 * kM + 8 ≤ 2 * 135026 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega

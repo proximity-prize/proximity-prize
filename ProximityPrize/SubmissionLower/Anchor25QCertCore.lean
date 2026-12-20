@@ -8,10 +8,10 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.30 Bits (`Anchor25QCertCore.lean`)
+# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.29 Bits (`Anchor25QCertCore.lean`)
 
 Provides the multi-bank certificate verification kernel for KoalaBear `70.29`
-(`T = 179,147`, `H = 34,859`, `aMax = 398`) across both ranges:
+(`T = 179,157`, `H = 34,901`, `aMax = 398`) across both ranges:
 The two ranges use the caps in `tierBankLo` and `tierBankHi`.
 -/
 

@@ -42,8 +42,8 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+theorem source_prices {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 349 ≤ M.overhead) (hhi : M.overhead ≤ 3934)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -62,13 +62,13 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
   set u0 := base W
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134818 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 135005 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
-    exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
+    exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo (by omega) hk_le)
   have hrow_D_lt : ∀ j : Fin 10, (W.ones j).D < p7000 := fun j => (D.good.2.2.1 j).2.2.2.2
   have hA0_lt := D.good.2.2.2.2.1
-  have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
+  have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid (by omega)
   let Primes := f.s
   have hP_irr : ∀ θ ∈ Primes, Irreducible θ := f.irr
   have hP_dvd0 : ∀ θ ∈ Primes, θ ∣ D.G 4 := fun _ hθ => f.dvd hθ
@@ -151,7 +151,7 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
       obtain ⟨θ, hθ, hγθ⟩ := Finset.mem_biUnion.mp hγ
       dsimp only [G_lo]; rw [map_prod]
       exact Finset.prod_eq_zero hθ (Finset.mem_filter.mp hγθ).2
-    have h1 := static_lower_count M F hlo hhi (hrow_D_lt 4) hG_ne hG_cap hsub_lo hon_lo
+    have h1 := static_lower_count M F hlo (by omega) (hrow_D_lt 4) hG_ne hG_cap hsub_lo hon_lo
     have hcpQ : (cpConst kM : ℚ) ≤ (cpConst kW : ℚ) := by exact_mod_cast hcp_mono
     exact h1.trans (mul_le_mul_of_nonneg_right hcpQ (sq_nonneg _))
   -- 4c. Moving value (`a ≥ 1, t = 0, d ≥ 1`): total `≤ A_4 + p7000 * u0.d`!
@@ -272,7 +272,7 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
           change m 2 = θ.support.sup (fun s : Fin 4 →₀ ℕ => s 2)
           rw [← Finset.sup'_eq_sup hne_s]; exact hmax.symm
         rw [MvPolynomial.degreeOf_eq_sup]; have := Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hm; omega
-      have hcnt := static_surface_irred_count M F hlo hhi (chamber4_exactClass4 θ) hu1
+      have hcnt := static_surface_irred_count M F hlo (by omega) (chamber4_exactClass4 θ) hu1
         (lt_of_le_of_lt hθ_le0.1 (hrow_D_lt 4)) hθ_irr
         (hasCap4_mono (leClass4_mk le_rfl le_rfl le_rfl le_rfl (le_of_eq ha0)) (hasCap4_exactClass4 θ)) hRE hθ_wt
         (Γ_R := Γ_θ θ)

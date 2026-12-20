@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Offers7039
 import ProximityPrize.SubmissionLower.ExtraSection7024
 import ProximityPrize.SubmissionLower.PointPairs7024
 import ProximityPrize.SubmissionLower.FactorBase7024
@@ -29,15 +30,18 @@ structure Pricing where
   B0 : ℕ
   g0 : ℕ
   C1 : Cap4
-  B1 : ℕ
-  g1 : ℕ
+  fl : ℕ
+  off : ℕ
   depth : ℕ
+
+def Pricing.B1 (R : Pricing) := 2 * R.fl + 1
+def Pricing.g1 (_ : Pricing) : ℕ := 1
 
 def Pricing.rates (R : Pricing) (xCap yCap : Class4) : Rate :=
   pairRatesNat R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
 
 def Pricing.guards (R : Pricing) (xCap yCap : Class4) : Bool :=
-  pairGuardsBool R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
+  guards39 R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.off R.fl
 
 def Pricing.static (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
   csConst R.k * (M4 (eAxis i).1 Q.1 Q.1).toNat
@@ -140,7 +144,9 @@ variable {R : Pricing} {Q xCap yCap x y : Class4}
 
 lemma Pricing.valid (h : R.guards xCap yCap = true) :
     1 ≤ R.g0 ∧ 1 ≤ R.g1 ∧ 1 ≤ R.B0 ∧ 1 ≤ R.B1 := by
-  unfold Pricing.guards pairGuardsBool at h
+  simp only [Pricing.guards,guards39,Bool.and_eq_true] at h
+  obtain ⟨⟨⟨h,_⟩,_⟩,_⟩ := h
+  unfold pairGuardsBool at h
   simp only [Bool.and_eq_true,decide_eq_true_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha,hb⟩,hc⟩,_⟩,hd⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩
   exact ⟨ha,hb,hc,hd⟩

@@ -101,8 +101,8 @@ lemma later_ne_four (j : ℕ) : later j ≠ 4 := by
   have : min (5+j) 9 = 4 := congrArg Fin.val h
   omega
 
-lemma later_same (W : WindowCert) (j : ℕ) :
-    (yPlan W).ones (later j) = (xPlan W).ones (later j) := by
+lemma later_same (W : WindowCert) (j : ℕ) (a b : BankRow) :
+    (replaceFirst W a b true).ones (later j) = (xPlan W).ones (later j) := by
   simp only [yPlan, replaceFirst, xPlan, ite_eq_right (later_ne_four j)]
 
 lemma tail_jet (D : Donors W A J) (f : Factors (D.G 4)) (hp : p ∈ through D f 5)
@@ -114,7 +114,7 @@ lemma tail_jet (D : Donors W A J) (f : Factors (D.G 4)) (hp : p ∈ through D f 
 
 /-- The second pass repeats the initial polynomial in its next row.
 A terminal factor of this pass therefore has full initial order in the first pass. -/
-lemma lift_survivor (D : Donors (xPlan W) A J) (D' : Donors (yPlan W) B J)
+lemma lift_survivor {a b : BankRow} (D : Donors (xPlan W) A J) (D' : Donors (replaceFirst W a b true) B J)
     (hrow : W.ones 4 = W.ones 5) (hcopy : D.G 5 = D.G 4) (hrows : ∀ j, D'.G (later j) = D.G (later j))
     (f : Factors (D.G 4)) (f' : Factors (D'.G 4)) (hp : p ∈ through D' f' 5) :
     ∃ q ∈ through D f 5, p ∣ q ∧ q ∣ p := by

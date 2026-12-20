@@ -46,7 +46,7 @@ def staticPrice (W : WindowCert) : ℕ :=
   let k := b7000 + W.hi
   csConst k * (J4 f).toNat + cpConst k * (f.1 * f.1)
 
-def middleCap : ℕ := 274128658342352918
+def middleCap : ℕ := 273589188281376674
 
 def ordinaryTotal (W : WindowCert) : ℕ :=
   staticPrice W + cost (xPlan W) .plain + cost (yPlan W) .plain + slopeCost (tPlan W) .plain
@@ -75,8 +75,43 @@ def exceptionalProof (W : WindowCert) (e : Reserve) : Prop :=
 instance (W : WindowCert) (e : Reserve) : Decidable (exceptionalProof W e) := by
   unfold exceptionalProof; infer_instance
 
-structure Budget (W : WindowCert) : Prop where
+structure LongBudget (W : WindowCert) : Prop where
   plain : ordinaryProof W
   other : ∀ e : Reserve, e ≠ .plain → exceptionalProof W e
+
+
+def directTotal (W : WindowCert) (e : Reserve) : ℕ :=
+  staticPrice W + cost (xPlan W) e + slopeCost (iPlan W) .plain
+
+def sharedProof (W : WindowCert) : Prop :=
+  W.ones 4 = W.ones 5 ∧ W.h0.A ≤ 25000 ∧ W.skU.u ≤ W.mU ∧
+  common (xPlan W) ∧ common (yPlan W) ∧ common (tPlan W) ∧ common (iPlan W) ∧ common (uPlan W)
+
+instance (W : WindowCert) : Decidable (sharedProof W) := by unfold sharedProof; infer_instance
+
+def directPlain (W : WindowCert) : Prop :=
+  sharedProof W ∧ checks (xPlan W) .plain ∧ slopeChecks (iPlan W) .plain ∧
+  directTotal W .plain ≤ middleCap
+
+instance (W : WindowCert) : Decidable (directPlain W) := by unfold directPlain; infer_instance
+
+def directExceptional (W : WindowCert) (e : Reserve) : Prop :=
+  checks (xPlan W) e ∧ e.guards W (pricing (xPlan W)) ∧
+  directTotal W e + e.fee W (pricing (xPlan W)) ≤ middleCap
+
+instance (W : WindowCert) (e : Reserve) : Decidable (directExceptional W e) := by
+  unfold directExceptional; infer_instance
+
+structure ShortBudget (W : WindowCert) : Prop where
+  plain : directPlain W
+  other : ∀ e : Reserve, e ≠ .plain → directExceptional W e
+
+def Budget (W : WindowCert) : Prop := LongBudget W ∨ ShortBudget W
+
+lemma Budget.shared {W : WindowCert} (b : Budget W) : sharedProof W := by
+  rcases b with hl | hs
+  · obtain ⟨a,b,c,d,e,f,g,h,_⟩ := hl.plain
+    exact ⟨a,b,c,d,e,f,g,h⟩
+  · exact hs.plain.1
 
 end Koala7014.ReverseCheck

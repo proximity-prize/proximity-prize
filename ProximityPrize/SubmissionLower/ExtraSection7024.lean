@@ -86,8 +86,8 @@ lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
 
 /-- Bound one additional proper section on a residual surface. Its equation
 avoids all minimal components through the marked points being counted. -/
-lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+lemma extra_section {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 349 ≤ M.overhead) (hhi : M.overhead ≤ 3934)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
@@ -240,7 +240,7 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
       hC0 hC0 hC0 (by dsimp [L0,scaleCap4]; omega) (by dsimp [L0,scaleCap4]; omega)
       (by dsimp [L0,scaleCap4]; omega) (by dsimp [L0,scaleCap4]; omega) hP1_cap hP2_cap hA0_cap hmin3
   have h22J_C : ∀ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤ ((K : ℚ) / 10000) * curveDeg4 C (L0, 0) := fun C hC => by
-    have h1 := h22J M F hlo hhi L0 C (hCurves_22J C hC) (Γ_onC C)
+    have h1 := h22J M F hlo (by omega) L0 C (hCurves_22J C hC) (Γ_onC C)
       ((Finset.filter_subset _ _).trans hsub)
       (fun γ hγ f hf => RingHom.mem_ker.mp ((Finset.mem_filter.mp hγ).2 hf))
     rw [deg4Cap_eq_curveDeg4 (hCurves_props C hC).2.2.1 hL0_ch] at h1
@@ -283,8 +283,8 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
       (by norm_num)
   exact hAllC_part.trans (add_le_add (add_le_add hVertC_le hConstYC_le) hCurves_le)
 
-lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+lemma jump_count {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 349 ≤ M.overhead) (hhi : M.overhead ≤ 3934)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
@@ -315,7 +315,7 @@ lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     have haA := (Finset.mem_filter.mp ha).1
     have hS : S ∈ T := Finset.mem_filter.mpr
       ⟨Ideal.mem_minimalPrimesFinset.mpr hpair,a,haA,hon a haA⟩
-    refine extra_section M F hlo hhi h22J hk hC0 hguard hP1_irr hndvd hP1_cap hP2_cap
+    refine extra_section M F hlo (by omega) h22J hk hC0 hguard hP1_irr hndvd hP1_cap hP2_cap
       hRes hpair hgUA0 ((Finset.filter_subset _ _).trans hsub)
       (fun γ hγ => hon γ (Finset.mem_filter.mp hγ).1) hP3 (havoid S hS) ?_ ?_
     · intro γ hγ

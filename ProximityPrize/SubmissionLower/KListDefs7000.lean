@@ -1,15 +1,19 @@
+import ProximityPrize.SubmissionLower.WiderDonorListRows
+import ProximityPrize.SubmissionLower.WiderDonorRank
 import ProximityPrize.SubmissionLower.DdZZ6ou4c
 import ProximityPrize.SubmissionLower.ScalarSource7000
+
+open Koala7000.WiderDonor (wider widerShape wideCaps wideGq wideMonotone wideCofactorIndex wideCofactorZero wideCofactor wideCapRow wideRows mem_wideRows wideLayerBound wideLayerCost wideTelescope wideLayer wider_prefix wider_moments)
 
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list and chart data for agreement 179147. -/
+/-! Scalar list and chart data for agreement 179050. -/
 
 namespace Koala7000.Profile
-abbrev agreement : ℕ := 179147
-abbrev listCap : ℕ := 741375308089812
+abbrev agreement : ℕ := 179050
+abbrev listCap : ℕ := 1279682003353541
 end Koala7000.Profile
 
 section Z7000KListDefs
@@ -20,18 +24,18 @@ set_option maxRecDepth 12000
 namespace Koala7000.ProfileList
 noncomputable section
 open i4 PolynomialDifferential MvPolynomial
-open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
+open P5_8 (Jn Equation  Moments   ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 12024566601153340
+abbrev donorMargin : ℕ := 17904171581943724
 abbrev small : Source := Koala7000.ScalarSource.small7000
 abbrev small_shape : Rz small := Koala7000.ScalarSource.small7000_shape
-def smallCaps : Jn := ⟨198, 63, 29⟩
+def smallCaps : Jn := ⟨211, 67, 32⟩
 def chartCaps : Jn := ⟨a₀ small, D small, e small⟩
 def properDegree (a : Jn) : ℕ :=
-  tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a : Jn) : ℕ := (198 - a.B) * (6251 - a.B)
+  tW (smallCaps.wD a).repair (wideCaps.wD a).repair chartCaps
+def componentCap (a : Jn) : ℕ := (211 - a.B) * (7100 - a.B)
 
 structure ProperCharts7000 (L R : BL 2) where
   count : ℕ
@@ -58,7 +62,7 @@ structure FactorCharts7000 (L R : BL 2) where
   charts : ∀ i, ProperCharts7000 (apQ.initial (factor i)) R
 
 theorem agreement_ok : aRk A := ⟨by decide, by decide, by decide, by decide⟩
-theorem donor_width : bo8.m ≤ bo8.m * A - N * bo8.B := by decide
+theorem donor_width : wider.m ≤ wider.m * A - N * wider.B := by decide
 
 private theorem stack_le {a : ℕ} {s : Source} {r : ℕ} (hs : Rz s)
     (hw : s.m ≤ s.m * a - N * s.B) (hr : aWw s (s.B + 1) ≤ r) (w : Node → K) :
@@ -71,21 +75,22 @@ private theorem stack_le {a : ℕ} {s : Source} {r : ℕ} (hs : Rz s)
     (Nat.mul_le_mul_left _ ((a9M.proof a s (s.B + 1) hs hw le_rfl ht).trans hr))
 
 theorem donor_surplus (w : Node → K) :
-    Vv A bo8 w + donorMargin ≤ Fintype.card (apU A bo8) := by
-  obtain ⟨hr, hm⟩ := P5_8_2.of_children qHvCGFa.proof qNtJgmd.proof qZtSHva.proof P6_8_1.proof
-  have hR := stack_le donor_shape donor_width hr w
-  have hdim := cqa A bo8 donor_shape donor_width
+    Vv A wider w + donorMargin ≤ Fintype.card (apU A wider) := by
+  have hr := wider_prefix
+  have hm := wider_moments
+  have hR := stack_le widerShape donor_width hr w
+  have hdim := cqa A wider widerShape donor_width
   rcases hm with ⟨hT, hS, hV⟩
   rw [hT, hS, hV] at hdim
-  have hnum : n * 0x62703852f02 + donorMargin + N * 0x1098bf757c00 =
-      bo8.m * A * 0x12e20e912 + 0x5e143ee4d6c := by decide
+  have hnum : n * 11690569780109 + donorMargin + N * 32021547849720 =
+      wider.m * A * 7803610100 + 11610639437540 := by decide
   omega
 
 theorem A9_7000 :
     0 < chartCaps.C ∧ 2 * chartCaps.C < chartCaps.J ∧ chartCaps.J < chartCaps.B := by
-  have hB : small.B = 198 := rfl
-  have hJ : small.J = 63 := rfl
-  have hC : small.C = 29 := rfl
+  have hB : small.B = 211 := rfl
+  have hJ : small.J = 67 := rfl
+  have hC : small.C = 32 := rfl
   simp only [chartCaps, a₀, D, e, hB, hJ, hC]
   decide
 
@@ -104,7 +109,7 @@ set_option maxHeartbeats 600000
 namespace Koala7000.ProfileList
 noncomputable section
 open i4 (K p)
-open P5_8 (Equation donorCaps)
+open P5_8 (Equation )
 open P5_8_3 (mem_nativeBand)
 open PolynomialDifferential MvPolynomial
 
@@ -157,7 +162,7 @@ private theorem exact_power_7000 {F R : Equation} {l : ℕ}
 
 theorem c3_7000 :
     ∀ (F R : Equation) (l : ℕ), Irreducible F → 0 < jetTotalDegree F →
-      jetTotalDegree F ≤ smallCaps.B → R ∈ P5_8_3.nativeBand donorCaps →
+      jetTotalDegree F ≤ smallCaps.B → R ∈ P5_8_3.nativeBand wideCaps →
       (∀ (i : Fin 3) (r : ℕ), r < l → F ∣ jetDerivative R i r) → F ^ l ∣ R := by
   intro F R l hF hpos hsmall hband hderiv
   obtain ⟨i, hi⟩ : ∃ i : Fin 3, 0 < jetDegree F i := by

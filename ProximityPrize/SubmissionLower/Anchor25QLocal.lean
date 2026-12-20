@@ -3256,16 +3256,16 @@ theorem triangular_poly_map_bounds {ι : Type*} [Fintype ι] [DecidableEq ι]
     exact (LinearEquiv.ofBijective emb ⟨hemb_inj, hemb_surj⟩).finrank_eq.trans hCoker_dim
 
 /-- Exact `g = 0` homogeneous layer-`q` kernel dimension:
-for `L ≥ D + w` and `q ≤ D`, the kernel of `fwdLocal F 1 0` mod `X^L` on the fixed-degree-`q`
-layer of `TriSupport D w w u` has exact `F`-dimension `q * triLayerCount q w w u`! -/
-theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w ≤ L) :
+for `L ≥ e * D + w` and `q ≤ D`, the kernel of `fwdLocal F e 0` mod `X^L` on the fixed-degree-`q`
+layer of `TriSupport D w w u` has exact `F`-dimension `e * q * triLayerCount q w w u`! -/
+theorem layer_g0_kernel_finrank_eq (e D w u L q : ℕ) (hq : q ≤ D) (hL : e * D + w ≤ L) :
     let LayerQ := (triSupportFinset D w w u).filter (fun m => grade2 m = q)
     let modL (v : LayerQ → Polynomial F) : LayerQ → Fin L → F := fun m a => (v m).coeff a.1
     let fromVec (v : LayerQ → Polynomial F) : LocalJet F :=
       ∑ m : LayerQ, MvPolynomial.monomial m.1 (v m)
     let toVec (P : LocalJet F) : LayerQ → Polynomial F := fun m => P.coeff m.1
     let Tq : (LayerQ → Polynomial F) →ₗ[Polynomial F] (LayerQ → Polynomial F) :=
-      { toFun := fun v => toVec (fwdLocal F 1 0 (fromVec v))
+      { toFun := fun v => toVec (fwdLocal F e 0 (fromVec v))
         map_add' := fun u v => by
           ext m
           have h1 : fromVec (u + v) = fromVec u + fromVec v := by
@@ -3291,16 +3291,16 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
               Polynomial.C c • (fun m => ∑ a : Fin L, Polynomial.monomial a.1 (v m a)) := by
             funext k; simp [Finset.mul_sum, Polynomial.C_mul_monomial]
           dsimp only [modL]; rw [hfun, map_smul, Pi.smul_apply, smul_eq_mul, Polynomial.coeff_C_mul]; rfl }
-    (∀ v : LayerQ → Polynomial F, ∀ m' ∈ (fwdLocal F 1 0 (fromVec v)).support, m' ∈ LayerQ) ∧
-    Module.finrank F (LinearMap.ker TqL) = q * triLayerCount q w w u := by
+    (∀ v : LayerQ → Polynomial F, ∀ m' ∈ (fwdLocal F e 0 (fromVec v)).support, m' ∈ LayerQ) ∧
+    Module.finrank F (LinearMap.ker TqL) = e * q * triLayerCount q w w u := by
   classical
   dsimp only
   set LayerQ := (triSupportFinset D w w u).filter (fun m => grade2 m = q)
   let fromVec (v : LayerQ → Polynomial F) : LocalJet F := ∑ m : LayerQ, MvPolynomial.monomial m.1 (v m)
   let toVec (P : LocalJet F) : LayerQ → Polynomial F := fun m => P.coeff m.1
-  have hpres_mon (m : LayerQ) : ∀ m' ∈ (fwdLocal F 1 0 (MvPolynomial.monomial m.1 (1 : Polynomial F))).support,
+  have hpres_mon (m : LayerQ) : ∀ m' ∈ (fwdLocal F e 0 (MvPolynomial.monomial m.1 (1 : Polynomial F))).support,
       m' ∈ LayerQ := by
-    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F 1 m.1
+    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F e m.1
     rw [hR_eq]
     intro m' hm'
     rcases Finset.mem_union.mp (MvPolynomial.support_add hm') with h1 | h2
@@ -3315,21 +3315,21 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
       unfold grade2 jetOrder2 at h1
       unfold grade2 at hm_mem ⊢
       refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩
-  have hpres (v : LayerQ → Polynomial F) : ∀ m' ∈ (fwdLocal F 1 0 (fromVec v)).support, m' ∈ LayerQ := by
+  have hpres (v : LayerQ → Polynomial F) : ∀ m' ∈ (fwdLocal F e 0 (fromVec v)).support, m' ∈ LayerQ := by
     intro m' hm'
     dsimp only [fromVec] at hm'; rw [map_sum] at hm'
     obtain ⟨m, _, hm1⟩ := Finset.mem_biUnion.mp (MvPolynomial.support_sum hm')
     rw [show MvPolynomial.monomial m.1 (v m) = MvPolynomial.C (v m) * MvPolynomial.monomial m.1 1 by
       rw [MvPolynomial.C_mul_monomial, mul_one], map_mul, ← MvPolynomial.algebraMap_eq, AlgHom.commutes,
       MvPolynomial.algebraMap_eq] at hm1
-    have hsub : (MvPolynomial.C (v m) * fwdLocal F 1 0 (MvPolynomial.monomial m.1 1)).support ⊆
-        (fwdLocal F 1 0 (MvPolynomial.monomial m.1 1)).support := by
+    have hsub : (MvPolynomial.C (v m) * fwdLocal F e 0 (MvPolynomial.monomial m.1 1)).support ⊆
+        (fwdLocal F e 0 (MvPolynomial.monomial m.1 1)).support := by
       intro d hd; rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C_mul] at hd
       exact MvPolynomial.mem_support_iff.mpr (right_ne_zero_of_mul hd)
     exact hpres_mon m m' (hsub hm1)
   refine ⟨hpres, ?_⟩
   let Tq : (LayerQ → Polynomial F) →ₗ[Polynomial F] (LayerQ → Polynomial F) :=
-    { toFun := fun v => toVec (fwdLocal F 1 0 (fromVec v))
+    { toFun := fun v => toVec (fwdLocal F e 0 (fromVec v))
       map_add' := fun u v => by
         ext m
         have h1 : fromVec (u + v) = fromVec u + fromVec v := by
@@ -3346,12 +3346,12 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
     · simp
     · intro j _ hji; simp [Pi.single_apply, hji]
     · intro h'; exact (h' (Finset.mem_univ i)).elim
-  have hdiag (i : LayerQ) : Tq (Pi.single i 1) i = Polynomial.X ^ q := by
+  have hdiag (i : LayerQ) : Tq (Pi.single i 1) i = Polynomial.X ^ (e * q) := by
     dsimp only [Tq, LinearMap.coe_mk, AddHom.coe_mk, toVec]
     rw [hTq_single i]
-    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F 1 i.1
+    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F e i.1
     have hiq : grade2 i.1 = q := (Finset.mem_filter.mp i.2).2
-    rw [hR_eq, MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, if_pos rfl, one_mul, hiq]
+    rw [hR_eq, MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, if_pos rfl, hiq]
     have hR0 : R.coeff i.1 = 0 := by
       by_contra hne
       have := (hR i.1 (MvPolynomial.mem_support_iff.mpr hne)).2.1
@@ -3361,33 +3361,28 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
       Tq (Pi.single i 1) j = 0 := by
     dsimp only [Tq, LinearMap.coe_mk, AddHom.coe_mk, toVec]
     rw [hTq_single i]
-    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F 1 i.1
+    obtain ⟨R, hR_eq, hR⟩ := fwdLocal_zero_monomial_tri F e i.1
     rw [hR_eq, MvPolynomial.coeff_add, MvPolynomial.coeff_monomial,
       if_neg (fun h => hne (Subtype.ext h.symm)), zero_add]
     by_contra hnz
     have := (hR j.1 (MvPolynomial.mem_support_iff.mpr hnz)).2.1
     omega
-  have hbound := (triangular_poly_map_bounds F (fun m : LayerQ => jetOrder2 m.1) (fun _ => q) Tq hdiag hlower).2 L
-  -- Verify surjectivity of `X^L * w` via `clearedInvJet` at `a = 0, e = 1, d = q, r = w`!
+  have hbound := (triangular_poly_map_bounds F (fun m : LayerQ => jetOrder2 m.1) (fun _ => e * q) Tq hdiag hlower).2 L
   have hsurj : ∀ w0 : LayerQ → Polynomial F, (fun m => Polynomial.X ^ L * w0 m) ∈ LinearMap.range Tq := by
     intro w0
     let W := fromVec w0
-    -- `clearedInvJet 0 1 D w 0 W` satisfies `fwdLocal 1 0 (clearedInvJet 0 1 D w 0 W) = X^(D + w) * W`!
-    -- Even better: invert `fwdLocal F 1 0` explicitly on `LocalJet F` over `FractionRing (Polynomial F)`!
-    let KF := FractionRing (Polynomial F)
-    let incP : Polynomial F →+* KF := algebraMap (Polynomial F) KF
-    have hX_inc : incP Polynomial.X ≠ 0 := fun h => Polynomial.X_ne_zero (IsFractionRing.injective _ _ (h.trans (map_zero _).symm))
     let y0 : LocalJet F := MvPolynomial.X 0
-    let y1 : LocalJet F := MvPolynomial.C Polynomial.X * MvPolynomial.X 1 - MvPolynomial.X 0
+    let y1 : LocalJet F := MvPolynomial.C Polynomial.X * MvPolynomial.X 1 - MvPolynomial.C (Polynomial.C (e : F)) * MvPolynomial.X 0
     let y2 : LocalJet F := MvPolynomial.C (Polynomial.X ^ 2) * MvPolynomial.X 2 -
-        MvPolynomial.C Polynomial.X * MvPolynomial.X 1 + MvPolynomial.X 0
+        MvPolynomial.C (Polynomial.C (e : F) * Polynomial.X) * MvPolynomial.X 1 +
+        MvPolynomial.C (Polynomial.C (((e + 1).choose 2 : ℕ) : F)) * MvPolynomial.X 0
     let U : LocalJet F := ∑ m ∈ W.support,
-      MvPolynomial.C (Polynomial.X ^ (L - (grade2 m + jetOrder2 m))) *
+      MvPolynomial.C (Polynomial.X ^ (L - (e * grade2 m + jetOrder2 m))) *
         MvPolynomial.C (W.coeff m) * y0 ^ m 0 * y1 ^ m 1 * y2 ^ m 2
     -- Every `m' ∈ U.support` lies in `LayerQ`!
     have hU_mem : ∀ m' ∈ U.support, m' ∈ LayerQ := by
       have hterm_mem (m : Fin 3 →₀ ℕ) (hm : m ∈ LayerQ) :
-          ∀ m' ∈ (MvPolynomial.C (Polynomial.X ^ (L - (grade2 m + jetOrder2 m))) *
+          ∀ m' ∈ (MvPolynomial.C (Polynomial.X ^ (L - (e * grade2 m + jetOrder2 m))) *
               MvPolynomial.C (W.coeff m) * y0 ^ m 0 * y1 ^ m 1 * y2 ^ m 2).support,
             m' ∈ LayerQ := by
         -- `y0, y1, y2` preserve `grade2 = 1` and never increase `jetOrder2` or `e 2`!
@@ -3435,12 +3430,12 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
         have hy0 : ∀ d ∈ y0.support, grade2 d = 1 ∧ jetOrder2 d ≤ 0 ∧ d 2 ≤ 0 := fun d hd => by simpa using hX 0 d hd
         have hy1 : ∀ d ∈ y1.support, grade2 d = 1 ∧ jetOrder2 d ≤ 1 ∧ d 2 ≤ 0 :=
           hsub _ _ 1 1 0 (fun d hd => by have := hmul _ _ 0 0 0 1 1 0 (hC _) (fun d' h' => by simpa using hX 1 d' h') d hd; omega)
-            (fun d hd => by have := hy0 d hd; omega)
+            (fun d hd => by have := hmul _ _ 0 0 0 1 0 0 (hC _) hy0 d hd; omega)
         have hy2 : ∀ d ∈ y2.support, grade2 d = 1 ∧ jetOrder2 d ≤ 2 ∧ d 2 ≤ 1 :=
           hadd _ _ 1 2 1 (hsub _ _ 1 2 1
             (fun d hd => by have := hmul _ _ 0 0 0 1 2 1 (hC _) (fun d' h' => by simpa using hX 2 d' h') d hd; omega)
             (fun d hd => by have := hmul _ _ 0 0 0 1 1 0 (hC _) (fun d' h' => by simpa using hX 1 d' h') d hd; omega))
-            (fun d hd => by have := hy0 d hd; omega)
+            (fun d hd => by have := hmul _ _ 0 0 0 1 0 0 (hC _) hy0 d hd; omega)
         intro m' hm'
         have hb := hmul _ _ (0 + 0 + m 0 * 1 + m 1 * 1) (0 + 0 + m 0 * 0 + m 1 * 1) (0 + 0 + m 0 * 0 + m 1 * 0)
           (m 2 * 1) (m 2 * 2) (m 2 * 1)
@@ -3463,14 +3458,32 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
           exact Finset.sum_eq_zero fun k _ => by simp [MvPolynomial.coeff_monomial, show k.1 ≠ m from fun h => hnot (h ▸ k.2)]
         exact MvPolynomial.mem_support_iff.mp hmW this
       exact hterm_mem m hm_lay m' hm'1
-    have hfwd_U : fwdLocal F 1 0 U = MvPolynomial.C (Polynomial.X ^ L) * W := by
-      have hf0 : fwdLocal F 1 0 y0 = MvPolynomial.C Polynomial.X * MvPolynomial.X 0 := by simp [fwdLocal, y0]
-      have hf1 : fwdLocal F 1 0 y1 = MvPolynomial.C (Polynomial.X ^ 2) * MvPolynomial.X 1 := by
-        simp [fwdLocal, y1]; ring
-      have hf2 : fwdLocal F 1 0 y2 = MvPolynomial.C (Polynomial.X ^ 3) * MvPolynomial.X 2 := by
+    have hfwd_U : fwdLocal F e 0 U = MvPolynomial.C (Polynomial.X ^ L) * W := by
+      have hd1 : (MvPolynomial.C Polynomial.X : LocalJet F) * MvPolynomial.C (Polynomial.X ^ e).derivative =
+          MvPolynomial.C (Polynomial.C (e : F)) * MvPolynomial.C (Polynomial.X ^ e) := by
+        rw [← map_mul, ← map_mul]; simpa using congrArg (MvPolynomial.C : Polynomial F →+* LocalJet F) (xSubC_mul_deriv_pow (0 : F) e)
+      have hd2 : (MvPolynomial.C Polynomial.X : LocalJet F)^2 * MvPolynomial.C (hasse2 (Polynomial.X ^ e)) =
+          MvPolynomial.C (Polynomial.C ((e.choose 2 : ℕ) : F)) * MvPolynomial.C (Polynomial.X ^ e) := by
+        rw [← map_pow, ← map_mul, ← map_mul]; simpa using congrArg (MvPolynomial.C : Polynomial F →+* LocalJet F) (xSubC_sq_mul_hasse2_pow (0 : F) e)
+      have hch : (MvPolynomial.C (Polynomial.C ((e.choose 2 : ℕ) : F)) : LocalJet F) +
+          MvPolynomial.C (Polynomial.C (((e+1).choose 2 : ℕ) : F)) =
+          MvPolynomial.C (Polynomial.C (e : F)) * MvPolynomial.C (Polynomial.C (e : F)) := by
+        rw [← map_add, ← map_add, ← map_mul, ← map_mul]
+        congr 2; rw [← Nat.cast_add, ← Nat.cast_mul, choose_add_choose_succ_two]
+      have hf0 : fwdLocal F e 0 y0 = MvPolynomial.C (Polynomial.X ^ e) * MvPolynomial.X 0 := by simp [fwdLocal, y0]
+      have hf1 : fwdLocal F e 0 y1 = MvPolynomial.C (Polynomial.X ^ (e+1)) * MvPolynomial.X 1 := by
+        simp only [y1, map_sub, map_mul, fwdLocal, MvPolynomial.aeval_C, MvPolynomial.aeval_X, Matrix.cons_val_zero,
+          Matrix.cons_val_one, map_zero, add_zero, pow_succ, MvPolynomial.algebraMap_eq]
+        linear_combination MvPolynomial.X 0 * hd1
+      have hf2 : fwdLocal F e 0 y2 = MvPolynomial.C (Polynomial.X ^ (e+2)) * MvPolynomial.X 2 := by
         have h0 : hasse2 (0 : Polynomial F) = 0 := by simpa using hasse2_C (0 : F)
-        simp [fwdLocal, y2, hasse2_X, h0]; ring
-      have hfwdC (p : Polynomial F) : fwdLocal F 1 0 (MvPolynomial.C p) = MvPolynomial.C p := by
+        simp only [y2, map_add, map_sub, map_mul, fwdLocal, MvPolynomial.aeval_C, MvPolynomial.aeval_X, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Matrix.cons_val_succ, map_zero, add_zero, pow_succ, pow_zero, map_one, MvPolynomial.algebraMap_eq, h0]
+        linear_combination MvPolynomial.X 1 * MvPolynomial.C Polynomial.X * hd1 +
+          MvPolynomial.X 0 * hd2 +
+          MvPolynomial.X 0 * MvPolynomial.C (Polynomial.X ^ e) * hch -
+          MvPolynomial.X 0 * MvPolynomial.C (Polynomial.C (e : F)) * hd1
+      have hfwdC (p : Polynomial F) : fwdLocal F e 0 (MvPolynomial.C p) = MvPolynomial.C p := by
         simp [fwdLocal]
       dsimp only [U]; rw [map_sum]
       conv_rhs => rw [W.as_sum, Finset.mul_sum]
@@ -3482,25 +3495,30 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
           exact Finset.sum_eq_zero fun k _ => by simp [MvPolynomial.coeff_monomial, show k.1 ≠ m from fun h => hnot (h ▸ k.2)]
         exact MvPolynomial.mem_support_iff.mp hmW this
       have hm_tri := mem_triSupportFinset.mp (Finset.mem_filter.mp hm_lay).1
-      have hle : grade2 m + jetOrder2 m ≤ L := by
-        unfold TriSupport at hm_tri; unfold grade2 jetOrder2; omega
+      have hle : e * grade2 m + jetOrder2 m ≤ L := by
+        have ha : e * grade2 m ≤ e * D := Nat.mul_le_mul_left e hm_tri.1
+        have hb : jetOrder2 m ≤ w := hm_tri.2.2.2
+        omega
       rw [map_mul, map_mul, map_mul, map_mul, hfwdC, hfwdC,
-        map_pow (fwdLocal F 1 0), map_pow (fwdLocal F 1 0), map_pow (fwdLocal F 1 0), hf0, hf1, hf2]
+        map_pow (fwdLocal F e 0), map_pow (fwdLocal F e 0), map_pow (fwdLocal F e 0), hf0, hf1, hf2]
       rw [mul_pow, mul_pow, mul_pow, MvPolynomial.monomial_eq, Finsupp.prod_fintype _ _ (by intro j; simp),
         Fin.prod_univ_three]
-      have hpow_eq : MvPolynomial.C (Polynomial.X ^ (L - (grade2 m + jetOrder2 m))) *
-          (MvPolynomial.C Polynomial.X ^ m 0 * MvPolynomial.C (Polynomial.X ^ 2) ^ m 1 *
-            MvPolynomial.C (Polynomial.X ^ 3) ^ m 2) = (MvPolynomial.C (Polynomial.X ^ L) : LocalJet F) := by
+      have hpow_eq : MvPolynomial.C (Polynomial.X ^ (L - (e * grade2 m + jetOrder2 m))) *
+          (MvPolynomial.C (Polynomial.X ^ e) ^ m 0 * MvPolynomial.C (Polynomial.X ^ (e+1)) ^ m 1 *
+            MvPolynomial.C (Polynomial.X ^ (e+2)) ^ m 2) = (MvPolynomial.C (Polynomial.X ^ L) : LocalJet F) := by
         simp only [← map_pow MvPolynomial.C, ← map_mul MvPolynomial.C]
-        congr 1; rw [← pow_mul, ← pow_mul, ← pow_add, ← pow_add, ← pow_add]
-        congr 1; unfold grade2 jetOrder2 at *; omega
-      calc (MvPolynomial.C (Polynomial.X ^ (L - (grade2 m + jetOrder2 m))) : LocalJet F) * MvPolynomial.C (W.coeff m) *
-              (MvPolynomial.C Polynomial.X ^ m 0 * MvPolynomial.X 0 ^ m 0) *
-              (MvPolynomial.C (Polynomial.X ^ 2) ^ m 1 * MvPolynomial.X 1 ^ m 1) *
-              (MvPolynomial.C (Polynomial.X ^ 3) ^ m 2 * MvPolynomial.X 2 ^ m 2)
-          = (MvPolynomial.C (Polynomial.X ^ (L - (grade2 m + jetOrder2 m))) *
-              (MvPolynomial.C Polynomial.X ^ m 0 * MvPolynomial.C (Polynomial.X ^ 2) ^ m 1 *
-                MvPolynomial.C (Polynomial.X ^ 3) ^ m 2)) *
+        congr 1; rw [← pow_mul, ← pow_mul, ← pow_mul, ← pow_add, ← pow_add, ← pow_add]
+        congr 1
+        rw [show e * m 0 + (e+1) * m 1 + (e+2) * m 2 = e * grade2 m + jetOrder2 m by
+          unfold grade2 jetOrder2; ring]
+        exact Nat.sub_add_cancel hle
+      calc (MvPolynomial.C (Polynomial.X ^ (L - (e * grade2 m + jetOrder2 m))) : LocalJet F) * MvPolynomial.C (W.coeff m) *
+              (MvPolynomial.C (Polynomial.X ^ e) ^ m 0 * MvPolynomial.X 0 ^ m 0) *
+              (MvPolynomial.C (Polynomial.X ^ (e+1)) ^ m 1 * MvPolynomial.X 1 ^ m 1) *
+              (MvPolynomial.C (Polynomial.X ^ (e+2)) ^ m 2 * MvPolynomial.X 2 ^ m 2)
+          = (MvPolynomial.C (Polynomial.X ^ (L - (e * grade2 m + jetOrder2 m))) *
+              (MvPolynomial.C (Polynomial.X ^ e) ^ m 0 * MvPolynomial.C (Polynomial.X ^ (e+1)) ^ m 1 *
+                MvPolynomial.C (Polynomial.X ^ (e+2)) ^ m 2)) *
               (MvPolynomial.C (W.coeff m) * (MvPolynomial.X 0 ^ m 0 * MvPolynomial.X 1 ^ m 1 * MvPolynomial.X 2 ^ m 2)) := by ring
         _ = MvPolynomial.C (Polynomial.X ^ L) *
               (MvPolynomial.C (W.coeff m) * (MvPolynomial.X 0 ^ m 0 * MvPolynomial.X 1 ^ m 1 * MvPolynomial.X 2 ^ m 2)) := by
@@ -3517,7 +3535,7 @@ theorem layer_g0_kernel_finrank_eq (D w u L q : ℕ) (hq : q ≤ D) (hL : D + w 
       · rw [Finset.sum_eq_zero (fun k _ => by simp [MvPolynomial.coeff_monomial, show k.1 ≠ m from fun h => hm (h ▸ k.2)])]
         symm; by_contra hnz; exact hm (hU_mem m (MvPolynomial.mem_support_iff.mpr hnz))
     funext m
-    change (fwdLocal F 1 0 (fromVec (toVec U))).coeff m.1 = Polynomial.X ^ L * w0 m
+    change (fwdLocal F e 0 (fromVec (toVec U))).coeff m.1 = Polynomial.X ^ L * w0 m
     rw [hfrom_U, hfwd_U, MvPolynomial.coeff_C_mul]
     congr 1
     dsimp only [W, fromVec]; rw [MvPolynomial.coeff_sum, Finset.sum_eq_single m]
@@ -3586,7 +3604,8 @@ theorem simple_g0_kernel_finrank_ge (i : Fin 2) (B L D w u : ℕ)
         (∀ j, ∀ m ∈ (V j).support, TriSupport D w w u m ∧ grade2 m = q ∧
           ∀ aX ∈ ((V j).coeff m).support, aX < L) ∧
         (∀ j, MvPolynomial.C (Polynomial.X ^ L) ∣ fwdLocal F 1 0 (V j)) := by
-    have hLres := layer_g0_kernel_finrank_eq F D w u L q hq hL
+    have hLres := layer_g0_kernel_finrank_eq F 1 D w u L q hq (by omega)
+    simp only [one_mul] at hLres
     set LayerQ := (triSupportFinset D w w u).filter (fun m => grade2 m = q)
     let modL (v : LayerQ → Polynomial F) : LayerQ → Fin L → F := fun m a => (v m).coeff a.1
     let fromVec (v : LayerQ → Polynomial F) : LocalJet F := ∑ m : LayerQ, MvPolynomial.monomial m.1 (v m)

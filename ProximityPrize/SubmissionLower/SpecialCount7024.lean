@@ -65,8 +65,8 @@ def specialCost (k : ℕ) (x y xbar : Class4) : ℚ :=
     (p7000 : ℚ) * (I4 x y J0Class4 UClass4 : ℚ)) +
     (Cstat k : ℚ) * (I4 x y UClass4 (xbar.1, 0) : ℚ)
 
-lemma special_surfaces {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+lemma special_surfaces {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 349 ≤ M.overhead) (hhi : M.overhead ≤ 3934)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
@@ -270,7 +270,7 @@ lemma special_surfaces {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
         mixedDeg4_surf_indep hdim.1 chamber4_U hxbar chamber4_unit chamber4_unit
           (by simp [leClass4, leCap4, addClass4, addCap4, unitClass4, unitCap4])
       rw [hsw]
-      exact product_1D_surface_count M F hlo hhi
+      exact product_1D_surface_count M F hlo (by omega)
         (coversCoords4_of_unit (i := 0) (by simp [leClass4, leCap4]))
         (fun i => by fin_cases i <;> first | exact chamber4_unit | exact chamber4_U | exact hxbar)
         (by simp [leClass4, leCap4, addClass4, addCap4, unitClass4, unitCap4, UClass4])
