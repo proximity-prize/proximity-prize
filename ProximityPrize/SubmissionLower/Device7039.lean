@@ -10,6 +10,6 @@ structure Device where
   A : ℕ
   m : ℕ
 
-def proved (lo hi : ℕ) (q : Device) := skewCheck lo hi q.A q.m q.r = true
+def proved (lo hi : ℕ) (q : Device) := skewCheck lo hi q.A q.m q.r
 
 end Koala7039.Projection

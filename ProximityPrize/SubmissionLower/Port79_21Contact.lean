@@ -67,7 +67,7 @@ private theorem line_factor {S V : Polynomial Geom} (hS : S.natDegree ≤ degree
   have h1 : (jet V i).natDegree ≤ degreeCap - i.val + width := by
     refine (Polynomial.natDegree_hasseDeriv_le V i.val).trans ((Nat.sub_le_sub_right hV _).trans ?_)
     have hi : i.val < 4 := i.isLt
-    change 179011 + 3 - i.val ≤ 132320 - i.val + 46694
+    change 178963 + 3 - i.val ≤ 132260 - i.val + 46706
     omega
   intro j
   rw [Polynomial.coeff_add, Polynomial.coeff_C, Polynomial.coeff_C_mul_X]
@@ -95,8 +95,8 @@ theorem line_degree {P : Row 4} {r : ℕ} (hw : Bounded (limit r) P)
     line_product m.support (fun i => F i ^ m i) (fun i => (degreeCap - i.val) * m i)
       (fun i => line_power (line_factor hS hV i) (m i))
   refine (line_mul hc hprod j).trans ?_
-  have hb : (P.coeff m).natDegree + wt m < 4296264000 - (r-1) * 46694 := hw m hm
-  change (P.coeff m).natDegree + wt m + 46694 * j ≤ 4296263999
+  have hb : (P.coeff m).natDegree + wt m < 4295112000 - (r-1) * 46706 := hw m hm
+  change (P.coeff m).natDegree + wt m + 46706 * j ≤ 4295111999
   omega
 
 /-- Cubic perturbations times the locator preserve all selected hits. Their

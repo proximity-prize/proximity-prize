@@ -25,13 +25,13 @@ structure CommonPair70 (F G : GenericRow) where
   fixed_kind : ∀ f ∈ fixed, Irreducible f ∧ 0 < jetTotal f ∧ seedDegree f = 0
   moving_kind : ∀ f ∈ moving, Irreducible f ∧ 0 < jetTotal f ∧
     0 < seedDegree f ∧ f.degreeOf (some 2) = 0
-  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 74
-  fixed_index : jetIndex (∏ f ∈ fixed, f) ≤ 21
+  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 160
+  fixed_index : jetIndex (∏ f ∈ fixed, f) ≤ 45
   moving_total : jetTotal (∏ f ∈ moving, f) ≤ 7
   moving_index : jetIndex (∏ f ∈ moving, f) ≤ 2
   moving_seed : seedDegree (∏ f ∈ moving, f) ≤ 45
-  moving_total_seed : jetTotal (∏ f ∈ moving, f) * seedDegree (∏ f ∈ moving, f) ≤ 125
-  moving_index_seed : (2 * jetIndex (∏ f ∈ moving, f) + 1) * seedDegree (∏ f ∈ moving, f) ≤ 80
+  moving_total_seed : jetTotal (∏ f ∈ moving, f) * seedDegree (∏ f ∈ moving, f) ≤ 60
+  moving_index_seed : (2 * jetIndex (∏ f ∈ moving, f) + 1) * seedDegree (∏ f ∈ moving, f) ≤ 50
   left_eq : F = (pureSeed pure * (∏ f ∈ fixed, f ^ exponent f) *
     (∏ f ∈ moving, f ^ exponent f)) * left
   right_eq : G = (pureSeed pure * (∏ f ∈ fixed, f ^ exponent f) *
@@ -60,12 +60,12 @@ theorem factor_pair70
     (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
     (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
     (hfixed : ∀ A, FactorsFor false A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
-      jetTotal (factorProduct A) ≤ 74 ∧ jetIndex (factorProduct A) ≤ 21)
+      jetTotal (factorProduct A) ≤ 160 ∧ jetIndex (factorProduct A) ≤ 45)
     (hmoving : ∀ A, FactorsFor true A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
       jetTotal (factorProduct A) ≤ 7 ∧ jetIndex (factorProduct A) ≤ 2 ∧
       seedDegree (factorProduct A) ≤ 45 ∧
-      jetTotal (factorProduct A) * seedDegree (factorProduct A) ≤ 125 ∧
-      (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 80 ∧ ∀ f ∈ A, f.degreeOf (some 2) = 0) :
+      jetTotal (factorProduct A) * seedDegree (factorProduct A) ≤ 60 ∧
+      (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 50 ∧ ∀ f ∈ A, f.degreeOf (some 2) = 0) :
     Nonempty (CommonPair70 F G) := by
   classical
   let _ : StrongNormalizationMonoid GenericRow :=
@@ -281,11 +281,11 @@ structure Profile where
   rank : ℕ
   positive : 0 < 3*height
   top : (3*height)*54156843732223125 < rank
-  fixB : 48243*(19101*21445461275685) < rank*75
-  fixJ : 48243*(19101*6053692758425) < rank*22
-  moveB : (3*height)*(19101*21445461275685) < rank*8
-  moveJ : (3*height)*(19101*6053692758425) < rank*3
-  moveS : (3*height)*1370470749681553050 < rank*26
+  fixB : 48243*(19101*21445461275685) < rank*161
+  fixJ : 48243*(19101*6053692758425) < rank*46
+  moveB : (3*height)*(19101*21445461275685) < rank*5
+  moveJ : (3*height)*(19101*6053692758425) < rank*2
+  moveS : (3*height)*1370470749681553050 < rank*15
 variable (cfg : Profile)
 open K1_13_4_4_1 (Exponent polePower weight bank mem_bank boundary below_boundary independent_generic)
 open Low6969FatFactors (seedSpace mem_seedSpace factor_pair70)
@@ -763,7 +763,11 @@ theorem select (w : I → K) (Γ : Finset K) (s : K → Polynomial K)
     have ht := Nat.lt_of_mul_lt_mul_left (hbt.trans_lt cfg.moveB)
     have hj := Nat.lt_of_mul_lt_mul_left (hji.trans_lt cfg.moveJ)
     have hs := Nat.lt_of_mul_lt_mul_left (hse.trans_lt cfg.moveS)
-    obtain ⟨hbt',hji'⟩ := product_bounds cfg hA hr hb (hdiv true A hA hcomm) ht hj hs
+    have hseed : seedDegree (factorProduct A) ≤ 14 := by omega
+    have hbt' : jetTotal (factorProduct A) * seedDegree (factorProduct A) ≤ 60 :=
+      (Nat.mul_le_mul (show jetTotal (factorProduct A) ≤ 4 by omega) hseed).trans (by decide)
+    have hji' : (2 * jetIndex (factorProduct A) + 1) * seedDegree (factorProduct A) ≤ 50 :=
+      (Nat.mul_le_mul (show 2 * jetIndex (factorProduct A) + 1 ≤ 3 by omega) hseed).trans (by decide)
     exact ⟨by omega, by omega, by omega, hbt', hji',
       mixed_exclusion cfg hA hr hb (hdiv true A hA hcomm)⟩
 end

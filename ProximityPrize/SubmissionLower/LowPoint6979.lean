@@ -254,7 +254,7 @@ private theorem root_weight {P R:Row 4}
 private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24000)
     (hw:Part21.Bounded (Part21.wideCut+1) P) :
     ∀ m ∈ P.support,1 * (P.coeff m).natDegree +
-      m.weight (fun i => 133671-i.val) ≤ 202423448159:=by
+      m.weight (fun i => 133671-i.val) ≤ 202425377759:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hs m hm).1
   have ht: (P.coeff m).natDegree + Part21.wt m < 202380000000:=hw m hm
@@ -267,9 +267,9 @@ private theorem true_cap {P:Row 4} (hs: ∀ m ∈ P.support,m ∈ jetExponents24
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at ht ⊢
   change (P.coeff m).natDegree +
-    (132320*m 0 + 132319*m 1 + 132318*m 2 + 132317*m 3) < 202380000000 at ht
+    (132260*m 0 + 132259*m 1 + 132258*m 2 + 132257*m 3) < 202380000000 at ht
   change (P.coeff m).natDegree +
-    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 202423448159
+    (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 202425377759
   omega
 
 /-- The physical root in §6. All four bounds use the same nonzero
@@ -299,7 +299,7 @@ theorem point_of_good_tight (h:Part21.Good w Γ s):
       exact t
   refine ⟨R,⟨hr,⟨best.1.trans (by decide),best.2.1.trans (by decide),best.2.2⟩,?_,he⟩,best⟩
   · intro m hm
-    have ht:=root_weight hc 1 (fun i => 133671-i.val) 202423448159 (K1.p-1)
+    have ht:=root_weight hc 1 (fun i => 133671-i.val) 202425377759 (K1.p-1)
       (true_cap hs hw) (by decide) m hm
     rw [one_mul,P0_9_2.weight_eq_sum] at ht
     exact ht

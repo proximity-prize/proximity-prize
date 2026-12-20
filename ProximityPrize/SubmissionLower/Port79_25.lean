@@ -1101,7 +1101,7 @@ theorem assigned_split_removal {P:Ideal NativeJets} [P.IsPrime] {B C:Ideal GeoJe
 section Prices
 
 /-- Low window for 6979. -/
-def lowLambda:ℚ:= (262144 * 132616:ℚ) / 179011
+def lowLambda:ℚ:= (262144 * 132616:ℚ) / 178963
 
 def q₀ (b j:ℕ):ℚ:=
   max (32160 / (b:ℚ)) (13920 / ((max 1 j:ℕ):ℚ))

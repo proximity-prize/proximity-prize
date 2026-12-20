@@ -103,8 +103,8 @@ lemma bill_factors {Γ : Finset K} (V : K → Fin 4 → BaseField)
     rw [box_mul hq.ne_zero ha0,add_bill]
     omega
 
-theorem boundary {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem boundary {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {c : Tariff} (hc : goodPrice c) {f : Poly4} (hf : Irreducible f)
     (hsize : box f ≤ ⟨15,2,490,490⟩)
     (he : (box f).r = 0 ∨ (box f).a = 0)

@@ -192,8 +192,8 @@ lemma fee_add (x w y : Box) (s u : ℕ) :
   simp only [fee,mix,zht,Box.add_eq,Nat.cast_add]
   ring
 
-theorem pair_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem pair_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f g : Poly4} (hf : Irreducible f) (hnd : ¬ f ∣ g)
     {x y : Box} (hx : box f ≤ x) (hy : box g ≤ y) (hxrd : x.r ≤ x.d)
     {s t : ℕ} (ht : t ≤ s) (hs : s ≤ 280) (ht' : t ≤ 66) (hpos : 1 ≤ s)

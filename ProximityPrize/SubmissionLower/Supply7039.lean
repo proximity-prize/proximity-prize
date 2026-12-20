@@ -28,10 +28,10 @@ open scoped Classical
 
 noncomputable section
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
+variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
 
-lemma price_source (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma price_source (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
@@ -44,12 +44,12 @@ lemma price_source (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     hP hlt (hs.trans hA) D hG f
 
 
-lemma detected_of_tested (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma detected_of_tested (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (hA : A ⊆ Γ) (src : Koala7000.MiddleBanks.Tested M F W)
-    {s : Stage} (ht : Koala7000.MiddleBanks.skewCheck W.lo W.hi 25000 s.m s.r = true)
+    {s : Stage} (ht : Koala7000.MiddleBanks.skewCheck W.lo W.hi 25000 s.m s.r)
     (hlt : s.r.S * T7000 + 2 * W.hi * (s.r.D + s.r.w) < p7000) :
     Detected M F A W s := by
   obtain ⟨P,hP,hmem,hv⟩ := src s.m s.r ht

@@ -48,8 +48,8 @@ lemma back_vanish {h k : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
   rw [map_zero]
   exact he.symm.trans hv
 
-theorem reverse_boundary {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem reverse_boundary {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {c : Tariff} (hc : goodPrice c) {f : Poly4} (hf : Irreducible f)
     (hsize : box f ≤ ⟨21,4,490,490⟩)
     (hr0 : 1 ≤ (box f).r) (ha0 : 1 ≤ (box f).a) (hb : (box f).b = 0)

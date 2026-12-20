@@ -60,9 +60,9 @@ private lemma stable_coeff {S : Ideal Poly4} (h : ∀ f ∈ S, hasseZ4 1 f ∈ S
 /-- The generic seed direction cannot be tangent to a non-product component.
 Otherwise the equations lie in the extension of the contracted prime, and
 minimality forces that extension to be the component. -/
-lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
-    (hmin : (Ideal.span {p, hasseZ4 1 p}).IsMinimalPrime S)
-    (hdeg : p.degreeOf 3 < p7000) : ∃ f ∈ S, hasseZ4 1 f ∉ S := by
+lemma pair_transverse {S : Ideal Poly4} {p q : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, q}).IsMinimalPrime S)
+    (hdeg : p.degreeOf 3 < p7000) (hqdeg : q.degreeOf 3 < p7000) : ∃ f ∈ S, hasseZ4 1 f ∉ S := by
   classical
   by_contra! h
   let Ijet := S.comap emb34
@@ -109,10 +109,10 @@ lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
     have := Ideal.mem_map_of_mem emb34 hin
     rwa [emb34_proj43_of_isZFree (isZFree_zCoeff i f)] at this
   have hp : p ∈ S := hmin.le (Ideal.subset_span (by simp))
-  have hpair : Ideal.span {p, hasseZ4 1 p} ≤ J := by
+  have hq : q ∈ S := hmin.le (Ideal.subset_span (by simp))
+  have hpair : Ideal.span {p, q} ≤ J := by
     rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
-    exact ⟨hmem p hp hdeg, hmem _ (h p hp) ((degree_first_hasse p).trans_lt
-      ((Nat.sub_le _ _).trans_lt hdeg))⟩
+    exact ⟨hmem p hp hdeg, hmem q hq hqdeg⟩
   have hS_eq_J : S = J := le_antisymm (hmin.2 ⟨hJ_prime,hpair⟩ hJ_le_S) hJ_le_S
   apply hS.notProd
   unfold IsProductZ
@@ -121,6 +121,23 @@ lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
     intro q hq
     exact Ideal.subset_span ⟨Ideal.mem_map_of_mem emb34 hq, isZFree_emb34 q⟩
   · exact Ideal.span_le.mpr fun f hf => hf.1
+
+lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, hasseZ4 1 p}).IsMinimalPrime S)
+    (hdeg : p.degreeOf 3 < p7000) : ∃ f ∈ S, hasseZ4 1 f ∉ S :=
+  pair_transverse hS hmin hdeg ((degree_first_hasse p).trans_lt
+      ((Nat.sub_le _ _).trans_lt hdeg))
+
+/-- Two equations whose initial seed derivatives vanish on a residual
+component contribute that many copies of the component. -/
+theorem length_two {S : Ideal Poly4} {p q : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, q}).IsMinimalPrime S)
+    (hp : p.degreeOf 3 < p7000) (hq : q.degreeOf 3 < p7000) (r : ℕ)
+    (hr : ∀ i < r, hasseZ4 i p ∈ S) (hs : ∀ i < r, hasseZ4 i q ∈ S) :
+    (r : ℕ∞) ≤ LengthAt4 (Ideal.span {p,q}) S hmin.isPrime := by
+  obtain ⟨f,hf,hf'⟩ := pair_transverse hS hmin hp hq
+  exact length_of_contact hasseZ4 hasseZ4_zero hasseZ4_mul hmin.isPrime hf hf'
+    (hasseZ4_pow_mod f) r hr hs
 
 lemma hasse_first (i : ℕ) (f : Poly4) :
     hasseZ4 i (hasseZ4 1 f) = (i+1).choose i • hasseZ4 (i+1) f := by

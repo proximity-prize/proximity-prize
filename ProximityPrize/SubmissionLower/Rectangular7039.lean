@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.SliceDonor7049
 import ProximityPrize.SubmissionLower.Asymmetric7029
 import ProximityPrize.SubmissionLower.MiddleBanks7000Core
 
@@ -24,64 +25,10 @@ open Koala7000.Plucker (cCount rCount uCount gradeU gradeNum gradeG pluckerU plu
   postgraph2 postgraph2_ne_zero exists_rectangular_donor evalAt2_zero_of_rectangular)
 open scoped Polynomial BigOperators
 
-private def skewMargin (r : BankRow) (M m h : ℕ) : ℤ :=
-  (M + 1 : ℤ) * (r.A + 1 : ℤ) *
-        ((r.S : ℤ) * T7000 * triCount r.D r.w r.t r.u - ((b7000 + h : ℕ) : ℤ) * triDegreeSum r.D r.w r.t r.u +
-        triIndexSum r.D r.w r.t r.u - (n7000 : ℤ) * triRank r.S r.D r.w r.t r.u) +
-      (r.A + 1 : ℤ) * (h : ℤ) * ((M + 1 : ℤ) * pluckerU r.D r.w r.t r.u (r.D + r.w) m - pluckerG r.D r.w r.t r.u (r.D + r.w) m) +
-      (M + 1 : ℤ) * (h : ℤ) * ((r.A + 1 : ℤ) * pluckerU r.D r.w r.t r.u (r.D + r.w) r.g - pluckerG r.D r.w r.t r.u (r.D + r.w) r.g)
-
-private lemma skewCheck_implies {lo hi M m h : ℕ} {r : BankRow}
-    (hok : skewCheck lo hi M m r = true) (hlo : lo ≤ h) (hhi : h ≤ hi) :
-    M < K1.p ∧
-    0 < r.S * T7000 + 2 * h * (r.D + r.w) ∧
-    r.S * T7000 + 2 * h * (r.D + r.w) < K1.p ∧ 0 < skewMargin r M m h := by
-  unfold skewCheck at hok
-  simp only [skewFromVals, Bool.and_eq_true, Nat.ble_eq] at hok
-  rcases hok with ⟨⟨⟨⟨⟨⟨⟨hD, hf⟩, hg⟩, hA⟩, hWlo⟩, hWhi⟩, hSloN⟩, hShiN⟩
-  have hstats := triStatsFast_eq r.D r.w r.t r.u
-  have hrank := triRankFastB_eq r.S r.D r.w r.t r.u
-  have hug := pluckerUGFast_eq r.D r.w r.t r.u (r.D + r.w) m (by omega) hf
-  have hvg := pluckerUGFast_eq r.D r.w r.t r.u (r.D + r.w) r.g (by omega) hg
-  rw [hstats, hrank, hug, hvg] at hSloN hShiN
-  have endpoint (x : ℕ)
-      (hx : (M + 1) * (r.A + 1) * ((b7000 + x) * triDegreeSum r.D r.w r.t r.u +
-          n7000 * triRank r.S r.D r.w r.t r.u) +
-        (r.A + 1) * x * pluckerG r.D r.w r.t r.u (r.D + r.w) m +
-        (M + 1) * x * pluckerG r.D r.w r.t r.u (r.D + r.w) r.g + 1 ≤
-        (M + 1) * (r.A + 1) * (r.S * T7000 * triCount r.D r.w r.t r.u +
-          triIndexSum r.D r.w r.t r.u + x * (pluckerU r.D r.w r.t r.u (r.D + r.w) m +
-          pluckerU r.D r.w r.t r.u (r.D + r.w) r.g))) :
-      0 < skewMargin r M m x := by
-    have hc := Int.ofNat_le.mpr hx
-    unfold skewMargin
-    push_cast at hc ⊢
-    linarith only [hc]
-  have hp : K1.p = p7000 := rfl
-  refine ⟨by omega, ?_, ?_, ?_⟩
-  · have hm : 2 * lo * (r.D + r.w) ≤ 2 * h * (r.D + r.w) :=
-      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hlo)
-    omega
-  · have hm : 2 * h * (r.D + r.w) ≤ 2 * hi * (r.D + r.w) :=
-      Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hhi)
-    omega
-  · have ha := endpoint lo hSloN
-    have hb := endpoint hi hShiN
-    by_cases htop : h = hi
-    · rwa [htop]
-    have heq : ((hi : ℤ) - lo) * skewMargin r M m h =
-        ((hi : ℤ) - h) * skewMargin r M m lo + ((h : ℤ) - lo) * skewMargin r M m hi := by
-      unfold skewMargin
-      push_cast
-      ring
-    apply pos_of_mul_pos_right _ (by omega : (0 : ℤ) ≤ (hi : ℤ) - lo)
-    rw [heq]
-    exact add_pos_of_pos_of_nonneg (mul_pos (by omega) ha) (mul_nonneg (by omega) hb.le)
-
-theorem all_rect {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo_int : 151 ≤ M.overhead) (hhi_int : M.overhead ≤ 3429)
+theorem all_rect {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo_int : 391 ≤ M.overhead) (hhi_int : M.overhead ≤ 3509)
     {lo hi m A : ℕ} {r : BankRow} (hw_lo : lo ≤ M.overhead.toNat)
-    (hw_hi : M.overhead.toNat ≤ hi) (hr : skewCheck lo hi A m r = true) :
+    (hw_hi : M.overhead.toNat ≤ hi) (hr : skewCheck lo hi A m r) :
     ∃ P : Source2, P ≠ 0 ∧
       P ∈ TriWeightedAmbient r.D r.w r.t r.u A r.A (b7000 + M.overhead.toNat)
         (r.S * T7000 + 2 * M.overhead.toNat * (r.D + r.w)) ∧
@@ -107,11 +54,8 @@ theorem all_rect {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
   obtain ⟨hA, hWpos, _, hsur⟩ := skewCheck_implies hr hw_lo hw_hi
-  have hcard : n7000 = Fintype.card I := ProximityPrize.Benchmark.IRSProfile.card_index.symm
-  unfold skewMargin at hsur
-  rw [hcard] at hsur
   obtain ⟨P, hPne, hPamb, hPphys, hPpole0, hPpole1⟩ :=
-    exists_rectangular_donor hh_pos hh_lt Dpole Crt wordL r.S T7000 (b7000 + h) r.D r.w r.t r.u m r.g A r.A hsur
+    Koala7000.Plucker.Sliced.two hh_pos hh_lt Dpole Crt wordL r.S T7000 (b7000 + h) r.D r.w r.t r.u m r.g A r.A hsur
   refine ⟨P, hPne, hPamb, ?_⟩
   intro γ hγ r0 hr0 r1 hr1
   exact evalAt2_zero_of_rectangular Crt wordL (by omega) hWpos hnode hPamb hPphys hPpole0 hPpole1

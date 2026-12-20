@@ -142,8 +142,8 @@ lemma count_factors {Γ : Finset K} (V : K → Fin 4 → BaseField)
     rw [exactClass4_mul hq.ne_zero ha0, ha]
     omega
 
-theorem plane_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem plane_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f g : Poly4} (hf : f ≠ 0)
     (hc : ∀ P : Poly4, P ∣ f → P ∣ g →
       P.degreeOf 0 = 0 ∧ P.degreeOf 1 = 0 ∧ P.degreeOf 2 = 0)
@@ -178,7 +178,7 @@ theorem plane_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     exact_mod_cast Nat.mul_le_mul_left 10 hz
   · have hu := (I4_mono_left hy chamber4_J0 chamber4_U hPx).trans_lt hU
     obtain ⟨⟨hxd,hxt,hxu,hxw⟩,_⟩ := hPx
-    refine le_add_of_le_of_nonneg (curve_count M F hlo hhi hP
+    refine le_add_of_le_of_nonneg (curve_count M F (by omega) hhi hP
       (onPlane_fixed (plane_zero hcap (by omega))) (onPlane_fixed (plane_zero hgy (by omega)))
       hPg hcx hy hcap hgy hr hd hr' hpos (by omega) (by omega) (by omega) (by omega) hu hS hv hg)
       (by positivity)

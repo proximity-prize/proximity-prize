@@ -22,13 +22,13 @@ structure SupportLine where
   q : ℤ
 
 def plainCost (w : SupportLine) (l : ℤ) : ℤ :=
-  83133*w.m + 179011*w.q + w.p*l
+  83181*w.m + 178963*w.q + w.p*l
 
 def richCost (w : SupportLine) (h l : ℤ) : ℤ :=
-  262144*w.m - w.p*(179011-l+393213-2*h-1)
+  262144*w.m - w.p*(178963-l+393213-2*h-1)
 
 def poorCost (w : SupportLine) (l : ℤ) : ℤ :=
-  262144*w.m - w.q*(262144+179011-l+131071-1)
+  262144*w.m - w.q*(262144+178963-l+131071-1)
 
 def FlatCap (w : SupportLine) (t : ℕ → ℤ) (i : ℕ) : Prop :=
   t i ≤ w.m ∧ t i ≤ w.q+w.p*i
@@ -40,7 +40,7 @@ lemma size_I : Fintype.card I = 262144 := ProximityPrize.Benchmark.IRSProfile.ca
 lemma plain_upper {v : I → ℕ} {l : ℕ} {w : SupportLine} {t : ℕ → ℤ}
     (hn : 0 ≤ w.p) (hm : w.q ≤ w.m)
     (h : ∀ j, FlatCap w t (v j))
-    (ha : ∃ A : Finset I, 179011 ≤ A.card ∧ ∑ i ∈ A, v i ≤ l) :
+    (ha : ∃ A : Finset I, 178963 ≤ A.card ∧ ∑ i ∈ A, v i ≤ l) :
     (∑ j, t (v j)) ≤ plainCost w l := by
   classical
   obtain ⟨A,hc,hs⟩ := ha
@@ -51,7 +51,7 @@ lemma plain_upper {v : I → ℕ} {l : ℕ} {w : SupportLine} {t : ℕ → ℤ}
   rw [sum_add_distrib,←sum_filter,show univ.filter (· ∈ A) = A by ext;simp,
     sum_add_distrib,sum_const,sum_const,card_univ,size_I,←mul_sum,←Nat.cast_sum,
     nsmul_eq_mul,nsmul_eq_mul] at hx
-  have hc' : (179011 : ℤ) ≤ A.card := by exact_mod_cast hc
+  have hc' : (178963 : ℤ) ≤ A.card := by exact_mod_cast hc
   have hs' : (∑ i ∈ A, v i : ℕ) ≤ (l : ℤ) := by exact_mod_cast hs
   unfold plainCost
   push_cast at hx
@@ -76,7 +76,7 @@ lemma rich_upper {v : I → ℕ} {l h : ℕ} {w : SupportLine} {t : ℕ → ℤ}
   rw [sum_sub_distrib,←sum_filter,show univ.filter (· ∈ A) = A by ext;simp,
     ←mul_sum,sum_sub_distrib,sum_const,sum_const,card_univ,size_I,
     nsmul_eq_mul,nsmul_eq_mul,mul_one] at hx
-  have hi : (179011 : ℤ)-l+393213-2*h-1 ≤ (A.card : ℤ) - ∑ i ∈ A, (high (v i) : ℤ) := by
+  have hi : (178963 : ℤ)-l+393213-2*h-1 ≤ (A.card : ℤ) - ∑ i ∈ A, (high (v i) : ℤ) := by
     rw [←Nat.cast_sum];omega
   unfold richCost
   push_cast at hx
@@ -112,7 +112,7 @@ lemma poor_upper {v : I → ℕ} {l : ℕ} {w : SupportLine} {t : ℕ → ℤ}
     show univ.filter (· ∈ A) = A by ext;simp,
     sum_const,sum_const,sum_const,card_univ,size_I,
     nsmul_eq_mul,nsmul_eq_mul,nsmul_eq_mul,mul_one,mul_one] at hx
-  have hi : (262144 : ℤ)+179011-l+131071-1 ≤
+  have hi : (262144 : ℤ)+178963-l+131071-1 ≤
       262144+(A.card : ℤ) - ∑ i, (points A v i : ℤ) := by rw [←Nat.cast_sum];omega
   unfold poorCost
   push_cast at hx

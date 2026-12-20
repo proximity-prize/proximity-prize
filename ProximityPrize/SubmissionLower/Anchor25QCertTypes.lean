@@ -6,7 +6,7 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.44 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.49 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
 `buildWUTables`, `statsWU`, the 92-bank pool, tier caps, and `checkProfileCanon` +
@@ -18,19 +18,19 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179011
+def T7014 : Nat := 178963
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
-def aMax7014 : Nat := 490
+def aMax7014 : Nat := 800
 
-def mLoLo : Nat := 151
+def mLoLo : Nat := 391
 def mHiLo : Nat := 2600
 def hMaxLo : Nat := 6000000
 
-def mLoHi : Nat := 2601
-def mHiHi : Nat := 3429
-def hMaxHi : Nat := 6950000
+def mLoHi : Nat := 391
+def mHiHi : Nat := 3509
+def hMaxHi : Nat := 8400000
 
 def SMAX : Nat := 1024
 

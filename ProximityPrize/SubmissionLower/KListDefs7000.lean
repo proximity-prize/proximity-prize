@@ -5,11 +5,11 @@ set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
 
-/-! Scalar list and chart data for agreement 179011. -/
+/-! Scalar list and chart data for agreement 178963. -/
 
 namespace Koala7000.Profile
-abbrev agreement : ℕ := 179011
-abbrev listCap : ℕ := 2035238999300094
+abbrev agreement : ℕ := 178963
+abbrev listCap : ℕ := 3234662722863729
 end Koala7000.Profile
 
 section Z7000KListDefs
@@ -24,14 +24,14 @@ open P5_8 (Jn Equation bo8 Moments donorCaps donor_shape ke chartOpen tW)
 open scoped BigOperators
 
 abbrev A := Profile.agreement
-abbrev donorMargin : ℕ := 8853477744273340
+abbrev donorMargin : ℕ := 7734269912433340
 abbrev small : Source := Koala7000.ScalarSource.small7000
 abbrev small_shape : Rz small := Koala7000.ScalarSource.small7000_shape
-def smallCaps : Jn := ⟨336, 107, 49⟩
+def smallCaps : Jn := ⟨403, 129, 59⟩
 def chartCaps : Jn := ⟨a₀ small, D small, e small⟩
 def properDegree (a : Jn) : ℕ :=
   tW (smallCaps.wD a).repair (donorCaps.wD a).repair chartCaps
-def componentCap (a : Jn) : ℕ := (336 - a.B) * (6251 - a.B)
+def componentCap (a : Jn) : ℕ := (403 - a.B) * (6251 - a.B)
 
 structure ProperCharts7000 (L R : BL 2) where
   count : ℕ
@@ -83,9 +83,9 @@ theorem donor_surplus (w : Node → K) :
 
 theorem A9_7000 :
     0 < chartCaps.C ∧ 2 * chartCaps.C < chartCaps.J ∧ chartCaps.J < chartCaps.B := by
-  have hB : small.B = 336 := rfl
-  have hJ : small.J = 107 := rfl
-  have hC : small.C = 49 := rfl
+  have hB : small.B = 403 := rfl
+  have hJ : small.J = 129 := rfl
+  have hC : small.C = 59 := rfl
   simp only [chartCaps, a₀, D, e, hB, hJ, hC]
   decide
 

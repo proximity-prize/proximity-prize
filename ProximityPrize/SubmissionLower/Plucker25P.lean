@@ -2018,20 +2018,19 @@ theorem singleSlice_pole_codim_le
 /-! ### 3. Global Single-Block Pole Codimension, Ambient Dimension, Donor Existence, and Vanishing -/
 
 set_option maxSynthPendingDepth 16 in
-/-- **Global Single-Block Pole Codimension Bound (`singleBlockPole_codim_le`):**
-For any finite-dimensional `U ≤ TriRectAmbient Dcap w t u A₀ A₁`, imposing
-`singleBlockPoleSliceSpace Crt i Lpole g` drops `L`-dimension by at most
-`(A_oth + 1) * h * ((A_act + 1) * Lpole * triCount - ((A_act + 1) * pluckerU - pluckerG))`. -/
-theorem singleBlockPole_codim_le
+theorem singleBlockPole_codim_le_of_simple
     {h : ℕ} (hlo : 0 < h) (hhi : h < K1.p) (D : PoleData h) (Crt : CRTLift D)
     (i : Fin 2) (Lpole Dcap w t u g A₀ A₁ : ℕ)
     {U : Submodule L Source2} [Module.Finite L U]
-    (hU : U ≤ TriRectAmbient Dcap w t u A₀ A₁) :
+    (hU : U ≤ TriRectAmbient Dcap w t u A₀ A₁)
+    (z : ℕ)
+    (lower : ∀ a b c' : GenericField, b ≠ 0 → z ≤ Module.finrank GenericField
+      (SimplePoleKer GenericField i (if i = 0 then A₀ else A₁) Lpole Dcap w t u g a b c')) :
     let A_act := if i = 0 then A₀ else A₁
     let A_oth := if i = 0 then A₁ else A₀
     Module.finrank L U ≤
       (A_oth + 1) * h * ((A_act + 1) * Lpole * triCount Dcap w t u -
-        ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)) +
+        z) +
       Module.finrank L (U ⊓ singleBlockPoleSliceSpace Crt i Lpole g : Submodule L Source2) := by
   classical
   dsimp only
@@ -2259,7 +2258,7 @@ theorem singleBlockPole_codim_le
   haveI : Module.Finite L Slice := (singleSeedSlice_finite_and_finrank L i A_act (h * Lpole) Dcap w t u).1
   have hquot_le : Module.finrank L (Slice ⧸ KerSlice) ≤
       h * ((A_act + 1) * Lpole * triCount Dcap w t u -
-        ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)) := by
+        z) := by
     have hadd := Submodule.finrank_quotient_add_finrank KerSlice
     have hker_eq : Module.finrank L KerSlice =
         Module.finrank L (Slice ⊓ singleBlockPoleSpace Crt i Lpole g : Submodule L Source2) := by
@@ -2273,21 +2272,42 @@ theorem singleBlockPole_codim_le
       exact eqv.finrank_eq
     have hcodim : Module.finrank L Slice ≤
         h * ((A_act + 1) * Lpole * triCount Dcap w t u -
-          ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)) +
+          z) +
         Module.finrank L (Slice ⊓ singleBlockPoleSpace Crt i Lpole g : Submodule L Source2) :=
-      singleSlice_pole_codim_le hlo hhi D Crt i A_act Lpole Dcap w t u g
+      singleSlice_pole_codim_le_of_simple hlo hhi D Crt i A_act Lpole Dcap w t u g z lower
     rw [hker_eq] at hadd
     omega
   haveI : Module.Finite L (Slice ⧸ KerSlice) := Module.Finite.of_surjective KerSlice.mkQ (Submodule.mkQ_surjective _)
   have htarget : Module.finrank L (Fin (A_oth + 1) → Slice ⧸ KerSlice) ≤
       (A_oth + 1) * h * ((A_act + 1) * Lpole * triCount Dcap w t u -
-        ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)) := by
+        z) := by
     rw [Module.finrank_pi_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
       mul_assoc]
     exact Nat.mul_le_mul_left (A_oth + 1) hquot_le
   have hnull := Φ.finrank_range_add_finrank_ker
   have hrange := (LinearMap.range Φ).finrank_le.trans htarget
   omega
+
+set_option maxSynthPendingDepth 16 in
+/-- **Global Single-Block Pole Codimension Bound (`singleBlockPole_codim_le`):**
+For any finite-dimensional `U ≤ TriRectAmbient Dcap w t u A₀ A₁`, imposing
+`singleBlockPoleSliceSpace Crt i Lpole g` drops `L`-dimension by at most
+`(A_oth + 1) * h * ((A_act + 1) * Lpole * triCount - ((A_act + 1) * pluckerU - pluckerG))`. -/
+theorem singleBlockPole_codim_le
+    {h : ℕ} (hlo : 0 < h) (hhi : h < K1.p) (D : PoleData h) (Crt : CRTLift D)
+    (i : Fin 2) (Lpole Dcap w t u g A₀ A₁ : ℕ)
+    {U : Submodule L Source2} [Module.Finite L U]
+    (hU : U ≤ TriRectAmbient Dcap w t u A₀ A₁) :
+    let A_act := if i = 0 then A₀ else A₁
+    let A_oth := if i = 0 then A₁ else A₀
+    Module.finrank L U ≤
+      (A_oth + 1) * h * ((A_act + 1) * Lpole * triCount Dcap w t u -
+        ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)) +
+      Module.finrank L (U ⊓ singleBlockPoleSliceSpace Crt i Lpole g : Submodule L Source2) := by
+  let A_act := if i = 0 then A₀ else A₁
+  exact singleBlockPole_codim_le_of_simple hlo hhi D Crt i Lpole Dcap w t u g A₀ A₁ hU
+    ((A_act + 1) * pluckerU Dcap w t u Lpole g - pluckerG Dcap w t u Lpole g)
+    (fun a b c' hb => simple_pole_kernel_finrank_ge GenericField i A_act Lpole Dcap w t u g a b c' hb)
 
 /-- Strict weighted eligibility predicate for rectangular order-2 jet polynomials. -/
 def triWeightedEligible (D w t u A₀ A₁ k W : ℕ) (e : Fin 3 →₀ ℕ) (a : ℕ) (s : Exponent) : Prop :=

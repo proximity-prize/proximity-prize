@@ -66,17 +66,17 @@ proper cut of cap Q. There is no Frobenius multiplier in this cut. -/
 def extraGuards (k : ℕ) (Q : Class4) : Bool :=
   let L0 := scaleCap4 3 Q.1
   decide (1 ≤ L0.1) && decide (1000 * lamMode1 T7014 k L0 < 129 * p7000) &&
-    decide (Kcost1 T7014 k L0 ≤ 120000) && decide (M4 Q.1 Q.1 Q.1 < (p7000 : ℤ))
+    decide (Kcost1 T7014 k L0 ≤ 130000) && decide (M4 Q.1 Q.1 Q.1 < (p7000 : ℤ))
 
 def extraCost (k : ℕ) (x y xbar Q : Class4) : ℤ :=
   I4 x y J0Class4 J0Class4 + I4 x y J0Class4 Y0Class4 +
     (p7000 : ℤ) * I4 x y J0Class4 UClass4 + (Cstat k : ℤ) * I4 x y UClass4 (xbar.1, 0) +
-    I4 x y J0Class4 Q + I4 x y UClass4 Q + 12 * I4 x y (scaleCap4 3 Q.1, 0) Q
+    I4 x y J0Class4 Q + I4 x y UClass4 Q + 13 * I4 x y (scaleCap4 3 Q.1, 0) Q
 
 def excessDegree (S : Ideal Poly4) (Q : Class4) : ℚ :=
   mixedDeg4 ![J0Class4, Q, unitClass4, unitClass4] S {0, 1} +
   mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} +
-  12 * mixedDeg4 ![(scaleCap4 3 Q.1, 0), Q, unitClass4, unitClass4] S {0, 1}
+  13 * mixedDeg4 ![(scaleCap4 3 Q.1, 0), Q, unitClass4, unitClass4] S {0, 1}
 
 lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
     0 ≤ excessDegree S Q :=
@@ -86,8 +86,8 @@ lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
 
 /-- Bound one additional proper section on a residual surface. Its equation
 avoids all minimal components through the marked points being counted. -/
-lemma extra_section {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma extra_section {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
@@ -106,7 +106,7 @@ lemma extra_section {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   haveI := hRes.isPrime
   let kM := b7000 + M.overhead.toNat
   let L0 := scaleCap4 3 Q.1
-  let K : ℕ := 120000
+  let K : ℕ := 130000
   unfold extraGuards at hguard
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hguard
   obtain ⟨⟨⟨hL0_pos, heps_k⟩, hK⟩, _⟩ := hguard
@@ -276,15 +276,15 @@ lemma extra_section {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
       linarith
     linarith
   have hCurves_le : ∑ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤
-      12 * mixedDeg4 ![(L0,0), Q, unitClass4, unitClass4] S {0,1} := by
+      13 * mixedDeg4 ![(L0,0), Q, unitClass4, unitClass4] S {0,1} := by
     refine (Finset.sum_le_sum h22J_C).trans ?_
-    rw [← Finset.mul_sum, show (K : ℚ) / 10000 = 12 by norm_num [K]]
+    rw [← Finset.mul_sum, show (K : ℚ) / 10000 = 13 by norm_num [K]]
     exact mul_le_mul_of_nonneg_left (hA0_div (L0,0) hL0_ch Curves (Finset.filter_subset _ _))
       (by norm_num)
   exact hAllC_part.trans (add_le_add (add_le_add hVertC_le hConstYC_le) hCurves_le)
 
-lemma jump_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma jump_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)

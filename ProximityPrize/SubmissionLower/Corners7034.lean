@@ -71,13 +71,13 @@ lemma low_sep (w : SupportLine) : Separated (fun _ => poorCost w) := by
   constructor <;> intros <;> ring
 
 lemma width_from (x y : Box) (s c g : ℕ) {h l hi : ℕ}
-    (hh : 3430 ≤ h) (hl : l ≤ hi) (hxy : x ≤ y) (hg : dep y ≤ g)
-    (hw : fitsWidth x y s c g 3430 hi) : fitsWidth x y s c g h l := by
+    (hh : 3510 ≤ h) (hl : l ≤ hi) (hxy : x ≤ y) (hg : dep y ≤ g)
+    (hw : fitsWidth x y s c g 3510 hi) : fitsWidth x y s c g h l := by
   have h0 := dep_sub hxy
   have h1 : ((y-x).d : ℤ) + dep x ≤ (g : ℤ) := by unfold dep at *;omega
   have h2 : ((y-x).d : ℤ) ≤ 2*((g : ℤ)-dep x) := by omega
   unfold fitsWidth plain at hw ⊢
-  have h3 : (3430 : ℤ) ≤ h := by omega
+  have h3 : (3510 : ℤ) ≤ h := by omega
   have h4 : (l : ℤ) ≤ hi := by omega
   linarith only [hw,h4,mul_le_mul_of_nonneg_left h4 (Int.natCast_nonneg c),
     mul_le_mul_of_nonneg_left h2 (sub_nonneg.mpr h3)]

@@ -1,8 +1,0 @@
-import ProximityPrize.SubmissionLower.ScaledRange7039P1
-import ProximityPrize.SubmissionLower.ScaledRange7039P2
-import ProximityPrize.SubmissionLower.ScaledRange7039P3
-import ProximityPrize.SubmissionLower.ScaledRange7039P4
-import ProximityPrize.SubmissionLower.ScaledRange7039P5
-import ProximityPrize.SubmissionLower.ScaledRange7039P6
-import ProximityPrize.SubmissionLower.ScaledRange7039P7
-import ProximityPrize.SubmissionLower.ScaledRange7039P8

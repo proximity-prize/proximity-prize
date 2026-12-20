@@ -61,13 +61,13 @@ private lemma slice_bound {f g : Poly4} (hf : Irreducible f)
 
 /-! Two different values of one coordinate exclude every polynomial relation
 in that coordinate over the coefficient field. -/
-lemma wide_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 468) (hr' : r ≤ 80) (hk : k ≤ 135111) :
-    1000 * lamMode1 179011 k (planeCap d r) < 129 * p7000 ∧
-    Kcost1 179011 k (planeCap d r) ≤ 93000 := by
-  have h0 : lamMode1 179011 135111 (planeCap d r) ≤ 26040000 := by
-    change 39233 * (d-r) + 135111 * r ≤ _
+lemma wide_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 466) (hr' : r ≤ 80) (hk : k ≤ 135214) :
+    1000 * lamMode1 178963 k (planeCap d r) < 129 * p7000 ∧
+    Kcost1 178963 k (planeCap d r) ≤ 93000 := by
+  have h0 : lamMode1 178963 135214 (planeCap d r) ≤ 26040000 := by
+    change 39432 * (d-r) + 135214 * r ≤ _
     omega
-  have h1 : lamMode1 179011 k (planeCap d r) ≤ 26040000 :=
+  have h1 : lamMode1 178963 k (planeCap d r) ≤ 26040000 :=
     (Koala7014.CascadePair.lamMode1_mono_k hk).trans h0
   constructor
   · change _ < 274861129857
@@ -75,7 +75,7 @@ lemma wide_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 468) (hr' : r ≤ 80) (
   unfold Kcost1
   dsimp only
   apply max_le (by decide : 89000 ≤ 93000)
-  set a := 129 * p7000 - 1000 * lamMode1 179011 k (planeCap d r)
+  set a := 129 * p7000 - 1000 * lamMode1 178963 k (planeCap d r)
   have ha : 248821129857 ≤ a := by
     change 248821129857 ≤ 274861129857 - _
     omega
@@ -91,12 +91,12 @@ def wideCharge (x y : Class4) (l : Cap4) : ℤ :=
   10 * I4 x y J0Class4 J0Class4 + 10 * I4 x y J0Class4 UClass4 +
   93 * I4 x y J0Class4 (l,0)
 
-theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem curveEstimate {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
-    {d r : ℕ} (hr : r ≤ d) (hd : d ≤ 468) (hr' : r ≤ 80) (hpos : 1 ≤ d)
+    {d r : ℕ} (hr : r ≤ d) (hd : d ≤ 466) (hr' : r ≤ 80) (hpos : 1 ≤ d)
     (h1 : x.1.1 + y.1.1 ≤ d + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ r + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)
@@ -134,7 +134,7 @@ theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hm,γ,hγC⟩,hγC⟩
   have hdv := slice_bound hf hp hgP hx hy hfx hgy T hmin
   let k := 131071 + M.overhead.toNat
-  obtain ⟨heps,hk⟩ := wide_cost hr hd hr' (show k ≤ 135111 by unfold k;omega)
+  obtain ⟨heps,hk⟩ := wide_cost hr hd hr' (show k ≤ 135214 by unfold k;omega)
   have hone : ∀ C ∈ T,
       10 * ((pts C).card : ℚ) ≤ 10 * curveDeg4 C J0Class4 + 10 * curveDeg4 C UClass4 +
         93 * curveDeg4 C (l,0) := by
@@ -183,7 +183,7 @@ theorem curveEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 179011 k l : ℚ) ≤ 93000 := by exact_mod_cast hk
+    have hkk : (Kcost1 178963 k l : ℚ) ≤ 93000 := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith
@@ -217,14 +217,14 @@ lemma wideCharge_add (x x' y : Class4) (l : Cap4) :
   simp only [wideCharge,I4_add_left]
   ring
 
-theorem flatEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem flatEstimate {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f g : Poly4} (hf : f ≠ 0)
     (hc : ∀ P : Poly4, P ∣ f → P ∣ g →
       P.degreeOf 0 = 0 ∧ P.degreeOf 1 = 0 ∧ P.degreeOf 2 = 0)
     {x y : Class4} (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
-    {d r : ℕ} (hr : r ≤ d) (hd : d ≤ 468) (hr' : r ≤ 80) (hpos : 1 ≤ d)
+    {d r : ℕ} (hr : r ≤ d) (hd : d ≤ 466) (hr' : r ≤ 80) (hpos : 1 ≤ d)
     (h1 : x.1.1 + y.1.1 ≤ d + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ r + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)

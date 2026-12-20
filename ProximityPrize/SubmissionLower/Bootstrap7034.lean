@@ -62,12 +62,12 @@ structure CaseData (x : Box) (h l : ℕ) (v : I → ℕ) : Prop where
   small_box : x ≤ small
   pos : 1 ≤ x.r
   rd : x.r ≤ x.d
-  hmin : 3430 ≤ h
-  hmax : h ≤ 4040
+  hmin : 3510 ≤ h
+  hmax : h ≤ 4143
   lmin : startAt x ≤ l
   lmax : l ≤ 4600000
   cap : ∀ j, v j ≤ dep x
-  paid : ∃ A : Finset I, 179011 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
+  paid : ∃ A : Finset I, 178963 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
   bonus : x.d = 4 → x.r = 1 → HighPaid v h l ∨ LowPaid v l
 
 def Table : Prop := ∀ (x : Box) (h l : ℕ) (v : I → ℕ), CaseData x h l v →
@@ -90,7 +90,7 @@ lemma escape {h : ℕ} {D : PoleData h} {P : Source2} {w : I → L}
   omega
 
 lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
-    (hlo : 3430 ≤ h) (hhi : h ≤ 4040) (htab : Table) {P : Source2} (hp : Prim P)
+    (hlo : 3510 ≤ h) (hhi : h ≤ 4143) (htab : Table) {P : Source2} (hp : Prim P)
     (hr : 1 ≤ (box (toBase P)).r) (hb : box (toBase P) ≤ small) (hw : ht (131071+h) P ≤ 4600000) :
     ∃ y : Box, (y = small ∨ Rates (box (toBase P)) y) ∧ Output P D w y := by
   by_cases hno : Output P D w small
@@ -120,8 +120,8 @@ lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
   obtain ⟨y,s,c,g,hu,hp'⟩ := htab _ _ _ _ hv
   exact ⟨y,Or.inr hp',partner_active hd hp rfl ⟨z,S,A,hm⟩ hu⟩
 
-theorem last_of_table {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem last_of_table {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (htab : Table) : LastStep M F := by
   obtain ⟨D,_,hnode,hres⟩ := Lower6960.Far7000PoleChart.of_family M F
   intro P hp _ hm hb hw
@@ -142,8 +142,8 @@ theorem last_of_table {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     · intro h;exact hz (by rw [h,map_zero])
   rw [toBase_eval M F γ hf,hzero _ _ _ hg,map_zero]
 
-theorem close_table {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem close_table {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     (htab : Table) : Γ.card ≤ 265000000000000000 := by
   obtain ⟨C⟩ := primary_exists M F hlo hhi
   exact high_count M F hlo hhi C (last_of_table M F hlo hhi htab)

@@ -1417,7 +1417,7 @@ private lemma linearIndependent_simplePoleKer_iff {F : Type} [Field F] {i : Fin 
     LinearIndependent F v ↔ ∀ f : ι → F, ∑ x : ι, f x • v x = 0 → ∀ x, f x = 0 :=
   Fintype.linearIndependent_iff
 
-private theorem simple_pole_grade_kernel_ge (F : Type) [Field F] (i : Fin 2)
+theorem simple_pole_grade_kernel_ge (F : Type) [Field F] (i : Fin 2)
     (B L D w t u g : ℕ) (a b c' : F) (hb : b ≠ 0) (k : Fin (w + L)) :
     ∃ (m : ℕ) (vecs : Fin m → SimplePoleKer F i B L D w t u g a b c'),
       (B + 1) * gradeU D w t u L g k.1 - gradeG D w t u L g k.1 ≤ m ∧

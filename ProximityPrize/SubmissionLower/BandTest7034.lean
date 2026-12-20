@@ -56,15 +56,15 @@ lemma through_ok {f : ℕ → Bool} {n : ℕ} (h : through f n = true) :
     exact ih h.2 i (by omega)
 
 def test4 (f g : ℤ → ℤ → ℤ) (l u : ℕ) : Bool :=
-  decide (g 3430 l < f 3430 l ∧ g 3430 u < f 3430 u ∧
-    g 4040 l < f 4040 l ∧ g 4040 u < f 4040 u)
+  decide (g 3510 l < f 3510 l ∧ g 3510 u < f 3510 u ∧
+    g 4143 l < f 4143 l ∧ g 4143 u < f 4143 u)
 
 lemma test4_ok {f g : ℤ → ℤ → ℤ} {l u : ℕ} (hf : Separated f) (hg : Separated g)
     (hc : test4 f g l u = true)
-    {h x : ℕ} (hh : 3430 ≤ h) (hh' : h ≤ 4040) (hl : l ≤ x) (hl' : x ≤ u) :
+    {h x : ℕ} (hh : 3510 ≤ h) (hh' : h ≤ 4143) (hl : l ≤ x) (hl' : x ≤ u) :
     g h x < f h x := by
   simp only [test4,decide_eq_true_eq] at hc
-  exact hf.above hg (a := 3430) (b := 4040) (c := l) (d := u)
+  exact hf.above hg (a := 3510) (b := 4143) (c := l) (d := u)
     (by omega) (by omega) (by omega) (by omega) hc
 
 def normalTest (w : SupportLine) (t : ℕ → ℤ) (i : ℕ) : Bool :=

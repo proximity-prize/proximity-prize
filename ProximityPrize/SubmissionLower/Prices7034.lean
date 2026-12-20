@@ -12,8 +12,8 @@ noncomputable section
 theorem complete_table : Table :=
   full_rows band_1 band_2 band_3 band_4 band_5 band_6 band_7
 
-theorem last_bound {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K1.K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040) :
+theorem last_bound {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K1.K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143) :
     Γ.card ≤ 265000000000000000 :=
   close_table M F hlo hhi complete_table
 

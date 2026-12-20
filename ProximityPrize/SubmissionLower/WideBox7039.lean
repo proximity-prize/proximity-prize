@@ -67,11 +67,11 @@ lemma flatFee_mono_right {x y y1 : Box} {s u : ℕ} (h : y ≤ y1) (hx : x.r ≤
   unfold flatFee
   gcongr <;> assumption
 
-theorem pairEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem pairEstimate {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f g : Poly4} (hf : Irreducible f) (hnd : ¬ f ∣ g)
     {x y : Box} (hx : box f ≤ x) (hy : box g ≤ y) (hxrd : x.r ≤ x.d)
-    {s t : ℕ} (ht : t ≤ s) (hs : s ≤ 468) (ht' : t ≤ 80) (hpos : 1 ≤ s)
+    {s t : ℕ} (ht : t ≤ s) (hs : s ≤ 466) (ht' : t ≤ 80) (hpos : 1 ≤ s)
     (h1 : x.d + y.d ≤ s+2) (h2 : x.r + y.r ≤ t+1)
     (hp : x.a < p7000) (hsep : y.d * x.a + x.d * y.a < p7000)
     {Δ : Finset K} (hsub : Δ ⊆ Γ)
@@ -111,8 +111,8 @@ theorem pairEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
 open Koala7000.StaticDiff (staticJetPoint eval_staticJetPoint_eq_jetPoint isZFree_of_hasCap4
   static_lower_count cpConst b7000 T7000 n7000)
 
-lemma staticEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma staticEstimate {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {f : Poly4} (hn : f ≠ 0) (hd : (box f).d ≤ 118) (ha : (box f).a = 0) (hb : (box f).b = 0)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) f = 0) :
     (Δ.card : ℤ) ≤ 2130706433 * ((box f).d : ℤ) := by

@@ -52,7 +52,7 @@ open P1_7_1_2 (six_nodeRows sixPerNode)
 open KoalaRect (rectRankFloor)
 
 lemma nonzero_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
-    (hlo : 3430 ≤ h) (hhi : h ≤ 4040) {x : Box} {m g : ℕ}
+    (hlo : 3510 ≤ h) (hhi : h ≤ 4143) {x : Box} {m g : ℕ}
     (hd : x.d < K1.p) (hv : Profitable x m g) :
     ∃ P ∈ rectComplete Crt word (dims x m) (room h m g) (sides x), P ≠ 0 := by
   let s := dims x m
@@ -75,12 +75,12 @@ lemma nonzero_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
   rw [hsum,add_zero] at hr
   exact (not_le_of_gt hgain) hr
 
-def wordAt {u del} (M : P1.ModelAt 35193 u del) (i : I) : L := algebraMap K L (M.word i)
+def wordAt {u del} (M : P1.ModelAt 35289 u del) (i : I) : L := algebraMap K L (M.word i)
 
-lemma marks {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) {γ : K} (hγ : γ ∈ Γ) :
+lemma marks {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) {γ : K} (hγ : γ ∈ Γ) :
     (liftPoly (F.scalar γ)).natDegree ≤ 131071 + M.overhead.toNat ∧
-    ∃ hits : Finset I, 179011 ≤ hits.card ∧
+    ∃ hits : Finset I, 178963 ≤ hits.card ∧
       ∀ i ∈ hits, (liftPoly (F.scalar γ)).eval (nodeL i) = wordAt M i := by
   constructor
   · have hm := (F.mark γ hγ).scalar_degree
@@ -97,10 +97,10 @@ lemma marks {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
 lemma row_zero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
     (hnode : ∀ i k, (D.block i).eval (nodeL k) ≠ 0)
     {s : Shape} {W g : ℕ} {Q : Source} (hq : Q ∈ complete Crt word s W)
-    (hw : W+2*h*g < s.m * 179011)
+    (hw : W+2*h*g < s.m * 178963)
     (z : K) (S : Polynomial K) (hres : MarkResidues D z S)
     (hdeg : (liftPoly S).natDegree ≤ 131071+h)
-    (hits : Finset I) (hcard : 179011 ≤ hits.card)
+    (hits : Finset I) (hcard : 178963 ≤ hits.card)
     (hhits : ∀ i ∈ hits, (liftPoly S).eval (nodeL i) = word i)
     (j : ℕ) (hj : j ≤ g) : evalAt2 (sourceHasse2 0 j (row Q)) z S = 0 := by
   have hq' : cleared D 0 j Q ∈ complete Crt word s (W+2*h*j) :=
@@ -113,15 +113,15 @@ lemma row_zero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : I → L)
   exact (mul_eq_zero.mp ((map_eq_zero_iff _ (IsFractionRing.injective (Polynomial L) FX)).mp hv)).resolve_left
     (pow_ne_zero _ (D.monic 0).ne_zero)
 
-theorem initial {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem initial {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {x : Box} {m g : ℕ} (hd : x.d < K1.p) (hv : Profitable x m g) :
     ∃ p : Poly4, p ≠ 0 ∧ box p ≤ x ∧
       (∀ γ ∈ Γ, ZeroAt (labelJet M F γ) g p) ∧ LastHeight M p := by
   obtain ⟨D,⟨Crt⟩,hnode,hres⟩ := Lower6960.Far7000PoleChart.of_family M F
   let h := M.overhead.toNat
-  have h0 : 3430 ≤ h := by omega
-  have h1 : h ≤ 4040 := by omega
+  have h0 : 3510 ≤ h := by omega
+  have h1 : h ≤ 4143 := by omega
   obtain ⟨Q,hQ,hn⟩ := nonzero_row Crt (wordAt M) h0 h1 hd hv
   have hp := row_ne hn
   have hf := row_flat Q
@@ -140,8 +140,8 @@ theorem initial {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     have hx := (ht_pow_le (by omega) hP hwt hp hdv).trans_le hmax
     omega
 
-theorem primary_exists {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040) :
+theorem primary_exists {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143) :
     Nonempty (Primary M F) := by
   obtain ⟨p,np,bp,vp,_⟩ := initial M F hlo hhi (x := bound1) (by decide) volume1
   obtain ⟨q,nq,bq,vq,_⟩ := initial M F hlo hhi (x := bound2) (by decide) volume2

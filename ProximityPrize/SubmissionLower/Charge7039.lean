@@ -75,7 +75,7 @@ def passes (q : Device) (c : Tariff) (d a0 l h : ℕ) : Prop :=
   let t := slopeD q
   (q.r.u ≤ q.m ∨ q.A < (q.m+1)*a0) ∧
   (q.r.w ≤ q.r.g ∨ q.r.A < (q.r.g+1)*l ∨ combined q) ∧
-  t ≤ s ∧ s ≤ 468 ∧ t ≤ 80 ∧
+  t ≤ s ∧ s ≤ 466 ∧ t ≤ 80 ∧
   y.d*490+spanD d*y.a < p7000 ∧
   slack c y s t (spanD d) l h ≤ 0
 
@@ -85,11 +85,11 @@ instance (q : Device) (c : Tariff) (d a0 l h : ℕ) : Decidable (passes q c d a0
 def seen (q : Device) (pts : (Fin 4 → BaseField) → Prop) :=
   Supply q.r.D q.r.t q.r.u q.r.w q.A q.r.A q.m q.r.g pts
 
-def sample {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt 179011 M Γ)
+def sample {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
     (J : Fin 4 → BaseField) : Prop := ∃ γ ∈ Γ, J = jetPoint M F γ
 
-theorem device_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem device_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
     {q : Device} {c : Tariff} {p f : Poly4} {d a a0 l h : ℕ}
     (hp : Pencil p d a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a)
     (hmin : a0 ≤ a) (hmax : a ≤ 490)

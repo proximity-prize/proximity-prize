@@ -176,16 +176,16 @@ private lemma splitPartner_of_source {θ : Poly4} {θ0 G : Source2} {c : BaseFie
     · refine hasCap4_mono ?_ (hasCap4_of_sourceToPoly4_tight hB)
       exact ⟨⟨le_rfl, min_le_left _ _, le_rfl, min_le_left _ _⟩, le_rfl⟩
 
-/-- **Terminal Moving Positive-`E` Partner (LO Band `151 ≤ m ≤ 2600`):**
+/-- **Terminal Moving Positive-`E` Partner (LO Band `391 ≤ m ≤ 2600`):**
 Wraps `Anchor25Q.anchor_25q_lo_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` with separate factor bounds. -/
-theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
+theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / (g8+1) ≤ 41) (hw8 : w8 / (g8+1) ≤ 13) (hu8 : u8 / (g8+1) ≤ 6) (hA9 : A9 / (g9+1) ≤ 490) (hW8 : (W8 - 1) / (g8+1) ≤ 6000000)
+    (hD8 : D8 / (g8+1) ≤ 41) (hw8 : w8 / (g8+1) ≤ 13) (hu8 : u8 / (g8+1) ≤ 6) (hA9 : A9 / (g9+1) ≤ 800) (hW8 : (W8 - 1) / (g8+1) ≤ 6000000)
     {θ : Poly4} (hθne : θ ≠ 0) (hcan : CancelZ θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
     (hdvd8 : θ ^ (g8+1) ∣ sourceToPoly4 P8) (hdvd9 : θ ^ (g9+1) ∣ sourceToPoly4 P9)
@@ -279,16 +279,16 @@ theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M :
       rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
 
 
-/-- **Terminal Moving Positive-`E` Partner (HI Band `2601 ≤ m ≤ 3429`):**
+/-- **Terminal Moving Positive-`E` Partner (HI Band `391 ≤ m ≤ 3509`):**
 Wraps `Anchor25Q.anchor_25q_hi_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` with separate factor bounds. -/
-theorem terminal_partner_hi {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem terminal_partner_hi {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
-    (hD8 : D8 / (g8+1) ≤ 50) (hw8 : w8 / (g8+1) ≤ 16) (hu8 : u8 / (g8+1) ≤ 7) (hA9 : A9 / (g9+1) ≤ 490) (hW8 : (W8 - 1) / (g8+1) ≤ 6950000)
+    (hD8 : D8 / (g8+1) ≤ 60) (hw8 : w8 / (g8+1) ≤ 19) (hu8 : u8 / (g8+1) ≤ 9) (hA9 : A9 / (g9+1) ≤ 800) (hW8 : (W8 - 1) / (g8+1) ≤ 8400000)
     {θ : Poly4} (hθne : θ ≠ 0) (hcan : CancelZ θ)
     (hu_pos : 1 ≤ (exactClass4 θ).1.2.2.1) (ha_pos : 1 ≤ (exactClass4 θ).2)
     (hdvd8 : θ ^ (g8+1) ∣ sourceToPoly4 P8) (hdvd9 : θ ^ (g9+1) ∣ sourceToPoly4 P9)
