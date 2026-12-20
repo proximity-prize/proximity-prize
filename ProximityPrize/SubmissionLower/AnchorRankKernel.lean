@@ -63,7 +63,7 @@ def BTree.toList {α : Type} : BTree α → List α
   | .leaf v => [v]
   | .node l r => l.toList ++ r.toList
 
-/-! ### 3. Difference-Array Rank Tables (`buildWUTables`) -/
+/-! ### 3. Difference-Array Rank Tables (`quadraticTables`) -/
 
 /-- Compressed literal on a range where the second differences are constant.
 The computed table is still checked for equality by the kernel. -/
@@ -111,7 +111,7 @@ def prefSumZ (xs : List Int) : List Int :=
 /-- Builds `(baseTree, tailTree)` of depth 10 (`Nat` trees):
 - `baseTree.get 0 10 S = ∑_{q < w} triLayerRank S q w w u` for `S < 1024`,
 - `tailTree.get 0 10 S = ∑_{m ≤ S} triLayerRank m w w w u` for `S < 1024`. -/
-def buildWUTables (w u : Nat) : BTree Nat × BTree Nat :=
+def quadraticTables (w u : Nat) : BTree Nat × BTree Nat :=
   let rec loopA (q : Nat) : Nat → BTree Int → BTree Int → BTree Int × BTree Int
     | 0, h2, h3 => (h2, h3)
     | a + 1, h2, h3 =>
@@ -148,23 +148,51 @@ def buildWUTables (w u : Nat) : BTree Nat × BTree Nat :=
   let tailN := (prefSumZ (prefSumZ (prefSumZ tailRaw))).map Int.toNat
   (BTree.ofList 0 TDEPTH baseN, BTree.ofList 0 TDEPTH tailN)
 
-/-- Process the top `count` layers of the difference arrays before checking the rest.
-Factoring the largest rank tables this way bounds peak kernel memory. -/
-def upperLayers (w u cut : Nat) : Nat → BTree Int → BTree Int → BTree Int × BTree Int
-  | 0, a, b => (a, b)
-  | n + 1, a, b =>
-    let ab := buildWUTables.loopA w u (cut + n) (cut + n + 1) a b
-    upperLayers w u cut n ab.1 ab.2
+/-- First differences of the two columns, at stride three. The intermediate
+terms at t+2 cancel for the first column. -/
+def pushTwo (t r : Nat) (h : BTree Int) : BTree Int :=
+  let h := addDiff h t 1
+  let h := addDiff h (t+1) 1
+  let h := addDiff h (t+r) (-1)
+  let h := addDiff h (t+r+1) (-1)
+  let h := addDiff h (t+r+2) (-1)
+  addDiff h (t+2+3*r) 1
 
-theorem loopQ_split (w u cut count : Nat) (a b : BTree Int) :
-    buildWUTables.loopQ w u (cut + count) a b =
-      let ab := upperLayers w u cut count a b
-      buildWUTables.loopQ w u cut ab.1 ab.2 := by
-  induction count generalizing a b with
-  | zero => rfl
-  | succ n ih =>
-    rw [Nat.add_succ, buildWUTables.loopQ, upperLayers]
-    exact ih _ _
+def pushThree (t r m : Nat) (h : BTree Int) : BTree Int :=
+  let b : Int := ↑(m-r : Nat)
+  let h := addDiff h t b
+  let h := addDiff h (t+3) (1-b)
+  let h := addDiff h (t+3*(r+1)) (-(↑m+1))
+  addDiff h (t+3*(r+2)) ↑m
+
+def columns (w u : Nat) : Nat → BTree Int → BTree Int → BTree Int × BTree Int
+  | 0, h, g => (h,g)
+  | a+1, h, g =>
+    let r := nmin a (nmin (w-a) u)
+    let t := 2*(a-r)+1
+    columns w u a (pushTwo t r h) (pushThree t r (w-a) g)
+
+def blank : BTree Int := BTree.mkConst 0 TDEPTH
+
+def oldLists (w u : Nat) : List Int × List Int :=
+  let z := quadraticTables.loopQ w u w blank blank
+  (z.1.toList,z.2.toList)
+
+def newLists (w u : Nat) : List Int × List Int :=
+  let z := columns w u w blank blank
+  (stride3List z.1.toList,stride3List z.2.toList)
+
+def finishTables (w u : Nat) (p : List Int × List Int) : BTree Nat × BTree Nat :=
+  let baseRaw := zipAdd (stride2List p.1) (stride3List p.2)
+  let baseN := (prefSumZ (prefSumZ baseRaw)).map Int.toNat
+  let th2 := quadraticTables.loopTail w u (w+1) blank
+  let tailRaw := stride2List th2.toList
+  let tailN := (prefSumZ (prefSumZ (prefSumZ tailRaw))).map Int.toNat
+  (BTree.ofList 0 TDEPTH baseN, BTree.ofList 0 TDEPTH tailN)
+
+/-- Equivalent rank tables requiring only linearly many tree updates in w. -/
+def buildWUTables (w u : Nat) : BTree Nat × BTree Nat :=
+  finishTables w u (newLists w u)
 
 def rankFromTables (baseT tailT : BTree Nat) (D w S : Nat) : Nat :=
   let span := D + 1 - w

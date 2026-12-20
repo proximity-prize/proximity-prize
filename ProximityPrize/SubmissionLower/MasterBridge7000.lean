@@ -17,23 +17,23 @@ open ProximityPrize.Benchmark
 noncomputable section
 
 abbrev countBudget : ℕ := 274980728111395087
-abbrev listCap : ℕ := 741375308089812
-abbrev mcaCap : ℕ := 274239352803305275
-abbrev rankFee : ℕ := 74406399394868
-abbrev fullAnchorFee : ℕ := 74406399678781
-abbrev lowEnd : ℕ := 858
-abbrev midStart : ℕ := 859
-abbrev farStart : ℕ := 3748
+abbrev listCap : ℕ := 2035238999300094
+abbrev mcaCap : ℕ := 272945489112094993
+abbrev rankFee : ℕ := 74985951544508
+abbrev fullAnchorFee : ℕ := 74985951829101
+abbrev lowEnd : ℕ := 150
+abbrev midStart : ℕ := 151
+abbrev farStart : ℕ := 4041
 
 def anchorReserve (w : ℕ) : ℕ :=
-  2130706433 * ((34921 - w) / 2) + 34921 + 262144 + 1
+  2130706433 * ((35193 - w) / 2) + 35193 + 262144 + 1
 
 def windowBudget (w : ℕ) : ℕ :=
   mcaCap - rankFee - anchorReserve w
 
-abbrev lowBudget7000 : ℕ := 274127744269293161
-abbrev midBudget7000 : ℕ := 274128658342352918
-abbrev farBudget7000 : ℕ := 274131737213148603
+abbrev lowBudget7000 : ℕ := 272833011249858079
+abbrev midBudget7000 : ℕ := 272833171052840554
+abbrev farBudget7000 : ℕ := 272837315276852739
 
 def RankDirectionStep : Prop :=
   ∀ (u : Words) (Γ : Finset K),
@@ -47,13 +47,13 @@ def WindowBound (lo hi : ℤ) (cap : ℕ) : Prop :=
   ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
     AnchoredFamily M Γ → lo ≤ M.overhead → M.overhead ≤ hi → Γ.card ≤ cap
 
-def LowWindow1640 : Prop := WindowBound 1 858 lowBudget7000
-def MiddleWindow3215 : Prop := WindowBound 859 3747 midBudget7000
-def FarWindow34339 : Prop := WindowBound 3748 34921 farBudget7000
+def LowWindow1640 : Prop := WindowBound 1 150 lowBudget7000
+def MiddleWindow3215 : Prop := WindowBound 151 4040 midBudget7000
+def FarWindow34339 : Prop := WindowBound 4041 35193 farBudget7000
 
 private theorem anchorReserve_le (w : ℕ) : anchorReserve w ≤ anchorReserve 0 := by
   unfold anchorReserve
-  have hsub : (34921 - w) / 2 ≤ (34921 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
+  have hsub : (35193 - w) / 2 ≤ (35193 - 0) / 2 := Nat.div_le_div_right (Nat.sub_le _ _)
   have hmul := Nat.mul_le_mul_left 2130706433 hsub
   omega
 
@@ -77,10 +77,10 @@ private theorem cheap_anchor_budget :
 theorem windowBudget_1_eq : windowBudget 1 = lowBudget7000 := by
   unfold windowBudget anchorReserve; decide
 
-theorem windowBudget_1641_eq : windowBudget 859 = midBudget7000 := by
+theorem windowBudget_1641_eq : windowBudget 151 = midBudget7000 := by
   unfold windowBudget anchorReserve; decide
 
-theorem windowBudget_3216_eq : windowBudget 3748 = farBudget7000 := by
+theorem windowBudget_3216_eq : windowBudget 4041 = farBudget7000 := by
   unfold windowBudget anchorReserve; decide
 
 theorem rank_direction_step : RankDirectionStep :=
@@ -88,7 +88,7 @@ theorem rank_direction_step : RankDirectionStep :=
 
 theorem mark_bound_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34921 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35193 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
     MarkBound mcaCap := by
   intro u Γ hΓ
@@ -116,21 +116,21 @@ theorem mark_bound_of_positive_cover
 
 theorem protocol_of_positive_cover
     (hPos : ∀ (u : Words) (D : Finset I) (M : AnchorModel u D) (Γ : Finset K),
-      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 34921 →
+      AnchoredFamily M Γ → 1 ≤ M.overhead → M.overhead ≤ 35193 →
       ∃ w : ℕ, (w : ℤ) ≤ M.overhead ∧ Γ.card ≤ windowBudget w) :
-    ProtocolClaim 7030 284 897 :=
+    ProtocolClaim 7044 137 432 :=
   claim_of_marks (mark_bound_of_positive_cover hPos)
 
 theorem protocol_of_three_bands
     (hLow : LowWindow1640) (hMid : MiddleWindow3215) (hFar : FarWindow34339) :
-    ProtocolClaim 7030 284 897 := by
+    ProtocolClaim 7044 137 432 := by
   apply protocol_of_positive_cover
   intro u D M Γ hFam hlo hhi
-  by_cases h1 : M.overhead ≤ 858
+  by_cases h1 : M.overhead ≤ 150
   · exact ⟨1, hlo, (hLow u D M Γ hFam hlo h1).trans_eq windowBudget_1_eq.symm⟩
-  · by_cases h2 : M.overhead ≤ 3747
-    · exact ⟨859, by omega, (hMid u D M Γ hFam (by omega) h2).trans_eq windowBudget_1641_eq.symm⟩
-    · exact ⟨3748, by omega, (hFar u D M Γ hFam (by omega) hhi).trans_eq windowBudget_3216_eq.symm⟩
+  · by_cases h2 : M.overhead ≤ 4040
+    · exact ⟨151, by omega, (hMid u D M Γ hFam (by omega) h2).trans_eq windowBudget_1641_eq.symm⟩
+    · exact ⟨4041, by omega, (hFar u D M Γ hFam (by omega) hhi).trans_eq windowBudget_3216_eq.symm⟩
 
 end
 end Koala7000.Closing

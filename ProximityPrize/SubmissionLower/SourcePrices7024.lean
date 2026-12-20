@@ -42,8 +42,8 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+theorem source_prices {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -62,10 +62,7 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
   set u0 := base W
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134818 := by dsimp only [kM, b7000]; omega
-  have hcs_mono : csConst kM ≤ csConst kW := by
-    unfold csConst
-    exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
+  have hkM_hi : kM ≤ 135111 := by dsimp only [kM, b7000]; omega
   have hrow_D_lt : ∀ j : Fin 10, (W.ones j).D < p7000 := fun j => (D.good.2.2.1 j).2.2.2.2
   have hA0_lt := D.good.2.2.2.2.1
   have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
@@ -272,54 +269,14 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
           change m 2 = θ.support.sup (fun s : Fin 4 →₀ ℕ => s 2)
           rw [← Finset.sup'_eq_sup hne_s]; exact hmax.symm
         rw [MvPolynomial.degreeOf_eq_sup]; have := Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hm; omega
-      have hcnt := static_surface_irred_count M F hlo hhi (chamber4_exactClass4 θ) hu1
+      have hcnt := Koala7044.Graph.graph_surface_bound M F hlo hhi (chamber4_exactClass4 θ) hu1
         (lt_of_le_of_lt hθ_le0.1 (hrow_D_lt 4)) hθ_irr
         (hasCap4_mono (leClass4_mk le_rfl le_rfl le_rfl le_rfl (le_of_eq ha0)) (hasCap4_exactClass4 θ)) hRE hθ_wt
         (Γ_R := Γ_θ θ)
         (fun γ hγ => hclean (Finset.mem_filter.mp hγ).1)
         (fun γ hγ => by rw [eval_staticJetPoint_eq_jetPoint M F γ hθ_Z]; exact (Finset.mem_filter.mp hγ).2)
-      have hp0_ch : Chamber4 Q.1 := hQ
-      have hθ_leQ := hclass θ hθ
-      have hJ_le_M : J4 (exactClass4 θ).1 ≤ M4 (exactClass4 θ).1 Q.1 Q.1 := by
-        have hθc := chamber4_exactClass4 θ
-        rw [← M4_diag]
-        calc M4 (exactClass4 θ).1 (exactClass4 θ).1 (exactClass4 θ).1
-            ≤ M4 (exactClass4 θ).1 (exactClass4 θ).1 Q.1 := M4_mono_right hθc hθc hθ_leQ
-          _ = M4 (exactClass4 θ).1 Q.1 (exactClass4 θ).1 := M4_symm23 _ _ _
-          _ ≤ M4 (exactClass4 θ).1 Q.1 Q.1 := M4_mono_right hθc hp0_ch hθ_leQ
-      have hM_decomp : (M4 (exactClass4 θ).1 Q.1 Q.1 : ℚ) =
-          ∑ i : Fin 5, ((M4 (eAxis i).1 Q.1 Q.1).toNat : ℚ) * (coord5 (exactClass4 θ) i : ℚ) := by
-        have h0 := M4Z_axis_nonneg hp0_ch hp0_ch
-        have hsym : ∀ a b c : ℤ × ℤ × ℤ × ℤ, M4Z c a b = M4Z a b c := fun a b c => by unfold M4Z; ring
-        have hnn0 : 0 ≤ M4 (eAxis 0).1 Q.1 Q.1 := by change 0 ≤ M4Z (1, 0, 0, 0) (cap4Z Q.1) (cap4Z Q.1); rw [hsym]; exact h0.1
-        have hnn1 : 0 ≤ M4 (eAxis 1).1 Q.1 Q.1 := by change 0 ≤ M4Z (0, 1, 0, 0) (cap4Z Q.1) (cap4Z Q.1); rw [hsym]; exact h0.2.1
-        have hnn2 : 0 ≤ M4 (eAxis 2).1 Q.1 Q.1 := by change 0 ≤ M4Z (0, 0, 1, 0) (cap4Z Q.1) (cap4Z Q.1); rw [hsym]; exact h0.2.2.1
-        have hnn3 : 0 ≤ M4 (eAxis 3).1 Q.1 Q.1 := by change 0 ≤ M4Z (0, 0, 0, 1) (cap4Z Q.1) (cap4Z Q.1); rw [hsym]; exact h0.2.2.2
-        have hz4 : M4 (eAxis 4).1 Q.1 Q.1 = 0 := by unfold M4 M4Z cap4Z eAxis; dsimp; ring
-        rw [Fin.sum_univ_five]
-        simp only [coord5, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hz4, Int.toNat_zero, Nat.cast_zero, zero_mul, add_zero]
-        rw [show ((M4 (eAxis 0).1 Q.1 Q.1).toNat : ℚ) = (M4 (eAxis 0).1 Q.1 Q.1 : ℚ) from by exact_mod_cast Int.toNat_of_nonneg hnn0,
-          show ((M4 (eAxis 1).1 Q.1 Q.1).toNat : ℚ) = (M4 (eAxis 1).1 Q.1 Q.1 : ℚ) from by exact_mod_cast Int.toNat_of_nonneg hnn1,
-          show ((M4 (eAxis 2).1 Q.1 Q.1).toNat : ℚ) = (M4 (eAxis 2).1 Q.1 Q.1 : ℚ) from by exact_mod_cast Int.toNat_of_nonneg hnn2,
-          show ((M4 (eAxis 3).1 Q.1 Q.1).toNat : ℚ) = (M4 (eAxis 3).1 Q.1 Q.1 : ℚ) from by exact_mod_cast Int.toNat_of_nonneg hnn3]
-        have hlin : M4 (exactClass4 θ).1 Q.1 Q.1 =
-            ((exactClass4 θ).1.1 : ℤ) * M4 (eAxis 0).1 Q.1 Q.1 +
-            ((exactClass4 θ).1.2.1 : ℤ) * M4 (eAxis 1).1 Q.1 Q.1 +
-            ((exactClass4 θ).1.2.2.1 : ℤ) * M4 (eAxis 2).1 Q.1 Q.1 +
-            ((exactClass4 θ).1.2.2.2 : ℤ) * M4 (eAxis 3).1 Q.1 Q.1 := by
-          unfold M4 M4Z cap4Z eAxis; dsimp; ring
-        rw [hlin]; push_cast; ring
-      have hcsQ : (csConst kM : ℚ) ≤ (csConst kW : ℚ) := by exact_mod_cast hcs_mono
-      have hJnn : (0 : ℚ) ≤ (J4 (exactClass4 θ).1 : ℚ) := by exact_mod_cast J4_nonneg (chamber4_exactClass4 θ)
-      have hJ_le_MQ : (J4 (exactClass4 θ).1 : ℚ) ≤ (M4 (exactClass4 θ).1 Q.1 Q.1 : ℚ) := by exact_mod_cast hJ_le_M
-      have hRHS_eq : ∑ i : Fin 5, (b0 i : ℚ) * (coord5 (exactClass4 θ) i : ℚ) =
-          (csConst kW : ℚ) * (M4 (exactClass4 θ).1 Q.1 Q.1 : ℚ) := by
-        rw [hM_decomp, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        change (((csConst kW * (M4 (eAxis i).1 Q.1 Q.1).toNat : ℕ) : ℚ) * _) = _
-        push_cast; rw [mul_assoc]
-      rw [hRHS_eq]
-      exact hcnt.trans (mul_le_mul hcsQ hJ_le_MQ hJnn (Nat.cast_nonneg _))
+      exact hcnt.trans (Koala7044.Graph.table_bound (P := exactClass4 θ) (Q := Q) hk_le
+        (Cstat_mono_mid hkM_lo hkM_hi hk_le) (chamber4_exactClass4 θ) hQ (hclass θ hθ))
   intro θ hθ
   rw [hloci]
   have h := hst0_per θ hθ

@@ -1,645 +1,263 @@
 import ProximityPrize.SubmissionLower.ScalarCore7000
+import ProximityPrize.SubmissionLower.Steps7034
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxRecDepth 24000
-set_option maxHeartbeats 6000000
-set_option linter.constructorNameAsVariable false
+set_option maxRecDepth 20000
+set_option maxHeartbeats 1800000
 
 namespace Koala7000.ScalarCore
 open CJ1 (total total_eq_sum)
-open CJ0 (blockMatrix)
-open Finset
+open Finset Koala7034
 open scoped BigOperators
 
+private def low (x y : ℕ) : ℕ := if x ≤ y then x else y
+private lemma low_eq (x y : ℕ) : low x y = min x y := by unfold low; split <;> omega
 
-private def threshold (q u : ℕ) : ℕ := max 1 (207 - q - 3*u)
+private def slope1 (s n : ℕ) : ℕ :=
+  let m := low s n
+  m*s - m*(m-1)/2
 
-private def allowance (q u : ℕ) : ℕ :=
-  if q < 137 then nominalCut q u
-  else min (nominalCut q u) (coverPrice q u (threshold q u))
+private def slope2 (s n : ℕ) : ℕ :=
+  let m := low n ((s+1)/2)
+  m*(s+1-m)
 
-private theorem rank_le_allowance (q u : ℕ) : (packetCut q u).rank ≤ allowance q u := by
-  unfold allowance
-  split
-  · exact rank_le_nominal_cut q u
-  · exact le_min (rank_le_nominal_cut q u) (rank_le_coverPrice q u _ (by unfold threshold; omega))
+private lemma slope1_eq (s n : ℕ) : slope1 s n = ∑ i ∈ range n, (s-i) := by
+  let m := min s n
+  have hc : (∑ i ∈ range m, (s-i)) = ∑ i ∈ range n, (s-i) := by
+    apply sum_subset (range_mono (min_le_right _ _))
+    intro i hi hn
+    rw [mem_range] at hi hn
+    omega
+  have h : (∑ i ∈ range m, (s-i)) + ∑ i ∈ range m, i = ∑ _i ∈ range m, s := by
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    unfold m at hi
+    omega
+  rw [sum_range_id, sum_const, card_range, smul_eq_mul] at h
+  rw [← hc]
+  simp only [slope1,low_eq]
+  change m*s - m*(m-1)/2 = _
+  omega
 
-private def grade (q : ℕ) : ℕ := total (allowance q) (209 - q)
+private lemma slope2_eq (s n : ℕ) : slope2 s n = ∑ i ∈ range n, (s-2*i) := by
+  simp only [slope2,low_eq]
+  change cutAt s n*(s+1-cutAt s n) = steps s n
+  rw [← steps_cut]
+  have hm : cutAt s n ≤ (s+1)/2 := min_le_right _ _
+  have h := steps_eq _ _ hm
+  rw [← Int.natCast_inj, Nat.cast_mul,Nat.cast_sub (by omega),h]
+  push_cast
+  rfl
 
-private def gradeTable : Fin 199 → ℕ
-  | 0 => 146
-  | 1 => 435
-  | 2 => 864
-  | 3 => 1430
-  | 4 => 2130
-  | 5 => 2961
-  | 6 => 3920
-  | 7 => 5004
-  | 8 => 6210
-  | 9 => 7535
-  | 10 => 8976
-  | 11 => 10530
-  | 12 => 12194
-  | 13 => 13965
-  | 14 => 15840
-  | 15 => 17816
-  | 16 => 19890
-  | 17 => 22059
-  | 18 => 24320
-  | 19 => 26670
-  | 20 => 29106
-  | 21 => 31625
-  | 22 => 34224
-  | 23 => 36900
-  | 24 => 39650
-  | 25 => 42471
-  | 26 => 45360
-  | 27 => 48314
-  | 28 => 51330
-  | 29 => 54405
-  | 30 => 57420
-  | 31 => 60375
-  | 32 => 63271
-  | 33 => 66107
-  | 34 => 68884
-  | 35 => 71489
-  | 36 => 73926
-  | 37 => 76198
-  | 38 => 78307
-  | 39 => 80257
-  | 40 => 82051
-  | 41 => 83692
-  | 42 => 85183
-  | 43 => 86527
-  | 44 => 87727
-  | 45 => 88786
-  | 46 => 89707
-  | 47 => 90493
-  | 48 => 91147
-  | 49 => 91672
-  | 50 => 92071
-  | 51 => 92347
-  | 52 => 92503
-  | 53 => 92542
-  | 54 => 92467
-  | 55 => 92281
-  | 56 => 91987
-  | 57 => 91588
-  | 58 => 91087
-  | 59 => 90487
-  | 60 => 89791
-  | 61 => 89002
-  | 62 => 88123
-  | 63 => 87157
-  | 64 => 86107
-  | 65 => 85057
-  | 66 => 84007
-  | 67 => 82957
-  | 68 => 81907
-  | 69 => 80857
-  | 70 => 79807
-  | 71 => 78757
-  | 72 => 77707
-  | 73 => 76657
-  | 74 => 75607
-  | 75 => 74557
-  | 76 => 73507
-  | 77 => 72457
-  | 78 => 71407
-  | 79 => 70357
-  | 80 => 69307
-  | 81 => 68257
-  | 82 => 67207
-  | 83 => 66157
-  | 84 => 65108
-  | 85 => 64060
-  | 86 => 63014
-  | 87 => 61970
-  | 88 => 60929
-  | 89 => 59891
-  | 90 => 58857
-  | 91 => 57827
-  | 92 => 56802
-  | 93 => 55778
-  | 94 => 54758
-  | 95 => 53744
-  | 96 => 52736
-  | 97 => 51735
-  | 98 => 50741
-  | 99 => 49749
-  | 100 => 48763
-  | 101 => 47785
-  | 102 => 46816
-  | 103 => 45855
-  | 104 => 44895
-  | 105 => 43945
-  | 106 => 43005
-  | 107 => 42075
-  | 108 => 41146
-  | 109 => 40228
-  | 110 => 39322
-  | 111 => 38422
-  | 112 => 37528
-  | 113 => 36647
-  | 114 => 35777
-  | 115 => 34909
-  | 116 => 34055
-  | 117 => 33214
-  | 118 => 32374
-  | 119 => 31549
-  | 120 => 30737
-  | 121 => 29927
-  | 122 => 29133
-  | 123 => 28349
-  | 124 => 27571
-  | 125 => 26810
-  | 126 => 26054
-  | 127 => 25310
-  | 128 => 24581
-  | 129 => 23855
-  | 130 => 23147
-  | 131 => 22445
-  | 132 => 21756
-  | 133 => 21080
-  | 134 => 20410
-  | 135 => 19760
-  | 136 => 19110
-  | 137 => 18479
-  | 138 => 17855
-  | 139 => 17244
-  | 140 => 16645
-  | 141 => 16054
-  | 142 => 15480
-  | 143 => 14909
-  | 144 => 14356
-  | 145 => 13809
-  | 146 => 13276
-  | 147 => 12754
-  | 148 => 12241
-  | 149 => 11743
-  | 150 => 11251
-  | 151 => 10775
-  | 152 => 10305
-  | 153 => 9850
-  | 154 => 9404
-  | 155 => 8969
-  | 156 => 8547
-  | 157 => 8133
-  | 158 => 7734
-  | 159 => 7341
-  | 160 => 6963
-  | 161 => 6593
-  | 162 => 6236
-  | 163 => 5889
-  | 164 => 5553
-  | 165 => 5229
-  | 166 => 4914
-  | 167 => 4612
-  | 168 => 4319
-  | 169 => 4039
-  | 170 => 3767
-  | 171 => 3509
-  | 172 => 3259
-  | 173 => 3022
-  | 174 => 2794
-  | 175 => 2578
-  | 176 => 2371
-  | 177 => 2176
-  | 178 => 1990
-  | 179 => 1815
-  | 180 => 1650
-  | 181 => 1495
-  | 182 => 1350
-  | 183 => 1215
-  | 184 => 1089
-  | 185 => 972
-  | 186 => 864
-  | 187 => 764
-  | 188 => 672
-  | 189 => 588
-  | 190 => 511
-  | 191 => 441
-  | 192 => 378
-  | 193 => 321
-  | 194 => 270
-  | 195 => 225
-  | 196 => 185
-  | 197 => 150
-  | _ => 120
+/-- Count pairs i,j with i+j ≤ q and 2i+j < s, with i < n. -/
+private def wedge (q n s : ℕ) := slope2 s n - slope1 (s-(q+1)) n
 
-private theorem grade_0 : grade 0 = 146 := by decide +kernel
-private theorem grade_1 : grade 1 = 435 := by decide +kernel
-private theorem grade_2 : grade 2 = 864 := by decide +kernel
-private theorem grade_3 : grade 3 = 1430 := by decide +kernel
-private theorem grade_4 : grade 4 = 2130 := by decide +kernel
-private theorem grade_5 : grade 5 = 2961 := by decide +kernel
-private theorem grade_6 : grade 6 = 3920 := by decide +kernel
-private theorem grade_7 : grade 7 = 5004 := by decide +kernel
-private theorem grade_8 : grade 8 = 6210 := by decide +kernel
-private theorem grade_9 : grade 9 = 7535 := by decide +kernel
-private theorem grade_10 : grade 10 = 8976 := by decide +kernel
-private theorem grade_11 : grade 11 = 10530 := by decide +kernel
-private theorem grade_12 : grade 12 = 12194 := by decide +kernel
-private theorem grade_13 : grade 13 = 13965 := by decide +kernel
-private theorem grade_14 : grade 14 = 15840 := by decide +kernel
-private theorem grade_15 : grade 15 = 17816 := by decide +kernel
-private theorem grade_16 : grade 16 = 19890 := by decide +kernel
-private theorem grade_17 : grade 17 = 22059 := by decide +kernel
-private theorem grade_18 : grade 18 = 24320 := by decide +kernel
-private theorem grade_19 : grade 19 = 26670 := by decide +kernel
-private theorem grade_20 : grade 20 = 29106 := by decide +kernel
-private theorem grade_21 : grade 21 = 31625 := by decide +kernel
-private theorem grade_22 : grade 22 = 34224 := by decide +kernel
-private theorem grade_23 : grade 23 = 36900 := by decide +kernel
-private theorem grade_24 : grade 24 = 39650 := by decide +kernel
-private theorem grade_25 : grade 25 = 42471 := by decide +kernel
-private theorem grade_26 : grade 26 = 45360 := by decide +kernel
-private theorem grade_27 : grade 27 = 48314 := by decide +kernel
-private theorem grade_28 : grade 28 = 51330 := by decide +kernel
-private theorem grade_29 : grade 29 = 54405 := by decide +kernel
-private theorem grade_30 : grade 30 = 57420 := by decide +kernel
-private theorem grade_31 : grade 31 = 60375 := by decide +kernel
-private theorem grade_32 : grade 32 = 63271 := by decide +kernel
-private theorem grade_33 : grade 33 = 66107 := by decide +kernel
-private theorem grade_34 : grade 34 = 68884 := by decide +kernel
-private theorem grade_35 : grade 35 = 71489 := by decide +kernel
-private theorem grade_36 : grade 36 = 73926 := by decide +kernel
-private theorem grade_37 : grade 37 = 76198 := by decide +kernel
-private theorem grade_38 : grade 38 = 78307 := by decide +kernel
-private theorem grade_39 : grade 39 = 80257 := by decide +kernel
-private theorem grade_40 : grade 40 = 82051 := by decide +kernel
-private theorem grade_41 : grade 41 = 83692 := by decide +kernel
-private theorem grade_42 : grade 42 = 85183 := by decide +kernel
-private theorem grade_43 : grade 43 = 86527 := by decide +kernel
-private theorem grade_44 : grade 44 = 87727 := by decide +kernel
-private theorem grade_45 : grade 45 = 88786 := by decide +kernel
-private theorem grade_46 : grade 46 = 89707 := by decide +kernel
-private theorem grade_47 : grade 47 = 90493 := by decide +kernel
-private theorem grade_48 : grade 48 = 91147 := by decide +kernel
-private theorem grade_49 : grade 49 = 91672 := by decide +kernel
-private theorem grade_50 : grade 50 = 92071 := by decide +kernel
-private theorem grade_51 : grade 51 = 92347 := by decide +kernel
-private theorem grade_52 : grade 52 = 92503 := by decide +kernel
-private theorem grade_53 : grade 53 = 92542 := by decide +kernel
-private theorem grade_54 : grade 54 = 92467 := by decide +kernel
-private theorem grade_55 : grade 55 = 92281 := by decide +kernel
-private theorem grade_56 : grade 56 = 91987 := by decide +kernel
-private theorem grade_57 : grade 57 = 91588 := by decide +kernel
-private theorem grade_58 : grade 58 = 91087 := by decide +kernel
-private theorem grade_59 : grade 59 = 90487 := by decide +kernel
-private theorem grade_60 : grade 60 = 89791 := by decide +kernel
-private theorem grade_61 : grade 61 = 89002 := by decide +kernel
-private theorem grade_62 : grade 62 = 88123 := by decide +kernel
-private theorem grade_63 : grade 63 = 87157 := by decide +kernel
-private theorem grade_64 : grade 64 = 86107 := by decide +kernel
-private theorem grade_65 : grade 65 = 85057 := by decide +kernel
-private theorem grade_66 : grade 66 = 84007 := by decide +kernel
-private theorem grade_67 : grade 67 = 82957 := by decide +kernel
-private theorem grade_68 : grade 68 = 81907 := by decide +kernel
-private theorem grade_69 : grade 69 = 80857 := by decide +kernel
-private theorem grade_70 : grade 70 = 79807 := by decide +kernel
-private theorem grade_71 : grade 71 = 78757 := by decide +kernel
-private theorem grade_72 : grade 72 = 77707 := by decide +kernel
-private theorem grade_73 : grade 73 = 76657 := by decide +kernel
-private theorem grade_74 : grade 74 = 75607 := by decide +kernel
-private theorem grade_75 : grade 75 = 74557 := by decide +kernel
-private theorem grade_76 : grade 76 = 73507 := by decide +kernel
-private theorem grade_77 : grade 77 = 72457 := by decide +kernel
-private theorem grade_78 : grade 78 = 71407 := by decide +kernel
-private theorem grade_79 : grade 79 = 70357 := by decide +kernel
-private theorem grade_80 : grade 80 = 69307 := by decide +kernel
-private theorem grade_81 : grade 81 = 68257 := by decide +kernel
-private theorem grade_82 : grade 82 = 67207 := by decide +kernel
-private theorem grade_83 : grade 83 = 66157 := by decide +kernel
-private theorem grade_84 : grade 84 = 65108 := by decide +kernel
-private theorem grade_85 : grade 85 = 64060 := by decide +kernel
-private theorem grade_86 : grade 86 = 63014 := by decide +kernel
-private theorem grade_87 : grade 87 = 61970 := by decide +kernel
-private theorem grade_88 : grade 88 = 60929 := by decide +kernel
-private theorem grade_89 : grade 89 = 59891 := by decide +kernel
-private theorem grade_90 : grade 90 = 58857 := by decide +kernel
-private theorem grade_91 : grade 91 = 57827 := by decide +kernel
-private theorem grade_92 : grade 92 = 56802 := by decide +kernel
-private theorem grade_93 : grade 93 = 55778 := by decide +kernel
-private theorem grade_94 : grade 94 = 54758 := by decide +kernel
-private theorem grade_95 : grade 95 = 53744 := by decide +kernel
-private theorem grade_96 : grade 96 = 52736 := by decide +kernel
-private theorem grade_97 : grade 97 = 51735 := by decide +kernel
-private theorem grade_98 : grade 98 = 50741 := by decide +kernel
-private theorem grade_99 : grade 99 = 49749 := by decide +kernel
-private theorem grade_100 : grade 100 = 48763 := by decide +kernel
-private theorem grade_101 : grade 101 = 47785 := by decide +kernel
-private theorem grade_102 : grade 102 = 46816 := by decide +kernel
-private theorem grade_103 : grade 103 = 45855 := by decide +kernel
-private theorem grade_104 : grade 104 = 44895 := by decide +kernel
-private theorem grade_105 : grade 105 = 43945 := by decide +kernel
-private theorem grade_106 : grade 106 = 43005 := by decide +kernel
-private theorem grade_107 : grade 107 = 42075 := by decide +kernel
-private theorem grade_108 : grade 108 = 41146 := by decide +kernel
-private theorem grade_109 : grade 109 = 40228 := by decide +kernel
-private theorem grade_110 : grade 110 = 39322 := by decide +kernel
-private theorem grade_111 : grade 111 = 38422 := by decide +kernel
-private theorem grade_112 : grade 112 = 37528 := by decide +kernel
-private theorem grade_113 : grade 113 = 36647 := by decide +kernel
-private theorem grade_114 : grade 114 = 35777 := by decide +kernel
-private theorem grade_115 : grade 115 = 34909 := by decide +kernel
-private theorem grade_116 : grade 116 = 34055 := by decide +kernel
-private theorem grade_117 : grade 117 = 33214 := by decide +kernel
-private theorem grade_118 : grade 118 = 32374 := by decide +kernel
-private theorem grade_119 : grade 119 = 31549 := by decide +kernel
-private theorem grade_120 : grade 120 = 30737 := by decide +kernel
-private theorem grade_121 : grade 121 = 29927 := by decide +kernel
-private theorem grade_122 : grade 122 = 29133 := by decide +kernel
-private theorem grade_123 : grade 123 = 28349 := by decide +kernel
-private theorem grade_124 : grade 124 = 27571 := by decide +kernel
-private theorem grade_125 : grade 125 = 26810 := by decide +kernel
-private theorem grade_126 : grade 126 = 26054 := by decide +kernel
-private theorem grade_127 : grade 127 = 25310 := by decide +kernel
-private theorem grade_128 : grade 128 = 24581 := by decide +kernel
-private theorem grade_129 : grade 129 = 23855 := by decide +kernel
-private theorem grade_130 : grade 130 = 23147 := by decide +kernel
-private theorem grade_131 : grade 131 = 22445 := by decide +kernel
-private theorem grade_132 : grade 132 = 21756 := by decide +kernel
-private theorem grade_133 : grade 133 = 21080 := by decide +kernel
-private theorem grade_134 : grade 134 = 20410 := by decide +kernel
-private theorem grade_135 : grade 135 = 19760 := by decide +kernel
-private theorem grade_136 : grade 136 = 19110 := by decide +kernel
-private theorem grade_137 : grade 137 = 18479 := by decide +kernel
-private theorem grade_138 : grade 138 = 17855 := by decide +kernel
-private theorem grade_139 : grade 139 = 17244 := by decide +kernel
-private theorem grade_140 : grade 140 = 16645 := by decide +kernel
-private theorem grade_141 : grade 141 = 16054 := by decide +kernel
-private theorem grade_142 : grade 142 = 15480 := by decide +kernel
-private theorem grade_143 : grade 143 = 14909 := by decide +kernel
-private theorem grade_144 : grade 144 = 14356 := by decide +kernel
-private theorem grade_145 : grade 145 = 13809 := by decide +kernel
-private theorem grade_146 : grade 146 = 13276 := by decide +kernel
-private theorem grade_147 : grade 147 = 12754 := by decide +kernel
-private theorem grade_148 : grade 148 = 12241 := by decide +kernel
-private theorem grade_149 : grade 149 = 11743 := by decide +kernel
-private theorem grade_150 : grade 150 = 11251 := by decide +kernel
-private theorem grade_151 : grade 151 = 10775 := by decide +kernel
-private theorem grade_152 : grade 152 = 10305 := by decide +kernel
-private theorem grade_153 : grade 153 = 9850 := by decide +kernel
-private theorem grade_154 : grade 154 = 9404 := by decide +kernel
-private theorem grade_155 : grade 155 = 8969 := by decide +kernel
-private theorem grade_156 : grade 156 = 8547 := by decide +kernel
-private theorem grade_157 : grade 157 = 8133 := by decide +kernel
-private theorem grade_158 : grade 158 = 7734 := by decide +kernel
-private theorem grade_159 : grade 159 = 7341 := by decide +kernel
-private theorem grade_160 : grade 160 = 6963 := by decide +kernel
-private theorem grade_161 : grade 161 = 6593 := by decide +kernel
-private theorem grade_162 : grade 162 = 6236 := by decide +kernel
-private theorem grade_163 : grade 163 = 5889 := by decide +kernel
-private theorem grade_164 : grade 164 = 5553 := by decide +kernel
-private theorem grade_165 : grade 165 = 5229 := by decide +kernel
-private theorem grade_166 : grade 166 = 4914 := by decide +kernel
-private theorem grade_167 : grade 167 = 4612 := by decide +kernel
-private theorem grade_168 : grade 168 = 4319 := by decide +kernel
-private theorem grade_169 : grade 169 = 4039 := by decide +kernel
-private theorem grade_170 : grade 170 = 3767 := by decide +kernel
-private theorem grade_171 : grade 171 = 3509 := by decide +kernel
-private theorem grade_172 : grade 172 = 3259 := by decide +kernel
-private theorem grade_173 : grade 173 = 3022 := by decide +kernel
-private theorem grade_174 : grade 174 = 2794 := by decide +kernel
-private theorem grade_175 : grade 175 = 2578 := by decide +kernel
-private theorem grade_176 : grade 176 = 2371 := by decide +kernel
-private theorem grade_177 : grade 177 = 2176 := by decide +kernel
-private theorem grade_178 : grade 178 = 1990 := by decide +kernel
-private theorem grade_179 : grade 179 = 1815 := by decide +kernel
-private theorem grade_180 : grade 180 = 1650 := by decide +kernel
-private theorem grade_181 : grade 181 = 1495 := by decide +kernel
-private theorem grade_182 : grade 182 = 1350 := by decide +kernel
-private theorem grade_183 : grade 183 = 1215 := by decide +kernel
-private theorem grade_184 : grade 184 = 1089 := by decide +kernel
-private theorem grade_185 : grade 185 = 972 := by decide +kernel
-private theorem grade_186 : grade 186 = 864 := by decide +kernel
-private theorem grade_187 : grade 187 = 764 := by decide +kernel
-private theorem grade_188 : grade 188 = 672 := by decide +kernel
-private theorem grade_189 : grade 189 = 588 := by decide +kernel
-private theorem grade_190 : grade 190 = 511 := by decide +kernel
-private theorem grade_191 : grade 191 = 441 := by decide +kernel
-private theorem grade_192 : grade 192 = 378 := by decide +kernel
-private theorem grade_193 : grade 193 = 321 := by decide +kernel
-private theorem grade_194 : grade 194 = 270 := by decide +kernel
-private theorem grade_195 : grade 195 = 225 := by decide +kernel
-private theorem grade_196 : grade 196 = 185 := by decide +kernel
-private theorem grade_197 : grade 197 = 150 := by decide +kernel
-private theorem grade_198 : grade 198 = 120 := by decide +kernel
+private lemma wedge_eq (q n s : ℕ) (hn : n ≤ q+1) :
+    wedge q n s = ∑ i ∈ range n, min (q+1-i) (s-2*i) := by
+  unfold wedge
+  rw [slope2_eq,slope1_eq]
+  have h : (∑ i ∈ range n, min (q+1-i) (s-2*i)) + (∑ i ∈ range n, (s-(q+1)-i)) =
+      ∑ i ∈ range n, (s-2*i) := by
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    omega
+  omega
 
-private theorem grade_table (q : Fin 199) : grade q.val = gradeTable q := by
-  fin_cases q
-  · exact grade_0
-  · exact grade_1
-  · exact grade_2
-  · exact grade_3
-  · exact grade_4
-  · exact grade_5
-  · exact grade_6
-  · exact grade_7
-  · exact grade_8
-  · exact grade_9
-  · exact grade_10
-  · exact grade_11
-  · exact grade_12
-  · exact grade_13
-  · exact grade_14
-  · exact grade_15
-  · exact grade_16
-  · exact grade_17
-  · exact grade_18
-  · exact grade_19
-  · exact grade_20
-  · exact grade_21
-  · exact grade_22
-  · exact grade_23
-  · exact grade_24
-  · exact grade_25
-  · exact grade_26
-  · exact grade_27
-  · exact grade_28
-  · exact grade_29
-  · exact grade_30
-  · exact grade_31
-  · exact grade_32
-  · exact grade_33
-  · exact grade_34
-  · exact grade_35
-  · exact grade_36
-  · exact grade_37
-  · exact grade_38
-  · exact grade_39
-  · exact grade_40
-  · exact grade_41
-  · exact grade_42
-  · exact grade_43
-  · exact grade_44
-  · exact grade_45
-  · exact grade_46
-  · exact grade_47
-  · exact grade_48
-  · exact grade_49
-  · exact grade_50
-  · exact grade_51
-  · exact grade_52
-  · exact grade_53
-  · exact grade_54
-  · exact grade_55
-  · exact grade_56
-  · exact grade_57
-  · exact grade_58
-  · exact grade_59
-  · exact grade_60
-  · exact grade_61
-  · exact grade_62
-  · exact grade_63
-  · exact grade_64
-  · exact grade_65
-  · exact grade_66
-  · exact grade_67
-  · exact grade_68
-  · exact grade_69
-  · exact grade_70
-  · exact grade_71
-  · exact grade_72
-  · exact grade_73
-  · exact grade_74
-  · exact grade_75
-  · exact grade_76
-  · exact grade_77
-  · exact grade_78
-  · exact grade_79
-  · exact grade_80
-  · exact grade_81
-  · exact grade_82
-  · exact grade_83
-  · exact grade_84
-  · exact grade_85
-  · exact grade_86
-  · exact grade_87
-  · exact grade_88
-  · exact grade_89
-  · exact grade_90
-  · exact grade_91
-  · exact grade_92
-  · exact grade_93
-  · exact grade_94
-  · exact grade_95
-  · exact grade_96
-  · exact grade_97
-  · exact grade_98
-  · exact grade_99
-  · exact grade_100
-  · exact grade_101
-  · exact grade_102
-  · exact grade_103
-  · exact grade_104
-  · exact grade_105
-  · exact grade_106
-  · exact grade_107
-  · exact grade_108
-  · exact grade_109
-  · exact grade_110
-  · exact grade_111
-  · exact grade_112
-  · exact grade_113
-  · exact grade_114
-  · exact grade_115
-  · exact grade_116
-  · exact grade_117
-  · exact grade_118
-  · exact grade_119
-  · exact grade_120
-  · exact grade_121
-  · exact grade_122
-  · exact grade_123
-  · exact grade_124
-  · exact grade_125
-  · exact grade_126
-  · exact grade_127
-  · exact grade_128
-  · exact grade_129
-  · exact grade_130
-  · exact grade_131
-  · exact grade_132
-  · exact grade_133
-  · exact grade_134
-  · exact grade_135
-  · exact grade_136
-  · exact grade_137
-  · exact grade_138
-  · exact grade_139
-  · exact grade_140
-  · exact grade_141
-  · exact grade_142
-  · exact grade_143
-  · exact grade_144
-  · exact grade_145
-  · exact grade_146
-  · exact grade_147
-  · exact grade_148
-  · exact grade_149
-  · exact grade_150
-  · exact grade_151
-  · exact grade_152
-  · exact grade_153
-  · exact grade_154
-  · exact grade_155
-  · exact grade_156
-  · exact grade_157
-  · exact grade_158
-  · exact grade_159
-  · exact grade_160
-  · exact grade_161
-  · exact grade_162
-  · exact grade_163
-  · exact grade_164
-  · exact grade_165
-  · exact grade_166
-  · exact grade_167
-  · exact grade_168
-  · exact grade_169
-  · exact grade_170
-  · exact grade_171
-  · exact grade_172
-  · exact grade_173
-  · exact grade_174
-  · exact grade_175
-  · exact grade_176
-  · exact grade_177
-  · exact grade_178
-  · exact grade_179
-  · exact grade_180
-  · exact grade_181
-  · exact grade_182
-  · exact grade_183
-  · exact grade_184
-  · exact grade_185
-  · exact grade_186
-  · exact grade_187
-  · exact grade_188
-  · exact grade_189
-  · exact grade_190
-  · exact grade_191
-  · exact grade_192
-  · exact grade_193
-  · exact grade_194
-  · exact grade_195
-  · exact grade_196
-  · exact grade_197
-  · exact grade_198
+private def rowSum (q u : ℕ) :=
+  wedge q (q+1) (354-q-u) - wedge q (q+1) (107-q-u)
 
-theorem prefix_bound : CJ0.prefixRank source 199 ≤ 7503658 := by
-  change (∑ q ∈ range 199, ∑ u ∈ range (209 - q),
-    (CJ0.blockMatrix source q ((u : ℤ) - 63)).rank) ≤ _
+private lemma rowSum_eq (q u : ℕ) : rowSum q u = rows q u := by
+  rw [rowSum,rows,total_eq_sum,wedge_eq _ _ _ le_rfl,wedge_eq _ _ _ le_rfl]
+  have h : (∑ h ∈ range (q+1), rowLen q u h) +
+      (∑ h ∈ range (q+1), min (q+1-h) (107-q-u-2*h)) =
+      ∑ h ∈ range (q+1), min (q+1-h) (354-q-u-2*h) := by
+    rw [← sum_add_distrib]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    unfold rowLen rowLo rowHi
+    omega
+  omega
+
+private def colSum (q u : ℕ) :=
+  wedge q (low 50 (q+1)) 108 - wedge q (low 50 (q+1)) (107-u)
+
+private lemma subcount (n a b : ℕ) (hb : b ≤ n) :
+    b - a = ∑ i ∈ range n, if a ≤ i ∧ i < b then 1 else 0 := by
+  have hf : (range n).filter (fun i => a ≤ i ∧ i < b) = Ico a b := by
+    ext i
+    simp only [mem_filter,mem_range,mem_Ico]
+    omega
+  rw [← sum_filter, hf, sum_const, Nat.card_Ico, smul_eq_mul, mul_one]
+
+private lemma colSum_eq (q u : ℕ) : colSum q u = colsCut q u := by
+  let n := min 50 (q+1)
+  let m := min q 107 + 1
+  have hn : n ≤ q+1 := min_le_right _ _
+  simp only [colSum,low_eq,colsCut,total_eq_sum]
+  rw [wedge_eq _ _ _ hn,wedge_eq _ _ _ hn]
+  have hv (i : ℕ) :
+      (min (q+1-i) (108-2*i) - min (q+1-i) (107-u-2*i)) =
+       ∑ b ∈ range m, if min (q+1-i) (107-u-2*i) ≤ b ∧ b < min (q+1-i) (108-2*i)
+         then 1 else 0 := subcount _ _ _ (by unfold m; omega)
+  have h : (∑ b ∈ range m, colLenCut q u b) =
+      ∑ i ∈ range n, (min (q+1-i) (108-2*i) - min (q+1-i) (107-u-2*i)) := by
+    simp_rw [hv]
+    rw [sum_comm]
+    refine sum_congr rfl fun b hb => ?_
+    rw [mem_range] at hb
+    unfold m at hb
+    unfold colLenCut
+    rw [subcount n _ _ (by unfold n colHiCut; omega)]
+    refine sum_congr rfl fun i hi => ?_
+    rw [mem_range] at hi
+    unfold n at hi
+    unfold colLo colHiCut cut
+    split_ifs <;> omega
+  rw [h]
+  symm
+  apply Finset.sum_tsub_distrib
+  intro i hi
+  omega
+
+private def fastGrade (q : ℕ) := total (fun u => low (rowSum q u) (colSum q u)) (354 - q)
+
+private lemma fastGrade_eq (q : ℕ) :
+    fastGrade q = ∑ u ∈ range (354 - q), nominalCut q u := by
+  simp only [fastGrade, total_eq_sum,low_eq,rowSum_eq,colSum_eq,nominalCut]
+
+
+private lemma block_add {a b x y : ℕ} (hp : total fastGrade a = x)
+    (ht : total (fun i => fastGrade (a+i)) b = y) : total fastGrade (a+b) = x+y := by
+  rw [total_eq_sum] at hp ht ⊢
+  rw [sum_range_add,hp,ht]
+
+
+private lemma prefix_0 : total fastGrade 0 = 0 := rfl
+private lemma prefix_6 : total fastGrade 6 = 13622 :=
+  block_add (b := 6) (y := 13622) prefix_0 (by decide +kernel)
+private lemma prefix_12 : total fastGrade 12 = 86905 :=
+  block_add (b := 6) (y := 73283) prefix_6 (by decide +kernel)
+private lemma prefix_18 : total fastGrade 18 = 267045 :=
+  block_add (b := 6) (y := 180140) prefix_12 (by decide +kernel)
+private lemma prefix_24 : total fastGrade 24 = 597350 :=
+  block_add (b := 6) (y := 330305) prefix_18 (by decide +kernel)
+private lemma prefix_30 : total fastGrade 30 = 1117240 :=
+  block_add (b := 6) (y := 519890) prefix_24 (by decide +kernel)
+private lemma prefix_36 : total fastGrade 36 = 1862247 :=
+  block_add (b := 6) (y := 745007) prefix_30 (by decide +kernel)
+private lemma prefix_42 : total fastGrade 42 = 2864015 :=
+  block_add (b := 6) (y := 1001768) prefix_36 (by decide +kernel)
+private lemma prefix_48 : total fastGrade 48 = 4150300 :=
+  block_add (b := 6) (y := 1286285) prefix_42 (by decide +kernel)
+private lemma prefix_54 : total fastGrade 54 = 5741078 :=
+  block_add (b := 6) (y := 1590778) prefix_48 (by decide +kernel)
+private lemma prefix_60 : total fastGrade 60 = 7626056 :=
+  block_add (b := 6) (y := 1884978) prefix_54 (by decide +kernel)
+private lemma prefix_66 : total fastGrade 66 = 9768833 :=
+  block_add (b := 6) (y := 2142777) prefix_60 (by decide +kernel)
+private lemma prefix_72 : total fastGrade 72 = 12111950 :=
+  block_add (b := 6) (y := 2343117) prefix_66 (by decide +kernel)
+private lemma prefix_78 : total fastGrade 78 = 14599984 :=
+  block_add (b := 6) (y := 2488034) prefix_72 (by decide +kernel)
+private lemma prefix_84 : total fastGrade 84 = 17181394 :=
+  block_add (b := 6) (y := 2581410) prefix_78 (by decide +kernel)
+private lemma prefix_90 : total fastGrade 90 = 19808551 :=
+  block_add (b := 6) (y := 2627157) prefix_84 (by decide +kernel)
+private lemma prefix_96 : total fastGrade 96 = 22437715 :=
+  block_add (b := 6) (y := 2629164) prefix_90 (by decide +kernel)
+private lemma prefix_102 : total fastGrade 102 = 25029034 :=
+  block_add (b := 6) (y := 2591319) prefix_96 (by decide +kernel)
+private lemma prefix_108 : total fastGrade 108 = 27546544 :=
+  block_add (b := 6) (y := 2517510) prefix_102 (by decide +kernel)
+private lemma prefix_114 : total fastGrade 114 = 29962894 :=
+  block_add (b := 6) (y := 2416350) prefix_108 (by decide +kernel)
+private lemma prefix_120 : total fastGrade 120 = 32273044 :=
+  block_add (b := 6) (y := 2310150) prefix_114 (by decide +kernel)
+private lemma prefix_126 : total fastGrade 126 = 34476994 :=
+  block_add (b := 6) (y := 2203950) prefix_120 (by decide +kernel)
+private lemma prefix_132 : total fastGrade 132 = 36574744 :=
+  block_add (b := 6) (y := 2097750) prefix_126 (by decide +kernel)
+private lemma prefix_138 : total fastGrade 138 = 38566294 :=
+  block_add (b := 6) (y := 1991550) prefix_132 (by decide +kernel)
+private lemma prefix_144 : total fastGrade 144 = 40451655 :=
+  block_add (b := 6) (y := 1885361) prefix_138 (by decide +kernel)
+private lemma prefix_150 : total fastGrade 150 = 42231089 :=
+  block_add (b := 6) (y := 1779434) prefix_144 (by decide +kernel)
+private lemma prefix_156 : total fastGrade 156 = 43905383 :=
+  block_add (b := 6) (y := 1674294) prefix_150 (by decide +kernel)
+private lemma prefix_162 : total fastGrade 162 = 45475797 :=
+  block_add (b := 6) (y := 1570414) prefix_156 (by decide +kernel)
+private lemma prefix_168 : total fastGrade 168 = 46944029 :=
+  block_add (b := 6) (y := 1468232) prefix_162 (by decide +kernel)
+private lemma prefix_174 : total fastGrade 174 = 48312158 :=
+  block_add (b := 6) (y := 1368129) prefix_168 (by decide +kernel)
+private lemma prefix_180 : total fastGrade 180 = 49582596 :=
+  block_add (b := 6) (y := 1270438) prefix_174 (by decide +kernel)
+private lemma prefix_186 : total fastGrade 186 = 50758027 :=
+  block_add (b := 6) (y := 1175431) prefix_180 (by decide +kernel)
+private lemma prefix_192 : total fastGrade 192 = 51841422 :=
+  block_add (b := 6) (y := 1083395) prefix_186 (by decide +kernel)
+private lemma prefix_198 : total fastGrade 198 = 52835955 :=
+  block_add (b := 6) (y := 994533) prefix_192 (by decide +kernel)
+private lemma prefix_204 : total fastGrade 204 = 53745006 :=
+  block_add (b := 6) (y := 909051) prefix_198 (by decide +kernel)
+private lemma prefix_210 : total fastGrade 210 = 54572123 :=
+  block_add (b := 6) (y := 827117) prefix_204 (by decide +kernel)
+private lemma prefix_216 : total fastGrade 216 = 55321015 :=
+  block_add (b := 6) (y := 748892) prefix_210 (by decide +kernel)
+private lemma prefix_222 : total fastGrade 222 = 55995497 :=
+  block_add (b := 6) (y := 674482) prefix_216 (by decide +kernel)
+private lemma prefix_228 : total fastGrade 228 = 56599504 :=
+  block_add (b := 6) (y := 604007) prefix_222 (by decide +kernel)
+private lemma prefix_234 : total fastGrade 234 = 57137040 :=
+  block_add (b := 6) (y := 537536) prefix_228 (by decide +kernel)
+private lemma prefix_240 : total fastGrade 240 = 57612187 :=
+  block_add (b := 6) (y := 475147) prefix_234 (by decide +kernel)
+private lemma prefix_246 : total fastGrade 246 = 58029052 :=
+  block_add (b := 6) (y := 416865) prefix_240 (by decide +kernel)
+private lemma prefix_252 : total fastGrade 252 = 58391780 :=
+  block_add (b := 6) (y := 362728) prefix_246 (by decide +kernel)
+private lemma prefix_258 : total fastGrade 258 = 58704515 :=
+  block_add (b := 6) (y := 312735) prefix_252 (by decide +kernel)
+private lemma prefix_264 : total fastGrade 264 = 58971398 :=
+  block_add (b := 6) (y := 266883) prefix_258 (by decide +kernel)
+private lemma prefix_270 : total fastGrade 270 = 59196517 :=
+  block_add (b := 6) (y := 225119) prefix_264 (by decide +kernel)
+private lemma prefix_276 : total fastGrade 276 = 59383910 :=
+  block_add (b := 6) (y := 187393) prefix_270 (by decide +kernel)
+private lemma prefix_282 : total fastGrade 282 = 59537564 :=
+  block_add (b := 6) (y := 153654) prefix_276 (by decide +kernel)
+private lemma prefix_288 : total fastGrade 288 = 59661347 :=
+  block_add (b := 6) (y := 123783) prefix_282 (by decide +kernel)
+private lemma prefix_294 : total fastGrade 294 = 59759027 :=
+  block_add (b := 6) (y := 97680) prefix_288 (by decide +kernel)
+private lemma prefix_300 : total fastGrade 300 = 59834236 :=
+  block_add (b := 6) (y := 75209) prefix_294 (by decide +kernel)
+private lemma prefix_306 : total fastGrade 306 = 59890438 :=
+  block_add (b := 6) (y := 56202) prefix_300 (by decide +kernel)
+private lemma prefix_312 : total fastGrade 312 = 59930917 :=
+  block_add (b := 6) (y := 40479) prefix_306 (by decide +kernel)
+private lemma prefix_318 : total fastGrade 318 = 59958738 :=
+  block_add (b := 6) (y := 27821) prefix_312 (by decide +kernel)
+private lemma prefix_324 : total fastGrade 324 = 59976714 :=
+  block_add (b := 6) (y := 17976) prefix_318 (by decide +kernel)
+private lemma prefix_330 : total fastGrade 330 = 59987387 :=
+  block_add (b := 6) (y := 10673) prefix_324 (by decide +kernel)
+private lemma prefix_336 : total fastGrade 336 = 59992981 :=
+  block_add (b := 6) (y := 5594) prefix_330 (by decide +kernel)
+private lemma prefix_337 : total fastGrade 337 = 59993556 :=
+  block_add (b := 1) (y := 575) prefix_336 (by decide +kernel)
+
+theorem prefix_bound : CJ0.prefixRank source 337 ≤ 59993556 := by
+  change (∑ q ∈ range 337, ∑ u ∈ range (354 - q),
+    (CJ0.blockMatrix source q ((u : ℤ) - 107)).rank) ≤ _
   calc
-    _ ≤ ∑ q ∈ range 199, ∑ u ∈ range (209 - q), allowance q u :=
+    _ ≤ ∑ q ∈ range 337, ∑ u ∈ range (354 - q), nominalCut q u :=
       Finset.sum_le_sum fun q _ => Finset.sum_le_sum fun u _ =>
-        (block_rank_le_cut q u).trans (rank_le_allowance q u)
-    _ = ∑ q : Fin 199, grade q.val := by
-      rw [Fin.sum_univ_eq_sum_range]
-      simp only [grade, total_eq_sum]
-    _ = ∑ q : Fin 199, gradeTable q := Finset.sum_congr rfl fun q _ => grade_table q
-    _ = 7503658 := by decide +kernel
+        (block_rank_le_cut q u).trans (rank_le_nominal_cut q u)
+    _ = total fastGrade 337 := by rw [total_eq_sum]; simp only [fastGrade_eq]
+    _ = 59993556 := prefix_337
 end Koala7000.ScalarCore

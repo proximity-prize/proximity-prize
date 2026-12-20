@@ -6,10 +6,10 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 24000
 
 /-!
-# Mathlib-Free Computational Core for 70.29 Adaptive 1-Pole Quotient Certificates
+# Mathlib-Free Computational Core for 70.44 Adaptive 1-Pole Quotient Certificates
 
 Contains the pure Lean 4 (`Init`-only, zero Mathlib imports) definitions of `BTree`,
-`buildWUTables`, `statsWU`, the 35-bank pool, tier caps, and `checkProfileCanon` +
+`buildWUTables`, `statsWU`, the 92-bank pool, tier caps, and `checkProfileCanon` +
 `checkProfileCanon_of_cache`. The bank and leaf modules use only this core
 and other pure Lean certificates to bound kernel replay memory.
 -/
@@ -18,19 +18,19 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179147
+def T7014 : Nat := 179011
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
-def aMax7014 : Nat := 398
+def aMax7014 : Nat := 490
 
-def mLoLo : Nat := 859
+def mLoLo : Nat := 151
 def mHiLo : Nat := 2600
-def hMaxLo : Nat := 3930000
+def hMaxLo : Nat := 6000000
 
 def mLoHi : Nat := 2601
-def mHiHi : Nat := 3747
-def hMaxHi : Nat := 4550000
+def mHiHi : Nat := 3429
+def hMaxHi : Nat := 6950000
 
 def SMAX : Nat := 1024
 
@@ -48,83 +48,128 @@ structure BankSpec where
   L : Nat
   deriving DecidableEq
 
-def NUM_BANKS : Nat := 41
+def NUM_BANKS : Nat := 92
 
-/-- Compact 35-bank pool (35 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
+/-- Compact 92-bank pool (35 distinct `(w, u)` pairs) covering all 441 LO + 672 HI profiles. -/
 def getBank (idx : Nat) : BankSpec :=
   match idx with
-  | 0 => ⟨180, 58, 25, 4000000, 838⟩
-  | 1 => ⟨265, 68, 28, 2000000, 933⟩
-  | 2 => ⟨210, 71, 31, 4000000, 881⟩
-  | 3 => ⟨274, 78, 42, 2000000, 952⟩
-  | 4 => ⟨274, 91, 42, 2000000, 965⟩
-  | 5 => ⟨265, 92, 39, 4000000, 957⟩
-  | 6 => ⟨360, 108, 48, 5400000, 1068⟩
-  | 7 => ⟨348, 121, 54, 4000000, 1069⟩
-  | 8 => ⟨284, 88, 43, 2000000, 1572⟩
-  | 9 => ⟨302, 104, 49, 4000000, 1500⟩
-  | 10 => ⟨299, 108, 49, 4000000, 1500⟩
-  | 11 => ⟨304, 107, 49, 4000000, 1500⟩
-  | 12 => ⟨305, 100, 47, 4000000, 1500⟩
-  | 13 => ⟨300, 93, 43, 4000000, 1500⟩
-  | 14 => ⟨299, 88, 40, 4000000, 1500⟩
-  | 15 => ⟨284, 113, 49, 4000000, 1047⟩
-  | 16 => ⟨350, 108, 53, 4000000, 1108⟩
-  | 17 => ⟨533, 151, 67, 6500000, 1734⟩
-  | 18 => ⟨444, 120, 48, 6500000, 1353⟩
-  | 19 => ⟨744, 208, 92, 6500000, 1041⟩
-  | 20 => ⟨716, 216, 96, 6500000, 932⟩
-  | 21 => ⟨804, 264, 120, 6500000, 1068⟩
-  | 22 => ⟨958, 338, 151, 9500000, 1340⟩
-  | 23 => ⟨369, 110, 51, 6500000, 1979⟩
-  | 24 => ⟨413, 122, 57, 6500000, 2035⟩
-  | 25 => ⟨384, 120, 55, 6500000, 2004⟩
-  | 26 => ⟨392, 148, 68, 6500000, 2040⟩
-  | 27 => ⟨1004, 280, 134, 6500000, 2963⟩
-  | 28 => ⟨520, 160, 72, 6500000, 2372⟩
-  | 29 => ⟨500, 168, 82, 6500000, 2378⟩
-  | 30 => ⟨370, 116, 54, 6500000, 1658⟩
-  | 31 => ⟨410, 124, 61, 6500000, 734⟩
-  | 32 => ⟨1056, 298, 137, 7500000, 2244⟩
-  | 33 => ⟨492, 151, 74, 6500000, 643⟩
-  | 34 => ⟨492, 186, 84, 6500000, 678⟩
-  | 35 => ⟨538, 164, 81, 6500000, 741⟩
-  | 36 => ⟨413, 123, 57, 6500000, 2035⟩
-  | 37 => ⟨347, 120, 54, 6500000, 1069⟩
-  | 38 => ⟨304, 107, 49, 6500000, 1500⟩
-  | 39 => ⟨845, 252, 113, 6500000, 1116⟩
-  | 40 => ⟨949, 312, 142, 6500000, 1261⟩
-  | _ => ⟨492, 186, 84, 6500000, 678⟩
+  | 0 => ⟨191, 71, 32, 2350000, 2262⟩
+  | 1 => ⟨269, 73, 36, 2350000, 2342⟩
+  | 2 => ⟨259, 70, 34, 2350000, 2329⟩
+  | 3 => ⟨191, 55, 25, 2350000, 2246⟩
+  | 4 => ⟨259, 74, 36, 2350000, 2333⟩
+  | 5 => ⟨284, 88, 43, 2350000, 1572⟩
+  | 6 => ⟨269, 77, 38, 2350000, 2346⟩
+  | 7 => ⟨217, 68, 31, 2350000, 2285⟩
+  | 8 => ⟨360, 99, 47, 2350000, 2059⟩
+  | 9 => ⟨299, 85, 40, 2350000, 2384⟩
+  | 10 => ⟨300, 92, 43, 2350000, 2947⟩
+  | 11 => ⟨303, 118, 57, 2350000, 2021⟩
+  | 12 => ⟨275, 118, 57, 2350000, 1993⟩
+  | 13 => ⟨217, 80, 36, 2350000, 2297⟩
+  | 14 => ⟨274, 79, 36, 2350000, 2353⟩
+  | 15 => ⟨223, 65, 29, 2350000, 2288⟩
+  | 16 => ⟨191, 60, 27, 2350000, 2251⟩
+  | 17 => ⟨239, 69, 31, 2350000, 2308⟩
+  | 18 => ⟨191, 66, 30, 2350000, 2257⟩
+  | 19 => ⟨267, 84, 38, 2350000, 2351⟩
+  | 20 => ⟨223, 83, 38, 2350000, 2306⟩
+  | 21 => ⟨383, 116, 54, 2350000, 1599⟩
+  | 22 => ⟨377, 112, 54, 2350000, 2089⟩
+  | 23 => ⟨306, 99, 47, 2350000, 2405⟩
+  | 24 => ⟨309, 101, 48, 2350000, 2410⟩
+  | 25 => ⟨239, 88, 40, 2350000, 2327⟩
+  | 26 => ⟨259, 96, 47, 2350000, 2355⟩
+  | 27 => ⟨373, 116, 58, 2350000, 1589⟩
+  | 28 => ⟨383, 120, 56, 2350000, 1603⟩
+  | 29 => ⟨289, 100, 48, 2350000, 2389⟩
+  | 30 => ⟨378, 116, 56, 2350000, 1594⟩
+  | 31 => ⟨383, 120, 58, 2350000, 1603⟩
+  | 32 => ⟨373, 122, 58, 2350000, 1595⟩
+  | 33 => ⟨360, 118, 57, 2350000, 2078⟩
+  | 34 => ⟨259, 101, 48, 2350000, 2360⟩
+  | 35 => ⟨383, 122, 56, 2350000, 1605⟩
+  | 36 => ⟨305, 100, 47, 2350000, 1500⟩
+  | 37 => ⟨324, 118, 57, 2350000, 2042⟩
+  | 38 => ⟨324, 112, 54, 2350000, 2036⟩
+  | 39 => ⟨217, 63, 28, 2350000, 2280⟩
+  | 40 => ⟨255, 74, 34, 2350000, 2329⟩
+  | 41 => ⟨336, 97, 44, 2350000, 2433⟩
+  | 42 => ⟨355, 103, 47, 2350000, 2458⟩
+  | 43 => ⟨346, 104, 50, 2350000, 2050⟩
+  | 44 => ⟨355, 112, 51, 2350000, 2467⟩
+  | 45 => ⟨373, 116, 54, 2350000, 1589⟩
+  | 46 => ⟨377, 118, 57, 2350000, 2095⟩
+  | 47 => ⟨346, 112, 54, 2350000, 2058⟩
+  | 48 => ⟨355, 122, 55, 2350000, 2477⟩
+  | 49 => ⟨320, 118, 54, 2350000, 2438⟩
+  | 50 => ⟨383, 122, 58, 2350000, 1605⟩
+  | 51 => ⟨300, 93, 43, 2350000, 1500⟩
+  | 52 => ⟨383, 116, 58, 2350000, 1599⟩
+  | 53 => ⟨334, 118, 57, 2350000, 2052⟩
+  | 54 => ⟨274, 91, 43, 2350000, 1715⟩
+  | 55 => ⟨210, 71, 31, 2350000, 881⟩
+  | 56 => ⟨180, 58, 25, 2350000, 838⟩
+  | 57 => ⟨259, 90, 44, 2350000, 2349⟩
+  | 58 => ⟨274, 91, 42, 2350000, 965⟩
+  | 59 => ⟨334, 112, 54, 2350000, 2046⟩
+  | 60 => ⟨274, 91, 43, 2350000, 2365⟩
+  | 61 => ⟨336, 122, 55, 2350000, 2458⟩
+  | 62 => ⟨346, 92, 44, 2350000, 2038⟩
+  | 63 => ⟨366, 135, 62, 2350000, 2501⟩
+  | 64 => ⟨430, 123, 60, 2350000, 2553⟩
+  | 65 => ⟨377, 104, 50, 2350000, 2081⟩
+  | 66 => ⟨466, 142, 69, 2350000, 1708⟩
+  | 67 => ⟨466, 148, 70, 2350000, 1714⟩
+  | 68 => ⟨440, 143, 70, 2350000, 2583⟩
+  | 69 => ⟨360, 128, 62, 2350000, 2088⟩
+  | 70 => ⟨421, 122, 56, 2350000, 2543⟩
+  | 71 => ⟨466, 142, 71, 2350000, 1113⟩
+  | 72 => ⟨299, 81, 38, 2350000, 2380⟩
+  | 73 => ⟨466, 144, 70, 2350000, 1710⟩
+  | 74 => ⟨272, 101, 46, 2350000, 2373⟩
+  | 75 => ⟨387, 122, 56, 2350000, 2509⟩
+  | 76 => ⟨360, 122, 59, 2350000, 2082⟩
+  | 77 => ⟨306, 89, 40, 2350000, 2395⟩
+  | 78 => ⟨239, 82, 37, 2350000, 2321⟩
+  | 79 => ⟨255, 91, 41, 2350000, 2346⟩
+  | 80 => ⟨269, 81, 40, 2350000, 2350⟩
+  | 81 => ⟨269, 87, 43, 2350000, 2356⟩
+  | 82 => ⟨269, 81, 38, 2350000, 2350⟩
+  | 83 => ⟨259, 84, 41, 2350000, 2343⟩
+  | 84 => ⟨255, 80, 36, 2350000, 2335⟩
+  | 85 => ⟨239, 75, 34, 2350000, 2314⟩
+  | 86 => ⟨217, 75, 34, 2350000, 2292⟩
+  | 87 => ⟨490, 148, 72, 2350000, 2638⟩
+  | 88 => ⟨530, 166, 81, 2350000, 1796⟩
+  | 89 => ⟨530, 166, 83, 2350000, 1796⟩
+  | 90 => ⟨515, 166, 81, 2350000, 1506⟩
+  | _ => ⟨520, 166, 79, 2350000, 1786⟩
 
 /-- Exact LO tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankLo (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (533, 151, 67, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (520, 168, 82, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 6 then (305, 108, 49, 4000000)
-  else if r = 2 ∧ h = 1 ∧ d = 7 then (305, 108, 49, 4000000)
-  else if (d = 8 ∨ d = 9) ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (299, 113, 49, 4000000)
-  else (305, 100, 47, 4000000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (535, 163, 74, 8500000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (440, 145, 69, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (470, 163, 75, 6500000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (545, 189, 90, 9500000)
+  else if 5 ≤ d ∧ d ≤ 11 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (355, 122, 55, 6500000)
+  else (383, 122, 58, 2350000)
 
 /-- Exact HI tier cap `(D_t, w_t, u_t, A_t)` for profile `(d, r, h)`. -/
 def tierBankHi (d r h : Nat) : Nat × Nat × Nat × Nat :=
-  if r = 2 ∧ h = 1 ∧ d = 4 then (1056, 298, 137, 7500000)
-  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (845, 252, 113, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 6 then (949, 312, 142, 6500000)
-  else if r = 2 ∧ h = 1 ∧ d = 7 then (958, 338, 151, 9500000)
-  else if (d = 8 ∨ d = 9) ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (538, 186, 84, 6500000)
-  else (413, 124, 61, 6500000)
+  if r = 2 ∧ h = 1 ∧ d = 4 then (770, 217, 103, 9300000)
+  else if r = 2 ∧ h = 1 ∧ d ≤ 5 then (571, 177, 83, 6900000)
+  else if r = 2 ∧ h = 1 ∧ d = 6 then (633, 213, 99, 8100000)
+  else if r = 2 ∧ h = 1 ∧ d = 7 then (754, 262, 119, 11800000)
+  else if 5 ≤ d ∧ d ≤ 11 ∧ h = 1 ∧ 2 ≤ r ∧ r ≤ 3 then (490, 165, 78, 7100000)
+  else if r = 4 ∧ ((h = 1 ∧ 11 ≤ d ∧ d ≤ 12) ∨ (h = 2 ∧ 10 ≤ d ∧ d ≤ 12)) then (530, 166, 83, 2350000)
+  else (466, 148, 74, 2350000)
 
 /-- The bounded parameter λ allows the unused pole budget mHi - m.
 For r = 2 it reaches b*d + mHi - 2. For r ≥ 3 use the unshifted lower bound. -/
 def lamStartExact (d r _mLo mHi : Nat) : Nat :=
   if r = 2 then b7014 * d + mHi - 2
   else b7014 * d - (r + (r - 3) * mHi)
-
-/-- Start of the ordinary certificate list. The exceptional high d4 prefix is
-verified separately with the index-2 evaluators. -/
-def profileStart (isHi : Bool) (d r h : Nat) : Nat :=
-  if isHi && (d == 4) && (r == 2) && (h == 1) then 652508
-  else lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo)
 
 /-! ### 4. Multi-Bank Interval Checker (Supporting Line + Index-2 Bonus `1` and `2`) -/
 
@@ -136,20 +181,7 @@ structure AQInterval where
   hi : Nat
   b0 : Nat
   b1 : Nat
-  /-- The low two bits select the bonus mode. The remaining bits encode a pole
-  depth override, with zero selecting the enumerated bank's depth. -/
   bonusMode : Nat
-
-def AQInterval.rawMode (iv : AQInterval) : Nat := iv.bonusMode % 4
-
-def AQInterval.directPole (iv : AQInterval) : Bool := iv.rawMode == 3
-
-def AQInterval.mode (iv : AQInterval) : Nat := if iv.directPole then 0 else iv.rawMode
-
-def AQInterval.bank (iv : AQInterval) : BankSpec :=
-  let bk := getBank iv.bankIdx
-  let depth := iv.bonusMode / 4
-  { bk with L := if depth = 0 then bk.L else depth }
 
 /-- Closed-form cofactor negative-length deficit sum for arbitrary bank `L_bk` and lower overhead `mLo`. -/
 def cofactorLossSum (L_bk mLo D2 w2 u2 d r W x : Nat) : Int :=
@@ -210,23 +242,15 @@ def evalMcost (mLo bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
     let adjF := p3 * (max (0 : Int) ((x : Int) - 3 * b7014 + 2 - (mLo : Int)) - ((2 * T7014 : Nat) : Int))
     (n7014 : Int) * p1 + max adjA adjF
 
-def anchorPoleIntercept (directPole : Bool) (mHi d r : Nat) (W x : Int) : Int :=
-  if directPole then W - b7014 * d + r else W - x + 3 * (mHi : Int)
-
-def anchorPoleFee (directPole : Bool) (fee1 fee2 yJ : Int) : Int :=
-  max 0 (max fee1 (if directPole then yJ else fee2))
-
 def evalEndpointDelta (bk : BankSpec) (mLo mHi : Nat) (yR yN yI0 pR pN pI0 fee : Int)
-    (D2 w2 u2 d r s c a bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat)
-    (directPole : Bool := false) : Int :=
+    (D2 w2 u2 d r s c a bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
   let W : Nat := s * T7014 - c * x
   let L_bk : Nat := bk.L
   let pc : Int := ((bk.A + 1 : Nat) : Int) - (a : Int)
   let loss : Int := cofactorLossSum L_bk mLo D2 w2 u2 d r W x
-  let pBase : Int := anchorPoleIntercept directPole mHi d r W x
   let mcost : Int := evalMcost mLo bonusMode beta p1 p2 p3 x
   ((bk.A + 1 : Nat) : Int) * ((W : Int) * yR - b7014 * yN + yI0) -
-    pc * (pR * pBase - b7014 * pN + pI0 + loss) -
+    pc * (pR * ((W : Int) - x + 3 * (mHi : Int)) - b7014 * pN + pI0 + loss) -
     mcost - (mHi : Int) * fee
 
 def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t : Nat)
@@ -234,7 +258,7 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
     (d r h expectedLo : Nat) (iv : AQInterval) : Bool :=
   if !Nat.ble (iv.bankIdx + 1) NUM_BANKS then false
   else
-    let bk := iv.bank
+    let bk := getBank iv.bankIdx
     let L_bk := bk.L
     let D2 := bk.D - d
     let w2 := bk.w - r
@@ -244,11 +268,10 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
       Nat.ble d bk.D && Nat.ble r bk.w && Nat.ble h bk.u &&
       Nat.ble bk.w bk.D && Nat.ble w2 D2 && Nat.ble aMax7014 bk.A && Nat.ble (bk.D + bk.w) bk.L
     let bonusOk :=
-      match iv.rawMode with
+      match iv.bonusMode with
       | 0 => true
       | 1 => allowBonus && (r == 2) && (h == 1) && Nat.ble d 4 && (iv.b0 == 0) && (iv.b1 == 0)
       | 2 => allowBonus && (r == 2) && (h == 1) && ((d == 4) || (d == 5)) && (iv.b0 == 0) && (iv.b1 == 0)
-      | 3 => allowBonus && (d == 7) && (r == 2) && (h == 1)
       | _ => false
     let wOk :=
       Nat.ble iv.s (SMAX - 1) &&
@@ -265,21 +288,21 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
       let fee1 : Int := (bk.D : Int) * ((L_bk : Int) * yR - yN) -
         (D2 : Int) * (((L_bk - (d + r) : Nat) : Int) * pR - pN)
       let fee2 : Int := (yJ : Int) - ((bk.A + 1 - aMax7014 : Nat) : Int) * pR
-      let fee : Int := anchorPoleFee iv.directPole fee1 fee2 yJ
+      let fee : Int := max 0 (max fee1 fee2)
       let (a1p1, a1p2, a1p3) : Int × Int × Int :=
-        match iv.mode with
+        match iv.bonusMode with
         | 0 => let (m, t) := evalMaxPair yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1 iv.b0; (m, t, 0)
         | 1 => let (m, e) := evalBonus1 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1; (m, e, 0)
         | _ => evalBonus2 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1
       let (a2p1, a2p2, a2p3) : Int × Int × Int :=
-        match iv.mode with
+        match iv.bonusMode with
         | 0 => let (m, t) := evalMaxPair yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014 iv.b1; (m, t, 0)
         | 1 => let (m, e) := evalBonus1 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014; (m, e, 0)
         | _ => evalBonus2 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014
-      let d1Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.mode iv.b0 a1p1 a1p2 a1p3 iv.lo iv.directPole
-      let d1Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.mode iv.b0 a1p1 a1p2 a1p3 iv.hi iv.directPole
-      let d2Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.mode iv.b1 a2p1 a2p2 a2p3 iv.lo iv.directPole
-      let d2Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.mode iv.b1 a2p1 a2p2 a2p3 iv.hi iv.directPole
+      let d1Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.bonusMode iv.b0 a1p1 a1p2 a1p3 iv.lo
+      let d1Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.bonusMode iv.b0 a1p1 a1p2 a1p3 iv.hi
+      let d2Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.bonusMode iv.b1 a2p1 a2p2 a2p3 iv.lo
+      let d2Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.bonusMode iv.b1 a2p1 a2p2 a2p3 iv.hi
       decide (0 < d1Lo) && decide (0 < d1Hi) && decide (0 < d2Lo) && decide (0 < d2Hi)
 
 def checkIntervalListCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t : Nat)
@@ -296,12 +319,12 @@ def checkProfileCanon (isHi : Bool) (d r h : Nat) (ivs : List AQInterval) : Bool
   let mHi := if isHi then mHiHi else mHiLo
   let hMax := if isHi then hMaxHi else hMaxLo
   let (D_t, w_t, u_t, A_t) := if isHi then tierBankHi d r h else tierBankLo d r h
-  checkIntervalListCore mLo mHi hMax isHi D_t w_t u_t A_t
+  checkIntervalListCore mLo mHi hMax true D_t w_t u_t A_t
     (fun i => let bk := getBank i; buildWUTables bk.w bk.u)
     (fun i => let bk := getBank i; buildWUTables (bk.w - r) (bk.u - h))
     (fun i => let bk := getBank i; statsWU bk.D bk.w bk.u)
     (fun i => let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
-    d r h (profileStart isHi d r h) ivs
+    d r h (lamStartExact d r mLo mHi) ivs
 
 /-- Compositional cache bridge: if cached tables/stats agree on all banks used by `ivs`,
 checking with fast literal tables implies `checkProfileCanon`. -/
@@ -355,12 +378,12 @@ theorem checkProfileCanon_of_cache {isHi : Bool} {d r h : Nat} {ivs : List AQInt
     (hhpS : ∀ i, mask i = true → pSt i = let bk := getBank i; statsWU (bk.D - d) (bk.w - r) (bk.u - h))
     (hok : checkIntervalListCore
       (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo) (if isHi then hMaxHi else hMaxLo)
-      isHi
+      true
       (if isHi then tierBankHi d r h else tierBankLo d r h).1
       (if isHi then tierBankHi d r h else tierBankLo d r h).2.1
       (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.1
       (if isHi then tierBankHi d r h else tierBankLo d r h).2.2.2
-      yTbl pTbl ySt pSt d r h (profileStart isHi d r h) ivs = true) :
+      yTbl pTbl ySt pSt d r h (lamStartExact d r (if isHi then mLoHi else mLoLo) (if isHi then mHiHi else mHiLo)) ivs = true) :
     checkProfileCanon isHi d r h ivs = true := by
   unfold checkProfileCanon
   dsimp only

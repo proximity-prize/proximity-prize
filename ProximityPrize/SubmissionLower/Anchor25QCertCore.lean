@@ -8,10 +8,10 @@ set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 
 /-!
-# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.30 Bits (`Anchor25QCertCore.lean`)
+# Adaptive 1-Pole Quotient Certificate Core for KoalaBear 70.29 Bits (`Anchor25QCertCore.lean`)
 
 Provides the multi-bank certificate verification kernel for KoalaBear `70.29`
-(`T = 179,147`, `H = 34,859`, `aMax = 398`) across both ranges:
+(`T = 179,011`, `H = 35,193`, `aMax = 490`) across both ranges:
 The two ranges use the caps in `tierBankLo` and `tierBankHi`.
 -/
 
@@ -500,20 +500,41 @@ private lemma triLayerRank_zero_layer (w u : ℕ) : triLayerRank 0 w w w u = 0 :
   apply Finset.sum_eq_zero; intro i hi
   rw [Finset.mem_range] at ha hi; omega
 
-/-- Master equivalence: for ANY `w ≤ D` and `S < 1024`, `rankFromTables` equals `triRank`. -/
-theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024) :
-    rankFromTables (buildWUTables w u).1 (buildWUTables w u).2 D w S = triRank S D w w u := by
+
+/-! We compute the same difference tables by columns. For fixed a, the
+contributing indices form an interval followed by an arithmetic progression.
+Their differences at stride three require just ten tree updates per column. -/
+
+private theorem loop_spec (w u : ℕ) :
+    ∀ m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → m ≤ w →
+      (quadraticTables.loopQ w u m h2 h3).1.Balanced TDEPTH ∧
+      (quadraticTables.loopQ w u m h2 h3).2.Balanced TDEPTH ∧
+      (∀ j < 1024, (quadraticTables.loopQ w u m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
+        ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
+          let r := min a (min (w - a) u)
+          let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
+          if z = 0 then 0 else
+            let t2 := q + 2 * a + 1 - w - r
+            (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * z then (-1 : ℤ) else 0)) ∧
+      (∀ j < 1024, (quadraticTables.loopQ w u m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
+        ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
+          let r := min a (min (w - a) u)
+          let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
+          if z ≤ r then
+            let t3 := 2 * (a - r) + 1
+            (if j = t3 + 3 * z then (1 : ℤ) else 0) + (if j = t3 + 3 * (r + 1) then (-1 : ℤ) else 0)
+          else 0) := by
   have hA_spec : ∀ q m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → q < w → m ≤ q + 1 →
-      (buildWUTables.loopA w u q m h2 h3).1.Balanced TDEPTH ∧
-      (buildWUTables.loopA w u q m h2 h3).2.Balanced TDEPTH ∧
-      (∀ j < 1024, (buildWUTables.loopA w u q m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
+      (quadraticTables.loopA w u q m h2 h3).1.Balanced TDEPTH ∧
+      (quadraticTables.loopA w u q m h2 h3).2.Balanced TDEPTH ∧
+      (∀ j < 1024, (quadraticTables.loopA w u q m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
           if z = 0 then 0 else
             let t2 := q + 2 * a + 1 - w - r
             (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * z then (-1 : ℤ) else 0)) ∧
-      (∀ j < 1024, (buildWUTables.loopA w u q m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
+      (∀ j < 1024, (quadraticTables.loopA w u q m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
@@ -523,10 +544,10 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024
           else 0) := by
     intro q m
     induction m with
-    | zero => intro h2 h3 hb2 hb3 _ _; exact ⟨hb2, hb3, fun _ _ => by simp [buildWUTables.loopA], fun _ _ => by simp [buildWUTables.loopA]⟩
+    | zero => intro h2 h3 hb2 hb3 _ _; exact ⟨hb2, hb3, fun _ _ => by simp [quadraticTables.loopA], fun _ _ => by simp [quadraticTables.loopA]⟩
     | succ m ih =>
       intro h2 h3 hb2 hb3 hqw hmq
-      unfold buildWUTables.loopA; dsimp only
+      unfold quadraticTables.loopA; dsimp only
       simp only [nmin_eq, ble_eq_ite, beq_zero_ite]
       set r := min m (min (w - m) u)
       set z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
@@ -545,7 +566,7 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024
       obtain ⟨hB1, hB2, hG1, hG2⟩ := ih h2' h3' hb2' hb3' hqw (by omega)
       refine ⟨hB1, hB2, ?_, ?_⟩
       · intro j hj
-        change (buildWUTables.loopA w u q m h2' h3').1.get 0 TDEPTH j = _
+        change (quadraticTables.loopA w u q m h2' h3').1.get 0 TDEPTH j = _
         rw [hG1 j hj, Finset.sum_range_succ]
         have hstep : h2'.get 0 TDEPTH j =
             h2.get 0 TDEPTH j + if z = 0 then 0 else
@@ -558,7 +579,7 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024
             ring
         rw [hstep]; dsimp only [r, z]; ring
       · intro j hj
-        change (buildWUTables.loopA w u q m h2' h3').2.get 0 TDEPTH j = _
+        change (quadraticTables.loopA w u q m h2' h3').2.get 0 TDEPTH j = _
         rw [hG2 j hj, Finset.sum_range_succ]
         have hstep : h3'.get 0 TDEPTH j =
             h3.get 0 TDEPTH j + if z ≤ r then
@@ -570,63 +591,289 @@ theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024
             rw [get_addDiff (addDiff_balanced hb3 _ _) _ _ _ hj, get_addDiff hb3 _ _ _ hj]; ring
           · simp only [hzr, ↓reduceIte, add_zero]
         rw [hstep]; dsimp only [r, z]; ring
-  have hQ_spec : ∀ m h2 h3, h2.Balanced TDEPTH → h3.Balanced TDEPTH → m ≤ w →
-      (buildWUTables.loopQ w u m h2 h3).1.Balanced TDEPTH ∧
-      (buildWUTables.loopQ w u m h2 h3).2.Balanced TDEPTH ∧
-      (∀ j < 1024, (buildWUTables.loopQ w u m h2 h3).1.get 0 TDEPTH j = h2.get 0 TDEPTH j +
-        ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
-          let r := min a (min (w - a) u)
-          let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
-          if z = 0 then 0 else
-            let t2 := q + 2 * a + 1 - w - r
-            (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * z then (-1 : ℤ) else 0)) ∧
-      (∀ j < 1024, (buildWUTables.loopQ w u m h2 h3).2.get 0 TDEPTH j = h3.get 0 TDEPTH j +
-        ∑ q ∈ Finset.range m, ∑ a ∈ Finset.range (q + 1),
-          let r := min a (min (w - a) u)
-          let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
-          if z ≤ r then
-            let t3 := 2 * (a - r) + 1
-            (if j = t3 + 3 * z then (1 : ℤ) else 0) + (if j = t3 + 3 * (r + 1) then (-1 : ℤ) else 0)
-          else 0) := by
-    intro m
-    induction m with
-    | zero => intro h2 h3 hb2 hb3 _; exact ⟨hb2, hb3, fun _ _ => by simp [buildWUTables.loopQ], fun _ _ => by simp [buildWUTables.loopQ]⟩
-    | succ m ih =>
-      intro h2 h3 hb2 hb3 hmw
-      unfold buildWUTables.loopQ; dsimp only
-      obtain ⟨hbA1, hbA2, hgA1, hgA2⟩ := hA_spec m (m + 1) h2 h3 hb2 hb3 (by omega) le_rfl
-      obtain ⟨hB1, hB2, hG1, hG2⟩ := ih _ _ hbA1 hbA2 (by omega)
-      refine ⟨hB1, hB2, fun j hj => ?_, fun j hj => ?_⟩
-      · rw [Finset.sum_range_succ, hG1 j hj, hgA1 j hj]; ring
-      · rw [Finset.sum_range_succ, hG2 j hj, hgA2 j hj]; ring
+  intro m
+  induction m with
+  | zero => intro h2 h3 hb2 hb3 _; exact ⟨hb2, hb3, fun _ _ => by simp [quadraticTables.loopQ], fun _ _ => by simp [quadraticTables.loopQ]⟩
+  | succ m ih =>
+    intro h2 h3 hb2 hb3 hmw
+    unfold quadraticTables.loopQ; dsimp only
+    obtain ⟨hbA1, hbA2, hgA1, hgA2⟩ := hA_spec m (m + 1) h2 h3 hb2 hb3 (by omega) le_rfl
+    obtain ⟨hB1, hB2, hG1, hG2⟩ := ih _ _ hbA1 hbA2 (by omega)
+    refine ⟨hB1, hB2, fun j hj => ?_, fun j hj => ?_⟩
+    · rw [Finset.sum_range_succ, hG1 j hj, hgA1 j hj]; ring
+    · rw [Finset.sum_range_succ, hG2 j hj, hgA2 j hj]; ring
+
+
+private def hit (k j : ℕ) : ℤ := if j = k then 1 else 0
+private def turn (k j : ℕ) : ℤ := if k ≤ j ∧ k % 3 = j % 3 then 1 else 0
+
+private lemma turn_step (k j : ℕ) : turn k j = hit k j + turn (k+3) j := by
+  unfold hit turn
+  split_ifs <;> omega
+
+private lemma sum_three (k r j : ℕ) :
+    ∑ i ∈ range r, hit (k + 3*i) j = turn k j - turn (k + 3*r) j := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    rw [sum_range_succ, ih, Nat.mul_succ, ← Nat.add_assoc, turn_step (k+3*r)]
+    ring
+
+private lemma sum_one (k r j : ℕ) :
+    ∑ i ∈ range r, hit (k+i) j =
+      turn k j + turn (k+1) j + turn (k+2) j
+        - turn (k+r) j - turn (k+r+1) j - turn (k+r+2) j := by
+  induction r with
+  | zero => simp; ring
+  | succ r ih =>
+    rw [sum_range_succ, ih, turn_step (k+r), ← Nat.add_assoc]
+    ring
+
+private lemma triangle (f : ℕ → ℕ → ℤ) (w : ℕ) :
+    (∑ q ∈ range w, ∑ a ∈ range (q+1), f q a) =
+      ∑ a ∈ range w, ∑ i ∈ range (w-a), f (a+i) a := by
+  induction w with
+  | zero => simp
+  | succ w ih =>
+    rw [sum_range_succ, ih, sum_range_succ _ w, sum_range_succ _ w,
+        ← add_assoc, ← sum_add_distrib]
+    congr 1
+    · refine sum_congr rfl fun a ha => ?_
+      have ha' := mem_range.mp ha
+      rw [show w+1-a=w-a+1 by omega, sum_range_succ, Nat.add_sub_of_le (by omega)]
+    · simp
+
+private def hTwo (w u j q a : ℕ) : ℤ :=
+  let r := min a (min (w - a) u)
+  let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
+  if z = 0 then 0 else
+    let t := q + 2 * a + 1 - w - r
+    (if j = t then (1 : ℤ) else 0) + (if j = t + 2 * z then (-1 : ℤ) else 0)
+
+private def hThree (w u j q a : ℕ) : ℤ :=
+  let r := min a (min (w - a) u)
+  let z := if w ≤ q + r then min (q + r - w + 1) (r + 1) else 0
+  if z ≤ r then
+    let t := 2 * (a - r) + 1
+    (if j = t + 3 * z then (1 : ℤ) else 0) + (if j = t + 3 * (r + 1) then (-1 : ℤ) else 0)
+  else 0
+
+private lemma minus_hit (k j : ℕ) : (if j = k then (-1 : ℤ) else 0) = -hit k j := by
+  unfold hit
+  split <;> simp
+
+private lemma two_column (w u j a : ℕ) (ha : a < w) :
+    (∑ i ∈ range (w-a), hTwo w u j (a+i) a) =
+      let r := min a (min (w-a) u)
+      let t := 2*(a-r)+1
+      turn t j + turn (t+1) j - turn (t+r) j - turn (t+r+1) j -
+        turn (t+r+2) j + turn (t+2+3*r) j := by
+  let r := min a (min (w-a) u)
+  let t := 2*(a-r)+1
+  let b := w-a-r
+  have eq : w-a=b+r := by omega
+  have h0 : ∑ i ∈ range b, hTwo w u j (a+i) a = 0 := by
+    refine sum_eq_zero fun i hi => ?_
+    have := mem_range.mp hi
+    simp [hTwo, show ¬w ≤ a+i+min a (min (w-a) u) by omega]
+  have h1 : (∑ i ∈ range r, hTwo w u j (a+(b+i)) a) =
+      ∑ i ∈ range r, (hit (t+i) j - hit (t+2+3*i) j) := by
+    refine sum_congr rfl fun i hi => ?_
+    have := mem_range.mp hi
+    unfold hTwo
+    have hz : (if w ≤ a+(b+i)+r then min (a+(b+i)+r-w+1) (r+1) else 0) = i+1 := by
+      split <;> omega
+    dsimp only
+    rw [hz, ite_eq_right (by omega), show a+(b+i)+2*a+1-w-r = t+i by omega,
+        show t+i+2*(i+1)=t+2+3*i by omega, minus_hit]
+    rfl
+  rw [show (∑ i ∈ range (w-a), hTwo w u j (a+i) a) =
+        (∑ i ∈ range (b+r), hTwo w u j (a+i) a) from congrArg
+          (fun n => ∑ i ∈ range n, hTwo w u j (a+i) a) eq,
+      sum_range_add, h0, h1, sum_sub_distrib, sum_one, sum_three]
+  dsimp only [t, r]
+  ring
+
+
+private lemma three_column (w u j a : ℕ) (ha : a < w) :
+    (∑ i ∈ range (w-a), hThree w u j (a+i) a) =
+      let r := min a (min (w-a) u)
+      let t := 2*(a-r)+1
+      let b : ℤ := ↑(w-a-r : ℕ)
+      let m : ℤ := ↑(w-a : ℕ)
+      b * turn t j + (1-b) * turn (t+3) j -
+        (m+1) * turn (t+3*(r+1)) j + m * turn (t+3*(r+2)) j := by
+  let r := min a (min (w-a) u)
+  let t := 2*(a-r)+1
+  let b := w-a-r
+  have eq : w-a=b+r := by omega
+  have h0 : (∑ i ∈ range b, hThree w u j (a+i) a) =
+      (b : ℤ) * (hit t j - hit (t+3*(r+1)) j) := by
+    rw [← nsmul_eq_mul, ← card_range b, ← sum_const, card_range]
+    refine sum_congr rfl fun i hi => ?_
+    have := mem_range.mp hi
+    simp only [hThree, show ¬w ≤ a+i+min a (min (w-a) u) by omega, ↓reduceIte,
+      zero_le, mul_zero, add_zero, minus_hit]
+    rfl
+  have h1 : (∑ i ∈ range r, hThree w u j (a+(b+i)) a) =
+      ∑ i ∈ range r, (hit (t+3+3*i) j - hit (t+3*(r+1)) j) := by
+    refine sum_congr rfl fun i hi => ?_
+    have := mem_range.mp hi
+    unfold hThree
+    have hz : (if w ≤ a+(b+i)+r then min (a+(b+i)+r-w+1) (r+1) else 0) = i+1 := by
+      split <;> omega
+    dsimp only
+    rw [hz, ite_eq_left (by omega), show t+3*(i+1)=t+3+3*i by omega, minus_hit]
+    rfl
+  rw [show (∑ i ∈ range (w-a), hThree w u j (a+i) a) =
+        (∑ i ∈ range (b+r), hThree w u j (a+i) a) from congrArg
+          (fun n => ∑ i ∈ range n, hThree w u j (a+i) a) eq,
+      sum_range_add, h0, h1, sum_sub_distrib, sum_three, sum_const, card_range,
+      nsmul_eq_mul, show t+3+3*r=t+3*(r+1) by omega]
+  have hd (k : ℕ) : hit k j = turn k j - turn (k+3) j := by
+    rw [turn_step k]; ring
+  rw [hd t, hd (t+3*(r+1)), show t+3*(r+1)+3=t+3*(r+2) by omega]
+  change _ = (b : ℤ)*turn t j + (1-(b : ℤ))*turn (t+3) j -
+      ((↑(w-a : ℕ) : ℤ)+1)*turn (t+3*(r+1)) j +
+      (↑(w-a : ℕ) : ℤ)*turn (t+3*(r+2)) j
+  rw [eq, Nat.cast_add]
+  ring
+
+private def scan (t : BTree ℤ) (j : ℕ) : ℤ :=
+  ∑ k ∈ (range (j+1)).filter (fun k => k%3=j%3), t.get 0 TDEPTH k
+
+private lemma scan_diff {t : BTree ℤ} (ht : t.Balanced TDEPTH) (idx : ℕ) (v : ℤ)
+    {j : ℕ} (hj : j < 1024) :
+    scan (addDiff t idx v) j = scan t j + v * turn idx j := by
+  let s := (range (j+1)).filter (fun k => k%3=j%3)
+  unfold scan
+  rw [sum_congr (s₂:=s) (g:=fun k => t.get 0 TDEPTH k + if k=idx then v else 0)
+    rfl (fun k hk => get_addDiff ht idx k v (by
+      have := mem_range.mp (mem_filter.mp hk).1
+      omega)), sum_add_distrib, sum_ite_eq']
+  simp only [s, mem_filter, mem_range, Nat.lt_succ_iff, turn]
+  split <;> simp
+
+
+private theorem columns_spec (w u : ℕ) :
+    ∀ n h g, h.Balanced TDEPTH → g.Balanced TDEPTH → n ≤ w →
+      (columns w u n h g).1.Balanced TDEPTH ∧
+      (columns w u n h g).2.Balanced TDEPTH ∧
+      (∀ j < 1024, scan (columns w u n h g).1 j =
+        scan h j + ∑ a ∈ range n, ∑ i ∈ range (w-a), hTwo w u j (a+i) a) ∧
+      (∀ j < 1024, scan (columns w u n h g).2 j =
+        scan g j + ∑ a ∈ range n, ∑ i ∈ range (w-a), hThree w u j (a+i) a) := by
+  intro n
+  induction n with
+  | zero =>
+    intro h g hh hg _
+    exact ⟨hh, hg, fun j _ => by simp [columns], fun j _ => by simp [columns]⟩
+  | succ a ih =>
+    intro h g hh hg ha
+    let r := min a (min (w-a) u)
+    let t := 2*(a-r)+1
+    have hh' : (pushTwo t r h).Balanced TDEPTH := by
+      unfold pushTwo
+      repeat' apply addDiff_balanced
+      exact hh
+    have hg' : (pushThree t r (w-a) g).Balanced TDEPTH := by
+      unfold pushThree
+      repeat' apply addDiff_balanced
+      exact hg
+    obtain ⟨h1,h2,h3,h4⟩ := ih _ _ hh' hg' (by omega)
+    rw [columns, nmin_eq, nmin_eq]
+    refine ⟨h1,h2,fun j hj => ?_,fun j hj => ?_⟩
+    · rw [h3 j hj, sum_range_succ, two_column w u j a ha]
+      dsimp only [t,r,pushTwo]
+      rw [scan_diff (addDiff_balanced (addDiff_balanced (addDiff_balanced (addDiff_balanced (addDiff_balanced hh _ _) _ _) _ _) _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced (addDiff_balanced (addDiff_balanced (addDiff_balanced hh _ _) _ _) _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced (addDiff_balanced (addDiff_balanced hh _ _) _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced (addDiff_balanced hh _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced hh _ _) _ _ hj,
+          scan_diff hh _ _ hj]
+      ring
+    · rw [h4 j hj, sum_range_succ, three_column w u j a ha]
+      dsimp only [t,r,pushThree]
+      rw [scan_diff (addDiff_balanced (addDiff_balanced (addDiff_balanced hg _ _) _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced (addDiff_balanced hg _ _) _ _) _ _ hj,
+          scan_diff (addDiff_balanced hg _ _) _ _ hj,
+          scan_diff hg _ _ hj]
+      ring
+
+private lemma scan_list {h g : BTree ℤ} (hh : h.Balanced TDEPTH)
+    (hg : g.Balanced TDEPTH) (he : ∀ j < 1024, scan h j = g.get 0 TDEPTH j) :
+    stride3List h.toList = g.toList := by
+  have l1 : h.toList.length = 1024 := BTree.toList_length hh
+  have l2 : g.toList.length = 1024 := BTree.toList_length hg
+  apply List.ext_getElem
+  · rw [stride3List_length,l1,l2]
+  intro j _ hj
+  rw [l2] at hj
+  rw [getElem_stride3List h.toList j (by omega), BTree.getElem_toList 0 hg j hj, ← he j hj]
+  refine sum_congr rfl fun i hi => ?_
+  have hi' := mem_range.mp (mem_filter.mp hi).1
+  have hk : i < h.toList.length := by omega
+  simp only [List.getD, List.getElem?_eq_getElem hk, Option.getD_some]
+  exact BTree.getElem_toList 0 hh i (by change i < 1024; omega)
+
+
+private theorem lists_eq (w u : ℕ) : oldLists w u = newLists w u := by
+  have hb : blank.Balanced TDEPTH := BTree.balanced_mkConst _ _
+  have zero (j : ℕ) (hj : j < 1024) : blank.get 0 TDEPTH j = 0 :=
+    BTree.get_mkConst 0 0 TDEPTH j hj
+  have sz (j : ℕ) (hj : j < 1024) : scan blank j = 0 := by
+    refine sum_eq_zero fun k hk => zero k ?_
+    have := mem_range.mp (mem_filter.mp hk).1
+    omega
+  obtain ⟨a,b,c,d⟩ := loop_spec w u w _ _ hb hb le_rfl
+  obtain ⟨e,f,g,h⟩ := columns_spec w u w _ _ hb hb le_rfl
+  symm
+  refine Prod.ext (scan_list e a ?_) (scan_list f b ?_)
+  · intro j hj
+    rw [g j hj, c j hj, sz j hj, zero j hj, ← triangle (hTwo w u j)]
+    rfl
+  · intro j hj
+    rw [h j hj, d j hj, sz j hj, zero j hj, ← triangle (hThree w u j)]
+    rfl
+
+theorem columns_eq_quadratic (w u : ℕ) : quadraticTables w u = buildWUTables w u := by
+  change finishTables w u (oldLists w u) = finishTables w u (newLists w u)
+  rw [lists_eq]
+
+
+/-- Master equivalence: for ANY `w ≤ D` and `S < 1024`, `rankFromTables` equals `triRank`. -/
+theorem rankFromTables_eq_triRank {D w u S : ℕ} (hwD : w ≤ D) (hS : S < 1024) :
+    rankFromTables (buildWUTables w u).1 (buildWUTables w u).2 D w S = triRank S D w w u := by
+  rw [← columns_eq_quadratic]
+  have hQ_spec := loop_spec w u
   have hTail_spec : ∀ m th2, th2.Balanced TDEPTH → m ≤ w + 1 →
-      (buildWUTables.loopTail w u m th2).Balanced TDEPTH ∧
-      (∀ j < 1024, (buildWUTables.loopTail w u m th2).get 0 TDEPTH j = th2.get 0 TDEPTH j +
+      (quadraticTables.loopTail w u m th2).Balanced TDEPTH ∧
+      (∀ j < 1024, (quadraticTables.loopTail w u m th2).get 0 TDEPTH j = th2.get 0 TDEPTH j +
         ∑ a ∈ Finset.range m,
           let r := min a (min (w - a) u)
           let t2 := 2 * a + 1 - r
           (if j = t2 then (1 : ℤ) else 0) + (if j = t2 + 2 * (r + 1) then (-1 : ℤ) else 0)) := by
     intro m
     induction m with
-    | zero => intro th2 hb _; exact ⟨hb, fun _ _ => by simp [buildWUTables.loopTail]⟩
+    | zero => intro th2 hb _; exact ⟨hb, fun _ _ => by simp [quadraticTables.loopTail]⟩
     | succ m ih =>
       intro th2 hb hmw
-      unfold buildWUTables.loopTail; dsimp only; simp only [nmin_eq]
+      unfold quadraticTables.loopTail; dsimp only; simp only [nmin_eq]
       set r := min m (min (w - m) u)
       have hb' := addDiff_balanced (addDiff_balanced hb (2 * m + 1 - r) 1) (2 * m + 1 - r + 2 * (r + 1)) (-1)
       obtain ⟨hB, hG⟩ := ih _ hb' (by omega)
       refine ⟨hB, fun j hj => ?_⟩
       rw [hG j hj, get_addDiff (addDiff_balanced hb _ _) _ _ _ hj, get_addDiff hb _ _ _ hj, Finset.sum_range_succ]
       ring
-  unfold buildWUTables rankFromTables
+  unfold quadraticTables rankFromTables
   dsimp only
   set emptyT := BTree.mkConst (0 : ℤ) TDEPTH
   have hempty_bal : emptyT.Balanced TDEPTH := BTree.balanced_mkConst 0 TDEPTH
   obtain ⟨hbh2_bal, hbh3_bal, hbh2_get, hbh3_get⟩ := hQ_spec w emptyT emptyT hempty_bal hempty_bal le_rfl
   obtain ⟨hth2_bal, hth2_get⟩ := hTail_spec (w + 1) emptyT hempty_bal le_rfl
-  set bh2 := (buildWUTables.loopQ w u w emptyT emptyT).1
-  set bh3 := (buildWUTables.loopQ w u w emptyT emptyT).2
-  set th2 := buildWUTables.loopTail w u (w + 1) emptyT
+  set bh2 := (quadraticTables.loopQ w u w emptyT emptyT).1
+  set bh3 := (quadraticTables.loopQ w u w emptyT emptyT).2
+  set th2 := quadraticTables.loopTail w u (w + 1) emptyT
   have hlen_bh2 : bh2.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hbh2_bal
   have hlen_bh3 : bh3.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hbh3_bal
   have hlen_th2 : th2.toList.length = 1024 := by simpa [TDEPTH] using BTree.toList_length hth2_bal

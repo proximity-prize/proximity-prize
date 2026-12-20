@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.GraphFee7044
+import ProximityPrize.SubmissionLower.Offers7039
 import ProximityPrize.SubmissionLower.ExtraSection7024
 import ProximityPrize.SubmissionLower.PointPairs7024
 import ProximityPrize.SubmissionLower.FactorBase7024
@@ -29,18 +31,21 @@ structure Pricing where
   B0 : ℕ
   g0 : ℕ
   C1 : Cap4
-  B1 : ℕ
-  g1 : ℕ
+  fl : ℕ
+  off : ℕ
   depth : ℕ
 
+def Pricing.B1 (R : Pricing) := 2 * R.fl + 1
+def Pricing.g1 (_ : Pricing) : ℕ := 1
+
 def Pricing.rates (R : Pricing) (xCap yCap : Class4) : Rate :=
-  pairRatesNat R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
+  rates44 R.k xCap yCap R.C0 R.B0 R.C1 R.fl
 
 def Pricing.guards (R : Pricing) (xCap yCap : Class4) : Bool :=
-  pairGuardsBool R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
+  guards39 R.k xCap yCap R.C0 R.B0 R.g0 R.C1 R.off R.fl
 
 def Pricing.static (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
-  csConst R.k * (M4 (eAxis i).1 Q.1 Q.1).toNat
+  Koala7044.Graph.tariff R.k Q i
 
 def Pricing.early (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
   max (R.static Q i) ((R.rates Q Q i + (R.depth - 1) * (extraCost R.k (eAxis i) Q Q Q).toNat + (R.depth - 1)) / R.depth)
@@ -131,7 +136,7 @@ lemma mass_dvd {P : Poly4} (A : Factors P) {s : Finset Poly4} (hs : s ⊆ A.s)
   exact h
 
 def Pricing.bill (R : Pricing) (xCap yCap x y : Class4) : ℚ :=
-  pairCostQ R.k x y xCap yCap R.C0 R.B0 R.g0 R.C1 R.B1 R.g1
+  price44 R.k x y xCap yCap R.C0 R.B0 R.C1 R.fl
 
 def Pricing.pair (R : Pricing) (Q x y : Class4) : ℚ :=
   R.bill Q Q x y + ((R.depth - 1 : ℕ) : ℚ) * (extraCost R.k x y Q Q : ℚ)
@@ -140,7 +145,9 @@ variable {R : Pricing} {Q xCap yCap x y : Class4}
 
 lemma Pricing.valid (h : R.guards xCap yCap = true) :
     1 ≤ R.g0 ∧ 1 ≤ R.g1 ∧ 1 ≤ R.B0 ∧ 1 ≤ R.B1 := by
-  unfold Pricing.guards pairGuardsBool at h
+  simp only [Pricing.guards,guards39,Bool.and_eq_true] at h
+  obtain ⟨⟨⟨h,_⟩,_⟩,_⟩ := h
+  unfold pairGuardsBool at h
   simp only [Bool.and_eq_true,decide_eq_true_eq] at h
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨ha,hb⟩,hc⟩,_⟩,hd⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩,_⟩
   exact ⟨ha,hb,hc,hd⟩
@@ -149,10 +156,9 @@ lemma bill_le (h0 : Chamber4 R.C0) (h1 : Chamber4 R.C1)
     (hg : R.guards xCap yCap = true) (hX : Chamber4 xCap.1) (hY : Chamber4 yCap.1)
     (hx : Chamber4 x.1) (hy : Chamber4 y.1) (hle : leClass4 y yCap) :
     R.bill xCap yCap x y ≤ (fee (R.rates xCap yCap) x : ℚ) := by
-  obtain ⟨ha,hb,hc,hd⟩ := Pricing.valid hg
   rw [fee_cast]
-  exact (pairCostQ_mono_y hx hy hY hX h0 h1 hle).trans
-    (pairCostQ_le_ratesNat hX hY h0 h1 ha hb hc hd)
+  exact (price44_mono hx hy hY hX h0 h1 hle).trans
+    price44_le_rates
 
 lemma extra_nonneg (k : ℕ) (hx : Chamber4 x.1) (hy : Chamber4 y.1) (hQ : Chamber4 Q.1) :
     0 ≤ extraCost k x y Q Q := by
@@ -188,13 +194,13 @@ private lemma Iscale (x : Class4) (m : ℕ) (y U V : Class4) :
 
 lemma pair_add (R : Pricing) (Q x y z : Class4) :
     R.pair Q x (addClass4 y z) = R.pair Q x y + R.pair Q x z := by
-  unfold Pricing.pair Pricing.bill pairCostQ extraCost
+  unfold Pricing.pair Pricing.bill price44 extraCost
   simp only [Iadd, Int.cast_add, Int.cast_mul, Int.cast_natCast]
   ring
 
 lemma pair_scale (R : Pricing) (Q x : Class4) (m : ℕ) (y : Class4) :
     R.pair Q x (scaleClass4 m y) = (m : ℚ) * R.pair Q x y := by
-  unfold Pricing.pair Pricing.bill pairCostQ extraCost
+  unfold Pricing.pair Pricing.bill price44 extraCost
   simp only [Iscale, Int.cast_add, Int.cast_mul, Int.cast_natCast]
   ring
 

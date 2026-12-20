@@ -78,7 +78,7 @@ lemma coord_sub (x y : Class4) (i : Fin 5) :
 lemma coord_min (x y : Class4) (i : Fin 5) :
     coord5 (minClass x y) i = min (coord5 x i) (coord5 y i) := by fin_cases i <;> rfl
 
-inductive Reserve | plain | small | four | six | large | wide
+inductive Reserve | plain | small | four | six | large | wide | custom (d t w : ℕ)
   deriving DecidableEq
 
 def Reserve.loss : Reserve → Class4
@@ -87,40 +87,46 @@ def Reserve.loss : Reserve → Class4
   | .four => ((4,1,1,2),1)
   | .six => ((6,1,1,2),1)
   | .large => ((7,1,1,2),1)
-  | .wide => ((8,1,1,2),1)
+  | .wide => ((5,1,1,2),1)
+  | .custom d t w => ((d,t,1,w),1)
 
 def Reserve.upper : Reserve → Class4
   | .plain => zeroClass4
-  | .small => ((5,2,1,2),398)
-  | .four => ((4,2,1,2),398)
-  | .six => ((6,2,1,2),398)
-  | .large => ((7,2,1,2),398)
-  | .wide => ((9,3,1,3),398)
+  | .small => ((5,2,1,2),490)
+  | .four => ((4,2,1,2),490)
+  | .six => ((6,2,1,2),490)
+  | .large => ((7,2,1,2),490)
+  | .wide => ((11,3,1,3),490)
+  | .custom .. => zeroClass4
 
 def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
   if W.hi ≤ 2600 then
     match e with
-    | .plain => bankCap (305,100,47,4000000)
-    | .small | .four => bankCap (533,168,82,6500000)
-    | .six | .large => bankCap (305,108,49,4000000)
-    | .wide => bankCap (305,113,49,4000000)
+    | .plain => bankCap (383,122,58,2350000)
+    | .small => bankCap (440,145,69,6500000)
+    | .four => bankCap (535,163,74,8500000)
+    | .six => bankCap (470,163,75,6500000)
+    | .large => bankCap (545,189,90,9500000)
+    | .wide => bankCap (355,122,55,6500000)
+    | .custom .. => zeroClass4
   else
     match e with
-    | .plain => bankCap (413,124,61,6500000)
-    | .small => bankCap (845,252,113,6500000)
-    | .four => bankCap (1056,298,137,7500000)
-    | .six => bankCap (949,312,142,6500000)
-    | .large => bankCap (958,338,151,9500000)
-    | .wide => bankCap (538,186,84,6500000)
+    | .plain => if W.hi ≤ 3200 then bankCap (466,148,74,2350000) else bankCap (530,166,83,2350000)
+    | .small => bankCap (571,177,83,6900000)
+    | .four => bankCap (770,217,103,9300000)
+    | .six => bankCap (633,213,99,8100000)
+    | .large => bankCap (754,262,119,11800000)
+    | .wide => bankCap (490,165,78,7100000)
+    | .custom .. => zeroClass4
 
 lemma Reserve.ch (e : Reserve) (W : WindowCert) :
     Chamber4 e.upper.1 ∧ Chamber4 (e.bank W).1 := by
   unfold Reserve.bank
-  split <;> cases e <;> unfold Chamber4 <;> decide
+  split <;> cases e <;> simp only [Reserve.upper,Chamber4,zeroClass4,zeroCap4] <;> first | decide | split <;> decide
 
 def Reserve.fee (e : Reserve) (W : WindowCert) (R : Pricing) : ℕ :=
   Koala7024.fee (R.rates e.upper (e.bank W)) e.upper +
-  Koala7024.fee (R.rates e.upper e.upper) e.upper + 2 * (398 + 8 * p7000)
+  Koala7024.fee (R.rates e.upper e.upper) e.upper + 2 * (490 + 8 * p7000)
 
 def Reserve.guards (e : Reserve) (W : WindowCert) (R : Pricing) : Prop :=
   R.guards e.upper (e.bank W) = true ∧ R.guards e.upper e.upper = true
@@ -137,7 +143,7 @@ def firstCap (W : WindowCert) (e : Reserve) : Class4 :=
   trim (subClass (base W) (scaleClass4 (order W) (debit W e)))
 
 def partnerCap (W : WindowCert) : Class4 :=
-  trim ((divClass (rowClass4 (W.ones 8)) ((W.ones 8).g+1)).1, 398)
+  trim ((divClass (rowClass4 (W.ones 8)) ((W.ones 8).g+1)).1, 490)
 
 def later (j : ℕ) : Fin 10 := ⟨min (5+j) 9, by omega⟩
 
@@ -201,11 +207,11 @@ def anchorsOK (W : WindowCert) : Prop :=
   let a := W.ones 8
   let b := W.ones 9
   let w := a.S * T7000 + W.hi * (a.D + a.w)
-  b.A / (b.g+1) ≤ 398 ∧
-    ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 28 ∧ a.w / (a.g+1) ≤ 9 ∧
-       a.u / (a.g+1) ≤ 3 ∧ (w-1) / (a.g+1) ≤ 3930000) ∨
-     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 33 ∧ a.w / (a.g+1) ≤ 10 ∧
-       a.u / (a.g+1) ≤ 4 ∧ (w-1) / (a.g+1) ≤ 4550000))
+  b.A / (b.g+1) ≤ 490 ∧
+    ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 41 ∧ a.w / (a.g+1) ≤ 13 ∧
+       a.u / (a.g+1) ≤ 6 ∧ (w-1) / (a.g+1) ≤ 6000000) ∨
+     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 50 ∧ a.w / (a.g+1) ≤ 16 ∧
+       a.u / (a.g+1) ≤ 7 ∧ (w-1) / (a.g+1) ≤ 6950000))
 
 instance (W : WindowCert) : Decidable (anchorsOK W) := by unfold anchorsOK; infer_instance
 

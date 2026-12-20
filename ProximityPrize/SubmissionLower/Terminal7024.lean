@@ -30,7 +30,7 @@ def bonus (x : Class4) (n : ℕ) : Prop := x.1.2.2.2 = 2 ∧ x.1.2.2.1 = 1 ∧ x
 instance (x : Class4) (n : ℕ) : Decidable (bonus x n) := by unfold bonus; infer_instance
 
 def wideCase (x : Class4) : Prop :=
-  (x.1.1 = 8 ∨ x.1.1 = 9) ∧ x.1.2.2.1 = 1 ∧ 2 ≤ x.1.2.2.2 ∧ x.1.2.2.2 ≤ 3
+  5 ≤ x.1.1 ∧ x.1.1 ≤ 11 ∧ x.1.2.2.1 = 1 ∧ 2 ≤ x.1.2.2.2 ∧ x.1.2.2.2 ≤ 3
 
 instance (x : Class4) : Decidable (wideCase x) := by unfold wideCase; infer_instance
 
@@ -55,13 +55,13 @@ structure Terminal (p : Poly4) : Prop where
   div9 : p ^ ((W.ones 9).g+1) ∣ D.G 9
 
 structure Oracle : Prop where
-  partner : ∀ p, Terminal D p →
+  partner : ∀ p, Terminal D p → ¬exceptional (exactClass4 p) →
     ∃ (Vs : Finset Poly4) (U V : Poly4),
       Vs.card ≤ (if bonus (exactClass4 p) 5 then 2 else 0) ∧
       (∀ q ∈ Vs, q ≠ 0 ∧ HasCap4 q (((exactClass4 p).1.1,0,0,0),(exactClass4 p).2)) ∧
       ¬p ∣ U*V ∧ HasCap4 U ((tier (exactClass4 p)).bank W) ∧ HasCap4 V (exactClass4 p) ∧
       ∀ γ ∈ A, p ∈ J γ → (∃ q ∈ Vs, q ∈ J γ) ∨ U*V ∈ J γ
-  value : ∀ q, q ≠ 0 → HasCap4 q ((8,0,0,0),398) → (locus A J q).card ≤ 398 + 8 * p7000
+  value : ∀ q, q ≠ 0 → HasCap4 q ((8,0,0,0),490) → (locus A J q).card ≤ 490 + 8 * p7000
 
 include D in
 lemma anchor_info : anchorsOK W := D.good.2.2.2.2.2
@@ -110,14 +110,14 @@ lemma Terminal.bound (hp : Terminal D p) : leClass4 (exactClass4 p) (partnerCap 
   change ((W.ones 9).g+1) * (exactClass4 p).2 ≤ (W.ones 9).A at ha
   exact ((Nat.le_div_iff_mul_le (Nat.succ_pos _)).mpr (by rwa [mul_comm])).trans (anchor_info D).1
 
-lemma Terminal.maxA (hp : Terminal D p) : (exactClass4 p).2 ≤ 398 := hp.bound.2
+lemma Terminal.maxA (hp : Terminal D p) : (exactClass4 p).2 ≤ 490 := hp.bound.2
 
 lemma Oracle.ordinary (o : Oracle D) (hp : Terminal D p) (hn : ¬exceptional (exactClass4 p)) :
     ordinaryCert W A J p := by
   have h7 : ¬bonus (exactClass4 p) 7 := fun h => hn (Or.inl h)
   have hw : ¬wideCase (exactClass4 p) := fun h => hn (Or.inr h)
   have h5 : ¬bonus (exactClass4 p) 5 := fun h => h7 ⟨h.1,h.2.1,h.2.2.trans (by decide)⟩
-  obtain ⟨Vs,U,V,hc,_,hnd,hU,hV,hvan⟩ := o.partner p hp
+  obtain ⟨Vs,U,V,hc,_,hnd,hU,hV,hvan⟩ := o.partner p hp hn
   rw [ite_eq_right h5] at hc
   have he := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hc)
   have hte : tier (exactClass4 p) = .plain := by
@@ -145,7 +145,7 @@ lemma at_most_one (o : Oracle D) (hp : p ∈ through D f 5) (hq : q ∈ through 
     rw [exactClass4_mul hp'.ne hq'.ne]
     intro h
     have he : (exactClass4 p).1.2.2.1 + (exactClass4 q).1.2.2.1 = 1 :=
-      h.elim (fun a => a.2.1) (fun a => a.2.1)
+      h.elim (fun a => a.2.1) (fun a => a.2.2.1)
     have := hp'.u
     have := hq'.u
     omega

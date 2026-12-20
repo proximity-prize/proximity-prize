@@ -30,22 +30,25 @@ variable (D : Donors W A J) (f : Factors (D.G 4))
 def restMarks (W : WindowCert) (A : Finset K) (J : Marks) {P : Poly4} (F : Factors P) :=
   A \ (cheap F A J ∪ loci A J (fixedPrimes F) ∪ loci A J (heavy W F))
 
-lemma partition_card :
-    A.card ≤ (cheap f A J).card + (loci A J (fixedPrimes f)).card +
-      (loci A J (heavy W f)).card + (restMarks W A J f).card := by
+lemma partition_card (σ : Share) :
+    σ.bill A ≤ (cheap f A J).card + (loci A J (fixedPrimes f)).card +
+      σ.bill (loci A J (heavy W f)) + σ.bill (restMarks W A J f) := by
   let C := cheap f A J ∪ loci A J (fixedPrimes f) ∪ loci A J (heavy W f)
   have h : A ⊆ C ∪ restMarks W A J f := by
     intro γ hγ
     by_cases hm : γ ∈ C
     · exact Finset.mem_union_left _ hm
     · exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨hγ,hm⟩)
-  refine (Finset.card_le_card h).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add ?_ le_rfl))
-  exact (Finset.card_union_le _ _).trans (Nat.add_le_add (Finset.card_union_le _ _) le_rfl)
+  refine (σ.bill_mono h).trans ((σ.bill_union _ _).trans (Nat.add_le_add ?_ le_rfl))
+  exact (σ.bill_union _ _).trans (Nat.add_le_add ((σ.bill_union _ _).trans (Nat.add_le_add (σ.bill_card _) (σ.bill_card _))) le_rfl)
 
-lemma rest_bound (h : Estimates (pricing W) A J) {e : Reserve} {E : Finset Poly4}
+variable {σ : Share}
+
+lemma rest_bound (h : Estimates σ (pricing W) A J) {e : Reserve} {E : Finset Poly4}
     (r : Reserved D f e E) (hc : baseChecks W e) :
-    (restMarks W A J f).card ≤ fee ((pricing W).early (firstCap W e)) (mass (light f W) f.m) := by
+    σ.bill (restMarks W A J f) ≤ fee ((pricing W).early (firstCap W e)) (mass (light f W) f.m) := by
   have hs : light f W ⊆ f.s := Finset.filter_subset _ _
+  apply σ.bill_le.mpr
   refine early_count h f (light f W) hs (fun p hp => (Finset.mem_filter.mp hp).2.2.2)
     (fun p hp => ⟨(Finset.mem_filter.mp hp).2.1,seed_lt D f (hs hp)⟩) (trim_ch _)
     (allocation_le (allocation_bound D f r)).1 hc.1 hc.2 Finset.sdiff_subset ?_ ?_
@@ -74,33 +77,33 @@ lemma fixed_bound (h : staticPrices D f) {e : Reserve} {E : Finset Poly4}
   exact Finset.card_biUnion_le.trans (Finset.sum_le_sum fun p hp =>
     (hfixed p hp).trans (fee_mono (fun _ => le_max_left _ _) (leClass4_refl _)))
 
-theorem clean_count (h : Estimates (pricing W) A J)
+theorem clean_count (h : Estimates σ (pricing W) A J)
     (hcheap : (cheap f A J).card ≤ basicFee W) (hfixed : staticPrices D f)
     {e : Reserve} {E : Finset Poly4} (r : Reserved D f e E)
     (past : Continuation D f e E) (hc : checks W e) :
-    A.card ≤ cost W e + ∑ p ∈ E, (locus A J p).card := by
+    σ.bill A ≤ cost W e + ∑ p ∈ E, σ.bill (locus A J p) := by
   have hlt := rest_bound D f h r hc.1
   have hfx := fixed_bound D f hfixed r
   have hhv := late_count D f h r past hc
   have hshare := fee_mono (r := (pricing W).early (firstCap W e)) (fun _ => le_rfl)
     (allocation_bound D f r)
   rw [fee_total] at hshare
-  have hpart := partition_card D f
+  have hpart := partition_card D f σ
   unfold cost
   unfold loci at hpart hfx
   omega
 
-theorem clean_slope (h : Estimates (pricing W) A J)
+theorem clean_slope (h : Estimates σ (pricing W) A J)
     (hcheap : (cheap f A J).card ≤ basicFee W) (hfixed : staticPrices D f)
     {e : Reserve} {E : Finset Poly4} (r : Reserved D f e E) (hc : slopeChecks W e) :
-    A.card ≤ slopeCost W e + ∑ p ∈ E, (locus A J p).card := by
+    σ.bill A ≤ slopeCost W e + ∑ p ∈ E, σ.bill (locus A J p) := by
   have hlt := rest_bound D f h r hc.1
   have hfx := fixed_bound D f hfixed r
   have hhv := slope_count D f h r hc
   have hshare := fee_mono (r := (pricing W).early (firstCap W e)) (fun _ => le_rfl)
     (allocation_bound D f r)
   rw [fee_total] at hshare
-  have hpart := partition_card D f
+  have hpart := partition_card D f σ
   unfold slopeCost
   unfold loci at hpart hfx
   omega
