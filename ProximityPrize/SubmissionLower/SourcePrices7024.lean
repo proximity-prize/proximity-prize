@@ -42,8 +42,8 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+theorem source_prices {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -62,7 +62,7 @@ theorem source_prices {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
   set u0 := base W
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134818 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 135022 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)

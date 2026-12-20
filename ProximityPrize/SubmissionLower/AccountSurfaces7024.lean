@@ -60,7 +60,7 @@ open scoped Classical
 noncomputable section
 
 /-- Contribution of one residual surface, before multiplying by its length. -/
-def surfaceCost (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 : ℕ) (S : Ideal Poly4) : ℚ :=
+def rawCost (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 : ℕ) (S : Ideal Poly4) : ℚ :=
   let L0 : Cap4 := pairL0 xbar.1 ybar.1 C0
   let R0 : Class4 := (C0, B0)
   let R1 : Class4 := (C1, 25000)
@@ -74,6 +74,47 @@ def surfaceCost (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : C
   let A1hat : Class4 := pairA1hat C1 B1 g1
   let beta0 : ℚ := max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ))
   let beta1 : ℚ := max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))
+  let K : ℕ := Kcost1 T7014 k L0
+  mixedDeg4 ![J0Class4, A0, unitClass4, unitClass4] S {0, 1} +
+  mixedDeg4 ![UClass4, A0, unitClass4, unitClass4] S {0, 1} +
+  ((Dcl.2 : ℚ) * mixedDeg4 ![UClass4, A0, unitClass4, unitClass4] S {0, 1} +
+    ((Dcl.1.1 - Dcl.1.2.1 : ℕ) : ℚ) * mixedDeg4 ![Y0Class4, A0, unitClass4, unitClass4] S {0, 1} +
+    ((Dcl.1.2.2.2 - 2 * Dcl.1.2.2.1 : ℕ) : ℚ) * mixedDeg4 ![Z0Class4, A0, unitClass4, unitClass4] S {0, 1} +
+    ((Dcl.1.2.2.2 - Dcl.1.2.1 : ℕ) : ℚ) * mixedDeg4 ![J0Class4, A0, unitClass4, unitClass4] S {0, 1} +
+    ((Dcl.1.2.1 + Dcl.1.2.2.1 - Dcl.1.2.2.2 : ℕ) : ℚ) * mixedDeg4 ![K0Class4, A0, unitClass4, unitClass4] S {0, 1}) / (r0 : ℚ) +
+  (1 / 10000 : ℚ) * (
+    ((N.1 - N.2.1 : ℕ) : ℚ) * (mixedDeg4 ![Y0Class4, R1, unitClass4, unitClass4] S {0, 1} / (r1 : ℚ) +
+      ((B1 / r1 * p7000 : ℕ) : ℚ) * mixedDeg4 ![Y0Class4, UClass4, unitClass4, unitClass4] S {0, 1}) +
+    ((N.2.2.2 - 2 * N.2.2.1 : ℕ) : ℚ) * (mixedDeg4 ![Z0Class4, R1, unitClass4, unitClass4] S {0, 1} / (r1 : ℚ) +
+      ((B1 / r1 * p7000 : ℕ) : ℚ) * mixedDeg4 ![Z0Class4, UClass4, unitClass4, unitClass4] S {0, 1}) +
+    ((N.2.2.2 - N.2.1 : ℕ) : ℚ) * (mixedDeg4 ![J0Class4, R1, unitClass4, unitClass4] S {0, 1} / (r1 : ℚ) +
+      ((B1 / r1 * p7000 : ℕ) : ℚ) * mixedDeg4 ![J0Class4, UClass4, unitClass4, unitClass4] S {0, 1}) +
+    ((N.2.1 + N.2.2.1 - N.2.2.2 : ℕ) : ℚ) * (mixedDeg4 ![K0Class4, R1, unitClass4, unitClass4] S {0, 1} / (r1 : ℚ) +
+      ((B1 / r1 * p7000 : ℕ) : ℚ) * mixedDeg4 ![K0Class4, UClass4, unitClass4, unitClass4] S {0, 1})) +
+  ((K : ℚ) / 10000) * (
+    beta0 * (((L0.1 - L0.2.1 : ℕ) : ℚ) * mixedDeg4 ![Y0Class4, R0, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.2.2 - 2 * L0.2.2.1 : ℕ) : ℚ) * mixedDeg4 ![Z0Class4, R0, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.2.2 - L0.2.1 : ℕ) : ℚ) * mixedDeg4 ![J0Class4, R0, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.1 + L0.2.2.1 - L0.2.2.2 : ℕ) : ℚ) * mixedDeg4 ![K0Class4, R0, unitClass4, unitClass4] S {0, 1}) +
+    beta1 * (((L0.1 - L0.2.1 : ℕ) : ℚ) * mixedDeg4 ![Y0Class4, R1, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.2.2 - 2 * L0.2.2.1 : ℕ) : ℚ) * mixedDeg4 ![Z0Class4, R1, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.2.2 - L0.2.1 : ℕ) : ℚ) * mixedDeg4 ![J0Class4, R1, unitClass4, unitClass4] S {0, 1} +
+      ((L0.2.1 + L0.2.2.1 - L0.2.2.2 : ℕ) : ℚ) * mixedDeg4 ![K0Class4, R1, unitClass4, unitClass4] S {0, 1}))
+
+def surfaceCost (k : ℕ) (xbar ybar : Class4) (C0 : Cap4) (B0 g0 : ℕ) (C1 : Cap4) (B1 g1 : ℕ) (S : Ideal Poly4) : ℚ :=
+  let L0 : Cap4 := pairL0 xbar.1 ybar.1 C0
+  let R0 : Class4 := (C0, B0)
+  let R1 : Class4 := (C1, 25000)
+  let A0 : Class4 := (C0, B0 * (p7000 + 1))
+  let a1 : Class4 := (C0, B0 + (B0 - 1) * p7000)
+  let A1 : Class4 := (C1, 25000 + B1 * p7000)
+  let r0 : ℕ := g0 + 1
+  let r1 : ℕ := g1 + 1
+  let Dcl : Class4 := pairDcl C0 B0 g0 C1 B1
+  let N : Cap4 := pairN k xbar.1 ybar.1 C0 B0 g0 C1 B1
+  let A1hat : Class4 := pairA1hat C1 B1 g1
+  let beta0 : ℚ := max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ))
+  let beta1 : ℚ := (max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ)) + 12)
   let K : ℕ := Kcost1 T7014 k L0
   mixedDeg4 ![J0Class4, A0, unitClass4, unitClass4] S {0, 1} +
   mixedDeg4 ![UClass4, A0, unitClass4, unitClass4] S {0, 1} +
@@ -125,7 +166,7 @@ lemma sum_surfaceCost {ι : Type*} (T : Finset ι) (idx : ι → Ideal Poly4)
   have hDcl_ch : Chamber4 Dcl.1 := chamber4_max (chamber4_scale hC0 r0) hC1
   have hN_ch : Chamber4 N := chamber4_env4 _ _ _ _
   let beta0 : ℚ := max (1 : ℚ) (((2 * B0 : ℚ) - 2) / (g0 : ℚ))
-  let beta1 : ℚ := max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))
+  let beta1 : ℚ := (max (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ)) + 12)
   let K : ℕ := Kcost1 T7014 k L0
   have hres_card : (∑ a ∈ T, surfaceCost k xbar ybar C0 B0 g0 C1 B1 g1 (idx a)) ≤
       (I4 x y J0Class4 A0 : ℚ) + (I4 x y UClass4 A0 : ℚ) +
@@ -160,7 +201,7 @@ lemma sum_surfaceCost {ι : Type*} (T : Finset ι) (idx : ι → Ideal Poly4)
     have hA1J := I4_A1hat_decomp x y J0Class4 C1 B1 g1
     have hA1K := I4_A1hat_decomp x y K0Class4 C1 B1 g1
     have hbeta0_nn : 0 ≤ beta0 := le_trans (by norm_num) (le_max_left _ _)
-    have hbeta1_nn : 0 ≤ beta1 := le_trans (by norm_num) (le_max_left _ _)
+    have hbeta1_nn : 0 ≤ beta1 := by unfold beta1;linarith [le_max_left (1 : ℚ) (((2 * B1 : ℚ) - 2) / (g1 : ℚ))]
     have hr0_pos : (0 : ℚ) < (r0 : ℚ) := by positivity
     have hr1_pos : (0 : ℚ) < (r1 : ℚ) := by positivity
     have htermD : ((Dcl.2 : ℚ) * ∑ S ∈ T, mixedDeg4 ![UClass4, A0, unitClass4, unitClass4] (idx S) {0, 1} +

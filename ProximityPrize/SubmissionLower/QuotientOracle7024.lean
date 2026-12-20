@@ -56,8 +56,22 @@ private theorem bank_hi (x : Class4) {W : WindowCert} (h : 2600 < W.hi) :
   unfold tier wideCase Koala7000.Anchor25QCert.tierBankHi
   split_ifs <;> rfl
 
-theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+open Koala7000.Anchor25QCert (Ceiling Quote)
+
+/-- Any certified ceiling may be used for the given terminal divisor. -/
+def Menu {W : WindowCert} {A : Finset K} {J : Marks}
+    (D : Donors W A J) (m : ℕ) : Prop :=
+  ∀ p, Terminal D p → ∀ cap : Ceiling,
+    Quote (decide (2600 < W.hi)) m (exactClass4 p).1.1 (exactClass4 p).1.2.2.2
+      (exactClass4 p).1.2.2.1 cap →
+    ∃ (Vs : Finset Poly4) (U V : Poly4),
+      Vs.card ≤ (if bonus (exactClass4 p) 5 then 2 else 0) ∧
+      (∀ q ∈ Vs, q ≠ 0 ∧ HasCap4 q (((exactClass4 p).1.1,0,0,0),(exactClass4 p).2)) ∧
+      ¬p ∣ U*V ∧ HasCap4 U (bankCap cap) ∧ HasCap4 V (exactClass4 p) ∧
+      ∀ γ ∈ A, p ∈ J γ → (∃ q ∈ Vs, q ∈ J γ) ∨ U*V ∈ J γ
+
+theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3322)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -68,10 +82,10 @@ theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1
         (r.S * T7000 + M.overhead.toNat * (r.D + r.w)))
     {A : Finset K} (hA : A ⊆ Γ)
     (D : Donors W A (fun γ => pointKer4 (jetPoint M F γ)))
-    (hG8 : D.G 8 = sourceToPoly4 (P1 8)) (hG9 : D.G 9 = sourceToPoly4 (P1 9)) : Oracle D := by
+    (hG8 : D.G 8 = sourceToPoly4 (P1 8)) (hG9 : D.G 9 = sourceToPoly4 (P1 9)) : Oracle D ∧ Menu D M.overhead.toNat := by
   classical
-  constructor
-  · intro p hp
+  have menu : Menu D M.overhead.toNat := by
+    intro p hp cap qc
     have h8 := hp.div8
     have h9 := hp.div9
     rw [hG8] at h8
@@ -83,25 +97,50 @@ theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1
         (Nat.add_le_add_left (Nat.mul_le_mul_right _ hW_hi) _) _)
     obtain ⟨ha,hband⟩ := anchor_info D
     rcases hband with ⟨hlo',hd,hw,hu,hm⟩ | ⟨hhi',hgt,hd,hw,hu,hm⟩
-    · obtain ⟨G,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
-        terminal_partner_lo cov M F hlo (by omega) (hP1_ne 8) (hP1_amb 8)
-          (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9
-      subst G
-      refine ⟨∅,U,V, Nat.zero_le _, fun q hq => False.elim (Finset.notMem_empty _ hq),
-        hn,?_,hV,?_⟩
-      · exact hasCap4_mono (bank_lo (exactClass4 p) hlo') hU
-      · intro γ hγ hmem
-        exact Or.inr (RingHom.mem_ker.mpr (hv γ (hA hγ) (RingHom.mem_ker.mp hmem)))
-    · obtain ⟨Vs,G,hc,hvals,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
-        terminal_partner_hi cov M F (by omega) hhi (hP1_ne 8) (hP1_amb 8)
-          (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9
+    · rw [decide_eq_false (not_lt.mpr hlo')] at qc
+      obtain ⟨Vs,G,hc,hvals,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
+        terminal_partner_lo M F hlo (by omega) (hP1_ne 8) (hP1_amb 8)
+          (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9 qc
       subst G
       refine ⟨Vs,U,V,hc,hvals,hn,?_,hV,?_⟩
-      · rw [bank_hi _ hgt]; exact hU
+      · exact hU
       · intro γ hγ hmem
         rcases hv γ (hA hγ) (RingHom.mem_ker.mp hmem) with ⟨q,hq,hv⟩ | hv
         · exact Or.inl ⟨q,hq,RingHom.mem_ker.mpr hv⟩
         · exact Or.inr (RingHom.mem_ker.mpr hv)
+    · rw [decide_eq_true hgt] at qc
+      obtain ⟨Vs,G,hc,hvals,hn,⟨U,V,he,hU,hV⟩,hv⟩ :=
+        terminal_partner_hi M F (by omega) hhi (hP1_ne 8) (hP1_amb 8)
+          (hP1_ne 9) (hP1_amb 9) hd hw hu ha (hW.trans hm) hp.ne hp.can hp.u hp.a h8 h9 qc
+      subst G
+      refine ⟨Vs,U,V,hc,hvals,hn,?_,hV,?_⟩
+      · exact hU
+      · intro γ hγ hmem
+        rcases hv γ (hA hγ) (RingHom.mem_ker.mp hmem) with ⟨q,hq,hv⟩ | hv
+        · exact Or.inl ⟨q,hq,RingHom.mem_ker.mpr hv⟩
+        · exact Or.inr (RingHom.mem_ker.mpr hv)
+  refine ⟨⟨?_,?_⟩,menu⟩
+  · intro p hp hn
+    have reg : ¬((exactClass4 p).1.2.2.1 = 1 ∧
+        ((exactClass4 p).1.2.2.2 = 2 ∧ (exactClass4 p).1.1 ≤ 11 ∨
+         (exactClass4 p).1.2.2.2 = 3 ∧ 5 ≤ (exactClass4 p).1.1 ∧ (exactClass4 p).1.1 ≤ 11)) := by
+      unfold exceptional bonus wideCase at hn
+      omega
+    obtain ⟨_,hband⟩ := anchor_info D
+    rcases hband with ⟨ha,_⟩ | ⟨ha,hb,_⟩
+    · have qi := Koala7000.Anchor25QCert.regular cov (hi := false) (m := M.overhead.toNat)
+        (by change 391 ≤ _; omega) (by change _ ≤ 2600; omega) reg
+      obtain ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩ :=
+        menu p hp (Koala7000.Anchor25QCert.tierBankLo (exactClass4 p).1.1 (exactClass4 p).1.2.2.2 (exactClass4 p).1.2.2.1)
+          (by rw [decide_eq_false (not_lt.mpr ha)]; exact qi)
+      exact ⟨Vs,U,V,hc,hvals,huv,hasCap4_mono (bank_lo (exactClass4 p) ha) hU,hV,hvan⟩
+    · have qi := Koala7000.Anchor25QCert.regular cov (hi := true) (m := M.overhead.toNat)
+        (by change 2601 ≤ _; omega) (by change _ ≤ 3322; omega) reg
+      obtain ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩ :=
+        menu p hp (Koala7000.Anchor25QCert.tierBankHi (exactClass4 p).1.1 (exactClass4 p).1.2.2.2 (exactClass4 p).1.2.2.1)
+          (by rw [decide_eq_true hb]; exact qi)
+      rw [bank_hi _ hb]
+      exact ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩
   · intro q hn hcap
     rw [mul_comm 8]
     exact moving_value_count M F (by omega) Dpole hres (by unfold p7000; decide : 398 < p7000)

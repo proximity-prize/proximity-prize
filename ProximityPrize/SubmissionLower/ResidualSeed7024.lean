@@ -14,7 +14,7 @@ namespace Koala7024.Contact
 open Koala7000.IsolatedJet22J (BaseField Poly4 p7000)
 open Koala7000.Bezout3Cap (LengthAt4)
 open Koala7000.Cascade26A
-open Koala7000.StaticDiff (natCast_ne_zero_baseField zCoeff sum_zCoeff_eq isZFree_zCoeff IsProductZ)
+open Koala7000.StaticDiff (natCast_ne_zero_baseField zCoeff sum_zCoeff_eq isZFree_zCoeff IsProductZ IsZFree)
 open Koala7000.FloorBeforeFrob
 
 noncomputable section
@@ -57,12 +57,12 @@ private lemma stable_coeff {S : Ideal Poly4} (h : ∀ f ∈ S, hasseZ4 1 f ∈ S
       simpa only [add_sub_cancel_right] using S.sub_mem hf htail
     · exact hpos i hi he
 
-/-- The generic seed direction cannot be tangent to a non-product component.
-Otherwise the equations lie in the extension of the contracted prime, and
-minimality forces that extension to be the component. -/
-lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
-    (hmin : (Ideal.span {p, hasseZ4 1 p}).IsMinimalPrime S)
-    (hdeg : p.degreeOf 3 < p7000) : ∃ f ∈ S, hasseZ4 1 f ∉ S := by
+/-- The generic seed direction cannot be tangent to a non-product component
+defined by any pair of equations of seed degree below the characteristic. -/
+lemma seed_transverse_pair {S : Ideal Poly4} {p q : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, q}).IsMinimalPrime S)
+    (hp_deg : p.degreeOf 3 < p7000) (hq_deg : q.degreeOf 3 < p7000) :
+    ∃ f ∈ S, hasseZ4 1 f ∉ S := by
   classical
   by_contra! h
   let Ijet := S.comap emb34
@@ -109,18 +109,27 @@ lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
     have := Ideal.mem_map_of_mem emb34 hin
     rwa [emb34_proj43_of_isZFree (isZFree_zCoeff i f)] at this
   have hp : p ∈ S := hmin.le (Ideal.subset_span (by simp))
-  have hpair : Ideal.span {p, hasseZ4 1 p} ≤ J := by
+  have hq : q ∈ S := hmin.le (Ideal.subset_span (by simp))
+  have hpair : Ideal.span {p, q} ≤ J := by
     rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
-    exact ⟨hmem p hp hdeg, hmem _ (h p hp) ((degree_first_hasse p).trans_lt
-      ((Nat.sub_le _ _).trans_lt hdeg))⟩
+    exact ⟨hmem p hp hp_deg, hmem q hq hq_deg⟩
   have hS_eq_J : S = J := le_antisymm (hmin.2 ⟨hJ_prime,hpair⟩ hJ_le_S) hJ_le_S
   apply hS.notProd
   unfold IsProductZ
   apply le_antisymm
   · rw [hS_eq_J, Ideal.map_le_iff_le_comap]
-    intro q hq
-    exact Ideal.subset_span ⟨Ideal.mem_map_of_mem emb34 hq, isZFree_emb34 q⟩
+    intro r hr
+    exact Ideal.subset_span ⟨Ideal.mem_map_of_mem emb34 hr, isZFree_emb34 r⟩
   · exact Ideal.span_le.mpr fun f hf => hf.1
+
+/-- The generic seed direction cannot be tangent to a non-product component.
+Otherwise the equations lie in the extension of the contracted prime, and
+minimality forces that extension to be the component. -/
+lemma seed_transverse {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, hasseZ4 1 p}).IsMinimalPrime S)
+    (hdeg : p.degreeOf 3 < p7000) : ∃ f ∈ S, hasseZ4 1 f ∉ S :=
+  seed_transverse_pair hS hmin hdeg ((degree_first_hasse p).trans_lt
+    ((Nat.sub_le _ _).trans_lt hdeg))
 
 lemma hasse_first (i : ℕ) (f : Poly4) :
     hasseZ4 i (hasseZ4 1 f) = (i+1).choose i • hasseZ4 (i+1) f := by
@@ -128,6 +137,15 @@ lemma hasse_first (i : ℕ) (f : Poly4) :
   simp only [LinearMap.comp_apply, LinearMap.smul_apply] at he
   simp only [hasseZ4, LinearMap.comp_apply, AlgEquiv.toLinearMap_apply,
     LinearMap.coe_restrictScalars, AlgEquiv.apply_symm_apply, he, map_nsmul]
+
+lemma hasseZ4_succ_of_degreeOf_zero {p : Poly4} (hpZ : p.degreeOf 3 = 0) (i : ℕ) :
+    hasseZ4 (i + 1) p = 0 := by
+  have hZ : IsZFree p := fun m hm => by
+    have hle := Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 3) hm
+    rw [← MvPolynomial.degreeOf_eq_sup] at hle
+    omega
+  rw [← emb34_proj43_of_isZFree hZ, hasseZ4_emb34]
+  simp
 
 /-- A common string of vanishing seed derivatives of orders zero through
 `r` contributes at least `r` to the intersection length of `(p, p_z)`. -/
@@ -141,6 +159,24 @@ theorem length_seed {S : Ideal Poly4} {p : Poly4} (hS : IsResidualSurf S)
   intro i hi
   rw [hasse_first, nsmul_eq_mul]
   exact S.mul_mem_left _ (hr (i+1) hi)
+
+/-- For a `z`-free first equation `p` and a second equation `q` whose seed
+derivatives of orders `< r` vanish along a residual surface `S`, the
+intersection length of `(p, q)` at `S` is at least `r`. -/
+theorem length_zfree_pair {S : Ideal Poly4} {p q : Poly4} (hS : IsResidualSurf S)
+    (hmin : (Ideal.span {p, q}).IsMinimalPrime S)
+    (hpZ : p.degreeOf 3 = 0) (hq_deg : q.degreeOf 3 < p7000)
+    (r : ℕ) (hr : ∀ i < r, hasseZ4 i q ∈ S) :
+    (r : ℕ∞) ≤ LengthAt4 (Ideal.span {p, q}) S hmin.isPrime := by
+  have hp_lt : p.degreeOf 3 < p7000 := by rw [hpZ]; unfold p7000; omega
+  obtain ⟨f, hf, hf'⟩ := seed_transverse_pair hS hmin hp_lt hq_deg
+  refine length_of_contact hasseZ4 hasseZ4_zero hasseZ4_mul hmin.isPrime hf hf'
+    (hasseZ4_pow_mod f) r ?_ hr
+  rintro (_ | i) _
+  · rw [hasseZ4_zero]
+    exact hmin.le (Ideal.subset_span (by simp))
+  · rw [hasseZ4_succ_of_degreeOf_zero hpZ]
+    exact S.zero_mem
 
 end
 end Koala7024.Contact

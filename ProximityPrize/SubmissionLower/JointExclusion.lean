@@ -25,7 +25,7 @@ structure CommonPair70 (F G : GenericRow) where
   fixed_kind : ∀ f ∈ fixed, Irreducible f ∧ 0 < jetTotal f ∧ seedDegree f = 0
   moving_kind : ∀ f ∈ moving, Irreducible f ∧ 0 < jetTotal f ∧
     0 < seedDegree f ∧ f.degreeOf (some 2) = 0
-  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 74
+  fixed_total : jetTotal (∏ f ∈ fixed, f) ≤ 77
   fixed_index : jetIndex (∏ f ∈ fixed, f) ≤ 21
   moving_total : jetTotal (∏ f ∈ moving, f) ≤ 7
   moving_index : jetIndex (∏ f ∈ moving, f) ≤ 2
@@ -60,7 +60,7 @@ theorem factor_pair70
     (F G : GenericRow) (hF : F ≠ 0) (hG : G ≠ 0)
     (hFCap : Caps27 firstBox F) (hGCap : Caps27 secondBox G)
     (hfixed : ∀ A, FactorsFor false A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
-      jetTotal (factorProduct A) ≤ 74 ∧ jetIndex (factorProduct A) ≤ 21)
+      jetTotal (factorProduct A) ≤ 77 ∧ jetIndex (factorProduct A) ≤ 21)
     (hmoving : ∀ A, FactorsFor true A → (∀ f ∈ A, f ∣ F ∧ f ∣ G) →
       jetTotal (factorProduct A) ≤ 7 ∧ jetIndex (factorProduct A) ≤ 2 ∧
       seedDegree (factorProduct A) ≤ 45 ∧
@@ -281,7 +281,7 @@ structure Profile where
   rank : ℕ
   positive : 0 < 3*height
   top : (3*height)*54156843732223125 < rank
-  fixB : 48243*(19101*21445461275685) < rank*75
+  fixB : 48243*(19101*21445461275685) < rank*78
   fixJ : 48243*(19101*6053692758425) < rank*22
   moveB : (3*height)*(19101*21445461275685) < rank*8
   moveJ : (3*height)*(19101*6053692758425) < rank*3

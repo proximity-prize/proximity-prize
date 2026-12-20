@@ -42,24 +42,24 @@ private theorem same_scalar_label_reserve {u deleted} {M : AnchorModel u deleted
 
 theorem from_direction {u : Words} {D : Finset I} (F : Koala7000Direction.Direction u D)
     (Γ : Finset K) (bad : ∀ γ ∈ Γ, ∃ m : BadMark u γ, Disjoint m.support D) :
-    Γ.card ≤ 74406399678781 ∨
-      ∃ book : Finset K, book ⊆ Γ ∧ book.card ≤ 74406399678781 ∧
+    Γ.card ≤ 74819756727171 ∨
+      ∃ book : Finset K, book ⊆ Γ ∧ book.card ≤ 74819756727171 ∧
       ∃ M : AnchorModel u D, Nonempty (AnchoredFamily M (Γ \ book)) ∧
         ∀ w : ℕ, (w : ℤ) ≤ M.overhead →
-          book.card ≤ 2130706433 * ((34921 - w) / 2) + 34921 + 262144 + 1 := by
+          book.card ≤ 2130706433 * ((35115 - w) / 2) + 35115 + 262144 + 1 := by
   classical
-  by_cases hsmall : Γ.card ≤ 74406399678781
+  by_cases hsmall : Γ.card ≤ 74819756727171
   · exact Or.inl hsmall
   right
   have height := F.height
-  change F.U.natDegree + F.s + D.card ≤ 34921 at height
+  change F.U.natDegree + F.s + D.card ≤ 35115 at height
   let book := excluded F Γ
   have hbook : book ⊆ Γ := Finset.filter_subset _ _
   have hc := excluded_card_le F Γ
   change book.card ≤ (2130706433+1)*F.s+F.U.natDegree+262144+1 at hc
-  have hs0 : F.s ≤ 34921 := by omega
+  have hs0 : F.s ≤ 35115 := by omega
   have hp := Nat.mul_le_mul_left 2130706433 hs0
-  have hbudget : book.card + 1 ≤ 74406399678781 := by omega
+  have hbudget : book.card + 1 ≤ 74819756727171 := by omega
   let Δ := Γ \ book
   have hbig : 1 < Δ.card := by
     have hpart := Finset.card_sdiff_add_card_eq_card hbook
@@ -88,8 +88,8 @@ theorem from_direction {u : Words} {D : Finset I} (F : Koala7000Direction.Direct
     rw [← hs] at hc height
     have hm := M.height_bound
     change (w : ℤ) ≤ (M.E.natDegree : ℤ) - M.factor.natDegree - amplitudeDegree M.A₀ M.A₁ at hw
-    change M.E.natDegree + amplitudeDegree M.A₀ M.A₁ ≤ 34921 at hm
-    have ha : amplitudeDegree M.A₀ M.A₁ ≤ (34921-w)/2 := by omega
+    change M.E.natDegree + amplitudeDegree M.A₀ M.A₁ ≤ 35115 at hm
+    have ha : amplitudeDegree M.A₀ M.A₁ ≤ (35115-w)/2 := by omega
     have hpw := Nat.mul_le_mul_left 2130706433 ha
     omega
 end

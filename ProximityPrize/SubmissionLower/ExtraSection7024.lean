@@ -61,7 +61,7 @@ open scoped Classical
 noncomputable section
 
 /-! Points at which the seed contact order jumps are counted by a separate
-proper cut of cap Q. There is no Frobenius multiplier in this cut. -/
+proper cut of cap `ybar`. There is no Frobenius multiplier in this cut. -/
 
 def extraGuards (k : ℕ) (Q : Class4) : Bool :=
   let L0 := scaleCap4 3 Q.1
@@ -78,39 +78,81 @@ def excessDegree (S : Ideal Poly4) (Q : Class4) : ℚ :=
   mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} +
   12 * mixedDeg4 ![(scaleCap4 3 Q.1, 0), Q, unitClass4, unitClass4] S {0, 1}
 
-lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
-    0 ≤ excessDegree S Q :=
+def extraGuardsAsym (k : ℕ) (xbar ybar : Class4) : Bool :=
+  let L0 := addCap4 xbar.1 (scaleCap4 2 ybar.1)
+  decide (1 ≤ L0.1) && decide (1000 * lamMode1 T7014 k L0 < 129 * p7000) &&
+    decide (Kcost1 T7014 k L0 ≤ 120000) && decide (M4 xbar.1 ybar.1 ybar.1 < (p7000 : ℤ))
+
+def extraCostAsym (k : ℕ) (x y xbar ybar : Class4) : ℤ :=
+  I4 x y J0Class4 J0Class4 + I4 x y J0Class4 Y0Class4 +
+    (p7000 : ℤ) * I4 x y J0Class4 UClass4 + (Cstat k : ℤ) * I4 x y UClass4 (xbar.1, 0) +
+    I4 x y J0Class4 ybar + I4 x y UClass4 ybar +
+    12 * I4 x y (addCap4 xbar.1 (scaleCap4 2 ybar.1), 0) ybar
+
+def excessDegreeAsym (S : Ideal Poly4) (xbar ybar : Class4) : ℚ :=
+  mixedDeg4 ![J0Class4, ybar, unitClass4, unitClass4] S {0, 1} +
+  mixedDeg4 ![UClass4, ybar, unitClass4, unitClass4] S {0, 1} +
+  12 * mixedDeg4 ![(addCap4 xbar.1 (scaleCap4 2 ybar.1), 0), ybar, unitClass4, unitClass4] S {0, 1}
+
+lemma addCap4_scale2_self (c : Cap4) : addCap4 c (scaleCap4 2 c) = scaleCap4 3 c := by
+  rcases c with ⟨d, t, u, w⟩
+  unfold addCap4 scaleCap4
+  simp only [Prod.mk.injEq]
+  omega
+
+lemma extraGuardsAsym_self (k : ℕ) (Q : Class4) : extraGuardsAsym k Q Q = extraGuards k Q := by
+  unfold extraGuardsAsym extraGuards
+  rw [addCap4_scale2_self]
+
+lemma extraCostAsym_self (k : ℕ) (x y Q : Class4) :
+    extraCostAsym k x y Q Q = extraCost k x y Q Q := by
+  unfold extraCostAsym extraCost
+  rw [addCap4_scale2_self]
+
+lemma excessDegreeAsym_self (S : Ideal Poly4) (Q : Class4) :
+    excessDegreeAsym S Q Q = excessDegree S Q := by
+  unfold excessDegreeAsym excessDegree
+  rw [addCap4_scale2_self]
+
+lemma excessDegreeAsym_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (xbar ybar : Class4) :
+    0 ≤ excessDegreeAsym S xbar ybar :=
   add_nonneg (add_nonneg (mixedDeg4_nonneg _ S {0,1} (by simpa using hdim))
     (mixedDeg4_nonneg _ S {0,1} (by simpa using hdim)))
     (mul_nonneg (by norm_num) (mixedDeg4_nonneg _ S {0,1} (by simpa using hdim)))
 
-/-- Bound one additional proper section on a residual surface. Its equation
-avoids all minimal components through the marked points being counted. -/
-lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+lemma excessDegree_nonneg {S : Ideal Poly4} (hdim : DimLE4 S 2) (Q : Class4) :
+    0 ≤ excessDegree S Q := by
+  rw [← excessDegreeAsym_self]
+  exact excessDegreeAsym_nonneg hdim Q Q
+
+/-- Bound one additional proper section of cap `ybar` on a residual surface of
+`(P1, P2)` with caps `(xbar, ybar)`. -/
+lemma extra_section_asym {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
-    {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
+    {xbar ybar : Class4} (hxbar : Chamber4 xbar.1) (hybar : Chamber4 ybar.1)
+    (hguard : extraGuardsAsym k xbar ybar = true)
     {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
-    (hP1_cap : HasCap4 P1 Q) (hP2_cap : HasCap4 P2 Q)
+    (hP1_cap : HasCap4 P1 xbar) (hP2_cap : HasCap4 P2 ybar)
     {S : Ideal Poly4} (hRes : IsResidualSurf S) (hpair : (Ideal.span {P1,P2}).IsMinimalPrime S)
-    (hgUA0 : mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    (hgUA0 : mixedDeg4 ![UClass4, ybar, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
     {B : Finset K} (hsub : B ⊆ Γ)
     (hΓS_onS : ∀ γ ∈ B, S ≤ pointKer4 (jetPoint M F γ))
-    {P3 : Poly4} (hA0_cap : HasCap4 P3 Q) (hF0_prop : P3 ∉ S)
+    {P3 : Poly4} (hA0_cap : HasCap4 P3 ybar) (hF0_prop : P3 ∉ S)
     (hvan : ∀ γ ∈ B, P3 ∈ pointKer4 (jetPoint M F γ))
     (hproper : ∀ γ ∈ B, ∀ R, (Ideal.span {P1,P2}).IsMinimalPrime R →
       R ≤ pointKer4 (jetPoint M F γ) → P3 ∉ R) :
-    (B.card : ℚ) ≤ excessDegree S Q := by
+    (B.card : ℚ) ≤ excessDegreeAsym S xbar ybar := by
   classical
   haveI := hRes.isPrime
   let kM := b7000 + M.overhead.toNat
-  let L0 := scaleCap4 3 Q.1
+  let L0 := addCap4 xbar.1 (scaleCap4 2 ybar.1)
   let K : ℕ := 120000
-  unfold extraGuards at hguard
+  unfold extraGuardsAsym at hguard
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hguard
   obtain ⟨⟨⟨hL0_pos, heps_k⟩, hK⟩, _⟩ := hguard
-  have hL0_ch : Chamber4 L0 := chamber4_scale hC0 3
+  have hL0_ch : Chamber4 L0 := chamber4_add hxbar (chamber4_scale hybar 2)
   have hK_le : Kcost1 T7014 kM L0 ≤ K := (Kcost1_mono_k hk heps_k).trans hK
   let isVert (R : Ideal Poly4) : Prop :=
     ∃ f : Polynomial BaseField, f ≠ 0 ∧ Polynomial.aeval (MvPolynomial.X 3) f ∈ R
@@ -136,11 +178,11 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
   let ConstYC := AllC.filter fun C => ¬ isVert C ∧ isConstY C
   let Curves := AllC.filter fun C => ¬ isVert C ∧ ¬ isConstY C
   have hA0_div : ∀ (gen : Class4) (hgen : Chamber4 gen.1) (Sub : Finset (Ideal Poly4)),
-      Sub ⊆ AllC → ∑ C ∈ Sub, curveDeg4 C gen ≤ mixedDeg4 ![gen, Q, unitClass4, unitClass4] S {0, 1} := fun gen hgen Sub hSub => by
-    let cs : Fin 4 → Class4 := ![gen, Q, unitClass4, unitClass4]
+      Sub ⊆ AllC → ∑ C ∈ Sub, curveDeg4 C gen ≤ mixedDeg4 ![gen, ybar, unitClass4, unitClass4] S {0, 1} := fun gen hgen Sub hSub => by
+    let cs : Fin 4 → Class4 := ![gen, ybar, unitClass4, unitClass4]
     have hcov_c : CoversCoords4 cs := coversCoords4_of_unit (i := 2) (by simp [cs, leClass4, leCap4])
     have hch_c : ∀ i, Chamber4 (cs i).1 := fun i => by
-      fin_cases i <;> first | exact hgen | exact hC0 | exact chamber4_unit
+      fin_cases i <;> first | exact hgen | exact hybar | exact chamber4_unit
     have hdiv := divisorBound4_poly4 hcov_c S {0} 1 hRes.isPrime (by decide) (by simpa using hRes.dim2)
       (P3) (by simpa [cs] using hA0_cap) hF0_prop Sub id (fun _ => 1) (Set.injOn_id _)
       (fun C hC => ⟨hAllC_min C (hSub hC), one_le_lengthAt4 (hAllC_min C (hSub hC))⟩)
@@ -152,7 +194,7 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     dsimp only [id] at hdiv
     rw [hsum_eq] at hdiv
     simpa [cs, show insert (1 : Fin 4) ({0} : Finset (Fin 4)) = {0, 1} by decide] using hdiv
-  have hVertC_le : ∑ C ∈ VertC, ((Γ_onC C).card : ℚ) ≤ mixedDeg4 ![J0Class4, Q, unitClass4, unitClass4] S {0, 1} := by
+  have hVertC_le : ∑ C ∈ VertC, ((Γ_onC C).card : ℚ) ≤ mixedDeg4 ![J0Class4, ybar, unitClass4, unitClass4] S {0, 1} := by
     refine (Finset.sum_le_sum fun C hC => ?_).trans (hA0_div J0Class4 chamber4_J0 VertC (Finset.filter_subset _ _))
     obtain ⟨hC_all, hCv⟩ := Finset.mem_filter.mp hC
     have hmin := hAllC_min C hC_all
@@ -189,7 +231,7 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
         rw [← hq, Polynomial.natDegree_X_sub_C] at hdg
         have := hmin_d q hqne h2; omega
     exact le_trans (by exact_mod_cast hcard1) (one_le_curveDeg4_J0_of_vertical hmin.isPrime hdim.1 hdim.2 hon0 hlin)
-  have hConstYC_le : ∑ C ∈ ConstYC, ((Γ_onC C).card : ℚ) ≤ mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} := by
+  have hConstYC_le : ∑ C ∈ ConstYC, ((Γ_onC C).card : ℚ) ≤ mixedDeg4 ![UClass4, ybar, unitClass4, unitClass4] S {0, 1} := by
     refine (Finset.sum_le_sum fun C hC => ?_).trans (hA0_div UClass4 chamber4_U ConstYC (Finset.filter_subset _ _))
     obtain ⟨hC_all, hCnv, hCcY⟩ := Finset.mem_filter.mp hC
     have hmin := hAllC_min C hC_all
@@ -230,15 +272,16 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
       fun f hf hm => hCnY ⟨f, hf, hm⟩
     have heps_kM : 1000 * lamMode1 T7014 kM L0 < 129 * p7000 :=
       lt_of_le_of_lt (Nat.mul_le_mul_left 1000 (lamMode1_mono_k hk)) heps_k
-
     have hmin3 := minimal_triple hP1_irr hndvd hCP (hAllC_dim _ hC_all).2
       (hSC (hpair.le (Ideal.subset_span (by simp))))
       (hSC (hpair.le (Ideal.subset_span (by simp))))
       (show P3 ∈ C from (hAllC_min C hC_all).le (Ideal.mem_sup_right (Ideal.subset_span rfl)))
       (fun R hR hRC => hproper γ0 hγ0_S R hR (hRC.trans hγ0_C))
     exact isolatedCurve22J_of_minimalPrime hL0_ch hL0_pos heps_kM hCP hdimC hdomZ hdomY hdegU
-      hC0 hC0 hC0 (by dsimp [L0,scaleCap4]; omega) (by dsimp [L0,scaleCap4]; omega)
-      (by dsimp [L0,scaleCap4]; omega) (by dsimp [L0,scaleCap4]; omega) hP1_cap hP2_cap hA0_cap hmin3
+      hxbar hybar hybar
+      (by dsimp [L0, addCap4, scaleCap4]; omega) (by dsimp [L0, addCap4, scaleCap4]; omega)
+      (by dsimp [L0, addCap4, scaleCap4]; omega) (by dsimp [L0, addCap4, scaleCap4]; omega)
+      hP1_cap hP2_cap hA0_cap hmin3
   have h22J_C : ∀ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤ ((K : ℚ) / 10000) * curveDeg4 C (L0, 0) := fun C hC => by
     have h1 := h22J M F hlo hhi L0 C (hCurves_22J C hC) (Γ_onC C)
       ((Finset.filter_subset _ _).trans hsub)
@@ -276,15 +319,17 @@ lemma extra_section {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
       linarith
     linarith
   have hCurves_le : ∑ C ∈ Curves, ((Γ_onC C).card : ℚ) ≤
-      12 * mixedDeg4 ![(L0,0), Q, unitClass4, unitClass4] S {0,1} := by
+      12 * mixedDeg4 ![(L0,0), ybar, unitClass4, unitClass4] S {0,1} := by
     refine (Finset.sum_le_sum h22J_C).trans ?_
     rw [← Finset.mul_sum, show (K : ℚ) / 10000 = 12 by norm_num [K]]
     exact mul_le_mul_of_nonneg_left (hA0_div (L0,0) hL0_ch Curves (Finset.filter_subset _ _))
       (by norm_num)
   exact hAllC_part.trans (add_le_add (add_le_add hVertC_le hConstYC_le) hCurves_le)
 
-lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+/-- Bound one additional proper section on a residual surface. Its equation
+avoids all minimal components through the marked points being counted. -/
+lemma extra_section {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
@@ -292,13 +337,34 @@ lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     (hP1_cap : HasCap4 P1 Q) (hP2_cap : HasCap4 P2 Q)
     {S : Ideal Poly4} (hRes : IsResidualSurf S) (hpair : (Ideal.span {P1,P2}).IsMinimalPrime S)
     (hgUA0 : mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
-    {D : ℕ → Poly4} {g : ℕ} (hcap : ∀ i < g, HasCap4 (D i) Q)
+    {B : Finset K} (hsub : B ⊆ Γ)
+    (hΓS_onS : ∀ γ ∈ B, S ≤ pointKer4 (jetPoint M F γ))
+    {P3 : Poly4} (hA0_cap : HasCap4 P3 Q) (hF0_prop : P3 ∉ S)
+    (hvan : ∀ γ ∈ B, P3 ∈ pointKer4 (jetPoint M F γ))
+    (hproper : ∀ γ ∈ B, ∀ R, (Ideal.span {P1,P2}).IsMinimalPrime R →
+      R ≤ pointKer4 (jetPoint M F γ) → P3 ∉ R) :
+    (B.card : ℚ) ≤ excessDegree S Q := by
+  rw [← excessDegreeAsym_self]
+  exact extra_section_asym M F hlo hhi h22J hk hC0 hC0 (by rwa [extraGuardsAsym_self])
+    hP1_irr hndvd hP1_cap hP2_cap hRes hpair hgUA0 hsub hΓS_onS hA0_cap hF0_prop hvan hproper
+
+lemma jump_count_asym {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
+    (h22J : IsolatedJet22JSpec7014)
+    {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
+    {xbar ybar : Class4} (hxbar : Chamber4 xbar.1) (hybar : Chamber4 ybar.1)
+    (hguard : extraGuardsAsym k xbar ybar = true)
+    {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
+    (hP1_cap : HasCap4 P1 xbar) (hP2_cap : HasCap4 P2 ybar)
+    {S : Ideal Poly4} (hRes : IsResidualSurf S) (hpair : (Ideal.span {P1,P2}).IsMinimalPrime S)
+    (hgUA0 : mixedDeg4 ![UClass4, ybar, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    {D : ℕ → Poly4} {g : ℕ} (hcap : ∀ i < g, HasCap4 (D i) ybar)
     {A : Finset K} (hsub : A ⊆ Γ)
     (hon : ∀ γ ∈ A, S ≤ pointKer4 (jetPoint M F γ))
     (hmax : ∀ γ ∈ A, ∀ R, (Ideal.span {P1,P2}).IsMinimalPrime R →
       R ≤ pointKer4 (jetPoint M F γ) → weight D g R ≤ weight D g S) :
     ((A.filter (fun γ => weight D g S < weight D g (pointKer4 (jetPoint M F γ)))).card : ℚ)
-      ≤ excessDegree S Q := by
+      ≤ excessDegreeAsym S xbar ybar := by
   classical
   let B := A.filter (fun γ => weight D g S < weight D g (pointKer4 (jetPoint M F γ)))
   by_cases hb : B.Nonempty
@@ -315,7 +381,7 @@ lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     have haA := (Finset.mem_filter.mp ha).1
     have hS : S ∈ T := Finset.mem_filter.mpr
       ⟨Ideal.mem_minimalPrimesFinset.mpr hpair,a,haA,hon a haA⟩
-    refine extra_section M F hlo hhi h22J hk hC0 hguard hP1_irr hndvd hP1_cap hP2_cap
+    refine extra_section_asym M F hlo hhi h22J hk hxbar hybar hguard hP1_irr hndvd hP1_cap hP2_cap
       hRes hpair hgUA0 ((Finset.filter_subset _ _).trans hsub)
       (fun γ hγ => hon γ (Finset.mem_filter.mp hγ).1) hP3 (havoid S hS) ?_ ?_
     · intro γ hγ
@@ -325,7 +391,27 @@ lemma jump_count {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
         ⟨Ideal.mem_minimalPrimesFinset.mpr hR,γ,(Finset.mem_filter.mp hγ).1,hRγ⟩)
   · change (B.card : ℚ) ≤ _
     rw [Finset.not_nonempty_iff_eq_empty.mp hb, Finset.card_empty, Nat.cast_zero]
-    exact excessDegree_nonneg hRes.dim2 Q
+    exact excessDegreeAsym_nonneg hRes.dim2 xbar ybar
+
+lemma jump_count {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
+    (h22J : IsolatedJet22JSpec7014)
+    {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
+    {Q : Class4} (hC0 : Chamber4 Q.1) (hguard : extraGuards k Q = true)
+    {P1 P2 : Poly4} (hP1_irr : Irreducible P1) (hndvd : ¬ (P1 ∣ P2))
+    (hP1_cap : HasCap4 P1 Q) (hP2_cap : HasCap4 P2 Q)
+    {S : Ideal Poly4} (hRes : IsResidualSurf S) (hpair : (Ideal.span {P1,P2}).IsMinimalPrime S)
+    (hgUA0 : mixedDeg4 ![UClass4, Q, unitClass4, unitClass4] S {0, 1} < (p7000 : ℚ))
+    {D : ℕ → Poly4} {g : ℕ} (hcap : ∀ i < g, HasCap4 (D i) Q)
+    {A : Finset K} (hsub : A ⊆ Γ)
+    (hon : ∀ γ ∈ A, S ≤ pointKer4 (jetPoint M F γ))
+    (hmax : ∀ γ ∈ A, ∀ R, (Ideal.span {P1,P2}).IsMinimalPrime R →
+      R ≤ pointKer4 (jetPoint M F γ) → weight D g R ≤ weight D g S) :
+    ((A.filter (fun γ => weight D g S < weight D g (pointKer4 (jetPoint M F γ)))).card : ℚ)
+      ≤ excessDegree S Q := by
+  rw [← excessDegreeAsym_self]
+  exact jump_count_asym M F hlo hhi h22J hk hC0 hC0 (by rwa [extraGuardsAsym_self])
+    hP1_irr hndvd hP1_cap hP2_cap hRes hpair hgUA0 hcap hsub hon hmax
 
 end
 

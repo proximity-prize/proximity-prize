@@ -65,8 +65,8 @@ noncomputable section
 /-- The usual per-surface estimate remains valid under priority by contact
 length. On the isolated-curve step we replace the second equation to remove
 interference by components of lower priority. -/
-lemma incident_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
+lemma incident_bound {u del} (M : P1.ModelAt 35115 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3951)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x y xbar ybar : Class4}
@@ -82,7 +82,6 @@ lemma incident_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     {Γ_pair : Finset K} (hsub : Γ_pair ⊆ Γ)
     (hvanH0 : ∀ γ ∈ Γ_pair, ∀ r0 ≤ g0, ∀ r1 ≤ g0,
       MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
-    (hvanH1 : LastCut M F Γ_pair C1 B1 g1)
     {D : ℕ → Poly4} {g : ℕ} (hg : 1 ≤ g) (hD0 : D 0 = P2) (hDcap : ∀ i < g, HasCap4 (D i) ybar)
     (Surfs : Finset (Ideal Poly4))
     (hSurf_min : ∀ S ∈ Surfs, (Ideal.span {P1,P2}).IsMinimalPrime S)
@@ -93,7 +92,7 @@ lemma incident_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     (hpri : ∀ S ∈ Surfs, ∀ γ ∈ Γ_S_of S, ∀ R, (Ideal.span {P1,P2}).IsMinimalPrime R →
       R ≤ pointKer4 (jetPoint M F γ) → R ∈ Surfs ∧
       priority (weight D g) (IsTypeI H0' g0) R ≤ priority (weight D g) (IsTypeI H0' g0) S) :
-    ∀ S ∈ Surfs, ((Γ_S_of S).card : ℚ) ≤ surfaceCost k xbar ybar C0 B0 g0 C1 B1 g1 S := by
+    ∀ S ∈ Surfs, CutOn M F Γ_pair C1 B1 g1 S → ((Γ_S_of S).card : ℚ) ≤ rawCost k xbar ybar C0 B0 g0 C1 B1 g1 S := by
   classical
   unfold pairGuardsBool at hguards
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hguards
@@ -227,13 +226,13 @@ lemma incident_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
         ((L0.2.2.2 - 2 * L0.2.2.1 : ℕ) : ℚ) * mixedDeg4 ![Z0Class4, R1, unitClass4, unitClass4] S {0, 1} +
         ((L0.2.2.2 - L0.2.1 : ℕ) : ℚ) * mixedDeg4 ![J0Class4, R1, unitClass4, unitClass4] S {0, 1} +
         ((L0.2.1 + L0.2.2.1 - L0.2.2.2 : ℕ) : ℚ) * mixedDeg4 ![K0Class4, R1, unitClass4, unitClass4] S {0, 1}))
-  have hper_surf : ∀ S ∈ Surfs, ((Γ_S_of S).card : ℚ) ≤ surfRHS S := by
-    intro S hS
+  have hper_surf : ∀ S ∈ Surfs, CutOn M F Γ_pair C1 B1 g1 S → ((Γ_S_of S).card : ℚ) ≤ surfRHS S := by
+    intro S hS hvanH1
     have hRes := hSurfs_res S hS
     haveI : S.IsPrime := hRes.isPrime
     obtain ⟨hgYU, hgZU, hgJU, hgKU, hgYR0, hgYR1, hgUA0⟩ := hS_guard S hS
     let F0_S : Poly5 := if IsTypeI H0' g0 S then F0_I else F0_II
-    obtain ⟨F1_S,hF1_deg,hF1_cap,hF1_nz,hF1_van⟩ := hvanH1 S hRes
+    obtain ⟨F1_S,hF1_deg,hF1_cap,hF1_nz,hF1_van⟩ := hvanH1
     change ∀ j, HasCap4 (F1_S.coeff j) R1 at hF1_cap
     have hF0_deg : F0_S.natDegree ≤ B0 := by dsimp only [F0_S]; split_ifs <;> assumption
     have hF0_cap : ∀ j, HasCap4 (F0_S.coeff j) R0 := fun j => by

@@ -136,7 +136,7 @@ theorem bank_le_layers (w : I → K) :
 theorem layer_mass (w : I → K) :
     mass ≤ ∑ r ∈ Finset.Icc 1 layers, Module.finrank GenericField (U w r) := by
   have h := (bank_rank w).trans (bank_le_layers w)
-  have ceil (m : ℕ) (hm : 43147409889310325023260 ≤ 46655 * m) :
+  have ceil (m : ℕ) (hm : 43319813049354708757066 ≤ 46685 * m) :
       588000000000000000 ≤ m := by omega
   exact ceil _ h
 

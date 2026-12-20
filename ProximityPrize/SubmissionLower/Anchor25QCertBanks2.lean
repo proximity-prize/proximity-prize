@@ -1,17 +1,20 @@
 import ProximityPrize.SubmissionLower.AnchorRankGroup10
-import ProximityPrize.SubmissionLower.AnchorRankGroup14
-import ProximityPrize.SubmissionLower.AnchorRankGroup20
-import ProximityPrize.SubmissionLower.AnchorRankGroup23
-import ProximityPrize.SubmissionLower.AnchorRankGroup25
-import ProximityPrize.SubmissionLower.AnchorRankGroup28
-import ProximityPrize.SubmissionLower.AnchorRankGroup4
-import ProximityPrize.SubmissionLower.AnchorRankGroup6
-import ProximityPrize.SubmissionLower.AnchorRankGroup8
+import ProximityPrize.SubmissionLower.AnchorRankGroup11
+import ProximityPrize.SubmissionLower.AnchorRankGroup13
+import ProximityPrize.SubmissionLower.AnchorRankGroup16
+import ProximityPrize.SubmissionLower.AnchorRankGroup2
+import ProximityPrize.SubmissionLower.AnchorRankGroup30
+import ProximityPrize.SubmissionLower.AnchorRankGroup36
+import ProximityPrize.SubmissionLower.AnchorRankGroup37
+import ProximityPrize.SubmissionLower.AnchorRankGroup40
+import ProximityPrize.SubmissionLower.AnchorRankGroup41
+import ProximityPrize.SubmissionLower.AnchorRankGroup42
+import ProximityPrize.SubmissionLower.AnchorRankGroup46
 import ProximityPrize.SubmissionLower.Anchor25QCertTypes
 
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 16000000
 set_option maxRecDepth 24000
 
 namespace Koala7000.Anchor25QCert
@@ -21,48 +24,57 @@ open BTree renaming node → n, leaf → l
 private abbrev quad (a b c d : Nat) : BTree Nat :=
   n (n (l a) (l b)) (n (l c) (l d))
 
-abbrev yB_u2 := baseRank_71_31
-abbrev yT_u2 := tailRank_71_31
-theorem hyWU_2 : buildWUTables 71 31 = (yB_u2, yT_u2) := rank_eq_71_31
+abbrev yB_u2 := baseRank_93_43
+abbrev yT_u2 := tailRank_93_43
+theorem hyWU_2 : buildWUTables 93 43 = (yB_u2, yT_u2) := rank_eq_93_43
 
-abbrev yB_u5 := baseRank_92_39
-abbrev yT_u5 := tailRank_92_39
-theorem hyWU_5 : buildWUTables 92 39 = (yB_u5, yT_u5) := rank_eq_92_39
+abbrev yB_u5 := baseRank_70_34
+abbrev yT_u5 := tailRank_70_34
+theorem hyWU_5 : buildWUTables 70 34 = (yB_u5, yT_u5) := rank_eq_70_34
 
-abbrev yB_u8 := baseRank_88_43
-abbrev yT_u8 := tailRank_88_43
-theorem hyWU_8 : buildWUTables 88 43 = (yB_u8, yT_u8) := rank_eq_88_43
+abbrev yB_u8 := baseRank_80_36
+abbrev yT_u8 := tailRank_80_36
+theorem hyWU_8 : buildWUTables 80 36 = (yB_u8, yT_u8) := rank_eq_80_36
 
-abbrev yB_u11 := baseRank_107_49
-abbrev yT_u11 := tailRank_107_49
-theorem hyWU_11 : buildWUTables 107 49 = (yB_u11, yT_u11) := rank_eq_107_49
+abbrev yB_u11 := baseRank_88_43
+abbrev yT_u11 := tailRank_88_43
+theorem hyWU_11 : buildWUTables 88 43 = (yB_u11, yT_u11) := rank_eq_88_43
 
-abbrev yB_u14 := baseRank_88_40
-abbrev yT_u14 := tailRank_88_40
-theorem hyWU_14 : buildWUTables 88 40 = (yB_u14, yT_u14) := rank_eq_88_40
+abbrev yB_u14 := baseRank_79_36
+abbrev yT_u14 := tailRank_79_36
+theorem hyWU_14 : buildWUTables 79 36 = (yB_u14, yT_u14) := rank_eq_79_36
 
-abbrev yB_u17 := baseRank_151_67
-abbrev yT_u17 := tailRank_151_67
-theorem hyWU_17 : buildWUTables 151 67 = (yB_u17, yT_u17) := rank_eq_151_67
+abbrev yB_u17 := baseRank_68_31
+abbrev yT_u17 := tailRank_68_31
+theorem hyWU_17 : buildWUTables 68 31 = (yB_u17, yT_u17) := rank_eq_68_31
 
-abbrev yB_u20 := baseRank_216_96
-abbrev yT_u20 := tailRank_216_96
-theorem hyWU_20 : buildWUTables 216 96 = (yB_u20, yT_u20) := rank_eq_216_96
+abbrev yB_u20 := baseRank_74_34
+abbrev yT_u20 := tailRank_74_34
+theorem hyWU_20 : buildWUTables 74 34 = (yB_u20, yT_u20) := rank_eq_74_34
 
-abbrev yB_u23 := baseRank_110_51
-abbrev yT_u23 := tailRank_110_51
-theorem hyWU_23 : buildWUTables 110 51 = (yB_u23, yT_u23) := rank_eq_110_51
+abbrev yB_u23 := baseRank_79_39
+abbrev yT_u23 := tailRank_79_39
+theorem hyWU_23 : buildWUTables 79 39 = (yB_u23, yT_u23) := rank_eq_79_39
 
-abbrev yB_u26 := baseRank_148_68
-abbrev yT_u26 := tailRank_148_68
-theorem hyWU_26 : buildWUTables 148 68 = (yB_u26, yT_u26) := rank_eq_148_68
+abbrev yB_u26 := baseRank_104_50
+abbrev yT_u26 := tailRank_104_50
+theorem hyWU_26 : buildWUTables 104 50 = (yB_u26, yT_u26) := rank_eq_104_50
 
-abbrev yB_u29 := baseRank_168_82
-abbrev yT_u29 := tailRank_168_82
-theorem hyWU_29 : buildWUTables 168 82 = (yB_u29, yT_u29) := rank_eq_168_82
+abbrev yB_u29 := baseRank_100_48
+abbrev yT_u29 := tailRank_100_48
+theorem hyWU_29 : buildWUTables 100 48 = (yB_u29, yT_u29) := rank_eq_100_48
 
-abbrev yB_u32 := baseRank_298_137
-abbrev yT_u32 := tailRank_298_137
-theorem hyWU_32 : buildWUTables 298 137 = (yB_u32, yT_u32) := rank_eq_298_137
+abbrev yB_u32 := baseRank_85_40
+abbrev yT_u32 := tailRank_85_40
+theorem hyWU_32 : buildWUTables 85 40 = (yB_u32, yT_u32) := rank_eq_85_40
+
+abbrev yB_u35 := baseRank_118_57
+abbrev yT_u35 := tailRank_118_57
+theorem hyWU_35 : buildWUTables 118 57 = (yB_u35, yT_u35) := rank_eq_118_57
+
+
+def yB_u36 : BTree Nat := (n (n (n (n (n (n (n (n (quad 0 3779 7616 11513) (quad 19183 26968 34869 46535)) (n (quad 58370 70374 86132 102110) (quad 118307 138244 158449 178920))) (n (n (quad 203114 227621 252438 280958) (quad 309833 339059 371965 405265)) (n (quad 438954 476297 514070 552267) (quad 594089 636374 679115 725449)))) (n (n (n (quad 772276 819588 870458 921848) (quad 973749 1029170 1085135 1141634)) (n (quad 1201612 1262155 1323252 1387784) (quad 1452899 1518585 1587659 1657331))) (n (n (quad 1727588 1801183 1875388 1950189) (quad 2028275 2106980 2186289 2268827)) (n (quad 2351990 2435762 2522704 2610274) (quad 2698455 2789745 2881664 2974196))))) (n (n (n (n (quad 3069774 3165983 3262804 3362610) (quad 3463046 3564096 3668067 3772670)) (n (quad 3877886 3985962 4094669 4203991) (quad 4316109 4428860 4542225 4658325))) (n (n (quad 4775057 4892405 5012424 5133077) (quad 5254345 5378223 5502734 5627862)) (n (quad 5755536 5883845 6012770 6144180) (quad 6276224 6408886 6543969 6679688)))) (n (n (n (quad 6816024 6954720 7094051 7234001) (quad 7376247 7519130 7662631 7808367)) (n (quad 7954739 8101731 8250894 8400695) (quad 8551115 8703645 8856812 9010600))) (n (n (quad 9166434 9322907 9480000 9639078) (quad 9798794 9959132 10121391 10284290)) (n (quad 10447810 10613190 10779209 10945851) (quad 11114289 11283368 11453069 11624505)))))) (n (n (n (n (n (quad 11796581 11969281 12143652 12318665) (quad 12494301 12671547 12849434 13027946)) (n (quad 13208004 13388705 13570030 13752840) (quad 13936292 14120370 14305869 14492012))) (n (n (quad 14678780 14866908 15055679 15245077) (quad 15435771 15627110 15819075 16012275)) (n (quad 16206119 16400591 16596234 16792523) (quad 16989439 17187465 17386136 17585436)))) (n (n (n (quad 17785782 17986775 18188396 18391002) (quad 18594254 18798136 19002939 19208390)) (n (quad 19414470 19621410 19828997 20037215) (quad 20246229 20455892 20666185 20877213))) (n (n (quad 21088889 21301197 21514176 21727805) (quad 21942065 22156935 22372455 22588545)) (n (quad 22805245 23022535 23240395 23458806) (quad 23677749 23897205 24117156 24337584))))) (n (n (n (n (quad 24558471 24779800 25001554 25223716) (quad 25446270 25669200 25892490 26116125)) (n (quad 26340090 26564370 26788951 27013819) (quad 27238960 27464361 27690009 27915891))) (n (n (quad 28141995 28368309 28594821 28821520) (quad 29048395 29275435 29502630 29729970)) (n (quad 29957445 30185046 30412764 30640590) (quad 30868516 31096534 31324636 31552815)))) (n (n (n (quad 31781064 32009376 32237745 32466165) (quad 32694630 32923135 33151675 33380245)) (n (quad 33608841 33837459 34066095 34294746) (quad 34523409 34752081 34980760 35209444))) (n (n (quad 35438131 35666820 35895510 36124200) (quad 36352890 36581580 36810270 37038960)) (n (quad 37267650 37496340 37725030 37953720) (quad 38182410 38411100 38639790 38868480))))))) (quadraticTree 8 39097170 228690 0)) (quadraticTree 9 97641810 228690 0))
+def yT_u36 : BTree Nat := (n (n (n (n (n (n (n (n (quad 0 1 4 10) (quad 21 39 66 105)) (n (quad 159 231 325 445) (quad 595 780 1005 1275))) (n (n (quad 1596 1974 2415 2926) (quad 3514 4186 4950 5814)) (n (quad 6786 7875 9090 10440) (quad 11935 13585 15400 17391)))) (n (n (n (quad 19569 21945 24531 27339) (quad 30381 33670 37219 41041)) (n (quad 45150 49560 54285 59340) (quad 64740 70500 76636 83164))) (n (n (quad 90100 97461 105264 113526) (quad 122265 131499 141246 151525)) (n (quad 162355 173755 185745 198345) (quad 211575 225455 240006 255247))))) (n (n (n (n (quad 271200 287884 305321 323530) (quad 342533 362349 383000 404505)) (n (quad 426886 450162 474355 499484) (quad 525571 552635 580698 609779))) (n (n (quad 639900 671080 703341 736702) (quad 771185 806809 843596 881565)) (n (quad 920738 961134 1002775 1045680) (quad 1089871 1135367 1182190 1230359)))) (n (n (n (quad 1279896 1330820 1383153 1436914) (quad 1492125 1548805 1606976 1666657)) (n (quad 1727870 1790634 1854971 1920900) (quad 1988443 2057619 2128450 2200955))) (n (n (quad 2275156 2351072 2428725 2508134) (quad 2589321 2672305 2757108 2843749)) (n (quad 2932250 3022630 3114911 3209112) (quad 3305255 3403359 3503446 3605535)))))) (n (n (n (n (n (quad 3709648 3815804 3924025 4034330) (quad 4146741 4261277 4377960 4496809)) (n (quad 4617846 4741090 4866563 4994284) (quad 5124275 5256555 5391146 5528067))) (n (n (quad 5667340 5808984 5953021 6099470) (quad 6248353 6399689 6553500 6709805)) (n (quad 6868626 7029982 7193895 7360384) (quad 7529471 7701175 7875518 8052519)))) (n (n (n (quad 8232200 8414580 8599681 8787522) (quad 8978125 9171509 9367696 9566705)) (n (quad 9768558 9973274 10180875 10391380) (quad 10604811 10821187 11040530 11262859))) (n (n (quad 11488196 11716560 11947973 12182454) (quad 12420025 12660705 12904515 13151475)) (n (quad 13401605 13654925 13911455 14171214) (quad 14434221 14700495 14970054 15242916))))) (n (n (n (n (quad 15519099 15798620 16081496 16367744) (quad 16657380 16950420 17246880 17546775)) (n (quad 17850120 18156930 18467219 18781001) (quad 19098290 19419099 19743441 20071329))) (n (n (quad 20402775 20737791 21076389 21418580) (quad 21764375 22113785 22466820 22823490)) (n (quad 23183805 23547774 23915406 24286710) (quad 24661694 25040366 25422734 25808805)))) (n (n (n (quad 26198586 26592084 26989305 27390255) (quad 27794940 28203365 28615535 29031455)) (n (quad 29451129 29874561 30301755 30732714) (quad 31167441 31605939 32048210 32494256))) (n (n (quad 32944079 33397680 33855060 34316220) (quad 34781160 35249880 35722380 36198660)) (n (quad 36678720 37162560 37650180 38141580) (quad 38636760 39135720 39638460 40144980))))))) (quadraticTree 8 40655280 514080 3780)) (quadraticTree 9 295638960 1481760 3780))
+theorem hyWU_36 : buildWUTables 121 59 = (yB_u36, yT_u36) := by decide +kernel
 
 end Koala7000.Anchor25QCert

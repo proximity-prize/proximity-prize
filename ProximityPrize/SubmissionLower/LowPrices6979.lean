@@ -420,7 +420,7 @@ theorem delay_spec (w:Word) (f:Jets):DelayLE w f (delay w f):=
 weight. In particular a numerator cut need not use a rational combination. -/
 theorem attaining {f:Jets} {e:ℕ} (he:0 < e) (hd:e ≤ delay w f) :
     ∃ (W:Row 4) (r a:ℕ),W ∈ Part21.bank w (Part21.limit r) ∧
-      K1_13.TrueWeightLE W 4337385599 ∧ a+e ≤ r ∧
+      K1_13.TrueWeightLE W 4339999999 ∧ a+e ≤ r ∧
       f^a ∣ Part21.generic W ∧ ¬ f^(a+1) ∣ Part21.generic W:=by
   have hn: ¬ DelayLE w f (delay w f-1):=by
     intro h

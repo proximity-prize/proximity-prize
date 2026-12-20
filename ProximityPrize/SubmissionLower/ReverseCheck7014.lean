@@ -17,7 +17,7 @@ open Koala7014.Bezout4Cap
 open Koala7000.StaticDiff (T7000 b7000 Cstat csConst cpConst)
 open Koala7000.MiddleBanks (BankRow WindowCert)
 open Koala7000.Cascade26A (bankCap)
-open Koala7014.CascadePair (eAxis coord5 extraGuards)
+open Koala7014.CascadePair (eAxis coord5 extraGuards extraGuardsAsym)
 open Koala7024
 
 def rowClass4 (r : BankRow) : Class4 := (cap4OfRow r.D r.w r.t r.u, r.A)
@@ -78,7 +78,7 @@ lemma coord_sub (x y : Class4) (i : Fin 5) :
 lemma coord_min (x y : Class4) (i : Fin 5) :
     coord5 (minClass x y) i = min (coord5 x i) (coord5 y i) := by fin_cases i <;> rfl
 
-inductive Reserve | plain | small | four | six | large | wide
+inductive Reserve | plain | small | four | six | large | wide | custom (d t w : ℕ)
   deriving DecidableEq
 
 def Reserve.loss : Reserve → Class4
@@ -87,7 +87,8 @@ def Reserve.loss : Reserve → Class4
   | .four => ((4,1,1,2),1)
   | .six => ((6,1,1,2),1)
   | .large => ((7,1,1,2),1)
-  | .wide => ((8,1,1,2),1)
+  | .wide => ((5,1,1,2),1)
+  | .custom d t w => ((d,t,1,w),1)
 
 def Reserve.upper : Reserve → Class4
   | .plain => zeroClass4
@@ -95,28 +96,33 @@ def Reserve.upper : Reserve → Class4
   | .four => ((4,2,1,2),398)
   | .six => ((6,2,1,2),398)
   | .large => ((7,2,1,2),398)
-  | .wide => ((9,3,1,3),398)
+  | .wide => ((11,3,1,3),398)
+  | .custom .. => zeroClass4
 
 def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
   if W.hi ≤ 2600 then
     match e with
-    | .plain => bankCap (305,100,47,4000000)
-    | .small | .four => bankCap (533,168,82,6500000)
-    | .six | .large => bankCap (305,108,49,4000000)
-    | .wide => bankCap (305,113,49,4000000)
+    | .plain => bankCap (323,109,54,4200000)
+    | .small => bankCap (440,145,69,6500000)
+    | .four => bankCap (535,163,74,8500000)
+    | .six => bankCap (470,163,75,6500000)
+    | .large => bankCap (545,189,90,9500000)
+    | .wide => bankCap (355,122,55,6500000)
+    | .custom .. => zeroClass4
   else
     match e with
-    | .plain => bankCap (413,124,61,6500000)
-    | .small => bankCap (845,252,113,6500000)
-    | .four => bankCap (1056,298,137,7500000)
-    | .six => bankCap (949,312,142,6500000)
-    | .large => bankCap (958,338,151,9500000)
-    | .wide => bankCap (538,186,84,6500000)
+    | .plain => bankCap (384,129,62,4200000)
+    | .small => bankCap (571,177,83,6900000)
+    | .four => bankCap (770,217,103,9300000)
+    | .six => bankCap (633,213,99,8100000)
+    | .large => bankCap (754,262,119,11800000)
+    | .wide => bankCap (490,165,78,7100000)
+    | .custom .. => zeroClass4
 
 lemma Reserve.ch (e : Reserve) (W : WindowCert) :
     Chamber4 e.upper.1 ∧ Chamber4 (e.bank W).1 := by
   unfold Reserve.bank
-  split <;> cases e <;> unfold Chamber4 <;> decide
+  split <;> cases e <;> simp only [Reserve.upper,Chamber4,zeroClass4,zeroCap4] <;> decide
 
 def Reserve.fee (e : Reserve) (W : WindowCert) (R : Pricing) : ℕ :=
   Koala7024.fee (R.rates e.upper (e.bank W)) e.upper +
@@ -202,10 +208,10 @@ def anchorsOK (W : WindowCert) : Prop :=
   let b := W.ones 9
   let w := a.S * T7000 + W.hi * (a.D + a.w)
   b.A / (b.g+1) ≤ 398 ∧
-    ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 28 ∧ a.w / (a.g+1) ≤ 9 ∧
-       a.u / (a.g+1) ≤ 3 ∧ (w-1) / (a.g+1) ≤ 3930000) ∨
-     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 33 ∧ a.w / (a.g+1) ≤ 10 ∧
-       a.u / (a.g+1) ≤ 4 ∧ (w-1) / (a.g+1) ≤ 4550000))
+    ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 41 ∧ a.w / (a.g+1) ≤ 13 ∧
+       a.u / (a.g+1) ≤ 6 ∧ (w-1) / (a.g+1) ≤ 6000000) ∨
+     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 46 ∧ a.w / (a.g+1) ≤ 14 ∧
+       a.u / (a.g+1) ≤ 7 ∧ (w-1) / (a.g+1) ≤ 6560000))
 
 instance (W : WindowCert) : Decidable (anchorsOK W) := by unfold anchorsOK; infer_instance
 
@@ -257,5 +263,114 @@ def slopeChecks (W : WindowCert) (e : Reserve) : Prop :=
 
 instance (W : WindowCert) (e : Reserve) : Decidable (slopeChecks W e) := by
   unfold slopeChecks Chamber4; infer_instance
+
+/-- Lift an admissible class with `u = 0` to one with `u = 1` while preserving
+`Chamber4` and coordinate domination, so `pairGuardsBool` (`1 ≤ xbar.u`) passes. -/
+def clampU (x : Class4) : Class4 :=
+  if 1 ≤ x.1.2.2.1 then x
+  else ((max x.1.1 2, max x.1.2.1 1, 1, max x.1.2.2.2 2), x.2)
+
+lemma clampU_ch {x : Class4} (hx : Chamber4 x.1) : Chamber4 (clampU x).1 := by
+  unfold clampU
+  split_ifs with h
+  · exact hx
+  · unfold Chamber4 at hx ⊢
+    dsimp only
+    omega
+
+lemma le_clampU (x : Class4) : leClass4 x (clampU x) := by
+  unfold clampU
+  split_ifs with h
+  · exact leClass4_refl x
+  · unfold leClass4 leCap4
+    dsimp only
+    omega
+
+/-- Remaining heavy-factor cap tightened by the moving-factor budget `vm`. -/
+def remAt (W : WindowCert) (e : Reserve) (vm : Class4) : ℕ → Class4
+  | 0 => trim (minClass (remaining W e 0) (divClass vm (order W)))
+  | j + 1 => trim (minClass (remAt W e vm j) (remaining W e (j + 1)))
+
+lemma remAt_ch (W : WindowCert) (e : Reserve) (vm : Class4) (j : ℕ) :
+    Chamber4 (remAt W e vm j).1 := by
+  cases j <;> rw [remAt] <;> exact trim_ch _
+
+def laterRateAt (W : WindowCert) (e : Reserve) (R : Pricing) (vm : Class4) (j : ℕ) : Rate :=
+  R.rates (clampU (remAt W e vm j)) (laterCap W e j)
+
+def terminalRateAt (W : WindowCert) (e : Reserve) (R : Pricing) (vm : Class4) : Rate :=
+  let x := clampU (remAt W e vm 5)
+  fun i => R.rates x (Reserve.plain.bank W) i + R.rates x (partnerCap W) i
+
+def prefixRateAt (W : WindowCert) (e : Reserve) (R : Pricing) (r0 : Rate) (vm : Class4) : ℕ → Rate
+  | 0 => fun i => order W * r0 i
+  | j + 1 => fun i => max (prefixRateAt W e R r0 vm j i) (laterRateAt W e R vm j i)
+
+def incrementAt (W : WindowCert) (e : Reserve) (R : Pricing) (r0 : Rate) (vm : Class4) : ℕ → ℕ
+  | 0 => 0
+  | j + 1 => incrementAt W e R r0 vm j +
+      fee (diff (prefixRateAt W e R r0 vm j) (laterRateAt W e R vm j)) (remAt W e vm j)
+
+def tailFeeAt (W : WindowCert) (e : Reserve) (R : Pricing) (r0 : Rate) (vm : Class4) : ℕ :=
+  incrementAt W e R r0 vm 5 +
+    fee (diff (prefixRateAt W e R r0 vm 5) (terminalRateAt W e R vm)) (remAt W e vm 5)
+
+instance instDecidableChamber4 (s : Cap4) : Decidable (Chamber4 s) := by
+  unfold Chamber4; infer_instance
+
+instance instDecidableLeCap4 (x y : Cap4) : Decidable (leCap4 x y) := by
+  unfold leCap4; infer_instance
+
+instance instDecidableLeClass4 (x y : Class4) : Decidable (leClass4 x y) := by
+  unfold leClass4 leCap4; infer_instance
+
+def cellChecksBool (W : WindowCert) (e : Reserve) (R : Pricing) (Q vm : Class4) : Bool :=
+  let P0 := rowClass4 (W.ones 0)
+  let g0 := (W.ones 0).g
+  decide (Chamber4 Q.1) && decide (leClass4 vm Q) &&
+  R.guards Q Q && extraGuards R.k Q &&
+  R.guards Q P0 && (decide (g0 = 0) || extraGuardsAsym R.k Q P0) &&
+  R.guards (clampU (remAt W e vm 0)) (laterCap W e 0) &&
+  R.guards (clampU (remAt W e vm 1)) (laterCap W e 1) &&
+  R.guards (clampU (remAt W e vm 2)) (laterCap W e 2) &&
+  R.guards (clampU (remAt W e vm 3)) (laterCap W e 3) &&
+  R.guards (clampU (remAt W e vm 4)) (laterCap W e 4) &&
+  decide (slopeOK (remaining W e 0) (laterCap W e 0)) &&
+  R.guards (clampU (remAt W e vm 5)) (Reserve.plain.bank W) &&
+  R.guards (clampU (remAt W e vm 5)) (partnerCap W)
+
+def movCostAt (W : WindowCert) (e : Reserve) (R : Pricing) (Q vm : Class4) : ℕ :=
+  let r0 := R.combRate Q (rowClass4 (W.ones 0)) (W.ones 0).g
+  basicFee W + fee r0 vm + tailFeeAt W e R r0 vm
+
+structure CellChecks (W : WindowCert) (e : Reserve) (R : Pricing) (Q vm : Class4) : Prop where
+  qCh : Chamber4 Q.1
+  vmLe : leClass4 vm Q
+  gQQ : R.guards Q Q = true
+  exQ : extraGuards R.k Q = true
+  gQP0 : R.guards Q (rowClass4 (W.ones 0)) = true
+  exP0 : 1 ≤ (W.ones 0).g → extraGuardsAsym R.k Q (rowClass4 (W.ones 0)) = true
+  gLater : ∀ j : Fin 5, R.guards (clampU (remAt W e vm j.val)) (laterCap W e j.val) = true
+  slope : slopeOK (remaining W e 0) (laterCap W e 0)
+  gBank : R.guards (clampU (remAt W e vm 5)) (Reserve.plain.bank W) = true
+  gPartner : R.guards (clampU (remAt W e vm 5)) (partnerCap W) = true
+
+lemma cellChecks_of_bool {W : WindowCert} {e : Reserve} {R : Pricing} {Q vm : Class4}
+    (h : cellChecksBool W e R Q vm = true) : CellChecks W e R Q vm := by
+  unfold cellChecksBool at h
+  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
+  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hch, hle⟩, hQQ⟩, hexQ⟩, hQP0⟩, hexP0⟩, hg0⟩, hg1⟩, hg2⟩, hg3⟩, hg4⟩, hsl⟩, hbk⟩, hpt⟩
+  refine ⟨hch, hle, hQQ, hexQ, hQP0, ?_, ?_, hsl, hbk, hpt⟩
+  · intro hg
+    rcases hexP0 with h0 | h1
+    · omega
+    · exact h1
+  · intro j
+    fin_cases j
+    · exact hg0
+    · exact hg1
+    · exact hg2
+    · exact hg3
+    · exact hg4
 
 end Koala7014.ReverseCheck

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.Anchor25QCert
 import ProximityPrize.SubmissionLower.MasterBridge7000
 import ProximityPrize.SubmissionLower.Finish14Window7000
 import ProximityPrize.SubmissionLower.MiddleWindow7000
@@ -10,14 +9,16 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- KoalaBear IRS reduction at 284/897. The three ranges of positive overhead are
-1 through 858, 859 through 3747, and 3748 through 34921. Agreement 179147 gives 82997 errors.
-Extends eylonyogev’s public 70.29 attempt (d21263ac), including its prior proofs and citations. The scalar interpolation uses a rectangular rank cover. -/
-theorem candidate : ProtocolClaim 7030 284 897 :=
+/-- KoalaBear IRS reduction at 84/265 (70.40 bits). The three ranges of positive overhead are
+1 through 390, 391 through 3951, and 3952 through 35115. Agreement 179050 gives 83094 errors.
+Builds on @eylonyogev’s 70.39 (PR #867, 2eb6dd5a-cf3a-4b8d-beac-f24d4c77b802) and 70.29
+(PR #865, d21263ac-784b-4019-8989-905bdece507f) architectures, descending from
+patternrecognition9-del’s 70.19 proof (e7c1473d), RKursatV’s short-range construction,
+and jonashertner’s four-cap estimates. -/
+theorem candidate : ProtocolClaim 7040 84 265 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7000.MiddleWindow7000.middle_window_3215
-      Koala7000.Anchor25QCert.certifiedProfiles
       Koala7014.IsolatedJet22J.isolated_jet_22J_7014)
     Koala7000.Closing.far_window_7000
 

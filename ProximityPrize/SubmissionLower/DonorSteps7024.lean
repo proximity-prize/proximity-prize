@@ -191,21 +191,21 @@ lemma cut_row {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
 
 /-- In the residual pass, a prime from the original chain can be
 removed from every later row. One copy must still vanish on its marks. -/
-def Discount (e : Reserve) : Prop :=
+def Discount (e : Reserve) (E : Finset Poly4) : Prop :=
   W.residual = true → ∃ z : Poly4, z ≠ 0 ∧ leClass4 e.loss (exactClass4 z) ∧
-    (∀ p ∈ heavy W f, ¬ p ∣ z) ∧
+    (∀ p ∈ heavy W f, p ∉ E → ¬ p ∣ z) ∧
     ∀ j < 5, z ^ ((W.ones (later j)).g+1) ∣ D.G (later j)
 
-lemma discount_plain : Discount D f .plain := by
+lemma discount_plain (E : Finset Poly4) : Discount D f .plain E := by
   intro _
   refine ⟨1, one_ne_zero, ?_, ?_, fun _ _ => by simp⟩
   · exact ⟨⟨Nat.zero_le _, Nat.zero_le _, Nat.zero_le _, Nat.zero_le _⟩, Nat.zero_le _⟩
-  · intro p hp hd
+  · intro p hp _ hd
     exact (f.irr p (Finset.mem_filter.mp hp).1).not_isUnit (isUnit_of_dvd_one hd)
 
 lemma cut_partner {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
-    (hE : E ⊆ through D f 5) (hl : leClass4 (debit W e) (volume E)) (hr : Discount D f e)
-    {p : Poly4} (hp : p ∈ heavy W f) :
+    (hE : E ⊆ through D f 5) (hl : leClass4 (debit W e) (volume E)) (hr : Discount D f e E)
+    {p : Poly4} (hp : p ∈ heavy W f) (hne : p ∉ E) :
     ∃ facZ Q B : Poly4, D.G (later j) = facZ * Q ∧ ¬p ∣ B ∧
       HasCap4 (B * Q) (laterCap W e j) ∧
       ∀ S : Ideal Poly4, S.IsPrime → (∀ p ∈ E, p ∉ S) → B ∈ S ∨ facZ ∉ S := by
@@ -219,7 +219,7 @@ lemma cut_partner {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
     obtain ⟨z,hz,he,hp',hpow⟩ := hr h
     let g := (W.ones (later j)).g
     obtain ⟨Q,hq⟩ := hpow j hj
-    refine ⟨z^(g+1),Q,z,hq,hp' p hp,?_,?_⟩
+    refine ⟨z^(g+1),Q,z,hq,hp' p hp hne,?_,?_⟩
     · have hc := leClass4_exactClass4_of_hasCap4 (D.cap (later j))
       have hq' : D.G (later j) = z^g * (z*Q) := by rw [hq, pow_succ, mul_assoc]
       have hn : z^g * (z*Q) ≠ 0 := hq' ▸ D.ne (later j)
@@ -239,7 +239,7 @@ lemma cut_partner {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
       · exact Or.inr (fun hv => hmem (hS.mem_of_pow_mem _ hv))
 
 lemma leaves_partner {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
-    (hE : E ⊆ through D f 5) (hl : leClass4 (debit W e) (volume E)) (hr' : Discount D f e)
+    (hE : E ⊆ through D f 5) (hl : leClass4 (debit W e) (volume E)) (hr' : Discount D f e E)
     (hsl : slopeOK (remaining W e 0) (laterCap W e 0))
     {p : Poly4} (hp : p ∈ through D f j) (hne : p ∉ E) (hout : p ∉ through D f (j+1)) :
     ∃ q : Poly4, ¬p ∣ q ∧ HasCap4 q (laterCap W e j) ∧
@@ -267,7 +267,7 @@ lemma leaves_partner {j : ℕ} (hj : j < 5) {e : Reserve} {E : Finset Poly4}
       apply hout
       rw [through]
       exact Finset.mem_filter.mpr ⟨hp,by omega,h⟩
-    obtain ⟨facZ,Q,B,hcut,hndB,hcap,haway⟩ := cut_partner D f hj hE hl hr' (through_sub D f j hp)
+    obtain ⟨facZ,Q,B,hcut,hndB,hcap,haway⟩ := cut_partner D f hj hE hl hr' (through_sub D f j hp) hne
     have hdetect : ¬ ∀ r ≤ (W.ones (later j)).g, p ∣ hasseZ4 r Q := by
       intro hall
       apply hn

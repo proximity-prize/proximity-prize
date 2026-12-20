@@ -118,5 +118,125 @@ lemma active_light {γ : K} (hγ : γ ∈ A) (hc : γ ∉ cheap f A J)
   by_contra! h
   exact hh (in_loci (Finset.mem_filter.mpr ⟨hp,ha,ht,h⟩) hγ hv)
 
+/-- Split `fixedPrimes f` into factors dividing and not dividing `G0`. -/
+def fixedDiv (G0 : Poly4) : Finset Poly4 :=
+  (fixedPrimes f).filter fun p => p ∣ G0
+
+def fixedNdiv (G0 : Poly4) : Finset Poly4 :=
+  (fixedPrimes f).filter fun p => ¬ p ∣ G0
+
+def allocatedMov (W : WindowCert) (E : Finset Poly4) (G0 : Poly4) : Class4 :=
+  addClass4 (addClass4 (mass (light f W) f.m) (volume (fixedNdiv f G0)))
+    (scaleClass4 (order W) (volume (heavy W f \ E)))
+
+lemma fixedDiv_sub (G0 : Poly4) : fixedDiv f G0 ⊆ fixedPrimes f := Finset.filter_subset _ _
+
+lemma fixedNdiv_sub (G0 : Poly4) : fixedNdiv f G0 ⊆ fixedPrimes f := Finset.filter_subset _ _
+
+lemma fixedDiv_disj (G0 : Poly4) : Disjoint (fixedDiv f G0) (fixedNdiv f G0) := by
+  rw [Finset.disjoint_left]
+  intro p hp hq
+  exact (Finset.mem_filter.mp hq).2 (Finset.mem_filter.mp hp).2
+
+lemma fixedDiv_union_ndiv (G0 : Poly4) : fixedDiv f G0 ∪ fixedNdiv f G0 = fixedPrimes f := by
+  ext p
+  simp only [fixedDiv, fixedNdiv, Finset.mem_union, Finset.mem_filter]
+  tauto
+
+lemma coord_fixedDiv_add_ndiv (G0 : Poly4) (i : Fin 5) :
+    coord5 (volume (fixedDiv f G0)) i + coord5 (volume (fixedNdiv f G0)) i =
+      coord5 (volume (fixedPrimes f)) i := by
+  have hn : ∀ p ∈ fixedPrimes f, p ≠ 0 := fun p hp => (f.irr p (Finset.mem_filter.mp hp).1).ne_zero
+  rw [coord_vol _ (fun p hp => hn p (fixedDiv_sub f G0 hp)),
+    coord_vol _ (fun p hp => hn p (fixedNdiv_sub f G0 hp)),
+    coord_vol _ hn, ← Finset.sum_union (fixedDiv_disj f G0), fixedDiv_union_ndiv]
+
+lemma coord_fixedDiv_add_mov (W : WindowCert) (E : Finset Poly4) (G0 : Poly4) (i : Fin 5) :
+    coord5 (volume (fixedDiv f G0)) i + coord5 (allocatedMov f W E G0) i =
+      coord5 (allocated f W E) i := by
+  rw [allocatedMov, allocated]
+  simp only [coord_add, coord_scale]
+  have h := coord_fixedDiv_add_ndiv f G0 i
+  omega
+
+lemma allocatedMov_ch (W : WindowCert) (E : Finset Poly4) (G0 : Poly4) :
+    Chamber4 (allocatedMov f W E G0).1 :=
+  chamber4_add (chamber4_add (chamber4_exactClass4 _) (vol_ch _))
+    (chamber4_scale (vol_ch _) (order W))
+
+lemma fee_total_mov (W : WindowCert) (r : Rate) (E : Finset Poly4) (G0 : Poly4) :
+    fee r (allocatedMov f W E G0) = fee r (mass (light f W) f.m) +
+      fee r (volume (fixedNdiv f G0)) + order W * fee r (volume (heavy W f \ E)) := by
+  simp only [fee_eq, allocatedMov, coord_add, coord_scale, Nat.mul_add,
+    Finset.sum_add_distrib, Finset.mul_sum]
+  congr 1
+  exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _
+
+lemma fixedDiv_zfree (G0 : Poly4) : (volume (fixedDiv f G0)).2 = 0 := by
+  have hn : ∀ p ∈ fixedDiv f G0, p ≠ 0 :=
+    fun p hp => (f.irr p (Finset.mem_filter.mp (fixedDiv_sub f G0 hp)).1).ne_zero
+  change coord5 (volume (fixedDiv f G0)) 4 = 0
+  rw [coord_vol _ hn]
+  exact Finset.sum_eq_zero fun p hp => (Finset.mem_filter.mp (fixedDiv_sub f G0 hp)).2.1
+
+lemma fixedDiv_le_zero :
+    leClass4 (volume (fixedDiv F (D.G 0))) ((rowClass4 (W.ones 0)).1, 0) := by
+  have hsub : fixedDiv F (D.G 0) ⊆ F.s :=
+    (fixedDiv_sub F (D.G 0)).trans (Finset.filter_subset _ _)
+  have hn : ∀ p ∈ fixedDiv F (D.G 0), p ≠ 0 := fun p hp => (F.irr p (hsub hp)).ne_zero
+  refine of_coord_le fun i => ?_
+  by_cases hi : i = 4
+  · subst hi
+    change (volume (fixedDiv F (D.G 0))).2 ≤ 0
+    rw [fixedDiv_zfree]
+  · have hmd := mass_dvd F hsub (D.ne 0) (D.cap 0) 1
+      (fun p hp => by simpa only [pow_one] using (Finset.mem_filter.mp hp).2) i
+    rw [one_mul, ← coord_vol _ hn] at hmd
+    fin_cases i
+    · exact hmd
+    · exact hmd
+    · exact hmd
+    · exact hmd
+    · exact (hi rfl).elim
+
+lemma allocatedMov_le_firstCap (r : Reserved D F e E) :
+    leClass4 (allocatedMov F W E (D.G 0)) (firstCap W e) := by
+  refine of_coord_le fun i => ?_
+  have h1 := coord_fixedDiv_add_mov F W E (D.G 0) i
+  have h2 := coord_le (allocation_bound D F r) i
+  omega
+
+lemma fixedDiv_le_firstCap (r : Reserved D F e E) :
+    leClass4 (volume (fixedDiv F (D.G 0))) (firstCap W e) := by
+  refine of_coord_le fun i => ?_
+  have h1 := coord_fixedDiv_add_mov F W E (D.G 0) i
+  have h2 := coord_le (allocation_bound D F r) i
+  omega
+
+lemma fixedDiv_nonempty_bounds {G0 : Poly4} (hne : (fixedDiv f G0).Nonempty) :
+    let V := volume (fixedDiv f G0)
+    1 ≤ V.1.1 ∧ 2 ≤ V.1.2.2.2 ∧ V.1.2.2.2 ≤ 2 * V.1.1 ∧
+      1 ≤ V.1.2.2.1 ∧ (V.1.2.2.2 + 1) / 2 ≤ V.1.2.1 := by
+  obtain ⟨p0, hp0⟩ := hne
+  have hn : ∀ p ∈ fixedDiv f G0, p ≠ 0 :=
+    fun p hp => (f.irr p (Finset.mem_filter.mp (fixedDiv_sub f G0 hp)).1).ne_zero
+  have hu0 : 1 ≤ (exactClass4 p0).1.2.2.1 :=
+    (Finset.mem_filter.mp (fixedDiv_sub f G0 hp0)).2.2
+  have hle := vol_single hn hp0
+  have hch := vol_ch (fixedDiv f G0)
+  unfold Chamber4 at hch
+  unfold leClass4 leCap4 at hle
+  dsimp only
+  omega
+
+lemma heavy_le_div_mov (W : WindowCert) (E : Finset Poly4) (G0 : Poly4) {vm : Class4}
+    (hvm : leClass4 (allocatedMov f W E G0) vm) :
+    leClass4 (volume (heavy W f \ E)) (divClass vm (order W)) := by
+  refine of_coord_le fun i => ?_
+  rw [coord_div, Nat.le_div_iff_mul_le (show 0 < order W from Nat.succ_pos _), mul_comm]
+  have hi := coord_le hvm i
+  rw [allocatedMov, coord_add, coord_scale] at hi
+  omega
+
 end
 end Koala7024
