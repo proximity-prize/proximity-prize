@@ -40,7 +40,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -64,9 +64,8 @@ private lemma separate {a b c : Cap4} (h : leCap4 (addCap4 a b) c) :
   dsimp only at *
   omega
 
-theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
-    (h22J : IsolatedJet22JSpec7014) {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (hFam : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem middle_from_banks (h22J : IsolatedJet22JSpec7014) {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (hFam : P1.FamilyAt T7000 M Γ) (cov : Koala7000.Cascade26A.Coverage44 M.overhead.toNat) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 3439)
     (W : WindowCert) (banks : MiddleBanksData M hFam W) (b : Budget39 W) : Γ.card ≤ midBudget7000 := by
   have hk2 : 2 ≤ b7000 + M.overhead.toNat := by unfold b7000; omega
   obtain ⟨S0_stat, H0', hS0_ne, hS0_Z, hH0'_ne, hfac0, hH0'_prim, hcap0_le, hH0'_deg, hH0'_cap0, hS0_wt0⟩ :=
@@ -80,7 +79,7 @@ theorem middle_from_banks (cov : Koala7000.Cascade26A.Coverage44)
     hasCap4_mono (c1 := (exactCap4 S0_stat, 0)) ⟨hs, le_rfl⟩ (hasCap4_exactCap4 hS0_Z)
   have hH0'_cap : ∀ j, HasCap4 (H0'.coeff j) (rowClass4 W.h0) :=
     fun j => hasCap4_mono (c1 := (cap4OfPoly5 H0', W.h0.A)) ⟨hm, le_rfl⟩ (hH0'_cap0 j)
-  exact cascade_reverse_bound cov M hFam hlo hhi h22J W
+  exact cascade_reverse_bound M hFam cov hlo hhi h22J W
     banks.hlo banks.hhi banks.Dpole banks.hres banks.P1 banks.P1_ne banks.P1_amb banks.P1_zero
     banks.tests
     hS0_ne hS0_Z hS0_cap hS0_wt hH0'_ne hH0'_prim hH0'_deg hH0'_cap

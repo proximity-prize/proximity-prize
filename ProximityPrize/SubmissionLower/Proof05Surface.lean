@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Proof05
 import ProximityPrize.SubmissionLower.Merge03Division
 /-!
 Physical representatives, regular and singular candidate lists, and
-the local implicit-cut costs of allocation 01 §8. All candidates are
+the local implicit-cut costs of allocation 1 §8. All candidates are
 contractions of actual minimal primes of the given physical pair.
 -/
 

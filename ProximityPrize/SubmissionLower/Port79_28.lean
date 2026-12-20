@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Tactic.Ring
 
-/-! Low window for 6979, allocation 01. The geometric inputs are local to each
+/-! Low window for 6979, allocation 1. The geometric inputs are local to each
     lemma. In particular projection needs just one surviving prime. -/
 set_option autoImplicit false
 set_option maxHeartbeats 600000
@@ -634,9 +634,9 @@ section Rates
 
 /-- The stable graph prices fit the 3346 and 4021 divisors. The last
     two inequalities pay the stable direct and lower charts at q₀ = 95.
-    All fractions are cleared using A = 179011 and D = 132320. -/
+    All fractions are cleared using A = 179002 and D = 132305. -/
 theorem low_rates :
-    let a:ℕ:=179011
+    let a:ℕ:=179002
     let d:ℕ:=132616
     let l:=262144*d
     let s:=262144-(d-1)

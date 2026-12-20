@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Port79_41
 import ProximityPrize.SubmissionLower.Port79_42
 
 /-!
-# Delay certificates for the retained low factors of allocation 01
+# Delay certificates for the retained low factors of allocation 1
 
 The general delay is the exact integer inverse of (6.1). Four additional
 rows certify (6.2) on upward closed sets of shapes. All ranks refer to the

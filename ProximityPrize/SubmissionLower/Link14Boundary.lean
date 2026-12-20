@@ -114,14 +114,14 @@ private theorem chart_count (hm:Messages6979 w A s) (hp:P.IsPrime)
     rw [weightedTotalDegree_one] at hdeg
     have sub:Crit01.hitSet w s A i ⊆ A:=filter_subset _ _
     have cut:=section_bound (hm.mono sub) hp dim (fun _ h => inc _ (sub h)) out hdeg hit
-    have hraw:179011 * (m:ℝ) * A.card ≤
+    have hraw:179002 * (m:ℝ) * A.card ≤
         132616 * (262144:ℝ) * (Crit01.hitSet w s A i).card:=by
-      have raw:179011 * m * (∑ _a ∈ A,(1:ℕ)) ≤
+      have raw:179002 * m * (∑ _a ∈ A,(1:ℕ)) ≤
           132616 * 262144 * (∑ _a ∈ Crit01.hitSet w s A i,(1:ℕ)):=hi
       simp only [sum_const,smul_eq_mul,mul_one] at raw
       exact_mod_cast raw
     have hmpos:0 < m:=Nat.sub_pos_of_lt ((hm.common_le many).trans_lt (by decide))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179011*m by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179002*m by positivity)
     refine (hraw.trans (mul_le_mul_of_nonneg_left cut (by norm_num))).trans_eq ?_
     rw [lam_eq]
     unfold Crit02.lambda

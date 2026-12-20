@@ -13,7 +13,7 @@ import ProximityPrize.SubmissionLower.Port79_42
 import ProximityPrize.SubmissionLower.Jet4_Subcase2bRoute
 
 /-!
-Low window for allocation 01. Keep the word, message map and native prime
+Low window for allocation 1. Keep the word, message map and native prime
 ideals fixed from the contact filtration through the final accounting.
 -/
 set_option autoImplicit false
@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,179011 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179002 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 

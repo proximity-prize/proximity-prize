@@ -78,8 +78,8 @@ private lemma skewCheck_implies {lo hi M m h : ℕ} {r : BankRow}
     rw [heq]
     exact add_pos_of_pos_of_nonneg (mul_pos (by omega) ha) (mul_nonneg (by omega) hb.le)
 
-theorem all_rect {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo_int : 151 ≤ M.overhead) (hhi_int : M.overhead ≤ 3429)
+theorem all_rect {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo_int : 122 ≤ M.overhead) (hhi_int : M.overhead ≤ 3429)
     {lo hi m A : ℕ} {r : BankRow} (hw_lo : lo ≤ M.overhead.toNat)
     (hw_hi : M.overhead.toNat ≤ hi) (hr : skewCheck lo hi A m r = true) :
     ∃ P : Source2, P ≠ 0 ∧

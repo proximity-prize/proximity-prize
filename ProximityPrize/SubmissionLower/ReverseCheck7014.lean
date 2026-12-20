@@ -99,10 +99,24 @@ def Reserve.upper : Reserve → Class4
   | .wide => ((11,3,1,3),490)
   | .custom .. => zeroClass4
 
+def Reserve.closingBank21 : ℕ × ℕ × ℕ × ℕ := (505,160,78,2350000)
+def Reserve.closingBank22 : ℕ × ℕ × ℕ × ℕ := (518,166,81,3200000)
+def Reserve.closingBank23 : ℕ × ℕ × ℕ × ℕ := (505,163,81,3500000)
+
+def Reserve.highPlainCeiling (W : WindowCert) : ℕ × ℕ × ℕ × ℕ :=
+  if W.hi ≤ 3100 then (466,148,74,2350000)
+  else if W.hi ≤ 3200 then (480,154,75,2350000)
+  else if 3201 ≤ W.lo ∧ W.hi ≤ 3280 then Reserve.closingBank21
+  else if 3281 ≤ W.lo ∧ W.hi ≤ 3349 then Reserve.closingBank22
+  else if 3350 ≤ W.lo then Reserve.closingBank23
+  else (550,174,87,6000000)
+
 def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
   if W.hi ≤ 2600 then
     match e with
-    | .plain => bankCap (383,122,58,2350000)
+    | .plain =>
+      if 1761 ≤ W.lo ∧ W.hi ≤ 2030 then bankCap (388,122,58,2350000)
+      else bankCap (383,122,58,2350000)
     | .small => bankCap (440,145,69,6500000)
     | .four => bankCap (535,163,74,8500000)
     | .six => bankCap (470,163,75,6500000)
@@ -111,7 +125,7 @@ def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
     | .custom .. => zeroClass4
   else
     match e with
-    | .plain => if W.hi ≤ 3200 then bankCap (466,148,74,2350000) else bankCap (530,166,83,2350000)
+    | .plain => bankCap (Reserve.highPlainCeiling W)
     | .small => bankCap (571,177,83,6900000)
     | .four => bankCap (770,217,103,9300000)
     | .six => bankCap (633,213,99,8100000)
@@ -122,7 +136,8 @@ def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
 lemma Reserve.ch (e : Reserve) (W : WindowCert) :
     Chamber4 e.upper.1 ∧ Chamber4 (e.bank W).1 := by
   unfold Reserve.bank
-  split <;> cases e <;> simp only [Reserve.upper,Chamber4,zeroClass4,zeroCap4] <;> first | decide | split <;> decide
+  split <;> cases e <;> simp only [Reserve.upper, Chamber4, zeroClass4, zeroCap4, Reserve.highPlainCeiling,
+    Reserve.closingBank21, Reserve.closingBank22, Reserve.closingBank23] <;> first | decide | split_ifs <;> decide
 
 def Reserve.fee (e : Reserve) (W : WindowCert) (R : Pricing) : ℕ :=
   Koala7024.fee (R.rates e.upper (e.bank W)) e.upper +

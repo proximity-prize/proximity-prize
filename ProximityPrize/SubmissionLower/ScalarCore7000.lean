@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.HallCut
 import ProximityPrize.SubmissionLower.Z6969Pack0795
 import ProximityPrize.SubmissionLower.DdA3
 
@@ -233,4 +234,83 @@ theorem moments : source.E.card = 836325 ∧ (∑ j ∈ source.E, j.q) = 1621393
   · rw [box_count, sum_rows, row0.1, row1.1, row2.1, row3.1, row4.1, row5.1, row6.1, row7.1, row8.1, row9.1, row10.1, row11.1, row12.1, row13.1, row14.1, row15.1, row16.1, row17.1, row18.1, row19.1, row20.1, row21.1, row22.1, row23.1, row24.1, row25.1, row26.1, row27.1, row28.1, row29.1, row30.1, row31.1, row32.1, row33.1, row34.1, row35.1, row36.1, row37.1, row38.1, row39.1, row40.1, row41.1, row42.1, row43.1, row44.1, row45.1, row46.1, row47.1, row48.1, row49.1]
   · rw [box_total, sum_rows, row0.2.1, row1.2.1, row2.2.1, row3.2.1, row4.2.1, row5.2.1, row6.2.1, row7.2.1, row8.2.1, row9.2.1, row10.2.1, row11.2.1, row12.2.1, row13.2.1, row14.2.1, row15.2.1, row16.2.1, row17.2.1, row18.2.1, row19.2.1, row20.2.1, row21.2.1, row22.2.1, row23.2.1, row24.2.1, row25.2.1, row26.2.1, row27.2.1, row28.2.1, row29.2.1, row30.2.1, row31.2.1, row32.2.1, row33.2.1, row34.2.1, row35.2.1, row36.2.1, row37.2.1, row38.2.1, row39.2.1, row40.2.1, row41.2.1, row42.2.1, row43.2.1, row44.2.1, row45.2.1, row46.2.1, row47.2.1, row48.2.1, row49.2.1]
   · rw [box_index, sum_rows, row0.2.2, row1.2.2, row2.2.2, row3.2.2, row4.2.2, row5.2.2, row6.2.2, row7.2.2, row8.2.2, row9.2.2, row10.2.2, row11.2.2, row12.2.2, row13.2.2, row14.2.2, row15.2.2, row16.2.2, row17.2.2, row18.2.2, row19.2.2, row20.2.2, row21.2.2, row22.2.2, row23.2.2, row24.2.2, row25.2.2, row26.2.2, row27.2.2, row28.2.2, row29.2.2, row30.2.2, row31.2.2, row32.2.2, row33.2.2, row34.2.2, row35.2.2, row36.2.2, row37.2.2, row38.2.2, row39.2.2, row40.2.2, row41.2.2, row42.2.2, row43.2.2, row44.2.2, row45.2.2, row46.2.2, row47.2.2, row48.2.2, row49.2.2]
+
+def rowCoverLen (q u t a : ℕ) : ℕ :=
+  min (rowLen q u a) (q + 1 - (a + rowLo q u a + t))
+
+def colCoverLen (q u t b : ℕ) : ℕ :=
+  min (colLenCut q u b) (t - colLo u b)
+
+theorem card_cover_rows (q u t : ℕ) (ht : 0 < t) :
+    ((univ : Finset (Row q u)).filter
+        (fun r => t ≤ (rowJet q u r).c)).card
+      = total (rowCoverLen q u t) (q + 1) := by
+  classical
+  let lhs : Type := {r : Row q u // t ≤ (rowJet q u r).c}
+  let rhs : Type := (a : Fin (q+1)) × Fin (rowCoverLen q u t a)
+  have test (r : Row q u) : t ≤ (rowJet q u r).c ↔ r.2.val < rowCoverLen q u t r.1 := by
+    unfold rowCoverLen
+    change t ≤ q - (r.1.val + (rowLo q u r.1.val + r.2.val)) ↔ _
+    have hi := r.2.isLt
+    omega
+  let e : lhs ≃ rhs :=
+    { toFun := fun r => ⟨r.val.1, ⟨r.val.2, (test r.val).mp r.property⟩⟩
+      invFun := fun r =>
+        let i : Fin (rowLen q u r.1) :=
+          ⟨r.2.val, r.2.isLt.trans_le (min_le_left _ _)⟩
+        ⟨⟨r.1,i⟩, (test ⟨r.1,i⟩).mpr r.2.isLt⟩
+      left_inv := by rintro ⟨⟨a,i⟩,h⟩; rfl
+      right_inv := by rintro ⟨a,i⟩; rfl }
+  calc
+    _ = Fintype.card lhs := by rw [Fintype.card_of_subtype]; simp
+    _ = Fintype.card rhs := Fintype.card_congr e
+    _ = _ := by
+      simp only [rhs, Fintype.card_sigma, Fintype.card_fin, total_eq_sum, Finset.sum_fin_eq_sum_range]
+      exact Finset.sum_congr rfl fun a ha => by simp [Finset.mem_range.mp ha]
+
+theorem card_cover_cols (q u t : ℕ) :
+    ((univ : Finset (ColCut q u)).filter
+        (fun c => (colJetCut q u c).c < t)).card
+      = total (colCoverLen q u t) (min q 107 + 1) := by
+  classical
+  let lhs : Type := {c : ColCut q u // (colJetCut q u c).c < t}
+  let rhs : Type := (b : Fin (min q 107 + 1)) × Fin (colCoverLen q u t b)
+  have test (c : ColCut q u) :
+      (colJetCut q u c).c < t ↔ c.2.val < colCoverLen q u t c.1 := by
+    unfold colCoverLen
+    change colLo u c.1.val + c.2.val < t ↔ _
+    have hi := c.2.isLt
+    omega
+  let e : lhs ≃ rhs :=
+    { toFun := fun c => ⟨c.val.1, ⟨c.val.2, (test c.val).mp c.property⟩⟩
+      invFun := fun c =>
+        let i : Fin (colLenCut q u c.1) :=
+          ⟨c.2.val, c.2.isLt.trans_le (min_le_left _ _)⟩
+        ⟨⟨c.1,i⟩, (test ⟨c.1,i⟩).mpr c.2.isLt⟩
+      left_inv := by rintro ⟨⟨b,i⟩,h⟩; rfl
+      right_inv := by rintro ⟨b,i⟩; rfl }
+  calc
+    _ = Fintype.card lhs := by rw [Fintype.card_of_subtype]; simp
+    _ = Fintype.card rhs := Fintype.card_congr e
+    _ = _ := by
+      simp only [rhs, Fintype.card_sigma, Fintype.card_fin, total_eq_sum, Finset.sum_fin_eq_sum_range]
+      exact Finset.sum_congr rfl fun b hb => by simp [Finset.mem_range.mp hb]
+
+def coverPrice (q u t : ℕ) : ℕ :=
+  total (rowCoverLen q u t) (q + 1) + total (colCoverLen q u t) (min q 107 + 1)
+
+theorem rank_le_coverPrice (q u t : ℕ) (ht : 0 < t) :
+    (packetCut q u).rank ≤ coverPrice q u t := by
+  classical
+  let rows := (univ : Finset (Row q u)).filter (fun r => t ≤ (rowJet q u r).c)
+  let cols := (univ : Finset (ColCut q u)).filter (fun c => (colJetCut q u c).c < t)
+  have hz (r : Row q u) (c : ColCut q u) (hr : r ∉ rows) (hc : c ∉ cols) :
+      packetCut q u r c = 0 := by
+    have hm : ¬ (colJetCut q u c).c ≤ (rowJet q u r).c := by
+      simp only [rows, cols, Finset.mem_filter, Finset.mem_univ, true_and] at hr hc
+      omega
+    simp [packetCut, CJ0.blockEntry, hm]
+  have h := ProximityPrize.Scalar.rank_le_cover (packetCut q u) rows cols hz
+  simpa only [rows, cols, card_cover_rows q u t ht, card_cover_cols, coverPrice] using h
+
 end Koala7000.ScalarCore

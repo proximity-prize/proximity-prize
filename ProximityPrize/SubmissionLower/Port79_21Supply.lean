@@ -60,9 +60,9 @@ private theorem test_finite (x y : Geom) :
     by_cases hx : e none < 24000
     · have hE : Eligible24000 cap24000 e := hR he
       have hg := hE.1
-      have hw := weight_le_add_mul_totalJetDegree 132320 e
-      change e.weight (differentialWeight 132320) ≤ e none + 132320 * e.weight jetDegreeWeight at hw
-      have hc : e.weight (differentialWeight 132320) ≤ 24000 * 179011 - 1 := by omega
+      have hw := weight_le_add_mul_totalJetDegree 132305 e
+      change e.weight (differentialWeight 132305) ≤ e none + 132305 * e.weight jetDegreeWeight at hw
+      have hc : e.weight (differentialWeight 132305) ≤ 24000 * 179002 - 1 := by omega
       have hm : MvPolynomial.monomial e (R.coeff e) ∈ Source :=
         (MvPolynomial.monomial_mem_restrictSupport Geom).mpr (Or.inl ⟨hE, hc⟩)
       exact ⟨⟨_, hm⟩, rfl⟩
@@ -101,8 +101,8 @@ private theorem word_rank (w : I → K) :
 private theorem kernel_rank (w : I → K) :
     sourceNeed ≤ Module.finrank Geom (tests w).ker := by
   have h := (tests w).finrank_range_add_finrank_ker
-  have cols := exact_finrank24000 179011 132320 (by decide) (by decide) (by decide)
-  have eq : Module.finrank Geom Source = 3396027796865209380523050 := cols
+  have cols := exact_finrank24000 179002 132305 (by decide) (by decide) (by decide)
+  have eq : Module.finrank Geom Source = 3396160853388264552729720 := cols
   rw [eq] at h
   have hr := word_rank w
   unfold sourceNeed

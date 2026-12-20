@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Critical10
 import ProximityPrize.SubmissionLower.LocalRingGlue
 
 /-!
-Regular pair components in allocation 01. Count the native primes once.
+Regular pair components in allocation 1. Count the native primes once.
 For every such prime the degree bound applies to the full geometric pair
 and hence to its smaller closed fibre. One physical cut suffices for all
 the failed components, including primes with several geometric branches.
@@ -367,8 +367,8 @@ theorem regular_cover (good:Part21.Good w Γ s) {H:Head w} (full:H.Full)
 /-- Family-level output at the low-window parameters. Each regular mark
 off the head has a native witness, and failure of retention forces the
 same order-four equation to be proper at that witness. -/
-theorem regular_family {u:P1.Words} {del:Finset P1.I} {M:P1.ModelAt 35193 u del}
-    (F:P1.FamilyAt 179011 M Γ) (hi:M.overhead ≤ 975) :
+theorem regular_family {u:P1.Words} {del:Finset P1.I} {M:P1.ModelAt 35211 u del}
+    (F:P1.FamilyAt 179002 M Γ) (hi:M.overhead ≤ 975) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
     ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧

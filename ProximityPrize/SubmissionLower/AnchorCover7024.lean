@@ -231,7 +231,7 @@ def CertWitness (low high limit : ℕ) (cap : Ceiling) (d r h a lam : ℕ) : Pro
   let mHi := high
   let hMax := limit
   let (D_t, w_t, u_t, A_t) := cap
-  ∃ (bk : BankSpec) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
+  ∃ (bk : BankSpec) (directPole : Bool) (s c bonusMode : ℕ) (mcNum p2Num p3Num : ℤ),
     bk.D ≤ D_t ∧ bk.w ≤ w_t ∧ bk.u ≤ u_t ∧ bk.A ≤ A_t ∧
     d ≤ bk.D ∧ r ≤ bk.w ∧ h ≤ bk.u ∧ bk.w ≤ bk.D ∧ bk.w - r ≤ bk.D - d ∧ aMax7014 ≤ bk.A ∧ bk.D ≤ bk.A ∧ bk.D + bk.w ≤ bk.L ∧
     (bonusMode = 0 ∨ (true = true ∧ r = 2 ∧ h = 1 ∧
@@ -267,9 +267,9 @@ def CertWitness (low high limit : ℕ) (cap : Ceiling) (d r h a lam : ℕ) : Pro
      let pR : ℤ := triCount D2 w2 w2 u2
      let pN : ℤ := triDegreeSum D2 w2 w2 u2
      let pI0 : ℤ := triIndexSum D2 w2 w2 u2
-     let fee : ℤ := max 0 (max
+     let fee : ℤ := anchorPoleFee directPole
        ((bk.D : ℤ) * ((L_bk : ℤ) * yR - yN) - (D2 : ℤ) * (((L_bk - (d + r) : ℕ) : ℤ) * pR - pN))
-       (yJ - ((bk.A + 1 - aMax7014 : ℕ) : ℤ) * pR))
+       (yJ - ((bk.A + 1 - aMax7014 : ℕ) : ℤ) * pR) yJ
      let W : ℕ := s * T7014 - c * lam
      let mcostNum : ℤ :=
        if bonusMode = 0 then ((n7014 - T7014 : ℕ) : ℤ) * mcNum + (T7014 : ℤ) * p2Num + (lam : ℤ) * p3Num
@@ -281,7 +281,7 @@ def CertWitness (low high limit : ℕ) (cap : Ceiling) (d r h a lam : ℕ) : Pro
                (p3Num * (max (0 : ℤ) ((lam : ℤ) - 3 * b7014 + 2 - (mLo : ℤ)) - ((2 * T7014 : ℕ) : ℤ)))
      0 < 489 * (((bk.A + 1 : ℕ) : ℤ) * ((W : ℤ) * yR - b7014 * yN + yI0) -
            (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-             (pR * ((W : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+             (pR * anchorPoleIntercept directPole mHi d r W lam - b7014 * pN + pI0 +
                cofactorLossDirect L_bk mLo D2 w2 u2 d r W lam) -
            (mHi : ℤ) * fee) - mcostNum)
 
@@ -329,20 +329,24 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
   rcases hguard_bad with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hD_t, hw_t⟩, hu_t⟩, hA_t⟩, hd_bk⟩, hr_bk⟩, hh_bk⟩, hwD_bk⟩, hwD2⟩, haM_bk⟩, hL_bk⟩, hbonus_ok⟩,
     ⟨⟨⟨⟨hs_le, _⟩, hlo_hi⟩, hW_hi⟩, hW_lo⟩⟩
   have hbonus_prop :
-      iv.bonusMode = 0 ∨ (true = true ∧ r = 2 ∧ h = 1 ∧
-        ((iv.bonusMode = 1 ∧ d ≤ 4) ∨ (iv.bonusMode = 2 ∧ (d = 4 ∨ d = 5)))) := by
+      iv.mode = 0 ∨ (true = true ∧ r = 2 ∧ h = 1 ∧
+        ((iv.mode = 1 ∧ d ≤ 4) ∨ (iv.mode = 2 ∧ (d = 4 ∨ d = 5)))) := by
     match hbm : iv.bonusMode with
-    | 0 => left; rfl
+    | 0 => left; simp [AQInterval.mode, AQInterval.directPole, hbm]
     | 1 =>
       rw [hbm] at hbonus_ok
       simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hbonus_ok
-      right; exact ⟨rfl, hbonus_ok.1.1.1.1.2, hbonus_ok.1.1.1.2, Or.inl ⟨rfl, hbonus_ok.1.1.2⟩⟩
+      have hm : iv.mode = 1 := by simp [AQInterval.mode, AQInterval.directPole, hbm]
+      exact Or.inr ⟨rfl, hbonus_ok.1.1.1.1.2, hbonus_ok.1.1.1.2, Or.inl ⟨hm, hbonus_ok.1.1.2⟩⟩
     | 2 =>
       rw [hbm] at hbonus_ok
       simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq] at hbonus_ok
-      right; exact ⟨rfl, hbonus_ok.1.1.1.1.2, hbonus_ok.1.1.1.2, Or.inr ⟨rfl, hbonus_ok.1.1.2⟩⟩
-    | n + 3 =>
-      rw [hbm] at hbonus_ok; simp at hbonus_ok
+      have hm : iv.mode = 2 := by simp [AQInterval.mode, AQInterval.directPole, hbm]
+      exact Or.inr ⟨rfl, hbonus_ok.1.1.1.1.2, hbonus_ok.1.1.1.2, Or.inr ⟨hm, hbonus_ok.1.1.2⟩⟩
+    | 3 => left; simp [AQInterval.mode, AQInterval.directPole, hbm]
+    | n + 4 =>
+      rw [hbm] at hbonus_ok
+      simp at hbonus_ok
   have hW_pos : 0 < iv.s * T7014 - iv.c * lam := by
     have := Nat.mul_le_mul_left iv.c hiv_hi; omega
   have hW_lt_p : (iv.s * T7014 - iv.c * lam) + L_bk * mHi + hMax < p7014 := by
@@ -363,9 +367,9 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
   set pR : ℤ := (triCount D2 w2 w2 u2 : ℤ)
   set pN : ℤ := (triDegreeSum D2 w2 w2 u2 : ℤ)
   set pI0 : ℤ := (triIndexSum D2 w2 w2 u2 : ℤ)
-  set fee : ℤ := max 0 (max
+  set fee : ℤ := anchorPoleFee iv.directPole
     ((bk.D : ℤ) * ((L_bk : ℤ) * yR - yN) - (D2 : ℤ) * (((L_bk - (d + r) : ℕ) : ℤ) * pR - pN))
-    (yJ - ((bk.A + 1 - aMax7014 : ℕ) : ℤ) * pR))
+    (yJ - ((bk.A + 1 - aMax7014 : ℕ) : ℤ) * pR) yJ
   -- Exact equivalence `evalFv` = `fv` using `rankFromTables_eq_triRank`:
   have hfv_eq : ∀ (a0 v : ℕ),
       evalFv yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 iv.s iv.c a0 v =
@@ -379,12 +383,12 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
     rw [rankFromTables_eq_triRank hwD_bk h1, rankFromTables_eq_triRank hwD2 h2]
   -- Define `(a1p1, a1p2, a1p3)` and `(a2p1, a2p2, a2p3)` matching `checkIntervalCore`:
   set t1 : ℤ × ℤ × ℤ :=
-    match iv.bonusMode with
+    match iv.mode with
     | 0 => let (m, t) := evalMaxPair yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1 iv.b0; (m, t, 0)
     | 1 => let (m, e) := evalBonus1 yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1; (m, e, 0)
     | _ => evalBonus2 yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1
   set t2 : ℤ × ℤ × ℤ :=
-    match iv.bonusMode with
+    match iv.mode with
     | 0 => let (m, t) := evalMaxPair yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014 iv.b1; (m, t, 0)
     | 1 => let (m, e) := evalBonus1 yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014; (m, e, 0)
     | _ => evalBonus2 yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014
@@ -437,9 +441,9 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
   let F (a0 beta0 : ℕ) (p1 p2 p3 : ℤ) (x : ℕ) : ℤ :=
     ((bk.A + 1 : ℕ) : ℤ) * ((((iv.s * T7014 - iv.c * x : ℕ) : ℤ)) * yR - b7014 * yN + yI0) -
       (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
-        (pR * ((((iv.s * T7014 - iv.c * x : ℕ) : ℤ)) - x + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+        (pR * anchorPoleIntercept iv.directPole mHi d r (iv.s * T7014 - iv.c * x : ℕ) x - b7014 * pN + pI0 +
           cofactorLossDirect L_bk mLo D2 w2 u2 d r (iv.s * T7014 - iv.c * x) x) -
-      evalMcost mLo iv.bonusMode beta0 p1 p2 p3 x - (mHi : ℤ) * fee
+      evalMcost mLo iv.mode beta0 p1 p2 p3 x - (mHi : ℤ) * fee
   have hF_convex : ∀ (a0 beta0 : ℕ) (p1 p2 p3 : ℤ),
       (0 : ℤ) ≤ ((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ) → 0 ≤ p2 → 0 ≤ p3 →
       0 < F a0 beta0 p1 p2 p3 iv.lo → 0 < F a0 beta0 p1 p2 p3 iv.hi →
@@ -450,7 +454,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       rw [this]; exact hlo
     · have hspan : (0 : ℤ) < (iv.hi : ℤ) - iv.lo := by omega
       have hmul_loss := mul_le_mul_of_nonneg_left hconv_loss hpc_nn
-      have hmc_conv := evalMcost_convex (mLo := mLo) (bonusMode := iv.bonusMode) (beta := beta0)
+      have hmc_conv := evalMcost_convex (mLo := mLo) (bonusMode := iv.mode) (beta := beta0)
         (p1 := p1) (p2 := p2) (p3 := p3) hiv_lo hiv_hi hp2_nn hp3_nn
       have hcomb :
           ((iv.hi : ℤ) - lam) * F a0 beta0 p1 p2 p3 iv.lo +
@@ -461,39 +465,41 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
             ((iv.hi : ℤ) - iv.lo) *
               (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
                 (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
-                  (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+                  (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
                     cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
-                evalMcost mLo iv.bonusMode beta0 p1 p2 p3 lam - (mHi : ℤ) * fee) -
+                evalMcost mLo iv.mode beta0 p1 p2 p3 lam - (mHi : ℤ) * fee) -
             (((iv.hi : ℤ) - lam) *
               (((bk.A + 1 : ℕ) : ℤ) * ((W_lo : ℤ) * yR - b7014 * yN + yI0) -
                 (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
-                  (pR * ((W_lo : ℤ) - iv.lo + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+                  (pR * anchorPoleIntercept iv.directPole mHi d r W_lo iv.lo - b7014 * pN + pI0 +
                     cofactorLossDirect L_bk mLo D2 w2 u2 d r W_lo iv.lo) -
-                evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.lo - (mHi : ℤ) * fee) +
+                evalMcost mLo iv.mode beta0 p1 p2 p3 iv.lo - (mHi : ℤ) * fee) +
              ((lam : ℤ) - iv.lo) *
               (((bk.A + 1 : ℕ) : ℤ) * ((W_hi : ℤ) * yR - b7014 * yN + yI0) -
                 (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
-                  (pR * ((W_hi : ℤ) - iv.hi + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+                  (pR * anchorPoleIntercept iv.directPole mHi d r W_hi iv.hi - b7014 * pN + pI0 +
                     cofactorLossDirect L_bk mLo D2 w2 u2 d r W_hi iv.hi) -
-                evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.hi - (mHi : ℤ) * fee)) =
+                evalMcost mLo iv.mode beta0 p1 p2 p3 iv.hi - (mHi : ℤ) * fee)) =
             ((((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
               (((iv.hi : ℤ) - lam) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_lo iv.lo +
                ((lam : ℤ) - iv.lo) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_hi iv.hi) -
             (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
               (((iv.hi : ℤ) - iv.lo) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam)) +
-            (((iv.hi : ℤ) - lam) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.lo +
-             ((lam : ℤ) - iv.lo) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.hi -
-             ((iv.hi : ℤ) - iv.lo) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 lam) := by
-          rw [hW_cur_Z, hW_lo_Z, hW_hi_Z]; ring
+            (((iv.hi : ℤ) - lam) * evalMcost mLo iv.mode beta0 p1 p2 p3 iv.lo +
+             ((lam : ℤ) - iv.lo) * evalMcost mLo iv.mode beta0 p1 p2 p3 iv.hi -
+             ((iv.hi : ℤ) - iv.lo) * evalMcost mLo iv.mode beta0 p1 p2 p3 lam) := by
+          cases hp : iv.directPole <;>
+            simp only [anchorPoleIntercept, hp, Bool.false_eq_true, ↓reduceIte] <;>
+            rw [hW_cur_Z, hW_lo_Z, hW_hi_Z] <;> ring
         have hnn : 0 ≤
             ((((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
               (((iv.hi : ℤ) - lam) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_lo iv.lo +
                ((lam : ℤ) - iv.lo) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_hi iv.hi) -
             (((bk.A + 1 : ℕ) : ℤ) - (a0 : ℤ)) *
               (((iv.hi : ℤ) - iv.lo) * cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam)) +
-            (((iv.hi : ℤ) - lam) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.lo +
-             ((lam : ℤ) - iv.lo) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 iv.hi -
-             ((iv.hi : ℤ) - iv.lo) * evalMcost mLo iv.bonusMode beta0 p1 p2 p3 lam) :=
+            (((iv.hi : ℤ) - lam) * evalMcost mLo iv.mode beta0 p1 p2 p3 iv.lo +
+             ((lam : ℤ) - iv.lo) * evalMcost mLo iv.mode beta0 p1 p2 p3 iv.hi -
+             ((iv.hi : ℤ) - iv.lo) * evalMcost mLo iv.mode beta0 p1 p2 p3 lam) :=
           add_nonneg (sub_nonneg.mpr hmul_loss) (sub_nonneg.mpr hmc_conv)
         exact sub_nonneg.mp (hdiff.symm ▸ hnn)
       have h1 : (0 : ℤ) ≤ (iv.hi : ℤ) - lam := by omega
@@ -530,7 +536,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       α * evalFv yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 iv.s iv.c 1 v +
       β * evalFv yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 iv.s iv.c aMax7014 v := by
     intro v; rw [hfv_eq 1 v, hfv_eq aMax7014 v]; dsimp only [α, β, aMax7014]; push_cast; ring
-  -- Now split on `iv.bonusMode = 0 | 1 | 2`!
+  -- Now split on `iv.mode = 0 | 1 | 2`!
   rcases hbonus_prop with hbm0 | ⟨hisHi, hr2, hh1, ⟨hbm1, hd4⟩ | ⟨hbm2, hd45⟩⟩
   · -- `bonusMode = 0` (supporting line):
     set mp1 := evalMaxPair yT.1 yT.2 pT.1 pT.2 bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1 iv.b0
@@ -541,7 +547,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       hF_convex 1 iv.b0 mp1.1 mp1.2 0 hpc1_nn h1s.2.1 le_rfl (by simpa [F, t1, hbm0, mp1] using hd1Lo) (by simpa [F, t1, hbm0, mp1] using hd1Hi)
     have hF2 : 0 < F aMax7014 iv.b1 mp2.1 mp2.2 0 lam :=
       hF_convex aMax7014 iv.b1 mp2.1 mp2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm0, mp2] using hd2Lo) (by simpa [F, t2, hbm0, mp2] using hd2Hi)
-    refine ⟨bk, iv.s, iv.c, 0, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2,
+    refine ⟨bk, iv.directPole, iv.s, iv.c, 0, α * mp1.1 + β * mp2.1, α * mp1.2 + β * mp2.2,
       α * (iv.b0 : ℤ) + β * (iv.b1 : ℤ),
       hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hDA, hL_bk, Or.inl rfl,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
@@ -564,7 +570,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
     · have heq :
           489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
             (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-              (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+              (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
                 cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
             (mHi : ℤ) * fee) -
           (((n7014 - T7014 : ℕ) : ℤ) * (α * mp1.1 + β * mp2.1) + (T7014 : ℤ) * (α * mp1.2 + β * mp2.2) +
@@ -574,7 +580,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       simp only [↓reduceIte]
       change 0 < 489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
           (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-            (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+            (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
               cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
           (mHi : ℤ) * fee) -
         (((n7014 - T7014 : ℕ) : ℤ) * (α * mp1.1 + β * mp2.1) + (T7014 : ℤ) * (α * mp1.2 + β * mp2.2) +
@@ -589,7 +595,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       hF_convex 1 iv.b0 b1.1 b1.2 0 hpc1_nn h1s.2.1 le_rfl (by simpa [F, t1, hbm1, b1] using hd1Lo) (by simpa [F, t1, hbm1, b1] using hd1Hi)
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2 0 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2 0 hpc2_nn h2s.2.1 le_rfl (by simpa [F, t2, hbm1, b2] using hd2Lo) (by simpa [F, t2, hbm1, b2] using hd2Hi)
-    refine ⟨bk, iv.s, iv.c, 1, α * b1.1 + β * b2.1, α * b1.2 + β * b2.2, 0,
+    refine ⟨bk, iv.directPole, iv.s, iv.c, 1, α * b1.1 + β * b2.1, α * b1.2 + β * b2.2, 0,
       hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hDA, hL_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inl ⟨rfl, hd4⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
@@ -615,7 +621,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
     · have heq :
           489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
             (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-              (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+              (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
                 cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
             (mHi : ℤ) * fee) -
           ((n7014 : ℤ) * (α * b1.1 + β * b2.1) + (α * b1.2 + β * b2.2) *
@@ -625,7 +631,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       simp only [OfNat.one_ne_ofNat, ↓reduceIte]
       change 0 < 489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
           (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-            (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+            (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
               cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
           (mHi : ℤ) * fee) -
         ((n7014 : ℤ) * (α * b1.1 + β * b2.1) + (α * b1.2 + β * b2.2) *
@@ -640,7 +646,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       hF_convex 1 iv.b0 b1.1 b1.2.1 b1.2.2 hpc1_nn h1s.2.1 h1s.2.2.1 (by simpa [F, t1, hbm2, b1] using hd1Lo) (by simpa [F, t1, hbm2, b1] using hd1Hi)
     have hF2 : 0 < F aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 lam :=
       hF_convex aMax7014 iv.b1 b2.1 b2.2.1 b2.2.2 hpc2_nn h2s.2.1 h2s.2.2.1 (by simpa [F, t2, hbm2, b2] using hd2Lo) (by simpa [F, t2, hbm2, b2] using hd2Hi)
-    refine ⟨bk, iv.s, iv.c, 2, α * b1.1 + β * b2.1, α * b1.2.1 + β * b2.2.1, α * b1.2.2 + β * b2.2.2,
+    refine ⟨bk, iv.directPole, iv.s, iv.c, 2, α * b1.1 + β * b2.1, α * b1.2.1 + β * b2.2.1, α * b1.2.2 + β * b2.2.2,
       hD_t, hw_t, hu_t, hA_t, hd_bk, hr_bk, hh_bk, hwD_bk, hwD2, haM_bk, hDA, hL_bk,
       Or.inr ⟨hisHi, hr2, hh1, Or.inr ⟨rfl, hd45⟩⟩,
       add_nonneg (mul_nonneg hα h1s.1) (mul_nonneg hβ h2s.1),
@@ -679,7 +685,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       have hcomb_eq :
           489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
             (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-              (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+              (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
                 cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
             (mHi : ℤ) * fee) -
           ((n7014 : ℤ) * (α * b1.1 + β * b2.1) +
@@ -690,7 +696,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
       simp only [OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte]
       change 0 < 489 * (((bk.A + 1 : ℕ) : ℤ) * ((W_cur : ℤ) * yR - b7014 * yN + yI0) -
           (((bk.A + 1 : ℕ) : ℤ) - (a : ℤ)) *
-            (pR * ((W_cur : ℤ) - lam + 3 * (mHi : ℤ)) - b7014 * pN + pI0 +
+            (pR * anchorPoleIntercept iv.directPole mHi d r W_cur lam - b7014 * pN + pI0 +
               cofactorLossDirect L_bk mLo D2 w2 u2 d r W_cur lam) -
           (mHi : ℤ) * fee) -
         ((n7014 : ℤ) * (α * b1.1 + β * b2.1) +
@@ -701,7 +707,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
 def Quote (hi : Bool) (m d r h : ℕ) (cap : Ceiling) : Prop :=
   1 ≤ h → h ≤ (if hi then 7 else 6) → 2 * h ≤ r → r ≤ (if hi then 16 else 13) →
   r - h ≤ d → d ≤ (if hi then 50 else 41) →
-  ∃ low high, low ≤ m ∧ m ≤ high ∧ high ≤ 3429 ∧
+  ∃ low high, low ≤ m ∧ m ≤ high ∧ high ≤ 3439 ∧
     ∀ {a lam}, 1 ≤ a → a ≤ aMax7014 → lamStartExact d r low high ≤ lam →
       lam ≤ (if hi then hMaxHi else hMaxLo) →
       CertWitness low high (if hi then hMaxHi else hMaxLo) cap d r h a lam
@@ -709,7 +715,7 @@ def Quote (hi : Bool) (m d r h : ℕ) (cap : Ceiling) : Prop :=
 theorem quote_book {count : ℕ} {book : ℕ → BankSpec}
     (hda : ∀ i : Fin count, (book i).D ≤ (book i).A)
     {low high : ℕ} {cap : Ceiling} {m d r h : ℕ} {hi : Bool}
-    {ivs : List AQInterval} (hl : low ≤ m) (hu : m ≤ high) (he : high ≤ 3429)
+    {ivs : List AQInterval} (hl : low ≤ m) (hu : m ≤ high) (he : high ≤ 3439)
     (hw : Rated.checkProfileCanon count book low high (if hi then hMaxHi else hMaxLo) cap d r h ivs = true) :
     Quote hi m d r h cap := by
   intro _ _ _ _ _ _

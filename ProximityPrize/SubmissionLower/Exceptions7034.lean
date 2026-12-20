@@ -177,8 +177,8 @@ lemma fee_floor (x y : Box) (s t : ℕ) (hx : x.r ≤ x.d) (hst : t ≤ s) (hby 
   simp only [h0,h1,show zht ⟨0,0,0,1⟩ = 2130706433 from by decide, Nat.cast_zero]
   omega
 
-lemma count_no_spatial {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ)
+lemma count_no_spatial {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ)
     {f : Poly4} (hn : f ≠ 0) (hd : (box f).d = 0) (ha : (box f).a < p7000)
     {Δ : Finset K} (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) f = 0) :
     (Δ.card : ℤ) ≤ zht (box f) := by
@@ -201,17 +201,17 @@ lemma count_no_spatial {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   unfold zht
   exact_mod_cast hc.trans hb
 
-lemma cp_bound (k : ℕ) (hk : k ≤ 135111) : cpConst k ≤ 600000 := by
+lemma cp_bound (k : ℕ) (hk : k ≤ 135130) : cpConst k ≤ 600000 := by
   simp only [cpConst,T7000,n7000]
   refine max_le (by decide) (max_le (by omega) ?_)
-  have ha : 0 < 179011 - k := by omega
-  have hb : ((2 * k + 8) * (262144 - 179011) + (179011 - k) - 1) / (179011 - k) ≤ 599988 := by
+  have ha : 0 < 179002 - k := by omega
+  have hb : ((2 * k + 8) * (262144 - 179002) + (179002 - k) - 1) / (179002 - k) ≤ 599988 := by
     rw [Nat.div_le_iff_le_mul_add_pred ha]
     omega
   omega
 
-lemma count_static {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma count_static {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 3440 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     {f : Poly4} (hn : f ≠ 0) (hd : (box f).d ≤ 118) (ha : (box f).a = 0) (hb : (box f).b = 0)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) f = 0) :
     (Δ.card : ℤ) ≤ 2130706433 * ((box f).d : ℤ) := by

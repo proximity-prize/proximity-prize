@@ -64,18 +64,18 @@ open Koala7000.Cascade26A
 open Projection
 
 def TriBound (l h d k : ℕ) : Prop :=
-  ∀ {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Poly4} {a : ℕ},
-    151 ≤ M.overhead → M.overhead ≤ 3429 →
+  ∀ {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 179002 M Γ} {p : Poly4} {a : ℕ},
+    122 ≤ M.overhead → M.overhead ≤ 3429 →
     l ≤ M.overhead.toNat → M.overhead.toNat ≤ h →
     Triad p d a → p.degreeOf 3 = a → 1 ≤ a → a ≤ 490 →
     ∀ {Δ : Finset K}, Δ ⊆ Γ →
     (∀ γ ∈ Δ, MvPolynomial.eval (jetPoint M F γ) p = 0) → Δ.card ≤ k
 
 def TwoBound (l h d k : ℕ) : Prop :=
-  ∀ {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 179011 M Γ} {p : Poly4} {a : ℕ},
-    151 ≤ M.overhead → M.overhead ≤ 3429 →
+  ∀ {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 179002 M Γ} {p : Poly4} {a : ℕ},
+    122 ≤ M.overhead → M.overhead ≤ 3429 →
     l ≤ M.overhead.toNat → M.overhead.toNat ≤ h →
     Pencil p d a → p.degreeOf 3 = a → 1 ≤ a → a ≤ 490 →
     ∀ {Δ : Finset K}, Δ ⊆ Γ →

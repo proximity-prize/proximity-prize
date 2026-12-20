@@ -21,10 +21,10 @@ noncomputable section
 
 
 variable {q : Device} {p f Q : Poly4} {c : Tariff}
-    {d a a0 r l h k e : ℕ} {u del} {M : P1.ModelAt 35193 u del}
-    {Γ : Finset K} {F : P1.FamilyAt 179011 M Γ}
+    {d a a0 r l h k e : ℕ} {u del} {M : P1.ModelAt 35211 u del}
+    {Γ : Finset K} {F : P1.FamilyAt 179002 M Γ}
 
-theorem scaled_count (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem scaled_count (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hsup : sourceOf q p d a (sample M F) Q) (hmax : a ≤ 490)
     (hcheck : meets q c k d r l h e)
     (hi : Irreducible f) (hsize : box f ≤ ⟨spanD d,4,490,490⟩)
@@ -69,7 +69,7 @@ def schedule (lo hi d a0 a1 goal : ℕ) (c : Tariff) (e L : ℕ) (q : Device) (k
 
 
 theorem schedule_count {lo hi a1 goal L : ℕ}
-    (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+    (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
     (hl : lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ hi)
     (h : schedule lo hi d a0 a1 goal c e L q k)
     (hp : Triad p d a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a)

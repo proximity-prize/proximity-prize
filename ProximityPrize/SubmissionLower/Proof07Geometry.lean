@@ -5,7 +5,7 @@ import ProximityPrize.SubmissionLower.Port79_41
 import ProximityPrize.SubmissionLower.Port79_42
 import ProximityPrize.SubmissionLower.Merge03Geometry
 /-!
-Allocation 01, §§8–9. The indices in the sums are native primes.
+Allocation 1, §§8–9. The indices in the sums are native primes.
 Geometric primes are chosen over them, one per index. An individual
 label may use a different chart from every other label in its bin.
 -/

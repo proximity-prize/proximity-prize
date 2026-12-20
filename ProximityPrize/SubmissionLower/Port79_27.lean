@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Jet4_SymbolicPower
 
 /-!
-Low window, allocation 01. The derivative and ideal arguments use the public
+Low window, allocation 1. The derivative and ideal arguments use the public
 multi-index Hasse operators, with no perfectness assumption on the field.
 The only message parameters in this file are those of the 6979 calculation.
 -/

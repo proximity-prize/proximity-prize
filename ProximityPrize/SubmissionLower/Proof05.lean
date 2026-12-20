@@ -4,7 +4,7 @@ import ProximityPrize.SubmissionLower.Port79_28
 import ProximityPrize.SubmissionLower.Port79_41
 
 /-!
-Allocation 01, §§8–9. Disjoint fibres for the *whole* early locus, and
+Allocation 1, §§8–9. Disjoint fibres for the *whole* early locus, and
 separately for a single block root. No choice of a different block at
 different marks is needed. The small factors of the high order equation
 are counted with multiplicity, unlike the factors of the block root.

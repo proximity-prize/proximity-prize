@@ -35,8 +35,8 @@ lemma larger_shift {c : Tariff} (h : goodPrice c) {x : Box} (hd : x.d ≤ 21)
   simp only [flatFee,mix,zht,rev,ha,Nat.cast_zero,Nat.cast_one,Nat.cast_ofNat,mul_zero,zero_mul]
   omega
 
-theorem larger_boundary {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem larger_boundary {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     {c : Tariff} (hc : goodPrice c) {f : Poly4} (hf : Irreducible f)
     (hsize : box f ≤ ⟨21,4,490,490⟩)
     (he : (box f).r = 0 ∨ (box f).a = 0)

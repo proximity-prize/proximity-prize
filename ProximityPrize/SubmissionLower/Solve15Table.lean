@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Solve15Rates
 
-/-! Rectangles for the allocation 01 deletion comparisons. Each leaf supplies
+/-! Rectangles for the allocation 1 deletion comparisons. Each leaf supplies
 an order lower bound and proves the comparisons by kernel reduction. -/
 
 set_option autoImplicit false

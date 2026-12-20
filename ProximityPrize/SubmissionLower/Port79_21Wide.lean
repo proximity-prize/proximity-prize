@@ -224,9 +224,9 @@ instance pointFinite (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
   Module.Finite.of_injective (flatten Γ s r) (flatten_injective Γ s r)
 
 theorem point_upper (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) :
-    Module.finrank Geom (pointLayer Γ s r) ≤ 382001848311988881263803050 := by
-  have hd : Module.finrank Geom Padded = 382001848311988881263803050 :=
-    exact_finrank24000 8432500 132320 (by decide) (by decide) (by decide)
+    Module.finrank Geom (pointLayer Γ s r) ≤ 382002394218445417429689720 := by
+  have hd : Module.finrank Geom Padded = 382002394218445417429689720 :=
+    exact_finrank24000 8432500 132305 (by decide) (by decide) (by decide)
   exact (LinearMap.finrank_le_finrank_of_injective (f := flatten Γ s r)
     (flatten_injective Γ s r)).trans hd.le
 
@@ -234,7 +234,7 @@ theorem powers_mem (h : Good w Γ s) {r : ℕ} {P : Row 4} (hp : P ∈ bank w (l
     (j : Fin copies) : MvPolynomial.C (Polynomial.X ^ j.val) * P ∈ pointLayer Γ s r := by
   refine ⟨fun m hm => hp.1 m (support_C_mul _ _ hm), ?_, ?_⟩
   · intro m hm
-    have hb : (P.coeff m).natDegree + wt m < 4296264000 :=
+    have hb : (P.coeff m).natDegree + wt m < 4296048000 :=
       (hp.2.1 m (support_C_mul _ _ hm)).trans_le (Nat.sub_le _ _)
     have hj : j.val < 198073488001 := j.isLt
     rw [MvPolynomial.coeff_C_mul]
@@ -269,7 +269,7 @@ theorem point_mass (h : Good w Γ s) :
 theorem point_margin (h : Good w Γ s) :
     4 * 599 * Module.finrank Geom (pointLayer Γ s 0) <
       5 * ∑ r ∈ Finset.Icc 1 layers, Module.finrank Geom (pointLayer Γ s r) := by
-  have margin : 4 * 599 * 382001848311988881263803050 <
+  have margin : 4 * 599 * 382002394218445417429689720 <
       5 * 183581712065183007600746235513 := by decide
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (point_upper Γ s 0))
     (margin.trans_le (Nat.mul_le_mul_left 5 (point_mass h)))

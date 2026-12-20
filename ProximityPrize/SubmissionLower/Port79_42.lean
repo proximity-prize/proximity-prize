@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Pack_K1_14_3_2_7Proof
 import ProximityPrize.SubmissionLower.Assemble
 
 /-!
-Allocation 01, §9. A derivative or a single companion for many retained
+Allocation 1, §9. A derivative or a single companion for many retained
 surfaces. All orders below are symbolic powers in the native coefficient
 field. The proper mixed cut is a separate input. No old message predicate
 is used.
@@ -59,7 +59,7 @@ theorem head_bound {d:ℕ → ℕ} {k s:ℕ} (h0:d 0 = s) (hl:TwoLoss d k) :
     rw [mass_succ]
     nlinarith only [ih (by omega),step j hj]
 
-/-- Both choices of simultaneous order in allocation 01. -/
+/-- Both choices of simultaneous order in allocation 1. -/
 def OrderCase (loss r:ℕ):Prop:=
   (loss = 3 ∧ r = 456) ∨ (loss = 14 ∧ r = 439)
 
@@ -852,20 +852,20 @@ at most 83133 misses. Every such site is automatically a proper test. -/
 theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     (Γ:Finset α) (hits:α → Finset I) {u:ℕ}
     (hN:Fintype.card I = 262144) (hu:0 < u)
-    (ha: ∀ a ∈ Γ,179011 ≤ (hits a).card)
-    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 132320)
+    (ha: ∀ a ∈ Γ,179002 ≤ (hits a).card)
+    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 132305)
     (ht: ∀ i,(∃ b ∈ Γ,i ∉ hits b) → (Γ.filter fun a => i ∈ hits a).card ≤ u) :
     Γ.card ≤ 2*u:=by
   by_cases h:Γ.Nonempty
   · obtain ⟨b,hb⟩:=h
     let M:=univ \ hits b
-    have hM:M.card ≤ 83133:=by
+    have hM:M.card ≤ 83142:=by
       dsimp only [M]
       rw [card_sdiff_of_subset (subset_univ _),card_univ,hN]
       have:=ha b hb
       omega
     have hlo (a:α) (haa:a ∈ Γ.erase b) :
-        46691 ≤ (M.filter fun i => i ∈ hits a).card:=by
+        46697 ≤ (M.filter fun i => i ∈ hits a).card:=by
       have eq: (M.filter fun i => i ∈ hits a) = hits a \ hits b:=by
         ext i
         simp [M,and_comm]
@@ -878,9 +878,9 @@ theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     have hhi (i:I) (hi:i ∈ M): ((Γ.erase b).filter fun a => i ∈ hits a).card ≤ u:=
       (card_le_card (filter_subset_filter _ (erase_subset b Γ))).trans
         (ht i ⟨b,hb,(mem_sdiff.mp hi).2⟩)
-    have hcount: (Γ.card-1)*46691 ≤ 83133*u:=by
+    have hcount: (Γ.card-1)*46697 ≤ 83142*u:=by
       calc
-        _ = ∑ _a ∈ Γ.erase b,(46691:ℕ):=by
+        _ = ∑ _a ∈ Γ.erase b,(46697:ℕ):=by
           rw [sum_const,card_erase_of_mem hb,smul_eq_mul]
         _ ≤ ∑ a ∈ Γ.erase b,(M.filter fun i => i ∈ hits a).card:=sum_le_sum hlo
         _ = ∑ i ∈ M,((Γ.erase b).filter fun a => i ∈ hits a).card:=by
@@ -899,9 +899,9 @@ open scoped Classical
 with a miss is bounded on this piece, not just on a larger family. -/
 theorem message_capacity {α:Type} [DecidableEq α] (Γ:Finset α)
     (s:α → Polynomial K1.K) (w:K1.I → K1.K) {u:ℕ} (hu:0 < u)
-    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 132320)
+    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 132305)
     (hinj:Set.InjOn s (Γ:Set α))
-    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179011 ≤ A.card ∧
+    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179002 ≤ A.card ∧
       ∀ i ∈ A,(s a).eval (K1.node i) = w i)
     (ht: ∀ i,(∃ b ∈ Γ,(s b).eval (K1.node i) ≠ w i) →
       (Γ.filter fun a => (s a).eval (K1.node i) = w i).card ≤ u) :

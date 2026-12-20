@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Middle-Band Donor Banks for KoalaBear 70.39 Bits (`MiddleBanks7000.lean`)
 
-Covers every integer overhead `h ∈ [151, 3429]` at `T = 179011` (`radius = 137/432`)
+Covers every integer overhead `h ∈ [122, 3444]` at `T = 179002` (`radius = 1007/3175`)
 across consecutive windows. The one-pole tests and the symmetric source are
 augmented by a list of rectangular two-pole tests in each window.
 
@@ -18,7 +18,7 @@ augmented by a list of rectangular two-pole tests in each window.
    exactly equal to `triCount`/`triDegreeSum`/`triIndexSum`, `triRank`, and `(pluckerU, pluckerG)`.
 2. Nine per-window `decide +kernel` certificates (`win1_ok`..`win9_ok`) verifying strictly positive
    Plucker surplus at both window endpoints (hence throughout `[lo, hi]` by affine linearity in `h`),
-   together with `A < K1.p` and `0 < S * 179011 + l * h * (D + w) < K1.p`.
+   together with `A < K1.p` and `0 < S * 179002 + l * h * (D + w) < K1.p`.
 3. Top-level instantiation `middle_banks_7000` producing genuine nonzero postgraph 1-pole and
    2-pole donors vanishing on all retained shifts `γ ∈ Γ` and all active Hasse shifts `r ≤ g`.
 -/
@@ -1278,7 +1278,7 @@ theorem triRankFastB_eq (S D w t u : ℕ) :
   unfold triRankFastB triRankFast
   simpa using hQ (D + 1) 0
 
-/-! ### 2. Window Certificate Table (`h ∈ [151, 3429]`) -/
+/-! ### 2. Window Certificate Table (`h ∈ [122, 3444]`) -/
 
 structure BankRow where
   S : ℕ
@@ -1303,7 +1303,7 @@ structure WindowCert where
   skU : BankRow
   residual : Bool := false
 
-def T7000 : ℕ := 179011
+def T7000 : ℕ := 179002
 def b7000 : ℕ := 131071
 def n7000 : ℕ := 262144
 def p7000 : ℕ := 2130706433

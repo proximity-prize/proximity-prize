@@ -180,8 +180,8 @@ private lemma splitPartner_of_source {θ : Poly4} {θ0 G : Source2} {c : BaseFie
 Wraps `Anchor25Q.anchor_25q_lo_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` with separate factor bounds. -/
-theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
+theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)
@@ -279,12 +279,12 @@ theorem terminal_partner_lo {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M :
       rw [aeval_jetPoint_sourceToPoly4 M F γ hG_1p, hGv, map_zero]
 
 
-/-- **Terminal Moving Positive-`E` Partner (HI Band `2601 ≤ m ≤ 3429`):**
+/-- **Terminal Moving Positive-`E` Partner (HI Band `2601 ≤ m ≤ 3439`):**
 Wraps `Anchor25Q.anchor_25q_hi_7014`, returning `Vs` (at most `2` nonzero moving-value exception
 polynomials of cap `((d, 0, 0, 0), a)` when `w = 2 ∧ u = 1 ∧ d ≤ 5`, else empty) and a coprime
 4-cap partner `G4` with separate factor bounds. -/
-theorem terminal_partner_hi {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem terminal_partner_hi {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 2601 ≤ M.overhead) (hhi : M.overhead ≤ 3439)
     {D8 w8 t8 u8 A8 W8 D9 w9 t9 u9 A9 W9 g8 g9 : ℕ} {P8 P9 : Source2}
     (hP8_ne : P8 ≠ 0) (hP8_amb : P8 ∈ Koala7000.Plucker.TriWeightedAmbient D8 w8 t8 u8 A8 0 (b7000 + M.overhead.toNat) W8)
     (hP9_ne : P9 ≠ 0) (hP9_amb : P9 ∈ Koala7000.Plucker.TriWeightedAmbient D9 w9 t9 u9 A9 0 (b7000 + M.overhead.toNat) W9)

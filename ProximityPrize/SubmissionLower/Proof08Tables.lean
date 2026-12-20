@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Proof08Pricing
 import ProximityPrize.SubmissionLower.Proof08Prefix
 
 /-!
-Exact retained pricing tables, allocation 01. Each leaf checks one natural
+Exact retained pricing tables, allocation 1. Each leaf checks one natural
 price and one charge comparison. The dissection proofs need no recursion
 over a coordinate range. Prefix cases specify the number of preceding
 layers, allowing direct comparison to Part27.rootBox.

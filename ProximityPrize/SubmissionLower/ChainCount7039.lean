@@ -59,7 +59,7 @@ open Koala7024 Koala7024.Contact Koala7014.ReverseCheck
 open Koala7000.MiddleBanks (WindowCert BankRow)
 open Koala7014.Bezout4Cap
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A B C : Finset K} {W : WindowCert} {e : Reserve} {s : Stage} {f : ℕ}
     {D : Donors (xPlan W) A (kernels M F)} {g : Factors (D.G 4)}
 

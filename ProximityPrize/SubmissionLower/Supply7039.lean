@@ -28,10 +28,10 @@ open scoped Classical
 
 noncomputable section
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
+variable {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
 
-lemma price_source (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma price_source (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
@@ -44,7 +44,7 @@ lemma price_source (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     hP hlt (hs.trans hA) D hG f
 
 
-lemma detected_of_tested (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma detected_of_tested (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))

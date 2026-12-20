@@ -1409,7 +1409,7 @@ end Weights
 
 
 /-! Low graph specialization. These are the cap coordinates used for
-allocation 01, including the zero fifth-jet cap of the lower equation. -/
+allocation 1, including the zero fifth-jet cap of the lower equation. -/
 
 def graphDirection (b j:ℕ):Caps 3:= ![b - 1,j - 2,1]
 def firstCap (b j:ℕ):Caps 3:= ![b,j,0]

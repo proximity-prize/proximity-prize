@@ -55,35 +55,48 @@ open Koala7000.Anchor25QCert (Ceiling Quote)
 def patch (d r u : ℕ) :=
   r = 4 ∧ ((u = 1 ∧ 11 ≤ d ∧ d ≤ 12) ∨ (u = 2 ∧ 10 ≤ d ∧ d ≤ 12))
 
-structure Coverage44 : Prop where
-  ordinary : Koala7000.Anchor25QCert.Coverage
-  extra : ∀ {m d r u}, 2601 ≤ m → m ≤ 3200 → patch d r u → Quote true m d r u (466,148,74,2350000)
+def patchBank (m : ℕ) : Ceiling :=
+  if m ≤ 3100 then (466,148,74,2350000)
+  else if m ≤ 3200 then (480,154,75,2350000)
+  else if m ≤ 3280 then Reserve.closingBank21
+  else if m ≤ 3349 then Reserve.closingBank22
+  else Reserve.closingBank23
+
+structure Coverage44 (m : ℕ) : Prop where
+  low : ∀ {d r u}, 122 ≤ m → m ≤ 2600 →
+    ¬(u = 1 ∧ (r = 2 ∧ d ≤ 11 ∨ r = 3 ∧ 5 ≤ d ∧ d ≤ 11)) →
+    Quote false m d r u (Koala7000.Anchor25QCert.tierBankLo d r u)
+  high : ∀ {d r u}, 2601 ≤ m → m ≤ 3439 →
+    ¬(u = 1 ∧ (r = 2 ∧ d ≤ 11 ∨ r = 3 ∧ 5 ≤ d ∧ d ≤ 11)) →
+    ¬patch d r u → Quote true m d r u (Koala7000.Anchor25QCert.tierBankHi d r u)
+  extra : ∀ {d r u}, 2601 ≤ m → m ≤ 3439 → patch d r u → Quote true m d r u (patchBank m)
 
 private theorem bank_hi (x : Class4) {W : WindowCert} (h : 2600 < W.hi)
-    (hn : ¬ (W.hi ≤ 3200 ∧ patch x.1.1 x.1.2.2.2 x.1.2.2.1)) :
+    (hn : ¬ patch x.1.1 x.1.2.2.2 x.1.2.2.1) :
     leClass4 (bankCap (Koala7000.Anchor25QCert.tierBankHi x.1.1 x.1.2.2.2 x.1.2.2.1))
       ((tier x).bank W) := by
   rw [Reserve.bank.eq_def, ite_eq_right (not_le_of_gt h)]
   unfold patch at hn
   unfold tier wideCase Koala7000.Anchor25QCert.tierBankHi
+  simp only [Reserve.highPlainCeiling, Reserve.closingBank21, Reserve.closingBank22, Reserve.closingBank23]
   split_ifs <;> unfold leClass4 leCap4 <;> first | decide | omega
 
-private theorem high_offer (cov : Coverage44) {W : WindowCert} {m : ℕ}
-    (hb : 2600 < W.hi) (hl : 2601 ≤ m) (hh : m ≤ 3429) (hw : m ≤ W.hi)
+private theorem high_offer {W : WindowCert} {m : ℕ} (cov : Coverage44 m)
+    (hb : 2600 < W.hi) (hl : 2601 ≤ m) (hh : m ≤ 3439) (wl : W.lo ≤ m) (hw : m ≤ W.hi)
     (x : Class4)
     (hreg : ¬(x.1.2.2.1 = 1 ∧ (x.1.2.2.2 = 2 ∧ x.1.1 ≤ 11 ∨
       x.1.2.2.2 = 3 ∧ 5 ≤ x.1.1 ∧ x.1.1 ≤ 11))) :
     ∃ cap, Quote true m x.1.1 x.1.2.2.2 x.1.2.2.1 cap ∧
       leClass4 (bankCap cap) ((tier x).bank W) := by
-  by_cases h : W.hi ≤ 3200 ∧ patch x.1.1 x.1.2.2.2 x.1.2.2.1
-  · refine ⟨_,cov.extra hl (hw.trans h.1) h.2,?_⟩
+  by_cases h : patch x.1.1 x.1.2.2.2 x.1.2.2.1
+  · refine ⟨_,cov.extra hl hh h,?_⟩
     rw [Reserve.bank.eq_def,ite_eq_right (not_le_of_gt hb)]
-    have hr := h.2.1
-    have ht : tier x = .plain := by unfold tier wideCase;split_ifs <;> first | rfl | omega
+    have hr := h.1
+    have ht : tier x = .plain := by unfold tier wideCase; split_ifs <;> first | rfl | omega
     rw [ht]
-    simp only [if_pos h.1]
-    exact leClass4_refl _
-  · exact ⟨_,Koala7000.Anchor25QCert.regular cov.ordinary (hi := true) hl hh hreg,bank_hi x hb h⟩
+    unfold patchBank Reserve.highPlainCeiling Reserve.closingBank21 Reserve.closingBank22 Reserve.closingBank23
+    split_ifs <;> unfold leClass4 leCap4 <;> first | decide | omega
+  · exact ⟨_,cov.high hl hh hreg h,bank_hi x hb h⟩
 
 /-- Any certified ceiling may be used for the given terminal divisor. -/
 def Menu {W : WindowCert} {A : Finset K} {J : Marks}
@@ -97,8 +110,8 @@ def Menu {W : WindowCert} {A : Finset K} {J : Marks}
       ¬p ∣ U*V ∧ HasCap4 U (bankCap cap) ∧ HasCap4 V (exactClass4 p) ∧
       ∀ γ ∈ A, p ∈ J γ → (∃ q ∈ Vs, q ∈ J γ) ∨ U*V ∈ J γ
 
-theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 3429)
+theorem quotient_oracle {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (cov : Coverage44 M.overhead.toNat) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 3439)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -155,14 +168,13 @@ theorem quotient_oracle (cov : Coverage44) {u del} (M : P1.ModelAt 35193 u del) 
       omega
     obtain ⟨_,hband⟩ := anchor_info D
     rcases hband with ⟨ha,_⟩ | ⟨ha,hb,_⟩
-    · have qi := Koala7000.Anchor25QCert.regular cov.ordinary (hi := false) (m := M.overhead.toNat)
-        (by change 151 ≤ _; omega) (by change _ ≤ 2600; omega) reg
+    · have qi := cov.low (by omega) (by omega) reg
       obtain ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩ :=
         menu p hp (Koala7000.Anchor25QCert.tierBankLo (exactClass4 p).1.1 (exactClass4 p).1.2.2.2 (exactClass4 p).1.2.2.1)
           (by rw [decide_eq_false (not_lt.mpr ha)]; exact qi)
       exact ⟨Vs,U,V,hc,hvals,huv,hasCap4_mono (bank_lo (exactClass4 p) ha) hU,hV,hvan⟩
     · obtain ⟨cap,qi,hc'⟩ := high_offer cov hb (by omega : 2601 ≤ M.overhead.toNat)
-        (by omega) hW_hi (exactClass4 p) reg
+        (by omega) hW_lo hW_hi (exactClass4 p) reg
       obtain ⟨Vs,U,V,hc,hvals,huv,hU,hV,hvan⟩ :=
         menu p hp cap (by rw [decide_eq_true hb];exact qi)
       exact ⟨Vs,U,V,hc,hvals,huv,hasCap4_mono hc' hU,hV,hvan⟩

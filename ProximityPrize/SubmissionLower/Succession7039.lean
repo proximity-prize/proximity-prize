@@ -108,20 +108,20 @@ def listOK (W : WindowCert) (e : Reserve) (f : ℕ) : List Stage → Prop
 def payTotal (W : WindowCert) (e : Reserve) (ss : List Stage) :=
   staticPrice W + cost (xPlan W) e + priceList W e W.skI.A ss
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A B C : Finset K} {W : WindowCert} {e : Reserve} {s : Stage} {f : ℕ}
 
-abbrev kernels {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+abbrev kernels {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) : Marks := fun γ => pointKer4 (jetPoint M F γ)
 
 /-- A stage can offer a section at any of its surviving marks. -/
-def Detected (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
+def Detected (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (A : Finset K) (W : WindowCert) (s : Stage) : Prop :=
   ∃ a : Helper s.r s.m, startingPrice W A (kernels M F) a.q ∧
     WitnessAt M F A (A.filter (fun γ => ¬ jetZero s.m (kernels M F) a.q γ))
       (rowClass4 s.r).1 s.r.A s.r.g
 
-def Package (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
+def Package (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (A : Finset K) (W : WindowCert) (ss : List Stage) : Prop :=
   LastCut M F A (rowClass4 W.h0).1 W.h0.A W.h0.g ∧
   (∀ s ∈ ss, Detected M F A W s) ∧

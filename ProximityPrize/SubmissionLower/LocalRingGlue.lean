@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Port79_25
 import ProximityPrize.SubmissionLower.Jet4_Bezout5D
 import ProximityPrize.SubmissionLower.Jet4_SymbolicPower
 
-/-! Local algebra for the low window of allocation 01. -/
+/-! Local algebra for the low window of allocation 1. -/
 
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -1492,7 +1492,7 @@ theorem low_split {P:Ideal NativeJets} {B W:Ideal GeoJets} {g q:NativeJets}
   exact ⟨split_order (S:=S) (g:=g) (q:=q) (n:=n) hp hb.isPrime hw over over'
     hne hB (form.order ht),hcut.assigned S hB⟩
 
-/-- Allocation 01. Either the surface is already the whole extended
+/-- Allocation 1. Either the surface is already the whole extended
 prime, or the iterated native tangent gives the prescribed weighted cut
 at every regular mark assigned to the contraction. -/
 theorem low_dichotomy {P:Ideal NativeJets} {B:Ideal GeoJets} {g q:NativeJets}

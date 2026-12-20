@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Link14Boundary
 import ProximityPrize.SubmissionLower.Link14Whole
 
-/-! Allocation 01. The early proof uses the actual lower product and the
+/-! Allocation 1. The early proof uses the actual lower product and the
 fixed set of early factors. All three estimates are independent of
 the deletion table and the later point-factor payments. -/
 

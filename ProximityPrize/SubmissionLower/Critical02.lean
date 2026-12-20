@@ -5,7 +5,7 @@ import ProximityPrize.SubmissionLower.Proof05Routes
 import ProximityPrize.SubmissionLower.Proof05Linear
 import ProximityPrize.SubmissionLower.Proof06
 import ProximityPrize.SubmissionLower.Proof07Continued
-/-! Allocation 01. All incidences below refer to the original scalar map. -/
+/-! Allocation 1. All incidences below refer to the original scalar map. -/
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 100000
@@ -446,7 +446,7 @@ end Cycle
 section Sites
 open Part23 (Slices Upper delta)
 
-def lambda:ℝ:=262144 * 132616 / 179011
+def lambda:ℝ:=262144 * 132616 / 179002
 
 theorem lambda_pos:0 < lambda:=by unfold lambda; norm_num
 
@@ -483,11 +483,11 @@ theorem pay_weighted (h:Part19.Messages6979 w Δ s) (r:K → ℕ)
   · obtain ⟨i,hi,_,hc⟩:=Part19.weighted_site h hm r
     let l:=132616 - (Part19.commonHits w Δ s).card
     have hl:0 < l:=Nat.sub_pos_of_lt ((h.common_le hm).trans_lt (by decide))
-    have hcast:179011 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
+    have hcast:179002 * (l:ℝ) * ((∑ a ∈ Δ,r a:ℕ):ℝ) ≤
         132616 * 262144 * ((∑ a ∈ hits w s Δ i,r a:ℕ):ℝ):=by
       exact_mod_cast hc
     have step:=hcast.trans (mul_le_mul_of_nonneg_left (tests i hi) (by norm_num))
-    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179011 * (l:ℝ) by positivity)
+    apply le_of_mul_le_mul_left _ (show (0:ℝ) < 179002 * (l:ℝ) by positivity)
     exact step.trans_eq (by unfold lambda; dsimp only [l]; ring)
   exact single (le_of_not_gt hm)
 
@@ -2563,8 +2563,8 @@ theorem populate (hm:Part19.Messages6979 w Γ s)
     (fun _ hg => factor_cover hm hp full hs pointTests hg) plan
 
 def LocalInput:Prop:=
-  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 35193 u del) (Γ:Finset K)
-    (F:P1.FamilyAt 179011 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
+  ∀ (u:P1.Words) (del:Finset I) (M:P1.ModelAt 35211 u del) (Γ:Finset K)
+    (F:P1.FamilyAt 179002 M Γ),1 ≤ M.overhead → M.overhead ≤ 975 →
     ∀ hm:Part19.Messages6979 M.word Γ F.scalar,Occupancy M.word Γ F.scalar →
     ∀ P:K1_13.PoleData Γ F.scalar,Part20.Aligned M P → Restored M.word P →
     ∀ R:Row 4,Point Γ F.scalar R →

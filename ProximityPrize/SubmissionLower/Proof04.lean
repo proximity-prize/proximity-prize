@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Proof04Sizes
 
 /-!
-# Mixed sizes on the low chart (allocation 01, §§7–8)
+# Mixed sizes on the low chart (allocation 1, §§7–8)
 
 The graph equations are the image of the original row and its total
 derivative. The bound on the section counts local lengths of the actual

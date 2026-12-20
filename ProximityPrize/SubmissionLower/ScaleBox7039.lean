@@ -69,8 +69,8 @@ lemma flatFee_mono_right {x y y1 : Box} {s u : ℕ} (h : y ≤ y1) (hx : x.r ≤
   unfold flatFee
   gcongr <;> assumption
 
-theorem pairEstimate {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem pairEstimate {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     {f g : Poly4} (hf : Irreducible f) (hnd : ¬ f ∣ g)
     {x y : Box} (hx : box f ≤ x) (hy : box g ≤ y) (hxrd : x.r ≤ x.d)
     {s t : ℕ} (ht : t ≤ s) (hs : s ≤ 620) (ht' : t ≤ 150) (hAllow : allowed c s t) (hpos : 1 ≤ s)

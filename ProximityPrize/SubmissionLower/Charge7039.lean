@@ -85,11 +85,11 @@ instance (q : Device) (c : Tariff) (d a0 l h : ℕ) : Decidable (passes q c d a0
 def seen (q : Device) (pts : (Fin 4 → BaseField) → Prop) :=
   Supply q.r.D q.r.t q.r.u q.r.w q.A q.r.A q.m q.r.g pts
 
-def sample {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt 179011 M Γ)
+def sample {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt 179002 M Γ)
     (J : Fin 4 → BaseField) : Prop := ∃ γ ∈ Γ, J = jetPoint M F γ
 
-theorem device_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem device_count {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
     {q : Device} {c : Tariff} {p f : Poly4} {d a a0 l h : ℕ}
     (hp : Pencil p d a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a)
     (hmin : a0 ≤ a) (hmax : a ≤ 490)

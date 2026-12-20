@@ -142,8 +142,8 @@ lemma count_factors {Γ : Finset K} (V : K → Fin 4 → BaseField)
     rw [exactClass4_mul hq.ne_zero ha0, ha]
     omega
 
-theorem plane_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem plane_count {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 3440 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     {f g : Poly4} (hf : f ≠ 0)
     (hc : ∀ P : Poly4, P ∣ f → P ∣ g →
       P.degreeOf 0 = 0 ∧ P.degreeOf 1 = 0 ∧ P.degreeOf 2 = 0)

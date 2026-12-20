@@ -80,7 +80,7 @@ structure Funding (W : WindowCert) : Prop where
   endNine : W.lo ≤ 3429 → 3201 ≤ W.hi → feasible W (.custom 9 2 3) 26700000000000000
   endLong : W.lo ≤ 3429 → 3201 ≤ W.hi → feasible W (.custom 10 2 3) 29550000000000000
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A : Finset K} {W : WindowCert} {e : Reserve} {p : Poly4}
     {D : Donors (xPlan W) A (kernels M F)}
 
@@ -90,8 +90,10 @@ def priceCap (b : Bool) : Ceiling :=
 def handled (b : Bool) (m : ℕ) (x : Class4) :=
   Quote b m x.1.1 x.1.2.2.2 x.1.2.2.1 (priceCap b)
 
-lemma menu_settled (b : Carrier M F W A D) (hp : Terminal D p)
-    (ho : handled (decide (2600 < W.hi)) M.overhead.toNat (exactClass4 p)) :
+lemma menu_settled_with (b : Carrier M F W A D) (hp : Terminal D p) {cap : Ceiling}
+    (ho : Quote (decide (2600 < W.hi)) M.overhead.toNat (exactClass4 p).1.1
+      (exactClass4 p).1.2.2.2 (exactClass4 p).1.2.2.1 cap)
+    (hEq : leClass4 (bankCap cap) (Reserve.plain.bank (xPlan W))) :
     Settled M F A W p := by
   obtain ⟨Vs,U,V,hc,hv,hnd,hU,hV,hvan⟩ := b.menu p hp _ ho
   have hb : (Vs.biUnion (locus A (kernels M F))).card ≤ 50000000000 := by
@@ -101,13 +103,6 @@ lemma menu_settled (b : Carrier M F W A D) (hp : Terminal D p)
     · rw [if_neg ht] at hc
       rw [Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hc)]
       simp
-  have hEq : leClass4 (bankCap (priceCap (decide (2600 < W.hi))))
-      (Reserve.plain.bank (xPlan W)) := by
-    by_cases hw : W.hi ≤ 2600
-    · simp only [Reserve.bank,xPlan,hw,priceCap,decide_eq_false (not_lt_of_ge hw),if_true]
-      exact leClass4_refl _
-    · simp only [Reserve.bank,xPlan,hw,priceCap,decide_eq_true (lt_of_not_ge hw),if_false]
-      split_ifs <;> unfold leClass4 leCap4 <;> decide
   let L := Vs.biUnion (locus A (kernels M F))
   refine Or.inl ⟨A \ L, Finset.sdiff_subset, ?_, U,V,hnd,hasCap4_mono hEq hU,hasCap4_mono hp.bound hV,?_⟩
   · have h : A ⊆ A \ L ∪ L := by
@@ -121,6 +116,26 @@ lemma menu_settled (b : Carrier M F W A D) (hp : Terminal D p)
   rcases hvan γ hA hj with ⟨q,hq,hj⟩|h
   · exact (hL (mem_biUnion.mpr ⟨q,hq,mem_filter.mpr ⟨hA,hj⟩⟩)).elim
   · exact h
+
+lemma menu_settled (b : Carrier M F W A D) (hp : Terminal D p)
+    (ho : handled (decide (2600 < W.hi)) M.overhead.toNat (exactClass4 p)) :
+    Settled M F A W p := by
+  refine menu_settled_with b hp ho ?_
+  by_cases hw : W.hi ≤ 2600
+  · have hb : decide (2600 < W.hi) = false := decide_eq_false (not_lt_of_ge hw)
+    have hwin : (xPlan W).hi ≤ 2600 := hw
+    rw [hb, Reserve.bank.eq_def, if_pos hwin]
+    change leClass4 (bankCap (383,122,58,2350000))
+      (if 1761 ≤ W.lo ∧ W.hi ≤ 2030 then bankCap (388,122,58,2350000)
+       else bankCap (383,122,58,2350000))
+    split_ifs <;> unfold leClass4 leCap4 <;> decide
+  · have hb : decide (2600 < W.hi) = true := decide_eq_true (lt_of_not_ge hw)
+    have hwin : ¬ (xPlan W).hi ≤ 2600 := hw
+    rw [hb, Reserve.bank.eq_def, if_neg hwin]
+    change leClass4 (bankCap (466,148,74,2350000))
+      (bankCap (Reserve.highPlainCeiling W))
+    unfold Reserve.highPlainCeiling Reserve.closingBank21 Reserve.closingBank22 Reserve.closingBank23
+    split_ifs <;> unfold leClass4 leCap4 <;> decide
 
 lemma paid_settled (b : Carrier M F W A D) {k : ℕ} (h : feasible W e k)
     (hloss : leClass4 e.loss (exactClass4 p))

@@ -72,8 +72,8 @@ lemma extraCost_eq (k : ℕ) (x y xbar ybar : Class4) :
   push_cast
   ring
 
-theorem weighted_pair_bound {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem weighted_pair_bound {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -228,8 +228,8 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   exact le_of_eq (by ring)
 
 /-- Ordinary pair bound via one auxiliary equation. -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

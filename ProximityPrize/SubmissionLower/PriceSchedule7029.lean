@@ -46,7 +46,7 @@ def staticPrice (W : WindowCert) : ℕ :=
   let k := b7000 + W.hi
   csConst k * (J4 f).toNat + cpConst k * (f.1 * f.1)
 
-def middleCap : ℕ := 272833171052840554
+def middleCap : ℕ := 272878210606244935
 
 def ordinaryTotal (W : WindowCert) : ℕ :=
   staticPrice W + cost (xPlan W) .plain + cost (yPlan W) .plain + slopeCost (tPlan W) .plain

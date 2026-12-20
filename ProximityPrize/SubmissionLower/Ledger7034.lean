@@ -28,7 +28,7 @@ set_option maxHeartbeats 5000000
 /-- In tenths of a point, with a separate allowance for the last two slope degrees. -/
 def tariff (x : Box) : ℤ := 100000000000000 * (210*(x.d : ℤ)+810*x.r+27*x.b)
 def premium (r : ℕ) : ℤ :=
-  if r = 0 then 0 else if r = 1 then 260000000000000000 else 430000000000000000
+  if r = 0 then 0 else if r = 1 then 300000000000000000 else 470000000000000000
 
 def bound1 : Box := ⟨118,26,60000,410⟩
 def bound2 : Box := ⟨132,29,60000,481⟩

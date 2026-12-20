@@ -50,8 +50,8 @@ structure Estimates (σ : Share) (R : Pricing) (A : Finset K) (J : Marks) : Prop
 
 variable {σ : Share}
 
-theorem estimates {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+theorem estimates {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 122 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

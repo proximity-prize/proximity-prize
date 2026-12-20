@@ -12,7 +12,7 @@ import ProximityPrize.SubmissionLower.Merge03Pair
 open Koala6971.Order2.Seal83
 
 /-!
-Low window, allocation 01. The indices of the retained layers are native
+Low window, allocation 1. The indices of the retained layers are native
 ideals. Lengths of native pairs and lengths after extending scalars are
 bounded separately. No equality of those lengths is used.
 -/

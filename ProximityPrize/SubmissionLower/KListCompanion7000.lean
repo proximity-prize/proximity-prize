@@ -1,4 +1,6 @@
 import ProximityPrize.SubmissionLower.KListDefs7000
+open Koala7000.WiderDonor (wider widerShape wideCaps wideGq wideMonotone wideCofactorIndex wideCofactorZero wideCofactor wideCapRow wideRows mem_wideRows wideLayerBound wideLayerCost wideTelescope wideLayer wider_prefix wider_moments)
+
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
@@ -11,11 +13,11 @@ set_option synthInstance.maxHeartbeats 400000
 namespace Koala7000.ProfileList
 noncomputable section
 open i4 PolynomialDifferential MvPolynomial
-open P5_8 (Jn Equation caps bo8 donorCaps Gq tariffShape)
+open P5_8 (Jn Equation caps    tariffShape)
 open scoped Polynomial BigOperators
 
 def DonorSurplus (w:Node→K) :Prop :=
-  Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
+  Vv A wider w+donorMargin≤Fintype.card (apU A wider)
 structure Allocation (a :Jn) :Prop where
   total:a.B≤336
   index :a.J≤107
@@ -23,7 +25,7 @@ structure Allocation (a :Jn) :Prop where
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
   index_total:a.J≤a.B+a.C
-  capacity :0<a.B→donorMargin≤(gap A+2)*Gq a
+  capacity :0<a.B→donorMargin≤(gap A+2)*wideGq a
 structure Companion (Q:Equation) (w:Node→K) where
   common :Equation
   common_ne :common≠0
@@ -37,7 +39,7 @@ structure Companion (Q:Equation) (w:Node→K) where
   coprime :IsRelPrime (apQ.initial leftNative) right
   left_band : let s := (smallCaps.wD (caps common)).repair
               apQ.initial leftNative∈aFz.GS s.B s.J s.C
-  right_band : let s := (donorCaps.wD (caps common)).repair
+  right_band : let s := (wideCaps.wD (caps common)).repair
                right∈aFz.GS s.B s.J s.C
   roots : ∀ f∈close A w,differentialSpecialization common f≠0 →
     MvPolynomial.eval (apQ.ahT f) (apQ.initial leftNative)=0 ∧
@@ -56,12 +58,11 @@ noncomputable section
 open Polynomial PolynomialDifferential ReedSolomon.HiddenDerivative gR
 open aR (ao embed extend af jet Z8 wU)
 open i4 (K Node node N gap close)
-open P5_8 (bo8 Equation)
-open P5_8_3 (rows)
+open P5_8 ( Equation)
 open anj (line bdm bfX)
 open bzr (cX8)
-open qC8CERb (coeffForm specialize Yw shift_jetDerivative coeff_iterate_zero atJet_eq_const)
-def lastCut:ℕ:=bo8.m*A - 1
+open qC8CERb (coeffForm specialize shift_jetDerivative coeff_iterate_zero atJet_eq_const)
+def lastCut:ℕ:=wider.m*A - 1
 def step:ℕ:=gap A+2
 private def Bounded (F:zM1 (Polynomial ao)) (b:ℕ) :Prop :=
   ∀ j,(F.coeff j).natDegree≤b+step*j
@@ -112,7 +113,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 179013 - i.val ≤ (131071 - i.val) + 47942
+      change 179004 - i.val ≤ (131071 - i.val) + 47933
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -130,9 +131,29 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     (bmr m.support (fun i=>F i^m i) (fun i=>weight i*m i)
       (fun i _=>aMs (hF i) (m i))) j
   exact hterm.trans (Nat.add_le_add_right (hP m hm) _)
+private theorem wideYw {w T R} (hR:R∈wideRows w T) :
+    ∀ e∈(coeffForm (MvPolynomial.map embed R)).support,
+      ((coeffForm (MvPolynomial.map embed R)).coeff e).natDegree +
+        e.sum (fun i k=>weight i*k)≤T:= by
+  let P:=coeffForm (MvPolynomial.map embed R)
+  intro e he
+  have hw:R∈MvPolynomial.restrictWeightedDegree (differentialWeight N) T:=hR.1.2
+  have h:=MvPolynomial.mem_restrictWeightedDegree_iff_weightedTotalDegree_le.mp hw
+  let j:=(P.coeff e).natDegree
+  have hc: (P.coeff e).coeff j≠0 :=
+    Polynomial.leadingCoeff_ne_zero.mpr (MvPolynomial.mem_support_iff.mp he)
+  rw [MvPolynomial.optionEquivRight_coeff_coeff] at hc
+  have hs :e.optionElim j∈R.support :=
+    MvPolynomial.support_map_subset _ _ (MvPolynomial.mem_support_iff.mpr hc)
+  have hb:=(Finset.sup_le_iff.mp h) _ hs
+  change (e.optionElim j).weight (differentialWeight N)≤T at hb
+  rw [show differentialWeight (d:=2) N=fun v=>v.elim 1 weight from by
+    funext v; cases v <;> rfl,Finsupp.weight_optionElim,one_mul] at hb
+  simpa only [Finsupp.weight_apply,smul_eq_mul,Nat.mul_comm] using hb
+
 set_option maxRecDepth 12000 in
 theorem paid_root {w:Node→K} {T:ℕ} {R:Equation} {i:Fin 3} {r :ℕ}
-    (hR:R∈rows w T) (hcut:T+r*step≤lastCut) {f :(Polynomial K)}
+    (hR:R∈wideRows w T) (hcut:T+r*step≤lastCut) {f :(Polynomial K)}
     (hf :f∈close A w) :differentialSpecialization (jetDerivative R i r) f=0:= by
   classical
   let P:=coeffForm (MvPolynomial.map embed R)
@@ -153,15 +174,15 @@ theorem paid_root {w:Node→K} {T:ℕ} {R:Equation} {i:Fin 3} {r :ℕ}
         change (mL x s).natDegree+V.natDegree≤A+2
         rw [ZQ,hs]
         exact z3b hV _)
-    have hd: ((line P S (L*V)).coeff j).natDegree<bo8.m*s.card:= by
+    have hd: ((line P S (L*V)).coeff j).natDegree<wider.m*s.card:= by
       have hle :T+step*j≤lastCut:= by
         rw [Nat.mul_comm r step] at hcut
         exact (z3b (Nat.mul_le_mul_left step (Nat.lt_succ_iff.mp hj)) T).trans hcut
       rw [hs]
-      exact ((avr P S _ T (Yw hR) hS hU j).trans hle).trans_lt
-        (Nat.sub_lt (Nat.mul_pos (by decide :0<bo8.m) (by decide :0<A)) Nat.one_pos)
+      exact ((avr P S _ T (wideYw hR) hS hU j).trans hle).trans_lt
+        (Nat.sub_lt (Nat.mul_pos (by decide :0<wider.m) (by decide :0<A)) Nat.one_pos)
     have hx :Function.Injective x :=(zyB embed).comp node.injective
-    apply cX8 _ s x hx bo8.m _ j hd
+    apply cX8 _ s x hx wider.m _ j hd
     intro k hk c
     have hhit :=(Finset.mem_filter.mp (hsub hk)).2
     have hag: (S+c•(L*V)).eval (x k)=embed (w k) := by
@@ -169,8 +190,8 @@ theorem paid_root {w:Node→K} {T:ℕ} {R:Equation} {i:Fin 3} {r :ℕ}
       rw [eval_add,eval_smul,eval_mul,hL,zero_mul,smul_zero,add_zero]
       change (f.map embed).eval (embed (node k))= _
       rw [eval_map,eval₂_hom,hhit]
-    have hr :R ∈ ⨅ k :Node,(localConstraintAt (d:=2) bo8.m (node k) (w k)).ker :=hR.2
-    have hc:SatisfiesLocalConstraints bo8.m (node k) (w k) R :=
+    have hr :R ∈ ⨅ k :Node,(localConstraintAt (d:=2) wider.m (node k) (w k)).ker :=hR.2
+    have hc:SatisfiesLocalConstraints wider.m (node k) (w k) R :=
       ((Submodule.mem_iInf _).mp hr k)
     rw [bdm,specialize]
     exact X_sub_C_pow_dvd_differentialSpecialization_of_contact _ _ _ _ hag
@@ -191,18 +212,18 @@ namespace Koala7000.ProfileList
 noncomputable section
 open i4 PolynomialDifferential MvPolynomial Finset ReedSolomon.HiddenDerivative
 open ProximityPrize.Benchmark UniqueFactorizationMonoid
-open P5_8 (Equation bo8 donorCaps donor_shape Jn caps Gq)
-open P5_8_3 (rows nativeBand dM powerCaps layerBound layerCost mem_nativeBand actual_caps initial_caps repair_band c54)
+open P5_8 (Equation    Jn caps )
+open P5_8_3 ( nativeBand dM powerCaps   mem_nativeBand actual_caps initial_caps repair_band c54)
 open scoped Polynomial BigOperators
-open P5_8_3 (mem_rows derivative_band initial_mul)
-open P5_8_3 (cofactor_eq group_cutoffs)
+open P5_8_3 ( derivative_band initial_mul)
+open P5_8_3 ( group_cutoffs)
 open qmRQvQa (matrix_dimension)
-open qmRQvQa (S6 telescope caps_pow)
+open qmRQvQa (  caps_pow)
 set_option maxHeartbeats 500000
 set_option maxRecDepth 1800
 private def necessary (w:Node→K) :Set Equation :=
   {P | ∃ (T:ℕ) (R:Equation) (i:Fin 3) (r :ℕ),
-    R∈rows w T∧T+r*step≤lastCut∧P=jetDerivative R i r}
+    R∈wideRows w T∧T+r*step≤lastCut∧P=jetDerivative R i r}
 private def necessarySpace (w:Node→K) :Submodule K Equation :=
   Submodule.span K (necessary w)
 private def powerAt (T:ℕ) :ℕ:=(lastCut - T)/step+1
@@ -259,10 +280,10 @@ private theorem choose_row {w:Node→K} {Q:Equation} (hQ:ato small Q)
   have hbad:G∈bad:=Finset.mem_filter.mpr
     ⟨Multiset.mem_toFinset.mpr hG,hdegG,R,hR,fun hd=>hn (ha.dvd.trans hd)⟩
   exact hP G hbad (ha.dvd_iff_dvd_left.mp hdP)
-private theorem necessary_band (w:Node→K) :necessarySpace w≤nativeBand donorCaps := by
+private theorem necessary_band (w:Node→K) :necessarySpace w≤nativeBand wideCaps := by
   apply Submodule.span_le.mpr
   rintro P ⟨T,R,i,r,hR,_,rfl⟩
-  exact derivative_band ((mem_rows.mp hR).1) i r
+  exact derivative_band ((mem_wideRows.mp hR).1) i r
 private theorem necessary_root {w:Node→K} {P:Equation} (hP:P∈necessarySpace w)
     {f :(Polynomial K)} (hf :f∈close A w) :differentialSpecialization P f=0:= by
   have hle :necessarySpace w≤(differentialSpecializationHom (d:=2) f).toLinearMap.ker := by
@@ -273,33 +294,33 @@ private theorem necessary_root {w:Node→K} {P:Equation} (hP:P∈necessarySpace 
 private theorem necessary_nonzero {w:Node→K} (hs :DonorSurplus w) :
     ∃ P∈necessarySpace w,P≠0:= by
   have hp:0<donorMargin:= by decide
-  have hr :Vv A bo8 w<Fintype.card (apU A bo8) :=
+  have hr :Vv A wider w<Fintype.card (apU A wider) :=
     (Nat.lt_add_of_pos_right hp).trans_le hs
-  obtain ⟨P,hP,hT,hloc⟩:=interpolant donor_shape donor_width w hr
+  obtain ⟨P,hP,hT,hloc⟩:=interpolant widerShape donor_width w hr
   refine ⟨P,zBO ⟨lastCut,P,0,0,?_,?_,(jetDerivative_zero ..).symm⟩,hP.1⟩
-  · exact mem_rows.mpr ⟨mem_nativeBand.mpr hP.2,Nat.le_sub_one_of_lt hT,hloc⟩
+  · exact mem_wideRows.mpr ⟨mem_nativeBand.mpr hP.2,Nat.le_sub_one_of_lt hT,hloc⟩
   · simp
-private theorem bound_cost (a :Jn) (l:ℕ) :layerBound a l≤layerCost a l:= by
-  by_cases hf :dM (powerCaps a l) donorCaps
-  · simpa only [layerBound,layerCost,ite_eq_left hf] using qfaXGOd.proof (donorCaps.wD (powerCaps a l))
-  · simp only [layerBound,layerCost,ite_eq_right hf,le_refl]
+private theorem bound_cost (a :Jn) (l:ℕ) :wideLayerBound a l≤wideLayerCost a l:= by
+  by_cases hf :dM (powerCaps a l) wideCaps
+  · simpa only [wideLayerBound,wideLayerCost,ite_eq_left hf] using qfaXGOd.proof (wideCaps.wD (powerCaps a l))
+  · simp only [wideLayerBound,wideLayerCost,ite_eq_right hf,le_refl]
 private theorem cutoff_cost (a :Jn) (ha :0<a.B) :
-    (∑ T∈range (lastCut+1),layerCost a (powerAt T))≤ step*Gq a := by
-  rw [cofactor_eq a ha]
-  refine group_cutoffs lastCut step (donorCaps.B/a.B) (by decide) (fun i=>layerCost a (i+1)) ?_
+    (∑ T∈range (lastCut+1),wideLayerCost a (powerAt T))≤ step*wideGq a := by
+  rw [wideCofactor a ha]
+  refine group_cutoffs lastCut step (wideCaps.B/a.B) (by decide) (fun i=>wideLayerCost a (i+1)) ?_
   intro i hi
   exact ite_eq_right (fun h=>(Nat.not_succ_le_self i)
     (((Nat.le_div_iff_mul_le ha).mpr h.1).trans hi))
 private theorem cutoff_rank (w:Node→K) (G:Equation) (hG:G≠0)
-    (hs :DonorSurplus w) (hd : ∀ T≤lastCut,∀ R∈rows w T,G^powerAt T∣R) :
-    donorMargin ≤ ∑ T∈range (lastCut+1),layerBound (caps G) (powerAt T) := by
-  have h:=matrix_dimension A bo8 donor_shape (by decide) (by decide) w (rows w lastCut)
-    (fun _ hc hw hl=>mem_rows.mpr ⟨hc,Nat.le_sub_one_of_lt hw,hl⟩)
+    (hs :DonorSurplus w) (hd : ∀ T≤lastCut,∀ R∈wideRows w T,G^powerAt T∣R) :
+    donorMargin ≤ ∑ T∈range (lastCut+1),wideLayerBound (caps G) (powerAt T) := by
+  have h:=matrix_dimension A wider widerShape (by decide) (by decide) w (wideRows w lastCut)
+    (fun _ hc hw hl=>mem_wideRows.mpr ⟨hc,Nat.le_sub_one_of_lt hw,hl⟩)
   have hdim:=Nat.le_of_add_le_add_left (hs.trans h)
-  refine hdim.trans (telescope w lastCut (fun T=>layerBound (caps G) (powerAt T)) ?_)
+  refine hdim.trans (wideTelescope w lastCut (fun T=>wideLayerBound (caps G) (powerAt T)) ?_)
   intro T hT
-  rw [layerBound,← caps_pow G hG]
-  exact S6 w T _ (pow_ne_zero _ hG) (hd T hT)
+  rw [wideLayerBound,← caps_pow G hG]
+  exact wideLayer w T _ (pow_ne_zero _ hG) (hd T hT)
 theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
     (hroot : ∀ f ∈ close A w, differentialSpecialization Q f = 0) :
     Nonempty (Companion Q w) := by
@@ -313,11 +334,11 @@ theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
   have hCaps :dM (caps d.common) smallCaps :=(apQ.eHq hQ hGQ).2
   obtain ⟨hcB,hcJ,hJC⟩:=actual_caps (apQ.initial d.common)
   rw [initial_caps] at hcB hcJ hJC
-  have hpower (T:ℕ) (ht:T≤lastCut) (R:Equation) (hR:R∈rows w T) :
+  have hpower (T:ℕ) (ht:T≤lastCut) (R:Equation) (hR:R∈wideRows w T) :
       d.common^powerAt T∣R:= by
     apply d.combine
     intro F hF hFQ hFP hpos
-    apply c3_7000 F R (powerAt T) hF hpos (apQ.eHq hQ hFQ).2.1 (mem_rows.mp hR).1
+    apply c3_7000 F R (powerAt T) hF hpos (apQ.eHq hQ hFQ).2.1 (mem_wideRows.mp hR).1
     intro i r hr
     have hmul :=(Nat.le_div_iff_mul_le (show 0<step by decide)).mp
       (Nat.le_of_lt_succ (show r<(lastCut - T)/step+1 from hr))

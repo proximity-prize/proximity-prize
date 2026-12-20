@@ -3,7 +3,7 @@ import ProximityPrize.SubmissionLower.Proof05Routes
 import ProximityPrize.SubmissionLower.LowGlue
 
 /-!
-Disjoint assignments for the low window of allocation 01. The first
+Disjoint assignments for the low window of allocation 1. The first
 partition uses all short-delay top factors. The second uses a single
 nonzero point equation. The deletion sets below are exact complements
 of the retained incidences in the candidate lists.
@@ -165,7 +165,7 @@ theorem allocate (good:Part21.Good w Γ s) (hp:Point Γ s R)
   exact ⟨⟨D,A,hA,fun f => Classical.choose (ex f),fun f => Classical.choose_spec (ex f)⟩⟩
 
 theorem family_allocation {u:P1.Words} {del:Finset P1.I}
-    {M:P1.ModelAt 35193 u del} (F:P1.FamilyAt 179011 M Γ) (hi:M.overhead ≤ 975)
+    {M:P1.ModelAt 35211 u del} (F:P1.FamilyAt 179002 M Γ) (hi:M.overhead ≤ 975)
     (seed:Labels) :
     ∃ R:Row 4,Point Γ F.scalar R ∧
     ∃ H:Head M.word,H.Full ∧ (∑ f ∈ H.factors,Join03.ν f) ≤ 70 ∧ H.factors.card ≤ 4 ∧

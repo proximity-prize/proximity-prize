@@ -19,8 +19,8 @@ variable {w:I → K} {Γ:Finset K} {s:K → Polynomial K}
 /-- The word and the polynomial map stay fixed on passing to any subfamily. -/
 structure Messages (w:I → K) (Γ:Finset K) (s:K → Polynomial K):Prop where
   distinct:Set.InjOn s (Γ:Set K)
-  degree: ∀ γ ∈ Γ,(s γ).natDegree ≤ 132320
-  hits: ∀ γ ∈ Γ,∃ B:Finset I,179011 ≤ B.card ∧
+  degree: ∀ γ ∈ Γ,(s γ).natDegree ≤ 132305
+  hits: ∀ γ ∈ Γ,∃ B:Finset I,179002 ≤ B.card ∧
     ∀ i ∈ B,(s γ).eval (node i) = w i
 
 theorem Messages.mono (m:Messages w Γ s) {Δ:Finset K} (sub:Δ ⊆ Γ) :
@@ -46,7 +46,7 @@ theorem height_budget (M:P1.ModelAt cap u del) (lo:1 ≤ M.overhead) :
   unfold P1.ModelAt.overhead at lo ⊢
   constructor <;> omega
 
-theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
+theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179002 M Γ)
     (γ:K) (hγ:γ ∈ Γ) :
     (F.scalar γ).natDegree ≤ 131071 + M.overhead.toNat:=by
   rcases (F.mark γ hγ).scalar_degree with hz | hd
@@ -56,7 +56,7 @@ theorem scalar_degree (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
 
 /-- Choose one divisor over the algebraic closure, counting root multiplicities.
 Every unit is pulled back along this same divisor. -/
-theorem of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
+theorem of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179002 M Γ)
     (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
     Messages M.word Γ F.scalar ∧ ∃ P:PoleData Γ F.scalar,Aligned M P:=by
   have deg:=scalar_degree M F
@@ -113,7 +113,7 @@ theorem sub_hit_iff (f T:Polynomial K) (i:I) (v:K) :
   rw [Polynomial.eval_sub,sub_left_inj]
 
 theorem Messages.shift (m:Messages w Γ s) (T:Polynomial K)
-    (bound:T.natDegree ≤ 132320) :
+    (bound:T.natDegree ≤ 132305) :
     Messages (fun i => w i - T.eval (node i)) Γ (fun γ => s γ - T):=by
   refine ⟨?_,?_,?_⟩
   · intro a ha b hb e
@@ -165,7 +165,7 @@ def shiftPole (P:PoleData Γ s) (T:Polynomial K) (dv:P.H ∣ extend T)
   regular:=P.regular
   residue:=fun _ hγ => (shift_residue_iff P hγ T).mpr dv
 
-theorem shifted_of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
+theorem shifted_of_family (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179002 M Γ)
     (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975)
     (T:Polynomial K) (multiple:M.E ∣ T) (bound:T.natDegree ≤ 131071 + M.overhead.toNat) :
     Messages (fun i => M.word i - T.eval (node i)) Γ (fun γ => F.scalar γ - T) ∧
@@ -236,7 +236,7 @@ def recenterPole (P:PoleData Γ s) {a:K} (ha:a ∈ Γ) :
         simp only [multiplier,extend,Polynomial.map_sub,map_sub]
         ring
 
-theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
+theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179002 M Γ)
     (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) {a:K} (ha:a ∈ Γ) :
     Messages (fun i => M.word i - (F.scalar a).eval (node i)) Γ
       (fun γ => F.scalar γ - F.scalar a) ∧
@@ -255,7 +255,7 @@ theorem at_label (M:P1.ModelAt cap u del) (F:P1.FamilyAt 179011 M Γ)
 Any perturbation vanishing on the support preserves all of these contacts. -/
 theorem Messages.restored_hits (m:Messages w Γ s) {γ:K} (hγ:γ ∈ Γ)
     {H T R:Polynomial Geom} (eq:extend (s γ) = H * T + R) :
-    ∃ B:Finset I,179011 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,179002 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (H * (T + U) + R).eval (embed (node i)) = embed (w i):=by
   obtain ⟨B,size,hits⟩:=m.hits γ hγ
@@ -302,26 +302,26 @@ theorem section_capacity (m:Messages w Γ s) (d:ℕ)
   · simp [e]
   let hits (b:K):=univ.filter fun i:I => (s b).eval (node i) = w i
   let miss:=univ \ hits a
-  have many (b:K) (hb:b ∈ Γ):179011 ≤ (hits b).card:=by
+  have many (b:K) (hb:b ∈ Γ):179002 ≤ (hits b).card:=by
     obtain ⟨B,size,hit⟩:=m.hits b hb
     exact size.trans (card_le_card fun i hi => mem_filter.mpr ⟨mem_univ _,hit i hi⟩)
-  have few:miss.card ≤ 83133:=by
+  have few:miss.card ≤ 83142:=by
     dsimp only [miss]
     rw [card_sdiff_of_subset (subset_univ _),card_univ,IRSProfile.card_index]
     have:=many a ha
     omega
   have row (b:K) (hb:b ∈ Γ.erase a) :
-      46691 ≤ (miss.filter fun i => (s b).eval (node i) = w i).card:=by
+      46697 ≤ (miss.filter fun i => (s b).eval (node i) = w i).card:=by
     obtain ⟨ne,hb'⟩:=mem_erase.mp hb
     have hn:s b - s a ≠ 0:=sub_ne_zero.mpr (fun eq => ne (m.distinct hb' ha eq))
-    have meet: (hits b ∩ hits a).card ≤ 132320:=by
+    have meet: (hits b ∩ hits a).card ≤ 132305:=by
       refine (FrobeniusLocator.Strata.root_nodes_card_le node IRSProfile.domain.injective
         (s b - s a) hn _ ?_).trans ((natDegree_sub_le ..).trans
           (max_le (m.degree b hb') (m.degree a ha)))
       intro i hi
       obtain ⟨ib,ia⟩:=mem_inter.mp hi
       rw [eval_sub,(mem_filter.mp ib).2,(mem_filter.mp ia).2,sub_self]
-    have diff:46691 ≤ (hits b \ hits a).card:=by
+    have diff:46697 ≤ (hits b \ hits a).card:=by
       have eq:=card_sdiff_add_card_inter (hits b) (hits a)
       have:=many b hb'
       omega
@@ -336,9 +336,9 @@ theorem section_capacity (m:Messages w Γ s) (d:ℕ)
     exact (card_le_card (filter_subset_filter (fun b => (s b).eval (node i) = w i)
       (erase_subset a Γ))).trans
       (bound i ⟨a,ha,bad⟩)
-  have count: (Γ.card - 1) * 46691 ≤ 83133 * d:=by
+  have count: (Γ.card - 1) * 46697 ≤ 83142 * d:=by
     calc
-      _ = ∑ _b ∈ Γ.erase a,46691:=by simp [card_erase_of_mem ha]
+      _ = ∑ _b ∈ Γ.erase a,46697:=by simp [card_erase_of_mem ha]
       _ ≤ ∑ b ∈ Γ.erase a,(miss.filter fun i => (s b).eval (node i) = w i).card:=
         sum_le_sum row
       _ = ∑ i ∈ miss,((Γ.erase a).filter fun b => (s b).eval (node i) = w i).card:=by
@@ -347,6 +347,17 @@ theorem section_capacity (m:Messages w Γ s) (d:ℕ)
       _ ≤ ∑ _i ∈ miss,d:=sum_le_sum col
       _ = miss.card * d:=by simp
       _ ≤ _:=Nat.mul_le_mul_right _ few
+  have restored : (Γ.card - 1) * 46691 ≤ 83133 * d := by
+    have scaled := Nat.mul_le_mul_right 46691 count
+    have ratio : (83142 * 46691 : ℕ) ≤ 83133 * 46697 := by decide
+    have step : ((Γ.card - 1) * 46691) * 46697 ≤ (83133 * d) * 46697 := by
+      calc
+        _ = ((Γ.card - 1) * 46697) * 46691 := by ac_rfl
+        _ ≤ (83142 * d) * 46691 := scaled
+        _ = (83142 * 46691) * d := by ac_rfl
+        _ ≤ (83133 * 46697) * d := Nat.mul_le_mul_right d ratio
+        _ = _ := by ac_rfl
+    exact Nat.le_of_mul_le_mul_right step (by decide)
   omega
 
 theorem curve_capacity_integral {d:ℕ} (m:Messages w Γ s)

@@ -260,4 +260,201 @@ theorem prefix_bound : CJ0.prefixRank source 337 ≤ 59993556 := by
         (block_rank_le_cut q u).trans (rank_le_nominal_cut q u)
     _ = total fastGrade 337 := by rw [total_eq_sum]; simp only [fastGrade_eq]
     _ = 59993556 := prefix_337
+
+private def hallCenter (q : ℕ) : ℕ := (330 - q) / 3
+
+private def hallCredit (q : ℕ) : ℕ :=
+  if 260 ≤ q ∧ q ≤ 330 then
+    low (rowSum q (hallCenter q)) (colSum q (hallCenter q)) - coverPrice q (hallCenter q) 24
+  else 0
+
+private noncomputable def rankAt (q u : ℕ) : ℕ := (CJ0.blockMatrix source q ((u : ℤ) - 107)).rank
+
+private lemma rank_nominal (q u : ℕ) : rankAt q u ≤ nominalCut q u :=
+  (block_rank_le_cut q u).trans (rank_le_nominal_cut q u)
+
+private lemma grade_credit (q : ℕ) :
+    (∑ u ∈ range (354 - q), rankAt q u) + hallCredit q ≤ fastGrade q := by
+  unfold hallCredit
+  rw [fastGrade_eq]
+  split
+  · rename_i hq
+    let s := range (354 - q)
+    let w := hallCenter q
+    have hw : w ∈ s := by
+      change (330 - q) / 3 ∈ range (354 - q)
+      rw [mem_range]
+      omega
+    change (∑ u ∈ s, rankAt q u) +
+      (low (rowSum q w) (colSum q w) - coverPrice q w 24) ≤ ∑ u ∈ s, nominalCut q u
+    have left := sum_erase_add s (rankAt q) hw
+    have right := sum_erase_add s (nominalCut q) hw
+    have rest : (∑ u ∈ s.erase w, rankAt q u) ≤ ∑ u ∈ s.erase w, nominalCut q u :=
+      sum_le_sum fun u _ => rank_nominal q u
+    have basic := rank_nominal q w
+    have cover : rankAt q w ≤ coverPrice q w 24 :=
+      (block_rank_le_cut q w).trans (rank_le_coverPrice q w 24 (by decide))
+    rw [← left, ← right, low_eq, rowSum_eq, colSum_eq]
+    change (∑ u ∈ s.erase w, rankAt q u) + rankAt q w +
+      (nominalCut q w - coverPrice q w 24) ≤ _
+    omega
+  · simpa using (sum_le_sum (fun u _ => rank_nominal q u) :
+      (∑ u ∈ range (354 - q), rankAt q u) ≤ ∑ u ∈ range (354 - q), nominalCut q u)
+
+private lemma credit_add {a b x y : ℕ} (hp : total hallCredit a = x)
+    (ht : total (fun i => hallCredit (a+i)) b = y) : total hallCredit (a+b) = x+y := by
+  rw [total_eq_sum] at hp ht ⊢
+  rw [sum_range_add,hp,ht]
+
+private lemma credit_0 : total hallCredit 0 = 0 := rfl
+private lemma credit_5 : total hallCredit 5 = 0 :=
+  credit_add (b := 5) (y := 0) credit_0 (by decide +kernel)
+private lemma credit_10 : total hallCredit 10 = 0 :=
+  credit_add (b := 5) (y := 0) credit_5 (by decide +kernel)
+private lemma credit_15 : total hallCredit 15 = 0 :=
+  credit_add (b := 5) (y := 0) credit_10 (by decide +kernel)
+private lemma credit_20 : total hallCredit 20 = 0 :=
+  credit_add (b := 5) (y := 0) credit_15 (by decide +kernel)
+private lemma credit_25 : total hallCredit 25 = 0 :=
+  credit_add (b := 5) (y := 0) credit_20 (by decide +kernel)
+private lemma credit_30 : total hallCredit 30 = 0 :=
+  credit_add (b := 5) (y := 0) credit_25 (by decide +kernel)
+private lemma credit_35 : total hallCredit 35 = 0 :=
+  credit_add (b := 5) (y := 0) credit_30 (by decide +kernel)
+private lemma credit_40 : total hallCredit 40 = 0 :=
+  credit_add (b := 5) (y := 0) credit_35 (by decide +kernel)
+private lemma credit_45 : total hallCredit 45 = 0 :=
+  credit_add (b := 5) (y := 0) credit_40 (by decide +kernel)
+private lemma credit_50 : total hallCredit 50 = 0 :=
+  credit_add (b := 5) (y := 0) credit_45 (by decide +kernel)
+private lemma credit_55 : total hallCredit 55 = 0 :=
+  credit_add (b := 5) (y := 0) credit_50 (by decide +kernel)
+private lemma credit_60 : total hallCredit 60 = 0 :=
+  credit_add (b := 5) (y := 0) credit_55 (by decide +kernel)
+private lemma credit_65 : total hallCredit 65 = 0 :=
+  credit_add (b := 5) (y := 0) credit_60 (by decide +kernel)
+private lemma credit_70 : total hallCredit 70 = 0 :=
+  credit_add (b := 5) (y := 0) credit_65 (by decide +kernel)
+private lemma credit_75 : total hallCredit 75 = 0 :=
+  credit_add (b := 5) (y := 0) credit_70 (by decide +kernel)
+private lemma credit_80 : total hallCredit 80 = 0 :=
+  credit_add (b := 5) (y := 0) credit_75 (by decide +kernel)
+private lemma credit_85 : total hallCredit 85 = 0 :=
+  credit_add (b := 5) (y := 0) credit_80 (by decide +kernel)
+private lemma credit_90 : total hallCredit 90 = 0 :=
+  credit_add (b := 5) (y := 0) credit_85 (by decide +kernel)
+private lemma credit_95 : total hallCredit 95 = 0 :=
+  credit_add (b := 5) (y := 0) credit_90 (by decide +kernel)
+private lemma credit_100 : total hallCredit 100 = 0 :=
+  credit_add (b := 5) (y := 0) credit_95 (by decide +kernel)
+private lemma credit_105 : total hallCredit 105 = 0 :=
+  credit_add (b := 5) (y := 0) credit_100 (by decide +kernel)
+private lemma credit_110 : total hallCredit 110 = 0 :=
+  credit_add (b := 5) (y := 0) credit_105 (by decide +kernel)
+private lemma credit_115 : total hallCredit 115 = 0 :=
+  credit_add (b := 5) (y := 0) credit_110 (by decide +kernel)
+private lemma credit_120 : total hallCredit 120 = 0 :=
+  credit_add (b := 5) (y := 0) credit_115 (by decide +kernel)
+private lemma credit_125 : total hallCredit 125 = 0 :=
+  credit_add (b := 5) (y := 0) credit_120 (by decide +kernel)
+private lemma credit_130 : total hallCredit 130 = 0 :=
+  credit_add (b := 5) (y := 0) credit_125 (by decide +kernel)
+private lemma credit_135 : total hallCredit 135 = 0 :=
+  credit_add (b := 5) (y := 0) credit_130 (by decide +kernel)
+private lemma credit_140 : total hallCredit 140 = 0 :=
+  credit_add (b := 5) (y := 0) credit_135 (by decide +kernel)
+private lemma credit_145 : total hallCredit 145 = 0 :=
+  credit_add (b := 5) (y := 0) credit_140 (by decide +kernel)
+private lemma credit_150 : total hallCredit 150 = 0 :=
+  credit_add (b := 5) (y := 0) credit_145 (by decide +kernel)
+private lemma credit_155 : total hallCredit 155 = 0 :=
+  credit_add (b := 5) (y := 0) credit_150 (by decide +kernel)
+private lemma credit_160 : total hallCredit 160 = 0 :=
+  credit_add (b := 5) (y := 0) credit_155 (by decide +kernel)
+private lemma credit_165 : total hallCredit 165 = 0 :=
+  credit_add (b := 5) (y := 0) credit_160 (by decide +kernel)
+private lemma credit_170 : total hallCredit 170 = 0 :=
+  credit_add (b := 5) (y := 0) credit_165 (by decide +kernel)
+private lemma credit_175 : total hallCredit 175 = 0 :=
+  credit_add (b := 5) (y := 0) credit_170 (by decide +kernel)
+private lemma credit_180 : total hallCredit 180 = 0 :=
+  credit_add (b := 5) (y := 0) credit_175 (by decide +kernel)
+private lemma credit_185 : total hallCredit 185 = 0 :=
+  credit_add (b := 5) (y := 0) credit_180 (by decide +kernel)
+private lemma credit_190 : total hallCredit 190 = 0 :=
+  credit_add (b := 5) (y := 0) credit_185 (by decide +kernel)
+private lemma credit_195 : total hallCredit 195 = 0 :=
+  credit_add (b := 5) (y := 0) credit_190 (by decide +kernel)
+private lemma credit_200 : total hallCredit 200 = 0 :=
+  credit_add (b := 5) (y := 0) credit_195 (by decide +kernel)
+private lemma credit_205 : total hallCredit 205 = 0 :=
+  credit_add (b := 5) (y := 0) credit_200 (by decide +kernel)
+private lemma credit_210 : total hallCredit 210 = 0 :=
+  credit_add (b := 5) (y := 0) credit_205 (by decide +kernel)
+private lemma credit_215 : total hallCredit 215 = 0 :=
+  credit_add (b := 5) (y := 0) credit_210 (by decide +kernel)
+private lemma credit_220 : total hallCredit 220 = 0 :=
+  credit_add (b := 5) (y := 0) credit_215 (by decide +kernel)
+private lemma credit_225 : total hallCredit 225 = 0 :=
+  credit_add (b := 5) (y := 0) credit_220 (by decide +kernel)
+private lemma credit_230 : total hallCredit 230 = 0 :=
+  credit_add (b := 5) (y := 0) credit_225 (by decide +kernel)
+private lemma credit_235 : total hallCredit 235 = 0 :=
+  credit_add (b := 5) (y := 0) credit_230 (by decide +kernel)
+private lemma credit_240 : total hallCredit 240 = 0 :=
+  credit_add (b := 5) (y := 0) credit_235 (by decide +kernel)
+private lemma credit_245 : total hallCredit 245 = 0 :=
+  credit_add (b := 5) (y := 0) credit_240 (by decide +kernel)
+private lemma credit_250 : total hallCredit 250 = 0 :=
+  credit_add (b := 5) (y := 0) credit_245 (by decide +kernel)
+private lemma credit_255 : total hallCredit 255 = 0 :=
+  credit_add (b := 5) (y := 0) credit_250 (by decide +kernel)
+private lemma credit_260 : total hallCredit 260 = 0 :=
+  credit_add (b := 5) (y := 0) credit_255 (by decide +kernel)
+private lemma credit_265 : total hallCredit 265 = 79 :=
+  credit_add (b := 5) (y := 79) credit_260 (by decide +kernel)
+private lemma credit_270 : total hallCredit 270 = 334 :=
+  credit_add (b := 5) (y := 255) credit_265 (by decide +kernel)
+private lemma credit_275 : total hallCredit 275 = 783 :=
+  credit_add (b := 5) (y := 449) credit_270 (by decide +kernel)
+private lemma credit_280 : total hallCredit 280 = 1380 :=
+  credit_add (b := 5) (y := 597) credit_275 (by decide +kernel)
+private lemma credit_285 : total hallCredit 285 = 2045 :=
+  credit_add (b := 5) (y := 665) credit_280 (by decide +kernel)
+private lemma credit_290 : total hallCredit 290 = 2742 :=
+  credit_add (b := 5) (y := 697) credit_285 (by decide +kernel)
+private lemma credit_295 : total hallCredit 295 = 3446 :=
+  credit_add (b := 5) (y := 704) credit_290 (by decide +kernel)
+private lemma credit_300 : total hallCredit 300 = 4173 :=
+  credit_add (b := 5) (y := 727) credit_295 (by decide +kernel)
+private lemma credit_305 : total hallCredit 305 = 4875 :=
+  credit_add (b := 5) (y := 702) credit_300 (by decide +kernel)
+private lemma credit_310 : total hallCredit 310 = 5563 :=
+  credit_add (b := 5) (y := 688) credit_305 (by decide +kernel)
+private lemma credit_315 : total hallCredit 315 = 6188 :=
+  credit_add (b := 5) (y := 625) credit_310 (by decide +kernel)
+private lemma credit_320 : total hallCredit 320 = 6713 :=
+  credit_add (b := 5) (y := 525) credit_315 (by decide +kernel)
+private lemma credit_325 : total hallCredit 325 = 7100 :=
+  credit_add (b := 5) (y := 387) credit_320 (by decide +kernel)
+private lemma credit_330 : total hallCredit 330 = 7293 :=
+  credit_add (b := 5) (y := 193) credit_325 (by decide +kernel)
+private lemma credit_335 : total hallCredit 335 = 7319 :=
+  credit_add (b := 5) (y := 26) credit_330 (by decide +kernel)
+private lemma credit_337 : total hallCredit 337 = 7319 :=
+  credit_add (b := 2) (y := 0) credit_335 (by decide +kernel)
+
+theorem prefix_bound_7045 : CJ0.prefixRank source 337 ≤ 59986237 := by
+  change (∑ q ∈ range 337, ∑ u ∈ range (354 - q), rankAt q u) ≤ _
+  have h : (∑ q ∈ range 337, ((∑ u ∈ range (354 - q), rankAt q u) + hallCredit q)) ≤
+      ∑ q ∈ range 337, fastGrade q := sum_le_sum fun q _ => grade_credit q
+  have hc : (∑ q ∈ range 337, hallCredit q) = 7319 :=
+    (total_eq_sum hallCredit 337).symm.trans credit_337
+  have hn : (∑ q ∈ range 337, fastGrade q) = 59993556 :=
+    (total_eq_sum fastGrade 337).symm.trans prefix_337
+  rw [sum_add_distrib,hc,hn] at h
+  omega
+
+#print axioms prefix_bound_7045
+
 end Koala7000.ScalarCore

@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Jet4_Subcase2bCore
 import ProximityPrize.SubmissionLower.Assemble
 
 /-!
-# Low-window prices at 6979, allocation 01, §9
+# Low-window prices at 6979, allocation 1, §9
 
 The mixed intersection estimate is an explicit geometric input. All order tests below
 refer to the same native primes. The scalar bank and all iteration bounds use the
@@ -272,7 +272,7 @@ theorem mass_through (f:Jets F):mass D (through D f) f = mass D D.T f:=by
   have hout:f ∉ D.P i:=fun hin => hn ((mem_through D).mpr ⟨hi,hin⟩)
   rw [D.outside i hi f hout,zero_mul]
 
-/-- Positive-top price, with the loss of three layers from allocation 01.
+/-- Positive-top price, with the loss of three layers from allocation 1.
 The optional division is by E^(e-14). One may take E=1 throughout. -/
 theorem derivative_price [CharP F K1.p] (hpair:MixedPairs D)
     {f W E:Jets F} {a e l:ℕ}
@@ -445,7 +445,7 @@ private theorem prefix_mono (n:ℕ → ℕ):Monotone (prefixMass n):=by
   intro a b hab
   exact Finset.sum_le_sum_of_subset (Finset.range_mono hab)
 
-/-- The two choices of simultaneous order in allocation 01. -/
+/-- The two choices of simultaneous order in allocation 1. -/
 theorem simultaneous_positive {n:ℕ → ℕ} (hn:Antitone n) (h0:n 0 = supportSize)
     {r shift:ℕ} (hcase: (r = 456 ∧ shift = 3) ∨ (r = 439 ∧ shift = 14))
     (hl:Losses n r) (hs: ∃ t,sourceMass - shift * supportSize ≤ prefixMass n t) :

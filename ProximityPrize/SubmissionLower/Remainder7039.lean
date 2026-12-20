@@ -59,7 +59,7 @@ open Koala7024 Koala7024.Contact Koala7014.ReverseCheck
 open Koala7000.MiddleBanks (WindowCert BankRow)
 open Koala7014.Bezout4Cap
 
-variable {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A B C : Finset K} {W : WindowCert} {e : Reserve} {s : Stage} {f : ℕ}
     {D : Donors (xPlan W) A (kernels M F)} {g : Factors (D.G 4)}
 
@@ -67,7 +67,7 @@ open Koala7000.Cascade26A
 lemma volume_single (p : Poly4) : volume {p} = exactClass4 p := by
   rw [volume, mass, Finset.prod_singleton, pow_one]
 
-def off (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
+def off (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (A : Finset K) (p : Poly4) : Finset K :=
   A.filter fun γ => p ∉ kernels M F γ
 
@@ -111,14 +111,14 @@ lemma omit_base (b : StartData D) {p : Poly4} (hp : p ∈ through D g 5)
   · intro q hq hn
     exact ordinary_restrict (Finset.filter_subset _ _) rfl rfl (at_most_one g b.oracle hp hq (fun heq => hn (heq ▸ dvd_rfl)) hb) dvd_rfl dvd_rfl
 
-def Payable (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
+def Payable (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (A : Finset K) (W : WindowCert) (e : Reserve) (k : ℕ) :=
   ∃ ss, Package M F A W ss ∧ listOK W e W.skI.A ss ∧ checks (xPlan W) e ∧
       payTotal W e ss + k ≤ middleCap
 
 /-- A small exceptional subset may be removed before the ordinary calculation.
 Alternatively charge the whole prime separately and reserve its class. -/
-def Settled (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
+def Settled (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt T7000 M Γ)
     (A : Finset K) (W : WindowCert) (p : Poly4) : Prop :=
   (∃ B ⊆ A, A.card ≤ B.card + 50000000000 ∧ ordinaryCert (xPlan W) B (kernels M F) p) ∨
   ∃ e, leClass4 e.loss (exactClass4 p) ∧ Payable M F A W e (locus A (kernels M F) p).card

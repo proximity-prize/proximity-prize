@@ -3,7 +3,7 @@ import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.KrullDimension.LocalRing
 
-/-! Split removal for the low window of allocation 01.
+/-! Split removal for the low window of allocation 1.
 The native polynomial ring is over the function field. Only the local
 factorization at a mark takes place over its algebraic closure. -/
 
@@ -1017,8 +1017,8 @@ end Assignment
 
 section Rates
 
-/-- Low-window constants for allocation 01 at agreement 179597. -/
-def lowLambda:ℚ:=262144 * 132616 / 179011
+/-- Low-window constants for allocation 1 at agreement 179597. -/
+def lowLambda:ℚ:=262144 * 132616 / 179002
 
 def q0 (b j:ℕ):ℚ:=max (32160 / (b:ℚ)) (13920 / ((max 1 j:ℕ):ℚ))
 

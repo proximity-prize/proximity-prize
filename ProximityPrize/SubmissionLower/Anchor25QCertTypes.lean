@@ -18,7 +18,7 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 179011
+def T7014 : Nat := 179002
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
@@ -183,6 +183,16 @@ structure AQInterval where
   b1 : Nat
   bonusMode : Nat
 
+def AQInterval.directPole (iv : AQInterval) : Bool := iv.bonusMode == 3
+
+def AQInterval.mode (iv : AQInterval) : Nat := if iv.directPole then 0 else iv.bonusMode
+
+def anchorPoleIntercept (directPole : Bool) (mHi d r : Nat) (W x : Int) : Int :=
+  if directPole then W - b7014 * d + r else W - x + 3 * (mHi : Int)
+
+def anchorPoleFee (directPole : Bool) (fee1 fee2 yJ : Int) : Int :=
+  max 0 (max fee1 (if directPole then yJ else fee2))
+
 /-- Closed-form cofactor negative-length deficit sum for arbitrary bank `L_bk` and lower overhead `mLo`. -/
 def cofactorLossSum (L_bk mLo D2 w2 u2 d r W x : Nat) : Int :=
   let step : Int := b7014 + mLo
@@ -243,14 +253,14 @@ def evalMcost (mLo bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
     (n7014 : Int) * p1 + max adjA adjF
 
 def evalEndpointDelta (bk : BankSpec) (mLo mHi : Nat) (yR yN yI0 pR pN pI0 fee : Int)
-    (D2 w2 u2 d r s c a bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) : Int :=
+    (D2 w2 u2 d r s c a bonusMode beta : Nat) (p1 p2 p3 : Int) (x : Nat) (directPole : Bool := false) : Int :=
   let W : Nat := s * T7014 - c * x
   let L_bk : Nat := bk.L
   let pc : Int := ((bk.A + 1 : Nat) : Int) - (a : Int)
   let loss : Int := cofactorLossSum L_bk mLo D2 w2 u2 d r W x
   let mcost : Int := evalMcost mLo bonusMode beta p1 p2 p3 x
   ((bk.A + 1 : Nat) : Int) * ((W : Int) * yR - b7014 * yN + yI0) -
-    pc * (pR * ((W : Int) - x + 3 * (mHi : Int)) - b7014 * pN + pI0 + loss) -
+    pc * (pR * anchorPoleIntercept directPole mHi d r W x - b7014 * pN + pI0 + loss) -
     mcost - (mHi : Int) * fee
 
 def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t : Nat)
@@ -272,6 +282,7 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
       | 0 => true
       | 1 => allowBonus && (r == 2) && (h == 1) && Nat.ble d 4 && (iv.b0 == 0) && (iv.b1 == 0)
       | 2 => allowBonus && (r == 2) && (h == 1) && ((d == 4) || (d == 5)) && (iv.b0 == 0) && (iv.b1 == 0)
+      | 3 => (r == 4) && ((d == 11) || (d == 12)) && ((h == 1) || (h == 2))
       | _ => false
     let wOk :=
       Nat.ble iv.s (SMAX - 1) &&
@@ -288,21 +299,21 @@ def checkIntervalCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t 
       let fee1 : Int := (bk.D : Int) * ((L_bk : Int) * yR - yN) -
         (D2 : Int) * (((L_bk - (d + r) : Nat) : Int) * pR - pN)
       let fee2 : Int := (yJ : Int) - ((bk.A + 1 - aMax7014 : Nat) : Int) * pR
-      let fee : Int := max 0 (max fee1 fee2)
+      let fee : Int := anchorPoleFee iv.directPole fee1 fee2 yJ
       let (a1p1, a1p2, a1p3) : Int × Int × Int :=
-        match iv.bonusMode with
+        match iv.mode with
         | 0 => let (m, t) := evalMaxPair yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1 iv.b0; (m, t, 0)
         | 1 => let (m, e) := evalBonus1 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1; (m, e, 0)
         | _ => evalBonus2 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c 1
       let (a2p1, a2p2, a2p3) : Int × Int × Int :=
-        match iv.bonusMode with
+        match iv.mode with
         | 0 => let (m, t) := evalMaxPair yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014 iv.b1; (m, t, 0)
         | 1 => let (m, e) := evalBonus1 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014; (m, e, 0)
         | _ => evalBonus2 yB yT pB pT bk.D bk.w bk.A D2 w2 d r iv.s iv.c aMax7014
-      let d1Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.bonusMode iv.b0 a1p1 a1p2 a1p3 iv.lo
-      let d1Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.bonusMode iv.b0 a1p1 a1p2 a1p3 iv.hi
-      let d2Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.bonusMode iv.b1 a2p1 a2p2 a2p3 iv.lo
-      let d2Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.bonusMode iv.b1 a2p1 a2p2 a2p3 iv.hi
+      let d1Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.mode iv.b0 a1p1 a1p2 a1p3 iv.lo iv.directPole
+      let d1Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c 1 iv.mode iv.b0 a1p1 a1p2 a1p3 iv.hi iv.directPole
+      let d2Lo := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.mode iv.b1 a2p1 a2p2 a2p3 iv.lo iv.directPole
+      let d2Hi := evalEndpointDelta bk mLo mHi yR yN yI0 pR pN pI0 fee D2 w2 u2 d r iv.s iv.c aMax7014 iv.mode iv.b1 a2p1 a2p2 a2p3 iv.hi iv.directPole
       decide (0 < d1Lo) && decide (0 < d1Hi) && decide (0 < d2Lo) && decide (0 < d2Hi)
 
 def checkIntervalListCore (mLo mHi hMax : Nat) (allowBonus : Bool) (D_t w_t u_t A_t : Nat)

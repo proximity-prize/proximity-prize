@@ -52,7 +52,7 @@ def baseBill (x : Box) : ℤ := tariff x + 1000000000000000 * (x.d : ℤ)
 def lateBill (x : Box) : ℤ := baseBill x + 2 * side x + premium x.r
 
 def extra (j : ℕ) : ℤ :=
-  if j = 1 then 260000000000000000 else if j = 2 then 170000000000000000 else 0
+  if j = 1 then 300000000000000000 else if j = 2 then 170000000000000000 else 0
 
 lemma extra_nonneg (r : ℕ) : 0 ≤ extra r := by unfold extra;split_ifs <;> decide
 
@@ -62,7 +62,7 @@ lemma side_nonneg {x : Box} (hx : x.r ≤ x.d) : 0 ≤ side x :=
 lemma base_nonneg (x : Box) : 0 ≤ baseBill x := by unfold baseBill tariff;positivity
 
 lemma late_upper {x : Box} (hx : x ≤ small) :
-    lateBill x ≤ tariff x + 550000000000000000 := by
+    lateBill x ≤ tariff x + 590000000000000000 := by
   have h : side x ≤ side small := fee_mono_left hx (by decide : small.r ≤ small.d) (by decide)
   have hs : side small ≤ 36000000000000000 := by decide
   have hd : x.d ≤ 32 := hx.1
@@ -92,23 +92,23 @@ structure Rates (x y : Box) : Prop where
   ok : ∀ z : Box, z ≤ x → z.r ≤ z.d → 1 ≤ z.r → z.d-z.r ≤ x.d-x.r → (x.r = 1 → z = x) →
     fee z y (x.d+y.d+1) (x.r+y.r+1) ≤ baseBill z + extra x.r
 
-def Offers {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (P : Poly4) : Prop :=
+def Offers {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (P : Poly4) : Prop :=
   ∃ g : Poly4, ¬ P ∣ g ∧
     (box g ≤ small ∨ ∃ y : Box, box g ≤ y ∧ Rates (box P) y) ∧
     ∀ γ ∈ Γ, eval (labelJet M F γ) P = 0 → eval (labelJet M F γ) (hasseZ4 1 P) ≠ 0 →
       eval (labelJet M F γ) g = 0
 
-def LastStep {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) : Prop :=
+def LastStep {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) : Prop :=
   ∀ P : Source2, Prim P → CancelZ (toBase P) → mov (toBase P) → box (toBase P) ≤ small →
     ht (131071 + M.overhead.toNat) P ≤ 4600000 → Offers M F (toBase P)
 
-def LastHeight {u del} (M : P1.ModelAt 35193 u del) (R : Poly4) : Prop :=
+def LastHeight {u del} (M : P1.ModelAt 35211 u del) (R : Poly4) : Prop :=
   ∀ P : Source2, Prim P → (toBase P)^6 ∣ R → ht (131071 + M.overhead.toNat) P ≤ 4600000
 
-lemma base_scaled {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) {P : Poly4} {c : BaseField} (hc : c ≠ 0)
+lemma base_scaled {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) {P : Poly4} {c : BaseField} (hc : c ≠ 0)
     (h : Offers M F (MvPolynomial.C c * P)) : Offers M F P := by
   obtain ⟨g,hg,hy,hv⟩ := h
   have hu : IsUnit (MvPolynomial.C c : Poly4) := (isUnit_iff_ne_zero.mpr hc).map _
@@ -121,8 +121,8 @@ lemma base_scaled {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     map_mul,eval_C]
   exact mul_ne_zero hc hn
 
-lemma side_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma side_count {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 3440 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     {p g : Poly4} (hp : Irreducible p) (hg : ¬ p ∣ g) (hx : box p ≤ small) (hy : box g ≤ small)
     {Δ : Finset K} (hs : Δ ⊆ Γ)
     (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) p = 0)
@@ -136,8 +136,8 @@ lemma side_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
     (by dsimp [small];omega) (by dsimp [small];omega) (ha.trans_lt (by decide)) ?_ hs hv hw
   exact (Nat.add_le_add (Nat.mul_le_mul_left _ ha) (Nat.mul_le_mul_right _ hd)).trans_lt (by decide)
 
-lemma rate_count {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (hlo : 3430 ≤ M.overhead) (hhi : M.overhead ≤ 4040)
+lemma rate_count {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (hlo : 3440 ≤ M.overhead) (hhi : M.overhead ≤ 4059)
     {p g : Poly4} (hp : Irreducible p) (hg : ¬ p ∣ g)
     {x y : Box} (hx : x ≤ small) (hz : box p ≤ x) (hxr : x.r ≤ x.d) (hpr : 1 ≤ (box p).r)
     (hrest : (box p).d-(box p).r ≤ x.d-x.r)

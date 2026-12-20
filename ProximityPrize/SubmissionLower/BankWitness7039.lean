@@ -162,8 +162,8 @@ private lemma skewCheck_implies {lo hi M m h : ℕ} {r : BankRow}
 noncomputable section
 
 
-def Tested {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (W : WindowCert) : Prop :=
+def Tested {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (W : WindowCert) : Prop :=
   ∀ (m : ℕ) (r : BankRow), skewCheck W.lo W.hi 25000 m r = true →
     ∃ P : Source2, P ≠ 0 ∧
       P ∈ TriWeightedAmbient r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat)
@@ -171,8 +171,8 @@ def Tested {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
       (∀ γ ∈ Γ, ∀ i ≤ m, ∀ j ≤ r.g,
         evalAt2 (sourceHasse2 1 j (sourceHasse2 0 i P)) (M.label γ) (F.scalar γ) = 0)
 
-structure MiddleBanksData {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179011 M Γ) (W : WindowCert) where
+structure MiddleBanksData {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179002 M Γ) (W : WindowCert) where
   hlo : W.lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ W.hi
   Dpole : PoleData M.overhead.toNat
@@ -234,14 +234,13 @@ private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
 
 theorem middle_banks_of_checks (W : WindowCert)
     (win_ok : windowCheck W = true)
-    {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K} (F : P1.FamilyAt 179011 M Γ)
-    (hlo_int : 151 ≤ M.overhead) (hhi_int : M.overhead ≤ 3429)
+    {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K} (F : P1.FamilyAt 179002 M Γ)
+    (hlo_int : 122 ≤ M.overhead) (hhi_int : M.overhead ≤ 3439)
     (hw_lo : W.lo ≤ M.overhead.toNat) (hw_hi : M.overhead.toNat ≤ W.hi) :
     Nonempty (MiddleBanksData M F W) := by
   classical
   set h := M.overhead.toNat
-  have hh_lo : 151 ≤ h := by omega
-  have hh_hi : h ≤ 3429 := by omega
+  have hh_hi : h ≤ 3439 := by omega
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract win_ok
   have hh_pos : 0 < h := by omega
   have hh_lt : h < K1.p := by change h < p7000; omega

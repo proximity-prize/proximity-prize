@@ -65,7 +65,7 @@ def feasible (W : WindowCert) (e : Reserve) (k : ℕ) : Prop :=
   ∃ ss, (∀ s ∈ ss, ready W s) ∧ listOK W e W.skI.A ss ∧ checks (xPlan W) e ∧
     payTotal W e ss + k ≤ middleCap
 
-structure Carrier {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+structure Carrier {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (W : WindowCert) (A : Finset K)
     (D : Donors (xPlan W) A (kernels M F)) : Prop where
   init : StartData D
@@ -73,7 +73,7 @@ structure Carrier {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
   dataP : Package M F A W []
   offer : ∀ s, ready W s → Detected M F A W s
 
-theorem Carrier.paid {u del} {M : P1.ModelAt 35193 u del} {Γ : Finset K}
+theorem Carrier.paid {u del} {M : P1.ModelAt 35211 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
     {D : Donors (xPlan W) A (kernels M F)} (b : Carrier M F W A D)
     {e : Reserve} {k : ℕ} (h : feasible W e k) :
@@ -87,16 +87,16 @@ structure Budget39 (W : WindowCert) : Prop where
   init : common (xPlan W)
   hA : W.h0.A ≤ 25000
   plain : feasible W .plain 50000000000
-  hard : ∀ {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
+  hard : ∀ {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (A : Finset K) (D : Donors (xPlan W) A (kernels M F)),
-    151 ≤ M.overhead → M.overhead ≤ 3429 → W.lo ≤ M.overhead.toNat → M.overhead.toNat ≤ W.hi →
+    122 ≤ M.overhead → M.overhead ≤ 3439 → W.lo ≤ M.overhead.toNat → M.overhead.toNat ≤ W.hi →
     A ⊆ Γ → Carrier M F W A D →
     ∀ p, Irreducible p → Terminal D p →
       ¬ordinaryCert (xPlan W) A (kernels M F) p → exceptional (exactClass4 p) →
       Settled M F A W p
 
-theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M : P1.ModelAt 35193 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 151 ≤ M.overhead) (hmid : M.overhead ≤ 3429)
+theorem cascade_reverse_bound {u del} (M : P1.ModelAt 35211 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (cov : Koala7000.Cascade26A.Coverage44 M.overhead.toNat) (hlo : 122 ≤ M.overhead) (hmid : M.overhead ≤ 3439)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -122,7 +122,7 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
         MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv r1 (hasseZ5 r0 H0'))) = 0)
     (b : Budget39 W) : Γ.card ≤ middleCap := by
   classical
-  have hhi : M.overhead ≤ 4040 := by omega
+  have hhi : M.overhead ≤ 4059 := by omega
   have hx := b.init
   have hrow := b.copy
   have hA0 := b.hA
@@ -134,7 +134,7 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
   set g0 := W.h0.g
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 135111 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 135130 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)
@@ -204,7 +204,7 @@ theorem cascade_reverse_bound (cov : Koala7000.Cascade26A.Coverage44) {u del} (M
       exact ⟨D2 p,hn,hc,fun γ hγ hp => RingHom.mem_ker.mpr
         (hv γ (hclean hγ) (RingHom.mem_ker.mp hp))⟩
     good := hx }
-  obtain ⟨ho,menu⟩ := quotient_oracle cov M F hlo hmid (xPlan W) hW_lo hW_hi Dpole hres P1 hP1_ne hP1_amb
+  obtain ⟨ho,menu⟩ := quotient_oracle M F cov hlo hmid (xPlan W) hW_lo hW_hi Dpole hres P1 hP1_ne hP1_amb
     hclean D rfl rfl
   have hstart : startingPrice W Γ_clean J (D.G 4) := by
     change startingPrice W Γ_clean J (sourceToPoly4 (P1 4))
