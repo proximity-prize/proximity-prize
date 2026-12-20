@@ -56,8 +56,8 @@ private theorem bank_hi (x : Class4) {W : WindowCert} (h : 2600 < W.hi) :
   unfold tier wideCase Koala7000.Anchor25QCert.tierBankHi
   split_ifs <;> rfl
 
-theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem quotient_oracle (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)

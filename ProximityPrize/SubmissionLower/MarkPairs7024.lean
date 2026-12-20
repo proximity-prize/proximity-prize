@@ -48,8 +48,8 @@ structure Estimates (R : Pricing) (A : Finset K) (J : Marks) : Prop where
     ∀ B ⊆ A, (∀ γ ∈ B, p ∈ J γ) →
       (∑ γ ∈ B, (seedWeight hasseZ4 R.depth (J γ) p : ℚ)) ≤ R.pair Q (exactClass4 p) (exactClass4 p)
 
-theorem estimates {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem estimates {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

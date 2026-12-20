@@ -41,7 +41,7 @@ open Koala7000.TriNodeRank (triLayerCount triLayerIndex triCount triDegreeSum tr
   triDegSqSum triLayerRank triRank)
 open scoped BigOperators
 
-/-! ### 1. Group Dispatch for LO (`901 ≤ m ≤ 2600`, 441 profiles) and HI (`2601 ≤ m ≤ 3726`, 672 profiles) -/
+/-! ### 1. Group Dispatch for LO (`859 ≤ m ≤ 2600`, 441 profiles) and HI (`2601 ≤ m ≤ 3747`, 696 profiles) -/
 
 theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
     (hr1 : 2 * h ≤ r) (hr9 : r ≤ 9) (hd1 : r - h ≤ d) (hd2 : d ≤ 28) :
@@ -75,7 +75,7 @@ theorem lookupProfileLo_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh3 : h ≤ 3)
   | 3, 0 | 3, 1 | 3, 2 | 3, 3 | 3, 4 | 3, 5 | 3, _ + 10 => omega
 
 theorem lookupProfileHi_ok {d r h : ℕ} (hh1 : 1 ≤ h) (hh4 : h ≤ 4)
-    (hr1 : 2 * h ≤ r) (hr10 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 32) :
+    (hr1 : 2 * h ≤ r) (hr10 : r ≤ 10) (hd1 : r - h ≤ d) (hd2 : d ≤ 33) :
     ∃ ivs : List AQInterval, checkProfileCanon true d r h ivs = true := by
   match h, r with
   | 1, 2 =>

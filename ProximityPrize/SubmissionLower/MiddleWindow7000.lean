@@ -8,7 +8,7 @@ open Koala7000.MiddleBanks
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014)
 open Koala7000.Closing (MiddleWindow3215)
 
-/-- The middle range includes both endpoints, 901 and 3726. -/
+/-- The middle range includes both endpoints, 859 and 3747. -/
 theorem middle_window_3215 (cov : Koala7000.Anchor25QCert.Coverage)
     (h22J : IsolatedJet22JSpec7014) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi

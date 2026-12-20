@@ -76,8 +76,13 @@ lemma bad_price (o : Oracle D) {R : Pricing} {Lset : Finset K} (h : Estimates R 
     hguards.1 hguards.2 hsub hvp hprod
   have hcost := hsplit.trans (fee_mono (fun _ => le_rfl) hu)
   rw [fee_add] at hcost
-  have haux : C.card ≤ 2 * (398 + 8 * p7000) :=
-    extra_values o hp (by unfold exceptional bonus wideCase at h7; omega) Vs (hc.trans (by split <;> decide)) hvals
+  have haux : C.card ≤ 2 * (398 + 8 * p7000) := by
+    by_cases hd : (exactClass4 p).1.1 ≤ 8
+    · exact extra_values o hp hd Vs (hc.trans (by split <;> decide)) hvals
+    · have hnBonus : ¬ bonus (exactClass4 p) 5 := by unfold bonus; omega
+      rw [if_neg hnBonus] at hc
+      have hVs : Vs = ∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hc)
+      simp [C, hVs]
   have hcover : locus Lset J p ⊆ B ∪ C := by
     intro γ hγ
     by_cases hm : γ ∈ C

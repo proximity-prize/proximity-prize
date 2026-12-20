@@ -1,0 +1,6 @@
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart1
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart2
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart3
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart4
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart5
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanksPart6

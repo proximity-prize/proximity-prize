@@ -65,8 +65,8 @@ noncomputable section
 /-- The usual per-surface estimate remains valid under priority by contact
 length. On the isolated-curve step we replace the second equation to remove
 interference by components of lower priority. -/
-lemma incident_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+lemma incident_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x y xbar ybar : Class4}

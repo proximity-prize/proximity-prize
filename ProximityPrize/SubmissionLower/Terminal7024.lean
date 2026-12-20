@@ -30,7 +30,7 @@ def bonus (x : Class4) (n : ℕ) : Prop := x.1.2.2.2 = 2 ∧ x.1.2.2.1 = 1 ∧ x
 instance (x : Class4) (n : ℕ) : Decidable (bonus x n) := by unfold bonus; infer_instance
 
 def wideCase (x : Class4) : Prop :=
-  x.1.1 = 8 ∧ x.1.2.2.1 = 1 ∧ 2 ≤ x.1.2.2.2 ∧ x.1.2.2.2 ≤ 3
+  (x.1.1 = 8 ∨ x.1.1 = 9) ∧ x.1.2.2.1 = 1 ∧ 2 ≤ x.1.2.2.2 ∧ x.1.2.2.2 ≤ 3
 
 instance (x : Class4) : Decidable (wideCase x) := by unfold wideCase; infer_instance
 

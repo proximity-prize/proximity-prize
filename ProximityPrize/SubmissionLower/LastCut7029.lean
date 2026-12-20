@@ -62,14 +62,14 @@ noncomputable section
 
 /-- On every residual surface we can choose a proper last cut. Only
 the marks on this surface have to satisfy its jet conditions. -/
-def LastCut {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+def LastCut {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (A : Finset K) (C : Cap4) (B g : ℕ) : Prop :=
   ∀ S : Ideal Poly4, IsResidualSurf S → ∃ H : Poly5,
     H.natDegree ≤ B ∧ (∀ j, HasCap4 (H.coeff j) (C, 25000)) ∧
     (∃ j, H.coeff j ∉ S) ∧ ∀ γ ∈ A, S ≤ pointKer4 (jetPoint M F γ) →
       ∀ i ≤ g, MvPolynomial.eval (jetPoint M F γ) (specFrob (Polynomial.hasseDeriv i H)) = 0
 
-variable {u del} {M : P1.ModelAt 34901 u del} {Γ : Finset K}
+variable {u del} {M : P1.ModelAt 34921 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {A A' : Finset K} {C : Cap4} {B g : ℕ}
 
 lemma LastCut.subset (h : LastCut M F A C B g) (hsub : A' ⊆ A) :

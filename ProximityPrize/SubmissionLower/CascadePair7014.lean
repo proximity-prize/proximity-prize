@@ -72,8 +72,8 @@ lemma extraCost_eq (k : ℕ) (x y xbar ybar : Class4) :
   push_cast
   ring
 
-theorem weighted_pair_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem weighted_pair_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -222,8 +222,8 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
   exact le_of_eq (by ring)
 
 /-- Ordinary pair bound via one auxiliary equation. -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -261,8 +261,8 @@ theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K
 
 /-- **Standard Stage-`s` 4-Cap Mode-1 Pair Bound (`cascade_pair_bound`):**
 Bounds `(Γ_pair.card : ℚ)` by `∑ i : Fin 5, pairRatesNat k xbar ybar ... i * coord5 x i`. -/
-theorem cascade_pair_bound {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem cascade_pair_bound {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

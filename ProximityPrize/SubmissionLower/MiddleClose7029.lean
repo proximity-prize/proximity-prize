@@ -10,6 +10,25 @@ import ProximityPrize.SubmissionLower.MiddleWindow7014W6
 import ProximityPrize.SubmissionLower.MiddleWindow7014W7
 import ProximityPrize.SubmissionLower.MiddleWindow7014W8
 import ProximityPrize.SubmissionLower.MiddleWindow7014W9
+import ProximityPrize.SubmissionLower.MiddleWindow7014W10
+import ProximityPrize.SubmissionLower.MiddleWindow7014W11
+import ProximityPrize.SubmissionLower.MiddleWindow7014W12
+import ProximityPrize.SubmissionLower.MiddleWindow7014W13
+import ProximityPrize.SubmissionLower.MiddleWindow7014W14
+import ProximityPrize.SubmissionLower.MiddleWindow7014W15
+import ProximityPrize.SubmissionLower.MiddleWindow7014W16
+import ProximityPrize.SubmissionLower.MiddleWindow7014W17
+import ProximityPrize.SubmissionLower.MiddleWindow7014W18
+import ProximityPrize.SubmissionLower.MiddleWindow7014W19
+import ProximityPrize.SubmissionLower.MiddleWindow7014W20
+import ProximityPrize.SubmissionLower.MiddleWindow7014W21
+import ProximityPrize.SubmissionLower.MiddleWindow7014W22
+import ProximityPrize.SubmissionLower.MiddleWindow7014W23
+import ProximityPrize.SubmissionLower.MiddleWindow7014W24
+import ProximityPrize.SubmissionLower.MiddleWindow7014W25
+import ProximityPrize.SubmissionLower.MiddleWindow7014W26
+import ProximityPrize.SubmissionLower.MiddleWindow7014W27
+import ProximityPrize.SubmissionLower.MiddleWindow7014W28
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -54,7 +73,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -72,7 +91,7 @@ private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 34901 u del) {Γ 
     rw [aeval_jetPoint_specFrob, hzero γ hγ r0 hr0 r1 hr1, map_zero]
   exact (mul_eq_zero.mp hprod0).resolve_left hS_nz
 
-private lemma all_win_prices (i : Fin 9) : Budget (win i) := by
+private lemma all_win_prices (i : Fin 28) : Budget (win i) := by
   fin_cases i
   · exact win1_budget
   · exact win2_budget
@@ -83,8 +102,27 @@ private lemma all_win_prices (i : Fin 9) : Budget (win i) := by
   · exact win7_budget
   · exact win8_budget
   · exact win9_budget
+  · exact win10_budget
+  · exact win11_budget
+  · exact win12_budget
+  · exact win13_budget
+  · exact win14_budget
+  · exact win15_budget
+  · exact win16_budget
+  · exact win17_budget
+  · exact win18_budget
+  · exact win19_budget
+  · exact win20_budget
+  · exact win21_budget
+  · exact win22_budget
+  · exact win23_budget
+  · exact win24_budget
+  · exact win25_budget
+  · exact win26_budget
+  · exact win27_budget
+  · exact win28_budget
 
-private lemma all_win_weights (i : Fin 9) : sizeOK (win i) := by
+private lemma all_win_weights (i : Fin 28) : sizeOK (win i) := by
   fin_cases i <;> decide +kernel
 
 private lemma separate {a b c : Cap4} (h : leCap4 (addCap4 a b) c) :
@@ -94,8 +132,8 @@ private lemma separate {a b c : Cap4} (h : leCap4 (addCap4 a b) c) :
   omega
 
 theorem middle_from_banks (cov : Koala7000.Anchor25QCert.Coverage)
-    (h22J : IsolatedJet22JSpec7014) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (hFam : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+    (h22J : IsolatedJet22JSpec7014) {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (hFam : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (banks : MiddleBanksData M hFam) : Γ.card ≤ midBudget7000 := by
   let W := win banks.wIdx
   have hk2 : 2 ≤ b7000 + M.overhead.toNat := by unfold b7000; omega

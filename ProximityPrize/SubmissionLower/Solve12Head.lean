@@ -168,27 +168,28 @@ theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/10076:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=845449854502109664321613857638200320
+def denominator:ℤ:=920592113632162950231736299383294407680
 def common (b j:ℕ):ℤ:=
-  328111183495669457366539317030314479334400*((b:ℤ)^2-1)*(b:ℤ)^2 + 110534918595795511975897073560087676332277760*y b j
+  357293134643778614489402929936294924409779200*((b:ℤ)^2-1)*(b:ℤ)^2 + 120372526350821312541751913106935479525850480640*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 9350577886159998071473570803451989312268000*z b j
+  common b j + 10181642606079264675583248890876522351921932000*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 57793934525742972152210963644289564081651712*z b j + 46207173449288001537295104801530247777*r b j
+  common b j + 62936300840923964164589695832326368993673740288*z b j + 50313994667015295028252127509120166322273*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 3441881831713726811508153428189935422560256*z b j
+  common b j + 3747790899077591323722384791234872550123526144*z b j
 
 def surcharge (j : ℕ) : ℕ :=
-  1000000000000 * match j with
-  | 3 => 600
-  | 4 => 3230
-  | 5 => 7100
-  | 6 => 11300
-  | 7 | 8 => 12290
-  | 9 => 21000
-  | 10 => 26000
-  | 11 => 31000
-  | 12 => 38000
+  match j with
+  | 3 => 578665279853064
+  | 4 => 3171757208672258
+  | 5 => 6937137775697688
+  | 6 => 11029152038039137
+  | 7 => 12058973527448222
+  | 8 => 12126883550464713
+  | 9 => 21000000000000000
+  | 10 => 26000000000000000
+  | 11 => 31000000000000000
+  | 12 => 38000000000000000
   | _ => 0
 
 theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 12) :
@@ -197,7 +198,7 @@ theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 12) :
       surcharge a.val + surcharge b.val ≤ surcharge (a.val+b.val) := by decide +kernel
   exact tab ⟨i,by omega⟩ ⟨j,by omega⟩ h
 
-theorem surcharge_le {j:ℕ} (h:j ≤ 8) : surcharge j ≤ 12290000000000000:=by
+theorem surcharge_le {j:ℕ} (h:j ≤ 8) : surcharge j ≤ 12126883550464713:=by
   interval_cases j <;> decide
 
 def premium (b j:ℕ):=surcharge j + 12500000000000*(b+5*j)
@@ -226,7 +227,7 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b)
   rw [if_pos (And.intro hb (And.intro hi hw))] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*132616/179157
+def lam:ℝ:=262144*132616/179147
 def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j

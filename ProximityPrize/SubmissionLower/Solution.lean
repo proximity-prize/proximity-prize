@@ -10,11 +10,10 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- KoalaBear IRS reduction at 170/537. The three ranges of positive overhead are
-1 through 900, 901 through 3726, and 3727 through 34901. Agreement 179157 gives 82987 errors.
-Extends the 70.24 weighted count (675569c4), based on patternrecognition9-del’s
-70.19 proof and the earlier work of RKursatV and jonashertner. -/
-theorem candidate : ProtocolClaim 7029 170 537 :=
+/-- KoalaBear IRS reduction at 284/897. The three ranges of positive overhead are
+1 through 858, 859 through 3747, and 3748 through 34921. Agreement 179147 gives 82997 errors.
+Extends eylonyogev’s public 70.29 attempt (d21263ac), including its prior proofs and citations. The scalar interpolation uses a rectangular rank cover. -/
+theorem candidate : ProtocolClaim 7030 284 897 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7000.MiddleWindow7000.middle_window_3215

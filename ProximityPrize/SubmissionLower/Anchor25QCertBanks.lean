@@ -20,6 +20,7 @@ import ProximityPrize.SubmissionLower.AnchorRankGroup6
 import ProximityPrize.SubmissionLower.AnchorRankGroup7
 import ProximityPrize.SubmissionLower.AnchorRankGroup8
 import ProximityPrize.SubmissionLower.Anchor25QCertTypes
+import ProximityPrize.SubmissionLower.AnchorAddedBankRanks
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks0
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks1
 import ProximityPrize.SubmissionLower.Anchor25QCertBanks2
@@ -67,7 +68,14 @@ def yTblLit (idx : Nat) : BTree Nat × BTree Nat :=
   | 31 => (yB_u31, yT_u31)
   | 32 => (yB_u32, yT_u32)
   | 33 => (yB_u33, yT_u33)
-  | _ => (yB_u34, yT_u34)
+  | 34 => (yB_u34, yT_u34)
+  | 35 => (addedBase_35, addedTail_35)
+  | 36 => (addedBase_36, addedTail_36)
+  | 37 => (addedBase_37, addedTail_37)
+  | 38 => (addedBase_38, addedTail_38)
+  | 39 => (addedBase_39, addedTail_39)
+  | 40 => (addedBase_40, addedTail_40)
+  | _ => (BTree.mkConst 0 0, BTree.mkConst 0 0)
 
 theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildWUTables bk.w bk.u := by
   intro i hi
@@ -107,7 +115,13 @@ theorem hyTblLit_eq : ∀ i < NUM_BANKS, yTblLit i = let bk := getBank i; buildW
   | 32 => exact hyWU_32.symm
   | 33 => exact hyWU_33.symm
   | 34 => exact hyWU_34.symm
-  | _ + 35 => unfold NUM_BANKS at hi; omega
+  | 35 => exact addedRank_35.symm
+  | 36 => exact addedRank_36.symm
+  | 37 => exact addedRank_37.symm
+  | 38 => exact addedRank_38.symm
+  | 39 => exact addedRank_39.symm
+  | 40 => exact addedRank_40.symm
+  | _ + 41 => unfold NUM_BANKS at hi; omega
 
 private theorem hySt_0 : statsWU 180 58 25 = (134368, 13974051, 4996862, 1722182059) := groupStats_180_58_25
 private theorem hySt_1 : statsWU 265 68 28 = (275848, 41114431, 12049094, 7394154389) := groupStats_265_68_28
@@ -181,7 +195,14 @@ def yStLit (idx : Nat) : Nat × Nat × Nat × Nat :=
   | 31 => (1384832, 325507936, 111612989, 91024220704)
   | 32 => (20299248, 12188113011, 3933024610, 8750890181979)
   | 33 => (2442375, 690170325, 239709775, 231694061625)
-  | _ => (3502000, 1017830035, 418824070, 345107610475)
+  | 34 => (3502000, 1017830035, 418824070, 345107610475)
+  | 35 => (3147816, 971868674, 335709271, 356645158646)
+  | 36 => (1369815, 323717401, 109281512, 91132352187)
+  | 37 => (1061280, 214817075, 82041190, 51148216405)
+  | 38 => (741925, 131884175, 51162825, 27538401925)
+  | 39 => (11491200, 5557302590, 1876022380, 3199572079690)
+  | 40 => (19415682, 10676538444, 3919156956, 6931040759214)
+  | _ => (0, 0, 0, 0)
 
 theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU bk.D bk.w bk.u := by
   intro i hi
@@ -221,6 +242,12 @@ theorem hyStLit_eq : ∀ i < NUM_BANKS, yStLit i = let bk := getBank i; statsWU 
   | 32 => exact hySt_32.symm
   | 33 => exact hySt_33.symm
   | 34 => exact hySt_34.symm
-  | _ + 35 => unfold NUM_BANKS at hi; omega
+  | 35 => exact addedStats_35.symm
+  | 36 => exact addedStats_36.symm
+  | 37 => exact addedStats_37.symm
+  | 38 => exact addedStats_38.symm
+  | 39 => exact addedStats_39.symm
+  | 40 => exact addedStats_40.symm
+  | _ + 41 => unfold NUM_BANKS at hi; omega
 
 end Koala7000.Anchor25QCert

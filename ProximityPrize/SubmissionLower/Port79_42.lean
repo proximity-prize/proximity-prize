@@ -848,18 +848,18 @@ section Occupancy
 
 /-- Replacement for both occupancy calls in the common chart comparison.
 Fix one label b. Each other label has at least 46652 hits among b's
-at most 82987 misses. Every such site is automatically a proper test. -/
+at most 82997 misses. Every such site is automatically a proper test. -/
 theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     (Γ:Finset α) (hits:α → Finset I) {u:ℕ}
     (hN:Fintype.card I = 262144) (hu:0 < u)
-    (ha: ∀ a ∈ Γ,179157 ≤ (hits a).card)
-    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 132505)
+    (ha: ∀ a ∈ Γ,179147 ≤ (hits a).card)
+    (hd: ∀ a ∈ Γ,∀ b ∈ Γ,a ≠ b → (hits a ∩ hits b).card ≤ 132495)
     (ht: ∀ i,(∃ b ∈ Γ,i ∉ hits b) → (Γ.filter fun a => i ∈ hits a).card ≤ u) :
     Γ.card ≤ 2*u:=by
   by_cases h:Γ.Nonempty
   · obtain ⟨b,hb⟩:=h
     let M:=univ \ hits b
-    have hM:M.card ≤ 82987:=by
+    have hM:M.card ≤ 82997:=by
       dsimp only [M]
       rw [card_sdiff_of_subset (subset_univ _),card_univ,hN]
       have:=ha b hb
@@ -878,7 +878,7 @@ theorem piece_capacity {α I:Type*} [DecidableEq α] [Fintype I] [DecidableEq I]
     have hhi (i:I) (hi:i ∈ M): ((Γ.erase b).filter fun a => i ∈ hits a).card ≤ u:=
       (card_le_card (filter_subset_filter _ (erase_subset b Γ))).trans
         (ht i ⟨b,hb,(mem_sdiff.mp hi).2⟩)
-    have hcount: (Γ.card-1)*46652 ≤ 82987*u:=by
+    have hcount: (Γ.card-1)*46652 ≤ 82997*u:=by
       calc
         _ = ∑ _a ∈ Γ.erase b,(46652:ℕ):=by
           rw [sum_const,card_erase_of_mem hb,smul_eq_mul]
@@ -899,9 +899,9 @@ open scoped Classical
 with a miss is bounded on this piece, not just on a larger family. -/
 theorem message_capacity {α:Type} [DecidableEq α] (Γ:Finset α)
     (s:α → Polynomial K1.K) (w:K1.I → K1.K) {u:ℕ} (hu:0 < u)
-    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 132505)
+    (hdeg: ∀ a ∈ Γ,(s a).natDegree ≤ 132495)
     (hinj:Set.InjOn s (Γ:Set α))
-    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179157 ≤ A.card ∧
+    (hhit: ∀ a ∈ Γ,∃ A:Finset K1.I,179147 ≤ A.card ∧
       ∀ i ∈ A,(s a).eval (K1.node i) = w i)
     (ht: ∀ i,(∃ b ∈ Γ,(s b).eval (K1.node i) ≠ w i) →
       (Γ.filter fun a => (s a).eval (K1.node i) = w i).card ≤ u) :

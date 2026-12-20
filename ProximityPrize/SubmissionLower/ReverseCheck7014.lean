@@ -95,7 +95,7 @@ def Reserve.upper : Reserve → Class4
   | .four => ((4,2,1,2),398)
   | .six => ((6,2,1,2),398)
   | .large => ((7,2,1,2),398)
-  | .wide => ((8,3,1,3),398)
+  | .wide => ((9,3,1,3),398)
 
 def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
   if W.hi ≤ 2600 then
@@ -107,11 +107,11 @@ def Reserve.bank (e : Reserve) (W : WindowCert) : Class4 :=
   else
     match e with
     | .plain => bankCap (413,124,61,6500000)
-    | .small => bankCap (744,216,96,6500000)
+    | .small => bankCap (845,252,113,6500000)
     | .four => bankCap (1056,298,137,7500000)
-    | .six => bankCap (804,264,120,6500000)
+    | .six => bankCap (949,312,142,6500000)
     | .large => bankCap (958,338,151,9500000)
-    | .wide => bankCap (500,186,84,6500000)
+    | .wide => bankCap (538,186,84,6500000)
 
 lemma Reserve.ch (e : Reserve) (W : WindowCert) :
     Chamber4 e.upper.1 ∧ Chamber4 (e.bank W).1 := by
@@ -204,8 +204,8 @@ def anchorsOK (W : WindowCert) : Prop :=
   b.A / (b.g+1) ≤ 398 ∧
     ((W.hi ≤ 2600 ∧ a.D / (a.g+1) ≤ 28 ∧ a.w / (a.g+1) ≤ 9 ∧
        a.u / (a.g+1) ≤ 3 ∧ (w-1) / (a.g+1) ≤ 3930000) ∨
-     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 32 ∧ a.w / (a.g+1) ≤ 10 ∧
-       a.u / (a.g+1) ≤ 4 ∧ (w-1) / (a.g+1) ≤ 4490000))
+     (2601 ≤ W.lo ∧ 2600 < W.hi ∧ a.D / (a.g+1) ≤ 33 ∧ a.w / (a.g+1) ≤ 10 ∧
+       a.u / (a.g+1) ≤ 4 ∧ (w-1) / (a.g+1) ≤ 4550000))
 
 instance (W : WindowCert) : Decidable (anchorsOK W) := by unfold anchorsOK; infer_instance
 

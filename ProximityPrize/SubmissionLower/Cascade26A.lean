@@ -57,8 +57,8 @@ instance (W : WindowCert) : Decidable (sizeOK W) := by unfold sizeOK; infer_inst
 lemma wt2_mono (r : BankRow) {h H : ℕ} (hle : h ≤ H) : wt2 h r ≤ wt2 H r :=
   Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 hle)) _
 
-theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 901 ≤ M.overhead) (hhi : M.overhead ≤ 3726)
+theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 859 ≤ M.overhead) (hhi : M.overhead ≤ 3747)
     (h22J : IsolatedJet22JSpec7014)
     (W : WindowCert)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
@@ -107,7 +107,7 @@ theorem cascade_reverse_bound (cov : Koala7000.Anchor25QCert.Coverage) {u del} (
   set g0 := W.h0.g
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 134797 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 134818 := by dsimp only [kM, b7000]; omega
   have hcs_mono : csConst kM ≤ csConst kW := by
     unfold csConst
     exact Nat.mul_le_mul (Nat.add_le_add_right hk_le 1) (Cstat_mono_mid hkM_lo hkM_hi hk_le)

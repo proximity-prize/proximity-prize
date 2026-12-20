@@ -161,10 +161,10 @@ private lemma skewCheck_implies {lo hi M m h : ℕ} {r : BankRow}
 
 noncomputable section
 
-/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[901, 3726]`. -/
-structure MiddleBanksData {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179157 M Γ) where
-  wIdx : Fin 9
+/-- Complete packaged middle-band donor system for a fixed anchored model/family on `[859, 3747]`. -/
+structure MiddleBanksData {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179147 M Γ) where
+  wIdx : Fin 28
   hlo : (win wIdx).lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ (win wIdx).hi
   Dpole : PoleData M.overhead.toNat
@@ -256,25 +256,63 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
   HU_zero : ∀ γ ∈ Γ, ∀ r0 ≤ (win wIdx).mU, ∀ r1 ≤ (win wIdx).skU.g,
     evalAt2 (sourceHasse2 1 r1 (sourceHasse2 0 r0 HU)) (M.label γ) (F.scalar γ) = 0
 
-private lemma select_window {h : ℕ} (hlo : 901 ≤ h) (hhi : h ≤ 3726) :
-    ∃ wIdx : Fin 9, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
-  by_cases h1 : h ≤ 1460
+private lemma select_window {h : ℕ} (hlo : 859 ≤ h) (hhi : h ≤ 3747) :
+    ∃ wIdx : Fin 28, (win wIdx).lo ≤ h ∧ h ≤ (win wIdx).hi := by
+  by_cases h1 : h ≤ 1079
   · exact ⟨0, by dsimp [win, win1]; omega, by dsimp [win, win1]; omega⟩
-  by_cases h2 : h ≤ 2040
+  by_cases h2 : h ≤ 1300
   · exact ⟨1, by dsimp [win, win2]; omega, by dsimp [win, win2]; omega⟩
-  by_cases h3 : h ≤ 2600
+  by_cases h3 : h ≤ 1521
   · exact ⟨2, by dsimp [win, win3]; omega, by dsimp [win, win3]; omega⟩
-  by_cases h4 : h ≤ 2800
+  by_cases h4 : h ≤ 1742
   · exact ⟨3, by dsimp [win, win4]; omega, by dsimp [win, win4]; omega⟩
-  by_cases h5 : h ≤ 3050
+  by_cases h5 : h ≤ 1963
   · exact ⟨4, by dsimp [win, win5]; omega, by dsimp [win, win5]; omega⟩
-  by_cases h6 : h ≤ 3300
+  by_cases h6 : h ≤ 2184
   · exact ⟨5, by dsimp [win, win6]; omega, by dsimp [win, win6]; omega⟩
-  by_cases h7 : h ≤ 3510
+  by_cases h7 : h ≤ 2405
   · exact ⟨6, by dsimp [win, win7]; omega, by dsimp [win, win7]; omega⟩
-  by_cases h8 : h ≤ 3635
+  by_cases h8 : h ≤ 2600
   · exact ⟨7, by dsimp [win, win8]; omega, by dsimp [win, win8]; omega⟩
-  exact ⟨8, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
+  by_cases h9 : h ≤ 2698
+  · exact ⟨8, by dsimp [win, win9]; omega, by dsimp [win, win9]; omega⟩
+  by_cases h10 : h ≤ 2800
+  · exact ⟨9, by dsimp [win, win10]; omega, by dsimp [win, win10]; omega⟩
+  by_cases h11 : h ≤ 2913
+  · exact ⟨10, by dsimp [win, win11]; omega, by dsimp [win, win11]; omega⟩
+  by_cases h12 : h ≤ 2925
+  · exact ⟨11, by dsimp [win, win12]; omega, by dsimp [win, win12]; omega⟩
+  by_cases h13 : h ≤ 3022
+  · exact ⟨12, by dsimp [win, win13]; omega, by dsimp [win, win13]; omega⟩
+  by_cases h14 : h ≤ 3055
+  · exact ⟨13, by dsimp [win, win14]; omega, by dsimp [win, win14]; omega⟩
+  by_cases h15 : h ≤ 3146
+  · exact ⟨14, by dsimp [win, win15]; omega, by dsimp [win, win15]; omega⟩
+  by_cases h16 : h ≤ 3253
+  · exact ⟨15, by dsimp [win, win16]; omega, by dsimp [win, win16]; omega⟩
+  by_cases h17 : h ≤ 3300
+  · exact ⟨16, by dsimp [win, win17]; omega, by dsimp [win, win17]; omega⟩
+  by_cases h18 : h ≤ 3405
+  · exact ⟨17, by dsimp [win, win18]; omega, by dsimp [win, win18]; omega⟩
+  by_cases h19 : h ≤ 3510
+  · exact ⟨18, by dsimp [win, win19]; omega, by dsimp [win, win19]; omega⟩
+  by_cases h20 : h ≤ 3596
+  · exact ⟨19, by dsimp [win, win20]; omega, by dsimp [win, win20]; omega⟩
+  by_cases h21 : h ≤ 3638
+  · exact ⟨20, by dsimp [win, win21]; omega, by dsimp [win, win21]; omega⟩
+  by_cases h22 : h ≤ 3655
+  · exact ⟨21, by dsimp [win, win22]; omega, by dsimp [win, win22]; omega⟩
+  by_cases h23 : h ≤ 3675
+  · exact ⟨22, by dsimp [win, win23]; omega, by dsimp [win, win23]; omega⟩
+  by_cases h24 : h ≤ 3695
+  · exact ⟨23, by dsimp [win, win24]; omega, by dsimp [win, win24]; omega⟩
+  by_cases h25 : h ≤ 3710
+  · exact ⟨24, by dsimp [win, win25]; omega, by dsimp [win, win25]; omega⟩
+  by_cases h26 : h ≤ 3722
+  · exact ⟨25, by dsimp [win, win26]; omega, by dsimp [win, win26]; omega⟩
+  by_cases h27 : h ≤ 3734
+  · exact ⟨26, by dsimp [win, win27]; omega, by dsimp [win, win27]; omega⟩
+  exact ⟨27, by dsimp [win, win28]; omega, by dsimp [win, win28]; omega⟩
 
 private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
     0 < W.lo ∧ W.lo ≤ W.hi ∧ W.hi < p7000 ∧
@@ -298,23 +336,23 @@ private lemma windowCheck_extract {W : WindowCert} (hW : windowCheck W = true) :
   · exact r9
 
 /-- **Middle-Band Donor Existence Theorem (`middle_banks_7000`):**
-For every anchored model/family at `T = 179157` with overhead `901 ≤ M.overhead ≤ 3726`,
+For every anchored model/family at `T = 179147` with overhead `859 ≤ M.overhead ≤ 3747`,
 constructs all 10 one-pole donors and both symmetric two-pole donors (`H0`, `H1`) in the
 active window, nonzero after Frobenius postgraph specialization, vanishing on all retained
 shifts and all active Hasse derivatives. -/
 theorem middle_banks_of_checks
-    (win_ok : ∀ i : Fin 9, windowCheck (win i) = true)
-    (skew_okI : ∀ i : Fin 9, skewCheck (win i).lo (win i).hi 25000 (win i).mI (win i).skI = true)
-    (skew_okT : ∀ i : Fin 9, skewCheck (win i).lo (win i).hi 25000 (win i).mT (win i).skT = true)
-    (skew_okU : ∀ i : Fin 9, skewCheck (win i).lo (win i).hi 25000 (win i).mU (win i).skU = true)
-    {u del} (M : P1.ModelAt 34901 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 179157 M Γ)
-    (hlo_int : 901 ≤ M.overhead) (hhi_int : M.overhead ≤ 3726) :
+    (win_ok : ∀ i : Fin 28, windowCheck (win i) = true)
+    (skew_okI : ∀ i : Fin 28, skewCheck (win i).lo (win i).hi 25000 (win i).mI (win i).skI = true)
+    (skew_okT : ∀ i : Fin 28, skewCheck (win i).lo (win i).hi 25000 (win i).mT (win i).skT = true)
+    (skew_okU : ∀ i : Fin 28, skewCheck (win i).lo (win i).hi 25000 (win i).mU (win i).skU = true)
+    {u del} (M : P1.ModelAt 34921 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 179147 M Γ)
+    (hlo_int : 859 ≤ M.overhead) (hhi_int : M.overhead ≤ 3747) :
     Nonempty (MiddleBanksData M F) := by
   classical
   set h := M.overhead.toNat
-  have hh_lo : 901 ≤ h := by omega
-  have hh_hi : h ≤ 3726 := by omega
+  have hh_lo : 859 ≤ h := by omega
+  have hh_hi : h ≤ 3747 := by omega
   obtain ⟨wIdx, hw_lo, hw_hi⟩ := select_window hh_lo hh_hi
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok, hH1_ok⟩ := windowCheck_extract (win_ok wIdx)
   have hh_pos : 0 < h := by omega

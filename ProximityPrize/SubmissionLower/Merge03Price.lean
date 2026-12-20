@@ -242,7 +242,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 274145586787844166 + (Γ ∩ E).card:=by
+    Γ.card ≤ 273982470338308879 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
@@ -251,7 +251,7 @@ theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     unfold Join03.ν at wt
     rcases Solve12.head_state H with ⟨_,hz⟩ | ⟨_,_,hi,_⟩ <;> omega
   have extra:Solve12.Vol.surcharge (shape4 H.product).j ≤
-      12290000000000000:=
+      12126883550464713:=
     Solve12.Vol.surcharge_le hj
   have rest:=outside_price (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
   unfold Solve12.Vol.premium at early
