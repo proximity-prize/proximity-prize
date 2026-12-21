@@ -80,8 +80,8 @@ def rawNew (k : ℕ) (x y : Class4) (C0 : Cap4) (B0 : ℕ) (C1 : Cap4) (B g : �
     (md S J0Class4 R + md S UClass4 R + ((Kcost1 T7014 k L1 : ℚ)/10000) * md S (L1,0) R) +
     (3*(B:ℚ)*md S R R + 2*(B:ℚ)/g*p7000*md S UClass4 R)
 
-lemma incident_new {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+lemma incident_new {u del} (M : P1.ModelAt 35387 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4248)
     (h22J : IsolatedJet22JSpec7014)
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)
     {x y xbar ybar : Class4}

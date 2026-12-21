@@ -159,12 +159,12 @@ theorem cut_box {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
   exact Koala6978.Jet4.Subcase2bCore.mem_box4Submodule_iff.mp hm
 
 /-- The fourth layer saves three widths. The physical weight adds
-1411 per jet factor, with at most 32160 factors in each monomial. -/
+1471 per jet factor, with at most 32160 factors in each monomial. -/
 theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
     K1_13.TrueWeightLE Q 4344999999:=by
   intro m hm
   have hb:m.weight gradeWeight ≤ 32160:= (hq.1.1 m hm).1
-  have hw: (Q.coeff m).natDegree + Part21.wt m < 4294971882:=
+  have hw: (Q.coeff m).natDegree + Part21.wt m < 4293795849:=
     hq.2 m hm
   rw [P0_9_2.weight_eq_sum m gradeWeight] at hb
   unfold Part21.wt at hw
@@ -174,7 +174,7 @@ theorem cut_weight {Q:Row 4} (hq:Q ∈ cutRows Γ s) :
   simp only [Fin.sum_univ_four,gradeWeight,one_mul] at hb
   rw [Fin.sum_univ_four] at hw ⊢
   change (Q.coeff m).natDegree +
-    (132260*m 0 + 132259*m 1 + 132258*m 2 + 132257*m 3) < 4294971882 at hw
+    (132200*m 0 + 132199*m 1 + 132198*m 2 + 132197*m 3) < 4293795849 at hw
   change (Q.coeff m).natDegree +
     (133671*m 0 + 133670*m 1 + 133669*m 2 + 133668*m 3) ≤ 4344999999
   omega

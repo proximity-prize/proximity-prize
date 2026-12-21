@@ -51,7 +51,7 @@ open Koala7000.Anchor25Q (finite_localTri)
 open Koala7000.Plucker (evalAt2_natDegree_lt_of_triWeighted)
 
 
-def plain (s c : ℕ) (l : ℤ) := (s : ℤ)*178963 - c*l
+def plain (s c : ℕ) (l : ℤ) := (s : ℤ)*178914 - c*l
 
 def gain (x y : Box) (s c g : ℕ) (h l : ℤ) : ℤ :=
   let z := y-x
@@ -62,7 +62,7 @@ def gain (x y : Box) (s c g : ℕ) (h l : ℤ) : ℤ :=
 def fitsWidth (x y : Box) (s c g : ℕ) (h l : ℤ) : Prop :=
   (131071+h)*(y-x).d + l ≤ plain s c l + 2*h*((g : ℤ)-dep x)
 
-def width (s c g h l : ℕ) := s*178963-c*l+2*h*g
+def width (s c g h l : ℕ) := s*178914-c*l+2*h*g
 def coWidth (s c g h l n : ℕ) := width s c g h l+2*h-l-n
 
 lemma balance (x y : Box) (s c g : ℕ) (h l n : ℤ) :
@@ -74,7 +74,7 @@ lemma balance (x y : Box) (s c g : ℕ) (h l n : ℤ) :
 
 lemma width_le {x y : Box} {s c g h l n : ℕ}
     (hw : fitsWidth x y s c g h l) (hv : n ≤ 2*h*dep x)
-    (hs : c*l < s*178963) :
+    (hs : c*l < s*178914) :
     (131071+h)*(y-x).d + l+n ≤ width s c g h l := by
   have hk : ((131071 : ℤ)+h)*(y-x).d + l+n ≤ plain s c l+2*h*g := by
     unfold fitsWidth at hw
@@ -87,7 +87,7 @@ lemma width_le {x y : Box} {s c g h l n : ℕ}
   exact hk
 
 lemma budget_ok {x y : Box} {s c g h l : ℕ} (D : PoleData h) (P : Source2) (w : I → L)
-    (hxy : x ≤ y) (hg : dep y ≤ g) (hs : c*l < s*178963)
+    (hxy : x ≤ y) (hg : dep y ≤ g) (hs : c*l < s*178914)
     (hw : fitsWidth x y s c g h l)
     (hgain : (∑ j, taxO x y s c (valO x P w j)) < gain x y s c g h l) :
     let n := ∑ u ∈ holes D, valP x P D u
@@ -116,8 +116,8 @@ lemma budget_ok {x y : Box} {s c g h l : ℕ} (D : PoleData h) (P : Source2) (w 
   linarith only [hgain,hi,ht]
 
 lemma hit_order {s c l : ℕ} {v : I → ℕ} {S : Finset I}
-    (hS : 178963 ≤ S.card) (hv : ∑ i ∈ S, v i ≤ l) :
-    s*178963-c*l ≤ ∑ i ∈ S, (s-c*v i) := by
+    (hS : 178914 ≤ S.card) (hv : ∑ i ∈ S, v i ≤ l) :
+    s*178914-c*l ≤ ∑ i ∈ S, (s-c*v i) := by
   apply Nat.sub_le_iff_le_add.mpr
   calc
     _ ≤ s*S.card := Nat.mul_le_mul_left _ hS
@@ -132,7 +132,7 @@ lemma hit_order {s c l : ℕ} {v : I → ℕ} {S : Finset I}
 structure Usable (x y : Box) (s c g h l : ℕ) (v : I → ℕ) : Prop where
   box_le : x ≤ y
   enough : dep y ≤ g
-  positive : c*l < s*178963
+  positive : c*l < s*178914
   fits : fitsWidth x y s c g h l
   profitable : (∑ j, taxO x y s c (v j)) < gain x y s c g h l
 
@@ -140,7 +140,7 @@ structure Mark {h : ℕ} (D : PoleData h) (w : I → L) (z : K) (S : Polynomial 
     (A : Finset I) : Prop where
   residues : MarkResidues D z S
   degree : (liftPoly S).natDegree ≤ 131071+h
-  size : 178963 ≤ A.card
+  size : 178914 ≤ A.card
   hit : ∀ j ∈ A, (liftPoly S).eval (nodeL j) = w j
 
 theorem contact_partner {h s c g l : ℕ} {D : PoleData h} (hd : separated D)

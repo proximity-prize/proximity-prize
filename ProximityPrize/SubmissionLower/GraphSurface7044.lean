@@ -168,8 +168,8 @@ private lemma exists_scalar_avoiding_primes {F σ : Type*} [Field F] [Infinite F
 def total (P : Cap4) (k : ℕ) : ℚ :=
   5 * (Cstat k : ℚ) * (J4 P : ℚ) + ((k : ℚ)+1) * k * (mix P : ℚ)
 
-theorem graph_surface_bound {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem graph_surface_bound {u del} (M : P1.ModelAt 35387 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4248)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
     (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)

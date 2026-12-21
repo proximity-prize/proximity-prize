@@ -43,7 +43,7 @@ theorem actual_coboundary_zero_short8 {E : Type*} [Field E] [DecidableEq (RatFun
     [Differential (Polynomial Scalar)] [Differential (Infinity Scalar)] [Differential E]
     [DifferentialAlgebra (Polynomial Scalar) E] [DifferentialAlgebra (Infinity Scalar) E]
     (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<74)
-    (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (b : PowerBasis (RatFunc Scalar) E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap (RatFunc Scalar) E RatFunc.X)^K1.p*x+z^K1.p) :
@@ -55,7 +55,7 @@ theorem actual_coboundary_zero_short8 {E : Type*} [Field E] [DecidableEq (RatFun
   letI : CharP E K1.p := charP_of_injective_ringHom inE.injective K1.p
   let P := RetainedLinear.toSeed (view f)
   let e := f.degreeOf ordinate
-  let H := Lower6960.certifiedHeight e 135356
+  let H := Lower6960.certifiedHeight e 135467
   have deg : P.natDegree=e := (RetainedLinear.toSeed_degree _).trans (view_y _)
   have e2 : 2≤P.natDegree := by omega
   have ep : 0<P.natDegree := by omega
@@ -69,28 +69,28 @@ theorem actual_coboundary_zero_short8 {E : Type*} [Field E] [DecidableEq (RatFun
     unfold P RetainedLinear.toSeed
     simp only [coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
   have weights (j : ℕ) (jle : j≤P.natDegree) :
-      (P.coeff j).natDegree+135356*j≤H := by
+      (P.coeff j).natDegree+135467*j≤H := by
     rw [coefficient]
     by_cases zero : (view f).coeff j=0
-    · rw [zero,natDegree_zero,zero_add,mul_comm 135356]
+    · rw [zero,natDegree_zero,zero_add,mul_comm 135467]
       unfold H Lower6960.certifiedHeight
       split
       · unfold Lower6960.FarHighCompression.heightCap
         exact Nat.mul_le_mul_right _ (by omega)
       · unfold Lower6960.FarDenseCompression.heightCap
         exact Nat.mul_le_mul_right _ (by omega)
-    exact (abscissa_coeff_height f 135356 j zero).trans bounded
-  have Hfit : 135356*P.natDegree≤H :=
+    exact (abscissa_coeff_height f 135467 j zero).trans bounded
+  have Hfit : 135467*P.natDegree≤H :=
     (Nat.le_add_left ..).trans (weights _ le_rfl)
-  have resBound : (paddedRes P).natDegree≤resultantWidth P.natDegree H 135356 := by
+  have resBound : (paddedRes P).natDegree≤resultantWidth P.natDegree H 135467 := by
     have h := Lower6960.RetainedCompression.derivative_weighted_add_le P P.natDegree
-      H 135356 ep weights
-    have eq := resultantWidth_eq (e:=P.natDegree) (d:=135356) (H:=H) ep Hfit
+      H 135467 ep weights
+    have eq := resultantWidth_eq (e:=P.natDegree) (d:=135467) (H:=H) ep Hfit
     exact Nat.le_of_add_le_add_right (h.trans_eq eq.symm)
-  have room : 2*resultantWidth P.natDegree H 135356<K1.p := by
+  have room : 2*resultantWidth P.natDegree H 135467<K1.p := by
     rw [deg]
     exact (by decide +kernel : ∀ j : Fin 74,
-      2 * resultantWidth j.val (Lower6960.certifiedHeight j.val 135356) 135356 < K1.p) ⟨e, hi⟩
+      2 * resultantWidth j.val (Lower6960.certifiedHeight j.val 135467) 135467 < K1.p) ⟨e, hi⟩
   have tameA : (P.natDegree:(Polynomial Scalar))≠0 := by
     simpa only [map_natCast] using
       (map_ne_zero_iff (Polynomial.C : Scalar→+*(Polynomial Scalar)) Polynomial.C_injective).mpr tame
@@ -110,7 +110,7 @@ theorem actual_coboundary_zero_short8 {E : Type*} [Field E] [DecidableEq (RatFun
   have dimension : P.natDegree=b.dim :=
     (natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial Scalar) (RatFunc Scalar)) P).symm.trans
       (size.trans b.natDegree_minpoly)
-  exact common_coboundary_zero_generic b P H 135356 K1.p prim e2 dimension tame weights
+  exact common_coboundary_zero_generic b P H 135467 K1.p prim e2 dimension tame weights
     resBound room resNZ root x y z fx iy overlap
 
 end
@@ -139,7 +139,7 @@ private theorem overlap_zero [FiniteDimensional ChartField E] [Algebra.IsSeparab
     (on_scalars : ∀ a : Scalar,∃ b : Scalar,d (RatFunc.C a)=RatFunc.C b)
     (on_X : d RatFunc.X=1 ∨ d RatFunc.X=0)
     (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<74)
-    (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (b : PowerBasis ChartField E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p) : D x=0 := by
@@ -159,7 +159,7 @@ private theorem overlap_zero [FiniteDimensional ChartField E] [Algebra.IsSeparab
   exact actual_coboundary_zero_short8 f ir lo hi bounded b root x y z fx iy overlap
 theorem actual_coboundary_pth_root_short8
     (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<74)
-    (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (b : PowerBasis ChartField E) (root : aeval b.gen (RetainedLinear.toSeed (view f))=0)
     (x y z : E) (fx : IsIntegral (Polynomial Scalar) x) (iy : IsIntegral (Infinity Scalar) y)
     (overlap : y=(algebraMap ChartField E RatFunc.X)^K1.p*x+z^K1.p) :
@@ -208,7 +208,7 @@ open scoped Polynomial
 variable {E : Type*} [Field E] [Algebra ChartField E]
 
 theorem descend_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<74)
-    (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (u : Chart → E) (c : E)
@@ -273,7 +273,7 @@ theorem descend_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3�
   rw [mul_pow,subpow,dp,←map_pow,←frame_scale]
   exact h s
 theorem descend_iterate_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (u : Chart → E) (n : ℕ) (c : E)
@@ -315,7 +315,7 @@ open K1_14 (L)
 open Lower6960.MonicFourChartDescent (finite_inclusion infinity_inclusion)
 variable {E : Type*} [Field E] [Algebra ChartField E]
 theorem common_correction_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (hb : 0<b) (u : Chart→E) (compatible : Compatible a b u) :
@@ -328,7 +328,7 @@ theorem common_correction_short8 (f : Curve (Polynomial L)) (ir : Irreducible f)
   obtain ⟨d,_,hd⟩ := descend_iterate_short8 f ir lo hi bounded basis root a b ha u H c hc
   exact ⟨d,hd⟩
 theorem split_cocycle_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (a b : ℕ) (ha : 0<a) (hb : 0<b) (g : Chart→Chart→E)
@@ -369,7 +369,7 @@ private theorem lines_ne (x z : L) : lines x z≠0 := by
     MonicChartProbes.planeMap_abscissa,chartCoordinate,Bool.false_eq_true,ite_false,lines] using good
 variable {E : Type*} [Field E] [Algebra ChartField E]
 theorem split_of_split_on_lines_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (x z : L) (g : Chart→Chart→E) (add : ∀ s t r, g s t+g t r=g s r)
@@ -504,7 +504,7 @@ private theorem lift_axis (j : Bool) (c:L) (nc:c≠0) (u:Chart→E) (v:Bool→E)
 /-- Only two transition differences and one crossing value are needed to detect an
 untwisted obstruction on the original four normalized charts. -/
 theorem split_of_paired_data_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) (u:Chart→E)
@@ -618,7 +618,7 @@ open RetainedCompression (Curve ordinate view height)
 /-- The actual bounded cover's untwisted obstruction space embeds in the quotient
 formed by the two torus fibres and a single shared crossing. -/
 theorem restriction_kernel_short8 (f : Curve (Polynomial L)) (ir : Irreducible f) (lo : 3≤f.degreeOf ordinate)
-    (hi : f.degreeOf ordinate<74) (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (hi : f.degreeOf ordinate<74) (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (basis : PowerBasis ChartField E)
     (root : aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) :
@@ -677,7 +677,7 @@ local notation "ι" => algebraMap ChartField E
 open RetainedCompression (Curve ordinate view height)
 
 theorem initial_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<74)
-    (bounded:height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356) (basis:PowerBasis ChartField E)
+    (bounded:height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467) (basis:PowerBasis ChartField E)
     (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) [FiniteDimensional L (Paired E x z)] {b:ℕ}
     (size:finrank L (Paired E x z)≤b) : Budget E 0 b := by
@@ -696,7 +696,7 @@ theorem initial_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.deg
 /-- Uniform surface bound for every positive abscissa twist of the same actual
 factor. The degrees s,t are measured on its own two specialized chart orders. -/
 theorem actual_all_twists_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<74)
-    (bounded:height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356) (basis:PowerBasis ChartField E)
+    (bounded:height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467) (basis:PowerBasis ChartField E)
     (root:aeval basis.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial MonicChart.Scalar) ChartField))=0) :
     ∃ (x z:L) (nx:x≠0) (nz:z≠0) (m n s t:ℕ),
       ∃ (xf:Basis (Fin m) (Polynomial L) (chartImage E false x false)) (xi:Basis (Fin m) (Polynomial L) (chartImage E false x true))
@@ -756,7 +756,7 @@ variable {E:Type} [Field E] [Algebra ChartField E] [FiniteDimensional ChartField
 /-- The vertical deficit of this precise surface is positive on the nonlinear
 branch, is tame at the profile prime, and supplies the physical function rank. -/
 theorem vertical_profile_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:3≤f.degreeOf ordinate) (hi:f.degreeOf ordinate<74)
-    (bounded:height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356) (nonlin:¬RetainedLinear.GeometricallyLinear (view f))
+    (bounded:height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467) (nonlin:¬RetainedLinear.GeometricallyLinear (view f))
     (b:PowerBasis ChartField E) (dim:b.dim=(view f).natDegree)
     (root:aeval b.gen ((RetainedLinear.toSeed (view f)).map (algebraMap (Polynomial Scalar) ChartField))=0)
     (x z:L) (nx:x≠0) (nz:z≠0) [IsReduced (Crossing E x z)] [FiniteDimensional L (Crossing E x z)]
@@ -783,18 +783,18 @@ theorem vertical_profile_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:
     letI:Nonempty (Fin (finrank ChartField E)):=⟨⟨0,pos⟩⟩
     exact nonlin (actual_geometric_of_constants (view f) ((MulEquiv.irreducible_iff view).mpr ir)
       (by omega) b root w ind (Fintype.card_fin _) integ)
-  have width (j:ℕ):(Q.coeff j).natDegree≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356 := by
+  have width (j:ℕ):(Q.coeff j).natDegree≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467 := by
     have d:(Q.coeff j).natDegree=((view f).coeff j).natDegree:=by
       simp only [Q,RetainedLinear.toSeed,Polynomial.coe_mapRingHom,coeff_map,natDegree_map_eq_of_injective (RetainedLinear.incl_injective L)]
     rw [d]
     by_cases z:(view f).coeff j=0
     · rw [z,natDegree_zero];omega
-    · exact (Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 135356 j z).trans bounded)
+    · exact (Nat.le_add_right _ _).trans ((RetainedCompression.abscissa_coeff_height f 135467 j z).trans bounded)
   have hr (n':ℕ) (eq:n'=Q.natDegree)
       (F':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) false))
       (I':Basis (Fin n') (Polynomial Scalar) (chartOrder (k:=Scalar) (E:=E) true))
       (dd:(normalizedTransition F' I').det.degree=((-(s:ℤ):ℤ):WithBot ℤ)) :
-      s≤(Q.natDegree-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 135356 := by
+      s≤(Q.natDegree-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 135467 := by
     subst n'
     obtain ⟨d,dg,db⟩:=actual_horner_budget Q _ (by omega) width b.gen root
       (b.natDegree_minpoly.trans (dim.trans e0.symm)) F' I'
@@ -803,8 +803,8 @@ theorem vertical_profile_short8 (f:Curve (Polynomial L)) (ir:Irreducible f) (lo:
     exact_mod_cast db
   have cap:=hr _ (rank.trans e0.symm) F I det
   have tame:2*s<K1.p := by
-    have h:2*((f.degreeOf ordinate-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)<K1.p := by
-      exact (by decide +kernel : ∀j:Fin 74,2*((j.val-1)*Lower6960.certifiedHeight j.val 135356)<K1.p) ⟨_,hi⟩
+    have h:2*((f.degreeOf ordinate-1)*Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)<K1.p := by
+      exact (by decide +kernel : ∀j:Fin 74,2*((j.val-1)*Lower6960.certifiedHeight j.val 135467)<K1.p) ⟨_,hi⟩
     rw [e0,e1] at cap;omega
   refine ⟨positive,tame,fun U m v regular=>?_⟩
   have bound:=actual_vertical_rank F I s positive det U m v regular
@@ -839,7 +839,7 @@ open scoped Polynomial Lower6960.MarkedEvaluation Lower6960.RetainedSurfaceClass
 theorem nonlinear_short8 (T : Finset K) (label : K → L) (inj : Function.Injective label)
     (word : K → Polynomial L) (f : Curve (Polynomial L)) (ir : Irreducible f)
     (lo : 3≤f.degreeOf ordinate) (hi : f.degreeOf ordinate<74) (seed : 0<f.degreeOf parameter)
-    (bounded : height 135356 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135356)
+    (bounded : height 135467 f≤Lower6960.certifiedHeight (f.degreeOf ordinate) 135467)
     (nonlin : ¬RetainedLinear.GeometricallyLinear (view f))
     (marks : ∀ γ∈T, MarkedFiber (view f) (label γ) (word γ)) :
     T.card≤rate (f.degreeOf ordinate)*f.degreeOf parameter+(f.degreeOf ordinate-1)*f.degreeOf ordinate := by
@@ -908,8 +908,8 @@ open scoped Polynomial
 set_option maxRecDepth 15000
 set_option maxHeartbeats 2500000
 
-abbrev agreement : ℕ := 178963
-abbrev wordDegree : ℕ := 135356
+abbrev agreement : ℕ := 178914
+abbrev wordDegree : ℕ := 135467
 abbrev rate := MarkedEvaluation.rate
 
 theorem rate_mono : Monotone rate := by

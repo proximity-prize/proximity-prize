@@ -326,13 +326,13 @@ private theorem arbitrary_comparison (k:Type*) [Field k] (power extra:ℕ) (pos:
   omega
 
 theorem graph_comparison (k:Type*) [Field k] {b j:ℕ}
-    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 177651500)
+    (hb:2 ≤ b) (hj:3 ≤ j) (hjb:j ≤ 3*b) (hb' :b ≤ 177881500)
     (l q:ℕ) (hl:b < l) (hq:0 < q) :
     Comparison five k ((3*q*l) • graphDirection b j)
       ((3*q) • graphCap b j) ((3*q) • firstCap b j) ((3*q) • lowerCap):=by
-  have he:lowerCap = lo 36069088 177651500:=by rfl
+  have he:lowerCap = lo 36109488 177881500:=by rfl
   rw [he]
-  exact arbitrary_comparison k 36069088 177651500 (by decide) hb hj hjb hb' l q hl hq
+  exact arbitrary_comparison k 36109488 177881500 (by decide) hb hj hjb hb' l q hl hq
 
 
 end

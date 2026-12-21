@@ -108,7 +108,7 @@ theorem linear_le (hm:Part19.Messages6979 w Γ s) (hi:Irreducible f)
 assignment to point factors. In particular, a shared incidence is tested
 by every list that contains its label. -/
 theorem family_inputs {u:P1.Words} {del:Finset I}
-    {M:P1.ModelAt 35289 u del} (F:P1.FamilyAt 178963 M Γ)
+    {M:P1.ModelAt 35387 u del} (F:P1.FamilyAt 178914 M Γ)
     (hi:M.overhead ≤ 975) (seed:Finset K) :
     ∃ R:Row 4,Point Γ F.scalar R ∧ ∃ H:Head M.word,H.Full ∧
     ∃ S,RadicalFactors (Part21.generic R) S ∧

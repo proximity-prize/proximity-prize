@@ -25,9 +25,9 @@ Architecture:
 2. **`G = 0` Regime**: applies `ZeroVertDiff7014.card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero`
    (`Γ_C.card ≤ (89 / 10) * deg4Cap C L0`).
 3. **`G > 0` Regime via `ShiftedBasis7014.shifted_basis_dichotomy`**:
-   - **Branch A (`rowWt k B.a < 178963`)**: at most one degree-`≤ k` decoder matches `wordL` on
-     `≥ 178963` nodes; by `F.distinct`, `Γ_C.card ≤ 1 ≤ deg4Cap C L0 ≤ (89 / 10) * deg4Cap C L0`.
-   - **Branch B (`178963 ≤ rowWt k B.a`)**: forms the word-adapted shifted 4-cap mobile linear
+   - **Branch A (`rowWt k B.a < 178914`)**: at most one degree-`≤ k` decoder matches `wordL` on
+     `≥ 178914` nodes; by `F.distinct`, `Γ_C.card ≤ 1 ≤ deg4Cap C L0 ≤ (89 / 10) * deg4Cap C L0`.
+   - **Branch B (`178914 ≤ rowWt k B.a`)**: forms the word-adapted shifted 4-cap mobile linear
      system `S_fin` in `CurveK4 C hC`, proves `mobileDiv · A = deg (poleDiv4Cap hC)` via
      `ShiftedBasis7014.shiftedGen_sup_val_eq_support4Cap`, `G ≤ 2 * (mobileDiv · B)` via
      normalization + `Bezoutian4Cap7014.support4Cap3_spans_curveK`, scaled polynomial restriction
@@ -401,30 +401,30 @@ private lemma mobile4Cap_spans_FX {T k : ℕ} {L0 : Cap4} {C : Ideal Poly4}
     refine (Support4Cap_finite L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 0).mem_toFinset.mpr ?_
     simpa [Support4Cap, Support4Cap3, embed3] using hm
 
-/-- For equations depending only on the value and first derivative we may
-represent the unused third coordinate by zero. -/
-def selectedJet (keep : Bool) {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
+/-- Coordinates unused by the shifted basis can be set to zero. -/
+def filteredJet (keepZ keep : Bool) {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) (γ : K) : Fin 4 → BaseField :=
   let ι := algebraMap (Polynomial L) BaseField
   let sL := liftPoly (F.scalar γ)
-  ![ι sL, ι sL.derivative, if keep then ι (hasse2 sL) else 0,
+  ![ι sL, if keepZ then ι sL.derivative else 0, if keep then ι (hasse2 sL) else 0,
     ι (Polynomial.C (algebraMap K L (M.label γ)))]
 
-private lemma eval_shift_selected (keep : Bool) {h A : ℕ} {u del} (M : P1.ModelAt h u del)
+abbrev selectedJet (keep : Bool) {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
+    (F : P1.FamilyAt A M Γ) (γ : K) := filteredJet true keep M F γ
+
+private lemma eval_shift_selected (keepZ keep : Bool) {h A : ℕ} {u del} (M : P1.ModelAt h u del)
     {Γ : Finset K} (F : P1.FamilyAt A M Γ) (γ : K) (a b : L[X] × L[X]) (d t : ℕ)
-    (idx : ℕ × ℕ × ℕ × ℕ) (hc : keep = true ∨ idx.2.2.2 = 0) :
-    MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen a b d t idx) =
+    (idx : ℕ × ℕ × ℕ × ℕ) (hz : keepZ = true ∨ idx.2.2.1 = 0) (hc : keep = true ∨ idx.2.2.2 = 0) :
+    MvPolynomial.aeval (filteredJet keepZ keep M F γ) (shiftedGen a b d t idx) =
       MvPolynomial.aeval (jetPoint M F γ) (shiftedGen a b d t idx) := by
-  rcases hc with rfl | he
-  · rfl
-  · simp only [shiftedGen, he, pow_zero, Koala7014.ShiftedBasis.linFormY, map_mul,
-      map_pow, map_add, MvPolynomial.aeval_X, MvPolynomial.aeval_C, map_one]
-    rfl
+  rcases hz with rfl | hj <;> rcases hc with rfl | he <;>
+    simp only [shiftedGen, *, pow_zero, Koala7014.ShiftedBasis.linFormY, map_mul,
+      map_pow, map_add, MvPolynomial.aeval_X, MvPolynomial.aeval_C, map_one] <;> rfl
 
 /-- Missing rational lifts bound on `FiberX L (CurveK4 C hC)`:
 `2 * Γ_miss.card + H ≤ 2 * deg (poleDiv4Cap hC)`. -/
 
-private lemma mobile4Cap_missing_lifts_bound (keep : Bool)
+private lemma mobile4Cap_missing_lifts_bound (keepZ keep : Bool)
     {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K} (F : P1.FamilyAt A M Γ)
     {T k : ℕ} {L0 : Cap4} {C : Ideal Poly4} (hC : IsolatedCurve22J_7014 T k L0 C)
     (Γ_C : Finset K)
@@ -435,7 +435,7 @@ private lemma mobile4Cap_missing_lifts_bound (keep : Bool)
     (hv_le : ∀ γ ∈ Γ_C, ∀ p : Poly4, (v_of γ).valuation (FiberX L (CurveK4 C hC)) (evalFX hC p) ≤ 1)
     (hv_lt : ∀ γ ∈ Γ_C, ∀ p : Poly4, (v_of γ).valuation (FiberX L (CurveK4 C hC))
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
-        (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1) :
+        (baseFieldEquivRatFunc (MvPolynomial.aeval (filteredJet keepZ keep M F γ) p))) < 1) :
     let Γ_miss := Γ_C.filter fun γ =>
       Place.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (Sum.inl (v_of γ)) ≠ 1
     2 * (Γ_miss.card : ℤ) +
@@ -506,7 +506,7 @@ private lemma mobile4Cap_missing_lifts_bound (keep : Bool)
         · have := Place.deg_pos (RatFunc L) (FiberX L (CurveK4 C hC)) (Sum.inl (v_of γ)); omega
         · obtain ⟨e, _, hs_eq⟩ := hs_exp i
           refine ⟨baseFieldEquivRatFunc
-            (MvPolynomial.aeval (selectedJet keep M F γ) (MvPolynomial.monomial e (1 : BaseField))), ?_⟩
+            (MvPolynomial.aeval (filteredJet keepZ keep M F γ) (MvPolynomial.monomial e (1 : BaseField))), ?_⟩
           rw [hs_eq]; exact hv_lt γ hγC (MvPolynomial.monomial e 1)
       · left
         intro i
@@ -894,16 +894,17 @@ private lemma shiftedMobile_Z_bound {T k : ℕ} {L0 : Cap4} {C : Ideal Poly4}
 
 /-! ## Section 4: `G > 0` Regime via Shifted Basis Dichotomy & Core Mode 1 Hodge Bound -/
 
-private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
-    {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
-    (hoh_lo : 391 ≤ M.overhead) (hoh_hi : M.overhead ≤ 4143)
+private lemma isolated_jet_22J_7014_G_pos (keepZ keep : Bool)
+    {u del} (M : P1.ModelAt 35387 u del) {Γ : Finset K} (F : P1.FamilyAt 178914 M Γ)
+    (hoh_lo : 391 ≤ M.overhead) (hoh_hi : M.overhead ≤ 4248)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178963 (131071 + M.overhead.toNat) L0 C)
+    (hC : IsolatedCurve22J_7014 178914 (131071 + M.overhead.toNat) L0 C)
+    (hkeepZ : keepZ = true ∨ L0.2.1 = 0)
     (hkeep : keep = true ∨ L0.2.2.1 = 0)
     (hG_pos : 0 < Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
     (Γ_C : Finset K) (hΓ_sub : Γ_C ⊆ Γ)
-    (hΓ_vanish : ∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet keep M F γ) f = 0)
+    (hΓ_vanish : ∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (filteredJet keepZ keep M F γ) f = 0)
     (v_of : K → IsDedekindDomain.HeightOneSpectrum (O_fin (RatFunc L) (FiberX L (CurveK4 C hC))))
     (hv_under : ∀ γ ∈ Γ_C, (v_of γ).asIdeal.under (RatFunc L)[X] =
       Ideal.span ({Polynomial.X - Polynomial.C (RatFunc.C (algebraMap K L (M.label γ)))} :
@@ -911,14 +912,14 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
     (hv_le : ∀ γ ∈ Γ_C, ∀ p : Poly4, (v_of γ).valuation (FiberX L (CurveK4 C hC)) (evalFX hC p) ≤ 1)
     (hv_lt : ∀ γ ∈ Γ_C, ∀ p : Poly4, (v_of γ).valuation (FiberX L (CurveK4 C hC))
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
-        (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1) :
+        (baseFieldEquivRatFunc (MvPolynomial.aeval (filteredJet keepZ keep M F γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - (1000 * (lamMode1 178963 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+    let ε : ℚ := 1 - (1000 * (lamMode1 178914 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
     (Γ_C.card : ℚ) ≤ max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178963 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178914 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have ha_pos_z : 1 ≤ Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) :=
     one_le_deg_poleDiv4Cap hC
   let a : ℕ := (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC)).toNat
@@ -938,16 +939,16 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
       omega
   have hsL_match : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγ)).bad.support
-      178963 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
+      178914 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
     intro γ hγ
     refine ⟨(F.mark γ (hΓ_sub hγ)).bad.agreement, fun i hi => ?_⟩
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ (hΓ_sub hγ)).scalar_hits i hi]
-  have hkT : k_deg < 178963 := by dsimp only [k_deg]; omega
-  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178963 := by dsimp only [k_deg]; omega
+  have hkT : k_deg < 178914 := by dsimp only [k_deg]; omega
+  have hpos_gap : 0 < 2 ^ 18 + k_deg - 2 * 178914 := by dsimp only [k_deg]; omega
   obtain ⟨B, hBranchA | hBranchB⟩ :=
-    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178963) hnode_inj wordL hkT hpos_gap
-  · -- **Branch A (`rowWt k_deg B.a < 178963`):** unique decoder -> `Γ_C.card ≤ 1 ≤ (89/10) * a`!
+    shifted_basis_dichotomy (n := 2 ^ 18) (k := k_deg) (T := 178914) hnode_inj wordL hkT hpos_gap
+  · -- **Branch A (`rowWt k_deg B.a < 178914`):** unique decoder -> `Γ_C.card ≤ 1 ≤ (89/10) * a`!
     obtain ⟨_, hunique⟩ := hBranchA
     have hcard_le1 : Γ_C.card ≤ 1 := Finset.card_le_one.mpr fun γ₁ hγ₁ γ₂ hγ₂ => by
       obtain ⟨hS₁, hm₁⟩ := hsL_match γ₁ hγ₁
@@ -964,13 +965,13 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
       mul_le_mul_of_nonneg_right (le_max_left _ _) ha_nn
     push_cast
     exact le_trans hcard_q (le_trans h89 hmax)
-  · -- **Branch B (`178963 ≤ rowWt k_deg B.a`):** shifted 4-cap mobile system + Core Mode 1 Hodge!
+  · -- **Branch B (`178914 ≤ rowWt k_deg B.a`):** shifted 4-cap mobile system + Core Mode 1 Hodge!
     obtain ⟨_, _, _, hB_factor⟩ := hBranchB
     have hdet : B.a.1 * B.b.2 - B.a.2 * B.b.1 ≠ 0 := B.det_ne_zero
     let S_fin := shiftedMobileFinset hC B.a B.b
     have hne_S : S_fin.Nonempty := shiftedMobileFinset_nonempty hC hdet
     have h0_S : ∀ m ∈ S_fin, m ≠ 0 := fun _ hm => shiftedMobileFinset_ne_zero hC B.a B.b hm
-    have hmiss_bound := mobile4Cap_missing_lifts_bound keep M F hC Γ_C v_of hv_under hv_le hv_lt
+    have hmiss_bound := mobile4Cap_missing_lifts_bound keepZ keep M F hC Γ_C v_of hv_under hv_le hv_lt
     obtain ⟨hb0_nn, hG_le⟩ := shiftedMobile_Z_bound hC hdet
     let S_fin_sw : Finset (SwapK L (CurveK4 C hC)) := S_fin
     let hneZ : (S_fin_sw.image (toFX L (SwapK L (CurveK4 C hC)))).Nonempty := hne_S.image _
@@ -1023,7 +1024,7 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
         rw [hfx_eq]
         have hlt := hv_lt γ hγC (MvPolynomial.X (3 : Fin 4))
         have h3 : baseFieldEquivRatFunc
-            (MvPolynomial.aeval (selectedJet keep M F γ) (MvPolynomial.X (R := BaseField) (3 : Fin 4))) =
+            (MvPolynomial.aeval (filteredJet keepZ keep M F γ) (MvPolynomial.X (R := BaseField) (3 : Fin 4))) =
             RatFunc.C (z_of γ) := by
           rw [MvPolynomial.aeval_X]
           change baseFieldEquivRatFunc
@@ -1054,12 +1055,12 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
         omega
       · rw [inter_poleDivX_single_horiz_eq_place_deg S hnoX (C_i γ) (C_pair γ).2,
           Equiv.apply_symm_apply, hdeg1]; rfl
-    have hlam_eq : (2 ^ 18 + k_deg - 2 * 178963) * (L0.1 - L0.2.1) + k_deg * L0.2.1 =
-        lamMode1 178963 k_deg L0 := rfl
+    have hlam_eq : (2 ^ 18 + k_deg - 2 * 178914) * (L0.1 - L0.2.1) + k_deg * L0.2.1 =
+        lamMode1 178914 k_deg L0 := rfl
     have hpoly_lift : ∀ γ ∈ Γ_rat, ∃ g : L[X],
         (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i γ).1, IsLocalRing.residue (C_i γ).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
         (∀ m ∈ S_fin, ∃ (q : L[X]) (hmC : m ∈ (C_i γ).1) (hXC : Xk L (CurveK4 C hC) ∈ (C_i γ).1),
-          q.natDegree ≤ lamMode1 178963 k_deg L0 ∧
+          q.natDegree ≤ lamMode1 178914 k_deg L0 ∧
           IsLocalRing.residue (C_i γ).1 ⟨m, hmC⟩ =
             Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC), hXC⟩)
               (g * q)) := by
@@ -1080,7 +1081,7 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
         have hwit : ∃ (idx : ℕ × ℕ × ℕ × ℕ) (p : L[X]),
             idx ∈ shiftedIndex L0.1 L0.2.1 L0.2.2.1 L0.2.2.2 ∧
             p ≠ 0 ∧
-            MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
+            MvPolynomial.aeval (filteredJet keepZ keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
               algebraMap L[X] BaseField p := by
           rcases hor with ha_ne | hb_ne
           · refine ⟨(L0.1 - L0.2.1, 0, 0, 0), (B.a.1 * sL + B.a.2) ^ (L0.1 - L0.2.1),
@@ -1088,14 +1089,14 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
               pow_ne_zero _ ha_ne, ?_⟩
             have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 (L0.1 - L0.2.1, 0, 0, 0) sL
               (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-            rw [eval_shift_selected keep M F γ _ _ _ _ _ (Or.inr rfl)]
+            rw [eval_shift_selected keepZ keep M F γ _ _ _ _ _ (Or.inr rfl) (Or.inr rfl)]
             simpa [jetPoint, sL, hasse2] using hev
           · refine ⟨(0, 0, 0, 0), (B.b.1 * sL + B.b.2) ^ (L0.1 - L0.2.1),
               mem_shiftedIndex.mpr ⟨Nat.zero_le _, by simp, by simp, by simp⟩,
               pow_ne_zero _ hb_ne, ?_⟩
             have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 (0, 0, 0, 0) sL
               (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
-            rw [eval_shift_selected keep M F γ _ _ _ _ _ (Or.inr rfl)]
+            rw [eval_shift_selected keepZ keep M F γ _ _ _ _ _ (Or.inr rfl) (Or.inr rfl)]
             simpa [jetPoint, sL, hasse2] using hev
         obtain ⟨idx, p, hidx, hp_ne, hev_eq⟩ := hwit
         let P_idx : Poly4 := shiftedGen B.a B.b L0.1 L0.2.1 idx
@@ -1104,7 +1105,7 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
           intro h0
           have hmemC : P_idx ∈ C := by
             rw [← CurveK4.ker_fromPoly4 C hC, RingHom.mem_ker]; exact h0
-          have hev0 : MvPolynomial.aeval (selectedJet keep M F γ) P_idx = 0 := hΓ_vanish γ hγC P_idx hmemC
+          have hev0 : MvPolynomial.aeval (filteredJet keepZ keep M F γ) P_idx = 0 := hΓ_vanish γ hγC P_idx hmemC
           rw [hev_eq] at hev0
           exact hp_ne ((map_eq_zero_iff _ (IsFractionRing.injective L[X] BaseField)).mp hev0)
         have hm₀_S : m₀ ∈ S_fin :=
@@ -1131,7 +1132,7 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
         obtain ⟨hi, hrjl, _, _⟩ := mem_shiftedIndex.mp hidx
         obtain ⟨q, hq_eq, hq_deg⟩ :=
           hB_factor hS_card (hsL_deg γ hγC) hS_match hi hrjl
-        have hev_eq : MvPolynomial.aeval (selectedJet keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
+        have hev_eq : MvPolynomial.aeval (filteredJet keepZ keep M F γ) (shiftedGen B.a B.b L0.1 L0.2.1 idx) =
             algebraMap L[X] BaseField (g * q) := by
           have hev := shiftedGen_aeval_jet B.a B.b L0.1 L0.2.1 idx sL
             (algebraMap L[X] BaseField (Polynomial.C (algebraMap K L (M.label γ))))
@@ -1140,7 +1141,11 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
             rcases hkeep with h | h
             · exact Or.inl h
             · exact Or.inr (by omega)
-          rw [eval_shift_selected keep M F γ _ _ _ _ _ hdim]
+          have hdZ : keepZ = true ∨ idx.2.2.1 = 0 := by
+            rcases hkeepZ with h | h
+            · exact Or.inl h
+            · exact Or.inr (by omega)
+          rw [eval_shift_selected keepZ keep M F γ _ _ _ _ _ hdZ hdim]
           change MvPolynomial.aeval ![algebraMap L[X] BaseField sL,
             algebraMap L[X] BaseField sL.derivative,
             algebraMap L[X] BaseField (Polynomial.hasseDeriv 2 sL),
@@ -1165,10 +1170,10 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
           residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g * q) hx_le hx_lt
         exact ⟨q, hmC, hXC, hlam_eq ▸ hq_deg, hres⟩
     have hp_pos : 0 < ringChar L := by rw [ringChar_L]; decide
-    have heps_char : 1000 * lamMode1 178963 k_deg L0 < 129 * ringChar L := by
+    have heps_char : 1000 * lamMode1 178914 k_deg L0 < 129 * ringChar L := by
       rw [ringChar_L]; exact hC.eps_pos
     have hcore := core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178963 k_deg L0)
+      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode1 178914 k_deg L0)
       heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
     rw [hcard_split, ringChar_L] at hcore
     rw [← ha_cast]
@@ -1178,23 +1183,24 @@ private lemma isolated_jet_22J_7014_G_pos (keep : Bool)
 /-! ## Section 5: Master Mode 1 Theorem `isolated_jet_22J_7014` -/
 
 /-- **Theorem 22.J (Mode 1, 4-Cap, `IsolatedJet22JSpec7014`):**
-For every anchored model/family `(M, F)` at `T = 178963` (`H = 35289`, `391 ≤ M.overhead ≤ 4143`),
+For every anchored model/family `(M, F)` at `T = 178914` (`H = 35387`, `391 ≤ M.overhead ≤ 4248`),
 every generically isolated non-vertical nonconstant-value curve `C` satisfying
 `IsolatedCurve22J_7014`, and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
-`10000 * Γ_C.card ≤ Kcost1 178963 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`. -/
-theorem selected_jet_7034 (keep : Bool) :
-  ∀ {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ),
-    391 ≤ M.overhead → M.overhead ≤ 4143 →
+`10000 * Γ_C.card ≤ Kcost1 178914 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`. -/
+theorem filtered_jet_7054 (keepZ keep : Bool) :
+  ∀ {u del} (M : P1.ModelAt 35387 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178914 M Γ),
+    391 ≤ M.overhead → M.overhead ≤ 4248 →
     ∀ (L0 : Cap4) (C : Ideal Poly4),
+      (keepZ = true ∨ L0.2.1 = 0) →
       (keep = true ∨ L0.2.2.1 = 0) →
-      IsolatedCurve22J_7014 178963 (131071 + M.overhead.toNat) L0 C →
+      IsolatedCurve22J_7014 178914 (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),
         Γ_C ⊆ Γ →
-        (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet keep M F γ) f = 0) →
+        (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (filteredJet keepZ keep M F γ) f = 0) →
         ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-          (Kcost1 178963 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
-  intro u del M Γ F hoh_lo hoh_hi L0 C hkeep hC Γ_C hΓ_sub hΓ_vanish
+          (Kcost1 178914 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
+  intro u del M Γ F hoh_lo hoh_hi L0 C hkeepZ hkeep hC Γ_C hΓ_sub hΓ_vanish
   by_cases hΓ_empty : Γ_C = ∅
   · rw [hΓ_empty, Finset.card_empty, mul_zero, Nat.cast_zero]
     have hdeg_nn : (0 : ℚ) ≤ deg4Cap C L0 := by
@@ -1211,8 +1217,8 @@ theorem selected_jet_7034 (keep : Bool) :
         (∀ p : Poly4, v.valuation (FiberX L (CurveK4 C hC)) (evalFX hC p) ≤ 1) ∧
         (∀ p : Poly4, v.valuation (FiberX L (CurveK4 C hC))
           (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
-            (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1) :=
-    fun γ hγ => exists_finPlace_of_jetPoint hC (selectedJet keep M F γ) (hΓ_vanish γ hγ)
+            (baseFieldEquivRatFunc (MvPolynomial.aeval (filteredJet keepZ keep M F γ) p))) < 1) :=
+    fun γ hγ => exists_finPlace_of_jetPoint hC (filteredJet keepZ keep M F γ) (hΓ_vanish γ hγ)
       (algebraMap K L (M.label γ)) rfl
   let v_of : K → IsDedekindDomain.HeightOneSpectrum (O_fin (RatFunc L) (FiberX L (CurveK4 C hC))) :=
     fun γ => if hγ : γ ∈ Γ_C then (hex_place γ hγ).choose else (hex_place γ_def hγ_def).choose
@@ -1225,10 +1231,10 @@ theorem selected_jet_7034 (keep : Bool) :
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.1
   have hv_lt : ∀ γ ∈ Γ_C, ∀ p : Poly4, (v_of γ).valuation (FiberX L (CurveK4 C hC))
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
-        (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet keep M F γ) p))) < 1 :=
+        (baseFieldEquivRatFunc (MvPolynomial.aeval (filteredJet keepZ keep M F γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode1 178963 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode1 178914 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have hdeg_nn : (0 : ℚ) ≤
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
     have := one_le_deg_poleDiv4Cap hC
@@ -1248,7 +1254,7 @@ theorem selected_jet_7034 (keep : Bool) :
               (RatFunc.C (algebraMap K L (M.label γ)))) < 1 := fun γ hγ => by
         have h := hv_lt γ hγ (MvPolynomial.X (3 : Fin 4))
         have h3 : baseFieldEquivRatFunc
-            (MvPolynomial.aeval (selectedJet keep M F γ) (MvPolynomial.X (R := BaseField) (3 : Fin 4))) =
+            (MvPolynomial.aeval (filteredJet keepZ keep M F γ) (MvPolynomial.X (R := BaseField) (3 : Fin 4))) =
             RatFunc.C (algebraMap K L (M.label γ)) := by
           rw [MvPolynomial.aeval_X]
           change baseFieldEquivRatFunc
@@ -1262,7 +1268,7 @@ theorem selected_jet_7034 (keep : Bool) :
               (algebraMap L[X] (RatFunc L) (liftPoly (F.scalar γ)))) < 1 := fun γ hγ => by
         have h := hv_lt γ hγ (MvPolynomial.X (0 : Fin 4))
         have h0 : baseFieldEquivRatFunc
-            (MvPolynomial.aeval (selectedJet keep M F γ) (MvPolynomial.X (R := BaseField) (0 : Fin 4))) =
+            (MvPolynomial.aeval (filteredJet keepZ keep M F γ) (MvPolynomial.X (R := BaseField) (0 : Fin 4))) =
             algebraMap L[X] (RatFunc L) (liftPoly (F.scalar γ)) := by
           rw [MvPolynomial.aeval_X]
           change baseFieldEquivRatFunc
@@ -1272,10 +1278,10 @@ theorem selected_jet_7034 (keep : Bool) :
       have h89 := card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero M F hoh_lo hoh_hi hC hG0
         Γ_C hΓ_sub (fun γ => Sum.inl (v_of γ)) hv_z hv_Y
       exact le_trans h89 (mul_le_mul_of_nonneg_right (le_max_left _ _) hdeg_nn)
-    · exact isolated_jet_22J_7014_G_pos keep M F hoh_lo hoh_hi hC hkeep
+    · exact isolated_jet_22J_7014_G_pos keepZ keep M F hoh_lo hoh_hi hC hkeepZ hkeep
         (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hΓ_sub hΓ_vanish v_of hv_under hv_le hv_lt
   rw [deg4Cap_eq_poleDiv4Cap_deg hC]
-  have hK := scaled_max_le_Kcost1 178963 k_deg L0 hC.eps_pos
+  have hK := scaled_max_le_Kcost1 178914 k_deg L0 hC.eps_pos
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
     _ ≤ (10000 : ℚ) * (max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
@@ -1284,9 +1290,24 @@ theorem selected_jet_7034 (keep : Bool) :
     _ = ((10000 : ℚ) * max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         (mul_assoc _ _ _).symm
-    _ ≤ (Kcost1 178963 k_deg L0 : ℚ) *
+    _ ≤ (Kcost1 178914 k_deg L0 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
+
+theorem selected_jet_7034 (keep : Bool) :
+  ∀ {u del} (M : P1.ModelAt 35387 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178914 M Γ),
+    391 ≤ M.overhead → M.overhead ≤ 4248 →
+    ∀ (L0 : Cap4) (C : Ideal Poly4),
+      (keep = true ∨ L0.2.2.1 = 0) →
+      IsolatedCurve22J_7014 178914 (131071 + M.overhead.toNat) L0 C →
+      ∀ (Γ_C : Finset K),
+        Γ_C ⊆ Γ →
+        (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet keep M F γ) f = 0) →
+        ((10000 * Γ_C.card : ℕ) : ℚ) ≤
+          (Kcost1 178914 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
+  intro u del M Γ F hlo hhi L0 C hkeep
+  exact filtered_jet_7054 true keep M F hlo hhi L0 C (Or.inl rfl) hkeep
 
 theorem isolated_jet_22J_7014 : Koala7014.IsolatedJet22J.IsolatedJet22JSpec7014 := by
   intro u del M Γ F hlo hhi L0 C hc
