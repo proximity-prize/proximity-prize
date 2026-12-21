@@ -32,7 +32,7 @@ variable {A B : Finset K} {J : Marks} {P p q : Poly4} {S T : Finset Poly4}
 def reserveCap (d w : ℕ) : Class4 := ((d,0,0,w),0)
 
 def Lot.peel (a : Lot) (d w : ℕ) : Lot :=
-  ⟨trim (maxClass4 (subClass a.cap (reserveCap d w)) ((5,4,2,4),0)),a.m⟩
+  ⟨trim (maxClass4 (subClass a.cap (reserveCap d w)) ((5,2,1,2),0)),a.m⟩
 
 lemma Covers.peel (h : Covers A J a P) (hj : ∀ γ, (J γ).IsPrime)
     (hd : p ∣ P) {d w : ℕ} (hl : d ≤ (exactClass4 p).1.1)
@@ -46,6 +46,34 @@ lemma Covers.peel (h : Covers A J a P) (hj : ∀ γ, (J γ).IsPrime)
     apply hasCap4_mono _ (hasCap4_exactClass4 q)
     refine trim_upper (chamber4_exactClass4 _) (leClass4_trans ?_ (leClass4_max_left _ _))
     have hv : leClass4 (reserveCap d w) (exactClass4 p) := ⟨⟨hl,Nat.zero_le _,Nat.zero_le _,hw⟩,Nat.zero_le _⟩
+    refine of_coord_le fun i => ?_
+    have h1 := coord_le hle i
+    rw [coord_add] at h1
+    have h2 := coord_le hv i
+    rw [coord_sub]
+    omega
+  · intro γ hγ
+    apply strip_vanishing (facZ:=p) (hj γ) (hout _ hγ)
+    rw [← he];exact h.van γ (hb hγ)
+
+def reserveCap3 (d u w : ℕ) : Class4 := ((d,0,u,w),0)
+
+def Lot.peel3 (a : Lot) (d u w : ℕ) : Lot :=
+  ⟨trim (maxClass4 (subClass a.cap (reserveCap3 d u w)) ((5,2,1,2),0)),a.m⟩
+
+lemma Covers.peel3 (h : Covers A J a P) (hj : ∀ γ, (J γ).IsPrime)
+    (hd : p ∣ P) {d u w : ℕ} (hl : d ≤ (exactClass4 p).1.1)
+    (hu : u ≤ (exactClass4 p).1.2.2.1)
+    (hw : w ≤ (exactClass4 p).1.2.2.2) (hb : B ⊆ A)
+    (hout : ∀ γ ∈ B, p ∉ J γ) : ∃ q, q ∣ P ∧ Covers B J (a.peel3 d u w) q := by
+  obtain ⟨q,he⟩ := hd
+  have hn : p * q ≠ 0 := he ▸ h.ne
+  refine ⟨q,dvd_of_mul_left_eq _ he.symm, right_ne_zero_of_mul hn,?_,?_⟩
+  · have hle := leClass4_exactClass4_of_hasCap4 h.cap
+    rw [he,exactClass4_mul (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)] at hle
+    apply hasCap4_mono _ (hasCap4_exactClass4 q)
+    refine trim_upper (chamber4_exactClass4 _) (leClass4_trans ?_ (leClass4_max_left _ _))
+    have hv : leClass4 (reserveCap3 d u w) (exactClass4 p) := ⟨⟨hl,Nat.zero_le _,hu,hw⟩,Nat.zero_le _⟩
     refine of_coord_le fun i => ?_
     have h1 := coord_le hle i
     rw [coord_add] at h1

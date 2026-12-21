@@ -26,7 +26,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -38,7 +38,7 @@ open Appendix
 variable {off top : ℕ} {G q : Poly4} {S : Finset Poly4}
 
 theorem permit_bound
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hl : W.lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ W.hi)
     (hA : A ⊆ Γ) (src : Supply M F A (fitWindow W 0 0 off))
     (inside₀ : let V := fitWindow W 0 0 off
@@ -93,7 +93,7 @@ lemma bottom (x : Class4) : leClass4 emptyRoom x :=
   ⟨⟨Nat.zero_le _,Nat.zero_le _,Nat.zero_le _,Nat.zero_le _⟩,Nat.zero_le _⟩
 
 theorem settle
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hl : W.lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ W.hi)
     (hA : A ⊆ Γ) (src : ∀ off, Supply M F A (fitWindow W 0 0 off))
     (x : Covers A (kernels M F) (lotOf (W.ones 3)) G)
@@ -101,11 +101,11 @@ theorem settle
     (s₀ : Answers A (kernels M F) prop M.overhead.toNat)
     (first : Early) (books : Later) (r : Ranges A (kernels M F) prop W.hi)
     (panel : Panel W) :
-    ∃ S v a, Roster prop S ∧ leClass4 v (volume S) ∧ Shuttle W v a ∧
+    ∃ S v a, Roster prop S ∧ (∀ p ∈ S, Rare A (kernels M F) p) ∧ leClass4 v (volume S) ∧ Shuttle W v a ∧
       (loci A (kernels M F) S).card ≤ a ∧
       Closure (isolate A (kernels M F) S) (kernels M F) prop (zone W.hi v) := by
-  by_cases h0 : W.hi ≤ 1760
-  · refine ⟨∅,emptyRoom,0,by constructor <;> simp,bottom _,panel.1,by simp [loci],?_⟩
+  by_cases h0 : W.hi ≤ 1480
+  · refine ⟨∅,emptyRoom,0,by constructor <;> simp,by simp,bottom _,panel.1,by simp [loci],?_⟩
     simpa only [isolate,loci,Finset.biUnion_empty,Finset.sdiff_empty,zone,ite_eq_left h0] using
       short_closure first c s₀ (by omega) (hh.trans h0)
   obtain ⟨off,f,top,hf,pass,both⟩ := panel.2 (by omega)
@@ -117,10 +117,10 @@ theorem settle
       (h.irr p hp) (h.held p hp) (h.pos p hp) (h.seed p hp) (h.rare p hp)
   have finish (v) (a : ℕ) (hv : leClass4 v (volume S)) (ha : Shuttle W v a)
       (hs : (loci A (kernels M F) S).card ≤ a) :
-      ∃ S v a, Roster prop S ∧ leClass4 v (volume S) ∧ Shuttle W v a ∧
+      ∃ S v a, Roster prop S ∧ (∀ p ∈ S, Rare A (kernels M F) p) ∧ leClass4 v (volume S) ∧ Shuttle W v a ∧
         (loci A (kernels M F) S).card ≤ a ∧
         Closure (isolate A (kernels M F) S) (kernels M F) prop (zone W.hi v) :=
-    ⟨S,v,a,h.toRoster,hv,ha,hs,by rw [zone,ite_eq_right h0];exact r.close c h hv⟩
+    ⟨S,v,a,h.toRoster,h.rare,hv,ha,hs,by rw [zone,ite_eq_right h0];exact r.close c h hv⟩
   rcases (show S.card = 0 ∨ S.card = 1 ∨ S.card = 2 by omega) with hem|hone|htwo
   · exact finish emptyRoom 0 (bottom _) panel.1 (by rw [Finset.card_eq_zero.mp hem];simp [loci])
   · obtain ⟨p,rfl⟩ := Finset.card_eq_one.mp hone

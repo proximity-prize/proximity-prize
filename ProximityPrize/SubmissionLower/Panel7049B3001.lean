@@ -15,29 +15,31 @@ open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 open Appendix Lift
 namespace Bank3001
-private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 39 8 2 1 1500000000000000 := by decide +kernel
-private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 39 8 3 1 2400000000000000 := by decide +kernel
-private theorem sharp3 : Sharp (fitWindow W0 0 0 5) 39 11 3 1 3000000000000000 := by decide +kernel
-private theorem sharp4 : Sharp (fitWindow W0 0 0 5) 39 12 4 2 5100000000000000 := by decide +kernel
+private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 40 6 2 1 1097000000000000 := by decide +kernel
+private theorem sharp1b : Sharp (fitWindow W0 0 0 5) 40 8 2 1 1394000000000000 := by decide +kernel
+private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 40 8 3 1 2186000000000000 := by decide +kernel
+private theorem sharp3 : Sharp (fitWindow W0 0 0 5) 40 11 3 1 2868000000000000 := by decide +kernel
+private theorem sharp4 : Sharp (fitWindow W0 0 0 5) 40 12 4 2 4749000000000000 := by decide +kernel
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  refine ⟨5,39,25630000000000000,by decide +kernel,?_,?_⟩
+  refine ⟨5,40,26734000000000000,by decide +kernel,?_,?_⟩
   · apply all_difficult
     · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 2 2 1 < W0.hi) he)
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band2901_8_2 Route1.paid
+      exact permit_of (v := Route1b.v) (by unfold leClass4 leCap4; decide +kernel) sharp1b band2901_8_2 Route1b.paid
+    · intro _
+      exact permit_of (v := Route1b.v) (by unfold leClass4 leCap4; decide +kernel) sharp1b band2901_8_2 Route1b.paid
     · intro _
       exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band2901_8_3 Route2.paid
     · intro _
@@ -59,7 +61,8 @@ theorem panel : Panel W0 := by
     · intro _
       exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2901_12_4 Route4.paid
     · exact fun he => False.elim ((by decide : ¬edge 13 4 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 9 4 2 < W0.hi) he)
+    · intro _
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2901_12_4 Route4.paid
     · exact fun he => False.elim ((by decide : ¬edge 10 4 2 < W0.hi) he)
     · intro _
       exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2901_12_4 Route4.paid
@@ -67,7 +70,7 @@ theorem panel : Panel W0 := by
       exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2901_12_4 Route4.paid
     · exact fun he => False.elim ((by decide : ¬edge 13 4 2 < W0.hi) he)
   · intro he
-    exact ⟨Route4.v,65580000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route4.paid⟩
+    exact ⟨Route4.v,68839000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route4.paid⟩
 end Bank3001
 
 end Koala7049

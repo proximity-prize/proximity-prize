@@ -12,23 +12,23 @@ open Koala7039 Koala7049.Facts
 namespace Bank3201
 namespace Route2
 def v : Class4 := ((5,0,1,3),0)
-def W := fitWindow W0 0 0 6
+def W := fitWindow W0 0 0 5
 def D := rowSet W v
 def b := zone W.hi v
-def t1 : Pass := ⟨⟨⟨194,264,85,85,39,89,179⟩,6⟩,[⟨⟨170,232,73,73,34,79,159⟩,4⟩, ⟨⟨141,192,62,62,29,62,125⟩,2⟩],[⟨⟨194,264,85,85,39,89,179⟩,6⟩],2⟩
-def t2 : Pass := ⟨⟨⟨193,263,84,84,38,64,194⟩,14⟩,[⟨⟨140,191,61,61,28,45,137⟩,7⟩, ⟨⟨116,158,50,50,23,36,110⟩,4⟩],[⟨⟨193,263,84,84,38,64,194⟩,14⟩],3⟩
-def t3 : Pass := ⟨⟨⟨195,266,84,84,38,53,215⟩,22⟩,[⟨⟨155,211,65,65,30,42,171⟩,14⟩, ⟨⟨114,155,48,48,22,31,127⟩,7⟩],[⟨⟨195,266,84,84,38,53,215⟩,22⟩],4⟩
-def t4 : Pass := ⟨⟨⟨127,173,54,54,24,30,154⟩,13⟩,[⟨⟨108,147,46,46,21,25,129⟩,9⟩, ⟨⟨98,134,42,42,19,22,114⟩,7⟩],[⟨⟨195,266,84,84,38,46,234⟩,29⟩],5⟩
-def t5 : Pass := ⟨⟨⟨185,253,77,77,30,39,239⟩,30⟩,[⟨⟨129,176,55,55,25,26,161⟩,17⟩, ⟨⟨98,134,41,41,18,20,125⟩,9⟩],[],6⟩
-def t6 : Pass := ⟨⟨⟨113,154,47,47,21,20,146⟩,15⟩,[⟨⟨98,134,41,41,18,18,132⟩,11⟩, ⟨⟨90,123,38,38,17,16,118⟩,9⟩],[⟨⟨194,265,82,82,36,35,251⟩,40⟩],8⟩
-def t7 : Pass := ⟨⟨⟨112,153,46,46,18,17,161⟩,18⟩,[⟨⟨97,133,40,40,18,15,143⟩,14⟩, ⟨⟨88,120,36,36,16,13,125⟩,11⟩],[],9⟩
-def t8 : Pass := ⟨⟨⟨103,141,42,42,17,15,159⟩,17⟩,[⟨⟨93,127,38,38,17,13,139⟩,14⟩, ⟨⟨83,113,35,35,16,11,119⟩,11⟩],[],10⟩
-def t9 : Pass := ⟨⟨⟨95,130,40,40,16,12,142⟩,16⟩,[⟨⟨89,121,37,37,16,12,142⟩,14⟩],[],13⟩
-def t10 : Pass := ⟨⟨⟨83,114,33,33,14,9,139⟩,14⟩,[],[],16⟩
-def t11 : Pass := ⟨⟨⟨73,100,29,29,12,7,135⟩,12⟩,[⟨⟨70,96,28,28,12,6,118⟩,11⟩],[],19⟩
-def t12 : Pass := ⟨⟨⟨67,91,27,27,11,5,119⟩,11⟩,[],[],22⟩
-def t13 : Pass := ⟨⟨⟨70,96,28,28,12,5,137⟩,14⟩,[],[],25⟩
-def t14 : Pass := ⟨⟨⟨68,93,27,27,12,5,155⟩,14⟩,[],[],38⟩
+def t1 : Pass := ⟨⟨⟨194,264,85,85,39,84,169⟩,6⟩,[⟨⟨170,232,73,73,34,74,149⟩,4⟩, ⟨⟨141,192,62,62,29,62,125⟩,2⟩],[⟨⟨194,264,85,85,39,84,169⟩,6⟩],2⟩
+def t2 : Pass := ⟨⟨⟨195,265,85,85,39,64,194⟩,14⟩,[⟨⟨141,192,62,62,29,45,137⟩,7⟩, ⟨⟨118,161,50,50,23,36,110⟩,4⟩],[⟨⟨195,265,85,85,39,64,194⟩,14⟩],3⟩
+def t3 : Pass := ⟨⟨⟨198,270,85,85,39,53,215⟩,22⟩,[⟨⟨155,211,67,67,31,42,171⟩,14⟩, ⟨⟨115,156,50,50,23,31,127⟩,7⟩],[⟨⟨198,270,85,85,39,53,215⟩,22⟩],4⟩
+def t4 : Pass := ⟨⟨⟨128,175,55,55,25,30,154⟩,13⟩,[⟨⟨110,150,46,46,21,25,129⟩,9⟩, ⟨⟨100,136,42,42,19,22,114⟩,7⟩],[⟨⟨197,269,85,85,38,46,234⟩,29⟩],5⟩
+def t5 : Pass := ⟨⟨⟨191,261,79,79,30,39,239⟩,30⟩,[⟨⟨130,177,57,57,26,26,161⟩,17⟩, ⟨⟨98,134,42,42,19,20,125⟩,9⟩],[],6⟩
+def t6 : Pass := ⟨⟨⟨113,154,48,48,22,20,146⟩,15⟩,[⟨⟨98,134,42,42,19,18,132⟩,11⟩, ⟨⟨91,124,39,39,18,16,118⟩,9⟩],[⟨⟨198,269,83,83,37,35,251⟩,40⟩],8⟩
+def t7 : Pass := ⟨⟨⟨114,156,47,47,18,17,161⟩,18⟩,[⟨⟨98,134,41,41,18,15,143⟩,14⟩, ⟨⟨88,120,37,37,17,13,125⟩,11⟩],[],9⟩
+def t8 : Pass := ⟨⟨⟨104,142,43,43,17,15,159⟩,17⟩,[⟨⟨93,127,39,39,17,13,139⟩,14⟩, ⟨⟨85,116,35,35,16,11,119⟩,11⟩],[],10⟩
+def t9 : Pass := ⟨⟨⟨97,132,41,41,16,12,142⟩,16⟩,[⟨⟨90,123,38,38,16,12,142⟩,14⟩],[],13⟩
+def t10 : Pass := ⟨⟨⟨86,118,35,35,14,9,139⟩,14⟩,[],[],16⟩
+def t11 : Pass := ⟨⟨⟨75,102,30,30,12,7,135⟩,12⟩,[⟨⟨71,97,29,29,12,6,118⟩,11⟩],[],19⟩
+def t12 : Pass := ⟨⟨⟨69,94,28,28,11,5,119⟩,11⟩,[],[],22⟩
+def t13 : Pass := ⟨⟨⟨71,97,29,29,12,5,137⟩,14⟩,[],[],25⟩
+def t14 : Pass := ⟨⟨⟨68,93,28,28,12,5,155⟩,14⟩,[],[],39⟩
 private theorem h1 : ∀ x ∈ t1.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe0, (List.forall_mem_cons.mpr ⟨probe1, (List.forall_mem_cons.mpr ⟨probe2, (List.forall_mem_cons.mpr ⟨probe0, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)⟩)⟩)⟩)
 private theorem h2 : ∀ x ∈ t2.tests, x.ready W :=
@@ -57,98 +57,307 @@ private theorem h13 : ∀ x ∈ t13.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe32, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)
 private theorem h14 : ∀ x ∈ t14.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe33, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)
-theorem c14 : Credit W b D 38 0 := .last (by decide +kernel)
-private theorem c13 : Credit W b D 25 5331294007000000 := .hop (s := t14) (t := 0) h14 (by decide +kernel) c14
-private theorem c12 : Credit W b D 22 6674209428000000 := .hop (s := t13) (t := 5331294007000000) h13 (by decide +kernel) c13
-private theorem c11 : Credit W b D 19 8188458204000000 := .hop (s := t12) (t := 6674209428000000) h12 (by decide +kernel) c12
-private theorem c10 : Credit W b D 16 9906164834000000 := .hop (s := t11) (t := 8188458204000000) h11 (by decide +kernel) c11
-private theorem c9 : Credit W b D 13 11993835177000000 := .hop (s := t10) (t := 9906164834000000) h10 (by decide +kernel) c10
-private theorem c8 : Credit W b D 10 15031044702000000 := .hop (s := t9) (t := 11993835177000000) h9 (by decide +kernel) c9
-private theorem c7 : Credit W b D 9 16359618786000000 := .hop (s := t8) (t := 15031044702000000) h8 (by decide +kernel) c8
-private theorem c6 : Credit W b D 8 17971309950000000 := .hop (s := t7) (t := 16359618786000000) h7 (by decide +kernel) c7
-private theorem c5 : Credit W b D 6 22698767256000000 := .hop (s := t6) (t := 17971309950000000) h6 (by decide +kernel) c6
-private theorem c4 : Credit W b D 5 28392457483000000 := .hop (s := t5) (t := 22698767256000000) h5 (by decide +kernel) c5
-private theorem c3 : Credit W b D 4 38304837037000000 := .hop (s := t4) (t := 28392457483000000) h4 (by decide +kernel) c4
-private theorem c2 : Credit W b D 3 51175236503000000 := .hop (s := t3) (t := 38304837037000000) h3 (by decide +kernel) c3
-private theorem c1 : Credit W b D 2 69672626806000000 := .hop (s := t2) (t := 51175236503000000) h2 (by decide +kernel) c2
-private theorem c0 : Credit W b D 1 107250227232000000 := .hop (s := t1) (t := 69672626806000000) h1 (by decide +kernel) c1
-theorem std : Standard W b D 1 107250227232000000 234783237397000000 := by decide +kernel
-theorem boxes : Reserve W b D 1 234783237397000000 0 2 D.z.cap.1.1 D.z.cap.1.2.2.2 :=
-  Reserve.byW (x₀ := 46)
-    (Reserve.free (by decide +kernel))
-    (Reserve.byD (x₀ := 143)
-      (Reserve.byW (x₀ := 68)
-        (Reserve.free (by decide +kernel))
-        (Reserve.pay c0 (by decide +kernel) (by decide +kernel)))
-      (Reserve.byW (x₀ := 68)
-        (Reserve.byD (x₀ := 215)
-          (Reserve.free (by decide +kernel))
-          (Reserve.byW (x₀ := 57)
-            (Reserve.pay c0 (by decide +kernel) (by decide +kernel))
-            (Reserve.byD (x₀ := 251)
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))))
-        (Reserve.byD (x₀ := 215)
-          (Reserve.byD (x₀ := 179)
-            (Reserve.byW (x₀ := 79)
-              (Reserve.pay c0 (by decide +kernel) (by decide +kernel))
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))
-            (Reserve.byW (x₀ := 79)
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-              (Reserve.byD (x₀ := 197)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))))
-          (Reserve.byW (x₀ := 79)
-            (Reserve.byD (x₀ := 251)
-              (Reserve.byW (x₀ := 74)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))
-              (Reserve.byW (x₀ := 74)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.byD (x₀ := 269)
-                  (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel)))))
-            (Reserve.byD (x₀ := 251)
-              (Reserve.byW (x₀ := 85)
-                (Reserve.byD (x₀ := 233)
-                  (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))
-                (Reserve.byD (x₀ := 233)
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))))
-              (Reserve.byW (x₀ := 85)
-                (Reserve.byD (x₀ := 269)
-                  (Reserve.byW (x₀ := 82)
-                    (Reserve.pay c2 (by decide +kernel) (by decide +kernel))
-                    (Reserve.pay c3 (by decide +kernel) (by decide +kernel)))
-                  (Reserve.byW (x₀ := 82)
-                    (Reserve.pay c3 (by decide +kernel) (by decide +kernel))
-                    (Reserve.pay c4 (by decide +kernel) (by decide +kernel))))
-                (Reserve.byD (x₀ := 269)
-                  (Reserve.pay c3 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c4 (by decide +kernel) (by decide +kernel)))))))))
-theorem paid : Plane W0 v 35000000000000000 0 0 65 20 :=
-  BillBox.done ⟨6,234783237397000000,⟨_,_,c0,std,boxes⟩,by decide +kernel⟩
+theorem c14 : Credit W b D 39 0 := .last (by decide +kernel)
+private theorem c13 : Credit W b D 25 6044077000000000 := .hop (s := t14) (t := 0) h14 (by decide +kernel) c14
+private theorem c12 : Credit W b D 22 7469214000000000 := .hop (s := t13) (t := 6044077000000000) h13 (by decide +kernel) c13
+private theorem c11 : Credit W b D 19 9112536000000000 := .hop (s := t12) (t := 7469214000000000) h12 (by decide +kernel) c12
+private theorem c10 : Credit W b D 16 10948538000000000 := .hop (s := t11) (t := 9112536000000000) h11 (by decide +kernel) c11
+private theorem c9 : Credit W b D 13 13300308000000000 := .hop (s := t10) (t := 10948538000000000) h10 (by decide +kernel) c10
+private theorem c8 : Credit W b D 10 16496896000000000 := .hop (s := t9) (t := 13300308000000000) h9 (by decide +kernel) c9
+private theorem c7 : Credit W b D 9 17877134000000000 := .hop (s := t8) (t := 16496896000000000) h8 (by decide +kernel) c8
+private theorem c6 : Credit W b D 8 19603639000000000 := .hop (s := t7) (t := 17877134000000000) h7 (by decide +kernel) c7
+private theorem c5 : Credit W b D 6 24659702000000000 := .hop (s := t6) (t := 19603639000000000) h6 (by decide +kernel) c6
+private theorem c4 : Credit W b D 5 30784629000000000 := .hop (s := t5) (t := 24659702000000000) h5 (by decide +kernel) c5
+private theorem c3 : Credit W b D 4 41374838000000000 := .hop (s := t4) (t := 30784629000000000) h4 (by decide +kernel) c4
+private theorem c2 : Credit W b D 3 55226158000000000 := .hop (s := t3) (t := 41374838000000000) h3 (by decide +kernel) c3
+private theorem c1 : Credit W b D 2 74591157000000000 := .hop (s := t2) (t := 55226158000000000) h2 (by decide +kernel) c2
+private theorem c0 : Credit W b D 1 112902992000000000 := .hop (s := t1) (t := 74591157000000000) h1 (by decide +kernel) c1
+theorem std : Standard W b D 1 112902992000000000 233475237000000000 := by decide +kernel
+theorem boxes : Reserve W b D 1 233475237000000000 0 2 D.z.cap.1.1 D.z.cap.1.2.2.2 :=
+  (ReserveAt.byD (x₀ := 177)
+  (ReserveAt.byW (x₀ := 55)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.byD (x₀ := 88)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.byD (x₀ := 133)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 133)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))))
+  (ReserveAt.byW (x₀ := 55)
+  (ReserveAt.byD (x₀ := 266)
+  (ReserveAt.byW (x₀ := 28)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.byD (x₀ := 222)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 28)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byD (x₀ := 266)
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 222)
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 200)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 62)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.payBase c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.byD (x₀ := 255)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 73)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 255)
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 250)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))))))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 222)
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 200)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide))))
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 255)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 250)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 250)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 84)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 84)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 255)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 250)
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))))))
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 62)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 294)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.byD (x₀ := 279)
+  (ReserveAt.byW (x₀ := 73)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 73)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 279)
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.byD (x₀ := 273)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 273)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 286)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide))))))
+  (ReserveAt.byD (x₀ := 310)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byD (x₀ := 279)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 273)
+  (ReserveAt.byW (x₀ := 84)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 273)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 286)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 279)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 273)
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c4 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.pay c4 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.byD (x₀ := 288)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide))))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide))))))))))
+theorem paid : Plane W0 v 36004000000000000 0 0 65 20 :=
+  BillBox.done ⟨5,233475237000000000,⟨_,_,c0,std,boxes⟩,by decide +kernel⟩
 end Route2
 namespace Route3
 def v : Class4 := ((9,0,1,3),0)
-def W := fitWindow W0 0 0 6
+def W := fitWindow W0 0 0 5
 def D := rowSet W v
 def b := zone W.hi v
-def t1 : Pass := ⟨⟨⟨194,264,85,85,39,89,179⟩,6⟩,[⟨⟨170,232,73,73,34,79,159⟩,4⟩, ⟨⟨141,192,62,62,29,62,125⟩,2⟩],[⟨⟨194,264,85,85,39,89,179⟩,6⟩],2⟩
-def t2 : Pass := ⟨⟨⟨193,263,84,84,38,64,194⟩,14⟩,[⟨⟨140,191,61,61,28,45,137⟩,7⟩, ⟨⟨116,158,50,50,23,36,110⟩,4⟩],[⟨⟨193,263,84,84,38,64,194⟩,14⟩],3⟩
-def t3 : Pass := ⟨⟨⟨195,266,84,84,38,53,215⟩,22⟩,[⟨⟨155,211,65,65,30,42,171⟩,14⟩, ⟨⟨114,155,48,48,22,31,127⟩,7⟩],[⟨⟨195,266,84,84,38,53,215⟩,22⟩],4⟩
-def t4 : Pass := ⟨⟨⟨127,173,54,54,24,30,154⟩,13⟩,[⟨⟨108,147,46,46,21,25,129⟩,9⟩, ⟨⟨98,134,42,42,19,22,114⟩,7⟩],[⟨⟨195,266,84,84,38,46,234⟩,29⟩],5⟩
-def t5 : Pass := ⟨⟨⟨185,253,77,77,30,39,239⟩,30⟩,[⟨⟨129,176,55,55,25,26,161⟩,17⟩, ⟨⟨98,134,41,41,18,20,125⟩,9⟩],[],6⟩
-def t6 : Pass := ⟨⟨⟨113,154,47,47,21,20,146⟩,15⟩,[⟨⟨98,134,41,41,18,18,132⟩,11⟩, ⟨⟨90,123,38,38,17,16,118⟩,9⟩],[⟨⟨194,265,82,82,36,35,251⟩,40⟩],8⟩
-def t7 : Pass := ⟨⟨⟨112,153,46,46,18,17,161⟩,18⟩,[⟨⟨97,133,40,40,18,15,143⟩,14⟩, ⟨⟨88,120,36,36,16,13,125⟩,11⟩],[],9⟩
-def t8 : Pass := ⟨⟨⟨103,141,42,42,17,15,159⟩,17⟩,[⟨⟨93,127,38,38,17,13,139⟩,14⟩, ⟨⟨83,113,35,35,16,11,119⟩,11⟩],[],10⟩
-def t9 : Pass := ⟨⟨⟨95,130,40,40,16,12,142⟩,16⟩,[⟨⟨89,121,37,37,16,12,142⟩,14⟩],[],13⟩
-def t10 : Pass := ⟨⟨⟨83,114,33,33,14,9,139⟩,14⟩,[],[],16⟩
-def t11 : Pass := ⟨⟨⟨73,100,29,29,12,7,135⟩,12⟩,[⟨⟨70,96,28,28,12,6,118⟩,11⟩],[],19⟩
-def t12 : Pass := ⟨⟨⟨67,91,27,27,11,5,119⟩,11⟩,[],[],22⟩
-def t13 : Pass := ⟨⟨⟨70,96,28,28,12,5,137⟩,14⟩,[],[],25⟩
-def t14 : Pass := ⟨⟨⟨68,93,27,27,12,5,155⟩,14⟩,[],[],38⟩
+def t1 : Pass := ⟨⟨⟨194,264,85,85,39,84,169⟩,6⟩,[⟨⟨170,232,73,73,34,74,149⟩,4⟩, ⟨⟨141,192,62,62,29,62,125⟩,2⟩],[⟨⟨194,264,85,85,39,84,169⟩,6⟩],2⟩
+def t2 : Pass := ⟨⟨⟨195,265,85,85,39,64,194⟩,14⟩,[⟨⟨141,192,62,62,29,45,137⟩,7⟩, ⟨⟨118,161,50,50,23,36,110⟩,4⟩],[⟨⟨195,265,85,85,39,64,194⟩,14⟩],3⟩
+def t3 : Pass := ⟨⟨⟨198,270,85,85,39,53,215⟩,22⟩,[⟨⟨155,211,67,67,31,42,171⟩,14⟩, ⟨⟨115,156,50,50,23,31,127⟩,7⟩],[⟨⟨198,270,85,85,39,53,215⟩,22⟩],4⟩
+def t4 : Pass := ⟨⟨⟨128,175,55,55,25,30,154⟩,13⟩,[⟨⟨110,150,46,46,21,25,129⟩,9⟩, ⟨⟨100,136,42,42,19,22,114⟩,7⟩],[⟨⟨197,269,85,85,38,46,234⟩,29⟩],5⟩
+def t5 : Pass := ⟨⟨⟨191,261,79,79,30,39,239⟩,30⟩,[⟨⟨130,177,57,57,26,26,161⟩,17⟩, ⟨⟨98,134,42,42,19,20,125⟩,9⟩],[],6⟩
+def t6 : Pass := ⟨⟨⟨113,154,48,48,22,20,146⟩,15⟩,[⟨⟨98,134,42,42,19,18,132⟩,11⟩, ⟨⟨91,124,39,39,18,16,118⟩,9⟩],[⟨⟨198,269,83,83,37,35,251⟩,40⟩],8⟩
+def t7 : Pass := ⟨⟨⟨114,156,47,47,18,17,161⟩,18⟩,[⟨⟨98,134,41,41,18,15,143⟩,14⟩, ⟨⟨88,120,37,37,17,13,125⟩,11⟩],[],9⟩
+def t8 : Pass := ⟨⟨⟨104,142,43,43,17,15,159⟩,17⟩,[⟨⟨93,127,39,39,17,13,139⟩,14⟩, ⟨⟨85,116,35,35,16,11,119⟩,11⟩],[],10⟩
+def t9 : Pass := ⟨⟨⟨97,132,41,41,16,12,142⟩,16⟩,[⟨⟨90,123,38,38,16,12,142⟩,14⟩],[],13⟩
+def t10 : Pass := ⟨⟨⟨86,118,35,35,14,9,139⟩,14⟩,[],[],16⟩
+def t11 : Pass := ⟨⟨⟨75,102,30,30,12,7,135⟩,12⟩,[⟨⟨71,97,29,29,12,6,118⟩,11⟩],[],19⟩
+def t12 : Pass := ⟨⟨⟨69,94,28,28,11,5,119⟩,11⟩,[],[],22⟩
+def t13 : Pass := ⟨⟨⟨71,97,29,29,12,5,137⟩,14⟩,[],[],25⟩
+def t14 : Pass := ⟨⟨⟨68,93,28,28,12,5,155⟩,14⟩,[],[],39⟩
 private theorem h1 : ∀ x ∈ t1.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe0, (List.forall_mem_cons.mpr ⟨probe1, (List.forall_mem_cons.mpr ⟨probe2, (List.forall_mem_cons.mpr ⟨probe0, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)⟩)⟩)⟩)
 private theorem h2 : ∀ x ∈ t2.tests, x.ready W :=
@@ -177,76 +386,258 @@ private theorem h13 : ∀ x ∈ t13.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe32, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)
 private theorem h14 : ∀ x ∈ t14.tests, x.ready W :=
   (List.forall_mem_cons.mpr ⟨probe33, (show ∀ x ∈ ([] : List Probe), x.ready W from by simp)⟩)
-theorem c14 : Credit W b D 38 0 := .last (by decide +kernel)
-private theorem c13 : Credit W b D 25 5331294007000000 := .hop (s := t14) (t := 0) h14 (by decide +kernel) c14
-private theorem c12 : Credit W b D 22 6674209428000000 := .hop (s := t13) (t := 5331294007000000) h13 (by decide +kernel) c13
-private theorem c11 : Credit W b D 19 8188458204000000 := .hop (s := t12) (t := 6674209428000000) h12 (by decide +kernel) c12
-private theorem c10 : Credit W b D 16 9906164834000000 := .hop (s := t11) (t := 8188458204000000) h11 (by decide +kernel) c11
-private theorem c9 : Credit W b D 13 11993835177000000 := .hop (s := t10) (t := 9906164834000000) h10 (by decide +kernel) c10
-private theorem c8 : Credit W b D 10 15031044702000000 := .hop (s := t9) (t := 11993835177000000) h9 (by decide +kernel) c9
-private theorem c7 : Credit W b D 9 16359618786000000 := .hop (s := t8) (t := 15031044702000000) h8 (by decide +kernel) c8
-private theorem c6 : Credit W b D 8 17971309950000000 := .hop (s := t7) (t := 16359618786000000) h7 (by decide +kernel) c7
-private theorem c5 : Credit W b D 6 22698767256000000 := .hop (s := t6) (t := 17971309950000000) h6 (by decide +kernel) c6
-private theorem c4 : Credit W b D 5 28392457483000000 := .hop (s := t5) (t := 22698767256000000) h5 (by decide +kernel) c5
-private theorem c3 : Credit W b D 4 38139543638000000 := .hop (s := t4) (t := 28392457483000000) h4 (by decide +kernel) c4
-private theorem c2 : Credit W b D 3 50540871623000000 := .hop (s := t3) (t := 38139543638000000) h3 (by decide +kernel) c3
-private theorem c1 : Credit W b D 2 68450499076000000 := .hop (s := t2) (t := 50540871623000000) h2 (by decide +kernel) c2
-private theorem c0 : Credit W b D 1 104653016920000000 := .hop (s := t1) (t := 68450499076000000) h1 (by decide +kernel) c1
-theorem std : Standard W b D 1 104653016920000000 227323237397000000 := by decide +kernel
-theorem boxes : Reserve W b D 1 227323237397000000 0 2 D.z.cap.1.1 D.z.cap.1.2.2.2 :=
-  Reserve.byW (x₀ := 46)
-    (Reserve.free (by decide +kernel))
-    (Reserve.byD (x₀ := 139)
-      (Reserve.byW (x₀ := 68)
-        (Reserve.free (by decide +kernel))
-        (Reserve.pay c0 (by decide +kernel) (by decide +kernel)))
-      (Reserve.byW (x₀ := 68)
-        (Reserve.byD (x₀ := 209)
-          (Reserve.free (by decide +kernel))
-          (Reserve.byW (x₀ := 57)
-            (Reserve.pay c0 (by decide +kernel) (by decide +kernel))
-            (Reserve.byD (x₀ := 244)
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))))
-        (Reserve.byD (x₀ := 209)
-          (Reserve.byD (x₀ := 174)
-            (Reserve.byW (x₀ := 79)
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))
-            (Reserve.byW (x₀ := 79)
-              (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-              (Reserve.byD (x₀ := 192)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))))
-          (Reserve.byW (x₀ := 79)
-            (Reserve.byD (x₀ := 244)
-              (Reserve.byW (x₀ := 74)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel)))
-              (Reserve.byW (x₀ := 74)
-                (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                (Reserve.byD (x₀ := 261)
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel)))))
-            (Reserve.byD (x₀ := 244)
-              (Reserve.byW (x₀ := 85)
-                (Reserve.byD (x₀ := 227)
-                  (Reserve.pay c1 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel)))
-                (Reserve.byD (x₀ := 227)
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))))
-              (Reserve.byW (x₀ := 85)
-                (Reserve.byD (x₀ := 261)
-                  (Reserve.pay c2 (by decide +kernel) (by decide +kernel))
-                  (Reserve.byW (x₀ := 82)
-                    (Reserve.pay c3 (by decide +kernel) (by decide +kernel))
-                    (Reserve.pay c4 (by decide +kernel) (by decide +kernel))))
-                (Reserve.byD (x₀ := 261)
-                  (Reserve.pay c3 (by decide +kernel) (by decide +kernel))
-                  (Reserve.pay c4 (by decide +kernel) (by decide +kernel)))))))))
-theorem paid : Plane W0 v 42460000000000000 0 0 65 20 :=
-  BillBox.done ⟨6,227323237397000000,⟨_,_,c0,std,boxes⟩,by decide +kernel⟩
+theorem c14 : Credit W b D 39 0 := .last (by decide +kernel)
+private theorem c13 : Credit W b D 25 6044077000000000 := .hop (s := t14) (t := 0) h14 (by decide +kernel) c14
+private theorem c12 : Credit W b D 22 7469214000000000 := .hop (s := t13) (t := 6044077000000000) h13 (by decide +kernel) c13
+private theorem c11 : Credit W b D 19 9112536000000000 := .hop (s := t12) (t := 7469214000000000) h12 (by decide +kernel) c12
+private theorem c10 : Credit W b D 16 10948538000000000 := .hop (s := t11) (t := 9112536000000000) h11 (by decide +kernel) c11
+private theorem c9 : Credit W b D 13 13300308000000000 := .hop (s := t10) (t := 10948538000000000) h10 (by decide +kernel) c10
+private theorem c8 : Credit W b D 10 16496896000000000 := .hop (s := t9) (t := 13300308000000000) h9 (by decide +kernel) c9
+private theorem c7 : Credit W b D 9 17877134000000000 := .hop (s := t8) (t := 16496896000000000) h8 (by decide +kernel) c8
+private theorem c6 : Credit W b D 8 19603639000000000 := .hop (s := t7) (t := 17877134000000000) h7 (by decide +kernel) c7
+private theorem c5 : Credit W b D 6 24659702000000000 := .hop (s := t6) (t := 19603639000000000) h6 (by decide +kernel) c6
+private theorem c4 : Credit W b D 5 30784629000000000 := .hop (s := t5) (t := 24659702000000000) h5 (by decide +kernel) c5
+private theorem c3 : Credit W b D 4 41172114000000000 := .hop (s := t4) (t := 30784629000000000) h4 (by decide +kernel) c4
+private theorem c2 : Credit W b D 3 54534834000000000 := .hop (s := t3) (t := 41172114000000000) h3 (by decide +kernel) c3
+private theorem c1 : Credit W b D 2 73301553000000000 := .hop (s := t2) (t := 54534834000000000) h2 (by decide +kernel) c2
+private theorem c0 : Credit W b D 1 110212089000000000 := .hop (s := t1) (t := 73301553000000000) h1 (by decide +kernel) c1
+theorem std : Standard W b D 1 110212089000000000 225925237000000000 := by decide +kernel
+theorem boxes : Reserve W b D 1 225925237000000000 0 2 D.z.cap.1.1 D.z.cap.1.2.2.2 :=
+  (ReserveAt.byD (x₀ := 169)
+  (ReserveAt.byW (x₀ := 55)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.byD (x₀ := 84)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 127)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 127)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))))
+  (ReserveAt.byW (x₀ := 55)
+  (ReserveAt.byD (x₀ := 254)
+  (ReserveAt.byW (x₀ := 28)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.byD (x₀ := 212)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 28)
+  (ReserveAt.free (by decide +kernel))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byD (x₀ := 254)
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 212)
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 191)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 223)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byD (x₀ := 249)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))))))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 212)
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 191)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide))))
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byD (x₀ := 233)
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 223)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 223)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.byD (x₀ := 249)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 249)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 244)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 239)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byD (x₀ := 249)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))))))
+  (ReserveAt.byW (x₀ := 82)
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 69)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 62)
+  (ReserveAt.pay c0 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 282)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 76)
+  (ReserveAt.byD (x₀ := 268)
+  (ReserveAt.byW (x₀ := 73)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 73)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 268)
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byW (x₀ := 79)
+  (ReserveAt.byD (x₀ := 275)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byD (x₀ := 275)
+  (ReserveAt.byW (x₀ := 81)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.shield (2 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 92)
+  (ReserveAt.byD (x₀ := 282)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.byD (x₀ := 268)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 275)
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 85)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.byD (x₀ := 268)
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 261)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.byW (x₀ := 89)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c1 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byU (x₀ := 42)
+  (ReserveAt.byD (x₀ := 275)
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.pay c4 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel)))
+  (ReserveAt.byW (x₀ := 90)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))
+  (ReserveAt.pay c2 (by decide +kernel) (by decide +kernel))))))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.byW (x₀ := 87)
+  (ReserveAt.pay c3 (by decide +kernel) (by decide +kernel))
+  (ReserveAt.pay c4 (by decide +kernel) (by decide +kernel)))))
+  (ReserveAt.byD (x₀ := 282)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))
+  (ReserveAt.byD (x₀ := 296)
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))
+  (ReserveAt.shield (1 : Fin 3) false c0 (by decide +kernel)
+  (ReserveAt.empty (by decide)))))))))))
+theorem paid : Plane W0 v 43554000000000000 0 0 65 20 :=
+  BillBox.done ⟨5,225925237000000000,⟨_,_,c0,std,boxes⟩,by decide +kernel⟩
 end Route3
 end Bank3201
 

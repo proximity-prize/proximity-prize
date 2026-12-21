@@ -15,7 +15,7 @@ namespace Bank876
 theorem panel : Panel W0 := by
   refine ⟨(Plane.byW 28 Route0.paid Route1.paid),?_⟩
   intro h
-  exact False.elim ((by decide : ¬1760 < W0.hi) h)
+  exact False.elim ((by decide : ¬1480 < W0.hi) h)
 end Bank876
 
 end Koala7049

@@ -35,8 +35,8 @@ open Koala7014.CascadePair
 def exceptional (R : Poly4) (j : ℕ) (pt : Fin 4 → BaseField) : Prop :=
   ∃ D : Ideal Poly4, (oldLocus R j).IsMinimalPrime D ∧ (∀ f ∈ D, flowH 2 R f ∈ D) ∧ D ≤ pointKer4 pt
 
-lemma graph_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4143)
+lemma graph_count {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4164)
     {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)
     {R : Poly4} (hir : Irreducible R) (hR : HasCap4 R (P,0))
     (hs : S R ∉ staticSurfaceIdeal R)

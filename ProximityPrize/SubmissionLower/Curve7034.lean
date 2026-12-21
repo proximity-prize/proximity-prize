@@ -168,13 +168,13 @@ def planeCap (d r : ℕ) : Cap4 := (d,r,0,r)
 lemma plane_ch {d r : ℕ} (h : r ≤ d) : Chamber4 (planeCap d r) := by
   simp [planeCap,Chamber4,h]
 
-lemma plane_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 280) (hr' : r ≤ 66) (hk : k ≤ 135214) :
-    1000 * lamMode1 178963 k (planeCap d r) < 129 * p7000 ∧
-    Kcost1 178963 k (planeCap d r) ≤ 89000 := by
-  have h0 : lamMode1 178963 135214 (planeCap d r) ≤ 17370000 := by
-    change 39432 * (d-r) + 135214 * r ≤ _
+lemma plane_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 280) (hr' : r ≤ 66) (hk : k ≤ 135235) :
+    1000 * lamMode1 178953 k (planeCap d r) < 129 * p7000 ∧
+    Kcost1 178953 k (planeCap d r) ≤ 89000 := by
+  have h0 : lamMode1 178953 135235 (planeCap d r) ≤ 17380000 := by
+    change 39473 * (d-r) + 135235 * r ≤ _
     omega
-  have h1 : lamMode1 178963 k (planeCap d r) ≤ 17370000 :=
+  have h1 : lamMode1 178953 k (planeCap d r) ≤ 17380000 :=
     (Koala7014.CascadePair.lamMode1_mono_k hk).trans h0
   constructor
   · change _ < 274861129857
@@ -182,16 +182,23 @@ lemma plane_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 280) (hr' : r ≤ 66) 
   unfold Kcost1
   dsimp only
   apply max_le le_rfl
-  set a := 129 * p7000 - 1000 * lamMode1 178963 k (planeCap d r)
-  have ha : 257491129857 ≤ a := by
-    change 257491129857 ≤ 274861129857 - _
+  set lam := lamMode1 178953 k (planeCap d r)
+  set a := p7000 - 4 * lam
+  have ha : 2061186433 ≤ a := by
+    change 2061186433 ≤ 2130706433 - 4 * lam
     omega
   have ha0 : 0 < a := by omega
+  have hup : p7000 + 4 * lam ≤ 2200226433 := by
+    change 2130706433 + 4 * lam ≤ _
+    omega
   rw [Nat.div_le_iff_le_mul_add_pred (Nat.mul_pos ha0 ha0)]
-  change 40000 * 274861129857 * (274861129857 + a) + a*a - 1 ≤ _
-  have h2 : 40000 * 274861129857 * (274861129857 + a) ≤ 89000 * (a*a) := by
-    nlinarith only [ha, sq_nonneg (a - 257491129857),
-      Nat.sub_add_cancel ha]
+  have h2 : 80000 * p7000 * (p7000 + 4 * lam) ≤ 89000 * (a * a) := by
+    have hmul : 80000 * p7000 * (p7000 + 4 * lam) ≤ 80000 * 2130706433 * 2200226433 :=
+      Nat.mul_le_mul_left _ hup
+    have hsq : 2061186433 * 2061186433 ≤ a * a := Nat.mul_le_mul ha ha
+    have hlo : 89000 * (2061186433 * 2061186433) ≤ 89000 * (a * a) := Nat.mul_le_mul_left _ hsq
+    have hnum : 80000 * 2130706433 * 2200226433 ≤ 89000 * (2061186433 * 2061186433) := by decide
+    exact hmul.trans (hnum.trans hlo)
   omega
 
 lemma selZ_inj {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
@@ -214,8 +221,8 @@ def charge (x y : Class4) (l : Cap4) : ℤ :=
   10 * I4 x y J0Class4 J0Class4 + 10 * I4 x y J0Class4 UClass4 +
   89 * I4 x y J0Class4 (l,0)
 
-theorem curve_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem curve_count {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
@@ -257,7 +264,7 @@ theorem curve_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
     exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hm,γ,hγC⟩,hγC⟩
   have hdv := surface_cut_degrees hf hp hgP hx hy hfx hgy T hmin
   let k := 131071 + M.overhead.toNat
-  obtain ⟨heps,hk⟩ := plane_cost hr hd hr' (show k ≤ 135214 by unfold k;omega)
+  obtain ⟨heps,hk⟩ := plane_cost hr hd hr' (show k ≤ 135235 by unfold k;omega)
   have hone : ∀ C ∈ T,
       10 * ((pts C).card : ℚ) ≤ 10 * curveDeg4 C J0Class4 + 10 * curveDeg4 C UClass4 +
         89 * curveDeg4 C (l,0) := by
@@ -306,7 +313,7 @@ theorem curve_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 178963 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hkk : (Kcost1 178953 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith

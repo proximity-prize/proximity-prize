@@ -33,7 +33,7 @@ open Koala7000.MiddleBanks
 open Koala7000.Closing (MiddleWindow3215)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014)
 
-private theorem windows (n : ℕ) (hl : 391 ≤ n) (hr : n ≤ 3509) :
+private theorem windows (n : ℕ) (hl : 391 ≤ n) (hr : n ≤ 3516) :
     ∃ W : WindowCert, W.lo ≤ n ∧ n ≤ W.hi ∧ windowCheck W ∧ Admissible W ∧ Panel W := by
   have bounds0 : 391 ≤ n := by omega
   by_cases hh0 : n ≤ 500
@@ -89,15 +89,15 @@ private theorem windows (n : ℕ) (hl : 391 ≤ n) (hr : n ≤ 3509) :
   have bounds17 : 3430 ≤ n := by omega
   exact ⟨Bank3430.W0,bounds17,hr,Bank3430.checked,by decide +kernel,Bank3430.panel⟩
 
-/-- The exceptional factor bounds cover 391 through 3509. The remaining
+/-- The exceptional factor bounds cover 391 through 3516. The remaining
 interval uses the planar argument with contact orders. -/
 theorem middle_window (jet : IsolatedJet22JSpec7014) : MiddleWindow3215 := by
   intro u D M Γ hFam hlo hhi
-  by_cases hc : M.overhead ≤ 3509
+  by_cases hc : M.overhead ≤ 3516
   · obtain ⟨W,hl,hh,hwin,ok,tab⟩ := windows M.overhead.toNat (by omega) (by omega)
     obtain ⟨banks⟩ := middle_banks_of_checks W hwin M hFam hlo hc hl hh
     exact (via_banks banks ok hlo hc jet verified_books Appendix.early Appendix.later tab).trans (by decide)
-  have hm : 3510 ≤ M.overhead := by omega
+  have hm : 3517 ≤ M.overhead := by omega
   exact (Koala7034.last_bound M hFam hm hhi).trans (by decide)
 
 end Koala7049

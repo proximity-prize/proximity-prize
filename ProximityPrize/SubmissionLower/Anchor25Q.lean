@@ -15,7 +15,7 @@ Proves Theorem 25.Q (adaptive 1-pole quotient + index-2 bonus) over both bands a
 `T = 178,963`, `H = 35,289`, `aMax = 800`:
 - **LO (`391 ≤ m ≤ 2600`)**: `1 ≤ h ≤ 3`, `2h ≤ r ≤ 9`, `r - h ≤ d ≤ 28`, `H ≤ 3,930,000`,
   zero bonus, zero kink, multi-bank pool bounded by `tierBankLo d r h`.
-- **HI (`391 ≤ m ≤ 3509`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,490,000`,
+- **HI (`391 ≤ m ≤ 3516`)**: `1 ≤ h ≤ 4`, `2h ≤ r ≤ 10`, `r - h ≤ d ≤ 32`, `H ≤ 4,490,000`,
   zero bonus on Tier A, `thm:index2` bonus (`Anchor25QIndex2.lean`) on `r = 2, h = 1, d ≤ 5`,
   exact pole-saving lower bound subsuming the `d = 7` kink, multi-bank pool bounded by
   `tierBankHi d r h`.
@@ -55,7 +55,7 @@ open scoped Polynomial BigOperators
 /-- LO tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`391 ≤ m ≤ 2600`). -/
 abbrev tierBankLo (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankLo d r h
 
-/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`391 ≤ m ≤ 3509`). -/
+/-- HI tier bank cap `(D_t, w_t, u_t, A_t)` for `(d, r, h)` (`391 ≤ m ≤ 3516`). -/
 abbrev tierBankHi (d r h : ℕ) : ℕ × ℕ × ℕ × ℕ := Koala7000.Anchor25QCert.tierBankHi d r h
 
 /-! ### 5. Global Assembly (`anchor_25q_of_poleData`, `anchor_25q_lo_7014`, `anchor_25q_hi_7014`) -/
@@ -494,7 +494,7 @@ private theorem anchor_25q_bonus_or_mcost
             have hcast_def : (∑ j ∈ I_star, (def1 (vx j) : ℤ)) = ((∑ j ∈ I_star, def1 (vx j) : ℕ) : ℤ) := by push_cast; rfl
             rw [hcast_def]
             have hn : n7014 = 262144 := rfl
-            have hT : T7014 = 178963 := rfl
+            have hT : T7014 = 178953 := rfl
             have hb : b7014 = 131071 := rfl
             omega
           have hmul_p2 := mul_le_mul_of_nonneg_left hdef_ge hp2_nn
@@ -1319,7 +1319,7 @@ private theorem anchor_25q_sol_partner
 
 /-- **Unified Adaptive 1-Pole Quotient Theorem (`anchor_25q_of_poleData`):**
 Handles both LO (`isHi = false`, `391 ≤ m ≤ 2600`, zero bonus) and HI (`isHi = true`,
-`391 ≤ m ≤ 3509`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 178,963`. -/
+`391 ≤ m ≤ 3516`, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`) at `T = 178,963`. -/
 theorem anchor_25q_of_poleData {cap : Koala7000.Anchor25QCert.Ceiling} (isHi : Bool) {m : ℕ}
     (Dpole : PoleData m) (Crt : CRTLift Dpole) (wordL : I → L)
     (hnode : ∀ j : I, (Dpole.block 0).eval (nodeL j) ≠ 0)
@@ -1599,8 +1599,8 @@ theorem anchor_25q_of_poleData {cap : Koala7000.Anchor25QCert.Ceiling} (isHi : B
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
 `T = 178,963`, `H = 35,289`. -/
-theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ)
+theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ)
     (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 2600)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hcancel : CancelSource θ)
@@ -1649,13 +1649,13 @@ theorem anchor_25q_lo_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : 
   exact hGvan (M.label γ) (F.scalar γ) (F.mark γ hγ).bad.support (hres γ hγ) hdeg
     (F.mark γ hγ).bad.agreement hhits hθ0
 
-/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `391 ≤ m ≤ 3509`, 70.49 Bits):**
+/-- **Family-Level Adaptive 1-Pole Quotient Theorem (HI Band, `391 ≤ m ≤ 3516`, 70.49 Bits):**
 Zero bonus on Tier A, `thm:index2` bonus on `r = 2, h = 1, d ≤ 5`, exact lower bound subsuming the
 `d = 7` kink. Wraps `anchor_25q_of_poleData true` for any anchored model/family `(M, F)` at
 `T = 178,963`, `H = 35,289`. -/
-theorem anchor_25q_hi_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+theorem anchor_25q_hi_7014 {cap : Koala7000.Anchor25QCert.Ceiling} {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     {θ : Source2} (hθ1 : IsOnePole θ) (hprim : IsPrimitiveX θ)
     (hcancel : CancelSource θ)
     (hd : (exactCaps (b7000 + M.overhead.toNat) θ).1 ≤ 60)

@@ -27,7 +27,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -42,7 +42,7 @@ def BillBox (W : WindowCert) (v : Class4) (s d w dh wh : ℕ) : Prop :=
   ∃ off c,
     let V := fitWindow W d w off
     PriceList V (zone W.hi v) (rowSet V v) c ∧
-              staticBill W dh wh + c + s ≤ 271633000000000000
+              staticBill W dh wh + c + s ≤ 271328000000000000
 
 def Plane (W : WindowCert) (v : Class4) (s d w dh wh : ℕ) : Prop :=
   ∀ x y, d ≤ x → w ≤ y → x ≤ dh → y ≤ wh →
@@ -106,7 +106,7 @@ def Permit (W : WindowCert) (off f top d r i : ℕ) : Prop :=
     Sharp (fitWindow W 0 0 off) f D R I s ∧ Slab lo hi D R I 1 a k ∧ Shuttle W v (k+s)
 
 def Panel (W : WindowCert) : Prop :=
-  Shuttle W emptyRoom 0 ∧ (1760 < W.hi → ∃ off f top,
+  Shuttle W emptyRoom 0 ∧ (1480 < W.hi → ∃ off f top,
     let V := fitWindow W 0 0 off
     inside V V.h0 f ∧
     (∀ d r i, difficult d r i → 1 ≤ i → r-i ≤ d → edge d r i < W.hi → Permit W off f top d r i) ∧

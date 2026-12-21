@@ -31,7 +31,7 @@ variable {A B : Finset K} {J : Marks} {P p q : Poly4} {S T : Finset Poly4}
 
 
 def firstBank : Class4 := ((450,144,69,144),2350000)
-def finalBank : Class4 := ((550,182,91,182),2350000)
+def finalBank : Class4 := ((570,190,95,190),2350000)
 def secondBank : Class4 := ((60,19,9,19),800)
 
 def otherBank : Class4 := ((60,19,9,19),2400)

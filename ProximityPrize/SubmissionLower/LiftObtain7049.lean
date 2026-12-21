@@ -34,7 +34,7 @@ variable {p q : Poly4} {x y : Class4} {T R : Finset (Ideal Poly4)}
 
 variable {h : Class4} {m : ℕ} {e e' : Entry}
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
   {Δ A₀ : Finset K} {z : ℤ}
 
 open Koala7039.Projection (Device seen sample proved collectDevice)

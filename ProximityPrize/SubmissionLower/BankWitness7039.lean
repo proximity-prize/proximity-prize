@@ -28,8 +28,8 @@ open scoped Polynomial BigOperators
 noncomputable section
 
 
-def Tested {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (W : WindowCert) : Prop :=
+def Tested {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ) (W : WindowCert) : Prop :=
   ∀ (m : ℕ) (r : BankRow), skewCheck W.lo W.hi 25000 m r →
     ∃ P : Source2, P ≠ 0 ∧
       P ∈ TriWeightedAmbient r.D r.w r.t r.u 25000 r.A (b7000 + M.overhead.toNat)
@@ -37,8 +37,8 @@ def Tested {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
       (∀ γ ∈ Γ, ∀ i ≤ m, ∀ j ≤ r.g,
         evalAt2 (sourceHasse2 1 j (sourceHasse2 0 i P)) (M.label γ) (F.scalar γ) = 0)
 
-structure MiddleBanksData {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (W : WindowCert) where
+structure MiddleBanksData {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ) (W : WindowCert) where
   hlo : W.lo ≤ M.overhead.toNat
   hhi : M.overhead.toNat ≤ W.hi
   Dpole : PoleData M.overhead.toNat
@@ -78,14 +78,14 @@ structure MiddleBanksData {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
 
 theorem middle_banks_of_checks (W : WindowCert)
     (win_ok : windowCheck W)
-    {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
-    (hlo_int : 391 ≤ M.overhead) (hhi_int : M.overhead ≤ 3509)
+    {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
+    (hlo_int : 391 ≤ M.overhead) (hhi_int : M.overhead ≤ 3516)
     (hw_lo : W.lo ≤ M.overhead.toNat) (hw_hi : M.overhead.toNat ≤ W.hi) :
     Nonempty (MiddleBanksData M F W) := by
   classical
   set h := M.overhead.toNat
   have hh_lo : 391 ≤ h := by omega
-  have hh_hi : h ≤ 3509 := by omega
+  have hh_hi : h ≤ 3516 := by omega
   obtain ⟨hW_pos, _, hW_lt, hOnes_ok, hH0_ok⟩ := win_ok
   have hh_pos : 0 < h := by omega
   have hh_lt : h < K1.p := by change h < p7000; omega

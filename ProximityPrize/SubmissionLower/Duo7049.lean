@@ -34,6 +34,7 @@ structure Duo where
   aux : List Lot
   ca : ℕ
   cz : ℕ
+  shields : Fin 3 → Lot × ℕ
 
 def Duo.rows (D : Duo) := D.a :: D.z :: D.aux
 
@@ -44,10 +45,11 @@ structure Backing (C : Finset K) (J : Marks) (prop : Poly4 → Prop)
   base : Origin C J k D.ca P
   alt : Origin C J k D.cz Q
   rest : Lots C J D.aux (fun p => p^D.a.num ∣ P → p^D.z.num ∣ Q → prop p)
+  shield : ∀ i : Fin 3, ∃ H, Covers C J (D.shields i).1 H ∧ Origin C J k (D.shields i).2 H
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 variable {D : Duo} {P Q p : Poly4} {f₀ k c t d w : ℕ}
@@ -96,7 +98,7 @@ instance (W : WindowCert) (b : Boundary) (D : Duo) (f t c : ℕ) :
 
 def Surplus (C : Finset K) (J : Marks) (W : WindowCert) (D : Duo)
     (P Q : Poly4) (f : ℕ) (p : Poly4) : Prop :=
-  p ∣ P ∧ p ∣ Q ∧ (exactClass4 p).2 = 0 ∧ 1 ≤ (exactClass4 p).1.2.2.1 ∧
+  Irreducible p ∧ p ∣ P ∧ p ∣ Q ∧ (exactClass4 p).2 = 0 ∧ 1 ≤ (exactClass4 p).1.2.2.1 ∧
     StaticBound C J (tune W f) p ∧ fee (face W D f) (exactClass4 p) < (locus C J p).card
 
 lemma standard_or_surplus (src : Supply M F A W) (hc : C ⊆ A) (sl : Slope C (kernels M F))
@@ -114,7 +116,7 @@ lemma standard_or_surplus (src : Supply M F A W) (hc : C ⊆ A) (sl : Slope C (k
   · intro p hp hd hle hz hu hst
     by_cases hq : p ∣ Q
     · refine (σ.bill_card _).trans (le_of_not_gt fun hn => ?_)
-      exact hx ⟨p,hd,hq,hz,hu,hst,hn⟩
+      exact hx ⟨p,hp,hd,hq,hz,hu,hst,hn⟩
     · have ha := paired_price e hp hz hle hv.2.2.1 h.second hl hq
       rw [he] at ha
       exact ha

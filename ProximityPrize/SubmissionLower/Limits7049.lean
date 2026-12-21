@@ -34,7 +34,7 @@ variable {A B : Finset K} {J : Marks} {P p q : Poly4} {S T : Finset Poly4}
 
 open Appendix
 
-lemma edge_upper (d r h : ℕ) : edge d r h ≤ 3509 := by
+lemma edge_upper (d r h : ℕ) : edge d r h ≤ 3516 := by
   unfold edge
   split <;> decide
 
@@ -48,16 +48,16 @@ lemma chamber_index (x : Class4) (hc : Chamber4 x.1) :
 def emptyRoom : Class4 := ((0,0,0,0),0)
 def shortBank : Boundary := ⟨firstBank,firstBank,otherBank,emptyRoom⟩
 
-lemma through_hi (d r h : ℕ) : through d r h ≤ 3509 := by
+lemma through_hi (d r h : ℕ) : through d r h ≤ 3516 := by
   unfold Appendix.through
   split_ifs <;> decide
 
-lemma through_lo (d r h : ℕ) : 1760 ≤ through d r h := by
+lemma through_lo (d r h : ℕ) : 1480 ≤ through d r h := by
   unfold Appendix.through
   split_ifs <;> decide
 
 theorem short_closure (cover : Early) (c : Census A J prop) (s : Answers A J prop m)
-    (hlo : 391 ≤ m) (hhi : m ≤ 1760) : Closure A J prop shortBank := by
+    (hlo : 391 ≤ m) (hhi : m ≤ 1480) : Closure A J prop shortBank := by
   have free (p) (hp : Irreducible p) (he : prop p)
       (hu : 1 ≤ (exactClass4 p).1.2.2.1) (hz : 1 ≤ p.degreeOf 3) :
       Split A J firstBank otherBank p := by

@@ -15,7 +15,7 @@ namespace Bank1181
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  exact False.elim ((by decide : ¬1760 < W0.hi) h)
+  exact False.elim ((by decide : ¬1480 < W0.hi) h)
 end Bank1181
 
 end Koala7049

@@ -34,14 +34,14 @@ open Koala7000.Anchor25QCert (Ceiling Quote)
 open Koala7039
 
 def firstCeil : Ceiling := (450,144,69,2350000)
-def finalCeil : Ceiling := (550,182,91,2350000)
+def finalCeil : Ceiling := (570,190,95,2350000)
 def tiny (d r h : ℕ) : Prop := d ≤ 16 ∧ r ≤ 5 ∧ h ≤ 2
 instance (d r h : ℕ) : Decidable (tiny d r h) := by unfold tiny;infer_instance
 
 def ceilingFor (d r h : ℕ) : Ceiling := if tiny d r h then finalCeil else firstCeil
 
 def Books : Prop :=
-  ∀ {m d r h : ℕ}, 391 ≤ m → m ≤ 3509 → 1 ≤ h → h ≤ 9 → 2*h ≤ r →
+  ∀ {m d r h : ℕ}, 391 ≤ m → m ≤ 3516 → 1 ≤ h → h ≤ 9 → 2*h ≤ r →
     r ≤ 19 → r - h ≤ d → d ≤ 60 → ¬difficult d r h → Quote true m d r h (ceilingFor d r h)
 
 def anchorSize (W : WindowCert) : Prop :=
@@ -80,7 +80,7 @@ lemma powers_bound (ha : anchorSize W) (hn : ∀ i, G i ≠ 0)
   exact ⟨⟨h8.1.1.trans hd, (le_max_left _ _).trans ((vol_ch S).2.2.1.trans hw'),
     h8.1.2.2.1.trans hu,hw'⟩, h9.2.trans hz⟩
 
-lemma Books.get (hc : Books) {m : ℕ} (hlo : 391 ≤ m) (hhi : m ≤ 3509)
+lemma Books.get (hc : Books) {m : ℕ} (hlo : 391 ≤ m) (hhi : m ≤ 3516)
     (h : Roster prop S) (hne : S.Nonempty) (he : leClass4 (volume S) secondBank)
     (hh : ¬tough (volume S)) :
     Quote true m (volume S).1.1 (volume S).1.2.2.2 (volume S).1.2.2.1

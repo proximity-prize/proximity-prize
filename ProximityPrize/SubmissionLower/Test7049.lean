@@ -41,9 +41,9 @@ open Koala7014.Bezout4Cap
 open Koala7014.ReverseCheck
 open Koala7024 Koala7039 Koala7014.CascadePair.Surface
 open scoped Classical
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K}
     {F : P1.FamilyAt T7000 M Γ} {W : WindowCert} {A : Finset K}
-lemma probe_of_tested (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+lemma probe_of_tested (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     (hW_lo : W.lo ≤ M.overhead.toNat) (hW_hi : M.overhead.toNat ≤ W.hi)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))

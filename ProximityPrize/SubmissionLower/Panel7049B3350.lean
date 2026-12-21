@@ -14,65 +14,68 @@ open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 open Appendix Lift
 namespace Bank3350
-private theorem sharp1 : Sharp (fitWindow W0 0 0 6) 38 8 2 1 1500000000000000 := by decide +kernel
-private theorem sharp2 : Sharp (fitWindow W0 0 0 6) 38 11 3 1 3100000000000000 := by decide +kernel
-private theorem sharp3 : Sharp (fitWindow W0 0 0 6) 38 13 4 2 5100000000000000 := by decide +kernel
+private theorem sharp1 : Sharp (fitWindow W0 0 0 6) 39 6 2 1 1037000000000000 := by decide +kernel
+private theorem sharp1b : Sharp (fitWindow W0 0 0 6) 39 8 2 1 1316000000000000 := by decide +kernel
+private theorem sharp2 : Sharp (fitWindow W0 0 0 6) 39 8 3 1 2051000000000000 := by decide +kernel
+private theorem sharp3 : Sharp (fitWindow W0 0 0 6) 39 11 3 1 2686000000000000 := by decide +kernel
+private theorem sharp4 : Sharp (fitWindow W0 0 0 6) 39 11 4 2 4185000000000000 := by decide +kernel
+private theorem sharp5 : Sharp (fitWindow W0 0 0 6) 39 13 4 2 4816000000000000 := by decide +kernel
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  refine ⟨6,38,23840000000000000,by decide +kernel,?_,?_⟩
+  refine ⟨6,39,24806000000000000,by decide +kernel,?_,?_⟩
   · apply all_difficult
     · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_6_2 Route1.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1b.v) (by unfold leClass4 leCap4; decide +kernel) sharp1b band3281_8_2 Route1b.paid
     · intro _
-      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band3281_8_2 Route1.paid
+      exact permit_of (v := Route1b.v) (by unfold leClass4 leCap4; decide +kernel) sharp1b band3281_8_2 Route1b.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_8_3 Route2.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_8_3 Route2.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_8_3 Route2.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_8_3 Route2.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_11_3 Route3.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_11_3 Route3.paid
     · intro _
-      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band3281_11_3 Route2.paid
+      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_11_3 Route3.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route5.v) (by unfold leClass4 leCap4; decide +kernel) sharp5 band3281_13_4 Route5.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route5.v) (by unfold leClass4 leCap4; decide +kernel) sharp5 band3281_13_4 Route5.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band3281_11_4 Route4.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route5.v) (by unfold leClass4 leCap4; decide +kernel) sharp5 band3281_13_4 Route5.paid
     · intro _
-      exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band3281_13_4 Route3.paid
+      exact permit_of (v := Route5.v) (by unfold leClass4 leCap4; decide +kernel) sharp5 band3281_13_4 Route5.paid
   · intro he
-    exact ⟨Route3.v,64730000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route3.paid⟩
+    exact ⟨Route4.v,60785000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route4.paid⟩
 end Bank3350
 
 end Koala7049

@@ -24,11 +24,11 @@ open Koala7000.MiddleBanks (skewCheck all_rect)
 open Koala7000.Plucker (triWeightedAmbient_le_rect)
 open Koala6971.Order2 (sourceHasse2)
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 178963 M Γ} {p : Poly4}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 178953 M Γ} {p : Poly4}
 
 theorem collectDevice {q : Device} {lo hi : ℕ} (hlo : 391 ≤ M.overhead)
-    (hhi : M.overhead ≤ 3509) (hl : lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ hi)
+    (hhi : M.overhead ≤ 3516) (hl : lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ hi)
     (hp : proved lo hi q) : seen q (sample M F) := by
   obtain ⟨P,hP,hmem,hv⟩ := all_rect M F (by omega) hhi hl hh hp
   obtain ⟨hd,hc⟩ := sourceToPoly5_caps (triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ hmem)
@@ -47,7 +47,7 @@ def rangeTest (lo hi d a0 a1 k : ℕ) (c : Tariff) : Prop :=
   ∀ b, 1 ≤ b → b ≤ a1 → ∃ q l h, l ≤ b ∧ b ≤ h ∧ proved lo hi q ∧ passes q c d a0 l h
 
 theorem range_count {a d lo hi a0 a1 k : ℕ} {c : Tariff}
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hl : lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ hi)
     (h : rangeTest lo hi d a0 a1 k c)
     (hp : Pencil p d a) (ha : p.degreeOf 3 = a) (hp0 : 1 ≤ a)

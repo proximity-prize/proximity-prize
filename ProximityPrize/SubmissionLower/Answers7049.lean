@@ -26,7 +26,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -48,8 +48,8 @@ lemma lone {p : Poly4} (hp : Irreducible p) (hh : prop p)
 lemma single_vol (p : Poly4) : volume {p} = exactClass4 p := by
   simp [vol_id,product]
 
-theorem obtain_answers (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+theorem obtain_answers (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (W : WindowCert) (hW_hi : M.overhead.toNat ≤ W.hi) (ha : anchorSize W)
     (P1 : Fin 10 → Source2) (hP1_ne : ∀ idx, P1 idx ≠ 0)
     (hP1_amb : ∀ idx, let r := W.ones idx;

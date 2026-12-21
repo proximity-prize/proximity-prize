@@ -50,8 +50,8 @@ structure FitsCurve (x y z : Cap4) (l : Cap4) : Prop where
   s2 : x.2.2.1 + y.2.2.1 + z.2.2.1 ≤ l.2.2.1 + 1
   s3 : x.2.2.2 + y.2.2.2 + z.2.2.2 ≤ l.2.2.2 + 3
 
-lemma cut_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+lemma cut_count {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     {p q g : Poly4} (hp : Irreducible p) (hn : ¬p ∣ q)
     (hminS : (Ideal.span {p,q}).IsMinimalPrime S) (hgP : g ∉ S)
     {x y z : Class4} {l : Cap4} (hpx : HasCap4 p x) (hqy : HasCap4 q y) (hgz : HasCap4 g z)
@@ -82,10 +82,10 @@ lemma cut_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
     have hγC : γ ∈ pts C := Finset.mem_filter.mpr ⟨hγ,hle⟩
     exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr ⟨Ideal.mem_minimalPrimesFinset.mpr hm,γ,hγC⟩,hγC⟩
   let k := 131071 + M.overhead.toNat
-  have heps : 1000 * lamMode1 178963 k l < 129 * p7000 :=
-    (plane_cost hch.2.1 hd hr (show k ≤ 135214 by unfold k;omega)).1
-  have hk : Kcost1 178963 k l ≤ 89000 :=
-    (plane_cost hch.2.1 hd hr (show k ≤ 135214 by unfold k;omega)).2
+  have heps : 1000 * lamMode1 178953 k l < 129 * p7000 :=
+    (plane_cost hch.2.1 hd hr (show k ≤ 135235 by unfold k;omega)).1
+  have hk : Kcost1 178953 k l ≤ 89000 :=
+    (plane_cost hch.2.1 hd hr (show k ≤ 135235 by unfold k;omega)).2
   have hone : ∀ C ∈ T, 10 * ((pts C).card : ℚ) ≤ curveDeg4 C (money l) := by
     intro C hC
     have hc := hmin C hC
@@ -135,7 +135,7 @@ lemma cut_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 178963 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hkk : (Kcost1 178953 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith

@@ -32,7 +32,7 @@ variable {p q : Poly4} {x y : Class4} {T R : Finset (Ideal Poly4)}
 
 variable {h : Class4} {m : ℕ} {e e' : Entry}
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
   {Δ A₀ : Finset K} {z : ℤ}
 
 open Koala7039.Projection (Device seen sample proved collectDevice)
@@ -131,7 +131,7 @@ def Regular (p : Poly4) (v : Fin 4 → BaseField) : Prop :=
   p ∈ pointKer4 v ∧ pderiv 2 p ∉ pointKer4 v ∧ pderiv 3 p ∉ pointKer4 v
 
 theorem certified_count {k : ℕ}
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hl : lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ hi)
     (src : ∀ u ∈ s :: ss, proved lo hi u)
     (hcert : certified x h D a₀ k s ss)

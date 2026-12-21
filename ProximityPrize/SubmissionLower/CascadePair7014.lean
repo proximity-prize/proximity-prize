@@ -67,13 +67,13 @@ at the generic point with its local length and then on one extra proper cut. -/
 lemma extraCost_eq (k : ℕ) (x y xbar ybar : Class4) :
     (extraCost k x y xbar ybar : ℚ) = specialCost k x y xbar +
       ((I4 x y J0Class4 ybar : ℚ) + (I4 x y UClass4 ybar : ℚ) +
-        13 * (I4 x y (scaleCap4 3 ybar.1, 0) ybar : ℚ)) := by
+        14 * (I4 x y (scaleCap4 3 ybar.1, 0) ybar : ℚ)) := by
   unfold extraCost specialCost
   push_cast
   ring
 
-theorem weighted_pair_bound {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem weighted_pair_bound {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -228,8 +228,8 @@ theorem weighted_pair_bound {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
   exact le_of_eq (by ring)
 
 /-- Ordinary pair bound via one auxiliary equation. -/
-theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem cascade_pair_bound_Q {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)

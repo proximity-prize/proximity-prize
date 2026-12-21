@@ -181,9 +181,9 @@ open K1_14_2_5 (clear_equation factor_cover)
 open K1_14_3_6 (power totalCap topCap)
 open scoped Classical BigOperators
 
-private abbrev agreement : ℕ := 178963
+private abbrev agreement : ℕ := 178953
 private abbrev blockLength : ℕ := 262144
-abbrev endpointDegree : ℕ := 166360
+abbrev endpointDegree : ℕ := 166380
 
 structure FixedWord (w : I → K) (U : Finset K) (s : K → (Polynomial K)) (d : ℕ) : Prop where
   distinct : Set.InjOn s (U : Set K)
@@ -272,7 +272,7 @@ private theorem weights {s d : ℕ} (hs : s ≤ d) (hd : d < agreement)
     _ ≤ (blockLength : ℚ) * ((d : ℚ) / agreement) :=
       mul_le_mul (by exact_mod_cast Nat.sub_le blockLength s) hfrac (by positivity) (by positivity)
     _ = density * d := by ring
-private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 166360) :
+private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 166380) :
     rho d ≤ density * d := by
   have hdA : d < agreement := hh.trans_lt (by decide)
   have hdN : d ≤ blockLength := hh.trans (by decide)
@@ -281,8 +281,8 @@ private theorem rho_at_endpoint {d : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 166360
     have hp : (0 : ℚ) < ((agreement - d : ℕ) : ℚ) := by exact_mod_cast Nat.sub_pos_of_lt hdA
     apply (div_le_iff₀ hp).mpr
     rw [Nat.cast_sub hdN, Nat.cast_sub hdA.le]
-    change (262144 : ℚ) - d ≤ 17 * ((178963 : ℚ) - d)
-    have hQ : (d : ℚ) ≤ 166360 := by exact_mod_cast hh
+    change (262144 : ℚ) - d ≤ 17 * ((178953 : ℚ) - d)
+    have hQ : (d : ℚ) ≤ 166380 := by exact_mod_cast hh
     linarith only [hQ]
   have hDensity : 1 ≤ density := by
     apply (le_div_iff₀ (show (0 : ℚ) < (agreement : ℚ) by positivity)).mpr
@@ -300,7 +300,7 @@ private theorem taylorPower_cast {g : ℕ} (hg : 0 < g) :
   rfl
 private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomial K} {w}
     (A : K1_14_2_4.RegularChart U s g H n) (hw : FixedWord w U s d)
-    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 166360) :
+    (hg : 0 < g) (hl : 131071 ≤ d) (hh : d ≤ 166380) :
     (U.card : ℚ) ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * H + 1 := by
   have hbound : 0 ≤ (2 * density * d * (taylorPower g : ℚ) + rho d) * (H : ℚ) := by
     unfold rho
@@ -356,7 +356,7 @@ private theorem regular_count {n g H d : ℕ} {U : Finset K} {s : K → Polynomi
 /-- Degree and agreement at the new upper height, for an arbitrary set
 of marks from the actual anchored family. -/
 theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤35289) {T : Finset K} (hT : T⊆Γ) :
+    (hi : M.overhead.toNat≤35309) {T : Finset K} (hT : T⊆Γ) :
     FixedWord M.word T F.scalar endpointDegree where
   distinct := F.distinct.mono hT
   degree := by
@@ -364,7 +364,7 @@ theorem fixed_word {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     rcases (F.mark γ (hT hγ)).scalar_degree with zero | bound
     · simp [zero]
     · change ((F.scalar γ).natDegree : ℤ)≤131071+M.overhead at bound
-      change (F.scalar γ).natDegree≤166360
+      change (F.scalar γ).natDegree≤166380
       omega
   hits := by
     intro γ hγ
@@ -382,7 +382,7 @@ def CurveTariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ) : Prop 
     (T.card : ℚ)≤curveUnit g*H+g
 
 theorem curve_tariff {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤35289) : CurveTariff F := by
+    (hi : M.overhead.toNat≤35309) : CurveTariff F := by
   intro T hT J g H hg hgLimit hcurve _ hmarks
   obtain ⟨U,hU,hexc,n,⟨A⟩⟩ := regular_chart T M.label F.scalar J g H hg
     (hgLimit.trans_lt (by decide)) hcurve (label_injective M).injOn hmarks
@@ -512,7 +512,7 @@ def persistentTop (d B J : ℕ) : ℚ :=
 private theorem persistentTotal_nonneg (d B : ℕ) : 0 ≤ persistentTotal d B := by
   unfold persistentTotal siteRatio
   positivity
-private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 166360)
+private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 166380)
     (hm : m ≤ d) (hJ : 0 < J) :
     let t := max 1 (d-m)
     siteRatio m * totalCap t B ≤ persistentTotal d B ∧
@@ -549,7 +549,7 @@ private theorem caps_weighted {d m B J : ℕ} (hl : 131071 ≤ d) (hh : d ≤ 16
       _ = (siteRatio m * t) * (2*J-1 : ℕ) := by push_cast; ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hLambda (Nat.cast_nonneg _)
 private theorem persistent_regular {w T s d B J} (hw : FixedWord w T s d)
-    (hl : 131071 ≤ d) (hh : d ≤ 166360) (hJ : 0 < J)
+    (hl : 131071 ≤ d) (hh : d ≤ 166380) (hJ : 0 < J)
     (f : Row 2) (hf : Irreducible f) (hfpos : 0 < f.degreeOf 1)
     (hb : f.totalDegree ≤ B) (hj : f.degreeOf 1 ≤ J)
     (hreg : ∀ γ ∈ T, RegularAt 1 f (extend (s γ))) :
@@ -607,7 +607,7 @@ def fixedFee (B J : ℕ) : ℕ :=
   (mix B J (persistentTotal endpointDegree B) (persistentTop endpointDegree B J)).ceil.toNat+B^2
 
 theorem fixed_count {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
-    (hi : M.overhead.toNat≤35289) {B J : ℕ} (guard : ODEGuard B J)
+    (hi : M.overhead.toNat≤35309) {B J : ℕ} (guard : ODEGuard B J)
     (G : ODE) (caps : ODECaps G B J) {T : Finset K} (hT : T⊆Γ)
     (roots : ∀ γ∈T,fixedAt G (F.scalar γ)=0) :
     T.card≤fixedFee B J := by
@@ -829,24 +829,24 @@ def degreeRates : List (List ℕ) :=
   [[185818626, 110433204, 89307106, 80981569, 73536324, 70050751, 70333505, 78862332, 51474031, 80824946, 107178122, 90561210, 111399090, 159856701, 155401324, 198768055, 138542104], [179378044, 106432694, 85817332, 77706467, 70695292, 67465905, 67744230, 75883229, 49483667, 77575308, 102814332, 87000554, 107157326, 154005122, 149641067, 191596945, 137489413], [181733058, 104811364, 80618367, 70841205, 66177076, 65013899, 65389313, 72436304, 46324207, 72672132, 97959228, 82217852, 103210618, 149781012, 144393038, 187541220, 147843055], [136033029, 79972168, 61971094, 58419873, 63658503, 67045494, 68100572, 73833280, 44860002, 62051252, 75841228, 71158176, 98079150, 149905130, 145594273, 194227079, 257834722]]
 
 def heightRates : List (List ℕ) :=
-  [[2555835, 4460599, 5571424, 6164115, 6816819, 7163634, 7135500, 6340347, 9844736, 6175758, 4602065, 5492251, 4418622, 3008384, 3101122, 2360343, 3507786], [2653065, 4634461, 5804629, 6440285, 7099502, 7454219, 7422642, 6597926, 10249370, 6451625, 4802241, 5717039, 4602968, 3130184, 3221021, 2468602, 3536681], [2617513, 4704923, 6191115, 7084984, 7600441, 7740528, 7692355, 6926271, 10964719, 6902806, 5058775, 6072211, 4781302, 3218108, 3347188, 2529829, 3258447], [3576656, 6244388, 8130983, 8639388, 7914454, 7501916, 7382214, 6787272, 11331813, 8120697, 6601558, 7053445, 5052438, 3215525, 3314216, 2428896, 1760255]]
+  [[2556286, 4461387, 5572407, 6165203, 6818022, 7164898, 7136759, 6341466, 9846473, 6176848, 4602877, 5493220, 4419402, 3008914, 3101669, 2360759, 3508405], [2653533, 4635278, 5805653, 6441422, 7100755, 7455535, 7423952, 6599090, 10251178, 6452764, 4803088, 5718048, 4603781, 3130736, 3221590, 2469037, 3537305], [2617974, 4705754, 6192208, 7086234, 7601782, 7741894, 7693712, 6927494, 10966654, 6904024, 5059667, 6073283, 4782146, 3218676, 3347779, 2530276, 3259022], [3577287, 6245490, 8132418, 8640912, 7915850, 7503240, 7383517, 6788470, 11333812, 8122130, 6602722, 7054690, 5053330, 3216092, 3314801, 2429324, 1760565]]
 
 def degreeRate (rect : Fin 4) (i : ℕ) : ℕ := (degreeRates.getD rect.val []).getD i 0
 
 def heightRate (rect : Fin 4) (i : ℕ) : ℕ := (heightRates.getD rect.val []).getD i 0
 
 private theorem curveUnit_le_nat (g : ℕ) (hg : 0 < g) :
-    curveUnit g ≤ (((2 * g - 1) * 487368 + 8 : ℕ) : ℚ) := by
-  have h1 : (1 : ℚ) + 2 * density * endpointDegree ≤ (487368 : ℚ) := by
+    curveUnit g ≤ (((2 * g - 1) * 487454 + 8 : ℕ) : ℚ) := by
+  have h1 : (1 : ℚ) + 2 * density * endpointDegree ≤ (487454 : ℚ) := by
     norm_num [density, endpointDegree]
   have h2 : rho endpointDegree ≤ (8 : ℚ) := by
     norm_num [rho, endpointDegree]
   have hpos : (0 : ℚ) ≤ (2 * (g : ℚ) - 1) := by
     have : (1 : ℚ) ≤ (g : ℚ) := by exact_mod_cast hg
     linarith
-  have hm : (2 * (g : ℚ) - 1) * (1 + 2 * density * endpointDegree) ≤ (2 * (g : ℚ) - 1) * 487368 :=
+  have hm : (2 * (g : ℚ) - 1) * (1 + 2 * density * endpointDegree) ≤ (2 * (g : ℚ) - 1) * 487454 :=
     mul_le_mul_of_nonneg_left h1 hpos
-  have hcast : (((2 * g - 1) * 487368 + 8 : ℕ) : ℚ) = (2 * (g : ℚ) - 1) * 487368 + 8 := by
+  have hcast : (((2 * g - 1) * 487454 + 8 : ℕ) : ℚ) = (2 * (g : ℚ) - 1) * 487454 + 8 := by
     have hge : 1 ≤ 2 * g := by omega
     push_cast [Nat.cast_sub hge]
     ring
@@ -857,7 +857,7 @@ private theorem curveUnit_le_nat (g : ℕ) (hg : 0 < g) :
 def heightCheckNat (a r : ℕ) : Bool :=
   (List.range 80).all fun i =>
     let g := i + 1
-    decide ((p + 1 - a * g) * ((2 * g - 1) * 487368 + 8) ≤ r * (p + 1))
+    decide ((p + 1 - a * g) * ((2 * g - 1) * 487454 + 8) ≤ r * (p + 1))
 
 theorem height_of_checkNat (a r : ℕ) (hc : heightCheckNat a r = true) (g : ℕ) (pos : 0 < g) (small : g ≤ 80) :
     max 0 (1 - (a : ℚ) * g / ((p + 1 : ℕ) : ℚ)) * curveUnit g ≤ (r : ℚ) := by
@@ -880,9 +880,9 @@ theorem height_of_checkNat (a r : ℕ) (hc : heightCheckNat a r = true) (g : ℕ
     rw [h1, max_eq_right hnonneg]
     calc
       ((p + 1 - a * g : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) * curveUnit g
-        ≤ ((p + 1 - a * g : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) * (((2 * g - 1) * 487368 + 8 : ℕ) : ℚ) :=
+        ≤ ((p + 1 - a * g : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) * (((2 * g - 1) * 487454 + 8 : ℕ) : ℚ) :=
           mul_le_mul_of_nonneg_left (curveUnit_le_nat g pos) hnonneg
-      _ = (((p + 1 - a * g) * ((2 * g - 1) * 487368 + 8) : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) := by
+      _ = (((p + 1 - a * g) * ((2 * g - 1) * 487454 + 8) : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) := by
           push_cast; ring
       _ ≤ ((r * (p + 1) : ℕ) : ℚ) / ((p + 1 : ℕ) : ℚ) :=
           div_le_div_of_nonneg_right (by exact_mod_cast hnat) hp_pos.le
@@ -1155,9 +1155,9 @@ theorem rate_spec (rect : Fin 4) {i : ℕ} (hi : i < 17) :
     push_cast at hq ⊢; linarith
   exact ⟨⟨hbase, Nat.cast_nonneg _, fun g hp hg => height_of_checkNat _ _ height g hp hg⟩, degree⟩
 
-def lambda : ℚ := ((262144 : ℚ)/178963)*endpointDegree
+def lambda : ℚ := ((262144 : ℚ)/178953)*endpointDegree
 
-def mu : ℚ := ((262144-endpointDegree : ℕ) : ℚ)/(178963-endpointDegree : ℕ)
+def mu : ℚ := ((262144-endpointDegree : ℕ) : ℚ)/(178953-endpointDegree : ℕ)
 
 def rankB (rect : Fin 4) : ℕ := initialCap rect 2+2
 
@@ -1186,81 +1186,81 @@ def rescueFee (rect : Fin 4) : ℕ :=
 
 private def lossRunTables : List (List Mass) := [
 [![0, 0, 0, 0],
-![0, (88286938860248780872 : ℚ) / 3759117815, (30118704776561027 : ℚ) / 894815, 0],
-![14145814541502, 388934333841, 52215033906, 718189635],
-![14145814541502, 513959916432, 52215033906, 1257888918],
-![14145814541502, 713330702762, 52215033906, 1565570144],
-![14145814541502, 871645793799, 52215033906, 1793757465],
-![14145814541502, 871645793799, 52215033906, 2426787564],
-![14145814541502, 1050109488645, 52215033906, 2722180920],
-![14145814541502, 1141170540025, 52215033906, 3425040000],
-![16722994087596, 1511283434571, 52215033906, 3569615361],
-![16722994087596, 1657555033651, 52215033906, 4321839104],
-![19360080140326, 1696542944346, 60618709500, 4631818500],
-![34947677418662, 1908412690825, 113715987442, 4882790965],
-![34947677418662, 2102967356062, 113715987442, 4888103390],
-![43801008197100, 2260822308090, 139248862500, 5523277500],
-![95511821140284, 2959459665425, 309162859734, 5818214656],
-![100785373278876, 3140997197458, 309162859734, 5997569948],
-![160322139033845, 3882539084122, 526536577695, 6252548607],
-![160322139033845, 3882539084122, 526536577695, 6252548607]],
+![0, (88087370597421477676 : ℚ) / 3749960115, (10040775224259187 : ℚ) / 298255, 0],
+![14145814541502, 388968667118, 52215033906, 718316366],
+![14145814541502, 514030051584, 52215033906, 1258111134],
+![14145814541502, 713440093951, 52215033906, 1565846367],
+![14145814541502, 871783906695, 52215033906, 1794074073],
+![14145814541502, 871783906695, 52215033906, 2427215832],
+![14145814541502, 1050277015413, 52215033906, 2722661240],
+![14145814541502, 1141349490508, 52215033906, 3425644320],
+![16722994087596, 1511520721878, 52215033906, 3570245358],
+![16722994087596, 1657832406496, 52215033906, 4322601647],
+![19360080140326, 1696804033136, 60618709500, 4632636000],
+![34947677418662, 1908677460477, 113715987442, 4883652497],
+![34947677418662, 2103284618290, 113715987442, 4888965800],
+![43801008197100, 2261128996290, 139248862500, 5524252500],
+![95511821140284, 2959776331945, 309162859734, 5819239676],
+![100785373278876, 3141351953761, 309162859734, 5998627846],
+![160322139033845, 3882874620986, 526536577695, 6253650591],
+![160322139033845, 3882874620986, 526536577695, 6253650591]],
 [![0, 0, 0, 0],
-![0, (93299769185551929416 : ℚ) / 3759117815, (29156551203136923 : ℚ) / 894815, 0],
-![12947327837876, 379125012659, 50405230364, 745511265],
-![12947327837876, 504013668559, 50405230364, 1306918002],
-![12947327837876, 702021034408, 50405230364, 1631100749],
-![12947327837876, 861737968367, 50405230364, 1874122935],
-![12947327837876, 861737968367, 50405230364, 2527422712],
-![12947327837876, 1034994878664, 50405230364, 2832603220],
-![12947327837876, 1123370061690, 50405230364, 3562868160],
-![15267098608968, 1487942957127, 50405230364, 3714632338],
-![15267098608968, 1636263346507, 50405230364, 4499473430],
-![17552964941160, 1668331616654, 58181481000, 4838718750],
-![31671852158268, 1870534071069, 109086006252, 5095177701],
-![31671852158268, 2070212874505, 109086006252, 5095177701],
-![39981577061186, 2220950268322, 133946657500, 5753710000],
-![87317208051072, 2894202435402, 297845905948, 6053775856],
-![92094200428078, 3070216395204, 297845905948, 6229454614],
-![146647152121330, 3796800746663, 507540307305, 6539326698],
-![146647152121330, 3796800746663, 507540307305, 6539326698]],
+![0, (93088869667466833708 : ℚ) / 3749960115, (9720018809216523 : ℚ) / 298255, 0],
+![12947327837876, 379158792431, 50405230364, 745642773],
+![12947327837876, 504082650320, 50405230364, 1307148396],
+![12947327837876, 702129058216, 50405230364, 1631388493],
+![12947327837876, 861874999607, 50405230364, 1874453802],
+![12947327837876, 861874999607, 50405230364, 2527868780],
+![12947327837876, 1035160485420, 50405230364, 2833103300],
+![12947327837876, 1123546741390, 50405230364, 3563496960],
+![15267098608968, 1488177144615, 50405230364, 3715287670],
+![15267098608968, 1636537486315, 50405230364, 4500267142],
+![17552964941160, 1668589338184, 58181481000, 4839573000],
+![31671852158268, 1870794988572, 109086006252, 5096076368],
+![31671852158268, 2070526577650, 109086006252, 5096076368],
+![39981577061186, 2221253607565, 133946657500, 5754726250],
+![87317208051072, 2894515406154, 297845905948, 6054843424],
+![92094200428078, 3070566577150, 297845905948, 6230555060],
+![146647152121330, 3797133693053, 507540307305, 6540479013],
+![146647152121330, 3797133693053, 507540307305, 6540479013]],
 [![0, 0, 0, 0],
-![0, (240540887433326252104 : ℚ) / 3759117815, (30811372892493218 : ℚ) / 894815, 0],
-![9563520444192, 327836782780, 51066989298, 735521153],
-![9563520444192, 401557164187, 51066989298, 1326788286],
-![9563520444192, 559253300775, 51066989298, 1739703315],
-![9563520444192, 705647814281, 51066989298, 2061730344],
-![9563520444192, 705647814281, 51066989298, 2705756996],
-![9563520444192, 811736734919, 51066989298, 2941400640],
-![9563520444192, 878363155230, 51066989298, 3692330400],
-![10665956018784, 1173068482626, 51066989298, 3899490573],
-![10665956018784, 1300661971822, 51066989298, 4813511641],
-![11664385890924, 1303291373458, 54504099000, 5177104500],
-![21423879082056, 1479099072590, 103934740908, 5367360275],
-![21423879082056, 1669161927274, 103934740908, 5404267790],
-![28228826497326, 1792706260096, 129013272500, 5976627500],
-![62258275009944, 2426403383724, 289676477208, 6223820872],
-![65133533546230, 2559603685240, 289676477208, 6473461592],
-![105238568061780, 3286583858621, 496796691780, 6701517021],
-![110701627036790, 3286583858621, 496796691780, 6701517021]],
+![0, (239997156642878582572 : ℚ) / 3749960115, (10271692349581378 : ℚ) / 298255, 0],
+![9563520444192, 327861042444, 51066989298, 735650694],
+![9563520444192, 401608484254, 51066989298, 1327022628],
+![9563520444192, 559337160107, 51066989298, 1740010448],
+![9563520444192, 705758550531, 51066989298, 2062094094],
+![9563520444192, 705758550531, 51066989298, 2706234392],
+![9563520444192, 811863589875, 51066989298, 2941919720],
+![9563520444192, 878497285181, 51066989298, 3692981760],
+![10665956018784, 1173248564484, 51066989298, 3900179122],
+![10665956018784, 1300877927497, 51066989298, 4814361106],
+![11664385890924, 1303486870984, 54504099000, 5178018000],
+![21423879082056, 1479294154774, 103934740908, 5368306687],
+![21423879082056, 1669408052042, 103934740908, 5405221870],
+![28228826497326, 1792937100004, 129013272500, 5977682500],
+![62258275009944, 2426639479740, 289676477208, 6224919384],
+![65133533546230, 2559870276475, 289676477208, 6474604586],
+![105238568061780, 3286834692224, 496796691780, 6702701124],
+![110701627036790, 3286834692224, 496796691780, 6702701124]],
 [![0, 0, 0, 0],
-![0, (79902664269854124456 : ℚ) / 751823563, (17547665831127139 : ℚ) / 894815, 0],
-![3670443188478, 201250764522, 28158837003, 740367792],
-![3670443188478, 250342594300, 28158837003, 1386254136],
-![3670443188478, 315506593088, 28158837003, 1927042971],
-![3670443188478, 351370921797, 28158837003, 2609095176],
-![3670443188478, 374911209048, 28158837003, 2928347980],
-![3670443188478, 401735719740, 28158837003, 2963256820],
-![3670443188478, 481600801306, 33914084856, 3676342572],
-![4555587209280, 573388357992, 43118635520, 3963766848],
-![4555587209280, 614202205947, 43118635520, 5167306728],
-![4600976233296, 735915940468, 43118635520, 5167306728],
-![7869058293596, 917107852314, 61355553452, 5340660422],
-![7869058293596, 919386839371, 65750154624, 6517383180],
-![12668687647200, 1108877517384, 127208657550, 6553012086],
-![29768610430790, 1717265916555, 300859595910, 6553012086],
-![29768610430790, 1723381944277, 300859595910, 6651631512],
-![52555711079531, 2571340403289, 533930240171, 6677035104],
-![193060967469716, 2596126935344, 533930240171, 6677035104]]
+![0, (79722048245411386940 : ℚ) / 749992023, (5849925131517779 : ℚ) / 298255, 0],
+![3670443188478, 201267790164, 28158837003, 740498409],
+![3670443188478, 250375130850, 28158837003, 1386498780],
+![3670443188478, 315552650848, 28158837003, 1927383066],
+![3670443188478, 351421722813, 28158837003, 2609555424],
+![3670443188478, 374962449228, 28158837003, 2928864500],
+![3670443188478, 401789889876, 28158837003, 2963779800],
+![3670443188478, 481664326465, 33914084856, 3676991466],
+![4555587209280, 573462275790, 43118635520, 3964466480],
+![4555587209280, 614297616218, 43118635520, 5168218272],
+![4600976233296, 736022194552, 43118635520, 5168218272],
+![7869058293596, 917228625462, 61355553452, 5341602098],
+![7869058293596, 919507533406, 65750154624, 6518533560],
+![12668687647200, 1108992735240, 127208657550, 6554169010],
+![29768610430790, 1717378513116, 300859595910, 6554169010],
+![29768610430790, 1723501185412, 300859595910, 6652805607],
+![52555711079531, 2571456215381, 533930240171, 6678211676],
+![193060967469716, 2596359056524, 533930240171, 6678211676]]
 ]
 
 private def lossRunTable (rect : Fin 4) : List Mass := lossRunTables.getD rect.val []
@@ -1472,7 +1472,7 @@ theorem fixedFee_eq (B J : ℕ) :
   unfold fixedFee persistentTop persistentTotal
   rw [he,hl,hm]
 theorem Initial.rank_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
-    {G Q₀ : Jet} {rect : Fin 4} (ini : Initial F G Q₀ rect) (hi : M.overhead.toNat≤35289) :
+    {G Q₀ : Jet} {rect : Fin 4} (ini : Initial F G Q₀ rect) (hi : M.overhead.toNat≤35309) :
     (ini.rankMarks.card : ℚ)≤dotQ (rankWeight rect) (massQ ini.rankExit)+rankRound rect := by
   let S := ini.rankExit
   let B := max 2 (mass S 2)
@@ -1523,7 +1523,7 @@ private theorem card_round {a : ℕ} {q : ℚ} (bound : (a : ℚ)≤q) : a≤q.c
   exact_mod_cast bound.trans (Rat.le_ceil.trans ceil_cast)
 theorem CutBooks.curve_bin_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
-    (C : CutBooks R) (hiM : M.overhead.toNat≤35289) {i : ℕ} (hi : i<17) :
+    (C : CutBooks R) (hiM : M.overhead.toNat≤35309) {i : ℕ} (hi : i<17) :
     ((curveMarks F (C.cover i)).card : ℚ)≤
       dotQ (lossWeight R.rect i) (massQ (R.lost i))+((C.cover i).cost 0 : ℚ) := by
   have global : ((C.cover i).cost 0 : ℚ)≤seedLimit R.rect :=
@@ -1550,7 +1550,7 @@ def CutBooks.lossMarks {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     Finset K := R.initial.rankMarks ∪ (range 17).biUnion (fun i=>curveMarks F (C.cover i))
 theorem CutBooks.loss_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
-    (C : CutBooks R) (hi : M.overhead.toNat≤35289) : C.lossMarks.card ≤ (lossLimit R.rect).ceil.toNat := by
+    (C : CutBooks R) (hi : M.overhead.toNat≤35309) : C.lossMarks.card ≤ (lossLimit R.rect).ceil.toNat := by
   apply card_round
   have cum : (C.lossMarks.card : ℚ) ≤ (R.initial.rankMarks.card : ℚ) +
       ∑ i∈range 17,((curveMarks F (C.cover i)).card : ℚ) := by
@@ -1571,7 +1571,7 @@ def CutBooks.paid {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     Finset K := ((C.lossMarks ∪ C.pointMarks) ∪ R.initial.seedMarks) ∪ R.initial.ordinateMarks
 theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.overhead.toNat} {Crt : CRTLift D} {G : Jet} {R : Run F Crt G}
-    (C : CutBooks R) (hi : M.overhead.toNat≤35289) : C.paid.card≤rescueFee R.rect := by
+    (C : CutBooks R) (hi : M.overhead.toNat≤35309) : C.paid.card≤rescueFee R.rect := by
   have h1 := card_union_le ((C.lossMarks∪C.pointMarks)∪R.initial.seedMarks) R.initial.ordinateMarks
   have h2 := card_union_le (C.lossMarks∪C.pointMarks) R.initial.seedMarks
   have h3 := card_union_le C.lossMarks C.pointMarks
@@ -1583,7 +1583,7 @@ theorem CutBooks.paid_count {u deleted} {M : Model u deleted} {Γ} {F : Family M
   omega
 theorem exceptional_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.overhead.toNat} (Crt : CRTLift D)
-    (lo : 4286≤M.overhead.toNat) (hi : M.overhead.toNat≤35289)
+    (lo : 4309≤M.overhead.toNat) (hi : M.overhead.toNat≤35309)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
