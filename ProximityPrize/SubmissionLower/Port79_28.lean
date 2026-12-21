@@ -19,7 +19,7 @@ open scoped BigOperators
 /-- The smaller box of point factors admits a lower base rate.  The larger
 rate remains available in the rest of the rectangle certificate. -/
 def pointBase (b j:ℕ) : ℕ :=
-  if b ≤ 231 ∧ j ≤ 100 then 834000000000000*(b+5*j)/121
+  if b ≤ 214 ∧ j ≤ 92 then 834000000000000*(b+5*j)/121
   else 1860000000000000*(b+5*j)/121
 
 theorem pointBase_mono {a i b j:ℕ} (ha:a ≤ b) (hi:i ≤ j) :
@@ -32,7 +32,7 @@ theorem pointBase_bound (b j:ℕ) :
   unfold pointBase
   split <;> omega
 
-theorem pointBase_small {b j:ℕ} (hb:b ≤ 231) (hj:j ≤ 100) :
+theorem pointBase_small {b j:ℕ} (hb:b ≤ 214) (hj:j ≤ 92) :
     121 * pointBase b j ≤ 834000000000000*(b+5*j):=by
   rw [pointBase,ite_eq_left ⟨hb,hj⟩]
   omega
@@ -634,9 +634,9 @@ section Rates
 
 /-- The stable graph prices fit the 3346 and 4021 divisors. The last
     two inequalities pay the stable direct and lower charts at q₀ = 95.
-    All fractions are cleared using A = 178963 and D = 132260. -/
+    All fractions are cleared using A = 178866 and D = 132130. -/
 theorem low_rates :
-    let a:ℕ:=178963
+    let a:ℕ:=178866
     let d:ℕ:=132616
     let l:=262144*d
     let s:=262144-(d-1)

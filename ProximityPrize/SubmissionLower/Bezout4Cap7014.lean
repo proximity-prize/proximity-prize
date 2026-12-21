@@ -2166,7 +2166,7 @@ private lemma linear_form_eval {p : K1_13_6_2_4_1.Form} (hp : p.totalDegree ≤ 
   rw [unitGrade, Finsupp.support_single i one_ne_zero, Finset.prod_singleton,
     Finsupp.single_eq_same, pow_one]
 
-private lemma gradedHilbert_curve_linear (B : Family) [∀ i, Finite (B i)] (h0 : ∀ i, 0 ∈ B i)
+lemma gradedHilbert_curve_linear (B : Family) [∀ i, Finite (B i)] (h0 : ∀ i, 0 ∈ B i)
     (P : Ideal GeoJets5) (hdim : DimLE P 1) :
     ∃ (N0 : ℕ) (c0 : ℚ) (c : Fin 5 → ℚ),
       (∀ i, mixedDegree B P {i} = c i / 2) ∧

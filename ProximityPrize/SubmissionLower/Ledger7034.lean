@@ -130,21 +130,21 @@ private lemma bill_ok {d m b e r u : ℤ}
     (hd : d ≤ 66) (hm : m ≤ 32) (hmd : m ≤ d) (hm0 : 0 ≤ m)
     (hb : b ≤ 240) (he : e ≤ 118) (heb : e ≤ b) (he0 : 0 ≤ e)
     (hr : r ≤ 14) (hu : u ≤ 7) (hur : u ≤ r) (hu0 : 0 ≤ u) :
-    bill d m b e r u r u ≤ 8400000000000000000 := by
+    bill d m b e r u r u ≤ 8280000000000000000 := by
   have h0 (r u l w : ℤ) (h : Four 240 118 (fun b e => Four 66 32
-      (fun d m => bill d m b e r u l w ≤ 8400000000000000000))) :
-      bill d m b e r u l w ≤ 8400000000000000000 := by
-    have h1 (b e : ℤ) (h : Four 66 32 (fun d m => bill d m b e r u l w ≤ 8400000000000000000)) :
-        bill d m b e r u l w ≤ 8400000000000000000 :=
-      @check_four (fun d m => bill d m b e r u l w) 66 32 d m 8400000000000000000 (bill_d b e r u l w) hd hm hm0 hmd h
-    exact @check_four (fun b e => bill d m b e r u l w) 240 118 b e 8400000000000000000 (bill_b d m r u l w) hb he he0 heb
+      (fun d m => bill d m b e r u l w ≤ 8280000000000000000))) :
+      bill d m b e r u l w ≤ 8280000000000000000 := by
+    have h1 (b e : ℤ) (h : Four 66 32 (fun d m => bill d m b e r u l w ≤ 8280000000000000000)) :
+        bill d m b e r u l w ≤ 8280000000000000000 :=
+      @check_four (fun d m => bill d m b e r u l w) 66 32 d m 8280000000000000000 (bill_d b e r u l w) hd hm hm0 hmd h
+    exact @check_four (fun b e => bill d m b e r u l w) 240 118 b e 8280000000000000000 (bill_b d m r u l w) hb he he0 heb
       ⟨h1 0 0 h.1,h1 240 0 h.2.1,h1 118 118 h.2.2.1,h1 240 118 h.2.2.2⟩
   have corner (l w : ℤ) (h : Four 14 7 fun r u => Four 240 118 (fun b e => Four 66 32
-      (fun d m => bill d m b e r u l w ≤ 8400000000000000000))) :
-      bill d m b e r u l w ≤ 8400000000000000000 :=
-    @check_four (fun r u => bill d m b e r u l w) 14 7 r u 8400000000000000000 (bill_r d m b e l w) hr hu hu0 hur
+      (fun d m => bill d m b e r u l w ≤ 8280000000000000000))) :
+      bill d m b e r u l w ≤ 8280000000000000000 :=
+    @check_four (fun r u => bill d m b e r u l w) 14 7 r u 8280000000000000000 (bill_r d m b e l w) hr hu hu0 hur
       ⟨h0 0 0 l w h.1,h0 14 0 l w h.2.1,h0 7 7 l w h.2.2.1,h0 14 7 l w h.2.2.2⟩
-  exact @check_four (fun l w => bill d m b e r u l w) 14 7 r u 8400000000000000000 (bill_l d m b e r u) hr hu hu0 hur
+  exact @check_four (fun l w => bill d m b e r u l w) 14 7 r u 8280000000000000000 (bill_l d m b e r u) hr hu hu0 hur
     ⟨corner 0 0 (by unfold Four;decide +kernel),corner 14 0 (by unfold Four;decide +kernel),
      corner 7 7 (by unfold Four;decide +kernel),corner 14 7 (by unfold Four;decide +kernel)⟩
 
@@ -156,7 +156,7 @@ structure Ledger (x z : Box) : Prop where
   gap : x.d ≤ 65 + x.r
 
 lemma ledger_ok {x z : Box} (h : Ledger x z) :
-    cost1 x + cost2 x z + tariff z ≤ 2100000000000000000 := by
+    cost1 x + cost2 x z + tariff z ≤ 2070000000000000000 := by
   rcases h with ⟨⟨h1,h2,h3,h4⟩,⟨g1,g2,g3,g4⟩,⟨t1,t2,t3,t4⟩,h5,h6⟩
   dsimp only at h1 h2 h3 h4 g1 g2 g3 g4
   have hu := bill_ok (d := x.d) (m := z.d) (b := x.b) (e := z.b) (r := x.r) (u := z.r)

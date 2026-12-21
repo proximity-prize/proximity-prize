@@ -18,10 +18,10 @@ open scoped BigOperators
 def limitTest (B : Band) : Bool :=
   decide (B.d ≤ B.y.d ∧ B.r ≤ B.y.r ∧ 10000 ≤ B.y.a ∧ B.b1 ≤ B.y.b ∧
     B.y.a ≤ 46000000 ∧ B.d+B.y.d ≤ 279 ∧ B.r+B.y.r ≤ 65 ∧ B.y.r ≤ B.y.d ∧
-    B.y.r-B.r ≤ B.y.d-B.d ∧ dep B.y ≤ B.g ∧ B.c*B.hi < B.s*178963 ∧
+    B.y.r-B.r ≤ B.y.d-B.d ∧ dep B.y ≤ B.g ∧ B.c*B.hi < B.s*178866 ∧
     maxPrice B ≤ extra B.r ∧
-    ((131071:ℤ)+3510)*(B.y.d-B.d : ℕ) + B.hi ≤
-    plain B.s B.c B.hi + 2*3510*((B.g : ℤ)-(B.d+B.r : ℕ)))
+    ((131071:ℤ)+3730)*(B.y.d-B.d : ℕ) + B.hi ≤
+    plain B.s B.c B.hi + 2*3730*((B.g : ℤ)-(B.d+B.r : ℕ)))
 
 def certTest (B : Band) (w₀ w₁ w₂ w₃ : SupportLine) : Bool :=
   limitTest B &&

@@ -2925,7 +2925,7 @@ theorem bent_mixed_weighted_79 {w : I → K} {Γ : Finset K} {s : K → Polynomi
       simpa only [Γ_reg, Γ_sing, not_not] using this.symm
     let point (γ : K) := K1_13_6_2.actualPoint (extend (s γ))
     have hdegΓ (γ : K) (hγ : γ ∈ Γ) : (s γ).natDegree < taylorLen77 :=
-      (hm.degree γ hγ).trans_lt (by decide : 132260 < taylorLen77)
+      (hm.degree γ hγ).trans_lt (by decide : 132130 < taylorLen77)
     have hinj_g : Function.Injective K1_13_6.genericCoeffs :=
       (algebraMap GenericField GeoField).injective.comp (IsFractionRing.injective (Polynomial Geom) GenericField)
     have hev_actual (U : Row 4) (γ : K) :

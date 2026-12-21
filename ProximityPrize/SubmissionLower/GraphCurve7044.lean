@@ -40,8 +40,8 @@ lemma deg_pos {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
       (curveDeg4_mono hdim chamber4_U hc (leClass4_trans (by unfold leClass4 leCap4; decide)
         (high_unit hc hu)))
 
-lemma curve_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4143)
+lemma curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)
     {R : Poly4} (hR : HasCap4 R (P,0))
@@ -107,12 +107,12 @@ lemma curve_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
   let D := (k : ℚ) * curveDeg4 C (high P)
   have hinc := incidence_bound hkT M.word F.scalar (F.distinct.mono hsub) hd hhits ⌊D⌋₊
     (fun i hi => Nat.le_floor (hfib i hi))
-  have hi : 43749 * (T.card - 1) ≤ 83181 * ⌊D⌋₊ :=
-    (Nat.mul_le_mul_right _ (show 43749 ≤ T7000 - k by simp [T7000,k,b7000]; omega)).trans hinc
+  have hi : 43444 * (T.card - 1) ≤ 83278 * ⌊D⌋₊ :=
+    (Nat.mul_le_mul_right _ (show 43444 ≤ T7000 - k by simp [T7000,k,b7000]; omega)).trans hinc
   have hd1 : (3:ℚ) ≤ (k:ℚ) := by exact_mod_cast hk
   have hd2 : 3 ≤ D := hd1.trans (le_mul_of_one_le_right (by positivity) hdeg)
-  have he : 43749 * T.card ≤ 83181 * ⌊D⌋₊ + 43749 := by omega
-  have he' : 43749 * (T.card:ℚ) ≤ 83181 * (⌊D⌋₊:ℚ) + 43749 := by exact_mod_cast he
+  have he : 43444 * T.card ≤ 83278 * ⌊D⌋₊ + 43444 := by omega
+  have he' : 43444 * (T.card:ℚ) ≤ 83278 * (⌊D⌋₊:ℚ) + 43444 := by exact_mod_cast he
   have hkbig : 131071 ≤ k := by simp [k,b7000]
   have hdk : (131071:ℚ) ≤ D :=
     le_trans (by exact_mod_cast hkbig : (131071:ℚ) ≤ k) (le_mul_of_one_le_right (by positivity) hdeg)

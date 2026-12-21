@@ -20,10 +20,13 @@ open scoped BigOperators
 /-- The output still records the coprime residual pair, the exact padded
 degrees, and the two alternatives at every retained label. -/
 def Contact (Γ : Finset K) (s : K → Polynomial K) (r : ℕ) : Prop :=
-    ∃ (book : Finset K) (Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
-      book ⊆ Γ ∧ book.card ≤ 59600 ∧ Q ≠ 0 ∧ Q.totalDegree ≤ 324 ∧
+    ∃ (book : Finset K) (P Q : Lower) (F G : GenericRow) (J : PaddedPair27 F G),
+      book ⊆ Γ ∧ book.card ≤ 59600 ∧ P ≠ 0 ∧ Q ≠ 0 ∧
+      (seedResultant27 (pad F J.a) (pad G J.b)).totalDegree + 12776 * P.totalDegree ≤ 210145900 ∧
+      lowerIndex (seedResultant27 (pad F J.a) (pad G J.b)) + 12776 * lowerIndex P ≤ 71070000 ∧
+      Q.totalDegree ≤ 324 ∧
       MvPolynomial.weightedTotalDegree Fin.val Q ≤ 101 ∧ IsRelPrime F G ∧
-      ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) Q = 0 ∨
+      ∀ γ ∈ Γ, γ ∉ book → MvPolynomial.eval (trajectory (extend (s γ))) (P * Q) = 0 ∨
         LowerOrder (seedResultant27 (pad F J.a) (pad G J.b))
           (trajectory (extend (s γ))) r
 

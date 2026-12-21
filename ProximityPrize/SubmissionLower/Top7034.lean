@@ -42,8 +42,8 @@ open Koala7000.Plucker (triWeightedAmbient_le_rect triWeightedAmbient_finite_and
 open Koala7024.Contact (Factors factors_exist)
 open Koala7000.Cascade26A (CancelZ cancelZ_scale hasseZ4_mul_one)
 
-structure Primary {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) where
+structure Primary {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178866 M Γ) where
   p : Poly4
   q : Poly4
   r : Poly4
@@ -58,8 +58,8 @@ structure Primary {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
   vr : ∀ γ ∈ Γ, ZeroAt (labelJet M F γ) 5 r
   height : LastHeight M r
 
-lemma make_ledger {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 178963 M Γ} (C : Primary M F) (A : Factors C.p) :
+lemma make_ledger {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 178866 M Γ} (C : Primary M F) (A : Factors C.p) :
     let U := reserve A.s C.q 1
     let V := reserve U C.r 5
     Ledger (box (pack U)) (box (pack V)) := by
@@ -91,9 +91,9 @@ lemma pad_le (z x : Box) (n : ℕ) : z ≤ pad z x n := by simp [pad,Box.le_iff]
 lemma pad_eq (z x : Box) (n : ℕ) : pad z x n - n • x = z - n • unsave x := by
   simp [pad,unsave]
 
-lemma first_price {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 178963 M Γ} (C : Primary M F) (A : Factors C.p)
-    (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+lemma first_price {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 178866 M Γ} (C : Primary M F) (A : Factors C.p)
+    (hlo : 3730 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     {Δ : Finset K} (hs : Δ ⊆ Γ)
     (h : ∀ γ ∈ Δ, eval (labelJet M F γ) (pack (reserve A.s C.q 1)) ≠ 0) :
     10 * (Δ.card : ℤ) ≤ cost1 (box (pack (reserve A.s C.q 1))) := by
@@ -124,9 +124,9 @@ lemma first_price {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
   exact early_count M F hlo hhi (A := A) (Subset.refl _) C.nq (C.bq.trans (pad_le _ x 2)) hp hrd hh hs
     (fun γ hγ => pack_zero A (C.vp _ (hs hγ))) (fun γ hγ => C.vq _ (hs hγ)) h
 
-lemma next_price {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
-    {F : P1.FamilyAt 178963 M Γ} (C : Primary M F) (A : Factors C.p)
-    (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+lemma next_price {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
+    {F : P1.FamilyAt 178866 M Γ} (C : Primary M F) (A : Factors C.p)
+    (hlo : 3730 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     {Δ : Finset K} (hs : Δ ⊆ Γ)
     (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) (pack (reserve A.s C.q 1)) = 0)
     (h : ∀ γ ∈ Δ, eval (labelJet M F γ) (pack (reserve (reserve A.s C.q 1) C.r 5)) ≠ 0) :
@@ -159,9 +159,9 @@ lemma next_price {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K}
   rw [← pad_eq bound6 z 6] at hh ⊢
   exact early_count M F hlo hhi hU C.nr (C.br.trans (pad_le _ z 6)) hp hrd hh hs hv (fun γ hγ => C.vr _ (hs hγ)) h
 
-theorem high_count {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (hlo : 3510 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
-    (C : Primary M F) (H : LastStep M F) : Γ.card ≤ 265000000000000000 := by
+theorem high_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178866 M Γ) (hlo : 3730 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+    (C : Primary M F) (H : LastStep M F) : Γ.card ≤ 264000000000000000 := by
   obtain ⟨A⟩ := factors_exist C.np
   let U := reserve A.s C.q 1
   let V := reserve U C.r 5
