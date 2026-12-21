@@ -15,7 +15,35 @@ namespace Bank1481
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  exact False.elim ((by decide : ¬1760 < W0.hi) h)
+  refine ⟨5,28,0,by decide +kernel,?_,?_⟩
+  · apply all_difficult
+    · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 2 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 3 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 4 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 5 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 6 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 7 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 8 2 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 5 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 6 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 7 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 8 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 9 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 10 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 11 3 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 9 4 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 10 4 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 11 4 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 12 4 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 13 4 1 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 9 4 2 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 10 4 2 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 11 4 2 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 12 4 2 < W0.hi) he)
+    · exact fun he => False.elim ((by decide : ¬edge 13 4 2 < W0.hi) he)
+  · intro he
+    exact False.elim ((by decide : ¬2340 < W0.hi) he)
 end Bank1481
 
 end Koala7049

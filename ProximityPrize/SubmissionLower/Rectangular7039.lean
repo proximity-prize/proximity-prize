@@ -25,8 +25,8 @@ open Koala7000.Plucker (cCount rCount uCount gradeU gradeNum gradeG pluckerU plu
   postgraph2 postgraph2_ne_zero exists_rectangular_donor evalAt2_zero_of_rectangular)
 open scoped Polynomial BigOperators
 
-theorem all_rect {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178963 M Γ) (hlo_int : 391 ≤ M.overhead) (hhi_int : M.overhead ≤ 3509)
+theorem all_rect {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178953 M Γ) (hlo_int : 391 ≤ M.overhead) (hhi_int : M.overhead ≤ 3516)
     {lo hi m A : ℕ} {r : BankRow} (hw_lo : lo ≤ M.overhead.toNat)
     (hw_hi : M.overhead.toNat ≤ hi) (hr : skewCheck lo hi A m r) :
     ∃ P : Source2, P ≠ 0 ∧

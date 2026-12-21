@@ -18,7 +18,7 @@ namespace Koala7000.Anchor25QCert
 
 /-! ### 1. Exact Constants, 35-Bank Pool, Tier Caps, and Pure-`Nat` Support Stats -/
 
-def T7014 : Nat := 178963
+def T7014 : Nat := 178953
 def n7014 : Nat := 262144
 def b7014 : Nat := 131071
 def p7014 : Nat := 2130706433
@@ -29,7 +29,7 @@ def mHiLo : Nat := 2600
 def hMaxLo : Nat := 6000000
 
 def mLoHi : Nat := 391
-def mHiHi : Nat := 3509
+def mHiHi : Nat := 3516
 def hMaxHi : Nat := 8400000
 
 def SMAX : Nat := 1024

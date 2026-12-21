@@ -32,17 +32,17 @@ variable {p q : Poly4} {x y : Class4} {T R : Finset (Ideal Poly4)}
 
 variable {h : Class4} {m : ℕ} {e e' : Entry}
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
   {Δ : Finset K} {g : Poly4}
 
-def pts (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+def pts (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (Δ : Finset K) (T : Finset (Ideal Poly4)) : Finset K :=
   Δ.filter fun γ => inSet T (jetPoint M F γ)
 
-structure Case (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+structure Case (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (Δ : Finset K) (p q : Poly4) (x y : Class4) (T : Finset (Ideal Poly4)) (e : Entry) : Prop where
   lo : 391 ≤ M.overhead
-  hi : M.overhead ≤ 4143
+  hi : M.overhead ≤ 4164
   sub : Δ ⊆ Γ
   pair : PairBound p q x y
   under : Under p q T

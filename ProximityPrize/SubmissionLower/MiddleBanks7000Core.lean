@@ -33,7 +33,7 @@ structure WindowCert where
   skU : BankRow
   residual : Bool := false
 
-def T7000 : ℕ := 178963
+def T7000 : ℕ := 178953
 def b7000 : ℕ := 131071
 def n7000 : ℕ := 262144
 def p7000 : ℕ := 2130706433

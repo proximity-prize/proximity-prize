@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.Cases7049
 import ProximityPrize.SubmissionLower.Routes7049B1761R0
+import ProximityPrize.SubmissionLower.LiftTariff7049B1761
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -12,10 +13,11 @@ open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 open Appendix Lift
 namespace Bank1761
+private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 31 7 2 1 1241000000000000 := by decide +kernel
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  refine ⟨5,30,0,by decide +kernel,?_,?_⟩
+  refine ⟨5,31,43951000000000000,by decide +kernel,?_,?_⟩
   · apply all_difficult
     · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 2 2 1 < W0.hi) he)
@@ -23,7 +25,8 @@ theorem panel : Panel W0 := by
     · exact fun he => False.elim ((by decide : ¬edge 4 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 5 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 6 2 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 7 2 1 < W0.hi) he)
+    · intro _
+      exact permit_of (v := Route1.v) (by unfold leClass4 leCap4; decide +kernel) sharp1 band1761_7_2 Route1.paid
     · exact fun he => False.elim ((by decide : ¬edge 8 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 5 3 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 6 3 1 < W0.hi) he)

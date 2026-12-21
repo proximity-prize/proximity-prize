@@ -43,8 +43,8 @@ open scoped Polynomial BigOperators Pointwise
 
 noncomputable section
 
-theorem price_origin {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem price_origin {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     {hi : ℕ}
     (hW_hi : M.overhead.toNat ≤ hi)
     (Dpole : PoleData M.overhead.toNat)
@@ -68,7 +68,7 @@ theorem price_origin {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
   set u0 := x
   have hk_le : kM ≤ kW := Nat.add_le_add_left hW_hi b7000
   have hkM_lo : 131071 ≤ kM := by dsimp only [kM, b7000]; omega
-  have hkM_hi : kM ≤ 135214 := by dsimp only [kM, b7000]; omega
+  have hkM_hi : kM ≤ 135235 := by dsimp only [kM, b7000]; omega
   have hcp_mono : cpConst kM ≤ cpConst kW := cpConst_mono_mid hkM_hi
   let Primes := f.s
   have hP_irr : ∀ θ ∈ Primes, Irreducible θ := f.irr

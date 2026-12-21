@@ -15,13 +15,14 @@ open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 open Appendix Lift
 namespace Bank2751
-private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 41 6 2 1 1300000000000000 := by decide +kernel
-private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 41 8 2 1 1600000000000000 := by decide +kernel
-private theorem sharp3 : Sharp (fitWindow W0 0 0 5) 41 11 3 1 3100000000000000 := by decide +kernel
+private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 42 6 2 1 1138000000000000 := by decide +kernel
+private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 42 8 2 1 1446000000000000 := by decide +kernel
+private theorem sharp3 : Sharp (fitWindow W0 0 0 5) 42 11 3 1 2969000000000000 := by decide +kernel
+private theorem sharp4 : Sharp (fitWindow W0 0 0 5) 42 12 4 2 4933000000000000 := by decide +kernel
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  refine ⟨5,41,26560000000000000,by decide +kernel,?_,?_⟩
+  refine ⟨5,42,27636000000000000,by decide +kernel,?_,?_⟩
   · apply all_difficult
     · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 2 2 1 < W0.hi) he)
@@ -51,16 +52,20 @@ theorem panel : Panel W0 := by
       exact permit_of (v := Route3.v) (by unfold leClass4 leCap4; decide +kernel) sharp3 band2751_11_3 Route3.paid
     · exact fun he => False.elim ((by decide : ¬edge 9 4 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 10 4 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 11 4 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 12 4 1 < W0.hi) he)
+    · intro _
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2751_12_4 Route4.paid
+    · intro _
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2751_12_4 Route4.paid
     · exact fun he => False.elim ((by decide : ¬edge 13 4 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 9 4 2 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 10 4 2 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 11 4 2 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 12 4 2 < W0.hi) he)
+    · intro _
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2751_12_4 Route4.paid
+    · intro _
+      exact permit_of (v := Route4.v) (by unfold leClass4 leCap4; decide +kernel) sharp4 band2751_12_4 Route4.paid
     · exact fun he => False.elim ((by decide : ¬edge 13 4 2 < W0.hi) he)
   · intro he
-    exact ⟨Route4.v,53120000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route4.paid⟩
+    exact ⟨Route4.v,70043000000000000,by unfold leClass4 leCap4;decide,by decide +kernel,Route4.paid⟩
 end Bank2751
 
 end Koala7049

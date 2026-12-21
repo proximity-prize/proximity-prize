@@ -701,7 +701,7 @@ theorem covers_book {count : ℕ} {book : ℕ → BankSpec}
 def Quote (hi : Bool) (m d r h : ℕ) (cap : Ceiling) : Prop :=
   1 ≤ h → h ≤ (if hi then 9 else 6) → 2 * h ≤ r → r ≤ (if hi then 19 else 13) →
   r - h ≤ d → d ≤ (if hi then 60 else 41) →
-  ∃ low high, low ≤ m ∧ m ≤ high ∧ high ≤ 3509 ∧
+  ∃ low high, low ≤ m ∧ m ≤ high ∧ high ≤ 3516 ∧
     ∀ {a lam}, 1 ≤ a → a ≤ aMax7014 → lamStartExact d r low high ≤ lam →
       lam ≤ (if hi then hMaxHi else hMaxLo) →
       CertWitness low high (if hi then hMaxHi else hMaxLo) cap d r h a lam
@@ -709,7 +709,7 @@ def Quote (hi : Bool) (m d r h : ℕ) (cap : Ceiling) : Prop :=
 theorem quote_book {count : ℕ} {book : ℕ → BankSpec}
     (hda : ∀ i : Fin count, (book i).D ≤ (book i).A)
     {low high : ℕ} {cap : Ceiling} {m d r h : ℕ} {hi : Bool}
-    {ivs : List AQInterval} (hl : low ≤ m) (hu : m ≤ high) (he : high ≤ 3509)
+    {ivs : List AQInterval} (hl : low ≤ m) (hu : m ≤ high) (he : high ≤ 3516)
     (hw : Rated.checkProfileCanon count book low high (if hi then hMaxHi else hMaxLo) cap d r h ivs = true) :
     Quote hi m d r h cap := by
   intro _ _ _ _ _ _

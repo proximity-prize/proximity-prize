@@ -26,7 +26,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 

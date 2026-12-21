@@ -27,7 +27,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -98,7 +98,7 @@ theorem derivative_bound (e : AllOrders unitShare (tune W f) A J)
   exact (show (derivativeSet A J p j).card ≤ fee ((tune W f).rates x x) (exactClass4 p) by
     exact_mod_cast hh).trans (fee_mono (fun _ => le_rfl) hc)
 
-theorem charge_one (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509) (hA : A ⊆ Γ)
+theorem charge_one (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516) (hA : A ⊆ Γ)
     (e : AllOrders unitShare (tune W f) A (kernels M F))
     (hp : Irreducible p) (he : 0 < (exactClass4 p).1.2.2.1) (hz : 0 < p.degreeOf 3)
     (hx : leClass4 (exactClass4 p) (roof d r i b₀)) (hb : b₀ ≤ 800)

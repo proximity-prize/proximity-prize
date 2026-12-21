@@ -27,7 +27,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -38,7 +38,7 @@ open Koala7000.Bezout3Cap (sourceToPoly4)
 open Appendix
 open Koala7000.Anchor25QCert (Quote)
 
-def roomD (n : ℕ) := if n ≤ 2340 then 9 else if n ≤ 2900 then 12 else 16
+def roomD (n : ℕ) := if n ≤ 2030 then 9 else if n ≤ 2900 then 12 else 16
 def roomW (n : ℕ) := if n ≤ 2340 then 3 else if n ≤ 2900 then 4 else 5
 def roomU (n : ℕ) := if n ≤ 2340 then 1 else 2
 
@@ -61,8 +61,8 @@ lemma before_end {x : Class4} {n : ℕ} (hl : limited x) (hn : ¬fitsRoom n x) :
   unfold Appendix.through
   split_ifs at * <;> omega
 
-theorem obtain_ranges (books : Early) (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+theorem obtain_ranges (books : Early) (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (W : WindowCert) (hW_hi : M.overhead.toNat ≤ W.hi) (ha : anchorSize W)
     (P1 : Fin 10 → Source2) (hP1_ne : ∀ idx, P1 idx ≠ 0)
     (hP1_amb : ∀ idx, let r := W.ones idx;

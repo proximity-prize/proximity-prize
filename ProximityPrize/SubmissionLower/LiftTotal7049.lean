@@ -32,7 +32,7 @@ variable {p q : Poly4} {x y : Class4} {T R : Finset (Ideal Poly4)}
 
 variable {h : Class4} {m : ℕ} {e e' : Entry}
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
   {Δ A₀ : Finset K} {z : ℤ}
 
 def entryFee (x y h : Class4) (e : Entry) : ℤ :=
@@ -49,7 +49,7 @@ lemma due_nonneg (hd : DimLE4 S 2) : 0 ≤ due e h S :=
   add_nonneg (nn hd _ _) (mul_nonneg (Nat.cast_nonneg _) (nn hd _ _))
 
 theorem Route.total (r : Route M F A₀ p q x y h e z) (b : PairBound p q x y)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     (hD : I4 x y J0Class4 UClass4 ≤ (D : ℤ)) (hD' : D ≤ 140)
     (hc : Carries e.c (money e.l) D) (hs : Δ ⊆ A₀) (hs' : A₀ ⊆ Γ)
     (hp : Hits M F Δ p) (hq : Hits M F Δ q)

@@ -36,15 +36,15 @@ def Ticket.bank (e : Ticket d r h) : BankSpec := ⟨e.D,e.w,e.u,2350000,e.L⟩
 
 def Verify (d r h : Nat) (cap : Ceiling) (count : Nat) (book : Nat → Ticket d r h)
     (ivs : List AQInterval) : Bool :=
-  Rated.checkIntervalListCore count (fun i => (book i).bank) 391 3509 hMaxHi
+  Rated.checkIntervalListCore count (fun i => (book i).bank) 391 3516 hMaxHi
     true cap.1 cap.2.1 cap.2.2.1 cap.2.2.2
     (fun i => (book i).base.tables) (fun i => (book i).tail.tables)
     (fun i => (book i).base.stats) (fun i => (book i).tail.stats)
-    d r h (lamStartExact d r 391 3509) ivs
+    d r h (lamStartExact d r 391 3516) ivs
 
 
 def chosen (d r h : Nat) : Ceiling :=
-  if d ≤ 16 ∧ r ≤ 5 ∧ h ≤ 2 then (550,182,91,2350000) else (450,144,69,2350000)
+  if d ≤ 16 ∧ r ≤ 5 ∧ h ≤ 2 then (570,190,95,2350000) else (450,144,69,2350000)
 
 def Graded (d r h : Nat) : Prop :=
   ∃ n f xs, Verify d r h (chosen d r h) n f xs = true

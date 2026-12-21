@@ -27,7 +27,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -52,17 +52,18 @@ def Admissible (W : WindowCert) : Prop :=
   anchorSize W ∧ W.h0.D < p7000 ∧ W.h0.A ≤ 25000 ∧
   W.h0.S * T7000 + 2 * W.hi * (W.h0.D + W.h0.w) < p7000 ∧
   Chamber4 (rowClass4 W.skI).1 ∧
-  ∀ i, let z := W.ones i
-       z.D < p7000 ∧ z.A < p7000 ∧ z.S * T7000 + W.hi * (z.D + z.w) < p7000
+  (∀ i, let z := W.ones i
+       z.D < p7000 ∧ z.A < p7000 ∧ z.S * T7000 + W.hi * (z.D + z.w) < p7000) ∧
+  (∀ i : Fin 3, leClass4 (rowClass4 (W.ones ⟨i.1, by omega⟩)) finalBank)
 
 instance (W : WindowCert) : Decidable (Admissible W) := by
-  unfold Admissible Chamber4
+  unfold Admissible Chamber4 leClass4 leCap4
   infer_instance
 
 def bankG (banks : MiddleBanksData M F W) (j : Fin 10) := sourceToPoly4 (banks.P1 j)
 
 theorem ordinary_rows (banks : MiddleBanksData M F W) (ok : Admissible W)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509) (hA : A ⊆ Γ) :
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516) (hA : A ⊆ Γ) :
     (∀ i, Covers A (kernels M F) (lotOf (W.ones i)) (bankG banks i)) ∧
     (∀ i, Origin A (kernels M F) (b7000 + W.hi)
       (smallCost (b7000 + W.hi) (rowClass4 (W.ones i))) (bankG banks i)) := by
@@ -94,7 +95,7 @@ theorem ordinary_rows (banks : MiddleBanksData M F W) (ok : Admissible W)
   · intro i
     exact ⟨hne_one i,hcap_one i,fun γ hγ j hj => RingHom.mem_ker.mpr (hvan_one i j hj γ (hA hγ))⟩
   · intro i
-    obtain ⟨hd,ha,hw⟩ := ok.2.2.2.2.2 i
+    obtain ⟨hd,ha,hw⟩ := ok.2.2.2.2.2.1 i
     have wt : (W.ones i).S * T7000 + M.overhead.toNat * ((W.ones i).D + (W.ones i).w) < p7000 :=
       lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right _ banks.hhi) _) hw
     have ho := price_origin M F hlo (by omega) banks.hhi banks.Dpole banks.hres

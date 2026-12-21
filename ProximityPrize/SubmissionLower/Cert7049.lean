@@ -27,7 +27,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 variable {D : Duo} {P Q p : Poly4} {f₀ k c t d w : ℕ}
@@ -56,7 +56,8 @@ def lotOf (r : BankRow) : Lot := ⟨rowClass4 r,r.g⟩
 def rowSet (W : WindowCert) (v : Class4) : Duo :=
   let lot (i : Fin 10) := (lotOf (W.ones i)).shrink v
   let cost (i : Fin 10) := smallCost (b7000 + W.hi) (rowClass4 (W.ones i))
-  ⟨lot 4, lot 5, [lot 6,lot 7,lot 8,lot 9], cost 4, cost 5⟩
+  ⟨lot 4, lot 5, [lot 6,lot 7,lot 8,lot 9], cost 4, cost 5,
+    fun i => let j : Fin 10 := ⟨i.1, by omega⟩; (lot j, cost j)⟩
 
 def fitRow (r : BankRow) (d w : ℕ) : BankRow :=
   let x := trim (maxClass4 (subClass (rowClass4 r) (reserveCap d w)) ((5,4,2,4),0))
@@ -66,7 +67,7 @@ def fitWindow (W : WindowCert) (d w off : ℕ) : WindowCert :=
   { W with h0 := fitRow W.h0 d w, skI := {W.skI with g := off} }
 
 def zone (n : ℕ) (v : Class4) : Boundary :=
-  if n ≤ 1760 then shortBank else stages n v
+  if n ≤ 1480 then shortBank else stages n v
 
 def staticBox (W : WindowCert) (dh wh : ℕ) : Class4 :=
   trim ((dh,wh,W.h0.u,wh),0)

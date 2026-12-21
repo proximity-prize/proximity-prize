@@ -50,6 +50,12 @@ def Pricing.static (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
 def Pricing.moving (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
   ((R.rates Q Q i + (R.depth - 1) * (extraCost R.k (eAxis i) Q Q Q).toNat + (R.depth - 1)) / R.depth)
 
+def Pricing.rates2 (R : Pricing) (Q y : Class4) (i : Fin 5) : ℕ :=
+  (ceilDivInt (numerator44 R.k (eAxis i) y Q Q R.C0 R.B0 R.C1 R.fl) 50000).toNat
+
+def Pricing.moving2 (R : Pricing) (Q y : Class4) (i : Fin 5) : ℕ :=
+  ((R.rates2 Q y i + (R.depth - 1) * (extraCost R.k (eAxis i) y Q Q).toNat + (R.depth - 1)) / R.depth)
+
 def Pricing.early (R : Pricing) (Q : Class4) (i : Fin 5) : ℕ :=
   max (R.static Q i) (R.moving Q i)
 
@@ -265,6 +271,60 @@ lemma depth_fee (hd : 1 ≤ R.depth) (h0 : Chamber4 R.C0) (h1 : Chamber4 R.C1) (
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr
       (fee_mono (r := R.moving Q) (t := R.early Q) (fun _ => le_max_right _ _) (leClass4_refl x)))
         (Nat.cast_nonneg _))
+
+lemma bill2_le (R : Pricing) (Q x y : Class4) :
+    R.bill Q Q x y ≤ (fee (R.rates2 Q y) x : ℚ) := by
+  rw [fee_cast]
+  have hi : ∀ U V : Class4, (I4 x y U V : ℚ) =
+      ∑ i : Fin 5, (I4 (eAxis i) y U V : ℚ) * (coord5 x i : ℚ) := by
+    intro U V
+    rw [I4_decomp_left]
+    simp [Fin.sum_univ_succ,coord5]
+    <;> ring
+  have he : price44 R.k x y Q Q R.C0 R.B0 R.C1 R.fl = ∑ i : Fin 5,
+      price44 R.k (eAxis i) y Q Q R.C0 R.B0 R.C1 R.fl * (coord5 x i : ℚ) := by
+    unfold price44
+    simp only [hi,add_mul,Finset.sum_add_distrib,mul_assoc,Finset.mul_sum]
+  change price44 R.k x y Q Q R.C0 R.B0 R.C1 R.fl ≤ _
+  rw [he]
+  refine Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+  rw [price44_eq]
+  refine (div_le_ceilDivInt _ (by decide : 0 < (50000:ℕ))).trans ?_
+  unfold Pricing.rates2
+  exact_mod_cast Int.self_le_toNat _
+
+lemma extra_axis2 (k : ℕ) (x y Q : Class4) :
+    (extraCost k x y Q Q : ℚ) ≤ ∑ i : Fin 5, ((extraCost k (eAxis i) y Q Q).toNat : ℚ) *
+      (coord5 x i : ℚ) := by
+  have heq : extraCost k x y Q Q =
+      ∑ i : Fin 5, extraCost k (eAxis i) y Q Q * (coord5 x i : ℤ) := by
+    rw [Fin.sum_univ_five]
+    unfold extraCost
+    simp only [coord5, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    rw [I4_decomp_left x y J0Class4 J0Class4, I4_decomp_left x y J0Class4 Y0Class4,
+      I4_decomp_left x y J0Class4 UClass4, I4_decomp_left x y UClass4 (Q.1,0),
+      I4_decomp_left x y J0Class4 Q, I4_decomp_left x y UClass4 Q,
+      I4_decomp_left x y (scaleCap4 3 Q.1,0) Q]
+    ring
+  rw [heq]
+  push_cast
+  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right
+    (by exact_mod_cast Int.self_le_toNat (extraCost k (eAxis i) y Q Q)) (Nat.cast_nonneg _)
+
+lemma depth_moving2 (hd : 1 ≤ R.depth) (Q x y : Class4) :
+    R.pair Q x y ≤ R.depth * (fee (R.moving2 Q y) x : ℚ) := by
+  refine (add_le_add (bill2_le R Q x y)
+    (mul_le_mul_of_nonneg_left (extra_axis2 R.k x y Q) (Nat.cast_nonneg (R.depth - 1)))).trans ?_
+  rw [fee_cast, fee_cast, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun i _ => ?_
+  rw [← mul_assoc, ← mul_assoc, ← add_mul]
+  refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
+  have hi : R.rates2 Q y i + (R.depth - 1) * (extraCost R.k (eAxis i) y Q Q).toNat ≤ R.depth * R.moving2 Q y i := by
+    let a := R.rates2 Q y i + (R.depth - 1) * (extraCost R.k (eAxis i) y Q Q).toNat
+    have l := Nat.mod_lt (a + (R.depth - 1)) hd
+    have eq := Nat.mod_add_div (a + (R.depth - 1)) R.depth
+    exact (show a ≤ R.depth * ((a + (R.depth - 1)) / R.depth) by omega)
+  exact_mod_cast hi
 
 end
 end Koala7024

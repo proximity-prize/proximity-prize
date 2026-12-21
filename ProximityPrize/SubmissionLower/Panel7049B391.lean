@@ -16,7 +16,7 @@ namespace Bank391
 theorem panel : Panel W0 := by
   refine ⟨(Plane.byW 43 Route0.paid (Plane.byD 126 Route1.paid (Plane.byW 55 Route2.paid (Plane.byD 160 Route3.paid Route4.paid)))),?_⟩
   intro h
-  exact False.elim ((by decide : ¬1760 < W0.hi) h)
+  exact False.elim ((by decide : ¬1480 < W0.hi) h)
 end Bank391
 
 end Koala7049

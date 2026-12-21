@@ -1922,6 +1922,813 @@ theorem core_mode1_surface_bound {S : SmoothProjSurface C K}
 
 end UnifiedCoreMode1
 
+/-! ## Section 5: Hybrid Case 1+2 Bridge (`core_mode1_surface_bound_hybrid`) -/
+
+section HybridBridge7050
+set_option maxHeartbeats 800000
+
+/-- Exact pure-`ℚ` theta-weighted exceptional-shift control for any `ξ ∈ (0, 1/2)`:
+with `θ = (89 / 20) * (1 / 2 - ξ) ^ 2 / ξ`, every `t ≥ 1 / 2` and `0 < X ≤ (89 / 20) * ξ` satisfy
+`2 * θ * t * X ≤ ((69 / 20) * t + max 0 (1 - t) - X) ^ 2`. -/
+lemma mode1_exc_control_theta (ξ t X : ℚ) (hξ0 : 0 < ξ) (hξ_lt : ξ < 1 / 2)
+    (ht : 1 / 2 ≤ t) (hX0 : 0 < X) (hX : X ≤ (89 / 20 : ℚ) * ξ) :
+    2 * ((89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 / ξ) * t * X ≤
+      ((69 / 20 : ℚ) * t + max 0 (1 - t) - X) ^ 2 := by
+  have hX_lt_half : X < 89 / 40 := by linarith
+  -- Core base inequality at `t = 1/2`: `θ * X ≤ (89/40 - X)^2`, proved via exact factorization!
+  have hbase : ((89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 / ξ) * X ≤ (89 / 40 - X) ^ 2 := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hξ0]
+    have hfac : (89 / 40 - X) ^ 2 * ξ - (89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 * X =
+        (89 / 80 - ξ * X) * ((89 / 20 : ℚ) * ξ - X) := by ring
+    have hf1 : 0 ≤ 89 / 80 - ξ * X := by nlinarith
+    have hf2 : 0 ≤ (89 / 20 : ℚ) * ξ - X := by linarith
+    have hnn : 0 ≤ (89 / 40 - X) ^ 2 * ξ - (89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 * X := by
+      rw [hfac]; exact mul_nonneg hf1 hf2
+    linarith
+  have h2t_le : 2 * ((89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 / ξ) * t * X ≤
+      2 * t * (89 / 40 - X) ^ 2 := by
+    have ht0 : 0 ≤ t := by linarith
+    have hmul := mul_le_mul_of_nonneg_left hbase (by positivity : (0 : ℚ) ≤ 2 * t)
+    linarith
+  -- Show `2 * t * (89/40 - X)^2 ≤ ((69/20)*t + max 0 (1-t) - X)^2` for all `t ≥ 1/2`!
+  have h1mX_sq : (1 - X) ^ 2 ≤ (49 / 40 : ℚ) ^ 2 := by
+    have hlo : -(49 / 40 : ℚ) ≤ 1 - X := by linarith
+    have hhi : 1 - X ≤ 49 / 40 := by linarith
+    nlinarith
+  have hmon_le1 : ∀ u : ℚ, 1 / 2 ≤ u → u ≤ 1 →
+      2 * u * (89 / 40 - X) ^ 2 ≤ ((69 / 20 : ℚ) * u + (1 - u) - X) ^ 2 := by
+    intro u hu1 _
+    have hid : ((69 / 20 : ℚ) * u + (1 - u) - X) ^ 2 - 2 * u * (89 / 40 - X) ^ 2 =
+        (u - 1 / 2) * ((49 / 20 : ℚ) ^ 2 * u - 2 * (1 - X) ^ 2) := by ring
+    have hfac1 : 0 ≤ u - 1 / 2 := by linarith
+    have hfac2 : 0 ≤ (49 / 20 : ℚ) ^ 2 * u - 2 * (1 - X) ^ 2 := by nlinarith
+    have hnn : 0 ≤ ((69 / 20 : ℚ) * u + (1 - u) - X) ^ 2 - 2 * u * (89 / 40 - X) ^ 2 := by
+      rw [hid]; exact mul_nonneg hfac1 hfac2
+    linarith
+  by_cases ht1 : t ≤ 1
+  · rw [max_eq_right (by linarith : (0 : ℚ) ≤ 1 - t)]
+    exact le_trans h2t_le (hmon_le1 t ht ht1)
+  · push Not at ht1
+    rw [max_eq_left (by linarith : 1 - t ≤ 0)]
+    have hat1 : 2 * (89 / 40 - X) ^ 2 ≤ (69 / 20 - X) ^ 2 := by
+      have h := hmon_le1 1 (by norm_num) le_rfl
+      linarith
+    have hgrow : t * (69 / 20 - X) ^ 2 ≤ ((69 / 20 : ℚ) * t + 0 - X) ^ 2 := by
+      have hid : ((69 / 20 : ℚ) * t + 0 - X) ^ 2 - t * (69 / 20 - X) ^ 2 =
+          (t - 1) * ((69 / 20 : ℚ) ^ 2 * t - X ^ 2) := by ring
+      have hf1 : 0 ≤ t - 1 := by linarith
+      have hX2 : X ^ 2 ≤ (69 / 20 : ℚ) ^ 2 := by nlinarith
+      have hf2 : 0 ≤ (69 / 20 : ℚ) ^ 2 * t - X ^ 2 := by nlinarith
+      have hnn : 0 ≤ ((69 / 20 : ℚ) * t + 0 - X) ^ 2 - t * (69 / 20 - X) ^ 2 := by
+        rw [hid]; exact mul_nonneg hf1 hf2
+      linarith
+    have ht0 : 0 ≤ t := by linarith
+    have hstep := mul_le_mul_of_nonneg_left hat1 ht0
+    linarith
+
+set_option maxHeartbeats 1600000 in
+/-- **Hybrid Middle Bridge (`4 * G ≤ (p + 4 * lam) * d` with `4 * lam < p`)**:
+Combines `L_div = 69 • R + 20 • D` theta-weighted Hodge projection on `I_0 ∪ I_exc` with a pure `R`
+Hodge projection on `I_exc` alone (using `ℓ_j ≥ p/2` so `u_1 ≥ 1/(2ξ)`) via the exact identity
+`89/10 + (1 - θ) * (8ξ / (1 - 2ξ)^2) = 8ξ / (1 - 2ξ)^2`! -/
+theorem core_mode1_mid_bridge {S : SmoothProjSurface C K}
+    (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
+    (htame : ringChar C = 0 ∨ Module.finrank (K0Field C) K < ringChar C)
+    (hnef : ∀ W : S.toProjModel.PrimeDiv, 0 ≤ inter S (differentDiv S) (Finsupp.single W 1))
+    (hAA : inter S (poleDivX S) (poleDivX S) = 0)
+    (hBB : inter S (poleDivZ S) (poleDivZ S) = 0)
+    (hAB : 0 < inter S (poleDivX S) (poleDivZ S))
+    (hG_pos : 0 < inter S (differentDiv S) (poleDivZ S))
+    (hp_pos : 0 < ringChar C)
+    (lam : ℕ) (h4lam : 4 * lam < ringChar C)
+    (hupper : 4 * inter S (differentDiv S) (poleDivZ S) ≤
+      ((ringChar C : ℤ) + 4 * (lam : ℤ)) * inter S (poleDivX S) (poleDivZ S))
+    {ι : Type*} (I : Finset ι) (z : ι → C) (C_i : ι → S.toProjModel.PrimeDiv)
+    (hz_inj : Set.InjOn z I)
+    (hG : ∀ i ∈ I, IsRatLiftGraph S (z i) (C_i i))
+    (a c_missing : ℕ)
+    (hmiss : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
+    let p_q : ℚ := (ringChar C : ℚ)
+    ((I.card + c_missing : ℕ) : ℚ) ≤
+      max (89 / 10 : ℚ) (8 * p_q * (p_q + 4 * (lam : ℚ)) / (p_q - 4 * (lam : ℚ)) ^ 2) * (a : ℚ) := by
+  dsimp only
+  let A := poleDivX S
+  let B := poleDivZ S
+  let R := differentDiv S
+  let R_h := horizDifferent S
+  let D := redHorizDifferent S
+  let E := vertDifferent S
+  let L_div : S.Div := (69 : ℤ) • R + (20 : ℤ) • D
+  let d : ℚ := (inter S A B : ℚ)
+  let p_q : ℚ := (ringChar C : ℚ)
+  let lam_q : ℚ := (lam : ℚ)
+  have hd_pos : (0 : ℚ) < d := Int.cast_pos.mpr hAB
+  have hp_pos_q : (0 : ℚ) < p_q := Nat.cast_pos.mpr hp_pos
+  have hp_ne0 : ringChar C ≠ 0 := ne_of_gt hp_pos
+  have h4lam_q : 4 * lam_q < p_q := by
+    dsimp only [lam_q, p_q]; exact_mod_cast h4lam
+  have hden_pos : (0 : ℚ) < p_q - 4 * lam_q := by linarith
+  have hlam_nn : (0 : ℚ) ≤ lam_q := Nat.cast_nonneg lam
+  let M_hyb : ℚ := 8 * p_q * (p_q + 4 * lam_q) / (p_q - 4 * lam_q) ^ 2
+  have hM_ge8 : (8 : ℚ) ≤ M_hyb := by
+    dsimp only [M_hyb]
+    rw [le_div_iff₀ (sq_pos_of_pos hden_pos)]
+    nlinarith
+  let x_R : ℚ := (inter S R B : ℚ) / d
+  have hxR_pos : (0 : ℚ) < x_R := div_pos (Int.cast_pos.mpr hG_pos) hd_pos
+  let ξ : ℚ := x_R / p_q
+  have hξ_pos : (0 : ℚ) < ξ := div_pos hxR_pos hp_pos_q
+  have hξ_le_top : ξ ≤ (p_q + 4 * lam_q) / (4 * p_q) := by
+    dsimp only [ξ, x_R]
+    rw [div_div, div_le_div_iff₀ (mul_pos hd_pos hp_pos_q) (by positivity)]
+    have hu_q : 4 * (inter S R B : ℚ) ≤ (p_q + 4 * lam_q) * d := by
+      dsimp only [p_q, lam_q, d, A, B, R]
+      exact_mod_cast hupper
+    nlinarith only [hu_q, hp_pos_q]
+  have hξ_lt_half : ξ < 1 / 2 := by
+    have h1 : (p_q + 4 * lam_q) / (4 * p_q) < 1 / 2 := by
+      rw [div_lt_div_iff₀ (by positivity) (by norm_num)]; linarith
+    exact lt_of_le_of_lt hξ_le_top h1
+  have h1m2ξ_pos : (0 : ℚ) < 1 - 2 * ξ := by linarith
+  have hbound_ξ : 8 * ξ / (1 - 2 * ξ) ^ 2 ≤ M_hyb := by
+    let ξ_top : ℚ := (p_q + 4 * lam_q) / (4 * p_q)
+    have h1m2top_eq : 1 - 2 * ξ_top = (p_q - 4 * lam_q) / (2 * p_q) := by
+      dsimp only [ξ_top]; field_simp [ne_of_gt hp_pos_q]; ring
+    have h1m2top_pos : (0 : ℚ) < 1 - 2 * ξ_top := by rw [h1m2top_eq]; positivity
+    have htop_eq : 8 * ξ_top / (1 - 2 * ξ_top) ^ 2 = M_hyb := by
+      rw [h1m2top_eq]
+      dsimp only [ξ_top, M_hyb]
+      have hp_ne : p_q ≠ 0 := ne_of_gt hp_pos_q
+      have hdn : p_q - 4 * lam_q ≠ 0 := ne_of_gt hden_pos
+      field_simp [hp_ne, hdn]; ring
+    rw [← htop_eq]
+    rw [div_le_div_iff₀ (sq_pos_of_pos h1m2ξ_pos) (sq_pos_of_pos h1m2top_pos)]
+    have hdiff : 8 * ξ_top * (1 - 2 * ξ) ^ 2 - 8 * ξ * (1 - 2 * ξ_top) ^ 2 =
+        8 * (ξ_top - ξ) * (1 - 4 * ξ * ξ_top) := by ring
+    have h1 : 0 ≤ ξ_top - ξ := by linarith
+    have h2 : 0 ≤ 1 - 4 * ξ * ξ_top := by nlinarith
+    nlinarith
+  obtain ⟨hRR_nn, hDD_le, hRD_le, hDA_le, hDB_le, hDB_nn⟩ := horiz_different_self_inter_bounds hnef
+  have hR_split : R = R_h + E := differentDiv_eq_horiz_add_vert S
+  have hE_nn : 0 ≤ E := vertDifferent_nonneg S
+  have hRE_nn : 0 ≤ inter S R E := by
+    conv_rhs => rw [← Finsupp.sum_single E]
+    rw [Finsupp.sum, map_sum]
+    refine Finset.sum_nonneg fun W _ => ?_
+    rw [show Finsupp.single W (E W) = (E W) • Finsupp.single W 1 by
+          rw [Finsupp.smul_single, smul_eq_mul, mul_one],
+      map_zsmul, smul_eq_mul]
+    exact mul_nonneg (div_nonneg_apply hE_nn W) (hnef W)
+  have hLA_le : inter S L_div A ≤ 89 * inter S R A - 20 * inter S E A := by
+    dsimp only [L_div]
+    rw [map_add, LinearMap.add_apply, map_zsmul, LinearMap.smul_apply, map_zsmul,
+      LinearMap.smul_apply, smul_eq_mul, smul_eq_mul]
+    linarith
+  have hLB_pos : 0 < inter S L_div B := by
+    dsimp only [L_div]
+    rw [map_add, LinearMap.add_apply, map_zsmul, LinearMap.smul_apply, map_zsmul,
+      LinearMap.smul_apply, smul_eq_mul, smul_eq_mul]
+    linarith
+  have hLB_le : inter S L_div B ≤ 89 * inter S R B := by
+    dsimp only [L_div]
+    rw [map_add, LinearMap.add_apply, map_zsmul, LinearMap.smul_apply, map_zsmul,
+      LinearMap.smul_apply, smul_eq_mul, smul_eq_mul]
+    linarith
+  let x : ℚ := (inter S L_div B : ℚ) / d
+  have hx_pos : (0 : ℚ) < x := div_pos (Int.cast_pos.mpr hLB_pos) hd_pos
+  have hx_le : x ≤ 89 * ξ * p_q := by
+    dsimp only [x, ξ, x_R]
+    have hp_ne : p_q ≠ 0 := ne_of_gt hp_pos_q
+    rw [show 89 * ((inter S R B : ℚ) / d / p_q) * p_q = (89 * (inter S R B : ℚ)) / d by
+      field_simp [hp_ne]]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hLB_le) (le_of_lt hd_pos)
+  let I_ram := I.filter fun i => ¬ IsUnramifiedShift S (z i)
+  let I_unr := I.filter fun i => IsUnramifiedShift S (z i)
+  have hI_card : I.card = I_ram.card + I_unr.card := by
+    have h := Finset.card_filter_add_card_filter_not (s := I) (p := fun i => IsUnramifiedShift S (z i))
+    dsimp only [I_ram, I_unr]; omega
+  have hram_le : (I_ram.card : ℤ) ≤ inter S E A :=
+    ramified_shifts_card_le_Hv hnoX hnoZ I z hz_inj
+  let isNonExc : ι → Prop := fun i =>
+    ringChar C = 0 ∨
+      inter S D (Finsupp.single (C_i i) 1) + inter S R (Finsupp.single (C_i i) 1) < (ringChar C : ℤ)
+  let I_0 := I_unr.filter isNonExc
+  let I_exc := I_unr.filter fun i => ¬ isNonExc i
+  have hIunr_sub : I_unr ⊆ I := Finset.filter_subset _ _
+  have hI0_sub : I_0 ⊆ I_unr := Finset.filter_subset _ _
+  have hIexc_sub : I_exc ⊆ I_unr := Finset.filter_subset _ _
+  have hI0_inj : Set.InjOn z I_0 := hz_inj.mono (Finset.coe_subset.mpr (hI0_sub.trans hIunr_sub))
+  have hI0_G : ∀ i ∈ I_0, IsRatLiftGraph S (z i) (C_i i) := fun i hi => hG i (hIunr_sub (hI0_sub hi))
+  have hI0_unr : ∀ i ∈ I_0, IsUnramifiedShift S (z i) := fun i hi => (Finset.mem_filter.mp (hI0_sub hi)).2
+  have hI0_ne : ∀ i ∈ I_0, isNonExc i := fun i hi => (Finset.mem_filter.mp hi).2
+  -- Step 1: Horizontal + vertical contact on `I_0` (exact same bound as Case 1)
+  have hU_D0 : ∑ i ∈ I_0, inter S D (Finsupp.single (C_i i) 1) ≤ inter S D (R + D) := by
+    have hDsupp : D.support = R_h.support := redHorizDifferent_support S
+    have hD_exp : ∀ i ∈ I_0, inter S D (Finsupp.single (C_i i) 1) =
+        ∑ D_j ∈ R_h.support, inter S (Finsupp.single D_j 1) (Finsupp.single (C_i i) 1) := fun i _ => by
+      conv_lhs => arg 1; arg 2; rw [← Finsupp.sum_single D]
+      rw [Finsupp.sum, hDsupp, map_sum, LinearMap.sum_apply]
+      refine Finset.sum_congr rfl fun D_j hDj => ?_
+      rw [redHorizDifferent_apply, ite_eq_left hDj]
+    rw [Finset.sum_congr rfl hD_exp, Finset.sum_comm]
+    have hRHS_exp : inter S D (R + D) = ∑ D_j ∈ R_h.support, inter S (Finsupp.single D_j 1) (R + D) := by
+      conv_lhs => arg 1; arg 2; rw [← Finsupp.sum_single D]
+      rw [Finsupp.sum, hDsupp, map_sum, LinearMap.sum_apply]
+      refine Finset.sum_congr rfl fun D_j hDj => ?_
+      rw [redHorizDifferent_apply, ite_eq_left hDj]
+    rw [hRHS_exp]
+    exact Finset.sum_le_sum fun D_j hDj =>
+      horizontal_contact_bound hnoX hnoZ htame hDj I_0 z C_i hI0_inj hI0_G hI0_unr hI0_ne
+  have hU_Rh0 : ∑ i ∈ I_0, inter S R_h (Finsupp.single (C_i i) 1) ≤ inter S R_h (R + D) := by
+    have hRh_exp : ∀ i ∈ I_0, inter S R_h (Finsupp.single (C_i i) 1) =
+        ∑ D_j ∈ R_h.support, R_h D_j * inter S (Finsupp.single D_j 1) (Finsupp.single (C_i i) 1) := fun i _ => by
+      conv_lhs => rw [← Finsupp.sum_single R_h]
+      rw [Finsupp.sum, map_sum, LinearMap.sum_apply]
+      refine Finset.sum_congr rfl fun D_j _ => ?_
+      rw [show Finsupp.single D_j (R_h D_j) = (R_h D_j) • Finsupp.single D_j 1 by
+            rw [Finsupp.smul_single, smul_eq_mul, mul_one],
+        map_zsmul, LinearMap.smul_apply, smul_eq_mul]
+    rw [Finset.sum_congr rfl hRh_exp, Finset.sum_comm]
+    have hRHS_exp : inter S R_h (R + D) =
+        ∑ D_j ∈ R_h.support, R_h D_j * inter S (Finsupp.single D_j 1) (R + D) := by
+      conv_lhs => rw [← Finsupp.sum_single R_h]
+      rw [Finsupp.sum, map_sum, LinearMap.sum_apply]
+      refine Finset.sum_congr rfl fun D_j _ => ?_
+      rw [show Finsupp.single D_j (R_h D_j) = (R_h D_j) • Finsupp.single D_j 1 by
+            rw [Finsupp.smul_single, smul_eq_mul, mul_one],
+        map_zsmul, LinearMap.smul_apply, smul_eq_mul]
+    rw [hRHS_exp]
+    refine Finset.sum_le_sum fun D_j hDj => ?_
+    rw [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left
+      (horizontal_contact_bound hnoX hnoZ htame hDj I_0 z C_i hI0_inj hI0_G hI0_unr hI0_ne)
+      (div_nonneg_apply (horizDifferent_nonneg S) D_j)
+  have hU_E0 : ∑ i ∈ I_0, inter S E (Finsupp.single (C_i i) 1) ≤ inter S D E :=
+    sum_vertDifferent_inter_ratLiftGraph_le hnoX hnoZ hAA hBB hAB hnef I_0 z C_i hI0_inj hI0_G hI0_unr
+  have hU_0 : ∑ i ∈ I_0, inter S R (Finsupp.single (C_i i) 1) ≤ inter S R R + inter S R D := by
+    have hsum_eq : ∑ i ∈ I_0, inter S R (Finsupp.single (C_i i) 1) =
+        ∑ i ∈ I_0, inter S R_h (Finsupp.single (C_i i) 1) +
+        ∑ i ∈ I_0, inter S E (Finsupp.single (C_i i) 1) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [hR_split, map_add, LinearMap.add_apply]
+    have hRHS : inter S R_h (R + D) + inter S D E = inter S R R - inter S R E + inter S R D := by
+      have hRh_eq : R_h = R - E := by rw [hR_split]; abel
+      rw [hRh_eq]
+      simp only [map_add, map_sub, LinearMap.sub_apply]
+      rw [inter_comm S E R, inter_comm S D E]
+      ring
+    linarith
+  have hU_D0' : ∑ i ∈ I_0, inter S D (Finsupp.single (C_i i) 1) ≤ inter S R D + inter S D D := by
+    rw [map_add, inter_comm S D R] at hU_D0; exact hU_D0
+  have hL_quad : 0 ≤ (inter S L_div L_div : ℚ) -
+      40 * ∑ i ∈ I_0, (inter S L_div (Finsupp.single (C_i i) 1) : ℚ) -
+      400 * ∑ i ∈ I_0, (inter S R (Finsupp.single (C_i i) 1) : ℚ) := by
+    have hL2 : inter S L_div L_div = 4761 * inter S R R + 2760 * inter S R D + 400 * inter S D D := by
+      dsimp only [L_div]
+      simp only [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, smul_eq_mul,
+        inter_comm S D R]; ring
+    have hUL : ∑ i ∈ I_0, inter S L_div (Finsupp.single (C_i i) 1) =
+        69 * ∑ i ∈ I_0, inter S R (Finsupp.single (C_i i) 1) +
+        20 * ∑ i ∈ I_0, inter S D (Finsupp.single (C_i i) 1) := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      dsimp only [L_div]
+      simp only [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
+    have hint : 0 ≤ inter S L_div L_div -
+        40 * ∑ i ∈ I_0, inter S L_div (Finsupp.single (C_i i) 1) -
+        400 * ∑ i ∈ I_0, inter S R (Finsupp.single (C_i i) 1) := by linarith
+    have hcast : (0 : ℚ) ≤ ((inter S L_div L_div -
+        40 * ∑ i ∈ I_0, inter S L_div (Finsupp.single (C_i i) 1) -
+        400 * ∑ i ∈ I_0, inter S R (Finsupp.single (C_i i) 1) : ℤ) : ℚ) := by exact_mod_cast hint
+    push_cast at hcast; exact hcast
+  -- Step 2: On `I_exc`, every `i ∈ I_exc` has `ℓ_i ≥ p_q / 2` and `(L_div · C_i - x)^2 / ℓ_i ≥ 40 * θ * x`!
+  let θ : ℚ := (89 / 20 : ℚ) * (1 / 2 - ξ) ^ 2 / ξ
+  have hθ_pos : (0 : ℚ) < θ := by dsimp only [θ]; positivity
+  have hexc_term : ∀ i ∈ I_exc,
+      p_q / 2 ≤ (inter S R (Finsupp.single (C_i i) 1) : ℚ) ∧
+      40 * θ * x ≤ ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) ^ 2 /
+        (inter S R (Finsupp.single (C_i i) 1) : ℚ) := fun i hi => by
+    have hi_unr : i ∈ I_unr := hIexc_sub hi
+    have hi_I : i ∈ I := hIunr_sub hi_unr
+    have hunr_i : IsUnramifiedShift S (z i) := (Finset.mem_filter.mp hi_unr).2
+    have hnot_ne : ¬ isNonExc i := (Finset.mem_filter.mp hi).2
+    dsimp only [isNonExc] at hnot_ne; push Not at hnot_ne
+    obtain ⟨_, hge_p⟩ := hnot_ne
+    have hDC_nn : 0 ≤ inter S D (Finsupp.single (C_i i) 1) := by
+      have hRC0 : R (C_i i) = 0 := isUnramifiedShift_differentDiv_zero (hG i hi_I) hunr_i
+      have hDC0 : D (C_i i) = 0 := by
+        have hle : D (C_i i) ≤ R_h (C_i i) := redHorizDifferent_le_horizDifferent S (C_i i)
+        have hRh0 : R_h (C_i i) = 0 := by
+          have h1 : R (C_i i) = R_h (C_i i) + E (C_i i) := by rw [hR_split, Finsupp.add_apply]
+          have h2 : 0 ≤ R_h (C_i i) := div_nonneg_apply (horizDifferent_nonneg S) (C_i i)
+          have h3 : 0 ≤ E (C_i i) := div_nonneg_apply hE_nn (C_i i); omega
+        have h4 : 0 ≤ D (C_i i) := div_nonneg_apply (redHorizDifferent_nonneg S) (C_i i); omega
+      refine inter_nonneg_of_effective_disjoint (redHorizDifferent_nonneg S)
+        (Finsupp.single_nonneg.mpr (by omega)) (Finset.disjoint_right.mpr fun W hW => ?_)
+      have hEq : W = C_i i := Finset.mem_singleton.mp (Finsupp.support_single_subset hW)
+      subst hEq; exact Finsupp.notMem_support_iff.mpr hDC0
+    have hDC_le_RC : inter S D (Finsupp.single (C_i i) 1) ≤ inter S R (Finsupp.single (C_i i) 1) := by
+      have hRsubD_nn : 0 ≤ R - D := fun W => by
+        change (0 : ℤ) ≤ R W - D W
+        have h1 : R W = R_h W + E W := by rw [hR_split, Finsupp.add_apply]
+        have h2 : D W ≤ R_h W := redHorizDifferent_le_horizDifferent S W
+        have h3 : 0 ≤ E W := div_nonneg_apply hE_nn W; omega
+      have hRC0 : R (C_i i) = 0 := isUnramifiedShift_differentDiv_zero (hG i hi_I) hunr_i
+      have hRsubD_0 : (R - D) (C_i i) = 0 := by
+        have h1 : 0 ≤ (R - D) (C_i i) := div_nonneg_apply hRsubD_nn (C_i i)
+        have h2 : 0 ≤ D (C_i i) := div_nonneg_apply (redHorizDifferent_nonneg S) (C_i i)
+        rw [Finsupp.sub_apply] at h1 ⊢; omega
+      have hnn : 0 ≤ inter S (R - D) (Finsupp.single (C_i i) 1) := by
+        refine inter_nonneg_of_effective_disjoint hRsubD_nn (Finsupp.single_nonneg.mpr (by omega))
+          (Finset.disjoint_right.mpr fun W hW => ?_)
+        have hEq : W = C_i i := Finset.mem_singleton.mp (Finsupp.support_single_subset hW)
+        subst hEq; exact Finsupp.notMem_support_iff.mpr hRsubD_0
+      rw [map_sub, LinearMap.sub_apply] at hnn; omega
+    have hLC_eq : (inter S L_div (Finsupp.single (C_i i) 1) : ℚ) =
+        69 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) +
+        20 * (inter S D (Finsupp.single (C_i i) 1) : ℚ) := by
+      dsimp only [L_div]
+      rw [map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, map_smul,
+        LinearMap.smul_apply, smul_eq_mul, smul_eq_mul]
+      push_cast; ring
+    set ℓ : ℚ := (inter S R (Finsupp.single (C_i i) 1) : ℚ)
+    set δ : ℚ := (inter S D (Finsupp.single (C_i i) 1) : ℚ)
+    have hδ_nn : 0 ≤ δ := by dsimp only [δ]; exact_mod_cast hDC_nn
+    have hδ_le_ℓ : δ ≤ ℓ := by dsimp only [δ, ℓ]; exact_mod_cast hDC_le_RC
+    have hp_le : p_q ≤ δ + ℓ := by
+      have hcast : ((ringChar C : ℤ) : ℚ) ≤
+          ((inter S D (Finsupp.single (C_i i) 1) + inter S R (Finsupp.single (C_i i) 1) : ℤ) : ℚ) := by
+        exact_mod_cast hge_p
+      push_cast at hcast; exact hcast
+    have hℓ_half : p_q / 2 ≤ ℓ := by linarith
+    have hℓ_pos : 0 < ℓ := by linarith
+    refine ⟨hℓ_half, ?_⟩
+    rw [le_div_iff₀ hℓ_pos, hLC_eq]
+    let t_q : ℚ := ℓ / p_q
+    let X_q : ℚ := x / (20 * p_q)
+    have ht_ge : 1 / 2 ≤ t_q := by dsimp only [t_q]; rw [le_div_iff₀ hp_pos_q]; linarith
+    have hX_pos : 0 < X_q := by dsimp only [X_q]; positivity
+    have hX_le : X_q ≤ (89 / 20 : ℚ) * ξ := by
+      dsimp only [X_q]; rw [div_le_iff₀ (by positivity : (0 : ℚ) < 20 * p_q)]; linarith
+    have hctrl := mode1_exc_control_theta ξ t_q X_q hξ_pos hξ_lt_half ht_ge hX_pos hX_le
+    have hbase_nn : 0 ≤ (69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q := by
+      by_cases ht1 : t_q ≤ 1
+      · rw [max_eq_right (by linarith : (0 : ℚ) ≤ 1 - t_q)]; linarith
+      · rw [max_eq_left (by linarith : 1 - t_q ≤ 0)]; linarith
+    have hbase_le : 20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q) ≤
+        69 * ℓ + 20 * δ - x := by
+      have hp_ne : p_q ≠ 0 := ne_of_gt hp_pos_q
+      have hmax_le : p_q * max 0 (1 - t_q) ≤ δ := by
+        rw [mul_max_of_nonneg _ _ (le_of_lt hp_pos_q), mul_zero]
+        refine max_le hδ_nn ?_
+        have h1 : p_q * (1 - t_q) = p_q - ℓ := by dsimp only [t_q]; field_simp [hp_ne]
+        linarith
+      have heq : 20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q) =
+          69 * ℓ + 20 * (p_q * max 0 (1 - t_q)) - x := by
+        dsimp only [t_q, X_q]; field_simp [hp_ne]
+      linarith
+    have hsq_le : (20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q)) ^ 2 ≤
+        (69 * ℓ + 20 * δ - x) ^ 2 := by
+      have h0 : 0 ≤ 20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q) :=
+        mul_nonneg (by positivity) hbase_nn
+      nlinarith
+    have hmul_eq : (20 * p_q) ^ 2 * (2 * θ * t_q * X_q) = 40 * θ * x * ℓ := by
+      have hp_ne : p_q ≠ 0 := ne_of_gt hp_pos_q
+      dsimp only [t_q, X_q]; field_simp [hp_ne]; ring
+    have hmul_le : (20 * p_q) ^ 2 * (2 * θ * t_q * X_q) ≤
+        (20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q)) ^ 2 := by
+      calc (20 * p_q) ^ 2 * (2 * θ * t_q * X_q)
+          ≤ (20 * p_q) ^ 2 * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q) ^ 2 :=
+            mul_le_mul_of_nonneg_left hctrl (sq_nonneg _)
+        _ = (20 * p_q * ((69 / 20 : ℚ) * t_q + max 0 (1 - t_q) - X_q)) ^ 2 :=
+            (mul_pow _ _ 2).symm
+    linarith
+  -- Step 3: Weighted Hodge projection on `I_unr` giving `|I_ram| + |I_0| + θ * |I_exc| ≤ (89/20) * H`!
+  let w : ι → ℚ := fun i =>
+    if isNonExc i then -20
+    else ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) /
+      (inter S R (Finsupp.single (C_i i) 1) : ℚ)
+  have hIunr_inj : Set.InjOn z I_unr := hz_inj.mono (Finset.coe_subset.mpr hIunr_sub)
+  have hIunr_G : ∀ i ∈ I_unr, IsRatLiftGraph S (z i) (C_i i) := fun i hi => hG i (hIunr_sub hi)
+  have hHodge := hodge_perp_comb_nonpos hnoX hnoZ hAA hBB hAB L_div I_unr z C_i hIunr_inj hIunr_G w
+  have hsplit_sum : ∀ f : ι → ℚ, ∑ i ∈ I_unr, f i = ∑ i ∈ I_0, f i + ∑ i ∈ I_exc, f i := fun f =>
+    (Finset.sum_filter_add_sum_filter_not I_unr isNonExc f).symm
+  have hlin_sum : 2 * ∑ i ∈ I_unr, w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) -
+      ∑ i ∈ I_unr, (w i) ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) =
+      (-40 * ∑ i ∈ I_0, (inter S L_div (Finsupp.single (C_i i) 1) : ℚ) -
+        400 * ∑ i ∈ I_0, (inter S R (Finsupp.single (C_i i) 1) : ℚ) +
+        40 * (I_0.card : ℚ) * x) +
+      ∑ i ∈ I_exc, ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) ^ 2 /
+        (inter S R (Finsupp.single (C_i i) 1) : ℚ) := by
+    rw [hsplit_sum (fun i => w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x)),
+      hsplit_sum (fun i => (w i) ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ))]
+    have hI0_1 : ∑ i ∈ I_0, w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) =
+        -20 * ∑ i ∈ I_0, (inter S L_div (Finsupp.single (C_i i) 1) : ℚ) + 20 * (I_0.card : ℚ) * x := by
+      have hterm : ∀ i ∈ I_0, w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) =
+          -20 * (inter S L_div (Finsupp.single (C_i i) 1) : ℚ) + 20 * x := fun i hi => by
+        dsimp only [w]; rw [ite_eq_left (hI0_ne i hi)]; ring
+      rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, ← Finset.mul_sum,
+        Finset.sum_const, nsmul_eq_mul]; ring
+    have hI0_2 : ∑ i ∈ I_0, (w i) ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) =
+        400 * ∑ i ∈ I_0, (inter S R (Finsupp.single (C_i i) 1) : ℚ) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      dsimp only [w]; rw [ite_eq_left (hI0_ne i hi)]; ring
+    have hIexc_comb : 2 * ∑ i ∈ I_exc, w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) -
+        ∑ i ∈ I_exc, (w i) ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) =
+        ∑ i ∈ I_exc, ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) ^ 2 /
+          (inter S R (Finsupp.single (C_i i) 1) : ℚ) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl fun i hi => ?_
+      have hnot : ¬ isNonExc i := (Finset.mem_filter.mp hi).2
+      have hℓ0 : (inter S R (Finsupp.single (C_i i) 1) : ℚ) ≠ 0 := by
+        have := (hexc_term i hi).1; linarith
+      dsimp only [w]; rw [ite_eq_right hnot]; field_simp [hℓ0]; ring
+    linarith
+  have hexc_sum_ge : 40 * θ * (I_exc.card : ℚ) * x ≤
+      ∑ i ∈ I_exc, ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) ^ 2 /
+        (inter S R (Finsupp.single (C_i i) 1) : ℚ) := by
+    calc 40 * θ * (I_exc.card : ℚ) * x = ∑ _ ∈ I_exc, (40 * θ * x) := by simp; ring
+      _ ≤ ∑ i ∈ I_exc, ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) ^ 2 /
+            (inter S R (Finsupp.single (C_i i) 1) : ℚ) :=
+          Finset.sum_le_sum fun i hi => (hexc_term i hi).2
+  have hI0_θ_le : 20 * ((I_0.card : ℚ) + θ * (I_exc.card : ℚ)) ≤ (inter S L_div A : ℚ) := by
+    have h2x_le : 2 * x * (20 * ((I_0.card : ℚ) + θ * (I_exc.card : ℚ)) - (inter S L_div A : ℚ)) ≤ 0 := by
+      have hHodge' : (inter S L_div L_div : ℚ) - 2 * (inter S L_div A : ℚ) * x +
+          (2 * ∑ i ∈ I_unr, w i * ((inter S L_div (Finsupp.single (C_i i) 1) : ℚ) - x) -
+           ∑ i ∈ I_unr, (w i) ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ)) ≤ 0 := by
+        dsimp only [A, B, R, d, x] at hHodge ⊢; linarith
+      rw [hlin_sum] at hHodge'
+      have hcard_mul : 40 * (I_0.card : ℚ) * x + 40 * θ * (I_exc.card : ℚ) * x =
+          2 * x * (20 * ((I_0.card : ℚ) + θ * (I_exc.card : ℚ))) := by ring
+      linarith only [hHodge', hL_quad, hexc_sum_ge, hcard_mul]
+    nlinarith only [h2x_le, hx_pos]
+  have hLA_le_q : (inter S L_div A : ℚ) ≤ 89 * (inter S R A : ℚ) - 20 * (inter S E A : ℚ) := by
+    exact_mod_cast hLA_le
+  have hram_le_q : (I_ram.card : ℚ) ≤ (inter S E A : ℚ) := by exact_mod_cast hram_le
+  have hmiss_q : 2 * (c_missing : ℚ) + (inter S R A : ℚ) ≤ 2 * (a : ℚ) := by exact_mod_cast hmiss
+  have hIunr_card : (I_unr.card : ℚ) = (I_0.card : ℚ) + (I_exc.card : ℚ) := by
+    have h := Finset.card_filter_add_card_filter_not (s := I_unr) (p := isNonExc)
+    exact_mod_cast h.symm
+  have hI_card_q : (I.card : ℚ) = (I_ram.card : ℚ) + (I_0.card : ℚ) + (I_exc.card : ℚ) := by
+    have h1 : (I.card : ℚ) = (I_ram.card : ℚ) + (I_unr.card : ℚ) := by exact_mod_cast hI_card
+    linarith
+  have hstep1 : (I_ram.card : ℚ) + (I_0.card : ℚ) + θ * (I_exc.card : ℚ) ≤
+      (89 / 20 : ℚ) * (inter S R A : ℚ) := by linarith
+  have ha_nn : (0 : ℚ) ≤ (a : ℚ) := Nat.cast_nonneg a
+  have hcm_nn : (0 : ℚ) ≤ (c_missing : ℚ) := Nat.cast_nonneg c_missing
+  have hRA_nn : 0 ≤ (inter S R A : ℚ) := by
+    have hnn : 0 ≤ inter S R A := by
+      rw [inter_comm]
+      conv_rhs => rw [← Finsupp.sum_single R]
+      rw [Finsupp.sum, map_sum]
+      refine Finset.sum_nonneg fun W _ => ?_
+      rw [show Finsupp.single W (R W) = (R W) • Finsupp.single W 1 by
+            rw [Finsupp.smul_single, smul_eq_mul, mul_one],
+        map_zsmul, smul_eq_mul]
+      refine mul_nonneg (div_nonneg_apply (differentDiv_nonneg S) W) ?_
+      dsimp only [A]
+      rw [← poleDiv_X0_eq S]; exact inter_poleDiv_single_nonneg S BranchContactCore7000.Xk_notMem_range W
+    exact_mod_cast hnn
+  -- Step 4: Pure `R` Hodge projection on `I_exc` alone giving `|I_exc| ≤ (4*ξ / (1-2ξ)^2) * H`!
+  have hIexc_le : (I_exc.card : ℚ) ≤ (4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ) := by
+    by_cases hIexc0 : I_exc.card = 0
+    · rw [hIexc0, Nat.cast_zero]; positivity
+    have hN1_pos : (0 : ℚ) < (I_exc.card : ℚ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hIexc0)
+    let N1 : ℚ := (I_exc.card : ℚ)
+    let U1 : ℚ := ∑ i ∈ I_exc, (inter S R (Finsupp.single (C_i i) 1) : ℚ)
+    have hU1_ge : N1 * (p_q / 2) ≤ U1 := by
+      calc N1 * (p_q / 2) = ∑ _ ∈ I_exc, (p_q / 2) := by simp [N1]
+        _ ≤ U1 := Finset.sum_le_sum fun i hi => (hexc_term i hi).1
+    have hU1_pos : (0 : ℚ) < U1 := lt_of_lt_of_le (by positivity) hU1_ge
+    have hU1_ne0 : U1 ≠ 0 := ne_of_gt hU1_pos
+    have hIexc_inj : Set.InjOn z I_exc := hz_inj.mono (Finset.coe_subset.mpr (hIexc_sub.trans hIunr_sub))
+    have hIexc_G : ∀ i ∈ I_exc, IsRatLiftGraph S (z i) (C_i i) := fun i hi => hG i (hIunr_sub (hIexc_sub hi))
+    let w1 : ℚ := (U1 - N1 * x_R) / U1
+    have hH1 := hodge_perp_comb_nonpos hnoX hnoZ hAA hBB hAB R I_exc z C_i hIexc_inj hIexc_G (fun _ => w1)
+    have hsum1 : ∑ i ∈ I_exc, w1 * ((inter S R (Finsupp.single (C_i i) 1) : ℚ) - x_R) = w1 * (U1 - N1 * x_R) := by
+      rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    have hsum2 : ∑ i ∈ I_exc, w1 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) = w1 ^ 2 * U1 := by
+      rw [← Finset.mul_sum]
+    change (inter S R R : ℚ) - 2 * (inter S R A : ℚ) * x_R +
+        2 * ∑ i ∈ I_exc, w1 * ((inter S R (Finsupp.single (C_i i) 1) : ℚ) - x_R) -
+        ∑ i ∈ I_exc, w1 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) ≤ 0 at hH1
+    rw [hsum1, hsum2] at hH1
+    have hcomb : 2 * (w1 * (U1 - N1 * x_R)) - w1 ^ 2 * U1 = (U1 - N1 * x_R) ^ 2 / U1 := by
+      dsimp only [w1]; field_simp [hU1_ne0]; ring
+    have hRR_q : (0 : ℚ) ≤ (inter S R R : ℚ) := by exact_mod_cast hRR_nn
+    have hquad : (U1 - N1 * x_R) ^ 2 ≤ 2 * (inter S R A : ℚ) * x_R * U1 := by
+      have hdiv : (U1 - N1 * x_R) ^ 2 / U1 ≤ 2 * (inter S R A : ℚ) * x_R := by linarith
+      rwa [div_le_iff₀ hU1_pos] at hdiv
+    -- Set `u1 = U1 / (N1 * x_R) ≥ 1 / (2 * ξ) > 1`:
+    let u1 : ℚ := U1 / (N1 * x_R)
+    have hNx_pos : (0 : ℚ) < N1 * x_R := mul_pos hN1_pos hxR_pos
+    have hu1_ge : 1 / (2 * ξ) ≤ u1 := by
+      dsimp only [u1, ξ]
+      rw [div_le_div_iff₀ (by positivity) hNx_pos]
+      have hxR_eq : x_R = ξ * p_q := by dsimp only [ξ]; field_simp [ne_of_gt hp_pos_q]
+      nlinarith
+    have hu1_gt1 : 1 < u1 := by
+      have h1 : (1 : ℚ) < 1 / (2 * ξ) := by rw [lt_div_iff₀ (by positivity)]; linarith
+      exact lt_of_lt_of_le h1 hu1_ge
+    have hu1_pos : (0 : ℚ) < u1 := by linarith
+    have hU1_eq : U1 = N1 * x_R * u1 := by
+      dsimp only [u1]; exact (mul_div_cancel₀ U1 (ne_of_gt hNx_pos)).symm
+    have hN1_u : N1 * (u1 - 1) ^ 2 ≤ 2 * (inter S R A : ℚ) * u1 := by
+      have hNx2 : (0 : ℚ) < N1 * x_R ^ 2 := mul_pos hN1_pos (sq_pos_of_pos hxR_pos)
+      rw [← mul_le_mul_iff_left₀ hNx2]
+      calc (N1 * (u1 - 1) ^ 2) * (N1 * x_R ^ 2) = (U1 - N1 * x_R) ^ 2 := by rw [hU1_eq]; ring
+        _ ≤ 2 * (inter S R A : ℚ) * x_R * U1 := hquad
+        _ = (2 * (inter S R A : ℚ) * u1) * (N1 * x_R ^ 2) := by rw [hU1_eq]; ring
+    have hmon_u : (1 - 2 * ξ) ^ 2 / (2 * ξ) ≤ (u1 - 1) ^ 2 / u1 := by
+      rw [div_le_div_iff₀ (by positivity) hu1_pos]
+      have hid : (u1 - 1) ^ 2 * (2 * ξ) - (1 - 2 * ξ) ^ 2 * u1 =
+          (2 * ξ * u1 - 1) * (u1 - 2 * ξ) := by ring
+      have hf1 : 0 ≤ 2 * ξ * u1 - 1 := by
+        have h := (div_le_iff₀ (by positivity : (0 : ℚ) < 2 * ξ)).mp hu1_ge
+        linarith only [h]
+      have hf2 : 0 ≤ u1 - 2 * ξ := by linarith only [hu1_gt1, hξ_lt_half]
+      have hprod : 0 ≤ (u1 - 1) ^ 2 * (2 * ξ) - (1 - 2 * ξ) ^ 2 * u1 := by
+        rw [hid]; exact mul_nonneg hf1 hf2
+      linarith only [hprod]
+    have hN1_div : N1 * ((1 - 2 * ξ) ^ 2 / (2 * ξ)) ≤ 2 * (inter S R A : ℚ) := by
+      have h1 : N1 * ((u1 - 1) ^ 2 / u1) ≤ 2 * (inter S R A : ℚ) := by
+        rw [← mul_div_assoc, div_le_iff₀ hu1_pos]; exact hN1_u
+      exact le_trans (mul_le_mul_of_nonneg_left hmon_u (le_of_lt hN1_pos)) h1
+    change N1 ≤ (4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ)
+    rw [show (4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ) =
+      (2 * (inter S R A : ℚ)) / ((1 - 2 * ξ) ^ 2 / (2 * ξ)) by
+        have h1 : 1 - 2 * ξ ≠ 0 := ne_of_gt h1m2ξ_pos
+        have h2 : ξ ≠ 0 := ne_of_gt hξ_pos
+        field_simp [h1, h2]; ring,
+      le_div_iff₀ (by positivity)]
+    exact hN1_div
+  -- Step 5: Combine Step 3 and Step 4 via exact cancellation `89/20 + (1 - θ) * (4ξ / (1-2ξ)^2) = 4ξ / (1-2ξ)^2`!
+  by_cases hθ1 : 1 ≤ θ
+  · have hI_le : (I.card : ℚ) ≤ (89 / 20 : ℚ) * (inter S R A : ℚ) := by
+      have h1 : (I_exc.card : ℚ) ≤ θ * (I_exc.card : ℚ) := by
+        simpa using mul_le_mul_of_nonneg_right hθ1 (Nat.cast_nonneg (α := ℚ) I_exc.card)
+      linarith only [hstep1, hI_card_q, h1]
+    have htot : ((I.card + c_missing : ℕ) : ℚ) ≤ (89 / 10 : ℚ) * (a : ℚ) := by
+      rw [Nat.cast_add]
+      linarith only [hI_le, hmiss_q, hRA_nn]
+    exact le_trans htot (mul_le_mul_of_nonneg_right (le_max_left _ _) ha_nn)
+  · push Not at hθ1
+    have h1mθ_nn : 0 ≤ 1 - θ := by linarith only [hθ1]
+    have hmul_exc : (1 - θ) * (I_exc.card : ℚ) ≤
+        (1 - θ) * ((4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ)) :=
+      mul_le_mul_of_nonneg_left hIexc_le h1mθ_nn
+    have hcancel : (89 / 20 : ℚ) + (1 - θ) * (4 * ξ / (1 - 2 * ξ) ^ 2) =
+        4 * ξ / (1 - 2 * ξ) ^ 2 := by
+      dsimp only [θ]
+      have h1 : 1 - 2 * ξ ≠ 0 := ne_of_gt h1m2ξ_pos
+      have h2 : ξ ≠ 0 := ne_of_gt hξ_pos
+      field_simp [h1, h2]; ring
+    have hI_le_ξ : (I.card : ℚ) ≤ (4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ) := by
+      calc (I.card : ℚ) = ((I_ram.card : ℚ) + (I_0.card : ℚ) + θ * (I_exc.card : ℚ)) +
+            (1 - θ) * (I_exc.card : ℚ) := by linarith only [hI_card_q]
+        _ ≤ (89 / 20 : ℚ) * (inter S R A : ℚ) +
+            (1 - θ) * ((4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ)) := add_le_add hstep1 hmul_exc
+        _ = ((89 / 20 : ℚ) + (1 - θ) * (4 * ξ / (1 - 2 * ξ) ^ 2)) * (inter S R A : ℚ) := by ring
+        _ = (4 * ξ / (1 - 2 * ξ) ^ 2) * (inter S R A : ℚ) := by rw [hcancel]
+    have hI_le_M : (I.card : ℚ) ≤ (M_hyb / 2) * (inter S R A : ℚ) := by
+      have h2 : 8 * ξ / (1 - 2 * ξ) ^ 2 = 2 * (4 * ξ / (1 - 2 * ξ) ^ 2) := by ring
+      have hhalf : 4 * ξ / (1 - 2 * ξ) ^ 2 ≤ M_hyb / 2 := by linarith only [hbound_ξ, h2]
+      exact le_trans hI_le_ξ (mul_le_mul_of_nonneg_right hhalf hRA_nn)
+    have htot : ((I.card + c_missing : ℕ) : ℚ) ≤ M_hyb * (a : ℚ) := by
+      rw [Nat.cast_add]
+      have hH_le_2a : (inter S R A : ℚ) ≤ 2 * (a : ℚ) := by linarith only [hmiss_q, hcm_nn]
+      have h1 : (M_hyb / 2 - 1 / 2) * (inter S R A : ℚ) ≤ (M_hyb / 2 - 1 / 2) * (2 * (a : ℚ)) :=
+        mul_le_mul_of_nonneg_left hH_le_2a (by linarith only [hM_ge8])
+      linarith only [hI_le_M, h1, hmiss_q]
+    exact le_trans htot (mul_le_mul_of_nonneg_right (le_max_right _ _) ha_nn)
+
+/-- **Hybrid Case 3 (`(p + 4 * lam) * d < 4 * G` with `4 * lam < p`)**:
+Invokes `case2_rational_elimination_mode1` at the sharp boundary `ε_* = (p - 4 * lam) / (p + 4 * lam)`
+to prove `((I.card + c_missing : ℕ) : ℚ) ≤ (8 * p * (p + 4 * lam) / (p - 4 * lam)^2) * a`! -/
+theorem core_mode1_case3_hybrid {S : SmoothProjSurface C K}
+    (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
+    (hnef : ∀ W : S.toProjModel.PrimeDiv, 0 ≤ inter S (differentDiv S) (Finsupp.single W 1))
+    (hAA : inter S (poleDivX S) (poleDivX S) = 0)
+    (hBB : inter S (poleDivZ S) (poleDivZ S) = 0)
+    (hAB : 0 < inter S (poleDivX S) (poleDivZ S))
+    (hG_pos : 0 < inter S (differentDiv S) (poleDivZ S))
+    (hp_pos : 0 < ringChar C)
+    (S_fin : Finset K) (hne : S_fin.Nonempty) (h0 : ∀ m ∈ S_fin, m ≠ 0)
+    (a b_0 : ℕ)
+    (hDA : inter S (mobileDiv S S_fin hne) (poleDivX S) ≤ (a : ℤ))
+    (hDB : inter S (mobileDiv S S_fin hne) (poleDivZ S) = (b_0 : ℤ))
+    (hG_le : inter S (differentDiv S) (poleDivZ S) ≤ 2 * (b_0 : ℤ))
+    (lam : ℕ) (h4lam : 4 * lam < ringChar C)
+    (hlarge : ((ringChar C : ℤ) + 4 * (lam : ℤ)) * inter S (poleDivX S) (poleDivZ S) <
+      4 * inter S (differentDiv S) (poleDivZ S))
+    {ι : Type*} (I : Finset ι) (z : ι → C) (C_i : ι → S.toProjModel.PrimeDiv)
+    (hz_inj : Set.InjOn z I)
+    (hG : ∀ i ∈ I, IsRatLiftGraph S (z i) (C_i i))
+    (hpoly : ∀ i ∈ I, ∃ g : C[X],
+      (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i i).1, IsLocalRing.residue (C_i i).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
+      (∀ m ∈ S_fin, ∃ (q : C[X]) (hmC : m ∈ (C_i i).1) (hXC : Xk C K ∈ (C_i i).1),
+        q.natDegree ≤ lam ∧
+        IsLocalRing.residue (C_i i).1 ⟨m, hmC⟩ =
+          Polynomial.aeval (IsLocalRing.residue (C_i i).1 ⟨Xk C K, hXC⟩) (g * q)))
+    (c_missing : ℕ)
+    (hmiss : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
+    let p_q : ℚ := (ringChar C : ℚ)
+    ((I.card + c_missing : ℕ) : ℚ) ≤
+      (8 * p_q * (p_q + 4 * (lam : ℚ)) / (p_q - 4 * (lam : ℚ)) ^ 2) * (a : ℚ) := by
+  dsimp only
+  let p_q : ℚ := (ringChar C : ℚ)
+  let lam_q : ℚ := (lam : ℚ)
+  have hp_pos_q : (0 : ℚ) < p_q := Nat.cast_pos.mpr hp_pos
+  have hlam_nn : (0 : ℚ) ≤ lam_q := Nat.cast_nonneg lam
+  have h4lam_q : 4 * lam_q < p_q := by dsimp only [lam_q, p_q]; exact_mod_cast h4lam
+  have hden_pos : (0 : ℚ) < p_q - 4 * lam_q := by linarith
+  have hsum_pos : (0 : ℚ) < p_q + 4 * lam_q := by linarith
+  let ε : ℚ := (p_q - 4 * lam_q) / (p_q + 4 * lam_q)
+  have hε_pos : (0 : ℚ) < ε := div_pos hden_pos hsum_pos
+  have hε_le_one : ε ≤ 1 := by
+    dsimp only [ε]; rw [div_le_one hsum_pos]; linarith
+  have hconst_eq : 4 * (1 + ε) / ε ^ 2 = 8 * p_q * (p_q + 4 * lam_q) / (p_q - 4 * lam_q) ^ 2 := by
+    dsimp only [ε]
+    have h1 : p_q - 4 * lam_q ≠ 0 := ne_of_gt hden_pos
+    have h2 : p_q + 4 * lam_q ≠ 0 := ne_of_gt hsum_pos
+    field_simp [h1, h2]; ring
+  rw [← hconst_eq]
+  have ha_nn : (0 : ℚ) ≤ (a : ℚ) := Nat.cast_nonneg a
+  have hcm_nn : (0 : ℚ) ≤ (c_missing : ℚ) := Nat.cast_nonneg c_missing
+  have hRA_nn : 0 ≤ inter S (differentDiv S) (poleDivX S) := by
+    rw [inter_comm]
+    conv_rhs => rw [← Finsupp.sum_single (differentDiv S)]
+    rw [Finsupp.sum, map_sum]
+    refine Finset.sum_nonneg fun W _ => ?_
+    rw [show Finsupp.single W (differentDiv S W) = (differentDiv S W) • Finsupp.single W 1 by
+          rw [Finsupp.smul_single, smul_eq_mul, mul_one],
+      map_zsmul, smul_eq_mul]
+    refine mul_nonneg (div_nonneg_apply (differentDiv_nonneg S) W) ?_
+    rw [← poleDiv_X0_eq S]; exact inter_poleDiv_single_nonneg S BranchContactCore7000.Xk_notMem_range W
+  have hRA_nn_q : (0 : ℚ) ≤ (inter S (differentDiv S) (poleDivX S) : ℚ) := by exact_mod_cast hRA_nn
+  have hmiss_q : 2 * (c_missing : ℚ) + (inter S (differentDiv S) (poleDivX S) : ℚ) ≤ 2 * (a : ℚ) := by
+    exact_mod_cast hmiss
+  by_cases hI0 : I.card = 0
+  · push_cast; rw [hI0, Nat.cast_zero, zero_add]
+    have hcm_le_a : (c_missing : ℚ) ≤ (a : ℚ) := by linarith
+    have h1_le : (1 : ℚ) ≤ 4 * (1 + ε) / ε ^ 2 := by
+      rw [le_div_iff₀ (sq_pos_of_pos hε_pos)]; nlinarith
+    calc (c_missing : ℚ) ≤ 1 * (a : ℚ) := by linarith
+      _ ≤ (4 * (1 + ε) / ε ^ 2) * (a : ℚ) := mul_le_mul_of_nonneg_right h1_le ha_nn
+  have hN_pos : (0 : ℚ) < (I.card : ℚ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hI0)
+  let A := poleDivX S
+  let B := poleDivZ S
+  let R := differentDiv S
+  let D_S := mobileDiv S S_fin hne
+  let d : ℚ := (inter S A B : ℚ)
+  have hd_pos : (0 : ℚ) < d := Int.cast_pos.mpr hAB
+  let N : ℚ := (I.card : ℚ)
+  let x : ℚ := (inter S R B : ℚ) / d
+  let y : ℚ := (b_0 : ℚ) / d
+  have hx_gt : (p_q + 4 * lam_q) / 4 < x := by
+    dsimp only [x]
+    rw [div_lt_div_iff₀ (by norm_num) hd_pos]
+    have hlt : (p_q + 4 * lam_q) * d < 4 * (inter S R B : ℚ) := by
+      dsimp only [p_q, lam_q, d, A, B, R]
+      exact_mod_cast hlarge
+    linarith
+  have hx_pos : (0 : ℚ) < x := lt_trans (by positivity) hx_gt
+  have h2y_ge_x : x ≤ 2 * y := by
+    dsimp only [x, y]
+    rw [show 2 * ((b_0 : ℚ) / d) = (2 * (b_0 : ℚ)) / d by ring]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hG_le) (le_of_lt hd_pos)
+  have hy_gt : (p_q + 4 * lam_q) / 8 < y := by linarith
+  have hy_pos : (0 : ℚ) < y := lt_trans (by positivity) hy_gt
+  have hlam_lt : lam_q ≤ (1 - ε) * y := by
+    have h1mε : 1 - ε = 8 * lam_q / (p_q + 4 * lam_q) := by
+      dsimp only [ε]; field_simp [ne_of_gt hsum_pos]; ring
+    rw [h1mε]
+    have hprod : (8 * lam_q / (p_q + 4 * lam_q)) * ((p_q + 4 * lam_q) / 8) = lam_q := by
+      field_simp [ne_of_gt hsum_pos]
+    have hnn : 0 ≤ 8 * lam_q / (p_q + 4 * lam_q) := by positivity
+    nlinarith
+  have hℓ_pos : ∀ i ∈ I, (1 : ℚ) ≤ (inter S R (Finsupp.single (C_i i) 1) : ℚ) := fun i hi => by
+    have hpos : (1 : ℤ) ≤ inter S R (Finsupp.single (C_i i) 1) :=
+      ratLiftGraph_ell_pos_of_G_pos hnoX hnoZ hAA hBB (TameJung7000.inter_poleDivX_poleDivZ S hnoX)
+        hnef hG_pos (hG i hi)
+    exact_mod_cast hpos
+  let U : ℚ := ∑ i ∈ I, (inter S R (Finsupp.single (C_i i) 1) : ℚ)
+  have hU_ge_N : N ≤ U := by
+    calc N = ∑ _ ∈ I, (1 : ℚ) := by simp [N]
+      _ ≤ U := Finset.sum_le_sum hℓ_pos
+  have hU_pos : (0 : ℚ) < U := lt_of_lt_of_le hN_pos hU_ge_N
+  have hU_ne0 : U ≠ 0 := ne_of_gt hU_pos
+  obtain ⟨B_0_nat, hB0_le_DS2, hsum_DS_le⟩ :=
+    resolve_basepoints_mobile_system_scaled hnoX hnoZ S_fin hne h0 I z C_i hz_inj hG lam hpoly
+  let B0 : ℚ := (B_0_nat : ℚ)
+  have hB0_nn : (0 : ℚ) ≤ B0 := Nat.cast_nonneg B_0_nat
+  have hB0_le_DS2_q : B0 ≤ (inter S D_S D_S : ℚ) := by
+    dsimp only [B0, D_S]; exact_mod_cast hB0_le_DS2
+  have hDA_q : (inter S D_S A : ℚ) ≤ (a : ℚ) := by exact_mod_cast hDA
+  have hDS2_le_2ay : (inter S D_S D_S : ℚ) ≤ 2 * (a : ℚ) * y := by
+    have h := P2CechHodge7000.inter_self_le_two_mul_AB_div S A B D_S hAA hBB hAB
+    rw [hDB] at h
+    dsimp only [y, d]
+    have h2 : 2 * (inter S D_S A : ℚ) * ((b_0 : ℚ) / (inter S A B : ℚ)) ≤
+        2 * (a : ℚ) * ((b_0 : ℚ) / (inter S A B : ℚ)) :=
+      mul_le_mul_of_nonneg_right (by linarith) (div_nonneg (Nat.cast_nonneg b_0) (le_of_lt hd_pos))
+    have hcast : (inter S D_S D_S : ℚ) ≤ 2 * (inter S D_S A : ℚ) * ((b_0 : ℚ) / (inter S A B : ℚ)) := by
+      push_cast at h ⊢; rw [← mul_div_assoc]; exact h
+    exact le_trans hcast h2
+  have hB0_le_2ay : B0 ≤ 2 * (a : ℚ) * y := le_trans hB0_le_DS2_q hDS2_le_2ay
+  have hRR_nn : (0 : ℚ) ≤ (inter S R R : ℚ) := by
+    exact_mod_cast (horiz_different_self_inter_bounds hnef).1
+  have hHodge1 : (U - N * x) ^ 2 ≤ 2 * (inter S R A : ℚ) * x * U := by
+    let w1 : ℚ := (U - N * x) / U
+    have hH := hodge_perp_comb_nonpos hnoX hnoZ hAA hBB hAB R I z C_i hz_inj hG (fun _ => w1)
+    have hsum1 : ∑ i ∈ I, w1 * ((inter S R (Finsupp.single (C_i i) 1) : ℚ) - x) = w1 * (U - N * x) := by
+      rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    have hsum2 : ∑ i ∈ I, w1 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) = w1 ^ 2 * U := by
+      rw [← Finset.mul_sum]
+    change (inter S R R : ℚ) - 2 * (inter S R A : ℚ) * x +
+        2 * ∑ i ∈ I, w1 * ((inter S R (Finsupp.single (C_i i) 1) : ℚ) - x) -
+        ∑ i ∈ I, w1 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) ≤ 0 at hH
+    rw [hsum1, hsum2] at hH
+    have hcomb : 2 * (w1 * (U - N * x)) - w1 ^ 2 * U = (U - N * x) ^ 2 / U := by
+      dsimp only [w1]; field_simp [hU_ne0]; ring
+    have hdiv_le : (U - N * x) ^ 2 / U ≤ 2 * (inter S R A : ℚ) * x := by linarith
+    rwa [div_le_iff₀ hU_pos] at hdiv_le
+  let S_DC : ℚ := ∑ i ∈ I, (inter S D_S (Finsupp.single (C_i i) 1) : ℚ)
+  have hHodge2 : (N * y - S_DC) ^ 2 ≤ (2 * (a : ℚ) * y - B0) * U := by
+    let w2 : ℚ := (S_DC - N * y) / U
+    have hH := hodge_perp_comb_nonpos hnoX hnoZ hAA hBB hAB D_S I z C_i hz_inj hG (fun _ => w2)
+    have hDB_q : (inter S D_S B : ℚ) / d = y := by rw [hDB]; rfl
+    have hsum1 : ∑ i ∈ I, w2 * ((inter S D_S (Finsupp.single (C_i i) 1) : ℚ) - y) = w2 * (S_DC - N * y) := by
+      rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+    have hsum2 : ∑ i ∈ I, w2 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) = w2 ^ 2 * U := by
+      rw [← Finset.mul_sum]
+    change (inter S D_S D_S : ℚ) - 2 * (inter S D_S A : ℚ) * ((inter S D_S B : ℚ) / d) +
+        2 * ∑ i ∈ I, w2 * ((inter S D_S (Finsupp.single (C_i i) 1) : ℚ) - (inter S D_S B : ℚ) / d) -
+        ∑ i ∈ I, w2 ^ 2 * (inter S R (Finsupp.single (C_i i) 1) : ℚ) ≤ 0 at hH
+    rw [hDB_q, hsum1, hsum2] at hH
+    have hcomb : 2 * (w2 * (S_DC - N * y)) - w2 ^ 2 * U = (N * y - S_DC) ^ 2 / U := by
+      dsimp only [w2]; field_simp [hU_ne0]; ring
+    have h2DA_le : 2 * (inter S D_S A : ℚ) * y ≤ 2 * (a : ℚ) * y :=
+      mul_le_mul_of_nonneg_right (by linarith) (le_of_lt hy_pos)
+    have hdiv_le : (N * y - S_DC) ^ 2 / U ≤ 2 * (a : ℚ) * y - B0 := by linarith
+    rwa [div_le_iff₀ hU_pos] at hdiv_le
+  have hS_DC_le : S_DC ≤ N * lam_q + B0 := by
+    dsimp only [S_DC, N, B0, D_S, lam_q]
+    have hcast : ((∑ i ∈ I, inter S (mobileDiv S S_fin hne) (Finsupp.single (C_i i) 1) : ℤ) : ℚ) ≤
+        (((I.card : ℤ) * (lam : ℤ) + (B_0_nat : ℤ) : ℤ) : ℚ) := Int.cast_le.mpr hsum_DS_le
+    push_cast at hcast; exact hcast
+  push_cast
+  exact case2_rational_elimination_mode1 N (a : ℚ) (inter S R A : ℚ) (c_missing : ℚ) x y ε U B0 S_DC lam_q
+    hN_pos ha_nn hRA_nn_q hcm_nn hmiss_q hx_pos hy_pos h2y_ge_x hε_pos hε_le_one hU_pos
+    hB0_nn hB0_le_2ay hlam_lt hS_DC_le hHodge1 hHodge2
+
+/-- **Unified Hybrid Mode 1 Surface Counting Bound (`core_mode1_surface_bound_hybrid`)**:
+Strictly dominates `core_mode1_surface_bound` for every `lam > 0` and extends the validity domain
+from `1000 * lam < 129 * p` to `4 * lam < p` using pure-`ℚ` Hodge algebra (zero `Real.sqrt`)! -/
+theorem core_mode1_surface_bound_hybrid {S : SmoothProjSurface C K}
+    (hnoX : NoBasePt S (Xk C K)) (hnoZ : NoBasePt S (zk C K))
+    (htame : ringChar C = 0 ∨ Module.finrank (K0Field C) K < ringChar C)
+    (hnef : ∀ W : S.toProjModel.PrimeDiv, 0 ≤ inter S (differentDiv S) (Finsupp.single W 1))
+    (hAA : inter S (poleDivX S) (poleDivX S) = 0)
+    (hBB : inter S (poleDivZ S) (poleDivZ S) = 0)
+    (hAB : 0 < inter S (poleDivX S) (poleDivZ S))
+    (hG_pos : 0 < inter S (differentDiv S) (poleDivZ S))
+    (hp_pos : 0 < ringChar C)
+    (S_fin : Finset K) (hne : S_fin.Nonempty) (h0 : ∀ m ∈ S_fin, m ≠ 0)
+    (a b_0 : ℕ)
+    (hDA : inter S (mobileDiv S S_fin hne) (poleDivX S) ≤ (a : ℤ))
+    (hDB : inter S (mobileDiv S S_fin hne) (poleDivZ S) = (b_0 : ℤ))
+    (hG_le : inter S (differentDiv S) (poleDivZ S) ≤ 2 * (b_0 : ℤ))
+    (lam : ℕ) (h4lam : 4 * lam < ringChar C)
+    {ι : Type*} (I : Finset ι) (z : ι → C) (C_i : ι → S.toProjModel.PrimeDiv)
+    (hz_inj : Set.InjOn z I)
+    (hG : ∀ i ∈ I, IsRatLiftGraph S (z i) (C_i i))
+    (hpoly : ∀ i ∈ I, ∃ g : C[X],
+      (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i i).1, IsLocalRing.residue (C_i i).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
+      (∀ m ∈ S_fin, ∃ (q : C[X]) (hmC : m ∈ (C_i i).1) (hXC : Xk C K ∈ (C_i i).1),
+        q.natDegree ≤ lam ∧
+        IsLocalRing.residue (C_i i).1 ⟨m, hmC⟩ =
+          Polynomial.aeval (IsLocalRing.residue (C_i i).1 ⟨Xk C K, hXC⟩) (g * q)))
+    (c_missing : ℕ)
+    (hmiss : 2 * (c_missing : ℤ) + inter S (differentDiv S) (poleDivX S) ≤ 2 * (a : ℤ)) :
+    let p_q : ℚ := (ringChar C : ℚ)
+    ((I.card + c_missing : ℕ) : ℚ) ≤
+      max (89 / 10 : ℚ) (8 * p_q * (p_q + 4 * (lam : ℚ)) / (p_q - 4 * (lam : ℚ)) ^ 2) * (a : ℚ) := by
+  dsimp only
+  have ha_nn : (0 : ℚ) ≤ (a : ℚ) := Nat.cast_nonneg a
+  by_cases hmid : 4 * inter S (differentDiv S) (poleDivZ S) ≤
+      ((ringChar C : ℤ) + 4 * (lam : ℤ)) * inter S (poleDivX S) (poleDivZ S)
+  · exact core_mode1_mid_bridge hnoX hnoZ htame hnef hAA hBB hAB hG_pos hp_pos lam h4lam hmid
+      I z C_i hz_inj hG a c_missing hmiss
+  · push Not at hmid
+    have h3 := core_mode1_case3_hybrid hnoX hnoZ hnef hAA hBB hAB hG_pos hp_pos S_fin hne h0
+      a b_0 hDA hDB hG_le lam h4lam hmid I z C_i hz_inj hG hpoly c_missing hmiss
+    exact le_trans h3 (mul_le_mul_of_nonneg_right (le_max_right _ _) ha_nn)
+
+end HybridBridge7050
+
 end
 
 end CoreMode1Hodge7014

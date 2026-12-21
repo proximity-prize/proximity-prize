@@ -55,11 +55,19 @@ structure Estimates (σ : Share) (R : Pricing) (A : Finset K) (J : Marks) : Prop
       (∀ i < R.depth, i ≠ 0 → hasseZ4 i p = 0)) →
       (∀ γ ∈ B, ∀ i < R.depth, hasseZ4 i q ∈ J γ) →
       σ.total B ≤ fee (R.moving Q) (exactClass4 p)
+  paired2 : ∀ {p q : Poly4} {Q y : Class4}, Irreducible p → ¬p ∣ q →
+    Chamber4 Q.1 → Chamber4 y.1 → leClass4 (exactClass4 p) Q → leClass4 y Q →
+    HasCap4 q y → Q.2 < p7000 →
+    R.guards Q Q = true → extraGuards R.k Q = true →
+    ∀ B ⊆ A, ((∀ γ ∈ B, ∀ i < R.depth, hasseZ4 i p ∈ J γ) ∧
+      (∀ i < R.depth, i ≠ 0 → hasseZ4 i p = 0)) →
+      (∀ γ ∈ B, ∀ i < R.depth, hasseZ4 i q ∈ J γ) →
+      σ.total B ≤ fee (R.moving2 Q y) (exactClass4 p)
 
 variable {σ : Share}
 
-theorem estimates {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4143)
+theorem estimates {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 4164)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     (h22J : IsolatedJet22JSpec7014)
@@ -74,7 +82,7 @@ theorem estimates {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
     (hv1 : Offer M F A σ R.off R.fl R.B0 R.g0 R.C1) :
     Estimates σ R A (fun γ => pointKer4 (jetPoint M F γ)) := by
   classical
-  refine ⟨hd,hC0,hC1,fun _ => RingHom.ker_isPrime _,?_,?_,?_⟩
+  refine ⟨hd,hC0,hC1,fun _ => RingHom.ker_isPrime _,?_,?_,?_,?_⟩
   · intro p q yCap xCap y hp hn hX hY hy hpx hq hqy hg B hb hvp hvq
     exact cascade_pair_bound_Q M F hlo hhi Dpole hres h22J hk (chamber4_exactClass4 p) hy hX hY
       hpx hqy hp hn (hasCap4_exactClass4 p) hq hC0 hC1 hne0 hprim0 hdeg0 hcap0
@@ -140,6 +148,42 @@ theorem estimates {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
       R.pair Q (exactClass4 p) Q at hbound
     have htotal := hbound.trans (depth_moving hd hC0 hC1 hg hQ
       (chamber4_exactClass4 p) hQ (leClass4_refl _))
+    apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr hd : (0:ℚ) < R.depth)
+    refine le_trans (le_of_eq ?_) htotal
+    change (R.depth : ℚ) * (∑ γ ∈ B, σ γ) = _
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun γ hγ => by rw [hw γ hγ, mul_comm]
+
+  · intro p q Q y hp hn hQ hy hle hyle hcap hlt hg he B hb hvp hvq
+    let D := fun i : ℕ => hasseZ4 i q
+    let J := fun γ : K => pointKer4 (jetPoint M F γ)
+    have hzero : ∀ i < R.depth, hasseZ4 i p = 0 ∨ ∀ S : Ideal Poly4,
+        (Ideal.span {p,q}).IsMinimalPrime S → hasseZ4 i p ∈ S := by
+      intro i hi
+      by_cases h : i = 0
+      · subst i
+        exact Or.inr fun S hS => by rw [hasseZ4_zero]; exact hS.le (Ideal.subset_span (by simp))
+      · exact Or.inl (hvp.2 i hi h)
+    have hcapQ : HasCap4 q Q := hasCap4_mono hyle hcap
+    have hbound := weighted_pair_bound M F hlo hhi Dpole hres h22J hk
+      (chamber4_exactClass4 p) hy hQ hQ hle hyle hp hn
+      (hasCap4_exactClass4 p) hcap hC0 hC1 hne0 hprim0 hdeg0 hcap0 hg (hb.trans hA)
+      (fun γ hγ => RingHom.mem_ker.mp (by have hz := hvp.1 γ hγ 0 hd; rw [hasseZ4_zero] at hz; exact hz))
+      (fun γ hγ => RingHom.mem_ker.mp (by have hz := hvq γ hγ 0 hd; rw [hasseZ4_zero] at hz; exact hz))
+      (fun γ hγ => hv0 γ (hb hγ)) (hv1.subset hb)
+      (D := D) (g := R.depth) hd (hasseZ4_zero q)
+      (fun i _ => hasCap4_mono (c1 := (Q.1,Q.2-i)) ⟨leCap4_refl _,Nat.sub_le _ _⟩
+        (hasCap4_hasseZ4 i hcapQ)) (fun _ => ⟨rfl,he⟩)
+      (fun S hm hs => length_two hs hm (hle.2.trans_lt hlt)
+        ((leClass4_exactClass4_of_hasCap4 hcapQ).2.trans_lt hlt) _
+        (fun i hi => (hzero i (hi.trans_le (weight_le _ _ _))).elim
+          (fun h => by rw [h]; exact S.zero_mem) (fun h => h S hm))
+        (fun i hi => weight_spec _ _ _ i hi))
+    have hw : ∀ γ ∈ B, weight D R.depth (J γ) = R.depth := fun γ hγ =>
+      le_antisymm (weight_le _ _ _) (le_weight le_rfl (hvq γ hγ))
+    change (∑ γ ∈ B, σ γ * (weight D R.depth (J γ) : ℚ)) ≤
+      R.pair Q (exactClass4 p) y at hbound
+    have htotal := hbound.trans (depth_moving2 hd Q (exactClass4 p) y)
     apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr hd : (0:ℚ) < R.depth)
     refine le_trans (le_of_eq ?_) htotal
     change (R.depth : ℚ) * (∑ γ ∈ B, σ γ) = _

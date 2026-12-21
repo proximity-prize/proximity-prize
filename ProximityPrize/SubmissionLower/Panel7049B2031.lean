@@ -15,12 +15,12 @@ open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 open Appendix Lift
 namespace Bank2031
-private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 35 7 2 1 1600000000000000 := by decide +kernel
-private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 35 8 3 1 2500000000000000 := by decide +kernel
+private theorem sharp1 : Sharp (fitWindow W0 0 0 5) 36 7 2 1 1295000000000000 := by decide +kernel
+private theorem sharp2 : Sharp (fitWindow W0 0 0 5) 36 8 3 1 2259000000000000 := by decide +kernel
 theorem panel : Panel W0 := by
   refine ⟨Route0.paid,?_⟩
   intro h
-  refine ⟨5,35,33180000000000000,by decide +kernel,?_,?_⟩
+  refine ⟨5,36,34775000000000000,by decide +kernel,?_,?_⟩
   · apply all_difficult
     · exact fun he => False.elim ((by decide : ¬edge 1 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 2 2 1 < W0.hi) he)
@@ -35,7 +35,8 @@ theorem panel : Panel W0 := by
     · exact fun he => False.elim ((by decide : ¬edge 8 2 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 5 3 1 < W0.hi) he)
     · exact fun he => False.elim ((by decide : ¬edge 6 3 1 < W0.hi) he)
-    · exact fun he => False.elim ((by decide : ¬edge 7 3 1 < W0.hi) he)
+    · intro _
+      exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band2151_8_3 Route2.paid
     · intro _
       exact permit_of (v := Route2.v) (by unfold leClass4 leCap4; decide +kernel) sharp2 band2151_8_3 Route2.paid
     · exact fun he => False.elim ((by decide : ¬edge 9 3 1 < W0.hi) he)

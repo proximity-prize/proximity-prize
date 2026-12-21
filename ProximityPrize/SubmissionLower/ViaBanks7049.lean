@@ -26,7 +26,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -55,7 +55,7 @@ private lemma specFrob_C_mul (S : Poly4) (H : Poly5) :
     specFrob (Polynomial.C S * H) = S * specFrob H := by
   rw [map_mul]; congr 1; simp [specFrob]
 
-private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 35289 u del) {Γ : Finset K}
+private lemma stripped_hasse_vanishing {u del} (M : P1.ModelAt 35309 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {H : Source2} {S_stat : Poly4} {H' : Poly5} {g : ℕ}
     (hSZ : IsZFree S_stat) (hfac : sourceToPoly5 H = Polynomial.C S_stat * H')
     (hzero : ∀ γ ∈ Γ, ∀ r0 ≤ g, ∀ r1 ≤ g,
@@ -81,7 +81,7 @@ private lemma separate {a b c : Cap4} (h : leCap4 (addCap4 a b) c) :
 open Appendix
 theorem static_origin {P : Poly4} {H : Poly5}
     (banks : MiddleBanksData M F W) (ok : Admissible W)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hfac : sourceToPoly5 banks.H0 = Polynomial.C P * H) :
     Origin Γ (kernels M F) (b7000 + W.hi) (smallCost (b7000 + W.hi) (rowClass4 W.h0)) P := by
   have hn : ∃ j, (sourceToPoly5 banks.H0).coeff j ≠ 0 := by
@@ -102,9 +102,9 @@ theorem static_origin {P : Poly4} {H : Poly5}
 
 theorem via_banks
     (banks : MiddleBanksData M F W) (ok : Admissible W)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (jet : IsolatedJet22JSpec7014) (cover : Books) (ef : Early) (lt₀ : Later) (tab : Panel W) :
-    Γ.card ≤ 271633000000000000 := by
+    Γ.card ≤ 271328000000000000 := by
   have hk2 : 2 ≤ b7000 + M.overhead.toNat := by unfold b7000; omega
   obtain ⟨P,H,hp,hz,hN,hfac,hprime,hcap,hdeg,hrow,_⟩ :=
     stripStaticContent5 hk2 banks.H0_ne banks.H0_amb
@@ -128,7 +128,7 @@ theorem via_banks
   have ranges := obtain_ranges ef M F hlo hhi W banks.hhi ok.1
     banks.P1 banks.P1_ne banks.P1_amb hA hn hc census
   exact conclude hlo hhi banks.hlo banks.hhi hp hz3 hd (static_origin banks ok hlo hhi hfac)
-    (A:=A) rfl src src1 base census answers ef lt₀ ranges tab
+    (A:=A) rfl src src1 base census answers ef lt₀ ranges ok.2.2.2.2.2.2 tab
 
 end
 end Koala7049

@@ -29,9 +29,9 @@ def roof (d r u a : ℕ) : Class4 := ((d,r,u,r),a)
 
 /-- A degree interval for one irreducible factor. -/
 def Slab (lo hi d r u a b k : ℕ) : Prop :=
-  ∀ {w del} {M : P1.ModelAt 35289 w del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+  ∀ {w del} {M : P1.ModelAt 35309 w del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
     {p : Poly4} {Δ : Finset K},
-    391 ≤ M.overhead → M.overhead ≤ 3509 → lo ≤ M.overhead.toNat → M.overhead.toNat ≤ hi →
+    391 ≤ M.overhead → M.overhead ≤ 3516 → lo ≤ M.overhead.toNat → M.overhead.toNat ≤ hi →
     Irreducible p → HasCap4 p (roof d r u b) → 0 < p.degreeOf 2 → 0 < p.degreeOf 3 →
     a ≤ p.degreeOf 3 → Δ ⊆ Γ → (∀ γ ∈ Δ, Regular p (jetPoint M F γ)) → Δ.card ≤ k
 

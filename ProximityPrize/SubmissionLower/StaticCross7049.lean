@@ -31,6 +31,14 @@ variable {A B : Finset K} {p q P : Poly4} {J : Marks} {a : Lot}
 def AllOrders (σ : Share) (R : Pricing) (A : Finset K) (J : Marks) : Prop :=
   ∀ d, 1 ≤ d → Estimates σ {R with depth := d} A J
 
+lemma AllOrders.restrict (e : AllOrders σ R A J) (hb : B ⊆ A) : AllOrders σ R B J := fun d hd =>
+  let h := e d hd
+  ⟨h.depth_pos, h.c0, h.c1, h.prime,
+    fun hp hn hX hY hy hpx hq hqy hg T ht => h.ordinary hp hn hX hY hy hpx hq hqy hg T (ht.trans hb),
+    fun hp hpos hlt hQ hle hg he T ht => h.diagonal hp hpos hlt hQ hle hg he T (ht.trans hb),
+    fun hp hn hQ hle hcap hlt hg he T ht => h.paired hp hn hQ hle hcap hlt hg he T (ht.trans hb),
+    fun hp hn hQ hy hle hyle hcap hlt hg he T ht => h.paired2 hp hn hQ hy hle hyle hcap hlt hg he T (ht.trans hb)⟩
+
 def Available (A : Finset K) (J : Marks) (xs : List Lot) : Prop :=
   ∀ a ∈ xs, ∃ q, Covers A J a q
 
@@ -42,6 +50,9 @@ instance (R : Pricing) (x : Class4) : Decidable (SelfOK R x) := by
 
 def moving (R : Pricing) (x : Class4) (m : ℕ) : Rate :=
   {R with depth := m}.moving x
+
+def moving2 (R : Pricing) (x y : Class4) (m : ℕ) : Rate :=
+  {R with depth := m}.moving2 x y
 
 def crossFee (R : Pricing) (x : Class4) : List Lot → Rate
   | [] => R.static x
@@ -78,6 +89,22 @@ lemma paired_price (e : AllOrders σ R A J) (hp : Irreducible p)
     σ.bill (locus A J p) ≤ fee (moving R x a.num) (exactClass4 p) := by
   apply σ.bill_le.mpr
   refine (e a.num (Nat.succ_pos _)).paired hp hn ok.1 hx (hasCap4_mono hy h.cap)
+    ok.2.1 ok.2.2.1 ok.2.2.2 _ (Finset.filter_subset _ _) ⟨?_,fun i _ => static_hasse hz i⟩ ?_
+  · intro γ hγ i _
+    by_cases hi : i = 0
+    · rw [hi,hasseZ4_zero]
+      exact (Finset.mem_filter.mp hγ).2
+    · rw [static_hasse hz i hi]
+      exact (J γ).zero_mem
+  · intro γ hγ i hi
+    exact h.van γ (Finset.mem_filter.mp hγ).1 i (Nat.le_of_lt_succ hi)
+
+lemma paired_price2 (e : AllOrders σ R A J) (hp : Irreducible p)
+    (hz : (exactClass4 p).2 = 0) (hx : leClass4 (exactClass4 p) x) (ok : SelfOK R x)
+    (h : Covers A J a q) (hch : Chamber4 a.cap.1) (hy : leClass4 a.cap x) (hn : ¬ p ∣ q) :
+    σ.bill (locus A J p) ≤ fee (moving2 R x a.cap a.num) (exactClass4 p) := by
+  apply σ.bill_le.mpr
+  refine (e a.num (Nat.succ_pos _)).paired2 hp hn ok.1 hch hx hy h.cap
     ok.2.1 ok.2.2.1 ok.2.2.2 _ (Finset.filter_subset _ _) ⟨?_,fun i _ => static_hasse hz i⟩ ?_
   · intro γ hγ i _
     by_cases hi : i = 0

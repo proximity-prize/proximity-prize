@@ -26,7 +26,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -72,7 +72,7 @@ lemma reduce_cap {P : Poly4} {H : Poly5} {z : BankRow} {d w : ℕ}
 
 theorem make_supply {H : Poly5}
     (banks : MiddleBanksData M F W) (ok : Admissible W)
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (h22J : IsolatedJet22JSpec7014) (hA : A ⊆ Γ)
     (hN : H ≠ 0)
     (hprime : ∀ p : Koala7000.FloorBeforeFrob.Poly3, Irreducible p →

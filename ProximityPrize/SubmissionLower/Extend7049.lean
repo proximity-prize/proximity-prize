@@ -41,7 +41,7 @@ def Stamp (n d r h : Nat) (q : Ceiling) : Prop :=
 
 variable {d r h : ℕ}
 
-theorem checkedTo {n : Nat} (hn : n ≤ 3509) {m : ℕ} {cap : Ceiling} (hl : 391 ≤ m) (hu : m ≤ n) (count : ℕ)
+theorem checkedTo {n : Nat} (hn : n ≤ 3516) {m : ℕ} {cap : Ceiling} (hl : 391 ≤ m) (hu : m ≤ n) (count : ℕ)
     (book : ℕ → Ticket d r h) (ivs : List AQInterval)
     (hv : VerifyTo n d r h cap count book ivs = true) : Quote true m d r h cap := by
   apply quote_book (book := fun i => (book i).bank) (count := count) (ivs := ivs)
@@ -55,7 +55,7 @@ theorem checkedTo {n : Nat} (hn : n ≤ 3509) {m : ℕ} {cap : Ceiling} (hl : 39
   simp
 
 lemma Stamp.quote {n m : ℕ} {cap : Ceiling} (t : Stamp n d r h cap)
-    (hn : n ≤ 3509) (hl : 391 ≤ m) (hu : m ≤ n) : Quote true m d r h cap := by
+    (hn : n ≤ 3516) (hl : 391 ≤ m) (hu : m ≤ n) : Quote true m d r h cap := by
   obtain ⟨c,b,is,hv⟩ := t
   exact checkedTo hn hl hu c b is hv
 

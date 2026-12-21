@@ -1,10 +1,7 @@
-import ProximityPrize.SubmissionLower.Menu7049
 import ProximityPrize.SubmissionLower.Main7049G1
 import ProximityPrize.SubmissionLower.Main7049G10
 import ProximityPrize.SubmissionLower.Main7049G11
 import ProximityPrize.SubmissionLower.Main7049G12
-import ProximityPrize.SubmissionLower.Main7049G13
-import ProximityPrize.SubmissionLower.Main7049G14
 import ProximityPrize.SubmissionLower.Main7049G15
 import ProximityPrize.SubmissionLower.Main7049G16
 import ProximityPrize.SubmissionLower.Main7049G17
@@ -16,14 +13,33 @@ import ProximityPrize.SubmissionLower.Main7049G21
 import ProximityPrize.SubmissionLower.Main7049G22
 import ProximityPrize.SubmissionLower.Main7049G23
 import ProximityPrize.SubmissionLower.Main7049G24
-import ProximityPrize.SubmissionLower.Main7049G25
+import ProximityPrize.SubmissionLower.Main7049G26
+import ProximityPrize.SubmissionLower.Main7049G28
+import ProximityPrize.SubmissionLower.Main7049G29
 import ProximityPrize.SubmissionLower.Main7049G3
+import ProximityPrize.SubmissionLower.Main7049G30
+import ProximityPrize.SubmissionLower.Main7049G31
+import ProximityPrize.SubmissionLower.Main7049G32
+import ProximityPrize.SubmissionLower.Main7049G33
+import ProximityPrize.SubmissionLower.Main7049G34
+import ProximityPrize.SubmissionLower.Main7049G35
+import ProximityPrize.SubmissionLower.Main7049G36
+import ProximityPrize.SubmissionLower.Main7049G38
+import ProximityPrize.SubmissionLower.Main7049G39
 import ProximityPrize.SubmissionLower.Main7049G4
-import ProximityPrize.SubmissionLower.Main7049G5
-import ProximityPrize.SubmissionLower.Main7049G6
-import ProximityPrize.SubmissionLower.Main7049G7
-import ProximityPrize.SubmissionLower.Main7049G8
+import ProximityPrize.SubmissionLower.Main7049G40
+import ProximityPrize.SubmissionLower.Main7049G41
+import ProximityPrize.SubmissionLower.Main7049G42
+import ProximityPrize.SubmissionLower.Main7049G43
+import ProximityPrize.SubmissionLower.Main7049G44
+import ProximityPrize.SubmissionLower.Main7049G45
+import ProximityPrize.SubmissionLower.Main7049G46
+import ProximityPrize.SubmissionLower.Main7049G47
+import ProximityPrize.SubmissionLower.Main7049G48
+import ProximityPrize.SubmissionLower.Main7049G49
+import ProximityPrize.SubmissionLower.Main7049G50
 import ProximityPrize.SubmissionLower.Main7049G9
+import ProximityPrize.SubmissionLower.Menu7049
 
 set_option Elab.async false
 set_option autoImplicit false
@@ -35,22 +51,25 @@ open Koala7000.MiddleBanks
 open Koala7014.ReverseCheck Koala7014.Bezout4Cap Koala7014.CascadePair.Surface
 open Koala7039 Koala7049.Facts
 namespace Bank1761
-def W0 : WindowCert := ⟨1761,2030,![⟨236,321,104,104,49,3,140173⟩, ⟨236,321,104,104,49,3,140173⟩, ⟨236,321,104,104,49,3,140173⟩, ⟨236,321,104,104,49,3,140173⟩, ⟨236,321,104,104,49,3,140173⟩, ⟨222,302,98,98,45,2,58160⟩, ⟨293,399,129,129,61,7,180714⟩, ⟨306,416,136,136,64,8,111946⟩, ⟨333,453,148,148,69,10,118032⟩, ⟨261,355,116,116,54,1,1595⟩],⟨80,109,34,34,15,4,146⟩,⟨80,109,34,34,15,4,146⟩,0,0,0,⟨80,239,77,77,36,4,146⟩,⟨80,239,77,77,36,4,146⟩,⟨80,239,77,77,36,4,146⟩,false⟩
-private theorem valid3 : rowCheck 1761 2030 1 ⟨236,321,104,104,49,3,140173⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat236_321_104_49 sav321_104_49_3_140173 (by decide +kernel)
-private theorem valid4 : rowCheck 1761 2030 1 ⟨236,321,104,104,49,3,140173⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat236_321_104_49 sav321_104_49_3_140173 (by decide +kernel)
-private theorem valid5 : rowCheck 1761 2030 1 ⟨222,302,98,98,45,2,58160⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat222_302_98_45 sav302_98_45_2_58160 (by decide +kernel)
-private theorem valid6 : rowCheck 1761 2030 1 ⟨293,399,129,129,61,7,180714⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat293_399_129_61 sav399_129_61_7_180714 (by decide +kernel)
-private theorem valid7 : rowCheck 1761 2030 1 ⟨306,416,136,136,64,8,111946⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat306_416_136_64 sav416_136_64_8_111946 (by decide +kernel)
-private theorem valid8 : rowCheck 1761 2030 1 ⟨333,453,148,148,69,10,118032⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat333_453_148_69 sav453_148_69_10_118032 (by decide +kernel)
-private theorem valid9 : rowCheck 1761 2030 1 ⟨261,355,116,116,54,1,1595⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat261_355_116_54 sav355_116_54_1_1595 (by decide +kernel)
-private theorem valid10 : rowCheck 1761 2030 2 ⟨80,109,34,34,15,4,146⟩ := ordinary (l:=2) (lo:=1761) (hi:=2030) dat80_109_34_15 sav109_34_15_4_146 (by decide +kernel)
+def W0 : WindowCert := ⟨1761,2030,![⟨211,287,94,94,44,1,104683⟩, ⟨211,287,94,94,44,1,104683⟩, ⟨227,309,101,101,48,2,68325⟩, ⟨420,570,190,190,95,6,1791⟩, ⟨260,353,114,114,54,4,65121⟩, ⟨246,334,108,108,50,3,33791⟩, ⟨302,411,133,133,63,7,106854⟩, ⟨315,428,140,140,66,8,121301⟩, ⟨342,465,152,152,71,10,337462⟩, ⟨267,363,119,119,55,2,2378⟩],⟨80,109,34,34,15,4,149⟩,⟨80,109,34,34,15,4,149⟩,0,0,0,⟨80,265,85,85,40,4,149⟩,⟨80,265,85,85,40,4,149⟩,⟨80,265,85,85,40,4,149⟩,false⟩
+private theorem valid0 : rowCheck 1761 2030 1 ⟨211,287,94,94,44,1,104683⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat211_287_94_44 sav287_94_44_1_104683 (by decide +kernel)
+private theorem valid1 : rowCheck 1761 2030 1 ⟨211,287,94,94,44,1,104683⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat211_287_94_44 sav287_94_44_1_104683 (by decide +kernel)
+private theorem valid2 : rowCheck 1761 2030 1 ⟨227,309,101,101,48,2,68325⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat227_309_101_48 sav309_101_48_2_68325 (by decide +kernel)
+private theorem valid3 : rowCheck 1761 2030 1 ⟨420,570,190,190,95,6,1791⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat420_570_190_95 sav570_190_95_6_1791 (by decide +kernel)
+private theorem valid4 : rowCheck 1761 2030 1 ⟨260,353,114,114,54,4,65121⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat260_353_114_54 sav353_114_54_4_65121 (by decide +kernel)
+private theorem valid5 : rowCheck 1761 2030 1 ⟨246,334,108,108,50,3,33791⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat246_334_108_50 sav334_108_50_3_33791 (by decide +kernel)
+private theorem valid6 : rowCheck 1761 2030 1 ⟨302,411,133,133,63,7,106854⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat302_411_133_63 sav411_133_63_7_106854 (by decide +kernel)
+private theorem valid7 : rowCheck 1761 2030 1 ⟨315,428,140,140,66,8,121301⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat315_428_140_66 sav428_140_66_8_121301 (by decide +kernel)
+private theorem valid8 : rowCheck 1761 2030 1 ⟨342,465,152,152,71,10,337462⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat342_465_152_71 sav465_152_71_10_337462 (by decide +kernel)
+private theorem valid9 : rowCheck 1761 2030 1 ⟨267,363,119,119,55,2,2378⟩ := ordinary (l:=1) (lo:=1761) (hi:=2030) dat267_363_119_55 sav363_119_55_2_2378 (by decide +kernel)
+private theorem valid10 : rowCheck 1761 2030 2 ⟨80,109,34,34,15,4,149⟩ := ordinary (l:=2) (lo:=1761) (hi:=2030) dat80_109_34_15 sav109_34_15_4_149 (by decide +kernel)
 theorem checked : windowCheck W0 := by
   refine ⟨by decide,by decide,by decide,?_,valid10⟩
   intro i
   fin_cases i
-  · exact valid4
-  · exact valid4
-  · exact valid4
+  · exact valid0
+  · exact valid1
+  · exact valid2
   · exact valid3
   · exact valid4
   · exact valid5
@@ -58,41 +77,41 @@ theorem checked : windowCheck W0 := by
   · exact valid7
   · exact valid8
   · exact valid9
-theorem probe0 : Probe.ready W0 ⟨⟨176,239,77,77,36,78,157⟩,4⟩ := ⟨paired (lo:=1761) (hi:=2030) dat176_239_77_36 sav239_77_36_4_25000 sav239_77_36_78_157 (by decide +kernel),by decide +kernel⟩
-theorem probe1 : Probe.ready W0 ⟨⟨167,227,73,73,34,74,149⟩,3⟩ := ⟨paired (lo:=1761) (hi:=2030) dat167_227_73_34 sav227_73_34_3_25000 sav227_73_34_74_149 (by decide +kernel),by decide +kernel⟩
-theorem probe2 : Probe.ready W0 ⟨⟨158,215,69,69,32,75,151⟩,2⟩ := ⟨paired (lo:=1761) (hi:=2030) dat158_215_69_32 sav215_69_32_2_25000 sav215_69_32_75_151 (by decide +kernel),by decide +kernel⟩
-theorem probe3 : Probe.ready W0 ⟨⟨173,236,74,74,35,58,176⟩,10⟩ := ⟨paired (lo:=1761) (hi:=2030) dat173_236_74_35 sav236_74_35_10_25000 sav236_74_35_58_176 (by decide +kernel),by decide +kernel⟩
-theorem probe4 : Probe.ready W0 ⟨⟨142,193,62,62,29,48,146⟩,5⟩ := ⟨paired (lo:=1761) (hi:=2030) dat142_193_62_29 sav193_62_29_5_25000 sav193_62_29_48_146 (by decide +kernel),by decide +kernel⟩
-theorem probe5 : Probe.ready W0 ⟨⟨130,177,57,57,27,50,152⟩,3⟩ := ⟨paired (lo:=1761) (hi:=2030) dat130_177_57_27 sav177_57_27_3_25000 sav177_57_27_50_152 (by decide +kernel),by decide +kernel⟩
-theorem probe6 : Probe.ready W0 ⟨⟨171,233,75,75,34,54,164⟩,10⟩ := ⟨paired (lo:=1761) (hi:=2030) dat171_233_75_34 sav233_75_34_10_25000 sav233_75_34_54_164 (by decide +kernel),by decide +kernel⟩
-theorem probe7 : Probe.ready W0 ⟨⟨174,237,76,76,36,47,191⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat174_237_76_36 sav237_76_36_17_25000 sav237_76_36_47_191 (by decide +kernel),by decide +kernel⟩
-theorem probe8 : Probe.ready W0 ⟨⟨141,192,61,61,28,38,155⟩,9⟩ := ⟨paired (lo:=1761) (hi:=2030) dat141_192_61_28 sav192_61_28_9_25000 sav192_61_28_38_155 (by decide +kernel),by decide +kernel⟩
-theorem probe9 : Probe.ready W0 ⟨⟨122,166,53,53,24,36,147⟩,5⟩ := ⟨paired (lo:=1761) (hi:=2030) dat122_166_53_24 sav166_53_24_5_25000 sav166_53_24_36_147 (by decide +kernel),by decide +kernel⟩
-theorem probe10 : Probe.ready W0 ⟨⟨175,238,76,76,35,45,183⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_238_76_35 sav238_76_35_17_25000 sav238_76_35_45_183 (by decide +kernel),by decide +kernel⟩
-theorem probe11 : Probe.ready W0 ⟨⟨176,239,76,76,35,40,204⟩,23⟩ := ⟨paired (lo:=1761) (hi:=2030) dat176_239_76_35 sav239_76_35_23_25000 sav239_76_35_40_204 (by decide +kernel),by decide +kernel⟩
-theorem probe12 : Probe.ready W0 ⟨⟨135,184,58,58,26,30,154⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat135_184_58_26 sav184_58_26_11_25000 sav184_58_26_30_154 (by decide +kernel),by decide +kernel⟩
-theorem probe13 : Probe.ready W0 ⟨⟨120,163,51,51,24,30,154⟩,7⟩ := ⟨paired (lo:=1761) (hi:=2030) dat120_163_51_24 sav163_51_24_7_25000 sav163_51_24_30_154 (by decide +kernel),by decide +kernel⟩
-theorem probe14 : Probe.ready W0 ⟨⟨175,238,76,76,35,39,239⟩,28⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_238_76_35 sav238_76_35_28_25000 sav238_76_35_39_239 (by decide +kernel),by decide +kernel⟩
-theorem probe15 : Probe.ready W0 ⟨⟨134,182,58,58,27,27,167⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat134_182_58_27 sav182_58_27_14_25000 sav182_58_27_27_167 (by decide +kernel),by decide +kernel⟩
-theorem probe16 : Probe.ready W0 ⟨⟨119,162,50,50,23,25,155⟩,9⟩ := ⟨paired (lo:=1761) (hi:=2030) dat119_162_50_23 sav162_50_23_9_25000 sav162_50_23_25_155 (by decide +kernel),by decide +kernel⟩
-theorem probe17 : Probe.ready W0 ⟨⟨175,239,74,74,30,33,237⟩,30⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_239_74_30 sav239_74_30_30_25000 sav239_74_30_33_237 (by decide +kernel),by decide +kernel⟩
-theorem probe18 : Probe.ready W0 ⟨⟨134,183,58,58,27,24,174⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat134_183_58_27 sav183_58_27_17_25000 sav183_58_27_24_174 (by decide +kernel),by decide +kernel⟩
-theorem probe19 : Probe.ready W0 ⟨⟨118,161,50,50,22,22,160⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat118_161_50_22 sav161_50_22_11_25000 sav161_50_22_22_160 (by decide +kernel),by decide +kernel⟩
-theorem probe20 : Probe.ready W0 ⟨⟨121,165,51,51,23,20,167⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat121_165_51_23 sav165_51_23_14_25000 sav165_51_23_20_167 (by decide +kernel),by decide +kernel⟩
-theorem probe21 : Probe.ready W0 ⟨⟨112,152,48,48,22,18,151⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat112_152_48_22 sav152_48_22_11_25000 sav152_48_22_18_151 (by decide +kernel),by decide +kernel⟩
-theorem probe22 : Probe.ready W0 ⟨⟨175,238,76,76,35,29,239⟩,37⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_238_76_35 sav238_76_35_37_25000 sav238_76_35_29_239 (by decide +kernel),by decide +kernel⟩
-theorem probe23 : Probe.ready W0 ⟨⟨116,158,50,50,22,16,169⟩,16⟩ := ⟨paired (lo:=1761) (hi:=2030) dat116_158_50_22 sav158_50_22_16_25000 sav158_50_22_16_169 (by decide +kernel),by decide +kernel⟩
-theorem probe24 : Probe.ready W0 ⟨⟨112,153,47,47,22,16,169⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat112_153_47_22 sav153_47_22_14_25000 sav153_47_22_16_169 (by decide +kernel),by decide +kernel⟩
-theorem probe25 : Probe.ready W0 ⟨⟨175,239,74,74,34,24,249⟩,43⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_239_74_34 sav239_74_34_43_25000 sav239_74_34_24_249 (by decide +kernel),by decide +kernel⟩
-theorem probe26 : Probe.ready W0 ⟨⟨117,160,49,49,23,15,191⟩,19⟩ := ⟨paired (lo:=1761) (hi:=2030) dat117_160_49_23 sav160_49_23_19_25000 sav160_49_23_15_191 (by decide +kernel),by decide +kernel⟩
-theorem probe27 : Probe.ready W0 ⟨⟨112,152,48,48,22,14,179⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat112_152_48_22 sav152_48_22_17_25000 sav152_48_22_14_179 (by decide +kernel),by decide +kernel⟩
-theorem probe28 : Probe.ready W0 ⟨⟨174,237,75,75,34,20,251⟩,49⟩ := ⟨paired (lo:=1761) (hi:=2030) dat174_237_75_34 sav237_75_34_49_25000 sav237_75_34_20_251 (by decide +kernel),by decide +kernel⟩
-theorem probe29 : Probe.ready W0 ⟨⟨116,158,49,49,21,12,181⟩,21⟩ := ⟨paired (lo:=1761) (hi:=2030) dat116_158_49_21 sav158_49_21_21_25000 sav158_49_21_12_181 (by decide +kernel),by decide +kernel⟩
-theorem probe30 : Probe.ready W0 ⟨⟨108,148,45,45,21,12,181⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat108_148_45_21 sav148_45_21_17_25000 sav148_45_21_12_181 (by decide +kernel),by decide +kernel⟩
-theorem probe31 : Probe.ready W0 ⟨⟨110,150,46,46,20,11,191⟩,20⟩ := ⟨paired (lo:=1761) (hi:=2030) dat110_150_46_20 sav150_46_20_20_25000 sav150_46_20_11_191 (by decide +kernel),by decide +kernel⟩
-theorem probe32 : Probe.ready W0 ⟨⟨110,150,46,46,21,9,189⟩,23⟩ := ⟨paired (lo:=1761) (hi:=2030) dat110_150_46_21 sav150_46_21_23_25000 sav150_46_21_9_189 (by decide +kernel),by decide +kernel⟩
-theorem probe33 : Probe.ready W0 ⟨⟨103,140,43,43,20,8,197⟩,21⟩ := ⟨paired (lo:=1761) (hi:=2030) dat103_140_43_20 sav140_43_20_21_25000 sav140_43_20_8_197 (by decide +kernel),by decide +kernel⟩
-theorem probe34 : Probe.ready W0 ⟨⟨104,142,44,44,20,7,199⟩,24⟩ := ⟨paired (lo:=1761) (hi:=2030) dat104_142_44_20 sav142_44_20_24_25000 sav142_44_20_7_199 (by decide +kernel),by decide +kernel⟩
+theorem probe0 : Probe.ready W0 ⟨⟨195,265,85,85,40,78,157⟩,6⟩ := ⟨paired (lo:=1761) (hi:=2030) dat195_265_85_40 sav265_85_40_6_25000 sav265_85_40_78_157 (by decide +kernel),by decide +kernel⟩
+theorem probe1 : Probe.ready W0 ⟨⟨168,228,74,74,35,74,149⟩,3⟩ := ⟨paired (lo:=1761) (hi:=2030) dat168_228_74_35 sav228_74_35_3_25000 sav228_74_35_74_149 (by decide +kernel),by decide +kernel⟩
+theorem probe2 : Probe.ready W0 ⟨⟨162,221,71,71,33,75,151⟩,2⟩ := ⟨paired (lo:=1761) (hi:=2030) dat162_221_71_33 sav221_71_33_2_25000 sav221_71_33_75_151 (by decide +kernel),by decide +kernel⟩
+theorem probe3 : Probe.ready W0 ⟨⟨174,237,76,76,36,58,176⟩,10⟩ := ⟨paired (lo:=1761) (hi:=2030) dat174_237_76_36 sav237_76_36_10_25000 sav237_76_36_58_176 (by decide +kernel),by decide +kernel⟩
+theorem probe4 : Probe.ready W0 ⟨⟨144,196,63,63,29,49,149⟩,5⟩ := ⟨paired (lo:=1761) (hi:=2030) dat144_196_63_29 sav196_63_29_5_25000 sav196_63_29_49_149 (by decide +kernel),by decide +kernel⟩
+theorem probe5 : Probe.ready W0 ⟨⟨134,182,58,58,27,50,152⟩,3⟩ := ⟨paired (lo:=1761) (hi:=2030) dat134_182_58_27 sav182_58_27_3_25000 sav182_58_27_50_152 (by decide +kernel),by decide +kernel⟩
+theorem probe6 : Probe.ready W0 ⟨⟨175,238,76,76,35,54,164⟩,10⟩ := ⟨paired (lo:=1761) (hi:=2030) dat175_238_76_35 sav238_76_35_10_25000 sav238_76_35_54_164 (by decide +kernel),by decide +kernel⟩
+theorem probe7 : Probe.ready W0 ⟨⟨178,242,78,78,36,47,191⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat178_242_78_36 sav242_78_36_17_25000 sav242_78_36_47_191 (by decide +kernel),by decide +kernel⟩
+theorem probe8 : Probe.ready W0 ⟨⟨143,195,62,62,29,38,155⟩,9⟩ := ⟨paired (lo:=1761) (hi:=2030) dat143_195_62_29 sav195_62_29_9_25000 sav195_62_29_38_155 (by decide +kernel),by decide +kernel⟩
+theorem probe9 : Probe.ready W0 ⟨⟨124,169,54,54,25,37,151⟩,5⟩ := ⟨paired (lo:=1761) (hi:=2030) dat124_169_54_25 sav169_54_25_5_25000 sav169_54_25_37_151 (by decide +kernel),by decide +kernel⟩
+theorem probe10 : Probe.ready W0 ⟨⟨178,242,78,78,36,45,183⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat178_242_78_36 sav242_78_36_17_25000 sav242_78_36_45_183 (by decide +kernel),by decide +kernel⟩
+theorem probe11 : Probe.ready W0 ⟨⟨178,242,78,78,36,40,204⟩,23⟩ := ⟨paired (lo:=1761) (hi:=2030) dat178_242_78_36 sav242_78_36_23_25000 sav242_78_36_40_204 (by decide +kernel),by decide +kernel⟩
+theorem probe12 : Probe.ready W0 ⟨⟨138,188,59,59,27,30,154⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat138_188_59_27 sav188_59_27_11_25000 sav188_59_27_30_154 (by decide +kernel),by decide +kernel⟩
+theorem probe13 : Probe.ready W0 ⟨⟨121,165,52,52,24,30,154⟩,7⟩ := ⟨paired (lo:=1761) (hi:=2030) dat121_165_52_24 sav165_52_24_7_25000 sav165_52_24_30_154 (by decide +kernel),by decide +kernel⟩
+theorem probe14 : Probe.ready W0 ⟨⟨178,242,78,78,36,39,239⟩,28⟩ := ⟨paired (lo:=1761) (hi:=2030) dat178_242_78_36 sav242_78_36_28_25000 sav242_78_36_39_239 (by decide +kernel),by decide +kernel⟩
+theorem probe15 : Probe.ready W0 ⟨⟨136,185,59,59,27,27,167⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat136_185_59_27 sav185_59_27_14_25000 sav185_59_27_27_167 (by decide +kernel),by decide +kernel⟩
+theorem probe16 : Probe.ready W0 ⟨⟨120,163,51,51,23,25,155⟩,9⟩ := ⟨paired (lo:=1761) (hi:=2030) dat120_163_51_23 sav163_51_23_9_25000 sav163_51_23_25_155 (by decide +kernel),by decide +kernel⟩
+theorem probe17 : Probe.ready W0 ⟨⟨184,251,78,78,30,33,237⟩,30⟩ := ⟨paired (lo:=1761) (hi:=2030) dat184_251_78_30 sav251_78_30_30_25000 sav251_78_30_33_237 (by decide +kernel),by decide +kernel⟩
+theorem probe18 : Probe.ready W0 ⟨⟨138,188,59,59,27,24,174⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat138_188_59_27 sav188_59_27_17_25000 sav188_59_27_24_174 (by decide +kernel),by decide +kernel⟩
+theorem probe19 : Probe.ready W0 ⟨⟨120,163,51,51,23,22,160⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat120_163_51_23 sav163_51_23_11_25000 sav163_51_23_22_160 (by decide +kernel),by decide +kernel⟩
+theorem probe20 : Probe.ready W0 ⟨⟨122,166,52,52,24,20,167⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat122_166_52_24 sav166_52_24_14_25000 sav166_52_24_20_167 (by decide +kernel),by decide +kernel⟩
+theorem probe21 : Probe.ready W0 ⟨⟨113,154,49,49,23,18,151⟩,11⟩ := ⟨paired (lo:=1761) (hi:=2030) dat113_154_49_23 sav154_49_23_11_25000 sav154_49_23_18_151 (by decide +kernel),by decide +kernel⟩
+theorem probe22 : Probe.ready W0 ⟨⟨178,242,78,78,36,29,239⟩,37⟩ := ⟨paired (lo:=1761) (hi:=2030) dat178_242_78_36 sav242_78_36_37_25000 sav242_78_36_29_239 (by decide +kernel),by decide +kernel⟩
+theorem probe23 : Probe.ready W0 ⟨⟨118,161,50,50,23,16,169⟩,16⟩ := ⟨paired (lo:=1761) (hi:=2030) dat118_161_50_23 sav161_50_23_16_25000 sav161_50_23_16_169 (by decide +kernel),by decide +kernel⟩
+theorem probe24 : Probe.ready W0 ⟨⟨113,154,48,48,22,16,169⟩,14⟩ := ⟨paired (lo:=1761) (hi:=2030) dat113_154_48_22 sav154_48_22_14_25000 sav154_48_22_16_169 (by decide +kernel),by decide +kernel⟩
+theorem probe25 : Probe.ready W0 ⟨⟨176,239,76,76,35,24,249⟩,43⟩ := ⟨paired (lo:=1761) (hi:=2030) dat176_239_76_35 sav239_76_35_43_25000 sav239_76_35_24_249 (by decide +kernel),by decide +kernel⟩
+theorem probe26 : Probe.ready W0 ⟨⟨118,161,50,50,23,15,191⟩,19⟩ := ⟨paired (lo:=1761) (hi:=2030) dat118_161_50_23 sav161_50_23_19_25000 sav161_50_23_15_191 (by decide +kernel),by decide +kernel⟩
+theorem probe27 : Probe.ready W0 ⟨⟨113,154,49,49,23,14,179⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat113_154_49_23 sav154_49_23_17_25000 sav154_49_23_14_179 (by decide +kernel),by decide +kernel⟩
+theorem probe28 : Probe.ready W0 ⟨⟨176,240,76,76,35,20,251⟩,49⟩ := ⟨paired (lo:=1761) (hi:=2030) dat176_240_76_35 sav240_76_35_49_25000 sav240_76_35_20_251 (by decide +kernel),by decide +kernel⟩
+theorem probe29 : Probe.ready W0 ⟨⟨118,161,50,50,21,12,181⟩,21⟩ := ⟨paired (lo:=1761) (hi:=2030) dat118_161_50_21 sav161_50_21_21_25000 sav161_50_21_12_181 (by decide +kernel),by decide +kernel⟩
+theorem probe30 : Probe.ready W0 ⟨⟨109,148,47,47,21,12,181⟩,17⟩ := ⟨paired (lo:=1761) (hi:=2030) dat109_148_47_21 sav148_47_21_17_25000 sav148_47_21_12_181 (by decide +kernel),by decide +kernel⟩
+theorem probe31 : Probe.ready W0 ⟨⟨112,153,47,47,20,11,191⟩,20⟩ := ⟨paired (lo:=1761) (hi:=2030) dat112_153_47_20 sav153_47_20_20_25000 sav153_47_20_11_191 (by decide +kernel),by decide +kernel⟩
+theorem probe32 : Probe.ready W0 ⟨⟨111,151,47,47,21,9,189⟩,23⟩ := ⟨paired (lo:=1761) (hi:=2030) dat111_151_47_21 sav151_47_21_23_25000 sav151_47_21_9_189 (by decide +kernel),by decide +kernel⟩
+theorem probe33 : Probe.ready W0 ⟨⟨103,140,44,44,20,8,197⟩,21⟩ := ⟨paired (lo:=1761) (hi:=2030) dat103_140_44_20 sav140_44_20_21_25000 sav140_44_20_8_197 (by decide +kernel),by decide +kernel⟩
+theorem probe34 : Probe.ready W0 ⟨⟨105,143,45,45,21,7,199⟩,24⟩ := ⟨paired (lo:=1761) (hi:=2030) dat105_143_45_21 sav143_45_21_24_25000 sav143_45_21_7_199 (by decide +kernel),by decide +kernel⟩
 end Bank1761
 
 end Koala7049

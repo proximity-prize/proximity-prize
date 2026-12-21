@@ -28,7 +28,7 @@ noncomputable section
 
 open Koala7014.CascadePair Koala7014.CascadePair.Surface Koala7039
 open Koala7000.FloorBeforeFrob (IsResidualSurf)
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
   {A B C : Finset K} {W : WindowCert} {J : Marks} {f g : ℕ} {σ : Share}
   {prop : Poly4 → Prop} {b : Boundary} {xs : List Lot}
 
@@ -67,7 +67,7 @@ lemma static_bound {P : Poly4} {dh wh : ℕ}
   exact content_bound (x:=staticBox W dh wh) hj hn hcap' (trim_ch _) ho
 
 theorem conclude {P : Poly4}
-    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3509)
+    (hlo : 391 ≤ M.overhead) (hhi : M.overhead ≤ 3516)
     (hl : W.lo ≤ M.overhead.toNat) (hh : M.overhead.toNat ≤ W.hi)
     (hn : P ≠ 0) (hz : P.degreeOf 3 = 0)
     (hv : leCap4 (exactClass4 P).1 (rowClass4 W.h0).1)
@@ -81,16 +81,17 @@ theorem conclude {P : Poly4}
     (c : Census A (kernels M F) (Powers W G))
     (s₀ : Answers A (kernels M F) (Powers W G) M.overhead.toNat)
     (first : Early) (books : Later) (r : Ranges A (kernels M F) (Powers W G) W.hi)
-    (panel : Panel W) : Γ.card ≤ 271633000000000000 := by
+    (hsh : ∀ i : Fin 3, leClass4 (rowClass4 (W.ones ⟨i.1, by omega⟩)) finalBank)
+    (panel : Panel W) : Γ.card ≤ 271328000000000000 := by
   have hA : A ⊆ Γ := by rw [ha];exact Finset.sdiff_subset
   have hj : ∀ γ, (kernels M F γ).IsPrime := fun _ => RingHom.ker_isPrime _
-  obtain ⟨S,v,a,hs,hv',ht,hcost,hcl⟩ :=
+  obtain ⟨S,v,a,hs,hrare,hv',ht,hcost,hcl⟩ :=
     settle hlo hhi hl hh hA (fun off => src 0 0 off (Nat.zero_le _) (Nat.zero_le _)) (cover 3)
       c s₀ first books r panel
   have hW : (exactClass4 P).1.2.2.2 ≤ W.h0.w := hv.2.2.2.trans (min_le_left _ _)
   obtain ⟨d,w,dh,wh,hd,hw,he,hg,off,c₀,hprice,htotal⟩ :=
     ht _ _ (Nat.zero_le _) (Nat.zero_le _) hv.1 hW
-  obtain ⟨q4,q5,hstock⟩ := stock_rows hs hv' hj cover base
+  obtain ⟨q4,q5,hstock⟩ := stock_rows hs hrare c hsh hv' hj cover base
   have hsub : isolate A (kernels M F) S ⊆ A := isolate_sub
   have hpaid := hprice.use (src d w off hd hw) hsub (slope_for (hsub.trans hA)) hstock hcl
   have hp := static_bound hj hn hz hv ho he hg

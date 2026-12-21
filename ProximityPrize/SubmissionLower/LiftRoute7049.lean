@@ -55,13 +55,13 @@ private lemma pair_min_of_dim {p q : Poly4} (hp : Irreducible p) (hnd : ¬p ∣ 
   exact prime_eq_of_dim hR.isPrime (minimalPrime_pair_dim2 hp hnd hR).1 hnd1 hRS ▸ hR
 
 
-variable {u del} {M : P1.ModelAt 35289 u del} {Γ : Finset K} {F : P1.FamilyAt 178963 M Γ}
+variable {u del} {M : P1.ModelAt 35309 u del} {Γ : Finset K} {F : P1.FamilyAt 178953 M Γ}
   {Δ : Finset K} {g : Poly4}
 
-def Hits (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+def Hits (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (Δ : Finset K) (g : Poly4) : Prop := ∀ γ ∈ Δ, g ∈ pointKer4 (jetPoint M F γ)
 
-def Finishes (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+def Finishes (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (Δ : Finset K) (p q : Poly4) (e : Entry) : Prop :=
   ∀ S, (Ideal.span {p,q}).IsMinimalPrime S → Active p S →
     ∃ g : Poly4, HasCap4 g e.test ∧ Hits M F Δ g ∧ g ∉ S
@@ -81,7 +81,7 @@ open Koala7014.CascadePair (ceilDivInt)
 variable {k : ℕ} {f₀ : Poly4}
 
 /-- Every surface surviving all available cuts carries multiplicity for the original pair. -/
-def Detect (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+def Detect (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (Δ : Finset K) (p q : Poly4) (e : Entry) (f₀ : Poly4) (k : ℕ) : Prop :=
   ∀ S, (Ideal.span {p,q}).IsMinimalPrime S → Active p S → ¬Contact p f₀ k S →
     ∃ g : Poly4, HasCap4 g e.test ∧ Hits M F Δ g ∧ g ∉ S
@@ -104,7 +104,7 @@ lemma Detect.avoid (f : Detect M F Δ p q e f₀ k) (hu : Under p q T)
   exact Classical.byContradiction fun h => hn S (Finset.mem_filter.mpr ⟨ht,h⟩) hm
 
 /-- Each successive cut is needed only on surfaces contained in its predecessor. -/
-inductive Route (M : P1.ModelAt 35289 u del) {Γ : Finset K} (F : P1.FamilyAt 178963 M Γ)
+inductive Route (M : P1.ModelAt 35309 u del) {Γ : Finset K} (F : P1.FamilyAt 178953 M Γ)
     (A : Finset K) (p q : Poly4) (x y h : Class4) : Entry → ℤ → Prop
   | final {e : Entry} (r : Ready x y h e) (f : Finishes M F A p q e) : Route M F A p q x y h e 0
   | next {e e' : Entry} {f₀ : Poly4} {k : ℕ} {z : ℤ} (r : Ready x y h e) (b : PairBound p f₀ x e.test)
