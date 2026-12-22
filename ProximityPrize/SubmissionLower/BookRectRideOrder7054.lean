@@ -28,7 +28,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingRideOrder : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -38,36 +38,44 @@ variable {d₀ w g a₀ b₀ i₀ j₀ : ℕ}
 
 variable {U : System}
 
-def high (J : Ideal Jets5) (e m : ℕ) (p : Jets5) :=
-  ∀ w, wordWt e w < m → iterateD w p ∈ J
+def high (J : Ideal Jets5) (e q₀ m : ℕ) (p : Jets5) :=
+  ∀ w, wordWt e q₀ w < m → iterateD w p ∈ J
 
-variable {J : Ideal Jets5}
+variable {J : Ideal Jets5} {q₀ : ℕ}
 
-lemma step_pos (he : 0 < e) (i : Fin 5) : 0 < stepWt e i := by unfold stepWt;split <;> omega
+lemma step_pos (he : 0 < e) (hq : 0 < q₀) (i : Fin 5) : 0 < stepWt e q₀ i := by
+  unfold stepWt;split <;> omega
 
-lemma high.step (h : high J e m x) (i : Fin 5) : high J e (m-stepWt e i) (pderiv i x) := by
+lemma high.step (h : high J e q₀ m x) (i : Fin 5) : high J e q₀ (m-stepWt e q₀ i) (pderiv i x) := by
   intro w hw
   have hc := h (w++[i]) (by rw [wordWt_append];simp [wordWt] at hw ⊢;omega)
   rwa [iterateD_append,iterateD,iterateD] at hc
 
-lemma high.here (h : high J e m x) (hm : 0 < m) : x ∈ J := h [] hm
+lemma high.here (h : high J e q₀ m x) (hm : 0 < m) : x ∈ J := h [] hm
 
-lemma high.first (he : 0 < e) (hx : x ∈ J) : high J e 1 x := by
+lemma high.first (he : 0 < e) (hq : 0 < q₀) (hx : x ∈ J) : high J e q₀ 1 x := by
   rintro (_ | ⟨i,w⟩) hw
   · exact hx
-  · have hp := step_pos he i
+  · have hp := step_pos he hq i
     simp only [wordWt,List.map_cons,List.sum_cons] at hw
     omega
 
-lemma high.diff (he : 0 < e) (w : List (Fin 5)) (hx : high J e (wordWt e w) x) (y : Jets5) :
+lemma high.first_q (hq : 0 < q₀) (hqe : q₀ ≤ e) (hx : x ∈ J) : high J e q₀ q₀ x := by
+  rintro (_ | ⟨i,w⟩) hw
+  · exact hx
+  · have hp := stepWt_ge hqe i
+    simp only [wordWt,List.map_cons,List.sum_cons] at hw
+    omega
+
+lemma high.diff (he : 0 < e) (hq : 0 < q₀) (w : List (Fin 5)) (hx : high J e q₀ (wordWt e q₀ w) x) (y : Jets5) :
     iterateD w (y*x) - y * iterateD w x ∈ J := by
   induction w using List.reverseRecOn generalizing x y with
   | nil => simp [iterateD]
   | append_singleton w i ih =>
-    have hi := step_pos he i
-    have ht : wordWt e (w++[i]) = wordWt e w + stepWt e i := by
+    have hi := step_pos he hq i
+    have ht : wordWt e q₀ (w++[i]) = wordWt e q₀ w + stepWt e q₀ i := by
       rw [wordWt_append];simp [wordWt]
-    have hw : high J e (wordWt e w) x := fun v hv => hx v (by omega)
+    have hw : high J e q₀ (wordWt e q₀ w) x := fun v hv => hx v (by omega)
     have ha := hx.step i
     rw [ht,Nat.add_sub_cancel] at ha
     have hh := ih hw (pderiv i y)
@@ -77,31 +85,54 @@ lemma high.diff (he : 0 < e) (w : List (Fin 5)) (hx : high J e (wordWt e w) x) (
       iterateD_add,add_sub_assoc]
     exact J.add_mem h0 (ih ha y)
 
-lemma high.mul (h : high J e m x) (he : 0 < e) (y : Jets5) : high J e m (y*x) := by
+lemma high.mul (h : high J e q₀ m x) (he : 0 < e) (hq : 0 < q₀) (y : Jets5) : high J e q₀ m (y*x) := by
   intro w hw
   exact (J.sub_mem_iff_left (J.mul_mem_left y (h w hw))).mp
-    (high.diff he w (fun u hu => h u (hu.trans hw)) y)
+    (high.diff he hq w (fun u hu => h u (hu.trans hw)) y)
 
-lemma high.cancel (h : high J e m (y*x)) (he : 0 < e) (hp : J.IsPrime)
-    (hy : y ∉ J) : high J e m x := by
-  suffices ∀ n ≤ m, high J e n x from this m le_rfl
+lemma high.cancel (h : high J e q₀ m (y*x)) (he : 0 < e) (hq : 0 < q₀) (hp : J.IsPrime)
+    (hy : y ∉ J) : high J e q₀ m x := by
+  suffices ∀ n ≤ m, high J e q₀ n x from this m le_rfl
   intro n
   induction n with
   | zero => intro _ _ h;omega
   | succ n ih =>
     intro hn w hw
-    have h1 := high.diff (x:=x) he w (fun u hu => ih (by omega) u (by omega)) y
+    have h1 := high.diff (x:=x) he hq w (fun u hu => ih (by omega) u (by omega)) y
     have h2 := (J.sub_mem_iff_right (h w (by omega))).mp h1
     exact (hp.mem_or_mem h2).resolve_left hy
 
-lemma high.pow (he : 0 < e) (hx : x ∈ J) (n : ℕ) : high J e n (x^n) := by
+lemma high.prod (he : 0 < e) (hq : 0 < q₀) (hx : high J e q₀ a x) (hy : high J e q₀ b y) :
+    high J e q₀ (a+b) (x*y) := by
+  intro w
+  induction w using List.reverseRecOn generalizing a b x y with
+  | nil =>
+    intro hw
+    simp only [wordWt,List.map_nil,List.sum_nil] at hw
+    by_cases ha : 0 < a
+    · exact J.mul_mem_right y (hx.here ha)
+    · exact J.mul_mem_left x (hy.here (by omega))
+  | append_singleton w i ih =>
+    intro hw
+    rw [wordWt_append, show wordWt e q₀ [i] = stepWt e q₀ i from by simp [wordWt]] at hw
+    rw [iterateD_append,iterateD,iterateD,pderiv_mul,iterateD_add]
+    have h1 : iterateD w (pderiv i x * y) ∈ J := by
+      by_cases ha : stepWt e q₀ i ≤ a
+      · exact ih (hx.step i) hy (by omega)
+      · exact (hy.mul he hq (pderiv i x)) w (by omega)
+    have h2 : iterateD w (x * pderiv i y) ∈ J := by
+      by_cases hb : stepWt e q₀ i ≤ b
+      · exact ih hx (hy.step i) (by omega)
+      · rw [mul_comm]
+        exact (hx.mul he hq (pderiv i y)) w (by omega)
+    exact J.add_mem h1 h2
+
+lemma high.pow (hq : 0 < q₀) (hqe : q₀ ≤ e) (hx : x ∈ J) (n : ℕ) : high J e q₀ (q₀*n) (x^n) := by
   induction n with
   | zero => intro _ h;omega
   | succ n ih =>
-    intro w hw
-    have h1 := high.diff (x:=x^n) he w (fun u hu => ih u (by omega)) x
-    rw [pow_succ']
-    exact (J.sub_mem_iff_left (J.mul_mem_right _ hx)).mp h1
+    rw [pow_succ,Nat.mul_succ]
+    exact ih.prod (by omega) hq (high.first_q hq hqe hx)
 
 
 end Ladder
@@ -136,7 +167,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingRideChange : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -150,22 +181,27 @@ open Absolute
 open Koala7000.StaticDiff (dX dX_polyJetPoint_0 dX_polyJetPoint_1 dX_pow dX_C dX_zero)
 variable {γ : K} {q z : Jets5}
 
-lemma high.swap_ride (he : 0 < e) (hq : pderiv 2 q = 0)
-    (h : high (liftIdeal (mark M F γ)) e (m+1) (q^n*z)) :
-    high (liftIdeal (mark M F γ)) e (m+1) ((ride q)^(m+1)*z) := by
+lemma high.swap_ride {q₀ : ℕ} (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hq : pderiv 2 q = 0)
+    (h : high (liftIdeal (mark M F γ)) e q₀ (m+1) (q^n*z)) :
+    high (liftIdeal (mark M F γ)) e q₀ (m+1) ((ride q)^(m/q₀+1)*z) := by
+  have he : 0 < e := by omega
   have ht : (mark M F γ).IsPrime := point_prime _ _
   have hp : (liftIdeal (mark M F γ)).IsPrime := Ideal.map_isPrime_of_equiv _
   by_cases hh : q ∈ liftIdeal (mark M F γ)
   · rw [mul_comm]
-    exact (high.pow he (drive hh hq) _).mul he _
-  exact (h.cancel he hp (fun h => hh (hp.mem_of_pow_mem _ h))).mul he _
+    have hpow := (high.pow hq₀ hqe (drive hh hq) (m/q₀+1)).mul he hq₀ z
+    have hge : m + 1 ≤ q₀ * (m / q₀ + 1) := by
+      have := Nat.lt_mul_div_succ m hq₀
+      omega
+    exact fun w hw => hpow w (hw.trans_le hge)
+  exact (h.cancel he hq₀ hp (fun h => hh (hp.mem_of_pow_mem _ h))).mul he hq₀ _
 
-lemma swap_ride (he : 0 < e) (hp : W.IsPrime)
-    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W)
+lemma swap_ride {q₀ : ℕ} (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hp : W.IsPrime)
+    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W)
     (hW : liftIdeal W = Ideal.span {q})
     (hE : pderiv 2 q = 0) (hZ : pderiv 1 q ∉ liftIdeal W)
-    (hf : f ∈ dense M F A (cutBox d₀ w a₀) b₀ e m) (hfn : f ≠ 0)
-    (h : q^n ∣ pack BaseField f) (hn : 2*(m+1) ≤ n) : False := by
+    (hf : f ∈ dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) (hfn : f ≠ 0)
+    (h : q^n ∣ pack BaseField f) (hn : 2*(m/q₀+1) ≤ n) : False := by
   have hP : (liftIdeal W).IsPrime := Ideal.map_isPrime_of_equiv _
   have hz' : pderiv 1 q ≠ 0 := fun he' => hZ (he'.symm ▸ Ideal.zero_mem _)
   have hq : q ≠ 0 := fun e => hz' (by rw [e,map_zero])
@@ -182,15 +218,15 @@ lemma swap_ride (he : 0 < e) (hp : W.IsPrime)
   have hx := ride_proper hp hW hE hZ
   have hx0 : ride q ≠ 0 := fun e => hx (e.symm ▸ Ideal.zero_mem _)
   have hr' := sizeTrade hf.1 h1 hq hr0 hx0 hz' (hn.trans (Nat.le_add_right _ _))
-  have h2 := hb _ (show (pack BaseField).symm ((ride q)^(m+1)*r) ∈
-      dense M F A (cutBox d₀ w a₀) b₀ e m from by
+  have h2 := hb _ (show (pack BaseField).symm ((ride q)^(m/q₀+1)*r) ∈
+      dense M F A (cutBox d₀ w a₀) b₀ e q₀ m from by
     refine ⟨hr',?_⟩
     intro γ hγ z hz
     rw [AlgEquiv.apply_symm_apply]
-    have ht : high (liftIdeal (mark M F γ)) e (m+1) (q^(n+multiplicity q s)*r) := by
+    have ht : high (liftIdeal (mark M F γ)) e q₀ (m+1) (q^(n+multiplicity q s)*r) := by
       rw [←h1]
       exact fun l hl => hf.2 γ hγ _ (Nat.le_of_lt_succ hl)
-    exact ht.swap_ride he hE z (Nat.lt_succ_of_le hz))
+    exact ht.swap_ride hq₀ hqe hE z (Nat.lt_succ_of_le hz))
   have h3 := mem_pack.mpr h2
   rw [AlgEquiv.apply_symm_apply] at h3
   exact hrr ((hP.mem_or_mem h3).resolve_left (fun h => hx (hP.mem_of_pow_mem _ h)))
@@ -228,7 +264,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTwinLow : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -253,12 +289,12 @@ lemma derivative_nonmember {q : Jets5} (hq : pderiv t q ≠ 0) :
   rw [he,degreeOf_mul_eq hq0 hp] at hl
   omega
 
-lemma TwinTuned.low (h : TwinTuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
+lemma TwinTuned.low {q₀ : ℕ} (h : TwinTuned (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m)
       d₀ w a₀ b₀ g)
     (hp : W.IsPrime) (hd : d5 W = 4)
-    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W)
-    (ha : awake (liftIdeal W)) (hg : g < p7000) (he : 0 < e)
-    (hw : w/2 ≤ g) (hm : 2*(m+1) ≤ g+1) (hsize : d₀+a₀+b₀ < p7000) :
+    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W)
+    (ha : awake (liftIdeal W)) (hg : g < p7000) (hq₀ : 0 < q₀) (hqe : q₀ ≤ e)
+    (hw : w/2 ≤ g) (hm : 2*(m/q₀+1) ≤ g+1) (hsize : d₀+a₀+b₀ < p7000) :
     ∃ q : Jets5, liftIdeal W = Ideal.span {q} ∧ q ≠ 0 ∧
       q.totalDegree < p7000 ∧ q.degreeOf 1 = 0 ∧ q.degreeOf 2 = 0 ∧
       (g+1)*q.degreeOf 0 ≤ d₀ ∧ (g+1)*q.degreeOf 3 ≤ a₀ ∧ (g+1)*q.degreeOf 4 ≤ b₀ := by
@@ -278,7 +314,7 @@ lemma TwinTuned.low (h : TwinTuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
   refine ⟨q,hq,hq0,ht,?_,he₂,ho⟩
   apply flat ((degreeOf_le_totalDegree q _).trans_lt ht)
   by_contra hn
-  exact swap_ride he hp hb hq (pderiv_eq_zero_of_degreeOf_eq_zero he₂)
+  exact swap_ride hq₀ hqe hp hb hq (pderiv_eq_zero_of_degreeOf_eq_zero he₂)
     (by rw [hq];exact derivative_nonmember hn) hf' hf hdv hm
 
 
@@ -817,7 +853,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingScreenPass : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -832,9 +868,9 @@ lemma agrees.atBase {U : System} (h : agrees U y) (hb : baseOf U W) :
   obtain ⟨f,hf,rfl⟩ := h
   exact mem_pack.mpr (hb f hf)
 
-lemma agrees.peel (h : agrees (dense M F A (cutBox d₀ w a₀) b₀ e m) (q^n*z))
-    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W) (hp : W.IsPrime)
-    (he : 0 < e) (hn : 2*(m+1) ≤ n) (hq : q ≠ 0)
+lemma agrees.peel {q₀ : ℕ} (h : agrees (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) (q^n*z))
+    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W) (hp : W.IsPrime)
+    (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*(m/q₀+1) ≤ n) (hq : q ≠ 0)
     (h₂ : pderiv 2 q = 0) (h₁ : pderiv 1 q ∉ liftIdeal W)
     (hc : ride q ∉ liftIdeal W) : z ∈ liftIdeal W := by
   have hP : (liftIdeal W).IsPrime := Ideal.map_isPrime_of_equiv _
@@ -843,21 +879,21 @@ lemma agrees.peel (h : agrees (dense M F A (cutBox d₀ w a₀) b₀ e m) (q^n*z
   · exact hz.symm ▸ Ideal.zero_mem _
   have hh := sizeTrade hf.1 hf' hq hz (fun h => hc (h.symm ▸ Ideal.zero_mem _))
     (fun h => h₁ (h.symm ▸ Ideal.zero_mem _)) hn
-  have ha : agrees (dense M F A (cutBox d₀ w a₀) b₀ e m) ((ride q)^(m+1)*z) := by
+  have ha : agrees (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) ((ride q)^(m/q₀+1)*z) := by
     refine ⟨_,⟨hh,?_⟩,AlgEquiv.apply_symm_apply _ _⟩
     intro γ hγ l hl
     rw [AlgEquiv.apply_symm_apply]
-    have ht : high (liftIdeal (mark M F γ)) e (m+1) (q^n*z) := by
+    have ht : high (liftIdeal (mark M F γ)) e q₀ (m+1) (q^n*z) := by
       rw [←hf']
       exact fun a ht => hf.2 γ hγ _ (Nat.le_of_lt_succ ht)
-    exact ht.swap_ride he h₂ l (Nat.lt_succ_of_le hl)
+    exact ht.swap_ride hq₀ hqe h₂ l (Nat.lt_succ_of_le hl)
   exact (hP.mem_or_mem (ha.atBase hb)).resolve_left (fun h => hc (hP.mem_of_pow_mem _ h))
 
-lemma agrees.peelAll
-    (h : ∀ i ≤ g, agrees (dense M F A (cutBox d₀ w a₀) b₀ e m)
+lemma agrees.peelAll {q₀ : ℕ}
+    (h : ∀ i ≤ g, agrees (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m)
       ((pderiv v)^[i] (q^n*z)))
-    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W) (hp : W.IsPrime)
-    (he : 0 < e) (hn : 2*(m+1) ≤ n)
+    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W) (hp : W.IsPrime)
+    (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*(m/q₀+1) ≤ n)
     (hu : Screen.flip t v) (hl : Lock (liftIdeal W) v) (hm : OpenThree (liftIdeal W))
     (hW : extend (liftIdeal W) v = Ideal.span {q}) (hq : q ≠ 0) (hd : q.totalDegree < p7000) :
     allThrough (liftIdeal W) v g z := by
@@ -867,7 +903,7 @@ lemma agrees.peelAll
   intro i hi
   have ht := h i hi
   rw [iter_fixed hpow] at ht
-  exact ht.peel hb hp he hn hq h₂ (gen_live hP hl hW hd hq hm) (ride_out hP hl hu hW hd hq hm)
+  exact ht.peel hb hp hq₀ hqe hn hq h₂ (gen_live hP hl hW hd hq hm) (ride_out hP hl hu hW hd hq hm)
 
 
 end Ladder
@@ -902,7 +938,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingScreenAway : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -923,12 +959,12 @@ lemma gridOf {U : System} (h : Tuned U d₀ w a₀ b₀ g g)
     · exact hh j hj i hi
   exact ⟨f,hf,hn,fun i hi j hj => (ha i j hi hj).atBase hb,fun j hj => ha 0 j (Nat.zero_le _) hj⟩
 
-lemma Tuned.avoid_lock (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
+lemma Tuned.avoid_lock {q₀ : ℕ} (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m)
       d₀ w a₀ b₀ g g)
     (hp : W.IsPrime) (ha : Axes (liftIdeal W) x y) (h₃ : d5 W = 3)
     (hu : Screen.flip t v) (hl : Lock (liftIdeal W) v) (hm : OpenThree (liftIdeal W))
-    (he : 0 < e) (hn : 2*(m+1) ≤ g+1) (hg : g < p7000) (hw : w/2 ≤ g)
-    (hd : d₀+a₀+b₀ < p7000) : ¬baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W := by
+    (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*(m/q₀+1) ≤ g+1) (hg : g < p7000) (hw : w/2 ≤ g)
+    (hd : d₀+a₀+b₀ < p7000) : ¬baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W := by
   intro hb
   obtain ⟨f,hf,hf0,hgrid,hj⟩ := gridOf h hu hb
   have hs := (box_total (h.size _ hf)).trans_lt hd
@@ -946,7 +982,7 @@ lemma Tuned.avoid_lock (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
   have hs0 : s ≠ 0 := right_ne_zero_of_mul (hs' ▸ ha₀)
   have hh : pack BaseField f = q^(g+1+multiplicity q a)*s := by rw [ha',pow_add q (g+1),mul_assoc,←hs']
   rw [hh] at hj hE hs
-  have ht := agrees.peelAll hj hb hp he (hn.trans (Nat.le_add_right _ _)) hu hl hm hq hq0 hqsmall
+  have ht := agrees.peelAll hj hb hp hq₀ hqe (hn.trans (Nat.le_add_right _ _)) hu hl hm hq hq0 hqsmall
   rw [totalDegree_mul_of_isDomain (pow_ne_zero _ hq0) hs0] at hs
   rw [degreeOf_mul_eq (pow_ne_zero _ hq0) hs0] at hE
   have hout := hl.project ha.prime (by omega : s.totalDegree < p7000) (by omega : s.degreeOf 2 ≤ g) ht

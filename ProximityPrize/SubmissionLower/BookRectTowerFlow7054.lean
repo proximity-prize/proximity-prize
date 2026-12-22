@@ -27,7 +27,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTowerFlow : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -50,27 +50,38 @@ lemma At.push (ha : At (W:=W) I R₀ n) (hs : Strong R₀ e m) (hn : n ≤ m)
   rw [show l-e*j = 0 by omega,I.zero]
   exact Submodule.mem_top
 
-def seed (hp : (liftIdeal W).IsPrime) := Tower.push (start hp) (basic 4) 1
-def seeds (hp : (liftIdeal W).IsPrime) := Tower.push (seed hp) (basic 3) 1
+def seed (hp : (liftIdeal W).IsPrime) (q : ℕ) := Tower.push (start hp) (basic 4) q
+def seeds (hp : (liftIdeal W).IsPrime) (q : ℕ) := Tower.push (seed hp q) (basic 3) q
 
-lemma Deep.seed (hh : Deep R₀ e m) (hp : (liftIdeal W).IsPrime) (hn : n ≤ m)
-    (hw : baseOf (R₀.floor n) W) : At (W:=W) (seed hp) R₀ n := by
+lemma base_mem_push {c q : ℕ} {z : Jets5} (hz : z ∈ I.part q) (hqc : q ≤ c) :
+    z ∈ (Tower.push I D c).part q := by
+  apply push_iff.mpr
+  intro i
+  cases i with
+  | zero => simpa using hz
+  | succ i =>
+    have h0 : q - c * (i + 1) = 0 := by rw [Nat.mul_succ]; omega
+    rw [h0, I.zero]
+    exact Submodule.mem_top
+
+lemma Deep.seed {q : ℕ} (hh : Deep R₀ e q m) (hp : (liftIdeal W).IsPrime) (hn : n ≤ m)
+    (hw : baseOf (R₀.floor n) W) : At (W:=W) (seed hp q) R₀ n := by
   intro l k f hf hl
   apply push_iff.mpr
   intro j
-  by_cases he : l-1*j = 0
+  by_cases he : l-q*j = 0
   · rw [he,(start hp).zero];exact Submodule.mem_top
   simp only [start,ite_eq_right he]
   exact hh.order hn hw hf 0 j (by omega)
 
-lemma Deep.seeds (hh : Deep R₀ e m) (hp : (liftIdeal W).IsPrime) (hn : n ≤ m)
-    (hw : baseOf (R₀.floor n) W) : At (W:=W) (seeds hp) R₀ n := by
+lemma Deep.seeds {q : ℕ} (hh : Deep R₀ e q m) (hp : (liftIdeal W).IsPrime) (hn : n ≤ m)
+    (hw : baseOf (R₀.floor n) W) : At (W:=W) (seeds hp q) R₀ n := by
   intro l k f hf hl
   apply push_iff.mpr
   intro i
   apply push_iff.mpr
   intro j
-  by_cases he : l-1*i-1*j = 0
+  by_cases he : l-q*i-q*j = 0
   · rw [he,(start hp).zero];exact Submodule.mem_top
   simp only [start,ite_eq_right he]
   have h := hh.order hn hw hf i j (by omega)
@@ -110,41 +121,42 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTowerFlat : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 open Absolute Tower
 
 
-lemma Deep.flat (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
+lemma Deep.flat {q : ℕ} (h : Deep R₀ e q m) (hy : Strong R₀ e m) (hq : 0 < q) (hqe : q ≤ e)
     (h₀ : RecordAt R₀ W a b f r s) (hn : n ≤ m)
     (hb : baseOf (R₀.floor n) W) (hL : Warrants W [f,r,s] l)
     (hv : movingAt (liftIdeal W) 4) (hw : d5 W = 2) (hmax : n < 4000)
-    (hpay : 10001*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
+    (hpay : 10001*q*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
   by_cases hj : 0 < j
   swap
   · omega
+  have he : 0 < e := by omega
   have hp := hL.path.stop
   have hP : (liftIdeal W).IsPrime := Ideal.map_isPrime_of_equiv _
   obtain ⟨z,hz,hD⟩ := hv
   obtain ⟨u,hu,v,hv,he₁,h₂⟩ := Tower.Four.first hP hw.le
-  obtain ⟨D,hD',q,hq,hqv,hqu,hqD⟩ := Tower.Four.second hP hw.le hu
-  have h₁ : Paid hP (Ladder.seed hP) 1 1 :=
-    (Tower.ready hP).lift (by decide : 0 < 1) (unlimited hP hz) (show basic 4 z ∉ liftIdeal W from hD)
-  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ 1) h₂
-  have hq' := hv'.lift he (preserve (preserve (unlimited hP hq) hqv 1) hqu e) hqD
-  rw [show (1+1+1)*e*((1+1)*e*1)=6*e*e by ring] at hq'
-  have ht : At (W:=W) (push (push (Ladder.seed hP) (basic u) e) D e) R₀ n :=
+  obtain ⟨D,hD',q',hq',hqv,hqu,hqD⟩ := Tower.Four.second hP hw.le hu
+  have h₁ : Paid hP (Ladder.seed hP q) 1 (1*q*1) :=
+    (Tower.ready hP).lift hq (unlimited hP hz) (show basic 4 z ∉ liftIdeal W from hD)
+  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ q) h₂
+  have hq'' := hv'.lift he (preserve (preserve (unlimited hP hq') hqv q) hqu e) hqD
+  rw [show (1+1+1)*e*((1+1)*e*(1*q*1))=6*q*e*e by ring] at hq''
+  have ht : At (W:=W) (push (push (Ladder.seed hP q) (basic u) e) D e) R₀ n :=
     At.push (W:=W) (D:=D) (At.push (h.seed hP hn hb) hy hn (D:=basic u) (.inr ⟨_,rfl⟩)) hy hn hD'
   have hpos : 0 < 10000*((n+1)*(n+1-a)*(n+1-b)) :=
-    (show 0 < 10001*e*e*j by positivity).trans_le hpay
+    (show 0 < 10001*q*e*e*j by positivity).trans_le hpay
   have ha : 0 < n+1-a := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hbb : 0 < n+1-b := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   apply hL.length hp
   rw [of_three,trio_span,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_singleton]
-  exact hq'.fee3 he (ht h₀.head (by omega)) (Nat.succ_pos n)
+  exact hq''.fee3 hq he (ht h₀.head (by omega)) (Nat.succ_pos n)
     (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (by omega) hpay hj
 
 
@@ -180,7 +192,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTowerPoint : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -189,33 +201,33 @@ open Absolute Tower
 
 variable {γ : K}
 
-def pin (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K) (i : Fin 5) :
+def pin (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K) (i : Fin 5) :
     Jets5 := MvPolynomial.X i - MvPolynomial.C (lifted parameter (jetPoint M F γ) i)
 
-lemma pin_mem (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K)
+lemma pin_mem (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K)
     (i : Fin 5) : pin M F γ i ∈ liftIdeal (mark M F γ) := by
   rw [mark,in_mark,pin,map_sub,eval_X,eval_C,sub_self]
 
-lemma pin_move (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K)
+lemma pin_move (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K)
     (i j : Fin 5) : basic j (pin M F γ i) = if j = i then 1 else 0 := by
   rw [pin,map_sub,basic_X,basic_apply,pderiv_C,sub_zero]
 
-lemma point_rank (hp : (liftIdeal (mark M F γ)).IsPrime) (he : 0 < e) :
-    Paid hp (push (push (push (seeds hp) (basic 2) e) (basic 1) e) (basic 0) e) 5 (120*e*e*e) := by
+lemma point_rank {q : ℕ} (hp : (liftIdeal (mark M F γ)).IsPrime) (hq : 0 < q) (he : 0 < e) :
+    Paid hp (push (push (push (seeds hp q) (basic 2) e) (basic 1) e) (basic 0) e) 5 (120*q*q*e*e*e) := by
   have hl (i) : basic i (pin M F γ i) ∉ liftIdeal (mark M F γ) := by
     rw [pin_move,ite_eq_left rfl];exact Ideal.IsPrime.one_notMem hp
   have hn (i j : Fin 5) (hne : i ≠ j) : basic j (pin M F γ i) = 0 := by
     rw [pin_move,ite_eq_right hne.symm]
   have hz (i) := unlimited hp (pin_mem M F γ i)
-  have h₁ := (Tower.ready hp).lift (by decide : 0 < 1) (hz 4) (hl 4)
-  have h₂ := h₁.lift (by decide : 0 < 1) (preserve (hz 3) (hn 3 4 (by decide)) 1) (hl 3)
-  have h₃ := h₂.lift he (preserve (preserve (hz 2) (hn 2 4 (by decide)) 1)
-    (hn 2 3 (by decide)) 1) (hl 2)
-  have h₄ := h₃.lift he (preserve (preserve (preserve (hz 1) (hn 1 4 (by decide)) 1)
-    (hn 1 3 (by decide)) 1) (hn 1 2 (by decide)) e) (hl 1)
-  have h₅ := h₄.lift he (preserve (preserve (preserve (preserve (hz 0) (hn 0 4 (by decide)) 1)
-    (hn 0 3 (by decide)) 1) (hn 0 2 (by decide)) e) (hn 0 1 (by decide)) e) (hl 0)
-  have h : 5*e*(4*e*(3*e*(2*1*(1*1*1)))) = 120*e*e*e := by ring
+  have h₁ := (Tower.ready hp).lift hq (hz 4) (hl 4)
+  have h₂ := h₁.lift hq (preserve (hz 3) (hn 3 4 (by decide)) q) (hl 3)
+  have h₃ := h₂.lift he (preserve (preserve (hz 2) (hn 2 4 (by decide)) q)
+    (hn 2 3 (by decide)) q) (hl 2)
+  have h₄ := h₃.lift he (preserve (preserve (preserve (hz 1) (hn 1 4 (by decide)) q)
+    (hn 1 3 (by decide)) q) (hn 1 2 (by decide)) e) (hl 1)
+  have h₅ := h₄.lift he (preserve (preserve (preserve (preserve (hz 0) (hn 0 4 (by decide)) q)
+    (hn 0 3 (by decide)) q) (hn 0 2 (by decide)) e) (hn 0 1 (by decide)) e) (hl 0)
+  have h : 5*e*(4*e*(3*e*(2*q*(1*q*1)))) = 120*q*q*e*e*e := by ring
   rw [←h]; exact h₅
 
 
@@ -251,7 +263,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTowerFiveFee : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -260,23 +272,29 @@ open Absolute Tower
 
 variable {p₀ q₀ : Poly5} {γ : K}
 
-lemma Deep.five (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
+lemma Deep.five {q : ℕ} (h : Deep R₀ e q m) (hy : Strong R₀ e m)
+    (hq : 0 < q) (hqe : q ≤ e) (hqs : q ≤ 4000)
     (h₀ : RecordAt R₀ (mark M F γ) a b f r s)
     (hp₀ : p₀ ∈ R₀.floor n) (hq₀ : q₀ ∈ R₀.floor m)
     (hb : baseOf (R₀.floor m) (mark M F γ))
     (hL : Warrants (mark M F γ) [f,r,s,p₀,q₀] l) (hmax : m < 4000)
-    (hpay : 10001*e*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
+    (hpay : 10001*q*e*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
   by_cases hj : 0 < j
   swap
   · omega
+  have he : 0 < e := by omega
   have hp := hL.path.stop
   have hP : (liftIdeal (mark M F γ)).IsPrime := Ideal.map_isPrime_of_equiv _
-  have ht : At (W:=mark M F γ) (push (push (push (Ladder.seeds hP) (basic 2) e)
+  have ht : At (W:=mark M F γ) (push (push (push (Ladder.seeds hP q) (basic 2) e)
       (basic 1) e) (basic 0) e) R₀ m := by
     exact At.push (At.push (At.push (h.seeds hP le_rfl hb) hy le_rfl (.inr ⟨2,rfl⟩)) hy
       le_rfl (.inr ⟨1,rfl⟩)) hy le_rfl (.inr ⟨0,rfl⟩)
+  have hqmem : pack BaseField q₀ ∈ (push (push (push (Ladder.seeds hP q) (basic 2) e)
+      (basic 1) e) (basic 0) e).part q :=
+    base_mem_push (base_mem_push (base_mem_push (base_mem_push (base_mem_push
+      (unlimited hP (mem_pack.mpr (hb q₀ hq₀)) q) le_rfl) le_rfl) hqe) hqe) hqe
   have hpos : 0 < 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n)) :=
-    (show 0 < 10001*e*e*e*j by positivity).trans_le hpay
+    (show 0 < 10001*q*e*e*e*j by positivity).trans_le hpay
   have ha : 0 < m+1-a := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hbb : 0 < m+1-b := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hn : 0 < m+1-n := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
@@ -287,8 +305,8 @@ lemma Deep.five (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
     congr 1;ext z;simp;tauto
   rw [ht5,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_insert_eq,Set.image_singleton]
-  exact (point_rank hP he).fee5 he (ht h₀.head (by omega)) (Nat.succ_pos m)
-    (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (ht hp₀ (by omega)) hn (ht hq₀ le_rfl)
+  exact (point_rank hP hq he).fee5 hq he (ht h₀.head (by omega)) (Nat.succ_pos m)
+    (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (ht hp₀ (by omega)) hn hqmem
     (by omega) hpay hj
 
 
@@ -335,7 +353,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -395,22 +413,25 @@ variable {π : Pilot R₀ n} {levels : List ℕ}
 
 variable {α β N e : ℕ} {x y q : Jets5} {t₀ : Fin 5}
 variable {T₀ : Tables} {γ : K}
-structure RingCap (R₀ : Ramp) (e m n d b : ℕ) (T₀ : Tables) where
+structure RingCap (R₀ : Ramp) (e q₀ m n d b : ℕ) (T₀ : Tables) where
   small : m < 4000
   positive : 0 < e
+  qpos : 0 < q₀
+  qe : q₀ ≤ e
+  qsmall : q₀ ≤ 4000
   four : d ≤ n
   three : b ≤ n
   step : n ≤ m
-  flat : 10001*e*e*T₀.B.flat.w ≤ 10000*((n+1)*(n+1-d)*(n+1-b))
+  flat : 10001*q₀*e*e*T₀.B.flat.w ≤ 10000*((n+1)*(n+1-d)*(n+1-b))
   v : ℕ
   vp : 0 < v
-  last : 10001*e*e*e*v ≤ 10000*((m+1)*(m+1-d)*(m+1-b)*(m+1-n))
-  cost3 : 10001*e*T₀.B.surface.w ≤ 10000*((n+1)*(n+1-d)*(n+1-b))
-  cost4 : 10001*e*e*T₀.endFee.w ≤ 10000*((m+1)*(m+1-d)*(m+1-b)*(m+1-n))
+  last : 10001*q₀*e*e*e*v ≤ 10000*((m+1)*(m+1-d)*(m+1-b)*(m+1-n))
+  cost3 : 10001*q₀*q₀*e*T₀.B.surface.w ≤ 10000*((n+1)*(n+1-d)*(n+1-b))
+  cost4 : 10001*q₀*q₀*e*e*T₀.endFee.w ≤ 10000*((m+1)*(m+1-d)*(m+1-b)*(m+1-n))
   flow : Strong R₀ e m
 
-lemma RingCap.primary (h : RingCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hw : Port π m W)
+lemma RingCap.primary {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀)
+    (hh : Deep R₀ e q₀ m) (hw : Port π m W)
     (ha : OpenAt R₀ 4 d W) (hb : OpenAt R₀ 3 b W) (hp : BelowPoint W) :
     strongAt T₀.B π W := by
   obtain ⟨a,k,f,r,s,_,_,hr,hL⟩ := hw.choose hp
@@ -420,25 +441,25 @@ lemma RingCap.primary (h : RingCap R₀ e m n d b T₀)
   have hm := h.small
   constructor
   · intro hv
-    apply hh.flat h.flow h.positive hr h.step hw.here hL hv hw.dim (by omega)
+    apply hh.flat h.flow h.qpos h.qe hr h.step hw.here hL hv hw.dim (by omega)
     exact h.flat.trans (by gcongr)
   · intro hv
-    apply hh.bill3 h.positive hr h.step hw.here hL hv (by omega)
+    apply hh.bill3 h.qpos h.qe hr h.step hw.here hL hv (by omega)
     exact h.cost3.trans (by gcongr)
 
 
-lemma RingCap.secondary (h : RingCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hw : Quay π m W)
+lemma RingCap.secondary {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀)
+    (hh : Deep R₀ e q₀ m) (hw : Quay π m W)
     (ha : OpenAt R₀ 4 d W) (hb : OpenAt R₀ 3 b W) (hp : BelowPoint W)
     (hx : ∃ x y, Axes (liftIdeal W) x y) : T₀.endFee.w ≤ times4 π W := by
   obtain ⟨a,i,f,r,s,g,_,hr,hg,hL⟩ := hw.choose hp
   have h1 := hr.first.le ha le_rfl
   have h2 := hr.second.le hb le_rfl
-  apply hh.unconditional h.flow h.positive hr hg hw.here hL hw.dim hx h.small
+  apply hh.unconditional h.flow h.qpos h.qe hr hg hw.here hL hw.dim hx h.small
   exact h.cost4.trans (by gcongr)
 
-lemma RingCap.at_mark (h : RingCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hA : A ⊆ Γ)
+lemma RingCap.at_mark {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀)
+    (hh : Deep R₀ e q₀ m) (hA : A ⊆ Γ)
     (ha : OpenAt R₀ 4 d (mark M F γ)) (hb : OpenAt R₀ 3 b (mark M F γ))
     (ht : baseOf (R₀.floor m) (mark M F γ)) :
     CountsAt π m T₀ A M F γ := by
@@ -492,7 +513,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -557,7 +578,7 @@ variable {T₀ : Tables} {γ : K}
 def stopPaid (P : Ideal Poly5) (s₀ : List Move) (v : ℕ) :=
   Pass P s₀ ⊥ ∧ v ≤ visit P s₀ ⊥
 
-lemma RingCap.final_fee (h : RingCap R₀ e m n d b T₀) (hh : Deep R₀ e m)
+lemma RingCap.final_fee {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀) (hh : Deep R₀ e q₀ m)
     (hr : Harbor π m (mark M F γ))
     (ha : OpenAt R₀ 4 d (mark M F γ)) (hb : OpenAt R₀ 3 b (mark M F γ))
     (h₂ : OpenAt R₀ 2 n (mark M F γ)) (h₁ : OpenAt R₀ 1 m (mark M F γ)) :
@@ -580,7 +601,7 @@ lemma RingCap.final_fee (h : RingCap R₀ e m n d b T₀) (hh : Deep R₀ e m)
   obtain rfl := ht₄.none
   have hx : RecordAt R₀ (mark M F γ) i k f r s :=
     ⟨hI.le hK.1 (by decide),hI,hK,hf,hrr,hs⟩
-  exact hh.five h.flow h.positive hx hu hz hr.here hm h.small (h.last.trans (by gcongr))
+  exact hh.five h.flow h.qpos h.qe h.qsmall hx hu hz hr.here hm h.small (h.last.trans (by gcongr))
 
 
 end Ladder
@@ -626,7 +647,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -711,7 +732,7 @@ lemma Funds.weighted {v : ℕ} (hv : 0 < v) (h : Funds D s₀ ∅) (hl : s₀.le
 def paidTotal (T₀ : Tables) (v : ℕ) := T₀.B.total + (T₀.thin.total + (T₀.endFee.total + area T₀.last / v))
 
 def receiptV (v : ℕ) (π : Pilot R₀ n) (m : ℕ) (T₀ : Tables) (A : Finset K)
-    (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K) :=
+    (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K) :=
   let η := linkAt R₀ m M F
   sheetCharge π T₀.B A η γ ∨ ticket (walk4 π) {4} T₀.thin A η γ ∨
     ticket (walk4 π) {4} T₀.endFee A η γ ∨ stopPaid (mark M F γ) (walk4 π ++ [π.move]) v
@@ -791,7 +812,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -852,7 +873,7 @@ variable {π : Pilot R₀ n} {levels : List ℕ}
 variable {α β N e : ℕ} {x y q : Jets5} {t₀ : Fin 5}
 variable {T₀ : Tables} {γ : K}
 
-theorem RingCap.count (h : RingCap R₀ e m n d b T₀) (hh : Deep R₀ e m)
+theorem RingCap.count {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀) (hh : Deep R₀ e q₀ m)
     (book : DirectEdition R₀ M T₀)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     (hA : A ⊆ Γ) (hs : Δ ⊆ A)

@@ -111,8 +111,8 @@ lemma tang_price (d a : ℕ) :
 
 
 
-lemma tang_bound {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178856 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma tang_bound {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178846 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     (hf : Irreducible f) (h1 : f.degreeOf 1 = 0) (h2 : f.degreeOf 2 = 0)
     (hpos : 0 < f.degreeOf 0) (hd : f.degreeOf 0 ≤ 140)
     (hc : HasCap4 f ((f.degreeOf 0,0,0,0),f.degreeOf 3))

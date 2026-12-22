@@ -28,8 +28,8 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingAbsoluteSteps : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 open Absolute
@@ -57,24 +57,24 @@ lemma word_commutes {D : Op} (hd : allowed D) (w : List (Fin 5)) (f : Jets5) :
   | nil => rfl
   | cons i w ih => rw [iterateD,iterateD,ih];exact hd.goodOp i _
 
-lemma dense.flow {D : Op} (hd : allowed D) (he : 0 < e)
-    (hf : f ∈ dense M F A C b e m) (hn : n+e ≤ m) :
-    act D f ∈ dense M F A C b e n := by
+lemma dense.flow {D : Op} (hd : allowed D) (hqe : q ≤ e)
+    (hf : f ∈ dense M F A C b e q m) (hn : n+e ≤ m) :
+    act D f ∈ dense M F A C b e q n := by
   refine ⟨act_size hf.1 hd,?_⟩
   intro γ hγ w hw
   rw [packed_act,word_commutes hd]
   apply mark_move hd (hf.2 _ hγ w (by omega))
   intro t
-  have hs := stepWt_le he t
+  have hs := stepWt_le hqe t
   exact hf.2 _ hγ (t::w) (by simp only [wordWt,List.map_cons,List.sum_cons];unfold wordWt at hw;omega)
 
 def Strong (R₀ : Ramp) (e m : ℕ) :=
   ∀ D : Op, allowed D → ∀ i, i+e ≤ m → ∀ f ∈ R₀.floor i, act D f ∈ R₀.floor (i+e)
 
-lemma weightedRamp.strong (he : 0 < e) (hx : ¬baseOf (dense M F A C b e m) ⊥) :
-    Strong (weightedRamp M F A C b e m hx) e m := by
+lemma weightedRamp.strong (hqe : q ≤ e) (hx : ¬baseOf (dense M F A C b e q m) ⊥) :
+    Strong (weightedRamp M F A C b e q m hx) e m := by
   intro D hd i hi f hf
-  exact dense.flow (m:=m-i) hd he hf (n:=m-(i+e)) (by omega)
+  exact dense.flow (m:=m-i) hd hqe hf (n:=m-(i+e)) (by omega)
 
 lemma Strong.repeated {D : Op} (h : Strong R₀ e m) (hd : allowed D)
     (hf : f ∈ R₀.floor k) (hl : k+e*l ≤ m) :
@@ -125,8 +125,8 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingRide : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 
@@ -227,8 +227,8 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingUnbox : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 
@@ -344,8 +344,8 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingRideDegree : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 
@@ -453,8 +453,8 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingRideSize : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 

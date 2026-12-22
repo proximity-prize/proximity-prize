@@ -135,7 +135,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingScreenFree : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -143,28 +143,28 @@ variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 open Contact Screen
 variable {r v : Fin 5} {d₀ w a₀ b₀ g : ℕ} {q z : Jets5}
 
-theorem Tuned.away (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
+theorem Tuned.away {q₀ : ℕ} (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m)
       d₀ w a₀ b₀ g g)
     (hp : W.IsPrime) (ha : Axes (liftIdeal W) x y) (h₃ : d5 W = 3)
     (ht : movingAt (liftIdeal W) 2) (hm : OpenThree (liftIdeal W))
-    (he : 0 < e) (hn : 2*(m+1) ≤ g+1) (hg : g < p7000) (hw : w ≤ g+g)
-    (hd : d₀+a₀+b₀ < p7000) : ¬baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W := by
+    (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*(m/q₀+1) ≤ g+1) (hg : g < p7000) (hw : w ≤ g+g)
+    (hd : d₀+a₀+b₀ < p7000) : ¬baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W := by
   have hw' : w/2 ≤ g := by omega
   rcases Screen.fork ha h₃ ht with hs|⟨u,v,hu,hl⟩
   · exact h.clear hd hw hw' hw' hs hm
-  · exact h.avoid_lock hp ha h₃ hu hl hm he hn hg hw' hd
+  · exact h.avoid_lock hp ha h₃ hu hl hm hq₀ hqe hn hg hw' hd
 
-theorem Tuned.no_peak (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e m)
+theorem Tuned.no_peak {q₀ : ℕ} (h : Tuned (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m)
       d₀ w a₀ b₀ g g)
     (hp : W.IsPrime) (h₃ : d5 W = 3)
-    (he : 0 < e) (hn : 2*(m+1) ≤ g+1) (hg : g < p7000) (hw : w ≤ g+g)
+    (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*(m/q₀+1) ≤ g+1) (hg : g < p7000) (hw : w ≤ g+g)
     (hd : d₀+a₀+b₀ < p7000)
-    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e m) W) :
+    (hb : baseOf (dense M F A (cutBox d₀ w a₀) b₀ e q₀ m) W) :
     (¬∃ x y, Axes (liftIdeal W) x y) ∨ (¬movingAt (liftIdeal W) 2) ∨
     ¬ OpenThree (liftIdeal W) := by
   by_contra! hh
   obtain ⟨⟨x,y,ha⟩,ht,hm⟩ := hh
-  exact h.away hp ha h₃ ht hm he hn hg hw hd hb
+  exact h.away hp ha h₃ ht hm hq₀ hqe hn hg hw hd hb
 
 
 end Ladder
@@ -455,7 +455,7 @@ lemma Level.cross {t : ℕ} (h : Level D (yard t)) (hd : DimLE4 S 2) (hl : Bound
       swap S (scaleClass4 t UClass4) J0Class4,md_scale hd chamber4_J0 chamber4_U]
   linarith only [nn hd J0Class4 J0Class4,nn hd (scaleClass4 t UClass4) (scaleClass4 t UClass4)]
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {Δ : Finset K} {H : ℕ} {E : Bounds}
 theorem Level.invoice (h : Level D unitClass4) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
     (hp : S.IsPrime) (hd : DimLE4 S 2 ∧ ¬DimLE4 S 1) (hl : Bound (locus parameter S) 2)
@@ -731,8 +731,8 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 open MvPolynomial
-variable {W : Ideal Poly5} {D : Bounds} {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ : Finset K}
+variable {W : Ideal Poly5} {D : Bounds} {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ : Finset K}
 
 def Horizon (D : Bounds) :=
   ∀ i ∈ ({2,3,4} : Finset (Fin 5)), D.c i = unitClass4 ∧ D.b i = 1
@@ -924,8 +924,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 def walk2 (π : Pilot R₀ n) := [π.move,π.move]
 def times2 (π : Pilot R₀ n) (W : Ideal Poly5) := visit W (walk2 π) ⊥
@@ -959,7 +959,7 @@ lemma Second.choose (h : Second R₀ d b W) (π : Pilot R₀ n) (hp : BelowPoint
   obtain rfl := ht'.none
   exact ⟨f,r,hf,hr,hm⟩
 lemma Second.weight (h : Second R₀ d b W) (π : Pilot R₀ n) (hp : BelowPoint W)
-    (hh : Deep R₀ e m) (ht : b ≤ m) (hc : b+1 ≤ 500)
+    (hh : Deep R₀ e 1 m) (ht : b ≤ m) (hc : b+1 ≤ 500)
     (hx : ∃ x y, Axes (liftIdeal W) x y) :
     (b+1)*(b+1-d) ≤ times2 π W := by
   obtain ⟨f,r,hf,hr,hL⟩ := h.choose π hp

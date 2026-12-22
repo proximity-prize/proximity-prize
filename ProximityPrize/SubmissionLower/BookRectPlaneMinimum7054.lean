@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open MvPolynomial
 lemma degree_three {P : Ideal Jets5} (hp : P ≠ ⊤)
@@ -130,8 +130,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 
@@ -238,8 +238,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7049.Lift
 
@@ -332,8 +332,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 def Budgeted (π : Pilot R₀ n) (d b w : ℕ) (W : Ideal Poly5) :=
   Second R₀ d b W ∧ Grounded W ∧ w ≤ times2 π W
@@ -368,7 +368,7 @@ lemma SliceBudget.total (h : SliceBudget R₀ D E G w t) (hm : RangeOK M) (hs : 
     exact add_le_add (mul_le_mul_of_nonneg_left (hor D h.main.rows) (by norm_num)) (hor G h.rows)
 
 lemma SliceBudget.active (h : SliceBudget R₀ D E G w t) (π : Pilot R₀ n) (hm : RangeOK M)
-    (hh : Deep R₀ e m) (ht : b ≤ m) (hc : b+1 ≤ 500) (hw : w ≤ (b+1)*(b+1-d))
+    (hh : Deep R₀ e 1 m) (ht : b ≤ m) (hc : b+1 ≤ 500) (hw : w ≤ (b+1)*(b+1-d))
     (hs : Δ ⊆ Γ)
     (ho : ∀ γ ∈ Δ, ∃ W, Second R₀ d b W ∧ Grounded W ∧ (∃ x y, Axes (liftIdeal W) x y) ∧
       W ≤ mark M F γ) :

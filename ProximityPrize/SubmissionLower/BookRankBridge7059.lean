@@ -29,7 +29,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -49,9 +49,9 @@ variable {B : Finset K} {g₀ : Poly4} {r₀ : ℕ}
 
 def now (d : Seed) (r : ℕ) : Seed := ⟨d.grid,d.a,r,r⟩
 
-lemma use_now (hm : Interval M₀ lo hi)
-    (hc : enough (now d r) lo hi 0 0 i n = true) :
-    spend 47787 (3*M₀.overhead.toNat) i n ≤ r := by
+lemma use_now {q₀ : ℕ} (hm : Interval M₀ lo hi) (hq : 0 < q₀)
+    (hc : enough (now d r) lo hi 0 0 i q₀ n = true) :
+    spend 47777 (3*M₀.overhead.toNat) i q₀ n ≤ r := by
   obtain ⟨v,hv⟩ := interpolate hm.base hm.top r r
   have hx : v = r := by
     obtain ⟨a,b,ha,_,he⟩ := hv.mix
@@ -59,10 +59,33 @@ lemma use_now (hm : Interval M₀ lo hi)
   subst v
   simp only [enough,Bool.and_eq_true,decide_eq_true_eq,now] at hc
   simpa only [order,tax,Nat.zero_mul,Nat.mul_zero,Nat.add_zero,Nat.zero_add] using
-    hv.order_le hc.1 hc.2
+    hv.order_le hq hc.1 hc.2
+
+abbrev testStrip (d₁ d₂ : Seed) (s₂ : Strip) (lo hi r₁ : ℕ) :=
+  Leaf (finish d₁) s₂.base (now d₁ r₁) d₂ lo hi 0
 
 abbrev testRow (d₁ d₂ : Seed) (lo hi r₁ : ℕ) :=
-  Leaf (finish d₁) (whole d₂).base (now d₁ r₁) d₂ lo hi 0
+  testStrip d₁ d₂ (whole d₂) lo hi r₁
+
+theorem pieceStrip (h : testStrip d₁ d₂ s₂ lo hi r₁ r₂ N)
+    (rule : IsolatedJet22JSpec7014) (hm : Interval M₀ lo hi)
+    (hq : Hold M₀ P d₁.grid.D d₁.grid.w d₁.a r₁ g₀)
+    {f : Stash M₀ P d₂ lo hi 1} (hf : Within f s₂)
+    (h₂ : s₂.run = true) (hA : A ⊆ Γ)
+    (hvq : ∀ γ ∈ A, clear M₀ P g₀ γ) (ha : ∀ γ ∈ A, f.split.good r₂ γ) :
+    (A.card:ℚ) ≤ N := by
+  obtain ⟨s,m,n,hp,hr⟩ := h
+  simp only [Range.ready,Bool.and_eq_true,decide_eq_true_eq] at hr
+  obtain ⟨⟨⟨⟨⟨⟨x₁,x₂⟩,⟨y₁,y₂⟩⟩,⟨⟨aq,af⟩,bf⟩⟩,⟨⟨ht,hm'⟩,hn'⟩⟩,⟨hc,hd⟩⟩,hn⟩ := hr
+  have hg := hp.sound.base.ep
+  have hqq := hp.sound.base.qp
+  have hu := Layer.grant hq hA hvq hqq hg (use_now hm hqq hc)
+  have hv := hf.grant h₂ hA (fun γ hγ => ha γ hγ) hqq hg hd
+  have hv' := congrArg (fun b => Grant M₀ P A s₂.base.cap d₂.a b s.p.e s.p.q n f.split.f) (Nat.one_mul d₂.a)
+  have hh : Fits s.p (Slim.box d₁.grid.D d₁.grid.w) s₂.base.cap d₁.a d₂.a m n :=
+    ⟨⟨x₁,x₂,Nat.div_le_div_right x₂,x₂⟩,Box.packed y₁ y₂,aq,af,bf,ht,hm',hn'⟩
+  have hbid := hp.sound.bid hm.rangeOK hm.top (hp.deliver P hm) hh
+  exact (hbid.count rule hm.rangeOK hA hu (hv'.mp hv)).trans (Nat.cast_le.mpr hn)
 
 theorem piece (h : testRow d₁ d₂ lo hi r₁ r₂ N)
     (rule : IsolatedJet22JSpec7014) (hm : Interval M₀ lo hi)
@@ -70,18 +93,8 @@ theorem piece (h : testRow d₁ d₂ lo hi r₁ r₂ N)
     {f : Stash M₀ P d₂ lo hi 1} (hf : Within f (whole d₂))
     (h₂ : (whole d₂).run = true) (hA : A ⊆ Γ)
     (hvq : ∀ γ ∈ A, clear M₀ P g₀ γ) (ha : ∀ γ ∈ A, f.split.good r₂ γ) :
-    (A.card:ℚ) ≤ N := by
-  obtain ⟨s,m,n,hp,hr⟩ := h
-  simp only [Range.ready,Bool.and_eq_true,decide_eq_true_eq] at hr
-  obtain ⟨⟨⟨⟨⟨⟨x₁,x₂⟩,⟨y₁,y₂⟩⟩,⟨⟨aq,af⟩,bf⟩⟩,⟨⟨ht,hm'⟩,hn'⟩⟩,⟨hc,hd⟩⟩,hn⟩ := hr
-  have hg := hp.sound.base.ep
-  have hu := Layer.grant hq hA hvq hg (use_now hm hc)
-  have hv := hf.grant h₂ hA (fun γ hγ => ha γ hγ) hg hd
-  have hv' := congrArg (fun b => Grant M₀ P A (whole d₂).base.cap d₂.a b s.p.e n f.split.f) (Nat.one_mul d₂.a)
-  have hh : Fits s.p (Slim.box d₁.grid.D d₁.grid.w) (whole d₂).base.cap d₁.a d₂.a m n :=
-    ⟨⟨x₁,x₂,Nat.div_le_div_right x₂,x₂⟩,Box.packed y₁ y₂,aq,af,bf,ht,hm',hn'⟩
-  have hbid := hp.sound.bid hm.rangeOK hm.top (hp.deliver P hm) hh
-  exact (hbid.count rule hm.rangeOK hA hu (hv'.mp hv)).trans (Nat.cast_le.mpr hn)
+    (A.card:ℚ) ≤ N :=
+  pieceStrip h rule hm hq hf h₂ hA hvq ha
 
 end Rise
 end
@@ -114,7 +127,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -132,24 +145,47 @@ open Koala7049.Lift
 open Koala7000.StaticDiff (Cstat)
 variable {B : Finset K} {g₀ : Poly4} {r₀ : ℕ}
 
+inductive WindowCover (d f : Seed) (lo hi r n : ℕ) : Box → Prop
+  | last {a : Box} (h : Schedule (strip f a (finish f)) hi n (testStrip d f (strip f a (finish f)) lo hi r)) :
+      WindowCover d f lo hi r n a
+  | more {a b : Box} (h : Schedule (strip f a b) hi n (testStrip d f (strip f a b) lo hi r))
+      (next : WindowCover d f lo hi r n b) : WindowCover d f lo hi r n a
+
+lemma WindowCover.limit {f : Seed} {a₀ : Box} (h : WindowCover d f lo hi r N a₀)
+    (rule : IsolatedJet22JSpec7014) (hm : Interval M₀ lo hi) (hB : B ⊆ Γ)
+    (hq : Hold M₀ P d.grid.D d.grid.w d.a r g₀)
+    (hg : ∀ γ ∈ B, clear M₀ P g₀ γ)
+    (a : Stash M₀ P f lo hi 1) (ha : Below a a₀) : (B.card:ℚ) ≤ N := by
+  induction h with
+  | last hs =>
+    have hu := ha.last
+    obtain ⟨i,j,hL,hc⟩ := hs.take hm hu
+    have hx : Loss B (a.split.good i) ((N:ℚ)-j) := fun D hD hh => hc _ (hD.trans hB) hh
+    obtain ⟨A,hA,ha',hl⟩ := hx.take
+    have hp := pieceStrip hL rule hm hq hu hs.ok (hA.trans hB) (fun γ hγ => hg _ (hA hγ)) ha'
+    linarith only [hl,hp]
+  | @more a₀ b₀ hs _ ih =>
+    rcases ha.split b₀ with h₁ | h₂
+    · obtain ⟨i,j,hL,hc⟩ := hs.take hm h₁
+      have hx : Loss B (a.split.good i) ((N:ℚ)-j) := fun D hD hh => hc _ (hD.trans hB) hh
+      obtain ⟨A,hA,ha',hl⟩ := hx.take
+      have hp := pieceStrip hL rule hm hq h₁ hs.ok (hA.trans hB) (fun γ hγ => hg _ (hA hγ)) ha'
+      linarith only [hl,hp]
+    exact ih h₂
+
 def window (d : Seed) (lo hi r n : ℕ) : Prop :=
   ∃ f : Seed, Ready f.grid ∧ Safe f lo hi 1 ∧
-    Schedule (whole f) hi n (testRow d f lo hi r)
+    WindowCover d f lo hi r n empty
 
 lemma window.limit (h : window d lo hi r N) (rule : IsolatedJet22JSpec7014)
     (hm : Interval M₀ lo hi) (hB : B ⊆ Γ)
     (hq : Hold M₀ P d.grid.D d.grid.w d.a r g₀)
     (hg : ∀ γ ∈ B, clear M₀ P g₀ γ) : (B.card:ℚ) ≤ N := by
-  obtain ⟨f,hf,hy,hs⟩ := h
+  obtain ⟨f,hf,hy,hc⟩ := h
   obtain ⟨a⟩ := hy.obtain P hm hf (.inr rfl)
-  have hu := Within.full a
-  obtain ⟨i,j,hL,hc⟩ := hs.take hm hu
-  have hx : Loss B (a.split.good i) ((N:ℚ)-j) := fun D hD hh => hc _ (hD.trans hB) hh
-  obtain ⟨A,hA,ha,hl⟩ := hx.take
-  have hp := piece hL rule hm hq hu hs.ok (hA.trans hB) (fun γ hγ => hg _ (hA hγ)) ha
-  linarith only [hl,hp]
+  exact hc.limit rule hm hB hq hg a (Below.first a)
 
-def forcedAt (M₀ : P1.ModelAt 35503 u₀ δ) {Γ : Finset K} (P : P1.FamilyAt 178856 M₀ Γ)
+def forcedAt (M₀ : P1.ModelAt 35523 u₀ δ) {Γ : Finset K} (P : P1.FamilyAt 178846 M₀ Γ)
     (d : Seed) (hi r z : ℕ) :=
   Force M₀ P d.grid.D d.grid.w d.a (ceiling hi) r z
 
@@ -183,7 +219,7 @@ def doors (d : Seed) (lo hi : ℕ) : List Stop → Prop
 def costOK (d : Seed) (N : ℕ) (t : Stop) :=
   decide (t.n + 542000 * (finish d).size + t.z ≤ N)
 
-def secured (M₀ : P1.ModelAt 35503 u₀ δ) {Γ : Finset K} (P : P1.FamilyAt 178856 M₀ Γ)
+def secured (M₀ : P1.ModelAt 35523 u₀ δ) {Γ : Finset K} (P : P1.FamilyAt 178846 M₀ Γ)
     (d : Seed) (hi : ℕ) (ts : List Stop) :=
   ∀ t ∈ ts, forcedAt M₀ P d hi t.v t.z
 
@@ -233,7 +269,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -312,7 +348,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -354,7 +390,7 @@ lemma secured.atScore (hs : secured M₀ P d hi ts) (v : ℕ) :
       exact Force.more (Nat.cast_nonneg _) (hs t (List.mem_cons_self ..)) ht le_rfl
     exact ih fun x h => hs x (List.mem_cons_of_mem _ h)
 
-def Page.time (p : Page) (i : ℕ) := p.start + i*47787
+def Page.time (p : Page) (i : ℕ) := p.start + i*47777
 def Page.atCost (p : Page) (ts : List Stop) : ℕ → ℕ
   | 0 => 0
   | i+1 => score ts (p.time i)
@@ -370,7 +406,7 @@ def Page.each (p : Page) (ts : List Stop) (G B : ℕ) : Bool :=
 
 def Page.ok (p : Page) (ts : List Stop) (G B : ℕ) : Bool :=
   let n := p.fees.length
-  decide (p.time n ≤ p.atV+47787) &&
+  decide (p.time n ≤ p.atV+47777) &&
   decide (n ≤ p7000) && decide (p.tithe ≤ p.fromFee n) && p.each ts G B
 
 variable {p : Page}
@@ -421,7 +457,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -510,7 +546,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -607,7 +643,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -630,7 +666,7 @@ variable {ts : List Stop} {G₂ : ℕ} {X₀ X₁ X₂ Y₀ Y₁ Y₂ : ℕ}
 lemma funded (hd : Safe d lo hi 0) (he : d.lower = d.upper) (hg : Ready d.grid)
     (hm : Interval M₀ lo hi) :
     Supply M₀ P d.grid.D d.grid.w d.a
-      (d.grid.S*178856+M₀.overhead.toNat*(d.grid.D+d.grid.w)) d.lower := by
+      (d.grid.S*178846+M₀.overhead.toNat*(d.grid.D+d.grid.w)) d.lower := by
   obtain ⟨v,hv⟩ := interpolate hm.base hm.top d.lower d.upper
   have hx : v = d.lower := by
     obtain ⟨a,b,ha,_,h⟩ := hv.mix
@@ -645,7 +681,7 @@ lemma funded (hd : Safe d lo hi 0) (he : d.lower = d.upper) (hg : Ready d.grid)
 
 def fitAll (d : Seed) (lo hi N : ℕ) (ts : List Stop) :=
   Safe.run d lo hi 0 && decide (d.lower = d.upper) &&
-  decide (d.grid.S*178856+hi*(d.grid.D+d.grid.w) ≤ p7000) &&
+  decide (d.grid.S*178846+hi*(d.grid.D+d.grid.w) ≤ p7000) &&
   decide (d.grid.D < p7000) && (finish d).run &&
   ts.all (costOK d N)
 

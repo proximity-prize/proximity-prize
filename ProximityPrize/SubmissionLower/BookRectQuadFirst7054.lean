@@ -30,7 +30,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadFirst : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -55,7 +55,7 @@ lemma Warrants.firstFour (h : Warrants W [f,r,s,g] n)
   rw [Set.mem_singleton_iff.mp h']
   exact hs
 
-lemma Deep.opening (h : Deep R₀ e m) (h₀ : RecordAt R₀ W a b f r s)
+lemma Deep.opening (h : Deep R₀ e 1 m) (h₀ : RecordAt R₀ W a b f r s)
     (hv : g ∈ R₀.floor n) (hb : baseOf (R₀.floor m) W)
     (hL : Warrants W [f,r,s,g] j) (hx : Axes (liftIdeal W) x y)
     (hl : 0 < l) (hlp : l ≤ p7000) (hk : 0 < k) (hkl : k ≤ l)
@@ -100,7 +100,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadGate : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -114,7 +114,7 @@ lemma Quay.tight (h : Quay π m W)
   four_axes h.prime h.limit hc
     (lt_of_mul_lt_mul_left ((h.scaled hh hw).trans_lt ha) (Nat.cast_nonneg _)) hy
 
-lemma Deep.lowerFour (h : Deep R₀ e m) (hQ : Quay π m W) (hp : BelowPoint W)
+lemma Deep.lowerFour (h : Deep R₀ e 1 m) (hQ : Quay π m W) (hp : BelowPoint W)
     (hx : Axes (liftIdeal W) x y)
     (hb : ∀ i, Peak R₀ 3 i W → i ≤ b)
     (hl : 0 < l) (hlp : l ≤ p7000) (hk : 0 < k) (hkl : k ≤ l)
@@ -169,7 +169,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -295,7 +295,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -406,7 +406,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -471,7 +471,7 @@ def sheetCharge (π : Pilot R₀ n) (B : Bills) (A : Finset K) (η : Ideal Poly5
   ticket (walk3 π) {3,4} B.one A η γ ∨ ticket (walk3 π) {3,4} B.flat A η γ ∨
   ticket (walk3 π) {3,4} B.column A η γ ∨ ticket (walk3 π) {3,4} B.surface A η γ
 
-structure Direct (R₀ : Ramp) (M : P1.ModelAt 35503 u del) (B : Bills) where
+structure Direct (R₀ : Ramp) (M : P1.ModelAt 35523 u del) (B : Bills) where
   one : threeRows R₀ B.one.D
   flat : threeRows R₀ B.flat.D
   spatial : Bounds
@@ -576,7 +576,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -638,7 +638,7 @@ variable {α β N e : ℕ} {x y q : Jets5} {t₀ : Fin 5}
 variable {γ : K}
 variable {T₀ : Tables}
 
-structure DirectEdition (R₀ : Ramp) (M : P1.ModelAt 35503 u del) (T₀ : Tables) where
+structure DirectEdition (R₀ : Ramp) (M : P1.ModelAt 35523 u del) (T₀ : Tables) where
   first : Direct R₀ M T₀.B
   thin : fourRows R₀ T₀.thin.D
   d : ℕ
@@ -655,7 +655,7 @@ structure DirectEdition (R₀ : Ramp) (M : P1.ModelAt 35503 u del) (T₀ : Table
   last : ∀ i, rows R₀ T₀.last i
 
 def receipt (π : Pilot R₀ n) (m : ℕ) (T₀ : Tables) (A : Finset K)
-    (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K) :=
+    (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K) :=
   let η := linkAt R₀ m M F
   sheetCharge π T₀.B A η γ ∨ ticket (walk4 π) {4} T₀.thin A η γ ∨
     ticket (walk4 π) {4} T₀.endFee A η γ ∨ Pass (mark M F γ) (walk4 π ++ [π.move]) ⊥
@@ -733,7 +733,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -830,7 +830,7 @@ structure MainCap (R₀ : Ramp) (e m n d b : ℕ) (T₀ : Tables) where
   threshold : area height < (w:ℚ)*p7000
 
 lemma MainCap.primary (h : MainCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hw : Port π m W)
+    (hh : Deep R₀ e 1 m) (hw : Port π m W)
     (ha : OpenAt R₀ 4 d W) (hb : OpenAt R₀ 3 b W) (hp : BelowPoint W) :
     strongAt T₀.B π W := by
   obtain ⟨a,k,f,r,s,_,_,hr,hL⟩ := hw.choose hp
@@ -851,7 +851,7 @@ lemma MainCap.primary (h : MainCap R₀ e m n d b T₀)
     · exact R₀.rises hr.order hr.mid
     · exact hr.tail
   · intro hv
-    apply hh.bill3 h.positive hr h.step hw.here hL hv (by omega)
+    apply hh.bill3 (by decide) (by have := h.positive; omega) hr h.step hw.here hL hv (by omega)
     exact h.cost3.trans (by gcongr)
 
 
@@ -898,7 +898,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -960,7 +960,7 @@ variable {α β N e : ℕ} {x y q : Jets5} {t₀ : Fin 5}
 variable {T₀ : Tables} {γ : K}
 
 lemma MainCap.secondary (h : MainCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hw : Quay π m W)
+    (hh : Deep R₀ e 1 m) (hw : Quay π m W)
     (ha : OpenAt R₀ 4 d W) (hb : OpenAt R₀ 3 b W) (hp : BelowPoint W)
     (hy : Transcendental BaseField (gen (liftIdeal W) 0))
     (hx : ∃ x y, Axes (liftIdeal W) x y) : T₀.endFee.w ≤ times4 π W := by
@@ -976,7 +976,7 @@ lemma MainCap.secondary (h : MainCap R₀ e m n d b T₀)
   exact h.cost4.trans (by gcongr)
 
 lemma MainCap.at_mark (h : MainCap R₀ e m n d b T₀)
-    (hh : Deep R₀ e m) (hA : A ⊆ Γ)
+    (hh : Deep R₀ e 1 m) (hA : A ⊆ Γ)
     (ha : OpenAt R₀ 4 d (mark M F γ)) (hb : OpenAt R₀ 3 b (mark M F γ))
     (ht : baseOf (R₀.floor m) (mark M F γ)) :
     CountsAt π m T₀ A M F γ := by
@@ -986,7 +986,7 @@ lemma MainCap.at_mark (h : MainCap R₀ e m n d b T₀)
   exact fun W hw hl hm => h.secondary hh hw (ha.along hl) (hb.along hl) ⟨_,_,hl⟩
       (hm.varies hA hw.prime)
 
-theorem MainCap.count (h : MainCap R₀ e m n d b T₀) (hh : Deep R₀ e m)
+theorem MainCap.count (h : MainCap R₀ e m n d b T₀) (hh : Deep R₀ e 1 m)
     (book : DirectEdition R₀ M T₀)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     (hA : A ⊆ Γ) (hs : Δ ⊆ A)

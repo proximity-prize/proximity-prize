@@ -839,8 +839,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -848,7 +848,7 @@ open Slim
 variable {c x L : Cap4} {P : Ideal Poly3Z} {C : Ideal Poly4}
   {k i j l r a : ℕ} {f : Poly5} {κ : ℚ}
 
-lemma jet_project {q : Jets5} (h : ∀ w, wordWt e w ≤ e*r → iterateD w q ∈ liftIdeal W)
+lemma jet_project {q₀ : ℕ} {q : Jets5} (h : ∀ w, wordWt e q₀ w ≤ e*r → iterateD w q ∈ liftIdeal W)
     (hx : W ≤ locus parameter C) :
     Slim.pass (grad3 (L:=RatZ)) (C.map toPoly3Z) r (reduce5 q) := by
   induction r generalizing q with
@@ -860,13 +860,13 @@ lemma jet_project {q : Jets5} (h : ∀ w, wordWt e w ≤ e*r → iterateD w q �
     rw [←red_D]
     apply ih
     intro w hw
-    have h0 : wordWt e [i.castSucc.castSucc] = e := by
+    have h0 : wordWt e q₀ [i.castSucc.castSucc] = e := by
       simp [wordWt,stepWt,i.isLt]
     have he := h (w++[i.castSucc.castSucc]) (by rw [wordWt_append,h0];omega)
     rw [iterateD_append] at he
     exact he
 
-lemma Deep.jetpow (hh : Deep R₀ e m) (hne : n ≤ m) (hb : baseOf (R₀.floor n) W)
+lemma Deep.jetpow {q₀ : ℕ} (hh : Deep R₀ e q₀ m) (hne : n ≤ m) (hb : baseOf (R₀.floor n) W)
     (hi : f ∈ R₀.floor i) (hr : i+e*r ≤ n) (hx : W ≤ locus parameter C)
     (hm : (C.map toPoly3Z).IsMaximal)
     [Module.Finite RatZ (Poly3Z ⧸ C.map toPoly3Z)]
@@ -878,7 +878,7 @@ lemma Deep.jetpow (hh : Deep R₀ e m) (hne : n ≤ m) (hb : baseOf (R₀.floor 
   have : Algebra.IsSeparable RatZ (Poly3Z ⧸ P) :=
     Bezoutian3Cap7000.CurveK.isSeparable_of_finrank_lt_char Bezoutian3Cap7000.prime_p7000 hs
   have : Algebra.FormallyEtale RatZ (Poly3Z ⧸ P) := Algebra.FormallyEtale.of_isSeparable _ _
-  have hs' := jet_project (r:=r) (e:=e) (q:=pack BaseField f)
+  have hs' := jet_project (r:=r) (e:=e) (q₀:=q₀) (q:=pack BaseField f)
     (fun w hw => hh hne hb hi w (by omega)) hx
   rw [reduce5_pack] at hs'
   exact hs'.in_power hm.isPrime hr'
