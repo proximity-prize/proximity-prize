@@ -1492,7 +1492,7 @@ structure LowerBanks (Γ seed : Finset K) (s : Messages) (r h : Three) : Prop wh
   resIndex : Proof04.idx r ≤ 71070000
   commonTotal : h.totalDegree ≤ 338
   commonIndex : Proof04.idx h ≤ 101
-  order : OrderAt 12776 Γ seed s r h
+  order : OrderAt 11500 Γ seed s r h
 
 def earlyOpen (Γ seed : Finset K) (s : Messages) (f : Jets) :=
   (incident Γ seed s f).filter fun a => pderiv 3 f ∉ mark s a
@@ -1530,9 +1530,9 @@ private def EarlyGraphAt (n : ℕ) (A : Finset K) (s : Messages) (F : Row 4) (u 
 
 variable {seed : Finset K} {r h : Three}
 
-def EarlyGraph := EarlyGraphAt 12776
+def EarlyGraph := EarlyGraphAt 11500
 
-private theorem earlyGraphAux (n : ℕ) (hnn : n = 12776)
+private theorem earlyGraphAux (n : ℕ) (hnn : n = 11500)
     (orders : OrderAt n Γ seed s r h)
     (banks : LowerBanks Γ seed s r h) (hf : f ∈ H.factors)
     (hb : 2 ≤ (shape4 f).b) {F : Row 4} (rep : Proof05.Represents f F) :
@@ -1577,7 +1577,7 @@ private theorem earlyGraphAux (n : ℕ) (hnn : n = 12776)
 theorem early_graph (banks : LowerBanks Γ seed s r h) (hf : f ∈ H.factors)
     (hb : 2 ≤ (shape4 f).b) {F : Row 4} (rep : Proof05.Represents f F) :
     EarlyGraph (earlyOpen Γ seed s f) s F (Proof04.lowerProduct r h) := by
-  exact earlyGraphAux (Γ := Γ) (s := s) (seed := seed) (r := r) (h := h) 12776 rfl banks.order banks hf hb rep
+  exact earlyGraphAux (Γ := Γ) (s := s) (seed := seed) (r := r) (h := h) 11500 rfl banks.order banks hf hb rep
 
 /-- The first branch uses the fixed coefficient from the head price table.
 The contact order enters the second branch through Proof04.R₀. -/
@@ -1718,8 +1718,8 @@ theorem construction {seed : Finset K} {r h : Three} {S : Finset Jets}
 purely numerical. The other arguments are local to the lower banks,
 early factors and point factors respectively. -/
 theorem geometric {price : ℕ → ℕ → ℕ} (tab : HeadTable price) (dt : DeleteTable)
-    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 35483 u del) (Γ : Finset K)
-      (F : P1.FamilyAt 178866 M Γ), 1 ≤ M.overhead → M.overhead ≤ 975 →
+    (banks : ∀ (u : P1.Words) (del : Finset I) (M : P1.ModelAt 35503 u del) (Γ : Finset K)
+      (F : P1.FamilyAt 178856 M Γ), 1 ≤ M.overhead → M.overhead ≤ 975 →
       ∀ P : K1_13.PoleData Γ F.scalar, Part20.Aligned M P → Restored M.word P →
       ∃ seed r h, LowerBanks Γ seed F.scalar r h)
     (early : ∀ {w Γ s}, Part19.Messages6979 w Γ s → Part21.Good w Γ s →
@@ -1856,9 +1856,9 @@ theorem curve_price (hv : Positive b j) (hm : Part19.Messages6979 w Γ s)
     have charge := point_mass hv hm (A := hitSet w s A i) ((filter_subset _ _).trans sub)
       hp fin n (fun _ ha => ord _ (mem_filter.mp ha).1) (Nat.mul_pos hd hk) hp' box hit
     -- The scaled vote keeps the coefficients of lowLambda at the shorter length k.
-    have raw : (178866 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
+    have raw : (178856 : ℝ) * k * (∑ a ∈ A, n a : ℕ) ≤
         (132616 : ℝ)*262144 * (∑ a ∈ hitSet w s A i, n a : ℕ) := by exact_mod_cast hi
-    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 178866*k by positivity)
+    apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 178856*k by positivity)
     refine raw.trans ((mul_le_mul_of_nonneg_left charge (by norm_num)).trans_eq ?_)
     change 132616 * (262144 : ℝ) * (↑(d*k) * delta (slices hv) C 1) = _
     unfold lam Part25.lowLambda
@@ -2014,7 +2014,7 @@ theorem functional (hm : Part19.Messages6979 w A s) (i : I) :
   have hd : (extend (s a)).degree < 132616 := by
     refine Polynomial.degree_le_natDegree.trans_lt ?_
     exact_mod_cast (show (extend (s a)).natDegree < 132616 by
-      simpa only [extend,Polynomial.natDegree_map] using ((hm.degree a ha).trans_lt (by decide : 132130 < 132616)))
+      simpa only [extend,Polynomial.natDegree_map] using ((hm.degree a ha).trans_lt (by decide : 132117 < 132616)))
   let p : Polynomial.degreeLT GenericField 132616 :=
     ⟨(extend (s a)).map constant,Polynomial.mem_degreeLT.mpr (Polynomial.degree_map_le.trans_lt hd)⟩
   let entry (j : Fin m) := physical (Polynomial.hasseDeriv j.val (extend (s a)))

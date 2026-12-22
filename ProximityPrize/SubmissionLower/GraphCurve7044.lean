@@ -40,44 +40,33 @@ lemma deg_pos {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
       (curveDeg4_mono hdim chamber4_U hc (leClass4_trans (by unfold leClass4 leCap4; decide)
         (high_unit hc hu)))
 
-lemma curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
+lemma curve_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)
     {R : Poly4} (hR : HasCap4 R (P,0))
     (hdeg : 1 ≤ curveDeg4 C (high P))
-    {T : Finset K} (hsub : T ⊆ Γ)
-    (honC : ∀ γ ∈ T, C ≤ pointKer4 (along M F γ))
-    (honR : ∀ γ ∈ T, MvPolynomial.eval (staticJetPoint M F γ) R = 0)
-    (hsep : ∀ γ ∈ T, MvPolynomial.eval (staticJetPoint M F γ) (S R) ≠ 0) :
-    (T.card : ℚ) ≤ 2 * ((b7000 + M.overhead.toNat : ℕ) : ℚ) * curveDeg4 C (high P) := by
+    {T : Finset α} (hsub : T ⊆ Γ)
+    (honC : ∀ γ ∈ T, C ≤ pointKer4 (alongS F γ))
+    (honR : ∀ γ ∈ T, MvPolynomial.eval (staticJetPointS F γ) R = 0)
+    (hsep : ∀ γ ∈ T, MvPolynomial.eval (staticJetPointS F γ) (S R) ≠ 0) :
+    (T.card : ℚ) ≤ 2 * (k : ℚ) * curveDeg4 C (high P) := by
   classical
-  let k := b7000 + M.overhead.toNat
-  have hkT : k < T7000 := by dsimp [k,b7000,T7000]; omega
-  have hkp : k < p7000 := by dsimp [k,b7000,p7000]; omega
-  have hk : 3 ≤ k := by dsimp [k,b7000]; omega
+  have hkT : k < T7000 := by dsimp [b7000,T7000] at *; omega
+  have hkp : k < p7000 := by dsimp [b7000,p7000] at *; omega
+  have hk : 3 ≤ k := by dsimp [b7000] at *; omega
   have hRZ := isZFree_of_hasCap4 hR
-  have hd : ∀ γ ∈ T, (F.scalar γ).natDegree ≤ k := by
-    intro γ hγ
-    rcases (F.mark γ (hsub hγ)).scalar_degree with h|h
-    · simp [h]
-    · change (F.scalar γ).natDegree ≤ (b7000 + M.overhead.toNat)
-      change ((F.scalar γ).natDegree : ℤ) ≤ (131072:ℤ)-1+M.overhead at h
-      dsimp [b7000]
-      omega
+  have hd : ∀ γ ∈ T, (F.scalar γ).natDegree ≤ k := fun γ hγ => F.deg_le γ (hsub hγ)
   have hhits : ∀ γ ∈ T, T7000 ≤ (Finset.univ.filter fun i : I =>
-      (F.scalar γ).eval (node i) = M.word i).card := by
-    intro γ hγ
-    exact (F.mark γ (hsub hγ)).bad.agreement.trans (Finset.card_le_card fun i hi =>
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, (F.mark γ (hsub hγ)).scalar_hits i hi⟩)
-  have hfib : ∀ i : I, (∃ γ ∈ T, (F.scalar γ).eval (node i) ≠ M.word i) →
-        ((T.filter fun γ => (F.scalar γ).eval (node i) = M.word i).card : ℚ) ≤
+      (F.scalar γ).eval (node i) = w i).card := fun γ hγ => F.hits γ (hsub hγ)
+  have hfib : ∀ i : I, (∃ γ ∈ T, (F.scalar γ).eval (node i) ≠ w i) →
+        ((T.filter fun γ => (F.scalar γ).eval (node i) = w i).card : ℚ) ≤
           (k : ℚ) * curveDeg4 C (high P) := by
     intro i hi
     obtain ⟨γ0,h0,hmiss⟩ := hi
-    let Q := cut R k (nodeL i) (algebraMap K L (M.word i))
-    have hev : ∀ γ ∈ T, MvPolynomial.eval (along M F γ) Q = 0 ↔
-        (F.scalar γ).eval (node i) = M.word i := by
+    let Q := cut R k (nodeL i) (algebraMap K L (w i))
+    have hev : ∀ γ ∈ T, MvPolynomial.eval (alongS F γ) Q = 0 ↔
+        (F.scalar γ).eval (node i) = w i := by
       intro γ hγ
       have hdl : (liftPoly (F.scalar γ)).natDegree ≤ k := by
         rw [liftPoly, Polynomial.natDegree_map]
@@ -86,7 +75,7 @@ lemma curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
       have hs : MvPolynomial.eval (polyJetPoint (liftPoly (F.scalar γ))) (S R) ≠ 0 := hsep γ hγ
       have hv : (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L ((F.scalar γ).eval (node i)) := by
         rw [liftPoly,nodeL,Polynomial.eval_map_apply]
-      dsimp only [along, Q]
+      dsimp only [alongS, Q]
       rw [eval_cut hRZ hr hs hkp _ _ hdl, hv, mul_eq_zero,
         or_iff_right (pow_ne_zero _ hs)]
       constructor
@@ -97,29 +86,43 @@ lemma curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
       · intro he
         rw [he, sub_self, map_zero, map_zero]
     have hn : Q ∉ C := fun h => hmiss ((hev γ0 h0).mp (RingHom.mem_ker.mp (honC γ0 h0 h)))
-    have hcut := curve_proper_cut_count M F hP hdim (chamber4_scale hc k)
-      (cap_cut hc hu hR hk (nodeL i) (algebraMap K L (M.word i))) hn (along M F) (along_inj M F)
-      (Γ_C := T.filter fun γ => (F.scalar γ).eval (node i) = M.word i)
+    have hcut := curve_proper_cut_countS hP hdim (chamber4_scale hc k)
+      (cap_cut hc hu hR hk (nodeL i) (algebraMap K L (w i))) hn (alongS F) (alongS_inj F)
+      (Γ_C := T.filter fun γ => (F.scalar γ).eval (node i) = w i)
       ((Finset.filter_subset _ _).trans hsub)
       (fun γ hγ => honC γ (Finset.mem_filter.mp hγ).1)
       (fun γ hγ => (hev γ (Finset.mem_filter.mp hγ).1).mpr (Finset.mem_filter.mp hγ).2)
     exact hcut.trans_eq (curveDeg4_scale hdim hc (c := high P) k)
   let D := (k : ℚ) * curveDeg4 C (high P)
-  have hinc := incidence_bound hkT M.word F.scalar (F.distinct.mono hsub) hd hhits ⌊D⌋₊
+  have hinc := incidence_bound hkT w F.scalar (F.distinct.mono hsub) hd hhits ⌊D⌋₊
     (fun i hi => Nat.le_floor (hfib i hi))
-  have hi : 43444 * (T.card - 1) ≤ 83278 * ⌊D⌋₊ :=
-    (Nat.mul_le_mul_right _ (show 43444 ≤ T7000 - k by simp [T7000,k,b7000]; omega)).trans hinc
+  have hi : 43354 * (T.card - 1) ≤ 83288 * ⌊D⌋₊ :=
+    (Nat.mul_le_mul_right _ (show 43354 ≤ T7000 - k by simp [T7000,b7000] at *; omega)).trans hinc
   have hd1 : (3:ℚ) ≤ (k:ℚ) := by exact_mod_cast hk
   have hd2 : 3 ≤ D := hd1.trans (le_mul_of_one_le_right (by positivity) hdeg)
-  have he : 43444 * T.card ≤ 83278 * ⌊D⌋₊ + 43444 := by omega
-  have he' : 43444 * (T.card:ℚ) ≤ 83278 * (⌊D⌋₊:ℚ) + 43444 := by exact_mod_cast he
-  have hkbig : 131071 ≤ k := by simp [k,b7000]
+  have he : 43354 * T.card ≤ 83288 * ⌊D⌋₊ + 43354 := by omega
+  have he' : 43354 * (T.card:ℚ) ≤ 83288 * (⌊D⌋₊:ℚ) + 43354 := by exact_mod_cast he
+  have hkbig : 131071 ≤ k := hk_lo
   have hdk : (131071:ℚ) ≤ D :=
     le_trans (by exact_mod_cast hkbig : (131071:ℚ) ≤ k) (le_mul_of_one_le_right (by positivity) hdeg)
   change _ ≤ 2 * (k:ℚ) * _
   rw [mul_assoc]
   change _ ≤ 2 * D
   linarith [Nat.floor_le (show 0 ≤ D by linarith)]
+
+lemma curve_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4431)
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {P : Cap4} (hc : Chamber4 P) (hu : 1 ≤ P.2.2.1)
+    {R : Poly4} (hR : HasCap4 R (P,0))
+    (hdeg : 1 ≤ curveDeg4 C (high P))
+    {T : Finset K} (hsub : T ⊆ Γ)
+    (honC : ∀ γ ∈ T, C ≤ pointKer4 (along M F γ))
+    (honR : ∀ γ ∈ T, MvPolynomial.eval (staticJetPoint M F γ) R = 0)
+    (hsep : ∀ γ ∈ T, MvPolynomial.eval (staticJetPoint M F γ) (S R) ≠ 0) :
+    (T.card : ℚ) ≤ 2 * ((b7000 + M.overhead.toNat : ℕ) : ℚ) * curveDeg4 C (high P) :=
+  curve_countS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hP hdim hc hu hR hdeg hsub honC honR hsep
 
 end
 end Koala7044.Graph

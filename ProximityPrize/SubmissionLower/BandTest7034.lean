@@ -56,15 +56,15 @@ lemma through_ok {f : ℕ → Bool} {n : ℕ} (h : through f n = true) :
     exact ih h.2 i (by omega)
 
 def test4 (f g : ℤ → ℤ → ℤ) (l u : ℕ) : Bool :=
-  decide (g 3730 l < f 3730 l ∧ g 3730 u < f 3730 u ∧
-    g 4351 l < f 4351 l ∧ g 4351 u < f 4351 u)
+  decide (g 3668 l < f 3668 l ∧ g 3668 u < f 3668 u ∧
+    g 4431 l < f 4431 l ∧ g 4431 u < f 4431 u)
 
 lemma test4_ok {f g : ℤ → ℤ → ℤ} {l u : ℕ} (hf : Separated f) (hg : Separated g)
     (hc : test4 f g l u = true)
-    {h x : ℕ} (hh : 3730 ≤ h) (hh' : h ≤ 4351) (hl : l ≤ x) (hl' : x ≤ u) :
+    {h x : ℕ} (hh : 3668 ≤ h) (hh' : h ≤ 4431) (hl : l ≤ x) (hl' : x ≤ u) :
     g h x < f h x := by
   simp only [test4,decide_eq_true_eq] at hc
-  exact hf.above hg (a := 3730) (b := 4351) (c := l) (d := u)
+  exact hf.above hg (a := 3668) (b := 4431) (c := l) (d := u)
     (by omega) (by omega) (by omega) (by omega) hc
 
 def normalTest (w : SupportLine) (t : ℕ → ℤ) (i : ℕ) : Bool :=
@@ -80,9 +80,9 @@ def testPrice (B : Band) (a b : ℕ) (w : SupportLine) : Bool :=
   let t := tFastO x B.y B.s B.c
   let f := gFast x B.y B.s B.c B.g
   if B.bonus then
-    decide (B.d=4 ∧ B.r=1 ∧ 0 ≤ w.p ∧ 0 ≤ w.q) &&
+    decide (B.d ≤ 4 ∧ B.r = 1 ∧ 0 ≤ w.p ∧ 0 ≤ w.q) &&
     through (specialTest w t) (B.d+B.r) &&
-    test4 f (richCost w) B.lo B.hi &&
+    (decide (B.hi + 2*4431 + 1 < 393213) || test4 f (richCost w) B.lo B.hi) &&
     test4 f (fun _ => poorCost w) B.lo B.hi
   else
     decide (0 ≤ w.p ∧ w.q ≤ w.m) &&
@@ -100,7 +100,7 @@ lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
   have hcap : ∀ j, v j ≤ B.d+B.r := hv.cap
   have hf := gain_sep x B.y B.s B.c B.g
   split at hc
-  · simp only [Bool.and_eq_true,decide_eq_true_eq] at hc
+  · simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hc
     obtain ⟨⟨⟨⟨hd,hr,hp,hq⟩,ht⟩,he⟩,he'⟩ := hc
     have h : ∀ j, RichCap w (taxO x B.y B.s B.c) (v j) :=
       fun j => by
@@ -108,8 +108,12 @@ lemma testPrice_ok {B : Band} {h l a b : ℕ} {v : I → ℕ} {w : SupportLine}
         simp only [specialTest,normalTest,decide_eq_true_eq] at hu
         exact hu
     rcases hv.bonus hd hr with high|low
-    · exact lt_of_le_of_lt (rich_upper hp h high)
-        (test4_ok hf (high_sep w) he hv.hmin hv.hmax hl hl')
+    · rcases he with hno|he
+      · obtain ⟨_, _, hsum⟩ := high
+        have hhi := hv.hmax
+        omega
+      · exact lt_of_le_of_lt (rich_upper hp h high)
+          (test4_ok hf (high_sep w) he hv.hmin hv.hmax hl hl')
     · exact lt_of_le_of_lt (poor_upper hq h low)
         (test4_ok hf (low_sep w) he' hv.hmin hv.hmax hl hl')
   · simp only [Bool.and_eq_true,decide_eq_true_eq] at hc

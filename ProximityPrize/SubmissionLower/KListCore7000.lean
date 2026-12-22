@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.KListTariff7000
+import ProximityPrize.SubmissionLower.GraphScalarBridge7060
 set_option linter.constructorNameAsVariable false
 set_option maxRecDepth 24000
 set_option Elab.async false
@@ -114,9 +115,9 @@ theorem ePy {Q:Equation} {w:Node→K} (hQ:Q≠0) (d:Companion Q w)
   have hdeg: (∑ i,affineDegree (C i))≤(properDegree (caps d.common) :ℚ) := by
     have hsum: (∑ i,affineDegree (C i))≤ mix a b chartCaps := by
       obtain ⟨_,hc,hj⟩:=A9_7000
-      have h₁:=mix_mono ha (jetCaps_ok d.right) hc.le hj.le
+      have h₁:=P5_8_5.mix_mono ha (jetCaps_ok d.right) hc.le hj.le
       have h₂:mix (jetCaps d.right) a chartCaps≤ mix b a chartCaps :=
-        mix_mono hb (repair_ok (smallCaps.wD (caps d.common))) hc.le hj.le
+        P5_8_5.mix_mono hb (repair_ok (smallCaps.wD (caps d.common))) hc.le hj.le
       rw [mix_symm (jetCaps d.right) a,mix_symm b a] at h₂
       calc
         _ = ∑ i,∑ j,affineDegree (C ⟨i,j⟩) :=Fintype.sum_sigma _
@@ -265,124 +266,12 @@ section
 set_option autoImplicit true
 namespace Koala7000.ProfileList
 noncomputable section
-open i4 Finset PolynomialDifferential MvPolynomial
-open P5_8 (Jn Equation caps tariffShape)
-open scoped Polynomial BigOperators
-private theorem add_tail (h:ℕ) :h+h*(h-1)=h^2 := by
-  cases h with
-  | zero=>rfl
-  | succ h=>rw [Nat.succ_sub_one]; ring
-private theorem first_order {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
-    (ht: (T:Set (Polynomial K))⊆close A w) (ha :aRk A) {Q:DifferentialPolynomial K 1}
-    (hq:bRZ s Q) (hroot : ∀ f∈T,differentialSpecialization Q f=0) :
-    gap A*T.card≤lowFee s := by
-  classical
-  let U:=T.filter (ae8 Q)
-  let V:=T.filter fun f => ¬ ae8 Q f
-  obtain ⟨F,hF,hcov⟩:=byX.proof s hs Q hq
-  have hcap:=cOg (T:=U) (fun _ hf=>ht (mem_filter.mp hf).1) ha (Or.inl rfl)
-    F (cxe.proof s hs F hF) (fun f hf =>
-      hcov f (ht (mem_filter.mp hf).1).1 (mem_filter.mp hf).2)
-  have hU:gap A*U.card≤errors A*R₁ s+gap A*F.count:= by
-    have hcast:gap A*U.card≤errors A*(1*R₁ s)+gap A*F.count:= by
-      exact_mod_cast hcap
-    simpa only [one_mul] using hcast
-  obtain ⟨G,hG,hd,htail⟩:=cxf.proof s hs Q hq
-  have hV:V.card≤H s*(H s-1) := by
-    apply (Polynomial.card_le_degree_of_subset_roots (p:=G) ?_).trans hd
-    intro f hf
-    obtain ⟨hfT,hsing⟩:=mem_filter.mp (show f∈V from hf)
-    exact (Polynomial.mem_roots hG).mpr (htail f (ht hfT).1 (hroot f hfT) hsing)
-  have hsizes :U.card+V.card=T.card:=card_filter_add_card_filter_not ..
-  calc
-    gap A*T.card=gap A*U.card+gap A*V.card:= by rw [← zws,hsizes]
-    _≤(errors A*R₁ s+gap A*H s)+gap A*(H s*(H s-1)) :=
-      z9f (hU.trans (z3b (zBI _ hF.count) _))
-        (zBI _ hV)
-    _=lowFee s := by rw [lowFee,add_assoc,← zws,add_tail]
-theorem nonregular_count {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
-    (ht: (T:Set (Polynomial K))⊆close A w) (ha :aRk A) {Q:Equation}
-    (hq:ato s Q)
-    (hroot : ∀ f∈T,differentialSpecialization Q f=0 ∧ ¬ ae8 Q f) :
-    gap A*T.card≤lowFee s := by
-  obtain ⟨Q₁,hQ₁,hᵣ⟩:=a9N.proof s hs Q hq
-  exact first_order hs ht ha hQ₁ (fun f hf=>hᵣ f (ht hf).1 (hroot f hf).1 (hroot f hf).2)
-private theorem ceY {s :Source} (hs :Rz s) {w:Node→K} {T:zJe (Polynomial K)}
-    (ht: (T:Set (Polynomial K))⊆close A w) (ha :aRk A) {Q:Equation}
-    (hq:ato s Q) (hreg : ∀ f∈T,ae8 Q f) :
-    gap A*T.card≤ regularFee s := by
-  obtain ⟨F,hF,hcov⟩:=apQ.of_children cxa.proof cxb.proof s hs Q hq
-  have hcap:=cOg ht ha (Or.inr rfl) F
-    (aFz.of_children cxc.proof cxd.proof s hs F hF)
-    (fun f hf=>hcov f (ht hf).1 (hreg f hf))
-  have hcast:gap A*T.card≤errors A*(2*R₂ s)+gap A*F.count:= by
-    exact_mod_cast hcap
-  exact hcast.trans (z3b (zBI _ hF.count) _)
-private theorem tariff_shape {a :Jn} (ha :Allocation a) :Rz (tariffShape a) := by
-  obtain ⟨hB,hJ,_,_,hc,_,_⟩:=ha
-  have hbound:max 2 (max a.B a.J)≤678:= by omega
-  have hchar :max N (678*(678-1))<p:= by decide
-  refine ⟨Nat.zero_lt_one,?_,?_,?_,?_,?_,?_⟩
-  · change 0< max 1 a.C
-    omega
-  · change 2*max 1 a.C≤ max 2 a.J
-    omega
-  · change max 2 a.J≤ max 2 (max a.B a.J)
-    omega
-  · exact (max_le_max le_rfl (Nat.mul_le_mul hbound (Nat.sub_le_sub_right hbound 1))).trans_lt hchar
-  · intro j hj
-    simp [tariffShape] at hj
-  · intro j hj _
-    simp [tariffShape] at hj
-private theorem no_regular_of_zero_top {Q:Equation} (hQ:Q≠0) (hz : (caps Q).C=0)
-    (f :(Polynomial K)) : ¬ ae8 Q f := by
-  rintro ⟨G,_,hd,_,hs⟩
-  have htop:=weightedTotalDegree_le_of_dvd (Pi.single (some (zym 2)) 1) hd hQ
-  rw [weightedTotalDegree_piSingle,weightedTotalDegree_piSingle] at htop
-  change Q.degreeOf (some (zym 2))=0 at hz
-  rw [hz] at htop
-  change differentialSpecialization (pderiv (some (zym 2)) G) f≠0 at hs
-  rw [pderiv_eq_zero_of_degreeOf_eq_zero (Nat.eq_zero_of_le_zero htop)] at hs
-  exact hs (map_zero (differentialSpecializationHom f))
-theorem common_count {w:Node→K} {T:zJe (Polynomial K)} (ht: (T:Set (Polynomial K))⊆close A w)
-    (ha :aRk A) {Q:Equation} (hq:Q≠0) (halloc:Allocation (caps Q))
-    (hroot : ∀ f∈T,differentialSpecialization Q f=0) :
-    gap A*T.card≤ commonFee (caps Q) := by
-  classical
-  let a :=caps Q
-  let s :=tariffShape a
-  have hshape :Rz s :=tariff_shape halloc
-  have horder :ato s Q:= by
-    refine ⟨hq,?_,?_,?_⟩
-    · change a.B≤ max 2 (max a.B a.J)
-      omega
-    · exact le_max_right 2 a.J
-    · exact le_max_right 1 a.C
-  by_cases hz :a.C=0
-  · rw [commonFee,ite_eq_left hz,add_zero]
-    exact nonregular_count hshape ht ha horder
-      (fun f hf=>⟨hroot f hf,no_regular_of_zero_top hq hz f⟩)
-  · let U:=T.filter (ae8 Q)
-    let V:=T.filter fun f => ¬ ae8 Q f
-    have hU:=ceY (T:=U) hshape (fun _ hf=>ht (mem_filter.mp hf).1) ha horder
-      (fun _ hf=>(mem_filter.mp hf).2)
-    have hV:=nonregular_count (T:=V) hshape (fun _ hf=>ht (mem_filter.mp hf).1) ha horder
-      (fun f hf=>⟨hroot f (mem_filter.mp hf).1,(mem_filter.mp hf).2⟩)
-    have hsizes :U.card+V.card=T.card:=card_filter_add_card_filter_not ..
-    rw [← hsizes,zws,commonFee,ite_eq_right hz,add_comm (lowFee s)]
-    exact z9f hU hV
-end
-end Koala7000.ProfileList
-end
-section
-set_option autoImplicit true
-namespace Koala7000.ProfileList
-noncomputable section
 open i4 PolynomialDifferential Finset
-open P5_8 (Equation)
+open P5_8 (Equation caps)
 open scoped Polynomial
 theorem scalar_list_of_interpolation
     (small_equation : ∀ w : i4.Node → i4.K, ∃ Q : Equation, i4.ato small Q ∧
+      PolynomialDifferential.differentialWeightedDegree i4.N Q < small.m * A ∧
       ∀ f ∈ i4.close A w, PolynomialDifferential.differentialSpecialization Q f = 0) :
     i4.axW A Profile.listCap := by
   change i4.axW A Profile.listCap
@@ -390,7 +279,7 @@ theorem scalar_list_of_interpolation
   intro w
   have hfin: (close A w).Finite :=
     ReedSolomon.closePolynomialSet_finite node w (show k≤A from agreement_ok.gt_degree)
-  obtain ⟨Q,hQ,hroot⟩:=small_equation w
+  obtain ⟨Q,hQ,hQwt,hroot⟩:=small_equation w
   obtain ⟨d⟩ := companion_exists w Q hQ hroot
   obtain ⟨F,hF⟩:=factor_charts hQ d
   let T:=hfin.toFinset
@@ -400,18 +289,27 @@ theorem scalar_list_of_interpolation
   let V:=offCommon.filter fun f => ¬ ae8 Q f
   have ht (f :(Polynomial K)) (hf :f∈T) :f∈close A w:=hfin.mem_toFinset.mp hf
   have hs (f :(Polynomial K)) (hf :f∈offCommon) :f∈close A w:=ht f (mem_filter.mp hf).1
-  have hz :=common_count (T:=commonMarks) (fun f hf=>ht f (mem_filter.mp hf).1) agreement_ok
-    d.common_ne d.allocation (fun _ hf=>(mem_filter.mp hf).2)
+  have hQwt_p : PolynomialDifferential.differentialWeightedDegree i4.N Q < Koala7000.IsolatedJet22J.p7000 :=
+    hQwt.trans_le (by decide)
+  have hCwt : PolynomialDifferential.differentialWeightedDegree i4.N d.common < Koala7000.IsolatedJet22J.p7000 :=
+    (MvPolynomial.weightedTotalDegree_le_of_dvd (PolynomialDifferential.differentialWeight i4.N)
+      d.common_dvd hQ.1).trans_lt hQwt_p
+  have hz_card := graph_common_count (T:=commonMarks) (fun f hf=>ht f (mem_filter.mp hf).1)
+    d.common_ne d.allocation hCwt (fun _ hf=>(mem_filter.mp hf).2)
+  have hz : gap A * commonMarks.card ≤ gap A * graphCommonCount (caps d.common) :=
+    Nat.mul_le_mul_left (gap A) hz_card
   have hu:=ePy hQ.1 d (F:=F) (T:=U) (fun f hf=>hs f (mem_filter.mp hf).1)
     (fun f hf=>hF f (hs f (mem_filter.mp hf).1) (mem_filter.mp hf).2
       (mem_filter.mp (mem_filter.mp hf).1).2)
-  have hv :=nonregular_count (T:=V) small_shape (fun f hf=>hs f (mem_filter.mp hf).1)
-    agreement_ok hQ (fun f hf=>⟨hroot f (hs f (mem_filter.mp hf).1),(mem_filter.mp hf).2⟩)
+  have hv_card := graph_nonregular_count (T:=V) (fun f hf=>hs f (mem_filter.mp hf).1)
+    hQ (fun f hf=>⟨hroot f (hs f (mem_filter.mp hf).1),(mem_filter.mp hf).2⟩)
+  have hv : gap A * V.card ≤ gap A * graphNonregCount smallCaps :=
+    Nat.mul_le_mul_left (gap A) hv_card
   have hzs :commonMarks.card+offCommon.card=T.card:=card_filter_add_card_filter_not ..
   have huv :U.card+V.card=offCommon.card:=card_filter_add_card_filter_not ..
   have hcard:gap A*T.card<gap A*(Profile.listCap+1):= by
     rw [← hzs,← huv,← add_assoc,zws,zws]
-    exact (z9f (z9f hz hu) hv).trans_lt (list_tariff _ d.allocation.capacity d.allocation.top_index
+    exact (z9f (z9f hz hu) hv).trans_lt (list_tariff (caps d.common) d.allocation.capacity d.allocation.top_index
       d.allocation.top_total d.allocation.index_total)
   exact ⟨hfin,by
     rw [Set.ncard_eq_toFinset_card _ hfin]

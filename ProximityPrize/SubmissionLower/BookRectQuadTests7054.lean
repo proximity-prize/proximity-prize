@@ -468,7 +468,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadCharge : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -577,7 +577,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -706,7 +706,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadPay : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 

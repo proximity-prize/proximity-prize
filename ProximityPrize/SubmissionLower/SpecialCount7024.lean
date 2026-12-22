@@ -65,8 +65,8 @@ def specialCost (k : ℕ) (x y xbar : Class4) : ℚ :=
     (p7000 : ℚ) * (I4 x y J0Class4 UClass4 : ℚ)) +
     (Cstat k : ℚ) * (I4 x y UClass4 (xbar.1, 0) : ℚ)
 
-lemma special_surfaces {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+lemma special_surfaces {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
     {k : ℕ} (hk : b7000 + M.overhead.toNat ≤ k)

@@ -45,8 +45,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -70,11 +70,11 @@ variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
 open Koala7000.StaticDiff (staticJetPoint)
 
-def value (M : P1.ModelAt 35483 u del) {Γ : Finset K} (F : P1.FamilyAt 178866 M Γ)
+def value (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
     (q : Poly4) (γ : K) (i : ℕ) :=
   MvPolynomial.eval (staticJetPoint M F γ) (zCoeff i q)
 
-def clear (M : P1.ModelAt 35483 u del) {Γ : Finset K} (F : P1.FamilyAt 178866 M Γ)
+def clear (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
     (q : Poly4) (γ : K) := ∃ i, value M F q γ i ≠ 0
 
 lemma bright (hq : clear M F q γ) :
@@ -165,8 +165,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -188,7 +188,7 @@ variable {Δ T₀ : Finset K} {C C₀ : Cap4}
 
 variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
-def litSet (M : P1.ModelAt 35483 u del) {Γ : Finset K} (F : P1.FamilyAt 178866 M Γ)
+def litSet (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
     (D w A r : ℕ) :=
   Γ.filter fun γ => ∃ q, Hold M F D w A r q ∧ clear M F q γ
 
@@ -215,7 +215,7 @@ lemma dark (h : γ ∈ Γ \ litSet M F D w A r) (hq : Hold M F D w A r q) (i : �
   exact hh (mem_filter.mpr ⟨hγ,q,hq,i,hn⟩)
 
 lemma grant (hq : Hold M F D w A r q) (hΔ : Δ ⊆ Γ) (hg : ∀ γ ∈ Δ, clear M F q γ)
-    (he : 0 < e) (hb : spend 47797 (3*M.overhead.toNat) e m ≤ r) :
+    (he : 0 < e) (hb : spend 47787 (3*M.overhead.toNat) e m ≤ r) :
     Grant M F Δ (Slim.box D w) A 0 e m (Polynomial.C q) := by
   refine ⟨⟨⟨by simp,?_⟩,?_⟩,fun _ hγ => bright (hg _ hγ)⟩
   · intro j
@@ -271,8 +271,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -387,8 +387,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -514,8 +514,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -632,8 +632,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -734,8 +734,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -835,8 +835,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 

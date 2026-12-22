@@ -17,9 +17,9 @@ open scoped Polynomial BigOperators
 def DonorSurplus (w:Node→K) :Prop :=
   Vv A bo8 w+donorMargin≤Fintype.card (apU A bo8)
 structure Allocation (a :Jn) :Prop where
-  total:a.B≤678
-  index :a.J≤219
-  top:a.C≤100
+  total:a.B≤730
+  index :a.J≤236
+  top:a.C≤108
   top_total:a.C≤a.B
   top_index :2*a.C≤a.J
   index_total:a.J≤a.B+a.C
@@ -27,6 +27,7 @@ structure Allocation (a :Jn) :Prop where
 structure Companion (Q:Equation) (w:Node→K) where
   common :Equation
   common_ne :common≠0
+  common_dvd :common∣Q
   allocation :Allocation (caps common)
   jO:Equation
   leftNative :Equation
@@ -112,7 +113,7 @@ private theorem avr (P:af 3) (S U:(Polynomial ao)) (T:ℕ)
     have hu: (jet U i).natDegree≤weight i+step:= by
       refine (natDegree_hasseDeriv_le U i.val).trans ((zIu hU _).trans ?_)
       have hi:=i.isLt
-      change 178868 - i.val ≤ (131071 - i.val) + 47797
+      change 178858 - i.val ≤ (131071 - i.val) + 47787
       omega
     change ((z1z (jet S i)+Polynomial.C (jet U i) *
       Polynomial.X).coeff k).natDegree≤weight i+step*k
@@ -329,7 +330,7 @@ theorem companion_exists (w : Node → K) (Q : Equation) (hQ : ato small Q)
       ((sum_le_sum fun T _=>bound_cost (caps d.common) (powerAt T)).trans (cutoff_cost _ hb))
   have hl:=(congrArg apQ.initial d.azo).trans (initial_mul _ _)
   have hr :=(congrArg apQ.initial d.az7).trans (initial_mul _ _)
-  refine ⟨⟨d.common,hG,halloc,d.divisor,d.left,d.azo,d.support,
+  refine ⟨⟨d.common,hG,hGQ,halloc,d.divisor,d.left,d.azo,d.support,
     apQ.initial d.right,apQ.b6j hR,q0KdFsb.proof _ _ d.coprime,?_,?_,?_⟩⟩
   · apply repair_band
     rw [initial_caps]

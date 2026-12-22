@@ -1884,24 +1884,19 @@ lemma one_le_affineDegree_of_natDegree_le_one {F σ : Type*} [Field F] [Finite �
     exact hge1
 
 open scoped Classical in
-/-- Elementary double-counting incidence bound for polynomial families at `T7000 = 178866`, `k ≤ b7000 + 4351`:
+/-- Elementary double-counting incidence bound for polynomial families at `T7000 = 178856`, `k ≤ b7000 + 4431`:
 if every nontrivial evaluation fiber `{γ ∈ Γ : (g γ).eval x = a}` has size `≤ B`, then `|Γ| ≤ 1 + 2 * B`. -/
-lemma family_incidence_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
-    {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ) {B : ℚ} (hB0 : 0 ≤ B)
+lemma family_incidence_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_hi : k ≤ b7000 + 4431)
+    {Γ0 : Finset α} (hsub : Γ0 ⊆ Γ) {B : ℚ} (hB0 : 0 ≤ B)
     (hfiber : ∀ (x a : L), (∃ γ0 ∈ Γ0, (liftPoly (F.scalar γ0)).eval x ≠ a) →
       ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval x = a).card : ℚ) ≤ B) :
     (Γ0.card : ℚ) ≤ 1 + 2 * B := by
   by_cases hempty : Γ0 = ∅
   · simp [hempty]; linarith
   obtain ⟨γ0, hγ0⟩ := Finset.nonempty_iff_ne_empty.mpr hempty
-  set k := b7000 + M.overhead.toNat
-  have hk_le : k ≤ b7000 + 4351 := by dsimp only [k]; omega
-  let I0_raw := (F.mark γ0 (hsub hγ0)).bad.support
-  let I0 : Finset I := Finset.univ.filter fun i => (F.scalar γ0).eval (node i) = M.word i
-  have hI0_sub : I0_raw ⊆ I0 := fun i hi =>
-    Finset.mem_filter.mpr ⟨Finset.mem_univ i, (F.mark γ0 (hsub hγ0)).scalar_hits i hi⟩
-  have hI0_ge : T7000 ≤ I0.card := (F.mark γ0 (hsub hγ0)).bad.agreement.trans (Finset.card_le_card hI0_sub)
+  let I0 : Finset I := Finset.univ.filter fun i => (F.scalar γ0).eval (node i) = w i
+  have hI0_ge : T7000 ≤ I0.card := F.hits γ0 (hsub hγ0)
   let J0 : Finset I := Finset.univ \ I0
   have hJ0_le : J0.card ≤ n7000 - T7000 := by
     have hcard_I : (Finset.univ : Finset I).card = n7000 := by
@@ -1909,36 +1904,28 @@ lemma family_incidence_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K
     rw [Finset.card_sdiff, Finset.inter_univ, hcard_I]; omega
   let Γ1 := Γ0.erase γ0
   have hΓ1_card : Γ1.card + 1 = Γ0.card := Finset.card_erase_add_one hγ0
-  -- Every `γ ∈ Γ1` agrees with `M.word` on `≥ T7000 - k` nodes of `J0`!
-  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := by
-    intro γ hγ
-    have hm := (F.mark γ hγ).scalar_degree
-    rw [liftPoly, Polynomial.natDegree_map]
-    rcases hm with h0 | hle
-    · simp [h0]
-    · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-      omega
+  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := fun γ hγ => by
+    rw [liftPoly, Polynomial.natDegree_map]; exact F.deg_le γ hγ
   have hγ_hits_J0 : ∀ γ ∈ Γ1,
-      T7000 - k ≤ (J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card := by
+      T7000 - k ≤ (J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card := by
     intro γ hγ
     have hγ0_ne : γ ≠ γ0 := Finset.ne_of_mem_erase hγ
     have hγ_mem : γ ∈ Γ := hsub (Finset.mem_of_mem_erase hγ)
-    let Sγ := (F.mark γ hγ_mem).bad.support
-    have hSγ_ge : T7000 ≤ Sγ.card := (F.mark γ hγ_mem).bad.agreement
+    let Sγ : Finset I := Finset.univ.filter fun i => (F.scalar γ).eval (node i) = w i
+    have hSγ_ge : T7000 ≤ Sγ.card := F.hits γ hγ_mem
     have hdiff_ne : liftPoly (F.scalar γ) - liftPoly (F.scalar γ0) ≠ 0 := by
       intro h0
       have heq : liftPoly (F.scalar γ) = liftPoly (F.scalar γ0) := sub_eq_zero.mp h0
       have hsc : F.scalar γ = F.scalar γ0 :=
         Polynomial.map_injective (algebraMap K L) (RingHom.injective _) heq
-      exact hγ0_ne (staticJetPoint_injOn M F hγ_mem (hsub hγ0) (by
-        funext t; fin_cases t <;> simp [staticJetPoint, hsc]))
+      exact hγ0_ne (F.distinct hγ_mem (hsub hγ0) hsc)
     have hinter_le : (Sγ ∩ I0).card ≤ k := by
       have hsub_roots : (Sγ ∩ I0).image nodeL ⊆ (liftPoly (F.scalar γ) - liftPoly (F.scalar γ0)).roots.toFinset := by
         intro y hy
         obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hy
         rw [Finset.mem_inter] at hi
         rw [Multiset.mem_toFinset, Polynomial.mem_roots hdiff_ne, Polynomial.IsRoot, Polynomial.eval_sub,
-          nodeL, liftPoly, Polynomial.eval_map_apply, (F.mark γ hγ_mem).scalar_hits i hi.1,
+          nodeL, liftPoly, Polynomial.eval_map_apply, (Finset.mem_filter.mp hi.1).2,
           liftPoly, Polynomial.eval_map_apply, (Finset.mem_filter.mp hi.2).2, sub_self]
       have hnode_inj : Function.Injective nodeL := fun i1 i2 h =>
         ProximityPrize.Benchmark.IRSProfile.domain.injective ((RingHom.injective (algebraMap K L)) h)
@@ -1949,43 +1936,42 @@ lemma family_incidence_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K
       have hc3 : (liftPoly (F.scalar γ) - liftPoly (F.scalar γ0)).natDegree ≤ k :=
         (Polynomial.natDegree_sub_le _ _).trans (max_le (hdeg_le γ hγ_mem) (hdeg_le γ0 (hsub hγ0)))
       omega
-    have hsub_J0 : Sγ \ I0 ⊆ J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i) := by
+    have hsub_J0 : Sγ \ I0 ⊆ J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i) := by
       intro i hi
       rw [Finset.mem_sdiff] at hi
       rw [Finset.mem_filter]
       refine ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, hi.2⟩, ?_⟩
-      rw [nodeL, liftPoly, Polynomial.eval_map_apply, (F.mark γ hγ_mem).scalar_hits i hi.1]
+      rw [nodeL, liftPoly, Polynomial.eval_map_apply, (Finset.mem_filter.mp hi.1).2]
     have hc_sdiff : Sγ.card - (Sγ ∩ I0).card ≤ (Sγ \ I0).card := by
       have := Finset.card_sdiff_add_card_inter Sγ I0; omega
     exact le_trans (by omega) (hc_sdiff.trans (Finset.card_le_card hsub_J0))
-  -- Double count pairs `(γ, i) ∈ Γ1 × J0` where `(liftPoly (F.scalar γ)).eval (nodeL i) = wordL i`!
   have hdouble : ((Γ1.card * (T7000 - k) : ℕ) : ℚ) ≤ (J0.card : ℚ) * B := by
     have hsum_nat : Γ1.card * (T7000 - k) ≤
-        ∑ i ∈ J0, (Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card := by
+        ∑ i ∈ J0, (Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card := by
       calc Γ1.card * (T7000 - k)
           = ∑ _γ ∈ Γ1, (T7000 - k) := by rw [Finset.sum_const, smul_eq_mul]
-        _ ≤ ∑ γ ∈ Γ1, (J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card :=
+        _ ≤ ∑ γ ∈ Γ1, (J0.filter fun i => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card :=
             Finset.sum_le_sum fun γ hγ => hγ_hits_J0 γ hγ
-        _ = ∑ i ∈ J0, (Γ1.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card := by
+        _ = ∑ i ∈ J0, (Γ1.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card := by
             simp_rw [Finset.card_filter]; exact Finset.sum_comm
-        _ ≤ ∑ i ∈ J0, (Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card :=
+        _ ≤ ∑ i ∈ J0, (Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card :=
             Finset.sum_le_sum fun i _ => Finset.card_le_card (Finset.filter_subset_filter _ (Finset.erase_subset _ _))
     have hsum_q : ((Γ1.card * (T7000 - k) : ℕ) : ℚ) ≤
-        ∑ i ∈ J0, ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card : ℚ) := by
+        ∑ i ∈ J0, ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card : ℚ) := by
       exact_mod_cast hsum_nat
     refine hsum_q.trans ?_
-    calc ∑ i ∈ J0, ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i)).card : ℚ)
+    calc ∑ i ∈ J0, ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i)).card : ℚ)
         ≤ ∑ _i ∈ J0, B := by
-          refine Finset.sum_le_sum fun i hi => hfiber (nodeL i) (algebraMap K L (M.word i)) ?_
+          refine Finset.sum_le_sum fun i hi => hfiber (nodeL i) (algebraMap K L (w i)) ?_
           refine ⟨γ0, hγ0, fun heq => ?_⟩
           have hi_not : i ∉ I0 := (Finset.mem_sdiff.mp hi).2
-          have hhit : (F.scalar γ0).eval (node i) = M.word i := by
+          have hhit : (F.scalar γ0).eval (node i) = w i := by
             apply RingHom.injective (algebraMap K L)
             rw [← Polynomial.eval_map_apply]; exact heq
           exact hi_not (Finset.mem_filter.mpr ⟨Finset.mem_univ i, hhit⟩)
       _ = (J0.card : ℚ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
   have hn_val : n7000 = 262144 := rfl
-  have hT_val : T7000 = 178866 := rfl
+  have hT_val : T7000 = 178856 := rfl
   have hb_val : b7000 = 131071 := rfl
   have hgap : (J0.card : ℚ) ≤ 2 * ((T7000 - k : ℕ) : ℚ) := by
     have : J0.card ≤ 2 * (T7000 - k) := by omega
@@ -2003,18 +1989,26 @@ lemma family_incidence_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K
   have hΓ0_eq : (Γ0.card : ℚ) = (Γ1.card : ℚ) + 1 := by exact_mod_cast hΓ1_card.symm
   linarith
 
-/-- Coefficient point of `liftPoly (F.scalar γ)` in `Fin (k + 1) → BaseField`. -/
-def coeffPoint {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
-    (F : P1.FamilyAt A M Γ) (k : ℕ) (γ : K) : Fin (k + 1) → BaseField :=
+open scoped Classical in
+lemma family_incidence_bound {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4431)
+    {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ) {B : ℚ} (hB0 : 0 ≤ B)
+    (hfiber : ∀ (x a : L), (∃ γ0 ∈ Γ0, (liftPoly (F.scalar γ0)).eval x ≠ a) →
+      ((Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval x = a).card : ℚ) ≤ B) :
+    (Γ0.card : ℚ) ≤ 1 + 2 * B :=
+  family_incidence_boundS (ScalarFam.ofModel M F) (by omega) hsub hB0 hfiber
+
+def coeffPointS {α : Type*} {k0 : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k0 w Γ) (k : ℕ) (γ : α) : Fin (k + 1) → BaseField :=
   fun j => algebraMap L BaseField ((liftPoly (F.scalar γ)).coeff (j : ℕ))
 
-lemma eval_fixedCoefficientEvaluation_coeffPoint {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (γ : K) {k : ℕ} (hdeg : (liftPoly (F.scalar γ)).natDegree ≤ k)
+lemma eval_fixedCoefficientEvaluation_coeffPointS {α : Type*} {k0 : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k0 w Γ) (γ : α) {k : ℕ} (hdeg : (liftPoly (F.scalar γ)).natDegree ≤ k)
     (x a : L) :
-    MvPolynomial.eval (coeffPoint M F k γ)
+    MvPolynomial.eval (coeffPointS F k γ)
       (MvPolynomial.fixedCoefficientEvaluation (k + 1) (algebraMap L BaseField x) (algebraMap L BaseField a)) =
       algebraMap L BaseField ((liftPoly (F.scalar γ)).eval x - a) := by
-  unfold MvPolynomial.fixedCoefficientEvaluation coeffPoint
+  unfold MvPolynomial.fixedCoefficientEvaluation coeffPointS
   rw [map_sub, map_sum, MvPolynomial.eval_C, map_sub]
   congr 1
   have hev := Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le hdeg) (x := x)
@@ -2022,27 +2016,29 @@ lemma eval_fixedCoefficientEvaluation_coeffPoint {u del} (M : P1.ModelAt 35483 u
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X, map_mul, map_pow, mul_comm]
 
-/-- **1D Polynomial-Family Count (`curve_family_count`):**
-If `A : Ideal (MvPolynomial (Fin (k + 1)) BaseField)` is prime of dimension `≤ 1` and contains
-all coefficient points of `Γ0 ⊆ Γ`, then `|Γ0| ≤ 3 * affineDegree A`. -/
-lemma curve_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
-    {A : Ideal (MvPolynomial (Fin (b7000 + M.overhead.toNat + 1)) BaseField)}
+def coeffPoint {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
+    (F : P1.FamilyAt A M Γ) (k : ℕ) (γ : K) : Fin (k + 1) → BaseField :=
+  fun j => algebraMap L BaseField ((liftPoly (F.scalar γ)).coeff (j : ℕ))
+
+lemma eval_fixedCoefficientEvaluation_coeffPoint {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (γ : K) {k : ℕ} (hdeg : (liftPoly (F.scalar γ)).natDegree ≤ k)
+    (x a : L) :
+    MvPolynomial.eval (coeffPoint M F k γ)
+      (MvPolynomial.fixedCoefficientEvaluation (k + 1) (algebraMap L BaseField x) (algebraMap L BaseField a)) =
+      algebraMap L BaseField ((liftPoly (F.scalar γ)).eval x - a) :=
+  eval_fixedCoefficientEvaluation_coeffPointS (ScalarFam.ofModel M F) γ hdeg x a
+
+lemma curve_family_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_hi : k ≤ b7000 + 4431)
+    {A : Ideal (MvPolynomial (Fin (k + 1)) BaseField)}
     (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree ≤ 1)
-    {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ)
-    (honA : ∀ γ ∈ Γ0, coeffPoint M F (b7000 + M.overhead.toNat) γ ∈ MvPolynomial.zeroLocus BaseField A) :
+    {Γ0 : Finset α} (hsub : Γ0 ⊆ Γ)
+    (honA : ∀ γ ∈ Γ0, coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField A) :
     (Γ0.card : ℚ) ≤ 3 * MvPolynomial.affineDegree A := by
   classical
-  let k := b7000 + M.overhead.toNat
-  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := by
-    intro γ hγ
-    have hm := (F.mark γ hγ).scalar_degree
-    rw [liftPoly, Polynomial.natDegree_map]
-    rcases hm with h0 | hle
-    · simp [h0]
-    · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-      omega
-  have hinj : Set.InjOn (coeffPoint M F k) (Γ : Set K) := by
+  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := fun γ hγ => by
+    rw [liftPoly, Polynomial.natDegree_map]; exact F.deg_le γ hγ
+  have hinj : Set.InjOn (coeffPointS F k) (Γ : Set α) := by
     intro γ1 h1 γ2 h2 heq
     have hpoly : liftPoly (F.scalar γ1) = liftPoly (F.scalar γ2) := by
       apply AddMonoidAlgebra.ext; ext j
@@ -2053,10 +2049,10 @@ lemma curve_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (hdeg_le γ2 h2) (not_le.mp hj))]
     have hsc : F.scalar γ1 = F.scalar γ2 :=
       Polynomial.map_injective (algebraMap K L) (RingHom.injective _) hpoly
-    exact staticJetPoint_injOn M F h1 h2 (by funext t; fin_cases t <;> simp [staticJetPoint, hsc])
+    exact F.distinct h1 h2 hsc
   rcases Nat.eq_zero_or_pos (MvPolynomial.affineHilbertPolynomial A).natDegree with hd0 | hdpos
   · obtain ⟨hfin, hcard⟩ := MvPolynomial.finite_zeroLocus_and_ncard_le_affineDegree (K := BaseField) A hd0
-    have hsub_z : (Γ0.image (coeffPoint M F k) : Set _) ⊆ MvPolynomial.zeroLocus BaseField A := by
+    have hsub_z : (Γ0.image (coeffPointS F k) : Set _) ⊆ MvPolynomial.zeroLocus BaseField A := by
       intro x hx
       rw [Finset.mem_coe, Finset.mem_image] at hx
       obtain ⟨γ, hγ, rfl⟩ := hx
@@ -2069,12 +2065,12 @@ lemma curve_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
   · have hd1 : (MvPolynomial.affineHilbertPolynomial A).natDegree = 1 := by omega
     have h1_le : (1 : ℚ) ≤ MvPolynomial.affineDegree A :=
       one_le_affineDegree_of_natDegree_le_one hA.ne_top hdim
-    have hinc := family_incidence_bound M F hhi hsub (MvPolynomial.affineDegree_nonneg A) fun x a ⟨γ0, hγ0, hne⟩ => by
+    have hinc := family_incidence_boundS F hk_hi hsub (MvPolynomial.affineDegree_nonneg A) fun x a ⟨γ0, hγ0, hne⟩ => by
       let cut := MvPolynomial.fixedCoefficientEvaluation (k + 1) (algebraMap L BaseField x) (algebraMap L BaseField a)
       have hcut_not : cut ∉ A := fun hmem => by
         have h0 := honA γ0 hγ0 cut hmem
-        change MvPolynomial.eval (coeffPoint M F k γ0) cut = 0 at h0
-        rw [eval_fixedCoefficientEvaluation_coeffPoint M F γ0 (hdeg_le γ0 (hsub hγ0)) x a] at h0
+        change MvPolynomial.eval (coeffPointS F k γ0) cut = 0 at h0
+        rw [eval_fixedCoefficientEvaluation_coeffPointS F γ0 (hdeg_le γ0 (hsub hγ0)) x a] at h0
         exact hne (sub_eq_zero.mp ((map_eq_zero_iff _ (RingHom.injective (algebraMap L BaseField))).mp h0))
       let J := A ⊔ Ideal.span {cut}
       have hcut_deg : cut.totalDegree ≤ 1 := MvPolynomial.totalDegree_fixedCoefficientEvaluation_le _ _ _
@@ -2090,74 +2086,73 @@ lemma curve_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
         simpa [J, cut] using hJ2
       obtain ⟨hfin, hcard⟩ := MvPolynomial.finite_zeroLocus_and_ncard_le_affineDegree (K := BaseField) J hJ0
       let H := Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval x = a
-      have hsub_z : (H.image (coeffPoint M F k) : Set _) ⊆ MvPolynomial.zeroLocus BaseField J := by
+      have hsub_z : (H.image (coeffPointS F k) : Set _) ⊆ MvPolynomial.zeroLocus BaseField J := by
         intro pt hpt
         rw [Finset.mem_coe, Finset.mem_image] at hpt
         obtain ⟨γ, hγ, rfl⟩ := hpt
         obtain ⟨hγ0', hev⟩ := Finset.mem_filter.mp hγ
         rw [MvPolynomial.mem_zeroLocus_sup_span_singleton_iff]
         refine ⟨honA γ hγ0', ?_⟩
-        change MvPolynomial.eval (coeffPoint M F k γ) cut = 0
-        rw [eval_fixedCoefficientEvaluation_coeffPoint M F γ (hdeg_le γ (hsub hγ0')) x a, hev, sub_self, map_zero]
+        change MvPolynomial.eval (coeffPointS F k γ) cut = 0
+        rw [eval_fixedCoefficientEvaluation_coeffPointS F γ (hdeg_le γ (hsub hγ0')) x a, hev, sub_self, map_zero]
       have hc := Set.ncard_le_ncard hsub_z hfin
       rw [Set.ncard_coe_finset, Finset.card_image_of_injOn (hinj.mono ((Finset.filter_subset _ _).trans hsub))] at hc
       exact (Nat.cast_le.mpr hc).trans (hcard.trans hJdeg)
     linarith
 
-/-- **2D Polynomial-Family Count (`surface_family_count`):**
-If `A : Ideal (MvPolynomial (Fin (k + 1)) BaseField)` is prime of dimension `2` and contains
-all coefficient points of `Γ0 ⊆ Γ`, then `|Γ0| ≤ 1 + 6 * affineDegree A`. -/
-lemma surface_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
+lemma curve_family_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4431)
     {A : Ideal (MvPolynomial (Fin (b7000 + M.overhead.toNat + 1)) BaseField)}
-    (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree = 2)
+    (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree ≤ 1)
     {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ)
     (honA : ∀ γ ∈ Γ0, coeffPoint M F (b7000 + M.overhead.toNat) γ ∈ MvPolynomial.zeroLocus BaseField A) :
+    (Γ0.card : ℚ) ≤ 3 * MvPolynomial.affineDegree A :=
+  curve_family_countS (ScalarFam.ofModel M F) (by omega) hA hdim hsub honA
+
+lemma surface_family_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_hi : k ≤ b7000 + 4431)
+    {A : Ideal (MvPolynomial (Fin (k + 1)) BaseField)}
+    (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree = 2)
+    {Γ0 : Finset α} (hsub : Γ0 ⊆ Γ)
+    (honA : ∀ γ ∈ Γ0, coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField A) :
     (Γ0.card : ℚ) ≤ 1 + 6 * MvPolynomial.affineDegree A := by
   classical
-  let k := b7000 + M.overhead.toNat
-  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := by
-    intro γ hγ
-    have hm := (F.mark γ hγ).scalar_degree
-    rw [liftPoly, Polynomial.natDegree_map]
-    rcases hm with h0 | hle
-    · simp [h0]
-    · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-      omega
-  have hinc := family_incidence_bound M F hhi hsub (by linarith [MvPolynomial.affineDegree_nonneg A])
+  have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := fun γ hγ => by
+    rw [liftPoly, Polynomial.natDegree_map]; exact F.deg_le γ hγ
+  have hinc := family_incidence_boundS F hk_hi hsub (by linarith [MvPolynomial.affineDegree_nonneg A])
     (B := 3 * MvPolynomial.affineDegree A) fun x a ⟨γ0, hγ0, hne⟩ => by
     let cut := MvPolynomial.fixedCoefficientEvaluation (k + 1) (algebraMap L BaseField x) (algebraMap L BaseField a)
     have hcut_not : cut ∉ A := fun hmem => by
       have h0 := honA γ0 hγ0 cut hmem
-      change MvPolynomial.eval (coeffPoint M F k γ0) cut = 0 at h0
-      rw [eval_fixedCoefficientEvaluation_coeffPoint M F γ0 (hdeg_le γ0 (hsub hγ0)) x a] at h0
+      change MvPolynomial.eval (coeffPointS F k γ0) cut = 0 at h0
+      rw [eval_fixedCoefficientEvaluation_coeffPointS F γ0 (hdeg_le γ0 (hsub hγ0)) x a] at h0
       exact hne (sub_eq_zero.mp ((map_eq_zero_iff _ (RingHom.injective (algebraMap L BaseField))).mp h0))
     let J := A ⊔ Ideal.span {cut}
     have hcut_deg : cut.totalDegree ≤ 1 := MvPolynomial.totalDegree_fixedCoefficientEvaluation_le _ _ _
     let H := Γ0.filter fun γ => (liftPoly (F.scalar γ)).eval x = a
     let Ts := J.minimalPrimesFinset
-    have hcov : H ⊆ Ts.biUnion fun B => H.filter fun γ => coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField B := by
+    have hcov : H ⊆ Ts.biUnion fun B => H.filter fun γ => coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField B := by
       intro γ hγ
       obtain ⟨hγ0', hev⟩ := Finset.mem_filter.mp hγ
-      have hzero : coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField J := by
+      have hzero : coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField J := by
         rw [MvPolynomial.mem_zeroLocus_sup_span_singleton_iff]
         refine ⟨honA γ hγ0', ?_⟩
-        change MvPolynomial.eval (coeffPoint M F k γ) cut = 0
-        rw [eval_fixedCoefficientEvaluation_coeffPoint M F γ (hdeg_le γ (hsub hγ0')) x a, hev, sub_self, map_zero]
+        change MvPolynomial.eval (coeffPointS F k γ) cut = 0
+        rw [eval_fixedCoefficientEvaluation_coeffPointS F γ (hdeg_le γ (hsub hγ0')) x a, hev, sub_self, map_zero]
       obtain ⟨B, hB, hxB⟩ := MvPolynomial.exists_retainedMinimalPrime_of_mem_zeroLocus J 1 _ hzero (by simp)
       exact Finset.mem_biUnion.mpr ⟨B, Ideal.mem_minimalPrimesFinset.mpr (Ideal.mem_retainedMinimalPrimes.mp hB).1,
         Finset.mem_filter.mpr ⟨hγ, hxB⟩⟩
     have hcard_le : (H.card : ℚ) ≤
-        ∑ B ∈ Ts, ((H.filter fun γ => coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField B).card : ℚ) := by
+        ∑ B ∈ Ts, ((H.filter fun γ => coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField B).card : ℚ) := by
       have hnat := (Finset.card_le_card hcov).trans Finset.card_biUnion_le
       exact_mod_cast hnat
     refine hcard_le.trans ?_
-    calc ∑ B ∈ Ts, ((H.filter fun γ => coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField B).card : ℚ)
+    calc ∑ B ∈ Ts, ((H.filter fun γ => coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField B).card : ℚ)
         ≤ ∑ B ∈ Ts, 3 * MvPolynomial.affineDegree B := by
           refine Finset.sum_le_sum fun B hB => ?_
           have hBm : J.IsMinimalPrime B := Ideal.mem_minimalPrimesFinset.mp hB
           have hdB := MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_add_one hcut_not hBm
-          exact curve_family_count M F hhi hBm.isPrime (by omega)
+          exact curve_family_countS F hk_hi hBm.isPrime (by omega)
             ((Finset.filter_subset _ _).trans ((Finset.filter_subset _ _).trans hsub))
             fun γ hγ => (Finset.mem_filter.mp hγ).2
       _ = 3 * ∑ B ∈ Ts, MvPolynomial.affineDegree B := (Finset.mul_sum _ _ _).symm
@@ -2165,6 +2160,15 @@ lemma surface_family_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           have hsum := MvPolynomial.principalCut_sum_affineDegree_minimalPrimes_le hcut_not hcut_deg
           simpa using mul_le_mul_of_nonneg_left hsum (by norm_num : (0 : ℚ) ≤ 3)
   linarith
+
+lemma surface_family_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4431)
+    {A : Ideal (MvPolynomial (Fin (b7000 + M.overhead.toNat + 1)) BaseField)}
+    (hA : A.IsPrime) (hdim : (MvPolynomial.affineHilbertPolynomial A).natDegree = 2)
+    {Γ0 : Finset K} (hsub : Γ0 ⊆ Γ)
+    (honA : ∀ γ ∈ Γ0, coeffPoint M F (b7000 + M.overhead.toNat) γ ∈ MvPolynomial.zeroLocus BaseField A) :
+    (Γ0.card : ℚ) ≤ 1 + 6 * MvPolynomial.affineDegree A :=
+  surface_family_countS (ScalarFam.ofModel M F) (by omega) hA hdim hsub honA
 
 /-! ### 3. Differential-Invariant Trajectories, Char-`p` Transcendence, and Static Positive-`E` Surface Bound -/
 
@@ -3736,19 +3740,18 @@ with `S = sepH 2 R ∉ I0` and `TrueWeightLT R k p7000`, produces the prime coef
 `A = A_L.map (map ιLB) ⊆ BaseField[c_0, ..., c_k]` of dimension `r` with `φP(S) ∉ A`,
 containing all regular witness coefficient points, and admitting a surjective `BaseField`-algebra
 map from `(Poly4 ⧸ I_cut)[1/S]` onto `BaseField[c] ⧸ A_cut` whenever `φP(S)` is a unit mod `A_cut`. -/
-theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4351)
+theorem invariant_trajectory_char_pS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {R : Poly4} (hRirr : Irreducible R) (hRZ : IsZFree R)
-    (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
+    (hwt : TrueWeightLT R k p7000)
     {I0 : Ideal Poly4} (hI0_prime : I0.IsPrime)
     (hSR_le : staticSurfaceIdeal R ≤ I0)
     (hS_not : sepH 2 R ∉ I0)
-    (hBk1 : numH 2 R (b7000 + M.overhead.toNat - 1) ∈ I0)
+    (hBk1 : numH 2 R (k - 1) ∈ I0)
     (hflow : ∀ f ∈ I0, flowH 2 R f ∈ I0)
     {r : ℕ} (hr12 : r = 1 ∨ r = 2)
     (hI0_dim : (MvPolynomial.affineHilbertPolynomial I0).natDegree = r)
-    (hcase1 : r = 1 → numH 2 R (b7000 + M.overhead.toNat - 1) ∉ staticSurfaceIdeal R) :
-    let k := b7000 + M.overhead.toNat
+    (hcase1 : r = 1 → numH 2 R (k - 1) ∉ staticSurfaceIdeal R) :
     let xB : BaseField := algebraMap (Polynomial L) BaseField Polynomial.X
     let LX : MvPolynomial (Fin (k + 1)) BaseField :=
       ∑ j : Fin (k + 1), MvPolynomial.C (xB ^ (j : ℕ)) * MvPolynomial.X j
@@ -3757,9 +3760,9 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
       A.IsPrime ∧
       (MvPolynomial.affineHilbertPolynomial A).natDegree = r ∧
       jetCoeffAlgHom k (sepH 2 R) ∉ A ∧
-      (∀ γ ∈ Γ, I0 ≤ pointKer4 (staticJetPoint M F γ) →
-        MvPolynomial.eval (staticJetPoint M F γ) (sepH 2 R) ≠ 0 →
-        coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField A) ∧
+      (∀ γ ∈ Γ, I0 ≤ pointKer4 (staticJetPointS F γ) →
+        MvPolynomial.eval (staticJetPointS F γ) (sepH 2 R) ≠ 0 →
+        coeffPointS F k γ ∈ MvPolynomial.zeroLocus BaseField A) ∧
       (∀ a1 : BaseField,
         IsUnit (Ideal.Quotient.mk (A ⊔ Ideal.span {LX - MvPolynomial.C a1}) (jetCoeffAlgHom k (sepH 2 R))) →
         Module.Finite BaseField (Poly4 ⧸ (I0 ⊔ Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a1})) →
@@ -3777,9 +3780,8 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
         Module.finrank BaseField (MvPolynomial (Fin (k + 1)) BaseField ⧸ A2) ≤
           Module.finrank BaseField (Poly4 ⧸ I2)) := by
   classical
-  set k := b7000 + M.overhead.toNat
-  have hk3 : 3 ≤ k := by dsimp only [k, b7000]; omega
-  have hkp : k < p7000 := by dsimp only [k, b7000, p7000]; omega
+  have hk3 : 3 ≤ k := by dsimp only [b7000] at hk_lo; omega
+  have hkp : k < p7000 := by dsimp only [b7000, p7000] at hk_hi ⊢; omega
   let xB : BaseField := algebraMap (Polynomial L) BaseField Polynomial.X
   let LX : MvPolynomial (Fin (k + 1)) BaseField :=
     ∑ j : Fin (k + 1), MvPolynomial.C (xB ^ (j : ℕ)) * MvPolynomial.X j
@@ -4571,27 +4573,18 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
     · ring
   -- Step 6: Package all 6 conclusions!
   refine ⟨A_L, hA_prime, hA_dim, hS_not_A, ?_, ?_, ?_⟩
-  · -- (a) Every regular witness on `I0` has `coeffPoint M F k γ ∈ zeroLocus BaseField A`.
+  · -- (a) Every regular witness on `I0` has `coeffPointS F k γ ∈ zeroLocus BaseField A`.
     intro γ hγ honI0 hSne
     let g := liftPoly (F.scalar γ)
     have hg_deg : g.natDegree ≤ k := by
-      have hm := (F.mark γ hγ).scalar_degree
-      dsimp only [g, liftPoly]; rw [Polynomial.natDegree_map]
-      rcases hm with h0 | hle
-      · simp [h0]
-      · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-        omega
-    have hpt_eq : staticJetPoint M F γ = polyJetPoint g := rfl
+      dsimp only [g, liftPoly]; rw [Polynomial.natDegree_map]; exact F.deg_le γ hγ
+    have hpt_eq : staticJetPointS F γ = polyJetPoint g := rfl
     have hR0_g : MvPolynomial.eval (polyJetPoint g) R = 0 :=
       RingHom.mem_ker.mp (honI0 (hSR_le (Ideal.subset_span (Set.mem_insert _ _))))
     have hS_g : MvPolynomial.eval (polyJetPoint g) (sepH 2 R) ≠ 0 := hSne
-    -- Factor `MvPolynomial.eval (polyJetPoint g)` through `Q0` and into `K0`? Better: factor through `(Poly4 ⧸ I0)` into `BaseField`!
     let evQ : Q0 →+* BaseField :=
       Ideal.Quotient.lift I0 (MvPolynomial.eval (polyJetPoint g)) (fun _ hf => RingHom.mem_ker.mp (honI0 hf))
-    -- Wait: we only need `∀ p ∈ A_L, MvPolynomial.eval (coeffPoint M F k γ) (map ιLB p) = 0`!
-    -- Even better: for EVERY `f ∈ A`, `eval (coeffPoint) f = 0`, proved by showing `eval (coeffPoint) ∘ φP = eval (polyJetPoint g)`
-    -- and checking `c_j_num`!
-    have hev_φP : ∀ f : Poly4, MvPolynomial.eval (coeffPoint M F k γ) (φP f) = MvPolynomial.eval (polyJetPoint g) f := by
+    have hev_φP : ∀ f : Poly4, MvPolynomial.eval (coeffPointS F k γ) (φP f) = MvPolynomial.eval (polyJetPoint g) f := by
       intro f
       induction f using MvPolynomial.induction_on with
       | C b => simp [φP, jetCoeffAlgHom]
@@ -4600,18 +4593,18 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
         rw [map_mul, map_mul, map_mul, ha]; congr 1
         let ιPB := algebraMap (Polynomial L) BaseField
         fin_cases i
-        · change MvPolynomial.eval (coeffPoint M F k γ) (φP (MvPolynomial.X 0)) =
+        · change MvPolynomial.eval (coeffPointS F k γ) (φP (MvPolynomial.X 0)) =
             MvPolynomial.eval (polyJetPoint g) (MvPolynomial.X 0)
           simp only [φP, jetCoeffAlgHom, MvPolynomial.aeval_X, Matrix.cons_val_zero, map_sum, map_mul,
-            MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPoint, polyJetPoint]
+            MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPointS, polyJetPoint]
           conv_rhs => rw [Polynomial.as_sum_range_C_mul_X_pow' (p := g) (Nat.lt_succ_of_le hg_deg),
             map_sum, ← Fin.sum_univ_eq_sum_range]
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [map_mul, map_pow, mul_comm]; rfl
-        · change MvPolynomial.eval (coeffPoint M F k γ) (φP (MvPolynomial.X 1)) =
+        · change MvPolynomial.eval (coeffPointS F k γ) (φP (MvPolynomial.X 1)) =
             MvPolynomial.eval (polyJetPoint g) (MvPolynomial.X 1)
           simp only [φP, jetCoeffAlgHom, MvPolynomial.aeval_X, Matrix.cons_val_one, Matrix.cons_val_zero, map_sum,
-            map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPoint, polyJetPoint]
+            map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPointS, polyJetPoint]
           conv_rhs => rw [Polynomial.as_sum_range_C_mul_X_pow' (p := g) (Nat.lt_succ_of_le hg_deg),
             map_sum, map_sum, ← Fin.sum_univ_eq_sum_range]
           refine Finset.sum_congr rfl fun j _ => ?_
@@ -4620,10 +4613,10 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
           change (j : BaseField) * xB ^ ((j : ℕ) - 1) * ιPB (Polynomial.C (g.coeff j.1)) =
             ιPB (Polynomial.C (g.coeff j.1)) * ((j : BaseField) * xB ^ ((j : ℕ) - 1))
           ring
-        · change MvPolynomial.eval (coeffPoint M F k γ) (φP (MvPolynomial.X 2)) =
+        · change MvPolynomial.eval (coeffPointS F k γ) (φP (MvPolynomial.X 2)) =
             MvPolynomial.eval (polyJetPoint g) (MvPolynomial.X 2)
           simp only [φP, jetCoeffAlgHom, MvPolynomial.aeval_X, Matrix.cons_val, map_sum, map_mul,
-            MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPoint, polyJetPoint]
+            MvPolynomial.eval_C, MvPolynomial.eval_X, coeffPointS, polyJetPoint]
           have h2g : algebraMap (Polynomial L) BaseField (hasse2 g) =
               (2 : BaseField)⁻¹ * algebraMap (Polynomial L) BaseField (g.derivative.derivative) := by
             have h := congrArg (algebraMap (Polynomial L) BaseField) (two_mul_hasse2 g)
@@ -4641,14 +4634,14 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
             show algebraMap (Polynomial L) BaseField (Polynomial.C (g.coeff j.1)) =
               algebraMap L BaseField ((liftPoly (F.scalar γ)).coeff j.1) from rfl]
           ring
-        · change MvPolynomial.eval (coeffPoint M F k γ) (φP (MvPolynomial.X 3)) =
+        · change MvPolynomial.eval (coeffPointS F k γ) (φP (MvPolynomial.X 3)) =
             MvPolynomial.eval (polyJetPoint g) (MvPolynomial.X 3)
           simp [φP, jetCoeffAlgHom, polyJetPoint]
     have hev_cnum : ∀ j : Fin (k + 1),
         MvPolynomial.eval (polyJetPoint g) (coeffNum R k j.1) =
-          MvPolynomial.eval (polyJetPoint g) (sepH 2 R) ^ (2 * (k - 2) - 1) * coeffPoint M F k γ j := by
+          MvPolynomial.eval (polyJetPoint g) (sepH 2 R) ^ (2 * (k - 2) - 1) * coeffPointS F k γ j := by
       intro j
-      dsimp only [coeffNum, coeffPoint]
+      dsimp only [coeffNum, coeffPointS]
       rw [map_mul, map_sum, MvPolynomial.eval_C]
       have hsum : ∑ m ∈ Finset.range (k + 1 - j.1),
           MvPolynomial.eval (polyJetPoint g)
@@ -4674,7 +4667,6 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
             rw [map_inv₀, map_natCast],
         ← map_mul, poly_taylor_recover_coeff hkp g hg_deg j.1 (Nat.lt_succ_iff.mp j.2)]
       rfl
-    -- Now check `∀ p ∈ A, eval (coeffPoint M F k γ) p = 0` via `clearDenom`:
     intro p hpA
     rw [MvPolynomial.aeval_def]
     let S_pow : Poly4 := sepH 2 R ^ (2 * (k - 2) - 1)
@@ -4688,7 +4680,7 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
       dsimp only [num, S_pow]; rw [map_pow]; exact hmem
     have hnum_ev : ∀ j : Fin (k + 1),
         MvPolynomial.eval (polyJetPoint g) (num j) =
-          MvPolynomial.eval (polyJetPoint g) S_pow * coeffPoint M F k γ j := fun j => by
+          MvPolynomial.eval (polyJetPoint g) S_pow * coeffPointS F k γ j := fun j => by
       dsimp only [num, S_pow]; rw [map_pow]; exact hev_cnum j
     have hcd_K0 : mk0 (clearDenom S_pow num p) = 0 := by
       rw [map_clearDenom (F := BaseField) mk0 (fun _ => rfl) S_pow num c hnum_K0 p]
@@ -4699,7 +4691,7 @@ theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35483 u del) {Γ : F
     have hcd_ev0 : MvPolynomial.eval (polyJetPoint g) (clearDenom S_pow num p) = 0 :=
       RingHom.mem_ker.mp (honI0 hcd_I0)
     rw [map_clearDenom (F := BaseField) (MvPolynomial.eval (polyJetPoint g)) (fun b => MvPolynomial.eval_C b)
-      S_pow num (coeffPoint M F k γ) hnum_ev p] at hcd_ev0
+      S_pow num (coeffPointS F k γ) hnum_ev p] at hcd_ev0
     have hSp_ne : MvPolynomial.eval (polyJetPoint g) S_pow ^ p.totalDegree ≠ 0 := by
       dsimp only [S_pow]; rw [map_pow]; exact pow_ne_zero _ (pow_ne_zero _ hS_g)
     exact (mul_eq_zero.mp hcd_ev0).resolve_left hSp_ne
@@ -4926,8 +4918,51 @@ For every irreducible `z`-free polynomial `R ∈ Poly4` of 4-cap `(P, 0)` with `
 `1 ≤ P.2.2.1`, `P.1 < p7000`, `1 ≤ R.degreeOf 2`, and `TrueWeightLT R k p7000`, the number of
 retained shifts `γ ∈ Γ_R` satisfying `eval (staticJetPoint M F γ) R = 0` is at most
 `csConst k * J4 P` (`csConst k = (k + 1) * Cstat k`). -/
-theorem static_surface_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem invariant_trajectory_char_p {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hhi : M.overhead ≤ 4431)
+    {R : Poly4} (hRirr : Irreducible R) (hRZ : IsZFree R)
+    (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
+    {I0 : Ideal Poly4} (hI0_prime : I0.IsPrime)
+    (hSR_le : staticSurfaceIdeal R ≤ I0)
+    (hS_not : sepH 2 R ∉ I0)
+    (hBk1 : numH 2 R (b7000 + M.overhead.toNat - 1) ∈ I0)
+    (hflow : ∀ f ∈ I0, flowH 2 R f ∈ I0)
+    {r : ℕ} (hr12 : r = 1 ∨ r = 2)
+    (hI0_dim : (MvPolynomial.affineHilbertPolynomial I0).natDegree = r)
+    (hcase1 : r = 1 → numH 2 R (b7000 + M.overhead.toNat - 1) ∉ staticSurfaceIdeal R) :
+    let k := b7000 + M.overhead.toNat
+    let xB : BaseField := algebraMap (Polynomial L) BaseField Polynomial.X
+    let LX : MvPolynomial (Fin (k + 1)) BaseField :=
+      ∑ j : Fin (k + 1), MvPolynomial.C (xB ^ (j : ℕ)) * MvPolynomial.X j
+    ∃ (A_L : Ideal (MvPolynomial (Fin (k + 1)) L)),
+      let A := A_L.map (MvPolynomial.map (algebraMap L BaseField))
+      A.IsPrime ∧
+      (MvPolynomial.affineHilbertPolynomial A).natDegree = r ∧
+      jetCoeffAlgHom k (sepH 2 R) ∉ A ∧
+      (∀ γ ∈ Γ, I0 ≤ pointKer4 (staticJetPoint M F γ) →
+        MvPolynomial.eval (staticJetPoint M F γ) (sepH 2 R) ≠ 0 →
+        coeffPoint M F k γ ∈ MvPolynomial.zeroLocus BaseField A) ∧
+      (∀ a1 : BaseField,
+        IsUnit (Ideal.Quotient.mk (A ⊔ Ideal.span {LX - MvPolynomial.C a1}) (jetCoeffAlgHom k (sepH 2 R))) →
+        Module.Finite BaseField (Poly4 ⧸ (I0 ⊔ Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a1})) →
+        Module.finrank BaseField (MvPolynomial (Fin (k + 1)) BaseField ⧸ (A ⊔ Ideal.span {LX - MvPolynomial.C a1})) ≤
+          Module.finrank BaseField (Poly4 ⧸ (I0 ⊔ Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a1}))) ∧
+      (∀ (a1 t2 a2 : BaseField) (I1 : Ideal Poly4),
+        let Lt2 : MvPolynomial (Fin (k + 1)) BaseField :=
+          ∑ j : Fin (k + 1), MvPolynomial.C (t2 ^ (j : ℕ)) * MvPolynomial.X j
+        let A2 := A ⊔ Ideal.span {LX - MvPolynomial.C a1, Lt2 - MvPolynomial.C a2}
+        let I2 := I1 ⊔ Ideal.span {taylorCutB 2 R k t2 a2}
+        I0 ⊔ Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a1} ≤ I1 →
+        I1 ≤ satBy (I0 ⊔ Ideal.span {MvPolynomial.X 0 - MvPolynomial.C a1}) (sepH 2 R) →
+        IsUnit (Ideal.Quotient.mk A2 (jetCoeffAlgHom k (sepH 2 R))) →
+        Module.Finite BaseField (Poly4 ⧸ I2) →
+        Module.finrank BaseField (MvPolynomial (Fin (k + 1)) BaseField ⧸ A2) ≤
+          Module.finrank BaseField (Poly4 ⧸ I2)) :=
+  invariant_trajectory_char_pS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hRirr hRZ hwt hI0_prime hSR_le hS_not hBk1 hflow hr12 hI0_dim hcase1
+
+theorem static_surface_irred_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
     (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
@@ -6296,8 +6331,8 @@ lemma trueWeightLT_of_dvd_zvCoeff4 {D w t u A B k W : ℕ} (hk : 2 ≤ k)
 For ANY nonzero `z`-free polynomial `G ∈ Poly4` of 4-cap `(P, 0)` with `Chamber4 P`, `P.1 < p7000`,
 and `TrueWeightLT G k p7000`, the number of retained shifts vanishing on `G` is at most
 `cpConst k * P.1^2 + csConst k * J4 P`. -/
-theorem static_surface_product_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem static_surface_product_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {P : Cap4} (hCh : Chamber4 P) (hPlt : P.1 < p7000)
     {G : Poly4} (hGne : G ≠ 0) (hGcap : HasCap4 G (P, 0))
     (hwt : TrueWeightLT G (b7000 + M.overhead.toNat) p7000)

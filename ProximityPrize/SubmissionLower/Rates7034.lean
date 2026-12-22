@@ -55,7 +55,7 @@ lemma end_max {A x y z : ℤ} (hl : x ≤ z) (hh : z ≤ y) : A*z ≤ max (A*x) 
   exact le_max_of_le_left (mul_le_mul_of_nonpos_left hl h)
 
 lemma rates_of {B : Band} {a b : ℕ} (ha : a ≤ 10000) (hb0 : B.b0 ≤ b) (hb1 : b ≤ B.b1)
-    (hd : B.r ≤ B.d) (hA : B.y.a ≤ 46000000) (hD : B.d + B.y.d ≤ 279)
+    (hd : B.r ≤ B.d) (hA : B.d * B.y.a ≤ 2100000000) (hD : B.d + B.y.d ≤ 279)
     (hR : B.r+B.y.r ≤ 65) (hj : B.y.r ≤ B.y.d) (hpp : maxPrice B ≤ extra B.r) :
     Rates (B.atBox a b) B.y := by
   refine ⟨hA,hD,hR,hj,?_⟩

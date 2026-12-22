@@ -9,7 +9,7 @@ pole pair. On its complement we can choose a fresh point equation. A label
 with any retained witness in the union of the candidate lists is kept, even
 when it fails the test for its own first factor.
 
-The correction for contact order 12776 is superadditive in the head index.
+The correction for contact order 11500 is superadditive in the head index.
 The point factors not dividing the head share one delay inequality with the head itself.
 This pays the linear part without changing the retained-group charge.
 -/
@@ -49,7 +49,7 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     ⟨he,A.nr,A.nh,A.rb,A.rj,A.hb,A.hj,by
       have ho:=A.contact
       unfold Crit01.OrderAt
-      generalize (12776:ℕ) = n at ho ⊢
+      generalize (11500:ℕ) = n at ho ⊢
       exact ho⟩
   have bill:=Link14.early_bound (H:=H) hm bank hf big
   have eq : Crit01.lam = Solve12.Vol.lam := by
@@ -242,7 +242,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 263855586787844166 + (Γ ∩ E).card:=by
+    Γ.card ≤ 266955586787844166 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
@@ -251,7 +251,7 @@ theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     unfold Join03.ν at wt
     rcases Solve12.head_state H with ⟨_,hz⟩ | ⟨_,_,hi,_⟩ <;> omega
   have extra:Solve12.Vol.surcharge (shape4 H.product).j ≤
-      2000000000000000:=
+      5100000000000000:=
     Solve12.Vol.surcharge_le hj
   have rest:=outside_price (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
   unfold Solve12.Vol.premium at early

@@ -168,18 +168,116 @@ private lemma exists_scalar_avoiding_primes {F σ : Type*} [Field F] [Infinite F
 def total (P : Cap4) (k : ℕ) : ℚ :=
   5 * (Cstat k : ℚ) * (J4 P : ℚ) + ((k : ℚ)+1) * k * (mix P : ℚ)
 
-theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+/-- Generic proper static curve cut on an irreducible `z`-free surface `R = 0` cut by `S ∉ SR`:
+`|Γ_sep| ≤ Cstat k * M4 P P PS`. -/
+theorem graph_separant_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    {P PS : Cap4} (hCh : Chamber4 P) (hChS : Chamber4 PS) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
+    {R S : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
+    (hS_cap : HasCap4 S (PS, 0)) (hS_not_SR : S ∉ staticSurfaceIdeal R)
+    {Γ_sep : Finset α} (hsub : Γ_sep ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_sep, MvPolynomial.eval (staticJetPointS F γ) R = 0)
+    (honS : ∀ γ ∈ Γ_sep, MvPolynomial.eval (staticJetPointS F γ) S = 0) :
+    (Γ_sep.card : ℚ) ≤ (Cstat k : ℚ) * (M4 P P PS : ℚ) := by
+  classical
+  have hRZ : IsZFree R := isZFree_of_hasCap4 hRcap
+  have hd1 : 1 ≤ P.1 := by rcases P with ⟨d, t, u, w⟩; unfold Chamber4 at hCh; dsimp only at hu1 hCh ⊢; omega
+  have ht1 : 1 ≤ P.2.1 := by rcases P with ⟨d, t, u, w⟩; unfold Chamber4 at hCh; dsimp only at hu1 hCh ⊢; omega
+  have hw2 : 2 ≤ P.2.2.2 := by rcases P with ⟨d, t, u, w⟩; unfold Chamber4 at hCh; dsimp only at hu1 hCh ⊢; omega
+  have hw1 : 1 ≤ P.2.2.2 := by omega
+  have hCstat_nonneg : (0 : ℚ) ≤ (Cstat k : ℚ) := Nat.cast_nonneg _
+  obtain ⟨hSR_prime, hSR_dim, hSR_dimLE, _⟩ := staticSurfaceIdeal_isPrime_and_dim hRirr hRZ
+  let SR := staticSurfaceIdeal R
+  have honSR : ∀ γ ∈ Γ_sep, SR ≤ pointKer4 (staticJetPointS F γ) := fun γ hγ => by
+    dsimp only [SR]
+    rw [staticSurfaceIdeal, Ideal.span_le]
+    rintro _ (rfl | rfl)
+    · exact RingHom.mem_ker.mpr (honR γ hγ)
+    · exact RingHom.mem_ker.mpr (by simp [staticJetPointS, polyJetPoint])
+  let Jsep := SR ⊔ Ideal.span {S}
+  let Ts := Jsep.minimalPrimesFinset
+  have hcov : Γ_sep ⊆ Ts.biUnion fun C => Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ) := by
+    intro γ hγ
+    have hle : Jsep ≤ pointKer4 (staticJetPointS F γ) :=
+      sup_le (honSR γ hγ) ((Ideal.span_singleton_le_iff_mem _).mpr (RingHom.mem_ker.mpr (honS γ hγ)))
+    have : (pointKer4 (staticJetPointS F γ)).IsPrime := RingHom.ker_isPrime _
+    obtain ⟨C, hCmin, hCle⟩ := Ideal.exists_minimalPrimes_le hle
+    exact Finset.mem_biUnion.mpr ⟨C, Ideal.mem_minimalPrimesFinset.mpr hCmin, Finset.mem_filter.mpr ⟨hγ, hCle⟩⟩
+  have hcard_le : (Γ_sep.card : ℚ) ≤
+      ∑ C ∈ Ts, ((Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)).card : ℚ) := by
+    exact_mod_cast (Finset.card_le_card hcov).trans Finset.card_biUnion_le
+  let cs : Fin 4 → Class4 := ![(P, 0), (P, 0), (PS, 0), UClass4]
+  have hcs_ch : ∀ i, Chamber4 (cs i).1 := fun i => by fin_cases i <;> [exact hCh; exact hCh; exact hChS; exact chamber4_U]
+  have hcs_cov : CoversCoords4 cs := by
+    refine ⟨⟨0, hd1⟩, ⟨0, ht1, hw1, hd1⟩, ⟨0, hu1, ht1, hw1, hd1⟩, ⟨3, by simp [cs, UClass4]⟩⟩
+  have hdiv := divisorBound4_poly4 hcs_cov SR {1} 2 hSR_prime (by decide) (by simpa using hSR_dimLE)
+    S (by simpa [cs] using hS_cap) hS_not_SR Ts id (fun _ => 1) (Set.injOn_id _)
+    (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp hC, one_le_lengthAt4 (Ideal.mem_minimalPrimesFinset.mp hC)⟩)
+  have hsurf := mixedDeg4_staticSurfaceIdeal_le hcs_ch hRirr hRZ (by simpa [cs] using hRcap)
+    (by simpa [cs] using hasCap4_X_3)
+  have hI4 : (I4 (cs 0) (cs 1) (cs 2) (cs 3) : ℚ) = (M4 P P PS : ℚ) := by
+    have h1 : I4 (P, 0) (P, 0) (PS, 0) UClass4 = M4 P P PS := by
+      unfold I4 UClass4; simp
+    exact_mod_cast h1
+  have hsum_deg : ∑ C ∈ Ts, curveDeg4 C (P, 0) ≤ (M4 P P PS : ℚ) := by
+    have h1 : ∑ C ∈ Ts, ((1 : ℕ) : ℚ) * mixedDeg4 cs C {1} = ∑ C ∈ Ts, curveDeg4 C (P, 0) := by
+      refine Finset.sum_congr rfl fun C hC => ?_
+      have hCm := Ideal.mem_minimalPrimesFinset.mp hC
+      have hdimC : DimLE4 C 1 := by
+        have hcut := natDegree_ext5_principalCut hSR_prime hS_not_SR hCm
+        rw [natDegree_affineHilbertPolynomial_ext5_eq SR, hSR_dim] at hcut
+        exact (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 1).mpr (by omega)
+      rw [Nat.cast_one, one_mul, mixedDeg4_curve_eq_curveDeg4_at hdimC hcs_ch (i := 1) (by
+        simp only [cs, Equiv.swap_apply_def, Fin.reduceEq, ite_true, ite_false, leClass4, leCap4,
+          addClass4, addCap4, unitClass4, unitCap4, UClass4, Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val]
+        refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩)]; rfl
+    simp only [id_eq] at hdiv
+    rw [h1] at hdiv
+    have hset : insert (2 : Fin 4) ({1} : Finset (Fin 4)) = {1, 2} := by decide
+    rw [hset] at hdiv
+    exact hdiv.trans (hsurf.trans (le_of_eq hI4))
+  refine hcard_le.trans ?_
+  calc ∑ C ∈ Ts, ((Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)).card : ℚ)
+      ≤ ∑ C ∈ Ts, (Cstat k : ℚ) * curveDeg4 C (P, 0) := by
+        refine Finset.sum_le_sum fun C hC => ?_
+        have hCm := Ideal.mem_minimalPrimesFinset.mp hC
+        have hcut := natDegree_ext5_principalCut hSR_prime hS_not_SR hCm
+        rw [natDegree_affineHilbertPolynomial_ext5_eq SR, hSR_dim] at hcut
+        have hdimC : DimLE4 C 1 := (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 1).mpr (by omega)
+        have hnd0 : ¬ DimLE4 C 0 := fun h0 => by
+          have := (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 0).mp h0; omega
+        let Γ_C := Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)
+        by_cases hemp : Γ_C = ∅
+        · change (Γ_C.card : ℚ) ≤ _
+          rw [hemp, Finset.card_empty, Nat.cast_zero]
+          exact mul_nonneg hCstat_nonneg (mixedDeg4_nonneg _ C {0} (by simpa using hdimC))
+        · obtain ⟨γ0, hγ0⟩ := Finset.nonempty_iff_ne_empty.mpr hemp
+          have hdeg1 : 1 ≤ curveDeg4 C (P, 0) := by
+            have hJ0 : 1 ≤ curveDeg4 C J0Class4 :=
+              one_le_curveDeg4_J0_of_vertical hCm.isPrime hdimC hnd0 (Finset.mem_filter.mp hγ0).2 (by
+                have hX3 : MvPolynomial.X 3 ∈ C :=
+                  hCm.1.2 (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
+                simpa [staticJetPointS, polyJetPoint] using hX3)
+            exact hJ0.trans (curveDeg4_mono hdimC chamber4_J0 hCh (leClass4_mk hd1 ht1 hu1 hw2 le_rfl))
+          exact static_curve_count_of_memS F hk_lo hk_hi hCm.isPrime hdimC hCh hPlt hdeg1 hRirr.ne_zero
+            hRcap (hCm.1.2 (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert _ _))))
+            ((Finset.filter_subset _ _).trans hsub)
+            (fun γ hγ => (Finset.mem_filter.mp hγ).2)
+    _ = (Cstat k : ℚ) * ∑ C ∈ Ts, curveDeg4 C (P, 0) := (Finset.mul_sum _ _ _).symm
+    _ ≤ (Cstat k : ℚ) * (M4 P P PS : ℚ) := mul_le_mul_of_nonneg_left hsum_deg hCstat_nonneg
+
+theorem graph_surface_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
-    (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
-    {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
-    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
-    (Γ_R.card : ℚ) ≤ total P (b7000 + M.overhead.toNat) := by
+    (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R k p7000)
+    {Γ_R : Finset α} (hsub : Γ_R ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPointS F γ) R = 0) :
+    (Γ_R.card : ℚ) ≤ total P k := by
   classical
-  set k := b7000 + M.overhead.toNat
-  have hk3 : 3 ≤ k := by dsimp only [k, b7000]; omega
-  have hkp : k < p7000 := by dsimp only [k, b7000, p7000]; omega
+  have hk3 : 3 ≤ k := by dsimp only [b7000] at hk_lo; omega
+  have hkp : k < p7000 := by dsimp only [b7000, p7000] at hk_hi ⊢; omega
   have hRZ : IsZFree R := isZFree_of_hasCap4 hRcap
   have hd1 : 1 ≤ P.1 := by rcases P with ⟨d, t, u, w⟩; unfold Chamber4 at hCh; dsimp only at hu1 hCh ⊢; omega
   have ht1 : 1 ≤ P.2.1 := by rcases P with ⟨d, t, u, w⟩; unfold Chamber4 at hCh; dsimp only at hu1 hCh ⊢; omega
@@ -196,19 +294,13 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
     exact_mod_cast this
   have hCstat_nonneg : (0 : ℚ) ≤ (Cstat k : ℚ) := Nat.cast_nonneg _
   have hdeg_le : ∀ γ ∈ Γ, (liftPoly (F.scalar γ)).natDegree ≤ k := fun γ hγ => by
-    have hm := (F.mark γ hγ).scalar_degree
-    rw [liftPoly, Polynomial.natDegree_map]
-    rcases hm with h0 | hle
-    · simp [h0]
-    · have hk_val : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-      omega
+    rw [liftPoly, Polynomial.natDegree_map]; exact F.deg_le γ hγ
   obtain ⟨hSR_prime, hSR_dim, hSR_dimLE, hSR_ofDim⟩ := staticSurfaceIdeal_isPrime_and_dim hRirr hRZ
   let SR := staticSurfaceIdeal R
   let S := sepH 2 R
   have hS_cap : HasCap4 S (P, 0) := by
     rcases P with ⟨d, t, u, w⟩
     exact hasCap4_mono (leClass4_mk (by omega) (by omega) (by omega) (by omega) le_rfl) (hasCap4_sepH_2 hRcap)
-  -- Show `S ∉ SR` (since `0 < R.degreeOf 2 < p7000`, `S` is nonzero `z`-free of strictly smaller `E`-degree than `R`!).
   have hS_not_SR : S ∉ SR := by
     have hRdeg2_lt : R.degreeOf 2 < p7000 := by
       have hle : R.degreeOf 2 ≤ P.2.2.1 := by
@@ -259,7 +351,6 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
         rw [MvPolynomial.degreeOf_eq_sup]; exact Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 2) hmem
       simp at hle; omega
     intro hS_in
-    -- Evaluate `X 3 ↦ 0`: since `S` and `R` are `z`-free, `S ∈ ⟨R, X 3⟩` implies `R ∣ S`!
     let ev3 : Poly4 →ₐ[BaseField] Poly4 := MvPolynomial.aeval ![MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, 0]
     have hev3_zf : ∀ f : Poly4, IsZFree f → ev3 f = f := fun f hf => by
       conv_rhs => rw [← f.support_sum_monomial_coeff]
@@ -278,96 +369,24 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
     have ha_ne : ev3 a ≠ 0 := fun h0 => hS_ne (by rw [← hdiv, h0, zero_mul])
     have hmul := MvPolynomial.degreeOf_mul_eq (n := (2 : Fin 4)) ha_ne hRirr.ne_zero
     rw [hdiv] at hmul; omega
-  -- Helper: every `γ ∈ Γ_R` lies on `SR`.
-  have honSR : ∀ γ ∈ Γ_R, SR ≤ pointKer4 (staticJetPoint M F γ) := fun γ hγ => by
+  have honSR : ∀ γ ∈ Γ_R, SR ≤ pointKer4 (staticJetPointS F γ) := fun γ hγ => by
     dsimp only [SR]
     rw [staticSurfaceIdeal, Ideal.span_le]
     rintro _ (rfl | rfl)
     · exact RingHom.mem_ker.mpr (honR γ hγ)
-    · exact RingHom.mem_ker.mpr (by simp [staticJetPoint, polyJetPoint])
-  -- Partition `Γ_R = Γ_sep ∪ Γ_reg` by `eval S = 0` vs `eval S ≠ 0`.
-  let Γ_sep := Γ_R.filter fun γ => MvPolynomial.eval (staticJetPoint M F γ) S = 0
-  let Γ_reg := Γ_R.filter fun γ => MvPolynomial.eval (staticJetPoint M F γ) S ≠ 0
+    · exact RingHom.mem_ker.mpr (by simp [staticJetPointS, polyJetPoint])
+  let Γ_sep := Γ_R.filter fun γ => MvPolynomial.eval (staticJetPointS F γ) S = 0
+  let Γ_reg := Γ_R.filter fun γ => MvPolynomial.eval (staticJetPointS F γ) S ≠ 0
   have hpart : Γ_R.card = Γ_sep.card + Γ_reg.card := by
     have := Finset.card_filter_add_card_filter_not (s := Γ_R)
-      (p := fun γ => MvPolynomial.eval (staticJetPoint M F γ) S = 0)
+      (p := fun γ => MvPolynomial.eval (staticJetPointS F γ) S = 0)
     exact this.symm
-  -- Step 1: Separant locus `|Γ_sep| ≤ Cstat k * J4 P` via `static_curve_count_of_mem` + `divisorBound4_poly4`!
   have hsep_bound : (Γ_sep.card : ℚ) ≤ (Cstat k : ℚ) * (J4 P : ℚ) := by
-    let Jsep := SR ⊔ Ideal.span {S}
-    let Ts := Jsep.minimalPrimesFinset
-    have hcov : Γ_sep ⊆ Ts.biUnion fun C => Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ) := by
-      intro γ hγ
-      obtain ⟨hγR, hγS⟩ := Finset.mem_filter.mp hγ
-      have hle : Jsep ≤ pointKer4 (staticJetPoint M F γ) :=
-        sup_le (honSR γ hγR) ((Ideal.span_singleton_le_iff_mem _).mpr (RingHom.mem_ker.mpr hγS))
-      have : (pointKer4 (staticJetPoint M F γ)).IsPrime := RingHom.ker_isPrime _
-      obtain ⟨C, hCmin, hCle⟩ := Ideal.exists_minimalPrimes_le hle
-      exact Finset.mem_biUnion.mpr ⟨C, Ideal.mem_minimalPrimesFinset.mpr hCmin, Finset.mem_filter.mpr ⟨hγ, hCle⟩⟩
-    have hcard_le : (Γ_sep.card : ℚ) ≤
-        ∑ C ∈ Ts, ((Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)).card : ℚ) := by
-      exact_mod_cast (Finset.card_le_card hcov).trans Finset.card_biUnion_le
-    let cs : Fin 4 → Class4 := ![(P, 0), (P, 0), (P, 0), UClass4]
-    have hcs_ch : ∀ i, Chamber4 (cs i).1 := fun i => by fin_cases i <;> [exact hCh; exact hCh; exact hCh; exact chamber4_U]
-    have hcs_cov : CoversCoords4 cs := by
-      refine ⟨⟨0, hd1⟩, ⟨0, ht1, hw1, hd1⟩, ⟨0, hu1, ht1, hw1, hd1⟩, ⟨3, by simp [cs, UClass4]⟩⟩
-    have hdiv := divisorBound4_poly4 hcs_cov SR {1} 2 hSR_prime (by decide) (by simpa using hSR_dimLE)
-      S (by simpa [cs] using hS_cap) hS_not_SR Ts id (fun _ => 1) (Set.injOn_id _)
-      (fun C hC => ⟨Ideal.mem_minimalPrimesFinset.mp hC, one_le_lengthAt4 (Ideal.mem_minimalPrimesFinset.mp hC)⟩)
-    have hsurf := mixedDeg4_staticSurfaceIdeal_le hcs_ch hRirr hRZ (by simpa [cs] using hRcap)
-      (by simpa [cs] using hasCap4_X_3)
-    have hI4 : (I4 (cs 0) (cs 1) (cs 2) (cs 3) : ℚ) = (J4 P : ℚ) := by
-      have h1 := I4_static_U P 1
-      simp only [scaleClass4, scaleCap4, one_mul, Nat.cast_one, Int.cast_one] at h1
-      change (I4 (P, 0) (P, 0) (P, 0) UClass4 : ℚ) = (J4 P : ℚ)
-      exact_mod_cast h1
-    have hsum_deg : ∑ C ∈ Ts, curveDeg4 C (P, 0) ≤ (J4 P : ℚ) := by
-      have h1 : ∑ C ∈ Ts, ((1 : ℕ) : ℚ) * mixedDeg4 cs C {1} = ∑ C ∈ Ts, curveDeg4 C (P, 0) := by
-        refine Finset.sum_congr rfl fun C hC => ?_
-        have hCm := Ideal.mem_minimalPrimesFinset.mp hC
-        have hdimC : DimLE4 C 1 := by
-          have hcut := natDegree_ext5_principalCut hSR_prime hS_not_SR hCm
-          rw [natDegree_affineHilbertPolynomial_ext5_eq SR, hSR_dim] at hcut
-          exact (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 1).mpr (by omega)
-        rw [Nat.cast_one, one_mul, mixedDeg4_curve_eq_curveDeg4_at hdimC hcs_ch (i := 1) (by
-          simp only [cs, Equiv.swap_apply_def, Fin.reduceEq, ite_true, ite_false, leClass4, leCap4,
-            addClass4, addCap4, unitClass4, unitCap4, UClass4, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.cons_val]
-          refine ⟨⟨by omega, by omega, by omega, by omega⟩, by omega⟩)]; rfl
-      simp only [id_eq] at hdiv
-      rw [h1] at hdiv
-      have hset : insert (2 : Fin 4) ({1} : Finset (Fin 4)) = {1, 2} := by decide
-      rw [hset] at hdiv
-      exact hdiv.trans (hsurf.trans (le_of_eq hI4))
-    refine hcard_le.trans ?_
-    calc ∑ C ∈ Ts, ((Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)).card : ℚ)
-        ≤ ∑ C ∈ Ts, (Cstat k : ℚ) * curveDeg4 C (P, 0) := by
-          refine Finset.sum_le_sum fun C hC => ?_
-          have hCm := Ideal.mem_minimalPrimesFinset.mp hC
-          have hcut := natDegree_ext5_principalCut hSR_prime hS_not_SR hCm
-          rw [natDegree_affineHilbertPolynomial_ext5_eq SR, hSR_dim] at hcut
-          have hdimC : DimLE4 C 1 := (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 1).mpr (by omega)
-          have hnd0 : ¬ DimLE4 C 0 := fun h0 => by
-            have := (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 0).mp h0; omega
-          let Γ_C := Γ_sep.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)
-          by_cases hemp : Γ_C = ∅
-          · change (Γ_C.card : ℚ) ≤ _
-            rw [hemp, Finset.card_empty, Nat.cast_zero]
-            exact mul_nonneg hCstat_nonneg (mixedDeg4_nonneg _ C {0} (by simpa using hdimC))
-          · obtain ⟨γ0, hγ0⟩ := Finset.nonempty_iff_ne_empty.mpr hemp
-            have hdeg1 : 1 ≤ curveDeg4 C (P, 0) := by
-              have hJ0 : 1 ≤ curveDeg4 C J0Class4 :=
-                one_le_curveDeg4_J0_of_vertical hCm.isPrime hdimC hnd0 (Finset.mem_filter.mp hγ0).2 (by
-                  have hX3 : MvPolynomial.X 3 ∈ C :=
-                    hCm.1.2 (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
-                  simpa [staticJetPoint, polyJetPoint] using hX3)
-              exact hJ0.trans (curveDeg4_mono hdimC chamber4_J0 hCh (leClass4_mk hd1 ht1 hu1 hw2 le_rfl))
-            exact static_curve_count_of_mem M F hlo hhi hCm.isPrime hdimC hCh hPlt hdeg1 hRirr.ne_zero
-              hRcap (hCm.1.2 (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert _ _))))
-              ((Finset.filter_subset _ _).trans ((Finset.filter_subset _ _).trans hsub))
-              (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-      _ = (Cstat k : ℚ) * ∑ C ∈ Ts, curveDeg4 C (P, 0) := (Finset.mul_sum _ _ _).symm
-      _ ≤ (Cstat k : ℚ) * (J4 P : ℚ) := mul_le_mul_of_nonneg_left hsum_deg hCstat_nonneg
+    have h := graph_separant_boundS F hk_lo hk_hi hCh hCh hu1 hPlt hRirr hRcap hS_cap hS_not_SR
+      ((Finset.filter_subset _ _).trans hsub)
+      (fun γ hγ => honR γ (Finset.mem_filter.mp hγ).1)
+      (fun γ hγ => (Finset.mem_filter.mp hγ).2)
+    rwa [M4_diag] at h
   -- Step 2: Regular locus `Γ_reg`! Split on whether `B_{k-1} = numH 2 R (k - 1) ∈ SR`!
   let Bk1 := numH 2 R (k - 1)
   have hBk1_cap : HasCap4 Bk1 (scaleClass4 (2 * (k - 1)) (P, 0)) := by
@@ -392,7 +411,7 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
     by_cases hBk1_in : Bk1 ∈ SR
     · -- **CASE 2 (`B_{k-1} ∈ SR`):** Unified `r = 2` trajectory + two generic linear cuts + `surface_family_count`!
       obtain ⟨A_L, hA_prime, hA_dim, hS_not_A, honA, _, hfin_cut2⟩ :=
-        invariant_trajectory_char_p M F hhi hRirr hRZ hwt hSR_prime le_rfl hS_not_SR hBk1_in
+        invariant_trajectory_char_pS F hk_lo hk_hi hRirr hRZ hwt hSR_prime le_rfl hS_not_SR hBk1_in
           (flowH_preserves_staticSurfaceIdeal R) (Or.inr rfl) hSR_dim (fun h => by omega)
       let xB : BaseField := algebraMap (Polynomial L) BaseField Polynomial.X
       let LX : MvPolynomial (Fin (k + 1)) BaseField :=
@@ -479,7 +498,7 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
         have hAS_le1 : (MvPolynomial.affineHilbertPolynomial (A ⊔ Ideal.span {jetCoeffAlgHom k S})).natDegree ≤ 1 := by
           have hcut := (MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_le_and_coeff_le_of_isPrime
             hA_prime hS_not_A (b := (jetCoeffAlgHom k S).totalDegree) le_rfl).1
-          dsimp only [A, S, k] at hcut hA_dim ⊢; omega
+          dsimp only [A, S] at hcut hA_dim ⊢; omega
         have heq_sup : A1 ⊔ Ideal.span {jetCoeffAlgHom k S} =
             (A ⊔ Ideal.span {jetCoeffAlgHom k S}) ⊔ Ideal.span {LX - MvPolynomial.C a1} := by
           dsimp only [A1]; rw [sup_assoc, sup_comm (Ideal.span {LX - MvPolynomial.C a1}), ← sup_assoc]
@@ -595,23 +614,23 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           _ = (Module.finrank BaseField (MvPolynomial (Fin (k + 1)) BaseField ⧸ A2) : ℚ) := hA2_deg_eq
           _ ≤ (Module.finrank BaseField (Poly4 ⧸ I2) : ℚ) := by exact_mod_cast hfin_cmp
           _ ≤ (2 * k : ℚ) * (J4 P : ℚ) := hI2_deg
-      have hcnt := surface_family_count M F hhi hA_prime hA_dim
+      have hcnt := surface_family_countS F hk_hi hA_prime hA_dim
         ((Finset.filter_subset _ _).trans hsub)
         (fun γ hγ => honA γ (hsub (Finset.mem_filter.mp hγ).1) (honSR γ (Finset.mem_filter.mp hγ).1)
           (Finset.mem_filter.mp hγ).2)
-      have hk4 : (4 : ℚ) ≤ (k : ℚ) := by exact_mod_cast (show 4 ≤ k by dsimp only [k, b7000]; omega)
+      have hk4 : (4 : ℚ) ≤ (k : ℚ) := by exact_mod_cast (show 4 ≤ k by dsimp only [b7000] at hk_lo; omega)
       nlinarith [mul_le_mul_of_nonneg_right h4k_le (show (0:ℚ) ≤ J4 P by linarith)]
     · let j := k-2
       have hj : j+2 = k := by dsimp [j]; omega
       have hj' : j+1 = k-1 := by omega
-      let bad := fun γ => exceptional R j (staticJetPoint M F γ)
+      let bad := fun γ => exceptional R j (staticJetPointS F γ)
       let T := Γ_reg.filter (fun γ => ¬ bad γ)
       let E := Γ_reg.filter bad
       have hTE : (Γ_reg.card : ℚ) = (E.card : ℚ) + (T.card : ℚ) := by
         exact_mod_cast (Finset.card_filter_add_card_filter_not (s := Γ_reg) (p := bad)).symm
       have hT : T ⊆ Γ_reg := Finset.filter_subset _ _
       have hsT : T ⊆ Γ_R := hT.trans (Finset.filter_subset _ _)
-      have hcnt := graph_count M F hhi hCh hu1 hRirr hRcap hS_not_SR rfl hj
+      have hcnt := graph_countS F hk_lo hk_hi hCh hu1 hRirr hRcap hS_not_SR hj
         (by rw [hj']; exact hBk1_in) (hsT.trans hsub)
         (fun γ hγ => hdeg_le _ (hsub (hsT hγ))) (fun γ hγ => honR _ (hsT hγ))
         (fun γ hγ => (Finset.mem_filter.mp (hT hγ)).2) (fun γ hγ => (Finset.mem_filter.mp hγ).2)
@@ -619,14 +638,14 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
       refine add_le_add ?_ hcnt
       let Jb := SR ⊔ Ideal.span {Bk1}
       let Tb := Jb.minimalPrimesFinset.filter fun C => ∀ f ∈ C, flowH 2 R f ∈ C
-      have hcov : E ⊆ Tb.biUnion fun C => Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ) := by
+      have hcov : E ⊆ Tb.biUnion fun C => Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ) := by
         intro γ hγ
         obtain ⟨hγ',C,hCm,hflow,hpt⟩ := Finset.mem_filter.mp hγ
         rw [oldLocus,hj'] at hCm
         exact Finset.mem_biUnion.mpr ⟨C,Finset.mem_filter.mpr
           ⟨Ideal.mem_minimalPrimesFinset.mpr hCm,hflow⟩,Finset.mem_filter.mpr ⟨hγ',hpt⟩⟩
       have hcard_le : (E.card : ℚ) ≤
-          ∑ C ∈ Tb, ((Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)).card : ℚ) := by
+          ∑ C ∈ Tb, ((Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)).card : ℚ) := by
         exact_mod_cast (Finset.card_le_card hcov).trans Finset.card_biUnion_le
       let wC := fun _ : Ideal Poly4 => (1:ℕ)
       let cs1 : Fin 4 → Class4 := ![(P, 0), (P, 0), scaleClass4 (2 * (k - 1)) (P, 0), UClass4]
@@ -667,7 +686,7 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
         rw [hset] at hdiv
         exact hdiv.trans (hsurf.trans (le_of_eq hI4_eq))
       refine hcard_le.trans ?_
-      calc ∑ C ∈ Tb, ((Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)).card : ℚ)
+      calc ∑ C ∈ Tb, ((Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)).card : ℚ)
           ≤ ∑ C ∈ Tb, (3:ℚ) * ((wC C : ℚ) * curveDeg4 C (P, 0)) := by
             refine Finset.sum_le_sum fun C hC => ?_
             have hCm : Jb.IsMinimalPrime C := Ideal.mem_minimalPrimesFinset.mp (Finset.mem_filter.mp hC).1
@@ -679,7 +698,7 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
             have hnd0 : ¬ DimLE4 C 0 := fun h0 => by
               have := (dimLE4_iff_hilbert_le hCm.isPrime.ne_top 0).mp h0
               rw [natDegree_affineHilbertPolynomial_ext5_eq] at this; omega
-            let Γ_C := Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPoint M F γ)
+            let Γ_C := Γ_reg.filter fun γ => C ≤ pointKer4 (staticJetPointS F γ)
             by_cases hemp : Γ_C = ∅
             · change (Γ_C.card : ℚ) ≤ _
               rw [hemp, Finset.card_empty, Nat.cast_zero]
@@ -693,21 +712,21 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
                   one_le_curveDeg4_J0_of_vertical hCm.isPrime hdimC hnd0 (Finset.mem_filter.mp hγ0).2 (by
                     have hX3 : MvPolynomial.X 3 ∈ C :=
                       hCm.1.2 (Ideal.mem_sup_left (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
-                    simpa [staticJetPoint, polyJetPoint] using hX3)
+                    simpa [staticJetPointS, polyJetPoint] using hX3)
                 exact hJ0.trans (curveDeg4_mono hdimC chamber4_J0 hCh (leClass4_mk hd1 ht1 hu1 hw2 le_rfl))
               have hw : (wC C : ℚ) = 1 := by simp [wC]
               rw [hw,one_mul]
               have hflowC := (Finset.mem_filter.mp hC).2
               by_cases hconstY : ∃ c0 : BaseField, MvPolynomial.X 0 - MvPolynomial.C c0 ∈ C
               · obtain ⟨c0, hc0⟩ := hconstY
-                have hcnt := static_curve_count_constY M F hc0 (staticJetPoint M F) (fun _ _ => rfl)
+                have hcnt := static_curve_count_constYS F hc0 (staticJetPointS F) (fun _ _ => rfl)
                   (fun γ (hγ : γ ∈ Γ_C) => hsub (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
                   (fun γ (hγ : γ ∈ Γ_C) => (Finset.mem_filter.mp hγ).2)
                 have hq : (Γ_C.card : ℚ) ≤ 1 := by exact_mod_cast hcnt
                 linarith
               · push Not at hconstY
                 obtain ⟨A_L, hA_prime, hA_dim, hS_not_A, honA, hfin_cut1, _⟩ :=
-                  invariant_trajectory_char_p M F hhi hRirr hRZ hwt hCm.isPrime
+                  invariant_trajectory_char_pS F hk_lo hk_hi hRirr hRZ hwt hCm.isPrime
                     (le_sup_left.trans hCm.1.2) hS_nC
                     (hCm.1.2 (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)))
                     hflowC (Or.inl rfl) hC_dim1 (fun _ => hBk1_in)
@@ -721,12 +740,11 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
                 have hInf_B : Infinite BaseField :=
                   Infinite.of_injective (algebraMap L BaseField)
                     ((IsFractionRing.injective (Polynomial L) BaseField).comp Polynomial.C_injective)
-                -- `A ⊔ ⟨φP S⟩` is 0-dim (`dim A = 1`, `φP S ∉ A`) -> pick `a1` making `φP S` unit mod `A ⊔ ⟨LX - C a1⟩`!
                 have hAS_dim0 : (MvPolynomial.affineHilbertPolynomial (A ⊔ Ideal.span {jetCoeffAlgHom k S})).natDegree = 0 := by
                   have hcut := (MvPolynomial.principalCut_natDegree_affineHilbertPolynomial_le_and_coeff_le_of_isPrime
                     hA_prime hS_not_A (b := (jetCoeffAlgHom k S).totalDegree) le_rfl).1
                   rw [show (MvPolynomial.affineHilbertPolynomial A).natDegree = 1 from hA_dim] at hcut
-                  dsimp only [A, S, k] at hcut ⊢; omega
+                  dsimp only [A, S] at hcut ⊢; omega
                 have hfin_AS : Module.Finite BaseField (MvPolynomial (Fin (k + 1)) BaseField ⧸ (A ⊔ Ideal.span {jetCoeffAlgHom k S})) :=
                   MvPolynomial.moduleFinite_of_natDegree_affineHilbertPolynomial_eq_zero hAS_dim0
                 obtain ⟨bad1, hbad1⟩ := exists_scalar_avoiding_primes ({A} : Finset _)
@@ -780,7 +798,7 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
                     _ ≤ (Module.finrank BaseField (Poly4 ⧸ I1) : ℚ) := by
                         exact_mod_cast hfin_cut1 a1 huS_A1 hfin_I1
                     _ ≤ curveDeg4 C (P, 0) := hI1_deg
-                have hcnt := curve_family_count M F hhi hA_prime (le_of_eq hA_dim)
+                have hcnt := curve_family_countS F hk_hi hA_prime (le_of_eq hA_dim)
                   (fun γ (hγ : γ ∈ Γ_C) => hsub (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
                   (fun γ (hγ : γ ∈ Γ_C) => honA γ (hsub (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
                     (Finset.mem_filter.mp hγ).2 (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).2)
@@ -795,6 +813,17 @@ theorem graph_surface_bound {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
   have hpartQ : (Γ_R.card : ℚ) = (Γ_sep.card : ℚ) + (Γ_reg.card : ℚ) := by exact_mod_cast hpart
   unfold total
   linarith
+
+theorem graph_surface_bound {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
+    {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
+    (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)
+    {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
+    (Γ_R.card : ℚ) ≤ total P (b7000 + M.overhead.toNat) :=
+  graph_surface_boundS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hCh hu1 hPlt hRirr hRcap hRE hwt hsub honR
 
 end
 end Koala7044.Graph

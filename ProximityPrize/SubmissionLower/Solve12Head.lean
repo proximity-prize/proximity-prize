@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.HeadLedger85
 import ProximityPrize.SubmissionLower.Proof04
 
 /-!
-Head prices at order 12776. Each of the three volume formulae
+Head prices at order 11500. Each of the three volume formulae
 is converted to an integer numerator over the same denominator.
 -/
 set_option autoImplicit false
@@ -164,27 +164,27 @@ theorem Y_eq (b j:ℕ):Proof04.Y b j = (y b j:ℝ)/864:=
 theorem Z_eq (b j:ℕ):Proof04.Z b j = (z b j:ℝ)/34560:=
   Represents.last_eq (rep5 (graphDirection b j) (firstCap b j) (graphCap b j))
 
-theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/12776:=by
+theorem R_eq (b j:ℕ):Proof04.R₀ b j = (r b j:ℝ)/34560/11500:=by
   unfold Proof04.R₀ Proof04.pol5Third
   rw [Represents.last_eq (repThird (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap)] <;> rfl
 
-def denominator:ℤ:=3591414190926516419815990560753530880
+def denominator:ℤ:=16363827984637023388131745629947520000
 def common (b j:ℕ):ℤ:=
-  1396061848118653254412873313110044053944320*((b:ℤ)^2-1)*(b:ℤ)^2 + 471073972579412847860403661142663806435983360*y b j
+  6361336231499327897712320889004116362880000*((b:ℤ)^2-1)*(b:ℤ)^2 + 2146629449053513755195121763239625742090240000*y b j
 def first (b j:ℕ):ℤ:=
-  common b j + 39720626758514497374549813743224060695112000*z b j
+  common b j + 180982050291063440209090587366795893985500000*z b j
 def second (b j:ℕ):ℤ:=
-  common b j + 246156885882112114177136163005691155825295360*z b j + 154803330247593721399472171880810437193*r b j
+  common b j + 1121685301430060824762578961240348777512960000*z b j + 783604232892454311870794675015038734753*r b j
 def third (b j:ℕ):ℤ:=
-  common b j + 14620882821238909286422354832415677210824704*z b j
+  common b j + 66618217435000195655700425874351835958016000*z b j
 
 def surcharge (j : ℕ) : ℕ :=
   1000000000000 * match j with
   | 3 => 100
-  | 4 => 300
-  | 5 => 600
-  | 6 => 1000
-  | 7 | 8 => 2000
+  | 4 => 1100
+  | 5 => 2800
+  | 6 => 4600
+  | 7 | 8 => 5100
   | 9 => 21000
   | 10 => 26000
   | 11 => 31000
@@ -197,7 +197,7 @@ theorem surcharge_sub {i j:ℕ} (h:i+j ≤ 12) :
       surcharge a.val + surcharge b.val ≤ surcharge (a.val+b.val) := by decide +kernel
   exact tab ⟨i,by omega⟩ ⟨j,by omega⟩ h
 
-theorem surcharge_le {j:ℕ} (h:j ≤ 8) : surcharge j ≤ 2000000000000000:=by
+theorem surcharge_le {j:ℕ} (h:j ≤ 8) : surcharge j ≤ 5100000000000000:=by
   interval_cases j <;> decide
 
 def premium (b j:ℕ):=surcharge j + 12500000000000*(b+5*j)
@@ -226,7 +226,7 @@ theorem numerator {b j:ℕ} (h:State b j) (hb:2 ≤ b)
   rw [if_pos (And.intro hb (And.intro hi hw))] at htest
   exact of_decide_eq_true htest
 
-def lam:ℝ:=262144*132616/178866
+def lam:ℝ:=262144*132616/178856
 def rho:ℝ:= (262144-133499:ℝ)/(179597-133499)
 def edge (b:ℕ):= ((b:ℝ)^2-1)*((b:ℝ)^2*(2*lam+1))
 def singular (b j:ℕ):=3*lam^2*Proof04.Y b j

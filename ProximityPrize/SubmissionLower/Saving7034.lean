@@ -88,10 +88,10 @@ lemma savings_bound {h : ℕ} (D : PoleData h) (P : Source2) {x : Box} (hx : 1 �
       split <;> omega
     _ = _ := by rw [←sum_mul,mult_total]
 
-def startAt (x : Box) := 126720*x.d+8702-8703*x.r
+def startAt (x : Box) := 126640*x.d+8862-8863*x.r
 
 lemma lam_lower {h : ℕ} (D : PoleData h) {P : Source2} {x : Box} (hp : Prim P)
-    (hx : box (toBase P) = x) (hr : 1 ≤ x.r) (hd : x.r ≤ x.d) (hh : h ≤ 4351) :
+    (hx : box (toBase P) = x) (hr : 1 ≤ x.r) (hd : x.r ≤ x.d) (hh : h ≤ 4431) :
     startAt x ≤ lam x P D := by
   have h1 := ht_lower (k := 131071+h) (by omega) hp.1 (prim_ne hp)
   rw [hx] at h1

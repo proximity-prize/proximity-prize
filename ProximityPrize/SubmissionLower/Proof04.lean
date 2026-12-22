@@ -21,7 +21,7 @@ open Koala6978.Jet4.AlgGeo (cycleWeight totalDeriv liftRow atJet_liftRow totalDe
 
 def «Z» (b j:ℕ):=pol5 (graphDirection b j) (firstCap b j) (graphCap b j)
 def R₀ (b j:ℕ):=
-  pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap / 12776
+  pol5Third (graphDirection b j) (firstCap b j) (graphCap b j) lowerCap / 11500
 
 variable {k:Type*} [Field k]
 
@@ -65,7 +65,7 @@ structure MixedSizes (F D d U:Jets k 5) {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j):Prop
     P.height = 3 ∧ d ∉ P ∧ (tri F D U).IsMinimalPrime P ∧
       cycleWeight (sectionIdeal F D d U) P = cycleWeight (tri F D U) P
   sectionSize: (∑ P ∈ (sectionIdeal F D d U).minimalPrimesFinset,
-    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ 12776 * R₀ b j
+    (cycleWeight (tri F D U) P:ℝ) * delta (chartSlices k hb hj) P 2) ≤ 11500 * R₀ b j
 
 /-- A lower polynomial in the first three jets cuts properly by its
 nonvanishing and by the positive fourth-jet degree of the first row. -/
@@ -201,7 +201,7 @@ theorem marked_section {n:ℕ} (hn:1 ≤ n) {f:Row 4} {u:Jets K 3} {S:Polynomial
 
 
 /-- Product used after the two lower banks. -/
-def lowerProduct (r h:Jets k 3):=r * h ^ 12776
+def lowerProduct (r h:Jets k 3):=r * h ^ 11500
 
 theorem lower_product_bounds {r h:Jets k 3}
     (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 210145900)
@@ -214,7 +214,7 @@ theorem lower_product_bounds {r h:Jets k 3}
       ((totalDegree_pow _ _).trans (Nat.mul_le_mul_left _ hhb))).trans ?_)
     decide
   · refine (weightedTotalDegree_mul_le Fin.val _ _).trans ((Nat.add_le_add hrj
-      ((weightedTotalDegree_pow_le Fin.val h 12776).trans (Nat.mul_le_mul_left _ hhj))).trans ?_)
+      ((weightedTotalDegree_pow_le Fin.val h 11500).trans (Nat.mul_le_mul_left _ hhj))).trans ?_)
     decide
 
 theorem lower_product_order {n:ℕ} {r h:Jets k 3} {M:Ideal (Jets k 3)}
@@ -239,7 +239,7 @@ theorem low_intersection {f:Row 4} {q:Jets K 4} {r h:Jets K 3}
     (hq:q ≠ 0) (hdvd:rowMap f ∣ q) (hbox:Part27.Fits 32160 13920 4320 q)
     (hr:r ≠ 0) (hh:h ≠ 0) (hrb:r.totalDegree ≤ 210145900)
     (hrj:idx r ≤ 71070000) (hhb:h.totalDegree ≤ 338) (hhj:idx h ≤ 101) :
-    ∀ n:ℕ,n = 12776 →
+    ∀ n:ℕ,n = 11500 →
     let F:=rowMap (liftRow f)
     let D:=rowMap (totalDeriv f)
     let d:=rowMap (liftRow (slope f))

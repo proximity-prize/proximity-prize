@@ -100,7 +100,7 @@ lemma affine_lift {x : Box} (hd : x.d ≤ 3) (hr : x.r = 0) {P : Source2}
   · simp [h,dy,shear,yr,pderiv_mul,tw,rt]
     ring
 
-lemma high_unmatched {x : Box} (hx : x.d = 4) (hr : x.r = 1) {P : Source2} (hp : P ∈ Rect x)
+lemma high_unmatched {x : Box} (hx : x.d ≤ 4) (hr : x.r = 1) {P : Source2} (hp : P ∈ Rect x)
     (hf : third P = 0) {α w : L} (hv : rt α ^ 3 ∣ shear α 1 (encode x 1 (shift w) P))
     (z : K) (S : Polynomial K) :
     line α ∣ evalAt2 (dz P) z S := by
@@ -112,7 +112,7 @@ lemma high_unmatched {x : Box} (hx : x.d = 4) (hr : x.r = 1) {P : Source2} (hp :
   have he' : Q = tw 1 (-shift w) P := by rw [←he];exact (shift_undo hm _).symm
   have hc : third Q = 0 := by rw [he',third_tw (no_zz hp hr),hf,map_zero,mul_zero]
   have hq : rt α ∣ dz Q := by
-    rw [affine_lift (x := lower x 1) (by simp [lower,hx]) (by simp [lower,hr])
+    rw [affine_lift (x := lower x 1) (by simp [lower]; omega) (by simp [lower,hr])
       (pd_mem (i := 1) (by decide) hm) hc α]
     exact dvd_add (high_first hv) (dvd_mul_of_dvd_right (high_second hz hv) _)
   have hd := _root_.map_dvd (tw 1 (shift w)) hq

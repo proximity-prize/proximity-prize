@@ -32,6 +32,16 @@ def jump (p : Polynomial L) : Fin 4 → BaseField :=
   let ι := algebraMap (Polynomial L) BaseField
   ![ι p, ι p.derivative, ι (hasse2 p), ι (derivative^[3] p)]
 
+def alongS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (γ : α) := jump (liftPoly (F.scalar γ))
+
+lemma alongS_inj {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) : Set.InjOn (alongS F) (Γ : Set α) := by
+  intro a ha b hb heq
+  have hL : liftPoly (F.scalar a) = liftPoly (F.scalar b) :=
+    IsFractionRing.injective (Polynomial L) BaseField (congrFun heq 0)
+  exact F.distinct ha hb (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
+
 def along {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) (γ : K) := jump (liftPoly (F.scalar γ))
 

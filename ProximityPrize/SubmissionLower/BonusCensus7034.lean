@@ -57,10 +57,10 @@ def high (v : ℕ) : ℕ := if 3 ≤ v then 1 else 0
 def points (A : Finset I) (v : I → ℕ) (j : I) : ℕ := if j ∈ A then v j - 1 else high (v j)
 
 def HighPaid (v : I → ℕ) (h l : ℕ) : Prop :=
-  ∃ A : Finset I, 178866 ≤ A.card ∧ (∑ j ∈ A, high (v j)) + 393213 ≤ l+2*h+1
+  ∃ A : Finset I, 178856 ≤ A.card ∧ (∑ j ∈ A, high (v j)) + 393213 ≤ l+2*h+1
 
 def LowPaid (v : I → ℕ) (l : ℕ) : Prop :=
-  ∃ A : Finset I, 178866 ≤ A.card ∧ (∑ j, points A v j) + 131071 ≤ l+1
+  ∃ A : Finset I, 178856 ≤ A.card ∧ (∑ j, points A v j) + 131071 ≤ l+1
 
 def allowance {h : ℕ} (D : PoleData h) (u : Hole) := if u.1 = 0 then 0 else mult D u
 
@@ -119,7 +119,7 @@ lemma high_counted {h : ℕ} {D : PoleData h} (hd : separated D) {x : Box}
   omega
 
 lemma low_counted {h : ℕ} {D : PoleData h} (hd : separated D) {x : Box}
-    {P : Source2} (hp : P ∈ Rect x) (hx : x.d = 4) (hr : x.r = 1)
+    {P : Source2} (hp : P ∈ Rect x) (hx : x.d ≤ 4) (hr : x.r = 1)
     {z : K} {S : Polynomial K} {w : I → L}
     {A : Finset I} (hm : Good P D w z S A) (hf : third P = 0)
     (hne : evalAt2 (dz P) z S ≠ 0) : LowPaid (valO x P w) (lam x P D) := by

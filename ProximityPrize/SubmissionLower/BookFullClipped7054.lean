@@ -277,12 +277,12 @@ def Window (S : System) (g f : ℕ) : Prop :=
   ∃ Q : Poly5, Q ≠ 0 ∧ Q ∈ S ∧
     ∀ i ≤ g, ∀ j ≤ f, ∃ r ∈ S, pack BaseField r = mix i j (pack BaseField Q)
 
-theorem has_window {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3729)
+theorem has_window {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     {D w S A B g f : ℕ}
-    (hm : 47797+M.overhead.toNat ≤ 3*M.overhead.toNat*e)
-    (hv : 3*M.overhead.toNat*m < S*178866+2*M.overhead.toNat*(D+w))
-    (hp : Budget M.overhead.toNat S 178866 (b7000+M.overhead.toNat) D w w (w/2)
+    (hm : 47787+M.overhead.toNat ≤ 3*M.overhead.toNat*e)
+    (hv : 3*M.overhead.toNat*m < S*178856+2*M.overhead.toNat*(D+w))
+    (hp : Budget M.overhead.toNat S 178856 (b7000+M.overhead.toNat) D w w (w/2)
       g f A B (3*M.overhead.toNat*m)) :
     Window (dense M F Γ (cap4OfRow D w w (w/2), A) B e m) g f := by
   set h := M.overhead.toNat
@@ -304,7 +304,7 @@ theorem has_window {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
 
-  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178866
+  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178856
     (b7000+h) D w w (w/2) g f A B (3*h*m) hp
   have hall (a : ℕ) (ha : a ≤ g) (b : ℕ) (hb : b ≤ f) :
       sourceToPoly5 (mixed a b P) ∈ dense M F Γ (cap4OfRow D w w (w/2), A) B e m := by
@@ -324,12 +324,12 @@ theorem has_window {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
   intro a ha b hb
   exact ⟨_,hall a ha b hb,entry_steps P a b⟩
 
-theorem has_dense {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3729)
+theorem has_dense {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     {D w S A B : ℕ} (hw : w ≤ D) (hs : 2*w ≤ S)
-    (hm : 47797+M.overhead.toNat ≤ 3*M.overhead.toNat*e)
-    (hv : 3*M.overhead.toNat*m < S*178866+2*M.overhead.toNat*(D+w))
-    (hp : 0 < balance (table D w) (nodeFee D w S) 262144 S 178866 (3*M.overhead.toNat*m)
+    (hm : 47787+M.overhead.toNat ≤ 3*M.overhead.toNat*e)
+    (hv : 3*M.overhead.toNat*m < S*178856+2*M.overhead.toNat*(D+w))
+    (hp : 0 < balance (table D w) (nodeFee D w S) 262144 S 178856 (3*M.overhead.toNat*m)
       (b7000+M.overhead.toNat) M.overhead.toNat A B) :
     ∃ f : Poly5, f ≠ 0 ∧ f ∈ dense M F Γ (cap4OfRow D w w (w/2), A) B e m := by
   have hp' := positive hw hs hp
@@ -358,7 +358,7 @@ open scoped BigOperators
 variable {D w q k s b r a τ x M u : ℕ}
 
 def gain (C : Table) (F : ℤ) (S A B m h : ℕ) : ℤ :=
-  balance C F 262144 S 178866 (3*h*m) (131071+h) h A B
+  balance C F 262144 S 178856 (3*h*m) (131071+h) h A B
 
 lemma gain_min {C : Table} {F : ℤ} {S A B m lo hi h : ℕ}
     (hl : lo ≤ h) (hr : h ≤ hi)
@@ -389,7 +389,7 @@ structure Data where
 
 def Valid (p : Data) (C : Table) (F : ℤ) (lo hi : ℕ) : Prop :=
   p.w ≤ p.D ∧ 2*p.w ≤ p.S ∧
-  0 < p.e ∧ 47797+lo ≤ 3*lo*p.e ∧ 3*hi*p.m < p.S*178866 ∧
+  0 < p.e ∧ 47787+lo ≤ 3*lo*p.e ∧ 3*hi*p.m < p.S*178856 ∧
   0 < gain C F p.S p.A p.B p.m lo ∧ 0 < gain C F p.S p.A p.B p.m hi
 
 instance (p : Data) (C : Table) (F : ℤ) (lo hi : ℕ) :
@@ -450,14 +450,14 @@ lemma ready_of {d : Data} {C : Table} {fee : ℤ} {lo hi : ℕ}
 
 lemma Ready.start {d : Data} {lo hi : ℕ}
     (hv : Ready d lo hi)
-    {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3729)
+    {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     (hl : lo ≤ M.overhead.toNat) (hr : M.overhead.toNat ≤ hi) :
     ¬baseOf (dense M F Γ (cap4OfRow d.D d.w d.w (d.w/2), d.A) d.B d.e d.m) ⊥ := by
   obtain ⟨hw,hs,he,hm,hpos,hp,hq⟩ := hv
-  have hc : 47797+M.overhead.toNat ≤ 3*M.overhead.toNat*d.e := by
+  have hc : 47787+M.overhead.toNat ≤ 3*M.overhead.toNat*d.e := by
     nlinarith only [he,hm,hl]
-  have ht : 3*M.overhead.toNat*d.m < d.S*178866+2*M.overhead.toNat*(d.D+d.w) :=
+  have ht : 3*M.overhead.toNat*d.m < d.S*178856+2*M.overhead.toNat*(d.D+d.w) :=
     lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ hr))
       (lt_of_lt_of_le hpos (Nat.le_add_right _ _))
   obtain ⟨f,hn,hf⟩ := has_dense M F hlo hhi hw hs hc ht (gain_min hl hr hp hq)
@@ -493,7 +493,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTuned : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -566,7 +566,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingTwinSeeds : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 

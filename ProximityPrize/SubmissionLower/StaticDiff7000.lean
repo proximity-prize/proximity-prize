@@ -10,7 +10,7 @@ set_option maxRecDepth 24000
 # Static Differential Curve, Lower-Order, Moving-Value, and Special-Component Bounds (`StaticDiff7000.lean`)
 
 Provides the elementary algebraic and differential shift-counting bounds in `Poly4 = K_X[Y, Z, E, z]`
-(`0 = Y, 1 = Z, 2 = E, 3 = z`) needed by the two-donor cascade on `216 ≤ m ≤ 4351` at `T = 178866`:
+(`0 = Y, 1 = Z, 2 = E, 3 = z`) needed by the two-donor cascade on `216 ≤ m ≤ 4431` at `T = 178856`:
 
 1. **Base-field derivation `dX : BaseField → BaseField`** and ordinary-jet differential operators
    `D_h`, separant `S = ∂_{Y_h} R'`, flow operator `V = S D_h + B_1 ∂_{Y_h}`, derivative numerators
@@ -48,11 +48,11 @@ noncomputable local instance : CommRing Poly4 := inferInstance
 
 /-! ### 1. Constants, `z`-Free Support, and Static Jet Point -/
 
-abbrev T7000 : ℕ := 178866
+abbrev T7000 : ℕ := 178856
 abbrev n7000 : ℕ := 262144
 abbrev b7000 : ℕ := 131071
 
-/-- Static curve constant `C_stat(k) = max(4k, 2 + ceil(2k(n - T)/(T - k)))` at `T = 178866`. -/
+/-- Static curve constant `C_stat(k) = max(4k, 2 + ceil(2k(n - T)/(T - k)))` at `T = 178856`. -/
 def Cstat (k : ℕ) : ℕ :=
   max (4 * k) (2 + (2 * k * (n7000 - T7000) + (T7000 - k) - 1) / (T7000 - k))
 
@@ -162,6 +162,41 @@ lemma label_injective {h : ℕ} {u del} (M : P1.ModelAt h u del) : Function.Inje
   intro a b hab
   unfold P1.ModelAt.label at hab
   exact sub_left_inj.mp hab
+
+/-- Generic degree-`≤ k` polynomial family matching `w : I → K` on `≥ T7000` nodes. -/
+structure ScalarFam {α : Type*} (k : ℕ) (w : I → K) (Γ : Finset α) where
+  scalar : α → Polynomial K
+  distinct : Set.InjOn scalar (Γ : Set α)
+  deg_le : ∀ γ ∈ Γ, (scalar γ).natDegree ≤ k
+  hits : ∀ γ ∈ Γ, T7000 ≤ (Finset.univ.filter fun i : I => (scalar γ).eval (node i) = w i).card
+
+def ScalarFam.ofModel {h : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) : ScalarFam (b7000 + M.overhead.toNat) M.word Γ where
+  scalar := F.scalar
+  distinct := F.distinct
+  deg_le := fun γ hγ => by
+    rcases (F.mark γ hγ).scalar_degree with h0 | hle
+    · simp [h0]
+    · have hk_eq : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
+      omega
+  hits := fun γ hγ =>
+    (F.mark γ hγ).bad.agreement.trans (Finset.card_le_card fun i hi =>
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, (F.mark γ hγ).scalar_hits i hi⟩)
+
+def staticJetPointS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (γ : α) : Fin 4 → BaseField :=
+  let ι := algebraMap (Polynomial L) BaseField
+  let sL := liftPoly (F.scalar γ)
+  ![ι sL, ι sL.derivative, ι (hasse2 sL), 0]
+
+lemma staticJetPointS_injOn {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) : Set.InjOn (staticJetPointS F) (Γ : Set α) := by
+  intro a ha b hb heq
+  have h0 := congrFun heq 0
+  dsimp only [staticJetPointS, Matrix.cons_val_zero] at h0
+  have hL : liftPoly (F.scalar a) = liftPoly (F.scalar b) :=
+    IsFractionRing.injective (Polynomial L) BaseField h0
+  exact F.distinct ha hb (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
 
 /-! ### 2. `BaseField` Derivation `dX` and Polynomial Chain Rule -/
 
@@ -1364,9 +1399,9 @@ theorem mixedDeg4_curve_eq_curveDeg4_at {C : Ideal Poly4} (hdim : DimLE4 C 1)
 
 /-- General double-counting incidence bound for a family of degree `≤ k` polynomials matching
 one fixed word `w` on `≥ T` of `n` nodes, when every non-common node fiber has size `≤ d`. -/
-theorem incidence_bound {k T : ℕ} (hkT : k < T) (w : I → K) {Γ : Finset K}
-    (s : K → Polynomial K)
-    (hinj : Set.InjOn s (Γ : Set K))
+theorem incidence_bound {α : Type*} {k T : ℕ} (hkT : k < T) (w : I → K) {Γ : Finset α}
+    (s : α → Polynomial K)
+    (hinj : Set.InjOn s (Γ : Set α))
     (hdeg : ∀ γ ∈ Γ, (s γ).natDegree ≤ k)
     (hhits : ∀ γ ∈ Γ, T ≤ (Finset.univ.filter fun i : I => (s γ).eval (node i) = w i).card)
     (d : ℕ)
@@ -1376,7 +1411,7 @@ theorem incidence_bound {k T : ℕ} (hkT : k < T) (w : I → K) {Γ : Finset K}
   classical
   rcases Finset.eq_empty_or_nonempty Γ with rfl | ⟨γ0, hγ0⟩
   · simp
-  let hits (γ : K) : Finset I := Finset.univ.filter fun i : I => (s γ).eval (node i) = w i
+  let hits (γ : α) : Finset I := Finset.univ.filter fun i : I => (s γ).eval (node i) = w i
   let misses : Finset I := Finset.univ \ hits γ0
   have hmiss_card : misses.card ≤ n7000 - T := by
     dsimp only [misses, hits, n7000]
@@ -1428,11 +1463,11 @@ theorem incidence_bound {k T : ℕ} (hkT : k < T) (w : I → K) {Γ : Finset K}
     _ ≤ (n7000 - T) * d := Nat.mul_le_mul_right d hmiss_card
 
 /-- Helper: counting shifts `γ ∈ Γ_C` on a 1D prime `C` cut properly by `D ∉ C` of class `c`. -/
-theorem curve_proper_cut_count {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
-    (_F : P1.FamilyAt A M Γ) {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+theorem curve_proper_cut_countS {α : Type*} {Γ : Finset α}
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {c : Class4} (_hc : Chamber4 c.1) {D : Poly4} (hD : HasCap4 D c) (hprop : D ∉ C)
-    (pt : K → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set K))
-    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
+    (pt : α → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set α))
+    {Γ_C : Finset α} (hsub : Γ_C ⊆ Γ)
     (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (pt γ))
     (honD : ∀ γ ∈ Γ_C, MvPolynomial.eval (pt γ) D = 0) :
     (Γ_C.card : ℚ) ≤ curveDeg4 C c := by
@@ -1447,6 +1482,47 @@ theorem curve_proper_cut_count {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ 
     simp [mixedDeg4_pointKer4]
   rw [hsum] at hdiv
   simpa [cs, curveDeg4] using hdiv
+
+theorem curve_proper_cut_count {h A : ℕ} {u del} (_M : P1.ModelAt h u del) {Γ : Finset K}
+    (_F : P1.FamilyAt A _M Γ) {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {c : Class4} (hc : Chamber4 c.1) {D : Poly4} (hD : HasCap4 D c) (hprop : D ∉ C)
+    (pt : K → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set K))
+    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (pt γ))
+    (honD : ∀ γ ∈ Γ_C, MvPolynomial.eval (pt γ) D = 0) :
+    (Γ_C.card : ℚ) ≤ curveDeg4 C c :=
+  curve_proper_cut_countS hP hdim hc hD hprop pt hinj hsub honC honD
+
+def lowerJetPointS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (γ : α) : Fin 4 → BaseField :=
+  let ι := algebraMap (Polynomial L) BaseField
+  let sL := liftPoly (F.scalar γ)
+  ![ι sL, ι sL.derivative, 0, 0]
+
+lemma lowerJetPointS_injOn {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) : Set.InjOn (lowerJetPointS F) (Γ : Set α) := by
+  intro a ha b hb heq
+  have h0 := congrFun heq 0
+  dsimp only [lowerJetPointS, Matrix.cons_val_zero] at h0
+  have hL : liftPoly (F.scalar a) = liftPoly (F.scalar b) :=
+    IsFractionRing.injective (Polynomial L) BaseField h0
+  exact F.distinct ha hb (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
+
+lemma eval_lowerJetPointS_eq_static {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (γ : α) {f : Poly4}
+    (hZ : IsZFree f) (hE : ∀ m ∈ f.support, m 2 = 0) :
+    MvPolynomial.eval (lowerJetPointS F γ) f = MvPolynomial.eval (staticJetPointS F γ) f := by
+  rw [MvPolynomial.eval_eq', MvPolynomial.eval_eq']
+  refine Finset.sum_congr rfl fun m hm => ?_
+  congr 1
+  refine Finset.prod_congr rfl fun i _ => ?_
+  fin_cases i
+  · rfl
+  · rfl
+  · change lowerJetPointS F γ 2 ^ m 2 = staticJetPointS F γ 2 ^ m 2
+    rw [hE m hm, pow_zero, pow_zero]
+  · change lowerJetPointS F γ 3 ^ m 3 = staticJetPointS F γ 3 ^ m 3
+    rw [hZ m hm, pow_zero, pow_zero]
 
 /-- Lower-order static jet point `(sL, sL', 0, 0) ∈ BaseField^4` of a retained shift `γ`. -/
 def lowerJetPoint {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
@@ -1485,6 +1561,25 @@ that agrees with `staticJetPoint` on `(Y, Z)` (and on `E` when `h = 2`).
 Handles both `staticJetPoint` (`h ∈ {1, 2}`) and `lowerJetPoint` (`h = 1`).
 Whenever `Y` is not constant on `C` (or `1 ≤ curveDeg C (P, 0)`), `|Γ_C| ≤ Cstat k * curveDeg C (P, 0)`;
 when `Y` is constant on `C`, `|Γ_C| ≤ 1`. -/
+theorem static_curve_count_constYS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) {C : Ideal Poly4} {c : BaseField}
+    (hY : MvPolynomial.X 0 - MvPolynomial.C c ∈ C)
+    (pt : α → Fin 4 → BaseField)
+    (hpt0 : ∀ γ ∈ Γ, pt γ 0 = algebraMap (Polynomial L) BaseField (liftPoly (F.scalar γ)))
+    {Γ_C : Finset α} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (pt γ)) :
+    Γ_C.card ≤ 1 := by
+  refine Finset.card_le_one.mpr fun a ha b hb => ?_
+  have h1 := RingHom.mem_ker.mp (honC a ha hY)
+  have h2 := RingHom.mem_ker.mp (honC b hb hY)
+  simp only [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_C, sub_eq_zero] at h1 h2
+  rw [hpt0 a (hsub ha)] at h1
+  rw [hpt0 b (hsub hb)] at h2
+  have hL : liftPoly (F.scalar a) = liftPoly (F.scalar b) :=
+    IsFractionRing.injective (Polynomial L) BaseField (h1.trans h2.symm)
+  exact F.distinct (hsub ha) (hsub hb)
+    (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
+
 theorem static_curve_count_constY {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
     (F : P1.FamilyAt A M Γ) {C : Ideal Poly4} {c : BaseField}
     (hY : MvPolynomial.X 0 - MvPolynomial.C c ∈ C)
@@ -1504,27 +1599,25 @@ theorem static_curve_count_constY {h A : ℕ} {u del} (M : P1.ModelAt h u del) {
   exact F.distinct (hsub ha) (hsub hb)
     (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
 
-theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem static_curve_count_genS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
     {R : Poly4} (hRcap : HasCap4 R (P, 0)) (hRE : h = 1 → ∀ m ∈ R.support, m 2 = 0)
     (hRinC : R ∈ C) (hsep_nC : sepH h R ∉ C)
-    (pt : K → Fin 4 → BaseField)
-    (hinj : Set.InjOn pt (Γ : Set K))
+    (pt : α → Fin 4 → BaseField)
+    (hinj : Set.InjOn pt (Γ : Set α))
     (heval_eq : ∀ γ ∈ Γ, ∀ f : Poly4, IsZFree f → (h = 1 → ∀ m ∈ f.support, m 2 = 0) →
-      MvPolynomial.eval (pt γ) f = MvPolynomial.eval (staticJetPoint M F γ) f)
+      MvPolynomial.eval (pt γ) f = MvPolynomial.eval (staticJetPointS F γ) f)
     (hdeg_pos : 1 ≤ curveDeg4 C (P, 0))
-    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
+    {Γ_C : Finset α} (hsub : Γ_C ⊆ Γ)
     (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (pt γ)) :
-    (Γ_C.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * curveDeg4 C (P, 0) := by
+    (Γ_C.card : ℚ) ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := by
   classical
-  set m := M.overhead.toNat
-  set k := b7000 + m
-  have hkT : k < T7000 := by dsimp only [k, m, b7000, T7000]; omega
-  have hkp : k < p7000 := by dsimp only [k, m, b7000, p7000]; omega
-  have hk3 : 3 ≤ k := by dsimp only [k, m, b7000]; omega
+  have hkT : k < T7000 := by dsimp only [b7000, T7000] at *; omega
+  have hkp : k < p7000 := by dsimp only [b7000, p7000] at *; omega
+  have hk3 : 3 ≤ k := by dsimp only [b7000] at *; omega
   have hRZ : IsZFree R := isZFree_of_hasCap4 hRcap
   have hsepCap : HasCap4 (sepH h R) (P, 0) := by
     rcases P with ⟨d, t, u, w⟩
@@ -1541,20 +1634,13 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset
       (s := Γ_C) (p := fun γ => MvPolynomial.eval (pt γ) (sepH h R) = 0)
     simpa [Γ_bad, Γ_good] using this.symm
   have hbad_le : (Γ_bad.card : ℚ) ≤ curveDeg4 C (P, 0) :=
-    curve_proper_cut_count M F hP hdim hCh hsepCap hsep_nC pt hinj
+    curve_proper_cut_countS hP hdim hCh hsepCap hsep_nC pt hinj
       ((Finset.filter_subset _ _).trans hsub)
       (fun γ hγ => honC γ (Finset.mem_filter.mp hγ).1)
       (fun γ hγ => (Finset.mem_filter.mp hγ).2)
-  have hdeg_s : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ k := by
-    intro γ hγ
-    rcases (F.mark γ hγ).scalar_degree with h0 | hle
-    · simp [h0]
-    · have hk_eq : (P1.k : ℤ) - 1 = (b7000 : ℤ) := by decide
-      omega
-  have hhits_s : ∀ γ ∈ Γ, T7000 ≤ (Finset.univ.filter fun i : I => (F.scalar γ).eval (node i) = M.word i).card := by
-    intro γ hγ
-    exact (F.mark γ hγ).bad.agreement.trans (Finset.card_le_card fun i hi =>
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, (F.mark γ hγ).scalar_hits i hi⟩)
+  have hdeg_s : ∀ γ ∈ Γ, (F.scalar γ).natDegree ≤ k := F.deg_le
+  have hhits_s : ∀ γ ∈ Γ, T7000 ≤ (Finset.univ.filter fun i : I => (F.scalar γ).eval (node i) = w i).card :=
+    F.hits
   have hnn : 0 ≤ curveDeg4 C (P, 0) := le_trans (by norm_num) hdeg_pos
   rcases Finset.eq_empty_or_nonempty Γ_good with hge | ⟨γ_ex, hγ_ex⟩
   · rw [hcard_split, hge, Finset.card_empty, add_zero]
@@ -1563,11 +1649,11 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset
       exact_mod_cast this
     calc (Γ_bad.card : ℚ) ≤ 1 * curveDeg4 C (P, 0) := by simpa using hbad_le
       _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := mul_le_mul_of_nonneg_right h1C hnn
-  · have hfib : ∀ i : I, (∃ γ ∈ Γ_good, (F.scalar γ).eval (node i) ≠ M.word i) →
-        ((Γ_good.filter fun γ => (F.scalar γ).eval (node i) = M.word i).card : ℚ) ≤
+  · have hfib : ∀ i : I, (∃ γ ∈ Γ_good, (F.scalar γ).eval (node i) ≠ w i) →
+        ((Γ_good.filter fun γ => (F.scalar γ).eval (node i) = w i).card : ℚ) ≤
           (2 * k : ℚ) * curveDeg4 C (P, 0) := by
       intro i ⟨γ0, hγ0, hmiss⟩
-      let Q := taylorCut h R k (nodeL i) (algebraMap K L (M.word i))
+      let Q := taylorCut h R k (nodeL i) (algebraMap K L (w i))
       have hQ_cap : HasCap4 Q (scaleClass4 (2 * k) (P, 0)) :=
         hasCap4_taylorCut hCh h hh hact hRcap k hk3 _ _
       have hQZ : IsZFree Q := isZFree_taylorCut h hRZ k _ _
@@ -1638,18 +1724,18 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset
           MvPolynomial.eval (pt γ) Q =
             MvPolynomial.eval (pt γ) (sepH h R) ^ (2 * (k - h) - 1) *
               algebraMap (Polynomial L) BaseField
-                (Polynomial.C ((liftPoly (F.scalar γ)).eval (nodeL i) - algebraMap K L (M.word i))) := by
+                (Polynomial.C ((liftPoly (F.scalar γ)).eval (nodeL i) - algebraMap K L (w i))) := by
         intro γ hγ
         have hγΓ : γ ∈ Γ := hsub (Finset.mem_filter.mp hγ).1
         rw [heval_eq γ hγΓ Q hQZ hQE, heval_eq γ hγΓ (sepH h R) hsepZ hsepE]
         have hR0 : MvPolynomial.eval (polyJetPoint (liftPoly (F.scalar γ))) R = 0 := by
           have := RingHom.mem_ker.mp (honC γ (Finset.mem_filter.mp hγ).1 hRinC)
           rw [heval_eq γ hγΓ R hRZ hRE] at this
-          simpa [staticJetPoint, polyJetPoint] using this
+          simpa [staticJetPointS, polyJetPoint] using this
         have hdegL : (liftPoly (F.scalar γ)).natDegree ≤ k := by
           rw [liftPoly, Polynomial.natDegree_map]; exact hdeg_s γ hγΓ
-        simpa [staticJetPoint, polyJetPoint, Q] using
-          eval_taylorCut h hh hRZ hRE (by omega) hkp (nodeL i) (algebraMap K L (M.word i))
+        simpa [staticJetPointS, polyJetPoint, Q] using
+          eval_taylorCut h hh hRZ hRE (by omega) hkp (nodeL i) (algebraMap K L (w i))
             (liftPoly (F.scalar γ)) hdegL hR0
       have hQ_nC : Q ∉ C := by
         intro hQinC
@@ -1659,28 +1745,28 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset
         have hS0 : MvPolynomial.eval (pt γ0) (sepH h R) ≠ 0 :=
           (Finset.mem_filter.mp hγ0).2
         have hdiff0 := (mul_eq_zero.mp h0).resolve_left (pow_ne_zero _ hS0)
-        have hC0 : Polynomial.C ((liftPoly (F.scalar γ0)).eval (nodeL i) - algebraMap K L (M.word i)) = 0 :=
+        have hC0 : Polynomial.C ((liftPoly (F.scalar γ0)).eval (nodeL i) - algebraMap K L (w i)) = 0 :=
           IsFractionRing.injective (Polynomial L) BaseField (by simpa using hdiff0)
-        have hsub0 : (liftPoly (F.scalar γ0)).eval (nodeL i) - algebraMap K L (M.word i) = 0 :=
+        have hsub0 : (liftPoly (F.scalar γ0)).eval (nodeL i) - algebraMap K L (w i) = 0 :=
           Polynomial.C_eq_zero.mp hC0
         have hev : (liftPoly (F.scalar γ0)).eval (nodeL i) = algebraMap K L ((F.scalar γ0).eval (node i)) := by
           rw [liftPoly, nodeL, Polynomial.eval_map_apply]
         rw [hev, sub_eq_zero] at hsub0
         exact hmiss ((algebraMap K L).injective hsub0)
-      have hcut := curve_proper_cut_count M F hP hdim (chamber4_scale hCh (2 * k)) hQ_cap hQ_nC
-        pt hinj (Γ_C := Γ_good.filter fun γ => (F.scalar γ).eval (node i) = M.word i)
+      have hcut := curve_proper_cut_countS hP hdim (chamber4_scale hCh (2 * k)) hQ_cap hQ_nC
+        pt hinj (Γ_C := Γ_good.filter fun γ => (F.scalar γ).eval (node i) = w i)
         ((Finset.filter_subset _ _).trans ((Finset.filter_subset _ _).trans hsub))
         (fun γ hγ => honC γ (Finset.mem_filter.mp (Finset.mem_filter.mp hγ).1).1)
         (fun γ hγ => by
           have hγg := (Finset.mem_filter.mp hγ).1
-          have hhit : (F.scalar γ).eval (node i) = M.word i := (Finset.mem_filter.mp hγ).2
+          have hhit : (F.scalar γ).eval (node i) = w i := (Finset.mem_filter.mp hγ).2
           rw [hQ_eval γ hγg]
-          have hev : (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (M.word i) := by
+          have hev : (liftPoly (F.scalar γ)).eval (nodeL i) = algebraMap K L (w i) := by
             rw [liftPoly, nodeL, Polynomial.eval_map_apply, hhit]
           rw [hev, sub_self, map_zero, map_zero, mul_zero])
       simpa [Nat.cast_mul, Nat.cast_ofNat] using hcut.trans_eq (curveDeg4_scale hdim hCh (c := (P, 0)) (2 * k))
     let dNat : ℕ := ⌊(2 * k : ℚ) * curveDeg4 C (P, 0)⌋₊
-    have hinc := incidence_bound hkT M.word F.scalar
+    have hinc := incidence_bound hkT w F.scalar
       (F.distinct.mono ((Finset.filter_subset _ _).trans hsub))
       (fun γ hγ => hdeg_s γ (hsub (Finset.mem_filter.mp hγ).1))
       (fun γ hγ => hhits_s γ (hsub (Finset.mem_filter.mp hγ).1))
@@ -1731,10 +1817,40 @@ theorem static_curve_count_gen {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset
           ring
       _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := mul_le_mul_of_nonneg_right hCstat_ge hnn
 
-/-- Specialization of `static_curve_count_gen` to `staticJetPoint`, handling constant-`Y` curves
-automatically when `1 ≤ P.1` and `1 ≤ curveDeg4 C (P, 0)` (or when `Y` is nonconstant on `C`). -/
-theorem static_curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem static_curve_count_gen {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
+    (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
+    {R : Poly4} (hRcap : HasCap4 R (P, 0)) (hRE : h = 1 → ∀ m ∈ R.support, m 2 = 0)
+    (hRinC : R ∈ C) (hsep_nC : sepH h R ∉ C)
+    (pt : K → Fin 4 → BaseField)
+    (hinj : Set.InjOn pt (Γ : Set K))
+    (heval_eq : ∀ γ ∈ Γ, ∀ f : Poly4, IsZFree f → (h = 1 → ∀ m ∈ f.support, m 2 = 0) →
+      MvPolynomial.eval (pt γ) f = MvPolynomial.eval (staticJetPoint M F γ) f)
+    (hdeg_pos : 1 ≤ curveDeg4 C (P, 0))
+    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (pt γ)) :
+    (Γ_C.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * curveDeg4 C (P, 0) :=
+  static_curve_count_genS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hP hdim hCh h hh hact hRcap hRE hRinC hsep_nC pt hinj heval_eq hdeg_pos hsub honC
+
+theorem static_curve_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
+    (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
+    {R : Poly4} (hRcap : HasCap4 R (P, 0)) (hRE : h = 1 → ∀ m ∈ R.support, m 2 = 0)
+    (hRinC : R ∈ C) (hsep_nC : sepH h R ∉ C)
+    (hdeg_pos : 1 ≤ curveDeg4 C (P, 0))
+    {Γ_C : Finset α} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (staticJetPointS F γ)) :
+    (Γ_C.card : ℚ) ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) :=
+  static_curve_count_genS F hk_lo hk_hi hP hdim hCh h hh hact hRcap hRE hRinC hsep_nC
+    (staticJetPointS F) (staticJetPointS_injOn F) (fun _ _ _ _ _ => rfl) hdeg_pos hsub honC
+
+theorem static_curve_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -1749,46 +1865,48 @@ theorem static_curve_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
 
 /-! ### 6. Static Lower-Order (`E`-Free) Bound (`static_lower_count`) -/
 
-/-- Helper: `1 ≤ curveDeg4 C ((d, t, u, w), 0)` whenever `C` is a 1D prime containing `pt γ`, `1 ≤ d`,
-and `X 0 - C (pt γ 0) ∉ C`. -/
-lemma one_le_curveDeg4_of_nonconstY {h A : ℕ} {u del} (M : P1.ModelAt h u del) {Γ : Finset K}
-    (F : P1.FamilyAt A M Γ) {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+lemma one_le_curveDeg4_of_nonconstYS {α : Type*} {Γ : Finset α}
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (hd : 1 ≤ P.1)
-    (pt : K → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set K))
-    {γ : K} (hγ : γ ∈ Γ) (honC : C ≤ pointKer4 (pt γ))
+    (pt : α → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set α))
+    {γ : α} (hγ : γ ∈ Γ) (honC : C ≤ pointKer4 (pt γ))
     (hY : MvPolynomial.X 0 - MvPolynomial.C (pt γ 0) ∉ C) :
     1 ≤ curveDeg4 C (P, 0) := by
   have hcap : HasCap4 (MvPolynomial.X 0 - MvPolynomial.C (pt γ 0)) (P, 0) :=
     hasCap4_sub (hasCap4_mono (leClass4_mk hd (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _) le_rfl) hasCap4_X_0) (hasCap4_C _ _)
-  have hc := curve_proper_cut_count M F hP hdim hCh hcap hY pt hinj (Γ_C := {γ})
+  have hc := curve_proper_cut_countS hP hdim hCh hcap hY pt hinj (Γ_C := {γ})
     (Finset.singleton_subset_iff.mpr hγ)
     (fun a ha => by rw [Finset.mem_singleton.mp ha]; exact honC)
     (fun a ha => by rw [Finset.mem_singleton.mp ha]; simp)
   simpa using hc
+
+lemma one_le_curveDeg4_of_nonconstY {h A : ℕ} {u del} (_M : P1.ModelAt h u del) {Γ : Finset K}
+    (_F : P1.FamilyAt A _M Γ) {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {P : Cap4} (hCh : Chamber4 P) (hd : 1 ≤ P.1)
+    (pt : K → Fin 4 → BaseField) (hinj : Set.InjOn pt (Γ : Set K))
+    {γ : K} (hγ : γ ∈ Γ) (honC : C ≤ pointKer4 (pt γ))
+    (hY : MvPolynomial.X 0 - MvPolynomial.C (pt γ 0) ∉ C) :
+    1 ≤ curveDeg4 C (P, 0) :=
+  one_le_curveDeg4_of_nonconstYS hP hdim hCh hd pt hinj hγ honC hY
 
 /-- Exact `M4 (d, d, 0, d) (d, d, 0, d) (1, 1, 1, 2) = d ^ 2`. -/
 lemma M4_lower_sq (d : ℕ) : M4 (d, d, 0, d) (d, d, 0, d) (1, 1, 1, 2) = (d : ℤ) ^ 2 := by
   unfold M4 M4Z cap4Z
   ring
 
-/-- For an irreducible `z`-free, `E`-free polynomial `F ∈ Poly4` of `(Y, Z)`-degree `d`
-(`1 ≤ d < p7000`), shifts on `F = 0` number at most `Cstat k * d^2`. -/
-theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem static_lower_irred_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
     {R : Poly4} (hirr : Irreducible R)
     (hRcap : HasCap4 R ((d, d, 0, d), 0))
-    {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
-    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
-    (Γ_R.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * (d : ℚ) ^ 2 := by
+    {Γ_R : Finset α} (hsub : Γ_R ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPointS F γ) R = 0) :
+    (Γ_R.card : ℚ) ≤ (Cstat k : ℚ) * (d : ℚ) ^ 2 := by
   classical
-  set k := b7000 + M.overhead.toNat
   have hRZ : IsZFree R := isZFree_of_hasCap4 hRcap
   have hRE : ∀ m ∈ R.support, m 2 = 0 := fun m hm => Nat.eq_zero_of_le_zero (hRcap m hm).2.1
-  -- Case 1: `∂_Z R = 0` (`R` is a polynomial in `Y` alone, since `deg_Z R ≤ d < p7000`!)
   by_cases hsep0 : MvPolynomial.pderiv 1 R = 0
-  · -- Then every `m ∈ R.support` has `m 1 = 0` (since `m 1 ≤ d < p7000`)!
-    have hZ0 : ∀ m ∈ R.support, m 1 = 0 := by
+  · have hZ0 : ∀ m ∈ R.support, m 1 = 0 := by
       intro m hm
       by_contra hne
       have hpos : 0 < m 1 := Nat.pos_of_ne_zero hne
@@ -1812,7 +1930,6 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Fins
       rcases mul_eq_zero.mp hc with h0 | h0
       · exact MvPolynomial.mem_support_iff.mp hm h0
       · exact natCast_ne_zero_baseField hpos hlt h0
-    -- Write `R = aeval (X 0) r` for an irreducible `r : Polynomial BaseField`; hence at most 1 root in `BaseField`!
     let r : Polynomial BaseField := ∑ m ∈ R.support, Polynomial.monomial (m 0) (R.coeff m)
     have hR_eq : R = Polynomial.aeval (MvPolynomial.X (0 : Fin 4) : Poly4) r := by
       rw [R.as_sum, map_sum]
@@ -1843,20 +1960,20 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Fins
         rwa [hret] at hu'
     have hcard1 : Γ_R.card ≤ 1 := by
       refine Finset.card_le_one.mpr fun a ha b hb => ?_
-      have hev : ∀ γ ∈ Γ_R, r.eval (staticJetPoint M F γ 0) = 0 := by
+      have hev : ∀ γ ∈ Γ_R, r.eval (staticJetPointS F γ 0) = 0 := by
         intro γ hγ
         have h0 := honR γ hγ
         rw [hR_eq] at h0
         have hcomp : ∀ p : Polynomial BaseField,
-            MvPolynomial.eval (staticJetPoint M F γ) (Polynomial.aeval (MvPolynomial.X 0) p) =
-              p.eval (staticJetPoint M F γ 0) := by
+            MvPolynomial.eval (staticJetPointS F γ) (Polynomial.aeval (MvPolynomial.X 0) p) =
+              p.eval (staticJetPointS F γ 0) := by
           intro p
           induction p using Polynomial.induction_on' with
           | add p q hp hq => simp [map_add, hp, hq]
           | monomial n c => simp [Polynomial.eval_monomial]
         rwa [hcomp] at h0
       obtain ⟨q, hq⟩ := Polynomial.dvd_iff_isRoot.mpr (hev a ha)
-      have hlin_nu : ¬ IsUnit (Polynomial.X - Polynomial.C (staticJetPoint M F a 0)) := by
+      have hlin_nu : ¬ IsUnit (Polynomial.X - Polynomial.C (staticJetPointS F a 0)) := by
         intro hu
         have h0 := Polynomial.natDegree_eq_zero_of_isUnit hu
         rw [Polynomial.natDegree_X_sub_C] at h0
@@ -1869,20 +1986,19 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Fins
       have hb0 := hev b hb
       rw [hq, hq_C, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C,
         Polynomial.eval_C] at hb0
-      have hab_eq : staticJetPoint M F a 0 = staticJetPoint M F b 0 :=
+      have hab_eq : staticJetPointS F a 0 = staticJetPointS F b 0 :=
         (sub_eq_zero.mp ((mul_eq_zero.mp hb0).resolve_right hq0_ne)).symm
-      exact staticJetPoint_injOn M F (hsub ha) (hsub hb) (by
+      exact staticJetPointS_injOn F (hsub ha) (hsub hb) (by
         have hL : liftPoly (F.scalar a) = liftPoly (F.scalar b) :=
           IsFractionRing.injective (Polynomial L) BaseField hab_eq
         have hs : F.scalar a = F.scalar b :=
           Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL
-        funext i; simp [staticJetPoint, hs])
-    have hC1 : 1 ≤ Cstat k := le_trans (by dsimp only [k, b7000]; omega : 1 ≤ 4 * k) (le_max_left _ _)
+        funext i; simp [staticJetPointS, hs])
+    have hC1 : 1 ≤ Cstat k := le_trans (by dsimp only [b7000] at *; omega : 1 ≤ 4 * k) (le_max_left _ _)
     have hd2 : 1 ≤ d ^ 2 := by nlinarith
     have hnat : Γ_R.card ≤ Cstat k * d ^ 2 := hcard1.trans (Nat.mul_le_mul hC1 hd2)
     exact_mod_cast hnat
-  · -- Case 2: `sepH 1 R = ∂_Z R ≠ 0`. Work on 1D prime `C := span {X 3, X 2, R}` with `lowerJetPoint`!
-    let π : Poly4 →ₐ[BaseField] MvPolynomial (Fin 2) BaseField :=
+  · let π : Poly4 →ₐ[BaseField] MvPolynomial (Fin 2) BaseField :=
       MvPolynomial.aeval ![MvPolynomial.X 0, MvPolynomial.X 1, 0, 0]
     let ι2 : MvPolynomial (Fin 2) BaseField →ₐ[BaseField] Poly4 :=
       MvPolynomial.aeval ![MvPolynomial.X 0, MvPolynomial.X 1]
@@ -2012,7 +2128,6 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Fins
       have hdeg_mul := MvPolynomial.degreeOf_mul_eq (n := 1) hR_irr2.ne_zero hq_ne
       rw [← hq'] at hdeg_mul
       omega
-    -- Show `DimLE4 C 1` and `curveDeg4 C ((d, d, 0, d), 0) ≤ d ^ 2` by cutting `⊥` sequentially by `X 3`, `X 2`, `R`!
     let cs : Fin 4 → Class4 := ![((d, d, 0, d), 0), UClass4, J0Class4, ((d, d, 0, d), 0)]
     have hChD : Chamber4 (d, d, 0, d) := by unfold Chamber4; dsimp only; omega
     have hcov : CoversCoords4 cs :=
@@ -2097,53 +2212,59 @@ theorem static_lower_irred_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Fins
         _ ≤ mixedDeg4 cs ⊥ Finset.univ := hstep0
         _ = (I4 (cs 0) (cs 1) (cs 2) (cs 3) : ℚ) := hbot
         _ = (d : ℚ) ^ 2 := by rw [hI4]; push_cast; rfl
-    have honC : ∀ γ ∈ Γ_R, C ≤ pointKer4 (lowerJetPoint M F γ) := by
+    have honC : ∀ γ ∈ Γ_R, C ≤ pointKer4 (lowerJetPointS F γ) := by
       intro γ hγ
       rw [show C = Ideal.span {MvPolynomial.X 3, MvPolynomial.X 2, R} from rfl, Ideal.span_le]
       rintro f (rfl | rfl | rfl)
-      · simp [pointKer4, RingHom.mem_ker, lowerJetPoint]
-      · simp [pointKer4, RingHom.mem_ker, lowerJetPoint]
-      · rw [SetLike.mem_coe, pointKer4, RingHom.mem_ker, eval_lowerJetPoint_eq_static M F γ hRZ hRE]
+      · simp [pointKer4, RingHom.mem_ker, lowerJetPointS]
+      · simp [pointKer4, RingHom.mem_ker, lowerJetPointS]
+      · rw [SetLike.mem_coe, pointKer4, RingHom.mem_ker, eval_lowerJetPointS_eq_static F γ hRZ hRE]
         exact honR γ hγ
     by_cases hconstY : ∃ c : BaseField, MvPolynomial.X 0 - MvPolynomial.C c ∈ C
     · obtain ⟨c, hc⟩ := hconstY
-      have hc1 := static_curve_count_constY M F hc (lowerJetPoint M F) (fun _ _ => rfl) hsub honC
-      have hC1 : 1 ≤ Cstat k := le_trans (by dsimp only [k, b7000]; omega : 1 ≤ 4 * k) (le_max_left _ _)
+      have hc1 := static_curve_count_constYS F hc (lowerJetPointS F) (fun _ _ => rfl) hsub honC
+      have hC1 : 1 ≤ Cstat k := le_trans (by dsimp only [b7000] at *; omega : 1 ≤ 4 * k) (le_max_left _ _)
       have hd2 : 1 ≤ d ^ 2 := by nlinarith
       exact_mod_cast (hc1.trans (Nat.mul_le_mul hC1 hd2))
     · push Not at hconstY
       rcases Finset.eq_empty_or_nonempty Γ_R with rfl | ⟨γ0, hγ0⟩
       · simp; positivity
-      · have hdeg1 := one_le_curveDeg4_of_nonconstY M F hC_prime hdim1 hChD hd1
-          (lowerJetPoint M F) (lowerJetPoint_injOn M F) (hsub hγ0) (honC γ0 hγ0)
-          (hconstY (lowerJetPoint M F γ0 0))
-        have hcnt := static_curve_count_gen M F hlo hhi hC_prime hdim1 hChD 1 (Or.inl rfl)
+      · have hdeg1 := one_le_curveDeg4_of_nonconstYS hC_prime hdim1 hChD hd1
+          (lowerJetPointS F) (lowerJetPointS_injOn F) (hsub hγ0) (honC γ0 hγ0)
+          (hconstY (lowerJetPointS F γ0 0))
+        have hcnt := static_curve_count_genS F hk_lo hk_hi hC_prime hdim1 hChD 1 (Or.inl rfl)
           ⟨fun _ => hd1, fun h => by omega⟩ hRcap (fun _ => hRE)
           (Ideal.subset_span (by simp)) hsep_nC
-          (lowerJetPoint M F) (lowerJetPoint_injOn M F)
-          (fun γ _ f hfZ hfE => eval_lowerJetPoint_eq_static M F γ hfZ (hfE rfl))
+          (lowerJetPointS F) (lowerJetPointS_injOn F)
+          (fun γ _ f hfZ hfE => eval_lowerJetPointS_eq_static F γ hfZ (hfE rfl))
           hdeg1 hsub honC
         exact hcnt.trans (mul_le_mul_of_nonneg_left hdegC_le (Nat.cast_nonneg _))
 
-/-- **Static Lower-Order (`E`-Free) Bound (`static_lower_count`):**
-Any nonzero `z`-free, `E`-free polynomial `R ∈ Poly4` of `(Y, Z)`-degree `≤ d0 < p7000`
-has at most `cpConst k * d0^2` retained shifts. -/
-theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
-    {d0 : ℕ} (hdp : d0 < p7000)
-    {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
+theorem static_lower_irred_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
+    {R : Poly4} (hirr : Irreducible R)
+    (hRcap : HasCap4 R ((d, d, 0, d), 0))
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
     (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
-    (Γ_R.card : ℚ) ≤ (cpConst (b7000 + M.overhead.toNat) : ℚ) * (d0 : ℚ) ^ 2 := by
+    (Γ_R.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * (d : ℚ) ^ 2 :=
+  static_lower_irred_countS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hd1 hdp hirr hRcap hsub honR
+
+theorem static_lower_countS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    {d0 : ℕ} (hdp : d0 < p7000)
+    {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
+    {Γ_R : Finset α} (hsub : Γ_R ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPointS F γ) R = 0) :
+    (Γ_R.card : ℚ) ≤ (cpConst k : ℚ) * (d0 : ℚ) ^ 2 := by
   classical
-  set k := b7000 + M.overhead.toNat
   have hC_le_cp : (Cstat k : ℚ) ≤ (cpConst k : ℚ) := by
-    exact_mod_cast Cstat_le_cpConst k (by dsimp only [k, b7000, T7000]; omega)
-  -- Prove by strong induction on `R.totalDegree`!
-  suffices hgen : ∀ (D : ℕ) (P : Poly4) (Γ_P : Finset K),
+    exact_mod_cast Cstat_le_cpConst k (by dsimp only [b7000, T7000] at *; omega)
+  suffices hgen : ∀ (D : ℕ) (P : Poly4) (Γ_P : Finset α),
       P ≠ 0 → P.totalDegree ≤ D → D < p7000 →
       IsZFree P → (∀ m ∈ P.support, m 2 = 0) →
-      Γ_P ⊆ Γ → (∀ γ ∈ Γ_P, MvPolynomial.eval (staticJetPoint M F γ) P = 0) →
+      Γ_P ⊆ Γ → (∀ γ ∈ Γ_P, MvPolynomial.eval (staticJetPointS F γ) P = 0) →
       (Γ_P.card : ℚ) ≤ (Cstat k : ℚ) * (P.totalDegree : ℚ) ^ 2 by
     have htd_le : R.totalDegree ≤ d0 := by
       refine Finset.sup_le fun m hm => ?_
@@ -2161,8 +2282,7 @@ theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
   | ind D ih =>
     intro P Γ_P hPne hPtd hDp hPZ hPE hPsub honP
     by_cases htd0 : P.totalDegree = 0
-    · -- Nonzero constant polynomial has ZERO roots!
-      have hP_C : P = MvPolynomial.C (P.coeff 0) := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd0
+    · have hP_C : P = MvPolynomial.C (P.coeff 0) := MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp htd0
       have hc0 : P.coeff 0 ≠ 0 := fun h0 => hPne (by rw [hP_C, h0, map_zero])
       have hempty : Γ_P = ∅ := by
         rw [Finset.eq_empty_iff_forall_notMem]
@@ -2180,10 +2300,9 @@ theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           simp only [Support4Cap, Set.mem_ofPred_eq]
           have h2 := hPE m hm; have h3 := hPZ m hm
           omega
-        exact static_lower_irred_count M F hlo hhi (Nat.pos_of_ne_zero htd0) (lt_of_le_of_lt hPtd hDp)
+        exact static_lower_irred_countS F hk_lo hk_hi (Nat.pos_of_ne_zero htd0) (lt_of_le_of_lt hPtd hDp)
           hirr hPcap hPsub honP
-      · -- Reducible and non-unit: factor `P = A * B` with `1 ≤ deg A, deg B` and `deg A + deg B = deg P`!
-        have hnu : ¬ IsUnit P := by
+      · have hnu : ¬ IsUnit P := by
           intro hu
           obtain ⟨u, hu⟩ := hu
           have h1 : (P * (u⁻¹ : Poly4ˣ)).totalDegree = 0 := by
@@ -2207,7 +2326,6 @@ theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           exact hBnu (by rw [hBC]; exact (isUnit_iff_ne_zero.mpr (fun h => hBne (by rw [hBC, h, map_zero]))).map MvPolynomial.C)
         have htd_add : P.totalDegree = A.totalDegree + B.totalDegree := by
           rw [hAB]; exact MvPolynomial.totalDegree_mul_of_isDomain hAne hBne
-        -- Show `A, B` inherit `IsZFree` and `E`-free!
         have hdeg_add_var : ∀ i : Fin 4, (A * B).degreeOf i = A.degreeOf i + B.degreeOf i :=
           fun i => MvPolynomial.degreeOf_mul_eq hAne hBne
         have hP3 : P.degreeOf 3 = 0 := by
@@ -2232,8 +2350,8 @@ theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
           intro m hm
           have hle := MvPolynomial.le_degreeOf_of_mem_support 2 hm
           rw [hAB, hdeg_add_var 2] at hP2; omega
-        let Γ_A := Γ_P.filter fun γ => MvPolynomial.eval (staticJetPoint M F γ) A = 0
-        let Γ_B := Γ_P.filter fun γ => MvPolynomial.eval (staticJetPoint M F γ) B = 0
+        let Γ_A := Γ_P.filter fun γ => MvPolynomial.eval (staticJetPointS F γ) A = 0
+        let Γ_B := Γ_P.filter fun γ => MvPolynomial.eval (staticJetPointS F γ) B = 0
         have hcov : Γ_P ⊆ Γ_A ∪ Γ_B := by
           intro γ hγ
           have h0 := honP γ hγ
@@ -2255,6 +2373,16 @@ theorem static_lower_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
               have hnnAB : (0 : ℚ) ≤ 2 * (A.totalDegree : ℚ) * (B.totalDegree : ℚ) := by positivity
               nlinarith
           _ = (Cstat k : ℚ) * (P.totalDegree : ℚ) ^ 2 := by rw [htd_add]; push_cast; rfl
+
+theorem static_lower_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    {d0 : ℕ} (hdp : d0 < p7000)
+    {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
+    {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
+    (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
+    (Γ_R.card : ℚ) ≤ (cpConst (b7000 + M.overhead.toNat) : ℚ) * (d0 : ℚ) ^ 2 :=
+  static_lower_countS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hdp hRne hRcap hsub honR
 
 /-! ### 7. Moving Value Equation Bound (`moving_value_count`: `≤ a + p7000 * d`) -/
 
@@ -2560,7 +2688,7 @@ Given a nonzero `(Z, E)`-free polynomial `R ∈ Poly4` (`HasCap4 R ((d, 0, 0, 0)
 `z`-height `a < p7000`, the number of retained shifts whose `jetPoint` lies on `R = 0` is at most
 `a + p7000 * d`. Proved via evaluation at a root `α ∈ L` of the second pole block `Dpole.block 1`,
 nonconstant Mobius substitution `Y = -v * q_1 / (a_0 + v * a_1)`, and Frobenius graph `v = z^p`. -/
-theorem moving_value_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
+theorem moving_value_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))
@@ -3386,15 +3514,15 @@ lemma one_le_mixedDeg4_J0J0_of_vertical_surf {cs : Fin 4 → Class4} (hc : Cover
 
 /-- Any nonzero `z`-free polynomial `R ∈ C` of cap `(P, 0)` with `P.1 < p7000` on a 1D prime `C`
 bounds shifts on `C` by `Cstat k * curveDeg4 C (P, 0)`. -/
-theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem static_curve_count_of_memS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (hPlt : P.1 < p7000)
     (hdeg_pos : 1 ≤ curveDeg4 C (P, 0))
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R (P, 0)) (hRinC : R ∈ C)
-    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
-    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (staticJetPoint M F γ)) :
-    (Γ_C.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * curveDeg4 C (P, 0) := by
+    {Γ_C : Finset α} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (staticJetPointS F γ)) :
+    (Γ_C.card : ℚ) ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := by
   classical
   have hchar : CharP BaseField p7000 := by
     have hK : CharP K p7000 := by unfold p7000; infer_instance
@@ -3409,7 +3537,6 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
     have hcap := hf (m + Finsupp.single i 1) hsp
     simp only [Support4Cap, Set.mem_ofPred_eq, Finsupp.add_apply, Finsupp.single_apply] at hcap ⊢
     fin_cases i <;> simp at hcap <;> omega
-  -- Helper: `degreeOf i f < p7000` and `0 < degreeOf i f` implies `pderiv i f ≠ 0` and strictly smaller `totalDegree`.
   have hpderiv_props : ∀ (i : Fin 4) (f : Poly4),
       0 < f.degreeOf i → f.degreeOf i < p7000 →
       MvPolynomial.pderiv i f ≠ 0 ∧ (MvPolynomial.pderiv i f).totalDegree < f.totalDegree := by
@@ -3466,7 +3593,6 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
     have hcap := hf m hm
     simp only [Support4Cap, Set.mem_ofPred_eq] at hcap
     fin_cases i <;> dsimp <;> omega
-  -- Strong induction on `R.totalDegree`
   generalize htdR : R.totalDegree = deg
   induction deg using Nat.strong_induction_on generalizing R with
   | ind deg ih =>
@@ -3480,7 +3606,7 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
           have hcap := hRcap m hm
           simp only [Support4Cap, Set.mem_ofPred_eq] at hcap
           omega
-        exact static_curve_count M F hlo hhi hP hdim hCh 2 (Or.inr rfl)
+        exact static_curve_countS F hk_lo hk_hi hP hdim hCh 2 (Or.inr rfl)
           ⟨fun h => by omega, fun _ => hP2⟩ hRcap (fun h => by omega) hRinC hsep hdeg_pos hsub honC
       · push Not at hsep
         have hlt : R.degreeOf 2 < p7000 := (hdeg_le_P1 2 R hRcap).trans_lt hPlt
@@ -3513,7 +3639,7 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
             have hcap := hRcap m hm
             simp only [Support4Cap, Set.mem_ofPred_eq] at hcap
             omega
-          exact static_curve_count M F hlo hhi hP hdim hCh 1 (Or.inl rfl)
+          exact static_curve_countS F hk_lo hk_hi hP hdim hCh 1 (Or.inl rfl)
             ⟨fun _ => hP1, fun h => by omega⟩ hRcap (fun _ => hE0) hRinC hsep hdeg_pos hsub honC
         · push Not at hsep
           have hlt : R.degreeOf 1 < p7000 := (hdeg_le_P1 1 R hRcap).trans_lt hPlt
@@ -3522,15 +3648,13 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
           have hpin : MvPolynomial.pderiv 1 R ∈ C := by
             simpa [sepH] using hsep
           exact ih _ (htdR ▸ hptd) hpne hpcap hpin rfl
-      · -- `R` depends only on `Y = X 0`!
-        have hZ0 : ∀ m ∈ R.support, m 1 = 0 := by
+      · have hZ0 : ∀ m ∈ R.support, m 1 = 0 := by
           intro m hm
           have hle : m 1 ≤ R.degreeOf 1 := by
             rw [MvPolynomial.degreeOf_eq_sup]; exact Finset.le_sup (f := fun s : Fin 4 →₀ ℕ => s 1) hm
           omega
         have hz0 : ∀ m ∈ R.support, m 3 = 0 := fun m hm => by
           have hcap := hRcap m hm; simp only [Support4Cap, Set.mem_ofPred_eq] at hcap; omega
-        -- `R` lies in `BaseField[Y]`; since `C` is prime, at most 1 shift in `Γ_C`!
         let fY : Polynomial BaseField :=
           ∑ m ∈ R.support, Polynomial.monomial (m 0) (R.coeff m)
         have hR_eq_fY : R = Polynomial.eval₂ MvPolynomial.C (MvPolynomial.X 0) fY := by
@@ -3544,23 +3668,20 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
           simp
         have hfY_ne : fY ≠ 0 := by
           intro h0; rw [h0, Polynomial.eval₂_zero] at hR_eq_fY; exact hRne hR_eq_fY
-        -- Factor `fY` or simply note: if `Γ_C.card ≥ 2`, two distinct `γ1, γ2 ∈ Γ_C` give two distinct roots `y1, y2` of `fY`
-        -- Actually in `Poly4 / C`, `C` is prime and `eval₂ C (X 0) fY ∈ C`, so some irreducible factor `q` of `fY` has `eval₂ C (X 0) q ∈ C`!
         have hcard1 : Γ_C.card ≤ 1 := by
           by_contra hgt
           have h2 : 2 ≤ Γ_C.card := by omega
           obtain ⟨γ1, hγ1, γ2, hγ2, hne⟩ := Finset.one_lt_card.mp (by omega : 1 < Γ_C.card)
-          let y1 : BaseField := staticJetPoint M F γ1 0
-          let y2 : BaseField := staticJetPoint M F γ2 0
+          let y1 : BaseField := staticJetPointS F γ1 0
+          let y2 : BaseField := staticJetPointS F γ2 0
           have hyne : y1 ≠ y2 := by
             intro heq
-            dsimp only [y1, y2, staticJetPoint, polyJetPoint] at heq
+            dsimp only [y1, y2, staticJetPointS, polyJetPoint] at heq
             have hpoly : liftPoly (F.scalar γ1) = liftPoly (F.scalar γ2) :=
               IsFractionRing.injective (Polynomial L) BaseField heq
             have hsc : F.scalar γ1 = F.scalar γ2 :=
               Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hpoly
             exact hne (F.distinct (hsub hγ1) (hsub hγ2) hsc)
-          -- Let `I0 := C.comap (eval₂RingHom MvPolynomial.C (MvPolynomial.X 0))` in the PID `Polynomial BaseField`!
           let φY : Polynomial BaseField →+* Poly4 :=
             Polynomial.eval₂RingHom MvPolynomial.C (MvPolynomial.X 0)
           let I0 : Ideal (Polynomial BaseField) := C.comap φY
@@ -3569,10 +3690,9 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
             change φY fY ∈ C
             simpa [φY, ← hR_eq_fY] using hRinC
           have hI0_ne_bot : I0 ≠ ⊥ := fun hbot => hfY_ne (by rwa [hbot, Ideal.mem_bot] at hfY_mem)
-          -- In PID `Polynomial BaseField`, nonzero prime `I0` is maximal, and `eval y1` & `eval y2` both kill `I0`!
           have hmax : I0.IsMaximal := hI0_prime.isMaximal hI0_ne_bot
-          have hev_all : ∀ (γ : K) (q : Polynomial BaseField),
-              MvPolynomial.eval (staticJetPoint M F γ) (φY q) = q.eval (staticJetPoint M F γ 0) := by
+          have hev_all : ∀ (γ : α) (q : Polynomial BaseField),
+              MvPolynomial.eval (staticJetPointS F γ) (φY q) = q.eval (staticJetPointS F γ 0) := by
             intro γ q
             induction q using Polynomial.induction_on' with
             | add p1 p2 hp1 hp2 => rw [map_add, map_add, Polynomial.eval_add, hp1, hp2]
@@ -3604,14 +3724,26 @@ theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35483 u del) {Γ : Fin
           rw [Ideal.mem_span_singleton, Polynomial.dvd_iff_isRoot, Polynomial.IsRoot,
             Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_eq_zero] at hmem
           exact hyne hmem.symm
-        have hC_ge1 : (1 : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) := by
-          have : 1 ≤ Cstat (b7000 + M.overhead.toNat) := by
-            unfold Cstat; apply le_max_of_le_left; unfold b7000; omega
+        have hC_ge1 : (1 : ℚ) ≤ (Cstat k : ℚ) := by
+          have : 1 ≤ Cstat k := by
+            unfold Cstat; apply le_max_of_le_left; unfold b7000 at hk_lo; omega
           exact_mod_cast this
         calc (Γ_C.card : ℚ) ≤ 1 := by exact_mod_cast hcard1
           _ = 1 * 1 := (mul_one 1).symm
-          _ ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * curveDeg4 C (P, 0) :=
+          _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) :=
               mul_le_mul hC_ge1 hdeg_pos (by norm_num) (by linarith)
+
+theorem static_curve_count_of_mem {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
+    {P : Cap4} (hCh : Chamber4 P) (hPlt : P.1 < p7000)
+    (hdeg_pos : 1 ≤ curveDeg4 C (P, 0))
+    {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R (P, 0)) (hRinC : R ∈ C)
+    {Γ_C : Finset K} (hsub : Γ_C ⊆ Γ)
+    (honC : ∀ γ ∈ Γ_C, C ≤ pointKer4 (staticJetPoint M F γ)) :
+    (Γ_C.card : ℚ) ≤ (Cstat (b7000 + M.overhead.toNat) : ℚ) * curveDeg4 C (P, 0) :=
+  static_curve_count_of_memS (ScalarFam.ofModel M F) (Nat.le_add_right _ _) (by omega)
+    hP hdim hCh hPlt hdeg_pos hRne hRcap hRinC hsub honC
 
 /-- Coefficient of `z^r` (`X 3 ^ r`) of a polynomial `f : Poly4`, returned as a `z`-free polynomial. -/
 def zCoeff (r : ℕ) (f : Poly4) : Poly4 :=
@@ -3871,8 +4003,8 @@ lemma zCoeff_mem_of_isProductZ {S : Ideal Poly4} (hprod : IsProductZ S) {f : Pol
 If `S` is a 2D `z`-product prime containing a nonzero polynomial `P1` of cap `(p1, a1)` (with `Chamber4 p1`,
 `1 ≤ p1.2.2.1`, `p1.1 < p7000`), and `X 3 ∉ S`, then shifts on `S` cost at most
 `Cstat k * mixedDeg4 cs S {2, 3}` where `cs 2 = UClass4` and `cs 3 = (p1, 0)`. -/
-theorem product_1D_surface_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem product_1D_surface_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {cs : Fin 4 → Class4} (hc : CoversCoords4 cs) (hch : ∀ j, Chamber4 (cs j).1)
     (hcov3 : leClass4 unitClass4 (addClass4 (cs 1) (addClass4 (cs 2) (cs 0))))
     {p1 : Cap4} {a1 : ℕ} (hCh1 : Chamber4 p1) (hp1_u : 1 ≤ p1.2.2.1) (hp1_lt : p1.1 < p7000)
@@ -6082,7 +6214,7 @@ If `S` is a non-vertical 2D prime (`z` free) on which `Y` is algebraic over `K_X
 depending only on `(Y, z)`), and `mixedDeg4 csY S {2, 3} < p7000` (with `csY 2 = J0Class4`, `csY 3 = Y0Class4`,
 `csU 2 = J0Class4`, `csU 3 = UClass4`), then shifts on `S` cost at most
 `mixedDeg4 csY S {2, 3} + p7000 * mixedDeg4 csU S {2, 3}`. -/
-theorem algY_surface_count {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
+theorem algY_surface_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (hlo : 1 ≤ M.overhead)
     (Dpole : PoleData M.overhead.toNat)
     (hres : ∀ γ ∈ Γ, MarkResidues Dpole (M.label γ) (F.scalar γ))

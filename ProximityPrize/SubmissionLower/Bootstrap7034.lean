@@ -62,13 +62,13 @@ structure CaseData (x : Box) (h l : ℕ) (v : I → ℕ) : Prop where
   small_box : x ≤ small
   pos : 1 ≤ x.r
   rd : x.r ≤ x.d
-  hmin : 3730 ≤ h
-  hmax : h ≤ 4351
+  hmin : 3668 ≤ h
+  hmax : h ≤ 4431
   lmin : startAt x ≤ l
   lmax : l ≤ 4600000
   cap : ∀ j, v j ≤ dep x
-  paid : ∃ A : Finset I, 178866 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
-  bonus : x.d = 4 → x.r = 1 → HighPaid v h l ∨ LowPaid v l
+  paid : ∃ A : Finset I, 178856 ≤ A.card ∧ ∑ j ∈ A, v j ≤ l
+  bonus : x.d ≤ 4 → x.r = 1 → HighPaid v h l ∨ LowPaid v l
 
 def Table : Prop := ∀ (x : Box) (h l : ℕ) (v : I → ℕ), CaseData x h l v →
   ∃ (y : Box) (s c g : ℕ), Usable x y s c g h l v ∧ Rates x y
@@ -90,7 +90,7 @@ lemma escape {h : ℕ} {D : PoleData h} {P : Source2} {w : I → L}
   omega
 
 lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
-    (hlo : 3730 ≤ h) (hhi : h ≤ 4351) (htab : Table) {P : Source2} (hp : Prim P)
+    (hlo : 3668 ≤ h) (hhi : h ≤ 4431) (htab : Table) {P : Source2} (hp : Prim P)
     (hr : 1 ≤ (box (toBase P)).r) (hb : box (toBase P) ≤ small) (hw : ht (131071+h) P ≤ 4600000) :
     ∃ y : Box, (y = small ∨ Rates (box (toBase P)) y) ∧ Output P D w y := by
   by_cases hno : Output P D w small
@@ -106,22 +106,22 @@ lemma get_output {h : ℕ} {D : PoleData h} (hd : separated D) (w : I → L)
     by_cases hz : third P = 0
     · have hcap : lower x 1 ≤ small := by
         have hc : x ≤ small := hb
-        simp [Box.le_iff,small,lower,hd4,hr1] at hc ⊢
-        exact hc
+        simp [Box.le_iff,small,lower,hr1] at hc ⊢
+        omega
       obtain ⟨z',S',A',hg,he⟩ := escape hno hr hcap (by simp [lower,hr1])
         (pd_mem (i := 1) (by decide) hpx) (dz_ne hp.1 hr1)
       exact Or.inr (low_counted hd hpx hd4 hr1 hg hz he)
     · have hcap : lower (lower (lower x 1) 0) 0 ≤ small := by
         have hc : x ≤ small := hb
-        simp [Box.le_iff,small,lower,hd4,hr1] at hc ⊢
-        exact hc
+        simp [Box.le_iff,small,lower,hr1] at hc ⊢
+        omega
       obtain ⟨z',S',A',hg,he⟩ := escape hno hr hcap (by simp [lower,hr1]) (third_mem hpx) hz
       exact Or.inl (high_counted hd hpx hr1 hg he)
   obtain ⟨y,s,c,g,hu,hp'⟩ := htab _ _ _ _ hv
   exact ⟨y,Or.inr hp',partner_active hd hp rfl ⟨z,S,A,hm⟩ hu⟩
 
-theorem last_of_table {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (hlo : 3730 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
+theorem last_of_table {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (hlo : 3668 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     (htab : Table) : LastStep M F := by
   obtain ⟨D,_,hnode,hres⟩ := Lower6960.Far7000PoleChart.of_family M F
   intro P hp _ hm hb hw
@@ -142,9 +142,9 @@ theorem last_of_table {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
     · intro h;exact hz (by rw [h,map_zero])
   rw [toBase_eval M F γ hf,hzero _ _ _ hg,map_zero]
 
-theorem close_table {u del} (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (hlo : 3730 ≤ M.overhead) (hhi : M.overhead ≤ 4351)
-    (htab : Table) : Γ.card ≤ 264000000000000000 := by
+theorem close_table {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (hlo : 3668 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+    (htab : Table) : Γ.card ≤ 272200000000000000 := by
   obtain ⟨C⟩ := primary_exists M F hlo hhi
   exact high_count M F hlo hhi C (last_of_table M F hlo hhi htab)
 

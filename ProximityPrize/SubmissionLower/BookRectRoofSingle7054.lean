@@ -38,7 +38,7 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 
 
 lemma cp_small (hm : RangeOK M) : cpConst (b7000 + M.overhead.toNat) ≤ 600000 := by
@@ -53,7 +53,7 @@ lemma cp_small (hm : RangeOK M) : cpConst (b7000 + M.overhead.toNat) ≤ 600000 
 
 def amount (P : Cap4) (T : ℚ) := (2710000+3*T)*(J4 P:ℚ)+extra P P T
 
-def peak (M : P1.ModelAt 35483 u del) : ℚ :=
+def peak (M : P1.ModelAt 35503 u del) : ℚ :=
   let k := b7000+M.overhead.toNat
   ((k:ℚ)+1)*k
 
@@ -75,7 +75,7 @@ lemma surface (hm : RangeOK M) (ht : peak M ≤ T)
   · have hE : 1 ≤ p.degreeOf 2 := by
       rw [MvPolynomial.degreeOf_eq_sup]
       exact hu
-    refine (Koala7044.Graph.graph_surface_bound M F hm.lo hm.hi hch hu hd hi
+    refine (Koala7044.Graph.graph_surface_bound M F hm.lo (hm.hi.trans (by decide)) hch hu hd hi
       (hasCap4_exactCap4 hz) hE hw hs ho).trans ?_
     change Koala7044.Graph.total P _ ≤ amount P T
     unfold amount extra Koala7044.Graph.total Koala7044.Graph.mix
@@ -91,7 +91,7 @@ lemma surface (hm : RangeOK M) (ht : peak M ≤ T)
       unfold Chamber4 at hch
       simp only [leClass4,leCap4]
       omega
-    refine (static_lower_count M F hm.lo hm.hi hd hi.ne_zero hc hs ho).trans ?_
+    refine (static_lower_count M F hm.lo (hm.hi.trans (by decide)) hd hi.ne_zero hc hs ho).trans ?_
     have h5 := mul_le_mul_of_nonneg_right (show (cpConst (b7000+M.overhead.toNat):ℚ) ≤ 600000
       by exact_mod_cast cp_small hm) (sq_nonneg (P.1:ℚ))
     have h6 : 0 ≤ (2710000+3*T)*(J4 P:ℚ) := by positivity
@@ -139,10 +139,10 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 
 
-def weighted (M : P1.ModelAt 35483 u del) (S : Poly4) :=
+def weighted (M : P1.ModelAt 35503 u del) (S : Poly4) :=
   ∀ p : Poly4, Irreducible p → p ∣ S → TrueWeightLT p (b7000 + M.overhead.toNat) p7000
 
 lemma group (hm : RangeOK M) (h : Chamber4 L) (hl : 0 < L.2.2.2)
@@ -216,7 +216,7 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178866 M Γ}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
 
 
 lemma weighted_of_free (hn : S ≠ 0) (hz : IsZFree S) {v : ℕ} (hv : v ≤ p7000)
@@ -281,8 +281,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -311,8 +311,8 @@ open Koala7000.FloorBeforeFrob (sourceToPoly5 sourceToPoly5_caps stripStaticCont
 open Koala7000.Plucker
 variable {τ v₀ : ℕ}
 
-structure Split (M : P1.ModelAt 35483 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178866 M Γ) (d₀ w₀ a₀ b₀ τ v : ℕ) where
+structure Split (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178856 M Γ) (d₀ w₀ a₀ b₀ τ v : ℕ) where
   S : Poly4
   f : Poly5
   sn : S ≠ 0
@@ -394,8 +394,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -518,8 +518,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -639,8 +639,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35483 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178866 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -671,7 +671,7 @@ variable {τ v₀ : ℕ}
 
 variable {s : Split M F d₀ w₀ a₀ b₀ τ v} {T₁ B₁ G₁ : ℚ} {R₁ : ℕ → ℚ → Prop}
 
-structure Grant (M : P1.ModelAt 35483 u del) {Γ : Finset K} (F : P1.FamilyAt 178866 M Γ)
+structure Grant (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
     (A : Finset K) (L : Cap4) (a b e t : ℕ) (f : Poly5) : Prop where
   deep : f ∈ dense M F A (L,a) b e t
   lit : ∀ γ ∈ A, Visible f (mark M F γ)
