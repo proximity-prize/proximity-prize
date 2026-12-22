@@ -90,7 +90,7 @@ theorem site_functional (ι:K →+* F) (t:F) (ht: ∀ i,ι (node i) ≠ t)
   refine ⟨ev (0,given) - ι (w i),fun j => ev (vec j),?_⟩
   intro z hz
   let f:=s z
-  have hd:f.natDegree ≤ 132117:=hs.degree z hz
+  have hd:f.natDegree ≤ 132104:=hs.degree z hz
   have hlt:f.natDegree < 132616:=hd.trans_lt (by decide)
   have hdeg:f.degree < 132616:=Polynomial.degree_le_natDegree.trans_lt (by exact_mod_cast hlt)
   let p:Polynomial.degreeLT F 132616:=

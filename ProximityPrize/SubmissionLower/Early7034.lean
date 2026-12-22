@@ -43,8 +43,8 @@ lemma Profile.sep {x y : Box} {s t : ℕ} (h : Profile x y s t) :
   lt_of_le_of_lt (Nat.add_le_add (Nat.mul_le_mul h.ysmall.1 h.xsmall.2.2.1)
     (Nat.mul_le_mul h.xsmall.1 h.ysmall.2.2.1)) (by decide)
 
-theorem early_factor {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178856 M Γ) (hlo : 3668 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+theorem early_factor {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178846 M Γ) (hlo : 3695 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {S : Finset Poly4} {Q p q : Poly4} {g : ℕ}
     (hp : p ∈ S \ reserve S Q g) (hi : Irreducible p)
     (hq : q ∣ Q) (hn : q ≠ 0) {y : Box} (hy : box q ≤ y)
@@ -124,8 +124,8 @@ lemma pack_sum {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     rw [he,box_mul (A.irr p (hS (mem_insert_self _ _))).ne_zero (pack_ne hS'),fee_add]
     omega
 
-lemma early_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178856 M Γ) (hlo : 3668 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma early_count {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178846 M Γ) (hlo : 3695 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {P : Poly4} {A : Factors P} {S : Finset Poly4} (hS : S ⊆ A.s)
     {Q : Poly4} {g : ℕ} (hQ : Q ≠ 0) {z : Box} (hz : box Q ≤ z)
     {s t : ℕ} {x : Box} (hx : box (pack (S \ reserve S Q g)) ≤ x) (hrd : x.r ≤ x.d)

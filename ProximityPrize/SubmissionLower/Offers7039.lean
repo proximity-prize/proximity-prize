@@ -59,7 +59,7 @@ open Surface Koala7024.Contact
 
 /-- A certificate may depend on the surface. All marks incident to it are
 covered by this certificate, up to the fractions assigned by the current pass. -/
-def Offer {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
+def Offer {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) (A : Finset K) (σ : Share)
     (a f B0 g0 : ℕ) (C : Cap4) : Prop :=
   ∀ S : Ideal Poly4, IsResidualSurf S → ∃ (B g : ℕ) (w : ℚ),
@@ -79,7 +79,7 @@ lemma switch_guard {k : ℕ} {x y : Class4} {C0 C1 : Cap4} {B0 g0 B g B' g' : �
   rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨l, _⟩,p⟩,q⟩,_⟩,_⟩,r⟩,s⟩,t⟩,u⟩,v⟩,w⟩,z⟩,i⟩,j⟩
   exact ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨l,h3⟩,p⟩,q⟩,h1⟩,h2⟩,r⟩,s⟩,t⟩,u⟩,v⟩,w⟩,z⟩,i⟩,j⟩
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt T7000 M Γ}
     {A A' : Finset K} {σ : Share} {a f B0 g0 : ℕ} {C : Cap4}
 
 lemma Offer.subset (h : Offer M F A σ a f B0 g0 C) (hsub : A' ⊆ A) :

@@ -9,13 +9,14 @@ set_option Elab.async false
 
 namespace ProximityPrize.Benchmark
 
-/-- KoalaBear IRS reduction at 251/790. The three ranges of positive overhead are
-1 through 215, 216 through 4431, and 4432 through 35503. Agreement 178856 gives 83288 errors.
-Extends the 70.59 proof with an order-3 scalar list bound, an extended planar window
-(3668 through 4431), and a 25-band parallel rank cover (401 through 3667).
+/-- KoalaBear IRS reduction at 34/107. The three ranges of positive overhead are
+1 through 215, 216 through 4431, and 4432 through 35523. Agreement 178846 gives 83298 errors.
+Extends the 70.60 proof with rational-order divisibility, 3-box strip covers,
+multi-strip window splitting across 44 parallel rank bands (366 through 3694),
+and planar and far-range updates for agreement 178846.
 Based on patternrecognition9-del's 70.19 proof (e7c1473d), including RKursatV's
 short-range construction and jonashertner's four-cap estimates. -/
-theorem candidate : ProtocolClaim 7060 251 790 :=
+theorem candidate : ProtocolClaim 7061 34 107 :=
   Koala7000.Closing.protocol_of_three_bands
     Koala7000.Closing.low_window_7000
     (Koala7054.middle_window

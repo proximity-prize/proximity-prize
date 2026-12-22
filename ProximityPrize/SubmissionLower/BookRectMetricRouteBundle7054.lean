@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -73,7 +73,7 @@ variable {s : Suite}
 
 def Sound.portfolio (u : Sound s hi) (h : Holds s.p R₀)
     (hm : RangeOK M) (hs : M.overhead.toNat ≤ hi) :
-    Portfolio R₀ M u.tables.B s.p.m s.p.e s.n s.p.i s.p.j := by
+    Portfolio R₀ M u.tables.B s.p.m s.p.e s.p.q s.n s.p.i s.p.j := by
   refine ⟨u.stock.tri h _ _,u.stock.tri h _ _,u.stock.ray 0 0,u.stock.tri h _ _,
     u.stock.ends _ _,?_,u.stock.ends _ _,rfl,le_rfl,index,s.df,u.zone hm,
     u.col.column u.stock h hs u.base.step u.base.ml (u.wall h) u.base.fit,
@@ -88,7 +88,7 @@ def Sound.portfolio (u : Sound s hi) (h : Holds s.p R₀)
 
 def Sound.book (u : Sound s hi) (h : Holds s.p R₀)
     (hm : RangeOK M) (hs : M.overhead.toNat ≤ hi) :
-    JointBook R₀ M u.tables s.p.m s.p.e s.n s.p.i s.p.j := by
+    JointBook R₀ M u.tables s.p.m s.p.e s.p.q s.n s.p.i s.p.j := by
   refine ⟨u.portfolio h hm hs,u.stock.quad h _,s.dt,u.survey hm,u.fees.thin,rfl,?_,
     u.endFee.D,u.stock.quad h _,⟨rfl,rfl⟩,?_,u.stock.all h⟩
   · change 1 ≤ ((s.w₃:ℚ)/s.eta)/s.w₃*s.eta
@@ -101,13 +101,13 @@ def Sound.book (u : Sound s hi) (h : Holds s.p R₀)
   exact_mod_cast u.fees.wind
 
 def Sound.cap (u : Sound s hi) (h : Holds s.p R₀) :
-    RingCap R₀ s.p.e s.p.m s.n s.p.i s.p.j u.tables :=
-  ⟨u.base.ms,u.base.ep,u.base.order.trans u.base.jn,u.base.jn,u.base.step,u.fees.side,
+    RingCap R₀ s.p.e s.p.q s.p.m s.n s.p.i s.p.j u.tables :=
+  ⟨u.base.ms,u.base.ep,u.base.qp,u.base.qe,u.base.qs,u.base.order.trans u.base.jn,u.base.jn,u.base.step,u.fees.side,
     s.tail,u.fees.tailp,u.fees.last,u.fees.ceiling,u.fees.total,h.strong⟩
 
 def Sound.save (u : Sound s hi) (h : Holds s.p R₀) :
-    Rescue R₀ u.shared.D u.shared.rate s.p.m s.p.e s.n := by
-  refine ⟨s.extra,u.base.ep,u.base.extra,u.base.xl,?_,u.fourth h⟩
+    Rescue R₀ u.shared.D u.shared.rate s.p.m s.p.e s.p.q s.n := by
+  refine ⟨s.extra,u.base.qe,u.base.extra,u.base.xl,?_,u.fourth h⟩
   change 1 ≤ (s.w₃:ℚ)/s.eta*(s.extra+1:ℚ)
   rw [div_mul_eq_mul_div,le_div_iff₀ (by exact_mod_cast u.fees.etap),one_mul]
   exact_mod_cast u.fees.rescue
@@ -168,8 +168,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -203,7 +203,7 @@ lemma up_bound (n : ℕ) (h : 0 < d) : (n:ℚ)/d ≤ up n d := by
   apply (div_le_iff₀ (Nat.cast_pos.mpr h)).mpr
   exact_mod_cast ht.le
 
-def Panel.hyp (p : Panel) := up (20*p.k*(p.a+p.b*p7000)+p.D) (p.i+1)
+def Panel.hyp (p : Panel) := up (20*p.k*(p.a+p.b*p7000)+p.D) (p.i/p.q+1)
 def Suite.plane (s : Suite) := up (2774*s.p.slice 1+s.p.horizon) s.w₂
 def Suite.flat (s : Suite) := up (542000*s.df*s.p.tri index 0) (2*index*s.col)
 def Suite.column (s : Suite) (hi : ℕ) :=
@@ -301,8 +301,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -337,7 +337,7 @@ lemma Sound.plane_cost (u : Sound s hi) (hm : RangeOK M) (hs : M.overhead.toNat 
 
 lemma Panel.price_le (p : Panel) : p.price ≤ p.hyp := by
   unfold Panel.price Panel.hyp
-  exact_mod_cast up_bound _ (Nat.succ_pos p.i)
+  exact_mod_cast up_bound _ (Nat.succ_pos (p.i/p.q))
 
 lemma Sound.bound (u : Sound s hi) (hm : RangeOK M) (hs : M.overhead.toNat ≤ hi) :
     (u.schema hm hs).total ≤ s.charge hi := by
@@ -348,8 +348,8 @@ lemma Sound.bound (u : Sound s hi) (hm : RangeOK M) (hs : M.overhead.toNat ≤ h
 
 def Sound.bid (u : Sound s hi) (hm : RangeOK M) (hs : M.overhead.toNat ≤ hi)
     (hv : Views M F s.p) (ht : Fits s.p c L a₀ b₀ t v) :
-    Bid M F c L a₀ b₀ s.p.e t v (s.charge hi) :=
-  ⟨s.p,rfl,u.base.good,ht,hv,u.schema hm hs,u.bound hm hs⟩
+    Bid M F c L a₀ b₀ s.p.e s.p.q t v (s.charge hi) :=
+  ⟨s.p,rfl,rfl,u.base.good,ht,hv,u.schema hm hs,u.bound hm hs⟩
 
 end Route
 

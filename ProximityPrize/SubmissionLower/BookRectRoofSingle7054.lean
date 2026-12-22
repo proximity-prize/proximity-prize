@@ -38,7 +38,7 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 
 
 lemma cp_small (hm : RangeOK M) : cpConst (b7000 + M.overhead.toNat) ≤ 600000 := by
@@ -53,7 +53,7 @@ lemma cp_small (hm : RangeOK M) : cpConst (b7000 + M.overhead.toNat) ≤ 600000 
 
 def amount (P : Cap4) (T : ℚ) := (2710000+3*T)*(J4 P:ℚ)+extra P P T
 
-def peak (M : P1.ModelAt 35503 u del) : ℚ :=
+def peak (M : P1.ModelAt 35523 u del) : ℚ :=
   let k := b7000+M.overhead.toNat
   ((k:ℚ)+1)*k
 
@@ -139,10 +139,10 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 
 
-def weighted (M : P1.ModelAt 35503 u del) (S : Poly4) :=
+def weighted (M : P1.ModelAt 35523 u del) (S : Poly4) :=
   ∀ p : Poly4, Irreducible p → p ∣ S → TrueWeightLT p (b7000 + M.overhead.toNat) p7000
 
 lemma group (hm : RangeOK M) (h : Chamber4 L) (hl : 0 < L.2.2.2)
@@ -216,7 +216,7 @@ open Koala7000.Cascade26A (exactClass4_one exactClass4_pow exactClass4_le_of_dvd
 variable {S p : Poly4} {A : Factors S} {r : ℕ} {T : ℚ}
 
 open Rect
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ Δ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 
 
 lemma weighted_of_free (hn : S ≠ 0) (hz : IsZFree S) {v : ℕ} (hv : v ≤ p7000)
@@ -281,8 +281,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -311,8 +311,8 @@ open Koala7000.FloorBeforeFrob (sourceToPoly5 sourceToPoly5_caps stripStaticCont
 open Koala7000.Plucker
 variable {τ v₀ : ℕ}
 
-structure Split (M : P1.ModelAt 35503 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178856 M Γ) (d₀ w₀ a₀ b₀ τ v : ℕ) where
+structure Split (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178846 M Γ) (d₀ w₀ a₀ b₀ τ v : ℕ) where
   S : Poly4
   f : Poly5
   sn : S ≠ 0
@@ -394,8 +394,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -518,8 +518,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -639,8 +639,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -671,16 +671,16 @@ variable {τ v₀ : ℕ}
 
 variable {s : Split M F d₀ w₀ a₀ b₀ τ v} {T₁ B₁ G₁ : ℚ} {R₁ : ℕ → ℚ → Prop}
 
-structure Grant (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
-    (A : Finset K) (L : Cap4) (a b e t : ℕ) (f : Poly5) : Prop where
-  deep : f ∈ dense M F A (L,a) b e t
+structure Grant (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+    (A : Finset K) (L : Cap4) (a b e q₀ t : ℕ) (f : Poly5) : Prop where
+  deep : f ∈ dense M F A (L,a) b e q₀ t
   lit : ∀ γ ∈ A, Visible f (mark M F γ)
 
-theorem Split.grant (h : Room L) (hc : leCap4 (exactCap4 s.S) L)
+theorem Split.grant {q₀ : ℕ} (h : Room L) (hc : leCap4 (exactCap4 s.S) L)
     (hf : leCap4 (cap4OfPoly5 s.f) c) (hs : A ⊆ Γ) (hg : ∀ γ ∈ A, s.good r γ)
-    (ht : 0 < τ) (he : 0 < e) (hl : v < p7000)
-    (hb : τ*r + spend τ (3*M.overhead.toNat) e t ≤ v) :
-    Grant M F A c a₀ b₀ e t s.f := by
+    (ht : 0 < τ) (hq : 0 < q₀) (he : 0 < e) (hl : v < p7000)
+    (hb : τ*r + spend τ (3*M.overhead.toNat) e q₀ t ≤ v) :
+    Grant M F A c a₀ b₀ e q₀ t s.f := by
   have hr : r < p7000 :=
     calc
       _ ≤ τ*r := Nat.le_mul_of_pos_left r ht
@@ -688,21 +688,21 @@ theorem Split.grant (h : Room L) (hc : leCap4 (exactCap4 s.S) L)
       _ < _ := hl
   refine ⟨⟨s.szf.mono ⟨hf,le_rfl⟩ le_rfl,?_⟩,fun γ hγ => (hg γ hγ).2⟩
   intro γ hγ l hd
-  exact reduce_order h s.sn (s.cap hc) s.fac (hg γ hγ).1 hr ht he hl
+  exact reduce_order h s.sn (s.cap hc) s.fac (hg γ hγ).1 hr ht hq he hl
     (s.credit γ (hs hγ)) hb l (Nat.lt_succ_of_le hd)
 
-lemma Grant.share (h : Grant M F A L a₀ b₀ e t f)
+lemma Grant.share {q₀ : ℕ} (h : Grant M F A L a₀ b₀ e q₀ t f)
     (hc : leCap4 L (Slim.box d₀ w)) (ha : a₀ ≤ a) (hb : b₀ ≤ b)
-    (hm : m ≤ t) : f ∈ dense M F A (cutBox d₀ w a) b e m :=
+    (hm : m ≤ t) : f ∈ dense M F A (cutBox d₀ w a) b e q₀ m :=
   ⟨h.deep.1.mono ⟨hc,ha⟩ hb,fun γ hγ l hl => h.deep.2 γ hγ l (hl.trans hm)⟩
 
-lemma Grant.light (h : Grant M F A L a₀ b₀ e t f)
+lemma Grant.light {q₀ : ℕ} (h : Grant M F A L a₀ b₀ e q₀ t f)
     (hc : leCap4 L (Slim.box d₀ w)) (ha : a₀ ≤ a) (hb : b₀ ≤ b)
     (hm : m ≤ t) (hγ : γ ∈ A) :
-    Lit (dense M F A (cutBox d₀ w a) b e m) (mark M F γ) :=
+    Lit (dense M F A (cutBox d₀ w a) b e q₀ m) (mark M F γ) :=
   ⟨f,h.share hc ha hb hm,h.lit _ hγ⟩
 
-lemma Grant.single (h : Grant M F A L a₀ 0 e t f) :
+lemma Grant.single {q₀ : ℕ} (h : Grant M F A L a₀ 0 e q₀ t f) :
     ∃ q : Poly4, Polynomial.C q = f ∧ ∀ γ ∈ A, Signal q (mark M F γ) := by
   have he := Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero h.deep.1.deg)
   refine ⟨f.coeff 0,he.symm,?_⟩

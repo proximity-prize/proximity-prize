@@ -29,17 +29,17 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {π : Grid}
 
 variable {d : Seed}
 
-theorem Safe.obtain (hd : Safe d lo hi k) (P : P1.FamilyAt 178856 M₀ Γ)
+theorem Safe.obtain (hd : Safe d lo hi k) (P : P1.FamilyAt 178846 M₀ Γ)
     (hm : Interval M₀ lo hi) (hg : Ready d.grid) (hk : k=0 ∨ k=1) :
     Nonempty (Stash M₀ P d lo hi k) := by
   obtain ⟨v,hz⟩ := interpolate hm.base hm.top d.lower d.upper
   have hw := hd.width hz
-  have hv : v < d.grid.S * 178856 := hz.small hd.bl hd.bh
+  have hv : v < d.grid.S * 178846 := hz.small hd.bl hd.bh
   have hn := hd.pl
   have hx := hd.ph
   rw [Seed.offer,hg.cash] at hn hx
@@ -57,13 +57,14 @@ theorem Safe.obtain (hd : Safe d lo hi k) (P : P1.FamilyAt 178856 M₀ Γ)
   obtain ⟨y⟩ := split_of_stored store (by rcases hk with rfl|rfl <;> simp)
   exact ⟨v,hz.small hd.vl hd.vh,hz,y⟩
 
-def enough (d : Seed) (lo hi k r c t : ℕ) : Bool :=
-  decide (order k c t r lo ≤ d.lower) && decide (order k c t r hi ≤ d.upper)
+def enough (d : Seed) (lo hi k r c q₀ t : ℕ) : Bool :=
+  decide (orderCeil k c q₀ t r lo ≤ d.lower) && decide (orderCeil k c q₀ t r hi ≤ d.upper)
 
-lemma Stash.use (s : Stash M₀ P d lo hi k) (he : enough d lo hi k r c t = true) :
-    tax k M₀.overhead.toNat*r + spend (tax k M₀.overhead.toNat) (3*M₀.overhead.toNat) c t ≤ s.v := by
+lemma Stash.use {q₀ : ℕ} (s : Stash M₀ P d lo hi k) (hq : 0 < q₀)
+    (he : enough d lo hi k r c q₀ t = true) :
+    tax k M₀.overhead.toNat*r + spend (tax k M₀.overhead.toNat) (3*M₀.overhead.toNat) c q₀ t ≤ s.v := by
   simp only [enough,Bool.and_eq_true,decide_eq_true_eq] at he
-  exact s.span.order_le he.1 he.2
+  exact s.span.order_le hq he.1 he.2
 
 end Fast
 
@@ -97,28 +98,28 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {π : Grid}
 
-def sold (π : Grid) (A B : ℕ) (ρ σ : ℤ) (h c t : ℕ) :=
-  let v := order 1 c t 0 h
-  decide (v < π.S*178856) && decide (0 < (π.price A B ρ σ).value h v)
+def sold (π : Grid) (A B : ℕ) (ρ σ : ℤ) (h c q₀ t : ℕ) :=
+  let v := orderCeil 1 c q₀ t 0 h
+  decide (v < π.S*178846) && decide (0 < (π.price A B ρ σ).value h v)
 
-def sale (π : Grid) (A B : ℕ) (ρ σ : ℤ) (lo hi c t : ℕ) :=
-  sold π A B ρ σ lo c t && sold π A B ρ σ hi c t
+def sale (π : Grid) (A B : ℕ) (ρ σ : ℤ) (lo hi c q₀ t : ℕ) :=
+  sold π A B ρ σ lo c q₀ t && sold π A B ρ σ hi c q₀ t
 
-lemma Ready.tuned (hg : Ready π) (P : P1.FamilyAt 178856 M₀ Γ)
-    (hm : Interval M₀ lo hi) (he : 0 < c)
+lemma Ready.tuned {q₀ : ℕ} (hg : Ready π) (P : P1.FamilyAt 178846 M₀ Γ)
+    (hm : Interval M₀ lo hi) (hq₀ : 0 < q₀) (he : 0 < c)
     (ha : Band.Earn π.D π.w g A ρ) (hb : Band.Earn π.D π.w f B σ)
-    (hp : sale π A B ρ σ lo hi c t = true) :
-    Tuned (dense M₀ P Γ (cutBox π.D π.w A) B c t) π.D π.w A B g f := by
+    (hp : sale π A B ρ σ lo hi c q₀ t = true) :
+    Tuned (dense M₀ P Γ (cutBox π.D π.w A) B c q₀ t) π.D π.w A B g f := by
   simp only [sale,sold,Bool.and_eq_true,decide_eq_true_eq,hg.cash] at hp
-  obtain ⟨v,hv⟩ := interpolate hm.base hm.top (order 1 c t 0 lo) (order 1 c t 0 hi)
+  obtain ⟨v,hv⟩ := interpolate hm.base hm.top (orderCeil 1 c q₀ t 0 lo) (orderCeil 1 c q₀ t 0 hi)
   have hq := Price.between hg.shape hv hp.1.2 hp.2.2
-  have hx := hv.order_le le_rfl le_rfl
+  have hx := hv.order_le hq₀ le_rfl le_rfl
   simp only [order,tax,one_mul,mul_zero,zero_add] at hx
   apply tuned_of
-  exact Contact.rounded_window M₀ P hm.low hm.high he hx
+  exact Contact.rounded_window M₀ P hm.low hm.high hq₀ he hx
     ((hv.small hp.1.1 hp.2.1).trans_le (Nat.le_add_right _ _))
     (Price.budget hg.shape hg.step ha hb hq)
 
@@ -154,23 +155,23 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {π : Grid}
 
 structure Prepared (s : Suite) (lo hi : ℕ) : Prop where
   sound : Sound s hi
-  deliver : ∀ {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K}
-    (P : P1.FamilyAt 178856 M₀ Γ), Interval M₀ lo hi → Views M₀ P s.p
+  deliver : ∀ {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K}
+    (P : P1.FamilyAt 178846 M₀ Γ), Interval M₀ lo hi → Views M₀ P s.p
 
 def inspect (s : Suite) (lo hi : ℕ) (π η : Grid) (ρ σ μ ν : ℤ) : Bool :=
   let p := s.p
   Sound.run s hi &&
   (decide (π.D=p.D) && decide (π.w=p.w)) &&
   (decide (η.D=p.D) && decide (η.w=p.z)) &&
-  (sale π p.a p.b (π.plain p.a) (π.plain p.b) lo hi p.e p.m &&
-   sale π p.a p.b ρ (π.plain p.b) lo hi p.e (p.m-p.i) &&
-   sale π p.a p.b (π.plain p.a) σ lo hi p.e (p.m-p.i) &&
-   sale η p.a p.b μ ν lo hi p.e (p.m-p.j))
+  (sale π p.a p.b (π.plain p.a) (π.plain p.b) lo hi p.e p.q p.m &&
+   sale π p.a p.b ρ (π.plain p.b) lo hi p.e p.q (p.m-p.i) &&
+   sale π p.a p.b (π.plain p.a) σ lo hi p.e p.q (p.m-p.i) &&
+   sale η p.a p.b μ ν lo hi p.e p.q (p.m-p.j))
 
 theorem prepare (s : Suite) (lo hi : ℕ) (π η : Grid) (ρ σ μ ν : ℤ)
     (hπ : Ready π) (hη : Ready η)
@@ -185,12 +186,13 @@ theorem prepare (s : Suite) (lo hi : ℕ) (π η : Grid) (ρ σ μ ν : ℤ)
   refine ⟨hs',?_⟩
   intro _ _ M₀ Γ P ht
   have hp := hs'.base.ep
+  have hqq := hs'.base.qp
   have ha := hπ.ordinary s.p.a
   have hb := hπ.ordinary s.p.b
-  have hu := hπ.tuned P ht hp ha hb hm
-  have hv := hπ.tuned P ht hp hρ hb h₁
-  have hx := hπ.tuned P ht hp ha hσ h₂
-  have hy := hη.tuned P ht hp hμ hν h₃
+  have hu := hπ.tuned P ht hqq hp ha hb hm
+  have hv := hπ.tuned P ht hqq hp hρ hb h₁
+  have hx := hπ.tuned P ht hqq hp ha hσ h₂
+  have hy := hη.tuned P ht hqq hp hμ hν h₃
   rw [hd,hw] at hu hv hx
   rw [he,hz] at hy
   refine ⟨?_,⟨hv,hx⟩,hy⟩
@@ -229,7 +231,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 structure Box where
@@ -301,7 +303,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {x Y₀ : Box}
@@ -392,7 +394,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {x Y₀ : Box}
@@ -467,7 +469,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -548,7 +550,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {G₀ B₀ a₁ b₁ N : ℕ} {R : ℕ → ℕ → Prop}
@@ -632,7 +634,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -713,7 +715,7 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder Rect.Ladder.LocalCount Rect.Ladder.Route
 open K1 (K)
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {lo hi h i j z v t n g f : ℕ} {d : Seed} {L : Cap4}
 
 variable {y : Stash M₀ P d lo hi k} {a₀ b₀ : Box} {s₀ : Strip}
@@ -723,12 +725,12 @@ variable {G₀ B₀ a₁ b₁ N : ℕ} {R : ℕ → ℕ → Prop}
 
 variable {d₁ d₂ : Seed} {s₁ s₂ : Strip} {r₁ r₂ : ℕ} {A : Finset K} {stage : Suite}
 
-lemma Within.grant (hy : Within y s₀) (hs : s₀.run = true)
+lemma Within.grant {q₀ : ℕ} (hy : Within y s₀) (hs : s₀.run = true)
     (ha : A ⊆ Γ) (hv : ∀ γ ∈ A, y.split.good r γ)
-    (he : 0 < i) (ht : enough d lo hi k r i t = true) :
-    Grant M₀ P A s₀.base.cap d.a (k*d.a) i t y.split.f := by
+    (hq₀ : 0 < q₀) (he : 0 < i) (ht : enough d lo hi k r i q₀ t = true) :
+    Grant M₀ P A s₀.base.cap d.a (k*d.a) i q₀ t y.split.f := by
   obtain ⟨x,hx,hc,_,_⟩ := hy.choose hs
-  exact Split.grant (Box.room hx) hc hy.1 ha hv (by unfold tax;omega) he y.tiny (y.use ht)
+  exact Split.grant (Box.room hx) hc hy.1 ha hv (by unfold tax;omega) hq₀ he y.tiny (y.use hq₀ ht)
 
 def ready (x y : Box) (d₁ d₂ : Seed) (lo hi r₁ r₂ N : ℕ)
     (s : Suite) (m n : ℕ) : Bool :=
@@ -737,7 +739,7 @@ def ready (x y : Box) (d₁ d₂ : Seed) (lo hi r₁ r₂ N : ℕ)
   (decide (y.d ≤ p.D) && decide (y.w ≤ p.w)) &&
   (decide (d₁.a ≤ p.a) && decide (d₂.a ≤ p.a) && decide (d₂.a ≤ p.b)) &&
   (decide (p.m-p.i ≤ max m n) && decide (p.m-p.j ≤ m) && decide (2*(p.m-p.j) ≤ n)) &&
-  (enough d₁ lo hi 0 r₁ p.e m && enough d₂ lo hi 1 r₂ p.e n) && decide (s.charge hi ≤ N)
+  (enough d₁ lo hi 0 r₁ p.e p.q m && enough d₂ lo hi 1 r₂ p.e p.q n) && decide (s.charge hi ≤ N)
 
 def Leaf (x y : Box) (d₁ d₂ : Seed) (lo hi r₁ r₂ N : ℕ) : Prop :=
   ∃ (s : Suite) (m n : ℕ), Prepared s lo hi ∧ ready x y d₁ d₂ lo hi r₁ r₂ N s m n = true
@@ -753,10 +755,11 @@ theorem Leaf.count (h : Leaf s₁.base s₂.base d₁ d₂ lo hi r₁ r₂ N)
   simp only [ready,Bool.and_eq_true,decide_eq_true_eq] at hr
   obtain ⟨⟨⟨⟨⟨⟨x₁,x₂⟩,⟨y₁,y₂⟩⟩,⟨⟨aq,af⟩,bf⟩⟩,⟨⟨ht,hm'⟩,hn'⟩⟩,⟨hc,hd⟩⟩,hn⟩ := hr
   have hg := hp.sound.base.ep
-  have hu := hq.grant h₁ hA (fun γ hγ => (ha γ hγ).1) hg hc
-  have hv := hf.grant h₂ hA (fun γ hγ => (ha γ hγ).2) hg hd
-  have hu' := congrArg (fun b => Grant M₀ P A s₁.base.cap d₁.a b s.p.e m q.split.f) (Nat.zero_mul d₁.a)
-  have hv' := congrArg (fun b => Grant M₀ P A s₂.base.cap d₂.a b s.p.e n f.split.f) (Nat.one_mul d₂.a)
+  have hqq := hp.sound.base.qp
+  have hu := hq.grant h₁ hA (fun γ hγ => (ha γ hγ).1) hqq hg hc
+  have hv := hf.grant h₂ hA (fun γ hγ => (ha γ hγ).2) hqq hg hd
+  have hu' := congrArg (fun b => Grant M₀ P A s₁.base.cap d₁.a b s.p.e s.p.q m q.split.f) (Nat.zero_mul d₁.a)
+  have hv' := congrArg (fun b => Grant M₀ P A s₂.base.cap d₂.a b s.p.e s.p.q n f.split.f) (Nat.one_mul d₂.a)
   have hh : Fits s.p s₁.base.cap s₂.base.cap d₁.a d₂.a m n :=
     ⟨Box.packed x₁ x₂,Box.packed y₁ y₂,aq,af,bf,ht,hm',hn'⟩
   have hbid := hp.sound.bid hm.rangeOK hm.top (hp.deliver P hm) hh

@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -161,8 +161,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -261,82 +261,85 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 open Absolute Tower
 variable {g p₀ q₀ : Poly5} {γ : K}
 
-lemma Deep.bill3Fixed (h : Deep R₀ e m) (he : 0 < e)
+lemma Deep.bill3Fixed {q₀ : ℕ} (h : Deep R₀ e q₀ m) (hq : 0 < q₀) (hqe : q₀ ≤ e)
     (h₀ : Pool.Inputs R₀ a b f r s) (hn : n ≤ m)
     (hb : baseOf (R₀.floor n) W) (hL : Warrants W [f,r,s] l)
     (hw : transverse3 W) (hmax : n < 4000)
-    (hpay : 10001*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
+    (hpay : 10001*q₀*q₀*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
   obtain ⟨⟨x,y,hxy⟩,t,_,p,ht⟩ := hw
-  exact hL.dense hxy ht he (h.full he hn hb h₀.head t) (h.full he hn hb h₀.mid t)
-    (h.full he hn hb h₀.tail t) (by omega) hpay
+  have he : 0 < e := by omega
+  exact hL.dense hxy ht hq he (h.full hqe hn hb h₀.head t) (h.full hqe hn hb h₀.mid t)
+    (h.full hqe hn hb h₀.tail t) (by omega) hpay
 
 
 
-lemma Deep.flatFixed (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
+lemma Deep.flatFixed {q₀ : ℕ} (h : Deep R₀ e q₀ m) (hy : Strong R₀ e m) (hq : 0 < q₀) (hqe : q₀ ≤ e)
     (h₀ : Pool.Inputs R₀ a b f r s) (hn : n ≤ m)
     (hb : baseOf (R₀.floor n) W) (hL : Warrants W [f,r,s] l)
     (hv : movingAt (liftIdeal W) 4) (hw : d5 W = 2) (hmax : n < 4000)
-    (hpay : 10001*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
+    (hpay : 10001*q₀*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
   by_cases hj : 0 < j
   swap
   · omega
+  have he : 0 < e := by omega
   have hp := hL.path.stop
   have hP : (liftIdeal W).IsPrime := Ideal.map_isPrime_of_equiv _
   obtain ⟨z,hz,hD⟩ := hv
   obtain ⟨u,hu,v,hv,he₁,h₂⟩ := Tower.Four.first hP hw.le
-  obtain ⟨D,hD',q,hq,hqv,hqu,hqD⟩ := Tower.Four.second hP hw.le hu
-  have h₁ : Paid hP (Ladder.seed hP) 1 1 :=
-    (Tower.ready hP).lift (by decide : 0 < 1) (unlimited hP hz) (show basic 4 z ∉ liftIdeal W from hD)
-  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ 1) h₂
-  have hq' := hv'.lift he (preserve (preserve (unlimited hP hq) hqv 1) hqu e) hqD
-  rw [show (1+1+1)*e*((1+1)*e*1)=6*e*e by ring] at hq'
-  have ht : At (W:=W) (push (push (Ladder.seed hP) (basic u) e) D e) R₀ n :=
+  obtain ⟨D,hD',q,hq',hqv,hqu,hqD⟩ := Tower.Four.second hP hw.le hu
+  have h₁ : Paid hP (Ladder.seed hP q₀) 1 (1*q₀*1) :=
+    (Tower.ready hP).lift hq (unlimited hP hz) (show basic 4 z ∉ liftIdeal W from hD)
+  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ q₀) h₂
+  have hq'' := hv'.lift he (preserve (preserve (unlimited hP hq') hqv q₀) hqu e) hqD
+  rw [show (1+1+1)*e*((1+1)*e*(1*q₀*1))=6*q₀*e*e by ring] at hq''
+  have ht : At (W:=W) (push (push (Ladder.seed hP q₀) (basic u) e) D e) R₀ n :=
     At.push (W:=W) (D:=D) (At.push (h.seed hP hn hb) hy hn (D:=basic u) (.inr ⟨_,rfl⟩)) hy hn hD'
   have hpos : 0 < 10000*((n+1)*(n+1-a)*(n+1-b)) :=
-    (show 0 < 10001*e*e*j by positivity).trans_le hpay
+    (show 0 < 10001*q₀*e*e*j by positivity).trans_le hpay
   have ha : 0 < n+1-a := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hbb : 0 < n+1-b := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   apply hL.length hp
   rw [of_three,trio_span,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_singleton]
-  exact hq'.fee3 he (ht h₀.head (by omega)) (Nat.succ_pos n)
+  exact hq''.fee3 hq he (ht h₀.head (by omega)) (Nat.succ_pos n)
     (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (by omega) hpay hj
 
 
 
-lemma Deep.columnFixed (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
+lemma Deep.columnFixed {q₀ : ℕ} (h : Deep R₀ e q₀ m) (hy : Strong R₀ e m) (hq : 0 < q₀) (hqe : q₀ ≤ e)
     (h₀ : Pool.Inputs R₀ a b f r s) (hn : n ≤ m)
     (hb : baseOf (R₀.floor n) W) (hL : Warrants W [f,r,s] l)
     (hv : movingAt (liftIdeal W) 3) (hw : d5 W = 2) (hmax : n < 4000)
-    (hpay : 10001*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
+    (hpay : 10001*q₀*e*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
   by_cases hj : 0 < j
   swap
   · omega
+  have he : 0 < e := by omega
   have hp := hL.path.stop
   have hP : (liftIdeal W).IsPrime := Ideal.map_isPrime_of_equiv _
   obtain ⟨z,hz,hD⟩ := hv
-  obtain ⟨u,⟨v,hv,he₁,h₂⟩,D,hD',q,hq,hqv,hqu,hqD⟩ := Tower.Four.others hP hw.le 3
-  have h₁ : Paid hP (Ladder.labelStart hP) 1 1 :=
-    (Tower.ready hP).lift (by decide : 0 < 1) (unlimited hP hz) (show basic 3 z ∉ liftIdeal W from hD)
-  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ 1) h₂
-  have hq' := hv'.lift he (preserve (preserve (unlimited hP hq) hqv 1) hqu e) hqD
-  rw [show (1+1+1)*e*((1+1)*e*1)=6*e*e by ring] at hq'
-  have ht : At (W:=W) (push (push (Ladder.labelStart hP) (basic u) e) D e) R₀ n :=
+  obtain ⟨u,⟨v,hv,he₁,h₂⟩,D,hD',q,hq',hqv,hqu,hqD⟩ := Tower.Four.others hP hw.le 3
+  have h₁ : Paid hP (Ladder.labelStart hP q₀) 1 (1*q₀*1) :=
+    (Tower.ready hP).lift hq (unlimited hP hz) (show basic 3 z ∉ liftIdeal W from hD)
+  have hv' := h₁.lift he (preserve (unlimited hP hv) he₁ q₀) h₂
+  have hq'' := hv'.lift he (preserve (preserve (unlimited hP hq') hqv q₀) hqu e) hqD
+  rw [show (1+1+1)*e*((1+1)*e*(1*q₀*1))=6*q₀*e*e by ring] at hq''
+  have ht : At (W:=W) (push (push (Ladder.labelStart hP q₀) (basic u) e) D e) R₀ n :=
     At.push (W:=W) (D:=D) (At.push (h.labelStart hP hn hb) hy hn (D:=basic u) (.inr ⟨_,rfl⟩)) hy hn hD'
   have hpos : 0 < 10000*((n+1)*(n+1-a)*(n+1-b)) :=
-    (show 0 < 10001*e*e*j by positivity).trans_le hpay
+    (show 0 < 10001*q₀*e*e*j by positivity).trans_le hpay
   have ha : 0 < n+1-a := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hbb : 0 < n+1-b := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   apply hL.length hp
   rw [of_three,trio_span,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_singleton]
-  exact hq'.fee3 he (ht h₀.head (by omega)) (Nat.succ_pos n)
+  exact hq''.fee3 hq he (ht h₀.head (by omega)) (Nat.succ_pos n)
     (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (by omega) hpay hj
 
 
@@ -375,7 +378,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K} {F : P1.FamilyAt 178856 M Γ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 open Absolute Tower
@@ -409,37 +412,44 @@ lemma Strong.broadFixed (hy : Strong R₀ e m) (he : 0 < e)
 
 
 
-lemma Deep.unconditionalFixed (h : Deep R₀ e m) (y₀ : Strong R₀ e m) (he : 0 < e)
+lemma Deep.unconditionalFixed {q₁ : ℕ} (h : Deep R₀ e q₁ m) (y₀ : Strong R₀ e m) (hq₁ : 0 < q₁) (hqe : q₁ ≤ e)
     (h₀ : Pool.Inputs R₀ a b f r s) (hv : g ∈ R₀.floor n)
     (hb : baseOf (R₀.floor m) W) (hL : Warrants W [f,r,s,g] l)
     (hw : d5 W = 1) (hx : ∃ x y, Axes (liftIdeal W) x y) (hmax : m < 4000)
-    (hpay : 10001*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
+    (hpay : 10001*q₁*q₁*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
   obtain ⟨x,y,hxy⟩ := hx
   obtain ⟨t,hti,p,ht⟩ := Absolute.first hxy.prime hw.le
   obtain ⟨D,ha,q,hq⟩ := Absolute.second hxy.prime hw.le hti
-  exact hL.absolute hxy ht hq he (h.aTest y₀ he hb h₀.head t ha)
-    (h.aTest y₀ he hb h₀.mid t ha) (h.aTest y₀ he hb h₀.tail t ha)
-    (h.aTest y₀ he hb hv t ha) (by omega) hpay
+  have he : 0 < e := by omega
+  exact hL.absolute hxy ht hq hq₁ he (h.aTest y₀ hqe hb h₀.head t ha)
+    (h.aTest y₀ hqe hb h₀.mid t ha) (h.aTest y₀ hqe hb h₀.tail t ha)
+    (h.aTest y₀ hqe hb hv t ha) (by omega) hpay
 
 
 
-lemma Deep.fiveFixed (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
+lemma Deep.fiveFixed {q₁ : ℕ} (h : Deep R₀ e q₁ m) (hy : Strong R₀ e m) (hq₁ : 0 < q₁) (hqe : q₁ ≤ e)
+    (hqs : q₁ ≤ 4000)
     (h₀ : Pool.Inputs R₀ a b f r s)
     (hp₀ : p₀ ∈ R₀.floor n) (hq₀ : q₀ ∈ R₀.floor m)
     (hb : baseOf (R₀.floor m) (mark M F γ))
     (hL : Warrants (mark M F γ) [f,r,s,p₀,q₀] l) (hmax : m < 4000)
-    (hpay : 10001*e*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
+    (hpay : 10001*q₁*e*e*e*j ≤ 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n))) : j ≤ l := by
   by_cases hj : 0 < j
   swap
   · omega
+  have he : 0 < e := by omega
   have hp := hL.path.stop
   have hP : (liftIdeal (mark M F γ)).IsPrime := Ideal.map_isPrime_of_equiv _
-  have ht : At (W:=mark M F γ) (push (push (push (Ladder.seeds hP) (basic 2) e)
+  have ht : At (W:=mark M F γ) (push (push (push (Ladder.seeds hP q₁) (basic 2) e)
       (basic 1) e) (basic 0) e) R₀ m := by
     exact At.push (At.push (At.push (h.seeds hP le_rfl hb) hy le_rfl (.inr ⟨2,rfl⟩)) hy
       le_rfl (.inr ⟨1,rfl⟩)) hy le_rfl (.inr ⟨0,rfl⟩)
+  have hqmem : pack BaseField q₀ ∈ (push (push (push (Ladder.seeds hP q₁) (basic 2) e)
+      (basic 1) e) (basic 0) e).part q₁ :=
+    base_mem_push (base_mem_push (base_mem_push (base_mem_push (base_mem_push
+      (unlimited hP (mem_pack.mpr (hb q₀ hq₀)) q₁) le_rfl) le_rfl) hqe) hqe) hqe
   have hpos : 0 < 10000*((m+1)*(m+1-a)*(m+1-b)*(m+1-n)) :=
-    (show 0 < 10001*e*e*e*j by positivity).trans_le hpay
+    (show 0 < 10001*q₁*e*e*e*j by positivity).trans_le hpay
   have ha : 0 < m+1-a := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hbb : 0 < m+1-b := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
   have hn : 0 < m+1-n := Nat.pos_of_ne_zero fun hz => by simp [hz] at hpos
@@ -450,8 +460,8 @@ lemma Deep.fiveFixed (h : Deep R₀ e m) (hy : Strong R₀ e m) (he : 0 < e)
     congr 1;ext z;simp;tauto
   rw [ht5,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_insert_eq,Set.image_singleton]
-  exact (point_rank hP he).fee5 he (ht h₀.head (by omega)) (Nat.succ_pos m)
-    (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (ht hp₀ (by omega)) hn (ht hq₀ le_rfl)
+  exact (point_rank hP hq₁ he).fee5 hq₁ he (ht h₀.head (by omega)) (Nat.succ_pos m)
+    (ht h₀.mid (by omega)) ha (ht h₀.tail (by omega)) hbb (ht hp₀ (by omega)) hn hqmem
     (by omega) hpay hj
 
 
@@ -504,8 +514,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -632,8 +642,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -765,8 +775,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -790,7 +800,7 @@ namespace Pool
 
 def together (U : Pool) := lane U.act U.act U.act U.act
 
-def link (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
+def link (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
     (W : Ideal Poly5) (γ : K) := W ≤ mark M F γ
 
 def shared (U : Pool) (n m : ℕ) (R : Ledger) (A : Finset K)
@@ -884,8 +894,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -913,7 +923,7 @@ def invoice (U : Pool) (n m : ℕ) (B : Bills) (A : Finset K) (η : Ideal Poly5 
   ticket U.step3 {3,4} B.column A η γ ∨ U.shared n m B.surface A η γ
 
 def receipt (U : Pool) (v n m : ℕ) (T₀ : Tables) (A : Finset K)
-    (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ) (γ : K) :=
+    (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K) :=
   let η := link M F
   U.invoice n m T₀.B A η γ ∨ ticket U.step4 {4} T₀.thin A η γ ∨
     stopPaid (mark M F γ) U.step5 v
@@ -925,29 +935,29 @@ lemma fund4 (h : ∀ V, fourRows (U.atV V) D) : Funds D U.step4 {4} :=
   fourFunds (fits fun V => (h V).1.1) (fits fun V => (h V).1.2.1)
     (fits fun V => (h V).1.2.2) (fits fun V => (h V).2)
 
-lemma invoice.cost {η : Ideal Poly5 → K → Prop}
-    (h : ∀ V, Portfolio (U.atV V) M B m e n d b) :
+lemma invoice.cost {q₀ : ℕ} {η : Ideal Poly5 → K → Prop}
+    (h : ∀ V, Portfolio (U.atV V) M B m e q₀ n d b) :
     Costs A (U.invoice n m B A η) B.total :=
   (fund3 (fun V => (h V).one)).ticket_cost.add
     (((fund3 (fun V => (h V).flat)).ticket_cost).add
     (((fund3 (fun V => (h V).col.rows)).ticket_cost).add
       (shared.cost (fun V => (h V).main.rows) (fun V => (h V).main.fourth))))
 
-lemma receipt.cost (hv : 0 < v) (h : ∀ V, JointBook (U.atV V) M T₀ m e n d b)
+lemma receipt.cost {q₀ : ℕ} (hv : 0 < v) (h : ∀ V, JointBook (U.atV V) M T₀ m e q₀ n d b)
     (hA : A ⊆ Γ) :
     Costs A (U.receipt v n m T₀ A M F) (jointTotal T₀ v) :=
   (invoice.cost (fun V => (h V).first)).add
     (((fund4 (fun V => (h V).thin)).ticket_cost).add (fun _ hΔ he =>
       (fiveFunds (fun i => fits fun V => (h V).last i)).weighted hv rfl (hΔ.trans hA) he))
 
-structure Covering (U : Pool) (M : P1.ModelAt 35503 u del) (T₀ : Tables) (m e n d b v : ℕ) where
-  book : ∀ V, JointBook (U.atV V) M T₀ m e n d b
-  cap : ∀ V, RingCap (U.atV V) e m n d b T₀
-  deep : ∀ V, Deep (U.atV V) e m
-  extra : ∀ V, Rescue (U.atV V) T₀.B.surface.D T₀.B.surface.rate m e n
+structure Covering (U : Pool) (M : P1.ModelAt 35523 u del) (T₀ : Tables) (m e q₀ n d b v : ℕ) where
+  book : ∀ V, JointBook (U.atV V) M T₀ m e q₀ n d b
+  cap : ∀ V, RingCap (U.atV V) e q₀ m n d b T₀
+  deep : ∀ V, Deep (U.atV V) e q₀ m
+  extra : ∀ V, Rescue (U.atV V) T₀.B.surface.D T₀.B.surface.rate m e q₀ n
   same : ∀ V, (cap V).v = v
 
-lemma Covering.scope (h : Covering U M T₀ m e n d b v)
+lemma Covering.scope {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
     (ha : Allowed U m d b (mark M F γ)) (hl : W ≤ mark M F γ) :
     U.Scope d b n m W :=
   ⟨fun V hv => ha.clear V (hv.trans hl),(h.cap W).four,(h.cap W).three,

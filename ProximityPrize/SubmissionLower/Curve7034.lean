@@ -169,12 +169,12 @@ lemma plane_ch {d r : ℕ} (h : r ≤ d) : Chamber4 (planeCap d r) := by
   simp [planeCap,Chamber4,h]
 
 lemma plane_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 280) (hr' : r ≤ 66) (hk : k ≤ 135502) :
-    1000 * lamMode1 178856 k (planeCap d r) < 129 * p7000 ∧
-    Kcost1 178856 k (planeCap d r) ≤ 89000 := by
-  have h0 : lamMode1 178856 135502 (planeCap d r) ≤ 17500000 := by
-    change 39934 * (d-r) + 135502 * r ≤ _
+    1000 * lamMode1 178846 k (planeCap d r) < 129 * p7000 ∧
+    Kcost1 178846 k (planeCap d r) ≤ 89000 := by
+  have h0 : lamMode1 178846 135502 (planeCap d r) ≤ 17500000 := by
+    change 39954 * (d-r) + 135502 * r ≤ _
     omega
-  have h1 : lamMode1 178856 k (planeCap d r) ≤ 17500000 :=
+  have h1 : lamMode1 178846 k (planeCap d r) ≤ 17500000 :=
     (Koala7014.CascadePair.lamMode1_mono_k hk).trans h0
   constructor
   · change _ < 274861129857
@@ -182,7 +182,7 @@ lemma plane_cost {d r k : ℕ} (hr : r ≤ d) (hd : d ≤ 280) (hr' : r ≤ 66) 
   unfold Kcost1
   dsimp only
   apply max_le le_rfl
-  set a := 129 * p7000 - 1000 * lamMode1 178856 k (planeCap d r)
+  set a := 129 * p7000 - 1000 * lamMode1 178846 k (planeCap d r)
   have ha : 257361129857 ≤ a := by
     change 257361129857 ≤ 274861129857 - _
     omega
@@ -214,8 +214,8 @@ def charge (x y : Class4) (l : Cap4) : ℤ :=
   10 * I4 x y J0Class4 J0Class4 + 10 * I4 x y J0Class4 UClass4 +
   89 * I4 x y J0Class4 (l,0)
 
-theorem curve_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178856 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+theorem curve_count {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178846 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
@@ -306,7 +306,7 @@ theorem curve_count {u del} (M : P1.ModelAt 35503 u del) {Γ : Finset K}
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost1 178856 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hkk : (Kcost1 178846 k l : ℚ) ≤ 89000 := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith

@@ -377,6 +377,29 @@ lemma Span.offset (z : Span lo hi h x₀ x₁ v)
   rw [Int.le_ediv_iff_mul_le ht]
   linear_combination hy + e*hu
 
+lemma Span.div_offset {q₀ : ℕ} (z : Span lo hi h x₀ x₁ v) (hq : 0 < q₀)
+    (h₀ : d + e * lo ≤ (q₀ : ℤ) * x₀) (h₁ : d + e * hi ≤ (q₀ : ℤ) * x₁) :
+    d + e * h < (q₀ : ℤ) * (v + 1) := by
+  obtain ⟨a,b,hp,he,rfl⟩ := z.mix
+  have ht : 0 < (a:ℤ)+b := by exact_mod_cast hp
+  have hu : ((a:ℤ)+b)*h = (a:ℤ)*lo+(b:ℤ)*hi := by exact_mod_cast he
+  have hy := add_le_add (mul_le_mul_of_nonneg_left h₀ (Int.natCast_nonneg a))
+    (mul_le_mul_of_nonneg_left h₁ (Int.natCast_nonneg b))
+  have hlt : (a:ℤ)*x₀+b*x₁ < ((a:ℤ)+b)*((↑((a*x₀+b*x₁)/(a+b)):ℤ)+1) := by
+    have h' : a*x₀+b*x₁ < ((a*x₀+b*x₁)/(a+b) + 1) * (a+b) :=
+      (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self _)
+    have h'' : a*x₀+b*x₁ < (a+b) * ((a*x₀+b*x₁)/(a+b) + 1) := by
+      rwa [mul_comm _ (a+b)] at h'
+    exact_mod_cast h''
+  have hq' : (0:ℤ) < q₀ := by exact_mod_cast hq
+  have hL : ((a:ℤ)+b)*(d+e*h) = (a:ℤ)*(d+e*lo)+(b:ℤ)*(d+e*hi) := by linear_combination e*hu
+  have hR : (a:ℤ)*((q₀:ℤ)*x₀)+(b:ℤ)*((q₀:ℤ)*x₁) = (q₀:ℤ)*((a:ℤ)*x₀+b*x₁) := by ring
+  have hltq : (q₀:ℤ)*((a:ℤ)*x₀+b*x₁) < ((a:ℤ)+b)*((q₀:ℤ)*((↑((a*x₀+b*x₁)/(a+b)):ℤ)+1)) := by
+    calc (q₀:ℤ)*((a:ℤ)*x₀+b*x₁)
+        < (q₀:ℤ)*(((a:ℤ)+b)*((↑((a*x₀+b*x₁)/(a+b)):ℤ)+1)) := mul_lt_mul_of_pos_left hlt hq'
+      _ = _ := by ring
+  exact lt_of_mul_lt_mul_left (by linarith only [hL,hR,hy,hltq]) ht.le
+
 lemma Span.positive {a b c : ℤ} (z : Span lo hi h x₀ x₁ v) (hc : 0 ≤ c)
     (h₀ : 0 < a+b*lo-c*x₀) (h₁ : 0 < a+b*hi-c*x₁) :
     0 < a+b*h-c*v := by
@@ -420,37 +443,79 @@ open Koala7000.IsolatedJet22J (p7000)
 open Koala7000.StaticDiff (b7000)
 open Rect.Ladder
 
-def tax (k h : ℕ) := 47787+k*h
-def order (k e t r h : ℕ) := tax k h*r + spend (tax k h) (3*h) e t
+def tax (k h : ℕ) := 47777+k*h
+def raw (k e q₀ t r h : ℕ) :=
+  q₀*(tax k h*r) + 3*h*t + (q₀*tax k h - 3*h*e)*(t/e)
+def order (k e q₀ t r h : ℕ) := tax k h*r + spend (tax k h) (3*h) e q₀ t
+def orderCeil (k e q₀ t r h : ℕ) := (raw k e q₀ t r h + q₀ - 1) / q₀
 
-lemma order_iff {h k c t r : ℕ} :
-    order k c t r h ≤ v ↔
-      (47787*(r:ℤ))+(k*r+3*t:ℤ)*h ≤ v ∧
-      (47787*(r+(t/c:ℕ):ℤ)) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h ≤ v := by
-  have h₁ : 47787*(r:ℤ)+(k*r+3*t:ℤ)*h = (tax k h:ℤ)*r+3*h*t := by
+lemma order_eq {k e q₀ t r h : ℕ} (hq : 0 < q₀) :
+    order k e q₀ t r h = raw k e q₀ t r h / q₀ := by
+  unfold order spend raw
+  rw [add_assoc,Nat.mul_add_div hq]
+
+lemma raw_le_iff {h k c q₀ t r : ℕ} {V : ℤ} :
+    (raw k c q₀ t r h : ℤ) ≤ V ↔
+      (47777*(q₀*r:ℕ):ℤ)+((q₀*k*r+3*t:ℕ):ℤ)*h ≤ V ∧
+      (47777*(q₀*(r+(t/c:ℕ)):ℕ):ℤ) + ((q₀*k*r+3*t:ℤ)+((q₀*k:ℤ)-3*c)*(t/c:ℕ))*h ≤ V := by
+  have h₁ : (47777*(q₀*r:ℕ):ℤ)+((q₀*k*r+3*t:ℕ):ℤ)*h = (q₀:ℤ)*(tax k h*r)+3*h*t := by
     unfold tax;push_cast;ring
-  have h₂ : 47787*(r+(t/c:ℕ):ℤ) + ((k*r+3*t:ℤ)+((k:ℤ)-3*c)*(t/c:ℕ))*h =
-      (tax k h:ℤ)*r + 3*h*t + ((tax k h:ℤ)-3*h*c)*(t/c:ℕ) := by
+  have h₂ : (47777*(q₀*(r+(t/c:ℕ)):ℕ):ℤ) + ((q₀*k*r+3*t:ℤ)+((q₀*k:ℤ)-3*c)*(t/c:ℕ))*h =
+      (q₀:ℤ)*(tax k h*r) + 3*h*t + ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) := by
     unfold tax;push_cast;ring
   rw [h₁,h₂]
-  unfold order spend
-  rw [←Nat.cast_le (α:=ℤ)]
-  by_cases ht : 3*h*c ≤ tax k h
-  · have h₃ : 0 ≤ ((tax k h:ℤ)-3*h*c)*(t/c:ℕ) :=
+  unfold raw
+  by_cases ht : 3*h*c ≤ q₀*tax k h
+  · have h₃ : 0 ≤ ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) :=
       mul_nonneg (sub_nonneg.mpr (by exact_mod_cast ht)) (by positivity)
-    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub ht,Nat.cast_ofNat,← add_assoc]
+    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub ht,Nat.cast_ofNat]
     exact ⟨fun hh => ⟨(le_add_of_nonneg_right h₃).trans hh,hh⟩,And.right⟩
   rw [Nat.sub_eq_zero_of_le (by omega)]
-  have h₃ : ((tax k h:ℤ)-3*h*c)*(t/c:ℕ) ≤ 0 :=
+  have h₃ : ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (by exact_mod_cast (le_of_not_ge ht))) (by positivity)
   simp only [zero_mul,add_zero,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
   exact ⟨fun hh => ⟨hh,(add_le_of_nonpos_right h₃).trans hh⟩,And.left⟩
 
-lemma Span.order_le (z : Span lo hi h x₀ x₁ v)
-    (hl : order k c t r lo ≤ x₀) (hu : order k c t r hi ≤ x₁) :
-    order k c t r h ≤ v := by
-  rw [order_iff] at hl hu ⊢
-  exact ⟨z.offset hl.1 hu.1,z.offset hl.2 hu.2⟩
+lemma raw_lt_iff {h k c q₀ t r : ℕ} {V : ℤ} :
+    (raw k c q₀ t r h : ℤ) < V ↔
+      (47777*(q₀*r:ℕ):ℤ)+((q₀*k*r+3*t:ℕ):ℤ)*h < V ∧
+      (47777*(q₀*(r+(t/c:ℕ)):ℕ):ℤ) + ((q₀*k*r+3*t:ℤ)+((q₀*k:ℤ)-3*c)*(t/c:ℕ))*h < V := by
+  have h₁ : (47777*(q₀*r:ℕ):ℤ)+((q₀*k*r+3*t:ℕ):ℤ)*h = (q₀:ℤ)*(tax k h*r)+3*h*t := by
+    unfold tax;push_cast;ring
+  have h₂ : (47777*(q₀*(r+(t/c:ℕ)):ℕ):ℤ) + ((q₀*k*r+3*t:ℤ)+((q₀*k:ℤ)-3*c)*(t/c:ℕ))*h =
+      (q₀:ℤ)*(tax k h*r) + 3*h*t + ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) := by
+    unfold tax;push_cast;ring
+  rw [h₁,h₂]
+  unfold raw
+  by_cases ht : 3*h*c ≤ q₀*tax k h
+  · have h₃ : 0 ≤ ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) :=
+      mul_nonneg (sub_nonneg.mpr (by exact_mod_cast ht)) (by positivity)
+    simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_sub ht,Nat.cast_ofNat]
+    exact ⟨fun hh => ⟨(le_add_of_nonneg_right h₃).trans_lt hh,hh⟩,And.right⟩
+  rw [Nat.sub_eq_zero_of_le (by omega)]
+  have h₃ : ((q₀:ℤ)*tax k h-3*h*c)*(t/c:ℕ) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (by exact_mod_cast (le_of_not_ge ht))) (by positivity)
+  simp only [zero_mul,add_zero,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
+  exact ⟨fun hh => ⟨hh,(add_le_of_nonpos_right h₃).trans_lt hh⟩,And.left⟩
+
+lemma orderCeil_le_iff {k c q₀ t r h v : ℕ} (hq : 0 < q₀) :
+    orderCeil k c q₀ t r h ≤ v ↔ (raw k c q₀ t r h : ℤ) ≤ (q₀ : ℤ) * v := by
+  unfold orderCeil
+  rw [←Nat.lt_succ_iff,Nat.div_lt_iff_lt_mul hq]
+  have : raw k c q₀ t r h + q₀ - 1 < (v + 1) * q₀ ↔ raw k c q₀ t r h ≤ q₀ * v := by
+    have : (v + 1) * q₀ = q₀ * v + q₀ := by ring
+    omega
+  rw [this]
+  exact_mod_cast Iff.rfl
+
+lemma Span.order_le {q₀ : ℕ} (z : Span lo hi h x₀ x₁ v) (hq : 0 < q₀)
+    (hl : orderCeil k c q₀ t r lo ≤ x₀) (hu : orderCeil k c q₀ t r hi ≤ x₁) :
+    order k c q₀ t r h ≤ v := by
+  rw [orderCeil_le_iff hq,raw_le_iff] at hl hu
+  rw [order_eq hq,←Nat.lt_succ_iff,Nat.div_lt_iff_lt_mul hq,mul_comm]
+  have hlt : (raw k c q₀ t r h : ℤ) < (q₀ : ℤ) * (v + 1) :=
+    raw_lt_iff.mpr ⟨z.div_offset hq hl.1 hu.1,z.div_offset hq hl.2 hu.2⟩
+  exact_mod_cast hlt
 
 end Fast
 
@@ -491,12 +556,12 @@ def Price.value (p : Price) (h v : ℕ) := p.fixed+p.step*h-p.units*v
 def buy (D w S A B : ℕ) (ρ σ : ℤ) : Price :=
   let C := card D w
   let z := 3*((A:ℤ)+1)*(B+1)
-  ⟨z*net C (nodes D w S) 262144 S 178856 0 b7000,
+  ⟨z*net C (nodes D w S) 262144 S 178846 0 b7000,
     ((B:ℤ)+1)*ρ + ((A:ℤ)+1)*σ - z*12*C.degree,z*24*C.count⟩
 
 lemma buy_eq :
     (buy D w S A B ρ σ).value h v =
-      Band.ticket (card D w) (nodes D w S) 262144 S 178856 v (b7000+h) h A B ρ σ := by
+      Band.ticket (card D w) (nodes D w S) 262144 S 178846 v (b7000+h) h A B ρ σ := by
   simp only [Price.value,buy,Band.ticket,net]
   push_cast
   ring
@@ -504,7 +569,7 @@ lemma buy_eq :
 lemma Price.budget (hw : w ≤ D) (hs : 2*w ≤ S)
     (ha : Band.Earn D w g A ρ) (hb : Band.Earn D w f B σ)
     (hp : 0 < (buy D w S A B ρ σ).value h v) :
-    Contact.Budget h S 178856 (b7000+h) D w w (w/2) g f A B v := by
+    Contact.Budget h S 178846 (b7000+h) D w w (w/2) g f A B v := by
   rw [buy_eq,←nodes_eq,←card_eq hw] at hp
   exact Band.budget hw hs ha hb hp
 
@@ -582,7 +647,7 @@ lemma Ready.ok (d : Grid) (h : Ready.run d = true) : Ready d := by
 
 def Grid.price (d : Grid) (A B : ℕ) (ρ σ : ℤ) : Price :=
   let z := 3*((A:ℤ)+1)*(B+1)
-  ⟨z*net d.C d.F 262144 d.S 178856 0 b7000,
+  ⟨z*net d.C d.F 262144 d.S 178846 0 b7000,
     ((B:ℤ)+1)*ρ + ((A:ℤ)+1)*σ - z*12*d.C.degree,z*24*d.C.count⟩
 
 def Grid.plain (d : Grid) (A : ℕ) := 36*((A:ℤ)+1)*d.C.degree-3*d.C.loss
@@ -639,10 +704,10 @@ open Rect.Ladder
 open K1 (K)
 open Rect.Ladder.LocalCount
 open Rect.Ladder.Route
-variable {u₀ δ} {M₀ : P1.ModelAt 35503 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178856 M₀ Γ}
+variable {u₀ δ} {M₀ : P1.ModelAt 35523 u₀ δ} {Γ : Finset K} {P : P1.FamilyAt 178846 M₀ Γ}
   {π : Grid}
 
-structure Interval (M₀ : P1.ModelAt 35503 u₀ δ) (lo hi : ℕ) : Prop where
+structure Interval (M₀ : P1.ModelAt 35523 u₀ δ) (lo hi : ℕ) : Prop where
   low : 216 ≤ M₀.overhead
   high : M₀.overhead ≤ 3809
   base : lo ≤ M₀.overhead.toNat
@@ -658,7 +723,7 @@ structure Seed where
   upper : ℕ
 
 def Seed.depth (d : Seed) (k h : ℕ) :=
-  d.grid.S*178856+(k+1)*h*(d.grid.D+d.grid.w)
+  d.grid.S*178846+(k+1)*h*(d.grid.D+d.grid.w)
 
 def Seed.offer (d : Seed) (k : ℕ) :=
   d.grid.price d.a (k*d.a) (d.grid.plain d.a) ((k:ℤ)*d.grid.plain d.a)
@@ -667,8 +732,8 @@ def Seed.offer (d : Seed) (k : ℕ) :=
 structure Safe (d : Seed) (lo hi k : ℕ) : Prop where
   vl : d.lower < p7000
   vh : d.upper < p7000
-  bl : d.lower < d.grid.S*178856
-  bh : d.upper < d.grid.S*178856
+  bl : d.lower < d.grid.S*178846
+  bh : d.upper < d.grid.S*178846
   xl : d.depth k lo ≤ d.lower+p7000
   xh : d.depth k hi ≤ d.upper+p7000
   pl : 0 < (d.offer k).value lo d.lower
@@ -677,8 +742,8 @@ structure Safe (d : Seed) (lo hi k : ℕ) : Prop where
 def Safe.run (d : Seed) (lo hi k : ℕ) : Bool :=
   (((decide (d.lower < p7000) &&
     decide (d.upper < p7000)) &&
-    (decide (d.lower < d.grid.S*178856) &&
-    decide (d.upper < d.grid.S*178856))) &&
+    (decide (d.lower < d.grid.S*178846) &&
+    decide (d.upper < d.grid.S*178846))) &&
     ((decide (d.depth k lo ≤ d.lower+p7000) &&
     decide (d.depth k hi ≤ d.upper+p7000)) &&
     (decide (0 < (d.offer k).value lo d.lower) &&
@@ -691,8 +756,8 @@ lemma Safe.ok (d : Seed) (lo hi k : ℕ) (h : Safe.run d lo hi k = true) : Safe 
 
 variable {d : Seed}
 
-structure Stash (M₀ : P1.ModelAt 35503 u₀ δ) {Γ : Finset K}
-    (P : P1.FamilyAt 178856 M₀ Γ) (d : Seed) (lo hi k : ℕ) where
+structure Stash (M₀ : P1.ModelAt 35523 u₀ δ) {Γ : Finset K}
+    (P : P1.FamilyAt 178846 M₀ Γ) (d : Seed) (lo hi k : ℕ) where
   v : ℕ
   tiny : v < p7000
   span : Span lo hi M₀.overhead.toNat d.lower d.upper v
@@ -701,7 +766,7 @@ structure Stash (M₀ : P1.ModelAt 35503 u₀ δ) {Γ : Finset K}
 lemma Safe.width (hd : Safe d lo hi k) (hz : Span lo hi h d.lower d.upper v) :
     d.depth k h - v ≤ p7000 := by
   have key (i j : ℕ) : d.depth k i ≤ j+p7000 ↔
-      (↑d.grid.S:ℤ)*178856-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
+      (↑d.grid.S:ℤ)*178846-p7000+((k+1:ℤ)*(d.grid.D+d.grid.w:ℤ))*i ≤ j := by
     unfold Seed.depth
     zify
     constructor <;> intro le <;> linarith

@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 # Four-Cap Mode-1 Two-Donor Decoupled Cascade (`CascadePair7014.lean`)
 
 Upgrades the two-donor decoupled cascade pair theorem `(26.C)` to KoalaBear `70.59` bits
-(`T = 178856`, `H = 35503`, `216 ≤ M.overhead ≤ 4431`), using:
+(`T = 178846`, `H = 35523`, `216 ≤ M.overhead ≤ 4431`), using:
 
 1. Four-cap intersection combinatorics (`Koala7014.Bezout4Cap`: `Cap4`, `Class4`, `Chamber4`,
    `env4`, `M4`, `I4`, `mixedDeg4`, `curveDeg4`, `deg4Cap`, `HasCap4`) and 5-coordinate axis
@@ -1438,28 +1438,28 @@ lemma Cstat_mono_mid {kM k : ℕ} (hkM_lo : 131071 ≤ kM) (hkM_hi : kM ≤ 1355
   have hC_eq : Cstat kM = 4 * kM := by
     unfold Cstat
     refine max_eq_left ?_
-    have hT : T7000 = 178856 := rfl
-    have hdiff : n7000 - T7000 = 83288 := by decide
+    have hT : T7000 = 178846 := rfl
+    have hdiff : n7000 - T7000 = 83298 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : (2 * kM * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 4 * kM - 2 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : (4 * kM - 2) * 43354 ≤ (4 * kM - 2) * (T7000 - kM) :=
+      have hmul : (4 * kM - 2) * 43344 ≤ (4 * kM - 2) * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 43354 := by
+      have hbound : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * 43344 := by
         rw [hdiff]
-        have h1 : 2 * kM * 83288 + 86708 ≤ 4 * kM * 43354 := by
-          have hA : 2 * kM * 83288 = 166576 * kM := by ring
-          have hB : 4 * kM * 43354 = 173416 * kM := by ring
+        have h1 : 2 * kM * 83298 + 86688 ≤ 4 * kM * 43344 := by
+          have hA : 2 * kM * 83298 = 166596 * kM := by ring
+          have hB : 4 * kM * 43344 = 173376 * kM := by ring
           rw [hA, hB]
-          have hC : 86708 ≤ 6840 * kM :=
-            le_trans (by decide : 86708 ≤ 6840 * 131071) (Nat.mul_le_mul_left 6840 hkM_lo)
-          calc 166576 * kM + 86708 ≤ 166576 * kM + 6840 * kM := Nat.add_le_add_left hC _
-            _ = 173416 * kM := by ring
-        have h2 : (4 * kM - 2) * 43354 + 86708 = 4 * kM * 43354 := by
-          calc (4 * kM - 2) * 43354 + 86708
-              = (4 * kM - 2) * 43354 + 2 * 43354 := rfl
-            _ = (4 * kM - 2 + 2) * 43354 := (Nat.add_mul _ _ _).symm
-            _ = 4 * kM * 43354 := by rw [Nat.sub_add_cancel (by omega)]
+          have hC : 86688 ≤ 6780 * kM :=
+            le_trans (by decide : 86688 ≤ 6780 * 131071) (Nat.mul_le_mul_left 6780 hkM_lo)
+          calc 166596 * kM + 86688 ≤ 166596 * kM + 6780 * kM := Nat.add_le_add_left hC _
+            _ = 173376 * kM := by ring
+        have h2 : (4 * kM - 2) * 43344 + 86688 = 4 * kM * 43344 := by
+          calc (4 * kM - 2) * 43344 + 86688
+              = (4 * kM - 2) * 43344 + 2 * 43344 := rfl
+            _ = (4 * kM - 2 + 2) * 43344 := (Nat.add_mul _ _ _).symm
+            _ = 4 * kM * 43344 := by rw [Nat.sub_add_cancel (by omega)]
         exact Nat.le_of_add_le_add_right (h1.trans_eq h2.symm)
       have hle : 2 * kM * (n7000 - T7000) ≤ (4 * kM - 2) * (T7000 - kM) := hbound.trans hmul
       have hsub : 2 * kM * (n7000 - T7000) + (T7000 - kM) - 1 =
@@ -1473,16 +1473,16 @@ lemma cpConst_mono_mid {kM k : ℕ} (hkM_hi : kM ≤ 135502) :
   have hcp_eq : cpConst kM = 587255 := by
     unfold cpConst
     refine max_eq_left (max_le (by omega) ?_)
-    have hT : T7000 = 178856 := rfl
-    have hdiff : n7000 - T7000 = 83288 := by decide
+    have hT : T7000 = 178846 := rfl
+    have hdiff : n7000 - T7000 = 83298 := by decide
     have hd : 0 < T7000 - kM := by rw [hT]; omega
     have hdiv : ((2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1) / (T7000 - kM) ≤ 587243 := by
       rw [Nat.div_le_iff_le_mul_add_pred hd]
-      have hmul : 587243 * 43354 ≤ 587243 * (T7000 - kM) :=
+      have hmul : 587243 * 43344 ≤ 587243 * (T7000 - kM) :=
         Nat.mul_le_mul_left _ (by rw [hT]; omega)
-      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 43354 := by
+      have hbound : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * 43344 := by
         rw [hdiff]
-        exact (Nat.mul_le_mul_right 83288 (show 2 * kM + 8 ≤ 2 * 135502 + 8 by omega)).trans (by decide)
+        exact (Nat.mul_le_mul_right 83298 (show 2 * kM + 8 ≤ 2 * 135502 + 8 by omega)).trans (by decide)
       have hle : (2 * kM + 8) * (n7000 - T7000) ≤ 587243 * (T7000 - kM) := hbound.trans hmul
       have hsub : (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM) - 1 =
           (2 * kM + 8) * (n7000 - T7000) + (T7000 - kM - 1) := by omega

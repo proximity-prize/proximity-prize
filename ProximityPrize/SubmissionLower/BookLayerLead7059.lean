@@ -46,8 +46,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -142,8 +142,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -267,8 +267,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -369,8 +369,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -455,8 +455,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -494,7 +494,7 @@ theorem Test.loss (h : Test M F D w A T G₀ G₂ r u₁)
   obtain ⟨s,n,b,f,hs,hn',hr,hb,hf,hu⟩ := h.path
   obtain ⟨α⟩ := factors_exist hn
   have hz := hasCap4_zCoeff hq.cap i
-  have hr' : s n ≤ v+47787 := by omega
+  have hr' : s n ≤ v+47777 := by omega
   have hd := pile_dvd α he hn hz hs hn' hr' hq i
   refine ⟨_,pile_live α,exact_le hn hz hd,?_,
     fun q hq j => pile_dvd α he hn hz hs hn' hr' hq j⟩
@@ -516,13 +516,13 @@ lemma Test.mono (h : Test M F D w A T G₀ G₂ r u₁)
   exact ⟨s,n,b,f,hs,hn,by omega,hb,hf,hu.trans hu'⟩
 
 lemma Test.trivial : Test M F D w A T G₀ G₂ r 0 :=
-  ⟨fun i => i*47787,0,fun _ => 0,fun _ => 0,fun _ => by dsimp;omega,
+  ⟨fun i => i*47777,0,fun _ => 0,fun _ => 0,fun _ => by dsimp;omega,
     Nat.zero_le _,by simp,by simp,⟨rfl,rfl,by simp⟩,le_rfl⟩
 
 lemma Test.single (h : Force M F D w A T r u₁) (h₂ : 0 ≤ u₂)
     (hx : price G₀ G₂ u₂ ≤ u₁) :
     Test M F D w A T G₀ G₂ r u₂ := by
-  refine ⟨fun i => r+i*47787,1,fun i => (i:ℚ)*u₁,fun i => (i:ℚ)*u₂,fun _ => by dsimp;omega,
+  refine ⟨fun i => r+i*47777,1,fun i => (i:ℚ)*u₁,fun i => (i:ℚ)*u₂,fun _ => by dsimp;omega,
     by decide,by simp,?_,⟨by simp,by simp,?_⟩,by simp⟩
   · intro i hi
     have : i = 0 := by omega
@@ -579,8 +579,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -611,16 +611,16 @@ variable {a₁ b₁ f₁ : ℕ → ℚ} {u₁ u₂ : ℚ} {N : ℕ}
 open Module
 variable {U : Submodule L Source2}
 
-abbrev shelf (M : P1.ModelAt 35503 u del) (U : Submodule L Source2)
+abbrev shelf (M : P1.ModelAt 35523 u del) (U : Submodule L Source2)
     (D w A W v : ℕ) := pool U D w A (b7000+M.overhead.toNat) W v
 
-structure Limit (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
+structure Limit (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
     (D w A W : ℕ) (T G₀ G₂ : ℚ) (U : Submodule L Source2) : Prop where
   tariff : Tariff (Slim.box D w) T G₀ G₂
   low : D < p7000
   narrow : W ≤ p7000
   pay : ∀ r, ∀ P ∈ shelf M U D w A W r, P ≠ 0 →
-      ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47787 (3*M.overhead.toNat) r (entry P)
+      ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47777 (3*M.overhead.toNat) r (entry P)
 
 lemma Limit.tally (h : Limit M F D w A W T G₀ G₂ U)
     (ht : Test M F D w A T G₀ G₂ r u₁)
@@ -708,8 +708,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -741,7 +741,7 @@ open Module
 variable {U : Submodule L Source2}
 
 
-def rank (M : P1.ModelAt 35503 u del) (U : Submodule L Source2)
+def rank (M : P1.ModelAt 35523 u del) (U : Submodule L Source2)
     (D w A W v : ℕ) : ℚ :=
   24 * (finrank L ↥(shelf M U D w A W v) : ℚ)
 
@@ -825,8 +825,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35503 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178856 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -879,7 +879,7 @@ lemma Limit.close (h : Limit M F D w A W T G₀ G₂ U)
     pool_gone (by have : b7000 = 131071 := rfl;omega) (by omega)
   simpa [rank_zero hv] using he
 
-def SumOK (M : P1.ModelAt 35503 u del) {Γ : Finset K} (F : P1.FamilyAt 178856 M Γ)
+def SumOK (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
     (D w A : ℕ) (T G₀ G₂ : ℚ) (r : ℕ) (y : ℚ) : Prop :=
   ∀ {W U}, Limit M F D w A W T G₀ G₂ U →
     rank M U D w A W r ≤ ((A:ℚ)+1) * power (Slim.box D w) * y
