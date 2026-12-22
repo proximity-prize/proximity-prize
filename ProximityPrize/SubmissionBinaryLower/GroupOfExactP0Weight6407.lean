@@ -1,6 +1,259 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleLabels6407
+import ProximityPrize.SubmissionBinaryLower.GradedShearResultant6407
+
 set_option Elab.async false
 section
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
+open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
+open scoped Classical BigOperators
+set_option maxHeartbeats 1700000
+local notation (priority := high) "X" => Polynomial.X
+local notation "PP" R => Polynomial (Polynomial R)
+section General
+variable {R F:Type*} [CommRing R] [IsDomain R]
+ [Field F] [CharP F 2] [Algebra R F] [IsFractionRing R F]
+private noncomputable abbrev loc:R→+*F:=algebraMap R F
+theorem factor_cap (r:F) (P:PP R) (lin:P.natDegree=1)
+  (f0:(P.coeff 0).natDegree≤5) (f1:(P.coeff 1).natDegree=4)
+  (cancel:loc ((P.coeff 0).coeff 5)+r*loc ((P.coeff 1).coeff 4)=0):
+  (changedOrdinate r P).natDegree=4:=by
+ have inject:=IsFractionRing.injective R F
+ let Q:=shift r (baseChange (F:=F) P)
+ have eqQ:Q=C ((P.coeff 0).map loc+C r*X*(P.coeff 1).map loc)+
+   C ((P.coeff 1).map loc)*X:=by
+  have shape:baseChange (F:=F) P=C ((P.coeff 0).map loc)+C ((P.coeff 1).map loc)*X:=by
+   have sl:(baseChange (F:=F) P).natDegree=1:=(baseChange_slope (F:=F) P).trans lin
+   apply Polynomial.ext
+   intro k
+   rcases k with _|(_|k)
+   ·rw[baseCoeff]
+    simp[coeff_mul_X]
+   ·rw[baseCoeff]
+    simp[coeff_mul_X]
+   ·rw[coeff_eq_zero_of_natDegree_lt (by omega:(baseChange (F:=F) P).natDegree< k+2)]
+    simp[coeff_mul_X]
+  change taylor (C r*X) (baseChange (F:=F) P)=_
+  rw[shape]
+  simp[taylor_mul,mul_add,C_mul,add_comm,add_left_comm]<;>ring
+ have q0:Q.coeff 0=(P.coeff 0).map loc+C r*X*(P.coeff 1).map loc:=by
+  rw[eqQ]
+  simp[coeff_mul_X]
+ have q1:Q.coeff 1=(P.coeff 1).map loc:=by
+  rw[eqQ]
+  simp[coeff_mul_X]
+ have sl:Q.natDegree=1:=by
+  change (taylor (C r*X) (baseChange (F:=F) P)).natDegree=1
+  rw[natDegree_taylor,baseChange_slope,lin]
+ have eq1:(Q.coeff 1).natDegree=4:=by
+  rw[q1,natDegree_map_eq_of_injective inject,f1]
+ have h0:(Q.coeff 0).natDegree≤4:=by
+  rw[q0]
+  have bd:((P.coeff 0).map loc+C r*X*(P.coeff 1).map loc).natDegree≤5:=by
+   apply (natDegree_add_le _ _).trans
+   apply max_le (natDegree_map_le.trans f0)
+   rw[mul_assoc]
+   apply (natDegree_C_mul_le _ _).trans
+   exact natDegree_mul_le.trans (Nat.add_le_add natDegree_X_le (natDegree_map_le.trans f1.le))
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro j jh
+  by_cases e:j=5
+  ·subst j
+   rw[coeff_add,coeff_map,mul_assoc,coeff_C_mul,show (5:ℕ)=4+1 by decide,coeff_X_mul,coeff_map]
+   exact cancel
+  ·exact coeff_eq_zero_of_natDegree_lt (bd.trans_lt (by omega))
+ apply Nat.le_antisymm
+ ·apply (changedOrdinate_cap r P 4).mpr
+  intro k
+  change (Q.coeff k).natDegree≤4
+  rcases k with _|(_|k)
+  ·exact h0
+  ·exact eq1.le
+  ·rw[coeff_eq_zero_of_natDegree_lt (by omega),natDegree_zero]
+   decide
+ ·have le:=(changedOrdinate_cap r P _).mp le_rfl 1
+  change (Q.coeff 1).natDegree≤_ at le
+  simpa only [eq1] using le
+end General
+section Native
+variable {K:Type*} [Field K] [CharP K 2]
+theorem contact_coefficients (F:ContactPoly (Polynomial K)) (linear:F.natDegree≤1)
+  (inv:contactDeriv F=0):
+  (F.coeff 1).derivative=0∧(F.coeff 0).derivative=dXPoly (F.coeff 1):=by
+ have one:=congrArg (fun f:ContactPoly (Polynomial K)=> f.coeff 1) inv
+ have two:=congrArg (fun f:ContactPoly (Polynomial K)=> f.coeff 2) inv
+ rw[coeff_contactDeriv,coeff_zero,coeff_eq_zero_of_natDegree_lt (by omega:F.natDegree<2)] at two
+ have hz:(F.coeff 1).derivative=0:=by
+  simpa [B6401ContactKerD.dXBi] using two
+ refine ⟨hz,?_⟩
+ rw[coeff_contactDeriv,coeff_zero] at one
+ have same:dXBi (F.coeff 1)=dXPoly (F.coeff 1):=by
+  ext j
+  rw[coeff_dXBi,coeff_dXPoly]
+ simp only[one_ne_zero,if_false,Nat.sub_self,same] at one
+ have neg_two (p:BiPoly (Polynomial K)): -p=p:=by
+  apply neg_eq_iff_add_eq_zero.mpr
+  rw[←two_mul]
+  have hz:(2:BiPoly (Polynomial K))=0:=CharP.cast_eq_zero (BiPoly (Polynomial K)) 2
+  rw[hz,zero_mul]
+ calc
+  (F.coeff 0).derivative = -dXPoly (F.coeff 1):=by linear_combination one
+  _=dXPoly (F.coeff 1):=neg_two _
+theorem contact_leading (P:ContactPoly (Polynomial K)) (sl:P.natDegree≤1)
+  (inv:contactDeriv P=0):(P.coeff 0).coeff 5=((P.coeff 1).coeff 4).derivative:=by
+ have e:=congrArg (fun p:BiPoly (Polynomial K)=> p.coeff 4) (contact_coefficients P sl inv).2
+ rw[coeff_derivative,coeff_dXPoly] at e
+ have five:(5:(Polynomial K)[X])=1:=by
+  have z:(2:(Polynomial K)[X])=0:=CharTwo.two_eq_zero
+  linear_combination 2*z
+ norm_num at e
+ rw[five,mul_one] at e
+ exact e
+end Native
+end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
+end
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
+open Polynomial B6401ContactKerD B6401QuotInterp B6402MixedDegree
+open scoped Classical
+set_option maxHeartbeats 1600000
+local notation "R" K => Polynomial (Polynomial K)
+local notation "CP" K => ContactPoly (Polynomial K)
+variable {K:Type*} [Field K] [CharP K 2]
+noncomputable def shearRatio (d:R K):FractionRing (R K):=
+ algebraMap (R K) (FractionRing (R K)) d.derivative /
+ algebraMap (R K) (FractionRing (R K)) d
+def IsReduced (a d:R K):Prop:=
+ d≠0∧(line d d.derivative).IsPrimitive ∧
+  ∃ g:R K,g≠0∧a=g*d∧a.derivative=g*d.derivative
+theorem factor_shear_of_reduction (P:CP K) (q w:ℕ)
+  (sl:P.natDegree=1) (inv:contactDeriv P=0)
+  (f0:(P.coeff 0).natDegree≤5) (f1:(P.coeff 1).natDegree=4)
+  (d:R K) (reduced:IsReduced ((P.coeff 1).coeff 4) d):
+  (changedOrdinate (shearRatio d) P).natDegree=4 ∧
+   d.natDegree+4*w+(w-1)≤ wdeg w P∧seedDegree d+5*q≤ mixed q P:=by
+ let a:=(P.coeff 1).coeff 4
+ have an:a≠0:=by
+  change (P.coeff 1).coeff 4≠0
+  rw[←f1,coeff_natDegree]
+  apply leadingCoeff_ne_zero.mpr
+  intro z
+  rw[z,natDegree_zero] at f1
+  contradiction
+ obtain ⟨dn,_,g,gn,ad,ae⟩:=reduced
+ change a=g*d at ad
+ change a.derivative=g*d.derivative at ae
+ refine ⟨?_,?_,?_⟩
+ ·let i:=algebraMap (R K) (FractionRing (R K))
+  have di:i d≠0:=fun h=> dn ((IsFractionRing.injective _ _) (h.trans (map_zero _).symm))
+  have c:i a.derivative=(shearRatio d)*i a:=by
+   change i a.derivative=(i d.derivative/i d)*i a
+   rw[ae,ad,map_mul,map_mul]
+   field_simp[di]
+  apply factor_cap _ _ sl f0 f1
+  rw[contact_leading P sl.le inv]
+  change i a.derivative+shearRatio d*i a=0
+  rw[←c]
+  exact CharTwo.add_self_eq_zero _
+ ·have z:a.coeff a.natDegree≠0:=by rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr an
+  have wt:=(wdeg_le_iff w _ P).mp le_rfl 1 4 a.natDegree z
+  have da:d.natDegree≤ a.natDegree:=natDegree_le_of_dvd ⟨g,ad.trans (mul_comm _ _)⟩ an
+  omega
+ ·have low:5*q≤ mixed q P:=quartic_lower q P f1
+  have bd:seedDegree a≤ mixed q P-5*q:=by
+   apply (seedDegree_le _ _).mpr
+   intro i
+   by_cases e:a.coeff i=0
+   ·simp[e]
+   ·have v:=(mixed_le_iff q _ P).mp le_rfl 1 4 i e
+    change (a.coeff i).natDegree+q*(4+1)≤ mixed q P at v
+    omega
+  rw[ad,seedDegree_mul gn dn] at bd
+  omega
+end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
+end
+namespace ProximityPrize.SubmissionBinaryLower.B6407UniformEscape
+open Polynomial B6401Params B6407Table4Common
+open B6401KerDOrders
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped BigOperators
+set_option maxHeartbeats 600000
+set_option maxRecDepth 2500
+local notation (priority := high) "X" => Polynomial.X
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+end ProximityPrize.SubmissionBinaryLower.B6407UniformEscape
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params
+open B6401ContactKerD B6401ResLineOrd B6401KerDOrders B6401QuotInterp B6402PrimarySystem B6402HardFactor
+open B6407GradedShear
+open B6407HybridP64 (A linePow)
+open P64LineOrder
+open scoped Classical BigOperators
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 5500
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "R" => Polynomial K
+local notation (priority := high) "X" => Polynomial.X
+def ZeroMiddle {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop:=
+ (f.F.coeff 1).coeff 2=0
+end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
+end
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params
+open B6401ContactKerD B6401ResLineOrd B6401KerDOrders B6401QuotInterp B6402PrimarySystem B6402HardFactor
+open B6407Table4Common B6407Table4Common.KerD45Data
+open B6401PointSurplus (evalZContact_sum_kerD twOrdGE_evalZLocal_sum)
+open B6401ListAndMCA (evalZBiPoly)
+open B6407HybridP64 (A linePow eval_linePow)
+open scoped Classical BigOperators
+set_option maxHeartbeats 2100000
+set_option maxRecDepth 5500
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation (priority := high) "X" => Polynomial.X
+noncomputable def retained_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
+  (lo:5242874≤ f.WF) (hi:f.WF≤5872020)
+  (z:K) (P:K[X]) (Az:Finset I)
+  (deg:P.natDegree≤ wY) (many:A≤ Az.card)
+  (fit: ∀ i∈Az,P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+  (van:evalContact (evalZContact f.F z) P=0)
+  (quart:(evalZBiPoly (f.F.coeff 1) z).natDegree=4)
+  (res:resultant (evalZBiPoly (f.F.coeff 0) z) (evalZBiPoly (f.F.coeff 1) z) 5 4≠0):
+  {D:KerD45Data // D.W_F=f.WF∧D.k=f.k∧D.f1=evalZBiPoly (f.F.coeff 1) z∧D.P=P∧D.Az=Az}:=by
+ let fc (e:KerDIdx wY f.WF 1):=(f.fc e).eval z
+ have eq:evalZContact f.F z=∑ e,cC (fc e)*kerDBasisPoly e.1:=by
+  rw[f.eq,evalZContact_sum_kerD]
+ have coeff (j:ℕ):(∑ e,cC (fc e)*kerDBasisPoly e.1).coeff j=evalZBiPoly (f.F.coeff j) z:=by
+  rw[←eq]
+  simp only[evalZContact,evalZBiPoly,coeff_map,Polynomial.coe_mapRingHom]
+ let D:KerD45Data:={
+  W_F:=f.WF
+  hWF_lo:=by have hw:wY=1048575:=rfl;omega
+  hWF_hi:=by have hw:wY=1048575:=rfl;omega
+  f_coord:=fc
+  y:=fun i=> u₀ i+z^q*u₁ i
+  k:=f.k
+  hvan:=fun i=> by
+   have h:=twOrdGE_evalZLocal_sum (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc z (f.ord i)
+   simpa only [eval_linePow] using h
+  P:=P
+  hPdeg:=deg
+  Az:=Az
+  hAz_card:=many
+  hagree:=fit
+  hFvan:=by rw[←eq];exact van
+  hf1_deg:=by rw[coeff];exact quart
+  hRes_ne:=by rw[coeff 0,coeff 1];exact res }
+ refine ⟨D,rfl,rfl,?_,rfl,rfl⟩
+ unfold KerD45Data.f1 KerD45Data.F
+ exact coeff 1
+end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
+end
 namespace ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params
@@ -35,12 +288,12 @@ private lemma isCoprime_of_forall_dvd_isUnit_poly {L:Type*} [Field L] [Decidable
  have hu:=h (EuclideanDomain.gcd a b) (EuclideanDomain.gcd_dvd_left a b) (EuclideanDomain.gcd_dvd_right a b)
  obtain ⟨u,hu'⟩:=hu
  have hbez:=EuclideanDomain.gcd_eq_gcd_ab a b
- rw [← hu'] at hbez
+ rw[← hu'] at hbez
  refine ⟨EuclideanDomain.gcdA a b*(u⁻¹:L[X]ˣ),EuclideanDomain.gcdB a b*(u⁻¹:L[X]ˣ), ?_⟩
  calc
   EuclideanDomain.gcdA a b * ↑u⁻¹*a+EuclideanDomain.gcdB a b * ↑u⁻¹*b
    = (a*EuclideanDomain.gcdA a b+b*EuclideanDomain.gcdB a b) * ↑u⁻¹:=by ring
-  _=↑u * ↑u⁻¹:=by rw [← hbez]
+  _=↑u * ↑u⁻¹:=by rw[← hbez]
   _=1:=Units.mul_inv u
 theorem zero_first_impossible (D:KerD45Data)
   (load:2*D.W_F-6*wY+2 < ∑ i∈D.Az,2*D.k i)
@@ -54,21 +307,20 @@ theorem zero_first_impossible (D:KerD45Data)
    have h:=hsyz j
    have hadd:=congrArg (·+b*D.Bj j) h
    have hc:=CharTwo.add_self_eq_zero (b*D.Bj j)
-   linear_combination hadd - hc
+   linear_combination hadd-hc
   by_cases hb0:b=0
   ·subst hb0
    have hc0:c≠0:=hne.resolve_right (by simp)
-   rw [zero_mul] at heq
+   rw[zero_mul] at heq
    have hC0:D.Cj j=0:=(mul_eq_zero.mp heq).resolve_left hc0
-   -- c is a unit since gcd(c, 0) = 1!
    have hc_u:IsUnit c:=hcop c dvd_rfl (dvd_zero c)
    obtain ⟨u,rfl⟩:=hc_u
-   exact ⟨(u⁻¹:K[X]ˣ)*D.Bj j,by rw [hC0,zero_mul],by rw [← mul_assoc,Units.mul_inv,one_mul]⟩
+   exact ⟨(u⁻¹:K[X]ˣ)*D.Bj j,by rw[hC0,zero_mul],by rw[← mul_assoc,Units.mul_inv,one_mul]⟩
   ·have hb_dvd:b∣D.Cj j:=hcb_cop.symm.dvd_of_dvd_mul_left ⟨D.Bj j,heq⟩
    rcases hb_dvd with ⟨aux,hK⟩
    refine ⟨aux,hK, ?_⟩
    apply mul_left_cancel₀ hb0
-   rw [← heq,hK];ring
+   rw[← heq,hK];ring
  let Kj:Fin 3→K[X]:=fun j=> Classical.choose (hK j)
  have hKj: ∀ j:Fin 3,D.Cj j=b*Kj j∧D.Bj j=c*Kj j:=fun j=> Classical.choose_spec (hK j)
  let R:K[X]:=b.comp (X^2)+X*c.comp (X^2)
@@ -77,49 +329,49 @@ theorem zero_first_impossible (D:KerD45Data)
   exact hne.elim (fun h=> h rfl) (fun h=> h rfl)
  have hgj_eq: ∀ j:Fin 3,D.gj j=R*(Kj j).comp (X^2):=by
   intro j;unfold gj R
-  rw [(hKj j).1,(hKj j).2,mul_comp,mul_comp];ring
- have hR_deg:R.natDegree≤D.W_F+1 - 5*wY:=by
+  rw[(hKj j).1,(hKj j).2,mul_comp,mul_comp];ring
+ have hR_deg:R.natDegree≤D.W_F+1-5*wY:=by
   have hg2:D.gj 2=R*(Kj 2).comp (X^2):=hgj_eq 2
   have hK2_ne:(Kj 2).comp (X^2)≠0:=by
-   intro h0;rw [h0,mul_zero] at hg2;exact D.g2_ne_zero hg2
+   intro h0;rw[h0,mul_zero] at hg2;exact D.g2_ne_zero hg2
   have hle:R.natDegree≤(D.gj 2).natDegree:=by
-   rw [hg2,natDegree_mul hR_ne hK2_ne];omega
+   rw[hg2,natDegree_mul hR_ne hK2_ne];omega
   exact hle.trans (D.natDegree_gj_le 2)
  let S:K[X]:= ∑ j:Fin 3,sqrtPoly (Kj j)*D.P^j.val
  have hRS_sq:R*D.f1.eval D.P=(R*S)^2:=by
   have hf1_eq:D.f1.eval D.P=R*S^2:=by
    have hev_sum:D.f1.eval D.P = ∑ j:Fin 3,(C (D.gj j)*X^(2*j.val)).eval D.P:=by
-    rw [D.f1_eq_sum];exact map_sum (Polynomial.evalRingHom D.P) _ _
-   rw [hev_sum]
+    rw[D.f1_eq_sum];exact map_sum (Polynomial.evalRingHom D.P) _ _
+   rw[hev_sum]
    have hS2:S^2 = ∑ j:Fin 3,(Kj j).comp (X^2)*D.P^(2*j.val):=by
-    dsimp only [S]
+    dsimp only[S]
     have h2p:(2:K[X])=0:=CharTwo.two_eq_zero
     have hfr: ∀ (f:Fin 3→K[X]),(∑ j:Fin 3,f j)^2 = ∑ j:Fin 3,f j^2:=fun f=> by
-     rw [Fin.sum_univ_three,Fin.sum_univ_three]
+     rw[Fin.sum_univ_three,Fin.sum_univ_three]
      calc
       (f 0+f 1+f 2)^2
        = f 0^2+f 1^2+f 2^2+2*(f 0*f 1+f 0*f 2+f 1*f 2):=by ring
-      _=f 0^2+f 1^2+f 2^2:=by rw [h2p];ring
-    rw [hfr];apply Finset.sum_congr rfl;intro j _
-    rw [mul_pow,sqrtPoly_sq,← pow_mul,mul_comm j.val 2]
-   rw [hS2,Finset.mul_sum];apply Finset.sum_congr rfl;intro j _
-   rw [eval_mul,eval_C,eval_pow,eval_X,hgj_eq j];ring
-  rw [hf1_eq];ring
- have hRS_ne:(R*S)^2≠0:=by rw [← hRS_sq];exact mul_ne_zero hR_ne D.f1_eval_P_ne_zero
- have hRS_deg:((R*S)^2).natDegree≤2*D.W_F - 6*wY+2:=by
-  rw [← hRS_sq,natDegree_mul hR_ne D.f1_eval_P_ne_zero]
+      _=f 0^2+f 1^2+f 2^2:=by rw[h2p];ring
+    rw[hfr];apply Finset.sum_congr rfl;intro j _
+    rw[mul_pow,sqrtPoly_sq,← pow_mul,mul_comm j.val 2]
+   rw[hS2,Finset.mul_sum];apply Finset.sum_congr rfl;intro j _
+   rw[eval_mul,eval_C,eval_pow,eval_X,hgj_eq j];ring
+  rw[hf1_eq];ring
+ have hRS_ne:(R*S)^2≠0:=by rw[← hRS_sq];exact mul_ne_zero hR_ne D.f1_eval_P_ne_zero
+ have hRS_deg:((R*S)^2).natDegree≤2*D.W_F-6*wY+2:=by
+  rw[← hRS_sq,natDegree_mul hR_ne D.f1_eval_P_ne_zero]
   have h1:=hR_deg;have h2:=D.natDegree_f1_eval_P_le;have h5:=D.hWF_lo
   omega
  have hdvd: ∀ i∈D.Az,(X-C (BinaryIRSProfile.domain i))^(2*D.k i)∣(R*S)^2:=by
   intro i hi
   set x:=BinaryIRSProfile.domain i
   have hd1:(X-C x)^(2*D.k i-1)∣(R*S)^2:=by
-   rw [←hRS_sq]
+   rw[←hRS_sq]
    exact dvd_mul_of_dvd_right (D.pow_dvd_f1_eval_P i hi) R
   have o:=(le_rootMultiplicity_iff hRS_ne).mpr hd1
-  have nr:R*S≠0:=fun h=> hRS_ne (by simp [h])
+  have nr:R*S≠0:=fun h=> hRS_ne (by simp[h])
   have even:((R*S)^2).rootMultiplicity x=2*(R*S).rootMultiplicity x:=by
-   rw [sq,rootMultiplicity_mul (mul_ne_zero nr nr)]
+   rw[sq,rootMultiplicity_mul (mul_ne_zero nr nr)]
    omega
   exact (le_rootMultiplicity_iff hRS_ne).mp (by omega)
  have h:=sum_ord_le_natDegree_of_dvd D.Az BinaryIRSProfile.domain BinaryIRSProfile.domain.injective
@@ -134,8 +386,6 @@ theorem det_excess (D:KerD45Data)
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil
-end
-section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -194,14 +444,14 @@ theorem seed_line_shift {L:Type*} [Field L]
   intro Q
   change (Q.comp ((X:Polynomial (Polynomial L))+C (C x))).map e=
    (Q.map e).comp (C x+X)
-  simp [Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,e,add_comm]
+  simp[Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,e,add_comm]
  change ((P.comp (X+C (C y))).map (compRingHom (X+C (C x)))).map f=
   ((P.map f).map (compRingHom (C x+X))).comp (C (C (y.eval z))+X)
- rw [Polynomial.map_map,hx,←Polynomial.map_map]
- simp only [Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,
+ rw[Polynomial.map_map,hx,←Polynomial.map_map]
+ simp only[Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,
   Polynomial.coe_mapRingHom,e,Polynomial.coe_evalRingHom,eval_C]
- rw [add_comm (X:BiPoly L)]
- simp [f,e,coe_compRingHom,C_comp]
+ rw[add_comm (X:BiPoly L)]
+ simp[f,e,coe_compRingHom,C_comp]
 open B6402HardFactor
 open B6407HybridP64 (linePow eval_linePow)
 end ProximityPrize.SubmissionBinaryLower.B6407OffPlaneTangent
@@ -227,8 +477,6 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 end ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 end
-end
-section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -269,33 +517,33 @@ lemma map_PjZ {W_F:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld) (j:Fin 3) (z
   (PjZ f_coord j).map (Polynomial.evalRingHom z)=D.Pj j:=by
  subst hWF
  unfold PjZ KerD45Data.Pj
- rw [Polynomial.map_sum]
+ rw[Polynomial.map_sum]
  apply Finset.sum_congr rfl;intro e _
  split_ifs
- ·rw [Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
- ·rw [Polynomial.map_zero]
+ ·rw[Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
+ ·rw[Polynomial.map_zero]
 lemma map_CjZ {W_F:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld) (j:Fin 3) (z:Fld)
   (D:KerD45Data) (hWF:D.W_F=W_F)
   (hfc: ∀ e:KerDIdx wY W_F 1,(f_coord e).eval z=D.f_coord ⟨e.1,hWF ▸ e.2⟩):
   (CjZ f_coord j).map (Polynomial.evalRingHom z)=D.Cj j:=by
  subst hWF
  unfold CjZ KerD45Data.Cj
- rw [Polynomial.map_sum]
+ rw[Polynomial.map_sum]
  apply Finset.sum_congr rfl;intro e _
  split_ifs
- ·rw [Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
- ·rw [Polynomial.map_zero]
+ ·rw[Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
+ ·rw[Polynomial.map_zero]
 lemma map_BjZ {W_F:ℕ} (f_coord:KerDIdx wY W_F 1→Polynomial Fld) (j:Fin 3) (z:Fld)
   (D:KerD45Data) (hWF:D.W_F=W_F)
   (hfc: ∀ e:KerDIdx wY W_F 1,(f_coord e).eval z=D.f_coord ⟨e.1,hWF ▸ e.2⟩):
   (BjZ f_coord j).map (Polynomial.evalRingHom z)=D.Bj j:=by
  subst hWF
  unfold BjZ KerD45Data.Bj
- rw [Polynomial.map_sum]
+ rw[Polynomial.map_sum]
  apply Finset.sum_congr rfl;intro e _
  split_ifs
- ·rw [Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
- ·rw [Polynomial.map_zero]
+ ·rw[Polynomial.map_monomial,Polynomial.coe_evalRingHom,hfc e]
+ ·rw[Polynomial.map_zero]
 noncomputable def pivot {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (i:I) (a b j:ℕ):K[X]:=
  (twCoeff (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc) a b).coeff j
@@ -319,12 +567,10 @@ theorem pivot_degree {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q) (hf:mixe
  have cap:=factor_series (by decide:0< wY) (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)
   (B6407HybridP64.linePow_natDegree_le u₀ u₁ q i) f.fc f.F f.eq hf f.degree a
  have goal:=cap.seed j b n nz
- simp only [zero_mul,zero_add,one_mul] at goal
+ simp only[zero_mul,zero_add,one_mul] at goal
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407TangentInterpolation
 end
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
@@ -344,8 +590,6 @@ set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-/-- Native inputs for one actual retained witness. The profile, fit set, and
-specialization are fixed by the generic factor and the chosen label. -/
 structure NativeAt {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (z:K) (P:K[X]) (Az:Finset I) where
  D:KerD45Data
@@ -354,7 +598,7 @@ structure NativeAt {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  received: ∀ i,D.y i=u₀ i+z^q*u₁ i
  contact:D.F=evalZContact f.F z
  coord: ∀ e:KerDIdx wY f.WF 1,
-  (f.fc e).eval z=D.f_coord ⟨e.val,by rw [weight];exact e.property⟩
+  (f.fc e).eval z=D.f_coord ⟨e.val,by rw[weight];exact e.property⟩
  message:D.P=P
  fitSet:D.Az=Az
  exactOrder: ∀ i,¬twOrdGE
@@ -382,18 +626,18 @@ private theorem odd_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
  let g:=evalXAt (f.F.coeff 0) x
  let b:=(f.F.coeff 0).coeff j
  change (g.coeff j).natDegree≤ H
- rw [show g.coeff j=Polynomial.eval (C x) b by
+ rw[show g.coeff j=Polynomial.eval (C x) b by
   unfold g at ⊢
-  simp only [evalXAt,coeff_map,Polynomial.coe_evalRingHom]
+  simp only[evalXAt,coeff_map,Polynomial.coe_evalRingHom]
   rfl]
- rw [b.eval_eq_sum_range' (Nat.lt_succ_self b.natDegree)]
+ rw[b.eval_eq_sum_range' (Nat.lt_succ_self b.natDegree)]
  apply natDegree_sum_le_of_forall_le
  intro k _
  apply natDegree_mul_le.trans
- have hp:((C x:K[X])^k).natDegree=0:=by rw [←map_pow,natDegree_C]
- rw [hp,add_zero]
+ have hp:((C x:K[X])^k).natDegree=0:=by rw[←map_pow,natDegree_C]
+ rw[hp,add_zero]
  by_cases n:b.coeff k=0
- ·simp [n]
+ ·simp[n]
  exact ((mixed_le_iff q H f.F).mp height 0 j k n).trans' (Nat.le_add_right _ _)
 private theorem slope_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (x:K):
@@ -401,24 +645,24 @@ private theorem slope_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q
  let g:=evalXAt (f.F.coeff 1) x
  let b:=(f.F.coeff 1).coeff g.natDegree
  change g.leadingCoeff.natDegree≤ H
- rw [←coeff_natDegree,show g.coeff g.natDegree=Polynomial.eval (C x) b by
+ rw[←coeff_natDegree,show g.coeff g.natDegree=Polynomial.eval (C x) b by
   unfold g at ⊢
-  simp only [evalXAt,coeff_map,Polynomial.coe_evalRingHom]
+  simp only[evalXAt,coeff_map,Polynomial.coe_evalRingHom]
   rfl]
- rw [b.eval_eq_sum_range' (Nat.lt_succ_self b.natDegree)]
+ rw[b.eval_eq_sum_range' (Nat.lt_succ_self b.natDegree)]
  apply natDegree_sum_le_of_forall_le
  intro j _
  apply natDegree_mul_le.trans
- have hp:((C x:K[X])^j).natDegree=0:=by rw [←map_pow,natDegree_C]
- rw [hp,add_zero]
+ have hp:((C x:K[X])^j).natDegree=0:=by rw[←map_pow,natDegree_C]
+ rw[hp,add_zero]
  by_cases n:b.coeff j=0
- ·simp [n]
+ ·simp[n]
  exact ((mixed_le_iff q H f.F).mp height 1 g.natDegree j n).trans' (Nat.le_add_right _ _)
 private theorem nonzero_mapped_of_coeff {p:K[X][X]} {z:K}
   (live:p.leadingCoeff.eval z≠0):p.map (evalRingHom z)≠0:=by
  intro hz
  have h:=congrArg (fun a:K[X]=> a.coeff p.natDegree) hz
- rw [coeff_map,coeff_zero,Polynomial.coe_evalRingHom,coeff_natDegree] at h
+ rw[coeff_map,coeff_zero,Polynomial.coe_evalRingHom,coeff_natDegree] at h
  exact live h
 private theorem roots_union_count (p:I→ K[X]) (q:ℕ)
   (h: ∀ i,(p i).natDegree≤42*q):
@@ -430,7 +674,7 @@ private theorem roots_union_count (p:I→ K[X]) (q:ℕ)
    apply Finset.sum_le_sum
    intro i _
    exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (h i))
-  _=_:=by simp [BinaryIRSProfile.card_index,nsmul_eq_mul]
+  _=_:=by simp[BinaryIRSProfile.card_index,nsmul_eq_mul]
 private theorem exact_local_of_pivot {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (lo:5242874≤ f.WF) (hi:f.WF≤5872020)
   (z:K) (P:K[X]) (Az:Finset I)
@@ -449,15 +693,15 @@ private theorem exact_local_of_pivot {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u�
    evalZLocal (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc) z=
     ∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val:=by
   unfold localized
-  rw [show (∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val)=
+  rw[show (∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val)=
     ∑ e:KerDIdx wY f.WF 1,locC ((f.fc e).eval z)*
      kerDLocalPoly (BinaryIRSProfile.domain i) (u₀ i+z^q*u₁ i) e.val from rfl]
   unfold evalZLocal
-  rw [Polynomial.map_sum]
+  rw[Polynomial.map_sum]
   apply Finset.sum_congr rfl
   intro e _
   change evalZLocal (locC (f.fc e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q i) e.val) z=_
-  rw [evalZLocal_mul,evalZLocal_locC,
+  rw[evalZLocal_mul,evalZLocal_locC,
    evalZLocal_kerDLocalPoly,B6407HybridP64.eval_linePow]
  have ep:=congrArg (fun Q:LocalPoly K=> (twCoeff Q j₁ j₂).coeff j₃) evalLocal
  have px:
@@ -468,7 +712,7 @@ private theorem exact_local_of_pivot {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u�
  change ¬twOrdGE _ (D.k i+1)
  intro o
  apply pivotLive
- rw [px,o j₁ j₂ (by rw [kd,←tot];omega),coeff_zero]
+ rw[px,o j₁ j₂ (by rw[kd,←tot];omega),coeff_zero]
 private theorem live_of_no_union_root {F J:Type*} [Field F] [Fintype J] [DecidableEq F]
   (p:J→ F[X]) (z:F) (out:z∉Finset.univ.biUnion (fun i=> (p i).roots.toFinset))
   (i:J) (pn:p i≠0):(p i).eval z≠0:=by
@@ -479,8 +723,6 @@ private theorem live_of_no_union_root {F J:Type*} [Field F] [Fintype J] [Decidab
 private theorem avoid_four {F:Type*} [DecidableEq F] (z:F) (A B C D:Finset F)
   (h:z∉(A∪B)∪(C∪D)):z∉A∧z∉B∧z∉C∧z∉D:=by
  simpa [not_or] using h
-/-- Simultaneous seed exclusions for the quartic, resultant, local pivots,
-and the surviving generic fibre coefficient at each original site. -/
 theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
   (lo:5242874≤ f.WF) (hi:f.WF≤5872020) (seed:wYZ q f.F≤1902) (ht:mixed q f.F≤42*q)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
@@ -512,10 +754,10 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
  let f₁:=f.F.coeff 1
  have ne:f₁≠0:=by
   change f.F.coeff 1≠0
-  rw [←f.slope,coeff_natDegree]
+  rw[←f.slope,coeff_natDegree]
   exact leadingCoeff_ne_zero.mpr f.irreducible.ne_zero
- obtain ⟨_,_,rel⟩:=resY_f0_f1_ne_zero_of_irred_deg1 f.F f.lifted f.slope (by rw [f.quartic];decide)
- rw [f.quartic] at rel
+ obtain ⟨_,_,rel⟩:=resY_f0_f1_ne_zero_of_irred_deg1 f.F f.lifted f.slope (by rw[f.quartic];decide)
+ rw[f.quartic] at rel
  let R:=resultant f₀ f₁ 5 4
  have Rn:R≠0:=resultant_54_ne_zero (f.degree 0) f.quartic ne rel
  have h0: ∀ j a,((f₀.coeff j).coeff a).natDegree≤1902:=fun j a=> natDegree_Z_le_of_wYZ seed 0 j a
@@ -544,7 +786,7 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
  intro z hz
  have mem:=(Finset.mem_sdiff.mp hz).1
  have outside:z ∉ main∪((forbid 3∪forbid 5)∪forbid 4):=(Finset.mem_sdiff.mp hz).2
- simp only [Finset.mem_union,not_or] at outside
+ simp only[Finset.mem_union,not_or] at outside
  have out:=outside.1
  have no (j:ℕ) (hj:j=3∨j=5):z ∉ forbid j:=by
   rcases hj with rfl|rfl
@@ -560,7 +802,7 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
  have r:resultant (evalZBiPoly f₀ z) (evalZBiPoly f₁ z) 5 4≠0:=by
   have e:=resultant_map_map f₀ f₁ 5 4 (Polynomial.mapRingHom (evalRingHom z))
   change (resultant f₀ f₁ 5 4).map (evalRingHom z)≠0 at hzR
-  rw [←Polynomial.coe_mapRingHom,←e] at hzR
+  rw[←Polynomial.coe_mapRingHom,←e] at hzR
   simpa only [evalZBiPoly] using hzR
  let fit: ∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i:=
   fun i hi=> (agree z mem i).mp hi
@@ -568,24 +810,24 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
   (pd z mem) (pa z mem) fit (van z mem) quart r
  let D:=d.val
  have eqF:D.F=evalZContact f.F z:=by
-  rw [f.eq,evalZContact_sum_kerD,KerD45Data.F]
+  rw[f.eq,evalZContact_sum_kerD,KerD45Data.F]
   rfl
  have eq₀:D.f0=evalZBiPoly f₀ z:=by
-  rw [KerD45Data.f0,eqF]
-  simp only [evalZContact,evalZBiPoly,coeff_map,Polynomial.coe_mapRingHom]
+  rw[KerD45Data.f0,eqF]
+  simp only[evalZContact,evalZBiPoly,coeff_map,Polynomial.coe_mapRingHom]
   rfl
  have eq₁:D.f1=evalZBiPoly f₁ z:=d.property.2.2.1
  have slope (i:I):D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0↔exceptional f i:=by
-  rw [eq₁,←fibre_swap]
+  rw[eq₁,←fibre_swap]
   constructor
   ·intro z0
    by_contra h
    have l:=live₁ i
-   simp only [β,ite_eq_right h] at l
+   simp only[β,ite_eq_right h] at l
    exact (nonzero_mapped_of_coeff l) z0
   ·intro h
    change evalXAt f₁ (BinaryIRSProfile.domain i)=0 at h
-   rw [h,Polynomial.map_zero]
+   rw[h,Polynomial.map_zero]
  refine ⟨{
   D:=D,weight:=d.property.1,orders:=d.property.2.1,
   received:=fun _=> rfl,contact:=eqF,coord:=fun _=> rfl,message:=d.property.2.2.2.1,fitSet:=d.property.2.2.2.2,
@@ -597,23 +839,23 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
  ·intro i
   by_cases ex:exceptional f i
   ·left
-   rw [eq₀,←fibre_swap]
+   rw[eq₀,←fibre_swap]
    exact nonzero_mapped_of_coeff (by simpa only [β,ite_eq_left ex,leading,f₀] using live₁ i)
   ·exact Or.inr (fun e=> ex ((slope i).mp e))
  ·intro i j hj
-  rw [eq₀,←fibre_swap,coeff_map,Polynomial.coe_evalRingHom]
+  rw[eq₀,←fibre_swap,coeff_map,Polynomial.coe_evalRingHom]
   change (test j i).eval z=0↔test j i=0
   exact ⟨fun h=> by
    by_contra hn
-   exact live_of_no_union_root (test j) z (no j hj) i hn h,fun h=> by rw [h,eval_zero]⟩
+   exact live_of_no_union_root (test j) z (no j hj) i hn h,fun h=> by rw[h,eval_zero]⟩
  ·intro i
-  rw [eq₀,←fibre_swap,coeff_map,Polynomial.coe_evalRingHom]
+  rw[eq₀,←fibre_swap,coeff_map,Polynomial.coe_evalRingHom]
   change (test 4 i).eval z=0↔test 4 i=0
   exact ⟨fun h=> by
    by_contra hn
-   exact live_of_no_union_root (test 4) z outside.2.2 i hn h,fun h=> by rw [h,eval_zero]⟩
+   exact live_of_no_union_root (test 4) z outside.2.2 i hn h,fun h=> by rw[h,eval_zero]⟩
  ·intro i th
-  have t:f.k i=3:=by rw [←d.property.2.1];exact th
+  have t:f.k i=3:=by rw[←d.property.2.1];exact th
   have be:=order_three_exceptional f i t
   have lead:(leading f i).eval z≠0:=by simpa only [β,ite_eq_left be] using live₁ i
   exact (agree z mem i).mpr (order_three_fits f i t z lead (P z) (van z mem))
@@ -628,8 +870,6 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-/-- The geometric output of a price construction. Both ordinary and
-line-order equations are paid by the checked native original-label bounds. -/
 inductive SliceTicket (u₀ u₁:I→ K) (q:ℕ) (S:Finset K)
   (P:K→ K[X]) (Az:K→ Finset I) (budget:ℕ):Prop
  | ordinary (Q:BiPoly (Polynomial K)) (degree height:ℕ)
@@ -664,8 +904,6 @@ theorem SliceTicket.card_le {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   exact (Nat.cast_le (α:=ℚ)).mp
    (B6407CapSound.priced_labels u₀ u₁ m d T W g q budget wit hq chk Q qn qw qd hs
     S P Az deg van many agree bad dg)
-/-- A representative may choose one equation or several equations covering
-subfamilies. The prices, including the explicit exceptions, share one budget. -/
 def FamilyPayment (u₀ u₁:I→ K) (q:ℕ) (S:Finset K)
   (P:K→ K[X]) (Az:K→ Finset I) (budget:ℕ):Prop:=
  ∃ (E:Finset K) (n:ℕ) (parts:Fin n→ Finset K) (cost:Fin n→ℕ),
@@ -692,8 +930,6 @@ theorem card_le_of_family_payment {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   _≤_:=total
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-end
-section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -708,85 +944,73 @@ set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-/-- Keeping the exact cofactor rebate for low orders rules out heights
-above 36 in the range needed for the beta projection. -/
-def HeightWindow53 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
- (Finset.univ.filter fun i=> f.k i=3).card≤4000 →
- 260000≤f.WF-5242874+2*(Finset.univ.filter fun i=> f.k i=0).card+
-  (Finset.univ.filter fun i=> f.k i=1).card → mixed q f.F≤36*q
-/-- The profile gate left by the existing kernel-checked factor reductions. -/
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5622500
+ weightCap:f.WF≤5637500
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<205380
- height53:HeightWindow53 f
+ charge:B6407LabelAlphabet.charge f<226950
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
- simp only [KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
+ simp only[KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
  rfl
 private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
-  (gap:G_val D.W_F D.k D.Az<66601):
-  D.W_F≤5564186+2*D.n3:=by
+  (gap:G_val D.W_F D.k D.Az<72501):
+  D.W_F≤5570086+2*D.n3:=by
  have a:=D.a_sum_eq_card
  have b:=D.a_le_n.2.2.2
- rw [gap_native] at gap
+ rw[gap_native] at gap
  push_cast at gap
  omega
 private theorem nonnegative_gap (D:KerD45Data):0≤ G_val D.W_F D.k D.Az:=by
  have a:=D.a1_3a2_5a3_le
  have lo:=D.hWF_lo
- have ww:wY≤ D.W_F:=by norm_num [wY] at lo ⊢;omega
+ have ww:wY≤ D.W_F:=by norm_num[wY] at lo ⊢;omega
  have a':=Int.ofNat_le.mpr a
  push_cast [Nat.cast_sub ww] at a'
- rw [gap_native]
- norm_num [wY] at a'
+ rw[gap_native]
+ norm_num[wY] at a'
  push_cast
  omega
-/-- A genuine single native representative in the low agreement shell. The
-ordinary high-agreement ticket handles the case where no such seed exists. -/
 structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  shell:d.D.Az.card≤1483004
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- gapHi:G_val d.D.W_F d.D.k d.D.Az≤66600
+ gapHi:G_val d.D.W_F d.D.k d.D.Az≤72500
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
- weightHi:d.D.W_F≤5564186+2*d.D.n3
- n3Cap:d.D.n3≤68460
- degreeHi:d.D.W_F≤5622500
+ weightHi:d.D.W_F≤5570086+2*d.D.n3
+ n3Cap:d.D.n3≤75650
+ degreeHi:d.D.W_F≤5637500
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<66601)
+  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<72501)
   (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
   LowRepresentative d:=by
- have low':d.D.Az.card≤1483004:=by rw [d.fitSet];omega
- have gp:G_val d.D.W_F d.D.k d.D.Az<66601:=by rw [d.weight,d.orders,d.fitSet];exact gap
+ have low':d.D.Az.card≤1483004:=by rw[d.fitSet];omega
+ have gp:G_val d.D.W_F d.D.k d.D.Az<72501:=by rw[d.weight,d.orders,d.fitSet];exact gap
  have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
-  rw [d.weight,d.orders,d.fitSet]
+  rw[d.weight,d.orders,d.fitSet]
   exact dense
  have kcap (i:I):d.D.k i≤3:=by
-  rw [d.orders]
+  rw[d.orders]
   exact BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
  have n3:d.D.n3=(B6407LabelAlphabet.forced f).card:=by
   unfold KerD45Data.n3 B6407LabelAlphabet.forced
   apply congrArg Finset.card
   ext i
-  simp only [Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
+  simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤68460:=by
+ have n3cap:d.D.n3≤75650:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5622500:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5637500:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
-/-- The determinant and first-component inequalities supply a genuine native
-primitive syzygy or its escape branch; neither object is a caller premise. -/
 theorem native_plane_or_escape (D:KerD45Data)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
   (fitLoad:2*D.W_F-6*wY+2<∑ i∈D.Az,2*D.k i):
@@ -819,8 +1043,6 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -831,11 +1053,9 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5622500
+ degreeHi:d.D.W_F≤5637500
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight
 open Polynomial B6401Params B6407Table4Common
 set_option maxHeartbeats 600000

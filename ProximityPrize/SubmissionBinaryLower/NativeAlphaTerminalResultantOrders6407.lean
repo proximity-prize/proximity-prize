@@ -34,7 +34,7 @@ theorem NativeAlphaData.TerminalData.resultant_order {D:KerD45Data} {s:KerD45Syz
  have an:=en _ (nz _ D.g2_ne_zero)
  have mn:=en _ (nz Ndom (fun z=> by
   have h:=locator_degree
-  rw [z,natDegree_zero] at h
+  rw[z,natDegree_zero] at h
   omega))
  have yn:source≠0:=en _ (nz _ (alphaY_separable B.coprime).ne_zero)
  have sn:=en _ data.S_ne
@@ -42,7 +42,7 @@ theorem NativeAlphaData.TerminalData.resultant_order {D:KerD45Data} {s:KerD45Syz
  have res:ext (planeMap D.ResY)=gamma^4*M^11*a*source*S^4:=by
   simpa only [gamma,a,M,source,S,map_mul,map_pow] using congrArg ext (data.resultant p2 q2 r2)
  have v:=congrArg (ord x) res
- rw [ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn)
+ rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn)
    (pow_ne_zero 4 sn),
   ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn,
   ord_mul x (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an,
@@ -52,32 +52,32 @@ theorem NativeAlphaData.TerminalData.resultant_order {D:KerD45Data} {s:KerD45Syz
 theorem terminal_resultant_lower {D:KerD45Data} (i:I) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
   ((KerD45Data.resOrdU0 (D.k i):ℕ):ℤ)≤ ord x (ext (planeMap D.ResY)):=by
- rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+ rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
  exact_mod_cast (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 i)
 theorem terminal_leading_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
   (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
   ord x (ext (planeMap (D.gj 2)))=1:=by
- rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+ rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
  exact_mod_cast (order_three_fibre i three primitive).2.2.2
 theorem terminal_middle_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
   (bn:D.gj 1≠0) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
   2≤ ord x (ext (planeMap (D.gj 1)))-1:=by
  have h:=(le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
- rw [three] at h
+ rw[three] at h
  have e:3≤ ord x (ext (planeMap (D.gj 1))):=by
-  rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast h
- linarith only [e]
+ linarith only[e]
 theorem terminal_middle_charge_at_two {D:KerD45Data} (i:I) (two:D.k i=2) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
   if terminalExceptional D i then 1≤ ord x (ext (planeMap (D.gj 2)))
   else ord x (ext (planeMap (D.gj 2)))=0:=by
- rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+ rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
  unfold terminalExceptional
- rw [two]
+ rw[two]
  by_cases h:(D.gj 2).eval (BinaryIRSProfile.domain i)=0
- ·rw [if_pos ⟨rfl,h⟩]
+ ·rw[if_pos ⟨rfl,h⟩]
   exact_mod_cast (rootMultiplicity_pos D.g2_ne_zero).mpr h
- ·rw [if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]
+ ·rw[if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]

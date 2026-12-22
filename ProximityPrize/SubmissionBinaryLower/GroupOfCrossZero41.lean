@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
 set_option Elab.async false
 section
+section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -49,7 +50,7 @@ theorem tilt41 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
   clear * - hl even ha hm kk lc tp bad hi hz
   omega
  rcases fake with heavy|shallow
- ·rw [max_eq_right heavy.le] at hl
+ ·rw[max_eq_right heavy.le] at hl
   have sim:5*(k+2*i-m)+3*(2*m-θ+2*i-l)+(2*θ-m)+2*a+2*zd+4*H+4*(T+k+3*i)<4+2*i :=
    by clear * - lv bad xe ye tp; omega
   have tight:0≤ k+2*i-m∧0≤2*m-θ+2*i-l:=by clear * - kk hl; omega
@@ -72,7 +73,7 @@ theorem tilt41 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
   have y1:y=1:=by clear * - eq ho hθ lim xe pr hn0 hy; omega
   have pole:4*g≥y+m+i-a:=by
    have z:max 0 (θ-(m+1)/2-a-e+i)=0:=by clear * - eq ha hi; omega
-   rw [z] at sharp
+   rw[z] at sharp
    clear * - sharp gg hq ho pr hθ
    omega
   have corner:i=1∧a=0∧o= -1:=by

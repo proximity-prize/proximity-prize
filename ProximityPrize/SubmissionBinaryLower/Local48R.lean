@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
+
 set_option Elab.async false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
@@ -43,7 +44,7 @@ theorem row48R (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-   rw [c] at sharp
+   rw[c] at sharp
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -120,7 +121,7 @@ theorem row48R (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have force : -r+a+2*d-a%2+i+2*(s%2)-s<0:=by
    clear * - nn adj cap bt bs hi; omega
   have nds:e=1 → y=0 → s=0∧0< r:=by
-   intro ee yy; unfold s; rw [(nd ee yy).1]; exact ⟨rfl,(nd ee yy).2⟩
+   intro ee yy; unfold s; rw[(nd ee yy).1]; exact ⟨rfl,(nd ee yy).2⟩
   have ev':(r-2*i+2*a)%4=0:=by clear * - ev cap; omega
   have fl':(6*s+r+2*d+y+i-a)%8=0:=by unfold s; clear * - fl cap; omega
   have pm':a+e-i< r+4*s → (a+e-i-r)%2=0:=pm

@@ -1,6 +1,181 @@
-import ProximityPrize.SubmissionBinaryLower.FourthCollisionLayer48
-import ProximityPrize.SubmissionBinaryLower.Sphere51Bad
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTangentCoeff47
+
 set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+namespace Family47
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+noncomputable section
+namespace LinearJet.Pencil.Reduced
+open Anchor47
+variable {B:K→ K[X]}
+namespace Layer47
+variable {T:Type*} [DecidableEq T] (tag:K→ T) (U:Finset K)
+open B6407Prefix.Sphere47
+theorem peel48 (m k:ℕ) (lo:2≤ m) (hi:m< k):
+  U.card≤(keep tag U k).card+(m-1)*(hits tag U 1).card+(k-m)*(hits tag U m).card:=by
+ rw[←sizes tag U,(keep_spec tag U k).2.2]
+ simp only[hits,Finset.card_filter,Finset.sum_filter,Finset.mul_sum,←Finset.sum_add_distrib]
+ exact Finset.sum_le_sum (fun a _=>by split_ifs<;>simp only[mul_zero,mul_one]<;>omega)
+theorem charge54 (n:ℕ) (hn:35≤n)
+  (width:∀j:T,2≤(group tag U j).card→(group tag U j).card≤n):
+  U.card≤2*(hits tag U 1).card+5*(hits tag U 3).card+28*(hits tag U 8).card+
+   (n-35)*(hits tag U 36).card:=by
+ rw[←sizes tag U]
+ simp only[hits,Finset.card_filter,Finset.mul_sum,←Finset.sum_add_distrib]
+ refine Finset.sum_le_sum fun a _=>?_
+ have :=width a
+ split_ifs<;>simp only[mul_zero,mul_one]<;>omega
+end Layer47
+namespace Equiv
+variable (u:v.Equiv w) {U:Finset K}
+open B6407Prefix.Sphere47
+open Layer47
+section
+def LayerPrice48:Prop:=
+ ∀{D:KerD45Data},ChartNative47 D→(∀i,D.k i≤3)→Route47 D →
+  ∀(U:Finset K) (P:K→ K[X]),Set.InjOn P U→(∀y∈U,(P y).natDegree≤1048575) →
+  (∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0) →
+  ∀(l:ℕ) (C:Finset I),(∀i∈C,D.k i=0)→
+   (∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C).card+(l+1040)) →
+   C.card≤D.n0→∀B:ℕ,Coupon54 l C.card B→U.card≤B
+theorem collision_layer48 (price:LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
+  (ch:Chosen u g B) (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card)
+  (td:v.t.natDegree=0) (cap:v.V.natDegree≤1048575+(p.r u.z).natDegree)
+  (m:ℕ) (lo:2≤m) (B₀:ℕ) (pay:∀l:ℕ,m*l≤(u.drop50 g).card→Coupon54 l (u.drop50 g).card B₀):
+  (hits u.tag47 U m).card≤B₀:=by
+ obtain ⟨W,sub,inj,eq,pick⟩:=Layer47.select u.tag47 U m (fun y=>(u.bad47 x y).card)
+ rw[←eq]
+ by_cases ne:W.Nonempty
+ case neg=> simp[Finset.not_nonempty_iff_eq_empty.mp ne]
+ obtain ⟨a,ma,mx⟩:=Finset.exists_max_image W (fun y=>(u.bad47 x y).card) ne
+ have sv:W⊆u.V:=fun y hy=>(all y (sub hy)).mem
+ have ha:=sv ma
+ have hm:=(u.good a ha).mem
+ let d:=(x.d a hm).D
+ have base (y:K) (hy:y∈W): ∃A:K[X],u.shift47 a y=u.denom y*A:=by
+  have low:1<(group u.tag47 U (u.tag47 y)).card:=lo.trans (pick y hy).1
+  obtain ⟨b,hb,nb⟩:=Finset.exists_mem_ne low y
+  obtain ⟨mb,eb⟩:=Finset.mem_filter.mp hb
+  exact u.shift_exists47 hq (sv hy) (all b mb).mem eb.symm nb.symm a
+ choose! Q move using base
+ have eqQ:=u.shift_injective47 a ha Q (fun y hy=>sv hy) inj move
+ have deg: ∀y∈W,(Q y).natDegree≤1048575:=fun y h=>u.shift_degree47 ha (sv h) cap (move y h)
+ have graph: ∀y∈W,d.f0.eval (Q y)=d.f1.eval (Q y)*(Q y).derivative∧d.f1.eval (Q y)≠0:=
+  fun y h=>u.shift_graph47 x ha (sv h) (move y h)
+ let loss:=(u.bad47 x a).card
+ have fits:∀y∈W,1478101≤((fitsProjective47 d (Q y) 1 1)\u.drop50 g).card+loss:=by
+  intro y hy
+  refine le_trans ?_ ((u.shifted_fits47 x ha (sv hy) (all y (sub hy)).sn td (move y hy)).trans
+   (Nat.add_le_add_left (mx y hy) _))
+  decide
+ obtain ⟨cm,smC,c0⟩:=u.bad_mass47 x hq ch all sz td ha m (pick a ma).1 (pick a ma).2
+ exact price (x.chart a hm) (x.kcap a hm) (x.route a hm) W Q eqQ deg graph loss (u.drop50 g) c0
+  (fun y hy=>by rw[←Nat.add_assoc];exact Nat.add_le_add_right (fits y hy) 1040) smC B₀ (pay loss cm)
+end
+section
+open B6407HybridP64 (BadOn6407)
+theorem positiveBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
+  (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (td:v.t.natDegree=0)
+  {a y:K} (ya:y≠a) (hy:u.Admit B g y) (ha:u.Admit B g a)
+  (e:u.tag47 y=u.tag47 a):0<(u.bad47 x y).card:=by
+ by_contra nh
+ have no:=Finset.card_eq_zero.mp (le_antisymm (le_of_not_gt nh) (Nat.zero_le _))
+ have ny:=hy.good.mem
+ have na:=ha.good.mem
+ have dy:(w.P y).natDegree≤wY:=by rw[x.msg y ny];exact (x.d y ny).D.hPdeg
+ have da:(w.P a).natDegree≤wY:=by rw[x.msg a na];exact (x.d a na).D.hPdeg
+ have non:=power_ne47 hq ya
+ let r:=y^q+a^q
+ let p₁:=C r⁻¹*(w.P y+w.P a)
+ let p₀:=w.P y-C (y^q)*p₁
+ have pd:p₁.natDegree≤wY:=by
+  unfold p₁
+  exact (natDegree_C_mul_le _ _).trans (natDegree_add_le _ _ |>.trans (max_le dy da))
+ apply bad y ny
+ refine ⟨p₀,p₁,natDegree_sub_le _ _ |>.trans (max_le dy ((natDegree_C_mul_le _ _).trans pd)),pd,?_⟩
+ intro i hi
+ have z:u.deviation47 g i=0:=by
+  by_contra ng
+  have h:i∈u.bad47 x y:=Finset.mem_filter.mpr ⟨hi,ng⟩
+  rw[no] at h
+  exact Finset.notMem_empty _ h
+ have fy:=u.msg_receiver47 x hy.mem i hi
+ have fa:(w.P a).eval (BinaryIRSProfile.domain i)=u₀ i+a^q*u₁ i:=by
+  apply mul_right_cancel₀ (u.denom_eval47 td hy.sn i)
+  have h:=congrArg (fun p:K[X]=>p.eval (BinaryIRSProfile.domain i)) (u.collision_det47 hy.mem ha.mem e)
+  simp only[det47,eval_add,eval_zero,eval_mul,fy] at h
+  have d:=u.deviation_formula47 g y a i
+  dsimp only at d
+  rw[z,mul_zero] at d
+  linear_combination h-d
+ have ev:p₁.eval (BinaryIRSProfile.domain i)=u₁ i:=by
+  rw[show p₁=C r⁻¹*(w.P y+w.P a) from rfl,eval_mul,eval_C,eval_add,fy,fa,add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,←add_mul]
+  exact inv_mul_cancel_left₀ non _
+ exact ⟨by rw[show p₀=w.P y-C (y^q)*p₁ from rfl,eval_sub,eval_mul,eval_C,fy,ev,add_sub_cancel_right],ev⟩
+theorem widthBad51 (x:Pin f w g P Az) (hq:q=1∨q=2)
+  (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
+  (all:∀y∈U,u.Admit B g y) (sz:6≤ U.card) (td:v.t.natDegree=0)
+  (j:RatK) (hit:2≤(group u.tag47 U j).card) :
+  (group u.tag47 U j).card≤(u.drop50 g).card:=by
+ obtain ⟨y,hy,minimal⟩:=Finset.exists_min_image (group u.tag47 U j)
+  (fun y=>(u.bad47 x y).card) (Finset.card_pos.mp (by omega))
+ obtain ⟨a,ha,neq⟩:=Finset.exists_mem_ne (show 1<(group u.tag47 U j).card from hit) y
+ obtain ⟨my,ey⟩:=Finset.mem_filter.mp hy
+ obtain ⟨ma,ea⟩:=Finset.mem_filter.mp ha
+ have pos:=u.positiveBad51 x hq bad td neq.symm (all _ my) (all _ ma) (ey.trans ea.symm)
+ have cost:=u.bad_mass47 x hq ch all sz td (a:=y) (y:=y) (all _ my).mem
+  (group u.tag47 U j).card (by rw[ey]) (by rw[ey];exact minimal)
+ exact (Nat.le_mul_of_pos_right _ pos).trans cost.1
+theorem pool60 (x:Pin f w g P Az) (hq:q=1∨q=2)
+  (bad:∀z∈S,BadOn6407 u₀ u₁ (Az z)) (ch:Chosen u g B)
+  (all:∀y∈U,u.Admit B g y) (pool:(U.image u.tag47).card≤90000010000):
+  U.card≤4633470514830000:=by
+ by_cases sz:6≤U.card
+ case neg=>omega
+ have bound (j:RatK) (_:j∈U.image u.tag47):
+    (U.filter fun y=>u.tag47 y=j).card≤51483:=by
+  change (group u.tag47 U j).card≤51483
+  by_cases hit:2≤(group u.tag47 U j).card
+  case neg=>omega
+  obtain ⟨y,hy,mn⟩:=Finset.exists_min_image (group u.tag47 U j)
+    (fun y=>(u.bad47 x y).card) (Finset.card_pos.mp (by omega))
+  obtain ⟨a,ha,ne⟩:=Finset.exists_mem_ne hit y
+  obtain ⟨my,ey⟩:=Finset.mem_filter.mp hy
+  obtain ⟨ma,ea⟩:=Finset.mem_filter.mp ha
+  have td:=(u.collision_cap47 hq (all _ ma).mem (all _ my).mem (ea.trans ey.symm) ne).1
+  have hv:=(all _ my).mem
+  have mass:=u.bad_mass47 x hq ch all sz td (a:=y) (y:=y) hv 2
+    (by rw[ey];exact hit) (by rw[ey];exact mn)
+  have low:=(x.area y (u.good y hv).mem).low
+  exact (u.widthBad51 x hq bad ch all sz td j hit).trans (mass.2.1.trans (by omega))
+ have c:=Finset.sum_le_sum bound
+ rw[←Finset.card_eq_sum_card_fiberwise (s:=U) (t:=U.image u.tag47) (f:=u.tag47)
+    (fun {_} h=>Finset.mem_image_of_mem _ h),Finset.sum_const,smul_eq_mul] at c
+ omega
+end
+end Equiv
+end LinearJet.Pencil.Reduced
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -27,83 +202,41 @@ namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
 open B6407Prefix.Sphere47
-/- First split off multiplicities one and two. The other three
-   bands exploit the same omitted set at different thresholds. -/
 private theorem counts54 (N:ℕ→ℕ) (c size:ℕ) (small:c≤850)
   (first:N 1≤138000000000000000)
   (cover:∀n:ℕ,35≤n→c≤n→size≤2*N 1+5*N 3+28*N 8+(n-35)*N 36)
   (bill:∀m:ℕ,2≤m→∀z:ℕ,(∀l:ℕ,m*l≤c→Coupon54 l c z)→N m≤z):
   size≤1310000000000000000:=by
- have p3:=bill 3 (by decide) 16050000000000000 (fun l h=>Or.inl ⟨_,ticket54_neg,by unfold Credit54;omega⟩)
- by_cases c0:c≤92
- ·have p8:=bill 8 (by decide) 11100000000000000 (fun l h=>Or.inl ⟨_,ticket54_0,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 11100000000000000 (fun l h=>Or.inl ⟨_,ticket54_0,by unfold Credit54;omega⟩)
-  have z:=cover 92 (by decide) c0
+ have p3:=bill 3 (by decide) 13490000000000000 (fun l h=>⟨_,ticket54_neg,by unfold Credit54;omega⟩)
+ by_cases c0:c≤115
+ ·have p8:=bill 8 (by decide) 8880000000000000 (fun l h=>⟨_,ticket54_0,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 8880000000000000 (fun l h=>⟨_,ticket54_0,by unfold Credit54;omega⟩)
+  have z:=cover 115 (by decide) c0
   clear * - z first p3 p8 p36;omega
- by_cases c1:c≤143
- ·have p8:=bill 8 (by decide) 7890000000000000 (fun l h=>Or.inl ⟨_,ticket54_14985,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 6780000000000000 (fun l h=>Or.inl ⟨_,ticket54_22627,by unfold Credit54;omega⟩)
-  have z:=cover 143 (by decide) c1
+ by_cases c1:c≤177
+ ·have p8:=bill 8 (by decide) 6580000000000000 (fun l h=>⟨_,ticket54_16329,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 5480000000000000 (fun l h=>⟨_,ticket54_25464,by unfold Credit54;omega⟩)
+  have z:=cover 177 (by decide) c1
   clear * - z first p3 p8 p36;omega
- by_cases c2:c≤177
- ·have p8:=bill 8 (by decide) 6760000000000000 (fun l h=>Or.inl ⟨_,ticket54_23203,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 5370000000000000 (fun l h=>Or.inl ⟨_,ticket54_35035,by unfold Credit54;omega⟩)
-  have z:=cover 177 (by decide) c2
+ by_cases c2:c≤235
+ ·have p8:=bill 8 (by decide) 5500000000000000 (fun l h=>⟨_,ticket54_25057,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 4050000000000000 (fun l h=>⟨_,ticket54_39075,by unfold Credit54;omega⟩)
+  have z:=cover 235 (by decide) c2
   clear * - z first p3 p8 p36;omega
- by_cases c3:c≤202
- ·have p8:=bill 8 (by decide) 6070000000000000 (fun l h=>Or.inl ⟨_,ticket54_28682,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 4680000000000000 (fun l h=>Or.inl ⟨_,ticket54_43307,by unfold Credit54;omega⟩)
-  have z:=cover 202 (by decide) c3
+ by_cases c3:c≤329
+ ·have p8:=bill 8 (by decide) 4570000000000000 (fun l h=>⟨_,ticket54_33222,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 2850000000000000 (fun l h=>⟨_,ticket54_51807,by unfold Credit54;omega⟩)
+  have z:=cover 329 (by decide) c3
   clear * - z first p3 p8 p36;omega
- by_cases c4:c≤222
- ·have p8:=bill 8 (by decide) 5650000000000000 (fun l h=>Or.inl ⟨_,ticket54_32711,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 4240000000000000 (fun l h=>Or.inl ⟨_,ticket54_49390,by unfold Credit54;omega⟩)
-  have z:=cover 222 (by decide) c4
+ by_cases c4:c≤653
+ ·have p8:=bill 8 (by decide) 3370000000000000 (fun l h=>⟨_,ticket54_46455,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 1410000000000000 (fun l h=>⟨_,ticket54_72443,by unfold Credit54;omega⟩)
+  have z:=cover 653 (by decide) c4
   clear * - z first p3 p8 p36;omega
- by_cases c5:c≤243
- ·have p8:=bill 8 (by decide) 5290000000000000 (fun l h=>Or.inl ⟨_,ticket54_35933,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 3870000000000000 (fun l h=>Or.inl ⟨_,ticket54_54256,by unfold Credit54;omega⟩)
-  have z:=cover 243 (by decide) c5
-  clear * - z first p3 p8 p36;omega
- by_cases c6:c≤262
- ·have p8:=bill 8 (by decide) 5010000000000000 (fun l h=>Or.inl ⟨_,ticket54_39317,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 3570000000000000 (fun l h=>Or.inl ⟨_,ticket54_59365,by unfold Credit54;omega⟩)
-  have z:=cover 262 (by decide) c6
-  clear * - z first p3 p8 p36;omega
- by_cases c7:c≤283
- ·have p8:=bill 8 (by decide) 4760000000000000 (fun l h=>Or.inl ⟨_,ticket54_42379,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 3300000000000000 (fun l h=>Or.inl ⟨_,ticket54_63988,by unfold Credit54;omega⟩)
-  have z:=cover 283 (by decide) c7
-  clear * - z first p3 p8 p36;omega
- by_cases c8:c≤307
- ·have p8:=bill 8 (by decide) 4470000000000000 (fun l h=>Or.inl ⟨_,ticket54_45763,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 3040000000000000 (fun l h=>Or.inl ⟨_,ticket54_69097,by unfold Credit54;omega⟩)
-  have z:=cover 307 (by decide) c8
-  clear * - z first p3 p8 p36;omega
- by_cases c9:c≤338
- ·have p8:=bill 8 (by decide) 4190000000000000 (fun l h=>Or.inl ⟨_,ticket54_49630,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 2760000000000000 (fun l h=>Or.inl ⟨_,ticket54_74937,by unfold Credit54;omega⟩)
-  have z:=cover 338 (by decide) c9
-  clear * - z first p3 p8 p36;omega
- by_cases c10:c≤384
- ·have p8:=bill 8 (by decide) 3860000000000000 (fun l h=>Or.inl ⟨_,ticket54_54625,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 2420000000000000 (fun l h=>Or.inl ⟨_,ticket54_82479,by unfold Credit54;omega⟩)
-  have z:=cover 384 (by decide) c10
-  clear * - z first p3 p8 p36;omega
- by_cases c11:c≤464
- ·have p8:=bill 8 (by decide) 3400000000000000 (fun l h=>Or.inl ⟨_,ticket54_62038,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 2000000000000000 (fun l h=>Or.inl ⟨_,ticket54_93671,by unfold Credit54;omega⟩)
-  have z:=cover 464 (by decide) c11
-  clear * - z first p3 p8 p36;omega
- by_cases c12:c≤674
- ·have p8:=bill 8 (by decide) 2760000000000000 (fun l h=>Or.inl ⟨_,ticket54_74929,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 1370000000000000 (fun l h=>Or.inl ⟨_,ticket54_113135,by unfold Credit54;omega⟩)
-  have z:=cover 674 (by decide) c12
-  clear * - z first p3 p8 p36;omega
- by_cases c13:c≤850
- ·have p8:=bill 8 (by decide) 1490000000000000 (fun l h=>Or.inl ⟨_,ticket54_108768,by unfold Credit54;omega⟩)
-  have p36:=bill 36 (by decide) 140000000000000 (fun l h=>Or.inl ⟨_,ticket54_164229,by unfold Credit54;omega⟩)
-  have z:=cover 850 (by decide) c13
+ by_cases c5:c≤850
+ ·have p8:=bill 8 (by decide) 400000000000000 (fun l h=>⟨_,ticket54_92066,by unfold Credit54;omega⟩)
+  have p36:=bill 36 (by decide) 10000000000000 (fun l h=>⟨_,ticket54_143569,by unfold Credit54;omega⟩)
+  have z:=cover 850 (by decide) c5
   clear * - z first p3 p8 p36;omega
  omega
 theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1∨q=2)
@@ -126,16 +259,16 @@ theorem collisionAffine48 (price:Equiv.LayerPrice48) (x:Pin f w g P Az) (hq:q=1�
  let C:=(u.drop50 g).card
  have bill:=u.collision_layer48 price x hq ch all sz td cap
  obtain ⟨R,sr,ir,cr,_⟩:=Layer47.select tag U 1 (fun _=>0)
- have ss:(Layer47.hits tag U 1).card≤138000000000000000:=by rw [←cr];exact first R sr ir
+ have ss:(Layer47.hits tag U 1).card≤138000000000000000:=by rw[←cr];exact first R sr ir
  by_cases small:C≤850
  ·have widths (n:ℕ) (hn:35≤n) (cn:C≤n) :=
    Layer47.charge54 tag U n hn (fun j h=>(u.widthBad51 x hq bad ch all sz td j h).trans cn)
   have paid:=counts54 (fun m=>(Layer47.hits tag U m).card) C U.card small ss widths bill
   exact ⟨∅,Finset.empty_subset _,by simpa using paid,by simp⟩
- have p8:(Layer47.hits tag U 8).card≤11100000000000000:=
-  bill 8 (by decide) _ (fun l h=>Or.inl ⟨_,ticket54_0,by unfold Credit54;omega⟩)
+ have p8:(Layer47.hits tag U 8).card≤8880000000000000:=
+  bill 8 (by decide) _ (fun l h=>⟨_,ticket54_0,by unfold Credit54;omega⟩)
  have p36:(Layer47.hits tag U 36).card≤90000010000:=
-  bill 36 (by decide) _ (fun l h=>Or.inr ⟨lt_of_not_ge small,h,rfl⟩)
+  bill 36 (by decide) _ (fun l h=>⟨_,ticket54_186596,by unfold Credit54;change 36*l≤C at h;change 4*l≤C+300∧2*l≤C∧_∧_;unfold C at *;omega⟩)
  obtain ⟨sub,im,_⟩:=Layer47.keep_spec tag U 36
  have cnt:=Layer47.peel48 tag U 8 36 (by decide) (by decide)
  refine ⟨_,sub,?_,(Finset.card_le_card im).trans p36⟩

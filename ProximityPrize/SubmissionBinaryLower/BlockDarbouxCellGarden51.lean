@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxDues51
-import ProximityPrize.SubmissionBinaryLower.FourthJetMark49
+
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -25,16 +25,17 @@ namespace Grove
 open B6407Prefix.Jet49
 local notation (priority := high) "X" => Polynomial.X
 variable {v:Curve K} {cap:ℕ}
+section
 def mode51 (hit:Bool) (n:ℕ):Bool:=(hit && decide (n=4)) || decide (n=3)
 def billRate (hit:Bool) (n j M:ℕ):ℕ :=
  if hit∧n=3∧j=2∧M=4 then 7 else tStep (mode51 hit n) j M
 def billMass (plan hit:Bool) (n j M:ℕ):ℕ :=
- if hit∧n=4∧j=1 then (if plan then 43 else 44)
+ if hit∧(n=4∨n=2)∧j=1 then (if n=2 then 26 else if plan then 45 else 46)
  else earned plan hit M (billRate hit n j M)
 def last51 (m:ℕ→ℕ) (r cap:ℕ):ℕ :=
  (Finset.range cap).sup (fun i=>if m i< r then i+1 else 0)
 def depth51 (hit:Bool) (m:ℕ→ℕ) (r cap:ℕ):ℕ :=
- max (if hit∧m 1=4 then 2 else 1) (last51 m r cap)
+ max (if hit∧(m 1=4∨m 1=2) then 2 else 1) (last51 m r cap)
 def rate51 (hit:Bool) (m:ℕ→ℕ) (r cap:ℕ):ℕ :=
  billRate hit (m 1) (depth51 hit m r cap) r
 namespace CurveBill
@@ -49,7 +50,7 @@ theorem falls {i j:ℕ} (a:i≤ j):s.m j≤ s.m i:=by
  | succ k _ ih=>exact le_trans (s.conc (k+1) (by omega)) (by simpa)
 theorem live (j:ℕ) (u:0< s.m j):j+1≤ s.M (j+1):=by
  induction j with
- | zero=>have:=s.step 0;rw [s.zero] at this;omega
+ | zero=>have:=s.step 0;rw[s.zero] at this;omega
  | succ j ih=>
   have h:=ih (u.trans_le (falls s (Nat.le_succ j)))
   have e:=s.step (j+1)
@@ -58,16 +59,16 @@ omit [CharP K 2] in
 theorem lastBound:last51 s.M s.r cap≤ cap:=by
  apply Finset.sup_le
  intro i hi
- rw [Finset.mem_range] at hi
+ rw[Finset.mem_range] at hi
  split_ifs<;> omega
 theorem cutAfter (i:ℕ) (l:last51 s.M s.r cap ≤ i):s.M i=s.r:=by
  apply le_antisymm (s.leR _)
  by_contra! less
  by_cases b:i< cap
  ·have e:=(Finset.sup_le_iff.mp l) (b:=i) (Finset.mem_range.mpr b)
-  rw [ite_eq_left less] at e
+  rw[ite_eq_left less] at e
   omega
- have:=moves s (le_of_not_gt b);rw [s.full] at this
+ have:=moves s (le_of_not_gt b);rw[s.full] at this
  omega
 theorem cutBefore (i:ℕ) (l:i< last51 s.M s.r cap):0< s.m i:= by
  by_contra! h
@@ -76,21 +77,21 @@ theorem cutBefore (i:ℕ) (l:i< last51 s.M s.r cap):0< s.m i:= by
   | base=>rfl
   | succ k le ih=>
    have:=falls s le
-   rw [←s.step,ih,show s.m k=0 by omega,add_zero]
+   rw[←s.step,ih,show s.m k=0 by omega,add_zero]
  have:=lastBound s
  have e:= stop cap (by omega)
- rw [s.full] at e
+ rw[s.full] at e
  apply (not_le_of_gt l)
  apply Finset.sup_le
  intro j _
  by_cases u:j < i
  ·split_ifs<;> omega
- rw [stop j (by omega),←e,ite_eq_right (lt_irrefl _)]
+ rw[stop j (by omega),←e,ite_eq_right (lt_irrefl _)]
  omega
 theorem done (hit:Bool) :
   let j:=depth51 hit s.M s.r cap
   0< j∧j≤ cap+1∧s.M j=s.r ∧
-   (0< s.m (j-1)∨(hit∧((j=1∧s.M 1=0)∨(j=2∧s.M 1=4)))∨s.r=0):=by
+   (0< s.m (j-1)∨(hit∧((j=1∧s.M 1=0)∨(j=2∧(s.M 1=4∨s.M 1=2))))∨s.r=0):=by
  have first:=s.leR 1
  have lim:=s.rc
  have b:=lastBound s
@@ -102,47 +103,19 @@ theorem done (hit:Bool) :
  ·exact Or.inl (cutBefore s (j-1) (by omega))
  have a:=cutAfter s (j-1) (by omega)
  right
- by_cases z:hit∧s.M 1=4
- ·have hj:j=2:=by unfold j depth51 at *;rw [ite_eq_left z] at *;omega
+ by_cases z:hit∧(s.M 1=4∨s.M 1=2)
+ ·have hj:j=2:=by unfold j depth51 at *;rw[ite_eq_left z] at *;omega
   exact Or.inl ⟨z.1,Or.inr ⟨hj,z.2⟩⟩
- have hj:j=1:=by unfold j depth51 at *;rw [ite_eq_right z] at *;omega
- rw [hj,show 1-1=0 by decide,s.zero] at a
+ have hj:j=1:=by unfold j depth51 at *;rw[ite_eq_right z] at *;omega
+ rw[hj,show 1-1=0 by decide,s.zero] at a
  exact Or.inr a.symm
 end CurveBill
-end Grove
-end Sections51
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
-open Polynomial
-open scoped Classical
-set_option maxHeartbeats 750000
-set_option maxRecDepth 6300
-variable {K:Type} [Field K] [CharP K 2]
-noncomputable section
-open B6401ContactKerD
-open FifthJet
-namespace Sections51
-local notation "E" => FractionRing K[X]
-local notation "φ" => algebraMap K[X] E
-variable {d:Hasse (FractionRing K[X])}
-variable (N:Native (F:=K) d)
-open Jet51
-variable {h f A B g Γ R:BiPoly K}
-local notation "V("p")" => eval₂RingHom φ p
-open Module
-variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-namespace Grove
-open B6407Prefix.Jet49
-local notation (priority := high) "X" => Polynomial.X
-variable {v:Curve K} {cap:ℕ}
 section
 def bounty (grid:Bool) (n:ℕ) (off:Bool) :=
  if grid then
-  if n=0 then 1706 else if n≤2 then 3412 else
-  if n=5 then 6392 else if n=4∧off then 4160 else 3992
+  if n=0 then 2173 else if n≤2 then 3006 else
+  if n=5 then 6538 else if n=4∧off then 4713 else 4545
  else 0
 def fit51 (grid:Bool) (p:K[X]):Bool:=grid && decide (p.eval 0=0)
 structure Rack (K:Type) [Field K] where
@@ -165,15 +138,15 @@ def Scene.inputs (v:Curve K) (grid:Bool) (n:ℕ) (off:Bool) :=
   (n=4 → off=false→ v.a.eval 0≠0→∃z:K,OrdinaryOrder (v.f+C (C z)*v.h) 5))
 def Rack.contract (b:Scene v cap h f) (grid:Bool) (n:ℕ) (off:Bool)
   (d:Hasse E) (S:Finset (v.Sect cap)) :=
- ∃a:Bool→ Rack K,145*(a false).cost+263*(a true).cost≤
-  408*(bounty grid n off+120*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
+ ∃a:Bool→ Rack K,4*(a false).cost+21*(a true).cost≤
+  25*(bounty grid n off+120*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
   Rack.built a grid b d S
 end
 section
 theorem rateBand51 (mode:Bool) (j r:ℕ) (lo:2≤ j) (hi:j≤ r) :
   3*r≤2*tStep mode j r∧tStep mode j r≤2*r:=by
- simp only [tStep,tRate,rRate]
- cases mode<;>simp only [ite_true,ite_false,Bool.false_eq_true]<;>split_ifs<;>omega
+ simp only[tStep,tRate,rRate]
+ cases mode<;>simp only[ite_true,ite_false,Bool.false_eq_true]<;>split_ifs<;>omega
 theorem rateBounds51 (hit:Bool) (s:v.Sect cap) (hp:v.Prim) :
   3*s.r≤2*rate51 hit s.M s.r cap∧rate51 hit s.M s.r cap≤2*s.r:=by
  let j:=depth51 hit s.M s.r cap
@@ -181,16 +154,16 @@ theorem rateBounds51 (hit:Bool) (s:v.Sect cap) (hp:v.Prim) :
  change 0< j∧j≤ cap+1∧s.M j=s.r∧_ at q
  change 3*s.r≤2*billRate hit (s.M 1) j s.r∧billRate hit (s.M 1) j s.r≤2*s.r
  by_cases z:j=1
- ·have e:s.M 1=s.r:=by rw [←z];exact q.2.2.1
+ ·have e:s.M 1=s.r:=by rw[←z];exact q.2.2.1
   have le:=s.le_first hp
-  rw [Curve.Sect.m,s.zero,Nat.sub_zero,e] at le
-  rw [z,e]
+  rw[Curve.Sect.m,s.zero,Nat.sub_zero,e] at le
+  rw[z,e]
   generalize s.r=x at *
   interval_cases x<;>cases hit<;> decide +kernel
  have hi:j≤ s.r:=by
   rcases q.2.2.2 with pos|⟨_,u⟩|zero
   ·have l:=CurveBill.live s (j-1) pos
-   rw [Nat.sub_add_cancel q.1] at l
+   rw[Nat.sub_add_cancel q.1] at l
    exact l.trans (s.leR _)
   ·have h:=s.leR 1
    omega
@@ -198,7 +171,7 @@ theorem rateBounds51 (hit:Bool) (s:v.Sect cap) (hp:v.Prim) :
    have l:last51 s.M s.r cap≤1:=by
     apply Finset.sup_le
     intro i _
-    rw [ite_eq_right (by rw [zero];omega:¬s.M i< s.r)]
+    rw[ite_eq_right (by rw[zero];omega:¬s.M i< s.r)]
     omega
    unfold j depth51
    have h:=s.leR 1
@@ -214,75 +187,48 @@ open B6401KerDOrders B6407Prefix
 variable {grid off:Bool} {n:ℕ}
 theorem gridMarked (u:Scene.inputs v grid n off) (s:v.Sect cap)
   (ht:fit51 grid s.P=true) (eq:s.M 1=3):s.marked51:=by
- simp only [fit51,Bool.and_eq_true,decide_eq_true_eq] at ht
+ simp only[fit51,Bool.and_eq_true,decide_eq_true_eq] at ht
  obtain ⟨core,co,_⟩:=u.2.2.2 ht.1
  have en:=core.first s ht.2
- rw [Curve.Sect.m,s.zero,Nat.sub_zero,eq] at en
+ rw[Curve.Sect.m,s.zero,Nat.sub_zero,eq] at en
  have o:=co en.symm
- have h:v.h.coeff 1=0:=by simp [Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C]
+ have h:v.h.coeff 1=0:=by simp[Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C]
  have z:cut v.v 2:=by
-  rw [cut,X_pow_dvd_iff]
+  rw[cut,X_pow_dvd_iff]
   intro i hi
   have e:=o (i+1) 2 (by omega)
-  rw [corrected,coeff_add,coeff_C_mul,coeff_X_mul,h,add_zero,coeff_X_mul] at e
+  rw[corrected,coeff_add,coeff_C_mul,coeff_X_mul,h,add_zero,coeff_X_mul] at e
   simpa [Curve.f,coeff_add,coeff_C_mul_X_pow,coeff_C_mul,coeff_X,coeff_C] using e
  have b1:cut v.b 1:=(cutB _ cap).down (show 1≤ Curve.Sect.b v cap by have:=s.cb 1;omega)
- have x:cut s.P 1:=by rw [cut,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero];exact ht.2
+ have x:cut s.P 1:=by rw[cut,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero];exact ht.2
  have bi:cut (v.b*s.P).derivative 2:=by
   obtain ⟨p,hp⟩:=b1.mul x
-  rw [hp,show 1+1=2 by decide,sq,derivative_mul,derivative_mul,derivative_X,one_mul,mul_one,
+  rw[hp,show 1+1=2 by decide,sq,derivative_mul,derivative_mul,derivative_X,one_mul,mul_one,
    CharTwo.add_self_eq_zero,zero_mul,zero_add]
-  rw [cut,sq];exact dvd_mul_right _ _
+  rw[cut,sq];exact dvd_mul_right _ _
  have K:=s.leR 1
  have:=s.rc
  exact ⟨eq,(z.add bi).toOrd (by omega)⟩
 theorem markedLevel (u:Scene.inputs v grid n off) (s:v.Sect cap)
   (ht:fit51 grid s.P=true):s.M 1=n:=by
- simp only [fit51,Bool.and_eq_true,decide_eq_true_eq] at ht
+ simp only[fit51,Bool.and_eq_true,decide_eq_true_eq] at ht
  simpa [Curve.Sect.m] using (u.2.2.2 ht.1).1.first s ht.2
 end
-end Grove
-end Sections51
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
-open Polynomial
-open scoped Classical
-set_option maxHeartbeats 750000
-set_option maxRecDepth 6300
-variable {K:Type} [Field K] [CharP K 2]
-noncomputable section
-open B6401ContactKerD
-open FifthJet
-namespace Sections51
-local notation "E" => FractionRing K[X]
-local notation "φ" => algebraMap K[X] E
-variable {d:Hasse (FractionRing K[X])}
-variable (N:Native (F:=K) d)
-open Jet51
-variable {h f A B g Γ R:BiPoly K}
-local notation "V("p")" => eval₂RingHom φ p
-open Module
-variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-namespace Grove
-open B6407Prefix.Jet49
-local notation (priority := high) "X" => Polynomial.X
-variable {v:Curve K} {cap:ℕ}
 open B6401KerDOrders B6407Prefix
 variable {grid off:Bool} {n:ℕ}
+section
 structure Stands (v:Curve K) (cap:ℕ) (grid:Bool) (n:ℕ) (off:Bool) where
  p:v.Forest cap
  u:Scene.inputs v grid n off
  added:ℕ→ Finset (v.Sect cap)
- zero:∀j s,s∈added j→ s.m j=0∧fit51 grid s.P=true∧((j=0∧n=0)∨(j=1∧n=4))
+ zero:∀j s,s∈added j→ s.m j=0∧fit51 grid s.P=true∧((j=0∧n=0)∨(j=1∧(n=4∨n=2)))
  inj:∀j,Set.InjOn (fun s:v.Sect cap=>s.key j) ↑(added j)
 namespace Stands
 variable (w:Stands v cap grid n off)
 def all (j:ℕ):=w.p.S j ∪ w.added j
 def cover (S:Finset (v.Sect cap)) := ∀s∈S,∀j,s.m j=0→ fit51 grid s.P=true→
- ((j=0∧n=0)∨(j=1∧n=4)) → ∃t∈w.added j,t.key j=s.key j
+ ((j=0∧n=0)∨(j=1∧(n=4∨n=2))) → ∃t∈w.added j,t.key j=s.key j
 def keys:=(w.all 0).image (fun s=>s.P.eval 0)
 def part (y:K) (j:ℕ):=(w.all j).filter (fun s=>s.P.eval 0=y)
 theorem disj (j:ℕ):Disjoint (w.p.S j) (w.added j):=by
@@ -303,7 +249,7 @@ theorem once {j:ℕ} (s:v.Sect cap) (hs:s∈w.all (j+1)):0< s.m j:= by
  ·exact ((w.p.row _).pos s pos).trans_le (CurveBill.falls s (Nat.le_succ j))
  obtain ⟨_,u,k⟩:=w.zero _ s z
  have e:=markedLevel w.u s u
- rw [show j=0 by omega,Curve.Sect.m,s.zero,e]
+ rw[show j=0 by omega,Curve.Sect.m,s.zero,e]
  omega
 theorem before {j:ℕ} (s:v.Sect cap) (hs:s∈w.all (j+1)) :
   ∃t∈w.all j,t.key j=s.key j:=by
@@ -318,10 +264,10 @@ theorem included {j:ℕ} (s:v.Sect cap) (hs:s∈w.all j):s.P.eval 0∈w.keys:=by
  | zero=>exact Finset.mem_image_of_mem _ hs
  | succ j ih=>
   obtain ⟨t,ht,u⟩:=w.before s hs
-  rw [←firstKey u];exact ih t ht
+  rw[←firstKey u];exact ih t ht
 theorem selects (p:v.Forest cap) (u:Scene.inputs v grid n off) (S:Finset (v.Sect cap)) :
   ∃w:Stands v cap grid n off,w.p=p∧w.cover S:=by
- let R (j:ℕ):=S.filter fun s=>s.m j=0∧fit51 grid s.P=true∧((j=0∧n=0)∨(j=1∧n=4))
+ let R (j:ℕ):=S.filter fun s=>s.m j=0∧fit51 grid s.P=true∧((j=0∧n=0)∨(j=1∧(n=4∨n=2)))
  have pick (j:ℕ):∃added⊆R j,Set.InjOn (fun s:v.Sect cap=>s.key j) ↑added ∧
    ∀s∈R j,∃t∈added,t.key j=s.key j:=by
   let W:=(R j).image (fun s=>s.key j)
@@ -342,37 +288,7 @@ theorem selects (p:v.Forest cap) (u:Scene.inputs v grid n off) (S:Finset (v.Sect
  refine ⟨⟨p,u,added,fun j s h=>(Finset.mem_filter.mp (sub j h)).2,inj⟩,rfl,?_⟩
  exact fun s hs j eq ht hj=>cov j s (Finset.mem_filter.mpr ⟨hs,eq,ht,hj⟩)
 end Stands
-end Grove
-end Sections51
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
-open Polynomial
-open scoped Classical
-set_option maxHeartbeats 750000
-set_option maxRecDepth 6300
-variable {K:Type} [Field K] [CharP K 2]
-noncomputable section
-open B6401ContactKerD
-open FifthJet
-namespace Sections51
-local notation "E" => FractionRing K[X]
-local notation "φ" => algebraMap K[X] E
-variable {d:Hasse (FractionRing K[X])}
-variable (N:Native (F:=K) d)
-open Jet51
-variable {h f A B g Γ R:BiPoly K}
-local notation "V("p")" => eval₂RingHom φ p
-open Module
-variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-namespace Grove
-open B6407Prefix.Jet49
-local notation (priority := high) "X" => Polynomial.X
-variable {v:Curve K} {cap:ℕ}
-open B6401KerDOrders B6407Prefix
-variable {grid off:Bool} {n:ℕ}
 namespace Stands
 variable (w:Stands v cap grid n off)
 section
@@ -389,7 +305,7 @@ theorem reaches (S:Finset (v.Sect cap)) (cov:w.cover S)
  by_cases z:0< s.m (k-1)
  ·obtain ⟨t,ht,u⟩:=(w.p.row (k-1)).cover s z
   exact ⟨t,Finset.mem_union_left _ ht,u⟩
- have flag:hit=true∧((k=1∧s.M 1=0)∨(k=2∧s.M 1=4)):=by
+ have flag:hit=true∧((k=1∧s.M 1=0)∨(k=2∧(s.M 1=4∨s.M 1=2))):=by
   rcases h with l|l|l
   ·exact (z l).elim
   ·exact l
@@ -398,9 +314,9 @@ theorem reaches (S:Finset (v.Sect cap)) (cov:w.cover S)
   have one:last51 s.M s.r cap≤1:=by
    apply Finset.sup_le
    intro i _
-   rw [ite_eq_right (by rw [l];omega:¬s.M i< s.r)]
+   rw[ite_eq_right (by rw[l];omega:¬s.M i< s.r)]
    omega
-  have eq:k=1:=by unfold k depth51;rw [m0,ite_eq_right (by omega),max_eq_left one]
+  have eq:k=1:=by unfold k depth51;rw[m0,ite_eq_right (by omega),max_eq_left one]
   exact ⟨hu,Or.inl ⟨eq,m0⟩⟩
  have:=markedLevel w.u s flag.1
  obtain ⟨t,ht,u⟩:=cov s hs (k-1) (by omega) flag.1 (by omega)
@@ -412,18 +328,18 @@ theorem reachCap {j:ℕ} (s:v.Sect cap) (hs:s∈w.all j):j≤ cap:=by
   have h:=CurveBill.live s j (w.once s hs)
   exact (h.trans (s.leR _)).trans s.rc
 theorem firstFit {s t:v.Sect cap} {j:ℕ} (u:s.key j=t.key j) :
-  fit51 grid s.P=fit51 grid t.P:=by rw [fit51,fit51,firstKey u]
+  fit51 grid s.P=fit51 grid t.P:=by rw[fit51,fit51,firstKey u]
 theorem firstMode {s t:v.Sect cap} {j:ℕ} (u:s.key j=t.key j) :
   s.M 1=t.M 1:=s.same t 1 (((s.keyeq t j).mp u).down (by omega))
 theorem terminalPay (plan:Bool) (s:v.Sect cap) :
   let hit:=fit51 grid s.P
   let j:=depth51 hit s.M s.r cap
   billMass plan hit (s.M 1) j s.r=earned plan hit s.r (billRate hit (s.M 1) j s.r):=by
- dsimp only [billMass]
+ dsimp only[billMass]
  split
  ·next h =>
    have hh:=h.2.2
-   rw [depth51,ite_eq_left ⟨h.1,h.2.1⟩] at hh
+   rw[depth51,ite_eq_left ⟨h.1,h.2.1⟩] at hh
    omega
  rfl
 end
@@ -432,12 +348,12 @@ def mode (y:K):=decide (∃s∈w.all 0,s.P.eval 0=y∧mode51 (fit51 grid s.P) (s
 theorem modeAt {j:ℕ} (s:v.Sect cap) (hs:s∈w.all j):w.mode (s.P.eval 0)=mode51 (fit51 grid s.P) (s.M 1):=by
  obtain ⟨t,ht,eq⟩:=Finset.mem_image.mp (w.included s hs)
  have key (u:v.Sect cap) (v0:u.P.eval 0=s.P.eval 0):u.key 0=s.key 0:=by
-  simp [Curve.Sect.key0,v0]
+  simp[Curve.Sect.key0,v0]
  have same (u:v.Sect cap) (v0:u.P.eval 0=s.P.eval 0):
    mode51 (fit51 grid u.P) (u.M 1)=mode51 (fit51 grid s.P) (s.M 1):=by
-  rw [firstFit (key u v0),firstMode (key u v0)]
+  rw[firstFit (key u v0),firstMode (key u v0)]
  apply Bool.eq_iff_iff.mpr
- rw [mode,decide_eq_true_iff]
+ rw[mode,decide_eq_true_iff]
  constructor
  ·rintro ⟨u,_,e,a⟩
   rwa [same u e] at a
@@ -448,7 +364,7 @@ theorem narrowEq (s t:v.Sect cap) (x:K) (u:narrow grid x s) (b:narrow grid x t) 
   s.key 1=t.key 1:=by
  obtain ⟨es,_,qs,ms⟩:=u
  obtain ⟨et,_,_,mt⟩:=b
- exact s.unique51 t qs (by simp [Curve.Sect.key0,es,et]) (by omega) (by omega)
+ exact s.unique51 t qs (by simp[Curve.Sect.key0,es,et]) (by omega) (by omega)
 def chooseDial (grid:Bool) (v:Curve K) (cap:ℕ) (x:K) :=
  if u:∃s:v.Sect cap,narrow grid x s then
   (Scene.cExist _ u.choose_spec.2.2.1 u.choose_spec.2.2.2).choose
@@ -470,13 +386,13 @@ theorem peerNarrow {j:ℕ} (s:v.Sect cap) (u:Scene.inputs v grid n off) (h:peer 
   narrow grid (s.P.eval 0) s:=by
  obtain ⟨hit,eq,k,p⟩:=h
  have e:s.M 1+s.m 1=s.M 2:=s.step 1
- rw [k] at p
+ rw[k] at p
  exact ⟨rfl,hit,gridMarked u s hit eq,by omega⟩
 theorem horizon (s:v.Sect cap) {j:ℕ} (hs:s∈w.all j) (jp:0< j)
   (t:v.Sect cap) (u:narrow grid (s.P.eval 0) t) :
   peer grid j s∧t.key 1=s.key 1:=by
  obtain ⟨e,ft,q,m⟩:=u
- have key:t.key 0=s.key 0:=by simp [Curve.Sect.key0,e]
+ have key:t.key 0=s.key 0:=by simp[Curve.Sect.key0,e]
  have fit:fit51 grid s.P=true:=(firstFit key).symm.trans ft
  have eq:s.M 1=3:=(firstMode key).symm.trans q.1
  have pos:0< s.m j:=by
@@ -508,7 +424,7 @@ theorem boundedBefore {j:ℕ} (s:v.Sect cap) (hs:s∈w.all (j+1))
  obtain ⟨_,⟨z,_⟩|⟨t,u,_⟩⟩:=specDial (grid:=grid) (cap:=cap) (v:=v) (s.P.eval 0)
  ·exact (nz z).elim
  obtain ⟨⟨ht,k,m,_⟩,_⟩:=w.horizon s hs (Nat.succ_pos _) t u
- rw [show j=0 by omega,show 0+1=1 by decide,k,ht]
+ rw[show j=0 by omega,show 0+1=1 by decide,k,ht]
  decide
 end
 section
@@ -530,19 +446,19 @@ theorem coreCell {j:ℕ} (plan:Bool) (s:v.Sect cap) (hj:j≤ cap) :
   (((a.atLevel s (j+1) (by omega) (by omega)).stamp (mode51 x H)
    (billMass plan x H (j+1) M)).bend
    (chooseDial grid v cap (s.P.eval 0)) (billRate x H (j+1) M)):=by
- rw [cell,dite_eq_left hj]
+ rw[cell,dite_eq_left hj]
 theorem ties (p q:Stamp K) (h:p.link q) (c:K[X]) (sz:X^3∣c)
   (le:c≠0→ p.t≤3+p.r) (d:ℕ):(p.bend c p.t).link (q.bend c d):=by
  by_cases z:c=0
  ·subst c
-  rw [p.bendZero _ rfl]
+  rw[p.bendZero _ rfl]
   refine ⟨h.step,h.share,?_,h.dw,?_,h.sw⟩
   ·simpa only [Stamp.bend,map_zero,zero_pow (by decide:2≠0),zero_mul,add_zero] using h.dg
   simpa only [Stamp.bend,map_zero,zero_pow (by decide:2≠0),zero_mul,add_zero] using h.sg
  exact p.bendLink q sz h (le z) d
 theorem firstLink (plan:Bool) (s:v.Sect cap) :
   (empty K).link (cell a grid plan 0 s):=by
- rw [coreCell _ _ _ (Nat.zero_le cap)]
+ rw[coreCell _ _ _ (Nat.zero_le cap)]
  apply Stamp.bendRoot _ (specDial _).1
  apply Patch.root
  rfl
@@ -553,12 +469,12 @@ theorem nextLink (plan:Bool) {j:ℕ} (s t:v.Sect cap) (hs:s∈w.all (j+1))
  have d:t.M (j+1)=s.M (j+1):=t.same s _ ((t.keyeq s j).mp key)
  have e:billRate (fit51 grid s.P) (s.M 1) (j+1) (s.M (j+1))=
    tStep (mode51 (fit51 grid s.P) (s.M 1)) (j+1) (s.M (j+1)):=ite_eq_right (w.plainBefore s hs)
- rw [coreCell _ _ _ (by omega:j≤ cap),coreCell _ _ _ hj,firstKey key,firstFit key,firstMode key,d,e,←d]
+ rw[coreCell _ _ _ (by omega:j≤ cap),coreCell _ _ _ hj,firstKey key,firstFit key,firstMode key,d,e,←d]
  refine ties _ _ ?_ _ (specDial _).1 ?_ _
  ·exact Patch.attach _ _ a.plane _ _ _ rfl (a.share s t _ key.symm)
  intro z
  have r:=w.boundedBefore s hs z
- rw [←d] at r
+ rw[←d] at r
  exact r
 end
 section
@@ -591,7 +507,7 @@ def bed (plan:Bool) (y:K):Garden K (ℕ×v.Sect cap) where
   | zero=>exact firstLink a plan s
   | succ i=>
    dsimp only
-   rw [prev,dite_eq_left hs]
+   rw[prev,dite_eq_left hs]
    exact w.nextLink a plan s _ hs (w.before s hs).choose_spec.2
  before:=by
   rintro ⟨j,s⟩ h
@@ -602,9 +518,9 @@ def bed (plan:Bool) (y:K):Garden K (ℕ×v.Sect cap) where
    let t:=(w.before s hs).choose
    obtain ⟨ht,k⟩:=(w.before s hs).choose_spec
    right
-   exact ⟨(i,t),(w.memEntries _ _ _).mpr ⟨ht,(firstKey k).trans he⟩,by simp [prev,hs,t]⟩
+   exact ⟨(i,t),(w.memEntries _ _ _).mpr ⟨ht,(firstKey k).trans he⟩,by simp[prev,hs,t]⟩
  H:=altered (w.mode y) h (chooseDial grid v cap y)
  sq:=by
   obtain ⟨z,e⟩:=tiltAtSq (w.mode y) h
   refine ⟨z+C (chooseDial grid v cap y),?_⟩
-  rw [altered,e,CharTwo.add_sq]
+  rw[altered,e,CharTwo.add_sq]

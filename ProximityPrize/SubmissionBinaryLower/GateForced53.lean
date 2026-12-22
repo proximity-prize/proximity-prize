@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GateFourth41
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates.Forced53
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N)
@@ -21,7 +22,7 @@ private theorem fixed_tests_sum48 {R:Type} [Fintype R] (m s b J T:ℕ)
   (cnt:Fintype.card R=n) (eq: ∀j,g j=m):
   (∑j,Fintype.card (B6402RegularSystem.Tests (g j) s b J T)) =
   n*(feeRows m s b J*(T+1)):=by
- simp only [eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,cnt,
+ simp only[eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,cnt,
   B6402RegularSystem.card_tests m s b J T lo hi]
  rfl
 local notation "K" => BinaryIRSProfile.Field
@@ -36,19 +37,19 @@ private theorem g2_src_8607:
    ![11327563,54284870302,0,56921750303730754,340752617233657882084,0,0,0]:=by
  apply extendPairReceipt 1048575 1376 8918 1377 3770 0 1376 0 1377 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
-  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
-  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_src_full:
   affineMoments 1048575 1376 8918 8918 =
    ![11328939,54297140094,0,56934616099931154,340867341538376848884,0,0,0]:=by
- rw [show (8918:ℕ)=8917+1 by decide,momentsNext,g2_src_8607]
+ rw[show (8918:ℕ)=8917+1 by decide,momentsNext,g2_src_8607]
  decide +kernel
 private theorem g2_src_moments:
   moments 1048575 1376 8918 =
    (11328939,54297140094,56934616099931154,340867341538376848884):=by
- rw [moments_eq_affineMoments,g2_src_full];rfl
+ rw[moments_eq_affineMoments,g2_src_full];rfl
 private theorem g2_cof_early:
   affineMoments 1048575 1375 8913 1376 =
    ![947376,868428000,0,910611455886000,939295716746409000,0,0,0]:=
@@ -58,19 +59,19 @@ private theorem g2_cof_8602:
    ![11313144,54184757592,0,56816774633942400,339932721278355097200,0,0,0]:=by
  apply extendPairReceipt 1048575 1375 8913 1376 3768 0 1375 0 1376 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
-  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
-  constructor<;>simp only [diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_cof_full:
   affineMoments 1048575 1375 8913 8913 =
    ![11314519,54197011592,0,56829623871047775,340047233679438199200,0,0,0]:=by
- rw [show (8913:ℕ)=8912+1 by decide,momentsNext,g2_cof_8602]
+ rw[show (8913:ℕ)=8912+1 by decide,momentsNext,g2_cof_8602]
  decide +kernel
 private theorem g2_cof_moments:
   moments 1048575 1375 8913 =
    (11314519,54197011592,56829623871047775,340047233679438199200):=by
- rw [moments_eq_affineMoments,g2_cof_full];rfl
+ rw[moments_eq_affineMoments,g2_cof_full];rfl
 private theorem g2_loc_4192_1550:
   rankKerD 4248 1376=21255244380∧localMoment 4248 1376=70499022940992:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
@@ -102,8 +103,8 @@ private theorem g2_loc_3847_1549:
   rankKerD 3769 1375=16412452315∧localMoment 3769 1375=49248466402280:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):ℕ:=
- 6000*A6430+470*(regular f).card+624*241443+2792*(three f).card -
-  624*(f.WF - 5242874) - 1
+ 6000*A6430+470*(regular f).card+624*240003+2792*(three f).card -
+  624*(f.WF-5242874)-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  if f.k i=0 then 4248
  else if f.k i=1 then 3624
@@ -112,8 +113,8 @@ noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:
 noncomputable def gate2Miss {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  if i∈regular f then 235 else 0
 def gate2LocalCost (q T H m k:ℕ):ℤ:=
- (rankKerD m 1376:ℤ)*(T+1) - q*localMoment m 1376 -
-  ((rankKerD (m - k) 1375:ℤ)*((T:ℤ) - H+1) - q*localMoment (m - k) 1375)
+ (rankKerD m 1376:ℤ)*(T+1)-q*localMoment m 1376 -
+  ((rankKerD (m-k) 1375:ℤ)*((T:ℤ)-H+1)-q*localMoment (m-k) 1375)
 def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ:ℕ):ℤ:=
  (n₀:ℤ)*gate2LocalCost q T H 4248 0 +
  (n₁:ℤ)*gate2LocalCost q T H 3624 1 +
@@ -121,33 +122,32 @@ def gate2GroupedCost (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ:ℕ):ℤ:=
  (nᵣ:ℤ)*gate2LocalCost q T H 3235 2 +
  (n₃:ℤ)*gate2LocalCost q T H 3772 3
 def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ:ℕ):ℤ:=
- let T:=2000000000*q
- ((W+1)*(((T:ℤ)+1)*11328939 - q*54297140094) -
-  (((T:ℤ)+1)*56934616099931154 - q*340867341538376848884)) -
- ((W - WF+2)*(((T:ℤ) - H+1)*11314519 - q*54197011592) -
-  (((T:ℤ) - H+1)*56829623871047775 - q*340047233679438199200)) -
+ let T:=1972412409*q
+ ((W+1)*(((T:ℤ)+1)*11328939-q*54297140094) -
+  (((T:ℤ)+1)*56934616099931154-q*340867341538376848884)) -
+ ((W-WF+2)*(((T:ℤ)-H+1)*11314519-q*54197011592) -
+  (((T:ℤ)-H+1)*56829623871047775-q*340047233679438199200)) -
  2*(gate2GroupedCost q T H n₀ n₁ n₃ nᵣ nₑ +
   (nᵣ:ℤ)*(feeRows 3235 1376 235 8917:ℤ)*((T:ℤ)+1376*H+1))
 def gate2EncodedMargin (q:ℕ) (upper:Bool) (t n₀ n₁ n₃ nₑ:ℤ):ℤ:=
  if q=1 then
   if upper=false then
-   -2542837982717644428296+4632886285490095*t+29126969055541654*n₀+9249018536411926*n₁+9164001499054872*n₃+21801581680*nₑ
+   -2615234496121660573308+4568981313781646*t+28725197449889064*n₀+9121439777007608*n₁+9037593943238868*n₃+21801581680*nₑ
   else
-   -2542773687351546954932+4632589279366345*t+29126059134743854*n₀+9248627417254126*n₁+9164824053904212*n₃+59216876380*nₑ
+   -2615171996364297430824+4568684307657896*t+28724287529091264*n₀+9121048657849808*n₁+9038416498088208*n₃+59216876380*nₑ
  else
   if upper=false then
-   -5085675964163933986044+9265772568663751*t+58253938096519818*n₀+18498037068199354*n₁+18328002993527700*n₃+43603163360*nₑ
+   -5230468990917479440868+9137962625246853*t+57450394885214638*n₀+18242879549390718*n₁+18075187881895692*n₃+43603163360*nₑ
   else
-   -5085547373431739039316+9265178556416251*t+58252118254924218*n₀+18497254829883754*n₁+18329648103226380*n₃+118433752760*nₑ
-
+   -5230343991402753155900+9137368612999353*t+57448575043619038*n₀+18242097311075118*n₁+18076832991594372*n₃+118433752760*nₑ
 theorem gate2_exact_endpoint (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
   (t:ℤ) (n₀ n₁ n₃ nᵣ nₑ:ℕ) (partition:n₀+n₁+n₃+nᵣ+nₑ=2097152):
-  gate2ExactMargin q (6000*A6430 - 1+470*(nᵣ:ℤ)+624*(241443 - t)+2792*(n₃:ℤ))
+  gate2ExactMargin q (6000*A6430-1+470*(nᵣ:ℤ)+624*(240003-t)+2792*(n₃:ℤ))
    (t+5242874) ((if upper then 42 else 0)*q) n₀ n₁ n₃ nᵣ nₑ =
   gate2EncodedMargin q upper t n₀ n₁ n₃ nₑ:=by
- have part:(nᵣ:ℤ)=2097152 - (n₀:ℤ) - n₁ - n₃ - nₑ:=by omega
+ have part:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases hq with rfl | rfl<;>cases upper <;>
-  norm_num [gate2ExactMargin,gate2EncodedMargin,gate2GroupedCost,gate2LocalCost,feeRows,A6430,
+  norm_num[gate2ExactMargin,gate2EncodedMargin,gate2GroupedCost,gate2LocalCost,feeRows,A6430,
    g2_loc_4192_1550.1,g2_loc_4192_1550.2,g2_loc_4192_1549.1,g2_loc_4192_1549.2,
    g2_loc_3596_1550.1,g2_loc_3596_1550.2,g2_loc_3595_1549.1,g2_loc_3595_1549.2,
    g2_loc_3060_1550.1,g2_loc_3060_1550.2,g2_loc_3058_1549.1,g2_loc_3058_1549.2,
@@ -160,7 +160,7 @@ private theorem gate2_endpoint_positive (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ n�
   (p1:0<gate2ExactMargin q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ):
   0<gate2ExactMargin q W WF H n₀ n₁ n₃ nᵣ nₑ:=by
  have eq:(42*(q:ℤ))*gate2ExactMargin q W WF H n₀ n₁ n₃ nᵣ nₑ =
-   ((42*(q:ℤ)) - H)*gate2ExactMargin q W WF 0 n₀ n₁ n₃ nᵣ nₑ +
+   ((42*(q:ℤ))-H)*gate2ExactMargin q W WF 0 n₀ n₁ n₃ nᵣ nₑ +
    (H:ℤ)*gate2ExactMargin q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ:=by
   unfold gate2ExactMargin gate2GroupedCost gate2LocalCost
   push_cast;ring
@@ -168,17 +168,17 @@ private theorem gate2_endpoint_positive (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ n�
  have hL:42*(q:ℤ)*gate2ExactMargin q W WF H n₀ n₁ n₃ nᵣ nₑ≤0:=
   mul_nonpos_of_nonneg_of_nonpos (by positivity) hle
  have h1:0≤(H:ℤ):=Int.natCast_nonneg H
- have h2:0≤42*(q:ℤ) - H:=by omega
- rcases (show 0<(H:ℤ)∨0<42*(q:ℤ) - H by omega) with a | a
+ have h2:0≤42*(q:ℤ)-H:=by omega
+ rcases (show 0<(H:ℤ)∨0<42*(q:ℤ)-H by omega) with a | a
  ·have:=mul_pos a p1;have:=mul_nonneg h2 p0.le;omega
  ·have:=mul_pos a p0;have:=mul_nonneg h1 p1.le;omega
 def Gate2Pass (q:ℕ) (t n₀ n₁ n₃ nₑ:ℤ):Prop:=
  0<gate2EncodedMargin q false t n₀ n₁ n₃ nₑ ∧
  0<gate2EncodedMargin q true t n₀ n₁ n₃ nₑ
 theorem gate2_failure_bounds (q:ℕ) (hq:q=1∨q=2)
-  (t n₀ n₁ n₃ nₑ:ℕ) (h3:n₃≤ t) (hv:n₃≤68460) (hfail: ¬Gate2Pass q t n₀ n₁ n₃ nₑ):
-  t+4*n₀+2*n₁+2*n₃≤551000:=by
- have result:t+4*n₀+2*n₁+2*n₃≤551000:=by
+  (t n₀ n₁ n₃ nₑ:ℕ) (h3:n₃≤ t) (hv:n₃≤75650) (hfail: ¬Gate2Pass q t n₀ n₁ n₃ nₑ):
+  t+4*n₀+2*n₁+2*n₃≤574800:=by
+ have result:t+4*n₀+2*n₁+2*n₃≤574800:=by
   unfold Gate2Pass at hfail
   push Not at hfail
   by_cases h0:0<gate2EncodedMargin q false t n₀ n₁ n₃ nₑ
@@ -190,30 +190,30 @@ theorem gate2_failure_bounds (q:ℕ) (hq:q=1∨q=2)
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤14421 ∧
   E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤2000057792*q) ∧
-  weightedSupportDegree Q wY≤15270122303 ∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤1972470201*q) ∧
+  weightedSupportDegree Q wY≤15297698223 ∧
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(3936:ℤ)*((Az z).card - (A6430:ℤ))≤53918400)
+   2*(3936:ℤ)*((Az z).card-(A6430:ℤ))≤59784000)
 private theorem gate2_src_linear_eq (W q T:ℕ) (h:1048575*8917≤ W) (r:q*8917≤ T+1):
   (linearDimension 1048575 W 1376 q T 8917 1:ℤ) =
-   ((W:ℤ)+1)*(((T:ℤ)+1)*11328939 - q*54297140094) -
-    (((T:ℤ)+1)*56934616099931154 - q*340867341538376848884):=by
+   ((W:ℤ)+1)*(((T:ℤ)+1)*11328939-q*54297140094) -
+    (((T:ℤ)+1)*56934616099931154-q*340867341538376848884):=by
  have ss:=dimension_eq_moments 1048575 W 1376 q T 8917 1 (by decide) (by decide) h r
  dsimp only at ss
- rw [g2_src_moments] at ss
+ rw[g2_src_moments] at ss
  dsimp only at ss
  zify at ss
  linear_combination ss
 private theorem gate2_cof_linear_eq (W WF q T H:ℕ) (hW:WF≤ W) (hT:H≤ T)
-  (h:1048575*8912≤ W - WF) (r:q*8912≤ T - H+1):
-  (linearDimension 1048575 (W - WF) 1375 q (T - H) 8912 2:ℤ) =
-   ((W:ℤ) - WF+2)*(((T:ℤ) - H+1)*11314519 - q*54197011592) -
-    (((T:ℤ) - H+1)*56829623871047775 - q*340047233679438199200):=by
- have cs:=dimension_eq_moments 1048575 (W - WF) 1375 q (T - H) 8912 2 (by decide) (by decide) h r
+  (h:1048575*8912≤ W-WF) (r:q*8912≤ T-H+1):
+  (linearDimension 1048575 (W-WF) 1375 q (T-H) 8912 2:ℤ) =
+   ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*11314519-q*54197011592) -
+    (((T:ℤ)-H+1)*56829623871047775-q*340047233679438199200):=by
+ have cs:=dimension_eq_moments 1048575 (W-WF) 1375 q (T-H) 8912 2 (by decide) (by decide) h r
  dsimp only at cs
- rw [g2_cof_moments] at cs
+ rw[g2_cof_moments] at cs
  dsimp only at cs
  zify [hW,hT] at cs
  linear_combination cs
@@ -229,7 +229,7 @@ private theorem generic_regular_capture_cleared_6430
   (fc:KerDIdx w WF 1→K'[X]) (F:ContactPoly (Polynomial K'))
   (heq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
-  (fweight:wdeg w F≤ WF) (hwf:w - 1≤ WF)
+  (fweight:wdeg w F≤ WF) (hwf:w-1≤ WF)
   (hirrK:Irreducible (liftCRat F)) (total:totalDegree F=5)
   (quartic:(F.coeff 1).natDegree=4) (fdeg: ∀ j,(F.coeff j).natDegree≤5)
   (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
@@ -237,31 +237,31 @@ private theorem generic_regular_capture_cleared_6430
   (kreg: ∀ r,k (reg r)=2) (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
-    Fintype.card (TotalSlots w (W - wdeg w F) (s - 1) q (T - mixed q F) (J - 5)) <
+    Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
    Fintype.card (TotalSlots w W s q T J) +
-    (∑ i,Fintype.card (Seeds (m i - k i) (s - 1) q (T - H)))):
+    (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))):
   ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
    E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF - (w - 1)) ∧
+   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
    (∀ i,resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
    ∀ z ∉ E,∀ (P:K'[X]) (Az:Finset I'),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈Az↔P.eval (x i)=(y i).eval z) →
     W<(∑ i,if i∈Az then 2*m i else 2*b i) →
     BCHKSSubstitutionVanish.triEval Q z P=0:=by
- let JB:=W/(w - 1)
+ let JB:=W/(w-1)
  have exRows:Fintype.card (ExceptionalRows Empty s JB T H Empty.elim)=0:=by
-  simp only [ExceptionalRows,Fintype.card_sigma,Fintype.sum_empty]
+  simp only[ExceptionalRows,Fintype.card_sigma,Fintype.sum_empty]
  have exCols:Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim)=0:=by
-  simp only [ExceptionalColumns,Fintype.card_sigma,Fintype.sum_empty]
+  simp only[ExceptionalColumns,Fintype.card_sigma,Fintype.sum_empty]
  have hae:
    (∑ i,Fintype.card (Seeds (m i) s q T)) +
     (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
     Fintype.card (ExceptionalRows Empty s JB T H Empty.elim) +
-    Fintype.card (TotalSlots w (W - wdeg w F) (s - 1) q (T - mixed q F) (J - 5)) <
+    Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
    Fintype.card (TotalSlots w W s q T J) +
-    (∑ i,Fintype.card (Seeds (m i - k i) (s - 1) q (T - H))) +
+    (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H))) +
     Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim):=by
-  rw [exRows,exCols,add_zero,add_zero]
+  rw[exRows,exCols,add_zero,add_zero]
   exact surplus
  obtain ⟨u,v,n,td,pr,re,_⟩:=interpolate hw hs hH (le_refl JB) x y hy k m reg
   (Empty.elim:Empty→I') br Empty.elim fc F heq height hirr slope inv hirrK total fdeg ord exactOrd
@@ -294,15 +294,15 @@ private theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
   have hk:=kcap i
   have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
   interval_cases hki:f.k i
-  ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
-  ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
-  ·by_cases hr:i∈regular f<;>simp [s0,s1,s2e,s2r,s3,hki,hr,gate2Depth]
-  ·have nr:=notreg (by decide);simp [s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
- simp only [hpart,Finset.sum_add_distrib,← Finset.sum_filter,
+  ·have nr:=notreg (by decide);simp[s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
+  ·have nr:=notreg (by decide);simp[s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
+  ·by_cases hr:i∈regular f<;>simp[s0,s1,s2e,s2r,s3,hki,hr,gate2Depth]
+  ·have nr:=notreg (by decide);simp[s0,s1,s2e,s2r,s3,hki,nr,gate2Depth]
+ simp only[hpart,Finset.sum_add_distrib,← Finset.sum_filter,
   Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
  rfl
 private theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5622500)
+  (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5637500)
   (Az:Finset I) (many:A6430≤ Az.card) (forced:three f ⊆ Az)
   (gapLo:0≤ G_val f.WF f.k Az):
   gate2Weight f < ∑ i:I,if i∈Az then 2*gate2Depth f i else 2*gate2Miss f i:=by
@@ -315,29 +315,29 @@ private theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
   by_cases hA:i∈Az
   ·interval_cases hki:f.k i
-   ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth]
-   ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth]
-   ·by_cases hr:i∈regular f<;>simp [hA,hr,three,hki,gate2Depth]
-   ·have nr:=notreg (by decide);simp [hA,nr,three,hki,gate2Depth]
+   ·have nr:=notreg (by decide);simp[hA,nr,three,hki,gate2Depth]
+   ·have nr:=notreg (by decide);simp[hA,nr,three,hki,gate2Depth]
+   ·by_cases hr:i∈regular f<;>simp[hA,hr,three,hki,gate2Depth]
+   ·have nr:=notreg (by decide);simp[hA,nr,three,hki,gate2Depth]
   ·have n3:i ∉ three f:=fun h3=> hA (forced h3)
-   by_cases hr:i∈regular f<;>simp [hA,hr,n3,gate2Miss]
+   by_cases hr:i∈regular f<;>simp[hA,hr,n3,gate2Miss]
  have hsum:((∑ i:I,if i∈Az then 2*gate2Depth f i else 2*gate2Miss f i:ℕ):ℤ) =
    470*((regular f).card:ℤ)+1544*((three f).card:ℤ)+6000*(Az.card:ℤ) +
    2496*((Az.filter fun i=> f.k i=0).card:ℤ) +
    1248*((Az.filter fun i=> f.k i=1).card:ℤ):=by
-  rw [Nat.cast_sum]
-  simp only [hsplit,Finset.sum_add_distrib,← Finset.sum_filter,
+  rw[Nat.cast_sum]
+  simp only[hsplit,Finset.sum_add_distrib,← Finset.sum_filter,
    Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
   ring
  have ha3:(Az.filter fun i=> 3≤ f.k i).card=(three f).card:=by
   have heq:(Az.filter fun i=> 3≤ f.k i)=three f:=by
    ext i
-   simp only [Finset.mem_filter,three,Finset.mem_univ,true_and]
+   simp only[Finset.mem_filter,three,Finset.mem_univ,true_and]
    have hk:=kcap i
    constructor
    ·intro h;omega
    ·intro h;exact ⟨forced (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩),by omega⟩
-  rw [heq]
+  rw[heq]
  have hapart:(Az.filter fun i=> f.k i=0).card+(Az.filter fun i=> f.k i=1).card +
    (Az.filter fun i=> f.k i=2).card+(Az.filter fun i=> 3≤ f.k i).card=Az.card:=by
   have hp: ∀ i∈Az,
@@ -345,56 +345,56 @@ private theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     (if f.k i=2 then 1 else 0)+(if 3≤ f.k i then 1 else 0)=1:=by
    intro i _;have:=kcap i;interval_cases f.k i<;>decide
   have hs:=Finset.sum_congr (s₁:=Az) rfl hp
-  simp only [Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
+  simp only[Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
    Finset.sum_const,smul_eq_mul,mul_one] at hs
   exact hs
  have hG:G_val f.WF f.k Az =
-   (f.WF:ℤ) - 1048574+((Az.filter fun i=> f.k i=0).card:ℤ) -
-    ((Az.filter fun i=> f.k i=1).card:ℤ) - 3*((Az.filter fun i=> f.k i=2).card:ℤ) -
+   (f.WF:ℤ)-1048574+((Az.filter fun i=> f.k i=0).card:ℤ) -
+    ((Az.filter fun i=> f.k i=1).card:ℤ)-3*((Az.filter fun i=> f.k i=2).card:ℤ) -
     5*((three f).card:ℤ):=by
   unfold G_val
-  rw [ha3,show ((wY - 1:ℕ):ℤ)=1048574 by decide]
+  rw[ha3,show ((wY-1:ℕ):ℤ)=1048574 by decide]
   push_cast
   ring
  have hW:(gate2Weight f:ℤ) =
-   6000*A6430 - 1+470*((regular f).card:ℤ) +
-    624*(241443 - ((f.WF - 5242874:ℕ):ℤ))+2792*((three f).card:ℤ):=by
+   6000*A6430-1+470*((regular f).card:ℤ) +
+    624*(240003-((f.WF-5242874:ℕ):ℤ))+2792*((three f).card:ℤ):=by
   unfold gate2Weight A6430
   omega
  apply Int.ofNat_lt.mp
- rw [hsum,hW]
- rw [hG] at gapLo
+ rw[hsum,hW]
+ rw[hG] at gapLo
  change (A6430:ℕ)≤ Az.card at many
- have hA:(1478581:ℤ)≤(Az.card:ℤ):=by exact_mod_cast many
+ have hA:(1478101:ℤ)≤(Az.card:ℤ):=by exact_mod_cast many
  have hpartZ:((Az.filter fun i=> f.k i=0).card:ℤ) +
    ((Az.filter fun i=> f.k i=1).card:ℤ)+((Az.filter fun i=> f.k i=2).card:ℤ) +
    ((three f).card:ℤ)=(Az.card:ℤ):=by
-  rw [← ha3];exact_mod_cast hapart
- have hA6430:(A6430:ℤ)=1478581:=rfl
- rw [hA6430]
- have hwfZ:((f.WF - 5242874:ℕ):ℤ)=(f.WF:ℤ) - 5242874:=by omega
- rw [hwfZ]
- linarith only [gapLo,hA,hpartZ]
-private theorem gate2_rooms_aux (wf nr n₃:ℕ) (hwfLo:5242874≤ wf) (hwfHi:wf≤5622500)
-  (hnr:2097152 - 230200 - 205379≤ nr):
-  let W:=6000*1478581+470*nr+624*241443+2792*n₃ - 624*(wf - 5242874) - 1
-  1048575*8917≤ W∧1048575*8912≤ W - wf∧wf≤ W:=by
+  rw[← ha3];exact_mod_cast hapart
+ have hA6430:(A6430:ℤ)=1478101:=rfl
+ rw[hA6430]
+ have hwfZ:((f.WF-5242874:ℕ):ℤ)=(f.WF:ℤ)-5242874:=by omega
+ rw[hwfZ]
+ linarith only[gapLo,hA,hpartZ]
+private theorem gate2_rooms_aux (wf nr n₃:ℕ) (hwfLo:5242874≤ wf) (hwfHi:wf≤5637500)
+  (hnr:2097152-234800-226949≤ nr):
+  let W:=6000*1478101+470*nr+624*240003+2792*n₃-624*(wf-5242874)-1
+  1048575*8917≤ W∧1048575*8912≤ W-wf∧wf≤ W:=by
  dsimp only;omega
-private theorem gate2_wmax_aux (wf nr n₃ Wq:ℕ) (hwfLo:5242874≤ wf) (hwfHi:wf≤5622500)
-  (hn₃:n₃≤68460)
+private theorem gate2_wmax_aux (wf nr n₃ Wq:ℕ) (hwfLo:5242874≤ wf) (hwfHi:wf≤5637500)
+  (hn₃:n₃≤75650)
   (hwt:Wq+470*nr ≤
-   (6000*1478581+470*nr+624*241443+2792*n₃ - 624*(wf - 5242874) - 1) +
-    1376*(wf - 1048574)):
-  Wq≤15270122303:=by
+   (6000*1478101+470*nr+624*240003+2792*n₃-624*(wf-5242874)-1) +
+    1376*(wf-1048574)):
+  Wq≤15297698223:=by
  omega
 theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5622500)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5637500)
   (height:mixed q f.F≤42*q) (kcap: ∀ i,f.k i≤3)
-  (h3:count f.k 3≤ f.WF - 5242874)
-  (pCap:count f.k 0+count f.k 1≤230200+2*count f.k 3)
+  (h3:count f.k 3≤ f.WF-5242874)
+  (pCap:count f.k 0+count f.k 1≤234800+2*count f.k 3)
   (evCap:(Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f).card +
-   3*(three f).card≤205379)
-  (vCap:(three f).card≤68460)
+   3*(three f).card≤226949)
+  (vCap:(three f).card≤75650)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY)
   (van: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
@@ -402,9 +402,9 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (agree: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (forced: ∀ z∈S,three f ⊆ Az z)
   (gapLo: ∀ z∈S,0≤ G_val f.WF f.k (Az z))
-  (gapHi: ∀ z∈S,G_val f.WF f.k (Az z)≤71700):
+  (gapHi: ∀ z∈S,G_val f.WF f.k (Az z)≤79500):
   Gate2Certificate u₀ u₁ q S P Az ∨
-   ((f.WF - 5242874)+4*count f.k 0+2*count f.k 1+2*count f.k 3≤551000):=by
+   ((f.WF-5242874)+4*count f.k 0+2*count f.k 1+2*count f.k 3≤574800):=by
  let exc2:=Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f
  have h3eq:(three f).card=count f.k 3:=rfl
  have hpart:count f.k 0+count f.k 1+count f.k 3+(regular f).card+exc2.card=2097152:=by
@@ -416,68 +416,68 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    have hk:=kcap i
    have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
    interval_cases hki:f.k i
-   ·simp [notreg (by decide)]
-   ·simp [notreg (by decide)]
-   ·by_cases hr:i∈regular f<;>simp [hr]
-   ·simp [notreg (by decide)]
+   ·simp[notreg (by decide)]
+   ·simp[notreg (by decide)]
+   ·by_cases hr:i∈regular f<;>simp[hr]
+   ·simp[notreg (by decide)]
   have hs:=Finset.sum_congr (s₁:=Finset.univ) rfl (fun i (_:i∈Finset.univ)=> hp i)
-  simp only [Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
+  simp only[Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
    Finset.sum_const,smul_eq_mul,mul_one,Finset.card_univ,BinaryLargeGap.index_card] at hs
   have hreg:(Finset.univ.filter fun i:I=> i∈regular f)=regular f:=by ext i;simp
-  rw [hreg] at hs
+  rw[hreg] at hs
   exact hs
- by_cases hpass:Gate2Pass q (f.WF - 5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) exc2.card
+ by_cases hpass:Gate2Pass q (f.WF-5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) exc2.card
  ·left
   let H:=mixed q f.F
-  let T:=2000000000*q
+  let T:=1972412409*q
   let W:=gate2Weight f
   have hWint:(W:ℤ) =
-    6000*A6430 - 1+470*((regular f).card:ℤ) +
-    624*(241443 - ((f.WF - 5242874:ℕ):ℤ))+2792*(count f.k 3:ℤ):=by
-   dsimp only [W,gate2Weight,A6430]
-   rw [h3eq]
+    6000*A6430-1+470*((regular f).card:ℤ) +
+    624*(240003-((f.WF-5242874:ℕ):ℤ))+2792*(count f.k 3:ℤ):=by
+   dsimp only[W,gate2Weight,A6430]
+   rw[h3eq]
    omega
-  have hWFint:((f.WF - 5242874:ℕ):ℤ)+5242874=(f.WF:ℤ):=by omega
+  have hWFint:((f.WF-5242874:ℕ):ℤ)+5242874=(f.WF:ℤ):=by omega
   have hp0:0<gate2ExactMargin q W f.WF 0 (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card:=by
-   have he:=gate2_exact_endpoint q hq false (f.WF - 5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card hpart
-   rw [ite_eq_right Bool.false_ne_true,zero_mul,← hWint,hWFint] at he
+   have he:=gate2_exact_endpoint q hq false (f.WF-5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card hpart
+   rw[ite_eq_right Bool.false_ne_true,zero_mul,← hWint,hWFint] at he
    exact he.symm ▸ hpass.1
   have hp1:0<gate2ExactMargin q W f.WF (42*q) (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card:=by
-   have he:=gate2_exact_endpoint q hq true (f.WF - 5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card hpart
-   rw [ite_eq_left rfl,← hWint,hWFint] at he
+   have he:=gate2_exact_endpoint q hq true (f.WF-5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card hpart
+   rw[ite_eq_left rfl,← hWint,hWFint] at he
    exact he.symm ▸ hpass.2
   have hpos:0<gate2ExactMargin q W f.WF H (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card:=
    gate2_endpoint_positive q W f.WF H (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card
     (by rcases hq with rfl | rfl<;>decide) height hp0 hp1
   have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
-  have hEvCap':exc2.card+3*count f.k 3≤205379:=by rw [← h3eq];exact evCap
-  have hRegLo:2097152 - 230200 - 205379≤(regular f).card:=by omega
+  have hEvCap':exc2.card+3*count f.k 3≤226949:=by rw[← h3eq];exact evCap
+  have hRegLo:2097152-234800-226949≤(regular f).card:=by omega
   obtain ⟨hsr,hcr,hWle⟩:=gate2_rooms_aux f.WF (regular f).card (three f).card wfLo wfHi hRegLo
   have hrt:q*8917≤ T+1:=by rcases hq with rfl | rfl<;>decide
-  have hrc:q*8912≤ T - H+1:=by rcases hq with rfl | rfl<;>omega
+  have hrc:q*8912≤ T-H+1:=by rcases hq with rfl | rfl<;>omega
   have hloc (i:I):
     gate2LocalCost q T H (gate2Depth f i) (f.k i) =
      (Fintype.card (Seeds (gate2Depth f i) 1376 q T):ℤ) -
-      Fintype.card (Seeds (gate2Depth f i - f.k i) 1375 q (T - H)):=by
+      Fintype.card (Seeds (gate2Depth f i-f.k i) 1375 q (T-H)):=by
    have hd:gate2Depth f i≤4248:=by unfold gate2Depth;split_ifs<;>omega
    have hr1:q*(1376+2*gate2Depth f i)≤ T+1:=by rcases hq with rfl | rfl<;>omega
-   have hr2:q*(1375+2*(gate2Depth f i - f.k i))≤ T - H+1:=by
+   have hr2:q*(1375+2*(gate2Depth f i-f.k i))≤ T-H+1:=by
     have:=Nat.sub_le (gate2Depth f i) (f.k i)
     rcases hq with rfl | rfl<;>omega
    have a:=seeds_exact (gate2Depth f i) 1376 q T hr1
-   have b:=seeds_exact (gate2Depth f i - f.k i) 1375 q (T - H) hr2
+   have b:=seeds_exact (gate2Depth f i-f.k i) 1375 q (T-H) hr2
    unfold gate2LocalCost
    zify [hT] at a b
-   linarith only [a,b]
+   linarith only[a,b]
   have hlow:=(linearDimension_bounds wY W 1376 q T 8917 (by decide) hsr).1
-  have hhigh:=(linearDimension_bounds wY (W - f.WF) 1375 q (T - H) 8912 (by decide) hcr).2
+  have hhigh:=(linearDimension_bounds wY (W-f.WF) 1375 q (T-H) 8912 (by decide) hcr).2
   have hse:=gate2_src_linear_eq W q T hsr hrt
   have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
   let R:= ↥(regular f)
   have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
   have hRdepth (r:R):gate2Depth f r.val=3235:=by
    have hr:=(Finset.mem_filter.mp r.property).2.1
-   simp [gate2Depth,hr,r.property]
+   simp[gate2Depth,hr,r.property]
   have hTestsSum:
     (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f r.val) 1376 235 8917 (T+1376*H))) =
      (regular f).card*(feeRows 3235 1376 235 8917*(T+1376*H+1)):=by
@@ -486,22 +486,22 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have hsurp:
     (∑ i,Fintype.card (Seeds (gate2Depth f i) 1376 q T)) +
      (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f r.val) 1376 235 8917 (T+1376*H))) +
-     Fintype.card (TotalSlots wY (W - wdeg wY f.F) 1375 q (T - H) 8912) <
+     Fintype.card (TotalSlots wY (W-wdeg wY f.F) 1375 q (T-H) 8912) <
     Fintype.card (TotalSlots wY W 1376 q T 8917) +
-     ∑ i,Fintype.card (Seeds (gate2Depth f i - f.k i) 1375 q (T - H)):=by
-   rw [f.fw,hTestsSum]
-   have hlin:(linearDimension wY (W - f.WF) 1375 q (T - H) 8912 2:ℤ) +
+     ∑ i,Fintype.card (Seeds (gate2Depth f i-f.k i) 1375 q (T-H)):=by
+   rw[f.fw,hTestsSum]
+   have hlin:(linearDimension wY (W-f.WF) 1375 q (T-H) 8912 2:ℤ) +
      2*((∑ i,gate2LocalCost q T H (gate2Depth f i) (f.k i)) +
       ((regular f).card:ℤ)*(feeRows 3235 1376 235 8917:ℤ)*((T:ℤ)+1376*H+1)) <
      (linearDimension wY W 1376 q T 8917 1:ℤ):=by
-    rw [gate2_local_cost_grouped f T H kcap]
-    change (linearDimension 1048575 (W - f.WF) 1375 q (T - H) 8912 2:ℤ)+_ <
+    rw[gate2_local_cost_grouped f T H kcap]
+    change (linearDimension 1048575 (W-f.WF) 1375 q (T-H) 8912 2:ℤ)+_ <
      (linearDimension 1048575 W 1376 q T 8917 1:ℤ)
-    rw [hse,hce]
+    rw[hse,hce]
     unfold gate2ExactMargin at hpos
-    dsimp only [T,H,W,exc2] at hpos ⊢
-    linarith only [hpos]
-   simp only [hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
+    dsimp only[T,H,W,exc2] at hpos ⊢
+    linarith only[hpos]
+   simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
    have hcast:(((regular f).card*(feeRows 3235 1376 235 8917*(T+1376*H+1)):ℕ):ℤ) =
      ((regular f).card:ℤ)*(feeRows 3235 1376 235 8917:ℤ)*((T:ℤ)+1376*H+1):=by
     push_cast;ring
@@ -514,32 +514,32 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    (fun i hi=> ⟨⟨i,hi⟩,rfl,rfl⟩)
    (fun i hi=> by
     by_cases hr:i∈regular f
-    ·exact ⟨⟨i,hr⟩,rfl,by simp [gate2Miss,hr]⟩
-    ·exact (hi (by simp [gate2Miss,hr])).elim)
+    ·exact ⟨⟨i,hr⟩,rfl,by simp[gate2Miss,hr]⟩
+    ·exact (hi (by simp[gate2Miss,hr])).elim)
    f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
    (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.quartic f.degree f.ord f.exactOrd
    (fun r=> (Finset.mem_filter.mp r.property).2.1)
    (fun r=> (Finset.mem_filter.mp r.property).2.2) hsurp
   have hEcard:E.card≤2097152*(42*q):=by
    have hRle:Fintype.card R≤2097152:=by
-    rw [hRcard];exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
+    rw[hRcard];exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
    exact exc.trans (Nat.mul_le_mul hRle height)
-  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤2000057792*q:=by
+  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤1972470201*q:=by
    intro j a
-   have:T+1376*H≤2000057792*q:=by dsimp only [T,H];omega
+   have:T+1376*H≤1972470201*q:=by dsimp only[T,H];omega
    exact (zcap j a).trans this
-  have hWmax:weightedSupportDegree Q wY≤15270122303:=by
+  have hWmax:weightedSupportDegree Q wY≤15297698223:=by
    have h1:weightedSupportDegree Q wY+470*(regular f).card ≤
-     W+1376*(f.WF - 1048574):=by simpa only [show wY - 1=1048574 by decide] using wt
+     W+1376*(f.WF-1048574):=by simpa only [show wY-1=1048574 by decide] using wt
    exact gate2_wmax_aux f.WF (regular f).card (three f).card (weightedSupportDegree Q wY) wfLo wfHi vCap h1
   have hRoot: ∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
    intro z hz he
    exact roots z he (P z) (Az z) (deg z hz) (van z hz)
-    (fun i=> by rw [eval_linePow];exact agree z hz i)
+    (fun i=> by rw[eval_linePow];exact agree z hz i)
     (gate2_load f kcap wfLo wfHi (Az z) (many z hz) (forced z hz) (gapLo z hz))
   have hDef: ∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
     (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(3936:ℤ)*((Az z).card - (A6430:ℤ))≤53918400:=by
+    2*(3936:ℤ)*((Az z).card-(A6430:ℤ))≤59784000:=by
    intro z hz
    have hsite (i:I):
      (7872:ℤ)+752*B6402ResidualGap.charge (f.k i) +
@@ -550,33 +550,33 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
     unfold resultantOrder gate2Depth at o
     unfold B6402ResidualGap.charge
-    rw [min_eq_left hk]
+    rw[min_eq_left hk]
     interval_cases h:f.k i
-    ·have nr:=notreg (by decide);simp [h,nr,three] at o ⊢;omega
-    ·have nr:=notreg (by decide);simp [h,nr,three] at o ⊢;omega
-    ·by_cases hr:i∈regular f<;>simp [h,hr,three] at o ⊢<;>omega
-    ·have nr:=notreg (by decide);simp [h,nr,three] at o ⊢;omega
+    ·have nr:=notreg (by decide);simp[h,nr,three] at o ⊢;omega
+    ·have nr:=notreg (by decide);simp[h,nr,three] at o ⊢;omega
+    ·by_cases hr:i∈regular f<;>simp[h,hr,three] at o ⊢<;>omega
+    ·have nr:=notreg (by decide);simp[h,nr,three] at o ⊢;omega
    have hsumL:=Finset.sum_le_sum (fun i (_:i∈Az z)=> hsite i)
-   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.sum_filter,
+   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.sum_filter,
     Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (forced z hz),
     Finset.sum_const,Finset.sum_const,← Finset.mul_sum] at hsumL
-   simp only [nsmul_eq_mul] at hsumL
+   simp only[nsmul_eq_mul] at hsumL
    have hcg:=charge_gap_identity f kcap (Az z)
    have hgg:=gapHi z hz
-   rw [← hcg] at hgg
-   have hfl:wY - 1≤ f.WF:=f.lower
+   rw[← hcg] at hgg
+   have hfl:wY-1≤ f.WF:=f.lower
    have hintW:(weightedSupportDegree Q wY:ℤ)+470*((regular f).card:ℤ) ≤
-     (6000*A6430 - 1+470*((regular f).card:ℤ) +
-      624*(241443 - ((f.WF - 5242874:ℕ):ℤ))+2792*((three f).card:ℤ)) +
-     1376*((f.WF:ℤ) - 1048574):=by
+     (6000*A6430-1+470*((regular f).card:ℤ) +
+      624*(240003-((f.WF-5242874:ℕ):ℤ))+2792*((three f).card:ℤ)) +
+     1376*((f.WF:ℤ)-1048574):=by
     have:=Int.ofNat_le.mpr wt
     push_cast [Nat.cast_sub hfl] at this
-    rw [hWint,← h3eq,show ((wY - 1:ℕ):ℤ)=1048574 by decide] at this
-    linarith only [this]
+    rw[hWint,← h3eq,show ((wY-1:ℕ):ℤ)=1048574 by decide] at this
+    linarith only[this]
    push_cast at hsumL ⊢
-   change _≤(53918400:ℤ)
-   dsimp only [A6430] at hintW ⊢
+   change _≤(59784000:ℤ)
+   dsimp only[A6430] at hintW ⊢
    omega
   exact ⟨Q,E,qn,qd,hEcard,hSeed,hWmax,hRoot,hDef⟩
  ·right
-  exact gate2_failure_bounds q hq (f.WF - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) exc2.card h3 vCap hpass
+  exact gate2_failure_bounds q hq (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) exc2.card h3 vCap hpass

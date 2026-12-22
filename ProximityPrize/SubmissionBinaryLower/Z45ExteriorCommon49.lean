@@ -1,6 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.BlockZ50Capture
 import ProximityPrize.SubmissionBinaryLower.ExteriorPlanDefs6412
 import ProximityPrize.SubmissionBinaryLower.BetaKernelZeroMiddleProfile
+
+
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6445Fast49
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY N Ndom)
@@ -28,10 +31,10 @@ local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] rankKerD localMoment
 theorem moments_line6430 (M:Fin 8→ℕ) (q H h W T tau a k:ℤ):
-  37*q*momentFormula M W (T - k*H) q h tau a =
-   (42*q - H)*momentFormula M W (T - k*(5*q)) q 0 tau a +
-   (H - 5*q - h)*momentFormula M W (T - k*(42*q)) q 0 tau a +
-   h*momentFormula M W (T - k*(42*q)) q (37*q) tau a:=by
+  37*q*momentFormula M W (T-k*H) q h tau a =
+   (42*q-H)*momentFormula M W (T-k*(5*q)) q 0 tau a +
+   (H-5*q-h)*momentFormula M W (T-k*(42*q)) q 0 tau a +
+   h*momentFormula M W (T-k*(42*q)) q (37*q) tau a:=by
  unfold momentFormula
  ring
 private theorem ext_tail_at6430 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
@@ -42,24 +45,24 @@ private theorem ext_tail_at6430 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q
  obtain ⟨ord,ex⟩:=(Finset.mem_filter.mp hi).2
  rcases ord with one | two
  ·obtain ⟨L,n,cap,eq⟩:=exceptional_fibre f height i ex
-  have h1:5 - (2*f.k i - 1)=tailDegree f i:=by simp [tailDegree,one]
-  have h2:2*f.k i - 1=tailPower f i:=by simp [tailPower,one]
-  rw [h1] at cap
-  rw [h2] at eq
+  have h1:5-(2*f.k i-1)=tailDegree f i:=by simp[tailDegree,one]
+  have h2:2*f.k i-1=tailPower f i:=by simp[tailPower,one]
+  rw[h1] at cap
+  rw[h2] at eq
   exact ⟨L,n,cap,eq⟩
  ·obtain ⟨L,n,cap,eq⟩:=exceptional_two_of_zero_middle f height mid i two ex
-  have h1:1=tailDegree f i:=by unfold tailDegree;rw [ite_eq_right (fun h=> by omega)]
-  have h2:4=tailPower f i:=by unfold tailPower;rw [ite_eq_right (fun h=> by omega)]
-  rw [h1] at cap
-  rw [h2] at eq
+  have h1:1=tailDegree f i:=by unfold tailDegree;rw[ite_eq_right (fun h=> by omega)]
+  have h2:4=tailPower f i:=by unfold tailPower;rw[ite_eq_right (fun h=> by omega)]
+  rw[h1] at cap
+  rw[h2] at eq
   exact ⟨L,n,cap,eq⟩
 private theorem ext_regular_sum_gen {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0)
   (f:Model u₀ u₁ q) (T H:ℕ):
   (∑ r: ↥(regular f),Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J (T+p.s*H))) =
    (∑ i: ↥(regularSites f),Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (T+p.s*H))):=by
  classical
- rw [Finset.sum_coe_sort (regular f) (fun i:I=> Fintype.card (B6402RegularSystem.Tests (primary p f i) p.s p.b p.J (T+p.s*H)))]
- rw [Finset.sum_coe_sort (regularSites f) (fun i:I=> Fintype.card (B6402RegularSystem.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)))]
+ rw[Finset.sum_coe_sort (regular f) (fun i:I=> Fintype.card (B6402RegularSystem.Tests (primary p f i) p.s p.b p.J (T+p.s*H)))]
+ rw[Finset.sum_coe_sort (regularSites f) (fun i:I=> Fintype.card (B6402RegularSystem.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)))]
  have sub:regular f ⊆ regularSites f:=fun i hi=> by
   obtain ⟨_,hk,hreg⟩:=Finset.mem_filter.mp hi
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,Or.inr hk,hreg⟩
@@ -68,20 +71,20 @@ private theorem ext_regular_sum_gen {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0
    apply Finset.sum_congr rfl
    intro i hi
    obtain ⟨_,hk,hreg⟩:=Finset.mem_filter.mp hi
-   simp [primaryTest,missed,hk,hreg]
+   simp[primaryTest,missed,hk,hreg]
   _=_:=by
    apply Finset.sum_subset sub
    intro i hi hnot
    obtain ⟨_,h12,hreg⟩:=Finset.mem_filter.mp hi
    rcases h12 with h1 | h2
-   ·have hm:missed p f i=0:=by simp [missed,h1,hreg,hr]
-    rw [hm];simp [B6402RegularSystem.Tests,B6402RegularSystem.Slice]
+   ·have hm:missed p f i=0:=by simp[missed,h1,hreg,hr]
+    rw[hm];simp[B6402RegularSystem.Tests,B6402RegularSystem.Slice]
    ·exact (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩)).elim
 theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
   (p:Plan) (hr:p.r=0) (hs:1≤ p.s) (room:4≤ p.J+p.s) (old depthE:ℕ)
   (f:Model u₀ u₁ q)
   (mid:(f.F.coeff 1).coeff 2=0) (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (hH:mixed q f.F≤ q*p.seed) (wf:wY - 1≤ f.WF)
+  (hH:mixed q f.F≤ q*p.seed) (wf:wY-1≤ f.WF)
   (rho:K[X]) (pn:rho≠0) (away: ∀ i:I,rho.eval (BinaryIRSProfile.domain i)≠0)
   (jetFactor: ∀ u:Global K wY (old+2*depthE*rho.natDegree) p.s q (q*p.seed),
    (changedOrdinate (shearRatio d) (source q (q*p.seed) u)).natDegree≤ p.J →
@@ -92,15 +95,15 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
     (∑ i: ↥(regularSites f),Fintype.card (B6402RegularSystem.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (q*p.seed+p.s*mixed q f.F))) +
     Fintype.card (ExceptionalRows49 (↥(exceptionalSites f)) p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val)) +
     Fintype.card (ExteriorTests2 depthE p.J p.s (q*p.seed+p.s*mixed q f.F) rho.natDegree) +
-    Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree - f.WF) (p.s - 1) q (q*p.seed - mixed q f.F) (p.J - 4) d.natDegree (seedDegree d)) <
+    Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree-f.WF) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4) d.natDegree (seedDegree d)) <
    Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree) p.s q (q*p.seed) p.J d.natDegree (seedDegree d)) +
-    (∑ i,Fintype.card (Seeds (primary p f i - f.k i) (p.s - 1) q (q*p.seed - mixed q f.F))) +
+    (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (q*p.seed-mixed q f.F))) +
     Fintype.card (ExceptionalColumns49 (↥(exceptionalSites f)) p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val) (fun e=> tailDegree f e.val))):
   ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ p.J+4*p.s ∧
    E.card≤2097152*mixed q f.F ∧
    (∀ j a,((Q.coeff j).coeff a).natDegree≤ q*p.seed+p.s*mixed q f.F) ∧
    weightedSupportDegree Q wY+2*p.b*(regular f).card ≤
-    old+p.s*(f.WF - (wY - 1)) ∧
+    old+p.s*(f.WF-(wY-1)) ∧
    (∀ i,resultantOrder (primary p f i) (f.k i) p.s ≤
     lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
    ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
@@ -121,19 +124,19 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
   rcases missed_site p f i n with r | e
   ·obtain ⟨_,h12,hreg⟩:=Finset.mem_filter.mp r
    rcases h12 with h1 | h2
-   ·exact (n (by simp [missed,h1,hreg,hr])).elim
-   ·have hm:missed p f i=p.b:=by simp [missed,h2,hreg]
+   ·exact (n (by simp[missed,h1,hreg,hr])).elim
+   ·have hm:missed p f i=p.b:=by simp[missed,h2,hreg]
     exact Or.inl ⟨⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩⟩,rfl,hm.symm⟩
   ·exact Or.inr ⟨⟨i,e⟩,rfl,rfl⟩
  have budget:(∑ i,Fintype.card (Seeds (primary p f i) p.s q (q*p.seed))) +
    (∑ r:R,Fintype.card (B6402RegularSystem.Tests (primary p f r.val) p.s p.b p.J (q*p.seed+p.s*mixed q f.F))) +
    Fintype.card (ExceptionalRows49 E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val)) +
    Fintype.card (ExteriorTests2 depthE p.J p.s (q*p.seed+p.s*mixed q f.F) rho.natDegree) +
-   Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree - wdeg wY f.F) (p.s - 1) q (q*p.seed - mixed q f.F) (p.J - 4) d.natDegree (seedDegree d)) <
+   Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree-wdeg wY f.F) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4) d.natDegree (seedDegree d)) <
   Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree) p.s q (q*p.seed) p.J d.natDegree (seedDegree d)) +
-   (∑ i,Fintype.card (Seeds (primary p f i - f.k i) (p.s - 1) q (q*p.seed - mixed q f.F))) +
+   (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (q*p.seed-mixed q f.F))) +
    Fintype.card (ExceptionalColumns49 E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val) (fun e=> tailDegree f e.val)):=by
-  rw [ext_regular_sum_gen p hr f (q*p.seed) (mixed q f.F),f.fw]
+  rw[ext_regular_sum_gen p hr f (q*p.seed) (mixed q f.F),f.fw]
   exact test
  have cap:=(factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
  obtain ⟨Q,drop,qn,qd,loss,seed,wt,ord,capture⟩:=interpolate_cleared_exterior6419Z50
@@ -150,12 +153,12 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
   Ln (fun e=> by unfold tailPower;split_ifs<;>decide) Lb Lf rho pn away depthE old
   rfl jetFactor (fun e=> (Finset.mem_filter.mp e.property).2.2) budget
  have card:Fintype.card R≤2097152:=by
-  rw [Fintype.card_coe]
+  rw[Fintype.card_coe]
   exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
  exact ⟨Q,drop,qn,qd,loss.trans (Nat.mul_le_mul_right _ card),seed,wt,ord,capture⟩
 theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset J)
   (b extra A:ℕ) (hsub:(Finset.univ.filter fun i=> k i=3) ⊆ Az) (hbase:0<b*A) (agreement:A≤ Az.card):
-  2*(b*A+(∑ i,m i)+extra*(Finset.univ.filter fun i=> k i=3).card) - 1 <
+  2*(b*A+(∑ i,m i)+extra*(Finset.univ.filter fun i=> k i=3).card)-1 <
   ∑ i,if i∈Az then 2*(b+m i+(if k i=3 then extra else 0)) else 2*m i:=by
  have hsplit (i:J):
    (if i∈Az then 2*(b+m i+(if k i=3 then extra else 0)) else 2*m i) =
@@ -163,14 +166,14 @@ theorem load_gen49 {J:Type} [Fintype J] [DecidableEq J] (k m:J→ℕ) (Az:Finset
     (if i∈(Finset.univ.filter fun i=> k i=3) then 2*extra else 0):=by
   by_cases hf:i∈Az
   ·have h3:(k i=3)↔i∈(Finset.univ.filter fun i=> k i=3):=by simp
-   simp only [hf,ite_true,h3]
+   simp only[hf,ite_true,h3]
    split_ifs<;>ring
   ·have n3:i ∉ (Finset.univ.filter fun i=> k i=3):=fun h=> hf (hsub h)
-   simp [hf,n3]
- simp only [hsplit,Finset.sum_add_distrib,← Finset.sum_filter,Finset.filter_mem_eq_inter,
+   simp[hf,n3]
+ simp only[hsplit,Finset.sum_add_distrib,← Finset.sum_filter,Finset.filter_mem_eq_inter,
   Finset.univ_inter,Finset.sum_const,nsmul_eq_mul,Nat.cast_id]
  have hmul:=Nat.mul_le_mul_left b agreement
- rw [← Finset.mul_sum,Nat.mul_left_comm Az.card 2 b,Nat.mul_comm Az.card b,
+ rw[← Finset.mul_sum,Nat.mul_left_comm Az.card 2 b,Nat.mul_comm Az.card b,
   Nat.mul_left_comm (Finset.univ.filter fun i=> k i=3).card 2 extra,
   Nat.mul_comm (Finset.univ.filter fun i=> k i=3).card extra]
  omega
@@ -180,23 +183,23 @@ theorem width_gen49 (p:Plan) (hb:1≤ p.base*A6430) {J:Type} [Fintype J] (m:J→
   (hsum:(∑ i,classMiss p (point i)) = ∑ c,(Nat.cast (cnt c):ℕ)*classMiss p c)
   (h3:e.card=cnt 5):
   ((2*(p.base*A6430+(∑ i,m i) +
-   (p.b+p.boost)*e.card) - 1:ℕ):ℤ)=2*((p.base:ℤ)*A6430 +
-   (∑ c,(cnt c:ℤ)*classMiss p c)+((p.b:ℤ)+p.boost)*cnt 5) - 1:=by
- simp only [Nat.cast_id] at hsum
+   (p.b+p.boost)*e.card)-1:ℕ):ℤ)=2*((p.base:ℤ)*A6430 +
+   (∑ c,(cnt c:ℤ)*classMiss p c)+((p.b:ℤ)+p.boost)*cnt 5)-1:=by
+ simp only[Nat.cast_id] at hsum
  have hmiss:(∑ i,m i) = ∑ c,cnt c*classMiss p c:=
   (Finset.sum_congr rfl (fun i _=> (hclass i).symm)).trans hsum
  have hpos:1≤2*(p.base*A6430+(∑ i,m i) +
    (p.b+p.boost)*e.card):=by
   exact Nat.succ_le_of_lt (Nat.mul_pos (by decide)
    (Nat.add_pos_left (Nat.add_pos_left hb _) _))
- rw [Nat.cast_sub hpos,hmiss,h3]
- simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_sum,Nat.cast_ofNat,Nat.cast_one]
+ rw[Nat.cast_sub hpos,hmiss,h3]
+ simp only[Nat.cast_mul,Nat.cast_add,Nat.cast_sum,Nat.cast_ofNat,Nat.cast_one]
 private theorem count_le49 {α:Type} [Fintype α] (k:α→ℕ) (p:α→Prop) [DecidablePred p]:
   (Finset.univ.filter (fun i=> k i=2∧¬ p i)).card≤(Finset.univ.filter fun i=> k i=2).card:=by
  exact Finset.card_le_card (fun i hi=> Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩)
 private theorem counts_gen49 (cnt:Fin 6→ℕ) (n0 n1 n2 n3 e1 e2 reg:ℕ)
   (all:n0+n1+n2+n3=2097152) (fin:e1≤ n1) (regular:reg≤ n2)
-  (ex:n2 - reg=e2) (c0:cnt 0=n0) (c1:cnt 1=n1 - e1)
+  (ex:n2-reg=e2) (c0:cnt 0=n0) (c1:cnt 1=n1-e1)
   (c2:cnt 2=e1) (c3:cnt 3=reg) (c4:cnt 4=e2) (c5:cnt 5=n3):
   (fun c=> (cnt c:ℤ)) = ![(n0:ℤ),(n1:ℤ)-e1,(e1:ℤ),2097152-(n0:ℤ)-n1-n3-e2,(e2:ℤ),(n3:ℤ)]:=by
  funext c
@@ -216,13 +219,13 @@ theorem counts_native6430 {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q}
  have fin:(B6407BetaMarked.finiteOnes f).card=(nativeFiniteOneSites d.D).card:=by
   have b:B6407BetaMarked.finiteOnes f =
     (Finset.univ.filter fun i=> f.k i=1∧B6407LabelFibre.exceptional f i):=by
-   simp only [B6407BetaMarked.finiteOnes,ite_true]
+   simp only[B6407BetaMarked.finiteOnes,ite_true]
   exact congrArg Finset.card (b.trans (native_representative_marker_sites d).1.symm)
  have exc:=B6407H16Total.exceptional_eq_native d
  have regLe:(regular f).card≤ count f.k 2:=by
   exact count_le49 f.k (B6407LabelFibre.exceptional f)
  exact counts_gen49 (classCount f) d.D.n0 d.D.n1 d.D.n2 d.D.n3 (nativeFiniteOneSites d.D).card
   (B6407H16Total.nativeExceptional d.D) (regular f).card d.D.n_sum_eq_N (finiteOnes_le d.D)
-  (regLe.trans (le_of_eq a₂.symm)) ((congrArg (fun n:ℕ=> n - (regular f).card) a₂).trans exc)
+  (regLe.trans (le_of_eq a₂.symm)) ((congrArg (fun n:ℕ=> n-(regular f).card) a₂).trans exc)
   (c₀.trans a₀.symm) (cOne.trans (congrArg₂ Nat.sub a₁.symm fin)) (c₂.trans fin) c₃
   (c₄.trans exc) (c₅.trans a₃.symm)

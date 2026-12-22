@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaCost39
-import ProximityPrize.SubmissionBinaryLower.AlphaDiscBreakerWall1R6430
+import ProximityPrize.SubmissionBinaryLower.TDich60
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 2500000

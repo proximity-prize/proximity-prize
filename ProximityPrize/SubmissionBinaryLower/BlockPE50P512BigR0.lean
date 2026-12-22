@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -11,8 +12,8 @@ theorem Point39.validPE50P256FiveR0:ValidP45 256 pSpec45 ⟨11281,13428,4270,984
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:256≤H:=by clear * - range;omega
@@ -62,8 +63,8 @@ theorem Point39.validPE50P256FiveR0:ValidP45 256 pSpec45 ⟨11281,13428,4270,984
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.FarP45 at hY
   obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
   clear qn50
@@ -79,9 +80,9 @@ theorem Point39.validPE50P256FiveR0:ValidP45 256 pSpec45 ⟨11281,13428,4270,984
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Near,pSpec45] at hN
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,pSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
   clear qn50
@@ -165,9 +166,9 @@ theorem Point39.validPE50P256FiveR0:ValidP45 256 pSpec45 ⟨11281,13428,4270,984
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Main,pSpec45] at hmt ht
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,pSpec45] at hmt ht
   have rlo:256≤ H:=by clear * - range;omega
   have rhi:H≤256:=by clear * - range;omega
   let s:=2*K-w+3*i-4*v-b
@@ -270,8 +271,8 @@ theorem Point39.validPE50P512TwoR0:ValidP45 (-512) pSpec45 ⟨11311,13422,4241,9
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:512≤H:=by clear * - range;omega
@@ -321,8 +322,8 @@ theorem Point39.validPE50P512TwoR0:ValidP45 (-512) pSpec45 ⟨11311,13422,4241,9
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.FarP45 at hY
   obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
   clear qn50
@@ -338,9 +339,9 @@ theorem Point39.validPE50P512TwoR0:ValidP45 (-512) pSpec45 ⟨11311,13422,4241,9
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Near,pSpec45] at hN
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,pSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
   clear qn50
@@ -424,9 +425,9 @@ theorem Point39.validPE50P512TwoR0:ValidP45 (-512) pSpec45 ⟨11311,13422,4241,9
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Main,pSpec45] at hmt ht
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,pSpec45] at hmt ht
   have rlo:512≤ H:=by clear * - range;omega
   have rhi:H≤512:=by clear * - range;omega
   let s:=2*K-w+3*i-4*v-b
@@ -508,8 +509,8 @@ theorem Point39.validPE50P512BigR0:ValidP45 0 pSpec45 ⟨11284,13433,4203,9829,2
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.ZeroP45 at cost
   clear hsp
   have zlo:512≤H:=by clear * - range;omega
@@ -559,8 +560,8 @@ theorem Point39.validPE50P512BigR0:ValidP45 0 pSpec45 ⟨11284,13433,4203,9829,2
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
   unfold Point39.FarP45 at hY
   obtain ⟨va,residual,rG,re⟩:=numFar50 qn50 b0 bi so evenH hG hw hcase
   clear qn50
@@ -575,9 +576,9 @@ theorem Point39.validPE50P512BigR0:ValidP45 0 pSpec45 ⟨11284,13433,4203,9829,2
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Near,pSpec45] at hN
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Near,pSpec45] at hN
   obtain ⟨M,hM,hML,hMX,hhi,hY0,hY1⟩:=hN
   obtain ⟨hre,hir,hrv,hw1⟩:=numNear50 qn50 src hs3 hv3
   clear qn50
@@ -636,9 +637,9 @@ theorem Point39.validPE50P512BigR0:ValidP45 0 pSpec45 ⟨11284,13433,4203,9829,2
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
   have qn50:=q
   rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
-  simp only [Weight.localPrice]
-  norm_num [Range43] at range
-  simp only [Main,pSpec45] at hmt ht
+  simp only[Weight.localPrice]
+  norm_num[Range43] at range
+  simp only[Main,pSpec45] at hmt ht
   have rlo:512≤ H:=by clear * - range;omega
   let s:=2*K-w+3*i-4*v-b
   let y:=3*r-2*G

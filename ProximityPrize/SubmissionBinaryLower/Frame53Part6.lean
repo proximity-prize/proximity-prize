@@ -1,424 +1,128 @@
 import Mathlib.Tactic
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxRecDepth 9000
 set_option maxHeartbeats 9067500 in
 theorem companionFrame53_6 {k l s a d o Z i b t R H T v g e m C W:ℤ}
-  (s0:0 ≤ i)
-  (s1:0≤b)
-  (s2:0 ≤ i-b)
-  (s3:0 ≤ -i+e)
-  (s4:0≤1-e)
-  (s5:0≤H)
-  (s6:0≤1-i-H)
-  (s8:0 ≤ -2*d+o)
-  (s9:0≤1+2*d-o)
-  (s10:0≤g)
-  (s11:0≤a)
-  (s12:0 ≤ -a-2*d+3*o+i)
-  (s13:0≤Z)
-  (s16:0 ≤ m)
-  (s17:0≤2*o+4*g-m)
-  (s18:0≤k+2*i-m)
-  (s20:0≤t)
-  (s21:0≤k+3*i+T)
-  (s22:0≤1+4*R-e+C)
-  (s23:0≤1+4*T+C)
-  (s24:0 ≤ -l+2*s-o)
-  (s25:0≤2*a+2*i+4*R+m)
-  (s26:0≤k+2*i)
-  (s27:0≤1+2*d+i)
-  (s31:0≤15*k-20*s+3*a+6*d+2*o-Z+50*i-2*b)
-  (s34:0 ≤ -k+2*a-4*H+2*W)
-  (s35:0≤k-2*a+4*H-2*W)
-  (s40:0≤k-2*s+a+2*d-Z+6*i-2*b+4*t+2*v)
-  (s41:0≤7*k-4*l-2*s+2*a+4*d-3*o+25*i-3*b+4*t+2*v)
-  (s42:0≤1+t+v-g)
-  (s50:0 ≤ -s∨0≤l-2*s+o)
-  (s51:0≤a+3*i-C∨0≤4*i-e+4*m-C∨0≤2*a+2*d-3*o+2*i+2*m-C)
-  (s52:0≤a+3*i+2*m-C∨0≤4*i-e+4*m-C)
-  (s53:0 ≤ -l+2*i∨0 ≤ -l-o+2*i-2*g+2*m)
-  (s55:0≤2*o+4*g-3*m∨0≤a-o+i+2*R-2*g+m∧0 ≤ -a+o-i-2*R+2*g-m)
-  (s56:0 ≤ -e∨0 ≤ -g∧0≤2*d-o∨0 ≤ -1+g∧0 ≤ -1-2*d+o)
-  (s57:0 ≤ -b∨0 ≤ -1+a∨0 ≤ -1+k+2*i-m)
-  (s58:0 ≤ -b∨0 ≤ -m∨0 ≤ -1+k+2*i-m)
-  (s59:0 ≤ -b∨0 ≤ -a∨0 ≤ -2+a∨0≤1+k∨0≤R)
-  (s60:0≤a-i+e-m∨0 ≤ -2-a+i-e+m)
-  (s61:0 ≤ -s∨0 ≤ -s-t-R∨0 ≤ -s-T-g)
-  (s62:0 ≤ -s∨0 ≤ -4*s-4*t+C∨0 ≤ -4*s+2*d-o-4*T)
-  (s63:0≤2*a+2*d-2*o+2*R+2*g∨0≤2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
-  (s72:0≤l+o+2*T+2*g∨0 ≤ -2*t-2*R+2*T+2*g)
-  (s74:0≤k-2*a-4*R+4*H∨0≤k+l-o+4*H-2*g)
-  (s77:0 ≤ -g∨0 ≤ -t)
-  (s81:0 ≤ -2-v∨0≤v)
-  (s83:0 ≤ -s∨0 ≤ -1+s)
-  (s87:0 ≤ -1+t-g∨0 ≤ -1-t+g∨0≤t+v-g)
-  (s91:0 ≤ -1-d∨0≤d)
-  (s92:0 ≤ -o∨0 ≤ -1+o)
-  (s103:0 ≤ -s+d∨0 ≤ -1+s-d)
-  (s111:0 ≤ -R+T∨0 ≤ -4+R-T)
-  (s112:0 ≤ -a+Z∨0 ≤ -2+a-Z)
-  (s113:0 ≤ -2-k∨0≤k)
-  (s117:0 ≤ -g∨0 ≤ -1+g)
-  (s126:0 ≤ -k∨0 ≤ -2+k)
-  (s127:0 ≤ -d∨0 ≤ -1+d)
-  (s137:0 ≤ -i∨0 ≤ -1+i)
-  (s158:0 ≤ -m∨0 ≤ -1+m)
-  (s166:0 ≤ -b∨0 ≤ -1+b)
-  (s221:0 ≤ -2+k-2*i∨0 ≤ -k+2*i)
-  (s222:0 ≤ -k-2*i∨0 ≤ -2+k+2*i)
-  (s326:0 ≤ -2-k-2*T∨0≤k+2*T)
-  (s327:0 ≤ -v∨0 ≤ -2+v)
-  (s364:0 ≤ -2*d∨0 ≤ -2+2*d)
-  (s437:0 ≤ -a+2*o+Z∨0 ≤ -2+a-2*o-Z)
-  (s526:0 ≤ -2*s+a-Z∨0 ≤ -2+2*s-a+Z)
-  (s594:0 ≤ -W∨0 ≤ -1+W)
-  (s598:0 ≤ -1-R∨0≤R)
-  (s763:0≤2+a-i+e-m∨0 ≤ -4-a+i-e+m)
-  (s847:0 ≤ -2+2*a-v∨0 ≤ -2*a+v)
-  (s1085:0 ≤ -4+R-T-4*g∨0 ≤ -R+T+4*g) :
+  (a1:0 ≤ i)
+  (d9:0≤b)
+  (n:0 ≤ i-b)
+  (f:0 ≤ -i+e)
+  (J:0≤1-e)
+  (b8:0≤H)
+  (a4:0≤1-i-H)
+  (a8:0 ≤ -2*d+o)
+  (y:0≤1+2*d-o)
+  (V:0≤g)
+  (Q:0≤a)
+  (G:0 ≤ -a-2*d+3*o+i)
+  (c:0≤Z)
+  (b9:0 ≤ m)
+  (U:0≤2*o+4*g-m)
+  (E:0≤k+2*i-m)
+  (u:0≤t)
+  (z:0≤k+3*i+T)
+  (c0:0≤1+4*R-e+C)
+  (F:0≤1+4*T+C)
+  (p:0 ≤ -l+2*s-o)
+  (b0:0≤2*a+2*i+4*R+m)
+  (d4:0≤k+2*i)
+  (e0:0≤1+2*d+i)
+  (a3:0≤15*k-20*s+3*a+6*d+2*o-Z+50*i-2*b)
+  (e1:0 ≤ -k+2*a-4*H+2*W)
+  (d3:0≤k-2*a+4*H-2*W)
+  (L:0≤k-2*s+a+2*d-Z+6*i-2*b+4*t+2*v)
+  (a5:0≤7*k-4*l-2*s+2*a+4*d-3*o+25*i-3*b+4*t+2*v)
+  (N:0≤1+t+v-g)
+  (a7:0 ≤ -s∨0≤l-2*s+o)
+  (a0:0≤a+3*i-C∨0≤4*i-e+4*m-C∨0≤2*a+2*d-3*o+2*i+2*m-C)
+  (q:0≤a+3*i+2*m-C∨0≤4*i-e+4*m-C)
+  (D:0 ≤ -l+2*i∨0 ≤ -l-o+2*i-2*g+2*m)
+  (x:0≤2*o+4*g-3*m∨0≤a-o+i+2*R-2*g+m∧0 ≤ -a+o-i-2*R+2*g-m)
+  (w:0 ≤ -e∨0 ≤ -g∧0≤2*d-o∨0 ≤ -1+g∧0 ≤ -1-2*d+o)
+  (S:0 ≤ -b∨0 ≤ -1+a∨0 ≤ -1+k+2*i-m)
+  (h:0 ≤ -b∨0 ≤ -m∨0 ≤ -1+k+2*i-m)
+  (c3:0 ≤ -b∨0 ≤ -a∨0 ≤ -2+a∨0≤1+k∨0≤R)
+  (P:0≤a-i+e-m∨0 ≤ -2-a+i-e+m)
+  (j:0 ≤ -s∨0 ≤ -s-t-R∨0 ≤ -s-T-g)
+  (r:0 ≤ -s∨0 ≤ -4*s-4*t+C∨0 ≤ -4*s+2*d-o-4*T)
+  (B:0≤2*a+2*d-2*o+2*R+2*g∨0≤2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
+  (b2:0≤l+o+2*T+2*g∨0 ≤ -2*t-2*R+2*T+2*g)
+  (b4:0≤k-2*a-4*R+4*H∨0≤k+l-o+4*H-2*g)
+  (b5:0 ≤ -g∨0 ≤ -t)
+  (c8:0 ≤ -2-v∨0≤v)
+  (K:0 ≤ -s∨0 ≤ -1+s)
+  (A:0 ≤ -1+t-g∨0 ≤ -1-t+g∨0≤t+v-g)
+  (O:0 ≤ -1-d∨0≤d)
+  (b3:0 ≤ -o∨0 ≤ -1+o)
+  (b6:0 ≤ -s+d∨0 ≤ -1+s-d)
+  (a9:0 ≤ -R+T∨0 ≤ -4+R-T)
+  (a2:0 ≤ -a+Z∨0 ≤ -2+a-Z)
+  (c1:0 ≤ -2-k∨0≤k)
+  (c7:0 ≤ -g∨0 ≤ -1+g)
+  (c2:0 ≤ -k∨0 ≤ -2+k)
+  (M:0 ≤ -d∨0 ≤ -1+d)
+  (a6:0 ≤ -i∨0 ≤ -1+i)
+  (c5:0 ≤ -m∨0 ≤ -1+m)
+  (c6:0 ≤ -b∨0 ≤ -1+b)
+  (d5:0 ≤ -2+k-2*i∨0 ≤ -k+2*i)
+  (c9:0 ≤ -k-2*i∨0 ≤ -2+k+2*i)
+  (d6:0 ≤ -2-k-2*T∨0≤k+2*T)
+  (I:0 ≤ -v∨0 ≤ -2+v)
+  (d7:0 ≤ -2*d∨0 ≤ -2+2*d)
+  (b7:0 ≤ -a+2*o+Z∨0 ≤ -2+a-2*o-Z)
+  (d0:0 ≤ -2*s+a-Z∨0 ≤ -2+2*s-a+Z)
+  (c4:0 ≤ -W∨0 ≤ -1+W)
+  (b1:0 ≤ -1-R∨0≤R)
+  (d1:0≤2+a-i+e-m∨0 ≤ -4-a+i-e+m)
+  (d8:0 ≤ -2+2*a-v∨0 ≤ -2*a+v)
+  (d2:0 ≤ -4+R-T-4*g∨0 ≤ -R+T+4*g) :
     0≤41*k-8*l-39*s+8*a+19*d-5*o+6*Z+137*i-14*b+6*t+3*v:=by
  by_contra! hneg
  have hc:41*k-8*l-39*s+8*a+19*d-5*o+6*Z+137*i-14*b+6*t+3*v ≤ -1:=by clear * - hneg; omega
- rcases s83 with s83 | s83
- ·rcases s91 with s91 | s91
-  ·linarith only [hc,s2,s11,s12,s13,s16,s18,s24,s27,s41,s83,s91]
-  ·linarith only [hc,s0,s2,s11,s12,s13,s16,s18,s24,s41,s83,s91]
- ·rcases s61 with s61 | s61 | s61
-  ·linarith only [s61,s83]
-  ·rcases s62 with s62 | s62 | s62
-   ·linarith only [s62,s83]
-   ·rcases s52 with s52 | s52
-    ·rcases s91 with s91 | s91
-     ·linarith only [hc,s2,s3,s4,s9,s12,s13,s18,s20,s24,s25,s41,s61,s83,s91]
-     ·rcases s87 with s87 | s87 | s87
-      ·linarith only [hc,s2,s3,s9,s10,s12,s13,s18,s22,s24,s26,s42,s52,s61,s62,s87,s91]
-      ·rcases s53 with s53 | s53
-       ·rcases s50 with s50 | s50
-        ·linarith only [s50,s83]
-        ·rcases s158 with s158 | s158
-         ·rcases s56 with s56 | s56 | s56
-          ·rcases s103 with s103 | s103
-           ·linarith only [hc,s0,s2,s13,s20,s24,s26,s42,s52,s53,s62,s83,s87,s103,s158]
-           ·linarith only [s3,s9,s50,s53,s56,s103]
-          ·linarith only [s20,s56,s87]
-          ·rcases s137 with s137 | s137
-           ·rcases s103 with s103 | s103
-            ·linarith only [hc,s0,s2,s13,s20,s24,s26,s42,s52,s56,s62,s83,s103,s158]
-            ·linarith only [s9,s50,s53,s103,s137]
-           ·rcases s166 with s166 | s166
-            ·linarith only [hc,s3,s9,s13,s16,s18,s20,s22,s42,s50,s52,s53,s61,s87,s91,s137,s166]
-            ·rcases s59 with s59 | s59 | s59 | s59 | s59
-             ·linarith only [s59,s166]
-             ·linarith only [s3,s4,s20,s25,s59,s61,s83,s158]
-             ·rcases s74 with s74 | s74
-              ·linarith only [hc,s2,s3,s6,s13,s20,s22,s24,s42,s52,s56,s59,s62,s74,s91,s137,s158]
-              ·linarith only [hc,s2,s3,s6,s12,s13,s20,s22,s41,s52,s53,s56,s61,s74,s91,s137,s158]
-             ·linarith only [hc,s2,s3,s9,s13,s20,s22,s42,s50,s52,s53,s59,s61,s87,s91,s137,s158]
-             ·linarith only [s20,s59,s61,s83]
-         ·linarith only [hc,s2,s3,s9,s13,s18,s20,s22,s42,s50,s52,s53,s61,s62,s87,s91,s158]
-       ·linarith only [hc,s2,s3,s4,s12,s13,s18,s20,s31,s40,s42,s52,s53,s62,s87,s91]
-      ·rcases s126 with s126 | s126
-       ·rcases s137 with s137 | s137
-        ·rcases s103 with s103 | s103
-         ·linarith only [hc,s0,s2,s8,s10,s13,s18,s20,s24,s26,s52,s62,s83,s87,s103]
-         ·linarith only [s9,s12,s18,s20,s52,s62,s103,s126,s137]
-        ·rcases s112 with s112 | s112
-         ·linarith only [hc,s2,s3,s16,s18,s20,s22,s24,s25,s31,s41,s52,s61,s91,s112,s137]
-         ·rcases s92 with s92 | s92
-          ·linarith only [s3,s4,s12,s13,s91,s92,s112]
-          ·rcases s56 with s56 | s56 | s56
-           ·linarith only [s3,s56,s137]
-           ·rcases s74 with s74 | s74
-            ·linarith only [hc,s2,s3,s6,s10,s12,s13,s18,s20,s22,s24,s52,s56,s61,s74,s87,s92,s137]
-            ·linarith only [hc,s2,s3,s6,s10,s12,s13,s18,s20,s22,s24,s52,s56,s61,s74,s87,s92,s137]
-           ·rcases s74 with s74 | s74
-            ·rcases s58 with s58 | s58 | s58
-             ·linarith only [hc,s3,s6,s9,s12,s13,s18,s20,s22,s24,s52,s56,s58,s62,s74,s87,s91,s137]
-             ·linarith only [hc,s2,s3,s6,s13,s20,s22,s24,s52,s56,s58,s62,s74,s87,s91,s112,s137]
-             ·linarith only [hc,s2,s3,s6,s9,s12,s13,s20,s22,s24,s52,s56,s58,s62,s74,s87,s91,s137]
-            ·linarith only [hc,s2,s6,s9,s12,s13,s18,s20,s24,s52,s56,s62,s74,s87,s91,s137]
-       ·linarith only [hc,s0,s2,s9,s10,s12,s13,s18,s20,s24,s52,s62,s87,s91,s126]
-    ·rcases s81 with s81 | s81
-     ·linarith only [hc,s2,s3,s9,s10,s13,s17,s18,s22,s25,s40,s41,s42,s52,s61,s62,s81]
-     ·rcases s526 with s526 | s526
-      ·rcases s91 with s91 | s91
-       ·linarith only [hc,s2,s3,s9,s12,s13,s18,s20,s24,s52,s62,s81,s83,s91,s526]
-       ·linarith only [hc,s0,s2,s3,s12,s13,s18,s20,s24,s52,s62,s81,s83,s91,s526]
-      ·rcases s91 with s91 | s91
-       ·linarith only [hc,s2,s3,s4,s9,s12,s18,s20,s24,s25,s41,s61,s83,s91,s526]
-       ·linarith only [hc,s2,s3,s9,s12,s13,s18,s20,s24,s25,s52,s61,s62,s81,s91,s526]
-   ·rcases s166 with s166 | s166
-    ·linarith only [hc,s3,s4,s9,s12,s13,s18,s20,s21,s24,s25,s41,s61,s62,s83,s166]
-    ·rcases s92 with s92 | s92
-     ·rcases s112 with s112 | s112
-      ·linarith only [hc,s2,s3,s4,s9,s18,s20,s21,s24,s25,s31,s40,s61,s62,s83,s112]
-      ·rcases s53 with s53 | s53
-       ·linarith only [hc,s2,s3,s4,s12,s13,s21,s40,s53,s62,s83,s92,s112]
-       ·rcases s56 with s56 | s56 | s56
-        ·linarith only [s2,s3,s56,s166]
-        ·linarith only [s3,s4,s12,s13,s56,s92,s112]
-        ·linarith only [hc,s2,s3,s4,s9,s12,s13,s18,s20,s21,s25,s42,s53,s56,s61,s62,s112]
-     ·linarith only [hc,s2,s3,s4,s9,s12,s13,s17,s18,s20,s21,s24,s25,s42,s61,s62,s92]
-  ·rcases s327 with s327 | s327
-   ·rcases s62 with s62 | s62 | s62
-    ·linarith only [s62,s83]
-    ·rcases s52 with s52 | s52
-     ·rcases s91 with s91 | s91
-      ·linarith only [hc,s2,s3,s4,s9,s12,s13,s17,s18,s23,s24,s41,s52,s61,s83,s91]
-      ·rcases s58 with s58 | s58 | s58
-       ·linarith only [hc,s0,s10,s12,s13,s18,s20,s21,s24,s40,s52,s58,s61,s62,s83,s91]
-       ·rcases s56 with s56 | s56 | s56
-        ·linarith only [hc,s2,s3,s10,s12,s13,s20,s21,s24,s40,s52,s56,s58,s61,s62,s83,s91]
-        ·rcases s112 with s112 | s112
-         ·linarith only [hc,s2,s3,s4,s8,s16,s18,s20,s41,s52,s62,s83,s91,s112,s327]
-         ·linarith only [hc,s2,s3,s4,s10,s12,s13,s20,s21,s24,s40,s52,s56,s58,s61,s62,s112]
-        ·linarith only [hc,s2,s3,s4,s13,s20,s21,s24,s40,s52,s56,s58,s61,s62,s83,s91]
-       ·linarith only [hc,s2,s3,s4,s10,s12,s13,s16,s20,s21,s24,s42,s52,s58,s61,s62,s91]
-     ·rcases s50 with s50 | s50
-      ·linarith only [s50,s83]
-      ·rcases s60 with s60 | s60
-       ·rcases s56 with s56 | s56 | s56
-        ·rcases s126 with s126 | s126
-         ·linarith only [s3,s18,s20,s52,s56,s62,s83,s126]
-         ·rcases s87 with s87 | s87 | s87
-          ·linarith only [hc,s2,s3,s9,s10,s13,s17,s18,s24,s40,s42,s52,s56,s60,s62,s87]
-          ·linarith only [hc,s2,s3,s9,s12,s13,s20,s21,s23,s24,s40,s42,s52,s56,s60,s61,s87]
-          ·rcases s91 with s91 | s91
-           ·linarith only [hc,s0,s1,s9,s12,s13,s24,s40,s52,s56,s60,s62,s91,s126,s327]
-           ·rcases s111 with s111 | s111
-            ·rcases s437 with s437 | s437
-             ·linarith only [hc,s0,s2,s3,s10,s13,s18,s20,s24,s25,s52,s61,s62,s87,s91,s111,s126,s437]
-             ·linarith only [s3,s9,s12,s13,s56,s437]
-            ·rcases s55 with s55 | s55
-             ·linarith only [hc,s0,s2,s3,s9,s13,s18,s20,s24,s52,s55,s60,s62,s87,s126,s327]
-             ·rcases s63 with s63 | s63
-              ·linarith only [hc,s0,s2,s3,s9,s13,s17,s18,s20,s21,s24,s52,s55,s62,s63,s87,s111,s327]
-              ·linarith only [hc,s2,s3,s9,s13,s18,s20,s21,s24,s52,s55,s56,s60,s62,s63,s87,s111,s327]
-        ·rcases s87 with s87 | s87 | s87
-         ·linarith only [hc,s2,s3,s5,s6,s10,s13,s17,s18,s24,s41,s42,s52,s56,s60,s62,s87]
-         ·linarith only [s20,s56,s87]
-         ·linarith only [hc,s2,s3,s5,s6,s13,s17,s18,s20,s24,s52,s56,s60,s62,s83,s87]
-        ·linarith only [hc,s2,s4,s5,s6,s9,s12,s13,s20,s21,s23,s24,s40,s42,s52,s56,s60,s61]
-       ·rcases s111 with s111 | s111
-        ·linarith only [hc,s0,s2,s3,s9,s10,s13,s17,s18,s24,s25,s40,s60,s61,s83,s111]
-        ·rcases s326 with s326 | s326
-         ·rcases s55 with s55 | s55
-          ·rcases s56 with s56 | s56 | s56
-           ·linarith only [hc,s1,s3,s9,s10,s13,s18,s21,s24,s40,s52,s55,s56,s61,s62,s326,s327]
-           ·linarith only [hc,s2,s3,s4,s11,s13,s18,s20,s24,s40,s52,s55,s56,s60,s62]
-           ·linarith only [hc,s2,s3,s4,s9,s11,s13,s21,s23,s24,s40,s52,s55,s56,s60,s61]
-          ·rcases s53 with s53 | s53
-           ·linarith only [hc,s2,s3,s4,s9,s11,s13,s18,s20,s21,s24,s40,s52,s53,s55,s61,s62,s111]
-           ·rcases s63 with s63 | s63
-            ·rcases s58 with s58 | s58 | s58
-             ·rcases s437 with s437 | s437
-              ·linarith only [hc,s0,s12,s13,s20,s21,s24,s42,s53,s55,s58,s61,s63,s111,s327,s437]
-              ·linarith only [hc,s9,s12,s13,s20,s21,s24,s42,s53,s55,s58,s61,s63,s111,s327,s437]
-             ·linarith only [s3,s11,s58,s60]
-             ·linarith only [hc,s2,s3,s9,s13,s17,s20,s23,s42,s50,s52,s53,s55,s58,s61,s63,s111,s327]
-            ·rcases s58 with s58 | s58 | s58
-             ·rcases s77 with s77 | s77
-              ·linarith only [hc,s0,s3,s8,s11,s13,s18,s20,s21,s40,s52,s53,s55,s58,s62,s63,s77,s111]
-              ·linarith only [hc,s3,s8,s11,s13,s18,s21,s40,s41,s50,s53,s55,s58,s63,s77,s111,s327]
-             ·linarith only [s3,s11,s58,s60]
-             ·linarith only [hc,s2,s3,s4,s9,s11,s13,s17,s40,s50,s52,s53,s55,s58,s62,s63,s327]
-         ·linarith only [hc,s0,s2,s3,s9,s10,s11,s13,s17,s24,s40,s52,s61,s62,s83,s326,s327]
-    ·rcases s52 with s52 | s52
-     ·rcases s58 with s58 | s58 | s58
-      ·rcases s87 with s87 | s87 | s87
-       ·linarith only [hc,s10,s13,s17,s18,s21,s23,s24,s31,s42,s52,s58,s61,s62,s83,s87]
-       ·linarith only [hc,s3,s4,s9,s12,s13,s18,s20,s21,s23,s41,s52,s58,s61,s83,s87,s327]
-       ·linarith only [hc,s8,s13,s17,s18,s21,s23,s24,s31,s52,s58,s61,s62,s83,s87,s327]
-      ·rcases s87 with s87 | s87 | s87
-       ·rcases s57 with s57 | s57 | s57
-        ·linarith only [hc,s3,s4,s10,s13,s17,s21,s23,s24,s31,s42,s52,s57,s58,s62,s83,s87]
-        ·rcases s56 with s56 | s56 | s56
-         ·linarith only [hc,s2,s3,s10,s12,s13,s21,s23,s24,s42,s52,s56,s58,s61,s62,s83,s87]
-         ·rcases s127 with s127 | s127
-          ·rcases s112 with s112 | s112
-           ·linarith only [hc,s2,s3,s4,s24,s31,s41,s56,s57,s83,s112,s127]
-           ·linarith only [s3,s4,s12,s13,s56,s112,s127]
-          ·linarith only [hc,s2,s3,s4,s8,s10,s13,s21,s23,s24,s42,s52,s57,s58,s61,s87,s127]
-         ·linarith only [hc,s2,s3,s4,s9,s12,s13,s21,s23,s24,s42,s52,s56,s58,s61,s83,s87]
-        ·linarith only [hc,s2,s3,s4,s9,s10,s12,s13,s16,s17,s23,s24,s42,s52,s57,s62,s87]
-       ·linarith only [hc,s2,s3,s4,s9,s12,s13,s20,s21,s23,s24,s40,s52,s58,s61,s83,s87]
-       ·rcases s57 with s57 | s57 | s57
-        ·linarith only [hc,s8,s11,s13,s17,s21,s23,s24,s31,s52,s57,s58,s62,s83,s87,s327]
-        ·rcases s137 with s137 | s137
-         ·linarith only [hc,s2,s8,s10,s12,s13,s21,s23,s24,s52,s58,s62,s83,s87,s137,s327]
-         ·rcases s56 with s56 | s56 | s56
-          ·linarith only [s3,s56,s137]
-          ·rcases s112 with s112 | s112
-           ·linarith only [hc,s2,s3,s4,s10,s21,s23,s24,s31,s52,s56,s57,s58,s61,s87,s112,s327]
-           ·linarith only [hc,s2,s3,s4,s10,s12,s13,s21,s23,s24,s52,s56,s58,s61,s87,s112,s327]
-          ·linarith only [hc,s2,s3,s4,s9,s12,s13,s21,s23,s24,s52,s56,s58,s61,s83,s87,s327]
-        ·linarith only [hc,s2,s3,s4,s9,s10,s12,s13,s16,s17,s23,s24,s52,s57,s62,s87,s327]
-      ·linarith only [hc,s2,s3,s4,s9,s12,s13,s16,s21,s23,s24,s41,s52,s58,s62]
-     ·rcases s60 with s60 | s60
-      ·rcases s50 with s50 | s50
-       ·linarith only [s50,s83]
-       ·rcases s127 with s127 | s127
-        ·rcases s56 with s56 | s56 | s56
-         ·rcases s92 with s92 | s92
-          ·linarith only [hc,s2,s3,s9,s12,s13,s24,s31,s40,s56,s83,s92]
-          ·rcases s53 with s53 | s53
-           ·linarith only [hc,s2,s3,s11,s13,s21,s31,s40,s53,s56,s62,s83,s127]
-           ·rcases s87 with s87 | s87 | s87
-            ·linarith only [hc,s2,s3,s9,s13,s17,s18,s21,s42,s50,s53,s56,s60,s62,s87,s92]
-            ·linarith only [hc,s2,s3,s9,s12,s13,s20,s21,s24,s40,s53,s56,s60,s61,s87,s127]
-            ·linarith only [hc,s2,s3,s9,s13,s17,s18,s21,s50,s53,s56,s60,s62,s87,s92,s327]
-         ·rcases s222 with s222 | s222
-          ·rcases s847 with s847 | s847
-           ·rcases s112 with s112 | s112
-            ·rcases s57 with s57 | s57 | s57
-             ·linarith only [hc,s10,s13,s24,s31,s42,s56,s57,s112,s127,s222,s847]
-             ·linarith only [hc,s2,s5,s6,s10,s21,s24,s31,s41,s56,s57,s61,s112,s127]
-             ·linarith only [s16,s57,s222]
-            ·linarith only [s5,s6,s12,s13,s56,s112,s127]
-           ·linarith only [hc,s3,s4,s13,s20,s24,s31,s56,s83,s127,s222,s327,s847]
-          ·linarith only [hc,s2,s3,s5,s6,s13,s17,s23,s24,s40,s52,s56,s60,s61,s127,s222]
-         ·linarith only [hc,s2,s5,s6,s9,s12,s13,s18,s20,s23,s24,s40,s42,s52,s56,s60,s61]
-        ·rcases s55 with s55 | s55
-         ·linarith only [hc,s2,s4,s5,s6,s10,s13,s21,s23,s24,s40,s52,s55,s60,s61,s62,s127]
-         ·rcases s63 with s63 | s63
-          ·rcases s53 with s53 | s53
-           ·linarith only [hc,s2,s3,s8,s10,s13,s18,s20,s21,s23,s24,s42,s52,s53,s55,s61,s63,s127]
-           ·rcases s87 with s87 | s87 | s87
-            ·rcases s58 with s58 | s58 | s58
-             ·linarith only [hc,s0,s10,s13,s17,s21,s24,s42,s53,s55,s58,s61,s62,s63,s87,s127]
-             ·linarith only [hc,s2,s3,s8,s10,s13,s18,s21,s23,s24,s42,s52,s55,s58,s61,s63,s87,s127]
-             ·linarith only [hc,s2,s3,s10,s12,s13,s23,s42,s50,s52,s53,s55,s58,s61,s62,s63,s87,s127]
-            ·linarith only [hc,s2,s4,s5,s6,s9,s12,s13,s18,s20,s23,s24,s42,s52,s60,s61,s87,s127]
-            ·rcases s58 with s58 | s58 | s58
-             ·linarith only [hc,s0,s13,s17,s20,s21,s24,s53,s55,s58,s61,s62,s63,s87,s127,s327]
-             ·linarith only [hc,s2,s3,s8,s10,s13,s18,s20,s21,s23,s24,s52,s55,s58,s61,s63,s87,s127]
-             ·linarith only [hc,s2,s3,s12,s13,s20,s23,s50,s52,s53,s55,s58,s61,s62,s63,s87,s127,s327]
-          ·linarith only [hc,s2,s3,s5,s6,s8,s10,s13,s21,s23,s24,s40,s52,s55,s60,s61,s63,s127]
-      ·rcases s72 with s72 | s72
-       ·rcases s598 with s598 | s598
-        ·rcases s594 with s594 | s594
-         ·rcases s58 with s58 | s58 | s58
-          ·rcases s63 with s63 | s63
-           ·rcases s55 with s55 | s55
-            ·linarith only [hc,s3,s9,s13,s18,s21,s23,s24,s25,s40,s52,s55,s58,s60,s61,s63,s598]
-            ·rcases s87 with s87 | s87 | s87
-             ·linarith only [hc,s0,s3,s9,s13,s17,s21,s23,s24,s31,s42,s52,s55,s58,s60,s61,s63,s87]
-             ·rcases s77 with s77 | s77
-              ·linarith only [s20,s77,s87]
-              ·rcases s127 with s127 | s127
-               ·linarith only [hc,s3,s9,s13,s17,s21,s23,s41,s52,s55,s58,s61,s63,s72,s77,s87,s127,s327]
-               ·rcases s53 with s53 | s53
-                ·linarith only [hc,s3,s11,s13,s18,s20,s21,s42,s53,s58,s60,s61,s63,s72,s127,s598]
-                ·rcases s437 with s437 | s437
-                 ·linarith only [hc,s0,s13,s17,s20,s21,s41,s42,s53,s55,s58,s61,s63,s72,s87,s437]
-                 ·linarith only [hc,s3,s9,s13,s17,s20,s21,s24,s42,s53,s58,s60,s61,s127,s437]
-             ·linarith only [hc,s0,s3,s9,s13,s21,s23,s24,s25,s31,s52,s55,s58,s60,s61,s63,s87,s327]
-           ·rcases s55 with s55 | s55
-            ·linarith only [hc,s3,s9,s13,s18,s20,s21,s23,s24,s25,s42,s52,s55,s58,s60,s61,s63,s598]
-            ·linarith only [hc,s3,s5,s8,s13,s21,s23,s24,s31,s34,s41,s52,s55,s58,s60,s61,s63,s594,s598]
-          ·linarith only [s3,s11,s58,s60]
-          ·rcases s55 with s55 | s55
-           ·linarith only [hc,s2,s3,s4,s9,s11,s13,s23,s24,s40,s52,s55,s58,s60,s61,s62]
-           ·rcases s63 with s63 | s63
-            ·linarith only [hc,s0,s2,s3,s9,s13,s17,s20,s23,s24,s42,s52,s55,s58,s60,s61,s63,s598]
-            ·linarith only [hc,s2,s3,s5,s9,s13,s17,s23,s24,s34,s41,s52,s55,s58,s61,s63,s594,s598]
-         ·rcases s53 with s53 | s53
-          ·linarith only [hc,s2,s6,s9,s11,s13,s18,s21,s25,s35,s40,s53,s61,s62,s72,s594,s598]
-          ·rcases s58 with s58 | s58 | s58
-           ·rcases s117 with s117 | s117
-            ·rcases s55 with s55 | s55
-             ·linarith only [hc,s6,s11,s13,s18,s20,s25,s35,s42,s53,s55,s58,s61,s62,s72,s117,s594,s598]
-             ·rcases s63 with s63 | s63
-              ·linarith only [s0,s3,s8,s55,s60,s63,s117]
-              ·linarith only [hc,s0,s3,s8,s13,s18,s21,s40,s53,s55,s58,s60,s61,s63,s117,s598]
-            ·rcases s77 with s77 | s77
-             ·linarith only [s77,s117]
-             ·rcases s364 with s364 | s364
-              ·linarith only [hc,s1,s6,s11,s13,s18,s35,s40,s41,s53,s61,s72,s77,s117,s327,s364,s594]
-              ·rcases s1085 with s1085 | s1085
-               ·rcases s55 with s55 | s55
-                ·linarith only [hc,s3,s4,s9,s11,s13,s20,s21,s42,s53,s55,s58,s61,s72,s117,s598,s1085]
-                ·rcases s63 with s63 | s63
-                 ·linarith only [hc,s0,s3,s6,s8,s10,s13,s20,s21,s23,s35,s42,s52,s53,s55,s58,s61,s63,s594,s1085]
-                 ·linarith only [hc,s3,s8,s13,s21,s40,s42,s53,s55,s58,s61,s63,s72,s77,s327,s598,s1085]
-               ·linarith only [hc,s0,s6,s13,s17,s18,s21,s25,s35,s42,s53,s58,s61,s77,s327,s364,s594,s1085]
-           ·linarith only [s3,s11,s58,s60]
-           ·rcases s763 with s763 | s763
-            ·linarith only [hc,s2,s3,s6,s9,s13,s17,s23,s25,s35,s40,s52,s53,s58,s61,s62,s594,s598,s763]
-            ·rcases s127 with s127 | s127
-             ·linarith only [hc,s2,s3,s5,s6,s9,s11,s13,s17,s23,s40,s52,s53,s58,s61,s127,s763]
-             ·rcases s221 with s221 | s221
-              ·rcases s55 with s55 | s55
-               ·linarith only [hc,s2,s3,s9,s11,s13,s23,s25,s40,s52,s53,s55,s58,s61,s62,s221,s598]
-               ·rcases s63 with s63 | s63
-                ·linarith only [hc,s1,s2,s3,s9,s13,s17,s20,s23,s40,s42,s52,s53,s55,s58,s61,s63,s763]
-                ·linarith only [hc,s2,s3,s8,s11,s13,s23,s31,s40,s52,s53,s55,s58,s61,s63,s127,s598]
-              ·linarith only [s3,s5,s6,s11,s58,s221,s763]
-        ·rcases s55 with s55 | s55
-         ·rcases s57 with s57 | s57 | s57
-          ·linarith only [hc,s0,s3,s9,s11,s13,s21,s23,s24,s40,s52,s55,s57,s60,s61,s62]
-          ·linarith only [hc,s2,s3,s4,s9,s13,s21,s23,s24,s40,s52,s55,s57,s60,s61,s62]
-          ·linarith only [hc,s2,s3,s4,s9,s11,s13,s23,s24,s40,s52,s55,s57,s60,s61,s62]
-         ·rcases s111 with s111 | s111
-          ·linarith only [s10,s61,s83,s111,s598]
-          ·rcases s63 with s63 | s63
-           ·linarith only [hc,s2,s3,s9,s11,s13,s21,s23,s24,s31,s40,s52,s55,s61,s63,s111,s598]
-           ·rcases s53 with s53 | s53
-            ·linarith only [hc,s2,s3,s4,s9,s11,s13,s21,s40,s53,s55,s60,s61,s62,s72,s111]
-            ·rcases s57 with s57 | s57 | s57
-             ·linarith only [hc,s0,s3,s9,s11,s13,s18,s21,s40,s53,s55,s57,s61,s63,s111,s598]
-             ·linarith only [hc,s2,s3,s9,s13,s18,s21,s23,s40,s52,s53,s55,s57,s61,s62,s63,s598]
-             ·linarith only [hc,s0,s2,s3,s9,s11,s13,s23,s40,s52,s53,s55,s57,s61,s62,s63,s598]
-       ·linarith only [hc,s3,s4,s12,s13,s18,s20,s24,s25,s27,s40,s60,s61,s72,s83,s327]
-   ·rcases s62 with s62 | s62 | s62
-    ·linarith only [s62,s83]
-    ·rcases s127 with s127 | s127
-     ·rcases s56 with s56 | s56 | s56
-      ·linarith only [hc,s2,s3,s9,s12,s13,s20,s24,s31,s41,s56,s127,s327]
-      ·rcases s51 with s51 | s51 | s51
-       ·linarith only [hc,s2,s3,s4,s13,s16,s17,s18,s20,s21,s24,s51,s56,s61,s62,s327]
-       ·linarith only [hc,s2,s3,s4,s11,s13,s17,s20,s24,s26,s51,s56,s62,s127,s327]
-       ·linarith only [hc,s2,s3,s4,s13,s16,s17,s18,s20,s21,s24,s51,s56,s61,s62,s327]
-      ·rcases s51 with s51 | s51 | s51
-       ·linarith only [hc,s2,s3,s4,s9,s12,s13,s20,s21,s23,s24,s51,s56,s61,s83,s327]
-       ·rcases s58 with s58 | s58 | s58
-        ·linarith only [hc,s3,s4,s9,s13,s17,s20,s21,s23,s24,s31,s41,s51,s58,s61,s127,s327]
-        ·linarith only [s3,s4,s23,s51,s56,s58,s61,s83]
-        ·linarith only [hc,s2,s3,s4,s9,s11,s13,s17,s23,s24,s41,s51,s56,s58,s61,s127]
-       ·linarith only [hc,s2,s3,s4,s12,s13,s18,s20,s21,s23,s24,s27,s51,s56,s61,s327]
-     ·rcases s51 with s51 | s51 | s51
-      ·linarith only [hc,s2,s3,s4,s8,s10,s13,s16,s18,s20,s21,s24,s51,s61,s62,s127,s327]
-      ·rcases s55 with s55 | s55
-       ·linarith only [hc,s2,s3,s4,s9,s11,s13,s18,s20,s21,s24,s51,s55,s61,s62,s127,s327]
-       ·rcases s58 with s58 | s58 | s58
-        ·rcases s63 with s63 | s63
-         ·linarith only [hc,s0,s3,s9,s13,s17,s20,s21,s23,s24,s42,s51,s55,s58,s61,s63,s127,s327]
-         ·linarith only [hc,s0,s3,s11,s13,s20,s21,s23,s24,s31,s40,s51,s55,s58,s61,s63,s127,s327]
-        ·linarith only [hc,s2,s3,s4,s8,s11,s13,s18,s20,s24,s51,s58,s62,s127,s327]
-        ·rcases s63 with s63 | s63
-         ·linarith only [hc,s0,s2,s3,s9,s11,s13,s17,s20,s23,s24,s42,s51,s55,s58,s61,s63,s327]
-         ·linarith only [hc,s0,s2,s3,s9,s11,s13,s17,s20,s23,s24,s41,s51,s55,s58,s61,s63,s327]
-      ·linarith only [hc,s2,s3,s4,s8,s10,s12,s13,s18,s20,s21,s24,s51,s61,s62,s127,s327]
-    ·rcases s113 with s113 | s113
-     ·rcases s57 with s57 | s57 | s57
-      ·linarith only [hc,s3,s4,s9,s11,s13,s20,s21,s24,s31,s57,s62,s113,s327]
-      ·linarith only [hc,s2,s3,s4,s12,s13,s20,s21,s24,s57,s62,s83,s113,s327]
-      ·linarith only [s3,s4,s16,s57,s113]
-     ·rcases s51 with s51 | s51 | s51
-      ·linarith only [hc,s2,s8,s12,s13,s20,s21,s23,s24,s51,s62,s83,s113,s327]
-      ·rcases s55 with s55 | s55
-       ·linarith only [hc,s2,s3,s9,s11,s13,s20,s21,s23,s24,s31,s51,s55,s61,s62,s113,s327]
-       ·rcases s72 with s72 | s72
-        ·rcases s53 with s53 | s53
-         ·linarith only [hc,s2,s9,s11,s13,s20,s21,s31,s53,s62,s83,s113,s327]
-         ·rcases s58 with s58 | s58 | s58
-          ·rcases s63 with s63 | s63
-           ·linarith only [hc,s0,s9,s13,s17,s20,s21,s41,s53,s55,s58,s61,s63,s72,s327]
-           ·linarith only [hc,s0,s3,s9,s11,s13,s18,s20,s21,s31,s40,s53,s55,s58,s61,s63,s327]
-          ·linarith only [hc,s2,s3,s8,s10,s11,s12,s13,s20,s23,s51,s53,s58,s62,s83,s113,s327]
-          ·rcases s63 with s63 | s63
-           ·linarith only [hc,s2,s3,s9,s12,s13,s20,s23,s40,s51,s53,s55,s58,s61,s63,s72,s327]
-           ·linarith only [hc,s2,s3,s11,s12,s13,s20,s23,s27,s40,s51,s53,s55,s58,s61,s63,s72,s327]
-        ·linarith only [hc,s2,s9,s12,s13,s20,s21,s24,s25,s31,s55,s61,s62,s72,s113,s327]
-      ·linarith only [hc,s2,s9,s12,s13,s18,s20,s21,s23,s24,s31,s51,s62,s113,s327]
+ rcases K with K|K
+ ·rcases O with O|O
+  ·linarith only[hc,n,Q,G,c,b9,E,p,e0,a5,K,O]
+  ·linarith only[hc,a1,n,Q,G,c,b9,E,p,a5,K,O]
+ ·rcases j with j|j|j
+  ·linarith only[j,K]
+  ·rcases r with r|r|r
+   ·linarith only[r,K]
+   ·rcases q with q|q
+    ·rcases O with O|O
+     ·linarith only[hc,n,f,J,y,G,c,E,u,p,b0,a5,j,K,O]
+     ·rcases A with A|A|A
+      ·linarith only[hc,n,f,y,V,G,c,E,c0,p,d4,N,q,j,r,A,O]
+      {rcases D with D|D;{rcases a7 with a7|a7;{linarith only[a7,K]};{rcases c5 with c5|c5;{rcases w with w|w|w;{rcases b6 with b6|b6;{linarith only[hc,a1,n,c,u,p,d4,N,q,D,r,K,A,b6,c5]};{linarith only[f,y,a7,D,w,b6]}};{linarith only[u,w,A]};{rcases a6 with a6|a6;{rcases b6 with b6|b6;{linarith only[hc,a1,n,c,u,p,d4,N,q,w,r,K,b6,c5]};{linarith only[y,a7,D,b6,a6]}};{rcases c6 with c6|c6;{linarith only[hc,f,y,c,b9,E,u,c0,N,a7,q,D,j,A,O,a6,c6]};{rcases c3 with c3|c3|c3|c3|c3;{linarith only[c3,c6]};{linarith only[f,J,u,b0,c3,j,K,c5]};{rcases b4 with b4|b4;{linarith only[hc,n,f,a4,c,u,c0,p,N,q,w,c3,r,b4,O,a6,c5]};{linarith only[hc,n,f,a4,G,c,u,c0,a5,q,D,w,j,b4,O,a6,c5]}};{linarith only[hc,n,f,y,c,u,c0,N,a7,q,D,c3,j,A,O,a6,c5]};{linarith only[u,c3,j,K]}}}}};{linarith only[hc,n,f,y,c,E,u,c0,N,a7,q,D,j,r,A,O,c5]}}};{linarith only[hc,n,f,J,G,c,E,u,a3,L,N,q,D,r,A,O]}}
+      {rcases c2 with c2|c2;{rcases a6 with a6|a6;{rcases b6 with b6|b6;{linarith only[hc,a1,n,a8,V,c,E,u,p,d4,q,r,K,A,b6]};{linarith only[y,G,E,u,q,r,b6,c2,a6]}};{rcases a2 with a2|a2;{linarith only[hc,n,f,b9,E,u,c0,p,b0,a3,a5,q,j,O,a2,a6]};{rcases b3 with b3|b3;{linarith only[f,J,G,c,O,b3,a2]};{rcases w with w|w|w;{linarith only[f,w,a6]};{rcases b4 with b4|b4;{linarith only[hc,n,f,a4,V,G,c,E,u,c0,p,q,w,j,b4,A,b3,a6]};{linarith only[hc,n,f,a4,V,G,c,E,u,c0,p,q,w,j,b4,A,b3,a6]}};{rcases b4 with b4|b4;{rcases h with h|h|h;{linarith only[hc,f,a4,y,G,c,E,u,c0,p,q,w,h,r,b4,A,O,a6]};{linarith only[hc,n,f,a4,c,u,c0,p,q,w,h,r,b4,A,O,a2,a6]};{linarith only[hc,n,f,a4,y,G,c,u,c0,p,q,w,h,r,b4,A,O,a6]}};{linarith only[hc,n,a4,y,G,c,E,u,p,q,w,r,b4,A,O,a6]}}}}}};{linarith only[hc,a1,n,y,V,G,c,E,u,p,q,r,A,O,c2]}}
+    {rcases c8 with c8|c8;{linarith only[hc,n,f,y,V,c,U,E,c0,b0,L,a5,N,q,j,r,c8]};{rcases d0 with d0|d0;{rcases O with O|O;{linarith only[hc,n,f,y,G,c,E,u,p,q,r,c8,K,O,d0]};{linarith only[hc,a1,n,f,G,c,E,u,p,q,r,c8,K,O,d0]}};{rcases O with O|O;{linarith only[hc,n,f,J,y,G,E,u,p,b0,a5,j,K,O,d0]};{linarith only[hc,n,f,y,G,c,E,u,p,b0,q,j,r,c8,O,d0]}}}}
+   {rcases c6 with c6|c6;{linarith only[hc,f,J,y,G,c,E,u,z,p,b0,a5,j,r,K,c6]};{rcases b3 with b3|b3;{rcases a2 with a2|a2;{linarith only[hc,n,f,J,y,E,u,z,p,b0,a3,L,j,r,K,a2]};{rcases D with D|D;{linarith only[hc,n,f,J,G,c,z,L,D,r,K,b3,a2]};{rcases w with w|w|w;{linarith only[n,f,w,c6]};{linarith only[f,J,G,c,w,b3,a2]};{linarith only[hc,n,f,J,y,G,c,E,u,z,b0,N,D,w,j,r,a2]}}}};{linarith only[hc,n,f,J,y,G,c,U,E,u,z,p,b0,N,j,r,b3]}}}
+  ·rcases I with I|I
+   ·rcases r with r|r|r
+    ·linarith only[r,K]
+    ·rcases q with q|q
+     {rcases O with O|O;{linarith only[hc,n,f,J,y,G,c,U,E,F,p,a5,q,j,K,O]};{rcases h with h|h|h;{linarith only[hc,a1,V,G,c,E,u,z,p,L,q,h,j,r,K,O]};{rcases w with w|w|w;{linarith only[hc,n,f,V,G,c,u,z,p,L,q,w,h,j,r,K,O]};{rcases a2 with a2|a2;{linarith only[hc,n,f,J,a8,b9,E,u,a5,q,r,K,O,a2,I]};{linarith only[hc,n,f,J,V,G,c,u,z,p,L,q,w,h,j,r,a2]}};{linarith only[hc,n,f,J,c,u,z,p,L,q,w,h,j,r,K,O]}};{linarith only[hc,n,f,J,V,G,c,b9,u,z,p,N,q,h,j,r,O]}}}
+     ·rcases a7 with a7|a7
+      ·linarith only[a7,K]
+      ·rcases P with P|P
+       {rcases w with w|w|w;{rcases c2 with c2|c2;{linarith only[f,E,u,q,w,r,K,c2]};{rcases A with A|A|A;{linarith only[hc,n,f,y,V,c,U,E,p,L,N,q,w,P,r,A]};{linarith only[hc,n,f,y,G,c,u,z,F,p,L,N,q,w,P,j,A]};{rcases O with O|O;{linarith only[hc,a1,d9,y,G,c,p,L,q,w,P,r,O,c2,I]};{rcases a9 with a9|a9;{rcases b7 with b7|b7;{linarith only[hc,a1,n,f,V,c,E,u,p,b0,q,j,r,A,O,a9,c2,b7]};{linarith only[f,y,G,c,w,b7]}};{rcases x with x|x;{linarith only[hc,a1,n,f,y,c,E,u,p,q,x,P,r,A,c2,I]};{rcases B with B|B;{linarith only[hc,a1,n,f,y,c,U,E,u,z,p,q,x,r,B,A,a9,I]};{linarith only[hc,n,f,y,c,E,u,z,p,q,x,w,P,r,B,A,a9,I]}}}}}}};{rcases A with A|A|A;{linarith only[hc,n,f,b8,a4,V,c,U,E,p,a5,N,q,w,P,r,A]};{linarith only[u,w,A]};{linarith only[hc,n,f,b8,a4,c,U,E,u,p,q,w,P,r,K,A]}};{linarith only[hc,n,J,b8,a4,y,G,c,u,z,F,p,L,N,q,w,P,j]}}
+       {rcases a9 with a9|a9;{linarith only[hc,a1,n,f,y,V,c,U,E,p,b0,L,P,j,K,a9]};{rcases d6 with d6|d6;{rcases x with x|x;{rcases w with w|w|w;{linarith only[hc,d9,f,y,V,c,E,z,p,L,q,x,w,j,r,d6,I]};{linarith only[hc,n,f,J,Q,c,E,u,p,L,q,x,w,P,r]};{linarith only[hc,n,f,J,y,Q,c,z,F,p,L,q,x,w,P,j]}};{rcases D with D|D;{linarith only[hc,n,f,J,y,Q,c,E,u,z,p,L,q,D,x,j,r,a9]};{rcases B with B|B;{rcases h with h|h|h;{rcases b7 with b7|b7;{linarith only[hc,a1,G,c,u,z,p,N,D,x,h,j,B,a9,I,b7]};{linarith only[hc,y,G,c,u,z,p,N,D,x,h,j,B,a9,I,b7]}};{linarith only[f,Q,h,P]};{linarith only[hc,n,f,y,c,U,u,F,N,a7,q,D,x,h,j,B,a9,I]}};{rcases h with h|h|h;{rcases b5 with b5|b5;{linarith only[hc,a1,f,a8,Q,c,E,u,z,L,q,D,x,h,r,B,b5,a9]};{linarith only[hc,f,a8,Q,c,E,z,L,a5,a7,D,x,h,B,b5,a9,I]}};{linarith only[f,Q,h,P]};{linarith only[hc,n,f,J,y,Q,c,U,L,a7,q,D,x,h,r,B,I]}}}}};{linarith only[hc,a1,n,f,y,V,Q,c,U,p,L,q,j,r,K,d6,I]}}}
+    ·rcases q with q|q
+     {rcases h with h|h|h;{rcases A with A|A|A;{linarith only[hc,V,c,U,E,z,F,p,a3,N,q,h,j,r,K,A]};{linarith only[hc,f,J,y,G,c,E,u,z,F,a5,q,h,j,K,A,I]};{linarith only[hc,a8,c,U,E,z,F,p,a3,q,h,j,r,K,A,I]}};{rcases A with A|A|A;{rcases S with S|S|S;{linarith only[hc,f,J,V,c,U,z,F,p,a3,N,q,S,h,r,K,A]};{rcases w with w|w|w;{linarith only[hc,n,f,V,G,c,z,F,p,N,q,w,h,j,r,K,A]};{rcases M with M|M;{rcases a2 with a2|a2;{linarith only[hc,n,f,J,p,a3,a5,w,S,K,a2,M]};{linarith only[f,J,G,c,w,a2,M]}};{linarith only[hc,n,f,J,a8,V,c,z,F,p,N,q,S,h,j,A,M]}};{linarith only[hc,n,f,J,y,G,c,z,F,p,N,q,w,h,j,K,A]}};{linarith only[hc,n,f,J,y,V,G,c,b9,U,F,p,N,q,S,r,A]}};{linarith only[hc,n,f,J,y,G,c,u,z,F,p,L,q,h,j,K,A]};{rcases S with S|S|S;{linarith only[hc,a8,Q,c,U,z,F,p,a3,q,S,h,r,K,A,I]};{rcases a6 with a6|a6;{linarith only[hc,n,a8,V,G,c,z,F,p,q,h,r,K,A,a6,I]};{rcases w with w|w|w;{linarith only[f,w,a6]};{rcases a2 with a2|a2;{linarith only[hc,n,f,J,V,z,F,p,a3,q,w,S,h,j,A,a2,I]};{linarith only[hc,n,f,J,V,G,c,z,F,p,q,w,h,j,A,a2,I]}};{linarith only[hc,n,f,J,y,G,c,z,F,p,q,w,h,j,K,A,I]}}};{linarith only[hc,n,f,J,y,V,G,c,b9,U,F,p,q,S,r,A,I]}}};{linarith only[hc,n,f,J,y,G,c,b9,z,F,p,a5,q,h,r]}}
+     ·rcases P with P|P
+      ·rcases a7 with a7|a7
+       ·linarith only[a7,K]
+       ·rcases M with M|M
+        {rcases w with w|w|w;{rcases b3 with b3|b3;{linarith only[hc,n,f,y,G,c,p,a3,L,w,K,b3]};{rcases D with D|D;{linarith only[hc,n,f,Q,c,z,a3,L,D,w,r,K,M]};{rcases A with A|A|A;{linarith only[hc,n,f,y,c,U,E,z,N,a7,D,w,P,r,A,b3]};{linarith only[hc,n,f,y,G,c,u,z,p,L,D,w,P,j,A,M]};{linarith only[hc,n,f,y,c,U,E,z,a7,D,w,P,r,A,b3,I]}}}};{rcases c9 with c9|c9;{rcases d8 with d8|d8;{rcases a2 with a2|a2;{rcases S with S|S|S;{linarith only[hc,V,c,p,a3,N,w,S,a2,M,c9,d8]};{linarith only[hc,n,b8,a4,V,z,p,a3,a5,w,S,j,a2,M]};{linarith only[b9,S,c9]}};{linarith only[b8,a4,G,c,w,a2,M]}};{linarith only[hc,f,J,c,u,p,a3,w,K,M,c9,I,d8]}};{linarith only[hc,n,f,b8,a4,c,U,F,p,L,q,w,P,j,M,c9]}};{linarith only[hc,n,b8,a4,y,G,c,E,u,F,p,L,N,q,w,P,j]}}
+        {rcases x with x|x;{linarith only[hc,n,J,b8,a4,V,c,z,F,p,L,q,x,P,j,r,M]};{rcases B with B|B;{rcases D with D|D;{linarith only[hc,n,f,a8,V,c,E,u,z,F,p,N,q,D,x,j,B,M]};{rcases A with A|A|A;{rcases h with h|h|h;{linarith only[hc,a1,V,c,U,z,p,N,D,x,h,j,r,B,A,M]};{linarith only[hc,n,f,a8,V,c,E,z,F,p,N,q,x,h,j,B,A,M]};{linarith only[hc,n,f,V,G,c,F,N,a7,q,D,x,h,j,r,B,A,M]}};{linarith only[hc,n,J,b8,a4,y,G,c,E,u,F,p,N,q,P,j,A,M]};{rcases h with h|h|h;{linarith only[hc,a1,c,U,u,z,p,D,x,h,j,r,B,A,M,I]};{linarith only[hc,n,f,a8,V,c,E,u,z,F,p,q,x,h,j,B,A,M]};{linarith only[hc,n,f,G,c,u,F,a7,q,D,x,h,j,r,B,A,M,I]}}}};{linarith only[hc,n,f,b8,a4,a8,V,c,z,F,p,L,q,x,P,j,B,M]}}}
+      ·rcases b2 with b2|b2
+       ·rcases b1 with b1|b1
+        ·rcases c4 with c4|c4
+         {rcases h with h|h|h;{rcases B with B|B;{rcases x with x|x;{linarith only[hc,f,y,c,E,z,F,p,b0,L,q,x,h,P,j,B,b1]};{rcases A with A|A|A;{linarith only[hc,a1,f,y,c,U,z,F,p,a3,N,q,x,h,P,j,B,A]};{rcases b5 with b5|b5;{linarith only[u,b5,A]};{rcases M with M|M;{linarith only[hc,f,y,c,U,z,F,a5,q,x,h,j,B,b2,b5,A,M,I]};{rcases D with D|D;{linarith only[hc,f,Q,c,E,u,z,N,D,h,P,j,B,b2,M,b1]};{rcases b7 with b7|b7;{linarith only[hc,a1,c,U,u,z,a5,N,D,x,h,j,B,b2,A,b7]};{linarith only[hc,f,y,c,U,u,z,p,N,D,h,P,j,M,b7]}}}}};{linarith only[hc,a1,f,y,c,z,F,p,b0,a3,q,x,h,P,j,B,A,I]}}};{rcases x with x|x;{linarith only[hc,f,y,c,E,u,z,F,p,b0,N,q,x,h,P,j,B,b1]};{linarith only[hc,f,b8,a8,c,z,F,p,a3,e1,a5,q,x,h,P,j,B,c4,b1]}}};{linarith only[f,Q,h,P]};{rcases x with x|x;{linarith only[hc,n,f,J,y,Q,c,F,p,L,q,x,h,P,j,r]};{rcases B with B|B;{linarith only[hc,a1,n,f,y,c,U,u,F,p,N,q,x,h,P,j,B,b1]};{linarith only[hc,n,f,b8,y,c,U,F,p,e1,a5,q,x,h,j,B,c4,b1]}}}}
+         {rcases D with D|D;{linarith only[hc,n,a4,y,Q,c,E,z,b0,d3,L,D,j,r,b2,c4,b1]};{rcases h with h|h|h;{rcases c7 with c7|c7;{rcases x with x|x;{linarith only[hc,a4,Q,c,E,u,b0,d3,N,D,x,h,j,r,b2,c7,c4,b1]};{rcases B with B|B;{linarith only[a1,f,a8,x,P,B,c7]};{linarith only[hc,a1,f,a8,c,E,z,L,D,x,h,P,j,B,c7,b1]}}};{rcases b5 with b5|b5;{linarith only[b5,c7]};{rcases d7 with d7|d7;{linarith only[hc,d9,a4,Q,c,E,d3,L,a5,D,j,b2,b5,c7,I,d7,c4]};{rcases d2 with d2|d2;{rcases x with x|x;{linarith only[hc,f,J,y,Q,c,u,z,N,D,x,h,j,b2,c7,b1,d2]};{rcases B with B|B;{linarith only[hc,a1,f,a4,a8,V,c,u,z,F,d3,N,q,D,x,h,j,B,c4,d2]};{linarith only[hc,f,a8,c,z,L,N,D,x,h,j,B,b2,b5,I,b1,d2]}}};{linarith only[hc,a1,a4,c,U,E,z,b0,d3,N,D,h,j,b5,I,d7,c4,d2]}}}}};{linarith only[f,Q,h,P]};{rcases d1 with d1|d1;{linarith only[hc,n,f,a4,y,c,U,F,b0,d3,L,q,D,h,j,r,c4,b1,d1]};{rcases M with M|M;{linarith only[hc,n,f,b8,a4,y,Q,c,U,F,L,q,D,h,j,M,d1]};{rcases d5 with d5|d5;{rcases x with x|x;{linarith only[hc,n,f,y,Q,c,F,b0,L,q,D,x,h,j,r,d5,b1]};{rcases B with B|B;{linarith only[hc,d9,n,f,y,c,U,u,F,L,N,q,D,x,h,j,B,d1]};{linarith only[hc,n,f,a8,Q,c,F,a3,L,q,D,x,h,j,B,M,b1]}}};{linarith only[f,b8,a4,Q,h,d5,d1]}}}}}}
+        {rcases x with x|x;{rcases S with S|S|S;{linarith only[hc,a1,f,y,Q,c,z,F,p,L,q,x,S,P,j,r]};{linarith only[hc,n,f,J,y,c,z,F,p,L,q,x,S,P,j,r]};{linarith only[hc,n,f,J,y,Q,c,F,p,L,q,x,S,P,j,r]}};{rcases a9 with a9|a9;{linarith only[V,j,K,a9,b1]};{rcases B with B|B;{linarith only[hc,n,f,y,Q,c,z,F,p,a3,L,q,x,j,B,a9,b1]};{rcases D with D|D;{linarith only[hc,n,f,J,y,Q,c,z,L,D,x,P,j,r,b2,a9]};{rcases S with S|S|S;{linarith only[hc,a1,f,y,Q,c,E,z,L,D,x,S,j,B,a9,b1]};{linarith only[hc,n,f,y,c,E,z,F,L,q,D,x,S,j,r,B,b1]};{linarith only[hc,a1,n,f,y,Q,c,F,L,q,D,x,S,j,r,B,b1]}}}}}}
+       ·linarith only[hc,f,J,G,c,E,u,p,b0,e0,L,P,j,b2,K,I]
+   ·rcases r with r|r|r
+    ·linarith only[r,K]
+    {rcases M with M|M;{rcases w with w|w|w;{linarith only[hc,n,f,y,G,c,u,p,a3,a5,w,M,I]};{rcases a0 with a0|a0|a0;{linarith only[hc,n,f,J,c,b9,U,E,u,z,p,a0,w,j,r,I]};{linarith only[hc,n,f,J,Q,c,U,u,p,d4,a0,w,r,M,I]};{linarith only[hc,n,f,J,c,b9,U,E,u,z,p,a0,w,j,r,I]}};{rcases a0 with a0|a0|a0;{linarith only[hc,n,f,J,y,G,c,u,z,F,p,a0,w,j,K,I]};{rcases h with h|h|h;{linarith only[hc,f,J,y,c,U,u,z,F,p,a3,a5,a0,h,j,M,I]};{linarith only[f,J,F,a0,w,h,j,K]};{linarith only[hc,n,f,J,y,Q,c,U,F,p,a5,a0,w,h,j,M]}};{linarith only[hc,n,f,J,G,c,E,u,z,F,p,e0,a0,w,j,I]}}};{rcases a0 with a0|a0|a0;{linarith only[hc,n,f,J,a8,V,c,b9,E,u,z,p,a0,j,r,M,I]};{rcases x with x|x;{linarith only[hc,n,f,J,y,Q,c,E,u,z,p,a0,x,j,r,M,I]};{rcases h with h|h|h;{rcases B with B|B;{linarith only[hc,a1,f,y,c,U,u,z,F,p,N,a0,x,h,j,B,M,I]};{linarith only[hc,a1,f,Q,c,u,z,F,p,a3,L,a0,x,h,j,B,M,I]}};{linarith only[hc,n,f,J,a8,Q,c,E,u,p,a0,h,r,M,I]};{rcases B with B|B;{linarith only[hc,a1,n,f,y,Q,c,U,u,F,p,N,a0,x,h,j,B,I]};{linarith only[hc,a1,n,f,y,Q,c,U,u,F,p,a5,a0,x,h,j,B,I]}}}};{linarith only[hc,n,f,J,a8,V,G,c,E,u,z,p,a0,j,r,M,I]}}}
+    {rcases c1 with c1|c1;{rcases S with S|S|S;{linarith only[hc,f,J,y,Q,c,u,z,p,a3,S,r,c1,I]};{linarith only[hc,n,f,J,G,c,u,z,p,S,r,K,c1,I]};{linarith only[f,J,b9,S,c1]}};{rcases a0 with a0|a0|a0;{linarith only[hc,n,a8,G,c,u,z,F,p,a0,r,K,c1,I]};{rcases x with x|x;{linarith only[hc,n,f,y,Q,c,u,z,F,p,a3,a0,x,j,r,c1,I]};{rcases b2 with b2|b2;{rcases D with D|D;{linarith only[hc,n,y,Q,c,u,z,a3,D,r,K,c1,I]};{rcases h with h|h|h;{rcases B with B|B;{linarith only[hc,a1,y,c,U,u,z,a5,D,x,h,j,B,b2,I]};{linarith only[hc,a1,f,y,Q,c,E,u,z,a3,L,D,x,h,j,B,I]}};{linarith only[hc,n,f,a8,V,Q,G,c,u,F,a0,D,h,r,K,c1,I]};{rcases B with B|B;{linarith only[hc,n,f,y,G,c,u,F,L,a0,D,x,h,j,B,b2,I]};{linarith only[hc,n,f,Q,G,c,u,F,e0,L,a0,D,x,h,j,B,b2,I]}}}};{linarith only[hc,n,y,G,c,u,z,p,b0,a3,x,j,r,b2,c1,I]}}};{linarith only[hc,n,y,G,c,E,u,z,F,p,a3,a0,r,c1,I]}}}

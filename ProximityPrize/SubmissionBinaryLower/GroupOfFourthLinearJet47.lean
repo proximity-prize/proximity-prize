@@ -1,4 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.FourthAbFlux49
+import ProximityPrize.SubmissionBinaryLower.FourthAbLift49
+import ProximityPrize.SubmissionBinaryLower.AbPencil60
+
+
+
+
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -17,181 +22,481 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 attribute [local irreducible] Ndom
-set_option maxHeartbeats 1300000
+set_option maxHeartbeats 1550000
 namespace Family47
 open Matrix
-variable {S:Finset K} {q:ℕ} {f:Family47 S q}
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 noncomputable section
 namespace Span47
-variable {s:f.Span47}
+variable {f} {s:f.Span47}
 namespace Square
-variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
 open B6407NativeLabelAssembly
+variable {r:f.Rich} {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
+variable {g:s.Square} {p:Parts (s:=s) r}
 namespace Batch
-variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
-variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
 namespace Pen
 variable {b:Batch g p i} (l:Pen b)
 section
-theorem nonconstant (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0):False:=by
- have size:=l.size
- obtain ⟨z,hz,maxb⟩:=Finset.exists_max_image l.V (fun z=>(b.β z).natDegree)
-  (Finset.card_pos.mp (by omega))
- have card0:=Finset.card_erase_of_mem hz
- obtain ⟨y,h⟩:=Finset.card_pos.mp (by omega:0<(l.V.erase z).card)
- have card1:=Finset.card_erase_of_mem h
- obtain ⟨ne,hy⟩:=Finset.mem_erase.mp h
- let M:=fun j=>(b.m j).natDegree
- let V:=(l.V.erase z).erase y
- have bound (j:K) (hj:j∈V):M j∈Finset.range 178368:=by
-  have fv:=Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hj)
-  have:=b.mdg (l.sub fv)
-  rw [Finset.mem_range]
-  unfold M
+variable {U:Finset K}
+theorem six_labels60 (sz:6≤U.card):
+  ∃w:Fin 6→K,Function.Injective w∧∀j,w j∈U:=by
+ obtain ⟨w⟩:=Function.Embedding.nonempty_of_card_le
+  (show Fintype.card (Fin 6)≤Fintype.card ↥U by simpa using sz)
+ exact ⟨_,Subtype.val_injective.comp w.injective,fun j=>(w j).prop⟩
+open Six47
+theorem poly60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
+ (same:∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree):
+ ∃R u v k:K[X],R≠0∧∀z∈U,R*(b.m z*p.BB z)=l.L z^2*(u+v*C (z^q)^2+k*C (z^q)^4):=by
+ obtain ⟨w,inj,hw⟩:=six_labels60 sz
+ let x (j:Fin 6):=C ((w j)^q)
+ let d (j:Fin 6):=l.L (w j)
+ let m (j:Fin 6):=b.m (w j)*p.BB (w j)
+ let c:=co x d m
+ have dist:∀i j,i≠j→IsUnit (Six47.sq x i-Six47.sq x j):=by
+  intro i j ne
+  have ij:pick i≠pick j:=fun e=>ne (Fin.ext (congrArg (fun z:Fin 6=>z.val) e))
+  exact zc47_unit hq (inj.ne ij)
+ refine ⟨pivot x d,c 1,c 2,c 3,mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun j _=>
+  pow_ne_zero _ (l.ln (su (hw (pick j))))) (unit_vander _ dist).ne_zero,?_⟩
+ intro z hz
+ let r:Fin 4→K:=![z,w 0,w 1,w 2]
+ have hr (j:Fin 4):r j∈U:=by fin_cases j<;>simp[r,hz,hw]
+ have eq:=l.orth_std r (fun j=>su (hr j)) (fun j k=>same _ (hr j) _ (hr k))
+ have a:l.hit60 r (fun j=>C ((r j)^q)^4)=0:=eq.bb
+ rw[hitEq60] at a
+ let y:Fin 4→K[X]:=![b.m z*p.BB z,l.L z^2,C (z^q)^2*l.L z^2,C (z^q)^4*l.L z^2]
+ have ma:(table x d m).updateRow 0 y=Matrix.of fun j:Fin 4=>
+   ![Rz (b:=b) (r j),l.X0 r j,l.X1 r j,l.col60 r (fun j=>C ((r j)^q)^4) j]:=by
+  ext j h:2
+  fin_cases j<;>simp[r,table,y,Six47.vec,Rz,x,d,m,X0,X1,col60,-map_pow]
+ change (Matrix.of fun j:Fin 4=>
+   ![Rz (b:=b) (r j),l.X0 r j,l.X1 r j,l.col60 r (fun j=>C ((r j)^q)^4) j]).det=0 at a
+ rw[←ma,←cramer_transpose_apply,cramer_eq_adjugate_mulVec] at a
+ change c ⬝ᵥ y=0 at a
+ have e:c 0=pivot x d:=pivot_eq x d m
+ simp[dotProduct,Fin.sum_univ_four,y,e,-map_pow] at a
+ rw[←sub_eq_zero,sub_eq_add_neg,CharTwo.neg_eq]
+ linear_combination a
+end
+section
+theorem vander60 (x:F) {n:ℤ} (z:Fin 6→K[X]) (dist:∀j k,j≠k→IsUnit (z j-z k))
+ (c:Fin 6→K[X]) (h:∀j,At4 i x ((vandermonde z) j ⬝ᵥ c) n) (a:Fin 6):
+ At4 i x (c a) n:=by
+ let M:=vandermonde z
+ have hu:IsUnit M.det:=Six47.unit_vander z dist
+ have hn:=hu.ne_zero
+ have hv:v4 i x M.det=0:=by
+  have w:=vdvd i x (one_ne_zero: (1:K[X])≠0) (show M.det∣(1:K[X]) from hu.dvd)
+  rw[vunit i x (by simp: ((1:K[X]).map i).eval x≠0)] at w
+  exact le_antisymm w (vnn ..)
+ have f:At4 i x ((M.adjugate *ᵥ (M *ᵥ c)) a) n:=by
+  change At4 i x (∑j,M.adjugate a j*(M *ᵥ c) j) n
+  exact Batch.sumA x _ _ _ (fun j _=>((a40 i x _).mul (h j)).weaken (by omega))
+ rw[Matrix.mulVec_mulVec,Matrix.adjugate_mul,Matrix.smul_mulVec,Matrix.one_mulVec] at f
+ change At4 i x (M.det*c a) n at f
+ intro ca
+ have u:=f (mul_ne_zero hn ca)
+ rwa [vmul i x hn ca,hv,zero_add] at u
+def vcoeff60 (a b c d e r t:K[X]) (m:Fin 4→K[X]):Fin 6→K[X]:=
+ ![a*r*m 0+c*m 2,a*t*m 0+c*m 3,a*r*m 1+b*r*m 0+d*m 2,a*t*m 1+b*t*m 0+d*m 3,
+   b*r*m 1+e*m 2,b*t*m 1+e*m 3]
+def G60 (c d e w:K[X]):=c+d*w^2+e*w^4
+def probe60 (a b c d e r t:K[X]) (m:Fin 4→K[X]) (w:K[X]):=
+ (a+b*w^2)*(r+w*t)*(m 0+w^2*m 1)+G60 c d e w*(m 2+w*m 3)
+theorem extract60 (x:F) {n:ℤ} (z:Fin 6→K[X]) (dist:∀j k,j≠k→IsUnit (z j-z k))
+ (a b c d e r t:K[X]) (m:Fin 4→K[X])
+ (h:∀j,At4 i x (probe60 a b c d e r t m (z j)) n) (w:K[X]):
+ At4 i x (G60 c d e w*(r*m 3+t*m 2)) n:=by
+ let y:=vcoeff60 a b c d e r t m
+ have g (j:Fin 6):At4 i x (y j) n:=by
+  apply vander60 x z dist y _ j
+  intro k
+  convert h k using 1
+  simp[vandermonde_apply,dotProduct,Fin.sum_univ_succ,y,vcoeff60,probe60,G60]
+  ring
+ have q (j k:Fin 6) (u:K[X]):At4 i x ((t*y j+r*y k)*u) n:=by
+  have p (v:K[X]) (j:Fin 6):At4 i x (v*y j) n:=((a40 i x v).mul (g j)).weaken (by omega)
+  exact (((p _ j).add (p _ k)).mul (a40 i x _)).weaken (by omega)
+ convert ((q 0 1 1).add (q 2 3 (w^2))).add (q 4 5 (w^4)) using 1
+ simp[y,vcoeff60,G60]
+ linear_combination -(a+b*w^2)*(m 0+w^2*m 1)*r*t*CharTwo.two_eq_zero (R:=K[X])
+end
+section
+def h₀60:=l.a0^4+Ndom*l.c0^4
+def h₁60:=l.a1^4+Ndom*l.c1^4
+theorem fee60 {z:K} (hz:z∈l.V):
+ f.a z*b.m z^2=f.b z*l.L z^4*(l.h₀60+C (z^q)^4*l.h₁60)*r.l:=by
+ have ae:=(b.row _ (l.sub hz)).aeq
+ have be:=(b.row _ (l.sub hz)).beq
+ rw[←b.ae (l.sub hz),←b.βe (l.sub hz),l.ae z hz,l.ce z hz,mul_pow,mul_pow,
+    show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char_pow _ _ 2 2] at ae
+ rw[←b.me (l.sub hz)] at be
+ simp only[mul_pow] at ae
+ unfold h₀60 h₁60
+ linear_combination f.b z*r.l*ae+f.a z*be
+variable {U:Finset K}
+theorem ratio60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
+ (same:∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree):
+ ∃A B c d e:K[X],∀z∈U,G60 c d e (zc47 q z)≠0 ∧
+  f.a z*G60 c d e (zc47 q z)=f.b z*((A+B*zc47 q z^2)*((p.B 0)^2+zc47 q z*(p.B 1)^2)):=by
+ obtain ⟨R,u,v,k,rn,h⟩:=l.poly60 hq su sz same
+ refine ⟨R^2*r.l*l.h₀60,R^2*r.l*l.h₁60,u^2,v^2,k^2,?_⟩
+ intro z hz
+ have e:=congrArg (fun a:K[X]=>a^2) (h z hz)
+ change (R*(b.m z*p.BB z))^2=(l.L z^2*(u+v*C (z^q)^2+k*C (z^q)^4))^2 at e
+ have d:(R*(b.m z*p.BB z))^2=l.L z^4*G60 (u^2) (v^2) (k^2) (zc47 q z):=by
+  rw[e,mul_pow,add_pow_char _ _ 2,add_pow_char _ _ 2]
+  unfold zc47 G60;ring
+ constructor
+ ·intro eq
+  have n:=pow_ne_zero 2 (mul_ne_zero rn (mul_ne_zero (b.mn (l.sub (su hz))) (b.row z (l.sub (su hz))).bb))
+  apply n
+  rw[d,eq,mul_zero]
+ apply mul_left_cancel₀ (pow_ne_zero 4 (l.ln (su hz)))
+ unfold Parts.BB part at d
+ rw[mul_pow,mul_pow,add_pow_char _ _ 2] at d
+ unfold zc47 at *
+ linear_combination -f.a z*d+R^2*((p.B 0)^2+C (z^q)^2*(p.B 1)^2)*l.fee60 (su hz)
+end
+section
+variable {U:Finset K}
+section
+def virtual60 (p:Parts (s:=s) r):Fin 4→K[X]:=![0,0,(p.B 1)^2,(p.B 0)^2]
+theorem split60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
+ (same:∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree)
+ (m:Fin 4→K[X]) (det:∀z∈U,g.t^2*b.B∣m ⬝ᵥ f.row z)
+ {u:K} (hu:u∈l.V):
+ g.t^2*l.triple60 hu^2∣m ⬝ᵥ virtual60 p:=by
+ obtain ⟨A,B,c,d,e,eq⟩:=l.ratio60 hq su sz same
+ obtain ⟨w,inj,hw⟩:=six_labels60 sz
+ have dist:∀j k:Fin 6,j≠k→IsUnit (zc47 q (w j)-zc47 q (w k)):=fun _ _ ne=>zc47_unit hq (inj.ne ne)
+ have yn:l.triple60 hu≠0:=loc_nonzero _
+ apply at4_dvd47 i (mul_ne_zero (pow_ne_zero _ g.tn) (pow_ne_zero _ yn))
+ intro x nz
+ rw[vmul i x (pow_ne_zero _ g.tn) (pow_ne_zero _ yn),vpow i x g.tn,vpow i x yn]
+ let τ:=v4 i x g.t
+ let Yt:=v4 i x (l.triple60 hu)
+ by_cases h:0<v4 i x b.T
+ case neg=>
+  have y:=b.triple_score50 (l.sub hu) x
+  rw[b.sp,vmul i x (mul_ne_zero ndomN g.tn) (p.fn g _ b.hy),vmul i x ndomN g.tn] at h
+  have:=vnn i x (p.FF b.y)
+  have:=vnn i x g.t
+  have:=vnn i x Ndom
+  have:=vnn i x (m ⬝ᵥ virtual60 p)
+  unfold triple60;dsimp at y
   omega
- obtain ⟨a,_,big⟩:∃a∈Finset.range 178368,1999<(V.filter fun j=>M j=a).card:=by
-  by_contra! h
-  have c:=Finset.sum_le_sum h
-  rw [←Finset.card_eq_sum_card_fiberwise (s:=V) (t:=Finset.range 178368) (f:=M)
-    (fun {j} hj=>bound j hj),Finset.sum_const,Finset.card_range,smul_eq_mul] at c
-  unfold V at c
-  omega
- obtain ⟨U,ss,card⟩:=Finset.exists_subset_card_eq (show 2000≤(V.filter fun j=>M j=a).card from big)
- have sub:U⊆V:=fun _ hj=>(Finset.mem_filter.mp (ss hj)).1
- have co:∀j∈U,∀k∈U,(b.m j).natDegree=(b.m k).natDegree:=
-  fun _ hj _ hk=>(Finset.mem_filter.mp (ss hj)).2.trans (Finset.mem_filter.mp (ss hk)).2.symm
- have dn:=l.cross_ne hq ok hz hy ne
- have pay:=l.bound49 hq hz hy dn U card sub co
- have dr:=b.cross_degree (l.sub hz) (l.sub hy) (maxb y hy)
- have cap:=(b.row z (l.sub hz)).acaps
- have bill:=measure_stage2 (b.meas z (l.sub hz))
+ let P (z:K):=G60 c d e (zc47 q z)
+ obtain ⟨a,ha,lo⟩:=Finset.exists_min_image U (fun z=>v4 i x (P z)) (Finset.card_pos.mp (by omega))
+ let n:=2*τ+2*Yt+v4 i x (P a)
+ have cost (z:K) (hz:z∈U):At4 i x (probe60 A B c d e ((p.B 0)^2) ((p.B 1)^2) m (zc47 q z)) n:=by
+  intro nn
+  let M:=probe60 A B c d e ((p.B 0)^2) ((p.B 1)^2) m (zc47 q z)
+  have id:f.b z*M=(m ⬝ᵥ f.row z)*P z:=by
+   simp[M,probe60,dotProduct,Fin.sum_univ_four,Family47.row,P,-map_pow]
+   unfold zc47
+   have fz:=(eq z hz).2
+   unfold zc47 at fz
+   linear_combination -(m 0+C (z^q)^4*m 1)*fz
+  have hs:=l.sub (su hz)
+  have bn:=(b.row z hs).b_ne
+  have mn:m ⬝ᵥ f.row z≠0:=by
+   intro zn
+   rw[zn,zero_mul] at id
+   exact mul_ne_zero bn nn id
+  have q0:=congrArg (v4 i x) id
+  have bnz:M≠0:=nn
+  rw[vmul i x bn bnz,vmul i x mn (eq z hz).1] at q0
+  have hd:=vdvd i x mn (det z hz)
+  rw[vmul i x (pow_ne_zero _ g.tn) b.bn,vpow i x g.tn] at hd
+  have h0:=b.extra60 z hs x h
+  change _+2*v4 i x (l.triple60 (su hz))≤_ at h0
+  rw[l.trip60 (su hz) hu] at h0
+  have lb:=lo _ hz
+  change n≤v4 i x M
+  unfold n τ Yt P at *;omega
+ have e0:=extract60 x (fun j=>zc47 q (w j)) dist A B c d e ((p.B 0)^2) ((p.B 1)^2) m
+  (fun j=>cost _ (hw j)) (zc47 q a)
+ have fr:m ⬝ᵥ virtual60 p=(p.B 0)^2*m 3+(p.B 1)^2*m 2:=by
+  simp[virtual60,dotProduct,Fin.sum_univ_four];ring
+ rw[←fr] at e0
+ have pay:=e0 (mul_ne_zero (eq a ha).1 nz)
+ rw[vmul i x (eq a ha).1 nz] at pay
+ change n≤v4 i x (P a)+_ at pay
+ unfold n τ Yt at pay
  omega
 end
 section
-def cost:=(l.a0^4+Ndom*l.c0^4)*r.l
-theorem fee (k:l.a1=0∧l.c1=0) {z:K} (hz:z∈l.V):
-  f.a z*b.m z^2=f.b z*l.L z^4*l.cost:=by
- have ae:=(b.row _ (l.sub hz)).aeq
- have be:=(b.row _ (l.sub hz)).beq
- rw [←b.ae (l.sub hz),←b.βe (l.sub hz),l.ae z hz,l.ce z hz,k.1,k.2,mul_zero,
-  add_zero,add_zero] at ae
- rw [←b.me (l.sub hz)] at be
- unfold cost
- linear_combination f.b z*r.l*ae+f.a z*be
-theorem dependent (hq:q=1∨q=2):(f.restrict (l.sub.trans b.sub)).Dependent:=by
- rcases l.kind with k|non
- case inr=> exact (l.nonconstant hq non).elim
- obtain ⟨R,U,V,rn,eq⟩:=l.interpolation hq k
- refine ⟨U^2,V^2,R^2*l.cost*(p.B 0)^2,R^2*l.cost*(p.B 1)^2,?_,?_⟩
- ·have:=l.size
-  obtain ⟨z,hz⟩:=Finset.card_pos.mp (by omega:0< l.V.card)
-  have nz:=mul_ne_zero rn (mul_ne_zero (b.mn (l.sub hz)) (b.row z (l.sub hz)).bb)
-  by_cases u:U=0
-  ·have v:V≠0:=by
-    intro e
-    apply nz
-    rw [eq z hz,e,u,mul_zero,add_zero,mul_zero]
-   exact Or.inr (Or.inl (pow_ne_zero _ v))
-  ·exact Or.inl (pow_ne_zero _ u)
- ·intro z hz
-  change f.a z*(U^2+C (z^q)^4*V^2)=f.b z*_
-  have e:=congrArg (fun x:K[X]=>x^2) (eq z hz)
-  change (R*(b.m z*p.BB z))^2=(l.L z^2*(U+C (z^q)^2*V))^2 at e
-  rw [mul_pow (l.L z^2),add_pow_char _ _ 2] at e
-  have dd:=l.fee k hz
-  apply mul_left_cancel₀ (pow_ne_zero 4 (l.ln hz))
-  unfold Parts.BB part at e
-  rw [mul_pow,mul_pow,add_pow_char _ _ 2] at e
-  linear_combination -f.a z*e+R^2*((p.B 0)^2+C (z^q)^2*(p.B 1)^2)*dd
+theorem row_bound60 {z:K} (hz:z∈b.W) (j:Fin 4):(f.row z j).natDegree≤b.κ:=by
+ let y:=b.row z hz
+ have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
+ have h:=congrArg natDegree r.hl
+ rw[natDegree_mul f.hn AbRow.low,locator_degree] at h
+ have bg:=congrArg natDegree y.b
+ rw[natDegree_mul f.hn y.b_ne] at bg
+ obtain ⟨a,d,_⟩:=degABC y.D
+ rw[←y.a] at a
+ norm_num[wY,cost] at a d same
+ have ta:(f.a z).natDegree≤b.κ:=by omega
+ have tb:(f.b z).natDegree≤b.κ:=by omega
+ have aux (n:ℕ) {u:K[X]} (k:u.natDegree≤b.κ):(C (z^q)^n*u).natDegree≤b.κ:=
+  natDegree_mul_le.trans (by rw[←map_pow,natDegree_C,zero_add];exact k)
+ fin_cases j
+ ·exact ta
+ ·exact aux _ ta
+ ·exact tb
+ ·exact aux _ tb
+theorem virt_swap60 (A:Matrix (Fin 4) (Fin 4) K[X]) (an:A.det≠0) {z:K} (h:z∈b.W):
+ ∃j:Fin 4,(A.updateRow j (virtual60 p)).det≠0:=by
+ by_contra! eq
+ have zero:A.transpose.adjugate *ᵥ (virtual60 p)=0:=by
+  funext j
+  have e:=eq j
+  rw[←cramer_transpose_apply,cramer_eq_adjugate_mulVec] at e
+  exact e
+ have v:=congrArg (fun u=>A.transpose *ᵥ u) zero
+ rw[Matrix.mulVec_mulVec,Matrix.mul_adjugate,Matrix.smul_mulVec,Matrix.one_mulVec,
+   Matrix.mulVec_zero,Matrix.det_transpose] at v
+ have n (j:Fin 4):virtual60 p j=0:=(mul_eq_zero.mp (congrFun v j)).resolve_left an
+ have n0:p.B 0=0:=sq_eq_zero_iff.mp (n 3)
+ have n1:p.B 1=0:=sq_eq_zero_iff.mp (n 2)
+ exact (b.row z h).bb (by simp[Parts.BB,part,n0,n1])
+theorem swap_limit60 (A:Matrix (Fin 4) (Fin 4) K[X]) (ha:∀j,∃z∈b.W,A j=f.row z)
+ (j:Fin 4):
+ let w:=max (p.B 0).natDegree (p.B 1).natDegree
+ (A.updateRow j (virtual60 p)).det.natDegree≤3*b.κ+2*w:=by
+ intro w
+ rw[←Matrix.det_transpose]
+ apply (det_degree _ (fun m=>if m=j then 2*w else b.κ) ?_).trans
+ ·fin_cases j<;>simp[Fin.sum_univ_four]<;>omega
+ intro u m
+ rw[Matrix.transpose_apply]
+ by_cases h:m=j
+ ·subst m
+  rw[ite_eq_left rfl,Matrix.updateRow_self]
+  fin_cases u<;>simp[virtual60,w,natDegree_pow]
+ rw[ite_eq_right h,Matrix.updateRow_ne h]
+ obtain ⟨z,hz,eq⟩:=ha m
+ rw[eq]
+ exact row_bound60 hz _
+theorem update60 (A:Matrix (Fin 4) (Fin 4) K[X]) (j:Fin 4) (v:Fin 4→K[X]):
+ (A.updateRow j v).det=A.transpose.adjugate j ⬝ᵥ v:=by
+ rw[←cramer_transpose_apply,cramer_eq_adjugate_mulVec]
+ rfl
+end
+section
+theorem narrow60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
+ (same:∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree)
+ (nf:¬(f.restrict (su.trans (l.sub.trans b.sub))).Dependent)
+ {z:K} (hz:z∈l.V):
+ let y:=b.row z (l.sub hz)
+ 4*(y.D.n3:ℤ)+2*((g.t.natDegree:ℤ)+r.l.natDegree)+2097156+b.B.natDegree≤
+ 10*(b.κ:ℤ)+4*r.l.natDegree:=by
+ intro y
+ obtain ⟨A,an,rows⟩:=(f.restrict (su.trans (l.sub.trans b.sub))).select_rows nf
+ have hr (j:Fin 4):∃z∈b.W,A j=f.row z:=by
+  obtain ⟨w,hw,ew⟩:=rows j
+  exact ⟨w,l.sub (su hw),ew⟩
+ obtain ⟨j,mn⟩:=virt_swap60 A an (l.sub hz)
+ have e (w:K) (hw:w∈U):g.t^2*b.B∣A.transpose.adjugate j ⬝ᵥ f.row w:=by
+  rw[←update60]
+  apply b.det60
+  intro k
+  by_cases h:k=j
+  ·subst k;exact ⟨w,l.sub (su hw),Matrix.updateRow_self ..⟩
+  obtain ⟨u,hu,eq⟩:=hr k
+  exact ⟨u,hu,(Matrix.updateRow_ne h).trans eq⟩
+ have dv:=l.split60 hq su sz same _ e hz
+ rw[←update60] at dv
+ have d:=natDegree_le_of_dvd dv mn
+ rw[natDegree_mul (pow_ne_zero _ g.tn) (pow_ne_zero _ (show l.triple60 hz≠0 from loc_nonzero _)),
+   natDegree_pow,natDegree_pow,triple60,Twin.triple_degree49] at d
+ have cap:=swap_limit60 A hr j
+ dsimp only at cap
+ have all (j:Fin 2):4*(p.B j).natDegree+2097156+b.B.natDegree≤
+  2*(g.t.natDegree+r.l.natDegree)+4*b.κ:=by
+  by_cases zn:p.B j=0
+  ·have:=p.bz48 g b.B b.κ b.bn b.vd y
+   rw[zn,natDegree_zero];omega
+  exact p.bdegree48 g b.B b.κ b.bn b.vd j zn
+ have x:=all 0
+ have x1:=all 1
+ unfold y
+ omega
+theorem demand60 (hq:q=1∨q=2) (su:U⊆l.V) (sz:6≤U.card)
+ (same:∀z∈U,∀y∈U,(l.L z).natDegree=(l.L y).natDegree)
+ (nf:¬(f.restrict (su.trans (l.sub.trans b.sub))).Dependent)
+ {z:K} (hz:z∈l.V):
+ let y:=b.row z (l.sub hz)
+ 4*(100968+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
+    4*(p.BB z).natDegree+3000<2*y.J.natDegree+2*y.Δ.natDegree+10*y.D.n3:=by
+ intro y
+ obtain ⟨h,u⟩:=b.cheap60 (l.sub hz)
+ have bill:=(b.meas z (l.sub hz)).bill60 h (by positivity) u (l.narrow60 hq su sz same nf hz)
+ unfold y;omega
+end
+end
+section
+def inE60 (x:F) (w:K):ℤ:=if 0<v4 i x b.T then v4 i x (l.e49 w) else 0
+theorem light60 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
+ {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
+ (x:F) (ht:0<v4 i x b.T) (small:v4 i x (b.row z (l.sub hz)).J≤1+v4 i x (b.row z (l.sub hz)).E):
+ let a:=b.row z (l.sub hz)
+ 1995*(2*v4 i x a.J+2*v4 i x a.Δ+10*v4 i x (l.triple60 hz))≤
+   1995*(3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E)+∑w∈U,l.flux60 x z w:=by
+ intro a
+ let lhs:=2*v4 i x a.J+2*v4 i x a.Δ+10*v4 i x (l.triple60 hz)
+ let rhs:=3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E
+ have h (w:K) (hw:w∈U):lhs≤rhs+l.flux60 x z w:=by
+  obtain ⟨ne,hy⟩:=Finset.mem_erase.mp (sub hw)
+  have bound:=b.cross_inside (l.sub hz) (l.sub hy) (l.cross_ne hq ok hz hy ne) x ht
+  have v:=b.extra60 z (l.sub hz) x ht
+  have ev:=a.vmb i x
+  have je:=a.j_even i x
+  have yt:=vnn i x (l.triple60 hz)
+  have ll:=vnn i x r.l
+  have nn:=vnn i x (f.b z)
+  have ee:=vnn i x (l.e49 w)
+  unfold lhs rhs a at *
+  rw[flux60]
+  by_cases h:0<v4 i x (l.triple60 hz)
+  ·have e:=((b.triple_row53 (l.sub hz) (l.sub hy) x h).1)
+   have bv:=(b.triple_b52 (l.sub hz) x ht h).1
+   have tr:=(Twin.vtriple49 i x h).2
+   rw[e49,dite_eq_left hy]
+   unfold triple60 at *
+   omega
+  unfold triple60 at *
+  omega
+ have q0:(∑ _∈U,lhs)≤(∑ _∈U,rhs)+∑w∈U,l.flux60 x z w:=by
+  rw[←Finset.sum_add_distrib];exact Finset.sum_le_sum h
+ rw[Finset.sum_const,Finset.sum_const,card,nsmul_eq_mul,nsmul_eq_mul] at q0
+ have nn:=Finset.sum_nonneg (s:=U) (fun w _=>l.flux_nn x z w)
+ change 1995*lhs≤1995*rhs+_
+ omega
+theorem point49 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
+ {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
+ (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree) (x:F):
+ let a:=b.row z (l.sub hz)
+ 1995*(2*v4 i x a.J+2*v4 i x a.Δ+10*v4 i x (l.triple60 hz)+2*l.inE60 x z)≤
+   1995*(3*v4 i x b.B+5*v4 i x r.l+4*v4 i x a.E+4*v4 i x (p.BB z))+
+   ∑w∈U,(4*v4 i x (b.cross z w)+2*l.inE60 x w):=by
+ intro a
+ have vtr:=b.triple_score50 (l.sub hz) x
+ dsimp only at vtr
+ have e:=vnn i x a.E
+ have d:=vnn i x a.Δ
+ have w:=vnn i x (p.BB z)
+ have t:=vnn i x b.T
+ have ll:=vnn i x r.l
+ have bb:=vnn i x b.B
+ have n:=vnode i x
+ have j:=a.j_even i x
+ by_cases h:0< v4 i x b.T
+ ·have eq:l.inE60 x z=v4 i x a.E:=by rw[inE60,ite_eq_left h,e49,dite_eq_left hz]
+  rw[eq]
+  simp only[inE60,ite_eq_left h]
+  change _≤_+∑w∈U,l.flux60 x z w
+  by_cases hi:1+v4 i x a.E<v4 i x a.J
+  ·obtain ⟨A,an,fd,dd,dv,pay⟩:=l.cheap49 hq ok hz U card sub same x h
+   obtain ⟨M,eM⟩:=dv
+   have mn:M≠0:=right_ne_zero_of_mul (show l.triple60 hz*M≠0 by rw[←eM];exact an)
+   have tn:l.triple60 hz≠0:=loc_nonzero _
+   rw[eM,mul_assoc,mul_comm g.t] at fd dd
+   rw[eM,vmul i x tn mn] at pay
+   have u:=a.high i x (by omega) mn ((mul_dvd_mul_iff_left tn).mp fd) ((mul_dvd_mul_iff_left tn).mp dd)
+   have v:=b.extra60 z (l.sub hz) x h
+   change _+2*v4 i x (l.triple60 hz)≤_ at v
+   omega
+  have p0:=l.light60 hq ok hz U card sub x h (le_of_not_gt hi)
+  change 1995*(2*v4 i x a.J+2*v4 i x a.Δ+10*v4 i x (l.triple60 hz))≤
+   1995*(3*v4 i x b.B+5*v4 i x r.l+2*v4 i x a.E)+_ at p0
+  omega
+ ·simp only[inE60,ite_eq_right h,mul_zero,add_zero]
+  have sn:0≤∑w∈U,4*v4 i x (b.cross z w):=Finset.sum_nonneg (fun w _=>mul_nonneg (by decide) (vnn ..))
+  have h0:v4 i x b.T=0:=by omega
+  have u:=b.outside_flux (l.sub hz) x h0
+  rw[b.sp,vmul i x (mul_ne_zero ndomN g.tn) (p.fn g _ b.hy),vmul i x ndomN g.tn] at h0
+  have g0:=vnn i x (p.FF b.y)
+  have g1:=vnn i x g.t
+  have v:=a.vj i x
+  unfold a triple60 at *
+  omega
+end
+section
+def scope60 (w:K):Finset F:=if h:w∈l.V then
+ let a:=b.row w (l.sub h)
+ ((a.J.map i).roots.toFinset ∪ (a.Δ.map i).roots.toFinset) ∪ ((l.triple60 h).map i).roots.toFinset
+ else ∅
+def mesh60:Finset F:=l.V.biUnion l.scope60
+def price60 (z:K):ℤ:=∑x∈l.mesh60,l.inE60 x z
+theorem sum60 {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
+ (le:∀w∈U,(b.β w).natDegree≤(b.β z).natDegree)
+ (maxe:∀w∈U,l.price60 w≤l.price60 z):
+ (∑x∈l.mesh60,∑w∈U,(4*v4 i x (b.cross z w)+2*l.inE60 x w))≤
+ 1995*(4*(100968+((b.β z).natDegree:ℤ))+2*l.price60 z+3000):=by
+ rw[Finset.sum_comm]
+ let d:ℤ:=100968+((b.β z).natDegree:ℤ)
+ have bound (w:K) (hw:w∈U):
+   (∑x∈l.mesh60,(4*v4 i x (b.cross z w)+2*l.inE60 x w))≤4*d+2*l.price60 z:=by
+  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum]
+  have h:=b.cross_degree (l.sub hz) (l.sub (Finset.mem_of_mem_erase (sub hw))) (le w hw)
+  have:=vSum i (b.cross z w) l.mesh60
+  have hi:=maxe w hw
+  unfold d price60 at *
+  omega
+ have q:=Finset.sum_le_sum bound
+ rw[Finset.sum_const,card,nsmul_eq_mul] at q
+ have cb:=b.βdg (l.sub hz)
+ let a:=b.row z (l.sub hz)
+ have ec:a.E.natDegree≤68354:=a.acaps.2.2.1
+ have wc:l.price60 z≤68354:=by
+  have cut (x:F) (_:x∈l.mesh60):l.inE60 x z≤v4 i x a.E:=by
+   rw[inE60,e49,dite_eq_left hz]
+   split
+   ·exact le_rfl
+   exact vnn ..
+  have:=vSum i a.E l.mesh60
+  have low:=Finset.sum_le_sum cut
+  unfold price60
+  omega
+ unfold d at *
+ omega
+theorem totals60 (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
+ {z:K} (hz:z∈l.V) (U:Finset K) (card:U.card=2000) (sub:U⊆l.V.erase z)
+ (same:∀j∈U,∀k∈U,(l.L j).natDegree=(l.L k).natDegree)
+ (le:∀w∈U,(b.β w).natDegree≤(b.β z).natDegree)
+ (maxe:∀w∈U,l.price60 w≤l.price60 z):
+ let y:=b.row z (l.sub hz)
+ 2*y.J.natDegree+2*y.Δ.natDegree+10*y.D.n3≤
+  4*(100968+(b.β z).natDegree)+3*b.B.natDegree+5*r.l.natDegree+4*y.E.natDegree+
+    4*(p.BB z).natDegree+3000:=by
+ intro y
+ have ss:((y.J.map i).roots.toFinset ∪ (y.Δ.map i).roots.toFinset) ∪
+   ((l.triple60 hz).map i).roots.toFinset ⊆l.mesh60:=by
+  have e:l.scope60 z⊆l.mesh60:=Finset.subset_biUnion_of_mem l.scope60 hz
+  rw[scope60,dite_eq_left hz] at e;exact e
+ have jj:=vFull i y.J l.mesh60 (Finset.subset_union_left.trans (Finset.subset_union_left.trans ss))
+ have dd:=vFull i y.Δ l.mesh60 (Finset.subset_union_right.trans (Finset.subset_union_left.trans ss))
+ have tv:=vFull i (l.triple60 hz) l.mesh60 (Finset.subset_union_right.trans ss)
+ have ty:(l.triple60 hz).natDegree=y.D.n3:=Twin.triple_degree49
+ rw[ty] at tv
+ have h:=Finset.sum_le_sum (s:=l.mesh60) fun x _=> l.point49 hq ok hz U card sub same x
+ have q:=l.sum60 hz U card sub le maxe
+ simp only[Finset.sum_add_distrib,←Finset.mul_sum] at h q
+ have:=vSum i b.B l.mesh60
+ have:=vSum i r.l l.mesh60
+ have:=vSum i y.E l.mesh60
+ have:=vSum i (p.BB z) l.mesh60
+ unfold y at *
+ unfold price60 at q
+ omega
 end
 end Pen
 end Batch
 end Square
 end Span47
 end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1300000
-namespace Family47
-open Matrix
-variable {S:Finset K} {q:ℕ} {f:Family47 S q}
-noncomputable section
-namespace Span47
-variable {s:f.Span47}
-namespace Square
-variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-open B6407NativeLabelAssembly
-end Square
-theorem abBothFlat (s:f.Span47) (hard:f.Hard) (ab:f.AbHard47)
-  (hq:q=1∨q=2) (hs:10000000000≤ S.card) (flat:∀j,s.T j=0):
-  ∃U:Finset K,∃sub:U⊆S,500000000≤ U.card∧(f.restrict sub).Dependent:=by
- rcases s.primitiveSquare hq hs flat with dep|⟨t,g,U,sub,sz,det⟩
- ·exact dep
- by_cases e:(f.restrict sub).Dependent
- ·exact ⟨U,sub,by omega,e⟩
- obtain ⟨r,wt,orders,h⟩:=g.abRows47 hard.1 ab
- obtain ⟨x,hx,y,hy,ne⟩:=Finset.one_lt_card.mp (show 1< S.card by omega)
- obtain ⟨wide,_,_,rows⟩:=hard
- have bn (z:K) (hz:z∈S):=(rows z hz).1
- obtain ⟨p⟩:=g.parts r (g.zero_both r wide hq hx hy (bn x hx) (bn y hy) ne)
- choose data st kord using h p
- obtain ⟨b⟩:=g.batch47 p (algebraMap K (AlgebraicClosure K)) U sub sz det e ab.1 ab.2.1 data wt st
-  (fun z hz w hw => (kord z hz).trans (kord w hw).symm)
- obtain ⟨l⟩:=b.pencil hq
- have:=l.size
- exact ⟨l.V,l.sub.trans b.sub,by omega,l.dependent hq⟩
-end Span47
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-namespace Family47
-variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-theorem abReduction47 (hard:f.Hard) (_wider:f.Wider) (ab:f.AbHard47)
-  (hq:q=1∨q=2) (hs:10000000000≤ S.card):
-  ∃U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Dependent:=by
- apply f.spanReduce47 hard hq hs
- intro s flat
- obtain ⟨U,sub,sz,dep⟩:=s.abBothFlat hard ab hq hs flat
- exact ⟨U,sub,by omega,dep⟩
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
@@ -218,8 +523,8 @@ theorem extend_eq47 {u v:K→ K[X]} {i j:ℕ} (hu:Param47 S i u) (hv:Param47 S j
   {U:Finset K} (sub:U⊆S) (su:i< U.card) (sv:j< U.card)
   (e:∀z∈U,u z=v z): ∀z∈S,u z=v z:=by
  intro z hz
- rw [hu.interpolate sub su z hz,hv.interpolate sub sv z hz]
- exact Finset.sum_congr rfl fun y hy=>by rw [e _ hy]
+ rw[hu.interpolate sub su z hz,hv.interpolate sub sv z hz]
+ exact Finset.sum_congr rfl fun y hy=>by rw[e _ hy]
 theorem extendDependent47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z))
   (hq:q=1∨q=2) {U:Finset K} (sub:U⊆S) (hs:100≤ U.card)
   (dep:(f.restrict sub).Dependent):f.Dependent:=by
@@ -232,10 +537,10 @@ theorem extendDependent47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b
  have r:=extend_eq47 u v sub (by omega) (by omega)
  intro z hz
  apply mul_left_cancel₀ f.hn
- rw [←mul_assoc f.H (f.b z)]
+ rw[←mul_assoc f.H (f.b z)]
  apply r _ z hz
  intro y hy
- rw [mul_assoc f.H (f.b y)]
+ rw[mul_assoc f.H (f.b y)]
  exact congrArg (fun x:K[X]=>f.H*x) (e y hy)
 theorem extendLinear47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z))
   (hq:q=1∨q=2) {U:Finset K} (sub:U⊆S) (hs:100≤ U.card)
@@ -249,31 +554,142 @@ theorem extendLinear47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z)
  have r:=extend_eq47 u v sub (by omega) (by omega)
  intro z hz
  apply mul_left_cancel₀ f.hn
- rw [←mul_assoc f.H (f.b z)]
+ rw[←mul_assoc f.H (f.b z)]
  apply r _ z hz
  intro y hy
- rw [mul_assoc f.H (f.b y)]
+ rw[mul_assoc f.H (f.b y)]
  exact congrArg (fun x:K[X]=>f.H*x) (e y hy)
 end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+section
+attribute [local irreducible] Ndom
+set_option maxHeartbeats 1300000
+namespace Family47
+open Matrix
+variable {S:Finset K} {q:ℕ} {f:Family47 S q}
+noncomputable section
+namespace Span47
+variable {s:f.Span47}
+namespace Square
+variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
+open B6407NativeLabelAssembly
+namespace Batch
+variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
+variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
+namespace Pen
+variable {b:Batch g p i} (l:Pen b)
+section
+theorem nonconstant (hq:q=1∨q=2) (ok:l.a0*l.c1+l.a1*l.c0≠0)
+ (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z)):f.Dependent:=by
+ obtain ⟨U,su,sz,same⟩:=l.subset60
+ by_contra nf
+ have n:¬(f.restrict (su.trans (l.sub.trans b.sub))).Dependent:=
+  fun h=>nf (f.extendDependent47 pa pb hq _ (by omega) h)
+ have pc:Param47 l.V (max 0 (q+0)) (fun z=>l.c0+C (z^q)*l.c1):=
+  (Param47.const _).add ((Param47.scalar q).mul (Param47.const _))
+ obtain ⟨V,sv,big,sc⟩:=pc.select_degree su (Finset.card_pos.mp (by omega))
+ obtain ⟨z,hz,hi⟩:=Finset.exists_max_image V l.price60 (Finset.card_pos.mp (by omega))
+ have hv:=sv.trans su
+ have hc:=Finset.card_erase_of_mem hz
+ obtain ⟨A,sa,card⟩:=Finset.exists_subset_card_eq (show 2000≤(V.erase z).card by omega)
+ have av:A⊆V:=sa.trans (Finset.erase_subset _ _)
+ have sub:A⊆l.V.erase z:=by
+  intro w hw
+  exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp (sa hw)).1,hv (av hw)⟩
+ have low (w:K) (hw:w∈A):(b.β w).natDegree≤(b.β z).natDegree:=by
+  have ce (a:K) (ha:a∈V):(b.β a).natDegree=(l.L a).natDegree+(l.c0+C (a^q)*l.c1).natDegree:=by
+   have nn:=b.βn (l.sub (hv ha))
+   rw[l.ce a (hv ha)] at nn ⊢
+   exact natDegree_mul (l.ln (hv ha)) (right_ne_zero_of_mul nn)
+  rw[ce _ (av hw),ce _ hz,same _ (sv (av hw)) _ (sv hz),sc _ (av hw) _ hz]
+ have pay:=l.totals60 hq ok (hv hz) A card sub
+  (fun _ ha _ hb=>same _ (sv (av ha)) _ (sv (av hb))) low (fun _ ha=>hi _ (av ha))
+ exact (not_lt_of_ge pay) (l.demand60 hq su (by omega) same n (hv hz))
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+def cost:=(l.a0^4+Ndom*l.c0^4)*r.l
+theorem fee (k:l.a1=0∧l.c1=0) {z:K} (hz:z∈l.V):
+  f.a z*b.m z^2=f.b z*l.L z^4*l.cost:=by
+ have ae:=(b.row _ (l.sub hz)).aeq
+ have be:=(b.row _ (l.sub hz)).beq
+ rw[←b.ae (l.sub hz),←b.βe (l.sub hz),l.ae z hz,l.ce z hz,k.1,k.2,mul_zero,
+  add_zero,add_zero] at ae
+ rw[←b.me (l.sub hz)] at be
+ unfold cost
+ linear_combination f.b z*r.l*ae+f.a z*be
+include l in
+theorem dependent (hq:q=1∨q=2) (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z)):
+ f.Dependent:=by
+ rcases l.kind with k|non
+ case inr=>exact l.nonconstant hq non pa pb
+ obtain ⟨W,sub,sz,R,U,V,rn,eq⟩:=l.interpolation hq k
+ apply f.extendDependent47 pa pb hq (sub.trans (l.sub.trans b.sub)) sz
+ refine ⟨U^2,V^2,R^2*l.cost*(p.B 0)^2,R^2*l.cost*(p.B 1)^2,?_,?_⟩
+ ·obtain ⟨z,hz⟩:=Finset.card_pos.mp (by omega:0< W.card)
+  have nz:=mul_ne_zero rn (mul_ne_zero (b.mn (l.sub (sub hz))) (b.row z (l.sub (sub hz))).bb)
+  by_cases u:U=0
+  ·have v:V≠0:=by
+    intro e
+    apply nz
+    rw[eq z hz,e,u,mul_zero,add_zero,mul_zero]
+   exact Or.inr (Or.inl (pow_ne_zero _ v))
+  ·exact Or.inl (pow_ne_zero _ u)
+ ·intro z hz
+  change f.a z*(U^2+C (z^q)^4*V^2)=f.b z*_
+  have e:=congrArg (fun x:K[X]=>x^2) (eq z hz)
+  change (R*(b.m z*p.BB z))^2=(l.L z^2*(U+C (z^q)^2*V))^2 at e
+  rw[mul_pow (l.L z^2),add_pow_char _ _ 2] at e
+  have dd:=l.fee k (sub hz)
+  apply mul_left_cancel₀ (pow_ne_zero 4 (l.ln (sub hz)))
+  unfold Parts.BB part at e
+  rw[mul_pow,mul_pow,add_pow_char _ _ 2] at e
+  linear_combination -f.a z*e+R^2*((p.B 0)^2+C (z^q)^2*(p.B 1)^2)*dd
+end
+end Pen
+end Batch
+end Square
+namespace Square
+variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
+open B6407NativeLabelAssembly
+end Square
+theorem abBothFlat (s:f.Span47) (hard:f.Hard) (ab:f.AbHard47)
+  (hq:q=1∨q=2) (hs:10000000000≤ S.card) (flat:∀j,s.T j=0):
+  ∃U:Finset K,∃sub:U⊆S,500000000≤ U.card∧(f.restrict sub).Dependent:=by
+ rcases s.primitiveSquare hard ab hq hs flat with dep|⟨t,g,U,sub,sz,det⟩
+ ·exact dep
+ by_cases e:(f.restrict sub).Dependent
+ ·exact ⟨U,sub,by omega,e⟩
+ obtain ⟨r,wt,orders,h⟩:=g.abRows47 hard.1 ab
+ obtain ⟨x,hx,y,hy,ne⟩:=Finset.one_lt_card.mp (show 1< S.card by omega)
+ obtain ⟨wide,_,_,rows⟩:=hard
+ have bn (z:K) (hz:z∈S):=(rows z hz).1
+ obtain ⟨p⟩:=g.parts r (g.zero_both r wide hq hx hy (bn x hx) (bn y hy) ne)
+ choose data st kord using h p
+ obtain ⟨b⟩:=g.batch47 p (algebraMap K (AlgebraicClosure K)) U sub sz det e ab.1 ab.2.1 data wt st
+  (fun z hz w hw => (kord z hz).trans (kord w hw).symm)
+ obtain ⟨l⟩:=b.pencil hq
+ exact ⟨S,Finset.Subset.refl _,by omega,l.dependent hq ab.1 ab.2.1⟩
+end Span47
+end
+end Family47
+end
+section
 attribute [local irreducible] Ndom
+section
+set_option maxHeartbeats 1550000
+local notation "L₀" => AlgebraicClosure K
+local notation "ι₀" => algebraMap K L₀
+namespace Family47
+variable {S:Finset K} {q:ℕ} (f:Family47 S q)
+theorem abReduction47 (hard:f.Hard) (_wider:f.Wider) (ab:f.AbHard47)
+  (hq:q=1∨q=2) (hs:10000000000≤ S.card):
+  ∃U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Dependent:=by
+ apply f.spanReduce47 hard hq hs
+ intro s flat
+ obtain ⟨U,sub,sz,dep⟩:=s.abBothFlat hard ab hq hs flat
+ exact ⟨U,sub,by omega,dep⟩
+end Family47
+end
+section
 set_option maxHeartbeats 960000
 namespace Family47
 open V47
@@ -289,134 +705,3 @@ theorem fullLinear47 (hard:f.Hard) (wide:f.Wider) (ready:f.GHard47∨f.AbHard47)
  have d:=f.extendDependent47 data.1 data.2 hq sub (by omega) dep
  obtain ⟨J,k,s,_,_,_,lin⟩:=f.lower47 hq (by omega) d hard wide ready stable49
  exact f.extendLinear47 data.1 data.2 hq k (by omega) lin
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 850000
-namespace Family47
-variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-theorem normLinear (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
-  ∃ U⊆S,S.card≤ U.card+30000000∧∃ A B0 B1 C0 C1 C2 C3:K[X],
-   A≠0∧A.natDegree≤323318∧B0.natDegree≤323318∧B1.natDegree≤323318 ∧
-   C0.natDegree≤4517618∧C1.natDegree≤4517618∧C2.natDegree≤4517618∧C3.natDegree≤4517618 ∧
-   ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1) ∧
-    f.c z=h*cubic47 (zc47 q z) C0 C1 C2 C3) ∧
-    f.H^3∣cubic47 (zc47 q z) C0 C1 C2 C3+A*(f.Y0+C (z^q)*f.Y1)^4+
-    f.H*(B0+zc47 q z*B1)*(f.Y0+C (z^q)*f.Y1)^2:=by
- obtain ⟨u,v,r,rn,h⟩:=lin
- have pair:Pair47 f True r 0 u v 0:=by
-  refine ⟨?_,?_,fun _=> ⟨rfl,rfl⟩,fun n=> (n trivial).elim⟩
-  ·intro z hz;simpa only [ax47,mul_zero,add_zero] using rn
-  ·intro z hz;simpa only [ax47,bx47,mul_zero,add_zero,zc47] using h z hz
- obtain ⟨p⟩:=pair.pack hq hs
- obtain ⟨t,w⟩:=p.low trivial
- have sz:=p.card
- obtain ⟨i,hi⟩:=Finset.card_pos.mp (by omega:0< p.I₀.card)
- refine ⟨p.I₀,p.sub,by omega,p.R,p.U,p.V,p.c₀,p.c₁,p.c₂,p.c₃,?_,p.rd,p.ud,p.vd,
-  p.c0d,p.c1d,p.c2d,p.c3d,?_⟩
- ·simpa only [ax47,t,mul_zero,add_zero] using p.active i hi
- intro z hz
- simpa only [ax47,bx47,t,w,mul_zero,add_zero] using And.intro (p.factor z hz) (p.contact z)
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 900000
-namespace Family47
-open Matrix
-variable {S:Finset K} {q:ℕ} (f:Family47 S q)
-structure LinearJet where
- A:K[X]
- B₀:K[X]
- B₁:K[X]
- C₀:K[X]
- C₁:K[X]
- P:K[X]
- h:K→K[X]
- an:A≠0
- ad:A.natDegree≤323318
- b0d:B₀.natDegree≤323318
- b1d:B₁.natDegree≤323318
- c0d:C₀.natDegree≤4517618
- c1d:C₁.natDegree≤4517618
- pd:P.natDegree≤2448616
- ea: ∀z∈S,f.a z=h z*A
- eb: ∀z∈S,f.b z=h z*(B₀+zc47 q z*B₁)
- ec: ∀z∈S,f.c z=h z*(C₀+zc47 q z*f.H*P+zc47 q z^2*C₁)
- j0:f.H^3∣C₀+A*f.Y0^4+f.H*B₀*f.Y0^2
- j1:f.H^3∣C₁+A*f.Y1^4+f.H*B₁*f.Y1^2
- j2:f.H^2∣P+(B₀*f.Y1^2+B₁*f.Y0^2)
-theorem linearJet (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
-  ∃ U:Finset K,∃sub:U⊆S,70000000≤ U.card∧S.card≤ U.card+30000000∧Nonempty (f.restrict sub).LinearJet:=by
- obtain ⟨U,sub,sz,A,B0,B1,C0,C1,C2,C3,an,ad,d0,d1,e0,e1,e2,e3,h⟩:=
-  f.normLinear hq hs lin
- let D0:=C0+A*f.Y0^4+f.H*B0*f.Y0^2
- let D1:=C1+f.H*(B0*f.Y1^2+B1*f.Y0^2)
- let D2:=C2+A*f.Y1^4+f.H*B1*f.Y1^2
- have div (z:K) (hz:z∈U):f.H^3∣cubic47 (zc47 q z) D0 D1 D2 C3:=by
-  convert (h z hz).2 using 1
-  unfold cubic47 D0 D1 D2 zc47
-  rw [show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,add_pow_char _ _ 2]
-  ring
- obtain ⟨j0,j2,j1,h3⟩:=cubic47_dvd hq (by omega:4≤ U.card) div
- have z3:C3=0:=by
-  by_contra n
-  have:=natDegree_le_of_dvd h3 n
-  rw [natDegree_pow] at this
-  have:=f.hd
-  omega
- have hp:f.H∣C1:=by
-  have v:=(dvd_pow_self f.H (by decide:3≠0)).trans j2
-  have dv:=dvd_sub v (dvd_mul_right f.H (B0*f.Y1^2+B1*f.Y0^2))
-  rw [show D1-f.H*(B0*f.Y1^2+B1*f.Y0^2)=C1 by unfold D1;ring] at dv
-  exact dv
- obtain ⟨P,ep⟩:=hp
- have pd:P.natDegree≤2448616:=by
-  by_cases pn:P=0
-  ·simp [pn]
-  rw [ep,natDegree_mul f.hn pn] at e1
-  have:=f.hd
-  omega
- have jP:f.H^2∣P+(B0*f.Y1^2+B1*f.Y0^2):=by
-  unfold D1 at j2
-  rw [ep,←mul_add,pow_succ' f.H 2,mul_dvd_mul_iff_left f.hn] at j2
-  exact j2
- choose! g ga gb gc using fun z hz=> (h z hz).1
- refine ⟨U,sub,by omega,sz,A,B0,B1,C0,C2,P,g,an,ad,d0,d1,e0,e2,pd,ga,gb,?_,j0,j1,jP⟩
- intro z hz
- change f.c z=g z*(C0+zc47 q z*f.H*P+zc47 q z^2*C2)
- rw [gc z hz,cubic47,z3,ep]
- ring

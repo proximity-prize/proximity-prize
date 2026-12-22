@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
+
 set_option Elab.async false
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6800
@@ -67,7 +68,7 @@ theorem row49Q (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-   rw [c] at sharp
+   rw[c] at sharp
    omega
  have sv:0≤4*zd+2*v:=by
   clear * - g0 hz pay

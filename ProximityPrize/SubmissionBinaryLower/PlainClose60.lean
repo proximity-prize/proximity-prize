@@ -1,0 +1,80 @@
+import ProximityPrize.SubmissionBinaryLower.PlainField60
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push Field44 LinearJet.Pencil.Reduced.Equiv
+open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Plain60
+variable {U:Finset K} {P:K→ K[X]} {ℓ:ℕ} {s:KerD45Syzygy D}
+local notation "τ" => (fun y:K=>φ (P y))
+theorem blocked60
+ (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
+ (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
+ (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
+ (fits:∀y∈U,1479141≤(fitsProjective47 D (P y) 1 1).card+(ℓ+1040))
+ (strong:∀y∈U,1478101≤(fitsProjective47 D (P y) (1*1) 1 \
+  (Finset.univ.filter fun i=>D.k i=0)).card+D.n0+Tloss47 D 1)
+ (many:59000000000≤U.card)
+ (input:AbInput47 s) (le:ℓ≤D.n0) (half:2*ℓ≤D.n0+2)
+ (bad:4000000000000≤338184028000000-1100000000*(cost D:ℤ)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)):False:=by
+ obtain ⟨ok,pr,gate⟩:=price60 ct input le half bad
+ obtain ⟨t,fc,_⟩:=input
+ obtain ⟨d,N⟩:=FifthJet.native_exists K
+ obtain ⟨dL,NL⟩:=FifthJet.native_exists L
+ obtain ⟨V,A,a,recov,k,sd⟩:=field60 N NL ct cap inj deg graph fits strong many ok t fc pr
+ obtain ⟨H,M⟩:=unitRoof60 D
+ obtain ⟨tp,jet⟩:=unitInput60 D
+ exact k.solve60 (limit:=0) NL sd (fun he=>Survey.leadingDiv60 k t recov he)
+  t fc tp jet (nodes60 D) one_ne_zero one_ne_zero (one_dvd _) isCoprime_one_left isCoprime_one_left
+      (by simp) H M
+  ⟨D.gj 2,(one_mul _).symm,isCoprime_one_left⟩ ok.funds
+  (by rw[unitLoss60];exact pr.1) (Nat.zero_le _)
+  (by rw[natDegree_one,unitLoss60,unitGcd60];exact gate)
+theorem priceAB60 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
+ (input:AbInput47 s)
+ (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
+ (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
+ (C₀:Finset I) (low:∀i∈C₀,D.k i=0) (le:ℓ≤C₀.card) (sm:C₀.card≤D.n0) (half:2*ℓ≤D.n0+2)
+ (fits:∀y∈U,1479141≤((fitsProjective47 D (P y) 1 1)\C₀).card+(ℓ+1040))
+ (many:59000000000≤U.card):
+ 338184028000000-1100000000*((D.W_F:ℤ)-5242874)-1450000000*D.n0-
+    1420000000*D.n1+1329750000*D.n3+17000000*((D.n0:ℤ)+D.n1+D.n3)<4000000000000:=by
+ have n:=D.hWF_lo
+ have nc:(cost D:ℤ)=(D.W_F:ℤ)-5242874:=by unfold cost;rw[show wY=1048575 from rfl] at n ⊢;omega
+ rw[←nc]
+ exact lt_of_not_ge (blocked60 (ℓ:=ℓ) ct cap inj deg graph
+   (fun i hi=>(fits _ hi).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
+   (strongOne60 low le fits) many input (le.trans sm) half)

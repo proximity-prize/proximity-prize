@@ -30,26 +30,24 @@ def Case.point (route:Case) (k θ a g R T V:ℤ):Prop:=
  | .product=> R+T-(R+T)%2≤V
  | .flat=> (R+T)%2=0∧(θ+T-a)%2=0
  | .logarithm=> (R+T)%2=0 ∧ -((θ+T-a)%2)≤V ∧
-   min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2) - (θ+T-a)≤V
+   min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2)-(θ+T-a)≤V
 private def evenPart (x:ℤ):=x-x%2
 private theorem bound (x:L) (v:G) (vn:v≠0):
   ∂ v=0∨evenPart (ord x v)≤ord x (∂ v):=by
  by_cases flat: ∂ v=0
  ·exact Or.inl flat
  exact Or.inr (rational_derivative_lower_order x vn flat)
-/-- Differentiating the two nonsquare summands of the normalized
-  determinant controls the logarithmic derivative of q*T/a. -/
 theorem log_bound (w c u v:G) (wn:w≠0) (un:u≠0) (vn:v≠0)
   (du: ∂ u≠0) (eq:w=c^2+(u+v)) (x:L):
   -(ord x u%2)≤ord x (∂ u/u) ∧
   min (evenPart (ord x w)) (evenPart (ord x v))-ord x u≤ord x (∂ u/u):=by
  have h: ∂ w+∂ v=∂ u:=by
-  rw [eq,rationalDerivative_add,rationalDerivative_square,zero_add,rationalDerivative_add,
+  rw[eq,rationalDerivative_add,rationalDerivative_square,zero_add,rationalDerivative_add,
    add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have low:=general_ord_add_lower x (show ∂ w+∂ v≠0 by rwa [h]) (bound x w wn) (bound x v vn)
- rw [h] at low
+ rw[h] at low
  have self:=rational_derivative_lower_order x un du
- rw [ord_div x du un]
+ rw[ord_div x du un]
  exact ⟨by omega,by omega⟩
 theorem normalized35
   {D:KerD45Data} {s:KerD45Syzygy D}
@@ -80,33 +78,33 @@ theorem normalized35
  have fn:f≠0:=A.layer.next_ne
  have dn:d≠0:=nz _ A.layer.den_ne
  have qe:planeMap q=f*e^2:=A.layer.wronskian
- have en:e≠0:=fun z=> nz _ qn (by rw [qe,z,zero_pow (by decide),mul_zero])
+ have en:e≠0:=fun z=> nz _ qn (by rw[qe,z,zero_pow (by decide),mul_zero])
  have pn:=A.phi_ne r p0 p2 q2 r2 norm
  have rel:=native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm
  have he:planeMap (C (Ndom.coeff 1))=c^4:=by
   unfold c
-  rw [←A.gamma_eq,map_pow,map_pow]
+  rw[←A.gamma_eq,map_pow,map_pow]
  have ue:nativeShiftedQuotient s q r=f*A.phi^2:=A.shifted_eq r p2 q2 r2 norm
- rw [qe,ue,he] at rel
+ rw[qe,ue,he] at rel
  have we:nativeDeterminantValue p q r=w^2*a^2:=by
   have term:g*J=f*A.phi*e/a:=by unfold g J;field_simp
   unfold w
-  rw [term,add_pow_char _ _ 2,div_pow]
+  rw[term,add_pow_char _ _ 2,div_pow]
   field_simp
   linear_combination -rel-c^4*R^4*a^2*CharTwo.two_eq_zero (R:=E)
  have wn:w≠0:=fun z=> native_determinant_nonzero s p q r p2 q2 r2
-  (by rw [we,z,zero_pow (by decide),zero_mul])
+  (by rw[we,z,zero_pow (by decide),zero_mul])
  have ne (v:E) (n:v≠0):ext v≠0:=(_root_.map_ne_zero ext).mpr n
  obtain ⟨td,rd⟩:=A.quartic_infinity Tn norm
  have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rwa [spatialDegree_extend jK _ Tn]
  have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
    4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
-  rw [←map_mul,←map_add]
+  rw[←map_mul,←map_add]
   by_cases zero:R+planeMap A.nu*T=0
-  ·left;rw [zero,map_zero]
+  ·left;rw[zero,map_zero]
   right
-  rw [spatialDegree_extend jK _ zero]
+  rw[spatialDegree_extend jK _ zero]
   exact rd.resolve_left zero
  let u:=planeMap q*T/a
  let y:=f*e*d*R/a
@@ -115,12 +113,12 @@ theorem normalized35
  have split:w=(c*R)^2+(u+y):=by
   have ph:A.phi=d*R+e*T:=rfl
   unfold w g J u y
-  rw [qe,ph]
+  rw[qe,ph]
   field_simp
   ring
  have wo (x:L):ord x (ext (nativeDeterminantValue p q r))=
    2*ord x (ext w)+2*ord x (ext a):=by
-  rw [we,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ (ne _ wn)) (pow_ne_zero _ (ne _ an)),
+  rw[we,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ (ne _ wn)) (pow_ne_zero _ (ne _ an)),
    ord_pow x (ne _ wn),ord_pow x (ne _ an)]
   rfl
  have ke (x:L):(ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)%2=0:=by
@@ -129,34 +127,34 @@ theorem normalized35
   omega
  by_cases prod: ∂ (ext R*ext T)=0
  ·have rt (x:L):(ord x (ext R)+ord x (ext T))%2=0:=by
-   rw [←ord_mul x (ne _ Rn) (ne _ Tn)]
+   rw[←ord_mul x (ne _ Rn) (ne _ Tn)]
    exact Companion32.flat_order (mul_ne_zero (ne _ Rn) (ne _ Tn)) prod x
   have uo (x:L):ord x (ext u)=ord x (ext (planeMap q))+ord x (ext T)-ord x (ext a):=by
    unfold u
-   rw [map_div₀,map_mul,ord_div x (mul_ne_zero (ne _ (nz _ qn)) (ne _ Tn)) (ne _ an),
+   rw[map_div₀,map_mul,ord_div x (mul_ne_zero (ne _ (nz _ qn)) (ne _ Tn)) (ne _ an),
     ord_mul x (ne _ (nz _ qn)) (ne _ Tn)]
   by_cases flat: ∂ (ext u)=0
-  ·refine ⟨.flat,1,one_ne_zero,(by intro hx;cases hx),by simp [Case.cap,spatialDegree],fun x=> ⟨ke x,rt x,?_⟩⟩
-   rw [←uo x]
+  ·refine ⟨.flat,1,one_ne_zero,(by intro hx;cases hx),by simp[Case.cap,spatialDegree],fun x=> ⟨ke x,rt x,?_⟩⟩
+   rw[←uo x]
    exact Companion32.flat_order (ne _ uu) flat x
   refine ⟨.logarithm,∂ (ext u)/ext u,div_ne_zero flat (ne _ uu),fun _=> prod,?_,?_⟩
-  ·rw [spatialDegree_div flat (ne _ uu)]
+  ·rw[spatialDegree_div flat (ne _ uu)]
    change _≤(0:ℤ)
    have c:=rational_derivative_spatial_degree_le _ flat
    clear * - c
    omega
   intro x
-  have sx:ext w=(ext (c*R))^2+(ext u+ext y):=by rw [split,map_add,map_pow,map_add]
+  have sx:ext w=(ext (c*R))^2+(ext u+ext y):=by rw[split,map_add,map_pow,map_add]
   have log:=log_bound _ _ _ _ (ne _ wn) (ne _ uu) (ne _ yy) flat sx x
-  rw [uo] at log
+  rw[uo] at log
   refine ⟨ke x,rt x,log.1,?_⟩
   have kd:=wo x
   have ht:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>decide
   have yt:ord x (ext (planeMap q))+ord x (ext R)-ord x (ext a)-ord x (ext e) ≤
     ord x (ext y):=by
-   have dn0:0≤ord x (ext d):=by unfold d;rw [extended_polynomial_order];positivity
+   have dn0:0≤ord x (ext d):=by unfold d;rw[extended_polynomial_order];positivity
    unfold y
-   rw [qe,map_div₀,map_mul,map_pow,map_mul,map_mul,map_mul,
+   rw[qe,map_div₀,map_mul,map_pow,map_mul,map_mul,map_mul,
     ord_mul x (ne _ fn) (pow_ne_zero _ (ne _ en)),ord_pow x (ne _ en),
     ord_div x (mul_ne_zero (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn)) (ne _ an),
     ord_mul x (mul_ne_zero (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn)) (ne _ Rn),
@@ -177,5 +175,5 @@ theorem normalized35
   refine ⟨.product,∂ (ext R*ext T),prod,(by intro hx;cases hx),by change _≤(NativeAlphaData.bound4 D s-2097152)/2;omega,?_⟩
   intro x
   have h:=rational_derivative_lower_order x (mul_ne_zero (ne _ Rn) (ne _ Tn)) prod
-  rw [ord_mul x (ne _ Rn) (ne _ Tn)] at h
+  rw[ord_mul x (ne _ Rn) (ne _ Tn)] at h
   exact ⟨ke x,h⟩

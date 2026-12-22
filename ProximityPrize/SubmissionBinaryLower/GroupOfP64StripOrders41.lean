@@ -1,53 +1,48 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
 set_option Elab.async false
 section
-/-!
-For the missing-line interpolation, retain only the strip a+b≥ s.
-The power V^s already lies there. Multiplication by the equation of order μ
-takes the strip a+b≥ s−μ to the required strip, even after truncation modulo U^s.
-This cuts the quadratic d·s² error to d·s²/2.
--/
 namespace ProximityPrize.SubmissionBinaryLower.P64Strip41
+section
 open Polynomial P64Found P64C7 P64C7Boxes P64C6Boxes P64C7Rank P64C7Truncation P64C7Multiples Module
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-def flipA (s:ℕ) (u:ℕ × ℕ × ℕ):=(s - 1 - u.1,u.2)
+def flipA (s:ℕ) (u:ℕ × ℕ × ℕ):=(s-1-u.1,u.2)
 def strip (s B μ:ℕ) (L:ℕ→ℕ):=
  (box B (fun b=> min s (b+μ)) L).image (flipA s)
 theorem mem_strip (s B μ:ℕ) (L:ℕ→ℕ) (a b l:ℕ):
   (a,b,l)∈strip s B μ L↔a< s∧b< B∧l< L b∧s≤ a+b+μ:=by
- rw [strip,Finset.mem_image]
+ rw[strip,Finset.mem_image]
  constructor
  ·rintro ⟨⟨a',b',l'⟩,hp,eq⟩
-  simp only [flipA,Prod.mk.injEq] at eq
-  rw [mem_box] at hp
+  simp only[flipA,Prod.mk.injEq] at eq
+  rw[mem_box] at hp
   obtain ⟨rfl,rfl,rfl⟩:=eq
   omega
  ·rintro ⟨ha,hb,hl,hh⟩
-  refine ⟨(s - 1 - a,b,l),?_,?_⟩
-  ·rw [mem_box]
+  refine ⟨(s-1-a,b,l),?_,?_⟩
+  ·rw[mem_box]
    omega
-  ·simp only [flipA,Prod.mk.injEq]
+  ·simp only[flipA,Prod.mk.injEq]
    exact ⟨by omega,trivial⟩
 theorem card_strip (s B μ:ℕ) (L:ℕ→ℕ):
   (strip s B μ L).card = ∑ b∈Finset.range B,min s (b+μ)*L b:=by
- rw [strip,Finset.card_image_of_injOn,card_box]
+ rw[strip,Finset.card_image_of_injOn,card_box]
  rintro ⟨a,b,l⟩ ha ⟨a',b',l'⟩ hb he
- simp only [flipA,Prod.mk.injEq] at he ⊢
- simp only [Finset.mem_coe,mem_box] at ha hb
+ simp only[flipA,Prod.mk.injEq] at he ⊢
+ simp only[Finset.mem_coe,mem_box] at ha hb
  omega
 def wide (s h q e:ℕ):=strip s (s+h) 0 (fun b=> e+q*s+1-q*b)
 def mult (s μ q d e:ℕ):=strip s s μ (fun b=> e+q*s+1-(d+q*b))
 theorem mem_wide (s h q e a b l:ℕ):
   (a,b,l)∈wide s h q e↔(a,b,l)∈broadBox s h q e∧s≤ a+b:=by
- rw [wide,mem_strip,mem_broad]
+ rw[wide,mem_strip,mem_broad]
  omega
 theorem mem_mult (s μ q d e a b l:ℕ):
   (a,b,l)∈mult s μ q d e↔(a,b,l)∈multiplesBox s q d e∧s≤ a+b+μ:=by
- rw [mult,mem_strip,mem_multiples]
+ rw[mult,mem_strip,mem_multiples]
  omega
 theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   (h0:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
@@ -69,19 +64,19 @@ theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   have hg:OrdAtLeast (s-μ) G:=by
    intro i j ij
    ext k
-   exact hG i j k (by rw [show MT=mult s μ q d e from rfl,mem_mult];omega)
+   exact hG i j k (by rw[show MT=mult s μ q d e from rfl,mem_mult];omega)
   by_contra! h
   have zero:=ordAtLeast_mul hS hg a b (by omega)
-  exact hn (by simp [c3,zero])
+  exact hn (by simp[c3,zero])
  have hinj:=multipleMap_injective S s BT MT h0 hMT hcov
  have hsub:LinearMap.range (multipleMap S BT MT)≤LinearMap.ker (quotientMap s S BT):=by
   rintro _ ⟨G,rfl⟩
-  rw [LinearMap.mem_ker]
+  rw[LinearMap.mem_ker]
   change Ideal.Quotient.mkₐ F _ _=0
-  rw [Ideal.Quotient.mkₐ_eq_mk]
+  rw[Ideal.Quotient.mkₐ_eq_mk]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (multipleMap_mem S s BT MT hcov G)
  have hk:MT.card≤finrank F (LinearMap.ker (quotientMap s S BT)):=by
-  rw [← finrank_supp (F:=F) MT,← LinearMap.finrank_range_of_inj hinj]
+  rw[← finrank_supp (F:=F) MT,← LinearMap.finrank_range_of_inj hinj]
   exact Submodule.finrank_mono hsub
  have hi:LinearMap.range (phi S s h q e)≤LinearMap.range (quotientMap s S BT):=by
   rintro _ ⟨G,rfl⟩
@@ -91,21 +86,21 @@ theorem rank_vs_boxes (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   ·exact Vpow_support G.1 s h q e G.2 a b l
     (fun hb=> hn ((mem_wide s h q e a b l).mpr ⟨hb,ha⟩))
   ·have hbs: ¬ s≤b:=by omega
-   simp [c3,Polynomial.coeff_X_pow_mul',hbs]
+   simp[c3,Polynomial.coeff_X_pow_mul',hbs]
  have hw:=LinearMap.finrank_range_add_finrank_ker (quotientMap s S BT)
- rw [finrank_supp] at hw
+ rw[finrank_supp] at hw
  exact (Nat.add_le_add (Submodule.finrank_mono hi) hk).trans hw.le
 theorem split_wide (s h q e:ℕ):
   (wide s h q e).card =
    (∑ b∈Finset.range s,b*(e+q*s+1-q*b))+(inputBox s h q e).card:=by
- rw [wide,card_strip,Finset.sum_range_add,card_input]
+ rw[wide,card_strip,Finset.sum_range_add,card_input]
  congr 1
  ·apply Finset.sum_congr rfl
   intro b hb
-  rw [add_zero,min_eq_right (Finset.mem_range.mp hb).le]
+  rw[add_zero,min_eq_right (Finset.mem_range.mp hb).le]
  ·apply Finset.sum_congr rfl
   intro b _
-  rw [add_zero,min_eq_left (by omega:s≤ s+b),Nat.mul_add]
+  rw[add_zero,min_eq_left (by omega:s≤ s+b),Nat.mul_add]
   congr 1
   omega
 theorem strip_budget (s μ h q d e:ℕ) (hm:μ≤ s):
@@ -120,25 +115,25 @@ theorem strip_budget (s μ h q d e:ℕ) (hm:μ≤ s):
   have he:e≤(e+q*s+1-(d+q*b))+d:=by omega
   have h1:=Nat.mul_le_mul_left b hu
   split_ifs with h
-  ·rw [min_eq_right (by omega:b+μ≤ s)]
+  ·rw[min_eq_right (by omega:b+μ≤ s)]
    have h2:=Nat.mul_le_mul_left μ he
-   nlinarith only [h1,h2]
+   nlinarith only[h1,h2]
   ·have h2:=Nat.mul_le_mul_right (e+q*s+1-(d+q*b)) (show b≤min s (b+μ) by
     have:=Finset.mem_range.mp hb
     omega)
-   nlinarith only [h1,h2,Nat.zero_le (μ*d)]
+   nlinarith only[h1,h2,Nat.zero_le (μ*d)]
  have hs:=Finset.sum_le_sum bound
  have cut:(Finset.range s).filter (fun b=> b< s-μ)=Finset.range (s-μ):=by
-  ext b;simp only [Finset.mem_filter,Finset.mem_range];omega
+  ext b;simp only[Finset.mem_filter,Finset.mem_range];omega
  have hd:(∑ b∈Finset.range s,b)≤s*s/2:=by
-  rw [Finset.sum_range_id]
+  rw[Finset.sum_range_id]
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
  have hd':=Nat.mul_le_mul_right d hd
- rw [Finset.sum_add_distrib,← Finset.sum_filter,cut,Finset.sum_add_distrib,Finset.sum_add_distrib,
+ rw[Finset.sum_add_distrib,← Finset.sum_filter,cut,Finset.sum_add_distrib,Finset.sum_add_distrib,
   ← Finset.sum_mul] at hs
- simp only [Finset.sum_const,Finset.card_range,smul_eq_mul] at hs
- rw [← Finset.sum_mul] at hs
- rw [split_wide,mult,card_strip,← Nat.mul_assoc (s-μ)]
+ simp only[Finset.sum_const,Finset.card_range,smul_eq_mul] at hs
+ rw[← Finset.sum_mul] at hs
+ rw[split_wide,mult,card_strip,← Nat.mul_assoc (s-μ)]
  omega
 def upper (s h d μ e:ℕ):=
  s*(h-μ)*e+s*(h+μ*d)+μ*μ*e+(s*s/2)*d
@@ -154,18 +149,10 @@ theorem rank_upper (S:Tri) (s μ h q d e:ℕ) (hS:OrdAtLeast μ S)
   unfold upper
   have hh:=congrArg (fun x=> s*x*e) (Nat.sub_add_cancel hμh)
   have hs:=congrArg (fun x=> x*μ*e) (Nat.sub_add_cancel hμs)
-  nlinarith only [hh,hs]
+  nlinarith only[hh,hs]
  omega
-end ProximityPrize.SubmissionBinaryLower.P64Strip41
 end
 section
-/-!
-The strip proof supplies the only changed local input, namely the missing-line
-dimension estimate. This file carries the bound through the existing C7
-residual, forcing and scaling arguments. The ordinary matched-line estimate
-uses the original interpolation.
--/
-namespace ProximityPrize.SubmissionBinaryLower.P64Strip41
 open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Count P64C6Line
  P64C6Finite P64C6Boxes P64C7Auxiliary P64C7Residual BCHKSSubstitutionVanish
  P64C7Truncation P64C7Boxes P64C7Rank Module P64C6Weights P64C6Bessel
@@ -188,7 +175,7 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
  classical
  let S:=lineShift R x y
  let f:=(phi S s h q e).comp (restriction x y D W q e h s)
- have hr:=rank_upper S s μ h q d e hRμ (by rw [hR0];exact mul_ne_zero (pow_ne_zero _ Polynomial.X_ne_zero) (by intro h;simp [h] at hu))
+ have hr:=rank_upper S s μ h q d e hRμ (by rw[hR0];exact mul_ne_zero (pow_ne_zero _ Polynomial.X_ne_zero) (by intro h;simp[h] at hu))
   ((lineShift_degree_le R x y).trans hY) (lineShift_weight R x y q d hW hy)
   hμh hμs
  have hf:finrank F (LinearMap.range f)≤upper s h d μ e:=
@@ -196,7 +183,7 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
  have hk:LinearMap.ker f ≠ ⊥ :=by
   intro hz
   have he:=f.finrank_range_add_finrank_ker
-  rw [hz,finrank_bot,add_zero,finrank_supp] at he
+  rw[hz,finrank_bot,add_zero,finrank_supp] at he
   omega
  obtain ⟨H,hH,hn⟩:=Submodule.exists_mem_ne_zero_of_ne_bot hk
  have hn':H.1≠0:=fun hz=> hn (Subtype.ext hz)
@@ -205,13 +192,13 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
  have hm:(Polynomial.X:Tri)^s*cut (inputBox s h q e) (lineShift H.1 x y) ∈
    residualIdeal s S:=by
   change Ideal.Quotient.mkₐ F _ _=0 at hH
-  rw [Ideal.Quotient.mkₐ_eq_mk] at hH
+  rw[Ideal.Quotient.mkₐ_eq_mk] at hH
   exact Ideal.Quotient.eq_zero_iff_mem.mp hH
  obtain ⟨A,hA⟩:=U_pow_dvd_sub_cut s (inputBox s h q e) (lineShift H.1 x y)
   (shift_covered x y D W q e h s hy H.1 H.2)
- have hd:lineShift H.1 x y - cut (inputBox s h q e) (lineShift H.1 x y) ∈
+ have hd:lineShift H.1 x y-cut (inputBox s h q e) (lineShift H.1 x y) ∈
    residualIdeal s S:=by
-  rw [hA]
+  rw[hA]
   exact Ideal.mul_mem_right _ _ (residual_U_mem s S)
  have ht:=add_mem (Ideal.mul_mem_left _ ((Polynomial.X:Tri)^s) hd) hm
  simpa only [mul_sub,sub_add_cancel] using ht
@@ -235,9 +222,9 @@ theorem forced_orders_of_dimension (R:Tri) (hirr:Irreducible R)
   (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hmiss: ∀ z∈S,(P z).eval (ω i)≠(y i).eval z)
   (hb: ∀ z∈S,∀ ρ < r z,
-   2*(ρ:ℤ)*((w:ℤ) - D - ∑ j∈A z,((lineOrd R (ω j) (y j) - 1:ℕ):ℤ)) <
-    (s:ℤ) - W):
-  ∑ z∈S,r z≤(R.natDegree - 1)*d+R.natDegree*e:=by
+   2*(ρ:ℤ)*((w:ℤ)-D - ∑ j∈A z,((lineOrd R (ω j) (y j)-1:ℕ):ℤ)) <
+    (s:ℤ)-W):
+  ∑ z∈S,r z≤(R.natDegree-1)*d+R.natDegree*e:=by
  obtain ⟨H,hH,hHw,hHdeg,hHyz,hflat⟩:=P64Strip41.exists_auxiliary
   R (ω i) (y i) D W q e R.natDegree d s (lineOrd R (ω i) (y i)) ν R'' hy
   (ordGE_lineOrd R (ω i) (y i)) hR0 hu le_rfl hRyz hμh hμs hνs hqd hdim
@@ -252,7 +239,7 @@ theorem upper_scaled (T h d μ E σ:ℕ):
   2*upper (T*σ) h d μ (T*E)≤T^2*quad h d μ E σ+T*linear h d μ E σ:=by
  have he:=Nat.mul_le_mul_right d (Nat.mul_div_le ((T*σ)*(T*σ)) 2)
  unfold upper quad linear
- nlinarith only [he]
+ nlinarith only[he]
 theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
   (hU:0<U) (hE:0<E) (hσ:0<σ)
   (hlead:quad h d μ E σ<2*h*U*E):
@@ -273,21 +260,21 @@ theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
   have hm:=Nat.mul_le_mul_left T (Nat.succ_le_of_lt hE)
   omega
  have hTs:T≤T*σ:=by simpa using Nat.mul_le_mul_left T (Nat.succ_le_of_lt hσ)
- have hrect:2*(h:ℤ)*(T*U - h*D:ℕ)*(T*E - q*h:ℕ) =
-   (T:ℤ)^2*L - T*K+2*q*(h:ℤ)^3*D:=by
-  rw [Nat.cast_sub hTU,Nat.cast_sub hTE]
-  dsimp [L,K]
+ have hrect:2*(h:ℤ)*(T*U-h*D:ℕ)*(T*E-q*h:ℕ) =
+   (T:ℤ)^2*L-T*K+2*q*(h:ℤ)^3*D:=by
+  rw[Nat.cast_sub hTU,Nat.cast_sub hTE]
+  dsimp[L,K]
   push_cast
   ring
  have hnum:(upper (T*σ) h d μ (T*E):ℤ) <
-   (h:ℤ)*(T*U - h*D:ℕ)*(T*E - q*h:ℕ):=by
+   (h:ℤ)*(T*U-h*D:ℕ)*(T*E-q*h:ℕ):=by
   have hu:=upper_scaled T h d μ E σ
   have hw:(2:ℤ)*upper (T*σ) h d μ (T*E)≤(T:ℤ)^2*A+T*B:=by exact_mod_cast hu
   have hp:(0:ℤ)≤q*(h:ℤ)^3*D:=by positivity
   push_cast at hgap
-  nlinarith only [hw,hrect,hgap,hp]
+  nlinarith only[hw,hrect,hgap,hp]
  refine ⟨T,by omega,hTpos,by omega,by omega, ?_⟩
- have hl:(h:ℤ)*(T*U - h*D:ℕ)*(T*E - q*h:ℕ) ≤
+ have hl:(h:ℤ)*(T*U-h*D:ℕ)*(T*E-q*h:ℕ) ≤
    (auxiliary D (T*U) q (T*E) h).card:=by
   exact_mod_cast auxiliary_lower D (T*U) q (T*E) h
  exact_mod_cast hnum.trans_le hl
@@ -309,7 +296,7 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
   (hμ: ∀ z∈S,∀ j∈A z,1≤lineOrd R (ω j) (y j))
   (hmatch: ∀ z∈S,∀ j∈A z,(P z).eval (ω j)=(y j).eval z)
   (hmiss: ∀ z∈S,(P z).eval (ω i)≠(y i).eval z)
-  (hslope: ∀ z∈S,2*(a z:ℤ)*normalDefect R ω y (A z) w D≤C*((σ:ℤ) - U)):
+  (hslope: ∀ z∈S,2*(a z:ℤ)*normalDefect R ω y (A z) w D≤C*((σ:ℤ)-U)):
   ∑ z∈S,a z≤R.natDegree*C*E:=by
  classical
  let μ:=lineOrd R (ω i) (y i)
@@ -319,10 +306,10 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
     C^2*quad R.natDegree d μ E σ:=by
    unfold quad
    ring
-  rw [he]
+  rw[he]
   have hh:=Nat.mul_lt_mul_of_pos_left hlead (show 0<C^2 by positivity)
   convert hh using 1<;>ring
- let B:=(R.natDegree - 1)*d
+ let B:=(R.natDegree-1)*d
  obtain ⟨T,hTB,hT,hμs,hνs,hdim⟩:=exists_dimension_scale D q d R.natDegree μ ν
   (C*U) (C*E) (C*σ) (B+1) (Nat.mul_pos hC hU) (Nat.mul_pos hC hE)
   (Nat.mul_pos hC (by omega)) hscaled
@@ -334,22 +321,22 @@ theorem weighted_orders_le (R:Tri) (hirr:Irreducible R)
  have hc:=P64Strip41.forced_orders_of_dimension R hirr D w (T*(C*U)) q (T*(C*E)) d m
   (T*(C*σ)) ν hRw hRyz ω y i hy R'' hR0 hu hμh hμs hνs hqd hdim S P A
   (fun z=> T*a z) hP hcurve hderiv (fun z hz=> ?_) hμ hmatch hmiss (fun z hz ρ hρ=> ?_)
- ·rw [← Finset.mul_sum] at hc
+ ·rw[← Finset.mul_sum] at hc
   change T*(∑ z∈S,a z)≤B+R.natDegree*(T*(C*E)) at hc
-  rw [show R.natDegree*(T*(C*E))=T*(R.natDegree*C*E) by ring] at hc
+  rw[show R.natDegree*(T*(C*E))=T*(R.natDegree*C*E) by ring] at hc
   by_contra hn
   have hstep:R.natDegree*C*E+1 ≤ ∑ z∈S,a z:=by omega
   have hmul:=Nat.mul_le_mul_left T hstep
-  rw [Nat.mul_add,Nat.mul_one] at hmul
+  rw[Nat.mul_add,Nat.mul_one] at hmul
   omega
  ·have hsingle:a z ≤ ∑ z∈S,a z:=Finset.single_le_sum (fun _ _=> Nat.zero_le _) hz
   have hh:=Nat.mul_le_mul_left T hsingle
-  dsimp [m]
+  dsimp[m]
   omega
- ·have he:((T*(C*σ):ℕ):ℤ) - (T*(C*U):ℕ) =
-    (T:ℤ)*C*((σ:ℤ) - U):=by push_cast;ring
-  rw [he]
-  exact scaled_forcing (normalDefect R ω y (A z) w D) ((σ:ℤ) - U)
+ ·have he:((T*(C*σ):ℕ):ℤ)-(T*(C*U):ℕ) =
+    (T:ℤ)*C*((σ:ℤ)-U):=by push_cast;ring
+  rw[he]
+  exact scaled_forcing (normalDefect R ω y (A z) w D) ((σ:ℤ)-U)
    C T (a z) ρ (hN z hz) (sub_pos.mpr (by exact_mod_cast hσU))
    hC hT (hslope z hz) hρ
 def missingE (h d μ:ℕ):=2*h*d/μ+1
@@ -360,4 +347,4 @@ theorem leading (h d μ:ℕ) (hh:0<h) (hμ:0<μ) (hμh:μ≤h):
  have ht:=congrArg (fun x=> h*x*missingE h d μ) (Nat.sub_add_cancel hμh)
  have hu:=congrArg (fun x=> h*x*missingE h d μ) (Nat.sub_add_cancel (by omega:μ≤2*h))
  unfold quad
- nlinarith only [hm,ht,hu]
+ nlinarith only[hm,ht,hu]

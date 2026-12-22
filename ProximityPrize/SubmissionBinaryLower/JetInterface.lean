@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 inductive Branch where
  | e

@@ -1,12 +1,15 @@
-import ProximityPrize.SubmissionBinaryLower.Binary6407IntSmallCertsPart3
+import ProximityPrize.SubmissionBinaryLower.GroupOfGridRouting6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfExactP0Weight6407
-import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOriginalResultantSum6407
+
+
+
 set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
 open scoped Classical BigOperators
+section
 set_option maxHeartbeats 2200000
 local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
@@ -15,24 +18,24 @@ variable {R F:Type*} [CommRing R] [IsDomain R] [IsGCDMonoid R] [Field F] [CharP 
 theorem shift_piece {P:PP R} (r:F) (e T:ℕ) (le:e≤ T)
   (support:∀ k j,k+j> T → (P.coeff k).coeff j=0) :
   shift r (baseChange (F:=F) (piece e P))=piece e (shift r (baseChange (F:=F) P)):=by
- conv_rhs => rw [←piece_sum P T support]
- rw [map_sum,map_sum,piece_map_sum]
- rw [Finset.sum_eq_single e]
+ conv_rhs => rw[←piece_sum P T support]
+ rw[map_sum,map_sum,piece_map_sum]
+ rw[Finset.sum_eq_single e]
  ·exact (piece_of_homogeneous (homogeneous_shift
    (homogeneous_baseChange (piece_homogeneous e P)) r)).symm
  ·intro d _ ne
-  rw [piece_homogeneous_eq (homogeneous_shift (homogeneous_baseChange (piece_homogeneous d P)) r),
+  rw[piece_homogeneous_eq (homogeneous_shift (homogeneous_baseChange (piece_homogeneous d P)) r),
    if_neg (Ne.symm ne)]
  ·exact fun hn => False.elim (hn (Finset.mem_range.mpr (by omega)))
 theorem sheared_piece_cap {P:PP R} (r:F) (J e T:ℕ) (le:e≤ T)
   (support:∀ k j,k+j> T → (P.coeff k).coeff j=0)
   (cap:∀ k,((shift r (baseChange (F:=F) P)).coeff k).natDegree≤ J) :
   ∀ k,((shift r (baseChange (F:=F) (piece e P))).coeff k).natDegree≤ J:=by
- rw [shift_piece r e T le support]
+ rw[shift_piece r e T le support]
  intro k
  apply natDegree_le_iff_coeff_eq_zero.mpr
  intro j hj
- rw [piece_coeff,coeff_eq_zero_of_natDegree_lt ((cap k).trans_lt hj)]
+ rw[piece_coeff,coeff_eq_zero_of_natDegree_lt ((cap k).trans_lt hj)]
  simp
 end General
 section Native
@@ -42,13 +45,11 @@ local notation "R" => Polynomial (Polynomial K)
 theorem piece_mixed (q:ℕ) (P:CP) (d:ℕ):mixed q (piece d P)≤ mixed q P:=by
  apply (mixed_le_iff _ _ _).mpr
  intro k j i ne
- rw [piece_coeff]
- rw [piece_coeff] at ne
+ rw[piece_coeff]
+ rw[piece_coeff] at ne
  split_ifs at ne ⊢ with h
  ·exact (mixed_le_iff _ _ _).mp le_rfl k j i ne
  ·simp at ne
-/-- A nonzero homogeneous part of a sheared invariant factors into the
-specified power of the line and an invariant of the smaller native bounds. -/
 theorem graded_piece_quotient {a:R} (an:a≠0) (ab:(line a a.derivative).IsPrimitive)
   {P:CP} (d J w W s q T:ℕ) (hw:1≤ w) (H:Homogeneous d P)
   (ne:P≠0) (inv:contactDeriv P=0) (wt:wdeg w P≤ W) (sl:P.natDegree≤ s) (md:mixed q P≤ T)
@@ -63,58 +64,54 @@ theorem graded_piece_quotient {a:R} (an:a≠0) (ab:(line a a.derivative).IsPrimi
  have Ln:nativeLinear a a.derivative≠0:=by
   intro z
   have h:=linear_slope (b:=a.derivative) an
-  rw [z,natDegree_zero] at h
+  rw[z,natDegree_zero] at h
   contradiction
- have qn:Q≠0:=fun z => ne (by rw [e,z,mul_zero])
+ have qn:Q≠0:=fun z => ne (by rw[e,z,mul_zero])
  have Ln':=pow_ne_zero (d-J) Ln
  have wi:wdeg w (nativeLinear a a.derivative^(d-J))=(d-J)*(w-1+a.natDegree):=by
   have eq (n:ℕ):wdeg w (nativeLinear a a.derivative^n)=n*(w-1+a.natDegree):=by
    induction n with
    | zero =>
-    simp only [pow_zero,zero_mul]
+    simp only[pow_zero,zero_mul]
     apply Nat.eq_zero_of_le_zero
     apply (wdeg_le_iff _ _ _).mpr
     intro k j i h
-    have kz:k=0:=by by_contra nk; simp [coeff_one,nk] at h
+    have kz:k=0:=by by_contra nk; simp[coeff_one,nk] at h
     subst k
-    have jz:j=0:=by by_contra nj; simp [coeff_one,nj] at h
+    have jz:j=0:=by by_contra nj; simp[coeff_one,nj] at h
     subst j
-    have iz:i=0:=by by_contra ni; simp [coeff_one,ni] at h
-    simp [iz]
+    have iz:i=0:=by by_contra ni; simp[coeff_one,ni] at h
+    simp[iz]
    | succ n ih =>
-    rw [pow_succ,wdeg_mul w (pow_ne_zero _ Ln) Ln,ih,linear_weight w hw an,Nat.succ_mul]
+    rw[pow_succ,wdeg_mul w (pow_ne_zero _ Ln) Ln,ih,linear_weight w hw an,Nat.succ_mul]
   exact eq _
  have seedPow (n:ℕ):mixed q (nativeLinear a a.derivative^n)=n*(q+seedDegree a):=by
   induction n with
   | zero =>
-   simp only [pow_zero,zero_mul]
+   simp only[pow_zero,zero_mul]
    apply Nat.eq_zero_of_le_zero
    apply (mixed_le_iff _ _ _).mpr
    intro k j i hz
-   have kz:k=0:=by by_contra nk; simp [coeff_one,nk] at hz
+   have kz:k=0:=by by_contra nk; simp[coeff_one,nk] at hz
    subst k
-   have jz:j=0:=by by_contra nj; simp [coeff_one,nj] at hz
+   have jz:j=0:=by by_contra nj; simp[coeff_one,nj] at hz
    subst j
-   have iz:i=0:=by by_contra ni; simp [coeff_one,ni] at hz
+   have iz:i=0:=by by_contra ni; simp[coeff_one,ni] at hz
    subst i
    simp
-  | succ n ih => rw [pow_succ,mixed_mul q (pow_ne_zero _ Ln) Ln,ih,linear_mixed q an,Nat.succ_mul]
- rw [e,mixed_mul q Ln' qn,seedPow] at md
- rw [e,wdeg_mul w Ln' qn,wi] at wt
- rw [e,natDegree_mul Ln' qn,natDegree_pow,linear_slope an,mul_one] at sl
+  | succ n ih => rw[pow_succ,mixed_mul q (pow_ne_zero _ Ln) Ln,ih,linear_mixed q an,Nat.succ_mul]
+ rw[e,mixed_mul q Ln' qn,seedPow] at md
+ rw[e,wdeg_mul w Ln' qn,wi] at wt
+ rw[e,natDegree_mul Ln' qn,natDegree_pow,linear_slope an,mul_one] at sl
  have LI:contactDeriv (nativeLinear a a.derivative^(d-J))=0:=by
   exact contactDeriv_pow _ _ (linear_contact a)
  have qi:contactDeriv Q=0:=by
-  rw [e,contactDeriv_mul,LI,zero_mul,zero_add] at inv
+  rw[e,contactDeriv_mul,LI,zero_mul,zero_add] at inv
   exact (mul_eq_zero.mp inv).resolve_left Ln'
  exact ⟨Q,hQ,qi,by omega,by omega,by omega,by omega,by omega,by omega,e⟩
 end Native
-end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407GradedShear
-open Polynomial B6401ContactKerD B6401QuotInterp B6407HomogeneousShear B6402MixedDegree
-open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 local notation "CP" K => ContactPoly (Polynomial K)
 local notation "R" K => Polynomial (Polynomial K)
@@ -124,7 +121,7 @@ theorem weighted_support (w W:ℕ) (hw:1< w) {P:CP K} (wt:wdeg w P≤ W) :
  intro k j gt
  apply Polynomial.ext
  intro i
- rw [coeff_zero]
+ rw[coeff_zero]
  by_contra nz
  have deg:=(wdeg_le_iff _ _ _).mp wt k j i nz
  have h1:=Nat.mul_le_mul_left k (show 1≤ w-1 by omega)
@@ -153,18 +150,18 @@ theorem graded_decomposition {a:R K} (an:a≠0) (ab:(line a a.derivative).IsPrim
    ·refine ⟨0,fun _ => ⟨?_,?_,?_,?_,?_,?_,?_⟩⟩
     ·intro k j _
      simp
-    ·simp [contactDeriv]
+    ·simp[contactDeriv]
     ·simp
-    ·simp [wdeg]
+    ·simp[wdeg]
     ·apply (mixed_le_iff _ _ _).mpr
      intro k j i n
      simp at n
     ·simp
-    ·simp [hz]
+    ·simp[hz]
    have pi:contactDeriv (piece d P)=0:=by
-    rw [piece_contact,inv]
+    rw[piece_contact,inv]
     ext k j
-    simp [piece_coeff]
+    simp[piece_coeff]
    have jet:=(changedOrdinate_cap _ _ _).mp cap
    obtain ⟨Q,hQ,qi,qs,qw,sw,ss,qt,st,e⟩ :=
     graded_piece_quotient an ab d J w W s q T hw.le
@@ -175,10 +172,11 @@ theorem graded_decomposition {a:R K} (an:a≠0) (ab:(line a a.derivative).IsPrim
   ·exact ⟨0,fun h => (dh h).elim⟩
  choose Q props using each
  refine ⟨Q,props,?_⟩
- rw [←piece_sum P W support]
+ rw[←piece_sum P W support]
  apply Finset.sum_congr rfl
  intro d hd
  exact (props d (Nat.lt_succ_iff.mp (Finset.mem_range.mp hd))).2.2.2.2.2.2.symm
+end
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear
 end
 section
@@ -211,37 +209,37 @@ theorem sum_by_k {I₀:Type*} [DecidableEq I₀] (s:Finset I₀) (k:I₀→ℕ)
    (if k i=2 then p 2 else 0)+(if k i=3 then p 3 else 0):=by
   have v:=cap i
   have vv:k i=0∨k i=1∨k i=2∨k i=3:=by omega
-  rcases vv with h|h|h|h<;>simp [h]
- simp only [split,Finset.sum_add_distrib]
- simp [Finset.sum_ite,nsmul_eq_mul]
+  rcases vv with h|h|h|h<;>simp[h]
+ simp only[split,Finset.sum_add_distrib]
+ simp[Finset.sum_ite,nsmul_eq_mul]
 private theorem filter_card {J₀:Type*} (s:Finset J₀) (p q:J₀→ Prop)
   [DecidablePred p] [DecidablePred q] (h:∀ i,p i↔q i) :
   (s.filter p).card=(s.filter q).card:=by
  apply congrArg Finset.card
  ext i
- simp only [Finset.mem_filter,h i]
+ simp only[Finset.mem_filter,h i]
 theorem same_counts {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az) (kcap:∀ i,f.k i≤3) :
   d.D.n0=count f.k 0∧d.D.n1=count f.k 1∧d.D.n2=count f.k 2∧d.D.n3=count f.k 3:=by
  have fx (i:I):d.D.k i=f.k i:=congrFun d.orders i
  unfold KerD45Data.n0 KerD45Data.n1 KerD45Data.n2 KerD45Data.n3 count
- refine ⟨filter_card _ _ _ (fun i => by rw [fx i]),
-  filter_card _ _ _ (fun i => by rw [fx i]),filter_card _ _ _ (fun i => by rw [fx i]),
-  filter_card _ _ _ (fun i => by rw [fx i]; have h:=kcap i; omega)⟩
+ refine ⟨filter_card _ _ _ (fun i => by rw[fx i]),
+  filter_card _ _ _ (fun i => by rw[fx i]),filter_card _ _ _ (fun i => by rw[fx i]),
+  filter_card _ _ _ (fun i => by rw[fx i]; have h:=kcap i; omega)⟩
 theorem forced_a3 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az) (kcap:∀ i,f.k i≤3) :
   d.D.a3=d.D.n3:=by
- have cap (i:I):d.D.k i≤3:=by rw [d.orders]; exact kcap i
+ have cap (i:I):d.D.k i≤3:=by rw[d.orders]; exact kcap i
  unfold KerD45Data.a3 KerD45Data.n3
  apply congrArg Finset.card
  ext i
- simp only [Finset.mem_filter,Finset.mem_univ,true_and]
+ simp only[Finset.mem_filter,Finset.mem_univ,true_and]
  exact ⟨And.right,fun h => ⟨d.forcedFits i (by have e:=cap i; omega),h⟩⟩
 theorem fit_counts_sum {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az) (kcap:∀ i,f.k i≤3)
   (m:ℕ→ℕ) :
   (∑ i∈Az,m (f.k i))=d.D.a0*m 0+d.D.a1*m 1+d.D.a2*m 2+d.D.n3*m 3:=by
- have cap (i:I):d.D.k i≤3:=by rw [d.orders]; exact kcap i
+ have cap (i:I):d.D.k i≤3:=by rw[d.orders]; exact kcap i
  have z3:=forced_a3 d kcap
  have eq3:(d.D.Az.filter (fun i => d.D.k i=3)).card=d.D.a3:=by
   unfold KerD45Data.a3
@@ -257,7 +255,7 @@ theorem fit_counts_sum {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  have eq2:(d.D.Az.filter (fun i => d.D.k i=2)).card=d.D.a2:=by
   unfold KerD45Data.a2
   exact filter_card _ _ _ (fun _ => Iff.rfl)
- rw [e,sum_by_k d.D.Az d.D.k cap m,eq0,eq1,eq2,eq3,z3]
+ rw[e,sum_by_k d.D.Az d.D.k cap m,eq0,eq1,eq2,eq3,z3]
 theorem determinant_sum (k:I→ℕ) (cap:∀ i,k i≤3) :
   (∑ i:I,KerD45Data.detOrd (k i))=count k 2*2+count k 3*5:=by
  have h:=sum_by_k (Finset.univ:Finset I) k cap KerD45Data.detOrd
@@ -267,8 +265,6 @@ theorem determinant_sum (k:I→ℕ) (cap:∀ i,k i≤3) :
  have e3:KerD45Data.detOrd 3=5:=by decide
  simpa only [count,e0,e1,e2,e3,Nat.mul_zero,Nat.zero_add] using h
 end ProximityPrize.SubmissionBinaryLower.B6407GateOrdinary
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -283,25 +279,21 @@ set_option maxHeartbeats 2300000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-/-- Native geometric region left by the short-degree ordinary ticket. -/
 structure Geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  determinant:DeterminantGate f
  fourth:∀ {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az),
   (∀ i,d.D.k i≤3) → B6407NativePlace.FourthForm47 d.D
- plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<482481
- plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<482481
- middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤313000000+1051*count f.k 3
- short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤304300000+1195*count f.k 3
- tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤305860000+1142*count f.k 3
+ plane:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<496601
+ plane6408:(f.WF-5242874)+2*(count f.k 0+count f.k 1)<496601
+ middle38:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)≤318550000+1051*count f.k 3
+ short39:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308200000+1195*count f.k 3
+ tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤310170000+1142*count f.k 3
  height:(f.WF-5242874)+(count f.k 0+count f.k 1)<524288
  ramification:5*(f.WF-5242874)+6*(count f.k 0+count f.k 1)<2*1048576
- plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤551000
-/-- The sharper low-order gate used in the native determinant comparison. -/
+ plane52:f.WF-5242874+4*count f.k 0+2*count f.k 1+2*count f.k 3≤574800
 def DerivativeGate {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop :=
  3*(f.WF-5242874)+4*(count f.k 0+count f.k 1)<1048576+2*count f.k 3
 end ProximityPrize.SubmissionBinaryLower.B6407SmallGateOrdinary
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407LowTangent
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401ContactKerD B6401QuotInterp B6401KerDOrders B6402HardFactor B6402MixedDegree
@@ -327,17 +319,15 @@ theorem seedJet_degree (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (q H k j a:
   let p:=((F.coeff k).coeff b).coeff a
   have ne:p.coeff l≠0:=hc
   have low:=le_natDegree_of_ne_zero ne
-  have hi:=(mixed_le_iff q H F).mp hf k b a (fun e:p=0 => ne (by rw [e,coeff_zero]))
+  have hi:=(mixed_le_iff q H F).mp hf k b a (fun e:p=0 => ne (by rw[e,coeff_zero]))
   change p.natDegree+q*(b+k)≤ H at hi
-  simp only [zero_mul,zero_add,one_mul]
-  rw [Nat.mul_add] at hi
+  simp only[zero_mul,zero_add,one_mul]
+  rw[Nat.mul_add] at hi
   omega
  have cap:=P64C6Weights.lineShift_weight (F.coeff k) x y q H slice hy a j n nz
- simp only [zero_mul,zero_add,one_mul] at cap
+ simp only[zero_mul,zero_add,one_mul] at cap
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407LowTangent
-end
-section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407TerminalResultant
@@ -355,7 +345,6 @@ def betaWronskianConstant (k:ℕ):ℤ:=if 2≤ k then 5 else if 1≤ k then 1 el
 def betaNodePoleAllowance (k:ℕ):ℤ:=if 2≤ k then 0 else if 1≤ k then 11 else 13
 def betaUniqueMinimum (u a b c:ℤ):Prop :=
  (u=a∧a< b∧a< c)∨(u=b∧b< a∧b< c)∨(u=c∧c< a∧c< b)
-/-- Order conditions used in the unforced beta node types. -/
 structure BetaNodeOrders (k:ℕ) (a H ρ τ yₙ θ γ m:ℤ):Prop where
  leading_nonnegative:0≤ a
  middle_lower : -1≤ H
@@ -381,7 +370,7 @@ theorem BetaNodeOrders.zero_contact_truncate {a H ρ τ yₙ θ γ m:ℤ}
   (B:BetaNodeOrders 0 a H ρ τ yₙ θ γ m):BetaNodeOrders 0 a H ρ τ yₙ θ γ (max 0 m):=by
  by_cases hm:0≤ m
  ·simpa only [max_eq_right hm] using B
- rw [max_eq_left (by omega:m≤0)]
+ rw[max_eq_left (by omega:m≤0)]
  have a0:=B.leading_nonnegative
  have h:=B.middle_lower
  have g:=B.determinant_low
@@ -389,34 +378,34 @@ theorem BetaNodeOrders.zero_contact_truncate {a H ρ τ yₙ θ γ m:ℤ}
  have third:0≤a+3+yₙ+4*ρ-8*τ:=by
   by_contra! neg
   have n:=(B.unique_minimum_contact _ (Or.inr (Or.inr ⟨rfl,by omega,by omega⟩))).1
-  norm_num [betaContactConstant] at n
+  norm_num[betaContactConstant] at n
   omega
  refine ⟨a0,h,B.middle_high,B.numerator_order,B.source_order,th,B.wronskian_order,B.determinant_order,
   B.determinant_regular_high,g,?_,?_,?_,?_,?_,?_,?_,B.off_numerator_pole⟩
- ·norm_num [betaContactConstant]<;>omega
- ·norm_num [betaContactConstant]<;>omega
- ·norm_num [betaWronskianConstant]<;>omega
+ ·norm_num[betaContactConstant]<;>omega
+ ·norm_num[betaContactConstant]<;>omega
+ ·norm_num[betaWronskianConstant]<;>omega
  ·omega
  ·omega
  ·omega
  ·intro u hu
   unfold betaUniqueMinimum at hu
-  simp [betaContactConstant,betaDerivativeConstant] at hu ⊢
+  simp[betaContactConstant,betaDerivativeConstant] at hu ⊢
   omega
 theorem BetaNodeOrders.zero_contact_root_shape_truncate {a H ρ τ yₙ θ γ m:ℤ}
   (B:BetaNodeOrders 0 a H ρ τ yₙ θ γ m) (positive:0<τ)
   (shape:BetaNodeRootOrder a H ρ τ m 0):BetaNodeRootOrder a H ρ τ (max 0 m) 0:=by
  by_cases hm:0≤ m
  ·simpa only [max_eq_right hm] using shape
- rw [max_eq_left (by omega:m≤0)]
+ rw[max_eq_left (by omega:m≤0)]
  have a0:=B.leading_nonnegative
  have H0:=B.middle_lower
  have y:=B.source_order
- rw [if_pos positive] at y
+ rw[if_pos positive] at y
  have c:0≤ a+4+4*ρ-8*τ:=by
   by_contra! neg
   have t:=(B.unique_minimum_contact _ (Or.inr (Or.inr ⟨rfl,by omega,by omega⟩))).1
-  norm_num [betaContactConstant] at t
+  norm_num[betaContactConstant] at t
   omega
  rcases lt_trichotomy (-ρ) (1-2*τ) with lt | eq | gt
  ·refine ⟨a,Or.inl ⟨by omega,by omega⟩,Or.inl ⟨a0,by omega⟩⟩
@@ -439,7 +428,7 @@ private theorem determinant_node_bounds (k:ℕ) (a H ρ τ yₙ θ γ m p:ℤ)
    betaContactConstant k≤ a+3+yₙ+4*ρ-8*τ) :
   (1≤ k → 0≤γ) ∧ -1≤γ∧(0≤ m → m≤2*γ+2-betaContactConstant k):=by
  have e:betaContactConstant k≤ betaWronskianConstant k:=by
-  simp only [betaContactConstant,betaWronskianConstant]
+  simp only[betaContactConstant,betaWronskianConstant]
   split_ifs<;>omega
  have nonneg_m (hm:0≤ m):m≤2*γ+2-betaContactConstant k:=by omega
  have neg_m (hm:m<0):betaContactConstant k≤ a+3+yₙ+4*ρ-8*τ:=by
@@ -472,8 +461,6 @@ private theorem determinant_node_bounds (k:ℕ) (a H ρ τ yₙ θ γ m p:ℤ)
   ·have h:=neg_m (by omega)
    unfold betaContactConstant at h
    split_ifs at h<;>split_ifs at yn<;>omega
-/-- Local node orders attached to genuine flat beta data. The raw signed
-plane order is retained, including regular matches. -/
 theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
   {p q r:K[X]} (B:NativeFlatBetaData S p q r) (i:I) (small:D.k i≤4)
   (bn:D.gj 1≠0) (qn:q≠0)
@@ -501,15 +488,15 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  have an:=D.g2_ne_zero
  have md:=locator_structure.1
  have lc:=locator_structure.2.1
- have mder:M.derivative≠0:=by rw [md]; exact C_ne_zero.mpr lc
- have mn:M≠0:=fun y => mder (by rw [y,derivative_zero])
+ have mder:M.derivative≠0:=by rw[md]; exact C_ne_zero.mpr lc
+ have mn:M≠0:=fun y => mder (by rw[y,derivative_zero])
  have mOrder:M.rootMultiplicity x=1:=by
   have h:=(rootMultiplicity_pos mn).mpr (locator_root i)
   have u:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero M x mder
-  rw [md,rootMultiplicity_C] at u
+  rw[md,rootMultiplicity_C] at u
   change 0< M.rootMultiplicity x at h
   omega
- have ordM:ord x (planeMap M)=1:=by rw [ord_algebraMap,mOrder,Nat.cast_one]
+ have ordM:ord x (planeMap M)=1:=by rw[ord_algebraMap,mOrder,Nat.cast_one]
  let v:=planeValue S
  obtain ⟨liftY,flat,jets,Ve,he,pne,rne⟩:=exists_flat_quartic_lift x (D.y i)
   (planeMap a) (planeMap b) (planeMap c) (planeMap p) (planeMap q) (planeMap r) v (nz _ an) (nz _ qn)
@@ -521,8 +508,8 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  let rr:=r+q*liftY^2
  have hf:h=a*liftY^4+b*liftY^2+c:=by
   unfold h
-  rw [D.f1_eq_sum,Fin.sum_univ_three]
-  simp [eval_add,eval_mul,eval_pow,eval_X,eval_C,a,b,c]
+  rw[D.f1_eq_sum,Fin.sum_univ_three]
+  simp[eval_add,eval_mul,eval_pow,eval_X,eval_C,a,b,c]
   ring
  have hn:h≠0:=fun y => he (by simpa only [hf,map_add,map_mul,map_pow,map_zero] using congrArg planeMap y)
  have pn:P≠0:=fun y => pne (by simpa only [P,map_add,map_mul,map_zero] using congrArg planeMap y)
@@ -531,10 +518,10 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  have Vq:V=planeMap U/planeMap δ:=by
   have:=nz _ dn
   unfold V U v planeValue
-  simp only [map_add,map_mul]
+  simp only[map_add,map_mul]
   change planeMap S.R/planeMap δ+planeMap liftY=_
   field_simp
- have un:U≠0:=fun y => Ve (by change V=0; rw [Vq,y,map_zero,zero_div])
+ have un:U≠0:=fun y => Ve (by change V=0; rw[Vq,y,map_zero,zero_div])
  obtain ⟨cp,cr⟩:=native_mixed_wronskian_contacts S i small p q r liftY flat jets un p2 q2 r2 pn rn
  let m := -ord x V
  let aa:=(a.rootMultiplicity x:ℤ)
@@ -546,62 +533,62 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  let γ:=ord x B.rootK
  have Hform:H=(b.rootMultiplicity x:ℤ)-1:=by
   unfold H
-  rw [ord_fraction x bn mn,mOrder,Nat.cast_one]
+  rw[ord_fraction x bn mn,mOrder,Nat.cast_one]
  have hC:=(le_rootMultiplicity_iff hn).mpr (native_horizontal_slope_contact_flat_lift i small liftY jets)
  have hB:=(le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
  change 2*k-1≤ h.rootMultiplicity x at hC
  change 2*k-3≤ b.rootMultiplicity x at hB
- have Hhigh:2≤ k → 0≤ H:=by rw [Hform]; clear * - hB; omega
+ have Hhigh:2≤ k → 0≤ H:=by rw[Hform]; clear * - hB; omega
  have c0:betaContactConstant k≤(h.rootMultiplicity x:ℤ):=by
   unfold betaContactConstant
   clear * - hC; split_ifs<;>omega
  have rform:planeMap rr=planeMap q*V^2:=by
-  simp only [rr,V,map_add,map_mul,map_pow,add_pow_char _ _ 2]
-  rw [B.centre]
-  dsimp only [v]
+  simp only[rr,V,map_add,map_mul,map_pow,add_pow_char _ _ 2]
+  rw[B.centre]
+  dsimp only[v]
   ring
  have ordR:=congrArg (ord x) rform
- rw [ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 Ve),ord_pow _ Ve,ord_algebraMap] at ordR
+ rw[ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 Ve),ord_pow _ Ve,ord_algebraMap] at ordR
  have ordR':(rr.rootMultiplicity x:ℤ)=θ-2*m:=by
-  rw [ordR]
-  dsimp only [θ,m]
+  rw[ordR]
+  dsimp only[θ,m]
   ring
  have pContact:m+betaContactConstant k≤2*(P.rootMultiplicity x:ℤ):=by
   change min (aa+2*(k:ℤ)) ((h.rootMultiplicity x:ℤ)+max 0 (2*(k:ℤ)-4))≤
    2*(P.rootMultiplicity x:ℤ)+ord x V at cp
-  dsimp only [m]
+  dsimp only[m]
   unfold betaContactConstant
   clear * - cp hC; split_ifs<;>omega
  have rContact:5*m+betaWronskianConstant k≤2*θ:=by
   change min ((b.rootMultiplicity x:ℤ)+2*(k:ℤ)) ((h.rootMultiplicity x:ℤ)+max 0 (2*(k:ℤ)-2))≤
    2*(rr.rootMultiplicity x:ℤ)+ord x V at cr
-  rw [ordR'] at cr
-  dsimp only [m] at cr ⊢
+  rw[ordR'] at cr
+  dsimp only[m] at cr ⊢
   unfold betaWronskianConstant
   clear * - cr hC hB; split_ifs<;>omega
  have shiftDet:(planeMap P)^2+planeMap q*planeMap rr=(planeMap M)^2*B.rootK^2:=by
-  simp only [P,rr,map_add,map_mul,map_pow,add_pow_char _ _ 2,mul_pow]
+  simp only[P,rr,map_add,map_mul,map_pow,add_pow_char _ _ 2,mul_pow]
   linear_combination B.determinant+CharTwo.two_eq_zero (R:=E)*(planeMap q)^2*(planeMap liftY)^2
  have knLine:planeMap q*V+planeMap P=planeMap M*B.rootK:=by
-  rw [rform] at shiftDet
+  rw[rform] at shiftDet
   have eq:(planeMap q*V+planeMap P)^2=(planeMap M*B.rootK)^2:=by
-   rw [add_pow_char _ _ 2,mul_pow,mul_pow]
+   rw[add_pow_char _ _ 2,mul_pow,mul_pow]
    linear_combination shiftDet
   exact (sq_eq_sq_iff_eq_or_eq_neg.mp eq).elim id (fun z => z.trans (CharTwo.neg_eq _))
  have tri:=(ord_triangle_of_add x (mul_ne_zero (nz _ qn) Ve) (nz _ pn)
   (mul_ne_zero (nz _ mn) B.rootK_ne) knLine).1
- rw [ord_mul _ (nz _ qn) Ve,ord_mul _ (nz _ mn) B.rootK_ne,ordM,ord_algebraMap,ord_algebraMap] at tri
+ rw[ord_mul _ (nz _ qn) Ve,ord_mul _ (nz _ mn) B.rootK_ne,ordM,ord_algebraMap,ord_algebraMap] at tri
  have tri':min (θ-m) (P.rootMultiplicity x:ℤ)≤1+γ:=by
-  dsimp only [θ,m,γ]
+  dsimp only[θ,m,γ]
   clear * - tri; omega
  obtain ⟨gc,gc4,rootForm⟩:=B.rootK_form
- have gcne:gc≠0:=fun z => lc (by rw [← gc4,z,zero_pow (by decide)])
+ have gcne:gc≠0:=fun z => lc (by rw[← gc4,z,zero_pow (by decide)])
  have gammaEq:γ=aa+2*ρ:=by
   unfold γ
-  rw [rootForm,ord_mul _ (nz _ an) (pow_ne_zero 2 (mul_ne_zero (nz _ (C_ne_zero.mpr gcne)) B.R_ne)),
+  rw[rootForm,ord_mul _ (nz _ an) (pow_ne_zero 2 (mul_ne_zero (nz _ (C_ne_zero.mpr gcne)) B.R_ne)),
    ord_pow _ (mul_ne_zero (nz _ (C_ne_zero.mpr gcne)) B.R_ne),
    ord_mul _ (nz _ (C_ne_zero.mpr gcne)) B.R_ne,ord_algebraMap,ord_algebraMap,rootMultiplicity_C]
-  simp only [aa,a,ρ,Nat.cast_zero,Nat.cast_ofNat,zero_add]
+  simp only[aa,a,ρ,Nat.cast_zero,Nat.cast_ofNat,zero_add]
  have srcEq:yₙ=(if 0<τ then 1 else 0):=by
   have cl:=beta_source_root_classification M B.d B.e B.source (Ndom.coeff 1) lc B.coprime
    B.source_form B.source_derivative x
@@ -611,30 +598,30 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
    have tpos:0<τ:=by
     change (0:ℤ)<(B.d.rootMultiplicity x:ℤ)
     exact_mod_cast pos
-   have y₁:yₙ=1:=by change ((B.source.rootMultiplicity x):ℤ)=1; rw [v,Nat.cast_one]
-   rw [y₁,if_pos tpos]
+   have y₁:yₙ=1:=by change ((B.source.rootMultiplicity x):ℤ)=1; rw[v,Nat.cast_one]
+   rw[y₁,if_pos tpos]
   ·have ev:B.source.eval x≠0:=by
-    rw [B.source_form,eval_add,eval_mul,eval_pow,eval_pow,locator_root i,zero_mul,zero_add]
+    rw[B.source_form,eval_add,eval_mul,eval_pow,eval_pow,locator_root i,zero_mul,zero_add]
     exact pow_ne_zero 8 hd
-   have t0:τ=0:=by change ((B.d.rootMultiplicity x):ℤ)=0; rw [rootMultiplicity_eq_zero hd,Nat.cast_zero]
-   have y₀:yₙ=0:=by change ((B.source.rootMultiplicity x):ℤ)=0; rw [rootMultiplicity_eq_zero ev,Nat.cast_zero]
-   rw [y₀,if_neg (by clear * - t0; omega)]
+   have t0:τ=0:=by change ((B.d.rootMultiplicity x):ℤ)=0; rw[rootMultiplicity_eq_zero hd,Nat.cast_zero]
+   have y₀:yₙ=0:=by change ((B.source.rootMultiplicity x):ℤ)=0; rw[rootMultiplicity_eq_zero ev,Nat.cast_zero]
+   rw[y₀,if_neg (by clear * - t0; omega)]
  have srcNe:B.source≠0:=by
   intro z
   have d:=B.source_derivative
-  rw [z,derivative_zero] at d
+  rw[z,derivative_zero] at d
   exact mul_ne_zero (C_ne_zero.mpr lc) (pow_ne_zero 8 B.e_ne) d.symm
  let f₁:=rationalOdd (nativeBetaCoefficient D)/(planeMap B.e)^4
  have f₁n:f₁≠0:=div_ne_zero B.odd_ne (pow_ne_zero 4 (nz _ B.e_ne))
  have f₁ord:=congrArg (ord x) B.wronskian_form
  change ord x (planeMap q)=ord x (f₁*(planeMap B.d)^4) at f₁ord
- rw [ord_mul _ f₁n (pow_ne_zero 4 (nz _ B.d_ne)),ord_pow _ (nz _ B.d_ne),ord_algebraMap,ord_algebraMap] at f₁ord
+ rw[ord_mul _ f₁n (pow_ne_zero 4 (nz _ B.d_ne)),ord_pow _ (nz _ B.d_ne),ord_algebraMap,ord_algebraMap] at f₁ord
  have fb:nativeBetaCoefficient D=planeMap a*(planeMap b/planeMap M):=by
   unfold nativeBetaCoefficient a b M
-  rw [map_mul,mul_div_assoc]
+  rw[map_mul,mul_div_assoc]
  have ff:=congrArg (ord x) B.coefficient_form
  change ord x (planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D)=ord x (f₁^2*planeMap B.source) at ff
- rw [fb,ord_mul _ (nz _ (C_ne_zero.mpr lc)) (mul_ne_zero (nz _ an) (div_ne_zero (nz _ bn) (nz _ mn))),
+ rw[fb,ord_mul _ (nz _ (C_ne_zero.mpr lc)) (mul_ne_zero (nz _ an) (div_ne_zero (nz _ bn) (nz _ mn))),
   ord_mul _ (nz _ an) (div_ne_zero (nz _ bn) (nz _ mn)),ord_mul _ (pow_ne_zero 2 f₁n) (nz _ srcNe),
   ord_pow _ f₁n,ord_algebraMap,rootMultiplicity_C,ord_algebraMap,ord_algebraMap] at ff
  have orderSum:2*θ=aa+H-yₙ+8*τ:=by
@@ -650,95 +637,95 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  have A₃n:A₃≠0:=div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (nz _ an)
   (pow_ne_zero 3 (nz _ mn))) (nz _ srcNe)) (pow_ne_zero 4 B.R_ne)) (pow_ne_zero 8 (nz _ B.d_ne))
  have sum:planeMap h=A₁+A₂+A₃:=by
-  simp only [hf,map_add,map_mul,map_pow]
-  rw [B.quartic_value]
+  simp only[hf,map_add,map_mul,map_pow]
+  rw[B.quartic_value]
   unfold A₁ A₂ A₃
-  rw [show V^4=v^4+(planeMap liftY)^4 from add_pow_char_pow v (planeMap liftY) 2 2,
+  rw[show V^4=v^4+(planeMap liftY)^4 from add_pow_char_pow v (planeMap liftY) 2 2,
    show V^2=v^2+(planeMap liftY)^2 from add_pow_char v (planeMap liftY) 2]
-  dsimp only [a,b,M,v]
+  dsimp only[a,b,M,v]
   ring
  have aone:ord x A₁=aa-4*m:=by
   unfold A₁
-  rw [ord_mul _ (nz _ an) (pow_ne_zero 4 Ve),ord_pow _ Ve,ord_algebraMap]
-  dsimp only [aa,m]
+  rw[ord_mul _ (nz _ an) (pow_ne_zero 4 Ve),ord_pow _ Ve,ord_algebraMap]
+  dsimp only[aa,m]
   ring
  have atwo:ord x A₂=1+H-2*m:=by
   unfold A₂
-  rw [ord_mul _ (nz _ bn) (pow_ne_zero 2 Ve),ord_pow _ Ve,ord_algebraMap,Hform]
-  dsimp only [m]
+  rw[ord_mul _ (nz _ bn) (pow_ne_zero 2 Ve),ord_pow _ Ve,ord_algebraMap,Hform]
+  dsimp only[m]
   ring
  have athree:ord x A₃=aa+3+yₙ+4*ρ-8*τ:=by
   unfold A₃
-  rw [ord_div _ (mul_ne_zero (mul_ne_zero (mul_ne_zero (nz _ an) (pow_ne_zero 3 (nz _ mn)))
+  rw[ord_div _ (mul_ne_zero (mul_ne_zero (mul_ne_zero (nz _ an) (pow_ne_zero 3 (nz _ mn)))
    (nz _ srcNe)) (pow_ne_zero 4 B.R_ne)) (pow_ne_zero 8 (nz _ B.d_ne)),
    ord_mul _ (mul_ne_zero (mul_ne_zero (nz _ an) (pow_ne_zero 3 (nz _ mn))) (nz _ srcNe))
     (pow_ne_zero 4 B.R_ne),ord_mul _ (mul_ne_zero (nz _ an) (pow_ne_zero 3 (nz _ mn))) (nz _ srcNe),
    ord_mul _ (nz _ an) (pow_ne_zero 3 (nz _ mn)),ord_pow _ (nz _ mn),ord_pow _ B.R_ne,ord_pow _ (nz _ B.d_ne),
    ordM,ord_algebraMap,ord_algebraMap,ord_algebraMap]
-  dsimp only [aa,yₙ,ρ,τ]
+  dsimp only[aa,yₙ,ρ,τ]
   ring
  have low (u:ℤ) (low:betaUniqueMinimum u (aa-4*m) (1+H-2*m) (aa+3+yₙ+4*ρ-8*τ)) :
    ord x (planeMap h)=u:=by
-  rw [← aone,← atwo,← athree] at low
+  rw[← aone,← atwo,← athree] at low
   rcases low with ⟨rfl,e₁,e₂⟩|⟨rfl,e₁,e₂⟩|⟨rfl,e₁,e₂⟩
-  ·rw [sum,ord_sum_three_unique_least x A₁n A₂n A₃n e₁ e₂]
-  ·rw [sum,add_comm A₁ A₂,ord_sum_three_unique_least x A₂n A₁n A₃n e₁ e₂]
-  ·rw [sum,show A₁+A₂+A₃=A₃+A₁+A₂ by ring,ord_sum_three_unique_least x A₃n A₁n A₂n e₁ e₂]
+  ·rw[sum,ord_sum_three_unique_least x A₁n A₂n A₃n e₁ e₂]
+  ·rw[sum,add_comm A₁ A₂,ord_sum_three_unique_least x A₂n A₁n A₃n e₁ e₂]
+  ·rw[sum,show A₁+A₂+A₃=A₃+A₁+A₂ by ring,ord_sum_three_unique_least x A₃n A₁n A₂n e₁ e₂]
  have deriv (P:K[X]) (Pn:P≠0) (n:ℕ) (divides:(X-C x)^n*δ∣(P*U).derivative)
    (odd:(ord x (planeMap P*V))%2=1):(n:ℤ)≤ ord x (planeMap P*V)-1:=by
   have der:=rational_derivative_odd_order x (mul_ne_zero (nz _ Pn) Ve) odd
-  have f:planeMap P*V=planeMap (P*U)/planeMap δ:=by rw [Vq,map_mul,mul_div_assoc]
-  rw [f] at der ⊢
+  have f:planeMap P*V=planeMap (P*U)/planeMap δ:=by rw[Vq,map_mul,mul_div_assoc]
+  rw[f] at der ⊢
   have cb:=rational_derivative_contact_of_dvd x (P*U) δ dn (derivative_comp_square _) n divides
-  exact cb.elim (fun z => (der.1 z).elim) (fun le => by rw [der.2] at le; exact le)
+  exact cb.elim (fun z => (der.1 z).elim) (fun le => by rw[der.2] at le; exact le)
  obtain ⟨dc,db,da⟩:=native_derivative_contacts_of_flat_lift S i small liftY flat jets
  have unique (u:ℤ) (least:betaUniqueMinimum u (aa-4*m) (1+H-2*m) (aa+3+yₙ+4*ρ-8*τ)) :
    betaContactConstant k≤ u∧((u-m)%2=1 → (betaDerivativeConstant k:ℤ)≤ u-m-1):=by
   have mu:=low u least
-  refine ⟨by rw [ord_algebraMap] at mu; clear * - mu c0; omega,?_⟩
+  refine ⟨by rw[ord_algebraMap] at mu; clear * - mu c0; omega,?_⟩
   intro odd
   have prod:=ord_mul x (nz _ hn) Ve
-  rw [mu] at prod
+  rw[mu] at prod
   have prod':ord x (planeMap h*V)=u-m:=by
-   rw [prod]
-   dsimp only [m]
+   rw[prod]
+   dsimp only[m]
    ring
   have nle:betaDerivativeConstant k≤2*k:=by unfold betaDerivativeConstant; split_ifs<;>omega
   have cb:=deriv h hn (betaDerivativeConstant k) ((mul_dvd_mul_right (pow_dvd_pow _ nle) δ).trans dc)
-   (by rw [prod']; exact odd)
-  rw [prod'] at cb
+   (by rw[prod']; exact odd)
+  rw[prod'] at cb
   exact cb
  have aVOrder:ord x (planeMap a*V)=aa-m:=by
-  rw [ord_mul x (nz _ an) Ve,ord_algebraMap]
-  dsimp only [aa,m]
+  rw[ord_mul x (nz _ an) Ve,ord_algebraMap]
+  dsimp only[aa,m]
   ring
  have bVOrder:ord x (planeMap b*V)=1+H-m:=by
-  rw [ord_mul x (nz _ bn) Ve,ord_algebraMap,Hform]
-  dsimp only [m]
+  rw[ord_mul x (nz _ bn) Ve,ord_algebraMap,Hform]
+  dsimp only[m]
   ring
  have ap:aa-m<0 → (aa-m)%2=0:=by
   intro lt
   by_contra! contra
   have odd:(aa-m)%2=1:=by clear * - contra; omega
-  have h:=deriv a an (2*k-4) da (by rw [aVOrder]; exact odd)
-  rw [aVOrder] at h
+  have h:=deriv a an (2*k-4) da (by rw[aVOrder]; exact odd)
+  rw[aVOrder] at h
   clear * - h lt; omega
  have bp:1+H-m<0 → (1+H-m)%2=0:=by
   intro lt
   by_contra! contra
   have odd:(1+H-m)%2=1:=by clear * - contra; omega
-  have h:=deriv b bn (2*k-2) db (by rw [bVOrder]; exact odd)
-  rw [bVOrder] at h
+  have h:=deriv b bn (2*k-2) db (by rw[bVOrder]; exact odd)
+  rw[bVOrder] at h
   clear * - h lt; omega
  have bh:2≤ k → (1+H-m)%2=1 → 2≤ H-m:=by
   intro hi odd
-  have h:=deriv b bn (2*k-2) db (by rw [bVOrder]; exact odd)
-  rw [bVOrder] at h
+  have h:=deriv b bn (2*k-2) db (by rw[bVOrder]; exact odd)
+  rw[bVOrder] at h
   clear * - h hi; omega
  have aaNon:0≤ aa:=Int.natCast_nonneg _
  have τNon:0≤τ:=Int.natCast_nonneg _
  have θNon:0≤θ:=Int.natCast_nonneg _
- have hlo : -1≤ H:=by rw [Hform]; omega
+ have hlo : -1≤ H:=by rw[Hform]; omega
  have bounds:=determinant_node_bounds k aa H ρ τ yₙ θ γ m (P.rootMultiplicity x)
   aaNon hlo Hhigh τNon srcEq gammaEq pContact rContact tri'
   (fun h₁ h₂ => (unique _ (Or.inr (Or.inr ⟨rfl,h₁,h₂⟩))).1)
@@ -748,20 +735,20 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
  have full:planeMap h=planeMap a*V^4+planeMap b*V^2+
    planeMap a*(planeMap M)^3*(planeMap M*(planeMap B.e)^8+(planeMap B.d)^8)*B.R^4/(planeMap B.d)^8:=by
   simpa only [A₁,A₂,A₃,source] using sum
- have co:betaContactConstant k≤ ord x (planeMap h):=by rw [ord_algebraMap]; exact c0
+ have co:betaContactConstant k≤ ord x (planeMap h):=by rw[ord_algebraMap]; exact c0
  have offRoot (order0:τ=0) (pole:ρ<0):20*(-ρ)≤7*aa+betaNodePoleAllowance k:=by
-  have yo:yₙ=0:=by simp [srcEq,order0]
+  have yo:yₙ=0:=by simp[srcEq,order0]
   have wr:5*(-ord x V)+betaWronskianConstant k≤ ord x (planeMap a)+ord x (planeMap b)-1:=by
-   rw [ord_algebraMap,ord_algebraMap]
+   rw[ord_algebraMap,ord_algebraMap]
    change 5*m+betaWronskianConstant k≤ aa+(b.rootMultiplicity x:ℤ)-1
    clear * - Hform yo rContact orderSum order0; omega
   have both:=beta_original_off_numerator_pole x (planeMap a) (planeMap b) (planeMap h) V
    (planeMap M) (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (betaWronskianConstant k)
    (nz _ an) (nz _ bn) Ve (nz _ mn) (nz _ B.d_ne) B.R_ne ordM co full wr
-  rw [ord_algebraMap,ord_algebraMap] at both
+  rw[ord_algebraMap,ord_algebraMap] at both
   change 4*(-ρ)+betaContactConstant k-3≤ aa ∨
    20*(-ρ)≤7*aa-3*((b.rootMultiplicity x:ℤ)-1)+10-2*betaWronskianConstant k at both
-  rw [← Hform] at both
+  rw[← Hform] at both
   unfold betaContactConstant betaWronskianConstant at both
   unfold betaNodePoleAllowance
   split_ifs at both ⊢ with high one
@@ -774,12 +761,12 @@ theorem native_beta_node_orders_and_root_shape {D:KerD45Data} {S:KerD45Syzygy D}
   have cl:=beta_source_root_classification M B.d B.e B.source (Ndom.coeff 1) lc B.coprime
    B.source_form B.source_derivative x
   have eUnit:ord x (planeMap B.e)=0:=by
-   rw [ord_algebraMap,rootMultiplicity_eq_zero (cl.1 root).1,Nat.cast_zero]
-  have dPos:0< ord x (planeMap B.d):=by rw [ord_algebraMap]; exact_mod_cast positive
+   rw[ord_algebraMap,rootMultiplicity_eq_zero (cl.1 root).1,Nat.cast_zero]
+  have dPos:0< ord x (planeMap B.d):=by rw[ord_algebraMap]; exact_mod_cast positive
   have e:=beta_original_numerator_root x (planeMap a) (planeMap b) (planeMap h) V (planeMap M)
    (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (nz _ an) (nz _ bn) Ve (nz _ mn)
    (nz _ B.d_ne) (nz _ B.e_ne) B.R_ne ordM eUnit dPos co full
-  rw [ord_algebraMap,ord_algebraMap,ord_algebraMap,←Hform] at e
+  rw[ord_algebraMap,ord_algebraMap,ord_algebraMap,←Hform] at e
   exact e
  exact ⟨liftY,flat,jets,Ve,⟨aaNon,hlo,Hhigh,τNon,
   srcEq,θNon,orderSum,gammaEq,bounds.1,bounds.2.1,bounds.2.2,signed,rContact,ap,bp,bh,unique,offRoot⟩,rootShape⟩
@@ -801,14 +788,11 @@ private theorem third_low_requires_first_or_middle (x:F) (A B C u:E)
  by_contra! ne
  rcases lt_or_gt_of_ne ne with h₁|h₁
  ·have e:=ord_sum_three_unique_least x an bn cn (by omega) h₁
-  rw [←form] at e
+  rw[←form] at e
   omega
  ·have e:=ord_sum_three_unique_least x cn an bn h₁ (by omega)
-  rw [show C+A+B=A+B+C by ring,←form] at e
+  rw[show C+A+B=A+B+C by ring,←form] at e
   omega
-/-- At all exterior places, the pure fourth-power quartic forces the
-three-times-leading charge. At poles the locator derivative bounds the
-possible cancellation of the first and last terms. -/
 theorem pure_square_exterior_order (x:F) (a b c v M R lam:E) (γ θ:ℤ)
   (an:a≠0) (bn:b≠0) (mn:M≠0) (rn:R≠0) (ln:lam≠0)
   (mu:ord x M=0) (lu:ord x lam=0) (md:rationalDerivative M=lam)
@@ -820,33 +804,33 @@ theorem pure_square_exterior_order (x:F) (a b c v M R lam:E) (γ θ:ℤ)
  have pn:P≠0:=mul_ne_zero (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn)
  have po:ord x P=2*γ-ord x a:=by
   unfold P
-  rw [ord_mul _ (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn),
+  rw[ord_mul _ (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn),
    ord_mul _ an (pow_ne_zero 3 mn),ord_pow _ mn,ord_pow _ rn,mu]
   omega
  by_cases aSmall:ord x a≤2*γ
  ·omega
- have low:ord x P< ord x c:=by rw [po]; omega
+ have low:ord x P< ord x c:=by rw[po]; omega
  have vn:v≠0:=by
   intro z
-  have e:c=P:=by rw [form,z]; simp [P]
-  rw [e] at low
+  have e:c=P:=by rw[form,z]; simp[P]
+  rw[e] at low
   omega
  let A:=a*v^4
  let B:=b*v^2
  have Aord:ord x A=ord x a+4*ord x v:=by
   unfold A
-  rw [ord_mul _ an (pow_ne_zero 4 vn),ord_pow _ vn]
+  rw[ord_mul _ an (pow_ne_zero 4 vn),ord_pow _ vn]
   ring
  have Bord:ord x B=ord x b+2*ord x v:=by
   unfold B
-  rw [ord_mul _ bn (pow_ne_zero 2 vn),ord_pow _ vn]
+  rw[ord_mul _ bn (pow_ne_zero 2 vn),ord_pow _ vn]
   ring
  have pcon:=poleContact vn
  rcases third_low_requires_first_or_middle x A B P c (mul_ne_zero an (pow_ne_zero 4 vn))
   (mul_ne_zero bn (pow_ne_zero 2 vn)) pn form low with h|h
- ·rw [Bord,po] at h
+ ·rw[Bord,po] at h
   omega
- rw [Aord,po] at h
+ rw[Aord,po] at h
  by_cases mSmall : -ord x v≤γ
  ·omega
  have vr:ord x R=ord x v:=by omega
@@ -855,17 +839,17 @@ theorem pure_square_exterior_order (x:F) (a b c v M R lam:E) (γ θ:ℤ)
  change Xi≠0 at zn
  change ord x Xi≤1 at zo
  have expr:c=a*R^4*Xi+B:=by
-  rw [form]
+  rw[form]
   unfold Xi B
   field_simp
   ring
  have aa:ord x (a*R^4*Xi)=ord x a+4*ord x R+ord x Xi:=by
-  rw [ord_mul _ (mul_ne_zero an (pow_ne_zero 4 rn)) zn,ord_mul _ an (pow_ne_zero 4 rn),ord_pow _ rn]
+  rw[ord_mul _ (mul_ne_zero an (pow_ne_zero 4 rn)) zn,ord_mul _ an (pow_ne_zero 4 rn),ord_pow _ rn]
   ring
- have lt:ord x (a*R^4*Xi)< ord x B:=by rw [aa,Bord]; omega
+ have lt:ord x (a*R^4*Xi)< ord x B:=by rw[aa,Bord]; omega
  have ee:=(ord_add_of_lt x (mul_ne_zero (mul_ne_zero an (pow_ne_zero 4 rn)) zn)
   (mul_ne_zero bn (pow_ne_zero 2 vn)) lt).2
- rw [←expr,aa] at ee
+ rw[←expr,aa] at ee
  omega
 def pureSquareSiteAllowance (k:ℕ):ℤ:=if 2≤ k then 0 else if 1≤ k then 9 else 13
 private theorem pure_square_node_arithmetic (k:ℕ) (a H ρ γ θ m:ℤ)
@@ -877,14 +861,14 @@ private theorem pure_square_node_arithmetic (k:ℕ) (a H ρ γ θ m:ℤ)
  by_cases hi:2≤ k
  ·have h0:=Hhi hi
   have g0:=γhi (by omega)
-  simp only [betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_pos hi] at wr third ⊢
+  simp only[betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_pos hi] at wr third ⊢
   by_cases hc:a≤2*γ
   ·omega
   have mid:=third (by omega)
   by_cases hm:0≤ m<;>omega
  by_cases lo:1≤ k
  ·have g0:=γhi lo
-  simp only [betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_neg hi,if_pos lo] at wr third ⊢
+  simp only[betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_neg hi,if_pos lo] at wr third ⊢
   by_cases hc:a≤2*γ+2
   ·omega
   have mid:=third (by omega)
@@ -893,14 +877,11 @@ private theorem pure_square_node_arithmetic (k:ℕ) (a H ρ γ θ m:ℤ)
   ·have hp:=unit hu m0
    omega
   ·omega
- simp only [betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_neg hi,if_neg lo] at wr third ⊢
+ simp only[betaContactConstant,betaWronskianConstant,pureSquareSiteAllowance,if_neg hi,if_neg lo] at wr third ⊢
  by_cases hc:a≤2*γ+3
  ·omega
  have mid:=third (by omega)
  omega
-/-- At an original point the first and last summands have distinct orders
-modulo four. This forces the middle-order bound whenever the last summand
-would violate its native contact. -/
 theorem pure_square_original_order (x:F) (k:ℕ) (a b c V M R:E) (γ θ:ℤ)
   (an:a≠0) (bn:b≠0) (vn:V≠0) (mn:M≠0) (rn:R≠0)
   (mu:ord x M=1) (nonnegA:0≤ ord x a) (nonnegB:0≤ ord x b)
@@ -915,34 +896,32 @@ theorem pure_square_original_order (x:F) (k:ℕ) (a b c V M R:E) (γ θ:ℤ)
  let C:=a*M^3*R^4
  have Aord:ord x A=ord x a+4*ord x V:=by
   unfold A
-  rw [ord_mul _ an (pow_ne_zero 4 vn),ord_pow _ vn]
+  rw[ord_mul _ an (pow_ne_zero 4 vn),ord_pow _ vn]
   ring
  have Bord:ord x B=ord x b+2*ord x V:=by
   unfold B
-  rw [ord_mul _ bn (pow_ne_zero 2 vn),ord_pow _ vn]
+  rw[ord_mul _ bn (pow_ne_zero 2 vn),ord_pow _ vn]
   ring
  have Cord:ord x C=3+2*γ-ord x a:=by
   unfold C
-  rw [ord_mul _ (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn),
+  rw[ord_mul _ (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn),
    ord_mul _ an (pow_ne_zero 3 mn),ord_pow _ mn,ord_pow _ rn,mu]
   omega
  have third (h:3+2*γ-ord x a< betaContactConstant k) :
    1+(ord x b-1)-2*(-ord x V)≤3+2*γ-ord x a:=by
-  have low:ord x C< ord x c:=by rw [Cord]; omega
+  have low:ord x C< ord x c:=by rw[Cord]; omega
   rcases third_low_requires_first_or_middle x A B C c (mul_ne_zero an (pow_ne_zero 4 vn))
    (mul_ne_zero bn (pow_ne_zero 2 vn))
    (mul_ne_zero (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn)) form low with e|e
-  ·rw [Bord,Cord] at e
+  ·rw[Bord,Cord] at e
    omega
-  ·rw [Aord,Cord] at e
+  ·rw[Aord,Cord] at e
    omega
  exact pure_square_node_arithmetic k (ord x a) (ord x b-1) (ord x R) γ θ (-ord x V)
   nonnegA (by omega) (fun h => by have:=highB h; omega) γlow γhi gForm (by omega)
   wr (fun h => unit (by omega)) third
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
-end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
@@ -961,13 +940,13 @@ local notation "jK" => (algebraMap K L)
 local notation (priority := high) "X" => Polynomial.X
 private theorem locator_not_zero:Ndom≠0:=fun z => by
  have h:=locator_degree
- rw [z,natDegree_zero] at h
+ rw[z,natDegree_zero] at h
  omega
 private theorem locator_order_one (i:I):Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
  obtain ⟨line,mu,_⟩:=locator_structure
- have dn:Ndom.derivative≠0:=by rw [line]; exact C_ne_zero.mpr mu
+ have dn:Ndom.derivative≠0:=by rw[line]; exact C_ne_zero.mpr mu
  have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero Ndom (BinaryIRSProfile.domain i) dn
- rw [line,rootMultiplicity_C] at d
+ rw[line,rootMultiplicity_C] at d
  have p:=(rootMultiplicity_pos locator_not_zero).mpr (locator_root i)
  omega
 private theorem field_map_nonzero (f:K[X]) (hn:f≠0):planeMap f≠0:=fun z =>
@@ -993,17 +972,17 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
  have an:a≠0:=D.g2_ne_zero
  have mn:=field_map_nonzero _ locator_not_zero
  have lamn:=field_map_nonzero _ (C_ne_zero.mpr locator_structure.2.1)
- have M1:ord x (planeMap Ndom)=1:=by rw [ord_algebraMap,locator_order_one i,Nat.cast_one]
+ have M1:ord x (planeMap Ndom)=1:=by rw[ord_algebraMap,locator_order_one i,Nat.cast_one]
  obtain ⟨g,g4,kForm⟩:=data.root_form
- have gn:g≠0:=fun z => locator_structure.2.1 (by rw [←g4,z,zero_pow (by decide)])
+ have gn:g≠0:=fun z => locator_structure.2.1 (by rw[←g4,z,zero_pow (by decide)])
  have gain:=field_map_nonzero _ (C_ne_zero.mpr gn)
  have gamma:γ=α+2*ρ:=by
   unfold γ
-  rw [kForm,ord_mul _ (field_map_nonzero _ an) (pow_ne_zero 2 (mul_ne_zero gain data.R_ne)),
+  rw[kForm,ord_mul _ (field_map_nonzero _ an) (pow_ne_zero 2 (mul_ne_zero gain data.R_ne)),
    ord_pow _ (mul_ne_zero gain data.R_ne),ord_mul _ gain data.R_ne,ord_algebraMap,ord_algebraMap,
    rootMultiplicity_C,Nat.cast_zero,zero_add,Nat.cast_ofNat]
  have res:=congrArg (ord x) data.resultant_eq
- rw [ord_mul _ (mul_ne_zero (field_map_nonzero _ D.ResY_ne_zero) (field_map_nonzero _ an)) lamn,
+ rw[ord_mul _ (mul_ne_zero (field_map_nonzero _ D.ResY_ne_zero) (field_map_nonzero _ an)) lamn,
   ord_mul _ (field_map_nonzero _ D.ResY_ne_zero) (field_map_nonzero _ an),ord_mul _
   (pow_ne_zero 11 mn) (pow_ne_zero 10 data.rootK_ne),ord_pow _ mn,ord_pow _ data.rootK_ne,M1,
   ord_algebraMap,ord_algebraMap,ord_algebraMap,rootMultiplicity_C] at res
@@ -1014,16 +993,16 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
  have gammaLow : -1≤γ:=by unfold α at res; omega
  have gammaHigh (hi:1≤ D.k i):0≤γ:=by
   unfold resOrdU0 at resLow
-  split_ifs at resLow<;>(dsimp only [α] at res gamma; omega)
+  split_ifs at resLow<;>(dsimp only[α] at res gamma; omega)
  by_cases three:D.k i=3
  ·have a1:=(order_three_fibre i three primitive).2.2.2
   change a.rootMultiplicity x=1 at a1
-  have a':α=1:=by unfold α; rw [a1,Nat.cast_one]
-  rw [three] at resLow
+  have a':α=1:=by unfold α; rw[a1,Nat.cast_one]
+  rw[three] at resLow
   change 29≤ D.ResY.rootMultiplicity x at resLow
   change 3*α≤10*γ+pureSquareSiteAllowance (D.k i)-(if D.k i=3 then 27 else 0)
-  rw [three]
-  norm_num [pureSquareSiteAllowance]
+  rw[three]
+  norm_num[pureSquareSiteAllowance]
   omega
  suffices h:3*α≤10*γ+pureSquareSiteAllowance (D.k i) by
   simpa only [if_neg three,sub_zero] using h
@@ -1039,8 +1018,8 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
  let R:=r+q*liftY^2
  have dh:h=a*liftY^4+b*liftY^2+c:=by
   unfold h
-  rw [D.f1_eq_sum,Fin.sum_univ_three]
-  simp [eval_add,eval_mul,eval_pow,eval_X,eval_C,a,b,c]
+  rw[D.f1_eq_sum,Fin.sum_univ_three]
+  simp[eval_add,eval_mul,eval_pow,eval_X,eval_C,a,b,c]
   ring
  have hn:h≠0:=fun z => Cn (by simpa only [dh,map_add,map_mul,map_pow,map_zero] using congrArg planeMap z)
  have pn:P≠0:=fun z => Pn (by simpa only [P,map_add,map_mul,map_zero] using congrArg planeMap z)
@@ -1049,19 +1028,19 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
  have Vq:V=planeMap U/planeMap δ:=by
   have:=field_map_nonzero _ δn
   unfold V U v planeValue
-  simp only [map_add,map_mul]
+  simp only[map_add,map_mul]
   change planeMap S.R/planeMap δ+planeMap liftY=_
   field_simp
- have un:U≠0:=fun z => Vn (by rw [Vq,z,map_zero,zero_div])
+ have un:U≠0:=fun z => Vn (by rw[Vq,z,map_zero,zero_div])
  have sm:D.k i≤4:=by omega
  obtain ⟨_,cr⟩:=native_mixed_wronskian_contacts S i sm p q r liftY flat jets un p2 q2 r2 pn rn
  have rForm:planeMap R=planeMap q*V^2:=by
-  simp only [R,V,map_add,map_mul,map_pow,add_pow_char _ _ 2]
-  rw [data.centre]
-  dsimp only [v]
+  simp only[R,V,map_add,map_mul,map_pow,add_pow_char _ _ 2]
+  rw[data.centre]
+  dsimp only[v]
   ring
  have rOrd:=congrArg (ord x) rForm
- rw [ord_algebraMap,ord_mul _ (field_map_nonzero _ qn) (pow_ne_zero 2 Vn),ord_pow _ Vn,ord_algebraMap] at rOrd
+ rw[ord_algebraMap,ord_mul _ (field_map_nonzero _ qn) (pow_ne_zero 2 Vn),ord_pow _ Vn,ord_algebraMap] at rOrd
  have hC:=(le_rootMultiplicity_iff hn).mpr (native_horizontal_slope_contact_flat_lift i sm liftY jets)
  have hB:=(le_rootMultiplicity_iff bn).mpr (native_middle_contact (D:=D) i)
  change 2*D.k i-1≤ h.rootMultiplicity x at hC
@@ -1069,20 +1048,20 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
  have wr:5*(-ord x V)+betaWronskianConstant (D.k i)≤2*(q.rootMultiplicity x:ℤ):=by
   change min ((b.rootMultiplicity x:ℤ)+2*(D.k i:ℤ))
    ((h.rootMultiplicity x:ℤ)+max 0 (2*(D.k i:ℤ)-2))≤2*(R.rootMultiplicity x:ℤ)+ord x V at cr
-  rw [rOrd] at cr
+  rw[rOrd] at cr
   unfold betaWronskianConstant
   split_ifs<;>omega
  have c0:betaContactConstant (D.k i)≤ ord x (planeMap h):=by
-  rw [ord_algebraMap]
+  rw[ord_algebraMap]
   unfold betaContactConstant
   split_ifs<;>omega
  have qF:=data.q_form
  unfold nativeBetaCoefficient at qF
- rw [map_mul] at qF
+ rw[map_mul] at qF
  have qO:=congrArg (ord x) qF
  have lam0:ord x (planeMap (C (Ndom.coeff 1)))=0:=by
-  rw [ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
- rw [ord_pow _ (field_map_nonzero _ qn),ord_mul _ lamn
+  rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
+ rw[ord_pow _ (field_map_nonzero _ qn),ord_mul _ lamn
   (div_ne_zero (mul_ne_zero (field_map_nonzero _ an) (field_map_nonzero _ bn)) mn),
   ord_div _ (mul_ne_zero (field_map_nonzero _ an) (field_map_nonzero _ bn)) mn,
   ord_mul _ (field_map_nonzero _ an) (field_map_nonzero _ bn),M1,ord_algebraMap,lam0] at qO
@@ -1093,28 +1072,28 @@ private theorem native_pure_square_original_charge {D:KerD45Data} {S:KerD45Syzyg
   by_contra! neq
   have odd:(ord x V)%2=1:=by omega
   have vo:ord x (planeMap b*V)=ord x V:=by
-   rw [ord_mul _ (field_map_nonzero _ bn) Vn,b0,zero_add]
-  have e:=rational_derivative_odd_order x (mul_ne_zero (field_map_nonzero _ bn) Vn) (by rw [vo]; exact odd)
-  have vF:planeMap b*V=planeMap (b*U)/planeMap δ:=by rw [Vq,map_mul,mul_div_assoc]
-  rw [vo,vF] at e
+   rw[ord_mul _ (field_map_nonzero _ bn) Vn,b0,zero_add]
+  have e:=rational_derivative_odd_order x (mul_ne_zero (field_map_nonzero _ bn) Vn) (by rw[vo]; exact odd)
+  have vF:planeMap b*V=planeMap (b*U)/planeMap δ:=by rw[Vq,map_mul,mul_div_assoc]
+  rw[vo,vF] at e
   have dvd:=(native_derivative_contacts_of_flat_lift S i sm liftY flat jets).2.1
   have d0:(X-C x)^0*δ∣(b*U).derivative :=
    (mul_dvd_mul_right (pow_dvd_pow _ (Nat.zero_le _)) δ).trans dvd
   have reg:=rational_derivative_contact_of_dvd x (b*U) δ δn (derivative_comp_square _) 0 d0
-  have low:1≤ ord x V:=reg.elim (fun z => (e.1 z).elim) (fun h => by rw [e.2] at h; omega)
+  have low:1≤ ord x V:=reg.elim (fun z => (e.1 z).elim) (fun h => by rw[e.2] at h; omega)
   omega
  have form:planeMap h=planeMap a*V^4+planeMap b*V^2+planeMap a*(planeMap Ndom)^3*data.R^4:=by
-  rw [dh,map_add,map_add,map_mul,map_mul,map_pow,map_pow,data.quartic]
-  rw [show V^4=v^4+(planeMap liftY)^4 from add_pow_char_pow v (planeMap liftY) 2 2,
+  rw[dh,map_add,map_add,map_mul,map_mul,map_pow,map_pow,data.quartic]
+  rw[show V^4=v^4+(planeMap liftY)^4 from add_pow_char_pow v (planeMap liftY) 2 2,
    show V^2=v^2+(planeMap liftY)^2 from add_pow_char v (planeMap liftY) 2]
-  dsimp only [a,b,v]
+  dsimp only[a,b,v]
   ring
  have e:=pure_square_original_order x (D.k i) (planeMap a) (planeMap b) (planeMap h) V (planeMap Ndom)
   data.R γ (q.rootMultiplicity x) (field_map_nonzero _ an) (field_map_nonzero _ bn) Vn mn data.R_ne M1
-  (by rw [ord_algebraMap]; omega) (by rw [ord_algebraMap]; omega)
-  (fun hi => by rw [ord_algebraMap]; omega) gammaLow gammaHigh (by rw [ord_algebraMap]; exact gamma)
+  (by rw[ord_algebraMap]; omega) (by rw[ord_algebraMap]; omega)
+  (fun hi => by rw[ord_algebraMap]; omega) gammaLow gammaHigh (by rw[ord_algebraMap]; exact gamma)
   qo c0 wr unit form
- rw [ord_algebraMap] at e
+ rw[ord_algebraMap] at e
  exact e
 private theorem pure_square_allowance_sum (D:KerD45Data) (small:∀ i,D.k i≤3) :
   (∑ i:I,(pureSquareSiteAllowance (D.k i)-(if D.k i=3 then 27 else 0)))=
@@ -1124,7 +1103,7 @@ private theorem pure_square_allowance_sum (D:KerD45Data) (small:∀ i,D.k i≤3)
   unfold pureSquareSiteAllowance
   have s:=small i
   split_ifs<;>omega
- simp only [spec,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,
+ simp only[spec,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,
   add_zero,Finset.sum_const,nsmul_eq_mul,Nat.cast_add]
  unfold n0 n1 n3
  ring
@@ -1153,38 +1132,38 @@ private theorem native_pure_square_exterior_charge {D:KerD45Data} {S:KerD45Syzyg
  have Rn:R≠0:=(_root_.map_ne_zero (extend jK)).mpr data.R_ne
  have unit:=map_locator_at x outside
  have mo:M.rootMultiplicity x=0:=rootMultiplicity_eq_zero unit
- have mu:ord x (J M)=0:=by rw [ord_algebraMap,mo,Nat.cast_zero]
+ have mu:ord x (J M)=0:=by rw[ord_algebraMap,mo,Nat.cast_zero]
  have ln:lam≠0:=un _ (C_ne_zero.mpr ((_root_.map_ne_zero jK).mpr locator_structure.2.1))
- have lu:ord x lam=0:=by unfold lam; rw [ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
+ have lu:ord x lam=0:=by unfold lam; rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
  have md:rationalDerivative (J M)=lam:=by
   unfold M lam
-  rw [rationalDerivative_algebraMap,derivative_map,locator_structure.1,Polynomial.map_C]
+  rw[rationalDerivative_algebraMap,derivative_map,locator_structure.1,Polynomial.map_C]
  have re:=data.resultant_orders x
  change (((D.ResY.map jK).rootMultiplicity x):ℤ)+A.rootMultiplicity x=11*(M.rootMultiplicity x:ℤ)+10*γ at re
- rw [mo] at re
+ rw[mo] at re
  have g0:0≤γ:=by omega
  obtain ⟨g,g4,kform⟩:=data.root_form
- have gn:g≠0:=fun z => locator_structure.2.1 (by rw [←g4,z,zero_pow (by decide)])
+ have gn:g≠0:=fun z => locator_structure.2.1 (by rw[←g4,z,zero_pow (by decide)])
  have gne:J (C (jK g))≠0:=un _ (C_ne_zero.mpr ((_root_.map_ne_zero jK).mpr gn))
  have kMap:extend jK data.rootK=J A*(J (C (jK g))*R)^2:=by
   simpa only [A,R,map_mul,map_pow,extend_algebraMap,Polynomial.map_C] using congrArg (extend jK) kform
  have gForm:γ=ord x (J A)+2*ord x R:=by
   unfold γ
-  have v0:ord x (J (C (jK g)))=0:=by rw [ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
-  rw [kMap,ord_mul _ an (pow_ne_zero 2 (mul_ne_zero gne Rn)),ord_pow _ (mul_ne_zero gne Rn),
+  have v0:ord x (J (C (jK g)))=0:=by rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
+  rw[kMap,ord_mul _ an (pow_ne_zero 2 (mul_ne_zero gne Rn)),ord_pow _ (mul_ne_zero gne Rn),
    ord_mul _ gne Rn,v0,zero_add,Nat.cast_ofNat]
  have qForm:(J Q)^2=lam*(J A*J B/J M):=by
   simpa only [nativeBetaCoefficient,A,B,M,Q,lam,map_mul,map_pow,map_div₀,extend_algebraMap,
    Polynomial.map_C,Polynomial.map_mul] using congrArg (extend jK) data.q_form
  have ee:=congrArg (ord x) qForm
- rw [ord_pow _ qn',ord_mul _ ln (div_ne_zero (mul_ne_zero an bn') Mn),
+ rw[ord_pow _ qn',ord_mul _ ln (div_ne_zero (mul_ne_zero an bn') Mn),
   ord_div _ (mul_ne_zero an bn') Mn,ord_mul _ an bn',mu,lu,zero_add,sub_zero] at ee
  have qOrder:2*(Q.rootMultiplicity x:ℤ)=ord x (J A)+ord x (J B):=by
   simpa only [ord_algebraMap,Nat.cast_ofNat] using ee
  have centre:J R₀=J Q*v^2:=by
   simpa only [R₀,Q,v,map_mul,map_pow,extend_algebraMap] using congrArg (extend jK) data.centre
  have rr:=native_plane_wronskian_product S 1 0
- rw [←r2,map_pow] at rr
+ rw[←r2,map_pow] at rr
  have rr':(J R₀)^2*v=J (((D.gj 1)*((D.Pj 0).comp (X^2))+(D.gj 0)*((D.Pj 1).comp (X^2))).map jK):=by
   simpa only [R₀,v,map_mul,map_pow,extend_algebraMap] using congrArg (extend jK) rr
  have cForm:J C₀=J A*v^4+J B*v^2+J A*(J M)^3*R^4:=by
@@ -1192,18 +1171,15 @@ private theorem native_pure_square_exterior_charge {D:KerD45Data} {S:KerD45Syzyg
  have poleContact (vn:v≠0):5*(-ord x v)≤2*(Q.rootMultiplicity x:ℤ):=by
   have R₀n:J R₀≠0:=centre ▸ mul_ne_zero qn' (pow_ne_zero 2 vn)
   have er:=congrArg (ord x) rr'
-  rw [ord_mul _ (pow_ne_zero 2 R₀n) vn,ord_pow _ R₀n,centre,
+  rw[ord_mul _ (pow_ne_zero 2 R₀n) vn,ord_pow _ R₀n,centre,
    ord_mul _ qn' (pow_ne_zero 2 vn),ord_pow _ vn,ord_algebraMap,ord_algebraMap] at er
   omega
  have e:=pure_square_exterior_order x (J A) (J B) (J C₀) v (J M) R lam γ
   (Q.rootMultiplicity x) an bn' Mn Rn ln mu lu md
-  (by rw [ord_algebraMap]; omega) (by rw [ord_algebraMap]; omega) (by rw [ord_algebraMap]; omega)
+  (by rw[ord_algebraMap]; omega) (by rw[ord_algebraMap]; omega) (by rw[ord_algebraMap]; omega)
   g0 gForm qOrder poleContact cForm
- rw [ord_algebraMap] at e
+ rw[ord_algebraMap] at e
  exact e
-/-- Genuine pure-square finite-place estimate. It charges order-one and
-order-zero sites separately and saves 27 at every primitive order-three
-site. All degrees are the signed degrees of the actual native functions. -/
 theorem NativePureSquareData.finite_degree_bound {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
   (data:NativePureSquareData S p q r) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -1225,12 +1201,12 @@ theorem NativePureSquareData.finite_degree_bound {D:KerD45Data} {S:KerD45Syzygy 
   change 3*((A.rootMultiplicity (jK (BinaryIRSProfile.domain i))):ℤ)-10*
    ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)≤_
   unfold A
-  rw [←eq_rootMultiplicity_map (jK).injective,ord_extend jK _ _ data.rootK_ne]
+  rw[←eq_rootMultiplicity_map (jK).injective,ord_extend jK _ _ data.rootK_ne]
   dsimp only at e
   omega
  have sumOrig:(∑ x∈dom,cost x)≤9*((D.n0+D.n1:ℕ):ℤ)+4*D.n0-27*D.n3:=by
   unfold dom
-  rw [Finset.sum_map,←pure_square_allowance_sum D small]
+  rw[Finset.sum_map,←pure_square_allowance_sum D small]
   exact Finset.sum_le_sum (fun i _ => original i)
  have sumExtra:(∑ x∈extra,cost x)≤0:=by
   apply Finset.sum_nonpos
@@ -1239,13 +1215,13 @@ theorem NativePureSquareData.finite_degree_bound {D:KerD45Data} {S:KerD45Syzygy 
    (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,he⟩)
   have ec:=native_pure_square_exterior_charge data bn qn r2 x h
   change 3*(A.rootMultiplicity x:ℤ)≤10*ord x K₀ at ec
-  dsimp only [cost]
+  dsimp only[cost]
   omega
  have cover:dom⊆all:=Finset.subset_union_left
  have part:all=dom∪extra:=(Finset.union_sdiff_of_subset cover).symm
  have dis:Disjoint dom extra:=Finset.disjoint_sdiff
  have spent:(∑ x∈all,cost x)≤9*((D.n0+D.n1:ℕ):ℤ)+4*D.n0-27*D.n3:=by
-  rw [part,Finset.sum_union dis]
+  rw[part,Finset.sum_union dis]
   omega
  have aDeg:=sum_multiplicities_eq_degree A all
   (Finset.subset_union_left.trans (Finset.subset_union_right:support⊆all))
@@ -1255,10 +1231,8 @@ theorem NativePureSquareData.finite_degree_bound {D:KerD45Data} {S:KerD45Syzygy 
  change (∑ x∈all,ord x K₀)=spatialDegree K₀ at Kdeg
  have km:spatialDegree K₀=spatialDegree data.rootK:=spatialDegree_extend jK _ data.rootK_ne
  have am:A.natDegree=(D.gj 2).natDegree:=natDegree_map_eq_of_injective (jK).injective _
- simp only [cost,Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum,aDeg,am,Kdeg,km] at spent
+ simp only[cost,Finset.sum_sub_distrib,←Finset.mul_sum,←Nat.cast_sum,aDeg,am,Kdeg,km] at spent
  omega
-/-- Integrality makes the allowance nine too small to fund a pole at a simple
-  site. Only a zero site can fund one pole of the determinant square root. -/
 theorem NativePureSquareData.root_degree_lower6430 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
   (data:NativePureSquareData S p q r) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -1273,18 +1247,18 @@ theorem NativePureSquareData.root_degree_lower6430 {D:KerD45Data} {S:KerD45Syzyg
  have original (i:I) : -(if D.k i=0 then (1:ℤ) else 0)≤ord (nativeDomainEmbedding i) K₀:=by
   have e:=native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
   change _≤ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)
-  rw [ord_extend jK _ _ data.rootK_ne]
+  rw[ord_extend jK _ _ data.rootK_ne]
   dsimp only at e
   unfold pureSquareSiteAllowance at e
   split_ifs at e ⊢<;>omega
  have sumOrig : -(D.n0:ℤ)≤∑ x∈dom,ord x K₀:=by
   have iden:(∑ i:I,-(if D.k i=0 then (1:ℤ) else 0))= -(D.n0:ℤ):=by
-   simp only [Finset.sum_neg_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
+   simp only[Finset.sum_neg_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
     Finset.sum_const,nsmul_eq_mul,mul_one]
    unfold n0
    ring
   unfold dom
-  rw [Finset.sum_map,←iden]
+  rw[Finset.sum_map,←iden]
   exact Finset.sum_le_sum (fun i _ => original i)
  have sumExtra:0≤∑ x∈all\dom,ord x K₀:=by
   apply Finset.sum_nonneg
@@ -1297,7 +1271,7 @@ theorem NativePureSquareData.root_degree_lower6430 {D:KerD45Data} {S:KerD45Syzyg
  have deg:=sum_ord_eq_intDegree K₀ all (Finset.subset_union_left.trans Finset.subset_union_right)
    (Finset.subset_union_right.trans Finset.subset_union_right)
  change (∑ x∈all,ord x K₀)=spatialDegree K₀ at deg
- rw [←spatialDegree_extend jK _ data.rootK_ne,←deg,
+ rw[←spatialDegree_extend jK _ data.rootK_ne,←deg,
   ←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
  exact le_add_of_nonneg_of_le sumExtra sumOrig
 theorem NativePureSquareData.odd_degree_budget6434 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
@@ -1307,27 +1281,27 @@ theorem NativePureSquareData.odd_degree_budget6434 {D:KerD45Data} {S:KerD45Syzyg
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
-   spatialDegree data.rootK+2 * (D.n0:ℤ):=by
+   spatialDegree data.rootK+2*(D.n0:ℤ):=by
  let A:=(D.gj 2).map jK
  let K₀:=extend jK data.rootK
  let dom:=(Finset.univ:Finset I).map nativeDomainEmbedding
  let support:=A.roots.toFinset ∪ ((ratModel K₀).num.roots.toFinset ∪ (ratModel K₀).denom.roots.toFinset)
  let all:=dom ∪ support
  let odd (x:L):=(A.rootMultiplicity x:ℤ) % 2
- let cost (x:L):=odd x - ord x K₀
+ let cost (x:L):=odd x-ord x K₀
  let price (i:I):=(if D.k i=0 then (2:ℤ) else 0)
  have original (i:I):cost (nativeDomainEmbedding i)≤price i:=by
   have e:=native_pure_square_original_charge data bn qn p2 q2 r2 i (small i) (primitive i)
   change (A.rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ) % 2 -
    ord (jK (BinaryIRSProfile.domain i)) (extend jK data.rootK)≤_
   unfold A price
-  rw [←eq_rootMultiplicity_map (jK).injective,ord_extend jK _ _ data.rootK_ne]
+  rw[←eq_rootMultiplicity_map (jK).injective,ord_extend jK _ _ data.rootK_ne]
   let x:=BinaryIRSProfile.domain i
   obtain ⟨g,g4,kForm⟩:=data.root_form
-  have gn:g≠0:=fun z => locator_structure.2.1 (by rw [←g4,z,zero_pow (by decide)])
+  have gn:g≠0:=fun z => locator_structure.2.1 (by rw[←g4,z,zero_pow (by decide)])
   have gain:=field_map_nonzero _ (C_ne_zero.mpr gn)
   have gamma:ord x data.rootK=((D.gj 2).rootMultiplicity x:ℤ)+2*ord x data.R:=by
-   rw [kForm,ord_mul _ (field_map_nonzero _ D.g2_ne_zero) (pow_ne_zero 2 (mul_ne_zero gain data.R_ne)),
+   rw[kForm,ord_mul _ (field_map_nonzero _ D.g2_ne_zero) (pow_ne_zero 2 (mul_ne_zero gain data.R_ne)),
     ord_pow _ (mul_ne_zero gain data.R_ne),ord_mul _ gain data.R_ne,ord_algebraMap,ord_algebraMap,
     rootMultiplicity_C,Nat.cast_zero,zero_add,Nat.cast_ofNat]
   unfold x at gamma
@@ -1336,12 +1310,12 @@ theorem NativePureSquareData.odd_degree_budget6434 {D:KerD45Data} {S:KerD45Syzyg
   split_ifs at e ⊢<;>omega
  have sumOrig:(∑ x∈dom,cost x)≤2*(D.n0:ℤ):=by
   have iden:(∑ i:I,price i)=2*(D.n0:ℤ):=by
-   simp only [price,Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
+   simp only[price,Finset.sum_add_distrib,Finset.sum_ite,Finset.sum_const_zero,add_zero,
     Finset.sum_const,nsmul_eq_mul]
    unfold n0
    ring
   unfold dom
-  rw [Finset.sum_map,←iden]
+  rw[Finset.sum_map,←iden]
   exact Finset.sum_le_sum (fun i _ => original i)
  have sumExtra:(∑ x∈all\dom,cost x)≤0:=by
   apply Finset.sum_nonpos
@@ -1350,10 +1324,10 @@ theorem NativePureSquareData.odd_degree_budget6434 {D:KerD45Data} {S:KerD45Syzyg
    (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,he⟩)
   have ec:=native_pure_square_exterior_charge data bn qn r2 x h
   change 3*(A.rootMultiplicity x:ℤ)≤10*ord x K₀ at ec
-  dsimp only [cost,odd]
+  dsimp only[cost,odd]
   omega
  have spent:(∑ x∈all,cost x)≤2*(D.n0:ℤ):=by
-  rw [←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
+  rw[←Finset.sum_sdiff (show dom⊆all from Finset.subset_union_left)]
   omega
  have deg:=sum_ord_eq_intDegree K₀ all
   (Finset.subset_union_left.trans (Finset.subset_union_right.trans Finset.subset_union_right))
@@ -1363,14 +1337,14 @@ theorem NativePureSquareData.odd_degree_budget6434 {D:KerD45Data} {S:KerD45Syzyg
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
   have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero all
    (Finset.subset_union_left.trans Finset.subset_union_right)
-  rw [h,Nat.cast_sum]
+  rw[h,Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro x _
-  dsimp only [odd,A]
+  dsimp only[odd,A]
   omega
  unfold cost at spent
- rw [Finset.sum_sub_distrib,osum,deg] at spent
- rw [←spatialDegree_extend jK _ data.rootK_ne]
+ rw[Finset.sum_sub_distrib,osum,deg] at spent
+ rw[←spatialDegree_extend jK _ data.rootK_ne]
  change _ ≤ spatialDegree K₀+_
  omega
 end
@@ -1389,14 +1363,14 @@ theorem native_representative_beta_gates {u₀ u₁:I→ K} {q:ℕ} {f:Model u�
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:GeometricRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f) :
   FourthForm47 native.D ∧
-   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<482481:=by
+   native.D.W_F+1-5*wY+2*(native.D.n0+native.D.n1)<496601:=by
  have cap (i:I):f.k i≤3:=native.orders ▸ low.orderCap i
  have hs:=B6407GateOrdinary.same_counts native cap
  constructor
  ·exact geometry.fourth native low.orderCap
- ·rw [native.weight,hs.1,hs.2.1]
+ ·rw[native.weight,hs.1,hs.2.1]
   have pl:=geometry.plane
-  norm_num [wY]
+  norm_num[wY]
   omega
 theorem native_representative_marker_sites {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az) :
@@ -1406,10 +1380,10 @@ theorem native_representative_marker_sites {u₀ u₁:I→ K} {q:ℕ} {f:Model u
     Finset.univ.filter (fun i => f.k i=2∧B6407LabelFibre.exceptional f i):=by
  constructor
  ·ext i
-  simp only [nativeFiniteOneSites,Finset.mem_filter,Finset.mem_univ,true_and,native.orders,native.slopeFibre]
- ·rw [nativeExceptionalTwoSites_fibre]
+  simp only[nativeFiniteOneSites,Finset.mem_filter,Finset.mem_univ,true_and,native.orders,native.slopeFibre]
+ ·rw[nativeExceptionalTwoSites_fibre]
   ext i
-  simp only [Finset.mem_filter,Finset.mem_univ,true_and,native.orders,native.slopeFibre]
+  simp only[Finset.mem_filter,Finset.mem_univ,true_and,native.orders,native.slopeFibre]
 end
 section
 open Polynomial B6407Table4Common B6407Table4Common.KerD45Data B6407Table4Common.KerD45Syzygy
@@ -1422,8 +1396,6 @@ set_option maxHeartbeats 2000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-/-- The genuine pure-square branch at a low representative supplies the
-finite-place charge and all actual square-root inputs to the Table 4B rows. -/
 theorem low_representative_pure_square_rows {u₀ u₁:I→ K} {seedPower:ℕ} {f:Model u₀ u₁ seedPower}
   {z:K} {P:K[X]} {Az:Finset I} (native:NativeAt f z P Az)
   (low:LowRepresentative native) (geometry:B6407SmallGateOrdinary.Geometry f)
@@ -1446,7 +1418,7 @@ theorem native_pure_square_derivative_gate {u₀ u₁:I→ K} {q:ℕ} {f:Model u
   (low:GeometricRepresentative native) (gate:B6407SmallGateOrdinary.DerivativeGate f) :
   3*(native.D.W_F-5242874)+4*(native.D.n0+native.D.n1)<1048576+2*native.D.n3:=by
  obtain ⟨e0,e1,_,e3⟩:=B6407GateOrdinary.same_counts native (native.orders ▸ low.orderCap)
- rw [native.weight,e0,e1,e3]
+ rw[native.weight,e0,e1,e3]
  exact gate
 end
 section
@@ -1463,7 +1435,7 @@ private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
- rw [z,natDegree_zero] at h
+ rw[z,natDegree_zero] at h
  omega)
 private theorem differentiated_degree_contradiction (t l a φ d k ε r b v:ℤ)
   (strict:3*t+4*l<1048576+2*v) (finite:1048576+2*v+φ≤ b+d+4*l)
@@ -1486,26 +1458,26 @@ theorem native_shifted_degree_max {D:KerD45Data} (S:KerD45Syzygy D)
   E₀≤φ+t-4∨E₀≤2*φ+2*ε-2:=by
  let v:=planeValue S
  let p:=planeMap r+planeMap q*v^2
- have pn:p≠0:=fun z => un (by change p/(planeMap Ndom)^2=0; rw [z,zero_div])
+ have pn:p≠0:=fun z => un (by change p/(planeMap Ndom)^2=0; rw[z,zero_div])
  have de:spatialDegree (planeMap q*nativeShiftedQuotient S q r)=
    (q.natDegree:ℤ)+spatialDegree p-4194304:=by
-  rw [spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap]
+  rw[spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap]
   change (q.natDegree:ℤ)+spatialDegree (p/(planeMap Ndom)^2)=_
-  rw [spatialDegree_div pn (pow_ne_zero _ Mn),spatialDegree_pow Mn,spatialDegree_algebraMap,locator_degree]
+  rw[spatialDegree_div pn (pow_ne_zero _ Mn),spatialDegree_pow Mn,spatialDegree_algebraMap,locator_degree]
   norm_num
   ring
  dsimp only
- rw [de]
+ rw[de]
  have nn:(wY:ℤ)=1048575:=by decide
  have hp:spatialDegree p≤ r.natDegree ∨
    spatialDegree p≤ q.natDegree+2*spatialDegree v:=by
   by_cases vn:v=0
   ·left
    unfold p
-   rw [vn,zero_pow (by decide:(2:ℕ)≠0),mul_zero,add_zero,spatialDegree_algebraMap]
+   rw[vn,zero_pow (by decide:(2:ℕ)≠0),mul_zero,add_zero,spatialDegree_algebraMap]
   ·have h:=spatialDegree_add_le pn
    change spatialDegree p≤ max (spatialDegree (planeMap r)) (spatialDegree (planeMap q*v^2)) at h
-   rw [spatialDegree_algebraMap,spatialDegree_mul (nz _ qn) (pow_ne_zero _ vn),
+   rw[spatialDegree_algebraMap,spatialDegree_mul (nz _ qn) (pow_ne_zero _ vn),
     spatialDegree_algebraMap,spatialDegree_pow vn] at h
    exact le_max_iff.mp h
  rcases hp with first|second
@@ -1515,7 +1487,7 @@ theorem native_shifted_degree_max {D:KerD45Data} (S:KerD45Syzygy D)
   change (q.natDegree:ℤ)+spatialDegree p-4194304≤
    2*spatialDegree (rationalOdd (nativeBetaCoefficient D))+
     2*max 0 (spatialDegree v-wY)-2
-  linarith only [second,h,degq,nn]
+  linarith only[second,h,degq,nn]
 theorem native_r_wronskian_degree_cap {D:KerD45Data} (S:KerD45Syzygy D)
   (r:K[X]) (r2:r^2=(D.gj 1*D.gj 0).derivative) :
   (r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1:=by
@@ -1523,22 +1495,20 @@ theorem native_r_wronskian_degree_cap {D:KerD45Data} (S:KerD45Syzygy D)
  have ht:=D.hWF_lo
  change 5242875≤ D.W_F+1 at ht
  by_cases rz:r=0
- ·rw [rz,natDegree_zero,Nat.cast_zero]
+ ·rw[rz,natDegree_zero,Nat.cast_zero]
   omega
  have h:=native_wronskian_cap_with_excess S 1 0 r rz r2
  change 2*(r.natDegree:ℤ)+max 0 (spatialDegree (planeValue S)-wY)≤
   2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY at h
  have e:=le_max_left (0:ℤ) (spatialDegree (planeValue S)-wY)
  omega
-/-- The native derivative gate eliminates every genuine nonzero-P₀
-specialization for which the differentiated product is nonzero. -/
 theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
+  (cap:∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
   (gate:3*((D.W_F:ℤ)-5242874)+4*((D.n0+D.n1:ℕ):ℤ)<1048576+2*(D.n3:ℤ))
   (ds:nativeDifferentiatedProduct D q≠0):False:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -1551,7 +1521,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  let U:=nativeShiftedQuotient S q r
  let E₀:=planeMap q*U
  have On:rationalOdd (nativeBetaCoefficient D)≠0 :=
-  fun z => ds (by unfold nativeDifferentiatedProduct; rw [z,mul_zero,general_derivative_zero])
+  fun z => ds (by unfold nativeDifferentiatedProduct; rw[z,mul_zero,general_derivative_zero])
  have qdeg:=native_nonsquare_q_degree bn q qn q2 width On
  have kN:k≠0:=native_determinant_nonzero S p q r p2 q2 r2
  have uN:U≠0:=native_shifted_quotient_nonzero S p0 q r q2 r2
@@ -1568,7 +1538,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  have fdeg:=native_beta_coefficient_degree bn
  have df:rationalDerivative (nativeBetaCoefficient D)=(rationalOdd (nativeBetaCoefficient D))^2:=rfl
  have hΦ:=rational_derivative_spatial_degree_le _ (df.symm ▸ pow_ne_zero 2 On)
- rw [df,spatialDegree_pow On] at hΦ
+ rw[df,spatialDegree_pow On] at hΦ
  change 2*φ≤ spatialDegree (nativeBetaCoefficient D)-1 at hΦ
  change spatialDegree (nativeBetaCoefficient D)≤2*t-2 at fdeg
  have phicap:φ≤ t:=by omega
@@ -1580,7 +1550,7 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
  have rcap:(r.natDegree:ℤ)≤ t+3*wY-1:=by
   have wg:(wY:ℤ)=1048575:=by decide
   by_cases rz:r=0
-  ·rw [rz,natDegree_zero,Nat.cast_zero]
+  ·rw[rz,natDegree_zero,Nat.cast_zero]
    omega
   have h:=native_wronskian_cap_with_excess S 1 0 r rz r2
   change 2*(r.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-2*(1:ℤ)*wY-2*(0:ℤ)*wY-2*wY at h
@@ -1595,13 +1565,13 @@ theorem native_differentiated_branch_excluded {D:KerD45Data} (S:KerD45Syzygy D)
    (spatialDegree E₀≤2*a+4*spatialDegree R∧2*spatialDegree R+d≤ spatialDegree k-1):=by
   by_cases Rn:R=0
   ·left
-   rw [relation,Rn,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero]
+   rw[relation,Rn,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero]
   ·let lam:=planeMap (C (Ndom.coeff 1))
    have ln:lam≠0:=nz _ (C_ne_zero.mpr locator_structure.2.1)
    have an:planeMap (D.gj 2)≠0:=nz _ D.g2_ne_zero
    have b:=spatialDegree_add_le (relation ▸ EN)
-   rw [←relation,spatialDegree_mul (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ Rn)] at b
-   rw [spatialDegree_mul ln (pow_ne_zero _ an),spatialDegree_pow an,spatialDegree_pow Rn,
+   rw[←relation,spatialDegree_mul (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ Rn)] at b
+   rw[spatialDegree_mul ln (pow_ne_zero _ an),spatialDegree_pow an,spatialDegree_pow Rn,
     spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add] at b
    have B:=le_max_iff.mp b
    rcases B with h|h
@@ -1618,8 +1588,6 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 6300
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-/-- The three translated contact orders give the polar denominator charge
-and the lower order used for the p-row derivative. -/
 theorem flat_wronskian_contact_thresholds (x:F) {q p M j v:E}
   (qn:q≠0) (Mn:M≠0) (jn:j≠0) (line:q*v+p=M*j)
   (e low:ℤ) (me:ord x M=e) (ec:(e=0∧low=0)∨e=1∧(low=0∨low=1))
@@ -1631,9 +1599,9 @@ theorem flat_wronskian_contact_thresholds (x:F) {q p M j v:E}
    (-ord x j> low → p=0 ∨ -ord x j+e-2*low≤ ord x p):=by
  by_cases simple : -ord x j≤ low
  ·exact ⟨by omega,fun z => (not_lt_of_ge simple z).elim⟩
- have d:p=0∨ord x M+ord x j< ord x p:=p1.imp_right (by rw [me]; omega)
+ have d:p=0∨ord x M+ord x j< ord x p:=p1.imp_right (by rw[me]; omega)
  obtain ⟨vn,vo⟩:=polar_line_order x qn Mn jn line d
- rw [me] at vo
+ rw[me] at vo
  have nonpos:ord x v≤0:=by
   rcases ec with z|⟨z,c⟩
   ·omega

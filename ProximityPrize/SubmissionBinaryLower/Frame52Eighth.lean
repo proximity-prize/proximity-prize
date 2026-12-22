@@ -42,102 +42,102 @@ theorem frame528 {o g a y m k l R T d pole₀ π₀ zd i e b H:ℤ}
  ·rcases s41 with s41 | s41
   ·rcases s51 with s51 | s51
    ·rcases s134 with s134 | s134
-    ·linarith only [hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s51,s134]
-    ·linarith only [hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s51,s134]
-   ·linarith only [hc,s0,s7,s9,s15,s17,s21,s23,s25,s34,s41,s47,s51]
+    ·linarith only[hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s51,s134]
+    ·linarith only[hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s51,s134]
+   ·linarith only[hc,s0,s7,s9,s15,s17,s21,s23,s25,s34,s41,s47,s51]
   ·rcases s134 with s134 | s134
-   ·linarith only [hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s134]
-   ·linarith only [hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s134]
+   ·linarith only[hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s134]
+   ·linarith only[hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s134]
  ·rcases s41 with s41 | s41
   ·rcases s51 with s51 | s51
-   ·linarith only [hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51]
-   ·linarith only [hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51]
-  ·linarith only [hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47]
+   ·linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51]
+   ·linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51]
+  ·linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47]
  ·rcases s51 with s51 | s51
   ·rcases s62 with s62 | s62 | s62
    ·rcases s38 with s38 | s38 | s38
     ·rcases s59 with s59 | s59 | s59
-     ·linarith only [hc,s4,s47,s59]
+     ·linarith only[hc,s4,s47,s59]
      ·rcases s41 with s41 | s41
-      ·linarith only [hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
-      ·linarith only [hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
      ·rcases s41 with s41 | s41
-      ·linarith only [hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
-      ·linarith only [hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s38,s41,s47,s51,s59,s62]
     ·rcases s41 with s41 | s41
      ·rcases s37 with s37 | s37
       ·rcases s127 with s127 | s127
-       ·linarith only [hc,s0,s4,s7,s15,s21,s23,s25,s29,s35,s37,s38,s41,s47,s51,s127]
-       ·linarith only [hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
+       ·linarith only[hc,s0,s4,s7,s15,s21,s23,s25,s29,s35,s37,s38,s41,s47,s51,s127]
+       ·linarith only[hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
       ·rcases s127 with s127 | s127
-       ·linarith only [hc,s0,s4,s7,s15,s21,s23,s25,s29,s35,s37,s38,s41,s47,s51,s127]
-       ·linarith only [hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
+       ·linarith only[hc,s0,s4,s7,s15,s21,s23,s25,s29,s35,s37,s38,s41,s47,s51,s127]
+       ·linarith only[hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
      ·rcases s127 with s127 | s127
-      ·linarith only [hc,s0,s7,s15,s23,s25,s32,s35,s38,s41,s47,s51,s127]
-      ·linarith only [hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
+      ·linarith only[hc,s0,s7,s15,s23,s25,s32,s35,s38,s41,s47,s51,s127]
+      ·linarith only[hc,s0,s7,s9,s21,s23,s32,s38,s47,s51,s62,s127]
     ·rcases s59 with s59 | s59 | s59
-     ·linarith only [hc,s4,s47,s59]
+     ·linarith only[hc,s4,s47,s59]
      ·rcases s181 with s181 | s181
       ·rcases s43 with s43 | s43
-       ·linarith only [hc,s16,s21,s23,s43,s47,s51,s59,s62,s181]
+       ·linarith only[hc,s16,s21,s23,s43,s47,s51,s59,s62,s181]
        ·rcases s199 with s199 | s199
         ·rcases s127 with s127 | s127
-         ·linarith only [hc,s15,s38,s43,s47,s51,s59,s127,s181,s199]
-         ·linarith only [hc,s0,s7,s9,s21,s23,s26,s34,s38,s47,s51,s59,s62,s127,s199]
-        ·linarith only [hc,s16,s21,s23,s26,s38,s47,s51,s59,s62,s199]
+         ·linarith only[hc,s15,s38,s43,s47,s51,s59,s127,s181,s199]
+         ·linarith only[hc,s0,s7,s9,s21,s23,s26,s34,s38,s47,s51,s59,s62,s127,s199]
+        ·linarith only[hc,s16,s21,s23,s26,s38,s47,s51,s59,s62,s199]
       ·rcases s41 with s41 | s41
-       ·linarith only [hc,s15,s16,s23,s25,s26,s38,s41,s47,s59,s181]
-       ·linarith only [hc,s15,s16,s23,s25,s26,s38,s41,s47,s51,s59,s181]
+       ·linarith only[hc,s15,s16,s23,s25,s26,s38,s41,s47,s59,s181]
+       ·linarith only[hc,s15,s16,s23,s25,s26,s38,s41,s47,s51,s59,s181]
      ·rcases s41 with s41 | s41
-      ·linarith only [hc,s16,s21,s23,s25,s26,s38,s41,s47,s51,s59,s62]
-      ·linarith only [hc,s16,s21,s23,s25,s26,s38,s41,s47,s51,s59,s62]
-   ·linarith only [hc,s47,s51,s62]
-   ·linarith only [hc,s47,s51,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s26,s38,s41,s47,s51,s59,s62]
+      ·linarith only[hc,s16,s21,s23,s25,s26,s38,s41,s47,s51,s59,s62]
+   ·linarith only[hc,s47,s51,s62]
+   ·linarith only[hc,s47,s51,s62]
   ·rcases s38 with s38 | s38 | s38
    ·rcases s41 with s41 | s41
-    ·linarith only [hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51]
-    ·linarith only [hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51]
+    ·linarith only[hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51]
+    ·linarith only[hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51]
    ·rcases s37 with s37 | s37
     ·rcases s41 with s41 | s41
-     ·linarith only [hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
-     ·linarith only [hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
+     ·linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
+     ·linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
     ·rcases s41 with s41 | s41
-     ·linarith only [hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
-     ·linarith only [hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
+     ·linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
+     ·linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51]
    ·rcases s37 with s37 | s37
     ·rcases s59 with s59 | s59 | s59
-     ·linarith only [hc,s4,s47,s59]
+     ·linarith only[hc,s4,s47,s59]
      ·rcases s41 with s41 | s41
       ·rcases s64 with s64 | s64
-       ·linarith only [hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
-       ·linarith only [hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
       ·rcases s64 with s64 | s64
-       ·linarith only [hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
-       ·linarith only [hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
      ·rcases s41 with s41 | s41
-      ·linarith only [hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59]
-      ·linarith only [hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59]
+      ·linarith only[hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59]
+      ·linarith only[hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59]
     ·rcases s64 with s64 | s64
      ·rcases s199 with s199 | s199
       ·rcases s41 with s41 | s41
        ·rcases s44 with s44 | s44
-        ·linarith only [hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199]
-        ·linarith only [hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199]
+        ·linarith only[hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199]
+        ·linarith only[hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199]
        ·rcases s44 with s44 | s44
-        ·linarith only [hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199]
-        ·linarith only [hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199]
+        ·linarith only[hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199]
+        ·linarith only[hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199]
       ·rcases s41 with s41 | s41
-       ·linarith only [hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199]
-       ·linarith only [hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199]
+       ·linarith only[hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199]
+       ·linarith only[hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199]
      ·rcases s59 with s59 | s59 | s59
-      ·linarith only [hc,s4,s47,s59]
+      ·linarith only[hc,s4,s47,s59]
       ·rcases s41 with s41 | s41
-       ·linarith only [hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
        ·rcases s44 with s44 | s44
-        ·linarith only [hc,s0,s4,s9,s15,s23,s25,s28,s37,s38,s41,s44,s47,s51,s59,s64]
-        ·linarith only [hc,s4,s9,s15,s16,s23,s28,s37,s38,s41,s44,s47,s51,s59,s64]
+        ·linarith only[hc,s0,s4,s9,s15,s23,s25,s28,s37,s38,s41,s44,s47,s51,s59,s64]
+        ·linarith only[hc,s4,s9,s15,s16,s23,s28,s37,s38,s41,s44,s47,s51,s59,s64]
       ·rcases s41 with s41 | s41
-       ·linarith only [hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
+       ·linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64]
        ·rcases s44 with s44 | s44
-        ·linarith only [hc,s0,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]
-        ·linarith only [hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]
+        ·linarith only[hc,s0,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]
+        ·linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]

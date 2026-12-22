@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative B6407TerminalResultant
@@ -21,8 +22,6 @@ private theorem support_sum (u:G) (A:Finset L) (h:support u⊆A):
  sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-/-- Summation of the actual companion and fourth-component finite
-pole charges over the full geometric supports. -/
 theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -57,10 +56,10 @@ theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
   have res:=Finset.sum_le_sum row
   have jc:Jden⊆A:=Finset.subset_union_left.trans Finset.subset_union_left
   have kc:support k⊆A:=Finset.subset_union_right.trans Finset.subset_union_left
-  rw [←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_add_distrib,←Nat.cast_sum,
+  rw[←Finset.mul_sum,Finset.sum_add_distrib,Finset.sum_add_distrib,←Nat.cast_sum,
    sum_neg_ord_eq_denom_degree J A jc,support_sum k A kc,support_sum U A Finset.subset_union_right] at res
   have lo:=sum_allowance_le D A
-  rw [spatialDegree_extend jK _ kN,spatialDegree_extend jK _ uN] at res
+  rw[spatialDegree_extend jK _ kN,spatialDegree_extend jK _ uN] at res
   change -4*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (nativeDeterminantValue p q r)+
    ((ratModel J).denom.natDegree:ℤ)+spatialDegree (nativeShiftedQuotient S q r)
   omega
@@ -73,11 +72,11 @@ theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
   have res:=Finset.sum_le_sum row
   have tc:Tden⊆A:=Finset.subset_union_left.trans Finset.subset_union_left
   have kc:support k⊆A:=Finset.subset_union_right.trans Finset.subset_union_left
-  rw [←Finset.mul_sum,←Nat.cast_sum,sum_neg_ord_eq_denom_degree t A tc,Finset.sum_add_distrib,
+  rw[←Finset.mul_sum,←Nat.cast_sum,sum_neg_ord_eq_denom_degree t A tc,Finset.sum_add_distrib,
    Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,support_sum k A kc,
    support_sum a A Finset.subset_union_right] at res
   have lo:=sum_allowance_le D A
-  rw [spatialDegree_extend jK _ kN,spatialDegree_extend jK _ aN,spatialDegree_algebraMap] at res
+  rw[spatialDegree_extend jK _ kN,spatialDegree_extend jK _ aN,spatialDegree_algebraMap] at res
   change 2*((ratModel t).denom.natDegree:ℤ)≤
    2*spatialDegree (nativeDeterminantValue p q r)+((D.gj 2).natDegree:ℤ)+6*((D.n0+D.n1:ℕ):ℤ)
   omega
@@ -91,7 +90,7 @@ theorem native_T_degree_lower {D:KerD45Data} (S:KerD45Syzygy D)
   -2*spatialDegree T≤2*spatialDegree (nativeDeterminantValue p q r)+
    ((D.gj 2).natDegree:ℤ)+6*((D.n0+D.n1:ℕ):ℤ):=by
  have h:=(native_general_companion_budgets S p0 bn p q r qn p2 q2 r2 R T Tn norm cap).2
- rw [←spatialDegree_extend jK T Tn]
+ rw[←spatialDegree_extend jK T Tn]
  change -2*(((ratModel (ext T)).num.natDegree:ℤ)-(ratModel (ext T)).denom.natDegree)≤_
  have n:0≤((ratModel (ext T)).num.natDegree:ℤ):=by positivity
  omega
@@ -117,12 +116,12 @@ theorem native_T_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
  have res:=Finset.sum_le_sum row
  have tc:Tden⊆A:=Finset.subset_union_left.trans Finset.subset_union_left
  have kc:support k⊆A:=Finset.subset_union_right.trans Finset.subset_union_left
- rw [Finset.sum_add_distrib,←Nat.cast_sum,sum_neg_ord_eq_denom_degree t A tc,
+ rw[Finset.sum_add_distrib,←Nat.cast_sum,sum_neg_ord_eq_denom_degree t A tc,
   ←Finset.mul_sum,sum_threeSiteIndicator_eq D cap A Finset.subset_union_right,
   Finset.sum_add_distrib,←Finset.mul_sum,support_sum k A kc] at res
  have lo:=sum_allowance_le D A
- rw [spatialDegree_extend jK _ kN] at res
- rw [←spatialDegree_extend jK T Tn]
+ rw[spatialDegree_extend jK _ kN] at res
+ rw[←spatialDegree_extend jK T Tn]
  change -(((ratModel t).num.natDegree:ℤ)-(ratModel t).denom.natDegree)+4*(D.n3:ℤ)≤_
  have n:0≤((ratModel t).num.natDegree:ℤ):=by positivity
  omega

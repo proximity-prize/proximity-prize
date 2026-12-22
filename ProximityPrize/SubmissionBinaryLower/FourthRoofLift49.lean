@@ -1,6 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.FourthRoofMirror49
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -55,7 +55,7 @@ theorem mirror_lift49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   have j2:=(mf_cap48 D 2)
   change Mirror49 D e
   unfold Mirror49
-  simp only [Fin.val_one,Fin.val_two] at j1 j2
+  simp only[Fin.val_one,Fin.val_two] at j1 j2
   clear * - a j1 j2 zero
   omega
  have good:p.Good z:=h0.elim (fun h=> h.symm ▸ u.hz) (u.good z)
@@ -64,11 +64,11 @@ theorem mirror_lift49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  have vn:v.V≠0:=by
   intro n
   unfold excess at de
-  rw [n,natDegree_zero] at de
+  rw[n,natDegree_zero] at de
   omega
  have vd:v.V.natDegree=T.natDegree+wY+e:=by
   unfold T
-  rw [natDegree_mul good.rn v.tn]
+  rw[natDegree_mul good.rn v.tn]
   unfold excess at de
   omega
  obtain ⟨U,sz,rd,sm⟩:=samples49 u pin hq pa h0 good
@@ -76,22 +76,22 @@ theorem mirror_lift49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  have wide:4*(wY+e)≤ g.WF:=by
   have:=h.1
   have lo:=(pin.d z hz).D.hWF_lo
-  rw [(pin.d z hz).weight] at lo
+  rw[(pin.d z hz).weight] at lo
   clear * - lo this de
-  simp only [wY] at *
+  simp only[wY] at *
   omega
  obtain ⟨co,bo,ao⟩:=power49 _ _ _ _ _ _ _ _ _ _ tn rfl rd vn vd wide p0 p1 p2
  obtain ⟨q0,q1,q2⟩:=even49 U sz _ _ _ _ _ _ _ _ _ _ sm
  have m0:(w.M0 z).natDegree≤ g.WF:=by
-  rw [pin.m0 z hz,←(pin.d z hz).weight]
+  rw[pin.m0 z hz,←(pin.d z hz).weight]
   simpa using mf_cap48 D 0
  obtain ⟨c1,b1,a1⟩:=mirror49 _ _ _ _ _ _ _ _ _ _ (wY+e) _ tn rfl rd vn (by simpa only [add_assoc] using vd) wide m0 q0 q1 q2
- rw [←(pin.d z hz).weight] at co bo ao c1 b1 a1 wide
- rw [pin.c z hz] at co c1
- rw [pin.b z hz] at bo b1
- rw [pin.a z hz] at ao a1
- rw [pin.m1 z hz] at c1
- rw [pin.m2 z hz] at b1
+ rw[←(pin.d z hz).weight] at co bo ao c1 b1 a1 wide
+ rw[pin.c z hz] at co c1
+ rw[pin.b z hz] at bo b1
+ rw[pin.a z hz] at ao a1
+ rw[pin.m1 z hz] at c1
+ rw[pin.m2 z hz] at b1
  constructor
  ·simpa only [zero_add,add_zero] using mirror_grade49 T (p.r₁*v.t) v.V (Mi D 1) (D.gj 2) (D.gj 0) D.W_F wY e T.natDegree 0 0
    tn rfl rd vn vd D.g2_ne_zero (by clear * - a;omega) c (by change 4*(wY+e)≤ D.W_F at wide;clear * - wide;omega)

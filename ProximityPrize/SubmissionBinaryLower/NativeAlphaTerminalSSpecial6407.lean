@@ -17,14 +17,14 @@ private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:Ndom≠0:=fun z=> by
  have h:=locator_degree
- rw [z,natDegree_zero] at h
+ rw[z,natDegree_zero] at h
  omega
 private theorem slope_eval_shifted {D:KerD45Data} (s:KerD45Syzygy D) (y:K):
   let v:=planeValue s+planeMap (C y)
   (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
    planeMap (D.gj 1)*v^2+planeMap (D.f1.eval (C y)):=by
- rw [(mapped_native_contact_forms s).1,native_quartic_at_scalar]
- simp only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
+ rw[(mapped_native_contact_forms s).1,native_quartic_at_scalar]
+ simp only[quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
  exact (quartic_translate_unchanged _ _ _ _ _).symm
 theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -65,7 +65,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
  have y1n:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ y1p.ne_zero)
  have z1:ord x Y₁≤1:=by
   change ord x (ext (planeMap (alphaY _ _ _)))≤1
-  rw [extended_polynomial_order]
+  rw[extended_polynomial_order]
   exact_mod_cast rootMultiplicity_le_one_of_separable (y1p.map (f:=jK)) x
  let g:=ext (planeMap A.G)
  let yf:=ext (planeMap A.Y)
@@ -78,25 +78,25 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
  have qR:Q₀=f₁*g^2:=by
   have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
   simpa only [Q₀,f₁,g,map_mul,map_pow] using congrArg ext h
- have gn:g≠0:=fun z=> Q₀n (by rw [qR,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
+ have gn:g≠0:=fun z=> Q₀n (by rw[qR,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
  have qOrd:=congrArg (ord x) qR
- rw [ord_mul x fN (pow_ne_zero _ gn),ord_pow x gn] at qOrd
+ rw[ord_mul x fN (pow_ne_zero _ gn),ord_pow x gn] at qOrd
  change ord x Q₀=ord x f₁+2*ord x g at qOrd
  have f₂R:f₁=f₂^2*Y₁:=by
   have h:=B.factor
   simpa only [f₁,f₂,Y₁,map_mul,map_pow] using congrArg ext h
  have f₂Ord:=congrArg (ord x) f₂R
- rw [ord_mul x (pow_ne_zero _ f₂n) y1n,ord_pow x f₂n] at f₂Ord
+ rw[ord_mul x (pow_ne_zero _ f₂n) y1n,ord_pow x f₂n] at f₂Ord
  change ord x f₁=2*ord x f₂+ord x Y₁ at f₂Ord
  have ab:a*b=M*(f₁^2*yf):=by
   have aa:planeMap (D.gj 2)*planeMap (D.gj 1)=planeMap Ndom*nativeBetaCoefficient D:=by
    unfold nativeBetaCoefficient
-   rw [mul_comm (planeMap Ndom),div_mul_cancel₀ _ (nz _ Mn),map_mul]
-  rw [A.layer.factor] at aa
+   rw[mul_comm (planeMap Ndom),div_mul_cancel₀ _ (nz _ Mn),map_mul]
+  rw[A.layer.factor] at aa
   have h:planeMap (D.gj 2)*planeMap (D.gj 1)=planeMap Ndom*(A.layer.next^2*planeMap A.Y):=aa
   simpa only [a,b,M,f₁,yf,map_mul,map_pow] using congrArg ext h
  have abO:=congrArg (ord x) ab
- rw [ord_mul x aN bN,ord_mul x MN (mul_ne_zero (pow_ne_zero _ fN) yn),
+ rw[ord_mul x aN bN,ord_mul x MN (mul_ne_zero (pow_ne_zero _ fN) yn),
   ord_mul x (pow_ne_zero _ fN) yn,ord_pow x fN] at abO
  change ord x a+ord x b=ord x M+(2*ord x f₁+ord x yf) at abO
  have slope:H=γ^4*a*M^3*Y₁*U^4:=by
@@ -112,34 +112,34 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
   (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) y1n) (pow_ne_zero 4 Un)
  have me:ord x M=1:=square_polar_order_locator x ⟨j,ix⟩
  have hOrd:=congrArg (ord x) slope
- rw [ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN)
+ rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN)
   (pow_ne_zero 3 MN)) y1n) (pow_ne_zero 4 Un),
   ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) y1n,
   ord_mul x (mul_ne_zero (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN),
   ord_mul x (pow_ne_zero 4 γN) aN,ord_pow x γN,ord_pow x MN,ord_pow x Un,γ0,me] at hOrd
  norm_num at hOrd
- have hOrd':ord x H=ord x a+3+ord x Y₁+4*ord x U:=by linarith only [hOrd]
- rw [me] at abO
+ have hOrd':ord x H=ord x a+3+ord x Y₁+4*ord x U:=by linarith only[hOrd]
+ rw[me] at abO
  have o0: -1≤ ord x f₁:=by
   have h:=(A.factor_orders bn x).1
   have lo:squarePolarAllowance D x≤1:=by unfold squarePolarAllowance;split<;>decide
   change -squarePolarAllowance D x≤ ord x f₁ at h
-  linarith only [h,lo]
- have poly0 (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw [extended_polynomial_order];positivity
+  linarith only[h,lo]
+ have poly0 (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw[extended_polynomial_order];positivity
  have y1:ord x yf≤1:=by
   change ord x (ext (planeMap A.Y))≤1
-  rw [extended_polynomial_order]
+  rw[extended_polynomial_order]
   exact_mod_cast rootMultiplicity_le_one_of_separable (yp.map (f:=jK)) x
  have c1:cY=0∨1≤ ord x cY:=by
   by_cases z:D.f1.eval (C y)=0
   ·left
-   simp only [cY,z,map_zero]
+   simp only[cY,z,map_zero]
   ·right
    have h:=(le_rootMultiplicity_iff z).mpr (native_shifted_slope_contact j)
    change 2*D.k j-1≤(D.f1.eval (C y)).rootMultiplicity (BinaryIRSProfile.domain j) at h
-   rw [one] at h
+   rw[one] at h
    unfold cY
-   rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+   rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
    norm_num at h
    exact_mod_cast h
  obtain ⟨pd,qd,rd⟩:=shifted_square_derivatives p q r (C y) p2 q2 r2
@@ -152,7 +152,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:KerD45Data} {s:KerD45S
   (shifted_wronskian_product_regular s 2 1 q q2 (C y) x)
   (native_order_one_mixed_extension s j one p q r p2 q2 r2 x ix)
   (ord x f₁) (ord x g) (ord x yf) (ord x Y₁) (ord x f₂)
-  o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only [abO]) qOrd hOrd'
+  o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only[abO]) qOrd hOrd'
  change -2≤ ord x (ext ((nativeDeterminantValue p q r)*data.direction))
  rwa [map_mul,ord_mul x dn Un]
 theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD45Syzygy D}
@@ -180,28 +180,28 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD4
  have me:ord x M=1:=square_polar_order_locator x ⟨j,ix⟩
  have a1:ord x a=1:=by
   unfold a
-  rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (order_three_fibre j three primitive).2.2.2
  have ga:ord x gamma=0:=extended_constant_order x _
  have y1:ord x source≤1:=by
   unfold source
-  rw [extended_polynomial_order]
+  rw[extended_polynomial_order]
   exact_mod_cast rootMultiplicity_le_one_of_separable ((alphaY_separable B.coprime).map (f:=jK)) x
  have res:ext (planeMap D.ResY)=gamma^4*M^11*a*source*S^4:=by
   simpa only [gamma,a,M,source,Y₁,S,map_mul,map_pow] using congrArg ext (data.resultant p2 q2 r2)
  have v:=congrArg (ord x) res
- rw [ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn)
+ rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn)
    (pow_ne_zero 4 sn),
   ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn,
   ord_mul x (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an,
   ord_mul x (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn),ord_pow x gamman,ord_pow x mn,
   ord_pow x sn,me,a1,ga] at v
  change ord x (ext (planeMap D.ResY))=0+11+1+ord x source+4*ord x S at v
- simp only [zero_add,show (11:ℤ)+1=12 by decide] at v
+ simp only[zero_add,show (11:ℤ)+1=12 by decide] at v
  have lb:29≤ ord x (ext (planeMap D.ResY)):=by
   have h:=(le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 j)
-  rw [three] at h
-  rw [ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
+  rw[three] at h
+  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast h
  change 4≤ ord x S
  have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29≤ rv) (hi:z≤1):4≤ sv:=by

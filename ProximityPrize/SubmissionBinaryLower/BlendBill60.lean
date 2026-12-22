@@ -1,0 +1,128 @@
+import ProximityPrize.SubmissionBinaryLower.BlendFinite60
+import ProximityPrize.SubmissionBinaryLower.BlendZenith60
+
+set_option Elab.async false
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+open scoped Classical BigOperators
+set_option maxHeartbeats 1850000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation (priority := high) "X" => Polynomial.X
+noncomputable section
+variable {D:KerD45Data}
+open Jet49
+open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
+local notation "φ" => algebraMap K[X] (FractionRing K[X])
+local notation "ψ" => algebraMap L[X] (FractionRing L[X])
+open B6407NativePlace Darboux51 FifthJet Darboux51.Sections51
+open Twin.Cool.Link.Root
+namespace Crop51
+local notation "EL" => FractionRing L[X]
+local notation "V("y")" => eval₂RingHom ψ y
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
+local notation "EK" => FractionRing K[X]
+local notation "E("y")" => eval₂RingHom φ y
+open Darboux51.Sections51.Mirror51
+open Darboux51.Push
+open Darboux51.Push.Blend
+local notation "μ" => mapRingHom ι
+variable {U:Finset K} {w H G J m e:ℕ} {g A:BiPoly L} {P Q:K→ K[X]}
+local notation "p₀" => (fun i:↥U=>μ (P i))
+local notation "q₀" => (fun i:↥U=>μ (Q i))
+open B6430Wall1R
+def intake60 (D:KerD45Data) (H:ℕ) (W:Finset L) (P Q:K[X]):ℕ:=
+ 2*skyMass60 H (h D) (μ P) (μ Q)+∑v∈W,bill60 D P Q v
+private theorem restricted60 {W V:Finset L} (ws:W⊆V) (a:Option L→ℝ) (b:L→ℝ)
+ (e:∀v,a (some v)=if v∈W then b v else 0):
+ (∑x∈places V,a x)=a none+∑v∈W,b v:=by
+ rw[places,Finset.sum_insert (by simp),Finset.sum_image
+   (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn]
+ simp_rw[e]
+ rw[←Finset.sum_filter,show V.filter (·∈W)=W by ext v;simp;exact fun h=>ws h]
+include NL in
+private theorem void60 (ct:ChartNative47 D) (sh:Sheet w G J m e g A p₀ q₀) (room:2*m+14≤e)
+ (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
+    V(y) (f D)=V(y) (h D)*dL.d1 y∧V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
+ (v:L) (k:Option L→↥U→ℕ) (ke:∀i:↥U,k (some v) i=0):
+ fixes w G J m e g A p₀ q₀ k (some v)∧covers w G m g p₀ q₀ k (some v) 0:=by
+ constructor
+ ·have yes (i:↥U):ψ (μ (Q i))*(ψ (μ (P i))/ψ (μ (Q i)))=ψ (μ (P i)):=by
+   have n:ψ (μ (Q i))≠0:=(_root_.map_ne_zero_iff ψ (IsFractionRing.injective _ _)).mpr (sh.qn i)
+   exact mul_div_cancel₀ _ n
+  exact finiteCorr NL v 0 0 p₀ q₀ _ ct.hc.le ct.fc sh.gd sh.bd room sh.qn (fun i=>sh.pq i v)
+   (fun i=>ψ (μ (P i))/ψ (μ (Q i))) yes (fun i=>(eq i).1) (fun i=>(eq i).2)
+   (Or.inl rfl) (fun i=>by rw[ke];split<;>rfl)
+ rw[show (0:ℝ)=(↑(0:ℕ):ℝ)^2 by norm_num]
+ apply cover51 (sh.local_pair (some v)) (fun i=>Nat.le_add_left _ _) 0 0
+ intro i;rw[ke];split<;>rfl
+include NL in
+theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
+ (ix:ℕ) (sh:Sheet (1048575+ix) G J m e g A p₀ q₀) (room:2*m+14≤e)
+ (bj:2*G+3*(4*(1048575+ix)+(cost D+2))+(1048575+ix)≤J+2)
+ (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
+    V(y) (f D)=V(y) (h D)*dL.d1 y∧V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
+ (W:Finset L) (qn:∀v∈W,∀j∈U,(μ (Q j)).eval v≠0)
+ (sol:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
+ (sp:(∑v∈W,rootMultiplicity v (resultant47 D))≤D.ResY.natDegree):
+ ∃δ:ℕ,δ≤4*ix+2∧∀s:ℝ,
+  let M:=∑i:↥U,(intake60 D (4*1048575+cost D+δ) W (P i) (Q i):ℝ)
+  2*s*(4*massV G m q₀+M)≤
+    8*((e:ℝ)*G+m*J-m*e*(1048575+(ix:ℝ)))+4*(20*1048575+9*(cost D:ℝ)+20*ix+14)+
+     (∑v∈W,(capAt60 D v:ℝ))+s^2*(2*massV G m q₀+M+areaD (1048575+ix) q₀):=by
+ obtain ⟨δ,v,de,an,prim,rn,res,view⟩:=Sphere47.Mirror51.mirror44 D ct ix
+ let H:=4*1048575+cost D+δ
+ let V:=W ∪ Finset.univ.biUnion fun i:↥U=>(Push.form g m (μ (P i)) (μ (Q i))).roots.toFinset
+ have inc (i:↥U):(Push.form g m (μ (P i)) (μ (Q i))).roots.toFinset⊆V:=
+  fun x hx=>Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,hx⟩)
+ have ws:W⊆V:=Finset.subset_union_left
+ let k:Option L→↥U→ℕ
+  | none,i=>2*skyMass60 H (h D) (μ (P i)) (μ (Q i))
+  | some x,i=>if x∈W then bill60 D (P i) (Q i) x else 0
+ let b:Option L→ℝ
+  | none=>4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)
+  | some x=>if x∈W then 4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x else 0
+ have both (x:Option L):fixes (1048575+ix) G J m e g A p₀ q₀ k x ∧
+    covers (1048575+ix) G m g p₀ q₀ k x (b x):=by
+  cases x with
+  | none=>
+   refine atSky60 (P:=fun i=>μ (P i)) (Q:=fun i=>μ (Q i)) NL v prim an rn view sh ct.hc.le eq ?_
+    (by omega) k (fun i=>rfl)
+   intro i
+   have n:Q i≠0:=fun h=>sh.qn i (by simp[h])
+   rw[image60 D _ _ n]
+   exact Graph47.mapped (sol i i.property).2
+  | some x=>
+   by_cases hx:x∈W
+   ·simp only[b,if_pos hx]
+    exact atFinite60 NL ct S kcap sh room eq x (qn _ hx) sol k (fun i=>by simp[k,hx])
+   simp only[b,if_neg hx]
+   exact void60 NL ct sh room eq x k (fun i=>by simp[k,hx])
+ have kb:massK V k=∑i:↥U,(intake60 D H W (P i) (Q i):ℝ):=by
+  rw[massK,Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw[restricted60 ws _ (fun x=>(bill60 D (P i) (Q i) x:ℝ)) (by intro x;simp[k])]
+  simp[intake60,k]
+ have bb:(∑x∈places V,b x)≤4*(20*1048575+9*(cost D:ℝ)+20*ix+14)+(∑v∈W,(capAt60 D v:ℝ)):=by
+  rw[restricted60 ws b (fun x=>4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x)
+   (fun _=>rfl),Finset.sum_add_distrib,←Finset.mul_sum,←Nat.cast_sum]
+  change 4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)+_≤_
+  rw[←add_assoc,←mul_add]
+  apply add_le_add_left
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  exact_mod_cast (show rootMultiplicity 0 (resultant v.f v.h 5 4)+
+   (∑x∈W,rootMultiplicity x (resultant47 D))≤20*1048575+9*cost D+20*ix+14 by omega)
+ refine ⟨δ,de,?_⟩
+ intro s M
+ have a:=sh.global_bill V inc k b s (fun x _=>(both x).1) (fun x _=>(both x).2)
+ rw[kb,Nat.cast_add,Nat.cast_ofNat] at a
+ rw[add_assoc (8*_)]
+ apply le_trans a
+ exact add_le_add_left (add_le_add_right bb _) _

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.JPole53
+import ProximityPrize.SubmissionBinaryLower.JLinear53
 set_option Elab.async false
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 6100
@@ -15,31 +15,31 @@ private theorem four_normalize (f:Frame S P D h l p) (e0:S.e.natDegree=0) (miss:
    (h+q).natDegree=S.J.natDegree∧(l+q^P).natDegree=S.U.natDegree ∧
    Universal S 1 (h+q)∧Universal S 1 (l+q^P)∧q.coeff 3=0:=by
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e0
- have zn:z≠0:=by intro hc;apply f.en;rw [←hz,hc,map_zero]
+ have zn:z≠0:=by intro hc;apply f.en;rw[←hz,hc,map_zero]
  let q:=C z⁻¹*p
  have id:C z*q=p:=by
   unfold q
-  rw [←mul_assoc,←map_mul,mul_inv_cancel₀ zn,map_one,one_mul]
- have aa:C z*(h+q)=S.J:=by rw [mul_add,id,hz,mul_comm,f.ej]
+  rw[←mul_assoc,←map_mul,mul_inv_cancel₀ zn,map_one,one_mul]
+ have aa:C z*(h+q)=S.J:=by rw[mul_add,id,hz,mul_comm,f.ej]
  have bb:C (z^P)*(l+q^P)=S.U:=by
-  rw [map_pow,mul_add,←mul_pow,id,hz,mul_comm,f.eu,f.len]
- have zero {t:F} {a b:F[X]} (tn:t≠0) (eq:C t * a=b)
+  rw[map_pow,mul_add,←mul_pow,id,hz,mul_comm,f.eu,f.len]
+ have zero {t:F} {a b:F[X]} (tn:t≠0) (eq:C t*a=b)
    (univ:Universal S 1 b):Universal S 1 a:=by
   intro R _ _ σ x y nil hJ hU he
   have z:=univ R σ x y nil hJ hU he
-  rw [←eq,map_mul] at z
+  rw[←eq,map_mul] at z
   apply ((isUnit_iff_ne_zero.mpr tn).map ((eval₂RingHom σ (x+y)).comp C)).mul_right_inj.mp
-  rw [mul_zero]
+  rw[mul_zero]
   exact z
- refine ⟨q,natDegree_C_mul_le _ _,by rw [←aa,natDegree_C_mul zn],
-  by rw [←bb,natDegree_C_mul (pow_ne_zero _ zn)],zero zn aa ?_,zero (pow_ne_zero _ zn) bb ?_,by simp [q,coeff_C_mul,miss]⟩
+ refine ⟨q,natDegree_C_mul_le _ _,by rw[←aa,natDegree_C_mul zn],
+  by rw[←bb,natDegree_C_mul (pow_ne_zero _ zn)],zero zn aa ?_,zero (pow_ne_zero _ zn) bb ?_,by simp[q,coeff_C_mul,miss]⟩
  ·intro R _ _ σ x y nil hJ hU he
-  rw [pow_one] at nil
-  rw [nil,add_zero]
+  rw[pow_one] at nil
+  rw[nil,add_zero]
   exact hJ
  ·intro R _ _ σ x y nil hJ hU he
-  rw [pow_one] at nil
-  rw [nil,add_zero]
+  rw[pow_one] at nil
+  rw[nil,add_zero]
   exact hU
 private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
   (a b k m s j:ℕ) (f:Frame S (2^j) D (linear η hi) (linear η lo) p)
@@ -52,7 +52,7 @@ private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
   (inv:∀ i t,dot s (w i) (labels a b lo hi t)=if i=t then 1 else 0) :
   Cut S (2^k):=by
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e0
- have zn:z≠0:=by intro hc;apply f.en;rw [←hz,hc,map_zero]
+ have zn:z≠0:=by intro hc;apply f.en;rw[←hz,hc,map_zero]
  obtain ⟨q,dq,dv,du,zv,zu,qeq⟩:=four_normalize f e0 miss
  have sq:Sparse q:=by
   intro n pos nc
@@ -70,36 +70,36 @@ private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
   ·exact ((sparse_linear η hi).add sq).twist _
  ·rintro (i|i)
   ·change (u^(2^i.val)).natDegree≤_
-   rw [natDegree_pow,show u.natDegree=S.U.natDegree from du]
+   rw[natDegree_pow,show u.natDegree=S.U.natDegree from du]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
     (show i.val≤ a by omega))).trans top1
   ·change (v^(2^i.val)).natDegree≤_
-   rw [natDegree_pow,show v.natDegree=S.J.natDegree from dv]
+   rw[natDegree_pow,show v.natDegree=S.J.natDegree from dv]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
     (show i.val≤ b by omega))).trans top2
  ·rintro (i|i) R _ _ σ x y nil hJ hU he
-  ·rw [orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
+  ·rw[orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
     zero_pow (by positivity)]
-  ·rw [orbit,map_pow,show eval₂RingHom σ (x+y) v=0 from zv R σ x y nil hJ hU he,
+  ·rw[orbit,map_pow,show eval₂RingHom σ (x+y) v=0 from zv R σ x y nil hJ hU he,
     zero_pow (by positivity)]
  ·apply recover η s w _ _ inv
   rintro i (t|t) n low high
   ·have nj:n< j:=high.trans_le (len i)
-   rw [orbit,labels,←linear_shift]
+   rw[orbit,labels,←linear_shift]
    unfold u
-   rw [add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
+   rw[add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
    by_contra ne
-   rw [←pow_mul,Nat.mul_comm,pow_mul] at ne
+   rw[←pow_mul,Nat.mul_comm,pow_mul] at ne
    obtain ⟨r,hr,_⟩:=support_pow _ _ _ ne
-   have rp:r≠0:=by intro rz;rw [rz,zero_mul] at hr;exact (by positivity:0<(2:ℕ)^n).ne' hr
+   have rp:r≠0:=by intro rz;rw[rz,zero_mul] at hr;exact (by positivity:0<(2:ℕ)^n).ne' hr
    have ll:=Nat.le_mul_of_pos_left (2^j) (Nat.pos_of_ne_zero rp)
    have:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) nj
    omega
-  ·rw [orbit,labels,←linear_shift]
+  ·rw[orbit,labels,←linear_shift]
    unfold v
-   rw [add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
+   rw[add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
    apply coeff_eq_zero_of_natDegree_lt
-   rw [natDegree_pow]
+   rw[natDegree_pow]
    exact lt_of_le_of_lt (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
     (show t.val≤ b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
  ·simpa only [Fintype.card_sum,Fintype.card_fin] using dim
@@ -123,57 +123,57 @@ private theorem colEq72_5:labels 3 1 low7 high7 (Sum.inr 1)=col72_5:=by decide +
 private theorem row72_0:∀ t:Ix,dot 3 (decoder72 (Sum.inl 0)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 private theorem row72_1:∀ t:Ix,dot 3 (decoder72 (Sum.inl 1)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 private theorem row72_2:∀ t:Ix,dot 3 (decoder72 (Sum.inl 2)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 private theorem row72_3:∀ t:Ix,dot 3 (decoder72 (Sum.inl 3)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 private theorem row72_4:∀ t:Ix,dot 3 (decoder72 (Sum.inr 0)) (labels 3 1 low7 high7 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 private theorem row72_5:∀ t:Ix,dot 3 (decoder72 (Sum.inr 1)) (labels 3 1 low7 high7 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq72_0];decide +kernel
- ·erw [colEq72_1];decide +kernel
- ·erw [colEq72_2];decide +kernel
- ·erw [colEq72_3];decide +kernel
- ·erw [colEq72_4];decide +kernel
- ·erw [colEq72_5];decide +kernel
+ ·erw[colEq72_0];decide +kernel
+ ·erw[colEq72_1];decide +kernel
+ ·erw[colEq72_2];decide +kernel
+ ·erw[colEq72_3];decide +kernel
+ ·erw[colEq72_4];decide +kernel
+ ·erw[colEq72_5];decide +kernel
 theorem rank72 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 256:=by
@@ -210,57 +210,57 @@ private theorem colEq82_5:labels 2 2 low8 high8 (Sum.inr 2)=col82_5:=by decide +
 private theorem row82_0:∀ t:Ix,dot 4 (decoder82 (Sum.inl 0)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 private theorem row82_1:∀ t:Ix,dot 4 (decoder82 (Sum.inl 1)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 private theorem row82_2:∀ t:Ix,dot 4 (decoder82 (Sum.inl 2)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 private theorem row82_3:∀ t:Ix,dot 4 (decoder82 (Sum.inr 0)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 private theorem row82_4:∀ t:Ix,dot 4 (decoder82 (Sum.inr 1)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 private theorem row82_5:∀ t:Ix,dot 4 (decoder82 (Sum.inr 2)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq82_0];decide +kernel
- ·erw [colEq82_1];decide +kernel
- ·erw [colEq82_2];decide +kernel
- ·erw [colEq82_3];decide +kernel
- ·erw [colEq82_4];decide +kernel
- ·erw [colEq82_5];decide +kernel
+ ·erw[colEq82_0];decide +kernel
+ ·erw[colEq82_1];decide +kernel
+ ·erw[colEq82_2];decide +kernel
+ ·erw[colEq82_3];decide +kernel
+ ·erw[colEq82_4];decide +kernel
+ ·erw[colEq82_5];decide +kernel
 theorem rank82 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 256:=by
@@ -299,73 +299,73 @@ private theorem colEq91_6:labels 2 3 low9 high9 (Sum.inr 3)=col91_6:=by decide +
 private theorem row91_0:∀ t:Ix,dot 4 (decoder91 (Sum.inl 0)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_1:∀ t:Ix,dot 4 (decoder91 (Sum.inl 1)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_2:∀ t:Ix,dot 4 (decoder91 (Sum.inl 2)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_3:∀ t:Ix,dot 4 (decoder91 (Sum.inr 0)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_4:∀ t:Ix,dot 4 (decoder91 (Sum.inr 1)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_5:∀ t:Ix,dot 4 (decoder91 (Sum.inr 2)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 private theorem row91_6:∀ t:Ix,dot 4 (decoder91 (Sum.inr 3)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq91_0];decide +kernel
- ·erw [colEq91_1];decide +kernel
- ·erw [colEq91_2];decide +kernel
- ·erw [colEq91_3];decide +kernel
- ·erw [colEq91_4];decide +kernel
- ·erw [colEq91_5];decide +kernel
- ·erw [colEq91_6];decide +kernel
+ ·erw[colEq91_0];decide +kernel
+ ·erw[colEq91_1];decide +kernel
+ ·erw[colEq91_2];decide +kernel
+ ·erw[colEq91_3];decide +kernel
+ ·erw[colEq91_4];decide +kernel
+ ·erw[colEq91_5];decide +kernel
+ ·erw[colEq91_6];decide +kernel
 theorem rank91 (η:BF64 →+* F)
   (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
@@ -401,43 +401,43 @@ private theorem colEq74_4:labels 2 1 low7 high7 (Sum.inr 1)=col74_4:=by decide +
 private theorem row74_0:∀ t:Ix,dot 4 (decoder74 (Sum.inl 0)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq74_0];decide +kernel
- ·erw [colEq74_1];decide +kernel
- ·erw [colEq74_2];decide +kernel
- ·erw [colEq74_3];decide +kernel
- ·erw [colEq74_4];decide +kernel
+ ·erw[colEq74_0];decide +kernel
+ ·erw[colEq74_1];decide +kernel
+ ·erw[colEq74_2];decide +kernel
+ ·erw[colEq74_3];decide +kernel
+ ·erw[colEq74_4];decide +kernel
 private theorem row74_1:∀ t:Ix,dot 4 (decoder74 (Sum.inl 1)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq74_0];decide +kernel
- ·erw [colEq74_1];decide +kernel
- ·erw [colEq74_2];decide +kernel
- ·erw [colEq74_3];decide +kernel
- ·erw [colEq74_4];decide +kernel
+ ·erw[colEq74_0];decide +kernel
+ ·erw[colEq74_1];decide +kernel
+ ·erw[colEq74_2];decide +kernel
+ ·erw[colEq74_3];decide +kernel
+ ·erw[colEq74_4];decide +kernel
 private theorem row74_2:∀ t:Ix,dot 4 (decoder74 (Sum.inl 2)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq74_0];decide +kernel
- ·erw [colEq74_1];decide +kernel
- ·erw [colEq74_2];decide +kernel
- ·erw [colEq74_3];decide +kernel
- ·erw [colEq74_4];decide +kernel
+ ·erw[colEq74_0];decide +kernel
+ ·erw[colEq74_1];decide +kernel
+ ·erw[colEq74_2];decide +kernel
+ ·erw[colEq74_3];decide +kernel
+ ·erw[colEq74_4];decide +kernel
 private theorem row74_3:∀ t:Ix,dot 4 (decoder74 (Sum.inr 0)) (labels 2 1 low7 high7 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq74_0];decide +kernel
- ·erw [colEq74_1];decide +kernel
- ·erw [colEq74_2];decide +kernel
- ·erw [colEq74_3];decide +kernel
- ·erw [colEq74_4];decide +kernel
+ ·erw[colEq74_0];decide +kernel
+ ·erw[colEq74_1];decide +kernel
+ ·erw[colEq74_2];decide +kernel
+ ·erw[colEq74_3];decide +kernel
+ ·erw[colEq74_4];decide +kernel
 private theorem row74_4:∀ t:Ix,dot 4 (decoder74 (Sum.inr 1)) (labels 2 1 low7 high7 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq74_0];decide +kernel
- ·erw [colEq74_1];decide +kernel
- ·erw [colEq74_2];decide +kernel
- ·erw [colEq74_3];decide +kernel
- ·erw [colEq74_4];decide +kernel
+ ·erw[colEq74_0];decide +kernel
+ ·erw[colEq74_1];decide +kernel
+ ·erw[colEq74_2];decide +kernel
+ ·erw[colEq74_3];decide +kernel
+ ·erw[colEq74_4];decide +kernel
 theorem rank74 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 512:=by
@@ -467,21 +467,21 @@ private theorem colEq84_2:labels 0 1 low8 high8 (Sum.inr 1)=col84_2:=by decide +
 private theorem row84_0:∀ t:Ix,dot 7 (decoder84 (Sum.inl 0)) (labels 0 1 low8 high8 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq84_0];decide +kernel
- ·erw [colEq84_1];decide +kernel
- ·erw [colEq84_2];decide +kernel
+ ·erw[colEq84_0];decide +kernel
+ ·erw[colEq84_1];decide +kernel
+ ·erw[colEq84_2];decide +kernel
 private theorem row84_1:∀ t:Ix,dot 7 (decoder84 (Sum.inr 0)) (labels 0 1 low8 high8 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq84_0];decide +kernel
- ·erw [colEq84_1];decide +kernel
- ·erw [colEq84_2];decide +kernel
+ ·erw[colEq84_0];decide +kernel
+ ·erw[colEq84_1];decide +kernel
+ ·erw[colEq84_2];decide +kernel
 private theorem row84_2:∀ t:Ix,dot 7 (decoder84 (Sum.inr 1)) (labels 0 1 low8 high8 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw [colEq84_0];decide +kernel
- ·erw [colEq84_1];decide +kernel
- ·erw [colEq84_2];decide +kernel
+ ·erw[colEq84_0];decide +kernel
+ ·erw[colEq84_1];decide +kernel
+ ·erw[colEq84_2];decide +kernel
 theorem rank84 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 1024:=by

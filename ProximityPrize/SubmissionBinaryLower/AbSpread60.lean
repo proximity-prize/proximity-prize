@@ -1,0 +1,328 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthTwinEndLoc47
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
+
+
+
+set_option Elab.async false
+section
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+section
+attribute [local irreducible] Ndom
+namespace Twin
+variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F]
+include f
+theorem endContradiction (i:K →+* F) (small:954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3)
+  (nz:f.C0.derivative≠0)
+  (hk:C f.γ*f.H=loc (off S)^2*delta S*f.K0)
+  (kc:f.Δ*f.C0*f.K0=C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative)
+  (wz:f.Δ*f.C0*f.W=C f.γ*D.gj 2*loc (low D)*loc (off S)*f.Z0*f.C0.derivative):
+  False:=by
+ apply f.endDeg nz hk wz small
+ let s:=(((delta S).map i).roots.toFinset ∪ ((loc (off S)).map i).roots.toFinset) ∪ ((loc (Frame.triple49 D)).map i).roots.toFinset
+ have h:=Finset.sum_le_sum (s:=s) (fun x _=> f.endLocal i x nz hk kc)
+ simp only[Finset.sum_add_distrib,←Finset.mul_sum] at h
+ rw[vFull i (delta S) s (Finset.subset_union_left.trans Finset.subset_union_left),
+   vFull i (loc (off S)) s (Finset.subset_union_right.trans Finset.subset_union_left),
+   vFull i (loc (Frame.triple49 D)) s Finset.subset_union_right,Frame.triple_degree49] at h
+ have ms:(∑ x∈s,(if x∈marked47 i D then 1 else 0:ℤ))≤(tags47 D).card:=by
+  rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+  have ss:(s.filter fun x=> x∈marked47 i D) ⊆ marked47 i D:=fun _ hx=> (Finset.mem_filter.mp hx).2
+  have sc:=Finset.card_le_card ss
+  have mc:(marked47 i D).card≤(tags47 D).card:=by
+   unfold marked47
+   exact Finset.card_image_le
+  omega
+ have a:=vSum i f.Z0 s
+ have b:=vSum i f.E s
+ have l:=vSum i (loc (low D)) s
+ have c:=vSum i f.C0.derivative s
+ omega
+end Twin
+end
+section
+open B6407NativeLabelAssembly
+theorem tags_small {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
+  {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
+  (cap: ∀ i,d.D.k i≤3) (charge:B6407LabelAlphabet.charge f<226950):
+  (tags47 d.D).card≤226949:=by
+ have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
+  intro i hi
+  obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
+  have hc:=cap i
+  by_cases h:d.D.k i=2
+  ·refine Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,d.orders ▸ h,?_⟩)
+   exact (d.slopeFibre i).mp ((slope_fibre_zero_iff_of_positive (D:=d.D) i (by omega)
+    (by omega)).mpr ⟨ha,native_middle_root_of_high_site (D:=d.D) i hb⟩)
+  ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw[←d.orders];omega⟩)
+ have:=(Finset.card_le_card sub).trans (Finset.card_union_le _ _)
+ unfold B6407LabelAlphabet.charge at charge
+ omega
+theorem middle_zero_op (D:KerD45Data) (κ:K[X]) (mid:D.gj 1=0)
+  (sh:cost D+2*(D.n0+D.n1)<496601)
+  (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
+  op (D.gj 2) κ (Ndom*D.gj 0)=0:=by
+ by_contra hn
+ let T:=nativeHighSites D
+ have dv (i:I) (hi:i∈T):(X-C (BinaryIRSProfile.domain i))^4 ∣
+   op (D.gj 2) κ (Ndom*D.gj 0):=by
+  have d:2≤ D.k i:=(Finset.mem_filter.mp hi).2
+  have h:=op_local_dvd (D.gj 2) (D.gj 1) (D.gj 0) 1 (C (D.y i)) Ndom κ mh
+   (by simp) (BinaryIRSProfile.domain i) (D.y i) (locator_root i) (by simp)
+   (by simp[mid]) ((pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans (recv47 D i))
+  simpa [mid] using h
+ have low:=sum_ord_le_natDegree_of_dvd T BinaryIRSProfile.domain
+  BinaryIRSProfile.domain.injective _ hn (fun _=> 4) dv
+ simp only[Finset.sum_const,smul_eq_mul,T,nativeHighSites_card] at low
+ have ub:=op_degree (D.gj 2) κ (Ndom*D.gj 0) (cost D) (2097152+(D.gj 0).natDegree)
+  (degABC D).1 kd (by exact natDegree_mul_le.trans (by rw[locator_degree]))
+ have c:=(degABC D).2.2
+ have card:=D.n_sum_eq_N
+ have few:=D.n3_2nt_le
+ norm_num[wY,N] at c card few
+ unfold cost at *
+ norm_num[wY] at *
+ omega
+theorem middle_zero_opSite (S:KerD45Syzygy D) (κ:K[X]) (mid:D.gj 1=0)
+  (sh:cost D+2*(D.n0+D.n1)<496601)
+  (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
+  OpSite S κ=0:=by
+ unfold OpSite
+ rw[mid,zero_mul,zero_add,←mul_assoc,mul_comm (Ndom*D.gj 0),
+  op_mul_flat _ _ _ _ (derivative_square _) (by rw[hasse2_square,derivative_comp_square];simp),
+  middle_zero_op D κ mid sh mh kd,mul_zero]
+theorem op_zero_p0 (S:KerD45Syzygy D) (p0:S.P0=0) (κ:K[X])
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤308200000+1195*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<496601) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3)
+  (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0):
+  OpSite S κ=0:=by
+ by_cases mid:D.gj 1=0
+ ·exact middle_zero_opSite S κ mid plane mh kd
+ obtain ⟨p,q,r,qn,p2,q2,r2⟩:=native_wronskian_square_roots mid plane
+ by_contra h
+ obtain ⟨f⟩:=frame47 S p q r κ p0 p2 q2 r2 sh mh kd h
+ have fn:f.q≠0:=by
+  intro z
+  apply native_middle_wronskian_nonzero mid plane
+  rw[←f.q2,z,zero_pow (by decide)]
+ obtain ⟨a⟩:=f.panel_nonzero mid fn
+ apply a.noPanel (algebraMap K (AlgebraicClosure K))
+ apply small
+ have xs:=f.cap.syz
+ have high:=f.cap.high
+ have raw:=f.cap.raw
+ rw[loc_deg,low_card] at xs raw
+ omega
+end
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+open B6407NativeLabelAssembly
+open B6407GateOrdinary (count)
+attribute [local irreducible] Ndom
+section
+theorem Twin.deriv_zero {S:KerD45Syzygy D} (f:Twin S) (small:954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3):
+  f.C0.derivative=0:=by
+ by_contra nz
+ exact f.endContradiction (algebraMap K (AlgebraicClosure K)) small nz
+  (f.HK nz) (f.KC nz) (f.WZ nz)
+theorem form47 (D:KerD45Data)
+  (sh:1000*cost D+1310*(D.n0+D.n1)≤308200000+1195*D.n3)
+  (plane:cost D+2*(D.n0+D.n1)<496601) (small:2097163+11*D.n3≤7*cost D+8*(D.n0+D.n1)→954*cost D+1272*(D.n0+D.n1)+93*(tags47 D).card≤301900000+1100*D.n3):
+  FourthForm47 D:=by
+ intro S
+ by_cases gate:FourthGate47 S
+ ·exact Or.inl gate
+ obtain ⟨κ,kd,mh⟩:=locator_operator_coefficient
+ have pass:OpSite S κ=0→FourthGate47 S:=fun h=> ⟨κ,kd,mh,h⟩
+ by_cases p0:S.P0=0
+ ·exact Or.inl (pass (op_zero_p0 S p0 κ sh plane small mh kd))
+ by_cases mid:D.gj 1=0
+ ·exact Or.inl (pass (middle_zero_opSite S κ mid plane mh kd))
+ obtain ⟨p,q,r,qn,p2,q2,r2⟩:=native_wronskian_square_roots mid plane
+ by_cases hn:OpSite S κ=0
+ ·exact Or.inl (pass hn)
+ obtain ⟨f⟩:=twin47 S p q r κ p0 p2 q2 r2 mid qn sh mh kd hn
+ refine Or.inr ⟨p0,?_,mid,gate⟩
+ intro sq
+ unfold FourthSquare47 at sq
+ have coeff:C (Ndom.coeff 1)=C f.μ:=locator_structure.1.symm.trans f.md
+ rw[coeff,←f.q2] at sq
+ have eq:(f.q*loc (low D))^2=C f.μ*D.gj 2*f.m:=by
+  apply mul_left_cancel₀ ndomN
+  linear_combination -(loc (low D))^2*sq+C f.μ*D.gj 2*f.mm
+ have kill:Ndom*f.g^2=0:=by linear_combination eq-f.qq
+ exact mul_ne_zero ndomN (pow_ne_zero _ f.gn) kill
+open B6407H16Total (exceptionalCount)
+open B6407MixedTotal (regular)
+theorem tags_tight48 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
+  {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
+  (cap: ∀ i,d.D.k i≤3):
+  (tags47 d.D).card≤ exceptionalCount f+count f.k 3:=by
+ have sub:tags47 d.D ⊆ B6407LabelAlphabet.exceptions f ∪ B6407LabelAlphabet.forced f:=by
+  intro i hi
+  obtain ⟨hb,ha⟩:=(Finset.mem_filter.mp hi).2
+  have hc:=cap i
+  by_cases h:d.D.k i=2
+  ·refine Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,d.orders ▸ h,?_⟩)
+   exact (d.slopeFibre i).mp ((slope_fibre_zero_iff_of_positive (D:=d.D) i (by omega)
+    (by omega)).mpr ⟨ha,native_middle_root_of_high_site (D:=d.D) i hb⟩)
+  ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by rw[←d.orders];omega⟩)
+ have:=(Finset.card_le_card sub).trans (Finset.card_union_le _ _)
+ let B:=Finset.univ.filter (fun i:I=> f.k i=2)
+ have eq:=Finset.card_filter_add_card_filter_not (s:=B) (B6407LabelFibre.exceptional f)
+ have e:B.filter (B6407LabelFibre.exceptional f)=B6407LabelAlphabet.exceptions f:=by
+  unfold B B6407LabelAlphabet.exceptions
+  rw[Finset.filter_filter]
+ have r:B.filter (fun i=> ¬ B6407LabelFibre.exceptional f i)=regular f:=by
+  unfold B regular
+  rw[Finset.filter_filter]
+ rw[e,r] at eq
+ have he:exceptionalCount f=B.card-(regular f).card:=rfl
+ change (tags47 d.D).card≤(B6407LabelAlphabet.exceptions f).card+count f.k 3 at this
+ omega
+theorem native47 {u₀ u₁:I→ K} {q:ℕ} {f:B6402HardFactor.Model u₀ u₁ q}
+  (charge:B6407LabelAlphabet.charge f<226950)
+  (short:1000*(f.WF-5242874)+1310*(2*count f.k 0+count f.k 1)≤308200000+1195*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤496600)
+  (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
+   954*(f.WF-5242874)+1272*(count f.k 0+count f.k 1)+93*(exceptionalCount f+count f.k 3)≤301900000+1100*count f.k 3)
+  {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
+  (cap: ∀ i,d.D.k i≤3):FourthForm47 d.D:=by
+ have hc: ∀i,f.k i≤3:=fun i=> d.orders ▸ cap i
+ have hs:=B6407GateOrdinary.same_counts d hc
+ refine form47 _ ?_ ?_ ?_
+ ·rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
+  norm_num[wY];omega
+ ·rw[cost,d.weight,hs.1,hs.2.1]
+  norm_num[wY];omega
+ ·intro j
+  have tg:=tags_tight48 d cap
+  rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2] at j
+  norm_num[wY] at j
+  specialize save (by omega)
+  rw[cost,d.weight,hs.1,hs.2.1,hs.2.2.2]
+  norm_num[wY];omega
+end
+namespace Twin
+variable {S:KerD45Syzygy D}
+theorem shift60 (f:Twin S) (y:K):
+  op (D.gj 2) f.κ (Ndom*(D.gj 1*(S.R+delta S*C y)^2+
+   (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2)) =
+    loc (highPlaneSites S)^4*f.E:=by
+ obtain ⟨Δ,hd⟩:=(derivative_eq_zero_iff_sq _).mp
+  (show (delta S).derivative=0 from derivative_comp_square _)
+ have dd:Δ^2=delta S:=hd.symm
+ rw[←f.oe]
+ unfold OpSite
+ change _=op _ _ (Ndom*(D.gj 1*S.R^2+D.gj 0*(delta S)^2))
+ rw[show Ndom*(D.gj 1*(S.R+delta S*C y)^2+
+     (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2) =
+    Ndom*(D.gj 1*S.R^2+D.gj 0*(delta S)^2)+(Δ*C y)^4*(D.gj 2*Ndom) by
+      rw[add_pow_char _ _ 2,←dd]
+      linear_combination Ndom*D.gj 1*(C y)^2*Δ^4*CharTwo.two_eq_zero (R:=K[X]),
+   op_add,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
+   op_aM _ _ _ f.mh,mul_zero,add_zero]
+variable {F:Type*} [Field F] [CharP F 2] (f:Twin S) (i:K →+* F) (x:F)
+theorem valuation60:
+ v4 i x (D.gj 2)-v4 i x (D.gj 2)%2≤v4 i x f.E:=by
+ have n:=vnode i x
+ have hs:=vsplit i x S
+ have nl:=vnn i x (loc (low D))
+ have no:=vnn i x (loc (off S))
+ have nn:=vnn i x f.E
+ suffices b:2*v4 i x (D.gj 2)-2≤v4 i x f.E by omega
+ by_cases high:0<v4 i x (loc (highPlaneSites S))
+ ·obtain ⟨j,hj,hx⟩:=vloc i x high
+  obtain ⟨mem,jk⟩:=Finset.mem_filter.mp hj
+  have val:=in_plane_value S mem
+  have rr:At4 i x (S.R+delta S*C (D.y j)) 1:=by
+   intro nz
+   have pos:0<v4 i x (S.R+delta S*C (D.y j)):=by
+    apply (vroot i x nz).mpr
+    rw[hx,veval,eval_add,eval_mul,eval_C,val]
+    simp[delta,CharTwo.add_self_eq_zero]
+   omega
+  let ℓ:=X-C (BinaryIRSProfile.domain j)
+  have ln:ℓ≠0:=X_sub_C_ne_zero _
+  have lt:0<v4 i x ℓ:=by
+   apply (vroot i x ln).mpr
+   rw[hx,veval];simp[ℓ]
+  have div (n:ℕ) (g:K[X]) (d:ℓ^n∣g):At4 i x g (n:ℤ):=by
+   intro gn
+   have h:=vdvd i x gn d
+   rw[vpow i x ln] at h
+   exact (le_mul_of_one_le_right (Int.natCast_nonneg n) lt).trans h
+  have aa:=div 3 _ ((pow_dvd_pow _ (by omega:3≤2*D.k j-1)).trans (recv47 D j))
+  have bb:=div 1 _ ((pow_dvd_pow _ (by omega:1≤2*D.k j-3)).trans
+    (B6407HighThreeProfile.native_middle_contact (D:=D) j))
+  let J:=Ndom*(D.gj 1*(S.R+delta S*C (D.y j))^2+
+   (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0)*(delta S)^2)
+  have he:op (D.gj 2) f.κ J=loc (highPlaneSites S)^4*f.E:=f.shift60 (D.y j)
+  have hn:op (D.gj 2) f.κ J≠0:=by rw[he];exact mul_ne_zero (pow_ne_zero _ (loc_nonzero _)) f.en
+  have jn:J≠0:=by intro z;simp[z,op] at hn
+  have jv:At4 i x J 4:=by
+   have a1:=bb.mul (rr.pow 2)
+   have b1:=aa.mul ((a40 i x (delta S)).pow 2)
+   norm_num at a1 b1
+   exact ((a4 i x Ndom).mul (a1.add b1)).weaken (by omega)
+  have j4:=jv jn
+  have ov:=vop i x (D.gj 2) f.κ J hn
+  rw[he,vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at ov
+  norm_num at ov
+  omega
+ have nz:=mul_ne_zero (pow_ne_zero 4 (loc_nonzero (highPlaneSites S))) f.en
+ have hd:OpSite S f.κ≠0:=f.oe ▸ nz
+ let J:=Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)
+ have ho:2*v4 i x (D.gj 2)-2+v4 i x J≤v4 i x (OpSite S f.κ):=vop i x (D.gj 2) f.κ J hd
+ have:=vnn i x J
+ rw[f.oe,vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at ho
+ norm_num at ho
+ omega
+include f in
+theorem even60:
+ (cost D:ℤ)-(denominator (D.gj 2)).natDegree+2097166+8*(D.n3:ℤ)≤
+  7*cost D+8*((D.n0:ℤ)+D.n1):=by
+ let j:=algebraMap K (AlgebraicClosure K)
+ let M:=((D.gj 2).map j).roots.toFinset
+ have odd:=reduced_leading_degree_eq_odd_sum j (D.gj 2) D.g2_ne_zero M Finset.Subset.rfl
+ have val:(∑x∈M,v4 j x (D.gj 2)%2)=((denominator (D.gj 2)).natDegree:ℤ):=by
+  rw[odd,Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  unfold v4 mult
+  omega
+ have h:=(Finset.sum_le_sum (s:=M) (fun x _=>f.valuation60 j x)).trans (vSum j f.E M)
+ rw[Finset.sum_sub_distrib,val,vFull j _ M Finset.Subset.rfl] at h
+ have bd:=(degABC D).1
+ have b:=f.slack
+ have d:=f.cap.syz
+ have card:(loc (low D)).natDegree=D.n0+D.n1:=by rw[loc_deg,low_card]
+ omega

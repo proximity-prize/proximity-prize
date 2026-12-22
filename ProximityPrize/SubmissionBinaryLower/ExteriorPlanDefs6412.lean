@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridDebt6407
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Rat.Cast.Order
+
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

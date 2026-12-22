@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
+
 set_option Elab.async false
+section
 section
 set_option maxHeartbeats 920000
 set_option maxRecDepth 6800
@@ -282,14 +284,6 @@ local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d 
 section
 variable {r s D u:ℤ}
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end
-section
-set_option maxHeartbeats 6000000
-set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
-local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 section
 variable {r s D u:ℤ}
 theorem heavy46RB (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
@@ -370,7 +364,7 @@ theorem row46RB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-   rw [c] at sharp
+   rw[c] at sharp
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -566,7 +560,7 @@ private theorem tiltB_middle46 {D u t:ℤ}
   clear * - flat xe go
   omega
  have pe:(m-y+i+a)%2=(D+y+i+a)%2:=by clear * - flat xe; omega
- rw [pe] at bad
+ rw[pe] at bad
  refine tiltB_midCore46 (z:=z) (t:=s) (ξ:=ξ) (u:=u) ha dd (by clear * - tt xe; omega) ul hi hy bs boost ?_ ?_ ?_ ?_
  ·clear * - hm mz; omega
  ·have dg:d+1≤ m-g:=by clear * - he hy; omega
@@ -656,7 +650,7 @@ private theorem tiltB_shallow46
  ·clear * - de fee; omega
  ·intro b1 a1 x0
   have k2:k= -2:=by clear * - kx bs hi b1 a1 x0; omega
-  rw [← Rr]; exact one b1 a1 k2
+  rw[← Rr]; exact one b1 a1 k2
  ·clear * - ft kD Tu kx; omega
  ·by_cases pos:0< Z
   ·rcases le_max_iff.mp (cap pos) with lef|rig
@@ -665,7 +659,7 @@ private theorem tiltB_shallow46
    ·right; right
     clear * - rel rig lh de Tu gq g0 mm sh; omega
   ·left; clear * - pos rel lh de; omega
- ·rw [pe] at bad
+ ·rw[pe] at bad
   clear * - bad kx Tu lh Rr de
   omega
 theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -738,13 +732,13 @@ theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     omega
    ·left
     have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-    rw [c] at sharp
+    rw[c] at sharp
     omega
   obtain ⟨u,Tu⟩:∃u:ℤ,T=u-m-i:=⟨T+m+i,by clear * - T m i; omega⟩
   have m1:1≤ m:=by clear * - heavy hu; omega
   have he:4*d+2*y+4*g<3*m:=by clear * - heavy th; omega
   have pc:0≤ u∨2*m+i-a-1≤4*u:=by clear * - ft Tu; omega
-  have ev:(m+D-2*i+2*a)%4=0:=by rw [← kD]; exact even
+  have ev:(m+D-2*i+2*a)%4=0:=by rw[← kD]; exact even
   have fl:(m+2*g+2*d+y+i-a-2*u)%8=0:=by
    clear * - flat Tu pol th; omega
   apply tiltB_heavy46 ha fee hi hy bs bt cut m1 g0 hz go D0 he pc ev fl nd
@@ -769,7 +763,6 @@ theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end
-section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
@@ -810,7 +803,7 @@ theorem rowEven (p:Rows) (bs:0≤ b∧b≤ i)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a)+1)/2=0:=by clear * - pos; omega
-   rw [c] at lead
+   rw[c] at lead
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -853,7 +846,7 @@ theorem rowEven (p:Rows) (bs:0≤ b∧b≤ i)
     clear * - hg heavy kk hθ ho fee ha hi hy g0 even hm pos ni kd
     grind (splits:=25) -ring
   ·clear * - cc hm kk fac hh fee ha hy hi even ho
-   have bound:2*Z ≤ m+2*d+y - h+i:=by omega
+   have bound:2*Z ≤ m+2*d+y-h+i:=by omega
    have low:0≤6*k+13*i+y-a%2:=by
     by_cases h:k+2*i=0<;>omega
    omega
@@ -962,7 +955,6 @@ theorem noDebt40 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  clear * - hg zm km zk dv
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-end
 section
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6800
@@ -1003,7 +995,7 @@ theorem tiltplus45 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
   intro ii; exact node (by clear * - ii hi; omega)
  have pz:0< Z → Z ≤ max (-(zd+R)) (-(g+T)):=by intro z; have h:=(p.second_companion z).1; rwa [gg] at h
  rcases fake with heavy|shallow
- ·rw [max_eq_right heavy.le] at hl
+ ·rw[max_eq_right heavy.le] at hl
   have sim:7*(k+2*i-m)+4*(2*m-θ+2*i-l)+(2*θ-m)+4*(a-a%2)+4*zd+8*H+12*(T+k+3*i)<8 :=
    by clear * - lv bad xe ye; omega
   have hn0:H=0∧T= -k-3*i∧a≤1∧zd≤1:=by
@@ -1026,7 +1018,7 @@ theorem tiltplus45 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
      omega
     ·left
      have b:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-     rw [b] at sharp
+     rw[b] at sharp
      omega
    have ff:(3*o+6*zd-(2*θ-m)+i-a)%8=0:=by
     clear * - flat hpol hn0 lim hθ go; omega
@@ -1049,7 +1041,7 @@ theorem tiltplus45 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
    have ix:i=0∧k=2∧l=1∧a=1:=by
     clear * - fixed fixg node' hi even lim hn0 ha
     obtain ⟨eq,_,_⟩:=fixg
-    rw [eq] at node'
+    rw[eq] at node'
     simp at node'
     omega
    have P:=pz (by clear * - ix rel fixg; omega)
@@ -1169,7 +1161,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
-   rw [c] at sharp
+   rw[c] at sharp
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -1221,7 +1213,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have ar:a≤17:=by clear * - pp ro h4 bad km hi ha fee hy bs hn; omega
   have eq:k= -2∧H=0:=by clear * - it hi hn hc km; omega
   obtain ⟨eqk,eqH⟩:=eq
-  rw [eqk,eqH] at angle
+  rw[eqk,eqH] at angle
   by_cases bb:b=0<;>omega
  rcases cc with aa|mm|bb
  ·exact slim (by clear * - aa hm;omega)
@@ -1249,9 +1241,9 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     clear * - gap cd hm low ha fee hy base0 bs hi dd upper hn
     by_cases it:i=0<;>by_cases ab:a=0<;>omega
    obtain ⟨ku,zz⟩:=cap
-   rw [zz] at rt
+   rw[zz] at rt
    have tx:T= -m-i:=by clear * - tl rt;omega
-   rw [tx] at flat
+   rw[tx] at flat
    have m4:(3*(m-4*g)+4*H-4*d-2*y)%8=0:=by
     clear * - angle pol ho hθ ku; omega
    have m2:(m-4*g-2*i+2*a)%4=0:=by clear * - ku even; omega
@@ -1279,7 +1271,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    obtain ⟨ku,zz,gz,ac⟩:=bound
    have tx:T= -m-i:=by clear * - tl rt gz zz; omega
    have hyi:y+i≤1:=by clear * - h4 mm zz hi;omega
-   rw [tx] at flat
+   rw[tx] at flat
    have pay:3*a-2*(a%2)-4*b+R+H<2*y:=by
     clear * - heavy hθ ho gz bill ku zz; omega
    have bt:a=0 → b≤0:=by clear * - base0 ku; omega

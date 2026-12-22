@@ -20,9 +20,29 @@ import ProximityPrize.SubmissionBinaryLower.Local48R
 import ProximityPrize.SubmissionBinaryLower.Local47R
 import ProximityPrize.SubmissionBinaryLower.Local47T
 import ProximityPrize.SubmissionBinaryLower.Local47P
-import ProximityPrize.SubmissionBinaryLower.Local47E1
-import ProximityPrize.SubmissionBinaryLower.Local47E2
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossZero41
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxHeartbeats 2500000
@@ -335,8 +355,6 @@ def bonus43 (flag:Bool) (t:Route) (k l pole₀ a d z i b zd v H rho T:ℤ):ℤ :
  | .tilt41 => if flag then 4*k-2*l+a-z+14*i+zd+2*v else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
  | .even => if flag then 3*k-4*pole₀+2*a+2*d-4*z+12*i else 6*k-3*pole₀+2*a+d+22*i-4*b+5*v
  | _ => 0
-/-- Extra bounds on the normalized companion. Only the quotient route
-needs the second valuation. -/
 def extra53 (rootTest:Bool) (route:Route) (k l s a d o oddBit i b t R H v V:ℤ):ℤ:=
  match route with
  | .fourth => 8*k-l-4*s+4*a+4*d-3*o-2*oddBit+26*i-8*b+2*t+2*R+2*v
@@ -436,7 +454,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     ·clear * - bo hw hq gg ho yy; omega
     ·clear * - hy; omega
     ·clear * - ha hh hf ho hy hi yy; omega
-    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only [hg,ite_true,ite_false] at nod<;>omega
+    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
     ·clear * - even kd hi hm; omega
     ·clear * - even kd hi hm; omega
     ·clear * - pc yy; omega
@@ -507,7 +525,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
     ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
     ·have c:=row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-     linarith only [c]
+     linarith only[c]
     ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
     ·clear * - de flat; omega
     ·clear * - hp hm hh; omega
@@ -660,7 +678,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    ·clear * - even kd hi hm; omega
   ·have c:=row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
    change 0≤9*k-12*pole₀+2*a+4*d-2*(a%2)+30*i+2*H
-   linarith only [c]
+   linarith only[c]
  | eighth52 =>
   obtain ⟨we0,_,flat,deep,go,angle,til⟩:=pt
   have even:(k+2*a)%4=0:=by clear * - we we0; omega
@@ -749,7 +767,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    ·clear * - bo hw hq gg ho yy; omega
    ·clear * - hi bs; omega
    ·clear * - even kd hm; omega
-   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only [hg,ite_true,ite_false] at nod<;>omega
+   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
    ·clear * - even kd hi hm; omega
    ·clear * - po hw; omega
    ·clear * - par; omega
@@ -802,7 +820,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    ·clear * - hi bs; omega
    ·clear * - ha hh hf ho hy hi yy; omega
    ·clear * - hz; omega
-   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only [hg,ite_true,ite_false] at nod<;>omega
+   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
    ·clear * - po hw; omega
    ·clear * - de go; omega
    ·clear * - de even; omega
@@ -1039,7 +1057,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤8*k-l-4*pole₀+4*a+4*d-3*o-2*(a%2)+26*i-8*b+2*zd+2*R+2*v
   suffices cur:0≤8*k-l-4*pole₀+4*a+4*d-3*o-2*(a%2)+26*i-8*b+2*zd+2*R+2*vn by clear * - cur vb;omega
   apply companionFrame53_0 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
@@ -1238,7 +1256,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤22*k-9*l-10*pole₀+9*a+14*d-12*o+69*i-30*b+zd+4*R+4*H
   apply companionFrame53_1 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
   ·clear * - bs; omega
@@ -1341,7 +1359,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤13*k-20*pole₀+6*a+12*d-4*(a%2)+52*i-8*b+16*zd+8*v
   suffices cur:0≤13*k-20*pole₀+6*a+12*d-4*(a%2)+52*i-8*b+16*zd+8*vn by clear * - cur vb;omega
   apply companionFrame53_2 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
@@ -1509,7 +1527,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤27*k-l-6*pole₀+9*a+6*d-3*o-5*(a%2)+86*i+28*v
   suffices cur:0≤27*k-l-6*pole₀+9*a+6*d-3*o-5*(a%2)+86*i+28*vn by clear * - cur vb;omega
   apply companionFrame53_4 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
@@ -1713,7 +1731,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤6*k+2*a-(a%2)+20*i-b+3*H+4*v
   suffices cur:0≤6*k+2*a-(a%2)+20*i-b+3*H+4*vn by clear * - cur vb;omega
   apply companionFrame53_5 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀)
@@ -1780,7 +1798,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
    have u1:=ar.2
    have u2:=br.1
    have u3:=br.2
-   simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+   simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
    change 0≤41*k-8*l-39*pole₀+8*a+19*d-5*o+6*(a%2)+137*i-14*b+6*zd+3*v
    suffices cur:0≤41*k-8*l-39*pole₀+8*a+19*d-5*o+6*(a%2)+137*i-14*b+6*zd+3*vn by clear * - cur vb;omega
    apply companionFrame53_6 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
@@ -1874,7 +1892,7 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
    have u1:=ar.2
    have u2:=br.1
    have u3:=br.2
-   simp only [score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+   simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
    change 0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*zd+v+ww
    suffices cur:0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*zd+vn+wn by clear * - cur vb wb;omega
    apply companionFrame53_16 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (V:=wn)
@@ -1947,12 +1965,12 @@ noncomputable def exCredit37 (D:KerD45Data) (x:L):ℤ :=
 theorem exSum37 (D:KerD45Data) (s:Finset L) :
   (∑ x∈s,exCredit37 D x)≤(B6407H16Total.nativeExceptional D:ℤ):=by
  unfold exCredit37
- rw [←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+ rw[←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
  have sub:s.filter (·∈exSites37 D) ⊆ exSites37 D:=fun _ h => (Finset.mem_filter.mp h).2
  have n:=Finset.card_le_card sub
  have sz:(exSites37 D).card=B6407H16Total.nativeExceptional D:=by
   unfold exSites37 B6407H16Total.nativeExceptional
-  rw [Finset.card_map,nativeExceptionalTwoSites_fibre]
+  rw[Finset.card_map,nativeExceptionalTwoSites_fibre]
  exact Int.ofNat_le.mpr (le_trans n (le_of_eq sz))
 private theorem highRoot37 {D:KerD45Data} (cap:∀ i,D.k i≤3) (x:L)
   (me:ord x (ext (planeMap Ndom))=1) (ix:squarePolarAllowance D x=0)
@@ -1967,23 +1985,23 @@ private theorem highRoot37 {D:KerD45Data} (cap:∀ i,D.k i≤3) (x:L)
   by_contra! h
   have e:x∈squarePolarLowNodes D :=
    Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,hj.symm⟩
-  rw [squarePolarAllowance,if_pos e] at ix
+  rw[squarePolarAllowance,if_pos e] at ix
   exact one_ne_zero ix
  have nz:0≤exCredit37 D x:=by unfold exCredit37; split<;>decide
- rw [alphaThreeCredit_at D j x hj]
+ rw[alphaThreeCredit_at D j x hj]
  by_cases three:D.k j=3
- ·rw [if_pos three]; omega
+ ·rw[if_pos three]; omega
  have two:D.k j=2:=by have:=cap j; omega
- rw [hj,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at lead
+ rw[hj,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at lead
  have root:(D.gj 2).eval (BinaryIRSProfile.domain j)=0 :=
   (rootMultiplicity_pos D.g2_ne_zero).mp (by exact_mod_cast lead)
  have ex:x∈exSites37 D:=Finset.mem_map.mpr
   ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,root⟩,hj.symm⟩
- rw [exCredit37,if_pos ex,if_neg three]
+ rw[exCredit37,if_pos ex,if_neg three]
  decide
 private theorem reduced54 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
   (h:IsCoprime p q):ord x (ext (planeMap p))=0∨ord x (ext (planeMap q))=0:=by
- rw [extended_polynomial_order,extended_polynomial_order]
+ rw[extended_polynomial_order,extended_polynomial_order]
  by_contra! bad
  have pm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr pn
  have qm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr qn
@@ -1991,7 +2009,7 @@ private theorem reduced54 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
  have qr:(q.map jK).eval x=0:=(rootMultiplicity_pos qm).mp (by omega)
  obtain ⟨u,v,e⟩:=h
  have eq:=congrArg (fun z:K[X] => (z.map jK).eval x) e
- simp only [Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
+ simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
   eval_mul,eval_one,pr,qr,mul_zero,add_zero] at eq
  exact zero_ne_one eq
 theorem site {D:KerD45Data} {s:KerD45Syzygy D}
@@ -2003,7 +2021,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<482481)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<496601)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :
@@ -2031,13 +2049,13 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   Rn Tn Φn norm width cap primitive x
  have phin:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
  have ueq:=congrArg ext (A.shifted_eq r p2 q2 r2 norm)
- rw [map_mul,map_pow] at ueq
+ rw[map_mul,map_pow] at ueq
  have uord:=congrArg (ord x) ueq
- rw [ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 phin),ord_pow x phin] at uord
+ rw[ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 phin),ord_pow x phin] at uord
  have bs:=one_allowance6430 D x
  have fact:=data.second_factor
  have src:=data.second_source
- have g0:0≤ord x (ext (planeMap A.G)):=by rw [extended_polynomial_order]; positivity
+ have g0:0≤ord x (ext (planeMap A.G)):=by rw[extended_polynomial_order]; positivity
  have par:(-ord x (ext (nativeShiftedQuotient s q r)))%2 =
    ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
   clear * - fact src uord
@@ -2048,16 +2066,16 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   have Wn:ext (planeMap (A.cross B))≠0:=by
    intro z
    have aux:=congrArg ext cross
-   simp only [map_mul,map_pow,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at aux
+   simp only[map_mul,map_pow,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at aux
    exact (_root_.map_ne_zero ext).mpr Pn aux
   have order:ord x (ext A.P)=ord x (ext B.next)+2*ord x (ext (planeMap (A.cross B))):=by
    have h:=congrArg ext cross
-   simp only [map_mul,map_pow] at h
-   rw [h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
+   simp only[map_mul,map_pow] at h
+   rw[h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
    rfl
-  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw [extended_polynomial_order]; positivity
+  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw[extended_polynomial_order]; positivity
   have g1:0≤ord x (ext (planeMap (A.secondG B))):=by
-   rw [extended_polynomial_order]; positivity
+   rw[extended_polynomial_order]; positivity
   exact rowNonzero data bs g0 g1 node par (le_max_left _ _) (fun b z=>boost b (.inl z)) _ _ pos order (pay Pn)
  ·intro Pzero
   obtain ⟨u,un,_,_,Gprop,Yprop,phiProp⟩:=A.cross_zero_proportional B Pzero
@@ -2066,14 +2084,14 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   have Gn:ext (planeMap A.G)≠0:=(_root_.map_ne_zero ext).mpr (nz _
    (fun z => qn ((IsFractionRing.injective K[X] E) (by
     have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
-    rw [h,z,map_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero]))))
+    rw[h,z,map_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero]))))
   have Yn:ext (planeMap A.Y)≠0:=(_root_.map_ne_zero ext).mpr (nz _ (alphaY_separable A.layer.coprime).ne_zero)
   have gEq:ord x (ext (planeMap A.G))=ord x (ext (planeMap (A.secondG B))):=by
-   rw [Gprop,map_mul,map_mul,ord_mul x uN Gn,u0,zero_add]
+   rw[Gprop,map_mul,map_mul,ord_mul x uN Gn,u0,zero_add]
   have yEq:ord x (ext (planeMap A.Y))=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
-   rw [Yprop,map_mul,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ uN) Yn,ord_pow x uN,u0,mul_zero,zero_add]
+   rw[Yprop,map_mul,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ uN) Yn,ord_pow x uN,u0,mul_zero,zero_add]
   have phiEq:ord x (ext (A.secondPhi B))=ord x (ext A.phi):=by
-   rw [phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
+   rw[phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
   have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
     2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next):=by clear * - uord phiEq; omega
   have h0:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit; split<;>decide
@@ -2091,25 +2109,25 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   have rn:=(_root_.map_ne_zero ext).mpr Rn
   have qn':=(_root_.map_ne_zero ext).mpr (nz _ qn)
   have eq:=congrArg ext (native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm)
-  simp only [map_add,map_mul,map_pow] at eq
+  simp only[map_add,map_mul,map_pow] at eq
   have h:=(ord_triangle_of_add x kn
    (mul_ne_zero (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn))
    (mul_ne_zero qn' un) eq.symm).2.2
-  rw [ord_mul x qn' un,ord_mul x (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn),
+  rw[ord_mul x qn' un,ord_mul x (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn),
    ord_mul x zn (pow_ne_zero 2 an),ord_pow x an,ord_pow x rn,extended_constant_order] at h
   have gn:ext (planeMap (A.secondG B))≠0:=by
-   rw [Gprop,map_mul,map_mul]
+   rw[Gprop,map_mul,map_mul]
    exact mul_ne_zero uN Gn
   have denN:=(_root_.map_ne_zero ext).mpr (nz _ B.den_ne)
   have tn:=(_root_.map_ne_zero ext).mpr Tn
   have combN:=(_root_.map_ne_zero ext).mpr Φn
-  have red:=reduced54 x (A.secondG B) B.den (fun hz=>gn (by rw [hz,map_zero,map_zero])) B.den_ne (A.second_G_reduced B)
+  have red:=reduced54 x (A.secondG B) B.den (fun hz=>gn (by rw[hz,map_zero,map_zero])) B.den_ne (A.second_G_reduced B)
   have mix:=ord_triangle_of_add x (mul_ne_zero denN rn) (mul_ne_zero gn tn) combN
    (show ext (planeMap B.den)*ext R+ext (planeMap (A.secondG B))*ext T=ext (A.secondPhi B) by
      unfold NativeAlphaData.secondPhi
-     rw [map_add,map_mul,map_mul])
-  rw [ord_mul x denN rn,ord_mul x gn tn,←gEq,phiEq] at mix
-  rw [←gEq] at red
+     rw[map_add,map_mul,map_mul])
+  rw[ord_mul x denN rn,ord_mul x gn tn,←gEq,phiEq] at mix
+  rw[←gEq] at red
   have comb:=combine53 data bs g0 gEq yEq node rel (par.trans yEq.symm) (le_max_left _ _) boost
    (by
     intro i0 m0 a3 h1 z1
@@ -2129,7 +2147,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
     ·rename_i low
      obtain ⟨j,hj,hx⟩:=Finset.mem_map.mp low
      have l:=(Finset.mem_filter.mp hj).2
-     rw [alphaThreeCredit_at D j x hx.symm,if_neg (by omega)]
+     rw[alphaThreeCredit_at D j x hx.symm,if_neg (by omega)]
      decide
     ·unfold alphaThreeCredit; split<;>decide)
    (by
@@ -2142,4 +2160,4 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
    (by clear * - mix uord; omega)
   refine ⟨comb.1,comb.2.1, ?_⟩
   intro flag t v J W je we pt
-  exact comb.2.2 flag t v J W je (by rw [sub_add_cancel]; exact we) pt
+  exact comb.2.2 flag t v J W je (by rw[sub_add_cancel]; exact we) pt

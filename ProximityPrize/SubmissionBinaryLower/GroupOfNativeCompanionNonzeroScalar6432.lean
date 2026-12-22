@@ -79,7 +79,7 @@ theorem cutProduct37 (p:Rows) (bs:0  ≤  b∧b  ≤  i)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a)+1)/2=0:=by clear * - pos; omega
-   rw [c] at lead
+   rw[c] at lead
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a  ≤  4*d+3*y+i:=by clear * - fac hh; omega
@@ -104,7 +104,7 @@ theorem cutProduct37 (p:Rows) (bs:0  ≤  b∧b  ≤  i)
    omega
   by_cases mp:m=0
   ·have eq:π₀=a+3*i:=by clear * - hp ha hh mp hi he; omega
-   rw [eq] at ft lower
+   rw[eq] at ft lower
    have weak' : -130*Z+36*a+52*d-18*(a%2)+138*i+13*R+13*T  ≤  12:=by
     clear * - weak kk bs mp
     omega
@@ -232,7 +232,7 @@ theorem cutProduct37 (p:Rows) (bs:0  ≤  b∧b  ≤  i)
     omega
    clear * - small lo q extra hi ha bs kd
    by_cases aa:a=0<;>by_cases it:i=0<;>omega
- linarith only [P]
+ linarith only[P]
 end
 section
 set_option maxHeartbeats 2500000
@@ -273,7 +273,7 @@ theorem shortBound41 (p:Rows) (bs:0≤ b∧b≤ i)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a)+1)/2=0:=by clear * - pos; omega
-   rw [c] at lead
+   rw[c] at lead
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -295,7 +295,7 @@ theorem shortBound41 (p:Rows) (bs:0≤ b∧b≤ i)
   clear * - gd g0 hz
   omega
  rcases cc with eq|eq|eq
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee hm kk bs weak
   omega
  ·have he:i≤ e∧e≤1:=by have:=p.site; omega
@@ -347,7 +347,7 @@ theorem shortBound41 (p:Rows) (bs:0≤ b∧b≤ i)
      omega
   ·clear * - pos hm hi ha kk bs weak dd
    omega
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee fac kk ke bs weak
   omega
 theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
@@ -385,7 +385,7 @@ theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a)+1)/2=0:=by clear * - pos; omega
-   rw [c] at lead
+   rw[c] at lead
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
@@ -407,7 +407,7 @@ theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
   clear * - gd g0 hz
   omega
  rcases cc with eq|eq|eq
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee hm kk bs weak ho ke boost
   omega
  ·have he:i≤ e∧e≤1:=by have:=p.site; omega
@@ -439,7 +439,7 @@ theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
       omega
      ·omega
     suffices bound:0≤6*k-8*Z+a+4*d+y+19*i by
-     linarith only [sharp,bound,ho]
+     linarith only[sharp,bound,ho]
     by_cases heavy:θ-m<(m+1)/2
     ·obtain ⟨pp,f⟩:=hard heavy
      clear * - pp f ke ho fee hθ ha hi hy kk zy
@@ -457,7 +457,7 @@ theorem rowQuotient (p:Rows) (bs:0≤ b∧b≤ i)
      by_cases i0:i=0<;>omega
   ·clear * - pos hm hi ha kk bs weak dd ho hy boost ke fee
    omega
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm
   omega
 set_option maxHeartbeats 6500000 in
@@ -496,7 +496,7 @@ theorem cutQuotient37 (p:Rows) (bs:0≤b∧b ≤ i)
    omega
   ·left
    have c:(max 0 (θ-(m+1)/2-a)+1)/2=0:=by clear * - pos; omega
-   rw [c] at lead
+   rw[c] at lead
    omega
  have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
  have fee:a  ≤  4*d+3*y+i:=by clear * - fac hh; omega
@@ -518,7 +518,7 @@ theorem cutQuotient37 (p:Rows) (bs:0≤b∧b ≤ i)
   clear * - gd g0 hz
   omega
  rcases cc with eq|eq|eq
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee hm kk bs weak ho ke boost rel tiny fac
   by_cases ix:i=0<;>by_cases yy:y=0<;>omega
  ·have he:i≤e∧e≤1:=by have:=p.site; omega
@@ -550,7 +550,7 @@ theorem cutQuotient37 (p:Rows) (bs:0≤b∧b ≤ i)
       omega
      ·omega
     suffices bound:0≤6*k-8*Z+a+4*d+y+19*i by
-     linarith only [sharp,bound,ho,rel,bs.1,bs.2]
+     linarith only[sharp,bound,ho,rel,bs.1,bs.2]
     by_cases heavy:θ-m<(m+1)/2
     ·obtain ⟨pp,f⟩:=hard heavy
      clear * - pp f ke ho fee hθ ha hi hy kk zy
@@ -568,7 +568,7 @@ theorem cutQuotient37 (p:Rows) (bs:0≤b∧b ≤ i)
      by_cases i0:i=0<;>omega
   ·clear * - pos hm hi ha kk bs weak dd ho hy boost ke fee rel
    omega
- ·rw [eq] at lower
+ ·rw[eq] at lower
   clear * - lower hi hy ha fee fac kk ke bs weak ho boost hm rel
   omega
 end
