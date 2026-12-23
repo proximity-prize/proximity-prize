@@ -39,7 +39,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -172,7 +172,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -189,10 +189,10 @@ open Koala7014.IsolatedJet22J (lamMode1)
 variable {C : Ideal Poly4} {n : ℕ}
 
 
-structure Valid (D : Bounds) (M : P1.ModelAt 35523 u del) (κ : ℚ) (L : Cap4) : Prop where
+structure Valid (D : Bounds) (M : P1.ModelAt 35541 u del) (κ : ℚ) (L : Cap4) : Prop where
   ch : Chamber4 L
   pos : 1 ≤ L.1
-  eps : 1000 * lamMode1 178846 (131071+M.overhead.toNat) L < 129 * p7000
+  eps : 1000 * lamMode1 178837 (131071+M.overhead.toNat) L < 129 * p7000
   cap : leClass4 (L,0) (D.c 4)
   price : cost M L ≤ κ
 
@@ -268,7 +268,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -366,7 +366,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -464,7 +464,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -557,7 +557,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -651,7 +651,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -674,7 +674,7 @@ variable {c : Cap4} {l : List Poly5} {I : Ideal Poly3Z} {Q : Ideal Poly4}
 
 open Slim (room rows finish combine)
 structure Fit (c L : Cap4) (n : ℕ) : Prop where
-  certify : ∀ {u del} {M : P1.ModelAt 35523 u del} {κ : ℚ} {D : Bounds} {C : Ideal Poly4},
+  certify : ∀ {u del} {M : P1.ModelAt 35541 u del} {κ : ℚ} {D : Bounds} {C : Ideal Poly4},
     Several C → Valid D M κ L → FiniteAt C → Module.finrank RatZ (Poly3Z ⧸ C.map toPoly3Z) ≤ n →
     Slim.Cover c (C.map toPoly3Z) → Eligible D M κ (locus parameter C)
 
@@ -755,7 +755,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -855,7 +855,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 

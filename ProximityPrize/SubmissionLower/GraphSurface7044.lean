@@ -171,7 +171,7 @@ def total (P : Cap4) (k : ℕ) : ℚ :=
 /-- Generic proper static curve cut on an irreducible `z`-free surface `R = 0` cut by `S ∉ SR`:
 `|Γ_sep| ≤ Cstat k * M4 P P PS`. -/
 theorem graph_separant_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4527)
     {P PS : Cap4} (hCh : Chamber4 P) (hChS : Chamber4 PS) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R S : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
     (hS_cap : HasCap4 S (PS, 0)) (hS_not_SR : S ∉ staticSurfaceIdeal R)
@@ -268,7 +268,7 @@ theorem graph_separant_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset 
     _ ≤ (Cstat k : ℚ) * (M4 P P PS : ℚ) := mul_le_mul_of_nonneg_left hsum_deg hCstat_nonneg
 
 theorem graph_surface_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4527)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
     (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R k p7000)
@@ -814,8 +814,8 @@ theorem graph_surface_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset �
   unfold total
   linarith
 
-theorem graph_surface_bound {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+theorem graph_surface_bound {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt T7000 M Γ) (_hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     {P : Cap4} (hCh : Chamber4 P) (hu1 : 1 ≤ P.2.2.1) (hPlt : P.1 < p7000)
     {R : Poly4} (hRirr : Irreducible R) (hRcap : HasCap4 R (P, 0))
     (hRE : 1 ≤ R.degreeOf 2) (hwt : TrueWeightLT R (b7000 + M.overhead.toNat) p7000)

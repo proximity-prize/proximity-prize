@@ -288,27 +288,27 @@ lemma absTerm (n : ℕ) (hu : ∀ k < n, (D^[k]) u ∈ P) (hv : v ∈ P) :
 
 end
 
-def test (t : Fin 5) (s : Op) (W : Ideal Jets5) (a c n : ℕ) (f : Jets5) : Prop :=
-  ∀ u : ℕ, van t W a a c (n-c*u) ((s)^[u] f)
+def test (t : Fin 5) (s : Op) (W : Ideal Jets5) (c n : ℕ) (f : Jets5) : Prop :=
+  ∀ u : ℕ, van t W 1 1 c (n-c*u) ((s)^[u] f)
 
-lemma test.down (h : test t s W a c n f) : test t s W a c (n-c) (s f) := by
+lemma test.down (h : test t s W c n f) : test t s W c (n-c) (s f) := by
   intro u
   have h' := h (u+1)
   rw [Function.iterate_succ_apply,Nat.mul_succ,add_comm (c*u),←Nat.sub_sub] at h'
   exact h'
 
-lemma test.mono (hf : test t s W a c n f) (h : l ≤ n) : test t s W a c l f :=
+lemma test.mono (hf : test t s W c n f) (h : l ≤ n) : test t s W c l f :=
   fun u => (hf u).mono (Nat.sub_le_sub_right h _)
 
-lemma test.start : test t s W a c 0 f := fun u => by rw [Nat.zero_sub];exact van.start
+lemma test.start : test t s W c 0 f := fun u => by rw [Nat.zero_sub];exact van.start
 
-lemma test.add (hf : test t s W a c n f) (hq : test t s W a c n q) : test t s W a c n (f+q) := by
+lemma test.add (hf : test t s W c n f) (hq : test t s W c n q) : test t s W c n (f+q) := by
   intro u
   rw [absIterAdd s]
   exact (hf u).add (hq u)
 
-lemma test.mul (hf : test t s W a c n f) (hq : test t s W a c m q) :
-    test t s W a c (n+m) (f*q) := by
+lemma test.mul (hf : test t s W c n f) (hq : test t s W c m q) :
+    test t s W c (n+m) (f*q) := by
   intro u
   induction u generalizing n m f q with
   | zero =>
@@ -318,47 +318,47 @@ lemma test.mul (hf : test t s W a c n f) (hq : test t s W a c m q) :
         Nat.mul_succ]
     exact van.add ((ih hf hq.down).mono (by omega)) ((ih hq hf.down).mono (by omega))
 
-def shell (t : Fin 5) (s : Op) (W : Ideal Jets5) (a c n : ℕ) : Ideal Jets5 where
-  carrier := {f | test t s W a c n f}
+def shell (t : Fin 5) (s : Op) (W : Ideal Jets5) (c n : ℕ) : Ideal Jets5 where
+  carrier := {f | test t s W c n f}
   add_mem' := fun {_ _} hf hq => test.add hf hq
   zero_mem' := by
     intro u
     rw [Function.iterate_fixed (map_zero (s : Op))]
-    exact (thick t W a a c _).zero_mem
+    exact (thick t W 1 1 c _).zero_mem
   smul_mem' := by
     intro q f hf
     rw [smul_eq_mul]
     exact (test.mul (f:=q) test.start hf).mono (by omega)
 
-lemma mem_shell : f ∈ shell t s W a c n ↔ test t s W a c n f := Iff.rfl
+lemma mem_shell : f ∈ shell t s W c n ↔ test t s W c n f := Iff.rfl
 
-lemma shell_zero : shell t s W a c 0 = ⊤ := top_unique (fun _ _ => test.start)
-
-
+lemma shell_zero : shell t s W c 0 = ⊤ := top_unique (fun _ _ => test.start)
 
 
 
-lemma test.colon (hf : test t s W a c l f) :
-    shell t s W a c (n-l) ≤ (shell t s W a c n).colon {f} := by
+
+
+lemma test.colon (hf : test t s W c l f) :
+    shell t s W c (n-l) ≤ (shell t s W c n).colon {f} := by
   intro q hq
   rw [Submodule.mem_colon_singleton,smul_eq_mul]
   exact (test.mul hq hf).mono (by omega)
 
 variable {I : Ideal Jets5}
 
-def measure (hp : W.IsPrime) (t : Fin 5) (s : Op) (a c : ℕ) (I : Ideal Jets5) (n : ℕ) : ℕ∞ :=
-  localLength ((shell t s W a c n) ⊔ I) W hp
+def measure (hp : W.IsPrime) (t : Fin 5) (s : Op) (c : ℕ) (I : Ideal Jets5) (n : ℕ) : ℕ∞ :=
+  localLength ((shell t s W c n) ⊔ I) W hp
 
-lemma measure.zero (hp : W.IsPrime) : measure hp t s a c I 0 = 0 := by
+lemma measure.zero (hp : W.IsPrime) : measure hp t s c I 0 = 0 := by
   have := hp
   rw [measure,shell_zero,top_sup_eq]
   unfold localLength
   rw [Module.length_quotient,Ideal.map_top]
   simp
 
-lemma measure.step (hp : W.IsPrime) (hf : test t s W a c l f) (I : Ideal Jets5) (n : ℕ) :
-    measure hp t s a c I n ≤ measure hp t s a c I (n-l) +
-      measure hp t s a c (I ⊔ Ideal.span {f}) n := by
+lemma measure.step (hp : W.IsPrime) (hf : test t s W c l f) (I : Ideal Jets5) (n : ℕ) :
+    measure hp t s c I n ≤ measure hp t s c I (n-l) +
+      measure hp t s c (I ⊔ Ideal.span {f}) n := by
   unfold measure
   rw [length_cyclic _ _ hp f,sup_assoc]
   apply add_le_add_left
@@ -370,10 +370,10 @@ lemma measure.step (hp : W.IsPrime) (hf : test t s W a c l f) (I : Ideal Jets5) 
   · exact le_sup_right.trans Ideal.le_colon
 
 lemma one_upper (hp : W.IsPrime) (I : Ideal Jets5)
-    (hf : test t s W a c l f) (hl : 0 < l) (n : ℕ) :
-    ↑l * measure hp t s a c I n ≤
+    (hf : test t s W c l f) (hl : 0 < l) (n : ℕ) :
+    ↑l * measure hp t s c I n ≤
       ↑(n+l) * localLength (I ⊔ Ideal.span {f}) W hp := by
-  have hb (x : ℕ) : 1 * measure hp t s a c (I ⊔ Ideal.span {f}) x ≤
+  have hb (x : ℕ) : 1 * measure hp t s c (I ⊔ Ideal.span {f}) x ≤
       ↑((x+0)^0 : ℕ) * localLength (I ⊔ Ideal.span {f}) W hp := by
     simp only [pow_zero,Nat.cast_one,one_mul,measure]
     exact length_mono hp le_sup_right
@@ -381,11 +381,11 @@ lemma one_upper (hp : W.IsPrime) (I : Ideal Jets5)
     (p:=0) _ _ (fun x => leap₁ x _) hb n
 
 lemma two_upper (hp : W.IsPrime) (I : Ideal Jets5)
-    (hf : test t s W a c l f) (hl : 0 < l)
-    (hq : test t s W a c m q) (hm : 0 < m) (n : ℕ) :
-    ↑(2*l*m) * measure hp t s a c I n ≤
+    (hf : test t s W c l f) (hl : 0 < l)
+    (hq : test t s W c m q) (hm : 0 < m) (n : ℕ) :
+    ↑(2*l*m) * measure hp t s c I n ≤
       ↑((n+m+l)^2) * localLength (I ⊔ Ideal.span {f} ⊔ Ideal.span {q}) W hp := by
-  have hb (x : ℕ) : ↑m * measure hp t s a c (I ⊔ Ideal.span {f}) x ≤
+  have hb (x : ℕ) : ↑m * measure hp t s c (I ⊔ Ideal.span {f}) x ≤
       ↑((x+m)^1) * localLength (I ⊔ Ideal.span {f} ⊔ Ideal.span {q}) W hp := by
     rw [pow_one]
     exact one_upper hp _ hq hm _
@@ -393,10 +393,10 @@ lemma two_upper (hp : W.IsPrime) (I : Ideal Jets5)
     (p:=1) _ _ (fun x => leap₂ x _) hb n
 
 lemma three_upper (hp : W.IsPrime) (I : Ideal Jets5) {r : Jets5} {d : ℕ}
-    (hf : test t s W a c l f) (hl : 0 < l)
-    (hq : test t s W a c m q) (hm : 0 < m)
-    (hr : test t s W a c d r) (hd : 0 < d) (n : ℕ) :
-    ↑(6*l*m*d) * measure hp t s a c I n ≤
+    (hf : test t s W c l f) (hl : 0 < l)
+    (hq : test t s W c m q) (hm : 0 < m)
+    (hr : test t s W c d r) (hd : 0 < d) (n : ℕ) :
+    ↑(6*l*m*d) * measure hp t s c I n ≤
       ↑((n+d+m+l)^3) * localLength (I ⊔ Ideal.span {f} ⊔ Ideal.span {q} ⊔ Ideal.span {r}) W hp := by
   have hb := two_upper hp (I ⊔ Ideal.span {f}) hq hm hr hd
   simp_rw [Nat.add_assoc] at hb
@@ -414,11 +414,11 @@ lemma leap₄ (x y : ℕ) : x^(3+1) + (3+1)*y*x^3 ≤ (x+y)^(3+1) := by
   exact Nat.le_add_right _ _
 
 lemma four_upper (hp : W.IsPrime) {r g : Jets5} {d e : ℕ}
-    (hf : test t s W a c l f) (hl : 0 < l)
-    (hq : test t s W a c m q) (hm : 0 < m)
-    (hr : test t s W a c d r) (hd : 0 < d)
-    (hg : test t s W a c e g) (he : 0 < e) (n : ℕ) :
-    ↑(24*l*m*d*e) * localLength (shell t s W a c n) W hp ≤
+    (hf : test t s W c l f) (hl : 0 < l)
+    (hq : test t s W c m q) (hm : 0 < m)
+    (hr : test t s W c d r) (hd : 0 < d)
+    (hg : test t s W c e g) (he : 0 < e) (n : ℕ) :
+    ↑(24*l*m*d*e) * localLength (shell t s W c n) W hp ≤
       ↑((n+e+d+m+l)^4) * localLength (Ideal.span {f,q,r,g}) W hp := by
   have hb := three_upper hp (⊥ ⊔ Ideal.span {f}) hq hm hr hd hg he
   simp_rw [Nat.add_assoc] at hb
@@ -498,12 +498,12 @@ lemma Extra.diff_product (h : Extra W t s q) (i j k : ℕ) (f : Jets5) :
   rw [diff,mix,fixed_factor _ _ h.v,fixed_factor _ _ h.z,fixed_factor _ _ h.other,diff,mix]
 
 lemma Extra.cancel (hp : W.IsPrime) (h : Extra W t s q) (hc : 0 < c) (hn : n ≤ p7000)
-    (hf : test t s W a c n (f*q)) : test t s W a c (n-c) f := by
+    (hf : test t s W c n (f*q)) : test t s W c (n-c) f := by
   intro u i j k
   induction u using Nat.strong_induction_on with
   | ind u ih =>
     intro he
-    have h1 : a*i+a*j+c*k < n-c*(u+1) := by rw [Nat.mul_succ];omega
+    have h1 : 1*i+1*j+c*k < n-c*(u+1) := by rw [Nat.mul_succ];omega
     have h2 := hf (u+1) i j k h1
     rw [commute_test h.commute,h.diff_product] at h2
     have hl : ∀ v < u, ((s)^[v]) (diff t i j k f) ∈ W := by
@@ -523,9 +523,9 @@ lemma Extra.cancel (hp : W.IsPrime) (h : Extra W t s q) (hc : 0 < c) (hn : n ≤
     exact (hp.mem_or_mem ((hp.mem_or_mem hv).resolve_right h.live)).resolve_left hu
 
 lemma Extra.lower_step (hp : W.IsPrime) (h : Extra W t s q) (hc : 0 < c) (hn : n ≤ p7000) :
-    localLength (shell t s W a c (n-c)) W hp + localLength (thick t W a a c n) W hp ≤
-      localLength (shell t s W a c n) W hp := by
-  rw [length_cyclic (shell t s W a c n) _ hp q]
+    localLength (shell t s W c (n-c)) W hp + localLength (thick t W 1 1 c n) W hp ≤
+      localLength (shell t s W c n) W hp := by
+  rw [length_cyclic (shell t s W c n) _ hp q]
   apply add_le_add (length_mono hp ?_) (length_mono hp ?_)
   · intro f hf
     rw [Submodule.mem_colon_singleton,smul_eq_mul] at hf
@@ -560,13 +560,13 @@ lemma quartic_difference (n c : ℕ) : n^4 ≤ (n-c)^4 + 4*c*(n^3) := by
     _ = _ := by ring
 
 lemma four_lower {r : Jets5} (hxy : Axes W x y) (ht : Axis W t r) (hs : Extra W t s q)
-    (ha : 0 < a) (hc : 0 < c) (hn : n ≤ p7000) :
-    ↑(n^4 : ℕ) ≤ ↑(24*a*a*c*c) * localLength (shell t s W a c n) W hxy.prime := by
+    (hc : 0 < c) (hn : n ≤ p7000) :
+    ↑(n^4 : ℕ) ≤ ↑(24*c*c) * localLength (shell t s W c n) W hxy.prime := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     by_cases he : n = 0
     · simp [he]
-    have h1 := hs.lower_step (a:=a) hxy.prime hc hn
+    have h1 := hs.lower_step hxy.prime hc hn
     refine le_trans ?_ (mul_le_mul_of_nonneg_left h1 zero_le)
     rw [mul_add]
     have h3 : ↑(n^4 : ℕ) ≤ (↑((n-c)^4 : ℕ) : ℕ∞) + ↑(4*c*(n^3) : ℕ) := by
@@ -574,20 +574,20 @@ lemma four_lower {r : Jets5} (hxy : Axes W x y) (ht : Axis W t r) (hs : Extra W 
     apply h3.trans
     refine add_le_add (ih _ (by omega : n-c < n) (by omega)) ?_
     have he₂ := mul_le_mul_of_nonneg_left
-      (three_lower hxy ht ha ha hc hn) (show 0 ≤ (↑(4*c):ℕ∞) from zero_le)
-    rw [←mul_assoc,←Nat.cast_mul,←Nat.cast_mul,show 4*c*(6*a*a*c)=24*a*a*c*c by ring] at he₂
+      (three_lower hxy ht (by decide : 0 < 1) (by decide : 0 < 1) hc hn) (show 0 ≤ (↑(4*c):ℕ∞) from zero_le)
+    rw [←mul_assoc,←Nat.cast_mul,←Nat.cast_mul,show 4*c*(6*1*1*c)=24*c*c by ring] at he₂
     exact he₂
 
 theorem quad_length {x₁ x₂ : Jets5} (hxy : Axes W x y)
-    (ht : Axis W t x₁) (hs : Extra W t s x₂) (ha : 0 < a) (hc : 0 < c)
+    (ht : Axis W t x₁) (hs : Extra W t s x₂) (hc : 0 < c)
     {r g : Jets5} {d e w : ℕ}
-    (hf : test t s W a c l f) (hl : 0 < l)
-    (hq : test t s W a c m q) (hm : 0 < m)
-    (hr : test t s W a c d r) (hd : 0 < d)
-    (hg : test t s W a c e g) (he : 0 < e)
-    (hw : (24*a*a*c*c)*(p7000+e+d+m+l)^4*(w-1) < p7000^4*(24*l*m*d*e)) :
+    (hf : test t s W c l f) (hl : 0 < l)
+    (hq : test t s W c m q) (hm : 0 < m)
+    (hr : test t s W c d r) (hd : 0 < d)
+    (hg : test t s W c e g) (he : 0 < e)
+    (hw : (24*c*c)*(p7000+e+d+m+l)^4*(w-1) < p7000^4*(24*l*m*d*e)) :
     (w : ℕ∞) ≤ localLength (Ideal.span {f,q,r,g}) W hxy.prime :=
-  length_compare (four_lower hxy ht hs ha hc le_rfl)
+  length_compare (four_lower hxy ht hs hc le_rfl)
     (four_upper hxy.prime hf hl hq hm hr hd hg he p7000) hw
 
 
@@ -979,7 +979,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingAbsoluteLower : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 

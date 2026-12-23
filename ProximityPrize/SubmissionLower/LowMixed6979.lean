@@ -62,7 +62,7 @@ def Restored (w:Word) {Γ:Finset K} {s:Messages} (P:PoleData Γ s):Prop:=
   ∀ γ ∈ Γ,∃ T R:Polynomial Geom,T.natDegree ≤ 131071 ∧
     R.natDegree < P.H.natDegree ∧ extend (s γ) = P.H * T + R ∧
     P.H ∣ Part20.multiplier P γ * R + Polynomial.C (P.z γ) * P.q ∧
-    ∃ B:Finset I,178846 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
+    ∃ B:Finset I,178837 ≤ B.card ∧ ∀ i ∈ B,∀ U:Polynomial Geom,
       U.eval (embed (node i)) = 0 →
       (P.H * (T + U) + R).eval (embed (node i)) = embed (w i)
 
@@ -155,6 +155,39 @@ theorem strong_shifted_mass (w:Word) :
 theorem shifted_mass_fixed (w:Word) :
     Part27.mass ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=
   le_trans (by decide) (strong_shifted_mass w)
+
+theorem full_source_mass (w:Word) :
+    967385203742948940 ≤ Part41.prefixMass (dim w) Part21.layers:=by
+  have h:Part41.prefixMass (dim w) Part21.layers =
+      ∑ i ∈ Icc 1 Part21.layers,dim w i:=by
+    unfold Part41.prefixMass
+    refine Finset.sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
+    · intro i hi
+      have:=mem_range.mp hi
+      exact mem_Icc.mpr ⟨by omega,by omega⟩
+    · intro i _ j _ hij
+      omega
+    · intro j hj
+      obtain ⟨hl,hu⟩:=mem_Icc.mp hj
+      exact ⟨j-1,mem_range.mpr (by omega),by omega⟩
+    · intro i _
+      rfl
+  rw [h]
+  have h := (Part21.bank_rank w).trans (Part21.bank_le_layers w)
+  unfold Part21.sourceNeed Part21.width at h
+  unfold dim
+  omega
+
+theorem full_shifted_mass (w:Word) :
+    967385203742948940 ≤ 14*Part27.sourceSize + ∑ i ∈ range 92299,dim w (14+i+1):=by
+  have h:=full_source_mass w
+  unfold Part41.prefixMass at h
+  rw [show Part21.layers = 14+92299 by rfl,sum_range_add] at h
+  refine h.trans (Nat.add_le_add_right ?_ _)
+  calc
+    _ ≤ ∑ _i ∈ range 14,Part27.sourceSize:=
+      sum_le_sum fun i _ => Part21.dim_le w (i+1)
+    _ = 14*Part27.sourceSize:=by rw [sum_const,card_range,smul_eq_mul]
 
 /-- A retention test on bounded generators suffices. This extends it to
 the full rational span and does not attach physical weights to that span. -/

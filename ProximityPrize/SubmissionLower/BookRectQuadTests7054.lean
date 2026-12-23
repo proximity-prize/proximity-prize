@@ -468,14 +468,14 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadCharge : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 open Fourfold
 variable {v : ℕ} {q : Jets5} {g : Poly5} {t' : Fin 5}
 
-lemma Deep.expand (h : Deep R₀ e 1 m) (he : 0 < e) (hj : j ≤ m)
+lemma Deep.expand (h : Deep R₀ e m) (he : 0 < e) (hj : j ≤ m)
     (hb : baseOf (R₀.floor j) V) (hf : f ∈ R₀.floor k) (t t' : Fin 5) :
     test t t' (liftIdeal V) e (j+1-k) (pack BaseField f) := by
   intro z i j₀ z' htot
@@ -483,26 +483,26 @@ lemma Deep.expand (h : Deep R₀ e 1 m) (he : 0 < e) (hj : j ≤ m)
     (List.replicate j₀ 4 ++ List.replicate z t'))) (by
     rw [wordWt_append,wordWt_append,wordWt_append,wordWt_copies,wordWt_copies,
       wordWt_copies,wordWt_copies]
-    change k + (stepWt e 1 t * z' + (1*i + (1*j₀ + stepWt e 1 t' * z))) ≤ j
-    have hs := Nat.mul_le_mul_right z (stepWt_le (by omega : 1 ≤ e) t')
-    have ht := Nat.mul_le_mul_right z' (stepWt_le (by omega : 1 ≤ e) t)
+    change k + (stepWt e t * z' + (1*i + (1*j₀ + stepWt e t' * z))) ≤ j
+    have hs := Nat.mul_le_mul_right z (stepWt_le he t')
+    have ht := Nat.mul_le_mul_right z' (stepWt_le he t)
     omega)
   rw [iterateD_append,iterateD_append,iterateD_append,iterateD_copies,iterateD_copies,
     iterateD_copies,iterateD_copies] at h'
   exact h'
 
 lemma four_correction (hn : v+d+m+l ≤ 16000)
-    {w q : ℕ} (hq : 0 < q) (he : 0 < e) (hw : 10001*q*q*e*e*w ≤ 10000*(l*m*d*v)) (hp : 0 < w) :
-    (24*q*q*e*e)*(p7000+v+d+m+l)^4*(w-1) < p7000^4*(24*l*m*d*v) := by
+    {w : ℕ} (he : 0 < e) (hw : 10001*e*e*w ≤ 10000*(l*m*d*v)) (hp : 0 < w) :
+    (24*e*e)*(p7000+v+d+m+l)^4*(w-1) < p7000^4*(24*l*m*d*v) := by
   have h1 : p7000+v+d+m+l ≤ p7000+16000 := by omega
   have h2 : (p7000+v+d+m+l)^4 * 10000 ≤ p7000^4 * 10001 :=
     (Nat.mul_le_mul_right 10000 (Nat.pow_le_pow_left h1 4)).trans (by decide +kernel)
   apply Nat.lt_of_mul_lt_mul_right (a := 10000)
   calc
-    _ = 24*((p7000+v+d+m+l)^4*10000)*(q*q*e*e*(w-1)) := by ring
-    _ ≤ 24*(p7000^4*10001)*(q*q*e*e*(w-1)) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h2)
-    _ = 24*p7000^4*(10001*q*q*e*e*(w-1)) := by ring
-    _ < 24*p7000^4*(10001*q*q*e*e*w) := by
+    _ = 24*((p7000+v+d+m+l)^4*10000)*(e*e*(w-1)) := by ring
+    _ ≤ 24*(p7000^4*10001)*(e*e*(w-1)) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h2)
+    _ = 24*p7000^4*(10001*e*e*(w-1)) := by ring
+    _ < 24*p7000^4*(10001*e*e*w) := by
       apply Nat.mul_lt_mul_of_pos_left _ (by decide)
       exact Nat.mul_lt_mul_of_pos_left (by omega) (by positivity)
     _ ≤ 24*p7000^4*(10000*(l*m*d*v)) := Nat.mul_le_mul_left _ hw
@@ -529,8 +529,7 @@ lemma Warrants.fourfold (h : Warrants W [f,r,s,g] n)
     have h₂ : 0 < m := Nat.pos_of_ne_zero fun hm => by simp [hm] at hpos
     have h₃ : 0 < d := Nat.pos_of_ne_zero fun hd => by simp [hd] at hpos
     have h₄ : 0 < v := Nat.pos_of_ne_zero fun hv => by simp [hv] at hpos
-    exact quad_length hx ht hz he hf h₁ hr h₂ hs h₃ hg h₄
-      (by simpa using four_correction hn (q:=1) (by decide) he (by simpa using hw) hj)
+    exact quad_length hx ht hz he hf h₁ hr h₂ hs h₃ hg h₄ (four_correction hn he hw hj)
   simp [Nat.eq_zero_of_not_pos hj]
 
 end Ladder
@@ -578,7 +577,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -707,13 +706,13 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingQuadPay : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 variable {π : Pilot R₀ n} {g : Poly5}
 
-lemma Deep.bill4 (h : Deep R₀ e 1 m) (he : 0 < e)
+lemma Deep.bill4 (h : Deep R₀ e m) (he : 0 < e)
     (h₀ : RecordAt R₀ W a b f r s) (hv : g ∈ R₀.floor n)
     (hb : baseOf (R₀.floor m) W) (hL : Warrants W [f,r,s,g] l)
     (hw : transverse4 W) (hmax : m < 4000)
@@ -723,7 +722,7 @@ lemma Deep.bill4 (h : Deep R₀ e 1 m) (he : 0 < e)
     (h.expand he le_rfl hb h₀.mid 1 2) (h.expand he le_rfl hb h₀.tail 1 2)
     (h.expand he le_rfl hb hv 1 2) (by omega) hpay
 
-lemma Quay.bill4 (h : Quay π m W) (hd : Deep R₀ e 1 m) (he : 0 < e)
+lemma Quay.bill4 (h : Quay π m W) (hd : Deep R₀ e m) (he : 0 < e)
     (hw : transverse4 W) (hp : BelowPoint W) (hmax : m < 4000)
     (hpay : 10001*e*e*j ≤ 10000*((m+1)*(m+1-n)*(m+1-n)*(m+1-n))) :
     j ≤ times4 π W := by

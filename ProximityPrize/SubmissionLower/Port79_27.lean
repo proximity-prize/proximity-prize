@@ -454,6 +454,44 @@ theorem extract_prefix {P:Ideal (Jets F)} (hp:P ∈ primes)
   exact ⟨Q,hW,hnq,(L.debit n Q hW hnq).1,(L.debit n Q hW hnq).2,
     fun R hr => L.residual_order R hr n Q hW⟩
 
+/-- Using any stronger total mass M, the first n layers can be bounded trivially
+by sourceSize each, avoiding any rectangle/projection computation for n ≤ 492. -/
+theorem extract_prefix_strong {M : ℕ}
+    (hM : ∃ h, M ≤ 14 * sourceSize + ∑ k ∈ range h, Module.finrank F (L.row k))
+    {n : ℕ} (short : (14 + n) * sourceSize < M) :
+    ∃ Q ∈ L.residual n, Q ≠ 0 ∧
+      (n + 1) * lastDebit b j ≤ lastCap ∧
+      Fits (totalCap - (n + 1) * b) (indexCap - (n + 1) * j) (lastCap - (n + 1) * lastDebit b j) Q ∧
+      ∀ R ∈ primes, VanishesTo R Q (n + 1 + 7) := by
+  have ex : ∃ W ∈ L.row n, W ≠ 0 := by
+    by_contra! hz
+    obtain ⟨h, hh⟩ := hM
+    let d := fun k => Module.finrank F (L.row k)
+    have hsum : (∑ k ∈ range h, d k) ≤ ∑ k ∈ range (n + h), d k :=
+      sum_le_sum_of_subset (range_mono (by omega))
+    rw [sum_range_add] at hsum
+    have hzsum : (∑ k ∈ range h, d (n + k)) = 0 := by
+      apply sum_eq_zero
+      intro k _
+      exact finrank_zero_of_vanishing (L.row (n + k)) fun W hw =>
+        hz W (L.nested (Nat.le_add_right n k) hw)
+    rw [hzsum, add_zero] at hsum
+    have hle : (∑ k ∈ range n, d k) ≤ n * sourceSize := by
+      calc (∑ k ∈ range n, d k) ≤ ∑ _k ∈ range n, sourceSize :=
+            sum_le_sum fun k _ => L.size k
+        _ = n * sourceSize := by rw [sum_const, card_range, smul_eq_mul]
+    have h1 : M ≤ (14 + n) * sourceSize := by
+      calc M ≤ 14 * sourceSize + ∑ k ∈ range h, d k := hh
+        _ ≤ 14 * sourceSize + n * sourceSize := Nat.add_le_add_left (hsum.trans hle) _
+        _ = (14 + n) * sourceSize := by ring
+    omega
+  obtain ⟨W, hW, hn⟩ := ex
+  obtain ⟨Q, hq⟩ := L.divisible n W hW
+  have hnq : Q ≠ 0 := fun h => hn (by rw [hq, h, mul_zero])
+  rw [hq] at hW
+  exact ⟨Q, hW, hnq, (L.debit n Q hW hnq).1, (L.debit n Q hW hnq).2,
+    fun R hr => L.residual_order R hr n Q hW⟩
+
 include L in
 /-- This also handles termination at the first empty box, without
 requiring the caller to extend a table across a long zero tail. -/

@@ -370,7 +370,7 @@ def scalarFamOfClose {w : i4.Node → i4.K} {T : Finset (Polynomial K)}
 
 /-- Product bound for `GraphSurface7044.graph_surface_boundS` on any nonzero `z`-free `G ∈ Poly4`. -/
 theorem graph_surface_product_boundS {α : Type*} {k : ℕ} {w : I → K} {Γ : Finset α}
-    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4431)
+    (F : ScalarFam k w Γ) (hk_lo : b7000 ≤ k) (hk_hi : k ≤ b7000 + 4527)
     {P : Cap4} (hCh : Chamber4 P) (hPlt : P.1 < p7000)
     {G : Poly4} (hGne : G ≠ 0) (hGcap : HasCap4 G (P, 0))
     (hwt : TrueWeightLT G k p7000)
@@ -1080,9 +1080,9 @@ theorem graph_nonregular_count {w : i4.Node → i4.K} {T : Finset (Polynomial K)
     refine hasCap4_mono ?_ (hasCap4_toPoly4Q Q)
     unfold leClass4 leCap4 jnCap4 smallCaps
     dsimp only
-    have hB : (caps Q).B ≤ 790 := hQ.2.1
-    have hJ : (caps Q).J ≤ 255 := hQ.2.2.1
-    have hC : (caps Q).C ≤ 117 := hQ.2.2.2
+    have hB : (caps Q).B ≤ 853 := hQ.2.1
+    have hJ : (caps Q).J ≤ 276 := hQ.2.2.1
+    have hC : (caps Q).C ≤ 126 := hQ.2.2.2
     refine ⟨⟨hB, ?_, hC, hJ⟩, le_rfl⟩
     omega
   have hle_Q : leCap4 (exactCap4 (toPoly4Q Q)) (jnCap4 smallCaps) :=

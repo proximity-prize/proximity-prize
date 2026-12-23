@@ -226,7 +226,7 @@ private theorem wideGood85 (z:Shape) :
 
 theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    ∀ cap,Part27.combinedBudget - charge H ≤ cap →
+    ∀ cap,combinedBudget7062 - charge H ≤ cap →
       Strategy H branches (fun P => (D.bin P).card) cap:=by
   intro cap hc
   left
@@ -274,16 +274,16 @@ theorem strategy_at (D:Proof07.Retained hm) (full:H.Full)
 
 theorem strategy (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    Strategy H branches (fun P => (D.bin P).card) (Part27.combinedBudget - charge H):=
+    Strategy H branches (fun P => (D.bin P).card) (combinedBudget7062 - charge H):=
   strategy_at D full branches avoid _ le_rfl
 
 theorem accounting (D:Proof07.Retained hm) (full:H.Full)
     (branches: ∀ P ∈ D.T,Branch w P) (avoid: ∀ P ∈ D.T,H.product ∉ P) :
-    charge H + D.paid.card ≤ 256600000000000000:=by
+    charge H + D.paid.card ≤ 264000000000000000:=by
   have hs:= (strategy D full branches avoid).bound avoid D.mixed
-  have hf:charge H ≤ Part27.combinedBudget:=head_fee H
+  have hf:charge H ≤ combinedBudget7062:=head_fee H
   rw [D.paid_card]
-  change charge H + _ ≤ Part27.combinedBudget
+  change charge H + _ ≤ combinedBudget7062
   exact (Nat.add_le_add (Nat.le_refl (charge H)) hs).trans (Nat.add_sub_of_le hf).le
 
 variable {R:Row 4} {S:Finset Jets}
@@ -302,7 +302,7 @@ theorem retained_strategy (msg:Part19.Messages6979 w Γ s) (full:H.Full)
     (hb: ∀ P ∈ T,Branch w P) (avoid: ∀ P ∈ T,H.product ∉ P)
     {fee:ℕ} (hf:fee ≤ charge H) :
     Part41.MixedPairs (data (fun P => (A P).card) hb) ∧
-      Strategy H hb (fun P => (A P).card) (Part27.combinedBudget - fee):=by
+      Strategy H hb (fun P => (A P).card) (combinedBudget7062 - fee):=by
   have many (P) (hP:P ∈ T):= (groups P hP).1
   have nonempty (P) (hP:P ∈ T): (A P).Nonempty:=
     card_pos.mp ((by decide:0 < 2).trans_le (many P hP))
@@ -325,44 +325,16 @@ theorem retained_strategy (msg:Part19.Messages6979 w Γ s) (full:H.Full)
         (nonempty P hP) (fun b hb' => ((groups P hP).2.2 b hb').2.2.2) }
   exact ⟨D.mixed,strategy_at D full hb avoid _ (Nat.sub_le_sub_left hf _)⟩
 
-/-- It is enough to control the actual head fee. There is no requirement
-on the price function away from the realized head. -/
-theorem payable (msg:Part19.Messages6979 w Γ s) (full:H.Full)
-    (L:LocalPayments Γ s H S) (hs:RadicalFactors (Part21.generic R) S)
-    (hc: ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark s a)
-    (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
-    (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
-      ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    (L.assemble hs hc).Payable:=by
-  refine ⟨hf.trans (head_fee H),?_⟩
-  intro T A _ _ groups dis _ hb avoid
-  refine retained_strategy msg full T A ?_ dis hb avoid hf
-  intro P hP
-  obtain ⟨many,sub,each⟩:=groups P hP
-  refine ⟨many,fun _ ha => (mem_sdiff.mp (sub ha)).1,?_⟩
-  intro a ha
-  obtain ⟨witness,f,hf',on,hP',ok⟩:=each a ha
-  exact inc f hf' a (sub ha) on P hP' witness ok
 
-/-- Conditional on the local fee fitting the original charge, the original
-settlement bounds still apply. -/
-theorem settle (msg:Part19.Messages6979 w Γ s) (full:H.Full)
-    (L:LocalPayments Γ s H S) (hp:Point Γ s R) (hs:RadicalFactors (Part21.generic R) S)
-    (hc: ∀ a ∈ Γ,∃ f ∈ S,f ∈ mark s a)
-    (hf:L.price (shape4 H.product).b (shape4 H.product).j ≤ charge H)
-    (inc: ∀ f ∈ S,∀ a ∈ (L.assemble hs hc).live,f ∈ mark s a →
-      ∀ P ∈ L.primes f,Witness s a P → L.allowed f a P → AtPrime s a P) :
-    Γ.card ≤ 274666745780426394 ∧ Γ.card ≤ 274666745780426394:=
-  L.settle hp hs hc (payable msg full L hs hc hf inc)
 
-theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 35523 u del)
-    (F:P1.FamilyAt 178846 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
+theorem family {u:P1.Words} {del:Finset P1.I} (M:P1.ModelAt 35541 u del)
+    (F:P1.FamilyAt 178837 M Γ) (lo:1 ≤ M.overhead) (hi:M.overhead ≤ 975) :
     ∃ (msg:Part19.Messages6979 M.word Γ F.scalar) (H:Head M.word),
-      H.Full ∧ charge H ≤ 256600000000000000 ∧
+      H.Full ∧ charge H ≤ 264000000000000000 ∧
       (∀ D:Proof07.Retained msg,∀ hb: (∀ P ∈ D.T,Branch M.word P),
         (∀ P ∈ D.T,H.product ∉ P) →
-        Strategy H hb (fun P => (D.bin P).card) (256600000000000000 - charge H) ∧
-        charge H + D.paid.card ≤ 256600000000000000) ∧
+        Strategy H hb (fun P => (D.bin P).card) (264000000000000000 - charge H) ∧
+        charge H + D.paid.card ≤ 264000000000000000) ∧
       ∃ R,Point Γ F.scalar R ∧ ∃ S,RadicalFactors (Part21.generic R) S ∧
         ∀ a ∈ Γ,∃ g ∈ S,g ∈ mark F.scalar a:=by
   have good:=Part21.good_of_family F hi

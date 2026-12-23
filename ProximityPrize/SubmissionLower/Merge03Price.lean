@@ -9,7 +9,7 @@ pole pair. On its complement we can choose a fresh point equation. A label
 with any retained witness in the union of the candidate lists is kept, even
 when it fails the test for its own first factor.
 
-The correction for contact order 11500 is superadditive in the head index.
+The correction for contact order 9004 is superadditive in the head index.
 The point factors not dividing the head share one delay inequality with the head itself.
 This pays the linear part without changing the retained-group charge.
 -/
@@ -49,7 +49,7 @@ theorem early_fibre (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     ⟨he,A.nr,A.nh,A.rb,A.rj,A.hb,A.hj,by
       have ho:=A.contact
       unfold Crit01.OrderAt
-      generalize (11500:ℕ) = n at ho ⊢
+      generalize (9004:ℕ) = n at ho ⊢
       exact ho⟩
   have bill:=Link14.early_bound (H:=H) hm bank hf big
   have eq : Crit01.lam = Solve12.Vol.lam := by
@@ -96,7 +96,7 @@ intersection bound use exactly the resulting non-singleton bins. -/
 theorem grouped (hm:Messages6979 w Γ s) (full:H.Full)
     (sub:Δ ⊆ Γ) (off: ∀ a ∈ Δ,H.product ∉ mark s a)
     (T:Finset Surface) (keep: ∀ a ∈ Δ,∃ P ∈ T,Crit02.Kept w s a P) :
-    Solve12.charge H + Δ.card ≤ 256600000000000000 + T.card:=by
+    Solve12.charge H + Δ.card ≤ 264000000000000000 + T.card:=by
   obtain ⟨U,B,_,total,grp,disj⟩:=
     Part27.retained_assignment Δ T (Crit02.Kept w s) keep
   have groups (P:Surface) (hP:P ∈ U) :
@@ -203,7 +203,7 @@ theorem point_bill {w:Word} (H:Head w) (hp:Point Γ s R)
 
 theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
     (off: ∀ a ∈ Γ,H.product ∉ mark s a) :
-    Solve12.charge H + Γ.card + 12500000000000*Join03.ν H.product ≤ 261855586787844166:=by
+    Solve12.charge H + Γ.card + 12500000000000*Join03.ν H.product ≤ 269255586787844166:=by
   obtain ⟨Q,hp,ht⟩:=Join03.point_of_good_tight (Crit02.good hm)
   obtain ⟨S,hs,cov⟩:=Join03.point_factors hp
   obtain ⟨L,hL⟩:=lists hm full hp hs
@@ -242,7 +242,7 @@ theorem outside_price (hm:Messages6979 w Γ s) (full:H.Full)
 has labels outside the family. -/
 theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     (he:E.card ≤ 59600) (H:Head w) (full:H.Full) :
-    Γ.card ≤ 266955586787844166 + (Γ ∩ E).card:=by
+    Γ.card ≤ 269255586787844166 + (Γ ∩ E).card:=by
   obtain ⟨D⟩:=Proof05.first_partition Γ E s H
   have sub:D.rest ⊆ Γ:=fun a ha => (mem_sdiff.mp ((D.off a).mp ha).1).1
   have early:=early_sum hm A he D
@@ -251,7 +251,7 @@ theorem price_pair (hm:Messages6979 w Γ s) (A:Solve14.Pair Γ E s)
     unfold Join03.ν at wt
     rcases Solve12.head_state H with ⟨_,hz⟩ | ⟨_,_,hi,_⟩ <;> omega
   have extra:Solve12.Vol.surcharge (shape4 H.product).j ≤
-      5100000000000000:=
+      0:=
     Solve12.Vol.surcharge_le hj
   have rest:=outside_price (hm.mono sub) full (fun a ha => ((D.off a).mp ha).2)
   unfold Solve12.Vol.premium at early

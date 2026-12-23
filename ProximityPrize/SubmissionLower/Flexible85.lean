@@ -35,7 +35,7 @@ def root85 (z:Shape) (n:ℕ):Shape:=
 private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
     (branches:∀ P ∈ D.T, Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
     (ne:D.T.Nonempty) (ht:1 ≤ (shape4 H.product).t) (n:ℕ)
-    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass) :
+    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 492) :
     ∃ W:Jets,W≠0 ∧ InBox (shape4 W) (box85 (shape4 H.product) n) ∧
       Part41.OnAll D.data (ord85 n) W:=by
   by_cases hn:n=0
@@ -46,13 +46,23 @@ private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
     obtain ⟨W,_,hw,hb,ho,_⟩:=divided_blocks (fun P => (D.bin P).card) branches H hh avoid
     refine ⟨W,hw,⟨hb.1,hb.2.1,hb.2.2.trans ?_⟩,ho⟩
     exact Nat.sub_le_sub_left (Nat.mul_le_mul_left 439 ht) 4320
-  have sh:=short.resolve_left hn
+  have sh2:=short.resolve_left hn
   obtain ⟨P,hP⟩:=ne
   have hs:=shape_eq H.product
   rw [hs.2.2] at ht
-  rw [hs.1,hs.2.1] at sh
   let L:=prefixLayers H.early H.ne ht branches avoid
-  obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix hP (D.free _ hP) sh
+  have hex : ∃ Q ∈ L.residual n, Q ≠ 0 ∧
+      Part27.Fits (Part27.totalCap - (n + 1) * Part27.wd Part27.grade H.product)
+        (Part27.indexCap - (n + 1) * Part27.wd Part27.idx H.product)
+        (Part27.lastCap - (n + 1) * Part27.lastDebit (Part27.wd Part27.grade H.product) (Part27.wd Part27.idx H.product)) Q := by
+    rcases sh2 with sh | hle
+    · rw [hs.1,hs.2.1] at sh
+      obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix hP (D.free _ hP) sh
+      exact ⟨Q,hQ,hne,hf⟩
+    · obtain ⟨Q,hQ,hne,_,hf,_⟩:=L.extract_prefix_strong (M := 967385203742948940) (n := n)
+        ⟨92299, full_shifted_mass w⟩ (by unfold Part27.sourceSize; omega)
+      exact ⟨Q,hQ,hne,hf⟩
+  obtain ⟨Q,hQ,hne,hf⟩:=hex
   refine ⟨Q,hne,?_,?_⟩
   · obtain ⟨hb,hj,hl⟩:=Part27.fits_iff.mp hf
     have hv:(n+1)*1 ≤ (n+1)*Part27.lastDebit
@@ -70,7 +80,7 @@ private theorem eq85 {H:Head w} (D:Proof07.Retained hm)
 theorem flex85 {H:Head w} (D:Proof07.Retained hm)
     (branches:∀ P ∈ D.T, Branch w P) (avoid:∀ P ∈ D.T,H.product ∉ P)
     (ne:D.T.Nonempty) (ht:1 ≤ (shape4 H.product).t) (n:ℕ)
-    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass) :
+    (short:n=0 ∨ Part27.prefixBound (shape4 H.product).b (shape4 H.product).j n < Part27.mass ∨ n ≤ 492) :
     ∃ W G:Jets,W≠0 ∧ InBox (shape4 W) (box85 (shape4 H.product) n) ∧
       Part41.OnAll D.data (ord85 n) W ∧ G≠0 ∧ InBox (shape4 G) (root85 (shape4 H.product) n) ∧
       ∀ P∈D.T,G∈P:=by

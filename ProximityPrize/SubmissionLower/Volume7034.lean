@@ -53,7 +53,7 @@ open KoalaRect (rectRankFloor)
 
 def dims (x : Box) (m : ℕ) : Shape := ⟨m,x.d,x.r,x.a+x.b⟩
 def sides (x : Box) : Fin 2 → ℕ := ![x.a,x.b]
-def room (h m g : ℕ) : ℕ := m*178846 - 2*h*g - 1
+def room (h m g : ℕ) : ℕ := m*178837 - 2*h*g - 1
 def rawSum (s : Shape) (h W : ℕ) :=
   shapeSum s (fun q j => W+1+j-q*(131071-h))
 
@@ -74,11 +74,11 @@ lemma rawSum_identity (s : Shape) (h W : ℕ) (hw : rawWidthCond h s W) :
   omega
 
 def Profitable (x : Box) (m g : ℕ) : Prop :=
-  ∀ h : ℕ, 3695 ≤ h → h ≤ 4431 →
+  ∀ h : ℕ, 3685 ≤ h → h ≤ 4569 →
   let s := dims x m
   let W := room h m g
   let U := sides x
-  rawWidthCond h s W ∧ W+2*h*g < m*178846 ∧ W+(s.B+s.J)*(2*h)+1 ≤ 27600000 ∧
+  rawWidthCond h s W ∧ W+2*h*g < m*178837 ∧ W+(s.B+s.J)*(2*h)+1 ≤ 27600000 ∧
   rectDebit h (nodeRows s) (groupedPoleMoment s.B s.J) U < area U * rawSum s h W
 
 lemma profitable_of {x : Box} {m g R Q I0 N L0 : ℕ}
@@ -88,10 +88,10 @@ lemma profitable_of {x : Box} {m g R Q I0 N L0 : ℕ}
     (hsm : 2*x.r ≤ m) (hms : m+x.r ≤ x.d+1)
     (hN : 262144 * sixPerNode (m-2*x.r) x.r = 6*N)
     (hL : momentEstimate x.d x.r = L0)
-    (hgood : ∀ h : ℕ, 3695 ≤ h → h ≤ 4431 →
+    (hgood : ∀ h : ℕ, 3685 ≤ h → h ≤ 4569 →
       let W := room h m g
       let a := (x.a+1)*(x.b+1)
-      x.d*(131071-h) ≤ W+1 ∧ W+2*h*g < m*178846 ∧
+      x.d*(131071-h) ≤ W+1 ∧ W+2*h*g < m*178837 ∧
       W+(x.d+x.r)*(2*h)+1 ≤ 27600000 ∧
       a*N + h*(x.a+x.b+2)*L0 + a*((131071-h)*Q) < a*((W+1)*R + I0)) :
     Profitable x m g := by
@@ -120,24 +120,24 @@ lemma profitable_of {x : Box} {m g R Q I0 N L0 : ℕ}
   exact lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_left _ hm) _) hx
 
 
-lemma volume1 : Profitable bound1 85 0 := by
-  refine profitable_of (R := 2862) (Q := 186642) (I0 := 35568) (N := 19674169344) (L0 := 5774377)
+lemma volume1 : Profitable bound1 82 0 := by
+  refine profitable_of (R := 2665) (Q := 167830) (I0 := 31850) (N := 17656184832) (L0 := 5024682)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide)
     (by decide) (by decide) (by decide +kernel) ?_
   intro h hlo hhi
   simp only [room,bound1]
   omega
 
-lemma volume2 : Profitable bound2 95 1 := by
-  refine profitable_of (R := 3555) (Q := 259280) (I0 := 49300) (N := 27270840320) (L0 := 8956669)
+lemma volume2 : Profitable bound2 94 1 := by
+  refine profitable_of (R := 3525) (Q := 255320) (I0 := 48865) (N := 26637762560) (L0 := 8742194)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide)
     (by decide) (by decide) (by decide +kernel) ?_
   intro h hlo hhi
   simp only [room,bound2]
   omega
 
-lemma volume6 : Profitable bound6 141 5 := by
-  refine profitable_of (R := 7722) (Q := 836220) (I0 := 158928) (N := 87695556608) (L0 := 42619778)
+lemma volume6 : Profitable bound6 137 5 := by
+  refine profitable_of (R := 7502) (Q := 793540) (I0 := 154198) (N := 82251350016) (L0 := 39238708)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide)
     (by decide) (by decide) (by decide +kernel) ?_
   intro h hlo hhi

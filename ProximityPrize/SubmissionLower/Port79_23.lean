@@ -1482,7 +1482,7 @@ theorem low_graph_triple {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
   exact (div_lt_iff₀ hp).mp (lt_add_of_pos_right _ he)
 
 /-- After computing the ordinary volume limit the low triple costs
-11500 times the normalized price. Padding is allowed along the sequence. -/
+9004 times the normalized price. Padding is allowed along the sequence. -/
 theorem low_graph_triple_limit {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 ≤ j)
     (I:Ideal (Jets k 5)) {F G U:Jets K 5} (hf:F ≠ 0) (hg:G ≠ 0) (hu:U ≠ 0)
     (hdeg:five.degrees F = firstCap b j) (hG:G ∈ five.box K (graphCap b j))
@@ -1496,10 +1496,10 @@ theorem low_graph_triple_limit {K:Type*} [Field K] {b j:ℕ} (hb:2 ≤ b) (hj:3 
       (m • t l) (m • firstCap b j) (m • graphCap b j) (m • lowerCap))
     {R₀:ℝ} (hvol:Tendsto (fun l:ℕ =>
       (Nat.factorial 2:ℝ) * Weights.vol₃ five.vol (t l)
-        (firstCap b j) (graphCap b j) lowerCap / (l:ℝ) ^ 2) atTop (𝓝 (11500 * R₀))) :
+        (firstCap b j) (graphCap b j) lowerCap / (l:ℝ) ^ 2) atTop (𝓝 (9004 * R₀))) :
     ∑ P ∈ T,(cycleWeight I P:ℝ) *
         delta (five.along k (graphDirection b j) (graphDirection_pos hb hj)) P 2 ≤
-      11500 * R₀:=by
+      9004 * R₀:=by
   by_contra! h
   have hsmall:= (tendsto_order.mp hvol).2 _ h
   obtain ⟨l,hlt,hl,htl,h3l⟩:= (hsmall.and

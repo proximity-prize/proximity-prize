@@ -45,8 +45,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -68,7 +68,7 @@ variable {G : List (Move × System)} {levels : List ℕ} {l' : List Poly5}
 
 namespace Pool
 
-lemma live {q₀ : ℕ} (h : Portfolio R₀ M B m e q₀ n d b) (hw : Port π m W)
+lemma live {n2 : ℕ} (h : Portfolio R₀ M B m e n n2 d b) (hw : Port π m W)
     (hl : W ≤ mark M F γ) (he : ¬movingAt (liftIdeal W) 4)
     (hy : Transcendental BaseField (gen (liftIdeal W) 0)) :
     pillar W ∧ movingAt (liftIdeal W) 3 := by
@@ -94,7 +94,7 @@ lemma live {q₀ : ℕ} (h : Portfolio R₀ M B m e q₀ n d b) (hw : Port π m 
   · exact h.smallDeg _ _ hs
 
 
-lemma Covering.final {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
+lemma Covering.final {n2 : ℕ} (h : Covering U M T₀ m e n n2 d b v)
     (ha : Allowed U m d b (mark M F γ))
     (h2 : U.noStop (mark M F γ) 2 n) (h1 : U.noStop (mark M F γ) 1 m) :
     stopPaid (mark M F γ) U.step5 v := by
@@ -104,7 +104,7 @@ lemma Covering.final {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
   let cap := h.cap V
   refine ⟨hp,?_⟩
   rw [←h.same V]
-  exact Deep.fiveFixed (h.deep V) cap.flow cap.qpos cap.qe cap.qsmall hr ht hz ha.finish hw cap.small cap.last
+  exact Deep.fiveFixed (h.deep V) cap.flow cap.positive hr ht hz ha.finish hw cap.small cap.last
 
 end Pool
 
@@ -156,8 +156,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -179,7 +179,8 @@ variable {G : List (Move × System)} {levels : List ℕ} {l' : List Poly5}
 
 namespace Pool
 
-lemma Covering.curve {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
+lemma Covering.curve {n2 : ℕ} (h : Covering U M T₀ m e n n2 d b v)
+    (rule : IsolatedJet22JSpec7014)
     (hm : RangeOK M) (hA : A ⊆ Γ) (hw : U.Curve n m W)
     (hl : link M F W γ) (ha : Allowed U m d b (mark M F γ)) :
     U.receipt v n m T₀ A M F γ := by
@@ -192,13 +193,14 @@ lemma Covering.curve {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
   let Δ := A.filter (link M F W)
   by_cases hx : 1 < Δ.card ∧ (∃ x y, Axes (liftIdeal W) x y)
   · have hc := cap.secondary (h.deep W) hq hW.1 hW.2 sc.below hx.2
-    have hg := hq.proper book.along book.tail book.block hc hx.1
-      (fun _ hz => (mem_filter.mp hz).2 : ∀ z ∈ Δ, W ≤ mark M F z)
-    have H := Deep.unconditionalFixed (h.deep W) cap.flow cap.qpos cap.qe hi ht hw.fix hw'
+    have H := Deep.unconditionalFixed (h.deep W) cap.flow cap.positive hi ht hw.fix hw'
       hw.dim hx.2 cap.small cap.cost4
-    exact .inl (.inr (.inr (.inr (shared.curve hw hp hl H book.price hA book.first.main.pay hg))))
-  have hepos : 0 < e := by have := cap.qpos; have := cap.qe; omega
-  have H := Strong.broadFixed cap.flow hepos hi ht hw.fix hw' hw.dim cap.small book.low
+    by_cases hg : graph parameter ∈ W
+    · refine .inr (.inr (.inl (ticket.get hp hl hq.limit H (Costs.filter_all ?_))))
+      exact book.windCap.graph_count rule hm hq book.along book.tail hc
+        ((filter_subset _ _).trans hA) hx.1 (fun _ hz => (mem_filter.mp hz).2) hg
+    · exact .inl (.inr (.inr (.inr (shared.curve hw hp hl H book.price hA book.first.main.pay hg))))
+  have H := Strong.broadFixed cap.flow cap.positive hi ht hw.fix hw' hw.dim cap.small book.low
   refine .inr (.inl (ticket.get hp hl hq.limit H ?_))
   intro E hE ho
   have h0 := book.one
@@ -259,8 +261,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -282,7 +284,7 @@ variable {G : List (Move × System)} {levels : List ℕ} {l' : List Poly5}
 
 namespace Pool
 
-lemma Covering.surface {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
+lemma Covering.surface {n2 : ℕ} (h : Covering U M T₀ m e n n2 d b v)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M) (hA : A ⊆ Γ)
     (hw : U.Surface n W) (hl : link M F W γ) (hγ : γ ∈ A)
     (ha : ∀ y ∈ A, Allowed U m d b (mark M F y)) :
@@ -303,16 +305,16 @@ lemma Covering.surface {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
     have hn := lt_of_le_of_lt cap.step cap.small
     by_cases hv : movingAt (liftIdeal W) 4
     · rcases hq.spatial book.rows (h1 hv) book.j T₀.B.flat.pos book.small hy with hx|hx
-      · have H := Deep.bill3Fixed (h.deep W) cap.qpos cap.qe hi cap.step hw.fix hw' hx hn cap.cost3
+      · have H := Deep.bill3Fixed (h.deep W) cap.positive hi cap.step hw.fix hw' hx hn cap.cost3
         refine .inr (.inr (.inr (shared.surface hw hp hl H (Costs.filter_all ?_))))
         exact Pool.surface (fun V => h.deep V) (fun V => (h.book V).first.main)
-          h.extra rule hm hq (h2 hx) hE hon hek he
-      have H := Deep.flatFixed (h.deep W) cap.flow cap.qpos cap.qe hi cap.step hw.fix hw' hv hw.dim hn cap.flat
+          h.extra book.hsn rule hm hq (h2 hx) hE hon hek he
+      have H := Deep.flatFixed (h.deep W) cap.flow cap.positive hi cap.step hw.fix hw' hv hw.dim hn cap.flat
       exact .inr (.inl (ticket.get hp hl hq.bound H
         (Costs.filter_all (book.zone.adaptive hm hE hq book.flat (h1 hv) hv hx hon))))
     obtain ⟨hpill,hv'⟩ := live book hq hl hv hy
     have ht := book.column cap (h.deep W) hq hW sc.below hv'
-    have H := Deep.columnFixed (h.deep W) cap.flow cap.qpos cap.qe hi cap.step hw.fix hw' hv' hw.dim hn book.cost
+    have H := Deep.columnFixed (h.deep W) cap.flow cap.positive hi cap.step hw.fix hw' hv' hw.dim hn book.cost
     refine .inr (.inr (.inl (ticket.get hp hl hq.bound H (Costs.filter_all ?_))))
     exact book.col.pool (h.deep W) rule hm hq hpill ht hE hon hek he
   have H : T₀.B.one.w ≤ visit W U.step3 ⊥ := by
@@ -372,8 +374,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -395,7 +397,7 @@ variable {G : List (Move × System)} {levels : List ℕ} {l' : List Poly5}
 
 namespace Pool
 
-theorem Covering.count {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
+theorem Covering.count {n2 : ℕ} (h : Covering U M T₀ m e n n2 d b v)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M) (hA : A ⊆ Γ)
     (ha : ∀ γ ∈ A, Allowed U m d b (mark M F γ)) :
     (A.card:ℚ) ≤ jointTotal T₀ v := by
@@ -404,8 +406,8 @@ theorem Covering.count {q₀ : ℕ} (h : Covering U M T₀ m e q₀ n d b v)
   intro γ hγ
   rcases U.cases_at (mark M F γ) m n with ⟨W,hw,hl⟩|⟨W,hw,hl⟩|⟨h2,h1⟩
   · exact .inl (h.surface rule hm hA hw hl hγ ha)
-  · exact h.curve hm hA hw hl (ha γ hγ)
-  exact .inr (.inr (h.final (ha γ hγ) h2 h1))
+  · exact h.curve rule hm hA hw hl (ha γ hγ)
+  exact .inr (.inr (.inr (h.final (ha γ hγ) h2 h1)))
 
 end Pool
 
@@ -442,37 +444,32 @@ open scoped ENat
 namespace Rect
 variable {W : Ideal Jets5} {x y f r : Jets5} {l m w : ℕ}
 
-lemma pair_arith_wide {q₀ : ℕ} (hq : 0 < q₀) (hl : l ≤ 4000) (hm : m ≤ 4000)
-    (hw : 10001*q₀*q₀*w ≤ 10000*(l*m)) (hp : 0 < w) :
-    (2*q₀*q₀)*(p7000+m+l)^2*(w-1) < p7000^2*(2*l*m) := by
+lemma pair_arith_wide (hl : l ≤ 4000) (hm : m ≤ 4000)
+    (hw : 10001*w ≤ 10000*(l*m)) (hp : 0 < w) :
+    2*(p7000+m+l)^2*(w-1) < p7000^2*(2*l*m) := by
   have ht : (p7000+m+l)^2 * 10000 ≤ p7000^2*10001 :=
     (Nat.mul_le_mul_right 10000 (Nat.pow_le_pow_left
       (show p7000+m+l ≤ p7000+8000 by omega) 2)).trans (by decide +kernel)
-  have hqq : 0 < q₀*q₀ := Nat.mul_pos hq hq
   apply Nat.lt_of_mul_lt_mul_right (a:=10000)
   calc
-    _ = 2*q₀*q₀*((p7000+m+l)^2*10000)*(w-1) := by ring
-    _ ≤ 2*q₀*q₀*(p7000^2*10001)*(w-1) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ ht)
-    _ = 2*p7000^2*(10001*q₀*q₀*(w-1)) := by ring
-    _ < 2*p7000^2*(10001*q₀*q₀*w) := by
-      apply Nat.mul_lt_mul_of_pos_left _ (by decide)
-      exact Nat.mul_lt_mul_of_pos_left (by omega : w - 1 < w) (by positivity)
+    _ = 2*((p7000+m+l)^2*10000)*(w-1) := by ring
+    _ ≤ 2*(p7000^2*10001)*(w-1) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ ht)
+    _ = 2*p7000^2*(10001*(w-1)) := by ring
+    _ < 2*p7000^2*(10001*w) := Nat.mul_lt_mul_of_pos_left (by omega) (by decide)
     _ ≤ 2*p7000^2*(10000*(l*m)) := Nat.mul_le_mul_left _ hw
     _ = _ := by ring
 
-theorem pair_wide (h : Axes W x y) {q₀ : ℕ} (hq : 0 < q₀) (hf : front W q₀ q₀ l f) (hr : front W q₀ q₀ m r)
-    (hl : l ≤ 4000) (hm : m ≤ 4000) (hw : 10001*q₀*q₀*w ≤ 10000*(l*m)) :
+theorem pair_wide (h : Axes W x y) (hf : front W 1 1 l f) (hr : front W 1 1 m r)
+    (hl : l ≤ 4000) (hm : m ≤ 4000) (hw : 10001*w ≤ 10000*(l*m)) :
     (w:ℕ∞) ≤ localLength (Ideal.span {f} ⊔ Ideal.span {r}) W h.prime := by
   by_cases he : 0 < w
-  · have hp : 0 < l*m := by
-      have : 0 < 10001*q₀*q₀*w := by positivity
-      omega
+  · have hp : 0 < l*m := by omega
     obtain ⟨h1,h2⟩ := Nat.pos_of_mul_pos_right hp, Nat.pos_of_mul_pos_left hp
     have ht := two_upper h.prime ⊥ (t:=0) (c:=p7000) (hf.short (by unfold p7000;omega)) h1
       (hr.short (by unfold p7000;omega)) h2 p7000
     rw [measure,sup_bot_eq,bot_sup_eq] at ht
-    exact length_compare (two_lower h q₀ hq le_rfl (by decide)) ht
-      (pair_arith_wide hq hl hm hw he)
+    exact length_compare (by simpa using two_lower h (n:=p7000) le_rfl (by decide)) ht
+      (pair_arith_wide hl hm hw he)
   · simp [Nat.eq_zero_of_not_pos he]
 
 end Rect
@@ -522,12 +519,12 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
-lemma Second.paid {q₀ : ℕ} (h : Second R₀ d b W) (π : Pilot R₀ n) (hp : BelowPoint W)
-    (hh : Deep R₀ e q₀ m) (hq : 0 < q₀) (ht : b ≤ m) (hc : b < 4000)
-    (hw : 10001*q₀*q₀*w ≤ 10000*((b+1)*(b+1-d)))
+lemma Second.paid (h : Second R₀ d b W) (π : Pilot R₀ n) (hp : BelowPoint W)
+    (hh : Deep R₀ e m) (ht : b ≤ m) (hc : b < 4000)
+    (hw : 10001*w ≤ 10000*((b+1)*(b+1-d)))
     (hx : ∃ x y, Axes (liftIdeal W) x y) :
     w ≤ times2 π W := by
   obtain ⟨f,r,hf,hr,hL⟩ := h.choose π hp
@@ -535,12 +532,11 @@ lemma Second.paid {q₀ : ℕ} (h : Second R₀ d b W) (π : Pilot R₀ n) (hp :
   apply hL.length h.prime
   rw [pack_length _ h.prime,Ideal.ofList_cons,Ideal.ofList_singleton,
     liftIdeal,Ideal.map_sup,Ideal.map_span,Ideal.map_span,Set.image_singleton,Set.image_singleton]
-  exact pair_wide ha hq (hh.order ht h.here hf) (hh.order ht h.here hr)
+  exact pair_wide ha (hh.order ht h.here hf) (hh.order ht h.here hr)
     (by omega) (by omega) hw
 
-lemma SliceBudget.large {q₀ : ℕ} (h : SliceBudget R₀ D E G w t) (π : Pilot R₀ n) (hm : RangeOK M)
-    (hh : Deep R₀ e q₀ m) (hq : 0 < q₀) (ht : b ≤ m) (hc : b < 4000)
-    (hw : 10001*q₀*q₀*w ≤ 10000*((b+1)*(b+1-d)))
+lemma SliceBudget.large (h : SliceBudget R₀ D E G w t) (π : Pilot R₀ n) (hm : RangeOK M)
+    (hh : Deep R₀ e m) (ht : b ≤ m) (hc : b < 4000) (hw : 10001*w ≤ 10000*((b+1)*(b+1-d)))
     (hs : Δ ⊆ Γ)
     (ho : ∀ γ ∈ Δ, ∃ W, Second R₀ d b W ∧ Grounded W ∧ (∃ x y, Axes (liftIdeal W) x y) ∧
       W ≤ mark M F γ) :
@@ -548,7 +544,7 @@ lemma SliceBudget.large {q₀ : ℕ} (h : SliceBudget R₀ D E G w t) (π : Pilo
   apply h.total (π:=π) (d:=d) (b:=b) hm hs
   intro γ hγ
   obtain ⟨W,hW,hf,hx,hl⟩ := ho _ hγ
-  exact ⟨W,⟨hW,hf,hW.paid π ⟨_,_,hl⟩ hh hq ht hc hw hx⟩,hl⟩
+  exact ⟨W,⟨hW,hf,hW.paid π ⟨_,_,hl⟩ hh ht hc hw hx⟩,hl⟩
 
 
 
@@ -601,8 +597,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -698,8 +694,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -802,8 +798,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -927,8 +923,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -953,9 +949,9 @@ lemma coeff_lower (i : Fin 4) (f : Poly5) (k : ℕ) :
   rw [if_neg (show k ∉ range (f.natDegree+1) by simp;omega),
     Polynomial.coeff_eq_zero_of_natDegree_lt (by omega),map_zero]
 
-lemma chain_dual (e q₀ k : ℕ) (l : List (Fin 5)) (f : Poly5) :
+lemma chain_dual (e k : ℕ) (l : List (Fin 5)) (f : Poly5) :
     iterateD l (dual (f.coeff k)) = 0 ∨
-      ∃ s : List (Fin 5), wordWt e q₀ s = wordWt e q₀ l ∧
+      ∃ s : List (Fin 5), wordWt e s = wordWt e l ∧
         iterateD l (dual (f.coeff k)) = dual ((partials s f).coeff k) := by
   induction l using List.reverseRecOn generalizing f with
   | nil =>
@@ -971,7 +967,7 @@ lemma chain_dual (e q₀ k : ℕ) (l : List (Fin 5)) (f : Poly5) :
     rw [deriv_dual,←coeff_lower]
     rcases ih (lower t.castSucc f) with h|⟨l,hm,hf⟩
     · exact .inl h
-    have hs : stepWt e q₀ t.castSucc = stepWt e q₀ (jump t) := by fin_cases t <;> rfl
+    have hs : stepWt e t.castSucc = stepWt e (jump t) := by fin_cases t <;> rfl
     have ht : partials (l++[t.castSucc]) f = partials l (lower t.castSucc f) := by
       apply (pack BaseField).injective
       rw [packed_partials,packed_partials,packed_lower,iterateD_append]

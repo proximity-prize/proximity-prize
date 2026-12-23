@@ -45,8 +45,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -70,11 +70,11 @@ variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
 open Koala7000.StaticDiff (staticJetPoint)
 
-def value (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def value (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (q : Poly4) (γ : K) (i : ℕ) :=
   MvPolynomial.eval (staticJetPoint M F γ) (zCoeff i q)
 
-def clear (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def clear (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (q : Poly4) (γ : K) := ∃ i, value M F q γ i ≠ 0
 
 lemma bright (hq : clear M F q γ) :
@@ -165,8 +165,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -188,7 +188,7 @@ variable {Δ T₀ : Finset K} {C C₀ : Cap4}
 
 variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
-def litSet (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def litSet (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A r : ℕ) :=
   Γ.filter fun γ => ∃ q, Hold M F D w A r q ∧ clear M F q γ
 
@@ -214,16 +214,16 @@ lemma dark (h : γ ∈ Γ \ litSet M F D w A r) (hq : Hold M F D w A r q) (i : �
   obtain ⟨hγ,hh⟩ := mem_sdiff.mp h
   exact hh (mem_filter.mpr ⟨hγ,q,hq,i,hn⟩)
 
-lemma grant {q₀ : ℕ} (hq : Hold M F D w A r q) (hΔ : Δ ⊆ Γ) (hg : ∀ γ ∈ Δ, clear M F q γ)
-    (hq₀ : 0 < q₀) (he : 0 < e) (hb : spend 47777 (3*M.overhead.toNat) e q₀ m ≤ r) :
-    Grant M F Δ (Slim.box D w) A 0 e q₀ m (Polynomial.C q) := by
+lemma grant (hq : Hold M F D w A r q) (hΔ : Δ ⊆ Γ) (hg : ∀ γ ∈ Δ, clear M F q γ)
+    (he : 0 < e) (hb : spend 47768 (3*M.overhead.toNat) e m ≤ r) :
+    Grant M F Δ (Slim.box D w) A 0 e m (Polynomial.C q) := by
   refine ⟨⟨⟨by simp,?_⟩,?_⟩,fun _ hγ => bright (hg _ hγ)⟩
   · intro j
     cases j with
     | zero => rw [Polynomial.coeff_C_zero];exact hq.cap
     | succ j => simp [HasCap4]
   intro γ hγ l hl
-  exact (reserve.budget (hq.deep _ (hΔ hγ)) hq₀ he hb) l (Nat.lt_succ_of_le hl)
+  exact (reserve.budget (hq.deep _ (hΔ hγ)) he hb) l (Nat.lt_succ_of_le hl)
 
 end
 end Koala7054.Layer
@@ -271,8 +271,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -387,8 +387,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -417,7 +417,7 @@ variable {T G₀ G₂ : ℚ} {s : Finset Poly4}
 def rate (C : Cap4) := slope C.1 C.2.2.2 / power C
 def belt (C : Cap4) := rise C.1 C.2.2.2 / power C
 def quad (C : Cap4) (T : ℚ) :=
-  600000 / (rate C)^2 + T / (rate C * belt C)
+  600000 / (rate C)^2 + 2 * T / (rate C * (rate C + 2 * belt C))
 
 def price (G B x : ℚ) := G*x^3 + B*x^2
 
@@ -435,19 +435,25 @@ lemma extra_bound {P₀ : Cap4} (ha : 0 < rate C) (hb : 0 < belt C)
   have hw : t ≤ w := Nat.cast_le.mpr ((le_max_left _ _).trans hp.2.2.1)
   have hd : 0 ≤ d := Nat.cast_nonneg _
   have hu : 0 ≤ w := Nat.cast_nonneg _
+  have ht0 : 0 ≤ t := Nat.cast_nonneg _
   have h₁ : 600000*d*d ≤ 600000/a^2 * (a*d+b*w)^2 := by
     have hh : a*d ≤ a*d+b*w := le_add_of_nonneg_right (mul_nonneg hb.le hu)
     rw [div_mul_eq_mul_div]
     apply (le_div_iff₀ (pow_pos ha 2)).mpr
     linarith only [pow_le_pow_left₀ (mul_nonneg ha.le hd) hh 2]
-  have h₂ : 2*T*(t*(2*d-t)) ≤ T/(a*b)*(a*d+b*w)^2 := by
+  have h₂ : 2*T*(t*(2*d-t)) ≤ 2*T/(a*(a+2*b))*(a*d+b*w)^2 := by
+    have hab : 0 < a*(a+2*b) := mul_pos ha (by linarith)
     rw [div_mul_eq_mul_div]
-    apply (le_div_iff₀ (mul_pos ha hb)).mpr
-    have hh : 2*(t*(2*d-t))*(a*b) ≤ (a*d+b*w)^2 := by
-      have hq := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hw hd) (mul_pos ha hb).le
-      have hp' := mul_nonneg (sq_nonneg t) (mul_pos ha hb).le
-      linarith only [hq,hp',sq_nonneg (a*d-b*w)]
-    linarith only [mul_le_mul_of_nonneg_left hh ht]
+    apply (le_div_iff₀ hab).mpr
+    have hle : a*d+b*t ≤ a*d+b*w := by linarith [mul_le_mul_of_nonneg_left hw hb.le]
+    have hsq1 : (a*d+b*t)^2 ≤ (a*d+b*w)^2 :=
+      pow_le_pow_left₀ (add_nonneg (mul_nonneg ha.le hd) (mul_nonneg hb.le ht0)) hle 2
+    have hident : (a*d+b*t)^2 - t*(2*d-t)*(a*(a+2*b)) = (a*(d-t)-b*t)^2 := by ring
+    have hh : t*(2*d-t)*(a*(a+2*b)) ≤ (a*d+b*w)^2 := by
+      linarith only [hsq1, hident, sq_nonneg (a*(d-t)-b*t)]
+    have hm := mul_le_mul_of_nonneg_left hh (show 0 ≤ 2*T by linarith)
+    have hre : 2*T*(t*(2*d-t))*(a*(a+2*b)) = 2*T*(t*(2*d-t)*(a*(a+2*b))) := by ring
+    linarith only [hm, hre]
   rw [extra,square_P,he,quad,add_mul]
   exact add_le_add h₁ h₂
 
@@ -514,8 +520,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -632,8 +638,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -734,8 +740,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -835,8 +841,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 

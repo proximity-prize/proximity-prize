@@ -45,8 +45,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -74,8 +74,8 @@ lemma Second.frozenAt (h : Second R₀ d b W) (hv : ¬movingAt (liftIdeal W) 4)
   rw [Ideal.mem_map_C_iff]
   exact fun i => frozen_coeff h.prime hv (h.here _ hf) (hs _ _ hf) i
 
-def asleep (R₀ : Ramp) (b : ℕ) (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (A : Finset K) :=
+def asleep (R₀ : Ramp) (b : ℕ) (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (A : Finset K) :=
   A.filter fun γ => frozenAt R₀ b (mark M F γ)
 
 def unionPool (R₀ R₁ : Ramp) (b : ℕ) (hs : R₀.floor ≤ R₁.floor) : Pool where
@@ -92,18 +92,18 @@ def unionPool (R₀ R₁ : Ramp) (b : ℕ) (hs : R₀.floor ≤ R₁.floor) : Po
     intro W V ho
     simp only [frozenAt,ho]
 
-lemma dense.steady {c : Class4} {q₀ : ℕ} (hs : Δ ⊆ A) :
-    dense M F A c b₀ e q₀ m ≤ dense M F Δ c b₀ e q₀ m :=
+lemma dense.steady {c : Class4} (hs : Δ ⊆ A) :
+    dense M F A c b₀ e m ≤ dense M F Δ c b₀ e m :=
   fun _ hf => ⟨hf.1,fun _ hγ => hf.2 _ (hs hγ)⟩
 
-lemma dense.fewer {c : Class4} {q₀ : ℕ} (hs : Δ ⊆ A)
-    (h : ¬baseOf (dense M F A c b₀ e q₀ m) ⊥) : ¬baseOf (dense M F Δ c b₀ e q₀ m) ⊥ :=
+lemma dense.fewer {c : Class4} (hs : Δ ⊆ A)
+    (h : ¬baseOf (dense M F A c b₀ e m) ⊥) : ¬baseOf (dense M F Δ c b₀ e m) ⊥ :=
   fun he => h (fun f hf => he f (dense.steady hs hf))
 
-lemma weightedRamp.mono {c : Class4} {q₀ : ℕ} (hs : Δ ⊆ A)
-    (h : ¬baseOf (dense M F A c b₀ e q₀ m) ⊥) :
-    (weightedRamp M F A c b₀ e q₀ m h).floor ≤
-      (weightedRamp M F Δ c b₀ e q₀ m (dense.fewer hs h)).floor :=
+lemma weightedRamp.mono {c : Class4} (hs : Δ ⊆ A)
+    (h : ¬baseOf (dense M F A c b₀ e m) ⊥) :
+    (weightedRamp M F A c b₀ e m h).floor ≤
+      (weightedRamp M F Δ c b₀ e m (dense.fewer hs h)).floor :=
   fun _ => dense.steady hs
 
 lemma slice_degree {c : Cap4} (hp : HasCap4 p (c,a)) : p.degreeOf 3 ≤ a := by
@@ -159,8 +159,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -177,35 +177,35 @@ variable {p q : Poly4} {a₀ b₀ d₀ w₀ g : ℕ} {x y : Jets5} {J : Ideal Je
 
 variable {R₁ : Ramp}
 
-abbrev central (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
-    (A : Finset K) (c : Cap4) (a b₀ e q₀ m : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) :=
-  weightedRamp M F A (c,a) b₀ e q₀ m h
+abbrev central (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
+    (A : Finset K) (c : Cap4) (a b₀ e m : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) :=
+  weightedRamp M F A (c,a) b₀ e m h
 
-variable {q₀ : ℕ} {h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥}
+variable {h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥}
 
-abbrev resting (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) :=
-  asleep (central M F A c a b₀ e q₀ m h) b M F A
+abbrev resting (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) :=
+  asleep (central M F A c a b₀ e m h) b M F A
 
-lemma resting.sub (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) :
+lemma resting.sub (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) :
     resting b h ⊆ A := filter_subset _ _
 
-abbrev switched (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) :=
-  weightedRamp M F (resting b h) (c,a) b₀ e q₀ m (dense.fewer (resting.sub b h) h)
+abbrev switched (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) :=
+  weightedRamp M F (resting b h) (c,a) b₀ e m (dense.fewer (resting.sub b h) h)
 
-abbrev groupPool (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) :=
-  unionPool (central M F A c a b₀ e q₀ m h) (switched b h) b (weightedRamp.mono (resting.sub b h) h)
+abbrev groupPool (b : ℕ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) :=
+  unionPool (central M F A c a b₀ e m h) (switched b h) b (weightedRamp.mono (resting.sub b h) h)
 
 lemma dual_up (hf : HasCap4 p (c,b₀)) : Size (swapZVConj p) (c,a) b₀ := by
   have hs := dual_size hf
   exact ⟨hs.deg,fun i => hasCap4_mono (by simp [leClass4,leCap4]) (hs.cap i)⟩
 
-theorem dual_mem (hs : A ⊆ Γ) (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥)
-    (hf : f ∈ dense M F A (c,a) b₀ e q₀ (2*(m-b))) (hk : HasCap4 (f.coeff k) (c,b₀)) :
+theorem dual_mem (hs : A ⊆ Γ) (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥)
+    (hf : f ∈ dense M F A (c,a) b₀ e (2*(m-b))) (hk : HasCap4 (f.coeff k) (c,b₀)) :
     swapZVConj (f.coeff k) ∈ (switched b h).floor b := by
   refine ⟨dual_up hk,?_⟩
   intro γ hγ l hl
   change iterateD l (dual (f.coeff k)) ∈ _
-  rcases chain_dual e q₀ k l f with h0|⟨s,hs',he⟩
+  rcases chain_dual e k l f with h0|⟨s,hs',he⟩
   · rw [h0];exact Ideal.zero_mem _
   obtain ⟨hγ',hv⟩ := mem_filter.mp hγ
   rw [he,in_dual (hs hγ'),base,mem_pack]
@@ -262,8 +262,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -278,32 +278,32 @@ open Koala7000.StaticDiff (IsZFree zCoeff isZFree_zCoeff hasCap4_zCoeff sum_zCoe
 open Koala7000.FloorBeforeFrob (swapZVConj)
 variable {p q : Poly4} {a₀ b₀ d₀ w₀ g : ℕ} {x y : Jets5} {J : Ideal Jets5}
 
-variable {q₀ : ℕ} {h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥}
+variable {h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥}
 
-lemma groupPool.includes (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) (b : ℕ) (W : Ideal Poly5) :
-    (central M F A c a b₀ e q₀ m h).floor ≤ ((groupPool b h).atV W).floor := by
+lemma groupPool.includes (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) (b : ℕ) (W : Ideal Poly5) :
+    (central M F A c a b₀ e m h).floor ≤ ((groupPool b h).atV W).floor := by
   simp only [groupPool,unionPool]
   split
   · exact weightedRamp.mono (resting.sub b h) h
   exact le_rfl
 
-lemma groupPool.marks (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥) (b : ℕ) (hγ : γ ∈ A) :
+lemma groupPool.marks (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥) (b : ℕ) (hγ : γ ∈ A) :
     (groupPool b h).finish m (mark M F γ) := by
   simp only [Pool.finish,groupPool,unionPool]
   split
   next hv => exact dense.marks (show γ ∈ resting b h from mem_filter.mpr ⟨hγ,hv⟩)
   exact dense.marks hγ
 
-lemma groupPool.fixed (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥)
-    (hv : frozenAt (central M F A c a b₀ e q₀ m h) b V) (hs : V ≤ W) :
+lemma groupPool.fixed (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥)
+    (hv : frozenAt (central M F A c a b₀ e m h) b V) (hs : V ≤ W) :
     (groupPool b h).atV W = switched b h := by
   simp only [groupPool,unionPool,ite_eq_left (hv.rise hs)]
 
-lemma groupPool.again (h : ¬baseOf (dense M F A (c,a) b₀ e q₀ m) ⊥)
-    (hs : A ⊆ Γ) (hf : f ∈ dense M F A (c,a) b₀ e q₀ (2*(m-b)))
+lemma groupPool.again (h : ¬baseOf (dense M F A (c,a) b₀ e m) ⊥)
+    (hs : A ⊆ Γ) (hf : f ∈ dense M F A (c,a) b₀ e (2*(m-b)))
     (hc : ∀ k, HasCap4 (f.coeff k) (c,b₀)) (hp : b₀ < p7000)
     (ht : Visible f (mark M F γ)) (hγ : γ ∈ A) (hl : V ≤ mark M F γ)
-    (hv : Second (central M F A c a b₀ e q₀ m h) d b V) (hw : V ≤ W)
+    (hv : Second (central M F A c a b₀ e m h) d b V) (hw : V ≤ W)
     (hb : baseOf (((groupPool b h).atV W).floor b) V) :
     movingAt (liftIdeal V) 4 := by
   by_contra hm
@@ -362,8 +362,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -381,18 +381,18 @@ variable {p q : Poly4} {a₀ b₀ d₀ w₀ g : ℕ} {x y : Jets5} {J : Ideal Je
 def cloud (R₀ : Ramp) (d b : ℕ) (P : Ideal Poly5) :=
   ∃ W, Second R₀ d b W ∧ Grounded W ∧ (∃ x y, Axes (liftIdeal W) x y) ∧ W ≤ P
 
-lemma groupPool.allowed {q₀ : ℕ} (h : ¬baseOf (dense M F A (cutBox d₀ w a) b₀ e q₀ m) ⊥)
+lemma groupPool.allowed (h : ¬baseOf (dense M F A (cutBox d₀ w a) b₀ e m) ⊥)
     (hs : A ⊆ Γ) (hγ : γ ∈ A)
-    (hf : f ∈ dense M F A (cutBox d₀ w a) b₀ e q₀ (2*(m-b)))
+    (hf : f ∈ dense M F A (cutBox d₀ w a) b₀ e (2*(m-b)))
     (hc : ∀ k, HasCap4 (f.coeff k) (cutBox d₀ w b₀))
     (ht : Visible f (mark M F γ))
-    (hq : Polynomial.C q ∈ dense M F A (cutBox d₀ w a) b₀ e q₀ (m-b))
+    (hq : Polynomial.C q ∈ dense M F A (cutBox d₀ w a) b₀ e (m-b))
     (hr : Signal q (mark M F γ))
-    (hd : d ≤ b) (hq₀ : 0 < q₀) (hqe : q₀ ≤ e) (hn : 2*((m-b)/q₀+1) ≤ g+1) (hg : g < p7000)
+    (hd : d ≤ b) (he : 0 < e) (hn : 2*((m-b)+1) ≤ g+1) (hg : g < p7000)
     (hw : w ≤ g+g) (hx : d₀+a+b₀ < p7000)
-    (hu : Tuned (dense M F A (cutBox d₀ w a) b₀ e q₀ (m-b)) d₀ w a b₀ g g)
-    (ha : OpenAt (weightedRamp M F A (cutBox d₀ w a) b₀ e q₀ m h) 4 d (mark M F γ))
-    (hz : ¬cloud (weightedRamp M F A (cutBox d₀ w a) b₀ e q₀ m h) d b (mark M F γ)) :
+    (hu : Tuned (dense M F A (cutBox d₀ w a) b₀ e (m-b)) d₀ w a b₀ g g)
+    (ha : OpenAt (weightedRamp M F A (cutBox d₀ w a) b₀ e m h) 4 d (mark M F γ))
+    (hz : ¬cloud (weightedRamp M F A (cutBox d₀ w a) b₀ e m h) d b (mark M F γ)) :
     Allowed (groupPool b h) m d b (mark M F γ) := by
   refine ⟨groupPool.marks h b hγ,?_⟩
   intro W hW
@@ -400,15 +400,15 @@ lemma groupPool.allowed {q₀ : ℕ} (h : ¬baseOf (dense M F A (cutBox d₀ w a
   refine ⟨fun V hp hl hc hv => ha V hp (hl.trans hW) hc (fun f hf => hv f (hi _ hf)),?_⟩
   intro V hp hl hd' hb
   have hl' := hl.trans hW
-  have ht' : baseOf ((weightedRamp M F A (cutBox d₀ w a) b₀ e q₀ m h).floor b) V :=
+  have ht' : baseOf ((weightedRamp M F A (cutBox d₀ w a) b₀ e m h).floor b) V :=
     fun f hf => hb f (hi _ hf)
-  have hs' : Second (weightedRamp M F A (cutBox d₀ w a) b₀ e q₀ m h) d b V :=
+  have hs' : Second (weightedRamp M F A (cutBox d₀ w a) b₀ e m h) d b V :=
     ⟨hp,le_antisymm (Nat.le_of_not_gt fun hl =>
       ha V hp hl' hl (base_weaken ht' hd)) hd',ht',ha.along hl',hd⟩
   have hm := groupPool.again h hs hf hc (by omega) ht hγ hl' hs' hl hb
   have hcq : HasCap4 q (cutBox d₀ w a) := by simpa using hq.1.cap 0
   have hv := (hr.along hl').cross hp ((slice_degree hcq).trans_lt (by omega)) (ht' _ hq) hm
-  exact hz ⟨V,hs',(hu.no_peak hp hs'.dim hq₀ hqe hn hg hw hx ht').resolve_left (not_not.mpr hv),
+  exact hz ⟨V,hs',(hu.no_peak hp hs'.dim he hn hg hw hx ht').resolve_left (not_not.mpr hv),
     hv,hl'⟩
 
 
@@ -460,8 +460,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -576,8 +576,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -689,8 +689,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -801,8 +801,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -824,7 +824,7 @@ lemma lineFee.product (hx : x ≠ 0) (hy : y ≠ 0) (k d : ℕ) :
   simp only [lineFee,degreeOf_mul_eq (pow_ne_zero _ hx) hy,degreeOf_pow_eq _ _ _ hx]
   ring
 
-def charged (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def charged (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (k d : ℕ) (y : Jets5) (γ : K) :=
   ∃ x : Jets5, Prime x ∧ x.totalDegree < p7000 ∧
     x.degreeOf 0 ≤ k ∧ x.degreeOf 1 = 0 ∧ x.degreeOf 2 = 0 ∧
@@ -907,8 +907,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -936,17 +936,16 @@ lemma Lit.wake {U : System} (h : Lit U V) (hl : W ≤ V)
     (frozen_coeff hp hh (hb r hr) ((hs r hr).deg.trans_lt he) i)
   exact .inl ⟨x,hx,hz⟩
 
-lemma Deep.large {q₀ : ℕ} (h : Deep R₀ e q₀ m) (hq : 0 < q₀) (hd : d ≤ m) (hl : d/q₀ < p7000)
+lemma Deep.large (h : Deep R₀ e m) (hd : d ≤ m) (hl : d < p7000)
     (hp : V.IsPrime) (hb : baseOf (R₀.floor d) V)
     (hs : liftIdeal V = Ideal.span {x}) (ha : awake (liftIdeal V))
-    (hf : f ∈ R₀.floor 0) : x^(d/q₀+1) ∣ pack BaseField f := by
+    (hf : f ∈ R₀.floor 0) : x^(d+1) ∣ pack BaseField f := by
   have hw : (liftIdeal V).IsPrime := Ideal.map_isPrime_of_equiv _
-  have ht (i : Fin 5) (hi : stepWt e q₀ i = q₀) (hm : movingAt (liftIdeal V) i) :
-      x^(d/q₀+1) ∣ pack BaseField f := by
+  have ht (i : Fin 5) (hi : stepWt e i = 1) (hm : movingAt (liftIdeal V) i) :
+      x^(d+1) ∣ pack BaseField f := by
     apply hyper_pow hw hs hm hl
     intro k hk
     rw [←iterateD_copies]
-    have hmul : q₀ * k ≤ d := (Nat.mul_le_mul_left q₀ (Nat.le_of_lt_succ hk)).trans (Nat.mul_div_le d q₀)
     exact h hd hb hf _ (by rw [wordWt_copies,hi];omega)
   exact ha.elim (ht 3 rfl) (ht 4 rfl)
 

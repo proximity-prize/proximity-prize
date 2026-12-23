@@ -136,7 +136,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -420,7 +420,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -567,7 +567,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -685,7 +685,7 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseDeriv : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
@@ -779,14 +779,14 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseSteps : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
-/-- The two label coordinates have weight q. Each scalar jet coordinate has weight e. -/
-def stepWt (e q : ℕ) (t : Fin 5) : ℕ := if t.val < 3 then e else q
+/-- The two label coordinates have weight one. Each scalar jet coordinate has weight e. -/
+def stepWt (e : ℕ) (t : Fin 5) : ℕ := if t.val < 3 then e else 1
 
-def wordWt (e q : ℕ) (w : List (Fin 5)) := (w.map (stepWt e q)).sum
+def wordWt (e : ℕ) (w : List (Fin 5)) := (w.map (stepWt e)).sum
 
 def iterateD : List (Fin 5) → Jets5 → Jets5
   | [], p => p
@@ -797,8 +797,8 @@ def partials (w : List (Fin 5)) (f : Poly5) :=
 
 variable {w w' : List (Fin 5)}
 
-lemma wordWt_append (e q : ℕ) (w w' : List (Fin 5)) :
-    wordWt e q (w++w') = wordWt e q w + wordWt e q w' := by simp [wordWt]
+lemma wordWt_append (e : ℕ) (w w' : List (Fin 5)) :
+    wordWt e (w++w') = wordWt e w + wordWt e w' := by simp [wordWt]
 
 lemma iterateD_append (w w' : List (Fin 5)) (p : Jets5) :
     iterateD (w++w') p = iterateD w (iterateD w' p) := by
@@ -829,9 +829,9 @@ lemma iterateD_smul (w : List (Fin 5)) (k : BaseField) (p : Jets5) :
   induction w <;> simp only [iterateD, *]
   simp [MvPolynomial.smul_eq_C_mul,Derivation.leibniz]
 
-def dense (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
-    (A : Finset K) (C : Class4) (b e q m : ℕ) : System where
-  carrier := {f | Size f C b ∧ ∀ γ ∈ A, ∀ w, wordWt e q w ≤ m →
+def dense (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
+    (A : Finset K) (C : Class4) (b e m : ℕ) : System where
+  carrier := {f | Size f C b ∧ ∀ γ ∈ A, ∀ w, wordWt e w ≤ m →
     iterateD w (pack BaseField f) ∈ liftIdeal (mark M F γ)}
   zero_mem' := by
     refine ⟨⟨by simp,by intro i; simpa using hasCap4_zero C⟩,?_⟩
@@ -851,36 +851,36 @@ def dense (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M
     rw [map_smul,iterateD_smul,MvPolynomial.smul_eq_C_mul]
     exact Ideal.mul_mem_left _ _ (hf.2 γ hγ w hw)
 
-lemma dense.marks {γ : K} (hγ : γ ∈ A) : baseOf (dense M F A C b e q m) (mark M F γ) :=
+lemma dense.marks {γ : K} (hγ : γ ∈ A) : baseOf (dense M F A C b e m) (mark M F γ) :=
   fun _ hf => mem_pack.mp (hf.2 γ hγ [] (Nat.zero_le _))
 
-lemma dense.shift (hf : f ∈ dense M F A C b e q m) (h : n + wordWt e q w ≤ m) :
-    partials w f ∈ dense M F A C b e q n := by
+lemma dense.shift (hf : f ∈ dense M F A C b e m) (h : n + wordWt e w ≤ m) :
+    partials w f ∈ dense M F A C b e n := by
   refine ⟨partials_size hf.1 _,?_⟩
   intro γ hγ l hl
   rw [packed_partials,←iterateD_append]
   exact hf.2 γ hγ _ (by rw [wordWt_append];omega)
 
-def weightedRamp (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
-    (A : Finset K) (C : Class4) (b e q m : ℕ)
-    (h : ¬baseOf (dense M F A C b e q m) ⊥) : Ramp where
-  floor := fun j => dense M F A C b e q (m-j)
+def weightedRamp (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
+    (A : Finset K) (C : Class4) (b e m : ℕ)
+    (h : ¬baseOf (dense M F A C b e m) ⊥) : Ramp where
+  floor := fun j => dense M F A C b e (m-j)
   rises := by
     intro i j hij f hf
     exact ⟨hf.1,fun γ hγ w hw => hf.2 γ hγ w (by omega)⟩
   starts := h
 
-def Deep (R₀ : Ramp) (e q m : ℕ) :=
+def Deep (R₀ : Ramp) (e m : ℕ) :=
   ∀ {i j : ℕ} {V : Ideal Poly5} {f : Poly5}, j ≤ m →
-    baseOf (R₀.floor j) V → f ∈ R₀.floor i → ∀ w, i + wordWt e q w ≤ j →
+    baseOf (R₀.floor j) V → f ∈ R₀.floor i → ∀ w, i + wordWt e w ≤ j →
       iterateD w (pack BaseField f) ∈ liftIdeal V
 
-lemma weightedRamp.deep (h : ¬baseOf (dense M F A C b e q m) ⊥) :
-    Deep (weightedRamp M F A C b e q m h) e q m := by
+lemma weightedRamp.deep (h : ¬baseOf (dense M F A C b e m) ⊥) :
+    Deep (weightedRamp M F A C b e m h) e m := by
   intro i j V f hj hv hf w hw
   rw [←packed_partials,mem_pack]
   exact hv _ (dense.shift (m:=m-i) (n:=m-j) (w:=w) (M:=M) (F:=F) (A:=A)
-    (C:=C) (b:=b) (e:=e) (q:=q) hf (by omega))
+    (C:=C) (b:=b) (e:=e) hf (by omega))
 
 
 end Ladder
@@ -915,48 +915,45 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseOrder : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
-lemma wordWt_copies (e q : ℕ) (i : Fin 5) (n : ℕ) :
-    wordWt e q (List.replicate n i) = stepWt e q i * n := by
+lemma wordWt_copies (e : ℕ) (i : Fin 5) (n : ℕ) :
+    wordWt e (List.replicate n i) = stepWt e i * n := by
   simp [wordWt,mul_comm]
 
 lemma iterateD_copies (i : Fin 5) (n : ℕ) (p : Jets5) :
     iterateD (List.replicate n i) p = (pderiv i)^[n] p := by
   induction n <;> simp [List.replicate_succ,iterateD,Function.iterate_succ_apply', *]
 
-lemma stepWt_le (hqe : q ≤ e) (t : Fin 5) : stepWt e q t ≤ e := by
+lemma stepWt_le (he : 0 < e) (t : Fin 5) : stepWt e t ≤ e := by
   unfold stepWt;split <;> omega
 
-lemma stepWt_ge (hqe : q ≤ e) (t : Fin 5) : q ≤ stepWt e q t := by
-  unfold stepWt;split <;> omega
-
-lemma Deep.order (h : Deep R₀ e q m) (hj : j ≤ m)
+lemma Deep.order (h : Deep R₀ e m) (hj : j ≤ m)
     (hb : baseOf (R₀.floor j) V) (hf : f ∈ R₀.floor k) :
-    front (liftIdeal V) q q (j+1-k) (pack BaseField f) := by
+    front (liftIdeal V) 1 1 (j+1-k) (pack BaseField f) := by
   intro r s hrs
   have h' := h hj hb hf (List.replicate r 3 ++ List.replicate s 4) (by
     rw [wordWt_append,wordWt_copies,wordWt_copies]
-    change k + (q*r + q*s) ≤ j
+    change k + (1*r + 1*s) ≤ j
     omega)
   rw [iterateD_append,iterateD_copies,iterateD_copies] at h'
   exact h'
 
-lemma Deep.full (h : Deep R₀ e q m) (hqe : q ≤ e) (hj : j ≤ m)
+lemma Deep.full (h : Deep R₀ e m) (he : 0 < e) (hj : j ≤ m)
     (hb : baseOf (R₀.floor j) V) (hf : f ∈ R₀.floor k) (t : Fin 5) :
-    van t (liftIdeal V) q q e (j+1-k) (pack BaseField f) := by
+    van t (liftIdeal V) 1 1 e (j+1-k) (pack BaseField f) := by
   intro r s l hrs
   have h' := h hj hb hf (List.replicate l t ++ (List.replicate r 3 ++ List.replicate s 4)) (by
     rw [wordWt_append,wordWt_append,wordWt_copies,wordWt_copies,wordWt_copies]
-    change k + (stepWt e q t * l + (q*r + q*s)) ≤ j
-    have hw := Nat.mul_le_mul_right l (stepWt_le hqe t)
+    change k + (stepWt e t * l + (1*r + 1*s)) ≤ j
+    have hw := Nat.mul_le_mul_right l (stepWt_le he t)
     omega)
   rw [iterateD_append,iterateD_append,iterateD_copies,iterateD_copies,iterateD_copies] at h'
   exact h'
 
-lemma Deep.square (h : Deep R₀ e 1 m) (hj : j ≤ m)
+lemma Deep.square (h : Deep R₀ e m) (hj : j ≤ m)
     (hb : baseOf (R₀.floor j) V) (hf : f ∈ R₀.floor k) (ha : k + a + b ≤ j) :
     orderAt V a b f := fun _ _ _ _ => h.order hj hb hf _ _ (by omega)
 
@@ -993,55 +990,55 @@ open scoped ENat
 namespace Rect
 namespace Ladder
 local instance denseRingDenseCharge : CommRing Poly5 := inferInstance
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
-variable {C : Class4} {f r s : Poly5} {m n b a k j d l e q : ℕ} {W V : Ideal Poly5} {A : Finset K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
+variable {C : Class4} {f r s : Poly5} {m n b a k j d l e : ℕ} {W V : Ideal Poly5} {A : Finset K}
 variable {x y p : Jets5} {t : Fin 5} {R₀ : Ramp}
 
 /-- The finite-characteristic correction costs at most one part in ten thousand. -/
 lemma dense_correction (hn : d+m+l ≤ 12000)
-    {w : ℕ} (hq : 0 < q) (he : 0 < e) (hw : 10001*q*q*e*w ≤ 10000*(l*m*d)) (hp : 0 < w) :
-    (6*q*q*e)*(p7000+d+m+l)^3*(w-1) < p7000^3*(6*l*m*d) := by
+    {w : ℕ} (he : 0 < e) (hw : 10001*e*w ≤ 10000*(l*m*d)) (hp : 0 < w) :
+    (6*1*1*e)*(p7000+d+m+l)^3*(w-1) < p7000^3*(6*l*m*d) := by
   have h1 : p7000+d+m+l ≤ p7000+12000 := by omega
   have h2 : (p7000+d+m+l)^3 * 10000 ≤ p7000^3 * 10001 :=
     (Nat.mul_le_mul_right 10000 (Nat.pow_le_pow_left h1 3)).trans (by decide +kernel)
   apply Nat.lt_of_mul_lt_mul_right (a := 10000)
   calc
-    _ = 6*((p7000+d+m+l)^3*10000)*(q*q*e*(w-1)) := by ring
-    _ ≤ 6*(p7000^3*10001)*(q*q*e*(w-1)) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h2)
-    _ = 6*p7000^3*(10001*q*q*e*(w-1)) := by ring
-    _ < 6*p7000^3*(10001*q*q*e*w) := by
+    _ = 6*((p7000+d+m+l)^3*10000)*(e*(w-1)) := by ring
+    _ ≤ 6*(p7000^3*10001)*(e*(w-1)) := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h2)
+    _ = 6*p7000^3*(10001*e*(w-1)) := by ring
+    _ < 6*p7000^3*(10001*e*w) := by
       apply Nat.mul_lt_mul_of_pos_left _ (by decide)
       exact Nat.mul_lt_mul_of_pos_left (by omega) (by positivity)
     _ ≤ 6*p7000^3*(10000*(l*m*d)) := Nat.mul_le_mul_left _ hw
     _ = _ := by ring
 
 lemma Warrants.dense (h : Warrants W [f,r,s] n)
-    (hx : Axes (liftIdeal W) x y) (ht : Axis (liftIdeal W) t p) (hq : 0 < q) (he : 0 < e)
-    (hf : van t (liftIdeal W) q q e l (pack BaseField f))
-    (hr : van t (liftIdeal W) q q e m (pack BaseField r))
-    (hs : van t (liftIdeal W) q q e d (pack BaseField s))
-    (hn : d+m+l ≤ 12000) (hw : 10001*q*q*e*j ≤ 10000*(l*m*d)) : j ≤ n := by
+    (hx : Axes (liftIdeal W) x y) (ht : Axis (liftIdeal W) t p) (he : 0 < e)
+    (hf : van t (liftIdeal W) 1 1 e l (pack BaseField f))
+    (hr : van t (liftIdeal W) 1 1 e m (pack BaseField r))
+    (hs : van t (liftIdeal W) 1 1 e d (pack BaseField s))
+    (hn : d+m+l ≤ 12000) (hw : 10001*e*j ≤ 10000*(l*m*d)) : j ≤ n := by
   have hp := h.path.stop
   apply h.length hp
   rw [of_three,trio_span,pack_length _ hp,liftIdeal,Ideal.map_span,Set.image_insert_eq,
     Set.image_insert_eq,Set.image_singleton]
   by_cases hj : 0 < j
-  · have hpos : 0 < 10000*(l*m*d) := (show 0 < 10001*q*q*e*j by positivity).trans_le hw
+  · have hpos : 0 < 10000*(l*m*d) := (show 0 < 10001*e*j by positivity).trans_le hw
     have h₁ : 0 < l := Nat.pos_of_ne_zero fun hl => by simp [hl] at hpos
     have h₂ : 0 < m := Nat.pos_of_ne_zero fun hm => by simp [hm] at hpos
     have h₃ : 0 < d := Nat.pos_of_ne_zero fun hd => by simp [hd] at hpos
-    exact weighted_length hx ht hq hq he hf h₁ hr h₂ hs h₃
-      (dense_correction hn hq he hw hj)
+    exact weighted_length hx ht (by decide) (by decide) he hf h₁ hr h₂ hs h₃
+      (dense_correction hn he hw hj)
   simp [Nat.eq_zero_of_not_pos hj]
 
-lemma Deep.bill3 (h : Deep R₀ e q m) (hq : 0 < q) (hqe : q ≤ e)
+lemma Deep.bill3 (h : Deep R₀ e m) (he : 0 < e)
     (h₀ : RecordAt R₀ W a b f r s) (hn : n ≤ m)
     (hb : baseOf (R₀.floor n) W) (hL : Warrants W [f,r,s] l)
     (hw : transverse3 W) (hmax : n < 4000)
-    (hpay : 10001*q*q*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
+    (hpay : 10001*e*j ≤ 10000*((n+1)*(n+1-a)*(n+1-b))) : j ≤ l := by
   obtain ⟨⟨x,y,hxy⟩,t,_,p,ht⟩ := hw
-  exact hL.dense hxy ht hq (by omega) (h.full hqe hn hb h₀.head t) (h.full hqe hn hb h₀.mid t)
-    (h.full hqe hn hb h₀.tail t) (by omega) hpay
+  exact hL.dense hxy ht he (h.full he hn hb h₀.head t) (h.full he hn hb h₀.mid t)
+    (h.full he hn hb h₀.tail t) (by omega) hpay
 
 
 end Ladder

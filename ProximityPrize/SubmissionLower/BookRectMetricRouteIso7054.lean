@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -84,8 +84,8 @@ structure Iso where
 def Iso.block (z : Iso) : Cap4 := (z.j,2,1,2)
 def Iso.small (z : Iso) := scaleCap4 z.g z.block
 def Iso.big (z : Iso) := Slim.box z.D z.W
-def Iso.lam (z : Iso) (hi : ℕ) := lamMode1 178846 (131071+hi) z.big
-def Iso.K (z : Iso) (hi : ℕ) := Kcost1 178846 (131071+hi) z.big
+def Iso.lam (z : Iso) (hi : ℕ) := lamMode1 178837 (131071+hi) z.big
+def Iso.K (z : Iso) (hi : ℕ) := Kcost1 178837 (131071+hi) z.big
 
 open Koala7059.Spring (twice)
 
@@ -198,8 +198,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -323,8 +323,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -350,7 +350,7 @@ open Koala7014.CascadePair (lamMode1_mono_k Kcost1_mono_k)
 variable {z : Iso} {hi : ℕ}
 
 lemma IsoOK.guardM (v : IsoOK p hi w r z) (hs : M.overhead.toNat ≤ hi) :
-    1000*lamMode1 178846 (131071+M.overhead.toNat) z.big < 129*p7000 ∧
+    1000*lamMode1 178837 (131071+M.overhead.toNat) z.big < 129*p7000 ∧
     Rect.cost M z.big ≤ (z.K hi:ℚ)/10000 := by
   have hk := Nat.add_le_add_left hs 131071
   refine ⟨(Nat.mul_le_mul_left 1000 (lamMode1_mono_k hk)).trans_lt v.guard,?_⟩
@@ -369,15 +369,15 @@ lemma IsoOK.crown (v : IsoOK p hi w r z) (s : Stock p) (h : Holds p R₀) (u : �
 
 def IsoOK.metric (v : IsoOK p hi w r z) (s : Stock p) (h : Holds p R₀)
     (hs : M.overhead.toNat ≤ hi) (hn : n ≤ p.m) (hr : r < p7000)
-    (b₁ : Wall R₀ p.m p.e p.q p.i p.j l) (hl : l+p.e*r ≤ n) :
-    Metric R₀ M (v.original s p7000) p.m p.e p.q n p.i p.j :=
+    (b₁ : Wall R₀ p.m p.e p.i p.j l) (hl : l+p.e*r ≤ n) :
+    Metric R₀ M (v.original s p7000) p.m p.e n p.i p.j :=
   ⟨_,z.n,l,r,z.small,z.big,s.tri h _ _,v.rate s p7000,v.crown s h p7000,b₁,
     v.compress h hr,hn,hl,v.val s p7000 hs,v.reduction,point_graph,point_graph⟩
 
 def IsoOK.column (v : IsoOK p hi w r z) (s : Stock p) (h : Holds p R₀)
     (hs : M.overhead.toNat ≤ hi) (hn : n ≤ p.m) (hr : r < p7000)
-    (b₁ : Wall R₀ p.m p.e p.q p.i p.j l) (hl : l+p.e*r ≤ n) :
-    ColumnMetric R₀ M (v.original s 0) p.m p.e p.q n p.i p.j :=
+    (b₁ : Wall R₀ p.m p.e p.i p.j l) (hl : l+p.e*r ≤ n) :
+    ColumnMetric R₀ M (v.original s 0) p.m p.e n p.i p.j :=
   ⟨_,z.n,l,r,z.small,z.big,s.tri h _ _,v.rate s 0,v.crown s h 0,b₁,
     v.compress h hr,hn,hl,v.val s 0 hs,v.reduction,le_rfl,le_rfl⟩
 
@@ -431,8 +431,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -460,8 +460,10 @@ variable {z : Iso} {hi : ℕ}
 structure Suite where
   p : Panel
   n : ℕ
+  n2 : ℕ
   start : ℕ
   marks : ℕ
+  marksCol : ℕ
   extra : ℕ
   mu : ℕ
   w₂ : ℕ
@@ -482,31 +484,39 @@ def Suite.volume3 (s : Suite) (j : ℕ) := (j+1)*(j+1-s.p.i)*(j+1-s.p.j)
 def Suite.volume4 (s : Suite) := s.volume3 s.p.m * (s.p.m+1-s.n)
 def Suite.num (s : Suite) (hi : ℕ) := s.surface.K hi*s.eta
 def Suite.den (s : Suite) := 10000*s.w₃
+def Suite.dmax (s : Suite) := s.p.quad 0 / (s.eta * p7000)
+def Suite.windL (s : Suite) := 2 * ((3 * s.dmax + 1) / 2)
+def Suite.windLam (s : Suite) (hi : ℕ) :=
+  lamMode1 178837 (131071 + hi) (Slim.box s.windL s.windL)
+def Suite.windK (s : Suite) (hi : ℕ) :=
+  Kcost1 178837 (131071 + hi) (Slim.box s.windL s.windL)
 
 structure BaseOK (s : Suite) : Prop where
   ep : 0 < s.p.e
-  qp : 0 < s.p.q
-  qe : s.p.q ≤ s.p.e
-  qs : s.p.q ≤ 4000
   small : s.p.D+s.p.a+s.p.b < p7000
   order : s.p.i ≤ s.p.j
   late : s.p.j ≤ s.start
-  fit : s.start+s.p.e*s.marks ≤ s.n
+  sn : s.start ≤ s.n
+  nn2 : s.n ≤ s.n2
+  fit : s.start+s.p.e*s.marks ≤ s.n2
+  fitCol : s.start+s.p.e*s.marksCol ≤ s.n
   step : s.n ≤ s.p.m
+  step2 : s.n2 ≤ s.p.m
   ms : s.p.m < 4000
   ml : s.marks < p7000
-  extra : s.n+s.p.e*s.extra ≤ s.p.m
+  mlCol : s.marksCol < p7000
+  extra : s.n2+s.p.e*s.extra ≤ s.p.m
   xl : s.extra < p7000
   kp : 0 < s.p.k
   kh : s.p.k ≤ 140
   kd : s.p.D ≤ (s.p.g+1)*s.p.k
   gp : s.p.g < p7000
   gw : s.p.w / 2 ≤ s.p.g
-  gi : 2*((s.p.m-s.p.i)/s.p.q+1) ≤ s.p.g+1
+  gi : 2*((s.p.m-s.p.i)+1) ≤ s.p.g+1
   lp : s.p.l < p7000
   zw : s.p.z ≤ s.p.w
   lz : s.p.z ≤ s.p.l+s.p.l
-  lj : 2*((s.p.m-s.p.j)/s.p.q+1) ≤ s.p.l+1
+  lj : 2*((s.p.m-s.p.j)+1) ≤ s.p.l+1
   wp : 2 ≤ s.p.w
   we : s.p.w = 2*(s.p.w/2)
   wd : s.p.w ≤ s.p.D
@@ -515,26 +525,30 @@ structure BaseOK (s : Suite) : Prop where
 
 def BaseOK.run (s : Suite) : Bool :=
   ((((decide (0 < s.p.e) &&
-    (decide (0 < s.p.q) && decide (s.p.q ≤ s.p.e) && decide (s.p.q ≤ 4000)) &&
     (decide (s.p.D+s.p.a+s.p.b < p7000) &&
     decide (s.p.i ≤ s.p.j))) &&
     (decide (s.p.j ≤ s.start) &&
-    (decide (s.start+s.p.e*s.marks ≤ s.n) &&
-    decide (s.n ≤ s.p.m)))) &&
+    (decide (s.start ≤ s.n) &&
+    (decide (s.n ≤ s.n2) &&
+    (decide (s.start+s.p.e*s.marks ≤ s.n2) &&
+    (decide (s.start+s.p.e*s.marksCol ≤ s.n) &&
+    (decide (s.n ≤ s.p.m) &&
+    decide (s.n2 ≤ s.p.m)))))))) &&
     ((decide (s.p.m < 4000) &&
     (decide (s.marks < p7000) &&
-    decide (s.n+s.p.e*s.extra ≤ s.p.m))) &&
+    (decide (s.marksCol < p7000) &&
+    decide (s.n2+s.p.e*s.extra ≤ s.p.m)))) &&
     (decide (s.extra < p7000) &&
     (decide (0 < s.p.k) &&
     decide (s.p.k ≤ 140))))) &&
     (((decide (s.p.D ≤ (s.p.g+1)*s.p.k) &&
     (decide (s.p.g < p7000) &&
     decide (s.p.w / 2 ≤ s.p.g))) &&
-    (decide (2*((s.p.m-s.p.i)/s.p.q+1) ≤ s.p.g+1) &&
+    (decide (2*((s.p.m-s.p.i)+1) ≤ s.p.g+1) &&
     (decide (s.p.l < p7000) &&
     decide (s.p.z ≤ s.p.w)))) &&
     ((decide (s.p.z ≤ s.p.l+s.p.l) &&
-    (decide (2*((s.p.m-s.p.j)/s.p.q+1) ≤ s.p.l+1) &&
+    (decide (2*((s.p.m-s.p.j)+1) ≤ s.p.l+1) &&
     decide (2 ≤ s.p.w))) &&
     ((decide (s.p.w = 2*(s.p.w/2)) &&
     decide (s.p.w ≤ s.p.D)) &&
@@ -543,51 +557,49 @@ def BaseOK.run (s : Suite) : Bool :=
 
 lemma BaseOK.ok (s : Suite) (h : BaseOK.run s = true) : BaseOK s := by
   simp only [BaseOK.run,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨⟨ep,⟨⟨qp,qe⟩,qs⟩⟩,⟨small,order⟩⟩,⟨late,⟨fit,step⟩⟩⟩,⟨⟨ms,⟨ml,extra⟩⟩,⟨xl,⟨kp,kh⟩⟩⟩⟩,⟨⟨⟨kd,⟨gp,gw⟩⟩,⟨gi,⟨lp,zw⟩⟩⟩,⟨⟨lz,⟨lj,wp⟩⟩,⟨⟨we,wd⟩,⟨ap,bp⟩⟩⟩⟩⟩ := h
-  exact ⟨ep,qp,qe,qs,small,order,late,fit,step,ms,ml,extra,xl,kp,kh,kd,gp,gw,gi,lp,zw,lz,lj,wp,we,wd,ap,bp⟩
+  obtain ⟨⟨⟨⟨ep,⟨small,order⟩⟩,⟨late,⟨sn,⟨nn2,⟨fit,⟨fitCol,⟨step,step2⟩⟩⟩⟩⟩⟩⟩,⟨⟨ms,⟨ml,⟨mlCol,extra⟩⟩⟩,⟨xl,⟨kp,kh⟩⟩⟩⟩,⟨⟨⟨kd,⟨gp,gw⟩⟩,⟨gi,⟨lp,zw⟩⟩⟩,⟨⟨lz,⟨lj,wp⟩⟩,⟨⟨we,wd⟩,⟨ap,bp⟩⟩⟩⟩⟩ := h
+  exact ⟨ep,small,order,late,sn,nn2,fit,fitCol,step,step2,ms,ml,mlCol,extra,xl,kp,kh,kd,gp,gw,gi,lp,zw,lz,lj,wp,we,wd,ap,bp⟩
 
 structure RateList (s : Suite) : Prop where
-  gate : 10001*s.p.q*s.p.e*s.p.e*s.mu ≤ 10000*s.volume3 s.start
+  gate : 10001*s.p.e*s.p.e*s.mu ≤ 10000*s.volume3 s.start
   short : s.p.tri 0 index < s.mu*(p7000*(2*index))
   wide : 0 < s.w₂
-  sl : 10001*s.p.q*s.p.q*s.w₂ ≤ 10000*((s.p.j+1)*(s.p.j+1-s.p.i))
+  sl : 10001*s.w₂ ≤ 10000*((s.p.j+1)*(s.p.j+1-s.p.i))
   trim : s.p.slice index ≤ s.w₂*(2*index*140)
   clear : s.p.horizon < s.w₂*p7000
-  side : 10001*s.p.q*s.p.e*s.p.e*s.col ≤ 10000*s.volume3 s.n
+  side : 10001*s.p.e*s.p.e*s.col ≤ 10000*s.volume3 s.n
   space : s.p.tri 0 0 < s.col*p7000
-  ceiling : 10001*s.p.q*s.p.q*s.p.e*s.w₃ ≤ 10000*s.volume3 s.n
+  ceiling : 10001*s.p.e*s.w₃ ≤ 10000*s.volume3 s.n
   tailp : 0 < s.tail
-  last : 10001*s.p.q*s.p.e*s.p.e*s.p.e*s.tail ≤ 10000*s.volume4
+  last : 10001*s.p.e*s.p.e*s.p.e*s.tail ≤ 10000*s.volume4
   thinp : 0 < s.thin
   thin : 10001*s.p.e*s.p.e*s.p.e*s.p.e*s.thin ≤ 10000*s.volume4
-  total : 10001*s.p.q*s.p.q*s.p.e*s.p.e*s.eta ≤ 10000*s.volume4
-  wind : s.p.quad 0 < s.eta*p7000
+  total : 10001*s.p.e*s.p.e*s.eta ≤ 10000*s.volume4
   etap : 0 < s.eta
   rescue : s.eta ≤ s.w₃*(s.extra+1)
 
 def RateList.run (s : Suite) : Bool :=
-  ((((decide (10001*s.p.q*s.p.e*s.p.e*s.mu ≤ 10000*s.volume3 s.start) &&
+  ((((decide (10001*s.p.e*s.p.e*s.mu ≤ 10000*s.volume3 s.start) &&
     decide (s.p.tri 0 index < s.mu*(p7000*(2*index)))) &&
     (decide (0 < s.w₂) &&
-    decide (10001*s.p.q*s.p.q*s.w₂ ≤ 10000*((s.p.j+1)*(s.p.j+1-s.p.i))))) &&
+    decide (10001*s.w₂ ≤ 10000*((s.p.j+1)*(s.p.j+1-s.p.i))))) &&
     ((decide (s.p.slice index ≤ s.w₂*(2*index*140)) &&
     decide (s.p.horizon < s.w₂*p7000)) &&
-    (decide (10001*s.p.q*s.p.e*s.p.e*s.col ≤ 10000*s.volume3 s.n) &&
+    (decide (10001*s.p.e*s.p.e*s.col ≤ 10000*s.volume3 s.n) &&
     decide (s.p.tri 0 0 < s.col*p7000)))) &&
-    (((decide (10001*s.p.q*s.p.q*s.p.e*s.w₃ ≤ 10000*s.volume3 s.n) &&
+    (((decide (10001*s.p.e*s.w₃ ≤ 10000*s.volume3 s.n) &&
     decide (0 < s.tail)) &&
-    (decide (10001*s.p.q*s.p.e*s.p.e*s.p.e*s.tail ≤ 10000*s.volume4) &&
+    (decide (10001*s.p.e*s.p.e*s.p.e*s.tail ≤ 10000*s.volume4) &&
     decide (0 < s.thin))) &&
     ((decide (10001*s.p.e*s.p.e*s.p.e*s.p.e*s.thin ≤ 10000*s.volume4) &&
-    decide (10001*s.p.q*s.p.q*s.p.e*s.p.e*s.eta ≤ 10000*s.volume4)) &&
-    (decide (s.p.quad 0 < s.eta*p7000) &&
+    decide (10001*s.p.e*s.p.e*s.eta ≤ 10000*s.volume4)) &&
     (decide (0 < s.eta) &&
-    decide (s.eta ≤ s.w₃*(s.extra+1)))))))
+    decide (s.eta ≤ s.w₃*(s.extra+1))))))
 
 lemma RateList.ok (s : Suite) (h : RateList.run s = true) : RateList s := by
   simp only [RateList.run,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨gate,short⟩,⟨wide,sl⟩⟩,⟨⟨trim,clear⟩,⟨side,space⟩⟩⟩,⟨⟨⟨ceiling,tailp⟩,⟨last,thinp⟩⟩,⟨⟨thin,total⟩,⟨wind,⟨etap,rescue⟩⟩⟩⟩⟩ := h
-  exact ⟨gate,short,wide,sl,trim,clear,side,space,ceiling,tailp,last,thinp,thin,total,wind,etap,rescue⟩
+  obtain ⟨⟨⟨⟨gate,short⟩,⟨wide,sl⟩⟩,⟨⟨trim,clear⟩,⟨side,space⟩⟩⟩,⟨⟨⟨ceiling,tailp⟩,⟨last,thinp⟩⟩,⟨⟨thin,total⟩,⟨etap,rescue⟩⟩⟩⟩ := h
+  exact ⟨gate,short,wide,sl,trim,clear,side,space,ceiling,tailp,last,thinp,thin,total,etap,rescue⟩
 
 end Route
 
@@ -639,8 +651,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -679,7 +691,8 @@ structure Sound (s : Suite) (hi : ℕ) : Prop where
   base : BaseOK s
   fees : RateList s
   main : IsoOK s.p hi s.w₃ s.marks s.surface
-  col : IsoOK s.p hi s.col s.marks s.pillar
+  col : IsoOK s.p hi s.col s.marksCol s.pillar
+  windGuard : s.dmax = 0 ∨ (s.dmax < p7000 ∧ 1000 * s.windLam hi < 129 * p7000)
   big : s.W ≤ s.D
   reach : s.p.D ≤ s.D
   width : s.p.w ≤ s.W
@@ -699,7 +712,8 @@ def Sound.run (s : Suite) (hi : ℕ) : Bool :=
   ((((BaseOK.run s &&
     RateList.run s) &&
     (IsoOK.run s.p hi s.w₃ s.marks s.surface &&
-    IsoOK.run s.p hi s.col s.marks s.pillar)) &&
+    (IsoOK.run s.p hi s.col s.marksCol s.pillar &&
+    decide (s.dmax = 0 ∨ (s.dmax < p7000 ∧ 1000 * s.windLam hi < 129 * p7000))))) &&
     ((decide (s.W ≤ s.D) &&
     decide (s.p.D ≤ s.D)) &&
     (decide (s.p.w ≤ s.W) &&
@@ -717,14 +731,13 @@ def Sound.run (s : Suite) (hi : ℕ) : Bool :=
 
 lemma Sound.ok (s : Suite) (hi : ℕ) (h : Sound.run s hi = true) : Sound s hi := by
   simp only [Sound.run,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨base,fees⟩,⟨main,col⟩⟩,⟨⟨big,reach⟩,⟨width,⟨even,d⟩⟩⟩⟩,⟨⟨⟨w,a⟩,⟨fpos,fhi⟩⟩,⟨⟨tpos,thi⟩,⟨tlim,⟨ample,flex⟩⟩⟩⟩⟩ := h
-  exact ⟨BaseOK.ok _ base,RateList.ok _ fees,IsoOK.ok _ _ _ _ _ main,IsoOK.ok _ _ _ _ _ col,big,reach,width,even,d,w,a,fpos,fhi,tpos,thi,tlim,ample,flex⟩
+  obtain ⟨⟨⟨⟨base,fees⟩,⟨main,⟨col,wg⟩⟩⟩,⟨⟨big,reach⟩,⟨width,⟨even,d⟩⟩⟩⟩,⟨⟨⟨w,a⟩,⟨fpos,fhi⟩⟩,⟨⟨tpos,thi⟩,⟨tlim,⟨ample,flex⟩⟩⟩⟩⟩ := h
+  exact ⟨BaseOK.ok _ base,RateList.ok _ fees,IsoOK.ok _ _ _ _ _ main,IsoOK.ok _ _ _ _ _ col,wg,big,reach,width,even,d,w,a,fpos,fhi,tpos,thi,tlim,ample,flex⟩
 
 lemma BaseOK.stock (h : BaseOK s) : Stock s.p := ⟨h.wp,h.we,h.wd,h.ap,h.bp⟩
-lemma BaseOK.sn (h : BaseOK s) : s.start ≤ s.n := (Nat.le_add_right _ _).trans h.fit
 lemma BaseOK.jn (h : BaseOK s) : s.p.j ≤ s.n := h.late.trans h.sn
 lemma BaseOK.good (h : BaseOK s) : Good s.p :=
-  ⟨h.ep,h.qp,h.qe,h.small,h.order,h.jn.trans h.step,(h.jn.trans h.step).trans_lt h.ms,
+  ⟨h.ep,h.small,h.order,h.jn.trans h.step,(h.jn.trans h.step).trans_lt h.ms,
    h.kp,h.kh,h.kd,h.gp,h.gw,h.gi,h.lp,h.zw,h.lz,h.lj⟩
 
 end Route
@@ -777,8 +790,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -819,10 +832,10 @@ lemma Stock.ends (x : Stock p) (i j : ℕ) :
   rcases hk with rfl|rfl <;> exact ⟨rfl,rfl⟩
 
 def Sound.wall (u : Sound s hi) (h : Holds s.p R₀) :
-    Wall R₀ s.p.m s.p.e s.p.q s.p.i s.p.j s.start := by
+    Wall R₀ s.p.m s.p.e s.p.i s.p.j s.start := by
   have hb := u.base
   refine ⟨u.stock.ray 0 index,index,s.mu,hb.order.trans hb.late,hb.late,hb.sn.trans hb.step,
-    (hb.sn.trans hb.step).trans_lt hb.ms,hb.qp,hb.qe,h.strong,u.stock.tri h _ _,
+    (hb.sn.trans hb.step).trans_lt hb.ms,hb.ep,h.strong,u.stock.tri h _ _,
     u.stock.ends _ _,u.fees.gate,?_⟩
   rw [Stock.ray,u.stock.triple_fee]
   exact_mod_cast u.fees.short
@@ -895,8 +908,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -936,8 +949,74 @@ def Sound.shared (u : Sound s hi) : Ledger :=
 def Sound.thin (u : Sound s hi) : Ledger :=
   ⟨u.stock.frame u.stock.self u.stock.self (basic 1 1),s.thin,1,u.fees.thinp,by norm_num⟩
 
+def Sound.windCap (u : Sound s hi) : Bounds :=
+  u.stock.frame u.stock.self u.stock.self (point 1 1)
+
+def Sound.endSlab (u : Sound s hi) : Slab :=
+  if s.dmax = 0 then point 1 1 else panel s.windL s.windL 0 0 le_rfl
+
 def Sound.endFee (u : Sound s hi) : Ledger :=
-  ⟨u.stock.frame u.stock.self u.stock.self (point 1 1),s.eta,1,u.fees.etap,by norm_num⟩
+  ⟨u.stock.frame u.stock.self u.stock.self u.endSlab,
+   s.eta,
+   if s.dmax = 0 then 0 else (s.windK hi : ℚ) / 10000,
+   u.fees.etap,
+   by split <;> positivity⟩
+
+lemma Sound.endFee_w (u : Sound s hi) : u.endFee.w = s.eta := rfl
+
+lemma Sound.endFee_rows (u : Sound s hi) (h : Holds s.p R₀) : fourRows R₀ u.endFee.D :=
+  u.stock.quad h u.endSlab
+
+private lemma frame_c0 (h : Stock p) (r s t : Slab) : (h.frame r s t).c 0 = p.slot := rfl
+private lemma frame_c4 (h : Stock p) (r s t : Slab) : (h.frame r s t).c 4 = t.cls := rfl
+
+lemma Sound.endFee_lead (u : Sound s hi) : leClass4 unitClass4 (u.endFee.D.c 0) := by
+  change leClass4 unitClass4 ((u.stock.frame u.stock.self u.stock.self u.endSlab).c 0)
+  rw [frame_c0]
+  exact u.stock.lead
+
+lemma Sound.wind_ok (u : Sound s hi) (hs : M.overhead.toNat ≤ hi) :
+    WindOK M u.endFee u.windCap := by
+  by_cases hz : s.dmax = 0
+  · left
+    rw [Sound.windCap, u.stock.bare_fee, u.endFee_w, ← Nat.cast_mul]
+    have hpos : 0 < s.eta * p7000 := Nat.mul_pos u.fees.etap (by decide)
+    have hlt : s.p.quad 0 < s.eta * p7000 := (Nat.div_eq_zero_iff.mp hz).resolve_left hpos.ne'
+    exact Nat.cast_lt.mpr hlt
+  · right
+    obtain ⟨hd_lt, hlam⟩ := u.windGuard.resolve_left hz
+    have hpos : 0 < s.eta * p7000 := Nat.mul_pos u.fees.etap (by decide)
+    have hlt : s.p.quad 0 < (s.dmax + 1) * (s.eta * p7000) := by
+      rw [mul_comm]
+      exact Nat.lt_mul_div_succ (s.p.quad 0) hpos
+    have hhk := Nat.add_le_add_left hs 131071
+    have hlamM : 1000 * lamMode1 178837 (131071 + M.overhead.toNat) (Slim.box s.windL s.windL) < 129 * p7000 :=
+      (Nat.mul_le_mul_left 1000 (lamMode1_mono_k hhk)).trans_lt hlam
+    have hKM : Rect.cost M (Slim.box s.windL s.windL) ≤ (s.windK hi : ℚ) / 10000 :=
+      div_le_div_of_nonneg_right (Nat.cast_le.mpr (Kcost1_mono_k hhk hlam)) (by norm_num)
+    have hposL : 1 ≤ (Slim.box s.windL s.windL).1 := by
+      change 1 ≤ s.windL; unfold Suite.windL; omega
+    have harea : area u.windCap < ((s.dmax + 1 : ℕ) : ℚ) * ((u.endFee.w : ℚ) * p7000) := by
+      rw [Sound.windCap, u.stock.bare_fee, u.endFee_w, ← Nat.cast_mul, ← Nat.cast_mul]
+      exact Nat.cast_lt.mpr hlt
+    have hcap4 : leClass4 (Slim.box s.windL s.windL, 0) (u.endFee.D.c 4) := by
+      change leClass4 (Slim.box s.windL s.windL, 0) ((u.stock.frame u.stock.self u.stock.self u.endSlab).c 4)
+      rw [frame_c4]
+      unfold Sound.endSlab
+      split
+      · exact (hz ‹_›).elim
+      · exact ⟨⟨le_rfl, le_rfl, le_rfl, le_rfl⟩, le_rfl⟩
+    have hrate : Rect.cost M (Slim.box s.windL s.windL) ≤ u.endFee.rate := by
+      change Rect.cost M (Slim.box s.windL s.windL) ≤ if s.dmax = 0 then 0 else (s.windK hi : ℚ) / 10000
+      split
+      · exact (hz ‹_›).elim
+      · exact hKM
+    have hvalid : Valid u.endFee.D M u.endFee.rate (Slim.box s.windL s.windL) :=
+      ⟨chamber_box le_rfl, hposL, hlamM, hcap4, hrate⟩
+    have hlead0 : leClass4 unitClass4 (u.windCap.c 0) := by
+      rw [Sound.windCap, frame_c0]; exact u.stock.lead
+    exact ⟨s.dmax, s.windL, by omega, hd_lt, by unfold Suite.windL; omega,
+      harea, hlead0, u.endFee_lead, hvalid⟩
 
 def Sound.tables (u : Sound s hi) : Tables :=
   ⟨⟨u.one,u.flat,u.col.original u.stock 0,u.shared⟩,u.thin,u.endFee,
@@ -1021,8 +1100,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -1083,8 +1162,8 @@ lemma Sound.survey (u : Sound s hi) (hm : RangeOK M) :
   exact_mod_cast (Nat.mul_le_mul_right s.dt (constant_le hm)).trans u.tlim
 
 def Sound.main_metric (u : Sound s hi) (h : Holds s.p R₀) (hm : M.overhead.toNat ≤ hi) :
-    SharedMetric R₀ M u.shared s.p.m s.p.e s.p.q s.n s.p.i s.p.j :=
-  ⟨u.main.original u.stock p7000,u.main.metric u.stock h hm u.base.step u.base.ml
+    SharedMetric R₀ M u.shared s.p.m s.p.e s.n2 s.p.i s.p.j :=
+  ⟨u.main.original u.stock p7000,u.main.metric u.stock h hm u.base.step2 u.base.ml
       (u.wall h) u.base.fit,rfl,u.stock.tri h _ _,u.fourth h,u.exchange,point_graph⟩
 
 end Route

@@ -67,13 +67,13 @@ private lemma wedge_eq (q n s : ℕ) (hn : n ≤ q+1) :
   omega
 
 private def rowSum (q u : ℕ) :=
-  wedge q (q+1) (835-q-u) - wedge q (q+1) (255-q-u)
+  wedge q (q+1) (902-q-u) - wedge q (q+1) (276-q-u)
 
 private lemma rowSum_eq (q u : ℕ) : rowSum q u = rows q u := by
   rw [rowSum,rows,total_eq_sum,wedge_eq _ _ _ le_rfl,wedge_eq _ _ _ le_rfl]
   have h : (∑ h ∈ range (q+1), rowLen q u h) +
-      (∑ h ∈ range (q+1), min (q+1-h) (255-q-u-2*h)) =
-      ∑ h ∈ range (q+1), min (q+1-h) (835-q-u-2*h) := by
+      (∑ h ∈ range (q+1), min (q+1-h) (276-q-u-2*h)) =
+      ∑ h ∈ range (q+1), min (q+1-h) (902-q-u-2*h) := by
     rw [← sum_add_distrib]
     refine sum_congr rfl fun i hi => ?_
     rw [mem_range] at hi
@@ -82,7 +82,7 @@ private lemma rowSum_eq (q u : ℕ) : rowSum q u = rows q u := by
   omega
 
 private def colSum (q u : ℕ) :=
-  wedge q (low 118 (q+1)) 256 - wedge q (low 118 (q+1)) (255-u)
+  wedge q (low 127 (q+1)) 277 - wedge q (low 127 (q+1)) (276-u)
 
 private lemma subcount (n a b : ℕ) (hb : b ≤ n) :
     b - a = ∑ i ∈ range n, if a ≤ i ∧ i < b then 1 else 0 := by
@@ -93,17 +93,17 @@ private lemma subcount (n a b : ℕ) (hb : b ≤ n) :
   rw [← sum_filter, hf, sum_const, Nat.card_Ico, smul_eq_mul, mul_one]
 
 private lemma colSum_eq (q u : ℕ) : colSum q u = colsCut q u := by
-  let n := min 118 (q+1)
-  let m := min q 255 + 1
+  let n := min 127 (q+1)
+  let m := min q 276 + 1
   have hn : n ≤ q+1 := min_le_right _ _
   simp only [colSum,low_eq,colsCut,total_eq_sum]
   rw [wedge_eq _ _ _ hn,wedge_eq _ _ _ hn]
   have hv (i : ℕ) :
-      (min (q+1-i) (256-2*i) - min (q+1-i) (255-u-2*i)) =
-       ∑ b ∈ range m, if min (q+1-i) (255-u-2*i) ≤ b ∧ b < min (q+1-i) (256-2*i)
+      (min (q+1-i) (277-2*i) - min (q+1-i) (276-u-2*i)) =
+       ∑ b ∈ range m, if min (q+1-i) (276-u-2*i) ≤ b ∧ b < min (q+1-i) (277-2*i)
          then 1 else 0 := subcount _ _ _ (by unfold m; omega)
   have h : (∑ b ∈ range m, colLenCut q u b) =
-      ∑ i ∈ range n, (min (q+1-i) (256-2*i) - min (q+1-i) (255-u-2*i)) := by
+      ∑ i ∈ range n, (min (q+1-i) (277-2*i) - min (q+1-i) (276-u-2*i)) := by
     simp_rw [hv]
     rw [sum_comm]
     refine sum_congr rfl fun b hb => ?_
@@ -122,10 +122,10 @@ private lemma colSum_eq (q u : ℕ) : colSum q u = colsCut q u := by
   intro i hi
   omega
 
-private def fastGrade (q : ℕ) := total (fun u => low (rowSum q u) (colSum q u)) (835 - q)
+private def fastGrade (q : ℕ) := total (fun u => low (rowSum q u) (colSum q u)) (902 - q)
 
 private lemma fastGrade_eq (q : ℕ) :
-    fastGrade q = ∑ u ∈ range (835 - q), nominalCut q u := by
+    fastGrade q = ∑ u ∈ range (902 - q), nominalCut q u := by
   simp only [fastGrade, total_eq_sum,low_eq,rowSum_eq,colSum_eq,nominalCut]
 
 private lemma block_add {a b x y : ℕ} (hp : total fastGrade a = x)
@@ -134,278 +134,300 @@ private lemma block_add {a b x y : ℕ} (hp : total fastGrade a = x)
   rw [sum_range_add,hp,ht]
 
 private lemma prefix_0 : total fastGrade 0 = 0 := rfl
-private lemma prefix_6 : total fastGrade 6 = 32270 :=
-  block_add (b := 6) (y := 32270) prefix_0 (by decide +kernel)
-private lemma prefix_12 : total fastGrade 12 = 208117 :=
-  block_add (b := 6) (y := 175847) prefix_6 (by decide +kernel)
-private lemma prefix_18 : total fastGrade 18 = 646665 :=
-  block_add (b := 6) (y := 438548) prefix_12 (by decide +kernel)
-private lemma prefix_24 : total fastGrade 24 = 1463150 :=
-  block_add (b := 6) (y := 816485) prefix_18 (by decide +kernel)
-private lemma prefix_30 : total fastGrade 30 = 2768920 :=
-  block_add (b := 6) (y := 1305770) prefix_24 (by decide +kernel)
-private lemma prefix_36 : total fastGrade 36 = 4671435 :=
-  block_add (b := 6) (y := 1902515) prefix_30 (by decide +kernel)
-private lemma prefix_42 : total fastGrade 42 = 7274267 :=
-  block_add (b := 6) (y := 2602832) prefix_36 (by decide +kernel)
-private lemma prefix_48 : total fastGrade 48 = 10677100 :=
-  block_add (b := 6) (y := 3402833) prefix_42 (by decide +kernel)
-private lemma prefix_54 : total fastGrade 54 = 14975730 :=
-  block_add (b := 6) (y := 4298630) prefix_48 (by decide +kernel)
-private lemma prefix_60 : total fastGrade 60 = 20262065 :=
-  block_add (b := 6) (y := 5286335) prefix_54 (by decide +kernel)
-private lemma prefix_66 : total fastGrade 66 = 26624125 :=
-  block_add (b := 6) (y := 6362060) prefix_60 (by decide +kernel)
-private lemma prefix_72 : total fastGrade 72 = 34146042 :=
-  block_add (b := 6) (y := 7521917) prefix_66 (by decide +kernel)
-private lemma prefix_78 : total fastGrade 78 = 42908060 :=
-  block_add (b := 6) (y := 8762018) prefix_72 (by decide +kernel)
-private lemma prefix_84 : total fastGrade 84 = 52986535 :=
-  block_add (b := 6) (y := 10078475) prefix_78 (by decide +kernel)
-private lemma prefix_90 : total fastGrade 90 = 64453935 :=
-  block_add (b := 6) (y := 11467400) prefix_84 (by decide +kernel)
-private lemma prefix_96 : total fastGrade 96 = 77378840 :=
-  block_add (b := 6) (y := 12924905) prefix_90 (by decide +kernel)
-private lemma prefix_102 : total fastGrade 102 = 91825942 :=
-  block_add (b := 6) (y := 14447102) prefix_96 (by decide +kernel)
-private lemma prefix_108 : total fastGrade 108 = 107856045 :=
-  block_add (b := 6) (y := 16030103) prefix_102 (by decide +kernel)
-private lemma prefix_114 : total fastGrade 114 = 125526065 :=
-  block_add (b := 6) (y := 17670020) prefix_108 (by decide +kernel)
-private lemma prefix_120 : total fastGrade 120 = 144887185 :=
-  block_add (b := 6) (y := 19361120) prefix_114 (by decide +kernel)
-private lemma prefix_126 : total fastGrade 126 = 165939312 :=
-  block_add (b := 6) (y := 21052127) prefix_120 (by decide +kernel)
-private lemma prefix_132 : total fastGrade 132 = 188633554 :=
-  block_add (b := 6) (y := 22694242) prefix_126 (by decide +kernel)
-private lemma prefix_138 : total fastGrade 138 = 212919382 :=
-  block_add (b := 6) (y := 24285828) prefix_132 (by decide +kernel)
-private lemma prefix_144 : total fastGrade 144 = 238730880 :=
-  block_add (b := 6) (y := 25811498) prefix_138 (by decide +kernel)
-private lemma prefix_150 : total fastGrade 150 = 265938682 :=
-  block_add (b := 6) (y := 27207802) prefix_144 (by decide +kernel)
-private lemma prefix_156 : total fastGrade 156 = 294401761 :=
-  block_add (b := 6) (y := 28463079) prefix_150 (by decide +kernel)
-private lemma prefix_162 : total fastGrade 162 = 323983131 :=
-  block_add (b := 6) (y := 29581370) prefix_156 (by decide +kernel)
-private lemma prefix_168 : total fastGrade 168 = 354549782 :=
-  block_add (b := 6) (y := 30566651) prefix_162 (by decide +kernel)
-private lemma prefix_174 : total fastGrade 174 = 385972579 :=
-  block_add (b := 6) (y := 31422797) prefix_168 (by decide +kernel)
-private lemma prefix_180 : total fastGrade 180 = 418126347 :=
-  block_add (b := 6) (y := 32153768) prefix_174 (by decide +kernel)
-private lemma prefix_186 : total fastGrade 186 = 450889786 :=
-  block_add (b := 6) (y := 32763439) prefix_180 (by decide +kernel)
-private lemma prefix_192 : total fastGrade 192 = 484145448 :=
-  block_add (b := 6) (y := 33255662) prefix_186 (by decide +kernel)
-private lemma prefix_198 : total fastGrade 198 = 517779821 :=
-  block_add (b := 6) (y := 33634373) prefix_192 (by decide +kernel)
-private lemma prefix_204 : total fastGrade 204 = 551683285 :=
-  block_add (b := 6) (y := 33903464) prefix_198 (by decide +kernel)
-private lemma prefix_210 : total fastGrade 210 = 585750108 :=
-  block_add (b := 6) (y := 34066823) prefix_204 (by decide +kernel)
-private lemma prefix_216 : total fastGrade 216 = 619878446 :=
-  block_add (b := 6) (y := 34128338) prefix_210 (by decide +kernel)
-private lemma prefix_222 : total fastGrade 222 = 653970343 :=
-  block_add (b := 6) (y := 34091897) prefix_216 (by decide +kernel)
-private lemma prefix_228 : total fastGrade 228 = 687931731 :=
-  block_add (b := 6) (y := 33961388) prefix_222 (by decide +kernel)
-private lemma prefix_234 : total fastGrade 234 = 721672430 :=
-  block_add (b := 6) (y := 33740699) prefix_228 (by decide +kernel)
-private lemma prefix_240 : total fastGrade 240 = 755106145 :=
-  block_add (b := 6) (y := 33433715) prefix_234 (by decide +kernel)
-private lemma prefix_246 : total fastGrade 246 = 788150445 :=
-  block_add (b := 6) (y := 33044300) prefix_240 (by decide +kernel)
-private lemma prefix_252 : total fastGrade 252 = 820726808 :=
-  block_add (b := 6) (y := 32576363) prefix_246 (by decide +kernel)
-private lemma prefix_258 : total fastGrade 258 = 852760929 :=
-  block_add (b := 6) (y := 32034121) prefix_252 (by decide +kernel)
-private lemma prefix_264 : total fastGrade 264 = 884207853 :=
-  block_add (b := 6) (y := 31446924) prefix_258 (by decide +kernel)
-private lemma prefix_270 : total fastGrade 270 = 915064305 :=
-  block_add (b := 6) (y := 30856452) prefix_264 (by decide +kernel)
-private lemma prefix_276 : total fastGrade 276 = 945330285 :=
-  block_add (b := 6) (y := 30265980) prefix_270 (by decide +kernel)
-private lemma prefix_282 : total fastGrade 282 = 975005793 :=
-  block_add (b := 6) (y := 29675508) prefix_276 (by decide +kernel)
-private lemma prefix_288 : total fastGrade 288 = 1004090829 :=
-  block_add (b := 6) (y := 29085036) prefix_282 (by decide +kernel)
-private lemma prefix_294 : total fastGrade 294 = 1032585393 :=
-  block_add (b := 6) (y := 28494564) prefix_288 (by decide +kernel)
-private lemma prefix_300 : total fastGrade 300 = 1060489485 :=
-  block_add (b := 6) (y := 27904092) prefix_294 (by decide +kernel)
-private lemma prefix_306 : total fastGrade 306 = 1087803105 :=
-  block_add (b := 6) (y := 27313620) prefix_300 (by decide +kernel)
-private lemma prefix_312 : total fastGrade 312 = 1114526253 :=
-  block_add (b := 6) (y := 26723148) prefix_306 (by decide +kernel)
-private lemma prefix_318 : total fastGrade 318 = 1140658929 :=
-  block_add (b := 6) (y := 26132676) prefix_312 (by decide +kernel)
-private lemma prefix_324 : total fastGrade 324 = 1166201133 :=
-  block_add (b := 6) (y := 25542204) prefix_318 (by decide +kernel)
-private lemma prefix_330 : total fastGrade 330 = 1191152889 :=
-  block_add (b := 6) (y := 24951756) prefix_324 (by decide +kernel)
-private lemma prefix_336 : total fastGrade 336 = 1215514524 :=
-  block_add (b := 6) (y := 24361635) prefix_330 (by decide +kernel)
-private lemma prefix_342 : total fastGrade 342 = 1239286841 :=
-  block_add (b := 6) (y := 23772317) prefix_336 (by decide +kernel)
-private lemma prefix_348 : total fastGrade 348 = 1262471335 :=
-  block_add (b := 6) (y := 23184494) prefix_342 (by decide +kernel)
-private lemma prefix_354 : total fastGrade 354 = 1285070047 :=
-  block_add (b := 6) (y := 22598712) prefix_348 (by decide +kernel)
-private lemma prefix_360 : total fastGrade 360 = 1307085407 :=
-  block_add (b := 6) (y := 22015360) prefix_354 (by decide +kernel)
-private lemma prefix_366 : total fastGrade 366 = 1328520383 :=
-  block_add (b := 6) (y := 21434976) prefix_360 (by decide +kernel)
-private lemma prefix_372 : total fastGrade 372 = 1349378417 :=
-  block_add (b := 6) (y := 20858034) prefix_366 (by decide +kernel)
-private lemma prefix_378 : total fastGrade 378 = 1369663318 :=
-  block_add (b := 6) (y := 20284901) prefix_372 (by decide +kernel)
-private lemma prefix_384 : total fastGrade 384 = 1389379315 :=
-  block_add (b := 6) (y := 19715997) prefix_378 (by decide +kernel)
-private lemma prefix_390 : total fastGrade 390 = 1408531014 :=
-  block_add (b := 6) (y := 19151699) prefix_384 (by decide +kernel)
-private lemma prefix_396 : total fastGrade 396 = 1427123388 :=
-  block_add (b := 6) (y := 18592374) prefix_390 (by decide +kernel)
-private lemma prefix_402 : total fastGrade 402 = 1445161747 :=
-  block_add (b := 6) (y := 18038359) prefix_396 (by decide +kernel)
-private lemma prefix_408 : total fastGrade 408 = 1462651685 :=
-  block_add (b := 6) (y := 17489938) prefix_402 (by decide +kernel)
-private lemma prefix_414 : total fastGrade 414 = 1479599152 :=
-  block_add (b := 6) (y := 16947467) prefix_408 (by decide +kernel)
-private lemma prefix_420 : total fastGrade 420 = 1496010385 :=
-  block_add (b := 6) (y := 16411233) prefix_414 (by decide +kernel)
-private lemma prefix_426 : total fastGrade 426 = 1511891840 :=
-  block_add (b := 6) (y := 15881455) prefix_420 (by decide +kernel)
-private lemma prefix_432 : total fastGrade 432 = 1527250293 :=
-  block_add (b := 6) (y := 15358453) prefix_426 (by decide +kernel)
-private lemma prefix_438 : total fastGrade 438 = 1542092744 :=
-  block_add (b := 6) (y := 14842451) prefix_432 (by decide +kernel)
-private lemma prefix_444 : total fastGrade 444 = 1556426406 :=
-  block_add (b := 6) (y := 14333662) prefix_438 (by decide +kernel)
-private lemma prefix_450 : total fastGrade 450 = 1570258748 :=
-  block_add (b := 6) (y := 13832342) prefix_444 (by decide +kernel)
-private lemma prefix_456 : total fastGrade 456 = 1583597432 :=
-  block_add (b := 6) (y := 13338684) prefix_450 (by decide +kernel)
-private lemma prefix_462 : total fastGrade 462 = 1596450311 :=
-  block_add (b := 6) (y := 12852879) prefix_456 (by decide +kernel)
-private lemma prefix_468 : total fastGrade 468 = 1608825433 :=
-  block_add (b := 6) (y := 12375122) prefix_462 (by decide +kernel)
-private lemma prefix_474 : total fastGrade 474 = 1620731014 :=
-  block_add (b := 6) (y := 11905581) prefix_468 (by decide +kernel)
-private lemma prefix_480 : total fastGrade 480 = 1632175438 :=
-  block_add (b := 6) (y := 11444424) prefix_474 (by decide +kernel)
-private lemma prefix_486 : total fastGrade 486 = 1643167257 :=
-  block_add (b := 6) (y := 10991819) prefix_480 (by decide +kernel)
-private lemma prefix_492 : total fastGrade 492 = 1653715143 :=
-  block_add (b := 6) (y := 10547886) prefix_486 (by decide +kernel)
-private lemma prefix_498 : total fastGrade 498 = 1663827904 :=
-  block_add (b := 6) (y := 10112761) prefix_492 (by decide +kernel)
-private lemma prefix_504 : total fastGrade 504 = 1673514489 :=
-  block_add (b := 6) (y := 9686585) prefix_498 (by decide +kernel)
-private lemma prefix_510 : total fastGrade 510 = 1682783969 :=
-  block_add (b := 6) (y := 9269480) prefix_504 (by decide +kernel)
-private lemma prefix_516 : total fastGrade 516 = 1691645487 :=
-  block_add (b := 6) (y := 8861518) prefix_510 (by decide +kernel)
-private lemma prefix_522 : total fastGrade 522 = 1700108322 :=
-  block_add (b := 6) (y := 8462835) prefix_516 (by decide +kernel)
-private lemma prefix_528 : total fastGrade 528 = 1708181818 :=
-  block_add (b := 6) (y := 8073496) prefix_522 (by decide +kernel)
-private lemma prefix_534 : total fastGrade 534 = 1715875414 :=
-  block_add (b := 6) (y := 7693596) prefix_528 (by decide +kernel)
-private lemma prefix_540 : total fastGrade 540 = 1723198591 :=
-  block_add (b := 6) (y := 7323177) prefix_534 (by decide +kernel)
-private lemma prefix_546 : total fastGrade 546 = 1730160950 :=
-  block_add (b := 6) (y := 6962359) prefix_540 (by decide +kernel)
-private lemma prefix_552 : total fastGrade 552 = 1736772097 :=
-  block_add (b := 6) (y := 6611147) prefix_546 (by decide +kernel)
-private lemma prefix_558 : total fastGrade 558 = 1743041679 :=
-  block_add (b := 6) (y := 6269582) prefix_552 (by decide +kernel)
-private lemma prefix_564 : total fastGrade 564 = 1748979424 :=
-  block_add (b := 6) (y := 5937745) prefix_558 (by decide +kernel)
-private lemma prefix_570 : total fastGrade 570 = 1754595089 :=
-  block_add (b := 6) (y := 5615665) prefix_564 (by decide +kernel)
-private lemma prefix_576 : total fastGrade 576 = 1759898402 :=
-  block_add (b := 6) (y := 5303313) prefix_570 (by decide +kernel)
-private lemma prefix_582 : total fastGrade 582 = 1764899137 :=
-  block_add (b := 6) (y := 5000735) prefix_576 (by decide +kernel)
-private lemma prefix_588 : total fastGrade 588 = 1769607082 :=
-  block_add (b := 6) (y := 4707945) prefix_582 (by decide +kernel)
-private lemma prefix_594 : total fastGrade 594 = 1774032024 :=
-  block_add (b := 6) (y := 4424942) prefix_588 (by decide +kernel)
-private lemma prefix_600 : total fastGrade 600 = 1778183719 :=
-  block_add (b := 6) (y := 4151695) prefix_594 (by decide +kernel)
-private lemma prefix_606 : total fastGrade 606 = 1782071901 :=
-  block_add (b := 6) (y := 3888182) prefix_600 (by decide +kernel)
-private lemma prefix_612 : total fastGrade 612 = 1785706322 :=
-  block_add (b := 6) (y := 3634421) prefix_606 (by decide +kernel)
-private lemma prefix_618 : total fastGrade 618 = 1789096635 :=
-  block_add (b := 6) (y := 3390313) prefix_612 (by decide +kernel)
-private lemma prefix_624 : total fastGrade 624 = 1792252527 :=
-  block_add (b := 6) (y := 3155892) prefix_618 (by decide +kernel)
-private lemma prefix_630 : total fastGrade 630 = 1795183572 :=
-  block_add (b := 6) (y := 2931045) prefix_624 (by decide +kernel)
-private lemma prefix_636 : total fastGrade 636 = 1797899291 :=
-  block_add (b := 6) (y := 2715719) prefix_630 (by decide +kernel)
-private lemma prefix_642 : total fastGrade 642 = 1800409191 :=
-  block_add (b := 6) (y := 2509900) prefix_636 (by decide +kernel)
-private lemma prefix_648 : total fastGrade 648 = 1802722622 :=
-  block_add (b := 6) (y := 2313431) prefix_642 (by decide +kernel)
-private lemma prefix_654 : total fastGrade 654 = 1804848928 :=
-  block_add (b := 6) (y := 2126306) prefix_648 (by decide +kernel)
-private lemma prefix_660 : total fastGrade 660 = 1806797298 :=
-  block_add (b := 6) (y := 1948370) prefix_654 (by decide +kernel)
-private lemma prefix_666 : total fastGrade 666 = 1808576855 :=
-  block_add (b := 6) (y := 1779557) prefix_660 (by decide +kernel)
-private lemma prefix_672 : total fastGrade 672 = 1810196610 :=
-  block_add (b := 6) (y := 1619755) prefix_666 (by decide +kernel)
-private lemma prefix_678 : total fastGrade 678 = 1811665437 :=
-  block_add (b := 6) (y := 1468827) prefix_672 (by decide +kernel)
-private lemma prefix_684 : total fastGrade 684 = 1812992073 :=
-  block_add (b := 6) (y := 1326636) prefix_678 (by decide +kernel)
-private lemma prefix_690 : total fastGrade 690 = 1814185139 :=
-  block_add (b := 6) (y := 1193066) prefix_684 (by decide +kernel)
-private lemma prefix_696 : total fastGrade 696 = 1815253103 :=
-  block_add (b := 6) (y := 1067964) prefix_690 (by decide +kernel)
-private lemma prefix_702 : total fastGrade 702 = 1816204265 :=
-  block_add (b := 6) (y := 951162) prefix_696 (by decide +kernel)
-private lemma prefix_708 : total fastGrade 708 = 1817046757 :=
-  block_add (b := 6) (y := 842492) prefix_702 (by decide +kernel)
-private lemma prefix_714 : total fastGrade 714 = 1817788538 :=
-  block_add (b := 6) (y := 741781) prefix_708 (by decide +kernel)
-private lemma prefix_720 : total fastGrade 720 = 1818437351 :=
-  block_add (b := 6) (y := 648813) prefix_714 (by decide +kernel)
-private lemma prefix_726 : total fastGrade 726 = 1819000778 :=
-  block_add (b := 6) (y := 563427) prefix_720 (by decide +kernel)
-private lemma prefix_732 : total fastGrade 732 = 1819486142 :=
-  block_add (b := 6) (y := 485364) prefix_726 (by decide +kernel)
-private lemma prefix_738 : total fastGrade 738 = 1819900514 :=
-  block_add (b := 6) (y := 414372) prefix_732 (by decide +kernel)
-private lemma prefix_744 : total fastGrade 744 = 1820250761 :=
-  block_add (b := 6) (y := 350247) prefix_738 (by decide +kernel)
-private lemma prefix_750 : total fastGrade 750 = 1820543442 :=
-  block_add (b := 6) (y := 292681) prefix_744 (by decide +kernel)
-private lemma prefix_756 : total fastGrade 756 = 1820784894 :=
-  block_add (b := 6) (y := 241452) prefix_750 (by decide +kernel)
-private lemma prefix_762 : total fastGrade 762 = 1820981115 :=
-  block_add (b := 6) (y := 196221) prefix_756 (by decide +kernel)
-private lemma prefix_768 : total fastGrade 768 = 1821137872 :=
-  block_add (b := 6) (y := 156757) prefix_762 (by decide +kernel)
-private lemma prefix_774 : total fastGrade 774 = 1821260578 :=
-  block_add (b := 6) (y := 122706) prefix_768 (by decide +kernel)
-private lemma prefix_780 : total fastGrade 780 = 1821354329 :=
-  block_add (b := 6) (y := 93751) prefix_774 (by decide +kernel)
-private lemma prefix_786 : total fastGrade 786 = 1821423893 :=
-  block_add (b := 6) (y := 69564) prefix_780 (by decide +kernel)
-private lemma prefix_791 : total fastGrade 791 = 1821466579 :=
-  block_add (b := 5) (y := 42686) prefix_786 (by decide +kernel)
+private lemma prefix_6 : total fastGrade 6 = 34846 :=
+  block_add (b := 6) (y := 34846) prefix_0 (by decide +kernel)
+private lemma prefix_12 : total fastGrade 12 = 224861 :=
+  block_add (b := 6) (y := 190015) prefix_6 (by decide +kernel)
+private lemma prefix_18 : total fastGrade 18 = 699105 :=
+  block_add (b := 6) (y := 474244) prefix_12 (by decide +kernel)
+private lemma prefix_24 : total fastGrade 24 = 1582750 :=
+  block_add (b := 6) (y := 883645) prefix_18 (by decide +kernel)
+private lemma prefix_30 : total fastGrade 30 = 2997080 :=
+  block_add (b := 6) (y := 1414330) prefix_24 (by decide +kernel)
+private lemma prefix_36 : total fastGrade 36 = 5059491 :=
+  block_add (b := 6) (y := 2062411) prefix_30 (by decide +kernel)
+private lemma prefix_42 : total fastGrade 42 = 7883491 :=
+  block_add (b := 6) (y := 2824000) prefix_36 (by decide +kernel)
+private lemma prefix_48 : total fastGrade 48 = 11578700 :=
+  block_add (b := 6) (y := 3695209) prefix_42 (by decide +kernel)
+private lemma prefix_54 : total fastGrade 54 = 16250850 :=
+  block_add (b := 6) (y := 4672150) prefix_48 (by decide +kernel)
+private lemma prefix_60 : total fastGrade 60 = 22001785 :=
+  block_add (b := 6) (y := 5750935) prefix_54 (by decide +kernel)
+private lemma prefix_66 : total fastGrade 66 = 28929461 :=
+  block_add (b := 6) (y := 6927676) prefix_60 (by decide +kernel)
+private lemma prefix_72 : total fastGrade 72 = 37127946 :=
+  block_add (b := 6) (y := 8198485) prefix_66 (by decide +kernel)
+private lemma prefix_78 : total fastGrade 78 = 46687420 :=
+  block_add (b := 6) (y := 9559474) prefix_72 (by decide +kernel)
+private lemma prefix_84 : total fastGrade 84 = 57694175 :=
+  block_add (b := 6) (y := 11006755) prefix_78 (by decide +kernel)
+private lemma prefix_90 : total fastGrade 90 = 70230615 :=
+  block_add (b := 6) (y := 12536440) prefix_84 (by decide +kernel)
+private lemma prefix_96 : total fastGrade 96 = 84375256 :=
+  block_add (b := 6) (y := 14144641) prefix_90 (by decide +kernel)
+private lemma prefix_102 : total fastGrade 102 = 100202726 :=
+  block_add (b := 6) (y := 15827470) prefix_96 (by decide +kernel)
+private lemma prefix_108 : total fastGrade 108 = 117783765 :=
+  block_add (b := 6) (y := 17581039) prefix_102 (by decide +kernel)
+private lemma prefix_114 : total fastGrade 114 = 137185225 :=
+  block_add (b := 6) (y := 19401460) prefix_108 (by decide +kernel)
+private lemma prefix_120 : total fastGrade 120 = 158470070 :=
+  block_add (b := 6) (y := 21284845) prefix_114 (by decide +kernel)
+private lemma prefix_126 : total fastGrade 126 = 181697376 :=
+  block_add (b := 6) (y := 23227306) prefix_120 (by decide +kernel)
+private lemma prefix_132 : total fastGrade 132 = 206904978 :=
+  block_add (b := 6) (y := 25207602) prefix_126 (by decide +kernel)
+private lemma prefix_138 : total fastGrade 138 = 234055805 :=
+  block_add (b := 6) (y := 27150827) prefix_132 (by decide +kernel)
+private lemma prefix_144 : total fastGrade 144 = 263095326 :=
+  block_add (b := 6) (y := 29039521) prefix_138 (by decide +kernel)
+private lemma prefix_150 : total fastGrade 150 = 293969234 :=
+  block_add (b := 6) (y := 30873908) prefix_144 (by decide +kernel)
+private lemma prefix_156 : total fastGrade 156 = 326606604 :=
+  block_add (b := 6) (y := 32637370) prefix_150 (by decide +kernel)
+private lemma prefix_162 : total fastGrade 162 = 360867937 :=
+  block_add (b := 6) (y := 34261333) prefix_156 (by decide +kernel)
+private lemma prefix_168 : total fastGrade 168 = 396600880 :=
+  block_add (b := 6) (y := 35732943) prefix_162 (by decide +kernel)
+private lemma prefix_174 : total fastGrade 174 = 433657166 :=
+  block_add (b := 6) (y := 37056286) prefix_168 (by decide +kernel)
+private lemma prefix_180 : total fastGrade 180 = 471892493 :=
+  block_add (b := 6) (y := 38235327) prefix_174 (by decide +kernel)
+private lemma prefix_186 : total fastGrade 186 = 511166518 :=
+  block_add (b := 6) (y := 39274025) prefix_180 (by decide +kernel)
+private lemma prefix_192 : total fastGrade 192 = 551342770 :=
+  block_add (b := 6) (y := 40176252) prefix_186 (by decide +kernel)
+private lemma prefix_198 : total fastGrade 198 = 592288693 :=
+  block_add (b := 6) (y := 40945923) prefix_192 (by decide +kernel)
+private lemma prefix_204 : total fastGrade 204 = 633875659 :=
+  block_add (b := 6) (y := 41586966) prefix_198 (by decide +kernel)
+private lemma prefix_210 : total fastGrade 210 = 675978928 :=
+  block_add (b := 6) (y := 42103269) prefix_204 (by decide +kernel)
+private lemma prefix_216 : total fastGrade 216 = 718477606 :=
+  block_add (b := 6) (y := 42498678) prefix_210 (by decide +kernel)
+private lemma prefix_222 : total fastGrade 222 = 761254699 :=
+  block_add (b := 6) (y := 42777093) prefix_216 (by decide +kernel)
+private lemma prefix_228 : total fastGrade 228 = 804197131 :=
+  block_add (b := 6) (y := 42942432) prefix_222 (by decide +kernel)
+private lemma prefix_234 : total fastGrade 234 = 847195714 :=
+  block_add (b := 6) (y := 42998583) prefix_228 (by decide +kernel)
+private lemma prefix_240 : total fastGrade 240 = 890145148 :=
+  block_add (b := 6) (y := 42949434) prefix_234 (by decide +kernel)
+private lemma prefix_246 : total fastGrade 246 = 932944021 :=
+  block_add (b := 6) (y := 42798873) prefix_240 (by decide +kernel)
+private lemma prefix_252 : total fastGrade 252 = 975494809 :=
+  block_add (b := 6) (y := 42550788) prefix_246 (by decide +kernel)
+private lemma prefix_258 : total fastGrade 258 = 1017703876 :=
+  block_add (b := 6) (y := 42209067) prefix_252 (by decide +kernel)
+private lemma prefix_264 : total fastGrade 264 = 1059481474 :=
+  block_add (b := 6) (y := 41777598) prefix_258 (by decide +kernel)
+private lemma prefix_270 : total fastGrade 270 = 1100741743 :=
+  block_add (b := 6) (y := 41260269) prefix_264 (by decide +kernel)
+private lemma prefix_276 : total fastGrade 276 = 1141402711 :=
+  block_add (b := 6) (y := 40660968) prefix_270 (by decide +kernel)
+private lemma prefix_282 : total fastGrade 282 = 1181393194 :=
+  block_add (b := 6) (y := 39990483) prefix_276 (by decide +kernel)
+private lemma prefix_288 : total fastGrade 288 = 1220693305 :=
+  block_add (b := 6) (y := 39300111) prefix_282 (by decide +kernel)
+private lemma prefix_294 : total fastGrade 294 = 1259303044 :=
+  block_add (b := 6) (y := 38609739) prefix_288 (by decide +kernel)
+private lemma prefix_300 : total fastGrade 300 = 1297222411 :=
+  block_add (b := 6) (y := 37919367) prefix_294 (by decide +kernel)
+private lemma prefix_306 : total fastGrade 306 = 1334451406 :=
+  block_add (b := 6) (y := 37228995) prefix_300 (by decide +kernel)
+private lemma prefix_312 : total fastGrade 312 = 1370990029 :=
+  block_add (b := 6) (y := 36538623) prefix_306 (by decide +kernel)
+private lemma prefix_318 : total fastGrade 318 = 1406838280 :=
+  block_add (b := 6) (y := 35848251) prefix_312 (by decide +kernel)
+private lemma prefix_324 : total fastGrade 324 = 1441996159 :=
+  block_add (b := 6) (y := 35157879) prefix_318 (by decide +kernel)
+private lemma prefix_330 : total fastGrade 330 = 1476463666 :=
+  block_add (b := 6) (y := 34467507) prefix_324 (by decide +kernel)
+private lemma prefix_336 : total fastGrade 336 = 1510240801 :=
+  block_add (b := 6) (y := 33777135) prefix_330 (by decide +kernel)
+private lemma prefix_342 : total fastGrade 342 = 1543327564 :=
+  block_add (b := 6) (y := 33086763) prefix_336 (by decide +kernel)
+private lemma prefix_348 : total fastGrade 348 = 1575723955 :=
+  block_add (b := 6) (y := 32396391) prefix_342 (by decide +kernel)
+private lemma prefix_354 : total fastGrade 354 = 1607429978 :=
+  block_add (b := 6) (y := 31706023) prefix_348 (by decide +kernel)
+private lemma prefix_360 : total fastGrade 360 = 1638445821 :=
+  block_add (b := 6) (y := 31015843) prefix_354 (by decide +kernel)
+private lemma prefix_366 : total fastGrade 366 = 1668772240 :=
+  block_add (b := 6) (y := 30326419) prefix_360 (by decide +kernel)
+private lemma prefix_372 : total fastGrade 372 = 1698410639 :=
+  block_add (b := 6) (y := 29638399) prefix_366 (by decide +kernel)
+private lemma prefix_378 : total fastGrade 378 = 1727362951 :=
+  block_add (b := 6) (y := 28952312) prefix_372 (by decide +kernel)
+private lemma prefix_384 : total fastGrade 384 = 1755631513 :=
+  block_add (b := 6) (y := 28268562) prefix_378 (by decide +kernel)
+private lemma prefix_390 : total fastGrade 390 = 1783219284 :=
+  block_add (b := 6) (y := 27587771) prefix_384 (by decide +kernel)
+private lemma prefix_396 : total fastGrade 396 = 1810129628 :=
+  block_add (b := 6) (y := 26910344) prefix_390 (by decide +kernel)
+private lemma prefix_402 : total fastGrade 402 = 1836366334 :=
+  block_add (b := 6) (y := 26236706) prefix_396 (by decide +kernel)
+private lemma prefix_408 : total fastGrade 408 = 1861933630 :=
+  block_add (b := 6) (y := 25567296) prefix_402 (by decide +kernel)
+private lemma prefix_414 : total fastGrade 414 = 1886836137 :=
+  block_add (b := 6) (y := 24902507) prefix_408 (by decide +kernel)
+private lemma prefix_420 : total fastGrade 420 = 1911078849 :=
+  block_add (b := 6) (y := 24242712) prefix_414 (by decide +kernel)
+private lemma prefix_426 : total fastGrade 426 = 1934667119 :=
+  block_add (b := 6) (y := 23588270) prefix_420 (by decide +kernel)
+private lemma prefix_432 : total fastGrade 432 = 1957606641 :=
+  block_add (b := 6) (y := 22939522) prefix_426 (by decide +kernel)
+private lemma prefix_438 : total fastGrade 438 = 1979903449 :=
+  block_add (b := 6) (y := 22296808) prefix_432 (by decide +kernel)
+private lemma prefix_444 : total fastGrade 444 = 2001563837 :=
+  block_add (b := 6) (y := 21660388) prefix_438 (by decide +kernel)
+private lemma prefix_450 : total fastGrade 450 = 2022594439 :=
+  block_add (b := 6) (y := 21030602) prefix_444 (by decide +kernel)
+private lemma prefix_456 : total fastGrade 456 = 2043002169 :=
+  block_add (b := 6) (y := 20407730) prefix_450 (by decide +kernel)
+private lemma prefix_462 : total fastGrade 462 = 2062794168 :=
+  block_add (b := 6) (y := 19791999) prefix_456 (by decide +kernel)
+private lemma prefix_468 : total fastGrade 468 = 2081977864 :=
+  block_add (b := 6) (y := 19183696) prefix_462 (by decide +kernel)
+private lemma prefix_474 : total fastGrade 474 = 2100560929 :=
+  block_add (b := 6) (y := 18583065) prefix_468 (by decide +kernel)
+private lemma prefix_480 : total fastGrade 480 = 2118551237 :=
+  block_add (b := 6) (y := 17990308) prefix_474 (by decide +kernel)
+private lemma prefix_486 : total fastGrade 486 = 2135956886 :=
+  block_add (b := 6) (y := 17405649) prefix_480 (by decide +kernel)
+private lemma prefix_492 : total fastGrade 492 = 2152786212 :=
+  block_add (b := 6) (y := 16829326) prefix_486 (by decide +kernel)
+private lemma prefix_498 : total fastGrade 498 = 2169047718 :=
+  block_add (b := 6) (y := 16261506) prefix_492 (by decide +kernel)
+private lemma prefix_504 : total fastGrade 504 = 2184750090 :=
+  block_add (b := 6) (y := 15702372) prefix_498 (by decide +kernel)
+private lemma prefix_510 : total fastGrade 510 = 2199902204 :=
+  block_add (b := 6) (y := 15152114) prefix_504 (by decide +kernel)
+private lemma prefix_516 : total fastGrade 516 = 2214513104 :=
+  block_add (b := 6) (y := 14610900) prefix_510 (by decide +kernel)
+private lemma prefix_522 : total fastGrade 522 = 2228591975 :=
+  block_add (b := 6) (y := 14078871) prefix_516 (by decide +kernel)
+private lemma prefix_528 : total fastGrade 528 = 2242148160 :=
+  block_add (b := 6) (y := 13556185) prefix_522 (by decide +kernel)
+private lemma prefix_534 : total fastGrade 534 = 2255191119 :=
+  block_add (b := 6) (y := 13042959) prefix_528 (by decide +kernel)
+private lemma prefix_540 : total fastGrade 540 = 2267730478 :=
+  block_add (b := 6) (y := 12539359) prefix_534 (by decide +kernel)
+private lemma prefix_546 : total fastGrade 546 = 2279775972 :=
+  block_add (b := 6) (y := 12045494) prefix_540 (by decide +kernel)
+private lemma prefix_552 : total fastGrade 552 = 2291337417 :=
+  block_add (b := 6) (y := 11561445) prefix_546 (by decide +kernel)
+private lemma prefix_558 : total fastGrade 558 = 2302424768 :=
+  block_add (b := 6) (y := 11087351) prefix_552 (by decide +kernel)
+private lemma prefix_564 : total fastGrade 564 = 2313048072 :=
+  block_add (b := 6) (y := 10623304) prefix_558 (by decide +kernel)
+private lemma prefix_570 : total fastGrade 570 = 2323217440 :=
+  block_add (b := 6) (y := 10169368) prefix_564 (by decide +kernel)
+private lemma prefix_576 : total fastGrade 576 = 2332943089 :=
+  block_add (b := 6) (y := 9725649) prefix_570 (by decide +kernel)
+private lemma prefix_582 : total fastGrade 582 = 2342235293 :=
+  block_add (b := 6) (y := 9292204) prefix_576 (by decide +kernel)
+private lemma prefix_588 : total fastGrade 588 = 2351104367 :=
+  block_add (b := 6) (y := 8869074) prefix_582 (by decide +kernel)
+private lemma prefix_594 : total fastGrade 594 = 2359560752 :=
+  block_add (b := 6) (y := 8456385) prefix_588 (by decide +kernel)
+private lemma prefix_600 : total fastGrade 600 = 2367614855 :=
+  block_add (b := 6) (y := 8054103) prefix_594 (by decide +kernel)
+private lemma prefix_606 : total fastGrade 606 = 2375277191 :=
+  block_add (b := 6) (y := 7662336) prefix_600 (by decide +kernel)
+private lemma prefix_612 : total fastGrade 612 = 2382558237 :=
+  block_add (b := 6) (y := 7281046) prefix_606 (by decide +kernel)
+private lemma prefix_618 : total fastGrade 618 = 2389468553 :=
+  block_add (b := 6) (y := 6910316) prefix_612 (by decide +kernel)
+private lemma prefix_624 : total fastGrade 624 = 2396018709 :=
+  block_add (b := 6) (y := 6550156) prefix_618 (by decide +kernel)
+private lemma prefix_630 : total fastGrade 630 = 2402219276 :=
+  block_add (b := 6) (y := 6200567) prefix_624 (by decide +kernel)
+private lemma prefix_636 : total fastGrade 636 = 2408080824 :=
+  block_add (b := 6) (y := 5861548) prefix_630 (by decide +kernel)
+private lemma prefix_642 : total fastGrade 642 = 2413613924 :=
+  block_add (b := 6) (y := 5533100) prefix_636 (by decide +kernel)
+private lemma prefix_648 : total fastGrade 648 = 2418829146 :=
+  block_add (b := 6) (y := 5215222) prefix_642 (by decide +kernel)
+private lemma prefix_654 : total fastGrade 654 = 2423737026 :=
+  block_add (b := 6) (y := 4907880) prefix_648 (by decide +kernel)
+private lemma prefix_660 : total fastGrade 660 = 2428348044 :=
+  block_add (b := 6) (y := 4611018) prefix_654 (by decide +kernel)
+private lemma prefix_666 : total fastGrade 666 = 2432672727 :=
+  block_add (b := 6) (y := 4324683) prefix_660 (by decide +kernel)
+private lemma prefix_672 : total fastGrade 672 = 2436721482 :=
+  block_add (b := 6) (y := 4048755) prefix_666 (by decide +kernel)
+private lemma prefix_678 : total fastGrade 678 = 2440504687 :=
+  block_add (b := 6) (y := 3783205) prefix_672 (by decide +kernel)
+private lemma prefix_684 : total fastGrade 684 = 2444032702 :=
+  block_add (b := 6) (y := 3528015) prefix_678 (by decide +kernel)
+private lemma prefix_690 : total fastGrade 690 = 2447315770 :=
+  block_add (b := 6) (y := 3283068) prefix_684 (by decide +kernel)
+private lemma prefix_696 : total fastGrade 696 = 2450364089 :=
+  block_add (b := 6) (y := 3048319) prefix_690 (by decide +kernel)
+private lemma prefix_702 : total fastGrade 702 = 2453187766 :=
+  block_add (b := 6) (y := 2823677) prefix_696 (by decide +kernel)
+private lemma prefix_708 : total fastGrade 708 = 2455796839 :=
+  block_add (b := 6) (y := 2609073) prefix_702 (by decide +kernel)
+private lemma prefix_714 : total fastGrade 714 = 2458201212 :=
+  block_add (b := 6) (y := 2404373) prefix_708 (by decide +kernel)
+private lemma prefix_720 : total fastGrade 720 = 2460410727 :=
+  block_add (b := 6) (y := 2209515) prefix_714 (by decide +kernel)
+private lemma prefix_726 : total fastGrade 726 = 2462435091 :=
+  block_add (b := 6) (y := 2024364) prefix_720 (by decide +kernel)
+private lemma prefix_732 : total fastGrade 732 = 2464283869 :=
+  block_add (b := 6) (y := 1848778) prefix_726 (by decide +kernel)
+private lemma prefix_738 : total fastGrade 738 = 2465966533 :=
+  block_add (b := 6) (y := 1682664) prefix_732 (by decide +kernel)
+private lemma prefix_744 : total fastGrade 744 = 2467492401 :=
+  block_add (b := 6) (y := 1525868) prefix_738 (by decide +kernel)
+private lemma prefix_750 : total fastGrade 750 = 2468870630 :=
+  block_add (b := 6) (y := 1378229) prefix_744 (by decide +kernel)
+private lemma prefix_756 : total fastGrade 756 = 2470110236 :=
+  block_add (b := 6) (y := 1239606) prefix_750 (by decide +kernel)
+private lemma prefix_762 : total fastGrade 762 = 2471220067 :=
+  block_add (b := 6) (y := 1109831) prefix_756 (by decide +kernel)
+private lemma prefix_768 : total fastGrade 768 = 2472208781 :=
+  block_add (b := 6) (y := 988714) prefix_762 (by decide +kernel)
+private lemma prefix_774 : total fastGrade 774 = 2473084853 :=
+  block_add (b := 6) (y := 876072) prefix_768 (by decide +kernel)
+private lemma prefix_780 : total fastGrade 780 = 2473856549 :=
+  block_add (b := 6) (y := 771696) prefix_774 (by decide +kernel)
+private lemma prefix_786 : total fastGrade 786 = 2474531943 :=
+  block_add (b := 6) (y := 675394) prefix_780 (by decide +kernel)
+private lemma prefix_792 : total fastGrade 792 = 2475118854 :=
+  block_add (b := 6) (y := 586911) prefix_786 (by decide +kernel)
+private lemma prefix_798 : total fastGrade 798 = 2475624840 :=
+  block_add (b := 6) (y := 505986) prefix_792 (by decide +kernel)
+private lemma prefix_804 : total fastGrade 804 = 2476057255 :=
+  block_add (b := 6) (y := 432415) prefix_798 (by decide +kernel)
+private lemma prefix_810 : total fastGrade 810 = 2476423144 :=
+  block_add (b := 6) (y := 365889) prefix_804 (by decide +kernel)
+private lemma prefix_816 : total fastGrade 816 = 2476729331 :=
+  block_add (b := 6) (y := 306187) prefix_810 (by decide +kernel)
+private lemma prefix_822 : total fastGrade 822 = 2476982300 :=
+  block_add (b := 6) (y := 252969) prefix_816 (by decide +kernel)
+private lemma prefix_828 : total fastGrade 828 = 2477188309 :=
+  block_add (b := 6) (y := 206009) prefix_822 (by decide +kernel)
+private lemma prefix_834 : total fastGrade 834 = 2477353257 :=
+  block_add (b := 6) (y := 164948) prefix_828 (by decide +kernel)
+private lemma prefix_840 : total fastGrade 840 = 2477482736 :=
+  block_add (b := 6) (y := 129479) prefix_834 (by decide +kernel)
+private lemma prefix_846 : total fastGrade 846 = 2477582019 :=
+  block_add (b := 6) (y := 99283) prefix_840 (by decide +kernel)
+private lemma prefix_852 : total fastGrade 852 = 2477656020 :=
+  block_add (b := 6) (y := 74001) prefix_846 (by decide +kernel)
+private lemma prefix_854 : total fastGrade 854 = 2477675856 :=
+  block_add (b := 2) (y := 19836) prefix_852 (by decide +kernel)
 
-theorem prefix_bound : CJ0.prefixRank source 791 ≤ 1821466579 := by
-  change (∑ q ∈ range 791, ∑ u ∈ range (835 - q),
-    (CJ0.blockMatrix source q ((u : ℤ) - 255)).rank) ≤ _
+theorem prefix_bound : CJ0.prefixRank source 854 ≤ 2477675856 := by
+  change (∑ q ∈ range 854, ∑ u ∈ range (902 - q),
+    (CJ0.blockMatrix source q ((u : ℤ) - 276)).rank) ≤ _
   calc
-    _ ≤ ∑ q ∈ range 791, ∑ u ∈ range (835 - q), nominalCut q u :=
+    _ ≤ ∑ q ∈ range 854, ∑ u ∈ range (902 - q), nominalCut q u :=
       Finset.sum_le_sum fun q _ => Finset.sum_le_sum fun u _ =>
         (block_rank_le_cut q u).trans (rank_le_nominal_cut q u)
-    _ = total fastGrade 791 := by rw [total_eq_sum]; simp only [fastGrade_eq]
-    _ = 1821466579 := prefix_791
+    _ = total fastGrade 854 := by rw [total_eq_sum]; simp only [fastGrade_eq]
+    _ = 2477675856 := prefix_854
 end Koala7000.ScalarCore

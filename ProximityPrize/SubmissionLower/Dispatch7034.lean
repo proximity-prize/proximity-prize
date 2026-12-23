@@ -15,7 +15,7 @@ open K1 (I)
 open scoped BigOperators
 
 
-def CompleteAt (d r : ℕ) : Prop := RangeWin d r 0 118 (startAt ⟨d,r,0,0⟩) 4600000
+def CompleteAt (d r : ℕ) : Prop := RangeWin d r 0 128 (startAt ⟨d,r,0,0⟩) 4600000
 
 def DegreeBand (r m n : ℕ) : Prop := ∀ d : ℕ, m ≤ d → d ≤ n → CompleteAt d r
 
@@ -30,12 +30,12 @@ lemma merge_degree {r m n k : ℕ} (ha : DegreeBand r m k) (hb : DegreeBand r (k
   · exact ha d h1 he
   exact hb d (by omega) h2
 
-lemma full_rows (h₁ : DegreeBand 1 1 32) (h₂ : DegreeBand 2 2 32)
-    (h₃ : DegreeBand 3 3 32) (h₄ : DegreeBand 4 4 32) (h₅ : DegreeBand 5 5 32)
-    (h₆ : DegreeBand 6 6 32) (h₇ : DegreeBand 7 7 32) : Table := by
+lemma full_rows (h₁ : DegreeBand 1 1 31) (h₂ : DegreeBand 2 2 31)
+    (h₃ : DegreeBand 3 3 31) (h₄ : DegreeBand 4 4 31) (h₅ : DegreeBand 5 5 31)
+    (h₆ : DegreeBand 6 6 31) (h₇ : DegreeBand 7 7 31) : Table := by
   rintro ⟨d,r,a,b⟩ h l v hc
-  have hd : d ≤ 32 := hc.small_box.1
-  have hb : b ≤ 118 := hc.small_box.2.2.2
+  have hd : d ≤ 31 := hc.small_box.1
+  have hb : b ≤ 128 := hc.small_box.2.2.2
   have hr : r ≤ 7 := hc.small_box.2.1
   have hu : 1 ≤ r := hc.pos
   have hm : r ≤ d := hc.rd

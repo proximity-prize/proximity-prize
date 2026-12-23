@@ -46,15 +46,15 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-theorem rounded_window {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
-    {D w S A B g f v q₀ : ℕ}
-    (hq : 0 < q₀) (he : 0 < e)
-    (hm : spend (47777+M.overhead.toNat) (3*M.overhead.toNat) e q₀ m ≤ v)
-    (hv : v < S*178846+2*M.overhead.toNat*(D+w))
-    (hp : Budget M.overhead.toNat S 178846 (b7000+M.overhead.toNat) D w w (w/2)
+theorem rounded_window {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
+    {D w S A B g f v : ℕ}
+    (he : 0 < e)
+    (hm : spend (47768+M.overhead.toNat) (3*M.overhead.toNat) e m ≤ v)
+    (hv : v < S*178837+2*M.overhead.toNat*(D+w))
+    (hp : Budget M.overhead.toNat S 178837 (b7000+M.overhead.toNat) D w w (w/2)
       g f A B (v)) :
-    Window (dense M F Γ (cap4OfRow D w w (w/2), A) B e q₀ m) g f := by
+    Window (dense M F Γ (cap4OfRow D w w (w/2), A) B e m) g f := by
   set h := M.overhead.toNat
   have hhlo : 0 < h := by omega
   have hhhi : h < K1.p := by change h < 2130706433;omega
@@ -74,21 +74,21 @@ theorem rounded_window {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
     dsimp only [liftPoly, nodeL, wordL]
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
 
-  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178846
+  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178837
     (b7000+h) D w w (w/2) g f A B (v) hp
   have hall (a : ℕ) (ha : a ≤ g) (b : ℕ) (hb : b ≤ f) :
-      sourceToPoly5 (mixed a b P) ∈ dense M F Γ (cap4OfRow D w w (w/2), A) B e q₀ m := by
+      sourceToPoly5 (mixed a b P) ∈ dense M F Γ (cap4OfRow D w w (w/2), A) B e m := by
     obtain ⟨hdeg,hcap⟩ := sourceToPoly5_caps
       (triWeightedAmbient_le_rect _ _ _ _ _ _ _ _ (mixed_amb hamb a b))
     apply dense_of_order ⟨hdeg,hcap⟩
     intro γ hγ i j d hd
     have hk : b7000 = 131071 := rfl
-    apply two_order (τ:=47777+h) (v:=v) hamb (by omega) (by omega) hphys
+    apply two_order (τ:=47768+h) (v:=v) hamb (by omega) (by omega) hphys
       (hdeg_mark γ hγ) (F.mark γ hγ).bad.support (F.mark γ hγ).bad.agreement
       (hhits_mark γ hγ) (hres γ hγ) hnode h0 h1 ha hb
     · omega
     · exact le_of_eq (Nat.sub_add_cancel hv.le)
-    · exact (spend.fits _ _ hq he (by omega)).trans hm
+    · exact (spend.fits _ _ he (by omega)).trans hm
   refine ⟨_,sourceToPoly5_ne_zero hpne,hall 0 (Nat.zero_le _) 0 (Nat.zero_le _),?_⟩
   intro a ha b hb
   exact ⟨_,hall a ha b hb,entry_steps P a b⟩
@@ -243,18 +243,18 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W : ℕ}
 
 
 def singleBudget (h S k D w A v : ℕ) :=
-  0 < ((A + 1 : ℤ) * (((S : ℤ) * 178846 - (v:ℤ)) * triCount D w w (w/2) -
+  0 < ((A + 1 : ℤ) * (((S : ℤ) * 178837 - (v:ℤ)) * triCount D w w (w/2) -
     (k : ℤ) * triDegreeSum D w w (w/2) + triIndexSum D w w (w/2) -
       (Fintype.card I : ℤ) * triRank S D w w (w/2)) +
     (h : ℤ) * ((A + 1 : ℤ) * pluckerU D w w (w/2) (D + w) 0 - pluckerG D w w (w/2) (D + w) 0))
 
-structure Stored (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (D w A B τ v : ℕ) where
+structure Stored (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (D w A B τ v : ℕ) where
   code : Source2
   width : ℕ
   alive : code ≠ 0
@@ -325,15 +325,15 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W : ℕ}
 
 
 theorem keep_one (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
-    (hv : v < S*178846+M.overhead.toNat*(D+w))
-    (hW : S*178846+M.overhead.toNat*(D+w)-v ≤ p7000)
+    (hv : v < S*178837+M.overhead.toNat*(D+w))
+    (hW : S*178837+M.overhead.toNat*(D+w)-v ≤ p7000)
     (hp : singleBudget M.overhead.toNat S (b7000+M.overhead.toNat) D w A v) :
-    Nonempty (Stored M F D w A 0 47777 v) := by
+    Nonempty (Stored M F D w A 0 47768 v) := by
   set h := M.overhead.toNat
   have hhlo : 0 < h := by omega
   have hhhi : h < K1.p := by change h < 2130706433;omega
@@ -354,7 +354,7 @@ theorem keep_one (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
 
 
-  obtain ⟨P,hpne,hamb,hphys,h0⟩ := one_donor hhlo hhhi Dpole Crt wordL S 178846
+  obtain ⟨P,hpne,hamb,hphys,h0⟩ := one_donor hhlo hhhi Dpole Crt wordL S 178837
     (b7000+h) D w w (w/2) 0 A v hp
   refine ⟨P,_,hpne,hW,hamb,?_⟩
   intro γ hγ
@@ -365,7 +365,7 @@ theorem keep_one (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
   | succ j => exact no_second hamb i j _ _ _
   | zero =>
     have hk : b7000 = 131071 := rfl
-    apply one_order (τ:=47777) (v:=v) hamb (by omega) (by omega) hphys
+    apply one_order (τ:=47768) (v:=v) hamb (by omega) (by omega) hphys
       (hdeg_mark γ hγ) (F.mark γ hγ).bad.support (F.mark γ hγ).bad.agreement
       (hhits_mark γ hγ) (hres γ hγ) hnode h0
     · omega
@@ -373,10 +373,10 @@ theorem keep_one (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     · exact hd
 
 theorem keep_two (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
-    (hv : v < S*178846+2*M.overhead.toNat*(D+w))
-    (hW : S*178846+2*M.overhead.toNat*(D+w)-v ≤ p7000)
-    (hp : Budget M.overhead.toNat S 178846 (b7000+M.overhead.toNat) D w w (w/2) 0 0 A A v) :
-    Nonempty (Stored M F D w A A (47777+M.overhead.toNat) v) := by
+    (hv : v < S*178837+2*M.overhead.toNat*(D+w))
+    (hW : S*178837+2*M.overhead.toNat*(D+w)-v ≤ p7000)
+    (hp : Budget M.overhead.toNat S 178837 (b7000+M.overhead.toNat) D w w (w/2) 0 0 A A v) :
+    Nonempty (Stored M F D w A A (47768+M.overhead.toNat) v) := by
   set h := M.overhead.toNat
   have hhlo : 0 < h := by omega
   have hhhi : h < K1.p := by change h < 2130706433;omega
@@ -397,7 +397,7 @@ theorem keep_two (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     rw [Polynomial.eval_map_apply, (F.mark γ hγ).scalar_hits j hj]
 
 
-  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178846
+  obtain ⟨P,hpne,hamb,hphys,h0,h1⟩ := two_donor hhlo hhhi Dpole Crt wordL S 178837
     (b7000+h) D w w (w/2) 0 0 A A v hp
   refine ⟨P,_,hpne,hW,hamb,?_⟩
   intro γ hγ
@@ -405,7 +405,7 @@ theorem keep_two (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
   intro i j d hd
   refine ⟨_,(entry_steps P i j).symm,?_⟩
   have hk : b7000 = 131071 := rfl
-  exact two_order (r:=0) (l:=0) (τ:=47777+h) (v:=v) hamb (by omega) (by omega) hphys
+  exact two_order (r:=0) (l:=0) (τ:=47768+h) (v:=v) hamb (by omega) (by omega) hphys
     (hdeg_mark γ hγ) (F.mark γ hγ).bad.support (F.mark γ hγ).bad.agreement
     (hhits_mark γ hγ) (hres γ hγ) hnode h0 h1 le_rfl le_rfl (by omega)
     (le_of_eq (Nat.sub_add_cancel hv.le)) hd

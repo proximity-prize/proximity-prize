@@ -327,14 +327,14 @@ lemma entry_steps (P : Source2) (a b : ℕ) :
     rw [←v_mix,←hb,label_v]
     simp [mixed,Function.iterate_succ_apply']
 
-def Propagates (z : K) (σ : Polynomial K) (e q₀ m : ℕ) (q : Jets5) :=
-  ∀ a b d : ℕ, e*d+q₀*(a+b) ≤ m → ∃ P : Source2, mix a b q = entry P ∧
+def Propagates (z : K) (σ : Polynomial K) (e m : ℕ) (q : Jets5) :=
+  ∀ a b d : ℕ, e*d+a+b ≤ m → ∃ P : Source2, mix a b q = entry P ∧
     OrderAt (specialize P z) (liftPoly σ) (d+1)
 
-variable {q : Jets5} {q₀ : ℕ}
+variable {q : Jets5}
 
-lemma Propagates.down (hP : Propagates z σ e q₀ m q) (i : Fin 5) (hn : stepWt e q₀ i + n ≤ m) :
-    Propagates z σ e q₀ n (MvPolynomial.pderiv i q) := by
+lemma Propagates.down (hP : Propagates z σ e m q) (i : Fin 5) (hn : stepWt e i + n ≤ m) :
+    Propagates z σ e n (MvPolynomial.pderiv i q) := by
   intro a b d h
   rw [←dmix]
   by_cases hi : i.val < 3
@@ -349,23 +349,23 @@ lemma Propagates.down (hP : Propagates z σ e q₀ m q) (i : Fin 5) (hn : stepWt
   have he : i = 3 ∨ i = 4 := by omega
   rcases he with rfl | rfl
   · rw [z_mix]
-    exact hP (a+1) b d (by rw [show a+1+b = a+b+1 by omega,Nat.mul_succ];omega)
+    exact hP _ _ _ (by omega)
   · rw [v_mix]
-    exact hP a (b+1) d (by rw [show a+(b+1) = a+b+1 by omega,Nat.mul_succ];omega)
+    exact hP _ _ _ (by omega)
 
-lemma Propagates.word (hP : Propagates z σ e q₀ m q) (w : List (Fin 5)) (hn : wordWt e q₀ w + n ≤ m) :
-    Propagates z σ e q₀ n (iterateD w q) := by
+lemma Propagates.word (hP : Propagates z σ e m q) (w : List (Fin 5)) (hn : wordWt e w + n ≤ m) :
+    Propagates z σ e n (iterateD w q) := by
   induction w generalizing n with
   | nil => exact fun a b d h => hP a b d (by omega)
   | cons i w hw =>
     rw [iterateD]
-    have he : wordWt e q₀ (i::w) = stepWt e q₀ i + wordWt e q₀ w := by simp [wordWt]
-    exact (hw (n:=stepWt e q₀ i+n) (by omega)).down i le_rfl
+    have he : wordWt e (i::w) = stepWt e i + wordWt e w := by simp [wordWt]
+    exact (hw (n:=stepWt e i+n) (by omega)).down i le_rfl
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
   {γ : K} {A : Finset K}
 
-lemma Propagates.here (hP : Propagates (M.label γ) (F.scalar γ) e q₀ m q) :
+lemma Propagates.here (hP : Propagates (M.label γ) (F.scalar γ) e m q) :
     q ∈ liftIdeal (mark M F γ) := by
   obtain ⟨P,he,hord⟩ := hP 0 0 0 (by simp)
   change q = entry P at he
@@ -376,12 +376,12 @@ lemma Propagates.here (hP : Propagates (M.label γ) (F.scalar γ) e q₀ m q) :
 
 theorem dense_of_order {C : Koala7014.Bezout4Cap.Class4}
     (hs : Size (sourceToPoly5 P) C b)
-    (hc : ∀ γ ∈ A, ∀ i j d : ℕ, e*d+q₀*(i+j) ≤ m →
+    (hc : ∀ γ ∈ A, ∀ i j d : ℕ, e*d+i+j ≤ m →
       OrderAt (specialize (mixed i j P) (M.label γ)) (liftPoly (F.scalar γ)) (d+1)) :
-    sourceToPoly5 P ∈ dense M F A C b e q₀ m := by
+    sourceToPoly5 P ∈ dense M F A C b e m := by
   refine ⟨hs,?_⟩
   intro γ hγ w hw
-  have hp : Propagates (M.label γ) (F.scalar γ) e q₀ m (entry P) :=
+  have hp : Propagates (M.label γ) (F.scalar γ) e m (entry P) :=
     fun i j d h => ⟨_,(entry_steps P i j).symm,hc γ hγ i j d h⟩
   exact (hp.word w (n:=0) hw).here
 

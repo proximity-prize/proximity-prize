@@ -111,8 +111,8 @@ lemma tang_price (d a : ℕ) :
 
 
 
-lemma tang_bound {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma tang_bound {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     (hf : Irreducible f) (h1 : f.degreeOf 1 = 0) (h2 : f.degreeOf 2 = 0)
     (hpos : 0 < f.degreeOf 0) (hd : f.degreeOf 0 ≤ 140)
     (hc : HasCap4 f ((f.degreeOf 0,0,0,0),f.degreeOf 3))
@@ -131,7 +131,7 @@ lemma tang_bound {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
     simp [I4,M4,M4Z,cap4Z,J0Class4,UClass4]
     omega
   rw [←tang_price]
-  exact curve_count M F hlo hhi hf hp hg (tang_proper hpos h1 hl) hfx hgy hc
+  exact curve_count M F hlo (hhi.trans (by decide)) hf hp hg (tang_proper hpos h1 hl) hfx hgy hc
     (tangent_cap hc) (Nat.zero_le _) (show 2*d ≤ 280 by unfold d;omega) (by decide)
     (by unfold d;omega) (by simp;omega) (by simp) (by simp) (by simp) hu hs
     (fun γ hγ => (selected_eval M F γ hp).trans (hv γ hγ))

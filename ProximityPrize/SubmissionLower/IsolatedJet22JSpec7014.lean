@@ -7,16 +7,16 @@ set_option autoImplicit false
 # Mode 1 Four-Cap Isolated-Jet Curve Counting Interface (`IsolatedJet22JSpec7014.lean`)
 
 Shared Lean 4.36.0 interface for Theorem 22.J upgraded to Mode 1 (`contact_bound.py`) and
-clipped 4-cap supports (`Bezout4Cap7014`) at `T = 178846` (`radius = 34/107`, `70.61` bits),
-for all middle-band overheads `216 ≤ M.overhead ≤ 4431`:
+clipped 4-cap supports (`Bezout4Cap7014`) at `T = 178837` (`radius = 409/1287`, `70.62` bits),
+for all middle-band overheads `216 ≤ M.overhead ≤ 4527`:
 
 - `lamMode1 T k L0 = (262144 + k - 2 * T) * (L0.1 - L0.2.1) + k * L0.2.1`
 - `Kcost1 T k L0 = ceil(10000 * max(89 / 10, 4 * (1 + ε) / ε²))` where
   `ε = 1 - 1000 * lamMode1 T k L0 / (129 * p7000)`.
 - `IsolatedCurve22J_7014`: 1-dimensional prime `C ⊆ K_X[Y, Z, E, z]` isolated generically by
   three 4-cap equations whose caps sum to `≤ L0 + (3, 2, 1, 3)`.
-- `IsolatedJet22JSpec7014`: for every anchored `(M, F)` at `T = 178846` (`H = 35523`,
-  `216 ≤ M.overhead ≤ 4431`), `10000 * Γ_C.card ≤ Kcost1 178846 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`.
+- `IsolatedJet22JSpec7014`: for every anchored `(M, F)` at `T = 178837` (`H = 35541`,
+  `216 ≤ M.overhead ≤ 4527`), `10000 * Γ_C.card ≤ Kcost1 178837 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`.
 -/
 
 namespace Koala7014.IsolatedJet22J
@@ -26,12 +26,12 @@ open K1 (K)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z jetPoint)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap Support4Cap3 deg4Cap)
 
-abbrev T7014 : ℕ := 178846
-abbrev H7014 : ℕ := 35523
+abbrev T7014 : ℕ := 178837
+abbrev H7014 : ℕ := 35541
 abbrev n7014 : ℕ := 262144
 abbrev b7014 : ℕ := 131071
 abbrev midLo7014 : ℕ := 216
-abbrev midHi7014 : ℕ := 4431
+abbrev midHi7014 : ℕ := 4527
 
 /-- Shifted-basis degree bound `λ = (n + k - 2 T) * (d - t) + k * t` matching `contact_bound.py`. -/
 def lamMode1 (T k : ℕ) (L0 : Cap4) : ℕ :=
@@ -122,21 +122,21 @@ structure IsolatedCurve22J_7014 (T k : ℕ) (L0 : Cap4) (C : Ideal Poly4) : Prop
       (Ideal.span {P 0, P 1, P 2}).IsMinimalPrime (C.map toPoly3Z)
 
 /-- **Mode 1 Four-Cap Theorem 22.J Interface (`IsolatedJet22JSpec7014`):**
-For every anchored model/family `(M, F)` at `T = 178846` (`H = 35523`, `216 ≤ M.overhead ≤ 4431`),
+For every anchored model/family `(M, F)` at `T = 178837` (`H = 35541`, `216 ≤ M.overhead ≤ 4527`),
 every generically isolated non-vertical nonconstant-value curve `C` satisfying
 `IsolatedCurve22J_7014`, and every subset `Γ_C ⊆ Γ` of shifts whose assigned jet points lie on `C`,
-`10000 * Γ_C.card ≤ Kcost1 178846 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`. -/
+`10000 * Γ_C.card ≤ Kcost1 178837 (131071 + M.overhead.toNat) L0 * deg4Cap C L0`. -/
 def IsolatedJet22JSpec7014 : Prop :=
-  ∀ {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ),
-    216 ≤ M.overhead → M.overhead ≤ 4431 →
+  ∀ {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ),
+    216 ≤ M.overhead → M.overhead ≤ 4527 →
     ∀ (L0 : Cap4) (C : Ideal Poly4),
-      IsolatedCurve22J_7014 178846 (131071 + M.overhead.toNat) L0 C →
+      IsolatedCurve22J_7014 178837 (131071 + M.overhead.toNat) L0 C →
       ∀ (Γ_C : Finset K),
         Γ_C ⊆ Γ →
         (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (jetPoint M F γ) f = 0) →
         ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-          (Kcost1 178846 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0
+          (Kcost1 178837 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0
 
 end
 end Koala7014.IsolatedJet22J

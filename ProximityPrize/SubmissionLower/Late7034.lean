@@ -43,16 +43,16 @@ open Koala7000.Plucker (triWeightedAmbient_le_rect triWeightedAmbient_finite_and
 open Koala7024.Contact (Factors factors_exist)
 open Koala7000.Cascade26A (CancelZ cancelZ_scale hasseZ4_mul_one)
 
-def small : Box := ⟨32,7,10000,118⟩
+def small : Box := ⟨31,7,10000,128⟩
 
-def side (x : Box) : ℤ := fee x small 64 14
+def side (x : Box) : ℤ := fee x small 62 14
 
 def baseBill (x : Box) : ℤ := tariff x + 1000000000000000 * (x.d : ℤ)
 
 def lateBill (x : Box) : ℤ := baseBill x + 2 * side x + premium x.r
 
 def extra (j : ℕ) : ℤ :=
-  if j = 1 then 350000000000000000 else if j = 2 then 175000000000000000 else if j = 3 then 23000000000000000 else 0
+  if j = 1 then 396000000000000000 else if j = 2 then 210000000000000000 else 0
 
 lemma extra_nonneg (r : ℕ) : 0 ≤ extra r := by unfold extra;split_ifs <;> decide
 
@@ -62,10 +62,10 @@ lemma side_nonneg {x : Box} (hx : x.r ≤ x.d) : 0 ≤ side x :=
 lemma base_nonneg (x : Box) : 0 ≤ baseBill x := by unfold baseBill tariff;positivity
 
 lemma late_upper {x : Box} (hx : x ≤ small) :
-    lateBill x ≤ tariff x + 652000000000000000 := by
+    lateBill x ≤ tariff x + 712200000000000000 := by
   have h : side x ≤ side small := fee_mono_left hx (by decide : small.r ≤ small.d) (by decide)
-  have hs : side small ≤ 36000000000000000 := by decide
-  have hd : x.d ≤ 32 := hx.1
+  have hs : side small ≤ 37600000000000000 := by decide
+  have hd : x.d ≤ 31 := hx.1
   unfold lateBill baseBill premium
   split_ifs <;> omega
 
@@ -92,23 +92,23 @@ structure Rates (x y : Box) : Prop where
   ok : ∀ z : Box, z ≤ x → z.r ≤ z.d → 1 ≤ z.r → z.d-z.r ≤ x.d-x.r → (x.r = 1 → z = x) →
     fee z y (x.d+y.d+1) (x.r+y.r+1) ≤ baseBill z + extra x.r
 
-def Offers {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (P : Poly4) : Prop :=
+def Offers {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (P : Poly4) : Prop :=
   ∃ g : Poly4, ¬ P ∣ g ∧
     (box g ≤ small ∨ ∃ y : Box, box g ≤ y ∧ Rates (box P) y) ∧
     ∀ γ ∈ Γ, eval (labelJet M F γ) P = 0 → eval (labelJet M F γ) (hasseZ4 1 P) ≠ 0 →
       eval (labelJet M F γ) g = 0
 
-def LastStep {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) : Prop :=
+def LastStep {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) : Prop :=
   ∀ P : Source2, Prim P → CancelZ (toBase P) → mov (toBase P) → box (toBase P) ≤ small →
     ht (131071 + M.overhead.toNat) P ≤ 4600000 → Offers M F (toBase P)
 
-def LastHeight {u del} (M : P1.ModelAt 35523 u del) (R : Poly4) : Prop :=
+def LastHeight {u del} (M : P1.ModelAt 35541 u del) (R : Poly4) : Prop :=
   ∀ P : Source2, Prim P → (toBase P)^6 ∣ R → ht (131071 + M.overhead.toNat) P ≤ 4600000
 
-lemma base_scaled {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) {P : Poly4} {c : BaseField} (hc : c ≠ 0)
+lemma base_scaled {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) {P : Poly4} {c : BaseField} (hc : c ≠ 0)
     (h : Offers M F (MvPolynomial.C c * P)) : Offers M F P := by
   obtain ⟨g,hg,hy,hv⟩ := h
   have hu : IsUnit (MvPolynomial.C c : Poly4) := (isUnit_iff_ne_zero.mpr hc).map _
@@ -121,23 +121,23 @@ lemma base_scaled {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
     map_mul,eval_C]
   exact mul_ne_zero hc hn
 
-lemma side_count {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (hlo : 3695 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma side_count {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (hlo : 3685 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
     {p g : Poly4} (hp : Irreducible p) (hg : ¬ p ∣ g) (hx : box p ≤ small) (hy : box g ≤ small)
     {Δ : Finset K} (hs : Δ ⊆ Γ)
     (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) p = 0)
     (hw : ∀ γ ∈ Δ, eval (labelJet M F γ) g = 0) :
     10 * (Δ.card : ℤ) ≤ side (box p) := by
-  have hd : (box p).d ≤ 32 := hx.1
+  have hd : (box p).d ≤ 31 := hx.1
   have hr : (box p).r ≤ 7 := hx.2.1
   have ha : (box p).a ≤ 10000 := hx.2.2.1
   refine pair_count M F hlo hhi hp hg le_rfl hy (Box.rd p)
-    (by decide : 14 ≤ 64) (by decide) (by decide) (by decide)
+    (by decide : 14 ≤ 62) (by decide) (by decide) (by decide)
     (by dsimp [small];omega) (by dsimp [small];omega) (ha.trans_lt (by decide)) ?_ hs hv hw
   exact (Nat.add_le_add (Nat.mul_le_mul_left _ ha) (Nat.mul_le_mul_right _ hd)).trans_lt (by decide)
 
-lemma rate_count {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (hlo : 3695 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma rate_count {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (hlo : 3685 ≤ M.overhead) (hhi : M.overhead ≤ 4569)
     {p g : Poly4} (hp : Irreducible p) (hg : ¬ p ∣ g)
     {x y : Box} (hx : x ≤ small) (hz : box p ≤ x) (hxr : x.r ≤ x.d) (hpr : 1 ≤ (box p).r)
     (hrest : (box p).d-(box p).r ≤ x.d-x.r)
@@ -146,7 +146,7 @@ lemma rate_count {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
     (hv : ∀ γ ∈ Δ, eval (labelJet M F γ) p = 0)
     (hw : ∀ γ ∈ Δ, eval (labelJet M F γ) g = 0) :
     10 * (Δ.card : ℤ) ≤ baseBill (box p) + extra x.r := by
-  have hd : (box p).d ≤ 32 := (hz.trans hx).1
+  have hd : (box p).d ≤ 31 := (hz.trans hx).1
   have ha : (box p).a ≤ 10000 := (hz.trans hx).2.2.1
   refine le_trans ?_ (hr.ok _ hz (Box.rd p) hpr hrest he)
   obtain ⟨ham,hdm,hrm,hyr,_⟩ := hr

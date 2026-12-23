@@ -38,7 +38,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -138,7 +138,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -383,18 +383,18 @@ variable {H : Ideal Jets5} {e : ℕ}
 
 variable {r s : Jets5} {w d : ℕ}
 
-lemma two_lower (h : Axes W x y) (q : ℕ) (hq : 0 < q) (hn : n ≤ p7000) (hn0 : 0 < n) :
-    ↑(n^2 : ℕ) ≤ ↑(2*q*q) * localLength (thick 0 W q q n n) W h.prime := by
-  have ht := triangle_bound hq hq n
-  have hl : thick 0 W q q n n ≤ filtered W (triangle q q n) := by
+lemma two_lower (h : Axes W x y) (hn : n ≤ p7000) (hn0 : 0 < n) :
+    ↑(n^2 : ℕ) ≤ (2:ℕ∞) * localLength (thick 0 W 1 1 n n) W h.prime := by
+  have ht := triangle_bound (a:=1) (b:=1) (by decide) (by decide) n
+  have hl : thick 0 W 1 1 n n ≤ filtered W (triangle 1 1 n) := by
     intro f hf
-    change f ∈ filtered W (stair (n-1) (n-1) q q (n-1))
+    change f ∈ filtered W (stair (n-1) (n-1) 1 1 (n-1))
     rw [filtered_iff lower_stair]
     intro v hv
     obtain ⟨_,_,hv⟩ := stair_iff.mp hv
     rw [←diff_zero (t:=0)]
     exact (mem_thick.mp hf) _ _ _ (by omega)
-  have hh := h.lower_bound (S:=triangle q q n) (by
+  have hh := h.lower_bound (S:=triangle 1 1 n) (by
     intro u hu
     obtain ⟨h1,h2,-⟩ := stair_iff.mp hu
     exact ⟨by omega,by omega⟩)
@@ -422,7 +422,7 @@ theorem pair_front (h : Axes W x y) (hf : front W 1 1 l f) (hr : front W 1 1 m r
     have ht := two_upper h.prime ⊥ (t:=0) (c:=p7000) (hf.short (by unfold p7000;omega)) h1
       (hr.short (by unfold p7000;omega)) h2 p7000
     rw [measure,sup_bot_eq,bot_sup_eq] at ht
-    exact length_compare (by simpa using two_lower h 1 (by decide) (n:=p7000) le_rfl (by decide)) ht (pair_arith hl hm he)
+    exact length_compare (by simpa using two_lower h (n:=p7000) le_rfl (by decide)) ht (pair_arith hl hm he)
   · simp [Nat.eq_zero_of_not_pos he]
 end Rect
 
@@ -865,7 +865,7 @@ namespace Rect
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 

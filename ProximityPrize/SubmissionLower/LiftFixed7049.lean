@@ -28,8 +28,8 @@ open Koala7000.StaticDiff (vertical_prime_count one_le_mixedDeg4_J0J0_of_vertica
   algY_equation one_le_curveDeg4_J0_of_vertical one_le_curveDeg4_U_of_domZ)
 variable {S : Ideal Poly4} {A B C : Class4} {D : ℕ}
 
-lemma fixed_bound {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4431)
+lemma fixed_bound {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 4527)
     (hp : S.IsPrime) (hdim : DimLE4 S 2 ∧ ¬ DimLE4 S 1) (hn : ¬ FreeYZ S)
     (hd : md S J0Class4 UClass4 ≤ D) (hd' : D ≤ 140)
     {Δ : Finset K} (hs : Δ ⊆ Γ) (hon : ∀ γ ∈ Δ, S ≤ pointKer4 (jetPoint M F γ)) :

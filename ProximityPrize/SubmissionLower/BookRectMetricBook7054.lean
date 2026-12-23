@@ -43,8 +43,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -56,9 +56,9 @@ variable {R : Ledger} {κ' : ℚ}
 open MvPolynomial Koala7049.Lift
 variable {T₀ : Tables} {v : ℕ} {B : Bills}
 
-structure JointBook (R₀ : Ramp) (M : P1.ModelAt 35523 u del) (T₀ : Tables)
-    (m e q₀ n d b : ℕ) where
-  first : Portfolio R₀ M T₀.B m e q₀ n d b
+structure JointBook (R₀ : Ramp) (M : P1.ModelAt 35541 u del) (T₀ : Tables)
+    (m e n n2 d b : ℕ) where
+  first : Portfolio R₀ M T₀.B m e n n2 d b
   thin : fourRows R₀ T₀.thin.D
   bound : ℕ
   lim : ScaledCeiling T₀.thin.D M bound T₀.thin.w
@@ -68,34 +68,37 @@ structure JointBook (R₀ : Ramp) (M : P1.ModelAt 35523 u del) (T₀ : Tables)
   cap : Bounds
   along : fourRows R₀ cap
   tail : cap.c 4 = UClass4 ∧ cap.b 4 = 1
-  block : area cap < (T₀.endFee.w:ℚ)*p7000
+  windRows : fourRows R₀ T₀.endFee.D
+  windCap : WindOK M T₀.endFee cap
   last : ∀ i, rows R₀ T₀.last i
 
-def jointTotal (T₀ : Tables) (v : ℕ) := T₀.B.total + (T₀.thin.total + area T₀.last / v)
+def jointTotal (T₀ : Tables) (v : ℕ) :=
+  T₀.B.total + (T₀.thin.total + (T₀.endFee.total + area T₀.last / v))
 
 def jointReceipt (v : ℕ) (π : Pilot R₀ n) (m : ℕ) (T₀ : Tables) (A : Finset K)
-    (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) (γ : K) :=
+    (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ) (γ : K) :=
   let η := linkAt R₀ m M F
   sharedCharge π m T₀.B A η γ ∨ ticket (walk4 π) {4} T₀.thin A η γ ∨
+    ticket (walk4 π) {4} T₀.endFee A η γ ∨
     stopPaid (mark M F γ) (walk4 π ++ [π.move]) v
 
-lemma JointBook.cost {q₀ : ℕ} (hv : 0 < v) (h : JointBook R₀ M T₀ m e q₀ n d b) (hA : A ⊆ Γ) :
+lemma JointBook.cost {n2 : ℕ} (hv : 0 < v) (h : JointBook R₀ M T₀ m e n n2 d b) (hA : A ⊆ Γ) :
     Costs A (jointReceipt v π m T₀ A M F) (jointTotal T₀ v) :=
-  (h.first.total).add (((h.thin.fund π).ticket_cost).add (fun _ hΔ he =>
-      (fiveFunds (fun i => (h.last i).move π)).weighted hv rfl (hΔ.trans hA) he))
+  (h.first.total).add (((h.thin.fund π).ticket_cost).add
+    (((h.windRows.fund π).ticket_cost).add (fun _ hΔ he =>
+      (fiveFunds (fun i => (h.last i).move π)).weighted hv rfl (hΔ.trans hA) he)))
 
-lemma JointBook.right {q₀ : ℕ} (h : JointBook R₀ M T₀ m e q₀ n d b) (cap : RingCap R₀ e q₀ m n d b T₀)
+lemma JointBook.right {n2 : ℕ} (h : JointBook R₀ M T₀ m e n n2 d b) (cap : RingCap R₀ e m n d b T₀)
     (hw : Quay π m W) (ha : Good R₀ d b W) (hp : BelowPoint W) :
     T₀.thin.w ≤ times4 π W := by
   obtain ⟨a,i,f,r,s,g,_,hr,hg,hL⟩ := hw.choose hp
   have h1 := hr.first.le ha.1 le_rfl
   have h2 := hr.second.le ha.2 le_rfl
-  have he : 0 < e := by have := cap.qpos; have := cap.qe; omega
-  apply cap.flow.broad he hr hg hw.here hL hw.dim cap.small
+  apply cap.flow.broad cap.positive hr hg hw.here hL hw.dim cap.small
   exact h.low.trans (by gcongr)
 
-lemma JointBook.curve {q₀ : ℕ} (h : JointBook R₀ M T₀ m e q₀ n d b) (cap : RingCap R₀ e q₀ m n d b T₀)
-    (deep : Deep R₀ e q₀ m)
+lemma JointBook.curve {n2 : ℕ} (h : JointBook R₀ M T₀ m e n n2 d b) (cap : RingCap R₀ e m n d b T₀)
+    (deep : Deep R₀ e m) (rule : IsolatedJet22JSpec7014)
     (hm : RangeOK M) (hA : A ⊆ Γ) (hw : Quay π m W) (hl : W ≤ mark M F γ)
     (good : Good R₀ d b (mark M F γ)) :
     jointReceipt v π m T₀ A M F γ := by
@@ -104,9 +107,12 @@ lemma JointBook.curve {q₀ : ℕ} (h : JointBook R₀ M T₀ m e q₀ n d b) (c
   have hp : BelowPoint W := ⟨_,_,hl⟩
   by_cases ha : Many R₀ m M F A W ∧ (∃ x y, Axes (liftIdeal W) x y)
   · have H := cap.secondary deep hw hW.1 hW.2 hp ha.2
-    obtain ⟨E,_,_,hc,ho⟩ := ha.1.some hA
-    have hg := hw.proper h.along h.tail h.block H hc ho
-    exact .inl (.inr (.inr (.inr (jointBill.curve hw he H h.price hA h.first.main.pay hg))))
+    obtain ⟨E,hEA,hE1,hc,ho⟩ := ha.1.some hA
+    by_cases hg : graph parameter ∈ W
+    · refine .inr (.inr (.inl (ticket.get hw.pass he hw.limit H (Costs.filter_all ?_))))
+      exact h.windCap.graph_count rule hm hw h.along h.tail H
+        ((filter_subset _ _).trans hA) ha.1 (fun _ hz => (mem_filter.mp hz).2.1) hg
+    · exact .inl (.inr (.inr (.inr (jointBill.curve hw he H h.price hA h.first.main.pay hg))))
   have H := h.right cap hw hW hp
   refine .inr (.inl (ticket.get hw.pass he hw.limit H ?_))
   intro E hE ho
@@ -165,8 +171,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -178,8 +184,8 @@ variable {R : Ledger} {κ' : ℚ}
 open MvPolynomial Koala7049.Lift
 variable {T₀ : Tables} {v : ℕ} {B : Bills}
 
-theorem RingCap.joint {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀) (hh : Deep R₀ e q₀ m)
-    (book : JointBook R₀ M T₀ m e q₀ n d b)
+theorem RingCap.joint (h : RingCap R₀ e m n d b T₀) (hh : Deep R₀ e m)
+    (book : JointBook R₀ M T₀ m e n n d b)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     (hA : A ⊆ Γ)
     (hf : ∀ γ ∈ A, baseOf (R₀.floor m) (mark M F γ))
@@ -191,8 +197,8 @@ theorem RingCap.joint {q₀ : ℕ} (h : RingCap R₀ e q₀ m n d b T₀) (hh : 
   have hr := h.at_mark (π:=π) hh hA (ha γ hγ).1 (ha γ hγ).2 (hf γ hγ)
   rcases hr.safe.cases with ⟨W,hw,hq,hl⟩|⟨W,hw,hl⟩|⟨h₂,h₁⟩
   · exact .inl (book.first.enter h hh rule hm hA hw ⟨hl,fun _ => hq⟩ ha hγ)
-  · exact book.curve h hh hm hA hw hl (ha γ hγ)
-  exact .inr (.inr (h.final_fee hh hr.safe (ha γ hγ).1 (ha γ hγ).2 h₂ h₁))
+  · exact book.curve h hh rule hm hA hw hl (ha γ hγ)
+  exact .inr (.inr (.inr (h.final_fee hh hr.safe (ha γ hγ).1 (ha γ hγ).2 h₂ h₁)))
 
 
 end Ladder
@@ -243,8 +249,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -334,8 +340,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -398,8 +404,8 @@ lemma five_in_power [Algebra.FormallySmooth L ((MvPolynomial (Fin 5) L) ⧸ P)] 
 end Fifth
 
 open MvPolynomial
-lemma contact_five {q₀ : ℕ} {q : Jets5} (hqe : q₀ ≤ e)
-    (h : ∀ w, wordWt e q₀ w ≤ e*r → iterateD w q ∈ liftIdeal W) :
+lemma contact_five {q : Jets5} (he : 0 < e)
+    (h : ∀ w, wordWt e w ≤ e*r → iterateD w q ∈ liftIdeal W) :
     Slim.pass (Fifth.grad5 (L:=BaseField)) (liftIdeal W) r q := by
   induction r generalizing q with
   | zero => exact h [] (Nat.zero_le _)
@@ -409,7 +415,7 @@ lemma contact_five {q₀ : ℕ} {q : Jets5} (hqe : q₀ ≤ e)
     refine ⟨ih (fun w hw => h w (by omega)),fun i => ?_⟩
     apply ih
     intro w hw
-    have h0 : wordWt e q₀ [i] ≤ e := by simpa [wordWt] using stepWt_le hqe i
+    have h0 : wordWt e [i] ≤ e := by simpa [wordWt] using stepWt_le he i
     have hv := h (w++[i]) (by rw [wordWt_append];omega)
     rw [iterateD_append] at hv
     exact hv
@@ -463,8 +469,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -484,14 +490,14 @@ lemma smooth_mark : Algebra.FormallySmooth BaseField (Jets5 ⧸ liftIdeal (mark 
   rw [he]
   exact Algebra.FormallySmooth.of_equiv (Ideal.quotientKerAlgEquivOfSurjective ha).symm
 
-lemma Deep.mark_power {q₀ : ℕ} (hh : Deep R₀ e q₀ m) (hqe : q₀ ≤ e)
+lemma Deep.mark_power (hh : Deep R₀ e m) (he : 0 < e)
     (hb : baseOf (R₀.floor m) (mark M F γ))
     (hf : f ∈ R₀.floor n) (hr : n+e*r ≤ m) (hp : r < p7000) :
     f ∈ (mark M F γ)^(r+1) := by
   have : (mark M F γ).IsPrime := point_prime _ _
   have hp' : (liftIdeal (mark M F γ)).IsPrime := Ideal.map_isPrime_of_equiv _
   have hs := smooth_mark (M:=M) (F:=F) (γ:=γ)
-  have hh' := contact_five (r:=r) (q:=pack BaseField f) (W:=mark M F γ) hqe
+  have hh' := contact_five (r:=r) (q:=pack BaseField f) (W:=mark M F γ) he
     (fun w hw => hh le_rfl hb hf w (by omega))
   rw [←mem_pack (K:=BaseField),Ideal.map_pow]
   exact Fifth.five_in_power hp' hp hh'
@@ -545,8 +551,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -554,15 +560,15 @@ open Slim
 variable {c x L : Cap4} {P : Ideal Poly3Z} {C : Ideal Poly4}
   {k i j l r a : ℕ} {f : Poly5} {κ : ℚ}
 
-structure Rescue (R₀ : Ramp) (D : Bounds) (κ : ℚ) (m e q₀ n : ℕ) where
+structure Rescue (R₀ : Ramp) (D : Bounds) (κ : ℚ) (m e n : ℕ) where
   r : ℕ
-  qe : q₀ ≤ e
+  ep : 0 < e
   cap : n+e*r ≤ m
   small : r < p7000
   adequate : 1 ≤ κ * (r+1)
   fit : rows R₀ D 4
 
-lemma Rescue.fee {q₀ : ℕ} (h : Rescue R₀ D κ m e q₀ n) (hh : Deep R₀ e q₀ m)
+lemma Rescue.fee (h : Rescue R₀ D κ m e n) (hh : Deep R₀ e m)
     (hk : 0 ≤ κ) (hd : Δ ⊆ Γ)
     (hp : W.IsPrime) (hw : d5 W = 1) (hb : Bound W 1)
     (hs : ¬baseOf (R₀.floor n) W) (hl : ∀ γ ∈ Δ, W ≤ mark M F γ)
@@ -583,7 +589,7 @@ lemma Rescue.fee {q₀ : ℕ} (h : Rescue R₀ D κ m e q₀ n) (hh : Deep R₀ 
       ⟨hm γ hγ,thick_length hp (point_prime _ _)
         (lt_of_le_not_ge (hl γ hγ) (fun he => ha (he (mem γ hγ))))
         (sup_le_sup le_rfl ((Ideal.span_singleton_le_iff_mem _).mpr
-          (hh.mark_power h.qe (hq γ hγ) hf h.cap h.small)))⟩)
+          (hh.mark_power h.ep (hq γ hγ) hf h.cap h.small)))⟩)
   calc
     _ = 1 * (Δ.card : ℚ) := (one_mul _).symm
     _ ≤ (κ * (h.r+1)) * (Δ.card : ℚ) := mul_le_mul_of_nonneg_right h.adequate (by positivity)
@@ -643,8 +649,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -739,8 +745,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -834,8 +840,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -852,14 +858,14 @@ variable {S : Ledger} {R₁ : Ramp}
 variable {U : Pool} {ρ : Pilot (U.atV W) n}
 
 
-lemma SharedMetric.fiber {q₀ : ℕ} (h : SharedMetric (U.atV V) M R m e q₀ n d b)
-    (hh : Deep (U.atV V) e q₀ m)
+lemma SharedMetric.fiber {n₂ : ℕ} (h : SharedMetric (U.atV V) M R m e n₂ d b)
+    (hh : Deep (U.atV V) e m)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     (hp : Port ρ m W) (ht : R.w ≤ times3 ρ W)
     (hg : graph parameter ∉ W) (hv : trait W (graph parameter) V)
     (hs : Δ ⊆ Γ) (hon : ∀ γ ∈ Δ, V ≤ mark M F γ)
     (ha : ∀ γ ∈ Δ, Allowed U m d b (mark M F γ))
-    (hb : U.finish n V) :
+    (hb : U.finish n₂ V) :
     (Δ.card:ℚ) ≤ R.rate * mass R.D.shape V {4} := by
   obtain ⟨ee,dv,hWV⟩ := on_parameter hv hp.prime hp.dim hg
   have bv := after_prime hp.prime (d:=1) hp.bound hg hv.le
@@ -928,8 +934,8 @@ open Koala7014.CascadePair.Surface (md nn md_add md_scale md_mono swap)
 
 variable {R₀ : Ramp} {W V : Ideal Poly5} {D E G : Bounds}
 variable {e n m d b w t : ℕ} {π : Pilot R₀ n}
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {Δ A : Finset K} {γ : K}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {Δ A : Finset K} {γ : K}
 
 open Koala7000.IsolatedJet22J (Poly3Z RatZ toPoly3Z)
 open Koala7000.FloorBeforeFrob (toPoly3Z_support_subset mem_map_toPoly3Z_iff hasCap4_specFrob specFrob)
@@ -945,7 +951,7 @@ variable {S : Ledger} {R₁ : Ramp}
 
 variable {U : Pool} {ρ : Pilot (U.atV W) n}
 
-lemma ColumnMetric.pool {q₀ : ℕ} (h : ColumnMetric (U.atV W) M R m e q₀ n d b) (hh : Deep (U.atV W) e q₀ m)
+lemma ColumnMetric.pool (h : ColumnMetric (U.atV W) M R m e n d b) (hh : Deep (U.atV W) e m)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M) (hp : Port ρ m W) (hcyl : pillar W)
     (ht : R.w ≤ times3 ρ W) (hs : Δ ⊆ Γ) (hon : ∀ γ ∈ Δ, W ≤ mark M F γ)
     (ha : ∀ γ ∈ Δ, Allowed U m d b (mark M F γ)) (hc : 1 < Δ.card) :
@@ -972,9 +978,10 @@ lemma ColumnMetric.pool {q₀ : ℕ} (h : ColumnMetric (U.atV W) M R m e q₀ n 
 
 
 
-lemma Pool.surface {q₀ : ℕ} (hh : ∀ V, Deep (U.atV V) e q₀ m)
-    (shared : ∀ V, SharedMetric (U.atV V) M R m e q₀ n d b)
-    (extra : ∀ V, Rescue (U.atV V) R.D R.rate m e q₀ n)
+lemma Pool.surface {n₂ : ℕ} (hh : ∀ V, Deep (U.atV V) e m)
+    (shared : ∀ V, SharedMetric (U.atV V) M R m e n₂ d b)
+    (extra : ∀ V, Rescue (U.atV V) R.D R.rate m e n₂)
+    (hsn : (shared W).cost.start ≤ n)
     (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     (hp : Port ρ m W) (ht : R.w ≤ times3 ρ W)
     (hs : Δ ⊆ Γ) (hon : ∀ γ ∈ Δ, W ≤ mark M F γ)
@@ -983,11 +990,11 @@ lemma Pool.surface {q₀ : ℕ} (hh : ∀ V, Deep (U.atV V) e q₀ m)
     (Δ.card:ℚ) ≤ R.rate * mass R.D.shape W {3,4} := by
   obtain ⟨z,hz⟩ := card_pos.mp (show 0 < Δ.card by omega)
   have hg := (shared W).cost.wall.exclude (hh W) hp.prime hp.dim
-    (base_weaken hp.here (by have := (shared W).cost.gap;omega))
+    (base_weaken hp.here hsn)
     ((ha _ hz).clear _ (hon _ hz)) hc hon
   refine cut_sum hp.prime hp.bound hg (shared W).pay R.nn hon ?_
   intro V hv E he hq
-  by_cases hb : U.finish n V
+  by_cases hb : U.finish n₂ V
   · exact (shared V).fiber (hh V) rule hm hp ht hg hv (he.trans hs) hq
       (fun y hy => ha y (he hy)) hb
   obtain ⟨ee,dv,_⟩ := on_parameter hv hp.prime hp.dim hg

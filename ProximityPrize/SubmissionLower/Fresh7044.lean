@@ -66,7 +66,7 @@ open Koala7014.CascadePair.Surface (md nn md_scale md_add md_rays swap md_mono)
 open Koala7044.Five (point_charge d4 Size)
 open Koala7000.StaticDiff (natDegree_affineHilbertPolynomial_ext5_eq dimLE4_iff_hilbert_le)
 
-lemma fresh_charge {u del} (M : P1.ModelAt 35523 u del) {Γ : Finset K}
+lemma fresh_charge {u del} (M : P1.ModelAt 35541 u del) {Γ : Finset K}
     (F : P1.FamilyAt T7000 M Γ) {S : Ideal Poly4} (hRes : IsResidualSurf S)
     {F1 F0 : Poly5} {R : Class4} {B g : ℕ}
     (hf : specFrob F1 ∉ S) (hf₀ : specFrob F0 ∉ S)

@@ -265,13 +265,13 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
-def cost (M : P1.ModelAt 35523 u del) (L : Cap4) : ℚ :=
-  (Kcost1 178846 (131071 + M.overhead.toNat) L : ℚ) / 10000
+def cost (M : P1.ModelAt 35541 u del) (L : Cap4) : ℚ :=
+  (Kcost1 178837 (131071 + M.overhead.toNat) L : ℚ) / 10000
 
-lemma cost_nn (M : P1.ModelAt 35523 u del) (L : Cap4) : 0 ≤ cost M L := by
+lemma cost_nn (M : P1.ModelAt 35541 u del) (L : Cap4) : 0 ≤ cost M L := by
   unfold cost
   positivity
 
@@ -297,12 +297,12 @@ structure Surface (f r s : Poly5) (W : Ideal Poly5) (m g : ℕ) : Prop where
   second : orderAt W m g r
   third : orderAt W m g s
 
-structure Curve (W : Ideal Poly5) (M : P1.ModelAt 35523 u del)
+structure Curve (W : Ideal Poly5) (M : P1.ModelAt 35541 u del)
     (L : Cap4) (C : Ideal Poly4) : Prop where
   minimal : (W ⊔ Ideal.span {graph parameter}).IsMinimalPrime (locus parameter C)
-  iso : IsolatedCurve22J_7014 178846 (131071 + M.overhead.toNat) L C
+  iso : IsolatedCurve22J_7014 178837 (131071 + M.overhead.toNat) L C
 
-def holds (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def holds (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (C : Ideal Poly4) (γ : K) : Prop :=
   ∀ a ∈ C, MvPolynomial.aeval (jetPoint M F γ) a = 0
 
@@ -401,10 +401,10 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
-structure RangeOK (M : P1.ModelAt 35523 u del) : Prop where
+structure RangeOK (M : P1.ModelAt 35541 u del) : Prop where
   lo : 216 ≤ M.overhead
   hi : M.overhead ≤ 4351
 
@@ -417,7 +417,7 @@ lemma Curve.count (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
   unfold cost
   linarith
 
-def onCurve (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def onCurve (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (L : Cap4) (W : Ideal Poly5) (γ : K) : Prop :=
   ∃ C, Curve W M L C ∧ holds M F C γ
 
@@ -434,7 +434,7 @@ theorem Surface.count (rule : IsolatedJet22JSpec7014) (hm : RangeOK M)
     rw [←mul_sum]
     exact mul_le_mul_of_nonneg_left (w.slice ed cp T ht) (cost_nn M L)
 
-def active (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def active (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (L : Cap4) (f r s : Poly5) (m g : ℕ) (γ : K) : Prop :=
   ∃ W, Surface f r s W m g ∧ onCurve M F L W γ
 
@@ -503,24 +503,24 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
 open Koala7000.StaticDiff (jetPoint_injOn)
 variable {C : Ideal Poly4} {V : Ideal Poly5} {Δ : Finset K} {κ : ℚ}
 
-abbrev mark (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+abbrev mark (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (γ : K) := point parameter (jetPoint M F γ)
 
-structure PricedCurve (M : P1.ModelAt 35523 u del) (L : Cap4) (C : Ideal Poly4) : Prop where
+structure PricedCurve (M : P1.ModelAt 35541 u del) (L : Cap4) (C : Ideal Poly4) : Prop where
   isPrime : C.IsPrime
   chamber : Chamber4 L
   bound : IsolatedJet22JSpec7014 → RangeOK M →
-    ∀ {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ) {Δ : Finset K}, Δ ⊆ Γ →
+    ∀ {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ) {Δ : Finset K}, Δ ⊆ Γ →
     (∀ γ ∈ Δ, holds M F C γ) → (Δ.card:ℚ) ≤ cost M L * deg4Cap C L
 
-lemma PricedCurve.standard (h : IsolatedCurve22J_7014 178846 (131071+M.overhead.toNat) L C) :
+lemma PricedCurve.standard (h : IsolatedCurve22J_7014 178837 (131071+M.overhead.toNat) L C) :
     PricedCurve M L C := by
   refine ⟨h.isPrime,h.chamber,?_⟩
   intro rule hm Γ F Δ hd hon
@@ -531,13 +531,13 @@ lemma PricedCurve.standard (h : IsolatedCurve22J_7014 178846 (131071+M.overhead.
 
 /-- The price is computed with the last slot of the mixed degree. It can
 cover an isolated equation or an extra polynomial which cuts the curve. -/
-def Eligible (D : Bounds) (M : P1.ModelAt 35523 u del) (κ : ℚ) (V : Ideal Poly5) :=
+def Eligible (D : Bounds) (M : P1.ModelAt 35541 u del) (κ : ℚ) (V : Ideal Poly5) :=
   ∃ C L, V = locus parameter C ∧
     PricedCurve M L C ∧
     leClass4 (L,0) (D.c 4) ∧ cost M L ≤ κ
 
-def Proper (D : Bounds) (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (Δ : Finset K) (V : Ideal Poly5) :=
+def Proper (D : Bounds) (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (Δ : Finset K) (V : Ideal Poly5) :=
   ∃ a, Size a (D.c 4) (D.b 4) ∧ a ∉ V ∧ ∀ γ ∈ Δ, a ∈ mark M F γ
 
 lemma Proper.count (h : Proper D M F Δ V) (px : V.IsPrime)
@@ -623,14 +623,14 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
 variable {V : Ideal Poly5} {Δ A : Finset K} {κ : ℚ} {a : Poly5}
 
-def Priced (D : Bounds) (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (A : Finset K) (κ : ℚ) (V : Ideal Poly5) :=
+def Priced (D : Bounds) (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (A : Finset K) (κ : ℚ) (V : Ideal Poly5) :=
   Eligible D M κ V ∨ (1 ≤ κ ∧ Proper D M F A V)
 
 lemma Priced.count (cr : Priced D M F A κ V)
@@ -648,8 +648,8 @@ lemma Priced.count (cr : Priced D M F A κ V)
 def trait (W : Ideal Poly5) (a : Poly5) (V : Ideal Poly5) :=
   (W ⊔ Ideal.span {a}).IsMinimalPrime V
 
-structure Plan (D : Bounds) (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (A : Finset K) (κ : ℚ) (W : Ideal Poly5) (a : Poly5) : Prop where
+structure Plan (D : Bounds) (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (A : Finset K) (κ : ℚ) (W : Ideal Poly5) (a : Poly5) : Prop where
   prime : W.IsPrime
   dim : d5 W = 2
   valid : Size a (D.c 3) (D.b 3)
@@ -730,7 +730,7 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 
@@ -738,8 +738,8 @@ variable {V : Ideal Poly5} {Δ A : Finset K} {κ : ℚ} {a : Poly5}
 
 
 /-- Each component can use a different cut and a different local length. -/
-def Prepared (D : Bounds) (M : P1.ModelAt 35523 u del) {Γ : Finset K}
-    (F : P1.FamilyAt 178846 M Γ) (A : Finset K) (κ : ℚ) (f r s : Poly5)
+def Prepared (D : Bounds) (M : P1.ModelAt 35541 u del) {Γ : Finset K}
+    (F : P1.FamilyAt 178837 M Γ) (A : Finset K) (κ : ℚ) (f r s : Poly5)
     (W : Ideal Poly5) :=
   ∃ hw : (triple f r s).IsMinimalPrime W, ∃ (n : ℕ) (a : Poly5),
     (n : ℕ∞) ≤ localLength (triple f r s) W hw.isPrime ∧
@@ -825,7 +825,7 @@ local instance : CommRing Poly5 := inferInstance
 open Koala7000.Bezout3Cap (DimLE4)
 open Koala7000.StaticDiff (dimLE4_iff_hilbert_le natDegree_affineHilbertPolynomial_ext5_eq)
 open Koala7014.IsolatedJet22J (IsolatedJet22JSpec7014 IsolatedCurve22J_7014 Kcost1)
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K} {F : P1.FamilyAt 178846 M Γ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K} {F : P1.FamilyAt 178837 M Γ}
 variable {D : Bounds} {f r s : Poly5} {m g : ℕ} {W : Ideal Poly5} {L : Cap4}
 
 

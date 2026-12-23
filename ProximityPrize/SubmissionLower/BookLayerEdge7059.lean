@@ -47,8 +47,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -148,8 +148,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -246,8 +246,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -362,8 +362,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -481,8 +481,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -509,16 +509,16 @@ lemma pool_gone {U : Submodule L Source2} (hk : 2 ≤ k) (h : W ≤ r) :
   rw [Nat.sub_eq_zero_of_le h] at hu
   exact (Submodule.mem_bot _).mpr (empty_amb hk hu)
 
-def Supply (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def Supply (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A W v : ℕ) : Prop :=
   ∃ U : Submodule L Source2,
     (A+1) * triCount D w w (w/2) * v < finrank L ↥(pool U D w A (b7000+M.overhead.toNat) W 0) ∧
     ∀ r, ∀ P ∈ pool U D w A (b7000+M.overhead.toNat) W r, P ≠ 0 →
-      ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47777 (3*M.overhead.toNat) r (entry P)
+      ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47768 (3*M.overhead.toNat) r (entry P)
 
 theorem income (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
     (hp : singleBudget M.overhead.toNat S (b7000+M.overhead.toNat) D w A v) :
-    Supply M F D w A (S*178846+M.overhead.toNat*(D+w)) v := by
+    Supply M F D w A (S*178837+M.overhead.toNat*(D+w)) v := by
   set h := M.overhead.toNat
   have hhlo : 0 < h := by omega
   have hhhi : h < K1.p := by change h < 2130706433;omega
@@ -542,10 +542,10 @@ theorem income (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
   refine ⟨physical2 wordL S ⊓ singleBlockPoleSliceSpace Crt 0 (D+w) 0,?_,?_⟩
   · unfold pool
     rw [Nat.sub_zero, ← inf_assoc]
-    exact account hhlo hhhi Dpole Crt wordL S 178846 (b7000+h) D w w (w/2) 0 A v hp
+    exact account hhlo hhhi Dpole Crt wordL S 178837 (b7000+h) D w w (w/2) 0 A v hp
   intro r P hP hpn
   have hk : b7000 = 131071 := rfl
-  have hv : r < S*178846+h*(D+w) := by
+  have hv : r < S*178837+h*(D+w) := by
     by_contra! hx
     rw [pool_gone (by omega) hx] at hP
     exact hpn ((Submodule.mem_bot _).mp hP)
@@ -557,7 +557,7 @@ theorem income (hlo : 216 ≤ M.overhead) (hhi : M.overhead ≤ 3809)
   cases j with
   | succ j => exact no_second hamb i j _ _ _
   | zero =>
-    apply one_order (τ:=47777) (v:=r) hamb (by omega) (by omega) hphys
+    apply one_order (τ:=47768) (v:=r) hamb (by omega) (by omega) hphys
       (hdeg_mark γ hγ) (F.mark γ hγ).bad.support (F.mark γ hγ).bad.agreement
       (hhits_mark γ hγ) (hres γ hγ) hnode h0
     · omega
@@ -611,8 +611,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -632,10 +632,10 @@ open Koala7024.Contact (Factors factors_exist)
 variable {q g f p₀ z₀ : Poly4} {c : BaseField} {x y : Jets5} {J : Ideal Jets5}
 variable {Δ T₀ : Finset K} {C C₀ : Cap4}
 
-structure Hold (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+structure Hold (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A r : ℕ) (q : Poly4) : Prop where
   cap : HasCap4 q (Slim.box D w,A)
-  deep : ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47777 (3*M.overhead.toNat) r (base q)
+  deep : ∀ γ ∈ Γ, reserve (liftIdeal (mark M F γ)) 47768 (3*M.overhead.toNat) r (base q)
 
 lemma Hold.mono (h : Hold M F D w A r q) (ht : i ≤ r) : Hold M F D w A i q :=
   ⟨h.cap,fun γ hγ a b d hd => h.deep γ hγ a b d (hd.trans ht)⟩
@@ -644,12 +644,12 @@ lemma rstep (hr : reserve J τ t (r+τ) x) (u : Fin 5) :
     reserve J τ t r (pderiv u x) := by
   intro a b d hd
   have hh := (hr a b (d+1) (by rw [Nat.mul_succ];omega)).step u
-  have hu : stepWt 1 1 u = 1 := by unfold stepWt;split <;> rfl
+  have hu : stepWt 1 u = 1 := by unfold stepWt;split <;> rfl
   rw [hu,Nat.add_sub_cancel] at hh
   rw [mix,(commute5 4 u).iterate_left b _,(commute5 3 u).iterate_left a _]
   exact hh
 
-lemma Hold.diff (h : Hold M F D w A (r+47777) q) (i : Fin 4) :
+lemma Hold.diff (h : Hold M F D w A (r+47768) q) (i : Fin 4) :
     Hold M F D w A r (pderiv i q) := by
   refine ⟨pderiv_size h.cap i,fun γ hγ => ?_⟩
   rw [←deriv_base]
@@ -672,7 +672,7 @@ lemma Hold.linear (h : Hold M F D w A r q) (h' : Hold M F D w A r g) (c : BaseFi
   have hx : base (q+MvPolynomial.C c*g) = base q + MvPolynomial.C c * base g := by
     simp only [base,pack_C,map_add,map_mul,rename_C]
   rw [hx,plus_mix,mul_static pderiv_C pderiv_C]
-  exact (h.deep γ hγ _ _ _ hd).sum ((h'.deep γ hγ _ _ _ hd).mul (by decide) (by decide) _)
+  exact (h.deep γ hγ _ _ _ hd).sum ((h'.deep γ hγ _ _ _ hd).mul (by decide) _)
 
 def chooseQ (P : Source2) := (sourceToPoly5 P).coeff 0
 
@@ -682,7 +682,7 @@ lemma constQ (h : P ∈ Amb D w A k W) :
   exact (Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero hp)).symm
 
 lemma chosen (h : P ∈ Amb D w A k W) (hd : ∀ γ ∈ Γ,
-    reserve (liftIdeal (mark M F γ)) 47777 (3*M.overhead.toNat) r (entry P)) :
+    reserve (liftIdeal (mark M F γ)) 47768 (3*M.overhead.toNat) r (entry P)) :
     Hold M F D w A r (chooseQ P) := by
   constructor
   · simpa only [chooseQ,cap4OfRow,Slim.box,min_eq_left (Nat.le_add_right w _)] using
@@ -737,8 +737,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -848,8 +848,8 @@ open Koala7000.StaticDiff (b7000 T7000)
 open Koala7054.Columns
 
 
-variable {u del} {M : P1.ModelAt 35523 u del} {Γ : Finset K}
-  {F : P1.FamilyAt 178846 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
+variable {u del} {M : P1.ModelAt 35541 u del} {Γ : Finset K}
+  {F : P1.FamilyAt 178837 M Γ} {γ : K} {D w S A B τ v W k r i j l t : ℕ}
 
 
 
@@ -871,11 +871,11 @@ variable {Δ T₀ : Finset K} {C C₀ : Cap4}
 
 variable {z₁ : Poly4} {α : Factors z₁} {t₀ : ℕ → ℕ}
 
-def forced (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def forced (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A v : ℕ) (p : Poly4) :=
   ∀ q, Hold M F D w A v q → p ∣ q
 
-def hits (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def hits (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A : ℕ) (s : ℕ → ℕ) (n : ℕ) (p : Poly4) :=
   ∑ i ∈ range n, if forced M F D w A (s i) p then (1:ℕ) else 0
 
@@ -890,8 +890,8 @@ lemma hits_next :
       if forced M F D w A (t₀ n) p₀ then 1 else 0 := sum_range_succ _ _
 
 lemma depth (hp : Irreducible p₀) (ht : p₀.totalDegree < p7000)
-    (hs : ∀ i, t₀ i + 47777 ≤ t₀ (i+1)) (hn : n ≤ p7000)
-    (hr : t₀ n ≤ r + 47777) (hq : Hold M F D w A r q) :
+    (hs : ∀ i, t₀ i + 47768 ≤ t₀ (i+1)) (hn : n ≤ p7000)
+    (hr : t₀ n ≤ r + 47768) (hq : Hold M F D w A r q) :
     p₀ ^ hits M F D w A t₀ n p₀ ∣ q := by
   induction n generalizing r q with
   | zero => simp [hits]
@@ -911,11 +911,11 @@ lemma depth (hp : Irreducible p₀) (ht : p₀.totalDegree < p7000)
       rw [Nat.sub_add_cancel hn0] at ht'
       apply bump hp ht (Nat.pos_of_ne_zero hm) (lt_of_le_of_lt hits_le hh) hu
       intro i
-      apply ih hh.le (r:=r-47777) (by omega)
-      exact (hq.mono (show r-47777+47777 ≤ r by omega)).diff i
+      apply ih hh.le (r:=r-47768) (by omega)
+      exact (hq.mono (show r-47768+47768 ≤ r by omega)).diff i
     · exact hu
 
-def fixed (M : P1.ModelAt 35523 u del) {Γ : Finset K} (F : P1.FamilyAt 178846 M Γ)
+def fixed (M : P1.ModelAt 35541 u del) {Γ : Finset K} (F : P1.FamilyAt 178837 M Γ)
     (D w A v : ℕ) (s : Finset Poly4) := s.filter (forced M F D w A v)
 
 lemma fixed_mono (s : Finset Poly4) (h : v ≤ r) :
